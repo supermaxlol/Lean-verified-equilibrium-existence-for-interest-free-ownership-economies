@@ -9,3 +9,7 @@
 'ComputeDemandMarkovProcess.degenerate_recovers' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeDemandMarkovProcess.mean_demand_not_demand' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeDemandMarkovProcess.flip_demand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeDemandMarkovProcess.witness_clearing_statewise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeDemandMarkovProcess.clearing_statewise_NEGATIVE_dropping_hθ1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

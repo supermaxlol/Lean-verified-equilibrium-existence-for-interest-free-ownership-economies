@@ -18,8 +18,8 @@ stated value equals the claim's value. The canonical output claim
 claim (value 9) linked to the same passage is not. Semantic support
 beyond stated-value equality is Stage 1934 / human review, OPEN here.
 
-**Status: PARTIAL.** Counts 0/2/10 unchanged. No repo edit, push,
-merge, CI or publish.
+**Status: PARTIAL.** Counts 0/2/10 unchanged. Merged to main;
+not a tagged release.
 -/
 
 namespace VerifiableAI
@@ -74,7 +74,7 @@ def linkBacked (snap : CorpusSnapshot) (t : RetrievalTrace)
 the fabricated claim 2 linked to the same passage is not backed
 (value leg); claim 1 linked to source B is not backed either
 (B states 6); a link absent from the graph is not backed. -/
-theorem claimEvidenceGraph1933_PARTIAL :
+theorem claimEvidenceGraph1933_canonical_check_PARTIAL :
     linkBacked canonicalSnapshot canonicalTrace canonicalGraph
         canonicalClaim (linkToA 1) = true ∧
     linkBacked canonicalSnapshot canonicalTrace canonicalGraph
@@ -122,7 +122,7 @@ theorem graph_not_supplied_hollow :
         canonicalClaim (linkToB 1) := by
   decide
 
-#print axioms VerifiableAI.claimEvidenceGraph1933_PARTIAL
+#print axioms VerifiableAI.claimEvidenceGraph1933_canonical_check_PARTIAL
 #print axioms VerifiableAI.link_existence_not_support_NEGATIVE
 #print axioms VerifiableAI.witness_1933
 

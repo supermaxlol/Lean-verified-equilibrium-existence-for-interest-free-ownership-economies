@@ -1,7 +1,15 @@
+'ComparativeStaticsCollateral.witness_strict_on_binding_backfill' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComparativeStaticsCollateral.negative_strict_on_binding_without_hland_backfill' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'ComparativeStaticsCollateral.investmentAtRequirement' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComparativeStaticsCollateral.kinkChi' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComparativeStaticsCollateral.r0AuditedInvestment' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComparativeStaticsCollateral.investment_antitone_requirement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComparativeStaticsCollateral.investment_antitone_requirement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'ComparativeStaticsCollateral.binding_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComparativeStaticsCollateral.flat_above_kink' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComparativeStaticsCollateral.kink_located' depends on axioms: [propext, Classical.choice, Quot.sound]

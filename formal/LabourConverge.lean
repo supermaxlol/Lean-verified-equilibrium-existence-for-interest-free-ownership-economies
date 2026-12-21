@@ -508,6 +508,48 @@ theorem no_saving_collapses (hδ : 0 < δ) (hδ1 : δ ≤ 1) (K₀ : ℝ) :
   rw [zero_mul] at h
   exact h.congr fun t => (e t).symm
 
+/-- Concrete witness applying `converge_solow` by name: one wage-only type
+(`μ = 1`, `m = 0`, `φ = 1`), `A = 1`, `α = 1 / 2`, saving share `s = 1 / 2`,
+depreciation `δ = 1 / 2`. -/
+theorem witness_converge_solow :
+    ∃ Kf, 0 < Kf ∧
+      next (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+          1 (1 / 2) (1 / 2) (1 / 2) Kf = Kf ∧
+      Kf / Leq (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) Kf = ks 1 (1 / 2) (1 / 2) (1 / 2) ∧
+      (∀ K, 0 < K →
+        next (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+            1 (1 / 2) (1 / 2) (1 / 2) K = K → K = Kf) ∧
+      ∀ K₀, 0 < K₀ →
+        Tendsto (capPath (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+            (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2) (1 / 2) K₀) atTop (𝓝 Kf) ∧
+          Tendsto (labPath (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+            (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2) (1 / 2) K₀) atTop
+            (𝓝 (Leq (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+              (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) Kf)) :=
+  converge_solow (μ := fun _ : Fin 1 => (1 : ℝ)) (m := fun _ : Fin 1 => (0 : ℝ))
+    (φ := fun _ : Fin 1 => (1 : ℝ)) (A := 1) (α := 1 / 2) (s := 1 / 2) (δ := 1 / 2)
+    (i0 := (0 : Fin 1))
+    ⟨fun _ => by norm_num, fun _ => by norm_num, fun _ => by norm_num, by norm_num,
+      by norm_num, by norm_num, rfl, by norm_num⟩
+    (by norm_num) (by norm_num) (by norm_num)
+
+/-- NEGATIVE: same model, dropping the named hypothesis `hs` (`0 < s`) of
+`converge_solow`. With `s = 0` and `δ = 1 / 2` there is no positive rest
+point at all: capital next period is `K / 2`, not `K`. The other hypotheses
+(`Hyp`, `0 < δ`, `δ ≤ 1`) still hold at these parameters. -/
+theorem converge_solow_NEGATIVE_dropping_hs :
+    ¬ ∃ Kf, 0 < Kf ∧
+      next (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+          1 (1 / 2) 0 (1 / 2) Kf = Kf := by
+  rintro ⟨Kf, hKf, hfix⟩
+  have hnext : next (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+      (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) 0 (1 / 2) Kf = Kf / 2 := by
+    unfold next
+    ring
+  rw [hnext] at hfix
+  linarith
+
 end LabourConverge
 
 #print axioms LabourConverge.ratio_continuousOn
@@ -534,3 +576,5 @@ end LabourConverge
 #print axioms LabourConverge.wrong_saving_stationary
 #print axioms LabourConverge.no_depreciation_diverges
 #print axioms LabourConverge.no_saving_collapses
+#print axioms LabourConverge.witness_converge_solow
+#print axioms LabourConverge.converge_solow_NEGATIVE_dropping_hs

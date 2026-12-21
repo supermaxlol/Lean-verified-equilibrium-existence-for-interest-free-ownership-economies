@@ -76,6 +76,38 @@ reverses, post-tax incomes are `10` and `0`. -/
 theorem post_rank_NEGATIVE : ¬ post 2 ![0, 10] 0 ≤ post 2 ![0, 10] 1 := by
   norm_num [post, mean, Fin.sum_univ_two]
 
+/-- Composition (fix-brief alias round, PARTIAL integration): `post_total` composed
+with Stage 432's `pro_rata_incentive` (`pro_rata_432`), applied in the proof, not
+merely cited. `pigou_dalton_362`, `equal_max_362` and `equal_no_incentive_432` remain
+aliases not used in proofs. -/
+theorem post_pro_rata_composition [Nonempty ι] (τ : ℝ) (y : ι → ℝ)
+    {H : Type*} [Fintype H] {T : ℝ} (hT : 0 < T) {x x' : H → ℝ} {i : H}
+    (h : x i < x' i) :
+    (∑ i, post τ y i = ∑ i, y i) ∧
+      GovernanceWelfare.proRata T x i < GovernanceWelfare.proRata T x' i :=
+  ⟨post_total τ y, pro_rata_432 hT h⟩
+
+/-- Witness for `post_pro_rata_composition` at `τ = 1 / 2`, incomes `![0, 10]`,
+payout `10`, shares `![0, 1]` against `![1, 0]` at household `0`; hypotheses checked
+and the composition applied. -/
+theorem post_pro_rata_composition_witness :
+    (0 : ℝ) < 10 ∧ ![0, 1] 0 < ![1, 0] 0 ∧
+      (∑ i : Fin 2, post (1 / 2) ![0, 10] i = ∑ i : Fin 2, ![0, 10] i) ∧
+      GovernanceWelfare.proRata 10 ![0, 1] 0 < GovernanceWelfare.proRata 10 ![1, 0] 0 := by
+  refine ⟨by norm_num, by norm_num, ?_⟩
+  exact post_pro_rata_composition (1 / 2) ![0, 10] (by norm_num) (by norm_num)
+
+/-- NEGATIVE for `post_pro_rata_composition`: dropping the named hypothesis `hT`
+(`0 < T`) breaks the pro rata incentive: at payout `-10` the larger share `1` is paid
+less than the share `0`. -/
+theorem post_pro_rata_composition_NEGATIVE :
+    ¬ ∀ (τ : ℝ) (y : Fin 2 → ℝ) (T : ℝ) (x x' : Fin 2 → ℝ) (i : Fin 2), x i < x' i →
+      (∑ i, post τ y i = ∑ i, y i) ∧
+        GovernanceWelfare.proRata T x i < GovernanceWelfare.proRata T x' i := by
+  intro h
+  have h1 := (h (1 / 2) ![0, 10] (-10) ![0, 1] ![1, 0] 0 (by norm_num)).2
+  norm_num [GovernanceWelfare.proRata] at h1
+
 end TaxRedistribution
 
 #print axioms TaxRedistribution.post_total
@@ -84,3 +116,6 @@ end TaxRedistribution
 #print axioms TaxRedistribution.infrastructure_budget
 #print axioms TaxRedistribution.witness_post_total
 #print axioms TaxRedistribution.post_rank_NEGATIVE
+#print axioms TaxRedistribution.post_pro_rata_composition
+#print axioms TaxRedistribution.post_pro_rata_composition_witness
+#print axioms TaxRedistribution.post_pro_rata_composition_NEGATIVE

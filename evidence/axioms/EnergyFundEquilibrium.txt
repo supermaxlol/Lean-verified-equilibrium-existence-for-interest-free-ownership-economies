@@ -1,2 +1,6 @@
 'EnergyFundEquilibrium.fund_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EnergyFundEquilibrium.debt_contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EnergyFundEquilibrium.energy_fund_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EnergyFundEquilibrium.fund_equilibrium_without_feasible_share_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

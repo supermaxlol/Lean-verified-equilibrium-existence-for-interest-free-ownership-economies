@@ -35,7 +35,7 @@ institutions are chokepoints, and whether chokepoint
 control is exercised or legitimate, are OPEN. Separation
 is a route fact, not a control, rent or legitimacy fact
 (Stages 2011, 2015 keep those apart). Counts 0/2/10
-unchanged. No repo edit, push, merge, CI or publish.
+unchanged. Merged to main; not a tagged release.
 -/
 
 namespace PowerNetwork

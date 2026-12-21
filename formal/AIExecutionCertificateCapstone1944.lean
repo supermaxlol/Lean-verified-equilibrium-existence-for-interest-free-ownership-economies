@@ -28,8 +28,7 @@ decision field of its own. A concrete proof system, hiding
 commitments and every real deployment leg remain OPEN.
 
 **Status: PARTIAL.** Counts 0 closed-conditional / 2
-NEGATIVE-bounded / 10 PARTIAL unchanged. No repo edit, push, merge,
-CI or publish.
+NEGATIVE-bounded / 10 PARTIAL unchanged. Merged to main; not a tagged release.
 -/
 
 namespace VerifiableAI

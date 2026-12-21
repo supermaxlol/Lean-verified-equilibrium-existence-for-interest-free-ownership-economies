@@ -21,7 +21,7 @@ which is bounded above. Then:
       converges to `V(W₀)`. So an optimal stationary policy exists without truncation.
 Needs `0 < β < 1` (at `β = 0` the optimum `κ = 1` is not attained in `(0, 1)`). Only 708's model; general unbounded
 rewards are not covered.
-Status: draft, not yet REPL-checked. -/
+Status: compiled in the library build (see the stage note for the label). -/
 noncomputable section
 open scoped BigOperators
 open Set Filter Topology Finset
@@ -390,6 +390,42 @@ theorem greedy_value (hβ0 : 0 < β) (hβ1 : β < 1) (hS : Small β ε) (x0 : X)
   rw [hsum n]
   rfl
 
+/-- Witness: discount `β = 1 / 2`, initial wealth `W₀ = 1` (the point
+`one`). `eps_exists` applied by name gives a small `ε` with
+`Small (1 / 2) ε`, and `greedy_value` applied by name then gives a
+stationary policy with values in `Icc ε (1 - ε)` whose induced plan's
+discounted log utility converges to `V` at `one`. -/
+theorem greedy_value_witness :
+    ∃ ε : ℝ, ∃ hS : Small (1 / 2 : ℝ) ε,
+      ∃ σ : X → ℝ, (∀ x : X, σ x ∈ Set.Icc ε (1 - ε)) ∧
+        Plan (fun t : ℕ => (gpath (ft hS.pos hS.half) σ one t).1)
+          (fun t : ℕ => σ (gpath (ft hS.pos hS.half) σ one t)) ∧
+        Tendsto (fun n : ℕ => ∑ t ∈ range n, (1 / 2 : ℝ) ^ t *
+          Real.log (σ (gpath (ft hS.pos hS.half) σ one t) *
+            (gpath (ft hS.pos hS.half) σ one t).1))
+          atTop (𝓝 (V (β := (1 / 2 : ℝ)) (ε := ε)
+            (by norm_num) (by norm_num) hS one)) := by
+  obtain ⟨ε, hS⟩ := eps_exists (β := (1 / 2 : ℝ)) (by norm_num) (by norm_num)
+  exact ⟨ε, hS, greedy_value (β := (1 / 2 : ℝ)) (ε := ε)
+    (by norm_num) (by norm_num) hS one⟩
+
+/-- NEGATIVE: dropping the named hypothesis `hβ0 : 0 < β` in
+`greedy_value` (here `β = 0`, with `β < 1` retained), in the same model
+at initial wealth `W₀ = 1`: the one-period reward is `log κ` for
+`κ ∈ Ioo 0 1`, and no such `κ` maximises it, since
+`(κ + 1) / 2 ∈ Ioo 0 1` has strictly larger log. The supremum `0` at
+`κ = 1` is not attained in `(0, 1)`, so no greedy action exists at
+`β = 0`. -/
+theorem greedy_without_positive_discount_NEGATIVE :
+    ¬ ∃ κ ∈ Set.Ioo (0 : ℝ) 1,
+      ∀ κ' : ℝ, κ' ∈ Set.Ioo (0 : ℝ) 1 → Real.log κ' ≤ Real.log κ := by
+  rintro ⟨κ, hκ, hmax⟩
+  have hmem : (κ + 1) / 2 ∈ Set.Ioo (0 : ℝ) 1 :=
+    ⟨by linarith [hκ.1], by linarith [hκ.2]⟩
+  have hlt : Real.log κ < Real.log ((κ + 1) / 2) :=
+    Real.log_lt_log hκ.1 (by linarith [hκ.2])
+  linarith [hmax ((κ + 1) / 2) hmem]
+
 end LogInfinite
 
 end
@@ -397,3 +433,5 @@ end
 #print axioms LogInfinite.bell_all
 #print axioms LogInfinite.plan_optimal
 #print axioms LogInfinite.greedy_value
+#print axioms LogInfinite.greedy_value_witness
+#print axioms LogInfinite.greedy_without_positive_discount_NEGATIVE

@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-Lean 4.35 + Mathlib. 11 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
+Lean 4.35 + Mathlib. 13 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 ## Definitions
 - `g K t = (sin t cos t)² e^{−K t}`, `G K α = ∫₀^α g K`, `ℓ K α = sin α cos α e^{−K α}`.
@@ -25,3 +25,5 @@ Combined with stage 336 (`weight_pk_rationalised`), this gives explicit Afriat n
 - `K = 7/σ` is not sharp: numerics suggest about 20 suffices at `ε = 0.05`, against 70 here.
 - The lower bound `ℓ` decays like `e^{−Kπ/2}`. That is uniform for fixed `ε`, but very small.
 - Only the pure weight `p_k`. Debreu's `Z_k + A p_k` is not covered.
+
+Four tests: `scalar_ab_witness` constructs `K = 8`, `σ = 9/10`, `ε = 3/5`, `β = 4/5`, `a = 3/5`, `b = 4/5`, satisfying every hypothesis (`Kσ = 36/5 ≥ 7`; `σ² = 81/100 ≤ 4a²(1-a²)` on `[3/5, 4/5]`, where the right side is at least `576/625`), then applies `scalar_ab`. `scalar_ab_NEGATIVE` drops the named hypothesis `ha1 : a ≤ β` in the same model with `a = 1`, `b = 3/5`: then `L 8 1 = 0` while `F 8 (3/5) - F 8 1 = ∫₀^{arccos (3/5)} (sin t cos t)² e^{-8t} dt > 0`, so the scalar inequality fails. Composition: the module imports only Mathlib and the stage-336 reduction that consumes `scalar_ab` is not imported here, so composition with earlier stages remains OPEN; inside the module `scalar_ab` uses `scalar_angle` and `sin_two_ge`. Hollow: `F` and `L` are the explicit constructed functions, not supplied. No statement changed.

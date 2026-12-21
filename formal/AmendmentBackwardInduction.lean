@@ -1522,4 +1522,43 @@ theorem spe_not_unique_off_path :
 
 #print axioms AmendmentBackwardInduction.spe_not_unique_off_path
 
+/-- **NEGATIVE: `hc0` in `backward_induction_exists` cannot be
+dropped.** Same witness model as `backward_induction_witness`,
+which applies `backward_induction_exists` by name at witness game
+A: same game, same witness access regime, and `hr0` still holds.
+Only the named hypothesis `hc0 : c0 ∈ game.menu.constitutions`
+is dropped, at an initial constitution with `lo = 2`, outside the
+two-constitution menu. The constructed path starts at that
+constitution, so the stays-in-menu conclusion already fails at
+date zero. -/
+theorem backward_induction_hc0_drop_NEGATIVE :
+    ∃ c : ComputeConstitutionalAmendments.Constitution,
+      witnessR ∈ witnessGameA.menu.accessRegimes ∧
+      c ∉ witnessGameA.menu.constitutions ∧
+      ¬ ∀ t : ℕ,
+        (govPath witnessGameA c witnessR t).1
+            ∈ witnessGameA.menu.constitutions ∧
+          (govPath witnessGameA c witnessR t).2
+            ∈ witnessGameA.menu.accessRegimes := by
+  have hc_out :
+      (⟨(2 : ℝ), (1 / 2 : ℝ), (1 / 2 : ℝ), (1 : ℝ), (0 : ℝ),
+        0, 0, 0⟩ :
+        ComputeConstitutionalAmendments.Constitution)
+        ∉ witnessGameA.menu.constitutions := by
+    intro hmem
+    simp [witnessGameA, witnessMenu] at hmem
+    rcases hmem with h | h
+    · have hlo := congrArg
+        ComputeConstitutionalAmendments.Constitution.lo h
+      norm_num [witnessC0] at hlo
+    · have hlo := congrArg
+        ComputeConstitutionalAmendments.Constitution.lo h
+      norm_num [witnessC1] at hlo
+  exact ⟨⟨(2 : ℝ), (1 / 2 : ℝ), (1 / 2 : ℝ), (1 : ℝ), (0 : ℝ),
+      0, 0, 0⟩,
+    by simp [witnessGameA, witnessMenu], hc_out,
+    fun hpath => hc_out (hpath 0).1⟩
+
+#print axioms AmendmentBackwardInduction.backward_induction_hc0_drop_NEGATIVE
+
 end AmendmentBackwardInduction

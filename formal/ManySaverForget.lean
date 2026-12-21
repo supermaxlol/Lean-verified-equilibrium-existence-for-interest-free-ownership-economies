@@ -264,6 +264,62 @@ theorem forget (γ lam : ℝ) (κ : ℕ → I → ℝ) (x0 y0 : I → ℝ) (hγ 
   rw [Real.norm_eq_abs]
   exact forget_rate γ lam κ x0 y0 hγ hl0 hl1 kmin kmax hk0 hklo hkhi hx0 hy0 t i
 
+
+/-- Concrete witness. Two households saving the fraction `1` at every
+date, issuance growth `γ = 1`, equal-sharing weight `λ = 0`, starting
+splits `![1, 0]` and `![0, 1]`: by `forget` the gap in household `0`'s
+share between the two paths tends to zero. -/
+theorem forget_witness :
+    Tendsto (fun t : ℕ =>
+      pathK 1 0 (fun (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) ![1, 0] t 0 -
+        pathK 1 0 (fun (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) ![0, 1] t 0)
+      atTop (𝓝 0) :=
+  forget 1 0 (fun (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) ![1, 0] ![0, 1] (by norm_num)
+    (by norm_num) (by norm_num) 1 1 (by norm_num) (fun _ _ => le_refl 1)
+    (fun _ _ => le_refl 1)
+    ⟨fun i => by fin_cases i <;> norm_num, by norm_num [Fin.sum_univ_two]⟩
+    ⟨fun i => by fin_cases i <;> norm_num, by norm_num [Fin.sum_univ_two]⟩ 0
+
+/-- NEGATIVE. Drop the named hypothesis `hl1` (`lam < 1`) in the same
+model, taking purely pro-rata issuance `λ = 1` instead: each path then
+stays at its starting split, the gap in household `0`'s share stays
+`1`, and the `forget` conclusion fails. -/
+theorem forget_NEGATIVE :
+    ¬ Tendsto (fun t : ℕ =>
+      pathK 1 1 (fun (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) ![1, 0] t 0 -
+        pathK 1 1 (fun (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) ![0, 1] t 0)
+      atTop (𝓝 0) := by
+  have hpath : ∀ s : Fin 2 → ℝ, s = ![1, 0] ∨ s = ![0, 1] → ∀ t : ℕ,
+      pathK 1 1 (fun (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) s t = s := by
+    intro s hs t
+    induction t with
+    | zero => rfl
+    | succ n ih =>
+      show stepK 1 1 (fun _ : Fin 2 => (1 : ℝ))
+          (pathK 1 1 (fun (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) s n) = s
+      rw [ih]
+      rcases hs with rfl | rfl
+      · funext i
+        fin_cases i <;> norm_num [stepK, saveStep, VotedOwnership.issue, Fin.sum_univ_two]
+      · funext i
+        fin_cases i <;> norm_num [stepK, saveStep, VotedOwnership.issue, Fin.sum_univ_two]
+  intro h
+  have hconst : Tendsto (fun t : ℕ =>
+      pathK 1 1 (fun (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) ![1, 0] t 0 -
+        pathK 1 1 (fun (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) ![0, 1] t 0)
+      atTop (𝓝 1) := by
+    have heq : (fun t : ℕ =>
+        pathK 1 1 (fun (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) ![1, 0] t 0 -
+          pathK 1 1 (fun (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) ![0, 1] t 0) =
+        fun _ : ℕ => (1 : ℝ) := by
+      funext t
+      rw [hpath ![1, 0] (Or.inl rfl) t, hpath ![0, 1] (Or.inr rfl) t]
+      norm_num
+    rw [heq]
+    exact tendsto_const_nhds
+  have hlim := tendsto_nhds_unique h hconst
+  norm_num at hlim
+
 end ManySaverForget
 
 #print axioms ManySaverForget.pair_step
@@ -274,3 +330,5 @@ end ManySaverForget
 #print axioms ManySaverForget.pair_path
 #print axioms ManySaverForget.forget_rate
 #print axioms ManySaverForget.forget
+#print axioms ManySaverForget.forget_witness
+#print axioms ManySaverForget.forget_NEGATIVE

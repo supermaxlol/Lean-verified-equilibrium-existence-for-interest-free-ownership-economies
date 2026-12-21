@@ -1,6 +1,7 @@
 'PowerDistribution.omega_expandAccess' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PowerDistribution.omega_forecloseAccess' depends on axioms: [propext]
-'PowerDistribution.optionExpansionAndForeclosure2021_PARTIAL' depends on axioms: [propext]
+'PowerDistribution.optionExpansionAndForeclosure2021_canonical_check_PARTIAL' depends on axioms: [propext]
+'PowerDistribution.optionExpansionAndForeclosure2021_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PowerDistribution.witness_2021' depends on axioms: [propext]
 'PowerDistribution.foreclosure_leg_drop_NEGATIVE' depends on axioms: [propext]
 'PowerDistribution.foreclosure_not_supplied_hollow' depends on axioms: [propext]

@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-Lean 4.35 + Mathlib. 8 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
+Lean 4.35 + Mathlib. 10 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 Types share mean output μ and differ in risk.
 
@@ -23,3 +23,8 @@ Honest limits:
 - Selection on risk only, with equal means.
 - Profit sharing does select on the mean (high-mean types prefer debt).
 - It needs verification (301/308/313).
+
+## Witness and NEGATIVE (four tests)
+- `ps_no_selection_witness`: outputs `0, 1, 2`; risky type `1/2, 0, 1/2` and safe type on `1`, both mean `1`, share `1/4`. Every hypothesis holds and `ps_no_selection` is applied.
+- `ps_no_selection_NEGATIVE_without_hμ'`: a type concentrated on output `2` drops the equal-mean hypothesis `hμ'`; participation at outside option `1` differs, so the equivalence fails.
+- OPEN: `safe_exits_first` and `ps_pool_return` still have no named witness/NEGATIVE pair (`sw_example` is a concrete example but is not named as one).

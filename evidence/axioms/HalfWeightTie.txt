@@ -2,3 +2,5 @@
 'HalfWeightTie.V_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HalfWeightTie.interval_undefeated' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HalfWeightTie.tie_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfWeightTie.interval_undefeated_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfWeightTie.interval_undefeated_without_upper_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

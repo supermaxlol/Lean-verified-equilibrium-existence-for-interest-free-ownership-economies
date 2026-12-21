@@ -1,3 +1,5 @@
+'ConstitutionEquilibrium.witness_806' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstitutionEquilibrium.negative_806_drop_hE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ConstitutionEquilibrium.pay_add_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ConstitutionEquilibrium.payout_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ConstitutionEquilibrium.constitution_exists' depends on axioms: [propext, Classical.choice, Quot.sound]

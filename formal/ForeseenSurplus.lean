@@ -121,6 +121,44 @@ theorem cycle_fixed {Hh : Type*} [Fintype Hh] {σ : Hh → ℝ → ℝ} {Y : ℝ
   obtain ⟨A, hA, hgA⟩ := intermediate_value_Icc' hY hg ⟨h1, h0⟩
   exact ⟨A, hA, by simp only [g] at hgA; linarith⟩
 
+/-! ## Concrete witness and NEGATIVE for `cycle_fixed`
+
+One household (`Fin 1`), income bound `Y = 1`, constant saving rule
+`σ = fun _ _ => 1 / 2`. The NEGATIVE raises the constant saving to
+`2` and drops the named hypothesis `hσY` (aggregate saving never
+exceeds `Y`); `hY`, `hσ` and `hσ0` are retained, but no anticipated
+aggregate in `[0, 1]` equals the aggregate saved. -/
+
+/-- Non-vacuity witness. Every hypothesis of `cycle_fixed` holds for
+the constant saving rule above, and the headline is applied by name. -/
+theorem cycle_fixed_witness :
+    ∃ A ∈ Icc (0 : ℝ) 1, ∑ h : Fin 1, (fun _ _ => (1 / 2 : ℝ)) h A = A :=
+  cycle_fixed (Hh := Fin 1) (σ := fun _ _ => 1 / 2) (Y := 1) (by norm_num)
+    (fun _ => continuousOn_const) (fun _ _ _ => by norm_num)
+    (fun _ _ => by
+      rw [Fin.sum_univ_one]
+      norm_num)
+
+/-- NEGATIVE. The same constant saving rule raised to `2`: `hY`, `hσ`
+and `hσ0` are retained, but the named hypothesis `hσY` of
+`cycle_fixed` is dropped, and the conclusion fails. -/
+theorem cycle_fixed_hσY_drop_NEGATIVE :
+    (0 : ℝ) ≤ 1 ∧
+    (∀ h : Fin 1, ContinuousOn ((fun _ _ => (2 : ℝ)) h) (Icc 0 1)) ∧
+    (∀ h : Fin 1, ∀ A ∈ Icc (0 : ℝ) 1, 0 ≤ (fun _ _ => (2 : ℝ)) h A) ∧
+    ¬ (∀ A ∈ Icc (0 : ℝ) 1, ∑ h : Fin 1, (fun _ _ => (2 : ℝ)) h A ≤ 1) ∧
+    ¬ (∃ A ∈ Icc (0 : ℝ) 1, ∑ h : Fin 1, (fun _ _ => (2 : ℝ)) h A = A) := by
+  refine ⟨by norm_num, fun _ => continuousOn_const, fun _ _ _ => by norm_num,
+    fun hσY => ?_, fun hcon => ?_⟩
+  · have h := hσY 0 ⟨le_rfl, zero_le_one⟩
+    rw [Fin.sum_univ_one] at h
+    norm_num at h
+  · obtain ⟨A, hA, hfix⟩ := hcon
+    rw [Fin.sum_univ_one] at hfix
+    have hfix' : (2 : ℝ) = A := hfix
+    linarith [hA.2]
+
+
 end ForeseenSurplus
 
 end
@@ -128,3 +166,5 @@ end
 #print axioms ForeseenSurplus.opt_exists
 #print axioms ForeseenSurplus.opt_unique
 #print axioms ForeseenSurplus.cycle_fixed
+#print axioms ForeseenSurplus.cycle_fixed_witness
+#print axioms ForeseenSurplus.cycle_fixed_hσY_drop_NEGATIVE

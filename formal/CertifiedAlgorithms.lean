@@ -78,6 +78,70 @@ theorem bisection_width (w : ℝ) (n : ℕ) : width w n = w / 2 ^ n := by
 alias blackwell_258 := BellmanContraction.blackwell_fixed_point
 alias mdp_bellman_258 := BellmanContraction.mdp_bellman
 
+/-- Witness (Stage 1090): `certified_bounds` applied by name in the one-good
+model with input coefficient `1 / 2`, final demand `1`, true gross output `2`,
+lower certificate `1` and upper certificate `3`; every hypothesis, including
+productivity (the bundle `1` has input requirement `1 / 2`), is checked. -/
+theorem witness_certified_bounds :
+    (∀ g j : Fin 1, 0 ≤ (fun _ _ : Fin 1 => (1 / 2 : ℝ)) g j) ∧
+    Productive (fun _ _ : Fin 1 => (1 / 2 : ℝ)) ∧
+    (∀ g : Fin 1, (fun _ : Fin 1 => (2 : ℝ)) g =
+      mulVec (fun _ _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (2 : ℝ)) g +
+        (fun _ : Fin 1 => (1 : ℝ)) g) ∧
+    (∀ g : Fin 1, (fun _ : Fin 1 => (1 : ℝ)) g ≤
+      mulVec (fun _ _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) g +
+        (fun _ : Fin 1 => (1 : ℝ)) g) ∧
+    (∀ g : Fin 1, mulVec (fun _ _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (3 : ℝ)) g +
+        (fun _ : Fin 1 => (1 : ℝ)) g ≤ (fun _ : Fin 1 => (3 : ℝ)) g) ∧
+    (fun _ : Fin 1 => (1 : ℝ)) 0 ≤ (fun _ : Fin 1 => (2 : ℝ)) 0 ∧
+    (fun _ : Fin 1 => (2 : ℝ)) 0 ≤ (fun _ : Fin 1 => (3 : ℝ)) 0 := by
+  have hP : Productive (fun _ _ : Fin 1 => (1 / 2 : ℝ)) :=
+    ⟨fun _ => 1, fun _ => one_pos, fun g => by
+      simp only [mulVec, Fin.sum_univ_one]
+      norm_num⟩
+  have hx : ∀ g : Fin 1, (fun _ : Fin 1 => (2 : ℝ)) g =
+      mulVec (fun _ _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (2 : ℝ)) g +
+        (fun _ : Fin 1 => (1 : ℝ)) g := fun g => by
+    simp only [mulVec, Fin.sum_univ_one]
+    norm_num
+  have hlo : ∀ g : Fin 1, (fun _ : Fin 1 => (1 : ℝ)) g ≤
+      mulVec (fun _ _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) g +
+        (fun _ : Fin 1 => (1 : ℝ)) g := fun g => by
+    simp only [mulVec, Fin.sum_univ_one]
+    norm_num
+  have hup : ∀ g : Fin 1,
+      mulVec (fun _ _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (3 : ℝ)) g +
+        (fun _ : Fin 1 => (1 : ℝ)) g ≤ (fun _ : Fin 1 => (3 : ℝ)) g := fun g => by
+    simp only [mulVec, Fin.sum_univ_one]
+    norm_num
+  exact ⟨fun _ _ => by norm_num, hP, hx, hlo, hup,
+    certified_bounds (fun _ _ => by norm_num) hP hx hlo hup 0⟩
+
+/-- NEGATIVE (Stage 1090): dropping the single named hypothesis `hP`
+(`Productive A`) in the same one-good model breaks `certified_bounds`: with
+input coefficient `1` and final demand `0`, the output `0` satisfies the
+fixed-point equation and `1` passes both certificate checks, yet `1 ≤ 0`
+fails, so the pair does not bracket the output. -/
+theorem certified_bounds_NEGATIVE :
+    (∀ g j : Fin 1, 0 ≤ (fun _ _ : Fin 1 => (1 : ℝ)) g j) ∧
+    (∀ g : Fin 1, (fun _ : Fin 1 => (0 : ℝ)) g =
+      mulVec (fun _ _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ)) g +
+        (fun _ : Fin 1 => (0 : ℝ)) g) ∧
+    (∀ g : Fin 1, (fun _ : Fin 1 => (1 : ℝ)) g ≤
+      mulVec (fun _ _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) g +
+        (fun _ : Fin 1 => (0 : ℝ)) g) ∧
+    (∀ g : Fin 1, mulVec (fun _ _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) g +
+        (fun _ : Fin 1 => (0 : ℝ)) g ≤ (fun _ : Fin 1 => (1 : ℝ)) g) ∧
+    ¬ ((fun _ : Fin 1 => (1 : ℝ)) 0 ≤ (fun _ : Fin 1 => (0 : ℝ)) 0 ∧
+      (fun _ : Fin 1 => (0 : ℝ)) 0 ≤ (fun _ : Fin 1 => (1 : ℝ)) 0) := by
+  refine ⟨fun _ _ => by norm_num, fun g => ?_, fun g => ?_, fun g => ?_, by norm_num⟩
+  · simp only [mulVec, Fin.sum_univ_one]
+    norm_num
+  · simp only [mulVec, Fin.sum_univ_one]
+    norm_num
+  · simp only [mulVec, Fin.sum_univ_one]
+    norm_num
+
 end CertifiedAlgorithms
 
 #print axioms CertifiedAlgorithms.lower_certificate
@@ -85,3 +149,5 @@ end CertifiedAlgorithms
 #print axioms CertifiedAlgorithms.certified_bounds
 #print axioms CertifiedAlgorithms.iterate_lower
 #print axioms CertifiedAlgorithms.bisection_width
+#print axioms CertifiedAlgorithms.witness_certified_bounds
+#print axioms CertifiedAlgorithms.certified_bounds_NEGATIVE

@@ -19,8 +19,8 @@ so zero-knowledge privacy (Stage 1894), succinctness, prover cost
 and a concrete proof system under Stage 1896 assumptions are OPEN.
 This is independent verifiability, not yet a ZK inference proof.
 
-**Status: PARTIAL.** Counts 0/2/10 unchanged. No repo edit, push,
-merge, CI or publish.
+**Status: PARTIAL.** Counts 0/2/10 unchanged. Merged to main;
+not a tagged release.
 -/
 
 namespace VerifiableAI

@@ -19,3 +19,7 @@
 'IdentificationLimits.more_of_same_data_no_help' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IdentificationLimits.identification_not_estimation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IdentificationLimits.identification_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IdentificationLimits.witness_binding_share_one_backfill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IdentificationLimits.negative_binding_share_one_without_hbind_backfill' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

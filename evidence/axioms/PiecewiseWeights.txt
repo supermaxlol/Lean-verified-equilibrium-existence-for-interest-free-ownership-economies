@@ -22,3 +22,5 @@
 'PiecewiseWeights.debreu_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PiecewiseWeights.revealed_sign_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PiecewiseWeights.debreu_warp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PiecewiseWeights.debreu_piecewise_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PiecewiseWeights.debreu_piecewise_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

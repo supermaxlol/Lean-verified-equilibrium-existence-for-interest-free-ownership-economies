@@ -28,7 +28,7 @@ empirical boundary) with `ROIE_SPECIFICATION.md` entire (Section 12,
 - 1944 `aiExecutionCertificateCapstone1944_PARTIAL`: execution verified,
   assurance incomplete, factual truth not established — the verification
   legs 2037 specifies a case study over. No second model/verification system.
-- 1976 `materialPowerCapstone1976_PARTIAL`: compute/platform access,
+- 1976 `materialPowerCapstone1976_canonical_check_PARTIAL`: compute/platform access,
   critical dependency, title vs effective control — the infrastructure
   legs 2038 specifies a case study over. No second ownership/dependency system.
 - 1995 `biopoliticalPopulationPower1995_PARTIAL`: capability bound by the

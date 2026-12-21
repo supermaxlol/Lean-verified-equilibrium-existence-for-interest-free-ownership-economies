@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/TwoPeriodIssuance.lean`](../../formal/TwoPeriodIssuance.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 1 clean audit, no sorryAx).
+File: [`formal/TwoPeriodIssuance.lean`](../../formal/TwoPeriodIssuance.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx).
 
 Label: **proved**, under the assumptions below.
 
@@ -34,3 +34,21 @@ The OPEN items above are kept as originally written. Later stages settled them a
 
 - Closed by 584, 586: Gap B for every N, heterogeneous patience.
 - Nothing in this note stays OPEN.
+
+## Witness and NEGATIVE
+
+Witness: `unique_two_witness`.
+One household, weight `3 / 2`, patience `1`, `p = 2`, issuance `e = 1`,
+horizon `2`.
+Every headline hypothesis (`hπ`, `hb`, `hp`, `he`) is checked, and
+`unique_two` is applied by name.
+
+NEGATIVE: `unique_two_hp_drop_NEGATIVE`.
+The same model with `p = 1 / 2`, dropping the named hypothesis
+`hp : 1 < p`; `hπ`, `hb` and `he` are retained.
+The paths `ρ ≡ 1` and `ρ = (1, 1 / 4, 1 / 4)` both solve the system,
+so uniqueness fails.
+
+Limits: the witness has one household, so it does not exercise a
+heterogeneous patience profile; the headline itself is horizon `2`
+only, with general `N` closed later by stages 584 and 586 (above).

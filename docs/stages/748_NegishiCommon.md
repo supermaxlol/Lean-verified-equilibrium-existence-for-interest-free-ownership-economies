@@ -43,3 +43,7 @@ The OPEN items above are kept as originally written. Later stages settled them a
 
 - Partly closed by 749: heterogeneous beliefs (749); uniqueness OPEN (single issue: 752).
 - Whatever the list does not cover stays OPEN.
+
+## Witness / NEGATIVE backfill
+
+`a3_common_witness` applies `a3_common` by name in the one-household, one-issue, one-state model (`θ = K = 1`, `c = 0`, `π₀ = R = y = S = 1`). `a3_common_without_payoff_NEGATIVE` drops the named hypothesis `hpay` in the same model with `R = 0`: the reservation price is `0`, positive prices force holdings to `0` via the first-order equality, and the budget `q * u = 1` cannot hold. Qualified `#print axioms` lines for both are in the formal file. Note label PROVED already matched the formal header. This backfill was not compiled in this round (no local compile run) and the axiom-audit output is not in evidence here; the compiled status above refers to the pre-existing stage content.

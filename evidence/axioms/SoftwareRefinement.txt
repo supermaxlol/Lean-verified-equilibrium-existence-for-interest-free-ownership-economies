@@ -4,3 +4,5 @@
 'SoftwareRefinement.wfImpl_senior' depends on axioms: [propext, Quot.sound]
 'SoftwareRefinement.wf_example' does not depend on any axioms
 'SoftwareRefinement.mixQ_refines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SoftwareRefinement.witness_wfImpl_refinement' depends on axioms: [propext, Quot.sound]
+'SoftwareRefinement.wfImpl_senior_NEGATIVE' does not depend on any axioms

@@ -15,7 +15,9 @@
 'OutOfSampleEconomicValidation.split_accounting' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OutOfSampleEconomicValidation.output_prediction_error' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OutOfSampleEconomicValidation.benchmark_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OutOfSampleEconomicValidation.investment_and_share_prediction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OutOfSampleEconomicValidation.investment_and_share_prediction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'OutOfSampleEconomicValidation.downside_loss_prediction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OutOfSampleEconomicValidation.interval_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OutOfSampleEconomicValidation.tolerance_hit_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -23,14 +25,26 @@
 'OutOfSampleEconomicValidation.in_vs_out_sample_degradation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OutOfSampleEconomicValidation.robustness_and_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OutOfSampleEconomicValidation.sign_and_gap_prediction' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OutOfSampleEconomicValidation.joint_out_of_sample_conditions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OutOfSampleEconomicValidation.joint_out_of_sample_conditions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'OutOfSampleEconomicValidation.scale_and_units_validation' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OutOfSampleEconomicValidation.out_of_sample_economic_validation' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OutOfSampleEconomicValidation.calibration_test_overlap_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OutOfSampleEconomicValidation.benchmark_beats_model_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OutOfSampleEconomicValidation.interval_miss_and_coverage_shortfall_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OutOfSampleEconomicValidation.in_sample_perfection_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OutOfSampleEconomicValidation.cited_validation_legs_beside_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OutOfSampleEconomicValidation.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OutOfSampleEconomicValidation.out_of_sample_economic_validation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'OutOfSampleEconomicValidation.headlineWitnessRecord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OutOfSampleEconomicValidation.calibration_test_overlap_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OutOfSampleEconomicValidation.benchmark_beats_model_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OutOfSampleEconomicValidation.interval_miss_and_coverage_shortfall_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OutOfSampleEconomicValidation.in_sample_perfection_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OutOfSampleEconomicValidation.cited_validation_legs_beside_headline' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OutOfSampleEconomicValidation.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OutOfSampleEconomicValidation.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

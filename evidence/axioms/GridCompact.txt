@@ -13,3 +13,5 @@
 'GridCompact.grid_cluster' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GridCompact.grid_cluster_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GridCompact.grid_cluster_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridCompact.witness_grid_cluster' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridCompact.grid_cluster_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

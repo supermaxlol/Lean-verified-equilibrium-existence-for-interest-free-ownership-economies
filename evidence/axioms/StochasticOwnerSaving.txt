@@ -5,3 +5,4 @@
 'StochasticOwnerSaving.saving_share' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StochasticOwnerSaving.resources' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StochasticOwnerSaving.nonstochastic_kernel_euler_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticOwnerSaving.owner_euler_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

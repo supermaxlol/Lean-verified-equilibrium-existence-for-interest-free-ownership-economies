@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/ForwardVoting.lean`](../../formal/ForwardVoting.lean) (17 audited declarations; imports Mathlib, `VotedOwnership`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/ForwardVoting.lean`](../../formal/ForwardVoting.lean) (19 audited declarations; imports Mathlib, `VotedOwnership`). This backfill edit was not compiled and no CI verdict for it is in evidence; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
 
 Stage 882 let households vote on the issuance rule one date at a time. Each voter looked only at
 the next date. This stage lets voters judge a whole plan of rules `λ_0, λ_1, …` over any horizon.
@@ -32,3 +32,9 @@ never a household's strict favourite.
 ## Not claimed
 
 Voters who expect their own vote to change future votes strategically, and voting weights that change in ways the voter can exploit.
+
+## Witness and NEGATIVE (backfill)
+
+- `forward_prefers_lower_iff_witness` applies `forward_prefers_lower_iff` by name at two households (`Fin 2`), `γ = 1`, constant plans `l = 0` and `l' = 1`, unit weights, horizon `T = 1`, shares `![1, 0]` and household `1` below the equal share, and records the resulting strict preference for the lower plan.
+- `forward_prefers_lower_iff_NEGATIVE` drops the single named hypothesis `hγ` (`0 < γ`): the same model with `γ = 0`. With no issuance the rule cannot move shares, so both constant plans give household `1` the same forward value while it still starts below the equal share, and the stated equivalence is false.
+- Qualified `#print axioms` lines added for both (audited count 17 → 19). No existing statement was weakened or changed. **Label mismatch flagged:** the formal header carries no explicit `Status:` label, so the note label **PROVED** cannot be aligned to a formal-header label; it is left unchanged and not upgraded.

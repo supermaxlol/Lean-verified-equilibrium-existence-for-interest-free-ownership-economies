@@ -5,3 +5,6 @@
 'ContractFormation.forms_enforceable' does not depend on any axioms
 'ContractFormation.forms_example' depends on axioms: [propext]
 'ContractFormation.escrow_consent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContractFormation.forms_escrow_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContractFormation.forms_escrow_composition_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContractFormation.forms_escrow_composition_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -4,3 +4,5 @@
 'ManySaverConverge.converges' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ManySaverConverge.converges_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ManySaverConverge.three_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManySaverConverge.global_rate_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManySaverConverge.global_rate_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

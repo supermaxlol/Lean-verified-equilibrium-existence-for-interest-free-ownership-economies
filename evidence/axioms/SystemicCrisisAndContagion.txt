@@ -25,9 +25,14 @@
 'SystemicCrisisAndContagion.containment_policy_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SystemicCrisisAndContagion.feedback_rounds_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SystemicCrisisAndContagion.systemic_crisis_and_contagion' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SystemicCrisisAndContagion.local_solvency_not_system_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SystemicCrisisAndContagion.local_solvency_not_system_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'SystemicCrisisAndContagion.solvent_but_illiquid_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SystemicCrisisAndContagion.reserve_pool_aggregate_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SystemicCrisisAndContagion.cited_contagion_legs_beside_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SystemicCrisisAndContagion.cited_contagion_legs_beside_headline' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'SystemicCrisisAndContagion.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SystemicCrisisAndContagion.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SystemicCrisisAndContagion.headline_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -158,6 +158,122 @@ theorem portfolio_discount {π : Sx → ℝ} (hπ : ∀ s, 0 < π s) (hπ1 : ∑
   rw [hid] at htot
   linarith
 
+/-! ## Concrete witness and NEGATIVE
+
+Two states with beliefs `![1/2, 1/2]`, two projects: storage
+(index `0`, pays `1` in both states) and a risky project (index `1`,
+pays `![0, 2]`, joint failure in state `0`). The household holds
+`u = ![1, 1]` with savings `S = 1`, so wealth is `![1, 3]`. At
+`δ = 0` its KKT prices are `q = ![2/3, 1/3]`. The NEGATIVE keeps
+the same beliefs, payoffs, holdings and savings but takes
+`δ = -2`, dropping the named hypothesis `hδ : -1 < δ` of
+`worst_overweight`; its KKT prices are then `q = ![2/5, 3/5]`. -/
+
+/-- Non-vacuity witness. The concrete household satisfies
+`CrraOverlap.Kkt` at `δ = 0`, and `price_held`, `price_storage`,
+`price_measure`, `worst_overweight` and `portfolio_discount` are
+all applied by name. -/
+theorem price_held_witness :
+    ![2 / 3, 1 / 3] (1 : Fin 2)
+        = ∑ s : Fin 2, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s
+          * M (![1 / 2, 1 / 2] : Fin 2 → ℝ) 0
+            (fun s j => ![1, ![(0 : ℝ), 2] s] j) 1 ![1, 1] s
+          * (fun s j => ![1, ![(0 : ℝ), 2] s] j) s 1 ∧
+      ![2 / 3, 1 / 3] (0 : Fin 2)
+        = ∑ s : Fin 2, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s
+          * M (![1 / 2, 1 / 2] : Fin 2 → ℝ) 0
+            (fun s j => ![1, ![(0 : ℝ), 2] s] j) 1 ![1, 1] s ∧
+      ![2 / 3, 1 / 3] (1 : Fin 2)
+        = ![2 / 3, 1 / 3] (0 : Fin 2)
+          * ∑ s : Fin 2, Q (![1 / 2, 1 / 2] : Fin 2 → ℝ) 0
+              (fun s j => ![1, ![(0 : ℝ), 2] s] j) 1 ![1, 1] s
+            * (fun s j => ![1, ![(0 : ℝ), 2] s] j) s 1 ∧
+      (![1 / 2, 1 / 2] : Fin 2 → ℝ) (0 : Fin 2)
+        ≤ Q (![1 / 2, 1 / 2] : Fin 2 → ℝ) 0
+            (fun s j => ![1, ![(0 : ℝ), 2] s] j) 1 ![1, 1] 0 ∧
+      (1 : ℝ) ≤ (∑ s : Fin 2, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s
+          * M (![1 / 2, 1 / 2] : Fin 2 → ℝ) 0
+            (fun s j => ![1, ![(0 : ℝ), 2] s] j) 1 ![1, 1] s)
+        * ∑ s : Fin 2, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s
+          * W (fun s j => ![1, ![(0 : ℝ), 2] s] j) ![1, 1] s := by
+  have hπ : ∀ s : Fin 2, (0 : ℝ) < (![1 / 2, 1 / 2] : Fin 2 → ℝ) s :=
+    fun s => by fin_cases s <;> norm_num
+  have hπ1 : (∑ s : Fin 2, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s) = 1  := by norm_num [Fin.sum_univ_two]
+  have hk : Kkt (![1 / 2, 1 / 2] : Fin 2 → ℝ) 0
+      (fun s j => ![1, ![(0 : ℝ), 2] s] j) 1 ![2 / 3, 1 / 3] ![1, 1] := by
+    refine ⟨fun j => by fin_cases j <;> norm_num,
+      by simp [Fin.sum_univ_two]; norm_num,
+      fun s => by fin_cases s <;> norm_num [W, Fin.sum_univ_two],
+      fun j => by
+        fin_cases j <;>
+          norm_num [mrs, G, kw, pw, W, Fin.sum_univ_two],
+      fun j hj => by
+        fin_cases j <;>
+          norm_num [mrs, G, kw, pw, W, Fin.sum_univ_two]⟩
+  have hworst : ∀ s : Fin 2,
+      W (fun s j => ![1, ![(0 : ℝ), 2] s] j) ![1, 1] 0
+        ≤ W (fun s j => ![1, ![(0 : ℝ), 2] s] j) ![1, 1] s :=
+    fun s => by fin_cases s <;> norm_num [W, Fin.sum_univ_two]
+  exact ⟨price_held hk (by norm_num),
+    price_storage hk (fun s => rfl) (by norm_num),
+    price_measure hπ hπ1 one_pos hk (fun s => rfl) (by norm_num)
+      (by norm_num),
+    worst_overweight hπ hπ1 (by norm_num) one_pos hk hworst,
+    portfolio_discount hπ hπ1 (by norm_num) one_pos hk⟩
+
+/-- NEGATIVE. The same beliefs, payoffs, holdings and savings with
+`δ = -2`, dropping the named hypothesis `hδ : -1 < δ` of
+`worst_overweight`; the belief, savings, KKT (at the `δ = -2`
+prices `q = ![2/5, 3/5]`) and worst-state hypotheses are retained.
+The kernel is then `![1/5, 3/5]`, so `Q 0 = 1/4 < 1/2 = π 0`: the
+worst state is underweighted, and the overweighting conclusion
+fails. -/
+theorem worst_overweight_hδ_drop_NEGATIVE :
+    (∀ s : Fin 2, (0 : ℝ) < (![1 / 2, 1 / 2] : Fin 2 → ℝ) s) ∧
+      ((∑ s : Fin 2, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s) = 1) ∧
+      (0 : ℝ) < 1 ∧
+      Kkt (![1 / 2, 1 / 2] : Fin 2 → ℝ) (-2)
+        (fun s j => ![1, ![(0 : ℝ), 2] s] j) 1 ![2 / 5, 3 / 5] ![1, 1] ∧
+      (∀ s : Fin 2,
+        W (fun s j => ![1, ![(0 : ℝ), 2] s] j) ![1, 1] 0
+          ≤ W (fun s j => ![1, ![(0 : ℝ), 2] s] j) ![1, 1] s) ∧
+      ¬ (-1 : ℝ) < -2 ∧
+      ¬ (![1 / 2, 1 / 2] : Fin 2 → ℝ) (0 : Fin 2)
+        ≤ Q (![1 / 2, 1 / 2] : Fin 2 → ℝ) (-2)
+            (fun s j => ![1, ![(0 : ℝ), 2] s] j) 1 ![1, 1] 0 := by
+  have hpw : ∀ w : ℝ, 0 < w → pw (-2) w = w ^ 2 := by
+    intro w hw
+    rw [pw_rpow (-2) hw]
+    norm_num [Real.rpow_two]
+  have hW : ∀ s : Fin 2,
+      W (fun s j => ![1, ![(0 : ℝ), 2] s] j) ![1, 1] s = ![1, 3] s :=
+    fun s => by fin_cases s <;> norm_num [W, Fin.sum_univ_two]
+  have hk : Kkt (![1 / 2, 1 / 2] : Fin 2 → ℝ) (-2)
+      (fun s j => ![1, ![(0 : ℝ), 2] s] j) 1 ![2 / 5, 3 / 5] ![1, 1] := by
+    refine ⟨fun j => by fin_cases j <;> norm_num,
+      by simp [Fin.sum_univ_two]; norm_num,
+      fun s => by rw [hW s]; fin_cases s <;> norm_num,
+      fun j => by
+        fin_cases j <;>
+          simp only [mrs, G, kw, hW, Fin.sum_univ_two, Matrix.cons_val_zero ,
+            Matrix.cons_val_one] <;>
+          rw [hpw 1 one_pos, hpw 3 (by norm_num)] <;> norm_num,
+      fun j hj => by
+        fin_cases j <;>
+          simp only [mrs, G, kw, hW, Fin.sum_univ_two, Matrix.cons_val_zero ,
+            Matrix.cons_val_one] <;>
+          rw [hpw 1 one_pos, hpw 3 (by norm_num)] <;> norm_num⟩
+  have hQ : Q (![1 / 2, 1 / 2] : Fin 2 → ℝ) (-2)
+      (fun s j => ![1, ![(0 : ℝ), 2] s] j) 1 ![1, 1] 0 = 1 / 4 := by
+    unfold Q M G
+    simp only [hW, Fin.sum_univ_two, Matrix.cons_val_zero ,
+      Matrix.cons_val_one]
+    rw [hpw 1 one_pos, hpw 3 (by norm_num)]
+    norm_num
+  refine ⟨fun s => by fin_cases s <;> norm_num, by norm_num [Fin.sum_univ_two], one_pos, hk,
+    fun s => by rw [hW 0, hW s]; fin_cases s <;> norm_num,
+    by norm_num, by rw [hQ]; norm_num⟩
+
 end HeteroFailurePricing
 
 end
@@ -166,3 +282,5 @@ end
 #print axioms HeteroFailurePricing.price_measure
 #print axioms HeteroFailurePricing.worst_overweight
 #print axioms HeteroFailurePricing.portfolio_discount
+#print axioms HeteroFailurePricing.price_held_witness
+#print axioms HeteroFailurePricing.worst_overweight_hδ_drop_NEGATIVE

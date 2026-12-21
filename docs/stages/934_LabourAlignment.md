@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/LabourAlignment.lean`](../../formal/LabourAlignment.lean) (3 audited declarations; imports Mathlib, `LabourIssuance`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/LabourAlignment.lean`](../../formal/LabourAlignment.lean) (5 audited declarations; imports Mathlib, `LabourIssuance`). This backfill edit was not compiled and no CI verdict for it is in evidence; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
 
 Combine Stage 925 (household `i` earns `ℓ_i w`) with Stage 929 (issuance weighted by `ℓ`). In the
 single-saver state:
@@ -19,3 +19,10 @@ issuance allocates ownership, and only the weight is shared.
 ## Not claimed
 
 Labour supply chosen by households.
+
+## Backfill witness and NEGATIVE
+
+- `floor_is_income_share_witness` applies `floor_is_income_share` by name at `I = Fin 2`, `γ = 1`, `λ = 1 / 2`, `w = 2`, equal labour weights `ℓ = fun _ => 1 / 2`, saver `i0 = 0`, household `i = 1`.
+- `floor_is_income_share_NEGATIVE` drops the single named hypothesis `hsum` in the same model with labour weights `ℓ = fun _ => 1 / 4` (so `∑ j, ℓ j = 1 / 2 ≠ 1`); household `1` holds `1 / 16`, not the `1 / 8` of the income-share formula, so the conclusion fails.
+- Audited count 3 → 5, with qualified `#print axioms` lines for both new declarations. No existing statement was changed or weakened.
+- Label mismatch flagged: the formal header states no PROVED/PARTIAL label, while this note keeps PROVED; the label is not upgraded. Not compiled in this evidence; no CI verdict.

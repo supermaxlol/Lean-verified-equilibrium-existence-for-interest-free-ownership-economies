@@ -21,3 +21,10 @@ The OPEN items above are kept as originally written. Later stages settled them a
 
 - Closed by 741, 743: closed form replaced by limit theorem (closed form: none expected).
 - Nothing in this note stays OPEN.
+
+## Witness / NEGATIVE backfill (check-first)
+
+Label aligned to the file header: PARTIAL (this note already said PARTIAL; no mismatch, no label upgrade).
+`Bm_bounds_witness` applies `Bm_bounds` by name with two states, `M e f = (1 / 2) * ((f 0 + f 1) / 2)`, `alo = 1 / 4`, `ahi = 3 / 4` at `n = 2`, and `Bm_exact` by name with `a = 1 / 2`: `Bm M 2 0 = 7 / 4`, between `21 / 16` and `37 / 16`.
+`Bm_bounds_without_upper_NEGATIVE` drops the named hypothesis `hhi` (upper bound on constants) in the same model with `ahi = 1 / 4` (monotonicity and the lower bound with `alo = 0` retained; `M e (fun _ => 1) = 1 / 2 > 1 / 4`); the upper geometric bound fails, `7 / 4 > 21 / 16`.
+Added this round; no CI compile or axiom-audit output for these new declarations is in evidence yet (the qualified `#print axioms` audits for both are in the file, their output is not yet in evidence).

@@ -9,3 +9,5 @@
 'OperatorCapacityInvestment.tied_input_blocks_investment' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OperatorCapacityInvestment.monopoly_degenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OperatorCapacityInvestment.price_given_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatorCapacityInvestment.witness1161_symmetric_nash' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatorCapacityInvestment.negative1161_dropping_hn' depends on axioms: [propext, Classical.choice, Quot.sound]

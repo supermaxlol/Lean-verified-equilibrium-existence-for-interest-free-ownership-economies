@@ -110,3 +110,28 @@ above/votedRule/equal_part_positive/Simplex`,
 PatienceVote`, `OwnershipShareMap.shareSuccessor/
 lamUsed_agreement`, `FixedPointToolkit.brouwer_interface`.
 Manifest/lakefile/axiom-log entries follow CI confirmation.
+
+## Backfill witness and NEGATIVE
+
+Check-first: the pair was not present in strict form.
+`governance_witness_fin3` computed the Fin 3 model but did not
+apply `governance_fixed_point_iff` by name, and
+`pure_fixed_point_may_not_exist` is a Fin 2 non-existence
+exhibit, not a same-model drop of one named hypothesis.
+Added `governance_fixed_point_headline_witness`: same Fin 3
+model (`β = ![5/6, 1/2, 1/2]`, `γ = 36/19`, `lo = 0`,
+`ss = ![2/5, 3/10, 3/10]`), grant-split uniqueness from
+Stage 992 `exists_unique_fixed`, existence and uniqueness
+conclusions from `governance_fixed_point_iff` applied by name,
+vote inequality `2/5 < 3/5` exported. Added
+`governance_fixed_point_huneq_drop_NEGATIVE`: same Fin 3
+model, same `γ` and `lo`, patience equalised to
+`![1/2, 1/2, 1/2]`, grant split `![1/3, 1/3, 1/3]`; `hγ`,
+`hlo0`, `hlo1`, `hβ`, `hss`, `hfix` and `huniq` all hold and
+are exported, only `huneq : ∃ i j, β i ≠ β j` fails, and the
+headline conclusion fails with it — `above = below = 0` yet
+the uniform split is an interior endogenous-rule steady
+state, so the iff is false there. Unequal patience is
+essential to the characterisation, not a proof artefact.
+Label remains PARTIAL; no upgrade, no weakening. Not compiled
+in this round; CI is the verdict.

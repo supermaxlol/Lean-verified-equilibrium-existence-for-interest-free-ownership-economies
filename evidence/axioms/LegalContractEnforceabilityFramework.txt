@@ -11,23 +11,53 @@
 'LegalContractEnforceabilityFramework.limitationRemaining' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LegalContractEnforceabilityFramework.unsecuredPart' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LegalContractEnforceabilityFramework.witnessSystem' depends on axioms: [propext, Classical.choice, Quot.sound]
-'LegalContractEnforceabilityFramework.recognition_and_documentation' depends on axioms: [propext, Classical.choice, Quot.sound]
-'LegalContractEnforceabilityFramework.secured_unsecured_and_collateral' depends on axioms: [propext, Classical.choice, Quot.sound]
-'LegalContractEnforceabilityFramework.priority_and_residual_assets' depends on axioms: [propext, Classical.choice, Quot.sound]
-'LegalContractEnforceabilityFramework.judgment_collection_shortfall' depends on axioms: [propext, Classical.choice, Quot.sound]
-'LegalContractEnforceabilityFramework.enforcement_cost_and_net_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
-'LegalContractEnforceabilityFramework.escrow_release_and_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
-'LegalContractEnforceabilityFramework.limitation_and_appeal_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegalContractEnforceabilityFramework.recognition_and_documentation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LegalContractEnforceabilityFramework.secured_unsecured_and_collateral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LegalContractEnforceabilityFramework.priority_and_residual_assets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LegalContractEnforceabilityFramework.judgment_collection_shortfall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LegalContractEnforceabilityFramework.enforcement_cost_and_net_recovery' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LegalContractEnforceabilityFramework.escrow_release_and_reserve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LegalContractEnforceabilityFramework.limitation_and_appeal_windows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'LegalContractEnforceabilityFramework.guarantee_and_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
-'LegalContractEnforceabilityFramework.settlement_vs_enforcement' depends on axioms: [propext, Classical.choice, Quot.sound]
-'LegalContractEnforceabilityFramework.enforceability_criteria' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegalContractEnforceabilityFramework.settlement_vs_enforcement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LegalContractEnforceabilityFramework.enforceability_criteria' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'LegalContractEnforceabilityFramework.joint_legal_route' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LegalContractEnforceabilityFramework.scale_and_units_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
-'LegalContractEnforceabilityFramework.legal_contract_enforceability_framework' depends on axioms: [propext, Classical.choice, Quot.sound]
-'LegalContractEnforceabilityFramework.recognition_gap_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
-'LegalContractEnforceabilityFramework.collateral_and_priority_shortfall_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
-'LegalContractEnforceabilityFramework.enforcement_costs_exceed_recovery_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
-'LegalContractEnforceabilityFramework.limitation_and_appeal_expired_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
-'LegalContractEnforceabilityFramework.cited_legal_legs_beside_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegalContractEnforceabilityFramework.legal_contract_enforceability_framework' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LegalContractEnforceabilityFramework.recognition_gap_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LegalContractEnforceabilityFramework.collateral_and_priority_shortfall_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LegalContractEnforceabilityFramework.enforcement_costs_exceed_recovery_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LegalContractEnforceabilityFramework.limitation_and_appeal_expired_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LegalContractEnforceabilityFramework.cited_legal_legs_beside_headline' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'LegalContractEnforceabilityFramework.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LegalContractEnforceabilityFramework.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

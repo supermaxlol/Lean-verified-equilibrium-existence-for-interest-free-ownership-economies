@@ -97,6 +97,16 @@ before any optimum is reached.
   (`reserve_cannot_fund_persistent_shortfall`). Retention reallocates
   receipts across dates; it does not create them.
 
+- Backfill witness/NEGATIVE (added in this round, not compiled here;
+  CI confirmation pending): `optimal_retention_exists_witness` applies
+  `optimal_retention_exists` by name at `κ = 1 / 2`, `I = 4`, `T = 4`
+  with all five hypotheses checked;
+  `optimal_retention_exists_NEGATIVE_dropping_hTI` drops the named
+  hypothesis `hTI : T * κ ≤ I` in the same model with `T = 12`, where
+  `best (1 / 2) 4 12 = -1 / 3` is no retention policy's payout share.
+  Status stays PARTIAL; no label upgrade. 13 declarations, each with
+  `#print axioms`.
+
 ## Supplied versus derived
 
 Supplied: objective (welfare target `T` against median-owner vote),

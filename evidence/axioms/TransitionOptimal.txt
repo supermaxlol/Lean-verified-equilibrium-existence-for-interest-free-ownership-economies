@@ -2,3 +2,5 @@
 'TransitionOptimal.log_diff_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TransitionOptimal.gain_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TransitionOptimal.gain_le_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransitionOptimal.gain_le_tail_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransitionOptimal.gain_le_tail_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

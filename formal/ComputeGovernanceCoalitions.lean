@@ -105,6 +105,22 @@ link, and the core boundary.
   quota `1/2` today and is not decisive at some later date under
   patience `![1, 2]` and full sale.
 
+**Strict witness/NEGATIVE (backfill, not compiled in this round; no
+CI verdict in evidence).** `headline_witness` applies
+`blocking_characterisation` by name at weights `![3, 2, 3]`, quota
+`1 / 2` and coalition `{0, 1}`: its weight `5` is at least
+`(1 - 1 / 2) * 8 = 4`, so it blocks, and by monotonicity so does
+the whole electorate. `hw_drop_NEGATIVE` flips the middle weight's
+sign to `![3, -2, 3]`, dropping the single named hypothesis `hw`
+(`∀ i, 0 ≤ w i`): `{0}` blocks (complement weight `1`, total `4`,
+decisiveness threshold `2`) but the larger coalition `{0, 1}` does
+not (complement `{2}` has weight `3 > 2`), so blocking is not
+monotone without non-negative weights — the characterisation leg
+itself needs no such hypothesis, as noted below. This is a third
+NEGATIVE boundary, after `blocking_minority_veto` and
+`coalition_not_stable`. Declarations 13 before, 17 after
+(5 definitions, 12 theorems); label remains PARTIAL.
+
 **Built on.** `VotingPower` (Stage 1081: `weight`, `Decisive`,
 `quota_proper`, `single_decisive_iff`, `complement_blocks`,
 `decisive_mono`); `UnequalPatienceComputeGE` (Stage 1181: `sharePath`,
@@ -683,6 +699,67 @@ theorem retaken_vote_coalition_capture [Nonempty ι]
     have hsimp := (hpath t).1
     exact ((concentration_power_link hsimp.1 hsimp.2).1 q i).mpr ht
 
+/-- Concrete weights for the strict witness: three owners with
+weights `3`, `2`, `3`. -/
+def witnessWeights : Fin 3 → ℝ := ![3, 2, 3]
+
+/-- Same weights with the middle sign flipped, dropping the named
+hypothesis `hw` (`∀ i, 0 ≤ w i`). -/
+def witnessWeightsNeg : Fin 3 → ℝ := ![3, -2, 3]
+
+/-- **Strict witness.** The headline `blocking_characterisation`
+applied by name at `witnessWeights`, quota `1 / 2` and coalition
+`{0, 1}`: weight `5` is at least `(1 - 1 / 2) * 8`, so the
+coalition blocks, and by monotonicity so does the whole
+electorate. -/
+theorem headline_witness :
+    Blocking witnessWeights (1 / 2) {0, 1} ∧
+      Blocking witnessWeights (1 / 2) Finset.univ ∧
+      (1 - (1 / 2 : ℝ)) * weight witnessWeights Finset.univ
+        ≤ weight witnessWeights {0, 1} := by
+  have hw : ∀ i, 0 ≤ witnessWeights i := by
+    intro i
+    fin_cases i <;> norm_num [witnessWeights]
+  have h := blocking_characterisation (w := witnessWeights)
+    (q := (1 / 2 : ℝ)) (S := {0, 1}) hw
+  have hle : (1 - (1 / 2 : ℝ)) * weight witnessWeights Finset.univ
+      ≤ weight witnessWeights {0, 1} := by
+    norm_num [witnessWeights, weight, Fin.sum_univ_three]
+  exact ⟨h.1.mpr hle,
+    h.2.1 Finset.univ (Finset.subset_univ _) (h.1.mpr hle), hle⟩
+
+/-- **Strict NEGATIVE.** Same weights as `headline_witness` with
+the middle sign flipped, dropping the single named hypothesis `hw`
+(`∀ i, 0 ≤ w i`): `{0}` blocks but the larger coalition `{0, 1}`
+does not, so blocking monotonicity fails without non-negative
+weights. -/
+theorem hw_drop_NEGATIVE :
+    ¬ (∀ i, 0 ≤ witnessWeightsNeg i) ∧
+      Blocking witnessWeightsNeg (1 / 2) {0} ∧
+      ¬ Blocking witnessWeightsNeg (1 / 2) {0, 1} ∧
+      ({0} : Finset (Fin 3)) ⊆ {0, 1} := by
+  have huniv : weight witnessWeightsNeg Finset.univ = 4 := by
+    norm_num [witnessWeightsNeg, weight, Fin.sum_univ_three]
+  have hcompl0 : weight witnessWeightsNeg ({0} : Finset (Fin 3))ᶜ
+      = 1 := by
+    rw [show ({0} : Finset (Fin 3))ᶜ = {1, 2} from by decide]
+    norm_num [witnessWeightsNeg, weight]
+  have hcompl01 : weight witnessWeightsNeg ({0, 1} : Finset (Fin 3))ᶜ
+      = 3 := by
+    rw [show ({0, 1} : Finset (Fin 3))ᶜ = {2} from by decide]
+    norm_num [witnessWeightsNeg, weight]
+  refine ⟨fun hw => ?_, ?_, ?_, by decide⟩
+  · have h1 := hw 1
+    norm_num [witnessWeightsNeg] at h1
+  · unfold Blocking Decisive
+    rw [huniv, hcompl0]
+    norm_num
+  · intro hblock
+    apply hblock
+    unfold Decisive
+    rw [huniv, hcompl01]
+    norm_num
+
 #print axioms ComputeGovernanceCoalitions.Blocking
 #print axioms ComputeGovernanceCoalitions.MinimalWinning
 #print axioms ComputeGovernanceCoalitions.decisiveAt
@@ -696,5 +773,9 @@ theorem retaken_vote_coalition_capture [Nonempty ι]
 #print axioms ComputeGovernanceCoalitions.coalition_not_stable_aux
 #print axioms ComputeGovernanceCoalitions.coalition_not_stable
 #print axioms ComputeGovernanceCoalitions.retaken_vote_coalition_capture
+#print axioms ComputeGovernanceCoalitions.witnessWeights
+#print axioms ComputeGovernanceCoalitions.witnessWeightsNeg
+#print axioms ComputeGovernanceCoalitions.headline_witness
+#print axioms ComputeGovernanceCoalitions.hw_drop_NEGATIVE
 
 end ComputeGovernanceCoalitions

@@ -1,5 +1,6 @@
 'CountervailingPower.respected_fields_visible' depends on axioms: [propext, Quot.sound]
-'CountervailingPower.publicInformationAndDataRights2027_PARTIAL' depends on axioms: [propext]
+'CountervailingPower.publicInformationAndDataRights2027_canonical_check_PARTIAL' depends on axioms: [propext]
+'CountervailingPower.publicInformationAndDataRights2027_PARTIAL' depends on axioms: [propext, Quot.sound]
 'CountervailingPower.witness_2027' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CountervailingPower.data_rights_leg_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CountervailingPower.data_rights_not_supplied_hollow' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -6,3 +6,5 @@
 'ConcaveRevealed.concave' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ConcaveRevealed.continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ConcaveRevealed.decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConcaveRevealed.decomposition_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConcaveRevealed.decomposition_without_walras_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

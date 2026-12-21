@@ -1,3 +1,5 @@
 'EISMarket.feq_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EISMarket.bang_per_buck' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EISMarket.market_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EISMarket.market_step_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EISMarket.market_step_hbox_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

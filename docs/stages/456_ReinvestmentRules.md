@@ -21,3 +21,5 @@ File: [`formal/ReinvestmentRules.lean`](../../formal/ReinvestmentRules.lean). St
 ## Open
 - Productivities that respond to the rule.
 - Welfare over infinitely many cycles with this feedback.
+
+Four tests: `next_le_max_witness` applies `next_le_max` and `max_attains` at productivities `(2,1)`, payout `(3,1)`, total `4`: next resources are `7`, below the attained maximum `8`. `next_le_max_NEGATIVE` keeps that model and drops the named hypothesis `hM` (`∀ i, m i ≤ M`) with `M=1`, where `7 > 4`. Composition: the pro-rata/equal rules compared in `tradeoff_example` are stage 432's rules from `GovernanceWelfare`. Hollow: `7` and `8` are computed, so the bound is not a supplied field.

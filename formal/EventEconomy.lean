@@ -103,6 +103,94 @@ theorem paid_without_reach_NEGATIVE :
   rw [hpay, hfin] at h
   norm_num at h
 
+/-- Witness (Stage 1100): `institutional_and_network_bundle` applied by name.
+The state recognises, finalises and pays event `0` (reached by recognise,
+finalise and pay steps from `init`); the book has one contract paying one
+unit on that event; one good with input coefficient `1 / 2`, margin
+`π = 0`, wage `1`, labour coefficient `1` and final demand `1`. Every
+hypothesis, including reachability and both productivity conditions, is
+checked at these parameters, and the paid total is `1`. -/
+theorem witness_institutional_and_network_bundle :
+    ((payable ([⟨(), (), (), 1⟩] : List (Contract Unit Unit))
+          ([⟨0, 0, ()⟩] : List (Event Unit)) ({0} : Finset ℕ) ≤
+        payable ([⟨(), (), (), 1⟩] : List (Contract Unit Unit))
+          ([⟨0, 0, ()⟩] : List (Event Unit)) ({0} : Finset ℕ) ∧
+      payable ([⟨(), (), (), 1⟩] : List (Contract Unit Unit))
+          ([⟨0, 0, ()⟩] : List (Event Unit)) ({0} : Finset ℕ) ≤
+        payable ([⟨(), (), (), 1⟩] : List (Contract Unit Unit))
+          ([⟨0, 0, ()⟩] : List (Event Unit)) ({0} : Finset ℕ) ∧
+      (∀ i ∈ ({0} : Finset ℕ), (fun _ => True) i) ∧
+      Disjoint (∅ : Finset ℕ) ({0} : Finset ℕ)) ∧
+    ((∃! x : Unit → ℝ, (∀ g, 0 ≤ x g) ∧
+        ∀ g, x g = mulVec (fun _ _ : Unit => (1 / 2 : ℝ)) x g +
+          (fun _ : Unit => (1 : ℝ)) g) ∧
+      ∃ p : Unit → ℝ, (∀ j, 0 ≤ p j) ∧
+        ∀ j, p j = (1 + (0 : ℝ)) * vecMul p (fun _ _ : Unit => (1 / 2 : ℝ)) j +
+          1 * (fun _ : Unit => (1 : ℝ)) j)) ∧
+    payable ([⟨(), (), (), 1⟩] : List (Contract Unit Unit))
+        ([⟨0, 0, ()⟩] : List (Event Unit)) ({0} : Finset ℕ) = 1 := by
+  have hs : Reach (fun _ => True) (fun _ => True) (fun _ => True)
+      (⟨{0}, {0}, ∅, {0}⟩ : St) := by
+    refine Reach.step (s := (⟨{0}, {0}, ∅, ∅⟩ : St))
+      (t := (⟨{0}, {0}, ∅, {0}⟩ : St))
+      (Reach.step (s := (⟨{0}, ∅, ∅, ∅⟩ : St)) (t := (⟨{0}, {0}, ∅, ∅⟩ : St))
+        (Reach.step (s := DisputeFinality.init) (t := (⟨{0}, ∅, ∅, ∅⟩ : St))
+          Reach.init ?_) ?_) ?_
+    · exact Step.recognise DisputeFinality.init 0 True.intro
+        (by simp [DisputeFinality.init]) (by simp [DisputeFinality.init])
+    · exact Step.finalise (⟨{0}, ∅, ∅, ∅⟩ : St) 0 (by simp) True.intro
+    · exact Step.pay (⟨{0}, {0}, ∅, ∅⟩ : St) 0 (by simp) (by simp)
+  have hP : Productive (fun _ _ : Unit => (1 / 2 : ℝ)) :=
+    ⟨fun _ => 1, fun _ => one_pos, fun g => by
+      simp only [mulVec, Finset.univ_unique, Finset.sum_singleton]
+      norm_num⟩
+  have hPπ : Productive
+      (fun j g : Unit => (1 + (0 : ℝ)) * (fun _ _ : Unit => (1 / 2 : ℝ)) g j) :=
+    ⟨fun _ => 1, fun _ => one_pos, fun g => by
+      simp only [mulVec, Finset.univ_unique, Finset.sum_singleton]
+      norm_num⟩
+  refine ⟨institutional_and_network_bundle
+    (A := fun _ _ : Unit => (1 / 2 : ℝ)) (π := 0) (w := 1)
+    (l := fun _ : Unit => (1 : ℝ)) (c := fun _ : Unit => (1 : ℝ))
+    hs ([⟨(), (), (), 1⟩] : List (Contract Unit Unit))
+    ([⟨0, 0, ()⟩] : List (Event Unit))
+    (fun _ _ => by norm_num) hP (by norm_num) hPπ (by norm_num)
+    (fun _ => by norm_num) (fun _ => by norm_num), by decide⟩
+
+/-- NEGATIVE (Stage 1100): dropping the single named hypothesis `hs`
+(reachability) in the same model breaks the first conjunct of
+`institutional_and_network_bundle`: with the same contract, event and
+network parameters (non-negativity and both productivity conditions still
+hold), a state that pays event `0` without finalising it has paid total
+`1` exceeding final total `0`, and that state is not reachable. -/
+theorem institutional_and_network_bundle_NEGATIVE :
+    (∀ g j : Unit, 0 ≤ (fun _ _ : Unit => (1 / 2 : ℝ)) g j) ∧
+    Productive (fun _ _ : Unit => (1 / 2 : ℝ)) ∧
+    Productive
+      (fun j g : Unit => (1 + (0 : ℝ)) * (fun _ _ : Unit => (1 / 2 : ℝ)) g j) ∧
+    ¬ Reach (fun _ => True) (fun _ => True) (fun _ => True)
+        (⟨∅, ∅, ∅, {0}⟩ : St) ∧
+    ¬ (payable ([⟨(), (), (), 1⟩] : List (Contract Unit Unit))
+          ([⟨0, 0, ()⟩] : List (Event Unit)) ({0} : Finset ℕ) ≤
+        payable ([⟨(), (), (), 1⟩] : List (Contract Unit Unit))
+          ([⟨0, 0, ()⟩] : List (Event Unit)) (∅ : Finset ℕ)) := by
+  have hpay : payable ([⟨(), (), (), 1⟩] : List (Contract Unit Unit))
+        ([⟨0, 0, ()⟩] : List (Event Unit)) ({0} : Finset ℕ) = 1 := by
+    decide
+  have hfin : payable ([⟨(), (), (), 1⟩] : List (Contract Unit Unit))
+        ([⟨0, 0, ()⟩] : List (Event Unit)) (∅ : Finset ℕ) = 0 := by
+    decide
+  refine ⟨fun _ _ => by norm_num,
+    ⟨fun _ => 1, fun _ => one_pos, fun g => by
+      simp only [mulVec, Finset.univ_unique, Finset.sum_singleton]
+      norm_num⟩,
+    ⟨fun _ => 1, fun _ => one_pos, fun g => by
+      simp only [mulVec, Finset.univ_unique, Finset.sum_singleton]
+      norm_num⟩,
+    fun hs => ?_, by rw [hpay, hfin]; norm_num⟩
+  obtain ⟨-, hpf, -, -⟩ := reach_inv hs
+  exact (by simp : (0 : ℕ) ∉ (∅ : Finset ℕ)) (hpf (by simp))
+
 end EventEconomy
 
 #print axioms EventEconomy.paid_without_reach_NEGATIVE
@@ -110,3 +198,5 @@ end EventEconomy
 #print axioms EventEconomy.payable_mono
 #print axioms EventEconomy.institutional_consistent
 #print axioms EventEconomy.institutional_and_network_bundle
+#print axioms EventEconomy.witness_institutional_and_network_bundle
+#print axioms EventEconomy.institutional_and_network_bundle_NEGATIVE

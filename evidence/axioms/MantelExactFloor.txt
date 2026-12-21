@@ -42,3 +42,5 @@
 'MantelExactFloor.mantel_exact_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MantelExactFloor.floor_of_Mbd' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MantelExactFloor.floor_sum_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MantelExactFloor.witness_mantel_exact_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MantelExactFloor.mantel_exact_floor_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

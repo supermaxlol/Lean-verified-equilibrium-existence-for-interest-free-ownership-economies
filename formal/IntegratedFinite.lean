@@ -30,8 +30,10 @@ shares `x_t` such that, at every date `t ≤ T`,
 and at every date `t < T`,
 
 * capital accumulates, `K_{t+1} = s Y_t + (1 - δ) K_t`,
-* the issuance rate finances investment at the unit price, `γ_t = issueRate δ K_t I_t` with
-  `I_t = K_{t+1} - (1 - δ) K_t` (Stage 1012),
+* the issuance rate finances investment at the unit price, `Finances δ K_t I_t γ_t`, that is
+  `(1 - δ) K_t γ_t = I_t`, with `I_t = K_{t+1} - (1 - δ) K_t` (Stage 1012). The definition
+  carries the financing equation, not the quotient `γ_t = issueRate δ K_t I_t`, so it stays
+  meaningful at `δ = 1`; `issue_eq_issueRate` recovers the quotient form under `δ < 1`.
 * shares follow the many-saver map, `x_{t+1} = stepK γ_t λ κ x_t` (Stage 1013).
 
 **Results.**
@@ -84,9 +86,18 @@ structure FiniteEq (μ m φ κ : I → ℝ) (A α s δ lam : ℝ) (T : ℕ) (K L
   wage_eq : ∀ t ≤ T, w t = wage A α (K t) (L t)
   rent_eq : ∀ t ≤ T, r t = rent A α (K t) (L t)
   accum : ∀ t < T, K (t + 1) = s * output A α (K t) (L t) + (1 - δ) * K t
-  issue : ∀ t < T, γ t = issueRate δ (K t) (invest δ (K t) (K (t + 1)))
+  issue : ∀ t < T, Finances δ (K t) (invest δ (K t) (K (t + 1))) (γ t)
   shares : ∀ t < T, x (t + 1) = stepK (γ t) lam κ (x t)
   simplex : ∀ t ≤ T, Simplex (x t)
+
+/-- **Bridge to the quotient form.** Under `δ < 1`, an equilibrium's issuance rate is
+the issue rate of Stage 1012. This is the only place the division is reintroduced. -/
+theorem issue_eq_issueRate {μ m φ κ : I → ℝ} {A α s δ lam : ℝ} {T : ℕ}
+    {K L w r γ : ℕ → ℝ} {ℓ x : ℕ → I → ℝ} (hδ1 : δ < 1)
+    (E : FiniteEq μ m φ κ A α s δ lam T K L w r γ ℓ x) {t : ℕ} (ht : t < T) :
+    γ t = issueRate δ (K t) (invest δ (K t) (K (t + 1))) :=
+  (eq_issueRate_iff δ (K t) (invest δ (K t) (K (t + 1))) (γ t) hδ1
+    (E.K_pos t ht.le)).2 (E.issue t ht)
 
 /-! ## The constructed path -/
 
@@ -166,7 +177,7 @@ theorem path_eq [Nonempty I] (H : Hyp μ m φ A α i0) (hs : 0 < s) (hδ : 0 < �
   wage_eq _ _ := rfl
   rent_eq _ _ := rfl
   accum t _ := Kp_succ t
-  issue _ _ := rfl
+  issue t _ := finances_issueRate δ _ _ hδ1 (Kp_pos H hs hδ hδ1.le h0 t)
   shares _ _ := rfl
   simplex t _ := sharePath_simplex _ lam κ x0 (fun t => (γp_pos H hs hδ hδ1 h0 t).le) hl0 hl1 hκ
     hx0 t
@@ -191,7 +202,8 @@ theorem L_eq_Leq {T : ℕ} {K L w r γ : ℕ → ℝ} {ℓ x : ℕ → I → ℝ
 
 /-- **Every equilibrium with the same start is the constructed one.** -/
 theorem unique {T : ℕ} {K L w r γ : ℕ → ℝ} {ℓ x : ℕ → I → ℝ} {x0 : I → ℝ}
-    (H : Hyp μ m φ A α i0) (E : FiniteEq μ m φ κ A α s δ lam T K L w r γ ℓ x)
+    (H : Hyp μ m φ A α i0) (hδ1 : δ < 1)
+    (E : FiniteEq μ m φ κ A α s δ lam T K L w r γ ℓ x)
     (hK0 : K 0 = K0) (hx0 : x 0 = x0) :
     (∀ t ≤ T, K t = Kp μ m φ A α s δ K0 t ∧ L t = Lp μ m φ A α s δ K0 t ∧
       w t = wp μ m φ A α s δ K0 t ∧ r t = rp μ m φ A α s δ K0 t ∧
@@ -216,7 +228,7 @@ theorem unique {T : ℕ} {K L w r γ : ℕ → ℝ} {ℓ x : ℕ → I → ℝ} 
     rw [E.wage_eq t ht, hKx t ht, hL t ht]
     rfl
   have hγ : ∀ t < T, γ t = γp μ m φ A α s δ K0 t := fun t ht => by
-    rw [E.issue t ht, hKx t ht.le, hKx (t + 1) ht]
+    rw [issue_eq_issueRate hδ1 E ht, hKx t ht.le, hKx (t + 1) ht]
     rfl
   have hxx : ∀ t ≤ T, x t = xp μ m φ κ A α s δ lam K0 x0 t := by
     intro t
@@ -250,7 +262,7 @@ theorem exists_unique [Nonempty I] (H : Hyp μ m φ A α i0) (hs : 0 < s) (hδ :
           x t = xp μ m φ κ A α s δ lam K0 x0 t :=
   ⟨⟨_, _, _, _, _, _, _, path_eq H hs hδ hδ1 hl0 hl1 hκ h0 hx0 T, rfl, rfl⟩,
     fun _ _ _ _ _ _ _ E hK0 hx t ht =>
-      let h := (unique H E hK0 hx).1 t ht
+      let h := (unique H hδ1 E hK0 hx).1 t ht
       ⟨h.1, h.2.1, h.2.2.2.2.2⟩⟩
 
 /-! ## Properties of an equilibrium -/
@@ -282,15 +294,15 @@ theorem goods_clear (E : FiniteEq μ m φ κ A α s δ lam T K L w r γ ℓ x) {
   rw [invest_eq_of E ht]
   ring
 
-/-- **The units sold raise the investment.** -/
-theorem financed (hδ1 : δ < 1) (E : FiniteEq μ m φ κ A α s δ lam T K L w r γ ℓ x) {t : ℕ}
-    (ht : t < T) : (1 - δ) * K t * γ t = invest δ (K t) (K (t + 1)) := by
-  rw [E.issue t ht]
-  exact raised δ (K t) _ hδ1 (E.K_pos t ht.le)
+/-- **The units sold raise the investment.** This is the `issue` field itself, so it
+needs no hypothesis on `δ`; `_hδ1` is kept only so existing callers still apply. -/
+theorem financed (_hδ1 : δ < 1) (E : FiniteEq μ m φ κ A α s δ lam T K L w r γ ℓ x) {t : ℕ}
+    (ht : t < T) : (1 - δ) * K t * γ t = invest δ (K t) (K (t + 1)) :=
+  E.issue t ht
 
 theorem rate_pos (H : Hyp μ m φ A α i0) (hs : 0 < s) (hδ1 : δ < 1)
     (E : FiniteEq μ m φ κ A α s δ lam T K L w r γ ℓ x) {t : ℕ} (ht : t < T) : 0 < γ t := by
-  rw [E.issue t ht]
+  rw [issue_eq_issueRate hδ1 E ht]
   refine (IntegratedIssuance.rate_pos δ _ _ hδ1 (E.K_pos t ht.le)).2 ?_
   rw [invest_eq_of E ht]
   exact mul_pos hs (output_pos H.hA (E.K_pos t ht.le) (E.L_pos t ht.le))
@@ -319,13 +331,79 @@ theorem no_transfer_one [Nonempty I] (H : Hyp μ m φ A α i0) (hs : 0 < s) (hδ
   have hM := ManySaverReduce.mass_pos κ (x t) hκ hx
   obtain ⟨h1, h2, h3⟩ := endogenous_issue δ (K t) Inv κ (x t) hδ1 (E.K_pos t ht.le) hI
     (fun i => (hκ i).le) hx.1 hM
-  rw [E.issue t ht, E.shares t ht, E.issue t ht]
+  rw [issue_eq_issueRate hδ1 E ht, E.shares t ht, issue_eq_issueRate hδ1 E ht]
   exact ⟨h1, h2, h3⟩
 
 end Props
 
+/-- Concrete witness applying `exists_unique` by name: one household type
+(`μ = 1`, `m = 0`, `φ = 1`, `κ = 1`), `A = 1`, `α = 1 / 2`, saving share
+`s = 1 / 2`, depreciation `δ = 1 / 2`, sold fraction `lam = 1 / 2`,
+`K0 = 1`, starting shares `x0 = 1`, horizon `T = 2`. -/
+theorem witness_exists_unique :
+    (∃ K L w r γ : ℕ → ℝ, ∃ ℓ x : ℕ → Fin 1 → ℝ,
+      FiniteEq (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2)
+          (1 / 2) (1 / 2) 2 K L w r γ ℓ x ∧ K 0 = 1 ∧
+        x 0 = fun _ : Fin 1 => (1 : ℝ)) ∧
+    ∀ K L w r γ : ℕ → ℝ, ∀ ℓ x : ℕ → Fin 1 → ℝ,
+      FiniteEq (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2)
+          (1 / 2) (1 / 2) 2 K L w r γ ℓ x → K 0 = 1 →
+        x 0 = (fun _ : Fin 1 => (1 : ℝ)) →
+        ∀ t ≤ 2, K t = Kp (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+            (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2) (1 / 2) 1 t ∧
+          L t = Lp (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+            (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2) (1 / 2) 1 t ∧
+          x t = xp (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+            (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2)
+            (1 / 2) (1 / 2) 1 (fun _ : Fin 1 => (1 : ℝ)) t := by
+  have hHyp : Hyp (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+      (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) 0 :=
+    ⟨fun _ => by norm_num, fun _ => by norm_num, fun _ => by norm_num, by norm_num,
+      by norm_num, by norm_num, rfl, by norm_num⟩
+  exact exists_unique (μ := fun _ : Fin 1 => (1 : ℝ)) (m := fun _ : Fin 1 => (0 : ℝ))
+    (φ := fun _ : Fin 1 => (1 : ℝ)) (κ := fun _ : Fin 1 => (1 : ℝ)) (A := (1 : ℝ))
+    (α := (1 / 2 : ℝ)) (s := (1 / 2 : ℝ)) (δ := (1 / 2 : ℝ)) (lam := (1 / 2 : ℝ))
+    (K0 := (1 : ℝ)) (i0 := (0 : Fin 1)) (x0 := fun _ : Fin 1 => (1 : ℝ)) hHyp
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (fun _ => by norm_num) (by norm_num)
+    ⟨fun _ => by norm_num, by simp⟩ 2
+
+/-- NEGATIVE: same model with starting shares doubled (`x0 = 2`), dropping
+the named hypothesis `hx0` (`Simplex x0`) of `exists_unique`. An
+equilibrium starting at `x0` would have shares summing to `2` at date `0`,
+contradicting the simplex field, so the existence half fails. The other
+hypotheses (`Hyp`, `0 < s`, `0 < δ < 1`, `0 ≤ lam ≤ 1`, `κ > 0`,
+`0 < K0`) hold. -/
+theorem exists_unique_NEGATIVE_dropping_hx0 :
+    ¬ ((∃ K L w r γ : ℕ → ℝ, ∃ ℓ x : ℕ → Fin 1 → ℝ,
+      FiniteEq (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2)
+          (1 / 2) (1 / 2) 2 K L w r γ ℓ x ∧ K 0 = 1 ∧
+        x 0 = fun _ : Fin 1 => (2 : ℝ)) ∧
+    ∀ K L w r γ : ℕ → ℝ, ∀ ℓ x : ℕ → Fin 1 → ℝ,
+      FiniteEq (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2)
+          (1 / 2) (1 / 2) 2 K L w r γ ℓ x → K 0 = 1 →
+        x 0 = (fun _ : Fin 1 => (2 : ℝ)) →
+        ∀ t ≤ 2, K t = Kp (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+            (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2) (1 / 2) 1 t ∧
+          L t = Lp (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+            (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2) (1 / 2) 1 t ∧
+          x t = xp (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+            (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2)
+            (1 / 2) (1 / 2) 1 (fun _ : Fin 1 => (2 : ℝ)) t) := by
+  intro h
+  obtain ⟨⟨K, L, w, r, γ, ℓ, x, E, -, hx0⟩, -⟩ := h
+  have hsum := (E.simplex 0 (by norm_num)).2
+  rw [hx0] at hsum
+  simp only [Fin.sum_univ_one] at hsum
+  norm_num at hsum
+
 end IntegratedFinite
 
+#print axioms IntegratedFinite.issue_eq_issueRate
 #print axioms IntegratedFinite.Kp_succ
 #print axioms IntegratedFinite.Kp_pos
 #print axioms IntegratedFinite.Lp_spec
@@ -345,3 +423,5 @@ end IntegratedFinite
 #print axioms IntegratedFinite.rate_pos
 #print axioms IntegratedFinite.income_exhaust
 #print axioms IntegratedFinite.no_transfer_one
+#print axioms IntegratedFinite.witness_exists_unique
+#print axioms IntegratedFinite.exists_unique_NEGATIVE_dropping_hx0

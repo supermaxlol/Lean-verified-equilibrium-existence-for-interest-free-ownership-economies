@@ -12,3 +12,7 @@
 'CostBasedComputeDispatch.identical_costs_recover_1137' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CostBasedComputeDispatch.infeasible_above_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CostBasedComputeDispatch.dispatch_cost_is_input_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CostBasedComputeDispatch.merit_order_optimal_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CostBasedComputeDispatch.merit_order_optimal_NEGATIVE_dropping_hx' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

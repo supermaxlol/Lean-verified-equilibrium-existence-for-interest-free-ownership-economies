@@ -1,3 +1,5 @@
 'PathwiseShares.ratio_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PathwiseShares.share_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PathwiseShares.ratio_zero_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathwiseShares.ratio_zero_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathwiseShares.ratio_zero_hgap_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

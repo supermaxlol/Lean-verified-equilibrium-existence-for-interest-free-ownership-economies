@@ -113,3 +113,20 @@ It exports regime, step and good successor fields.
 One successor rests. One successor gains one unit of cash.
 Cash and projection differ at date one.
 Status remains PARTIAL.
+
+## Backfill check (witness + NEGATIVE pair)
+
+Pair already present; no formal addition made. Witness
+`finite_to_infinite_witness` applies the headlines
+`finite_family_coherent` and `finite_to_infinite_limit` by name at
+the Stage 1256 stationary instance. NEGATIVE
+`selection_dependence` drops the single named hypothesis of one
+fixed selection rule: two good successors with different
+projections give two horizon-one equilibria from one start
+differing at date one, inhabited concretely by
+`selection_dependence_cash_witness` (resting vs one-unit-cash
+successor, same selection). `zero_filling_not_uniform` is a second
+NEGATIVE (pointwise, not uniform). Qualified `#print axioms`
+lines: 16 (supersedes the declaration count above). Governed-family
+coherence under backward induction remains OPEN. Label unchanged:
+PARTIAL, no upgrade.

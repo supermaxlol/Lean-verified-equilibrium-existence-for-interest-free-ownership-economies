@@ -82,6 +82,79 @@ alias contingent_crra_453 := StateContingentCRRA.crra_optimal
 /-- Stage 862: concave utility prefers the payoff smaller in convex order. -/
 alias convex_order_862 := ConvexOrderRiskSharing.concave_utility_prefers_convex_order_smaller
 
+/-- Composition (fix-brief alias round, PARTIAL integration): `shares_feasible` composed
+with Stage 453's `contingent_optimal` (`contingent_log_453`), applied in the proof, not
+merely cited. `contingent_crra_453` and `convex_order_862` remain aliases not used in
+proofs. -/
+theorem shares_contingent_composition {J : Type*} [Fintype J] {w : I → ℝ}
+    (hL : 0 < ∑ j, w j) (Y : ℝ) (π x q y : J → ℝ) {T : ℝ}
+    (hπ0 : ∀ j, 0 < π j) (hπ : ∑ j, π j = 1) (hx : ∀ j, 0 < x j) (hq : ∀ j, 0 < q j)
+    (hT : 0 < T) (hy : ∀ j, 0 < y j) (hyT : ∑ j, y j = T) :
+    (∑ i, w i / (∑ j, w j) * Y = Y) ∧
+      StateContingentIssues.EU π x q y ≤
+        StateContingentIssues.EU π x q (fun j => π j * T) :=
+  ⟨shares_feasible hL Y, contingent_log_453 π x q y hπ0 hπ hx hq hT hy hyT⟩
+
+/-- Witness for `shares_contingent_composition` with one household and one outcome,
+all weights, beliefs and payoffs `1`, `Y = 2`, `T = 1`; hypotheses checked and the
+composition applied. -/
+theorem shares_contingent_composition_witness :
+    (0 : ℝ) < ∑ j : Fin 1, (fun _ => (1 : ℝ)) j ∧
+      (∑ j : Fin 1, (fun _ => (1 : ℝ)) j = 1) ∧
+      (∑ i : Fin 1, (fun _ => (1 : ℝ)) i / (∑ j : Fin 1, (fun _ => (1 : ℝ)) j) * 2 = 2) ∧
+      StateContingentIssues.EU (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => 1)
+          (fun _ : Fin 1 => 1) (fun _ : Fin 1 => 1) ≤
+        StateContingentIssues.EU (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => 1)
+          (fun _ : Fin 1 => 1) (fun j : Fin 1 => (fun _ : Fin 1 => (1 : ℝ)) j * 1) := by
+  refine ⟨by norm_num [Fin.sum_univ_one], by norm_num [Fin.sum_univ_one], ?_⟩
+  exact shares_contingent_composition (I := Fin 1) (J := Fin 1) (w := fun _ : Fin 1 => (1 : ℝ))
+    (T := 1) (by norm_num [Fin.sum_univ_one]) 2 (fun _ : Fin 1 => 1) (fun _ : Fin 1 => 1)
+    (fun _ : Fin 1 => 1) (fun _ : Fin 1 => 1) (fun _ => by norm_num) (by simp)
+    (fun _ => by norm_num)
+    (fun _ => by norm_num) (by norm_num) (fun _ => by norm_num)
+    (by norm_num [Fin.sum_univ_one])
+
+/-- NEGATIVE for `shares_contingent_composition`: dropping the named hypothesis `hL`
+(positive total weight) in the same model breaks `shares_feasible`: with `w = 0` the
+shares pay `0`, not `Y = 2`. -/
+theorem shares_contingent_composition_NEGATIVE :
+    ¬ ∀ (w : Fin 1 → ℝ) (Y : ℝ) (π x q y : Fin 1 → ℝ) (T : ℝ),
+      (∀ j, 0 < π j) → ∑ j, π j = 1 → (∀ j, 0 < x j) → (∀ j, 0 < q j) → 0 < T →
+      (∀ j, 0 < y j) → ∑ j, y j = T →
+      (∑ i, w i / (∑ j, w j) * Y = Y) ∧
+        StateContingentIssues.EU π x q y ≤
+          StateContingentIssues.EU π x q (fun j => π j * T) := by
+  intro h
+  have h1 := (h (fun _ => 0) 2 (fun _ => 1) (fun _ => 1) (fun _ => 1) (fun _ => 1) 1
+    (fun _ => by norm_num) (by norm_num [Fin.sum_univ_one]) (fun _ => by norm_num)
+    (fun _ => by norm_num) (by norm_num) (fun _ => by norm_num)
+    (by norm_num [Fin.sum_univ_one])).1
+  norm_num [Fin.sum_univ_one] at h1
+
+/-- NEGATIVE (backfill) for `shares_contingent_composition`, replacing the
+division-by-zero mechanism above (at `w = 0` the share term is `0 / 0`), which is
+left unchanged but not counted: dropping the single named hypothesis `hyT`
+(`∑ j, y j = T`) in the same one-household/one-outcome model, with
+`π = x = q = 1`, `T = 1` and `y = 2` (all other hypotheses holding), expected
+utility is `log 2 > 0`, above the claimed optimum `0`, so the optimality bound
+in the composition fails. -/
+theorem shares_contingent_composition_NEGATIVE_dropping_hyT :
+    (∑ j : Fin 1, (fun _ : Fin 1 => (2 : ℝ)) j) ≠ 1 ∧
+      ¬ StateContingentIssues.EU (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (2 : ℝ)) ≤
+        StateContingentIssues.EU (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ)) (fun j : Fin 1 => (fun _ : Fin 1 => (1 : ℝ)) j * 1) := by
+  refine ⟨by norm_num [Fin.sum_univ_one], ?_⟩
+  have hlog : (0 : ℝ) < Real.log 2 := Real.log_pos (by norm_num)
+  have hEU : StateContingentIssues.EU (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+        (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (2 : ℝ)) = Real.log 2 := by
+    simp [StateContingentIssues.EU]
+  have hEU2 : StateContingentIssues.EU (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+        (fun _ : Fin 1 => (1 : ℝ)) (fun j : Fin 1 => (fun _ : Fin 1 => (1 : ℝ)) j * 1) = 0 := by
+    simp [StateContingentIssues.EU]
+  rw [hEU, hEU2]
+  exact not_le_of_gt hlog
+
 end ContingentOwnership
 
 #print axioms ContingentOwnership.share_optimal
@@ -90,3 +163,7 @@ end ContingentOwnership
 #print axioms ContingentOwnership.contingent_log_453
 #print axioms ContingentOwnership.contingent_crra_453
 #print axioms ContingentOwnership.convex_order_862
+#print axioms ContingentOwnership.shares_contingent_composition
+#print axioms ContingentOwnership.shares_contingent_composition_witness
+#print axioms ContingentOwnership.shares_contingent_composition_NEGATIVE
+#print axioms ContingentOwnership.shares_contingent_composition_NEGATIVE_dropping_hyT

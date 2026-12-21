@@ -10,3 +10,5 @@
 'MantelTidy.mantel_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MantelTidy.Seps_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MantelTidy.mantel_debreu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MantelTidy.mantel_compact_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MantelTidy.mantel_compact_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,6 +1,6 @@
 # Stage 1003: LabourAllTypes (labour for every household type)
 
-File: [`formal/LabourAllTypes.lean`](../../formal/LabourAllTypes.lean) (7 audited declarations; imports Mathlib, `LabourChoice`, `LabourIncomeEffect`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx). Label: **PROVED** for the claims above.
+File: [`formal/LabourAllTypes.lean`](../../formal/LabourAllTypes.lean) (9 audited declarations; imports Mathlib, `LabourChoice`, `LabourIncomeEffect`). Not compiled in this backfill round; no CI verdict in evidence. Label: **PROVED** for the claims above.
 
 Stage 953 solved the interior case `φ m ≤ w` and Stage 954 the corner `w ≤ φ m`. Here both are
 put into one closed form. With wage `w > 0`, non-labour income `m ≥ 0` and leisure weight
@@ -25,3 +25,16 @@ utility. Every other feasible choice satisfies it.
 ## Not claimed
 
 Uniqueness of the maximiser, and labour supply inside the full economy, where `w` and `m` depend on the capital stock.
+
+## Backfill audit
+
+Witness: `lopt_optimal_witness` applies `lopt_optimal` by name at
+`w = 2`, `m = 1`, `φ = 1` and comparison hours `ℓ = 0`, so
+`u(0) ≤ u(lopt)`. NEGATIVE: `lopt_optimal_NEGATIVE` drops the single
+named hypothesis `hφ` (a positive leisure weight) in the same model
+`w = 2`, `m = 1`; with `φ = -1`, `lopt = 0` and `u(0) = 0`, but
+`u(1 / 2) = 2 log 2 > 0`, so the conclusion fails without `hφ`.
+Label: the formal header carries no explicit status label, so the note
+label PROVED is retained and flagged as unmatched in the header, not
+upgraded. Not compiled in this backfill round; no CI verdict in
+evidence.

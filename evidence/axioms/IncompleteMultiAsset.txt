@@ -8,3 +8,5 @@
 'IncompleteMultiAsset.optimum_payoff_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IncompleteMultiAsset.portfolio_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IncompleteMultiAsset.exists_unique_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncompleteMultiAsset.witness_exists_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncompleteMultiAsset.exists_optimum_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

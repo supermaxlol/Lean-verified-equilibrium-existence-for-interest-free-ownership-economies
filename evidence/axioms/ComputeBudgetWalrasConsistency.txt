@@ -7,4 +7,10 @@
 'ComputeBudgetWalrasConsistency.funding_walras_leg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeBudgetWalrasConsistency.walras_not_clearing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeBudgetWalrasConsistency.par_accounting_breaks_walras' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComputeBudgetWalrasConsistency.income_clause_dropped_walras_positive_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeBudgetWalrasConsistency.income_clause_dropped_walras_positive_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComputeBudgetWalrasConsistency.funding_walras_leg_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeBudgetWalrasConsistency.funding_negative_saving_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

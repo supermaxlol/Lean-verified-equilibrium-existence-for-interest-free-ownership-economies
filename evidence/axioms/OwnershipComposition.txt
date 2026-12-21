@@ -1,2 +1,4 @@
 'OwnershipComposition.vec_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OwnershipComposition.formation_ownership_dynamics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipComposition.stage437_witness_formation_dynamics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipComposition.stage437_negative_drop_shares_sum_one' depends on axioms: [propext, Classical.choice, Quot.sound]

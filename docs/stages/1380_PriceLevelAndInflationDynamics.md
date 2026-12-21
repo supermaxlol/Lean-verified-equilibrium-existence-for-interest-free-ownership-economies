@@ -140,8 +140,12 @@ equation lemmas in the induction step (`simp only
 cited-bundle restatements matching sources exactly
 (especially `infl_path` rpow statement and `IsPath`/
 `IsStat` qualification); abs-value gap arguments in
-anchor dynamics/overshoot NEGATIVE. 1,032 lines, 35
-declarations, 35 qualified `#print axioms`, count-matched.
+anchor dynamics/overshoot NEGATIVE. 38
+declarations, 38 qualified `#print axioms`, count-matched
+(includes `price_headline`, `headline_witness`,
+`headline_NEGATIVE`).
 
 Fix note. New `price_headline` joins price formation, inflation and anchor legs. `headline_witness` applies it. `headline_NEGATIVE` drops positive money stock. Status stays PARTIAL. OPEN: endogenous velocity and expectations.
 Composition OPEN: `cited_price_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.
+
+Backfill check (plain read, not compiled in this round): `headline_witness`/`headline_NEGATIVE` pair already present in formal; witness applies `price_headline` by name at `witnessEconomy`, NEGATIVE drops the named hypothesis `0 < moneyStock` (money stock `-400`, same witness model). No formal edit needed. Label remains PARTIAL, not upgraded.

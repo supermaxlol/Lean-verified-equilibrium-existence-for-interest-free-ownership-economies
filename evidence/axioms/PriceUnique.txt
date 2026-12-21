@@ -1,3 +1,5 @@
 'PriceUnique.holdings_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PriceUnique.price_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PriceUnique.prices_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceUnique.prices_unique_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceUnique.holdings_unique_hsq_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

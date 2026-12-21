@@ -1,3 +1,5 @@
 'ChallengeRound.final_true' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ChallengeRound.truth_dominant' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ChallengeRound.challenge_pays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChallengeRound.truth_dominant_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChallengeRound.truth_dominant_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

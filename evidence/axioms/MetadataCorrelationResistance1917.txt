@@ -1,5 +1,3 @@
-'CrossInstitutionPrivacy.metadataCorrelationResistance1917_PARTIAL' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'CrossInstitutionPrivacy.metadataCorrelationResistance1917_canonical_check_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CrossInstitutionPrivacy.metadata_channel_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CrossInstitutionPrivacy.witness_1917' depends on axioms: [propext, Classical.choice, Quot.sound]

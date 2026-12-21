@@ -310,6 +310,102 @@ theorem path_bounds (H : Hyp μ m φ A α i0) (hs : 0 < s) (hδ : 0 < δ) (hδ1 
   have hb := Leq_bounds H hpos
   exact ⟨hpos, (hK t).1, (hK t).2, hb.1, hb.2⟩
 
+/-- Concrete witness for `path_bounds`, applied by name with one type
+(`Fin 1`) of mass `1`, non-labour income `0` and leisure weight `1`, at
+`A = 2`, `α = 1 / 2`, saving share `s = 1 / 2`, depreciation
+`δ = 1 / 2`, starting capital `K₀ = 1`, at date `t = 1`: capital is
+positive and inside its bounds, and labour is inside `[ℓ₀, Λ]`. -/
+theorem path_bounds_witness :
+    0 < capPath (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+        (fun _ : Fin 1 => (1 : ℝ)) 2 (1 / 2) (1 / 2) (1 / 2) 1 1 ∧
+      min 1 (Klo (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 0 2
+          (1 / 2) (1 / 2) (1 / 2)) ≤
+        capPath (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ)) 2 (1 / 2) (1 / 2) (1 / 2) 1 1 ∧
+      capPath (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ)) 2 (1 / 2) (1 / 2) (1 / 2) 1 1 ≤
+        max 1 (Khi (fun _ : Fin 1 => (1 : ℝ)) 2 (1 / 2) (1 / 2) (1 / 2)) ∧
+      lo (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 0 ≤
+        labPath (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ)) 2 (1 / 2) (1 / 2) (1 / 2) 1 1 ∧
+      labPath (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ)) 2 (1 / 2) (1 / 2) (1 / 2) 1 1 ≤
+        Lam (fun _ : Fin 1 => (1 : ℝ)) := by
+  have hH : Hyp (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+      (fun _ : Fin 1 => (1 : ℝ)) 2 (1 / 2) 0 :=
+    ⟨fun _ : Fin 1 => (by norm_num : (0 : ℝ) ≤ 1),
+      fun _ : Fin 1 => (by norm_num : (0 : ℝ) ≤ 0),
+      fun _ : Fin 1 => (by norm_num : (0 : ℝ) < 1), by norm_num, by norm_num,
+      by norm_num, rfl, (by norm_num : (0 : ℝ) < 1)⟩
+  exact path_bounds (s := (1 / 2 : ℝ)) (δ := (1 / 2 : ℝ)) (K₀ := (1 : ℝ)) hH
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) 1
+
+/-- NEGATIVE for `path_bounds`, dropping the single named hypothesis
+`hδ1` (`δ ≤ 1`) in the same model: one type of mass `1`, non-labour
+income `0`, leisure weight `1`, `A = 2`, `α = 1 / 2`, `s = 1 / 2`,
+`K₀ = 1`, date `t = 1`, but depreciation `δ = 10` instead of `1 / 2`.
+Equilibrium labour at `K = 1` is `1 / 2` and output there is at most
+`2`, so next capital is at most `1 - 9 < 0` and the positivity part of
+the conclusion fails without `hδ1`; the other hypotheses `Hyp`, `hs`,
+`hδ` and `h₀` still hold. -/
+theorem path_bounds_NEGATIVE :
+    ¬ (0 < capPath (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+        (fun _ : Fin 1 => (1 : ℝ)) 2 (1 / 2) (1 / 2) 10 1 1 ∧
+      min 1 (Klo (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 0 2
+          (1 / 2) (1 / 2) 10) ≤
+        capPath (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ)) 2 (1 / 2) (1 / 2) 10 1 1 ∧
+      capPath (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ)) 2 (1 / 2) (1 / 2) 10 1 1 ≤
+        max 1 (Khi (fun _ : Fin 1 => (1 : ℝ)) 2 (1 / 2) (1 / 2) 10) ∧
+      lo (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 0 ≤
+        labPath (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ)) 2 (1 / 2) (1 / 2) 10 1 1 ∧
+      labPath (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ)) 2 (1 / 2) (1 / 2) 10 1 1 ≤
+        Lam (fun _ : Fin 1 => (1 : ℝ))) := by
+  intro h
+  have hH : Hyp (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+      (fun _ : Fin 1 => (1 : ℝ)) 2 (1 / 2) 0 :=
+    ⟨fun _ : Fin 1 => (by norm_num : (0 : ℝ) ≤ 1),
+      fun _ : Fin 1 => (by norm_num : (0 : ℝ) ≤ 0),
+      fun _ : Fin 1 => (by norm_num : (0 : ℝ) < 1), by norm_num, by norm_num,
+      by norm_num, rfl, (by norm_num : (0 : ℝ) < 1)⟩
+  have hw : 0 < wage 2 (1 / 2) 1 (1 / 2) :=
+    (prices_pos 2 (1 / 2) 1 (1 / 2) (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num)).1
+  have he : (1 / 2 : ℝ) = Lsup (fun _ : Fin 1 => (1 : ℝ))
+        (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+        (wage 2 (1 / 2) 1 (1 / 2)) := by
+    unfold Lsup
+    rw [Fin.sum_univ_one]
+    show (1 / 2 : ℝ) = 1 * lopt (wage 2 (1 / 2) 1 (1 / 2)) 0 1
+    rw [wage_only (w := wage 2 (1 / 2) 1 (1 / 2)) (φ := (1 : ℝ)) hw
+      (by norm_num)]
+    norm_num
+  have hLeq : Leq (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+        (fun _ : Fin 1 => (1 : ℝ)) 2 (1 / 2) 1 = 1 / 2 :=
+    (Leq_eq hH (by norm_num) (by norm_num) he).symm
+  have hcap : capPath (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+        (fun _ : Fin 1 => (1 : ℝ)) 2 (1 / 2) (1 / 2) 10 1 1 =
+      (1 / 2) * output 2 (1 / 2) 1 (1 / 2) + (1 - 10) * 1 := by
+    show next (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+        (fun _ : Fin 1 => (1 : ℝ)) 2 (1 / 2) (1 / 2) 10 1 =
+      (1 / 2) * output 2 (1 / 2) 1 (1 / 2) + (1 - 10) * 1
+    unfold next
+    rw [hLeq]
+  have hout : output 2 (1 / 2) 1 (1 / 2) ≤ 2 := by
+    unfold output
+    rw [Real.one_rpow]
+    have hr : (1 / 2 : ℝ) ^ (1 - 1 / 2 : ℝ) ≤ 1 :=
+      Real.rpow_le_one (by norm_num) (by norm_num) (by norm_num)
+    calc 2 * 1 * (1 / 2 : ℝ) ^ (1 - 1 / 2 : ℝ) ≤ 2 * 1 * 1 :=
+          mul_le_mul_of_nonneg_left hr (by norm_num)
+      _ = 2 := by norm_num
+  have hpos := h.1
+  rw [hcap] at hpos
+  linarith
+
 end LabourTransition
 
 #print axioms LabourTransition.step_path
@@ -339,3 +435,5 @@ end LabourTransition
 #print axioms LabourTransition.Khi_pos
 #print axioms LabourTransition.invariant
 #print axioms LabourTransition.path_bounds
+#print axioms LabourTransition.path_bounds_witness
+#print axioms LabourTransition.path_bounds_NEGATIVE

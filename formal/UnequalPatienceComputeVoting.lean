@@ -111,6 +111,22 @@ equal-patience regression, and the incidence of the captured rule.
   votes `lo` at every date. Existence of a floor-regime fixed point
   is characterised, not proved.
 
+**Strict witness/NEGATIVE (backfill, not compiled in this round; no
+CI verdict in evidence).** `headline_witness` applies
+`patience_path` by name at `witnessPatience` (two owners, issue
+size `1`, low rule `0`, patience `![1, 2]`, equal initial shares
+`1 / 2`): shares stay on the simplex at every date, owner `1` is in
+the patient set, and the patient set is nonempty.
+`hx0_drop_NEGATIVE` keeps issue size, ballot and patience and drops
+the single named hypothesis `hx0`
+(`VotedOwnership.Simplex p.x0`) by doubling initial shares to `1`
+each: they sum to `2`, so neither they nor the date-`0` path are on
+the simplex, while patience stays strictly positive. This is a
+third NEGATIVE boundary, after `patience_captures_rule` and
+`no_interior_governance_steady_state`. Declarations 12 before, 16
+after (1 structure, 4 definitions, 11 theorems); label remains
+PARTIAL.
+
 **Built on.** Stage 1227 (`RepeatedVote`, `votePath`, `lamAt`,
 `vote_path_simplex`, `frozen_regressions`, `flip_dynamics`), Stage
 1181 (`sharePath`, `patient_concentration`, `aggPatience`,
@@ -1305,6 +1321,70 @@ theorem no_interior_governance_steady_state [Nonempty I]
   rw [hlameq t, hpath t, ← hlam0]
   exact hlo_eq
 
+/-- Concrete patience vote for the strict witness/NEGATIVE pair:
+two owners, issue size `1`, low rule `0`, patience `![1, 2]`, equal
+initial shares `1 / 2`. -/
+noncomputable def witnessPatience : PatienceVote (Fin 2) where
+  γ := 1
+  lo := 0
+  β := ![1, 2]
+  x0 := fun _ => 1 / 2
+
+/-- Same vote with initial shares doubled to `1` each, dropping the
+named hypothesis `hx0` (`VotedOwnership.Simplex p.x0`). -/
+def witnessPatienceBad : PatienceVote (Fin 2) where
+  γ := 1
+  lo := 0
+  β := ![1, 2]
+  x0 := fun _ => 1
+
+/-- **Strict witness.** The headline `patience_path` applied by
+name at `witnessPatience`: shares stay on the simplex at every
+date, owner `1` is in the patient set, and the patient set is
+nonempty. -/
+theorem headline_witness :
+    (∀ t, VotedOwnership.Simplex
+        (RepeatedComputeIssuanceVoting.votePath
+          (toRepeated witnessPatience) t)) ∧
+      (1 : Fin 2) ∈ patientSet witnessPatience ∧
+      ∃ i, i ∈ patientSet witnessPatience := by
+  have hβ : ∀ i, 0 < witnessPatience.β i := by
+    intro i
+    fin_cases i <;> norm_num [witnessPatience]
+  have hx0 : VotedOwnership.Simplex witnessPatience.x0 := by
+    refine ⟨fun _ => by norm_num [witnessPatience], ?_⟩
+    norm_num [witnessPatience, Fin.sum_univ_two]
+  have h := patience_path witnessPatience
+    (by norm_num [witnessPatience]) (by norm_num [witnessPatience])
+    (by norm_num [witnessPatience]) hβ hx0
+  refine ⟨h.1, ?_, h.2.2.2.2.2.2.1⟩
+  exact (h.2.2.2.2.2.1 1).mpr
+    (fun j => by fin_cases j <;> norm_num [witnessPatience])
+
+/-- **Strict NEGATIVE.** Same issue size, ballot and patience as
+`headline_witness`, dropping the single named hypothesis `hx0`
+(`VotedOwnership.Simplex p.x0`) by doubling initial shares to `1`
+each: they sum to `2`, so neither they nor the date-`0` path are on
+the simplex, while patience stays strictly positive. -/
+theorem hx0_drop_NEGATIVE :
+    ¬ VotedOwnership.Simplex witnessPatienceBad.x0 ∧
+      ¬ VotedOwnership.Simplex
+        (RepeatedComputeIssuanceVoting.votePath
+          (toRepeated witnessPatienceBad) 0) ∧
+      ∀ i, 0 < witnessPatienceBad.β i := by
+  have hsum : ∑ i, witnessPatienceBad.x0 i = 2 := by
+    norm_num [witnessPatienceBad, Fin.sum_univ_two]
+  refine ⟨fun h => ?_, fun h => ?_, fun i => ?_⟩
+  · rw [h.2] at hsum
+    norm_num at hsum
+  · have h2 := h.2
+    rw [show RepeatedComputeIssuanceVoting.votePath
+        (toRepeated witnessPatienceBad) 0
+      = witnessPatienceBad.x0 from rfl] at h2
+    rw [h2] at hsum
+    norm_num at hsum
+  · fin_cases i <;> norm_num [witnessPatienceBad]
+
 end UnequalPatienceComputeVoting
 
 #print axioms UnequalPatienceComputeVoting.PatienceVote
@@ -1319,3 +1399,7 @@ end UnequalPatienceComputeVoting
 #print axioms UnequalPatienceComputeVoting.captured_rule_incidence
 #print axioms UnequalPatienceComputeVoting.patience_captures_rule
 #print axioms UnequalPatienceComputeVoting.no_interior_governance_steady_state
+#print axioms UnequalPatienceComputeVoting.witnessPatience
+#print axioms UnequalPatienceComputeVoting.witnessPatienceBad
+#print axioms UnequalPatienceComputeVoting.headline_witness
+#print axioms UnequalPatienceComputeVoting.hx0_drop_NEGATIVE

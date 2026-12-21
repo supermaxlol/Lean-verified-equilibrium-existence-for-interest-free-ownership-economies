@@ -52,7 +52,45 @@ theorem no_convergence (γ : ℝ) (S : Finset I) (q : ℝ) (s0 : I → ℝ) (hγ
   rw [e] at h
   exact hne (sub_eq_zero.1 (tendsto_nhds_unique tendsto_const_nhds h))
 
+/-- Concrete witness. Two savers, `γ = 1`, `λ = 1`, `q = 1 / 2`, starting
+shares `3 / 4` and `1 / 4`: the date-one shares are `3 / 4` and `1 / 4` by
+`step_in`, so by `no_convergence` the gap does not tend to zero. -/
+theorem no_convergence_witness :
+    ¬ Tendsto (fun t : ℕ => pathK 1 1 (fun _ : ℕ => kS (Finset.univ : Finset (Fin 2)) (1 / 2))
+        ![(3 / 4 : ℝ), (1 / 4 : ℝ)] (t + 1) 0 -
+      pathK 1 1 (fun _ : ℕ => kS (Finset.univ : Finset (Fin 2)) (1 / 2))
+        ![(3 / 4 : ℝ), (1 / 4 : ℝ)] (t + 1) 1) atTop (𝓝 0) := by
+  have h0v : pathK 1 1 (fun _ : ℕ => kS (Finset.univ : Finset (Fin 2)) (1 / 2))
+      ![(3 / 4 : ℝ), (1 / 4 : ℝ)] 1 0 = 3 / 4 := by
+    have h := step_in (I := Fin 2) 1 1 Finset.univ (1 / 2) ![(3 / 4 : ℝ), (1 / 4 : ℝ)]
+      (by norm_num) 0 (Finset.mem_univ 0)
+    norm_num [Fin.sum_univ_two] at h
+    exact h
+  have h1v : pathK 1 1 (fun _ : ℕ => kS (Finset.univ : Finset (Fin 2)) (1 / 2))
+      ![(3 / 4 : ℝ), (1 / 4 : ℝ)] 1 1 = 1 / 4 := by
+    have h := step_in (I := Fin 2) 1 1 Finset.univ (1 / 2) ![(3 / 4 : ℝ), (1 / 4 : ℝ)]
+      (by norm_num) 1 (Finset.mem_univ 1)
+    norm_num [Fin.sum_univ_two] at h
+    exact h
+  exact no_convergence (I := Fin 2) 1 Finset.univ (1 / 2) ![(3 / 4 : ℝ), (1 / 4 : ℝ)]
+    (by norm_num) (by norm_num) (by norm_num [Fin.sum_univ_two]) 0 1
+    (Finset.mem_univ 0) (Finset.mem_univ 1) (by rw [h0v, h1v]; norm_num)
+
+/-- NEGATIVE. Drop the hypothesis `hne` that the two date-one shares
+differ: same numbers, but both sides of the gap are saver `0`. The gap is
+identically zero and tends to zero, so the `no_convergence` conclusion
+fails. -/
+theorem no_convergence_NEGATIVE :
+    Tendsto (fun t : ℕ => pathK 1 1 (fun _ : ℕ => kS (Finset.univ : Finset (Fin 2)) (1 / 2))
+        ![(3 / 4 : ℝ), (1 / 4 : ℝ)] (t + 1) 0 -
+      pathK 1 1 (fun _ : ℕ => kS (Finset.univ : Finset (Fin 2)) (1 / 2))
+        ![(3 / 4 : ℝ), (1 / 4 : ℝ)] (t + 1) 0) atTop (𝓝 0) := by
+  simp only [sub_self]
+  exact tendsto_const_nhds
+
 end TieNoMixing
 
 #print axioms TieNoMixing.gap_frozen
 #print axioms TieNoMixing.no_convergence
+#print axioms TieNoMixing.no_convergence_witness
+#print axioms TieNoMixing.no_convergence_NEGATIVE

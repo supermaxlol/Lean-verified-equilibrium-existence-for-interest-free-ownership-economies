@@ -2,3 +2,6 @@
 'EvidenceFinancing.financing_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EvidenceFinancing.evidence_821' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EvidenceFinancing.general_824' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceFinancing.financed_evidence_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceFinancing.financed_evidence_composition_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceFinancing.financed_evidence_composition_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

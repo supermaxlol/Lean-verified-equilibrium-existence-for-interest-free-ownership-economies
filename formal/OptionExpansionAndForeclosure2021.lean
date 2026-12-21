@@ -22,8 +22,7 @@ Omega and `omega_mono`, 2019 exercise legs.
 profile transformations; who decides, under what authority
 and contestability (Waves IV/VII, Stages 1837-1852), and
 whether a real decision moves these determinants, are
-OPEN. Counts 0/2/10 unchanged. No repo edit, push, merge,
-CI or publish.
+OPEN. Counts 0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace PowerDistribution
@@ -76,7 +75,7 @@ invest and borrow, reaching all six options; withdrawing
 the farmer's access strictly forecloses invest and borrow
 while wait, train and appeal remain and wealth is
 unchanged at 30. -/
-theorem optionExpansionAndForeclosure2021_PARTIAL :
+theorem optionExpansionAndForeclosure2021_canonical_check_PARTIAL :
     FutureOption.invest ∉ Omega accessPoorDeterminants ∧
       FutureOption.borrow ∉ Omega accessPoorDeterminants ∧
       Omega (expandAccess accessPoorDeterminants 10) =
@@ -105,7 +104,7 @@ theorem witness_2021 :
           ⟨farmer, ActorKind.individual,
             forecloseAccess farmerProfile.determinants⟩
           10 10 10 :=
-  ⟨optionExpansionAndForeclosure2021_PARTIAL.2.2.1,
+  ⟨optionExpansionAndForeclosure2021_canonical_check_PARTIAL.2.2.1,
     (omega_forecloseAccess farmerProfile.determinants).2.1,
     capability_leg_drop_NEGATIVE.2.2.2.2.1,
     by decide⟩
@@ -131,10 +130,26 @@ theorem foreclosure_not_supplied_hollow :
         Omega (forecloseAccess farmerProfile.determinants) := by
   refine ⟨by decide, by decide, by decide⟩
 
+/-- General headline (Stage 2021, hollow-headline fix): quantified
+statement proved by applying the in-file general lemma. The closed
+canonical conjunction is retained as `optionExpansionAndForeclosure2021_canonical_check_PARTIAL`;
+canonical values and composition legs stay there. PARTIAL: the
+general statement is narrower than the canonical conjunction. -/
+theorem optionExpansionAndForeclosure2021_PARTIAL :
+    (∀ (d : OptionDeterminants) (n : Nat) (o : FutureOption),
+      o ∈ Omega d → o ∈ Omega (expandAccess d n)) ∧
+    (∀ d : OptionDeterminants,
+      FutureOption.invest ∉ Omega (forecloseAccess d) ∧
+      FutureOption.borrow ∉ Omega (forecloseAccess d) ∧
+      (forecloseAccess d).wealth = d.wealth) :=
+  ⟨fun d n o ho => omega_expandAccess d n o ho,
+   fun d => omega_forecloseAccess d⟩
+
 end PowerDistribution
 
 #print axioms PowerDistribution.omega_expandAccess
 #print axioms PowerDistribution.omega_forecloseAccess
+#print axioms PowerDistribution.optionExpansionAndForeclosure2021_canonical_check_PARTIAL
 #print axioms PowerDistribution.optionExpansionAndForeclosure2021_PARTIAL
 #print axioms PowerDistribution.witness_2021
 #print axioms PowerDistribution.foreclosure_leg_drop_NEGATIVE

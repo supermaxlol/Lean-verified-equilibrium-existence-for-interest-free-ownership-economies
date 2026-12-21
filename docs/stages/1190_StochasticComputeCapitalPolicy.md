@@ -26,7 +26,7 @@ risky and sure return profiles. Nothing about the shock law is
 derived. **Derived:** admissibility, Euler equation and log collapse,
 precautionary buffer sign, invariant band, replacement trichotomy
 with mean-rule shortfall, expected weighted portfolio equalisation,
-two NEGATIVE boundaries, degenerate regression.
+the NEGATIVE boundaries, degenerate regression.
 
 ## Results
 
@@ -85,6 +85,21 @@ two NEGATIVE boundaries, degenerate regression.
 - `degenerate_regression`: constant outflow rate recovers the
   deterministic Stage 1147/1182 transition and return; `δcS` at a
   fixed state is Stage 1147 `δc` at constant rate paths.
+- `witnessTech`, `headline_witness` (backfill witness, not compiled
+  in this round, no CI verdict in evidence):
+  `precautionary_replacement` applied by name at two states, uniform
+  kernel, wear `0`/`1 / 2` (compute returns `1`, `1 / 2` at
+  `p = 0`, `q = 1`), `β = 1 / 8`, `σ = 2`, `F = 8`, state `0`, both
+  `Hyp` packages stated and proved (`κ = 3 / 16` risky, `1 / 6`
+  sure).
+- `hF_drop_NEGATIVE` (backfill NEGATIVE, not compiled in this
+  round, no CI verdict in evidence): same model, dropping the named
+  hypothesis `hF` (`0 ≤ F`) at `F = -8`; the precautionary buffer
+  leg fails, the saving-rate gap being strict. Third NEGATIVE
+  boundary, after `no_statewise_return_equalisation` and
+  `fixed_replacement_suboptimal`. Label remains **PARTIAL**, aligned
+  with the formal header; manifest/axiom-log counts follow CI
+  confirmation.
 
 ## Built on
 

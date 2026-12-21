@@ -37,7 +37,7 @@ type is defined.
 cap proved in-model over stipulated stocks; proposal drafting,
 adoption politics and legitimacy of any resulting rule are
 OPEN (legitimacy OPEN since Stages 1819/1849). Counts 0/2/10
-unchanged. No repo edit, push, merge, CI or publish.
+unchanged. Merged to main; not a tagged release.
 -/
 
 namespace PowerConversion

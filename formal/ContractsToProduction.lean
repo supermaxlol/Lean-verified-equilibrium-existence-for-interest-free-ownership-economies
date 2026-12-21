@@ -100,8 +100,82 @@ theorem scaled_productivity_needed_NEGATIVE :
     norm_num at h
     linarith
 
+/-- Witness (Stage 1103): `supplied_funding_network_bundle` applied by
+name at paid amount `F = 1`, unit value `v = 1`, wear rate `δ = 1`,
+initial capacity `K0 = 0`, one good with input coefficient `1 / 2`,
+margin `π = 0`, wage `1`, labour coefficient `1`, base demand `0` and
+investment bundle `1`. Every hypothesis, including both productivity
+conditions, is checked at these parameters. -/
+theorem witness_supplied_funding_network_bundle :
+    (((1 : ℕ) : ℝ) / 1) * 1 = ((1 : ℕ) : ℝ) ∧
+    Tendsto (fun t => CapacityReplacement.K (1 : ℝ) ((1 : ℕ) : ℝ) (0 : ℝ) t) atTop
+      (𝓝 (((1 : ℕ) : ℝ) / (1 : ℝ))) ∧
+    ∃ x p : Unit → ℝ, (∀ g, 0 ≤ x g) ∧
+      (∀ g, x g = mulVec (fun _ _ : Unit => (1 / 2 : ℝ)) x g +
+        ((fun _ : Unit => (0 : ℝ)) g + ((1 : ℕ) : ℝ) *
+          (fun _ : Unit => (1 : ℝ)) g)) ∧
+      (∀ y : Unit → ℝ, (∀ g, 0 ≤ y g) →
+        (∀ g, y g = mulVec (fun _ _ : Unit => (1 / 2 : ℝ)) y g +
+          ((fun _ : Unit => (0 : ℝ)) g + ((1 : ℕ) : ℝ) *
+            (fun _ : Unit => (1 : ℝ)) g)) → y = x) ∧
+      (∀ j, 0 ≤ p j) ∧
+      (∀ j, p j = (1 + (0 : ℝ)) * vecMul p (fun _ _ : Unit => (1 / 2 : ℝ)) j +
+        1 * (fun _ : Unit => (1 : ℝ)) j) ∧
+      ∑ g, p g * ((fun _ : Unit => (0 : ℝ)) g + ((1 : ℕ) : ℝ) *
+          (fun _ : Unit => (1 : ℝ)) g) =
+        (0 : ℝ) * ∑ j, vecMul p (fun _ _ : Unit => (1 / 2 : ℝ)) j * x j +
+          1 * ∑ j, (fun _ : Unit => (1 : ℝ)) j * x j := by
+  have hP : Productive (fun _ _ : Unit => (1 / 2 : ℝ)) :=
+    ⟨fun _ => 1, fun _ => one_pos, fun g => by
+      simp only [mulVec, Finset.univ_unique, Finset.sum_singleton]
+      norm_num⟩
+  have hPπ : Productive
+      (fun j g : Unit => (1 + (0 : ℝ)) * (fun _ _ : Unit => (1 / 2 : ℝ)) g j) :=
+    ⟨fun _ => 1, fun _ => one_pos, fun g => by
+      simp only [mulVec, Finset.univ_unique, Finset.sum_singleton]
+      norm_num⟩
+  exact supplied_funding_network_bundle (v := (1 : ℝ)) (δ := (1 : ℝ))
+    (A := fun _ _ : Unit => (1 / 2 : ℝ)) (π := (0 : ℝ)) (w := (1 : ℝ))
+    (l := fun _ : Unit => (1 : ℝ)) (c0 := fun _ : Unit => (0 : ℝ))
+    (b := fun _ : Unit => (1 : ℝ))
+    1 (by norm_num) (by norm_num) (by norm_num) (0 : ℝ)
+    (fun _ _ => by norm_num) hP (by norm_num) hPπ (by norm_num)
+    (fun _ => by norm_num) (fun _ => by norm_num) (fun _ => by norm_num)
+
+/-- NEGATIVE (Stage 1103): dropping the single named hypothesis `hPπ`
+(productivity of `(1 + π) A`) in the same one-good model, with only the
+margin raised to `π = 1`, breaks the price conjunct of
+`supplied_funding_network_bundle`: `A = 1 / 2` is still productive and
+`0 ≤ π`, but `(1 + π) A = 1` is not productive and the price equation
+`p = 2 * (p / 2) + 1` has no solution at all. -/
+theorem supplied_funding_network_bundle_NEGATIVE :
+    (∀ g j : Unit, 0 ≤ (fun _ _ : Unit => (1 / 2 : ℝ)) g j) ∧
+    Productive (fun _ _ : Unit => (1 / 2 : ℝ)) ∧
+    (0 : ℝ) ≤ 1 ∧
+    ¬ Productive
+      (fun j g : Unit => (1 + (1 : ℝ)) * (fun _ _ : Unit => (1 / 2 : ℝ)) g j) ∧
+    ¬ ∃ p : Unit → ℝ, (∀ j, 0 ≤ p j) ∧
+      ∀ j, p j = (1 + (1 : ℝ)) * vecMul p (fun _ _ : Unit => (1 / 2 : ℝ)) j +
+        1 * (fun _ : Unit => (1 : ℝ)) j := by
+  refine ⟨fun _ _ => by norm_num,
+    ⟨fun _ => 1, fun _ => one_pos, fun g => by
+      simp only [mulVec, Finset.univ_unique, Finset.sum_singleton]
+      norm_num⟩,
+    by norm_num, ?_, ?_⟩
+  · rintro ⟨xb, hxb, hlt⟩
+    have h := hlt ()
+    simp only [mulVec, Finset.univ_unique, Finset.sum_singleton] at h
+    have hx := hxb ()
+    linarith
+  · rintro ⟨p, -, hp⟩
+    have h := hp ()
+    simp only [vecMul, Finset.univ_unique, Finset.sum_singleton] at h
+    linarith
+
 end ContractsToProduction
 
 #print axioms ContractsToProduction.scaled_productivity_needed_NEGATIVE
 #print axioms ContractsToProduction.claims_keep_total
 #print axioms ContractsToProduction.supplied_funding_network_bundle
+#print axioms ContractsToProduction.witness_supplied_funding_network_bundle
+#print axioms ContractsToProduction.supplied_funding_network_bundle_NEGATIVE

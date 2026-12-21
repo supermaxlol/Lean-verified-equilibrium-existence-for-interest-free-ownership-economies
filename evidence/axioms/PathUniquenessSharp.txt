@@ -3,3 +3,5 @@
 'PathUniquenessSharp.two_weight_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PathUniquenessSharp.unique_fixS' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PathUniquenessSharp.unique_noissuance_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathUniquenessSharp.witness_unique_noissuance_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathUniquenessSharp.unique_noissuance_sharp_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

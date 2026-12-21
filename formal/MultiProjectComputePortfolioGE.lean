@@ -941,6 +941,64 @@ theorem boundaries_wave7 [DecidableEq J] :
     IncompleteMarketsComputeGE.price_indeterminacy_real
       (S := Fin 2) (J := Fin 1)⟩
 
+/-- Concrete witness for `aggregate_funding_identity`: one household
+and one project, price `1`, allocation and saving `1`, subscribed and
+sought funds `1`, retained cash `0`, goods investment `0` and compute
+investment `1`, with a secondary market at price `2` and zero trade.
+Clearing and the three side hypotheses are checked and the headline
+is applied by name. -/
+theorem aggregate_funding_identity_witness :
+    Clears (⟨fun _ => 1, fun _ _ => 1, fun _ => 1, fun _ => 1, fun _ => 0, fun _ => 1, fun _ => 0, fun _ => 1⟩ : MultiProjectGE (Fin 1) (Fin 1)) ∧
+      (∀ i, 0 ≤ (⟨fun _ => 1, fun _ _ => 1, fun _ => 1, fun _ => 1, fun _ => 0, fun _ => 1, fun _ => 0, fun _ => 1⟩ : MultiProjectGE (Fin 1) (Fin 1)).saving i) ∧
+      (∀ j, 0 ≤ (⟨fun _ => 1, fun _ _ => 1, fun _ => 1, fun _ => 1, fun _ => 0, fun _ => 1, fun _ => 0, fun _ => 1⟩ : MultiProjectGE (Fin 1) (Fin 1)).retained j) ∧
+      (∑ i, (⟨fun _ => 1, fun _ => 0, 2⟩ : ComputeSecondaryOwnershipMarket.SecondaryMarket (Fin 1)).trade i) = 0 ∧
+      (∑ j, ((⟨fun _ => 1, fun _ _ => 1, fun _ => 1, fun _ => 1, fun _ => 0, fun _ => 1, fun _ => 0, fun _ => 1⟩ : MultiProjectGE (Fin 1) (Fin 1)).invGoods j + (⟨fun _ => 1, fun _ _ => 1, fun _ => 1, fun _ => 1, fun _ => 0, fun _ => 1, fun _ => 0, fun _ => 1⟩ : MultiProjectGE (Fin 1) (Fin 1)).invComputeCash j))
+          = (∑ i, (⟨fun _ => 1, fun _ _ => 1, fun _ => 1, fun _ => 1, fun _ => 0, fun _ => 1, fun _ => 0, fun _ => 1⟩ : MultiProjectGE (Fin 1) (Fin 1)).saving i) + ∑ j, (⟨fun _ => 1, fun _ _ => 1, fun _ => 1, fun _ => 1, fun _ => 0, fun _ => 1, fun _ => 0, fun _ => 1⟩ : MultiProjectGE (Fin 1) (Fin 1)).retained j ∧
+        (∑ j, (⟨fun _ => 1, fun _ _ => 1, fun _ => 1, fun _ => 1, fun _ => 0, fun _ => 1, fun _ => 0, fun _ => 1⟩ : MultiProjectGE (Fin 1) (Fin 1)).subscribed j) = ∑ j, (⟨fun _ => 1, fun _ _ => 1, fun _ => 1, fun _ => 1, fun _ => 0, fun _ => 1, fun _ => 0, fun _ => 1⟩ : MultiProjectGE (Fin 1) (Fin 1)).sought j ∧
+        (∑ i, (⟨fun _ => 1, fun _ => 0, 2⟩ : ComputeSecondaryOwnershipMarket.SecondaryMarket (Fin 1)).price * (⟨fun _ => 1, fun _ => 0, 2⟩ : ComputeSecondaryOwnershipMarket.SecondaryMarket (Fin 1)).trade i) = 0 ∧
+        ∀ Δ : ℝ, 0 < Δ →
+          ¬ FirmComputeInvestmentFunding.Funding (∑ i, (⟨fun _ => 1, fun _ _ => 1, fun _ => 1, fun _ => 1, fun _ => 0, fun _ => 1, fun _ => 0, fun _ => 1⟩ : MultiProjectGE (Fin 1) (Fin 1)).saving i)
+            (∑ j, (⟨fun _ => 1, fun _ _ => 1, fun _ => 1, fun _ => 1, fun _ => 0, fun _ => 1, fun _ => 0, fun _ => 1⟩ : MultiProjectGE (Fin 1) (Fin 1)).retained j) (∑ j, (⟨fun _ => 1, fun _ _ => 1, fun _ => 1, fun _ => 1, fun _ => 0, fun _ => 1, fun _ => 0, fun _ => 1⟩ : MultiProjectGE (Fin 1) (Fin 1)).invGoods j)
+            ((∑ j, (⟨fun _ => 1, fun _ _ => 1, fun _ => 1, fun _ => 1, fun _ => 0, fun _ => 1, fun _ => 0, fun _ => 1⟩ : MultiProjectGE (Fin 1) (Fin 1)).invComputeCash j) + Δ) := by
+  have hclear : Clears (⟨fun _ => 1, fun _ _ => 1, fun _ => 1, fun _ => 1, fun _ => 0, fun _ => 1, fun _ => 0, fun _ => 1⟩ : MultiProjectGE (Fin 1) (Fin 1)) :=
+    ⟨fun _ => rfl, fun _ => by simp, fun _ => by simp,
+      fun _ => ⟨by simp, by simp, le_refl 0⟩⟩
+  have hsav : ∀ i, 0 ≤ (⟨fun _ => 1, fun _ _ => 1, fun _ => 1, fun _ => 1, fun _ => 0, fun _ => 1, fun _ => 0, fun _ => 1⟩ : MultiProjectGE (Fin 1) (Fin 1)).saving i := fun _ => zero_le_one
+  have hret : ∀ j, 0 ≤ (⟨fun _ => 1, fun _ _ => 1, fun _ => 1, fun _ => 1, fun _ => 0, fun _ => 1, fun _ => 0, fun _ => 1⟩ : MultiProjectGE (Fin 1) (Fin 1)).retained j := fun _ => le_refl 0
+  have htrade : (∑ i, (⟨fun _ => 1, fun _ => 0, 2⟩ : ComputeSecondaryOwnershipMarket.SecondaryMarket (Fin 1)).trade i) = 0 := by simp
+  exact ⟨hclear, hsav, hret, htrade,
+    aggregate_funding_identity _ hclear hsav hret _ htrade⟩
+
+/-- NEGATIVE for `aggregate_funding_identity`, dropping the named
+hypothesis `hclear : Clears e` in the same one-household,
+one-project model with funds sought raised from `1` to `2`: saving
+and retained-cash non-negativity and zero aggregate secondary trade
+still hold, but subscribed funds `1` no longer meet sought funds
+`2`, so the aggregate subscribed-equals-sought leg fails. -/
+theorem aggregate_funding_identity_NEGATIVE_dropping_hclear :
+    (∀ i, 0 ≤ (⟨fun _ => 1, fun _ _ => 1, fun _ => 1, fun _ => 1, fun _ => 0, fun _ => 2, fun _ => 0, fun _ => 1⟩ : MultiProjectGE (Fin 1) (Fin 1)).saving i) ∧
+      (∀ j, 0 ≤ (⟨fun _ => 1, fun _ _ => 1, fun _ => 1, fun _ => 1, fun _ => 0, fun _ => 2, fun _ => 0, fun _ => 1⟩ : MultiProjectGE (Fin 1) (Fin 1)).retained j) ∧
+      (∑ i, (⟨fun _ => 1, fun _ => 0, 2⟩ : ComputeSecondaryOwnershipMarket.SecondaryMarket (Fin 1)).trade i) = 0 ∧
+      ¬ Clears (⟨fun _ => 1, fun _ _ => 1, fun _ => 1, fun _ => 1, fun _ => 0, fun _ => 2, fun _ => 0, fun _ => 1⟩ : MultiProjectGE (Fin 1) (Fin 1)) ∧
+      ¬ ((∑ j, ((⟨fun _ => 1, fun _ _ => 1, fun _ => 1, fun _ => 1, fun _ => 0, fun _ => 2, fun _ => 0, fun _ => 1⟩ : MultiProjectGE (Fin 1) (Fin 1)).invGoods j + (⟨fun _ => 1, fun _ _ => 1, fun _ => 1, fun _ => 1, fun _ => 0, fun _ => 2, fun _ => 0, fun _ => 1⟩ : MultiProjectGE (Fin 1) (Fin 1)).invComputeCash j))
+          = (∑ i, (⟨fun _ => 1, fun _ _ => 1, fun _ => 1, fun _ => 1, fun _ => 0, fun _ => 2, fun _ => 0, fun _ => 1⟩ : MultiProjectGE (Fin 1) (Fin 1)).saving i) + ∑ j, (⟨fun _ => 1, fun _ _ => 1, fun _ => 1, fun _ => 1, fun _ => 0, fun _ => 2, fun _ => 0, fun _ => 1⟩ : MultiProjectGE (Fin 1) (Fin 1)).retained j ∧
+        (∑ j, (⟨fun _ => 1, fun _ _ => 1, fun _ => 1, fun _ => 1, fun _ => 0, fun _ => 2, fun _ => 0, fun _ => 1⟩ : MultiProjectGE (Fin 1) (Fin 1)).subscribed j) = ∑ j, (⟨fun _ => 1, fun _ _ => 1, fun _ => 1, fun _ => 1, fun _ => 0, fun _ => 2, fun _ => 0, fun _ => 1⟩ : MultiProjectGE (Fin 1) (Fin 1)).sought j ∧
+        (∑ i, (⟨fun _ => 1, fun _ => 0, 2⟩ : ComputeSecondaryOwnershipMarket.SecondaryMarket (Fin 1)).price * (⟨fun _ => 1, fun _ => 0, 2⟩ : ComputeSecondaryOwnershipMarket.SecondaryMarket (Fin 1)).trade i) = 0 ∧
+        ∀ Δ : ℝ, 0 < Δ →
+          ¬ FirmComputeInvestmentFunding.Funding (∑ i, (⟨fun _ => 1, fun _ _ => 1, fun _ => 1, fun _ => 1, fun _ => 0, fun _ => 2, fun _ => 0, fun _ => 1⟩ : MultiProjectGE (Fin 1) (Fin 1)).saving i)
+            (∑ j, (⟨fun _ => 1, fun _ _ => 1, fun _ => 1, fun _ => 1, fun _ => 0, fun _ => 2, fun _ => 0, fun _ => 1⟩ : MultiProjectGE (Fin 1) (Fin 1)).retained j) (∑ j, (⟨fun _ => 1, fun _ _ => 1, fun _ => 1, fun _ => 1, fun _ => 0, fun _ => 2, fun _ => 0, fun _ => 1⟩ : MultiProjectGE (Fin 1) (Fin 1)).invGoods j)
+            ((∑ j, (⟨fun _ => 1, fun _ _ => 1, fun _ => 1, fun _ => 1, fun _ => 0, fun _ => 2, fun _ => 0, fun _ => 1⟩ : MultiProjectGE (Fin 1) (Fin 1)).invComputeCash j) + Δ)) := by
+  refine ⟨fun _ => zero_le_one, fun _ => le_refl 0, by simp, ?_, ?_⟩
+  · intro hclear
+    have h1 := hclear.1 0
+    change (1 : ℝ) = 2 at h1
+    norm_num at h1
+  · intro h
+    have h2 := h.2.1
+    simp only [Fin.sum_univ_one] at h2
+    change (1 : ℝ) = 2 at h2
+    norm_num at h2
+
 end MultiProjectComputePortfolioGE
 
 #print axioms MultiProjectComputePortfolioGE.MultiProjectGE
@@ -953,3 +1011,5 @@ end MultiProjectComputePortfolioGE
 #print axioms MultiProjectComputePortfolioGE.regressions
 #print axioms MultiProjectComputePortfolioGE.worked_example_multi_project
 #print axioms MultiProjectComputePortfolioGE.boundaries_wave7
+#print axioms MultiProjectComputePortfolioGE.aggregate_funding_identity_witness
+#print axioms MultiProjectComputePortfolioGE.aggregate_funding_identity_NEGATIVE_dropping_hclear

@@ -1329,8 +1329,7 @@ theorem viableBoundsForever_iff_cumulative_witness :
     witness_viableBounds_and_values.2.2.2.2.2.1
   exact ⟨h.1, h.2.2.1, rfl, rfl⟩
 
-#print axioms
-  ViabilityAndDomainBounds.viableBoundsForever_iff_cumulative_witness
+#print axioms ViabilityAndDomainBounds.viableBoundsForever_iff_cumulative_witness
 
 end ViabilityAndDomainBounds
 

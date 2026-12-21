@@ -9,3 +9,9 @@
 'StationaryProductiveComputePath.zero_gamma_recovers' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StationaryProductiveComputePath.stationary_not_free' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StationaryProductiveComputePath.wage_share_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StationaryProductiveComputePath.stationary_exists_pos_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StationaryProductiveComputePath.stationary_exists_pos_negative_gamma_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

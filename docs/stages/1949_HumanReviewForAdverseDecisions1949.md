@@ -21,7 +21,7 @@ capstone).
   (CrossInstitutionalPrivacyCapstone1920); 1947 bridges to 1913 and
   1952 composes the 1920 capstone.
 - Built: humanReviewRequired, review_correction_reverses
-- Headline: humanReviewForAdverseDecisions1949_PARTIAL
+- Headline: humanReviewForAdverseDecisions1949_canonical_check_PARTIAL
 - Witness (Test A): witness_1949: denied/referred require review, approved does not, canonical appeal valid
 - NEGATIVE (Test B, same model, named hypothesis dropped): nominal_review_NEGATIVE: self-review, captured governance and groundless appeal all invalid
 - Composition (Test C, exact module/theorem): 1911 ProofAppealValid/canonicalProofAppeal/correction_reverses_proof_decision/appeal_independence_drop_NEGATIVE; 1818 GateOutcome; 1948 referral. No superseded draft, 0 keep.
@@ -47,7 +47,7 @@ capstone).
    Name collisions: new Wave IX names in namespace PrivacyConstitution;
    `ProofRequest`, `GateOutcome`, `Purpose`, `Governance` are imported
    names, none redefined.
-5. Results inventory: (a) headline humanReviewForAdverseDecisions1949_PARTIAL PROVED-in-model, conditional on
+5. Results inventory: (a) headline humanReviewForAdverseDecisions1949_canonical_check_PARTIAL PROVED-in-model, conditional on
    supplied governance/policy inputs; (b) witness; (c) NEGATIVE boundary;
    (d) hollow theorem; (e) privacy test. Stage PARTIAL.
 6. Validity domain: Institutional: gate, purpose, receipt, appeal, audit

@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/OverlapHeteroExistence.lean`](../../formal/OverlapHeteroExistence.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 11 clean audits, no sorryAx).
+File: [`formal/OverlapHeteroExistence.lean`](../../formal/OverlapHeteroExistence.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 13 clean audits, no sorryAx).
 
 Label: **proved**, under the assumptions below.
 
@@ -39,3 +39,8 @@ covered and every issue pays in some state; `θ_j, K_j > 0`.
 Not proved: non-log utility with overlap (the programme relies on log utility), short sales,
 fixed (non-convex) start-up costs, and endogenous savings. The programme is a proof device; no
 welfare claim is made for it.
+
+## Witness/NEGATIVE backfill
+- `sel_exists_witness`: two households, heterogeneous beliefs `![![1/2, 1/2], ![1/4, 3/4]]`, payoffs `![![1, 3], ![1, 0]]`, savings `![4, 2]`, `θ = K = ![3, 1]`, `c = ![0, 1/2]`; all hypotheses checked and `sel_exists` applied.
+- `sel_exists_NEGATIVE`: same beliefs/payoffs/savings/`θ`/`c` with named hypothesis `hK` dropped at `K = ![3, -1]`; clearing issue `1` requires total holdings `supplyC 1 (-1) (1/2) q₁ ≤ -1`, against nonnegative holdings, so no `SelEq` exists.
+- Composition: `sel_exists` composes `planner_exists`/`planner_vi`/`column` in this module. Non-log utility, short sales and fixed start-up costs remain not proved as above.

@@ -339,6 +339,170 @@ theorem ergodic_full (hGd : MeasurableSet Gd) (hθ : MeasurePreserving θ μ μ)
     · exact h
   exact (measure_eq_zero_iff_ae_notMem.1 hfullE).mono fun ω hω => hpE ω (by simpa using hω)
 
+/-! ## Concrete witness and NEGATIVE for `shares`
+
+Two households, one window type, the two-sided environment constantly that
+window with probability one, returns and contributions both `![1, 1]`,
+`L = 1`, `ε = 1`, `Gd = univ`, start `![1 / 2, 1 / 2]`. The NEGATIVE keeps
+the same model but sets contributions to `![0, 0]`, dropping the named
+hypothesis `hgood`; every other hypothesis is retained. Then every share
+vector is a stationary solution, so the uniqueness component of `shares`
+fails: `![0, 1]` is stationary but the backward limit from the start is
+`![1 / 2, 1 / 2]`. -/
+
+/-- Non-vacuity witness. Every hypothesis of `shares` holds for the concrete
+model (`gb`, `hε`, `hgood`, `hne`, `hGd`, `hθ`, `hfull`, `hΦ` and `hx₀`
+are checked in the proof), and the headline is applied by name: its
+stationary-solution component holds, `Zp (θ ω) = Tw (ω 0) (Zp ω)` almost
+surely. -/
+theorem shares_witness :
+    ∀ᵐ ω ∂(Measure.dirac fun _ : ℤ => ()),
+      Zp (Tw (fun (_ : Unit) (_ : ℕ) => ![1, 1])
+          (fun (_ : Unit) (_ : ℕ) => ![1, 1]) (1 + 1)) (GapStationary.Ω₀ (Set.univ : Set Unit))
+          ![1 / 2, 1 / 2] (θ ω)
+        = Tw (fun (_ : Unit) (_ : ℕ) => ![1, 1])
+            (fun (_ : Unit) (_ : ℕ) => ![1, 1]) (1 + 1) (ω 0)
+            (Zp (Tw (fun (_ : Unit) (_ : ℕ) => ![1, 1])
+              (fun (_ : Unit) (_ : ℕ) => ![1, 1]) (1 + 1)) (GapStationary.Ω₀ (Set.univ : Set Unit))
+              ![1 / 2, 1 / 2] ω) := by
+  have gb : GBounds (fun (_ : Unit) (_ : ℕ) => ![1, 1])
+      (fun (_ : Unit) (_ : ℕ) => ![1, 1]) 1 1 4 :=
+    ⟨by norm_num, fun _ _ h => by fin_cases h <;> norm_num,
+      fun _ _ h => by fin_cases h <;> norm_num,
+      fun _ _ h => by fin_cases h <;> norm_num,
+      fun _ _ => by norm_num [Fin.sum_univ_two]⟩
+  have hgood : Good Set.univ (fun (_ : Unit) (_ : ℕ) => ![1, 1]) 1 1 :=
+    fun _ _ h => ⟨⟨0, by norm_num, by fin_cases h <;> norm_num⟩,
+      ⟨0, by norm_num, by fin_cases h <;> norm_num⟩⟩
+  have hθ : MeasurePreserving θ (Measure.dirac fun _ : ℤ => ())
+      (Measure.dirac fun _ : ℤ => ()) :=
+    ⟨measurable_θ, by rw [Measure.map_dirac' measurable_θ]⟩
+  have hfull : ∀ᵐ ω ∂(Measure.dirac fun _ : ℤ => ()),
+      pst ω ∈ GapStationary.Ω₀ (Set.univ : Set Unit) :=
+    Eventually.of_forall fun ω => by
+      rw [GapStationary.mem_Ω₀]
+      intro a
+      exact ⟨a, le_rfl, Set.mem_univ _⟩
+  have hΦ : ∀ _s : ℕ, Measurable fun p : Unit × (Fin 2 → ℝ) =>
+      ShareDynamics.next p.2 ![1, 1] ![1, 1] :=
+    fun _ => by unfold ShareDynamics.next ShareDynamics.raw; fun_prop
+  have hx0 : ![1 / 2, 1 / 2] ∈ Sx :=
+    ⟨fun h => by fin_cases h <;> norm_num, by norm_num [Fin.sum_univ_two]⟩
+  exact (shares (Measure.dirac fun _ : ℤ => ()) gb (by norm_num) hgood
+    ⟨(), Set.mem_univ ()⟩ MeasurableSet.univ hθ hfull hΦ hx0).2.1
+
+/-- NEGATIVE. The same two households, one certain window type, returns
+`![1, 1]`, `Gd = univ` and start `![1 / 2, 1 / 2]`, but contributions are
+`![0, 0]`: `gb`, `hε`, `hne`, `hGd`, `hθ`, `hfull`, `hΦ` and `hx₀` are
+retained, while the named hypothesis `hgood` of `shares` is dropped, since
+`1 ≤ 0` fails. The uniqueness component of the conclusion fails: the
+constant solution `![0, 1]` has values in `Sx` and is stationary, but the
+backward limit from `![1 / 2, 1 / 2]` is `![1 / 2, 1 / 2]` itself. -/
+theorem shares_hgood_drop_NEGATIVE :
+    GBounds (fun (_ : Unit) (_ : ℕ) => ![1, 1])
+        (fun (_ : Unit) (_ : ℕ) => ![0, 0]) 1 1 4 ∧
+      0 < (1 : ℝ) ∧
+      Set.Nonempty (Set.univ : Set Unit) ∧
+      MeasurableSet (Set.univ : Set Unit) ∧
+      MeasurePreserving θ (Measure.dirac fun _ : ℤ => ())
+        (Measure.dirac fun _ : ℤ => ()) ∧
+      (∀ᵐ ω ∂(Measure.dirac fun _ : ℤ => ()), pst ω ∈ GapStationary.Ω₀ (Set.univ : Set Unit)) ∧
+      (∀ _s : ℕ, Measurable fun p : Unit × (Fin 2 → ℝ) =>
+        ShareDynamics.next p.2 ![1, 1] ![0, 0]) ∧
+      ![1 / 2, 1 / 2] ∈ Sx ∧
+      ¬ Good Set.univ (fun (_ : Unit) (_ : ℕ) => ![0, 0]) 1 1 ∧
+      ¬ ∀ Z' : (ℤ → Unit) → Fin 2 → ℝ,
+          (∀ᵐ ω ∂(Measure.dirac fun _ : ℤ => ()), Z' ω ∈ Sx) →
+          (∀ᵐ ω ∂(Measure.dirac fun _ : ℤ => ()),
+            Z' (θ ω) = Tw (fun (_ : Unit) (_ : ℕ) => ![1, 1])
+              (fun (_ : Unit) (_ : ℕ) => ![0, 0]) (1 + 1) (ω 0) (Z' ω)) →
+          ∀ᵐ ω ∂(Measure.dirac fun _ : ℤ => ()),
+            Z' ω = Zp (Tw (fun (_ : Unit) (_ : ℕ) => ![1, 1])
+              (fun (_ : Unit) (_ : ℕ) => ![0, 0]) (1 + 1)) (GapStationary.Ω₀ (Set.univ : Set Unit))
+              ![1 / 2, 1 / 2] ω := by
+  have gb : GBounds (fun (_ : Unit) (_ : ℕ) => ![1, 1])
+      (fun (_ : Unit) (_ : ℕ) => ![0, 0]) 1 1 4 :=
+    ⟨by norm_num, fun _ _ h => by fin_cases h <;> norm_num,
+      fun _ _ h => by fin_cases h <;> norm_num,
+      fun _ _ h => by fin_cases h <;> norm_num,
+      fun _ _ => by norm_num [Fin.sum_univ_two]⟩
+  have hθ : MeasurePreserving θ (Measure.dirac fun _ : ℤ => ())
+      (Measure.dirac fun _ : ℤ => ()) :=
+    ⟨measurable_θ, by rw [Measure.map_dirac' measurable_θ]⟩
+  have hfull : ∀ᵐ ω ∂(Measure.dirac fun _ : ℤ => ()),
+      pst ω ∈ GapStationary.Ω₀ (Set.univ : Set Unit) :=
+    Eventually.of_forall fun ω => by
+      rw [GapStationary.mem_Ω₀]
+      intro a
+      exact ⟨a, le_rfl, Set.mem_univ _⟩
+  have hΦ : ∀ _s : ℕ, Measurable fun p : Unit × (Fin 2 → ℝ) =>
+      ShareDynamics.next p.2 ![1, 1] ![0, 0] :=
+    fun _ => by unfold ShareDynamics.next ShareDynamics.raw; fun_prop
+  refine ⟨gb, by norm_num, ⟨(), Set.mem_univ ()⟩, MeasurableSet.univ, hθ,
+    hfull, hΦ,
+    ⟨fun h => by fin_cases h <;> norm_num, by norm_num [Fin.sum_univ_two]⟩,
+    ?_, ?_⟩
+  · intro hgood
+    obtain ⟨h1, -⟩ := hgood () (Set.mem_univ ()) 0
+    obtain ⟨s, -, hs⟩ := h1
+    norm_num at hs
+  · intro huniq
+    have hmem : ∀ᵐ ω ∂(Measure.dirac fun _ : ℤ => ()),
+        (fun _ => ![0, 1]) ω ∈ Sx :=
+      Eventually.of_forall fun _ =>
+        ⟨fun h => by fin_cases h <;> norm_num, by norm_num [Fin.sum_univ_two]⟩
+    have hstat : ∀ᵐ ω ∂(Measure.dirac fun _ : ℤ => ()),
+        (fun _ => ![0, 1]) (θ ω)
+          = Tw (fun (_ : Unit) (_ : ℕ) => ![1, 1])
+              (fun (_ : Unit) (_ : ℕ) => ![0, 0]) (1 + 1) (ω 0)
+              ((fun _ => ![0, 1]) ω) :=
+      Eventually.of_forall fun _ => by
+        show ![0, 1] = ShareDynamics.next
+          (ShareDynamics.next ![0, 1] ![1, 1] ![0, 0]) ![1, 1] ![0, 0]
+        funext h
+        fin_cases h <;>
+          norm_num [ShareDynamics.next, ShareDynamics.raw, Fin.sum_univ_two]
+    obtain ⟨ω, hω⟩ := (huniq (fun _ => ![0, 1]) hmem hstat).exists
+    have hZb : ∀ (n : ℕ) (ω : ℕ → Unit),
+        Zb (Tw (fun (_ : Unit) (_ : ℕ) => ![1, 1])
+          (fun (_ : Unit) (_ : ℕ) => ![0, 0]) (1 + 1)) n ω ![1 / 2, 1 / 2]
+          = ![1 / 2, 1 / 2] := by
+      intro n
+      induction n with
+      | zero => intro ω; rfl
+      | succ n ih =>
+          intro ω
+          show Tw (fun (_ : Unit) (_ : ℕ) => ![1, 1])
+              (fun (_ : Unit) (_ : ℕ) => ![0, 0]) (1 + 1) (ω 0)
+              (Zb (Tw (fun (_ : Unit) (_ : ℕ) => ![1, 1])
+                (fun (_ : Unit) (_ : ℕ) => ![0, 0]) (1 + 1)) n (shift ω)
+                ![1 / 2, 1 / 2]) = ![1 / 2, 1 / 2]
+          rw [ih]
+          show ShareDynamics.next
+              (ShareDynamics.next ![1 / 2, 1 / 2] ![1, 1] ![0, 0]) ![1, 1]
+              ![0, 0] = ![1 / 2, 1 / 2]
+          funext h
+          fin_cases h <;>
+            norm_num [ShareDynamics.next, ShareDynamics.raw, Fin.sum_univ_two]
+    have hZp : Zp (Tw (fun (_ : Unit) (_ : ℕ) => ![1, 1])
+          (fun (_ : Unit) (_ : ℕ) => ![0, 0]) (1 + 1)) (GapStationary.Ω₀ (Set.univ : Set Unit))
+          ![1 / 2, 1 / 2] ω = ![1 / 2, 1 / 2] := by
+      have hmemΩ : pst ω ∈ GapStationary.Ω₀ (Set.univ : Set Unit) := by
+        rw [GapStationary.mem_Ω₀]
+        intro a
+        exact ⟨a, le_rfl, Set.mem_univ _⟩
+      unfold Zp LetacAe.Zl
+      rw [ite_eq_left hmemΩ]
+      have hconst : (fun n => Zb (Tw (fun (_ : Unit) (_ : ℕ) => ![1, 1])
+            (fun (_ : Unit) (_ : ℕ) => ![0, 0]) (1 + 1)) n (pst ω)
+            ![1 / 2, 1 / 2]) = fun _ => ![1 / 2, 1 / 2] :=
+        funext fun n => hZb n _
+      rw [hconst]
+      exact tendsto_const_nhds.limUnder_eq
+    rw [hZp] at hω
+    have h0 := congrFun hω 0
+    norm_num at h0
+
 end Shares
 
 end EnvStationary
@@ -349,3 +513,5 @@ end
 #print axioms EnvStationary.unique
 #print axioms EnvStationary.shares
 #print axioms EnvStationary.ergodic_full
+#print axioms EnvStationary.shares_witness
+#print axioms EnvStationary.shares_hgood_drop_NEGATIVE

@@ -150,6 +150,100 @@ theorem close {x y : H → ℝ} (hx : ∀ h, 0 < x h) (hy : ∀ h, 0 < y h) (hx1
   · nlinarith [mul_le_mul_of_nonneg_left hxh1 (by linarith : (0 : ℝ) ≤ R - 1)]
   · nlinarith [mul_le_mul_of_nonneg_left hyh1 (by linarith : (0 : ℝ) ≤ R - 1)]
 
+/-! ## Concrete witness and NEGATIVE
+
+Two households, starts `x 0 = ![3/4, 1/4]`, `y 0 = ![1/4, 3/4]`
+(ratios `3` and `1/3`, so `Rb (x 0) (y 0) 9`), constant returns
+`g t = ![1, 1]` with `G = 1`, constant contributions `e t = ![1, 1]`
+with `ε = 1`, so `θ̄ = 1/2`. `witnessPath x0 e` iterates the share
+step from `x0` with those returns and contributions `e`. The
+NEGATIVE keeps the same starts, returns and bounds but iterates with
+`e = ![0, 0]`, dropping the named hypothesis `he : ∀ t h, ε ≤ e t h`. -/
+
+/-- The share path from `x0` under constant returns `![1, 1]` and
+constant contributions `e`. -/
+def witnessPath (x0 e : Fin 2 → ℝ) : ℕ → Fin 2 → ℝ :=
+  fun t => Nat.rec x0 (fun _ x => next x ![1, 1] e) t
+
+/-- Non-vacuity witness. Every hypothesis of `forget` holds for the
+concrete model and `forget` is applied by name, giving
+`Rb (x n) (y n) (1 + (1/2)^n (9 - 1))` at every `n`; `close` is then
+applied by name at `n = 1`, `h = 0`. -/
+theorem forget_witness :
+    (∀ n, (∀ h, 0 < witnessPath ![3 / 4, 1 / 4] ![1, 1] n h) ∧
+        (∀ h, 0 < witnessPath ![1 / 4, 3 / 4] ![1, 1] n h) ∧
+        ∑ h, witnessPath ![3 / 4, 1 / 4] ![1, 1] n h = 1 ∧
+        ∑ h, witnessPath ![1 / 4, 3 / 4] ![1, 1] n h = 1 ∧
+        Rb (witnessPath ![3 / 4, 1 / 4] ![1, 1] n)
+          (witnessPath ![1 / 4, 3 / 4] ![1, 1] n)
+          (1 + (1 / (1 + 1)) ^ n * (9 - 1))) ∧
+      |witnessPath ![3 / 4, 1 / 4] ![1, 1] 1 0
+        - witnessPath ![1 / 4, 3 / 4] ![1, 1] 1 0|
+        ≤ (1 / (1 + 1)) ^ 1 * (9 - 1) := by
+  have hforget := forget (x := witnessPath ![3 / 4, 1 / 4] ![1, 1])
+    (y := witnessPath ![1 / 4, 3 / 4] ![1, 1]) (g := fun _ => ![1, 1])
+    (e := fun _ => ![1, 1]) (G := 1) (ε := 1) (R0 := 9)
+    (fun h => by fin_cases h <;> norm_num [witnessPath])
+    (fun h => by fin_cases h <;> norm_num [witnessPath])
+    (by norm_num [witnessPath, Fin.sum_univ_two])
+    (by norm_num [witnessPath, Fin.sum_univ_two])
+    (fun t h => by fin_cases h <;> norm_num)
+    (fun t h => by fin_cases h <;> norm_num) (by norm_num)
+    (fun t h => by fin_cases h <;> norm_num) (fun t => rfl) (fun t => rfl)
+    (fun i j => by fin_cases i <;> fin_cases j <;> norm_num [witnessPath])
+  refine ⟨hforget, ?_⟩
+  obtain ⟨hxp, hyp, hx1, hy1, hR⟩ := hforget 1
+  have hc := close hxp hyp hx1 hy1 hR 0
+  norm_num at hc
+  have hbound : (1 / (1 + 1) : ℝ) ^ 1 * (9 - 1) = 4 := by norm_num
+  rw [hbound]
+  exact hc
+
+/-- NEGATIVE. The same starts `![3/4, 1/4]`, `![1/4, 3/4]`, returns
+`g t = ![1, 1]` and bounds `G = ε = 1`, `R0 = 9` as the witness, with
+`hx0`, `hy0`, `hx01`, `hy01`, `hg`, `hgG`, `hε`, `hxn`, `hyn` and
+`hR0` retained, but contributions `e t = ![0, 0]`, dropping the named
+hypothesis `he : ∀ t h, ε ≤ e t h` of `forget`. Without
+contributions neither path moves, so at `n = 1` the ratio of ratios
+is still `9`, above `1 + (1/2)(9 - 1) = 5`: `Rb` at the claimed bound
+fails. -/
+theorem forget_he_drop_NEGATIVE :
+    (∀ h, 0 < witnessPath ![3 / 4, 1 / 4] ![0, 0] 0 h) ∧
+      (∀ h, 0 < witnessPath ![1 / 4, 3 / 4] ![0, 0] 0 h) ∧
+      (∑ h, witnessPath ![3 / 4, 1 / 4] ![0, 0] 0 h = 1) ∧
+      (∑ h, witnessPath ![1 / 4, 3 / 4] ![0, 0] 0 h = 1) ∧
+      (∀ t : ℕ, ∀ h : Fin 2, (0 : ℝ) ≤ (fun _ : ℕ => (![1, 1] : Fin 2 → ℝ)) t h) ∧
+      (∀ t : ℕ, ∀ h : Fin 2, (fun _ : ℕ => (![1, 1] : Fin 2 → ℝ)) t h ≤ 1) ∧
+      (0 : ℝ) < 1 ∧
+      (∀ t, witnessPath ![3 / 4, 1 / 4] ![0, 0] (t + 1)
+        = next (witnessPath ![3 / 4, 1 / 4] ![0, 0] t)
+            ((fun _ : ℕ => (![1, 1] : Fin 2 → ℝ)) t)
+            ((fun _ : ℕ => (![0, 0] : Fin 2 → ℝ)) t)) ∧
+      (∀ t, witnessPath ![1 / 4, 3 / 4] ![0, 0] (t + 1)
+        = next (witnessPath ![1 / 4, 3 / 4] ![0, 0] t)
+            ((fun _ : ℕ => (![1, 1] : Fin 2 → ℝ)) t)
+            ((fun _ : ℕ => (![0, 0] : Fin 2 → ℝ)) t)) ∧
+      Rb (witnessPath ![3 / 4, 1 / 4] ![0, 0] 0)
+        (witnessPath ![1 / 4, 3 / 4] ![0, 0] 0) 9 ∧
+      ¬ (∀ t : ℕ, ∀ h : Fin 2, (1 : ℝ) ≤ (fun _ : ℕ => (![0, 0] : Fin 2 → ℝ)) t h) ∧
+      ¬ Rb (witnessPath ![3 / 4, 1 / 4] ![0, 0] 1)
+          (witnessPath ![1 / 4, 3 / 4] ![0, 0] 1)
+          (1 + (1 / (1 + 1)) ^ 1 * (9 - 1)) := by
+  refine ⟨fun h => by fin_cases h <;> norm_num [witnessPath],
+    fun h => by fin_cases h <;> norm_num [witnessPath],
+    by norm_num [witnessPath, Fin.sum_univ_two],
+    by norm_num [witnessPath, Fin.sum_univ_two],
+    fun t h => by fin_cases h <;> norm_num,
+    fun t h => by fin_cases h <;> norm_num, by norm_num,
+    fun t => rfl, fun t => rfl,
+    fun i j => by fin_cases i <;> fin_cases j <;> norm_num [witnessPath],
+    fun he => by
+      have := he 0 0
+      norm_num at this,
+    fun hRb => by
+      have := hRb 0 1
+      norm_num [witnessPath, next, raw, Fin.sum_univ_two] at this⟩
+
 end ShareForgetting
 
 end
@@ -158,3 +252,5 @@ end
 #print axioms ShareForgetting.step
 #print axioms ShareForgetting.forget
 #print axioms ShareForgetting.close
+#print axioms ShareForgetting.forget_witness
+#print axioms ShareForgetting.forget_he_drop_NEGATIVE

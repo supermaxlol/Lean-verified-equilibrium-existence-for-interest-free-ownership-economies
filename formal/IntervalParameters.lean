@@ -52,9 +52,34 @@ theorem steady_capacity_mem {I δ Il Ih δl δh : ℝ} (hIl : 0 ≤ Il) (hδl : 
 
 alias converges_1073 := CapacityReplacement.converges
 
+/-- Witness (Stage 1092): `steady_capacity_mem` applied by name with investment
+`I = 4 ∈ [2, 6]` and wear `δ = 2 ∈ [1, 2]`; every hypothesis is checked and the
+steady capacity `4 / 2` lies in `[2 / 2, 6 / 1]`. -/
+theorem witness_steady_capacity_mem :
+    (0 : ℝ) ≤ 2 ∧ (0 : ℝ) < 1 ∧ (4 : ℝ) ∈ Icc 2 6 ∧ (2 : ℝ) ∈ Icc 1 2 ∧
+    (4 : ℝ) / 2 ∈ Icc (2 / 2) (6 / 1) := by
+  have hIl : (0 : ℝ) ≤ 2 := by norm_num
+  have hδl : (0 : ℝ) < 1 := by norm_num
+  have hI : (4 : ℝ) ∈ Icc 2 6 := ⟨by norm_num, by norm_num⟩
+  have hδ : (2 : ℝ) ∈ Icc 1 2 := ⟨by norm_num, by norm_num⟩
+  exact ⟨hIl, hδl, hI, hδ, steady_capacity_mem hIl hδl hI hδ⟩
+
+/-- NEGATIVE (Stage 1092): dropping the single named hypothesis `hδ`
+(`δ ∈ Icc δl δh`) in the same model breaks `steady_capacity_mem`: with the same
+`Il = 2`, `Ih = 6`, `δl = 1`, `δh = 2` and `I = 4`, taking wear `δ = 8` outside
+`[1, 2]` gives steady capacity `4 / 8`, which is not in `[2 / 2, 6 / 1]`. -/
+theorem steady_capacity_mem_NEGATIVE :
+    ¬ ∀ I δ Il Ih δl δh : ℝ, 0 ≤ Il → 0 < δl → I ∈ Icc Il Ih →
+      I / δ ∈ Icc (Il / δh) (Ih / δl) := by
+  intro h
+  have h1 := h 4 8 2 6 1 2 (by norm_num) (by norm_num) ⟨by norm_num, by norm_num⟩
+  norm_num [Set.mem_Icc] at h1
+
 end IntervalParameters
 
 #print axioms IntervalParameters.add_mem
 #print axioms IntervalParameters.mul_mem_nonneg
 #print axioms IntervalParameters.mono_mem
 #print axioms IntervalParameters.steady_capacity_mem
+#print axioms IntervalParameters.witness_steady_capacity_mem
+#print axioms IntervalParameters.steady_capacity_mem_NEGATIVE

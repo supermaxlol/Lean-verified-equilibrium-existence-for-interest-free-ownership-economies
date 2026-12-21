@@ -5,3 +5,7 @@
 'DrezeScaleInvariance.dreze_equilibrium_rescale_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DrezeScaleInvariance.dreze_sequential_equilibrium_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DrezeScaleInvariance.dreze_heterogeneous_mrs_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DrezeScaleInvariance.dreze_fisher_unanimity_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DrezeScaleInvariance.dreze_fisher_unanimity_negative_drop_hθsum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

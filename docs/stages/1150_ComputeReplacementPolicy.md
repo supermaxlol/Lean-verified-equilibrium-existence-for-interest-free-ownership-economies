@@ -1,6 +1,6 @@
 # Stage 1150: ComputeReplacementPolicy (Compute replacement policy)
 
-File: [`formal/ComputeReplacementPolicy.lean`](../../formal/ComputeReplacementPolicy.lean) (15 audited declarations; imports `ComputeCapitalTransition`, `CapacityReplacement`). Status: **integrated, compiled in the library**.
+File: [`formal/ComputeReplacementPolicy.lean`](../../formal/ComputeReplacementPolicy.lean) (17 audited declarations; imports `ComputeCapitalTransition`, `CapacityReplacement`). Status: **PARTIAL** (aligned to the formal header).
 
 Stage 1147 derived investment I_t = lambda M_t / q and proved the stock is maintained exactly when investment replaces total outflow. This stage turns that into a dated policy under partial, time-varying depreciation. Required replacement at date t is total outflow, (delta_w t + delta_r t + delta_o t) Kc t, split by cause; the shortfall is required less bought, and the stock moves by exactly minus the shortfall. Supplied: outflow-rate paths, initial stock and target, hardware price, net cash inflow path and initial reserve (Stage 1149 owns receipts), lambda and theta at instantiation. Derived: required replacement path, trichotomy, cumulative accounting, target condition, both exhaustion results, reserve identity.
 
@@ -16,11 +16,15 @@ Stage 1147 derived investment I_t = lambda M_t / q and proved the stock is maint
 * reserve_cannot_fund_persistent_shortfall (NEGATIVE): required spend persistently above net inflow exhausts every finite reserve; a reserve delays the date, it does not change the sign. Stage 1141 is the fixed-cycle case, Stage 1139 the constant-upkeep case.
 * funded_preservation_inequality: funded preservation bounds cumulative required spend by initial reserve plus cumulative inflow.
 * partial_depreciation_requirement: required replacement is the outflow fraction of the stock, the whole stock only at full depreciation or zero stock.
+* target_preserved_witness: target_preserved_iff applied by name at target 10, rates 1/20, 1/20, 0, stock 10, investment 1; target held every date.
+* target_preserved_NEGATIVE_dropping_hKc (NEGATIVE): same rates, investment and target, stock path 10 + t, dropping only the named hypothesis hKc (the stock law); the equivalence fails.
 * policy_1147: derived investment lambda theta (1 - alpha beta) Y_t / q preserves the stock exactly when it meets the requirement; preservation is a restriction on lambda, theta, not a choice.
 
 **Built on.** Stages 1147, 1148 (register interface), 1149 (budget interface), 1073, 1138, 1139, 1141.
 
 Status: **PARTIAL**.
+
+Backfill evidence: `target_preserved_witness` and `target_preserved_NEGATIVE_dropping_hKc` added in this round; not compiled and no CI verdict in this evidence. Label aligned to the formal header (**PARTIAL**); the note header previously said "integrated, compiled in the library" while the status line already said PARTIAL — mismatch flagged, no upgrade.
 
 ## Not claimed
 

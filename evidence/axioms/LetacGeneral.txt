@@ -2,3 +2,5 @@
 'LetacGeneral.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LetacGeneral.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LetacGeneral.converge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LetacGeneral.converge_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LetacGeneral.converge_close_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

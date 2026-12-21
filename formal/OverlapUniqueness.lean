@@ -179,6 +179,131 @@ theorem overlap_unique (θ K : J → ℝ) (hθ : ∀ j, 0 < θ j) (hK : ∀ j, 0
     rw [← (e2.kelly h).foc_eq j hh, ← resv_congr (hW h)]
     exact (e1.kelly h).foc_le j
 
+
+/-- Witness for `overlap_unique`: one household, two states, two issues.
+Beliefs `![1/2, 1/2]`, payoffs `R = ![![1, 3], ![1, 0]]` (safe issue and
+state-`0` issue), savings `4`, prices `![1, 1]`, units `![3, 1]`,
+`θ = ![3, 1]`, `K = ![3, 1]`, so supply `min (θ q) K = ![3, 1]` clears.
+Both equilibria are this one; every hypothesis is checked and
+`overlap_unique` is applied. -/
+theorem overlap_unique_witness :
+    (∀ j, 0 < (![3, 1] : Fin 2 → ℝ) j) ∧
+      (∀ j, 0 < (![3, 1] : Fin 2 → ℝ) j) ∧
+      (∀ h, 0 < (fun _ : Fin 1 => (4 : ℝ)) h) ∧
+      (∀ h s, 0 < (fun _ : Fin 1 => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) h s) ∧
+      (∀ h, ∑ s, (fun _ : Fin 1 => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) h s = 1) ∧
+      OverlapEq (![3, 1] : Fin 2 → ℝ) (![3, 1] : Fin 2 → ℝ)
+          (fun _ : Fin 1 => (![1 / 2, 1 / 2] : Fin 2 → ℝ))
+          (![![1, 3], ![1, 0]] : Fin 2 → Fin 2 → ℝ)
+          (fun _ : Fin 1 => (4 : ℝ)) (![1, 1] : Fin 2 → ℝ)
+          (fun _ : Fin 1 => (![3, 1] : Fin 2 → ℝ)) ∧
+      OverlapEq (![3, 1] : Fin 2 → ℝ) (![3, 1] : Fin 2 → ℝ)
+          (fun _ : Fin 1 => (![1 / 2, 1 / 2] : Fin 2 → ℝ))
+          (![![1, 3], ![1, 0]] : Fin 2 → Fin 2 → ℝ)
+          (fun _ : Fin 1 => (4 : ℝ)) (![1, 1] : Fin 2 → ℝ)
+          (fun _ : Fin 1 => (![3, 1] : Fin 2 → ℝ)) ∧
+      ((![1, 1] : Fin 2 → ℝ) = (![1, 1] : Fin 2 → ℝ) ∧
+        ∀ h s, W (![![1, 3], ![1, 0]] : Fin 2 → Fin 2 → ℝ)
+            ((fun _ : Fin 1 => (![3, 1] : Fin 2 → ℝ)) h) s =
+          W (![![1, 3], ![1, 0]] : Fin 2 → Fin 2 → ℝ)
+            ((fun _ : Fin 1 => (![3, 1] : Fin 2 → ℝ)) h) s) := by
+  have heq : OverlapEq (![3, 1] : Fin 2 → ℝ) (![3, 1] : Fin 2 → ℝ)
+      (fun _ : Fin 1 => (![1 / 2, 1 / 2] : Fin 2 → ℝ))
+      (![![1, 3], ![1, 0]] : Fin 2 → Fin 2 → ℝ)
+      (fun _ : Fin 1 => (4 : ℝ)) (![1, 1] : Fin 2 → ℝ)
+      (fun _ : Fin 1 => (![3, 1] : Fin 2 → ℝ)) := by
+    refine ⟨fun j => by fin_cases j <;> norm_num, fun h => ?_,
+      fun j => by fin_cases j <;>
+        simp [supplyAt]⟩
+    refine ⟨fun j => by fin_cases j <;> norm_num,
+      by norm_num [Fin.sum_univ_two],
+      fun s => by fin_cases s <;>
+        simp [W, Fin.sum_univ_two],
+      fun j => by fin_cases j <;>
+        simp [resv, W, Fin.sum_univ_two] <;> norm_num,
+      fun j _ => by fin_cases j <;>
+        simp [resv, W, Fin.sum_univ_two] <;> norm_num⟩
+  have hθ : ∀ j, 0 < (![3, 1] : Fin 2 → ℝ) j := fun j => by
+    fin_cases j <;> norm_num
+  have hS : ∀ h, 0 < (fun _ : Fin 1 => (4 : ℝ)) h := fun _ => by norm_num
+  have hπ : ∀ h s, 0 < (fun _ : Fin 1 => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) h s :=
+    fun _ s => by fin_cases s <;> norm_num
+  have hπ1 : ∀ h, ∑ s, (fun _ : Fin 1 => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) h s
+      = 1 := fun _ => by norm_num [Fin.sum_univ_two]
+  exact ⟨hθ, hθ, hS, hπ, hπ1, heq, heq,
+    overlap_unique _ _ hθ hθ hS hπ hπ1 heq heq⟩
+
+/-- NEGATIVE for `overlap_unique`: two households, two states, two issues,
+`θ = K = 2`, savings `2`, prices `![1, 1]`, payoffs
+`R = ![![1, 1], ![1, 0]]`. The named hypothesis `hπ` (beliefs positive in
+every state) is dropped: both households put belief `![1, 0]`, so state
+`1` is ignored (beliefs still sum to `1`). One equilibrium has both
+households holding `![1, 1]`; another has them holding `![3/2, 1/2]` and
+`![1/2, 3/2]`. Prices coincide but household `0`'s state-`1` wealth is
+`1` in the first and `3/2` in the second, so the wealth conclusion fails. -/
+theorem overlap_unique_NEGATIVE :
+    (∀ j, 0 < (fun _ : Fin 2 => (2 : ℝ)) j) ∧
+      (∀ j, 0 < (fun _ : Fin 2 => (2 : ℝ)) j) ∧
+      (∀ h, 0 < (fun _ : Fin 2 => (2 : ℝ)) h) ∧
+      ¬ (∀ h s, 0 < (fun _ : Fin 2 => (![1, 0] : Fin 2 → ℝ)) h s) ∧
+      (∀ h, ∑ s, (fun _ : Fin 2 => (![1, 0] : Fin 2 → ℝ)) h s = 1) ∧
+      OverlapEq (fun _ : Fin 2 => (2 : ℝ)) (fun _ : Fin 2 => (2 : ℝ))
+          (fun _ : Fin 2 => (![1, 0] : Fin 2 → ℝ))
+          (![![1, 1], ![1, 0]] : Fin 2 → Fin 2 → ℝ)
+          (fun _ : Fin 2 => (2 : ℝ)) (![1, 1] : Fin 2 → ℝ)
+          (fun _ : Fin 2 => (![1, 1] : Fin 2 → ℝ)) ∧
+      OverlapEq (fun _ : Fin 2 => (2 : ℝ)) (fun _ : Fin 2 => (2 : ℝ))
+          (fun _ : Fin 2 => (![1, 0] : Fin 2 → ℝ))
+          (![![1, 1], ![1, 0]] : Fin 2 → Fin 2 → ℝ)
+          (fun _ : Fin 2 => (2 : ℝ)) (![1, 1] : Fin 2 → ℝ)
+          (![![3 / 2, 1 / 2], ![1 / 2, 3 / 2]] : Fin 2 → Fin 2 → ℝ) ∧
+      ¬ ((![1, 1] : Fin 2 → ℝ) = (![1, 1] : Fin 2 → ℝ) ∧
+        ∀ h s, W (![![1, 1], ![1, 0]] : Fin 2 → Fin 2 → ℝ)
+            ((fun _ : Fin 2 => (![1, 1] : Fin 2 → ℝ)) h) s =
+          W (![![1, 1], ![1, 0]] : Fin 2 → Fin 2 → ℝ)
+            ((![![3 / 2, 1 / 2], ![1 / 2, 3 / 2]] : Fin 2 → Fin 2 → ℝ) h) s) := by
+  have heq1 : OverlapEq (fun _ : Fin 2 => (2 : ℝ)) (fun _ : Fin 2 => (2 : ℝ))
+      (fun _ : Fin 2 => (![1, 0] : Fin 2 → ℝ))
+      (![![1, 1], ![1, 0]] : Fin 2 → Fin 2 → ℝ)
+      (fun _ : Fin 2 => (2 : ℝ)) (![1, 1] : Fin 2 → ℝ)
+      (fun _ : Fin 2 => (![1, 1] : Fin 2 → ℝ)) := by
+    refine ⟨fun j => by fin_cases j <;> norm_num, fun h => ?_,
+      fun j => by fin_cases j <;>
+        simp [supplyAt]⟩
+    refine ⟨fun j => by fin_cases j <;> norm_num,
+      by norm_num [Fin.sum_univ_two],
+      fun s => by fin_cases s <;>
+        simp [W, Fin.sum_univ_two],
+      fun j => by fin_cases j <;>
+        simp [resv, W, Fin.sum_univ_two] <;> norm_num,
+      fun j _ => by fin_cases j <;>
+        simp [resv, W, Fin.sum_univ_two] <;> norm_num⟩
+  have heq2 : OverlapEq (fun _ : Fin 2 => (2 : ℝ)) (fun _ : Fin 2 => (2 : ℝ))
+      (fun _ : Fin 2 => (![1, 0] : Fin 2 → ℝ))
+      (![![1, 1], ![1, 0]] : Fin 2 → Fin 2 → ℝ)
+      (fun _ : Fin 2 => (2 : ℝ)) (![1, 1] : Fin 2 → ℝ)
+      (![![3 / 2, 1 / 2], ![1 / 2, 3 / 2]] : Fin 2 → Fin 2 → ℝ) := by
+    refine ⟨fun j => by fin_cases j <;> norm_num, fun h => ?_,
+      fun j => by fin_cases j <;>
+        simp [supplyAt, Fin.sum_univ_two] <;> norm_num⟩
+    fin_cases h <;>
+      refine ⟨fun j => by fin_cases j <;> norm_num,
+        by norm_num [Fin.sum_univ_two],
+        fun s => by fin_cases s <;>
+          simp [W, Fin.sum_univ_two] ; norm_num,
+        fun j => by fin_cases j <;>
+          simp [resv, W, Fin.sum_univ_two] <;> norm_num,
+        fun j _ => by fin_cases j <;>
+          simp [resv, W, Fin.sum_univ_two] <;> norm_num⟩
+  refine ⟨fun _ => by norm_num, fun _ => by norm_num, fun _ => by norm_num,
+    fun h => by
+      have := h 0 1; norm_num at this,
+    fun _ => by simp [Fin.sum_univ_two],
+    heq1, heq2, fun h => ?_⟩
+  have hw := h.2 0 1
+  simp [W, Fin.sum_univ_two] at hw
+  norm_num at hw
+
 end OverlapUniqueness
 
 end
@@ -188,3 +313,5 @@ end
 #print axioms OverlapUniqueness.kelly_kkt_optimal
 #print axioms OverlapUniqueness.house_overlap
 #print axioms OverlapUniqueness.overlap_unique
+#print axioms OverlapUniqueness.overlap_unique_witness
+#print axioms OverlapUniqueness.overlap_unique_NEGATIVE

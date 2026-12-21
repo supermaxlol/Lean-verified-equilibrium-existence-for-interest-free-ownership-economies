@@ -1,6 +1,6 @@
 # Stage 1022: BalancedGrowthPath (balanced growth; endogenous growth open)
 
-File: [`formal/BalancedGrowthPath.lean`](../../formal/BalancedGrowthPath.lean) (28 audited declarations; imports Mathlib, `InfiniteEquilibrium`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/BalancedGrowthPath.lean`](../../formal/BalancedGrowthPath.lean) (31 audited declarations; imports Mathlib, `InfiniteEquilibrium`). Status: **PARTIAL** (aligned to the formal header). This batch's witness/NEGATIVE additions are not compiled and no CI verdict is in evidence here.
 
 Setting of Stage 1021 plus **exogenous labour-augmenting technology** `E_t = (1 + g)^t`
 (`tech g t`), `1 + g > 0`: output `A K_t^α (E_t L_t)^(1-α)`, hour wage
@@ -32,6 +32,13 @@ Setting of Stage 1021 plus **exogenous labour-augmenting technology** `E_t = (1 
 * `saving_level_not_growth`: different saving shares give different detrended levels `k*/L*`,
   while the growth factor is `1 + g` for every `s`.
 * `no_growth`: `g = 0` gives back the original economy.
+* `bgp_exists_witness`: one concrete one-type economy (`A = 2`, `α = 1/2`, `s = 1/2`,
+  `δ = 1/4`, `λ = 1/2`, `g = 1/4`) meets every hypothesis of `bgp_exists`, applied by name;
+  the balanced growth path conclusion holds for it.
+* `bgp_exists_NEGATIVE_hs`: the same economy with `s = 0` meets every other hypothesis
+  (`Hyp`, `0 < 1 + g`, `0 < δ + g`, `δ < 1`, `0 ≤ λ`, `λ < 1`, `κ > 0`), but no detrended
+  stationary state exists (detrended accumulation gives `ks = (3/5) ks`, `ks > 0`), so the
+  `bgp_exists` conclusion fails without `hs` (`0 < s`).
 
 BalancedGrowth (Stage 879) is a linear-technology result with no labour, prices or households; it
 is not reused here.

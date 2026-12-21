@@ -17,7 +17,7 @@ project `j` is then
       `T` of income stakes that keeps them nonnegative has exactly one path for every sequence of states. 700 is
       `T = cut ω` (`cstep_iff`); claimant households are `T = withClaims ω σ` (`claims_path`).
 (iv)  `balanceT`: accounts close each period.
-Status: draft. -/
+Status: PROVED. -/
 noncomputable section
 open scoped BigOperators
 open scoped Classical
@@ -192,6 +192,54 @@ theorem claims_path [Nonempty Hh] {P : (J → ℝ) → Setup Sx J Hh} {oc : (J �
         (Qa 0 = p0 ∧ ∀ t, TStep P oc (withClaims ω σ) d lam (Qa t) (ω' t) (Qa (t + 1))) → Qa = Pa :=
   tpath_exists_unique (fun _ hH h j => withClaims_nonneg ω hσ hH h j) hd1 hl0 hl1 hp0 ω'
 
+/-- Witness: one project (`Fin 1`) with outside-claim share
+`ω ≡ 1 / 2`, two households (`Fin 2`) holding the claim in equal
+proportions `σ j h = 1 / 2`, and installed stakes `H h j = ![2, 4] h`.
+`col_sum` applied by name gives that the households' income stakes in
+the project add up to the installed units `∑ h, H h 0`: the claim
+only moves income between households. -/
+theorem col_sum_witness :
+    ∑ h : Fin 2, withClaims
+        (fun _ : Fin 1 => (⟨(1 / 2 : ℝ), ⟨by norm_num, by norm_num⟩⟩ : Icc (0 : ℝ) 1))
+        (fun (_ : Fin 1) (_ : Fin 2) => (1 / 2 : ℝ))
+        (fun (h : Fin 2) (_ : Fin 1) => (![(2 : ℝ), 4] : Fin 2 → ℝ) h) h 0 =
+      ∑ h : Fin 2, (fun (h : Fin 2) (_ : Fin 1) => (![(2 : ℝ), 4] : Fin 2 → ℝ) h) h 0 := by
+  have hσ1 : ∀ j : Fin 1,
+      ∑ h : Fin 2, (fun (_ : Fin 1) (_ : Fin 2) => (1 / 2 : ℝ)) j h = 1 := by
+    intro _j
+    show ∑ _h : Fin 2, (1 / 2 : ℝ) = 1
+    rw [Fin.sum_univ_two]
+    norm_num
+  exact col_sum _ hσ1 _ 0
+
+/-- NEGATIVE: the same project, claim share `ω ≡ 1 / 2`, and installed
+stakes `H h j = ![2, 4] h`, but claim proportions `σ j h = 1` for both
+households, dropping the named hypothesis `hσ1 : ∀ j, ∑ h, σ j h = 1`
+of `col_sum` (here `∑ h, σ 0 h = 2`). Each household is then credited
+with the whole outside share, the stakes add up to `9` rather than
+the installed `6`, and the conclusion of `col_sum` fails: the claim
+proportions must add up to one for nothing to be created. -/
+theorem col_sum_without_shares_sum_NEGATIVE :
+    ¬ (∀ j : Fin 1, ∑ h : Fin 2, (fun (_ : Fin 1) (_ : Fin 2) => (1 : ℝ)) j h = 1) ∧
+      ∑ h : Fin 2, withClaims
+          (fun _ : Fin 1 => (⟨(1 / 2 : ℝ), ⟨by norm_num, by norm_num⟩⟩ : Icc (0 : ℝ) 1))
+          (fun (_ : Fin 1) (_ : Fin 2) => (1 : ℝ))
+          (fun (h : Fin 2) (_ : Fin 1) => (![(2 : ℝ), 4] : Fin 2 → ℝ) h) h 0 ≠
+        ∑ h : Fin 2, (fun (h : Fin 2) (_ : Fin 1) => (![(2 : ℝ), 4] : Fin 2 → ℝ) h) h 0 := by
+  have hL : ∑ h : Fin 2, withClaims
+        (fun _ : Fin 1 => (⟨(1 / 2 : ℝ), ⟨by norm_num, by norm_num⟩⟩ : Icc (0 : ℝ) 1))
+        (fun (_ : Fin 1) (_ : Fin 2) => (1 : ℝ))
+        (fun (h : Fin 2) (_ : Fin 1) => (![(2 : ℝ), 4] : Fin 2 → ℝ) h) h 0 = 9 := by
+    norm_num [withClaims, Fin.sum_univ_two]
+  have hR : ∑ h : Fin 2,
+        (fun (h : Fin 2) (_ : Fin 1) => (![(2 : ℝ), 4] : Fin 2 → ℝ) h) h 0 = 6 := by
+    norm_num [Fin.sum_univ_two]
+  refine ⟨fun h => ?_, by rw [hL, hR]; norm_num⟩
+  have h0 := h 0
+  rw [Fin.sum_univ_two] at h0
+  change (1 : ℝ) + 1 = 1 at h0
+  norm_num at h0
+
 end ClaimantHouseholds
 
 end
@@ -200,3 +248,5 @@ end
 #print axioms ClaimantHouseholds.income_kept
 #print axioms ClaimantHouseholds.tpath_exists_unique
 #print axioms ClaimantHouseholds.claims_path
+#print axioms ClaimantHouseholds.col_sum_witness
+#print axioms ClaimantHouseholds.col_sum_without_shares_sum_NEGATIVE

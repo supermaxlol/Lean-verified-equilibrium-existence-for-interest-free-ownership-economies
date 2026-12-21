@@ -1,5 +1,6 @@
 import UnifiedConstitution
 import ConstitutionTransition
+import Witness832
 
 /-! Stage 838: a change of regime. The economy runs under old primitives until date `t0` and under new
 primitives from then on. Does the constitution carry its obligations across the change and reach a new one?
@@ -75,11 +76,11 @@ theorem regime_change
           Q / ((EnergyAllocation.value v x - δb) * K0) ≤ β0)) ∧
     -- (ii) claims across the change
     (coversTV (Lb t0 L0 L1) (Cp t0 kk L0 L1) T ↔ kk * (L1 - L0) ≤ T) ∧
-    (∀ t, capc (I t) (rh (I t) (Cp t0 kk L0 L1 t) T) (kh (Cp t0 kk L0 L1 t) T) = Cp t0 kk L0 L1 t ∧
+    (∀ t : ℕ, capc (I t) (rh (I t) (Cp t0 kk L0 L1 t) T) (kh (Cp t0 kk L0 L1 t) T) = Cp t0 kk L0 L1 t ∧
       pay (kh (Cp t0 kk L0 L1 t) T) (I t) (rh (I t) (Cp t0 kk L0 L1 t) T) = I t - Cp t0 kk L0 L1 t) ∧
     -- (iii) the old investor's claim
-    (∀ t, ShockIncidence.shortfall (β0 * Rv t) (Rv t) = 0) ∧
-    (∀ t, 0 < ShockIncidence.shortfall Q (Rv t) ↔ Rv t < Q) := by
+    (∀ t : ℕ, ShockIncidence.shortfall (β0 * Rv t) (Rv t) = 0) ∧
+    (∀ t : ℕ, 0 < ShockIncidence.shortfall Q (Rv t) ↔ Rv t < Q) := by
   have hC : ∀ t, 0 < Cp t0 kk L0 L1 t := fun t => by
     unfold Cp; split_ifs <;> linarith
   refine ⟨?_, phase_in t0 kk hL00.le hL01, constitution_tv hT hC hI, own_survives hβ1 hRv,
@@ -90,9 +91,171 @@ theorem regime_change
   refine ⟨x, hx, hopt, σs, hσs, R, hR, hRS, hho, ?_⟩
   have hyz : EnergyAllocation.value v z ≤ EnergyAllocation.value v x := hopt z hz
   exact old_share_meets (mul_pos (by linarith) hK0)
+/-- Joint satisfiability witness for `regime_change`.
+The new regime uses the concrete primitives of the stage 832 witness.
+The old claims bound is `1 / 2`.
+The new claims bound is `1`.
+The switch date is `1` and the phase-in length is `1`.
+Income is `2` at every date.
+The old ownership share is `1 / 2`.
+Revenue is `1` at every date.
+Every hypothesis is discharged at these concrete primitives.
+The headline is then applied by name. -/
+theorem regime_change_witness :
+    (∃ x, EnergyAllocation.feasible ![1, 1] 1 x ∧
+      (∀ x', EnergyAllocation.feasible ![1, 1] 1 x' →
+        EnergyAllocation.value ![3, 2] x' ≤ EnergyAllocation.value ![3, 2] x) ∧
+      ∃ σs ∈ GeneralEvidence.feas (fun σ => σ / 4) 1 1, ∃ R, 1 ≤ R ∧
+        (R - 1) * IncomeFixedPoint.S ![1 / 2, 3 / 4] ![4, 4] ![1 / 4, 1 / 4] R
+          = GeneralEvidence.flg (1 / 2) (TrancheFromProduction.D 1 2 1) 1
+              (fun σ => σ / 4) (fun σ => σ / 2) σs
+            + (1 - 2 / ((EnergyAllocation.value ![3, 2] x - 1) * 2))
+              * ((EnergyAllocation.value ![3, 2] x - 1) * 2) ∧
+        (∀ h, ∀ τ, 0 ≤ τ → τ < ![4, 4] h →
+          IncomeFixedPoint.U (![1 / 2, 3 / 4] h) (![4, 4] h) (![1 / 4, 1 / 4] h) R τ
+            ≤ IncomeFixedPoint.U (![1 / 2, 3 / 4] h) (![4, 4] h) (![1 / 4, 1 / 4] h) R
+              (IncomeFixedPoint.ts (![1 / 2, 3 / 4] h) (![4, 4] h) (![1 / 4, 1 / 4] h) R)) ∧
+        (2 ≤ (1 / 2) * ((EnergyAllocation.value ![3, 2] x - 1) * 2) ↔
+          2 / ((EnergyAllocation.value ![3, 2] x - 1) * 2) ≤ 1 / 2)) ∧
+    (coversTV (Lb 1 (1 / 2) 1) (Cp 1 1 (1 / 2) 1) 1 ↔
+      ((1 : ℕ) : ℝ) * (1 - 1 / 2) ≤ 1) ∧
+    (∀ t : ℕ, capc ((fun _ => (2 : ℝ)) t) (rh ((fun _ => (2 : ℝ)) t) (Cp 1 1 (1 / 2) 1 t) 1)
+        (kh (Cp 1 1 (1 / 2) 1 t) 1) = Cp 1 1 (1 / 2) 1 t ∧
+      pay (kh (Cp 1 1 (1 / 2) 1 t) 1) ((fun _ => (2 : ℝ)) t)
+        (rh ((fun _ => (2 : ℝ)) t) (Cp 1 1 (1 / 2) 1 t) 1)
+        = (fun _ => (2 : ℝ)) t - Cp 1 1 (1 / 2) 1 t) ∧
+    (∀ t : ℕ, ShockIncidence.shortfall ((1 / 2) * (fun _ => (1 : ℝ)) t)
+      ((fun _ => (1 : ℝ)) t) = 0) ∧
+    (∀ t : ℕ, 0 < ShockIncidence.shortfall 2 ((fun _ => (1 : ℝ)) t) ↔
+      (fun _ => (1 : ℝ)) t < 2) := by
+  have hS : (1 : ℝ) < IncomeFixedPoint.S ![1 / 2, 3 / 4] ![4, 4] ![1 / 4, 1 / 4] 1 := by
+    rw [CapstoneWitness832.S_one]; norm_num
+  exact regime_change
+    (H := Fin 2) (δ := ![1 / 2, 3 / 4]) (wv := ![4, 4]) (yo := ![1 / 4, 1 / 4])
+    (by intro h; fin_cases h <;> norm_num)
+    (by intro h; fin_cases h <;> norm_num)
+    (by intro h; fin_cases h <;> norm_num)
+    (by intro h; fin_cases h <;> norm_num)
+    (al := fun σ => σ / 4) (be := fun σ => σ / 2)
+    (by continuity) (by continuity)
+    (πp := 1 / 2) (wf := 1) (B := 1) (k := 1) (by norm_num)
+    (g := 1) (A := 2) (c := 1) (δs := 1 / 4)
+    (by norm_num) (by norm_num) (by norm_num)
+    (by rw [CapstoneWitness832.dmin_wit]; norm_num)
+    (by linarith)
+    (by
+      simp only [TrancheFromProduction.val, TrancheFromProduction.D,
+        TrancheFromProduction.pistar]
+      rw [CapstoneWitness832.S_one]; norm_num)
+    (by simp [GeneralEvidence.flg, TrancheFromProduction.D,
+      TrancheFromProduction.pistar]; norm_num)
+    (ι := Fin 2) (cp := ![1, 1]) (v := ![3, 2]) (Eg := 1)
+    (by intro i; fin_cases i <;> norm_num) (by norm_num)
+    (z := ![1, 0])
+    (by
+      refine ⟨fun i => ?_, ?_⟩
+      · fin_cases i <;> norm_num
+      · norm_num [Fin.sum_univ_two])
+    (δb := 1) (K0 := 2) (Q := 2) (δt := fun _ => 1 / 2)
+    (by norm_num)
+    (by norm_num [EnergyAllocation.value, Fin.sum_univ_two])
+    (by norm_num)
+    (by intro t; norm_num)
+    (by norm_num)
+    (by norm_num [EnergyAllocation.value, Fin.sum_univ_two])
+    (L1 := 1) (T := 1) (by norm_num) hS (by norm_num)
+    (L0 := 1 / 2) (by norm_num) (by norm_num) 1 1
+    (I := fun _ => 2)
+    (by
+      intro t
+      unfold Cp
+      split_ifs <;> norm_num)
+    (β0 := 1 / 2) (by norm_num)
+    (Rv := fun _ => 1) (by intro t; norm_num)
+
+/-- NEGATIVE for `regime_change`.
+The same primitives are kept, except the required receipt is `Q = 100`.
+This drops the named hypothesis `hQz`.
+The optimal energy value is `3`.
+The guaranteed payout base is then `4`.
+The return equation would need a negative left side.
+Its left side is non-negative.
+So the full headline conclusion is false. -/
+theorem regime_change_NEGATIVE :
+    ¬ ((∃ x, EnergyAllocation.feasible ![1, 1] 1 x ∧
+      (∀ x', EnergyAllocation.feasible ![1, 1] 1 x' →
+        EnergyAllocation.value ![3, 2] x' ≤ EnergyAllocation.value ![3, 2] x) ∧
+      ∃ σs ∈ GeneralEvidence.feas (fun σ => σ / 4) 1 1, ∃ R, 1 ≤ R ∧
+        (R - 1) * IncomeFixedPoint.S ![1 / 2, 3 / 4] ![4, 4] ![1 / 4, 1 / 4] R
+          = GeneralEvidence.flg (1 / 2) (TrancheFromProduction.D 1 2 1) 1
+              (fun σ => σ / 4) (fun σ => σ / 2) σs
+            + (1 - 100 / ((EnergyAllocation.value ![3, 2] x - 1) * 2))
+              * ((EnergyAllocation.value ![3, 2] x - 1) * 2) ∧
+        (∀ h, ∀ τ, 0 ≤ τ → τ < ![4, 4] h →
+          IncomeFixedPoint.U (![1 / 2, 3 / 4] h) (![4, 4] h) (![1 / 4, 1 / 4] h) R τ
+            ≤ IncomeFixedPoint.U (![1 / 2, 3 / 4] h) (![4, 4] h) (![1 / 4, 1 / 4] h) R
+              (IncomeFixedPoint.ts (![1 / 2, 3 / 4] h) (![4, 4] h) (![1 / 4, 1 / 4] h) R)) ∧
+        (100 ≤ (1 / 2) * ((EnergyAllocation.value ![3, 2] x - 1) * 2) ↔
+          100 / ((EnergyAllocation.value ![3, 2] x - 1) * 2) ≤ 1 / 2)) ∧
+    (coversTV (Lb 1 (1 / 2) 1) (Cp 1 1 (1 / 2) 1) 1 ↔
+      ((1 : ℕ) : ℝ) * (1 - 1 / 2) ≤ 1) ∧
+    (∀ t : ℕ, capc ((fun _ => (2 : ℝ)) t) (rh ((fun _ => (2 : ℝ)) t) (Cp 1 1 (1 / 2) 1 t) 1)
+        (kh (Cp 1 1 (1 / 2) 1 t) 1) = Cp 1 1 (1 / 2) 1 t ∧
+      pay (kh (Cp 1 1 (1 / 2) 1 t) 1) ((fun _ => (2 : ℝ)) t)
+        (rh ((fun _ => (2 : ℝ)) t) (Cp 1 1 (1 / 2) 1 t) 1)
+        = (fun _ => (2 : ℝ)) t - Cp 1 1 (1 / 2) 1 t) ∧
+    (∀ t : ℕ, ShockIncidence.shortfall ((1 / 2) * (fun _ => (1 : ℝ)) t)
+      ((fun _ => (1 : ℝ)) t) = 0) ∧
+    (∀ t : ℕ, 0 < ShockIncidence.shortfall 100 ((fun _ => (1 : ℝ)) t) ↔
+      (fun _ => (1 : ℝ)) t < 100)) := by
+  rintro ⟨⟨x, hx, hopt, σs, hσs, R, hR, heq, _hopt_h, _hmeets⟩,
+    _hphase, _hconst, _hown, _hfixed⟩
+  obtain ⟨hxnn, hxsum⟩ := hx
+  have hx0 := (hxnn 0).1
+  have hx1 := (hxnn 1).1
+  rw [Fin.sum_univ_two] at hxsum
+  have hy_le : EnergyAllocation.value ![3, 2] x ≤ 3 := by
+    simp only [EnergyAllocation.value, Fin.sum_univ_two, Matrix.cons_val_zero,
+      Matrix.cons_val_one]
+    linarith
+  have hz_feas : EnergyAllocation.feasible ![1, 1] 1 ![1, 0] := by
+    refine ⟨fun i => ?_, ?_⟩
+    · fin_cases i <;> norm_num
+    · norm_num [Fin.sum_univ_two]
+  have hy_ge : (3 : ℝ) ≤ EnergyAllocation.value ![3, 2] x := by
+    have h := hopt ![1, 0] hz_feas
+    have hz_val : EnergyAllocation.value ![3, 2] ![1, 0] = 3 := by
+      norm_num [EnergyAllocation.value, Fin.sum_univ_two]
+    rw [hz_val] at h
+    exact h
+  have hy : EnergyAllocation.value ![3, 2] x = 3 := le_antisymm hy_le hy_ge
+  have hσ0 : (0 : ℝ) ≤ σs := hσs.1.1
+  have hflg : GeneralEvidence.flg (1 / 2) (TrancheFromProduction.D 1 2 1) 1
+      (fun σ => σ / 4) (fun σ => σ / 2) σs ≤ 1 / 4 := by
+    simp only [GeneralEvidence.flg, TrancheFromProduction.D,
+      TrancheFromProduction.pistar]
+    norm_num
+    linarith
+  have hSnn : 0 ≤ IncomeFixedPoint.S ![1 / 2, 3 / 4] ![4, 4] ![1 / 4, 1 / 4] R := by
+    unfold IncomeFixedPoint.S
+    apply Finset.sum_nonneg
+    intro h _
+    have hδ : (0 : ℝ) < ![1 / 2, 3 / 4] h := by fin_cases h <;> norm_num
+    have hw : (0 : ℝ) < ![4, 4] h := by fin_cases h <;> norm_num
+    have hyh : (0 : ℝ) < ![1 / 4, 1 / 4] h := by fin_cases h <;> norm_num
+    exact (IncomeFixedPoint.ts_mem hδ hw (lt_of_lt_of_le one_pos hR) hyh).1
+  have hlhs : 0 ≤ (R - 1)
+      * IncomeFixedPoint.S ![1 / 2, 3 / 4] ![4, 4] ![1 / 4, 1 / 4] R :=
+    mul_nonneg (by linarith) hSnn
+  rw [hy] at heq
+  norm_num at heq
+  linarith
+
 #print axioms RegimeChange.own_survives
 #print axioms RegimeChange.fixed_short_iff
 #print axioms RegimeChange.old_share_meets
 #print axioms RegimeChange.regime_change
+#print axioms RegimeChange.regime_change_witness
+#print axioms RegimeChange.regime_change_NEGATIVE
 
 end RegimeChange

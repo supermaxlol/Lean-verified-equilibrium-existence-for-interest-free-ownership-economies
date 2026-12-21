@@ -94,3 +94,18 @@ quality–penalty exchange rate, financeability dependence, incidence.
 - Who should pay for evidence is governance (Wave 9); incidence given
   the assignment is what is proved.
 - Manifest, lakefile and axiom log entries are integrated.
+
+
+## Backfill witness/NEGATIVE (not compiled locally)
+
+Check-first found no witness/NEGATIVE pair in the formal module or
+this note. Added `perfect_evidence_not_free_witness` (error scales
+`1 / 2`, zero cost schedule, price `1`, claim mass `10`, quality
+`1 / 2`; all five hypotheses checked, headline applied by name)
+and `perfect_evidence_not_free_NEGATIVE_dropping_hm` (same choice
+with claim mass `0`, dropping the named hypothesis
+`hm : 0 < e.m`; other hypotheses retained, net value `0` at both
+qualities so the strict leg fails), with qualified
+`#print axioms` for both. Declaration count corrected to 13
+(11 before, +2). Status remains PARTIAL; no label upgrade. These
+additions were not compiled locally; CI is the verdict.

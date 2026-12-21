@@ -102,9 +102,55 @@ theorem gap_vanishes (γ lam : ℝ) (S : Finset I) (q : ℝ) (s0 : I → ℝ) (h
   rw [zero_mul] at h
   exact h.congr (fun t => (gap_decay γ lam S q s0 hγ.le hl0 hl1.le hq h0 i j hi hj t).symm)
 
+/-- Concrete witness. Two savers, `γ = 1`, `λ = 0`, `q = 1 / 2`, starting
+shares `3 / 4` and `1 / 4`: by `gap_vanishes` their gap tends to zero. -/
+theorem gap_vanishes_witness :
+    Tendsto (fun t : ℕ => pathK 1 0 (fun _ : ℕ => kS (Finset.univ : Finset (Fin 2)) (1 / 2))
+        ![(3 / 4 : ℝ), (1 / 4 : ℝ)] (t + 1) 0 -
+      pathK 1 0 (fun _ : ℕ => kS (Finset.univ : Finset (Fin 2)) (1 / 2))
+        ![(3 / 4 : ℝ), (1 / 4 : ℝ)] (t + 1) 1) atTop (𝓝 0) :=
+  gap_vanishes (I := Fin 2) 1 0 Finset.univ (1 / 2) ![(3 / 4 : ℝ), (1 / 4 : ℝ)]
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num [Fin.sum_univ_two]) 0 1 (Finset.mem_univ 0) (Finset.mem_univ 1)
+
+/-- NEGATIVE. Drop the hypothesis `hl1 : lam < 1`: same numbers with
+`λ = 1`. By `gap_decay` the gap stays at its date-one value `1 / 2`, so it
+does not tend to zero. -/
+theorem gap_vanishes_NEGATIVE :
+    ¬ Tendsto (fun t : ℕ => pathK 1 1 (fun _ : ℕ => kS (Finset.univ : Finset (Fin 2)) (1 / 2))
+        ![(3 / 4 : ℝ), (1 / 4 : ℝ)] (t + 1) 0 -
+      pathK 1 1 (fun _ : ℕ => kS (Finset.univ : Finset (Fin 2)) (1 / 2))
+        ![(3 / 4 : ℝ), (1 / 4 : ℝ)] (t + 1) 1) atTop (𝓝 0) := by
+  intro h
+  have h1 : pathK 1 1 (fun _ : ℕ => kS (Finset.univ : Finset (Fin 2)) (1 / 2))
+        ![(3 / 4 : ℝ), (1 / 4 : ℝ)] 1 0 -
+      pathK 1 1 (fun _ : ℕ => kS (Finset.univ : Finset (Fin 2)) (1 / 2))
+        ![(3 / 4 : ℝ), (1 / 4 : ℝ)] 1 1 = 1 / 2 := by
+    have hs := diff_step (I := Fin 2) 1 1 Finset.univ (1 / 2) ![(3 / 4 : ℝ), (1 / 4 : ℝ)]
+      (by norm_num) 0 1 (Finset.mem_univ 0) (Finset.mem_univ 1)
+    norm_num [Fin.sum_univ_two] at hs
+    exact hs
+  have hconst : ∀ t : ℕ, pathK 1 1 (fun _ : ℕ => kS (Finset.univ : Finset (Fin 2)) (1 / 2))
+        ![(3 / 4 : ℝ), (1 / 4 : ℝ)] (t + 1) 0 -
+      pathK 1 1 (fun _ : ℕ => kS (Finset.univ : Finset (Fin 2)) (1 / 2))
+        ![(3 / 4 : ℝ), (1 / 4 : ℝ)] (t + 1) 1 = 1 / 2 := by
+    intro t
+    have hd := gap_decay (I := Fin 2) 1 1 Finset.univ (1 / 2) ![(3 / 4 : ℝ), (1 / 4 : ℝ)]
+      (by norm_num) (by norm_num) le_rfl (by norm_num)
+      (by norm_num [Fin.sum_univ_two]) 0 1 (Finset.mem_univ 0) (Finset.mem_univ 1) t
+    rw [h1] at hd
+    norm_num at hd
+    exact hd
+  have hlim : Tendsto (fun _ : ℕ => (1 / 2 : ℝ)) atTop (𝓝 0) :=
+    h.congr (fun t => hconst t)
+  have heq := tendsto_nhds_unique hlim tendsto_const_nhds
+  norm_num at heq
+
 end TieConvergence
 
 #print axioms TieConvergence.mass_pos
 #print axioms TieConvergence.mass_val
 #print axioms TieConvergence.gap_decay
 #print axioms TieConvergence.gap_vanishes
+#print axioms TieConvergence.gap_vanishes_witness
+#print axioms TieConvergence.gap_vanishes_NEGATIVE

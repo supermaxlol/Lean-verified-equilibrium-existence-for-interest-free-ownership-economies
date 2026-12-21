@@ -12,7 +12,9 @@
 'CompactStochasticCapitalState.stateDomain_attains_min' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompactStochasticCapitalState.Invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompactStochasticCapitalState.InvestmentBounded' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CompactStochasticCapitalState.invariant_of_investmentBounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactStochasticCapitalState.invariant_of_investmentBounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'CompactStochasticCapitalState.path_mem_capitalDomain' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompactStochasticCapitalState.statePath' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompactStochasticCapitalState.statePath_mem_stateDomain' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -20,9 +22,18 @@
 'CompactStochasticCapitalState.gridMean_mem_capitalDomain' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompactStochasticCapitalState.grid_stationary_mean_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompactStochasticCapitalState.gridMean_subseq_of_fixed_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CompactStochasticCapitalState.compact_stochastic_capital_state' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CompactStochasticCapitalState.negative_unbounded_not_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CompactStochasticCapitalState.negative_compact_not_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactStochasticCapitalState.compact_stochastic_capital_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CompactStochasticCapitalState.negative_unbounded_not_compact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CompactStochasticCapitalState.negative_compact_not_invariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'CompactStochasticCapitalState.negative_cap_choice_matters' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompactStochasticCapitalState.escaping_grids_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompactStochasticCapitalState.compact_state_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactStochasticCapitalState.compact_stochastic_capital_state_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -7,3 +7,7 @@
 'ComputeOperatorEntryExit.entry_can_cause_exit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeOperatorEntryExit.exists_entry_eq_identical' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeOperatorEntryExit.active_set_not_pinned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeOperatorEntryExit.hysteresis_band_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeOperatorEntryExit.hysteresis_band_NEGATIVE_dropping_hSF' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

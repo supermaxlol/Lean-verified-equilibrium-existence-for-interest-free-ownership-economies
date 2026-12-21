@@ -1104,7 +1104,74 @@ theorem viable_forever_on_infinite_equilibrium_path
       hresle, -, -, -, -, -, -⟩ := (hpath t).2.1
     exact ⟨hKcmin, hcashfloor, hresfloor, hresle⟩
 
-#print axioms
-  ViabilityForever.viable_forever_on_infinite_equilibrium_path
+#print axioms ViabilityForever.viable_forever_on_infinite_equilibrium_path
+
+/-- **Backfill witness.** The headline
+`viable_forever_iff_cumulative` applied by name to the witness
+budget. The cumulative legs hold on the witness numbers:
+clearing at every date, cumulative shortfall within the slack
+`4 - 4`, cumulative cash non-negative, reserve within cash. -/
+theorem viable_forever_iff_cumulative_witness :
+    (∀ t : ℕ, (fun _ => True) t) ∧
+    (∀ t : ℕ, ∑ s ∈ Finset.range t,
+        ComputeReplacementPolicy.shortfall (fun _ => (4 : ℝ))
+          (fun _ => (1 : ℝ)) (fun _ => (1 / 4 : ℝ))
+          (fun _ => (0 : ℝ)) (fun _ => (0 : ℝ)) s
+      ≤ (4 : ℝ) - 4) ∧
+    (∀ t : ℕ, 0 ≤ witnessBudget.cash0
+      + ∑ s ∈ Finset.range t, witnessBudget.net s) ∧
+    ∀ t : ℕ, witnessBudget.reserve t ≤ witnessBudget.cash t := by
+  have hKc : ∀ t : ℕ, (fun _ => (4 : ℝ)) (t + 1)
+      = (1 - ((fun _ => (1 / 4 : ℝ)) t + (fun _ => (0 : ℝ)) t
+          + (fun _ => (0 : ℝ)) t)) * (fun _ => (4 : ℝ)) t
+        + (fun _ => (1 : ℝ)) t := by
+    intro t
+    norm_num
+  exact (viable_forever_iff_cumulative
+    (b := witnessBudget) (Kc := fun _ => (4 : ℝ))
+    (I := fun _ => (1 : ℝ)) (δw := fun _ => (1 / 4 : ℝ))
+    (δr := fun _ => (0 : ℝ)) (δo := fun _ => (0 : ℝ))
+    (Clearing := fun _ => True) (B := (4 : ℝ)) hKc).mp
+    viability_forever_witness.1
+
+#print axioms ViabilityForever.viable_forever_iff_cumulative_witness
+
+/-- **Backfill NEGATIVE, dropping `hclear`.** The same witness
+budget, stock, investment and rates, with only the named
+clearing leg `hclear : ∀ t, Clearing t` of the headline
+dropped, by taking `Clearing := fun _ => False`. The shortfall,
+cash and reserve legs still hold, by the backfill witness, but
+forever-viability fails. Clearing is load-bearing. -/
+theorem viable_forever_NEGATIVE_dropping_hclear :
+    (∀ t : ℕ, ∑ s ∈ Finset.range t,
+        ComputeReplacementPolicy.shortfall (fun _ => (4 : ℝ))
+          (fun _ => (1 : ℝ)) (fun _ => (1 / 4 : ℝ))
+          (fun _ => (0 : ℝ)) (fun _ => (0 : ℝ)) s
+      ≤ (4 : ℝ) - 4) ∧
+    (∀ t : ℕ, 0 ≤ witnessBudget.cash0
+      + ∑ s ∈ Finset.range t, witnessBudget.net s) ∧
+    (∀ t : ℕ, witnessBudget.reserve t ≤ witnessBudget.cash t) ∧
+    ¬ ViableForever witnessBudget (fun _ => (4 : ℝ))
+        (fun _ => (1 : ℝ)) (fun _ => (1 / 4 : ℝ))
+        (fun _ => (0 : ℝ)) (fun _ => (0 : ℝ))
+        (fun _ => False) (4 : ℝ) := by
+  have hKc : ∀ t : ℕ, (fun _ => (4 : ℝ)) (t + 1)
+      = (1 - ((fun _ => (1 / 4 : ℝ)) t + (fun _ => (0 : ℝ)) t
+          + (fun _ => (0 : ℝ)) t)) * (fun _ => (4 : ℝ)) t
+        + (fun _ => (1 : ℝ)) t := by
+    intro t
+    norm_num
+  refine ⟨viable_forever_iff_cumulative_witness.2.1,
+    viable_forever_iff_cumulative_witness.2.2.1,
+    viable_forever_iff_cumulative_witness.2.2.2, ?_⟩
+  intro h
+  have hlegs := (viable_forever_iff_cumulative
+    (b := witnessBudget) (Kc := fun _ => (4 : ℝ))
+    (I := fun _ => (1 : ℝ)) (δw := fun _ => (1 / 4 : ℝ))
+    (δr := fun _ => (0 : ℝ)) (δo := fun _ => (0 : ℝ))
+    (Clearing := fun _ => False) (B := (4 : ℝ)) hKc).mp h
+  exact hlegs.1 0
+
+#print axioms ViabilityForever.viable_forever_NEGATIVE_dropping_hclear
 
 end ViabilityForever

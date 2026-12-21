@@ -3,3 +3,5 @@
 'HonestPool.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HonestPool.no_audit_no_pool' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HonestPool.honest_vote' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HonestPool.cap_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HonestPool.cap_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

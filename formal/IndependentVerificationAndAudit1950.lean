@@ -26,8 +26,8 @@ proof-gate decisions as a constitutional requirement is new.
 
 **Status: PARTIAL (conditional).** Separation is proved
 in-model; auditor appointment, funding and capture resistance
-in practice are OPEN. Counts 0/2/10 unchanged. No repo edit
-or publish.
+in practice are OPEN. Counts 0/2/10 unchanged. Merged to main;
+not a tagged release.
 -/
 
 namespace PrivacyConstitution
@@ -108,7 +108,7 @@ theorem independent_audit_not_supplied_hollow :
 separated from independent scrutiny on the canonical path,
 self-audit and captured audit fail, and independent
 verification generally excludes self-verification. -/
-theorem independentVerificationAndAudit1950_PARTIAL :
+theorem independentVerificationAndAudit1950_canonical_check_PARTIAL :
     auditSeparated canonicalGovernance verifierInst registry ∧
       IndependentVerification canonicalGovernance canonicalMatrix
         canonicalEvidence ∧
@@ -119,7 +119,7 @@ theorem independentVerificationAndAudit1950_PARTIAL :
   ⟨witness_1950.1, witness_1950.2.1, self_audit_NEGATIVE.1,
     self_audit_NEGATIVE.2.2.1, independent_audit_privacy.1⟩
 
-#print axioms PrivacyConstitution.independentVerificationAndAudit1950_PARTIAL
+#print axioms PrivacyConstitution.independentVerificationAndAudit1950_canonical_check_PARTIAL
 #print axioms PrivacyConstitution.self_audit_NEGATIVE
 #print axioms PrivacyConstitution.witness_1950
 

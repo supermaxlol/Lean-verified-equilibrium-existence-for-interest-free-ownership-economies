@@ -1,8 +1,11 @@
 # Stage 651: EquilibriumContinuity
 
-Status: PARTIAL
+Status: PARTIAL (label mismatch flagged: the `formal/EquilibriumContinuity.lean` file header says (i)–(iii) and the stage-516 instance verification are PROVED ON PAPER with the Lean draft compiled; this note keeps PARTIAL because the 516 closed-graph/compact-range instance is not proved in Lean here)
 
-File: [`formal/EquilibriumContinuity.lean`](../../formal/EquilibriumContinuity.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 2 linter warnings, not errors).
+Scope check: Answers yes, assumption removed, but replaces it with uniqueness, closed graph and compact range hypotheses. The claims below are limited to what the Lean states.
+
+
+File: [`formal/EquilibriumContinuity.lean`](../../formal/EquilibriumContinuity.lean). Axiom audits: 5 qualified `#print axioms` (`EquilibriumContinuity.closed_graph_cont`, `EquilibriumContinuity.cont_of_unique`, `EquilibriumContinuity.foreseen_vote_unique`, `EquilibriumContinuity.witness_cont_of_unique`, `EquilibriumContinuity.closed_graph_cont_NEGATIVE`); `evidence/axioms/EquilibriumContinuity.txt` records only `propext`, `Classical.choice`, `Quot.sound` for all 5, no `sorryAx`. No compile was run in the backfill round; the witness and NEGATIVE below were already present and were checked, not added.
 
 **Question:** Stage 645 (BeliefVote) assumes that incomes and voting weights move continuously with the anticipated design τ. Can that assumption be removed?
 
@@ -27,3 +30,9 @@ The OPEN items above are kept as originally written. Later stages settled them a
 
 - Closed by 722, 724, 729: closed graph + compact range in Lean (B3).
 - Nothing in this note stays OPEN.
+
+Limits (actual): `cont_of_unique` assumes the closed equilibrium set (`hE`), uniqueness (`hU`: `Eq τ x ↔ x = f τ`) and compact range (`hK`, `hfK`) as hypotheses; `foreseen_vote_unique` additionally assumes `hδ`, `hπ`, positive incomes (`hA`, `hB`), a differing state (`hdiff`) and nonnegative weights (`hw0`). The stage-516 closed-graph and compact-range conditions are verified on paper only in this stage.
+
+## Witness and NEGATIVE
+
+`witness_cont_of_unique` (already present): `cont_of_unique` applied to the constant equilibrium correspondence `Eq τ x := x = 0` on `ℝ` with compact range `{0}`. `closed_graph_cont_NEGATIVE` (already present): dropping the named hypothesis `hG` (closed graph) in `closed_graph_cont`, the jump function `fun x => if x = 0 then 1 else 0` is not continuous. The witness instantiates (ii), not the headline (iii) `foreseen_vote_unique`, and the NEGATIVE is for (i); neither instantiates the stage-516 instance.

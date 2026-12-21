@@ -3,3 +3,5 @@
 'MixedWelfarePath.msurplus_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MixedWelfarePath.welfare_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MixedWelfarePath.welfare_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedWelfarePath.welfare_limit_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedWelfarePath.welfare_limit_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

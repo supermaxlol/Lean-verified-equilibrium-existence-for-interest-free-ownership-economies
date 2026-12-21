@@ -1,3 +1,6 @@
 'OptimalAudit.deter_all_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OptimalAudit.budget_short' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OptimalAudit.least_audit_418' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalAudit.deter_all_least_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalAudit.deter_all_least_composition_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalAudit.deter_all_least_composition_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

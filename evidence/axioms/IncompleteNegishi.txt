@@ -9,3 +9,5 @@
 'IncompleteNegishi.planner_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IncompleteNegishi.small_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IncompleteNegishi.exists_equilibrium_incomplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncompleteNegishi.witness_exists_equilibrium_incomplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncompleteNegishi.exists_equilibrium_incomplete_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

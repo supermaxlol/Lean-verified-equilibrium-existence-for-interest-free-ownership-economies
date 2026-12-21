@@ -358,6 +358,46 @@ theorem dominance_regression :
     InvestmentEquivalence.armFunds ⟨0, 3 / 4, 1 / 4, 0, 0⟩ = 1 :=
   InvestmentEquivalence.investment_equivalence_witness.2.1
 
+/-- Backfill witness: the headline `r0_dominance_of_conditions`
+applied by name at the witness numbers. -/
+theorem r0_dominance_backfill_witness :
+    CollateralConstraint.investmentR1At (0 : ℝ) (1 / 4 : ℝ)
+        (2 : ℝ) (1 : ℝ)
+      < CollateralConstraint.investmentR0At (0 : ℝ) (1 : ℝ)
+          (1 : ℝ) ∧
+    ShockSharing.eqEntrepreneur (1 / 2 : ℝ) (3 / 2 : ℝ) (1 : ℝ)
+      < ShockSharing.debtEntrepreneur (1 / 2 : ℝ) (1 : ℝ) :=
+  r0_dominance_of_conditions (0 : ℝ) (1 / 4 : ℝ) (2 : ℝ) (1 : ℝ)
+    (1 : ℝ) (1 / 2 : ℝ) (3 / 2 : ℝ) (1 : ℝ) (by norm_num)
+    (by norm_num) r0_dominance_witness.1 (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+/-- Backfill NEGATIVE: same model with the single named
+hypothesis `hsub` (subscriptions cover the amount sought)
+dropped, by setting subscriptions to `0`; every other headline
+hypothesis is retained and the headline conclusion fails. -/
+theorem r0_dominance_backfill_negative_hsub :
+    (0 : ℝ) < 2 ∧ (0 : ℝ) < 1 ∧
+    LowPledgeability (0 : ℝ) (1 / 4 : ℝ) (2 : ℝ) (1 : ℝ) ∧
+    ¬ (1 : ℝ) ≤ 0 + 0 ∧
+    (0 : ℝ) < 1 / 2 ∧ (0 : ℝ) < 3 / 2 ∧ (0 : ℝ) < 1 ∧
+    (1 : ℝ) < 1 / 2 + 3 / 2 ∧
+    ¬ (CollateralConstraint.investmentR1At (0 : ℝ) (1 / 4 : ℝ)
+          (2 : ℝ) (1 : ℝ)
+        < CollateralConstraint.investmentR0At (0 : ℝ) (0 : ℝ)
+            (1 : ℝ) ∧
+      ShockSharing.eqEntrepreneur (1 / 2 : ℝ) (3 / 2 : ℝ) (1 : ℝ)
+        < ShockSharing.debtEntrepreneur (1 / 2 : ℝ) (1 : ℝ)) := by
+  refine ⟨by norm_num, by norm_num, r0_dominance_witness.1,
+    by norm_num, by norm_num, by norm_num, by norm_num,
+    by norm_num, ?_⟩
+  intro hcon
+  have hinv := hcon.1
+  unfold CollateralConstraint.investmentR1At
+    CollateralConstraint.investmentR0At
+    CollateralConstraint.borrowingBoundAt at hinv
+  norm_num at hinv
+
 end R0DominanceConditions
 
 #print axioms R0DominanceConditions.BindingCollateral
@@ -375,3 +415,5 @@ end R0DominanceConditions
 #print axioms R0DominanceConditions.dominance_not_welfare
 #print axioms R0DominanceConditions.r0_dominance_witness
 #print axioms R0DominanceConditions.dominance_regression
+#print axioms R0DominanceConditions.r0_dominance_backfill_witness
+#print axioms R0DominanceConditions.r0_dominance_backfill_negative_hsub

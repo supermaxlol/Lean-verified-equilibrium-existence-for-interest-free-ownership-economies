@@ -15,7 +15,7 @@ zero-payoff state is harmless once the utility is written with `rpow`.
 (iv)  `crra_strictQC0`: CRRA certainty equivalents with relative risk aversion in `(0, 1)` satisfy 674's
       `StrictQC` when payoffs are only nonnegative and not identically zero wherever the value is positive.
 (v)   `crra_prices_unique0`: with 674, unique holdings and prices in this case.
-Status: draft. -/
+Status: PROVED. -/
 noncomputable section
 open Set Finset
 
@@ -133,6 +133,61 @@ theorem crra_prices_unique0 {B : ι → ℝ} {R : Sx → J → ℝ}
   have hsq := crra_strictQC0 hinj hδ1 hδ0 hπ hRD hce
   exact ⟨holdings_unique hhom hconc hsq hB he he', prices_unique hhom hconc hsq hB hD he he'⟩
 
+/-- Witness: `δ = -1 / 2` (relative risk aversion `1 + δ = 1 / 2`),
+two states with weights `π ≡ 1`, and the payoff vectors `![0, 1]` and
+`![1, 0]`, each with a zero-payoff state. `EU0_mid` applied by name
+gives strict midpoint concavity of expected utility at this pair,
+showing the zero-payoff states the stage is about occur in a model
+satisfying every hypothesis. -/
+theorem EU0_mid_witness :
+    (EU0 (-1 / 2 : ℝ) (fun _ : Fin 2 => (1 : ℝ)) (![(0 : ℝ), 1] : Fin 2 → ℝ) +
+        EU0 (-1 / 2 : ℝ) (fun _ : Fin 2 => (1 : ℝ)) (![(1 : ℝ), 0] : Fin 2 → ℝ)) / 2 <
+      EU0 (-1 / 2 : ℝ) (fun _ : Fin 2 => (1 : ℝ))
+        ((1 / 2 : ℝ) • (![(0 : ℝ), 1] : Fin 2 → ℝ) +
+          (1 / 2 : ℝ) • (![(1 : ℝ), 0] : Fin 2 → ℝ)) := by
+  have hπ : ∀ s : Fin 2, 0 < (fun _ : Fin 2 => (1 : ℝ)) s :=
+    fun _ : Fin 2 => one_pos
+  have ha : ∀ s : Fin 2, 0 ≤ (![(0 : ℝ), 1] : Fin 2 → ℝ) s := by
+    intro s
+    fin_cases s
+    · simp
+    · simp
+  have hb : ∀ s : Fin 2, 0 ≤ (![(1 : ℝ), 0] : Fin 2 → ℝ) s := by
+    intro s
+    fin_cases s
+    · simp
+    · simp
+  have hab : (![(0 : ℝ), 1] : Fin 2 → ℝ) ≠ (![(1 : ℝ), 0] : Fin 2 → ℝ) := by
+    intro h
+    have h0 := congrFun h 0
+    simp at h0
+  exact EU0_mid (δ := (-1 / 2 : ℝ)) (π := fun _ : Fin 2 => (1 : ℝ))
+    (a := (![(0 : ℝ), 1] : Fin 2 → ℝ)) (b := (![(1 : ℝ), 0] : Fin 2 → ℝ))
+    (by norm_num) (by norm_num) hπ ha hb hab
+
+/-- NEGATIVE: the same `δ = -1 / 2` and the same payoff vectors
+`![0, 1]`, `![1, 0]`, but with weights `π ≡ 0`, dropping the named
+hypothesis `hπ : ∀ s, 0 < π s` of `EU0_mid` (the bounds on `δ`,
+nonnegativity of both payoff vectors, and `a ≠ b` are retained).
+Expected utility is then identically `0`, so the strict midpoint
+inequality `0 < 0` fails: positive state weights cannot be dropped. -/
+theorem EU0_mid_without_pos_weights_NEGATIVE :
+    ¬ (∀ s : Fin 2, 0 < (fun _ : Fin 2 => (0 : ℝ)) s) ∧
+      ¬ ((EU0 (-1 / 2 : ℝ) (fun _ : Fin 2 => (0 : ℝ)) (![(0 : ℝ), 1] : Fin 2 → ℝ) +
+            EU0 (-1 / 2 : ℝ) (fun _ : Fin 2 => (0 : ℝ)) (![(1 : ℝ), 0] : Fin 2 → ℝ)) / 2 <
+          EU0 (-1 / 2 : ℝ) (fun _ : Fin 2 => (0 : ℝ))
+            ((1 / 2 : ℝ) • (![(0 : ℝ), 1] : Fin 2 → ℝ) +
+              (1 / 2 : ℝ) • (![(1 : ℝ), 0] : Fin 2 → ℝ))) := by
+  have hEU : ∀ v : Fin 2 → ℝ, EU0 (-1 / 2 : ℝ) (fun _ : Fin 2 => (0 : ℝ)) v = 0 := by
+    intro _v
+    unfold EU0
+    simp
+  refine ⟨fun h => ?_, fun h => ?_⟩
+  · have h0 := h 0
+    simp at h0
+  · rw [hEU, hEU, hEU] at h
+    norm_num at h
+
 end CrraZeroState
 
 end
@@ -142,3 +197,5 @@ end
 #print axioms CrraZeroState.EU0_mid
 #print axioms CrraZeroState.crra_strictQC0
 #print axioms CrraZeroState.crra_prices_unique0
+#print axioms CrraZeroState.EU0_mid_witness
+#print axioms CrraZeroState.EU0_mid_without_pos_weights_NEGATIVE

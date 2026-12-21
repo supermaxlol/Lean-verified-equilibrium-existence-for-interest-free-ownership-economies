@@ -12,7 +12,14 @@ In stage 523 additions to scale were free. Here a fraction `σ` of total savings
 (iv) `costly_shrink`: if `b (1 − σ) + w κ σ ≤ ρ` and `b M + w (1 − dep) ≤ ρ w` with `ρ < 1`, both vanish.
 (v) `no_investment`: with `σ = 0` and `dep ≥ 0` scale never rises, so totals stay bounded when `b < 1`.
 
-Limits: `σ` is a fixed rule, not chosen by firms or voted; a gap remains between (iii) and (iv). -/
+Limits: `σ` is a fixed rule, not chosen by firms or voted; a gap remains between (iii) and (iv).
+
+**Witness/NEGATIVE (fix pass).** `cpath_exists_unique_witness` applies `cpath_exists_unique` to
+`growthWitnessEconomy`, initial state `(![4], 1)`, `σ = 1/2`, `dep = 0`, `κ = 1`, state `0` repeated.
+`cstep_good_hσ_drop_NEGATIVE` drops `hσ` (`0 < σ`) at `σ = 0`, `dep = 1`, `κ = 1` (so `hdep` and `hκ` are
+retained) in the same model: the next scale is `0`, so admissibility `Good` fails. The witness is the path
+statement (ii) only; it does not exhibit the growth conclusion (iii), and `no_investment` still only bounds the
+scale, not total savings. -/
 noncomputable section
 open scoped BigOperators
 open scoped Classical
@@ -182,6 +189,47 @@ theorem no_investment (hdep : 0 ≤ dep) {x : ℕ → (Hh → ℝ) × ℝ} {ω :
 
 end steps
 
+/-- Witness for `cpath_exists_unique`: the concrete `growthWitnessEconomy`
+(one state/project/household), initial savings `![4]`, initial scale `1`,
+share spent on scale `σ = 1/2`, `dep = 0`, `κ = 1`, state `0` repeated.
+The named hypotheses `hσ`, `hσ1`, `hdep`, `hκ` and admissibility of the
+initial state are checked, and `cpath_exists_unique` gives exactly one
+admissible path. -/
+theorem cpath_exists_unique_witness :
+    ∃ x : ℕ → (Fin 1 → ℝ) × ℝ,
+      (x 0 = ((![4] : Fin 1 → ℝ), 1) ∧
+        ∀ t, CStep InvestmentGrowth.growthWitnessEconomy (1 / 2) 0 1 (x t)
+          ((fun _ => 0) t) (x (t + 1))) ∧
+      (∀ t, Good (x t)) ∧
+      ∀ y : ℕ → (Fin 1 → ℝ) × ℝ,
+        (y 0 = ((![4] : Fin 1 → ℝ), 1) ∧
+          ∀ t, CStep InvestmentGrowth.growthWitnessEconomy (1 / 2) 0 1 (y t)
+            ((fun _ => 0) t) (y (t + 1))) →
+        y = x :=
+  cpath_exists_unique (E := InvestmentGrowth.growthWitnessEconomy) (σ := 1 / 2)
+    (dep := 0) (κ := 1) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    ⟨fun h => by fin_cases h ; norm_num, by norm_num⟩ (fun _ => 0)
+
+/-- NEGATIVE for `cstep_good`: same `growthWitnessEconomy` and initial
+state `(![4], 1)`, but the named hypothesis `hσ` (`0 < σ`) is dropped at
+`σ = 0`, while `hdep` and `hκ` are retained at `dep = 1`, `κ = 1`. A next
+state exists by `cstep_exists` (which needs only `σ < 1`), but its scale
+is `(1 - 1) * 1 + 1 * 0 * 4 = 0`, so the admissibility conclusion `Good`
+fails. -/
+theorem cstep_good_hσ_drop_NEGATIVE :
+    (1 : ℝ) ≤ 1 ∧ (0 : ℝ) < 1 ∧ ¬ (0 : ℝ) < 0 ∧
+      ∃ y : (Fin 1 → ℝ) × ℝ,
+        CStep InvestmentGrowth.growthWitnessEconomy 0 1 1 ((![4] : Fin 1 → ℝ), 1) 0 y ∧
+          ¬ Good y := by
+  have hx : Good ((![4] : Fin 1 → ℝ), 1) :=
+    ⟨fun h => by fin_cases h ; norm_num, by norm_num⟩
+  obtain ⟨y, hy⟩ := cstep_exists (E := InvestmentGrowth.growthWitnessEconomy)
+    (σ := 0) (dep := 1) (κ := 1) (by norm_num) hx 0
+  refine ⟨le_rfl, by norm_num, by norm_num, y, hy, fun hgood => ?_⟩
+  have h2 := hgood.2
+  rw [hy.2] at h2
+  norm_num at h2
+
 end CostlyScale
 
 end
@@ -191,3 +239,5 @@ end
 #print axioms CostlyScale.costly_grow
 #print axioms CostlyScale.costly_shrink
 #print axioms CostlyScale.no_investment
+#print axioms CostlyScale.cpath_exists_unique_witness
+#print axioms CostlyScale.cstep_good_hσ_drop_NEGATIVE

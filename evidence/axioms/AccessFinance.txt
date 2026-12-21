@@ -2,3 +2,6 @@
 'AccessFinance.fractional_access' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AccessFinance.fractional_proportional' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AccessFinance.pooled_access' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AccessFinance.fractional_floor_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AccessFinance.fractional_floor_composition_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AccessFinance.fractional_floor_composition_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

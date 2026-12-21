@@ -2,7 +2,7 @@
 
 Status: NEGATIVE
 
-Lean 4.35 + Mathlib. 5 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
+Lean 4.35 + Mathlib. 7 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 ## Results
 - `lipschitz_of_tendsto`, `lipschitz_of_eventually`: a pointwise limit of (eventually) `L`-Lipschitz functions is `L`-Lipschitz.
@@ -16,3 +16,5 @@ The "uniform Lipschitz bound" route to continuous Mantel (tier item 7) is **clos
 ## Limits
 - This is an obstruction to **one route**. It does not show that continuous Mantel fails, and it does not rule out other constructions (for example, Afriat numbers driven by a modulus of continuity, or a non-Afriat construction).
 - `afriat_scale_vanishes` shows that the upper bound on the multipliers vanishes. It does not show that every possible limit utility is degenerate.
+
+Witness and NEGATIVE (fix round): `lipschitz_of_tendsto_witness` inhabits every `lipschitz_of_tendsto` hypothesis (constant sequence of identity functions on the real line, constant 1) and applies it. `lipschitz_of_tendsto_without_convergence_NEGATIVE` drops only pointwise convergence: the zero functions are 1-Lipschitz but do not converge to the square root of absolute value, which is not 1-Lipschitz by `sqrt_not_lipschitz`. OPEN remaining: no direct witness inhabits `unbounded_constants` with a non-Lipschitz limit of Lipschitz approximants. Status remains NEGATIVE.

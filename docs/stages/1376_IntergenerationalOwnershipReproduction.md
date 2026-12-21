@@ -130,4 +130,4 @@ cited-bundle restatements matching sources exactly
 statement); witness `norm_num` over structure updates.
 
 Fix note. New `dynasty_headline` joins affine, persistence, steady wealth and share legs. `headline_witness` applies it. `headline_NEGATIVE` drops positive heir count. Status stays PARTIAL. OPEN: dynastic saving choice.
-Composition OPEN: `cited_inheritance_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.
+Composition OPEN: `cited_inheritance_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL. Count check (this backfill round, not compiled locally): 31 declarations, 31 qualified `#print axioms`, count-matched; `headline_witness` applies `dynasty_headline` by name and `headline_NEGATIVE` is the same witness model with `heirCount := -2`, dropping `0 < heirCount`.

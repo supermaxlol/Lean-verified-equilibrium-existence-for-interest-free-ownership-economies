@@ -140,9 +140,102 @@ theorem seleq_closed {Hh : Type*} [Fintype Hh] {ε : ℝ} (hε : 0 < ε) {θ K c
     exact (continuous_const.mul (((hq j).sub continuous_const).max continuous_const)).min continuous_const
   · rw [ofPred_forall]; exact isClosed_iInter fun j => isClosed_le continuous_const (hq j)
 
+/-! ## Concrete witness and NEGATIVE for `kelly_closed`
+
+One state and one project (`Fin 1`), parameter `τ : ℝ`, beliefs
+`πf = 1`, payoff `Rf τ = τ` and savings `Sf = 1`. The witness
+applies `kelly_closed` at the floor `ε = 1 / 2`. The NEGATIVE
+keeps the same continuous data but drops the named hypothesis
+`hε : 0 < ε`, taking `ε = 0`: the points
+`(1 / (n + 1), q = 1, u = 1)` are Kelly (budget `1 * 1 = 1`,
+state wealth `W = 1 / (n + 1) > 0`, reservation price
+`(1 / (n + 1)) / (1 / (n + 1)) = 1 = q`) and meet the `ε = 0`
+floors, but their limit `(0, q = 1, u = 1)` has `W = 0`, so it
+is not Kelly and the `ε = 0` set is not closed. -/
+
+/-- Non-vacuity witness: `kelly_closed` applied by name at
+`T = ℝ`, `Sx = J = Fin 1`, `ε = 1 / 2`, `πf = 1`,
+`Rf τ = τ`, `Sf = 1`. -/
+theorem kelly_closed_witness :
+    IsClosed {p : ℝ × (Fin 1 → ℝ) × (Fin 1 → ℝ) |
+      Kelly ((fun (_ : ℝ) (_ : Fin 1) => (1 : ℝ)) p.1)
+        ((fun (τ : ℝ) (_ _ : Fin 1) => τ) p.1)
+        ((fun (_ : ℝ) => (1 : ℝ)) p.1) p.2.1 p.2.2 ∧
+      (∀ j, (1 / 2 : ℝ) ≤ p.2.1 j) ∧
+      ∀ s, (1 / 2 : ℝ) ≤ W ((fun (τ : ℝ) (_ _ : Fin 1) => τ) p.1) p.2.2 s} :=
+  kelly_closed (Sx := Fin 1) (J := Fin 1) (T := ℝ) (ε := 1 / 2)
+    (πf := fun (_ : ℝ) (_ : Fin 1) => (1 : ℝ))
+    (Rf := fun (τ : ℝ) (_ _ : Fin 1) => τ)
+    (Sf := fun (_ : ℝ) => (1 : ℝ)) (by norm_num) continuous_const
+    (continuous_pi fun _ => continuous_pi fun _ => continuous_id)
+    continuous_const
+
+/-- NEGATIVE: the same continuous data with `ε = 0`. Continuity
+of `πf`, `Rf` and `Sf` is retained, the named hypothesis
+`hε : 0 < ε` is dropped, and the floored Kelly set is not
+closed: `(1 / (n + 1), 1, 1)` lies in it for every `n` but the
+limit `(0, 1, 1)` has state wealth `0`, failing Kelly's `wpos`
+field. -/
+theorem kelly_closed_without_pos_floor_NEGATIVE :
+    Continuous (fun (_ : ℝ) (_ : Fin 1) => (1 : ℝ)) ∧
+    Continuous (fun (τ : ℝ) (_ _ : Fin 1) => τ) ∧
+    Continuous (fun (_ : ℝ) => (1 : ℝ)) ∧
+    ¬ (0 : ℝ) < 0 ∧
+    ¬ IsClosed {p : ℝ × (Fin 1 → ℝ) × (Fin 1 → ℝ) |
+      Kelly ((fun (_ : ℝ) (_ : Fin 1) => (1 : ℝ)) p.1)
+        ((fun (τ : ℝ) (_ _ : Fin 1) => τ) p.1)
+        ((fun (_ : ℝ) => (1 : ℝ)) p.1) p.2.1 p.2.2 ∧
+      (∀ j, (0 : ℝ) ≤ p.2.1 j) ∧
+      ∀ s, (0 : ℝ) ≤ W ((fun (τ : ℝ) (_ _ : Fin 1) => τ) p.1) p.2.2 s} := by
+  refine ⟨continuous_const,
+    continuous_pi fun _ => continuous_pi fun _ => continuous_id,
+    continuous_const, by norm_num, fun hclosed => ?_⟩
+  have hmem : ∀ n : ℕ,
+      ((1 : ℝ) / (n + 1), fun _ : Fin 1 => (1 : ℝ),
+        fun _ : Fin 1 => (1 : ℝ)) ∈
+        {p : ℝ × (Fin 1 → ℝ) × (Fin 1 → ℝ) |
+          Kelly ((fun (_ : ℝ) (_ : Fin 1) => (1 : ℝ)) p.1)
+            ((fun (τ : ℝ) (_ _ : Fin 1) => τ) p.1)
+            ((fun (_ : ℝ) => (1 : ℝ)) p.1) p.2.1 p.2.2 ∧
+          (∀ j, (0 : ℝ) ≤ p.2.1 j) ∧
+          ∀ s, (0 : ℝ) ≤ W ((fun (τ : ℝ) (_ _ : Fin 1) => τ) p.1)
+            p.2.2 s} := by
+    intro n
+    have hτ : (0 : ℝ) < 1 / (n + 1) := by positivity
+    refine ⟨⟨fun _ => zero_le_one, by simp, fun _ => ?_,
+      fun _ => ?_, fun _ _ => ?_⟩, fun _ => zero_le_one, fun _ => ?_⟩
+    · unfold W
+      simp only [Fin.sum_univ_one]
+      positivity
+    · unfold resv W
+      simp only [Fin.sum_univ_one]
+      simp
+      exact le_of_eq (inv_mul_cancel₀ (one_div_pos.mp hτ).ne')
+    · unfold resv W
+      simp only [Fin.sum_univ_one]
+      simp
+      exact inv_mul_cancel₀ (one_div_pos.mp hτ).ne'
+    · unfold W
+      simp only [Fin.sum_univ_one]
+      positivity
+  have hlim : Filter.Tendsto
+      (fun n : ℕ => ((1 : ℝ) / (n + 1), fun _ : Fin 1 => (1 : ℝ),
+        fun _ : Fin 1 => (1 : ℝ))) Filter.atTop
+      (nhds ((0 : ℝ), fun _ : Fin 1 => (1 : ℝ),
+        fun _ : Fin 1 => (1 : ℝ))) :=
+    tendsto_one_div_add_atTop_nhds_zero_nat.prodMk_nhds
+      (tendsto_const_nhds.prodMk_nhds tendsto_const_nhds)
+  have hlimmem := hclosed.mem_of_tendsto hlim
+    (Filter.Eventually.of_forall hmem)
+  obtain ⟨hk, _hqf, _hWf⟩ := hlimmem
+  have hw := hk.wpos 0
+  simp [W] at hw
+
 end KellyClosed
 
 end
 
 #print axioms KellyClosed.kelly_closed
 #print axioms KellyClosed.seleq_closed
+#print axioms KellyClosed.kelly_closed_witness
+#print axioms KellyClosed.kelly_closed_without_pos_floor_NEGATIVE

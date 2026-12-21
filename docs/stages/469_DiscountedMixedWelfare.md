@@ -23,3 +23,5 @@ This is total surplus (efficiency), not its distribution. Stages 460, 465 and 46
 ## Open
 - A closed form for `Σ β^t P_t²` when `0 < lam < 1`.
 - Discounted sums under risk aversion or power costs (their dynamics: stages 467, 468).
+
+Four tests: `pro_rata_best_witness` applies `pro_rata_best` and `value_pro_rata` at `θ=κ=1`, `lam=1/2`, `β=1/2`, holdings `(3,1)`: the discounted total is at most the pro-rata value `2`. `W_bounds_NEGATIVE` keeps `θ, κ, lam` and the holdings and drops the named hypothesis `hβ` (`0 ≤ β`) of `W_bounds` at `β=-1`, date 1, where the lower bound fails. Composition: date-`t` surplus is stage 464's `msurplus_iterate`. Hollow: the pro-rata value `2` and the negative bound are computed, not supplied.

@@ -88,6 +88,44 @@ theorem no_levy_persists (N x : ℝ) (n : ℕ) : levy 0 N x n = x := by
 alias estate_split_359 := ControlInheritance.estate_split
 alias dynasty_359 := ControlInheritance.dynasty_converges
 
+/-- Composition (fix-brief alias round): `levy_total` composed with Stage 359's
+`estate_split` (`estate_split_359`), applied in the proof: the levy keeps the total at
+one, and an estate split by weights summing to one keeps the estate total. -/
+theorem levy_estate_composition {ι : Type*} [Fintype ι] {x : ι → ℝ} (hx : ∑ i, x i = 1)
+    (τ : ℝ) (hN : (Fintype.card ι : ℝ) ≠ 0) (s : Finset ι) (w : ι → ℝ)
+    (hw : ∑ i ∈ s, w i = 1) (y : ℝ) :
+    (∑ i, ((1 - τ) * x i + τ / Fintype.card ι) = 1) ∧ ∑ i ∈ s, w i * y = y :=
+  ⟨levy_total hx τ hN, estate_split_359 s w hw y⟩
+
+/-- Witness for `levy_estate_composition`: shares `![1/4, 3/4]`, levy rate `τ = 1/2`,
+estate weights `![1/2, 1/2]` over all heirs, estate `y = 8`; hypotheses checked and the
+composition applied. -/
+theorem levy_estate_composition_witness :
+    (∑ i, (![1 / 4, 3 / 4] : Fin 2 → ℝ) i = 1) ∧
+      ((Fintype.card (Fin 2) : ℝ) ≠ 0) ∧
+      (∑ i ∈ Finset.univ, (![1 / 2, 1 / 2] : Fin 2 → ℝ) i = 1) ∧
+      (∑ i, ((1 - 1 / 2) * (![1 / 4, 3 / 4] : Fin 2 → ℝ) i
+          + (1 / 2) / Fintype.card (Fin 2)) = 1) ∧
+      ∑ i ∈ Finset.univ, (![1 / 2, 1 / 2] : Fin 2 → ℝ) i * 8 = 8 := by
+  have hx : ∑ i, (![1 / 4, 3 / 4] : Fin 2 → ℝ) i = 1 := by
+    norm_num [Fin.sum_univ_two]
+  have hw : ∑ i ∈ Finset.univ, (![1 / 2, 1 / 2] : Fin 2 → ℝ) i = 1 := by
+    norm_num [Fin.sum_univ_two]
+  refine ⟨hx, by norm_num, hw, ?_⟩
+  exact levy_estate_composition hx (1 / 2) (by norm_num) Finset.univ ![1 / 2, 1 / 2] hw 8
+
+/-- NEGATIVE for `levy_estate_composition`: dropping the named hypothesis `hw` (estate
+weights sum to one) in the same model breaks estate conservation: weights `![1, 1]` over
+all heirs split an estate of `8` into `16 ≠ 8`, while `hx` and `hN` still hold. -/
+theorem levy_estate_composition_NEGATIVE :
+    ¬ ∀ x : Fin 2 → ℝ, ∑ i, x i = 1 → ∀ τ : ℝ, (Fintype.card (Fin 2) : ℝ) ≠ 0 →
+      ∀ (s : Finset (Fin 2)) (w : Fin 2 → ℝ) (y : ℝ),
+      (∑ i, ((1 - τ) * x i + τ / Fintype.card (Fin 2)) = 1) ∧ ∑ i ∈ s, w i * y = y := by
+  intro h
+  have h1 := (h ![1 / 4, 3 / 4] (by norm_num [Fin.sum_univ_two]) 0 (by norm_num)
+    Finset.univ ![1, 1] 8).2
+  norm_num [Fin.sum_univ_two] at h1
+
 end Inheritance
 
 #print axioms Inheritance.division_closed
@@ -96,3 +134,6 @@ end Inheritance
 #print axioms Inheritance.levy_converges
 #print axioms Inheritance.levy_total
 #print axioms Inheritance.no_levy_persists
+#print axioms Inheritance.levy_estate_composition
+#print axioms Inheritance.levy_estate_composition_witness
+#print axioms Inheritance.levy_estate_composition_NEGATIVE

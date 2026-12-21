@@ -239,10 +239,8 @@ theorem discount_drop_NEGATIVE :
 
 end GovernanceBallotEquilibrium
 
-#print axioms
-  GovernanceBallotEquilibrium.governance_ballot_equilibrium_PARTIAL
-#print axioms
-  GovernanceBallotEquilibrium.ballot_equilibrium_not_unique_NEGATIVE
+#print axioms GovernanceBallotEquilibrium.governance_ballot_equilibrium_PARTIAL
+#print axioms GovernanceBallotEquilibrium.ballot_equilibrium_not_unique_NEGATIVE
 #print axioms GovernanceBallotEquilibrium.witness_concrete
 #print axioms GovernanceBallotEquilibrium.headline_witness
 #print axioms GovernanceBallotEquilibrium.discount_drop_NEGATIVE

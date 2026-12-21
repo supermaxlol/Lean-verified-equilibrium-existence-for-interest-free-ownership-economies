@@ -2,7 +2,7 @@
 
 Status: PARTIAL
 
-Lean 4.35 + Mathlib. 11 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/ContinuousRationalisation.lean`](../../formal/ContinuousRationalisation.lean).
+Lean 4.35 + Mathlib. 13 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/ContinuousRationalisation.lean`](../../formal/ContinuousRationalisation.lean).
 
 Stage 372 splits a continuous Walras excess demand `z` on unit prices into `n` trades
 `x_k(p) = (A p_k + z_k(p)) (e_k − p_k p)` and shows each is the unique best choice for some
@@ -50,3 +50,5 @@ preferences; for continuous, non-Lipschitz `z` that full statement is still not 
 program, and the remaining step is continuity of the utility. Trades are on the unit sphere,
 the budget is `p · y ≤ 0`, and consumption is not required to be non-negative (as in stages 353
 and 372).
+
+Four tests (fix brief section 1). Witness: `witness_continuous_mantel_utility` with two goods, excess demand `z p = ![p 1, -p 0]`, `ε = 1 / 2`, `M = 1`; every hypothesis is checked, the headline is applied, and the decomposition and consumer `0`'s monotone quasi-concave utility are exhibited at the unit price `![3 / 5, 4 / 5]`. NEGATIVE: `continuous_mantel_utility_NEGATIVE` drops the named hypothesis `hW` (Walras' law) with constant excess demand `![4, -3]` and `M = 4`; at `![4 / 5, 3 / 5]` each Debreu trade exhausts its budget, so their sum has value `0` there, while the excess demand has value `7 / 5`, and the decomposition fails. Composition: OPEN across stages — the file is Mathlib-only; inside the file the headline is proved from `decomp`, `optimal` and `unique`. Hollow: the utility and its unique maximiser are obtained from the headline for a concrete continuous Walras excess demand, not supplied.

@@ -47,7 +47,7 @@ own survival while population viability falls.
    specifications, not reclassified. Determinant indices,
    thresholds, transmission channels and the output proxy are
    supplied stipulations, disclosed in the module status.
-5. Results inventory: (a) headline `powerDistributionViabilityCapstone2024_PARTIAL` (core theorem) PARTIAL as a stage,
+5. Results inventory: (a) headline `powerDistributionViabilityCapstone2024_canonical_check_PARTIAL` (core theorem, canonical check) PARTIAL as a stage,
    proved in-model; (b) auxiliary general/witness theorems named
    in the module, PROVED in-model; (c) boundary NEGATIVE and
    hollow theorems, NEGATIVE/PROVED in-model. OPEN: measurement
@@ -82,7 +82,7 @@ own survival while population viability falls.
     capacity, institutional survival without population
     viability). No inert declared field: every determinant and
     channel is proved load-bearing or disclosed.
-11. Composition and imports: Stages 2017-2023 headlines, Stage 1996 temporal bridge, Stages 1861-1864 `witness_1864`, `PowerConversionCapstone2008Headline + PowerNetworkCapstone2016Headline` (2008/2016 capstones uncompiled, rewire in 2017). Checking method: manual
+11. Composition and imports: Stages 2017-2023 headlines, Stage 1996 temporal bridge, Stages 1861-1864 `witness_1864`, `PowerConversionCapstone2008Headline + PowerNetworkCapstone2016Headline` (2008/2016 capstones not-yet-built, rewire in 2017). Checking method: manual
     proof-term reading, 2026-12-19. Imported-but-unused: none
     claimed as composition; the wider import cone is dependence
     only through the named theorems. Stages 2008/2016 capstones
@@ -94,7 +94,7 @@ own survival while population viability falls.
     excluded parties bear no modelled cost. Omega size is not
     welfare (plan Wave VIII).
 13. Translation and loss audit: no translation — untranslated
-    coexistence, debt, for the uncompiled 2001-2016 power waves;
+    coexistence, debt, for the not-yet-built 2001-2016 power waves;
     bridges to 1996/1864/1992 predicates are definitional
     composition on the same path, preserved, loss: aggregation
     loss exhibited in Stages 2017/2023, invented: the Wave VIII
@@ -124,8 +124,43 @@ own survival while population viability falls.
 Four tests: witness (A), dropped-hypothesis NEGATIVE (B),
 composition (C, named above), hollow audit (D) — all in the
 module. Counts 0 closed-conditional / 2 NEGATIVE-bounded /
-10 PARTIAL unchanged. No repo edit, push, merge, CI or publish.
+10 PARTIAL unchanged. Merged to main; not a tagged release.
 
 ## Rewire correction (2026-12-19, 7.7 VIII→VI/VII)
 
-Supersedes every drafting-time statement above that a predecessor capstone was uncompiled, absent, undrafted or not imported, and every interface/rewire-owed statement for this wave. `PowerDistributionAcrossActors2017` imports `PowerConversionCapstone2008` and `PowerNetworkCapstone2016`; `PriorPowerInterface` is deleted and both headlines composed in the 2017 witness and as Stage 2024's final conjunct. `IntergenerationalPowerTransmission2022` imports `SocialReproductionMechanisms1997` and `SocialTemporalPowerCapstone2000`; `PriorReproductionInterface` is deleted and both headlines composed in the 2022 witness. Bridge witness/NEGATIVE/hollow and qualified axiom audits at 2017/2022. Wave VIII joined to IV, V, VI, VII. PARTIAL, counts 0/2/10. Fields 5/8/11/13/15/18 of the 18-field specification are updated by this correction: composition is now by the named real capstone headlines, translation loss is as stated here, and changed statements are exactly the rewire legs named here. No label upgrade; no push, CI, merge or publish.
+Supersedes every drafting-time statement above that a predecessor capstone was not-yet-built, absent, undrafted or not imported, and every interface/rewire-owed statement for this wave. `PowerDistributionAcrossActors2017` imports `PowerConversionCapstone2008` and `PowerNetworkCapstone2016`; `PriorPowerInterface` is deleted and both headlines composed in the 2017 witness and as Stage 2024's final conjunct. `IntergenerationalPowerTransmission2022` imports `SocialReproductionMechanisms1997` and `SocialTemporalPowerCapstone2000`; `PriorReproductionInterface` is deleted and both headlines composed in the 2022 witness. Bridge witness/NEGATIVE/hollow and qualified axiom audits at 2017/2022. Wave VIII joined to IV, V, VI, VII. PARTIAL, counts 0/2/10. Fields 5/8/11/13/15/18 of the 18-field specification are updated by this correction: composition is now by the named real capstone headlines, translation loss is as stated here, and changed statements are exactly the rewire legs named here. No label upgrade. Merged to main; not a tagged release.
+
+## Canonical-check rename and general-headline caller ledger (2026-12-20)
+
+The capstone conjunction is a closed canonical composition (no
+binders), so its headline is renamed
+`powerDistributionViabilityCapstone2024_canonical_check_PARTIAL`;
+statement unchanged, no weakening, label PARTIAL unchanged.
+External callers of the old name (Stage 2025's
+`PowerDistributionViabilityCapstone2024Headline` proof) must be
+updated to the new name outside this note's scope.
+
+Switched to the general headline applied at its
+`*_PARTIAL_witness` instantiation, exact same propositions:
+2017 `DeterminantDominates farmerProfile.determinants
+pressedProfile.determinants` via
+`powerDistributionAcrossActors2017_PARTIAL` at the canonical
+farmer/pressed/firm/institution determinants; 2018
+`groupWealth groupUnequal = groupWealth groupUniform` via
+`withinGroupAndBetweenGroupPower2018_PARTIAL` at the canonical
+60/40, 50/50, 20/20 profiles. Hypotheses by `decide`, as in the
+component witnesses.
+
+Remaining canonical callers in `witness_2024`, with reasons:
+2019, 2020, 2021, 2022 `*_canonical_check_PARTIAL` legs (not in
+the now-general component list); 2023
+`populationCohortPowerOutcomes2023_canonical_check_PARTIAL.1`
+(`cohortAggregate cohortA = cohortAggregate cohortB`) — the
+general 2023 headline/witness orders the pressed profile first
+to satisfy its strict count gap `hgap`, while `cohortA` is
+`[farmerProfile, pressedProfile]`, so the canonical equality is
+not an exact instance/conjunct of the general headline and is
+kept canonical rather than weakened or bridged by a decide
+transitivity step. The capstone canonical check itself, Stage
+1864 `witness_1864`, and the 2008/2016 composed capstone
+headlines remain as before. Counts unchanged.

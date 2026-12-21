@@ -93,6 +93,76 @@ theorem closed_loop {I : Type*} [Fintype I] [DecidableEq I] [Nonempty I] (α A �
   rw [hres]
   ring
 
+
+/-- Backfill witness (Stage 927): `closed_loop` at `α = 1 / 2`, `A = 1`,
+`δ = 0`, `γ = 1`, `lam = 1 / 2`, two households both with patience
+`1 / 2`, holder `0`, starting shares `![1, 0]`: the full stationary
+statement (optimal plans, stationary ownership, goods, reinvestment). -/
+theorem witness_closed_loop :
+    let K := kstar_d (1 / 2) 1 ((fun _ : Fin 2 => (1 / 2 : ℝ)) 0) 0
+    let R := rgross (1 / 2) 1 0 K
+    let y : Fin 2 → ℝ := fun _ => wage (1 / 2) 1 K / (Fintype.card (Fin 2) : ℝ)
+    (((∑ i : Fin 2, (if i = 0 then K else 0) = K) ∧
+    (∀ i : Fin 2, i ≠ 0 → ∀ a : ℕ → ℝ, (∀ t, 0 ≤ a t) →
+      (∀ t, 0 < cons R (y i) (fun _ => y i) a t) → ∀ T,
+      ∑ t ∈ range (T + 1), ((fun _ : Fin 2 => (1 / 2 : ℝ)) i) ^ t *
+          Real.log (cons R (y i) (fun _ => y i) a t) ≤
+        ∑ t ∈ range (T + 1), ((fun _ : Fin 2 => (1 / 2 : ℝ)) i) ^ t *
+          Real.log (y i)) ∧
+    (∀ a : ℕ → ℝ, (∀ t, 0 ≤ a t) →
+      (∀ t, 0 < cons R (R * K + y 0) (fun _ => y 0) a t) → ∀ U,
+      Tendsto (fun T : ℕ => ∑ t ∈ range T,
+        ((fun _ : Fin 2 => (1 / 2 : ℝ)) 0) ^ t *
+          Real.log (cons R (R * K + y 0) (fun _ => y 0) a t)) atTop (𝓝 U) →
+      U ≤ (1 - ((fun _ : Fin 2 => (1 / 2 : ℝ)) 0))⁻¹ *
+        Real.log ((R - 1) * K + y 0))) ∧
+    (∀ t, pathK 1 (1 / 2) (fun _ => kappa R K y 0) ![1, 0] (t + 1) =
+      issue 1 (1 / 2) (fun i : Fin 2 => if i = 0 then (1 : ℝ) else 0)) ∧
+    issue 1 (1 / 2) (fun i : Fin 2 => if i = 0 then (1 : ℝ) else 0) 0 =
+      ((1 + (1 / 2) * 1) + (1 - (1 / 2)) * 1 / (Fintype.card (Fin 2) : ℝ)) / (1 + 1) ∧
+    (∀ i : Fin 2, i ≠ 0 →
+      issue 1 (1 / 2) (fun i : Fin 2 => if i = 0 then (1 : ℝ) else 0) i =
+        (1 - (1 / 2)) * 1 / (Fintype.card (Fin 2) : ℝ) / (1 + 1))) ∧
+    (∑ i : Fin 2, ((if i = 0 then (R - 1) * K else 0) + y i) =
+      1 * K ^ (1 / 2 : ℝ) - 0 * K) ∧
+    (1 - 0) * K + (1 * K ^ (1 / 2 : ℝ) -
+      ∑ i : Fin 2, ((if i = 0 then (R - 1) * K else 0) + y i)) = K := by
+  refine closed_loop (1 / 2) 1 0 1 (1 / 2) (fun _ : Fin 2 => (1 / 2 : ℝ)) ![1, 0] 0
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) ?_ (by norm_num) ?_
+    (by norm_num) (by norm_num) (by norm_num) ?_ (by norm_num)
+  · intro i
+    show (0 : ℝ) < 1 / 2
+    norm_num
+  · intro i
+    show (1 / 2 : ℝ) ≤ 1 / 2
+    norm_num
+  · refine ⟨fun i => ?_, by norm_num [Fin.sum_univ_two]⟩
+    fin_cases i
+    · norm_num
+    · norm_num
+
+/-- Backfill NEGATIVE (Stage 927): dropping the named hypothesis `hi0`
+(`0 < s0 i0`) in the same model breaks the ownership part of
+`closed_loop`: with starting shares `![0, 1]` the holder starts with
+nothing, saving is concentrated on a zero share, and after one date the
+holder has only the grant part `1 / 8`, not the stationary `7 / 8`. -/
+theorem closed_loop_NEGATIVE :
+    ¬ (pathK 1 (1 / 2)
+        (fun _ : ℕ => kappa (rgross (1 / 2) 1 0 (kstar_d (1 / 2) 1 (1 / 2) 0))
+          (kstar_d (1 / 2) 1 (1 / 2) 0)
+          (fun _ : Fin 2 => wage (1 / 2) 1 (kstar_d (1 / 2) 1 (1 / 2) 0) /
+            (Fintype.card (Fin 2) : ℝ)) 0)
+        ![0, 1] (0 + 1) =
+      issue 1 (1 / 2) (fun i : Fin 2 => if i = 0 then (1 : ℝ) else 0)) := by
+  intro h
+  have h0 := congrFun h 0
+  rw [pathK_succ] at h0
+  simp only [pathK, issue, saveStep, kappa, Fin.sum_univ_two, Fintype.card_fin,
+    Matrix.cons_val_zero, Matrix.cons_val_one] at h0
+  norm_num at h0
+
 end ClosedLoop
 
 #print axioms ClosedLoop.closed_loop
+#print axioms ClosedLoop.witness_closed_loop
+#print axioms ClosedLoop.closed_loop_NEGATIVE

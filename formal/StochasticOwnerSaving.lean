@@ -33,6 +33,8 @@ depreciation `δ`, owners' gross return `R = ((1 - δ) k + α Y) / k`, owners' w
 * `nonstochastic_kernel_euler_NEGATIVE` (NEGATIVE): with every other `owner_euler` hypothesis
   kept, weights that sum to two make the Euler expression equal two, not one. The kernel must
   be stochastic.
+* `owner_euler_witness`: `owner_euler` applied by name in the NEGATIVE's one-state model
+  with the stochastic kernel (weights `1`), so the Euler expression equals one.
 
 **Built on.** Stage 1116 (`Plan`, `polW`, `polC`, `D`, `policy_plan`, `gain_bound`),
 Stage 1117 (the same saving formula without shocks), Stage 1108 (`StochasticProduction`,
@@ -233,6 +235,33 @@ theorem nonstochastic_kernel_euler_NEGATIVE :
   have hsum := hbad.2 ()
   simp at hsum
 
+/-- **Non-vacuity witness for `owner_euler`.** The same one-state model as
+`nonstochastic_kernel_euler_NEGATIVE`, except the kernel is stochastic:
+the weights are constantly `1`. Productivity is `1`. Depreciation, the
+capital share and discounting are `1 / 2`. Capital is `1`.
+Every `owner_euler` hypothesis holds, and the Euler expression is `1`. -/
+theorem owner_euler_witness :
+    StochasticEconomy.Stochastic (fun _ _ : Unit => (1 : ℝ)) ∧
+      (∀ s : Unit, 0 < (fun _ : Unit => (1 : ℝ)) s) ∧
+      (1 / 2 : ℝ) ≤ 1 ∧ 0 < (1 / 2 : ℝ) ∧ 0 < (1 / 2 : ℝ) ∧ (1 / 2 : ℝ) < 1 ∧
+      0 < (1 : ℝ) ∧
+      (let k' := (1 / 2 : ℝ) *
+          wealth (1 / 2) (1 / 2) ((fun _ : Unit => (1 : ℝ)) ()) 1
+       (1 / 2 : ℝ) * StochasticEconomy.expect (fun _ _ : Unit => (1 : ℝ))
+          (fun s' : Unit => ret (1 / 2) (1 / 2) ((fun _ : Unit => (1 : ℝ)) s') k' *
+            ((1 - (1 / 2 : ℝ)) *
+              wealth (1 / 2) (1 / 2) ((fun _ : Unit => (1 : ℝ)) ()) 1) /
+            ((1 - (1 / 2 : ℝ)) *
+              wealth (1 / 2) (1 / 2) ((fun _ : Unit => (1 : ℝ)) s') k')) () = 1) := by
+  have hstoch : StochasticEconomy.Stochastic (fun _ _ : Unit => (1 : ℝ)) :=
+    ⟨fun _ _ => by norm_num, fun _ => by simp⟩
+  exact ⟨hstoch, fun _ => by norm_num, by norm_num, by norm_num, by norm_num,
+    by norm_num, by norm_num,
+    owner_euler (S := Unit) (Pk := fun _ _ : Unit => (1 : ℝ))
+      (Z := fun _ : Unit => (1 : ℝ)) (δ := (1 / 2 : ℝ)) (α := (1 / 2 : ℝ))
+      (β := (1 / 2 : ℝ)) hstoch (fun _ => by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num) (k := (1 : ℝ)) (by norm_num) ()⟩
+
 end StochasticOwnerSaving
 
 #print axioms StochasticOwnerSaving.owner_path_eq_policy
@@ -242,3 +271,4 @@ end StochasticOwnerSaving
 #print axioms StochasticOwnerSaving.saving_share
 #print axioms StochasticOwnerSaving.resources
 #print axioms StochasticOwnerSaving.nonstochastic_kernel_euler_NEGATIVE
+#print axioms StochasticOwnerSaving.owner_euler_witness

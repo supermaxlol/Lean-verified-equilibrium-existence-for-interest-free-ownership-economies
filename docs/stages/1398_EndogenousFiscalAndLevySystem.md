@@ -12,7 +12,7 @@ rate, total one, zero levy persists (`Inheritance`, 1086);
 mixed pro-rata/equal payout pays total with floor
 (`GovernanceComparison.mix_total`, `mix_floor`, 1088) —
 grep-verified in `formal/`. stage integrated in v2.32 only; not
-integrated, no repo edits or commits. Neighbours 1397,
+integrated. Neighbours 1397,
 1399–1401 prose-cited only, not imported.
 
 ## Model
@@ -130,7 +130,7 @@ forms; tuple indices in headline; named-argument citations
 `GovernanceComparison.mix_floor` implicit μ/T/x); import
 weight of `Inheritance`/`GovernanceComparison`;
 `noncomputable section` placement.
-Audit: 932 lines, 35 declarations, 35 qualified
+Audit: 951 lines, 36 declarations, 36 qualified
 `#print axioms`, fields one per line, clean token audit
 (no sorry/admit, no lambda, no tool mentions).
 
@@ -143,3 +143,10 @@ Audit: 932 lines, 35 declarations, 35 qualified
   count as this witness.
 - Label stays PARTIAL. OPEN gaps stay as stated above.
 Composition OPEN: `cited_fiscal_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.
+
+Backfill check (2026-12-21): witness/NEGATIVE pair already present
+in formal — `headline_witness` applies the headline theorem by
+name at `witnessSystem`, with `deficit_beyond_reserve_NEGATIVE`, `base_erosion_NEGATIVE`, `unfunded_transfer_NEGATIVE`, `zero_base_NEGATIVE` (4 NEGATIVEs).
+No formal edit made in this round. Label PARTIAL aligns formal
+and note; not upgraded. Not compiled locally in this round;
+no compile claim — CI/lane verdict remains the check.

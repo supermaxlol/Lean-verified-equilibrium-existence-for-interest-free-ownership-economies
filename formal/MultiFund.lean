@@ -210,4 +210,77 @@ theorem multi_fund {δ y : H → F → ℝ} {w : H → ℝ} (hδ : ∀ h f, 0 < 
 #print axioms MultiFund.tau_cont
 #print axioms MultiFund.multi_fund
 
+/-- Witness (Stage 834): `multi_fund` applied by name at two households and
+two funds, with `δ = 1`, other income `y = 1 / 4`, wealth `w = 2` (interior:
+`(1 + 2) * (1 / 4) < 1 * 2`) and inflow `n = 1` in each fund. -/
+theorem multi_fund_witness :
+    (∀ f : Bool, 0 < m (fun _ _ : Bool => (1 : ℝ)) (fun _ _ : Bool => (1 : ℝ) / 4)
+      (fun _ : Bool => (2 : ℝ)) f) ∧
+    ∃ R : Bool → ℝ,
+      (∀ f : Bool, 1 ≤ R f ∧ R f ≤ 1 + 1 / m (fun _ _ : Bool => (1 : ℝ))
+        (fun _ _ : Bool => (1 : ℝ) / 4) (fun _ : Bool => (2 : ℝ)) f) ∧
+      (∀ f : Bool, (R f - 1) * Sf (fun _ _ : Bool => (1 : ℝ))
+        (fun _ _ : Bool => (1 : ℝ) / 4) (fun _ : Bool => (2 : ℝ)) R f = 1) ∧
+      (∀ f : Bool, R f * Sf (fun _ _ : Bool => (1 : ℝ))
+          (fun _ _ : Bool => (1 : ℝ) / 4) (fun _ : Bool => (2 : ℝ)) R f =
+        Sf (fun _ _ : Bool => (1 : ℝ)) (fun _ _ : Bool => (1 : ℝ) / 4)
+          (fun _ : Bool => (2 : ℝ)) R f + 1) ∧
+      (∀ h f : Bool, 0 < tau ((fun _ _ : Bool => (1 : ℝ)) h)
+        ((fun _ _ : Bool => (1 : ℝ) / 4) h) ((fun _ : Bool => (2 : ℝ)) h) R f) ∧
+      (∀ (h : Bool) (τ : Bool → ℝ), (∀ f : Bool, 0 ≤ τ f) →
+        ∑ f, τ f < (fun _ : Bool => (2 : ℝ)) h →
+        U ((fun _ _ : Bool => (1 : ℝ)) h) ((fun _ _ : Bool => (1 : ℝ) / 4) h)
+            ((fun _ : Bool => (2 : ℝ)) h) R τ ≤
+          U ((fun _ _ : Bool => (1 : ℝ)) h) ((fun _ _ : Bool => (1 : ℝ) / 4) h)
+            ((fun _ : Bool => (2 : ℝ)) h) R
+            (tau ((fun _ _ : Bool => (1 : ℝ)) h) ((fun _ _ : Bool => (1 : ℝ) / 4) h)
+              ((fun _ : Bool => (2 : ℝ)) h) R)) := by
+  exact multi_fund (F := Bool) (H := Bool) (δ := fun _ _ : Bool => (1 : ℝ))
+    (y := fun _ _ : Bool => (1 : ℝ) / 4) (w := fun _ : Bool => (2 : ℝ))
+    (fun _ _ => one_pos) (fun _ _ => by norm_num) (fun _ => by norm_num)
+    (fun _h _f => by
+      simp only [Fintype.sum_bool]
+      norm_num)
+    (n := fun _ : Bool => (1 : ℝ)) (fun _ => by norm_num)
+
+/-- NEGATIVE (Stage 834): the same two-household, two-fund primitives with
+inflow `n = -1` in each fund, dropping the single named hypothesis `hn`
+(`0 ≤ n f`). The headline conclusion is then false: every contribution is
+positive, so `Sf > 0`, and with `R f ≥ 1` the fulfilled-return equation
+`(R f - 1) * Sf = -1` is impossible. -/
+theorem multi_fund_NEGATIVE :
+    ¬ ((∀ f : Bool, 0 < m (fun _ _ : Bool => (1 : ℝ)) (fun _ _ : Bool => (1 : ℝ) / 4)
+        (fun _ : Bool => (2 : ℝ)) f) ∧
+      ∃ R : Bool → ℝ,
+        (∀ f : Bool, 1 ≤ R f ∧ R f ≤ 1 + (-1) / m (fun _ _ : Bool => (1 : ℝ))
+          (fun _ _ : Bool => (1 : ℝ) / 4) (fun _ : Bool => (2 : ℝ)) f) ∧
+        (∀ f : Bool, (R f - 1) * Sf (fun _ _ : Bool => (1 : ℝ))
+          (fun _ _ : Bool => (1 : ℝ) / 4) (fun _ : Bool => (2 : ℝ)) R f = -1) ∧
+        (∀ f : Bool, R f * Sf (fun _ _ : Bool => (1 : ℝ))
+            (fun _ _ : Bool => (1 : ℝ) / 4) (fun _ : Bool => (2 : ℝ)) R f =
+          Sf (fun _ _ : Bool => (1 : ℝ)) (fun _ _ : Bool => (1 : ℝ) / 4)
+            (fun _ : Bool => (2 : ℝ)) R f + (-1)) ∧
+        (∀ h f : Bool, 0 < tau ((fun _ _ : Bool => (1 : ℝ)) h)
+          ((fun _ _ : Bool => (1 : ℝ) / 4) h) ((fun _ : Bool => (2 : ℝ)) h) R f) ∧
+        (∀ (h : Bool) (τ : Bool → ℝ), (∀ f : Bool, 0 ≤ τ f) →
+          ∑ f, τ f < (fun _ : Bool => (2 : ℝ)) h →
+          U ((fun _ _ : Bool => (1 : ℝ)) h) ((fun _ _ : Bool => (1 : ℝ) / 4) h)
+              ((fun _ : Bool => (2 : ℝ)) h) R τ ≤
+            U ((fun _ _ : Bool => (1 : ℝ)) h) ((fun _ _ : Bool => (1 : ℝ) / 4) h)
+              ((fun _ : Bool => (2 : ℝ)) h) R
+              (tau ((fun _ _ : Bool => (1 : ℝ)) h) ((fun _ _ : Bool => (1 : ℝ) / 4) h)
+                ((fun _ : Bool => (2 : ℝ)) h) R))) := by
+  rintro ⟨_hm, R, hR, hfix, _hpayout, htau, _hopt⟩
+  have hSpos : 0 < Sf (fun _ _ : Bool => (1 : ℝ)) (fun _ _ : Bool => (1 : ℝ) / 4)
+      (fun _ : Bool => (2 : ℝ)) R false :=
+    Finset.sum_pos (fun h _ => htau h false) Finset.univ_nonempty
+  have hnn : 0 ≤ (R false - 1) * Sf (fun _ _ : Bool => (1 : ℝ))
+      (fun _ _ : Bool => (1 : ℝ) / 4) (fun _ : Bool => (2 : ℝ)) R false :=
+    mul_nonneg (by linarith [(hR false).1]) hSpos.le
+  have hf := hfix false
+  linarith
+
+#print axioms MultiFund.multi_fund_witness
+#print axioms MultiFund.multi_fund_NEGATIVE
+
 end MultiFund

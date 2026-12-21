@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/LogEquilibrium.lean`](../../formal/LogEquilibrium.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 1 clean audit, no sorryAx; 2 linter warnings, not errors).
+File: [`formal/LogEquilibrium.lean`](../../formal/LogEquilibrium.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 2 linter warnings, not errors).
 
 Label: **proved**, under the assumptions below.
 
@@ -25,3 +25,18 @@ Result `log_equilibrium_exists`: the conclusion of stage 390's `equilibrium_exis
 
 With stages
 574–575 this closes Gap C at `γ = 1`.
+
+## Witness and NEGATIVE
+
+Witness: `log_equilibrium_exists_witness`.
+It uses the stage 575 witness economy.
+Two households have weight `1` and endowment `2` at both nodes.
+Every headline hypothesis is checked. The headline is then applied.
+
+NEGATIVE: `log_equilibrium_exists_NEGATIVE`.
+The same economy has endowment `0` everywhere.
+This drops the endowment positivity hypothesis `he`.
+Positive consumption cannot sum to zero endowment.
+So the headline conclusion fails.
+
+Limits: the witness is the headline applied to that one economy (two nodes, one asset traded at the root, constant weights/endowments); no explicit prices or portfolios are exhibited. Label unchanged: PROVED.

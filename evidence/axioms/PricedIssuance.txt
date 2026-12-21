@@ -4,3 +4,5 @@
 'PricedIssuance.fast_prices_persist' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PricedIssuance.geometric_example' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PricedIssuance.geometric_shares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PricedIssuance.slow_prices_wash_out_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PricedIssuance.slow_prices_wash_out_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

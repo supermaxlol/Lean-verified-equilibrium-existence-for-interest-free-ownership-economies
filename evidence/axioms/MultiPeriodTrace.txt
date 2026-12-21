@@ -12,3 +12,5 @@
 'MultiPeriodTrace.farm_shares_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MultiPeriodTrace.next_resources' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MultiPeriodTrace.date3_net_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiPeriodTrace.witness_dist_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiPeriodTrace.net_nonneg_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

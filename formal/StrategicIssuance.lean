@@ -283,6 +283,28 @@ theorem grant_no_free_price [Nonempty I] (γ lam V0 : ℝ) (s b : I → ℝ) (h�
   apply div_pos _ h1γ
   exact div_pos (mul_pos (by linarith) hγ) hn
 
+/-- Concrete witness applying `transfer_free_iff` by name at `V0 = 3`,
+`γ = 1`, `lam = 1 / 2`, price `p = 2` (the no-arbitrage price
+`pstar 3 1 (1 / 2) = 3 / (1 + 1 / 2) = 2`): the buyers' gain is zero
+exactly at that price. -/
+theorem witness_transfer_free_iff :
+    buyerGain 3 1 (1 / 2) 2 = 0 ↔ (2 : ℝ) = pstar 3 1 (1 / 2) :=
+  transfer_free_iff 3 1 (1 / 2) 2 (by norm_num) (by norm_num) (by norm_num)
+
+/-- NEGATIVE for `transfer_free_iff`, dropping the single named
+hypothesis `hlg` (`0 < lam * γ`): the same `V0 = 3`, `γ = 1`, `p = 2`
+with `lam = 0` still satisfy `hγ` and `hl1`, but no units are sold, so
+`buyerGain 3 1 0 2 = 0` while `p = 2 ≠ 3 / 2 = pstar 3 1 0`, and the
+equivalence fails. -/
+theorem transfer_free_iff_NEGATIVE_dropping_hlg :
+    ¬ (buyerGain 3 1 0 2 = 0 ↔ (2 : ℝ) = pstar 3 1 0) := by
+  intro hiff
+  have hgain : buyerGain 3 1 0 2 = 0 := by
+    unfold buyerGain
+    norm_num
+  have hp : (2 : ℝ) = pstar 3 1 0 := hiff.1 hgain
+  norm_num [NoArbitrageIssue.pstar] at hp
+
 end StrategicIssuance
 
 end
@@ -303,3 +325,5 @@ end
 #print axioms StrategicIssuance.insider_gains
 #print axioms StrategicIssuance.models_agree
 #print axioms StrategicIssuance.grant_no_free_price
+#print axioms StrategicIssuance.witness_transfer_free_iff
+#print axioms StrategicIssuance.transfer_free_iff_NEGATIVE_dropping_hlg

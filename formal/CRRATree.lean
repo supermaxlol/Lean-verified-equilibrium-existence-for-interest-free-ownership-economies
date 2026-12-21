@@ -29,6 +29,11 @@ to at most `b < 1` (the CRRA version of `β < 1`).
 * `crra_clears`: constant shares summing to one consume exactly output (Stage 286).
 * `no_ratio_without_discount_NEGATIVE` (NEGATIVE): without the row bound below one, the
   pricing operator can have no fixed point.
+* `ratio_exists_witness`: `ratio_exists` applied by name on `Unit` at `β = b = 1 / 2`,
+  `γ = 2`, `π = Y = 1`.
+* `ratio_exists_NEGATIVE_dropping_hrow` (NEGATIVE): the same one-state model at
+  `β = 1`, dropping the named hypothesis `hrow` (rows of `M` sum to at most `b`);
+  the pricing operator sends `q` to `q + 1` and has no fixed point.
 
 **What this closes.** Stage 286 priced the tree for log utility only. This stage prices it for
 every CRRA level, with existence and uniqueness of the price.
@@ -178,8 +183,51 @@ theorem no_ratio_without_discount_NEGATIVE :
   have h' := h
   simp [T, M] at h'
 
+/-- Witness: `ratio_exists` by name on `Unit` at `β = b = 1 / 2`, `γ = 2` and
+`π = Y = 1`. The single row of `M` sums to `1 / 2`, so the hypotheses hold and there
+is a unique price-dividend ratio, reached by value iteration from any start. -/
+theorem ratio_exists_witness :
+    Hyp (1 / 2) 2 (fun _ _ : Unit => (1 : ℝ)) (fun _ : Unit => (1 : ℝ)) (1 / 2) ∧
+      ∃ q : Unit → ℝ, T (1 / 2) 2 (fun _ _ : Unit => (1 : ℝ))
+          (fun _ : Unit => (1 : ℝ)) q = q ∧
+        (∀ w, T (1 / 2) 2 (fun _ _ : Unit => (1 : ℝ)) (fun _ : Unit => (1 : ℝ)) w = w →
+          w = q) ∧
+        ∀ v0, Tendsto (fun n => (T (1 / 2) 2 (fun _ _ : Unit => (1 : ℝ))
+          (fun _ : Unit => (1 : ℝ)))^[n] v0) atTop (𝓝 q) := by
+  have H : Hyp (1 / 2) 2 (fun _ _ : Unit => (1 : ℝ)) (fun _ : Unit => (1 : ℝ)) (1 / 2) :=
+    ⟨by norm_num, fun _ _ => by norm_num, fun _ => one_pos, by norm_num, by norm_num,
+      fun _ => by norm_num [M]⟩
+  exact ⟨H, ratio_exists H⟩
+
+/-- NEGATIVE. Drop the named hypothesis `hrow` in `ratio_exists`, in the same
+one-state model as `ratio_exists_witness` (`γ = 2`, `π = Y = 1`, `b = 1 / 2`) but at
+`β = 1`. Every other hypothesis holds, but the row of `M` sums to `1`, not at most
+`1 / 2`, and the pricing operator sends `q` to `q + 1`, so it has no fixed point. -/
+theorem ratio_exists_NEGATIVE_dropping_hrow :
+    (0 : ℝ) ≤ 1 ∧ (∀ s s' : Unit, 0 ≤ (fun _ _ : Unit => (1 : ℝ)) s s') ∧
+      (∀ s : Unit, 0 < (fun _ : Unit => (1 : ℝ)) s) ∧ (0 : ℝ) ≤ 1 / 2 ∧
+      (1 / 2 : ℝ) < 1 ∧
+      ¬ (∀ s : Unit, ∑ s', M 1 2 (fun _ _ : Unit => (1 : ℝ))
+        (fun _ : Unit => (1 : ℝ)) s s' ≤ 1 / 2) ∧
+      ¬ ∃ q : Unit → ℝ, T 1 2 (fun _ _ : Unit => (1 : ℝ))
+          (fun _ : Unit => (1 : ℝ)) q = q ∧
+        (∀ w, T 1 2 (fun _ _ : Unit => (1 : ℝ)) (fun _ : Unit => (1 : ℝ)) w = w →
+          w = q) ∧
+        ∀ v0, Tendsto (fun n => (T 1 2 (fun _ _ : Unit => (1 : ℝ))
+          (fun _ : Unit => (1 : ℝ)))^[n] v0) atTop (𝓝 q) := by
+  refine ⟨by norm_num, fun _ _ => by norm_num, fun _ => one_pos, by norm_num, by norm_num,
+    ?_, ?_⟩
+  · intro h
+    have h0 := h ()
+    norm_num [M] at h0
+  · rintro ⟨q, hq, -, -⟩
+    have h := congrFun hq ()
+    simp [T, M] at h
+
 end CRRATree
 
+#print axioms CRRATree.ratio_exists_witness
+#print axioms CRRATree.ratio_exists_NEGATIVE_dropping_hrow
 #print axioms CRRATree.no_ratio_without_discount_NEGATIVE
 #print axioms CRRATree.T_mono
 #print axioms CRRATree.T_disc

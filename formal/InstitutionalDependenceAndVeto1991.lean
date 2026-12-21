@@ -30,7 +30,7 @@ veto can itself become the bottleneck.
 **Status: PARTIAL (conditional).** Veto/bottleneck logic proved
 in-model over supplied veto lists and channels; who should hold
 vetoes, bargaining, and real dependence magnitudes are OPEN.
-Counts 0/2/10 unchanged. No repo edit, push, merge, CI, publish.
+Counts 0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace InstitutionalPower

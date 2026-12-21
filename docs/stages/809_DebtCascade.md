@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/DebtCascade.lean`](../../formal/DebtCascade.lean) (6 theorems; imports `ShockIncidence`). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 6 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
+File: [`formal/DebtCascade.lean`](../../formal/DebtCascade.lean) (8 theorems; imports `ShockIncidence`). Status: **compiled** for the pre-backfill release version only (fresh build of the release in CI: 0 errors, 0 warnings, 6 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx); the backfill declarations below were not compiled in this round and their axiom-audit output is not in evidence.
 
 ## Setting
 
@@ -28,3 +28,7 @@ enterprise `k − 1`, with `p 0 = 0`.
 
 - The model has a single chain with no cycles of claims. Cyclic clearing (Eisenberg–Noe) is not proved here.
 - Default has no extra deadweight cost in the model. With such costs, debt cascades would be worse still.
+
+## Backfill
+
+`debt_cascade_witness` applies `contagion_iff` by name at `P = 10`, `R1 = 4`, `Y2 = 1`, `D2 = 8`, and `own_never_defaults` by name on the constant chain with revenue `1` and share `1 / 2` at `k = 0`. `own_never_defaults_without_share_le_one_NEGATIVE` drops the named hypothesis `ha1 : ∀ k, a k ≤ 1` of `own_never_defaults` in the same chain (revenue `1`, share `2`). Qualified `#print axioms` lines for both are in the source; they were not compiled in this round and audit output is not in evidence. Label check: the formal header carries no explicit PROVED/PARTIAL label, so the note's Status: PROVED has no header label to align to — mismatch flagged, label retained for the proved headlines.

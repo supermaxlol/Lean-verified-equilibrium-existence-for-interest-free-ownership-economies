@@ -4,6 +4,7 @@
 'NonStationaryEquilibrium.stationary_iff_start' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NonStationaryEquilibrium.optimal_stationary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NonStationaryEquilibrium.optimal_nonstationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonStationaryEquilibrium.TechEq.issue_eq_issueRate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NonStationaryEquilibrium.const_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NonStationaryEquilibrium.hypAt' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NonStationaryEquilibrium.capT_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -13,3 +14,7 @@
 'NonStationaryEquilibrium.L_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NonStationaryEquilibrium.techUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NonStationaryEquilibrium.const_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonStationaryEquilibrium.witness_exists_nonstationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonStationaryEquilibrium.exists_nonstationary_NEGATIVE_dropping_hne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -475,6 +475,77 @@ theorem stochastic_context_witness :
 
 #print axioms StochasticContextFromChoices.stochastic_context_witness
 
+/-- **Backfill witness.** The main theorem
+`context_from_choices_exists` applied by name at the
+distinct-states witness: Stage 1278 clearing state prices,
+pathwise consistency and pathwise clearing, with the two
+states distinct. The Stage 1278 state prices and the unit-cost
+slack price remain distinct objects; no identification is
+claimed. -/
+theorem context_from_choices_exists_witness :
+    ∃ (par : ComputeEquilibriumParams (Fin 1) (Fin 1) (Fin 1))
+      (_menu : GovernanceFeedbackAndAmendment.GovernanceMenu
+        (Fin 1))
+      (b : InvariantDomainAndTruncation.DomainBounds)
+      (sd : StochasticDerivedSelection (Fin 2) (Fin 1) Unit
+        (Fin 1)),
+      ((∃ q : ↥(MaximumTheorem.simplex (Fin 2)),
+          ∃ x ∈ StochasticFiniteCRRA.aggregateExcessDemand
+              StochasticFiniteCRRA.witnessEconomy q,
+            (∀ s, x s ≤ 0)
+              ∧ ((∀ s,
+                  StochasticFiniteCRRA.witnessEconomy.qmin
+                    < q.1 s)
+                ∨ (∃ s, q.1 s
+                  ≤ StochasticFiniteCRRA.witnessEconomy.qmin)))
+        ∧ PathwiseConsistent par b sd
+        ∧ ∀ s, ComputeMarketClearingMap.ClearingSelection par
+            (InvariantDomainAndTruncation.truncationOf par b)
+            (ctxOfStochastic par sd s) (sd.state s).toDynamicState
+            (JointComputeFactorChoice.unitCost par.q par.a))
+      ∧ sd.state 0 ≠ sd.state 1 := by
+  obtain ⟨par, V, menu, b, sd, hE, hs, hbK, hbKc, hr, -,
+    -, hdistinct, -⟩ := stochastic_context_witness
+  exact ⟨par, menu, b, sd,
+    context_from_choices_exists hE par V menu b sd hs hbK hbKc hr,
+    hdistinct⟩
+
+#print axioms StochasticContextFromChoices.context_from_choices_exists_witness
+
+/-- **Backfill NEGATIVE, dropping `hr`.** The same witness
+states, domain membership, floors and Stage 1278 validity,
+with only the named per-state regime hypothesis
+`hr : ∀ s, DerivedRegime par b (sd.state s) (sd.sel s)`
+dropped, by setting labour to zero in every state. Pathwise
+consistency fails, by
+`pathwiseConsistent_fails_of_L_zero_NEGATIVE`: date
+consistency needs positive labour in the state that occurs,
+and no averaging over states repairs it. -/
+theorem context_from_choices_NEGATIVE_dropping_hr :
+    ∃ (par : ComputeEquilibriumParams (Fin 1) (Fin 1) (Fin 1))
+      (menu : GovernanceFeedbackAndAmendment.GovernanceMenu
+        (Fin 1))
+      (b : InvariantDomainAndTruncation.DomainBounds)
+      (sd : StochasticDerivedSelection (Fin 2) (Fin 1) Unit
+        (Fin 1)),
+      StochasticFiniteCRRA.Valid
+          StochasticFiniteCRRA.witnessEconomy
+        ∧ (∀ s, sd.state s
+            ∈ InvariantDomainAndTruncation.InvariantStates
+              par menu b)
+        ∧ 0 < b.Kmin ∧ 0 ≤ b.Kcmin
+        ∧ (sd.sel 0).L = 0
+        ∧ ¬ PathwiseConsistent par b sd := by
+  obtain ⟨par, -, menu, b, sd, hE, hs, hbK, hbKc, -, -,
+    -, -, -⟩ := stochastic_context_witness
+  exact ⟨par, menu, b,
+    ⟨sd.state, fun s => { sd.sel s with L := 0 }⟩,
+    hE, hs, hbK, hbKc, rfl,
+    pathwiseConsistent_fails_of_L_zero_NEGATIVE par b
+      ⟨sd.state, fun s => { sd.sel s with L := 0 }⟩ 0 rfl⟩
+
+#print axioms StochasticContextFromChoices.context_from_choices_NEGATIVE_dropping_hr
+
 end StochasticContextFromChoices
 
 end

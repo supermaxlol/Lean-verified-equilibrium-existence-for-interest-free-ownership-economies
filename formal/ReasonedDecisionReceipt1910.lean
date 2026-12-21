@@ -33,8 +33,7 @@ gate. No superseded index draft kept.
 **Status: PARTIAL (conditional).** Receipt integrity against
 tampering, delivery to the claimant and retention limits are
 OPEN (Wave V/IX). Counts 0 closed-conditional /
-2 NEGATIVE-bounded / 10 PARTIAL unchanged. No repo edit, push,
-merge or publish.
+2 NEGATIVE-bounded / 10 PARTIAL unchanged. Merged to main; not a tagged release.
 -/
 
 namespace PrivacyGate
@@ -203,7 +202,7 @@ theorem receipt_not_supplied_hollow :
 outcome, derived reasons, proof reference, exact rule version,
 purpose, actual disclosure and appeal deadline, well-formed
 only with reasons stated and nothing unrequested disclosed. -/
-theorem reasonedDecisionReceipt1910_PARTIAL :
+theorem reasonedDecisionReceipt1910_canonical_check_PARTIAL :
     ReceiptWellFormed recognitionGateSpec canonicalProofRequest
         canonicalReceipt ∧
       canonicalReceipt.outcome = GateOutcome.approved ∧
@@ -214,7 +213,7 @@ theorem reasonedDecisionReceipt1910_PARTIAL :
   ⟨witness_1910.1, witness_1910.2.1, witness_1910.2.2.2.2.1,
     receipt_stripped_NEGATIVE.1⟩
 
-#print axioms PrivacyGate.reasonedDecisionReceipt1910_PARTIAL
+#print axioms PrivacyGate.reasonedDecisionReceipt1910_canonical_check_PARTIAL
 #print axioms PrivacyGate.receipt_stripped_NEGATIVE
 #print axioms PrivacyGate.witness_1910
 

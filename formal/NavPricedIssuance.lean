@@ -174,6 +174,52 @@ theorem nav_persist {u0 c : H → ℝ} (hN : 0 < ∑ i, u0 i) (hC : 0 < ∑ i, c
   obtain ⟨L, hL, hT⟩ := S_converges hq hC.le hV0 hN
   exact ⟨L, hL, fun i => fast_prices_persist hN hC hL hT i⟩
 
+/-- Witness: initial units `(3, 1)`, contributions `(1, 1)`, initial value
+`V0 = 4`. With value growth `q = 2`, `nav_persist` gives a finite `L ≥ 0`
+with shares converging to the persistent formula; with `q = 1`,
+`nav_wash_out` sends household `0`'s share to `1/2`. -/
+theorem nav_persist_witness :
+    (∃ L, 0 ≤ L ∧ ∀ i, Filter.Tendsto
+        (fun t => share ![3, 1] ![1, 1] (S (p 2 (∑ j, (![1, 1] : Fin 2 → ℝ) j) 4
+          (∑ j, (![3, 1] : Fin 2 → ℝ) j)) t) i)
+        Filter.atTop (nhds (((![3, 1] : Fin 2 → ℝ) i + L * (![1, 1] : Fin 2 → ℝ) i) /
+          (∑ j, (![3, 1] : Fin 2 → ℝ) j + L * ∑ j, (![1, 1] : Fin 2 → ℝ) j)))) ∧
+      Filter.Tendsto (fun t => share ![3, 1] ![1, 1]
+          (S (p 1 (∑ j, (![1, 1] : Fin 2 → ℝ) j) 4 (∑ j, (![3, 1] : Fin 2 → ℝ) j)) t) 0)
+        Filter.atTop (nhds (1 / 2)) := by
+  have h1 := nav_persist (u0 := ![3, 1]) (c := ![1, 1]) (V0 := 4) (q := 2)
+    (by norm_num [Fin.sum_univ_two]) (by norm_num [Fin.sum_univ_two]) (by norm_num)
+    (by norm_num)
+  have h2 := nav_wash_out (u0 := ![3, 1]) (c := ![1, 1]) (V0 := 4)
+    (by norm_num [Fin.sum_univ_two]) (by norm_num [Fin.sum_univ_two]) (by norm_num) 0
+  have hlim : (![1, 1] : Fin 2 → ℝ) 0 / ∑ k, (![1, 1] : Fin 2 → ℝ) k = 1 / 2 := by
+    norm_num [Fin.sum_univ_two]
+  rw [hlim] at h2
+  exact ⟨h1, h2⟩
+
+/-- NEGATIVE: same initial units, contributions and value, but dropping the
+named hypothesis `hq` (`1 < q`) at `q = 1`: no finite `L` makes the
+persistent formula the limit, since household `0`'s share tends to `1/2`
+while `(3 + L) / (4 + 2L) ≠ 1/2` for every `L`. -/
+theorem nav_persist_NEGATIVE :
+    ¬ (1 : ℝ) < 1 ∧
+    ¬ ∃ L, 0 ≤ L ∧ ∀ i, Filter.Tendsto
+        (fun t => share ![3, 1] ![1, 1] (S (p 1 (∑ j, (![1, 1] : Fin 2 → ℝ) j) 4
+          (∑ j, (![3, 1] : Fin 2 → ℝ) j)) t) i)
+        Filter.atTop (nhds (((![3, 1] : Fin 2 → ℝ) i + L * (![1, 1] : Fin 2 → ℝ) i) /
+          (∑ j, (![3, 1] : Fin 2 → ℝ) j + L * ∑ j, (![1, 1] : Fin 2 → ℝ) j))) := by
+  refine ⟨by norm_num, ?_⟩
+  rintro ⟨L, hL, h⟩
+  have hw := nav_wash_out (u0 := ![3, 1]) (c := ![1, 1]) (V0 := 4)
+    (by norm_num [Fin.sum_univ_two]) (by norm_num [Fin.sum_univ_two]) (by norm_num) 0
+  have heq := tendsto_nhds_unique (h 0) hw
+  have hden : (∑ j, (![3, 1] : Fin 2 → ℝ) j + L * ∑ j, (![1, 1] : Fin 2 → ℝ) j) ≠ 0 := by
+    norm_num [Fin.sum_univ_two]
+    linarith
+  rw [div_eq_iff hden] at heq
+  norm_num [Fin.sum_univ_two] at heq
+  linarith
+
 end NavPricedIssuance
 
 end
@@ -187,3 +233,5 @@ end
 #print axioms NavPricedIssuance.nav_constant_price
 #print axioms NavPricedIssuance.nav_wash_out
 #print axioms NavPricedIssuance.nav_persist
+#print axioms NavPricedIssuance.nav_persist_witness
+#print axioms NavPricedIssuance.nav_persist_NEGATIVE

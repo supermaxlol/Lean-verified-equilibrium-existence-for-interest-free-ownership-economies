@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-Lean 4.35 + Mathlib. 11 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/IncompleteNegishi.lean`](../../formal/IncompleteNegishi.lean).
+Lean 4.35 + Mathlib. 13 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/IncompleteNegishi.lean`](../../formal/IncompleteNegishi.lean).
 
 Stage 375 proved existence with many assets and heterogeneous CRRA only under COMPLETE markets;
 stage 382 reduced the incomplete-markets case to a Negishi-type fixed point but left existence
@@ -35,3 +35,19 @@ strictly positive payoff in every state. With one good the incomplete-markets ex
 classical (no rank-drop problem); this file is a machine-checked proof of it in this setting, not
 a new theorem. Uniqueness of equilibrium, multi-good or multi-period economies, and nominal
 assets are not covered.
+
+Four tests (fix brief section 1). Witness:
+`witness_exists_equilibrium_incomplete` checks every hypothesis for two
+households, states and assets with beliefs `1 / 2`, log utility
+(`γ = ![1, 1]`), payoffs `![![1, 2], ![2, 1]]` and endowment portfolios
+`![![1, 0], ![0, 1]]`, and applies `exists_equilibrium_incomplete`.
+NEGATIVE: `exists_equilibrium_incomplete_NEGATIVE` drops the named
+hypothesis `he : ∀ i s, 0 < pay d (e i) s` with zero endowment
+portfolios; every other hypothesis holds, but a portfolio paying a
+positive amount in every state costs a positive amount at positive
+state prices (by `cost_qp`) while the zero endowment costs `0`, so no
+equilibrium exists. Composition: OPEN across stages — apart from the
+Brouwer fixed-point import the file restates the earlier incomplete-
+markets economy rather than importing it; inside the file the
+NEGATIVE uses `cost_qp`. Hollow: state prices, portfolios, clearing,
+affordability and optimality are all derived by the headline.

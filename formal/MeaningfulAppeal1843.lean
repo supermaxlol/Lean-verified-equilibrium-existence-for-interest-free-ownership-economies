@@ -34,7 +34,7 @@ cases.
 **Status: PARTIAL.** Effective contestability proved in-model under
 the six named conditions on the common path; appeal cost, capacity
 and enforcement remain open (viability, Phase G). Counts 0/2/10
-unchanged. No publish/merge/push.
+unchanged.
 -/
 
 namespace InstitutionalAccessControl

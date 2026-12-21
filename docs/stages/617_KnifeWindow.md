@@ -2,7 +2,7 @@
 
 Status: PARTIAL
 
-File: [`formal/KnifeWindow.lean`](../../formal/KnifeWindow.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx; 14 linter warnings, not errors).
+File: [`formal/KnifeWindow.lean`](../../formal/KnifeWindow.lean). Axiom audits: 6 qualified `#print axioms` (`KnifeWindow.small_sum`, `KnifeWindow.approx`, `KnifeWindow.window_return`, `KnifeWindow.ae_all_windows`, `KnifeWindow.approx_witness`, `KnifeWindow.approx_hinc_drop_NEGATIVE`); `evidence/axioms/KnifeWindow.txt` records only `propext`, `Classical.choice`, `Quot.sound` for the first four, no `sorryAx`. The two witness/NEGATIVE audits are not yet recorded there: no compile was run in the backfill round.
 
 **Question (left OPEN in 603/604/609):** with incommensurate moves the knife-edge ratio never returns exactly to its start (603). Does it come back arbitrarily close?
 
@@ -17,3 +17,9 @@ File: [`formal/KnifeWindow.lean`](../../formal/KnifeWindow.lean). Status: **comp
 Moves may take values in any measurable type with measurable singletons; only two letters are used.
 
 **Scope:** knife edges with finitely many moves are now settled: exact return (lattice) or arbitrarily close return (incommensurate), infinitely often, a.s. 594's window recurrence enters as hypothesis `hio`. The general Chung–Fuchs theorem (any move law with mean zero) is NOT claimed.
+
+Limits (actual): `window_return`/`ae_all_windows` assume i.i.d. moves (`iIndepFun`, identical distribution), two letters `a`, `b` with `f a > 0 > f b` each of positive probability, incommensurability `hinc`, and stage 594's window recurrence as the hypothesis `hio` (returns to `[-c, c]` infinitely often, a.s.) — that recurrence is not proved in this stage. The conclusion is `|S_n| < δ` infinitely often a.s. for each/all `δ > 0`; exact return and the general Chung–Fuchs theorem are not claimed.
+
+## Witness and NEGATIVE
+
+For the deterministic headline `approx` (the a.s. statement's hypotheses, in particular `hio`, are not instantiated by a concrete model here). `approx_witness`: `p = √2`, `q = 1` (`hinc` by `sqrt_two_incommensurate`, from `irrational_sqrt_two`); `approx` applied by name gives a word `m √2 - n` within `1/10` of `1/2`. `approx_hinc_drop_NEGATIVE`: `p = q = 1`; `hp`, `hq` retained, `hinc` dropped (`1 * 1 = 1 * 1` with `m = 1`), and no word comes within `1/4` of `1/2`, since every word is an integer.

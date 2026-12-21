@@ -1,5 +1,10 @@
 'Decentralisation1119Discharged.supergradient_of_concave' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Decentralisation1119Discharged.decentralisation_derived' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decentralisation1119Discharged.corner_blocks_discharge_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Decentralisation1119Discharged.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Decentralisation1119Discharged.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Decentralisation1119Discharged.alternative_value_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decentralisation1119Discharged.alternative_value_drop_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

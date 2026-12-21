@@ -530,6 +530,156 @@ theorem hetero_equilibrium [DecidableEq J] {I : Type*} [Fintype I] (θ : I → �
   exact hold_beats_bounded_e π β (fun c => 1 / p * c ^ p) mu (fun s => θ i * Y s) P d
     (endow θ j0 i) c x s0 hπ hπ1 hβ hβ1 hmu0 hEi hhold hbud hsg B hB hBe
 
+/-- **Non-vacuity witness for `hetero_equilibrium`.** Two households with
+tree shares `1 / 2` each, two states with deterministic transition to state
+`0`, two assets (tree and debt), `β = p = 1 / 2`, aggregate consumption,
+prices and dividends all identically `1`. Every headline hypothesis is
+proved for these concrete objects, and the conclusion is obtained by
+applying `hetero_equilibrium` to them. -/
+theorem hetero_equilibrium_witness :
+    ∃ (θ : Fin 2 → ℝ) (π : Fin 2 → Fin 2 → ℝ) (β p : ℝ) (Y : Fin 2 → ℝ)
+      (P d : Fin 2 → Fin 2 → ℝ) (j0 : Fin 2),
+      (∀ i, 0 < θ i) ∧ ∑ i, θ i = 1 ∧
+      (∀ s s', 0 ≤ π s s') ∧ (∀ s, ∑ s', π s s' = 1) ∧
+      0 ≤ β ∧ β < 1 ∧ 0 < p ∧ p < 1 ∧ (∀ s, 0 < Y s) ∧
+      (∀ j s, Y s ^ (p - 1) * P j s =
+        β * ∑ s', π s s' * (Y s' ^ (p - 1) * (P j s' + d j s'))) ∧
+      (∀ s, d j0 s = Y s) ∧
+      (∀ s, ∑ i, θ i * Y s = Y s) ∧
+      (∀ j, ∑ i, endow θ j0 i j = if j = j0 then 1 else 0) ∧
+      ∀ i (c : Fin 2 → List (Fin 2) → ℝ)
+        (x : Fin 2 → List (Fin 2) → Fin 2 → ℝ) (s0 : Fin 2) (B : ℝ),
+        (∀ s h, 0 ≤ c s h) →
+        (∀ s h, c s h + ∑ j, P j s * x s h j ≤
+          ∑ j, inc x (endow θ j0 i) s h j * (P j s + d j s)) →
+        (∀ s h j, |x s h j| ≤ B) → |θ i| ≤ B →
+        ∃ K, (∀ n, ugap π β (fun c => 1 / p * c ^ p) (fun s => θ i * Y s)
+            c n s0 [] ≤ β ^ n * K) ∧
+          (∀ ε > 0, ∀ᶠ n in atTop,
+            ugap π β (fun c => 1 / p * c ^ p) (fun s => θ i * Y s)
+              c n s0 [] ≤ ε) := by
+  have hθ : ∀ i, 0 < (fun _ : Fin 2 => (1 : ℝ) / 2) i := by
+    intro i
+    norm_num
+  have hθ1 : ∑ i, (fun _ : Fin 2 => (1 : ℝ) / 2) i = 1 := by
+    norm_num [Fin.sum_univ_two]
+  have hπ : ∀ s s', 0 ≤ (fun _ s' : Fin 2 => if s' = 0 then (1 : ℝ) else 0) s s' := by
+    intro s s'
+    by_cases hs' : s' = 0 <;> simp [hs']
+  have hπ1 : ∀ s, ∑ s', (fun _ s' : Fin 2 => if s' = 0 then (1 : ℝ) else 0) s s' = 1 := by
+    intro s
+    simp
+  have hβ : (0 : ℝ) ≤ 1 / 2 := by norm_num
+  have hβ1 : (1 : ℝ) / 2 < 1 := by norm_num
+  have hp0 : (0 : ℝ) < 1 / 2 := by norm_num
+  have hp1 : (1 : ℝ) / 2 < 1 := by norm_num
+  have hY : ∀ s, 0 < (fun _ : Fin 2 => (1 : ℝ)) s := by
+    intro s
+    norm_num
+  have hE : ∀ j s, (fun _ : Fin 2 => (1 : ℝ)) s ^ ((1 : ℝ) / 2 - 1) *
+        (fun _ _ : Fin 2 => (1 : ℝ)) j s =
+      1 / 2 * ∑ s', (fun _ s' : Fin 2 => if s' = 0 then (1 : ℝ) else 0) s s' *
+        ((fun _ : Fin 2 => (1 : ℝ)) s' ^ ((1 : ℝ) / 2 - 1) *
+          ((fun _ _ : Fin 2 => (1 : ℝ)) j s' +
+            (fun _ _ : Fin 2 => (1 : ℝ)) j s')) := by
+    intro j s
+    simp
+    norm_num
+  have hd0 : ∀ s, (fun _ _ : Fin 2 => (1 : ℝ)) (0 : Fin 2) s =
+      (fun _ : Fin 2 => (1 : ℝ)) s := fun s => rfl
+  exact ⟨fun _ => 1 / 2, fun _ s' => if s' = 0 then 1 else 0, 1 / 2, 1 / 2,
+    fun _ => 1, fun _ _ => 1, fun _ _ => 1, 0,
+    hθ, hθ1, hπ, hπ1, hβ, hβ1, hp0, hp1, hY, hE, hd0,
+    hetero_equilibrium (fun _ => 1 / 2) hθ hθ1
+      (fun _ s' => if s' = 0 then 1 else 0) (1 / 2) (1 / 2) (fun _ => 1)
+      (fun _ _ => 1) (fun _ _ => 1) 0 hπ hπ1 hβ hβ1 hp0 hp1 hY hE hd0⟩
+
+/-- **NEGATIVE: the hypothesis `hθ1` cannot be dropped.** Same two-household,
+two-state, two-asset model as the witness, but each household holds a whole
+tree, so shares sum to `2`. Every other headline hypothesis holds; `hθ1`
+fails, and the headline conclusion fails because aggregate consumption
+`∑ i, θ i * Y s` is `2`, not `Y s = 1`. -/
+theorem hetero_equilibrium_NEGATIVE_without_hθ1 :
+    ∃ (θ : Fin 2 → ℝ) (π : Fin 2 → Fin 2 → ℝ) (β p : ℝ) (Y : Fin 2 → ℝ)
+      (P d : Fin 2 → Fin 2 → ℝ) (j0 : Fin 2),
+      (∀ i, 0 < θ i) ∧
+      (∀ s s', 0 ≤ π s s') ∧ (∀ s, ∑ s', π s s' = 1) ∧
+      0 ≤ β ∧ β < 1 ∧ 0 < p ∧ p < 1 ∧ (∀ s, 0 < Y s) ∧
+      (∀ j s, Y s ^ (p - 1) * P j s =
+        β * ∑ s', π s s' * (Y s' ^ (p - 1) * (P j s' + d j s'))) ∧
+      (∀ s, d j0 s = Y s) ∧
+      (¬ ∑ i, θ i = 1) ∧
+      ¬ ((∀ s, ∑ i, θ i * Y s = Y s) ∧
+        (∀ j, ∑ i, endow θ j0 i j = if j = j0 then 1 else 0) ∧
+        ∀ i (c : Fin 2 → List (Fin 2) → ℝ)
+          (x : Fin 2 → List (Fin 2) → Fin 2 → ℝ) (s0 : Fin 2) (B : ℝ),
+          (∀ s h, 0 ≤ c s h) →
+          (∀ s h, c s h + ∑ j, P j s * x s h j ≤
+            ∑ j, inc x (endow θ j0 i) s h j * (P j s + d j s)) →
+          (∀ s h j, |x s h j| ≤ B) → |θ i| ≤ B →
+          ∃ K, (∀ n, ugap π β (fun c => 1 / p * c ^ p) (fun s => θ i * Y s)
+              c n s0 [] ≤ β ^ n * K) ∧
+            (∀ ε > 0, ∀ᶠ n in atTop,
+              ugap π β (fun c => 1 / p * c ^ p) (fun s => θ i * Y s)
+                c n s0 [] ≤ ε)) := by
+  have hθ : ∀ i, 0 < (fun _ : Fin 2 => (1 : ℝ)) i := by
+    intro i
+    norm_num
+  have hπ : ∀ s s', 0 ≤ (fun _ s' : Fin 2 => if s' = 0 then (1 : ℝ) else 0) s s' := by
+    intro s s'
+    by_cases hs' : s' = 0 <;> simp [hs']
+  have hπ1 : ∀ s, ∑ s', (fun _ s' : Fin 2 => if s' = 0 then (1 : ℝ) else 0) s s' = 1 := by
+    intro s
+    simp
+  have hβ : (0 : ℝ) ≤ 1 / 2 := by norm_num
+  have hβ1 : (1 : ℝ) / 2 < 1 := by norm_num
+  have hp0 : (0 : ℝ) < 1 / 2 := by norm_num
+  have hp1 : (1 : ℝ) / 2 < 1 := by norm_num
+  have hY : ∀ s, 0 < (fun _ : Fin 2 => (1 : ℝ)) s := by
+    intro s
+    norm_num
+  have hE : ∀ j s, (fun _ : Fin 2 => (1 : ℝ)) s ^ ((1 : ℝ) / 2 - 1) *
+        (fun _ _ : Fin 2 => (1 : ℝ)) j s =
+      1 / 2 * ∑ s', (fun _ s' : Fin 2 => if s' = 0 then (1 : ℝ) else 0) s s' *
+        ((fun _ : Fin 2 => (1 : ℝ)) s' ^ ((1 : ℝ) / 2 - 1) *
+          ((fun _ _ : Fin 2 => (1 : ℝ)) j s' +
+            (fun _ _ : Fin 2 => (1 : ℝ)) j s')) := by
+    intro j s
+    simp
+    norm_num
+  have hd0 : ∀ s, (fun _ _ : Fin 2 => (1 : ℝ)) (0 : Fin 2) s =
+      (fun _ : Fin 2 => (1 : ℝ)) s := fun s => rfl
+  have hnot_hθ1 : ¬ ∑ i, (fun _ : Fin 2 => (1 : ℝ)) i = 1 := by
+    norm_num [Fin.sum_univ_two]
+  have hnot_conclusion : ¬ ((∀ s, ∑ i, (fun _ : Fin 2 => (1 : ℝ)) i *
+        (fun _ : Fin 2 => (1 : ℝ)) s = (fun _ : Fin 2 => (1 : ℝ)) s) ∧
+      (∀ j, ∑ i, endow (fun _ : Fin 2 => (1 : ℝ)) (0 : Fin 2) i j =
+        if j = 0 then 1 else 0) ∧
+      ∀ i (c : Fin 2 → List (Fin 2) → ℝ)
+        (x : Fin 2 → List (Fin 2) → Fin 2 → ℝ) (s0 : Fin 2) (B : ℝ),
+        (∀ s h, 0 ≤ c s h) →
+        (∀ s h, c s h + ∑ j, (fun _ _ : Fin 2 => (1 : ℝ)) j s * x s h j ≤
+          ∑ j, inc x (endow (fun _ : Fin 2 => (1 : ℝ)) (0 : Fin 2) i) s h j *
+            ((fun _ _ : Fin 2 => (1 : ℝ)) j s +
+              (fun _ _ : Fin 2 => (1 : ℝ)) j s)) →
+        (∀ s h j, |x s h j| ≤ B) → |(fun _ : Fin 2 => (1 : ℝ)) i| ≤ B →
+        ∃ K, (∀ n, ugap (fun _ s' : Fin 2 => if s' = 0 then (1 : ℝ) else 0)
+            (1 / 2) (fun c => 1 / (1 / 2 : ℝ) * c ^ (1 / 2 : ℝ))
+            (fun s => (fun _ : Fin 2 => (1 : ℝ)) i *
+              (fun _ : Fin 2 => (1 : ℝ)) s) c n s0 [] ≤ (1 / 2 : ℝ) ^ n * K) ∧
+          (∀ ε > 0, ∀ᶠ n in atTop,
+            ugap (fun _ s' : Fin 2 => if s' = 0 then (1 : ℝ) else 0)
+              (1 / 2) (fun c => 1 / (1 / 2 : ℝ) * c ^ (1 / 2 : ℝ))
+              (fun s => (fun _ : Fin 2 => (1 : ℝ)) i *
+                (fun _ : Fin 2 => (1 : ℝ)) s) c n s0 [] ≤ ε)) := by
+    intro h
+    have hclear := h.1 0
+    norm_num [Fin.sum_univ_two] at hclear
+  exact ⟨fun _ => 1, fun _ s' => if s' = 0 then 1 else 0, 1 / 2, 1 / 2,
+    fun _ => 1, fun _ _ => 1, fun _ _ => 1, 0,
+    hθ, hπ, hπ1, hβ, hβ1, hp0, hp1, hY, hE, hd0,
+    hnot_hθ1, hnot_conclusion⟩
+
 end HeteroLucas
 
 end
@@ -540,3 +690,5 @@ end
 #print axioms HeteroLucas.hold_beats_bounded_plans
 #print axioms HeteroLucas.hold_beats_bounded_e
 #print axioms HeteroLucas.hetero_equilibrium
+#print axioms HeteroLucas.hetero_equilibrium_witness
+#print axioms HeteroLucas.hetero_equilibrium_NEGATIVE_without_hθ1

@@ -1,3 +1,7 @@
+'LossIncidenceRegimes.witness_both_exhaust_backfill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LossIncidenceRegimes.negative_both_exhaust_without_hw1_backfill' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'LossIncidenceRegimes.lossOf' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LossIncidenceRegimes.r0Incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LossIncidenceRegimes.r1Incidence' depends on axioms: [propext, Classical.choice, Quot.sound]

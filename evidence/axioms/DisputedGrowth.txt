@@ -1,3 +1,5 @@
 'DisputedGrowth.d_provenance' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DisputedGrowth.d_invariants' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DisputedGrowth.d_executed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DisputedGrowth.stage447_witness_d_invariants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DisputedGrowth.stage447_negative_drop_claims_ok' depends on axioms: [propext, Classical.choice, Quot.sound]

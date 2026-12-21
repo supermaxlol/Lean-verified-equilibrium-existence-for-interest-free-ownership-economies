@@ -1,6 +1,6 @@
 # Stage 1014: IntegratedFinite (finite-horizon equilibrium of the integrated economy)
 
-File: [`formal/IntegratedFinite.lean`](../../formal/IntegratedFinite.lean) (19 audited declarations; imports Mathlib, `IntegratedIssuance`, `HouseholdPlan`, `LabourTransition`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/IntegratedFinite.lean`](../../formal/IntegratedFinite.lean) (22 audited declarations; imports Mathlib, `IntegratedIssuance`, `HouseholdPlan`, `LabourTransition`). Result: **PARTIAL** (label as in the formal header). The witness/NEGATIVE backfill below is not compiled in this round and has no CI verdict in evidence.
 
 Household types `i` have mass `μ_i ≥ 0`, leisure weight `φ_i > 0`, non-labour income `m_i ≥ 0`
 used in the hours decision, and a saving fraction `κ_i > 0` that drives the ownership shares.
@@ -47,6 +47,15 @@ Status: **PARTIAL.** Existence and uniqueness are proved for the constant saving
 given fractions `κ_i`, with the hours decision taking `m_i` as given.
 
 Update (Stages 1106-1107): at the stationary state, `s` is derived from household choice (`s = s*` is the only saving share whose stationary state households keep), and `m_i` is each type's own dividend income. Saving and dividends along the transition remain OPEN, and `κ_i` are not pinned by choice.
+
+**Backfill witness and NEGATIVE** (not compiled, no CI verdict in evidence).
+
+* `witness_exists_unique`: `exists_unique` applied by name at one household type
+  (`μ = 1`, `m = 0`, `φ = 1`, `κ = 1`), `A = 1`, `α = s = δ = lam = 1 / 2`, `K0 = 1`,
+  starting shares `x0 = 1`, horizon `T = 2`.
+* `exists_unique_NEGATIVE_dropping_hx0`: same model with starting shares doubled (`x0 = 2`),
+  dropping the named hypothesis `hx0` (`Simplex x0`); an equilibrium starting there would
+  have shares summing to `2` at date `0`, contradicting the simplex field, so existence fails.
 
 ## Not claimed
 

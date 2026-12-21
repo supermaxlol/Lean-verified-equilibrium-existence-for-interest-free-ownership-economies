@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-Lean 4.35 + Mathlib. 5 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
+Lean 4.35 + Mathlib. 7 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 ## Setting
 There are finitely many states `Ω`. Low effort puts weight `πL ≥ 0` on each state; high effort puts weight `l·πL`, with likelihood ratio `l > 0`. Output is `y`. A contract `R` has limited liability (`R ≤ y`) and is monotone (`y ω ≤ y ω' → R ω ≤ R ω'`). MLRP means `y ω ≤ y ω' → l ω ≤ l ω'`.
@@ -21,3 +21,5 @@ This is Innes (1990, JET). Debt loads repayment onto low-output states, which ML
 - Finitely many states and two effort levels. The continuous-effort version (first-order approach) is not formalized.
 - Monotonicity of `R` is assumed, as in Innes. Without it, live-or-die contracts do better, and that case is not covered.
 - Optimality is weak (`≤`). Strictness is not claimed.
+
+Four tests: `debt_optimal_witness` constructs two states, low-effort weights ![1, 1], likelihood ratios ![1, 2] increasing in output ![1, 3] (MLRP), and the constant monotone limited-liability contract ![1, 1], satisfying every hypothesis, then applies `debt_optimal`. `debt_optimal_NEGATIVE` drops the named monotonicity hypothesis `hmono` in the same model: the live-or-die contract ![1, 0] is nonnegative and limited-liability but not monotone, and no debt contract matches its high-effort repayment 1 while weakly beating its low-effort repayment 1, so the conclusion fails. Composition: the module is Mathlib-only, so composition with earlier stages remains OPEN; inside the module `debt_optimal` uses `debt_exists` and `innes`, and `innes` uses `single_crossing`. Hollow: the debt contract is constructed by the headline, not supplied. No statement changed.

@@ -2,7 +2,7 @@
 
 Status: PARTIAL
 
-Lean 4.35 + Mathlib. 31 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. (The file reproduces stage 326 in full and adds 7 declarations.)
+Lean 4.35 + Mathlib. 33 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. (The file reproduces stage 326 in full and adds 7 declarations.)
 
 ## Results
 - `eu_continuous`, `eu_concave`, `eu_strictMono`: if `u` is continuous, concave and strictly monotone, so is the consumption utility `c ↦ u((c − e)/λ)` for any endowment `e` and scale `λ > 0`.
@@ -15,3 +15,5 @@ With `λ = 1` this is `Z` itself, for endowments of at least `M` in every good. 
 ## Limits
 - Finite price sets only.
 - The endowment bound `M` comes from the constructed trades. It is explicit but not small.
+
+Four tests: `mantel_finite_endow_witness` constructs two goods, one price vector ![3/5, 4/5], excess demand ![4, -3] obeying Walras' law, satisfying every hypothesis, then applies `mantel_finite_endow`. `mantel_finite_endow_NEGATIVE` drops the named Walras hypothesis `hW` in the same model: excess demand ![1, 0] has value 3/5 at the price, and at scale 1 with every endowment coordinate equal to the bound `M` the aggregate and budget clauses contradict each other, so no utilities, trades and bound meet the conclusion. Composition: the module is Mathlib-only and reproduces stage 326 internally, so composition with earlier stages remains OPEN; inside the module `mantel_finite_endow` uses `mantel_finite_unique`, `endow_transfer` and the `eu_*` lemmas. Hollow: the utilities, trades and bound are constructed, not supplied. No statement changed.

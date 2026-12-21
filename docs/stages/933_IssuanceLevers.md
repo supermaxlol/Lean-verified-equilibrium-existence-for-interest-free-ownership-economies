@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/IssuanceLevers.lean`](../../formal/IssuanceLevers.lean) (7 audited declarations; imports Mathlib, `ConstrainedShares`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/IssuanceLevers.lean`](../../formal/IssuanceLevers.lean) (7 audited declarations; imports Mathlib, `ConstrainedShares`). Witness and NEGATIVE were already in file; this check edit was not compiled and no CI verdict for it is in evidence; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
 
 In the single-saver state of Stages 909 and 910, each non-saver holds the floor
 `f = (1 - λ) γ / n / (1 + γ)` and the saver holds the rest. This stage records how the two
@@ -28,3 +28,8 @@ floor does not fall. Composition: `other_share_floor_composition` shows
 the floor is the Stage 909 non-saver share at the same issuance parameters,
 so the formula is no longer detached from the model. Hollow test: the
 arithmetic headline is now tied to Stage 909. Label unchanged: PROVED.
+
+## Backfill check
+
+- Witness `floor_levers_witness` and NEGATIVE `floor_anti_lam_NEGATIVE` were already in file; no formal change made. Audited count checked: 7, matching the seven qualified `#print axioms` lines.
+- Label mismatch flagged: the formal header states no PROVED/PARTIAL label, while this note keeps PROVED; the label is not upgraded. Not compiled in this evidence; no CI verdict.

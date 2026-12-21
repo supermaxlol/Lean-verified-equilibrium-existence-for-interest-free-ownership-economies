@@ -24,7 +24,9 @@ as a reserve. `c t ≥ 0` is the inflow to the fund in period `t` (in the loop, 
       optimal.
 
 Not claimed: strategic timing, i.e. holding a claim back to file it in a later period with a larger fund. The pro-rata
-rate changes with everyone's timing, and that game is not solved here (OPEN). The inflow `c` is taken as given. -/
+rate changes with everyone's timing, and that game is not solved here (OPEN). The inflow `c` is taken as given.
+
+Status: PARTIAL. -/
 noncomputable section
 open scoped BigOperators
 open scoped Classical
@@ -226,6 +228,36 @@ theorem full_filing_expect {Sx : Type*} [Fintype Sx] {π F O ℓ x : Sx → ℝ}
 #print axioms DelayedClaims.fund_accounts
 #print axioms DelayedClaims.pay_mono
 #print axioms DelayedClaims.full_filing_expect
+
+/-- Witness: fund `F = 3`, others file `O = 1`, dispute-cost share
+`φ = 1 / 2`, allowed claim `ℓ = 2`, filing `x = 1`.
+`full_filing_best` applied by name gives that the net payment from
+filing `1` is at most the net payment from filing the full `2`
+(both filings are paid in full, so the net payments are `1 / 2`
+and `1`). -/
+theorem full_filing_best_witness :
+    (1 - (1 / 2 : ℝ)) * (frac (3 : ℝ) ((1 : ℝ) + (1 : ℝ)) * (1 : ℝ)) ≤
+      (1 - (1 / 2 : ℝ)) * (frac (3 : ℝ) ((2 : ℝ) + (1 : ℝ)) * (2 : ℝ)) :=
+  full_filing_best (F := (3 : ℝ)) (O := (1 : ℝ)) (φ := (1 / 2 : ℝ))
+    (ℓ := (2 : ℝ)) (x := (1 : ℝ)) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)
+
+/-- NEGATIVE: the same fund `F = 3`, others' filings `O = 1`,
+allowed claim `ℓ = 2` and filing `x = 1` (so `hF`, `hO`, `hx0`
+and `hx` of `full_filing_best` are retained), but dispute-cost
+share `φ = 2`, dropping the named hypothesis `hφ : φ ≤ 1`. The
+net payments are then `-1` from filing `1` and `-2` from filing
+the full `2`, so the conclusion of `full_filing_best` fails:
+with a dispute cost above what is paid, filing more loses more. -/
+theorem full_filing_best_without_phi_le_one_NEGATIVE :
+    ¬ (2 : ℝ) ≤ 1 ∧
+      ¬ ((1 - (2 : ℝ)) * (frac (3 : ℝ) ((1 : ℝ) + (1 : ℝ)) * (1 : ℝ)) ≤
+        (1 - (2 : ℝ)) * (frac (3 : ℝ) ((2 : ℝ) + (1 : ℝ)) * (2 : ℝ))) := by
+  refine ⟨by norm_num, ?_⟩
+  norm_num [ClaimsCycle.frac]
+
+#print axioms DelayedClaims.full_filing_best_witness
+#print axioms DelayedClaims.full_filing_best_without_phi_le_one_NEGATIVE
 
 end DelayedClaims
 

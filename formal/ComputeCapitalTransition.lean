@@ -59,6 +59,12 @@ the initial stock `Kc0`, and the taste share `θ` of Stage 1146. **Derived:** sp
   date, the stock is `Kc t = (∏ s < t, (1 - δc s)) Kc0`, and if the outflow rate stays above a
   positive floor it decays geometrically to zero. A compute sector nobody buys from does not
   maintain itself.
+* `kc_nonneg_witness`: `kc_nonneg` applied by name at `A = 2`, `α = β = 1 / 2`, `K0 = 1`,
+  `θ = lam = 1 / 2`, `q = 1`, `Kc0 = 4`, outflow rates `δw = δr = 1 / 4`, `δo = 0`, one
+  household.
+* `kc_nonneg_NEGATIVE_dropping_hKc0` (NEGATIVE): the same parameters with `Kc0 = -4`,
+  dropping only the named hypothesis `hKc0 : 0 ≤ Kc0`; every other hypothesis of
+  `kc_nonneg` holds, yet the stock is negative at date `0`.
 
 **Built on.** Stage 1146 (`M`, `spending_derived`, `spending_pos`, `no_compute_demand`),
 Stage 1131 (`Ks`, `converges`), Stage 1130 (`Yp`, `Yp_pos`, `output_one`), Stage 1073
@@ -375,6 +381,69 @@ theorem no_demand_decays (hA : 0 < A) (hα : 0 < α) (hβ : 0 < β) (hK0 : 0 < K
     simpa using this
   exact squeeze_zero_norm (fun t => by simpa [Real.norm_eq_abs] using hbound t) hpow
 
+/-- **Non-vacuity witness for `kc_nonneg`.** One household, `A = 2`,
+`α = β = 1 / 2`, `K0 = 1`, `θ = lam = 1 / 2`, `q = 1`, `Kc0 = 4`, constant
+outflow rates `δw = δr = 1 / 4`, `δo = 0`: the compute capital stock is
+non-negative at every date and starts at `4`. -/
+theorem kc_nonneg_witness :
+    ∃ h : Households Unit 1,
+      (∀ t, 0 ≤ Kc 2 (1 / 2) (1 / 2) 1 (1 / 2) (1 / 2) 1 4
+        (fun _ : ℕ => (1 / 4 : ℝ)) (fun _ : ℕ => (1 / 4 : ℝ))
+        (fun _ : ℕ => (0 : ℝ)) h t) ∧
+      Kc 2 (1 / 2) (1 / 2) 1 (1 / 2) (1 / 2) 1 4
+        (fun _ : ℕ => (1 / 4 : ℝ)) (fun _ : ℕ => (1 / 4 : ℝ))
+        (fun _ : ℕ => (0 : ℝ)) h 0 = 4 := by
+  let h : Households Unit 1 :=
+    ⟨fun _ : Unit => (1 : ℝ), fun _ : Unit => (1 : ℝ),
+      fun _ : Unit => zero_le_one, fun _ : Unit => zero_le_one,
+      fun _ : Unit => Or.inl one_pos, by simp, by simp⟩
+  have hδ : ∀ t, δc (fun _ : ℕ => (1 / 4 : ℝ)) (fun _ : ℕ => (1 / 4 : ℝ))
+      (fun _ : ℕ => (0 : ℝ)) t ≤ 1 := by
+    intro t
+    norm_num [δc]
+  have hnn := kc_nonneg (ι := Unit) (A := 2) (α := 1 / 2) (β := 1 / 2)
+    (K0 := 1) (θ := 1 / 2) (lam := 1 / 2) (q := 1) (Kc0 := 4)
+    (δw := fun _ : ℕ => (1 / 4 : ℝ)) (δr := fun _ : ℕ => (1 / 4 : ℝ))
+    (δo := fun _ : ℕ => (0 : ℝ))
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) one_pos
+    (by norm_num) (by norm_num) one_pos hδ (by norm_num) h
+  exact ⟨h, hnn, by simp [Kc]⟩
+
+/-- **NEGATIVE: `kc_nonneg` needs a non-negative initial stock.** The same
+parameters as `kc_nonneg_witness`, but `Kc0 = -4`: only the named hypothesis
+`hKc0 : 0 ≤ Kc0` fails; `hA`, `hα`, `hβ`, `hαβ`, `hK0`, `hθ`, `hlam`, `hq`
+and `hδ` all hold. The stock is already negative at date `0`, so the
+non-negativity conclusion fails. -/
+theorem kc_nonneg_NEGATIVE_dropping_hKc0 :
+    ∃ h : Households Unit 1,
+      (0 : ℝ) < 2 ∧ (0 : ℝ) < 1 / 2 ∧ (0 : ℝ) < 1 / 2 ∧
+        (1 / 2 : ℝ) * (1 / 2) < 1 ∧ (0 : ℝ) < 1 ∧
+        (0 : ℝ) ≤ 1 / 2 ∧ (0 : ℝ) ≤ 1 / 2 ∧ (0 : ℝ) < 1 ∧
+        (∀ t, δc (fun _ : ℕ => (1 / 4 : ℝ)) (fun _ : ℕ => (1 / 4 : ℝ))
+          (fun _ : ℕ => (0 : ℝ)) t ≤ 1) ∧
+        ¬ (0 : ℝ) ≤ -4 ∧
+        ¬ ∀ t, 0 ≤ Kc 2 (1 / 2) (1 / 2) 1 (1 / 2) (1 / 2) 1 (-4)
+          (fun _ : ℕ => (1 / 4 : ℝ)) (fun _ : ℕ => (1 / 4 : ℝ))
+          (fun _ : ℕ => (0 : ℝ)) h t := by
+  let h : Households Unit 1 :=
+    ⟨fun _ : Unit => (1 : ℝ), fun _ : Unit => (1 : ℝ),
+      fun _ : Unit => zero_le_one, fun _ : Unit => zero_le_one,
+      fun _ : Unit => Or.inl one_pos, by simp, by simp⟩
+  have hδ : ∀ t, δc (fun _ : ℕ => (1 / 4 : ℝ)) (fun _ : ℕ => (1 / 4 : ℝ))
+      (fun _ : ℕ => (0 : ℝ)) t ≤ 1 := by
+    intro t
+    norm_num [δc]
+  refine ⟨h, by norm_num, by norm_num, by norm_num, by norm_num, one_pos,
+    by norm_num, by norm_num, one_pos, hδ, by norm_num, ?_⟩
+  intro hnn
+  have h0 := hnn 0
+  have hK0 : Kc 2 (1 / 2) (1 / 2) 1 (1 / 2) (1 / 2) 1 (-4)
+      (fun _ : ℕ => (1 / 4 : ℝ)) (fun _ : ℕ => (1 / 4 : ℝ))
+      (fun _ : ℕ => (0 : ℝ)) h 0 = -4 := by
+    simp [Kc]
+  rw [hK0] at h0
+  norm_num at h0
+
 end ComputeCapitalTransition
 
 #print axioms ComputeCapitalTransition.investment_derived
@@ -389,3 +458,5 @@ end ComputeCapitalTransition
 #print axioms ComputeCapitalTransition.tendsto_zero_of_recursion
 #print axioms ComputeCapitalTransition.kc_converges
 #print axioms ComputeCapitalTransition.no_demand_decays
+#print axioms ComputeCapitalTransition.kc_nonneg_witness
+#print axioms ComputeCapitalTransition.kc_nonneg_NEGATIVE_dropping_hKc0

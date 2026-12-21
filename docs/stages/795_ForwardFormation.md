@@ -55,3 +55,20 @@ A forward-looking equilibrium (`Forward`) is `(V, q, a)` such that:
 - Existence needs cost-demand at every `V` in the box, not only at `V = 0`. CRRA demand need not rise with the
   payoff when `γ > 1`, so the condition at `V = 0` does not imply it at other values.
 - Uniqueness of the full equilibrium needs the contraction hypothesis. Without it only existence is proved.
+
+## Backfill witness and NEGATIVE
+
+- `witness_795`: `pv_mem` by name at discount `1/2` with unit payout stream, and the
+  existence-iff component of headline `forward_prorata` by name on a concrete plan (capacity
+  `10`, cost/buffer/outside `1`) and one-buyer, one-state economy (income/output `1`), box
+  bound `1`, constant pro-rata claim `1/2`.
+- `negative_795_drop_payout_bound`: same discount/bound/holdings, payout stream constantly
+  `2`, dropping `pv_mem`'s named hypothesis `hd` (bound `d t a s ≤ D = 1`); present value
+  `4` lies outside the box bound `2`.
+- Qualified `#print axioms` lines for both declarations were added.
+- Label alignment: **mismatch flagged** — this note says PARTIAL, but the formal header carries
+  no Status label to align it to, so the note label is retained only as flagged, not as
+  header-confirmed.
+- Verification honesty: these backfill additions are **not compiled** (no local build run for
+  them) and their axiom audits are **not in evidence**; the compiled/audited counts above
+  predate the additions and do not cover them. CI is the verdict.

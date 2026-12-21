@@ -20,7 +20,10 @@ units sold pro rata.
 **Definition** (`IsStationary`). Numbers `K, L, w, r, γ`, hours `ℓ_i` and shares `x_i` such that
 hours meet the hours condition, labour clears, prices are marginal products, capital is
 replaced exactly (`K = s Y + (1 - δ) K`), `γ` finances the replacement investment at the unit
-price, and the shares are a fixed point of the many-saver map, `stepK γ λ κ x = x`.
+price (`Finances δ K (invest δ K K) γ`, that is `(1 - δ) K γ = invest δ K K`; the definition
+carries the financing equation, not the quotient `γ = issueRate δ K (invest δ K K)`, and
+`issue_eq_issueRate` recovers the quotient form under `δ < 1`), and the shares are a fixed
+point of the many-saver map, `stepK γ λ κ x = x`.
 
 * `invest_stationary`, `gamma_star`: at a stationary state investment is `δ K = s Y`, and the
   issuance rate is `γ* = δ / (1 - δ)`, whatever `K`, `s`, `κ` or the labour market.
@@ -77,9 +80,16 @@ structure IsStationary (μ m φ κ : I → ℝ) (A α s δ lam : ℝ) (K L w r �
   wage_eq : w = wage A α K L
   rent_eq : r = rent A α K L
   accum : K = s * output A α K L + (1 - δ) * K
-  issue : γ = issueRate δ K (invest δ K K)
+  issue : Finances δ K (invest δ K K) γ
   shares : stepK γ lam κ x = x
   simplex : Simplex x
+
+/-- **Bridge to the quotient form.** Under `δ < 1`, a stationary state's issuance rate
+is the issue rate of Stage 1012. This is the only place the division is reintroduced. -/
+theorem issue_eq_issueRate {μ m φ κ : I → ℝ} {A α s δ lam K L w r γ : ℝ} {ℓ x : I → ℝ}
+    (hδ1 : δ < 1) (S : IsStationary μ m φ κ A α s δ lam K L w r γ ℓ x) :
+    γ = issueRate δ K (invest δ K K) :=
+  (eq_issueRate_iff δ K (invest δ K K) γ hδ1 S.K_pos).2 S.issue
 
 theorem invest_self (δ K : ℝ) : invest δ K K = δ * K := by
   unfold invest
@@ -107,7 +117,14 @@ theorem invest_stationary (S : IsStationary μ m φ κ A α s δ lam K L w r γ 
 
 theorem gamma_eq (hδ1 : δ < 1) (S : IsStationary μ m φ κ A α s δ lam K L w r γ ℓ x) :
     γ = δ / (1 - δ) := by
-  rw [S.issue, gamma_star δ K hδ1 S.K_pos]
+  have h := S.issue
+  unfold Finances at h
+  rw [invest_self] at h
+  have hδ : (1 - δ) ≠ 0 := by linarith
+  rw [eq_div_iff hδ]
+  exact mul_right_cancel₀ S.K_pos.ne' (by
+    calc γ * (1 - δ) * K = (1 - δ) * K * γ := by ring
+      _ = δ * K := h)
 
 /-- In a stationary state, labour is the within-period equilibrium. -/
 theorem L_eq_Leq (H : Hyp μ m φ A α i0) (S : IsStationary μ m φ κ A α s δ lam K L w r γ ℓ x) :
@@ -166,9 +183,22 @@ theorem path_constant (H : Hyp μ m φ A α i0) (S : IsStationary μ m φ κ A �
     show Leq μ m φ A α (capPath μ m φ A α s δ K t) = L
     have e : capPath μ m φ A α s δ K t = K := hK t
     rw [e, ← L_eq_Leq H S]
+  have hδ : δ ≠ 1 := by
+    intro hδ
+    subst hδ
+    exact (finances_delta_one_NEGATIVE K (invest 1 K K) γ (by
+      rw [invest_self, one_mul]
+      exact S.K_pos.ne')).1 S.issue
+  have hfin : Finances δ K (invest δ K K) (issueRate δ K (invest δ K K)) := by
+    have hV : (1 - δ) * K ≠ 0 :=
+      mul_ne_zero (sub_ne_zero.mpr (fun h => hδ h.symm)) S.K_pos.ne'
+    unfold Finances issueRate
+    field_simp
+    exact mul_div_cancel_left₀ (invest δ K K) S.K_pos.ne'
   have hγ : ∀ t, γp μ m φ A α s δ K t = γ := fun t => by
     unfold γp
-    rw [hK t, hK (t + 1), S.issue]
+    rw [hK t, hK (t + 1)]
+    exact finances_unique δ K (invest δ K K) hδ S.K_pos.ne' hfin S.issue
   have hx : ∀ t, xp μ m φ κ A α s δ lam K x t = x := by
     intro t
     induction t with
@@ -207,7 +237,7 @@ theorem exists_unique [Nonempty I] (H : Hyp μ m φ A α i0) (hs : 0 < s) (hδ :
         wage_eq := rfl
         rent_eq := rfl
         accum := hfix.symm
-        issue := rfl
+        issue := finances_issueRate δ Kf (invest δ Kf Kf) hδ1 hKf
         shares := by rw [gamma_star δ Kf hδ1 hKf]; exact hf
         simplex := hss }
   · intro K L w r γ K' L' w' r' γ' ℓ x ℓ' x' S S'
@@ -284,8 +314,60 @@ theorem holder_coincide [DecidableEq I] (H : Hyp μ m φ A α i0) {β : ℝ} (h�
   refine ⟨hK, ?_⟩
   rw [L_eq_Leq H S, hK, hLeq]
 
+/-- Concrete witness applying `exists_unique` by name: one household type
+(`μ = 1`, `m = 0`, `φ = 1`, `κ = 1`), `A = 1`, `α = 1 / 2`, saving share
+`s = 1 / 2`, depreciation `δ = 1 / 2`, sold fraction `lam = 1 / 2`. A
+stationary equilibrium exists and any two agree in every component. -/
+theorem witness_exists_unique :
+    (∃ K L w r γ : ℝ, ∃ ℓ x : Fin 1 → ℝ,
+      IsStationary (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+        (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2)
+        (1 / 2) (1 / 2) K L w r γ ℓ x) ∧
+    ∀ K L w r γ K' L' w' r' γ' : ℝ, ∀ ℓ x ℓ' x' : Fin 1 → ℝ,
+      IsStationary (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2)
+          (1 / 2) (1 / 2) K L w r γ ℓ x →
+      IsStationary (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2)
+          (1 / 2) (1 / 2) K' L' w' r' γ' ℓ' x' →
+        K = K' ∧ L = L' ∧ w = w' ∧ r = r' ∧ γ = γ' ∧ ℓ = ℓ' ∧ x = x' := by
+  have hHyp : Hyp (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+      (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) 0 :=
+    ⟨fun _ => by norm_num, fun _ => by norm_num, fun _ => by norm_num, by norm_num,
+      by norm_num, by norm_num, rfl, by norm_num⟩
+  exact exists_unique (μ := fun _ : Fin 1 => (1 : ℝ)) (m := fun _ : Fin 1 => (0 : ℝ))
+    (φ := fun _ : Fin 1 => (1 : ℝ)) (κ := fun _ : Fin 1 => (1 : ℝ)) (A := (1 : ℝ))
+    (α := (1 / 2 : ℝ)) (s := (1 / 2 : ℝ)) (δ := (1 / 2 : ℝ)) (lam := (1 / 2 : ℝ))
+    (i0 := (0 : Fin 1)) hHyp (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (fun _ => by norm_num)
+
+/-- NEGATIVE: same model with saving share `s = 0`, dropping the named
+hypothesis `hs` (`0 < s`) of `exists_unique`. Stationarity would give
+`K = (1 - δ) K = K / 2` with `K > 0`, so no stationary equilibrium exists
+and the existence half fails. The other hypotheses (`Hyp`, `0 < δ < 1`,
+`0 ≤ lam < 1`, `κ > 0`) hold. -/
+theorem exists_unique_NEGATIVE_dropping_hs :
+    ¬ ((∃ K L w r γ : ℝ, ∃ ℓ x : Fin 1 → ℝ,
+      IsStationary (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+        (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) 0
+        (1 / 2) (1 / 2) K L w r γ ℓ x) ∧
+    ∀ K L w r γ K' L' w' r' γ' : ℝ, ∀ ℓ x ℓ' x' : Fin 1 → ℝ,
+      IsStationary (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) 0
+          (1 / 2) (1 / 2) K L w r γ ℓ x →
+      IsStationary (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) 0
+          (1 / 2) (1 / 2) K' L' w' r' γ' ℓ' x' →
+        K = K' ∧ L = L' ∧ w = w' ∧ r = r' ∧ γ = γ' ∧ ℓ = ℓ' ∧ x = x') := by
+  intro h
+  obtain ⟨⟨K, L, w, r, γ, ℓ, x, S⟩, -⟩ := h
+  have hacc := S.accum
+  simp only [zero_mul, zero_add] at hacc
+  linarith [S.K_pos, hacc]
+
 end IntegratedStationary
 
+#print axioms IntegratedStationary.issue_eq_issueRate
 #print axioms IntegratedStationary.invest_self
 #print axioms IntegratedStationary.gamma_star
 #print axioms IntegratedStationary.gamma_star_pos
@@ -301,3 +383,5 @@ end IntegratedStationary
 #print axioms IntegratedStationary.sstar_intensity
 #print axioms IntegratedStationary.ramsey_consistent
 #print axioms IntegratedStationary.holder_coincide
+#print axioms IntegratedStationary.witness_exists_unique
+#print axioms IntegratedStationary.exists_unique_NEGATIVE_dropping_hs

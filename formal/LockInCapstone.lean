@@ -450,4 +450,62 @@ theorem lockin_capstone_witness :
 
 #print axioms LockInCapstone.lockin_capstone_witness
 
+/-- **Backfill witness, headline by name.**
+`coordination_channel` applied at `Fin 3`, `vA = 10`,
+`vB m = 8 + 2 * m`, `exitCost = 1`: all-stay and all-leave
+are both equilibria, all-leave pays every agent strictly
+more, and a lone deviation pays strictly less than
+all-leave. -/
+theorem coordination_channel_witness_1308 :
+    CoordinationLockIn.Equilibrium (I := Fin 3) (10 : ℝ) (1 : ℝ)
+        (fun m : ℕ => (8 : ℝ) + 2 * (m : ℝ)) (fun _ => false) ∧
+    CoordinationLockIn.Equilibrium (I := Fin 3) (10 : ℝ) (1 : ℝ)
+        (fun m : ℕ => (8 : ℝ) + 2 * (m : ℝ)) (fun _ => true) ∧
+    (∀ i : Fin 3, CoordinationLockIn.payoff (10 : ℝ) (1 : ℝ)
+        (fun m : ℕ => (8 : ℝ) + 2 * (m : ℝ)) (fun _ => false) i <
+      CoordinationLockIn.payoff (10 : ℝ) (1 : ℝ)
+        (fun m : ℕ => (8 : ℝ) + 2 * (m : ℝ)) (fun _ => true) i) ∧
+    ∀ i : Fin 3, CoordinationLockIn.payoff (10 : ℝ) (1 : ℝ)
+        (fun m : ℕ => (8 : ℝ) + 2 * (m : ℝ))
+        (Function.update (fun _ => false) i true) i <
+      CoordinationLockIn.payoff (10 : ℝ) (1 : ℝ)
+        (fun m : ℕ => (8 : ℝ) + 2 * (m : ℝ)) (fun _ => true) i := by
+  have hcard : Fintype.card (Fin 3) = 3 := by simp
+  exact coordination_channel (I := Fin 3) (10 : ℝ) (1 : ℝ)
+    (fun m : ℕ => (8 : ℝ) + 2 * (m : ℝ)) (by norm_num)
+    (by norm_num) (by rw [hcard]; norm_num) (by omega)
+
+#print axioms LockInCapstone.coordination_channel_witness_1308
+
+/-- **Backfill NEGATIVE, dropping `hfull`.** Same model with
+`vA = 14`: the named full-coordination hypothesis
+`vA < vB (card I) - exitCost` of `coordination_channel`
+fails (`14 < 13` is false), while the lone-switcher
+hypothesis still holds and all-stay is still an equilibrium.
+All-leave is not an equilibrium: the full-coordination
+hypothesis is load-bearing for the second equilibrium. -/
+theorem negative_drop_hfull_1308 :
+    ¬ ((14 : ℝ) < (fun m : ℕ => (8 : ℝ) + 2 * (m : ℝ))
+        (Fintype.card (Fin 3)) - (1 : ℝ)) ∧
+    (fun m : ℕ => (8 : ℝ) + 2 * (m : ℝ)) 1 - (1 : ℝ) ≤ (14 : ℝ) ∧
+    CoordinationLockIn.Equilibrium (I := Fin 3) (14 : ℝ) (1 : ℝ)
+        (fun m : ℕ => (8 : ℝ) + 2 * (m : ℝ)) (fun _ => false) ∧
+    ¬ CoordinationLockIn.Equilibrium (I := Fin 3) (14 : ℝ) (1 : ℝ)
+        (fun m : ℕ => (8 : ℝ) + 2 * (m : ℝ)) (fun _ => true) := by
+  have hcard : Fintype.card (Fin 3) = 3 := by simp
+  refine ⟨by rw [hcard]; norm_num, by norm_num, ?_, ?_⟩
+  · exact (CoordinationLockIn.all_stay_equilibrium_iff
+      (I := Fin 3) (14 : ℝ) (1 : ℝ)
+      (fun m : ℕ => (8 : ℝ) + 2 * (m : ℝ))).mpr
+      ⟨by norm_num, fun _ =>
+        (by norm_num :
+          (fun m : ℕ => (8 : ℝ) + 2 * (m : ℝ)) 1 - (1 : ℝ)
+            ≤ (14 : ℝ))⟩
+  · intro h
+    rw [CoordinationLockIn.all_leave_equilibrium_iff] at h
+    rw [hcard] at h
+    norm_num at h
+
+#print axioms LockInCapstone.negative_drop_hfull_1308
+
 end LockInCapstone

@@ -53,8 +53,62 @@ theorem reserve_loop [Nonempty Hh] [Nonempty J] {θ K c : J → ℝ} (hθ : ∀ 
   let P : ℕ → {S : Hh → ℝ // ∀ h, 0 < S h} := fun t => Nat.rec ⟨S0, hS0⟩ (fun t Pt => step t Pt) t
   exact ⟨fun t => (P t).1, fun t => sel (P t), rfl, fun t => ⟨(P t).2, hsel (P t), fun h => rfl⟩⟩
 
+
+/-- Witness: one household, one issue and one state (all `Unit`),
+`θ = K = 1`, `c = 0`, beliefs `π = 1`, returns `R = 1`, reserve
+income `y = 1`, savings fraction `β = 1`, constant state sequence
+and initial savings `S₀ = 1`. `reserve_loop` applied by name gives
+a path of A3 equilibria at all dates with the savings recursion. -/
+theorem reserve_loop_witness :
+    ∃ (S : ℕ → Unit → ℝ) (x : ℕ → (Unit → ℝ) × (Unit → ℝ) × (Unit → Unit → ℝ)),
+      S 0 = (fun _ : Unit => (1 : ℝ)) ∧
+      ∀ t : ℕ, (∀ h : Unit, 0 < S t h) ∧
+        IsEq (fun _ : Unit => (1 : ℝ)) (fun _ : Unit => (1 : ℝ))
+          (fun _ : Unit => (0 : ℝ)) (fun (_ : Unit) (_ : Unit) => (1 : ℝ))
+          (fun (_ : Unit) (_ : Unit) => (1 : ℝ)) (fun _ : Unit => (1 : ℝ))
+          (S t) (x t) ∧
+        ∀ h : Unit, S (t + 1) h = (1 : ℝ) *
+          (W (fun (_ : Unit) (_ : Unit) => (1 : ℝ)) ((x t).2.2 h)
+            ((fun _ : ℕ => ()) t) + (fun _ : Unit => (1 : ℝ)) h) :=
+  reserve_loop (Sx := Unit) (J := Unit) (Hh := Unit)
+    (θ := fun _ : Unit => (1 : ℝ)) (K := fun _ : Unit => (1 : ℝ))
+    (c := fun _ : Unit => (0 : ℝ)) (fun _ : Unit => one_pos)
+    (fun _ : Unit => one_pos)
+    (π := fun (_ : Unit) (_ : Unit) => (1 : ℝ))
+    (fun (_ : Unit) (_ : Unit) => one_pos) (fun _ : Unit => by simp)
+    (R := fun (_ : Unit) (_ : Unit) => (1 : ℝ))
+    (fun (_ : Unit) (_ : Unit) => zero_le_one)
+    (fun _ : Unit => ⟨(), one_pos⟩) (y := fun _ : Unit => (1 : ℝ))
+    (fun _ : Unit => one_pos) (β := (1 : ℝ)) one_pos
+    (fun _ : ℕ => ()) (S0 := fun _ : Unit => (1 : ℝ))
+    (fun _ : Unit => one_pos)
+
+/-- NEGATIVE: dropping the named hypothesis `hβ : 0 < β` of
+`reserve_loop` in the same one-household model, with `β = 0`
+instead of `1` (all other hypotheses retained): the recursion
+forces savings at date `1` to be `0`, contradicting the positivity
+of savings at every date in the conclusion. -/
+theorem reserve_loop_without_beta_pos_NEGATIVE :
+    ¬ ∃ (S : ℕ → Unit → ℝ) (x : ℕ → (Unit → ℝ) × (Unit → ℝ) × (Unit → Unit → ℝ)),
+      S 0 = (fun _ : Unit => (1 : ℝ)) ∧
+      ∀ t : ℕ, (∀ h : Unit, 0 < S t h) ∧
+        IsEq (fun _ : Unit => (1 : ℝ)) (fun _ : Unit => (1 : ℝ))
+          (fun _ : Unit => (0 : ℝ)) (fun (_ : Unit) (_ : Unit) => (1 : ℝ))
+          (fun (_ : Unit) (_ : Unit) => (1 : ℝ)) (fun _ : Unit => (1 : ℝ))
+          (S t) (x t) ∧
+        ∀ h : Unit, S (t + 1) h = (0 : ℝ) *
+          (W (fun (_ : Unit) (_ : Unit) => (1 : ℝ)) ((x t).2.2 h)
+            ((fun _ : ℕ => ()) t) + (fun _ : Unit => (1 : ℝ)) h) := by
+  rintro ⟨S, x, -, hp⟩
+  have h1 := (hp 0).2.2 ()
+  have hpos := (hp 1).1 ()
+  norm_num at h1
+  linarith
+
 end ReserveLoop
 
 end
 
 #print axioms ReserveLoop.reserve_loop
+#print axioms ReserveLoop.reserve_loop_witness
+#print axioms ReserveLoop.reserve_loop_without_beta_pos_NEGATIVE

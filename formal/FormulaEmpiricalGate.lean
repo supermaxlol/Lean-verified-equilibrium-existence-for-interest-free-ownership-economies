@@ -36,7 +36,7 @@ it, is not done in this file and is not claimed.
 **Not claimed.** No claim that the empirical gate is passed; this formalises the gate, the measurements that would pass it are not supplied here. The witness numbers are
 illustrative stated numbers, not measurements.
 
-**Priority 3 fix.** `gate_of_legs` is the scalar headline. `two_legs_not_gate_NEGATIVE` drops `he : 0 < e` only, now stated explicitly. `witness_concrete` applies `gate_of_legs`. `bridge_witness` applies `supplied_gate_legs_and_accessor_identities` at the landed witness state. Status remains PARTIAL.
+**Priority 3 fix.** `gate_of_legs` is the scalar headline. `two_legs_not_gate_NEGATIVE` drops `he : 0 < e` only, now stated explicitly. `witness_concrete` applies `gate_of_legs`. `bridge_witness` applies `empiricalGate_unfolding_and_accessor_identities` at the landed witness state. Status remains PARTIAL.
 -/
 
 
@@ -48,7 +48,7 @@ noncomputable section
 def empiricalGate (persistence detachmentScore enlargement : ℝ) : Prop :=
   1 / 2 ≤ persistence ∧ detachmentScore ≤ 1 / 10 ∧ 0 < enlargement
 
-theorem supplied_gate_legs {p d e : ℝ} (h : empiricalGate p d e) :
+theorem empiricalGate_unfolding {p d e : ℝ} (h : empiricalGate p d e) :
     1 / 2 ≤ p ∧ d ≤ 1 / 10 ∧ 0 < e := h
 
 theorem gate_of_legs {p d e : ℝ} (hp : 1 / 2 ≤ p) (hd : d ≤ 1 / 10)
@@ -63,12 +63,12 @@ theorem two_legs_not_gate_NEGATIVE :
   intro h
   exact lt_irrefl 0 h.2.2
 
-theorem supplied_gate_legs_and_accessor_identities {p d e : ℝ} (h : empiricalGate p d e) {I P J : Type*} (sstate : CanonicalEconomicState.State I P J) :
+theorem empiricalGate_unfolding_and_accessor_identities {p d e : ℝ} (h : empiricalGate p d e) {I P J : Type*} (sstate : CanonicalEconomicState.State I P J) :
     (1 / 2 ≤ p ∧ d ≤ 1 / 10 ∧ 0 < e) ∧
     (CanonicalEconomicState.capital sstate = sstate.K ∧ CanonicalEconomicState.computeCapacity sstate = sstate.Kc ∧ CanonicalEconomicState.cash sstate = sstate.stocks.cash ∧ CanonicalEconomicState.reserve sstate = sstate.stocks.reserve) := by
   refine ⟨?_, ?_⟩
   ·
-    exact supplied_gate_legs h
+    exact empiricalGate_unfolding h
   ·
     exact ⟨(CanonicalEconomicState.accessors_eq_fields sstate).1, (CanonicalEconomicState.accessors_eq_fields sstate).2.1, (CanonicalEconomicState.accessors_eq_fields sstate).2.2.1, (CanonicalEconomicState.accessors_eq_fields sstate).2.2.2.1⟩
 
@@ -76,7 +76,7 @@ theorem supplied_gate_legs_and_accessor_identities {p d e : ℝ} (h : empiricalG
 theorem witness_concrete : empiricalGate (3 / 4) (1 / 20) 2 :=
   gate_of_legs (by norm_num) (by norm_num) (by norm_num)
 
-/-- Bridge witness: `supplied_gate_legs_and_accessor_identities` at stated numbers and
+/-- Bridge witness: `empiricalGate_unfolding_and_accessor_identities` at stated numbers and
 the landed witness state. -/
 theorem bridge_witness :
     ((1:ℝ) / 2 ≤ 3 / 4 ∧ (1:ℝ) / 20 ≤ 1 / 10 ∧ (0:ℝ) < 2) ∧
@@ -84,14 +84,14 @@ theorem bridge_witness :
       CanonicalEconomicState.computeCapacity CanonicalEconomicState.witnessState = CanonicalEconomicState.witnessState.Kc ∧
       CanonicalEconomicState.cash CanonicalEconomicState.witnessState = CanonicalEconomicState.witnessState.stocks.cash ∧
       CanonicalEconomicState.reserve CanonicalEconomicState.witnessState = CanonicalEconomicState.witnessState.stocks.reserve) :=
-  supplied_gate_legs_and_accessor_identities
+  empiricalGate_unfolding_and_accessor_identities
     (gate_of_legs (by norm_num) (by norm_num) (by norm_num)) CanonicalEconomicState.witnessState
 
 #print axioms FormulaEmpiricalGate.empiricalGate
-#print axioms FormulaEmpiricalGate.supplied_gate_legs
+#print axioms FormulaEmpiricalGate.empiricalGate_unfolding
 #print axioms FormulaEmpiricalGate.gate_of_legs
 #print axioms FormulaEmpiricalGate.two_legs_not_gate_NEGATIVE
-#print axioms FormulaEmpiricalGate.supplied_gate_legs_and_accessor_identities
+#print axioms FormulaEmpiricalGate.empiricalGate_unfolding_and_accessor_identities
 #print axioms FormulaEmpiricalGate.witness_concrete
 
 #print axioms FormulaEmpiricalGate.bridge_witness

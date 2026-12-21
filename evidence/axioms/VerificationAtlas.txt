@@ -24,3 +24,5 @@
 'VerificationAtlas.g04_error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'VerificationAtlas.g05_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
 'VerificationAtlas.g06_refinement' depends on axioms: [propext]
+'VerificationAtlas.witness_n22_no_dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VerificationAtlas.n22_no_dominance_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

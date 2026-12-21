@@ -133,10 +133,8 @@ theorem gamma_two_drop_NEGATIVE :
 
 end WalrasClearingDerivedIncomes
 
-#print axioms
-  WalrasClearingDerivedIncomes.walras_clearing_derived_incomes
-#print axioms
-  WalrasClearingDerivedIncomes.walras_not_automatic_NEGATIVE
+#print axioms WalrasClearingDerivedIncomes.walras_clearing_derived_incomes
+#print axioms WalrasClearingDerivedIncomes.walras_not_automatic_NEGATIVE
 #print axioms WalrasClearingDerivedIncomes.witness_concrete
 
 #print axioms WalrasClearingDerivedIncomes.headline_witness

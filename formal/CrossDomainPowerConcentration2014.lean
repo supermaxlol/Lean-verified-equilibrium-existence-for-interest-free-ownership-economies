@@ -41,8 +41,7 @@ which no earlier stage defines.
 weighting reversal proved in-model for three comparable
 share coordinates; the remaining thirteen domains,
 qualitative authorities and any defensible weighting are
-OPEN. Counts 0/2/10 unchanged. No repo edit, push, merge,
-CI or publish.
+OPEN. Counts 0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace PowerNetwork

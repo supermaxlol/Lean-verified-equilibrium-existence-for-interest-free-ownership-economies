@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/ScaleLaw.lean`](../../formal/ScaleLaw.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 8 clean audits, no sorryAx).
+File: [`formal/ScaleLaw.lean`](../../formal/ScaleLaw.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 10 clean audits, no sorryAx).
 
 Label: **proved**, under the assumptions below.
 
@@ -22,3 +22,9 @@ that multiplies marginal supply `θ_j` and capacity `K_j`. Scale depreciates and
 
 Limits: additions to scale follow activity and use no resources (learning by doing); the law of motion is assumed
 rather than chosen by firms; (v) and (vi) are sufficient conditions, with a gap between them.
+
+Witness/NEGATIVE (fix pass): `kpath_exists_unique_witness` (`growthWitnessEconomy`, initial state `(![4], 1)`,
+`dep = 0`, `ι = 1`, state `0` repeated) applies `kpath_exists_unique` by name; `kstep_good_hι_drop_NEGATIVE`
+drops `hι` at `ι = 0`, `dep = 1` (`hdep` retained) in the same model — the next scale is `0`, so `Good` fails.
+Axiom audits for both added (8 → 10). Limit: the witness is the path statement (i) only and does not exhibit the
+growth conclusion (v); label unchanged.

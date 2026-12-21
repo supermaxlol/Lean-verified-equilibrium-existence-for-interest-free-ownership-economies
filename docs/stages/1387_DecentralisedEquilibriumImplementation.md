@@ -18,7 +18,7 @@ ownership (`EquityImplementsAD.shares_sum`,
 grep-verified in `formal/`, cited whole in
 `cited_implementation_legs_beside_headline`; Stages 1002/1119/1026
 prose-cited only. stage integrated in v2.32 only; integrated in v2.32,
-no repo edits or commits. Neighbouring stages 1388–1391
+Neighbouring stages 1388–1391
 prose-cited only, not imported.
 
 ## Model
@@ -94,7 +94,7 @@ Uncorrected p=4: response 3, gap −1, surplus 15, loss 1,
 payoff 9. e=−2, p=4: target 2, response 3, gap 1.
 Scarce: aligned but Y=10, endowment 4, outside 20.
 Friction: τ=1, ε=1/2, chosen 13/4, gap −3/4.
-32 conjuncts, headline hypotheses discharged in statement.
+31 conjuncts, headline hypotheses discharged in statement.
 
 ## Supplied vs derived
 
@@ -133,16 +133,38 @@ Main risks: `field_simp`+`ring` quadratic/division
 identities (payoff/surplus completions, gap and loss
 formulas); `clearing_price_compatibility` cross-multiplied
 equalities closed by `nlinarith` after `field_simp`;
-`norm_num` witness/NEGATIVE instances (32 conjuncts,
+`norm_num` witness/NEGATIVE instances (31 conjuncts,
 structure projections, `¬Implements` unfolding);
 `simpa` div-zero extractions; cited restatements matching
 sources exactly (`InterestFreeImpl.implement` implicit
 types, `equity_equilibrium` instance argument); import
 weight is light (both cited modules import Mathlib only).
-Audit: 29 declarations, 29 qualified `#print axioms`
-(names match in order), structure fields one per line,
-clean token audit (no sorry/admit, no lambda variable,
-no tool mentions). Line count recorded in handoff.
+Audit: 1073 lines, 31 declarations, 31 qualified
+`#print axioms` (names match in order), structure fields
+one per line, clean token audit (no sorry/admit, no
+lambda variable, no tool mentions).
 
 Fix note. `headline_witness` applies `decentralised_equilibrium_implementation` and proves implementation at the witness economy. `headline_NEGATIVE` drops the Pigouvian price. Status stays PARTIAL. OPEN: decentralised price formation.
 Composition OPEN: `cited_implementation_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.
+
+## Backfill audit (1385–1389 round)
+
+Witness + NEGATIVE pair already present in formal, so no Lean
+change and no separate `Witness1387` module: `headline_witness`
+applies `decentralised_equilibrium_implementation` by name at
+`witnessEconomy` and proves `Implements witnessEconomy`.
+Flag: `headline_NEGATIVE` does not drop a headline binder —
+the headline's only hypotheses are `ha : 0 < m.curvature` and
+`hn : 0 < m.agentCount`; it drops the Pigouvian-price leg of
+the implementation conditions on the same model
+(`{ witnessEconomy with price := 4 }`, Pigouvian price 2),
+where `Implements` fails. That is the load-bearing named
+condition, recorded here rather than relabelled.
+`witness_concrete` has 31 conjuncts (stale count 32 corrected
+above). Count checked against formal: 1073 lines, 31
+declarations, 31 qualified `#print axioms` lines, names
+matching in order (stale audit count 29/29 corrected above).
+Label remains PARTIAL in formal and note (decentralised price
+formation and the cited-legs composition OPEN, as above); not
+upgraded. Not compiled in this round — note-only alignment;
+CI is the verdict.

@@ -18,3 +18,5 @@
 'MantelUSC.lev_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MantelUSC.uu_usc' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MantelUSC.mantel_usc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MantelUSC.stage316_witness_mantel_usc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MantelUSC.stage316_negative_drop_hull_isCompact' depends on axioms: [propext, Classical.choice, Quot.sound]

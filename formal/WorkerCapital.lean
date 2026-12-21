@@ -30,6 +30,10 @@ Owners are the households with `ℓ = 0`.
   a worker with no capital is optimally hand-to-mouth (`zero_capital_optimal`).
 * `share_frozen` (NEGATIVE): each household's share of capital never moves. A worker who starts
   with no capital never gets any. Saving alone does not spread ownership.
+* `worker_optimal_witness`: `worker_optimal` applied by name at capital share `α = 1 / 2`,
+  discounting `β = 1 / 2`, output constantly `4`, capital constantly `1`, one unit of labour
+  and initial capital `1`, against wealth constantly `4` and consumption constantly `3`, so
+  the capital law and every plan hypothesis hold and the gain bound holds at horizon `1`.
 
 **Built on.** Stage 1124 (`WorkerSaving`), Stage 1128 (`HandToMouth`), Stage 1116
 (`OwnerTransition`: `Plan`, `polC`, `polW`, `D`), Stages 1108 and 1118 (`K (t + 1) = α β Y t`).
@@ -202,6 +206,79 @@ theorem zero_capital_optimal (hα : 0 < α) (hα1 : α < 1) (hβ : 0 < β) (hY :
     (fun t => mul_pos hℓ (mul_pos (by linarith) (hY t))) ha0 ha hc hnb
     (fun t => (boundary hα hβ hY hlaw ℓ t).le) n
 
+/-- **Non-vacuity witness for `worker_optimal`.** The capital share is
+`α = 1 / 2` and discounting is `β = 1 / 2`. Output is constantly `4` and
+capital is constantly `1`, so the capital law holds since
+`α β Y t = 1 / 2 * 1 / 2 * 4 = 1`. The household has one unit of labour
+and initial capital `1`; its starting wealth is `4`, since the return is
+`2`, capital income is `2` and the wage is `2`. The competing plan holds
+wealth constantly `4` and consumes constantly `3`, which meets the budget
+law since `2 * (4 - 3) + 2 = 4`, is positive and does not borrow.
+So the gain bound holds at horizon `1`. -/
+theorem worker_optimal_witness :
+    0 < (1 / 2 : ℝ) ∧ (1 / 2 : ℝ) < 1 ∧
+      0 < (1 / 2 : ℝ) ∧ (1 / 2 : ℝ) < 1 ∧
+      (∀ t : ℕ, 0 < (fun _ : ℕ => (4 : ℝ)) t) ∧
+      (∀ t : ℕ, 0 < (fun _ : ℕ => (1 : ℝ)) t) ∧
+      (∀ t : ℕ, (fun _ : ℕ => (1 : ℝ)) (t + 1) =
+        (1 / 2 : ℝ) * (1 / 2 : ℝ) * (fun _ : ℕ => (4 : ℝ)) t) ∧
+      0 ≤ (1 : ℝ) ∧ 0 ≤ (1 : ℝ) ∧ (0 < (1 : ℝ) ∨ 0 < (1 : ℝ)) ∧
+      (fun _ : ℕ => (4 : ℝ)) 0 =
+        assets (1 / 2) (1 / 2) (fun _ : ℕ => (4 : ℝ))
+          (fun _ : ℕ => (1 : ℝ)) 1 1 0 ∧
+      (∀ t : ℕ, (fun _ : ℕ => (4 : ℝ)) (t + 1) =
+        R (1 / 2) (fun _ : ℕ => (4 : ℝ)) (fun _ : ℕ => (1 : ℝ)) (t + 1) *
+            ((fun _ : ℕ => (4 : ℝ)) t - (fun _ : ℕ => (3 : ℝ)) t) +
+          wage (1 / 2) (fun _ : ℕ => (4 : ℝ)) 1 (t + 1)) ∧
+      (∀ t : ℕ, 0 < (fun _ : ℕ => (3 : ℝ)) t) ∧
+      (∀ t : ℕ, (fun _ : ℕ => (3 : ℝ)) t ≤ (fun _ : ℕ => (4 : ℝ)) t) ∧
+      ∑ t ∈ range 1, (1 / 2 : ℝ) ^ t *
+          (Real.log ((fun _ : ℕ => (3 : ℝ)) t) -
+            Real.log (cons (1 / 2) (1 / 2) (fun _ : ℕ => (4 : ℝ))
+              (fun _ : ℕ => (1 : ℝ)) 1 1 t)) ≤
+        (1 / 2 : ℝ) ^ 1 / (1 - (1 / 2 : ℝ)) := by
+  have hY : ∀ t : ℕ, 0 < (fun _ : ℕ => (4 : ℝ)) t :=
+    fun _ => by norm_num
+  have hK : ∀ t : ℕ, 0 < (fun _ : ℕ => (1 : ℝ)) t :=
+    fun _ => by norm_num
+  have hlaw : ∀ t : ℕ, (fun _ : ℕ => (1 : ℝ)) (t + 1) =
+      (1 / 2 : ℝ) * (1 / 2 : ℝ) * (fun _ : ℕ => (4 : ℝ)) t := by
+    intro t
+    show (1 : ℝ) = (1 / 2 : ℝ) * (1 / 2 : ℝ) * (4 : ℝ)
+    norm_num
+  have ha0 : (fun _ : ℕ => (4 : ℝ)) 0 =
+      assets (1 / 2) (1 / 2) (fun _ : ℕ => (4 : ℝ))
+        (fun _ : ℕ => (1 : ℝ)) 1 1 0 := by
+    show (4 : ℝ) = assets (1 / 2) (1 / 2) (fun _ : ℕ => (4 : ℝ))
+      (fun _ : ℕ => (1 : ℝ)) 1 1 0
+    simp only [assets, R, wage, kpath]
+    norm_num
+  have ha : ∀ t : ℕ, (fun _ : ℕ => (4 : ℝ)) (t + 1) =
+      R (1 / 2) (fun _ : ℕ => (4 : ℝ)) (fun _ : ℕ => (1 : ℝ)) (t + 1) *
+          ((fun _ : ℕ => (4 : ℝ)) t - (fun _ : ℕ => (3 : ℝ)) t) +
+        wage (1 / 2) (fun _ : ℕ => (4 : ℝ)) 1 (t + 1) := by
+    intro t
+    show (4 : ℝ) =
+      R (1 / 2) (fun _ : ℕ => (4 : ℝ)) (fun _ : ℕ => (1 : ℝ)) (t + 1) *
+          ((4 : ℝ) - (3 : ℝ)) + wage (1 / 2) (fun _ : ℕ => (4 : ℝ)) 1 (t + 1)
+    simp only [R, wage]
+    norm_num
+  have hc : ∀ t : ℕ, 0 < (fun _ : ℕ => (3 : ℝ)) t :=
+    fun _ => by norm_num
+  have hnb : ∀ t : ℕ, (fun _ : ℕ => (3 : ℝ)) t ≤
+      (fun _ : ℕ => (4 : ℝ)) t := by
+    intro t
+    show (3 : ℝ) ≤ (4 : ℝ)
+    norm_num
+  exact ⟨by norm_num, by norm_num, by norm_num, by norm_num, hY, hK, hlaw,
+    by norm_num, by norm_num, Or.inl (by norm_num), ha0, ha, hc, hnb,
+    worker_optimal (α := (1 / 2 : ℝ)) (β := (1 / 2 : ℝ))
+      (Y := fun _ : ℕ => (4 : ℝ)) (K := fun _ : ℕ => (1 : ℝ))
+      (ℓ := (1 : ℝ)) (k0 := (1 : ℝ))
+      (a' := fun _ : ℕ => (4 : ℝ)) (c' := fun _ : ℕ => (3 : ℝ))
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num) hY hK hlaw
+      (by norm_num) (by norm_num) (Or.inl (by norm_num)) ha0 ha hc hnb 1⟩
+
 end WorkerCapital
 
 #print axioms WorkerCapital.value_of_wages
@@ -215,3 +292,4 @@ end WorkerCapital
 #print axioms WorkerCapital.worker_optimal
 #print axioms WorkerCapital.boundary
 #print axioms WorkerCapital.zero_capital_optimal
+#print axioms WorkerCapital.worker_optimal_witness

@@ -6,3 +6,5 @@
 'Screening.ps_no_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Screening.ps_pool_return' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Screening.ps_pool_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Screening.ps_no_selection_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Screening.ps_no_selection_NEGATIVE_without_hμ'' depends on axioms: [propext, Classical.choice, Quot.sound]

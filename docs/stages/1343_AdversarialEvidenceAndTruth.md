@@ -1,7 +1,10 @@
 # Stage 1343: AdversarialEvidenceAndTruth
 
-**Status: PARTIAL.** Draft only, separate from the programme, integrated in v2.32,
-not compiled locally (no local oleans; CI compiles the integrated library).
+**Status: PARTIAL.** Present in `formal/` and listed as a
+`lakefile.toml` root (integrated in v2.32). This backfill round
+verified the existing witness+NEGATIVE pair by reading only, made
+no formal change, and did not compile locally; CI (the integrated
+library build) is the compile verdict.
 
 ## Target
 
@@ -15,8 +18,10 @@ audit bound. Binding to the Stage 1317 canonical state awaits its integration
 
 ## Module
 
-`AdversarialEvidenceAndTruth.lean`, 977 lines, 33 declarations, 33 qualified
-`#print axioms` lines matching the declarations in order. Imports only landed
+`AdversarialEvidenceAndTruth.lean`, 977 lines, 33 declarations
+(1 structure, 6 defs, 26 theorems), 33 qualified
+`#print axioms` lines matching the declarations in order.
+No `sorry`/`admit` by text search. Imports only landed
 modules: `AdversarialComputeEvidence` (1143),
 `EndogenousComputeEvidenceQuality` (1218),
 `DynamicComputeRecognitionAppeals` (1219), `ComputeAuditBudgetEquilibrium`
@@ -124,6 +129,6 @@ Label before and after: PARTIAL.
 
 Witness. `witness_values_and_hypotheses` already applies `truth_boundary_one_package` at the concrete package.
 
-NEGATIVE. Five package negatives cover quality, cost, attesters, audit finance, and recognition.
+NEGATIVE. Seven package negatives are listed above, covering quality, cost, attesters, audit finance, recognition, and appeals.
 
 OPEN remainder. Evidence hypotheses remain supplied as a package.

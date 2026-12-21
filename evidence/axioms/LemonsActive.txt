@@ -1,2 +1,4 @@
 'LemonsActive.exists_largest' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LemonsActive.resale_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LemonsActive.exists_largest_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LemonsActive.exists_largest_without_gains_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -22,3 +22,10 @@ the retention rate is concave, and the median vote is strategy-proof and undefea
 convergence of value iteration for CRRA γ ≠ 1 on a continuum of states.
 
 Update (Stage 1115): the remaining open item is closed. Stage 768's CRRA value is the limit of value iteration on a continuum of wealth levels, and it is concave and continuous, so Stage 757's loop vote applies to CRRA households for every `γ ≠ 1`. Strategic voting beyond misreporting one's ideal rate stays OPEN.
+
+## Witness / NEGATIVE backfill (check-first)
+
+Label: PROVED, as in this note and the file header (no mismatch, no label change).
+`crra_voted_undefeated_witness` applies `crra_voted_undefeated` by name to one household/state (both `Unit`), log utility (`δ = 0`), `π = 1`, `a = 1`, `Y = 2`, weight `w = 1`: an ideal rate `tk` with undefeated weighted median exists, and `tk () = 1` since `VC 0 1 1 2 t = log (1 + t)`.
+`crra_voted_undefeated_without_weight_NEGATIVE` drops the named hypothesis `hw : ∀ k, 0 ≤ w k` in the same model with weight `w = -1` (`hδ`, `hπ`, `ha`, `hY` retained); every ideal rate is `tk () = 1`, the voted median is then `rmed w tk = 0`, and against `x = 0` the undefeated conclusion reads `-1 ≤ 2 * (-1)`, so no ideal rate is undefeated.
+Added this round; not compiled yet and no axiom-audit output for these new declarations is in evidence yet (the qualified `#print axioms` audits for both are in the file, their output is not yet in evidence).

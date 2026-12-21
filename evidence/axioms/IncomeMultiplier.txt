@@ -1,2 +1,4 @@
 'IncomeMultiplier.spend_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IncomeMultiplier.spend_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncomeMultiplier.spend_lt_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncomeMultiplier.spend_lt_without_pos_income_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

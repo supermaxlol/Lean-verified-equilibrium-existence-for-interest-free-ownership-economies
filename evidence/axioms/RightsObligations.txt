@@ -7,3 +7,5 @@
 'RightsObligations.canonical_accounting' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RightsObligations.witness_duty_eq_right' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RightsObligations.triggered_mono_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RightsObligations.duty_accounting_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RightsObligations.duty_accounting_composition_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

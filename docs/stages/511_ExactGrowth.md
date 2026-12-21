@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/ExactGrowth.lean`](../../formal/ExactGrowth.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 10 clean audits, no sorryAx).
+File: [`formal/ExactGrowth.lean`](../../formal/ExactGrowth.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 12 clean audits, no sorryAx).
 
 Label: **proved**, under the assumptions below.
 
@@ -22,3 +22,8 @@ capacity limits, when households share beliefs `π` and the saving rate `β`. Sh
 
 Limits: with different beliefs or saving rates the factor depends on the distribution and no exact rate is
 claimed. Scale following savings is an assumption. State frequencies are given, not derived.
+
+## Witness/NEGATIVE backfill
+- `long_run_grows_witness`: totals `A T = 2 ^ T` from constant factor `r = 2`; average of `log r` is `log 2 > 0`, every hypothesis checked and `long_run_grows` applied.
+- `long_run_grows_NEGATIVE`: totals `A T = (1 / 2) ^ T` from `r = 1 / 2`; named hypothesis `hg0` (`0 < g`) dropped since `g = log (1 / 2) < 0`, all other hypotheses hold, and growth to infinity fails as `A T ≤ 1`.
+- Composition: `cycle_rate` composes `path_exact`, `rate_pos`, `frequency` and `long_run`; the witness/NEGATIVE pair exercises the `long_run_grows` step of that chain. Scale following savings, common beliefs/saving rate and given frequencies remain assumptions, as above.

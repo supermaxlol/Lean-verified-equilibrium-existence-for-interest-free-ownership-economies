@@ -2,3 +2,5 @@
 'UnboundedGaps.gap_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UnboundedGaps.no_uniform_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UnboundedGaps.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnboundedGaps.gap_floor_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnboundedGaps.gap_floor_hs_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

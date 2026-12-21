@@ -28,7 +28,7 @@ or facility type. Part V: same claim/facility/matrix path.
 **Status: PARTIAL (conditional).** Bounded legitimate enforcement
 proved in-model; actual coercive capacity, sanction effects on
 behaviour, proportionality and normative legitimacy are OPEN.
-Counts 0/2/10 unchanged. No repo edit, push, merge, CI, publish.
+Counts 0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace InstitutionalPower

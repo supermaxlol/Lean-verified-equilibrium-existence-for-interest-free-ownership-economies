@@ -52,6 +52,23 @@ aggregate labour path, dated clearing labour level.
   The overstatement is the full unit of labour and the whole
   fixed-labour output; clearing at fixed `L` need not be
   household-optimal.
+- `labour_transition_exists_witness`: the dated clearing result
+  applied by name for a single type (`Fin 1`), unit mass and leisure
+  weight, constant unit wage, zero dividend coefficient, date `0`.
+  (No theorem in this stage is tagged headline in the header or this
+  note; `labour_transition_exists` is the existence result witnessed.)
+- `labour_transition_exists_negative_zero_mass` (NEGATIVE): dropping
+  `hμ : ∀ i, 0 < μ i` to zero mass (other hypotheses retained) makes
+  supplied labour identically zero, so no positive clearing level
+  exists.
+
+## Verification
+
+The witness/NEGATIVE pair above was added in a backfill round that
+did not compile locally; CI is the verdict for it. The module carries
+12 qualified `#print axioms` lines (3 definitions and 7 pre-existing
+theorems plus the added pair); manifest and axiom-log entries follow
+CI confirmation.
 
 ## Built on
 

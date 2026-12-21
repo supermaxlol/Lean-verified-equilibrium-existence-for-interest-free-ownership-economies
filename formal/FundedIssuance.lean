@@ -1,4 +1,5 @@
 import GrowingState
+import UncertainRun
 
 /-! Stage 440: issuance with its cash side (paid reinvestment).
 
@@ -79,8 +80,76 @@ theorem affordable_of_small (hp : ∀ j, 0 ≤ p j) (hγ : 0 ≤ γ) (hl0 : 0 �
   exact Finset.single_le_sum (f := fun k => alloc γ lam g k j)
     (fun k _ => alloc_nonneg hγ hl0 hl1 g k j) (Finset.mem_univ i)
 
+
+/-- Witness (Stage 440): `cash_conserved` on the shared model with
+issuance rate `γ = 1`, mixed rule `lam = 1 / 2` and issue price `2`:
+what the two households pay equals what the enterprise reserve receives. -/
+theorem stage440_witness_cash_conserved :
+    let ha : Affordable (1 : ℝ) ((1 : ℝ) / 2) (fun _ : Unit => (2 : ℝ))
+        GrowingState.stage439GState :=
+      fun i : Fin 2 => by
+        have hown0 : GrowingState.stage439GState.s.ownership 0 () = 3 := rfl
+        have hown1 : GrowingState.stage439GState.s.ownership 1 () = 3 := rfl
+        have hres0 : GrowingState.stage439GState.s.resources 0 = 10 := rfl
+        have hres1 : GrowingState.stage439GState.s.resources 1 = 12 := rfl
+        fin_cases i
+        · norm_num [cost, GrowingState.alloc, GrowingState.sh,
+            GrowingState.stage439GState, UncertainRun.stage427State,
+            CycleGovernance.share]
+          rw [hown0, hres0]
+          norm_num
+        · norm_num [cost, GrowingState.alloc, GrowingState.sh,
+            GrowingState.stage439GState, UncertainRun.stage427State,
+            CycleGovernance.share]
+          rw [hown1, hres1]
+          norm_num
+    ∑ i : Fin 2,
+        (GrowingState.stage439GState.s.resources i -
+          (fissue (1 : ℝ) ((1 : ℝ) / 2) (by norm_num) (by norm_num) (by norm_num)
+            (fun _ : Unit => (2 : ℝ)) (fun _ : Unit => by norm_num)
+            GrowingState.stage439GState ha).s.resources i) =
+      ∑ j : Unit,
+        ((fissue (1 : ℝ) ((1 : ℝ) / 2) (by norm_num) (by norm_num) (by norm_num)
+            (fun _ : Unit => (2 : ℝ)) (fun _ : Unit => by norm_num)
+            GrowingState.stage439GState ha).s.reserve j -
+          GrowingState.stage439GState.s.reserve j) := by
+  intro ha
+  exact cash_conserved (by norm_num) (by norm_num) (by norm_num)
+    (fun _ : Unit => (2 : ℝ)) (fun _ : Unit => by norm_num)
+    GrowingState.stage439GState ha
+
+/-- NEGATIVE (Stage 440): dropping the named hypothesis `ha`
+(`Affordable`) in the same model at issue price `10`: household `0`'s
+allocation costs `30` against resources `10`, so affordability fails and
+paying would leave resources `-20`. -/
+theorem stage440_negative_drop_affordable :
+    ¬ Affordable (1 : ℝ) ((1 : ℝ) / 2) (fun _ : Unit => (10 : ℝ))
+        GrowingState.stage439GState ∧
+      GrowingState.stage439GState.s.resources 0 -
+        cost (1 : ℝ) ((1 : ℝ) / 2) (fun _ : Unit => (10 : ℝ))
+          GrowingState.stage439GState 0 = -20 := by
+  constructor
+  · intro ha
+    have h0 := ha 0
+    have hown : GrowingState.stage439GState.s.ownership 0 () = 3 := rfl
+    have hres : GrowingState.stage439GState.s.resources 0 = 10 := rfl
+    norm_num [cost, GrowingState.alloc, GrowingState.sh,
+      GrowingState.stage439GState, UncertainRun.stage427State,
+      CycleGovernance.share] at h0
+    rw [hown, hres] at h0
+    norm_num at h0
+  · have hown : GrowingState.stage439GState.s.ownership 0 () = 3 := rfl
+    have hres : GrowingState.stage439GState.s.resources 0 = 10 := rfl
+    norm_num [cost, GrowingState.alloc, GrowingState.sh,
+      GrowingState.stage439GState, UncertainRun.stage427State,
+      CycleGovernance.share]
+    rw [hown, hres]
+    norm_num
+
 end FundedIssuance
 
 #print axioms FundedIssuance.fissue_share
 #print axioms FundedIssuance.cash_conserved
 #print axioms FundedIssuance.affordable_of_small
+#print axioms FundedIssuance.stage440_witness_cash_conserved
+#print axioms FundedIssuance.stage440_negative_drop_affordable

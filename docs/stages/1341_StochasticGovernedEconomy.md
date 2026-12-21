@@ -1,7 +1,10 @@
 # Stage 1341: StochasticGovernedEconomy
 
-**Status: PARTIAL.** Draft only; integrated in v2.32, not compiled
-locally. CI compiles the integrated library.
+**Status: PARTIAL.** Present in `formal/` and listed as a
+`lakefile.toml` root (integrated in v2.32). This backfill round
+verified the existing witness+NEGATIVE pair by reading only, made
+no formal change, and did not compile locally; CI (the integrated
+library build) is the compile verdict.
 
 ## Target
 
@@ -126,6 +129,12 @@ equalities in `witness_joint_weights`; (6) named-argument shapes
 on cited Stage 1235/1287/1040 declarations (section-implicit
 parameters supplied explicitly, but unverified by a compiler);
 (7) `nhds` unqualified in `stationary_value_unique_joint`.
+
+## Counts
+
+931 lines; 42 declarations (1 structure, 7 defs, 34 theorems);
+42 namespace-qualified `#print axioms`, one per declaration;
+4 `negative_*` theorems. No `sorry`/`admit` by text search.
 
 ## Priority 1 and 3 audit
 

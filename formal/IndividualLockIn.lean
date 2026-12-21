@@ -341,4 +341,53 @@ theorem frozen_split_witness :
 
 #print axioms IndividualLockIn.frozen_split_witness
 
+/-- Backfill witness: the headline `staying_optimal` applied
+by name at the transfer-tax witness numbers. -/
+theorem staying_backfill_witness :
+    ExitPrimitive.Stays (fun _ : Fin 1 => (100 : ℝ))
+        (fun _ : Fin 1 => (106 : ℝ)) (fun _ : Fin 1 => (10 : ℝ))
+        0 ∧
+    ¬ ExitPrimitive.Leaves (fun _ : Fin 1 => (100 : ℝ))
+        (fun _ : Fin 1 => (106 : ℝ)) (fun _ : Fin 1 => (10 : ℝ))
+        0 ∧
+    (fun _ : Fin 1 => (106 : ℝ)) 0
+        - (fun _ : Fin 1 => (10 : ℝ)) 0
+      < (fun _ : Fin 1 => (100 : ℝ)) 0 :=
+  staying_optimal _ _ _ 0 (by
+    unfold ExitPrimitive.gain
+    norm_num)
+
+#print axioms IndividualLockIn.staying_backfill_witness
+
+/-- Backfill NEGATIVE: same model with the single named
+hypothesis `h` (gain below exit cost) dropped, by raising the
+alternative value to `112` so the gain `12` exceeds the cost
+`10`; the positive gain is retained and the headline
+conclusion fails. -/
+theorem staying_backfill_negative_h :
+    0 < ExitPrimitive.gain (fun _ : Fin 1 => (100 : ℝ))
+        (fun _ : Fin 1 => (112 : ℝ)) 0 ∧
+    ¬ ExitPrimitive.gain (fun _ : Fin 1 => (100 : ℝ))
+        (fun _ : Fin 1 => (112 : ℝ)) 0
+      < (fun _ : Fin 1 => (10 : ℝ)) 0 ∧
+    ¬ (ExitPrimitive.Stays (fun _ : Fin 1 => (100 : ℝ))
+          (fun _ : Fin 1 => (112 : ℝ))
+          (fun _ : Fin 1 => (10 : ℝ)) 0 ∧
+      ¬ ExitPrimitive.Leaves (fun _ : Fin 1 => (100 : ℝ))
+          (fun _ : Fin 1 => (112 : ℝ))
+          (fun _ : Fin 1 => (10 : ℝ)) 0 ∧
+      (fun _ : Fin 1 => (112 : ℝ)) 0
+          - (fun _ : Fin 1 => (10 : ℝ)) 0
+        < (fun _ : Fin 1 => (100 : ℝ)) 0) := by
+  refine ⟨by
+      unfold ExitPrimitive.gain
+      norm_num, by
+      unfold ExitPrimitive.gain
+      norm_num, ?_⟩
+  intro hcon
+  have hnet := hcon.2.2
+  norm_num at hnet
+
+#print axioms IndividualLockIn.staying_backfill_negative_h
+
 end IndividualLockIn

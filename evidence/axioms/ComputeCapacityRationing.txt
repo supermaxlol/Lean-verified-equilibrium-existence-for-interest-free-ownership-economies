@@ -13,3 +13,7 @@
 'ComputeCapacityRationing.proportional_misreport' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeCapacityRationing.priority_residual_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeCapacityRationing.price_vs_quantity_rationing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeCapacityRationing.priority_alloc_exists_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeCapacityRationing.priority_alloc_exists_NEGATIVE_dropping_hd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -665,6 +665,25 @@ theorem log_curvature_saving_rate_not_identified_NEGATIVE
     simp
   exact ⟨by rw [h, h], fun himp => hne (himp (by rw [h, h]))⟩
 
+/-- **Saving-rate identification witness.** At curvature
+`ρ = 1 / 2` and patience `β = 1`, the saving-rate leg of
+`parameter_identification_boundary`, applied by name, identifies
+every positive return from its saving rate. This is the same
+model as `log_curvature_saving_rate_not_identified_NEGATIVE`,
+where dropping the named hypothesis `ρ ≠ 0` destroys the
+identification. -/
+theorem parameter_identification_boundary_witness :
+    ∀ m : ℝ, 0 < m →
+      CRRAOverlapSaving.srate (1 / 2 : ℝ) (1 : ℝ) m
+        = CRRAOverlapSaving.srate (1 / 2 : ℝ) (1 : ℝ) (1 : ℝ) →
+      m = 1 :=
+  fun m hm h =>
+    parameter_identification_boundary.2.2.2.2.2.2
+      (ρ := (1 / 2 : ℝ)) (β := (1 : ℝ)) (m₁ := m) (m₂ := (1 : ℝ))
+      (by norm_num) (by norm_num) (by norm_num) hm (by norm_num) h
+
+#print axioms ComputeEquilibriumMultiplicityBoundaries.parameter_identification_boundary_witness
+
 end ComputeEquilibriumMultiplicityBoundaries
 
 #print axioms ComputeEquilibriumMultiplicityBoundaries.observables

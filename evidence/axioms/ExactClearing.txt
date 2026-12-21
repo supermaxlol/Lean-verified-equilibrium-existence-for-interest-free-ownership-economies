@@ -1,1 +1,3 @@
 'ArrowDebreu.Economy.exact_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowDebreu.Economy.witness_exact_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowDebreu.Economy.exact_equilibrium_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

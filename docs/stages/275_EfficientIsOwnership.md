@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-Lean 4.35 / Mathlib, 1 audited declaration, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. The stage-268 and stage-270 sources are
+Lean 4.35 / Mathlib, 3 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. The stage-268 and stage-270 sources are
 inlined.
 
 Setting: states `S`, probabilities `π s > 0`, output `Y s > 0`, a common felicity `u` with
@@ -21,3 +21,16 @@ fixed claim.
 Limits: common homothetic felicity and common beliefs; interior allocations; one date,
 finitely many states. With different beliefs or different risk attitudes efficient
 allocations are not proportional to output.
+
+Four tests: `witness_efficient_is_ownership` constructs log utility,
+probabilities 1/2, 1/2, output 2, 4 and the half-share allocation
+![![1, 2], ![1, 2]], with efficiency proved from the log supergradient
+inequality summed over households and states, then applies the headline.
+`efficient_is_ownership_NEGATIVE` drops the named hypothesis `hsg` (strict
+supergradient): with linear felicity the allocation
+![![3/2, 1], ![1/2, 3]] is efficient and satisfies every other hypothesis,
+but is not a division of ownership. Composition with earlier stages
+remains OPEN: the stage-268 and stage-270 sources are inlined and this
+module does not import those stage modules. Hollow test: the shares are
+derived through the inlined equilibrium and strict-optimality theorems,
+not supplied. No statement changed.

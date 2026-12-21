@@ -16,3 +16,5 @@
 'HorizonLimit.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HorizonLimit.iterated_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HorizonLimit.not_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HorizonLimit.witness_horizon_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HorizonLimit.horizon_limit_NEGATIVE_dropping_hK0' depends on axioms: [propext, Classical.choice, Quot.sound]

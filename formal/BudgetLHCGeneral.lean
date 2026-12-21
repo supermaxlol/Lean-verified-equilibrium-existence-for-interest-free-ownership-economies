@@ -281,10 +281,12 @@ theorem profit_income_equilibrium {H S : Type*} [Fintype H] [Fintype S] [Nonempt
 net-output activity `v ≥ 0` by its profit-maximizing scale `t*(p) = max(0, p·v)` (optimum of
 the strictly-concave scale criterion `t·(p·v) − t²/2`), giving a CONTINUOUS price-responsive
 net supply `η(p) = t*(p)·v` with nonnegative profit `p·η(p) ≥ 0`. Feeding it to
-`profit_income_equilibrium` yields a competitive equilibrium with an endogenously
-profit-maximizing firm: demand from utility max, supply responding to prices, markets clear.
-Boundary: a one-parameter (scale) firm with a quadratic adjustment criterion; a general
-production-set firm (linear profit over a strictly convex set) is the further step. -/
+`profit_income_equilibrium` gives prices and consumption in the box `[0, M]` at which each
+household's budget holds, each household maximises utility among budget-feasible bundles in the
+box, and demand does not exceed endowments plus net supply in any good (weak clearing).
+Boundary: optimality is only inside the box `[0, M]`, clearing is `≤`, and prices may be zero in
+some goods. The firm is a one-parameter (scale) firm with a quadratic adjustment criterion; a
+general production-set firm (linear profit over a strictly convex set) is the further step. -/
 theorem endogenous_scale_firm_equilibrium {H S : Type*} [Fintype H] [Fintype S] [Nonempty S]
     (M : ℝ) (hM : 0 ≤ M) (ω : H → S → ℝ) (θ : H → ℝ) (v : S → ℝ)
     (hω : ∀ h s, 0 < ω h s) (hθ : ∀ h, 0 ≤ θ h) (hθsum : ∑ h, θ h = 1)
@@ -292,6 +294,12 @@ theorem endogenous_scale_firm_equilibrium {H S : Type*} [Fintype H] [Fintype S] 
     (hUsc : ∀ h, StrictConcaveOn ℝ Set.univ (U h)) :
     ∃ (p : priceSimplex S) (c : H → S → ℝ),
       (∀ h s, c h s ∈ Set.Icc (0:ℝ) M) ∧
+      (∀ h, ∑ s, (p : S → ℝ) s * c h s ≤ (∑ s, (p : S → ℝ) s * ω h s) +
+        θ h * ∑ s, (p : S → ℝ) s * ((max 0 (∑ t, (p : S → ℝ) t * v t)) * v s)) ∧
+      (∀ (h : H) (x : S → ℝ), (∀ s, x s ∈ Set.Icc (0:ℝ) M) →
+        ∑ s, (p : S → ℝ) s * x s ≤ (∑ s, (p : S → ℝ) s * ω h s) +
+          θ h * ∑ s, (p : S → ℝ) s * ((max 0 (∑ t, (p : S → ℝ) t * v t)) * v s) →
+        U h x ≤ U h (c h)) ∧
       (∀ s, (∑ h, c h s) ≤ (∑ h, ω h s) + (max 0 (∑ t, (p : S → ℝ) t * v t)) * v s) := by
   set η : priceSimplex S → (S → ℝ) :=
     fun p => fun s => (max 0 (∑ t, (p : S → ℝ) t * v t)) * v s with hη_def
@@ -312,9 +320,9 @@ theorem endogenous_scale_firm_equilibrium {H S : Type*} [Fintype H] [Fintype S] 
     rcases le_total 0 q with hq | hq
     · rw [max_eq_right hq]; exact mul_nonneg hq hq
     · rw [max_eq_left hq]; simp
-  obtain ⟨p, c, hbox, _hbud, _hmax, hclear⟩ :=
+  obtain ⟨p, c, hbox, hbud, hmax, hclear⟩ :=
     profit_income_equilibrium M hM ω θ η hω hθ hθsum hηcont hprofit_nn U hUcont hUsc
-  exact ⟨p, c, hbox, hclear⟩
+  exact ⟨p, c, hbox, hbud, hmax, hclear⟩
 
 /-- **Rational SMD — the rational-demand direction.** A finite family of strictly-concave
 utility maximizers (demand `d_h` derived from utility maximization over budgets, no

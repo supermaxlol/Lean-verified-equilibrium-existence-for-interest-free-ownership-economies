@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/WageGrant.lean`](../../formal/WageGrant.lean) (5 audited declarations; imports Mathlib, `ProductionHolder`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/WageGrant.lean`](../../formal/WageGrant.lean) (7 audited declarations; imports Mathlib, `ProductionHolder`). This backfill edit was not compiled and no CI verdict for it is in evidence; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
 
 Stages 908 and 917 took each household's grant as given. Here the grant is the household's wage.
 Output is `A K^α` with one unit of labour split equally among the `N` households. Capital earns its
@@ -22,3 +22,9 @@ state under no borrowing closes: prices, holdings, plans and resources all agree
 
 Depreciation (Stage 922), unequal labour endowments, and the path to this
 state from other starting wealth.
+
+## Witness and NEGATIVE (already in file)
+
+- Check-first: `witness_euler_exhaust` (applies `euler_exhaust` and `wage_pos` by name at `α = 1 / 2`, `A = 2`, `K = 1`) and `wage_pos_NEGATIVE` (drops the named hypothesis `hα1`, `α < 1`, at `α = 2`) were already present in the formal file, with qualified `#print axioms` lines; no formal edit was made in this round.
+- Audited count corrected 5 → 7 to match the seven qualified `#print axioms` lines. No existing statement was changed or weakened.
+- Label mismatch flagged: the formal header states no PROVED/PARTIAL label, while this note keeps PROVED; the label is not upgraded. Not compiled in this evidence; no CI verdict.

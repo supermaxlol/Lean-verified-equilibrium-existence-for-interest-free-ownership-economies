@@ -26,7 +26,7 @@ defines the four modes.
 **Status: PARTIAL.** Non-exclusivity and non-implication
 proved in-model on stipulated profiles; measuring real agency
 (power within) is OPEN. Counts 0/2/10 unchanged.
-No repo edit, push, merge, CI or publish.
+Merged to main; not a tagged release.
 -/
 
 namespace PowerArchitecture

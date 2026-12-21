@@ -109,6 +109,28 @@ theorem vertex_not_fixed [Nonempty I] (γ lam : ℝ) (κ : I → ℝ) (hγ : 0 <
   unfold vertex at this
   simp [Ne.symm hkl] at this
 
+
+/-- Concrete witness. Two households with saving fractions `![2, 1]`,
+issuance growth `γ = 1` and purely pro-rata issuance `λ = 1`: by
+`not_unique` there are two distinct stationary splits on the simplex. -/
+theorem not_unique_witness :
+    ∃ s s' : Fin 2 → ℝ, Simplex s ∧ Simplex s' ∧ stepK 1 1 ![2, 1] s = s ∧
+      stepK 1 1 ![2, 1] s' = s' ∧ s ≠ s' :=
+  not_unique 1 1 ![2, 1] (fun i => by fin_cases i <;> norm_num) (by norm_num)
+    (Or.inr rfl) 0 1 (by decide)
+
+/-- NEGATIVE. Drop the named hypothesis `h` (`γ = 0 ∨ lam = 1`) in the
+same two-household model, taking `γ = 1` and `λ = 0` instead: the
+stationary split on the simplex is then unique, so the `not_unique`
+conclusion fails. -/
+theorem not_unique_NEGATIVE :
+    ¬ ∃ s s' : Fin 2 → ℝ, Simplex s ∧ Simplex s' ∧ stepK 1 0 ![2, 1] s = s ∧
+      stepK 1 0 ![2, 1] s' = s' ∧ s ≠ s' := by
+  rintro ⟨s, s', hs, hs', hf, hf', hne⟩
+  obtain ⟨u, -, hu⟩ := exists_unique_fixed 1 0 ![2, 1] (by norm_num) (by norm_num)
+    (by norm_num) (fun i => by fin_cases i <;> norm_num)
+  exact hne ((hu s ⟨hs, hf⟩).trans (hu s' ⟨hs', hf'⟩).symm)
+
 end ManySaverBoundary
 
 #print axioms ManySaverBoundary.vertex_simplex
@@ -119,3 +141,5 @@ end ManySaverBoundary
 #print axioms ManySaverBoundary.not_unique
 #print axioms ManySaverBoundary.no_zero_share
 #print axioms ManySaverBoundary.vertex_not_fixed
+#print axioms ManySaverBoundary.not_unique_witness
+#print axioms ManySaverBoundary.not_unique_NEGATIVE

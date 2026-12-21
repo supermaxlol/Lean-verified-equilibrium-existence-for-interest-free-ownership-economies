@@ -30,6 +30,9 @@ interest rate in it. Compute sells at price `p`.
   hardware at `B`, and from any start brings it to `B` (Stage 1073).
 * `demand_loss_shared`: if demand falls to `D' ≤ B`, receipts fall by `p (B - D')`, and owners
   with shares `α` bear the loss in proportion, with nothing left over (Stage 205's allocation).
+* `hardware_optimal_witness`: `hardware_optimal` applied by name at price `p = 3`, holding
+  cost `u = 1` and binding capacity `B = 2`, so holding exactly `2` units maximises value
+  and no other nonnegative holding does as well.
 
 **Built on.** Stage 205 (`Capacity`, `output`, `output_hardware_bound`,
 `ownership_allocation_conservation`), Stage 1073 (`CapacityReplacement.K`, `replacement_holds`,
@@ -114,6 +117,20 @@ theorem demand_loss_shared {H : Type*} [Fintype H] (α : H → ℝ) (hα : ∀ i
     ownership_allocation_conservation _ α hsum,
     fun i => mul_nonneg (hα i) (mul_nonneg hp (by linarith))⟩
 
+/-- **Non-vacuity witness for `hardware_optimal`.** The price is `p = 3`,
+the holding cost is `u = 1` and the binding capacity is `B = 2`.
+So `0 ≤ u` and `u < p`, and `hardware_optimal` gives that holding exactly
+`2` units maximises value over nonnegative holdings, with no other
+nonnegative holding doing as well since `0 < u`. -/
+theorem hardware_optimal_witness :
+    0 ≤ (1 : ℝ) ∧ (1 : ℝ) < 3 ∧
+      ((∀ h : ℝ, 0 ≤ h → value 3 1 2 h ≤ value 3 1 2 2) ∧
+        (0 < (1 : ℝ) → ∀ h : ℝ, 0 ≤ h → value 3 1 2 h = value 3 1 2 2 →
+          h = 2)) :=
+  ⟨by norm_num, by norm_num,
+    hardware_optimal (p := (3 : ℝ)) (u := (1 : ℝ)) (B := (2 : ℝ))
+      (by norm_num) (by norm_num)⟩
+
 end ComputeInvestment
 
 #print axioms ComputeInvestment.output_eq
@@ -124,3 +141,4 @@ end ComputeInvestment
 #print axioms ComputeInvestment.reserve_keeps
 #print axioms ComputeInvestment.reserve_converges
 #print axioms ComputeInvestment.demand_loss_shared
+#print axioms ComputeInvestment.hardware_optimal_witness

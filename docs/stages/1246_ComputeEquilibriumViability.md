@@ -188,3 +188,20 @@ Witness status: OPEN. A witness waits for Stage 1244 repair or the renamed chara
 ## Batch F hollow audit
 
 PARTIAL characterisation of a supplied equilibrium path. No equilibrium existence is proved. Worked example is not an equilibrium witness. Witness is OPEN until a real equilibrium instance exists.
+
+## Backfill witness and NEGATIVE
+
+Witness and NEGATIVE added.
+`governance_decision_preserves_viability_witness` applies the
+governance headline by name at the worked-example budget with
+cost `1 / 2` per date to horizon `2`. It is a witness for that
+headline only, not an equilibrium witness: equilibrium existence
+and the equilibrium witness remain OPEN, exactly as recorded
+above. `governance_cost_nonneg_necessary_NEGATIVE` drops the
+single named hypothesis `hc : ∀ t, 0 ≤ c t` in the same budget
+family: receipts `-1`, opening cash `3`, negative cost `-1`
+rescues a budget that is not viable to horizon `4`, so the
+preservation iff fails without `hc`. Corrected count: fourteen
+declarations (three definitions, eleven theorems). Status
+remains PARTIAL; no label upgrade. Not compiled in this round;
+CI is the verdict.

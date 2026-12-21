@@ -101,3 +101,21 @@ The allocation rule is nonconstant.
 Goods capital stays constant in the witness.
 A goods-capital-varying basin path is OPEN.
 Status remains PARTIAL.
+
+## Backfill check (witness + NEGATIVE pair)
+
+Pair already present; no formal addition made. Witness
+`convergence_witness` applies the headline `integrated_converges`
+by name at the Stage 1273 stationary instance, and
+`convergence_witness_nonconstant` does the same for a full basin
+path nonconstant in cash and allocation rule (superseding the
+earlier "nonconstant full basin path remains OPEN" line above;
+goods capital is constant in that witness, and a
+goods-capital-varying basin path remains OPEN). NEGATIVE
+`clearing_not_convergence_integrated` drops the named
+basin/stability condition: at boundary gain `γ = 2 - δc` the dated
+stock-flow recursion holds every date yet the path does not
+converge. Qualified `#print axioms` lines: 12 (supersedes the
+declaration count above). Basin = whole domain and reduced-map
+regularity at general parameters remain OPEN. Label unchanged:
+PARTIAL, no upgrade.

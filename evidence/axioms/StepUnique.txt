@@ -1,3 +1,5 @@
 'StepUnique.saving_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StepUnique.sigma_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StepUnique.fixed_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StepUnique.fixed_unique_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StepUnique.fixed_unique_hσ_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

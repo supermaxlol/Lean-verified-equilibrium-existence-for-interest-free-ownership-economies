@@ -38,7 +38,7 @@ restricted regime under the Stage 1854 supplied feedback parameters
 and fresh evidence each period; it is not a claim that every
 adverse classification is self-confirming (Stage 1859 separates
 that), nor that real revenue dynamics take this form. Counts
-0/2/10 unchanged. No publish/merge/push.
+0/2/10 unchanged.
 -/
 
 namespace InstitutionalAccessControl

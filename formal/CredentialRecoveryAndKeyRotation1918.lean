@@ -25,7 +25,7 @@ Stage 1903 revocation is status, not key change.
 
 **Status: PARTIAL (conditional crypto).** Share distribution,
 guardian honesty and issuer reissuance policy are OPEN. Counts
-0/2/10 unchanged. No repo edit, push, merge, CI or publish.
+0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace CrossInstitutionPrivacy
@@ -103,7 +103,7 @@ theorem rotation_not_supplied_hollow :
 /-- Headline, PARTIAL conditional: threshold recovery, rotation to a
 new id and key with the old secret rejected, new secret accepted
 end-to-end, and no permanent identifier link in the verifier view. -/
-theorem credentialRecoveryAndKeyRotation1918_PARTIAL :
+theorem credentialRecoveryAndKeyRotation1918_canonical_check_PARTIAL :
     recoveryAccepted [20, 22] 42 = true ∧
       recoveryAccepted [42] 42 = false ∧
       verifyPossession rotatedCred 12345
@@ -116,7 +116,7 @@ theorem credentialRecoveryAndKeyRotation1918_PARTIAL :
     recovery_rotation_drop_NEGATIVE.2.2.1, witness_1918.2.2.2,
     rotation_privacy_not_determining.1⟩
 
-#print axioms CrossInstitutionPrivacy.credentialRecoveryAndKeyRotation1918_PARTIAL
+#print axioms CrossInstitutionPrivacy.credentialRecoveryAndKeyRotation1918_canonical_check_PARTIAL
 #print axioms CrossInstitutionPrivacy.recovery_rotation_drop_NEGATIVE
 #print axioms CrossInstitutionPrivacy.witness_1918
 

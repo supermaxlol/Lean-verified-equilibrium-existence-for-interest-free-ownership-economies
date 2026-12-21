@@ -1,2 +1,4 @@
 'ImpactBound.exists_opt' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ImpactBound.rate_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ImpactBound.rate_band_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ImpactBound.rate_band_hW0_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

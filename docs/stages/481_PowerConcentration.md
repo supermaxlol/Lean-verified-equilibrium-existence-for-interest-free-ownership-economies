@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/PowerConcentration.lean`](../../formal/PowerConcentration.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 9 clean audits, no sorryAx).
+File: [`formal/PowerConcentration.lean`](../../formal/PowerConcentration.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 11 clean audits, no sorryAx).
 
 ## Setup
 Stage 468: with contribution cost `κc^p/p`, household `i` adds `(b x_i)^r` to its holdings each date (`b = θ/κ`, `r = 1/(p−1)`) under pure pro-rata payout. For `r ≥ 1` (`1 < p ≤ 2`) the larger-to-smaller holdings ratio never falls. Stage 474 proved equalisation for `r < 1`; the limit for `r > 1` was open.
@@ -22,3 +22,8 @@ Under pure pro-rata payout the cost curvature decides the long run: `p > 2` equa
 ## Open
 - Rates of concentration.
 - Power costs with `r > 1` under `lam > 0` when `lam(lam^(−r) − 1) ≥ 1`.
+
+## Witness/NEGATIVE backfill
+- `leader_share_tendsto_one_witness`: `b = 1`, `r = 2`, `u = ![1, 3]`, unique leader `1`; all hypotheses checked and `leader_share_tendsto_one` applied.
+- `leader_share_tendsto_one_NEGATIVE`: same `b`/`r`/leader with named unique-leader hypothesis `hLs` dropped at tie `u = ![3, 3]`; composing `tie_stays`, share stays `1/2`, not `1`.
+- Composition: imported `PowerCostFeedback.pstep`/`pos_iter`/`x`. Rates remain OPEN as above.

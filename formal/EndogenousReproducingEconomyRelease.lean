@@ -28,7 +28,7 @@ economy claimed, no PARTIAL stage mislabelled as proved, no
 build errors, no remaining `sorry`, and the verification
 manifest current at the frontier.
 
-The supplied position is the v2.34 candidate record. Required milestones are covered. The DOI decision is unrecorded. The manifest frontier is Stage 1781. Those numbers are supplied documentation state, not build outcomes.
+The supplied position is a historical snapshot of the v2.34 candidate record, taken before v2.34 and v2.35 were released. Required milestones are covered. The DOI decision was unrecorded at that time. The manifest frontier was Stage 1781. Those numbers are supplied documentation state, not build outcomes, and they do not describe the current main branch.
 
 **Results.**
 
@@ -86,7 +86,7 @@ The supplied position is the v2.34 candidate record. Required milestones are cov
   (`missing_pos_of_proper`), and completing a missing required
   milestone strictly decreases the missing count
   (`missing_card_lt_of_complete`).
-* The concrete current state: `currentEvidence` is the v2.34 candidate record. It is not release-ready because the DOI decision is unrecorded (`current_not_release`).
+* A historical snapshot: `currentEvidence` is the v2.34 candidate record as it stood before release. It was not release-ready because the DOI decision was unrecorded (`current_not_release`). The name is kept for compatibility; it is not the current state.
 * Release dynamics: adding a required milestone the evidence
   does not cover breaks a release
   (`extend_required_breaks_release`, NEGATIVE); enlarging the
@@ -127,7 +127,7 @@ the closure map row for 1366 (synthesis release after 1331 and
 1346 and 1362–1365 are required milestones and prose neighbours
 only; nothing from an unintegrated draft is imported.
 
-**Status: PARTIAL.** The release criteria and necessity legs are proved. The v2.34 candidate record is not release-ready until the DOI decision is recorded and release gates pass.
+**Status: PARTIAL.** The release criteria and necessity legs are proved. The v2.34 candidate snapshot was not release-ready because its DOI decision was unrecorded.
 
 **Not claimed.** That any build is green; that any required
 milestone is integrated, proved or release-ready; that a
@@ -609,14 +609,14 @@ theorem undercovered_not_release {e : ReleaseEvidence}
 
 #print axioms EndogenousReproducingEconomyRelease.undercovered_not_release
 
-/-- The supplied current position as a record: no required
-milestone integrated, version minor 30 against released v2.30,
-tag "v2.30" against citation version "2.29", DOI decision
-unrecorded, release notes absent (a draft exists outside the
-release), scope stated, no complete economy claimed, labels
-honest, error and `sorry` counts zero as recorded here, and
-the manifest at Stage 1146 against frontier 1290. The numbers
-are supplied documentation state, not a build outcome. -/
+/-- A historical snapshot of the v2.34 candidate record, before
+v2.34 and v2.35 were released: all required milestones
+covered, version minor 34 against 33, tag "v2.34", DOI decision
+unrecorded at that time, notes present, scope stated, no
+complete economy claimed, error and `sorry` counts zero as
+recorded, and manifest frontier 1781. The numbers are supplied
+documentation state, not a build outcome, and not the current
+state of main. -/
 def currentEvidence : ReleaseEvidence where
   covered := requiredMilestones
   required := requiredMilestones
@@ -636,36 +636,32 @@ def currentEvidence : ReleaseEvidence where
 
 #print axioms EndogenousReproducingEconomyRelease.currentEvidence
 
-/-- **NEGATIVE: the current record is not release-ready.**
-Stage 1331 is required and not covered, so coverage fails and
-no synthesis release can be declared over this record. -/
+/-- **NEGATIVE: the snapshot record is not release-ready.**
+Its DOI decision is unrecorded, so no synthesis release can be
+declared over this record. -/
 theorem current_not_release : ¬ ReleaseReady currentEvidence :=
   doi_undecided_not_release rfl
 
 #print axioms EndogenousReproducingEconomyRelease.current_not_release
 
-/-- The current record is missing exactly seven milestones:
-the whole required list, since none of it is integrated. -/
+/-- The snapshot record misses no required milestone. -/
 theorem current_missing_card :
     (missingMilestones currentEvidence).card = 0 := by
   simp [missingMilestones, currentEvidence, requiredMilestones]
 
 #print axioms EndogenousReproducingEconomyRelease.current_missing_card
 
-/-- The six failing legs of the current record, named:
-milestone coverage, version advance, tag agreement, DOI
-decision, notes presence and manifest currency. Each is a
-named repair, and each alone already blocks the release. -/
+/-- The one failing leg of the snapshot record: the DOI
+decision is unrecorded. -/
 theorem current_failing_legs :
     currentEvidence.doiDecisionRecorded = false := rfl
 
 #print axioms EndogenousReproducingEconomyRelease.current_failing_legs
 
-/-- The six satisfied legs of the current record: exactness
+/-- The satisfied legs of the snapshot record: exactness
 (nothing extra claimed), scope stated, no complete economy
 claimed, honest labels, and zero error and `sorry` counts as
-recorded. The obstruction is the six failing legs, not the
-criteria. -/
+recorded. The obstruction is the DOI leg, not the criteria. -/
 theorem current_other_legs :
     currentEvidence.covered ⊆ currentEvidence.required ∧
     currentEvidence.scopeStated = true ∧

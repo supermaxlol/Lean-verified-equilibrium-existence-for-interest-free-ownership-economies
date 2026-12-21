@@ -1,1 +1,5 @@
 'ResaleBoundary.resale_regimes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResaleBoundary.resale_regimes_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResaleBoundary.resale_regimes_without_antitone_seller_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

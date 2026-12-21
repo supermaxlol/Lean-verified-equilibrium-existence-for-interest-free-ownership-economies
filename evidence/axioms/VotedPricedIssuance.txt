@@ -11,3 +11,5 @@
 'PricedVote.patience_pos_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PricedVote.patiencePath_pos_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PricedVote.priced_impatient_vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PricedVote.priced_impatient_vanishes_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PricedVote.priced_impatient_vanishes_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,6 +1,6 @@
 # Stage 1024: ProductiveOwnershipEconomy (the canonical productive-ownership economy)
 
-File: [`formal/ProductiveOwnershipEconomy.lean`](../../formal/ProductiveOwnershipEconomy.lean) (22 audited declarations; imports Mathlib, `BalancedGrowthPath`, `DerivedOutput`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/ProductiveOwnershipEconomy.lean`](../../formal/ProductiveOwnershipEconomy.lean) (25 audited declarations; imports Mathlib, `BalancedGrowthPath`, `DerivedOutput`). Status: **PROVED** (definitions and projections), aligned to the formal header — flagging a mismatch: this note previously said PARTIAL while the formal header said PROVED; the label now follows the header and is not upgraded beyond it. This batch's witness/NEGATIVE additions are not compiled and no CI verdict is in evidence here.
 
 Stages 984-1023 state their results with long lists of primitives and hypotheses. This stage
 bundles them into one object, so that every earlier theorem applies to one economy.
@@ -48,7 +48,15 @@ constructed path of Stage 1014 is `capital`, `labour`, `wagePath`, `rentPath`, `
   the constructed path (Stage 1014).
 * `Valid.derived_pos`: derived output is positive at positive capital (Stage 1018).
 
-Status: **PARTIAL** (definitions and projections bundle). Nothing new about the economy is proved here. A concrete valid economy witness is OPEN. The level of `κ_i` is OPEN: the fractions are given, not pinned by household choice.
+* `canonicalWitness`, `canonicalWitness_valid`: one concrete one-type economy
+  (`A = 2`, `α = 1/2`, `δ = 1/4`, `s = 1/2`, `λ = 1/2`, `g = 1/4`, `K0 = 1`) is `Valid`.
+* `exists_unique_witness`: `Valid.exists_unique` applied by name to that economy.
+* `exists_unique_NEGATIVE_hK0`: the same economy with `K0 = 0` meets every other `Valid`
+  field, but no equilibrium starts there, so `hK0` cannot be dropped.
+
+Status: **PROVED** (definitions and projections, per the formal header; mismatch with this
+note's previous PARTIAL label flagged above). Nothing new about the economy is proved here.
+The level of `κ_i` is OPEN: the fractions are given, not pinned by household choice.
 
 ## Not claimed
 
@@ -59,9 +67,13 @@ hours decision.
 ## Batch H audit
 
 Hollow test: this stage bundles primitives and projects hypotheses to
-earlier modules. It is relabelled PARTIAL as a bundle. Witness: no concrete
-valid economy is exhibited here, and that witness remains OPEN. NEGATIVE:
-the boundary failures are in Stages 1016, 1023 and 1027, not proved here.
+earlier modules. (Batch H relabelled it PARTIAL as a bundle in this note;
+the formal header says PROVED for the definitions and projections, and the
+note label now follows the header, mismatch flagged at the top.)
+Witness: `canonicalWitness` is a concrete valid economy and
+`exists_unique_witness` applies `Valid.exists_unique` to it by name.
+NEGATIVE: `exists_unique_NEGATIVE_hK0` drops `hK0` in the same economy;
+the other boundary failures are in Stages 1016, 1023 and 1027.
 Composition: the projection theorems apply earlier results to the bundled
 object. The saving share, incomes and `κ_i` levels remain given. Kappa
 level determination is OPEN.

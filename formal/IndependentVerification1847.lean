@@ -37,7 +37,7 @@ Composition (exact): Stage 1814 `canonicalEvidence` /
 **Status: PARTIAL.** Independence conditions proved in-model over
 supplied provenance and governance; how verification is performed and
 whether it reaches truth remain open (Stage 1814 limit stands).
-Counts 0/2/10 unchanged. No publish/merge/push.
+Counts 0/2/10 unchanged.
 -/
 
 namespace InstitutionalAccessControl

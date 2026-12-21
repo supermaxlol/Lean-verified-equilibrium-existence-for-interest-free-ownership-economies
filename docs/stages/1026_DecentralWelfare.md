@@ -1,6 +1,6 @@
 # Stage 1026: DecentralWelfare (decentralisation and welfare)
 
-File: [`formal/DecentralWelfare.lean`](../../formal/DecentralWelfare.lean) (18 audited declarations; imports Mathlib, `MainExistence`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/DecentralWelfare.lean`](../../formal/DecentralWelfare.lean) (20 audited declarations; imports Mathlib, `MainExistence`). Status: **PARTIAL** (aligned to the formal header). This batch's witness/NEGATIVE additions are not compiled and no CI verdict is in evidence here.
 
 Setting: a valid economy `e` of Stage 1024. Write `n` for the number of household types. This
 stage restates the decentralisation and welfare results of Stages 1002, 1012-1017 for that one
@@ -45,6 +45,13 @@ stationary equilibrium with saving share `s*`):
 * `planner_is_equilibrium`, `equilibrium_is_planner`: for the economy's technology, a planner
   path meeting Euler and transversality is a competitive equilibrium of the one-household
   ownership economy, and conversely (Stage 1002).
+
+* `no_overaccumulation_witness`: Stage 1025's two-type economy with `s = 1/4 = s*` at
+  `β = 4/5` is `Valid` with `λ < 1`; `no_overaccumulation`, applied by name, puts its
+  stationary intensity below the golden rule.
+* `no_overaccumulation_NEGATIVE_hsβ`: Stage 1025's economy as it stands (`s = 1/2 ≠ s*` at
+  `β = 4/5`) meets every other hypothesis, but every stationary intensity equals the golden
+  rule intensity, so the strict conclusion fails without `hsβ`.
 
 Status: **PARTIAL.** Every statement above is **PROVED**. The market and transfer results hold
 for the many-household equilibrium of Stage 1021. The welfare results hold only in the

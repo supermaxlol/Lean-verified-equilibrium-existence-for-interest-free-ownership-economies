@@ -110,6 +110,31 @@ theorem consumption_gap_le {β R P y : ℝ} (a₀ : ℝ) (hβ0 : 0 < β) (hβR :
   · exact mul_pos (by linarith) hP
   · exact mul_le_mul_of_nonneg_right (by linarith) hP.le
 
+/-- Concrete witness for `holding_gap` and `holding_gap_le`, applied
+by name at `β = 1 / 2`, `R = 2`, `a₀ = 1`, `t = 0` and `d = 1`: the
+exact one-date-left holding gap and its geometric bound. -/
+theorem holding_gap_witness :
+    (1 : ℝ) - aH 2 1 (0 + 1) 0
+        = 1 * ((1 / 2 : ℝ) ^ 1 - (1 / 2 : ℝ) ^ (0 + 1 + 1))
+            / (1 - (1 / 2 : ℝ) ^ (0 + 1 + 1)) ∧
+      (1 : ℝ) - aH 2 1 (0 + 1) 0 ≤ 1 * ((1 / 2 : ℝ) ^ 1 / (1 - 1 / 2)) :=
+  ⟨holding_gap (β := (1 / 2 : ℝ)) (R := 2) 1 (by norm_num) (by norm_num)
+      (by norm_num) 0 1,
+    holding_gap_le (β := (1 / 2 : ℝ)) (R := 2) 1 (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num) 0 1⟩
+
+/-- NEGATIVE for `holding_gap`, dropping the single named hypothesis
+`hβR` (`β * R = 1`). The model is the witness model with `R = 3` in
+place of `R = 2`, so `β * R = 3 / 2 ≠ 1`; every other parameter and
+hypothesis is unchanged. The exact gap formula is then false: the
+left side is `1 / 4` and the right side is `1 / 3`. -/
+theorem holding_gap_NEGATIVE :
+    ¬ ∀ β R a₀ : ℝ, 0 < β → 1 < R → ∀ t d : ℕ,
+      a₀ - aH R a₀ (t + d) t = a₀ * (β ^ d - β ^ (t + d + 1)) / (1 - β ^ (t + d + 1)) := by
+  intro h
+  have h1 := h (1 / 2) 3 1 (by norm_num) (by norm_num) 0 1
+  norm_num [aH, kH] at h1
+
 end HorizonGap
 
 end
@@ -122,3 +147,5 @@ end
 #print axioms HorizonGap.aggregate_gap_le
 #print axioms HorizonGap.consumption_gap
 #print axioms HorizonGap.consumption_gap_le
+#print axioms HorizonGap.holding_gap_witness
+#print axioms HorizonGap.holding_gap_NEGATIVE

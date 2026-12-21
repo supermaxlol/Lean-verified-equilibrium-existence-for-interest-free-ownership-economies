@@ -19,3 +19,5 @@ Rising ownership prices protect existing owners from dilution by newcomers' cont
 
 ## Open
 - Prices determined jointly with these contributions; here the price path is given.
+
+Four tests: `slow_prices_wash_out_witness` applies `slow_prices_wash_out` (purchasing power `x t = t`, share tends to `1/2`) and `geometric_shares` (prices `2^s`, share tends to `5/8`) to initial units `(3,1)` and contributions `(1,1)`. `slow_prices_wash_out_NEGATIVE` keeps that model and drops the named hypothesis `hx` (`Tendsto x atTop atTop`) at `x = 0`: the share stays at `3/4`. Composition: the wash-out case is stage 455's limit, recovered when cumulative purchasing power diverges. Hollow: `1/2`, `5/8` and `3/4` are distinct computed limits/shares.

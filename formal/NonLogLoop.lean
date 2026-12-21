@@ -124,9 +124,67 @@ theorem loop_unique {ρ : ℝ} (hρ0 : 0 < ρ) (hρ1 : ρ < 1) {γ W : H → ℝ
   · have := key h1 h2 h; linarith
   · have := key h2 h1 h; linarith
 
+/-! ## Concrete witness and NEGATIVE for `loop_exists` / `loop_unique`
+
+One household (`Fin 1`), `ρ = 1 / 2`, patience `γ = 1`, wealth
+`W = 1` and constant return `m = 1`. The witness applies
+`loop_exists` and `loop_unique` by name. The NEGATIVE keeps the
+same `ρ`, `γ` and `m`, retains `hγ`, `hm` and `hpos`, but takes
+`W = -1`, dropping the named hypothesis `hW : ∀ h, 0 ≤ W h`; the
+interval `Icc 0 (∑ h, W h) = Icc 0 (-1)` is then empty, so no
+fixed point in it exists. -/
+
+/-- Non-vacuity witness: `loop_exists` and `loop_unique` applied
+by name at `ρ = 1 / 2`, `γ = W = m = 1`, one household. -/
+theorem loop_exists_witness :
+    (∃ S ∈ Icc (0 : ℝ) (∑ _h : Fin 1, (1 : ℝ)),
+      agg (1 / 2 : ℝ) (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+        (fun _ : ℝ => (1 : ℝ)) S = S) ∧
+    ∀ S1 S2 : ℝ, S1 ∈ Icc (0 : ℝ) (∑ _h : Fin 1, (1 : ℝ)) →
+      S2 ∈ Icc (0 : ℝ) (∑ _h : Fin 1, (1 : ℝ)) →
+      agg (1 / 2 : ℝ) (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+          (fun _ : ℝ => (1 : ℝ)) S1 = S1 →
+      agg (1 / 2 : ℝ) (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+          (fun _ : ℝ => (1 : ℝ)) S2 = S2 →
+      S1 = S2 :=
+  ⟨loop_exists (ρ := (1 / 2 : ℝ)) (γ := fun _ : Fin 1 => (1 : ℝ))
+      (W := fun _ : Fin 1 => (1 : ℝ)) (m := fun _ : ℝ => (1 : ℝ))
+      (fun _ => one_pos) (fun _ => zero_le_one) continuousOn_const
+      (fun _ _ => one_pos),
+    fun _S1 _S2 h1 h2 hf1 hf2 =>
+      loop_unique (ρ := (1 / 2 : ℝ)) (γ := fun _ : Fin 1 => (1 : ℝ))
+        (W := fun _ : Fin 1 => (1 : ℝ)) (m := fun _ : ℝ => (1 : ℝ))
+        (by norm_num) (by norm_num) (fun _ => one_pos) (fun _ => zero_le_one)
+        (fun _ _ => one_pos) (fun _ _ _ _ _ => le_rfl) h1 h2 hf1 hf2⟩
+
+/-- NEGATIVE: the same `ρ = 1 / 2`, `γ = 1` and constant return
+`m = 1`, but wealth `W = -1`. `hγ`, `hm` and `hpos` are retained,
+the named hypothesis `hW` is dropped, and the conclusion fails:
+`Icc 0 (∑ h, W h) = Icc 0 (-1)` is empty. -/
+theorem loop_exists_hW_drop_NEGATIVE :
+    (∀ _h : Fin 1, (0 : ℝ) < 1) ∧
+    ContinuousOn (fun _ : ℝ => (1 : ℝ)) (Icc (0 : ℝ) (∑ _h : Fin 1, (-1 : ℝ))) ∧
+    (∀ x ∈ Icc (0 : ℝ) (∑ _h : Fin 1, (-1 : ℝ)), (0 : ℝ) < 1) ∧
+    ¬ (∀ _h : Fin 1, (0 : ℝ) ≤ -1) ∧
+    ¬ ∃ S ∈ Icc (0 : ℝ) (∑ _h : Fin 1, (-1 : ℝ)),
+      agg (1 / 2 : ℝ) (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (-1 : ℝ))
+        (fun _ : ℝ => (1 : ℝ)) S = S := by
+  refine ⟨fun _ => one_pos, continuousOn_const, fun _ _ => one_pos,
+    fun hW => by
+      have h0 := hW (0 : Fin 1)
+      norm_num at h0,
+    fun h => ?_⟩
+  obtain ⟨S, hS, _hfS⟩ := h
+  have hsum : (∑ _h : Fin 1, (-1 : ℝ)) = -1 := by
+    simp only [Fin.sum_univ_one]
+  rw [hsum] at hS
+  linarith [hS.1, hS.2]
+
 end NonLogLoop
 
 end
 
 #print axioms NonLogLoop.loop_exists
 #print axioms NonLogLoop.loop_unique
+#print axioms NonLogLoop.loop_exists_witness
+#print axioms NonLogLoop.loop_exists_hW_drop_NEGATIVE

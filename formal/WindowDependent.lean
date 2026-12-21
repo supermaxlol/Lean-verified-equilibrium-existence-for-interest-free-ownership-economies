@@ -274,6 +274,106 @@ theorem law_shift_gap [MeasurableSpace B] {μ : Measure (ℤ → B)} {x₀ : H �
 
 end Gap
 
+/-! ## Concrete witness and NEGATIVE for `unique`
+
+The halving map `x ↦ x / 2` on `K = [-1, 1]` (single window type
+`Unit`, so the window sequence carries no information), with
+`C = 2`, `κ = 1 / 2`: backward compositions are `x / 2 ^ n`. The
+witness applies `unique` to the constant zero two-sided solution.
+The NEGATIVE keeps the same map, `K`, `C`, `κ`, starting point and
+window sequence, but takes the two-sided solution
+`Y t = (1 / 2) ^ t`, dropping the named hypothesis `hYK` (`Y` leaves
+`K`, e.g. `Y (-2) = 4`); `hYs` is retained and the conclusion
+`Y = X …` fails at `t = 0`, where `Y 0 = 1` but `X … 0 = 0`. -/
+
+/-- Auxiliary contraction check for the witness/NEGATIVE model. -/
+theorem half_contracting :
+    Contracting (fun _ : Unit => fun x : ℝ => x / 2) (Set.Icc (-1) 1) 2 (1 / 2) := by
+  have hzb : ∀ (n : ℕ) (ω : ℕ → Unit) (x : ℝ),
+      Zb (fun _ : Unit => fun x : ℝ => x / 2) n ω x = x / 2 ^ n := by
+    intro n
+    induction n with
+    | zero => intro ω x; simp [Zb]
+    | succ n ih =>
+      intro ω x
+      show Zb (fun _ : Unit => fun x : ℝ => x / 2) n (StationaryShares.shift ω) x / 2
+        = x / 2 ^ (n + 1)
+      rw [ih, pow_succ]; ring
+  refine ⟨isClosed_Icc, ?_, ?_, by norm_num, by norm_num, ?_⟩
+  · intro a y hy
+    simp only [Set.mem_Icc] at hy ⊢
+    constructor <;> linarith
+  · intro a
+    exact (continuous_id.div_const 2).continuousOn
+  · intro n ω x hx y hy
+    simp only [Set.mem_Icc] at hx hy
+    rw [hzb, hzb, Real.dist_eq, ← sub_div, abs_div]
+    have hxy : |x - y| ≤ 2 := by
+      rw [abs_le]; constructor <;> linarith
+    have h2n : (0 : ℝ) ≤ (2 : ℝ) ^ n := by positivity
+    calc |x - y| / |(2 : ℝ) ^ n| = |x - y| / 2 ^ n := by
+          rw [abs_of_nonneg h2n]
+      _ ≤ 2 / 2 ^ n := div_le_div_of_nonneg_right hxy h2n
+      _ = 2 * (1 / 2) ^ n := by rw [div_pow, one_pow]; ring
+
+/-- Non-vacuity witness for `unique`: the constant zero path is a
+two-sided solution in `K` for the halving map, and `unique`, applied
+by name, identifies it with the stationary process `X`. -/
+theorem unique_witness :
+    (fun _ : ℤ => (0 : ℝ))
+      = X (fun _ : Unit => fun x : ℝ => x / 2) 0 (fun _ => ()) :=
+  unique half_contracting ⟨by norm_num, by norm_num⟩ (fun _ => ())
+    (fun t => ⟨by norm_num, by norm_num⟩) (fun t => by norm_num)
+
+/-- NEGATIVE for `unique`: same halving map, `K`, starting point and
+window sequence as the witness, with `hc` and `hYs` retained, but
+the named hypothesis `hYK` dropped: `Y t = (1 / 2) ^ t` is a
+two-sided solution that leaves `K`, and `Y ≠ X …`. -/
+theorem unique_hYK_drop_NEGATIVE :
+    Contracting (fun _ : Unit => fun x : ℝ => x / 2) (Set.Icc (-1) 1) 2 (1 / 2) ∧
+      (∀ t : ℤ, (1 / 2 : ℝ) ^ (t + 1)
+        = (fun _ : Unit => fun x : ℝ => x / 2) () ((1 / 2 : ℝ) ^ t)) ∧
+      ¬ (∀ t : ℤ, (1 / 2 : ℝ) ^ t ∈ Set.Icc (-1) 1) ∧
+      (fun t : ℤ => (1 / 2 : ℝ) ^ t)
+        ≠ X (fun _ : Unit => fun x : ℝ => x / 2) 0 (fun _ => ()) := by
+  have hzb0 : ∀ n : ℕ,
+      Zb (fun _ : Unit => fun x : ℝ => x / 2) n (past (fun _ : ℤ => ()) 0) 0 = 0 := by
+    have hgen : ∀ (m : ℕ) (ω : ℕ → Unit),
+        Zb (fun _ : Unit => fun x : ℝ => x / 2) m ω 0 = 0 := by
+      intro m
+      induction m with
+      | zero => intro ω; rfl
+      | succ m ihm =>
+        intro ω
+        show Zb (fun _ : Unit => fun x : ℝ => x / 2) m
+            (StationaryShares.shift ω) 0 / 2 = 0
+        rw [ihm]; norm_num
+    intro n
+    exact hgen n _
+  have hX0 : X (fun _ : Unit => fun x : ℝ => x / 2) 0 (fun _ => ()) 0 = 0 := by
+    unfold X LetacGeneral.Zlim
+    have hconst : (fun n => Zb (fun _ : Unit => fun x : ℝ => x / 2) n
+        (past (fun _ : ℤ => ()) 0) 0) = fun _ => (0 : ℝ) :=
+      funext hzb0
+    rw [hconst]
+    exact Filter.Tendsto.limUnder_eq tendsto_const_nhds
+  refine ⟨half_contracting, ?_, ?_, ?_⟩
+  · intro t
+    show (1 / 2 : ℝ) ^ (t + 1) = (1 / 2 : ℝ) ^ t / 2
+    rw [zpow_add_one₀ (by norm_num)]; ring
+  · intro hYK
+    have h := hYK (-2)
+    simp only [Set.mem_Icc] at h
+    have hval : (1 / 2 : ℝ) ^ (-2 : ℤ) = 4 := by norm_num
+    rw [hval] at h
+    linarith
+  · intro hEq
+    have h0 := congrFun hEq 0
+    change (1 / 2 : ℝ) ^ (0 : ℤ)
+      = X (fun _ : Unit => fun x : ℝ => x / 2) 0 (fun _ => ()) 0 at h0
+    rw [hX0] at h0
+    norm_num at h0
+
 end WindowDependent
 
 end
@@ -285,3 +385,5 @@ end
 #print axioms WindowDependent.unique_gap
 #print axioms WindowDependent.forward_gap
 #print axioms WindowDependent.law_shift_gap
+#print axioms WindowDependent.unique_witness
+#print axioms WindowDependent.unique_hYK_drop_NEGATIVE

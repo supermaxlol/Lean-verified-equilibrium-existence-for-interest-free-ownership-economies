@@ -35,7 +35,7 @@ Salvage: none from the superseded 1819 draft (feedback, Phase F).
 
 **Status: PARTIAL.** Four-way separation proved in-model; normative
 legitimacy OPEN and unformalised by design. Counts 0/2/10 unchanged.
-No publish/merge.
+
 -/
 
 namespace InstitutionalAccessControl

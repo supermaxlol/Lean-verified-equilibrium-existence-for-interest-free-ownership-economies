@@ -418,4 +418,24 @@ theorem multiplicity_witness :
 
 #print axioms CRRAMultiplicity.multiplicity_witness
 
+/-- **NEGATIVE: the zero hypothesis cannot be dropped.** At
+price `p = 1` in the same exhibit, `hp` of `walras_gap`
+holds. Only the single named hypothesis `h`,
+`exhibitExcess p = 0`, fails: excess demand is negative
+there. The `walras_gap` conclusion then fails too: goods
+excess is `3 / 4`, not `p / 2 = 1 / 2`. -/
+theorem zero_necessary_same_model :
+    (0 : ℝ) < 1
+      ∧ exhibitExcess (1 : ℝ) ≠ 0
+      ∧ goodsExcess (1 : ℝ) = 3 / 4
+      ∧ goodsExcess (1 : ℝ) ≠ (1 : ℝ) / 2 := by
+  have hgoods : goodsExcess (1 : ℝ) = 3 / 4 := by
+    unfold goodsExcess
+    rw [share_two_half (by norm_num : (0 : ℝ) < 1)]
+    norm_num [Real.sqrt_one]
+  exact ⟨by norm_num, ne_of_lt sigma_threshold.2.2.2.1, hgoods,
+    by rw [hgoods]; norm_num⟩
+
+#print axioms CRRAMultiplicity.zero_necessary_same_model
+
 end CRRAMultiplicity

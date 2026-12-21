@@ -10,3 +10,5 @@
 'RiskAverseLimit.ratio_tendsto_one'' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RiskAverseLimit.share_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RiskAverseLimit.order_reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskAverseLimit.share_tendsto_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskAverseLimit.share_tendsto_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

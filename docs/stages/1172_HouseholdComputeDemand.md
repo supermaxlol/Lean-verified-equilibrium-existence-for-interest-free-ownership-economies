@@ -2,7 +2,7 @@
 
 Module: `formal/HouseholdComputeDemand.lean`
 Namespace: `HouseholdComputeDemand`
-Status: **PARTIAL**
+Status: **PARTIAL** (10 audited declarations)
 
 Stage 1146 supplied the taste share `θ` (header-only `θ ∈ [0, 1]`). This stage
 derives it: a household with expenditure `e` maximises
@@ -41,6 +41,13 @@ every price, and quantity demand `c = θ * e / p` is price-elastic.
   (`long_run_iff` cited). Stage 1133 took `M` as given; here `M` and the
   demand curve are both derived.
 
+- `demand_derived_witness`: headline applied by name at `θ = 1 / 2`,
+  `p = 2`, `e = 4`; `demand_derived_NEGATIVE_dropping_theta_lt_one`
+  (NEGATIVE) is the same `p = 2`, `e = 4` with `θ = 1`, dropping only
+  `hθ1 : θ < 1`: derived goods demand is `0`, so the headline bundle is
+  not a `HouseholdDemand`. Backfill pair not compiled in this round; no
+  CI verdict in evidence.
+
 ## Supplied vs derived
 
 Supplied: preference weight `θ`, price `p`, Stage 1130 expenditure path.
@@ -62,9 +69,6 @@ PARTIAL: intratemporal demand derived and aggregated, but expenditure,
 saving and labour are Stage 1130's and the price is supplied: clearing is
 Stage 1174. No equilibrium is claimed.
 
-Compile status: integrated, compiled in the library; CI compiles the integrated library. A
-stub-signature check of the module body (Stage 252 lemmas real, Stage
-1130/1146/1133 signatures stubbed to source) was attempted at integrateding time
-but did not finish within the local time limit (Mathlib import), so no local
-compile is claimed. Manifest, lakefile and axiom-log entries follow CI
-confirmation.
+Compile status: the witness/NEGATIVE backfill above is not compiled in
+this round and has no CI verdict in evidence. Manifest, lakefile and
+axiom-log entries follow CI confirmation.

@@ -9,3 +9,7 @@
 'DynamicComputeRecognitionAppeals.regressions' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DynamicComputeRecognitionAppeals.appeals_delay_funding' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DynamicComputeRecognitionAppeals.late_truth_unpaid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DynamicComputeRecognitionAppeals.appeal_error_decay_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DynamicComputeRecognitionAppeals.appeal_error_decay_NEGATIVE_dropping_h2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

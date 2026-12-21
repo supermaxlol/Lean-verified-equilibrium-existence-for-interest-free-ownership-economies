@@ -1,6 +1,6 @@
 # Stage 1021 supplement: InfiniteOptimal (principle of optimality, optimal policy, uniqueness)
 
-File: [`formal/InfiniteOptimal.lean`](../../formal/InfiniteOptimal.lean) (24 audited declarations; imports Mathlib, `HorizonOptimal`, `RamseyUnique`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/InfiniteOptimal.lean`](../../formal/InfiniteOptimal.lean) (26 audited declarations; imports Mathlib, `HorizonOptimal`, `RamseyUnique`). Label: **PROVED** for bounded continuous utility, aligned with the formal header (**PARTIAL** relative to the Stage 1021 goal, as below). The witness/NEGATIVE backfill below is not compiled in this round and has no CI verdict in evidence.
 
 Parts adapted from LeanEconomics (https://github.com/LeanEconomics/LeanEconomics), Apache License 2.0:
 the use of Berge's upper hemicontinuity plus single-valuedness to get a continuous policy
@@ -54,6 +54,15 @@ Status: **PROVED** for bounded continuous utility (date-by-date results need `β
 results need `u` strictly concave and nondecreasing on `[0, M]`). **PARTIAL** relative to the
 Stage 1021 goal: log utility (unbounded on `[0, M]`) remains **OPEN**, and the optimal saving
 rule is not yet inserted into the integrated equilibrium.
+
+**Backfill witness and NEGATIVE** (not compiled, no CI verdict in evidence).
+
+* `witness_plan_mem`: `plan_mem` applied by name in `exampleModel` (`α = 1 / 2`,
+  `A = δ = K0 = 1`, `β = 1 / 2`, quadratic utility, `M = 1`) to the plan starting at `k = 1`
+  and then holding `0`, which stays in `[0, M]` at every date.
+* `plan_mem_NEGATIVE_dropping_hk`: same `exampleModel` and plan shape starting at `k = 2`,
+  outside `[0, M] = [0, 1]`, dropping the named hypothesis `hk` (`k ∈ Set.Icc 0 P.M`); the
+  conclusion fails at date `0`.
 
 ## Not claimed
 

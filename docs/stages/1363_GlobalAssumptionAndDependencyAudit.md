@@ -6,7 +6,7 @@ for the import chain), so CI compiles the integrated library and the risks liste
 below are live until it runs. The ledger logic was additionally
 mirrored and checked numerically outside Lean (witness pass, hidden
 assumption, stale manifest, orphans, impact sets, transitive
-assumption order `[4, 1, 2, 3]`); that checks the intended semantics,
+assumption order `[4, 3, 1, 2]`); that checks the intended semantics,
 not Lean elaboration.
 
 ## What this stage does
@@ -80,7 +80,7 @@ assumption 1 discharged, derived assumption 2 naming theorem 101,
 NEGATIVE boundary 3, recorded open gap 4; proved lemma 101, NEGATIVE
 theorem 102 depending on it, partial capstone 103 depending on both
 and resting on the open gap. Whole ledger passes at fuel 10, manifest
-synchronised, capstone transitive assumptions exactly `[4, 1, 2, 3]`,
+synchronised, capstone transitive assumptions exactly `[4, 3, 1, 2]`,
 counts one of each kind, no orphans relative to the capstone, changing
 101 impacts `[101, 102, 103]`, changing 103 impacts `[103]`, and the
 ranking 103 ↦ 3, 102 ↦ 2, 101 ↦ 1 respects every recorded edge. All
@@ -159,7 +159,7 @@ empirical content.
   `audit_failure_modes_NEGATIVE` is data the audit rejects; a naive
   text grep for forbidden proof terms will flag the literal itself.
   It is not a proof term and introduces no axiom; the axiom audit
-  (`#print axioms`, one per declaration, 54 of each) is the check
+  (`#print axioms`, one per declaration, 55 of each) is the check
   that decides.
 - Import weight: `SuppliedConsistencyAudit` pulls its landed chain;
   no other import is used, and the ledger core needs only core Lean
@@ -167,4 +167,4 @@ empirical content.
 
 ## Priority 1 and 3 audit
 
-`audit_headline_witness` now applies manifest synchronisation and the proved label closure to the witness ledger. The existing NEGATIVE results use the same ledger model.
+`audit_headline_witness` now applies manifest synchronisation and the proved label closure to the witness ledger. The existing NEGATIVE results use the same ledger model. The stage stays PARTIAL. Declaration count is 55, with 55 qualified `#print axioms` lines. The appended witness was not compiled in this backfill round; CI is the compiler verdict.

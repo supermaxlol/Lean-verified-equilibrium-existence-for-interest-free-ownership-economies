@@ -1,6 +1,6 @@
 # Stage 1013: IntegratedIssuance (endogenous ownership issuance and its price)
 
-File: [`formal/IntegratedIssuance.lean`](../../formal/IntegratedIssuance.lean) (17 audited declarations; imports Mathlib, `EnterpriseInvest`, `ManySaverStable`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/IntegratedIssuance.lean`](../../formal/IntegratedIssuance.lean) (19 audited declarations; imports Mathlib, `EnterpriseInvest`, `ManySaverStable`). Result: **PROVED** for the claims below (label as in the formal header). The witness/NEGATIVE backfill below is not compiled in this round and has no CI verdict in evidence.
 
 Stage 1012 lets the enterprise finance investment `I = K' - (1 - δ) K` by selling
 `γ = I / ((1 - δ) K)` new units per unit outstanding (`EnterpriseInvest.issueRate`) at the
@@ -54,6 +54,14 @@ dynamics that financing induces, and how they compare with the many-saver map
 * `sharePath_one`: with `λ = 1` the path does not depend on the issuance rates at all.
 
 Status: **PROVED** for the claims above.
+
+**Backfill witness and NEGATIVE** (not compiled, no CI verdict in evidence).
+
+* `witness_grant_transfer_zero_iff`: `grant_transfer_zero_iff` applied by name at two households
+  with shares `(1, 0)`, `γ = 1`, `lam = 1 / 2`, `V0 = 2`, household `0`.
+* `grant_transfer_zero_iff_NEGATIVE_dropping_hl1`: same model at `lam = 1`, dropping the named
+  hypothesis `hl1` (`lam < 1`); with no grant part the transfer is zero although household `0`'s
+  share `1` is not the average `1 / 2`, so the equivalence fails.
 
 ## Not claimed
 

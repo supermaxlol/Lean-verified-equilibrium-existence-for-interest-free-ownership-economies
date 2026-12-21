@@ -22,3 +22,5 @@
 'RamseyConverge.log_converge_above' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyConverge.log_strict_below' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyConverge.log_strict_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyConverge.log_converge_below_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyConverge.log_converge_below_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

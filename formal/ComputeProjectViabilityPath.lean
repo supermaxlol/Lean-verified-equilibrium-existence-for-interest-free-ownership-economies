@@ -71,6 +71,11 @@ is chosen here.
   viable when they hold, and the kernel form is Stage 1139
   `sustainable_iff`. This stage is the dated generalisation of 1139, not
   a competing viability definition; no dated kernel claim is made.
+* `viable_iff_cumulative_witness`: `viable_iff_cumulative` applied by
+  name at constant stock and floor `1`, zero rates, zero budget, `T = 1`.
+* `viable_iff_cumulative_NEGATIVE_dropping_hKc` (NEGATIVE): same model
+  with the stock dropping to `0` after date `0`, dropping only the named
+  hypothesis `hKc`; cumulative legs hold, viability fails.
 * `viability_wave1`: the instantiation binding the interfaces to a Stage
   1155 dynamic equilibrium operator: clearing holds by construction,
   receipts, input costs and capex are pinned by the market, solvency is
@@ -479,6 +484,82 @@ theorem viability_wave1 {J ι : Type*} [Fintype J] [Fintype ι]
   · rintro ⟨hcap, hres, -, -, -⟩
     exact ⟨fun t _ => E.clears t, hcap, (E.solvent j).2 T, hres⟩
 
+/-- **Non-vacuity witness for `viable_iff_cumulative`.** Constant stock
+`Kc = 1` at floor `B = 1`, zero investment and outflow rates, clearing
+every date, the zero budget, horizon `T = 1`: the operator is viable,
+and the cumulative characterisation holds. -/
+theorem viable_iff_cumulative_witness :
+    Viable zeroBudget (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (0 : ℝ))
+        (fun _ : ℕ => (0 : ℝ)) (fun _ : ℕ => (0 : ℝ))
+        (fun _ : ℕ => (0 : ℝ)) (fun _ : ℕ => True) 1 1 ∧
+      (∀ t < 1, True) ∧
+      (∀ t ≤ 1, ∑ s ∈ Finset.range t,
+          shortfall (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (0 : ℝ))
+            (fun _ : ℕ => (0 : ℝ)) (fun _ : ℕ => (0 : ℝ))
+            (fun _ : ℕ => (0 : ℝ)) s
+        ≤ (fun _ : ℕ => (1 : ℝ)) 0 - 1) ∧
+      (∀ t ≤ 1, 0 ≤ zeroBudget.cash0
+        + ∑ s ∈ Finset.range t, zeroBudget.net s) ∧
+      ∀ t ≤ 1, zeroBudget.reserve t ≤ zeroBudget.cash t := by
+  have hv : Viable zeroBudget (fun _ : ℕ => (1 : ℝ))
+      (fun _ : ℕ => (0 : ℝ)) (fun _ : ℕ => (0 : ℝ))
+      (fun _ : ℕ => (0 : ℝ)) (fun _ : ℕ => (0 : ℝ))
+      (fun _ : ℕ => True) 1 1 :=
+    ⟨fun _t _ht => trivial, fun _t _ht => le_rfl,
+      fun t _ht => by simp [Budget.cash, Budget.net, zeroBudget],
+      fun t _ht => by
+        simp [Budget.reserve, Budget.cash, Budget.net, zeroBudget]⟩
+  have hKc : ∀ t : ℕ, (fun _ : ℕ => (1 : ℝ)) (t + 1)
+      = (1 - ((fun _ : ℕ => (0 : ℝ)) t + (fun _ : ℕ => (0 : ℝ)) t
+          + (fun _ : ℕ => (0 : ℝ)) t))
+        * (fun _ : ℕ => (1 : ℝ)) t + (fun _ : ℕ => (0 : ℝ)) t :=
+    fun _t => by norm_num
+  exact ⟨hv, (viable_iff_cumulative (b := zeroBudget)
+    (Kc := fun _ : ℕ => (1 : ℝ)) (I := fun _ : ℕ => (0 : ℝ))
+    (δw := fun _ : ℕ => (0 : ℝ)) (δr := fun _ : ℕ => (0 : ℝ))
+    (δo := fun _ : ℕ => (0 : ℝ)) (Clearing := fun _ : ℕ => True)
+    (B := 1) hKc 1).mp hv⟩
+
+/-- **NEGATIVE: `viable_iff_cumulative` needs the named hypothesis
+`hKc`, the Stage 1147 stock transition.** Same floor `B = 1`, zero
+investment and outflow rates, clearing every date, zero budget and
+horizon `T = 1` as the witness, but the stock drops from `1` to `0`
+after date `0`, so `hKc` fails; every cumulative leg still holds while
+viability itself fails at the capacity floor. -/
+theorem viable_iff_cumulative_NEGATIVE_dropping_hKc :
+    ¬ (∀ t : ℕ, (fun t : ℕ => if t = 0 then (1 : ℝ) else 0) (t + 1)
+        = (1 - ((fun _ : ℕ => (0 : ℝ)) t + (fun _ : ℕ => (0 : ℝ)) t
+            + (fun _ : ℕ => (0 : ℝ)) t))
+          * (fun t : ℕ => if t = 0 then (1 : ℝ) else 0) t
+          + (fun _ : ℕ => (0 : ℝ)) t) ∧
+      (∀ t < 1, True) ∧
+      (∀ t ≤ 1, ∑ s ∈ Finset.range t,
+          shortfall (fun t : ℕ => if t = 0 then (1 : ℝ) else 0)
+            (fun _ : ℕ => (0 : ℝ)) (fun _ : ℕ => (0 : ℝ))
+            (fun _ : ℕ => (0 : ℝ)) (fun _ : ℕ => (0 : ℝ)) s
+        ≤ (fun t : ℕ => if t = 0 then (1 : ℝ) else 0) 0 - 1) ∧
+      (∀ t ≤ 1, 0 ≤ zeroBudget.cash0
+        + ∑ s ∈ Finset.range t, zeroBudget.net s) ∧
+      (∀ t ≤ 1, zeroBudget.reserve t ≤ zeroBudget.cash t) ∧
+      ¬ Viable zeroBudget (fun t : ℕ => if t = 0 then (1 : ℝ) else 0)
+          (fun _ : ℕ => (0 : ℝ)) (fun _ : ℕ => (0 : ℝ))
+          (fun _ : ℕ => (0 : ℝ)) (fun _ : ℕ => (0 : ℝ))
+          (fun _ : ℕ => True) 1 1 := by
+  refine ⟨?_, fun _t _ht => trivial, ?_, ?_, ?_, ?_⟩
+  · intro hKc
+    have h0 := hKc 0
+    norm_num at h0
+  · intro t _ht
+    simp [ComputeReplacementPolicy.shortfall,
+      ComputeReplacementPolicy.required]
+  · intro t _ht
+    simp [Budget.net, zeroBudget]
+  · intro t _ht
+    simp [Budget.reserve, Budget.cash, Budget.net, zeroBudget]
+  · intro hv
+    have h1 := hv.2.1 1 le_rfl
+    norm_num at h1
+
 end ComputeProjectViabilityPath
 
 #print axioms ComputeProjectViabilityPath.viable_mono
@@ -490,3 +571,5 @@ end ComputeProjectViabilityPath
 #print axioms ComputeProjectViabilityPath.finite_reserve_negative_upkeep
 #print axioms ComputeProjectViabilityPath.constant_case_1139
 #print axioms ComputeProjectViabilityPath.viability_wave1
+#print axioms ComputeProjectViabilityPath.viable_iff_cumulative_witness
+#print axioms ComputeProjectViabilityPath.viable_iff_cumulative_NEGATIVE_dropping_hKc

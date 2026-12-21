@@ -2,7 +2,10 @@
 
 Status: PARTIAL
 
-File: [`formal/EISMarket.lean`](../../formal/EISMarket.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 5 linter warnings, not errors).
+Scope check: Says the market step exists for every EIS, though existence, uniqueness and box condition are hypotheses. The claims below are limited to what the Lean states.
+
+
+File: [`formal/EISMarket.lean`](../../formal/EISMarket.lean). Axiom audits: 5 qualified `#print axioms` (`EISMarket.feq_closed`, `EISMarket.bang_per_buck`, `EISMarket.market_step`, `EISMarket.market_step_witness`, `EISMarket.market_step_hbox_drop_NEGATIVE`); `evidence/axioms/EISMarket.txt` records only `propext`, `Classical.choice`, `Quot.sound` for the first three, no `sorryAx`. The two witness/NEGATIVE audits are not yet recorded there: no compile was run in the backfill round.
 
 When the elasticity of intertemporal substitution is not one (stage 669), each household's saving depends on its equilibrium certainty equivalent per unit spent, m_k = M_k(x_k)/B_k, and so on prices. The question is whether a market step exists in which the budgets households bring to the issue market equal what they choose to save at that market's prices.
 
@@ -25,3 +28,10 @@ When the elasticity of intertemporal substitution is not one (stage 669), each h
 - For ψ < 1, σ_k(m) ≥ c·m^(ρψ) with ρψ ∈ (−1, 0), and a small enough lo_k works.
 
 **Not claimed:** uniqueness of the step.
+
+
+Limits (actual): `market_step` assumes, it does not prove, equilibrium existence (`hexist`) and equilibrium-value uniqueness (`hval`) at every budget vector in the box, continuity (`hσ`) of each saving function on the stated `m`-interval, and the box condition (`hbox`) that saving on that interval stays in `[lo k, y k]`; it also assumes `M k` continuous, homogeneous and monotone with `M k 1 > 0`, and `0 < lo k ≤ y k`. The box condition for stage 669's saving function is on paper in this stage (proved in 673), the derivation of `σ` from household optimisation is stage 669's, and uniqueness of the self-confirming step is not claimed.
+
+## Witness and NEGATIVE
+
+Added in this round (none was present), for the headline `market_step`. `market_step_witness`: one household and one issue (`Fin 1`), `M k z = z 0`, `lo = 1 / 2`, `y = 1`, constant saving `σ = 1 / 2`; equilibrium existence (`x = 1`, `q = B`) and value uniqueness in the box are checked in the model lemmas, and the headline is applied by name. `market_step_hbox_drop_NEGATIVE`: same household, issue, `M`, `lo` and `y`, with `hM`, `hhom`, `hmono`, `hμ`, `hlo`, `hly`, `hexist`, `hval` and `hσ` retained, named hypothesis `hbox` dropped via constant saving `σ = 2`; a self-confirming budget would equal `2`, outside the box `[1 / 2, 1]`. The singleton model checks non-vacuity and the necessity of `hbox`; with constant saving it does not exercise price-dependent saving or competition between households.

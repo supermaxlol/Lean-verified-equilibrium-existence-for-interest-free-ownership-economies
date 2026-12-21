@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/UncertainExample.lean`](../../formal/UncertainExample.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 15 clean audits).
+File: [`formal/UncertainExample.lean`](../../formal/UncertainExample.lean). Status: **proved** (15 previously audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings; 17 declarations with qualified `#print axioms` lines including the 2 witness/NEGATIVE declarations below, drafted and pending CI verification).
 
 The economy is the one from stage 423: three households, a farm and a workshop. Date 2 is uncertain, with two states of equal probability:
 - good state: no loss;
@@ -36,3 +36,9 @@ The economy is the one from stage 423: three households, a farm and a workshop. 
 - Next-date resources stay positive in all three cases (good state; bad state with reserve 4; bad state with reserve 0).
 
 These numbers are an illustrative fixture, not data about any real enterprise.
+
+## Witness and NEGATIVE (four tests, drafted pending CI)
+* Witness: `stage434_witness_expected_reinvest` applies `expected_total` and `reinvest_shares` to the fixture: expected pro-rata distribution totals `28`, and reinvesting `![10,11,9]` gives shares summing to `1`.
+* NEGATIVE: `stage434_negative_drop_dist_nonneg` drops `hd` (nonnegative distribution) of `reinvest_shares` in the same fixture: `![-20,-12,-8]` makes all reinvested holdings `0`, so shares sum to `0`.
+* Hollow test: the witness conclusions are an expected total and a share distribution, and the NEGATIVE is a share sum different from `1`; neither restates a hypothesis.
+* Composition: OPEN. The witness does not compose the expected distribution with the log-welfare comparison and reserve-rule comparison into one statement over both states and both rules. Label unchanged: PROVED.

@@ -2,3 +2,5 @@
 'LogPortfolio.log_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogPortfolio.log_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogPortfolio.market_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogPortfolio.log_optimal_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogPortfolio.log_optimal_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

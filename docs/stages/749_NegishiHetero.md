@@ -49,3 +49,7 @@ The uniqueness item with two or more issues and reserve income is closed by 753 
 
 ## Update 2026-12-02 (stage 754)
 Loop integration is closed by 754 `ReserveMaster` and 754b `ReserveNetMaster` (compiled): the reserve replaces storage in the 703/711 loops. With 752/753 (uniqueness) every OPEN item of this note is now settled.
+
+## Witness / NEGATIVE backfill
+
+`a3_hetero_witness` applies `a3_hetero` by name in the one-household, one-issue, one-state model (`θ = K = 1`, `c = 0`, `π = R = y = S = 1`). `a3_hetero_without_payoff_NEGATIVE` drops the named hypothesis `hpay` in the same model with `R = 0`: the reservation price is `0`, positive prices force holdings to `0` via the first-order equality, and the budget `q * u = 1` cannot hold. Qualified `#print axioms` lines for both are in the formal file. Note label PROVED already matched the formal header. This backfill was not compiled in this round (no local compile run) and the axiom-audit output is not in evidence here; the compiled status above refers to the pre-existing stage content.

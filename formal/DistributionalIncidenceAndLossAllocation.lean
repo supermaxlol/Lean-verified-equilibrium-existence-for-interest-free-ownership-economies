@@ -45,7 +45,7 @@ NEGATIVEs. No landed proof is duplicated.
 | Optimal priority boundary, zero fixed claim | 1214 | `ComputeSupplierOwnerLossPriority` | `optimal_priority_boundary` |
 | Senior fixed claim reintroduces default (NEGATIVE) | 1214 | `ComputeSupplierOwnerLossPriority` | `senior_fixed_claim_reintroduces_default` |
 | Priority is not elimination (NEGATIVE) | 1214 | `ComputeSupplierOwnerLossPriority` | `priority_not_elimination` |
-| Regime incidence, debt banned vs allowed | 1296 (draft) | `LossIncidenceRegimes` | prose citation only, not imported |
+| Regime incidence, debt banned vs allowed | 1296 | `LossIncidenceRegimes` | prose citation only, not imported |
 
 The Stage 1296 regime comparison is integrated, so it is cited in prose only and never imported.
 Its two arms are the two allocation forms ported here: the ownership-only arm is the

@@ -137,6 +137,110 @@ theorem share_one_ae {q : Sx → ℝ} (hq : ∀ s, 0 < q s) (hq1 : ∑ s, q s = 
   simp only [Function.comp]
   rw [← Finset.sum_div, inv_div]
 
+/-- The fair-coin law on two states, for the witness and NEGATIVE. -/
+def witnessP : PMF (Fin 2) := ⟨fun _ => 1 / 2, by
+  convert hasSum_fintype (fun _ : Fin 2 => (1 / 2 : ENNReal)) using 1
+  rw [Fin.sum_univ_two]
+  norm_num only [one_div]
+  rw [← two_mul]
+  exact (ENNReal.mul_inv_cancel (a := (2 : ENNReal)) (by norm_num) (by norm_num)).symm⟩
+
+/-- I.i.d. fair-coin states: the product measure on paths `ℕ → Fin 2`. -/
+def witnessμ : Measure (ℕ → Fin 2) := Measure.infinitePi (fun _ => witnessP.toMeasure)
+
+instance : IsProbabilityMeasure witnessμ := by
+  unfold witnessμ
+  infer_instance
+
+/-- Concrete beliefs: household `0` holds the true law `![1 / 2, 1 / 2]`,
+household `1` believes `![1 / 4, 3 / 4]`. -/
+def witnessπ : Fin 2 → Fin 2 → ℝ := ![![1 / 2, 1 / 2], ![1 / 4, 3 / 4]]
+
+theorem witnessπ_pos : ∀ h s, 0 < witnessπ h s := by
+  intro h s
+  fin_cases h <;> fin_cases s <;> norm_num [witnessπ]
+
+/-- Wealths along a path: household `0`'s wealth is the product of belief
+ratios `witnessπ 0 / witnessπ 1` over realised states, household `1`'s is `1`. -/
+def witnessT (x : ℕ → Fin 2) (n : ℕ) (h : Fin 2) : ℝ :=
+  if h = 0 then ∏ i ∈ range n, (witnessπ 0 (x i) / witnessπ 1 (x i)) else 1
+
+/-- Witness: `ratio_zero_ae` applied to i.i.d. fair-coin states (`witnessμ`,
+coordinate projections), beliefs `witnessπ` and wealths `witnessT`: household
+`1`'s wealth vanishes relative to household `0`'s almost surely. -/
+theorem ratio_zero_ae_witness :
+    ∀ᵐ x ∂witnessμ, Tendsto (fun n => witnessT x n 1 / witnessT x n 0) atTop (𝓝 0) := by
+  refine ratio_zero_ae (q := ![1 / 2, 1 / 2]) (π := witnessπ) (h := 0) (k := 1)
+    (ω := fun i x => x i) (T := witnessT)
+    (fun s => by fin_cases s <;> norm_num)
+    (by norm_num [Fin.sum_univ_two]) witnessπ_pos
+    (fun h => by fin_cases h <;> norm_num [witnessπ, Fin.sum_univ_two]) rfl
+    (by intro hcon; have h0 := congrFun hcon 0; norm_num [witnessπ] at h0)
+    (fun i => measurable_pi_apply i) ?_ ?_ ?_ ?_ ?_
+  · have hiid : iIndepFun (fun i (x : ℕ → Fin 2) => x i) witnessμ := by
+      rw [iIndepFun_iff_map_fun_eq_infinitePi_map (fun i => measurable_pi_apply i)]
+      simp [witnessμ, MeasureTheory.Measure.infinitePi_map_eval]
+    intro i j hij
+    exact hiid.indepFun hij
+  · intro i
+    refine ⟨(measurable_pi_apply i).aemeasurable, (measurable_pi_apply 0).aemeasurable, ?_⟩
+    simp [witnessμ, MeasureTheory.Measure.infinitePi_map_eval]
+  · intro s
+    have h1 : witnessμ ((fun x : ℕ → Fin 2 => x 0) ⁻¹' {s}) = witnessP s := by
+      rw [← MeasureTheory.Measure.map_apply (measurable_pi_apply 0) (measurableSet_singleton s)]
+      simp [witnessμ, MeasureTheory.Measure.infinitePi_map_eval,
+        PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton s)]
+    rw [MeasureTheory.Measure.real, h1]
+    show ((1 / 2 : ENNReal)).toReal = ![1 / 2, 1 / 2] s
+    fin_cases s <;> norm_num [ENNReal.toReal_div]
+  · intro x t h
+    by_cases hh : h = 0
+    · simp only [witnessT, hh, ite_true]
+      exact Finset.prod_pos fun i _ => div_pos (witnessπ_pos 0 (x i)) (witnessπ_pos 1 (x i))
+    · simp [witnessT, hh]
+  · intro x t
+    simp [witnessT, Finset.prod_range_succ, div_mul_div_comm]
+
+/-- Beliefs for the NEGATIVE: both households hold the true law. -/
+def negπ : Fin 2 → Fin 2 → ℝ := ![![1 / 2, 1 / 2], ![1 / 2, 1 / 2]]
+
+/-- Constant wealths for the NEGATIVE. -/
+def negT (_x : ℕ → Fin 2) (_n : ℕ) (_h : Fin 2) : ℝ := 1
+
+/-- NEGATIVE for `ratio_zero_ae`, dropping the named hypothesis `hwrong`
+(`π k ≠ q`): in the same i.i.d. fair-coin model (same `witnessμ` and coordinate
+projections, so measurability, independence, identical distribution and the law
+are as in the witness) with both households holding the true belief `negπ` and
+constant wealths `negT` satisfying the step equation, relative wealth stays
+`1` and does not tend to `0`, so the conclusion fails. -/
+theorem ratio_zero_ae_NEGATIVE :
+    (∀ s, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) s) ∧
+    (∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s = 1) ∧
+    (∀ h s, 0 < negπ h s) ∧ (∀ h, ∑ s, negπ h s = 1) ∧
+    negπ 0 = ![1 / 2, 1 / 2] ∧ ¬ negπ 1 ≠ ![1 / 2, 1 / 2] ∧
+    (∀ x t, negT x (t + 1) 0 / negT x (t + 1) 1
+      = negT x t 0 / negT x t 1 * (negπ 0 (x t) / negπ 1 (x t))) ∧
+    ¬ ∀ᵐ x ∂witnessμ, Tendsto (fun n => negT x n 1 / negT x n 0) atTop (𝓝 0) := by
+  refine ⟨fun s => by fin_cases s <;> norm_num, by norm_num [Fin.sum_univ_two],
+    fun h s => by fin_cases h <;> fin_cases s <;> norm_num [negπ],
+    fun h => by fin_cases h <;> norm_num [negπ, Fin.sum_univ_two], rfl,
+    fun h => h rfl, ?_, ?_⟩
+  · intro x t
+    have key : ∀ s : Fin 2, negπ 0 s = 1 / 2 ∧ negπ 1 s = 1 / 2 := by
+      intro s
+      fin_cases s <;> simp [negπ]
+    obtain ⟨h0, h1⟩ := key (x t)
+    norm_num [negT, h0, h1]
+  · intro hcon
+    have hfalse : ∀ᵐ x ∂witnessμ, False := hcon.mono fun x hx => by
+      have heq : (fun n => negT x n 1 / negT x n 0) = fun _ => (1 : ℝ) :=
+        funext fun n => by norm_num [negT]
+      rw [heq] at hx
+      have h01 := tendsto_nhds_unique hx tendsto_const_nhds
+      norm_num at h01
+    rw [MeasureTheory.ae_iff] at hfalse
+    simp only [not_false_eq_true, Set.ofPred_true, measure_univ, one_ne_zero] at hfalse
+
 end SelectionAS
 
 end
@@ -144,3 +248,5 @@ end
 #print axioms SelectionAS.sum_atTop
 #print axioms SelectionAS.ratio_zero_ae
 #print axioms SelectionAS.share_one_ae
+#print axioms SelectionAS.ratio_zero_ae_witness
+#print axioms SelectionAS.ratio_zero_ae_NEGATIVE

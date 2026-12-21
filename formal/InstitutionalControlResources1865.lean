@@ -49,7 +49,7 @@ canonical path; how wealth is earned, prices of conversion and
 real organizational data are not modelled (rent leg is Stage
 1867, information accumulation Stage 1868). Counts 0
 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL unchanged.
-No publish/merge/push.
+
 -/
 
 namespace InstitutionalAccessControl

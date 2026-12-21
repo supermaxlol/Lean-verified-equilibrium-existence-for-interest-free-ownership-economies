@@ -16,7 +16,7 @@ condition, short budget leaves claim under-checked
 exaggeration gains at most exaggerated amount, truthful filing
 optimal under stated conditions (`HonestClaims.exaggerate_le`,
 `truthful`, 513) -- grep-verified in `formal/`. stage integrated in v2.32
-only; integrated in v2.32, no repo edits or commits. Neighbours
+only; integrated in v2.32. Neighbours
 1410–1413, 1415–1416 prose-cited only, not imported. **No
 system in hand and none claimed; operational integrity, fraud
 resistance, identity assurance, cyber security and Shariah
@@ -161,7 +161,7 @@ exactly (one `fun`, no lambda symbol);
 and `res`/`value` qualification; `div_lt_iff₀`/`ring_nf` on
 uptime forms; tuple indices in joint/headline projections;
 import weight of `EvidenceAdmission`/`HonestClaims`. Audit:
-996 lines, 32 declarations, 32 qualified `#print axioms` in
+1039 lines, 33 declarations, 33 qualified `#print axioms` in
 declaration order, fields one per line, clean token audit (no
 sorry/admit as words — `admits_quorum` is the landed name, no
 lambda, no tool mentions).
@@ -175,4 +175,5 @@ lambda, no tool mentions).
   count as this witness.
 - Label stays PARTIAL. OPEN gaps stay as stated above.
 - Changed: all four NEGATIVEs. Old arithmetic legs. New same record forms. One named criterion fails in each. The matching conclusion leg fails.
+- Not compiled in this round: no local compile verdict; CI is the verdict.
 Composition OPEN: `cited_operational_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.

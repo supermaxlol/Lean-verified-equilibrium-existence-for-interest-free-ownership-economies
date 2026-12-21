@@ -1,3 +1,9 @@
 'ContractsToProduction.scaled_productivity_needed_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ContractsToProduction.claims_keep_total' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ContractsToProduction.supplied_funding_network_bundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContractsToProduction.witness_supplied_funding_network_bundle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ContractsToProduction.supplied_funding_network_bundle_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

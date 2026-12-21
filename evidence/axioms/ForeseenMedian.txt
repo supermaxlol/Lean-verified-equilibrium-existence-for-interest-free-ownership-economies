@@ -1,3 +1,5 @@
 'ForeseenMedian.fav_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ForeseenMedian.foreseen_median' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ForeseenMedian.foreseen_undefeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForeseenMedian.foreseen_median_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForeseenMedian.foreseen_median_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

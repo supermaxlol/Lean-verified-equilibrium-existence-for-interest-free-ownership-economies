@@ -326,6 +326,46 @@ theorem delta_one_rate (α A β : ℝ) (hα : 0 < α) (hα1 : α < 1) (hA : 0 < 
   rw [← q_one α A β hα hα1 hA hβ hβ1] at hr
   exact (huniq α hα hα1 hr).symm
 
+/-- Concrete witness for `log_gap_ratio`, applied by name at
+`α = 1 / 2`, `A = 4`, `β = 1 / 2`, `K0 = 1 / 4`, `t = 2`, where the
+stationary stock is `kstar_d (1 / 2) 4 (1 / 2) 1 = 1`, so the relative
+log gap at date `2` is exactly `(1 / 2) ^ 2`. -/
+theorem log_gap_ratio_witness :
+    (Real.log (kpath (1 / 2) 4 (1 / 2) (1 / 4) 2) -
+        Real.log (kstar_d (1 / 2) 4 (1 / 2) 1)) /
+      (Real.log (1 / 4) - Real.log (kstar_d (1 / 2) 4 (1 / 2) 1)) =
+      (1 / 2 : ℝ) ^ 2 := by
+  have hk : kstar_d (1 / 2 : ℝ) 4 (1 / 2) 1 = 1 := by
+    unfold kstar_d
+    rw [show ((1 / 2 : ℝ) * 4 * (1 / 2) / (1 - (1 / 2) * (1 - 1))) = 1 by
+      norm_num, Real.one_rpow]
+  exact log_gap_ratio (1 / 2) 4 (1 / 2) (1 / 4) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by rw [hk]; norm_num) 2
+
+/-- NEGATIVE for `log_gap_ratio`, dropping the single named hypothesis
+`hne` (starting away from the stationary stock) in the same model
+`α = 1 / 2`, `A = 4`, `β = 1 / 2`, where the stationary stock is `1`.
+Starting instead at `K0 = 1`, both log gaps at date `0` are `0`, so
+the ratio is `0`, not `(1 / 2) ^ 0 = 1`, and the `log_gap_ratio`
+conclusion fails without `hne`. -/
+theorem log_gap_ratio_NEGATIVE :
+    ¬ ∀ (K0 : ℝ) (t : ℕ), 0 < K0 →
+      (Real.log (kpath (1 / 2) 4 (1 / 2) K0 t) -
+          Real.log (kstar_d (1 / 2) 4 (1 / 2) 1)) /
+        (Real.log K0 - Real.log (kstar_d (1 / 2) 4 (1 / 2) 1)) =
+        (1 / 2 : ℝ) ^ t := by
+  intro h
+  have hk : kstar_d (1 / 2 : ℝ) 4 (1 / 2) 1 = 1 := by
+    unfold kstar_d
+    rw [show ((1 / 2 : ℝ) * 4 * (1 / 2) / (1 - (1 / 2) * (1 - 1))) = 1 by
+      norm_num, Real.one_rpow]
+  have h0 := h 1 0 (by norm_num)
+  rw [hk] at h0
+  have hpath : kpath (1 / 2 : ℝ) 4 (1 / 2) 1 0 = 1 := rfl
+  rw [hpath, Real.log_one] at h0
+  norm_num at h0
+
 end RamseySpeed
 
 #print axioms RamseySpeed.kstar_d_mono_A
@@ -351,3 +391,5 @@ end RamseySpeed
 #print axioms RamseySpeed.q_one
 #print axioms RamseySpeed.alpha_root
 #print axioms RamseySpeed.delta_one_rate
+#print axioms RamseySpeed.log_gap_ratio_witness
+#print axioms RamseySpeed.log_gap_ratio_NEGATIVE

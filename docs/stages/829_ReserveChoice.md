@@ -1,8 +1,8 @@
 # Stage 829 — ReserveChoice (which capacity and reserve pay every claim on every path)
 
-Status: PROVED
+Status: PROVED (the formal header carries no explicit status label — mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded)
 
-File: [`formal/ReserveChoice.lean`](../../formal/ReserveChoice.lean) (6 theorems; imports RepeatedShocks). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 6 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
+File: [`formal/ReserveChoice.lean`](../../formal/ReserveChoice.lean) (8 theorems and 1 definition; imports RepeatedShocks). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for all declarations, but their audit output is not in evidence.
 
 ## Setting
 
@@ -27,3 +27,7 @@ full at every date (826's buffer shortfall `d` never passes `T`).
   positive reserve) is sensible only if some claims paths may go unpaid; the tolerated probability of that must then
   be stated. That tolerance is a primitive of the model, not something it derives.
 - No probability law over claims paths is used here.
+
+## Witness and NEGATIVE
+
+Witness and NEGATIVE were already present in the formal file, so no formal change was made in this round. `witness_covers_iff` applies `covers_iff` by name at largest claim `5`, capacity `5`, reserve `0`. `covers_NEGATIVE` drops the named hypothesis `hC` (`Lmax ≤ C`) in the same model: capacity `3` against largest claim `5` does not cover, even with reserve `10`.

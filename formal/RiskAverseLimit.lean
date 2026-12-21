@@ -283,6 +283,48 @@ theorem order_reversal :
   · norm_num [rstep, rcontrib, x, Fin.sum_univ_two]
   · norm_num
 
+/-- Witness: `θ = κ = 1`, risk penalty `v = 1/2` with `0 < v ≤ κ`, holdings
+`(1, 3)`. `share_tendsto` sends household `0`'s share to the equal share
+`1/2`, and `strict_ratio_step` makes the ratio fall strictly at date `0`. -/
+theorem share_tendsto_witness :
+    Filter.Tendsto (fun t => x ((rstep 1 1 (1 / 2))^[t] ![1, 3]) 0)
+        Filter.atTop (nhds (1 / 2)) ∧
+      rstep 1 1 (1 / 2) ![1, 3] 1 / rstep 1 1 (1 / 2) ![1, 3] 0 < 3 := by
+  have h := share_tendsto (H := Fin 2) (θ := 1) (κ := 1) (v := 1 / 2)
+    (u := ![1, 3]) (fun k => by fin_cases k <;> norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) 0
+  refine ⟨by simpa using h, ?_⟩
+  have hs := strict_ratio_step (H := Fin 2) (θ := 1) (κ := 1) (v := 1 / 2)
+    (w := ![1, 3]) (i := 0) (j := 1) (fun k => by fin_cases k <;> norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  norm_num at hs
+  exact hs
+
+/-- NEGATIVE: same `κ = 1`, `v = 1/2` and holdings `(1, 3)`, but dropping the
+named hypothesis `hθ` (`0 < θ`) at `θ = 0`: contributions are zero, holdings
+never move, and household `0`'s share stays at `1/4`, not `1/2`. -/
+theorem share_tendsto_NEGATIVE :
+    ¬ (0 : ℝ) < 0 ∧
+    ¬ Filter.Tendsto (fun t => x ((rstep 0 1 (1 / 2))^[t] ![1, 3]) 0)
+        Filter.atTop (nhds (1 / 2)) := by
+  refine ⟨by norm_num, ?_⟩
+  have hstep : ∀ u : Fin 2 → ℝ, rstep 0 1 (1 / 2) u = u := by
+    intro u
+    funext i
+    simp [rstep, rcontrib]
+  have heq : (fun t => x ((rstep 0 1 (1 / 2))^[t] ![1, 3]) 0) = fun _ => (1 : ℝ) / 4 := by
+    funext t
+    have hiter : (rstep 0 1 (1 / 2))^[t] ![1, 3] = ![1, 3] := by
+      induction t with
+      | zero => rfl
+      | succ t iht => rw [Function.iterate_succ_apply', iht, hstep]
+    rw [hiter]
+    norm_num [x, Fin.sum_univ_two]
+  intro h
+  rw [heq] at h
+  have := tendsto_nhds_unique h tendsto_const_nhds
+  norm_num at this
+
 end RiskAverseLimit
 
 end
@@ -299,3 +341,5 @@ end
 #print axioms RiskAverseLimit.ratio_tendsto_one'
 #print axioms RiskAverseLimit.share_tendsto
 #print axioms RiskAverseLimit.order_reversal
+#print axioms RiskAverseLimit.share_tendsto_witness
+#print axioms RiskAverseLimit.share_tendsto_NEGATIVE

@@ -3,3 +3,5 @@
 'CycleProduction.optimal_profit_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CycleProduction.produced_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CycleProduction.production_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleProduction.witness_production_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleProduction.production_cycle_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

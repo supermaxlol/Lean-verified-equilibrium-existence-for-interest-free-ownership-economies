@@ -1,5 +1,13 @@
-'ProductiveComputeEquilibrium.productive_compute_assembly_supplied_allocation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductiveComputeEquilibrium.productive_compute_assembly_supplied_allocation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'ProductiveComputeEquilibrium.reproduction_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProductiveComputeEquilibrium.worked_example' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProductiveComputeEquilibrium.boundaries' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProductiveComputeEquilibrium.regressions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductiveComputeEquilibrium.productive_compute_assembly_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ProductiveComputeEquilibrium.productive_compute_assembly_negative_lam_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

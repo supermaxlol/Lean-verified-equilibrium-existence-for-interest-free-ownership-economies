@@ -17,3 +17,5 @@
 'WeightPkReduction.cs_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WeightPkReduction.weight_pk_afriat' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WeightPkReduction.weight_pk_rationalised' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightPkReduction.weight_pk_rationalised_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightPkReduction.weight_pk_rationalised_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

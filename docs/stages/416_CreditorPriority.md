@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/CreditorPriority.lean`](../../formal/CreditorPriority.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 9 clean audits).
+File: [`formal/CreditorPriority.lean`](../../formal/CreditorPriority.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 11 declarations with qualified `#print axioms` lines (9 previously audited, all `[propext, Classical.choice, Quot.sound]`; the 2 witness/NEGATIVE declarations below are single-file checked locally, pending CI)).
 
 ## Question
 Stage 412 had one trade creditor. With a senior and a junior creditor under absolute
@@ -26,3 +26,9 @@ priority, who bears write-offs, and does priority ration the junior?
 - More than two classes, or pro-rata sharing within a class.
 - Risk-averse creditors, strategic default, renegotiation.
 - Debt-like trade credit is modelled here, not ruled out.
+
+## Witness and NEGATIVE (four tests, drafted pending CI)
+* Witness: `witness_both_funded` applies `both_funded` to `πx`/`Rx` with senior cost `2`, junior cost `3` (total `5 ≤ 6`), and `markups` identifies both markups with tranche expected write-offs.
+* NEGATIVE: `both_funded_NEGATIVE` drops `hcap : cs + cj ≤ ∑ s, π s * R s` in the same example with costs `2` and `5` (total `7 > 6`): the junior tranche cannot be funded once the senior is paid (`junior_rationed`).
+* Composition: The witness composes stage-412 pricing on the residual capacity; that residual composition is the stage's content.
+* Hollow test: Both tranche prices are derived; costs and capacities are supplied. Label unchanged: PROVED.

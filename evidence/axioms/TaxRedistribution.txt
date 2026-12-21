@@ -4,3 +4,6 @@
 'TaxRedistribution.infrastructure_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TaxRedistribution.witness_post_total' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TaxRedistribution.post_rank_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TaxRedistribution.post_pro_rata_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TaxRedistribution.post_pro_rata_composition_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TaxRedistribution.post_pro_rata_composition_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

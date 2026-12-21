@@ -2,7 +2,7 @@
 
 Status: PARTIAL
 
-Lean 4.35 + Mathlib. 4 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
+Lean 4.35 + Mathlib. 6 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 ## Results
 - `perturb_afriat`: suppose `V, λ₀` are Afriat numbers for the base weight `w₀` with a margin `m(p,q)`, i.e. `V p − V q + m ≤ λ₀ q · w₀ p · c(p,q)`, where `c(p,q) = q_k − p_k (q·p)`. Suppose also that `|δ p − δ q| · λ₀ q · w₀ p · |c| ≤ m (1 + δ q)`. Then `V, λ₀/(1 + δ)` are Afriat numbers for the perturbed weight `w₀ (1 + δ)`.
@@ -17,3 +17,5 @@ Lean 4.35 + Mathlib. 4 audited declarations, all `[propext, Classical.choice, Qu
 - **The margin is not proved.** Stage 339 proves the inequality with margin `≥ 0` only. Numerics at `K = 7/σ` (`n = 3, 4`, `ε = 0.2, 0.3`, 1500 random prices) show margin/(‖p − q‖·|R|) ≥ 0.72 on the samples. That is evidence only: near the diagonal both sides are tiny, and floating-point noise appears at larger `K`.
 - It needs `Z` Lipschitz, not merely continuous.
 - Rationalisation only, not unique demand.
+
+Four tests: `perturb_afriat_witness` constructs two prices `Fin 2`, `V = ![0, 1/2]`, `lam0 = w0 = 1`, perturbation `δ = ![0, 1/10]`, `c = 1`, margin `m = 1/2`, satisfying every hypothesis (the margin inequality is tight at `(p, q) = (1, 0)`), then applies `perturb_afriat`. `perturb_afriat_NEGATIVE` drops the named smallness hypothesis `hsmall` in the same model with `δ = ![10, 0]`: at `(p, q) = (1, 0)` the change `|δ p - δ q| = 10` exceeds what the margin pays for, `11/2`, and the perturbed inequality fails there (`V 1 - V 0 = 1/2 > 1/11`). Composition: the module imports only Mathlib, so composition with earlier stages remains OPEN; inside the module `perturb_afriat_lip` uses `perturb_afriat`. Hollow: the margin and perturbation are concrete numbers checked case by case, not supplied. No statement changed.

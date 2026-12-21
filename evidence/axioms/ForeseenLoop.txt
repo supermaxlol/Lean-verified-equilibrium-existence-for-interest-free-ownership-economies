@@ -1,3 +1,5 @@
 'ForeseenLoop.fore_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ForeseenLoop.tpath_sel' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ForeseenLoop.tpath_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForeseenLoop.tpath_exists_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForeseenLoop.tpath_exists_hd1_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -11,26 +11,11 @@ target) and 1346, with the DOI decision still open and not to be
 invented. This stage formalises the release criteria and proves
 each leg necessary. It does not perform the release, integrate
 any milestone, choose a DOI, or claim a complete economy.
-Draft only: integrated in v2.32, committed, not pushed.
+Integrated in v2.32. The record below is a historical snapshot, not current repository state.
 
-## The position, plainly
+## Historical snapshot position, plainly
 
-The README records v2.30 as released; `CITATION.cff` still
-carries version "2.29" and a DOI whose concept-versus-version
-choice is open; the verification manifest stops at Stage 1146
-against a landed frontier of 1290; and none of the required
-milestones 1321, 1331, 1346, 1362, 1363, 1364, 1365 is
-integrated. `currentEvidence` states that position as a record
-(nothing covered, minor 30 against released 30, tag "v2.30"
-against citation version "2.29", DOI decision unrecorded, notes
-absent, manifest 1146 against frontier 1290, scope stated, no
-complete economy claimed, labels honest, counts zero) and
-`current_not_release` proves it is not release-ready, with
-exactly seven milestones missing (`current_missing_card`). The
-six failing legs and six satisfied legs are named separately
-(`current_failing_legs`, `current_other_legs`), so the repairs
-are named, not general. Those numbers are supplied
-documentation state, not a build outcome.
+The supplied record `currentEvidence` is a historical snapshot of the v2.34 candidate, taken before v2.34 and v2.35 were released. It is not the current repository state. In that snapshot all seven required milestones are covered, the version advances from minor 33 to 34 with tag "v2.34", notes are present, scope is stated, no complete economy is claimed, error and `sorry` counts are recorded as zero, and the manifest frontier is Stage 1781. The one failing leg is the unrecorded DOI decision, so `current_not_release` holds and `current_missing_card` is 0. Those numbers are supplied documentation state, not a build outcome.
 
 ## Results
 
@@ -68,9 +53,9 @@ documentation state, not a build outcome.
   completing a missing required milestone strictly decreases
   the missing count.
 - `currentEvidence`, `current_not_release` (NEGATIVE),
-  `current_missing_card` (= 7), `current_failing_legs`,
-  `current_other_legs`: coverage, version, tag, DOI, notes and
-  manifest are the failing legs at the supplied numbers.
+  `current_missing_card` (= 0), `current_failing_legs`,
+  `current_other_legs`: the v2.34 candidate snapshot fails only
+  the DOI-decision leg.
 - Release dynamics: `completeMilestone` /
   `missing_card_lt_of_complete`; `cover_more_preserves_coverage`
   with `orphan_addition_breaks_exactness` (NEGATIVE: coverage
@@ -90,9 +75,11 @@ documentation state, not a build outcome.
   30, tag and citation version "v2.31" as an illustration of
   the criteria, DOI decision recorded, notes present, scope
   stated, no complete economy claimed, counts zero, manifest
-  current), alongside the current record failing, its missing
-  count of seven strictly reduced by completing 1331, and both
-  exemplars. The predicate is neither vacuous nor automatic.
+  current), alongside the snapshot record failing on the DOI
+  leg, its missing count of zero (1331 already covered in the
+  snapshot, so completing it again leaves the count at zero),
+  and both exemplars. The predicate is neither vacuous nor
+  automatic.
 
 ## Built on
 
@@ -104,21 +91,14 @@ Stage 1186 (`EndogenousReproducingEconomy.worked_example_wave4`;
 arguments `I := Fin 1`, `κ := Fin 1`, `J := Fin 1`,
 `P := Unit` for the section implicits); signatures
 grep-verified in `formal/EndogenousReproducingEconomy.lean`
-and `formal/InfiniteCapstone.lean`, the only imports. Supplied
-documentation state, read directly: README (v2.30 released),
-`CITATION.cff` (version "2.29", DOI present,
-concept-versus-version choice open), manifest position 1146
-against frontier 1290, and the closure map row for 1366.
-Stages 1321, 1331, 1346 and 1362–1365 are required milestones
-and prose neighbours only; no unintegrated draft (1291–1316 or
-1317–1366) is imported.
+and `formal/InfiniteCapstone.lean`, the only imports. Supplied documentation state in the snapshot: the v2.34 candidate record described above. Stages 1321, 1331, 1346 and 1362–1365 are required milestones and prose neighbours only; they are not imported. The only imports are Stage 1186 and Stage 1276.
 
 ## Assumptions supplied vs derived
 
 | Supplied | Derived |
 |---|---|
 | Every field of every `ReleaseEvidence` record (milestone sets, version minors, tag/version strings, four flags, counts, manifest/frontier positions) | `ReleaseReady` is exactly its twelve legs; covered = required and card 7 under a release |
-| Current position: v2.30 released, citation version "2.29", DOI choice open, manifest 1146, frontier 1290, no required milestone integrated | Current record not release-ready; seven milestones missing; six failing and six satisfied legs named |
+| Historical v2.34 candidate snapshot: all required milestones covered, minor 33 to 34, tag "v2.34", manifest frontier 1781, DOI decision unrecorded | Snapshot not release-ready on the DOI leg only; zero milestones missing |
 | The required milestone list {1321, 1331, 1346, 1362, 1363, 1364, 1365} from the closure map | Necessity of each leg (thirteen NEGATIVE forms, counting the primary-target and two-sided forms); no complete economy claim compatible with readiness |
 | Stage 1186 worked example and Stage 1276 infinite witness as landed exemplars | Release dynamics: completion strictly reduces the missing count, orphan addition breaks exactness, extending the required list breaks a release, no transfer to the released version |
 | That a record faithfully describes a real repository state (not checked here); which DOI to cite (not decided here) | Synthesis consequences: 1331 covered, version advances, DOI decision recorded, no complete claim, labels honest |
@@ -193,7 +173,7 @@ reducing the projections; `Bool.noConfusion` closing the flag
 NEGATIVEs after rewriting. Hygiene: no `sorry`/`admit` as proof
 terms, no variable named with the lambda glyph, structure
 fields each on their own line with their own type, qualified
-`#print axioms` for every declaration (51 declarations, 51
+`#print axioms` for every declaration (55 declarations, 55
 prints).
 
 ## Priority 1 and 3 audit
@@ -216,3 +196,18 @@ proof at their numbers. The exemplars do not feed the release
 predicate and the predicate does not certify the exemplars.
 Joining milestone coverage in the record to the actual
 milestone theorems is OPEN. Label remains PARTIAL.
+
+## Backfill audit (1365–1369 round)
+
+Witness + NEGATIVE pair already present in formal, so no Lean
+change: `release_synthesis_witness` applies `release_synthesis`
+by name at `witnessEvidence`/`witness_release_ready` (with
+`release_witness` and the composed headline
+`release_synthesis_composed` beside it), and
+`version_held_not_release_NEGATIVE` drops the single named
+`version_advances` leg in the same witness record. No separate
+`Witness1366` module. Count corrected against formal: 55
+declarations, 55 qualified `#print axioms` lines (note
+previously said 51). Label remains PARTIAL; not upgraded, no
+release performed or claimed. Not compiled in this round —
+note-only alignment; CI is the verdict.

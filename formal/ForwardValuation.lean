@@ -297,6 +297,28 @@ theorem bubble_unbounded {β : ℝ} (hβ0 : 0 < β) (hβ1 : β < 1) {v : ℕ →
   have h2 := (div_lt_iff₀ hc0).1 hn
   linarith [hB' n, hv n]
 
+/-! ### Backfill witness and NEGATIVE (Stage 1036) -/
+
+/-- **Witness.** `exists_unique_bounded` at discount `β = 1 / 2` with constant dividend
+`d = 1` (bound `D = 1`): the discounted sum is a bounded solution and every bounded
+solution equals it. -/
+theorem witness_1036 :
+    (Solves (1 / 2) (fun _ : ℕ => (1 : ℝ)) (dsum (1 / 2) (fun _ : ℕ => (1 : ℝ))) ∧
+      ∀ t : ℕ, |dsum (1 / 2) (fun _ : ℕ => (1 : ℝ)) t| ≤ 1 / (1 - 1 / 2)) ∧
+      ∀ (v : ℕ → ℝ) (B : ℝ), (∀ t : ℕ, |v t| ≤ B) →
+        Solves (1 / 2) (fun _ : ℕ => (1 : ℝ)) v →
+        v = dsum (1 / 2) (fun _ : ℕ => (1 : ℝ)) :=
+  exists_unique_bounded (β := 1 / 2) (D := 1) (d := fun _ : ℕ => (1 : ℝ)) (by norm_num)
+    (by norm_num) (fun _ : ℕ => by norm_num)
+
+/-- **NEGATIVE (dropped hypothesis `hβ1`).** Same constant dividend `d = 1`, but `β = 1`:
+`hβ0 : 0 ≤ β` still holds while the hypothesis `hβ1 : β < 1` of `exists_unique_bounded`
+fails, and no bounded solution exists (`beta_one_no_bounded`). -/
+theorem negative_1036_drop_hβ1 :
+    0 ≤ (1 : ℝ) ∧ ¬ (1 : ℝ) < 1 ∧
+      ¬ ∃ (v : ℕ → ℝ) (B : ℝ), (∀ t : ℕ, |v t| ≤ B) ∧ Solves 1 (fun _ : ℕ => (1 : ℝ)) v :=
+  ⟨zero_le_one, lt_irrefl 1, beta_one_no_bounded⟩
+
 end ForwardValuation
 
 end
@@ -321,3 +343,5 @@ end
 #print axioms ForwardValuation.unbounded_not_summable
 #print axioms ForwardValuation.bubble_solves
 #print axioms ForwardValuation.bubble_unbounded
+#print axioms ForwardValuation.witness_1036
+#print axioms ForwardValuation.negative_1036_drop_hβ1

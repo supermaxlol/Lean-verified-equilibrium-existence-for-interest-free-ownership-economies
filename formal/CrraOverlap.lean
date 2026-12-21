@@ -618,6 +618,89 @@ theorem crra_unique {θ K c : J → ℝ} (hθ : ∀ j, 0 < θ j)
   unique_of_house hθ e1 e2 fun h =>
     house (hπ h) (hπ1 h) (hδ h) (hS h) (e1.kkt h) (e2.kkt h)
 
+/-- Witness for `crra_exists`: two states, two issues, one household;
+`θ = K = ![3, 1]`, `c = ![0, 1/2]`, beliefs `![1/2, 1/2]`, risk aversion
+`1 + δ` with `δ = 1`, payoffs `![![1, 3], ![1, 0]]` and savings `4`. Every
+hypothesis is checked and `crra_exists` is applied. -/
+theorem crra_exists_witness :
+    (∀ j, 0 < (![3, 1] : Fin 2 → ℝ) j) ∧
+      (∀ j, 0 ≤ (![0, 1 / 2] : Fin 2 → ℝ) j) ∧
+      (∀ j, 0 < (![3, 1] : Fin 2 → ℝ) j) ∧
+      (∀ h, 0 < (fun _ : Fin 1 => (4 : ℝ)) h) ∧
+      (∀ h s, 0 < (fun _ : Fin 1 => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) h s) ∧
+      (∀ h, ∑ s, (fun _ : Fin 1 => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) h s = 1) ∧
+      (∀ h, 0 < (fun _ : Fin 1 => (1 : ℝ)) h) ∧
+      (∀ s j, 0 ≤ (![![1, 3], ![1, 0]] : Fin 2 → Fin 2 → ℝ) s j) ∧
+      (∀ s, ∃ j, 0 < (![![1, 3], ![1, 0]] : Fin 2 → Fin 2 → ℝ) s j) ∧
+      (∀ j, ∃ s, 0 < (![![1, 3], ![1, 0]] : Fin 2 → Fin 2 → ℝ) s j) ∧
+      ∃ q u, CEq (![3, 1] : Fin 2 → ℝ) (![3, 1] : Fin 2 → ℝ)
+        (![0, 1 / 2] : Fin 2 → ℝ)
+        (fun _ : Fin 1 => (![1 / 2, 1 / 2] : Fin 2 → ℝ))
+        (fun _ : Fin 1 => (1 : ℝ))
+        (![![1, 3], ![1, 0]] : Fin 2 → Fin 2 → ℝ)
+        (fun _ : Fin 1 => (4 : ℝ)) q u := by
+  have hθ : ∀ j, 0 < (![3, 1] : Fin 2 → ℝ) j :=
+    fun j => by fin_cases j <;> norm_num
+  have hc0 : ∀ j, 0 ≤ (![0, 1 / 2] : Fin 2 → ℝ) j :=
+    fun j => by fin_cases j <;> norm_num
+  have hK : ∀ j, 0 < (![3, 1] : Fin 2 → ℝ) j :=
+    fun j => by fin_cases j <;> norm_num
+  have hS : ∀ h, 0 < (fun _ : Fin 1 => (4 : ℝ)) h := fun _ => by norm_num
+  have hπ : ∀ h s, 0 < (fun _ : Fin 1 => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) h s :=
+    fun _ s => by fin_cases s <;> norm_num
+  have hπ1 : ∀ h, ∑ s, (fun _ : Fin 1 => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) h s = 1 :=
+    fun _ => by norm_num [Fin.sum_univ_two]
+  have hδ : ∀ h, 0 < (fun _ : Fin 1 => (1 : ℝ)) h := fun _ => by norm_num
+  have hR : ∀ s j, 0 ≤ (![![1, 3], ![1, 0]] : Fin 2 → Fin 2 → ℝ) s j :=
+    fun s j => by fin_cases s <;> fin_cases j <;> norm_num
+  have hcov : ∀ s, ∃ j, 0 < (![![1, 3], ![1, 0]] : Fin 2 → Fin 2 → ℝ) s j :=
+    fun s => by fin_cases s <;> exact ⟨0, by norm_num⟩
+  have hpay : ∀ j, ∃ s, 0 < (![![1, 3], ![1, 0]] : Fin 2 → Fin 2 → ℝ) s j :=
+    fun j => by fin_cases j <;> exact ⟨0, by norm_num⟩
+  exact ⟨hθ, hc0, hK, hS, hπ, hπ1, hδ, hR, hcov, hpay,
+    crra_exists hθ hc0 hK hS hπ hπ1 hδ hR hcov hpay⟩
+
+/-- NEGATIVE for `crra_exists`: same `θ`, `K`, `c`, beliefs, `δ` and
+payoffs, with the named hypothesis `hS` (positive savings) dropped at
+savings `-4`. No equilibrium exists: prices are positive and holdings
+nonnegative, so the household's budget `∑ j, q j * u 0 j = -4` is
+impossible. -/
+theorem crra_exists_NEGATIVE :
+    (∀ j, 0 < (![3, 1] : Fin 2 → ℝ) j) ∧
+      (∀ j, 0 ≤ (![0, 1 / 2] : Fin 2 → ℝ) j) ∧
+      (∀ j, 0 < (![3, 1] : Fin 2 → ℝ) j) ∧
+      ¬ (∀ h, 0 < (fun _ : Fin 1 => (-4 : ℝ)) h) ∧
+      (∀ h s, 0 < (fun _ : Fin 1 => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) h s) ∧
+      (∀ h, ∑ s, (fun _ : Fin 1 => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) h s = 1) ∧
+      (∀ h, 0 < (fun _ : Fin 1 => (1 : ℝ)) h) ∧
+      (∀ s j, 0 ≤ (![![1, 3], ![1, 0]] : Fin 2 → Fin 2 → ℝ) s j) ∧
+      (∀ s, ∃ j, 0 < (![![1, 3], ![1, 0]] : Fin 2 → Fin 2 → ℝ) s j) ∧
+      (∀ j, ∃ s, 0 < (![![1, 3], ![1, 0]] : Fin 2 → Fin 2 → ℝ) s j) ∧
+      ¬ ∃ q u, CEq (![3, 1] : Fin 2 → ℝ) (![3, 1] : Fin 2 → ℝ)
+        (![0, 1 / 2] : Fin 2 → ℝ)
+        (fun _ : Fin 1 => (![1 / 2, 1 / 2] : Fin 2 → ℝ))
+        (fun _ : Fin 1 => (1 : ℝ))
+        (![![1, 3], ![1, 0]] : Fin 2 → Fin 2 → ℝ)
+        (fun _ : Fin 1 => (-4 : ℝ)) q u := by
+  refine ⟨fun j => by fin_cases j <;> norm_num,
+    fun j => by fin_cases j <;> norm_num,
+    fun j => by fin_cases j <;> norm_num,
+    fun h => by have := h 0; norm_num at this,
+    fun _ s => by fin_cases s <;> norm_num,
+    fun _ => by norm_num [Fin.sum_univ_two],
+    fun _ => by norm_num,
+    fun s j => by fin_cases s <;> fin_cases j <;> norm_num,
+    fun s => by fin_cases s <;> exact ⟨0, by norm_num⟩,
+    fun j => by fin_cases j <;> exact ⟨0, by norm_num⟩,
+    fun h => ?_⟩
+  obtain ⟨q, u, e⟩ := h
+  have hbudget := (e.kkt 0).budget
+  change ∑ j, q j * u 0 j = -4 at hbudget
+  have hnn : 0 ≤ ∑ j, q j * u 0 j :=
+    Finset.sum_nonneg fun j _ =>
+      mul_nonneg (e.price_pos j).le ((e.kkt 0).nonneg j)
+  linarith
+
 end CrraOverlap
 
 end
@@ -632,3 +715,5 @@ end
 #print axioms CrraOverlap.crra_exists
 #print axioms CrraOverlap.house
 #print axioms CrraOverlap.crra_unique
+#print axioms CrraOverlap.crra_exists_witness
+#print axioms CrraOverlap.crra_exists_NEGATIVE

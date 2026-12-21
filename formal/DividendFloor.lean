@@ -217,6 +217,31 @@ theorem m_exists [Nonempty Hh] (hr : Ok r) {ι lam0 : ℝ} (hι : 0 < ι) (hlam 
   refine ⟨min s0 (lam0 * ((1 - r.τ) * ι)), lt_min hs0 (mul_pos hlam (mul_pos (by linarith [hr.hτ1]) hι)),
     min_le_right _ _, fun h => (min_le_left _ _).trans (Finset.inf'_le _ (mem_univ h))⟩
 
+/-! ### Concrete witness and NEGATIVE (backfill) -/
+
+/-- Witness: `primitive_d_pos` applied by name at `k₀ = Q̄ = m = 2`, `g₀ = r₀ = 1`, and
+`dividend_lower` applied by name to a one-issue tranche with rate, payoff and volume `1`. -/
+theorem witness_792 :
+    (0 : ℝ) < (1 : ℝ) * (1 : ℝ) * min (2 : ℝ) ((2 : ℝ) / (2 : ℝ)) ∧
+      (1 : ℝ) * (1 : ℝ)
+          * ∑ _i : ↥({0} : Finset (Fin 1)), ∑ _h : Fin 1, (1 : ℝ)
+        ≤ div (fun _ : Fin 1 => (1 : ℝ))
+          (fun (_ : Fin 1) (_ : ↥({0} : Finset (Fin 1))) => (1 : ℝ)) (0 : Fin 1)
+          (fun (_ : Fin 1) (_ : ↥({0} : Finset (Fin 1))) => (1 : ℝ)) :=
+  ⟨primitive_d_pos (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num),
+    dividend_lower (by norm_num) (by norm_num) (fun _ : Fin 1 => by norm_num)
+      (fun _ : ↥({0} : Finset (Fin 1)) => by norm_num)
+      (fun (_ : Fin 1) (_ : ↥({0} : Finset (Fin 1))) => by norm_num)⟩
+
+/-- NEGATIVE: same primitive numbers except yield floor `r₀ = 0`, dropping
+`primitive_d_pos`'s named hypothesis `hr0 : 0 < r0`. The derived dividend floor is `0`,
+not positive. -/
+theorem negative_792_drop_yield_pos :
+    ¬ (0 : ℝ) < (1 : ℝ) * (0 : ℝ) * min (2 : ℝ) ((2 : ℝ) / (2 : ℝ)) := by
+  norm_num
+
+#print axioms DividendFloor.witness_792
+#print axioms DividendFloor.negative_792_drop_yield_pos
 #print axioms DividendFloor.volume_lower
 #print axioms DividendFloor.dividend_lower
 #print axioms DividendFloor.dividend_primitive

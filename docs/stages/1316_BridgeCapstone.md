@@ -50,9 +50,9 @@ is a visible edit to `bridgeTable`, never a reinterpretation.
 response four ways (1312 `null_not_confirmation` whole); regime
 not identified, more of the same data does not help, no estimator
 on the observable list returns both regimes right (1313);
-observable is not the parameter (1309); outside its sign region
-a prediction asserts nothing — at gamma = 2 demand doubles when
-price doubles (1314 `sign_region_not_point`, quantified). No
+observable is not the parameter (1309); inside the elasticity
+region a strict sign still needs binding or interior share
+(1314 `strict_sign_needs_binding_NEGATIVE`). No
 estimator, sampling theory, or country claim is proved anywhere
 in the milestone; the Dhaka null is consistent with non-binding
 pledgeability and equally with its rivals, and consistency
@@ -62,7 +62,7 @@ selects among none of them.
 
 | Item | Supplied / derived | Source / status |
 |---|---|---|
-| Prediction bundles (1310–1312), sign regions (1314), identification caveat (1313), observable map (1309) | Supplied, cited | Stages 1309–1314 (drafts), grep-verified in drafts; every prediction, region and NEGATIVE is cited from its stage, not re-derived here |
+| Prediction bundles (1310–1312), sign regions (1314), identification caveat (1313), observable map (1309) | Supplied, cited | Stages 1309–1314, cited from source; every prediction, region and NEGATIVE is cited from its stage, not re-derived here |
 | Data-series kinds and status confirmations (nothing in hand; binding-status and separator data missing) | Supplied documentation | Stage 1315 (DOC). Series entries name kinds required, marked to-confirm; no series is asserted to exist, have coverage, or take any value |
 | `bridgeTable` rows and every `untested` status | Supplied documentation state, recorded here | Status is documentation state, not a theorem about data; a status change is a visible edit to `bridgeTable` |
 | `bridge_table_shape` | Derived here | Three rows, stages 1310/1311/1312, all statuses `untested` |
@@ -72,7 +72,7 @@ selects among none of them.
 
 ## Built on / not claimed
 
-Built on Stages 1309–1314 (cited, grep-verified in drafts) and
+Built on Stages 1309–1314 (cited from source) and
 Stage 1315 for series/status columns. Elasticity and expenditure
 share (1314) enter as region legs, not table rows: 1315 supplies
 series only for P1–P3. Not claimed: any series exists, real
@@ -82,3 +82,18 @@ regime identification at any sample size, any estimate.
 ## Priority 1 and 3 fix
 
 Boundary leg updated. `boundaries_m10` now cites the in-region strict-sign failures from Stage 1314. The gamma two leg is removed. The witness remains panel-form. Status remains PARTIAL.
+
+## Backfill audit (routine, note only)
+
+Label before and after: PARTIAL, matching the formal header.
+Witness/NEGATIVE pair already present, so no formal addition:
+`acceptance_tests_m10` applies the three prediction bundles by
+name (`collateral_prediction`, `concentration_prediction`,
+`revaluation_prediction`) at explicit witness numbers, beside
+panel-form `bridge_witness`; NEGATIVE `boundaries_m10` drops,
+in its final leg, the binding/interior-share hypothesis for a
+strict sign inside the elasticity region. Caveat: `bridge_witness`
+is panel-form and does not itself apply `bridge_predictions` by
+name. Count: 8 declarations, each with a qualified
+`#print axioms`. Not compiled in this backfill round; any CI
+verdict is the parent's to record.

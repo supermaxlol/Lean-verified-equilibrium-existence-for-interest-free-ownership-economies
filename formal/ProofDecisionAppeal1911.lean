@@ -37,7 +37,7 @@ No superseded index draft kept.
 capacity and remedy enforcement are supplied or OPEN; appeal
 against the rule itself is Wave IX. Counts
 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL
-unchanged. No repo edit, push, merge or publish.
+unchanged. Merged to main; not a tagged release.
 -/
 
 namespace PrivacyGate
@@ -168,7 +168,7 @@ theorem appeal_not_supplied_hollow :
 independent review for proof-gate decisions, with reversal on
 a corrected credential and independence that captured
 governance and self-review both fail. -/
-theorem proofDecisionAppeal1911_PARTIAL :
+theorem proofDecisionAppeal1911_canonical_check_PARTIAL :
     ProofAppealValid canonicalGovernance recognitionGateSpec
         canonicalProofAppeal ∧
       gateDecisionFromProof true true
@@ -182,7 +182,7 @@ theorem proofDecisionAppeal1911_PARTIAL :
     correction_reverses_proof_decision.2.2.2.1,
     appeal_independence_drop_NEGATIVE.2.1⟩
 
-#print axioms PrivacyGate.proofDecisionAppeal1911_PARTIAL
+#print axioms PrivacyGate.proofDecisionAppeal1911_canonical_check_PARTIAL
 #print axioms PrivacyGate.appeal_independence_drop_NEGATIVE
 #print axioms PrivacyGate.witness_1911
 

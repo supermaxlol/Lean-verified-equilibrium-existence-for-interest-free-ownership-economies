@@ -6,3 +6,9 @@
 'ComputeEventRevenueLedger.recognition_monotone_ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeEventRevenueLedger.ledger_not_cash' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeEventRevenueLedger.duplicate_event_double_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeEventRevenueLedger.duplicate_event_double_counts_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComputeEventRevenueLedger.duplicate_event_double_counts_NEGATIVE_dropping_hkind' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -5,3 +5,6 @@
 'RecognitionTransitions.recognised_finset' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RecognitionTransitions.step_card' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RecognitionTransitions.gated_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecognitionTransitions.admitted_gated_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecognitionTransitions.admitted_gated_composition_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecognitionTransitions.admitted_gated_composition_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

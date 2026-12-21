@@ -5,3 +5,5 @@
 'CycleResolution.netLimited_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CycleResolution.limited_liability_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CycleResolution.unlimited_liability_can_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleResolution.witness_limited_liability_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleResolution.limited_liability_cycle_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

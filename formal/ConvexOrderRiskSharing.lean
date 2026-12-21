@@ -1977,6 +1977,52 @@ theorem kelly_equity_kuhn_tucker_and_numeraire
   have hkt := (isLogOptimalPortfolio_iff_integral_div_le_one hOpt.isAdmissible hR_nonneg h_ratio).mp hOpt
   exact ⟨hOpt.isProbDist, hkt, fun i hi => hOpt.integral_div_eq_one_of_pos hR_nonneg h_ratio hi⟩
 
+/-- Witness (Stage 862): `concave_utility_prefers_convex_order_smaller`
+applied by name at the explicit parameters `μ = Measure.dirac 0`,
+`ν = barycentricBalayageMeasure (-1) 0 1` (the equal-weight spread of `0`
+onto `{-1, 1}`, ordered above `μ` by
+`isConvexOrderLe_dirac_barycentricBalayageMeasure`) and concave utility
+`u x = -|x|`: equal means, and weakly higher expected utility under the
+less-dispersed `μ`. -/
+theorem concave_utility_prefers_convex_order_smaller_witness :
+    (∫ x, x ∂(Measure.dirac (0 : ℝ)) =
+      ∫ x, x ∂(barycentricBalayageMeasure (-1) 0 1)) ∧
+    (∫ x, (-|x|) ∂(barycentricBalayageMeasure (-1) 0 1) ≤
+      ∫ x, (-|x|) ∂(Measure.dirac (0 : ℝ))) := by
+  apply concave_utility_prefers_convex_order_smaller
+  · exact isConvexOrderLe_dirac_barycentricBalayageMeasure
+      (by norm_num) (by norm_num) (by norm_num)
+  · refine ⟨convex_univ, ?_⟩
+    intro x _ y _ a b ha hb _hab
+    simp only [smul_eq_mul]
+    have htri : |a * x + b * y| ≤ a * |x| + b * |y| :=
+      calc |a * x + b * y| ≤ |a * x| + |b * y| := abs_add_le _ _
+        _ = a * |x| + b * |y| := by
+            rw [abs_mul, abs_mul, abs_of_nonneg ha, abs_of_nonneg hb]
+    linarith
+  · exact integrable_dirac (by simp)
+  · exact integrable_barycentricBalayageMeasure (-1) 0 1 _
+
+/-- NEGATIVE (Stage 862): the same measures `μ = Measure.dirac 0` and
+`ν = barycentricBalayageMeasure (-1) 0 1`, with the convex-order hypothesis
+`hord` and both integrability hypotheses still holding, dropping the single
+named hypothesis `hu_conc : ConcaveOn ℝ Set.univ u` by taking the convex
+utility `u x = x ^ 2`. The expected-utility conclusion is then false:
+`∫ x ^ 2 ∂ν = 1` while `∫ x ^ 2 ∂μ = 0`. -/
+theorem concave_utility_prefers_convex_order_smaller_NEGATIVE :
+    IsConvexOrderLe (Measure.dirac (0 : ℝ)) (barycentricBalayageMeasure (-1) 0 1) ∧
+    Integrable (fun x : ℝ => x ^ 2) (Measure.dirac (0 : ℝ)) ∧
+    Integrable (fun x : ℝ => x ^ 2) (barycentricBalayageMeasure (-1) 0 1) ∧
+    ¬ (∫ x, x ^ 2 ∂(barycentricBalayageMeasure (-1) 0 1) ≤
+      ∫ x, x ^ 2 ∂(Measure.dirac (0 : ℝ))) := by
+  refine ⟨isConvexOrderLe_dirac_barycentricBalayageMeasure
+      (by norm_num) (by norm_num) (by norm_num),
+    integrable_dirac (by simp),
+    integrable_barycentricBalayageMeasure (-1) 0 1 _, ?_⟩
+  rw [integral_barycentricBalayageMeasure (by norm_num) (by norm_num) (by norm_num)
+      (fun x : ℝ => x ^ 2), integral_dirac]
+  norm_num [baryWeightLeft_apply, baryWeightRight_apply]
+
 end OwnershipConvexOrderBridge
 
 end ConvexOrderRiskSharing
@@ -1989,3 +2035,5 @@ end ConvexOrderRiskSharing
 #print axioms ConvexOrderRiskSharing.integral_compoundedPortfolioWealth_div_le_one
 #print axioms ConvexOrderRiskSharing.concave_utility_prefers_convex_order_smaller
 #print axioms ConvexOrderRiskSharing.kelly_equity_kuhn_tucker_and_numeraire
+#print axioms ConvexOrderRiskSharing.concave_utility_prefers_convex_order_smaller_witness
+#print axioms ConvexOrderRiskSharing.concave_utility_prefers_convex_order_smaller_NEGATIVE

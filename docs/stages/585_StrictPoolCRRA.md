@@ -2,7 +2,7 @@
 
 
 Batch H status line: Status: PROVED for the stated conditional result only. Any warning count in the original note is a historical compile record, not a current verdict.
-File: [`formal/StrictPoolCRRA.lean`](../../formal/StrictPoolCRRA.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx).
+File: [`formal/StrictPoolCRRA.lean`](../../formal/StrictPoolCRRA.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 5 clean audits, no sorryAx).
 
 Label: **proved**.
 
@@ -19,3 +19,23 @@ left CRRA with `δ ≠ 0` OPEN. This stage closes it.
       favourite rate, and some rate is the weighted median of the favourites (stage 554 applied to stage 524).
 
 Status: PROVED. Scope: stage 524's model (values ignore the anticipated rate), finite states, `δ > −1`.
+
+## Witness and NEGATIVE
+
+Witness: `vc_foreseen_crra_witness`.
+Two states with weights `1`, own income `1` in both states, pooled
+income `![1, 2]`, curvature `δ = 1`, one household of weight `1`.
+Every hypothesis of `vc_strict_crra` and of `vc_foreseen_crra` is
+checked, and both headlines are applied by name.
+
+NEGATIVE: `vc_strict_crra_hδ_drop_NEGATIVE`.
+The same states, weights and incomes with `δ = -2`, dropping the named
+hypothesis `hδ : -1 < δ`; the weight, own-income, pooled-income and
+difference hypotheses are retained.
+The pooling value is `1 / 2 + (1 + t) ^ 2 / 2` (`vc_neg_two`),
+strictly convex, so strict concavity fails.
+
+Limits: the witness has one household and two states. The NEGATIVE
+shows the strict-concavity step fails at `δ = -2`; it does not claim
+the foreseen-median conclusion of `vc_foreseen_crra` fails there.
+Scope stays stage 524's model, finite states, `δ > -1`.

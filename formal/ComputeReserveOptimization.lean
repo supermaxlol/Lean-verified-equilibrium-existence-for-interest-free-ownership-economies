@@ -650,6 +650,58 @@ theorem degenerate_recovers {μ : S → ℝ} (hμ : MarkovStationary.Law μ)
     · rw [ite_eq_right hR, Finset.filter_false_of_mem (fun s _ => hR)]
       exact Finset.sum_empty
 
+/-- Concrete witness applying `optimal_reserve_exists` by name: two
+states under the uniform law, losses `![0, 10]`, holding cost
+`κ = 1 / 2`, loss bound `B = 10`. A global minimiser of the reserve
+cost exists inside `[0, 10]`. -/
+theorem optimal_reserve_exists_witness :
+    ∃ Rstar, 0 ≤ Rstar ∧ Rstar ≤ 10 ∧
+      ∀ R, reserveCost (fun _ => (1 / 2 : ℝ)) (![0, 10] : Fin 2 → ℝ)
+            (1 / 2) Rstar
+          ≤ reserveCost (fun _ => (1 / 2 : ℝ)) (![0, 10] : Fin 2 → ℝ)
+            (1 / 2) R := by
+  exact optimal_reserve_exists (S := Fin 2)
+    (μ := fun _ => (1 / 2 : ℝ)) (L := ![0, 10]) (κ := 1 / 2) (B := 10)
+    ⟨fun _ => by norm_num, by norm_num [Fin.sum_univ_two]⟩
+    (by norm_num) (by norm_num)
+    (fun s => by
+      fin_cases s
+      · norm_num [Matrix.cons_val_zero]
+      · norm_num [Matrix.cons_val_one, Matrix.head_cons])
+    (fun s => by
+      fin_cases s
+      · norm_num [Matrix.cons_val_zero]
+      · norm_num [Matrix.cons_val_one, Matrix.head_cons])
+    (by norm_num)
+
+/-- NEGATIVE, same uniform law and losses `![0, 10]`, dropping the
+named hypothesis `hκ1` (`κ ≤ 1`): at holding cost `κ = 2` no reserve
+in `[0, 10]` is a global minimiser, since every such reserve has
+nonnegative cost while reserve `-100` has cost `-95`. Existence of
+an in-interval global minimiser fails without `κ ≤ 1`. -/
+theorem optimal_reserve_exists_drop_hκ1_NEGATIVE :
+    ¬ ∃ Rstar, 0 ≤ Rstar ∧ Rstar ≤ 10 ∧
+      ∀ R, reserveCost (fun _ => (1 / 2 : ℝ)) (![0, 10] : Fin 2 → ℝ)
+            2 Rstar
+          ≤ reserveCost (fun _ => (1 / 2 : ℝ)) (![0, 10] : Fin 2 → ℝ)
+            2 R := by
+  rintro ⟨Rstar, h0, -, hmin⟩
+  have hnn : 0 ≤ reserveCost (fun _ => (1 / 2 : ℝ))
+      (![0, 10] : Fin 2 → ℝ) 2 Rstar := by
+    unfold reserveCost shortfallAt
+    apply add_nonneg
+    · exact mul_nonneg (by norm_num) h0
+    · exact Finset.sum_nonneg fun _s _ =>
+        mul_nonneg (by norm_num) (le_max_right _ _)
+  have hbeat := hmin (-100)
+  have hcost : reserveCost (fun _ => (1 / 2 : ℝ))
+      (![0, 10] : Fin 2 → ℝ) 2 (-100) = -95 := by
+    unfold reserveCost shortfallAt
+    norm_num [Fin.sum_univ_two, Matrix.cons_val_zero,
+      Matrix.cons_val_one, Matrix.head_cons]
+  rw [hcost] at hbeat
+  linarith
+
 #print axioms ComputeReserveOptimization.optimal_reserve_exists
 #print axioms ComputeReserveOptimization.quantile_rule
 #print axioms ComputeReserveOptimization.worst_run_vs_quantile
@@ -659,5 +711,7 @@ theorem degenerate_recovers {μ : S → ℝ} (hμ : MarkovStationary.Law μ)
 #print axioms ComputeReserveOptimization.expected_cost_optimum_not_solvent
 #print axioms ComputeReserveOptimization.paid_plus_shortfall
 #print axioms ComputeReserveOptimization.degenerate_recovers
+#print axioms ComputeReserveOptimization.optimal_reserve_exists_witness
+#print axioms ComputeReserveOptimization.optimal_reserve_exists_drop_hκ1_NEGATIVE
 
 end ComputeReserveOptimization

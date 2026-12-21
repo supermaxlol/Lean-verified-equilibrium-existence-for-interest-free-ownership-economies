@@ -120,7 +120,7 @@ end
 
 /-- Headline bridge (overlap audit reuse wiring): this stage's headline
 is wired to the existing `EmpiricalIdentificationAndCalibration.regime_not_identified_from_observables`, used here as the proof;
-its hypotheses are supplied, not re-derived in this draft. -/
+its hypotheses are supplied, not re-derived in this module. -/
 theorem headline_bridge :
     IdentificationLimits.RegimeValid
     IdentificationLimits.r0Economy ∧

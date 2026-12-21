@@ -1,1 +1,3 @@
 'ValidationSuite.validation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ValidationSuite.validation_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ValidationSuite.validation_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

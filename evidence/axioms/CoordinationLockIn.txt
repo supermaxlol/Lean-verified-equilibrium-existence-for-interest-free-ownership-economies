@@ -13,3 +13,5 @@
 'CoordinationLockIn.coordination_not_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CoordinationLockIn.stable_not_better' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CoordinationLockIn.coordination_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoordinationLockIn.two_equilibria_witness_1305' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoordinationLockIn.negative_drop_hlone_1305' depends on axioms: [propext, Classical.choice, Quot.sound]

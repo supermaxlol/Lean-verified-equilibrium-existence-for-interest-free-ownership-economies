@@ -3,3 +3,5 @@
 'CrraZeroState.EU0_mid' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CrraZeroState.crra_strictQC0' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CrraZeroState.crra_prices_unique0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrraZeroState.EU0_mid_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrraZeroState.EU0_mid_without_pos_weights_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

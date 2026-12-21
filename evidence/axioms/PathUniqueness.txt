@@ -5,3 +5,5 @@
 'PathUniqueness.unique_common' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PathUniqueness.date_unique_path' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PathUniqueness.unique_one_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathUniqueness.witness_unique_one_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathUniqueness.unique_one_period_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

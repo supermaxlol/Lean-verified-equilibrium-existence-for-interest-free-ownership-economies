@@ -77,7 +77,7 @@ Part VII: witness/NEGATIVE/composition/hollow per stage.
     formation dynamics, informal power, or measurement
     error; excluded parties bear no modelled cost.
 13. Translation and loss audit: no translation — untranslated
-    coexistence, debt, for the uncompiled 1961-1976 and
+    coexistence, debt, for the not-yet-built 1961-1976 and
     1986-1992 power waves; bridges to 1817/1871/1984/1985
     predicates are definitional composition on the same
     path, preserved, loss: none in-model, invented: the
@@ -107,8 +107,30 @@ Part VII: witness/NEGATIVE/composition/hollow per stage.
 Four tests: witness (A), dropped-hypothesis NEGATIVE (B),
 composition (C, named above), hollow audit (D) — all in the
 module. Counts 0 closed-conditional / 2 NEGATIVE-bounded /
-10 PARTIAL unchanged. No repo edit, push, merge, CI or publish.
+10 PARTIAL unchanged. Merged to main; not a tagged release.
 
 ## Rewire correction (2026-12-19, 7.4 V→IV)
 
-Supersedes every drafting-time statement above that a predecessor capstone was uncompiled, absent, undrafted or not imported, and every interface/rewire-owed statement for this wave. `AgendaAttentionPower1993` imports `InstitutionalPowerCapstone1992`; `PriorSocialInterface` is deleted and the 1992 headline composed as Stage 2000's final conjunct (`InstitutionalCapstone1992Headline`, proof the real 1992 theorem). Companion bridge at 1998: `Coalition` counterpower composed beside Stage 1988 `CoalitionCovers`/`coordinationCapacity`, bridged not identified (actor-membership threshold vs institutional pipeline coverage), with witness/NEGATIVE/hollow loss audit. PARTIAL, counts 0/2/10. Fields 5/8/11/13/15/18 of the 18-field specification are updated by this correction: composition is now by the named real capstone headlines, translation loss is as stated here, and changed statements are exactly the rewire legs named here. No label upgrade; no push, CI, merge or publish.
+Supersedes every drafting-time statement above that a predecessor capstone was not-yet-built, absent, undrafted or not imported, and every interface/rewire-owed statement for this wave. `AgendaAttentionPower1993` imports `InstitutionalPowerCapstone1992`; `PriorSocialInterface` is deleted and the 1992 headline composed as Stage 2000's final conjunct (`InstitutionalCapstone1992Headline`, proof the real 1992 theorem). Companion bridge at 1998: `Coalition` counterpower composed beside Stage 1988 `CoalitionCovers`/`coordinationCapacity`, bridged not identified (actor-membership threshold vs institutional pipeline coverage), with witness/NEGATIVE/hollow loss audit. PARTIAL, counts 0/2/10. Fields 5/8/11/13/15/18 of the 18-field specification are updated by this correction: composition is now by the named real capstone headlines, translation loss is as stated here, and changed statements are exactly the rewire legs named here. No label upgrade. Merged to main; not a tagged release.
+
+## Generalisation correction (2026-12-20, hollow-headline fix)
+
+Supersedes the headline/witness/NEGATIVE description in fields 5/9/10
+above. General headline `CulturalNormativePower1994_PARTIAL`: for any
+norm profile `p` (any holder), any accepted conduct `c` (`hacc`) and
+any sanctioned conduct `d` (`hsan`), under coherence `hcoh`, `c` is
+norm-accepted and not norm-sanctioned, `d` is norm-sanctioned and not
+norm-accepted, `c ≠ d` is derived, and the verdicts hold for every
+holder carrying the same lists. The closed conjunction is retained
+only as witness check
+`culturalNormativePower1994_canonical_check_PARTIAL`, now proved by
+applying the headline to the canonical profile plus the Stage 1817
+recognition composition leg (institutional validity without normative
+acceptance of distress sale; neither leg identified with the other).
+NEGATIVE `culturalNormativePower1994_general_NEGATIVE` (same holder/
+conducts): dropping `hcoh` puts distress sale on both lists (accepted
+and sanctioned, profile incoherent); dropping `hacc`/`hsan` (empty
+accepted/sanctioned list) removes the respective verdict. Hollow:
+`norm_not_supplied_hollow` unchanged, holder-irrelevance is a headline
+leg. PARTIAL unchanged: profile and coherence supplied; norm formation,
+whose values, and normative legitimacy OPEN. Counts 0/2/10 unchanged.

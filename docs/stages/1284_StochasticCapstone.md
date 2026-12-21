@@ -140,3 +140,18 @@ Boundaries mean leg now cites on-model grid reproduction failure. Scalar solvenc
 `no_complete_stochastic_claim` now cites zero labour failure, on-model grid failure, and escaping grid means.
 One expected solvency leg remains in `boundaries_m6`. A downstream file cites that exact leg.
 Status remains PARTIAL. No complete stochastic claim.
+
+## Backfill check
+
+Witness pair check: `capstone_witness` already applies the
+headline `stochastic_crra_capstone` by name, so no new
+witness was added. The existing NEGATIVE bundles did not
+drop a single named hypothesis with validity checked on
+the same model. New `hB_necessary_same_model` drops only
+the `hB` field of `Assumptions` at `B = -1` for the witness
+economies: validity holds at every date, the uniform bound
+fails since the cap is `5`, and the bounded-excess
+conclusion fails at that bound. Qualified `#print axioms`
+on the new theorem; 9 declarations. Status remains
+PARTIAL (assembly of PARTIAL stages); no complete
+stochastic claim is made.

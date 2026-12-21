@@ -959,6 +959,190 @@ theorem floor_sum_ge (p Z : O → S → ℝ) (e : S → S → ℝ)
   rw [Finset.sum_neg_distrib, hagg k s] at h
   exact h
 
+/-- Non-vacuity witness for `mantel_exact_floor`: one observation at the
+unit price `![3 / 5, 4 / 5]` with excess demand `![4, -3]` (Walras holds)
+and every endowment coordinate equal to `Mbd p Z`, which meets the
+consumer-specific floors by `floor_of_Mbd`. Every hypothesis is checked,
+the headline is applied, and the utilities and unique maximisers are
+exhibited at that endowment profile. -/
+theorem witness_mantel_exact_floor :
+    (∀ (k : Fin 1) (s : Fin 2), 0 < (fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5]) k s) ∧
+    (∀ k : Fin 1, ∑ s : Fin 2, (fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5]) k s ^ 2 = 1) ∧
+    Function.Injective (fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5]) ∧
+    (∀ k : Fin 1, dot ((fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5]) k)
+      ((fun _ : Fin 1 => ![(4 : ℝ), -3]) k) = 0) ∧
+    (∀ (i : Fin 2) (k : Fin 1) (s : Fin 2),
+      -mx (fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5])
+          (fun _ : Fin 1 => ![(4 : ℝ), -3]) i k s ≤
+        (fun _ _ : Fin 2 => Mbd (fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5])
+          (fun _ : Fin 1 => ![(4 : ℝ), -3])) i s) ∧
+    ∃ u : Fin 2 → (Fin 2 → ℝ) → ℝ,
+      (∀ i, Continuous (eu (u i)
+        ((fun _ _ : Fin 2 => Mbd (fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5])
+          (fun _ : Fin 1 => ![(4 : ℝ), -3])) i) 1)) ∧
+      (∀ i, ConcaveOn ℝ Set.univ (eu (u i)
+        ((fun _ _ : Fin 2 => Mbd (fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5])
+          (fun _ : Fin 1 => ![(4 : ℝ), -3])) i) 1)) ∧
+      (∀ i (y z : Fin 2 → ℝ), (∀ s, y s ≤ z s) → (∃ s, y s < z s) →
+        eu (u i) ((fun _ _ : Fin 2 => Mbd (fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5])
+          (fun _ : Fin 1 => ![(4 : ℝ), -3])) i) 1 y <
+        eu (u i) ((fun _ _ : Fin 2 => Mbd (fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5])
+          (fun _ : Fin 1 => ![(4 : ℝ), -3])) i) 1 z) ∧
+      (∀ (k : Fin 1) (s : Fin 2), ∑ i : Fin 2,
+        mx (fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5])
+          (fun _ : Fin 1 => ![(4 : ℝ), -3]) i k s =
+        (fun _ : Fin 1 => ![(4 : ℝ), -3]) k s) ∧
+      (∀ (i : Fin 2) (k : Fin 1) (s : Fin 2), 0 ≤
+        (fun _ _ : Fin 2 => Mbd (fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5])
+          (fun _ : Fin 1 => ![(4 : ℝ), -3])) i s +
+        mx (fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5])
+          (fun _ : Fin 1 => ![(4 : ℝ), -3]) i k s) ∧
+      (∀ (i : Fin 2) (k : Fin 1),
+        dot ((fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5]) k)
+          (fun s => (fun _ _ : Fin 2 => Mbd (fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5])
+              (fun _ : Fin 1 => ![(4 : ℝ), -3])) i s +
+            mx (fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5])
+              (fun _ : Fin 1 => ![(4 : ℝ), -3]) i k s) =
+        dot ((fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5]) k)
+          ((fun _ _ : Fin 2 => Mbd (fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5])
+            (fun _ : Fin 1 => ![(4 : ℝ), -3])) i)) ∧
+      (∀ (i : Fin 2) (k : Fin 1) (c : Fin 2 → ℝ),
+        dot ((fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5]) k) c ≤
+          dot ((fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5]) k)
+            ((fun _ _ : Fin 2 => Mbd (fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5])
+              (fun _ : Fin 1 => ![(4 : ℝ), -3])) i) →
+        c ≠ (fun s => (fun _ _ : Fin 2 => Mbd (fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5])
+              (fun _ : Fin 1 => ![(4 : ℝ), -3])) i s +
+            mx (fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5])
+              (fun _ : Fin 1 => ![(4 : ℝ), -3]) i k s) →
+        eu (u i) ((fun _ _ : Fin 2 => Mbd (fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5])
+            (fun _ : Fin 1 => ![(4 : ℝ), -3])) i) 1 c <
+        eu (u i) ((fun _ _ : Fin 2 => Mbd (fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5])
+            (fun _ : Fin 1 => ![(4 : ℝ), -3])) i) 1
+          (fun s => (fun _ _ : Fin 2 => Mbd (fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5])
+              (fun _ : Fin 1 => ![(4 : ℝ), -3])) i s +
+            mx (fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5])
+              (fun _ : Fin 1 => ![(4 : ℝ), -3]) i k s)) := by
+  have hp : ∀ (k : Fin 1) (s : Fin 2),
+      0 < (fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5]) k s :=
+    fun _ s => by fin_cases s <;> norm_num
+  have hunit : ∀ k : Fin 1,
+      ∑ s : Fin 2, (fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5]) k s ^ 2 = 1 :=
+    fun _ => by norm_num [Fin.sum_univ_two]
+  have hinj : Function.Injective (fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5]) :=
+    fun a b _ => Subsingleton.elim a b
+  have hW : ∀ k : Fin 1, dot ((fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5]) k)
+      ((fun _ : Fin 1 => ![(4 : ℝ), -3]) k) = 0 :=
+    fun _ => by norm_num [dot, Fin.sum_univ_two]
+  have hfloor : ∀ (i : Fin 2) (k : Fin 1) (s : Fin 2),
+      -mx (fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5])
+          (fun _ : Fin 1 => ![(4 : ℝ), -3]) i k s ≤
+        (fun _ _ : Fin 2 => Mbd (fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5])
+          (fun _ : Fin 1 => ![(4 : ℝ), -3])) i s :=
+    fun i k s => floor_of_Mbd _ _ hp hunit _ (fun i s => le_rfl) i k s
+  obtain ⟨u, hu⟩ := mantel_exact_floor (fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5])
+    hp hunit hinj (fun _ : Fin 1 => ![(4 : ℝ), -3]) hW
+  exact ⟨hp, hunit, hinj, hW, hfloor, u, hu _ hfloor⟩
+
+/-- NEGATIVE for `mantel_exact_floor`, dropping the named hypothesis
+`hW : ∀ k, dot (p k) (Z k) = 0` (Walras' law). The same unit price as the
+witness, but with excess demand `![4, 0]`, so `p · Z = 12 / 5 ≠ 0`,
+satisfies every other hypothesis, and the conclusion fails: aggregate
+excess demand `Z` together with each consumer exhausting its budget would
+force `p · Z = 0`, whatever the endowment floors. -/
+theorem mantel_exact_floor_NEGATIVE :
+    (∀ (k : Fin 1) (s : Fin 2), 0 < (fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5]) k s) ∧
+    (∀ k : Fin 1, ∑ s : Fin 2, (fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5]) k s ^ 2 = 1) ∧
+    Function.Injective (fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5]) ∧
+    ¬ (∀ k : Fin 1, dot ((fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5]) k)
+      ((fun _ : Fin 1 => ![(4 : ℝ), 0]) k) = 0) ∧
+    ¬ ∃ u : Fin 2 → (Fin 2 → ℝ) → ℝ,
+      ∀ e : Fin 2 → Fin 2 → ℝ,
+        (∀ (i : Fin 2) (k : Fin 1) (s : Fin 2),
+          -mx (fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5])
+            (fun _ : Fin 1 => ![(4 : ℝ), 0]) i k s ≤ e i s) →
+        (∀ i, Continuous (eu (u i) (e i) 1)) ∧
+        (∀ i, ConcaveOn ℝ Set.univ (eu (u i) (e i) 1)) ∧
+        (∀ i (y z : Fin 2 → ℝ), (∀ s, y s ≤ z s) → (∃ s, y s < z s) →
+          eu (u i) (e i) 1 y < eu (u i) (e i) 1 z) ∧
+        (∀ (k : Fin 1) (s : Fin 2), ∑ i : Fin 2,
+          mx (fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5])
+            (fun _ : Fin 1 => ![(4 : ℝ), 0]) i k s =
+          (fun _ : Fin 1 => ![(4 : ℝ), 0]) k s) ∧
+        (∀ (i : Fin 2) (k : Fin 1) (s : Fin 2), 0 ≤ e i s +
+          mx (fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5])
+            (fun _ : Fin 1 => ![(4 : ℝ), 0]) i k s) ∧
+        (∀ (i : Fin 2) (k : Fin 1),
+          dot ((fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5]) k)
+            (fun s => e i s + mx (fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5])
+              (fun _ : Fin 1 => ![(4 : ℝ), 0]) i k s) =
+          dot ((fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5]) k) (e i)) ∧
+        (∀ (i : Fin 2) (k : Fin 1) (c : Fin 2 → ℝ),
+          dot ((fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5]) k) c ≤
+            dot ((fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5]) k) (e i) →
+          c ≠ (fun s => e i s + mx (fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5])
+              (fun _ : Fin 1 => ![(4 : ℝ), 0]) i k s) →
+          eu (u i) (e i) 1 c < eu (u i) (e i) 1
+            (fun s => e i s + mx (fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5])
+              (fun _ : Fin 1 => ![(4 : ℝ), 0]) i k s)) := by
+  have hp : ∀ (k : Fin 1) (s : Fin 2),
+      0 < (fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5]) k s :=
+    fun _ s => by fin_cases s <;> norm_num
+  have hunit : ∀ k : Fin 1,
+      ∑ s : Fin 2, (fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5]) k s ^ 2 = 1 :=
+    fun _ => by norm_num [Fin.sum_univ_two]
+  refine ⟨hp, hunit, fun a b _ => Subsingleton.elim a b, fun h => ?_, fun h => ?_⟩
+  · have h0 := h 0
+    norm_num [dot, Fin.sum_univ_two] at h0
+  · obtain ⟨u, hu⟩ := h
+    obtain ⟨-, -, -, hagg, -, hbud, -⟩ := hu
+      (fun _ _ : Fin 2 => Mbd (fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5])
+        (fun _ : Fin 1 => ![(4 : ℝ), 0]))
+      (fun i k s => floor_of_Mbd _ _ hp hunit _ (fun i s => le_rfl) i k s)
+    have hdot : ∀ i : Fin 2,
+        dot ![(3 / 5 : ℝ), 4 / 5]
+          (mx (fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5])
+            (fun _ : Fin 1 => ![(4 : ℝ), 0]) i 0) = 0 := by
+      intro i
+      have hb := hbud i 0
+      have hexp : dot ![(3 / 5 : ℝ), 4 / 5]
+            (fun s => Mbd (fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5])
+                (fun _ : Fin 1 => ![(4 : ℝ), 0]) +
+              mx (fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5])
+                (fun _ : Fin 1 => ![(4 : ℝ), 0]) i 0 s) =
+          dot ![(3 / 5 : ℝ), 4 / 5]
+            (fun _ => Mbd (fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5])
+              (fun _ : Fin 1 => ![(4 : ℝ), 0])) +
+          dot ![(3 / 5 : ℝ), 4 / 5]
+            (mx (fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5])
+              (fun _ : Fin 1 => ![(4 : ℝ), 0]) i 0) := by
+        unfold dot
+        rw [← Finset.sum_add_distrib]
+        exact Finset.sum_congr rfl fun s _ => by ring
+      dsimp only at hb
+      rw [hexp] at hb
+      linarith
+    have hZ : ∀ s : Fin 2, ∑ i : Fin 2,
+        mx (fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5])
+          (fun _ : Fin 1 => ![(4 : ℝ), 0]) i 0 s = ![(4 : ℝ), 0] s := by
+      intro s
+      have h0 := hagg 0 s
+      simpa using h0
+    have hzero : dot ![(3 / 5 : ℝ), 4 / 5] ![(4 : ℝ), 0] = 0 := by
+      calc dot ![(3 / 5 : ℝ), 4 / 5] ![(4 : ℝ), 0]
+          = ∑ s : Fin 2, ![(3 / 5 : ℝ), 4 / 5] s * ∑ i : Fin 2,
+              mx (fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5])
+                (fun _ : Fin 1 => ![(4 : ℝ), 0]) i 0 s := by
+            unfold dot
+            exact Finset.sum_congr rfl fun s _ => by rw [hZ s]
+        _ = ∑ i : Fin 2, dot ![(3 / 5 : ℝ), 4 / 5]
+              (mx (fun _ : Fin 1 => ![(3 / 5 : ℝ), 4 / 5])
+                (fun _ : Fin 1 => ![(4 : ℝ), 0]) i 0) := by
+            simp only [dot, Finset.mul_sum]
+            exact Finset.sum_comm
+        _ = 0 := Finset.sum_eq_zero fun i _ => hdot i
+    norm_num [dot, Fin.sum_univ_two] at hzero
+
 end MantelExactFloor
 
 end
@@ -1007,3 +1191,5 @@ end
 #print axioms MantelExactFloor.mantel_exact_floor
 #print axioms MantelExactFloor.floor_of_Mbd
 #print axioms MantelExactFloor.floor_sum_ge
+#print axioms MantelExactFloor.witness_mantel_exact_floor
+#print axioms MantelExactFloor.mantel_exact_floor_NEGATIVE

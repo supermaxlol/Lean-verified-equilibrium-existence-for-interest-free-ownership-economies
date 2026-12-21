@@ -7,3 +7,5 @@
 'ThresholdRest.exists_rest_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThresholdRest.exists_rest_all_or_nothing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThresholdRest.two_rest_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThresholdRest.witness_exists_rest_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThresholdRest.exists_rest_threshold_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,1 +1,3 @@
 'EfficientIsOwnership.efficient_is_ownership' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EfficientIsOwnership.witness_efficient_is_ownership' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EfficientIsOwnership.efficient_is_ownership_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

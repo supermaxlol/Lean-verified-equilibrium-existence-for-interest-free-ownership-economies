@@ -102,8 +102,9 @@ the explicit forms make direct proofs shorter).
    with log demand and lie in the log best-response set.
 3. **`crraDemandBR` named as a definition** (design listed three
    definitions; the CRRA set needs a name for the membership
-   statement), keeping 13 declarations with the Stage 1238
-   composition theorem: 4 definitions, 9 theorems.
+   statement), keeping 15 declarations with the Stage 1238
+   composition theorem and the backfill pair below:
+   4 definitions, 11 theorems.
 4. **Price box bound to Stage 1238.** `PriceBox`/`Truncation` are
    imported and the binding is proved in
    `householdDemandBR_on_priceBox`: the headline box
@@ -147,3 +148,18 @@ wedge identity; transcription of the aggregate leg against Stage
 `Yp`, `ComputationalOwnershipEquilibrium.M`); `simpa using h.2`
 for the corner exclusion. Proofs are otherwise direct citations,
 `linarith`, and elementary arithmetic; no statement gaps known.
+
+## Backfill witness/NEGATIVE (not compiled)
+
+Check-first found NEGATIVEs but no concrete witness applying a
+headline by name, so one pair was added, additions only:
+`householdDemandBR_singleton_witness` applies
+`householdDemandBR_singleton_continuous` at `θ = 1 / 2`, price
+box `Set.Icc 1 2`, `p = e = 1` (singleton, budget exhaustion,
+compute spending); `householdDemandBR_full_taste_NEGATIVE` is
+the same price/expenditure model dropping the named hypothesis
+`hθ1 : θ < 1` (`θ = 1`: best response empty, not the singleton).
+Corrected count: 15 declarations (4 definitions, 11 theorems),
+15 `#print axioms` lines. Status remains PARTIAL; no label
+upgrade. These additions were not compiled in this round; the
+CI verdict is still owed.

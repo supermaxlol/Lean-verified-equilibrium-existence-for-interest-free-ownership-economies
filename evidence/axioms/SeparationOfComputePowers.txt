@@ -1,7 +1,9 @@
 'SeparationOfComputePowers.Powers' depends on axioms: [propext, Quot.sound]
 'SeparationOfComputePowers.Separated' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SeparationOfComputePowers.briberyCost' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SeparationOfComputePowers.separated_assignment_consequences_and_gate_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeparationOfComputePowers.separated_assignment_consequences_and_gate_legs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'SeparationOfComputePowers.coincidence_costs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SeparationOfComputePowers.separation_cost_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SeparationOfComputePowers.acceptance_tests_wave9' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -9,3 +11,9 @@
 'SeparationOfComputePowers.regressions' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SeparationOfComputePowers.boundaries_wave9' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SeparationOfComputePowers.separation_not_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeparationOfComputePowers.witness_separated_assignment_backfill' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SeparationOfComputePowers.negative_separated_assignment_without_hsep_backfill' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

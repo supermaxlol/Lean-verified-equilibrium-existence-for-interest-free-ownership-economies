@@ -282,6 +282,50 @@ theorem constant_service_pos {β c : ℝ} (hβ0 : 0 < β) (hβ1 : β < 1) (hc : 
     0 < β * c / (1 - β) :=
   div_pos (mul_pos hβ0 hc) (by linarith)
 
+/-- Concrete witness applying `fiat_zero` by name: one household (`Fin 1`)
+with discount factors `Q_t = (1 / 2)^t`, holdings `1` at every date, fixed
+stock `M = 1 > 0`, and the zero price path, which meets `Prices` and its
+transversality condition. The conclusion is `p_t = 0` at every date. -/
+theorem witness_fiat_zero :
+    FiatNoBubble.Prices (fun t : ℕ => (1 / 2 : ℝ) ^ t) (fun _ : ℕ => (0 : ℝ))
+        (fun _ : ℕ => (0 : ℝ)) ∧
+      (∑ _i : Fin 1, (1 : ℝ)) = 1 ∧
+      ∀ t : ℕ, (fun _ : ℕ => (0 : ℝ)) t = 0 := by
+  refine ⟨fun t : ℕ => by simp, by simp, fun t : ℕ => ?_⟩
+  exact fiat_zero (fun _ : Fin 1 => fun t : ℕ => (1 / 2 : ℝ) ^ t) (fun _ : ℕ => (0 : ℝ))
+    (fun _ : Fin 1 => fun _ : ℕ => (1 : ℝ)) (M := 1) (by norm_num)
+    (fun _i : Fin 1 => fun t : ℕ => pow_pos (by norm_num) t)
+    (fun _i : Fin 1 => fun t : ℕ => by simp)
+    (fun _t : ℕ => by simp)
+    (fun _i : Fin 1 => by simp) t
+
+/-- NEGATIVE for `fiat_zero`, dropping the single named hypothesis `hT`
+(the household transversality condition): the same one-household model
+with `Q_t = (1 / 2)^t`, holdings `1`, stock `M = 1`, but the Euler path
+`p_t = 2^t` from `euler_path`. It meets `Prices`, its initial price is
+`1 ≠ 0`, and transversality fails since `Q_t p_t * 1 = 1` at every date,
+so the zero-value conclusion fails without `hT`. -/
+theorem fiat_zero_NEGATIVE_dropping_hT :
+    FiatNoBubble.Prices (fun t : ℕ => (1 / 2 : ℝ) ^ t) (fun t : ℕ => (2 : ℝ) ^ t)
+        (fun _ : ℕ => (0 : ℝ)) ∧
+      (fun t : ℕ => (2 : ℝ) ^ t) 0 ≠ 0 ∧
+      ¬ Tendsto (fun t : ℕ => (1 / 2 : ℝ) ^ t * (2 : ℝ) ^ t * 1) atTop (𝓝 0) := by
+  refine ⟨?_, by norm_num, ?_⟩
+  · have he : (fun t : ℕ => (2 : ℝ) ^ t) =
+        fun t : ℕ => (1 : ℝ) * ((1 / 2 : ℝ)⁻¹) ^ t := by
+      funext t
+      rw [show ((1 / 2 : ℝ)⁻¹) = 2 by norm_num, one_mul]
+    rw [he]
+    exact euler_path (by norm_num)
+  · intro hT
+    have heq : (fun t : ℕ => (1 / 2 : ℝ) ^ t * (2 : ℝ) ^ t * 1) =
+        fun _ : ℕ => (1 : ℝ) := by
+      funext t
+      rw [mul_one, ← mul_pow]
+      norm_num
+    rw [heq] at hT
+    exact one_ne_zero (tendsto_nhds_unique tendsto_const_nhds hT)
+
 end FiatNoBubble
 
 end
@@ -300,3 +344,5 @@ end
 #print axioms FiatNoBubble.service_exists
 #print axioms FiatNoBubble.constant_service
 #print axioms FiatNoBubble.constant_service_pos
+#print axioms FiatNoBubble.witness_fiat_zero
+#print axioms FiatNoBubble.fiat_zero_NEGATIVE_dropping_hT

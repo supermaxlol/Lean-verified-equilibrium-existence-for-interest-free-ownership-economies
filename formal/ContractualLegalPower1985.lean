@@ -42,8 +42,8 @@ introduced.
 over supplied recognition, facility list and matrix; legal
 validity in any real jurisdiction, contract formation, consent
 and normative legitimacy are OPEN. Counts 0 closed-conditional /
-2 NEGATIVE-bounded / 10 PARTIAL unchanged. No repo edit, push,
-merge, CI or publish.
+2 NEGATIVE-bounded / 10 PARTIAL unchanged. Merged to main;
+not a tagged release.
 -/
 
 namespace InstitutionalPower

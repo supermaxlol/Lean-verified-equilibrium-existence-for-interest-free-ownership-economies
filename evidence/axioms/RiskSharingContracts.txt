@@ -6,3 +6,9 @@
 'RiskSharingContracts.reserve_floor_capacity_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RiskSharingContracts.integrated_nonlinear_dominates_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RiskSharingContracts.integrated_risk_sharing_package' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskSharingContracts.no_unbacked_safe_payoff_above_min_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RiskSharingContracts.no_unbacked_safe_payoff_above_min_negative_drop_hlt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

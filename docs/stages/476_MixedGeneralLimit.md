@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/MixedGeneralLimit.lean`](../../formal/MixedGeneralLimit.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 9 clean audits, no sorryAx).
+File: [`formal/MixedGeneralLimit.lean`](../../formal/MixedGeneralLimit.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 11 clean audits, no sorryAx).
 
 ## Setup
 Under a mixed payout rule household `i` keeps `k_i = lam + (1 − lam)x_i` of what its contribution produces (463) and contributes `g(k_i)`. Stages 463–464 treated linear `g`; 467/473 and 468/474 treated risk aversion and power costs only for `lam = 0`. `Admissible g lam`: `0 < lam ≤ 1` and, on `[lam, 1]`, `g > 0`, `g` nondecreasing, `g(k)/k` nonincreasing.
@@ -21,3 +21,8 @@ Any positive contributor share `lam` equalises ownership in the limit for a broa
 ## Open
 - Power costs with `r > 1` and risk aversion with `v > κ` when `lam > 0` (partly closed by 479).
 - Rates of convergence for non-linear `g`.
+
+## Witness/NEGATIVE backfill
+- `share_tendsto_witness`: power response `g k = (1 * k) ^ (1/2)`, `lam = 1/2`, `u = ![1, 3]`; admissibility composed from `power_admissible`, then `share_tendsto` applied.
+- `share_tendsto_NEGATIVE`: same `lam`/`u` with named `Admissible.pos` dropped at `g = 0` (other admissibility fields retained); holdings frozen, share stays `1/4`, not `1/2`.
+- Composition: imported `HoldingsFeedback.x` and this stage's `gstep`; rates remain OPEN as above.

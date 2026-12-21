@@ -7,3 +7,5 @@
 'MoneyCycles.two_cycle_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MoneyCycles.example_stat' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MoneyCycles.example_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MoneyCycles.witness_two_cycle_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MoneyCycles.two_cycle_exists_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

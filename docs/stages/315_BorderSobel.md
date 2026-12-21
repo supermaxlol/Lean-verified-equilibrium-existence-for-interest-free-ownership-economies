@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-Lean 4.35 + Mathlib. 11 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
+Lean 4.35 + Mathlib. 13 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 File: `formal/BorderSobel.lean`.
 
 ## Setting
@@ -27,3 +27,8 @@ The audit schedule is optimal **for a given repayment schedule `R`**. The joint 
 under the lender's break-even constraint (the full Border–Sobel program, including their result that
 the optimal `R` is weakly increasing) is **not** proved. Commitment to audit and a collectable maximal
 penalty are assumed. With a bounded penalty, see stage 313.
+
+## Witness and NEGATIVE (four tests)
+- `astar_lt_one_witness`: outputs `2`/`4`, repayments `1`/`2`, strict residual in both states. The headline is applied at report `0`.
+- `astar_lt_one_NEGATIVE_without_hR`: repayments `1`/`4` drop `hR` (full surrender in the high state); the audit need at report `0` is `1`, so `astar` is not below `1`.
+- OPEN: `ic_iff`/`cost_min` still have no named witness/NEGATIVE pair, and the joint optimisation over `R` remains unproved as stated in the limits.

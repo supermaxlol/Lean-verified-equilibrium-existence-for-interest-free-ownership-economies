@@ -11,23 +11,53 @@
 'ComparativeConstitutionalEconomics.claimsReduction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComparativeConstitutionalEconomics.blockingThresholdOf' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComparativeConstitutionalEconomics.witnessSystem' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComparativeConstitutionalEconomics.floor_and_prorata_tradeoff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComparativeConstitutionalEconomics.ownership_distribution_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComparativeConstitutionalEconomics.floor_and_prorata_tradeoff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComparativeConstitutionalEconomics.ownership_distribution_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'ComparativeConstitutionalEconomics.concentration_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComparativeConstitutionalEconomics.quota_and_decisiveness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComparativeConstitutionalEconomics.amendment_and_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComparativeConstitutionalEconomics.participation_and_incentives' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComparativeConstitutionalEconomics.output_investment_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComparativeConstitutionalEconomics.downside_and_claims_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComparativeConstitutionalEconomics.broad_income_distribution' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComparativeConstitutionalEconomics.dominance_and_tradeoff_constitutions' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComparativeConstitutionalEconomics.joint_constitutional_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComparativeConstitutionalEconomics.scale_and_units_constitutional' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComparativeConstitutionalEconomics.comparative_constitutional_economics' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComparativeConstitutionalEconomics.single_holder_decisive_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComparativeConstitutionalEconomics.amendment_quota_one_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComparativeConstitutionalEconomics.floor_weight_one_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComparativeConstitutionalEconomics.output_gain_broad_loss_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComparativeConstitutionalEconomics.cited_constitutional_legs_beside_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComparativeConstitutionalEconomics.participation_and_incentives' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComparativeConstitutionalEconomics.output_investment_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComparativeConstitutionalEconomics.downside_and_claims_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComparativeConstitutionalEconomics.broad_income_distribution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComparativeConstitutionalEconomics.dominance_and_tradeoff_constitutions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComparativeConstitutionalEconomics.joint_constitutional_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComparativeConstitutionalEconomics.scale_and_units_constitutional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComparativeConstitutionalEconomics.comparative_constitutional_economics' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComparativeConstitutionalEconomics.single_holder_decisive_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComparativeConstitutionalEconomics.amendment_quota_one_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComparativeConstitutionalEconomics.floor_weight_one_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComparativeConstitutionalEconomics.output_gain_broad_loss_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComparativeConstitutionalEconomics.cited_constitutional_legs_beside_headline' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'ComparativeConstitutionalEconomics.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComparativeConstitutionalEconomics.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

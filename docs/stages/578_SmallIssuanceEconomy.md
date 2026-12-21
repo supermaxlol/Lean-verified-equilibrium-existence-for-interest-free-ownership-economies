@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/SmallIssuanceEconomy.lean`](../../formal/SmallIssuanceEconomy.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx; 6 linter warnings, not errors).
+File: [`formal/SmallIssuanceEconomy.lean`](../../formal/SmallIssuanceEconomy.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 5 clean audits, no sorryAx; 6 linter warnings, not errors).
 
 Label: **proved**, under the assumptions below.
 
@@ -22,3 +22,28 @@ both bookkeeping links of stage 573 closed).
     `x0 ≥ 0` not all zero) there is `c̄ > 0` such that for every issuance coefficient `c ∈ [0, c̄)` any two
     equilibria with positive prices have the same return path `rho (rr γ Q)` on `0..N`. Stage 569's normal
     form has `b̂, π̂` independent of `c` and `ē = (gσ/(1+g)/a)·c`, so (3) applies.
+
+## Witnesses and NEGATIVE
+
+Witness: `unique_small_household_witness`.
+Two households have patience `1` and `2`. Weights are `1` and `1`.
+The horizon is `2` and `p = 2`.
+Every headline hypothesis is checked. The headline is then applied.
+
+Witness: `unique_small_issuance_economy_witness`.
+Growth is `1`. The payout share is `1 / 2`. Risk aversion is `2`.
+Patience values are `1` and `2`. Initial holdings are `1` and `1`.
+The horizon is `2`.
+Every headline hypothesis is checked. The headline is then applied.
+
+NEGATIVE: `unique_small_household_NEGATIVE`.
+This drops the hypothesis `hp : 1 < p` and sets `p = 1 / 2`.
+One household has patience `1` and weight `5 / 2`.
+The horizon is `1` and issuance is `0`.
+Solutions with `ρ 1 = 4` and `ρ 1 = 1 / 4` both solve the system.
+So uniqueness fails.
+
+Limits: the witnesses are uniqueness statements only; no equilibrium or
+solution path is exhibited, and no explicit `ē`/`cmax` value is computed.
+The NEGATIVE drops `hp` at `p = 1 / 2` in a one-household, horizon-`1`
+system; it does not show `hp` is necessary at other parameters.

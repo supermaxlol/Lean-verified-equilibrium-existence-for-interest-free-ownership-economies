@@ -72,6 +72,11 @@ replacement split.
   the goods corner is `(Rg - Rc) * (1 - s) * F` and against the compute corner
   `(Rc - Rg) * s * F`: return gap times misallocated saving, signed.
 
+* `portfolio_optimal_witness`: the headline applied by name at
+  equalised returns `1` with funds `2`, both sides of the iff inhabited.
+  `portfolio_optimal_NEGATIVE_dropping_hF` (NEGATIVE): the same
+  equalised returns with funds `0`, dropping only `hF`; the iff fails.
+
 **Built on.** Stage 1173 (`Funding`, `Fundable`, `replacement_funded_iff`,
 `distribution_crowds_out`), Stage 1126 (`cashFlow`, `owner_return`, `claims_conserve`),
 Stage 1144 (`dividends_by_share`), Stage 1148 (`Register`, `claims_reconcile`), Stage
@@ -375,6 +380,47 @@ theorem supplied_allocation_suboptimal {Rg Rc F s : ℝ}
       mul_pos (mul_pos (by linarith) (by linarith)) hF
     linarith
 
+
+/-- **Non-vacuity witness for `portfolio_optimal`.** At `A = K = L = C =
+1`, `α = 1 / 4`, `γ = 1 / 2`, `δ = δc = 1 / 4`, `p = 1 / 4`, `q = 1`,
+the goods gross return and the compute gross return both equal `1`, so
+an interior allocation of funds `F = 2` is optimal and the headline
+iff holds with both sides inhabited. The headline is applied by name
+at these explicit parameters. -/
+theorem portfolio_optimal_witness :
+    (∃ x, 0 < x ∧ x < 2 ∧ ∀ y, 0 ≤ y → y ≤ 2 →
+        portfolioValue (PartialDepreciationHouseholdSaving.grossReturn 1 (1 / 4) (1 / 2) (1 / 4) 1 1 1) (computeReturn (1 / 4) (1 / 4) 1) 2 y
+          ≤ portfolioValue (PartialDepreciationHouseholdSaving.grossReturn 1 (1 / 4) (1 / 2) (1 / 4) 1 1 1) (computeReturn (1 / 4) (1 / 4) 1) 2 x) ∧
+      PartialDepreciationHouseholdSaving.grossReturn 1 (1 / 4) (1 / 2) (1 / 4) 1 1 1 = computeReturn (1 / 4) (1 / 4) 1 ∧
+      ((∃ x, 0 < x ∧ x < 2 ∧ ∀ y, 0 ≤ y → y ≤ 2 →
+        portfolioValue (PartialDepreciationHouseholdSaving.grossReturn 1 (1 / 4) (1 / 2) (1 / 4) 1 1 1) (computeReturn (1 / 4) (1 / 4) 1) 2 y
+          ≤ portfolioValue (PartialDepreciationHouseholdSaving.grossReturn 1 (1 / 4) (1 / 2) (1 / 4) 1 1 1) (computeReturn (1 / 4) (1 / 4) 1) 2 x) ↔ PartialDepreciationHouseholdSaving.grossReturn 1 (1 / 4) (1 / 2) (1 / 4) 1 1 1 = computeReturn (1 / 4) (1 / 4) 1) := by
+  have heq : PartialDepreciationHouseholdSaving.grossReturn 1 (1 / 4) (1 / 2) (1 / 4) 1 1 1 = computeReturn (1 / 4) (1 / 4) 1 := by
+    unfold PartialDepreciationHouseholdSaving.grossReturn computeReturn
+      ComputeAugmentedProduction.rentC
+    norm_num [Real.one_rpow]
+  have hiff := portfolio_optimal 1 (1 / 4) (1 / 2) (1 / 4) 1 1 1
+    (1 / 4) (1 / 4) 1 2 (by norm_num)
+  exact ⟨hiff.2 heq, heq, hiff⟩
+
+/-- **NEGATIVE: `portfolio_optimal` needs `hF`.** The same returns as
+`portfolio_optimal_witness`, still equalised, with funds `F = 0`: only
+the named hypothesis `hF : 0 < F` fails. The headline iff then fails,
+since return equalisation still holds but no allocation satisfies
+`0 < x < 0`. -/
+theorem portfolio_optimal_NEGATIVE_dropping_hF :
+    ¬ (0 : ℝ) < 0 ∧ PartialDepreciationHouseholdSaving.grossReturn 1 (1 / 4) (1 / 2) (1 / 4) 1 1 1 = computeReturn (1 / 4) (1 / 4) 1 ∧
+      ¬ ((∃ x, 0 < x ∧ x < 0 ∧ ∀ y, 0 ≤ y → y ≤ 0 →
+        portfolioValue (PartialDepreciationHouseholdSaving.grossReturn 1 (1 / 4) (1 / 2) (1 / 4) 1 1 1) (computeReturn (1 / 4) (1 / 4) 1) 0 y
+          ≤ portfolioValue (PartialDepreciationHouseholdSaving.grossReturn 1 (1 / 4) (1 / 2) (1 / 4) 1 1 1) (computeReturn (1 / 4) (1 / 4) 1) 0 x) ↔ PartialDepreciationHouseholdSaving.grossReturn 1 (1 / 4) (1 / 2) (1 / 4) 1 1 1 = computeReturn (1 / 4) (1 / 4) 1) := by
+  have heq : PartialDepreciationHouseholdSaving.grossReturn 1 (1 / 4) (1 / 2) (1 / 4) 1 1 1 = computeReturn (1 / 4) (1 / 4) 1 := by
+    unfold PartialDepreciationHouseholdSaving.grossReturn computeReturn
+      ComputeAugmentedProduction.rentC
+    norm_num [Real.one_rpow]
+  refine ⟨by norm_num, heq, fun hiff => ?_⟩
+  obtain ⟨x, hx0, hxF, -⟩ := hiff.2 heq
+  linarith
+
 end HouseholdPortfolioComputeEquilibrium
 
 #print axioms HouseholdPortfolioComputeEquilibrium.computeReturn
@@ -388,3 +434,5 @@ end HouseholdPortfolioComputeEquilibrium
 #print axioms HouseholdPortfolioComputeEquilibrium.claims_reconcile_portfolio
 #print axioms HouseholdPortfolioComputeEquilibrium.stationary_portfolio
 #print axioms HouseholdPortfolioComputeEquilibrium.supplied_allocation_suboptimal
+#print axioms HouseholdPortfolioComputeEquilibrium.portfolio_optimal_witness
+#print axioms HouseholdPortfolioComputeEquilibrium.portfolio_optimal_NEGATIVE_dropping_hF

@@ -1,6 +1,6 @@
 # Stage 1012: EnterpriseInvest (enterprise production and investment financed by issuing ownership)
 
-File: [`formal/EnterpriseInvest.lean`](../../formal/EnterpriseInvest.lean) (25 audited declarations; imports Mathlib, `HouseholdState`, `VotedPricedIssuance`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/EnterpriseInvest.lean`](../../formal/EnterpriseInvest.lean) (32 audited declarations; imports Mathlib, `HouseholdState`, `VotedPricedIssuance`). Count corrected in this round (the note previously said 25, which did not match the 32 `#print axioms` lines in the formal file); no formal change was made in this round, and there is no new compile or CI verdict in evidence for this note correction.
 
 Result: **PROVED** for the claims below.
 
@@ -30,6 +30,16 @@ factor prices `r`, `w` is `π(K, L) = Y - r K - w L`.
 outstanding normalised to one, it sells `γ = I / V_0` new units (`issueRate`), all for money
 (`λ = 1` in Stage 884). Households bid `b_h ≥ 0` with `Σ b = I`.
 
+* `Finances δ K I γ`, the financing equation `(1 - δ) K γ = I` with no division:
+  `eq_issueRate_iff` (for `δ < 1`, `K > 0`, it holds exactly when `γ = issueRate δ K I`),
+  `finances_issueRate`, `finances_unique` (at most one `γ` for `δ ≠ 1`, `K ≠ 0`), and
+  `finances_delta_one_NEGATIVE` / `full_depreciation_financing_NEGATIVE` (at `δ = 1` no `γ`
+  finances nonzero `I`).
+* `finances_witness`: concrete witness applying `eq_issueRate_iff` at `δ = 1 / 2`, `K = 4`,
+  `I = 6`, `γ = 3`. `eq_issueRate_NEGATIVE_dropping_delta_lt_one`: the pre-existing NEGATIVE
+  dropping `δ < 1` at `δ = 1`, `K = 4`, `I = 6`, `γ = 0`; note its mechanism is the Lean
+  division-by-zero value of the quotient at `δ = 1`, flagged here rather than replaced in this
+  round.
 * `raised`: units sold at `V_0` each raise `I`.
 * `fair_price`: Stage 884's clearing price is `V_0`.
 * `value_after`: value after the sale is `K'`.

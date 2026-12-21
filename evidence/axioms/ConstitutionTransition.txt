@@ -5,3 +5,5 @@
 'ConstitutionTransition.persistent_gap_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ConstitutionTransition.phase_in' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ConstitutionTransition.constitution_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstitutionTransition.phase_in_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstitutionTransition.phase_in_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

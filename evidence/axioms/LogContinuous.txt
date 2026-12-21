@@ -6,3 +6,5 @@
 'LogContinuous.coef_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogContinuous.value_iteration' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogContinuous.unique_hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogContinuous.value_iteration_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogContinuous.bound_without_beta_lt_one_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

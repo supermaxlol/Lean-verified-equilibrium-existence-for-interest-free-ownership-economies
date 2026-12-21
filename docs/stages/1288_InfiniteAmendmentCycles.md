@@ -91,3 +91,21 @@ weighted median and channel acyclicity.
   `UnequalPatienceComputeGE.sharePath` resolves transitively via
   ComputeConstitutionalAmendments.
 - Manifest/lakefile/axiom-log entries follow CI confirmation.
+
+## Backfill NEGATIVE
+
+Check-first: the witness was already present —
+`infinite_cycles_witness` applies the principal NEGATIVE
+`cycle_is_stationary_equilibrium` by name at `β = 1/2`. No
+landed NEGATIVE dropped one named hypothesis of that theorem
+in the same model, so added
+`cycle_equilibrium_beta_one_NEGATIVE`: same Fin 3 cycle data,
+dropping only `hβ1 : β < 1` at `β = 1` with `hβ` still
+holding. The equilibrium leg fails outright there — no mixed
+stationary voting equilibrium exists on this data at `β = 1`
+(Stage 1287 `mixed_stationary_equilibrium_beta_one_NEGATIVE`,
+applied by name) — while `cyclePath` still never settles.
+Corrected count: 18 declarations (2 definitions, 16
+theorems), superseding the 17 recorded above. Label remains
+PARTIAL with principal theorem NEGATIVE; no upgrade. Not
+compiled in this round; CI is the verdict.

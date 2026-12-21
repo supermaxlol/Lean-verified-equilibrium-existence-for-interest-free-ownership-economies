@@ -40,3 +40,5 @@ Plan read full verbatim (FULL_PLAN_1813_1880_RECOVERED.md Phase J, lines
 16. Empirical claim made: none — no empirical claim made.
 17. Representational-adequacy requirements: adequacy would require an adopting system's actual representation, ballots, limits, vetoes, capacities and capture channels showing the named distinctions; revision trigger is evidence a stage distinction cannot represent a real mechanism state. No falsifier invented for in-model results.
 18. Changed statements: programme-level restatement — superseded index-based stage 1880 topic replaced by recovered-plan Phase J objective; label PARTIAL retained, no upgrade. Baseline 2026-12-19.
+
+Correction (fix brief): Proposal A equals supplied witness policy. No joint transition or capture-margin iff proved. Several claimed legs absent.

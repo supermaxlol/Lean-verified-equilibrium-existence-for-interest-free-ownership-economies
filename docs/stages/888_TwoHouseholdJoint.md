@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/TwoHouseholdJoint.lean`](../../formal/TwoHouseholdJoint.lean) (15 audited declarations; imports Mathlib, `GrantSaving`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/TwoHouseholdJoint.lean`](../../formal/TwoHouseholdJoint.lean) (17 audited declarations; imports Mathlib, `GrantSaving`). This backfill edit was not compiled and no CI verdict for it is in evidence.
 
 Stage 885 proved that the joint saving-and-issuance map has a resting share distribution, by
 Brouwer. It did not prove that the point is unique or that the path reaches it. Here we prove
@@ -24,3 +24,9 @@ Let `x` be household 1's share. One date of the joint path sends `x` to
 ## Not claimed
 
 Three or more households; the speed of convergence.
+
+## Witness and NEGATIVE
+
+- `path_converges_unique_witness` applies `path_converges_unique` by name at `γ = 1`, `λ = 1 / 2`, `b₁ = 1 / 4`, `b₂ = 1 / 2`: one resting share in `[0, 1]` reached from every start.
+- `path_converges_unique_NEGATIVE` drops the single named hypothesis `hl1` (`lam < 1`): the same model with `λ = 1`. With no equal grant the path from `0` stays at `0` and the path from `1` stays at `1`, so no single resting share is reached from every start.
+- Label mismatch flagged: the formal header states no PROVED/PARTIAL label, while this note keeps PROVED. The label is not upgraded.

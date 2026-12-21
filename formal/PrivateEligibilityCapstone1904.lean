@@ -48,7 +48,7 @@ against the abstract tag interface; a concrete proof system and
 discharged error bounds are OPEN, and the Stage 1896 registry
 entries remain assumed/open. Counts
 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL
-unchanged. No repo edit, push, merge or publish.
+unchanged. Merged to main; not a tagged release.
 -/
 
 namespace PrivateEligibility

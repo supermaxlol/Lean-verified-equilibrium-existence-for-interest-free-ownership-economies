@@ -24,7 +24,7 @@ through the Stage 1897 capstone imports and bridges (1897/1901/1902/
 1903, composed at 1904), inherited through the chain.
 
 **Status: PARTIAL (conditional crypto).** Counts 0/2/10
-unchanged. No repo edit, push, merge or publish.
+unchanged. Merged to main; not a tagged release.
 -/
 
 namespace PrivateEligibility

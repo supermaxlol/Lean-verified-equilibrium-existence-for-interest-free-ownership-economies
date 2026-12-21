@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/ClosedLoop.lean`](../../formal/ClosedLoop.lean) (1 audited declarations; imports Mathlib, `ConstrainedJointState`, `DepreciationWage`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/ClosedLoop.lean`](../../formal/ClosedLoop.lean) (3 audited declarations; imports Mathlib, `ConstrainedJointState`, `DepreciationWage`). Status: **compiled** for the original declarations (0 errors, 0 warnings, standard axioms only, no sorryAx); the backfill witness and NEGATIVE below are added but not yet compiled.
 
 This stage puts the stationary pieces on one statement, with nothing about prices or incomes
 supplied from outside. Fix technology `Y = A K^α`, wear `δ ≥ 0` (economically `δ ≤ 1`; see Stage 922), patience `β_i`, and an issuance
@@ -27,6 +27,8 @@ part of the loop is derived inside the model at the stationary state.
 
 Wages and issuance are kept apart: wages are paid from output, issuance only allocates ownership
 claims, and neither creates resources. The resource identities above hold at the stationary state.
+
+Backfill (not yet compiled): `witness_closed_loop` applies `closed_loop` at `α = 1 / 2`, `A = 1`, `δ = 0`, `γ = 1`, `lam = 1 / 2`, two households with patience `1 / 2`, starting shares `![1, 0]`; `closed_loop_NEGATIVE` drops the named hypothesis `hi0` (`0 < s0 i0`) with starting shares `![0, 1]`, where after one date the holder has only the grant part `1 / 8`, not the stationary `7 / 8`.
 
 ## Not claimed
 

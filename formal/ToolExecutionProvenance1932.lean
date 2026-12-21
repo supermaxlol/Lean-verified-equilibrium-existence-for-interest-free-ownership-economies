@@ -18,8 +18,8 @@ under a fresh nonce fails the opening. Recording a tool output does
 not establish the tool computed correctly (NEGATIVE); tool identity
 governance and side-effect auditing are OPEN.
 
-**Status: PARTIAL.** Counts 0/2/10 unchanged. No repo edit, push,
-merge, CI or publish.
+**Status: PARTIAL.** Counts 0/2/10 unchanged. Merged to main;
+not a tagged release.
 -/
 
 namespace VerifiableAI
@@ -52,7 +52,7 @@ def canonicalToolCall : ToolCall :=
 commitment, its input is the composed Wave VI dot product and its
 output the executed output; a tampered return value, a fresh nonce
 (replay) and a substituted tool each fail the opening. -/
-theorem toolExecutionProvenance1932_PARTIAL :
+theorem toolExecutionProvenance1932_canonical_check_PARTIAL :
     verifyToolCallOpening (toolCallCommitment canonicalToolCall)
         canonicalToolCall = true ∧
     canonicalToolCall.inputCode =
@@ -106,7 +106,7 @@ theorem tool_call_not_supplied_hollow :
       toolCallCommitment { canonicalToolCall with outputValue := 6 } := by
   decide
 
-#print axioms VerifiableAI.toolExecutionProvenance1932_PARTIAL
+#print axioms VerifiableAI.toolExecutionProvenance1932_canonical_check_PARTIAL
 #print axioms VerifiableAI.tool_record_not_correctness_NEGATIVE
 #print axioms VerifiableAI.witness_1932
 

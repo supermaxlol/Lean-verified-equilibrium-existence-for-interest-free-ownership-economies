@@ -10,3 +10,5 @@
 'DerivedNeutrality.optimal_demand_ownership_neutral' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DerivedNeutrality.optimal_clearing_neutral' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DerivedNeutrality.optimal_consumption_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DerivedNeutrality.stage352_witness_optimal_demand_ownership_neutral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DerivedNeutrality.stage352_negative_drop_hθ'' depends on axioms: [propext, Classical.choice, Quot.sound]

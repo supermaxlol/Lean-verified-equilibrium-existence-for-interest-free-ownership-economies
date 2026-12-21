@@ -430,6 +430,36 @@ theorem correlation_not_hedge_by_default :
     simp [Fintype.sum_prod_type, Fin.sum_univ_two]
   all_goals norm_num
 
+/-- **Witness for `marginalL_stochastic`.** The headline marginal-kernel
+result applied by name on `Fin 2 × Fin 2` at weighting law
+`ν = ![1 / 2, 1 / 2]` and constant joint kernel `P = fun _ _ => 1 / 4`. -/
+theorem witness_marginalL_stochastic :
+    StochasticEconomy.Stochastic
+      (marginalL (S := Fin 2) (T := Fin 2) ![1 / 2, 1 / 2]
+        (fun _ _ => 1 / 4)) :=
+  marginalL_stochastic (S := Fin 2) (T := Fin 2)
+    (ν := ![1 / 2, 1 / 2]) (P := fun _ _ => 1 / 4)
+    ⟨fun s => by
+      fin_cases s
+      · norm_num
+      · norm_num,
+     by norm_num [Fin.sum_univ_two]⟩
+    ⟨fun _ _ => by norm_num,
+     fun _ => by norm_num [Fintype.sum_prod_type, Fin.sum_univ_two]⟩
+
+/-- **NEGATIVE for `marginalL_stochastic`, dropping `hν`.** Same joint
+kernel `P = fun _ _ => 1 / 4` as `witness_marginalL_stochastic`, but
+weighting weights `ν = ![1, 1]`, which are not a law, so only the named
+hypothesis `hν : MarkovStationary.Law ν` fails. The marginal kernel's
+rows then sum to `2`, so it is not stochastic. -/
+theorem marginalL_stochastic_NEGATIVE_dropping_hν :
+    ¬ StochasticEconomy.Stochastic
+      (marginalL (S := Fin 2) (T := Fin 2) ![1, 1]
+        (fun _ _ => 1 / 4)) := by
+  intro h
+  have hrow := h.2 0
+  norm_num [marginalL, Fin.sum_univ_two] at hrow
+
 end CorrelatedComputeShockLaw
 
 #print axioms CorrelatedComputeShockLaw.joint_stationary_exists
@@ -442,3 +472,5 @@ end CorrelatedComputeShockLaw
 #print axioms CorrelatedComputeShockLaw.expected_shortfall_mono
 #print axioms CorrelatedComputeShockLaw.degenerate_recovers
 #print axioms CorrelatedComputeShockLaw.correlation_not_hedge_by_default
+#print axioms CorrelatedComputeShockLaw.witness_marginalL_stochastic
+#print axioms CorrelatedComputeShockLaw.marginalL_stochastic_NEGATIVE_dropping_hν

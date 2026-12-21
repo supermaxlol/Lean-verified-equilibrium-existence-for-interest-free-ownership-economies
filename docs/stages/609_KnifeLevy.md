@@ -2,7 +2,7 @@
 
 Status: PARTIAL
 
-File: [`formal/KnifeLevy.lean`](../../formal/KnifeLevy.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx; 11 linter warnings, not errors).
+File: [`formal/KnifeLevy.lean`](../../formal/KnifeLevy.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx; 11 linter warnings, not errors). Witness/NEGATIVE backfill below adds 2 further `#print axioms` lines (6 in source); those two audits and any new linter warnings are pending CI verification, not yet clean.
 
 It imports stage 604 `KnifeLattice` and
 Mathlib's martingale Borel–Cantelli.
@@ -33,3 +33,22 @@ The OPEN items above are kept as originally written. Later stages settled them a
 
 - Closed by 617, 633: Chung–Fuchs / incommensurate windows.
 - Nothing in this note stays OPEN.
+
+## Witness and NEGATIVE (backfill)
+
+* `lattice_return_witness`: the fair-coin product model of stage 563 (`KnifeSpread.witnessμ`), moves
+  `witnessX i x = ![-1, 1] (x i)`, i.i.d. `±1` steps. `hpa`/`hpb` hold with probability `1/2` each,
+  `hreach` holds since `±1` generate `ℤ`, and `hio` is supplied for this model by stage 594
+  (`KnifeReturn.ae_returns_witness`, `|S n| ≤ 1` at arbitrarily late dates a.s.) with stage 604
+  (`KnifeLattice.visited_io`). `lattice_return` applied by name: return to `0` at arbitrarily late
+  dates, almost surely.
+* `lattice_return_hX_drop_NEGATIVE`: same measure and same one-period `±1` law, but `corrX` reads
+  coordinate `0` at every date with signs `+, +, -, +, -, …`, dropping `hX : iIndepFun X μ`
+  (`hXm`, `hid`, `ha`, `hb`, `hpa`, `hpb`, `hio`, `hreach` retained in the statement; `¬ iIndepFun`
+  is proved via `word_prob`). The walk alternates between `v` and `2v`, visits `v` at every odd date,
+  and never returns to `0` after date `0`: the conclusion fails without independence.
+
+Limits: the witness discharges `hio` and `hreach` only for the concrete `±1` walk, using 594+604. The
+general glue noted above (linking 594 + 604(a) to `hio` for a general lattice walk, and deriving
+`hreach` from the gcd normalisation) is still not written in this stage. Label stays PARTIAL.
+Audit count in source: 6 `#print axioms` lines (4 previously clean, 2 new pending CI).

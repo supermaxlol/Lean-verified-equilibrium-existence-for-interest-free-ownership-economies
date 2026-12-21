@@ -1,6 +1,6 @@
 # Stage 994: ReachableSplits (possible, reachable and resting ownership splits)
 
-File: [`formal/ReachableSplits.lean`](../../formal/ReachableSplits.lean) (7 audited declarations; imports Mathlib, `TieContinuum`, `ManySaverConverge`, `ManySaverUnequal`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx). Label: **PROVED** for the claims above.
+File: [`formal/ReachableSplits.lean`](../../formal/ReachableSplits.lean) (9 audited declarations; imports Mathlib, `TieContinuum`, `ManySaverConverge`, `ManySaverUnequal`). Not compiled in this backfill round; no CI verdict in evidence. Label: **PROVED** for the claims above.
 
 Three sets of ownership splits are easy to confuse. A split is *possible* if it lies on the
 simplex and gives every household at least the floor `f = (1 - λ)γ/n/(1 + γ)`. It is *reachable
@@ -35,3 +35,18 @@ path for all starting splits.
 
 Stages 930 (`TieContinuum`), 988 (`ManySaverConverge`) and 971 (`ManySaverUnequal`), all
 imported.
+
+## Backfill audit
+
+Witness: `possible_rest_witness` applies `possible_rest` by name at
+`γ = 1`, `λ = 0` with two households and the equal split
+`fun _ => 1 / 2`, which is possible since the floor there is `1 / 4`;
+some nonnegative saving fractions rest at the equal split.
+NEGATIVE: `possible_rest_NEGATIVE` drops the single named hypothesis
+`hs` (the split is possible) in the same model; the split `![1, 0]` is
+on the simplex but below the floor at household `1`, so it is not
+possible and no nonnegative saving fractions rest there.
+Label: the formal header carries no explicit status label, so the note
+label PROVED is retained and flagged as unmatched in the header, not
+upgraded. Not compiled in this backfill round; no CI verdict in
+evidence.

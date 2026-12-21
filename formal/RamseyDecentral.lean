@@ -298,6 +298,72 @@ theorem path_return (α A β δ : ℝ) (k : ℕ → ℝ) (hβ : 0 < β) (hc : �
   rw [add_sub_cancel] at h
   exact h
 
+/-- Concrete witness for `path_return`, applied by name at
+`α = 1 / 2`, `A = 2`, `β = 1 / 2`, `δ = 0` on the constant path `1`,
+whose consumption is constantly `2` and which meets the Euler
+equation since the gross return there is `2`. -/
+theorem path_return_witness :
+    rgross (1 / 2) 2 0 1 =
+      (cons (1 / 2) 2 0 (fun _ : ℕ => (1 : ℝ)) (0 + 1) /
+        cons (1 / 2) 2 0 (fun _ : ℕ => (1 : ℝ)) 0) / (1 / 2) := by
+  have hcons : ∀ t : ℕ, cons (1 / 2) 2 0 (fun _ : ℕ => (1 : ℝ)) t = 2 := by
+    intro t
+    unfold RamseySufficient.cons RamseyConcave.fK
+    show 2 * (1 : ℝ) ^ ((1 : ℝ) / 2) + (1 - 0) * 1 - 1 = 2
+    rw [Real.one_rpow]
+    norm_num
+  have hR : rgross (1 / 2) 2 0 1 = 2 := by
+    unfold rgross mpk
+    show 1 - 0 + 1 / 2 * 2 * (1 : ℝ) ^ ((1 / 2 : ℝ) - 1) = 2
+    rw [Real.one_rpow]
+    norm_num
+  have heu : ∀ t : ℕ, cons (1 / 2) 2 0 (fun _ : ℕ => (1 : ℝ)) (t + 1) =
+      (1 / 2) * rgross (1 / 2) 2 0 ((fun _ : ℕ => (1 : ℝ)) (t + 1)) *
+        cons (1 / 2) 2 0 (fun _ : ℕ => (1 : ℝ)) t := by
+    intro t
+    rw [hcons (t + 1), hcons t]
+    show (2 : ℝ) = 1 / 2 * rgross (1 / 2) 2 0 1 * 2
+    rw [hR]
+    norm_num
+  exact path_return (1 / 2) 2 (1 / 2) 0 (fun _ : ℕ => (1 : ℝ)) (by norm_num)
+    (fun t : ℕ => by rw [hcons t]; norm_num) heu 0
+
+/-- NEGATIVE for `path_return`, dropping the single named hypothesis
+`heu` (the Euler equation along the path) in the same model
+`α = 1 / 2`, `A = 2`, `β = 1 / 2`, `δ = 0`. On the constant path `4`
+consumption is constantly `4`, hence positive, but the gross return
+there is `3 / 2`, not `(4 / 4) / β = 2`, so the `path_return`
+conclusion fails without `heu`. -/
+theorem path_return_NEGATIVE :
+    ¬ ∀ (k : ℕ → ℝ) (t : ℕ), (∀ s : ℕ, 0 < cons (1 / 2) 2 0 k s) →
+      rgross (1 / 2) 2 0 (k (t + 1)) =
+        (cons (1 / 2) 2 0 k (t + 1) / cons (1 / 2) 2 0 k t) / (1 / 2) := by
+  intro h
+  have hsqrt4 : (4 : ℝ) ^ ((1 : ℝ) / 2) = 2 := by
+    rw [← Real.sqrt_eq_rpow, show (4 : ℝ) = 2 ^ 2 by norm_num,
+      Real.sqrt_sq (by norm_num)]
+  have hpow : (4 : ℝ) ^ ((1 / 2 : ℝ) - 1) = 1 / 2 := by
+    rw [show ((1 / 2 : ℝ) - 1) = -((1 : ℝ) / 2) by norm_num,
+      Real.rpow_neg (by norm_num), hsqrt4]
+    norm_num
+  have hcons4 : ∀ t : ℕ, cons (1 / 2) 2 0 (fun _ : ℕ => (4 : ℝ)) t = 4 := by
+    intro t
+    unfold RamseySufficient.cons RamseyConcave.fK
+    show 2 * (4 : ℝ) ^ ((1 : ℝ) / 2) + (1 - 0) * 4 - 4 = 4
+    rw [hsqrt4]
+    norm_num
+  have hR4 : rgross (1 / 2) 2 0 4 = 3 / 2 := by
+    unfold rgross mpk
+    show 1 - 0 + 1 / 2 * 2 * (4 : ℝ) ^ ((1 / 2 : ℝ) - 1) = 3 / 2
+    rw [hpow]
+    norm_num
+  have hle := h (fun _ : ℕ => (4 : ℝ)) 0
+    (fun s : ℕ => by rw [hcons4 s]; norm_num)
+  rw [hcons4 (0 + 1), hcons4 0] at hle
+  have hle2 : rgross (1 / 2) 2 0 4 = ((4 : ℝ) / 4) / (1 / 2) := hle
+  rw [hR4] at hle2
+  norm_num at hle2
+
 end RamseyDecentral
 
 #print axioms RamseyDecentral.rent_marginal
@@ -317,3 +383,5 @@ end RamseyDecentral
 #print axioms RamseyDecentral.euler_iff_ownership
 #print axioms RamseyDecentral.euler_iff_ramsey_return
 #print axioms RamseyDecentral.path_return
+#print axioms RamseyDecentral.path_return_witness
+#print axioms RamseyDecentral.path_return_NEGATIVE

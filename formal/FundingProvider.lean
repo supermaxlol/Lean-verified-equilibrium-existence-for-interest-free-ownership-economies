@@ -296,6 +296,41 @@ theorem bidder_credit_funded (V0 γ lam C : ℝ) (hγ : 0 < γ) (hl : 0 < lam) (
       (CreditClosesGap.min_credit_suffices V0 γ lam C),
     qard_funds_iff π hπ hπ1 c hc y B hy (CreditClosesGap.min_credit_nonneg V0 γ lam C)⟩
 
+/-! ### Backfill witness and NEGATIVE (Stage 1032) -/
+
+/-- **Witness.** `funding_gap` at the two-state example: equal weights, output `0` or `4`,
+principal `1`, verification cost `0`. Ownership finance funds the project and no capped
+limited-liability interest-free contract does. -/
+theorem witness_1032 :
+    (∃ θ : ℝ, 0 ≤ θ ∧ θ ≤ 1 ∧ 1 ≤ expect exπ (shareProvider θ exy)) ∧
+      ∀ (r : Fin 2 → ℝ) (V : Finset (Fin 2)), LL exy r → (∀ s : Fin 2, r s ≤ 1) →
+        lnet exπ 0 r V < 1 := by
+  have hπ : ∀ s : Fin 2, 0 ≤ exπ s := fun s => by fin_cases s <;> norm_num [exπ]
+  have hy : ∀ s : Fin 2, 0 ≤ exy s := fun s => by fin_cases s <;> norm_num [exy]
+  have hπ1 : ∑ s : Fin 2, exπ s = 1 := by norm_num [Fin.sum_univ_two, exπ]
+  have hE : expect exπ exy = 2 := by
+    simp [expect, exπ, exy, Fin.sum_univ_two]
+    norm_num
+  have hrisk : ∃ s : Fin 2, 0 < exπ s ∧ exy s < 1 :=
+    ⟨0, by norm_num [exπ], by norm_num [exy]⟩
+  exact funding_gap exπ hπ hπ1 0 le_rfl exy hy 1 hrisk (by rw [hE]; norm_num)
+
+/-- **NEGATIVE (dropped hypothesis `hIE`).** Same weights and output, principal `3`: the
+hypothesis `hIE : I ≤ expect π y` of `funding_gap` fails (`expect exπ exy = 2 < 3`), and no
+share `θ ∈ [0, 1]` returns the principal in expectation. -/
+theorem negative_1032_drop_hIE :
+    ¬ (3 : ℝ) ≤ expect exπ exy ∧
+      ¬ ∃ θ : ℝ, 0 ≤ θ ∧ θ ≤ 1 ∧ 3 ≤ expect exπ (shareProvider θ exy) := by
+  have hπ : ∀ s : Fin 2, 0 ≤ exπ s := fun s => by fin_cases s <;> norm_num [exπ]
+  have hy : ∀ s : Fin 2, 0 ≤ exy s := fun s => by fin_cases s <;> norm_num [exy]
+  have hE : expect exπ exy = 2 := by
+    simp [expect, exπ, exy, Fin.sum_univ_two]
+    norm_num
+  refine ⟨by rw [hE]; norm_num, fun h => ?_⟩
+  have hle := (share_funds_iff exπ exy hπ hy 3).1 h
+  rw [hE] at hle
+  norm_num at hle
+
 end FundingProvider
 
 end
@@ -318,3 +353,5 @@ end
 #print axioms FundingProvider.funding_gap
 #print axioms FundingProvider.example_gap
 #print axioms FundingProvider.bidder_credit_funded
+#print axioms FundingProvider.witness_1032
+#print axioms FundingProvider.negative_1032_drop_hIE

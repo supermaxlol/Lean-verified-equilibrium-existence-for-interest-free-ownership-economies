@@ -17,7 +17,10 @@ a fraction `λ ∈ [0, 1]` of new units sold pro rata.
 **Definition** (`InfEq`). Sequences `K, L, w, r, γ : ℕ → ℝ`, hours `ℓ` and shares `x` such that,
 at **every** date `t : ℕ`, households choose hours at the wage `w_t` (Stage 1011's `Intra`),
 labour clears, prices are marginal products, capital accumulates with the constant share `s`,
-`γ_t` finances investment at the unit price, shares follow the many-saver map, and shares lie
+`γ_t` finances investment at the unit price — the `issue` field is the financing equation
+`Finances δ K_t I_t γ_t`, i.e. `(1 - δ) K_t γ_t = I_t`, not the quotient `issueRate`
+(`InfEq.issue_eq_issueRate` recovers `γ_t = issueRate …` when `δ < 1`) — shares follow the
+many-saver map, and shares lie
 on the simplex. Labour is endogenous at every date: `L_t` is the within-period labour
 equilibrium of Stages 1006-1007 at capital `K_t`.
 
@@ -74,12 +77,19 @@ structure InfEq (μ m φ κ : I → ℝ) (A α s δ lam : ℝ) (K L w r γ : ℕ
   wage_eq : ∀ t, w t = wage A α (K t) (L t)
   rent_eq : ∀ t, r t = rent A α (K t) (L t)
   accum : ∀ t, K (t + 1) = s * output A α (K t) (L t) + (1 - δ) * K t
-  issue : ∀ t, γ t = issueRate δ (K t) (invest δ (K t) (K (t + 1)))
+  issue : ∀ t, Finances δ (K t) (invest δ (K t) (K (t + 1))) (γ t)
   shares : ∀ t, x (t + 1) = stepK (γ t) lam κ (x t)
   simplex : ∀ t, Simplex (x t)
 
 variable {μ m φ κ : I → ℝ} {A α s δ lam K0 : ℝ} {i0 : I}
 variable {K L w r γ : ℕ → ℝ} {ℓ x : ℕ → I → ℝ}
+
+/-- **Bridge:** for `δ < 1` the financing equation `Finances` pins the issuance rate to
+`issueRate`. At `δ = 1` there is no such bridge: the equation reads `0 = invest`. -/
+theorem InfEq.issue_eq_issueRate (hδ1 : δ < 1)
+    (E : InfEq μ m φ κ A α s δ lam K L w r γ ℓ x)
+    (t : ℕ) : γ t = issueRate δ (K t) (invest δ (K t) (K (t + 1))) :=
+  (eq_issueRate_iff _ _ _ _ hδ1 (E.K_pos t)).2 (E.issue t)
 
 /-- **An infinite-horizon equilibrium is a finite-horizon equilibrium at every horizon.** -/
 theorem iff_finite :
@@ -124,12 +134,13 @@ theorem path_infEq [Nonempty I] (H : Hyp μ m φ A α i0) (hs : 0 < s) (hδ : 0 
 
 /-- **Uniqueness: every infinite-horizon equilibrium with the same start is the constructed
 path.** -/
-theorem unique {x0 : I → ℝ} (H : Hyp μ m φ A α i0) (E : InfEq μ m φ κ A α s δ lam K L w r γ ℓ x)
+theorem unique {x0 : I → ℝ} (H : Hyp μ m φ A α i0) (hδ1 : δ < 1)
+    (E : InfEq μ m φ κ A α s δ lam K L w r γ ℓ x)
     (hK0 : K 0 = K0) (hx0 : x 0 = x0) :
     K = Kp μ m φ A α s δ K0 ∧ L = Lp μ m φ A α s δ K0 ∧ w = wp μ m φ A α s δ K0 ∧
       r = rp μ m φ A α s δ K0 ∧ γ = γp μ m φ A α s δ K0 ∧ ℓ = ℓp μ m φ A α s δ K0 ∧
       x = xp μ m φ κ A α s δ lam K0 x0 := by
-  have U := fun t => IntegratedFinite.unique H (iff_finite.1 E (t + 1)) hK0 hx0
+  have U := fun t => IntegratedFinite.unique H hδ1 (iff_finite.1 E (t + 1)) hK0 hx0
   have hU := fun t => (U t).1 t (Nat.le_succ t)
   refine ⟨funext fun t => (hU t).1, funext fun t => (hU t).2.1, funext fun t => (hU t).2.2.1,
     funext fun t => (hU t).2.2.2.1, funext fun t => (U t).2 t (Nat.lt_succ_self t),
@@ -147,8 +158,8 @@ theorem exists_unique [Nonempty I] (H : Hyp μ m φ A α i0) (hs : 0 < s) (hδ :
         K = K' ∧ L = L' ∧ w = w' ∧ r = r' ∧ γ = γ' ∧ ℓ = ℓ' ∧ x = x' := by
   refine ⟨⟨_, _, _, _, _, _, _, path_infEq H hs hδ hδ1 hl0 hl1 hκ h0 hx0, rfl, rfl⟩, ?_⟩
   intro K L w r γ K' L' w' r' γ' ℓ x ℓ' x' E hK hx E' hK' hx'
-  obtain ⟨a1, a2, a3, a4, a5, a6, a7⟩ := unique H E hK hx
-  obtain ⟨b1, b2, b3, b4, b5, b6, b7⟩ := unique H E' hK' hx'
+  obtain ⟨a1, a2, a3, a4, a5, a6, a7⟩ := unique H hδ1 E hK hx
+  obtain ⟨b1, b2, b3, b4, b5, b6, b7⟩ := unique H hδ1 E' hK' hx'
   exact ⟨a1.trans b1.symm, a2.trans b2.symm, a3.trans b3.symm, a4.trans b4.symm,
     a5.trans b5.symm, a6.trans b6.symm, a7.trans b7.symm⟩
 
@@ -179,7 +190,7 @@ theorem converges [Nonempty I] (H : Hyp μ m φ A α i0) (hs : 0 < s) (hδ : 0 <
     Tendsto K atTop (𝓝 Ks) ∧ Tendsto L atTop (𝓝 Ls) ∧ Tendsto w atTop (𝓝 ws) ∧
       Tendsto r atTop (𝓝 rs) ∧ Tendsto γ atTop (𝓝 γs) ∧
       ∀ i, Tendsto (fun t => x t i) atTop (𝓝 (xs i)) := by
-  obtain ⟨hK, hL, hw, hr, hγ, -, hx⟩ := unique (K0 := K 0) (x0 := x 0) H E rfl rfl
+  obtain ⟨hK, hL, hw, hr, hγ, -, hx⟩ := unique (K0 := K 0) (x0 := x 0) H hδ1 E rfl rfl
   rw [hK, hL, hw, hr, hγ, hx]
   exact integrated_converge H hs hδ hδ1 hl0 hl1 hκ S (E.K_pos 0) (E.simplex 0)
 
@@ -201,7 +212,8 @@ theorem ramsey_limit [Nonempty I] (H : Hyp μ m φ A α i0) {β : ℝ} (hβ : 0 
     rwa [hβr] at h
 
 /-- **Horizon-`T` equilibria converge to the infinite-horizon equilibrium.** -/
-theorem horizon_limit (H : Hyp μ m φ A α i0) {KT LT wT rT γT : ℕ → ℕ → ℝ}
+theorem horizon_limit (H : Hyp μ m φ A α i0) (hδ1 : δ < 1)
+    {KT LT wT rT γT : ℕ → ℕ → ℝ}
     {ℓT xT : ℕ → ℕ → I → ℝ}
     (ET : ∀ T, FiniteEq μ m φ κ A α s δ lam T (KT T) (LT T) (wT T) (rT T) (γT T) (ℓT T) (xT T))
     (hK0 : ∀ T, KT T 0 = K 0) (hx0 : ∀ T, xT T 0 = x 0)
@@ -209,12 +221,69 @@ theorem horizon_limit (H : Hyp μ m φ A α i0) {KT LT wT rT γT : ℕ → ℕ �
     Tendsto KT atTop (𝓝 K) ∧ Tendsto LT atTop (𝓝 L) ∧ Tendsto wT atTop (𝓝 w) ∧
       Tendsto rT atTop (𝓝 r) ∧ Tendsto γT atTop (𝓝 γ) ∧ Tendsto ℓT atTop (𝓝 ℓ) ∧
       Tendsto xT atTop (𝓝 x) := by
-  obtain ⟨hK, hL, hw, hr, hγ, hℓ, hx⟩ := unique (K0 := K 0) (x0 := x 0) H E rfl rfl
+  obtain ⟨hK, hL, hw, hr, hγ, hℓ, hx⟩ := unique (K0 := K 0) (x0 := x 0) H hδ1 E rfl rfl
   rw [hK, hL, hw, hr, hγ, hℓ, hx]
-  exact HorizonLimit.horizon_limit H ET hK0 hx0
+  exact HorizonLimit.horizon_limit H hδ1 ET hK0 hx0
+
+/-- Concrete witness applying `exists_unique` by name: one type
+(`Fin 1`) of mass `2`, income `0`, leisure weight `1`, saving fraction
+`κ = 1`, at `A = 1`, `α = s = δ = lam = 1 / 2`, started at `K0 = 1`
+with shares `x0 = 1`: an infinite-horizon equilibrium exists and is
+unique. -/
+theorem witness_exists_unique :
+    (∃ K L w r γ : ℕ → ℝ, ∃ ℓ x : ℕ → Fin 1 → ℝ,
+      InfEq (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+        (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2)
+        (1 / 2) (1 / 2) K L w r γ ℓ x ∧
+      K 0 = 1 ∧ x 0 = (fun _ : Fin 1 => (1 : ℝ))) ∧
+    ∀ K L w r γ K' L' w' r' γ' : ℕ → ℝ, ∀ ℓ x ℓ' x' : ℕ → Fin 1 → ℝ,
+      InfEq (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+        (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2)
+        (1 / 2) (1 / 2) K L w r γ ℓ x →
+      K 0 = 1 → x 0 = (fun _ : Fin 1 => (1 : ℝ)) →
+      InfEq (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+        (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2)
+        (1 / 2) (1 / 2) K' L' w' r' γ' ℓ' x' →
+      K' 0 = 1 → x' 0 = (fun _ : Fin 1 => (1 : ℝ)) →
+        K = K' ∧ L = L' ∧ w = w' ∧ r = r' ∧ γ = γ' ∧ ℓ = ℓ' ∧ x = x' := by
+  have hH : Hyp (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+      (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) 0 :=
+    { hμ := fun _ : Fin 1 => (by norm_num : (0 : ℝ) ≤ 2)
+      hm := fun _ : Fin 1 => (by norm_num : (0 : ℝ) ≤ 0)
+      hφ := fun _ : Fin 1 => (by norm_num : (0 : ℝ) < 1)
+      hα := by norm_num
+      hα1 := by norm_num
+      hA := by norm_num
+      hm0 := rfl
+      hμ0 := by norm_num }
+  exact exists_unique (μ := fun _ : Fin 1 => (2 : ℝ)) (m := fun _ : Fin 1 => (0 : ℝ))
+    (φ := fun _ : Fin 1 => (1 : ℝ)) (κ := fun _ : Fin 1 => (1 : ℝ)) (A := (1 : ℝ))
+    (α := (1 / 2 : ℝ)) (s := (1 / 2 : ℝ)) (δ := (1 / 2 : ℝ)) (lam := (1 / 2 : ℝ))
+    (K0 := (1 : ℝ)) (i0 := (0 : Fin 1)) (x0 := fun _ : Fin 1 => (1 : ℝ)) hH
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (fun _ : Fin 1 => by norm_num) (by norm_num)
+    ⟨fun _ : Fin 1 => by norm_num, by simp⟩
+
+/-- NEGATIVE for `exists_unique`, dropping the single named hypothesis
+`hx0` (`Simplex x0`): the same model and start `K0 = 1`, but claimed
+starting shares `x0 = 2`, which are not on the simplex, while `Hyp`,
+`hs`, `hδ`, `hδ1`, `hl0`, `hl1`, `hκ` and `h0` still hold. The
+existence part of the conclusion then fails: an equilibrium's shares
+lie on the simplex at date `0`, so they cannot start at `2`. -/
+theorem exists_unique_NEGATIVE_dropping_hx0 :
+    ¬ ∃ K L w r γ : ℕ → ℝ, ∃ ℓ x : ℕ → Fin 1 → ℝ,
+      InfEq (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+        (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2)
+        (1 / 2) (1 / 2) K L w r γ ℓ x ∧
+      K 0 = 1 ∧ x 0 = (fun _ : Fin 1 => (2 : ℝ)) := by
+  rintro ⟨K, L, w, r, γ, ℓ, x, hE, -, hx⟩
+  have hs := (hE.simplex 0).2
+  rw [hx, Fin.sum_univ_one] at hs
+  norm_num at hs
 
 end InfiniteEquilibrium
 
+#print axioms InfiniteEquilibrium.InfEq.issue_eq_issueRate
 #print axioms InfiniteEquilibrium.iff_finite
 #print axioms InfiniteEquilibrium.path_infEq
 #print axioms InfiniteEquilibrium.unique
@@ -225,3 +294,5 @@ end InfiniteEquilibrium
 #print axioms InfiniteEquilibrium.converges
 #print axioms InfiniteEquilibrium.ramsey_limit
 #print axioms InfiniteEquilibrium.horizon_limit
+#print axioms InfiniteEquilibrium.witness_exists_unique
+#print axioms InfiniteEquilibrium.exists_unique_NEGATIVE_dropping_hx0

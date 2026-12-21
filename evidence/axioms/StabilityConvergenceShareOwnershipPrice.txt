@@ -1,3 +1,17 @@
+'StabilityConvergenceShareOwnershipPrice.share_tendsto_iff_sstar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StabilityConvergenceShareOwnershipPrice.rent_tendsto_of_ratio' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StabilityConvergenceShareOwnershipPrice.ownership_converges_geometric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StabilityConvergenceShareOwnershipPrice.pro_rata_no_convergence_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'StabilityConvergenceShareOwnershipPrice.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StabilityConvergenceShareOwnershipPrice.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
-'StabilityConvergenceShareOwnershipPrice.lam_one_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilityConvergenceShareOwnershipPrice.lam_one_drop_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

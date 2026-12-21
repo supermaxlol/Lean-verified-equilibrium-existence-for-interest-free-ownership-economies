@@ -16,3 +16,4 @@
 'UnequalPatienceLimit.endogenous_rule_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UnequalPatienceLimit.limit_not_identified_from_aggregates' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UnequalPatienceLimit.unequal_patience_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnequalPatienceLimit.hl1_necessary_same_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -6,3 +6,7 @@
 'SmallIssuance.unique_small_issuance_on' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SmallIssuance.small_unique_in' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SmallIssuance.unique_small_issuance_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallIssuance.unique_small_issuance_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallIssuance.unique_small_issuance_on_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallIssuance.local_unique_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallIssuance.small_unique_on_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

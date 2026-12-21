@@ -1,2 +1,4 @@
 'CohortNormalForm.to_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CohortNormalForm.box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CohortNormalForm.box_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CohortNormalForm.box_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

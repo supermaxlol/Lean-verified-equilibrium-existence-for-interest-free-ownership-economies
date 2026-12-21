@@ -1,2 +1,4 @@
 'TopTieSplit.tie_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TopTieSplit.tie_split_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopTieSplit.tie_stationary_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopTieSplit.tie_stationary_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -4,7 +4,10 @@
 'PowerDistribution.conversion_network_bridge_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PowerDistribution.conversion_network_bridge_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PowerDistribution.conversion_network_bridge_hollow' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PowerDistribution.powerDistributionAcrossActors2017_PARTIAL' depends on axioms: [propext]
+'PowerDistribution.powerDistributionAcrossActors2017_canonical_check_PARTIAL' depends on axioms: [propext]
 'PowerDistribution.witness_2017' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PowerDistribution.distribution_leg_drop_NEGATIVE' depends on axioms: [propext]
 'PowerDistribution.distribution_not_supplied_hollow' does not depend on any axioms
+'PowerDistribution.powerDistributionAcrossActors2017_PARTIAL' depends on axioms: [propext, Quot.sound]
+'PowerDistribution.powerDistributionAcrossActors2017_PARTIAL_witness' depends on axioms: [propext, Quot.sound]
+'PowerDistribution.powerDistributionAcrossActors2017_general_NEGATIVE' does not depend on any axioms

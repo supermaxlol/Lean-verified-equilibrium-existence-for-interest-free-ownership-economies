@@ -57,8 +57,8 @@ non-binding.
 | Item | Supplied / derived | Source / status |
 |---|---|---|
 | Own funds, pledgeability share `χ`, amount sought, output, land values before and after (`land`, `land'`) | Supplied parameters | Share, own funds, amount sought and output held fixed; one operator, one date |
-| `borrowingBoundAt`, `investmentR1At`, `investmentR0At`, `investment_r1_mono_land`, `investment_r1_eq_sought_of_bound` | Supplied, cited | Stage 1295 `CollateralConstraint` (draft); `response` is defined via `investmentR1At`, not restated |
-| `ModelQuantities`, `observableMap`; the `quantitiesAtLand` field values (debt 1, `invG` 0, shares `![1]`, default mass 0, state mass 1, `invC` set to the R1 investment) | Supplied interface, constructed here | Stage 1309 `ObservableMap` (draft). Remainder: no mapping lemma from operator quantities onto `ModelQuantities` beyond the `invC` assignment is proved here; that interface identification is inherited from Stage 1309 and remains open |
+| `borrowingBoundAt`, `investmentR1At`, `investmentR0At`, `investment_r1_mono_land`, `investment_r1_eq_sought_of_bound` | Supplied, cited | Stage 1295 `CollateralConstraint`; `response` is defined via `investmentR1At`, not restated |
+| `ModelQuantities`, `observableMap`; the `quantitiesAtLand` field values (debt 1, `invG` 0, shares `![1]`, default mass 0, state mass 1, `invC` set to the R1 investment) | Supplied interface, constructed here | Stage 1309 `ObservableMap`. Remainder: no mapping lemma from operator quantities onto `ModelQuantities` beyond the `invC` assignment is proved here; that interface identification is inherited from Stage 1309 and remains open |
 | `capacity_strict`, `investment_mono_revaluation`, `binding_response`, `crossing_response`, `nonbinding_zero_response` | Derived here | Bound response and the binding / crossing / non-binding investment dichotomy proved as stated |
 | `observable_rate_response`, `revaluation_prediction`, `null_consistent_with_nonbinding` | Derived here | Observable-level dichotomy, bundled statement, and the satisfiability form of "consistent with" |
 | `null_not_confirmation` (NEGATIVE), witness values | Derived here | Exact zero response four ways; numeric witness computed. Which region any observed null sits in is empirical, not derived |
@@ -71,3 +71,14 @@ that a null confirms non-binding pledgeability, aggregation
 across operators of differing binding status, endogenous land
 values, or response of sought/rate to the revaluation.
 Consistent is not confirmed.
+
+## Backfill pair
+
+`witness_binding_response_backfill` applies `binding_response`
+by name at own funds 0, share `1/2`, land `1/2` revalued to 1,
+sought `1/2`. `negative_binding_response_without_hbind_backfill`
+keeps `hpos`, `hχ` and `hland` with land revalued to 2, drops
+only `hbind` (`own + χ * land' ≤ sought`), and the response is
+not `χ * (land' - land)`. The existing `null_not_confirmation`
+NEGATIVE and `revaluation_witness` remain as stated; label
+remains PARTIAL, no claim upgraded.

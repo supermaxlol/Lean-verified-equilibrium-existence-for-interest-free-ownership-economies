@@ -43,7 +43,7 @@ namespace PostWageOwnershipGovernance
 
 /-- Headline bridge (overlap audit reuse wiring): this stage's headline
 is wired to the existing `ComputeGovernance.cap_no_dictator`, used here as the proof;
-its hypotheses are supplied, not re-derived in this draft. -/
+its hypotheses are supplied, not re-derived in this module. -/
 theorem headline_bridge :
     ∀ {ι : Type*} [Fintype ι] [DecidableEq ι] {w : ι → ℝ} {q κ : ℝ},
   κ ≤ q * VotingPower.weight (UnilateralControl.capped w κ) Finset.univ →

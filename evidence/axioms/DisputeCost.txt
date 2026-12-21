@@ -2,3 +2,5 @@
 'DisputeCost.accountsD' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DisputeCost.dstep_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DisputeCost.dpath_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DisputeCost.dstep_exists_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DisputeCost.dstep_exists_without_pos_savings_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

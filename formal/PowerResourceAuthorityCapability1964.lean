@@ -28,7 +28,7 @@ are new: no earlier module separates the three coordinates.
 **Status: PARTIAL.** Separation proved in-model on stipulated
 endowments; derivation of capabilities/authorities from law,
 ownership or technology is OPEN. Counts 0/2/10 unchanged.
-No repo edit, push, merge, CI or publish.
+Merged to main; not a tagged release.
 -/
 
 namespace PowerArchitecture

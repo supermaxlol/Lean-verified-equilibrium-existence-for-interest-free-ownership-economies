@@ -163,3 +163,22 @@ Boundaries now add safeguarded cycle non-absorption leg.
 Final witness now exports pathwise consistency, grid law, Markov equilibrium existence, absorption, and full concentration.
 Concentration is a separate panel leg. It is not identified with the joint economy.
 Status remains PARTIAL. No complete economy claim. Retained opens stand.
+
+## Backfill audit (witness / NEGATIVE pair)
+
+Check-first: the witness side was already present in strict
+form — `final_capstone_witness` applies `final_capstone` by
+name at the joint two-holder, two-state witness. The existing
+NEGATIVEs (`boundaries_final`, `no_complete_economy_claim`)
+are bundles of component boundaries, not a same-model
+failure from dropping one named hypothesis, so one NEGATIVE
+was added: `entrenchment_without_entQhi_NEGATIVE`. At the
+witness entrenchment numbers (equal shares, floor `1 / 4`,
+constant constitution) with quota `1` in place of `3 / 4`,
+`entSum`, `entFloor`, `entQlo` and the constant-path leg of
+`entStep` still hold, the named field `entQhi : entQ < 1`
+fails, and the headline's non-paralysis leg fails with it
+(strict decisiveness at quota one is `1 < 1`). Additions
+only; no label upgrade. Status remains **PARTIAL**, no
+complete-economy claim, and tuple identification remains
+**OPEN**.

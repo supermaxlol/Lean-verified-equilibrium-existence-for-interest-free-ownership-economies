@@ -21,9 +21,18 @@
 'BusinessCycleRiskSharing.pooling_idiosyncratic_vs_aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BusinessCycleRiskSharing.intertemporal_smoothing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BusinessCycleRiskSharing.business_cycle_risk_sharing' depends on axioms: [propext, Classical.choice, Quot.sound]
-'BusinessCycleRiskSharing.aggregate_risk_unshareable_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
-'BusinessCycleRiskSharing.debt_concentrates_small_downturn_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
-'BusinessCycleRiskSharing.sharing_not_level_protection_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
-'BusinessCycleRiskSharing.cited_risk_sharing_legs_beside_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BusinessCycleRiskSharing.aggregate_risk_unshareable_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BusinessCycleRiskSharing.debt_concentrates_small_downturn_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BusinessCycleRiskSharing.sharing_not_level_protection_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BusinessCycleRiskSharing.cited_risk_sharing_legs_beside_headline' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'BusinessCycleRiskSharing.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BusinessCycleRiskSharing.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BusinessCycleRiskSharing.headline_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

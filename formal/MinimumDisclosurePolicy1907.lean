@@ -34,7 +34,7 @@ index draft kept.
 to the predicate-proof model; which real decisions genuinely
 need exact values, and coercive-demand remedies, are Wave IX.
 Counts 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL
-unchanged. No repo edit, push, merge or publish.
+unchanged. Merged to main; not a tagged release.
 -/
 
 namespace PrivacyGate
@@ -137,7 +137,7 @@ theorem minimum_disclosure_not_supplied_hollow :
 the predicate-only canonical request with empty disclosure and
 rejects every exact-disclosure demand as unnecessary to the
 stated decision. -/
-theorem minimumDisclosurePolicy1907_PARTIAL :
+theorem minimumDisclosurePolicy1907_canonical_check_PARTIAL :
     minimumDisclosureAccepted canonicalProofRequest = true ∧
       minimumDisclosureAccepted
           { canonicalProofRequest with
@@ -150,7 +150,7 @@ theorem minimumDisclosurePolicy1907_PARTIAL :
   ⟨witness_1907.1, unnecessary_disclosure_NEGATIVE.1,
     unnecessary_disclosure_NEGATIVE.2.2.2.1, witness_1907.2.1⟩
 
-#print axioms PrivacyGate.minimumDisclosurePolicy1907_PARTIAL
+#print axioms PrivacyGate.minimumDisclosurePolicy1907_canonical_check_PARTIAL
 #print axioms PrivacyGate.unnecessary_disclosure_NEGATIVE
 #print axioms PrivacyGate.witness_1907
 

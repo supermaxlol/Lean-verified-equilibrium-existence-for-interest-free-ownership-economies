@@ -5,3 +5,5 @@
 'HighRiskLimit.ex_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HighRiskLimit.ratio_tendsto_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HighRiskLimit.share_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HighRiskLimit.share_tendsto_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HighRiskLimit.share_tendsto_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

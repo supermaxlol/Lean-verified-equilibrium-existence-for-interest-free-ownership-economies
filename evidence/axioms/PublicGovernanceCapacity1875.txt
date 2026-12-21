@@ -1,8 +1,6 @@
 'InstitutionalAccessControl.governanceFeasible_mono' does not depend on any axioms
 'InstitutionalAccessControl.governanceFeasible_legs' does not depend on any axioms
-'InstitutionalAccessControl.publicGovernanceCapacity1875_PARTIAL' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'InstitutionalAccessControl.publicGovernanceCapacity1875_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InstitutionalAccessControl.witness_1875' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InstitutionalAccessControl.capacity_leg_drop_NEGATIVE' depends on axioms: [propext, Quot.sound]
 'InstitutionalAccessControl.capacity_not_budget_field_hollow' depends on axioms: [propext]

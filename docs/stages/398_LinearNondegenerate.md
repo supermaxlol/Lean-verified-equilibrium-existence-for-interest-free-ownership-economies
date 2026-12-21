@@ -2,7 +2,7 @@
 
 Status: PARTIAL
 
-Lean 4.35 + Mathlib. 1 audited declaration, `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/LinearNondegenerate.lean`](../../formal/LinearNondegenerate.lean).
+Lean 4.35 + Mathlib. 3 audited declarations, `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/LinearNondegenerate.lean`](../../formal/LinearNondegenerate.lean).
 
 ## What is proved
 
@@ -26,3 +26,18 @@ alternation plus Laguerre's rule, stage 397a) gives `X = 0`.
 * It does not prove that `dG` is the derivative of the equilibrium map. The implicit-function
   step, the compactness step and any explicit small-issuance threshold are not formalised.
 * Uniqueness with positive issuance and different patience therefore remains open in Lean.
+
+Four tests (fix brief section 1). Witness: `witness_lin_kernel_zero`
+checks every hypothesis at horizon `N = 1` for weights
+`π = ![1, 5 / 8]`, patience `b = ![1, 4]`, `κ = 1 / 2` and the constant
+fixed point `ρ = 1` (since `G = 1 / 2 + (5 / 8) * (4 / 5) = 1`), and
+applies `lin_kernel_zero` to an arbitrary direction `X`. NEGATIVE:
+`lin_kernel_zero_NEGATIVE` drops the named hypothesis `hκ1 : κ < 1`
+with `κ = 20 / 7` on the same weights, patience and fixed point; the
+direction with `X 0 = 0`, `X 1 = 1` then solves the linearised
+equation (both sides are `7 / 20`), so the kernel is nonzero.
+Composition: the file imports `PathUniquenessGeneral` and the headline
+composes its sign-propagation core; the witness fixed point is
+verified here. Hollow: vanishing of the arbitrary direction is
+derived by the headline, not supplied; that `dG` is the derivative
+remains open as stated above.

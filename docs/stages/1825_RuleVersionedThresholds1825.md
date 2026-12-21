@@ -38,3 +38,5 @@ Superseded batch1821-1828 drafts untouched; salvage only as documented
 16. Empirical claim made: none — no empirical claim made.
 17. Representational-adequacy requirements: adequacy would require an adopting institution's actual pipeline records showing the named separations; revision trigger is evidence a stage distinction cannot represent a real decision/classification state. No falsifier invented for in-model results.
 18. Changed statements: programme-level restatement — superseded index-based stage 1825 topic replaced by recovered-plan Phase B objective (governing plan + batch1821-1828/REMAP_1821_1828.md); label PARTIAL retained, no upgrade. Baseline 2026-12-19.
+
+Correction (fix brief): Retroactive NEGATIVE leg is real. Final leg is function uniqueness. Grandfathering preservation is definitional.

@@ -396,6 +396,39 @@ theorem infinite_witness :
 
 #print axioms StochasticCRRAInfinite.infinite_witness
 
+/-- **NEGATIVE: `hB` cannot be dropped.** The witness economy
+with cap `M = t` at date `t` is valid at every date, so `hV`
+of `stochastic_infinite_exists` holds. Only the single named
+hypothesis `hB`, the uniform-in-date bound, fails: no real
+`B` bounds every cap. Date-by-date clearing is not denied;
+uniformity is supplied, not derived from validity. -/
+theorem hB_necessary_same_model :
+    ∃ E : ℕ → StochasticFiniteCRRA.Economy (Fin 2) (Fin 1),
+      (∀ t : ℕ, StochasticFiniteCRRA.Valid (E t))
+        ∧ ¬ ∃ B : ℝ, ∀ t : ℕ, (E t).M ≤ B
+          ∧ ∀ (i : Fin 1) (s : Fin 2), (E t).ω i s ≤ B := by
+  refine ⟨fun t => { StochasticFiniteCRRA.witnessEconomy with
+      M := (t : ℝ) }, fun t => ?_, ?_⟩
+  · refine ⟨StochasticFiniteCRRA.crra_witness.1.hσ,
+      StochasticFiniteCRRA.crra_witness.1.hθ0,
+      StochasticFiniteCRRA.crra_witness.1.hθ1,
+      StochasticFiniteCRRA.crra_witness.1.hω,
+      Nat.cast_nonneg t,
+      StochasticFiniteCRRA.crra_witness.1.hqmin,
+      StochasticFiniteCRRA.crra_witness.1.hUcont,
+      fun i q =>
+        StochasticFiniteCRRA.crraUtility_quasiconcaveOn_budget
+          (σ := (2 : ℝ)) (w := fun _ => (1 : ℝ) / 2)
+          (by norm_num) (fun _ => by norm_num) (t : ℝ)
+          (fun _ => (2 : ℝ)) q⟩
+  · rintro ⟨B, hB⟩
+    obtain ⟨t, ht⟩ := exists_nat_gt B
+    have hle := (hB t).1
+    change (t : ℝ) ≤ B at hle
+    linarith
+
+#print axioms StochasticCRRAInfinite.hB_necessary_same_model
+
 end StochasticCRRAInfinite
 
 end

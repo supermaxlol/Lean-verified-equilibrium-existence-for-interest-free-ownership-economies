@@ -34,8 +34,8 @@ normative acceptance does not imply practical capacity.
 in-model over a supplied profile; how norms form, whose
 values they are, and whether they are legitimate are OPEN
 (normative validity established by no programme, ROIE
-Section 13). Counts 0/2/10 unchanged. No repo edit, push,
-merge, CI or publish.
+Section 13). Counts 0/2/10 unchanged. Merged to main;
+not a tagged release.
 -/
 
 namespace SocialTemporalPower
@@ -98,18 +98,66 @@ theorem canonicalNorms_coherent : CoherentNorms canonicalNorms := by
   intro c
   cases c <;> decide
 
-/-- Headline (PARTIAL as a stage, proved in-model):
-cooperative ownership is norm-accepted, distress sale is
-norm-sanctioned and not norm-accepted, the profile is
-coherent, and the herd claim is recognised -- institutional
-validity without normative acceptance of distress sale. -/
-theorem culturalNormativePower1994_PARTIAL :
+/-- General headline (Stage 1994, true generalisation,
+PARTIAL): for ANY norm profile `p` (any holder), ANY
+conduct `c` on its accepted list and ANY conduct `d` on
+its sanctioned list, under the named condition `hcoh`
+(coherence: no conduct is both accepted and sanctioned),
+normative acceptance and sanction separate: `c` is
+norm-accepted and not norm-sanctioned, `d` is
+norm-sanctioned and not norm-accepted, `c ≠ d` is derived
+(not supplied), and the same verdicts hold for every
+holder `h` carrying the same accepted/sanctioned lists --
+the normative verdict is the profile's lists, not the
+holder's identity, and neither leg is institutional
+recognition (composed beside it in the canonical check).
+Named conditions: `hcoh`, `hacc`, `hsan`. PARTIAL: the
+profile and its coherence are supplied; how norms form,
+whose values they are, and whether they are legitimate
+remain OPEN (normative validity established by no
+programme, ROIE Section 13). -/
+theorem CulturalNormativePower1994_PARTIAL
+    (p : NormProfile) (c d : Conduct)
+    (hcoh : CoherentNorms p)
+    (hacc : c ∈ p.accepted) (hsan : d ∈ p.sanctioned) :
+    NormAccepted p c ∧ ¬ NormSanctioned p c ∧
+      NormSanctioned p d ∧ ¬ NormAccepted p d ∧
+      c ≠ d ∧
+      ∀ h : Actor,
+        NormAccepted ⟨h, p.accepted, p.sanctioned⟩ c ∧
+          ¬ NormSanctioned ⟨h, p.accepted, p.sanctioned⟩ c ∧
+          NormSanctioned ⟨h, p.accepted, p.sanctioned⟩ d ∧
+          ¬ NormAccepted ⟨h, p.accepted, p.sanctioned⟩ d := by
+  have hnotsan : ¬ NormSanctioned p c := by
+    intro hs
+    exact hcoh c ⟨hacc, hs⟩
+  have hnotacc : ¬ NormAccepted p d := by
+    intro ha
+    exact hcoh d ⟨ha, hsan⟩
+  have hdistinct : c ≠ d := by
+    intro hcd
+    exact hnotsan (hcd.symm ▸ hsan)
+  refine ⟨hacc, hnotsan, hsan, hnotacc, hdistinct, ?_⟩
+  intro h
+  exact ⟨hacc, hnotsan, hsan, hnotacc⟩
+
+/-- Canonical check (witness check, not the headline;
+PARTIAL as a stage, proved in-model): the general headline
+applied to the canonical profile -- cooperative ownership
+norm-accepted, distress sale norm-sanctioned and not
+norm-accepted, profile coherent -- beside the herd claim
+recognised (Stage 1817 composed): institutional validity
+without normative acceptance of distress sale. -/
+theorem culturalNormativePower1994_canonical_check_PARTIAL :
     NormAccepted canonicalNorms Conduct.cooperativeOwnership ∧
       NormSanctioned canonicalNorms Conduct.distressSale ∧
       ¬ NormAccepted canonicalNorms Conduct.distressSale ∧
       CoherentNorms canonicalNorms ∧
-      RecognizedClaim herdClaim rulebookV1 10 :=
-  ⟨by decide, by decide, by decide, canonicalNorms_coherent,
+      RecognizedClaim herdClaim rulebookV1 10 := by
+  have h := CulturalNormativePower1994_PARTIAL canonicalNorms
+    Conduct.cooperativeOwnership Conduct.distressSale
+    canonicalNorms_coherent (by decide) (by decide)
+  exact ⟨h.1, h.2.2.1, h.2.2.2.1, canonicalNorms_coherent,
     witness_1817.1⟩
 
 /-- Witness (Test A): headline applied on the common path --
@@ -122,10 +170,10 @@ theorem witness_1994 :
         canonicalContract ∧
       Attended canonicalAgenda Issue.financingAccess ∧
       NormSanctioned canonicalNorms Conduct.distressSale :=
-  ⟨culturalNormativePower1994_PARTIAL.1,
+  ⟨culturalNormativePower1994_canonical_check_PARTIAL.1,
     contractualLegalPower1985_PARTIAL.1,
-    agendaAttentionPower1993_PARTIAL.2.1,
-    culturalNormativePower1994_PARTIAL.2.1⟩
+    agendaAttentionPower1993_canonical_check_PARTIAL.2.1,
+    culturalNormativePower1994_canonical_check_PARTIAL.2.1⟩
 
 /-- NEGATIVE (Test B, dropped hypotheses named): drop the
 accepted list and cooperative ownership is not norm-accepted;
@@ -142,6 +190,33 @@ theorem norm_leg_drop_NEGATIVE :
   ⟨by decide, by decide, recognition_not_financing.2,
     witness_1817.1⟩
 
+/-- NEGATIVE (Test B, dropped headline hypotheses, same
+model: same holder farmer, same conducts). Drop `hcoh`
+coherence (distress sale on both lists) and the same
+conduct is both norm-accepted and norm-sanctioned, so the
+headline separation and derived `c ≠ d` fail. Drop `hacc`
+(empty accepted list) and cooperative ownership is not
+norm-accepted; drop `hsan` (empty sanctioned list) and
+distress sale is not norm-sanctioned. Each named condition
+is load-bearing. -/
+theorem culturalNormativePower1994_general_NEGATIVE :
+    NormAccepted ⟨farmer, [Conduct.cooperativeOwnership,
+        Conduct.distressSale], [Conduct.distressSale]⟩
+        Conduct.distressSale ∧
+      NormSanctioned ⟨farmer, [Conduct.cooperativeOwnership,
+        Conduct.distressSale], [Conduct.distressSale]⟩
+        Conduct.distressSale ∧
+      ¬ CoherentNorms ⟨farmer, [Conduct.cooperativeOwnership,
+          Conduct.distressSale], [Conduct.distressSale]⟩ ∧
+      ¬ NormAccepted ⟨farmer, [], [Conduct.distressSale]⟩
+          Conduct.cooperativeOwnership ∧
+      ¬ NormSanctioned
+          ⟨farmer, [Conduct.cooperativeOwnership], []⟩
+          Conduct.distressSale := by
+  refine ⟨by decide, by decide, ?_, by decide, by decide⟩
+  intro hcoh
+  exact hcoh Conduct.distressSale ⟨by decide, by decide⟩
+
 /-- Hollow audit (Test D): acceptance is not a field of the
 conduct. The same conduct flips between the canonical and
 the empty profile while holder and sanction list stay fixed. -/
@@ -154,9 +229,11 @@ theorem norm_not_supplied_hollow :
 
 end SocialTemporalPower
 
+#print axioms SocialTemporalPower.CulturalNormativePower1994_PARTIAL
+#print axioms SocialTemporalPower.culturalNormativePower1994_general_NEGATIVE
 #print axioms SocialTemporalPower.coherent_not_both
 #print axioms SocialTemporalPower.canonicalNorms_coherent
-#print axioms SocialTemporalPower.culturalNormativePower1994_PARTIAL
+#print axioms SocialTemporalPower.culturalNormativePower1994_canonical_check_PARTIAL
 #print axioms SocialTemporalPower.witness_1994
 #print axioms SocialTemporalPower.norm_leg_drop_NEGATIVE
 #print axioms SocialTemporalPower.norm_not_supplied_hollow

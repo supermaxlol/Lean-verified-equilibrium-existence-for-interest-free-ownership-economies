@@ -510,4 +510,40 @@ theorem amendment_cycles_witness :
 
 #print axioms AmendmentCycles.amendment_cycles_witness
 
+open Classical in
+/-- **NEGATIVE: `hcond` in `supermajority_stable_choice` cannot
+be dropped.** Same cycle exhibit as `amendment_cycles_witness`,
+which applies `supermajority_stable_choice` by name at quota
+`3 / 4`: same payoff, same equal shares (`hx` holds) and same
+nonempty menu (`hmenu` holds). Only the named hypothesis
+`hcond : ∀ i, ¬ Decisive x q (univ \ {i})` is dropped, at quota
+`1 / 2`: the coalition missing holder `1` weighs `2 / 3` and is
+decisive there, and no constitution on the menu is unbeaten at
+that quota — the majority cycle. -/
+theorem supermajority_stable_choice_hcond_drop_NEGATIVE :
+    (∀ i : Fin 3, 0 ≤ cycleShares i) ∧
+    ({cycleA, cycleB, cycleC} :
+      Finset ComputeConstitutionalAmendments.Constitution).Nonempty ∧
+    (∃ i : Fin 3, VotingPower.Decisive cycleShares (1 / 2 : ℝ)
+      (Finset.univ \ {i})) ∧
+    ¬ ∃ c ∈ ({cycleA, cycleB, cycleC} :
+        Finset ComputeConstitutionalAmendments.Constitution),
+      VotingRulesOnMenu.Unbeaten
+        (VotingRulesOnMenu.supermajorityRule (1 / 2 : ℝ) :
+          VotingRulesOnMenu.VotingRule (Fin 3))
+        cyclePay cycleShares {cycleA, cycleB, cycleC} c := by
+  have hcard : (Finset.univ \ {(1 : Fin 3)}).card = 2 := by
+    rw [Finset.card_sdiff_of_subset (Finset.subset_univ {1})]
+    simp [Finset.card_univ]
+  have hdec : VotingPower.Decisive cycleShares (1 / 2 : ℝ)
+      (Finset.univ \ {(1 : Fin 3)}) := by
+    unfold VotingPower.Decisive VotingPower.weight cycleShares
+    rw [Finset.sum_const, Finset.sum_const, hcard]
+    simp [Finset.card_univ]
+    norm_num
+  exact ⟨fun i => by norm_num [cycleShares],
+    ⟨cycleA, by simp⟩, ⟨1, hdec⟩, majority_cycle.2.2.2⟩
+
+#print axioms AmendmentCycles.supermajority_stable_choice_hcond_drop_NEGATIVE
+
 end AmendmentCycles

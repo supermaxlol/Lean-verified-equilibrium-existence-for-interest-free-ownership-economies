@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/InvestmentGrowth.lean`](../../formal/InvestmentGrowth.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 10 clean audits, no sorryAx).
+File: [`formal/InvestmentGrowth.lean`](../../formal/InvestmentGrowth.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 12 clean audits, no sorryAx).
 
 Label: **proved**, under the assumptions below.
 
@@ -24,3 +24,8 @@ capacity `A K⁰_j` (learning or crowding-in from aggregate investment, assumed,
 
 Growth is therefore conditional: it needs the scale effect and a factor above one. Without the scale
 effect stage 491's bound applies. Nothing here says that real economies satisfy either.
+
+## Witness/NEGATIVE backfill
+- `gstep_homogeneous_witness`: concrete `growthWitnessEconomy` (one state/project/household, `θ = K = ![1]`, `c = ![0]`, payoff `![![2]]`, beliefs `![1]`, saving rate `1/2`, pooling `0`), savings `![4]`, state `0`, scale `g = 2`; a step exists by `gstep_exists` and `gstep_homogeneous` is applied.
+- `gstep_homogeneous_NEGATIVE`: same economy/savings/state/step, named hypothesis `hg` (`0 < g`) dropped at `g = -1`; scaled savings total `-4`, so the `0 < ∑ h, S h` inside `GStep` fails and the scaled step does not exist.
+- Composition: `gstep_homogeneous` itself composes `step_scale`/`scale_eqm` with the rescaling of `scale`. Growth still needs the assumed scale effect and a factor above one, as above; no real-economy claim.

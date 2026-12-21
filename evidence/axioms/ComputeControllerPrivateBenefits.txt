@@ -4,8 +4,18 @@
 'ComputeControllerPrivateBenefits.alignment_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeControllerPrivateBenefits.extraction_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeControllerPrivateBenefits.fee_incidence_dated' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComputeControllerPrivateBenefits.controller_selection_dynamics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeControllerPrivateBenefits.controller_selection_dynamics' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'ComputeControllerPrivateBenefits.perk_choice_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeControllerPrivateBenefits.replacement_deterrence' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComputeControllerPrivateBenefits.controller_capture_despite_rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeControllerPrivateBenefits.controller_capture_despite_rules' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'ComputeControllerPrivateBenefits.alignment_not_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeControllerPrivateBenefits.alignment_threshold_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComputeControllerPrivateBenefits.alignment_threshold_negative_without_hs1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

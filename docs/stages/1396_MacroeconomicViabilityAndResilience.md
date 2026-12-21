@@ -13,7 +13,7 @@ non-negative and never rising, unproductive technology
 serves no demand (`NetworkResilience`, Stage 1078) —
 grep-verified in `formal/`. `ViabilityForever` (1275)
 prose-cited only. stage integrated in v2.32 only; integrated in v2.32,
-no repo edits or commits. Neighbours 1392–1395
+Neighbours 1392–1395
 prose-cited only, not imported.
 
 ## Model
@@ -147,7 +147,7 @@ A/c/c'/x/x', qualified `mulVec`/`vecMul`/`Productive`
 restatements); import weight of `NetworkResilience`
 (pulls `ProductiveNetwork`, `SupplyChainRisk`);
 `noncomputable section` placement.
-Audit: 996 lines, 34 declarations, 34 qualified
+Audit: 1018 lines, 35 declarations, 35 qualified
 `#print axioms`, fields one per line, clean token
 audit (no sorry/admit, no lambda, no tool mentions).
 
@@ -160,3 +160,10 @@ audit (no sorry/admit, no lambda, no tool mentions).
   count as this witness.
 - Label stays PARTIAL. OPEN gaps stay as stated above.
 Composition OPEN: `cited_resilience_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.
+
+Backfill check (2026-12-21): witness/NEGATIVE pair already present
+in formal — `headline_witness` applies the headline theorem by
+name at `witnessSystem`, with `hysteresis_NEGATIVE`, `repeated_shocks_NEGATIVE`, `zero_margin_viability_NEGATIVE` (3 NEGATIVEs).
+No formal edit made in this round. Label PARTIAL aligns formal
+and note; not upgraded. Not compiled locally in this round;
+no compile claim — CI/lane verdict remains the check.

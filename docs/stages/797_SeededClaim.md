@@ -30,3 +30,20 @@ so for date 1 nothing is assumed about the claim.
   by 795 (iii). With a certificate that reads the state, continuity can fail (`LaterClose.cert_breaks`).
 - Pro-rata fund shares are a design choice. With fixed shares `ω` (787's default) the claim is not per-unit and
   795 (v) does not apply.
+
+## Backfill witness and NEGATIVE
+
+- `witness_797`: concrete plan (capacity `10`, cost/buffer/outside `1`) and one-buyer,
+  one-state economy (income/output `1`), loss rule constantly `2`, payout share and seed
+  contribution each `1/2`; applies `claim_nonneg` and the existence-iff component of headline
+  `seeded_forward` by name.
+- `negative_797_drop_loss_bound`: same model with loss rule constantly `100`, dropping
+  `claim_nonneg`'s named hypothesis `hL` (791's loss bound); per-unit loss `99/10` exceeds
+  output `1`, so the derived claim at `supply` is negative.
+- Qualified `#print axioms` lines for both declarations were added.
+- Label alignment: **mismatch flagged** — this note says PROVED, but the formal header carries
+  no Status label to align it to, so the note label is retained only as flagged, not as
+  header-confirmed.
+- Verification honesty: these backfill additions are **not compiled** (no local build run for
+  them) and their axiom audits are **not in evidence**; the compiled/audited counts above
+  predate the additions and do not cover them. CI is the verdict.

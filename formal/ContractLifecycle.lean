@@ -111,6 +111,68 @@ theorem step_version {l l' : Live P K} (h : Step consents now l l') : l.version 
 /-- Escrow dispatcher: escrow events run as guarded steps. -/
 alias escrow_guarded_step := EscrowDispatcher.guarded_step
 
+/-- Composition (fix-brief alias round, PARTIAL integration): `step_payer`
+composed with the escrow dispatcher's `guarded_step` (`escrow_guarded_step`),
+applied in the proof, not merely cited. No lifecycle step changes the payer,
+and a guarded escrow event is a step. -/
+theorem step_payer_escrow_composition {A : Type*} [Fintype A] [DecidableEq A]
+    {consents : P → Prop} {now : ℕ} {l l' : Live P K}
+    (h : Step consents now l l')
+    (T : IntegerEscrow.Terms A) (consent settled : A → ℕ → ℕ → Prop)
+    (cc sc : A → ℕ → ℕ → Bool)
+    (hc : ∀ a n r, cc a n r = true → consent a n r)
+    (hs : ∀ a n r, sc a n r = true → settled a n r)
+    (s : IntegerEscrow.State A) (e : EscrowDispatcher.Event A)
+    (hg : EscrowDispatcher.Guard T cc sc s e) :
+    l'.terms.payer = l.terms.payer ∧
+      IntegerEscrow.Step T consent settled s (EscrowDispatcher.evolve T s e) :=
+  ⟨step_payer h, escrow_guarded_step T consent settled cc sc hc hs s e hg⟩
+
+/-- Witness for `step_payer_escrow_composition`: the active contract
+`0 → 1` of amount `7` settles, keeping payer `0`, and a one-actor escrow
+clock ticks from `0` to `1` under its guard; hypotheses checked and the
+composition applied. -/
+theorem step_payer_escrow_composition_witness :
+    ∃ (T : IntegerEscrow.Terms (Fin 1)) (s : IntegerEscrow.State (Fin 1))
+      (l l' : Live (Fin 2) Bool),
+      Step (fun _ => True) 0 l l' ∧
+        EscrowDispatcher.Guard T (fun _ _ _ => true) (fun _ _ _ => true) s
+          (.tick 1) ∧
+        l'.terms.payer = l.terms.payer ∧
+        IntegerEscrow.Step T (fun _ _ _ => True) (fun _ _ _ => True) s
+          (EscrowDispatcher.evolve T s (.tick 1)) := by
+  refine ⟨⟨1, one_pos, 1, one_pos, 0, 0, 0, 0, le_refl 0, 0, 0, 0, 0⟩,
+    ⟨⟨fun _ => 0, fun _ => 0, 0, 0, 0⟩, .collecting, ∅, ∅, 0, ∅, ∅, 0⟩,
+    ⟨⟨0, 1, true, 7⟩, 10, 0, .active⟩, ⟨⟨0, 1, true, 7⟩, 10, 0, .settled⟩,
+    Step.settle _ rfl, Nat.zero_le 1, ?_⟩
+  exact step_payer_escrow_composition
+    (Step.settle (consents := fun _ : Fin 2 => True) (now := 0)
+      (⟨⟨0, 1, true, 7⟩, 10, 0, .active⟩ : Live (Fin 2) Bool) rfl)
+    (⟨1, one_pos, 1, one_pos, 0, 0, 0, 0, le_refl 0, 0, 0, 0, 0⟩ :
+      IntegerEscrow.Terms (Fin 1))
+    (fun _ _ _ => True) (fun _ _ _ => True)
+    (fun _ _ _ => true) (fun _ _ _ => true)
+    (fun _ _ _ _ => trivial) (fun _ _ _ _ => trivial)
+    (⟨⟨fun _ => 0, fun _ => 0, 0, 0, 0⟩, .collecting, ∅, ∅, 0, ∅, ∅, 0⟩ :
+      IntegerEscrow.State (Fin 1))
+    (.tick 1)
+    (by exact Nat.zero_le 1)
+
+/-- NEGATIVE for `step_payer_escrow_composition`: dropping the named
+hypothesis `h` (a lifecycle `Step`) breaks the payer conclusion in the same
+model: a live contract with payer `1` is not reached from payer `0` by any
+step, although the escrow tick guard still holds. -/
+theorem step_payer_escrow_composition_NEGATIVE :
+    ∃ (T : IntegerEscrow.Terms (Fin 1)) (s : IntegerEscrow.State (Fin 1))
+      (l l' : Live (Fin 2) Bool),
+      EscrowDispatcher.Guard T (fun _ _ _ => true) (fun _ _ _ => true) s
+          (.tick 1) ∧
+        ¬ l'.terms.payer = l.terms.payer := by
+  refine ⟨⟨1, one_pos, 1, one_pos, 0, 0, 0, 0, le_refl 0, 0, 0, 0, 0⟩,
+    ⟨⟨fun _ => 0, fun _ => 0, 0, 0, 0⟩, .collecting, ∅, ∅, 0, ∅, ∅, 0⟩,
+    ⟨⟨0, 1, true, 7⟩, 10, 0, .active⟩, ⟨⟨1, 0, true, 7⟩, 10, 0, .active⟩,
+    Nat.zero_le 1, by decide⟩
+
 end ContractLifecycle
 
 #print axioms ContractLifecycle.step_from_active
@@ -121,3 +183,6 @@ end ContractLifecycle
 #print axioms ContractLifecycle.transfer_amount
 #print axioms ContractLifecycle.step_version
 #print axioms ContractLifecycle.escrow_guarded_step
+#print axioms ContractLifecycle.step_payer_escrow_composition
+#print axioms ContractLifecycle.step_payer_escrow_composition_witness
+#print axioms ContractLifecycle.step_payer_escrow_composition_NEGATIVE

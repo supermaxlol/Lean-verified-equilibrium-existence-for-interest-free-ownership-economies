@@ -113,15 +113,16 @@ theorem congr {T : ℕ} {K L w r γ K' L' w' r' γ' : ℕ → ℝ} {ℓ x ℓ' x
   simplex t ht := by rw [hx t ht]; exact E.simplex t ht
 
 /-- **The date-`t` part of an equilibrium does not depend on the horizon.** -/
-theorem consistent (H : Hyp μ m φ A α i0) {T T' : ℕ} {K L w r γ K' L' w' r' γ' : ℕ → ℝ}
+theorem consistent (H : Hyp μ m φ A α i0) (hδ1 : δ < 1) {T T' : ℕ}
+    {K L w r γ K' L' w' r' γ' : ℕ → ℝ}
     {ℓ x ℓ' x' : ℕ → I → ℝ} (E : FiniteEq μ m φ κ A α s δ lam T K L w r γ ℓ x)
     (E' : FiniteEq μ m φ κ A α s δ lam T' K' L' w' r' γ' ℓ' x') (hK0 : K 0 = K' 0)
     (hx0 : x 0 = x' 0) :
     (∀ t, t ≤ T → t ≤ T' →
       K t = K' t ∧ L t = L' t ∧ w t = w' t ∧ r t = r' t ∧ ℓ t = ℓ' t ∧ x t = x' t) ∧
     (∀ t, t < T → t < T' → γ t = γ' t) := by
-  have U := unique (K0 := K 0) (x0 := x 0) H E rfl rfl
-  have U' := unique (K0 := K 0) (x0 := x 0) H E' hK0.symm hx0.symm
+  have U := unique (K0 := K 0) (x0 := x 0) H hδ1 E rfl rfl
+  have U' := unique (K0 := K 0) (x0 := x 0) H hδ1 E' hK0.symm hx0.symm
   refine ⟨fun t ht ht' => ?_, fun t ht ht' => (U.2 t ht).trans (U'.2 t ht').symm⟩
   obtain ⟨a1, a2, a3, a4, a5, a6⟩ := U.1 t ht
   obtain ⟨b1, b2, b3, b4, b5, b6⟩ := U'.1 t ht'
@@ -134,19 +135,19 @@ section Family
 variable {KT LT wT rT γT : ℕ → ℕ → ℝ} {ℓT xT : ℕ → ℕ → I → ℝ} {x0 : I → ℝ}
 
 /-- For `T ≥ t` the horizon-`T` equilibrium at date `t` is the constructed path. -/
-theorem eventually_eq (H : Hyp μ m φ A α i0)
+theorem eventually_eq (H : Hyp μ m φ A α i0) (hδ1 : δ < 1)
     (E : ∀ T, FiniteEq μ m φ κ A α s δ lam T (KT T) (LT T) (wT T) (rT T) (γT T) (ℓT T) (xT T))
     (hK0 : ∀ T, KT T 0 = K0) (hx0 : ∀ T, xT T 0 = x0) (t T : ℕ) (hT : t ≤ T) :
     KT T t = Kp μ m φ A α s δ K0 t ∧ LT T t = Lp μ m φ A α s δ K0 t ∧
       wT T t = wp μ m φ A α s δ K0 t ∧ rT T t = rp μ m φ A α s δ K0 t ∧
       (∀ i, ℓT T t i = ℓp μ m φ A α s δ K0 t i) ∧ xT T t = xp μ m φ κ A α s δ lam K0 x0 t :=
-  (unique H (E T) (hK0 T) (hx0 T)).1 t hT
+  (unique H hδ1 (E T) (hK0 T) (hx0 T)).1 t hT
 
-theorem eventually_gamma (H : Hyp μ m φ A α i0)
+theorem eventually_gamma (H : Hyp μ m φ A α i0) (hδ1 : δ < 1)
     (E : ∀ T, FiniteEq μ m φ κ A α s δ lam T (KT T) (LT T) (wT T) (rT T) (γT T) (ℓT T) (xT T))
     (hK0 : ∀ T, KT T 0 = K0) (hx0 : ∀ T, xT T 0 = x0) (t T : ℕ) (hT : t < T) :
     γT T t = γp μ m φ A α s δ K0 t :=
-  (unique H (E T) (hK0 T) (hx0 T)).2 t hT
+  (unique H hδ1 (E T) (hK0 T) (hx0 T)).2 t hT
 
 /-- A coordinate that is eventually equal to `c` tends to `c`. -/
 theorem tendsto_of_ge {f : ℕ → ℝ} {c : ℝ} (t : ℕ) (h : ∀ T, t ≤ T → f T = c) :
@@ -155,36 +156,36 @@ theorem tendsto_of_ge {f : ℕ → ℝ} {c : ℝ} (t : ℕ) (h : ∀ T, t ≤ T 
   filter_upwards [eventually_ge_atTop t] with T hT
   exact (h T hT).symm
 
-variable (H : Hyp μ m φ A α i0)
+variable (H : Hyp μ m φ A α i0) (hδ1 : δ < 1)
   (E : ∀ T, FiniteEq μ m φ κ A α s δ lam T (KT T) (LT T) (wT T) (rT T) (γT T) (ℓT T) (xT T))
   (hK0 : ∀ T, KT T 0 = K0) (hx0 : ∀ T, xT T 0 = x0)
-include H E hK0 hx0
+include H hδ1 E hK0 hx0
 
 theorem tendsto_K : Tendsto KT atTop (𝓝 (Kp μ m φ A α s δ K0)) :=
-  tendsto_pi_nhds.2 fun t => tendsto_of_ge t fun T hT => (eventually_eq H E hK0 hx0 t T hT).1
+  tendsto_pi_nhds.2 fun t => tendsto_of_ge t fun T hT => (eventually_eq H hδ1 E hK0 hx0 t T hT).1
 
 theorem tendsto_L : Tendsto LT atTop (𝓝 (Lp μ m φ A α s δ K0)) :=
-  tendsto_pi_nhds.2 fun t => tendsto_of_ge t fun T hT => (eventually_eq H E hK0 hx0 t T hT).2.1
+  tendsto_pi_nhds.2 fun t => tendsto_of_ge t fun T hT => (eventually_eq H hδ1 E hK0 hx0 t T hT).2.1
 
 theorem tendsto_w : Tendsto wT atTop (𝓝 (wp μ m φ A α s δ K0)) :=
   tendsto_pi_nhds.2 fun t => tendsto_of_ge t fun T hT =>
-    (eventually_eq H E hK0 hx0 t T hT).2.2.1
+    (eventually_eq H hδ1 E hK0 hx0 t T hT).2.2.1
 
 theorem tendsto_r : Tendsto rT atTop (𝓝 (rp μ m φ A α s δ K0)) :=
   tendsto_pi_nhds.2 fun t => tendsto_of_ge t fun T hT =>
-    (eventually_eq H E hK0 hx0 t T hT).2.2.2.1
+    (eventually_eq H hδ1 E hK0 hx0 t T hT).2.2.2.1
 
 theorem tendsto_gamma : Tendsto γT atTop (𝓝 (γp μ m φ A α s δ K0)) :=
   tendsto_pi_nhds.2 fun t => tendsto_of_ge (t + 1) fun T hT =>
-    eventually_gamma H E hK0 hx0 t T hT
+    eventually_gamma H hδ1 E hK0 hx0 t T hT
 
 theorem tendsto_hours : Tendsto ℓT atTop (𝓝 (ℓp μ m φ A α s δ K0)) :=
   tendsto_pi_nhds.2 fun t => tendsto_pi_nhds.2 fun i => tendsto_of_ge t fun T hT =>
-    (eventually_eq H E hK0 hx0 t T hT).2.2.2.2.1 i
+    (eventually_eq H hδ1 E hK0 hx0 t T hT).2.2.2.2.1 i
 
 theorem tendsto_shares : Tendsto xT atTop (𝓝 (xp μ m φ κ A α s δ lam K0 x0)) :=
   tendsto_pi_nhds.2 fun t => tendsto_pi_nhds.2 fun i => tendsto_of_ge t fun T hT => by
-    rw [(eventually_eq H E hK0 hx0 t T hT).2.2.2.2.2]
+    rw [(eventually_eq H hδ1 E hK0 hx0 t T hT).2.2.2.2.2]
 
 /-- **Horizon-`T` equilibria converge, in the product topology, to the constructed path.** -/
 theorem horizon_limit :
@@ -194,9 +195,11 @@ theorem horizon_limit :
       Tendsto γT atTop (𝓝 (γp μ m φ A α s δ K0)) ∧
       Tendsto ℓT atTop (𝓝 (ℓp μ m φ A α s δ K0)) ∧
       Tendsto xT atTop (𝓝 (xp μ m φ κ A α s δ lam K0 x0)) :=
-  ⟨tendsto_K H E hK0 hx0, tendsto_L H E hK0 hx0, tendsto_w H E hK0 hx0, tendsto_r H E hK0 hx0,
-    tendsto_gamma H E hK0 hx0, tendsto_hours H E hK0 hx0, tendsto_shares H E hK0 hx0⟩
+  ⟨tendsto_K H hδ1 E hK0 hx0, tendsto_L H hδ1 E hK0 hx0, tendsto_w H hδ1 E hK0 hx0,
+    tendsto_r H hδ1 E hK0 hx0, tendsto_gamma H hδ1 E hK0 hx0, tendsto_hours H hδ1 E hK0 hx0,
+    tendsto_shares H hδ1 E hK0 hx0⟩
 
+omit hδ1 in
 /-- **Joint limit: horizons and dates both to infinity, with `t ≤ T`.** -/
 theorem joint_limit [Nonempty I] (hs : 0 < s) (hδ : 0 < δ) (hδ1 : δ < 1) (hl0 : 0 ≤ lam)
     (hl1 : lam < 1) (hκ : ∀ i, 0 < κ i) {K L w r γ : ℝ} {ℓ x : I → ℝ}
@@ -208,7 +211,7 @@ theorem joint_limit [Nonempty I] (hs : 0 < s) (hδ : 0 < δ) (hδ1 : δ < 1) (hl
       Tendsto (fun n => rT (Tn n) (tn n)) atTop (𝓝 r) ∧
       ∀ i, Tendsto (fun n => xT (Tn n) (tn n) i) atTop (𝓝 (x i)) := by
   obtain ⟨cK, cL, cw, cr, -, cx⟩ := integrated_converge H hs hδ hδ1 hl0 hl1 hκ S h0 hx
-  have e := fun n => eventually_eq H E hK0 hx0 (tn n) (Tn n) (hle n)
+  have e := fun n => eventually_eq H hδ1 E hK0 hx0 (tn n) (Tn n) (hle n)
   refine ⟨?_, ?_, ?_, ?_, fun i => ?_⟩
   · exact (cK.comp ht).congr fun n => (e n).1.symm
   · exact (cL.comp ht).congr fun n => (e n).2.1.symm
@@ -218,6 +221,7 @@ theorem joint_limit [Nonempty I] (hs : 0 < s) (hδ : 0 < δ) (hδ1 : δ < 1) (hl
       show xp μ m φ κ A α s δ lam K0 x0 (tn n) i = xT (Tn n) (tn n) i
       rw [(e n).2.2.2.2.2]
 
+omit hδ1 in
 /-- **The terminal values of the horizon-`T` equilibrium tend to the stationary state.** -/
 theorem diagonal [Nonempty I] (hs : 0 < s) (hδ : 0 < δ) (hδ1 : δ < 1) (hl0 : 0 ≤ lam)
     (hl1 : lam < 1) (hκ : ∀ i, 0 < κ i) {K L w r γ : ℝ} {ℓ x : I → ℝ}
@@ -228,6 +232,7 @@ theorem diagonal [Nonempty I] (hs : 0 < s) (hδ : 0 < δ) (hδ1 : δ < 1) (hl0 :
   joint_limit H E hK0 hx0 hs hδ hδ1 hl0 hl1 hκ S h0 hx (Tn := id) (tn := id)
     (fun _ => le_rfl) tendsto_id
 
+omit hδ1 in
 /-- **Iterated limit: first `T → ∞` at each date, then `t → ∞`.** -/
 theorem iterated_limit [Nonempty I] (hs : 0 < s) (hδ : 0 < δ) (hδ1 : δ < 1) (hl0 : 0 ≤ lam)
     (hl1 : lam < 1) (hκ : ∀ i, 0 < κ i) {K L w r γ : ℝ} {ℓ x : I → ℝ}
@@ -237,7 +242,7 @@ theorem iterated_limit [Nonempty I] (hs : 0 < s) (hδ : 0 < δ) (hδ1 : δ < 1) 
       Tendsto (Lp μ m φ A α s δ K0) atTop (𝓝 L) ∧ Tendsto (wp μ m φ A α s δ K0) atTop (𝓝 w) ∧
       Tendsto (rp μ m φ A α s δ K0) atTop (𝓝 r) ∧ Tendsto (γp μ m φ A α s δ K0) atTop (𝓝 γ) ∧
       ∀ i, Tendsto (fun t => xp μ m φ κ A α s δ lam K0 x0 t i) atTop (𝓝 (x i)) :=
-  ⟨tendsto_pi_nhds.1 (tendsto_K H E hK0 hx0),
+  ⟨tendsto_pi_nhds.1 (tendsto_K H hδ1 E hK0 hx0),
     integrated_converge H hs hδ hδ1 hl0 hl1 hκ S h0 hx⟩
 
 end Family
@@ -264,12 +269,105 @@ theorem not_uniform [Nonempty I] (H : Hyp μ m φ A α i0) (hs : 0 < s) (hδ : 0
     congr (path_eq H hs hδ hδ1 hl0 hl1 hκ h0 hx0 T) (fun t ht => by simp [ht])
       (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl)
       (fun _ _ => rfl)
-  refine ⟨E, tendsto_K H E (fun T => by simp; rfl) (fun _ => rfl), ?_⟩
+  refine ⟨E, tendsto_K H hδ1 E (fun T => by simp; rfl) (fun _ => rfl), ?_⟩
   refine ⟨min K0 (Klo μ φ i0 A α s δ), lt_min h0 (Klo_pos H hs hδ), fun T => ?_⟩
   have hn : ¬ (T + 1 ≤ T) := Nat.not_succ_le_self T
   simp only [hn, ↓reduceIte, zero_sub, abs_neg]
   have hb := (path_bounds H hs hδ hδ1.le h0 (T + 1)).2.1
   exact hb.trans (le_abs_self _)
+
+/-- Concrete witness applying `horizon_limit` by name: one type
+(`Fin 1`) of mass `2`, income `0`, leisure weight `1`, saving fraction
+`κ = 1`, at `A = 1`, `α = s = δ = lam = 1 / 2`, with every horizon's
+equilibrium the constant stationary path `K = L = 1`, `w = r = 1 / 2`,
+`γ = 1`, hours `1 / 2`, shares `1`, started at `K0 = 1`, `x0 = 1`. -/
+theorem witness_horizon_limit :
+    Tendsto (fun _ _ : ℕ => (1 : ℝ)) atTop
+        (𝓝 (Kp (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+          1 (1 / 2) (1 / 2) (1 / 2) 1)) ∧
+      Tendsto (fun _ _ : ℕ => (1 : ℝ)) atTop
+        (𝓝 (Lp (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+          1 (1 / 2) (1 / 2) (1 / 2) 1)) ∧
+      Tendsto (fun _ _ : ℕ => (1 / 2 : ℝ)) atTop
+        (𝓝 (wp (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+          1 (1 / 2) (1 / 2) (1 / 2) 1)) ∧
+      Tendsto (fun _ _ : ℕ => (1 / 2 : ℝ)) atTop
+        (𝓝 (rp (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+          1 (1 / 2) (1 / 2) (1 / 2) 1)) ∧
+      Tendsto (fun _ _ : ℕ => (1 : ℝ)) atTop
+        (𝓝 (γp (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+          1 (1 / 2) (1 / 2) (1 / 2) 1)) ∧
+      Tendsto (fun (_ _ : ℕ) (_ : Fin 1) => (1 / 2 : ℝ)) atTop
+        (𝓝 (ℓp (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+          1 (1 / 2) (1 / 2) (1 / 2) 1)) ∧
+      Tendsto (fun (_ _ : ℕ) (_ : Fin 1) => (1 : ℝ)) atTop
+        (𝓝 (xp (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2)
+          (1 / 2) (1 / 2) 1 (fun _ : Fin 1 => (1 : ℝ)))) := by
+  have hH : Hyp (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+      (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) 0 :=
+    { hμ := fun _ : Fin 1 => (by norm_num : (0 : ℝ) ≤ 2)
+      hm := fun _ : Fin 1 => (by norm_num : (0 : ℝ) ≤ 0)
+      hφ := fun _ : Fin 1 => (by norm_num : (0 : ℝ) < 1)
+      hα := by norm_num
+      hα1 := by norm_num
+      hA := by norm_num
+      hm0 := rfl
+      hμ0 := by norm_num }
+  have hS : IsStationary (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+      (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2)
+      (1 / 2) (1 / 2) 1 1 (1 / 2) (1 / 2) 1 (fun _ : Fin 1 => (1 / 2 : ℝ))
+      (fun _ : Fin 1 => (1 : ℝ)) :=
+    { K_pos := by norm_num
+      L_pos := by norm_num
+      hours_nonneg := fun _ : Fin 1 => by norm_num
+      hours := fun _ : Fin 1 => ⟨by norm_num, fun _ => by norm_num⟩
+      clear := by
+        rw [Fin.sum_univ_one]
+        norm_num
+      wage_eq := by
+        show (1 / 2) = wage 1 (1 / 2) 1 1
+        unfold wage
+        norm_num [Real.one_rpow]
+      rent_eq := by
+        show (1 / 2) = rent 1 (1 / 2) 1 1
+        unfold rent
+        norm_num [Real.one_rpow]
+      accum := by
+        show (1 : ℝ) = (1 / 2) * output 1 (1 / 2) 1 1 + (1 - 1 / 2) * 1
+        unfold output
+        norm_num [Real.one_rpow]
+      issue := by
+        show EnterpriseInvest.Finances (1 / 2) 1 (EnterpriseInvest.invest (1 / 2) 1 1) 1
+        unfold EnterpriseInvest.Finances EnterpriseInvest.invest
+        norm_num
+      shares := by
+        funext i
+        show ConstrainedShares.stepK 1 (1 / 2) (fun _ : Fin 1 => (1 : ℝ))
+            (fun _ : Fin 1 => (1 : ℝ)) i = 1
+        simp only [ConstrainedShares.stepK, ConstrainedShares.saveStep, VotedOwnership.issue,
+          Fin.sum_univ_one, Fintype.card_fin]
+        norm_num
+      simplex := ⟨fun _ : Fin 1 => by norm_num, by rw [Fin.sum_univ_one]⟩ }
+  exact horizon_limit hH (by norm_num) (fun T : ℕ => constant_finiteEq hS T)
+    (fun _ : ℕ => rfl) (fun _ : ℕ => rfl)
+
+/-- NEGATIVE for `horizon_limit`, dropping the single named hypothesis
+`hK0` (`∀ T, KT T 0 = K0`): the same constant stationary family, but
+with the claimed starting capital `K0 = 2` instead of `1`, so `hK0`
+fails (`1 ≠ 2`) while `Hyp`, `hδ1`, the equilibrium family and `hx0`
+still hold. The capital family is constantly `1`, so it does not tend
+to the constructed path started at `2`, whose date-`0` value is `2`. -/
+theorem horizon_limit_NEGATIVE_dropping_hK0 :
+    ¬ Tendsto (fun _ _ : ℕ => (1 : ℝ)) atTop
+      (𝓝 (Kp (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+        1 (1 / 2) (1 / 2) (1 / 2) 2)) := by
+  intro h
+  have huniq := tendsto_nhds_unique h
+    (tendsto_const_nhds (x := fun _ : ℕ => (1 : ℝ)) (f := atTop))
+  have h0 := congrFun huniq 0
+  change (2 : ℝ) = 1 at h0
+  norm_num at h0
 
 end HorizonLimit
 
@@ -291,3 +389,5 @@ end HorizonLimit
 #print axioms HorizonLimit.diagonal
 #print axioms HorizonLimit.iterated_limit
 #print axioms HorizonLimit.not_uniform
+#print axioms HorizonLimit.witness_horizon_limit
+#print axioms HorizonLimit.horizon_limit_NEGATIVE_dropping_hK0

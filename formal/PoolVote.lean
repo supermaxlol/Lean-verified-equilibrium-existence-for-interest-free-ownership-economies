@@ -329,6 +329,87 @@ theorem pool_vote [Nonempty Hh] {p : Hh → Sx → ℝ} (hp : ∀ h s, 0 ≤ p h
   linarith
 
 end pool
+
+/-- Witness for `pool_vote`: two households, two states, beliefs
+`![1/2, 1/2]` for both, incomes `![![1, 3], ![3, 1]]` (each household's
+loss is the other's gain) and equal voting weights `![1, 1]`. Every
+hypothesis is checked and `pool_vote` is applied. -/
+theorem pool_vote_witness :
+    (∀ h s, 0 ≤ (fun _ : Fin 2 => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) h s) ∧
+      (∀ h s, 0 < (![![1, 3], ![3, 1]] : Fin 2 → Fin 2 → ℝ) h s) ∧
+      (∀ h, 0 ≤ (![1, 1] : Fin 2 → ℝ) h) ∧
+      ∃ m ∈ Icc (0 : ℝ) 1,
+        (∀ x ∈ Icc (0 : ℝ) 1, ∑ k, (![1, 1] : Fin 2 → ℝ) k
+          ≤ 2 * ∑ k ∈ Finset.univ.filter
+            (fun k => V ((fun _ : Fin 2 => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) k)
+                ((![![1, 3], ![3, 1]] : Fin 2 → Fin 2 → ℝ) k)
+                (mean (![![1, 3], ![3, 1]] : Fin 2 → Fin 2 → ℝ)) x
+              ≤ V ((fun _ : Fin 2 => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) k)
+                ((![![1, 3], ![3, 1]] : Fin 2 → Fin 2 → ℝ) k)
+                (mean (![![1, 3], ![3, 1]] : Fin 2 → Fin 2 → ℝ)) m),
+            (![1, 1] : Fin 2 → ℝ) k) ∧
+        ((∀ h, ∑ s, (fun _ : Fin 2 => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) h s = 1)
+          → ∑ k, (![1, 1] : Fin 2 → ℝ) k
+            < 2 * ∑ k ∈ Finset.univ.filter
+              (fun k => 1 < ∑ s,
+                (fun _ : Fin 2 => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) k s
+                  * (mean (![![1, 3], ![3, 1]] : Fin 2 → Fin 2 → ℝ) s
+                    / (![![1, 3], ![3, 1]] : Fin 2 → Fin 2 → ℝ) k s)),
+              (![1, 1] : Fin 2 → ℝ) k
+          → 0 < m) := by
+  have hp : ∀ h s, 0 ≤ (fun _ : Fin 2 => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) h s :=
+    fun _ s => by fin_cases s <;> norm_num
+  have hy : ∀ h s, 0 < (![![1, 3], ![3, 1]] : Fin 2 → Fin 2 → ℝ) h s :=
+    fun h s => by fin_cases h <;> fin_cases s <;> norm_num
+  have hw : ∀ h, 0 ≤ (![1, 1] : Fin 2 → ℝ) h :=
+    fun h => by fin_cases h <;> norm_num
+  exact ⟨hp, hy, hw, pool_vote hp hy hw⟩
+
+/-- NEGATIVE for `pool_vote`: same beliefs and incomes, but the named
+hypothesis `hw` (nonnegative voting weights) is dropped at weights
+`![-1, -1]`, while `hp` and `hy` still hold. Against the rival rate
+`x = m` every voter weakly prefers `m`, so the undefeated inequality
+would read `-2 ≤ 2 * (-2)`, which is false; hence no such rate exists. -/
+theorem pool_vote_NEGATIVE :
+    (∀ h s, 0 ≤ (fun _ : Fin 2 => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) h s) ∧
+      (∀ h s, 0 < (![![1, 3], ![3, 1]] : Fin 2 → Fin 2 → ℝ) h s) ∧
+      ¬ (∀ h, 0 ≤ (![-1, -1] : Fin 2 → ℝ) h) ∧
+      ¬ ∃ m ∈ Icc (0 : ℝ) 1,
+        (∀ x ∈ Icc (0 : ℝ) 1, ∑ k, (![-1, -1] : Fin 2 → ℝ) k
+          ≤ 2 * ∑ k ∈ Finset.univ.filter
+            (fun k => V ((fun _ : Fin 2 => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) k)
+                ((![![1, 3], ![3, 1]] : Fin 2 → Fin 2 → ℝ) k)
+                (mean (![![1, 3], ![3, 1]] : Fin 2 → Fin 2 → ℝ)) x
+              ≤ V ((fun _ : Fin 2 => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) k)
+                ((![![1, 3], ![3, 1]] : Fin 2 → Fin 2 → ℝ) k)
+                (mean (![![1, 3], ![3, 1]] : Fin 2 → Fin 2 → ℝ)) m),
+            (![-1, -1] : Fin 2 → ℝ) k) ∧
+        ((∀ h, ∑ s, (fun _ : Fin 2 => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) h s = 1)
+          → ∑ k, (![-1, -1] : Fin 2 → ℝ) k
+            < 2 * ∑ k ∈ Finset.univ.filter
+              (fun k => 1 < ∑ s,
+                (fun _ : Fin 2 => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) k s
+                  * (mean (![![1, 3], ![3, 1]] : Fin 2 → Fin 2 → ℝ) s
+                    / (![![1, 3], ![3, 1]] : Fin 2 → Fin 2 → ℝ) k s)),
+              (![-1, -1] : Fin 2 → ℝ) k
+          → 0 < m) := by
+  refine ⟨fun _ s => by fin_cases s <;> norm_num,
+    fun h s => by fin_cases h <;> fin_cases s <;> norm_num,
+    fun h => by have := h 0; norm_num at this, fun h => ?_⟩
+  obtain ⟨m, hm, hc, -⟩ := h
+  have hself := hc m hm
+  have hfilter : Finset.univ.filter
+      (fun k => V ((fun _ : Fin 2 => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) k)
+          ((![![1, 3], ![3, 1]] : Fin 2 → Fin 2 → ℝ) k)
+          (mean (![![1, 3], ![3, 1]] : Fin 2 → Fin 2 → ℝ)) m
+        ≤ V ((fun _ : Fin 2 => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) k)
+          ((![![1, 3], ![3, 1]] : Fin 2 → Fin 2 → ℝ) k)
+          (mean (![![1, 3], ![3, 1]] : Fin 2 → Fin 2 → ℝ)) m)
+      = Finset.univ :=
+    Finset.filter_true_of_mem fun k _ => le_refl _
+  rw [hfilter] at hself
+  norm_num [Fin.sum_univ_two] at hself
+
 end PoolVote
 
 end
@@ -341,3 +422,5 @@ end
 #print axioms PoolVote.share_sum
 #print axioms PoolVote.full_pool_all
 #print axioms PoolVote.pool_vote
+#print axioms PoolVote.pool_vote_witness
+#print axioms PoolVote.pool_vote_NEGATIVE

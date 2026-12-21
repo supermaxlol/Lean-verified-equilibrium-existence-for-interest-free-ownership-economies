@@ -1,15 +1,24 @@
 'DeterministicEndogenousEquilibrium.settlementCash' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DeterministicEndogenousEquilibrium.investmentCash' depends on axioms: [propext, Classical.choice, Quot.sound]
-'DeterministicEndogenousEquilibrium.settlement_eq_investment_of_funding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeterministicEndogenousEquilibrium.settlement_eq_investment_of_funding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'DeterministicEndogenousEquilibrium.DeterministicEquilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
-'DeterministicEndogenousEquilibrium.HouseholdBindingInterface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeterministicEndogenousEquilibrium.HouseholdBindingInterface' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'DeterministicEndogenousEquilibrium.successor_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DeterministicEndogenousEquilibrium.same_tuple_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DeterministicEndogenousEquilibrium.deterministic_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
-'DeterministicEndogenousEquilibrium.exact_replacement_of_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeterministicEndogenousEquilibrium.exact_replacement_of_stationary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'DeterministicEndogenousEquilibrium.acceptance_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DeterministicEndogenousEquilibrium.boundaries_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DeterministicEndogenousEquilibrium.deterministic_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DeterministicEndogenousEquilibrium.regression1256Boundaries' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DeterministicEndogenousEquilibrium.regression1186' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DeterministicEndogenousEquilibrium.regression1290' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeterministicEndogenousEquilibrium.deterministic_exists_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

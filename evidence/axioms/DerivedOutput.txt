@@ -22,3 +22,5 @@
 'DerivedOutput.level_equilibrium_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DerivedOutput.derived_equilibrium_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DerivedOutput.integrated_equilibrium_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DerivedOutput.witness_survival' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DerivedOutput.survival_NEGATIVE_dropping_hYb' depends on axioms: [propext, Classical.choice, Quot.sound]

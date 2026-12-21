@@ -15,3 +15,7 @@
 'IntegratedStability.lambda_one_not_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IntegratedStability.lambda_one_vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IntegratedStability.equal_kappa_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegratedStability.witness_integrated_converge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegratedStability.integrated_converge_NEGATIVE_dropping_h0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

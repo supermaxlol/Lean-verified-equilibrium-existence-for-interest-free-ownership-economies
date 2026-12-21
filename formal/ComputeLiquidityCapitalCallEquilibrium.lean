@@ -479,6 +479,39 @@ theorem dilution_at_cash_limited_issue_price [Nonempty ι]
   exact ⟨e, rfl, rfl, rfl, rfl, hdisc.1, hdisc.2.1, hdisc.2.2.1,
     hdisc.2.2.2.2, hdil.1, hdil.2.1, hdil.2.2.1⟩
 
+/-- Concrete witness for `call_clears_iff_liquid`: one owner (`Fin 1`)
+with share `1`, dated need `4`, liquid wealth `5` and maximal capped
+payment `4`; `hshare` and `hpaid` are checked and the headline is
+applied by name. -/
+theorem call_clears_iff_liquid_witness :
+    (∑ _i : Fin 1, (1 : ℝ)) = 1 ∧
+      (∀ _i : Fin 1, (4 : ℝ) = min ((1 : ℝ) * 4) 5) ∧
+      ((CallClears ⟨(4 : ℝ), fun _ : Fin 1 => (1 : ℝ),
+            fun _ : Fin 1 => (5 : ℝ), fun _ : Fin 1 => (4 : ℝ),
+            fun _ : Fin 1 => by norm_num⟩
+          ↔ ∀ _i : Fin 1, (1 : ℝ) * 4 ≤ 5) ∧
+        (4 : ℝ) - (∑ _i : Fin 1, (4 : ℝ))
+          = ∑ _i : Fin 1, max ((1 : ℝ) * 4 - 5) 0 ∧
+        ∀ _i : Fin 1, (5 : ℝ) = 0 → (4 : ℝ) ≤ 0) := by
+  refine ⟨by norm_num [Fin.sum_univ_one], fun _ => by norm_num, ?_⟩
+  exact call_clears_iff_liquid _
+    (by show (∑ _i : Fin 1, (1 : ℝ)) = 1
+        norm_num [Fin.sum_univ_one])
+    (fun _ => by norm_num)
+
+/-- NEGATIVE for `call_clears_iff_liquid`, dropping the named hypothesis
+`hshare : ∑ i, c.share i = 1` in the same one-owner model (need `4`,
+liquid wealth `5`) with share `2` and maximal capped payment `5`:
+`hpaid` still holds, shares sum to `2`, and the shortfall identity
+fails (`4 - 5 = -1` against a binding-cap sum of `3`). -/
+theorem call_clears_iff_liquid_NEGATIVE_dropping_hshare :
+    (∀ _i : Fin 1, (5 : ℝ) = min ((2 : ℝ) * 4) 5) ∧
+      ¬ ((∑ _i : Fin 1, (2 : ℝ)) = 1) ∧
+      ¬ ((4 : ℝ) - (∑ _i : Fin 1, (5 : ℝ))
+        = ∑ _i : Fin 1, max ((2 : ℝ) * 4 - 5) 0) := by
+  refine ⟨fun _ => by norm_num, by norm_num [Fin.sum_univ_one],
+    by norm_num [Fin.sum_univ_one]⟩
+
 end ComputeLiquidityCapitalCallEquilibrium
 
 #print axioms ComputeLiquidityCapitalCallEquilibrium.CapitalCall
@@ -494,3 +527,5 @@ end ComputeLiquidityCapitalCallEquilibrium
 #print axioms ComputeLiquidityCapitalCallEquilibrium.call_cannot_extract_beyond_liquid
 #print axioms ComputeLiquidityCapitalCallEquilibrium.calls_fail_together
 #print axioms ComputeLiquidityCapitalCallEquilibrium.dilution_at_cash_limited_issue_price
+#print axioms ComputeLiquidityCapitalCallEquilibrium.call_clears_iff_liquid_witness
+#print axioms ComputeLiquidityCapitalCallEquilibrium.call_clears_iff_liquid_NEGATIVE_dropping_hshare

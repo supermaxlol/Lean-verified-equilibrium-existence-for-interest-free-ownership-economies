@@ -93,6 +93,26 @@ theorem contribution_screens (I k k' μ μbar : ℝ) (hμ : 0 < μbar) (hkk : k 
       div_pos (mul_pos (by linarith) (by linarith)) hμ
     linarith
 
+/-- Witness for `stays_iff`: project `10`, contribution `2`, type mean `12`,
+pool mean `10` and outside premium `1/2` satisfy both hypotheses; the headline
+applies and the type stays. -/
+theorem stays_iff_witness :
+    0 < (10 : ℝ) ∧ (2 : ℝ) < 10 ∧
+      ((10 - 2 : ℝ) / 10 * 12 ≤ (10 - 2) * (1 + 1 / 2) ↔
+        (12 : ℝ) ≤ (1 + 1 / 2) * 10) ∧ (12 : ℝ) ≤ (1 + 1 / 2) * 10 :=
+  ⟨by norm_num, by norm_num,
+    stays_iff 10 2 12 10 (1 / 2) (by norm_num) (by norm_num), by norm_num⟩
+
+/-- NEGATIVE for `stays_iff` without the named hypothesis `hk : k < I`: at full
+contribution `k = I = 10` the profit-sharing payment is `0`, so the payment
+inequality holds for a type of mean `20`, while the stay condition
+`μ ≤ (1 + φ) μbar` fails at `φ = 0`; the equivalence fails. -/
+theorem stays_iff_NEGATIVE_without_hk :
+    0 < (10 : ℝ) ∧ ¬ ((10 : ℝ) < 10) ∧
+      ¬ (((10 - 10 : ℝ) / 10 * 20 ≤ (10 - 10) * (1 + 0) ↔
+        (20 : ℝ) ≤ (1 + 0) * 10)) := by
+  norm_num
+
 end MeanSelection
 
 end
@@ -106,3 +126,5 @@ end
 #print axioms MeanSelection.lender_return
 #print axioms MeanSelection.gain_diff
 #print axioms MeanSelection.contribution_screens
+#print axioms MeanSelection.stays_iff_witness
+#print axioms MeanSelection.stays_iff_NEGATIVE_without_hk

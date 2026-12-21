@@ -1,8 +1,6 @@
 'InstitutionalAccessControl.captureMargin_eq' depends on axioms: [propext, Quot.sound]
 'InstitutionalAccessControl.basin_threshold_sharp' depends on axioms: [propext, Quot.sound]
-'InstitutionalAccessControl.institutionalStabilityAndBasins1879_PARTIAL' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'InstitutionalAccessControl.institutionalStabilityAndBasins1879_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InstitutionalAccessControl.witness_1879' depends on axioms: [propext, Quot.sound]
 'InstitutionalAccessControl.basin_boundary_NEGATIVE' depends on axioms: [propext, Quot.sound]
 'InstitutionalAccessControl.basin_not_concentration_hollow' depends on axioms: [propext, Classical.choice, Quot.sound]

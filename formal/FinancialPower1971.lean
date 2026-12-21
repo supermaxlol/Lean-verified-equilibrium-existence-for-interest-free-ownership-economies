@@ -33,7 +33,7 @@ terms remain stipulated, not ESC contract states.
 **Status: PARTIAL (conditional).** Terms are stipulated;
 credit assessment, interest-free contract structure,
 default and real capital allocation are OPEN. Counts
-0/2/10 unchanged. No repo edit, push, merge, CI or publish.
+0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace MaterialPower
@@ -95,7 +95,7 @@ is the Stage 1969 machinery, and the same financing gate
 already extracts access rent 12 on the common path
 (Stage 1867). Financial power is exercised through terms,
 not read off the wealth stock. -/
-theorem financialPower1971_PARTIAL :
+theorem financialPower1971_canonical_check_PARTIAL :
     canonicalFinancingTerms.creditLimit < bankResources.wealth ∧
       canonicalFinancingTerms.liquidityProvided =
         canonicalFinancingTerms.creditLimit ∧
@@ -150,6 +150,17 @@ theorem wealth_not_financing_power_hollow :
         bankResources.wealth := by
   exact ⟨rfl, rfl, rfl, by decide⟩
 
+/-- General headline (Stage 1971, hollow-headline fix): quantified
+statement proved by applying the in-file general lemma. The closed
+canonical conjunction is retained as `financialPower1971_canonical_check_PARTIAL`;
+canonical values and composition legs stay there. PARTIAL: the
+general statement is narrower than the canonical conjunction. -/
+theorem financialPower1971_PARTIAL (t : FinancingTerms) (need : Nat) :
+    approvedFinancing t need ≤ t.creditLimit ∧
+      (need ≤ t.creditLimit → approvedFinancing t need = need) :=
+  ⟨approved_le_limit t need, approved_of_within_limit t need⟩
+
+#print axioms MaterialPower.financialPower1971_canonical_check_PARTIAL
 #print axioms MaterialPower.financialPower1971_PARTIAL
 #print axioms MaterialPower.ownership_not_credit_access_NEGATIVE
 #print axioms MaterialPower.witness_1971

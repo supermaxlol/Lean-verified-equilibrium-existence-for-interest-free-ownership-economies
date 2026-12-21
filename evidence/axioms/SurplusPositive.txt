@@ -1,2 +1,5 @@
+'SurplusPositive.V_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SurplusPositive.opt_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SurplusPositive.cycle_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SurplusPositive.cycle_pos_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SurplusPositive.cycle_pos_hp_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

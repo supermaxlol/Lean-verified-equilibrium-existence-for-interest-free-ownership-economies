@@ -15,7 +15,7 @@ invariant. Here the whole 746 argument is re-instantiated on `(0, R]` with shock
       `V(W₀) = u*(W₀) + log W₀/(1 − β)`, and the greedy stationary policy attains it.
 At `R = 1` this is 746. With 762 (`R ≥ 2` is ill-posed) the shock range is settled for finitely many shocks.
 Not claimed: continuous shock distributions.
-Status: draft. -/
+Status: PROVED. -/
 noncomputable section
 open scoped BigOperators
 open Set Filter Topology Finset
@@ -553,6 +553,58 @@ theorem greedy_value (S : Shock R p ρ) (hβ0 : 0 < β) (hβ1 : β < 1) (hS : Sm
   unfold V
   exact hlim.congr fun n => (JL_eq S hβ1 n τ hτA W0.1 W0.2).symm
 
+/-- Witness: one shock state (`Sx = Unit`), `p = 1`, `ρ = R = 3 / 2`,
+`β = 1 / 2`, initial wealth `1`, and `ε` supplied by `eps_exists`.
+`greedy_value` applied by name gives an admissible policy attaining a
+limit `U`, and `policy_optimal` applied by name bounds every
+convergent admissible policy's limit by the same `U`. -/
+theorem greedy_policy_witness :
+    ∃ (ε : ℝ) (τ : List Unit → ℝ → ℝ) (U : ℝ),
+      Small (1 / 2 : ℝ) (3 / 2 : ℝ)
+          (Lr (fun _ : Unit => (1 : ℝ)) (fun _ : Unit => (3 / 2 : ℝ))) ε ∧
+        Adm (3 / 2 : ℝ) τ ∧
+        Tendsto (fun n : ℕ => JL (1 / 2 : ℝ) (fun _ : Unit => (1 : ℝ))
+            (fun _ : Unit => (3 / 2 : ℝ)) n τ (1 : ℝ)) atTop (𝓝 U) ∧
+        ∀ U' : ℝ, Tendsto (fun n : ℕ => JL (1 / 2 : ℝ)
+            (fun _ : Unit => (1 : ℝ)) (fun _ : Unit => (3 / 2 : ℝ)) n τ (1 : ℝ))
+            atTop (𝓝 U') → U' ≤ U := by
+  have hShock : Shock (3 / 2 : ℝ) (fun _ : Unit => (1 : ℝ))
+      (fun _ : Unit => (3 / 2 : ℝ)) :=
+    ⟨by norm_num, by norm_num, fun _ : Unit => zero_le_one, by simp,
+      fun _ : Unit => by norm_num, fun _ : Unit => le_refl (3 / 2 : ℝ)⟩
+  obtain ⟨ε, hS⟩ := eps_exists (β := (1 / 2 : ℝ)) (by norm_num) (by norm_num)
+    (3 / 2 : ℝ) (Lr (fun _ : Unit => (1 : ℝ)) (fun _ : Unit => (3 / 2 : ℝ)))
+  obtain ⟨τ, hτ, -, hlim⟩ := greedy_value (Sx := Unit) (R := (3 / 2 : ℝ))
+    (p := fun _ : Unit => (1 : ℝ)) (ρ := fun _ : Unit => (3 / 2 : ℝ))
+    (β := (1 / 2 : ℝ)) (ε := ε) hShock (by norm_num) (by norm_num) hS
+    (ρl := (3 / 2 : ℝ)) (by norm_num) (fun _ : Unit => le_refl (3 / 2 : ℝ))
+    (⟨(1 : ℝ), ⟨by norm_num, by norm_num⟩⟩ : X (3 / 2 : ℝ))
+  refine ⟨ε, τ, V (Sx := Unit) (R := (3 / 2 : ℝ))
+      (p := fun _ : Unit => (1 : ℝ)) (ρ := fun _ : Unit => (3 / 2 : ℝ))
+      (β := (1 / 2 : ℝ)) (ε := ε) hShock (by norm_num) (by norm_num) hS
+      (⟨(1 : ℝ), ⟨by norm_num, by norm_num⟩⟩ : X (3 / 2 : ℝ)),
+    hS, hτ, hlim, fun U' : ℝ => fun hU' : Tendsto
+      (fun n : ℕ => JL (1 / 2 : ℝ) (fun _ : Unit => (1 : ℝ))
+        (fun _ : Unit => (3 / 2 : ℝ)) n τ (1 : ℝ)) atTop (𝓝 U') => ?_⟩
+  exact policy_optimal (Sx := Unit) (R := (3 / 2 : ℝ))
+    (p := fun _ : Unit => (1 : ℝ)) (ρ := fun _ : Unit => (3 / 2 : ℝ))
+    (β := (1 / 2 : ℝ)) (ε := ε) hShock (by norm_num) (by norm_num) hS hτ
+    (⟨(1 : ℝ), ⟨by norm_num, by norm_num⟩⟩ : X (3 / 2 : ℝ)) hU'
+
+/-- NEGATIVE: dropping the named hypothesis `hR2 : R < 2` of `Shock`
+(hence of `next_mem`) in the same one-state model, with `R = ρ = 3`
+instead of `3 / 2`, wealth `W = 3` and action `κ = 1 / 4`: next wealth
+`3 * g 3 (1 / 4) = -27 / 16` is not positive, so the conclusion of
+`next_mem` (membership in `Ioc 0 3`) fails. The other `Shock` fields
+(`1 ≤ 3`, `p = 1`, `0 < ρ ≤ R`) are retained. -/
+theorem next_wealth_without_R_lt_two_NEGATIVE :
+    (3 : ℝ) * g (3 : ℝ) (1 / 4 : ℝ) ∉ Ioc (0 : ℝ) (3 : ℝ) ∧ ¬ (3 : ℝ) < 2 := by
+  refine ⟨fun h : (3 : ℝ) * g (3 : ℝ) (1 / 4 : ℝ) ∈ Ioc (0 : ℝ) (3 : ℝ) => ?_,
+    by norm_num⟩
+  have h0 : (0 : ℝ) < (3 : ℝ) * g (3 : ℝ) (1 / 4 : ℝ) := h.1
+  unfold g at h0
+  norm_num at h0
+
 end LogShockR
 
 end
@@ -560,3 +612,5 @@ end
 #print axioms LogShockR.bell_all
 #print axioms LogShockR.policy_optimal
 #print axioms LogShockR.greedy_value
+#print axioms LogShockR.greedy_policy_witness
+#print axioms LogShockR.next_wealth_without_R_lt_two_NEGATIVE

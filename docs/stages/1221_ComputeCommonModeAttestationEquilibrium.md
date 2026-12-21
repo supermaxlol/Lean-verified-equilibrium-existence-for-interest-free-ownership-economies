@@ -69,6 +69,20 @@ what price). Who sets quorum, reward and slash is Wave 9 governance.
   real job (Stage B1 `false_job_funds`), and certification without an
   honest quorum does not imply truth (`EvidenceGate.certified_not_true`).
   The gate certifies reports, never the world.
+- `headline_witness` (backfill witness, not compiled in this round,
+  no CI verdict in evidence): `attestation_floor` applied by name at
+  two authorised attesters, quorum `2`, common-mode mass `1 / 4`,
+  idiosyncratic error `1 / 2`, reward `3`, slash `5`, gain `-1`,
+  uniform mass `1 / 2` on two states, shock set `{0}` inside the
+  full wrong set; floor, limit, product and shock-mass legs stated.
+- `hc1_drop_NEGATIVE` (backfill NEGATIVE, not compiled in this
+  round, no CI verdict in evidence): same regime except common-mode
+  mass `2`, dropping the named hypothesis `hc1`
+  (`r.commonMode ≤ 1`); the floor leg fails at zero attesters
+  (joint error `1 < 2`). Third NEGATIVE boundary, after
+  `more_attesters_not_more_safety` and `quorum_not_truth`. Label
+  remains **PARTIAL**, aligned with the formal header;
+  manifest/axiom-log counts follow CI confirmation.
 
 ## Supplied vs derived
 
@@ -92,8 +106,10 @@ bound and converse, reputation threshold, buffer consequence.
   loss floor `c * price` as an explicit hypothesis on the net path and
   derives the buffer bound from it; no stage yet derives that loss path
   from the error floor itself, and none is claimed here.
-- Declaration count is 10 (1 structure, 1 definition, 8 theorems),
-  inside the design's 9–11.
+- Declaration count is 12 (1 structure, 1 definition, 10 theorems)
+  after the backfill witness/NEGATIVE pair; it was 10 (1 structure,
+  1 definition, 8 theorems), inside the design's 9–11, before that
+  pair.
 
 ## Not claimed
 

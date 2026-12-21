@@ -35,7 +35,7 @@ state over the Phase A/B/D objects.
 state; the feedback transition is Stage 1854, persistence Stage
 1855, and no material or normative validity is claimed for the
 canonical data. Counts 0 closed-conditional / 2 NEGATIVE-bounded /
-10 PARTIAL unchanged. No publish/merge/push.
+10 PARTIAL unchanged.
 -/
 
 namespace InstitutionalAccessControl

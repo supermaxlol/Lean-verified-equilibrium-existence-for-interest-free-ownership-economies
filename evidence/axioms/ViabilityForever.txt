@@ -22,3 +22,8 @@
 'ViabilityForever.witnessBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ViabilityForever.witnessBudgetShocked' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ViabilityForever.viability_forever_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ViabilityForever.viable_forever_on_infinite_equilibrium_path' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ViabilityForever.viable_forever_iff_cumulative_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ViabilityForever.viable_forever_NEGATIVE_dropping_hclear' depends on axioms: [propext, Classical.choice, Quot.sound]

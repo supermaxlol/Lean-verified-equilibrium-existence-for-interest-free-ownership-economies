@@ -133,8 +133,63 @@ theorem unique_uniform (π : H → ℝ) (hπ : ∀ h, 0 ≤ π h) {β p e : ℝ}
   intro k hk
   exact (mul_right_cancel₀ (hsc k).ne' (hu k hk)).symm
 
+/-! ## Concrete witness and NEGATIVE for `unique_uniform`
+
+One household, weight `3 / 2`, uniform patience `β = 1`, horizon `2`,
+issuance `e = 1`. The witness has `p = 2`; the NEGATIVE has `p = 1 / 2`. -/
+
+/-- Non-vacuity witness. Every hypothesis of `unique_uniform` holds for
+the concrete model (`hπ`, `hβ`, `hp`, `he` are checked in the proof),
+and the headline is applied by name. -/
+theorem unique_uniform_witness :
+    ∀ ρ ρ' : ℕ → ℝ,
+      CohortBox.IsFix 2 (fun _ : Fin 1 => 3 / 2) (fun _ => 1) 2 1 ρ →
+      CohortBox.IsFix 2 (fun _ : Fin 1 => 3 / 2) (fun _ => 1) 2 1 ρ' →
+      ∀ k ≤ 2, ρ k = ρ' k :=
+  fun ρ ρ' hf hf' =>
+    unique_uniform (fun _ : Fin 1 => 3 / 2) (fun _ => by norm_num)
+      (β := 1) (p := 2) (e := 1) one_pos (by norm_num) zero_le_one ρ ρ' hf hf'
+
+/-- One solution in the NEGATIVE below: the constant path `ρ ≡ 1`. -/
+theorem isFix_NEGATIVE_one :
+    CohortBox.IsFix 2 (fun _ : Fin 1 => 3 / 2) (fun _ => 1) (1 / 2) 1
+      (fun _ => 1) := by
+  refine ⟨rfl, fun k _ => one_pos, fun t ht1 htN => ?_⟩
+  interval_cases t <;>
+    norm_num [CohortBox.RHS, CohortBox.T, Finset.sum_Ico_eq_sum_range,
+      Finset.sum_range_succ]
+
+/-- A second solution in the NEGATIVE below: `ρ 0 = 1`, `ρ 1 = ρ 2 = 1 / 4`. -/
+theorem isFix_NEGATIVE_quarter :
+    CohortBox.IsFix 2 (fun _ : Fin 1 => 3 / 2) (fun _ => 1) (1 / 2) 1
+      (fun k => if k = 0 then (1 : ℝ) else 1 / 4) := by
+  have hsqrt : (1 / 4 : ℝ) ^ ((1 : ℝ) / 2) = 1 / 2 := by
+    rw [← Real.sqrt_eq_rpow, show (1 / 4 : ℝ) = (1 / 2) ^ 2 by norm_num,
+      Real.sqrt_sq (by norm_num)]
+  refine ⟨rfl, fun k hk => by interval_cases k <;> norm_num, fun t ht1 htN => ?_⟩
+  interval_cases t <;>
+    norm_num [CohortBox.RHS, CohortBox.T, Finset.sum_Ico_eq_sum_range,
+      Finset.sum_range_succ, hsqrt]
+
+/-- NEGATIVE. The same model with the named hypothesis `hp : 1 < p`
+dropped and `p = 1 / 2`; `hπ`, `hβ` and `he` are retained. The paths
+`ρ ≡ 1` and `ρ = (1, 1 / 4, 1 / 4)` both solve the system, so
+uniqueness fails. -/
+theorem unique_uniform_hp_drop_NEGATIVE :
+    (∀ h : Fin 1, 0 ≤ (fun _ : Fin 1 => (3 / 2 : ℝ)) h) ∧
+      (0 : ℝ) < 1 ∧ (0 : ℝ) ≤ 1 ∧ ¬ (1 : ℝ) < 1 / 2 ∧
+      ¬ ∀ ρ ρ' : ℕ → ℝ,
+        CohortBox.IsFix 2 (fun _ : Fin 1 => 3 / 2) (fun _ => 1) (1 / 2) 1 ρ →
+        CohortBox.IsFix 2 (fun _ : Fin 1 => 3 / 2) (fun _ => 1) (1 / 2) 1 ρ' →
+        ∀ k ≤ 2, ρ k = ρ' k := by
+  refine ⟨fun _ => by norm_num, one_pos, zero_le_one, by norm_num, fun h => ?_⟩
+  have h1 := h _ _ isFix_NEGATIVE_one isFix_NEGATIVE_quarter 1 (by norm_num)
+  norm_num at h1
+
 end UniformPatience
 
 end
 
 #print axioms UniformPatience.unique_uniform
+#print axioms UniformPatience.unique_uniform_witness
+#print axioms UniformPatience.unique_uniform_hp_drop_NEGATIVE

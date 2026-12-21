@@ -2,8 +2,12 @@
 
 Module: `formal/ComputeAugmentedProduction.lean`
 Namespace: `ComputeAugmentedProduction`
-Status: **PROVED**. Production function objective only. Quantities are supplied parameters. No quantity is chosen. No clearing is proved. Net output is Stage 1168.
-Integrated in v2.31 and compiled in the library. Equilibrium not claimed.
+Status: **PARTIAL** (relabelled from PROVED). Production function objective only. Quantities are supplied parameters. No quantity is chosen. No clearing is proved. Net output is Stage 1168.
+Equilibrium not claimed. Label mismatch flagged: the formal header
+still says **PROVED** (production-function objective only) while this
+note says **PARTIAL**; the note is not upgraded to match the header.
+Backfill witness/NEGATIVE below are not compiled and no CI verdict
+is in evidence for them.
 
 ## Question
 
@@ -23,7 +27,7 @@ stock; the dated identification is for later clearing stages.
 Supplied: `A`, `α`, `γ`, factor quantities `K`, `L`, `C`.
 Derived: output, marginal products `rentC` / `wageC` / `rC`, Euler split.
 
-## Results (14 audited declarations)
+## Results (16 audited declarations)
 
 - `output_pos`: output positive at positive factor quantities.
 - `homogeneous`: constant returns in `(K, L, C)` jointly.
@@ -59,6 +63,11 @@ Derived: output, marginal products `rentC` / `wageC` / `rC`, Euler split.
   `(1 - α - γ) * Y` is strictly below the two-factor share `(1 - α) * Y`
   and compute payments are positive, so factor payments cannot carry
   over unchanged; equilibrium must be re-solved.
+- `witness1167_prices_pos` — concrete witness (`A = K = L = C = 1`,
+  `α = γ = 1/4`) applying `prices_pos` by name.
+- `negative1167_dropping_hγ` (NEGATIVE) — dropping named hypothesis
+  `hγ` (`0 < γ`): `γ = -1/4` with `α + γ < 1` retained, compute
+  marginal product `-1/4`, prices not all positive.
 
 ## Built on
 
@@ -83,4 +92,4 @@ economy.
 
 ## Batch F hollow audit
 
-PROVED for the production function objective only. Factor quantities are supplied parameters. No quantity choice or clearing is proved.
+PARTIAL: proved for the production function objective only. Factor quantities are supplied parameters. No quantity choice or clearing is proved.

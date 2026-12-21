@@ -25,6 +25,13 @@ shock state. Capital follows Stage 1108's path with the saving share `α β`:
 * `wage_risk` (NEGATIVE): a household with labour and no capital consumes exactly its wage,
   `ℓ (1 - α) Z (h t) K t^α`. Two histories that agree up to date `t` and differ in the shock at
   `t` give it different consumption. Ownership as given here shares no wage risk.
+* `each_optimal_witness`: `each_optimal` applied by name at productivity `Z = ![2, 3]`,
+  history `fun _ => 0`, `α = β = 1 / 2`, `K0 = 1`, households with labour `![1, 0]` and
+  initial capital `![0, 1]`, for the worker's own plan at `n = 1`.
+* `each_optimal_NEGATIVE_dropping_hβ1` (NEGATIVE): the same model with `β = 2`, dropping
+  the single named hypothesis `hβ1 : β < 1`. The worker's own plan is still admissible,
+  its one-period gain over itself is `0`, and the optimality bound is `-2`, so the
+  `each_optimal` conclusion fails.
 
 **Built on.** Stage 1129 (`WorkerCapital`: `worker_optimal`, `holding_eq`, `market_clears`,
 `no_capital_stays`), Stage 1130 (`Households`, `output_one`), Stage 1108
@@ -184,6 +191,306 @@ theorem wage_risk (hZ : ∀ s, 0 < Z s) (hα : 0 < α) (hα1 : α < 1) (hβ : 0 
   · exact absurd h2 (mul_pos h1 hKa).ne'
   · linarith
 
+/-- **Non-vacuity witness for `each_optimal`.** Productivity
+`Z = ![2, 3]` along the history `fun _ => 0`, with `α = β = 1 / 2`
+and `K0 = 1`. The two households have labour `![1, 0]` and initial
+capital `![0, 1]`: a worker who owns nothing and an owner with no
+labour. Such households exist, every `each_optimal` hypothesis
+holds for the worker's own plan, and its one-period gain bound
+holds at `n = 1`. -/
+theorem each_optimal_witness :
+    (∃ H : Households (Fin 2) 1, H.ℓ = (![1, 0] : Fin 2 → ℝ) ∧
+      H.k0 = (![0, 1] : Fin 2 → ℝ)) ∧
+    ∀ H : Households (Fin 2) 1, H.ℓ = (![1, 0] : Fin 2 → ℝ) →
+      H.k0 = (![0, 1] : Fin 2 → ℝ) →
+      (∀ s : Fin 2, 0 < (![2, 3] : Fin 2 → ℝ) s) ∧ (0 : ℝ) < 1 / 2 ∧
+        (1 / 2 : ℝ) < 1 ∧ (0 : ℝ) < 1 / 2 ∧ (1 / 2 : ℝ) < 1 ∧ (0 : ℝ) < 1 ∧
+        inc (![2, 3] : Fin 2 → ℝ) (1 / 2) (1 / 2) 1
+            (fun _ : ℕ => (0 : Fin 2)) H 0 0 =
+          inc (![2, 3] : Fin 2 → ℝ) (1 / 2) (1 / 2) 1
+            (fun _ : ℕ => (0 : Fin 2)) H 0 0 ∧
+        (∀ t, inc (![2, 3] : Fin 2 → ℝ) (1 / 2) (1 / 2) 1
+              (fun _ : ℕ => (0 : Fin 2)) H 0 (t + 1) =
+            FactorPrices.rent
+                ((![2, 3] : Fin 2 → ℝ) ((fun _ : ℕ => (0 : Fin 2)) (t + 1)))
+                (1 / 2)
+                (Kh (![2, 3] : Fin 2 → ℝ) (1 / 2) (1 / 2) 1
+                  (fun _ : ℕ => (0 : Fin 2)) (t + 1)) 1 *
+              (inc (![2, 3] : Fin 2 → ℝ) (1 / 2) (1 / 2) 1
+                  (fun _ : ℕ => (0 : Fin 2)) H 0 t -
+                con (![2, 3] : Fin 2 → ℝ) (1 / 2) (1 / 2) 1
+                  (fun _ : ℕ => (0 : Fin 2)) H 0 t) +
+            H.ℓ 0 * FactorPrices.wage
+              ((![2, 3] : Fin 2 → ℝ) ((fun _ : ℕ => (0 : Fin 2)) (t + 1)))
+              (1 / 2)
+              (Kh (![2, 3] : Fin 2 → ℝ) (1 / 2) (1 / 2) 1
+                (fun _ : ℕ => (0 : Fin 2)) (t + 1)) 1) ∧
+        (∀ t, 0 < con (![2, 3] : Fin 2 → ℝ) (1 / 2) (1 / 2) 1
+          (fun _ : ℕ => (0 : Fin 2)) H 0 t) ∧
+        (∀ t, con (![2, 3] : Fin 2 → ℝ) (1 / 2) (1 / 2) 1
+            (fun _ : ℕ => (0 : Fin 2)) H 0 t ≤
+          inc (![2, 3] : Fin 2 → ℝ) (1 / 2) (1 / 2) 1
+            (fun _ : ℕ => (0 : Fin 2)) H 0 t) ∧
+        ∑ t ∈ range 1, (1 / 2 : ℝ) ^ t *
+            (Real.log (con (![2, 3] : Fin 2 → ℝ) (1 / 2) (1 / 2) 1
+                (fun _ : ℕ => (0 : Fin 2)) H 0 t) -
+              Real.log (con (![2, 3] : Fin 2 → ℝ) (1 / 2) (1 / 2) 1
+                (fun _ : ℕ => (0 : Fin 2)) H 0 t)) ≤
+          (1 / 2 : ℝ) ^ 1 / (1 - 1 / 2) := by
+  refine ⟨⟨⟨![1, 0], ![0, 1], ?_, ?_, ?_, ?_, ?_⟩, rfl, rfl⟩, ?_⟩
+  · intro i
+    fin_cases i
+    · norm_num
+    · norm_num
+  · intro i
+    fin_cases i
+    · norm_num
+    · norm_num
+  · intro i
+    fin_cases i
+    · exact Or.inl (by norm_num)
+    · exact Or.inr (by norm_num)
+  · simp [Fin.sum_univ_two]
+  · simp [Fin.sum_univ_two]
+  · intro H hℓ hk0
+    have hZ : ∀ s : Fin 2, 0 < (![2, 3] : Fin 2 → ℝ) s := by
+      intro s
+      fin_cases s
+      · norm_num
+      · norm_num
+    have hℓ0 : H.ℓ 0 = 1 := by simp [hℓ]
+    have hk00 : H.k0 0 = 0 := by simp [hk0]
+    have hcon : ∀ t, con (![2, 3] : Fin 2 → ℝ) (1 / 2) (1 / 2) 1
+        (fun _ : ℕ => (0 : Fin 2)) H 0 t =
+        Yh (![2, 3] : Fin 2 → ℝ) (1 / 2) (1 / 2) 1
+          (fun _ : ℕ => (0 : Fin 2)) t / 2 := by
+      intro t
+      unfold con WorkerCapital.cons WorkerCapital.wage
+      rw [hℓ0, hk00,
+        WorkerCapital.no_capital_stays
+          (Kh_pos (S := Fin 2) (Z := (![2, 3] : Fin 2 → ℝ))
+            (α := (1 / 2 : ℝ)) (β := (1 / 2 : ℝ)) (K0 := (1 : ℝ))
+            (fun _ : ℕ => (0 : Fin 2)) hZ (by norm_num) (by norm_num)
+            (by norm_num))
+          (law (S := Fin 2) (Z := (![2, 3] : Fin 2 → ℝ))
+            (α := (1 / 2 : ℝ)) (β := (1 / 2 : ℝ)) (K0 := (1 : ℝ))
+            (fun _ : ℕ => (0 : Fin 2)))]
+      ring
+    have hinc : ∀ t, inc (![2, 3] : Fin 2 → ℝ) (1 / 2) (1 / 2) 1
+        (fun _ : ℕ => (0 : Fin 2)) H 0 t =
+        Yh (![2, 3] : Fin 2 → ℝ) (1 / 2) (1 / 2) 1
+          (fun _ : ℕ => (0 : Fin 2)) t / 2 := by
+      intro t
+      unfold inc WorkerCapital.assets WorkerCapital.wage
+      rw [hℓ0, hk00,
+        WorkerCapital.no_capital_stays
+          (Kh_pos (S := Fin 2) (Z := (![2, 3] : Fin 2 → ℝ))
+            (α := (1 / 2 : ℝ)) (β := (1 / 2 : ℝ)) (K0 := (1 : ℝ))
+            (fun _ : ℕ => (0 : Fin 2)) hZ (by norm_num) (by norm_num)
+            (by norm_num))
+          (law (S := Fin 2) (Z := (![2, 3] : Fin 2 → ℝ))
+            (α := (1 / 2 : ℝ)) (β := (1 / 2 : ℝ)) (K0 := (1 : ℝ))
+            (fun _ : ℕ => (0 : Fin 2)))]
+      ring
+    have ha : ∀ t, inc (![2, 3] : Fin 2 → ℝ) (1 / 2) (1 / 2) 1
+          (fun _ : ℕ => (0 : Fin 2)) H 0 (t + 1) =
+        FactorPrices.rent
+            ((![2, 3] : Fin 2 → ℝ) ((fun _ : ℕ => (0 : Fin 2)) (t + 1)))
+            (1 / 2)
+            (Kh (![2, 3] : Fin 2 → ℝ) (1 / 2) (1 / 2) 1
+              (fun _ : ℕ => (0 : Fin 2)) (t + 1)) 1 *
+          (inc (![2, 3] : Fin 2 → ℝ) (1 / 2) (1 / 2) 1
+              (fun _ : ℕ => (0 : Fin 2)) H 0 t -
+            con (![2, 3] : Fin 2 → ℝ) (1 / 2) (1 / 2) 1
+              (fun _ : ℕ => (0 : Fin 2)) H 0 t) +
+        H.ℓ 0 * FactorPrices.wage
+          ((![2, 3] : Fin 2 → ℝ) ((fun _ : ℕ => (0 : Fin 2)) (t + 1)))
+          (1 / 2)
+          (Kh (![2, 3] : Fin 2 → ℝ) (1 / 2) (1 / 2) 1
+            (fun _ : ℕ => (0 : Fin 2)) (t + 1)) 1 := by
+      intro t
+      unfold inc con
+      rw [WorkerCapital.assets_law,
+        rent_eq (S := Fin 2) (Z := (![2, 3] : Fin 2 → ℝ))
+          (α := (1 / 2 : ℝ)) (β := (1 / 2 : ℝ)) (K0 := (1 : ℝ))
+          (fun _ : ℕ => (0 : Fin 2)) hZ (by norm_num) (by norm_num)
+          (by norm_num) (t + 1),
+        wage_eq]
+    have hc : ∀ t, 0 < con (![2, 3] : Fin 2 → ℝ) (1 / 2) (1 / 2) 1
+        (fun _ : ℕ => (0 : Fin 2)) H 0 t := by
+      intro t
+      rw [hcon t]
+      exact div_pos
+        (Yh_pos (S := Fin 2) (Z := (![2, 3] : Fin 2 → ℝ))
+          (α := (1 / 2 : ℝ)) (β := (1 / 2 : ℝ)) (K0 := (1 : ℝ))
+          (fun _ : ℕ => (0 : Fin 2)) hZ (by norm_num) (by norm_num)
+          (by norm_num) t)
+        (by norm_num)
+    have hnb : ∀ t, con (![2, 3] : Fin 2 → ℝ) (1 / 2) (1 / 2) 1
+          (fun _ : ℕ => (0 : Fin 2)) H 0 t ≤
+        inc (![2, 3] : Fin 2 → ℝ) (1 / 2) (1 / 2) 1
+          (fun _ : ℕ => (0 : Fin 2)) H 0 t := by
+      intro t
+      rw [hcon t, hinc t]
+    exact ⟨hZ, by norm_num, by norm_num, by norm_num, by norm_num,
+      by norm_num, rfl, ha, hc, hnb,
+      each_optimal (S := Fin 2) (Z := (![2, 3] : Fin 2 → ℝ))
+        (α := (1 / 2 : ℝ)) (β := (1 / 2 : ℝ)) (K0 := (1 : ℝ))
+        (ι := Fin 2) (fun _ : ℕ => (0 : Fin 2)) hZ (by norm_num)
+        (by norm_num) (by norm_num) (by norm_num) (by norm_num) H 0
+        (a' := inc (![2, 3] : Fin 2 → ℝ) (1 / 2) (1 / 2) 1
+          (fun _ : ℕ => (0 : Fin 2)) H 0)
+        (c' := con (![2, 3] : Fin 2 → ℝ) (1 / 2) (1 / 2) 1
+          (fun _ : ℕ => (0 : Fin 2)) H 0)
+        rfl ha hc hnb 1⟩
+
+/-- **NEGATIVE: `each_optimal` needs `β < 1`.**
+The same model as `each_optimal_witness`, except `β = 2`.
+Only the named hypothesis `hβ1 : β < 1` fails; `hZ`, `hα`, `hα1`,
+`hβ` and `hK0` still hold, the same households exist, and the
+worker's own plan is still admissible at these prices.
+Its one-period gain over itself is `0`, while the optimality bound
+is `2 ^ 1 / (1 - 2) = -2`, so the headline conclusion fails. -/
+theorem each_optimal_NEGATIVE_dropping_hβ1 :
+    (∃ H : Households (Fin 2) 1, H.ℓ = (![1, 0] : Fin 2 → ℝ) ∧
+      H.k0 = (![0, 1] : Fin 2 → ℝ)) ∧
+    ∀ H : Households (Fin 2) 1, H.ℓ = (![1, 0] : Fin 2 → ℝ) →
+      H.k0 = (![0, 1] : Fin 2 → ℝ) →
+      (∀ s : Fin 2, 0 < (![2, 3] : Fin 2 → ℝ) s) ∧ (0 : ℝ) < 1 / 2 ∧
+        (1 / 2 : ℝ) < 1 ∧ (0 : ℝ) < 2 ∧ ¬ (2 : ℝ) < 1 ∧ (0 : ℝ) < 1 ∧
+        inc (![2, 3] : Fin 2 → ℝ) (1 / 2) 2 1
+            (fun _ : ℕ => (0 : Fin 2)) H 0 0 =
+          inc (![2, 3] : Fin 2 → ℝ) (1 / 2) 2 1
+            (fun _ : ℕ => (0 : Fin 2)) H 0 0 ∧
+        (∀ t, inc (![2, 3] : Fin 2 → ℝ) (1 / 2) 2 1
+              (fun _ : ℕ => (0 : Fin 2)) H 0 (t + 1) =
+            FactorPrices.rent
+                ((![2, 3] : Fin 2 → ℝ) ((fun _ : ℕ => (0 : Fin 2)) (t + 1)))
+                (1 / 2)
+                (Kh (![2, 3] : Fin 2 → ℝ) (1 / 2) 2 1
+                  (fun _ : ℕ => (0 : Fin 2)) (t + 1)) 1 *
+              (inc (![2, 3] : Fin 2 → ℝ) (1 / 2) 2 1
+                  (fun _ : ℕ => (0 : Fin 2)) H 0 t -
+                con (![2, 3] : Fin 2 → ℝ) (1 / 2) 2 1
+                  (fun _ : ℕ => (0 : Fin 2)) H 0 t) +
+            H.ℓ 0 * FactorPrices.wage
+              ((![2, 3] : Fin 2 → ℝ) ((fun _ : ℕ => (0 : Fin 2)) (t + 1)))
+              (1 / 2)
+              (Kh (![2, 3] : Fin 2 → ℝ) (1 / 2) 2 1
+                (fun _ : ℕ => (0 : Fin 2)) (t + 1)) 1) ∧
+        (∀ t, 0 < con (![2, 3] : Fin 2 → ℝ) (1 / 2) 2 1
+          (fun _ : ℕ => (0 : Fin 2)) H 0 t) ∧
+        (∀ t, con (![2, 3] : Fin 2 → ℝ) (1 / 2) 2 1
+            (fun _ : ℕ => (0 : Fin 2)) H 0 t ≤
+          inc (![2, 3] : Fin 2 → ℝ) (1 / 2) 2 1
+            (fun _ : ℕ => (0 : Fin 2)) H 0 t) ∧
+        ¬ (∑ t ∈ range 1, (2 : ℝ) ^ t *
+            (Real.log (con (![2, 3] : Fin 2 → ℝ) (1 / 2) 2 1
+                (fun _ : ℕ => (0 : Fin 2)) H 0 t) -
+              Real.log (con (![2, 3] : Fin 2 → ℝ) (1 / 2) 2 1
+                (fun _ : ℕ => (0 : Fin 2)) H 0 t)) ≤
+          (2 : ℝ) ^ 1 / (1 - 2)) := by
+  refine ⟨⟨⟨![1, 0], ![0, 1], ?_, ?_, ?_, ?_, ?_⟩, rfl, rfl⟩, ?_⟩
+  · intro i
+    fin_cases i
+    · norm_num
+    · norm_num
+  · intro i
+    fin_cases i
+    · norm_num
+    · norm_num
+  · intro i
+    fin_cases i
+    · exact Or.inl (by norm_num)
+    · exact Or.inr (by norm_num)
+  · simp [Fin.sum_univ_two]
+  · simp [Fin.sum_univ_two]
+  · intro H hℓ hk0
+    have hZ : ∀ s : Fin 2, 0 < (![2, 3] : Fin 2 → ℝ) s := by
+      intro s
+      fin_cases s
+      · norm_num
+      · norm_num
+    have hℓ0 : H.ℓ 0 = 1 := by simp [hℓ]
+    have hk00 : H.k0 0 = 0 := by simp [hk0]
+    have hcon : ∀ t, con (![2, 3] : Fin 2 → ℝ) (1 / 2) 2 1
+        (fun _ : ℕ => (0 : Fin 2)) H 0 t =
+        Yh (![2, 3] : Fin 2 → ℝ) (1 / 2) 2 1
+          (fun _ : ℕ => (0 : Fin 2)) t / 2 := by
+      intro t
+      unfold con WorkerCapital.cons WorkerCapital.wage
+      rw [hℓ0, hk00,
+        WorkerCapital.no_capital_stays
+          (Kh_pos (S := Fin 2) (Z := (![2, 3] : Fin 2 → ℝ))
+            (α := (1 / 2 : ℝ)) (β := (2 : ℝ)) (K0 := (1 : ℝ))
+            (fun _ : ℕ => (0 : Fin 2)) hZ (by norm_num) (by norm_num)
+            (by norm_num))
+          (law (S := Fin 2) (Z := (![2, 3] : Fin 2 → ℝ))
+            (α := (1 / 2 : ℝ)) (β := (2 : ℝ)) (K0 := (1 : ℝ))
+            (fun _ : ℕ => (0 : Fin 2)))]
+      ring
+    have hinc : ∀ t, inc (![2, 3] : Fin 2 → ℝ) (1 / 2) 2 1
+        (fun _ : ℕ => (0 : Fin 2)) H 0 t =
+        Yh (![2, 3] : Fin 2 → ℝ) (1 / 2) 2 1
+          (fun _ : ℕ => (0 : Fin 2)) t / 2 := by
+      intro t
+      unfold inc WorkerCapital.assets WorkerCapital.wage
+      rw [hℓ0, hk00,
+        WorkerCapital.no_capital_stays
+          (Kh_pos (S := Fin 2) (Z := (![2, 3] : Fin 2 → ℝ))
+            (α := (1 / 2 : ℝ)) (β := (2 : ℝ)) (K0 := (1 : ℝ))
+            (fun _ : ℕ => (0 : Fin 2)) hZ (by norm_num) (by norm_num)
+            (by norm_num))
+          (law (S := Fin 2) (Z := (![2, 3] : Fin 2 → ℝ))
+            (α := (1 / 2 : ℝ)) (β := (2 : ℝ)) (K0 := (1 : ℝ))
+            (fun _ : ℕ => (0 : Fin 2)))]
+      ring
+    have ha : ∀ t, inc (![2, 3] : Fin 2 → ℝ) (1 / 2) 2 1
+          (fun _ : ℕ => (0 : Fin 2)) H 0 (t + 1) =
+        FactorPrices.rent
+            ((![2, 3] : Fin 2 → ℝ) ((fun _ : ℕ => (0 : Fin 2)) (t + 1)))
+            (1 / 2)
+            (Kh (![2, 3] : Fin 2 → ℝ) (1 / 2) 2 1
+              (fun _ : ℕ => (0 : Fin 2)) (t + 1)) 1 *
+          (inc (![2, 3] : Fin 2 → ℝ) (1 / 2) 2 1
+              (fun _ : ℕ => (0 : Fin 2)) H 0 t -
+            con (![2, 3] : Fin 2 → ℝ) (1 / 2) 2 1
+              (fun _ : ℕ => (0 : Fin 2)) H 0 t) +
+        H.ℓ 0 * FactorPrices.wage
+          ((![2, 3] : Fin 2 → ℝ) ((fun _ : ℕ => (0 : Fin 2)) (t + 1)))
+          (1 / 2)
+          (Kh (![2, 3] : Fin 2 → ℝ) (1 / 2) 2 1
+            (fun _ : ℕ => (0 : Fin 2)) (t + 1)) 1 := by
+      intro t
+      unfold inc con
+      rw [WorkerCapital.assets_law,
+        rent_eq (S := Fin 2) (Z := (![2, 3] : Fin 2 → ℝ))
+          (α := (1 / 2 : ℝ)) (β := (2 : ℝ)) (K0 := (1 : ℝ))
+          (fun _ : ℕ => (0 : Fin 2)) hZ (by norm_num) (by norm_num)
+          (by norm_num) (t + 1),
+        wage_eq]
+    have hc : ∀ t, 0 < con (![2, 3] : Fin 2 → ℝ) (1 / 2) 2 1
+        (fun _ : ℕ => (0 : Fin 2)) H 0 t := by
+      intro t
+      rw [hcon t]
+      exact div_pos
+        (Yh_pos (S := Fin 2) (Z := (![2, 3] : Fin 2 → ℝ))
+          (α := (1 / 2 : ℝ)) (β := (2 : ℝ)) (K0 := (1 : ℝ))
+          (fun _ : ℕ => (0 : Fin 2)) hZ (by norm_num) (by norm_num)
+          (by norm_num) t)
+        (by norm_num)
+    have hnb : ∀ t, con (![2, 3] : Fin 2 → ℝ) (1 / 2) 2 1
+          (fun _ : ℕ => (0 : Fin 2)) H 0 t ≤
+        inc (![2, 3] : Fin 2 → ℝ) (1 / 2) 2 1
+          (fun _ : ℕ => (0 : Fin 2)) H 0 t := by
+      intro t
+      rw [hcon t, hinc t]
+    refine ⟨hZ, by norm_num, by norm_num, by norm_num, by norm_num,
+      by norm_num, rfl, ha, hc, hnb, ?_⟩
+    intro hle
+    simp only [Finset.sum_range_one, sub_self, mul_zero] at hle
+    norm_num at hle
+
 end StochasticOwnerWorkerGE
 
 #print axioms StochasticOwnerWorkerGE.rent_eq
@@ -194,3 +501,5 @@ end StochasticOwnerWorkerGE
 #print axioms StochasticOwnerWorkerGE.incomes_exhaust
 #print axioms StochasticOwnerWorkerGE.goods_clear
 #print axioms StochasticOwnerWorkerGE.wage_risk
+#print axioms StochasticOwnerWorkerGE.each_optimal_witness
+#print axioms StochasticOwnerWorkerGE.each_optimal_NEGATIVE_dropping_hβ1

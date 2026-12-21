@@ -36,7 +36,7 @@ the governing plan or Phase A outcomes and is superseded by Stages
 supplied required-gate list and outcome assignment; which gates are
 required, and the legitimacy of their rules, are supplied, not
 derived. Phase B evaluation semantics compose by supplying the
-assignment. Counts 0/2/10 unchanged. No publish, merge or push.
+assignment. Counts 0/2/10 unchanged.
 -/
 
 namespace InstitutionalAccessControl

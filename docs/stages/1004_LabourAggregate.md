@@ -1,6 +1,6 @@
 # Stage 1004: LabourAggregate (aggregate labour supply over household types)
 
-File: [`formal/LabourAggregate.lean`](../../formal/LabourAggregate.lean) (7 audited declarations; imports Mathlib, `LabourAllTypes`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx). Label: **PROVED** for the claims above.
+File: [`formal/LabourAggregate.lean`](../../formal/LabourAggregate.lean) (9 audited declarations; imports Mathlib, `LabourAllTypes`). Not compiled in this backfill round; no CI verdict in evidence. Label: **PROVED** for the claims above.
 
 Stage 1003 gave the hours `lopt w m φ = max 0 ℓ*` of one household type. Here there are finitely
 many types `i`, each with population mass `μ i ≥ 0`, leisure weight `φ i > 0` and non-labour
@@ -21,3 +21,16 @@ income `m i ≥ 0`. At the wage `w > 0`, aggregate labour supply is
 ## Not claimed
 
 Any property of the wage itself. Here the wage is a given positive number. Stage 1006 sets it from production.
+
+## Backfill audit
+
+Witness: `Lsup_bounds_witness` applies `Lsup_bounds` by name with one
+type (`Fin 1`) of mass `2`, non-labour income `0`, leisure weight `1`,
+at wage `3`, so aggregate supply lies between `0` and total mass.
+NEGATIVE: `Lsup_bounds_NEGATIVE` drops the single named hypothesis
+`hμ` (nonnegative masses) in the same model; with mass `-1` instead,
+aggregate supply is `-1 / 2`, so the lower bound fails without `hμ`
+(`hm`, `hφ`, `hw` still hold). Label: the formal header carries no
+explicit status label, so the note label PROVED is retained and
+flagged as unmatched in the header, not upgraded. Not compiled in
+this backfill round; no CI verdict in evidence.

@@ -48,3 +48,23 @@ Files: [`formal/ReducedContinuity.lean`](../../formal/ReducedContinuity.lean) (6
 
 Nothing in the later-date programme is left open. The certificate case is settled negatively (a counterexample),
 and the menu case is settled by reduction to the fixed menu.
+
+## Backfill witness and NEGATIVE
+
+- `witness_800` (in `formal/ReducedContinuity.lean` only): complementary slackness at
+  `u = 2`, `r = q = 1`, and total spending for one household/one issue (`Fin 1`, price
+  `3`, holding `2`, savings `6`); applies `slack_iff` (i) and `spend_total` (ii) by
+  name. The equilibrium-box bounds (iii)–(vi) and the continuity theorem itself are not
+  instantiated by this witness.
+- `negative_800_drop_hu`: same slackness model with `r = 0`, `q = 1`, `u = -1`,
+  dropping `slack_iff`'s named hypothesis `hu` (`0 ≤ u`); the implication holds
+  vacuously while `(-1) * (1 - 0) ≠ 0`, so the equivalence fails.
+- Qualified `#print axioms` lines for both declarations were added.
+- Label alignment: **mismatch flagged** — this note says PROVED for Stage 800 as a whole
+  across seven files (parts 1–7), but the `ReducedContinuity.lean` header itself says
+  "(draft, part 1)" and "Not yet: closedness of the graph, and the continuity theorem
+  itself", and carries no Status label. The note label is retained for the seven-file
+  stage only as flagged; it is not aligned to this file's header.
+- Verification honesty: these backfill additions are **not compiled** (no local build run
+  for them) and their axiom audits are **not in evidence**; the compiled/audited counts
+  above predate the additions and do not cover them. CI is the verdict.

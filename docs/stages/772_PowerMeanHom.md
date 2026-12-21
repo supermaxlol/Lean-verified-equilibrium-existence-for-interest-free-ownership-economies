@@ -31,3 +31,22 @@ The positive part `max(f x, 0)` is there only because 743 quantifies over all re
 
 ## Status
 PROVED. `PowerMeanHom.lean` is Lean-clean: 0 errors, 0 `sorryAx`, 5 audited statements (including `pm_concave`). Confirmed by the release CI build.
+
+## Witness / NEGATIVE backfill (check-first, this round)
+
+No concrete witness/NEGATIVE pair for the headline `power_mean_limit` was
+present in `formal/PowerMeanHom.lean`; added
+`PowerMeanHom.power_mean_limit_witness` (two states, `a ≡ 1/2`,
+`π e x = 1/2`, exponent `r = 1/2`, `ahi = 1/2`; `power_mean_limit` applied
+by name, giving existence, uniqueness among nonnegative solutions, and
+convergence of the root coefficients) and
+`PowerMeanHom.power_mean_limit_without_discount_NEGATIVE` (same weights and
+exponent with `a ≡ 1`, `ahi = 1`, dropping the named hypothesis
+`h1 : ahi < 1`; no nonnegative fixed point exists, since the two equations
+force `Bs 0 = Bs 1` and then `Bs 0 = 1 + Bs 0`), each with a qualified
+`#print axioms`. **Label mismatch flagged:** this note said PROVED while
+the module header said `Status: draft.`; the header has been aligned to
+`Status: PROVED.` so header and note agree. Honest status of this round:
+the additions are **not compiled** (no local compile run) and the new axiom
+audits are **not in evidence** until a compile/CI verdict covers them; the
+compiled/audit evidence above is for the pre-existing declarations.

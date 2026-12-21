@@ -1109,8 +1109,7 @@ theorem equilibrium_from_kernel_witness :
     hbKc
   exact ⟨par, menu, b, s0, hkernel, h.1, hK, hKc⟩
 
-#print axioms
-  WholeDomainSuccessorClosure.equilibrium_from_kernel_witness
+#print axioms WholeDomainSuccessorClosure.equilibrium_from_kernel_witness
 
 end WholeDomainSuccessorClosure
 

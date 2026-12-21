@@ -4,3 +4,5 @@
 'TransitionWages.holder_euler' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TransitionWages.cons_split' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TransitionWages.decentralised' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransitionWages.decentralised_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransitionWages.decentralised_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

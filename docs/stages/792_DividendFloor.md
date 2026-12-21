@@ -27,3 +27,17 @@ date's dividend is at least `d`, but takes `d` as an input. Here `d` is derived 
 - A positive income floor `ι`, which strengthens 754b's `Inc ≥ 0`.
 
 **Not claimed.** A matching reserve-income floor is not stated as a separate theorem.
+
+## Backfill witness and NEGATIVE
+
+- `witness_792`: `k₀ = Q̄ = m = 2`, `g₀ = r₀ = 1`, applying `primitive_d_pos` by name; and a
+  one-issue tranche with rate, payoff and volume `1`, applying `dividend_lower` by name.
+- `negative_792_drop_yield_pos`: same primitive numbers with `r₀ = 0`, dropping
+  `primitive_d_pos`'s named hypothesis `hr0 : 0 < r0`; the derived floor is `0`, not positive.
+- Qualified `#print axioms` lines for both declarations were added.
+- Label alignment: **mismatch flagged** — this note says PROVED, but the formal header carries
+  no Status label to align it to, so the note label is retained only as flagged, not as
+  header-confirmed.
+- Verification honesty: these backfill additions are **not compiled** (no local build run for
+  them) and their axiom audits are **not in evidence**; the compiled/audited counts above
+  predate the additions and do not cover them. CI is the verdict.

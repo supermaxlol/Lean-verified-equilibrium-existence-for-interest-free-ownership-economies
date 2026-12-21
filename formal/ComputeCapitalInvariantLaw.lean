@@ -676,6 +676,86 @@ theorem grid_law_not_capital_law :
   exact ⟨witnessLaw_law, witnessLaw_stationary, hstep, hpoint,
     by rw [hstep, hpoint]; norm_num⟩
 
+/-- **Headline witness by name.** `grid_stationary_exists`
+applied at the witness technology, policy and grid. Every
+grid point is bounded by `1` in absolute value, and the
+invariant law returned by the headline has stationary-law
+mean capital bounded by `1`. The earlier
+`two_state_grid_witness` exhibited an explicit law without
+applying the headline. -/
+theorem grid_stationary_exists_witness :
+    (∀ g : Fin 2, |witnessGrid.point g| ≤ (1 : ℝ))
+      ∧ ∃ μ : Fin 2 × Fin 2 → ℝ, MarkovStationary.Law μ
+        ∧ InvariantLaws.Stationary
+            (gridKernel witnessTech witnessPolicy witnessGrid) μ
+        ∧ |∑ a : Fin 2 × Fin 2, μ a * witnessGrid.point a.2|
+            ≤ (1 : ℝ) := by
+  have hpoint : ∀ g : Fin 2, |witnessGrid.point g| ≤ (1 : ℝ) := by
+    intro g
+    fin_cases g
+    · norm_num [witnessGrid]
+    · norm_num [witnessGrid]
+  obtain ⟨μ, hμ, hstat, hbound⟩ :=
+    grid_stationary_exists witnessTech witnessPolicy witnessGrid
+  exact ⟨hpoint, μ, hμ, hstat, hbound (1 : ℝ) hpoint⟩
+
+/-- **NEGATIVE: `hstat` cannot be dropped.** Same witness
+technology and policy, grid points `{0, 1}`, but the
+supplied projection sends every successor stock to `0`.
+The law concentrated at shock state `0` and grid point `1`
+is a law, so `_hμ` of `grid_law_moments` holds. Only the
+single named hypothesis `hstat`, stationarity of the law,
+fails. The first moment identity then fails: mean projected
+successor capital is `0`, mean capital is `1`. -/
+theorem hstat_necessary_same_model :
+    ∃ (grid : CapitalGrid (Fin 2)) (μ : Fin 2 × Fin 2 → ℝ),
+      MarkovStationary.Law μ
+        ∧ ¬ InvariantLaws.Stationary
+            (gridKernel witnessTech witnessPolicy grid) μ
+        ∧ ¬ (∑ a : Fin 2 × Fin 2, μ a * grid.point
+              (grid.project
+                (StochasticComputeCapitalPolicy.stepKc witnessTech
+                  witnessPolicy a.1 (grid.point a.2))))
+            = ∑ a : Fin 2 × Fin 2, μ a * grid.point a.2 := by
+  refine ⟨{ point := ![0, 1]
+            project := fun _ => 0
+            point_nonneg := fun g => by
+              fin_cases g
+              · norm_num
+              · norm_num },
+    fun a : Fin 2 × Fin 2 =>
+      (![1, 0] : Fin 2 → ℝ) a.1 * (![0, 1] : Fin 2 → ℝ) a.2,
+    ⟨?_, ?_⟩, ?_, ?_⟩
+  · intro a
+    obtain ⟨s, g⟩ := a
+    fin_cases s
+    · fin_cases g
+      · norm_num [Matrix.cons_val_zero, Matrix.cons_val_one,
+          Matrix.head_cons]
+      · norm_num [Matrix.cons_val_zero, Matrix.cons_val_one,
+          Matrix.head_cons]
+    · fin_cases g
+      · norm_num [Matrix.cons_val_zero, Matrix.cons_val_one,
+          Matrix.head_cons]
+      · norm_num [Matrix.cons_val_zero, Matrix.cons_val_one,
+          Matrix.head_cons]
+  · simp [Fintype.sum_prod_type, Fin.sum_univ_two]
+  · intro hstat
+    have h := hstat (0, 0)
+    norm_num [gridKernel, witnessTech, witnessPolicy,
+      StochasticComputeCapitalPolicy.stepKc,
+      ComputeTechnologyMarkovShocks.δcS, MarkovShocks.kernel,
+      Fintype.sum_prod_type, Fin.sum_univ_two,
+      Matrix.cons_val_zero, Matrix.cons_val_one,
+      Matrix.head_cons] at h
+  · intro h
+    norm_num [witnessTech, witnessPolicy,
+      StochasticComputeCapitalPolicy.stepKc,
+      ComputeTechnologyMarkovShocks.δcS,
+      Fintype.sum_prod_type, Fin.sum_univ_two,
+      Matrix.cons_val_zero, Matrix.cons_val_one,
+      Matrix.head_cons] at h
+
 end ComputeCapitalInvariantLaw
 
 #print axioms ComputeCapitalInvariantLaw.gridKernel
@@ -696,3 +776,5 @@ end ComputeCapitalInvariantLaw
 #print axioms ComputeCapitalInvariantLaw.witnessLaw_stationary
 #print axioms ComputeCapitalInvariantLaw.two_state_grid_witness
 #print axioms ComputeCapitalInvariantLaw.grid_law_not_capital_law
+#print axioms ComputeCapitalInvariantLaw.grid_stationary_exists_witness
+#print axioms ComputeCapitalInvariantLaw.hstat_necessary_same_model

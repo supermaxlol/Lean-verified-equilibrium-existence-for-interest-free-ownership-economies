@@ -205,8 +205,8 @@ theorem witnessEconomy_stationary :
       norm_num
     rw [mul_assoc (1 : ℝ) _ _, hpow]
     norm_num
-  · norm_num [EnterpriseInvest.issueRate, EnterpriseInvest.invest,
-      witnessEconomy]
+  · unfold EnterpriseInvest.Finances EnterpriseInvest.invest
+    norm_num [witnessEconomy]
   · funext i
     norm_num [ConstrainedShares.stepK, VotedOwnership.issue,
       ConstrainedShares.saveStep, witnessEconomy]

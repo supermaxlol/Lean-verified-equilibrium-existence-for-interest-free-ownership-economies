@@ -338,6 +338,32 @@ theorem long_income_floor [Nonempty Hh] (hAv : ∀ X, (Av X).Nonempty)
   exact mul_le_mul_of_nonneg_left
     (mul_le_mul_of_nonneg_left (long_floor hAv P hr hg hd.le hdiv cert hp0 ξ σ t) hr.hρ0.le) (hr.hω h).le
 
+/-! ### Concrete witness and NEGATIVE (backfill) -/
+
+/-- Witness: `div_nonneg` and `dividend_zero_of_fail` applied by name to a one-issue tranche
+with rate `2`, payoff `3` (then `0` in the failure leg) and volume `4`. -/
+theorem witness_788 :
+    (0 : ℝ) ≤ div (fun _ : Fin 1 => (2 : ℝ))
+        (fun (_ : Fin 1) (_ : ↥({0} : Finset (Fin 1))) => (3 : ℝ)) (0 : Fin 1)
+        (fun (_ : Fin 1) (_ : ↥({0} : Finset (Fin 1))) => (4 : ℝ)) ∧
+      div (fun _ : Fin 1 => (2 : ℝ))
+          (fun (_ : Fin 1) (_ : ↥({0} : Finset (Fin 1))) => (0 : ℝ)) (0 : Fin 1)
+          (fun (_ : Fin 1) (_ : ↥({0} : Finset (Fin 1))) => (4 : ℝ)) = 0 :=
+  ⟨div_nonneg (fun _ : Fin 1 => by norm_num)
+      (fun (_ : Fin 1) (_ : ↥({0} : Finset (Fin 1))) => by norm_num)
+      (fun (_ : Fin 1) (_ : ↥({0} : Finset (Fin 1))) => by norm_num) (0 : Fin 1),
+    dividend_zero_of_fail _ (fun _ : ↥({0} : Finset (Fin 1)) => rfl) _⟩
+
+/-- NEGATIVE: same payoff and volume, tranche rate `-2`, dropping `div_nonneg`'s named
+hypothesis `hg : ∀ j, 0 ≤ g j`. The dividend is `-24`, not nonnegative. -/
+theorem negative_788_drop_tranche_nonneg :
+    ¬ (0 : ℝ) ≤ div (fun _ : Fin 1 => (-2 : ℝ))
+        (fun (_ : Fin 1) (_ : ↥({0} : Finset (Fin 1))) => (3 : ℝ)) (0 : Fin 1)
+        (fun (_ : Fin 1) (_ : ↥({0} : Finset (Fin 1))) => (4 : ℝ)) := by
+  norm_num [div]
+
+#print axioms FundedReturn.witness_788
+#print axioms FundedReturn.negative_788_drop_tranche_nonneg
 #print axioms GatedPath.gated_path
 #print axioms GatedPath.executed_certified
 #print axioms GatedPath.logs_certified

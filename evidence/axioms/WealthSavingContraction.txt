@@ -6,3 +6,5 @@
 'WealthSavingContraction.example_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WealthSavingContraction.no_contraction_of_two_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WealthSavingContraction.stage365_rule_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WealthSavingContraction.witness_wealth_saving_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WealthSavingContraction.wealth_saving_contraction_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

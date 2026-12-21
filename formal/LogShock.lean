@@ -447,6 +447,54 @@ theorem greedy_value (S : Shock p ρ) (hβ0 : 0 < β) (hβ1 : β < 1) (hS : Smal
   unfold V
   exact hlim.congr fun n => (JL_eq S hβ1 n τ hτA W0.1 W0.2).symm
 
+/-- Witness: one shock state (`Sx = Unit`), `p = ρ = 1`, `β = 1 / 2`,
+initial wealth `1 / 2`, and `ε` supplied by `eps_exists`. `greedy_value`
+applied by name gives an admissible policy attaining a limit `U`, and
+`policy_optimal` applied by name bounds every convergent admissible
+policy's limit by the same `U`. -/
+theorem greedy_policy_witness :
+    ∃ (ε : ℝ) (τ : List Unit → ℝ → ℝ) (U : ℝ),
+      Small (1 / 2) (Lr (fun _ : Unit => (1 : ℝ)) (fun _ : Unit => (1 : ℝ))) ε ∧
+      Adm τ ∧
+      Tendsto (fun n : ℕ => JL (1 / 2) (fun _ : Unit => (1 : ℝ))
+          (fun _ : Unit => (1 : ℝ)) n τ (1 / 2)) atTop (𝓝 U) ∧
+      ∀ U' : ℝ, Tendsto (fun n : ℕ => JL (1 / 2) (fun _ : Unit => (1 : ℝ))
+          (fun _ : Unit => (1 : ℝ)) n τ (1 / 2)) atTop (𝓝 U') → U' ≤ U := by
+  have hShock : Shock (fun _ : Unit => (1 : ℝ)) (fun _ : Unit => (1 : ℝ)) :=
+    ⟨fun _ : Unit => zero_le_one, by simp, fun _ : Unit => one_pos,
+      fun _ : Unit => le_refl (1 : ℝ)⟩
+  obtain ⟨ε, hS⟩ := eps_exists (β := (1 / 2 : ℝ)) (by norm_num) (by norm_num)
+    (Lr (fun _ : Unit => (1 : ℝ)) (fun _ : Unit => (1 : ℝ)))
+  obtain ⟨τ, hτ, -, hlim⟩ := greedy_value (Sx := Unit)
+    (p := fun _ : Unit => (1 : ℝ)) (ρ := fun _ : Unit => (1 : ℝ))
+    (β := (1 / 2 : ℝ)) (ε := ε) hShock (by norm_num) (by norm_num) hS
+    (ρl := (1 : ℝ)) one_pos (fun _ : Unit => le_refl (1 : ℝ))
+    (⟨(1 / 2 : ℝ), ⟨by norm_num, by norm_num⟩⟩ : X)
+  refine ⟨ε, τ, V (Sx := Unit) (p := fun _ : Unit => (1 : ℝ))
+      (ρ := fun _ : Unit => (1 : ℝ)) (β := (1 / 2 : ℝ)) (ε := ε) hShock
+      (by norm_num) (by norm_num) hS
+      (⟨(1 / 2 : ℝ), ⟨by norm_num, by norm_num⟩⟩ : X), hS, hτ, hlim,
+    fun U' hU' => ?_⟩
+  exact policy_optimal (Sx := Unit) (p := fun _ : Unit => (1 : ℝ))
+    (ρ := fun _ : Unit => (1 : ℝ)) (β := (1 / 2 : ℝ)) (ε := ε) hShock
+    (by norm_num) (by norm_num) hS hτ
+    (⟨(1 / 2 : ℝ), ⟨by norm_num, by norm_num⟩⟩ : X) hU'
+
+/-- NEGATIVE: dropping the named hypothesis `hρ1 : ∀ s, ρ s ≤ 1` of
+`Shock` (hence of `next_mem`) in the same one-state model, with
+`ρ = 2` instead of `1`, wealth `W = 1` and action `κ = 1 / 4`: next
+wealth `2 * g 1 (1 / 4) = 15 / 8` leaves `(0, 1]`, so the conclusion
+of `next_mem` fails. -/
+theorem next_wealth_without_shock_bound_NEGATIVE :
+    (2 : ℝ) * g (1 : ℝ) (1 / 4) ∉ Ioc (0 : ℝ) 1 ∧ ¬ (2 : ℝ) ≤ 1 := by
+  refine ⟨fun h => ?_, by norm_num⟩
+  have h2 : (2 : ℝ) * g (1 : ℝ) (1 / 4) ≤ 1 := h.2
+  unfold g at h2
+  norm_num at h2
+
+#print axioms LogShock.greedy_policy_witness
+#print axioms LogShock.next_wealth_without_shock_bound_NEGATIVE
+
 end LogShock
 
 end

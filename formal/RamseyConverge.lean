@@ -320,6 +320,47 @@ theorem log_strict_above (α A β K0 : ℝ) (hα : 0 < α) (hα1 : α < 1) (hA :
   rw [kpath_step]
   exact g1_down α A β hα hα1 hA hβ hβ1 _ (habove t)
 
+/-- Concrete witness for `log_converge_below`, applied by name at
+`α = 1 / 2`, `A = 4`, `β = 1 / 2`, `K0 = 1 / 4`, where the stationary
+stock is `kstar_d (1 / 2) 4 (1 / 2) 1 = 1`, so the optimal path rises
+monotonically, stays at or below `1`, and tends to `1`. -/
+theorem log_converge_below_witness :
+    Monotone (kpath (1 / 2) 4 (1 / 2) (1 / 4)) ∧
+      (∀ t : ℕ, kpath (1 / 2) 4 (1 / 2) (1 / 4) t ≤ 1) ∧
+      Tendsto (kpath (1 / 2) 4 (1 / 2) (1 / 4)) atTop (𝓝 1) := by
+  have hk : kstar_d (1 / 2 : ℝ) 4 (1 / 2) 1 = 1 := by
+    unfold kstar_d
+    rw [show ((1 / 2 : ℝ) * 4 * (1 / 2) / (1 - (1 / 2) * (1 - 1))) = 1 by
+      norm_num, Real.one_rpow]
+  have h := log_converge_below (1 / 2) 4 (1 / 2) (1 / 4) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by rw [hk]; norm_num)
+  rw [hk] at h
+  exact h
+
+/-- NEGATIVE for `log_converge_below`, dropping the single named
+hypothesis `hK0s` (starting at or below the stationary stock) in the
+same model `α = 1 / 2`, `A = 4`, `β = 1 / 2`, where the stationary
+stock is `1`. Starting instead at `K0 = 4`, the path is already above
+the stationary stock at date `0`, so the `log_converge_below`
+conclusion fails without `hK0s`. -/
+theorem log_converge_below_NEGATIVE :
+    ¬ ∀ K0 : ℝ, 0 < K0 → Monotone (kpath (1 / 2) 4 (1 / 2) K0) ∧
+      (∀ t : ℕ, kpath (1 / 2) 4 (1 / 2) K0 t ≤ kstar_d (1 / 2) 4 (1 / 2) 1) ∧
+      Tendsto (kpath (1 / 2) 4 (1 / 2) K0) atTop
+        (𝓝 (kstar_d (1 / 2) 4 (1 / 2) 1)) := by
+  intro h
+  have hk : kstar_d (1 / 2 : ℝ) 4 (1 / 2) 1 = 1 := by
+    unfold kstar_d
+    rw [show ((1 / 2 : ℝ) * 4 * (1 / 2) / (1 - (1 / 2) * (1 - 1))) = 1 by
+      norm_num, Real.one_rpow]
+  obtain ⟨-, hbelow, -⟩ := h 4 (by norm_num)
+  have h0 := hbelow 0
+  rw [hk] at h0
+  have hpath : kpath (1 / 2 : ℝ) 4 (1 / 2) 4 0 = 4 := rfl
+  rw [hpath] at h0
+  norm_num at h0
+
 end RamseyConverge
 
 #print axioms RamseyConverge.step_up
@@ -346,3 +387,5 @@ end RamseyConverge
 #print axioms RamseyConverge.log_converge_above
 #print axioms RamseyConverge.log_strict_below
 #print axioms RamseyConverge.log_strict_above
+#print axioms RamseyConverge.log_converge_below_witness
+#print axioms RamseyConverge.log_converge_below_NEGATIVE

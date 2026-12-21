@@ -135,3 +135,15 @@ Imports: `IncompleteStatePrices`, `IncompleteNegishi`,
 `ComputeIncomeRiskSharing`, `CorrelatedComputeShockLaw`,
 `RiskSharingContracts`, `StochasticWorkerOwnerGEPartialDepreciation`.
 Manifest, lakefile root and axiom-log entries follow CI confirmation.
+
+## Backfill witness / NEGATIVE
+
+Status remains **PARTIAL**; no label upgrade. The module now has
+4 definitions + 11 theorems, each theorem with qualified
+`#print axioms`. `wage_insurance_priced_witness` applies
+`wage_insurance_priced` by name at wages `![0, 1]`, floor `2`,
+constant state prices `1 / 2` and uniform law, with premium `3 / 2`.
+`wage_insurance_priced_drop_hψ_NEGATIVE` keeps those wages and floor,
+drops the named hypothesis `hψ` at `ψ = ![1, -10]`, and shows the
+premium-positivity criterion then fails (premium `-8`). These
+additions were not compiled in this backfill round; CI is the verdict.

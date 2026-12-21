@@ -143,7 +143,7 @@ integration build and axiom harvest are the first full compiler
 check. 1,126 lines, 28 declarations, 28 qualified
 `#print axioms` lines. Main risks, in order:
 
-1. Mathlib names used from memory: `Real.concaveOn_sqrt`,
+1. Mathlib names used from memory: `Real.strictConcaveOn_sqrt`,
    `Real.hasDerivAt_sqrt` (derivative form absorbed by
    `congr_deriv` + `norm_num`), `Real.sqrt_eq_rpow`,
    `Real.rpow_lt_rpow_of_exponent_lt`, `Ioi_mem_nhds`,
@@ -162,3 +162,17 @@ check. 1,126 lines, 28 declarations, 28 qualified
 ## Priority 1 and 3 audit
 
 `witness_sqrt` already applies the Euler, cost and profit results at the square root technology. The existing NEGATIVE results use the same technology axioms. No Lean change was needed.
+
+## Backfill audit (1365–1369 round)
+
+Witness + NEGATIVE pair already present in formal, so no Lean
+change: `witness_sqrt` applies `euler_general`,
+`cost_min_of_supergradient` and `profit_max_of_supergradient`
+by name at `sqrtTechnology`/`witnessInput` with hypotheses
+discharged, and `increasing_returns_NEGATIVE` drops the named
+concavity axiom in the same technology-axiom model (with
+`factor_shares_not_pinned_NEGATIVE` beside it). No separate
+`Witness1367` module. Count checked against formal: 28
+declarations, 28 qualified `#print axioms` lines. Label
+remains PARTIAL; not upgraded. Not compiled in this round —
+note-only alignment; CI is the verdict.

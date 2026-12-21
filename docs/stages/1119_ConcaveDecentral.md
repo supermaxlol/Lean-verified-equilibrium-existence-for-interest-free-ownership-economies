@@ -1,6 +1,6 @@
 # Stage 1119: ConcaveDecentral (decentralising the optimum with any concave utility)
 
-File: [`formal/ConcaveDecentral.lean`](../../formal/ConcaveDecentral.lean) (9 audited declarations; imports `RamseyDecentral`, `NonStationaryEquilibrium`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/ConcaveDecentral.lean`](../../formal/ConcaveDecentral.lean) (9 audited declarations; imports `RamseyDecentral`, `NonStationaryEquilibrium`). Backfill edit not compiled; no CI verdict in evidence for this edit.
 
 Status: **PARTIAL**. Euler supergradient existence and interiority remain OPEN.
 

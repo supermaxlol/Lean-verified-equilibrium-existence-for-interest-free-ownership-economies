@@ -25,7 +25,7 @@ No earlier module defines the 16 domains or the 12 mechanisms.
 **Status: PARTIAL.** Taxonomy is provisional by plan: domains
 may split, merge or be reclassified; no exhaustiveness or
 mutual-exclusivity claim. Counts 0/2/10 unchanged.
-No repo edit, push, merge, CI or publish.
+Merged to main; not a tagged release.
 -/
 
 namespace PowerArchitecture

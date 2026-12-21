@@ -26,7 +26,7 @@ as-is; a bare Nat cannot express type/unit/scope.
 
 **Status: PARTIAL** (in-model legs proved; PROVED-CONDITIONAL on the
 supplied schemas). Which schemas a real issuer adopts, and schema
-migration legitimacy, are OPEN. Counts 0/2/10 unchanged. No publish.
+migration legitimacy, are OPEN. Counts 0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace InstitutionalAccessControl

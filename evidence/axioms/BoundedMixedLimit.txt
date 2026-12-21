@@ -9,3 +9,5 @@
 'BoundedMixedLimit.power_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BoundedMixedLimit.risk_share_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BoundedMixedLimit.power_share_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedMixedLimit.share_tendsto_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedMixedLimit.share_tendsto_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

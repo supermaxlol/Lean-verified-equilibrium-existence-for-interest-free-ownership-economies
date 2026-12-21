@@ -3,3 +3,5 @@
 'PathUniquenessSpread.unique_fixB' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PathUniquenessSpread.pow_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PathUniquenessSpread.unique_noissuance_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathUniquenessSpread.witness_unique_noissuance_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathUniquenessSpread.unique_noissuance_spread_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

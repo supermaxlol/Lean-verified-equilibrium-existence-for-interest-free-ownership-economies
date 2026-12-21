@@ -581,6 +581,40 @@ theorem debt_regime_witness :
   exact ⟨par, menu, b, eq, hdebtEq, by rw [hdebtEq]; norm_num [witnessDebt],
     by rw [hdebtEq]; norm_num [witnessDebt]⟩
 
+/-- **NEGATIVE: dropping the named field `debt_cap`.** The
+witness debt path, holdings and net borrowing at terms
+identical to `witnessTerms` except cap `1 / 8` in place of
+`1`: every other `DebtPathValid` field still holds
+(non-negativity, successor, holdings sum and non-negativity,
+terminal no-Ponzi), but the named `debt_cap` field required
+through `hpath` by `debt_equilibrium_from_supplied_parts`
+fails at date `1`, where the stock is `1 / 4`, so the path
+is not valid and the overlay existence headline does not
+apply to it. -/
+theorem debt_path_without_cap_NEGATIVE :
+    ¬ DebtPathValid (I := Fin 2)
+        ⟨true, (3 : ℝ) / 2, 1 / 8, 1 / 2⟩ 2 witnessDebt
+        (fun _ t => witnessDebt t / 2) witnessNetBorrowing ∧
+      (∀ t ≤ 2, 0 ≤ witnessDebt t) ∧
+      (∀ t < 2, witnessDebt (t + 1)
+        = witnessDebt t + witnessNetBorrowing t) ∧
+      (∀ t ≤ 2, (∑ _i : Fin 2, witnessDebt t / 2)
+        = witnessDebt t) ∧
+      (∀ (_i : Fin 2) (t : ℕ), t ≤ 2
+        → 0 ≤ witnessDebt t / 2) ∧
+      witnessDebt 2 ≤ witnessDebt 0 ∧
+      ¬ witnessDebt 1 ≤ (1 : ℝ) / 8 := by
+  have hpath := debt_regime_witness.2.1
+  refine ⟨?_, hpath.debt_nonneg, hpath.successor,
+    hpath.holdings_sum, hpath.holdings_nonneg, hpath.terminal,
+    by norm_num [witnessDebt]⟩
+  intro hvalid
+  have hcap : witnessDebt 1 ≤ (1 : ℝ) / 8 :=
+    hvalid.debt_cap 1 (by norm_num)
+  norm_num [witnessDebt] at hcap
+
+#print axioms DebtRegimeEquilibrium.debt_path_without_cap_NEGATIVE
+
 #print axioms DebtRegimeEquilibrium.interestOn_eq_premium
 #print axioms DebtRegimeEquilibrium.funding_identity_debt
 #print axioms DebtRegimeEquilibrium.debt_funding_nonneg

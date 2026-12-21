@@ -4,10 +4,15 @@
 'ConstitutionMenu.menuEquilibriumValues' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ConstitutionMenu.MenuEquilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ConstitutionMenu.singleton_successor_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ConstitutionMenu.fixed_rule_equilibrium_from_supplied_regime_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstitutionMenu.fixed_rule_equilibrium_from_supplied_regime_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'ConstitutionMenu.menu_values_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ConstitutionMenu.value_selection_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ConstitutionMenu.equilibrium_value_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ConstitutionMenu.selection_multiplicity_value_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ConstitutionMenu.menu_regressions' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ConstitutionMenu.constitution_menu_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstitutionMenu.menu_value_from_finite_horizon_existence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstitutionMenu.selection_value_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstitutionMenu.selection_value_hT_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]

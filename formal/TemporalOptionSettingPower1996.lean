@@ -32,8 +32,7 @@ imply the practical capacity to refuse.
 **Status: PARTIAL (conditional).** Waiting arithmetic
 proved in-model over supplied reserves, expenses and price;
 price formation, uncertainty and bargaining outcomes are
-OPEN. Counts 0/2/10 unchanged. No repo edit, push, merge,
-CI or publish.
+OPEN. Counts 0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace SocialTemporalPower
@@ -100,7 +99,7 @@ households face the same price 50; the reserve household
 can wait three periods and refuse terms; the pressed
 household must sell now and refusal is not feasible for it.
 Same price, different feasible decisions (plan Wave V). -/
-theorem temporalOptionSettingPower1996_PARTIAL :
+theorem temporalOptionSettingPower1996_canonical_check_PARTIAL :
     reserveHousehold.price = pressedHousehold.price ∧
       CanWait reserveHousehold 3 ∧
       MustSellNow pressedHousehold ∧
@@ -124,9 +123,9 @@ theorem witness_1996 :
       MustSellNow pressedHousehold ∧
       NormSanctioned canonicalNorms Conduct.distressSale :=
   ⟨rfl, witness_1817.1,
-    temporalOptionSettingPower1996_PARTIAL.2.1,
-    temporalOptionSettingPower1996_PARTIAL.2.2.1,
-    culturalNormativePower1994_PARTIAL.2.1⟩
+    temporalOptionSettingPower1996_canonical_check_PARTIAL.2.1,
+    temporalOptionSettingPower1996_canonical_check_PARTIAL.2.2.1,
+    culturalNormativePower1994_canonical_check_PARTIAL.2.1⟩
 
 /-- NEGATIVE (Test B, dropped hypothesis named): drop the
 reserves, keeping actor, expenses and price identical, and
@@ -152,9 +151,36 @@ theorem temporal_not_supplied_hollow :
         FeasibleOptions ⟨farmer, 5, 10, 50⟩ :=
   ⟨by decide, by decide, by decide⟩
 
+/-- General headline (Stage 1996, hollow-headline fix): quantified
+statement proved by applying the in-file general lemma. The closed
+canonical conjunction is retained as `temporalOptionSettingPower1996_canonical_check_PARTIAL`;
+canonical values and composition legs stay there. PARTIAL: the
+general statement is narrower than the canonical conjunction. -/
+theorem temporalOptionSettingPower1996_PARTIAL
+    (h1 h2 : TemporalHousehold)
+    (hprice : h1.price = h2.price)
+    (hwait : CanWait h1 1) (hmust : MustSellNow h2) :
+    h1.price = h2.price ∧
+      TemporalOption.refuseTerms ∈ FeasibleOptions h1 ∧
+      TemporalOption.refuseTerms ∉ FeasibleOptions h2 ∧
+      FeasibleOptions h2 = [TemporalOption.sellNow] ∧
+      NormSanctioned canonicalNorms Conduct.distressSale := by
+  refine ⟨hprice, ?_, ?_, ?_,
+    culturalNormativePower1994_canonical_check_PARTIAL.2.1⟩
+  · simp [FeasibleOptions, hwait]
+  · unfold FeasibleOptions
+    split_ifs with h
+    · exact absurd h hmust
+    · simp
+  · unfold FeasibleOptions
+    split_ifs with h
+    · exact absurd h hmust
+    · rfl
+
 end SocialTemporalPower
 
 #print axioms SocialTemporalPower.canWait_mono_reserves
+#print axioms SocialTemporalPower.temporalOptionSettingPower1996_canonical_check_PARTIAL
 #print axioms SocialTemporalPower.temporalOptionSettingPower1996_PARTIAL
 #print axioms SocialTemporalPower.witness_1996
 #print axioms SocialTemporalPower.temporal_leg_drop_NEGATIVE

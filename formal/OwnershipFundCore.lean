@@ -1823,6 +1823,56 @@ theorem majority_blocking_empty_core_limit :
     IsGrounded majorityGame3 ∧ coreSet majorityGame3 = ∅ :=
   ⟨isGrounded_majorityGame3, coreSet_majorityGame3_eq_empty⟩
 
+
+/-- Witness (Stage 863): `supermodular_fund_core_shapley_cba` applied by name
+at the explicit parameters `ι = Fin 3`, additive coalition worth
+`v S = (S.card : ℝ)` and contribution weights `w = fun _ => 1`: convex compact
+nonempty Core, efficient Shapley value, and an optimal CBA allocation. -/
+theorem supermodular_fund_core_shapley_cba_witness :
+    Convex ℝ (coreSet (fun S : Finset (Fin 3) => (S.card : ℝ))) ∧
+    IsCompact (coreSet (fun S : Finset (Fin 3) => (S.card : ℝ))) ∧
+    (coreSet (fun S : Finset (Fin 3) => (S.card : ℝ))).Nonempty ∧
+    IsEfficient (fun S : Finset (Fin 3) => (S.card : ℝ))
+      (shapleyValue (fun S : Finset (Fin 3) => (S.card : ℝ))) ∧
+    (∃ β : ℝ, ∃ x : Fin 3 → ℝ,
+      IsCBAOptimal (fun S : Finset (Fin 3) => (S.card : ℝ)) (fun _ : Fin 3 => (1 : ℝ)) β x) := by
+  refine supermodular_fund_core_shapley_cba ?_ ?_ ?_ ?_
+  · show ((∅ : Finset (Fin 3)).card : ℝ) = 0
+    simp
+  · intro S T
+    show (S.card : ℝ) + (T.card : ℝ) ≤ ((S ∪ T).card : ℝ) + ((S ∩ T).card : ℝ)
+    exact le_of_eq (by exact_mod_cast (Finset.card_union_add_card_inter S T).symm)
+  · intro i
+    exact one_pos
+  · intro i
+    show 0 ≤ (({i} : Finset (Fin 3)).card : ℝ)
+    simp
+
+/-- NEGATIVE (Stage 863): the same three-member fund framework and weights
+`w = fun _ => 1`, with groundedness `hg`, weight positivity `hw` and
+nonnegative standalone values `hsingle` retained, dropping the single named
+hypothesis `hsm : IsSupermodularGame v` by taking `v = majorityGame3`. The
+Core-nonemptiness conclusion then fails: `coreSet majorityGame3 = ∅`. -/
+theorem supermodular_fund_core_shapley_cba_NEGATIVE :
+    IsGrounded majorityGame3 ∧
+    (∀ i : Fin 3, 0 < (fun _ : Fin 3 => (1 : ℝ)) i) ∧
+    (∀ i : Fin 3, 0 ≤ majorityGame3 {i}) ∧
+    ¬ IsSupermodularGame majorityGame3 ∧
+    ¬ (coreSet majorityGame3).Nonempty := by
+  have hw : ∀ i : Fin 3, 0 < (fun _ : Fin 3 => (1 : ℝ)) i := fun _ => one_pos
+  have hsingle : ∀ i : Fin 3, 0 ≤ majorityGame3 {i} := by
+    intro i
+    rw [majorityGame3_def]
+    simp
+  have hne : ¬ (coreSet majorityGame3).Nonempty := by
+    intro h
+    rw [coreSet_majorityGame3_eq_empty] at h
+    obtain ⟨x, hx⟩ := h
+    exact Set.notMem_empty x hx
+  refine ⟨isGrounded_majorityGame3, hw, hsingle, ?_, hne⟩
+  intro hsm
+  exact hne (supermodular_fund_core_shapley_cba isGrounded_majorityGame3 hsm hw hsingle).2.2.1
+
 end MutualFundCoreBridge
 
 end OwnershipFundCore
@@ -1834,3 +1884,5 @@ end OwnershipFundCore
 #print axioms OwnershipFundCore.exists_isCBAOptimal_of_singleton_nonneg
 #print axioms OwnershipFundCore.supermodular_fund_core_shapley_cba
 #print axioms OwnershipFundCore.majority_blocking_empty_core_limit
+#print axioms OwnershipFundCore.supermodular_fund_core_shapley_cba_witness
+#print axioms OwnershipFundCore.supermodular_fund_core_shapley_cba_NEGATIVE

@@ -4,3 +4,5 @@
 'CurrencyMismatch.depreciation_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CurrencyMismatch.own_fx_free' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CurrencyMismatch.investor_fx_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurrencyMismatch.currency_mismatch_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurrencyMismatch.own_fx_free_without_alpha_le_one_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

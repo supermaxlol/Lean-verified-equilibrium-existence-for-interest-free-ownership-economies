@@ -10,3 +10,5 @@
 'CorrelatedPooling.floor_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CorrelatedPooling.avg_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CorrelatedPooling.n_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorrelatedPooling.stage322_witness_pool_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorrelatedPooling.stage322_negative_drop_hπ' depends on axioms: [propext, Classical.choice, Quot.sound]

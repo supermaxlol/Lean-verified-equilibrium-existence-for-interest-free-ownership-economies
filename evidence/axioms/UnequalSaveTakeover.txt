@@ -1,3 +1,5 @@
 'UnequalSaveTakeover.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UnequalSaveTakeover.others_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UnequalSaveTakeover.top_takes_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnequalSaveTakeover.witness_top_takes_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnequalSaveTakeover.others_vanish_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

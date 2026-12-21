@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/OwnerControl.lean`](../../formal/OwnerControl.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx).
+File: [`formal/OwnerControl.lean`](../../formal/OwnerControl.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 6 clean audits, no sorryAx).
 
 Label: **proved**, under the assumptions below.
 
@@ -22,3 +22,8 @@ A project chooses `a ∈ [0,1]`, paying `(1-a) A s + a B s` per unit in state `s
 
 Limits: the decision is taken after issue, and issue prices here do not anticipate it; payoffs are
 affine in the decision; no managers, side payments or vote trading.
+
+## Witness/NEGATIVE backfill
+- `share_vote_witness`: two owners/states, beliefs `![1/2, 1/2]`, other wealth `![1, 1]`, `A = ![1, 0]`, `B = ![0, 1]`, holdings `u = ![2, 1]`; all hypotheses checked and `share_vote` applied.
+- `share_vote_NEGATIVE`: same beliefs/wealth/payoffs, named hypothesis `hu` (nonnegative holdings) dropped at `u = ![-2, -1]` (`hp`, `hD`, `hA`, `hB` retained); against rival `x = m` all owners weakly prefer `m`, so undefeatedness would read `-3 ≤ 2 * (-3)`, false — no such choice exists.
+- Composition: `share_vote` itself composes stage-494 `PoolVote.condorcet` with `peak_exists`/`V_concave` via `value_eq`. Managers, side payments and vote trading remain outside the stage, as above.

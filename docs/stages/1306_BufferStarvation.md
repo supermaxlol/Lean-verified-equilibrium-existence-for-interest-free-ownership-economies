@@ -3,7 +3,7 @@
 Label: **PARTIAL** (funding threshold and transports proved as
 stated; buffer, values and exit cost supplied primitives, no
 buffer accumulation dynamics derived).
-16 declarations, each with qualified `#print axioms`.
+18 declarations, each with qualified `#print axioms`.
 Module: `BufferStarvation.lean` (integrated; CI compiles the library).
 
 ## Question
@@ -101,3 +101,20 @@ goals, named args on section-implicit citations
 `no_capital_stays`/`share_frozen` with `α β Y K` supplied),
 `zero_exit_witness.2.1` projection index for the holdings
 leg.
+
+## Backfill audit (routine, additions only)
+
+The thematic witness/NEGATIVE pair was already present
+(`buffer_starvation_witness`, `wanting_not_leaving`,
+`observed_stay_not_contentment`), but no witness applying the
+headline by name together with a same-model NEGATIVE dropping
+one named hypothesis was explicit. Added, additions only, no
+weakening and no label upgrade (still PARTIAL):
+`wanting_not_leaving_witness_1306` applies
+`wanting_not_leaving` by name at incumbent `10`, alternative
+`13`, cost `2`, buffer `1 / 2`; `negative_drop_hbuf_1306`
+drops the named hypothesis `hbuf` at buffer `2` (gain
+hypothesis still holds, agent actually leaves, not
+buffer-locked). Each carries a qualified `#print axioms`.
+Declaration count above corrected from 16 to 18. Not compiled
+locally; CI is the verdict.

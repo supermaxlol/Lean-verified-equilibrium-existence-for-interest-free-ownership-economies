@@ -120,6 +120,126 @@ theorem effort_equilibrium [Nonempty Hh] {θ K c κ m : J → ℝ} (hθ : ∀ j,
   obtain ⟨q, u, e⟩ := sel_exists hθ hc hK hS hπ hπ1 hR hcov' hpay'
   exact ⟨q, u, e, fun q' u' e' => sel_unique hθ hS hπ hπ1 e e'⟩
 
+
+/-- Witness for `effort_equilibrium`: one state, one project, one
+household; `θ = K = κ = m = ![1]`, `c = ![0]`, unit payoff `r = ![![1]]`,
+savings `![1]`, beliefs `![1]`. Every hypothesis is checked and
+`effort_equilibrium` is applied. -/
+theorem effort_equilibrium_witness :
+    (∀ j, 0 < (![1] : Fin 1 → ℝ) j) ∧
+      (∀ j, 0 ≤ (![0] : Fin 1 → ℝ) j) ∧
+      (∀ j, 0 < (![1] : Fin 1 → ℝ) j) ∧
+      (∀ j, 0 < (![1] : Fin 1 → ℝ) j) ∧
+      (∀ j, 0 < (![1] : Fin 1 → ℝ) j) ∧
+      (∀ s j, 0 ≤ (![![1]] : Fin 1 → Fin 1 → ℝ) s j) ∧
+      (∀ s, ∃ j, 0 < (![![1]] : Fin 1 → Fin 1 → ℝ) s j) ∧
+      (∀ j, ∃ s, 0 < (![![1]] : Fin 1 → Fin 1 → ℝ) s j) ∧
+      (∀ h, 0 < (![1] : Fin 1 → ℝ) h) ∧
+      (∀ h s, 0 < (fun _ : Fin 1 => (![1] : Fin 1 → ℝ)) h s) ∧
+      (∀ h, ∑ s, (fun _ : Fin 1 => (![1] : Fin 1 → ℝ)) h s = 1) ∧
+
+      ∃ (q : Fin 1 → ℝ) (u : Fin 1 → Fin 1 → ℝ),
+        SelEq (![1] : Fin 1 → ℝ) (![1] : Fin 1 → ℝ) (![0] : Fin 1 → ℝ)
+          (fun _ : Fin 1 => (![1] : Fin 1 → ℝ))
+          (pay (![1] : Fin 1 → ℝ) (![1] : Fin 1 → ℝ) (![![1]] : Fin 1 → Fin 1 → ℝ)
+            fun _ => 1 / 2)
+          (![1] : Fin 1 → ℝ) q u ∧
+        ∀ (q' : Fin 1 → ℝ) (u' : Fin 1 → Fin 1 → ℝ),
+          SelEq (![1] : Fin 1 → ℝ) (![1] : Fin 1 → ℝ) (![0] : Fin 1 → ℝ)
+            (fun _ : Fin 1 => (![1] : Fin 1 → ℝ))
+            (pay (![1] : Fin 1 → ℝ) (![1] : Fin 1 → ℝ) (![![1]] : Fin 1 → Fin 1 → ℝ)
+              fun _ => 1 / 2)
+            (![1] : Fin 1 → ℝ) q' u' →
+          (∀ h s, W (pay (![1] : Fin 1 → ℝ) (![1] : Fin 1 → ℝ)
+                (![![1]] : Fin 1 → Fin 1 → ℝ) fun _ => 1 / 2) (u h) s
+              = W (pay (![1] : Fin 1 → ℝ) (![1] : Fin 1 → ℝ)
+                (![![1]] : Fin 1 → Fin 1 → ℝ) fun _ => 1 / 2) (u' h) s) ∧
+            (∀ j, ∑ h, u h j = ∑ h, u' h j) ∧
+            ∀ j, 0 < ∑ h, u h j → q j = q' j := by
+  exact ⟨fun j => by fin_cases j ; norm_num,
+    fun j => by fin_cases j ; norm_num,
+    fun j => by fin_cases j ; norm_num,
+    fun j => by fin_cases j ; norm_num,
+    fun j => by fin_cases j ; norm_num,
+    fun s j => by fin_cases s ; fin_cases j ; norm_num,
+    fun s => by fin_cases s ; exact ⟨0, by norm_num⟩,
+    fun j => by fin_cases j ; exact ⟨0, by norm_num⟩,
+    fun h => by fin_cases h ; norm_num,
+    fun _ s => by fin_cases s ; norm_num,
+    fun _ => by norm_num [Fin.sum_univ_one],
+    effort_equilibrium (θ := (![1] : Fin 1 → ℝ)) (K := (![1] : Fin 1 → ℝ))
+      (c := (![0] : Fin 1 → ℝ)) (κ := (![1] : Fin 1 → ℝ))
+      (m := (![1] : Fin 1 → ℝ)) (r := (![![1]] : Fin 1 → Fin 1 → ℝ))
+      (S := (![1] : Fin 1 → ℝ)) (π := fun _ : Fin 1 => (![1] : Fin 1 → ℝ))
+      (fun j => by fin_cases j ; norm_num)
+      (fun j => by fin_cases j ; norm_num)
+      (fun j => by fin_cases j ; norm_num)
+      (fun j => by fin_cases j ; norm_num)
+      (fun j => by fin_cases j ; norm_num)
+      (fun s j => by fin_cases s ; fin_cases j ; norm_num)
+      (fun s => by fin_cases s ; exact ⟨0, by norm_num⟩)
+      (fun j => by fin_cases j ; exact ⟨0, by norm_num⟩)
+      (fun h => by fin_cases h ; norm_num)
+      (fun _ s => by fin_cases s ; norm_num)
+      (fun _ => by norm_num [Fin.sum_univ_one])⟩
+
+/-- NEGATIVE for `effort_equilibrium`: same one-state, one-project,
+one-household model, but the named hypothesis `hm` (positive expected
+unit payoff `m`) is dropped at `m = ![-1]`, while every other hypothesis
+still holds. Then owners' payoff at the half share is
+`pay = m / (4κ) * r = -1 / 4`, so with nonnegative holdings the
+household's state wealth `W` is at most `0`, contradicting the `Kelly`
+requirement `0 < W` inside any `SelEq`; hence no such equilibrium
+exists and the conclusion fails. -/
+theorem effort_equilibrium_NEGATIVE :
+    (∀ j, 0 < (![1] : Fin 1 → ℝ) j) ∧
+      (∀ j, 0 ≤ (![0] : Fin 1 → ℝ) j) ∧
+      (∀ j, 0 < (![1] : Fin 1 → ℝ) j) ∧
+      (∀ j, 0 < (![1] : Fin 1 → ℝ) j) ∧
+      ¬ (∀ j, 0 < (![-1] : Fin 1 → ℝ) j) ∧
+      (∀ s j, 0 ≤ (![![1]] : Fin 1 → Fin 1 → ℝ) s j) ∧
+      (∀ s, ∃ j, 0 < (![![1]] : Fin 1 → Fin 1 → ℝ) s j) ∧
+      (∀ j, ∃ s, 0 < (![![1]] : Fin 1 → Fin 1 → ℝ) s j) ∧
+      (∀ h, 0 < (![1] : Fin 1 → ℝ) h) ∧
+      (∀ h s, 0 < (fun _ : Fin 1 => (![1] : Fin 1 → ℝ)) h s) ∧
+      (∀ h, ∑ s, (fun _ : Fin 1 => (![1] : Fin 1 → ℝ)) h s = 1) ∧
+
+      ¬ ∃ (q : Fin 1 → ℝ) (u : Fin 1 → Fin 1 → ℝ),
+        SelEq (![1] : Fin 1 → ℝ) (![1] : Fin 1 → ℝ) (![0] : Fin 1 → ℝ)
+          (fun _ : Fin 1 => (![1] : Fin 1 → ℝ))
+          (pay (![1] : Fin 1 → ℝ) (![-1] : Fin 1 → ℝ) (![![1]] : Fin 1 → Fin 1 → ℝ)
+            fun _ => 1 / 2)
+          (![1] : Fin 1 → ℝ) q u ∧
+        ∀ (q' : Fin 1 → ℝ) (u' : Fin 1 → Fin 1 → ℝ),
+          SelEq (![1] : Fin 1 → ℝ) (![1] : Fin 1 → ℝ) (![0] : Fin 1 → ℝ)
+            (fun _ : Fin 1 => (![1] : Fin 1 → ℝ))
+            (pay (![1] : Fin 1 → ℝ) (![-1] : Fin 1 → ℝ) (![![1]] : Fin 1 → Fin 1 → ℝ)
+              fun _ => 1 / 2)
+            (![1] : Fin 1 → ℝ) q' u' →
+          (∀ h s, W (pay (![1] : Fin 1 → ℝ) (![-1] : Fin 1 → ℝ)
+                (![![1]] : Fin 1 → Fin 1 → ℝ) fun _ => 1 / 2) (u h) s
+              = W (pay (![1] : Fin 1 → ℝ) (![-1] : Fin 1 → ℝ)
+                (![![1]] : Fin 1 → Fin 1 → ℝ) fun _ => 1 / 2) (u' h) s) ∧
+            (∀ j, ∑ h, u h j = ∑ h, u' h j) ∧
+            ∀ j, 0 < ∑ h, u h j → q j = q' j := by
+  refine ⟨fun j => by fin_cases j ; norm_num,
+    fun j => by fin_cases j ; norm_num,
+    fun j => by fin_cases j ; norm_num,
+    fun j => by fin_cases j ; norm_num,
+    fun h => by have := h 0; norm_num at this,
+    fun s j => by fin_cases s ; fin_cases j ; norm_num,
+    fun s => by fin_cases s ; exact ⟨0, by norm_num⟩,
+    fun j => by fin_cases j ; exact ⟨0, by norm_num⟩,
+    fun h => by fin_cases h ; norm_num,
+    fun _ s => by fin_cases s ; norm_num,
+    fun _ => by norm_num [Fin.sum_univ_one],
+    fun h => ?_⟩
+  obtain ⟨q, u, e, -⟩ := h
+  have hw := (e.kelly 0).wpos 0
+  have hu := (e.kelly 0).nonneg 0
+  simp [W, pay, ownerPay, effort] at hw
+  linarith
+
 end EffortContract
 
 end
@@ -130,3 +250,5 @@ end
 #print axioms EffortContract.owners_unanimous
 #print axioms EffortContract.first_best_gap
 #print axioms EffortContract.effort_equilibrium
+#print axioms EffortContract.effort_equilibrium_witness
+#print axioms EffortContract.effort_equilibrium_NEGATIVE

@@ -93,9 +93,45 @@ theorem strict_patience_order [Nonempty I] (γ lam : ℝ) (β s : I → ℝ) (h�
     (mul_pos (c_pos (I := I) γ lam hγ hl1) (weight_pos β s hβ hs))
     (denom_pos γ lam β s hγ hl0 hl1 hβ hs hfix k) (by nlinarith)
 
+
+/-- Concrete witness for `resting_equal_iff`, applied by name at two
+households (`Fin 2`), `γ = 1`, `λ = 0`, equal patience `fun _ => 1 / 2`
+and the equal split `fun _ => 1 / 2`: the equal-split condition and the
+equal-patience condition are equivalent. -/
+theorem resting_equal_iff_witness :
+    (∀ i : Fin 2, (fun _ : Fin 2 => (1 / 2 : ℝ)) i =
+        1 / (Fintype.card (Fin 2) : ℝ)) ↔
+      ∀ i k : Fin 2, (fun _ : Fin 2 => (1 / 2 : ℝ)) i =
+        (fun _ : Fin 2 => (1 / 2 : ℝ)) k := by
+  have hs : Simplex (fun _ : Fin 2 => (1 / 2 : ℝ)) :=
+    ⟨fun _ => by norm_num, by norm_num [Fin.sum_univ_two]⟩
+  have hfix : jointStep 1 0 (fun _ : Fin 2 => (1 / 2 : ℝ))
+      (fun _ : Fin 2 => (1 / 2 : ℝ)) = fun _ : Fin 2 => (1 / 2 : ℝ) := by
+    funext i
+    norm_num [jointStep, patienceStep, VotedOwnership.issue,
+      Fin.sum_univ_two, Fintype.card_fin]
+  exact resting_equal_iff (I := Fin 2) 1 0 (fun _ : Fin 2 => (1 / 2 : ℝ))
+    (fun _ : Fin 2 => (1 / 2 : ℝ)) (by norm_num) (by norm_num) (by norm_num)
+    (fun _ => by norm_num) hs hfix
+
+/-- NEGATIVE for `resting_equal_iff`, dropping the single named hypothesis
+`hfix` (the distribution is at rest) in the same `γ = 1`, `λ = 0` model
+with unequal patience `![1, 1 / 2]`; `hγ`, `hl0`, `hl1`, `hβ` and `hs`
+still hold for the equal split. The equal-split side holds and the
+equal-patience side fails, so the equivalence fails off rest. -/
+theorem resting_equal_iff_NEGATIVE :
+    ¬ ((∀ i : Fin 2, (fun _ : Fin 2 => (1 / 2 : ℝ)) i =
+          1 / (Fintype.card (Fin 2) : ℝ)) ↔
+        ∀ i k : Fin 2, ![1, 1 / 2] i = ![1, 1 / 2] k) := by
+  intro h
+  have hβeq := h.1 (fun i => by norm_num [Fintype.card_fin]) 0 1
+  norm_num at hβeq
+
 end RestingEquality
 
 #print axioms RestingEquality.equal_simplex
 #print axioms RestingEquality.equal_split_fixed
 #print axioms RestingEquality.resting_equal_iff
 #print axioms RestingEquality.strict_patience_order
+#print axioms RestingEquality.resting_equal_iff_witness
+#print axioms RestingEquality.resting_equal_iff_NEGATIVE

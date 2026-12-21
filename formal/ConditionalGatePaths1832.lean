@@ -32,7 +32,7 @@ conditional outcome existed -- it now comes from Phase A.
 **Status: PARTIAL.** Branch semantics are proved in-model for stated
 branch requirements; who may impose conditions, their proportionality
 and their legitimacy are not established (Phases D-E). Counts 0/2/10
-unchanged. No publish, merge or push.
+unchanged.
 -/
 
 namespace InstitutionalAccessControl

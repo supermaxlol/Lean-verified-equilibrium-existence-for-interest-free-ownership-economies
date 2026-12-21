@@ -54,8 +54,35 @@ theorem no_labour_no_floor (γ lam : ℝ) (ℓ : I → ℝ) (i0 i : I) (hi : i �
   rw [(labour_shares γ lam ℓ i0).2 i hi, h0]
   simp
 
+/-- Concrete witness for `floor_is_income_share`, applied by name at
+`I = Fin 2`, `γ = 1`, `λ = 1 / 2`, `w = 2`, equal labour weights
+`ℓ = fun _ => 1 / 2` (so `hsum` holds), saver `i0 = 0`, household
+`i = 1`. -/
+theorem floor_is_income_share_witness :
+    issueL 1 (1 / 2) (fun _ : Fin 2 => (1 : ℝ) / 2)
+        (fun k : Fin 2 => if k = 0 then (1 : ℝ) else 0) 1 =
+      (1 - 1 / 2) * 1 / (1 + 1) * ((1 / 2) * 2 / ∑ _j : Fin 2, (1 / 2 : ℝ) * 2) :=
+  floor_is_income_share 1 (1 / 2) 2 (fun _ : Fin 2 => (1 : ℝ) / 2) 0 1
+    (by decide) (by norm_num [Fin.sum_univ_two]) (by norm_num)
+
+/-- NEGATIVE for `floor_is_income_share`, dropping the single named
+hypothesis `hsum` in the same model with labour weights
+`ℓ = fun _ => 1 / 4`, so `∑ j, ℓ j = 1 / 2 ≠ 1`; `hi` and `hw` still
+hold. Household `1` holds `(1 - 1 / 2) * 1 * (1 / 4) / (1 + 1) = 1 / 16`,
+while the income-share formula gives `1 / 8`, so the conclusion fails. -/
+theorem floor_is_income_share_NEGATIVE :
+    ¬ issueL 1 (1 / 2) (fun _ : Fin 2 => (1 : ℝ) / 4)
+        (fun k : Fin 2 => if k = 0 then (1 : ℝ) else 0) 1 =
+      (1 - 1 / 2) * 1 / (1 + 1) * ((1 / 4) * 2 / ∑ _j : Fin 2, (1 / 4 : ℝ) * 2) := by
+  intro h
+  have hl := (labour_shares 1 (1 / 2) (fun _ : Fin 2 => (1 : ℝ) / 4) 0).2 1 (by decide)
+  rw [hl] at h
+  norm_num [Fin.sum_univ_two] at h
+
 end LabourAlignment
 
 #print axioms LabourAlignment.floor_is_income_share
 #print axioms LabourAlignment.aligned
 #print axioms LabourAlignment.no_labour_no_floor
+#print axioms LabourAlignment.floor_is_income_share_witness
+#print axioms LabourAlignment.floor_is_income_share_NEGATIVE

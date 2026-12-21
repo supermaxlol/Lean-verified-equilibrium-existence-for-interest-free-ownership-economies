@@ -37,7 +37,7 @@ gate, classification or credential system (Part V).
 **Status: PARTIAL.** Conditional case implications proved
 in-model; real gatekeeping effects on accumulation and
 bargaining capacity are OPEN empirical questions. Counts
-0/2/10 unchanged. No repo edit, push, merge, CI or publish.
+0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace PowerEmpirical

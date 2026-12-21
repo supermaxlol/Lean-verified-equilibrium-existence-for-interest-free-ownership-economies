@@ -1,3 +1,9 @@
+'PostWageDerivedCoordinates.post_wage_derived_coordinates_PARTIAL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PostWageDerivedCoordinates.assetless_post_wage_zero_income_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'PostWageDerivedCoordinates.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PostWageDerivedCoordinates.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PostWageDerivedCoordinates.labour_income_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

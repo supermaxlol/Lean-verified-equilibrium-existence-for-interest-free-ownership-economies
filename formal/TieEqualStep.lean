@@ -87,6 +87,27 @@ theorem mass_step (γ lam : ℝ) (S : Finset I) (q : ℝ) (s : I → ℝ) (hq : 
   rw [sum_congr rfl (fun i hi => step_in γ lam S q s hq i hi), ← sum_div, sum_add_distrib,
     ← mul_sum, ← sum_div, div_self hm.ne', sum_const, nsmul_eq_mul, mul_one]
 
+/-- Concrete witness. Two savers, `γ = 1`, `λ = 0`, `q = 1 / 2`, shares
+`3 / 4` and `1 / 4`: by `diff_step` the gap after one step is `1 / 4`. -/
+theorem diff_step_witness :
+    stepK 1 0 (kS (Finset.univ : Finset (Fin 2)) (1 / 2)) ![(3 / 4 : ℝ), (1 / 4 : ℝ)] 0 -
+      stepK 1 0 (kS (Finset.univ : Finset (Fin 2)) (1 / 2)) ![(3 / 4 : ℝ), (1 / 4 : ℝ)] 1 =
+      1 / 4 := by
+  have h := diff_step (I := Fin 2) 1 0 Finset.univ (1 / 2) ![(3 / 4 : ℝ), (1 / 4 : ℝ)]
+    (by norm_num) 0 1 (Finset.mem_univ 0) (Finset.mem_univ 1)
+  norm_num [Fin.sum_univ_two] at h
+  exact h
+
+/-- NEGATIVE. Drop the hypothesis `hi : i ∈ S`: same numbers, but only
+household `1` saves. The `diff_step` formula would give gap `1`; the actual
+gap is `-1 / 2`, so the formula fails. -/
+theorem diff_step_NEGATIVE :
+    stepK 1 0 (kS ({1} : Finset (Fin 2)) (1 / 2)) ![(3 / 4 : ℝ), (1 / 4 : ℝ)] 0 -
+      stepK 1 0 (kS ({1} : Finset (Fin 2)) (1 / 2)) ![(3 / 4 : ℝ), (1 / 4 : ℝ)] 1 ≠ 1 := by
+  have h01 : (0 : Fin 2) ∉ ({1} : Finset (Fin 2)) := by decide
+  have h11 : (1 : Fin 2) ∈ ({1} : Finset (Fin 2)) := by decide
+  norm_num [stepK, issue, saveStep, kS, Fin.sum_univ_two, h01, h11]
+
 end TieEqualStep
 
 #print axioms TieEqualStep.kS_out
@@ -97,3 +118,5 @@ end TieEqualStep
 #print axioms TieEqualStep.step_out
 #print axioms TieEqualStep.diff_step
 #print axioms TieEqualStep.mass_step
+#print axioms TieEqualStep.diff_step_witness
+#print axioms TieEqualStep.diff_step_NEGATIVE

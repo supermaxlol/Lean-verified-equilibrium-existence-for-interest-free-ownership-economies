@@ -13,8 +13,7 @@ band (`ComputeOperatorEntryExit`, Stage 1157) — all
 grep-verified in `formal/`, cited whole in
 `cited_coalition_legs_beside_headline`, including stability here =
 core membership via `isInCore_iff_forall_finset`.
-stage integrated in v2.32 only; integrated in v2.32, no repo edits or
-commits. Neighbouring stages 1387–1389 and 1391
+stage integrated in v2.32 only; integrated in v2.32. Neighbouring stages 1387–1389 and 1391
 prose-cited only, not imported.
 
 ## Model
@@ -144,9 +143,16 @@ defeq to the sum equality, `hysteresis_band` implicit
 arguments, `isInCore_iff_forall_finset` name);
 import weight of `OwnershipFundCore` and
 `ComputeOperatorEntryExit`.
-Audit: 753 lines, 28 declarations, 28 qualified
+Audit: 795 lines, 30 declarations, 30 qualified
 `#print axioms`, fields one per line, clean token
 audit (no sorry/admit, no lambda, no tool mentions).
 
 Fix note. `headline_witness` applies `coalition_stability_and_market_entry` at the witness market. `headline_NEGATIVE` drops positive entrant capacity. Status stays PARTIAL. OPEN: coalition formation dynamics.
 Composition OPEN: `cited_coalition_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.
+
+Backfill check (1390–1394 round): `headline_witness`
+(applies `coalition_stability_and_market_entry` by name)
+and `headline_NEGATIVE` (drops positive entrant capacity)
+already present; no formal change this round. Label
+remains PARTIAL, not upgraded. Audit count corrected
+above. Not compiled in this round; no compile claim.

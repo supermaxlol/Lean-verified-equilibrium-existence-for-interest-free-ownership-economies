@@ -143,3 +143,5 @@ every declaration, so the integration harvest checks each one.
 ## Priority 1 and 3 audit
 
 `witness_1356` already applies `headline_joined` at the concrete package. The existing NEGATIVE results use the same incidence package. No Lean change was needed.
+
+Backfill recount (this round, note only): label remains **PARTIAL** in both the formal header and this note; no label upgrade. `witness_1356` already applies `headline_joined` by name at concrete values, and 6 NEGATIVE declaration(s) are present in the same model, so no Lean addition was made. Declaration count is 39 with 39 qualified `#print axioms` lines (grep recount, comments excluded). Not compiled locally in this round; CI is the compile and axiom verdict.

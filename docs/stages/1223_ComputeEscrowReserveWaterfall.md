@@ -77,6 +77,24 @@ exactly once.
   unchanged; pausing a different action does not block release;
   attestation restores the guard. Escrow safety is bought with
   concentrated blocking power, governed in Wave 9.
+- `headline_witness` (backfill witness, not compiled in this round,
+  no CI verdict in evidence): `gates_block_release` applied by name
+  at `witnessTerms` (price `2`, cap `3`, construction `4`, reserve
+  `1`, deadlines `5`/`10`, all roles the single subscriber), cash
+  `10` and the initial collecting state; zero operating cash, zero
+  builder-paid, no active ownership, missing-gate and pause legs
+  stated.
+- `hv_drop_NEGATIVE` (backfill NEGATIVE, not compiled in this round,
+  no CI verdict in evidence): same terms, cash and collecting phase,
+  dropping the named hypothesis `hv`
+  (`PrimaryEscrow.Valid T cash s`) at operating cash `5` before
+  release; validity fails by cash conservation and the
+  zero-operating-cash leg fails with it. Third NEGATIVE boundary,
+  after `escrow_not_reserve` and `gates_are_vetoes`. Declaration
+  count is now 13 (1 structure, 2 definitions including
+  `witnessTerms`, 10 theorems). Label remains **PARTIAL**, aligned
+  with the formal header; manifest/axiom-log counts follow CI
+  confirmation.
 
 ## Assumptions and imports
 
@@ -100,7 +118,7 @@ budget lines, reserve-first parameters, waterfall priority and dues,
 owner shares, and waterfall leg non-negativity (B1 receipts may be
 negative at a date, so this is not derived). Derived: lifecycle
 validity, release join, reserve/waterfall accounting, conservation,
-gate blocking, and the two negative boundaries.
+gate blocking, and the three negative boundaries.
 
 ## Design corrections and limits
 

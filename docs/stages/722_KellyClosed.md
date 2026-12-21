@@ -1,6 +1,6 @@
 # Stage 722 — KellyClosed
 
-Status: PROVED
+Status: PARTIAL
 
 File: [`formal/KellyClosed.lean`](../../formal/KellyClosed.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx; 14 linter warnings, not errors).
 
@@ -23,3 +23,10 @@ The OPEN items above are kept as originally written. Later stages settled them a
 
 - Closed by 724, 729: floors from primitives; continuity wiring.
 - Nothing in this note stays OPEN.
+
+## Witness / NEGATIVE backfill (check-first)
+
+Label aligned to the file header: PARTIAL (this note previously said PROVED; mismatch flagged, no label upgrade).
+`kelly_closed_witness` applies `kelly_closed` by name at `T = ℝ`, one state and one project (`Fin 1`), floor `ε = 1 / 2`, beliefs `πf = 1`, payoff `Rf τ = τ`, savings `Sf = 1`.
+`kelly_closed_without_pos_floor_NEGATIVE` drops the named hypothesis `hε : 0 < ε` (taking `ε = 0`) with the same continuous data retained: the points `(1 / (n + 1), q = 1, u = 1)` are Kelly with state wealth `1 / (n + 1)`, but the limit `(0, 1, 1)` has wealth `0` and fails Kelly's `wpos` field, so the `ε = 0` set is not closed.
+Added this round and not yet compiled; the qualified `#print axioms` audits for both new declarations are in the file but their output is not yet in evidence.

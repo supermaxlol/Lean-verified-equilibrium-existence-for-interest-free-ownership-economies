@@ -2,7 +2,7 @@
 
 Status: PARTIAL
 
-File: [`formal/HorizonConvergence.lean`](../../formal/HorizonConvergence.lean) (17 audited declarations; imports Mathlib, `StationaryOwnershipEquilibrium`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/HorizonConvergence.lean`](../../formal/HorizonConvergence.lean) (19 audited declarations; imports Mathlib, `StationaryOwnershipEquilibrium`). This backfill edit was not compiled and no CI verdict for it is in evidence.
 
 Stage 878 found a stationary ownership equilibrium at prices with `β R = 1`. Stage 874 found
 equilibria with a finite horizon. This stage asks whether long finite horizons approach the
@@ -33,3 +33,9 @@ least `a₀`, the Stage 878 stationary plan is optimal at every horizon.
 ## Not claimed
 
 That the Stage 874 equilibrium prices, which come from a fixed-point argument with general utilities, converge to the Stage 878 prices. Here prices are held at their stationary values.
+
+## Witness and NEGATIVE
+
+- `horizon_optimal_witness` applies `horizon_optimal` by name at `β = 1 / 2`, `R = 2`, `P = 10`, `y = 1`, `a₀ = 0`, `N = 0`, consumption `z = fun _ : ℕ => 1 / 10` and zero holdings.
+- `horizon_optimal_NEGATIVE` drops the single named hypothesis `haN` (`0 ≤ a N`): the same parameters with `z = fun _ : ℕ => 10` financed by `a = fun t : ℕ => -100 * 3 ^ t`. Positivity and both budgets still hold, only `haN` fails, and the utility gap is `log 10 - log (1 / 10) > 0` since the horizon plan consumes `1 / 10`.
+- Label mismatch flagged: the formal header states no PROVED/PARTIAL label, while this note keeps PARTIAL (prices are held at their stationary values; convergence of Stage 874 equilibrium prices is not claimed). The label is not upgraded.

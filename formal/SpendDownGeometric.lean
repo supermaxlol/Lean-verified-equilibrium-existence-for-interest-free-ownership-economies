@@ -110,8 +110,88 @@ theorem geometric_budget (β R W0 y c0 : ℝ) (n : ℕ) (b : ℕ → ℝ) (hR : 
   have hRt : R ^ t ≠ 0 := pow_ne_zero _ hR.ne'
   rw [hcons t htn, mul_pow, ← mul_assoc, mul_div_assoc, div_self hRt, mul_one]
 
+/-- Concrete witness for `geometric_spend_down`, applied by name at
+`β = 1 / 2`, `R = 2`, `W0 = 1`, `y = 1`, `c0 = 1`, `n = 0`,
+`b = a = fun _ => 0`, `T = 1`. -/
+theorem geometric_spend_down_witness :
+    ∑ t ∈ range (1 + 1), (1 / 2 : ℝ) ^ t *
+        Real.log (cons 2 1 (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (0 : ℝ)) t) ≤
+      ∑ t ∈ range (1 + 1), (1 / 2 : ℝ) ^ t *
+        Real.log (cons 2 1 (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (0 : ℝ)) t) :=
+  geometric_spend_down (1 / 2) 2 1 1 1 0 (fun _ : ℕ => (0 : ℝ))
+    (fun _ : ℕ => (0 : ℝ)) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (fun _ => le_refl 0) (fun _ _ => rfl)
+    (fun t ht => by
+      have ht0 : t = 0 := Nat.le_zero.mp ht
+      subst ht0
+      rw [cons_zero]
+      norm_num)
+    (fun t ht => by
+      cases t with
+      | zero => omega
+      | succ s => rw [cons_succ]; norm_num)
+    (by norm_num) (fun _ => le_refl 0)
+    (fun t => by
+      cases t with
+      | zero => rw [cons_zero]; norm_num
+      | succ s => rw [cons_succ]; norm_num)
+    1 (by norm_num)
+
+/-- NEGATIVE for `geometric_spend_down`, dropping the single named
+hypothesis `hlast` (`c0 * (β * R) ^ (n + 1) ≤ y`) in the same model with
+`W0 = c0 = 2` in place of `1`, so `hlast` reads `2 ≤ 1`; every other
+hypothesis still holds for `b = fun _ => 0`. The saving plan
+`a 0 = 1 / 2`, `a t = 0` for `t ≥ 1` consumes `3 / 2` then `2` and beats
+the spend-down plan consuming `2` then `1` at horizon `T = 1`. -/
+theorem geometric_spend_down_NEGATIVE :
+    ¬ ∑ t ∈ range (1 + 1), (1 / 2 : ℝ) ^ t *
+        Real.log (cons 2 2 (fun _ : ℕ => (1 : ℝ))
+          (fun t : ℕ => if t = 0 then (1 / 2 : ℝ) else 0) t) ≤
+      ∑ t ∈ range (1 + 1), (1 / 2 : ℝ) ^ t *
+        Real.log (cons 2 2 (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (0 : ℝ)) t) := by
+  have ha0 : cons 2 2 (fun _ : ℕ => (1 : ℝ))
+      (fun t : ℕ => if t = 0 then (1 / 2 : ℝ) else 0) 0 = 3 / 2 := by
+    rw [cons_zero]
+    norm_num
+  have ha1 : cons 2 2 (fun _ : ℕ => (1 : ℝ))
+      (fun t : ℕ => if t = 0 then (1 / 2 : ℝ) else 0) 1 = 2 := by
+    show cons 2 2 (fun _ : ℕ => (1 : ℝ))
+      (fun t : ℕ => if t = 0 then (1 / 2 : ℝ) else 0) (0 + 1) = 2
+    rw [cons_succ]
+    norm_num
+  have hb0 : cons 2 2 (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (0 : ℝ)) 0 = 2 := by
+    rw [cons_zero]
+    norm_num
+  have hb1 : cons 2 2 (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (0 : ℝ)) 1 = 1 := by
+    show cons 2 2 (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (0 : ℝ)) (0 + 1) = 1
+    rw [cons_succ]
+    norm_num
+  have hL : (∑ t ∈ range (1 + 1), (1 / 2 : ℝ) ^ t *
+        Real.log (cons 2 2 (fun _ : ℕ => (1 : ℝ))
+          (fun t : ℕ => if t = 0 then (1 / 2 : ℝ) else 0) t)) =
+      Real.log (3 / 2) + (1 / 2) * Real.log 2 := by
+    norm_num [Finset.sum_range_succ, Finset.sum_range_one, ha0, ha1]
+  have hR : (∑ t ∈ range (1 + 1), (1 / 2 : ℝ) ^ t *
+        Real.log (cons 2 2 (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (0 : ℝ)) t)) =
+      Real.log 2 := by
+    norm_num [Finset.sum_range_succ, Finset.sum_range_one, hb0, hb1, Real.log_one]
+  intro hle
+  rw [hL, hR] at hle
+  have key : (1 / 2 : ℝ) * Real.log 2 < Real.log (3 / 2) := by
+    have h1 : Real.log 2 < Real.log (9 / 4 : ℝ) :=
+      Real.log_lt_log (by norm_num) (by norm_num)
+    have h2 : Real.log (9 / 4 : ℝ) = 2 * Real.log (3 / 2) := by
+      have e : ((3 / 2 : ℝ)) ^ 2 = 9 / 4 := by norm_num
+      rw [← e, Real.log_pow]
+      push_cast
+      ring
+    linarith
+  linarith
+
 end SpendDownGeometric
 
 #print axioms SpendDownGeometric.budget
 #print axioms SpendDownGeometric.geometric_spend_down
 #print axioms SpendDownGeometric.geometric_budget
+#print axioms SpendDownGeometric.geometric_spend_down_witness
+#print axioms SpendDownGeometric.geometric_spend_down_NEGATIVE

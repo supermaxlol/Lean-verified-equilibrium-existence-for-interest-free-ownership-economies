@@ -23,7 +23,14 @@ members file claims on the claims pool, which are audited.
 Limits: those of stage 507 other than log utility. The control votes and the income pool are not foreseen when
 households buy; stages 510 and 514 treat foresight under common beliefs and do not extend to the different
 beliefs and risk aversions used here. Filing takes the pooling rate as given. Votes and filing use expected
-utility of resources. Penalties are paid out of equilibrium only. -/
+utility of resources. Penalties are paid out of equilibrium only.
+
+**Witness/NEGATIVE (fix pass).** `cundef_exists_witness` applies `cundef_exists` to one household and one state,
+`δ = 0`, beliefs `π = 1`, own resources `y = 1`, pooled resources `y' = 2`, weight `w = 1`.
+`cundef_exists_hw_drop_NEGATIVE` drops `hw` (`0 ≤ w`) at `w = -1` in the same model, retaining `hδ`, `hπ`, `hy`
+and `hy'`: at the rival choice `x = m` the undefeated inequality reads `-1 ≤ -2`, so no undefeated choice exists.
+This is the vote-existence leg (i) at the log case `δ = 0` only; it does not instantiate the `Setup` cycle,
+`xpath_exists_unique` or `xhonest`. -/
 noncomputable section
 open scoped BigOperators
 open scoped Classical
@@ -604,6 +611,66 @@ theorem xsaving_optimal [Nonempty Hh] {δ : Hh → ℝ} (hδ : ∀ h, -1 < δ h)
   MixedCycle.joint_optimal (P.hγ h) (xfinal_pos e h s) (eco P).hR ((eco P).hπ h) ((eco P).hπ1 h)
     (hδ h) (by rw [← hS' h]; exact e'.kkt h) hc hv hd hb
 
+/-- Witness for `cundef_exists`: one household and one state (`Fin 1`),
+risk aversion `δ = 0`, beliefs `π = 1`, own resources `y = 1`, pooled
+resources `y' = 2` and weight `w = 1`. Every named hypothesis `hδ`, `hπ`,
+`hy`, `hy'` and `hw` is checked, and `cundef_exists` gives an undefeated
+pooling rate. -/
+theorem cundef_exists_witness :
+    (∀ h : Fin 1, -1 < (fun _ : Fin 1 => (0 : ℝ)) h) ∧
+      (∀ h : Fin 1, ∀ s : Fin 1,
+        0 ≤ (fun _ : Fin 1 => fun _ : Fin 1 => (1 : ℝ)) h s) ∧
+      (∀ h : Fin 1, ∀ s : Fin 1,
+        0 < (fun _ : Fin 1 => fun _ : Fin 1 => (1 : ℝ)) h s) ∧
+      (∀ h : Fin 1, ∀ s : Fin 1,
+        0 < (fun _ : Fin 1 => fun _ : Fin 1 => (2 : ℝ)) h s) ∧
+      (∀ h : Fin 1, 0 ≤ (fun _ : Fin 1 => (1 : ℝ)) h) ∧
+      ∃ m, CUndef (fun _ : Fin 1 => (0 : ℝ))
+        (fun _ : Fin 1 => fun _ : Fin 1 => (1 : ℝ))
+        (fun _ : Fin 1 => fun _ : Fin 1 => (1 : ℝ))
+        (fun _ : Fin 1 => fun _ : Fin 1 => (2 : ℝ))
+        (fun _ : Fin 1 => (1 : ℝ)) m := by
+  have hδ : ∀ h : Fin 1, -1 < (fun _ : Fin 1 => (0 : ℝ)) h := fun _ => by norm_num
+  have hπ : ∀ h : Fin 1, ∀ s : Fin 1,
+      0 ≤ (fun _ : Fin 1 => fun _ : Fin 1 => (1 : ℝ)) h s := fun _ _ => by norm_num
+  have hy : ∀ h : Fin 1, ∀ s : Fin 1,
+      0 < (fun _ : Fin 1 => fun _ : Fin 1 => (1 : ℝ)) h s := fun _ _ => by norm_num
+  have hy' : ∀ h : Fin 1, ∀ s : Fin 1,
+      0 < (fun _ : Fin 1 => fun _ : Fin 1 => (2 : ℝ)) h s := fun _ _ => by norm_num
+  have hw : ∀ h : Fin 1, 0 ≤ (fun _ : Fin 1 => (1 : ℝ)) h := fun _ => by norm_num
+  exact ⟨hδ, hπ, hy, hy', hw, cundef_exists hδ hπ hy hy' hw⟩
+
+/-- NEGATIVE for `cundef_exists`: same one-household, one-state model
+(`δ = 0`, `π = 1`, `y = 1`, `y' = 2`, with `hδ`, `hπ`, `hy`, `hy'`
+retained), but the named hypothesis `hw` (`0 ≤ w`) is dropped at
+`w = -1`. For any candidate `m`, taking the rival choice `x = m` puts the
+single voter in the filter, so the undefeated inequality would read
+`-1 ≤ 2 * (-1)`; hence no undefeated choice exists. -/
+theorem cundef_exists_hw_drop_NEGATIVE :
+    (∀ h : Fin 1, -1 < (fun _ : Fin 1 => (0 : ℝ)) h) ∧
+      (∀ h : Fin 1, ∀ s : Fin 1,
+        0 ≤ (fun _ : Fin 1 => fun _ : Fin 1 => (1 : ℝ)) h s) ∧
+      (∀ h : Fin 1, ∀ s : Fin 1,
+        0 < (fun _ : Fin 1 => fun _ : Fin 1 => (1 : ℝ)) h s) ∧
+      (∀ h : Fin 1, ∀ s : Fin 1,
+        0 < (fun _ : Fin 1 => fun _ : Fin 1 => (2 : ℝ)) h s) ∧
+      ¬ (∀ h : Fin 1, 0 ≤ (fun _ : Fin 1 => (-1 : ℝ)) h) ∧
+      ¬ ∃ m, CUndef (fun _ : Fin 1 => (0 : ℝ))
+        (fun _ : Fin 1 => fun _ : Fin 1 => (1 : ℝ))
+        (fun _ : Fin 1 => fun _ : Fin 1 => (1 : ℝ))
+        (fun _ : Fin 1 => fun _ : Fin 1 => (2 : ℝ))
+        (fun _ : Fin 1 => (-1 : ℝ)) m := by
+  refine ⟨fun _ => by norm_num, fun _ _ => by norm_num, fun _ _ => by norm_num,
+    fun _ _ => by norm_num, fun h => by
+      have h0 := h 0
+      norm_num at h0, fun hex => ?_⟩
+  obtain ⟨m, hmI, hdef⟩ := hex
+  have h := hdef m hmI
+  simp only [Finset.sum_filter, Fin.sum_univ_one] at h
+  split_ifs at h with hp
+  · norm_num at h
+  · exact hp le_rfl
+
 end CombinedCycle
 
 end
@@ -623,3 +690,5 @@ end
 #print axioms CombinedCycle.xsaving_optimal
 #print axioms CombinedCycle.exaggerate_final
 #print axioms CombinedCycle.xhonest
+#print axioms CombinedCycle.cundef_exists_witness
+#print axioms CombinedCycle.cundef_exists_hw_drop_NEGATIVE

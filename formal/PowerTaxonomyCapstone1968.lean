@@ -26,8 +26,7 @@ wave; dominance is list inclusion only.
 
 **Status: PARTIAL.** Integration proved in-model; taxonomy
 adequacy, exhaustiveness and any real actor's profile are
-OPEN. Counts 0/2/10 unchanged. No repo edit, push, merge, CI
-or publish.
+OPEN. Counts 0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace PowerArchitecture

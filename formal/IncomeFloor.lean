@@ -287,6 +287,50 @@ theorem self_sustaining [Nonempty Hh] {P : (J → ℝ) → Setup Sx J Hh} {d : J
 theorem floor_pos' {x0 K0 b : ℝ} (hx0 : 0 < x0) (hK0 : 0 < K0) (hb : 0 < b) : 0 < min x0 (K0 / b) :=
   lt_min hx0 (div_pos hK0 hb)
 
+
+/-! ## Concrete witness and NEGATIVE for `grow_rec`
+
+The witness is the constant sequence `x = fun _ => 2` with
+`a = 1 / 2`, `μ = 1`, `b = 1`, `K0 = 1` at `t = 1`: the
+recursion `(1 / 2) * (2 + 1 * min (1 * 2) 1) = 3 / 2 ≤ 2` and
+`hab : 1 ≤ (1 / 2) * (1 + 1 * 1)` hold, and the floor is
+`min 2 (1 / 1) = 1 ≤ 2`. The NEGATIVE keeps the same
+`a`, `μ`, `b`, `K0`, retaining `ha`, `hμ`, `hb`, `hK0`, `hx0`
+and `hab`, but takes `x t = 2 / (2 * t + 1)`, dropping the
+named hypothesis `hx` (it fails at `t = 0`:
+`(1 / 2) * (2 + min 2 1) = 3 / 2 > 2 / 3 = x 1`); the
+conclusion fails at `t = 1`, since
+`min (x 0) (K0 / b) = 1 > 2 / 3 = x 1`. -/
+
+/-- Non-vacuity witness: `grow_rec` applied by name to the
+constant sequence `2` with `a = 1 / 2`, `μ = b = K0 = 1`. -/
+theorem grow_rec_witness :
+    min (2 : ℝ) (1 / 1) ≤ 2 :=
+  grow_rec (x := fun _ => 2) (a := 1 / 2) (μ := 1) (b := 1) (K0 := 1)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)
+    (fun _ => by
+      show (1 / 2 : ℝ) * (2 + 1 * min (1 * 2) 1) ≤ 2
+      norm_num) 1
+
+/-- NEGATIVE: the same `a = 1 / 2`, `μ = b = K0 = 1` with
+`x t = 2 / (2 * t + 1)`. All hypotheses of `grow_rec` are
+retained except the named `hx`, and the conclusion fails at
+`t = 1`. -/
+theorem grow_rec_hx_drop_NEGATIVE :
+    (0 : ℝ) ≤ 1 / 2 ∧ (0 : ℝ) ≤ 1 ∧ (0 : ℝ) < 1 ∧ (0 : ℝ) ≤ 1 ∧
+    (0 : ℝ) ≤ 2 / (2 * (0 : ℝ) + 1) ∧
+    (1 : ℝ) ≤ 1 / 2 * (1 + 1 * 1) ∧
+    ¬ (∀ t : ℕ, (1 / 2 : ℝ) *
+        (2 / (2 * (t : ℝ) + 1) + 1 * min (1 * (2 / (2 * (t : ℝ) + 1))) 1) ≤
+        2 / (2 * (((t + 1 : ℕ) : ℝ)) + 1)) ∧
+    ¬ (min (2 / (2 * (0 : ℝ) + 1)) (1 / 1 : ℝ) ≤
+        2 / (2 * (1 : ℝ) + 1)) := by
+  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num,
+    by norm_num, by norm_num, fun hx => ?_, by norm_num⟩
+  have h := hx 0
+  norm_num at h
+
 end IncomeFloor
 
 end
@@ -294,3 +338,5 @@ end
 #print axioms IncomeFloor.agg_income_floor
 #print axioms IncomeFloor.invest_floor
 #print axioms IncomeFloor.self_sustaining
+#print axioms IncomeFloor.grow_rec_witness
+#print axioms IncomeFloor.grow_rec_hx_drop_NEGATIVE

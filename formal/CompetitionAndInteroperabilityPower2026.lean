@@ -30,7 +30,7 @@ Part V: gates, standard and institutions are the shared objects.
 **Status: PARTIAL (conditional).** Provider-count/interoperability
 arithmetic in-model; entry costs, switching costs, network
 effects and real market structure OPEN. Counts 0/2/10 unchanged.
-No repo edit, push, merge, CI or publish.
+Merged to main; not a tagged release.
 -/
 
 namespace CountervailingPower
@@ -78,10 +78,11 @@ theorem effectiveCompetition_mono_provider
   simp only [List.length_cons]
   omega
 
-/-- Headline (PARTIAL as a stage, proved in-model): effective
+/-- Canonical check (witness check, not the headline;
+PARTIAL as a stage, proved in-model): effective
 competition, gates interoperable under the shared standard
 (1850, symmetric), L8 audit passes, bargaining leg composed. -/
-theorem competitionAndInteroperabilityPower2026_PARTIAL :
+theorem competitionAndInteroperabilityPower2026_canonical_check_PARTIAL :
     EffectiveCompetition canonicalProviders ∧
       InteroperableUnder standardV1 recognitionGateSpec
         financingGateSpec ∧
@@ -93,7 +94,7 @@ theorem competitionAndInteroperabilityPower2026_PARTIAL :
     interoperable_symm standardV1 recognitionGateSpec
       financingGateSpec canonical_interoperability.1,
     by decide,
-    collectiveBargainingAndWorkerPower2025_PARTIAL.1⟩
+    collectiveBargainingAndWorkerPower2025_canonical_check_PARTIAL.1⟩
 
 /-- Witness (Test A): headline applied -- two named providers,
 recognised claim still approved through the interoperable
@@ -105,7 +106,7 @@ theorem witness_2026 :
       RecognizedClaim herdClaim rulebookV1 10 ∧
       competitionAudit.constrained = PowerDomain.infrastructural :=
   ⟨by decide, by decide,
-    competitionAndInteroperabilityPower2026_PARTIAL.1,
+    competitionAndInteroperabilityPower2026_canonical_check_PARTIAL.1,
     witness_1817.1, rfl⟩
 
 /-- NEGATIVE (Test B, dropped hypotheses named): drop the second
@@ -130,14 +131,94 @@ theorem competition_not_supplied_hollow :
     EffectiveCompetition canonicalProviders ∧
       ¬ EffectiveCompetition ⟨[bank], [registry]⟩ ∧
       ¬ EffectiveCompetition ⟨[bank, registry], []⟩ :=
-  ⟨competitionAndInteroperabilityPower2026_PARTIAL.1,
+  ⟨competitionAndInteroperabilityPower2026_canonical_check_PARTIAL.1,
     competition_leg_drop_NEGATIVE.1,
     competition_leg_drop_NEGATIVE.2.1⟩
+
+/-- General headline (Stage 2026, true generalisation,
+PARTIAL): for ANY provider access `p` with at least two
+providers and at least one interoperable route, ANY two gate
+specifications interoperable under ANY common standard, and
+ANY L8 audit whose control does not merely shift, adding ANY
+further provider `i` preserves effective competition, raises
+the provider count by exactly one, the gates are
+interoperable in the reverse direction too (Stage 1850
+`interoperable_symm` composed in the proof), control has not
+shifted to the new provider, and `i` is a provider. This
+replaces the weaker relabelled monotonicity lemma, retained
+as `effectiveCompetition_mono_provider`; the closed canonical
+conjunction is retained only as the witness check
+`competitionAndInteroperabilityPower2026_canonical_check_PARTIAL`.
+PARTIAL: entry/switching costs, network effects and real
+market structure remain OPEN. -/
+theorem competitionAndInteroperabilityPower2026_PARTIAL
+    (p : ProviderAccess) (i : Institution)
+    (std : CommonStandard) (specA specB : GateSpec)
+    (audit : InterventionAudit)
+    (hprov : 2 ≤ p.providers.length)
+    (hinter : 1 ≤ p.interoperable.length)
+    (hstd : InteroperableUnder std specA specB)
+    (hshift : audit.shiftedTo = none) :
+    EffectiveCompetition ⟨i :: p.providers, p.interoperable⟩ ∧
+      (i :: p.providers).length = p.providers.length + 1 ∧
+      InteroperableUnder std specB specA ∧
+      audit.shiftedTo ≠ some i ∧
+      i ∈ i :: p.providers := by
+  have heff : EffectiveCompetition p := ⟨hprov, hinter⟩
+  refine ⟨effectiveCompetition_mono_provider p i heff, rfl,
+    interoperable_symm std specA specB hstd, ?_,
+    List.mem_cons_self⟩
+  rw [hshift]
+  simp
+
+/-- Witness (Test A): canonical two providers with an
+interoperable route, recognition/financing gates under the
+shared standard, canonical L8 audit; every headline
+hypothesis holds and the headline is applied. -/
+theorem competitionAndInteroperabilityPower2026_PARTIAL_witness :
+    ∃ (p : ProviderAccess) (i : Institution)
+      (std : CommonStandard) (specA specB : GateSpec)
+      (audit : InterventionAudit),
+      2 ≤ p.providers.length ∧ 1 ≤ p.interoperable.length ∧
+      InteroperableUnder std specA specB ∧
+      audit.shiftedTo = none ∧
+      (EffectiveCompetition ⟨i :: p.providers, p.interoperable⟩ ∧
+        (i :: p.providers).length = p.providers.length + 1 ∧
+        InteroperableUnder std specB specA ∧
+        audit.shiftedTo ≠ some i ∧
+        i ∈ i :: p.providers) :=
+  ⟨canonicalProviders, registry, standardV1,
+    recognitionGateSpec, financingGateSpec, competitionAudit,
+    by decide, by decide, canonical_interoperability.1, rfl,
+    competitionAndInteroperabilityPower2026_PARTIAL
+      canonicalProviders registry standardV1
+      recognitionGateSpec financingGateSpec competitionAudit
+      (by decide) (by decide) canonical_interoperability.1 rfl⟩
+
+/-- NEGATIVE (Test B, dropped hypothesis: at least one
+interoperable route, `hinter`). Same model: two providers,
+gates interoperable under the shared standard, audit
+unshifted, but with no interoperable route even adding a
+provider is not effective competition. Alternatives that
+cannot be switched to are nominal. -/
+theorem competitionAndInteroperabilityPower2026_general_NEGATIVE :
+    2 ≤ ([bank, registry] : List Institution).length ∧
+      InteroperableUnder standardV1 recognitionGateSpec
+        financingGateSpec ∧
+      competitionAudit.shiftedTo = none ∧
+      ¬ 1 ≤ ([] : List Institution).length ∧
+      ¬ EffectiveCompetition
+        ⟨registry :: [bank, registry], []⟩ :=
+  ⟨by decide, canonical_interoperability.1, rfl, by decide,
+    by decide⟩
 
 end CountervailingPower
 
 #print axioms CountervailingPower.effectiveCompetition_mono_provider
+#print axioms CountervailingPower.competitionAndInteroperabilityPower2026_canonical_check_PARTIAL
 #print axioms CountervailingPower.competitionAndInteroperabilityPower2026_PARTIAL
 #print axioms CountervailingPower.witness_2026
 #print axioms CountervailingPower.competition_leg_drop_NEGATIVE
 #print axioms CountervailingPower.competition_not_supplied_hollow
+#print axioms CountervailingPower.competitionAndInteroperabilityPower2026_PARTIAL_witness
+#print axioms CountervailingPower.competitionAndInteroperabilityPower2026_general_NEGATIVE

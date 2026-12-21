@@ -89,9 +89,51 @@ theorem labour_shares [DecidableEq I] (γ lam : ℝ) (ℓ : I → ℝ) (i0 : I) 
       (1 - lam) * γ * ℓ i / (1 + γ) := by
   refine ⟨by simp [issueL], fun i h => by simp [issueL, h]⟩
 
+/-- Concrete witness. Two households, issuance rate one, pro-rata fraction
+one half, labour weights three quarters and one quarter, only household
+`0` saves (fraction one half) from equal starting shares: by
+`labour_single_saver` the share path at date one is the labour-weighted
+issuance of the single saver's unit holding. -/
+theorem labour_single_saver_witness :
+    pathL 1 (1 / 2) (fun i : Fin 2 => if i = 0 then (3 : ℝ) / 4 else 1 / 4)
+        (fun i : Fin 2 => if i = 0 then (1 : ℝ) / 2 else 0)
+        (fun _ : Fin 2 => (1 : ℝ) / 2) (0 + 1) =
+      issueL 1 (1 / 2) (fun i : Fin 2 => if i = 0 then (3 : ℝ) / 4 else 1 / 4)
+        (fun i : Fin 2 => if i = 0 then (1 : ℝ) else 0) :=
+  labour_single_saver 1 (1 / 2)
+    (fun i : Fin 2 => if i = 0 then (3 : ℝ) / 4 else 1 / 4)
+    (fun i : Fin 2 => if i = 0 then (1 : ℝ) / 2 else 0)
+    (fun _ : Fin 2 => (1 : ℝ) / 2) 0 (by norm_num) (by norm_num) (by norm_num)
+    (fun i => by
+      show 0 ≤ (if i = 0 then (3 : ℝ) / 4 else 1 / 4)
+      split_ifs <;> norm_num)
+    (by
+      show 0 < (if (0 : Fin 2) = 0 then (1 : ℝ) / 2 else 0)
+      rw [ite_eq_left rfl]
+      norm_num)
+    (fun i hi => by
+      show (if i = 0 then (1 : ℝ) / 2 else 0) = 0
+      rw [ite_eq_right hi])
+    (by norm_num) 0
+
+/-- NEGATIVE. Drop the single named hypothesis `hκ0`: in the same model
+both households save one half, so household `1` holds `7 / 16` at date
+one, not the `1 / 16` of the single-saver issuance, and the conclusion
+of `labour_single_saver` fails. -/
+theorem labour_single_saver_NEGATIVE :
+    ¬ pathL 1 (1 / 2) (fun i : Fin 2 => if i = 0 then (3 : ℝ) / 4 else 1 / 4)
+        (fun _ : Fin 2 => (1 : ℝ) / 2) (fun _ : Fin 2 => (1 : ℝ) / 2) (0 + 1) =
+      issueL 1 (1 / 2) (fun i : Fin 2 => if i = 0 then (3 : ℝ) / 4 else 1 / 4)
+        (fun i : Fin 2 => if i = 0 then (1 : ℝ) else 0) := by
+  intro h
+  have h1 := congrFun h 1
+  norm_num [pathL, issueL, ConstrainedShares.saveStep, Fin.sum_univ_two] at h1
+
 end LabourIssuance
 
 #print axioms LabourIssuance.issueL_simplex
 #print axioms LabourIssuance.issueL_equal
 #print axioms LabourIssuance.labour_single_saver
 #print axioms LabourIssuance.labour_shares
+#print axioms LabourIssuance.labour_single_saver_witness
+#print axioms LabourIssuance.labour_single_saver_NEGATIVE

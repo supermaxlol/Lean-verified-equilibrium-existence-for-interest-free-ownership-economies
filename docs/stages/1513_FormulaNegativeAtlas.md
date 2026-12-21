@@ -12,11 +12,7 @@ V_{n+1} = V_n intersect Pre(V_n). This stage composes the landed base
 only: it imports existing formal modules and wires `bridge_headline` to a landed result; it does not redefine the canonical state,
 the viability kernel, the ESC layer or the organs.
 
-**Results.** The stage theorems below derive, in order, the stated
-quantities for this stage, their monotonicity or threshold form, a
-NEGATIVE showing the headline does not hold without its hypotheses,
-the headline assembly, and a concrete non-vacuity witness at stated
-numbers. The landed leg is used in the bridge headline, not re-derived.
+**Results.** `negative_atlas_NEGATIVE` conjoins the same-model NEGATIVE theorems of Stages 1493, 1494, 1502, 1509 and 1510, imported and applied. It is not a NEGATIVE for this stage's bridge headline, and no bare arithmetic leg remains.
 
 **Supplied:** the same-model NEGATIVE theorems and concrete witnesses of Stages 1493, 1494, 1502, 1509 and 1510, imported and applied.
 **Derived:** their joint atlas statement and joint witness.

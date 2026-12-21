@@ -18,3 +18,5 @@
 'ComputeSystemViability.expected_viability_not_viability' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeSystemViability.viability_not_welfare' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeSystemViability.singleton_recovers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeSystemViability.kernel_exit_persistent_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeSystemViability.kernel_exit_persistent_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -118,6 +118,18 @@ reserve) on the settled net flow path; `haircut` is
   shortfall exactly 1; the haircut is non-negative and vanishes only
   when the par test is already the whole test. Waiving the buffer
   term admits exactly the insolvent-at-settlement projects.
+- `headline_witness` (backfill witness, not compiled in this round,
+  no CI verdict in evidence): `claims_financeable_iff` applied by
+  name at `witnessClaims` (subscriptions `3`, construction `1`,
+  reserve `0`, flows `[-2, 2]`, gap `2`); haircut `2`, full test
+  `1 + 0 + 2 ≤ 3`, financeable.
+- `hle_drop_NEGATIVE` (backfill NEGATIVE, not compiled in this
+  round, no CI verdict in evidence): same project with
+  subscriptions `2`, dropping the named hypothesis `hle`
+  (`construction + reserve + haircut ≤ subscriptions`); par test
+  passes, full test fails, not financeable. Third NEGATIVE
+  boundary. Label remains **PARTIAL**; manifest/axiom-log counts
+  follow CI confirmation.
 
 ## Supplied, derived, not claimed
 
@@ -129,7 +141,7 @@ the financeability equivalence and all-states form, the exact
 overstatement amount and exhibited shortfalls, haircut monotonicity in
 each friction with non-additivity exhibited, the exact frontier shift
 under institutional spend, the sale-proceeds bounds and price–cash
-gap, and both NEGATIVE boundaries. Not claimed: endogenous
+gap, and the three NEGATIVE boundaries. Not claimed: endogenous
 subscriptions (Stage 1207's, joined not re-proved), the multi-project
 joint form (named open; Stage 1216 not cited), governance of the
 recognition rules (Wave 9), honesty of the underlying metering: a
@@ -179,7 +191,9 @@ Imports: `EscFinancedProject`, `RecognisedReceipts`,
 `ComputeSecondaryOwnershipMarket`, `FirmComputeInvestmentFunding`,
 `VoluntaryPrimaryMarket`, `PrimaryCRRAFormation`, `ComputeClaims`,
 `DisputeFinality`, `NoArbitrageIssue`: each used by name in the
-module. 11 declarations (1 structure, 2 definitions, 8 theorems),
+module. 15 declarations (1 structure, 4 definitions, 10 theorems)
+after the backfill pair; 11 before it (1 structure, 2 definitions,
+8 theorems),
 `#print axioms` on each. Manifest, lakefile and axiom-log entries
 follow CI confirmation at the wave boundary.
 

@@ -1,8 +1,8 @@
 # Stage 679: production, financing, protection and governance jointly determine the next state
 
-Status: PROVED
+Status: PARTIAL
 
-File: [`formal/JointLoop.lean`](../../formal/JointLoop.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx).
+File: [`formal/JointLoop.lean`](../../formal/JointLoop.lean). Axiom audits: 4 qualified `#print axioms` (`JointLoop.jpath_exists_unique`, `JointLoop.jcapacity_law`, `JointLoop.jpath_exists_unique_witness`, `JointLoop.jpath_exists_unique_hd1_drop_NEGATIVE`); `evidence/axioms/JointLoop.txt` records only `propext`, `Classical.choice`, `Quot.sound` for the first 2, no `sorryAx`. The two witness/NEGATIVE audits are not yet recorded there: no compile was run in the backfill round.
 
 Joins 507's full period to 678's installed capital.
 
@@ -29,3 +29,9 @@ After the initial state, nothing in the state is supplied from outside. Only the
 - Forward-looking saving.
 - Failure and wind-down of installed capacity.
 - Uniqueness without `hinj`.
+
+Limits (actual): `jpath_exists_unique` assumes depreciation `hd1 : ∀ j, d j ≤ 1` and an admissible initial state `hp0` (savings positive, holdings nonnegative); the setup family `P` indexed by installed capacity is supplied, including each setup's `hinj` (holdings recoverable from net wealth), contract value, claims/adjudication rules and alternative designs, and the shock sequence is supplied. Installed output is paid after both pools, there is no resale market and no forward-looking saving. The file header label is PARTIAL; this note previously said PROVED and is aligned to the header.
+
+## Witness and NEGATIVE
+
+`jpath_exists_unique_witness`: one state/project/household, constant family `fun _ => unitSetup` (678's `unitEconomy`, `κ = 1`, contract value `8`, `B = 2`, `γ = 1`, claims as in `setup_exists`), initial savings and holdings `1`, shocks `fun _ => 0`, depreciation `1 / 2`; `jpath_exists_unique` applied by name. `jpath_exists_unique_hd1_drop_NEGATIVE`: same family, initial state and shocks with depreciation `d = fun _ => 2`; `hp0` retained, `hd1` dropped, and any first step forces next holdings `(1 - 2) * (1 + u 0 0) ≤ -1`, contradicting admissibility.

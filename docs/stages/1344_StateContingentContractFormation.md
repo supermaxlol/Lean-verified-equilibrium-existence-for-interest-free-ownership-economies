@@ -1,10 +1,13 @@
 # Stage 1344: StateContingentContractFormation
 
 **Status: PARTIAL.** Deepened from the 61-line stub to a full
-PARTIAL stage (952 lines, 44 declarations, 44 qualified
-`#print axioms`, 8 NEGATIVEs, no `sorry`/`admit`). Not
-integrated; draft only, separate from the repo. Not compiled
-locally (no local oleans) -- CI compiles the integrated library.
+PARTIAL stage (995 lines, 45 declarations -- 2 structures, 12 defs,
+31 theorems -- 45 qualified `#print axioms`, 8 `negative_*`
+theorems, no `sorry`/`admit` by text search). Present in `formal/`
+and listed as a `lakefile.toml` root. This backfill round verified
+the existing witness+NEGATIVE pair by reading only, made no formal
+change, and did not compile locally; CI (the integrated library
+build) is the compile verdict.
 
 ## Gap and what closes it
 
@@ -17,14 +20,13 @@ derived: `payoffOf pkg s` is B1 `receipts` of the package's
 dated book at the supplied transition date `dateOf s`;
 `rightOf` is the 1222 `PaymentRight` on that derived payoff,
 `claimOf` its 1197 claim, `ledgerOf` the 1217 two-contract
-ledger over the same book (same construction as the 1342
-draft's `ledgerOf`, to be replaced by it at integration). The
-1317 canonical state and 1342 recognition package are separate
-drafts, cited in prose only (`State`, `Coherent`,
-`CanonicalStep`; `RecognitionPackage`, `ledgerOf`,
-`economic_event_recognition` — names grep-verified in those
-drafts); nothing from them is imported, because drafts stay
-separate.
+ledger over the same book (the same construction as Stage 1342's
+`ledgerOf`, duplicated here rather than imported). The Stage 1317
+canonical state and the Stage 1342 recognition package are cited
+in prose only (`State`, `Coherent`, `CanonicalStep`;
+`RecognitionPackage`, `ledgerOf`, `economic_event_recognition`);
+neither is imported by this module, so the canonical-state port
+remains open (below).
 
 ## What is new here
 

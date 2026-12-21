@@ -3,3 +3,5 @@
 'RamseyStationary.stay_tvc' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyStationary.stay_value' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyStationary.stay_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyStationary.stay_optimal_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyStationary.stay_optimal_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

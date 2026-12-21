@@ -7,3 +7,5 @@
 'RescaleNecessary.zbad_continuousOn' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RescaleNecessary.rescale_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RescaleNecessary.scale_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RescaleNecessary.stage325_witness_rescale_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RescaleNecessary.stage325_negative_drop_hzi' depends on axioms: [propext, Classical.choice, Quot.sound]

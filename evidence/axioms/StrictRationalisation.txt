@@ -14,3 +14,5 @@
 'StrictRationalisation.exists_L' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StrictRationalisation.exists_phi' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StrictRationalisation.strict_rationalisation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictRationalisation.witness_strict_rationalisation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictRationalisation.strict_rationalisation_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

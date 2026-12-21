@@ -67,11 +67,83 @@ theorem unanimous_trade {δ : H → ℝ} (h1 : ∀ h, δ h < 1) {s : H → ℝ} 
   have := mul_le_mul_of_nonneg_left (hall h) (hs h)
   linarith
 
+/-- Witness for `unanimous_trade`: two members with patiences `1 / 4` and `1 / 2` (so
+`dmin = 1 / 4`), equal shares `1 / 2`, tranche share `g = 1 / 2`, technology `A = 3`,
+`c = 1` (so `D = 1`), seller patience `δs = 0`, cap `2`; the headline is applied by name. -/
+theorem unanimous_trade_witness :
+    let P := pstar (TrancheFromProduction.val 0 (D (1 / 2) 3 1))
+      (TrancheFromProduction.val
+        (dmin (fun b : Bool => if b then (1 / 2 : ℝ) else 1 / 4)) (D (1 / 2) 3 1)) 2
+    TrancheFromProduction.val 0 (D (1 / 2) 3 1) ≤ P ∧ P ≤ 2 ∧
+      ∀ h : Bool, 0 ≤ (fun _ : Bool => (1 / 2 : ℝ)) h *
+          TrancheFromProduction.val ((fun b : Bool => if b then (1 / 2 : ℝ) else 1 / 4) h)
+            (D (1 / 2) 3 1)
+        - (fun _ : Bool => (1 / 2 : ℝ)) h * P := by
+  have hδge : ∀ b : Bool, (1 / 4 : ℝ) ≤ (fun b : Bool => if b then (1 / 2 : ℝ) else 1 / 4) b := by
+    intro b
+    cases b
+    · norm_num
+    · norm_num
+  have hdmin : dmin (fun b : Bool => if b then (1 / 2 : ℝ) else 1 / 4) = 1 / 4 :=
+    le_antisymm (dmin_le (fun b : Bool => if b then (1 / 2 : ℝ) else 1 / 4) false)
+      (Finset.le_inf' Finset.univ_nonempty (fun b : Bool => if b then (1 / 2 : ℝ) else 1 / 4)
+        (fun b _ => hδge b))
+  have h1 : ∀ h : Bool, (fun b : Bool => if b then (1 / 2 : ℝ) else 1 / 4) h < 1 := by
+    intro b
+    cases b
+    · norm_num
+    · norm_num
+  have hcap : TrancheFromProduction.val (0 : ℝ) (D (1 / 2) 3 1) ≤ 2 := by
+    unfold TrancheFromProduction.val TrancheFromProduction.D TrancheFromProduction.pistar
+    norm_num
+  have hsf : (0 : ℝ) < dmin (fun b : Bool => if b then (1 / 2 : ℝ) else 1 / 4) := by
+    rw [hdmin]
+    norm_num
+  exact unanimous_trade (δ := fun b : Bool => if b then (1 / 2 : ℝ) else 1 / 4)
+    (s := fun _ : Bool => (1 / 2 : ℝ)) (g := (1 / 2 : ℝ)) (A := (3 : ℝ)) (c := (1 : ℝ))
+    (δs := (0 : ℝ)) (cap := (2 : ℝ))
+    h1 (fun _ => by norm_num) (by norm_num) (by norm_num) (by norm_num) hsf hcap
+
+/-- NEGATIVE for `unanimous_trade`: in the same model, dropping the named hypothesis `hsf`
+(`δs < dmin δ`) by taking the seller patience `δs = 1 / 2` breaks unanimity: the Nash price
+is `pstar 2 (4 / 3) 2 = 5 / 3`, above the least patient member's valuation `4 / 3`, so that
+member loses. The other hypotheses `h1`, `hs`, `hg`, `hAc`, `hs0` and `hcap`
+(`val (1 / 2) (D (1 / 2) 3 1) = 2 ≤ 2`) still hold. -/
+theorem unanimous_trade_NEGATIVE :
+    ¬ ∀ h : Bool, 0 ≤ (fun _ : Bool => (1 / 2 : ℝ)) h *
+          TrancheFromProduction.val ((fun b : Bool => if b then (1 / 2 : ℝ) else 1 / 4) h)
+            (D (1 / 2) 3 1)
+        - (fun _ : Bool => (1 / 2 : ℝ)) h *
+          pstar (TrancheFromProduction.val (1 / 2) (D (1 / 2) 3 1))
+            (TrancheFromProduction.val
+              (dmin (fun b : Bool => if b then (1 / 2 : ℝ) else 1 / 4)) (D (1 / 2) 3 1)) 2 := by
+  have hδge : ∀ b : Bool, (1 / 4 : ℝ) ≤ (fun b : Bool => if b then (1 / 2 : ℝ) else 1 / 4) b := by
+    intro b
+    cases b
+    · norm_num
+    · norm_num
+  have hdmin : dmin (fun b : Bool => if b then (1 / 2 : ℝ) else 1 / 4) = 1 / 4 :=
+    le_antisymm (dmin_le (fun b : Bool => if b then (1 / 2 : ℝ) else 1 / 4) false)
+      (Finset.le_inf' Finset.univ_nonempty (fun b : Bool => if b then (1 / 2 : ℝ) else 1 / 4)
+        (fun b _ => hδge b))
+  intro h
+  have hf : (0 : ℝ) ≤ 1 / 2 * TrancheFromProduction.val (1 / 4) (D (1 / 2) 3 1)
+      - 1 / 2 * pstar (TrancheFromProduction.val (1 / 2) (D (1 / 2) 3 1))
+          (TrancheFromProduction.val
+            (dmin (fun b : Bool => if b then (1 / 2 : ℝ) else 1 / 4)) (D (1 / 2) 3 1)) 2 :=
+    h false
+  rw [hdmin] at hf
+  unfold TrancheFromProduction.val TrancheFromProduction.D TrancheFromProduction.pistar
+    TrancheFromProduction.pstar at hf
+  norm_num at hf
+
 #print axioms UnanimousTranche.dmin_le
 #print axioms UnanimousTranche.dmin_mem
 #print axioms UnanimousTranche.member_gain
 #print axioms UnanimousTranche.val_mono
 #print axioms UnanimousTranche.unanimous_iff
 #print axioms UnanimousTranche.unanimous_trade
+#print axioms UnanimousTranche.unanimous_trade_witness
+#print axioms UnanimousTranche.unanimous_trade_NEGATIVE
 
 end UnanimousTranche

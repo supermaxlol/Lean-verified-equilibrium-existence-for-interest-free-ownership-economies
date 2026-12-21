@@ -772,8 +772,7 @@ theorem admissible_implies_feasible_witness :
     witness_admissible_and_values.2.1,
     by norm_num [witnessState]⟩
 
-#print axioms
-  EconomicallyAdmissibleDomain.admissible_implies_feasible_witness
+#print axioms EconomicallyAdmissibleDomain.admissible_implies_feasible_witness
 
 end EconomicallyAdmissibleDomain
 

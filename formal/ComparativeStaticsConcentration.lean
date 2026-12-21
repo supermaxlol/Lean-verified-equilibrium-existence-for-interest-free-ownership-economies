@@ -459,8 +459,7 @@ theorem lenderShare_eq_transferStep {κ J : Type*}
   field_simp
   ring
 
-#print axioms
-  ComparativeStaticsConcentration.lenderShare_eq_transferStep
+#print axioms ComparativeStaticsConcentration.lenderShare_eq_transferStep
 
 /-- **Strict gap static through Stage 1297.** Under the
 identification hypotheses of `lenderShare_eq_transferStep`,
@@ -503,7 +502,37 @@ theorem lenderShare_strict_gap_of_transferStep {κ J : Type*}
       mul_pos hβ (sub_pos.mpr ha1)
     linarith
 
-#print axioms
-  ComparativeStaticsConcentration.lenderShare_strict_gap_of_transferStep
+#print axioms ComparativeStaticsConcentration.lenderShare_strict_gap_of_transferStep
+
+/-- **Backfill witness: headline applied by name.** Initial
+share `1 / 2`, productive return `3 / 2`, gaps `0 < 1 / 2`:
+`lenderShare_strict_gap` gives a strictly rising lender share. -/
+theorem witness_lenderShare_strict_gap_backfill :
+    (0 : ℝ) < 1 / 2 ∧ (1 : ℝ) / 2 < 1 ∧ (0 : ℝ) < 3 / 2 ∧
+    (0 : ℝ) ≤ 0 ∧ (0 : ℝ) < 1 / 2 ∧
+    lenderShare (1 / 2) (3 / 2) 0
+      < lenderShare (1 / 2) (3 / 2) (1 / 2) := by
+  refine ⟨by norm_num, by norm_num, by norm_num, le_rfl,
+    by norm_num, ?_⟩
+  exact lenderShare_strict_gap (a := (1 : ℝ) / 2)
+    (Rg := (3 : ℝ) / 2) (g₁ := (0 : ℝ)) (g₂ := (1 : ℝ) / 2)
+    (by norm_num) (by norm_num) (by norm_num) le_rfl (by norm_num)
+
+#print axioms ComparativeStaticsConcentration.witness_lenderShare_strict_gap_backfill
+
+/-- **NEGATIVE (backfill): dropping `ha1`.** Same returns and
+gaps, but initial share `1`: `ha0`, `hRg`, `hg₁` and `hgg` of
+`lenderShare_strict_gap` still hold, `a < 1` fails, and the
+lender share does not strictly rise. Interior share is
+load-bearing. -/
+theorem negative_lenderShare_strict_gap_without_ha1_backfill :
+    (0 : ℝ) < 1 ∧ ¬ (1 : ℝ) < 1 ∧ (0 : ℝ) < 3 / 2 ∧
+    (0 : ℝ) ≤ 0 ∧ (0 : ℝ) < 1 / 2 ∧
+    ¬ lenderShare 1 (3 / 2) 0 < lenderShare 1 (3 / 2) (1 / 2) := by
+  refine ⟨by norm_num, by norm_num, by norm_num, le_rfl,
+    by norm_num, ?_⟩
+  norm_num [lenderShare]
+
+#print axioms ComparativeStaticsConcentration.negative_lenderShare_strict_gap_without_ha1_backfill
 
 end ComparativeStaticsConcentration

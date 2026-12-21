@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/ManySaverExist.lean`](../../formal/ManySaverExist.lean) (3 audited declarations; imports Mathlib, `ManySaverReduce`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/ManySaverExist.lean`](../../formal/ManySaverExist.lean) (5 audited declarations; imports Mathlib, `ManySaverReduce`). Not compiled in this backfill round; no CI verdict in evidence.
 
 Setting of Stage 967: `n` households with saving fractions `κ_i > 0`, issuance `γ > 0`, and the
 part `1 - λ > 0` of new shares spread equally.
@@ -16,3 +16,15 @@ part `1 - λ > 0` of new shares spread equally.
 ## Not claimed
 
 Uniqueness is Stage 969. Convergence of the `n`-saver path from any start is not proved for `n > 2`.
+
+## Backfill audit
+
+Witness: `exists_fixed_witness` applies `exists_fixed` by name for
+two households each saving one half, at `γ = 1` and `λ = 0`.
+NEGATIVE: `den_mono_NEGATIVE` drops the named hypothesis `hl0`
+(`0 ≤ λ`) in `den_mono` in the same model with `λ = -2`; the
+denominator falls as the saving mass rises from one to two.
+Label: the formal header carries no explicit status label, so the note
+label PROVED is retained and flagged as unmatched in the header, not
+upgraded. Not compiled in this backfill round; no CI verdict in
+evidence.

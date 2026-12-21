@@ -377,6 +377,137 @@ theorem path_unique_multi {θ K c : J → ℝ} (hθ : ∀ j, 0 < θ j)
     have m := multi_unique hθ hπ hR hy (hp (n + 1)).1 (hp (n + 1)).2.1 e
     exact ⟨hS, m.1, m.2.1⟩
 
+
+/-- Witness: two households and two issues (both `Fin 2`), one
+state (`Unit`), `θ = 1 / 8`, `K = 2`, `c = 0`, beliefs `π = 1`,
+returns `R = 1`, reserve income `y = 1` and savings `S = 1`.
+An equilibrium exists by 749's `a3_hetero`, and `multi_unique`
+applied by name shows every other equilibrium at the same
+savings has the same state wealths, the same weights, the same
+price for every held issue and the same aggregate volumes. -/
+theorem multi_unique_witness :
+    ∃ x : (Fin 2 → ℝ) × (Fin 2 → ℝ) × (Fin 2 → Fin 2 → ℝ),
+      IsEq (fun _ : Fin 2 => (1 / 8 : ℝ)) (fun _ : Fin 2 => (2 : ℝ))
+        (fun _ : Fin 2 => (0 : ℝ)) (fun (_ : Fin 2) (_ : Unit) => (1 : ℝ))
+        (fun (_ : Unit) (_ : Fin 2) => (1 : ℝ)) (fun _ : Fin 2 => (1 : ℝ))
+        (fun _ : Fin 2 => (1 : ℝ)) x ∧
+      ∀ x' : (Fin 2 → ℝ) × (Fin 2 → ℝ) × (Fin 2 → Fin 2 → ℝ),
+        IsEq (fun _ : Fin 2 => (1 / 8 : ℝ)) (fun _ : Fin 2 => (2 : ℝ))
+          (fun _ : Fin 2 => (0 : ℝ)) (fun (_ : Fin 2) (_ : Unit) => (1 : ℝ))
+          (fun (_ : Unit) (_ : Fin 2) => (1 : ℝ)) (fun _ : Fin 2 => (1 : ℝ))
+          (fun _ : Fin 2 => (1 : ℝ)) x' →
+        (∀ h : Fin 2, W (fun (_ : Unit) (_ : Fin 2) => (1 : ℝ)) (x.2.2 h) =
+          W (fun (_ : Unit) (_ : Fin 2) => (1 : ℝ)) (x'.2.2 h)) ∧
+        x.1 = x'.1 ∧
+        (∀ j : Fin 2, (0 < ∑ h : Fin 2, x.2.2 h j ∨
+          0 < ∑ h : Fin 2, x'.2.2 h j) → x.2.1 j = x'.2.1 j) ∧
+        ∀ j : Fin 2, ∑ h : Fin 2, x.2.2 h j = ∑ h : Fin 2, x'.2.2 h j := by
+  obtain ⟨w, q, u, hw⟩ := a3_hetero (Sx := Unit) (J := Fin 2) (Hh := Fin 2)
+    (θ := fun _ : Fin 2 => (1 / 8 : ℝ)) (K := fun _ : Fin 2 => (2 : ℝ))
+    (c := fun _ : Fin 2 => (0 : ℝ)) (fun _ : Fin 2 => by norm_num)
+    (fun _ : Fin 2 => by norm_num)
+    (π := fun (_ : Fin 2) (_ : Unit) => (1 : ℝ))
+    (fun (_ : Fin 2) (_ : Unit) => one_pos) (fun _ : Fin 2 => by simp)
+    (R := fun (_ : Unit) (_ : Fin 2) => (1 : ℝ))
+    (fun (_ : Unit) (_ : Fin 2) => zero_le_one)
+    (fun _ : Fin 2 => ⟨(), one_pos⟩) (y := fun _ : Fin 2 => (1 : ℝ))
+    (fun _ : Fin 2 => one_pos) (S := fun _ : Fin 2 => (1 : ℝ))
+    (fun _ : Fin 2 => one_pos)
+  refine ⟨(w, q, u), hw, fun x' hx' => multi_unique
+    (fun _ : Fin 2 => by norm_num)
+    (fun (_ : Fin 2) (_ : Unit) => one_pos)
+    (fun (_ : Unit) (_ : Fin 2) => zero_le_one)
+    (fun _ : Fin 2 => one_pos) (fun _ : Fin 2 => one_pos) hw hx'⟩
+
+/-- NEGATIVE: dropping the named hypothesis `hS : ∀ h, 0 < S h`
+of `multi_unique` in the same two-household, two-issue model,
+with savings `S = ![0, 1]` instead of `1` (all other hypotheses
+retained). Household `0` holds nothing and spends nothing, so
+its weight is pinned only by the reservation-price inequality
+`w₀ ≤ 2`: the profiles with weights `![1, 3]` and `![2, 3]`,
+both at prices `![2, 2]` and holdings `![![0, 0], ![1 / 4, 1 / 4]]`,
+are both equilibria (column sums `1 / 4 = supplyC (1 / 8) 2 0 2`,
+household `1`'s budget `2 * (1 / 4 + 1 / 4) = 1`, its reservation
+prices `3 / (1 / 2 + 1) = 2`), but their weights differ. So the
+weight uniqueness in `multi_unique` fails without positive
+savings. -/
+theorem multi_unique_without_positive_savings_NEGATIVE :
+    ∃ x x' : (Fin 2 → ℝ) × (Fin 2 → ℝ) × (Fin 2 → Fin 2 → ℝ),
+      IsEq (fun _ : Fin 2 => (1 / 8 : ℝ)) (fun _ : Fin 2 => (2 : ℝ))
+        (fun _ : Fin 2 => (0 : ℝ)) (fun (_ : Fin 2) (_ : Unit) => (1 : ℝ))
+        (fun (_ : Unit) (_ : Fin 2) => (1 : ℝ)) (fun _ : Fin 2 => (1 : ℝ))
+        (![(0 : ℝ), 1] : Fin 2 → ℝ) x ∧
+      IsEq (fun _ : Fin 2 => (1 / 8 : ℝ)) (fun _ : Fin 2 => (2 : ℝ))
+        (fun _ : Fin 2 => (0 : ℝ)) (fun (_ : Fin 2) (_ : Unit) => (1 : ℝ))
+        (fun (_ : Unit) (_ : Fin 2) => (1 : ℝ)) (fun _ : Fin 2 => (1 : ℝ))
+        (![(0 : ℝ), 1] : Fin 2 → ℝ) x' ∧ x.1 ≠ x'.1 := by
+  have hEq : ∀ a : ℝ, 0 < a → a ≤ 2 →
+      IsEq (fun _ : Fin 2 => (1 / 8 : ℝ)) (fun _ : Fin 2 => (2 : ℝ))
+        (fun _ : Fin 2 => (0 : ℝ)) (fun (_ : Fin 2) (_ : Unit) => (1 : ℝ))
+        (fun (_ : Unit) (_ : Fin 2) => (1 : ℝ)) (fun _ : Fin 2 => (1 : ℝ))
+        (![(0 : ℝ), 1] : Fin 2 → ℝ)
+        ((![a, (3 : ℝ)] : Fin 2 → ℝ), (![(2 : ℝ), 2] : Fin 2 → ℝ),
+          (![![(0 : ℝ), 0], ![(1 / 4 : ℝ), 1 / 4]] : Fin 2 → Fin 2 → ℝ)) := by
+    intro a ha0 ha2
+    have hq2 : ∀ j : Fin 2, (![(2 : ℝ), 2] : Fin 2 → ℝ) j = 2 := by
+      intro j
+      fin_cases j <;> norm_num
+    have hres : ∀ (h j : Fin 2),
+        resvY ((fun (_ : Fin 2) (_ : Unit) => (1 : ℝ)) h)
+          (fun (_ : Unit) (_ : Fin 2) => (1 : ℝ))
+          ((![a, (3 : ℝ)] : Fin 2 → ℝ) h) ((fun _ : Fin 2 => (1 : ℝ)) h)
+          ((![![(0 : ℝ), 0], ![(1 / 4 : ℝ), 1 / 4]] :
+            Fin 2 → Fin 2 → ℝ) h) j = (![a, (2 : ℝ)] : Fin 2 → ℝ) h := by
+      intro h j
+      fin_cases h
+      · unfold resvY W
+        rw [Fintype.sum_unique]
+        norm_num [Fin.sum_univ_two]
+      · unfold resvY W
+        rw [Fintype.sum_unique]
+        norm_num [Fin.sum_univ_two]
+    have hwpos : ∀ h : Fin 2, 0 < ((![a, (3 : ℝ)] : Fin 2 → ℝ) h) := by
+      intro h
+      fin_cases h
+      · simpa using ha0
+      · norm_num
+    refine ⟨hwpos,
+      ⟨fun h j => by fin_cases h <;> fin_cases j <;> norm_num,
+        fun j => by fin_cases j <;> norm_num [Fin.sum_univ_two]⟩,
+      fun j => by
+        show 0 < (![(2 : ℝ), 2] : Fin 2 → ℝ) j
+        rw [hq2 j]
+        norm_num,
+      fun h j => by
+        rw [hres h j]
+        show (![a, (2 : ℝ)] : Fin 2 → ℝ) h ≤ (![(2 : ℝ), 2] : Fin 2 → ℝ) j
+        rw [hq2 j]
+        fin_cases h
+        · simpa using ha2
+        · norm_num,
+      fun h j hpos => by
+        rw [hres h j]
+        show (![a, (2 : ℝ)] : Fin 2 → ℝ) h = (![(2 : ℝ), 2] : Fin 2 → ℝ) j
+        rw [hq2 j]
+        fin_cases h
+        · fin_cases j <;> norm_num at hpos
+        · norm_num,
+      fun j => by
+        show (∑ h, (![![(0 : ℝ), 0], ![(1 / 4 : ℝ), 1 / 4]] :
+              Fin 2 → Fin 2 → ℝ) h j) =
+            supplyC (1 / 8) 2 0 ((![(2 : ℝ), 2] : Fin 2 → ℝ) j)
+        rw [hq2 j]
+        fin_cases j <;> norm_num [supplyC, Fin.sum_univ_two],
+      fun h => by fin_cases h <;> norm_num [Fin.sum_univ_two]⟩
+  refine ⟨((![(1 : ℝ), 3] : Fin 2 → ℝ), (![(2 : ℝ), 2] : Fin 2 → ℝ),
+      (![![(0 : ℝ), 0], ![(1 / 4 : ℝ), 1 / 4]] : Fin 2 → Fin 2 → ℝ)),
+    ((![(2 : ℝ), 3] : Fin 2 → ℝ), (![(2 : ℝ), 2] : Fin 2 → ℝ),
+      (![![(0 : ℝ), 0], ![(1 / 4 : ℝ), 1 / 4]] : Fin 2 → Fin 2 → ℝ)),
+    hEq 1 one_pos (by norm_num), hEq 2 (by norm_num) le_rfl,
+    fun hcontra => by
+      have h0 := congrFun hcontra 0
+      norm_num at h0⟩
+
 end MultiIssueUnique
 
 end
@@ -384,3 +515,5 @@ end
 #print axioms MultiIssueUnique.two_eq_ineq
 #print axioms MultiIssueUnique.multi_unique
 #print axioms MultiIssueUnique.path_unique_multi
+#print axioms MultiIssueUnique.multi_unique_witness
+#print axioms MultiIssueUnique.multi_unique_without_positive_savings_NEGATIVE

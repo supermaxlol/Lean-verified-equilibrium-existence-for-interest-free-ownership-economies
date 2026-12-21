@@ -123,3 +123,21 @@ economy.
 ## Batch F hollow audit
 
 PARTIAL funding split. Saving, retained cash, subscription quantity and issue terms are supplied inputs to the split. Funding does not create saving or capacity. Endogenous fund supply is OPEN. Exact construction: residual investment leg is defined as savings plus retained minus the priority leg. Market clearing, proceeds and return legs are supplied on disconnected objects. Identification with subscribed funds and operator retained cash is OPEN.
+
+## Backfill audit
+
+12 declarations (1 structure, 11 theorems), each with
+`#print axioms`. Witness: `funding_split_of_supplied_funds_witness`
+applies `funding_split_of_supplied_funds` by name at `ι = Unit`,
+saving `10` at allocation rate `1 / 2` plus retained `2` clearing
+the amount sought `7`, issue value `3`, size `1`, sold fraction
+`1 / 2`, cash `2`, savings `10` plus retained `2`: goods `5` with
+compute residual `7`, or compute `4` with goods residual `8`, each
+totalling `12`, at return equalisation with both returns `1`.
+NEGATIVE: `funding_split_of_supplied_funds_NEGATIVE` drops the
+single named hypothesis `hg0le` (desired goods investment fits
+inside savings plus retained cash) in the same funds model at
+desired goods investment `20` against total `12`; no funding
+clearing then has nonnegative compute investment. Both carry
+qualified `#print axioms`. Label: PARTIAL, retained, not upgraded.
+Not compiled in this backfill round; no CI verdict in evidence.

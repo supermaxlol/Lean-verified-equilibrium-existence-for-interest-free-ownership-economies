@@ -4,3 +4,6 @@
 'GovernanceComparison.mix_tradeoff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GovernanceComparison.witness_mix_total' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GovernanceComparison.mix_total_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GovernanceComparison.mix_pro_rata_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GovernanceComparison.mix_pro_rata_composition_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GovernanceComparison.mix_pro_rata_composition_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

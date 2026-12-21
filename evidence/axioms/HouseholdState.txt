@@ -16,3 +16,5 @@
 'HouseholdState.labourSupply_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HouseholdState.labourSupply_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HouseholdState.income_exhaust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HouseholdState.witness_income_exhaust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HouseholdState.income_exhaust_NEGATIVE_dropping_simplex' depends on axioms: [propext, Classical.choice, Quot.sound]

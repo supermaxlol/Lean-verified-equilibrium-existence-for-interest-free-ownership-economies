@@ -6,3 +6,5 @@
 'OverlappingPayoffs.example_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OverlappingPayoffs.example_not_proportional' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OverlappingPayoffs.example_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlappingPayoffs.kelly_optimal_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlappingPayoffs.kelly_optimal_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

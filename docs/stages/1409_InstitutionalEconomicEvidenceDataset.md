@@ -14,7 +14,7 @@ income distributed in proportion to ownership, total wealth
 payment pays exactly assets, par claims above assets leave
 a holder short (`FinancingClaims.units_value`, `nav_total`,
 `par_trilemma`) -- grep-verified in `formal/`. stage integrated in v2.32
-only; integrated in v2.32, no repo edits or commits. Neighbours
+only; integrated in v2.32. Neighbours
 1407, 1408, 1410, 1411 prose-cited only, not imported.
 **No data in hand and none claimed**; counts are supplied
 numbers in a stated dataset description.
@@ -153,7 +153,7 @@ arguments; `OwnershipDistribution` citations with implicit
 projections; import weight of `FinancingClaims`;
 `norm_num` on `|residual|` witness/NEGATIVE conjuncts;
 `noncomputable section` placement.
-Audit: 972 lines, 35 declarations, 35 qualified
+Audit: 1027 lines, 36 declarations, 36 qualified
 `#print axioms` in declaration order, fields one per line,
 clean token audit (no sorry/admit, no lambda, no tool
 mentions).
@@ -167,3 +167,23 @@ mentions).
   count as this witness.
 - Label stays PARTIAL. OPEN gaps stay as stated above.
 Composition OPEN: `cited_dataset_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.
+
+## Backfill check (witness/NEGATIVE pair)
+
+- Pair already present, no formal edit this round: `witness_concrete`
+  plus `headline_witness`, which states all eight hypotheses of the
+  headline's first leg (the six record-accounting balances,
+  reproduction gap zero, coverage residual within tolerance) as
+  conjuncts at `witnessSystem` and applies
+  `institutional_economic_evidence_dataset` by name for the last leg.
+  Four NEGATIVEs present: `coverage_above_eligible_NEGATIVE`,
+  `complete_incomplete_above_included_NEGATIVE`,
+  `duplicate_double_count_NEGATIVE`, `reproduction_shortfall_NEGATIVE`.
+- Label stays PARTIAL, not upgraded. This is an empirical-facing
+  stage: record counts and rates are supplied concrete values, never
+  a proved dataset, sample, source, or reproduction carried out on
+  real records.
+- Audit count corrected above to the current formal file
+  (1027 lines, 36 declarations, 36 qualified `#print axioms`).
+- Not compiled in this round: no local compile was run; compile/CI
+  verdict remains with the integration build and axiom harvest.

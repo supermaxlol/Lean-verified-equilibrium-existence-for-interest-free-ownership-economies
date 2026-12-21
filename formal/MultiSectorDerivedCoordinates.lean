@@ -296,10 +296,8 @@ theorem distribution_drop_NEGATIVE :
 
 end MultiSectorDerivedCoordinates
 
-#print axioms
-  MultiSectorDerivedCoordinates.multi_sector_derived_coordinates_PARTIAL
-#print axioms
-  MultiSectorDerivedCoordinates.productive_not_feasible_NEGATIVE
+#print axioms MultiSectorDerivedCoordinates.multi_sector_derived_coordinates_PARTIAL
+#print axioms MultiSectorDerivedCoordinates.productive_not_feasible_NEGATIVE
 #print axioms MultiSectorDerivedCoordinates.witness_concrete
 #print axioms MultiSectorDerivedCoordinates.headline_witness
 #print axioms MultiSectorDerivedCoordinates.distribution_drop_NEGATIVE

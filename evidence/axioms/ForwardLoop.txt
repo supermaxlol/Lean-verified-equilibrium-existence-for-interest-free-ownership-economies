@@ -1,3 +1,5 @@
 'ForwardLoop.dpath_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ForwardLoop.consumes_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ForwardLoop.stationary_saves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForwardLoop.dpath_exists_unique_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForwardLoop.dpath_exists_unique_hd1_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

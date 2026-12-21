@@ -14,3 +14,5 @@
 'MantelEndow.mantel_endow' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MantelEndow.dot_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MantelEndow.mantel_any_endow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MantelEndow.stage323_witness_mantel_any_endow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MantelEndow.stage323_negative_drop_hW' depends on axioms: [propext, Classical.choice, Quot.sound]

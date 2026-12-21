@@ -31,7 +31,7 @@ financing gate, not identified with gate criticality.
 **Status: PARTIAL (conditional).** Needs and alternative
 counts are stipulated; how alternatives are created,
 priced or made interoperable is OPEN. Counts 0/2/10
-unchanged. No repo edit, push, merge, CI or publish.
+unchanged. Merged to main; not a tagged release.
 -/
 
 namespace MaterialPower
@@ -128,7 +128,7 @@ Stage 1971 limit and the compute and energy needs match
 the Stage 1972 essential facilities. The machinery's
 majority owner stands in critical dependence on three
 other actors. -/
-theorem materialDependency1973_PARTIAL :
+theorem materialDependency1973_canonical_check_PARTIAL :
     CriticalDependency financingDependency ∧
       CriticalDependency computeDependency ∧
       CriticalDependency energyDependency ∧
@@ -158,11 +158,11 @@ theorem witness_1973 :
       outputIfWithheld platformDependency
           machineryCapacity = 2 := by
   refine ⟨critical_withholding_blocks _ _
-      materialDependency1973_PARTIAL.1,
+      materialDependency1973_canonical_check_PARTIAL.1,
     critical_withholding_blocks _ _
-      materialDependency1973_PARTIAL.2.1,
+      materialDependency1973_canonical_check_PARTIAL.2.1,
     critical_withholding_blocks _ _
-      materialDependency1973_PARTIAL.2.2.1,
+      materialDependency1973_canonical_check_PARTIAL.2.2.1,
     ?_⟩
   have h := alternative_prevents_blocking
     platformDependency machineryCapacity (by decide)
@@ -205,8 +205,20 @@ theorem dependency_count_not_criticality_hollow :
       ¬ CriticalDependency platformDependency ∧
       (canonicalDependencies.filter dependentIsBank).length = 0 := by
   exact ⟨by decide, by decide,
-    materialDependency1973_PARTIAL.2.2.2.1, by decide⟩
+    materialDependency1973_canonical_check_PARTIAL.2.2.2.1, by decide⟩
 
+/-- General headline (Stage 1973, hollow-headline fix): quantified
+statement proved by applying the in-file general lemma. The closed
+canonical conjunction is retained as `materialDependency1973_canonical_check_PARTIAL`;
+canonical values and composition legs stay there. PARTIAL: the
+general statement is narrower than the canonical conjunction. -/
+theorem materialDependency1973_PARTIAL (d : MaterialDependency)
+    (cap : ProductiveCapacity) :
+    (CriticalDependency d → outputIfWithheld d cap = 0) ∧
+      (0 < d.alternatives → outputIfWithheld d cap = maxFeasibleOutput cap) :=
+  ⟨critical_withholding_blocks d cap, alternative_prevents_blocking d cap⟩
+
+#print axioms MaterialPower.materialDependency1973_canonical_check_PARTIAL
 #print axioms MaterialPower.materialDependency1973_PARTIAL
 #print axioms MaterialPower.alternative_breaks_criticality_NEGATIVE
 #print axioms MaterialPower.witness_1973

@@ -6,8 +6,8 @@ acceptance table in restricted form, a worked two-state example,
 degenerate regressions to Stage 1186 (deterministic) and Stage 1132
 (full depreciation), and the bundled NEGATIVE boundaries.
 
-**Status: PARTIAL** (per design). 1 structure + 9 theorems, each
-theorem with `#print axioms`; no sorry/admit.
+**Status: PARTIAL** (per design). 1 structure + 11 theorems, each
+theorem with qualified `#print axioms`; no sorry/admit.
 
 ## Imports
 
@@ -175,8 +175,19 @@ All citations were verified by grep against `formal/` (1187–1192,
 1194, 1186, 1132) and the 1193 integrated. Manifest/lakefile/axiom-log
 entries follow CI confirmation; v2.33 gate after this stage.
 
-Witness status: OPEN. Headline form is decided in Batch F before a witness is added. The worked example is not a headline witness.
+Witness status: `assembly_of_supplied_stochastic_parts_witness` now
+applies the assembly headline by name to a concrete one-state,
+one-household, one-operator economy (constant unit data, `θ = 1 / 2`,
+`p = 1`). The worked example remains arithmetic, not the headline
+witness. This does not link the supplied law field or joint kernel to
+the Stage 1195 stationary law; that link remains OPEN and the status
+remains PARTIAL with no label upgrade.
+`assembly_drop_hlink_NEGATIVE` keeps the one-state cash model, drops
+the named hypothesis `hlink` (`cashS = -1` against cash identically
+`1`), and shows pathwise solvency then does not imply law solvency.
+These additions were not compiled in this backfill round; CI is the
+verdict.
 
 ## Batch F hollow audit
 
-PARTIAL assembly of supplied parts. The Stage 1193 economy, joint kernel, law, cash, dispatch and sharing data are supplied and packed. Stage 1195 stationary aggregates are bound to the assembled economy. The supplied law field and joint kernel links are OPEN. Worked example is arithmetic, not a structure witness.
+PARTIAL assembly of supplied parts. The Stage 1193 economy, joint kernel, law, cash, dispatch and sharing data are supplied and packed. Stage 1195 stationary aggregates are bound to the assembled economy. The supplied law field and joint kernel links are OPEN. Worked example is arithmetic; the assembly structure witness above is separate and does not close those links.

@@ -4,3 +4,5 @@
 'GapStationary.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GapStationary.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GapStationary.converge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GapStationary.stationary_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GapStationary.stationary_hp_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

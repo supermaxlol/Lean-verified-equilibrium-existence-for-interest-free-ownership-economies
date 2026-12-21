@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-Lean 4.35 / Mathlib, 5 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
+Lean 4.35 / Mathlib, 7 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 Setting: stage 266 — probabilities `π s > 0` summing to one, output `Y s > 0`, state
 prices `π s / Y s`. The claim to all output costs one, so its expected gross return is
@@ -15,3 +15,11 @@ prices `π s / Y s`. The claim to all output costs one, so its expected gross re
 
 Limits: log utility, one date. The riskless return is a shadow price; no sure claim is
 traded in the stage-266 equilibrium. No magnitude is derived.
+
+Four tests: `witness_premium_pos` constructs probabilities 1/2, 1/2 and
+output 1, 3 satisfying every hypothesis, then applies the headline.
+`premium_pos_NEGATIVE` drops the named hypothesis that output differs
+across two states (constant output 2) in the same model; the strict premium
+then fails, with equality instead. Composition with earlier stages remains
+OPEN: this module is Mathlib-only and does not import stage 266. No
+statement changed.

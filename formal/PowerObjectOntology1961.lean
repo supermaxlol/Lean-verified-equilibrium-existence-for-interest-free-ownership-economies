@@ -31,7 +31,7 @@ wave's 16 domains (Stage 1963) are a different type
 **Status: PARTIAL.** Stipulative ontology in-model; which real
 entities the kinds adequately represent is OPEN. Counts
 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL unchanged.
-No repo edit, push, merge, CI or publish.
+Merged to main; not a tagged release.
 -/
 
 namespace PowerArchitecture

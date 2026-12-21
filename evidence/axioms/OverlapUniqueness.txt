@@ -3,3 +3,5 @@
 'OverlapUniqueness.kelly_kkt_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OverlapUniqueness.house_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OverlapUniqueness.overlap_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapUniqueness.overlap_unique_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapUniqueness.overlap_unique_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

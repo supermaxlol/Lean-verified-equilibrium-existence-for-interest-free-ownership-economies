@@ -1274,8 +1274,7 @@ theorem economicBR_values_regular_witness :
   economicBR_values_regular witnessPar witnessTruncation
     witness_supplied witnessSignal witness_regular.1
 
-#print axioms
-  EquilibriumCorrespondenceRegularity.economicBR_values_regular_witness
+#print axioms EquilibriumCorrespondenceRegularity.economicBR_values_regular_witness
 
 /-- **NEGATIVE: full household taste empties the values.**
 Changing only the taste share from `1 / 2` to `1` in the same
@@ -1289,8 +1288,7 @@ theorem negative_full_taste_no_choice :
       (by norm_num [witnessSignal]) rfl,
     witness_regular.2.1⟩
 
-#print axioms
-  EquilibriumCorrespondenceRegularity.negative_full_taste_no_choice
+#print axioms EquilibriumCorrespondenceRegularity.negative_full_taste_no_choice
 
 end EquilibriumCorrespondenceRegularity
 

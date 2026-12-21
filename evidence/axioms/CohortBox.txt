@@ -3,3 +3,5 @@
 'CohortBox.cl_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CohortBox.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CohortBox.lower_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CohortBox.lower_box_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CohortBox.le_M_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

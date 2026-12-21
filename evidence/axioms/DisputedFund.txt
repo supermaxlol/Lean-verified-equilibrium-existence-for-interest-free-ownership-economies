@@ -1,3 +1,5 @@
+'DisputedFund.witness_790' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DisputedFund.negative_790_drop_payment_le_admitted' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DisputedFund.upd1_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DisputedFund.no_overpay1' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DisputedFund.cstep_exists' depends on axioms: [propext, Classical.choice, Quot.sound]

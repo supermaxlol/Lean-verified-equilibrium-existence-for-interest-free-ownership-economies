@@ -2,7 +2,7 @@
 
 Status: PARTIAL
 
-Lean 4.35 + Mathlib. 9 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/ThresholdRest.lean`](../../formal/ThresholdRest.lean).
+Lean 4.35 + Mathlib. 11 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/ThresholdRest.lean`](../../formal/ThresholdRest.lean).
 
 Stage 365 proved that a long-run distribution exists when saving and access rules are
 continuous in the distribution, using Brouwer's theorem. All-or-nothing access rules (a
@@ -41,3 +41,5 @@ share and must be nondecreasing in it. Existence only: which rest point is reach
 the iteration converges to one, is not proved (for a discontinuous map the limit of the
 iteration need not be a rest point). The many-household case is not covered: there the update is
 not monotone in any obvious order, and the argument does not extend directly.
+
+Four tests (fix brief section 1). Witness: `witness_exists_rest_threshold` in the poverty-trap economy (`g = 1`, `σ = 1 / 2`, threshold `1 / 2`, intensity `2 / 5`, equal saving); every hypothesis is checked, the headline is applied, and the explicit rest points `1 / 3`, `1 / 2`, `2 / 3` are also exhibited. NEGATIVE: `exists_rest_threshold_NEGATIVE` drops the named hypothesis `hα1 : α0 ≤ 1` with intensity `α0 = 20` below the threshold and saving rates `s1 = 2`, `s2 = 1`; access is then decreasing in own share, `F` jumps over the diagonal at `1 / 2` (above it below, `5 / 8` at it, below it above), and there is no rest point at all. Composition: OPEN across stages — the file is Mathlib-only; inside the file the headline is proved from `exists_rest_monotone`. Hollow: the least and greatest rest points are obtained from the headline, not supplied; the explicit rest points are checked separately.

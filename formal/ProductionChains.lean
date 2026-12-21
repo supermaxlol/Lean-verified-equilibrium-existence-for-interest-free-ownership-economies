@@ -75,9 +75,96 @@ alias joint_408 := JointProduction.joint_exists
 alias joint_dates_408 := JointProduction.joint_every_date
 alias multi_issue_414 := MultiIssueEquilibrium.multi_issue_exists
 
+/-- Composition (fix-brief alias round, PARTIAL integration): `chain_bounded`
+composed with Stage 414's `multi_issue_exists` (`multi_issue_414`), applied
+in the proof, not merely cited. `joint_408` and `joint_dates_408` remain
+aliases not used in proofs. -/
+theorem chain_bounded_composition {J : Type*} [Fintype J] {a y : ℝ}
+    (ha0 : 0 ≤ a) (ha : a < 1) (hy : 0 ≤ y) (n : ℕ)
+    (θ K : J → ℝ) (hθ : ∀ j, 0 < θ j) (hK : ∀ j, 0 < K j)
+    (lo hi : J → ℝ) (hlo0 : ∀ j, 0 < lo j) (hlh : lo ≤ hi) (W : ℝ)
+    (D : (J → ℝ) → J → ℝ)
+    (hD : ∀ j, ContinuousOn (fun q => D q j) (Set.Icc lo hi))
+    (hbudget : ∀ q ∈ Set.Icc lo hi, ∀ j, q j * D q j ≤ W)
+    (hlow : ∀ q ∈ Set.Icc lo hi, ∀ j, q j = lo j →
+      JointProduction.supplyAt (θ j) (K j) (lo j) ≤ D q j)
+    (hhigh : ∀ j, W ≤ hi j * JointProduction.supplyAt (θ j) (K j) (hi j)) :
+    total a y n ≤ y / (1 - a) ∧
+      ∃ q ∈ Set.Icc lo hi, MultiIssueEquilibrium.MultiJoint θ K D q :=
+  ⟨chain_bounded ha0 ha hy n,
+    multi_issue_414 θ K hθ hK lo hi hlo0 hlh W D hD hbudget hlow hhigh⟩
+
+/-- Witness for `chain_bounded_composition`: a three-tier chain with
+coefficient `1 / 2` and final output `2`, and one issue with technology `1`,
+capacity `10`, price band `[1, 2]`, budget `4` and constant demand `2`;
+hypotheses checked and the composition applied. -/
+theorem chain_bounded_composition_witness :
+    (0 : ℝ) ≤ 1 / 2 ∧ (1 / 2 : ℝ) < 1 ∧ (0 : ℝ) ≤ 2 ∧
+      (∀ j : Fin 1, 0 < (fun _ => (1 : ℝ)) j) ∧
+      (∀ j : Fin 1, 0 < (fun _ => (10 : ℝ)) j) ∧
+      (∀ j : Fin 1, 0 < (fun _ => (1 : ℝ)) j) ∧
+      (fun _ : Fin 1 => (1 : ℝ)) ≤ (fun _ => 2) ∧
+      (∀ j : Fin 1, ContinuousOn (fun q : Fin 1 → ℝ => (fun _ _ => (2 : ℝ)) q j)
+        (Set.Icc (fun _ : Fin 1 => (1 : ℝ)) (fun _ => 2))) ∧
+      (∀ q ∈ Set.Icc (fun _ : Fin 1 => (1 : ℝ)) (fun _ => 2), ∀ j,
+        q j * (fun _ _ => (2 : ℝ)) q j ≤ 4) ∧
+      (∀ q ∈ Set.Icc (fun _ : Fin 1 => (1 : ℝ)) (fun _ => 2), ∀ j,
+        q j = (fun _ => (1 : ℝ)) j →
+          JointProduction.supplyAt ((fun _ => (1 : ℝ)) j)
+            ((fun _ => (10 : ℝ)) j) ((fun _ => (1 : ℝ)) j) ≤
+            (fun _ _ => (2 : ℝ)) q j) ∧
+      (∀ j : Fin 1, (4 : ℝ) ≤ (fun _ => (2 : ℝ)) j *
+        JointProduction.supplyAt ((fun _ => (1 : ℝ)) j)
+          ((fun _ => (10 : ℝ)) j) ((fun _ => (2 : ℝ)) j)) ∧
+      total (1 / 2) 2 3 ≤ 2 / (1 - 1 / 2) ∧
+      ∃ q ∈ Set.Icc (fun _ : Fin 1 => (1 : ℝ)) (fun _ => 2),
+        MultiIssueEquilibrium.MultiJoint (fun _ => 1) (fun _ => 10)
+          (fun _ _ => 2) q := by
+  have hbudget : ∀ q ∈ Set.Icc (fun _ : Fin 1 => (1 : ℝ)) (fun _ => 2),
+      ∀ j, q j * (fun _ _ => (2 : ℝ)) q j ≤ 4 := by
+    intro q hq j
+    have hj := hq.2 j
+    simp only at hj ⊢
+    linarith
+  have hlow : ∀ q ∈ Set.Icc (fun _ : Fin 1 => (1 : ℝ)) (fun _ => 2), ∀ j,
+      q j = (fun _ => (1 : ℝ)) j →
+        JointProduction.supplyAt ((fun _ => (1 : ℝ)) j)
+          ((fun _ => (10 : ℝ)) j) ((fun _ => (1 : ℝ)) j) ≤
+          (fun _ _ => (2 : ℝ)) q j := by
+    intro q _ j _
+    norm_num [JointProduction.supplyAt]
+  have hhigh : ∀ j : Fin 1, (4 : ℝ) ≤ (fun _ => (2 : ℝ)) j *
+      JointProduction.supplyAt ((fun _ => (1 : ℝ)) j)
+        ((fun _ => (10 : ℝ)) j) ((fun _ => (2 : ℝ)) j) := by
+    intro j
+    norm_num [JointProduction.supplyAt]
+  exact ⟨by norm_num, by norm_num, by norm_num, fun _ => by norm_num,
+    fun _ => by norm_num, fun _ => by norm_num, fun _ => by norm_num,
+    fun _ => continuousOn_const, hbudget, hlow, hhigh,
+    chain_bounded_composition (by norm_num) (by norm_num) (by norm_num) 3
+      (fun _ => 1) (fun _ => 10) (fun _ => by norm_num)
+      (fun _ => by norm_num) (fun _ => 1) (fun _ => 2)
+      (fun _ => by norm_num) (fun _ => by norm_num) 4 (fun _ _ => 2)
+      (fun _ => continuousOn_const) hbudget hlow hhigh⟩
+
+/-- NEGATIVE for `chain_bounded_composition`: dropping the named hypothesis
+`ha` (`a < 1`) breaks the chain bound in the same model: with coefficient
+`2`, final output `1` and two tiers, total gross output is `3`, above the
+bound `1 / (1 - 2) = -1`. -/
+theorem chain_bounded_composition_NEGATIVE :
+    (0 : ℝ) ≤ 2 ∧ (0 : ℝ) ≤ 1 ∧ ¬ total 2 1 2 ≤ 1 / (1 - 2) := by
+  refine ⟨by norm_num, by norm_num, ?_⟩
+  norm_num [total, Finset.sum_range_succ]
+
 end ProductionChains
 
 #print axioms ProductionChains.tier_total
 #print axioms ProductionChains.chain_bounded
 #print axioms ProductionChains.chain_tendsto
 #print axioms ProductionChains.deep_chain_unbounded
+#print axioms ProductionChains.joint_408
+#print axioms ProductionChains.joint_dates_408
+#print axioms ProductionChains.multi_issue_414
+#print axioms ProductionChains.chain_bounded_composition
+#print axioms ProductionChains.chain_bounded_composition_witness
+#print axioms ProductionChains.chain_bounded_composition_NEGATIVE

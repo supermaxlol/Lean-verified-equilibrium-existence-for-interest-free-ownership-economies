@@ -160,3 +160,20 @@ unused-import lint if any of the 10 imports resolves only
 transitively (all used by qualified name). Proofs otherwise direct
 citations, elementary algebra and the stated subsequence argument;
 no statement gaps known.
+
+## Backfill witness/NEGATIVE (not compiled)
+
+Check-first found NEGATIVEs but no concrete witness applying a
+headline by name, so one pair was added, additions only:
+`excessDemand_nonempty_convex_witness` applies
+`excessDemand_nonempty_convex_closed` at the Stage 1237 witness
+parameters/state, price box `Set.Icc (1 / 2) 2`, unit
+labour/expenditure/capacities/funds and zero goods investment,
+saving and retained cash (nonempty and convex at price `1`);
+`excessDemand_full_taste_NEGATIVE` is the same model dropping
+the named hypothesis `hθ1 : par.θ < 1` (`θ = 1`: excess demand
+empty at price `1`). Corrected count: 12 declarations
+(1 structure, 2 definitions, 9 theorems), 11 `#print axioms`
+lines (the structure carries none). Status unchanged; no label
+upgrade. These additions were not compiled in this round; the
+CI verdict is still owed.

@@ -9,5 +9,9 @@
 'StochasticComputeDispatch.flexibility_value' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StochasticComputeDispatch.idle_decomposition_stochastic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StochasticComputeDispatch.degenerate_recovers' depends on axioms: [propext, Classical.choice, Quot.sound]
-'StochasticComputeDispatch.expected_dispatch_not_feasible_dispatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticComputeDispatch.expected_dispatch_not_feasible_dispatch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'StochasticComputeDispatch.ties_unpinned_statewise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticComputeDispatch.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticComputeDispatch.hyD_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

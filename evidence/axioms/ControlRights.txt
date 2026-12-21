@@ -4,3 +4,6 @@
 'ControlRights.no_stake_follows_benefit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ControlRights.witness_aligned_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ControlRights.aligned_iff_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ControlRights.aligned_no_stake_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ControlRights.aligned_no_stake_composition_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ControlRights.aligned_no_stake_composition_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

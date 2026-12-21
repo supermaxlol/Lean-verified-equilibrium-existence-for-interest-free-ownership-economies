@@ -2,7 +2,10 @@
 
 Status: PARTIAL
 
-File: [`formal/ContribContraction.lean`](../../formal/ContribContraction.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 2 linter warnings, not errors).
+Scope check: Title says shares forget their start, but forgetting and the stationary law are paper only in this stage. The claims below are limited to what the Lean states.
+
+
+File: [`formal/ContribContraction.lean`](../../formal/ContribContraction.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 2 linter warnings, not errors). Witness/NEGATIVE backfill below adds 2 further `#print axioms` lines (5 in source); those two audits and any new linter warnings are pending CI verification, not yet clean.
 
 It imports stage 531
 `ShareDynamics`.
@@ -44,3 +47,16 @@ The OPEN items above are kept as originally written. Later stages settled them a
 
 - Closed by 618, 620, 640: stationary law (Letac principle, dependent stationary law).
 - Nothing in this note stays OPEN.
+
+## Witness and NEGATIVE (backfill)
+
+* `contract_witness`: two households, `x = ![3/4, 1/4]`, `y = ![1/4, 3/4]` (`m = 1/3`, `M = 3`),
+  `g = e = ![1, 1]`, `G = ε = 1`. `contract` applied by name gives the bound `3`, and the ratio of
+  ratios after one step is exactly `49/25` (down from `9`).
+* `contract_he_drop_NEGATIVE`: same model with `e = ![0, 0]`, dropping `he : ∀ h, ε ≤ e h` (all other
+  hypotheses retained in the statement). Shares do not move, the ratio of ratios stays `9 > 3`, so the
+  conclusion fails: positive contributions are essential for the one-step bound as stated.
+
+Limits: the witness is one step of `contract` only. It does not witness forgetting, the uniform `κ`, or
+the stationary law; those remain as described above (later stages 611/618/620/640). Label stays PARTIAL.
+Audit count in source: 5 `#print axioms` lines (3 previously clean, 2 new pending CI).

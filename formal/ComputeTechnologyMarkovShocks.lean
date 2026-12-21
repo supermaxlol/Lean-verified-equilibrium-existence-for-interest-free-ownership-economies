@@ -552,6 +552,41 @@ theorem degenerate_regression (tech : TechShock S) (s₀ : S) (μ : S → ℝ)
     exact Finset.sum_congr rfl fun s _ => by rw [hall s]
   rw [heq, hmean_const]
 
+/-- **Witness for `output_shares_statewise`.** The headline statewise
+output and factor shares applied by name at `α = γ = 1 / 4`,
+`K = L = C = 1`, for the two-state technology shock with constant kernel
+`1 / 2`, productivity `A s = 2` and depreciation split
+`δw s = 1 / 4`, `δr s = δo s = 1 / 8`. -/
+theorem witness_output_shares_statewise :
+    ∃ tech : TechShock (Fin 2), ∀ s : Fin 2,
+      0 < ComputeAugmentedProduction.Y (tech.A s) (1 / 4) (1 / 4) 1 1 1 ∧
+      ComputeAugmentedProduction.rentC (tech.A s) (1 / 4) (1 / 4) 1 1 1 * 1
+        = (1 / 4) * ComputeAugmentedProduction.Y (tech.A s) (1 / 4) (1 / 4) 1 1 1 ∧
+      ComputeAugmentedProduction.wageC (tech.A s) (1 / 4) (1 / 4) 1 1 1 * 1
+        = (1 - 1 / 4 - 1 / 4)
+          * ComputeAugmentedProduction.Y (tech.A s) (1 / 4) (1 / 4) 1 1 1 ∧
+      ComputeAugmentedProduction.rC (tech.A s) (1 / 4) (1 / 4) 1 1 1 * 1
+        = (1 / 4) * ComputeAugmentedProduction.Y (tech.A s) (1 / 4) (1 / 4) 1 1 1 :=
+  ⟨⟨fun _ _ => 1 / 2, ⟨fun _ _ => by norm_num, fun _ => by norm_num [Fin.sum_univ_two]⟩, fun _ => 2, fun _ => by norm_num, fun _ => 1 / 4, fun _ => 1 / 8, fun _ => 1 / 8, fun _ => by norm_num⟩,
+    output_shares_statewise
+      ⟨fun _ _ => 1 / 2, ⟨fun _ _ => by norm_num, fun _ => by norm_num [Fin.sum_univ_two]⟩, fun _ => 2, fun _ => by norm_num, fun _ => 1 / 4, fun _ => 1 / 8, fun _ => 1 / 8, fun _ => by norm_num⟩
+      (1 / 4) (1 / 4) 1 1 1 (by norm_num) (by norm_num) (by norm_num)⟩
+
+/-- **NEGATIVE for `output_shares_statewise`, dropping `hK`.** Same
+technology shock and same `α = γ = 1 / 4`, `L = C = 1` as
+`witness_output_shares_statewise`, but `K = 0`, so only the named
+hypothesis `hK : 0 < K` fails. Output is then `0` in every state, so
+the positivity conjunct of the headline conclusion fails. -/
+theorem output_shares_statewise_NEGATIVE_dropping_hK :
+    ¬ (0 : ℝ) < 0 ∧
+      ¬ ∀ s : Fin 2,
+        0 < ComputeAugmentedProduction.Y
+          ((⟨fun _ _ => 1 / 2, ⟨fun _ _ => by norm_num, fun _ => by norm_num [Fin.sum_univ_two]⟩, fun _ => 2, fun _ => by norm_num, fun _ => 1 / 4, fun _ => 1 / 8, fun _ => 1 / 8, fun _ => by norm_num⟩ : TechShock (Fin 2)).A s)
+          (1 / 4) (1 / 4) 0 1 1 := by
+  refine ⟨by norm_num, fun h => ?_⟩
+  have h0 := h 0
+  simp [ComputeAugmentedProduction.Y] at h0
+
 end ComputeTechnologyMarkovShocks
 
 #print axioms ComputeTechnologyMarkovShocks.transition_statewise
@@ -564,3 +599,5 @@ end ComputeTechnologyMarkovShocks
 #print axioms ComputeTechnologyMarkovShocks.mean_depreciation_insufficient
 #print axioms ComputeTechnologyMarkovShocks.reserve_not_insurance_statewise
 #print axioms ComputeTechnologyMarkovShocks.degenerate_regression
+#print axioms ComputeTechnologyMarkovShocks.witness_output_shares_statewise
+#print axioms ComputeTechnologyMarkovShocks.output_shares_statewise_NEGATIVE_dropping_hK

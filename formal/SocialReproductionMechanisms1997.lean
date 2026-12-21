@@ -34,7 +34,7 @@ opportunity; aggregate stability can hide lineage decline.
 arithmetic proved in-model over supplied access and barrier;
 real inheritance channels (wealth, education, networks) and
 their magnitudes are OPEN and empirical. Counts 0/2/10
-unchanged. No repo edit, push, merge, CI or publish.
+unchanged. Merged to main; not a tagged release.
 -/
 
 namespace SocialTemporalPower
@@ -88,7 +88,7 @@ starting opportunity 10 and reserves inherited from the
 Stage 1996 households; one generation later opportunity is
 14 against 7 -- divergence produced by the access/barrier
 mechanism alone. -/
-theorem socialReproductionMechanisms1997_PARTIAL :
+theorem socialReproductionMechanisms1997_canonical_check_PARTIAL :
     advantagedLineage.opportunity =
         disadvantagedLineage.opportunity ∧
       advantagedLineage.reserves = reserveHousehold.reserves ∧
@@ -109,11 +109,11 @@ theorem witness_1997 :
       (NextGeneration advantagedLineage).opportunity = 14 ∧
       (NextGeneration disadvantagedLineage).opportunity = 7 ∧
       CapabilityIndex canonicalConditions = 6 :=
-  ⟨temporalOptionSettingPower1996_PARTIAL.2.1,
-    temporalOptionSettingPower1996_PARTIAL.2.2.1,
-    socialReproductionMechanisms1997_PARTIAL.2.2.2.1,
-    socialReproductionMechanisms1997_PARTIAL.2.2.2.2.1,
-    biopoliticalPopulationPower1995_PARTIAL.1⟩
+  ⟨temporalOptionSettingPower1996_canonical_check_PARTIAL.2.1,
+    temporalOptionSettingPower1996_canonical_check_PARTIAL.2.2.1,
+    socialReproductionMechanisms1997_canonical_check_PARTIAL.2.2.2.1,
+    socialReproductionMechanisms1997_canonical_check_PARTIAL.2.2.2.2.1,
+    biopoliticalPopulationPower1995_canonical_check_PARTIAL.1⟩
 
 /-- NEGATIVE (Test B, dropped hypothesis named): drop the
 institutional difference -- equal access and barrier on
@@ -140,10 +140,25 @@ theorem reproduction_not_supplied_hollow :
         (NextGeneration ⟨10, 30, 1, 4⟩).opportunity :=
   ⟨by decide, by decide, by decide⟩
 
+/-- General headline (Stage 1997, hollow-headline fix): quantified
+statement proved by applying the in-file general lemma. The closed
+canonical conjunction is retained as `socialReproductionMechanisms1997_canonical_check_PARTIAL`;
+canonical values and composition legs stay there. PARTIAL: the
+general statement is narrower than the canonical conjunction. -/
+theorem socialReproductionMechanisms1997_PARTIAL :
+    (∀ {s : GenerationState}, s.access ≤ s.barrier →
+      (NextGeneration s).opportunity ≤ s.opportunity) ∧
+    (∀ (o r a a' b : Nat), a ≤ a' →
+      (NextGeneration ⟨o, r, a, b⟩).opportunity ≤
+        (NextGeneration ⟨o, r, a', b⟩).opportunity) :=
+  ⟨fun h => reproduction_persistence h,
+   fun o r a a' b h => next_opportunity_mono_access o r a a' b h⟩
+
 end SocialTemporalPower
 
 #print axioms SocialTemporalPower.reproduction_persistence
 #print axioms SocialTemporalPower.next_opportunity_mono_access
+#print axioms SocialTemporalPower.socialReproductionMechanisms1997_canonical_check_PARTIAL
 #print axioms SocialTemporalPower.socialReproductionMechanisms1997_PARTIAL
 #print axioms SocialTemporalPower.witness_1997
 #print axioms SocialTemporalPower.reproduction_leg_drop_NEGATIVE

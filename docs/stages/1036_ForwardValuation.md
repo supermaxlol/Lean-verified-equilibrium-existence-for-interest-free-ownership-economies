@@ -1,6 +1,6 @@
 # Stage 1036: ForwardValuation (forward valuation by contraction, beyond Stage 795)
 
-File: [`formal/ForwardValuation.lean`](../../formal/ForwardValuation.lean) (20 audited declarations; imports Mathlib). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/ForwardValuation.lean`](../../formal/ForwardValuation.lean) (22 audited declarations; imports Mathlib). Backfill status: **not compiled** in this round; no CI verdict in evidence for the added declarations.
 
 Stage 795 priced a unit by the discounted value of its later payouts. There the payouts depend on
 the holdings that buyers choose, so the value is a fixed point of `V ↦ C(holdings(V))`. Existence
@@ -38,6 +38,12 @@ sup metric) this is the fixed-point problem of `T v = d + β · (shift v)` (`T`,
 * `bubble_solves`, `bubble_unbounded`: for `0 < β < 1`, adding `c (1/β)^t` to a solution gives
   another solution, unbounded when `c ≠ 0`. Uniqueness holds only among bounded sequences. Stage
   1037 rules such terms out by transversality.
+
+**Backfill.** `witness_1036` applies `exists_unique_bounded` by name at `β = 1/2`, constant
+dividend `d = 1`, bound `D = 1`. `negative_1036_drop_hβ1` drops the named hypothesis
+`hβ1 : β < 1` at `β = 1` (with `hβ0` still holding): no bounded solution exists. Qualified
+`#print axioms` added for both; not compiled, no CI verdict in evidence. Label aligned with
+the formal header (**PROVED**, boundary **NEGATIVE**); no mismatch, no upgrade.
 
 Status: **PROVED** for the claims above. The boundary results are **NEGATIVE**.
 

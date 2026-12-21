@@ -29,7 +29,7 @@ plan, not here.
 **Status: PARTIAL** (in-model legs proved; PROVED-CONDITIONAL on the
 supplied source history). How observations are produced and whether
 sources are reliable in the world are OPEN. Counts 0/2/10 unchanged.
-No publish, merge or push.
+Merged to main; not a tagged release.
 -/
 
 namespace InstitutionalAccessControl

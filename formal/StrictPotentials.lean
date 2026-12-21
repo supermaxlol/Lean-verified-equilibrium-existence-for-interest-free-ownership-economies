@@ -363,6 +363,137 @@ theorem strict_debreu_assembly (K σ μ ε β ν : ℝ) (hK0 : 0 ≤ K) (hσ : 0
   have := debreu_decomp A p (z p) hp.1 (hW p hp) s
   simpa only [trade] using this
 
+/-- Non-vacuity witness for `strict_debreu_assembly`: two goods,
+`K = 20`, `σ = 4 / 5`, `μ = 1 / 40`, cap coordinates in `[1 / 2, 4 / 5]`
+(nonempty, containing `![3 / 5, 4 / 5]`), `ν = 1 / 100`, zero excess
+demand, `A = 10000`, `M = 0`, `Lz = 0`, `δ0 = 1 / 2`. Every hypothesis
+is checked and the headline is applied. -/
+theorem witness_strict_debreu_assembly :
+    (0 ≤ (20 : ℝ)) ∧ (0 < (4 / 5 : ℝ)) ∧
+    (14 : ℝ) ≤ 20 * (4 / 5) ∧ (0 ≤ (1 / 40 : ℝ)) ∧
+    ((1 / 40 : ℝ) ≤ 1 / 40) ∧ (0 < (1 / 2 : ℝ)) ∧
+    ((1 / 2 : ℝ) ≤ 4 / 5) ∧ ((4 / 5 : ℝ) ≤ 1) ∧
+    (∀ a : ℝ, (1 / 2 : ℝ) ≤ a → a ≤ 4 / 5 →
+      (4 / 5 : ℝ) ^ 2 ≤ 4 * a ^ 2 * (1 - a ^ 2)) ∧
+    (0 < (1 / 100 : ℝ)) ∧ ((1 / 100 : ℝ) ≤ (1 / 40) * (4 / 5) / 2) ∧
+    (3 * (1 / 100 : ℝ) ≤ 1 / 2) ∧ (capSet 2 (1 / 2 : ℝ) (4 / 5)).Nonempty ∧
+    (0 < (10000 : ℝ)) ∧ (0 ≤ (0 : ℝ)) ∧
+    (∀ (k : Fin 2) (q : Fin 2 → ℝ), q ∈ capSet 2 (1 / 2 : ℝ) (4 / 5) → |(fun (_ : Fin 2 → ℝ) (_ : Fin 2) => (0 : ℝ)) q k| ≤ (0 : ℝ)) ∧
+    (∀ (k : Fin 2), ∀ p ∈ capSet 2 (1 / 2 : ℝ) (4 / 5), ∀ q ∈ capSet 2 (1 / 2 : ℝ) (4 / 5),
+      |(fun (_ : Fin 2 → ℝ) (_ : Fin 2) => (0 : ℝ)) p k - (fun (_ : Fin 2 → ℝ) (_ : Fin 2) => (0 : ℝ)) q k| ≤ (0 : ℝ) * dist2 p q) ∧
+    (∀ p ∈ capSet 2 (1 / 2 : ℝ) (4 / 5), WeightPkReduction.dot p ((fun (_ : Fin 2 → ℝ) (_ : Fin 2) => (0 : ℝ)) p) = 0) ∧
+    ((1 / 2 : ℝ) < 1) ∧
+    ((0 : ℝ) / (10000 * (1 / 2 : ℝ)) ≤ 1 / 2) ∧
+    ((0 : ℝ) / (10000 * (1 / 2 : ℝ)) + (0 : ℝ) / (10000 * (1 / 2 : ℝ) ^ 2) ≤
+      (1 / 100) / 2 * (1 - 1 / 2)) ∧
+    ∃ u : Fin 2 → (Fin 2 → ℝ) → ℝ,
+      (∀ k : Fin 2, Continuous (u k) ∧ StrictConcaveOn ℝ univ (u k) ∧
+        StrictMono (u k)) ∧
+      ∀ p ∈ capSet 2 (1 / 2 : ℝ) (4 / 5),
+        (∀ k : Fin 2,
+          WeightPkReduction.dot p (trade (10000 : ℝ) (fun q : Fin 2 → ℝ => (fun (_ : Fin 2 → ℝ) (_ : Fin 2) => (0 : ℝ)) q k) k p) = 0 ∧
+          ∀ y : Fin 2 → ℝ, WeightPkReduction.dot p y ≤ 0 →
+            y ≠ trade (10000 : ℝ) (fun q : Fin 2 → ℝ => (fun (_ : Fin 2 → ℝ) (_ : Fin 2) => (0 : ℝ)) q k) k p →
+            u k y < u k (trade (10000 : ℝ) (fun q : Fin 2 → ℝ => (fun (_ : Fin 2 → ℝ) (_ : Fin 2) => (0 : ℝ)) q k) k p)) ∧
+        ∀ s : Fin 2, (fun (_ : Fin 2 → ℝ) (_ : Fin 2) => (0 : ℝ)) p s =
+          ∑ k : Fin 2, trade (10000 : ℝ) (fun q : Fin 2 → ℝ => (fun (_ : Fin 2 → ℝ) (_ : Fin 2) => (0 : ℝ)) q k) k p s := by
+  have hσa : ∀ a : ℝ, (1 / 2 : ℝ) ≤ a → a ≤ 4 / 5 →
+      (4 / 5 : ℝ) ^ 2 ≤ 4 * a ^ 2 * (1 - a ^ 2) := by
+    intro a ha1 ha2
+    have h1 : a ^ 2 ≤ 16 / 25 := by nlinarith
+    have h2 : (1 / 4 : ℝ) ≤ a ^ 2 := by nlinarith
+    nlinarith [mul_nonneg (show (0 : ℝ) ≤ 4 / 5 - a ^ 2 by linarith)
+      (show (0 : ℝ) ≤ a ^ 2 - 1 / 5 by linarith)]
+  have hcap : (![3 / 5, 4 / 5] : Fin 2 → ℝ) ∈ capSet 2 (1 / 2 : ℝ) (4 / 5) := by
+    refine ⟨?_, fun s => by fin_cases s <;> norm_num⟩
+    norm_num [Fin.sum_univ_two]
+  have hne : (capSet 2 (1 / 2 : ℝ) (4 / 5)).Nonempty := ⟨![3 / 5, 4 / 5], hcap⟩
+  have hZ : ∀ (k : Fin 2) (q : Fin 2 → ℝ), q ∈ capSet 2 (1 / 2 : ℝ) (4 / 5) →
+      |(fun (_ : Fin 2 → ℝ) (_ : Fin 2) => (0 : ℝ)) q k| ≤ (0 : ℝ) := fun _ _ _ => by norm_num
+  have hZl : ∀ (k : Fin 2), ∀ p ∈ capSet 2 (1 / 2 : ℝ) (4 / 5),
+      ∀ q ∈ capSet 2 (1 / 2 : ℝ) (4 / 5),
+      |(fun (_ : Fin 2 → ℝ) (_ : Fin 2) => (0 : ℝ)) p k - (fun (_ : Fin 2 → ℝ) (_ : Fin 2) => (0 : ℝ)) q k| ≤ (0 : ℝ) * dist2 p q :=
+    fun _ _ _ _ _ => by norm_num
+  have hW : ∀ p ∈ capSet 2 (1 / 2 : ℝ) (4 / 5),
+      WeightPkReduction.dot p ((fun (_ : Fin 2 → ℝ) (_ : Fin 2) => (0 : ℝ)) p) = 0 := by
+    intro p _
+    simp [WeightPkReduction.dot]
+  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num,
+    by norm_num, by norm_num, by norm_num, hσa, by norm_num, by norm_num,
+    by norm_num, hne, by norm_num, by norm_num, hZ, hZl, hW, by norm_num,
+    by norm_num, by norm_num, ?_⟩
+  exact strict_debreu_assembly (n := 2) (20 : ℝ) (4 / 5) (1 / 40) (1 / 2)
+    (4 / 5) (1 / 100) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    hσa (by norm_num) (by norm_num) (by norm_num) hne (fun (_ : Fin 2 → ℝ) (_ : Fin 2) => (0 : ℝ)) 10000 0 0
+    (1 / 2) (by norm_num) (by norm_num) hZ hZl hW (by norm_num)
+    (by norm_num) (by norm_num)
+
+/-- NEGATIVE for `strict_debreu_assembly`, dropping the named
+hypothesis `hW : ∀ p ∈ capSet n ε β, WeightPkReduction.dot p (z p) = 0`.
+The same cap and constants with constant excess demand `z p = ![1, 0]`
+and bound `M = 1` satisfy every other hypothesis, but Walras' law
+fails at `p = ![3 / 5, 4 / 5]` (the dot product is `3 / 5`), and the
+decomposition conclusion fails there: the trades sum to `16 / 25` in
+coordinate `0`, not `z p 0 = 1`. -/
+theorem strict_debreu_assembly_NEGATIVE :
+    (0 ≤ (20 : ℝ)) ∧ (0 < (4 / 5 : ℝ)) ∧
+    (14 : ℝ) ≤ 20 * (4 / 5) ∧ (0 ≤ (1 / 40 : ℝ)) ∧
+    ((1 / 40 : ℝ) ≤ 1 / 40) ∧ (0 < (1 / 2 : ℝ)) ∧
+    ((1 / 2 : ℝ) ≤ 4 / 5) ∧ ((4 / 5 : ℝ) ≤ 1) ∧
+    (∀ a : ℝ, (1 / 2 : ℝ) ≤ a → a ≤ 4 / 5 →
+      (4 / 5 : ℝ) ^ 2 ≤ 4 * a ^ 2 * (1 - a ^ 2)) ∧
+    (0 < (1 / 100 : ℝ)) ∧ ((1 / 100 : ℝ) ≤ (1 / 40) * (4 / 5) / 2) ∧
+    (3 * (1 / 100 : ℝ) ≤ 1 / 2) ∧ (capSet 2 (1 / 2 : ℝ) (4 / 5)).Nonempty ∧
+    (0 < (10000 : ℝ)) ∧ (0 ≤ (0 : ℝ)) ∧
+    (∀ (k : Fin 2) (q : Fin 2 → ℝ), q ∈ capSet 2 (1 / 2 : ℝ) (4 / 5) → |(fun (_ : Fin 2 → ℝ) => (![1, 0] : Fin 2 → ℝ)) q k| ≤ (1 : ℝ)) ∧
+    (∀ (k : Fin 2) (p q : Fin 2 → ℝ), p ∈ capSet 2 (1 / 2 : ℝ) (4 / 5) → q ∈ capSet 2 (1 / 2 : ℝ) (4 / 5) →
+      |(fun (_ : Fin 2 → ℝ) => (![1, 0] : Fin 2 → ℝ)) p k - (fun (_ : Fin 2 → ℝ) => (![1, 0] : Fin 2 → ℝ)) q k| ≤ (0 : ℝ) * dist2 p q) ∧
+    ¬ (∀ p ∈ capSet 2 (1 / 2 : ℝ) (4 / 5), WeightPkReduction.dot p ((fun (_ : Fin 2 → ℝ) => (![1, 0] : Fin 2 → ℝ)) p) = 0) ∧
+    ((1 / 2 : ℝ) < 1) ∧
+    ((1 : ℝ) / (10000 * (1 / 2 : ℝ)) ≤ 1 / 2) ∧
+    ((0 : ℝ) / (10000 * (1 / 2 : ℝ)) + (1 : ℝ) / (10000 * (1 / 2 : ℝ) ^ 2) ≤
+      (1 / 100) / 2 * (1 - 1 / 2)) ∧
+    ¬ ∃ u : Fin 2 → (Fin 2 → ℝ) → ℝ,
+      (∀ k : Fin 2, Continuous (u k) ∧ StrictConcaveOn ℝ univ (u k) ∧
+        StrictMono (u k)) ∧
+      ∀ p ∈ capSet 2 (1 / 2 : ℝ) (4 / 5),
+        (∀ k : Fin 2,
+          WeightPkReduction.dot p (trade (10000 : ℝ) (fun q : Fin 2 → ℝ => (fun (_ : Fin 2 → ℝ) => (![1, 0] : Fin 2 → ℝ)) q k) k p) = 0 ∧
+          ∀ y : Fin 2 → ℝ, WeightPkReduction.dot p y ≤ 0 →
+            y ≠ trade (10000 : ℝ) (fun q : Fin 2 → ℝ => (fun (_ : Fin 2 → ℝ) => (![1, 0] : Fin 2 → ℝ)) q k) k p →
+            u k y < u k (trade (10000 : ℝ) (fun q : Fin 2 → ℝ => (fun (_ : Fin 2 → ℝ) => (![1, 0] : Fin 2 → ℝ)) q k) k p)) ∧
+        ∀ s : Fin 2, (fun (_ : Fin 2 → ℝ) => (![1, 0] : Fin 2 → ℝ)) p s =
+          ∑ k : Fin 2, trade (10000 : ℝ) (fun q : Fin 2 → ℝ => (fun (_ : Fin 2 → ℝ) => (![1, 0] : Fin 2 → ℝ)) q k) k p s := by
+  have hσa : ∀ a : ℝ, (1 / 2 : ℝ) ≤ a → a ≤ 4 / 5 →
+      (4 / 5 : ℝ) ^ 2 ≤ 4 * a ^ 2 * (1 - a ^ 2) := by
+    intro a ha1 ha2
+    have h1 : a ^ 2 ≤ 16 / 25 := by nlinarith
+    have h2 : (1 / 4 : ℝ) ≤ a ^ 2 := by nlinarith
+    nlinarith [mul_nonneg (show (0 : ℝ) ≤ 4 / 5 - a ^ 2 by linarith)
+      (show (0 : ℝ) ≤ a ^ 2 - 1 / 5 by linarith)]
+  have hcap : (![3 / 5, 4 / 5] : Fin 2 → ℝ) ∈ capSet 2 (1 / 2 : ℝ) (4 / 5) := by
+    refine ⟨?_, fun s => by fin_cases s <;> norm_num⟩
+    norm_num [Fin.sum_univ_two]
+  have hne : (capSet 2 (1 / 2 : ℝ) (4 / 5)).Nonempty := ⟨![3 / 5, 4 / 5], hcap⟩
+  have hZ : ∀ (k : Fin 2) (q : Fin 2 → ℝ), q ∈ capSet 2 (1 / 2 : ℝ) (4 / 5) →
+      |(fun (_ : Fin 2 → ℝ) => (![1, 0] : Fin 2 → ℝ)) q k| ≤ (1 : ℝ) :=
+    fun k _ _ => by fin_cases k <;> norm_num
+  have hZl : ∀ (k : Fin 2) (p q : Fin 2 → ℝ), p ∈ capSet 2 (1 / 2 : ℝ) (4 / 5) → q ∈ capSet 2 (1 / 2 : ℝ) (4 / 5) →
+      |(fun (_ : Fin 2 → ℝ) => (![1, 0] : Fin 2 → ℝ)) p k - (fun (_ : Fin 2 → ℝ) => (![1, 0] : Fin 2 → ℝ)) q k| ≤ (0 : ℝ) * dist2 p q :=
+    fun _ _ _ _ _ => by norm_num
+  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num,
+    by norm_num, by norm_num, by norm_num, hσa, by norm_num, by norm_num,
+    by norm_num, hne, by norm_num, by norm_num, hZ, hZl, ?_, by norm_num,
+    by norm_num, by norm_num, ?_⟩
+  · intro h
+    have h0 := h (![3 / 5, 4 / 5] : Fin 2 → ℝ) hcap
+    norm_num [WeightPkReduction.dot, Fin.sum_univ_two] at h0
+  · rintro ⟨u, -, hall⟩
+    obtain ⟨-, hdec⟩ := hall (![3 / 5, 4 / 5] : Fin 2 → ℝ) hcap
+    have h0 := hdec 0
+    norm_num [trade, WeightPkReduction.dirk, Fin.sum_univ_two] at h0
+
 end Cap
 
 end StrictPotentials
@@ -376,3 +507,5 @@ end
 #print axioms StrictPotentials.cont_of_strictConcave
 #print axioms StrictPotentials.strict_debreu_consumer
 #print axioms StrictPotentials.strict_debreu_assembly
+#print axioms StrictPotentials.witness_strict_debreu_assembly
+#print axioms StrictPotentials.strict_debreu_assembly_NEGATIVE

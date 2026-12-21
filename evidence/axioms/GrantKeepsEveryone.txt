@@ -1,3 +1,5 @@
 'GrantKeepsEveryone.floor_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GrantKeepsEveryone.not_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GrantKeepsEveryone.grant_contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrantKeepsEveryone.grant_contrast_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrantKeepsEveryone.grant_contrast_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

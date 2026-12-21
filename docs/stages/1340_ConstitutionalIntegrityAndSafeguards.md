@@ -1,8 +1,10 @@
 # Stage 1340: ConstitutionalIntegrityAndSafeguards
 
-**Status: PARTIAL.** Draft only, separate from the programme;
-integrated in v2.32, not compiled locally (no local oleans -- CI is
-the integrated library build).
+**Status: PARTIAL.** Present in `formal/` and listed as a
+`lakefile.toml` root (integrated in v2.32). This backfill round
+verified the existing witness+NEGATIVE pair by reading only, made
+no formal change, and did not compile locally; CI (the integrated
+library build) is the compile verdict.
 
 ## Target
 
@@ -101,7 +103,7 @@ exists at the supplied cost; anything about a real economy.
 
 ## Counts
 
-914 lines; 19 declarations (2 structures, 3 defs, 14 theorems);
+940 lines; 19 declarations (2 structures, 3 defs, 14 theorems);
 19 namespace-qualified `#print axioms`, one per declaration.
 No `sorry`/`admit`; no variable named with the lambda glyph.
 

@@ -7,3 +7,5 @@
 'MeanSelection.lender_return' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MeanSelection.gain_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MeanSelection.contribution_screens' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanSelection.stays_iff_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanSelection.stays_iff_NEGATIVE_without_hk' depends on axioms: [propext, Classical.choice, Quot.sound]

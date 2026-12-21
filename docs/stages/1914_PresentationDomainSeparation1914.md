@@ -18,7 +18,7 @@ item confirmed against task steer.
   a concrete scheme); proof validity never presented as claim truth,
   admission, or rule legitimacy; no global identifier by default.
 - Built: PresentationDomain/contextOfDomain/verifyInDomain; canonical domain reproduces canonicalGateContext.
-- Headline: presentationDomainSeparation1914_PARTIAL
+- Headline: presentationDomainSeparation1914_canonical_check_PARTIAL
 - Witness (Test A): witness_1914: domain context = Wave IV context, proof verifies, PurposeBound.
 - NEGATIVE (Test B, same model, named hypothesis dropped): cross_domain_reuse_NEGATIVE: bank domain, rule v2, other verifier, fresh nonce each reject.
 - Composition (Test C, exact module/theorem): 1902 bindProof/verifyBound; 1906 contextOfRequest/PurposeBound/canonicalBound; 1905 canonicalProofRequest; 1913 pairwiseId. No superseded draft, 0 keep.

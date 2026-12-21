@@ -1,3 +1,5 @@
 'FailureLoop.fpath_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FailureLoop.failed_capacity_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FailureLoop.rebuild' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FailureLoop.fpath_exists_unique_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FailureLoop.fpath_exists_unique_hd1_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

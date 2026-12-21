@@ -3,3 +3,5 @@
 'CanonicalState.shares_distribution' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CanonicalState.run_interface' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CanonicalState.formation_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalState.witness_run_interface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalState.shares_distribution_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

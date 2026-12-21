@@ -1,3 +1,5 @@
-'MaterialPower.materialPowerCapstone1976_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaterialPower.materialPowerCapstone1976_canonical_check_PARTIAL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MaterialPower.capstone_alternative_leg_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MaterialPower.witness_1976' depends on axioms: [propext, Classical.choice, Quot.sound]

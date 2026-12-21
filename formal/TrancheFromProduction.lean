@@ -101,6 +101,34 @@ theorem tranche_from_production {g A c δs δf cap : ℝ} (hg : 0 < g) (hAc : c 
   exact ⟨hD, fun x => (profit_max A c x).2.2, seller_value hs0 (hsf.trans hf1), hlt, hn.1, hn.2.1,
     fun P h0 h1 => (nash_price hlt.le hcap h0 h1).2.2⟩
 
+/-- Witness for `tranche_from_production`: tranche share `g = 1 / 2`, technology `A = 3`,
+`c = 1` (so `D = 1`), patiences `δs = 0`, `δf = 1 / 2`, cap `2`; the headline is applied by name. -/
+theorem tranche_from_production_witness :
+    0 < D (1 / 2) 3 1 ∧ (∀ x : ℝ, profit 3 1 x ≤ pistar 3 1) ∧
+    HasSum (fun n : ℕ => (0 : ℝ) ^ n * D (1 / 2) 3 1) (val 0 (D (1 / 2) 3 1)) ∧
+    val 0 (D (1 / 2) 3 1) < val (1 / 2) (D (1 / 2) 3 1) ∧
+    val 0 (D (1 / 2) 3 1) ≤ pstar (val 0 (D (1 / 2) 3 1)) (val (1 / 2) (D (1 / 2) 3 1)) 2 ∧
+    pstar (val 0 (D (1 / 2) 3 1)) (val (1 / 2) (D (1 / 2) 3 1)) 2
+      ≤ min (val (1 / 2) (D (1 / 2) 3 1)) 2 ∧
+    (∀ P : ℝ, val 0 (D (1 / 2) 3 1) ≤ P → P ≤ min (val (1 / 2) (D (1 / 2) 3 1)) 2 →
+      nash (val 0 (D (1 / 2) 3 1)) (val (1 / 2) (D (1 / 2) 3 1)) P
+        ≤ nash (val 0 (D (1 / 2) 3 1)) (val (1 / 2) (D (1 / 2) 3 1))
+          (pstar (val 0 (D (1 / 2) 3 1)) (val (1 / 2) (D (1 / 2) 3 1)) 2)) := by
+  have hcap : val (0 : ℝ) (D (1 / 2) 3 1) ≤ 2 := by
+    unfold val D pistar
+    norm_num
+  exact tranche_from_production (g := (1 / 2 : ℝ)) (A := (3 : ℝ)) (c := (1 : ℝ))
+    (δs := (0 : ℝ)) (δf := (1 / 2 : ℝ)) (cap := (2 : ℝ))
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) hcap
+
+/-- NEGATIVE for `tranche_from_production`: in the same model, dropping the named hypothesis
+`hsf` (`δs < δf`) by swapping the patiences to `δs = 1 / 2`, `δf = 0` breaks the gains
+conclusion `val δs (D g A c) < val δf (D g A c)` (it becomes `2 < 1`). -/
+theorem tranche_from_production_NEGATIVE :
+    ¬ val (1 / 2) (D (1 / 2) 3 1) < val 0 (D (1 / 2) 3 1) := by
+  unfold val D pistar
+  norm_num
+
 #print axioms TrancheFromProduction.profit_max
 #print axioms TrancheFromProduction.D_pos
 #print axioms TrancheFromProduction.seller_value
@@ -108,5 +136,7 @@ theorem tranche_from_production {g A c δs δf cap : ℝ} (hg : 0 < g) (hAc : c 
 #print axioms TrancheFromProduction.gains_iff
 #print axioms TrancheFromProduction.nash_price
 #print axioms TrancheFromProduction.tranche_from_production
+#print axioms TrancheFromProduction.tranche_from_production_witness
+#print axioms TrancheFromProduction.tranche_from_production_NEGATIVE
 
 end TrancheFromProduction

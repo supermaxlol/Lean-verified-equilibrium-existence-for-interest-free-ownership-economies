@@ -76,3 +76,5 @@ Old index-based drafts untouched; salvage only where documented below.
     index-based stage 1816 topic replaced by recovered-plan Phase A
     objective for stage 1816 (governing plan + REMAP_1813_1820.md);
     label PARTIAL retained, no label upgrade. Baseline 2026-12-18.
+
+Correction (fix brief): Reach constructors carry guards directly. No sequential state passage proved. Sequential transition system OPEN.

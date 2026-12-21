@@ -61,6 +61,69 @@ alias discounted_bound_451 := DiscountedWelfare.discounted_bound
 /-- Stage 598: correlated risk is priced by its covariance with marginal utility. -/
 alias price_cov_598 := CorrelatedCRRA.price_cov
 
+/-- Composition (fix-brief alias round): `pooling_gain` composed with Stage 450's
+`expected_rule_bound` (`expected_bound_450`), applied in the proof, not merely cited. -/
+theorem pooling_expected_composition {Ω Sh H : Type*} [Fintype Ω] [Fintype Sh] [Fintype H]
+    [Nonempty H] (u : ℝ → ℝ) (hu : ConcaveOn ℝ Set.univ u) (π c : Ω → ℝ)
+    (hπ : ∀ s, 0 ≤ π s) (h1 : ∑ s, π s = 1)
+    (π' : Sh → ℝ) (hπ' : ∀ s, 0 ≤ π' s) (b d : Sh → H → ℝ) (T : Sh → ℝ)
+    (hd : ∀ s, ∑ i, d s i = T s) :
+    (∑ s, π s * u (c s) ≤ u (∑ s, π s * c s)) ∧
+      ∑ s, π' s * ∑ i, u (b s i + d s i)
+        ≤ ∑ s, π' s * (Fintype.card H * u ((∑ i, b s i + T s) / Fintype.card H)) :=
+  ⟨pooling_gain u hu π c hπ h1, expected_bound_450 u hu π' hπ' b d T hd⟩
+
+/-- Witness for `pooling_expected_composition`: `u = id`, `π = ![1/2, 1/2]`, `c = ![0, 2]`,
+one state and one household with `b = 0`, `d = 1`, `T = 1`; hypotheses checked and the
+composition applied. -/
+theorem pooling_expected_composition_witness :
+    ∃ (u : ℝ → ℝ) (π c : Fin 2 → ℝ), ConcaveOn ℝ Set.univ u ∧ (∀ s, 0 ≤ π s) ∧
+      (∑ s, π s = 1) ∧ (∑ s, π s * u (c s) ≤ u (∑ s, π s * c s)) ∧
+      ∑ s : Fin 1, (1 : ℝ) * ∑ i : Fin 1,
+          u ((0 : Fin 1 → Fin 1 → ℝ) s i + (fun _ _ => (1 : ℝ)) s i)
+        ≤ ∑ s : Fin 1, (1 : ℝ) * ((Fintype.card (Fin 1) : ℝ) *
+            u (((∑ i, (0 : Fin 1 → Fin 1 → ℝ) s i) + 1) / Fintype.card (Fin 1))) := by
+  have hu : ConcaveOn ℝ (Set.univ : Set ℝ) (id : ℝ → ℝ) :=
+    ⟨convex_univ, fun x _ y _ a b _ _ _ => by simp [smul_eq_mul]⟩
+  have hπ : ∀ s, 0 ≤ (![1 / 2, 1 / 2] : Fin 2 → ℝ) s :=
+    fun s => by fin_cases s <;> norm_num
+  have h1 : ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s = 1 := by
+    norm_num [Fin.sum_univ_two]
+  refine ⟨id, ![1 / 2, 1 / 2], ![0, 2], hu, hπ, h1, ?_⟩
+  exact pooling_expected_composition (Ω := Fin 2) (Sh := Fin 1) (H := Fin 1)
+    id hu ![1 / 2, 1 / 2] ![0, 2] hπ h1
+    (fun _ => 1) (fun _ => by norm_num) 0 (fun _ _ => 1) (fun _ => 1)
+    (fun s => by simp)
+
+/-- NEGATIVE for the lemma `pooling_gain` only (its hypotheses are `hu`, `hπ`, `h1`):
+dropping `hu` (concavity) and keeping `hπ` and `h1` breaks pooling. At `u x = x ^ 2`,
+`π = ![1/2, 1/2]`, `c = ![0, 2]` the pooling inequality reads `2 ≤ 1`, false. The stage
+composition's own NEGATIVE is `pooling_expected_composition_NEGATIVE_dropping_hu`. -/
+theorem pooling_gain_NEGATIVE :
+    ¬ ∀ (u : ℝ → ℝ) (π c : Fin 2 → ℝ), (∀ s, 0 ≤ π s) → ∑ s, π s = 1 →
+      ∑ s, π s * u (c s) ≤ u (∑ s, π s * c s) := by
+  intro h
+  have h1 := h (fun x => x ^ 2) ![1 / 2, 1 / 2] ![0, 2]
+    (fun s => by fin_cases s <;> norm_num) (by norm_num [Fin.sum_univ_two])
+  norm_num [Fin.sum_univ_two] at h1
+
+/-- NEGATIVE for `pooling_expected_composition`: dropping its named hypothesis `hu`
+(concavity) and keeping `hπ`, `h1`, `hπ'` and `hd`, the composed conclusion fails: at
+`u x = x ^ 2`, `π = ![1/2, 1/2]`, `c = ![0, 2]` the pooling leg reads `2 ≤ 1`. -/
+theorem pooling_expected_composition_NEGATIVE_dropping_hu :
+    ¬ ∀ (u : ℝ → ℝ) (π c : Fin 2 → ℝ), (∀ s, 0 ≤ π s) → ∑ s, π s = 1 →
+      ∀ π' : Fin 1 → ℝ, (∀ s, 0 ≤ π' s) → ∀ (b d : Fin 1 → Fin 1 → ℝ) (T : Fin 1 → ℝ),
+      (∀ s, ∑ i, d s i = T s) →
+      (∑ s, π s * u (c s) ≤ u (∑ s, π s * c s)) ∧
+        ∑ s, π' s * ∑ i, u (b s i + d s i)
+          ≤ ∑ s, π' s * (Fintype.card (Fin 1) * u ((∑ i, b s i + T s) / Fintype.card (Fin 1))) := by
+  intro h
+  have h1 := (h (fun x => x ^ 2) ![1 / 2, 1 / 2] ![0, 2]
+    (fun s => by fin_cases s <;> norm_num) (by norm_num [Fin.sum_univ_two])
+    (fun _ => 1) (fun _ => by norm_num) (fun _ _ => 0) (fun _ _ => 0) (fun _ => 0)
+    (fun _ => by simp)).1
+  norm_num [Fin.sum_univ_two] at h1
+
 end RiskWelfare
 
 #print axioms RiskWelfare.aggregate_risk_uninsurable
@@ -69,3 +132,7 @@ end RiskWelfare
 #print axioms RiskWelfare.expected_bound_450
 #print axioms RiskWelfare.discounted_bound_451
 #print axioms RiskWelfare.price_cov_598
+#print axioms RiskWelfare.pooling_expected_composition
+#print axioms RiskWelfare.pooling_expected_composition_witness
+#print axioms RiskWelfare.pooling_gain_NEGATIVE
+#print axioms RiskWelfare.pooling_expected_composition_NEGATIVE_dropping_hu

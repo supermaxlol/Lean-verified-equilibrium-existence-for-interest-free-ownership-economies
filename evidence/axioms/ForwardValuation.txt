@@ -18,3 +18,5 @@
 'ForwardValuation.unbounded_not_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ForwardValuation.bubble_solves' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ForwardValuation.bubble_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForwardValuation.witness_1036' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForwardValuation.negative_1036_drop_hβ1' depends on axioms: [propext, Classical.choice, Quot.sound]

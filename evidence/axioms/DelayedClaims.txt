@@ -8,3 +8,5 @@
 'DelayedClaims.fund_accounts' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DelayedClaims.pay_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DelayedClaims.full_filing_expect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedClaims.full_filing_best_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedClaims.full_filing_best_without_phi_le_one_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

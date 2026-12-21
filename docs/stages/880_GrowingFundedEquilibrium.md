@@ -1,8 +1,8 @@
 # Stage 880 — GrowingFundedEquilibrium (a growing equilibrium with a fund that owns enterprises)
 
-Status: **PROVED**. Fixed basket and linear technology. Labour growth is given. The return is tied to patience and growth by an assumed equation. Convergence from finite horizon equilibrium is not proved.
+Status: **PARTIAL** (relabelled from PROVED: the headline leans on a supplied input listed in this line). Fixed basket and linear technology. Labour growth is given. The return is tied to patience and growth by an assumed equation. Convergence from finite horizon equilibrium is not proved.
 
-File: [`formal/GrowingFundedEquilibrium.lean`](../../formal/GrowingFundedEquilibrium.lean) (4 audited declarations; imports Stages 876, 878 and 879). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/GrowingFundedEquilibrium.lean`](../../formal/GrowingFundedEquilibrium.lean) (6 audited declarations; imports Stages 876, 878 and 879). This backfill edit was not compiled and no CI verdict for it is in evidence; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
 
 ## Why this stage
 
@@ -33,3 +33,9 @@ Stage 878 made the stationary path an equilibrium. Stage 879 showed the technolo
 - Tastes are one fixed basket.
 - `π` is tied to patience and growth by `β (1 + π) = 1 + γ`.
 - Convergence of the finite-horizon equilibrium of Stage 874 to this path is not proved.
+
+## Witness and NEGATIVE (backfill)
+
+- `growing_funded_equilibrium_witness` applies `growing_funded_equilibrium` by name at one good and one household (`Unit`), input coefficient `1 / 2`, `γ = 1 / 4`, `π = 1 / 2`, `β = 5 / 6` (so `β (1 + π) = 1 + γ`), fund share `φ = 1 / 2`, wage `1`, and unit labour coefficient, basket, labour supply, ownership share and evidence share, proving productivity `hP` and row productivity `hPπ` inline.
+- `growing_funded_equilibrium_NEGATIVE` drops the single named hypothesis `hcb1` (`0 < ∑ g, cb g`): the same model with the zero basket. The conclusion is false, since it requires `0 < P` with `P = ∑ g, p g * cb g = 0`.
+- Qualified `#print axioms` lines added for both (audited count 4 → 6). No existing statement was weakened or changed. **Label mismatch flagged:** the formal header lists the results under "**Proved.**" and carries no explicit `Status:` label, while this note keeps **PARTIAL** because the headline leans on the supplied equation `β (1 + π) = 1 + γ` and the other supplied inputs listed above. The label is not upgraded.

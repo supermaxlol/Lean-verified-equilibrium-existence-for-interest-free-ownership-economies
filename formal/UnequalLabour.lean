@@ -80,8 +80,78 @@ theorem holder_gap_wage (α A b w : ℝ) (hα : 0 < α) (hA : 0 < A) (hb : 0 < b
   · ring
   · nlinarith [mul_pos hm hK]
 
+
+/-- Backfill witness (Stage 925): `unequal_stationary` at `α = 1 / 2`,
+`A = 1`, patience `![1 / 2, 1 / 4]`, labour `![1 / 3, 2 / 3]`, holder `0`:
+the most patient household holding `K*` is optimal for it and the other
+household's best plan is to live on its wage `ℓ_i w(K*)`. -/
+theorem witness_unequal_stationary :
+    let K := kstar (1 / 2) 1 (![(1 / 2 : ℝ), 1 / 4] 0)
+    let R := rstar (1 / 2) 1 (![(1 / 2 : ℝ), 1 / 4] 0)
+    (∑ i : Fin 2, (if i = 0 then K else 0) = K) ∧
+    (∀ i : Fin 2, i ≠ 0 → ∀ a : ℕ → ℝ, (∀ t, 0 ≤ a t) →
+      (∀ t, 0 < cons R (![(1 / 3 : ℝ), 2 / 3] i * wage (1 / 2) 1 K)
+        (fun _ => ![(1 / 3 : ℝ), 2 / 3] i * wage (1 / 2) 1 K) a t) → ∀ T,
+      ∑ t ∈ range (T + 1), (![(1 / 2 : ℝ), 1 / 4] i) ^ t *
+          Real.log (cons R (![(1 / 3 : ℝ), 2 / 3] i * wage (1 / 2) 1 K)
+            (fun _ => ![(1 / 3 : ℝ), 2 / 3] i * wage (1 / 2) 1 K) a t) ≤
+        ∑ t ∈ range (T + 1), (![(1 / 2 : ℝ), 1 / 4] i) ^ t *
+          Real.log (![(1 / 3 : ℝ), 2 / 3] i * wage (1 / 2) 1 K)) ∧
+    (∀ a : ℕ → ℝ, (∀ t, 0 ≤ a t) →
+      (∀ t, 0 < cons R (R * K + ![(1 / 3 : ℝ), 2 / 3] 0 * wage (1 / 2) 1 K)
+        (fun _ => ![(1 / 3 : ℝ), 2 / 3] 0 * wage (1 / 2) 1 K) a t) → ∀ U,
+      Tendsto (fun T : ℕ => ∑ t ∈ range T, (![(1 / 2 : ℝ), 1 / 4] 0) ^ t *
+        Real.log (cons R (R * K + ![(1 / 3 : ℝ), 2 / 3] 0 * wage (1 / 2) 1 K)
+          (fun _ => ![(1 / 3 : ℝ), 2 / 3] 0 * wage (1 / 2) 1 K) a t)) atTop (𝓝 U) →
+      U ≤ (1 - ![(1 / 2 : ℝ), 1 / 4] 0)⁻¹ *
+        Real.log ((R - 1) * K + ![(1 / 3 : ℝ), 2 / 3] 0 * wage (1 / 2) 1 K)) := by
+  refine unequal_stationary (1 / 2) 1 ![(1 / 2 : ℝ), 1 / 4] ![(1 / 3 : ℝ), 2 / 3] 0
+    (by norm_num) (by norm_num) (by norm_num) ?_ (by norm_num) ?_ ?_
+  · intro i
+    fin_cases i
+    · norm_num
+    · norm_num
+  · intro i
+    fin_cases i
+    · norm_num
+    · norm_num
+  · intro i
+    fin_cases i
+    · norm_num
+    · norm_num
+
+/-- Backfill NEGATIVE (Stage 925): dropping the named hypothesis `hsum`
+(`∑ i, ℓ i = 1`) in the same model breaks `resources_unequal`: with labour
+`![1 / 3, 1 / 3]` summing to `2 / 3`, total consumption falls short of
+output by a third of the (positive) wage. -/
+theorem resources_unequal_NEGATIVE :
+    ¬ (∑ i : Fin 2, ((if i = 0 then (rstar (1 / 2) 1 (1 / 2) - 1) * kstar (1 / 2) 1 (1 / 2)
+        else 0) +
+      (![(1 / 3 : ℝ), 1 / 3] i) * wage (1 / 2) 1 (kstar (1 / 2) 1 (1 / 2))) =
+      1 * kstar (1 / 2) 1 (1 / 2) ^ (1 / 2 : ℝ)) := by
+  intro h
+  have hK : 0 < kstar (1 / 2) 1 (1 / 2) :=
+    kstar_pos _ _ _ (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  have hw : 0 < wage (1 / 2) 1 (kstar (1 / 2) 1 (1 / 2)) :=
+    wage_pos _ _ _ (by norm_num) (by norm_num) hK
+  have he := euler_exhaust (1 / 2) 1 (kstar (1 / 2) 1 (1 / 2)) hK
+  rw [sum_add_distrib, sum_ite_eq' univ (0 : Fin 2)] at h
+  simp only [mem_univ, ite_true] at h
+  rw [← sum_mul] at h
+  have hsum : ∑ i : Fin 2, ![(1 / 3 : ℝ), 1 / 3] i = 2 / 3 := by
+    norm_num [Fin.sum_univ_two]
+  rw [hsum] at h
+  have h' : mpk (1 / 2) 1 (kstar (1 / 2) 1 (1 / 2)) * kstar (1 / 2) 1 (1 / 2) +
+      (2 / 3) * wage (1 / 2) 1 (kstar (1 / 2) 1 (1 / 2)) =
+      1 * kstar (1 / 2) 1 (1 / 2) ^ (1 / 2 : ℝ) := by
+    unfold rstar at h
+    linear_combination h
+  linarith
+
 end UnequalLabour
 
 #print axioms UnequalLabour.unequal_stationary
 #print axioms UnequalLabour.resources_unequal
 #print axioms UnequalLabour.holder_gap_wage
+#print axioms UnequalLabour.witness_unequal_stationary
+#print axioms UnequalLabour.resources_unequal_NEGATIVE

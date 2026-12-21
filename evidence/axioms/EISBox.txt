@@ -1,2 +1,4 @@
 'EISBox.box_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EISBox.eis_market' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EISBox.eis_market_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EISBox.eis_market_hρ1_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

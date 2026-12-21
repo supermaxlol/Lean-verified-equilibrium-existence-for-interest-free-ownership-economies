@@ -1,8 +1,8 @@
 # Stage 841 — ProductiveOwnershipGE (the constitution as an equilibrium of the sequential economy)
 
-Status: PARTIAL
+Status: PARTIAL (the formal header carries no explicit status label — mismatch flagged; the label is retained as the header makes no stronger claim, and no label is upgraded).
 
-File: [`formal/ProductiveOwnershipGE.lean`](../../formal/ProductiveOwnershipGE.lean) (10 audited declarations; imports SequentialEconomy, DynamicEconomy, EnergyAllocation). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, standard axioms only, no sorryAx)
+File: [`formal/ProductiveOwnershipGE.lean`](../../formal/ProductiveOwnershipGE.lean) (12 audited declarations; imports SequentialEconomy, DynamicEconomy, EnergyAllocation). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for all declarations, but their audit output is not in evidence.
 
 ## Why this stage
 
@@ -35,3 +35,7 @@ again against the equilibrium conditions.
   does not follow: the investor receives `β n_j`, which depends on prices and can be zero.
 - The evidence inflow and the claims reserve (824/829) are not in the economy.
 - Efficiency of the sequential equilibrium is not claimed.
+
+## Witness and NEGATIVE (backfill)
+
+The formal file carried no witness/NEGATIVE pair and there is no separate `Witness841` module, so an in-file pair was added. `productive_ownership_equilibrium_witness` applies `productive_ownership_equilibrium` by name to two households, two enterprises, two dates and one good per date, with tastes `U i x = x (0, ()) + (i + 1) * x (1, ())`, endowments `ω i s = i + s.1 + 2`, half shares, funded bound `c = 1`, and every enterprise the energy fund with one use converting the date-`0` good into `2` units of the date-`1` good at capacity and energy limit `1`, so `hF` holds for enterprise `0`; `hss` is discharged and the full headline conclusion is stated. The label stays PARTIAL for the reasons under "Not derived" above. `productive_ownership_equilibrium_NEGATIVE` keeps the same primitives and fund parameters with production sets `{0}`, dropping the single named hypothesis `hF` (`{0}` is not the fund set, and `hss` still holds); prices are forced to `1` at each date, the per-unit value is `1`, the only allocation with plan `0` is `t = 0`, which is not the stage 815 optimum, so the full headline conclusion is false.

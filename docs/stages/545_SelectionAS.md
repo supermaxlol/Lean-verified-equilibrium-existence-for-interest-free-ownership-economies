@@ -1,6 +1,6 @@
 # Stage 545: SelectionAS
 
-File: [`formal/SelectionAS.lean`](../../formal/SelectionAS.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 3 linter warnings, not errors).
+File: [`formal/SelectionAS.lean`](../../formal/SelectionAS.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 5 clean audits, no sorryAx; 3 linter warnings, not errors).
 
 Label: **proved**, under the assumptions below.
 
@@ -22,3 +22,5 @@ ratio moves by the belief ratio each period (stage 528 with a common saving frac
 Status: PROVED under these assumptions. Different saving fractions add a deterministic drift `log (b h / b k)` per
 period, not covered here. "Accurate" means equal to `q`; nothing here says which beliefs are better in any other
 sense.
+
+Witness/NEGATIVE backfill: `ratio_zero_ae_witness` applies `ratio_zero_ae` to i.i.d. fair-coin states (product measure `witnessμ` on paths, coordinate projections), true belief `![1/2, 1/2]` against `![1/4, 3/4]`, with wealth the product of belief ratios. `ratio_zero_ae_NEGATIVE` drops `hwrong` (`π k ≠ q`): in the same model with both households holding the true belief and constant wealths satisfying the step equation, relative wealth stays `1`, not tending to `0`. Label unchanged: PROVED under the stated i.i.d./common-saving assumptions; different saving fractions remain stage 546 and "accurate" still means only equal to `q`.

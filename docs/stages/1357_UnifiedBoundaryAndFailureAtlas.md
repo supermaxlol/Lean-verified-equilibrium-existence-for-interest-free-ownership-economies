@@ -169,3 +169,5 @@ types.
 ## Priority 1 and 3 audit
 
 `atlas_package_witness` now applies `atlas_package` at the good and physical failure states. The existing NEGATIVE results use the same four leg margin model.
+
+Backfill recount (this round, note only): label remains **PARTIAL** in both the formal header and this note; no label upgrade. `atlas_package_witness` already applies `atlas_package` by name at concrete values, and 7 NEGATIVE declaration(s) are present in the same model, so no Lean addition was made. Declaration count is 57 with 57 qualified `#print axioms` lines (grep recount, comments excluded). Not compiled locally in this round; CI is the compile and axiom verdict.

@@ -307,6 +307,152 @@ theorem two_rest_threshold :
     F 1 (1 / 2) (thr (1 / 2) (2 / 5)) 1 1 (2 / 3) = 2 / 3 := by
   refine ⟨?_, ?_, ?_⟩ <;> norm_num [F, U, V, p, thr]
 
+/-- Non-vacuity witness for `exists_rest_threshold`: the poverty-trap
+economy of `two_rest_threshold` (`g = 1`, `σ = 1 / 2`, threshold `1 / 2`,
+intensity `2 / 5` below it, equal saving rates). Every hypothesis is
+checked, the headline is applied, and the three explicit rest points
+`1 / 3`, `1 / 2`, `2 / 3` are also exhibited. -/
+theorem witness_exists_rest_threshold :
+    (0 ≤ (1 : ℝ)) ∧ (0 ≤ (1 / 2 : ℝ)) ∧ ((1 / 2 : ℝ) ≤ 1) ∧
+    (0 < (1 : ℝ)) ∧ (0 < (1 : ℝ)) ∧ (0 < (2 / 5 : ℝ)) ∧ ((2 / 5 : ℝ) ≤ 1) ∧
+    (∃ xl ∈ Icc (0 : ℝ) 1, ∃ xh ∈ Icc (0 : ℝ) 1,
+      F 1 (1 / 2) (thr (1 / 2) (2 / 5)) 1 1 xl = xl ∧
+      F 1 (1 / 2) (thr (1 / 2) (2 / 5)) 1 1 xh = xh ∧
+      ∀ y ∈ Icc (0 : ℝ) 1, F 1 (1 / 2) (thr (1 / 2) (2 / 5)) 1 1 y = y →
+        xl ≤ y ∧ y ≤ xh) ∧
+    F 1 (1 / 2) (thr (1 / 2) (2 / 5)) 1 1 (1 / 3) = 1 / 3 ∧
+    F 1 (1 / 2) (thr (1 / 2) (2 / 5)) 1 1 (1 / 2) = 1 / 2 ∧
+    F 1 (1 / 2) (thr (1 / 2) (2 / 5)) 1 1 (2 / 3) = 2 / 3 :=
+  ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num,
+    by norm_num,
+    exists_rest_threshold 1 (1 / 2) (1 / 2) (2 / 5) 1 1 (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num),
+    two_rest_threshold.1, two_rest_threshold.2.1, two_rest_threshold.2.2⟩
+
+/-- NEGATIVE for `exists_rest_threshold`, dropping the named hypothesis
+`hα1 : α0 ≤ 1`. With intensity `α0 = 20` below the threshold `1 / 2`
+(so access is decreasing in own share: `20` below, `1` above), saving
+rates `s1 = 2`, `s2 = 1`, `g = 1`, `σ = 1 / 2`, every other hypothesis
+holds and there is no rest point at all: below `1 / 2` the update exceeds
+`x` (ratio `40x / (1 + 39x)`), at `1 / 2` it is `5 / 8`, and above `1 / 2`
+it is below `x` (ratio `x / (10 - 9x)`), so `F` jumps over the diagonal. -/
+theorem exists_rest_threshold_NEGATIVE :
+    (0 ≤ (1 : ℝ)) ∧ (0 ≤ (1 / 2 : ℝ)) ∧ ((1 / 2 : ℝ) ≤ 1) ∧
+    (0 < (2 : ℝ)) ∧ (0 < (1 : ℝ)) ∧ (0 < (20 : ℝ)) ∧ ¬ ((20 : ℝ) ≤ 1) ∧
+    ¬ ∃ xl ∈ Icc (0 : ℝ) 1, ∃ xh ∈ Icc (0 : ℝ) 1,
+      F 1 (1 / 2) (thr (1 / 2) 20) 2 1 xl = xl ∧
+      F 1 (1 / 2) (thr (1 / 2) 20) 2 1 xh = xh ∧
+      ∀ y ∈ Icc (0 : ℝ) 1, F 1 (1 / 2) (thr (1 / 2) 20) 2 1 y = y →
+        xl ≤ y ∧ y ≤ xh := by
+  have hno : ∀ x ∈ Icc (0 : ℝ) 1, F 1 (1 / 2) (thr (1 / 2) 20) 2 1 x ≠ x := by
+    intro x hx hfix
+    have hp : p 2 1 x = 2 * x / (1 + x) := by
+      unfold p
+      rw [show (2 : ℝ) * x + 1 * (1 - x) = 1 + x by ring]
+    rcases lt_trichotomy x (1 / 2 : ℝ) with hlt | heq | hgt
+    · have ha1 : thr (1 / 2) 20 x = 20 := by
+        unfold thr
+        rw [ite_eq_right (by linarith)]
+      have ha2 : thr (1 / 2) 20 (1 - x) = 1 := by
+        unfold thr
+        rw [ite_eq_left (by linarith)]
+      have hratio : U (thr (1 / 2) 20) 2 1 x /
+            (U (thr (1 / 2) 20) 2 1 x + V (thr (1 / 2) 20) 2 1 x) =
+          40 * x / (1 + 39 * x) := by
+        unfold U V
+        rw [ha1, ha2, hp]
+        have h1 : (1 : ℝ) + x ≠ 0 := by linarith [hx.1]
+        have h2 : (1 : ℝ) + 39 * x ≠ 0 := by linarith [hx.1]
+        field_simp
+        ring
+      have hF : F 1 (1 / 2) (thr (1 / 2) 20) 2 1 x =
+          (2 * x / (1 + x) + 1 / 4 + (40 * x / (1 + 39 * x)) / 2) / 2 := by
+        unfold F
+        rw [hp, hratio]
+        ring
+      have hpge : x ≤ 2 * x / (1 + x) := by
+        rw [le_div_iff₀ (by linarith [hx.1])]
+        have hxx : x * x ≤ x * 1 := mul_le_mul_of_nonneg_left (by linarith) hx.1
+        nlinarith
+      have hr : x < 1 / 4 + 20 * x / (1 + 39 * x) := by
+        have hdiff : (1 / 4 : ℝ) + 20 * x / (1 + 39 * x) - x =
+            (1 + 115 * x - 156 * x ^ 2) / (4 * (1 + 39 * x)) := by
+          have h2 : (1 : ℝ) + 39 * x ≠ 0 := by linarith [hx.1]
+          have hc : (20 * x / (1 + 39 * x)) * (4 * (1 + 39 * x)) = 80 * x := by
+            calc (20 * x / (1 + 39 * x)) * (4 * (1 + 39 * x))
+                = ((20 * x / (1 + 39 * x)) * (1 + 39 * x)) * 4 := by ring
+              _ = 80 * x := by rw [div_mul_cancel₀ _ h2]; ring
+          rw [eq_div_iff (mul_ne_zero (by norm_num) h2)]
+          linear_combination hc
+        have hpos : (0 : ℝ) < (1 + 115 * x - 156 * x ^ 2) / (4 * (1 + 39 * x)) := by
+          apply div_pos _ (by linarith [hx.1])
+          nlinarith [mul_nonneg hx.1 (sub_nonneg.2 hlt.le)]
+        linarith
+      rw [hF] at hfix
+      have hlt' : x < (2 * x / (1 + x) + 1 / 4 + (40 * x / (1 + 39 * x)) / 2) / 2 := by
+        rw [lt_div_iff₀ (by norm_num : (0 : ℝ) < 2)]
+        have hr2 : (40 * x / (1 + 39 * x)) / 2 = 20 * x / (1 + 39 * x) := by ring
+        rw [hr2]
+        linarith
+      linarith
+    · subst heq
+      norm_num [F, U, V, p, thr] at hfix
+    · have ha1 : thr (1 / 2) 20 x = 1 := by
+        unfold thr
+        rw [ite_eq_left (by linarith)]
+      have ha2 : thr (1 / 2) 20 (1 - x) = 20 := by
+        unfold thr
+        rw [ite_eq_right (by linarith)]
+      have hratio : U (thr (1 / 2) 20) 2 1 x /
+            (U (thr (1 / 2) 20) 2 1 x + V (thr (1 / 2) 20) 2 1 x) =
+          x / (10 - 9 * x) := by
+        unfold U V
+        rw [ha1, ha2, hp]
+        have h1 : (1 : ℝ) + x ≠ 0 := by linarith [hx.1]
+        have h2 : (10 : ℝ) - 9 * x ≠ 0 := by linarith [hx.2]
+        field_simp
+        ring_nf
+        rw [show (20 : ℝ) - x * 18 = 2 * (10 - x * 9) by ring, mul_inv_rev]
+        ring
+      have hF : F 1 (1 / 2) (thr (1 / 2) 20) 2 1 x =
+          (2 * x / (1 + x) + 1 / 4 + (x / (10 - 9 * x)) / 2) / 2 := by
+        unfold F
+        rw [hp, hratio]
+        ring
+      have hdiff : 2 * x - (2 * x / (1 + x) + 1 / 4 + (x / (10 - 9 * x)) / 2) =
+          (72 * x ^ 3 - 87 * x ^ 2 + 3 * x + 10) / (4 * (1 + x) * (9 * x - 10)) := by
+        have h1 : (1 : ℝ) + x ≠ 0 := by linarith [hx.1]
+        have h2 : (9 : ℝ) * x - 10 ≠ 0 := by linarith [hx.2]
+        have h3 : (10 : ℝ) - 9 * x ≠ 0 := by linarith [hx.2]
+        have hc1 : (2 * x / (1 + x)) * (4 * (1 + x) * (9 * x - 10)) =
+            8 * x * (9 * x - 10) := by
+          calc (2 * x / (1 + x)) * (4 * (1 + x) * (9 * x - 10))
+              = ((2 * x / (1 + x)) * (1 + x)) * (4 * (9 * x - 10)) := by ring
+            _ = 8 * x * (9 * x - 10) := by rw [div_mul_cancel₀ _ h1]; ring
+        have hc2 : ((x / (10 - 9 * x)) / 2) * (4 * (1 + x) * (9 * x - 10)) =
+            -2 * x * (1 + x) := by
+          calc ((x / (10 - 9 * x)) / 2) * (4 * (1 + x) * (9 * x - 10))
+              = ((x / (10 - 9 * x)) * (10 - 9 * x)) * (-2 * (1 + x)) := by ring
+            _ = -2 * x * (1 + x) := by rw [div_mul_cancel₀ _ h3]; ring
+        rw [eq_div_iff (mul_ne_zero (mul_ne_zero (by norm_num) h1) h2)]
+        linear_combination -hc1 - hc2
+      have hpos : (0 : ℝ) <
+          (72 * x ^ 3 - 87 * x ^ 2 + 3 * x + 10) / (4 * (1 + x) * (9 * x - 10)) := by
+        apply div_pos_of_neg_of_neg
+        · nlinarith [mul_nonneg (sub_nonneg.2 hx.2) (sub_nonneg.2 hgt.le),
+            mul_nonneg (sq_nonneg x) (sub_nonneg.2 hx.2),
+            sq_nonneg (x - 1 / 2), hx.1, hx.2, hgt.le]
+        · nlinarith [hx.1, hx.2]
+      rw [hF] at hfix
+      have hgt' : (2 * x / (1 + x) + 1 / 4 + (x / (10 - 9 * x)) / 2) / 2 < x := by
+        rw [div_lt_iff₀ (by norm_num : (0 : ℝ) < 2)]
+        linarith
+      linarith
+  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num,
+    by norm_num, by norm_num, fun h => ?_⟩
+  obtain ⟨xl, hxl, -, -, hfl, -, -⟩ := h
+  exact hno xl hxl hfl
+
 end ThresholdRest
 
 end
@@ -320,3 +466,5 @@ end
 #print axioms ThresholdRest.exists_rest_threshold
 #print axioms ThresholdRest.exists_rest_all_or_nothing
 #print axioms ThresholdRest.two_rest_threshold
+#print axioms ThresholdRest.witness_exists_rest_threshold
+#print axioms ThresholdRest.exists_rest_threshold_NEGATIVE

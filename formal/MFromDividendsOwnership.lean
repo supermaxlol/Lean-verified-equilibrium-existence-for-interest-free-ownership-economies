@@ -310,8 +310,7 @@ end MFromDividendsOwnership
 
 #print axioms MFromDividendsOwnership.derivedM
 #print axioms MFromDividendsOwnership.m_from_dividends_ownership_PARTIAL
-#print axioms
-  MFromDividendsOwnership.high_dividend_type_not_positive_hours_NEGATIVE
+#print axioms MFromDividendsOwnership.high_dividend_type_not_positive_hours_NEGATIVE
 #print axioms MFromDividendsOwnership.witness_concrete
 #print axioms MFromDividendsOwnership.witnessPar
 #print axioms MFromDividendsOwnership.witnessState

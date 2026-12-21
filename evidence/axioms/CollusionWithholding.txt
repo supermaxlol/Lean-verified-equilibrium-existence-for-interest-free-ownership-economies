@@ -7,3 +7,6 @@
 'CollusionWithholding.collusive_541' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CollusionWithholding.side_payments_560' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CollusionWithholding.pivotal_547' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollusionWithholding.withholds_pivotal_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollusionWithholding.withholds_pivotal_composition_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollusionWithholding.withholds_pivotal_composition_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -2,3 +2,5 @@
 'CommonSavingShock.stepK_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CommonSavingShock.path_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CommonSavingShock.fixed_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommonSavingShock.path_scale_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommonSavingShock.path_scale_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

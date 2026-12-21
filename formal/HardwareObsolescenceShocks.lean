@@ -34,12 +34,17 @@ decays at `δh` and is held at rate `ρ`, with `δh + ρ > 0`. While running at 
 * `reserve_not_insurance` (NEGATIVE): Stage 1125's replacement reserve keeps the quantity at `B`
   while the value of the stock still falls by `B (c - c') / (δh + ρ)`. A physical reserve does not
   cover obsolescence.
+* `capital_loss_witness`: `capital_loss` and `loss_pos` applied by name at `q = 10`,
+  `u = 1`, `δh = 1`, `ρ = 1`, `c' = 11`; the used value is `5`, below `q`.
+* `loss_pos_NEGATIVE_dropping_hc` (NEGATIVE): the same model at `c' = 25`, dropping only
+  the named hypothesis `hc : c' < u + q * (δh + ρ)`; the value is `12`, not below `q`,
+  so the loss conclusion fails.
 * `demand_shock`: a demand fall below capacity is a loss shared the same way (Stage 1125).
 
 **Built on.** Stage 1125 (`threshold_iff`, `reserve_keeps`, `demand_loss_shared`), Stage 1133
 (`long_run_iff`), the ownership allocation identity of `EnergyComputeOwnership`.
 
-**Status: PARTIAL. Corollary bundle for a defined value, one known shock and constant parameters. No scrapping decision is proved.
+**Status: PARTIAL.** Corollary bundle for a defined value, one known shock and constant parameters. No scrapping decision is proved.
 
 **Not claimed.** Priced obsolescence risk before arrival. Any number about real hardware prices.
 -/
@@ -112,6 +117,35 @@ theorem demand_shock {H : Type*} [Fintype H] (α : H → ℝ) (hα : ∀ i, 0 �
       ∀ i, 0 ≤ α i * (p * (B - D')) :=
   ComputeInvestment.demand_loss_shared α hα hsum hp hD
 
+/-- **Non-vacuity witness for `capital_loss` and `loss_pos`.** Cost `q = 10`,
+running cost `u = 1`, decay `δh = 1`, rate `ρ = 1` and new cost `c' = 11`,
+below the competitive price `21`. The used value is `5`, below `q`. -/
+theorem capital_loss_witness :
+    (0 : ℝ) < 1 + 1 ∧ (11 : ℝ) < 1 + 10 * (1 + 1) ∧
+      V 1 1 1 11 = 10 - ((1 + 10 * (1 + 1)) - 11) / (1 + 1) ∧
+      V 1 1 1 11 < 10 ∧ V 1 1 1 11 = 5 := by
+  refine ⟨by norm_num, by norm_num, ?_, ?_, ?_⟩
+  · exact capital_loss (q := (10 : ℝ)) (u := (1 : ℝ)) (δh := (1 : ℝ))
+      (ρ := (1 : ℝ)) (by norm_num) 11
+  · exact loss_pos (q := (10 : ℝ)) (u := (1 : ℝ)) (δh := (1 : ℝ))
+      (ρ := (1 : ℝ)) (by norm_num) (by norm_num)
+  · unfold V
+    norm_num
+
+/-- **NEGATIVE: `loss_pos` needs the new cost below the competitive price.**
+The same model as `capital_loss_witness`, except the new cost is `c' = 25`,
+above the competitive price `21`. Only the named hypothesis
+`hc : c' < u + q * (δh + ρ)` fails; `hr : 0 < δh + ρ` still holds. The value
+is `12`, not below `q = 10`, so the loss conclusion fails. -/
+theorem loss_pos_NEGATIVE_dropping_hc :
+    (0 : ℝ) < 1 + 1 ∧ ¬ (25 : ℝ) < 1 + 10 * (1 + 1) ∧
+      ¬ V 1 1 1 25 < 10 ∧ V 1 1 1 25 = 12 := by
+  refine ⟨by norm_num, by norm_num, ?_, ?_⟩
+  · unfold V
+    norm_num
+  · unfold V
+    norm_num
+
 end HardwareObsolescenceShocks
 
 #print axioms HardwareObsolescenceShocks.value_before
@@ -124,3 +158,5 @@ end HardwareObsolescenceShocks
 #print axioms HardwareObsolescenceShocks.loss_shared
 #print axioms HardwareObsolescenceShocks.reserve_not_insurance
 #print axioms HardwareObsolescenceShocks.demand_shock
+#print axioms HardwareObsolescenceShocks.capital_loss_witness
+#print axioms HardwareObsolescenceShocks.loss_pos_NEGATIVE_dropping_hc

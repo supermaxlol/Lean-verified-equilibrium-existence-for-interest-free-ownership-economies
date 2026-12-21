@@ -29,6 +29,12 @@ at energy price `pE` it is `e M / (u + e pE + v)`.
 * `extra_hardware_idle` (NEGATIVE): when energy binds, hardware beyond `G / e` adds no output and
   strictly lowers owners' value when it costs anything (Stage 1125). Investing in an input that
   does not bind has no return.
+* `two_markets_witness`: `two_markets` applied by name at `e = 1`, `M = 12`, `u = 3`,
+  `v = 1`, `uE = 1`, `f = 1`, so `pE = 2`, `p = 6`, `Q = 2` and `E = 2`.
+* `two_markets_NEGATIVE_dropping_hc` (NEGATIVE): the same model with `uE = -3`, dropping
+  the single named hypothesis `hc : 0 < uE + f`. The price and quantity equations still
+  hold at `pE = -2`, `p = 2`, `Q = 6`, `E = 6`, yet the energy market does not clear with
+  profit-maximising producers, so the `two_markets` equivalence fails.
 
 **Built on.** Stage 1133 (`LongRunEq`, `long_run_iff`, `owners_earn_patience`), Stage 1125
 (`value`, `hardware_optimal`), Stage 1126 (`cashFlow`, `owner_return`), Stage 1073 (replacement
@@ -146,6 +152,48 @@ theorem extra_hardware_idle {p u G e h : ℝ} (hu : 0 < u) (hup : u < p) (hh : 0
   obtain ⟨hle, huniq⟩ := ComputeInvestment.hardware_optimal (B := G / e) hu.le hup
   exact lt_of_le_of_ne (hle h hh) fun heq => hne (huniq hu h hh heq)
 
+/-- **Non-vacuity witness for `two_markets`.** One unit of energy per unit
+of compute (`e = 1`), spending `M = 12`, hardware holding cost `u = 3`,
+other inputs `v = 1`, generation holding cost `uE = 1` and fuel `f = 1`.
+Every `two_markets` hypothesis holds, both markets clear, and the derived
+prices and quantities are `pE = 2`, `p = 6`, `Q = 2` and `E = 2`. -/
+theorem two_markets_witness :
+    (0 : ℝ) < 1 ∧ (0 : ℝ) < 12 ∧ (0 : ℝ) ≤ 3 ∧ (0 : ℝ) ≤ 1 ∧
+      (0 : ℝ) < 1 + 1 ∧
+      (LongRunEqD (1 + 1) (energyDemand 1 12 3 1) 2 2 ∧
+        ComputeDemandClearing.LongRunEq (3 + 1 * 2 + 1) 12 6 2) ∧
+      ((2 : ℝ) = 1 + 1 ∧ (6 : ℝ) = 3 + 1 * 2 + 1 ∧ (2 : ℝ) = 12 / 6 ∧
+        (2 : ℝ) = 1 * 2) := by
+  have hiff := two_markets (e := (1 : ℝ)) (M := (12 : ℝ)) (u := (3 : ℝ))
+    (v := (1 : ℝ)) (uE := (1 : ℝ)) (f := (1 : ℝ)) (pE := (2 : ℝ))
+    (E := (2 : ℝ)) (p := (6 : ℝ)) (Q := (2 : ℝ))
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num,
+    hiff.2 ⟨by norm_num, by norm_num, by norm_num, by norm_num⟩,
+    by norm_num, by norm_num, by norm_num, by norm_num⟩
+
+/-- **NEGATIVE: `two_markets` needs positive generation unit cost.**
+The same model as `two_markets_witness`, except generation holding cost is
+`uE = -3`, so `uE + f = -2`.
+Only the named hypothesis `hc : 0 < uE + f` fails; `he`, `hM`, `hu` and
+`hv` still hold. The price and quantity equations still hold at
+`pE = -2`, `p = 2`, `Q = 6` and `E = 6`, yet the energy market does not
+clear with profit-maximising producers because the energy price is not
+positive, so the headline equivalence fails. -/
+theorem two_markets_NEGATIVE_dropping_hc :
+    (0 : ℝ) < 1 ∧ (0 : ℝ) < 12 ∧ (0 : ℝ) ≤ 3 ∧ (0 : ℝ) ≤ 1 ∧
+      ¬ (0 : ℝ) < -3 + 1 ∧
+      ¬ ((LongRunEqD (-3 + 1) (energyDemand 1 12 3 1) (-2) 6 ∧
+          ComputeDemandClearing.LongRunEq (3 + 1 * -2 + 1) 12 2 6) ↔
+        (-2 : ℝ) = -3 + 1 ∧ (2 : ℝ) = 3 + 1 * -2 + 1 ∧ (6 : ℝ) = 12 / 2 ∧
+          (6 : ℝ) = 1 * 6) := by
+  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, ?_⟩
+  intro hiff
+  obtain ⟨henergy, -⟩ :=
+    hiff.2 ⟨by norm_num, by norm_num, by norm_num, by norm_num⟩
+  obtain ⟨hpE, -, -, -⟩ := henergy
+  norm_num at hpE
+
 end EnergySupplyInvestment
 
 #print axioms EnergySupplyInvestment.long_run_general
@@ -154,3 +202,5 @@ end EnergySupplyInvestment
 #print axioms EnergySupplyInvestment.energy_scarce
 #print axioms EnergySupplyInvestment.generation_pays_iff
 #print axioms EnergySupplyInvestment.extra_hardware_idle
+#print axioms EnergySupplyInvestment.two_markets_witness
+#print axioms EnergySupplyInvestment.two_markets_NEGATIVE_dropping_hc

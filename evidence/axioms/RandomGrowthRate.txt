@@ -2,3 +2,5 @@
 'RandomGrowthRate.average_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RandomGrowthRate.growth_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RandomGrowthRate.link522' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomGrowthRate.rate_gap_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomGrowthRate.rate_gap_hstep_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

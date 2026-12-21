@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/ConcreteIntegrated.lean`](../../formal/ConcreteIntegrated.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 4 clean audits).
+File: [`formal/ConcreteIntegrated.lean`](../../formal/ConcreteIntegrated.lean). Status: **proved** (4 previously audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings; 6 declarations with qualified `#print axioms` lines including the 2 witness/NEGATIVE declarations below, drafted and pending CI verification).
 
 ## Setup
 The economy is the accepted voluntary formation from stage 405:
@@ -21,3 +21,9 @@ The realized first-cycle numbers for this economy, in the good and bad states, a
 
 ## Limit
 The evidence predicates in stage 405 are set to `True`. This is a test fixture, not a claim about any real consent or settlement.
+
+## Witness and NEGATIVE (four tests, drafted pending CI)
+* Witness: `stage438_witness_concrete_run` applies `concrete_run` in formation state `0` with the shared gate and constant rule/path: first-date accounting is exact and shares/resources invariants hold at every date.
+* NEGATIVE: `stage438_negative_drop_gamma_nonneg` drops `hγ` (`γ t ≥ 0`) of `equal_holders_stay`: issuance rate `γ = -1` moves the equal share `1/2` to `0` after one date.
+* Hollow test: the witness conclusions are exact accounting and run invariants, and the NEGATIVE is movement of an equal share; neither restates a hypothesis.
+* Composition: OPEN. The witness does not compose the concrete run with the two-rule comparison `two_rules` and equal-holder path in one statement, and the evidence fixture does not establish real consent or settlement. Label unchanged: PROVED.

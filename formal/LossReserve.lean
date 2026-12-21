@@ -129,6 +129,45 @@ theorem loss_constitution [Nonempty Ω] {π L : Ω → ℝ} (hπ : ∀ ω, 0 ≤
   refine ⟨fund_hat hT hCI hC, hc, hp, retained hT hCI hC, fun ω => sub_nonneg.2 (full_iff.2 hTs ω),
     chebyshev hπ hmC, by rw [hp]; ring⟩
 
+/-- Witness for `loss_constitution`: two states with weights `1 / 2`, losses `0` and `4`
+(mean `2`), capacity `C = 3`, inflow `I = 10`, target `T = 2`; the headline is applied by name. -/
+theorem loss_constitution_witness :
+    fund (kh 3 2) 10 (rh 10 3 2) = 10 + 2 ∧ capc 10 (rh 10 3 2) (kh 3 2) = 3 ∧
+    pay (kh 3 2) 10 (rh 10 3 2) = 10 - 3 ∧
+    fund (kh 3 2) 10 (rh 10 3 2) - pay (kh 3 2) 10 (rh 10 3 2) - capc 10 (rh 10 3 2) (kh 3 2) = 2 ∧
+    (∀ ω : Bool, 0 ≤ 2 - excess (fun b : Bool => if b then (4 : ℝ) else 0) 3 ω) ∧
+    tailp (fun _ : Bool => (1 / 2 : ℝ)) (fun b : Bool => if b then (4 : ℝ) else 0) 3
+      ≤ var (fun _ : Bool => (1 / 2 : ℝ)) (fun b : Bool => if b then (4 : ℝ) else 0)
+        / (3 - mean (fun _ : Bool => (1 / 2 : ℝ)) (fun b : Bool => if b then (4 : ℝ) else 0)) ^ 2 ∧
+    pay (kh 3 2) 10 (rh 10 3 2)
+      = (10 - mean (fun _ : Bool => (1 / 2 : ℝ)) (fun b : Bool => if b then (4 : ℝ) else 0))
+        - (3 - mean (fun _ : Bool => (1 / 2 : ℝ)) (fun b : Bool => if b then (4 : ℝ) else 0)) := by
+  have hπ : ∀ ω : Bool, 0 ≤ (fun _ : Bool => (1 / 2 : ℝ)) ω := fun _ => by norm_num
+  have hmC : mean (fun _ : Bool => (1 / 2 : ℝ)) (fun b : Bool => if b then (4 : ℝ) else 0) < 3 := by
+    unfold mean
+    rw [Fintype.sum_bool]
+    norm_num
+  have hTs : tstar (fun b : Bool => if b then (4 : ℝ) else 0) 3 ≤ 2 := by
+    rw [← full_iff]
+    intro ω
+    cases ω
+    · unfold excess
+      norm_num
+    · unfold excess
+      norm_num
+  exact loss_constitution (π := fun _ : Bool => (1 / 2 : ℝ))
+    (L := fun b : Bool => if b then (4 : ℝ) else 0) (I := (10 : ℝ)) (C := (3 : ℝ)) (T := (2 : ℝ))
+    hπ (by norm_num) (by norm_num) hmC (by norm_num) hTs
+
+/-- NEGATIVE for `loss_constitution`: in the same model, dropping the named hypothesis `hTs`
+(`tstar L C ≤ T`) by taking `T = 1 / 2` breaks full payment: the loss-`4` state has excess `1`. -/
+theorem loss_constitution_NEGATIVE :
+    ¬ ∀ ω : Bool, 0 ≤ 1 / 2 - excess (fun b : Bool => if b then (4 : ℝ) else 0) 3 ω := by
+  intro h
+  have htrue := h true
+  unfold excess at htrue
+  norm_num at htrue
+
 #print axioms LossReserve.retained
 #print axioms LossReserve.tstar_nonneg
 #print axioms LossReserve.full_iff
@@ -137,5 +176,7 @@ theorem loss_constitution [Nonempty Ω] {π L : Ω → ℝ} (hπ : ∀ ω, 0 ≤
 #print axioms LossReserve.chebyshev
 #print axioms LossReserve.cover_eps
 #print axioms LossReserve.loss_constitution
+#print axioms LossReserve.loss_constitution_witness
+#print axioms LossReserve.loss_constitution_NEGATIVE
 
 end LossReserve

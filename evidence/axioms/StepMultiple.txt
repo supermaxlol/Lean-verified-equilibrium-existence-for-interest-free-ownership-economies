@@ -2,3 +2,5 @@
 'StepMultiple.continuum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StepMultiple.opt_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StepMultiple.rates_continuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StepMultiple.continuum_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StepMultiple.continuum_without_gamma_pos_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

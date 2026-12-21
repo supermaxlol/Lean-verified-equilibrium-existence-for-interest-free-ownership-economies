@@ -998,7 +998,6 @@ theorem esc_integrated_settlement_equilibrium_witness :
     witness.2.2.2.2.1, witness.2.1,
     witness.2.2.2.2.2.2.1⟩
 
-#print axioms
-  ESCIntegratedSettlementEquilibrium.esc_integrated_settlement_equilibrium_witness
+#print axioms ESCIntegratedSettlementEquilibrium.esc_integrated_settlement_equilibrium_witness
 
 end ESCIntegratedSettlementEquilibrium

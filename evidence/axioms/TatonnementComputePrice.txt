@@ -1,4 +1,6 @@
 'TatonnementComputePrice.tatonnement_tendsto_clearing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TatonnementComputePrice.compute_price_tatonnement_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TatonnementComputePrice.calibration_not_derived_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TatonnementComputePrice.speed_band_sharp_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TatonnementComputePrice.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TatonnementComputePrice.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

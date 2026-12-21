@@ -171,12 +171,9 @@ theorem full_coordination_drop_NEGATIVE :
 
 end WelfareSelectionMultiplicityRanking
 
-#print axioms
-  WelfareSelectionMultiplicityRanking.pareto_ranked_multiplicity
-#print axioms
-  WelfareSelectionMultiplicityRanking.no_criterion_free_ranking_NEGATIVE
-#print axioms
-  WelfareSelectionMultiplicityRanking.selection_not_canonical_NEGATIVE
+#print axioms WelfareSelectionMultiplicityRanking.pareto_ranked_multiplicity
+#print axioms WelfareSelectionMultiplicityRanking.no_criterion_free_ranking_NEGATIVE
+#print axioms WelfareSelectionMultiplicityRanking.selection_not_canonical_NEGATIVE
 #print axioms WelfareSelectionMultiplicityRanking.witness_concrete
 #print axioms WelfareSelectionMultiplicityRanking.headline_witness
 #print axioms WelfareSelectionMultiplicityRanking.full_coordination_drop_NEGATIVE

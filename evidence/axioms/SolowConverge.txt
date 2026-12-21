@@ -2,3 +2,5 @@
 'SolowConverge.down' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SolowConverge.limit_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SolowConverge.converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SolowConverge.converges_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SolowConverge.converges_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

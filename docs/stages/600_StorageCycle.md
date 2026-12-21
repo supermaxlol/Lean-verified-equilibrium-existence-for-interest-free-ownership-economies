@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/StorageCycle.lean`](../../formal/StorageCycle.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 5 clean audits, no sorryAx; 1 linter warning, not errors).
+File: [`formal/StorageCycle.lean`](../../formal/StorageCycle.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 7 clean audits, no sorryAx; 1 linter warning, not errors).
 
 Removes `hcov` (in every state some project pays) from the stage-491 recurring cycle, the base of stages 507–524.
 A storage project is added (index `none` of `Option J`): it pays one in every state, no interest, with unit cost
@@ -26,3 +26,25 @@ The OPEN items above are kept as originally written. Later stages settled them a
 
 - Closed by 601, 703: storage carried through the 507/524 setup.
 - Nothing in this note stays OPEN.
+
+## Witness and NEGATIVE
+
+Witness: `storage_path_exists_unique_witness`.
+Two states, one risky project paying `![0, 2]` (joint failure in
+state `0`), one household, storage `θs = Ks = cs = 1`.
+Every hypothesis of `withStorage`/`storage_path_exists_unique` is
+checked; `withStorage`, `joint_failure_allowed`,
+`storage_path_exists_unique` and `storage_floor` are applied by name.
+
+NEGATIVE: `withStorage_hpay_drop_NEGATIVE`.
+Same parameters but the risky project pays `0` in both states,
+dropping the named hypothesis `hpay : ∀ j, ∃ s, 0 < R s j`; every
+other hypothesis is retained.
+No stage-491 economy has storage paying `1` and this project paying
+`0` everywhere, since its `hpay` field would require a paying state.
+
+Limits: one risky project, two states, one household; the witness
+path is for the constant state sequence `0`. The NEGATIVE is for
+the `withStorage` leg; it does not address `no_excess_storage`
+(which needs an equilibrium). Label unchanged: PROVED for the
+stated results, PARTIAL as programme scope per the module header.

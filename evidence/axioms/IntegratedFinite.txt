@@ -1,3 +1,4 @@
+'IntegratedFinite.issue_eq_issueRate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IntegratedFinite.Kp_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IntegratedFinite.Kp_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IntegratedFinite.Lp_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -17,3 +18,5 @@
 'IntegratedFinite.rate_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IntegratedFinite.income_exhaust' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IntegratedFinite.no_transfer_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegratedFinite.witness_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegratedFinite.exists_unique_NEGATIVE_dropping_hx0' depends on axioms: [propext, Classical.choice, Quot.sound]

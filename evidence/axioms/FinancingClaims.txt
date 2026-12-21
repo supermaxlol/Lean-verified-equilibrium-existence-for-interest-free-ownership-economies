@@ -21,3 +21,6 @@
 'FinancingClaims.run_incentive_1033' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FinancingClaims.witness_waterfall_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FinancingClaims.par_trilemma_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinancingClaims.claims_pool_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinancingClaims.claims_pool_composition_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinancingClaims.claims_pool_composition_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

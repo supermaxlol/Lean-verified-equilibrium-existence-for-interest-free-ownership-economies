@@ -2,3 +2,5 @@
 'EnvStationary.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EnvStationary.shares' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EnvStationary.ergodic_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EnvStationary.shares_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EnvStationary.shares_hgood_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -21,8 +21,7 @@ training from lineage and procedure, and attesting real execution
 environments, are OPEN.
 
 **Status: PARTIAL.** Counts 0 closed-conditional / 2
-NEGATIVE-bounded / 10 PARTIAL unchanged. No repo edit, push, merge,
-CI or publish.
+NEGATIVE-bounded / 10 PARTIAL unchanged. Merged to main; not a tagged release.
 -/
 
 namespace VerifiableAI
@@ -57,7 +56,7 @@ verifies against the canonical lineage and manifest; the silently
 substituted manifest (Stage 1922) and the unauthenticated lineage
 (Stage 1937) each fail it, so the attestation binds one lineage to
 one resulting model version. -/
-theorem trainingProcessAttestation1938_PARTIAL :
+theorem trainingProcessAttestation1938_canonical_check_PARTIAL :
     verifyTrainingAttestation canonicalTrainingRun canonicalLineage
         canonicalManifest = true ∧
     verifyTrainingAttestation canonicalTrainingRun canonicalLineage
@@ -113,7 +112,7 @@ theorem training_attestation_not_supplied_hollow :
         canonicalLineage canonicalManifest := by
   decide
 
-#print axioms VerifiableAI.trainingProcessAttestation1938_PARTIAL
+#print axioms VerifiableAI.trainingProcessAttestation1938_canonical_check_PARTIAL
 #print axioms VerifiableAI.training_attestation_not_correctness_NEGATIVE
 #print axioms VerifiableAI.witness_1938
 

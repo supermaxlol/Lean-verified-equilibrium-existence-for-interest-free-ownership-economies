@@ -386,6 +386,57 @@ theorem issue_price_not_funding (e e' : EquityIssue) (hgi : 0 < e.gi)
   rw [hcash'] at h2
   exact ⟨h1, h2, by rw [h1, h2], proceeds_le_cash e hgi hlam⟩
 
+/-- Concrete witness for `issue_clears_at_pstar`, applied by name at
+pre-issue value `3`, issue size `1`, sold fraction `1 / 2` and
+subscriber cash `2`: the no-arbitrage price is `2`, cash suffices
+since `(1 / 2) * 1 * 2 = 1 ≤ 2`, the issue clears at price `2`, and
+proceeds are `1`. -/
+theorem issue_clears_at_pstar_witness :
+    issuePrice ⟨3, 1, 1 / 2, 2⟩ = 2 ∧
+      proceeds ⟨3, 1, 1 / 2, 2⟩ = 1 := by
+  have hpstar : NoArbitrageIssue.pstar 3 1 (1 / 2) = 2 := by
+    unfold NoArbitrageIssue.pstar
+    norm_num
+  have hcash : (1 / 2 : ℝ) * 1
+      * NoArbitrageIssue.pstar 3 1 (1 / 2) ≤ 2 := by
+    rw [hpstar]
+    norm_num
+  have h := issue_clears_at_pstar ⟨3, 1, 1 / 2, 2⟩ one_pos
+    (by norm_num) (by norm_num) hcash
+  refine ⟨?_, ?_⟩
+  · rw [h.1]
+    exact hpstar
+  · unfold proceeds
+    rw [h.1]
+    show NoArbitrageIssue.pstar 3 1 (1 / 2) * ((1 / 2) * 1) = 1
+    rw [hpstar]
+    norm_num
+
+/-- NEGATIVE for `issue_clears_at_pstar`, dropping the single named
+hypothesis `hcash` (subscriber cash covers the sold fraction at
+`pstar`) in the same issue model with value `3`, issue size `1` and
+sold fraction `1 / 2`, but cash `1 / 2` instead of `2`: cash
+`1 / 2` is below `(1 / 2) * 1 * 2 = 1`, and the clearing price is
+the cash-limited `1`, not the no-arbitrage price `2`. -/
+theorem issue_clears_at_pstar_NEGATIVE :
+    ¬ ∀ e : EquityIssue, 0 < e.gi → 0 < e.lam → e.lam ≤ 1 →
+      issuePrice e = NoArbitrageIssue.pstar e.V0 e.gi e.lam ∧
+      NoArbitrageIssue.unitValue e.V0 e.gi e.lam (issuePrice e)
+        = issuePrice e ∧
+      StrategicIssuance.buyerGain e.V0 e.gi e.lam (issuePrice e) = 0 ∧
+      (e.lam = 1 → issuePrice e = e.V0 ∧
+        NoArbitrageIssue.pstar e.V0 e.gi 1 = e.V0) := by
+  intro h
+  have h1 := (h ⟨3, 1, 1 / 2, 1 / 2⟩ (show (0 : ℝ) < 1 by norm_num)
+    (show (0 : ℝ) < 1 / 2 by norm_num) (show (1 / 2 : ℝ) ≤ 1 by norm_num)).1
+  change CashLimitedIssue.cashPrice 3 1 (1 / 2) (1 / 2)
+    = NoArbitrageIssue.pstar 3 1 (1 / 2) at h1
+  unfold CashLimitedIssue.cashPrice NoArbitrageIssue.pstar at h1
+  norm_num at h1
+
+#print axioms ComputeEquityIssueClearing.issue_clears_at_pstar_witness
+#print axioms ComputeEquityIssueClearing.issue_clears_at_pstar_NEGATIVE
+
 end ComputeEquityIssueClearing
 
 #print axioms ComputeEquityIssueClearing.EquityIssue

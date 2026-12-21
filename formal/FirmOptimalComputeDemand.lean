@@ -441,6 +441,36 @@ theorem demand_unbounded_low_price (A α γ K L : ℝ) (hA : 0 < A) (hK : 0 < K)
   filter_upwards [self_mem_nhdsWithin] with p hp
   exact (hform p (mem_Ioi.mp hp)).symm
 
+/-- Concrete witness: `A = K = L = p = rent = wage = 1`,
+`α = 1 / 4`, `γ = 1 / 2`. Applies `profit_max` by name. -/
+theorem witness1169_profit_max :
+    (∀ C : ℝ, 0 ≤ C →
+      profit 1 (1 / 4) (1 / 2) 1 1 1 1 1 C ≤
+        profit 1 (1 / 4) (1 / 2) 1 1 1 1 1
+          (Cstar 1 (1 / 4) (1 / 2) 1 1 1)) ∧
+    (∀ C : ℝ, 0 ≤ C → C ≠ Cstar 1 (1 / 4) (1 / 2) 1 1 1 →
+      profit 1 (1 / 4) (1 / 2) 1 1 1 1 1 C <
+        profit 1 (1 / 4) (1 / 2) 1 1 1 1 1
+          (Cstar 1 (1 / 4) (1 / 2) 1 1 1)) :=
+  profit_max 1 (1 / 4) (1 / 2) 1 1 1 1 1
+    (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num)
+
+/-- NEGATIVE dropping the named hypothesis `hγ1` (`γ < 1`): same
+`A = K = L = p = rent = wage = 1` and `α = 1 / 4`, with
+`0 < γ` retained, but `γ = 2`. Output is then convex in compute:
+profit at `C = 10` exceeds profit at `Cstar`, so `Cstar` is not
+the global maximiser. -/
+theorem negative1169_dropping_hγ1 :
+    (¬ (2 : ℝ) < 1) ∧
+    ¬ ∀ C : ℝ, 0 ≤ C →
+      profit 1 (1 / 4) 2 1 1 1 1 1 C ≤
+        profit 1 (1 / 4) 2 1 1 1 1 1 (Cstar 1 (1 / 4) 2 1 1 1) := by
+  refine ⟨by norm_num, ?_⟩
+  intro h
+  have h10 := h 10 (by norm_num)
+  norm_num [profit, Cstar, base, ComputeAugmentedProduction.Y] at h10
+
 end FirmOptimalComputeDemand
 
 #print axioms FirmOptimalComputeDemand.base_pos
@@ -457,3 +487,5 @@ end FirmOptimalComputeDemand
 #print axioms FirmOptimalComputeDemand.theta_not_needed
 #print axioms FirmOptimalComputeDemand.demand_vanishes_high_price
 #print axioms FirmOptimalComputeDemand.demand_unbounded_low_price
+#print axioms FirmOptimalComputeDemand.witness1169_profit_max
+#print axioms FirmOptimalComputeDemand.negative1169_dropping_hγ1

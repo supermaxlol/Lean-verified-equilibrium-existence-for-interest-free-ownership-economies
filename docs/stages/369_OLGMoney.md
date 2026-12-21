@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-Lean 4.35 + Mathlib. 11 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/OLGMoney.lean`](../../formal/OLGMoney.lean).
+Lean 4.35 + Mathlib. 13 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/OLGMoney.lean`](../../formal/OLGMoney.lean).
 
 A first, narrowly scoped treatment of money inside the model. Each period a generation is born,
 lives two periods, receives `e1 > 0` when young and `e2 > 0` when old, and has utility
@@ -35,3 +35,5 @@ continuum of paths converging to the non-monetary state) and the stability of th
 steady state are not studied. There is one good, one type per generation, no production, no
 banks, credit or money creation, and the money stock is fixed. This is not a theory of
 endogenous money supply.
+
+Four tests (fix brief section 1). Witness: `witness_exists_iff` with log utility, `β = 1`, `G = 2`, `e1 = 2`, `e2 = 1`; the Samuelson condition `2⁻¹ < 2` and every hypothesis are checked, the headline gives a stationary monetary equilibrium, and `mon_eq_unique` shows it is the only one. NEGATIVE: `exists_iff_NEGATIVE` drops the named hypothesis `hγ : 0 < γ` with `γ = 0` and linear utility; the Samuelson condition still holds but lifetime utility `U s = 3 + s` has no maximiser on `s < e1`, so no monetary equilibrium exists and the equivalence fails. Composition: OPEN across stages — the file is Mathlib-only; inside the file the headline is proved from `exists_root` and `euler_of_eq`. Hollow: the equilibrium balances are obtained from the headline and compared against an arbitrary second equilibrium, not supplied.

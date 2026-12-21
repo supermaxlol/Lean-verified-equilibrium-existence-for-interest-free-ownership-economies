@@ -13,3 +13,5 @@
 'CombinedCycle.xsaving_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CombinedCycle.exaggerate_final' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CombinedCycle.xhonest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CombinedCycle.cundef_exists_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CombinedCycle.cundef_exists_hw_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

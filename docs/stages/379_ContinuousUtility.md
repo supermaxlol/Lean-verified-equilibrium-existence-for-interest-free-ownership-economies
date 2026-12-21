@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-Lean 4.35 + Mathlib. 14 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/ContinuousUtility.lean`](../../formal/ContinuousUtility.lean).
+Lean 4.35 + Mathlib. 16 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/ContinuousUtility.lean`](../../formal/ContinuousUtility.lean).
 
 Stage 372 decomposed a continuous Walras excess demand into `n` trades `x_k` (the Debreu
 decomposition) and stage 374 rationalised each trade by a monotone, quasi-concave utility
@@ -49,3 +49,5 @@ Honest limits (what this is NOT):
 * So this is a continuous-utility version of the Debreu decomposition with weak regularity, not
   the full Sonnenschein–Mantel–Debreu theorem with strictly monotone, strictly convex
   preferences. What is missing relative to that theorem is the strictness of preferences.
+
+Four tests (fix brief section 1). Witness: `witness_continuous_mantel_utility` with two goods, excess demand `z p = ![p 1, -p 0]`, `ε = 1 / 2`, `M = 1`; every hypothesis is checked, the headline is applied, and the decomposition and consumer `0`'s continuous monotone quasi-concave utility are exhibited at the unit price `![3 / 5, 4 / 5]`. NEGATIVE: `continuous_mantel_utility_NEGATIVE` drops the named hypothesis `hW` (Walras' law) with constant excess demand `![4, -3]` and `M = 4`; at `![4 / 5, 3 / 5]` each Debreu trade exhausts its budget, so their sum has value `0` there, while the excess demand has value `7 / 5`, and the decomposition fails. Composition: OPEN across stages — the file is Mathlib-only; inside the file the headline is proved from `decomp`, `optimal2`, `unique2` and `util2_continuous`. Hollow: the continuous utility and its unique maximiser are obtained from the headline for a concrete continuous Walras excess demand, not supplied.

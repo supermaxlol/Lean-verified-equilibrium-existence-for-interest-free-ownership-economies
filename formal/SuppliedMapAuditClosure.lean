@@ -319,12 +319,10 @@ end SuppliedMapAuditClosure
 #print axioms SuppliedMapAuditClosure.tenComponents_of_valid
 #print axioms SuppliedMapAuditClosure.supplied_map_not_pinned_NEGATIVE
 #print axioms SuppliedMapAuditClosure.stationary_intensity_uses_supplied_s
-#print axioms
-  SuppliedMapAuditClosure.stationary_shares_ordered_by_supplied_kappa
+#print axioms SuppliedMapAuditClosure.stationary_shares_ordered_by_supplied_kappa
 #print axioms SuppliedMapAuditClosure.share_floor_pos_on_domain
 #print axioms SuppliedMapAuditClosure.lambda_one_boundary_NEGATIVE
-#print axioms
-  SuppliedMapAuditClosure.supplied_consistency_can_be_vacuous_NEGATIVE
+#print axioms SuppliedMapAuditClosure.supplied_consistency_can_be_vacuous_NEGATIVE
 #print axioms SuppliedMapAuditClosure.witnessEconomy
 #print axioms SuppliedMapAuditClosure.witnessEconomy_valid
 #print axioms SuppliedMapAuditClosure.witness_concrete

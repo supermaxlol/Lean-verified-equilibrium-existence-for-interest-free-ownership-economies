@@ -2,7 +2,7 @@
 
 Status: PARTIAL
 
-Lean 4.35 + Mathlib. 15 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. The file repeats stage 346 in full and the stage-330/336 infimum construction (`continuum_afriat`) and Debreu's direction `e_k − p_k p` (`dirk`), and adds the results below.
+Lean 4.35 + Mathlib. 17 declarations with qualified `#print axioms` lines (15 previously audited, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings; the 2 witness/NEGATIVE declarations below are drafted and pending CI verification). The file repeats stage 346 in full and the stage-330/336 infimum construction (`continuum_afriat`) and Debreu's direction `e_k − p_k p` (`dirk`), and adds the results below.
 
 ## Results
 - `debreu_decomp`: for unit `p` with `p · z = 0` and any `A`, `z = Σ_k (A p_k + z_k)(e_k − p_k p)`. This is Debreu's decomposition of a Walras excess demand into `n` one-direction trades.
@@ -18,3 +18,9 @@ Lean 4.35 + Mathlib. 15 audited declarations, all `[propext, Classical.choice, Q
 - Utilities are defined on all of `ℝⁿ` (trades), are concave and strictly monotone; endowments are implicit (the trade is the excess demand). No boundary behaviour is claimed.
 - Constants (`K σ ≥ 14`, `μ ≤ 1/40`, `ν ≤ μσ/2`, `3ν ≤ ε`) are explicit but not sharp; `ℓ ≈ e^{−Kπ/2}` is very small for small `ε`.
 - The result is on the cap `S_ε`, not the whole simplex.
+
+## Witness and NEGATIVE (four tests, drafted pending CI)
+* Witness: `stage353_witness_debreu_assembly_cap` applies the headline `debreu_assembly_cap` to a concrete two-good instance (single unit price `![3/5, 4/5]` on the symmetric cap `ε = 1/2`, `β = 4/5`, `K = 20`, `μ = 1/40`, `ν = 1/100`, zero excess demand, `A = 1`, `M = Lz = δ0 = 0`) and concludes the family of continuous, concave, strictly monotone utilities whose optimal trades sum to the excess demand at the cap price.
+* NEGATIVE: `stage353_negative_drop_hW` drops the named hypothesis `hW : ∀ p ∈ P, dot p (z p) = 0` in the same cap model with constant excess demand `z p = ![1, 0]`, `M = 1`, `Lz = 0`, `A = 1000`, `δ0 = 1/2`: every other hypothesis holds, `dot p (z p) = 3/5 ≠ 0`, and the conclusion's decomposition component at coordinate `0` would require `1 = 16/25`, so the conclusion fails.
+* Hollow test: the witness conclusion is the utilities, optimal trades and decomposition at the stated values, not a supplied hypothesis; the NEGATIVE computes the decomposition sum at coordinate `0`.
+* Composition: OPEN. The module is Mathlib-only and repeats stage 346 and the stage-330/336 infimum construction internally; `z` must be Lipschitz, not merely continuous, and each trade is a maximiser, not shown unique. Label unchanged: PARTIAL, with the limits above.

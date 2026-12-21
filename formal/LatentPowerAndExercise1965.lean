@@ -26,7 +26,7 @@ Stage 1968, not identified with exercises.
 **Status: PARTIAL.** Distinction proved in-model on stipulated
 exercise lists; what makes a real intervention an exercise of
 a given capability is OPEN. Counts 0/2/10 unchanged.
-No repo edit, push, merge, CI or publish.
+Merged to main; not a tagged release.
 -/
 
 namespace PowerArchitecture

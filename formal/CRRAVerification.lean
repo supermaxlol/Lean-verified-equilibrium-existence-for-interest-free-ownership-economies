@@ -20,7 +20,7 @@ utility, and `tail v` is the discounted expected terminal value alone.
 So `v*` is the value of the saving problem: no plan does better (for `γ < 1` at every horizon, for `γ > 1` among plans
 meeting transversality), and the greedy plan attains it in the limit. Not claimed: for `γ > 1`, plans that violate
 transversality (the tail does not vanish) are not covered; infinitely many shock values.
-Status: draft. -/
+Status: PROVED. -/
 noncomputable section
 open scoped BigOperators
 open Set Filter Topology
@@ -186,6 +186,81 @@ theorem greedy_attains (H : Hyp γ β R p ρ) {W : ℝ} (hW : 0 < W) :
   unfold vstar hom
   exact (hc.mul_const _).div_const _
 
+/-- Witness: one shock state (`J = Unit`), `p = ρ = R = 1`,
+`γ = 1 / 2`, `β = 1 / 4` (so `κ = 1 / 4`), the constant plan
+`σ = 1 / 2`, horizon `n = 1`, wealth `W = 1`. `util_le` applied by
+name gives that the plan's one-period utility is at most `vstar` at
+`1`, showing the hypotheses of `util_le` are satisfiable. -/
+theorem util_le_witness :
+    val (1 / 2 : ℝ) (1 / 4 : ℝ) (1 : ℝ) (fun _ : Unit => (1 : ℝ))
+        (fun _ : Unit => (1 : ℝ)) (fun _ : ℝ => (0 : ℝ))
+        (fun _ : List Unit => (1 / 2 : ℝ)) 1 [] (1 : ℝ) ≤
+      vstar (1 / 2 : ℝ) (1 / 4 : ℝ) (1 : ℝ) (fun _ : Unit => (1 : ℝ))
+        (fun _ : Unit => (1 : ℝ)) (1 : ℝ) := by
+  have hHyp : Hyp (1 / 2 : ℝ) (1 / 4 : ℝ) (1 : ℝ)
+      (fun _ : Unit => (1 : ℝ)) (fun _ : Unit => (1 : ℝ)) :=
+    ⟨by norm_num, by norm_num, by norm_num, by norm_num,
+      fun _ : Unit => zero_le_one, by simp, fun _ : Unit => one_pos,
+      by norm_num [kap]⟩
+  exact util_le (J := Unit) (γ := (1 / 2 : ℝ)) (β := (1 / 4 : ℝ))
+    (R := (1 : ℝ)) (p := fun _ : Unit => (1 : ℝ))
+    (ρ := fun _ : Unit => (1 : ℝ)) (σ := fun _ : List Unit => (1 / 2 : ℝ))
+    hHyp (by norm_num)
+    (fun _ : List Unit => ⟨by norm_num, by norm_num⟩) 1 [] one_pos
+
+/-- NEGATIVE: dropping the named hypothesis `hγ1 : γ < 1` of
+`util_le`, in the same one-state model with `γ = 2` instead of
+`1 / 2` (`β = 1 / 4`, `R = p = ρ = 1`, so `Hyp` still holds with
+`κ = 1 / 4`; `σ = 1 / 2`, `n = 1`, `W = 1` retained): the one-period
+utility is `-2` while `vstar 1 = -4` (since `Astar 2 (1 / 4) = 4`),
+so the conclusion of `util_le` fails. -/
+theorem util_without_gamma_lt_one_NEGATIVE :
+    Hyp (2 : ℝ) (1 / 4 : ℝ) (1 : ℝ) (fun _ : Unit => (1 : ℝ))
+        (fun _ : Unit => (1 : ℝ)) ∧
+      (∀ h : List Unit, (fun _ : List Unit => (1 / 2 : ℝ)) h ∈
+        Ioo (0 : ℝ) (1 : ℝ)) ∧
+      ¬ (2 : ℝ) < 1 ∧
+      ¬ val (2 : ℝ) (1 / 4 : ℝ) (1 : ℝ) (fun _ : Unit => (1 : ℝ))
+          (fun _ : Unit => (1 : ℝ)) (fun _ : ℝ => (0 : ℝ))
+          (fun _ : List Unit => (1 / 2 : ℝ)) 1 [] (1 : ℝ) ≤
+        vstar (2 : ℝ) (1 / 4 : ℝ) (1 : ℝ) (fun _ : Unit => (1 : ℝ))
+          (fun _ : Unit => (1 : ℝ)) (1 : ℝ) := by
+  have hHyp : Hyp (2 : ℝ) (1 / 4 : ℝ) (1 : ℝ)
+      (fun _ : Unit => (1 : ℝ)) (fun _ : Unit => (1 : ℝ)) :=
+    ⟨by norm_num, by norm_num, by norm_num, by norm_num,
+      fun _ : Unit => zero_le_one, by simp, fun _ : Unit => one_pos,
+      by norm_num [kap]⟩
+  have hval : val (2 : ℝ) (1 / 4 : ℝ) (1 : ℝ) (fun _ : Unit => (1 : ℝ))
+        (fun _ : Unit => (1 : ℝ)) (fun _ : ℝ => (0 : ℝ))
+        (fun _ : List Unit => (1 / 2 : ℝ)) 1 [] (1 : ℝ) = -2 := by
+    simp only [val]
+    norm_num [Real.rpow_neg_one]
+  have hkap : kap (2 : ℝ) (1 / 4 : ℝ) (1 : ℝ) (fun _ : Unit => (1 : ℝ))
+      (fun _ : Unit => (1 : ℝ)) = 1 / 4 := by norm_num [kap]
+  have hsqrt : (1 / 4 : ℝ) ^ ((1 : ℝ) / 2) = 1 / 2 := by
+    rw [← Real.sqrt_eq_rpow, show (1 / 4 : ℝ) = (1 / 2) ^ 2 by norm_num,
+      Real.sqrt_sq (by norm_num)]
+  have hAstar : Astar (2 : ℝ) (1 / 4 : ℝ) = 4 := by
+    unfold Astar
+    rw [hsqrt]
+    norm_num [Real.rpow_two]
+  have hvstar : vstar (2 : ℝ) (1 / 4 : ℝ) (1 : ℝ)
+        (fun _ : Unit => (1 : ℝ)) (fun _ : Unit => (1 : ℝ)) (1 : ℝ) = -4 := by
+    show hom (2 : ℝ) (Astar (2 : ℝ)
+      (kap (2 : ℝ) (1 / 4 : ℝ) (1 : ℝ) (fun _ : Unit => (1 : ℝ))
+        (fun _ : Unit => (1 : ℝ)))) (1 : ℝ) = -4
+    unfold hom
+    rw [hkap, hAstar]
+    norm_num
+  refine ⟨hHyp, fun _ : List Unit => ⟨by norm_num, by norm_num⟩,
+    by norm_num, fun hle : val (2 : ℝ) (1 / 4 : ℝ) (1 : ℝ)
+      (fun _ : Unit => (1 : ℝ)) (fun _ : Unit => (1 : ℝ))
+      (fun _ : ℝ => (0 : ℝ)) (fun _ : List Unit => (1 / 2 : ℝ)) 1 [] (1 : ℝ) ≤
+      vstar (2 : ℝ) (1 / 4 : ℝ) (1 : ℝ) (fun _ : Unit => (1 : ℝ))
+        (fun _ : Unit => (1 : ℝ)) (1 : ℝ) => ?_⟩
+  rw [hval, hvstar] at hle
+  norm_num at hle
+
 end CRRAVerification
 
 end
@@ -195,3 +270,5 @@ end
 #print axioms CRRAVerification.util_le
 #print axioms CRRAVerification.limit_le
 #print axioms CRRAVerification.greedy_attains
+#print axioms CRRAVerification.util_le_witness
+#print axioms CRRAVerification.util_without_gamma_lt_one_NEGATIVE

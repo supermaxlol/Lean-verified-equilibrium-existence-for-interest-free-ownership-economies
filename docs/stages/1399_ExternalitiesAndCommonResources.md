@@ -13,7 +13,7 @@ each pay total, pro-rata rewards larger stake
 input, more of non-binding input leaves it unchanged
 (`EnergyAllocation.q_le`, `more_energy_useless`, 815) —
 grep-verified in `formal/`. stage integrated in v2.32 only; not
-integrated, no repo edits or commits. Neighbours 1397,
+integrated. Neighbours 1397,
 1398, 1400, 1401 prose-cited only, not imported.
 
 ## Model
@@ -125,7 +125,7 @@ import weight of `TaxRedistribution`/`GovernanceWelfare`,
 `norm_num` unfolding witness projections and max in
 congestion excess, tuple indices in headline,
 `noncomputable section` placement.
-Audit: 947 lines, 39 declarations, 39 qualified
+Audit: 967 lines, 40 declarations, 40 qualified
 `#print axioms`, fields one per line, clean token audit
 (no sorry/admit, no lambda, no tool mentions).
 
@@ -138,3 +138,10 @@ Audit: 947 lines, 39 declarations, 39 qualified
   count as this witness.
 - Label stays PARTIAL. OPEN gaps stay as stated above.
 Composition OPEN: `cited_externality_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.
+
+Backfill check (2026-12-21): witness/NEGATIVE pair already present
+in formal — `headline_witness` applies the headline theorem by
+name at `witnessSystem`, with `zero_levy_NEGATIVE`, `overharvest_NEGATIVE`, `congestion_NEGATIVE`, `weak_enforcement_NEGATIVE` (4 NEGATIVEs).
+No formal edit made in this round. Label PARTIAL aligns formal
+and note; not upgraded. Not compiled locally in this round;
+no compile claim — CI/lane verdict remains the check.

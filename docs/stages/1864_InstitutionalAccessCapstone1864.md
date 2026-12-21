@@ -98,3 +98,5 @@ single common path). Author: Shehzad Ahmed.
     index-based stage 1864 topic replaced by recovered-plan Phase G
     objective for stage 1864 (governing plan + remap); label PARTIAL
     retained, no label upgrade. Baseline 2026-12-19.
+
+Correction (fix brief): Headline conjunction over separate canonical objects. No joint state. Several claimed legs absent. Feedback internalisation OPEN.

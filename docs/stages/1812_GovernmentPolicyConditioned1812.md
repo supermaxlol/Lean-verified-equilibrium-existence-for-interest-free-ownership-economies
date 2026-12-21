@@ -59,3 +59,5 @@ distributional state. Evidence and accounting integrity
 do not establish factual or representational adequacy
 for compliance, collection, upkeep, exemption,
 surcharge, shock, erosion or distribution.
+
+Correction (fix brief): Public balance zero only at witness policy. No equilibrium proved. Fiscal bridge is separate theorem, not headline conjunct.

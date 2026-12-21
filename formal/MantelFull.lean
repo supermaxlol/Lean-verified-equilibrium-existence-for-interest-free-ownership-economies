@@ -250,6 +250,109 @@ theorem mantel_full (Z : (S → ℝ) → S → ℝ) (P : Set (S → ℝ)) (ε B 
     ⟨decomposition Z _ p (hu p hp) (hW p hp), fun k => xd_budget Z _ k p (hu p hp),
       fun k => (rationalize Z P ε B hε hB0 hu hpos hB k p hp).2⟩⟩
 
+/-- Non-vacuity witness for `mantel_full`: two goods, the price set
+`P = {![3 / 5, 4 / 5]}` with `ε = 1 / 2`, and constant excess demand
+`![4, -3]` bounded by `B = 4` and obeying Walras' law at the price in
+`P`. Every hypothesis holds and the headline is applied. -/
+theorem mantel_full_witness :
+    (0 < (1 / 2 : ℝ)) ∧ (0 ≤ (4 : ℝ)) ∧
+    (∀ p ∈ ({![3 / 5, 4 / 5]} : Set (Fin 2 → ℝ)), ∑ s, p s ^ 2 = 1) ∧
+    (∀ p ∈ ({![3 / 5, 4 / 5]} : Set (Fin 2 → ℝ)), ∀ s, (1 / 2 : ℝ) ≤ p s) ∧
+    (∀ p ∈ ({![3 / 5, 4 / 5]} : Set (Fin 2 → ℝ)), ∀ s,
+      |(fun _ => (![4, -3] : Fin 2 → ℝ)) p s| ≤ 4) ∧
+    (∀ p ∈ ({![3 / 5, 4 / 5]} : Set (Fin 2 → ℝ)),
+      ∑ s, p s * (fun _ => (![4, -3] : Fin 2 → ℝ)) p s = 0) ∧
+    ∃ x : Fin 2 → (Fin 2 → ℝ) → Fin 2 → ℝ,
+      ∀ p ∈ ({![3 / 5, 4 / 5]} : Set (Fin 2 → ℝ)),
+        (∀ s, ∑ k, x k p s = (![4, -3] : Fin 2 → ℝ) s) ∧
+        (∀ k, dot p (x k p) = 0) ∧
+        (∀ k y, dot p y ≤ 0 →
+          u ({![3 / 5, 4 / 5]} : Set (Fin 2 → ℝ)) k y ≤
+            u ({![3 / 5, 4 / 5]} : Set (Fin 2 → ℝ)) k (x k p)) := by
+  have hu : ∀ p ∈ ({![3 / 5, 4 / 5]} : Set (Fin 2 → ℝ)),
+      ∑ s, p s ^ 2 = 1 := by
+    intro p hp
+    rw [Set.mem_singleton_iff] at hp
+    subst hp
+    simp [Fin.sum_univ_two]
+    norm_num
+  have hpos : ∀ p ∈ ({![3 / 5, 4 / 5]} : Set (Fin 2 → ℝ)),
+      ∀ s, (1 / 2 : ℝ) ≤ p s := by
+    intro p hp s
+    rw [Set.mem_singleton_iff] at hp
+    subst hp
+    fin_cases s <;> norm_num
+  have hB : ∀ p ∈ ({![3 / 5, 4 / 5]} : Set (Fin 2 → ℝ)), ∀ s,
+      |(fun _ => (![4, -3] : Fin 2 → ℝ)) p s| ≤ 4 := by
+    intro p _ s
+    fin_cases s <;> norm_num
+  have hW : ∀ p ∈ ({![3 / 5, 4 / 5]} : Set (Fin 2 → ℝ)),
+      ∑ s, p s * (fun _ => (![4, -3] : Fin 2 → ℝ)) p s = 0 := by
+    intro p hp
+    rw [Set.mem_singleton_iff] at hp
+    subst hp
+    simp [Fin.sum_univ_two]
+    norm_num
+  exact ⟨by norm_num, by norm_num, hu, hpos, hB, hW,
+    mantel_full (fun _ => ![4, -3]) {![3 / 5, 4 / 5]} (1 / 2) 4
+      (by norm_num) (by norm_num) hu hpos hB hW⟩
+
+/-- NEGATIVE for `mantel_full`, dropping the named Walras hypothesis
+`hW`. Same price set, `ε` and bound, but constant excess demand
+`![1, 0]`, whose value at the price in `P` is `3 / 5 ≠ 0`. No trades
+can meet the conclusion: budget-balanced trades sum to a
+budget-balanced aggregate, so Walras' law is necessary, not a
+convenience. Every other hypothesis still holds. -/
+theorem mantel_full_NEGATIVE :
+    (0 < (1 / 2 : ℝ)) ∧ (0 ≤ (4 : ℝ)) ∧
+    (∀ p ∈ ({![3 / 5, 4 / 5]} : Set (Fin 2 → ℝ)), ∑ s, p s ^ 2 = 1) ∧
+    (∀ p ∈ ({![3 / 5, 4 / 5]} : Set (Fin 2 → ℝ)), ∀ s, (1 / 2 : ℝ) ≤ p s) ∧
+    (∀ p ∈ ({![3 / 5, 4 / 5]} : Set (Fin 2 → ℝ)), ∀ s,
+      |(fun _ => (![1, 0] : Fin 2 → ℝ)) p s| ≤ 4) ∧
+    ¬ (∀ p ∈ ({![3 / 5, 4 / 5]} : Set (Fin 2 → ℝ)),
+      ∑ s, p s * (fun _ => (![1, 0] : Fin 2 → ℝ)) p s = 0) ∧
+    ¬ ∃ x : Fin 2 → (Fin 2 → ℝ) → Fin 2 → ℝ,
+      ∀ p ∈ ({![3 / 5, 4 / 5]} : Set (Fin 2 → ℝ)),
+        (∀ s, ∑ k, x k p s = (![1, 0] : Fin 2 → ℝ) s) ∧
+        (∀ k, dot p (x k p) = 0) ∧
+        (∀ k y, dot p y ≤ 0 →
+          u ({![3 / 5, 4 / 5]} : Set (Fin 2 → ℝ)) k y ≤
+            u ({![3 / 5, 4 / 5]} : Set (Fin 2 → ℝ)) k (x k p)) := by
+  have hu : ∀ p ∈ ({![3 / 5, 4 / 5]} : Set (Fin 2 → ℝ)),
+      ∑ s, p s ^ 2 = 1 := by
+    intro p hp
+    rw [Set.mem_singleton_iff] at hp
+    subst hp
+    simp [Fin.sum_univ_two]
+    norm_num
+  have hpos : ∀ p ∈ ({![3 / 5, 4 / 5]} : Set (Fin 2 → ℝ)),
+      ∀ s, (1 / 2 : ℝ) ≤ p s := by
+    intro p hp s
+    rw [Set.mem_singleton_iff] at hp
+    subst hp
+    fin_cases s <;> norm_num
+  have hB : ∀ p ∈ ({![3 / 5, 4 / 5]} : Set (Fin 2 → ℝ)), ∀ s,
+      |(fun _ => (![1, 0] : Fin 2 → ℝ)) p s| ≤ 4 := by
+    intro p _ s
+    fin_cases s <;> norm_num
+  refine ⟨by norm_num, by norm_num, hu, hpos, hB, ?_, ?_⟩
+  · intro h
+    have hsum := h (![3 / 5, 4 / 5]) (by simp)
+    simp [Fin.sum_univ_two] at hsum
+  · rintro ⟨x, hx⟩
+    obtain ⟨hagg, hbud, -⟩ := hx (![3 / 5, 4 / 5]) (by simp)
+    have hdot : ∑ s, (![3 / 5, 4 / 5] : Fin 2 → ℝ) s
+        * (![1, 0] : Fin 2 → ℝ) s = 0 := by
+      have e : ∀ s, (![3 / 5, 4 / 5] : Fin 2 → ℝ) s
+            * (![1, 0] : Fin 2 → ℝ) s
+          = ∑ k, (![3 / 5, 4 / 5] : Fin 2 → ℝ) s
+            * x k (![3 / 5, 4 / 5]) s := by
+        intro s
+        rw [← hagg s, Finset.mul_sum]
+      rw [Finset.sum_congr rfl (fun s _ => e s), Finset.sum_comm]
+      exact Finset.sum_eq_zero (fun k _ => hbud k)
+    simp [Fin.sum_univ_two] at hdot
+
 end MantelFull
 
 end
@@ -266,3 +369,5 @@ end
 #print axioms MantelFull.u_mono
 #print axioms MantelFull.u_quasiconcave
 #print axioms MantelFull.mantel_full
+#print axioms MantelFull.mantel_full_witness
+#print axioms MantelFull.mantel_full_NEGATIVE

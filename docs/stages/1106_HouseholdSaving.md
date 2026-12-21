@@ -1,8 +1,8 @@
 # Stage 1106: HouseholdSaving (saving from household choice at the stationary state)
 
-File: [`formal/HouseholdSaving.lean`](../../formal/HouseholdSaving.lean) (7 audited declarations; imports `IntegratedStationary`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/HouseholdSaving.lean`](../../formal/HouseholdSaving.lean) (7 audited declarations; imports `IntegratedStationary`). Not compiled in this backfill round; no CI verdict in evidence. Witness and NEGATIVE already present, so no formal change in this round.
 
-Status: **PROVED**. Stationary state only. Transition saving and household shares remain restricted.
+Status: **PROVED** retained and flagged as a label mismatch: the formal header carries no explicit status label, so this note label is unmatched in the header and is not upgraded. Stationary state only. Transition saving and household shares remain restricted.
 
 **Results.**
 

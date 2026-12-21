@@ -123,6 +123,52 @@ theorem reached_uniform_iff (γ lam : ℝ) (κ ss : I → ℝ) (hγ : 0 < γ) (h
   · intro hc i
     exact ManySaverUnequal.uniform γ lam κ ss hγ hl0 hl1 hκ hss hf hc i
 
+/-- Concrete witness for `possible_rest`, applied by name at `γ = 1`,
+`λ = 0` with two households and the equal split `fun _ => 1 / 2`, which
+is possible since the floor there is `1 / 4`. Some nonnegative saving
+fractions rest at the equal split. -/
+theorem possible_rest_witness :
+    ∃ κ : Fin 2 → ℝ, (∀ i, 0 ≤ κ i) ∧
+      stepK 1 0 κ (fun _ : Fin 2 => (1 / 2 : ℝ)) =
+        fun _ : Fin 2 => (1 / 2 : ℝ) := by
+  have hsum : (∑ _i : Fin 2, (1 / 2 : ℝ)) = 1 := by
+    rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+    norm_num
+  have hpos : Possible (I := Fin 2) 1 0 (fun _ : Fin 2 => (1 / 2 : ℝ)) := by
+    refine ⟨⟨fun _i => by norm_num, hsum⟩, fun i => ?_⟩
+    show cc (Fin 2) 1 0 / (1 + 1) ≤ 1 / 2
+    unfold cc
+    rw [Fintype.card_fin]
+    norm_num
+  exact possible_rest 1 0 _ (by norm_num) (by norm_num) (by norm_num) hpos
+
+/-- NEGATIVE for `possible_rest`, dropping the single named hypothesis
+`hs` (the split is possible) in the same model `γ = 1`, `λ = 0` with two
+households. The split `![(1 : ℝ), 0]` is on the simplex but household `1` is
+below the floor `1 / 4`, so it is not possible, and no nonnegative
+saving fractions rest there: a resting split would be possible by
+`rest_possible`. Every other hypothesis of `possible_rest` holds. -/
+theorem possible_rest_NEGATIVE :
+    ¬ Possible (I := Fin 2) 1 0 ![(1 : ℝ), 0] ∧
+      ¬ ∃ κ : Fin 2 → ℝ, (∀ i, 0 ≤ κ i) ∧ stepK 1 0 κ ![(1 : ℝ), 0] = ![(1 : ℝ), 0] := by
+  have hfloor : ∀ s : Fin 2 → ℝ, Possible (I := Fin 2) 1 0 s →
+      cc (Fin 2) 1 0 / (1 + 1) ≤ s 1 := fun s hs => hs.2 1
+  have hnot : ¬ Possible (I := Fin 2) 1 0 ![(1 : ℝ), 0] := by
+    intro hp
+    have h1 := hfloor ![(1 : ℝ), 0] hp
+    unfold cc at h1
+    rw [Fintype.card_fin] at h1
+    norm_num at h1
+  refine ⟨hnot, fun h => ?_⟩
+  obtain ⟨κ, hκ, hf⟩ := h
+  have hs0 : ∀ i : Fin 2, 0 ≤ ![(1 : ℝ), 0] i := by
+    intro i
+    fin_cases i
+    · norm_num
+    · norm_num
+  have hs : Simplex ![(1 : ℝ), 0] := ⟨hs0, by norm_num [Fin.sum_univ_two]⟩
+  exact hnot (rest_possible 1 0 κ ![(1 : ℝ), 0] (by norm_num) (by norm_num) hκ hs hf)
+
 end ReachableSplits
 
 #print axioms ReachableSplits.issue_possible
@@ -132,3 +178,5 @@ end ReachableSplits
 #print axioms ReachableSplits.possible_rest
 #print axioms ReachableSplits.possible_not_single
 #print axioms ReachableSplits.reached_uniform_iff
+#print axioms ReachableSplits.possible_rest_witness
+#print axioms ReachableSplits.possible_rest_NEGATIVE

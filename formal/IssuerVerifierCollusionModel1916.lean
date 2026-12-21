@@ -26,7 +26,7 @@ this view discipline (timing, issuance tagging) is Stage 1917 and
 OPEN.
 
 **Status: PARTIAL (conditional crypto).** Counts 0/2/10 unchanged.
-No repo edit, push, merge, CI or publish.
+Merged to main; not a tagged release.
 -/
 
 namespace CrossInstitutionPrivacy
@@ -130,7 +130,7 @@ theorem collusion_not_supplied_hollow :
 permitted views determines neither identity attributes nor secret,
 status reports no context, and the global/phone-home designs are
 the named correlation counterexamples. -/
-theorem issuerVerifierCollusionModel1916_PARTIAL :
+theorem issuerVerifierCollusionModel1916_canonical_check_PARTIAL :
     joinedView witnessCred canonicalGateContext witnessSnapshot 42
           registryRel
         = joinedView
@@ -142,7 +142,7 @@ theorem issuerVerifierCollusionModel1916_PARTIAL :
       phoneHome canonicalGateContext witnessCred = ⟨21, 12345, 7⟩ :=
   ⟨by decide, witness_1913.1, collusion_channel_NEGATIVE.2.2.1⟩
 
-#print axioms CrossInstitutionPrivacy.issuerVerifierCollusionModel1916_PARTIAL
+#print axioms CrossInstitutionPrivacy.issuerVerifierCollusionModel1916_canonical_check_PARTIAL
 #print axioms CrossInstitutionPrivacy.collusion_channel_NEGATIVE
 #print axioms CrossInstitutionPrivacy.witness_1916
 

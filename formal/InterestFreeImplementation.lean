@@ -205,6 +205,41 @@ theorem spans_of_indep (D : J → S → ℝ) (hcard : Fintype.card J = Fintype.c
   obtain ⟨θ, hθ⟩ := hsurj z
   exact ⟨θ, hθ⟩
 
+/-- Witness for `budget_eq`: two states, state prices `1/2` and `1/3`,
+endowment `![2, 3]`, and the two Arrow claims, which span by `arrow_spans`.
+The headline gives equality of the contract and Arrow-Debreu budget sets. -/
+theorem budget_eq_witness :
+    Spans (arrow : Fin 2 → Fin 2 → ℝ) ∧
+      Abudget (![1 / 2, 1 / 3] : Fin 2 → ℝ) (arrow : Fin 2 → Fin 2 → ℝ)
+          (![2, 3] : Fin 2 → ℝ) =
+        ADbudget (![1 / 2, 1 / 3] : Fin 2 → ℝ) (![2, 3] : Fin 2 → ℝ) :=
+  ⟨arrow_spans, budget_eq _ _ _ arrow_spans⟩
+
+/-- NEGATIVE for `budget_eq` without the named hypothesis `hD : Spans D`:
+with only the zero claim, at the same prices and zero endowment, the
+Arrow-Debreu budget contains `![1, -2]` (value `-1/6`) while the contract
+budget contains only the endowment, so the budget sets differ. -/
+theorem budget_eq_NEGATIVE_without_hD :
+    ¬ Spans (fun _ _ : Fin 2 => (0 : ℝ)) ∧
+      Abudget (![1 / 2, 1 / 3] : Fin 2 → ℝ) (fun _ _ : Fin 2 => (0 : ℝ))
+          (![0, 0] : Fin 2 → ℝ) ≠
+        ADbudget (![1 / 2, 1 / 3] : Fin 2 → ℝ) (![0, 0] : Fin 2 → ℝ) := by
+  constructor
+  · intro hD
+    obtain ⟨θ, hθ⟩ := hD ![1, 0]
+    have h0 := congrFun hθ 0
+    norm_num [pay, Fin.sum_univ_two] at h0
+  · intro h
+    have hx : (![1, -2] : Fin 2 → ℝ) ∈
+        ADbudget (![1 / 2, 1 / 3] : Fin 2 → ℝ) (![0, 0] : Fin 2 → ℝ) := by
+      show val (![1 / 2, 1 / 3] : Fin 2 → ℝ) (![1, -2] : Fin 2 → ℝ) ≤
+        val (![1 / 2, 1 / 3] : Fin 2 → ℝ) (![0, 0] : Fin 2 → ℝ)
+      norm_num [val, Fin.sum_univ_two]
+    rw [← h] at hx
+    obtain ⟨θ, hxθ, -⟩ := hx
+    have h0 := congrFun hxθ 0
+    norm_num [pay, Fin.sum_univ_two] at h0
+
 end InterestFreeImpl
 
 end
@@ -223,3 +258,5 @@ end
 #print axioms InterestFreeImpl.arrow_indep
 #print axioms InterestFreeImpl.arrow_nonneg
 #print axioms InterestFreeImpl.spans_of_indep
+#print axioms InterestFreeImpl.budget_eq_witness
+#print axioms InterestFreeImpl.budget_eq_NEGATIVE_without_hD

@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/EffortCycle.lean`](../../formal/EffortCycle.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx).
+File: [`formal/EffortCycle.lean`](../../formal/EffortCycle.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 6 clean audits, no sorryAx).
 
 Label: **proved**, under the assumptions below.
 
@@ -20,3 +20,7 @@ the pay contract. Here the recurring economy of stage 497 runs on the owners' pa
 (v) `effort_bound`: the bound on total savings with managers' effort.
 
 Limits: managers consume their pay outside the household sector; otherwise as in stages 495 and 497.
+## Witness/NEGATIVE backfill
+- `effort_cycle_witness`: stage-491 `EndogenousCycle.witnessEconomy` (two states/issues, one household), `κ = m = 1`, `z = 1/2`, `γ = 1`, initial savings `4`, constant realised state `0`; all hypotheses checked and `effort_cycle` applied.
+- `effort_cycle_NEGATIVE`: same model with named hypothesis `hS0` dropped at initial savings `-4`; the conclusion's positivity clause already fails at `t = 0`.
+- Composition: `effort_cycle` composes stage-497 `vpath_exists_unique` on the `withEffort` owners' payoffs from stage 495. Managers consuming pay outside the household sector remains a limit as above.

@@ -1,6 +1,6 @@
 # Stage 1033: ReserveExit (protection reserves with exit at net asset value)
 
-File: [`formal/ReserveExit.lean`](../../formal/ReserveExit.lean) (14 audited declarations; imports Mathlib, `LossReserve`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/ReserveExit.lean`](../../formal/ReserveExit.lean) (16 audited declarations; imports Mathlib, `LossReserve`). Backfill status: **not compiled** in this round; no CI verdict in evidence for the added declarations.
 
 Stage 689 (`Reserves`) carried a protection reserve across dates. Stage 818 (`LossReserve`) derived
 the least reserve target from the loss law, and Stage 829 (`ReserveChoice`) showed that a reserve
@@ -47,6 +47,12 @@ least target `tstar ℓ 0` (`LossReserve.full_iff`). At `ē = 0` the bound is St
 * `drains`: without restoring, a steady exit share `e ∈ (0, 1]` with no losses and productive
   assets `K > 0` drains the cash. `cash_closed`: `c_t + K = (1 - e)^t (c_0 + K)`. Some date's
   exits then exceed the cash.
+
+**Backfill.** `witness_1033` applies `guarantee` by name at `ē = 1/5`, `ℓ̄ = 1/20`,
+`ρ = 6/25`. `negative_1033_drop_hρ` drops the named hypothesis `hρ : rstar eb ℓb ≤ ρ` at
+`ρ = 1/10`: the boundary date is not honoured (`sharp`). Qualified `#print axioms` added for
+both; not compiled, no CI verdict in evidence. Label aligned with the formal header
+(**PROVED**, run **NEGATIVE**); no mismatch, no upgrade.
 
 Status: **PROVED** for the claims above (the run is a **NEGATIVE** result for reserves below
 `ρ*`).

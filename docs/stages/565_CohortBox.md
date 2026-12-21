@@ -20,3 +20,5 @@ this stage takes the normal form as its definition), reads for `t = 1..N`, with 
 So for `e` in a bounded range all solutions lie in one compact box inside `(0, ∞)^N`: the compactness input of stage
 564 (ii). Status: PROVED for the normal form. Stage 569 (`CohortNormalForm.box`) transfers the box to stage 364's
 equilibria; the derivative step is stages 566 and 570.
+
+Witness/NEGATIVE backfill: `lower_box_witness` applies `lower_box`/`le_M` to one household, weight `2`, patience `1`, `p = 2`, no issuance, constant path `1` checked to solve the system. `le_M_NEGATIVE` drops the solution hypothesis (`hf`): path jumping to `3` escapes the upper box. Label unchanged: PROVED for the normal form.

@@ -84,6 +84,38 @@ theorem trade_exists (hκ0 : 0 < κ) (hκ1 : κ < 1) (hρ0 : 0 ≤ ρ) (hρ1 : �
   · intro h
     exact ⟨v, le_rfl, reserve_safe hκ0 hκ1 hρ0 hρ1 h hF⟩
 
+/-! ### Concrete witness and NEGATIVE (backfill) -/
+
+/-- Witness: headline `trade_exists` (vi) applied by name. Claims share
+`κ = 1 / 2`, inflow `I = 4`, payout share `ρ = 1 / 2`, tranche dividend
+`d = 2` (new steady fund `8`), starting balance `B₀ = 10`, reserve target
+`T = 4` and seller value `v = 3`: an acceptable reserve-safe price exists
+exactly when `3 ≤ 10 - 4`. -/
+theorem witness_803 :
+    (∃ P : ℝ, (3 : ℝ) ≤ P ∧ ∀ n : ℕ,
+      (4 : ℝ) ≤ path (1 / 2 : ℝ) ((4 : ℝ) + 2) (1 / 2 : ℝ) ((10 : ℝ) - P) n) ↔
+      (3 : ℝ) ≤ (10 : ℝ) - 4 := by
+  refine trade_exists (κ := 1 / 2) (I := 4) (ρ := 1 / 2) (d := 2) (B₀ := 10)
+    (T := 4) (v := 3) (by norm_num) (by norm_num) (by norm_num) (by norm_num) ?_
+  rw [show fund (1 / 2 : ℝ) ((4 : ℝ) + 2) (1 / 2 : ℝ) = 8 by
+    norm_num [SustainablePayout.fund]]
+  norm_num
+
+/-- NEGATIVE: same model (`κ = 1 / 2`, `I = 4`, `ρ = 1 / 2`, `d = 2`,
+`B₀ = 10`, `T = 4`), but the price is `P = 9`, dropping `reserve_safe`'s
+named hypothesis `hP` (`P ≤ B₀ - T`, here `9 ≤ 6` fails). The fund is
+already below target at date `0`: `path … 0 = 10 - 9 = 1 < 4`. -/
+theorem negative_803_drop_hP :
+    ¬ ∀ κ I ρ d B₀ P T : ℝ, 0 < κ → κ < 1 → 0 ≤ ρ → ρ ≤ 1 →
+      T ≤ fund κ (I + d) ρ → ∀ n : ℕ, T ≤ path κ (I + d) ρ (B₀ - P) n := by
+  intro h
+  have h1 := h (1 / 2) 4 (1 / 2) 2 10 9 4 (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num [fund]) 0
+  simp only [path] at h1
+  norm_num at h1
+
+#print axioms TrancheContract.witness_803
+#print axioms TrancheContract.negative_803_drop_hP
 #print axioms TrancheContract.path_between
 #print axioms TrancheContract.reserve_safe
 #print axioms TrancheContract.reserve_sharp

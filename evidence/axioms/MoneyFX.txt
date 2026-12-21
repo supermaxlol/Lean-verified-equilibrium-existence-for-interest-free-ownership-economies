@@ -4,3 +4,5 @@
 'MoneyFX.price_level' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MoneyFX.nominal_fx' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MoneyFX.neutral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MoneyFX.fiat_worthless_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MoneyFX.fiat_worthless_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

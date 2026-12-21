@@ -3,7 +3,15 @@
 'DynamicOperatorMarketClearing.operator_budget_path' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DynamicOperatorMarketClearing.capacity_path' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DynamicOperatorMarketClearing.net_eq_rent' depends on axioms: [propext, Classical.choice, Quot.sound]
-'DynamicOperatorMarketClearing.exists_path_of_per_date_dispatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DynamicOperatorMarketClearing.exists_path_of_per_date_dispatch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'DynamicOperatorMarketClearing.stationary_equilibrium_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DynamicOperatorMarketClearing.clearing_not_reproduction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DynamicOperatorMarketClearing.price_cannot_create_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DynamicOperatorMarketClearing.stationary_equilibrium_exists_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DynamicOperatorMarketClearing.stationary_equilibrium_exists_NEGATIVE_dropping_hclear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

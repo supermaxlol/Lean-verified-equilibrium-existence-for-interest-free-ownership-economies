@@ -7,3 +7,5 @@
 'Pooling.var_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Pooling.chebyshev' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Pooling.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pooling.mean_floor_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pooling.mean_floor_NEGATIVE_without_hcover' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -101,6 +101,16 @@ Stage 1110 (`MarkovStationary.Law`), Stage 808 (`own_shortfall_zero`,
 `own_no_default`, `public_cost_pos_iff`), Stage B3
 (`distributions_only_free`).
 
+**Strict witness/NEGATIVE (backfill, not compiled in this round; no
+CI verdict in evidence).** `headline_witness` applies
+`implication_chain` by name at cash `3` on histories starting in
+state `0` and `1` otherwise, `cashS = ![3, 1]` and the uniform law
+on `Fin 2`, with pathwise solvency supplied, giving law solvency,
+expected solvency and zero insolvent mass. `hμ_drop_NEGATIVE` keeps
+that cash and `cashS` and drops the named hypothesis `hμ`
+(`MarkovStationary.Law μ`) at `μ = ![-1, 2]`; law solvency still
+holds but expected solvency fails.
+
 **Status: PARTIAL.** The quantifier separation, reserve sizing and
 default-mass equivalence are proved for finite shock states and
 supplied flows. Almost-sure ruin is explicitly open (it needs a measure
@@ -627,6 +637,87 @@ theorem degenerate_recovers (μ : S → ℝ) (hμ : MarkovStationary.Law μ)
       intro s _
       simp [hc]
 
+/-- **Strict witness.** The headline `implication_chain` applied by
+name at cash `3` on histories starting in state `0` and `1`
+otherwise, `cashS = ![3, 1]` and the uniform law on `Fin 2`:
+pathwise solvency gives law solvency, expected solvency and zero
+insolvent mass. -/
+theorem headline_witness :
+    PathwiseSolvent (fun (h : ℕ → Fin 2) (_ : ℕ) =>
+        if h 0 = 0 then (3 : ℝ) else 1) ∧
+    LawSolvent (![1 / 2, 1 / 2] : Fin 2 → ℝ) (![3, 1] : Fin 2 → ℝ) ∧
+    ExpectedSolvent (![1 / 2, 1 / 2] : Fin 2 → ℝ)
+      (![3, 1] : Fin 2 → ℝ) ∧
+    insolventMass (![1 / 2, 1 / 2] : Fin 2 → ℝ)
+      (![3, 1] : Fin 2 → ℝ) = 0 := by
+  have hpath : PathwiseSolvent (fun (h : ℕ → Fin 2) (_ : ℕ) =>
+      if h 0 = 0 then (3 : ℝ) else 1) := by
+    intro h _t
+    show 0 ≤ (if h 0 = 0 then (3 : ℝ) else 1)
+    have hcases : (if h 0 = 0 then (3 : ℝ) else 1) = 3 ∨
+        (if h 0 = 0 then (3 : ℝ) else 1) = 1 := by
+      split
+      · exact Or.inl rfl
+      · exact Or.inr rfl
+    rcases hcases with hcase | hcase
+    · rw [hcase]
+      norm_num
+    · rw [hcase]
+      norm_num
+  have hlink : ∀ s : Fin 2, ∃ (h : ℕ → Fin 2) (t : ℕ),
+      (![3, 1] : Fin 2 → ℝ) s
+        = (fun (h : ℕ → Fin 2) (_ : ℕ) =>
+            if h 0 = 0 then (3 : ℝ) else 1) h t := by
+    intro s
+    fin_cases s
+    · exact ⟨fun _ => 0, 0, by norm_num⟩
+    · exact ⟨fun _ => 1, 0, by norm_num⟩
+  have hμ : MarkovStationary.Law (![1 / 2, 1 / 2] : Fin 2 → ℝ) :=
+    ⟨fun s => by
+      fin_cases s
+      · norm_num
+      · norm_num,
+     by norm_num [Fin.sum_univ_two]⟩
+  have hchain := implication_chain
+    (fun (h : ℕ → Fin 2) (_ : ℕ) => if h 0 = 0 then (3 : ℝ) else 1)
+    (![3, 1] : Fin 2 → ℝ) hlink (![1 / 2, 1 / 2] : Fin 2 → ℝ) hμ
+  exact ⟨hpath, hchain.1 hpath, hchain.2.1 (hchain.1 hpath),
+    hchain.2.2 (hchain.1 hpath)⟩
+
+/-- **Strict NEGATIVE.** Same cash and `cashS = ![3, 1]` as
+`headline_witness`, dropping the single named hypothesis `hμ`
+(`MarkovStationary.Law μ`) at `μ = ![-1, 2]`: pathwise and law
+solvency still hold, but `μ` is not a law and expected solvency
+fails (expected cash `-1`). -/
+theorem hμ_drop_NEGATIVE :
+    PathwiseSolvent (fun (h : ℕ → Fin 2) (_ : ℕ) =>
+        if h 0 = 0 then (3 : ℝ) else 1) ∧
+    LawSolvent (![-1, 2] : Fin 2 → ℝ) (![3, 1] : Fin 2 → ℝ) ∧
+    ¬ MarkovStationary.Law (![-1, 2] : Fin 2 → ℝ) ∧
+    ¬ ExpectedSolvent (![-1, 2] : Fin 2 → ℝ)
+      (![3, 1] : Fin 2 → ℝ) := by
+  refine ⟨?_, ?_, fun hμ => ?_, ?_⟩
+  · intro h _t
+    show 0 ≤ (if h 0 = 0 then (3 : ℝ) else 1)
+    have hcases : (if h 0 = 0 then (3 : ℝ) else 1) = 3 ∨
+        (if h 0 = 0 then (3 : ℝ) else 1) = 1 := by
+      split
+      · exact Or.inl rfl
+      · exact Or.inr rfl
+    rcases hcases with hcase | hcase
+    · rw [hcase]
+      norm_num
+    · rw [hcase]
+      norm_num
+  · intro s _hs
+    fin_cases s
+    · norm_num
+    · norm_num
+  · have h0 := hμ.1 0
+    norm_num at h0
+  · intro hexp
+    norm_num [ExpectedSolvent, Fin.sum_univ_two] at hexp
+
 #print axioms StochasticComputeSolvency.implication_chain
 #print axioms StochasticComputeSolvency.expected_solvent_one_step
 #print axioms StochasticComputeSolvency.reserve_sizing_worst_run
@@ -641,5 +732,7 @@ theorem degenerate_recovers (μ : S → ℝ) (hμ : MarkovStationary.Law μ)
 #print axioms StochasticComputeSolvency.law_solvent_not_pathwise
 #print axioms StochasticComputeSolvency.persistent_shortfall_any_quantifier
 #print axioms StochasticComputeSolvency.degenerate_recovers
+#print axioms StochasticComputeSolvency.headline_witness
+#print axioms StochasticComputeSolvency.hμ_drop_NEGATIVE
 
 end StochasticComputeSolvency

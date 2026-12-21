@@ -1,17 +1,7 @@
-'UniquenessMultiplicityDichotomy.canonical_tuple_multiplicity' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'UniquenessMultiplicityDichotomy.conditional_economic_uniqueness' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'UniquenessMultiplicityDichotomy.multiplicity_two_equilibria_ranked' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'UniquenessMultiplicityDichotomy.full_sale_continuum_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'UniquenessMultiplicityDichotomy.no_criterion_free_ranking_NEGATIVE' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'UniquenessMultiplicityDichotomy.canonical_tuple_multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniquenessMultiplicityDichotomy.conditional_economic_uniqueness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniquenessMultiplicityDichotomy.multiplicity_two_equilibria_ranked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniquenessMultiplicityDichotomy.full_sale_continuum_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniquenessMultiplicityDichotomy.no_criterion_free_ranking_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UniquenessMultiplicityDichotomy.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UniquenessMultiplicityDichotomy.canonical_tuple_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -295,7 +295,7 @@ Stage 1196. `stochastic_economy_exists_restricted` is now `assembly_of_supplied_
 Stage 1209. `funding_clearing_exists` is now `funding_split_of_supplied_funds`.
 Stage 1244. `finite_horizon_equilibrium_exists` is now `finite_horizon_equilibrium_of_unsatisfiable_consistency`.
 Stage 1246. `viable_equilibrium_exists_iff_cumulative` is now `viable_iff_cumulative_of_supplied_equilibrium`.
-Stage 1596. `general_reproductive_viability_capstone` is now `endogenous_reproduction_capital_projection`.
+Stage 1596 headline is now `general_reproductive_viability_bridge_PARTIAL` (see acceptance batch below).
 Stage 1117. `owner_optimal` is now `owner_plan_optimal_at_generated_returns`.
 Stage 1126. `credit_fixed` is now `credit_fixed_by_definition`.
 Stage 1138. `scrapped` is now `negative_running_value_at_zero_scrap`.
@@ -633,7 +633,7 @@ Stage 1444: `underinvestment_NEGATIVE` replaced by
 `unit_exponent_NEGATIVE` (exponent hypothesis `α < 1` dropped at
 `α = 1`).
 Stage 1446: `clearing_without_ownership_NEGATIVE` replaced by
-`replacement_shortfall_NEGATIVE`. The headline has no hypothesis
+`replacement_shortfall_boundary_corollary`. The headline has no hypothesis
 beyond the economy object, so no hypothesis-drop counterexample
 to it exists; this is the same-model replacement boundary from
 the source boundary theorem, not a counterexample to the headline.
@@ -1487,3 +1487,97 @@ Removed or renamed declaration names against v2.33 main (330):
   0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL; no label
   upgraded. No merge to main, tag, release, publish or Zenodo in
   this round; merge and publish remain separate decisions.
+
+## Fix brief continuation, reconciled onto main through Stage 2040
+
+- The first fix batch (labels, notes, README counts and docstrings,
+  188 files) was reconciled onto main through Stage 2040. README
+  counts now state main at 1,888 modules and 16,265 audited
+  declarations. The last tagged release remains v2.35. No merge to
+  main, tag, release, publish or Zenodo in this round.
+
+## Changed statements, fix brief continuation
+
+- Stage 239, `BudgetLHCGeneral.endogenous_scale_firm_equilibrium`.
+  Old conclusion: prices and consumption in the box `[0, M]`, with
+  weak clearing. New conclusion: the same box and weak clearing,
+  plus each household budget and utility maximisation among
+  budget-feasible bundles in the box. This restores conclusions the
+  proof already obtained. It strengthens the statement. It does not
+  weaken it.
+- Stage 1608 headline strengthened from `0 ≤ solowStock` to
+  `0 < solowStock` under the same positive hypotheses, and renamed
+  `comparative_theory_solow_stock_pos_bridge`. Stage 1451 and
+  Stage 1514 definitional unfoldings renamed as unfoldings. No
+  statement weakened.
+- Stage 1516 scalar assembly renamed as a definitional unfolding.
+  Stage 1665 boundary result renamed as a corollary, not a
+  dropped-hypothesis NEGATIVE. No statement weakened.
+
+## Changed statements, acceptance batch 2026-12-20
+
+Stage 1186: `endogenous_reproduction` no longer concludes
+`econ.wealth = wealth ∧ econ.wedge = wedge`; supplied KKT data remains
+structure data, not a returned conclusion. `worked_example_wave4`
+statement is unchanged and now constructs its economy directly.
+Stage 1596: headline renamed
+`general_reproductive_viability_bridge_PARTIAL`, with the same two
+supplied-data identity conjuncts removed from headline and witness.
+Stage 1446: `replacement_shortfall_NEGATIVE` renamed
+`replacement_shortfall_boundary_corollary`; a dropped-hypothesis
+NEGATIVE remains OPEN. Stage 1781: `witness_concrete` now also exports
+the headline applied at concrete evidence; closed-conditional remains
+OPEN with counts 0/2/10. Stages 1903, 1905-1907, 1909-1911, 1913-1919,
+1922-1924, 1926, 1930-1935, 1937-1943, 1948-1950, 1971 and 2040:
+closed canonical headlines renamed from `*_PARTIAL` to
+`*_canonical_check_PARTIAL`, statements unchanged. Capstones 1656,
+1665 and 1516 remain PARTIAL bridges/compositions; Gate D, tuple
+identification and Full Formula ultimate test remain OPEN. `issueRate`
+constraint replacement remains OPEN in this batch.
+
+## Capstone composition and issueRate replacement, 2026-12-20
+
+Capstones 1656, 1665, 1781, 1446, 1596 and 1516: headline theorems
+now import and apply their component stage theorems in the proof,
+rather than restating supplied conjuncts. Labels remain PARTIAL;
+Gate D joint fixed point, tuple identification, closed-conditional
+and the Full Formula ultimate test remain OPEN. Counts remain
+0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL.
+
+`issueRate`: the five financing structure fields are replaced by
+the constraint equation, with a bridge lemma to the old rate form
+and the delta-one case restated as a boundary/NEGATIVE result.
+Changed statements are recorded in the stage notes.
+
+## Hollow headlines 1881-2040, generalisation batch
+
+True generalisations (13): stages 1969, 1971, 1972, 1973, 1975,
+1995, 1996, 1997, 2019, 2020, 2021, 2022 and 2027. The
+`_PARTIAL` headline is a quantified statement of the stage's own
+claim over arbitrary actors/parameters under named conditions,
+with the canonical witness retained as
+`*_canonical_check_PARTIAL`. Stage 1996: same price, different
+feasible options, distress sale norm-sanctioned, for arbitrary
+households. No label is upgraded and counts do not change.
+
+Relabels, not fixes (15): stages 1970, 1998, 2025, 2026, 2028
+and 2030 have only a weaker monotonicity/separation lemma, which
+does not state the stage's own claim; stages 1974, 1993, 1994,
+1999, 2017, 2018, 2023, 2029 and 2031 have no honest in-file
+generalisation. Their closed headlines are renamed
+`*_canonical_check_PARTIAL`, statements unchanged, and any weaker
+lemma is not counted as a fix. The earlier 36 canonical_check
+renames are likewise relabels, listed separately in the ledger.
+
+## Routine round 2026-12-21
+
+Branch CI 50666682677 on 9412136 FAILED (actual log: errors in
+17 formal files, formal warnings in 7). Fixes applied in source in
+the same round; no statement weakening. Alias composition added for
+1042, 1044, 1046, 1047, 1049, 1056, 1063-1066, 1068-1071, 1074,
+1076 (witness + NEGATIVE each); backfill witness/NEGATIVE for
+475-486. Capstones 1976, 2000, 2024, 2032 still lean on
+`_canonical_check` components for legs their general headlines do
+not conclude; they stay PARTIAL. Hollow stages 1974, 1993, 1994,
+1999, 2017, 2018, 2023, 2029, 2031 remain OPEN for review, not
+counted as fixes. Counts 0/2/10 unchanged. No merge, no publish.

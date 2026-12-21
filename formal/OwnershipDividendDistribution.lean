@@ -41,7 +41,7 @@ namespace OwnershipDividendDistribution
 
 /-- Headline bridge (overlap audit reuse wiring): this stage's headline
 is wired to the existing `AutomationOwnership.income_total`, used here as the proof;
-its hypotheses are supplied, not re-derived in this draft. -/
+its hypotheses are supplied, not re-derived in this module. -/
 theorem headline_bridge :
     ∀ {H : Type*} [Fintype H] (wsh θ : H → ℝ) (R : ℝ),
     ∑ h, wsh h = 1 → ∑ h, θ h = 1 →

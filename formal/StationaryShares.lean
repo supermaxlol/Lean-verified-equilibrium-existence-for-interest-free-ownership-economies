@@ -265,6 +265,111 @@ theorem law_shift [MeasurableSpace A] [MeasurableSpace (ℕ → A)] {μ : Measur
     μ.map (Zlim g e x₀ ∘ shift) = μ.map (Zlim g e x₀) := by
   rw [← Measure.map_map hZ hsm, hinv]
 
+/-! ## Concrete witness and NEGATIVE
+
+One state (`A = Unit`), two households, constant returns
+`g a = ![1, 1]` and contributions `e a = ![1, 1]`, with `G = 1`,
+`ε = 1`, `D = 4`, so the floor is `φ = ε / D = 1/4`. Starts
+`x₀ = ![1/2, 1/2]` and `y₀ = ![3/4, 1/4]` are both above the floor.
+The NEGATIVE keeps the same `g`, `G`, `ε`, `D` and starts but takes
+`e a = ![0, 0]`, dropping the named field `he : ∀ a h, ε ≤ e a h` of
+`Bounds`. -/
+
+/-- Non-vacuity witness. `Bounds` holds for the concrete model, and
+`Zlim_indep`, `Zlim_fixed` and `Z_cauchy` are all applied by name:
+the backward limit from `![1/2, 1/2]` equals that from `![3/4, 1/4]`,
+satisfies the backward fixed-point equation, and the backward
+iterates are Cauchy. -/
+theorem Zlim_indep_witness :
+    Zlim (fun _ : Unit => (![1, 1] : Fin 2 → ℝ)) (fun _ : Unit => (![1, 1] : Fin 2 → ℝ))
+        ![1 / 2, 1 / 2] (fun _ => ())
+      = Zlim (fun _ : Unit => (![1, 1] : Fin 2 → ℝ)) (fun _ : Unit => (![1, 1] : Fin 2 → ℝ))
+        ![3 / 4, 1 / 4] (fun _ => ()) ∧
+    Zlim (fun _ : Unit => (![1, 1] : Fin 2 → ℝ)) (fun _ : Unit => (![1, 1] : Fin 2 → ℝ))
+        ![1 / 2, 1 / 2] (fun _ => ())
+      = next (Zlim (fun _ : Unit => (![1, 1] : Fin 2 → ℝ))
+            (fun _ : Unit => (![1, 1] : Fin 2 → ℝ)) ![1 / 2, 1 / 2]
+            (shift (fun _ => ())))
+          ((fun _ : Unit => (![1, 1] : Fin 2 → ℝ)) ((fun _ : ℕ => ()) 0))
+          ((fun _ : Unit => (![1, 1] : Fin 2 → ℝ)) ((fun _ : ℕ => ()) 0)) ∧
+    CauchySeq fun n => Z (fun _ : Unit => (![1, 1] : Fin 2 → ℝ))
+      (fun _ : Unit => (![1, 1] : Fin 2 → ℝ)) n (fun _ => ()) ![1 / 2, 1 / 2] := by
+  have hb : Bounds (fun _ : Unit => (![1, 1] : Fin 2 → ℝ))
+      (fun _ : Unit => (![1, 1] : Fin 2 → ℝ)) 1 1 4 :=
+    ⟨fun a h => by fin_cases h <;> norm_num, fun a h => by fin_cases h <;> norm_num,
+      by norm_num, fun a h => by fin_cases h <;> norm_num,
+      fun a => by norm_num [Fin.sum_univ_two]⟩
+  have hxφ : ∀ h : Fin 2, (1 : ℝ) / 4 ≤ (![1 / 2, 1 / 2] : Fin 2 → ℝ) h :=
+    fun h => by fin_cases h <;> norm_num
+  have hyφ : ∀ h : Fin 2, (1 : ℝ) / 4 ≤ (![3 / 4, 1 / 4] : Fin 2 → ℝ) h :=
+    fun h => by fin_cases h <;> norm_num
+  have hx1 : ∑ k : Fin 2, (![1 / 2, 1 / 2] : Fin 2 → ℝ) k = 1 := by
+    norm_num [Fin.sum_univ_two]
+  have hy1 : ∑ k : Fin 2, (![3 / 4, 1 / 4] : Fin 2 → ℝ) k = 1 := by
+    norm_num [Fin.sum_univ_two]
+  exact ⟨Zlim_indep hb hxφ hyφ hx1 hy1 _, Zlim_fixed hb hxφ hx1 _,
+    Z_cauchy hb hxφ hx1 _⟩
+
+/-- NEGATIVE. The same `g`, bounds `G = ε = 1`, `D = 4` and starts
+`![1/2, 1/2]`, `![3/4, 1/4]` as the witness, with the `Bounds`
+fields `hg`, `hgG`, `hε`, `hD` and the floor and unit-sum hypotheses
+retained, but contributions `e a = ![0, 0]`, dropping the named field
+`he : ∀ a h, ε ≤ e a h` of `Bounds`. Without contributions every
+backward iterate is the start itself, so `Zlim` is the start and the
+two limits `![1/2, 1/2]` and `![3/4, 1/4]` differ: the
+`Zlim_indep` conclusion fails. -/
+theorem Zlim_indep_he_drop_NEGATIVE :
+    (∀ (a : Unit) (h : Fin 2), (0 : ℝ) ≤ (fun _ : Unit => (![1, 1] : Fin 2 → ℝ)) a h) ∧
+      (∀ (a : Unit) (h : Fin 2), (fun _ : Unit => (![1, 1] : Fin 2 → ℝ)) a h ≤ 1) ∧
+      (0 : ℝ) < 1 ∧
+      (∀ a : Unit, ∑ k : Fin 2, (fun _ : Unit => (![1, 1] : Fin 2 → ℝ)) a k
+        + ∑ k : Fin 2, (fun _ : Unit => (![0, 0] : Fin 2 → ℝ)) a k ≤ 4) ∧
+      (∀ h : Fin 2, (1 : ℝ) / 4 ≤ (![1 / 2, 1 / 2] : Fin 2 → ℝ) h) ∧
+      (∀ h : Fin 2, (1 : ℝ) / 4 ≤ (![3 / 4, 1 / 4] : Fin 2 → ℝ) h) ∧
+      (∑ k : Fin 2, (![1 / 2, 1 / 2] : Fin 2 → ℝ) k = 1) ∧
+      (∑ k : Fin 2, (![3 / 4, 1 / 4] : Fin 2 → ℝ) k = 1) ∧
+      ¬ (∀ (a : Unit) (h : Fin 2), (1 : ℝ) ≤ (fun _ : Unit => (![0, 0] : Fin 2 → ℝ)) a h) ∧
+      ¬ Zlim (fun _ : Unit => (![1, 1] : Fin 2 → ℝ)) (fun _ : Unit => (![0, 0] : Fin 2 → ℝ))
+          ![1 / 2, 1 / 2] (fun _ => ())
+        = Zlim (fun _ : Unit => (![1, 1] : Fin 2 → ℝ)) (fun _ : Unit => (![0, 0] : Fin 2 → ℝ))
+          ![3 / 4, 1 / 4] (fun _ => ()) := by
+  have hZ : ∀ (x₀ : Fin 2 → ℝ), ∑ k, x₀ k = 1 → ∀ (n : ℕ) (ω : ℕ → Unit),
+      Z (fun _ : Unit => (![1, 1] : Fin 2 → ℝ)) (fun _ : Unit => (![0, 0] : Fin 2 → ℝ))
+          n ω x₀ = x₀ := by
+    intro x₀ hx1 n
+    induction n with
+    | zero => intro ω; rfl
+    | succ n ih =>
+      intro ω
+      show next (Z (fun _ : Unit => (![1, 1] : Fin 2 → ℝ))
+          (fun _ : Unit => (![0, 0] : Fin 2 → ℝ)) n (shift ω) x₀) ![1, 1] ![0, 0] = x₀
+      rw [ih (shift ω)]
+      have hx1' : x₀ 0 + x₀ 1 = 1 := by simpa [Fin.sum_univ_two] using hx1
+      funext h
+      fin_cases h <;> simp [next, raw, Fin.sum_univ_two, hx1']
+  have hlim : ∀ (x₀ : Fin 2 → ℝ), ∑ k, x₀ k = 1 →
+      Zlim (fun _ : Unit => (![1, 1] : Fin 2 → ℝ)) (fun _ : Unit => (![0, 0] : Fin 2 → ℝ))
+          x₀ (fun _ => ()) = x₀ := by
+    intro x₀ hx1
+    have ht : Tendsto (fun n => Z (fun _ : Unit => (![1, 1] : Fin 2 → ℝ))
+        (fun _ : Unit => (![0, 0] : Fin 2 → ℝ)) n (fun _ => ()) x₀) atTop (𝓝 x₀) := by
+      simp only [hZ x₀ hx1]
+      exact tendsto_const_nhds
+    exact ht.limUnder_eq
+  refine ⟨fun a h => by fin_cases h <;> norm_num,
+    fun a h => by fin_cases h <;> norm_num, by norm_num,
+    fun a => by norm_num [Fin.sum_univ_two],
+    fun h => by fin_cases h <;> norm_num, fun h => by fin_cases h <;> norm_num,
+    by norm_num [Fin.sum_univ_two], by norm_num [Fin.sum_univ_two],
+    fun he => by
+      have := he () 0
+      norm_num at this,
+    fun hEq => by
+      rw [hlim _ (by norm_num [Fin.sum_univ_two]),
+        hlim _ (by norm_num [Fin.sum_univ_two])] at hEq
+      have := congrFun hEq 0
+      norm_num at this⟩
+
 end StationaryShares
 
 end
@@ -273,3 +378,5 @@ end
 #print axioms StationaryShares.Zlim_indep
 #print axioms StationaryShares.Zlim_fixed
 #print axioms StationaryShares.law_shift
+#print axioms StationaryShares.Zlim_indep_witness
+#print axioms StationaryShares.Zlim_indep_he_drop_NEGATIVE

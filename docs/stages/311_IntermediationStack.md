@@ -2,7 +2,7 @@
 
 Status: PARTIAL
 
-Lean 4.35 + Mathlib. 10 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
+Lean 4.35 + Mathlib. 12 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 ## Setting
 A lender advances `I` per member at zero markup. The pooled per-member shortfall after collateral is `X`. The buffer is
@@ -26,3 +26,17 @@ A zero-markup lender is made whole in expectation, up to an explicit and shrinki
 - Buffer components are given numbers, not financed inside the model.
 - The shortfall `X` is exogenous.
 - The stack composes the earlier stages at the level of their conclusions (as parameters); it does not re-derive them inside one model.
+
+## Witness, NEGATIVE, composition (fix brief four tests)
+
+- Witness `stack_witness`: two states, probabilities `![1/4, 3/4]`, pooled loss `![0, 4]`
+  (`Ex = 3`, `Var = 3 = ρv + (1-ρ)v/N` at `ρ = 1/2`, `v = 4`, `N = 2`), `I = 10`, buffer
+  components `κ = 5`, `c = 1`, `a = 1/2 ≤ θ = 1`, `k = 1`, `h = 1/2`, `C = 2` (θ-sized buffer
+  `6 > Ex`); every hypothesis is discharged concretely and `stack` is applied by name.
+- NEGATIVE `stack_NEGATIVE`: same pool and components but audit probability `a = 10`, dropping
+  the named hypothesis `ha : a ≤ θ`; every other hypothesis still holds, but verification cost
+  eats the buffer to `-3`, failure probability is `1`, and the headline bound is `1/3`, so the
+  conclusion fails.
+- Composition: OPEN. The module imports only Mathlib; stages 301/304/305/308/310 enter only as
+  parameters, no earlier-stage theorem is used. Hollow test: the headline bounds are derived
+  (Chebyshev in-file), not supplied hypotheses. New declarations pending CI verdict.

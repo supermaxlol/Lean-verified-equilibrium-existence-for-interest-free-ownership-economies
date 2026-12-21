@@ -3,7 +3,7 @@
 Module: `EpistemicAuthority1979.lean` (rebuild1977-1984, Wave III informational/epistemic
 power). Label: **PARTIAL** (conditional; in-model legs proved, gaps in
 fields 5/8/12). Counts 0 closed-conditional / 2 NEGATIVE-bounded /
-10 PARTIAL unchanged. No repo edit, push, merge, CI or publish. Plan read
+10 PARTIAL unchanged. Merged to main; not a tagged release. Plan read
 full verbatim (FULL_PLAN_1961_2040_RECOVERED.md, 987 lines incl. extracted
 index; Wave III table, credit-score recursion, operative-gate theorem
 target, Parts V/VII) plus ROIE_SPECIFICATION.md v1.1 entire (1150 lines).
@@ -93,10 +93,10 @@ Item confirmed: 1979 Authority to determine which information counts as credible
 18. Changed statements: programme-level restatement — Wave III objective
     built from recovered governing plan; label PARTIAL retained, no
     upgrade. Prior capstones 1968/1976 sources exist in parallel
-    rebuild dirs but were uncompiled (0 oleans in rebuild1969-1976) at
+    rebuild dirs but were not-yet-built (0 oleans in rebuild1969-1976) at
     drafting, so not imported; rewire import when compiled. Baseline
     2026-12-19.
 
 ## Rewire correction (2026-12-19, 7.2 III→II/I)
 
-Supersedes every drafting-time statement above that a predecessor capstone was uncompiled, absent, undrafted or not imported, and every interface/rewire-owed statement for this wave. `ObservationalPower1977` imports the `PowerTaxonomyCapstone1968` cone; `ClassificationPower1980` imports `MaterialPowerCapstone1976` and restates asset-inertness against Stage 1970 `OwnershipClaim`/`MajorityControl` and Stage 1974 `HasTitle`/`EffectiveControl`; `EpistemicPowerCapstone1984` imports `MaterialPowerCapstone1976` and composes its headline as final conjunct (`MaterialCapstone1976Headline`, proof the real 1976 theorem). Bridge witness/NEGATIVE/hollow theorems and qualified axiom audits at 1977/1980/1984. Existing joins to 1882/1887/1944/1952 unchanged; PARTIAL, counts 0/2/10. Fields 5/8/11/13/15/18 of the 18-field specification are updated by this correction: composition is now by the named real capstone headlines, translation loss is as stated here, and changed statements are exactly the rewire legs named here. No label upgrade; no push, CI, merge or publish.
+Supersedes every drafting-time statement above that a predecessor capstone was not-yet-built, absent, undrafted or not imported, and every interface/rewire-owed statement for this wave. `ObservationalPower1977` imports the `PowerTaxonomyCapstone1968` cone; `ClassificationPower1980` imports `MaterialPowerCapstone1976` and restates asset-inertness against Stage 1970 `OwnershipClaim`/`MajorityControl` and Stage 1974 `HasTitle`/`EffectiveControl`; `EpistemicPowerCapstone1984` imports `MaterialPowerCapstone1976` and composes its headline as final conjunct (`MaterialCapstone1976Headline`, proof the real 1976 theorem). Bridge witness/NEGATIVE/hollow theorems and qualified axiom audits at 1977/1980/1984. Existing joins to 1882/1887/1944/1952 unchanged; PARTIAL, counts 0/2/10. Fields 5/8/11/13/15/18 of the 18-field specification are updated by this correction: composition is now by the named real capstone headlines, translation loss is as stated here, and changed statements are exactly the rewire legs named here. No label upgrade. Merged to main; not a tagged release.

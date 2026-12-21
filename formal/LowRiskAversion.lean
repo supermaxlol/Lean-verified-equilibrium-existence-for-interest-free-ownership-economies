@@ -66,6 +66,34 @@ theorem level_floor_fails {γ : ℝ} (h1 : γ < 1) {π : ℝ} (hπ1 : π < 1) (U
   rw [div_le_iff₀ hq] at hK
   linarith [mul_comm (u γ K) (1 - π)]
 
+/-- Witness for `u_strict` and `level_floor_fails`: risk aversion `γ = 1 / 2` gives
+strictly concave utility on `[0, ∞)`, and the level `10` is reached with zero
+consumption in a state of probability `1 / 2`. -/
+theorem level_floor_fails_witness :
+    StrictConcaveOn ℝ (Ici 0) (u (1 / 2)) ∧
+      ∃ K ≥ 0, (10 : ℝ) ≤ 1 / 2 * u (1 / 2) 0 + (1 - 1 / 2) * u (1 / 2) K :=
+  ⟨u_strict (by norm_num) (by norm_num),
+    level_floor_fails (by norm_num) (by norm_num) 10⟩
+
+/-- NEGATIVE for `level_floor_fails`, dropping the named hypothesis `h1`
+(`γ < 1`) with `γ = 2`: utility is nonpositive everywhere, so the level `1` is
+not reached with zero consumption in the state. -/
+theorem level_floor_fails_NEGATIVE :
+    ¬ (2 : ℝ) < 1 ∧ ¬ ∃ K ≥ 0, (1 : ℝ) ≤ 1 / 2 * u 2 0 + (1 - 1 / 2) * u 2 K := by
+  constructor
+  · norm_num
+  · rintro ⟨K, hK0, hK⟩
+    have hu0 : u 2 0 = 0 := by
+      unfold u
+      rw [Real.zero_rpow (by norm_num : (1 - (2 : ℝ)) ≠ 0)]
+      norm_num
+    have huK : u 2 K ≤ 0 := by
+      unfold u
+      exact div_nonpos_of_nonneg_of_nonpos (Real.rpow_nonneg hK0 _) (by norm_num)
+    rw [hu0] at hK
+    norm_num at hK
+    linarith
+
 end LowRiskAversion
 
 end
@@ -76,3 +104,5 @@ end
 #print axioms LowRiskAversion.log_strict
 #print axioms LowRiskAversion.log_inada
 #print axioms LowRiskAversion.level_floor_fails
+#print axioms LowRiskAversion.level_floor_fails_witness
+#print axioms LowRiskAversion.level_floor_fails_NEGATIVE

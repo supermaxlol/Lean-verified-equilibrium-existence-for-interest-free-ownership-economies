@@ -5,3 +5,5 @@
 'ComputeIndustryGE.energy_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeIndustryGE.rho_from_households' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeIndustryGE.split_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeIndustryGE.outputs_clear_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeIndustryGE.outputs_clear_NEGATIVE_dropping_hσ' depends on axioms: [propext, Classical.choice, Quot.sound]

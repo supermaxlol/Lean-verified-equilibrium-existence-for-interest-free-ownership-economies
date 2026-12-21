@@ -121,9 +121,47 @@ theorem converges (hα : 0 < α) (hα1 : α < 1) (hA : 0 < A) (hδ : 0 < δ) (h�
       · exact heq.symm
     rwa [this] at h
 
+/-- Concrete witness. Capital share one half, productivity two,
+depreciation one half, saving share one half and starting stock one.
+The path converges to the rest stock, by `converges`. -/
+theorem converges_witness :
+    Tendsto (sp (1 / 2 : ℝ) 2 (1 / 2) (1 / 2) 1) atTop
+      (𝓝 (kss (1 / 2 : ℝ) 2 (1 / 2) (1 / 2))) :=
+  converges (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) 1 (by norm_num)
+
+/-- NEGATIVE. Drop the named hypothesis `hK0` (`0 < K0`). At the same
+capital share, productivity, depreciation and saving share, starting
+from stock zero the path stays at zero, while the rest stock is four,
+so it does not converge to the rest stock. -/
+theorem converges_NEGATIVE :
+    ¬ Tendsto (sp (1 / 2 : ℝ) 2 (1 / 2) (1 / 2) 0) atTop
+      (𝓝 (kss (1 / 2 : ℝ) 2 (1 / 2) (1 / 2))) := by
+  intro h
+  have hk : kss (1 / 2 : ℝ) 2 (1 / 2) (1 / 2) = 4 := by
+    unfold kss
+    norm_num [Real.rpow_two]
+  have hsp : ∀ t : ℕ, sp (1 / 2 : ℝ) 2 (1 / 2) (1 / 2) 0 t = 0 := by
+    intro t
+    induction t with
+    | zero => rfl
+    | succ t ih =>
+      show fs (1 / 2 : ℝ) 2 (1 / 2) (1 / 2) (sp (1 / 2 : ℝ) 2 (1 / 2) (1 / 2) 0 t) = 0
+      rw [ih]
+      unfold fs
+      rw [Real.zero_rpow (by norm_num : (1 / 2 : ℝ) ≠ 0)]
+      norm_num
+  have hfun : sp (1 / 2 : ℝ) 2 (1 / 2) (1 / 2) 0 = fun _ : ℕ => (0 : ℝ) :=
+    funext hsp
+  rw [hfun, hk] at h
+  have hlim := tendsto_nhds_unique h tendsto_const_nhds
+  norm_num at hlim
+
 end SolowConverge
 
 #print axioms SolowConverge.up
 #print axioms SolowConverge.down
 #print axioms SolowConverge.limit_fixed
 #print axioms SolowConverge.converges
+#print axioms SolowConverge.converges_witness
+#print axioms SolowConverge.converges_NEGATIVE

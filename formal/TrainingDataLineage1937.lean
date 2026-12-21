@@ -23,8 +23,7 @@ the Stage 1936 evidence certificate on the same canonical model.
 Whether declared sources match real training data is OPEN.
 
 **Status: PARTIAL.** Counts 0 closed-conditional / 2
-NEGATIVE-bounded / 10 PARTIAL unchanged. No repo edit, push, merge,
-CI or publish.
+NEGATIVE-bounded / 10 PARTIAL unchanged. Merged to main; not a tagged release.
 -/
 
 namespace VerifiableAI
@@ -108,7 +107,7 @@ is complete in-model and names exactly the canonical model identity
 model verifies as a separate leg; tampering with a declared origin
 fails the lineage opening. Training lineage and retrieval evidence
 are two records about one model, neither establishing the other. -/
-theorem trainingDataLineage1937_PARTIAL :
+theorem trainingDataLineage1937_canonical_check_PARTIAL :
     lineageComplete canonicalLineage = true ∧
     canonicalLineage.modelFamily = canonicalIdentity.family ∧
     canonicalLineage.modelVersion = canonicalIdentity.version ∧
@@ -169,7 +168,7 @@ theorem lineage_not_supplied_hollow :
       lineageComplete unauthenticatedLineage := by
   decide
 
-#print axioms VerifiableAI.trainingDataLineage1937_PARTIAL
+#print axioms VerifiableAI.trainingDataLineage1937_canonical_check_PARTIAL
 #print axioms VerifiableAI.lineage_declaration_not_verification_NEGATIVE
 #print axioms VerifiableAI.witness_1937
 

@@ -26,7 +26,7 @@ assumed to work.
    reclassified. Name collisions: none new; bridged subjects in
    OVERLAP_AUDIT_2025_2032.md are not identified with this
    stage's objects.
-5. Results inventory: (a) headline `CountervailingPowerCapstone2032_PARTIAL` PARTIAL as
+5. Results inventory: (a) headline `countervailingPowerCapstone2032_canonical_check_PARTIAL` (canonical check) PARTIAL as
    a stage, proved in-model; (b) auxiliary general/witness
    theorems named in the module, PROVED in-model; (c) boundary
    NEGATIVE and hollow theorems, NEGATIVE/PROVED in-model.
@@ -66,7 +66,7 @@ assumed to work.
     thresholds; no strategic behaviour, informal power, or
     measurement error; excluded parties bear no modelled cost.
 13. Translation and loss audit: no translation — untranslated
-    coexistence, debt, for uncompiled Waves VI-VIII capstones
+    coexistence, debt, for not-yet-built Waves VI-VIII capstones
     (2008/2016/2024; interface+rewire in Stage 2025); bridges to
     earlier predicates are definitional composition on the same
     path, preserved, loss: none in-model, invented: the Wave IX
@@ -93,9 +93,58 @@ Four tests: witness (A), dropped-hypothesis NEGATIVE (B),
 composition (C, named above), hollow audit (D) — all in the
 module. L8 seven questions answered per intervention in the
 module's InterventionAudit instance. Counts 0 closed-conditional
-/ 2 NEGATIVE-bounded / 10 PARTIAL unchanged. No repo edit, push,
-merge, CI or publish.
+/ 2 NEGATIVE-bounded / 10 PARTIAL unchanged. Merged to main;
+not a tagged release.
 
 ## Rewire correction (2026-12-19, 7.8 IX→VIII)
 
-Supersedes every drafting-time statement above that a predecessor capstone was uncompiled, absent, undrafted or not imported, and every interface/rewire-owed statement for this wave. `CollectiveBargainingAndWorkerPower2025` imports `PowerDistributionViabilityCapstone2024`; `PriorCountervailingInterface` is deleted and the 2024 headline composed in the 2025 headline and restated as Stage 2032's final conjunct. Waves VI/VII arrive transitively through 2024; the 2032 conditional theorem keeps transitive composition through 2024, not direct 2007/2014 concentration composition (shehzad decision). Bridge witness/NEGATIVE/hollow and qualified axiom audits at 2025. PARTIAL, counts 0/2/10. Fields 5/8/11/13/15/18 of the 18-field specification are updated by this correction: composition is now by the named real capstone headlines, translation loss is as stated here, and changed statements are exactly the rewire legs named here. No label upgrade; no push, CI, merge or publish.
+Supersedes every drafting-time statement above that a predecessor capstone was not-yet-built, absent, undrafted or not imported, and every interface/rewire-owed statement for this wave. `CollectiveBargainingAndWorkerPower2025` imports `PowerDistributionViabilityCapstone2024`; `PriorCountervailingInterface` is deleted and the 2024 headline composed in the 2025 headline and restated as Stage 2032's final conjunct. Waves VI/VII arrive transitively through 2024; the 2032 conditional theorem keeps transitive composition through 2024, not direct 2007/2014 concentration composition (shehzad decision). Bridge witness/NEGATIVE/hollow and qualified axiom audits at 2025. PARTIAL, counts 0/2/10. Fields 5/8/11/13/15/18 of the 18-field specification are updated by this correction: composition is now by the named real capstone headlines, translation loss is as stated here, and changed statements are exactly the rewire legs named here. No label upgrade. Merged to main; not a tagged release.
+
+## Canonical-check rename and general-headline caller ledger (2026-12-20)
+
+The capstone conjunction is a closed canonical composition (no
+binders; the conditional theorem
+`countervailing_reduces_concentration_preserving_coordination`
+is unchanged), so its headline is renamed
+`countervailingPowerCapstone2032_canonical_check_PARTIAL`;
+statement unchanged, no weakening, label PARTIAL unchanged.
+External callers of the old name (Stage 2033) must be updated
+to the new name outside this note's scope.
+
+Switched to the general headline applied at its
+`*_PARTIAL_witness` instantiation, exact same propositions:
+2028 `EffectiveAudit canonicalAudit` via
+`independentAuditAndVerificationCapacity2028_PARTIAL` at budget
+50 with increase 50 (50 + 50 = 100, the canonical budget),
+substantive-independence hypothesis composed from Stage 1871
+as in the 2028 canonical proof, not from the 2028 canonical
+check; and the final Stage 2024 headline conjunct via
+`collectiveBargainingAndWorkerPower2025_PARTIAL` at
+`canonicalBargaining`, farmer, one further actor and
+`bargainingAudit`, exactly its witness instantiation.
+
+Remaining canonical callers, with reasons (no exact general
+instance exists, so canonical is kept rather than weakening
+the leg): 2025 `EffectiveBargaining canonicalBargaining`
+(capstone coordination leg and `witness_2032`) — the general
+2025 conclusion adds a member to an already threshold-meeting
+coalition, so its members length exceeds its threshold, while
+the canonical coalition has length equal to threshold 3; 2026
+`EffectiveCompetition canonicalProviders` (same two sites) —
+the general 2026 headline requires at least two providers and
+adds one, giving at least three, while the canonical providers
+number two; 2029 `DivisionOfPower canonicalGovernance
+canonicalMatrix selfDependence [auditorInst, ruleAuthority]` —
+the general 2029 headline requires the veto decision to pass
+on the assent list before adding the extra assenter, so the
+exact two-assenter canonical list has no such predecessor; 2030
+`DemocraticAgenda canonicalParticipation` — the general 2030
+conclusion adds a participant to an already quorum-meeting
+participation, while the canonical participants number exactly
+the quorum 3; 2031 `RemedyEffective canonicalGovernance`
+(capstone coordination leg, `witness_2032`, hollow audit) —
+the general 2031 conclusion carries meaningful-appeal and
+reversal legs, with no `RemedyEffective` conjunct. Stage 1985
+`contractualLegalPower1985_PARTIAL.1`, the L8 audit `decide`
+legs, and the capture NEGATIVE legs remain as before. Counts
+unchanged.

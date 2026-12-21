@@ -67,6 +67,35 @@ theorem xperiod_total [Nonempty Hh] {P : Setup Sx J Hh} {δ S : Hh → ℝ} {q :
   exact cycle_total (shares_sum (Finset.sum_pos (fun k _ => xfinal_pos e k s) Finset.univ_nonempty))
     d true cost _ st
 
+/-- Concrete accounts for the witness and NEGATIVE: household cash `10, 20`,
+firm cash `1`. -/
+def witnessSt : St (Fin 2) := { h := ![10, 20], e := ![0, 0], f := 1, x := 0 }
+
+/-- Witness: `settle_delivers` applied to final incomes `![1, 3]` and accounts
+`witnessSt`: settlement raises household cash to `11` and `23`. -/
+theorem settle_delivers_witness :
+    (settle (shares (![1, 3] : Fin 2 → ℝ))
+      ((∑ k, (![1, 3] : Fin 2 → ℝ) k) - witnessSt.f) witnessSt).h 0 = 11 ∧
+    (settle (shares (![1, 3] : Fin 2 → ℝ))
+      ((∑ k, (![1, 3] : Fin 2 → ℝ) k) - witnessSt.f) witnessSt).h 1 = 23 := by
+  constructor
+  · rw [settle_delivers (by norm_num [Fin.sum_univ_two]) witnessSt 0]
+    norm_num [witnessSt]
+  · rw [settle_delivers (by norm_num [Fin.sum_univ_two]) witnessSt 1]
+    norm_num [witnessSt]
+
+/-- NEGATIVE for `settle_delivers`, dropping the named hypothesis `hF`
+(`0 < ∑ k, F k`): with final incomes `![1, -1]` summing to zero, every share is
+`F i / 0 = 0`, so settlement leaves household 0 at `10`, not `10 + 1`. -/
+theorem settle_delivers_NEGATIVE :
+    ¬ (0 < ∑ k, (![1, -1] : Fin 2 → ℝ) k) ∧
+    (settle (shares (![1, -1] : Fin 2 → ℝ))
+      ((∑ k, (![1, -1] : Fin 2 → ℝ) k) - witnessSt.f) witnessSt).h 0
+      ≠ witnessSt.h 0 + (![1, -1] : Fin 2 → ℝ) 0 := by
+  constructor
+  · norm_num [Fin.sum_univ_two]
+  · norm_num [Lifecycle.settle, shares, witnessSt, Fin.sum_univ_two]
+
 end CycleEmbed
 
 end
@@ -74,3 +103,5 @@ end
 #print axioms CycleEmbed.settle_delivers
 #print axioms CycleEmbed.xsettle_delivers
 #print axioms CycleEmbed.xperiod_total
+#print axioms CycleEmbed.settle_delivers_witness
+#print axioms CycleEmbed.settle_delivers_NEGATIVE

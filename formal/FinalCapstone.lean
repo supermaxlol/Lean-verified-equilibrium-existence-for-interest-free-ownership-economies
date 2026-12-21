@@ -2316,5 +2316,40 @@ theorem final_capstone_witness :
 
 #print axioms FinalCapstone.final_capstone_witness
 
+/-- **NEGATIVE: dropping the named field `entQhi`.** The
+entrenchment data of the joint witness — equal shares
+`![1 / 2, 1 / 2]`, floor `entF = 1 / 4`, constant
+constitution path — with quota `entQ = 1` in place of
+`3 / 4`: `entSum`, `entFloor` and `entQlo` still hold and
+the constant path still satisfies the left disjunct of
+`entStep`, but the named field `entQhi : entQ < 1` of
+`FinalAssumptions` fails, and the headline's non-paralysis
+leg fails with it: at quota one the whole electorate is
+not decisive, since decisiveness is strict. The capstone
+stays PARTIAL and tuple identification stays OPEN; this
+only shows `entQhi` is load-bearing. -/
+theorem entrenchment_without_entQhi_NEGATIVE :
+    (∀ t : ℕ, ∑ i, (fun _ : ℕ => ![(1 : ℝ) / 2, 1 / 2]) t i
+      = 1) ∧
+    (∀ (t : ℕ) (i : Fin 2), (1 : ℝ) / 4
+      ≤ (fun _ : ℕ => ![(1 : ℝ) / 2, 1 / 2]) t i) ∧
+    1 - (1 : ℝ) / 4 ≤ 1 ∧
+    (∀ t : ℕ, (fun _ : ℕ => (0 : Fin 3)) (t + 1)
+      = (fun _ : ℕ => (0 : Fin 3)) t) ∧
+    ¬ (1 : ℝ) < 1 ∧
+    ¬ Entrenchment.NonParalysing ![(1 : ℝ) / 2, 1 / 2] 1 := by
+  refine ⟨fun t => ?_, fun t i => ?_, by norm_num,
+    fun t => rfl, by norm_num, ?_⟩
+  · rw [Fin.sum_univ_two]
+    norm_num
+  · fin_cases i
+    · norm_num
+    · norm_num
+  · unfold Entrenchment.NonParalysing VotingPower.Decisive
+      VotingPower.weight
+    rw [Fin.sum_univ_two]
+    norm_num
+
+#print axioms FinalCapstone.entrenchment_without_entQhi_NEGATIVE
 
 end FinalCapstone

@@ -73,8 +73,7 @@ properties are supplied primitives specifying relationships,
 not outcomes; no real actor's network, material magnitude,
 causal effect or normative legitimacy is established.
 Counts 0 closed-conditional / 2 NEGATIVE-bounded /
-10 PARTIAL unchanged. No repo edit, push, merge, CI or
-publish.
+10 PARTIAL unchanged. Merged to main; not a tagged release.
 -/
 
 namespace PowerNetwork

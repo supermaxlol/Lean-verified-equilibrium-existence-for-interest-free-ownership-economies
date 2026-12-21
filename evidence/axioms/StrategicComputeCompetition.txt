@@ -6,5 +6,11 @@
 'StrategicComputeCompetition.withholding' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StrategicComputeCompetition.competitive_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StrategicComputeCompetition.binding_caps_competitive' depends on axioms: [propext, Classical.choice, Quot.sound]
-'StrategicComputeCompetition.spending_demand_monopoly_degenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrategicComputeCompetition.spending_demand_monopoly_degenerate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'StrategicComputeCompetition.strategic_not_cost_efficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrategicComputeCompetition.symmetric_equilibrium_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrategicComputeCompetition.symmetric_equilibrium_NEGATIVE_dropping_hcA' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

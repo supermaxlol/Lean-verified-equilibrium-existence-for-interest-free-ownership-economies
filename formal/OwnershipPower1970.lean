@@ -33,8 +33,7 @@ ESC-recognised statuses, and the stage is PARTIAL for it.
 
 **Status: PARTIAL (conditional).** Rights shares are
 stipulated; how claims are issued, transferred, recognised
-or enforced is OPEN. Counts 0/2/10 unchanged. No repo edit,
-push, merge, CI or publish.
+or enforced is OPEN. Counts 0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace MaterialPower
@@ -93,14 +92,15 @@ theorem income_depends_only_on_income_share
   unfold incomeEntitlement
   rw [h]
 
-/-- Headline (PARTIAL as a stage, proved in-model): the two
+/-- Canonical check (witness check, not the headline;
+PARTIAL as a stage, proved in-model): the two
 canonical claims over the Stage 1969 machinery exhaust each
 rights coordinate separately (residual, income and control
 each sum to 1000 per mille), while the registry holds the
 residual and income majorities and the bank holds the
 control majority. Ownership rights are conserved per
 coordinate and distributed differently per coordinate. -/
-theorem ownershipPower1970_PARTIAL :
+theorem ownershipPower1970_canonical_check_PARTIAL :
     registryMachineryClaim.asset = machineryCapacity.asset ∧
       registryMachineryClaim.residualShare +
           bankMachineryClaim.residualShare = 1000 ∧
@@ -161,10 +161,131 @@ theorem residual_not_control_hollow :
       ¬ MajorityControl registryMachineryClaim ∧
       registryMachineryClaim.holder = machineryOperator := by
   refine ⟨by decide, by decide,
-    ownershipPower1970_PARTIAL.2.2.2.2.2.2.2, rfl⟩
+    ownershipPower1970_canonical_check_PARTIAL.2.2.2.2.2.2.2, rfl⟩
 
+/-- General headline (Stage 1970, true generalisation, PARTIAL):
+for ANY two claims `c d` over the asset of ANY productive
+capacity `cap`, when each rights coordinate is conserved
+(residual, income and control shares each sum to 1000 per
+mille), `c` holds the residual and income majorities, `d`
+holds the control majority, the surplus is positive and `q`
+is a feasible output of `cap` (Stage 1969), then `c` has no
+control majority, `d` is in the residual and income
+minorities, the two income entitlements exhaust the surplus
+at per-mille scale with `d` paid strictly less than `c`, and
+`q` is bounded by every essential input of `cap` (Stage 1969
+`feasible_bounded_by_each_input` composed in the proof).
+This replaces the weaker relabelled lemma (equal income
+shares pay equal income), which remains available as
+`income_depends_only_on_income_share`; the closed canonical
+conjunction is retained only as the witness check
+`ownershipPower1970_canonical_check_PARTIAL`. PARTIAL: claim
+issuance/transfer/recognition/enforcement and derivation of
+the stipulated shares remain OPEN. -/
+theorem ownershipPower1970_PARTIAL (c d : OwnershipClaim)
+    (surplus : Nat) (cap : ProductiveCapacity) (q : Nat)
+    (_hasset : c.asset = cap.asset)
+    (hres : c.residualShare + d.residualShare = 1000)
+    (hinc : c.incomeShare + d.incomeShare = 1000)
+    (hctl : c.controlShare + d.controlShare = 1000)
+    (hcres : 500 < c.residualShare)
+    (hcinc : 500 < c.incomeShare)
+    (hdctl : MajorityControl d) (hsurp : 0 < surplus)
+    (hq : FeasibleOutput cap q) :
+    ¬ MajorityControl c ∧ d.residualShare < 500 ∧
+      d.incomeShare < 500 ∧
+      incomeEntitlement c surplus +
+          incomeEntitlement d surplus = 1000 * surplus ∧
+      incomeEntitlement d surplus <
+        incomeEntitlement c surplus ∧
+      q ≤ cap.outputCap ∧ q ≤ cap.labour ∧
+      q ≤ cap.technology ∧ q ≤ cap.energy := by
+  have hd : 500 < d.controlShare := hdctl
+  have hbounds := feasible_bounded_by_each_input cap q hq
+  refine ⟨?_, by omega, by omega, ?_, ?_, hbounds.1,
+    hbounds.2.1, hbounds.2.2.1, hbounds.2.2.2⟩
+  · intro h
+    have hc : 500 < c.controlShare := h
+    omega
+  · unfold incomeEntitlement
+    have hsum : c.incomeShare * surplus +
+        d.incomeShare * surplus =
+        (c.incomeShare + d.incomeShare) * surplus := by ring
+    rw [hinc] at hsum
+    exact hsum
+  · unfold incomeEntitlement
+    exact Nat.mul_lt_mul_of_lt_of_le (by omega)
+      (Nat.le_refl surplus) hsurp
+
+/-- Witness (Test A): the canonical registry/bank claims over
+the Stage 1969 machinery, surplus 10, feasible output 2,
+satisfy every headline hypothesis, and the headline is
+applied to them. -/
+theorem ownershipPower1970_PARTIAL_witness :
+    ∃ (c d : OwnershipClaim) (surplus : Nat)
+      (cap : ProductiveCapacity) (q : Nat),
+      c.asset = cap.asset ∧
+      c.residualShare + d.residualShare = 1000 ∧
+      c.incomeShare + d.incomeShare = 1000 ∧
+      c.controlShare + d.controlShare = 1000 ∧
+      500 < c.residualShare ∧ 500 < c.incomeShare ∧
+      MajorityControl d ∧ 0 < surplus ∧
+      FeasibleOutput cap q ∧
+      (¬ MajorityControl c ∧ d.residualShare < 500 ∧
+        d.incomeShare < 500 ∧
+        incomeEntitlement c surplus +
+            incomeEntitlement d surplus = 1000 * surplus ∧
+        incomeEntitlement d surplus <
+          incomeEntitlement c surplus ∧
+        q ≤ cap.outputCap ∧ q ≤ cap.labour ∧
+        q ≤ cap.technology ∧ q ≤ cap.energy) := by
+  refine ⟨registryMachineryClaim, bankMachineryClaim, 10,
+    machineryCapacity, 2, rfl, rfl, rfl, rfl, by decide,
+    by decide, by decide, by decide, ?_, ?_⟩
+  · exact feasible_of_within_bounds machineryCapacity 2
+      (by decide) (by decide) (by decide) (by decide)
+  · exact ownershipPower1970_PARTIAL _ _ 10 _ 2 rfl rfl rfl rfl
+      (by decide) (by decide) (by decide) (by decide)
+      (feasible_of_within_bounds machineryCapacity 2
+        (by decide) (by decide) (by decide) (by decide))
+
+/-- NEGATIVE (Test B, dropped hypothesis: control-coordinate
+conservation `hctl`). Same model: a claim with the registry's
+residual/income majorities but also a control majority,
+against the same bank claim, satisfies every other headline
+hypothesis, yet the headline conclusion `¬ MajorityControl c`
+fails. Conservation of the control coordinate is load-bearing. -/
+theorem ownershipPower1970_general_NEGATIVE :
+    (⟨registry, MaterialAsset.machinery, 600, 600, 600⟩ :
+        OwnershipClaim).asset = machineryCapacity.asset ∧
+      (⟨registry, MaterialAsset.machinery, 600, 600, 600⟩ :
+          OwnershipClaim).residualShare +
+        bankMachineryClaim.residualShare = 1000 ∧
+      (⟨registry, MaterialAsset.machinery, 600, 600, 600⟩ :
+          OwnershipClaim).incomeShare +
+        bankMachineryClaim.incomeShare = 1000 ∧
+      500 < (⟨registry, MaterialAsset.machinery, 600, 600,
+        600⟩ : OwnershipClaim).residualShare ∧
+      500 < (⟨registry, MaterialAsset.machinery, 600, 600,
+        600⟩ : OwnershipClaim).incomeShare ∧
+      MajorityControl bankMachineryClaim ∧
+      ¬ ((⟨registry, MaterialAsset.machinery, 600, 600, 600⟩ :
+          OwnershipClaim).controlShare +
+        bankMachineryClaim.controlShare = 1000) ∧
+      MajorityControl
+        (⟨registry, MaterialAsset.machinery, 600, 600, 600⟩ :
+          OwnershipClaim) ∧
+      FeasibleOutput machineryCapacity 2 :=
+  ⟨rfl, rfl, rfl, by decide, by decide, by decide, by decide,
+    by decide,
+    feasible_of_within_bounds machineryCapacity 2
+      (by decide) (by decide) (by decide) (by decide)⟩
+
+#print axioms MaterialPower.ownershipPower1970_canonical_check_PARTIAL
 #print axioms MaterialPower.ownershipPower1970_PARTIAL
 #print axioms MaterialPower.income_without_control_NEGATIVE
 #print axioms MaterialPower.witness_1970
+#print axioms MaterialPower.ownershipPower1970_PARTIAL_witness
+#print axioms MaterialPower.ownershipPower1970_general_NEGATIVE
 
 end MaterialPower

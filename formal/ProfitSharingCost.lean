@@ -242,6 +242,64 @@ theorem profit_share_audit_prob (π : S → ℝ) (hπ : ∀ s, 0 ≤ π s) (y : 
   Finset.sum_le_sum_of_subset_of_nonneg (profit_share_audits y θ hθ V hIC hLL s0 hs0).2
     fun s _ _ => hπ s
 
+/-- Non-vacuity witness for `profit_share_audits`: two states with
+output `![1, 4]`, profit share `θ = 1 / 2` paying `![1 / 2, 2]`, and
+verification only in the low state `0`, leaving the top state `1`
+unverified. Every hypothesis holds and the headline is applied. -/
+theorem profit_share_audits_witness :
+    (0 < (1 / 2 : ℝ)) ∧
+    IC (![1, 4] : Fin 2 → ℝ) (fun s => (1 / 2 : ℝ) * (![1, 4] : Fin 2 → ℝ) s)
+      {0} ∧
+    LL (![1, 4] : Fin 2 → ℝ) (fun s => (1 / 2 : ℝ) * (![1, 4] : Fin 2 → ℝ) s) ∧
+    (1 : Fin 2) ∉ ({0} : Finset (Fin 2)) ∧
+    ((∀ s, (![1, 4] : Fin 2 → ℝ) s ≤ (![1, 4] : Fin 2 → ℝ) 1) ∧
+      (univ.filter fun s => (![1, 4] : Fin 2 → ℝ) s
+        < (![1, 4] : Fin 2 → ℝ) 1) ⊆ {0}) := by
+  have hIC : IC (![1, 4] : Fin 2 → ℝ)
+      (fun s => (1 / 2 : ℝ) * (![1, 4] : Fin 2 → ℝ) s) {0} := by
+    intro s s' hs' h
+    fin_cases s <;> fin_cases s' <;> simp at hs' <;> norm_num
+  have hLL : LL (![1, 4] : Fin 2 → ℝ)
+      (fun s => (1 / 2 : ℝ) * (![1, 4] : Fin 2 → ℝ) s) := by
+    intro s
+    fin_cases s <;> constructor <;> norm_num
+  have hs0 : (1 : Fin 2) ∉ ({0} : Finset (Fin 2)) := by simp
+  exact ⟨by norm_num, hIC, hLL, hs0,
+    profit_share_audits ![1, 4] (1 / 2) (by norm_num) {0} hIC hLL 1 hs0⟩
+
+/-- NEGATIVE for `profit_share_audits`, dropping the named
+truth-telling hypothesis `hIC`. Same output, share and unverified top
+state, but nothing is verified: in state `1` the borrower gains by
+reporting state `0`, paying `1 / 2` instead of `2`, so truth-telling
+fails, and the conclusion fails with it, since the low state `0` has
+output below the top output yet is not verified. Every other
+hypothesis still holds. -/
+theorem profit_share_audits_NEGATIVE :
+    (0 < (1 / 2 : ℝ)) ∧
+    ¬ IC (![1, 4] : Fin 2 → ℝ)
+      (fun s => (1 / 2 : ℝ) * (![1, 4] : Fin 2 → ℝ) s) ∅ ∧
+    LL (![1, 4] : Fin 2 → ℝ) (fun s => (1 / 2 : ℝ) * (![1, 4] : Fin 2 → ℝ) s) ∧
+    (1 : Fin 2) ∉ (∅ : Finset (Fin 2)) ∧
+    ¬ ((∀ s, (![1, 4] : Fin 2 → ℝ) s ≤ (![1, 4] : Fin 2 → ℝ) 1) ∧
+      (univ.filter fun s => (![1, 4] : Fin 2 → ℝ) s
+        < (![1, 4] : Fin 2 → ℝ) 1) ⊆ ∅) := by
+  have hLL : LL (![1, 4] : Fin 2 → ℝ)
+      (fun s => (1 / 2 : ℝ) * (![1, 4] : Fin 2 → ℝ) s) := by
+    intro s
+    fin_cases s <;> constructor <;> norm_num
+  have hs0 : (1 : Fin 2) ∉ (∅ : Finset (Fin 2)) := by simp
+  refine ⟨by norm_num, ?_, hLL, hs0, ?_⟩
+  · intro h
+    have hle := h 1 0 (by simp) (by norm_num)
+    norm_num at hle
+  · intro h
+    have hmem : (0 : Fin 2) ∈ univ.filter
+        (fun s => (![1, 4] : Fin 2 → ℝ) s < (![1, 4] : Fin 2 → ℝ) 1) := by
+      simp only [mem_filter, mem_univ, true_and]
+      norm_num
+    have := h.2 hmem
+    simp at this
+
 end ProfitSharingCost
 
 end
@@ -261,3 +319,5 @@ end
 #print axioms ProfitSharingCost.surplus_gap
 #print axioms ProfitSharingCost.profit_share_audits
 #print axioms ProfitSharingCost.profit_share_audit_prob
+#print axioms ProfitSharingCost.profit_share_audits_witness
+#print axioms ProfitSharingCost.profit_share_audits_NEGATIVE

@@ -60,4 +60,31 @@ theorem zero_state {α D : ℝ} (hD : 0 ≤ D) : min D 0 = 0 ∧ α * 0 = 0 :=
 #print axioms RiskTransfer.investor_total
 #print axioms RiskTransfer.zero_state
 
+/-- Backfill witness: `α = 1 / 2`, `D = 4`; low state `r = 4`, high
+state `r = 12`, strict low state `r = 2`, applying the headlines by
+name. -/
+theorem risk_transfer_witness :
+    (1 / 2 : ℝ) * 4 ≤ min (4 : ℝ) 4 ∧ min (4 : ℝ) 12 ≤ (1 / 2 : ℝ) * 12 ∧
+      (1 / 2 : ℝ) * 2 < min (4 : ℝ) 2 ∧ 0 < (1 - (1 / 2 : ℝ)) * 2 :=
+  ⟨low_states (α := (1 / 2 : ℝ)) (D := (4 : ℝ)) (r := (4 : ℝ))
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num),
+    high_states (α := (1 / 2 : ℝ)) (D := (4 : ℝ)) (r := (12 : ℝ))
+      (by norm_num) (by norm_num),
+    low_strict (α := (1 / 2 : ℝ)) (D := (4 : ℝ)) (r := (2 : ℝ))
+      (by norm_num) (by norm_num) (by norm_num),
+    owner_floor (α := (1 / 2 : ℝ)) (r := (2 : ℝ)) (by norm_num) (by norm_num)⟩
+
+/-- Backfill NEGATIVE: dropping the named hypothesis `hα1 : α ≤ 1`
+of `low_states` in the same model (`α = 2`, `D = 10`, `r = 4`, so
+`r ≤ D / α`), ownership pays more than debt in the low state. -/
+theorem low_states_without_alpha_le_one_NEGATIVE :
+    ¬ ∀ α D r : ℝ, 0 < α → 0 ≤ r → r ≤ D / α → α * r ≤ min D r := by
+  intro h
+  have h1 := h 2 10 4 (by norm_num) (by norm_num) (by norm_num)
+  rw [min_eq_right (by norm_num : (4 : ℝ) ≤ 10)] at h1
+  norm_num at h1
+
+#print axioms RiskTransfer.risk_transfer_witness
+#print axioms RiskTransfer.low_states_without_alpha_le_one_NEGATIVE
+
 end RiskTransfer

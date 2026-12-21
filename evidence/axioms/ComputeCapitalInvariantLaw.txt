@@ -5,9 +5,15 @@
 'ComputeCapitalInvariantLaw.grid_stationary_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeCapitalInvariantLaw.grid_law_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeCapitalInvariantLaw.refinement_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComputeCapitalInvariantLaw.grid_stationary_not_unique_not_convergent' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComputeCapitalInvariantLaw.grid_mean_reproduction_not_solvency' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComputeCapitalInvariantLaw.escaping_singleton_gridKernel_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeCapitalInvariantLaw.grid_stationary_not_unique_not_convergent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComputeCapitalInvariantLaw.grid_mean_reproduction_not_solvency' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComputeCapitalInvariantLaw.escaping_singleton_gridKernel_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'ComputeCapitalInvariantLaw.witnessTech' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeCapitalInvariantLaw.witnessPolicy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeCapitalInvariantLaw.witnessGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -16,3 +22,5 @@
 'ComputeCapitalInvariantLaw.witnessLaw_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeCapitalInvariantLaw.two_state_grid_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeCapitalInvariantLaw.grid_law_not_capital_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeCapitalInvariantLaw.grid_stationary_exists_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeCapitalInvariantLaw.hstat_necessary_same_model' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,8 +1,8 @@
 # Stage 652: ForeseenPoolCRRA
 
-Status: PARTIAL. The equilibrium graph, closed graph and compact range are supplied. Constructing that graph from Stage 524 primitives remains OPEN. No concrete witness for the supplied graph is added in Batch H.
+Status: PARTIAL (aligned to the `formal/ForeseenPoolCRRA.lean` file header). The equilibrium graph, closed graph and compact range are supplied. Constructing that graph from Stage 524 primitives remains OPEN.
 
-File: [`formal/ForeseenPoolCRRA.lean`](../../formal/ForeseenPoolCRRA.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 1 clean audit, no sorryAx; 1 linter warning, not errors).
+File: [`formal/ForeseenPoolCRRA.lean`](../../formal/ForeseenPoolCRRA.lean). Axiom audits: 3 qualified `#print axioms` (`ForeseenPoolCRRA.foreseen_pool_of_supplied_equilibrium_graph`, `ForeseenPoolCRRA.foreseen_pool_of_supplied_equilibrium_graph_witness`, `ForeseenPoolCRRA.foreseen_pool_hU_drop_NEGATIVE`); `evidence/axioms/ForeseenPoolCRRA.txt` records only `propext`, `Classical.choice`, `Quot.sound` for the first, no `sorryAx`. The two witness/NEGATIVE audits are not yet recorded there: no compile was run in the backfill round.
 
 **Question (524 limits; 554 OPEN):** In stage 524, can households foresee the pooling rate when they buy, if their beliefs and risk aversions differ?
 
@@ -23,3 +23,9 @@ The OPEN items above are kept as originally written. Later stages settled them a
 
 - Partly closed by 653, 658, 667, 722, 724, 729: foreseen rate is undefeated (653), tie rule (667), 516 closed-graph/compact conditions (B3); uniqueness generic only.
 - Whatever the list does not cover stays OPEN.
+
+Limits (actual): the equilibrium graph is supplied, not constructed: the headline assumes the closed equilibrium set (`hE`), uniqueness (`hU`), compact range (`hK`, `hfK`), the mean identity (`hmean`), unit weights (`hone`), positive own incomes (`hA`) and a differing believed state (`hdiff`), on top of `hδ` and `hπ`. Uniqueness of the foreseen rate is not claimed.
+
+## Witness and NEGATIVE
+
+`foreseen_pool_of_supplied_equilibrium_graph_witness`: two households and two states (`Fin 2`), `δ = 0`, beliefs concentrated on the own state, constant supplied graph `jumpF 0` (own income `1` in the believed state, `3` in the other, mean `2`, weights `1`); the headline is applied by name. `foreseen_pool_hU_drop_NEGATIVE`: the same incomes with the regime jumping at `τ = 1 / 2` (`jumpF`) and `Eq` constantly true; `hδ`, `hπ`, `hE`, `hK`, `hfK`, `hmean`, `hone`, `hA` and `hdiff` are retained, the named hypothesis `hU` is dropped, and the conclusion fails because both favourites jump from `1` to `0` at `1 / 2`, so no anticipated rate is a median of them. The witness graph is constant in `τ`: it does not construct the graph from stage-524/516 primitives.

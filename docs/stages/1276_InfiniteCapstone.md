@@ -120,3 +120,19 @@ Goods capital stays constant.
 Ownership is OPEN at the witness.
 The grant regime is not instantiated there.
 Status remains PARTIAL.
+
+## Backfill pair
+
+Check-first: the existing witness applied `infinite_capstone`
+by name, but `boundaries_m5` is a bundle of cited boundaries,
+not a same-model NEGATIVE dropping one named hypothesis.
+Added `infinite_capstone_backfill_witness` (headline applied
+by name at the nonconstant-basin package; capital and cash
+convergence exported; ownership still OPEN at the witness,
+grant regime not instantiated there) and
+`infinite_capstone_NEGATIVE_dropping_hlam1` (same issuance
+`γ = 1 / 4`, weights and initial shares as the Stage 1259
+witness leg; only the named hypothesis `hlam1 : lam < 1`
+dropped, at `lam = 1` ownership concentrates, share `0` tends
+to zero, and no limit split carries the interior floor
+`1 / 20`). Additions only; label remains PARTIAL.

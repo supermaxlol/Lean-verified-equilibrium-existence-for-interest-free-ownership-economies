@@ -88,3 +88,5 @@ as-is). Governing plan read verbatim:
     index-based stage 1836 topic replaced by recovered-plan Phase C
     objective for stage 1836 (governing plan + REMAP_1829_1836.md);
     label PARTIAL retained, no label upgrade. Baseline 2026-12-19.
+
+Correction (fix brief): Resilience is shown at two canonical instances only. No general iff is proved. The headline omits the appeal edge, the unmet-branch and re-evaluation-approval legs, and criticality of verifiers A and C. The witness re-projects the closed headline.

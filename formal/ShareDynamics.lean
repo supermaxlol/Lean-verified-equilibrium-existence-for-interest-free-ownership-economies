@@ -87,6 +87,32 @@ theorem equal_returns {x : H → ℝ} (hx : ∑ k, x k = 1) {γ : ℝ} (hγ : 0 
   simp only [Pi.zero_apply, add_zero]
   rw [← Finset.sum_mul, hx, one_mul, mul_div_cancel_right₀ _ hγ.ne']
 
+/-- Witness: shares `(1, 0)`, returns `(1, 2)`, contributions `(0, 1)`;
+household `1` contributes positively and `entry` gives it a positive share. -/
+theorem entry_witness :
+    ∃ (x g e : Fin 2 → ℝ) (h : Fin 2),
+      (∀ h, 0 ≤ x h) ∧ (∀ h, 0 ≤ g h) ∧ (∀ h, 0 ≤ e h) ∧ 0 < e h ∧ 0 < next x g e h := by
+  exact ⟨![1, 0], ![1, 2], ![0, 1], 1,
+    fun h => by fin_cases h <;> norm_num,
+    fun h => by fin_cases h <;> norm_num,
+    fun h => by fin_cases h <;> norm_num, by norm_num,
+    entry (fun h => by fin_cases h <;> norm_num)
+      (fun h => by fin_cases h <;> norm_num)
+      (fun h => by fin_cases h <;> norm_num) (by norm_num)⟩
+
+/-- NEGATIVE: dropping the named hypothesis `heh` (a positive contribution)
+by moving the contribution to household `0` in the same economy, household
+`1` keeps share `0`, so the conclusion of `entry` fails. -/
+theorem entry_NEGATIVE :
+    ∃ (x g e : Fin 2 → ℝ) (h : Fin 2),
+      (∀ h, 0 ≤ x h) ∧ (∀ h, 0 ≤ g h) ∧ (∀ h, 0 ≤ e h) ∧ ¬ 0 < e h ∧
+      ¬ 0 < next x g e h := by
+  refine ⟨![1, 0], ![1, 2], ![1, 0], 1,
+    fun h => by fin_cases h <;> norm_num,
+    fun h => by fin_cases h <;> norm_num,
+    fun h => by fin_cases h <;> norm_num, by norm_num, ?_⟩
+  norm_num [next, raw, Fin.sum_univ_two]
+
 end ShareDynamics
 
 end
@@ -97,3 +123,5 @@ end
 #print axioms ShareDynamics.excluded
 #print axioms ShareDynamics.entry
 #print axioms ShareDynamics.equal_returns
+#print axioms ShareDynamics.entry_witness
+#print axioms ShareDynamics.entry_NEGATIVE

@@ -1,8 +1,8 @@
 # Stage 696 — NonLogLoop
 
-Status: PARTIAL
+Status: PROVED ON PAPER (reduced form)
 
-File: [`formal/NonLogLoop.lean`](../../formal/NonLogLoop.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx; 1 linter warning, not errors).
+File: [`formal/NonLogLoop.lean`](../../formal/NonLogLoop.lean). Axiom audits: 4 qualified `#print axioms` (`NonLogLoop.loop_exists`, `NonLogLoop.loop_unique`, `NonLogLoop.loop_exists_witness`, `NonLogLoop.loop_exists_hW_drop_NEGATIVE`); `evidence/axioms/NonLogLoop.txt` records only `propext`, `Classical.choice`, `Quot.sound` for the first 2, no `sorryAx`. The two witness/NEGATIVE audits are not yet recorded there: no compile was run in the backfill round.
 
 Non-log households inside the loop (686 open item), reduced form.
 
@@ -22,3 +22,9 @@ The OPEN items above are kept as originally written. Later stages settled them a
 
 - Closed by 706, 718: uniqueness for EIS below one; wiring.
 - Nothing in this note stays OPEN.
+
+Limits (actual): `loop_exists` assumes `hγ : ∀ h, 0 < γ h`, `hW : ∀ h, 0 ≤ W h`, continuity `hm` of the reduced-form return `m` on `Icc 0 (∑ h, W h)` and positivity `hpos` there; `loop_unique` additionally assumes `0 < ρ < 1` and `hanti` (the return does not rise with aggregate saving). The return map `m` is supplied, not derived from the loop's prices, and uniqueness for `ρ < 0` and wiring into the full loop stay OPEN as above. The file header label is PROVED ON PAPER (reduced form); this note previously said PARTIAL and is aligned to the header, with the OPEN items above kept explicit — it is not an unconditional PROVED.
+
+## Witness and NEGATIVE
+
+`loop_exists_witness`: one household, `ρ = 1 / 2`, `γ = W = m = 1`; `loop_exists` and `loop_unique` applied by name. `loop_exists_hW_drop_NEGATIVE`: same `ρ`, `γ`, `m` with `W = -1`; `hγ`, `hm`, `hpos` retained, `hW` dropped, and `Icc 0 (∑ h, W h) = Icc 0 (-1)` is empty, so no fixed point in it exists.

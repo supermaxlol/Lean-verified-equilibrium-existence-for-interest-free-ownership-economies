@@ -1,2 +1,4 @@
 'KnifeDichotomy.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KnifeDichotomy.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnifeDichotomy.dichotomy_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnifeDichotomy.dichotomy_hX_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

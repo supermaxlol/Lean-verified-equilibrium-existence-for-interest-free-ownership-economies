@@ -1966,4 +1966,137 @@ theorem boundaries_wave10 :
 
 #print axioms ComputeEquilibriumViability.boundaries_wave10
 
+/-- **Governance headline witness.** The worked-example budget
+(unit net receipts, opening cash `3`, stationary stock `4`, floor
+`2`) with a governance cost of `1 / 2` per date: the headline
+`governance_decision_preserves_viability`, applied by name, gives
+the preservation iff at horizon `2`. This is a witness for that
+headline only; it is not an equilibrium witness, and equilibrium
+existence remains OPEN as recorded above. -/
+theorem governance_decision_preserves_viability_witness :
+    ComputeProjectViabilityPath.Viable
+        (governanceBudget
+          (StochasticComputeSolvency.budgetOf (fun _ => (1 : ℝ))
+            (3 : ℝ))
+          (fun _ => (1 / 2 : ℝ)))
+        (fun _ => (4 : ℝ)) (fun _ => (2 : ℝ))
+        (fun _ => (1 / 2 : ℝ)) (fun _ => (0 : ℝ))
+        (fun _ => (0 : ℝ)) (fun _ => True) (2 : ℝ) 2 ↔
+      ComputeProjectViabilityPath.Viable
+          (StochasticComputeSolvency.budgetOf (fun _ => (1 : ℝ))
+            (3 : ℝ))
+          (fun _ => (4 : ℝ)) (fun _ => (2 : ℝ))
+          (fun _ => (1 / 2 : ℝ)) (fun _ => (0 : ℝ))
+          (fun _ => (0 : ℝ)) (fun _ => True) (2 : ℝ) 2 ∧
+        ∀ t ≤ 2, ∑ s ∈ Finset.range t, (fun _ => (1 / 2 : ℝ)) s
+          ≤ viabilitySlack
+            (StochasticComputeSolvency.budgetOf (fun _ => (1 : ℝ))
+              (3 : ℝ)) t :=
+  (governance_decision_preserves_viability.{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
+    (I := Fin 1) (κ := Fin 1) (J := Fin 1) (P := Fin 1)
+    (ι := Fin 1)
+    (StochasticComputeSolvency.budgetOf (fun _ => (1 : ℝ)) (3 : ℝ))
+    (fun _ => (4 : ℝ)) (fun _ => (2 : ℝ)) (fun _ => (1 / 2 : ℝ))
+    (fun _ => (0 : ℝ)) (fun _ => (0 : ℝ)) (fun _ => True)
+    (2 : ℝ) 2 (fun _ => (1 / 2 : ℝ)) (fun _ => by norm_num)).1
+
+#print axioms ComputeEquilibriumViability.governance_decision_preserves_viability_witness
+
+/-- **NEGATIVE: the named hypothesis `hc` cannot be dropped.**
+In the same budget family, receipts `-1` per date and opening
+cash `3` give cash `3 - t`, so the budget is not viable to
+horizon `4`. Booking the negative cost path `c = -1`, which
+violates `hc : ∀ t, 0 ≤ c t`, makes net flow zero and cash
+constant at `3`, hence viable. The preservation iff of
+`governance_decision_preserves_viability` therefore fails
+without `hc`: a negative governance cost is a subsidy that can
+rescue an unviable budget. -/
+theorem governance_cost_nonneg_necessary_NEGATIVE :
+    ¬ (ComputeProjectViabilityPath.Viable
+        (governanceBudget
+          (StochasticComputeSolvency.budgetOf (fun _ => (-1 : ℝ))
+            (3 : ℝ))
+          (fun _ => (-1 : ℝ)))
+        (fun _ => (4 : ℝ)) (fun _ => (2 : ℝ))
+        (fun _ => (1 / 2 : ℝ)) (fun _ => (0 : ℝ))
+        (fun _ => (0 : ℝ)) (fun _ => True) (2 : ℝ) 4 ↔
+      ComputeProjectViabilityPath.Viable
+          (StochasticComputeSolvency.budgetOf (fun _ => (-1 : ℝ))
+            (3 : ℝ))
+          (fun _ => (4 : ℝ)) (fun _ => (2 : ℝ))
+          (fun _ => (1 / 2 : ℝ)) (fun _ => (0 : ℝ))
+          (fun _ => (0 : ℝ)) (fun _ => True) (2 : ℝ) 4 ∧
+        ∀ t ≤ 4, ∑ s ∈ Finset.range t, (fun _ => (-1 : ℝ)) s
+          ≤ viabilitySlack
+            (StochasticComputeSolvency.budgetOf (fun _ => (-1 : ℝ))
+              (3 : ℝ)) t) := by
+  have hnet : ∀ t : ℕ,
+      (StochasticComputeSolvency.budgetOf (fun _ => (-1 : ℝ))
+        (3 : ℝ)).net t = -1 := by
+    intro t
+    unfold StochasticComputeSolvency.budgetOf
+      ComputeFirmBudgetPath.Budget.net
+    norm_num
+  have hcash : ∀ t : ℕ,
+      (StochasticComputeSolvency.budgetOf (fun _ => (-1 : ℝ))
+        (3 : ℝ)).cash t = 3 - t := by
+    intro t
+    unfold ComputeFirmBudgetPath.Budget.cash
+    show (3 : ℝ) + ∑ s ∈ Finset.range t,
+        (StochasticComputeSolvency.budgetOf (fun _ => (-1 : ℝ))
+          (3 : ℝ)).net s = 3 - t
+    rw [Finset.sum_congr rfl (fun s _ => hnet s)]
+    simp only [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
+    ring
+  have hnet_gov : ∀ t : ℕ,
+      (governanceBudget
+        (StochasticComputeSolvency.budgetOf (fun _ => (-1 : ℝ))
+          (3 : ℝ))
+        (fun _ => (-1 : ℝ))).net t = 0 := by
+    intro t
+    unfold governanceBudget StochasticComputeSolvency.budgetOf
+      ComputeFirmBudgetPath.Budget.net
+    norm_num
+  have hcash_gov : ∀ t : ℕ,
+      (governanceBudget
+        (StochasticComputeSolvency.budgetOf (fun _ => (-1 : ℝ))
+          (3 : ℝ))
+        (fun _ => (-1 : ℝ))).cash t = 3 := by
+    intro t
+    unfold ComputeFirmBudgetPath.Budget.cash
+    show (3 : ℝ) + ∑ s ∈ Finset.range t,
+        (governanceBudget
+          (StochasticComputeSolvency.budgetOf (fun _ => (-1 : ℝ))
+            (3 : ℝ))
+          (fun _ => (-1 : ℝ))).net s = 3
+    rw [Finset.sum_congr rfl (fun s _ => hnet_gov s)]
+    simp only [Finset.sum_const_zero, add_zero]
+  have hreserve_gov : ∀ t : ℕ,
+      (governanceBudget
+        (StochasticComputeSolvency.budgetOf (fun _ => (-1 : ℝ))
+          (3 : ℝ))
+        (fun _ => (-1 : ℝ))).reserve t = 0 := by
+    intro t
+    show (StochasticComputeSolvency.budgetOf (fun _ => (-1 : ℝ))
+      (3 : ℝ)).reserve t = 0
+    exact ComputeSystemViability.budgetOf_reserve' _ _ _
+  have hgov : ComputeProjectViabilityPath.Viable
+      (governanceBudget
+        (StochasticComputeSolvency.budgetOf (fun _ => (-1 : ℝ))
+          (3 : ℝ))
+        (fun _ => (-1 : ℝ)))
+      (fun _ => (4 : ℝ)) (fun _ => (2 : ℝ))
+      (fun _ => (1 / 2 : ℝ)) (fun _ => (0 : ℝ))
+      (fun _ => (0 : ℝ)) (fun _ => True) (2 : ℝ) 4 :=
+    ⟨fun _ _ => trivial, fun _ _ => by norm_num,
+      fun t _ => by rw [hcash_gov t]; norm_num,
+      fun t _ => by rw [hreserve_gov t, hcash_gov t]; norm_num⟩
+  intro hiff
+  have hb := (hiff.mp hgov).1
+  have hcash4 := hb.2.2.1 4 (by norm_num)
+  rw [hcash 4] at hcash4
+  norm_num at hcash4
+
+#print axioms ComputeEquilibriumViability.governance_cost_nonneg_necessary_NEGATIVE
+
 end ComputeEquilibriumViability

@@ -18,7 +18,7 @@ against task steer.
   proof validity never presented as claim truth, admission, or rule
   legitimacy.
 - Built: ProofDecisionAppeal, canonicalProofAppeal, ProofAppealValid (grounds, timing within deadline, IndependentOf reviewer).
-- Headline: proofDecisionAppeal1911_PARTIAL
+- Headline: proofDecisionAppeal1911_canonical_check_PARTIAL
 - Witness (Test A): witness_1911: canonical appeal valid; same reviewer ValidReview of canonical evidence appeal (1839); correction_reverses_proof_decision: age17 denial reverses to approval on corrected credential
 - NEGATIVE (Test B, same model, named hypothesis dropped): appeal_independence_drop_NEGATIVE: self-review invalid; captured governance defeats independence despite nominal separation; no grounds / late filing invalid
 - Composition (Test C, exact module/theorem): 1910 canonicalReceipt; 1909 gateDecisionFromProof/proofValidFor; 1839 canonical_valid_review/nominal_not_independent_NEGATIVE/self_review_NEGATIVE; 1840 reversal_changes_incorrect_denial; 1844 end_to_end_positive. No superseded draft, 0 keep.
@@ -46,7 +46,7 @@ against task steer.
    namespace PrivacyGate; `GateOutcome`, `Purpose`, `AppealGround` are
    imported 1813-1880 names, `Predicate`, `Credential`, `ProofContext`
    imported 1897-1904 names, none redefined.
-5. Results inventory: (a) headline proofDecisionAppeal1911_PARTIAL PROVED-in-model,
+5. Results inventory: (a) headline proofDecisionAppeal1911_canonical_check_PARTIAL PROVED-in-model,
    conditional on the tag interface and supplied policy/governance
    inputs; (b) witness; (c) NEGATIVE boundary; (d) hollow theorem;
    (e) privacy test. Stage PARTIAL.

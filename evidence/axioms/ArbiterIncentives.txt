@@ -7,3 +7,5 @@
 'ArbiterIncentives.stake_audit_tradeoff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ArbiterIncentives.example_audit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ArbiterIncentives.example_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArbiterIncentives.witness_minAudit_deters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArbiterIncentives.minAudit_deters_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

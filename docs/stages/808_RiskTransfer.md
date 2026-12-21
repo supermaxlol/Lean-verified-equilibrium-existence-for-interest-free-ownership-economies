@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/RiskTransfer.lean`](../../formal/RiskTransfer.lean) (7 theorems; imports `ShockIncidence`). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 7 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
+File: [`formal/RiskTransfer.lean`](../../formal/RiskTransfer.lean) (9 theorems; imports `ShockIncidence`). Status: **compiled** for the pre-backfill release version only (fresh build of the release in CI: 0 errors, 0 warnings, 7 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx); the backfill declarations below were not compiled in this round and their axiom-audit output is not in evidence.
 
 ## Setting
 
@@ -28,3 +28,7 @@ proportion.
 ## Not claimed
 
 - The investor's attitude to risk is not modelled. Investors may require a higher expected share to accept ownership.
+
+## Backfill
+
+`risk_transfer_witness` applies `low_states`, `high_states`, `low_strict` and `owner_floor` by name at `α = 1 / 2`, `D = 4` (low state `r = 4`, high state `r = 12`, strict state `r = 2`). `low_states_without_alpha_le_one_NEGATIVE` drops the named hypothesis `hα1 : α ≤ 1` of `low_states` in the same model (`α = 2`, `D = 10`, `r = 4`). Qualified `#print axioms` lines for both are in the source; they were not compiled in this round and audit output is not in evidence. Label check: the formal header carries no explicit PROVED/PARTIAL label, so the note's Status: PROVED has no header label to align to — mismatch flagged, label retained for the proved headlines.

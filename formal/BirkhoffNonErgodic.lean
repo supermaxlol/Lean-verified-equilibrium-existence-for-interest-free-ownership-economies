@@ -325,6 +325,108 @@ theorem shares_pos_prob (hT : MeasurePreserving T μ μ) {G : Ω → H → ℝ}
   filter_upwards [hconv] with ω hω hneg
   exact ratio_zero hx0 (fun t j => hpos _ j) (hE ω) (hek ω) (gap_of_avg hneg (hω.congr fun n => rfl))
 
+/-! ## Concrete witness and NEGATIVE for `shares_nonergodic`
+
+Two households starting at `![1 / 2, 1 / 2]`, no contributions, and the
+one-point finite measure space with `T = id` (measure-preserving, no
+ergodicity assumed) and returns `G = ![2, 1]`: on every invariant event of
+positive measure the expected log-return gap is `-log 2` times its
+measure. The NEGATIVE equalises the returns at `![1, 1]`, dropping the
+named hypothesis `hgap` (it already fails on the whole space); every
+other hypothesis is retained and the share ratio is constantly `1`. -/
+
+/-- Non-vacuity witness. Every hypothesis of `shares_nonergodic` holds
+for the concrete model (`hT`, `hG`, `hgmin`, `hGb`, `hE`, `hx0`, `hek`
+and `hgap` are checked in the proof), and the headline is applied by
+name: almost surely `x n 1 / x n 0` tends to `0`. -/
+theorem shares_nonergodic_witness :
+    ∀ᵐ ω ∂(Measure.dirac ()),
+      Tendsto (fun n => xs (![1 / 2, 1 / 2] : Fin 2 → ℝ)
+          (fun t => (fun _ : Unit => (![2, 1] : Fin 2 → ℝ)) (id^[t] ω))
+          ((fun (_ : Unit) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) ω) n 1
+          / xs (![1 / 2, 1 / 2] : Fin 2 → ℝ) (fun t => (fun _ : Unit => (![2, 1] : Fin 2 → ℝ)) (id^[t] ω))
+              ((fun (_ : Unit) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) ω) n 0) atTop (𝓝 0) := by
+  have hlog : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  refine shares_nonergodic (Ω := Unit) (μ := Measure.dirac ()) (T := id)
+    (H := Fin 2) (G := (fun _ : Unit => (![2, 1] : Fin 2 → ℝ))) (E := (fun (_ : Unit) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)))
+    (x0 := (![1 / 2, 1 / 2] : Fin 2 → ℝ)) (h := (0 : Fin 2)) (k := (1 : Fin 2)) (gmin := (1 : ℝ)) (Gmax := (2 : ℝ))
+    (MeasurePreserving.id _) (fun _ => measurable_const) (by norm_num)
+    (fun _ h => by fin_cases h <;> norm_num)
+    (fun _ _ h => by fin_cases h <;> norm_num)
+    (fun h => by fin_cases h <;> norm_num)
+    (fun _ _ => by norm_num) ?_
+  intro A hA _ hApos
+  have htoReal : 0 < (Measure.dirac () A).toReal :=
+    ENNReal.toReal_pos hApos.ne' (measure_ne_top _ _)
+  calc ∫ ω in A, (Real.log ((fun _ : Unit => (![2, 1] : Fin 2 → ℝ)) ω 1)
+        - Real.log ((fun _ : Unit => (![2, 1] : Fin 2 → ℝ)) ω 0)) ∂(Measure.dirac ())
+      = ∫ _ω in A, (-Real.log 2) ∂(Measure.dirac ()) :=
+        setIntegral_congr_fun hA (fun ω _ => by simp)
+    _ = (Measure.dirac () A).toReal * (-Real.log 2) := by
+        rw [setIntegral_const, smul_eq_mul, measureReal_def]
+    _ < 0 := mul_neg_of_pos_of_neg htoReal (by linarith)
+
+/-- NEGATIVE. The same two households, start, zero contributions and
+one-point stationary environment, but both return factors equal `1`:
+`hT`, `hG`, `hgmin`, `hGb`, `hE`, `hx0` and `hek` are retained, while
+the named hypothesis `hgap` of `shares_nonergodic` is dropped, since on
+the invariant event `univ`, of measure `1`, the expected gap is `0`, not
+negative. The conclusion fails: the shares never move, so
+`x n 1 / x n 0 = 1` for every `n`, which does not tend to `0`. -/
+theorem shares_nonergodic_hgap_drop_NEGATIVE :
+    MeasurePreserving id (Measure.dirac ()) (Measure.dirac ()) ∧
+      (∀ h : Fin 2, Measurable fun ω : Unit => (fun _ : Unit => (![1, 1] : Fin 2 → ℝ)) ω h) ∧
+      0 < (1 : ℝ) ∧
+      (∀ (ω : Unit) (h : Fin 2), (1 : ℝ) ≤ (fun _ : Unit => (![1, 1] : Fin 2 → ℝ)) ω h
+        ∧ (fun _ : Unit => (![1, 1] : Fin 2 → ℝ)) ω h ≤ 2) ∧
+      (∀ (ω : Unit) (t : ℕ) (h : Fin 2), 0 ≤ (fun (_ : Unit) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) ω t h) ∧
+      (∀ h : Fin 2, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) h) ∧
+      (∀ (ω : Unit) (t : ℕ), (fun (_ : Unit) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) ω t 1 = (0 : ℝ)) ∧
+      ¬ (∀ A : Set Unit, MeasurableSet A
+          → id ⁻¹' A =ᵐ[Measure.dirac ()] A → 0 < Measure.dirac () A
+          → ∫ ω in A, (Real.log ((fun _ : Unit => (![1, 1] : Fin 2 → ℝ)) ω 1)
+              - Real.log ((fun _ : Unit => (![1, 1] : Fin 2 → ℝ)) ω 0)) ∂(Measure.dirac ()) < 0) ∧
+      ¬ ∀ᵐ ω ∂(Measure.dirac ()),
+          Tendsto (fun n => xs (![1 / 2, 1 / 2] : Fin 2 → ℝ)
+              (fun t => (fun _ : Unit => (![1, 1] : Fin 2 → ℝ)) (id^[t] ω))
+              ((fun (_ : Unit) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) ω) n 1
+              / xs (![1 / 2, 1 / 2] : Fin 2 → ℝ) (fun t => (fun _ : Unit => (![1, 1] : Fin 2 → ℝ)) (id^[t] ω))
+                  ((fun (_ : Unit) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) ω) n 0) atTop (𝓝 0) := by
+  have hxs : ∀ (n : ℕ) (ω : Unit), xs (![1 / 2, 1 / 2] : Fin 2 → ℝ)
+        (fun t => (fun _ : Unit => (![1, 1] : Fin 2 → ℝ)) (id^[t] ω))
+        ((fun (_ : Unit) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) ω) n
+      = ![1 / 2, 1 / 2] := by
+    intro n ω
+    induction n with
+    | zero => rfl
+    | succ n ih =>
+        show ShareDynamics.next
+            (xs (![1 / 2, 1 / 2] : Fin 2 → ℝ) (fun t => (fun _ : Unit => (![1, 1] : Fin 2 → ℝ)) (id^[t] ω))
+              ((fun (_ : Unit) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) ω) n)
+            ![1, 1] (fun _ : Fin 2 => (0 : ℝ)) = ![1 / 2, 1 / 2]
+        rw [ih]
+        funext h
+        fin_cases h <;>
+          norm_num [ShareDynamics.next, ShareDynamics.raw, Fin.sum_univ_two]
+  refine ⟨MeasurePreserving.id _, fun _ => measurable_const, by norm_num,
+    fun _ h => by fin_cases h <;> norm_num,
+    fun _ _ h => by fin_cases h <;> norm_num,
+    fun h => by fin_cases h <;> norm_num, fun _ _ => by norm_num, ?_, ?_⟩
+  · intro hgap
+    have h := hgap Set.univ MeasurableSet.univ (EventuallyEq.of_eq (by simp))
+      (by simp)
+    simp at h
+  · intro hlim
+    obtain ⟨ω, hω⟩ := hlim.exists
+    obtain ⟨n, hn⟩ :=
+      (hω.eventually_lt_const (show (0 : ℝ) < 1 / 2 by norm_num)).exists
+    have hn' : xs (![1 / 2, 1 / 2] : Fin 2 → ℝ) (fun t => (fun _ : Unit => (![1, 1] : Fin 2 → ℝ)) (id^[t] ω))
+        ((fun (_ : Unit) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) ω) n 1
+        / xs (![1 / 2, 1 / 2] : Fin 2 → ℝ) (fun t => (fun _ : Unit => (![1, 1] : Fin 2 → ℝ)) (id^[t] ω))
+            ((fun (_ : Unit) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) ω) n 0 < 1 / 2 := hn
+    rw [hxs n ω] at hn'
+    norm_num at hn'
+
 end Shares
 
 end BirkhoffNonErgodic
@@ -335,3 +437,5 @@ end
 #print axioms BirkhoffNonErgodic.integral_lim
 #print axioms BirkhoffNonErgodic.shares_nonergodic
 #print axioms BirkhoffNonErgodic.shares_pos_prob
+#print axioms BirkhoffNonErgodic.shares_nonergodic_witness
+#print axioms BirkhoffNonErgodic.shares_nonergodic_hgap_drop_NEGATIVE

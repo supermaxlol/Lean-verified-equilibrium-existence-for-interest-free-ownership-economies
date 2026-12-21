@@ -9,3 +9,12 @@
 'MarkovShocks.persistence_449' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MarkovShocks.markov_coeff_733' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MarkovShocks.log_markov_732' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovShocks.stationary_mean_persistence_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovShocks.stationary_mean_persistence_composition_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MarkovShocks.stationary_mean_persistence_composition_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MarkovShocks.witness_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovShocks.converges_NEGATIVE_dropping_h2' depends on axioms: [propext, Classical.choice, Quot.sound]

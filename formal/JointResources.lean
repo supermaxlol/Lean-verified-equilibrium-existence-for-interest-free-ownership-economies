@@ -44,7 +44,32 @@ theorem holder_cons_pos (α A δ k L Lw : ℝ) (hα1 : α < 1) (hA : 0 < A) (hk 
   have h2 := mul_nonneg hw.le (sub_nonneg.2 hh)
   linarith
 
+/-- Concrete witness. At `α = 1 / 2`, `A = 2`, `δ = 0`, `k = 1`, `L = 1`
+and `Lw = 0`, holder consumption, worker consumption and replacement of
+worn capital add up exactly to output, by `resources`. -/
+theorem resources_witness :
+    ((rgross (1 / 2) 2 0 1 - 1) * 1 * 1 + wage (1 / 2) 2 1 * (1 - 0)) +
+        wage (1 / 2) 2 1 * 0 + 0 * (1 * 1) =
+      out (1 / 2) 2 (1 * 1) 1 :=
+  resources (1 / 2) 2 0 1 1 0 (by norm_num) (by norm_num)
+
+/-- NEGATIVE. Drop the named hypothesis `hh` (`Lw ≤ L`) in
+`holder_cons_pos`. At the same `α = 1 / 2`, `A = 2`, `δ = 0`, `k = 1`
+and `L = 1`, but with `Lw = 3`, the holder's consumption expression is
+`-1`, so its positivity fails; the other hypotheses of
+`holder_cons_pos` still hold at these parameters. -/
+theorem holder_cons_pos_NEGATIVE :
+    ¬ ∀ α A δ k L Lw : ℝ, α < 1 → 0 < A → 0 < k → 0 < L →
+      0 < (rgross α A δ k - 1) * k →
+      0 < (rgross α A δ k - 1) * k * L + wage α A k * (L - Lw) := by
+  intro h
+  have h1 := h (1 / 2) 2 0 1 1 3 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num [DepreciationGolden.rgross, ModifiedGoldenRule.mpk])
+  norm_num [DepreciationGolden.rgross, ModifiedGoldenRule.mpk, WageGrant.wage] at h1
+
 end JointResources
 
 #print axioms JointResources.resources
 #print axioms JointResources.holder_cons_pos
+#print axioms JointResources.resources_witness
+#print axioms JointResources.holder_cons_pos_NEGATIVE

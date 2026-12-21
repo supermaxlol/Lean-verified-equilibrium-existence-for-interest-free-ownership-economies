@@ -78,6 +78,32 @@ theorem cons_below_golden (α A β δ : ℝ) (hα : 0 < α) (hα1 : α < 1) (hA 
     A * kstar_d α A β δ ^ α - δ * kstar_d α A β δ ≤ A * kgold α A δ ^ α - δ * kgold α A δ :=
   golden_max α A δ _ hα hα1 hA hδ (kstar_d_pos α A β δ hα hA hβ hβ1 hδ.le)
 
+/-- Concrete witness for `below_golden`, applied by name at `α = 1 / 2`,
+`A = 2`, `β = 1 / 2`, `δ = 1`: the patient stock is below the
+golden-rule stock. -/
+theorem below_golden_witness :
+    kstar_d (1 / 2) 2 (1 / 2) 1 < kgold (1 / 2) 2 1 :=
+  below_golden (1 / 2) 2 (1 / 2) 1 (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+/-- NEGATIVE for `below_golden`, dropping the single named hypothesis
+`hβ1` (`β < 1`) in the same model with `β = 2` in place of `β = 1 / 2`;
+`hα`, `hα1`, `hA`, `hβ` and `hδ` still hold. Here
+`kstar_d (1 / 2) 2 2 1 = 4` while `kgold (1 / 2) 2 1 = 1`, so the
+patient stock is not below the golden-rule stock. -/
+theorem below_golden_NEGATIVE :
+    ¬ kstar_d (1 / 2) 2 2 1 < kgold (1 / 2) 2 1 := by
+  have hk : kstar_d (1 / 2 : ℝ) 2 2 1 = 4 := by
+    unfold kstar_d
+    rw [show ((1 / 2 : ℝ) * 2 * 2 / (1 - 2 * (1 - 1))) = 2 by norm_num,
+      show (1 : ℝ) / (1 - 1 / 2) = 2 by norm_num, Real.rpow_two]
+    norm_num
+  have hg : kgold (1 / 2 : ℝ) 2 1 = 1 := by
+    unfold kgold
+    rw [show ((1 / 2 : ℝ) * 2 / 1) = 1 by norm_num, Real.one_rpow]
+  rw [hk, hg]
+  norm_num
+
 end GoldenCompare
 
 #print axioms GoldenCompare.kgold_pos
@@ -85,3 +111,5 @@ end GoldenCompare
 #print axioms GoldenCompare.golden_max
 #print axioms GoldenCompare.below_golden
 #print axioms GoldenCompare.cons_below_golden
+#print axioms GoldenCompare.below_golden_witness
+#print axioms GoldenCompare.below_golden_NEGATIVE

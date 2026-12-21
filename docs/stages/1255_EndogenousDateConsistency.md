@@ -1,6 +1,6 @@
 # Stage 1255 — EndogenousDateConsistency
 
-**Label: PARTIAL.** 21 declarations, `#print axioms` on each.
+**Label: PARTIAL.** 22 declarations, `#print axioms` on each.
 Integrated in v2.31, compiled in the library; CI compiles the integrated library. Manifest,
 lakefile and axiom-log entries follow CI confirmation.
 
@@ -129,3 +129,13 @@ name).
 ## Stricter audit fix
 
 `hspend_necessary_same_witness` uses the same witness economy. Every other regime field holds. Expenditure is three against required four. Date consistency fails. Status remains PARTIAL.
+
+## Backfill check (1255-1259 round)
+
+Pair already present, note only, no formal change:
+`consistency_witness` applies `ctxOf_consistency` and
+`derived_clearing` by name at the explicit witness, and
+`hspend_necessary_same_witness` is the same-model NEGATIVE
+dropping the single named regime hypothesis `hspend`, every
+other regime field holding, with `DateConsistency` failing.
+Label remains PARTIAL; no upgrade.

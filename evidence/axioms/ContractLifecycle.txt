@@ -6,3 +6,6 @@
 'ContractLifecycle.transfer_amount' does not depend on any axioms
 'ContractLifecycle.step_version' does not depend on any axioms
 'ContractLifecycle.escrow_guarded_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContractLifecycle.step_payer_escrow_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContractLifecycle.step_payer_escrow_composition_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContractLifecycle.step_payer_escrow_composition_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

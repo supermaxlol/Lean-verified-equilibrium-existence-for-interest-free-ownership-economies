@@ -2,7 +2,7 @@
 
 Status: **PARTIAL**. Existence and scale invariance use a supplied continuous scale covariant MRS field. That field is not derived from household optimisation. Fisher unanimity assumes shareholders already agree on it.
 
-File: [`formal/DrezeScaleInvariance.lean`](../../formal/DrezeScaleInvariance.lean) (7 audited declarations; imports OwnershipLiquidityEfficiency). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, standard axioms only, no sorryAx)
+File: [`formal/DrezeScaleInvariance.lean`](../../formal/DrezeScaleInvariance.lean) (9 audited declarations; imports OwnershipLiquidityEfficiency). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
 
 ## Why this stage
 
@@ -31,3 +31,7 @@ Stage 857 proves both the exact negative diagnostic for Stage 846's fixed-weight
 
 - That shareholders unanimously agree on firm production plans when markets do not span operating states: `dreze_heterogeneous_mrs_witness` explicitly demonstrates strict shareholder disagreement resolved by ownership-weighted Drèze valuation.
 - That Stage 846's fixed unit-weight `val p` / `fundObj` are scale-invariant (explicitly disproved by `stage846_not_rescale_invariant`).
+
+## Witness and NEGATIVE (backfill)
+
+No concrete witness/NEGATIVE backfill pair and no separate `Witness857` module were present (`stage846_not_rescale_invariant` and `dreze_heterogeneous_mrs_witness` are headline diagnostic/witness results, not a backfill pair), so both were added; the PARTIAL label above is aligned with the formal header and is not upgraded. `dreze_fisher_unanimity_witness` applies `dreze_fisher_unanimity` by name with two shareholders holding equal weights `θ = 1 / 2`, two dates, unit prices and a common discount kernel `Λ i p d = lw d` (`lw false = 1`, `lw true = 1 / 2`), exporting the collapse of `drezeVal` to the common discounted value and shareholder-ranking agreement. `dreze_fisher_unanimity_negative_drop_hθsum` is the same model with the named hypothesis `hθsum : ∑ i, θ i = 1` dropped (`θ = 1` for both shareholders): at `y = 1`, `drezeVal` double-counts the common discounted value (`3 ≠ 3 / 2`), so the collapse fails without `hθsum`.

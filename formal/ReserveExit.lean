@@ -212,6 +212,25 @@ theorem drains {c0 K e : ℝ} (hK : 0 < K) (he0 : 0 < e) (he1 : e ≤ 1) (hA : 0
     nlinarith
   nlinarith
 
+/-! ### Backfill witness and NEGATIVE (Stage 1033) -/
+
+/-- **Witness.** `guarantee` at exit bound `1 / 5`, loss bound `1 / 20` and reserve
+`ρ = 6 / 25 = rstar (1 / 5) (1 / 20)`: every exit and loss within the bounds is honoured. -/
+theorem witness_1033 :
+    ∀ (e ℓ : ℝ), 0 ≤ e → e ≤ 1 / 5 → ℓ ≤ 1 / 20 → Honoured (6 / 25) ℓ e :=
+  guarantee (by norm_num) (by norm_num) (by norm_num [rstar])
+
+/-- **NEGATIVE (dropped hypothesis `hρ`).** Same bounds, reserve `ρ = 1 / 10`: the hypothesis
+`hρ : rstar eb ℓb ≤ ρ` of `guarantee` fails, and the boundary date `e = 1 / 5`, `ℓ = 1 / 20`
+is not honoured (`sharp`). -/
+theorem negative_1033_drop_hρ :
+    ¬ ∀ ρ eb ℓb : ℝ, eb ≤ 1 → ℓb ≤ 1 →
+      ∀ e ℓ, 0 ≤ e → e ≤ eb → ℓ ≤ ℓb → Honoured ρ ℓ e := by
+  intro h
+  exact sharp (by norm_num) (by norm_num) (by norm_num [rstar])
+    (h (1 / 10) (1 / 5) (1 / 20) (by norm_num) (by norm_num) (1 / 5) (1 / 20)
+      (by norm_num) le_rfl le_rfl)
+
 end ReserveExit
 
 end
@@ -230,3 +249,5 @@ end
 #print axioms ReserveExit.nav_closed
 #print axioms ReserveExit.cash_closed
 #print axioms ReserveExit.drains
+#print axioms ReserveExit.witness_1033
+#print axioms ReserveExit.negative_1033_drop_hρ

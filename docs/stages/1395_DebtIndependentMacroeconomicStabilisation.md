@@ -11,7 +11,7 @@ spanning interest-free contracts enlarges no budget set
 claims solvent in every state, fixed claims short
 exactly below threshold (`SolvencyByConstruction`,
 Stage 272) -- grep-verified in `formal/`. stage integrated in v2.32
-only; integrated in v2.32, no repo edits or commits.
+only; integrated in v2.32.
 Neighbouring stages 1392–1394, 1396 prose-cited only,
 not imported.
 
@@ -144,7 +144,7 @@ lemma names; named-argument citations matching sources
 `InterestFreeImpl.debt_adds_nothing` set-builder
 statement restated verbatim); `noncomputable section`
 placement.
-Audit: 926 lines, 35 declarations, 35 qualified
+Audit: 947 lines, 36 declarations, 36 qualified
 `#print axioms`, fields one per line, clean token
 audit (no sorry/admit, no lambda, no tool mentions).
 
@@ -157,3 +157,10 @@ audit (no sorry/admit, no lambda, no tool mentions).
   count as this witness.
 - Label stays PARTIAL. OPEN gaps stay as stated above.
 Composition OPEN: `cited_stabilisation_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.
+
+Backfill check (2026-12-21): witness/NEGATIVE pair already present
+in formal — `headline_witness` applies the headline theorem by
+name at `witnessSystem`, with `insufficient_capacity_NEGATIVE`, `procyclical_levy_base_NEGATIVE`, `reserve_depletion_NEGATIVE` (3 NEGATIVEs).
+No formal edit made in this round. Label PARTIAL aligns formal
+and note; not upgraded. Not compiled locally in this round;
+no compile claim — CI/lane verdict remains the check.

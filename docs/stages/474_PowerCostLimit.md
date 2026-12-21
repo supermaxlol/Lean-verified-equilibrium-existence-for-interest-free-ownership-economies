@@ -20,3 +20,5 @@ Contribution costs steeper than quadratic equalise ownership under pure pro-rata
 ## Open
 - The limit for `1 < p < 2` (`r > 1`) under pure pro-rata payout.
 - Other cost families. (Power costs with `lam > 0`: stages 476 and 479.)
+
+Four tests: `share_tendsto_witness` applies `share_tendsto` and `strict_ratio_step` at `b=1`, `r=1/2`, holdings `(1,3)`: household 0's share tends to `1/2` and the ratio falls strictly below `3` at once. `share_tendsto_NEGATIVE` keeps `b` and the holdings and drops the named hypothesis `hr1` (`r < 1`) at `r=1`: holdings grow by a common factor and the share stays at `1/4`. Composition: the harmonic contraction lemma is stage 473's `contract_tendsto`; `r=1` is stage 462's frozen-ratio case. Hollow: frozen share `1/4` and limit `1/2` are computed and distinct.

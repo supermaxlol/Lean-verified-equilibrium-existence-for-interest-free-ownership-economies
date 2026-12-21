@@ -113,6 +113,40 @@ theorem premium_pos [Nonempty S] (π Y : S → ℝ) (hπ : ∀ s, 0 < π s)
   rw [div_lt_iff₀ hq]
   linarith [mul_comm (∑ s, π s / Y s) (∑ s, π s * Y s)]
 
+/-- Non-vacuity witness for `premium_pos`: probabilities `1/2, 1/2` and
+output `1, 3`. Every hypothesis holds and the headline is applied. -/
+theorem witness_premium_pos :
+    (∀ s, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) s) ∧
+    (∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s = 1) ∧
+    (∀ s, 0 < (![1, 3] : Fin 2 → ℝ) s) ∧
+    (![1, 3] : Fin 2 → ℝ) 0 ≠ (![1, 3] : Fin 2 → ℝ) 1 ∧
+    1 / (∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s / (![1, 3] : Fin 2 → ℝ) s)
+      < ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s * (![1, 3] : Fin 2 → ℝ) s := by
+  have hπ : ∀ s, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) s := by
+    intro s; fin_cases s <;> norm_num
+  have hπ1 : ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s = 1 := by
+    norm_num [Fin.sum_univ_two]
+  have hY : ∀ s, 0 < (![1, 3] : Fin 2 → ℝ) s := by
+    intro s; fin_cases s <;> norm_num
+  have hvar : (![1, 3] : Fin 2 → ℝ) 0 ≠ (![1, 3] : Fin 2 → ℝ) 1 := by norm_num
+  exact ⟨hπ, hπ1, hY, hvar, premium_pos _ _ hπ hπ1 hY 0 1 hvar⟩
+
+/-- NEGATIVE for `premium_pos`, dropping the named hypothesis `hvar` that
+output differs across two states. With constant output `2` and the same
+probabilities, every other hypothesis holds, but the riskless return
+equals expected output, so the strict premium fails. -/
+theorem premium_pos_NEGATIVE :
+    (∀ s, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) s) ∧
+    (∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s = 1) ∧
+    (∀ s, 0 < (![2, 2] : Fin 2 → ℝ) s) ∧
+    ¬ ((![2, 2] : Fin 2 → ℝ) 0 ≠ (![2, 2] : Fin 2 → ℝ) 1) ∧
+    ¬ 1 / (∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s / (![2, 2] : Fin 2 → ℝ) s)
+      < ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s * (![2, 2] : Fin 2 → ℝ) s := by
+  refine ⟨fun s => by fin_cases s <;> norm_num,
+    by norm_num [Fin.sum_univ_two],
+    fun s => by fin_cases s <;> norm_num, by norm_num, ?_⟩
+  norm_num [Fin.sum_univ_two]
+
 end EquityPremium
 
 end
@@ -122,3 +156,5 @@ end
 #print axioms EquityPremium.riskless_price_ge
 #print axioms EquityPremium.premium_nonneg
 #print axioms EquityPremium.premium_pos
+#print axioms EquityPremium.witness_premium_pos
+#print axioms EquityPremium.premium_pos_NEGATIVE

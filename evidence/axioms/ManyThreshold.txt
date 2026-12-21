@@ -10,3 +10,5 @@
 'ManyThreshold.mm_gt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ManyThreshold.power_not_equalise_rstar' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ManyThreshold.power_bracket_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManyThreshold.power_not_equalise_rstar_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManyThreshold.power_not_equalise_rstar_hr_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

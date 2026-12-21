@@ -10,3 +10,5 @@
 'OperatorValueBounds.register_value_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OperatorValueBounds.valFloor_ge_val' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OperatorValueBounds.price_rise_no_wave_loss_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatorValueBounds.witness1165_value_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatorValueBounds.negative1165_dropping_hK' depends on axioms: [propext, Classical.choice, Quot.sound]

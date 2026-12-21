@@ -330,4 +330,52 @@ theorem investment_equivalence_witness :
 
 #print axioms InvestmentEquivalence.investment_equivalence_witness
 
+/-- **Witness applying the headline by name.**
+`investment_equivalence` applied at the frozen witness
+numbers: controls `θ = 2 / 7, Y = 4, e = 7 / 2,
+resource = 1, ph = 1`, R0 retained `3 / 4` and equity
+`1 / 4`, substitution `b = 1 / 4` with interest `1 / 8`,
+`Rd = Rg = Rc = 3 / 2`, face `3 / 8` against receipts `1`,
+cap `1 / 2`. Every named hypothesis holds at these numbers
+and the headline conclusion is the statement. -/
+theorem investment_equivalence_headline_witness :
+    FundingPortfolioAndGoodsClosure.allocRequired
+        (2 / 7 : ℝ) 4 (7 / 2) 1
+      = FundingPortfolioAndGoodsClosure.allocRequired
+          (2 / 7 : ℝ) 4 (7 / 2) 1 ∧
+    FundingPortfolioAndGoodsClosure.invCOf (1 : ℝ)
+        (armFunds ⟨0, 3 / 4 + 1 / 8, 1 / 4 - 1 / 4, 1 / 4,
+          1 / 8⟩)
+        (FundingPortfolioAndGoodsClosure.allocRequired
+          (2 / 7 : ℝ) 4 (7 / 2) 1)
+      = FundingPortfolioAndGoodsClosure.invCOf (1 : ℝ)
+          (armFunds ⟨0, 3 / 4, 1 / 4, 0, 0⟩)
+          (FundingPortfolioAndGoodsClosure.allocRequired
+            (2 / 7 : ℝ) 4 (7 / 2) 1) ∧
+    (3 : ℝ) / 2 = 3 / 2 ∧
+    DebtContractPrimitive.debtPayoff (3 / 8 : ℝ) 1 = 3 / 8 ∧
+    (1 : ℝ) / 4 ≤ 1 / 2 ∧ 0 < (1 : ℝ) :=
+  investment_equivalence (2 / 7 : ℝ) 4 (7 / 2) 1 1 0 (3 / 4)
+    (1 / 4) (1 / 4) (1 / 8) (3 / 2) (3 / 2) (3 / 2) (3 / 8) 1
+    (1 / 2) (by norm_num) rfl rfl (by norm_num) (by norm_num)
+
+#print axioms InvestmentEquivalence.investment_equivalence_headline_witness
+
+/-- **NEGATIVE: dropping the named hypothesis
+`hnodefault`.** Same witness numbers, with `hph`, `hRd`,
+`hRgRc` and `hcap` still holding, but receipts `1 / 4`
+against face `3 / 8`: the named no-default hypothesis
+`hnodefault` of `investment_equivalence` fails and its
+paid-at-face conclusion fails with it. -/
+theorem equivalence_without_hnodefault_NEGATIVE :
+    0 < (1 : ℝ) ∧ (3 : ℝ) / 2 = 3 / 2 ∧ (3 : ℝ) / 2 = 3 / 2 ∧
+      (1 : ℝ) / 4 ≤ 1 / 2 ∧
+      ¬ (3 : ℝ) / 8 ≤ 1 / 4 ∧
+      DebtContractPrimitive.debtPayoff (3 / 8 : ℝ) (1 / 4)
+        ≠ 3 / 8 := by
+  refine ⟨by norm_num, rfl, rfl, by norm_num, by norm_num, ?_⟩
+  norm_num [DebtContractPrimitive.debtPayoff]
+
+#print axioms InvestmentEquivalence.equivalence_without_hnodefault_NEGATIVE
+
 end InvestmentEquivalence

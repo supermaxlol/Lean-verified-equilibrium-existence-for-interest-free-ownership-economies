@@ -6,3 +6,7 @@
 'ComputeTransitionStability.stability_region' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeTransitionStability.stationary_path_included' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeTransitionStability.clearing_not_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeTransitionStability.witness_goods_log_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeTransitionStability.goods_log_gap_NEGATIVE_dropping_hK0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

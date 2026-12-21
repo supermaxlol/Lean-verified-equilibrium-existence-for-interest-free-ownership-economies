@@ -2,7 +2,7 @@
 
 Status: PARTIAL
 
-File: [`formal/IncomeFloor.lean`](../../formal/IncomeFloor.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 3 linter warnings, not errors).
+File: [`formal/IncomeFloor.lean`](../../formal/IncomeFloor.lean). Axiom audits: 5 qualified `#print axioms` (`IncomeFloor.agg_income_floor`, `IncomeFloor.invest_floor`, `IncomeFloor.self_sustaining`, `IncomeFloor.grow_rec_witness`, `IncomeFloor.grow_rec_hx_drop_NEGATIVE`); `evidence/axioms/IncomeFloor.txt` records only `propext`, `Classical.choice`, `Quot.sound` for the first 3, no `sorryAx`. The two witness/NEGATIVE audits are not yet recorded there: no compile was run in the backfill round.
 
 Stage 687 bounded aggregate savings from below by ASSUMING an income floor (`hInc`) and an investment floor (`hInv`). This stage derives both from the setup's primitives.
 
@@ -30,3 +30,9 @@ The OPEN items above are kept as originally written. Later stages settled them a
 
 - Partly closed by 709: investment floor when every project has positive unit cost.
 - Primitive conditions on the effort and claims transforms, and a household-by-household floor, stay OPEN.
+
+Limits (actual): the witness/NEGATIVE are for the recursion headline `grow_rec` (vi), which assumes `ha`, `hμ`, `hb : 0 < b`, `hK0`, `hx0`, `hab : 1 ≤ a * (1 + μ * b)` and the recursion `hx`. The path theorem `self_sustaining` is not instantiated in this round: it additionally assumes `Prim P j0 z0 μ Rm Kt κ θ0 K0`, the propensity bound `hγ`, `hb`, `hab`, and a supplied `PStep` path with `hpos`. `agg_income_floor` assumes the profitability hypothesis `hProf` and `hz`; `invest_floor` assumes `hRm`, `hKt`, `hκ`, `hc : c j = 0` and positive savings. The hypotheses are on the transformed payoffs `eco Q`/`altNet Q`; the floor is aggregate, not household-by-household. The file header label is PARTIAL and this note already agreed.
+
+## Witness and NEGATIVE
+
+`grow_rec_witness`: constant sequence `x = fun _ => 2`, `a = 1 / 2`, `μ = b = K0 = 1`, `t = 1`, floor `min 2 (1 / 1) = 1`; `grow_rec` applied by name. `grow_rec_hx_drop_NEGATIVE`: same `a`, `μ`, `b`, `K0` with `x t = 2 / (2 * t + 1)`; all hypotheses retained except `hx` (fails at `t = 0`), and the conclusion fails at `t = 1` (`1 > 2 / 3 = x 1`).

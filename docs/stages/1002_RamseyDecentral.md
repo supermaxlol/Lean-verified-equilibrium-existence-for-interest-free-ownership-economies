@@ -1,6 +1,6 @@
 # Stage 1002: RamseyDecentral (decentralising the optimal path through ownership, wages and returns)
 
-File: [`formal/RamseyDecentral.lean`](../../formal/RamseyDecentral.lean) (17 audited declarations; imports Mathlib, `RamseySufficient`, `RamseyOwnership`, `LabourCapitalCRS`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/RamseyDecentral.lean`](../../formal/RamseyDecentral.lean) (19 audited declarations; imports Mathlib, `RamseySufficient`, `RamseyOwnership`, `LabourCapitalCRS`). Not compiled in this backfill round; no CI verdict in evidence.
 
 Setting: resources `f(K) = A K^α + (1-δ)K`, log utility, `0 < β < 1`. A firm uses capital
 and one unit of labour, output `A K^α L^(1-α)` (Stage 966). One household owns all capital
@@ -60,3 +60,18 @@ transversality from an arbitrary `K_0` is not proved in this library (Stage 999)
 results are conditional on such a path.
 
 Update (Stage 1119): the planner-market equivalence now holds for any concave utility, using supergradients in place of log derivatives.
+
+## Backfill audit
+
+Witness: `path_return_witness` applies `path_return` by name at
+`α = 1 / 2`, `A = 2`, `β = 1 / 2`, `δ = 0` on the constant path `1`,
+whose consumption is constantly `2` and which meets the Euler
+equation since the gross return there is `2`. NEGATIVE:
+`path_return_NEGATIVE` drops the single named hypothesis `heu` (the
+Euler equation along the path) in the same model; on the constant
+path `4` consumption is constantly `4`, hence positive, but the gross
+return there is `3 / 2`, not `(4 / 4) / β = 2`, so the conclusion
+fails without `heu`.
+Label: PROVED, aligned with the formal header (one representative
+household), not upgraded. Not compiled in this backfill round; no CI
+verdict in evidence.

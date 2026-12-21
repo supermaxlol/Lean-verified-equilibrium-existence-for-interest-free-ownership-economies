@@ -3,3 +3,6 @@
 'CRRAOptimum.copt_props' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CRRAOptimum.crra_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CRRAOptimum.power_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRRAOptimum.crra_optimum_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRRAOptimum.power_optimum_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRRAOptimum.crra_optimum_NEGATIVE_without_hπ' depends on axioms: [propext, Classical.choice, Quot.sound]

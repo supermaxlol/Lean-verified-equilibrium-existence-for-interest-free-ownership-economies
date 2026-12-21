@@ -1,8 +1,8 @@
 # Stage 663: unique equilibrium prices in the mixed market (closes 662's open item)
 
-Status: PROVED
+Status: PROVED ON PAPER (aligned to the `formal/FisherPrices.lean` file header, which says "PROVED ON PAPER, Lean draft compiled in the library"; this note previously said PROVED — label mismatch flagged)
 
-File: [`formal/FisherPrices.lean`](../../formal/FisherPrices.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx; 6 linter warnings, not errors).
+File: [`formal/FisherPrices.lean`](../../formal/FisherPrices.lean). Axiom audits: 4 qualified `#print axioms` (`FisherPrices.swap`, `FisherPrices.prices_unique`, `FisherPrices.prices_unique_witness`, `FisherPrices.prices_unique_hM_drop_NEGATIVE`); `evidence/axioms/FisherPrices.txt` records only `propext`, `Classical.choice`, `Quot.sound` for the first 2, no `sorryAx`. The two witness/NEGATIVE audits are not yet recorded there: no compile was run in the backfill round.
 
 This covers any certainty equivalents satisfying stage 661's `CE` (continuous, homogeneous, supergradients, directional derivatives at positive value) that are also concave. That includes risk-neutral and CRRA households with different beliefs in one market.
 
@@ -13,3 +13,9 @@ This covers any certainty equivalents satisfying stage 661's `CE` (continuous, h
 - **(iii) `prices_unique`.** Prices are a function of the allocation by (ii), and both q and q' support x' by (i). So q = q'.
 
 **Not claimed:** uniqueness of the allocation, which fails when households are identical.
+
+Limits (actual): `prices_unique` assumes stage 661's full `CE` structure `hM` (including supergradients and directional derivatives at positive value), concavity `hconc`, positive budgets `hB`, and two full equilibria. Allocation uniqueness is not claimed and fails with identical households.
+
+## Witness and NEGATIVE
+
+`prices_unique_witness`: one household, one issue, linear `M k z = z 0`, `g = 1`, `B = 1`, `x = 1`, `q = q' = 1`, reusing stage 661's `linearCE`; `prices_unique` applied by name. `prices_unique_hM_drop_NEGATIVE`: two households, two issues, concave `M k z = min (z 0) (z 1)`, `B = 1`, `x k j = 1/2`, equilibria at both `q = (1, 1)` and `q' = (1/2, 3/2)`; concavity, `hB` and both equilibria retained, `hM : CE M g` dropped (for `g = 0` the supergradient field fails), and `q ≠ q'`. The NEGATIVE drops `CE` for the stated `g = 0`; it does not show that no `g` makes `min` a `CE` certainty equivalent.

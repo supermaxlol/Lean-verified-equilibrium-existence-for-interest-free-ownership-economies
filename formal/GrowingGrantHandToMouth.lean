@@ -72,6 +72,70 @@ theorem growing_grant_value (y γ : ℝ) (β : ℝ) (hy : 0 < y) (hγ : 0 ≤ γ
 theorem growth_widens_hand_to_mouth (β R γ γ' : ℝ) (h : β * R ≤ 1 + γ) (hγ : γ ≤ γ') :
     β * R ≤ 1 + γ' := by linarith
 
+
+/-- Concrete witness for `growing_grant_hand_to_mouth`, applied by name at
+`β = 1 / 2`, `R = 2`, `y = 1`, `γ = 1`, the hand-to-mouth plan
+`fun _ => 0` and horizon `T = 1`: consuming each growing grant is optimal
+against that plan. -/
+theorem growing_grant_hand_to_mouth_witness :
+    ∑ t ∈ range (1 + 1), (1 / 2 : ℝ) ^ t *
+        Real.log (cons 2 1 (grant 1 1) (fun _ : ℕ => (0 : ℝ)) t) ≤
+      ∑ t ∈ range (1 + 1), (1 / 2 : ℝ) ^ t * Real.log (grant 1 1 t) :=
+  growing_grant_hand_to_mouth (1 / 2) 2 1 1 (fun _ : ℕ => (0 : ℝ))
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (fun _ => by norm_num)
+    (fun t => by
+      rw [htm_cons]
+      exact grant_pos 1 1 (by norm_num) (by norm_num) t) 1
+
+/-- NEGATIVE for `growing_grant_hand_to_mouth`, dropping the single named
+hypothesis `hβR` (`β * R ≤ 1 + γ`) in the same model with `R = 8` in place
+of `R = 2`, so `β * R = 4 > 2 = 1 + γ`; `hβ`, `hy` and `hγ` still hold,
+and the saving plan `a 0 = 1 / 4`, `a t = 0` for `t ≥ 1` satisfies `ha`
+and `hca`. At horizon `T = 1` it consumes `3 / 4` then `4` and beats
+consuming the grants `1` then `2`. -/
+theorem growing_grant_hand_to_mouth_NEGATIVE :
+    ¬ ∑ t ∈ range (1 + 1), (1 / 2 : ℝ) ^ t *
+        Real.log (cons 8 1 (grant 1 1)
+          (fun t : ℕ => if t = 0 then (1 / 4 : ℝ) else 0) t) ≤
+      ∑ t ∈ range (1 + 1), (1 / 2 : ℝ) ^ t * Real.log (grant 1 1 t) := by
+  have hc0 : cons 8 1 (grant 1 1)
+      (fun t : ℕ => if t = 0 then (1 / 4 : ℝ) else 0) 0 = 3 / 4 := by
+    norm_num [cons_zero]
+  have hc1 : cons 8 1 (grant 1 1)
+      (fun t : ℕ => if t = 0 then (1 / 4 : ℝ) else 0) 1 = 4 := by
+    have h := cons_succ 8 1 (grant 1 1)
+      (fun t : ℕ => if t = 0 then (1 / 4 : ℝ) else 0) 0
+    rw [show (1 : ℕ) = 0 + 1 from rfl, h]
+    norm_num [grant]
+  have hL : (∑ t ∈ range (1 + 1), (1 / 2 : ℝ) ^ t *
+        Real.log (cons 8 1 (grant 1 1)
+          (fun t : ℕ => if t = 0 then (1 / 4 : ℝ) else 0) t)) =
+      Real.log (3 / 4) + (1 / 2) * Real.log 4 := by
+    norm_num [Finset.sum_range_succ, Finset.sum_range_one, hc0, hc1]
+  have hR : (∑ t ∈ range (1 + 1), (1 / 2 : ℝ) ^ t *
+        Real.log (grant 1 1 t)) = (1 / 2) * Real.log 2 := by
+    norm_num [Finset.sum_range_succ, Finset.sum_range_one, grant, Real.log_one]
+  intro hle
+  rw [hL, hR] at hle
+  have key : Real.log 2 < 2 * (Real.log (3 / 4 : ℝ) + (1 / 2) * Real.log 4) := by
+    have e : 2 * (Real.log (3 / 4 : ℝ) + (1 / 2) * Real.log 4) =
+        Real.log (9 / 4 : ℝ) := by
+      have h1 : (2 : ℝ) * Real.log (3 / 4 : ℝ) = Real.log ((3 / 4 : ℝ) ^ 2) := by
+        rw [Real.log_pow]
+        push_cast
+        ring
+      calc 2 * (Real.log (3 / 4 : ℝ) + (1 / 2) * Real.log 4)
+          = Real.log ((3 / 4 : ℝ) ^ 2) + Real.log 4 := by
+            rw [← h1]
+            ring
+        _ = Real.log (9 / 4 : ℝ) := by
+            rw [← Real.log_mul (by norm_num) (by norm_num)]
+            norm_num
+    rw [e]
+    exact Real.log_lt_log (by norm_num) (by norm_num)
+  linarith
+
 end GrowingGrantHandToMouth
 
 #print axioms GrowingGrantHandToMouth.grant_pos
@@ -79,3 +143,5 @@ end GrowingGrantHandToMouth
 #print axioms GrowingGrantHandToMouth.growing_grant_hand_to_mouth
 #print axioms GrowingGrantHandToMouth.growing_grant_value
 #print axioms GrowingGrantHandToMouth.growth_widens_hand_to_mouth
+#print axioms GrowingGrantHandToMouth.growing_grant_hand_to_mouth_witness
+#print axioms GrowingGrantHandToMouth.growing_grant_hand_to_mouth_NEGATIVE

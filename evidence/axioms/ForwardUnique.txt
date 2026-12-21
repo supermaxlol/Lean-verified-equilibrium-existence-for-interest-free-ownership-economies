@@ -2,3 +2,5 @@
 'ForwardUnique.fixed_unique_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ForwardUnique.forward_unique_concave' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ForwardUnique.forward_unique_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForwardUnique.fixed_unique_concave_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForwardUnique.fixed_unique_concave_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

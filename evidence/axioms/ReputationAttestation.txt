@@ -3,3 +3,10 @@
 'ReputationAttestation.patience_helps' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ReputationAttestation.myopic_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ReputationAttestation.one_shot_541' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReputationAttestation.reputation_one_shot_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReputationAttestation.reputation_one_shot_composition_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReputationAttestation.reputation_one_shot_composition_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -10,3 +10,5 @@
 'EndogenousCycle.total_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousCycle.share_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousCycle.expansion_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousCycle.path_exists_unique_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousCycle.path_exists_unique_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

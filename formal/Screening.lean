@@ -106,6 +106,45 @@ theorem ps_pool_mono {T : Type*} [Fintype T] (π : T → Ω → ℝ) (y : Ω →
   rw [ps_pool_return π y w θ μ hw hμ, ps_pool_return π y w θ' μ hw hμ]
   exact mul_le_mul_of_nonneg_right hθ hμ0
 
+/-- Witness for `ps_no_selection`: outputs `0, 1, 2`; a risky type with
+probabilities `1/2, 0, 1/2` and a safe type concentrated on `1` both have
+mean `1`. At share `1/4` and outside option `1/2` every hypothesis holds and
+the headline gives identical participation. -/
+theorem ps_no_selection_witness :
+    Ex (![1 / 2, 0, 1 / 2] : Fin 3 → ℝ) (![0, 1, 2] : Fin 3 → ℝ) = 1 ∧
+      Ex (![0, 1, 0] : Fin 3 → ℝ) (![0, 1, 2] : Fin 3 → ℝ) = 1 ∧
+      ((1 / 2 : ℝ) ≤ Ex (![1 / 2, 0, 1 / 2] : Fin 3 → ℝ)
+          (fun ω => (1 - 1 / 4) * (![0, 1, 2] : Fin 3 → ℝ) ω) ↔
+        (1 / 2 : ℝ) ≤ Ex (![0, 1, 0] : Fin 3 → ℝ)
+          (fun ω => (1 - 1 / 4) * (![0, 1, 2] : Fin 3 → ℝ) ω)) := by
+  have hμ : Ex (![1 / 2, 0, 1 / 2] : Fin 3 → ℝ) (![0, 1, 2] : Fin 3 → ℝ) = 1 := by
+    norm_num [Ex, Fin.sum_univ_three]
+  have hμ' : Ex (![0, 1, 0] : Fin 3 → ℝ) (![0, 1, 2] : Fin 3 → ℝ) = 1 := by
+    norm_num [Ex, Fin.sum_univ_three]
+  exact ⟨hμ, hμ', ps_no_selection _ _ _ (1 / 4) 1 (1 / 2) hμ hμ'⟩
+
+/-- NEGATIVE for `ps_no_selection` without the named hypothesis
+`hμ' : Ex π' y = μ`: a type concentrated on output `2` has mean `2`, not `1`;
+at share `1/4` and outside option `1` it participates while the mean-`1`
+risky type does not, so participation differs. -/
+theorem ps_no_selection_NEGATIVE_without_hμ' :
+    Ex (![1 / 2, 0, 1 / 2] : Fin 3 → ℝ) (![0, 1, 2] : Fin 3 → ℝ) = 1 ∧
+      ¬ Ex (![0, 0, 1] : Fin 3 → ℝ) (![0, 1, 2] : Fin 3 → ℝ) = 1 ∧
+      ¬ ((1 : ℝ) ≤ Ex (![1 / 2, 0, 1 / 2] : Fin 3 → ℝ)
+          (fun ω => (1 - 1 / 4) * (![0, 1, 2] : Fin 3 → ℝ) ω) ↔
+        (1 : ℝ) ≤ Ex (![0, 0, 1] : Fin 3 → ℝ)
+          (fun ω => (1 - 1 / 4) * (![0, 1, 2] : Fin 3 → ℝ) ω)) := by
+  have h1 : Ex (![1 / 2, 0, 1 / 2] : Fin 3 → ℝ)
+      (fun ω => (1 - 1 / 4 : ℝ) * (![0, 1, 2] : Fin 3 → ℝ) ω) = 3 / 4 := by
+    norm_num [Ex, Fin.sum_univ_three]
+  have h2 : Ex (![0, 0, 1] : Fin 3 → ℝ)
+      (fun ω => (1 - 1 / 4 : ℝ) * (![0, 1, 2] : Fin 3 → ℝ) ω) = 3 / 2 := by
+    norm_num [Ex, Fin.sum_univ_three]
+  refine ⟨by norm_num [Ex, Fin.sum_univ_three],
+    by norm_num [Ex, Fin.sum_univ_three], ?_⟩
+  rw [h1, h2]
+  norm_num
+
 end Screening
 
 end
@@ -118,3 +157,5 @@ end
 #print axioms Screening.ps_no_selection
 #print axioms Screening.ps_pool_return
 #print axioms Screening.ps_pool_mono
+#print axioms Screening.ps_no_selection_witness
+#print axioms Screening.ps_no_selection_NEGATIVE_without_hμ'

@@ -1,1 +1,3 @@
 'TwoPeriodIssuance.unique_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPeriodIssuance.unique_two_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPeriodIssuance.unique_two_hp_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

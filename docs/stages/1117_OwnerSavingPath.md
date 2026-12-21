@@ -1,6 +1,6 @@
 # Stage 1117: OwnerSavingPath (saving chosen by owners along the transition)
 
-File: [`formal/OwnerSavingPath.lean`](../../formal/OwnerSavingPath.lean) (5 audited declarations; imports `HouseholdSaving`, `OwnerTransition`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/OwnerSavingPath.lean`](../../formal/OwnerSavingPath.lean) (7 audited declarations; imports `HouseholdSaving`, `OwnerTransition`). Backfill edit not compiled; no CI verdict in evidence for this edit.
 
 Status: **PARTIAL**. Owner saving path restrictions remain. Stage 1124 bounds competing no borrowing plans. Feasibility of that rule is separate.
 
@@ -12,6 +12,9 @@ Status: **PARTIAL**. Owner saving path restrictions remain. Stage 1124 bounds co
 * `full_depreciation`: with `δ = 1` it is `α β` at every date.
 * `share_eq_sstar_iff`: with `δ < 1`, `s_t = s*` exactly at the stationary capital-output ratio `s* / δ`.
 * `rule_iff`, `constant_share_negative`: a constant saving share agrees with the owners' rule at two dates only if the capital-output ratio is the same at both. Off the stationary state, Stage 1021's constant share is not the owners' choice when `δ < 1` (NEGATIVE).
+
+* `rule_iff_witness`: non-vacuity. `rule_iff` applied by name at `α = β = δ = 1 / 2`, `K = 2`, `Y = 4`, `r = 1`, `s = 1 / 8`.
+* `rule_iff_rent_identity_NEGATIVE` (NEGATIVE): same model with `r = 0`, dropping the named hypothesis `hrK : r * K = α * Y`; `0 < Y` still holds, the share formula still gives `s = 1 / 8`, but the accumulation equation and hence the `rule_iff` equivalence fail.
 
 **Built on.** Stage 1116 (`Plan`, `polW`, `polC`, `policy_optimal`), Stage 1106 (`rent_capital`), Stage 1009 (`sstar`), Stage 1005 (`output`, `rent`, `prices_pos`), Stage 1007 (`Leq`, `Leq_spec`).
 

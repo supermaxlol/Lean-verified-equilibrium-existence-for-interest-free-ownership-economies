@@ -47,7 +47,7 @@ ownership/control distribution over the machinery.
 **Status: PARTIAL (conditional).** Operative-gate condition and
 recursion are proved in-model; real gate wiring, transition
 magnitudes and legitimacy of criteria are OPEN.
-Counts 0/2/10 unchanged. No repo edit, push, merge, CI or publish.
+Counts 0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace EpistemicPower
@@ -186,11 +186,11 @@ theorem classification_asset_inert_vs_ownership_control :
       ¬ EffectiveControl canonicalControlArrangement registry ∧
       EffectiveControl canonicalControlArrangement bank :=
   ⟨classificationPower1980_PARTIAL.2.2.2.2,
-    ownershipPower1970_PARTIAL.2.2.2.2.2.2.1,
-    ownershipPower1970_PARTIAL.2.2.2.2.2.2.2,
-    ownership_not_equivalent_effective_control1974_PARTIAL.1,
-    ownership_not_equivalent_effective_control1974_PARTIAL.2.2.1,
-    ownership_not_equivalent_effective_control1974_PARTIAL.2.2.2.1⟩
+    ownershipPower1970_canonical_check_PARTIAL.2.2.2.2.2.2.1,
+    ownershipPower1970_canonical_check_PARTIAL.2.2.2.2.2.2.2,
+    ownership_not_equivalent_effective_control1974_canonical_check_PARTIAL.1,
+    ownership_not_equivalent_effective_control1974_canonical_check_PARTIAL.2.2.1,
+    ownership_not_equivalent_effective_control1974_canonical_check_PARTIAL.2.2.2.1⟩
 
 /-- Bridge witness (Test A): operative classification decides
 access on the same path where title and effective control are

@@ -198,6 +198,30 @@ theorem evidence_witness :
   exact (underaudited_r0_worse (price := 1) (a := 1 / 8) (F := 4)
     (by norm_num) 2 1).2
 
+/-- Backfill witness: the headline `underaudited_r0_worse`
+applied by name at the witness numbers. -/
+theorem evidence_backfill_witness :
+    0 < leakage (1 : ℝ) (1 / 8 : ℝ) (4 : ℝ) ∧
+    ∃ m : ℕ, (2 : ℝ) - m * leakage (1 : ℝ) (1 / 8 : ℝ) (4 : ℝ)
+      < 1 :=
+  underaudited_r0_worse (price := (1 : ℝ)) (a := (1 / 8 : ℝ))
+    (F := (4 : ℝ)) (by norm_num) (2 : ℝ) (1 : ℝ)
+
+/-- Backfill NEGATIVE: same model with the single named
+hypothesis `h` (`a * F < price`, below the audit bound)
+dropped, by raising the audit rate to the bound `1 / 4`; the
+bound is then met and the headline conclusion fails. -/
+theorem evidence_backfill_negative_h :
+    auditBound (1 : ℝ) (4 : ℝ) ≤ (1 / 4 : ℝ) ∧
+    ¬ (1 / 4 : ℝ) * 4 < 1 ∧
+    ¬ (0 < leakage (1 : ℝ) (1 / 4 : ℝ) (4 : ℝ) ∧
+      ∃ m : ℕ, (2 : ℝ) - m * leakage (1 : ℝ) (1 / 4 : ℝ) (4 : ℝ)
+        < 1) := by
+  refine ⟨by norm_num [auditBound], by norm_num, ?_⟩
+  intro hcon
+  have hpos := hcon.1
+  norm_num [leakage] at hpos
+
 end EvidenceLayerLink
 
 #print axioms EvidenceLayerLink.auditBound
@@ -210,3 +234,5 @@ end EvidenceLayerLink
 #print axioms EvidenceLayerLink.underaudited_r0_worse
 #print axioms EvidenceLayerLink.recognition_not_truth
 #print axioms EvidenceLayerLink.evidence_witness
+#print axioms EvidenceLayerLink.evidence_backfill_witness
+#print axioms EvidenceLayerLink.evidence_backfill_negative_h

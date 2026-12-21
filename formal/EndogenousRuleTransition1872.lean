@@ -82,7 +82,7 @@ draft `InfluenceCapture1872` (batch1869-1876): 0 keep as-is.
 who sets Q_t and the cap, repeated transitions, feedback from
 R_{t+1} to W_{t+1} (Phase J), government choice (Stage 1873)
 and legitimacy are not modelled. Counts 0 closed-conditional /
-2 NEGATIVE-bounded / 10 PARTIAL unchanged. No publish/merge/push.
+2 NEGATIVE-bounded / 10 PARTIAL unchanged.
 -/
 
 namespace InstitutionalAccessControl

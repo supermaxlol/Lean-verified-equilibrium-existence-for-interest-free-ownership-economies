@@ -76,10 +76,103 @@ theorem welfare_equilibrium [Nonempty H] {δ wv : H → ℝ} (hδ : ∀ h, 0 < �
   refine ⟨he.2.2.1, fun σ h0 h1 => welfare_max hδ hw hS h0 h1 (hR σ h0 h1), fun h τ h0 h1 => ?_⟩
   exact (join_beats_storage (hδ h) (hw h) hS hn h0 h1).1
 
+/-- Witness for `welfare_equilibrium`: two members with patience `1` and endowment `2`,
+`π = 1 / 2`, `d = 2`, `w = 2`, `a = b = 1 / 2`, `B = 2`, `k = 1` (so the floor numerator is
+the constant `1 / 2`); the headline is applied by name. -/
+theorem welfare_equilibrium_witness :
+    let σs := sstar (1 / 2) 2 2 (1 / 2) (1 / 2) (s0 (1 / 2) 2 1)
+    ClaimsIncentive.gain (1 - al (1 / 2) σs) 2 1 ≤ 0 ∧
+    (∀ σ : ℝ, s0 (1 / 2) 2 1 ≤ σ → σ ≤ 1 →
+      W (fun _ : Bool => (1 : ℝ)) (fun _ : Bool => (2 : ℝ))
+          (R (S (fun _ : Bool => (1 : ℝ)) (fun _ : Bool => (2 : ℝ)))
+            (fl (1 / 2) 2 2 (1 / 2) (1 / 2) σ))
+        ≤ W (fun _ : Bool => (1 : ℝ)) (fun _ : Bool => (2 : ℝ))
+          (R (S (fun _ : Bool => (1 : ℝ)) (fun _ : Bool => (2 : ℝ)))
+            (fl (1 / 2) 2 2 (1 / 2) (1 / 2) σs))) ∧
+    (∀ h : Bool, ∀ τ : ℝ, 0 < τ → τ < (fun _ : Bool => (2 : ℝ)) h →
+      U ((fun _ : Bool => (1 : ℝ)) h) ((fun _ : Bool => (2 : ℝ)) h) 1 τ
+        ≤ U ((fun _ : Bool => (1 : ℝ)) h) ((fun _ : Bool => (2 : ℝ)) h)
+          (R (S (fun _ : Bool => (1 : ℝ)) (fun _ : Bool => (2 : ℝ)))
+            (fl (1 / 2) 2 2 (1 / 2) (1 / 2) σs))
+          (tstar ((fun _ : Bool => (1 : ℝ)) h) ((fun _ : Bool => (2 : ℝ)) h))) := by
+  have hδ : ∀ h : Bool, 0 < (fun _ : Bool => (1 : ℝ)) h := fun _ => one_pos
+  have hw : ∀ h : Bool, 0 < (fun _ : Bool => (2 : ℝ)) h := fun _ => by norm_num
+  have hSval : S (fun _ : Bool => (1 : ℝ)) (fun _ : Bool => (2 : ℝ)) = 2 := by
+    unfold S tstar
+    rw [Fintype.sum_bool]
+    norm_num
+  have hR : ∀ σ : ℝ, s0 (1 / 2) 2 1 ≤ σ → σ ≤ 1 →
+      0 < R (S (fun _ : Bool => (1 : ℝ)) (fun _ : Bool => (2 : ℝ)))
+        (fl (1 / 2) 2 2 (1 / 2) (1 / 2) σ) := by
+    intro σ _ _
+    have hfl : fl (1 / 2) 2 2 (1 / 2) (1 / 2) σ = 1 / 2 := by
+      rw [fl_linear]
+      ring
+    rw [hfl, hSval]
+    unfold R
+    norm_num
+  have hn : 0 ≤ fl (1 / 2) 2 2 (1 / 2) (1 / 2) (sstar (1 / 2) 2 2 (1 / 2) (1 / 2) (s0 (1 / 2) 2 1)) := by
+    have hfl : fl (1 / 2) 2 2 (1 / 2) (1 / 2)
+        (sstar (1 / 2) 2 2 (1 / 2) (1 / 2) (s0 (1 / 2) 2 1)) = 1 / 2 := by
+      rw [fl_linear]
+      ring
+    rw [hfl]
+    norm_num
+  exact welfare_equilibrium (δ := fun _ : Bool => (1 : ℝ)) (wv := fun _ : Bool => (2 : ℝ))
+    (π := (1 / 2 : ℝ)) (d := (2 : ℝ)) (w := (2 : ℝ)) (a := (1 / 2 : ℝ)) (b := (1 / 2 : ℝ))
+    (B := (2 : ℝ)) (k := (1 : ℝ))
+    hδ hw (by norm_num) (by norm_num) (by norm_num) hR hn
+
+/-- NEGATIVE for `welfare_equilibrium`: in the same model with `b = 5 / 2`, dropping the named
+hypothesis `hn` (`0 ≤ fl π d w a b σs`) breaks participation. Here `σs = s0 (1 / 2) 2 1 = 1 / 3`,
+`fl (1 / 2) 2 2 (1 / 2) (5 / 2) σs = -1 / 6`, so the fund return is `11 / 12 < 1` and the storage
+plan `τ = 1` beats the fund; the other hypotheses `ha`, `hB`, `hk` and `hR` still hold
+(`fl (1 / 2) 2 2 (1 / 2) (5 / 2) σ = 1 / 2 - 2σ ≥ -3 / 2` on `[σs, 1]`, so the return is at
+least `1 / 4`). -/
+theorem welfare_equilibrium_NEGATIVE :
+    ¬ ∀ τ : ℝ, 0 < τ → τ < 2 →
+      U 1 2 1 τ ≤ U 1 2
+        (R (S (fun _ : Bool => (1 : ℝ)) (fun _ : Bool => (2 : ℝ)))
+          (fl (1 / 2) 2 2 (1 / 2) (5 / 2) (sstar (1 / 2) 2 2 (1 / 2) (5 / 2) (s0 (1 / 2) 2 1))))
+        (tstar 1 2) := by
+  have hσs : sstar (1 / 2) 2 2 (1 / 2) (5 / 2) (s0 (1 / 2) 2 1) = 1 / 3 := by
+    have hslope : ¬ (0 : ℝ) ≤ 1 / 2 * (1 - 1 / 2) * 2 - 1 / 2 * (5 / 2) * 2 := by norm_num
+    unfold sstar s0
+    rw [ite_eq_right hslope]
+    norm_num
+  have hfl : fl (1 / 2) 2 2 (1 / 2) (5 / 2) (sstar (1 / 2) 2 2 (1 / 2) (5 / 2) (s0 (1 / 2) 2 1))
+      = -1 / 6 := by
+    rw [hσs, fl_linear]
+    ring
+  have hSval : S (fun _ : Bool => (1 : ℝ)) (fun _ : Bool => (2 : ℝ)) = 2 := by
+    unfold S tstar
+    rw [Fintype.sum_bool]
+    norm_num
+  have hRval : R (S (fun _ : Bool => (1 : ℝ)) (fun _ : Bool => (2 : ℝ)))
+        (fl (1 / 2) 2 2 (1 / 2) (5 / 2) (sstar (1 / 2) 2 2 (1 / 2) (5 / 2) (s0 (1 / 2) 2 1)))
+      = 11 / 12 := by
+    rw [hfl, hSval]
+    unfold R
+    norm_num
+  have hlog : Real.log (11 / 12 : ℝ) < 0 := Real.log_neg (by norm_num) (by norm_num)
+  intro hcon
+  have h := hcon 1 one_pos (by norm_num)
+  have ht : tstar (1 : ℝ) 2 = 1 := by
+    unfold tstar
+    norm_num
+  rw [hRval, ht] at h
+  unfold U at h
+  have hsub : (2 : ℝ) - 1 = 1 := by norm_num
+  rw [hsub] at h
+  simp only [Real.log_one, mul_one, one_mul, zero_add, add_zero] at h
+  linarith
+
 #print axioms WelfareObjective.utility_mono
 #print axioms WelfareObjective.R_mono
 #print axioms WelfareObjective.every_member_prefers
 #print axioms WelfareObjective.welfare_max
 #print axioms WelfareObjective.welfare_equilibrium
+#print axioms WelfareObjective.welfare_equilibrium_witness
+#print axioms WelfareObjective.welfare_equilibrium_NEGATIVE
 
 end WelfareObjective

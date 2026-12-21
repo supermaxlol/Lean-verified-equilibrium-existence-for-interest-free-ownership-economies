@@ -23,7 +23,7 @@ runtime compiler/posthoc online/certificate; assurance chain separate).
   timing, lineage, attestation, evaluation or routing leg collapsed
   into execution, deployment or truth.
 - Built: ProofTiming online/post-hoc; RelianceRecord proofAvailableAt vs reliedAt; relianceJustified = valid proof AND online timing. Same valid proof: online justified, post-hoc not.
-- Headline: postHocAndOnlineProofSemantics1943_PARTIAL
+- Headline: postHocAndOnlineProofSemantics1943_canonical_check_PARTIAL
 - Witness (Test A): witness_1943: earlier/equal availability online, later post-hoc.
 - NEGATIVE (Test B, same model, named leg dropped): posthoc_not_online_NEGATIVE: valid proof alone does not justify reliance (general claim refuted); invalid proof online also unjustified.
 - Composition (Test C, exact module/theorem): 1927 verifyInference canonical proof; 1942 assuranceChainComplete false as third separate leg.

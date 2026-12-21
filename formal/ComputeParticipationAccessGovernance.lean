@@ -733,6 +733,29 @@ theorem exclusion_without_expropriation :
   rw [htot, hsing, mul_one] at hdec'
   linarith
 
+/-- Backfill witness (non-vacuity): `exclusion_incidence` applied by
+name; its vote-weight leg at shares `![3 / 5, 2 / 5]`, quota `1 / 2`,
+holder `0`. Stage label unchanged: PARTIAL. -/
+theorem exclusion_incidence_witness :
+    VotingPower.Decisive ![3 / 5, 2 / 5] (1 / 2) {0} ↔
+      (1 / 2 : ℝ) < ![3 / 5, 2 / 5] (0 : Fin 2) :=
+  (exclusion_incidence (ι := Fin 2)).2.2.2.2.2 ![3 / 5, 2 / 5]
+    (1 / 2) 0 (by norm_num [Fin.sum_univ_two])
+
+/-- Backfill NEGATIVE: the same leg of `exclusion_incidence` with its
+named hypothesis `∑ k, x k = 1` dropped. At weights `![2 / 5, 1 / 10]`
+(total `1 / 2`) holder `0` is decisive at quota `1 / 2` although
+`1 / 2 < 2 / 5` is false, so the equivalence fails. Same two-holder
+model, one hypothesis removed; no label change. -/
+theorem exclusion_incidence_negative_without_sum_one :
+    ¬ (VotingPower.Decisive ![2 / 5, 1 / 10] (1 / 2) {0} ↔
+      (1 / 2 : ℝ) < ![2 / 5, 1 / 10] (0 : Fin 2)) := by
+  intro h
+  have hlt := h.mp (by
+    norm_num [VotingPower.Decisive, VotingPower.weight,
+      Fin.sum_univ_two])
+  norm_num at hlt
+
 end ComputeParticipationAccessGovernance
 
 #print axioms ComputeParticipationAccessGovernance.AccessRegime
@@ -746,3 +769,5 @@ end ComputeParticipationAccessGovernance
 #print axioms ComputeParticipationAccessGovernance.exit_rights_form
 #print axioms ComputeParticipationAccessGovernance.access_control_is_control
 #print axioms ComputeParticipationAccessGovernance.exclusion_without_expropriation
+#print axioms ComputeParticipationAccessGovernance.exclusion_incidence_witness
+#print axioms ComputeParticipationAccessGovernance.exclusion_incidence_negative_without_sum_one

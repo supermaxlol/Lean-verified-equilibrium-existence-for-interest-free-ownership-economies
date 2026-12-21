@@ -33,7 +33,7 @@ are stipulated arithmetic; empirical transmission rates,
 household formation and the Wave V population pathways
 are OPEN, link by link, with no direct inequality-to-
 biology claim (plan Wave V). Counts 0/2/10 unchanged.
-No repo edit, push, merge, CI or publish.
+Merged to main; not a tagged release.
 -/
 
 namespace PowerDistribution
@@ -112,13 +112,13 @@ abbrev SocialTemporalCapstone2000Headline : Prop :=
 itself, not a restated interface. -/
 theorem social_reproduction1997_composed :
     SocialReproduction1997Headline :=
-  socialReproductionMechanisms1997_PARTIAL
+  socialReproductionMechanisms1997_canonical_check_PARTIAL
 
 /-- Composition (Test C): the Stage 2000 headline theorem
 itself, not a restated interface. -/
 theorem social_temporal_capstone2000_composed :
     SocialTemporalCapstone2000Headline :=
-  socialTemporalPowerCapstone2000_PARTIAL
+  socialTemporalPowerCapstone2000_canonical_check_PARTIAL
 
 /-- Bridge witness (Test A): 1997 divergence and 2000
 agenda/counterpower legs applied beside child Omega
@@ -188,7 +188,7 @@ all six options and the pressed household's child loses
 invest -- advantage persists through the channels; with
 equalising wealth transfer the pressed child regains
 invest, so persistence is conditional, not destiny. -/
-theorem intergenerationalPowerTransmission2022_PARTIAL :
+theorem intergenerationalPowerTransmission2022_canonical_check_PARTIAL :
     Omega (childDeterminants farmerProfile.determinants
         canonicalTransmission) = allOptions ∧
       FutureOption.invest ∉
@@ -246,6 +246,18 @@ theorem transmission_not_supplied_hollow :
           zeroTransmission) := by
   refine ⟨by decide, by decide⟩
 
+/-- General headline (Stage 2022, hollow-headline fix): quantified
+statement proved by applying the in-file general lemma. The closed
+canonical conjunction is retained as `intergenerationalPowerTransmission2022_canonical_check_PARTIAL`;
+canonical values and composition legs stay there. PARTIAL: the
+general statement is narrower than the canonical conjunction. -/
+theorem intergenerationalPowerTransmission2022_PARTIAL
+    {a b : OptionDeterminants} (p : TransmissionParams)
+    (h : DeterminantDominates a b) (o : FutureOption)
+    (ho : o ∈ Omega (childDeterminants b p)) :
+    o ∈ Omega (childDeterminants a p) :=
+  omega_mono (childDeterminants_mono p h) o ho
+
 end PowerDistribution
 
 #print axioms PowerDistribution.childDeterminants_mono
@@ -254,6 +266,7 @@ end PowerDistribution
 #print axioms PowerDistribution.reproduction_bridge_witness
 #print axioms PowerDistribution.reproduction_bridge_NEGATIVE
 #print axioms PowerDistribution.reproduction_bridge_hollow
+#print axioms PowerDistribution.intergenerationalPowerTransmission2022_canonical_check_PARTIAL
 #print axioms PowerDistribution.intergenerationalPowerTransmission2022_PARTIAL
 #print axioms PowerDistribution.witness_2022
 #print axioms PowerDistribution.transmission_leg_drop_NEGATIVE

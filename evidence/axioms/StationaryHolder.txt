@@ -2,3 +2,5 @@
 'StationaryHolder.patient_holder_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StationaryHolder.stationary_forces_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StationaryHolder.stationary_ownership' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StationaryHolder.stationary_ownership_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StationaryHolder.stationary_ownership_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

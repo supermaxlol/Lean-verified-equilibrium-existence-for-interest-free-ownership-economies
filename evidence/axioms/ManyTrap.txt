@@ -8,3 +8,5 @@
 'ManyTrap.not_equalise_of_trap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ManyTrap.power_not_equalise' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ManyTrap.power_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManyTrap.power_not_equalise_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManyTrap.power_not_equalise_hcond_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

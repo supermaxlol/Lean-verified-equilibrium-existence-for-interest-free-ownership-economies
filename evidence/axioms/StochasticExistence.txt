@@ -3,3 +3,6 @@
 'StochasticExistence.equilibrium_efficient' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StochasticExistence.a3_hetero_749' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StochasticExistence.overlap_490' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticExistence.efficient_a3_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticExistence.efficient_a3_composition_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticExistence.efficient_a3_composition_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

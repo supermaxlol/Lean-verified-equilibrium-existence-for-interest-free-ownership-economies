@@ -91,6 +91,142 @@ theorem joint_constitution
   have bw := ReserveChoice.best_worst_case (I := I) hL.le
   exact ⟨fund_hat hT hLI hL, hc, by linarith, bw.1 T hT.le, bw.2.1⟩
 
+/-- Aggregate contributions at return 1 for the witness households. -/
+theorem S_one_wit : IncomeFixedPoint.S ![1 / 2, 3 / 4] ![4, 4] ![1 / 4, 1 / 4] 1
+    = 7 / 6 + 11 / 7 := by
+  simp [IncomeFixedPoint.S, IncomeFixedPoint.ts, Fin.sum_univ_two]
+  norm_num
+
+theorem dmin_wit : UnanimousTranche.dmin ![1 / 2, 3 / 4] = 1 / 2 := by
+  apply le_antisymm
+  · have h := UnanimousTranche.dmin_le ![1 / 2, 3 / 4] 0
+    norm_num at h ⊢
+    exact h
+  · obtain ⟨h, hh⟩ := UnanimousTranche.dmin_mem ![1 / 2, 3 / 4]
+    fin_cases h <;> norm_num at hh ⊢ <;> linarith
+
+/-- Joint satisfiability witness for `joint_constitution`.
+Two households have patiences `1 / 2` and `3 / 4`.
+Wealth is `4` for each household.
+Other income is `1 / 4` for each household.
+The evidence functions are `σ / 4` and `σ / 2`.
+Every hypothesis is discharged at these concrete primitives.
+The headline is then applied by name. -/
+theorem joint_constitution_witness :
+    let D := TrancheFromProduction.D 1 2 1
+    ∃ σs ∈ GeneralEvidence.feas (fun σ => σ / 4) 1 1,
+      ∃ R ∈ Icc (1 : ℝ) (1 + GeneralEvidence.flg (1 / 2) D 1 (fun σ => σ / 4)
+          (fun σ => σ / 2) σs / IncomeFixedPoint.S ![1 / 2, 3 / 4] ![4, 4] ![1 / 4, 1 / 4] 1),
+      let n := GeneralEvidence.flg (1 / 2) D 1 (fun σ => σ / 4) (fun σ => σ / 2) σs
+      let S := IncomeFixedPoint.S ![1 / 2, 3 / 4] ![4, 4] ![1 / 4, 1 / 4] R
+      let I := S + n
+      let P := TrancheFromProduction.pstar (TrancheFromProduction.val (1 / 4) D)
+        (TrancheFromProduction.val (UnanimousTranche.dmin ![1 / 2, 3 / 4]) D) S
+      ClaimsIncentive.gain (1 - σs / 4) 1 1 ≤ 0 ∧
+      (∀ σ ∈ GeneralEvidence.feas (fun σ => σ / 4) 1 1,
+        GeneralEvidence.flg (1 / 2) D 1 (fun σ => σ / 4) (fun σ => σ / 2) σ ≤ n) ∧
+      (R - 1) * S = n ∧
+      (∀ h, ∀ τ, 0 ≤ τ → τ < ![4, 4] h →
+        IncomeFixedPoint.U (![1 / 2, 3 / 4] h) (![4, 4] h) (![1 / 4, 1 / 4] h) R τ
+          ≤ IncomeFixedPoint.U (![1 / 2, 3 / 4] h) (![4, 4] h) (![1 / 4, 1 / 4] h) R
+            (IncomeFixedPoint.ts (![1 / 2, 3 / 4] h) (![4, 4] h) (![1 / 4, 1 / 4] h) R)) ∧
+      TrancheFromProduction.val (1 / 4) D ≤ P ∧ P ≤ S ∧
+      (∀ h, 0 ≤ IncomeFixedPoint.ts (![1 / 2, 3 / 4] h) (![4, 4] h) (![1 / 4, 1 / 4] h) R / S
+          * TrancheFromProduction.val (![1 / 2, 3 / 4] h) D
+        - IncomeFixedPoint.ts (![1 / 2, 3 / 4] h) (![4, 4] h) (![1 / 4, 1 / 4] h) R / S * P) ∧
+      ((1 : ℝ) < I →
+        fund (kh 1 1) I (rh I 1 1) = I + 1 ∧ capc I (rh I 1 1) (kh 1 1) = 1 ∧
+        pay (kh 1 1) I (rh I 1 1) = I - 1 ∧ ReserveChoice.covers 1 1 1 ∧
+        ∀ C T', 0 ≤ T' → ReserveChoice.covers 1 C T' → I - C ≤ I - 1) := by
+  have hS1 : 0 < IncomeFixedPoint.S ![1 / 2, 3 / 4] ![4, 4] ![1 / 4, 1 / 4] 1 := by
+    rw [S_one_wit]; norm_num
+  exact joint_constitution
+    (H := Fin 2) (δ := ![1 / 2, 3 / 4]) (wv := ![4, 4]) (y := ![1 / 4, 1 / 4])
+    (by intro h; fin_cases h <;> norm_num)
+    (by intro h; fin_cases h <;> norm_num)
+    (by intro h; fin_cases h <;> norm_num)
+    (by intro h; fin_cases h <;> norm_num)
+    (al := fun σ => σ / 4) (be := fun σ => σ / 2)
+    (by continuity) (by continuity)
+    (πp := 1 / 2) (wf := 1) (B := 1) (k := 1) (by norm_num)
+    (g := 1) (A := 2) (c := 1) (δs := 1 / 4)
+    (by norm_num) (by norm_num) (by norm_num)
+    (by rw [dmin_wit]; norm_num)
+    hS1
+    (by
+      simp only [TrancheFromProduction.val, TrancheFromProduction.D,
+        TrancheFromProduction.pistar]
+      rw [S_one_wit]; norm_num)
+    (by simp [GeneralEvidence.flg, TrancheFromProduction.D,
+      TrancheFromProduction.pistar]; norm_num)
+    (Lmax := 1) (T := 1) (by norm_num) (by norm_num)
+
+/-- NEGATIVE for `joint_constitution`.
+The same primitives are kept, except the tranche share is `g = 100`.
+This drops the named hypothesis `hcap`.
+The seller valuation is then `200 / 3`.
+Total contributions stay below `8` at every return.
+So no price can lie between the valuation and contributions.
+The full headline conclusion is false. -/
+theorem joint_constitution_NEGATIVE :
+    ¬ (let D := TrancheFromProduction.D 100 2 1
+    ∃ σs ∈ GeneralEvidence.feas (fun σ => σ / 4) 1 1,
+      ∃ R ∈ Icc (1 : ℝ) (1 + GeneralEvidence.flg (1 / 2) D 1 (fun σ => σ / 4)
+          (fun σ => σ / 2) σs / IncomeFixedPoint.S ![1 / 2, 3 / 4] ![4, 4] ![1 / 4, 1 / 4] 1),
+      let n := GeneralEvidence.flg (1 / 2) D 1 (fun σ => σ / 4) (fun σ => σ / 2) σs
+      let S := IncomeFixedPoint.S ![1 / 2, 3 / 4] ![4, 4] ![1 / 4, 1 / 4] R
+      let I := S + n
+      let P := TrancheFromProduction.pstar (TrancheFromProduction.val (1 / 4) D)
+        (TrancheFromProduction.val (UnanimousTranche.dmin ![1 / 2, 3 / 4]) D) S
+      ClaimsIncentive.gain (1 - σs / 4) 1 1 ≤ 0 ∧
+      (∀ σ ∈ GeneralEvidence.feas (fun σ => σ / 4) 1 1,
+        GeneralEvidence.flg (1 / 2) D 1 (fun σ => σ / 4) (fun σ => σ / 2) σ ≤ n) ∧
+      (R - 1) * S = n ∧
+      (∀ h, ∀ τ, 0 ≤ τ → τ < ![4, 4] h →
+        IncomeFixedPoint.U (![1 / 2, 3 / 4] h) (![4, 4] h) (![1 / 4, 1 / 4] h) R τ
+          ≤ IncomeFixedPoint.U (![1 / 2, 3 / 4] h) (![4, 4] h) (![1 / 4, 1 / 4] h) R
+            (IncomeFixedPoint.ts (![1 / 2, 3 / 4] h) (![4, 4] h) (![1 / 4, 1 / 4] h) R)) ∧
+      TrancheFromProduction.val (1 / 4) D ≤ P ∧ P ≤ S ∧
+      (∀ h, 0 ≤ IncomeFixedPoint.ts (![1 / 2, 3 / 4] h) (![4, 4] h) (![1 / 4, 1 / 4] h) R / S
+          * TrancheFromProduction.val (![1 / 2, 3 / 4] h) D
+        - IncomeFixedPoint.ts (![1 / 2, 3 / 4] h) (![4, 4] h) (![1 / 4, 1 / 4] h) R / S * P) ∧
+      ((1 : ℝ) < I →
+        fund (kh 1 1) I (rh I 1 1) = I + 1 ∧ capc I (rh I 1 1) (kh 1 1) = 1 ∧
+        pay (kh 1 1) I (rh I 1 1) = I - 1 ∧ ReserveChoice.covers 1 1 1 ∧
+        ∀ C T', 0 ≤ T' → ReserveChoice.covers 1 C T' → I - C ≤ I - 1)) := by
+  rintro ⟨σs, _hσ, R, hR, _hgain, _hmax, _hRe, _hopt, hvalP, hPS, _hgains, _hres⟩
+  have hR0 : (0 : ℝ) < R := lt_of_lt_of_le one_pos hR.1
+  have hval : TrancheFromProduction.val (1 / 4) (TrancheFromProduction.D 100 2 1)
+      = 200 / 3 := by
+    norm_num [TrancheFromProduction.val, TrancheFromProduction.D,
+      TrancheFromProduction.pistar]
+  have hSlt : IncomeFixedPoint.S ![1 / 2, 3 / 4] ![4, 4] ![1 / 4, 1 / 4] R < 8 := by
+    unfold IncomeFixedPoint.S
+    rw [Fin.sum_univ_two]
+    have h0 := (IncomeFixedPoint.ts_mem (δ := (1 : ℝ) / 2) (w := 4) (y := 1 / 4)
+      (R := R) (by norm_num) (by norm_num) hR0 (by norm_num)).2
+    have h1 := (IncomeFixedPoint.ts_mem (δ := (3 : ℝ) / 4) (w := 4) (y := 1 / 4)
+      (R := R) (by norm_num) (by norm_num) hR0 (by norm_num)).2
+    norm_num at h0 h1 ⊢
+    linarith
+  rw [hval] at hvalP
+  have h1 : (200 : ℝ) / 3 ≤ TrancheFromProduction.pstar (200 / 3)
+      (TrancheFromProduction.val (UnanimousTranche.dmin ![1 / 2, 3 / 4])
+        (TrancheFromProduction.D 100 2 1))
+      (IncomeFixedPoint.S ![1 / 2, 3 / 4] ![4, 4] ![1 / 4, 1 / 4] R) := hvalP
+  have h2 : TrancheFromProduction.pstar
+      (TrancheFromProduction.val (1 / 4) (TrancheFromProduction.D 100 2 1))
+      (TrancheFromProduction.val (UnanimousTranche.dmin ![1 / 2, 3 / 4])
+        (TrancheFromProduction.D 100 2 1))
+      (IncomeFixedPoint.S ![1 / 2, 3 / 4] ![4, 4] ![1 / 4, 1 / 4] R)
+      ≤ IncomeFixedPoint.S ![1 / 2, 3 / 4] ![4, 4] ![1 / 4, 1 / 4] R := hPS
+  rw [hval] at h2
+  linarith
+
 #print axioms JointConstitution.joint_constitution
+#print axioms JointConstitution.S_one_wit
+#print axioms JointConstitution.dmin_wit
+#print axioms JointConstitution.joint_constitution_witness
+#print axioms JointConstitution.joint_constitution_NEGATIVE
 
 end JointConstitution

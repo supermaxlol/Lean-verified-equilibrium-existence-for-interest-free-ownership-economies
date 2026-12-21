@@ -19,7 +19,7 @@ graph/citation support/contradiction abstention/capstone Theorem D).
   support in-model); computation/integrity verification never presented
   as truth verification.
 - Built: citationIntegrity (snapshot+retrieved+authenticated provenance) vs claimSupportedBy (value equality) independent: B integrity without support, unauthenticated A value-match without integrity.
-- Headline: citationIntegrityVsSupport1934_PARTIAL
+- Headline: citationIntegrityVsSupport1934_canonical_check_PARTIAL
 - Witness (Test A): witness_1934: A integrity+support composes 1933 backed link.
 - NEGATIVE (Test B, same model, named leg dropped): integrity_not_support_NEGATIVE: forall integrity->support false, B counterexample; supported claim 5 still != correct 6.
 - Composition (Test C, exact module/theorem): 1929 provenanceRecorded, 1930 snapshot, 1931 trace, 1933 linkBacked, 1928 correctAnswer1928.

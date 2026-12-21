@@ -2,7 +2,7 @@
 
 Status: PARTIAL
 
-Lean 4.35 + Mathlib. 13 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Mathlib-only.
+Lean 4.35 + Mathlib. 15 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Mathlib-only.
 
 Setting: finite states, probabilities `π`, output `y`. Debt with face `D` repays `min (y s) D`; the state is verified at cost `c ≥ 0` exactly in default (`y s < D`). The lender's outside option is cash at zero return. `D0` is a face that returns the principal `I` (`I ≤ lender D0`), and `D ≥ D0` is any face that carries a premium.
 
@@ -23,3 +23,5 @@ Reading: the information results (stages 303, 309, 321, 327) justify the debt *s
 - First-order stochastic dominance is assumed (as an inequality on monotone payoffs), not derived from MLRP.
 - The optimality of the debt shape itself is stage 327 (Innes) and is not re-proved here.
 - The lender's outside option is fixed at zero return. If the lender has a positive-return alternative, that return is a real opportunity cost and is outside this model.
+
+Witness and NEGATIVE (fix round): `zero_premium_dominates_witness` inhabits every capstone hypothesis on two states (outputs 1 and 3, equal probabilities under both effort distributions, cost 1/10, break-even face 1 returning principal 1, premium face 2) and applies `zero_premium_dominates`. `zero_premium_dominates_without_premium_order_NEGATIVE` drops only the premium order `D0 ≤ D` on the same model: at face 0 the residual is 2, above the residual 1 at the break-even face, so the conclusion fails. OPEN remaining: existence of a break-even face and derivation of FOSD are still assumed, as in Limits. Status remains PARTIAL.

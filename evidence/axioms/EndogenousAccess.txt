@@ -22,4 +22,8 @@
 'EndogenousAccess.witnessShares' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousAccess.witnessRegimeValue' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousAccess.endogenous_access_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousAccess.access_successor_is_backward_induction_component' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'EndogenousAccess.backward_induction_access_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousAccess.closed_no_reopening_hq_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

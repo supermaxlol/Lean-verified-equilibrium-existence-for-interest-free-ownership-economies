@@ -415,7 +415,9 @@ theorem aggregates_converge (H : Hyp μ m φ A α i0) (hs : 0 < s) (hδ : 0 < δ
     have h := ((output_tendsto (A := A) (α := α) hK' hL' S.K_pos S.L_pos).const_mul s).div
       (hK'.const_mul (1 - δ)) hV
     have hlimit : s * output A α K L / ((1 - δ) * K) = γ := by
-      rw [S.issue, invest_self, ← (invest_stationary S).2]
+      have hγ : γ = issueRate δ K (invest δ K K) :=
+        (eq_issueRate_iff _ _ _ _ hδ1 S.K_pos).2 S.issue
+      rw [hγ, invest_self, ← (invest_stationary S).2]
       rfl
     rw [hlimit] at h
     exact h.congr (fun t => (e t).symm)
@@ -554,6 +556,97 @@ theorem equal_kappa_step (γ' : ℕ → ℝ) (lam c : ℝ) (x0 : I → ℝ) (hc 
 
 end Failures
 
+/-- Concrete witness applying `integrated_converge` by name: one household
+type (`μ = 1`, `m = 0`, `φ = 1`, `κ = 1`), `A = 1`, `α = 1 / 2`, saving
+share `s = 1 / 2`, depreciation `δ = 1 / 2`, sold fraction `lam = 1 / 2`,
+starting capital `K0 = 1` and starting shares `x0 = 1`. The stationary
+state is the one supplied by Stage 1015's `exists_unique` at the same
+parameters, and the whole path converges to it. -/
+theorem witness_integrated_converge :
+    ∃ K L w r γ : ℝ, ∃ ℓ x : Fin 1 → ℝ,
+      IsStationary (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2)
+          (1 / 2) (1 / 2) K L w r γ ℓ x ∧
+        Tendsto (Kp (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2) (1 / 2) 1) atTop (𝓝 K) ∧
+        Tendsto (Lp (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2) (1 / 2) 1) atTop (𝓝 L) ∧
+        Tendsto (wp (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2) (1 / 2) 1) atTop (𝓝 w) ∧
+        Tendsto (rp (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2) (1 / 2) 1) atTop (𝓝 r) ∧
+        Tendsto (γp (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2) (1 / 2) 1) atTop (𝓝 γ) ∧
+        ∀ i, Tendsto (fun t => xp (fun _ : Fin 1 => (1 : ℝ))
+          (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2) (1 / 2) (1 / 2) 1
+          (fun _ : Fin 1 => (1 : ℝ)) t i) atTop (𝓝 (x i)) := by
+  have hHyp : Hyp (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+      (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) 0 :=
+    ⟨fun _ => by norm_num, fun _ => by norm_num, fun _ => by norm_num, by norm_num,
+      by norm_num, by norm_num, rfl, by norm_num⟩
+  obtain ⟨⟨K, L, w, r, γ, ℓ, x, S⟩, -⟩ :=
+    IntegratedStationary.exists_unique (μ := fun _ : Fin 1 => (1 : ℝ))
+      (m := fun _ : Fin 1 => (0 : ℝ)) (φ := fun _ : Fin 1 => (1 : ℝ))
+      (κ := fun _ : Fin 1 => (1 : ℝ)) (A := (1 : ℝ)) (α := (1 / 2 : ℝ))
+      (s := (1 / 2 : ℝ)) (δ := (1 / 2 : ℝ)) (lam := (1 / 2 : ℝ)) (i0 := (0 : Fin 1))
+      hHyp (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      (fun _ => by norm_num)
+  exact ⟨K, L, w, r, γ, ℓ, x, S,
+    integrated_converge (μ := fun _ : Fin 1 => (1 : ℝ)) (m := fun _ : Fin 1 => (0 : ℝ))
+      (φ := fun _ : Fin 1 => (1 : ℝ)) (κ := fun _ : Fin 1 => (1 : ℝ)) (A := (1 : ℝ))
+      (α := (1 / 2 : ℝ)) (s := (1 / 2 : ℝ)) (δ := (1 / 2 : ℝ)) (lam := (1 / 2 : ℝ))
+      (i0 := (0 : Fin 1)) (K0 := (1 : ℝ)) (x0 := fun _ : Fin 1 => (1 : ℝ)) hHyp
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      (fun _ => by norm_num) S (by norm_num)
+      ⟨fun _ => by norm_num, by simp⟩⟩
+
+/-- NEGATIVE: same model with starting capital `K0 = 0`, dropping the named
+hypothesis `h0` (`0 < K0`) of `integrated_converge`. Capital then stays at
+`0` at every date (output at zero capital is zero), so it does not converge
+to the positive stationary capital. The other hypotheses (`Hyp`,
+`0 < s`, `0 < δ < 1`, `0 ≤ lam < 1`, `κ > 0`, simplex starting shares)
+hold, and a stationary state at these parameters exists by the witness
+above. -/
+theorem integrated_converge_NEGATIVE_dropping_h0 :
+    ∀ K L w r γ : ℝ, ∀ ℓ x : Fin 1 → ℝ,
+      IsStationary (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2)
+          (1 / 2) (1 / 2) K L w r γ ℓ x →
+        ¬ (Tendsto (Kp (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+            (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2) (1 / 2) 0) atTop (𝓝 K) ∧
+          Tendsto (Lp (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+            (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2) (1 / 2) 0) atTop (𝓝 L) ∧
+          Tendsto (wp (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+            (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2) (1 / 2) 0) atTop (𝓝 w) ∧
+          Tendsto (rp (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+            (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2) (1 / 2) 0) atTop (𝓝 r) ∧
+          Tendsto (γp (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+            (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2) (1 / 2) 0) atTop (𝓝 γ) ∧
+          ∀ i, Tendsto (fun t => xp (fun _ : Fin 1 => (1 : ℝ))
+            (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+            (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2) (1 / 2) (1 / 2) 0
+            (fun _ : Fin 1 => (1 : ℝ)) t i) atTop (𝓝 (x i))) := by
+  intro K L w r γ ℓ x S h
+  have hKp : ∀ t, Kp (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+      (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2) (1 / 2) 0 t = 0 := by
+    intro t
+    induction t with
+    | zero => rfl
+    | succ t ih =>
+      have hout : output 1 (1 / 2) 0 (Lp (fun _ : Fin 1 => (1 : ℝ))
+          (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2)
+          (1 / 2) 0 t) = 0 := by
+        unfold output
+        rw [Real.zero_rpow (by norm_num : (1 / 2 : ℝ) ≠ 0)]
+        ring
+      rw [Kp_succ t, ih, hout]
+      norm_num
+  obtain ⟨N, hN⟩ := (Metric.tendsto_atTop.1 h.1) (K / 2) (by linarith [S.K_pos])
+  have hN' := hN N le_rfl
+  rw [hKp N, Real.dist_eq, zero_sub, abs_neg, abs_of_pos S.K_pos] at hN'
+  linarith [S.K_pos]
+
 end IntegratedStability
 
 #print axioms IntegratedStability.contract_tendsto
@@ -573,3 +666,5 @@ end IntegratedStability
 #print axioms IntegratedStability.lambda_one_not_unique
 #print axioms IntegratedStability.lambda_one_vanishes
 #print axioms IntegratedStability.equal_kappa_step
+#print axioms IntegratedStability.witness_integrated_converge
+#print axioms IntegratedStability.integrated_converge_NEGATIVE_dropping_h0

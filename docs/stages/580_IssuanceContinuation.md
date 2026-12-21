@@ -2,7 +2,10 @@
 
 Status: PARTIAL
 
-File: [`formal/IssuanceContinuation.lean`](../../formal/IssuanceContinuation.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx).
+Scope check: Label line says proved, but the headline result rests on an open nondegeneracy hypothesis. The claims below are limited to what the Lean states.
+
+
+File: [`formal/IssuanceContinuation.lean`](../../formal/IssuanceContinuation.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx).
 
 Label: **PARTIAL**, under the assumptions below.
 
@@ -30,3 +33,27 @@ What stays open: the nondegeneracy hypothesis itself. Numerically (working notes
 so it is invertible at every equilibrium found. That is evidence, not a proof.
 
 The nondegeneracy hypothesis is OPEN.
+
+## Witness and NEGATIVE
+
+Witness: `unique_all_model_witness`.
+One class, patience `1`, weight `5 / 2`, one household, horizon `1`,
+`p = 2`, issuance interval `[0, 1]`.
+Every headline hypothesis is checked, including `hnd`: at horizon `1`
+the transfer sum in `Φ` is empty, so `Φ` does not depend on `e`
+(`Φ_one_e`), and stage 570's `FrechetLink.frechet_link` at `e = 0`
+gives the lower bound that makes the derivative injective.
+The headline `unique_all_model` is then applied by name.
+
+NEGATIVE: `unique_all_model_hp_drop_NEGATIVE`.
+The same model with `p = 1 / 2`, dropping the named hypothesis
+`hp : 1 < p`; the elementary hypotheses `hN`, `hB`, `hπ`, `hπp`, `hn`
+and `hē` are retained (`hnd` is not asserted for this instance).
+At `e = 0` both `![1, 4]` and `![1, 1 / 4]` are positive zeros, so
+uniqueness fails.
+
+Limits: the witness discharges `hnd` only in this horizon-`1` case,
+where `e` does not enter `Φ`. It does not discharge `hnd` for horizon
+at least `2`, and the label stays **PARTIAL** as a conditional theorem;
+stage 586 later proves Gap B for every `N` without this hypothesis.
+The abstract headline `unique_all` is not separately witnessed.

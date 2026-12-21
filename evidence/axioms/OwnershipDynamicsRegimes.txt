@@ -18,11 +18,21 @@
 'OwnershipDynamicsRegimes.lender_share_step_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OwnershipDynamicsRegimes.regimePath_simplex' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OwnershipDynamicsRegimes.lender_share_path_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OwnershipDynamicsRegimes.regimePath_zero_interest_eq_sharePath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipDynamicsRegimes.regimePath_zero_interest_eq_sharePath' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'OwnershipDynamicsRegimes.r0_concentration_unequal_patience' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OwnershipDynamicsRegimes.debt_not_necessary_for_concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OwnershipDynamicsRegimes.debt_not_sufficient_for_concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipDynamicsRegimes.debt_not_necessary_for_concentration' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OwnershipDynamicsRegimes.debt_not_sufficient_for_concentration' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'OwnershipDynamicsRegimes.equal_patience_transfer_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OwnershipDynamicsRegimes.r0_floor_bounds_herf' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OwnershipDynamicsRegimes.witnessTerms' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OwnershipDynamicsRegimes.ownership_dynamics_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipDynamicsRegimes.witness_r1_lender_share_backfill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipDynamicsRegimes.negative_r1_lender_share_without_hdebt_backfill' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

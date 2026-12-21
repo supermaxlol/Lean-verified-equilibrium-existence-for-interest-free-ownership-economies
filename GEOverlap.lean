@@ -992,12 +992,11 @@ theorem general_preferences_equilibrium {S : Type*} [Fintype S] [Nonempty S]
     fun y hby hbuy => hdmax p y ⟨hby, hbuy⟩, fun s => ?_⟩
   have hps := hp s; simp only [Pi.sub_apply] at hps; linarith
 
-/-- **Incomplete-markets (Radner) equilibrium exists — witnessed.**  One asset, two
-states: a single asset cannot span two states, so markets are *strictly incomplete*.
-A competitive equilibrium still exists — an instance of the asset-market theorem,
-which needs only full *column* rank (injective portfolios), never spanning. This
-shows the interest-free existence result already covers the incomplete-markets
-(Radner) case. -/
+/-- **One-asset instance of the asset-market theorem.**  One asset, two states, so markets
+are incomplete. The statement concludes only that some price and holding `θstar` with
+`θstar j ≤ 1` meet the box and budget constraints. It is not a full Radner equilibrium: no
+household optimality or exact clearing appears in the conclusion. Incomplete-markets existence
+with heterogeneous CRRA households is Stage 386. -/
 theorem incomplete_markets_equilibrium_exists :
     ∃ q : priceSimplex (Fin 1), ∃ θstar : Fin 1 → ℝ,
       (∀ j, θstar j ∈ Set.Icc (0:ℝ) 1) ∧

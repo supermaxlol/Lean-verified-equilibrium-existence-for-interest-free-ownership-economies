@@ -31,6 +31,9 @@ wear and obsolescence `δh`, operating cost `c`, owners' shares `α`.
   balances that grow at rate `G` has a price level that falls by the factor `G` each period
   (Stage 369). Its purchasing power is constant exactly when `G = 1`. A capped supply does not by
   itself give a stable unit.
+* `owner_return_witness`: `owner_return` applied by name at price `p = 3`, hardware price
+  `q = 2`, wear `δh = 1 / 4`, patience rate `ρ = 1 / 2` and capacity `B = 4`, so the owners'
+  return is `5 / 4` and exceeds `ρ` exactly when investment pays.
 
 **Built on.** Stage 1125 (`value`, `hardware_optimal`, `threshold_iff`), Stage 205
 (`ownership_allocation_conservation`), Stage 369 (`OLGMoney.price`, `price_return`).
@@ -61,7 +64,11 @@ theorem owner_return {p q δh ρ B : ℝ} (hq : 0 < q) (hB : 0 < B) :
     rw [cash_flow]; field_simp; ring
   refine ⟨h1, ?_⟩
   rw [h1, ComputeInvestment.threshold_iff hq]
-  constructor <;> intro h <;> linarith
+  constructor
+  · intro h
+    linarith
+  · intro h
+    linarith
 
 /-- **Ownership claims add up to the cash flow.** -/
 theorem claims_conserve {H : Type*} [Fintype H] (α : H → ℝ) (hsum : ∑ i, α i = 1) (z : ℝ) :
@@ -90,6 +97,22 @@ theorem capped_unit_drifts {M N0 G m : ℝ} (hM : 0 < M) (hN : 0 < N0) (hG : 0 <
   · rw [← hr, ← h, div_self hp.ne']
   · subst h; rw [div_eq_iff hp.ne', one_mul] at hr; exact hr.symm
 
+/-- **Non-vacuity witness for `owner_return`.** The price is `p = 3`, the
+hardware price is `q = 2`, wear is `δh = 1 / 4`, the patience rate is
+`ρ = 1 / 2` and the capacity is `B = 4`. So `0 < q` and `0 < B`, and
+`owner_return` gives that the owners' return is `3 / 2 - 1 / 4` and
+exceeds `ρ` exactly when investment pays. -/
+theorem owner_return_witness :
+    0 < (2 : ℝ) ∧ 0 < (4 : ℝ) ∧
+      (cashFlow (3 : ℝ) (2 : ℝ) (1 / 4 : ℝ) (0 : ℝ) (4 : ℝ) /
+          ((2 : ℝ) * (4 : ℝ)) = (3 : ℝ) / (2 : ℝ) - (1 / 4 : ℝ) ∧
+        ((1 / 2 : ℝ) < cashFlow (3 : ℝ) (2 : ℝ) (1 / 4 : ℝ) (0 : ℝ) (4 : ℝ) /
+            ((2 : ℝ) * (4 : ℝ)) ↔
+          (2 : ℝ) * ((1 / 4 : ℝ) + (1 / 2 : ℝ)) < (3 : ℝ))) :=
+  ⟨by norm_num, by norm_num,
+    owner_return (p := (3 : ℝ)) (q := (2 : ℝ)) (δh := (1 / 4 : ℝ))
+      (ρ := (1 / 2 : ℝ)) (B := (4 : ℝ)) (by norm_num) (by norm_num)⟩
+
 end ComputeClaims
 
 #print axioms ComputeClaims.cash_flow
@@ -98,3 +121,4 @@ end ComputeClaims
 #print axioms ComputeClaims.claim_bears_demand
 #print axioms ComputeClaims.credit_fixed_by_definition
 #print axioms ComputeClaims.capped_unit_drifts
+#print axioms ComputeClaims.owner_return_witness

@@ -105,3 +105,16 @@ resolution, recognition/appeals, trigger-rule governance) is Wave
 8/9/10. Legal enforceability of write-offs and claimant acceptance are
 stated, not modelled as equilibrium. Manifest/lakefile/axiom-log
 entries follow CI confirmation.
+
+
+## Backfill witness/NEGATIVE (not compiled locally)
+
+Check-first found no witness/NEGATIVE pair in the formal module or
+this note. Added `resolution_not_restoration_witness` (assets `8`,
+dues `10`, loss `5`, equity `3`; headline applied by name) and
+`resolution_not_restoration_NEGATIVE_dropping_hshort` (same model,
+dues `8`, dropping the named hypothesis `hshort : assets < dues`;
+`hexcess` retained, positive-write-off leg fails), with qualified
+`#print axioms` for both. Declaration count corrected to 15
+(13 before, +2). Status remains PARTIAL; no label upgrade. These
+additions were not compiled locally; CI is the verdict.

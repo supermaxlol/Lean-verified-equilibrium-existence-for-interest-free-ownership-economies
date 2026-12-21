@@ -132,6 +132,61 @@ theorem qard_ic_iff (πH πL y : S → ℝ) (I κ : ℝ) (hH : ∑ s, πH s = 1)
     ICe πH πL y (fun s => min (y s) I) κ ↔ κ ≤ Ex πH y - Ex πL y := by
   unfold ICe; rw [qard_gain_default πH πL y I hH hL hsame]
 
+/-- Witness for `ps_financeable_iff`: outputs `0` and `4`; high effort puts
+probability `3/4` on output `4` (mean `3`), low effort `1/4` (mean `1`).
+Effort cost `1` and principal `1` satisfy every hypothesis, and the headline
+produces a financing share. -/
+theorem ps_financeable_iff_witness :
+    0 < Ex (![1 / 4, 3 / 4] : Fin 2 → ℝ) (![0, 4] : Fin 2 → ℝ) -
+        Ex (![3 / 4, 1 / 4] : Fin 2 → ℝ) (![0, 4] : Fin 2 → ℝ) ∧
+      0 < Ex (![1 / 4, 3 / 4] : Fin 2 → ℝ) (![0, 4] : Fin 2 → ℝ) ∧
+      0 ≤ (1 : ℝ) ∧ 0 ≤ (1 : ℝ) ∧
+      ∃ θ : ℝ, 0 ≤ θ ∧ θ ≤ 1 ∧
+        ICe (![1 / 4, 3 / 4] : Fin 2 → ℝ) (![3 / 4, 1 / 4] : Fin 2 → ℝ)
+            (![0, 4] : Fin 2 → ℝ) (fun s => θ * (![0, 4] : Fin 2 → ℝ) s) 1 ∧
+          (1 : ℝ) ≤ θ * Ex (![1 / 4, 3 / 4] : Fin 2 → ℝ) (![0, 4] : Fin 2 → ℝ) := by
+  have hEH : Ex (![1 / 4, 3 / 4] : Fin 2 → ℝ) (![0, 4] : Fin 2 → ℝ) = 3 := by
+    norm_num [Ex, Fin.sum_univ_two]
+  have hEL : Ex (![3 / 4, 1 / 4] : Fin 2 → ℝ) (![0, 4] : Fin 2 → ℝ) = 1 := by
+    norm_num [Ex, Fin.sum_univ_two]
+  have hΔ : 0 < Ex (![1 / 4, 3 / 4] : Fin 2 → ℝ) (![0, 4] : Fin 2 → ℝ) -
+      Ex (![3 / 4, 1 / 4] : Fin 2 → ℝ) (![0, 4] : Fin 2 → ℝ) := by
+    rw [hEH, hEL]; norm_num
+  have hEHpos : 0 < Ex (![1 / 4, 3 / 4] : Fin 2 → ℝ) (![0, 4] : Fin 2 → ℝ) := by
+    rw [hEH]; norm_num
+  refine ⟨hΔ, hEHpos, by norm_num, by norm_num, ?_⟩
+  exact (ps_financeable_iff _ _ _ 1 1 hΔ hEHpos (by norm_num) (by norm_num)).2
+    (by rw [hEH, hEL]; norm_num)
+
+/-- NEGATIVE for `ps_financeable_iff` without the named hypothesis
+`hΔ : 0 < Ex πH y - Ex πL y`: swapping the effort distributions (high-effort
+mean `1`, low-effort mean `3`) keeps the other hypotheses and the right-hand
+bound at principal `1`, but no share in `[0, 1]` is incentive compatible, so
+the equivalence fails. -/
+theorem ps_financeable_iff_NEGATIVE_without_hΔ :
+    ¬ (0 < Ex (![3 / 4, 1 / 4] : Fin 2 → ℝ) (![0, 4] : Fin 2 → ℝ) -
+        Ex (![1 / 4, 3 / 4] : Fin 2 → ℝ) (![0, 4] : Fin 2 → ℝ)) ∧
+      0 < Ex (![3 / 4, 1 / 4] : Fin 2 → ℝ) (![0, 4] : Fin 2 → ℝ) ∧
+      0 ≤ (1 : ℝ) ∧ 0 ≤ (1 : ℝ) ∧
+      ¬ ((∃ θ : ℝ, 0 ≤ θ ∧ θ ≤ 1 ∧
+          ICe (![3 / 4, 1 / 4] : Fin 2 → ℝ) (![1 / 4, 3 / 4] : Fin 2 → ℝ)
+              (![0, 4] : Fin 2 → ℝ) (fun s => θ * (![0, 4] : Fin 2 → ℝ) s) 1 ∧
+            (1 : ℝ) ≤ θ * Ex (![3 / 4, 1 / 4] : Fin 2 → ℝ) (![0, 4] : Fin 2 → ℝ)) ↔
+        (1 : ℝ) ≤ Ex (![3 / 4, 1 / 4] : Fin 2 → ℝ) (![0, 4] : Fin 2 → ℝ) *
+          (1 - 1 / (Ex (![3 / 4, 1 / 4] : Fin 2 → ℝ) (![0, 4] : Fin 2 → ℝ) -
+            Ex (![1 / 4, 3 / 4] : Fin 2 → ℝ) (![0, 4] : Fin 2 → ℝ)))) := by
+  have hEH : Ex (![3 / 4, 1 / 4] : Fin 2 → ℝ) (![0, 4] : Fin 2 → ℝ) = 1 := by
+    norm_num [Ex, Fin.sum_univ_two]
+  have hEL : Ex (![1 / 4, 3 / 4] : Fin 2 → ℝ) (![0, 4] : Fin 2 → ℝ) = 3 := by
+    norm_num [Ex, Fin.sum_univ_two]
+  refine ⟨by rw [hEH, hEL]; norm_num, by rw [hEH]; norm_num, by norm_num,
+    by norm_num, ?_⟩
+  intro hiff
+  obtain ⟨θ, -, hθ1, hic, -⟩ := hiff.2 (by rw [hEH, hEL]; norm_num)
+  unfold ICe at hic
+  rw [ps_gain, hEH, hEL] at hic
+  nlinarith
+
 end MoralHazard
 
 end
@@ -145,3 +200,5 @@ end
 #print axioms MoralHazard.qard_gain
 #print axioms MoralHazard.qard_gain_default
 #print axioms MoralHazard.qard_ic_iff
+#print axioms MoralHazard.ps_financeable_iff_witness
+#print axioms MoralHazard.ps_financeable_iff_NEGATIVE_without_hΔ

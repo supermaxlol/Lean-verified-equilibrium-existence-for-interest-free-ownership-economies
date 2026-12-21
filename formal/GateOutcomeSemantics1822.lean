@@ -30,7 +30,7 @@ missing, not misnamed.
 **Status: PARTIAL.** Semantics are stipulated per outcome and exhibited
 through one evaluation function; what conditional/pending/referred oblige
 other institutions to do is Phases C-D. Counts 0/2/10 unchanged.
-No publish/merge/push.
+
 -/
 
 namespace InstitutionalAccessControl

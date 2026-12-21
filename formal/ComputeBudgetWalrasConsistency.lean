@@ -932,6 +932,73 @@ theorem income_clause_dropped_walras_positive_NEGATIVE
 
 #print axioms ComputeBudgetWalrasConsistency.income_clause_dropped_walras_positive_NEGATIVE
 
+
+/-- **Concrete witness for `funding_walras_leg`.** A one-operator,
+one-input context with zero goods investment, unit funds,
+saving `1` and retained cash `2`: the headline gives the par
+funding contribution at allocation `0` and the Walras-value form
+at price `1` on the vector `(1, 2, 3, 4)`. -/
+theorem funding_walras_leg_witness :
+    ∃ ctx : ComputeMarketClearingMap.ClearingContext (Fin 1)
+        (Fin 1),
+      ctx.invGoods = (0 : ℝ) ∧ ctx.funds = (1 : ℝ) ∧
+      ctx.savings = (1 : ℝ) ∧ ctx.retained = (2 : ℝ) ∧
+      (-(ctx.invGoods + (ctx.funds - 0)
+            - (ctx.savings + ctx.retained))
+        = ctx.savings + ctx.retained
+          - (ctx.invGoods + (ctx.funds - 0))) ∧
+      walrasValue 1 ((1 : ℝ), (2 : ℝ), (3 : ℝ), (4 : ℝ))
+        = ((1 : ℝ) + 1 * (2 : ℝ) + 1 * (3 : ℝ)) - (4 : ℝ) := by
+  have h := funding_walras_leg (J := Fin 1) (ι := Fin 1)
+    ({
+            cap := fun _ : Fin 1 => (1 : ℝ)
+            cost := fun _ : Fin 1 => (1 : ℝ)
+            req := fun _ : Fin 1 => fun _ : Fin 1 => (1 : ℝ)
+            inputPrice := fun _ : Fin 1 => (1 : ℝ)
+            inputs := fun _ : Fin 1 => (1 : ℝ)
+            labour := (1 : ℝ)
+            expenditure := (1 : ℝ)
+            invGoods := (0 : ℝ)
+            Rg := (1 : ℝ)
+            Rc := (1 : ℝ)
+            funds := (1 : ℝ)
+            savings := (1 : ℝ)
+            retained := (2 : ℝ) } :
+      ComputeMarketClearingMap.ClearingContext (Fin 1) (Fin 1))
+    (show (0 : ℝ) ≤ 1 by norm_num)
+    (show (0 : ℝ) ≤ 2 by norm_num)
+  exact ⟨({
+            cap := fun _ : Fin 1 => (1 : ℝ)
+            cost := fun _ : Fin 1 => (1 : ℝ)
+            req := fun _ : Fin 1 => fun _ : Fin 1 => (1 : ℝ)
+            inputPrice := fun _ : Fin 1 => (1 : ℝ)
+            inputs := fun _ : Fin 1 => (1 : ℝ)
+            labour := (1 : ℝ)
+            expenditure := (1 : ℝ)
+            invGoods := (0 : ℝ)
+            Rg := (1 : ℝ)
+            Rc := (1 : ℝ)
+            funds := (1 : ℝ)
+            savings := (1 : ℝ)
+            retained := (2 : ℝ) } :
+      ComputeMarketClearingMap.ClearingContext (Fin 1) (Fin 1)), rfl, rfl, rfl, rfl, h.1 0,
+    h.2.1 1 ((1 : ℝ), (2 : ℝ), (3 : ℝ), (4 : ℝ))⟩
+
+#print axioms ComputeBudgetWalrasConsistency.funding_walras_leg_witness
+
+/-- **NEGATIVE (same model, dropping `hsav : 0 ≤ ctx.savings`).**
+With saving `-1`, retained cash `2`, zero goods investment and
+unit funds at allocation `0`, the funding component still
+vanishes, but `Funding` fails: vanishing of the component does
+not give funding without non-negative saving. -/
+theorem funding_negative_saving_NEGATIVE :
+    (0 : ℝ) + (1 - 0) - ((-1 : ℝ) + 2) = 0 ∧
+      ¬ FirmComputeInvestmentFunding.Funding (-1 : ℝ) 2 0 1 :=
+  ⟨by norm_num,
+    fun h => (by norm_num : ¬ (0 : ℝ) ≤ -1) h.savings_nonneg⟩
+
+#print axioms ComputeBudgetWalrasConsistency.funding_negative_saving_NEGATIVE
+
 end ComputeBudgetWalrasConsistency
 
 end

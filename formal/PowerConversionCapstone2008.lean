@@ -48,7 +48,7 @@ stands in for the 2000 capstone.
 in-model; real channel existence and magnitudes, per-domain
 measurement and normative legitimacy are OPEN. Counts 0
 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL
-unchanged. No repo edit, push, merge, CI or publish.
+unchanged. Merged to main; not a tagged release.
 -/
 
 namespace PowerConversion
@@ -84,7 +84,7 @@ abbrev SocialTemporalCapstone2000Headline : Prop :=
 itself, not a restated interface. -/
 theorem social_temporal_capstone2000_composed :
     SocialTemporalCapstone2000Headline :=
-  socialTemporalPowerCapstone2000_PARTIAL
+  socialTemporalPowerCapstone2000_canonical_check_PARTIAL
 
 /-- Bridge witness (Test A): social/temporal capstone
 applied -- agenda power, coalition counterpower -- beside a

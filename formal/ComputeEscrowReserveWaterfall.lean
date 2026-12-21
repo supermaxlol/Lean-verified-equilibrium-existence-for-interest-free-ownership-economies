@@ -45,7 +45,7 @@ lines, the reserve-first policy parameters, the waterfall dues and
 priority order, and owner shares. **Derived:** lifecycle validity and
 guard availability, the release join identity, reserve/waterfall
 accounting after release, gate blocking, many-buyer and one-buyer
-regressions, conservation across the release boundary, and the two
+regressions, conservation across the release boundary, and the three
 negative boundaries.
 
 * `escrow_lifecycle_valid`: every reachable escrow state is valid
@@ -146,6 +146,20 @@ Stage B3 `EscReplacementAndDistribution` (`ReserveFirst`, `topUp`,
 `reserve_double_count`); Stage 1212 `OptimalComputeRetentionPayout`
 (`reserve_first_constrains`); Stage 1211
 `ComputeLiquidityCapitalCallEquilibrium` (`solvent_but_illiquid`).
+
+**Strict witness/NEGATIVE (backfill, not compiled in this round; no
+CI verdict in evidence).** `headline_witness` applies
+`gates_block_release` by name at `witnessTerms` (price `2`, cap `3`,
+construction `4`, reserve `1`, deadlines `5` and `10`, all roles the
+single subscriber), cash `10` and the initial collecting state,
+stating the zero operating cash, zero builder-paid, no active
+ownership, missing-gate and pause legs. `hv_drop_NEGATIVE` keeps
+those terms, cash and collecting phase and drops the single named
+hypothesis `hv` (`PrimaryEscrow.Valid T cash s`) at a state with
+operating cash `5` before release; validity fails by cash
+conservation (`0 + 5 + 0 ≠ 2 * 0`) and the zero-operating-cash leg
+fails with it. This is a third NEGATIVE boundary, after
+`escrow_not_reserve` and `gates_are_vetoes`.
 
 **Status: PARTIAL.** The join is proved for the stated containers:
 one enterprise, supplied terms, gate list, role holders, evidence
@@ -692,6 +706,69 @@ theorem gates_are_vetoes {A : Type*} [Fintype A]
       0).2.2.1
   · exact Finset.subset_union_right
 
+/-- Concrete escrow terms for the strict witness/NEGATIVE pair:
+price `2`, cap `3`, construction `4`, reserve `1`, subscription
+deadline `5`, release deadline `10`, and every role held by the
+single subscriber. -/
+def witnessTerms : PrimaryEscrow.Terms Unit :=
+  ⟨2, by norm_num, 3, by norm_num, 4, by norm_num, 1, by norm_num,
+    5, 10, by norm_num, (), (), (), ()⟩
+
+/-- **Strict witness.** The headline `gates_block_release` applied by
+name at `witnessTerms`, cash `10` and the initial collecting state:
+operating cash and builder-paid are zero, no ownership is active, a
+missing gate falsifies the all-gates guard, and pausing release
+records the pause with funds unchanged. -/
+theorem headline_witness :
+    (PrimaryEscrow.initial (fun _ : Unit => (10 : ℝ))).funds.operating
+        = 0 ∧
+    (PrimaryEscrow.initial (fun _ : Unit => (10 : ℝ))).funds.builderPaid
+        = 0 ∧
+    (∀ a, PrimaryEscrow.activeUnits
+        (PrimaryEscrow.initial (fun _ : Unit => (10 : ℝ))) a = 0) ∧
+    (∀ g : PrimaryEscrow.Gate,
+      g ∉ (PrimaryEscrow.initial (fun _ : Unit => (10 : ℝ))).approved →
+      ¬ Finset.univ ⊆
+        (PrimaryEscrow.initial (fun _ : Unit => (10 : ℝ))).approved) ∧
+    (.release ∈ (PrimaryEscrow.pause
+        (PrimaryEscrow.initial (fun _ : Unit => (10 : ℝ)))
+        .release).paused ∧
+      (PrimaryEscrow.pause
+          (PrimaryEscrow.initial (fun _ : Unit => (10 : ℝ)))
+          .release).funds
+        = (PrimaryEscrow.initial (fun _ : Unit => (10 : ℝ))).funds) := by
+  have h := gates_block_release.{0, 0} witnessTerms
+    (fun _ : Unit => (10 : ℝ))
+    (PrimaryEscrow.initial (fun _ : Unit => (10 : ℝ)))
+    (PrimaryEscrow.initial_valid witnessTerms
+      (fun _ : Unit => (10 : ℝ)) (fun _ => by norm_num))
+    (Or.inl rfl)
+  exact ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.2.1.1,
+    h.2.2.2.2.2.1.2.1⟩
+
+/-- **Strict NEGATIVE.** Same `witnessTerms`, cash `10` and
+collecting phase as `headline_witness`, dropping the single named
+hypothesis `hv` (`PrimaryEscrow.Valid T cash s`) at a state with
+operating cash `5` before release and no units held: validity fails
+by cash conservation and the zero-operating-cash leg of
+`gates_block_release` fails with it. -/
+theorem hv_drop_NEGATIVE :
+    ¬ PrimaryEscrow.Valid witnessTerms (fun _ : Unit => (10 : ℝ))
+        (⟨⟨fun _ : Unit => (10 : ℝ), fun _ => 0, 0, 5, 0⟩,
+          .collecting, ∅, ∅, 0, ∅, ∅, 0⟩ :
+          PrimaryEscrow.State Unit) ∧
+    (⟨⟨fun _ : Unit => (10 : ℝ), fun _ => 0, 0, 5, 0⟩,
+        .collecting, ∅, ∅, 0, ∅, ∅, 0⟩ :
+        PrimaryEscrow.State Unit).phase = .collecting ∧
+    ¬ (⟨⟨fun _ : Unit => (10 : ℝ), fun _ => 0, 0, 5, 0⟩,
+        .collecting, ∅, ∅, 0, ∅, ∅, 0⟩ :
+        PrimaryEscrow.State Unit).funds.operating = 0 := by
+  refine ⟨fun hv => ?_, rfl, by show ¬ (5 : ℝ) = 0; norm_num⟩
+  have h := hv.1.cash_conserved
+  change (0 : ℝ) + 5 + 0
+      = 2 * ((∑ _a : Unit, (0 : ℕ) : ℕ) : ℝ) at h
+  norm_num at h
+
 #print axioms ComputeEscrowReserveWaterfall.EscrowReserveState
 #print axioms ComputeEscrowReserveWaterfall.seedBudget
 #print axioms ComputeEscrowReserveWaterfall.escrow_lifecycle_valid
@@ -702,5 +779,8 @@ theorem gates_are_vetoes {A : Type*} [Fintype A]
 #print axioms ComputeEscrowReserveWaterfall.conservation_across_containers
 #print axioms ComputeEscrowReserveWaterfall.escrow_not_reserve
 #print axioms ComputeEscrowReserveWaterfall.gates_are_vetoes
+#print axioms ComputeEscrowReserveWaterfall.witnessTerms
+#print axioms ComputeEscrowReserveWaterfall.headline_witness
+#print axioms ComputeEscrowReserveWaterfall.hv_drop_NEGATIVE
 
 end ComputeEscrowReserveWaterfall

@@ -298,6 +298,33 @@ theorem rejected_never_paid [Nonempty Hh] (hAv : ∀ X, (Av X).Nonempty)
   unfold paidC pay admitted adm1
   rw [ite_eq_right (by rintro (⟨hc, -⟩ | hc) <;> rw [hs] at hc <;> exact absurd hc (by decide)), zero_mul]
 
+/-! ### Concrete witness and NEGATIVE (backfill) -/
+
+/-- Witness: `no_overpay1` applied by name to an attested claim of `2` paid `1`, and
+`disputed_unpaid` applied by name to the same register with the claim disputed. -/
+theorem witness_790 :
+    (1 : ℝ) + (upd1 ⟨Cs.attested, (2 : ℝ), true⟩ Option.none False False Option.none
+        (1 : ℝ)).amt ≤ (⟨Cs.attested, (2 : ℝ), true⟩ : Claim).amt ∧
+      paidC FundedCycle.witnessRules
+          (FundedCycle.witnessState, fun _ : Fin 1 => ⟨Cs.disputed, (2 : ℝ), true⟩)
+          ⟨fun _ : Fin 1 => Option.none, fun _ : Fin 1 => False, fun _ : Fin 1 => True,
+            fun _ : Fin 1 => Option.none⟩ (0 : Fin 1) = 0 :=
+  ⟨no_overpay1 ⟨by show (0 : ℝ) ≤ 2; norm_num,
+        fun (_ : Cs.attested ≠ Cs.none) (_ : Cs.attested ≠ Cs.filed) => rfl⟩
+      (by show Cs.attested ≠ Cs.none; decide) Option.none False False Option.none
+      (by norm_num) (by norm_num [adm1]),
+    disputed_unpaid rfl⟩
+
+/-- NEGATIVE: same attested claim of `2`, payment `3`, dropping `no_overpay1`'s named
+hypothesis `hπ : π ≤ adm1 c dis` (here `adm1 = 2`). Settlement closes the claim, so the
+conclusion would be `3 ≤ 2`, which is false. -/
+theorem negative_790_drop_payment_le_admitted :
+    ¬ ((3 : ℝ) + (upd1 ⟨Cs.attested, (2 : ℝ), true⟩ Option.none False False Option.none
+        (3 : ℝ)).amt ≤ (⟨Cs.attested, (2 : ℝ), true⟩ : Claim).amt) := by
+  norm_num [upd1, settle]
+
+#print axioms DisputedFund.witness_790
+#print axioms DisputedFund.negative_790_drop_payment_le_admitted
 #print axioms DisputedFund.upd1_ok
 #print axioms DisputedFund.no_overpay1
 #print axioms DisputedFund.cstep_exists

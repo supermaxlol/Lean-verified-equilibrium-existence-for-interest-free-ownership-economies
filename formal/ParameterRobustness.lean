@@ -71,9 +71,92 @@ theorem output_robust {A : G → G → ℝ} (hA : ∀ g j, 0 ≤ A g j) (hP : Pr
 alias equity_survives_361 := ShockSharing.equity_survives
 alias debt_wipeout_361 := ShockSharing.debt_wipeout
 
+/-- Witness (Stage 1093): `output_robust` applied by name in the one-good model
+with input coefficient `1 / 2`, productivity bundle `xb = 2` (input requirement
+`1`, slack `1`), demand rising from `1` to `3 / 2` with `e = 1 / 2`, and gross
+output rising from `2` to `3`; every hypothesis, including productivity, is
+checked. -/
+theorem witness_output_robust :
+    (∀ g j : Fin 1, 0 ≤ (fun _ _ : Fin 1 => (1 / 2 : ℝ)) g j) ∧
+    Productive (fun _ _ : Fin 1 => (1 / 2 : ℝ)) ∧
+    (∀ g : Fin 1, |(fun _ : Fin 1 => (3 / 2 : ℝ)) g - (fun _ : Fin 1 => (1 : ℝ)) g| ≤
+      (1 / 2) * ((fun _ : Fin 1 => (2 : ℝ)) g -
+        mulVec (fun _ _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (2 : ℝ)) g)) ∧
+    (∀ g : Fin 1, (fun _ : Fin 1 => (2 : ℝ)) g =
+      mulVec (fun _ _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (2 : ℝ)) g +
+        (fun _ : Fin 1 => (1 : ℝ)) g) ∧
+    (∀ g : Fin 1, (fun _ : Fin 1 => (3 : ℝ)) g =
+      mulVec (fun _ _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (3 : ℝ)) g +
+        (fun _ : Fin 1 => (3 / 2 : ℝ)) g) ∧
+    |(fun _ : Fin 1 => (3 : ℝ)) 0 - (fun _ : Fin 1 => (2 : ℝ)) 0| ≤
+      (1 / 2) * (fun _ : Fin 1 => (2 : ℝ)) 0 := by
+  have hP : Productive (fun _ _ : Fin 1 => (1 / 2 : ℝ)) :=
+    ⟨fun _ : Fin 1 => (2 : ℝ), fun _ => by norm_num, fun g => by
+      simp only [mulVec, Fin.sum_univ_one]
+      norm_num⟩
+  have hc : ∀ g : Fin 1, |(fun _ : Fin 1 => (3 / 2 : ℝ)) g -
+        (fun _ : Fin 1 => (1 : ℝ)) g| ≤
+      (1 / 2) * ((fun _ : Fin 1 => (2 : ℝ)) g -
+        mulVec (fun _ _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (2 : ℝ)) g) :=
+    fun g => by
+      simp only [mulVec, Fin.sum_univ_one]
+      norm_num
+  have hx : ∀ g : Fin 1, (fun _ : Fin 1 => (2 : ℝ)) g =
+      mulVec (fun _ _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (2 : ℝ)) g +
+        (fun _ : Fin 1 => (1 : ℝ)) g := fun g => by
+    simp only [mulVec, Fin.sum_univ_one]
+    norm_num
+  have hx' : ∀ g : Fin 1, (fun _ : Fin 1 => (3 : ℝ)) g =
+      mulVec (fun _ _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (3 : ℝ)) g +
+        (fun _ : Fin 1 => (3 / 2 : ℝ)) g := fun g => by
+    simp only [mulVec, Fin.sum_univ_one]
+    norm_num
+  exact ⟨fun _ _ => by norm_num, hP, hc, hx, hx',
+    output_robust (fun _ _ => by norm_num) hP hc hx hx' 0⟩
+
+/-- NEGATIVE (Stage 1093): dropping the single named hypothesis `hc` (demand
+moves by at most `e` times the productivity slack) in the same one-good model
+breaks `output_robust`: with the same coefficient `1 / 2`, bundle `xb = 2`,
+`e = 1 / 2` and initial demand and output `1` and `2`, demand `3` gives output
+`6`, a move of `4` against the bound `1`. -/
+theorem output_robust_NEGATIVE :
+    (∀ g j : Fin 1, 0 ≤ (fun _ _ : Fin 1 => (1 / 2 : ℝ)) g j) ∧
+    Productive (fun _ _ : Fin 1 => (1 / 2 : ℝ)) ∧
+    ¬ (∀ g : Fin 1, |(fun _ : Fin 1 => (3 : ℝ)) g - (fun _ : Fin 1 => (1 : ℝ)) g| ≤
+      (1 / 2) * ((fun _ : Fin 1 => (2 : ℝ)) g -
+        mulVec (fun _ _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (2 : ℝ)) g)) ∧
+    (∀ g : Fin 1, (fun _ : Fin 1 => (2 : ℝ)) g =
+      mulVec (fun _ _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (2 : ℝ)) g +
+        (fun _ : Fin 1 => (1 : ℝ)) g) ∧
+    (∀ g : Fin 1, (fun _ : Fin 1 => (6 : ℝ)) g =
+      mulVec (fun _ _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (6 : ℝ)) g +
+        (fun _ : Fin 1 => (3 : ℝ)) g) ∧
+    ¬ |(fun _ : Fin 1 => (6 : ℝ)) 0 - (fun _ : Fin 1 => (2 : ℝ)) 0| ≤
+      (1 / 2) * (fun _ : Fin 1 => (2 : ℝ)) 0 := by
+  have hP : Productive (fun _ _ : Fin 1 => (1 / 2 : ℝ)) :=
+    ⟨fun _ : Fin 1 => (2 : ℝ), fun _ => by norm_num, fun g => by
+      simp only [mulVec, Fin.sum_univ_one]
+      norm_num⟩
+  have hx : ∀ g : Fin 1, (fun _ : Fin 1 => (2 : ℝ)) g =
+      mulVec (fun _ _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (2 : ℝ)) g +
+        (fun _ : Fin 1 => (1 : ℝ)) g := fun g => by
+    simp only [mulVec, Fin.sum_univ_one]
+    norm_num
+  have hx' : ∀ g : Fin 1, (fun _ : Fin 1 => (6 : ℝ)) g =
+      mulVec (fun _ _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (6 : ℝ)) g +
+        (fun _ : Fin 1 => (3 : ℝ)) g := fun g => by
+    simp only [mulVec, Fin.sum_univ_one]
+    norm_num
+  exact ⟨fun _ _ => by norm_num, hP, fun hc => by
+    have h0 := hc 0
+    simp only [mulVec, Fin.sum_univ_one] at h0
+    norm_num at h0, hx, hx', by norm_num⟩
+
 end ParameterRobustness
 
 #print axioms ParameterRobustness.mulVec_add_smul
 #print axioms ParameterRobustness.output_upper_robust
 #print axioms ParameterRobustness.output_lower_robust
 #print axioms ParameterRobustness.output_robust
+#print axioms ParameterRobustness.witness_output_robust
+#print axioms ParameterRobustness.output_robust_NEGATIVE

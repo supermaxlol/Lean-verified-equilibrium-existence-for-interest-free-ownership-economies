@@ -9,5 +9,13 @@
 'ComputeSecondaryOwnershipMarket.liquidity_discount' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeSecondaryOwnershipMarket.patient_accumulation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeSecondaryOwnershipMarket.round_trip_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComputeSecondaryOwnershipMarket.secondary_creates_no_funding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeSecondaryOwnershipMarket.secondary_creates_no_funding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'ComputeSecondaryOwnershipMarket.price_signal_not_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeSecondaryOwnershipMarket.secondary_creates_no_funding_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComputeSecondaryOwnershipMarket.secondary_creates_no_funding_NEGATIVE_dropping_htrade' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

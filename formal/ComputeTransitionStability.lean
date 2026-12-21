@@ -344,6 +344,43 @@ theorem clearing_not_stability {δc Kcstar Kc0 M : ℝ} (hd : Kc0 ≠ Kcstar) :
   rw [hdiff] at hlt
   exact lt_irrefl _ hlt
 
+/-- **Witness for `goods_log_gap`.** The headline log-gap identity applied
+by name at `A = 2`, `α = β = 1 / 2`, `K0 = 1`, `t = 1`. -/
+theorem witness_goods_log_gap :
+    Real.log (JointHouseholdSaving.Kp 2 (1 / 2) (1 / 2) 1 1)
+        - Real.log (EndogenousStationaryGE.Ks 2 (1 / 2) (1 / 2))
+      = (1 / 2 : ℝ) ^ 1
+        * (Real.log 1
+          - Real.log (EndogenousStationaryGE.Ks 2 (1 / 2) (1 / 2))) :=
+  goods_log_gap (A := 2) (α := 1 / 2) (β := 1 / 2) (K0 := 1)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) 1
+
+/-- **NEGATIVE for `goods_log_gap`, dropping `hK0`.** Same parameters as
+`witness_goods_log_gap` except `K0 = 0`, so only the named hypothesis
+`hK0 : 0 < K0` fails. Then `Kp` at `t = 1` is `0` while
+`Ks 2 (1 / 2) (1 / 2) = 1 / 4`, and the log-gap identity fails. -/
+theorem goods_log_gap_NEGATIVE_dropping_hK0 :
+    ¬ (Real.log (JointHouseholdSaving.Kp 2 (1 / 2) (1 / 2) 0 1)
+        - Real.log (EndogenousStationaryGE.Ks 2 (1 / 2) (1 / 2))
+      = (1 / 2 : ℝ) ^ 1
+        * (Real.log 0
+          - Real.log (EndogenousStationaryGE.Ks 2 (1 / 2) (1 / 2)))) := by
+  intro h
+  have hKp : JointHouseholdSaving.Kp 2 (1 / 2) (1 / 2) 0 1 = 0 := by
+    simp [JointHouseholdSaving.Kp, FactorPrices.output]
+  have hKs : EndogenousStationaryGE.Ks 2 (1 / 2) (1 / 2) = 1 / 4 := by
+    unfold EndogenousStationaryGE.Ks
+    rw [show (1 : ℝ) / (1 - 1 / 2) = 2 by norm_num, Real.rpow_two]
+    norm_num
+  rw [hKp, hKs, Real.log_zero, pow_one] at h
+  have hlog : Real.log (1 / 4 : ℝ) ≠ 0 := by
+    intro hlog0
+    have hexp := congrArg Real.exp hlog0
+    rw [Real.exp_log (by norm_num : (0 : ℝ) < 1 / 4), Real.exp_zero] at hexp
+    norm_num at hexp
+  apply hlog
+  linarith
+
 end ComputeTransitionStability
 
 #print axioms ComputeTransitionStability.transition_unique
@@ -354,3 +391,5 @@ end ComputeTransitionStability
 #print axioms ComputeTransitionStability.stability_region
 #print axioms ComputeTransitionStability.stationary_path_included
 #print axioms ComputeTransitionStability.clearing_not_stability
+#print axioms ComputeTransitionStability.witness_goods_log_gap
+#print axioms ComputeTransitionStability.goods_log_gap_NEGATIVE_dropping_hK0

@@ -1,2 +1,4 @@
 'EZBest.best_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EZBest.hist_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EZBest.best_exists_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EZBest.best_exists_hpos_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

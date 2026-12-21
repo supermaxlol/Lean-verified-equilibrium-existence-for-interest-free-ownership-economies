@@ -8,7 +8,11 @@
 'SocialTemporalPower.institutional_capstone1992_bridge_hollow' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-'SocialTemporalPower.socialTemporalPowerCapstone2000_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocialTemporalPower.socialTemporalPowerCapstone2000_canonical_check_PARTIAL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'SocialTemporalPower.witness_2000' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SocialTemporalPower.social_temporal_leg_drop_NEGATIVE' depends on axioms: [propext, Quot.sound]
-'SocialTemporalPower.social_temporal_capstone_not_supplied_hollow' depends on axioms: [propext, Quot.sound]
+'SocialTemporalPower.social_temporal_capstone_not_supplied_hollow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -113,6 +113,27 @@ theorem path_down (h1 : 0 < κ₁) (h2 : 0 < κ₂) (hγ : 0 ≤ γ) (hl0 : 0 �
     exact g_mono h1 h2 hγ hl0 _ _ (path_mem h1 h2 hγ hl0 hl1 x0 hx0 (t + 1))
       (path_mem h1 h2 hγ hl0 hl1 x0 hx0 t) ih
 
+/-- Concrete witness. Saving fractions one half and one quarter, issuance
+growth one and equal-sharing weight one half: the share map sends one
+quarter to at most its value at one half, by `g_mono`. -/
+theorem g_mono_witness :
+    g (1 / 2 : ℝ) (1 / 4) 1 (1 / 2) (1 / 4) ≤ g (1 / 2 : ℝ) (1 / 4) 1 (1 / 2) (1 / 2) :=
+  g_mono (by norm_num) (by norm_num) (by norm_num) (by norm_num) (1 / 4) (1 / 2)
+    ⟨by norm_num, by norm_num⟩ ⟨by norm_num, by norm_num⟩ (by norm_num)
+
+/-- NEGATIVE. Drop the named hypothesis `hl0` (`0 ≤ lam`). At the same
+saving fractions and issuance growth, but with equal-sharing weight
+`lam = -3`, the share map sends zero to one and one to zero, so it is
+not increasing. -/
+theorem g_mono_NEGATIVE :
+    ¬ ∀ κ₁ κ₂ γ lam : ℝ, 0 < κ₁ → 0 < κ₂ → 0 ≤ γ → ∀ x y : ℝ,
+      x ∈ Icc (0 : ℝ) 1 → y ∈ Icc (0 : ℝ) 1 → x ≤ y → g κ₁ κ₂ γ lam x ≤ g κ₁ κ₂ γ lam y := by
+  intro h
+  have h1 := h (1 / 2) (1 / 4) 1 (-3) (by norm_num) (by norm_num) (by norm_num) 0 1
+    ⟨le_rfl, by norm_num⟩ ⟨by norm_num, le_rfl⟩ (by norm_num)
+  unfold g at h1
+  norm_num at h1
+
 end TwoSaverMonotone
 
 #print axioms TwoSaverMonotone.D_pos
@@ -123,3 +144,5 @@ end TwoSaverMonotone
 #print axioms TwoSaverMonotone.path_mem
 #print axioms TwoSaverMonotone.path_up
 #print axioms TwoSaverMonotone.path_down
+#print axioms TwoSaverMonotone.g_mono_witness
+#print axioms TwoSaverMonotone.g_mono_NEGATIVE

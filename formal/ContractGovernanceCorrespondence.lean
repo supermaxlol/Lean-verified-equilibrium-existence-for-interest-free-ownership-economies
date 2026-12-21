@@ -690,4 +690,81 @@ theorem governance_not_continuous :
 
 #print axioms ContractGovernanceCorrespondence.governance_not_continuous
 
+
+/-- **Concrete witness for `governanceBR_finite_closed`.** One
+holder with weight `1`, constitution and access quotas `1 / 2`,
+and empty amendment/access menus: the headline gives finiteness,
+the nonempty-iff-decisive-menu-item characterisation, and
+closedness in the discrete topology. -/
+theorem governanceBR_finite_closed_witness :
+    ∃ r : RuleSpace (Fin 1), r.1.quota = (1 / 2 : ℝ) ∧
+      r.2.quota = (1 / 2 : ℝ) ∧
+      (governanceBR ∅ ∅ (fun _ : Fin 1 => (1 : ℝ)) r).Finite ∧
+      ((governanceBR ∅ ∅ (fun _ : Fin 1 => (1 : ℝ)) r).Nonempty ↔
+        (∃ a ∈ (∅ : Finset
+              ComputeConstitutionalAmendments.Amendment),
+          ∃ S : Finset (Fin 1),
+            ComputeConstitutionalAmendments.Amends
+              (fun _ : Fin 1 => (1 : ℝ)) r.1 a S) ∨
+        (∃ p ∈ (∅ : Finset (Finset (Fin 1) × Finset (Fin 1))),
+          ∃ S : Finset (Fin 1),
+            ComputeParticipationAccessGovernance.AdmitsVote
+              (fun _ : Fin 1 => (1 : ℝ)) r.2 S)) ∧
+      IsClosed[⊥] (governanceBR ∅ ∅ (fun _ : Fin 1 => (1 : ℝ)) r) := by
+  have h := governanceBR_finite_closed
+    (∅ : Finset ComputeConstitutionalAmendments.Amendment)
+    (∅ : Finset (Finset (Fin 1) × Finset (Fin 1)))
+    (fun _ : Fin 1 => (1 : ℝ))
+    ({
+            lo := (0 : ℝ)
+            quota := (1 / 2 : ℝ)
+            amendQuota := (2 / 3 : ℝ)
+            voteCap := (1 : ℝ)
+            auditBudget := (0 : ℝ)
+            attestK := 1
+            attestWindow := 0
+            version := 0 },
+      {
+            auth := (∅ : Finset (Fin 1))
+            subscribers := (∅ : Finset (Fin 1))
+            quota := (1 / 2 : ℝ)
+            version := 0 })
+    (fun _ => by norm_num)
+  exact ⟨({
+            lo := (0 : ℝ)
+            quota := (1 / 2 : ℝ)
+            amendQuota := (2 / 3 : ℝ)
+            voteCap := (1 : ℝ)
+            auditBudget := (0 : ℝ)
+            attestK := 1
+            attestWindow := 0
+            version := 0 },
+      {
+            auth := (∅ : Finset (Fin 1))
+            subscribers := (∅ : Finset (Fin 1))
+            quota := (1 / 2 : ℝ)
+            version := 0 }), rfl, rfl, h.1, h.2.1, h.2.2.1⟩
+
+#print axioms ContractGovernanceCorrespondence.governanceBR_finite_closed_witness
+
+/-- **NEGATIVE (same one-holder model, dropping
+`hw : ∀ i, 0 ≤ w i`).** At weight `-1` and quota `1 / 2` the
+empty coalition is decisive while the universal coalition is
+not, although `∅ ⊆ Finset.univ`: decisive monotonicity, on which
+the headline's minimal-winning and blocking legs rest, fails
+without non-negative weights. -/
+theorem governanceBR_negative_weight_NEGATIVE :
+    VotingPower.Decisive (fun _ : Fin 1 => (-1 : ℝ)) (1 / 2 : ℝ)
+        (∅ : Finset (Fin 1)) ∧
+      ¬ VotingPower.Decisive (fun _ : Fin 1 => (-1 : ℝ)) (1 / 2 : ℝ)
+        Finset.univ ∧
+      (∅ : Finset (Fin 1)) ⊆ Finset.univ :=
+  ⟨by norm_num [VotingPower.Decisive, VotingPower.weight,
+      Fin.sum_univ_one],
+    by norm_num [VotingPower.Decisive, VotingPower.weight,
+      Fin.sum_univ_one],
+    Finset.empty_subset _⟩
+
+#print axioms ContractGovernanceCorrespondence.governanceBR_negative_weight_NEGATIVE
+
 end ContractGovernanceCorrespondence

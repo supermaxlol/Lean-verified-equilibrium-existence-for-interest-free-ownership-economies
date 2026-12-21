@@ -38,8 +38,7 @@ probability is the counted fraction, never a supplied number.
 **Status: PARTIAL.** Interface and counting legs PROVED in-model;
 concrete cryptographic instantiation OPEN. No hollow security
 predicate is defined anywhere in Wave II. Counts 0 closed-conditional /
-2 NEGATIVE-bounded / 10 PARTIAL unchanged. No repo edit, push, merge
-or publish.
+2 NEGATIVE-bounded / 10 PARTIAL unchanged. Merged to main; not a tagged release.
 -/
 
 namespace InstitutionalAccessControl

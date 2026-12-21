@@ -1,3 +1,5 @@
 'EISPlan.plan_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EISPlan.consumption_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EISPlan.foc_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EISPlan.plan_optimal_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EISPlan.plan_optimal_hfoc_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

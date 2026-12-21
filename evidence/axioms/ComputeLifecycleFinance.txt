@@ -6,3 +6,5 @@
 'ComputeLifecycleFinance.competitive_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeLifecycleFinance.underfunded_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeLifecycleFinance.payout_unfunds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeLifecycleFinance.sinking_fund_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeLifecycleFinance.sinking_fund_NEGATIVE_dropping_hQ' depends on axioms: [propext, Classical.choice, Quot.sound]

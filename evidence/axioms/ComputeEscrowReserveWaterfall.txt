@@ -5,6 +5,11 @@
 'ComputeEscrowReserveWaterfall.reserve_waterfall_join' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeEscrowReserveWaterfall.gates_block_release' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeEscrowReserveWaterfall.many_buyer_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComputeEscrowReserveWaterfall.conservation_across_containers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeEscrowReserveWaterfall.conservation_across_containers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'ComputeEscrowReserveWaterfall.escrow_not_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeEscrowReserveWaterfall.gates_are_vetoes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeEscrowReserveWaterfall.witnessTerms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeEscrowReserveWaterfall.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeEscrowReserveWaterfall.hv_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

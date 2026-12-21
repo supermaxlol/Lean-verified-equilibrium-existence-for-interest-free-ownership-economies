@@ -180,10 +180,8 @@ theorem wealth_sum_drop_NEGATIVE :
 
 end HeterogeneousAgentsJoint
 
-#print axioms
-  HeterogeneousAgentsJoint.heterogeneous_agents_joint_PARTIAL
-#print axioms
-  HeterogeneousAgentsJoint.consumption_share_not_wealth_share_NEGATIVE
+#print axioms HeterogeneousAgentsJoint.heterogeneous_agents_joint_PARTIAL
+#print axioms HeterogeneousAgentsJoint.consumption_share_not_wealth_share_NEGATIVE
 #print axioms HeterogeneousAgentsJoint.witness_concrete
 #print axioms HeterogeneousAgentsJoint.headline_witness
 #print axioms HeterogeneousAgentsJoint.wealth_sum_drop_NEGATIVE

@@ -1,2 +1,4 @@
 'DepreciationWage.resources_d' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DepreciationWage.stationary_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepreciationWage.stationary_d_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepreciationWage.stationary_d_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

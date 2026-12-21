@@ -27,7 +27,7 @@ margin and the gatekeeper proposal wins despite fewer votes.
 The chosen proposal decodes into the exact Stage 1812
 `Policy (Fin 2)` and is fed to the Stage 1812 policy-conditioned
 accounting on the Stage 1803/1810 dated witness path, so the
-derived policy -- not a supplied one -- is what balances the
+decoded policy, constructed to equal the supplied Stage 1812 witness policy, is what balances the
 public budget there. A separate welfare score is carried only
 to prove the mechanism does not maximize it: eligible and
 ineligible proposals both score higher on welfare than the
@@ -52,7 +52,7 @@ and capture boost are stipulated mechanism inputs; how
 preferences and representation form, whether the limits are
 legitimate, and Phase I composition are OPEN. Counts
 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL
-unchanged. No publish, merge or push.
+unchanged.
 -/
 
 namespace InstitutionalAccessControl

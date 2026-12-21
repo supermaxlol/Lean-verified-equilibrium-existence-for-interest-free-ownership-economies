@@ -9,3 +9,5 @@
 'IndividualLockIn.incumbentDivision' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IndividualLockIn.equalDivision' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IndividualLockIn.frozen_split_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndividualLockIn.staying_backfill_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndividualLockIn.staying_backfill_negative_h' depends on axioms: [propext, Classical.choice, Quot.sound]

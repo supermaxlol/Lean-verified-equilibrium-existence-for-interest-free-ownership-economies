@@ -127,14 +127,10 @@ theorem kink_slope_two_drop_NEGATIVE :
 
 end BoundarySupergradientNegative
 
-#print axioms
-  BoundarySupergradientNegative.no_supergradient_at_corner_NEGATIVE
-#print axioms
-  BoundarySupergradientNegative.log_supergradient_interior
-#print axioms
-  BoundarySupergradientNegative.log_candidate_fails_at_zero_NEGATIVE
-#print axioms
-  BoundarySupergradientNegative.kink_supergradients_interval
+#print axioms BoundarySupergradientNegative.no_supergradient_at_corner_NEGATIVE
+#print axioms BoundarySupergradientNegative.log_supergradient_interior
+#print axioms BoundarySupergradientNegative.log_candidate_fails_at_zero_NEGATIVE
+#print axioms BoundarySupergradientNegative.kink_supergradients_interval
 #print axioms BoundarySupergradientNegative.witness_concrete
 
 #print axioms BoundarySupergradientNegative.kink_slope_two_drop_NEGATIVE

@@ -1,7 +1,7 @@
 # Stage 1349: FirmEntryExitAndCapacity (firm entry, exit and capacity)
 
-File: `drafts/1349/FirmEntryExitAndCapacity.lean` (890 lines; 26 declarations including the
-`FirmCapacityEq` structure, 26 qualified `#print axioms` lines; imports
+File: `formal/FirmEntryExitAndCapacity.lean` (930 lines; 27 declarations including the
+`FirmCapacityEq` structure, 27 qualified `#print axioms` lines; imports
 `ComputeOperatorEntryExit`, `OperatorCapacityInvestment`, `LongRunComputeIndustryEquilibrium`,
 `ComputeReplacementPolicy`, `HardwareObsolescenceShocks`, `Mathlib.Tactic` — all landed
 modules, no draft imports). Status: **PARTIAL**, draft, integrated in v2.32.
@@ -136,3 +136,16 @@ clearing or endogenous prices from draft Stages 1347 and 1348; any number about 
 ## Priority 1 and 3 audit
 
 `firm_entry_exit_capacity_headline_witness` now applies the headline to the two firm witness. Firm zero is active. Firm one is inactive. The existing NEGATIVE results use the same firm equilibrium model.
+
+## Backfill audit (2026-12-21)
+
+Label PARTIAL, aligned with the formal header; not upgraded. Pair already
+present, so no Lean change:
+`firm_entry_exit_capacity_headline_witness` applies
+`firm_entry_exit_capacity_headline` by name at the two-firm witness, and
+the `*_NEGATIVE` theorems are same-model NEGATIVEs. Count corrected
+above and verified: 930 lines (was stated 890), 27 declarations and
+27 qualified `#print axioms` lines (was stated 26/26); stale
+`drafts/1349/` path corrected to `formal/`. Not compiled in this round
+(no local compile run; CI compiles the integrated library); no compiled
+claim was present in the formal header.

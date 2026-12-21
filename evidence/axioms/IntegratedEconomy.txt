@@ -1,1 +1,3 @@
 'IntegratedEconomy.integrated_economy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegratedEconomy.stage433_witness_integrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegratedEconomy.stage433_negative_drop_formation_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]

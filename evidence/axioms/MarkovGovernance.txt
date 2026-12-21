@@ -22,3 +22,6 @@
 'MarkovGovernance.cyclePropG' depends on axioms: [propext]
 'MarkovGovernance.cycleValueG' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MarkovGovernance.markov_governance_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovGovernance.mixed_stationary_equilibrium_beta_one_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

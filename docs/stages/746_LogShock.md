@@ -31,3 +31,7 @@ Shocks with ρ > 1: 762 `ShockRange` shows that for a shock bound `R < 2` the ra
 (`range_invariant`), and the 740 log split holds there with bounded extra factor (`log_split`, `factor_bounds`). For
 `R ≥ 2` the model is ill posed, a NEGATIVE result (`ill_posed`, `reach`). Still OPEN: the full optimality theorem on
 `(0, R]` in Lean, and continuous shock distributions.
+
+## Witness / NEGATIVE backfill
+
+`greedy_policy_witness` applies `greedy_value` and `policy_optimal` by name in the one-shock-state model (`p = ρ = 1`, `β = 1/2`, initial wealth `1/2`, `ε` from `eps_exists`): an admissible policy attains a limit `U` and no convergent admissible policy beats `U`. `next_wealth_without_shock_bound_NEGATIVE` drops the named hypothesis `hρ1 : ρ ≤ 1` in the same model (`ρ = 2`, `W = 1`, `κ = 1/4`): next wealth `15/8` leaves `(0, 1]`, so `next_mem`'s conclusion fails. Qualified `#print axioms` lines for both are in the formal file. Note label PROVED already matched the formal header. This backfill was not compiled in this round (no local compile run) and the axiom-audit output is not in evidence here; the compiled status above refers to the pre-existing stage content.

@@ -18,7 +18,7 @@ against task steer.
   proof validity never presented as claim truth, admission, or rule
   legitimacy.
 - Built: ProofRequest (gate, institution, Purpose, Predicate, requestedAttrs, ruleVersion, nonce; no holder/credential/value field), neverRequestable, WellFormedProofRequest, lawfulRequestShape, RequestMatchesGate, canonicalProofRequest.
-- Headline: proofRequestSemantics1905_PARTIAL
+- Headline: proofRequestSemantics1905_canonical_check_PARTIAL
 - Witness (Test A): witness_1905: canonical age>=18 request well-formed, matches recognition gate, gate approves canonical claim, 1904 proof accepted
 - NEGATIVE (Test B, same model, named hypothesis dropped): request_identity_NEGATIVE: govId/address/birthDate disclosure, birthDate predicate, zero nonce each ill-formed
 - Composition (Test C, exact module/theorem): 1904 privateEligibilityAccepted/witness_1904; 1822 witness_1822 over 1818 GateOutcome/evaluate; 1824 Purpose. No superseded draft, 0 keep.
@@ -46,7 +46,7 @@ against task steer.
    namespace PrivacyGate; `GateOutcome`, `Purpose`, `AppealGround` are
    imported 1813-1880 names, `Predicate`, `Credential`, `ProofContext`
    imported 1897-1904 names, none redefined.
-5. Results inventory: (a) headline proofRequestSemantics1905_PARTIAL PROVED-in-model,
+5. Results inventory: (a) headline proofRequestSemantics1905_canonical_check_PARTIAL PROVED-in-model,
    conditional on the tag interface and supplied policy/governance
    inputs; (b) witness; (c) NEGATIVE boundary; (d) hollow theorem;
    (e) privacy test. Stage PARTIAL.

@@ -1,8 +1,8 @@
 # Stage 626 — IntegrableGap
 
-Status: PROVED
+Status: PARTIAL
 
-File: [`formal/IntegrableGap.lean`](../../formal/IntegrableGap.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx; 7 linter warnings, not errors).
+File: [`formal/IntegrableGap.lean`](../../formal/IntegrableGap.lean`). Axiom audits: 6 qualified `#print axioms` (`IntegrableGap.maximal'`, `IntegrableGap.drift`, `IntegrableGap.shares_drift`, `IntegrableGap.shares_ergodic_int`, `IntegrableGap.shares_ergodic_int_witness`, `IntegrableGap.shares_ergodic_int_hneg_drop_NEGATIVE`); `evidence/axioms/IntegrableGap.txt` records only `propext`, `Classical.choice`, `Quot.sound` for the first 4, no `sorryAx`. The two witness/NEGATIVE audits are not yet recorded there: no compile was run in the backfill round.
 
 Unbounded log returns. Driving a non-contributor out needs only a one-sided drift of its cumulative log-return gap
 to −∞, which follows from Garsia's maximal lemma for integrable functions.
@@ -16,3 +16,9 @@ to −∞, which follows from Garsia's maximal lemma for integrable functions.
 
 Supersedes the boundedness assumption of 624 (iv) and 625 (iv) for the share results; 624–625 still give the
 two-sided convergence of averages, which needs bounded φ as drafted.
+
+Limits (actual): `drift` assumes a finite measure, measure-preserving `T`, measurable integrable `φ`, and `hneg` — negative integral on every invariant measurable event of positive measure; `shares_drift`/`shares_ergodic_int` additionally assume `G > 0`, measurability and integrability of the log-return gap, nonnegative contributions with `k` contributing `0`, and a positive start (the ergodic form replaces `hneg` by ergodicity plus a negative overall gap integral). The conclusion is the a.s. drift/ratio-to-`0` only; no rate, no two-sided average convergence, and no conclusion when the gap integral is nonnegative.
+
+## Witness and NEGATIVE
+
+`shares_ergodic_int_witness`: one-point space, `T = id` (ergodic), households starting at `![1/2, 1/2]`, no contributions, returns `G = ![2, 1]`; `shares_ergodic_int` applied by name gives `x n 1 / x n 0 → 0` a.s. `shares_ergodic_int_hneg_drop_NEGATIVE`: same model with returns equalised at `![1, 1]`; all other hypotheses retained, `hneg` dropped (gap integral `log 1 - log 1 = 0`), and the ratio is constantly `1`, so the conclusion fails.

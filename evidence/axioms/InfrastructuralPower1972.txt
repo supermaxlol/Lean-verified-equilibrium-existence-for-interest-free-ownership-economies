@@ -1,3 +1,4 @@
-'MaterialPower.infrastructuralPower1972_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaterialPower.infrastructuralPower1972_canonical_check_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaterialPower.infrastructuralPower1972_PARTIAL' depends on axioms: [propext]
 'MaterialPower.access_removed_NEGATIVE' depends on axioms: [propext]
 'MaterialPower.witness_1972' depends on axioms: [propext]

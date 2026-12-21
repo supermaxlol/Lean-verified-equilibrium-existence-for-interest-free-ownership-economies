@@ -12,11 +12,7 @@ V_{n+1} = V_n intersect Pre(V_n). This stage composes the landed base
 only: it imports existing formal modules and wires its headline to a landed result; it does not redefine the canonical state,
 the viability kernel, the ESC layer or the organs.
 
-**Results.** The stage theorems below derive, in order, the stated
-quantities for this stage, their monotonicity or threshold form, a
-NEGATIVE showing the headline does not hold without its hypotheses,
-the headline assembly, and a concrete non-vacuity witness at stated
-numbers. The headline landed leg is composed, not re-derived.
+**Results.** The scalar theorems are proved as stated. `warning_blocks_release_NEGATIVE` drops one named hypothesis on the same model. It covers the scalar headline only. It is not a NEGATIVE for the bridge headline.
 
 **Supplied:** stated error, warning and nonstandard-axiom counts.
 **Derived:** the release implication from all counts at zero and the NEGATIVE.

@@ -616,4 +616,78 @@ theorem infinite_capstone_nonconstant_basin_witness :
 
 #print axioms InfiniteCapstone.infinite_capstone_nonconstant_basin_witness
 
+/-- **Backfill witness.** The headline `infinite_capstone`
+applied by name at the nonconstant-basin witness package.
+Goods capital, compute capital and cash converge to the
+stationary values. Ownership remains OPEN at this witness:
+the grant regime is not instantiated here. -/
+theorem infinite_capstone_backfill_witness :
+    ∃ A : InfiniteAssumptions (I := Fin 1) (κ := Fin 1)
+        (J := Fin 1) (P := Unit),
+      A.st.sel.L = 1 / 4 ∧
+      Tendsto (fun t => (A.B.state t).K) atTop
+        (𝓝 A.st.sStar.K) ∧
+      Tendsto (fun t => (A.B.state t).Kc) atTop
+        (𝓝 A.st.sStar.Kc) ∧
+      Tendsto (fun t => (A.B.state t).stocks.cash) atTop
+        (𝓝 A.st.sStar.stocks.cash) := by
+  obtain ⟨A, hL, -, -, -, -, -, -⟩ := infinite_capstone_witness
+  obtain ⟨-, -, -, -, -, -, -, -, hKlim, hKclim, -, -, -,
+    hcashlim, -, -, -, -, -, -, -, -⟩ := infinite_capstone A
+  exact ⟨A, hL, hKlim, hKclim, hcashlim⟩
+
+#print axioms InfiniteCapstone.infinite_capstone_backfill_witness
+
+/-- **Backfill NEGATIVE, dropping `hlam1`.** The grant-regime
+ownership leg of the headline needs the named hypothesis
+`hlam1 : lam < 1`. At the same issuance `γ = 1 / 4`, the same
+weights and the same initial shares `![1 / 2, 1 / 2]` as the
+Stage 1259 witness leg, dropping only `hlam1` by taking
+`lam = 1` concentrates ownership: type `0`'s share tends to
+zero and type `1`'s share tends to one, so no stationary
+split with the interior floor `1 / 20` in every component is
+the limit. The interior floor is not available at `lam = 1`. -/
+theorem infinite_capstone_NEGATIVE_dropping_hlam1 :
+    Tendsto (fun t =>
+        UnequalPatienceComputeGE.sharePath (1 / 4 : ℝ) 1
+          (OwnershipShareMap.weightsOf
+            (OwnershipShareMap.witnessParamsOf 1))
+          (![1 / 2, 1 / 2] : Fin 2 → ℝ) t 0) atTop (𝓝 0) ∧
+    Tendsto (fun t =>
+        UnequalPatienceComputeGE.sharePath (1 / 4 : ℝ) 1
+          (OwnershipShareMap.weightsOf
+            (OwnershipShareMap.witnessParamsOf 1))
+          (![1 / 2, 1 / 2] : Fin 2 → ℝ) t 1) atTop (𝓝 1) ∧
+    ¬ ∃ ss : Fin 2 → ℝ,
+      Tendsto (fun t =>
+          UnequalPatienceComputeGE.sharePath (1 / 4 : ℝ) 1
+            (OwnershipShareMap.weightsOf
+              (OwnershipShareMap.witnessParamsOf 1))
+            (![1 / 2, 1 / 2] : Fin 2 → ℝ) t 0) atTop
+        (𝓝 (ss 0)) ∧
+      ∀ i, (1 / 20 : ℝ) ≤ ss i := by
+  have hβ := UnequalPatienceLimit.unequal_patience_witness.1
+  have hmax := UnequalPatienceLimit.unequal_patience_witness.2.1
+  have hsimplex : VotedOwnership.Simplex
+      (![1 / 2, 1 / 2] : Fin 2 → ℝ) := by
+    refine ⟨fun i => ?_, ?_⟩
+    · fin_cases i
+      · norm_num
+      · norm_num
+    · rw [Fin.sum_univ_two]
+      norm_num
+  have hconc := UnequalPatienceLimit.limit_no_grant_unique_max
+    (OwnershipShareMap.witnessParamsOf 1) (1 / 4 : ℝ)
+    (by norm_num) hβ (![1 / 2, 1 / 2] : Fin 2 → ℝ) hsimplex 1
+    (by norm_num) hmax
+  have h0lim := hconc.2.1 0 (by norm_num)
+  refine ⟨h0lim, hconc.2.2.1, ?_⟩
+  rintro ⟨ss, hsslim, hfloor⟩
+  have hss0 : ss 0 = 0 := tendsto_nhds_unique hsslim h0lim
+  have hle := hfloor 0
+  rw [hss0] at hle
+  norm_num at hle
+
+#print axioms InfiniteCapstone.infinite_capstone_NEGATIVE_dropping_hlam1
+
 end InfiniteCapstone

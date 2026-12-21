@@ -54,6 +54,32 @@ theorem credit_shrinks_transfer (V0 γ lam C B1 B2 : ℝ) (hγ : 0 < γ) (hl : 0
       ≤ buyerGain V0 γ lam (cashPrice V0 γ lam (C + B1)) :=
   transfer_antitone V0 γ lam (C + B1) (C + B2) hγ hl hl1 (by linarith) hB2
 
+/-- Concrete witness for `credit_closes`, applied by name at
+`V0 = 3`, `γ = 1`, `lam = 1 / 2`, cash `C = 1 / 2` and credit
+`B = 1 / 2`, so `C + B = 1 = lam * γ * pstar 3 1 (1 / 2)`: the price
+is `pstar` and the buyer gain is zero. -/
+theorem credit_closes_witness :
+    cashPrice 3 1 (1 / 2) (1 / 2 + 1 / 2) = pstar 3 1 (1 / 2) ∧
+      buyerGain 3 1 (1 / 2) (cashPrice 3 1 (1 / 2) (1 / 2 + 1 / 2)) = 0 := by
+  have hpstar : pstar 3 1 (1 / 2) = 2 := by
+    unfold pstar
+    norm_num
+  exact credit_closes 3 1 (1 / 2) (1 / 2) (1 / 2) one_pos (by norm_num)
+    (by norm_num) (by rw [hpstar]; norm_num)
+
+/-- NEGATIVE for `credit_closes`, dropping the single named hypothesis
+`hCB` (`lam * γ * pstar V0 γ lam ≤ C + B`). The model is the witness
+model with credit `B = 0` in place of `B = 1 / 2`; every other
+parameter and hypothesis is unchanged. The conclusion is false: by
+`less_credit_fails` the price stays strictly below `pstar`. -/
+theorem credit_closes_NEGATIVE :
+    cashPrice 3 1 (1 / 2) (1 / 2 + 0) ≠ pstar 3 1 (1 / 2) := by
+  have hpstar : pstar 3 1 (1 / 2) = 2 := by
+    unfold pstar
+    norm_num
+  exact ne_of_lt (less_credit_fails 3 1 (1 / 2) (1 / 2) 0 one_pos
+    (by norm_num) (by rw [hpstar]; norm_num))
+
 end CreditClosesGap
 
 end
@@ -63,3 +89,5 @@ end
 #print axioms CreditClosesGap.min_credit_nonneg
 #print axioms CreditClosesGap.less_credit_fails
 #print axioms CreditClosesGap.credit_shrinks_transfer
+#print axioms CreditClosesGap.credit_closes_witness
+#print axioms CreditClosesGap.credit_closes_NEGATIVE

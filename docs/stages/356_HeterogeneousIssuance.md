@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-Lean 4.35 + Mathlib. 25 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
+Lean 4.35 + Mathlib. 27 declarations with qualified `#print axioms` lines (25 previously audited, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings; the 2 witness/NEGATIVE declarations below are drafted and pending CI verification).
 
 Stage 263 assumed that every household has the same patience, the same saving rate and the same
 access to new units. This stage drops all three inside the same equilibrium. Household `h` saves
@@ -49,3 +49,9 @@ gives every household a floor in every period.
 - Access is a fixed set `A`; why some households lack access is not modelled.
 - Patience and access are exogenous. Welfare, control and growth effects of the issuance rule are not
   part of this release.
+
+## Witness and NEGATIVE (four tests, drafted pending CI)
+* Witness: `stage356_witness_most_patient_takes_all` applies the headline `most_patient_takes_all` to a concrete two-household instance (`g = 1`, `c = 1/2`, saving rates `![1/4, 1/2]` at every date, `x0 = ![1/2, 1/2]`, most patient household `h = 1`, ratios `ρ = ![1/2, 0]`) and concludes household `1`'s share under pro rata issuance tends to `1`.
+* NEGATIVE: `stage356_negative_drop_hr` drops the named hypothesis `hr : ∀ k, k ≠ h → ∀ t, s t k ≤ ρ k * s t h` in the same model with equal saving rates `![1/2, 1/2]` at every date: every other hypothesis holds, `hr` fails at `k = 0`, and by the closed form `pro_rata_closed` household `1`'s share is `1/2` at every date, so the conclusion fails.
+* Hollow test: the witness conclusion is the convergence of the share to `1` at the stated values, not a supplied hypothesis; the NEGATIVE computes the share at every date from the closed form.
+* Composition: OPEN. The module is Mathlib-only, saving rates are taken as given paths, and access and patience are exogenous. Label unchanged: PROVED, with the limits above.

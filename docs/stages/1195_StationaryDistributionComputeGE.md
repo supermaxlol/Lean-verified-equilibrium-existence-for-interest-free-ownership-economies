@@ -147,3 +147,15 @@ Imports: `StochasticEconomy`, `MarkovStationary`, `InvariantLaws`,
 `StochasticComputeSolvency`, `UnequalPatienceComputeGE`,
 `StochasticWorkerOwnerGEPartialDepreciation`. Manifest,
 lakefile root and axiom-log entries follow CI confirmation.
+
+## Backfill witness / NEGATIVE
+
+Status remains **PARTIAL**; no label upgrade. The module now has
+2 definitions + 12 theorems, each theorem with qualified
+`#print axioms`. `stationary_aggregates_exist_witness` applies
+`stationary_aggregates_exist` by name on `Fin 2` with constant kernel
+`1 / 2` and constant rent/wage/bill/output `1, 2, 3, 6`.
+`stationary_aggregates_exist_drop_hexhaust_NEGATIVE` keeps that model,
+drops the named hypothesis `hexhaust` (output `7`), and shows the
+mean resource identity then fails under every law. These additions
+were not compiled in this backfill round; CI is the verdict.

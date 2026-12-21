@@ -42,3 +42,5 @@ tests / five outcomes / one common path).
 16. Empirical claim made: none — no empirical claim made.
 17. Representational-adequacy requirements: adequacy would require an adopting institution's actual dated classification/decision/outcome records showing the named separations and feedback; revision trigger is evidence a stage distinction cannot represent a real dated decision/classification state. No falsifier invented for in-model results.
 18. Changed statements: programme-level restatement — superseded index-based stage 1860 topic replaced by recovered-plan Phase F objective (governing plan + REMAP_PAUSED_1853_1880.md); label PARTIAL retained, no upgrade. Baseline 2026-12-19.
+
+Correction (fix brief): Headline has no hypotheses and is mostly canonical instances, with universal persistence and monotonicity legs. A1-A5 are not hypotheses. Property 6 is imported function uniqueness.

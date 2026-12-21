@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/ManyEqualisation.lean`](../../formal/ManyEqualisation.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 21 clean audits, no sorryAx).
+File: [`formal/ManyEqualisation.lean`](../../formal/ManyEqualisation.lean). Status: previously **compiled** (full compile against the repository imports: 0 errors, no sorryAx); with the witness and NEGATIVE below there are now 23 `#print axioms` audits, pending a compile verdict for the two new declarations in this round.
 
 Label: **proved**, under the assumptions below.
 
@@ -33,3 +33,23 @@ The OPEN items above are kept as originally written. Later stages settled them a
 
 - Closed by 593: exact n ≥ 3 boundary.
 - Nothing in this note stays OPEN.
+
+## Witness and NEGATIVE
+
+Witness: `power_share_tendsto_witness`.
+Three households, `b = 1`, `r = 3`, `lam = 1 / 2` (on the line
+`r * (1 - lam) = 1 + lam`), start `![1, 2, 3]`.
+Every headline hypothesis (`hb`, `hr`, `hl0`, `hl1`, `hcond`, `hpos`)
+is checked, and `power_share_tendsto` is applied by name: household
+`0`'s share tends to `1 / 3`.
+
+NEGATIVE: `power_share_tendsto_hb_drop_NEGATIVE`.
+The same model with `b = 0`, dropping the named hypothesis
+`hb : 0 < b`; `hr`, `hl0`, `hl1`, `hcond` and `hpos` are retained.
+Every contribution is `(0 * k) ^ 3 = 0`, holdings never move, and
+household `0`'s share stays at `1 / 6`, not `1 / 3`.
+
+Limits: the witness checks one household at one parameter point on
+the line, not the strict interior or other household counts; the
+NEGATIVE is the degenerate `b = 0` boundary and does not show that
+`hcond` is sharp for three households (that is stages 590-593).

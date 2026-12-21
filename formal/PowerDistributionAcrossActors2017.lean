@@ -65,7 +65,7 @@ indices are measured, derived from the economy, or
 aggregated across the 16 domains is OPEN. No total-power
 scalar is defined (plan Part III.5). Counts 0
 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL
-unchanged. No repo edit, push, merge, CI or publish.
+unchanged. Merged to main; not a tagged release.
 -/
 
 namespace PowerDistribution
@@ -275,13 +275,14 @@ theorem determinantDominates_trans
     Nat.le_trans hbc.2.2.2.2.1 hab.2.2.2.2.1,
     Nat.le_trans hbc.2.2.2.2.2 hab.2.2.2.2.2⟩
 
-/-- Headline (PARTIAL as a stage, proved in-model): the
+/-- Canonical check (witness check, not the headline;
+PARTIAL as a stage, proved in-model): the
 distribution spans individual, firm and institution; the
 farmer determinant-dominates the pressed household; firm
 and institution are incomparable in both directions, so
 no total order and no total-power scalar ranks them;
 aggregate wealth is 165. -/
-theorem powerDistributionAcrossActors2017_PARTIAL :
+theorem powerDistributionAcrossActors2017_canonical_check_PARTIAL :
     farmerProfile.kind = ActorKind.individual ∧
       firmProfile.kind = ActorKind.firm ∧
       institutionProfile.kind = ActorKind.institution ∧
@@ -310,11 +311,11 @@ theorem witness_2017 :
       DeterminantDominates farmerProfile.determinants
         pressedProfile.determinants :=
   ⟨rfl, witness_1817.1,
-    temporalOptionSettingPower1996_PARTIAL.2.1,
+    temporalOptionSettingPower1996_canonical_check_PARTIAL.2.1,
     witness_1864.1,
     ⟨power_conversion_capstone2008_composed,
       power_network_capstone2016_composed⟩,
-    powerDistributionAcrossActors2017_PARTIAL.2.2.2.1⟩
+    powerDistributionAcrossActors2017_canonical_check_PARTIAL.2.2.2.1⟩
 
 /-- NEGATIVE (Test B, dropped hypothesis named: access).
 Drop the farmer's access to 0, keeping wealth, rights,
@@ -354,6 +355,164 @@ theorem distribution_not_supplied_hollow :
           pressedProfile.determinants := by
   refine ⟨by decide, by decide⟩
 
+/-- General headline (Stage 2017, true generalisation,
+PARTIAL): for ANY four actors and ANY four determinant
+profiles, read as an individual, a pressed individual, a
+firm and an institution, under the named conditions
+`hWealth`, `hRights`, `hCapability`, `hAccess`, `hHealth`
+and `hTime` (the pressed profile is componentwise no
+higher than the individual profile), `hFirmRightsGap`
+(the firm's rights are strictly below the institution's)
+and `hInstitutionWealthGap` (the institution's wealth is
+strictly below the firm's): the distribution spans
+individual, firm and institution kinds, with the
+individual kind distinct from the firm kind; the
+individual determinant-dominates the pressed profile and
+itself; firm and institution are incomparable in both
+directions, so no total order and no total-power scalar
+ranks them; and aggregate wealth is exactly the sum of
+the four wealth components, no more of the distribution
+than that sum records. The closed canonical conjunction
+is retained only as the witness check
+`powerDistributionAcrossActors2017_canonical_check_PARTIAL`.
+PARTIAL: how the indices are measured, derived from the
+economy, or aggregated across the 16 domains remains
+OPEN; no total-power scalar is defined. -/
+theorem powerDistributionAcrossActors2017_PARTIAL
+    (aIndividual aPressed aFirm aInstitution : Actor)
+    (dIndividual dPressed dFirm dInstitution :
+      OptionDeterminants)
+    (hWealth : dPressed.wealth ≤ dIndividual.wealth)
+    (hRights : dPressed.rights ≤ dIndividual.rights)
+    (hCapability :
+      dPressed.capability ≤ dIndividual.capability)
+    (hAccess : dPressed.access ≤ dIndividual.access)
+    (hHealth : dPressed.health ≤ dIndividual.health)
+    (hTime : dPressed.time ≤ dIndividual.time)
+    (hFirmRightsGap : dFirm.rights < dInstitution.rights)
+    (hInstitutionWealthGap :
+      dInstitution.wealth < dFirm.wealth) :
+    (⟨aIndividual, ActorKind.individual, dIndividual⟩ :
+        ActorPowerProfile).kind = ActorKind.individual ∧
+      (⟨aFirm, ActorKind.firm, dFirm⟩ :
+        ActorPowerProfile).kind = ActorKind.firm ∧
+      (⟨aInstitution, ActorKind.institution, dInstitution⟩ :
+        ActorPowerProfile).kind = ActorKind.institution ∧
+      ActorKind.individual ≠ ActorKind.firm ∧
+      DeterminantDominates dIndividual dPressed ∧
+      DeterminantDominates dIndividual dIndividual ∧
+      ¬ DeterminantDominates dFirm dInstitution ∧
+      ¬ DeterminantDominates dInstitution dFirm ∧
+      totalWealth
+          [⟨aIndividual, ActorKind.individual, dIndividual⟩,
+            ⟨aPressed, ActorKind.individual, dPressed⟩,
+            ⟨aFirm, ActorKind.firm, dFirm⟩,
+            ⟨aInstitution, ActorKind.institution,
+              dInstitution⟩] =
+        dIndividual.wealth + dPressed.wealth + dFirm.wealth +
+          dInstitution.wealth := by
+  refine ⟨rfl, rfl, rfl, by decide,
+    ⟨hWealth, hRights, hCapability, hAccess, hHealth, hTime⟩,
+    determinantDominates_refl dIndividual, ?_, ?_, ?_⟩
+  · intro hDom
+    have hRightsLe := hDom.2.1
+    omega
+  · intro hDom
+    have hWealthLe := hDom.1
+    omega
+  · simp [totalWealth, profileWealth, Nat.add_assoc]
+
+/-- Witness (Test A): canonical farmer, pressed, firm and
+institution actors and determinant profiles; every
+headline hypothesis holds and the headline is applied. -/
+theorem powerDistributionAcrossActors2017_PARTIAL_witness :
+    ∃ (aIndividual aPressed aFirm aInstitution : Actor)
+      (dIndividual dPressed dFirm dInstitution :
+        OptionDeterminants),
+      dPressed.wealth ≤ dIndividual.wealth ∧
+        dPressed.rights ≤ dIndividual.rights ∧
+        dPressed.capability ≤ dIndividual.capability ∧
+        dPressed.access ≤ dIndividual.access ∧
+        dPressed.health ≤ dIndividual.health ∧
+        dPressed.time ≤ dIndividual.time ∧
+        dFirm.rights < dInstitution.rights ∧
+        dInstitution.wealth < dFirm.wealth ∧
+        ((⟨aIndividual, ActorKind.individual, dIndividual⟩ :
+            ActorPowerProfile).kind = ActorKind.individual ∧
+          (⟨aFirm, ActorKind.firm, dFirm⟩ :
+            ActorPowerProfile).kind = ActorKind.firm ∧
+          (⟨aInstitution, ActorKind.institution,
+              dInstitution⟩ :
+            ActorPowerProfile).kind =
+            ActorKind.institution ∧
+          ActorKind.individual ≠ ActorKind.firm ∧
+          DeterminantDominates dIndividual dPressed ∧
+          DeterminantDominates dIndividual dIndividual ∧
+          ¬ DeterminantDominates dFirm dInstitution ∧
+          ¬ DeterminantDominates dInstitution dFirm ∧
+          totalWealth
+              [⟨aIndividual, ActorKind.individual,
+                  dIndividual⟩,
+                ⟨aPressed, ActorKind.individual, dPressed⟩,
+                ⟨aFirm, ActorKind.firm, dFirm⟩,
+                ⟨aInstitution, ActorKind.institution,
+                  dInstitution⟩] =
+            dIndividual.wealth + dPressed.wealth +
+              dFirm.wealth + dInstitution.wealth) :=
+  ⟨farmer, ⟨2⟩, ⟨3⟩, ⟨4⟩, ⟨30, 10, 10, 10, 10, 30⟩,
+    ⟨5, 10, 10, 10, 10, 5⟩, ⟨80, 10, 10, 10, 10, 30⟩,
+    ⟨50, 20, 10, 20, 10, 30⟩, by decide, by decide,
+    by decide, by decide, by decide, by decide, by decide,
+    by decide,
+    powerDistributionAcrossActors2017_PARTIAL farmer ⟨2⟩
+      ⟨3⟩ ⟨4⟩ ⟨30, 10, 10, 10, 10, 30⟩ ⟨5, 10, 10, 10, 10, 5⟩
+      ⟨80, 10, 10, 10, 10, 30⟩ ⟨50, 20, 10, 20, 10, 30⟩
+      (by decide) (by decide) (by decide) (by decide)
+      (by decide) (by decide) (by decide) (by decide)⟩
+
+/-- NEGATIVE (Test B, dropped hypothesis: the access
+component condition, `hAccess`). Same canonical model
+with the individual's access dropped to 0: the other five
+component conditions and both strict gaps still hold, but
+access fails and determinant dominance over the pressed
+profile fails although wealth is strictly higher --
+wealth alone is not dominance. -/
+theorem powerDistributionAcrossActors2017_general_NEGATIVE :
+    (⟨5, 10, 10, 10, 10, 5⟩ :
+        OptionDeterminants).wealth ≤
+      (⟨30, 10, 10, 0, 10, 30⟩ : OptionDeterminants).wealth ∧
+      (⟨5, 10, 10, 10, 10, 5⟩ :
+          OptionDeterminants).rights ≤
+        (⟨30, 10, 10, 0, 10, 30⟩ :
+          OptionDeterminants).rights ∧
+      (⟨5, 10, 10, 10, 10, 5⟩ :
+          OptionDeterminants).capability ≤
+        (⟨30, 10, 10, 0, 10, 30⟩ :
+          OptionDeterminants).capability ∧
+      ¬ (⟨5, 10, 10, 10, 10, 5⟩ :
+          OptionDeterminants).access ≤
+        (⟨30, 10, 10, 0, 10, 30⟩ :
+          OptionDeterminants).access ∧
+      (⟨5, 10, 10, 10, 10, 5⟩ :
+          OptionDeterminants).health ≤
+        (⟨30, 10, 10, 0, 10, 30⟩ :
+          OptionDeterminants).health ∧
+      (⟨5, 10, 10, 10, 10, 5⟩ :
+          OptionDeterminants).time ≤
+        (⟨30, 10, 10, 0, 10, 30⟩ : OptionDeterminants).time ∧
+      (⟨80, 10, 10, 10, 10, 30⟩ :
+          OptionDeterminants).rights <
+        (⟨50, 20, 10, 20, 10, 30⟩ :
+          OptionDeterminants).rights ∧
+      (⟨50, 20, 10, 20, 10, 30⟩ :
+          OptionDeterminants).wealth <
+        (⟨80, 10, 10, 10, 10, 30⟩ :
+          OptionDeterminants).wealth ∧
+      ¬ DeterminantDominates ⟨30, 10, 10, 0, 10, 30⟩
+          ⟨5, 10, 10, 10, 10, 5⟩ := by
+  refine ⟨by decide, by decide, by decide, by decide,
+    by decide, by decide, by decide, by decide, by decide⟩
+
 end PowerDistribution
 
 #print axioms PowerDistribution.determinantDominates_trans
@@ -362,7 +521,10 @@ end PowerDistribution
 #print axioms PowerDistribution.conversion_network_bridge_witness
 #print axioms PowerDistribution.conversion_network_bridge_NEGATIVE
 #print axioms PowerDistribution.conversion_network_bridge_hollow
-#print axioms PowerDistribution.powerDistributionAcrossActors2017_PARTIAL
+#print axioms PowerDistribution.powerDistributionAcrossActors2017_canonical_check_PARTIAL
 #print axioms PowerDistribution.witness_2017
 #print axioms PowerDistribution.distribution_leg_drop_NEGATIVE
 #print axioms PowerDistribution.distribution_not_supplied_hollow
+#print axioms PowerDistribution.powerDistributionAcrossActors2017_PARTIAL
+#print axioms PowerDistribution.powerDistributionAcrossActors2017_PARTIAL_witness
+#print axioms PowerDistribution.powerDistributionAcrossActors2017_general_NEGATIVE

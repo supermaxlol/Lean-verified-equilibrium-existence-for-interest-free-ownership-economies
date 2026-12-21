@@ -6,4 +6,10 @@
 'StateContingentComputeClaims.claim_covariance_discount' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StateContingentComputeClaims.default_free_claims' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StateContingentComputeClaims.unspanned_wage_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
-'StateContingentComputeClaims.state_prices_not_unique_incomplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StateContingentComputeClaims.state_prices_not_unique_incomplete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StateContingentComputeClaims.wage_insurance_priced_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StateContingentComputeClaims.wage_insurance_priced_drop_hψ_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -10,7 +10,7 @@ efficient allocations as ownership divisions under
 homothetic utility (`EfficientIsOwnership`, Stage 268) —
 both grep-verified in `formal/`, cited whole in
 `cited_welfare_legs`. stage integrated in v2.32 only; integrated in v2.32,
-no repo edits or commits. Neighbouring stages 1387–1390
+Neighbouring stages 1387–1390
 prose-cited only, not imported.
 
 ## Model
@@ -143,7 +143,7 @@ on negated `Implementable`; cited restatements matching
 sources exactly (implicit ι/S and `Nonempty S` in
 `efficient_is_ownership`, named-argument forms);
 import weight of `EfficientIsOwnership`.
-Audit: 920 lines, 34 declarations, 34 qualified
+Audit: 1043 lines, 36 declarations, 36 qualified
 `#print axioms`, fields one per line, clean token audit
 (no sorry/admit, no lambda, no tool mentions).
 
@@ -161,3 +161,11 @@ deriving it from the aggregate separation price is OPEN.
 `cited_welfare_legs` remains beside the headline, and joining
 its ownership-division leg to the headline allocation is OPEN.
 Label remains PARTIAL.
+
+Backfill check (1390–1394 round): `headline_witness`
+(applies `market_planner_equivalence_and_limits` by
+name) and `headline_NEGATIVE` (drops the supporting
+price hypothesis) already present; no formal change
+this round. Label remains PARTIAL, not upgraded.
+Audit count corrected above. Not compiled in this
+round; no compile claim.

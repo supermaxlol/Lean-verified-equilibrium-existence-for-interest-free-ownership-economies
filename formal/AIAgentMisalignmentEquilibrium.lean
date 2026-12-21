@@ -146,8 +146,7 @@ end AIAgentMisalignmentEquilibrium
 #print axioms AIAgentMisalignmentEquilibrium.control_cap_and_majority
 #print axioms AIAgentMisalignmentEquilibrium.collusion_raises_concentration
 #print axioms AIAgentMisalignmentEquilibrium.penalty_above_gain_aligns
-#print axioms
-  AIAgentMisalignmentEquilibrium.penalty_below_gain_misaligns_NEGATIVE
+#print axioms AIAgentMisalignmentEquilibrium.penalty_below_gain_misaligns_NEGATIVE
 #print axioms AIAgentMisalignmentEquilibrium.witness_concrete
 #print axioms AIAgentMisalignmentEquilibrium.headline_witness
 #print axioms AIAgentMisalignmentEquilibrium.hM_drop_NEGATIVE

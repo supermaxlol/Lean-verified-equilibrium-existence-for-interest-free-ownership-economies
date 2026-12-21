@@ -1,2 +1,4 @@
 'IssuanceContinuation.unique_all' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IssuanceContinuation.unique_all_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IssuanceContinuation.unique_all_model_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IssuanceContinuation.unique_all_model_hp_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

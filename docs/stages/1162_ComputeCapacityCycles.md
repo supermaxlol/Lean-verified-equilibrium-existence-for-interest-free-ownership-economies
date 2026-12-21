@@ -1,6 +1,6 @@
 # Stage 1162: ComputeCapacityCycles (Capacity cobwebs under lagged investment response)
 
-File: [`formal/ComputeCapacityCycles.lean`](../../formal/ComputeCapacityCycles.lean) (9 audited declarations; imports `ComputeReplacementPolicy`). Status: **integrated, compiled in the library**.
+File: [`formal/ComputeCapacityCycles.lean`](../../formal/ComputeCapacityCycles.lean) (11 audited declarations; imports `ComputeReplacementPolicy`). Status: **PARTIAL** (aligned to the formal header; no upgrade). Backfill witness/NEGATIVE below are not compiled and no CI verdict is in evidence for them.
 
 Stage 1161 characterises equilibrium investment at a date and Stage 1155 clears each date given capacity; neither says capacity converges when investment responds myopically to current scarcity and arrives next date (Stage 1155 `price_cannot_create_capacity` in intertemporal form). This stage studies the linear response around a rest point `Kstar` (Stage 1161's symmetric Nash or competitive capacity are candidates; not decided here): additions `I t = δ * Kstar + γ * (Kstar - K t)`, `K (t + 1) = (1 - δ) * K t + I t`, constant outflow rate `δ` (constant-`δc` specialisation of Stage 1147), full-regime price `M / K t` (Stage 1155). Supplied: rest point, gain `γ`, constant `δ, M`, initial capacity, validity region (floors are a theorem, not built into the recursion). Derived: exact gap dynamics, stability boundary both ways, monotone/oscillatory regimes, boundary two-cycle, explosive alternation, concrete floored cycle, stabilising damped rules, cycle price accounts.
 
@@ -14,6 +14,9 @@ Stage 1161 characterises equilibrium investment at a date and Stage 1155 clears 
 * floor_truncates_cycle: concrete floored instance (`δ = 1/2`, `γ = 3`, `Kstar = 10`, beyond the boundary `3/2`) with exact two-cycle `140 / 9 ↔ 70 / 9`, non-negativity floor binding at the glut date. Bounded and periodic, not convergent; no general floored classification.
 * damped_rule_stabilises: replacement-exact additions (`γ = 0`) converge for `0 < δ < 2`; state-contingent partial adjustment `I t = δ * K t + θ * (Kstar - K t)` has multiplier `1 - θ` (depreciation cancels), converges exactly for `0 < θ < 2`, and is constant at `θ = 0` (Stage 1147 `replacement_iff` case).
 * cycle_welfare_accounts: two-cycle average capacity is `Kstar` but average price strictly exceeds `M / Kstar`; cumulative shortfall over the cycle is zero while per-date shortfall is not.
+
+* witness1162_stability_boundary: concrete witness (`δ = γ = 1/2`, `Kstar = 10`, `K0 = 12`, `M = 20`) applying `stability_boundary` by name.
+* negative1162_dropping_hd (NEGATIVE): dropping named hypothesis `hd` (`K0 ≠ Kstar`): starting at the rest point with `γ = 3`, outside the boundary, capacity/price/additions are constant hence convergent.
 
 **Built on.** Stage 1150 (`shortfall`; its persistent one-signed shortfall is the disjoint regime: here shortfall alternates sign), Stage 1147 (stock-flow at constant outflow, `replacement_iff`), Stage 1073 (`gap_closed`, `converges`, cited as pattern), Stage 1155 (`price_regimes`, `price_cannot_create_capacity`), Stage 1161 (candidate rest points).
 

@@ -161,6 +161,27 @@ theorem honest_vote [Nonempty Hh] {p : Hh → Sx → ℝ} (hp : ∀ h s, 0 ≤ p
     · have := hcon (x / c) ⟨div_nonneg hx.1 hc0, (div_le_one h0).2 hxc⟩
       rwa [mul_div_cancel₀ x h0.ne'] at this
 
+/-- Witness for `cap`: `N = 2` members, audit probability `a = 1/2`, fine
+rate `F = 2` and pooling rate `τ = 1/2`. The hypothesis `hN` is checked,
+`cap` is applied, and the incentive constraint itself holds:
+`gain (1/2) 2 = 1/4 ≤ 1 = a * F`. -/
+theorem cap_witness :
+    (1 : ℝ) < 2 ∧
+      (gain (1 / 2) 2 ≤ 1 / 2 * 2 ↔ (1 / 2 : ℝ) ≤ 1 / 2 * 2 * 2 / (2 - 1)) ∧
+      gain (1 / 2) 2 ≤ 1 / 2 * 2 := by
+  exact ⟨by norm_num, cap (by norm_num), by norm_num [gain]⟩
+
+/-- NEGATIVE for `cap`: same `a = 1/2`, but `F = 0`, `τ = 1` and the named
+hypothesis `hN` (`1 < N`) dropped at `N = 1`. A single member gains
+`gain 1 1 = 0 ≤ a * F`, yet the cap formula gives
+`a * F * N / (N - 1) = 0`, so `τ = 1` is not below the stated cap and the
+equivalence fails. -/
+theorem cap_NEGATIVE :
+    ¬ ∀ N a F τ : ℝ, (gain τ N ≤ a * F ↔ τ ≤ a * F * N / (N - 1)) := by
+  intro h
+  have h1 := h 1 (1 / 2) 0 1
+  norm_num [gain] at h1
+
 end HonestPool
 
 end
@@ -170,3 +191,5 @@ end
 #print axioms HonestPool.cap
 #print axioms HonestPool.no_audit_no_pool
 #print axioms HonestPool.honest_vote
+#print axioms HonestPool.cap_witness
+#print axioms HonestPool.cap_NEGATIVE

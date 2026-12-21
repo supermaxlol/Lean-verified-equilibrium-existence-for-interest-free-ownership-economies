@@ -12,3 +12,5 @@
 'FiatNoBubble.service_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FiatNoBubble.constant_service' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FiatNoBubble.constant_service_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiatNoBubble.witness_fiat_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiatNoBubble.fiat_zero_NEGATIVE_dropping_hT' depends on axioms: [propext, Classical.choice, Quot.sound]

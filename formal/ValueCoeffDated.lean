@@ -73,9 +73,49 @@ lemma Bseq_const (a : ℝ) (n : ℕ) : Bseq (fun _ => a) n = ∑ k ∈ range (n 
   | zero => simp [Bseq]
   | succ n ih => show 1 + a * Bseq _ n = _; rw [ih, geom_succ]
 
+/-! ## Concrete witness and NEGATIVE for `Bseq_mono`
+
+The witness takes constant effective discount factors
+`a = 1 / 2` and `a' = 1` at `n = 2`: `Bseq a 2 = 7 / 4` and
+`Bseq a' 2 = 3`. The NEGATIVE takes `a = -2` and `a' = -1`,
+retaining `haa` (`-2 ≤ -1` at every date) but dropping the
+named hypothesis `ha` (nonnegativity of `a`): then
+`Bseq a 2 = 3` while `Bseq a' 2 = 1`, so the comparison
+conclusion fails. -/
+
+/-- Non-vacuity witness: `Bseq_mono` applied by name to the
+constant paths `a = 1 / 2`, `a' = 1` at `n = 2`, giving
+`7 / 4 ≤ 3`. -/
+theorem Bseq_mono_witness :
+    Bseq (fun _ => (1 / 2 : ℝ)) 2 = 7 / 4 ∧
+      Bseq (fun _ => (1 : ℝ)) 2 = 3 ∧
+      Bseq (fun _ => (1 / 2 : ℝ)) 2 ≤ Bseq (fun _ => (1 : ℝ)) 2 := by
+  refine ⟨by show (1 : ℝ) + 1 / 2 * (1 + 1 / 2 * 1) = 7 / 4; norm_num,
+    by show (1 : ℝ) + 1 * (1 + 1 * 1) = 3; norm_num, ?_⟩
+  exact Bseq_mono (a := fun _ => (1 / 2 : ℝ)) (a' := fun _ => (1 : ℝ))
+    (fun _ => by norm_num) (fun _ => by norm_num) 2
+
+/-- NEGATIVE: constant paths `a = -2`, `a' = -1`. `haa` is
+retained, the named hypothesis `ha` is dropped, and
+`Bseq a 2 = 3` is not at most `Bseq a' 2 = 1`. -/
+theorem Bseq_mono_without_nonneg_NEGATIVE :
+    (∀ _n : ℕ, (-2 : ℝ) ≤ -1) ∧
+    ¬ (∀ _n : ℕ, (0 : ℝ) ≤ -2) ∧
+    Bseq (fun _ => (-2 : ℝ)) 2 = 3 ∧
+    Bseq (fun _ => (-1 : ℝ)) 2 = 1 ∧
+    ¬ Bseq (fun _ => (-2 : ℝ)) 2 ≤ Bseq (fun _ => (-1 : ℝ)) 2 := by
+  refine ⟨fun _ => by norm_num,
+    fun ha => by have h0 := ha 0; norm_num at h0,
+    by show (1 : ℝ) + (-2) * (1 + (-2) * 1) = 3; norm_num,
+    by show (1 : ℝ) + (-1) * (1 + (-1) * 1) = 1; norm_num, ?_⟩
+  show ¬ (1 : ℝ) + (-2) * (1 + (-2) * 1) ≤ 1 + (-1) * (1 + (-1) * 1)
+  norm_num
+
 end ValueCoeffDated
 
 end
 
 #print axioms ValueCoeffDated.AseqT_closed
 #print axioms ValueCoeffDated.c0T_closed
+#print axioms ValueCoeffDated.Bseq_mono_witness
+#print axioms ValueCoeffDated.Bseq_mono_without_nonneg_NEGATIVE

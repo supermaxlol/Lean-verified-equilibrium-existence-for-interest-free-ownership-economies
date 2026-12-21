@@ -29,7 +29,7 @@ purpose projection per remap; no code kept as-is.
 
 **Status: PARTIAL.** Projection is by field presence; inference from
 allowed fields to disallowed attributes (proxy leakage) is not modelled.
-Counts 0/2/10 unchanged. No publish/merge/push.
+Counts 0/2/10 unchanged.
 -/
 
 namespace InstitutionalAccessControl

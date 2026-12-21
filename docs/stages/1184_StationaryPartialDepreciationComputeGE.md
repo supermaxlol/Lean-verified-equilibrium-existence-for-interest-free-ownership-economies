@@ -54,6 +54,18 @@ shares with `aggPatience βi x = β` (1181), zero compute shortfall
    `α + γ < 1` kills the positive-wage leg at the closed-form stocks.
    Every other parameter hypothesis is retained.
 
+10. `stationary_exists_witness`: headline applied by name at explicit
+    parameters (`A = uc = ph = 1`, `α = γ = 1 / 4`,
+    `β = δ = δc = lam = 1 / 2`, `p = 3 / 2`, `σ = 2`, `θ = 1 / 2`, one
+    type), with distribution, hours, labour-aggregate, input-price and
+    claim-price consistency as named supplied hypotheses. This
+    conditional application does not close joint inhabitation, which
+    remains OPEN.
+11. `stationary_exists_NEGATIVE_dropping_hprice` (NEGATIVE): same
+    parameters and supplied consistency with `p = 0`; only `hprice`
+    fails, and the portfolio and Euler legs contradict each other, so
+    the headline conclusion fails.
+
 ## Supplied vs derived
 
 Supplied: parameters; distribution primitives `μ, φ, βi, x, m, ℓ` with
@@ -91,3 +103,5 @@ CI confirmation.
 ## Batch F hollow audit
 
 PARTIAL stationary assembly. Distribution, hours and claim-price consistency are supplied. Aggregates are closed form in the parameter region. General existence and transition binding are OPEN here. Exact construction: savings is the goods replacement bill and retained is the compute replacement bill. Funding identity is rfl. Hours, labour aggregate, simplex and aggregate patience legs are copied from hypotheses. Budget derivation is OPEN. Joint inhabitation witness is OPEN.
+
+Backfill witness/NEGATIVE added in this pass, not compiled locally; CI is the verdict. Audited `#print axioms` count for this module: 9 → 11. Status remains PARTIAL.

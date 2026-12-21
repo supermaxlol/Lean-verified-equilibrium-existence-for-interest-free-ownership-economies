@@ -44,7 +44,7 @@ namespace PostWageConstitutionalEquilibrium
 
 /-- Headline bridge (overlap audit reuse wiring): this stage's headline
 is wired to the existing `ConstitutionalIntegrityAndSafeguards.constitutional_integrity_headline`, used here as the proof;
-its hypotheses are supplied, not re-derived in this draft. -/
+its hypotheses are supplied, not re-derived in this module. -/
 theorem supplied_constitutional_bridge_corollary :
     ∀ {I : Type*} [Fintype I]
   [DecidableEq I] [Nonempty I] (pkg : ConstitutionalIntegrityAndSafeguards.IntegrityPackage I),

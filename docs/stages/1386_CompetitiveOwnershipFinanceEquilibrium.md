@@ -16,8 +16,7 @@ Stage 1207), corner portfolio allocation
 — all grep-verified in `formal/`, cited whole with named
 arguments in `cited_competition_legs_beside_headline`. Stages 1158–1163,
 1208–1216, 1166 and the 1351 draft prose-cited only.
-stage integrated in v2.32 only; integrated in v2.32, no repo edits or
-commits. Neighbouring stages 1382–1385 prose-cited only,
+stage integrated in v2.32 only; integrated in v2.32. Neighbouring stages 1382–1385 prose-cited only,
 not imported; joined in the headline tuple by theme
 (contract family, screening/monitoring cost, effort/
 enforcement cost, intermediation/reserve).
@@ -106,7 +105,7 @@ F=1, marginal cost 1/200, reserve rate 1/200, outside
 count 5 at fee 1/100, excess 1 at n=4, −1 at n=6; reserve
 requirement 5, shortfall 5 at boundary, reserve-funding
 fee 3/200 with excess 5; share payoff 140, residual 420,
-capital grown 105, share floor 3/16. 47 conjuncts,
+capital grown 105, share floor 3/16. 46 conjuncts,
 headline hypotheses discharged in statement.
 
 ## Supplied vs derived
@@ -148,15 +147,33 @@ emitted — no compile claim for the module as written. Main risks: `field_simp`
 identities (zero-profit fee/count, reserve fee, project
 differences); `nlinarith` corner/tie contradictions;
 `linear_combination` welfare-corner equalities;
-`norm_num` witness (47 conjuncts, structure projections);
+`norm_num` witness (46 conjuncts, structure projections);
 cited restatements matching sources exactly (especially
 `subscriptions_cannot_exceed_saving`'s Funding legs and
 `corner_characterisation`'s four corners, `hysteresis_band`
 implicit arguments); import weight of
 `EndogenousComputeSubscriptions`.
-Audit: 1098 lines, 38 declarations, 38 qualified
+Audit: 1141 lines, 40 declarations, 40 qualified
 `#print axioms`, fields one per line, clean token audit
 (no sorry/admit, no lambda, no tool mentions).
 
 Fix note. `headline_witness` applies `competitive_ownership_finance_equilibrium` at the witness market. `headline_NEGATIVE` drops positive reserve rate. Status stays PARTIAL. OPEN: entry with endogenous project supply.
 Composition OPEN: `cited_competition_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.
+
+## Backfill audit (1385–1389 round)
+
+Witness + NEGATIVE pair already present in formal, so no Lean
+change and no separate `Witness1386` module: `headline_witness`
+applies `competitive_ownership_finance_equilibrium` by name at
+`witnessMarket` (fee `1 / 100`), and `headline_NEGATIVE` drops
+the single named hypothesis `hR : 0 < m.reserveRate` on the
+same model (`{ witnessMarket with reserveRate := -1 / 200 }`),
+where the reserve requirement is no longer positive.
+`witness_concrete` has 46 conjuncts (stale count 47 corrected
+above). Count checked against formal: 1141 lines, 40
+declarations, 40 qualified `#print axioms` lines, names
+matching in order (stale audit count 1098/38/38 corrected
+above). Label remains PARTIAL in formal and note (entry with
+endogenous project supply and the cited-legs composition OPEN,
+as above); not upgraded. Not compiled in this round —
+note-only alignment; CI is the verdict.

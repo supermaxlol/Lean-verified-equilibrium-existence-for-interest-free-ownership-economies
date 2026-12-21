@@ -37,3 +37,24 @@ is the same one-dimensional problem as with finitely many shocks, solved in clos
 ## Status
 
 PROVED. `CRRAContinuous.lean` compiles clean on 2026-12-03: 0 errors, 6 audited declarations, standard axioms only, no `sorryAx`. Fixes that day: explicit `γ` in `coef_pos`, `coef` rewritten by `funext` in `unique_hom`, the `T_hom` bound closed by `trans` + `ring`. Scope unchanged: CRRA, homogeneous starts; the log-reward models with continuous shocks stay OPEN.
+
+## Witness / NEGATIVE backfill (check-first, this round)
+No witness/NEGATIVE pair was present in
+`formal/CRRAContinuous.lean`; added
+`CRRAContinuous.value_iteration_witness` (`μ = Measure.dirac 1`,
+`γ = 2`, `β = 1/4`, `R = 1` so `κ = 1/4`, `A0 = W = 1`;
+`value_iteration` applied by name) and
+`CRRAContinuous.unique_hom_without_gamma_ne_one_NEGATIVE` (same model
+with `γ = 1`, dropping the named hypothesis `hγ1 : γ ≠ 1` of
+`Hyp`/`unique_hom`, `0 < γ`, `0 < R`, `hpos` and `0 < κ = 1/4 < 1`
+retained; every homogeneous value is `0`, so `A = 1` meets the
+fixed-point premise yet `1 ≠ Astar 1 (1/4) = 4/3`), each with a
+qualified `#print axioms`. **Label mismatch flagged:** this note said
+PROVED while the module header said `Status: draft.`; the header has
+been aligned to `Status: PROVED.` so header and note agree (the
+note's compiled/audit evidence above is for the pre-existing
+declarations; non-homogeneous starts, log-reward continuous shocks
+and continuous-shock verification remain OPEN as stated in Limits
+above). Honest status of this round: the additions are **not
+compiled** (no local compile run) and the new axiom audits are **not
+in evidence** until a compile/CI verdict covers them.

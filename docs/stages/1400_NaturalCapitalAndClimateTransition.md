@@ -12,7 +12,7 @@ of non-binding input leaves it unchanged
 levy share funds infrastructure exactly
 (`TaxRedistribution.infrastructure_budget`, 1087) —
 grep-verified in `formal/`. stage integrated in v2.32 only; not
-integrated, no repo edits or commits. Neighbours
+integrated. Neighbours
 1397–1399, 1401 prose-cited only, not imported.
 
 ## Model
@@ -125,16 +125,22 @@ implicit a/c in `one_good_stock`, implicit inputs in
 `TaxRedistribution`, `norm_num` unfolding witness
 projections, tuple indices in headline, `noncomputable
 section` placement.
-Audit: 913 lines, 37 declarations, 37 qualified
-`#print axioms`, fields one per line, clean token audit
-(no sorry/admit, no lambda, no tool mentions).
+Audit (recounted 2026-12-21, plain read only, not
+compiled in this round): 38 declarations, 38 qualified
+`#print axioms`, fields one per line. Earlier line count
+removed as stale after the headline-witness addition.
 
 ## Headline witness fix
 
-- `headline_witness`: the concrete witness record satisfies every headline
-  hypothesis. Each hypothesis is a stated conjunct.
-  The last leg applies the headline theorem at that
-  record. Evaluating a definition at numbers does not
-  count as this witness.
-- Label stays PARTIAL. OPEN gaps stay as stated above.
+- `headline_witness` present, applying
+  `natural_capital_and_climate_transition` by name at
+  `witnessSystem` for its first leg only: the stated
+  conjuncts are extraction + degradation ≤ regeneration
+  + restoration, and the resulting non-falling stock.
+  It does not state or discharge the hypotheses of the
+  headline's other seven legs; the earlier claim that it
+  satisfies every headline hypothesis was overstated and
+  is corrected here. Four NEGATIVEs present as listed.
+- Label stays PARTIAL, not upgraded. OPEN gaps stay as
+  stated above. Not compiled in this round.
 Composition OPEN: `cited_natural_capital_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.

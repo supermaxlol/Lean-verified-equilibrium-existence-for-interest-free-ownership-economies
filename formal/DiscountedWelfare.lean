@@ -74,8 +74,53 @@ theorem discounted_bounded (u : ℝ → ℝ) {β M : ℝ} (hβ0 : 0 ≤ β) (hβ
         Finset.sum_le_sum fun p _ => mul_le_mul_of_nonneg_left (hpath p) (hw p)
     _ = C / (1 - β) := by rw [← Finset.sum_mul, hw1, one_mul]
 
+/-- Witness: one path, two households, two dates, discount `1/2`, utility
+`u x = -x^2`, prior resources `0` and payout `(4, 0)` each date.
+`discounted_bound` applies, with discounted welfare `-24` strictly below the
+equal-split bound `-12`. -/
+theorem discounted_bound_witness :
+    (∑ p, (![1] : Fin 1 → ℝ) p *
+        dw (fun x : ℝ => -x ^ 2) (1 / 2) 2 (fun _ _ => ![0, 0]) (fun _ _ => ![4, 0]) p
+      ≤ ∑ p, (![1] : Fin 1 → ℝ) p *
+        bound (fun x : ℝ => -x ^ 2) (1 / 2) 2 (fun _ _ => ![0, 0]) (fun _ _ => 4) p) ∧
+    (∑ p, (![1] : Fin 1 → ℝ) p *
+        dw (fun x : ℝ => -x ^ 2) (1 / 2) 2 (fun _ _ => ![0, 0]) (fun _ _ => ![4, 0]) p = -24) ∧
+    (∑ p, (![1] : Fin 1 → ℝ) p *
+        bound (fun x : ℝ => -x ^ 2) (1 / 2) 2 (fun _ _ => ![0, 0]) (fun _ _ => 4) p = -12) := by
+  have hconc : ConcaveOn ℝ Set.univ (fun x : ℝ => -x ^ 2) := by
+    refine ⟨convex_univ, ?_⟩
+    intro x _ y _ a b ha hb hab
+    have hb' : b = 1 - a := by linarith
+    subst hb'
+    simp only [smul_eq_mul]
+    have hkey : -((a * x + (1 - a) * y) ^ 2)
+        = a * (-x ^ 2) + (1 - a) * (-y ^ 2) + a * (1 - a) * (x - y) ^ 2 := by ring
+    linarith [hkey, mul_nonneg (mul_nonneg ha hb) (sq_nonneg (x - y))]
+  refine ⟨discounted_bound _ hconc (by norm_num) 2 _ (fun p => by (fin_cases p; norm_num))
+    _ _ _ (fun p t => by norm_num [Fin.sum_univ_two]), ?_, ?_⟩ <;>
+    norm_num [dw, bound, Fin.sum_univ_one, Fin.sum_univ_two, Finset.sum_range_succ]
+
+/-- NEGATIVE: same path, households, dates, discount and payout, but dropping
+the named hypothesis `hu` (concavity): with convex utility `u x = x^2`
+discounted welfare `24` exceeds the bound `12`. -/
+theorem discounted_bound_NEGATIVE :
+    ¬ ConcaveOn ℝ Set.univ (fun x : ℝ => x ^ 2) ∧
+    ¬ (∑ p, (![1] : Fin 1 → ℝ) p *
+        dw (fun x : ℝ => x ^ 2) (1 / 2) 2 (fun _ _ => ![0, 0]) (fun _ _ => ![4, 0]) p
+      ≤ ∑ p, (![1] : Fin 1 → ℝ) p *
+        bound (fun x : ℝ => x ^ 2) (1 / 2) 2 (fun _ _ => ![0, 0]) (fun _ _ => 4) p) := by
+  constructor
+  · intro h
+    have := h.2 (Set.mem_univ 4) (Set.mem_univ 0)
+      (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num : (0 : ℝ) ≤ 1 / 2)
+      (by norm_num : (1 : ℝ) / 2 + 1 / 2 = 1)
+    norm_num at this
+  · norm_num [dw, bound, Fin.sum_univ_one, Fin.sum_univ_two, Finset.sum_range_succ]
+
 end DiscountedWelfare
 
 #print axioms DiscountedWelfare.discounted_bound
 #print axioms DiscountedWelfare.discounted_attains
 #print axioms DiscountedWelfare.discounted_bounded
+#print axioms DiscountedWelfare.discounted_bound_witness
+#print axioms DiscountedWelfare.discounted_bound_NEGATIVE

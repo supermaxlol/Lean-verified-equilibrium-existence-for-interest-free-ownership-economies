@@ -4,3 +4,5 @@
 'Restructuring.limited' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Restructuring.loss_split' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Restructuring.continue_unanimous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Restructuring.paid_sum_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Restructuring.paid_sum_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

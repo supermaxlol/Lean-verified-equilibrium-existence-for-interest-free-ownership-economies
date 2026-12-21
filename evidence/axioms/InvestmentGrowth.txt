@@ -8,3 +8,5 @@
 'InvestmentGrowth.one_project_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InvestmentGrowth.growth_path' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InvestmentGrowth.grows_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvestmentGrowth.gstep_homogeneous_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvestmentGrowth.gstep_homogeneous_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

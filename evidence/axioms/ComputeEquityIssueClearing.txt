@@ -1,3 +1,5 @@
+'ComputeEquityIssueClearing.issue_clears_at_pstar_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeEquityIssueClearing.issue_clears_at_pstar_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeEquityIssueClearing.EquityIssue' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeEquityIssueClearing.issuePrice' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeEquityIssueClearing.proceeds' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,2 +1,4 @@
 'RiskNeutralStep.eg_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RiskNeutralStep.equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskNeutralStep.equilibrium_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskNeutralStep.equilibrium_hvalued_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

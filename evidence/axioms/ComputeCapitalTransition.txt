@@ -10,3 +10,5 @@
 'ComputeCapitalTransition.tendsto_zero_of_recursion' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeCapitalTransition.kc_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeCapitalTransition.no_demand_decays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeCapitalTransition.kc_nonneg_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeCapitalTransition.kc_nonneg_NEGATIVE_dropping_hKc0' depends on axioms: [propext, Classical.choice, Quot.sound]

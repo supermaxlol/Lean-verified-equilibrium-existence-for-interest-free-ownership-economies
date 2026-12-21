@@ -124,6 +124,107 @@ theorem no_excess_storage [Nonempty Sx] {θ K c : J → ℝ} {R : Sx → J → �
   change cs < q none at this
   linarith
 
+/-! ## Concrete witness and NEGATIVE
+
+Two states, one risky project paying `![0, 2]` (joint failure in
+state `0`), one household, storage with `θs = Ks = cs = 1`. The
+NEGATIVE keeps every parameter but the risky project pays `0` in
+both states, dropping the named hypothesis
+`hpay : ∀ j, ∃ s, 0 < R s j` of `withStorage`. -/
+
+/-- Non-vacuity witness. Every hypothesis of `withStorage` and of
+`storage_path_exists_unique` holds for the concrete model;
+`withStorage`, `joint_failure_allowed`, `storage_path_exists_unique`
+and `storage_floor` are all applied by name. -/
+theorem storage_path_exists_unique_witness :
+    ∃ E : Economy (Fin 2) (Option (Fin 1)) (Fin 1),
+      (∀ s, E.R s none = 1) ∧
+      (∀ s (j : Fin 1), E.R s (some j) = ![(0 : ℝ), 2] s) ∧
+      E.R 0 none = 1 ∧ (∀ j : Fin 1, E.R 0 (some j) = 0) ∧
+      (∃ S : ℕ → Fin 1 → ℝ,
+        (S 0 = (fun _ => 1) ∧ ∀ t, Step E (S t) 0 (S (t + 1))) ∧
+        (∀ t h, 0 < S t h) ∧
+        ∀ T : ℕ → Fin 1 → ℝ,
+          (T 0 = (fun _ => 1) ∧ ∀ t, Step E (T t) 0 (T (t + 1))) → T = S) ∧
+      ∀ x : Option (Fin 1) → ℝ, (∑ o, x o * E.R 0 o) = x none := by
+  have hθ : ∀ j : Fin 1, (0 : ℝ) < (fun _ => (1 : ℝ)) j := fun j => one_pos
+  have hK : ∀ j : Fin 1, (0 : ℝ) < (fun _ => (1 : ℝ)) j := fun j => one_pos
+  have hc : ∀ j : Fin 1, (0 : ℝ) ≤ (fun _ => (1 : ℝ)) j :=
+    fun j => zero_le_one
+  have hR : ∀ (s : Fin 2) (j : Fin 1),
+      (0 : ℝ) ≤ ((fun s _ => ![(0 : ℝ), 2] s) : Fin 2 → Fin 1 → ℝ) s j :=
+    fun s j => by fin_cases s <;> norm_num
+  have hpay : ∀ j : Fin 1,
+      ∃ s, (0 : ℝ) < ((fun s _ => ![(0 : ℝ), 2] s) : Fin 2 → Fin 1 → ℝ) s j :=
+    fun j => ⟨1, by norm_num⟩
+  have hπ : ∀ (h : Fin 1) (s : Fin 2),
+      (0 : ℝ) < ((fun _ _ => (1 / 2 : ℝ)) : Fin 1 → Fin 2 → ℝ) h s :=
+    fun h s => by norm_num
+  have hπ1 : ∀ h : Fin 1,
+      (∑ s, ((fun _ _ => (1 / 2 : ℝ)) : Fin 1 → Fin 2 → ℝ) h s) = 1 :=
+    fun h => by simp
+  have hς : ∀ h : Fin 1, (0 : ℝ) ≤ (fun _ => (1 : ℝ)) h :=
+    fun h => zero_le_one
+  have hς1 : (∑ h : Fin 1, (fun _ => (1 : ℝ)) h) = 1 := by simp
+  have hβ : ∀ h : Fin 1, (0 : ℝ) < (fun _ => (1 / 2 : ℝ)) h :=
+    fun h => by norm_num
+  have hβb : ∀ h : Fin 1, (fun _ => (1 / 2 : ℝ)) h ≤ 1 :=
+    fun h => by norm_num
+  refine ⟨withStorage (fun _ => 1) (fun _ => 1) (fun _ => 1)
+      ((fun s _ => ![(0 : ℝ), 2] s) : Fin 2 → Fin 1 → ℝ)
+      ((fun _ _ => (1 / 2 : ℝ)) : Fin 1 → Fin 2 → ℝ)
+      (fun _ => 1) (fun _ => 1 / 2) 0 1 1 1 1
+      hθ hK hc hR hpay one_pos one_pos zero_le_one hπ hπ1 hς hς1 hβ hβb
+      le_rfl zero_le_one,
+    fun s => rfl, fun s j => rfl,
+    (joint_failure_allowed (s := (0 : Fin 2))
+      (fun j => by norm_num)).1,
+    (joint_failure_allowed (s := (0 : Fin 2))
+      (fun j => by norm_num)).2,
+    storage_path_exists_unique hθ hK hc hR hpay one_pos one_pos zero_le_one
+      hπ hπ1 hς hς1 hβ hβb le_rfl zero_le_one
+      (S0 := fun _ => 1) (fun h => one_pos) (fun _ => 0),
+    fun x => storage_floor (s := (0 : Fin 2)) (fun j => by norm_num) x⟩
+
+/-- NEGATIVE. The same parameters but the risky project pays `0` in
+both states, dropping the named hypothesis
+`hpay : ∀ j, ∃ s, 0 < R s j` of `withStorage`; every other
+hypothesis is retained. No stage-491 economy has storage paying
+`1` and this risky project paying `0` everywhere, since its `hpay`
+field would require a state where the risky project pays. -/
+theorem withStorage_hpay_drop_NEGATIVE :
+    (∀ j : Fin 1, (0 : ℝ) < (fun _ => (1 : ℝ)) j) ∧
+      (∀ j : Fin 1, (0 : ℝ) < (fun _ => (1 : ℝ)) j) ∧
+      (∀ j : Fin 1, (0 : ℝ) ≤ (fun _ => (1 : ℝ)) j) ∧
+      (∀ (s : Fin 2) (j : Fin 1),
+        (0 : ℝ) ≤ ((fun _ _ => (0 : ℝ)) : Fin 2 → Fin 1 → ℝ) s j) ∧
+      (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 ∧ (0 : ℝ) ≤ 1 ∧
+      (∀ (h : Fin 1) (s : Fin 2),
+        (0 : ℝ) < ((fun _ _ => (1 / 2 : ℝ)) : Fin 1 → Fin 2 → ℝ) h s) ∧
+      (∀ h : Fin 1,
+        (∑ s, ((fun _ _ => (1 / 2 : ℝ)) : Fin 1 → Fin 2 → ℝ) h s) = 1) ∧
+      (∀ h : Fin 1, (0 : ℝ) ≤ (fun _ => (1 : ℝ)) h) ∧
+      ((∑ h : Fin 1, (fun _ => (1 : ℝ)) h) = 1) ∧
+      (∀ h : Fin 1, (0 : ℝ) < (fun _ => (1 / 2 : ℝ)) h) ∧
+      (∀ h : Fin 1, (fun _ => (1 / 2 : ℝ)) h ≤ 1) ∧
+      (0 : ℝ) ≤ 0 ∧ (0 : ℝ) ≤ 1 ∧
+      ¬ (∀ j : Fin 1,
+        ∃ s, (0 : ℝ) < ((fun _ _ => (0 : ℝ)) : Fin 2 → Fin 1 → ℝ) s j) ∧
+      ¬ ∃ E : Economy (Fin 2) (Option (Fin 1)) (Fin 1),
+        (∀ s, E.R s none = 1) ∧
+        (∀ s (j : Fin 1), E.R s (some j) = 0) := by
+  refine ⟨fun j => one_pos, fun j => one_pos, fun j => zero_le_one,
+    fun s j => le_rfl, one_pos, one_pos, zero_le_one,
+    fun h s => by norm_num,
+    fun h => by simp,
+    fun h => zero_le_one, by simp, fun h => by norm_num,
+    fun h => by norm_num, le_rfl, zero_le_one,
+    fun h => by obtain ⟨s, hs⟩ := h 0; exact lt_irrefl 0 hs, ?_⟩
+  rintro ⟨E, -, hzero⟩
+  obtain ⟨s, hs⟩ := E.hpay (some 0)
+  rw [hzero s 0] at hs
+  exact lt_irrefl 0 hs
+
 end StorageCycle
 
 end
@@ -133,3 +234,5 @@ end
 #print axioms StorageCycle.storage_floor
 #print axioms StorageCycle.no_excess
 #print axioms StorageCycle.no_excess_storage
+#print axioms StorageCycle.storage_path_exists_unique_witness
+#print axioms StorageCycle.withStorage_hpay_drop_NEGATIVE

@@ -59,6 +59,16 @@ are integrated but not imported here; binding is OPEN and not imported; those ci
   feasible no-borrowing plan satisfies Euler equality; the equality
   plan borrows and overstates consumption.
 
+- `kkt_of_supplied_clearing_witness`: headline applied by name at one
+  household, wealth and income `1`, return `1`, discount `1 / 2`, zero
+  saving. Clearing stays a named supplied hypothesis; joint
+  inhabitation is not claimed and the plan-to-aggregate link remains
+  OPEN.
+- `kkt_of_supplied_clearing_NEGATIVE_dropping_hkkt_euler` (NEGATIVE):
+  same supplied clearing and household with discount `2`; the other
+  `hkkt` legs are retained, only the Euler leg fails, the wedge is
+  negative and the conclusion fails.
+
 ## Not claimed
 
 Equilibrium construction from primitives (Stage 1244), stationary
@@ -70,3 +80,5 @@ economy.
 ## Batch F hollow audit
 
 PARTIAL conditional KKT. A supplied clearing tuple is assumed. Wedge accounting is derived from supplied wealth, income and prices. Existence of the clearing tuple is OPEN here. Exact hollow leg: first conjunct returns supplied clearing verbatim. Household plans are not linked to clearing aggregates. That link is OPEN.
+
+Backfill witness/NEGATIVE added in this pass, not compiled locally; CI is the verdict. Audited `#print axioms` count for this module: 9 → 11. Status remains PARTIAL.

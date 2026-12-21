@@ -44,7 +44,7 @@ namespace AutonomousProductionEventRecognition
 
 /-- Headline bridge (overlap audit reuse wiring): this stage's headline
 is wired to the existing `EconomicEventRecognition.package_nothing_unrecognised`, used here as the proof;
-its hypotheses are supplied, not re-derived in this draft. -/
+its hypotheses are supplied, not re-derived in this module. -/
 theorem headline_bridge :
     ∀ {P : Type*} {J : Type*}
   (pkg : EconomicEventRecognition.RecognitionPackage P J)

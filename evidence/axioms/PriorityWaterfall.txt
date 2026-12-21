@@ -6,3 +6,5 @@
 'PriorityWaterfall.same_total' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PriorityWaterfall.example_priority' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PriorityWaterfall.example_prorata' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityWaterfall.witness_same_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityWaterfall.total_priority_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

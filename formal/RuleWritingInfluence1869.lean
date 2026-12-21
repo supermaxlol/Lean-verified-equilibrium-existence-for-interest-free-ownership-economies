@@ -67,7 +67,7 @@ path; how proposals are actually drafted, heard or adopted, and
 whether weight predicts adoption, are not modelled (adoption is
 Stage 1872, legitimacy of any resulting rule OPEN since Stage
 1819/1849). Counts 0 closed-conditional / 2 NEGATIVE-bounded /
-10 PARTIAL unchanged. No publish/merge/push.
+10 PARTIAL unchanged.
 -/
 
 namespace InstitutionalAccessControl

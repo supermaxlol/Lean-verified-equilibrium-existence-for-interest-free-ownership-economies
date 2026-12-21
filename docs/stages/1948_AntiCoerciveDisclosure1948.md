@@ -21,7 +21,7 @@ capstone).
   (CrossInstitutionalPrivacyCapstone1920); 1947 bridges to 1913 and
   1952 composes the 1920 capstone.
 - Built: coerciveDemand, coercive_demand_challengeable
-- Headline: antiCoerciveDisclosure1948_PARTIAL
+- Headline: antiCoerciveDisclosure1948_canonical_check_PARTIAL
 - Witness (Test A): witness_1948: canonical demand non-coercive, purpose-limited, gate approved
 - NEGATIVE (Test B, same model, named hypothesis dropped): coercive_demand_NEGATIVE: govId/exact-age/exact-income demands coercive, gate refers not denies
 - Composition (Test C, exact module/theorem): 1907 minimumDisclosureAccepted; 1905 neverRequestable; 1909 gateDecisionFromProof; 1912 gate_capstone_leg_drop_NEGATIVE. No superseded draft, 0 keep.
@@ -47,7 +47,7 @@ capstone).
    Name collisions: new Wave IX names in namespace PrivacyConstitution;
    `ProofRequest`, `GateOutcome`, `Purpose`, `Governance` are imported
    names, none redefined.
-5. Results inventory: (a) headline antiCoerciveDisclosure1948_PARTIAL PROVED-in-model, conditional on
+5. Results inventory: (a) headline antiCoerciveDisclosure1948_canonical_check_PARTIAL PROVED-in-model, conditional on
    supplied governance/policy inputs; (b) witness; (c) NEGATIVE boundary;
    (d) hollow theorem; (e) privacy test. Stage PARTIAL.
 6. Validity domain: Institutional: gate, purpose, receipt, appeal, audit

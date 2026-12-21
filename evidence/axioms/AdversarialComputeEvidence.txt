@@ -5,4 +5,10 @@
 'AdversarialComputeEvidence.independent_meters' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AdversarialComputeEvidence.common_mode_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AdversarialComputeEvidence.appeals_clear_errors' depends on axioms: [propext, Classical.choice, Quot.sound]
-'AdversarialComputeEvidence.authorised_threshold_admits_and_pays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdversarialComputeEvidence.authorised_threshold_admits_and_pays' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AdversarialComputeEvidence.false_job_unprofitable_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdversarialComputeEvidence.false_job_unprofitable_NEGATIVE_dropping_h' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -905,8 +905,7 @@ theorem equilibrium_household_binding_witness :
     hbKc 0 (by norm_num)
   exact ⟨par, menu, b, sel, eq, h.1, h.2.1, hL⟩
 
-#print axioms
-  HouseholdOptimalityBinding.equilibrium_household_binding_witness
+#print axioms HouseholdOptimalityBinding.equilibrium_household_binding_witness
 
 end HouseholdOptimalityBinding
 

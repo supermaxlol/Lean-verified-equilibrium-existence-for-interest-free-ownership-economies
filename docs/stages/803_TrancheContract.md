@@ -25,3 +25,17 @@ balance, and its inflow rises by the dividend `d` per date. The seller accepts a
 
 - `d` and `v_s` are primitives. 804 relates `d` to production risk.
 - There is no claim that the trade is efficient beyond the stated criterion.
+
+## Backfill witness and NEGATIVE
+
+- `witness_803`: `κ = 1/2`, `I = 4`, `ρ = 1/2`, `d = 2` (new steady fund `8`),
+  `B₀ = 10`, `T = 4`, seller value `v = 3`; applies `trade_exists` (vi) by name.
+- `negative_803_drop_hP`: same model with price `P = 9`, dropping `reserve_safe`'s
+  named hypothesis `hP` (`P ≤ B₀ − T`); the fund is `1 < T` already at date `0`.
+- Qualified `#print axioms` lines for both declarations were added.
+- Label alignment: **mismatch flagged** — this note says PROVED, but the formal header
+  carries no Status label to align it to, so the note label is retained only as flagged,
+  not as header-confirmed.
+- Verification honesty: these backfill additions are **not compiled** (no local build run
+  for them) and their axiom audits are **not in evidence**; the compiled/audited counts
+  above predate the additions and do not cover them. CI is the verdict.

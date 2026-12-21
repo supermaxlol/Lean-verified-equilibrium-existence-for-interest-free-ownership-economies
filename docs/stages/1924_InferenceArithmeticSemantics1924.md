@@ -16,7 +16,7 @@ Theorem C, tests table, failure mode 5): item confirmed against task steer.
   concrete ZK inference system); execution proof never presented as
   factual truth, source reliability or sound reasoning.
 - Built: ArithSemantics scale+rounding, greedy decoding; execute = quantise(dot(weights,tokens)); 57 -> 5 floor, 6 nearest.
-- Headline: inferenceArithmeticSemantics1924_PARTIAL
+- Headline: inferenceArithmeticSemantics1924_canonical_check_PARTIAL
 - Witness (Test A): witness_1924: nearest gives 6, scale 5 gives 11.
 - NEGATIVE (Test B, same model, named leg dropped): semantics_leg_drop_NEGATIVE: same model/input, different semantics, different output.
 - Composition (Test C, exact module/theorem): 1921 weights, 1923 tokens (canonical path).

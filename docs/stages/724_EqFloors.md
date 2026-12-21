@@ -1,6 +1,6 @@
 # Stage 724 — EqFloors
 
-Status: PROVED
+Status: PARTIAL
 
 File: [`formal/EqFloors.lean`](../../formal/EqFloors.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 3 linter warnings, not errors).
 
@@ -23,3 +23,10 @@ The OPEN items above are kept as originally written. Later stages settled them a
 
 - Closed by 729: wiring theorem in Lean.
 - Nothing in this note stays OPEN.
+
+## Witness / NEGATIVE backfill (check-first)
+
+Label aligned to the file header: PARTIAL (this note previously said PROVED; mismatch flagged, no label upgrade).
+`price_floor_witness` exhibits the all-ones period equilibrium on `Fin 1` (all primitives `1`, costs `c = 0`) and applies `price_floor` by name with `Rb = Smin = πmin = r0 = 1`, giving floor `1 ≤ q`.
+`price_floor_without_hpay_NEGATIVE` drops the named hypothesis `hpay` by taking `r0 = 2` in the same equilibrium (every payoff is `1 < 2`, all other bounds retained); the claimed floor `2 ≤ q = 1` fails.
+Added this round and not yet compiled; the qualified `#print axioms` audits for both new declarations are in the file but their output is not yet in evidence.

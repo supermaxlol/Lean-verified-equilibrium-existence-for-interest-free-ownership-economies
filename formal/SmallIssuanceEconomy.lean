@@ -296,9 +296,82 @@ theorem unique_small_issuance_economy {H : Type*} [Fintype H] (g σ γ : ℝ) (b
     pow_ne_zero _ (Real.rpow_pos_of_pos ha _).ne'
   exact (div_left_inj' hα).1 h
 
+/-! ## Concrete witnesses and NEGATIVE
+
+The household witness has two households and horizon `2`.
+Patience values are `1` and `2`. Weights are `1` and `1`. Here `p = 2`.
+The economy witness has growth `1`, payout share `1 / 2`, risk aversion `2`,
+the same patience values, initial holdings `1` and `1`, and horizon `2`. -/
+
+/-- Non-vacuity witness for `unique_small_household`.
+Every hypothesis holds for the concrete households.
+The conclusion is the headline conclusion for them. -/
+theorem unique_small_household_witness :
+    ∃ ē > 0, ∀ e, 0 ≤ e → e < ē → ∀ ρ ρ' : ℕ → ℝ,
+      CohortBox.IsFix 2 (fun _ => 1) (fun h : Fin 2 => 1 + (h.val : ℝ)) 2 e ρ →
+      CohortBox.IsFix 2 (fun _ => 1) (fun h : Fin 2 => 1 + (h.val : ℝ)) 2 e ρ' →
+      ∀ k ≤ 2, ρ k = ρ' k :=
+  unique_small_household (fun h : Fin 2 => 1 + (h.val : ℝ)) (N := 2)
+    (πh := fun _ => 1) (p := 2) (by norm_num) (by norm_num)
+    (fun h => by positivity) (fun _ => zero_le_one) (by norm_num [Fin.sum_univ_two])
+
+/-- Non-vacuity witness for `unique_small_issuance_economy`.
+Every hypothesis holds for the concrete economy.
+The conclusion is the headline conclusion for it. -/
+theorem unique_small_issuance_economy_witness :
+    ∃ cmax > 0, ∀ c, 0 ≤ c → c < cmax → ∀ (x x' : ℕ → Fin 2 → ℝ) (Q Q' : ℕ → ℝ),
+      IsEqN 1 (1 / 2) c 2 (fun h : Fin 2 => 1 + (h.val : ℝ)) (fun _ => 1) 2 x Q →
+      (∀ t < 2, 0 < Q t) →
+      IsEqN 1 (1 / 2) c 2 (fun h : Fin 2 => 1 + (h.val : ℝ)) (fun _ => 1) 2 x' Q' →
+      (∀ t < 2, 0 < Q' t) →
+      ∀ t ≤ 2, rho (rr 2 Q) t = rho (rr 2 Q') t :=
+  unique_small_issuance_economy 1 (1 / 2) 2 (fun h : Fin 2 => 1 + (h.val : ℝ))
+    (fun _ => 1) (fun h => by positivity) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (fun _ => zero_le_one) (by norm_num [Fin.sum_univ_two]) 2 (by norm_num)
+
+/-- One solution in the NEGATIVE below. Here `ρ 1 = 4`. -/
+theorem isFix_NEGATIVE_four :
+    CohortBox.IsFix 1 (fun _ : Fin 1 => 5 / 2) (fun _ => 1) (1 / 2) 0
+      (fun k => if k = 0 then (1 : ℝ) else 4) := by
+  have hsqrt : (4 : ℝ) ^ ((1 : ℝ) / 2) = 2 := by
+    rw [← Real.sqrt_eq_rpow, show (4 : ℝ) = 2 ^ 2 by norm_num,
+      Real.sqrt_sq (by norm_num)]
+  refine ⟨rfl, fun k hk => ?_, fun t ht1 htN => ?_⟩
+  · interval_cases k <;> norm_num
+  · interval_cases t
+    norm_num [CohortBox.RHS, CohortBox.T, Finset.sum_Ico_eq_sum_range, Finset.sum_range_succ, hsqrt]
+
+/-- A second solution in the NEGATIVE below. Here `ρ 1 = 1 / 4`. -/
+theorem isFix_NEGATIVE_quarter :
+    CohortBox.IsFix 1 (fun _ : Fin 1 => 5 / 2) (fun _ => 1) (1 / 2) 0
+      (fun k => if k = 0 then (1 : ℝ) else 1 / 4) := by
+  have hsqrt : (1 / 4 : ℝ) ^ ((1 : ℝ) / 2) = 1 / 2 := by
+    rw [← Real.sqrt_eq_rpow, show (1 / 4 : ℝ) = (1 / 2) ^ 2 by norm_num,
+      Real.sqrt_sq (by norm_num)]
+  refine ⟨rfl, fun k hk => ?_, fun t ht1 htN => ?_⟩
+  · interval_cases k <;> norm_num
+  · interval_cases t
+    norm_num [CohortBox.RHS, CohortBox.T, Finset.sum_Ico_eq_sum_range, Finset.sum_range_succ, hsqrt]
+
+/-- NEGATIVE. The same household system with the hypothesis `hp : 1 < p`
+dropped and `p = 1 / 2`. One household has patience `1` and weight `5 / 2`.
+The horizon is `1` and issuance is `0`. Two solutions differ at date `1`.
+So uniqueness fails. -/
+theorem unique_small_household_NEGATIVE :
+    ¬ ∀ ρ ρ' : ℕ → ℝ,
+      CohortBox.IsFix 1 (fun _ : Fin 1 => 5 / 2) (fun _ => 1) (1 / 2) 0 ρ →
+      CohortBox.IsFix 1 (fun _ : Fin 1 => 5 / 2) (fun _ => 1) (1 / 2) 0 ρ' →
+      ∀ k ≤ 1, ρ k = ρ' k := by
+  intro h
+  have h1 := h _ _ isFix_NEGATIVE_four isFix_NEGATIVE_quarter 1 (le_refl 1)
+  norm_num at h1
+
 end SmallIssuanceEconomy
 
 end
 
 #print axioms SmallIssuanceEconomy.unique_small_household
 #print axioms SmallIssuanceEconomy.unique_small_issuance_economy
+#print axioms SmallIssuanceEconomy.unique_small_household_witness
+#print axioms SmallIssuanceEconomy.unique_small_issuance_economy_witness
+#print axioms SmallIssuanceEconomy.unique_small_household_NEGATIVE

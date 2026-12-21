@@ -692,6 +692,63 @@ theorem dreze_heterogeneous_mrs_witness :
 
 end ConcreteHeteroDreze
 
+/-- Witness (Stage 857): `dreze_fisher_unanimity` applied by name with two
+shareholders (`I = Bool`) holding equal weights `θ = 1 / 2`, two dates
+(`D = Bool`, `G = Unit`), unit prices `p = 1` and a common discount kernel
+`Λ i p d = lw d` with `lw false = 1`, `lw true = 1 / 2`: `drezeVal` collapses
+to the common discounted value and every shareholder's ranking agrees with
+the Drèze ranking. -/
+theorem dreze_fisher_unanimity_witness :
+    (∀ y : Bool × Unit → ℝ,
+      drezeVal (fun _ : Bool => (1 / 2 : ℝ))
+          (fun (_ : Bool) (_ : Bool × Unit → ℝ) (d : Bool) =>
+            if d then (1 / 2 : ℝ) else 1)
+          (fun _ : Bool × Unit => (1 : ℝ)) y
+        = ∑ d : Bool, (fun d : Bool => if d then (1 / 2 : ℝ) else 1) d
+            * vd (fun _ : Bool × Unit => (1 : ℝ)) d y) ∧
+    (∀ (i : Bool) (y₁ y₂ : Bool × Unit → ℝ),
+      (∑ d : Bool,
+          (fun (_ : Bool) (_ : Bool × Unit → ℝ) (d : Bool) =>
+            if d then (1 / 2 : ℝ) else 1) i (fun _ : Bool × Unit => (1 : ℝ)) d
+            * vd (fun _ : Bool × Unit => (1 : ℝ)) d y₁
+        ≤ ∑ d : Bool,
+          (fun (_ : Bool) (_ : Bool × Unit → ℝ) (d : Bool) =>
+            if d then (1 / 2 : ℝ) else 1) i (fun _ : Bool × Unit => (1 : ℝ)) d
+            * vd (fun _ : Bool × Unit => (1 : ℝ)) d y₂)
+      ↔ drezeVal (fun _ : Bool => (1 / 2 : ℝ))
+            (fun (_ : Bool) (_ : Bool × Unit → ℝ) (d : Bool) =>
+              if d then (1 / 2 : ℝ) else 1)
+            (fun _ : Bool × Unit => (1 : ℝ)) y₁
+          ≤ drezeVal (fun _ : Bool => (1 / 2 : ℝ))
+            (fun (_ : Bool) (_ : Bool × Unit → ℝ) (d : Bool) =>
+              if d then (1 / 2 : ℝ) else 1)
+            (fun _ : Bool × Unit => (1 : ℝ)) y₂) :=
+  dreze_fisher_unanimity (I := Bool) (D := Bool) (G := Unit)
+    (fun _ : Bool => (1 / 2 : ℝ)) (by norm_num [Fintype.sum_bool])
+    (fun (_ : Bool) (_ : Bool × Unit → ℝ) (d : Bool) =>
+      if d then (1 / 2 : ℝ) else 1)
+    (fun _ : Bool × Unit => (1 : ℝ))
+    (fun d : Bool => if d then (1 / 2 : ℝ) else 1)
+    (fun _ _ => rfl)
+
+/-- NEGATIVE (Stage 857): same two-shareholder model (common kernel
+`Λ i p d = lw d`, `lw false = 1`, `lw true = 1 / 2`, `p = 1`) with the named
+hypothesis `hθsum : ∑ i, θ i = 1` dropped by taking `θ = 1` for both
+shareholders: at `y = 1`, `drezeVal` double-counts the common discounted
+value (`3 ≠ 3 / 2`), so the collapse conclusion fails without `hθsum`. -/
+theorem dreze_fisher_unanimity_negative_drop_hθsum :
+    ¬ ∑ i : Bool, (fun _ : Bool => (1 : ℝ)) i = 1 ∧
+    ¬ ∀ y : Bool × Unit → ℝ,
+      drezeVal (fun _ : Bool => (1 : ℝ))
+          (fun (_ : Bool) (_ : Bool × Unit → ℝ) (d : Bool) =>
+            if d then (1 / 2 : ℝ) else 1)
+          (fun _ : Bool × Unit => (1 : ℝ)) y
+        = ∑ d : Bool, (fun d : Bool => if d then (1 / 2 : ℝ) else 1) d
+            * vd (fun _ : Bool × Unit => (1 : ℝ)) d y := by
+  refine ⟨by norm_num [Fintype.sum_bool], fun h => ?_⟩
+  have h1 := h (fun _ : Bool × Unit => (1 : ℝ))
+  norm_num [drezeVal, vd, Fintype.sum_bool] at h1
+
 end DrezeScaleInvariance
 
 #print axioms DrezeScaleInvariance.stage846_not_rescale_invariant
@@ -701,3 +758,5 @@ end DrezeScaleInvariance
 #print axioms DrezeScaleInvariance.dreze_equilibrium_rescale_invariant
 #print axioms DrezeScaleInvariance.dreze_sequential_equilibrium_exists
 #print axioms DrezeScaleInvariance.dreze_heterogeneous_mrs_witness
+#print axioms DrezeScaleInvariance.dreze_fisher_unanimity_witness
+#print axioms DrezeScaleInvariance.dreze_fisher_unanimity_negative_drop_hθsum

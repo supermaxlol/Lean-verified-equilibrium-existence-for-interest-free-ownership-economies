@@ -16,3 +16,5 @@
 'RamseyLimits.tvc_one_path' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyLimits.optimal_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyLimits.workers_save_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyLimits.productivity_diverges_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyLimits.productivity_diverges_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

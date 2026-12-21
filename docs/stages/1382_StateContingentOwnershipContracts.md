@@ -13,7 +13,7 @@ revenue contracts state by state
 all grep-verified in `formal/`, cited whole with named
 arguments in `cited_contract_legs_beside_headline`. No landed stage states
 the family as one object; this stage builds it. Separate
-draft only; integrated in v2.32, no repo edits or commits.
+draft only; integrated in v2.32.
 Neighbouring Milestone 14 stages prose-cited only, not
 imported.
 
@@ -130,9 +130,12 @@ sources exactly (especially
 `reserve_floor_capacity_boundary`'s let-bound conclusion
 restated in beta-reduced form, and `IsDefaultFree`
 qualification); import weight of `RiskSharingContracts`.
-Audit: 1014 lines, 32 declarations, 32 qualified
-`#print axioms`, fields one per line, clean token audit
+Audit: 34 declarations, 34 qualified
+`#print axioms` (includes `headline_witness`,
+`headline_NEGATIVE`), fields one per line, clean token audit
 (no sorry/admit, no lambda, no tool mentions).
 
 Fix note. `headline_witness` applies `state_contingent_ownership_contracts` at the witness contract. `headline_NEGATIVE` drops positive ownership share. Status stays PARTIAL. OPEN: contract choice under asymmetric information.
 Composition OPEN: `cited_contract_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.
+
+Backfill check (plain read, not compiled in this round): `headline_witness`/`headline_NEGATIVE` pair already present in formal; witness applies `state_contingent_ownership_contracts` by name at `witnessContract`, NEGATIVE drops the named hypothesis `0 < ownershipShare` (share `-1 / 4`, same witness model). No formal edit needed. Label remains PARTIAL, not upgraded.

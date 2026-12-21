@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/TwoSaverUnique.lean`](../../formal/TwoSaverUnique.lean) (2 audited declarations; imports Mathlib, `TwoSaverSplit`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/TwoSaverUnique.lean`](../../formal/TwoSaverUnique.lean) (4 audited declarations; imports Mathlib, `TwoSaverSplit`). Not compiled in this backfill round; no CI verdict in evidence.
 
 Continuing Stage 961. Write `D(x) = κ₁ x + κ₂ (1 - x)` and `c = (1 - λ) γ / 2`.
 
@@ -16,3 +16,15 @@ unique, and the more frugal saver holds more than half.
 ## Not claimed
 
 Convergence of the share path to this split from any start. That is open.
+
+## Backfill audit
+
+Witness: `unique_witness` applies `unique` by name at `κ₁ = 1 / 2`,
+`κ₂ = 1 / 4`, `γ = 1`, `λ = 1 / 2`, for any two fixed shares in
+`[0, 1]`. NEGATIVE: `unique_NEGATIVE` drops the named hypothesis `hl1`
+(`λ < 1`) at the same saving fractions and issuance growth with
+`λ = 1`; both zero and one are then fixed shares, so uniqueness fails.
+Label: the formal header carries no explicit status label, so the note
+label PROVED is retained and flagged as unmatched in the header, not
+upgraded. Not compiled in this backfill round; no CI verdict in
+evidence.

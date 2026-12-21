@@ -28,6 +28,11 @@ shares (Stage 1081), a controller may hold a private benefit (Stage 1080), and v
   `V₀ - p* = (1 - λ) γ p* > 0` from existing owners to the grant's recipients (Stages 887, 1144).
 * `governed_rule_stable`: with equal patience the share-weighted vote on the issue rule never
   changes along the equilibrium (Stage 1127 `governed_vote_constant`, used as stated there).
+* `cashflow_aligned_witness`: `cashflow_aligned` applied by name at stake `s = 1 / 2`,
+  value change `dV = 2`.
+* `cashflow_aligned_NEGATIVE_dropping_hs` (NEGATIVE): the same `dV = 2` with stake
+  `s = 0`, dropping only the named hypothesis `hs : 0 < s`; the gain is `0` although
+  value rises, so the alignment equivalence fails.
 
 **Built on.** Stage 1080 (`gain`, `aligned_iff`, `wedge_destroys`, `outside_loss`), Stage 1081
 (`Decisive`, `quota_proper`), Stage 1084 (`cap_blocks`, `cap_dictator_contrast`), Stage 1144
@@ -80,6 +85,25 @@ theorem grant_vote_transfers {V0 γ lam : ℝ} (hV : 0 < V0) (hγ : 0 < γ) (hl 
 /-- **With equal patience the voted rule is stable.** Stage 1127's result, restated. -/
 alias governed_rule_stable := GovernedEconomy.governed_vote_constant
 
+/-- **Non-vacuity witness for `cashflow_aligned`.** Stake `s = 1 / 2`, value
+change `dV = 2`, no private benefit: the headline equivalence holds and the
+owner's gain is positive. -/
+theorem cashflow_aligned_witness :
+    (0 < ControlRights.gain (1 / 2) 2 0 ↔ (0 : ℝ) < 2) ∧
+      0 < ControlRights.gain (1 / 2) 2 0 := by
+  have h := cashflow_aligned (s := 1 / 2) (dV := 2) (by norm_num)
+  exact ⟨h, h.mpr (by norm_num)⟩
+
+/-- **NEGATIVE: `cashflow_aligned` needs a positive stake.** The same value
+change `dV = 2` as `cashflow_aligned_witness`, but stake `s = 0`: only the
+named hypothesis `hs : 0 < s` fails. The gain is `0` although value rises,
+so the alignment equivalence fails. -/
+theorem cashflow_aligned_NEGATIVE_dropping_hs :
+    ¬ (0 : ℝ) < 0 ∧
+      ¬ (0 < ControlRights.gain 0 2 0 ↔ (0 : ℝ) < 2) := by
+  refine ⟨by norm_num, ?_⟩
+  norm_num [ControlRights.gain]
+
 end ComputeGovernance
 
 #print axioms ComputeGovernance.cashflow_aligned
@@ -89,3 +113,5 @@ end ComputeGovernance
 #print axioms ComputeGovernance.uncapped_dictator
 #print axioms ComputeGovernance.grant_vote_transfers
 #print axioms ComputeGovernance.governed_rule_stable
+#print axioms ComputeGovernance.cashflow_aligned_witness
+#print axioms ComputeGovernance.cashflow_aligned_NEGATIVE_dropping_hs

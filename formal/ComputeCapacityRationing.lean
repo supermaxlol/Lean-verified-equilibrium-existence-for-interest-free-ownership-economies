@@ -56,6 +56,11 @@ the misreport boundary.
 * `dated_backlog_by_class`: per-date priority allocation against work
   present, summed over classes, is a Stage 1152 work-conserving schedule;
   Stage 1152 is the one-class aggregate of this stage.
+* `priority_alloc_exists_witness`: `priority_alloc_exists` applied by
+  name at two classes demanding `2` each against capacity `3`.
+* `priority_alloc_exists_NEGATIVE_dropping_hd` (NEGATIVE): class `0`
+  demand `-1`, dropping only the named hypothesis `hd : ∀ i, 0 ≤ d i`;
+  water-filling is not a priority allocation.
 * `priority_starvation` (NEGATIVE): if higher-class work present alone
   meets capacity every date, a lower class is served zero every date and
   its backlog grows by its full arrivals — even when total arrivals never
@@ -617,6 +622,38 @@ theorem price_vs_quantity_rationing {v M p Q : ℝ}
     rw [hsum, max_eq_left (by linarith)] at hcons
     linarith
 
+/-- **Non-vacuity witness for `priority_alloc_exists`.** Two classes
+each demanding `2` against capacity `C = 3`: the water-filling
+allocation serves class `0` in full (`2`) and class `1` with the
+residual (`1`), and is a priority allocation. -/
+theorem priority_alloc_exists_witness :
+    PriorityAlloc 2 (fun _ : ℕ => (2 : ℝ)) 3
+        (waterfill (fun _ : ℕ => (2 : ℝ)) 3) ∧
+      waterfill (fun _ : ℕ => (2 : ℝ)) 3 0 = 2 ∧
+      waterfill (fun _ : ℕ => (2 : ℝ)) 3 1 = 1 := by
+  refine ⟨priority_alloc_exists (n := 2) (d := fun _ : ℕ => (2 : ℝ))
+    (C := 3) (fun _i : ℕ => by norm_num) (by norm_num), ?_, ?_⟩
+  · norm_num [waterfill, cumDemand, Finset.sum_range_succ]
+  · norm_num [waterfill, cumDemand, Finset.sum_range_succ]
+
+/-- **NEGATIVE: `priority_alloc_exists` needs the named hypothesis
+`hd : ∀ i, 0 ≤ d i`.** Same capacity `C = 3` and two classes, with
+class `0` demand `-1` and every other class demanding `2`, so
+`hC : 0 ≤ C` still holds but `hd` fails; water-filling then assigns
+class `0` a negative amount, so it is not a priority allocation. -/
+theorem priority_alloc_exists_NEGATIVE_dropping_hd :
+    (0 : ℝ) ≤ 3 ∧
+      ¬ (∀ i : ℕ, 0 ≤ (fun i : ℕ => if i = 0 then (-1 : ℝ) else 2) i) ∧
+      ¬ PriorityAlloc 2 (fun i : ℕ => if i = 0 then (-1 : ℝ) else 2) 3
+          (waterfill (fun i : ℕ => if i = 0 then (-1 : ℝ) else 2) 3) := by
+  refine ⟨by norm_num, ?_, ?_⟩
+  · intro hd
+    have h0 := hd 0
+    norm_num at h0
+  · intro halloc
+    have hb := (halloc.1 0).1
+    norm_num [waterfill, cumDemand, Finset.sum_range_succ] at hb
+
 end ComputeCapacityRationing
 
 #print axioms ComputeCapacityRationing.cumDemand_succ
@@ -634,3 +671,5 @@ end ComputeCapacityRationing
 #print axioms ComputeCapacityRationing.proportional_misreport
 #print axioms ComputeCapacityRationing.priority_residual_bound
 #print axioms ComputeCapacityRationing.price_vs_quantity_rationing
+#print axioms ComputeCapacityRationing.priority_alloc_exists_witness
+#print axioms ComputeCapacityRationing.priority_alloc_exists_NEGATIVE_dropping_hd

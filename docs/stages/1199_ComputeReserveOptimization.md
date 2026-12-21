@@ -8,8 +8,9 @@ cost plus expected shortfall. The cost is piecewise linear with slope
 `κ - tailp μ L R` between loss levels; every result is that slope read at a
 different quantifier or price.
 
-**Status: PARTIAL** (per design). 2 definitions + 9 theorems (2 private
-slope/tail lemmas), each theorem with `#print axioms`; no sorry/admit.
+**Status: PARTIAL** (per design). 2 definitions + 11 theorems + 3 private
+slope/tail lemmas, each theorem with qualified `#print axioms`; no
+sorry/admit.
 One-period / stationary sizing against a supplied law. Dynamic reserve
 control, sizing under an estimated law, joint reserve–pool optimisation
 (Stage 1198), and deriving `κ` from household optimisation (Stage 1190
@@ -124,3 +125,14 @@ over-reserve gap, insolvent mass of the optimum.
 - Unused-hypothesis lint: `_hκ` (theorem 7, positivity is in the statement
   for the economic reading; the proof needs only the tail hypothesis) and
   `_hc` (theorem 9) are underscore-named.
+
+## Backfill witness / NEGATIVE
+
+Status remains **PARTIAL**; no label upgrade.
+`optimal_reserve_exists_witness` applies `optimal_reserve_exists` by
+name at the uniform law on `Fin 2`, losses `![0, 10]`, `κ = 1 / 2`,
+`B = 10`. `optimal_reserve_exists_drop_hκ1_NEGATIVE` keeps that law
+and loss, drops the named hypothesis `hκ1` at `κ = 2`, and shows no
+reserve in `[0, 10]` is then a global minimiser (reserve `-100` has
+cost `-95`). These additions were not compiled in this backfill
+round; CI is the verdict.

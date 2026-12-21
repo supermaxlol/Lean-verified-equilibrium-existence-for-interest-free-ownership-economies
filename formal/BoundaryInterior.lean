@@ -190,6 +190,106 @@ theorem sqrt_optimum_interior (π p x : S → ℝ) (t : S)
     ∀ s, 0 < x s :=
   optimum_interior π p x Real.sqrt t hπ hp ht hx sqrt_lip sqrt_inada hopt
 
+/-- **Non-vacuity witness for `optimum_interior`.** Two states, weights
+`![1, 2]`, unit prices, bundle `![1, 4]`, square-root felicity. Every headline
+hypothesis is proved for these concrete objects, and the conclusion is obtained
+by applying `optimum_interior` to them. -/
+theorem optimum_interior_witness :
+    ∃ (π p x : Fin 2 → ℝ) (u : ℝ → ℝ) (t : Fin 2),
+      (∀ s, 0 < π s) ∧ (∀ s, 0 < p s) ∧ 0 < x t ∧ (∀ s, 0 ≤ x s) ∧
+      (∀ a : ℝ, 0 < a → ∃ M : ℝ, ∀ c d : ℝ, a ≤ d → d ≤ c →
+        u c - u d ≤ M * (c - d)) ∧
+      (∀ K : ℝ, ∃ δ0 : ℝ, 0 < δ0 ∧ ∀ δ : ℝ, 0 < δ → δ ≤ δ0 →
+        K * δ ≤ u δ - u 0) ∧
+      (∀ x' : Fin 2 → ℝ, (∀ r, 0 ≤ x' r) →
+        ∑ r, p r * x' r ≤ ∑ r, p r * x r →
+        ∑ r, π r * u (x' r) ≤ ∑ r, π r * u (x r)) ∧
+      ∀ s, 0 < x s := by
+  have hπ : ∀ s, 0 < (![1, 2] : Fin 2 → ℝ) s := by
+    rw [Fin.forall_fin_two]
+    norm_num
+  have hp : ∀ s, 0 < (![1, 1] : Fin 2 → ℝ) s := by
+    rw [Fin.forall_fin_two]
+    norm_num
+  have ht : 0 < (![1, 4] : Fin 2 → ℝ) (1 : Fin 2) := by norm_num
+  have hx : ∀ s, 0 ≤ (![1, 4] : Fin 2 → ℝ) s := by
+    rw [Fin.forall_fin_two]
+    norm_num
+  have hsqrt1 : ∀ a : ℝ, 0 ≤ a → Real.sqrt a ≤ (a + 1) / 2 := by
+    intro a ha
+    nlinarith [Real.sq_sqrt ha, sq_nonneg (Real.sqrt a - 1)]
+  have hsqrt4 : ∀ b : ℝ, 0 ≤ b → 2 * Real.sqrt b ≤ 2 + b / 2 := by
+    intro b hb
+    nlinarith [Real.sq_sqrt hb, sq_nonneg (Real.sqrt b - 2)]
+  have hsqrtval : Real.sqrt 4 = 2 := by
+    rw [show (4 : ℝ) = 2 ^ 2 by norm_num]
+    exact Real.sqrt_sq (by norm_num)
+  have hopt : ∀ x' : Fin 2 → ℝ, (∀ r, 0 ≤ x' r) →
+      ∑ r, (![1, 1] : Fin 2 → ℝ) r * x' r ≤ ∑ r, (![1, 1] : Fin 2 → ℝ) r * (![1, 4] : Fin 2 → ℝ) r →
+      ∑ r, (![1, 2] : Fin 2 → ℝ) r * Real.sqrt (x' r) ≤ ∑ r, (![1, 2] : Fin 2 → ℝ) r * Real.sqrt ((![1, 4] : Fin 2 → ℝ) r) := by
+    intro x' hx' hcost
+    have h0 := hsqrt1 (x' 0) (hx' 0)
+    have h1 := hsqrt4 (x' 1) (hx' 1)
+    simp [Fin.sum_univ_two, hsqrtval] at hcost ⊢
+    linarith
+  exact ⟨(![1, 2] : Fin 2 → ℝ), (![1, 1] : Fin 2 → ℝ), (![1, 4] : Fin 2 → ℝ), Real.sqrt, 1, hπ, hp, ht, hx,
+    sqrt_lip, sqrt_inada, hopt,
+    optimum_interior (![1, 2] : Fin 2 → ℝ) (![1, 1] : Fin 2 → ℝ) (![1, 4] : Fin 2 → ℝ) Real.sqrt 1 hπ hp ht hx
+      sqrt_lip sqrt_inada hopt⟩
+
+/-- **NEGATIVE: the Inada hypothesis `hinada` cannot be dropped.** Same
+two-state model and weights/prices as the witness, but linear felicity and the
+corner bundle `![0, 5]`. Every other headline hypothesis holds, including
+optimality and the Lipschitz condition; `hinada` fails, and the interior
+conclusion fails at state `0`. -/
+theorem optimum_interior_NEGATIVE_without_hinada :
+    ∃ (π p x : Fin 2 → ℝ) (u : ℝ → ℝ) (t : Fin 2),
+      (∀ s, 0 < π s) ∧ (∀ s, 0 < p s) ∧ 0 < x t ∧ (∀ s, 0 ≤ x s) ∧
+      (∀ a : ℝ, 0 < a → ∃ M : ℝ, ∀ c d : ℝ, a ≤ d → d ≤ c →
+        u c - u d ≤ M * (c - d)) ∧
+      (∀ x' : Fin 2 → ℝ, (∀ r, 0 ≤ x' r) →
+        ∑ r, p r * x' r ≤ ∑ r, p r * x r →
+        ∑ r, π r * u (x' r) ≤ ∑ r, π r * u (x r)) ∧
+      (¬ ∀ K : ℝ, ∃ δ0 : ℝ, 0 < δ0 ∧ ∀ δ : ℝ, 0 < δ → δ ≤ δ0 →
+        K * δ ≤ u δ - u 0) ∧
+      ¬ ∀ s, 0 < x s := by
+  have hπ : ∀ s, 0 < (![1, 2] : Fin 2 → ℝ) s := by
+    rw [Fin.forall_fin_two]
+    norm_num
+  have hp : ∀ s, 0 < (![1, 1] : Fin 2 → ℝ) s := by
+    rw [Fin.forall_fin_two]
+    norm_num
+  have ht : 0 < (![0, 5] : Fin 2 → ℝ) (1 : Fin 2) := by norm_num
+  have hx : ∀ s, 0 ≤ (![0, 5] : Fin 2 → ℝ) s := by
+    rw [Fin.forall_fin_two]
+    norm_num
+  have hlip : ∀ a : ℝ, 0 < a → ∃ M : ℝ, ∀ c d : ℝ, a ≤ d → d ≤ c →
+      (fun c : ℝ => c) c - (fun c : ℝ => c) d ≤ M * (c - d) := by
+    intro a _
+    exact ⟨1, fun c d _ _ => by simp⟩
+  have hopt : ∀ x' : Fin 2 → ℝ, (∀ r, 0 ≤ x' r) →
+      ∑ r, (![1, 1] : Fin 2 → ℝ) r * x' r ≤ ∑ r, (![1, 1] : Fin 2 → ℝ) r * (![0, 5] : Fin 2 → ℝ) r →
+      ∑ r, (![1, 2] : Fin 2 → ℝ) r * (fun c : ℝ => c) (x' r) ≤
+        ∑ r, (![1, 2] : Fin 2 → ℝ) r * (fun c : ℝ => c) ((![0, 5] : Fin 2 → ℝ) r) := by
+    intro x' hx' hcost
+    have hx0 := hx' 0
+    simp [Fin.sum_univ_two] at hcost ⊢
+    linarith
+  have hnot_inada : ¬ ∀ K : ℝ, ∃ δ0 : ℝ, 0 < δ0 ∧
+      ∀ δ : ℝ, 0 < δ → δ ≤ δ0 →
+        K * δ ≤ (fun c : ℝ => c) δ - (fun c : ℝ => c) 0 := by
+    intro h
+    obtain ⟨δ0, hδ0, hδ⟩ := h 2
+    have h2 := hδ δ0 hδ0 le_rfl
+    simp at h2
+    linarith
+  have hnot_interior : ¬ ∀ s, 0 < (![0, 5] : Fin 2 → ℝ) s := by
+    intro h
+    have h0 := h 0
+    norm_num at h0
+  exact ⟨(![1, 2] : Fin 2 → ℝ), (![1, 1] : Fin 2 → ℝ), (![0, 5] : Fin 2 → ℝ), fun c : ℝ => c, 1, hπ, hp, ht, hx,
+    hlip, hopt, hnot_inada, hnot_interior⟩
+
 end BoundaryInterior
 
 end
@@ -199,3 +299,5 @@ end
 #print axioms BoundaryInterior.sqrt_inada
 #print axioms BoundaryInterior.sqrt_lip
 #print axioms BoundaryInterior.sqrt_optimum_interior
+#print axioms BoundaryInterior.optimum_interior_witness
+#print axioms BoundaryInterior.optimum_interior_NEGATIVE_without_hinada

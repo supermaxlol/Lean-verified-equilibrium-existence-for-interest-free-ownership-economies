@@ -2,3 +2,5 @@
 'IntegratedExample.good_state_numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IntegratedExample.bad_state_numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IntegratedExample.example_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegratedExample.witness_integrated_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegratedExample.integrated_cycle_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

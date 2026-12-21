@@ -1,5 +1,7 @@
 'FirmComputeInvestmentFunding.funding_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FirmComputeInvestmentFunding.subscriptions_defined_from_supplied_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirmComputeInvestmentFunding.subscriptions_defined_from_supplied_parts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'FirmComputeInvestmentFunding.replacement_funded_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FirmComputeInvestmentFunding.no_external_funds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FirmComputeInvestmentFunding.distribution_crowds_out' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -7,3 +9,7 @@
 'FirmComputeInvestmentFunding.unfunded_investment_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FirmComputeInvestmentFunding.unfunded_capex_insolvent' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FirmComputeInvestmentFunding.double_funded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirmComputeInvestmentFunding.funding_identity_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirmComputeInvestmentFunding.funding_identity_NEGATIVE_dropping_hcash' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

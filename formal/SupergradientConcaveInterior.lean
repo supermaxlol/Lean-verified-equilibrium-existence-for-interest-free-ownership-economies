@@ -133,11 +133,9 @@ theorem concavity_drop_NEGATIVE :
 
 end SupergradientConcaveInterior
 
-#print axioms
-  SupergradientConcaveInterior.concave_interior_supergradient_exists
+#print axioms SupergradientConcaveInterior.concave_interior_supergradient_exists
 #print axioms SupergradientConcaveInterior.crra_regression
-#print axioms
-  SupergradientConcaveInterior.concavity_load_bearing_NEGATIVE
+#print axioms SupergradientConcaveInterior.concavity_load_bearing_NEGATIVE
 #print axioms SupergradientConcaveInterior.witness_concrete
 
 #print axioms SupergradientConcaveInterior.concavity_drop_NEGATIVE

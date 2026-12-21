@@ -217,6 +217,50 @@ theorem hetero_crra_issuer_holder {I : Type*} [Fintype I] (π Y : S → ℝ) (h�
   issuer_and_holder b hclear
     (hetero_crra_debt_traded π Y hπ hY hvar qE qB hqB γ u hu θ b hpos hopt hγ)
 
+/-- Non-vacuity witness for `tilted_strict`: two states with equal
+probabilities and outputs `1` and `4`, and CRRA coefficients `γ1 = 0` and
+`γ2 = 1`. Every hypothesis is checked and `tilted_strict` is applied. This
+does not inhabit the capstone's interior-optimum hypotheses. -/
+theorem tilted_strict_witness :
+    ∃ (π Y : Fin 2 → ℝ) (γ1 γ2 : ℝ),
+      (∀ s, 0 ≤ π s) ∧ (∀ s, 0 < Y s) ∧
+      (∃ s t, 0 < π s ∧ 0 < π t ∧ Y s < Y t) ∧ γ1 < γ2 ∧
+      (∑ s, π s * (Y s ^ (-γ2) * Y s)) * (∑ s, π s * Y s ^ (-γ1)) <
+        (∑ s, π s * (Y s ^ (-γ1) * Y s)) * (∑ s, π s * Y s ^ (-γ2)) := by
+  have hπ : ∀ s, 0 ≤ (![1 / 2, 1 / 2] : Fin 2 → ℝ) s := by
+    intro s
+    fin_cases s <;> norm_num
+  have hY : ∀ s, 0 < (![1, 4] : Fin 2 → ℝ) s := by
+    intro s
+    fin_cases s <;> norm_num
+  have hvar : ∃ s t, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) s ∧
+      0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) t ∧
+      (![1, 4] : Fin 2 → ℝ) s < (![1, 4] : Fin 2 → ℝ) t :=
+    ⟨0, 1, by norm_num, by norm_num, by norm_num⟩
+  exact ⟨![1 / 2, 1 / 2], ![1, 4], 0, 1, hπ, hY, hvar, by norm_num,
+    tilted_strict _ _ hπ hY hvar 0 1 (by norm_num)⟩
+
+/-- NEGATIVE for `tilted_strict`, dropping the output-variation hypothesis
+`hvar` on the same two-state model: output is constantly `2`, so there is no
+variation to tilt, and the strict inequality collapses to equality. All
+other hypotheses still hold. -/
+theorem tilted_strict_without_output_variation_NEGATIVE :
+    ∃ (π Y : Fin 2 → ℝ) (γ1 γ2 : ℝ),
+      (∀ s, 0 ≤ π s) ∧ (∀ s, 0 < Y s) ∧
+      ¬ (∃ s t, 0 < π s ∧ 0 < π t ∧ Y s < Y t) ∧ γ1 < γ2 ∧
+      ¬ ((∑ s, π s * (Y s ^ (-γ2) * Y s)) * (∑ s, π s * Y s ^ (-γ1)) <
+        (∑ s, π s * (Y s ^ (-γ1) * Y s)) * (∑ s, π s * Y s ^ (-γ2))) := by
+  have hπ : ∀ s, 0 ≤ (![1 / 2, 1 / 2] : Fin 2 → ℝ) s := by
+    intro s
+    fin_cases s <;> norm_num
+  have hY : ∀ s, 0 < (![2, 2] : Fin 2 → ℝ) s := by
+    intro s
+    fin_cases s <;> norm_num
+  refine ⟨![1 / 2, 1 / 2], ![2, 2], 0, 1, hπ, hY, ?_, by norm_num, ?_⟩
+  · rintro ⟨s, t, -, -, hlt⟩
+    fin_cases s <;> fin_cases t <;> norm_num at hlt
+  · norm_num [Fin.sum_univ_two]
+
 end HeteroCRRADebt
 
 #print axioms HeteroCRRADebt.euler_necessary
@@ -226,3 +270,5 @@ end HeteroCRRADebt
 #print axioms HeteroCRRADebt.hetero_crra_debt_traded
 #print axioms HeteroCRRADebt.issuer_and_holder
 #print axioms HeteroCRRADebt.hetero_crra_issuer_holder
+#print axioms HeteroCRRADebt.tilted_strict_witness
+#print axioms HeteroCRRADebt.tilted_strict_without_output_variation_NEGATIVE

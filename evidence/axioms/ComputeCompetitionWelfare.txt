@@ -10,3 +10,5 @@
 'ComputeCompetitionWelfare.scarcity_rent_survives_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeCompetitionWelfare.competition_not_viability' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeCompetitionWelfare.reversed_class_values_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeCompetitionWelfare.witness1166_rents_decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeCompetitionWelfare.negative1166_dropping_hxD' depends on axioms: [propext, Classical.choice, Quot.sound]

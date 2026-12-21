@@ -1,9 +1,19 @@
-'StochasticProductiveComputeGE.assembly_of_supplied_stochastic_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticProductiveComputeGE.assembly_of_supplied_stochastic_parts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'StochasticProductiveComputeGE.acceptance_tests_stochastic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StochasticProductiveComputeGE.euler_and_precautionary_leg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StochasticProductiveComputeGE.boundaries_stochastic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StochasticProductiveComputeGE.worked_example_two_state' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StochasticProductiveComputeGE.regressions' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StochasticProductiveComputeGE.welfare_leg' depends on axioms: [propext, Classical.choice, Quot.sound]
-'StochasticProductiveComputeGE.no_complete_stochastic_economy_claim' depends on axioms: [propext, Classical.choice, Quot.sound]
-'StochasticProductiveComputeGE.stationary_aggregates_of_assembled_economy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticProductiveComputeGE.no_complete_stochastic_economy_claim' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StochasticProductiveComputeGE.stationary_aggregates_of_assembled_economy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StochasticProductiveComputeGE.assembly_of_supplied_stochastic_parts_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StochasticProductiveComputeGE.assembly_drop_hlink_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,1 +1,3 @@
 'CohortNondegenerate.nondegenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CohortNondegenerate.nondegenerate_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CohortNondegenerate.nondegenerate_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -244,6 +244,49 @@ theorem plan_optimal {π : Sx → ℝ} (hπ : ∀ s, 0 ≤ π s) (hπ1 : ∑ s, 
   rw [eT, Real.log_div hSp'.ne' hA.ne']
   linarith
 
+
+/-- Witness for `profile_exists`: two households, pooling rate
+`τ = 1 / 2`, `N = 2`, weights `γ = ![1, 2]` and unequal incomes
+`y = ![4, 8]`; every hypothesis is checked and `profile_exists` is
+applied. -/
+theorem profile_exists_witness :
+    (1 / 2 : ℝ) ∈ Icc (0 : ℝ) 1 ∧ (1 : ℝ) ≤ 2 ∧
+      (∀ h, 0 < (![1, 2] : Fin 2 → ℝ) h) ∧
+      (∀ h, 0 < (![4, 8] : Fin 2 → ℝ) h) ∧
+      ∃ S : Fin 2 → ℝ,
+        (∀ h, S h = best (1 / 2) 2 ((![1, 2] : Fin 2 → ℝ) h)
+          ((![4, 8] : Fin 2 → ℝ) h) (∑ k, S k)) ∧
+        0 < ∑ k, S k ∧
+        ∀ h, 0 ≤ S h ∧ S h < (![4, 8] : Fin 2 → ℝ) h := by
+  have hτ : (1 / 2 : ℝ) ∈ Icc (0 : ℝ) 1 := ⟨by norm_num, by norm_num⟩
+  have hγ : ∀ h, 0 < (![1, 2] : Fin 2 → ℝ) h :=
+    fun h => by fin_cases h <;> norm_num
+  have hy : ∀ h, 0 < (![4, 8] : Fin 2 → ℝ) h :=
+    fun h => by fin_cases h <;> norm_num
+  exact ⟨hτ, by norm_num, hγ, hy,
+    profile_exists (τ := 1 / 2) (N := 2) hτ (by norm_num) hγ hy⟩
+
+/-- NEGATIVE for `profile_exists`: same `τ = 1 / 2`, `N = 2` and
+`γ = ![1, 2]`, with the named hypothesis `hy` (positive incomes)
+dropped at `y = ![-4, -8]`. The profile conclusion fails: it would
+require `0 ≤ S 0 < -4`. -/
+theorem profile_exists_NEGATIVE :
+    (1 / 2 : ℝ) ∈ Icc (0 : ℝ) 1 ∧ (1 : ℝ) ≤ 2 ∧
+      (∀ h, 0 < (![1, 2] : Fin 2 → ℝ) h) ∧
+      ¬ (∀ h, 0 < (![-4, -8] : Fin 2 → ℝ) h) ∧
+      ¬ ∃ S : Fin 2 → ℝ,
+        (∀ h, S h = best (1 / 2) 2 ((![1, 2] : Fin 2 → ℝ) h)
+          ((![-4, -8] : Fin 2 → ℝ) h) (∑ k, S k)) ∧
+        0 < ∑ k, S k ∧
+        ∀ h, 0 ≤ S h ∧ S h < (![-4, -8] : Fin 2 → ℝ) h := by
+  refine ⟨⟨by norm_num, by norm_num⟩, by norm_num,
+    fun h => by fin_cases h <;> norm_num,
+    fun h => by have h0 := h 0; norm_num at h0, fun h => ?_⟩
+  obtain ⟨S, -, -, hS⟩ := h
+  obtain ⟨h0, hlt⟩ := hS 0
+  norm_num at hlt
+  linarith
+
 end UnequalSaving
 
 end
@@ -254,3 +297,5 @@ end
 #print axioms UnequalSaving.profile_exists
 #print axioms UnequalSaving.scalar
 #print axioms UnequalSaving.plan_optimal
+#print axioms UnequalSaving.profile_exists_witness
+#print axioms UnequalSaving.profile_exists_NEGATIVE

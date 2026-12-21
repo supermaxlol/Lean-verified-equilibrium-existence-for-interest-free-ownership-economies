@@ -15,7 +15,7 @@ state 1. Household 2 has `1` and `(2, 1)`: its project fails in state 2. Then:
       overweights the state where ITS project fails, so failure is not overweighted in common.
 A counterexample suffices: same beliefs and same risk aversion are special cases of different ones, and the
 conclusion survives small changes. So with incomplete markets, 602's household-by-household pricing is the most
-that holds in general. Status: draft. -/
+that holds in general. Status: PROVED (NEGATIVE result). -/
 noncomputable section
 
 namespace KernelSplit
@@ -63,6 +63,51 @@ theorem overweight_differ :
     φ 2 1 0 / (3 / 4) = 1 / 3 ∧ φ 2 1 1 / (3 / 4) = 2 / 3 := by
   simp [φ]; norm_num
 
+/-- Witness: the concrete two-household model itself. `equilibrium`
+applied by name gives that holding no bond at `q = 3 / 4` is optimal
+for both endowments `(1, 2)` and `(2, 1)`, and `kernels_differ`
+applied by name gives that their state-price vectors differ and no
+single `ψ` equals both. -/
+theorem equilibrium_kernels_witness :
+    (∀ b : ℝ, 0 < 1 - 3 / 4 * b → 0 < 1 + b → 0 < 2 + b →
+        V (3 / 4 : ℝ) (1 : ℝ) (2 : ℝ) b ≤ V (3 / 4 : ℝ) (1 : ℝ) (2 : ℝ) 0) ∧
+      (∀ b : ℝ, 0 < 1 - 3 / 4 * b → 0 < 2 + b → 0 < 1 + b →
+        V (3 / 4 : ℝ) (2 : ℝ) (1 : ℝ) b ≤ V (3 / 4 : ℝ) (2 : ℝ) (1 : ℝ) 0) ∧
+      φ (1 : ℝ) (2 : ℝ) ≠ φ (2 : ℝ) (1 : ℝ) ∧
+      ¬ ∃ ψ : Fin 2 → ℝ, ψ = φ (1 : ℝ) (2 : ℝ) ∧ ψ = φ (2 : ℝ) (1 : ℝ) :=
+  ⟨equilibrium.1, equilibrium.2, kernels_differ.2.2.1, kernels_differ.2.2.2⟩
+
+/-- NEGATIVE: dropping the named hypothesis
+`hs : 1 / e1 + 1 / e2 = 3 / 2` of `opt`, in the same one-bond model
+with endowments `e1 = e2 = 1` (so `1 / e1 + 1 / e2 = 2 ≠ 3 / 2`) and
+holding `b = 1 / 4`: the positivity hypotheses `h1`, `h2`, `hb0`,
+`hb1`, `hb2` are retained, but `V (3 / 4) 1 1 (1 / 4) = log (65 / 64)
+> 0 = V (3 / 4) 1 1 0`, so the conclusion of `opt` fails. -/
+theorem opt_without_reciprocal_sum_NEGATIVE :
+    (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 - 3 / 4 * (1 / 4 : ℝ) ∧
+      (0 : ℝ) < 1 + (1 / 4 : ℝ) ∧ (0 : ℝ) < 1 + (1 / 4 : ℝ) ∧
+      ¬ (1 / (1 : ℝ) + 1 / (1 : ℝ) = 3 / 2) ∧
+      ¬ V (3 / 4 : ℝ) (1 : ℝ) (1 : ℝ) (1 / 4 : ℝ) ≤
+        V (3 / 4 : ℝ) (1 : ℝ) (1 : ℝ) 0 := by
+  have heq : V (3 / 4 : ℝ) (1 : ℝ) (1 : ℝ) (1 / 4 : ℝ) =
+      Real.log (65 / 64 : ℝ) := by
+    unfold V
+    have e1 : (1 : ℝ) - 3 / 4 * (1 / 4 : ℝ) = 13 / 16 := by norm_num
+    have e2 : (1 : ℝ) + 1 / 4 = 5 / 4 := by norm_num
+    have e3 : Real.log (13 / 16 : ℝ) + 1 / 2 * Real.log (5 / 4 : ℝ) +
+        1 / 2 * Real.log (5 / 4 : ℝ) =
+        Real.log (13 / 16 : ℝ) + Real.log (5 / 4 : ℝ) := by ring
+    rw [e1, e2, e3, ← Real.log_mul (by norm_num) (by norm_num),
+      show (13 : ℝ) / 16 * (5 / 4) = 65 / 64 by norm_num]
+  have h0 : V (3 / 4 : ℝ) (1 : ℝ) (1 : ℝ) 0 = 0 := by simp [V]
+  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num,
+    by norm_num, fun hle : V (3 / 4 : ℝ) (1 : ℝ) (1 : ℝ) (1 / 4 : ℝ) ≤
+      V (3 / 4 : ℝ) (1 : ℝ) (1 : ℝ) 0 => ?_⟩
+  rw [heq, h0] at hle
+  have hpos : (0 : ℝ) < Real.log (65 / 64 : ℝ) :=
+    Real.log_pos (by norm_num)
+  linarith
+
 end KernelSplit
 
 end
@@ -71,3 +116,5 @@ end
 #print axioms KernelSplit.equilibrium
 #print axioms KernelSplit.kernels_differ
 #print axioms KernelSplit.overweight_differ
+#print axioms KernelSplit.equilibrium_kernels_witness
+#print axioms KernelSplit.opt_without_reciprocal_sum_NEGATIVE

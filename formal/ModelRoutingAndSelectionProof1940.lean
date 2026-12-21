@@ -21,8 +21,7 @@ that the selection policy was legitimate, unbiased or optimal, and
 real serving-path enforcement is OPEN.
 
 **Status: PARTIAL.** Counts 0 closed-conditional / 2
-NEGATIVE-bounded / 10 PARTIAL unchanged. No repo edit, push, merge,
-CI or publish.
+NEGATIVE-bounded / 10 PARTIAL unchanged. Merged to main; not a tagged release.
 -/
 
 namespace VerifiableAI
@@ -64,7 +63,7 @@ the canonical request and manifest; the substituted version, a
 replayed nonce and an unspecified policy each fail; evaluation
 integrity for the routed model (Stage 1939) composes as a separate
 leg. -/
-theorem modelRoutingAndSelectionProof1940_PARTIAL :
+theorem modelRoutingAndSelectionProof1940_canonical_check_PARTIAL :
     routeValid canonicalRouting canonicalRequest canonicalManifest =
       true ∧
     routeValid canonicalRouting canonicalRequest
@@ -110,7 +109,7 @@ theorem routing_not_supplied_hollow :
         canonicalRequest canonicalManifest := by
   decide
 
-#print axioms VerifiableAI.modelRoutingAndSelectionProof1940_PARTIAL
+#print axioms VerifiableAI.modelRoutingAndSelectionProof1940_canonical_check_PARTIAL
 #print axioms VerifiableAI.family_only_routing_NEGATIVE
 #print axioms VerifiableAI.witness_1940
 

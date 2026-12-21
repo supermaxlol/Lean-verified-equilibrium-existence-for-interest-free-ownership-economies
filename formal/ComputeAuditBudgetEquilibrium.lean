@@ -108,6 +108,20 @@ Stage 821 (`s0`, `ic_of_strict`), Stage 1059 (`financing_feasible`),
 Stage B3 (`deterrence_condition_for_truth`), Stage 1149
 (`budget_identity`), Stage 1207 (`subscriptions_cannot_exceed_saving`).
 
+**Strict witness/NEGATIVE (backfill, not compiled in this round; no
+CI verdict in evidence).** `headline_witness` applies
+`audit_allocation_equilibrium` by name at two jobs with gain `2`
+each, penalty `4`, unit cost `2` and budget `2`, stating the
+deterrence, exact-spend, least-cost and unique least-cost legs.
+`hF_drop_NEGATIVE` keeps that gain, unit cost and budget and drops
+the single named hypothesis `hF` (`0 < m.penalty`) at penalty `-4`;
+the least-cost leg then fails, since the allocation `-1` at each job
+deters (`2 ≤ (-1) * (-4)`) and spends `-4`, below the required-audit
+spend `-2`. This is a fifth NEGATIVE boundary, after
+`short_budget_someone_cheats`, `underfunded_audit_theatre`,
+`audit_not_self_financing` and
+`zero_unit_cost_no_unique_audit_NEGATIVE`.
+
 **Status: PARTIAL.** Gains, penalty, unit cost, budget and auditor
 payment form are supplied. Endogenous gain from Stage 1217 prices, a
 per-job penalty schedule, auditor market structure, and collectability
@@ -449,6 +463,87 @@ theorem zero_unit_cost_no_unique_audit_NEGATIVE (m : AuditMarket ι)
   · rw [Function.update_self]
     exact ne_of_gt (by linarith)
 
+/-- **Strict witness.** The headline `audit_allocation_equilibrium`
+applied by name at two jobs with gain `2` each, penalty `4`, unit
+cost `2` and budget `2`: the required-audit profile deters every
+job, spends exactly the deterrence budget, is least-cost among
+deterring allocations, and is the unique least-cost one. -/
+theorem headline_witness :
+    (∀ i, (⟨fun _ : Fin 2 => (2 : ℝ), 4, 2, 2⟩ :
+        AuditMarket (Fin 2)).gain i
+      ≤ requiredAudit (⟨fun _ : Fin 2 => (2 : ℝ), 4, 2, 2⟩ :
+          AuditMarket (Fin 2)) i
+        * (⟨fun _ : Fin 2 => (2 : ℝ), 4, 2, 2⟩ :
+          AuditMarket (Fin 2)).penalty) ∧
+    auditSpend (⟨fun _ : Fin 2 => (2 : ℝ), 4, 2, 2⟩ :
+        AuditMarket (Fin 2))
+        (requiredAudit (⟨fun _ : Fin 2 => (2 : ℝ), 4, 2, 2⟩ :
+          AuditMarket (Fin 2)))
+      = (⟨fun _ : Fin 2 => (2 : ℝ), 4, 2, 2⟩ :
+          AuditMarket (Fin 2)).unitCost
+        * (∑ i, (⟨fun _ : Fin 2 => (2 : ℝ), 4, 2, 2⟩ :
+            AuditMarket (Fin 2)).gain i)
+        / (⟨fun _ : Fin 2 => (2 : ℝ), 4, 2, 2⟩ :
+            AuditMarket (Fin 2)).penalty ∧
+    (∀ a : Fin 2 → ℝ,
+      (∀ i, (⟨fun _ : Fin 2 => (2 : ℝ), 4, 2, 2⟩ :
+          AuditMarket (Fin 2)).gain i
+        ≤ a i * (⟨fun _ : Fin 2 => (2 : ℝ), 4, 2, 2⟩ :
+            AuditMarket (Fin 2)).penalty) →
+      auditSpend (⟨fun _ : Fin 2 => (2 : ℝ), 4, 2, 2⟩ :
+          AuditMarket (Fin 2))
+          (requiredAudit (⟨fun _ : Fin 2 => (2 : ℝ), 4, 2, 2⟩ :
+            AuditMarket (Fin 2)))
+        ≤ auditSpend (⟨fun _ : Fin 2 => (2 : ℝ), 4, 2, 2⟩ :
+            AuditMarket (Fin 2)) a) ∧
+    (∀ a : Fin 2 → ℝ,
+      (∀ i, (⟨fun _ : Fin 2 => (2 : ℝ), 4, 2, 2⟩ :
+          AuditMarket (Fin 2)).gain i
+        ≤ a i * (⟨fun _ : Fin 2 => (2 : ℝ), 4, 2, 2⟩ :
+            AuditMarket (Fin 2)).penalty) →
+      auditSpend (⟨fun _ : Fin 2 => (2 : ℝ), 4, 2, 2⟩ :
+          AuditMarket (Fin 2)) a
+        ≤ auditSpend (⟨fun _ : Fin 2 => (2 : ℝ), 4, 2, 2⟩ :
+            AuditMarket (Fin 2))
+            (requiredAudit (⟨fun _ : Fin 2 => (2 : ℝ), 4, 2, 2⟩ :
+              AuditMarket (Fin 2))) →
+      ∀ i, a i = requiredAudit (⟨fun _ : Fin 2 => (2 : ℝ), 4, 2, 2⟩ :
+        AuditMarket (Fin 2)) i) := by
+  have h := audit_allocation_equilibrium.{0, 0}
+    (⟨fun _ : Fin 2 => (2 : ℝ), 4, 2, 2⟩ : AuditMarket (Fin 2))
+    (by show (0 : ℝ) < 4; norm_num)
+    (by show (0 : ℝ) < 2; norm_num)
+  exact ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1⟩
+
+/-- **Strict NEGATIVE.** Same gain `2` at each of two jobs, unit cost
+`2` and budget `2` as `headline_witness`, dropping the single named
+hypothesis `hF` (`0 < m.penalty`) at penalty `-4`: the least-cost
+leg of `audit_allocation_equilibrium` fails, since the allocation
+`-1` at each job deters and spends `-4`, below the required-audit
+spend `-2`. -/
+theorem hF_drop_NEGATIVE :
+    ¬ (0 : ℝ) < (⟨fun _ : Fin 2 => (2 : ℝ), -4, 2, 2⟩ :
+        AuditMarket (Fin 2)).penalty ∧
+    ¬ (∀ a : Fin 2 → ℝ,
+      (∀ i, (⟨fun _ : Fin 2 => (2 : ℝ), -4, 2, 2⟩ :
+          AuditMarket (Fin 2)).gain i
+        ≤ a i * (⟨fun _ : Fin 2 => (2 : ℝ), -4, 2, 2⟩ :
+            AuditMarket (Fin 2)).penalty) →
+      auditSpend (⟨fun _ : Fin 2 => (2 : ℝ), -4, 2, 2⟩ :
+          AuditMarket (Fin 2))
+          (requiredAudit (⟨fun _ : Fin 2 => (2 : ℝ), -4, 2, 2⟩ :
+            AuditMarket (Fin 2)))
+        ≤ auditSpend (⟨fun _ : Fin 2 => (2 : ℝ), -4, 2, 2⟩ :
+            AuditMarket (Fin 2)) a) := by
+  refine ⟨by show ¬ (0 : ℝ) < -4; norm_num, fun hleast => ?_⟩
+  have h := hleast (fun _ : Fin 2 => (-1 : ℝ)) (by
+    intro i
+    show (2 : ℝ) ≤ -1 * -4
+    norm_num)
+  change (∑ i : Fin 2, (2 : ℝ) * (2 / -4))
+      ≤ ∑ i : Fin 2, (2 : ℝ) * -1 at h
+  norm_num [Fin.sum_univ_two] at h
+
 #print axioms ComputeAuditBudgetEquilibrium.AuditMarket
 #print axioms ComputeAuditBudgetEquilibrium.requiredAudit
 #print axioms ComputeAuditBudgetEquilibrium.auditSpend
@@ -461,5 +556,7 @@ theorem zero_unit_cost_no_unique_audit_NEGATIVE (m : AuditMarket ι)
 #print axioms ComputeAuditBudgetEquilibrium.underfunded_audit_theatre
 #print axioms ComputeAuditBudgetEquilibrium.audit_not_self_financing
 #print axioms ComputeAuditBudgetEquilibrium.zero_unit_cost_no_unique_audit_NEGATIVE
+#print axioms ComputeAuditBudgetEquilibrium.headline_witness
+#print axioms ComputeAuditBudgetEquilibrium.hF_drop_NEGATIVE
 
 end ComputeAuditBudgetEquilibrium

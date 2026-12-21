@@ -3,3 +3,5 @@
 'DesignCycle.no_design' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DesignCycle.bel_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DesignCycle.bel_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DesignCycle.no_design_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DesignCycle.no_design_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

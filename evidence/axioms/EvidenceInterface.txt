@@ -3,3 +3,5 @@
 'EvidenceInterface.honest_accepts' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EvidenceInterface.few_liars_reject' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EvidenceInterface.threshold_trade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceInterface.threshold_trade_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceInterface.threshold_trade_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

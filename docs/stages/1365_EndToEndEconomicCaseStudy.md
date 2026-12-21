@@ -46,7 +46,7 @@ tests breaking readiness one shock at a time.
   (replacement over output), `savingRate_pos`,
   `investment_determined` (same capital and depreciation, same
   investment and saving).
-- `end_to_end` (headline): all subsystem conclusions
+- `ready_case_field_projection_bundle` (headline): all subsystem conclusions
   simultaneously for one economy.
 - NEGATIVE necessity: `income_not_exhausted_NEGATIVE`,
   `goods_not_clear_NEGATIVE`, `saving_shortfall_NEGATIVE`,
@@ -144,7 +144,7 @@ Not compiled locally (no Lean toolchain or oleans available in
 this environment; the only import is the landed
 `EndogenousReproducingEconomy`). CI at integration is the
 integrated library build. Fix-forward spots: anonymous-constructor
-flattening in `ready_iff`, `end_to_end`, `scale_ready`,
+flattening in `ready_iff`, `ready_case_field_projection_bundle`, `scale_ready`,
 `witness_ready` and `case_witness` against the eighteen-field
 `CaseReady` and the conjunctions; definitional projection
 reduction in the stress tests (typed `have` lines reading legs
@@ -157,7 +157,7 @@ from the `Funding` hypothesis type, and beta reduction in its
 `hF` argument and conclusion; beta reduction of the constant
 wealth/income functions in `landed_no_borrowing_NEGATIVE`;
 conjunction projection paths into `worked_example_wave4` and
-`end_to_end`; `Function.iterate_succ_apply` form in
+`ready_case_field_projection_bundle`; `Function.iterate_succ_apply` form in
 `capital_iterate`. Hygiene: no `sorry`/`admit`, no variable
 named with the lambda glyph, structure fields each on their
 own line, qualified `#print axioms` for every declaration
@@ -165,10 +165,25 @@ own line, qualified `#print axioms` for every declaration
 
 ## Priority 1 and 3 audit
 
-`case_witness` already applies `end_to_end` at the witness economy. The existing NEGATIVE results break one named leg of the same economy. No Lean change was needed.
+`case_witness` already applies `ready_case_field_projection_bundle` at the witness economy. The existing NEGATIVE results break one named leg of the same economy. No Lean change was needed.
 
 ## Priority 2 hollow headline audit
 
 Status: PARTIAL. The headline is a supplied, projection, consistency or bridge bundle where the name now says so.
 It is not a derivation of the supplied objects.
 Deriving those objects at one tuple, or proving the sharp form where a margin form is used, is OPEN.
+
+## Backfill audit (1365–1369 round)
+
+Witness + NEGATIVE pair already present in formal, so no Lean
+change: `case_witness` applies
+`ready_case_field_projection_bundle` by name at
+`witnessEconomy`/`witness_ready`, and the NEGATIVE legs and
+stress tests (e.g. `output_shock_breaks_NEGATIVE`,
+`concentration_breaks_NEGATIVE`) break one named leg of the
+same economy. No separate `Witness1365` module. Count checked
+against formal: 55 declarations, 55 qualified `#print axioms`
+lines. Label remains PARTIAL (canonical-economy join OPEN, as
+above); not upgraded. Not compiled in this round — note-only
+alignment (stale headline name `end_to_end` corrected to
+`ready_case_field_projection_bundle`); CI is the verdict.

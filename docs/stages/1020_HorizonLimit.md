@@ -1,6 +1,6 @@
 # Stage 1020: HorizonLimit (finite horizons converge at equilibrium prices)
 
-File: [`formal/HorizonLimit.lean`](../../formal/HorizonLimit.lean) (18 audited declarations; imports Mathlib, `IntegratedStability`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/HorizonLimit.lean`](../../formal/HorizonLimit.lean) (20 audited declarations; imports Mathlib, `IntegratedStability`). Label: **PARTIAL** retained (see label mismatch flagged below). The witness/NEGATIVE backfill below is not compiled in this round and has no CI verdict in evidence.
 
 Setting of Stages 1014-1016: constant saving share `s > 0`, `0 < δ < 1`, given fractions
 `κ_i > 0`, incomes `m_i` held fixed in the hours decision, a fraction `λ` of new units sold pro
@@ -40,8 +40,21 @@ horizon never enters the construction.
   `|K^T_{T+1} - K^∞_{T+1}| ≥ min K_0 K_lo > 0` for every `T`. With Stage 1014's own filling the
   family is constant and convergence is trivially uniform; nothing in between is claimed.
 
-Status: **PROVED** (constant saving share `s`, given `κ_i`, given `m_i`; the `t → ∞` limits need
+Status: **PARTIAL** (relabelled from PROVED; constant saving share `s`, given `κ_i`, given `m_i`; the `t → ∞` limits need
 `λ < 1`).
+
+**Label mismatch flagged:** the formal header says **PROVED** (for the economy of Stages
+1014-1016, with `λ < 1` for the `t → ∞` limits); this note retains **PARTIAL**, not upgraded.
+
+**Backfill witness and NEGATIVE** (not compiled, no CI verdict in evidence).
+
+* `witness_horizon_limit`: `horizon_limit` applied by name at one type (`Fin 1`) of mass `2`,
+  income `0`, leisure weight `1`, `κ = 1`, `A = 1`, `α = s = δ = lam = 1 / 2`, every horizon's
+  equilibrium the constant stationary path `K = L = 1`, `w = r = 1 / 2`, `γ = 1`, hours `1 / 2`,
+  shares `1`, started at `K0 = 1`, `x0 = 1`.
+* `horizon_limit_NEGATIVE_dropping_hK0`: same constant stationary family with claimed starting
+  capital `K0 = 2`, dropping the named hypothesis `hK0` (`∀ T, KT T 0 = K0`); the capital
+  family is constantly `1` and does not tend to the path started at `2`.
 
 ## Not claimed
 

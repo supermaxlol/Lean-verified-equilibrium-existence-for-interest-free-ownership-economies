@@ -219,6 +219,44 @@ theorem greedy_tendsto (H : Hyp A r f β Rb) {σ : X → Act}
   rw [tendsto_iff_norm_sub_tendsto_zero]
   exact squeeze_zero (fun n => norm_nonneg _) (fun n => by rw [Real.norm_eq_abs]; exact hb n) h0
 
+/-- Witness: state and action both `ℝ`, action set `Icc 0 1`, constant
+reward `1`, unchanged state, discount `1 / 2`, reward bound `1`.
+`greedy` applied by name gives a stationary policy attaining the Bellman
+equation in every state, and that equation at `x = 0` gives
+`vstar H 0 = 2`. -/
+theorem greedy_witness :
+    ∃ H : Hyp (Set.Icc (0 : ℝ) 1) (fun (_ : ℝ) (_ : ℝ) => (1 : ℝ))
+        (fun (x : ℝ) (_ : ℝ) => x) (1 / 2 : ℝ) (1 : ℝ),
+      (∃ σ : ℝ → ℝ, ∀ x : ℝ, σ x ∈ Set.Icc (0 : ℝ) 1 ∧
+        vstar H x = (1 : ℝ) + (1 / 2 : ℝ) * vstar H x) ∧
+        vstar H (0 : ℝ) = 2 := by
+  let H : Hyp (Set.Icc (0 : ℝ) 1) (fun (_ : ℝ) (_ : ℝ) => (1 : ℝ))
+      (fun (x : ℝ) (_ : ℝ) => x) (1 / 2 : ℝ) (1 : ℝ) :=
+    ⟨isCompact_Icc, ⟨0, left_mem_Icc.2 zero_le_one⟩, continuous_const,
+      continuous_fst, fun (_ : ℝ) (_ : ℝ) => le_of_eq abs_one,
+      by norm_num, by norm_num⟩
+  obtain ⟨σ, hσ⟩ := greedy H
+  refine ⟨H, ⟨σ, fun x : ℝ => ⟨(hσ x).1, ?_⟩⟩, ?_⟩
+  · have h := (hσ x).2
+    change vstar H x = (1 : ℝ) + (1 / 2 : ℝ) * vstar H x at h
+    exact h
+  · have h := (hσ (0 : ℝ)).2
+    change vstar H (0 : ℝ) = (1 : ℝ) + (1 / 2 : ℝ) * vstar H (0 : ℝ) at h
+    linarith
+
+/-- NEGATIVE: dropping the named hypothesis `hβ1 : β < 1` in `Hyp`
+(here `β = 1`), in the same model (compact nonempty `Icc 0 1`, constant
+reward `1`, unchanged state, continuity and the reward bound retained,
+`0 ≤ β` retained). A bounded continuous value function and a greedy
+policy would satisfy `v x = 1 + 1 * v x` in every state, which is
+impossible. -/
+theorem greedy_without_discount_NEGATIVE :
+    ¬ ∃ v : ℝ →ᵇ ℝ, ∃ σ : ℝ → ℝ, ∀ x : ℝ, σ x ∈ Set.Icc (0 : ℝ) 1 ∧
+      v x = (1 : ℝ) + (1 : ℝ) * v x := by
+  rintro ⟨v, σ, hσ⟩
+  have h := (hσ (0 : ℝ)).2
+  linarith
+
 end InfiniteHorizon
 
 end
@@ -227,3 +265,5 @@ end
 #print axioms InfiniteHorizon.greedy
 #print axioms InfiniteHorizon.plan_le
 #print axioms InfiniteHorizon.greedy_tendsto
+#print axioms InfiniteHorizon.greedy_witness
+#print axioms InfiniteHorizon.greedy_without_discount_NEGATIVE

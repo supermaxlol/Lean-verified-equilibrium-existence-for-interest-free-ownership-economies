@@ -5,3 +5,5 @@
 'OWRVUpkeepBridge.shock_in_value' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OWRVUpkeepBridge.composition_competitive_value' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OWRVUpkeepBridge.composition_obsolescence_shock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OWRVUpkeepBridge.sustainable_iff_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OWRVUpkeepBridge.sustainable_iff_NEGATIVE_dropping_hX' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,2 +1,4 @@
 'CostFloor.cap_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CostFloor.self_sustaining_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CostFloor.qX_le_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CostFloor.qX_le_hXK_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

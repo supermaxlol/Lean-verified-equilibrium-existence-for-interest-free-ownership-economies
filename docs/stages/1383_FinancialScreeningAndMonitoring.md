@@ -15,8 +15,7 @@ grep-verified in `formal/` with signatures checked, cited
 whole with named arguments for section-implicit parameters
 in `cited_screening_legs_beside_headline`. No landed stage states the
 assessment technology as one object; this stage builds
-it. stage integrated in v2.32 only; integrated in v2.32, no repo edits or
-commits. Neighbouring Milestone 14 stages prose-cited
+it. stage integrated in v2.32 only; integrated in v2.32. Neighbouring Milestone 14 stages prose-cited
 only, not imported. The 1301 audit-bound draft is not
 imported or cited as landed.
 
@@ -150,10 +149,13 @@ and `exclusion_NEGATIVE`; cited restatements matching
 sources exactly (annotated `fun ω : Ω`, `∃ i : ι, i ∈ s ∧`
 and `∀ a' : ℝ` forms of the landed statements); import
 weight of `CostlyVerification`/`OptimalAudit`.
-Audit: 1096 lines, 43 declarations, 43 qualified
-`#print axioms` (name-matched), structure/witness fields
+Audit: 45 declarations, 45 qualified
+`#print axioms` (name-matched; includes `headline_witness`,
+`headline_NEGATIVE`), structure/witness fields
 one per line, clean token audit (no sorry/admit, no
 lambda variable, no tool mentions).
 
 Fix note. `headline_witness` applies `financial_screening_and_monitoring` at the witness problem. `headline_NEGATIVE` drops precision at least one half. Status stays PARTIAL. OPEN: precision from screening technology choice.
 Composition OPEN: `cited_screening_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.
+
+Backfill check (plain read, not compiled in this round): `headline_witness`/`headline_NEGATIVE` pair already present in formal; witness applies `financial_screening_and_monitoring` by name at `witnessScreening`, NEGATIVE drops the named hypothesis `1 / 2 ≤ precision` (precision `1 / 4`, same witness model). No formal edit needed. Label remains PARTIAL, not upgraded.

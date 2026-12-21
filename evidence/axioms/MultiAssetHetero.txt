@@ -5,3 +5,5 @@
 'MultiAssetHetero.exists_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MultiAssetHetero.exists_ad_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MultiAssetHetero.exists_equilibrium_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiAssetHetero.witness_exists_equilibrium_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiAssetHetero.exists_equilibrium_complete_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

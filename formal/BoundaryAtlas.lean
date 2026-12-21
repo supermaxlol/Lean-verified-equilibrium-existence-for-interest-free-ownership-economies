@@ -116,7 +116,8 @@ alias b17_saving_level_not_growth := BalancedGrowthPath.saving_level_not_growth
 /-- B18 (1023). `δ = 0`: equilibria exist, capital tends to `+∞`, no stationary state. -/
 alias b18_delta_zero := InfiniteBoundary.delta_zero
 
-/-- B19 (1023). `δ = 1`: `γ_t = 0`, and no issuance rate finances positive investment. -/
+/-- B19 (1023). `δ = 1`: no infinite-horizon equilibrium exists, since no issuance
+rate finances positive investment at full depreciation. -/
 alias b19_delta_one := InfiniteBoundary.delta_one
 
 /-- B20 (1023). `λ = 1`, `κ_k < κ_h`, `x_0 h > 0`: `x_t k → 0` in every equilibrium. -/
@@ -236,6 +237,23 @@ alias b51_fiat_zero := FiatNoBubble.fiat_zero
 uniqueness fails at the boundary `γ = K`. -/
 alias b52_les_two_equilibria := StoneGearyComplements.les_two_equilibria
 
+/-- Concrete witness applying atlas entry `b49_constant_not_priced` by
+name: at `β = 1 / 2`, a constant fiat price `c = 1` is not priced. -/
+theorem witness_b49_constant_not_priced :
+    ¬ FiatNoBubble.Prices (fun t : ℕ => (1 / 2 : ℝ) ^ t) (fun _ : ℕ => (1 : ℝ))
+      (fun _ : ℕ => (0 : ℝ)) :=
+  b49_constant_not_priced (by norm_num) (by norm_num)
+
+/-- NEGATIVE for `b49_constant_not_priced`, dropping the single named
+hypothesis `hβ1` (`β < 1`): the same constant price `c = 1` with `β = 1`
+is priced, since `1^t * 1 = 1^(t+1) * (1 + 0)`, so the not-priced
+conclusion fails without `hβ1`. -/
+theorem b49_NEGATIVE_dropping_hβ1 :
+    FiatNoBubble.Prices (fun t : ℕ => (1 : ℝ) ^ t) (fun _ : ℕ => (1 : ℝ))
+      (fun _ : ℕ => (0 : ℝ)) := by
+  intro t
+  simp
+
 end BoundaryAtlas
 
 #print axioms BoundaryAtlas.b01_many_saver_not_unique
@@ -290,3 +308,5 @@ end BoundaryAtlas
 #print axioms BoundaryAtlas.b50_euler_path_not_tvc
 #print axioms BoundaryAtlas.b51_fiat_zero
 #print axioms BoundaryAtlas.b52_les_two_equilibria
+#print axioms BoundaryAtlas.witness_b49_constant_not_priced
+#print axioms BoundaryAtlas.b49_NEGATIVE_dropping_hβ1

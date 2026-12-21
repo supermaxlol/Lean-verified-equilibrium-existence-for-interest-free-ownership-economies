@@ -7,3 +7,5 @@
 'StepSlope.a_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StepSlope.continuum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StepSlope.continuum_opt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StepSlope.step_unique_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StepSlope.step_unique_without_slope_bound_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

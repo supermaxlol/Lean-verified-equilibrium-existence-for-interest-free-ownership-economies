@@ -2,3 +2,5 @@
 'IntervalParameters.mul_mem_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IntervalParameters.mono_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IntervalParameters.steady_capacity_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalParameters.witness_steady_capacity_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalParameters.steady_capacity_mem_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,7 +1,7 @@
 import EnergyComputeOwnership
 
 /-!
-Stage 228 (full connection): endogenous profit-maximizing production joined to a
+Stage 228: a profit-maximizing capacity choice at a given service price `ρ`, joined to a
 clearing competitive equilibrium with profit income in household budgets.
 
 The firm chooses its capacity from a feasible menu to maximize economic profit; the
@@ -15,8 +15,9 @@ then market clearing given the distributed profit income — not a single simult
 fixed point over production and prices. Profit is modelled as date-0 income added to
 resources; it is kept distinct from the asset receipts the market itself prices. The
 feasible menu is finite and a costless zero-output fallback is assumed for the
-nonnegativity of profit. Not increasing returns, not endogenous entry, not a general
-production economy.
+nonnegativity of profit. The service price `ρ` is a free parameter, not a clearing price, and
+profit is added to endowments, so the aggregate surplus result below holds by construction.
+Not increasing returns, not endogenous entry, not a general production economy.
 -/
 
 noncomputable section
@@ -105,8 +106,8 @@ equilibrium, aggregate consumption exceeds the baseline aggregate endowment by e
 the firm's maximized profit `π*`: the production surplus is fully realized as additional
 consumption, carried to households through their profit-augmented budgets. With
 ownership shares summing to one, the surplus `π*` is distributed as the shares `θ_i·π*`
-in each owner's budget. This is the formal content of "owning production pays you the
-surplus." It does not claim a per-household consumption lower bound beyond the accepted
+in each owner's budget. Because `ρ` is given and profit is added to endowments, this holds by
+construction of the budgets. It does not claim a per-household consumption lower bound beyond the accepted
 Stage-188 floor, nor that the distribution is equitable. -/
 theorem surplus_raises_aggregate_consumption
     (D : H → Data J S) (p : S → J → Plan)

@@ -29,3 +29,5 @@
 'WeightPkExplicit.L_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WeightPkExplicit.sigma_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WeightPkGlued.weight_pk_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightPkGlued.stage344_witness_weight_pk_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightPkGlued.stage344_negative_drop_hP' depends on axioms: [propext, Classical.choice, Quot.sound]

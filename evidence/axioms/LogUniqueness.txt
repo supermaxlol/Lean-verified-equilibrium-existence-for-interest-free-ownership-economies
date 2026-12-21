@@ -3,3 +3,5 @@
 'LogUniqueness.multi_log_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogUniqueness.old_price_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogUniqueness.secondary_log_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogUniqueness.witness_multi_log_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogUniqueness.revenue_injective_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -2,7 +2,7 @@
 
 Status: PARTIAL
 
-Lean 4.35 + Mathlib. 10 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
+Lean 4.35 + Mathlib. 12 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 ## Setting
 
@@ -54,3 +54,8 @@ With a small enough share, the interest-free equity contract audits more cheaply
 * The comparison in `ps_beats_debt` is against **deterministic** debt. Random-audit debt with a
   default residual is not separately optimised here.
 * Commitment to the audit probabilities is assumed.
+
+## Witness and NEGATIVE (four tests)
+- `ps_break_even_witness`: outputs `2`/`6` equally likely, share `1/2`, audit cost `1`, principal `1`. Every hypothesis of `ps_break_even` holds and the headline is applied.
+- `ps_break_even_NEGATIVE_without_hI`: the same contract at principal `10` drops `hI`; expected repayment `2` with nonnegative audit costs cannot break even.
+- OPEN: the other headlines of this stage still have no named witness/NEGATIVE pair. Status remains PARTIAL for the reasons in the limits.

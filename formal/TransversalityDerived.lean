@@ -144,8 +144,7 @@ theorem witness_concrete :
 end TransversalityDerived
 
 #print axioms TransversalityDerived.transversality_derived_on_tuple
-#print axioms
-  TransversalityDerived.claim_price_fundamental_composed
+#print axioms TransversalityDerived.claim_price_fundamental_composed
 #print axioms TransversalityDerived.bubble_without_tvc_NEGATIVE
 #print axioms TransversalityDerived.witness_concrete
 

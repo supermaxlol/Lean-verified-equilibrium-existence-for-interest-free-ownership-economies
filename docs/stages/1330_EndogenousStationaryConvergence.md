@@ -1,7 +1,7 @@
 # Stage 1330 — EndogenousStationaryConvergence
 
 **Label: PARTIAL.** Milestone 3 (infinite horizon), target 1330.
-Integrated in v2.32, compiled in the library; CI compiles the integrated library. Manifest,
+Not compiled in this backfill pass; no compile verdict is claimed here — CI on the integrated library is the verdict. Manifest,
 lakefile and axiom-log entries follow CI confirmation.
 
 ## Gap addressed

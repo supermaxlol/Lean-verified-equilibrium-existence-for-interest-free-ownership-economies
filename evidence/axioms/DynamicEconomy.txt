@@ -13,3 +13,5 @@
 'DynamicEconomy.dividend_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DynamicEconomy.general_dynamic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DynamicEconomy.regime_change_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DynamicEconomy.general_dynamic_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DynamicEconomy.general_dynamic_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

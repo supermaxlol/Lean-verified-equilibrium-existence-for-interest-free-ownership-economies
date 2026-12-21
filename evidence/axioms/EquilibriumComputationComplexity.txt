@@ -1,3 +1,9 @@
+'EquilibriumComputationComplexity.bisection_reaches_epsilon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EquilibriumComputationComplexity.certified_epsilon_pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EquilibriumComputationComplexity.iterate_certificate_pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EquilibriumComputationComplexity.finite_precision_not_exact_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'EquilibriumComputationComplexity.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EquilibriumComputationComplexity.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EquilibriumComputationComplexity.hε_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -36,7 +36,7 @@ Composition (exact): Stage 1845 `Controls`, Stage 1846
 `canonical_archive_preservation`, Stage 1839 `IndependentOf`.
 
 **Status: PARTIAL, legitimacy OPEN.** Counts 0 closed-conditional /
-2 NEGATIVE-bounded / 10 PARTIAL unchanged. No publish/merge/push.
+2 NEGATIVE-bounded / 10 PARTIAL unchanged.
 -/
 
 namespace InstitutionalAccessControl

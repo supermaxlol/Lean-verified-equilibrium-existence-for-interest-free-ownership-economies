@@ -4,3 +4,9 @@
 'ContingentOwnership.contingent_log_453' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ContingentOwnership.contingent_crra_453' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ContingentOwnership.convex_order_862' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContingentOwnership.shares_contingent_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContingentOwnership.shares_contingent_composition_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContingentOwnership.shares_contingent_composition_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContingentOwnership.shares_contingent_composition_NEGATIVE_dropping_hyT' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1711,6 +1711,55 @@ theorem infinite_horizon_stationary_perfect_foresight
 
 end InfiniteHorizonStationary
 
+/-- Witness (Stage 869): `infinite_horizon_stationary_perfect_foresight`
+applied by name at `I = Unit`, `β = 1 / 2`, `γ = 1`, `μ = 1 / 2`, `D = 2`,
+`ω = fun _ => 1`, `θ₀ = fun _ => 1`: stationary price
+`vStar = ((1 / 2 * (1 / 2)) / (1 - 1 / 2 * (1 / 2))) * 2`, clearing,
+the ownership Euler equation and global dominance over feasible paths. -/
+theorem infinite_horizon_stationary_perfect_foresight_witness :
+    let vStar : ℝ := ((1 / 2) * (1 / 2) / (1 - (1 / 2) * (1 / 2))) * 2
+    let cStar : Unit → ℝ := fun i =>
+      (fun _ : Unit => (1 : ℝ)) i + (fun _ : Unit => (1 : ℝ)) i * 2
+    0 < vStar ∧
+    (∑ i, cStar i = (∑ i, (fun _ : Unit => (1 : ℝ)) i) + 2) ∧
+    (∑ i, (fun _ : Unit => (1 : ℝ)) i = 1) ∧
+    (vStar = (1 / 2) * (1 / 2) * (2 + vStar)) ∧
+    (∀ i (c k θ : ℕ → ℝ),
+      (∀ t, 0 < c t) → (∀ t, 0 ≤ k t) → (∀ t, 0 ≤ θ t) →
+      (c 0 + k 0 + vStar * θ 0 ≤ (fun _ : Unit => (1 : ℝ)) i +
+        (fun _ : Unit => (1 : ℝ)) i * (2 + vStar)) →
+      (∀ t, c (t + 1) + k (t + 1) + vStar * θ (t + 1) ≤
+        (fun _ : Unit => (1 : ℝ)) i + 1 * k t +
+          ((1 - 1 / 2) * (fun _ : Unit => (1 : ℝ)) i + (1 / 2) * θ t) * (2 + vStar)) →
+      (∀ N : ℕ, ∑ t ∈ Finset.range (N + 1), (1 / 2 : ℝ) ^ t *
+          (Real.log (c t) - Real.log (cStar i)) ≤
+        ((1 / 2 : ℝ) ^ N / cStar i) *
+          ((fun _ : Unit => (1 : ℝ)) i * vStar - k N - vStar * θ N)) ∧
+      (∀ L : ℝ,
+        Tendsto (fun N : ℕ => ∑ t ∈ Finset.range (N + 1), (1 / 2 : ℝ) ^ t *
+            (Real.log (c t) - Real.log (cStar i)))
+          atTop (𝓝 L) → L ≤ 0)) :=
+  infinite_horizon_stationary_perfect_foresight (I := Unit) (β := 1 / 2) (γ := 1)
+    (μ := 1 / 2) (D := 2) (ω := fun _ : Unit => (1 : ℝ))
+    (θ₀ := fun _ : Unit => (1 : ℝ)) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (fun _ => one_pos) (fun _ => one_pos) (by simp)
+
+/-- NEGATIVE (Stage 869): the same stationary model (`β = 1 / 2`, `γ = 1`,
+`μ = 1 / 2`, `ω = fun _ => 1`, `θ₀ = fun _ => 1`, with `hβ0`, `hβ1`,
+`hγ0`, `hβγ`, `hμ0`, `hμ1`, `hω`, `hθ0`, `hθsum` retained), dropping the
+single named hypothesis `hD : 0 < D` by taking `D = -2`. The first
+conclusion component `0 < vStar` then fails. -/
+theorem infinite_horizon_stationary_perfect_foresight_NEGATIVE :
+    (0 < (1 / 2 : ℝ)) ∧ ((1 / 2 : ℝ) < 1) ∧ (0 ≤ (1 : ℝ)) ∧
+      ((1 / 2 : ℝ) * 1 ≤ 1) ∧ (0 < (1 / 2 : ℝ)) ∧ ((1 / 2 : ℝ) ≤ 1) ∧
+      (∀ i : Unit, 0 < (fun _ : Unit => (1 : ℝ)) i) ∧
+      (∀ i : Unit, 0 < (fun _ : Unit => (1 : ℝ)) i) ∧
+      (∑ i : Unit, (fun _ : Unit => (1 : ℝ)) i = 1) ∧
+      ¬ (0 < ((1 / 2) * (1 / 2) / (1 - (1 / 2) * (1 / 2))) * (-2)) := by
+  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num,
+    by norm_num, fun _ => one_pos, fun _ => one_pos, by simp, by norm_num⟩
+
 end PerfectForesightOwnershipPath
 
 #print axioms PerfectForesightOwnershipPath.PFHorizonEconomy.pf_bounded
@@ -1719,3 +1768,5 @@ end PerfectForesightOwnershipPath
 #print axioms PerfectForesightOwnershipPath.perfect_foresight_equity_euler
 #print axioms PerfectForesightOwnershipPath.backward_fundamental_equity_value
 #print axioms PerfectForesightOwnershipPath.infinite_horizon_stationary_perfect_foresight
+#print axioms PerfectForesightOwnershipPath.infinite_horizon_stationary_perfect_foresight_witness
+#print axioms PerfectForesightOwnershipPath.infinite_horizon_stationary_perfect_foresight_NEGATIVE

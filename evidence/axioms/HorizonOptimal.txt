@@ -20,3 +20,5 @@
 'HorizonOptimal.Model.policy_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HorizonOptimal.Model.policy_uhc' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HorizonOptimal.Model.mem_policy_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HorizonOptimal.witness_cons_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HorizonOptimal.cons_feasible_NEGATIVE_dropping_ha' depends on axioms: [propext, Classical.choice, Quot.sound]

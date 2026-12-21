@@ -23,8 +23,7 @@ coinciding with the correct answer establishes no truth. Those are
 OPEN.
 
 **Status: PARTIAL.** Counts 0 closed-conditional / 2
-NEGATIVE-bounded / 10 PARTIAL unchanged. No repo edit, push, merge,
-CI or publish.
+NEGATIVE-bounded / 10 PARTIAL unchanged. Merged to main; not a tagged release.
 -/
 
 namespace VerifiableAI
@@ -59,7 +58,7 @@ and its proof check passes only with the seed leg; seed 43 gives 6
 on the same model/input/semantics; temperature code 0 is greedy
 execution for every seed; routing for the same request (Stage
 1940) composes as a separate leg. -/
-theorem stochasticExecutionSemantics1941_PARTIAL :
+theorem stochasticExecutionSemantics1941_canonical_check_PARTIAL :
     sampledExecute canonicalManifest canonicalRequest
         canonicalSemantics canonicalSampling = 5 ∧
     sampledProofValid canonicalManifest canonicalRequest
@@ -133,7 +132,7 @@ theorem stochastic_not_supplied_hollow :
         { canonicalSampling with temperatureCode := 0 } 6 := by
   decide
 
-#print axioms VerifiableAI.stochasticExecutionSemantics1941_PARTIAL
+#print axioms VerifiableAI.stochasticExecutionSemantics1941_canonical_check_PARTIAL
 #print axioms VerifiableAI.seed_leg_drop_NEGATIVE
 #print axioms VerifiableAI.witness_1941
 

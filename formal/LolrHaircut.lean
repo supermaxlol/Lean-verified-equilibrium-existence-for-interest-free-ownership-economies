@@ -86,6 +86,56 @@ theorem lolr_design (π : S → ℝ) (hπ : ∀ s, 0 ≤ π s) (V : S → ℝ) (
   · rw [hval]; linarith
   · rw [hval]; exact hτlt
 
+/-- Witness for `lolr_design`: two equally likely states, collateral `100`
+worth `90` or `110`, worst drop `1/10`, shadow cost `1/20`, normal market
+cost `1/25` and stress cost `1/5` satisfy every hypothesis, and the headline
+produces the screening haircut. -/
+theorem lolr_design_witness :
+    (∀ s : Fin 2, 0 ≤ (![1 / 2, 1 / 2] : Fin 2 → ℝ) s) ∧
+      0 ≤ (100 : ℝ) ∧ 0 ≤ (1 / 10 : ℝ) ∧ (1 / 10 : ℝ) < 1 ∧ 0 < (1 / 20 : ℝ) ∧
+      (∀ s : Fin 2, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) s →
+        (1 - 1 / 10 : ℝ) * 100 ≤ (![90, 110] : Fin 2 → ℝ) s) ∧
+      (1 / 25 : ℝ) < 1 / 5 ∧ (1 / 20 : ℝ) / (1 - 1 / 10) < 1 / 5 ∧
+      ∃ h : ℝ, 1 / 10 ≤ h ∧ h < 1 ∧
+        eloss (![1 / 2, 1 / 2] : Fin 2 → ℝ) (![90, 110] : Fin 2 → ℝ)
+            ((1 - h) * 100) = 0 ∧
+          (1 / 25 : ℝ) < (1 / 20) / (1 - h) ∧ (1 / 20 : ℝ) / (1 - h) < 1 / 5 := by
+  have hπ : ∀ s : Fin 2, 0 ≤ (![1 / 2, 1 / 2] : Fin 2 → ℝ) s := by
+    intro s
+    fin_cases s <;> norm_num
+  have hdrop : ∀ s : Fin 2, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) s →
+      (1 - 1 / 10 : ℝ) * 100 ≤ (![90, 110] : Fin 2 → ℝ) s := by
+    intro s _
+    fin_cases s <;> norm_num
+  exact ⟨hπ, by norm_num, by norm_num, by norm_num, by norm_num, hdrop,
+    by norm_num, by norm_num,
+    lolr_design _ hπ _ 100 (1 / 10) (1 / 20) (1 / 25) (1 / 5) (by norm_num)
+      (by norm_num) (by norm_num) (by norm_num) hdrop (by norm_num) (by norm_num)⟩
+
+/-- NEGATIVE for `lolr_design` without the named hypothesis
+`hcap : lam / (1 - d) < m1`: with worst drop `1/2`, shadow cost `1` and stress
+cost `1`, every safe haircut `h ≥ 1/2` makes central-bank liquidity cost
+`1 / (1 - h) ≥ 2`, so no haircut brings banks in under stress. All other
+hypotheses hold for collateral `100` worth `50` or `100`. -/
+theorem lolr_design_NEGATIVE_without_hcap :
+    (∀ s : Fin 2, 0 ≤ (![1 / 2, 1 / 2] : Fin 2 → ℝ) s) ∧
+      0 ≤ (100 : ℝ) ∧ 0 ≤ (1 / 2 : ℝ) ∧ (1 / 2 : ℝ) < 1 ∧ 0 < (1 : ℝ) ∧
+      (∀ s : Fin 2, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) s →
+        (1 - 1 / 2 : ℝ) * 100 ≤ (![50, 100] : Fin 2 → ℝ) s) ∧
+      (0 : ℝ) < 1 ∧ ¬ ((1 : ℝ) / (1 - 1 / 2) < 1) ∧
+      ¬ ∃ h : ℝ, 1 / 2 ≤ h ∧ h < 1 ∧
+        eloss (![1 / 2, 1 / 2] : Fin 2 → ℝ) (![50, 100] : Fin 2 → ℝ)
+            ((1 - h) * 100) = 0 ∧
+          (0 : ℝ) < 1 / (1 - h) ∧ (1 : ℝ) / (1 - h) < 1 := by
+  refine ⟨fun s => by fin_cases s <;> norm_num, by norm_num, by norm_num,
+    by norm_num, by norm_num, fun s _ => by fin_cases s <;> norm_num,
+    by norm_num, by norm_num, ?_⟩
+  rintro ⟨h, hh, hh1, -, -, hlt⟩
+  have h2 : (2 : ℝ) ≤ 1 / (1 - h) := by
+    rw [le_div_iff₀ (by linarith : (0 : ℝ) < 1 - h)]
+    linarith
+  linarith
+
 end LolrHaircut
 
 end
@@ -94,3 +144,5 @@ end
 #print axioms LolrHaircut.loss_antitone
 #print axioms LolrHaircut.market_iff
 #print axioms LolrHaircut.lolr_design
+#print axioms LolrHaircut.lolr_design_witness
+#print axioms LolrHaircut.lolr_design_NEGATIVE_without_hcap

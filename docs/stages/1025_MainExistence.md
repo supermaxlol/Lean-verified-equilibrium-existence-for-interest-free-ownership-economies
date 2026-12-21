@@ -1,6 +1,6 @@
 # Stage 1025: MainExistence (main dynamic equilibrium existence theorem)
 
-File: [`formal/MainExistence.lean`](../../formal/MainExistence.lean) (9 audited declarations; imports Mathlib, `ProductiveOwnershipEconomy`, `IntegratedWelfare`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/MainExistence.lean`](../../formal/MainExistence.lean) (12 audited declarations; imports Mathlib, `ProductiveOwnershipEconomy`, `IntegratedWelfare`). Status: **PARTIAL**. The witness batch below awaits the coordinator compile. No new compile verdict is claimed here.
 
 Setting: a valid economy `e` of Stage 1024 (household types with `μ, φ, m, κ`, technology
 `A, α`, depreciation `δ`, saving share `s`, sold fraction `λ`, technology growth `g`, start
@@ -47,3 +47,16 @@ problems: the fixed point that makes the saving rule consistent with equilibrium
 built (Stages 1011, 1014, 1021). The hours decision with dividend income. Growth set by saving:
 the long-run rate is the given `g` (Stage 1022, NEGATIVE for this technology). For `λ = 1` the
 stationary split is not unique and no floor holds (Stages 1016, 1023, NEGATIVE).
+
+Correction (fix brief): 1106/1107 do not derive saving along transition here. Saving/dividends transition OPEN, kappa not pinned.
+
+## Witness and NEGATIVE (fix brief, Priority 1 and 3)
+
+* `main_witness` gives one concrete two-type economy. It has `lam = 1 / 2 < 1`.
+  It has distinct saving fractions. One type lives on wages alone. Every `Valid`
+  field holds. The full six-component conclusion of `main` holds for it.
+* `main_NEGATIVE_hK0` uses the same economy with `K0 = 0`. Every other `Valid`
+  field holds. Also `lam < 1` holds. No equilibrium starts at zero capital.
+  Component one of `main` fails without `hK0`.
+* Labels stay PARTIAL. Saving and dividends along the transition stay OPEN.
+  The fractions `kappa` stay supplied.

@@ -37,7 +37,7 @@ the 1970/1974 ownership/control types.
 **Status: PARTIAL (conditional).** Integration proved in-model;
 material magnitude, normative legitimacy and empirical adequacy
 are OPEN. Counts 0 closed-conditional / 2 NEGATIVE-bounded /
-10 PARTIAL unchanged. No repo edit, push, merge, CI or publish.
+10 PARTIAL unchanged. Merged to main; not a tagged release.
 -/
 
 namespace EpistemicPower
@@ -76,7 +76,7 @@ abbrev MaterialCapstone1976Headline : Prop :=
 itself, not a restated interface. -/
 theorem material_capstone1976_composed :
     MaterialCapstone1976Headline :=
-  materialPowerCapstone1976_PARTIAL
+  materialPowerCapstone1976_canonical_check_PARTIAL
 
 /-- Bridge witness (Test A): material capstone applied --
 feasible output 2, title without effective control -- beside

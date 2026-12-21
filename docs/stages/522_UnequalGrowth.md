@@ -2,7 +2,7 @@
 
 Status: PARTIAL
 
-File: [`formal/UnequalGrowth.lean`](../../formal/UnequalGrowth.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 8 clean audits, no sorryAx).
+File: [`formal/UnequalGrowth.lean`](../../formal/UnequalGrowth.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 10 clean audits, no sorryAx).
 
 Label: **PARTIAL**, under the assumptions below.
 
@@ -22,3 +22,8 @@ output and `σ₀` for surplus per unit of total savings.
 Limits: with output varying across states and incomplete pooling only the bounds in (ii) are proved; the exact rate is
 then a growth rate of a product of random matrices. Different beliefs are covered only by the wider bounds of stages
 505 and 515.
+
+## Witness/NEGATIVE backfill
+- `perron_witness`: two households, `a = ![0, 0]`, `b = ![1, 1]`; `hb` checked and `perron` applied, giving reproducing shares and a growth factor.
+- `perron_NEGATIVE`: same `a`, named hypothesis `hb` (every `b h` positive) dropped at `b = ![0, 0]`; the conclusion fails — reproducing shares force `lam * v 0 = 0` with `v 0 > 0`, so `lam = 0`, contradicting `a 0 = 0 < lam`.
+- Composition: `exact_rate` composes `perron` with `sandwich`, `rate_of_sandwich` and `step_formula` (stage 511's `prop_eqm` underneath). Varying output with incomplete pooling: only the bounds in (ii), exact rate OPEN there; label stays PARTIAL, as above.

@@ -27,7 +27,7 @@ the coercion classification and referral remedy are new.
 **Status: PARTIAL (conditional).** Coercive demands are
 classified and referred in-model; real sanctions, burden of
 proof and remedy enforcement are OPEN. Counts 0/2/10
-unchanged. No repo edit or publish.
+unchanged. Merged to main; not a tagged release.
 -/
 
 namespace PrivacyConstitution
@@ -109,7 +109,7 @@ theorem anti_coercive_not_supplied_hollow :
 classified coercive, referred rather than denied, and
 challengeable against their lawful defaulted form, while the
 canonical demand is not coercive. -/
-theorem antiCoerciveDisclosure1948_PARTIAL :
+theorem antiCoerciveDisclosure1948_canonical_check_PARTIAL :
     coerciveDemand canonicalProofRequest = false ∧
       coerciveDemand
         { canonicalProofRequest with
@@ -127,7 +127,7 @@ theorem antiCoerciveDisclosure1948_PARTIAL :
     coercive_demand_NEGATIVE.2.2.2,
     coercive_demand_challengeable.2⟩
 
-#print axioms PrivacyConstitution.antiCoerciveDisclosure1948_PARTIAL
+#print axioms PrivacyConstitution.antiCoerciveDisclosure1948_canonical_check_PARTIAL
 #print axioms PrivacyConstitution.coercive_demand_NEGATIVE
 #print axioms PrivacyConstitution.witness_1948
 

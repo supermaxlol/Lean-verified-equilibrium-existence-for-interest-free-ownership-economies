@@ -2409,6 +2409,34 @@ theorem indivisible_share_ef1_mms_separation :
       FairDivisionCore.exists_isAllocationOn_isMMS_not_isEF1On
     exact ⟨v, A, halloc, hmms, hnotef1⟩
 
+
+/-- Witness (Stage 865): `equal_ownership_unique_alpha_fair_opt` applied by
+name at the explicit parameter `α = 1` (proportional fairness): equal
+ownership `![(1 : ℝ), 1]` maximises `alphaFairnessObj 1` on
+`budgetSimplexTwo` and is its unique maximiser there. -/
+theorem equal_ownership_unique_alpha_fair_opt_witness :
+    (∀ z ∈ AlphaFairCore.budgetSimplexTwo,
+        AlphaFairCore.alphaFairnessObj 1 z ≤
+          AlphaFairCore.alphaFairnessObj 1 ![(1 : ℝ), 1]) ∧
+      ∀ x ∈ AlphaFairCore.budgetSimplexTwo,
+        (∀ z ∈ AlphaFairCore.budgetSimplexTwo,
+          AlphaFairCore.alphaFairnessObj 1 z ≤ AlphaFairCore.alphaFairnessObj 1 x) →
+        x = ![(1 : ℝ), 1] :=
+  equal_ownership_unique_alpha_fair_opt.1 1 one_pos
+
+/-- NEGATIVE (Stage 865): the same two-household budget simplex
+`budgetSimplexTwo`, dropping the single named hypothesis `hα : 0 < α` by
+taking `α = 0` (utilitarian welfare). Uniqueness of the maximiser then
+fails: two distinct allocations both maximise `alphaFairnessObj 0`. -/
+theorem equal_ownership_unique_alpha_fair_opt_NEGATIVE :
+    ∃ x y : Fin 2 → ℝ,
+      x ∈ AlphaFairCore.budgetSimplexTwo ∧ y ∈ AlphaFairCore.budgetSimplexTwo ∧ x ≠ y ∧
+      (∀ z ∈ AlphaFairCore.budgetSimplexTwo,
+        AlphaFairCore.alphaFairnessObj 0 z ≤ AlphaFairCore.alphaFairnessObj 0 x) ∧
+      (∀ z ∈ AlphaFairCore.budgetSimplexTwo,
+        AlphaFairCore.alphaFairnessObj 0 z ≤ AlphaFairCore.alphaFairnessObj 0 y) :=
+  equal_ownership_unique_alpha_fair_opt.2
+
 end OwnershipFairnessBridge
 
 end AlphaFairOwnershipDistribution
@@ -2420,3 +2448,5 @@ end AlphaFairOwnershipDistribution
 #print axioms AlphaFairOwnershipDistribution.FairDivisionCore.exists_isAllocationOn_isMMS_not_isEF1On
 #print axioms AlphaFairOwnershipDistribution.equal_ownership_unique_alpha_fair_opt
 #print axioms AlphaFairOwnershipDistribution.indivisible_share_ef1_mms_separation
+#print axioms AlphaFairOwnershipDistribution.equal_ownership_unique_alpha_fair_opt_witness
+#print axioms AlphaFairOwnershipDistribution.equal_ownership_unique_alpha_fair_opt_NEGATIVE

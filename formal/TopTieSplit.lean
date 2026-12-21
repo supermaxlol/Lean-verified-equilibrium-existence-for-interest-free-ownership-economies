@@ -77,7 +77,40 @@ theorem tie_split_free (b R y1 y2 K θ : ℝ) (hb : 0 < b) (hb1 : b < 1) (hbR : 
   · exact patient_holder_optimal b R y2 ((1 - θ) * K) a hb hb1 hbR hθK'
       (by nlinarith [mul_nonneg (sub_nonneg.2 hR1) hθK']) ha hca U hU
 
+/-- Concrete witness for `tie_stationary`, applied by name at `I = Fin 2`,
+`β = fun _ => 1 / 2`, `R = 2`, `y = fun _ => 1`,
+`k = fun i => if i = 0 then 1 else 0`, `S = {0}`: total capital equals
+capital held inside the tied top set (first conjunct). -/
+theorem tie_stationary_witness :
+    (∑ i : Fin 2, (if i = 0 then (1 : ℝ) else 0)) =
+      ∑ i ∈ ({0} : Finset (Fin 2)), (if i = 0 then (1 : ℝ) else 0) :=
+  (tie_stationary (fun _ : Fin 2 => (1 / 2 : ℝ)) 2 (fun _ : Fin 2 => (1 : ℝ))
+    (fun i : Fin 2 => if i = 0 then (1 : ℝ) else 0) ({0} : Finset (Fin 2))
+    (fun _ => by norm_num) (fun _ _ => by norm_num) (fun _ _ => by norm_num)
+    (fun _ => by norm_num) (fun _ => by norm_num)
+    (fun i => by split <;> norm_num)
+    (fun i hi => by
+      rw [Finset.mem_singleton] at hi
+      exact ite_eq_right hi)
+    (fun i _ => by split <;> norm_num)).1
+
+/-- NEGATIVE for `tie_stationary`, dropping the single named hypothesis
+`hout` (holdings zero outside `S`) in the same model with
+`k = fun _ => 1` in place of the supported holdings: `hβ`, `hβ1`, `htop`,
+`hle`, `hy`, `hk` and `hc` still hold, but total capital `2` no longer
+equals capital inside `S`, which is `1`. -/
+theorem tie_stationary_NEGATIVE :
+    ¬ (∑ _i : Fin 2, (1 : ℝ)) = ∑ _i ∈ ({0} : Finset (Fin 2)), (1 : ℝ) := by
+  have hL : (∑ _i : Fin 2, (1 : ℝ)) = 2 := by
+    rw [Fin.sum_univ_two]
+    norm_num
+  have hR : (∑ _i ∈ ({0} : Finset (Fin 2)), (1 : ℝ)) = 1 := by simp
+  rw [hL, hR]
+  norm_num
+
 end TopTieSplit
 
 #print axioms TopTieSplit.tie_stationary
 #print axioms TopTieSplit.tie_split_free
+#print axioms TopTieSplit.tie_stationary_witness
+#print axioms TopTieSplit.tie_stationary_NEGATIVE

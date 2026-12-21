@@ -43,3 +43,5 @@
 'PkExplicit.F_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PkExplicit.L_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PkExplicit.pk_unique_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PkExplicit.stage347_witness_pk_unique_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PkExplicit.stage347_negative_drop_hpos' depends on axioms: [propext, Classical.choice, Quot.sound]

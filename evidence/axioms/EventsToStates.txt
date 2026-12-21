@@ -1,3 +1,5 @@
 'EventsToStates.state_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EventsToStates.recognised_happened' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EventsToStates.recognised_not_happened_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EventsToStates.witness_recognised_happened' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EventsToStates.recognised_happened_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

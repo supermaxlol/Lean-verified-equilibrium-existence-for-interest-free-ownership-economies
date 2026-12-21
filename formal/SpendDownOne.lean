@@ -102,6 +102,60 @@ theorem explicit_saving (β R W0 y : ℝ) (hβ : 0 < β) (hR : 0 < R)
   have hβR : β * R ≠ 0 := by positivity
   field_simp
 
+/-- Concrete witness for `spend_down_optimal`, applied by name at
+`β = 1 / 2`, `R = 1`, `W0 = 5`, `y = 1`, saving `s = 1`, the
+consume-everything plan `fun _ => 0` and horizon `T = 0`: the plan
+consuming `4`, then `2`, then the grant beats consuming `5`, then the
+grant. The date-0 Euler equation `heu0` is `(1 / 2) / 2 = 1 / 4` and
+`heu1` holds with equality. -/
+theorem spend_down_optimal_witness :
+    ∑ t ∈ range (0 + 2), (1 / 2 : ℝ) ^ t *
+        Real.log (cons 1 5 (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (0 : ℝ)) t) ≤
+      ∑ t ∈ range (0 + 2), (1 / 2 : ℝ) ^ t *
+        Real.log (cons 1 5 (fun _ : ℕ => (1 : ℝ)) (plan 1) t) :=
+  spend_down_optimal (1 / 2) 1 5 1 1 (fun _ : ℕ => (0 : ℝ))
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num)
+    (fun _ => by norm_num)
+    (fun t => by
+      cases t with
+      | zero => rw [cons_zero]; norm_num
+      | succ t => rw [cons_succ]; norm_num) 0
+
+/-- NEGATIVE for `spend_down_optimal`, dropping the single named
+hypothesis `heu0` (the date-0 Euler equation) in the same model with
+`W0 = 2` in place of `W0 = 5`, so `β * R / (R * s + y) = 1 / 4` while
+`1 / (W0 - s) = 1`; `hβ`, `hβR`, `hs`, `hy`, `hc0`, `hc1` and `heu1`
+still hold, and the consume-everything plan satisfies `ha` and `hca`.
+At horizon `T = 0` it consumes `2`, then `1` and beats the spend-down
+plan consuming `1`, then `2`. -/
+theorem spend_down_optimal_NEGATIVE :
+    ¬ ∑ t ∈ range (0 + 2), (1 / 2 : ℝ) ^ t *
+        Real.log (cons 1 2 (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (0 : ℝ)) t) ≤
+      ∑ t ∈ range (0 + 2), (1 / 2 : ℝ) ^ t *
+        Real.log (cons 1 2 (fun _ : ℕ => (1 : ℝ)) (plan 1) t) := by
+  have ha0 : cons 1 2 (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (0 : ℝ)) 0 = 2 := by
+    rw [cons_zero]; norm_num
+  have ha1 : cons 1 2 (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (0 : ℝ)) 1 = 1 := by
+    show cons 1 2 (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (0 : ℝ)) (0 + 1) = 1
+    rw [cons_succ]; norm_num
+  have hp0 : cons 1 2 (fun _ : ℕ => (1 : ℝ)) (plan 1) 0 = 1 := by
+    rw [plan_cons_zero]; norm_num
+  have hp1 : cons 1 2 (fun _ : ℕ => (1 : ℝ)) (plan 1) 1 = 2 := by
+    rw [plan_cons_one]; norm_num
+  have hL : (∑ t ∈ range (0 + 2), (1 / 2 : ℝ) ^ t *
+        Real.log (cons 1 2 (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (0 : ℝ)) t)) =
+      Real.log 2 := by
+    norm_num [Finset.sum_range_succ, Finset.sum_range_one, ha0, ha1, Real.log_one]
+  have hR : (∑ t ∈ range (0 + 2), (1 / 2 : ℝ) ^ t *
+        Real.log (cons 1 2 (fun _ : ℕ => (1 : ℝ)) (plan 1) t)) =
+      (1 / 2) * Real.log 2 := by
+    norm_num [Finset.sum_range_succ, Finset.sum_range_one, hp0, hp1, Real.log_one]
+  intro hle
+  rw [hL, hR] at hle
+  have hlog : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  linarith
+
 end SpendDownOne
 
 #print axioms SpendDownOne.plan_cons_zero
@@ -109,3 +163,5 @@ end SpendDownOne
 #print axioms SpendDownOne.plan_cons_late
 #print axioms SpendDownOne.spend_down_optimal
 #print axioms SpendDownOne.explicit_saving
+#print axioms SpendDownOne.spend_down_optimal_witness
+#print axioms SpendDownOne.spend_down_optimal_NEGATIVE

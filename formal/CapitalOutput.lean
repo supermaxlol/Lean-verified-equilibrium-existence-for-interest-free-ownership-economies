@@ -43,7 +43,37 @@ theorem capital_output (α A β δ : ℝ) (hα : 0 < α) (hα1 : α < 1) (hA : 0
   rw [mul_comm A, ← div_div, h2, kstar_pow α A β δ hα hα1 hA hβ hβ1 hδ0]
   field_simp
 
+/-- Concrete witness for `capital_output`, applied by name at
+`α = 1 / 2`, `A = 2`, `β = 1 / 2` and `δ = 0`. -/
+theorem capital_output_witness :
+    kstar_d (1 / 2) 2 (1 / 2) 0 / (2 * kstar_d (1 / 2) 2 (1 / 2) 0 ^ (1 / 2 : ℝ)) =
+      (1 / 2) * (1 / 2) / (1 - (1 / 2) * (1 - 0)) :=
+  capital_output (1 / 2) 2 (1 / 2) 0 (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num)
+
+/-- NEGATIVE for `capital_output`, dropping the single named hypothesis
+`hβ1` (`β < 1`) in the same model with `β = 2` in place of `β = 1 / 2`;
+`hα`, `hα1`, `hA`, `hβ` and `hδ0` still hold. Here
+`kstar_d (1 / 2) 2 2 0 = (-2) ^ 2 = 4`, so the capital-output ratio is
+`4 / (2 * 4 ^ (1 / 2)) = 1`, while the formula gives
+`(1 / 2) * 2 / (1 - 2 * (1 - 0)) = -1`, so the conclusion fails. -/
+theorem capital_output_NEGATIVE :
+    ¬ kstar_d (1 / 2) 2 2 0 / (2 * kstar_d (1 / 2) 2 2 0 ^ (1 / 2 : ℝ)) =
+      (1 / 2) * 2 / (1 - 2 * (1 - 0)) := by
+  have hk : kstar_d (1 / 2 : ℝ) 2 2 0 = 4 := by
+    unfold kstar_d
+    rw [show ((1 / 2 : ℝ) * 2 * 2 / (1 - 2 * (1 - 0))) = -2 by norm_num,
+      show (1 : ℝ) / (1 - 1 / 2) = 2 by norm_num, Real.rpow_two]
+    norm_num
+  have hsqrt : (4 : ℝ) ^ ((1 : ℝ) / 2) = 2 := by
+    rw [← Real.sqrt_eq_rpow, show (4 : ℝ) = 2 ^ 2 by norm_num,
+      Real.sqrt_sq (by norm_num)]
+  rw [hk, hsqrt]
+  norm_num
+
 end CapitalOutput
 
 #print axioms CapitalOutput.kstar_pow
 #print axioms CapitalOutput.capital_output
+#print axioms CapitalOutput.capital_output_witness
+#print axioms CapitalOutput.capital_output_NEGATIVE

@@ -14,3 +14,7 @@
 'ComputeFirmBudgetPath.payout_unfunds_path' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeFirmBudgetPath.reserve_double_count' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeFirmBudgetPath.one_date_specialisation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeFirmBudgetPath.reserve_integrity_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeFirmBudgetPath.reserve_integrity_NEGATIVE_dropping_hv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

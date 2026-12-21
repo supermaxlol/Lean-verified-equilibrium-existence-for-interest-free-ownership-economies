@@ -327,6 +327,35 @@ theorem collateral_statics_witness :
     CollateralConstraint.investmentR1At,
     CollateralConstraint.borrowingBoundAt]
 
+/-- **Backfill witness: headline applied by name.** Own funds
+`0`, land `1`, sought `1`, shares `1 / 4 < 1 / 2` both binding:
+`strict_on_binding` gives strictly rising R1 investment. -/
+theorem witness_strict_on_binding_backfill :
+    (1 : ℝ) / 4 < 1 / 2 ∧ (0 : ℝ) < 1 ∧
+    (0 : ℝ) + (1 / 2) * 1 ≤ 1 ∧ (0 : ℝ) ≤ 0 + (1 / 4) * 1 ∧
+    CollateralConstraint.investmentR1At 0 (1 / 4) 1 1
+      < CollateralConstraint.investmentR1At 0 (1 / 2) 1 1 := by
+  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, ?_⟩
+  exact strict_on_binding (χ₁ := (1 : ℝ) / 4) (χ₂ := (1 : ℝ) / 2)
+    (by norm_num) 0 1 1 (by norm_num) (by norm_num) (by norm_num)
+
+#print axioms ComparativeStaticsCollateral.witness_strict_on_binding_backfill
+
+/-- **NEGATIVE (backfill): dropping `hland`.** Same own funds,
+sought and shares, but land `0`: `hχ`, `hbind` and `hpos` of
+`strict_on_binding` still hold, `0 < land` fails, and investment
+does not strictly rise. Positive land is load-bearing. -/
+theorem negative_strict_on_binding_without_hland_backfill :
+    (1 : ℝ) / 4 < 1 / 2 ∧ ¬ (0 : ℝ) < 0 ∧
+    (0 : ℝ) + (1 / 2) * 0 ≤ 1 ∧ (0 : ℝ) ≤ 0 + (1 / 4) * 0 ∧
+    ¬ CollateralConstraint.investmentR1At 0 (1 / 4) 0 1
+      < CollateralConstraint.investmentR1At 0 (1 / 2) 0 1 := by
+  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, ?_⟩
+  norm_num [CollateralConstraint.investmentR1At,
+    CollateralConstraint.borrowingBoundAt]
+
+#print axioms ComparativeStaticsCollateral.negative_strict_on_binding_without_hland_backfill
+
 end ComparativeStaticsCollateral
 
 #print axioms ComparativeStaticsCollateral.investmentAtRequirement

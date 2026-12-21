@@ -11,3 +11,6 @@
 'AmendmentCycles.median_restores_stability_1d' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AmendmentCycles.stability_is_status_quo_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AmendmentCycles.amendment_cycles_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AmendmentCycles.supermajority_stable_choice_hcond_drop_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

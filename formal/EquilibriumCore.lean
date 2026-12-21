@@ -110,6 +110,142 @@ theorem pareto_efficient (U : I → (S → ℝ) → ℝ)
   not_blocked U hss hns ω p hp x hopt Finset.univ x' (fun i _ => hx'0 i) hfeas
     (fun i _ => hweak i) k (Finset.mem_univ k)
 
+/-- Non-vacuity witness for `not_blocked`: two households, two goods,
+common linear utility `U i x = x 0 + x 1`, endowments `![2, 1]` and
+`![1, 2]`, prices `p = ![1 / 2, 1 / 2]`, equilibrium allocation equal to
+the endowments, and the grand coalition reallocating to the swapped
+bundles `![1, 2]` and `![2, 1]`. Every hypothesis holds and the headline
+is applied to these objects. -/
+theorem witness_not_blocked :
+    (∀ (i : Fin 2) (a b : Fin 2 → ℝ), (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) i a
+        < (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) i b → ∀ t : ℝ, 0 < t → t < 1 →
+        (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) i a
+          < (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) i (fun (s : Fin 2) => (1 - t) * a s + t * b s)) ∧
+    (∀ (i : Fin 2) (a : Fin 2 → ℝ), (∀ (s : Fin 2), 0 ≤ a s) →
+      ∃ b : Fin 2 → ℝ, (∀ (s : Fin 2), 0 ≤ b s) ∧
+        (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) i a < (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) i b) ∧
+    (∀ (s : Fin 2), 0 ≤ (![1 / 2, 1 / 2] : Fin 2 → ℝ) s) ∧
+    (∀ (i : Fin 2) (x' : Fin 2 → ℝ), (∀ (s : Fin 2), 0 ≤ x' s) →
+      ∑ s : Fin 2, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s * x' s
+        ≤ ∑ s : Fin 2, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s
+            * (![![2, 1], ![1, 2]] : Fin 2 → Fin 2 → ℝ) i s →
+      (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) i x'
+        ≤ (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) i
+            ((![![2, 1], ![1, 2]] : Fin 2 → Fin 2 → ℝ) i)) ∧
+    (∀ (i : Fin 2), i ∈ Finset.univ → ∀ (s : Fin 2), 0 ≤
+      (![![1, 2], ![2, 1]] : Fin 2 → Fin 2 → ℝ) i s) ∧
+    (∀ (s : Fin 2), ∑ i ∈ Finset.univ, (![![1, 2], ![2, 1]] : Fin 2 → Fin 2 → ℝ) i s
+      ≤ ∑ i ∈ Finset.univ, (![![2, 1], ![1, 2]] : Fin 2 → Fin 2 → ℝ) i s) ∧
+    (∀ (i : Fin 2), i ∈ Finset.univ → (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) i
+        ((![![2, 1], ![1, 2]] : Fin 2 → Fin 2 → ℝ) i)
+      ≤ (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) i
+        ((![![1, 2], ![2, 1]] : Fin 2 → Fin 2 → ℝ) i)) ∧
+    ∀ (k : Fin 2), k ∈ Finset.univ → ¬ (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) k
+        ((![![2, 1], ![1, 2]] : Fin 2 → Fin 2 → ℝ) k)
+      < (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) k
+        ((![![1, 2], ![2, 1]] : Fin 2 → Fin 2 → ℝ) k) := by
+  have hss : ∀ (i : Fin 2) (a b : Fin 2 → ℝ), (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) i a
+        < (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) i b → ∀ t : ℝ, 0 < t → t < 1 →
+        (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) i a
+          < (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) i (fun (s : Fin 2) => (1 - t) * a s + t * b s) := by
+    intro i a b hab t ht0 _
+    show a 0 + a 1 < ((1 - t) * a 0 + t * b 0) + ((1 - t) * a 1 + t * b 1)
+    have h : a 0 + a 1 < b 0 + b 1 := hab
+    nlinarith [mul_pos ht0 (sub_pos.2 h)]
+  have hns : ∀ (i : Fin 2) (a : Fin 2 → ℝ), (∀ (s : Fin 2), 0 ≤ a s) →
+      ∃ b : Fin 2 → ℝ, (∀ (s : Fin 2), 0 ≤ b s) ∧
+        (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) i a < (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) i b := by
+    intro i a ha
+    exact ⟨fun (s : Fin 2) => a s + 1, fun (s : Fin 2) => by linarith [ha s], by
+      show a 0 + a 1 < (a 0 + 1) + (a 1 + 1); linarith⟩
+  have hp : ∀ (s : Fin 2), 0 ≤ (![1 / 2, 1 / 2] : Fin 2 → ℝ) s := by
+    intro s; fin_cases s <;> norm_num
+  have hopt : ∀ (i : Fin 2) (x' : Fin 2 → ℝ), (∀ (s : Fin 2), 0 ≤ x' s) →
+      ∑ s : Fin 2, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s * x' s
+        ≤ ∑ s : Fin 2, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s
+            * (![![2, 1], ![1, 2]] : Fin 2 → Fin 2 → ℝ) i s →
+      (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) i x'
+        ≤ (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) i
+            ((![![2, 1], ![1, 2]] : Fin 2 → Fin 2 → ℝ) i) := by
+    intro i x' _ hbud
+    fin_cases i <;> simp [Fin.sum_univ_two] at hbud ⊢ <;> linarith
+  have hx'0 : ∀ (i : Fin 2), i ∈ Finset.univ → ∀ (s : Fin 2), 0 ≤
+      (![![1, 2], ![2, 1]] : Fin 2 → Fin 2 → ℝ) i s := by
+    intro i _ s; fin_cases i <;> fin_cases s <;> norm_num
+  have hfeas : ∀ (s : Fin 2), ∑ i ∈ Finset.univ,
+        (![![1, 2], ![2, 1]] : Fin 2 → Fin 2 → ℝ) i s
+      ≤ ∑ i ∈ Finset.univ, (![![2, 1], ![1, 2]] : Fin 2 → Fin 2 → ℝ) i s := by
+    intro s; fin_cases s <;> norm_num [Fin.sum_univ_two]
+  have hweak : ∀ (i : Fin 2), i ∈ Finset.univ → (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) i
+        ((![![2, 1], ![1, 2]] : Fin 2 → Fin 2 → ℝ) i)
+      ≤ (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) i
+        ((![![1, 2], ![2, 1]] : Fin 2 → Fin 2 → ℝ) i) := by
+    intro i _; fin_cases i <;> norm_num
+  exact ⟨hss, hns, hp, hopt, hx'0, hfeas, hweak,
+    not_blocked _ hss hns _ _ hp _ hopt Finset.univ _ hx'0 hfeas hweak⟩
+
+/-- NEGATIVE for `not_blocked`, dropping the named hypothesis `hopt`
+(each `x i` is optimal in its budget set). The same utilities,
+endowments and prices, but with the allocation `x i = ![1, 1]` for both
+households, satisfy every other hypothesis for the grand coalition
+reallocating to the endowments, yet household `0` is strictly better
+off, so the conclusion fails. Optimality indeed fails: `![2, 1]` is
+affordable for household `0` and strictly preferred to `![1, 1]`. -/
+theorem not_blocked_NEGATIVE :
+    (∀ (i : Fin 2) (a b : Fin 2 → ℝ), (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) i a
+        < (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) i b → ∀ t : ℝ, 0 < t → t < 1 →
+        (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) i a
+          < (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) i (fun (s : Fin 2) => (1 - t) * a s + t * b s)) ∧
+    (∀ (i : Fin 2) (a : Fin 2 → ℝ), (∀ (s : Fin 2), 0 ≤ a s) →
+      ∃ b : Fin 2 → ℝ, (∀ (s : Fin 2), 0 ≤ b s) ∧
+        (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) i a < (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) i b) ∧
+    (∀ (s : Fin 2), 0 ≤ (![1 / 2, 1 / 2] : Fin 2 → ℝ) s) ∧
+    ¬ (∀ (i : Fin 2) (x' : Fin 2 → ℝ), (∀ (s : Fin 2), 0 ≤ x' s) →
+      ∑ s : Fin 2, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s * x' s
+        ≤ ∑ s : Fin 2, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s
+            * (![![2, 1], ![1, 2]] : Fin 2 → Fin 2 → ℝ) i s →
+      (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) i x'
+        ≤ (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) i
+            ((![![1, 1], ![1, 1]] : Fin 2 → Fin 2 → ℝ) i)) ∧
+    (∀ (i : Fin 2), i ∈ Finset.univ → ∀ (s : Fin 2), 0 ≤
+      (![![2, 1], ![1, 2]] : Fin 2 → Fin 2 → ℝ) i s) ∧
+    (∀ (s : Fin 2), ∑ i ∈ Finset.univ, (![![2, 1], ![1, 2]] : Fin 2 → Fin 2 → ℝ) i s
+      ≤ ∑ i ∈ Finset.univ, (![![2, 1], ![1, 2]] : Fin 2 → Fin 2 → ℝ) i s) ∧
+    (∀ (i : Fin 2), i ∈ Finset.univ → (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) i
+        ((![![1, 1], ![1, 1]] : Fin 2 → Fin 2 → ℝ) i)
+      ≤ (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) i
+        ((![![2, 1], ![1, 2]] : Fin 2 → Fin 2 → ℝ) i)) ∧
+    ¬ ∀ (k : Fin 2), k ∈ Finset.univ → ¬ (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) k
+        ((![![1, 1], ![1, 1]] : Fin 2 → Fin 2 → ℝ) k)
+      < (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) k
+        ((![![2, 1], ![1, 2]] : Fin 2 → Fin 2 → ℝ) k) := by
+  have hss : ∀ (i : Fin 2) (a b : Fin 2 → ℝ), (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) i a
+        < (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) i b → ∀ t : ℝ, 0 < t → t < 1 →
+        (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) i a
+          < (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) i (fun (s : Fin 2) => (1 - t) * a s + t * b s) := by
+    intro i a b hab t ht0 _
+    show a 0 + a 1 < ((1 - t) * a 0 + t * b 0) + ((1 - t) * a 1 + t * b 1)
+    have h : a 0 + a 1 < b 0 + b 1 := hab
+    nlinarith [mul_pos ht0 (sub_pos.2 h)]
+  have hns : ∀ (i : Fin 2) (a : Fin 2 → ℝ), (∀ (s : Fin 2), 0 ≤ a s) →
+      ∃ b : Fin 2 → ℝ, (∀ (s : Fin 2), 0 ≤ b s) ∧
+        (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) i a < (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) i b := by
+    intro i a ha
+    exact ⟨fun (s : Fin 2) => a s + 1, fun (s : Fin 2) => by linarith [ha s], by
+      show a 0 + a 1 < (a 0 + 1) + (a 1 + 1); linarith⟩
+  refine ⟨hss, hns, fun (s : Fin 2) => by fin_cases s <;> norm_num, ?_,
+    fun (i : Fin 2) (_ : i ∈ Finset.univ) (s : Fin 2) => by
+      fin_cases i <;> fin_cases s <;> norm_num,
+    fun (s : Fin 2) => le_rfl,
+    fun (i : Fin 2) (_ : i ∈ Finset.univ) => by fin_cases i <;> norm_num, ?_⟩
+  · intro hopt
+    have h := hopt 0 ![2, 1] (fun (s : Fin 2) => by fin_cases s <;> norm_num)
+      (by norm_num [Fin.sum_univ_two])
+    norm_num at h
+  · intro hcon
+    have h := hcon 0 (Finset.mem_univ 0)
+    norm_num at h
+
 end EquilibriumCore
 
 end
@@ -118,3 +254,5 @@ end
 #print axioms EquilibriumCore.cost_weak
 #print axioms EquilibriumCore.not_blocked
 #print axioms EquilibriumCore.pareto_efficient
+#print axioms EquilibriumCore.witness_not_blocked
+#print axioms EquilibriumCore.not_blocked_NEGATIVE

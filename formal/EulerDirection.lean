@@ -93,6 +93,40 @@ theorem cons_falls_iff (α A β δ : ℝ) (kp : ℕ → ℝ) (hα : 0 < α) (hα
   rw [heu t, mul_lt_iff_lt_one_left (hcp t)]
   exact beta_R_lt_iff α A β δ _ hα hα1 hA hβ hβ1 hδ0 (hkp _)
 
+/-- Concrete witness for `beta_R_gt_iff`, applied by name at `α = 1 / 2`,
+`A = 1`, `β = 1 / 2`, `δ = 0`, `K = 1 / 16`, below the patient stock
+`kstar_d (1 / 2) 1 (1 / 2) 0 = 1 / 4`: `β R(K) > 1` exactly when
+`K` is below that stock. -/
+theorem beta_R_gt_iff_witness :
+    1 < (1 / 2 : ℝ) * rgross (1 / 2) 1 0 (1 / 16) ↔
+      (1 / 16 : ℝ) < kstar_d (1 / 2) 1 (1 / 2) 0 :=
+  beta_R_gt_iff (1 / 2) 1 (1 / 2) 0 (1 / 16) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+/-- NEGATIVE for `beta_R_gt_iff`, dropping the single named hypothesis
+`hα1` (`α < 1`) in the same model with `α = 2` in place of `α = 1 / 2`;
+`hα`, `hA`, `hβ`, `hβ1`, `hδ0` and `hK` still hold. Here
+`kstar_d 2 1 (1 / 2) 0 = 1 / 2`, so `1 / 16` is below it, but
+`rgross 2 1 0 (1 / 16) = 9 / 8`, so `β R(K) = 9 / 16` is not above
+`1` and the equivalence fails. -/
+theorem beta_R_gt_iff_NEGATIVE :
+    ¬ (1 < (1 / 2 : ℝ) * rgross 2 1 0 (1 / 16) ↔
+      (1 / 16 : ℝ) < kstar_d 2 1 (1 / 2) 0) := by
+  intro h
+  have hk : kstar_d (2 : ℝ) 1 (1 / 2) 0 = 1 / 2 := by
+    unfold kstar_d
+    rw [show ((2 : ℝ) * 1 * (1 / 2) / (1 - (1 / 2) * (1 - 0))) = 2 by
+      norm_num, show (1 : ℝ) / (1 - 2) = -1 by norm_num,
+      Real.rpow_neg_one]
+    norm_num
+  have hr : rgross (2 : ℝ) 1 0 (1 / 16) = 9 / 8 := by
+    unfold rgross mpk
+    rw [show (2 : ℝ) - 1 = 1 by norm_num, Real.rpow_one]
+    norm_num
+  rw [hk, hr] at h
+  have h2 := h.mpr (by norm_num)
+  norm_num at h2
+
 end EulerDirection
 
 #print axioms EulerDirection.mpk_anti
@@ -100,3 +134,5 @@ end EulerDirection
 #print axioms EulerDirection.beta_R_lt_iff
 #print axioms EulerDirection.cons_rises_iff
 #print axioms EulerDirection.cons_falls_iff
+#print axioms EulerDirection.beta_R_gt_iff_witness
+#print axioms EulerDirection.beta_R_gt_iff_NEGATIVE

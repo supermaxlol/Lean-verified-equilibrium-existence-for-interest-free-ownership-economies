@@ -133,9 +133,73 @@ theorem box (g σ c γ : ℝ) (b x0 : H → ℝ) (hb : ∀ h, 0 < b h) (hg0 : 0 
   refine ⟨_, hm0, _, fun t h1 hN' => ⟨(CohortBox.lower_box hb' hπ le_rfl hπp he' hp hf hN h1
     hN').2, CohortBox.le_M hb' hπ le_rfl he' hp hf hN'⟩⟩
 
+/-- Concrete equilibrium path from `witness_unique_noissuance`. -/
+def witnessX (t : ℕ) : Fin 2 → ℝ :=
+  if t = 0 then ![3 / 64, 1 / 32] else ![1 / 2, 1 / 2]
+
+/-- Concrete return path from `witness_unique_noissuance`. -/
+def witnessQ (t : ℕ) : ℝ := if t = 0 then 32 else 1
+
+/-- Witness for `box`: the concrete equilibrium of `witness_unique_noissuance`
+(`g = 0`, `σ = 2`, `c = 6 / 7`, `γ = 5 / 4`, patience `![1, 2]`, start
+`![3 / 64, 1 / 32]`, horizon `1`); its rescaled path lies in a box `[m, M]`
+with `m > 0`. -/
+theorem box_witness :
+    ∃ m > 0, ∃ M, ∀ t, 1 ≤ t → t ≤ 1 →
+      m ≤ rho (rr (5 / 4) witnessQ) t / ((amp 0 2 / (1 + 0)) ^ (((5 / 4 : ℝ) - 1) / (5 / 4))) ^ t ∧
+      rho (rr (5 / 4) witnessQ) t / ((amp 0 2 / (1 + 0)) ^ (((5 / 4 : ℝ) - 1) / (5 / 4))) ^ t ≤ M := by
+  obtain ⟨_, _, _, _, he, hQ, _⟩ := witness_unique_noissuance
+  refine box 0 2 (6 / 7) (5 / 4) ![1, 2] ![3 / 64, 1 / 32] ?_ (by norm_num) (by norm_num)
+    (by norm_num) ?_ (by norm_num) ?_ ?_ 1 (by norm_num) witnessX witnessQ he hQ
+  · intro h
+    fin_cases h <;> norm_num
+  · norm_num [amp]
+  · intro h
+    fin_cases h <;> norm_num
+  · norm_num [Fin.sum_univ_two]
+
+/-- NEGATIVE for `box`, dropping the named hypothesis `ham` (`0 < amp g σ`) in
+the same model with `g = 1`, `σ = 2`, `c = 1 / 2`, so `amp g σ = 0`: the same
+path is still an equilibrium, but the rescaling divides by `0`, the rescaled
+path is `0`, and no box with `m > 0` contains it. -/
+theorem box_NEGATIVE :
+    ¬ 0 < amp 1 2 ∧
+      IsEqN 1 2 (1 / 2) (5 / 4) ![1, 2] ![3 / 64, 1 / 32] 1 witnessX witnessQ ∧
+      ¬ ∃ m > 0, ∃ M, ∀ t, 1 ≤ t → t ≤ 1 →
+        m ≤ rho (rr (5 / 4) witnessQ) t / ((amp 1 2 / (1 + 1)) ^ (((5 / 4 : ℝ) - 1) / (5 / 4))) ^ t ∧
+        rho (rr (5 / 4) witnessQ) t / ((amp 1 2 / (1 + 1)) ^ (((5 / 4 : ℝ) - 1) / (5 / 4))) ^ t ≤ M := by
+  have hex : ex (5 / 4 : ℝ) = -1 / 5 := by norm_num [ex]
+  have hpow : (32 : ℝ) ^ (-1 / 5 : ℝ) = 1 / 2 := by
+    rw [show (32 : ℝ) = (2 : ℝ) ^ (5 : ℕ) by norm_num,
+      ← Real.rpow_natCast, ← Real.rpow_mul (by norm_num),
+      show ((5 : ℕ) : ℝ) * (-1 / 5) = -1 by norm_num, Real.rpow_neg_one]
+    norm_num
+  have hsav : savN (5 / 4) ![1, 2] 1 witnessQ 0 = ![1 / 3, 1 / 2] := by
+    funext h
+    fin_cases h <;> norm_num [savN, F, rr, witnessQ, hex, hpow]
+  refine ⟨by norm_num [amp], ⟨rfl, ?_⟩, ?_⟩
+  · intro t ht
+    interval_cases t
+    refine ⟨?_, ?_⟩
+    · show witnessX 1 = T 1 2 (1 / 2) (savN (5 / 4) ![1, 2] 1 witnessQ 0) ![3 / 64, 1 / 32]
+      rw [hsav]
+      funext h
+      fin_cases h <;> norm_num [witnessX, T, amp, B, Fin.sum_univ_two]
+    · show witnessQ 0 = 1 / B (savN (5 / 4) ![1, 2] 1 witnessQ 0) ![3 / 64, 1 / 32]
+      rw [hsav]
+      norm_num [witnessQ, B, Fin.sum_univ_two]
+  · rintro ⟨m, hm, M, h⟩
+    have h1 := (h 1 (by norm_num) (by norm_num)).1
+    have hκ : (((5 / 4 : ℝ) - 1) / (5 / 4)) ≠ 0 := by norm_num
+    rw [show amp 1 2 = 0 by norm_num [amp]] at h1
+    norm_num [rho, rr, witnessQ, hex, hpow, Real.zero_rpow hκ] at h1
+    linarith
+
 end CohortNormalForm
 
 end
 
 #print axioms CohortNormalForm.to_normal
 #print axioms CohortNormalForm.box
+#print axioms CohortNormalForm.box_witness
+#print axioms CohortNormalForm.box_NEGATIVE

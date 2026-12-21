@@ -10,4 +10,12 @@
 'ComputeEnterpriseResolution.transfer_resolution' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeEnterpriseResolution.resolution_not_restoration' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeEnterpriseResolution.bailout_is_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComputeEnterpriseResolution.liquidity_secondary_resolution_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeEnterpriseResolution.liquidity_secondary_resolution_composition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComputeEnterpriseResolution.resolution_not_restoration_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComputeEnterpriseResolution.resolution_not_restoration_NEGATIVE_dropping_hshort' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

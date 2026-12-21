@@ -37,6 +37,12 @@ report jobs it did not run, meters may fail together, and buyers may appeal.
   paid that was not done (Stages 1062, 1142). The honesty bound of fewer than `k` dishonest
   attesters is exactly what fails.
 
+* `false_job_unprofitable_witness`: `false_job_unprofitable` applied by name at
+  price `6`, audit probability `a = 1 / 2` and fine `F = 20`, so the expected fine
+  `10` covers the price.
+* `false_job_unprofitable_NEGATIVE_dropping_h` (NEGATIVE): the same audit
+  probability and fine with price `12`, dropping the single named hypothesis
+  `h : price ≤ a * F`. The false job then gains `2 > 0`, so the conclusion fails.
 **Built on.** Stage 1052 (`slash_truthful`), Stage 1053 (`deter_all_iff`, `budget_short`), Stage
 1055 (`all_wrong_vanishes`), Stage 1056 (`rounds_error`, `rounds_vanish`), Stage 1062
 (`false_recognised`), Stage 1142 (`certified_not_done`).
@@ -101,6 +107,27 @@ theorem authorised_threshold_admits_and_pays {P A : Type*} {auth : Finset A} {k 
         (ComputeEventStateContracts.useContract buyer op price) [e] {e.id}) = price :=
   ComputeEventStateContracts.certified_not_done buyer op price e hdone hk h1 h2
 
+/-- **Non-vacuity witness for `false_job_unprofitable`.** Price `6`,
+audit probability `a = 1 / 2` and fine `F = 20`. The named hypothesis
+`h : price ≤ a * F` holds (`6 ≤ 10`), and a false job gains
+`6 - 10 ≤ 0`. -/
+theorem false_job_unprofitable_witness :
+    (6 : ℝ) ≤ (1 / 2) * 20 ∧ (6 : ℝ) - (1 / 2) * 20 ≤ 0 :=
+  ⟨by norm_num,
+    false_job_unprofitable (price := (6 : ℝ)) (a := (1 / 2 : ℝ)) (F := (20 : ℝ))
+      (by norm_num)⟩
+
+/-- **NEGATIVE: `false_job_unprofitable` needs `h`.** The same audit
+probability `a = 1 / 2` and fine `F = 20` as
+`false_job_unprofitable_witness`, with the price raised to `12`. Only
+the named hypothesis `h : price ≤ a * F` fails (`12 ≤ 10` is false),
+and the false job gains `12 - 10 = 2 > 0`, so the conclusion fails. -/
+theorem false_job_unprofitable_NEGATIVE_dropping_h :
+    ¬ ∀ price a F : ℝ, price - a * F ≤ 0 := by
+  intro h
+  have h12 := h 12 (1 / 2) 20
+  norm_num at h12
+
 end AdversarialComputeEvidence
 
 #print axioms AdversarialComputeEvidence.false_job_unprofitable
@@ -111,3 +138,5 @@ end AdversarialComputeEvidence
 #print axioms AdversarialComputeEvidence.common_mode_floor
 #print axioms AdversarialComputeEvidence.appeals_clear_errors
 #print axioms AdversarialComputeEvidence.authorised_threshold_admits_and_pays
+#print axioms AdversarialComputeEvidence.false_job_unprofitable_witness
+#print axioms AdversarialComputeEvidence.false_job_unprofitable_NEGATIVE_dropping_h

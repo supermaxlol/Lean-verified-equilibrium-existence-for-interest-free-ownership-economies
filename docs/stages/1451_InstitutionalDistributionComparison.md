@@ -24,7 +24,7 @@ That non-dominance, not a crowned winner, is the comparative result.
 
 * `matched_total`: every regime in the matched layer distributes the same total `Y` in the stated forms.
 * `public_below_universal_iff`: the public transfer is below the universal dividend exactly when total deductions are positive, at positive `n`.
-* `concentrated_nonowner_below_average`: non-owner combined income is below the matched universal total for the same group exactly under the stated share condition.
+* `concentrated_nonowner_below_average_unfolding`: non-owner combined income is below the matched universal total for the same group exactly under the stated share condition.
 * `ranking_reversal`: at stated numbers the public regime beats the concentrated non-owner outcome while losing to universal, and with larger deductions loses to both.
 * `no_regime_dominates_NEGATIVE (NEGATIVE)`: at stated numbers universal has the higher floor outcome and concentrated has the higher maximum claim, so neither dominates on both criteria.
 * `institutional_distribution_comparison (headline)`: matched total and the two exact comparisons joined.

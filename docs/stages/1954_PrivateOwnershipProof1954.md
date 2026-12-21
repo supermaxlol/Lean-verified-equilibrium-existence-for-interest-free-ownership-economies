@@ -2,7 +2,7 @@
 
 Module: `PrivateOwnershipProof1954.lean` (rebuild1953-1960, Wave X rewire). Label: **PARTIAL**.
 Counts 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL unchanged.
-Local rewire only: no push, CI, merge or publish. Originals remain in
+Integrated on main; not a tagged release. Originals remain in
 `workspace/drafts-1953-1960/` (unsuffixed names); this directory is the
 renamed, repointed copy. Namespace `Stage1954` kept; header
 normalised to `Author: Shehzad Ahmed`.

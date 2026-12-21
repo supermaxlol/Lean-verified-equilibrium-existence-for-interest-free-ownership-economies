@@ -22,8 +22,7 @@ the canonical execution 5 against correct answer 6. Benchmark
 validity and label truth are OPEN.
 
 **Status: PARTIAL.** Counts 0 closed-conditional / 2
-NEGATIVE-bounded / 10 PARTIAL unchanged. No repo edit, push, merge,
-CI or publish.
+NEGATIVE-bounded / 10 PARTIAL unchanged. Merged to main; not a tagged release.
 -/
 
 namespace VerifiableAI
@@ -77,7 +76,7 @@ follows by recomputation from the committed cases for the canonical
 model, the substituted version fails the identity leg, and the
 training attestation for the same model (Stage 1938) is a separate
 leg that neither implies nor is implied by evaluation integrity. -/
-theorem evaluationIntegrity1939_PARTIAL :
+theorem evaluationIntegrity1939_canonical_check_PARTIAL :
     evalMetricFollows canonicalEval = true ∧
     countCorrect canonicalEval.cases = 2 ∧
     evalIntegrityFor canonicalEval canonicalManifest = true ∧
@@ -122,7 +121,7 @@ theorem evaluation_not_supplied_hollow :
     evalMetricFollows canonicalEval = true := by
   decide
 
-#print axioms VerifiableAI.evaluationIntegrity1939_PARTIAL
+#print axioms VerifiableAI.evaluationIntegrity1939_canonical_check_PARTIAL
 #print axioms VerifiableAI.declared_metric_not_integrity_NEGATIVE
 #print axioms VerifiableAI.witness_1939
 

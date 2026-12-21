@@ -9,3 +9,5 @@
 'ContinuousRationalisation.coord_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ContinuousRationalisation.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ContinuousRationalisation.continuous_mantel_utility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousRationalisation.witness_continuous_mantel_utility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousRationalisation.continuous_mantel_utility_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

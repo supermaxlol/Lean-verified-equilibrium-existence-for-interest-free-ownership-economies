@@ -10,8 +10,7 @@ Stage 361); share claims solvent in every state, fixed
 claims default below a threshold and amplify dispersion
 (`SolvencyByConstruction`, Stage 272) — grep-verified in
 `formal/`, cited whole in `cited_risk_sharing_legs_beside_headline`.
-stage integrated in v2.32 only; integrated in v2.32, no repo edits or
-commits. Neighbouring stages 1392, 1394–1396
+stage integrated in v2.32 only; integrated in v2.32. Neighbouring stages 1392, 1394–1396
 prose-cited only, not imported.
 
 ## Model
@@ -132,7 +131,7 @@ risks: `field_simp` share/swing identities;
 unfolding the witness structure projections; tuple
 indices in the headline; named-argument citations
 matching landed binders exactly.
-Audit: 883 lines, 28 declarations, 28 qualified
+Audit: 932 lines, 30 declarations, 30 qualified
 `#print axioms`, fields one per line, clean token
 audit (no sorry/admit, no lambda, no tool mentions).
 
@@ -145,3 +144,13 @@ audit (no sorry/admit, no lambda, no tool mentions).
   count as this witness.
 - Label stays PARTIAL. OPEN gaps stay as stated above.
 Composition OPEN: `cited_risk_sharing_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.
+
+Backfill (1390–1394 round): `headline_witness` already
+present (applies `business_cycle_risk_sharing` by
+name); `headline_NEGATIVE` added — drops `hcycle`
+(`bustOutput < boomOutput`) in the same witness
+economy with `boomOutput := 30`, where the ownership
+entrepreneur payoff does not rise from bust to boom.
+Qualified `#print axioms` added. Label remains
+PARTIAL, not upgraded. Audit count corrected above.
+Not compiled in this round; no compile claim.

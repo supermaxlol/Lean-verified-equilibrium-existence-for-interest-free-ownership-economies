@@ -222,6 +222,58 @@ theorem aggregate_converges {G : Type*} [Fintype G] {β R : ℝ} (a₀ : G → �
     Tendsto (fun N : ℕ => ∑ h, aH R (a₀ h) N t) atTop (𝓝 (∑ h, a₀ h)) :=
   tendsto_finsetSum _ fun h _ => holdings_converge (a₀ h) hβ0 hβR hR1 t
 
+/-- Concrete witness for `horizon_optimal`, applied by name at
+`β = 1 / 2`, `R = 2`, price `P = 10`, labour income `y = 1`, initial
+ownership `a₀ = 0`, horizon `N = 0`, constant consumption plan
+`z = fun _ : ℕ => 1 / 10` and zero holdings `a = fun _ : ℕ => 0`:
+the plan's discounted log utility up to the horizon is at most that
+of the horizon plan. -/
+theorem horizon_optimal_witness :
+    ∑ t ∈ Finset.range (0 + 1), (1 / 2 : ℝ) ^ t *
+      (Real.log ((fun _ : ℕ => (1 / 10 : ℝ)) t) - Real.log (cH 10 2 1 0 0)) ≤ 0 :=
+  horizon_optimal (β := (1 / 2 : ℝ)) (R := 2) (P := 10) (y := 1) (a₀ := 0)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) 0 (fun _ : ℕ => (1 / 10 : ℝ)) (fun _ : ℕ => (0 : ℝ))
+    (fun t => by norm_num) (by norm_num) (fun t => by norm_num) (by norm_num)
+
+/-- NEGATIVE for `horizon_optimal`, dropping the single named
+hypothesis `haN` (`0 ≤ a N`). The model keeps the witness parameters
+`β = 1 / 2`, `R = 2`, `P = 10`, `y = 1`, `a₀ = 0`, `N = 0`, but the
+plan consumes `z = fun _ : ℕ => 10` financed by holdings
+`a = fun t : ℕ => -100 * 3 ^ t`. Every other hypothesis holds:
+consumption is positive and both budgets hold. Only `haN` fails, and
+the conclusion is false: the horizon plan consumes `1 / 10`, so the
+utility gap is `log 10 - log (1 / 10) > 0`. -/
+theorem horizon_optimal_NEGATIVE :
+    (∀ t : ℕ, 0 < (fun _ : ℕ => (10 : ℝ)) t) ∧
+    10 * (fun _ : ℕ => (10 : ℝ)) 0 + (fun t : ℕ => -100 * (3 : ℝ) ^ t) 0
+      ≤ 1 + 2 * 0 ∧
+    (∀ t : ℕ, 10 * (fun _ : ℕ => (10 : ℝ)) (t + 1)
+      + (fun t : ℕ => -100 * (3 : ℝ) ^ t) (t + 1)
+      ≤ 1 + 2 * (fun t : ℕ => -100 * (3 : ℝ) ^ t) t) ∧
+    ¬ (0 : ℝ) ≤ (fun t : ℕ => -100 * (3 : ℝ) ^ t) 0 ∧
+    ¬ ∑ t ∈ Finset.range (0 + 1), (1 / 2 : ℝ) ^ t *
+      (Real.log ((fun _ : ℕ => (10 : ℝ)) t) - Real.log (cH 10 2 1 0 0)) ≤ 0 := by
+  refine ⟨fun t => by norm_num, by norm_num, fun t => ?_, by norm_num, ?_⟩
+  · have e : (3 : ℝ) ^ (t + 1) = 3 * (3 : ℝ) ^ t := by
+      rw [pow_succ]
+      ring
+    have h1 : (1 : ℝ) ≤ (3 : ℝ) ^ t := one_le_pow₀ (by norm_num)
+    show 10 * 10 + -100 * (3 : ℝ) ^ (t + 1) ≤ 1 + 2 * (-100 * (3 : ℝ) ^ t)
+    rw [e]
+    linarith
+  · have hcH : cH 10 2 1 0 0 = 1 / 10 := by
+      unfold cH kH
+      norm_num
+    simp only [zero_add, Finset.sum_range_one, pow_zero, one_mul]
+    show ¬ (Real.log (10 : ℝ) - Real.log (cH 10 2 1 0 0)) ≤ 0
+    rw [hcH]
+    have hlog10 : 0 < Real.log (10 : ℝ) := Real.log_pos (by norm_num)
+    have hlog110 : Real.log (1 / 10 : ℝ) < 0 :=
+      Real.log_neg (by norm_num) (by norm_num)
+    intro hle
+    linarith
+
 end HorizonConvergence
 
 end
@@ -243,3 +295,5 @@ end
 #print axioms HorizonConvergence.consumption_converges
 #print axioms HorizonConvergence.holdings_converge
 #print axioms HorizonConvergence.aggregate_converges
+#print axioms HorizonConvergence.horizon_optimal_witness
+#print axioms HorizonConvergence.horizon_optimal_NEGATIVE

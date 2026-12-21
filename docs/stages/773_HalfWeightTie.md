@@ -27,3 +27,23 @@ unique (658). On it, the undefeated rates form an interval and a tie rule such a
 
 ## Status
 PROVED (NEGATIVE result). `HalfWeightTie.lean` is Lean-clean: 0 errors, 0 `sorryAx`, 4 audited statements. Confirmed by the release CI build.
+
+## Witness / NEGATIVE backfill (check-first, this round)
+
+The module itself is the NEGATIVE for Stage 658 (`tie_needed`), but no
+concrete witness/NEGATIVE pair for its headline `interval_undefeated` was
+present in `formal/HalfWeightTie.lean`; added
+`HalfWeightTie.interval_undefeated_witness` (the rates `1/4` and `3/4` are
+distinct, in `[0, 1]`, and both undefeated, by `interval_undefeated`
+applied by name) and
+`HalfWeightTie.interval_undefeated_without_upper_NEGATIVE` (same households
+at `m = 1`, dropping the named hypothesis `hm2 : m ≤ 3/4`; the rival
+`x = 3/4` is weakly preferred by neither household, so `m = 1` is
+defeated), each with a qualified `#print axioms`. **Label mismatch
+flagged:** this note said NEGATIVE / PROVED (NEGATIVE result) while the
+module header said `Status: draft.`; the header has been aligned to
+`Status: PROVED (NEGATIVE result).` so header and note agree. Honest
+status of this round: the additions are **not compiled** (no local compile
+run) and the new axiom audits are **not in evidence** until a compile/CI
+verdict covers them; the compiled/audit evidence above is for the
+pre-existing declarations.

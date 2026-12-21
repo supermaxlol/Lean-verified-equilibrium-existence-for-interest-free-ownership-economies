@@ -1,5 +1,3 @@
-'PrivacyConstitution.humanReviewForAdverseDecisions1949_PARTIAL' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'PrivacyConstitution.humanReviewForAdverseDecisions1949_canonical_check_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PrivacyConstitution.nominal_review_NEGATIVE' depends on axioms: [propext, Quot.sound]
 'PrivacyConstitution.witness_1949' depends on axioms: [propext, Quot.sound]

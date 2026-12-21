@@ -62,7 +62,40 @@ theorem constraint_lowers_shares [Nonempty I] [DecidableEq I] (γ lam : ℝ) (β
   rw [other_share γ lam i0 i hi]
   exact unconstrained_above_floor γ lam β s hγ hl0 hl1 hβ hs hfix i
 
+/-- Concrete witness for `constraint_lowers_shares`, applied by name at
+two households (`Fin 2`), `γ = 1`, `λ = 0`, equal patience
+`fun _ => 1 / 2`, resting shares `![1 / 2, 1 / 2]`, saver `i0 = 0` and
+non-saver `i = 1`: the constrained share of household `1` (the floor
+`1 / 4`) is strictly below its unconstrained resting share `1 / 2`. -/
+theorem constraint_lowers_shares_witness :
+    issue 1 0 (fun k : Fin 2 => if k = 0 then (1 : ℝ) else 0) 1 <
+      (![1 / 2, 1 / 2] : Fin 2 → ℝ) 1 := by
+  have hs : Simplex (![1 / 2, 1 / 2] : Fin 2 → ℝ) :=
+    ⟨fun i => by fin_cases i <;> norm_num, by norm_num [Fin.sum_univ_two]⟩
+  have hfix : jointStep 1 0 (fun _ : Fin 2 => (1 / 2 : ℝ)) ![1 / 2, 1 / 2] =
+      ![1 / 2, 1 / 2] := by
+    funext i
+    fin_cases i <;> norm_num [jointStep, patienceStep, VotedOwnership.issue,
+      Fin.sum_univ_two, Fintype.card_fin]
+  exact constraint_lowers_shares (I := Fin 2) 1 0 (fun _ : Fin 2 => (1 / 2 : ℝ))
+    ![1 / 2, 1 / 2] (by norm_num) (by norm_num) (by norm_num)
+    (fun _ => by norm_num) hs hfix 0 1 (by norm_num)
+
+/-- NEGATIVE for `constraint_lowers_shares`, dropping the single named
+hypothesis `hl0` (`0 ≤ lam`) in the same model with `λ = -1` in place
+of `λ = 0`; `hγ`, `hl1`, `hβ`, `hs`, `hfix` and `hi` still hold, since
+at equal patience and equal shares the joint step still rests at
+`![1 / 2, 1 / 2]`. But the floor rises to
+`(1 - (-1)) * 1 / 2 / (1 + 1) = 1 / 2`, exactly the resting share, so
+the strict lowering fails. -/
+theorem constraint_lowers_shares_NEGATIVE :
+    ¬ issue 1 (-1) (fun k : Fin 2 => if k = 0 then (1 : ℝ) else 0) 1 <
+      (![1 / 2, 1 / 2] : Fin 2 → ℝ) 1 := by
+  norm_num [VotedOwnership.issue, Fintype.card_fin]
+
 end ConstraintLowersShares
 
 #print axioms ConstraintLowersShares.unconstrained_above_floor
 #print axioms ConstraintLowersShares.constraint_lowers_shares
+#print axioms ConstraintLowersShares.constraint_lowers_shares_witness
+#print axioms ConstraintLowersShares.constraint_lowers_shares_NEGATIVE

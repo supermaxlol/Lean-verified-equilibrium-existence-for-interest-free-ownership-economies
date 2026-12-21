@@ -163,7 +163,7 @@ theorem dividend_equilibrium [Nonempty I] {μ φ κ : I → ℝ} {A α δ lam β
         rw [hks] at hid
         simp only [K]
         linear_combination (-L) * hid
-      issue := rfl
+      issue := (EnterpriseInvest.eq_issueRate_iff _ _ _ _ hδ1 hK).1 rfl
       shares := by rw [gamma_star δ K hδ1 hK]; exact hxf
       simplex := hxs }, fun i => ?_, fun _ => rfl, hR⟩
   show (r - δ) * x i * k / μ i * L = (r - δ) * (x i * (L * k)) / μ i
@@ -185,6 +185,53 @@ theorem no_labour_without_mass_NEGATIVE :
   rw [hsupply] at hfix
   linarith
 
+/-- Witness (Stage 1107): `dividend_equilibrium` applied by name. One
+type with mass `1`, leisure weight `1` and saving fraction `1`;
+`A = 1`, `α = δ = β = 1 / 2`, `lam = 0`, so the patient saving share
+is `sstar (1 / 2) (1 / 2) (1 / 2) = 1 / 6`. The stationary state has
+dividend income, hours at the stated rule, and `β (1 - δ + r) = 1`. -/
+theorem witness_dividend_equilibrium :
+    ∃ K L w r γ : ℝ, ∃ ℓ x m : Fin 1 → ℝ,
+      IsStationary (fun _ => (1 : ℝ)) m (fun _ => (1 : ℝ)) (fun _ => (1 : ℝ))
+        1 (1 / 2) (LabourConverge.sstar (1 / 2) (1 / 2) (1 / 2)) (1 / 2) 0
+        K L w r γ ℓ x ∧
+      (∀ i, m i = (r - 1 / 2) * (x i * K) / 1) ∧
+      (∀ i, ℓ i = lopt w (m i) 1) ∧
+      (1 / 2 : ℝ) * (1 - 1 / 2 + r) = 1 ∧
+      LabourConverge.sstar (1 / 2 : ℝ) (1 / 2) (1 / 2) = 1 / 6 := by
+  obtain ⟨K, L, w, r, γ, ℓ, x, m, hS, hm, hℓ, hβe⟩ :=
+    dividend_equilibrium (I := Fin 1) (μ := fun _ => (1 : ℝ))
+      (φ := fun _ => (1 : ℝ)) (κ := fun _ => (1 : ℝ)) (A := (1 : ℝ))
+      (α := (1 / 2 : ℝ)) (δ := (1 / 2 : ℝ)) (lam := (0 : ℝ)) (β := (1 / 2 : ℝ))
+      (fun _ => by show (0 : ℝ) < 1; norm_num)
+      (fun _ => by show (0 : ℝ) < 1; norm_num)
+      (fun _ => by show (0 : ℝ) < 1; norm_num)
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  exact ⟨K, L, w, r, γ, ℓ, x, m, hS, hm, hℓ, hβe, by
+    unfold LabourConverge.sstar; norm_num⟩
+
+/-- NEGATIVE (Stage 1107): dropping the single named hypothesis `hμ`
+(positive masses) in the same model as `witness_dividend_equilibrium`,
+with mass `0` instead of `1` and every other parameter unchanged.
+Clearing then forces `L = 0`, contradicting `L_pos`, so even the
+stationary, hours and Euler part of the conclusion of
+`dividend_equilibrium` fails. -/
+theorem dividend_equilibrium_NEGATIVE :
+    ¬ (∀ i : Fin 1, 0 < (fun _ => (0 : ℝ)) i) ∧
+      ¬ ∃ K L w r γ : ℝ, ∃ ℓ x m : Fin 1 → ℝ,
+        IsStationary (fun _ => (0 : ℝ)) m (fun _ => (1 : ℝ)) (fun _ => (1 : ℝ))
+          1 (1 / 2) (LabourConverge.sstar (1 / 2) (1 / 2) (1 / 2)) (1 / 2) 0
+          K L w r γ ℓ x ∧
+        (∀ i, ℓ i = lopt w (m i) 1) ∧
+        (1 / 2 : ℝ) * (1 - 1 / 2 + r) = 1 := by
+  refine ⟨by simp, ?_⟩
+  rintro ⟨_K, L, _w, _r, _γ, _ℓ, _x, _m, S, -, -⟩
+  have hclear := S.clear
+  have hL := S.L_pos
+  simp at hclear
+  linarith
+
 end DividendHours
 
 #print axioms DividendHours.no_labour_without_mass_NEGATIVE
@@ -194,3 +241,5 @@ end DividendHours
 #print axioms DividendHours.labour_fixed
 #print axioms DividendHours.output_scale
 #print axioms DividendHours.dividend_equilibrium
+#print axioms DividendHours.witness_dividend_equilibrium
+#print axioms DividendHours.dividend_equilibrium_NEGATIVE

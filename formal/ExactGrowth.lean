@@ -224,6 +224,71 @@ theorem cycle_rate [Nonempty Hh] {E : Economy Sx J Hh} {π : Sx → ℝ} (hcom :
     (total_pos (hS 0)) (fun t => rate_pos hβ0 e0 (ω t)) (path_exact hcom hβ e0 hS hst)
     (frequency ω (fun s => Real.log (rate E β q0 X0 s)) hf)
 
+/-- Witness for `long_run_grows`: totals `A T = 2 ^ T` from the constant
+factor `r t = 2`, so the average of `log r` is constantly `log 2 > 0`
+(for `T ≥ 1`). Every hypothesis is checked and `long_run_grows` is
+applied. -/
+theorem long_run_grows_witness :
+    0 < (fun T : ℕ => (2 : ℝ) ^ T) 0 ∧
+      (∀ t : ℕ, 0 < (fun _ : ℕ => (2 : ℝ)) t) ∧
+      (∀ T : ℕ, (fun T : ℕ => (2 : ℝ) ^ T) T
+        = (fun T : ℕ => (2 : ℝ) ^ T) 0
+          * ∏ t ∈ Finset.range T, (fun _ : ℕ => (2 : ℝ)) t) ∧
+      0 < Real.log 2 ∧
+      Tendsto (fun T : ℕ =>
+        (∑ t ∈ Finset.range T, Real.log ((fun _ : ℕ => (2 : ℝ)) t)) / (T : ℝ))
+        atTop (𝓝 (Real.log 2)) ∧
+      Tendsto (fun T : ℕ => (2 : ℝ) ^ T) atTop atTop := by
+  have hA : ∀ T : ℕ, (fun T : ℕ => (2 : ℝ) ^ T) T
+      = (fun T : ℕ => (2 : ℝ) ^ T) 0
+        * ∏ t ∈ Finset.range T, (fun _ : ℕ => (2 : ℝ)) t := fun T => by
+    simp [Finset.prod_const]
+  have hg : Tendsto (fun T : ℕ =>
+      (∑ t ∈ Finset.range T, Real.log ((fun _ : ℕ => (2 : ℝ)) t)) / (T : ℝ))
+      atTop (𝓝 (Real.log 2)) := by
+    refine tendsto_const_nhds.congr' ?_
+    filter_upwards [eventually_ge_atTop 1] with T hT
+    have hT' : (T : ℝ) ≠ 0 := by exact_mod_cast (by omega : T ≠ 0)
+    simp only [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
+    rw [mul_div_cancel_left₀ _ hT']
+  exact ⟨by norm_num, fun _ => by norm_num, hA, Real.log_pos (by norm_num), hg,
+    long_run_grows (by norm_num) (fun _ => by norm_num) hA
+      (Real.log_pos (by norm_num)) hg⟩
+
+/-- NEGATIVE for `long_run_grows`: totals `A T = (1 / 2) ^ T` from the
+constant factor `r t = 1 / 2`, so the average of `log r` is constantly
+`log (1 / 2)`. Every hypothesis except the named `hg0` (`0 < g`) holds:
+`log (1 / 2) < 0`. The growth conclusion fails, since `A T ≤ 1 < 2`
+for every `T`. -/
+theorem long_run_grows_NEGATIVE :
+    0 < (fun T : ℕ => (1 / 2 : ℝ) ^ T) 0 ∧
+      (∀ t : ℕ, 0 < (fun _ : ℕ => (1 / 2 : ℝ)) t) ∧
+      (∀ T : ℕ, (fun T : ℕ => (1 / 2 : ℝ) ^ T) T
+        = (fun T : ℕ => (1 / 2 : ℝ) ^ T) 0
+          * ∏ t ∈ Finset.range T, (fun _ : ℕ => (1 / 2 : ℝ)) t) ∧
+      ¬ 0 < Real.log (1 / 2) ∧
+      Tendsto (fun T : ℕ =>
+        (∑ t ∈ Finset.range T, Real.log ((fun _ : ℕ => (1 / 2 : ℝ)) t)) / (T : ℝ))
+        atTop (𝓝 (Real.log (1 / 2))) ∧
+      ¬ Tendsto (fun T : ℕ => (1 / 2 : ℝ) ^ T) atTop atTop := by
+  have hA : ∀ T : ℕ, (fun T : ℕ => (1 / 2 : ℝ) ^ T) T
+      = (fun T : ℕ => (1 / 2 : ℝ) ^ T) 0
+        * ∏ t ∈ Finset.range T, (fun _ : ℕ => (1 / 2 : ℝ)) t := fun T => by
+    simp [Finset.prod_const]
+  have hg : Tendsto (fun T : ℕ =>
+      (∑ t ∈ Finset.range T, Real.log ((fun _ : ℕ => (1 / 2 : ℝ)) t)) / (T : ℝ))
+      atTop (𝓝 (Real.log (1 / 2))) := by
+    refine tendsto_const_nhds.congr' ?_
+    filter_upwards [eventually_ge_atTop 1] with T hT
+    have hT' : (T : ℝ) ≠ 0 := by exact_mod_cast (by omega : T ≠ 0)
+    simp only [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
+    rw [mul_div_cancel_left₀ _ hT']
+  refine ⟨by norm_num, fun _ => by norm_num, hA,
+    not_lt.2 (Real.log_neg (by norm_num) (by norm_num)).le, hg, fun h => ?_⟩
+  obtain ⟨T, hT⟩ := (h.eventually_ge_atTop 2).exists
+  have hle : (1 / 2 : ℝ) ^ T ≤ 1 := pow_le_one₀ (by norm_num) (by norm_num)
+  linarith
+
 end ExactGrowth
 
 end
@@ -238,3 +303,5 @@ end
 #print axioms ExactGrowth.long_run_grows
 #print axioms ExactGrowth.long_run_shrinks
 #print axioms ExactGrowth.cycle_rate
+#print axioms ExactGrowth.long_run_grows_witness
+#print axioms ExactGrowth.long_run_grows_NEGATIVE

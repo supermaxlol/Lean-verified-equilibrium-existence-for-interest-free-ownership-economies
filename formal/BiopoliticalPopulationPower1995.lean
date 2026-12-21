@@ -37,8 +37,7 @@ single-condition improvement does not guarantee capability.
 **Status: PARTIAL (conditional).** The arrangement ->
 conditions mapping and every empirical link are supplied /
 OPEN; material and normative validity are not established.
-Counts 0/2/10 unchanged. No repo edit, push, merge, CI or
-publish.
+Counts 0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace SocialTemporalPower
@@ -97,7 +96,7 @@ capability is 6, bound by education; raising education to 9
 raises capability to 7, bound next by living conditions;
 the supplied arrangement maps to the canonical conditions;
 the herd claim is recognised throughout. -/
-theorem biopoliticalPopulationPower1995_PARTIAL :
+theorem biopoliticalPopulationPower1995_canonical_check_PARTIAL :
     CapabilityIndex canonicalConditions = 6 ∧
       CapabilityIndex ⟨8, 9, 7⟩ = 7 ∧
       conditionsOf canonicalArrangement = canonicalConditions ∧
@@ -115,9 +114,9 @@ theorem witness_1995 :
       ¬ Attended canonicalAgenda Issue.herdHealth ∧
       NormAccepted canonicalNorms
         Conduct.cooperativeOwnership :=
-  ⟨biopoliticalPopulationPower1995_PARTIAL.1, by decide,
-    agendaAttentionPower1993_PARTIAL.2.2.1,
-    culturalNormativePower1994_PARTIAL.1⟩
+  ⟨biopoliticalPopulationPower1995_canonical_check_PARTIAL.1, by decide,
+    agendaAttentionPower1993_canonical_check_PARTIAL.2.2.1,
+    culturalNormativePower1994_canonical_check_PARTIAL.1⟩
 
 /-- NEGATIVE (Test B, dropped hypothesis named): drop the
 education improvement and raise health alone -- capability
@@ -139,9 +138,21 @@ theorem biopolitical_not_supplied_hollow :
       CapabilityIndex ⟨8, 6, 7⟩ ≠ CapabilityIndex ⟨8, 9, 7⟩ :=
   ⟨by decide, by decide, by decide⟩
 
+/-- General headline (Stage 1995, hollow-headline fix): quantified
+statement proved by applying the in-file general lemma. The closed
+canonical conjunction is retained as `biopoliticalPopulationPower1995_canonical_check_PARTIAL`;
+canonical values and composition legs stay there. PARTIAL: the
+general statement is narrower than the canonical conjunction. -/
+theorem biopoliticalPopulationPower1995_PARTIAL {s t : PopulationConditions}
+    (hh : s.health ≤ t.health) (he : s.education ≤ t.education)
+    (hl : s.living ≤ t.living) :
+    CapabilityIndex s ≤ CapabilityIndex t :=
+  capability_mono hh he hl
+
 end SocialTemporalPower
 
 #print axioms SocialTemporalPower.capability_mono
+#print axioms SocialTemporalPower.biopoliticalPopulationPower1995_canonical_check_PARTIAL
 #print axioms SocialTemporalPower.biopoliticalPopulationPower1995_PARTIAL
 #print axioms SocialTemporalPower.witness_1995
 #print axioms SocialTemporalPower.biopolitical_leg_drop_NEGATIVE

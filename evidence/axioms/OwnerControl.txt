@@ -2,3 +2,5 @@
 'OwnerControl.no_stake_no_vote' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OwnerControl.wants_risk_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OwnerControl.majority_controls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnerControl.share_vote_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnerControl.share_vote_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

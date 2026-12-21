@@ -34,3 +34,17 @@ converges for the economy at hand. That is proved for finite states (258) and fo
   covered by 258. (The log case is verified directly; 744/746 handle shocks with log.)
 - Strict concavity. Ideal points may form an interval, and the median uses any selection, which 755 already allows.
 - Non-convex feasible sets, such as indivisible project sizes.
+
+## Witness / NEGATIVE backfill (check-first, this round)
+No witness/NEGATIVE pair was present in `formal/BellmanConcave.lean`; added
+`BellmanConcave.loop_rate_concave_witness` (one state, probability `1`,
+`u = 0`, `W x = -(x ^ 2)`, `β = 1 / 2`, `p = q = p' = 0`, `q' = 1`;
+`loop_rate_concave` applied by name) and
+`BellmanConcave.loop_rate_concave_without_discount_NEGATIVE` (same model with
+`β = -1`, dropping the named hypothesis `hβ : 0 ≤ β`; the loop value is
+`λ ↦ λ ^ 2`, not concave on `[0, 1]`), each with a qualified
+`#print axioms`. Note label PROVED aligns with the module header
+(Status: PROVED); no mismatch.
+Honest status of this round: the additions are **not compiled** (no local
+compile run) and the new axiom audits are **not in evidence** until a
+compile/CI verdict covers them.

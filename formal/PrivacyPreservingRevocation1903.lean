@@ -37,7 +37,7 @@ NEGATIVE. No superseded index
 draft for 1903: 0 keep as-is.
 
 **Status: PARTIAL (conditional crypto).** Counts 0/2/10
-unchanged. No repo edit, push, merge or publish.
+unchanged. Merged to main; not a tagged release.
 -/
 
 namespace PrivateEligibility
@@ -145,7 +145,7 @@ theorem revocation_not_supplied_hollow :
 established locally from a snapshot, revoked and stale cases
 rejected, and no per-presentation issuer exposure in the
 interface. -/
-theorem privacyPreservingRevocation1903_PARTIAL :
+theorem privacyPreservingRevocation1903_canonical_check_PARTIAL :
     checkStatus 10 witnessSnapshot witnessCred = true ∧
     checkStatus 10 witnessSnapshot { witnessCred with id := 8 }
       = false ∧
@@ -262,7 +262,7 @@ theorem status_validity_bridge_not_supplied_hollow :
 #print axioms PrivateEligibility.witness_1903_waveI_bridge
 #print axioms PrivateEligibility.status_validity_bridge_drop_NEGATIVE
 #print axioms PrivateEligibility.status_validity_bridge_not_supplied_hollow
-#print axioms PrivateEligibility.privacyPreservingRevocation1903_PARTIAL
+#print axioms PrivateEligibility.privacyPreservingRevocation1903_canonical_check_PARTIAL
 #print axioms PrivateEligibility.revocation_drop_NEGATIVE
 #print axioms PrivateEligibility.witness_1903
 

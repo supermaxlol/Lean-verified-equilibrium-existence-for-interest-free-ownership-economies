@@ -390,6 +390,30 @@ theorem reversed_class_values_NEGATIVE :
   · intro i
     by_cases hi : i = 1 <;> simp [hi]
 
+/-- Concrete witness: two operators with costs `1` and `2`, dispatch
+`3` each, price `5`, reference marginal cost `3`, served total `6`.
+Applies `rents_decompose` by name. -/
+theorem witness1166_rents_decompose :
+    totalRent (fun j : Fin 2 => (j.val : ℝ) + 1) 5 (fun _ => (3 : ℝ)) =
+      premium 3 5 6 +
+        infraRent (fun j : Fin 2 => (j.val : ℝ) + 1) 3 (fun _ => (3 : ℝ)) :=
+  rents_decompose (J := Fin 2) (c := fun j : Fin 2 => (j.val : ℝ) + 1)
+    (x := fun _ => (3 : ℝ)) (p := 5) (lam := 3) (D := 6)
+    (by norm_num [Fin.sum_univ_two])
+
+/-- NEGATIVE dropping the named hypothesis `hxD`
+(`∑ j, x j = D`): same costs, dispatch, price and reference
+marginal cost, but served total claimed as `10` instead of `6`.
+Total rent is `21`; premium plus infra-marginal rent is `29`. -/
+theorem negative1166_dropping_hxD :
+    (¬ ∑ j : Fin 2, (fun _ => (3 : ℝ)) j = 10) ∧
+    ¬ totalRent (fun j : Fin 2 => (j.val : ℝ) + 1) 5 (fun _ => (3 : ℝ)) =
+      premium 3 5 10 +
+        infraRent (fun j : Fin 2 => (j.val : ℝ) + 1) 3 (fun _ => (3 : ℝ)) := by
+  refine ⟨by norm_num [Fin.sum_univ_two], by
+    norm_num [totalRent, premium, infraRent,
+      ComputeOperatorEntryExit.rent, Fin.sum_univ_two]⟩
+
 end ComputeCompetitionWelfare
 
 #print axioms ComputeCompetitionWelfare.rents_decompose
@@ -404,3 +428,5 @@ end ComputeCompetitionWelfare
 #print axioms ComputeCompetitionWelfare.scarcity_rent_survives_entry
 #print axioms ComputeCompetitionWelfare.competition_not_viability
 #print axioms ComputeCompetitionWelfare.reversed_class_values_NEGATIVE
+#print axioms ComputeCompetitionWelfare.witness1166_rents_decompose
+#print axioms ComputeCompetitionWelfare.negative1166_dropping_hxD

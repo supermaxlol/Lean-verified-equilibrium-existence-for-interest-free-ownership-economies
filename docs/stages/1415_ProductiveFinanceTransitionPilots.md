@@ -15,7 +15,7 @@ wealth at shares summing to one
 250); settled-total distribution returns the total, settlement
 waterfall bound (`DynamicSettlement.distribution_total`,
 `waterfall_total`, 1104) — grep-verified in `formal/`.
-stage integrated in v2.32 only; integrated in v2.32, no repo edits or commits.
+stage integrated in v2.32 only; integrated in v2.32.
 Neighbours 1410–1414, 1416 prose-cited only, not imported.
 **No pilot in hand and none claimed; pilot feasibility,
 participant welfare, legal enforceability, Shariah compliance

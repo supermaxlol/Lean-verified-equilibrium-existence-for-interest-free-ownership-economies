@@ -172,13 +172,11 @@ theorem error_bound_drop_NEGATIVE :
 end MeasurementErrorIdentification
 
 #print axioms MeasurementErrorIdentification.bounded_error_interval
-#print axioms
-  MeasurementErrorIdentification.same_observed_truths_within_two_eps
+#print axioms MeasurementErrorIdentification.same_observed_truths_within_two_eps
 #print axioms MeasurementErrorIdentification.observable_ranges_leg
 #print axioms MeasurementErrorIdentification.dataset_accounting_leg
 #print axioms MeasurementErrorIdentification.provenance_acceptance_leg
-#print axioms
-  MeasurementErrorIdentification.same_observed_distinct_truths_NEGATIVE
+#print axioms MeasurementErrorIdentification.same_observed_distinct_truths_NEGATIVE
 #print axioms MeasurementErrorIdentification.provenance_rejection_NEGATIVE
 #print axioms MeasurementErrorIdentification.witness_concrete
 #print axioms MeasurementErrorIdentification.error_bound_drop_NEGATIVE

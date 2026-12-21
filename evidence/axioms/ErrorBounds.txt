@@ -1,3 +1,5 @@
 'ErrorBounds.a_posteriori' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ErrorBounds.a_priori' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ErrorBounds.steps_suffice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErrorBounds.witness_a_posteriori' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErrorBounds.a_posteriori_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

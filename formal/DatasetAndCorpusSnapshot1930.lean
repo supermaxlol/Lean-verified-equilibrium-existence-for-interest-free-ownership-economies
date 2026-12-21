@@ -16,8 +16,8 @@ member. Inclusion is not authentication and not truth: an
 unauthenticated item can be a snapshot member (NEGATIVE). Corpus
 curation, completeness and real inclusion-proof succinctness OPEN.
 
-**Status: PARTIAL.** Counts 0/2/10 unchanged. No repo edit, push,
-merge, CI or publish.
+**Status: PARTIAL.** Counts 0/2/10 unchanged. Merged to main;
+not a tagged release.
 -/
 
 namespace VerifiableAI
@@ -55,7 +55,7 @@ def fabricatedSource : SourceItem :=
 commitment, A and B are members, the fabricated source is not, and
 a version bump or an added item changes the commitment -- the
 committed state is a specific corpus state, not a moving target. -/
-theorem datasetAndCorpusSnapshot1930_PARTIAL :
+theorem datasetAndCorpusSnapshot1930_canonical_check_PARTIAL :
     verifySnapshotOpening (snapshotCommitment canonicalSnapshot)
         canonicalSnapshot = true ∧
     canonicalSourceA ∈ canonicalSnapshot.items ∧
@@ -105,7 +105,7 @@ theorem snapshot_not_supplied_hollow :
       encodeSnapshot { canonicalSnapshot with items := [] } := by
   decide
 
-#print axioms VerifiableAI.datasetAndCorpusSnapshot1930_PARTIAL
+#print axioms VerifiableAI.datasetAndCorpusSnapshot1930_canonical_check_PARTIAL
 #print axioms VerifiableAI.snapshot_inclusion_not_authentication_NEGATIVE
 #print axioms VerifiableAI.witness_1930
 

@@ -4,3 +4,5 @@
 'TransitionPath.log_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TransitionPath.fixed_point' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TransitionPath.converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransitionPath.converges_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransitionPath.converges_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

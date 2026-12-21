@@ -8,4 +8,9 @@
 'OperatorSupplyAttainability.heterogeneous_interval_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OperatorSupplyAttainability.slack_not_entry_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OperatorSupplyAttainability.unit_cost_pos_condition' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OperatorSupplyAttainability.heterogeneous_interval_exact_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatorSupplyAttainability.heterogeneous_interval_exact_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperatorSupplyAttainability.heterogeneous_interval_hcap_necessary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

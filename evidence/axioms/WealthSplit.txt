@@ -1,3 +1,5 @@
 'WealthSplit.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WealthSplit.split_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WealthSplit.split_clears' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WealthSplit.split_optimal_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WealthSplit.split_optimal_hb_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -25,7 +25,7 @@ and no data or simulation number is presented as proved.
 Overlap audit (exact): material domains, essential-
 infrastructure access/exclusion, critical dependency and
 title-versus-effective-control are Stage 1976
-`materialPowerCapstone1976_PARTIAL` (composing 1969-1975),
+`materialPowerCapstone1976_canonical_check_PARTIAL` (composing 1969-1975),
 imported compiled and composed in the headline. This stage
 adds the case-study requirements layer (which dependencies a
 study must declare, including alternative routes) -- bridge,
@@ -34,8 +34,7 @@ not a second ownership, infrastructure or dependency system
 
 **Status: PARTIAL.** Conditional case implications proved
 in-model; real dependency structure and substitutability are
-OPEN. Counts 0/2/10 unchanged. No repo edit, push, merge, CI
-or publish.
+OPEN. Counts 0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace PowerEmpirical
@@ -98,7 +97,7 @@ theorem productiveInfrastructurePowerCaseStudy2038_PARTIAL :
       IdentifiedDesign canonicalDesign2035 = true := by
   obtain ⟨-, -, -, -, -, -, -, -, -, hCompute, hPlatform,
     hCritFin, hCritPlat, hTitle, hNoControl, hControl, -, -,
-    -⟩ := materialPowerCapstone1976_PARTIAL
+    -⟩ := materialPowerCapstone1976_canonical_check_PARTIAL
   exact ⟨rfl, hCompute, hPlatform, hCritFin, hCritPlat, hTitle,
     hNoControl, hControl,
     powerCausalIdentification2035_PARTIAL.1⟩

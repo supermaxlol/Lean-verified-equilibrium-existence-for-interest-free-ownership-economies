@@ -2,7 +2,7 @@
 
 Status: PARTIAL
 
-Lean 4.35 + Mathlib. 12 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
+Lean 4.35 + Mathlib. 14 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 ## Setting
 Goods form a finite set `S`. Prices range over a set `P` of unit vectors (`∑ p_s² = 1`) whose
@@ -25,3 +25,5 @@ This is the Sonnenschein–Mantel–Debreu negative result on a continuum of pri
 - Weak monotonicity only, not strict. No consumption-set (non-negativity) constraint on `endowment + trade`.
 - Boundedness of `Z` is assumed. On a compact `P` it follows from continuity, but that corollary is not stated.
 - Continuity of `u` is not proved.
+
+Four tests: `mantel_full_witness` constructs two goods, price set {![3/5, 4/5]} with epsilon 1/2, and constant excess demand ![4, -3] bounded by 4 and obeying Walras' law, satisfying every hypothesis, then applies `mantel_full`. `mantel_full_NEGATIVE` drops the named Walras hypothesis `hW` in the same model: excess demand ![1, 0] has value 3/5 at the price, and no budget-balanced trades can aggregate to it, so the conclusion fails. Composition: the module is Mathlib-only and does not import stages 296 or 300, so composition with earlier stages remains OPEN; inside the module `mantel_full` uses `decomposition`, `xd_budget` and `rationalize`. Hollow: the trades are constructed, not supplied; the weak-preference limit above stands, so PARTIAL stands. No statement changed.

@@ -16,7 +16,7 @@ the positive part; on the nonnegative values that 743 actually uses it is the or
       unique nonnegative solution of `B e = 1 + pm e B`.
 Not claimed: negative exponents (the power mean of a vector with a zero entry is 0 there, which Lean's `0 ^ r = 0`
 convention does not reproduce; a separate definition would be needed).
-Status: draft. -/
+Status: PROVED. -/
 noncomputable section
 open scoped BigOperators
 open Finset Filter Topology
@@ -176,6 +176,99 @@ theorem power_mean_limit (ha : ∀ e, 0 ≤ a e) (hπ : ∀ e x, 0 ≤ π e x) (
   exact MarkovHom.coeff_limit_hom (pm_mono ha hπ hr) (pm_hom hπ hr) h0 h1
     (fun e c hc => by rw [pm_const hπ1 hr e hc]; exact mul_le_mul_of_nonneg_right (hahi e) hc)
 
+/-- Witness: two states (`Fin 2`), discount factors `a ≡ 1 / 2`,
+transition weights `π e x = 1 / 2`, exponent `r = 1 / 2` (in the
+`0 < r < 1` range where Blackwell discounting fails), bound
+`ahi = 1 / 2`. `power_mean_limit` applied by name gives a nonnegative
+coefficient `Bs` solving `Bs e = 1 + pm a π r e Bs` in every state,
+unique among nonnegative solutions, with the root coefficients
+`MarkovCoeff.Bm (pm a π r) n` converging to `Bs`. -/
+theorem power_mean_limit_witness :
+    ∃ Bs : Fin 2 → ℝ,
+      (∀ e : Fin 2, Bs e = 1 + pm (fun _ : Fin 2 => (1 / 2 : ℝ))
+        (fun (_ : Fin 2) (_ : Fin 2) => (1 / 2 : ℝ)) (1 / 2 : ℝ) e Bs) ∧
+      0 ≤ Bs ∧
+      (∀ W : Fin 2 → ℝ,
+        (∀ e : Fin 2, W e = 1 + pm (fun _ : Fin 2 => (1 / 2 : ℝ))
+          (fun (_ : Fin 2) (_ : Fin 2) => (1 / 2 : ℝ)) (1 / 2 : ℝ) e W) →
+        0 ≤ W → W = Bs) ∧
+      Tendsto (fun n : ℕ => MarkovCoeff.Bm
+        (pm (fun _ : Fin 2 => (1 / 2 : ℝ))
+          (fun (_ : Fin 2) (_ : Fin 2) => (1 / 2 : ℝ)) (1 / 2 : ℝ)) n)
+        atTop (𝓝 Bs) :=
+  power_mean_limit (E := Fin 2) (a := fun _ : Fin 2 => (1 / 2 : ℝ))
+    (π := fun (_ : Fin 2) (_ : Fin 2) => (1 / 2 : ℝ)) (r := (1 / 2 : ℝ))
+    (ahi := (1 / 2 : ℝ))
+    (fun _ : Fin 2 => by show (0 : ℝ) ≤ 1 / 2; norm_num)
+    (fun (_ : Fin 2) (_ : Fin 2) => by show (0 : ℝ) ≤ 1 / 2; norm_num)
+    (fun _ : Fin 2 => by
+      show ∑ _x : Fin 2, (1 / 2 : ℝ) = 1
+      rw [Fin.sum_univ_two]
+      norm_num)
+    (by norm_num) (fun _ : Fin 2 => le_rfl) (by norm_num) (by norm_num)
+
+/-- NEGATIVE: the same two-state model with the same weights
+`π e x = 1 / 2` and exponent `r = 1 / 2`, but discount factors raised
+to `a ≡ 1` with bound `ahi = 1`, dropping the named hypothesis
+`h1 : ahi < 1` of `power_mean_limit` (the other hypotheses
+`0 ≤ a e`, `0 ≤ π e x`, `∑ x, π e x = 1`, `0 < r`, `a e ≤ ahi`,
+`0 ≤ ahi` are retained). No nonnegative coefficient solves
+`Bs e = 1 + pm a π r e Bs` in every state: both equations have the
+same right-hand side `1 + ((√(Bs 0) + √(Bs 1)) / 2) ^ 2`, so
+`Bs 0 = Bs 1`, the power mean then equals `Bs 0`, and
+`Bs 0 = 1 + Bs 0`. Hence the existence component of the conclusion
+of `power_mean_limit` fails without the discount bound. -/
+theorem power_mean_limit_without_discount_NEGATIVE :
+    (∀ e : Fin 2, 0 ≤ (fun _ : Fin 2 => (1 : ℝ)) e) ∧
+    (∀ (e x : Fin 2), 0 ≤ (fun (_ : Fin 2) (_ : Fin 2) => (1 / 2 : ℝ)) e x) ∧
+    (∀ e : Fin 2, ∑ x : Fin 2, (fun (_ : Fin 2) (_ : Fin 2) => (1 / 2 : ℝ)) e x = 1) ∧
+    (∀ e : Fin 2, (fun _ : Fin 2 => (1 : ℝ)) e ≤ 1) ∧
+    ¬ (1 : ℝ) < 1 ∧
+    ¬ ∃ Bs : Fin 2 → ℝ,
+      (∀ e : Fin 2, Bs e = 1 + pm (fun _ : Fin 2 => (1 : ℝ))
+        (fun (_ : Fin 2) (_ : Fin 2) => (1 / 2 : ℝ)) (1 / 2 : ℝ) e Bs) ∧ 0 ≤ Bs := by
+  refine ⟨fun _ : Fin 2 => by show (0 : ℝ) ≤ 1; norm_num,
+    fun (_ : Fin 2) (_ : Fin 2) => by show (0 : ℝ) ≤ 1 / 2; norm_num,
+    fun _ : Fin 2 => by
+      show ∑ _x : Fin 2, (1 / 2 : ℝ) = 1
+      rw [Fin.sum_univ_two]
+      norm_num,
+    fun _ : Fin 2 => le_rfl, by norm_num, ?_⟩
+  rintro ⟨Bs, hfix, hBs⟩
+  have hb0 : 0 ≤ Bs 0 := hBs 0
+  have hb1 : 0 ≤ Bs 1 := hBs 1
+  have hpm : ∀ e : Fin 2, pm (fun _ : Fin 2 => (1 : ℝ))
+        (fun (_ : Fin 2) (_ : Fin 2) => (1 / 2 : ℝ)) (1 / 2 : ℝ) e Bs =
+      ((Bs 0 ^ ((1 / 2 : ℝ)) + Bs 1 ^ ((1 / 2 : ℝ))) / 2) ^ 2 := by
+    intro _e
+    unfold pm
+    rw [Fin.sum_univ_two, max_eq_left hb0, max_eq_left hb1]
+    show (1 : ℝ) * ((1 / 2 : ℝ) * Bs 0 ^ ((1 / 2 : ℝ)) +
+        (1 / 2 : ℝ) * Bs 1 ^ ((1 / 2 : ℝ))) ^ (1 / (1 / 2 : ℝ)) =
+      ((Bs 0 ^ ((1 / 2 : ℝ)) + Bs 1 ^ ((1 / 2 : ℝ))) / 2) ^ 2
+    rw [show (1 : ℝ) / (1 / 2 : ℝ) = 2 by norm_num, Real.rpow_two]
+    ring
+  have hEq : Bs 0 = Bs 1 := by
+    have h0 := hfix 0
+    have h1 := hfix 1
+    rw [hpm 0] at h0
+    rw [hpm 1] at h1
+    linarith
+  have huv : Bs 0 ^ ((1 / 2 : ℝ)) = Bs 1 ^ ((1 / 2 : ℝ)) :=
+    congrArg (fun x : ℝ => x ^ ((1 / 2 : ℝ))) hEq
+  have hu2 : (Bs 0 ^ ((1 / 2 : ℝ))) ^ 2 = Bs 0 := by
+    rw [← Real.sqrt_eq_rpow]
+    exact Real.sq_sqrt hb0
+  have hsq : ((Bs 0 ^ ((1 / 2 : ℝ)) + Bs 1 ^ ((1 / 2 : ℝ))) / 2) ^ 2 = Bs 0 := by
+    rw [← huv]
+    have hring : ((Bs 0 ^ ((1 / 2 : ℝ)) + Bs 0 ^ ((1 / 2 : ℝ))) / 2) ^ 2 =
+        (Bs 0 ^ ((1 / 2 : ℝ))) ^ 2 := by ring
+    rw [hring]
+    exact hu2
+  have h0 := hfix 0
+  rw [hpm 0, hsq] at h0
+  linarith
+
 end PowerMeanHom
 
 end
@@ -185,3 +278,5 @@ end
 #print axioms PowerMeanHom.pm_const
 #print axioms PowerMeanHom.power_mean_limit
 #print axioms PowerMeanHom.pm_concave
+#print axioms PowerMeanHom.power_mean_limit_witness
+#print axioms PowerMeanHom.power_mean_limit_without_discount_NEGATIVE

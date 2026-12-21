@@ -1,3 +1,4 @@
+'InfiniteEquilibrium.InfEq.issue_eq_issueRate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InfiniteEquilibrium.iff_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InfiniteEquilibrium.path_infEq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InfiniteEquilibrium.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -8,3 +9,5 @@
 'InfiniteEquilibrium.converges' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InfiniteEquilibrium.ramsey_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InfiniteEquilibrium.horizon_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteEquilibrium.witness_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteEquilibrium.exists_unique_NEGATIVE_dropping_hx0' depends on axioms: [propext, Classical.choice, Quot.sound]

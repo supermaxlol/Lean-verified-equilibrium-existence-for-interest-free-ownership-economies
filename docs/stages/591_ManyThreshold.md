@@ -2,7 +2,7 @@
 
 Status: NEGATIVE
 
-File: [`formal/ManyThreshold.lean`](../../formal/ManyThreshold.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 12 clean audits, no sorryAx).
+File: [`formal/ManyThreshold.lean`](../../formal/ManyThreshold.lean). Status: previously **compiled** (full compile against the repository imports: 0 errors, no sorryAx); with the witness and NEGATIVE below there are now 14 `#print axioms` audits, pending a compile verdict for the two new declarations in this round.
 
 Label: **NEGATIVE**, under the assumptions below.
 
@@ -24,3 +24,25 @@ rstar is within 0.3% of the best one-leader trap threshold found numerically for
 
 So the local value is not the global boundary for n ≥ 3. Not claimed: the exact boundary in
 [1 + lam, rstar(1 − lam)], which is still OPEN.
+
+## Witness and NEGATIVE
+
+Witness: `power_not_equalise_rstar_witness`.
+Four households, `b = 1`, `lam = 1 / 2`, `r = 9 / 2`, leader `0`;
+`rstar (1 / 2) (mm (Fin 4)) = log 3 / log (9 / 7) ≤ 9 / 2` since
+`9 ≤ (9 / 7) ^ 9`, and `9 / 2` is strictly below the local value `5`.
+Every headline hypothesis (`hb`, `hl0`, `hl1`, `hn`, `hr`) is checked,
+and `power_not_equalise_rstar` is applied by name: some positive start
+keeps household `0`'s share away from `1 / 4` forever.
+
+NEGATIVE: `power_not_equalise_rstar_hr_drop_NEGATIVE`.
+The same model with `r = 0`, dropping the named hypothesis
+`hr : rstar lam (mm H) ≤ r` (which indeed fails, by `rstar_pos`);
+`hb`, `hl0`, `hl1` and `hn` are retained.
+At `r = 0` every share equalises (stage 589), so no positive start
+keeps household `0` away from `1 / 4`.
+
+Limits: the witness exercises the below-local-value region at one
+parameter point, with the failing start supplied by the headline; the
+NEGATIVE is at `r = 0`, far below `rstar`, so it does not show
+sharpness of the threshold or locate the exact boundary.

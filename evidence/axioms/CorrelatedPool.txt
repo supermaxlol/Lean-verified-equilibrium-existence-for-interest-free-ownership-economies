@@ -7,3 +7,5 @@
 'CorrelatedPool.perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CorrelatedPool.share_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CorrelatedPool.example_100' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorrelatedPool.witness_share_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorrelatedPool.floor_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

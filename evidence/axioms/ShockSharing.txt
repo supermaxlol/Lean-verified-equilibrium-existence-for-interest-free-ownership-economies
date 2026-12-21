@@ -5,3 +5,5 @@
 'ShockSharing.small_loss_all_on_entrepreneur' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ShockSharing.debt_wipeout' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ShockSharing.equity_survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShockSharing.debt_shifts_to_entrepreneur_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShockSharing.debt_shifts_to_entrepreneur_without_loss_bound_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

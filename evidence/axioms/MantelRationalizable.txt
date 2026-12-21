@@ -5,3 +5,5 @@
 'Mantel.util_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Mantel.decompose_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Mantel.mantel_rationalizable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mantel.witness_mantel_rationalizable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mantel.mantel_rationalizable_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

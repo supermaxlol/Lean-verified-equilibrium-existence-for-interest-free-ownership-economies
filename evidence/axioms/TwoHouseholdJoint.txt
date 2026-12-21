@@ -13,3 +13,5 @@
 'TwoHouseholdJoint.limit_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TwoHouseholdJoint.path_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TwoHouseholdJoint.path_converges_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoHouseholdJoint.path_converges_unique_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoHouseholdJoint.path_converges_unique_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

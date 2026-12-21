@@ -34,3 +34,24 @@ as a reserve. In period `t`, `c_t ≥ 0` is the inflow to the fund and `L_t,h �
   depends on when everyone files, and that game is not solved here.
 - The inflow `c` is taken as given. It is not tied to the loop's endogenous contributions in a single combined
   statement.
+
+## Witness / NEGATIVE backfill (check-first, this round)
+
+No concrete witness/NEGATIVE pair was present in
+`formal/DelayedClaims.lean`; added
+`DelayedClaims.full_filing_best_witness` (fund `F = 3`, others
+file `O = 1`, dispute-cost share `φ = 1/2`, allowed claim `ℓ = 2`,
+filing `x = 1`: net payment `1/2 ≤ 1`, by `full_filing_best`
+applied by name) and
+`DelayedClaims.full_filing_best_without_phi_le_one_NEGATIVE`
+(same `F`, `O`, `ℓ`, `x` with `φ = 2`, dropping the named
+hypothesis `hφ : φ ≤ 1`; net payments are then `-1` and `-2`, so
+the conclusion fails), each with a qualified `#print axioms`.
+**Label mismatch flagged:** this note said PARTIAL while the
+module header carried no status label; the header has been
+aligned to `Status: PARTIAL.` so header and note agree (strategic
+timing above stays OPEN). Honest status of this round: the
+additions are **not compiled** (no local compile run) and the new
+axiom audits are **not in evidence** until a compile/CI verdict
+covers them; the compiled/audit evidence above is for the
+pre-existing declarations.

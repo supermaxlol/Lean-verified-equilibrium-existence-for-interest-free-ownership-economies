@@ -105,7 +105,10 @@ the 1317 draft type is not imported — originals only
 
 ## Priority 1 and 3 audit
 
-Label before and after: PARTIAL.
+Label before and after: PARTIAL (formal header and this note agree).
+Declarations: 15, each with qualified `#print axioms` (count
+checked, unchanged). Not compiled in this round; CI compiles
+the integrated library.
 
 Witness. `intertemporal_witness` already applies `intertemporal_budget_and_tvc` at the concrete linked path.
 

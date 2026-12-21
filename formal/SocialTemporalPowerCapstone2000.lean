@@ -39,12 +39,39 @@ and its headline composed as this capstone's final
 conjunct; no interface proposition stands in for it, and no
 1993-1999 statement changed.
 
+Canonical-composition ledger (capstones compose only
+`canonical_check` PARTIAL until components are true general):
+legs now taken from general headlines applied at the canonical
+objects -- 1993 agenda power, attended financing and excluded
+herd health (`AgendaAttentionPower1993_PARTIAL`), 1994
+norm-accepted cooperation and norm-sanctioned distress sale
+(`CulturalNormativePower1994_PARTIAL`), and 1999
+voluntary keeping and imposed selling
+(`agencyAndPreferenceFormation1999_PARTIAL`). Remaining
+canonical components, because the general headline assumes
+rather than concludes them or does not state them: 1995
+capability index 6 (general headline is monotonicity only);
+1996 can-wait, must-sell and price equality (general headline
+assumes price, waiting and forced sale); 1997 next-generation
+opportunities 14 and 7 (general headline is persistence /
+monotonicity only); 1998 counterpower of the canonical
+coalition (general headline concludes counterpower of an
+enlarged coalition at the same threshold, so reaching the
+three-member threshold-3 canonical coalition would require a
+two-member sub-coalition already meeting threshold 3, which
+its hypothesis forbids -- conclusion does not match); and
+the whole Stage 1992 institutional
+capstone final conjunct (`institutionalPowerCapstone1992_PARTIAL`
+is itself a canonical composition with no general headline).
+The capstone headline is therefore renamed
+`socialTemporalPowerCapstone2000_canonical_check_PARTIAL`;
+its statement is unchanged and not weakened.
+
 **Status: PARTIAL (conditional).** Integration proved
 in-model; material magnitude, normative legitimacy,
 empirical adequacy (including every biopolitical pathway
 link, Stage 1995) are OPEN. Counts 0 closed-conditional
-/ 2 NEGATIVE-bounded / 10 PARTIAL unchanged. No repo edit,
-push, merge, CI or publish.
+/ 2 NEGATIVE-bounded / 10 PARTIAL unchanged. Merged to main; not a tagged release.
 -/
 
 namespace SocialTemporalPower
@@ -85,10 +112,21 @@ theorem institutional_capstone1992_bridge_witness :
     EnforceableContract canonicalMatrix canonicalFacilities
         canonicalContract ∧
       CoalitionCovers canonicalMatrix canonicalHolders ∧
-      AgendaPower canonicalAgenda :=
-  ⟨institutional_capstone1992_composed.1,
-    institutional_capstone1992_composed.2.2.2.1,
-    agendaAttentionPower1993_PARTIAL.1⟩
+      AgendaPower canonicalAgenda := by
+  have h1993 := AgendaAttentionPower1993_PARTIAL
+    canonicalAgenda
+    [Issue.financingAccess, Issue.ruleAmendment]
+    Issue.herdHealth ⟨by decide, by decide⟩
+    (by
+      intro i hi
+      simp only [List.mem_cons, List.not_mem_nil,
+        or_false] at hi
+      cases hi with
+      | inl h => exact h.symm ▸ (by decide)
+      | inr h => exact h.symm ▸ (by decide))
+    (by decide) rfl (by decide)
+  exact ⟨institutional_capstone1992_composed.1,
+    institutional_capstone1992_composed.2.2.2.1, h1993.1⟩
 
 /-- Bridge NEGATIVE (Test B, dropped hypotheses named:
 facility, agenda slot). Same model: no facility, no
@@ -115,11 +153,13 @@ theorem institutional_capstone1992_bridge_hollow :
     agenda_not_supplied_hollow.1,
     agenda_not_supplied_hollow.2.1⟩
 
-/-- Headline (PARTIAL as a stage, proved in-model): the full
+/-- Headline, canonical check (PARTIAL as a stage, proved
+in-model; general-headline legs and remaining canonical
+components are listed in the module ledger above): the full
 social/temporal-power profile on one path, each leg the
 headline of its stage, composed without identification
 between legs. -/
-theorem socialTemporalPowerCapstone2000_PARTIAL :
+theorem socialTemporalPowerCapstone2000_canonical_check_PARTIAL :
     AgendaPower canonicalAgenda ∧
       ¬ Attended canonicalAgenda Issue.herdHealth ∧
       NormAccepted canonicalNorms
@@ -136,20 +176,36 @@ theorem socialTemporalPowerCapstone2000_PARTIAL :
         ChoiceOption.keepHerd ∧
       ImposedChoice [ChoiceOption.sellHerd]
         ChoiceOption.sellHerd ∧
-      InstitutionalCapstone1992Headline :=
-  ⟨agendaAttentionPower1993_PARTIAL.1,
-    agendaAttentionPower1993_PARTIAL.2.2.1,
-    culturalNormativePower1994_PARTIAL.1,
-    culturalNormativePower1994_PARTIAL.2.1,
-    biopoliticalPopulationPower1995_PARTIAL.1,
-    temporalOptionSettingPower1996_PARTIAL.2.1,
-    temporalOptionSettingPower1996_PARTIAL.2.2.1,
-    temporalOptionSettingPower1996_PARTIAL.1,
-    socialReproductionMechanisms1997_PARTIAL.2.2.2.1,
-    socialReproductionMechanisms1997_PARTIAL.2.2.2.2.1,
-    collectiveActionAndCounterpower1998_PARTIAL.1,
-    agencyAndPreferenceFormation1999_PARTIAL.1,
-    agencyAndPreferenceFormation1999_PARTIAL.2.1,
+      InstitutionalCapstone1992Headline := by
+  have h1993 := AgendaAttentionPower1993_PARTIAL
+    canonicalAgenda
+    [Issue.financingAccess, Issue.ruleAmendment]
+    Issue.herdHealth ⟨by decide, by decide⟩
+    (by
+      intro i hi
+      simp only [List.mem_cons, List.not_mem_nil,
+        or_false] at hi
+      cases hi with
+      | inl h => exact h.symm ▸ (by decide)
+      | inr h => exact h.symm ▸ (by decide))
+    (by decide) rfl (by decide)
+  have h1994 := CulturalNormativePower1994_PARTIAL
+    canonicalNorms Conduct.cooperativeOwnership
+    Conduct.distressSale canonicalNorms_coherent
+    (by decide) (by decide)
+  have h1999 := agencyAndPreferenceFormation1999_PARTIAL
+    canonicalPreferences ChoiceOption.keepHerd
+    ChoiceOption.sellHerd fullFeasible (by decide)
+    (by decide) (by decide)
+  exact ⟨h1993.1, h1993.2.2.1, h1994.1, h1994.2.2.1,
+    biopoliticalPopulationPower1995_canonical_check_PARTIAL.1,
+    temporalOptionSettingPower1996_canonical_check_PARTIAL.2.1,
+    temporalOptionSettingPower1996_canonical_check_PARTIAL.2.2.1,
+    temporalOptionSettingPower1996_canonical_check_PARTIAL.1,
+    socialReproductionMechanisms1997_canonical_check_PARTIAL.2.2.2.1,
+    socialReproductionMechanisms1997_canonical_check_PARTIAL.2.2.2.2.1,
+    collectiveActionAndCounterpower1998_canonical_check_PARTIAL.1,
+    h1999.1, h1999.2.1,
     institutional_capstone1992_composed⟩
 
 /-- Witness (Test A): the canonical farmer end-to-end --
@@ -166,13 +222,32 @@ theorem witness_2000 :
       CanWait reserveHousehold 3 ∧
       Counterpower canonicalCoalition ∧
       VoluntaryChoice canonicalPreferences fullFeasible
-        ChoiceOption.keepHerd :=
-  ⟨witness_1817.1, contractualLegalPower1985_PARTIAL.1,
-    agendaAttentionPower1993_PARTIAL.2.1,
-    culturalNormativePower1994_PARTIAL.1,
-    temporalOptionSettingPower1996_PARTIAL.2.1,
-    collectiveActionAndCounterpower1998_PARTIAL.1,
-    agencyAndPreferenceFormation1999_PARTIAL.1⟩
+        ChoiceOption.keepHerd := by
+  have h1993 := AgendaAttentionPower1993_PARTIAL
+    canonicalAgenda
+    [Issue.financingAccess, Issue.ruleAmendment]
+    Issue.herdHealth ⟨by decide, by decide⟩
+    (by
+      intro i hi
+      simp only [List.mem_cons, List.not_mem_nil,
+        or_false] at hi
+      cases hi with
+      | inl h => exact h.symm ▸ (by decide)
+      | inr h => exact h.symm ▸ (by decide))
+    (by decide) rfl (by decide)
+  have h1994 := CulturalNormativePower1994_PARTIAL
+    canonicalNorms Conduct.cooperativeOwnership
+    Conduct.distressSale canonicalNorms_coherent
+    (by decide) (by decide)
+  have h1999 := agencyAndPreferenceFormation1999_PARTIAL
+    canonicalPreferences ChoiceOption.keepHerd
+    ChoiceOption.sellHerd fullFeasible (by decide)
+    (by decide) (by decide)
+  exact ⟨witness_1817.1, contractualLegalPower1985_PARTIAL.1,
+    h1993.2.1 Issue.financingAccess (by decide), h1994.1,
+    temporalOptionSettingPower1996_canonical_check_PARTIAL.2.1,
+    collectiveActionAndCounterpower1998_canonical_check_PARTIAL.1,
+    h1999.1⟩
 
 /-- NEGATIVE (Test B, dropped hypotheses named per leg):
 slot dropped, endorsement dropped, education improvement
@@ -233,7 +308,7 @@ end SocialTemporalPower
 #print axioms SocialTemporalPower.institutional_capstone1992_bridge_witness
 #print axioms SocialTemporalPower.institutional_capstone1992_bridge_NEGATIVE
 #print axioms SocialTemporalPower.institutional_capstone1992_bridge_hollow
-#print axioms SocialTemporalPower.socialTemporalPowerCapstone2000_PARTIAL
+#print axioms SocialTemporalPower.socialTemporalPowerCapstone2000_canonical_check_PARTIAL
 #print axioms SocialTemporalPower.witness_2000
 #print axioms SocialTemporalPower.social_temporal_leg_drop_NEGATIVE
 #print axioms SocialTemporalPower.social_temporal_capstone_not_supplied_hollow

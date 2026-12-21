@@ -1,3 +1,9 @@
+'ComparativeStaticsRevaluation.witness_binding_response_backfill' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComparativeStaticsRevaluation.negative_binding_response_without_hbind_backfill' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'ComparativeStaticsRevaluation.response' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComparativeStaticsRevaluation.capacity_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComparativeStaticsRevaluation.investment_mono_revaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -8,6 +14,8 @@
 'ComparativeStaticsRevaluation.quantitiesAtLand' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComparativeStaticsRevaluation.observable_rate_response' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComparativeStaticsRevaluation.revaluation_prediction' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComparativeStaticsRevaluation.null_consistent_with_nonbinding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComparativeStaticsRevaluation.null_consistent_with_nonbinding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'ComparativeStaticsRevaluation.null_not_confirmation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComparativeStaticsRevaluation.revaluation_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

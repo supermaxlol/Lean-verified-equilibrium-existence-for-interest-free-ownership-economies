@@ -18,7 +18,8 @@ A pooling equilibrium with trade is a price `p > 0` with `Sel p` nonempty and
 
 Together with Stage 760 (`g (1 − f) ≤ 1` gives no trade) this settles existence of a pooling resale
 price for every value of `g (1 − f)`. Not claimed: smaller equilibria are not ruled out (there can be
-several); feeding resale proceeds back into household financing; separating mechanisms. -/
+several); feeding resale proceeds back into household financing; separating mechanisms.
+Status: PROVED. -/
 noncomputable section
 open scoped BigOperators
 open Finset Classical
@@ -175,9 +176,67 @@ theorem resale_path (U : ℕ → Finset ι) (hU : ∀ t, (U t).Nonempty) (w v : 
   funext t
   exact le_antisymm ((hP t).2 _ (hQ t).1).2 ((hQ t).2 _ (hP t).1)
 
+
+/-- Witness: one unit (`ι = Unit`, `U = {()}`) with weight and
+quality `1`, friction `f = 0` and buyer value `g = 2`, so
+`g * (1 - f) = 2 > 1`. `exists_largest` applied by name gives a
+largest pooling equilibrium with trade, showing its hypotheses
+are satisfiable. -/
+theorem exists_largest_witness :
+    ∃ p : ℝ, IsEq ({()} : Finset Unit) (fun _ : Unit => (1 : ℝ))
+        (fun _ : Unit => (1 : ℝ)) 0 2 p ∧
+      ∀ p' : ℝ, IsEq ({()} : Finset Unit) (fun _ : Unit => (1 : ℝ))
+          (fun _ : Unit => (1 : ℝ)) 0 2 p' →
+        Sel ({()} : Finset Unit) (fun _ : Unit => (1 : ℝ)) 0 p' ⊆
+          Sel ({()} : Finset Unit) (fun _ : Unit => (1 : ℝ)) 0 p ∧ p' ≤ p :=
+  exists_largest (U := ({()} : Finset Unit)) (w := fun _ : Unit => (1 : ℝ))
+    (v := fun _ : Unit => (1 : ℝ)) (f := (0 : ℝ)) (g := (2 : ℝ))
+    (Finset.singleton_nonempty ()) (fun _ _ => one_pos) (fun _ _ => one_pos)
+    (by norm_num) (by norm_num)
+
+/-- NEGATIVE: the same one-unit model (weight and quality `1`,
+friction `f = 0`, retaining `hU`, `hw`, `hv` and `hg : 0 < g`)
+with buyer value `g = 1 / 2`, dropping the named hypothesis
+`hgf : 1 < g * (1 - f)` of `exists_largest`. No pooling
+equilibrium with trade exists: an offered unit forces price
+`p > 1`, while clearing at `g = 1 / 2` forces `p = 1 / 2` on the
+positive offered weight, so the existence conclusion fails. -/
+theorem exists_largest_without_gains_NEGATIVE :
+    ({()} : Finset Unit).Nonempty ∧
+    (∀ k ∈ ({()} : Finset Unit), 0 < (fun _ : Unit => (1 : ℝ)) k) ∧
+    (∀ k ∈ ({()} : Finset Unit), 0 < (fun _ : Unit => (1 : ℝ)) k) ∧
+    (0 : ℝ) < 1 / 2 ∧ ¬ (1 : ℝ) < (1 / 2) * (1 - 0) ∧
+    ¬ ∃ p : ℝ, IsEq ({()} : Finset Unit) (fun _ : Unit => (1 : ℝ))
+        (fun _ : Unit => (1 : ℝ)) 0 (1 / 2) p ∧
+      ∀ p' : ℝ, IsEq ({()} : Finset Unit) (fun _ : Unit => (1 : ℝ))
+          (fun _ : Unit => (1 : ℝ)) 0 (1 / 2) p' →
+        Sel ({()} : Finset Unit) (fun _ : Unit => (1 : ℝ)) 0 p' ⊆
+          Sel ({()} : Finset Unit) (fun _ : Unit => (1 : ℝ)) 0 p ∧ p' ≤ p := by
+  refine ⟨Finset.singleton_nonempty (), fun _ _ => one_pos,
+    fun _ _ => one_pos, by norm_num, by norm_num, ?_⟩
+  rintro ⟨p, ⟨-, hne, hclr⟩, -⟩
+  have hne' := hne
+  obtain ⟨k, hk⟩ := hne'
+  have hp1 : (1 : ℝ) < p := by
+    have h2 := (Finset.mem_filter.1 hk).2
+    simpa using h2
+  have hSpos : (0 : ℝ) <
+      ∑ k ∈ Sel ({()} : Finset Unit) (fun _ : Unit => (1 : ℝ)) 0 p,
+        (fun _ : Unit => (1 : ℝ)) k :=
+    Finset.sum_pos (fun _ _ => one_pos) hne
+  have heq : (∑ k ∈ Sel ({()} : Finset Unit) (fun _ : Unit => (1 : ℝ)) 0 p,
+        (fun _ : Unit => (1 : ℝ)) k) =
+      ∑ k ∈ Sel ({()} : Finset Unit) (fun _ : Unit => (1 : ℝ)) 0 p,
+        (fun _ : Unit => (1 : ℝ)) k * (fun _ : Unit => (1 : ℝ)) k :=
+    Finset.sum_congr rfl fun _ _ => (mul_one (1 : ℝ)).symm
+  rw [← heq] at hclr
+  nlinarith [mul_pos (sub_pos.2 hp1) hSpos]
+
 end LemonsActive
 
 end
 
 #print axioms LemonsActive.exists_largest
 #print axioms LemonsActive.resale_path
+#print axioms LemonsActive.exists_largest_witness
+#print axioms LemonsActive.exists_largest_without_gains_NEGATIVE

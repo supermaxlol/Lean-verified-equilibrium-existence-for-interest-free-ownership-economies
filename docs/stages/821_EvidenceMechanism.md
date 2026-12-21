@@ -1,8 +1,8 @@
 # Stage 821 — EvidenceMechanism (one evidence test sets verification, the penalty, accepted claims and reliability)
 
-Status: PROVED
+Status: PROVED (the formal header carries no explicit status label — mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim)
 
-File: [`formal/EvidenceMechanism.lean`](../../formal/EvidenceMechanism.lean) (8 theorems; imports DerivedReliability, ClaimsIncentive). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 8 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
+File: [`formal/EvidenceMechanism.lean`](../../formal/EvidenceMechanism.lean) (10 theorems; imports DerivedReliability, ClaimsIncentive). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for all declarations including the two new ones, but their audit output is not in evidence.
 
 ## Setting
 
@@ -20,6 +20,8 @@ technology is the linear family `α(σ) = a(1 − σ)` (false accept), `β(σ) =
 - **(iv) `fl_linear`, `best_test`.** The 804 floor numerator `π(1 − β(σ))d − α(σ)(1 − π)w` is linear in `σ`; over
   `[σ₀, 1]` it is largest at `σ* = 1` if its slope is non-negative, else at `σ₀`.
 - **(v) `evidence_equilibrium`.** At `σ*` all of these hold together.
+
+- **Witness/NEGATIVE (backfill).** `evidence_equilibrium_witness` applies `evidence_equilibrium` by name at `π = 1/2`, `d = 2`, `w = 2`, `a = b = 1/2`, `B = 2`, `k = 1`, `m = 3`. `evidence_equilibrium_NEGATIVE` drops the named hypothesis `hB` in the same model (`B = -4`): `s0 (1/2) (-4) 1 = 5/3` while the best test is `σs = 1`, so `s0 a B k ≤ σs` fails.
 
 ## Not claimed
 

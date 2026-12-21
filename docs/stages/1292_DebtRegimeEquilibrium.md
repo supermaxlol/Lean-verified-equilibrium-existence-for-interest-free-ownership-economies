@@ -100,3 +100,21 @@ by qualified name or type).
 Status: PARTIAL. The headline is a supplied, projection, consistency or bridge bundle where the name now says so.
 It is not a derivation of the supplied objects.
 Deriving those objects at one tuple, or proving the sharp form where a margin form is used, is OPEN.
+
+## Backfill audit (witness / NEGATIVE pair)
+
+Check-first: the witness side was already present in strict
+form — `debt_regime_witness` applies
+`debt_equilibrium_from_supplied_parts` by name at the
+witness path. The existing NEGATIVEs
+(`debt_without_cap_unbounded`, `rate_above_return_no_debt`)
+do not exhibit a same-model failure from dropping one named
+hypothesis of that headline, so one NEGATIVE was added:
+`debt_path_without_cap_NEGATIVE`. Same witness debt,
+holdings and net borrowing at terms identical to
+`witnessTerms` except cap `1 / 8` in place of `1`: every
+other `DebtPathValid` field holds, the named `debt_cap`
+field fails at date `1` (stock `1 / 4`), so `hpath` cannot
+be supplied and the overlay headline does not apply.
+Additions only; status remains **PARTIAL**, cleared rate
+still open, no label upgrade.

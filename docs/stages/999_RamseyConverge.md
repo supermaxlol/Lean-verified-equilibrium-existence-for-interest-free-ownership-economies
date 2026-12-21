@@ -1,6 +1,6 @@
 # Stage 999: RamseyConverge (convergence to the stationary stock from below and from above)
 
-File: [`formal/RamseyConverge.lean`](../../formal/RamseyConverge.lean) (24 audited declarations; imports Mathlib, `TransitionPath`, `EulerDirection`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/RamseyConverge.lean`](../../formal/RamseyConverge.lean) (26 audited declarations; imports Mathlib, `TransitionPath`, `EulerDirection`). Not compiled in this backfill round; no CI verdict in evidence.
 
 Result: **PARTIAL.** The general convergence theorem is proved for any policy with the
 properties below. Those properties are proved for the optimal policy only with `δ = 1` and
@@ -54,3 +54,16 @@ policy from concavity of `f` and supermodularity of the Bellman objective, needs
 equation for the unbounded log problem, which is not formalised. Convergence of an Euler path
 from a given `K_0` with `δ < 1` (the saddle path) and convergence for other utility functions
 are also open.
+
+## Backfill audit
+
+Witness: `log_converge_below_witness` applies `log_converge_below` by
+name at `α = 1 / 2`, `A = 4`, `β = 1 / 2`, `K0 = 1 / 4`, where the
+stationary stock is `1`, so the path rises monotonically, stays at or
+below `1`, and tends to `1`. NEGATIVE: `log_converge_below_NEGATIVE`
+drops the single named hypothesis `hK0s` (starting at or below the
+stationary stock) in the same model; starting at `K0 = 4` the path is
+already above the stationary stock at date `0`, so the conclusion
+fails without `hK0s`.
+Label: PARTIAL, aligned with the formal header, not upgraded. Not
+compiled in this backfill round; no CI verdict in evidence.

@@ -5,6 +5,16 @@
 'ComputeTechnologyMarkovShocks.stationary_mean_depreciation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeTechnologyMarkovShocks.frontier_shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeTechnologyMarkovShocks.output_shares_statewise' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComputeTechnologyMarkovShocks.mean_depreciation_insufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComputeTechnologyMarkovShocks.reserve_not_insurance_statewise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeTechnologyMarkovShocks.mean_depreciation_insufficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComputeTechnologyMarkovShocks.reserve_not_insurance_statewise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'ComputeTechnologyMarkovShocks.degenerate_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeTechnologyMarkovShocks.witness_output_shares_statewise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComputeTechnologyMarkovShocks.output_shares_statewise_NEGATIVE_dropping_hK' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

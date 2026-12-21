@@ -32,7 +32,7 @@ the plan's six-component trace; separation material of the superseded
 **Status: PARTIAL.** Gate semantics and trace completeness are proved
 in-model for this evaluation function. Other gates, gate networks
 (Phase C) and appeal handling (Phase D) are not established.
-Counts 0/2/10 unchanged. No publish/merge.
+Counts 0/2/10 unchanged.
 -/
 
 namespace InstitutionalAccessControl

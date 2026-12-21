@@ -2,3 +2,5 @@
 'StochasticInfinite.greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StochasticInfinite.policy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StochasticInfinite.greedy_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticInfinite.greedy_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticInfinite.greedy_without_probability_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

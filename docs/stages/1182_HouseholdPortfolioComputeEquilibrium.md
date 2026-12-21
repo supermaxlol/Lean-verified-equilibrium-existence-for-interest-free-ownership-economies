@@ -52,6 +52,13 @@ split.
   `s ∈ (0, 1)` is strictly suboptimal whenever returns differ; loss
   is return gap times misallocated saving, signed both ways.
 
+- `portfolio_optimal_witness`: headline applied by name at
+  `A = K = L = C = 1`, `α = 1 / 4`, `γ = 1 / 2`, `δ = δc = 1 / 4`,
+  `p = 1 / 4`, `q = 1`, funds `2`; both returns equal `1` and both
+  sides of the iff are inhabited.
+- `portfolio_optimal_NEGATIVE_dropping_hF` (NEGATIVE): same equalised
+  returns with funds `0`; only `hF` fails and the iff fails.
+
 ## Not claimed
 
 Claim price formation (Stage 1207), risk (Wave 5), borrowing
@@ -68,3 +75,5 @@ supplied explicitly on citations with section-implicit parameters
 `dividends_by_share`, `replacement_funded_iff`,
 `replacement_funded_in_long_run`). Manifest, lakefile and axiom-log
 entries follow CI confirmation.
+
+Backfill witness/NEGATIVE added in this pass, not compiled locally; CI is the verdict. Audited `#print axioms` count for this module: 11 → 13. Status remains PARTIAL.

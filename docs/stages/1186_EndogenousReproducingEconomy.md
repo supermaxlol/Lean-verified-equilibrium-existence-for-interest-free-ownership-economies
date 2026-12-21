@@ -2,10 +2,12 @@
 
 **Label: PARTIAL** as a model (Cobb-Douglas, deterministic, conditional
 parameter region, unit-labour normalisation, supplied consistency rows
-below), complete against the acceptance table subject to the supplied
-and deferred rows scored explicitly. In that order. This is the target
-stopping point: the first complete endogenous reproducing economy.
-Stages 1187–1246 are extensions, not prerequisites.
+below), scored against the acceptance table below, where several rows are
+supplied. The headline takes the no-borrowing wealth and wedge vectors
+and the complementary-slackness condition as inputs and returns them
+by `rfl`. Only the aggregates are derived. It is not a complete
+endogenous reproducing economy: labour aggregate, claim price and the
+ownership distribution are supplied.
 
 ## What is proved
 
@@ -44,6 +46,10 @@ wedge, complementary slackness).
 - `regressions`: full depreciation / log / `γ = 0` predecessor forms
   (1184); `γ = 0` recovers Stage 1131 capital, `C = 0` with `γ > 0`
   does not recover the two-factor economy (1176).
+- `witness_endogenous_reproduction`: headline applied by name at the
+  worked-example parameters, tuple `K = 8`, `C = 4`, `Kc = 4`.
+- `endogenous_reproduction_NEGATIVE_dropping_hx` (NEGATIVE): shares
+  summing to `2` admit no `ReproducingEconomy`; only `hx` dropped.
 
 ## Acceptance-test scoring
 
@@ -53,8 +59,8 @@ wedge, complementary slackness).
 | Capital reproduction, both stocks, partial δ | proved | 1184 `reproduction_exact_wave4`; zero shortfall (1150) |
 | Endogenous households: saving | proved | 1177 Euler/policy, in `Wave4Eq.euler` |
 | Endogenous households: compute demand | proved | 1178 CRRA optimality, `Wave4Eq.crra` |
-| Endogenous households: labour | proved, aggregate supplied | 1179 chosen hours; hours aggregating to `L = 1` supplied to 1184 |
-| Endogenous households: portfolio allocation | proved | 1182 return equalisation + interior optimum |
+| Endogenous households: labour | PARTIAL: hours chosen in 1179, but the aggregate `L = 1` is supplied | 1179 chosen hours; hours aggregating to `L = 1` supplied to 1184 |
+| Endogenous households: portfolio allocation | PARTIAL: proved at predecessor level only | 1182 return equalisation + interior optimum; the headline returns `wealth` and `wedge` as supplied (by `rfl`), so no portfolio is derived inside the tuple |
 | Endogenous households: worker saving feedback | proved (dated), not bound into stationary tuple | 1180 `saving_feedback`, `worker_policy` |
 | No-borrowing KKT in equilibrium | **supplied binding, boundary cited** | wealth/wedge/complementary-slackness fields; single-agent KKT is 1180, equilibrium coexistence is Stage 1183 `kkt_of_supplied_clearing` (integrated), NEGATIVE leg cited as `no_borrowing_boundary`; binding 1183's plans to the stationary tuple remains supplied |
 | Endogenous firms: compute input demand | proved | 1169 firm-optimal demand in clearing |
@@ -134,8 +140,24 @@ explicitly on section-implicit citations throughout. Manifest, lakefile
 and axiom-log entries follow CI confirmation; freeze as release after
 joint compile, axiom audit and fresh full build.
 
-Witness status: worked example applies `endogenous_reproduction` at explicit parameters. It is a headline witness for the supplied-consistency assembly.
+Witness status: `worked_example_wave4` is a concrete example at
+explicit parameters, but it applies Stage 1184's `stationary_exists`
+directly, not the headline. Backfill therefore adds
+`witness_endogenous_reproduction`, which applies
+`endogenous_reproduction` by name at the same explicit parameters
+(tuple `K = 8`, `C = 4`, `Kc = 4`), and
+`endogenous_reproduction_NEGATIVE_dropping_hx`, which drops only the
+named hypothesis `hx : VotedOwnership.Simplex x` (shares
+`x = fun _ => 1` over `Bool`, patience `βi = fun _ => 1 / 3` so
+aggregate patience is still `2 / 3`); no `ReproducingEconomy` exists
+at those shares. Declaration count is now 11 theorems, each with
+`#print axioms`. Label PARTIAL matches the formal header. Backfill
+additions were not compiled in this round and no CI verdict for them
+is in evidence; qualified `#print axioms` lines are present, but
+their audit output is not in evidence.
 
 ## Batch F hollow audit
 
-PARTIAL assembly. Wealth and wedge are supplied KKT data, returned by equality, not derived from Stage 1183 plans at these prices. Distribution, hours and price consistency are supplied. Worked example applies the headline at concrete parameters. Equal unequal-patience shares in that example are a supplied one-date tuple, not an invariant distribution.
+PARTIAL assembly. Wealth and wedge are supplied KKT data, returned by equality, not derived from Stage 1183 plans at these prices. Distribution, hours and price consistency are supplied. Worked example is at concrete parameters but applies Stage 1184's
+`stationary_exists`, not the headline; `witness_endogenous_reproduction`
+now applies the headline by name at the same parameters. Equal unequal-patience shares in that example are a supplied one-date tuple, not an invariant distribution.

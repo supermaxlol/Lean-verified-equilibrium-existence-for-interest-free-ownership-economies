@@ -60,6 +60,32 @@ theorem owners_last {c : I → ℝ} {σ : H → ℝ} {s : St H} (h : s.f < C c) 
     (wind c σ s).h i = s.h i := by
   simp only [wind, claims_first i h, add_zero]
 
+/-- Witness: claims `3, 4`, owner shares `1/4, 3/4`, household cash `1, 2`,
+firm cash `10`, expenses `1`; `wind_total` applies to the wind-down. -/
+theorem wind_total_witness :
+    ∃ (c : Fin 2 → ℝ) (σ : Fin 2 → ℝ) (s : Lifecycle.St (Fin 2)),
+      (∀ i, 0 ≤ c i) ∧ (∑ i, σ i = 1) ∧ 0 ≤ s.f ∧
+      Lifecycle.total (wind c σ s) = Lifecycle.total s := by
+  exact ⟨![3, 4], ![1 / 4, 3 / 4],
+    { h := ![1, 2], e := ![0, 0], f := 10, x := 1 },
+    fun i => by fin_cases i <;> norm_num,
+    by simp [Fin.sum_univ_two]; norm_num, by norm_num,
+    wind_total (fun i => by fin_cases i <;> norm_num)
+      (by simp [Fin.sum_univ_two]; norm_num) (by norm_num)⟩
+
+/-- NEGATIVE: dropping the named hypothesis `hσ` (shares sum to one) by
+giving both owners share `1` in the same wind-down, the total rises from
+`14` to `17`, so the conclusion of `wind_total` fails. -/
+theorem wind_total_NEGATIVE :
+    ∃ (c : Fin 2 → ℝ) (σ : Fin 2 → ℝ) (s : Lifecycle.St (Fin 2)),
+      (∀ i, 0 ≤ c i) ∧ ¬ (∑ i, σ i = 1) ∧ 0 ≤ s.f ∧
+      ¬ Lifecycle.total (wind c σ s) = Lifecycle.total s := by
+  refine ⟨![3, 4], ![1, 1],
+    { h := ![1, 2], e := ![0, 0], f := 10, x := 1 },
+    fun i => by fin_cases i <;> norm_num, ?_, by norm_num, ?_⟩ <;>
+    norm_num [Lifecycle.total, wind, Restructuring.own, Restructuring.pay,
+      Restructuring.frac, Restructuring.C, Restructuring.rest, Fin.sum_univ_two]
+
 end CycleLifecycle
 
 end
@@ -68,3 +94,5 @@ end
 #print axioms CycleLifecycle.wind_ok
 #print axioms CycleLifecycle.fail_total
 #print axioms CycleLifecycle.owners_last
+#print axioms CycleLifecycle.wind_total_witness
+#print axioms CycleLifecycle.wind_total_NEGATIVE

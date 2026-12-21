@@ -1,6 +1,6 @@
 # Stage 1138: HardwareObsolescenceShocks (hardware obsolescence, resale and reserves)
 
-File: [`formal/HardwareObsolescenceShocks.lean`](../../formal/HardwareObsolescenceShocks.lean) (10 audited declarations; imports `ComputeInvestment`, `ComputeDemandClearing`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/HardwareObsolescenceShocks.lean`](../../formal/HardwareObsolescenceShocks.lean) (12 audited declarations; imports `ComputeInvestment`, `ComputeDemandClearing`). The witness/NEGATIVE backfill below is not compiled in this round and has no CI verdict in evidence.
 
 Status: **PARTIAL**. Corollary bundle for a defined value, one known shock and constant parameters. No scrapping decision is proved.
 
@@ -15,6 +15,8 @@ Status: **PARTIAL**. Corollary bundle for a defined value, one known shock and c
 * `negative_running_value_at_zero_scrap` (NEGATIVE): when `c' < u` every period of running loses money, the unit is scrapped and its whole cost `q` is lost.
 * `loss_shared`, `demand_shock`: owners bear the loss, and a demand shortfall, in proportion to their shares, and nobody else does.
 * `reserve_not_insurance` (NEGATIVE): Stage 1125's replacement reserve keeps the quantity at `B` while the value of the stock still falls by `B(c - c')/(δh + ρ)`. A physical reserve does not cover obsolescence.
+
+* `capital_loss_witness`: witness applying `capital_loss` and `loss_pos` by name at `q = 10`, `u = 1`, `δh = 1`, `ρ = 1`, `c' = 11`, used value `5` below `q`; `loss_pos_NEGATIVE_dropping_hc` (NEGATIVE) is the same model at `c' = 25`, dropping the single named hypothesis `hc : c' < u + q * (δh + ρ)`: the value is `12`, not below `q`, so the loss conclusion fails. Backfill pair not compiled in this round; no CI verdict in evidence.
 
 **Built on.** Stage 1125 (`reserve_keeps`, `demand_loss_shared`, holding cost), Stage 1133 (`long_run_iff`), the ownership allocation identity of `EnergyComputeOwnership`, Stage 1073 replacement law (`CapacityReplacement.K`).
 

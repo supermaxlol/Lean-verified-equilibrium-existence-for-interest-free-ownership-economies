@@ -1,2 +1,4 @@
 'SelectionDrift.ratio_zero_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SelectionDrift.saver_wins_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionDrift.saver_wins_ae_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionDrift.saver_wins_ae_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

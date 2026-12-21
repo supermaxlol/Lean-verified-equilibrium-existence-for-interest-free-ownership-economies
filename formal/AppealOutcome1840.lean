@@ -32,7 +32,7 @@ Composition (exact): Stage 1838 `correction_resubmission_approves` /
 **Status: PARTIAL.** Outcome semantics proved in-model; which outcome
 a reviewer must reach on given grounds is Stage 1843's question, and
 enforcement of a reversal is not modelled. Counts 0/2/10 unchanged.
-No publish/merge/push.
+
 -/
 
 namespace InstitutionalAccessControl

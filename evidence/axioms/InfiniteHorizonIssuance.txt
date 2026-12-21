@@ -5,3 +5,5 @@
 'InfiniteHorizonIssuance.consumption_share' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InfiniteHorizonIssuance.share_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InfiniteHorizonIssuance.pro_rata_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteHorizonIssuance.witness_share_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteHorizonIssuance.share_converges_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -154,8 +154,7 @@ end NormalisationIdentification
 #print axioms NormalisationIdentification.normalised_sum_one
 #print axioms NormalisationIdentification.saveStep_normalised
 #print axioms NormalisationIdentification.normalised_unique_in_fibre
-#print axioms
-  NormalisationIdentification.normalisation_loses_level_NEGATIVE
+#print axioms NormalisationIdentification.normalisation_loses_level_NEGATIVE
 #print axioms NormalisationIdentification.witness_concrete
 
 #print axioms NormalisationIdentification.headline_witness

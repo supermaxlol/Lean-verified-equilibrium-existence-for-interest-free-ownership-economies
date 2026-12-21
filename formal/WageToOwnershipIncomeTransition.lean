@@ -228,7 +228,7 @@ end
 
 /-- Headline bridge (overlap audit reuse wiring): this stage's headline
 is wired to the existing `AutomationOwnership.income_tendsto`, used here as the proof;
-its hypotheses are supplied, not re-derived in this draft. -/
+its hypotheses are supplied, not re-derived in this module. -/
 theorem headline_bridge :
     ∀ {H : Type*} [Fintype H] (wsh θ : H → ℝ) (R : ℝ) (h : H),
   Filter.Tendsto (fun lam => AutomationOwnership.income wsh θ R lam h) (nhds 0) (nhds (θ h * R)) :=

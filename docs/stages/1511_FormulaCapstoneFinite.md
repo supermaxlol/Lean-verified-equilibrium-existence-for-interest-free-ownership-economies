@@ -12,11 +12,7 @@ V_{n+1} = V_n intersect Pre(V_n). This stage composes the landed base
 only: it imports existing formal modules and wires `bridge_headline` to a landed result; it does not redefine the canonical state,
 the viability kernel, the ESC layer or the organs.
 
-**Results.** The stage theorems below derive, in order, the stated
-quantities for this stage, their monotonicity or threshold form, a
-NEGATIVE showing the headline does not hold without its hypotheses,
-the headline assembly, and a concrete non-vacuity witness at stated
-numbers. The landed leg is used in the bridge headline, not re-derived.
+**Results.** The scalar theorems are proved as stated. `finite_assembly_buffer_necessary_NEGATIVE` drops one named hypothesis on the same model. It covers the scalar headline only. It is not a NEGATIVE for the bridge headline.
 
 **Supplied:** the finite-horizon buffer, detachment bound and kernel inclusion legs.
 **Derived:** their finite assembly and the NEGATIVE where one leg fails.

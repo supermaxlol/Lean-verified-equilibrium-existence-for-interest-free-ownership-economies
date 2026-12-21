@@ -335,6 +335,178 @@ theorem power_plans [DecidableEq J] (π : S → S → ℝ) (β p : ℝ) (Y : S �
     hπ hβ (fun s => (Real.rpow_pos_of_pos (hY s) _).le) hE hd0 hbud
     (fun s h => power_sg_nonneg p (c s h) (Y s) hp0 hp1 (hc s h) (hY s))).1
 
+
+/-- Non-vacuity witness for `hold_beats_every_plan`. One state, two assets:
+the tree pays dividend `2` and is priced at `2`, the second asset pays and
+costs `0`; discount `1 / 2`, marginal utility `1`, log felicity, consumption
+`2` (the dividend), portfolio `![1, 0]` (the tree, held). The Euler
+equation holds for both assets since price equals dividend at discount
+`1 / 2`. Every hypothesis holds and the headline is applied. -/
+theorem hold_beats_every_plan_witness :
+    (∀ (s s' : Fin 1), (0 : ℝ) ≤ (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) s s') ∧ (0 : ℝ) ≤ 1 / 2 ∧
+    (∀ s : Fin 1, (0 : ℝ) ≤ (fun (_ : Fin 1) => (1 : ℝ)) s) ∧
+    (∀ (j : Fin 2) (s : Fin 1), (fun (_ : Fin 1) => (1 : ℝ)) s
+        * (fun (j : Fin 2) (_ : Fin 1) => (![2, 0] : Fin 2 → ℝ) j) j s
+      = 1 / 2 * ∑ s' : Fin 1, (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) s s'
+          * ((fun (_ : Fin 1) => (1 : ℝ)) s'
+            * ((fun (j : Fin 2) (_ : Fin 1) => (![2, 0] : Fin 2 → ℝ) j) j s'
+              + (fun (j : Fin 2) (_ : Fin 1) => (![2, 0] : Fin 2 → ℝ) j) j s'))) ∧
+    (∀ s : Fin 1, (fun (j : Fin 2) (_ : Fin 1) => (![2, 0] : Fin 2 → ℝ) j) (0 : Fin 2) s
+      = (fun (_ : Fin 1) => (2 : ℝ)) s) ∧
+    (∀ (s : Fin 1) (h : List (Fin 1)), (fun (_ : Fin 1) (_ : List (Fin 1)) => (2 : ℝ)) s h
+        + ∑ j : Fin 2, (fun (j : Fin 2) (_ : Fin 1) => (![2, 0] : Fin 2 → ℝ) j) j s
+            * (fun (_ : Fin 1) (_ : List (Fin 1)) (j : Fin 2) => (![1, 0] : Fin 2 → ℝ) j) s h j
+      ≤ ∑ j : Fin 2, inc (fun (_ : Fin 1) (_ : List (Fin 1)) (j : Fin 2) => (![1, 0] : Fin 2 → ℝ) j)
+            (fun (j : Fin 2) => if j = (0 : Fin 2) then (1 : ℝ) else 0) s h j
+          * ((fun (j : Fin 2) (_ : Fin 1) => (![2, 0] : Fin 2 → ℝ) j) j s
+            + (fun (j : Fin 2) (_ : Fin 1) => (![2, 0] : Fin 2 → ℝ) j) j s)) ∧
+    (∀ (s : Fin 1) (h : List (Fin 1)), Real.log ((fun (_ : Fin 1) (_ : List (Fin 1)) => (2 : ℝ)) s h)
+      ≤ Real.log ((fun (_ : Fin 1) => (2 : ℝ)) s)
+        + (fun (_ : Fin 1) => (1 : ℝ)) s
+          * ((fun (_ : Fin 1) (_ : List (Fin 1)) => (2 : ℝ)) s h - (fun (_ : Fin 1) => (2 : ℝ)) s)) ∧
+    (∀ n : ℕ, ugap (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) (1 / 2) Real.log (fun (_ : Fin 1) => (2 : ℝ))
+        (fun (_ : Fin 1) (_ : List (Fin 1)) => (2 : ℝ)) n (0 : Fin 1) ([] : List (Fin 1))
+      ≤ - term (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) (1 / 2) (fun (_ : Fin 1) => (1 : ℝ))
+          (fun (j : Fin 2) (_ : Fin 1) => (![2, 0] : Fin 2 → ℝ) j)
+          (fun (j : Fin 2) (_ : Fin 1) => (![2, 0] : Fin 2 → ℝ) j)
+          (fun (j : Fin 2) => if j = (0 : Fin 2) then (1 : ℝ) else 0)
+          (fun (_ : Fin 1) (_ : List (Fin 1)) (j : Fin 2) => (![1, 0] : Fin 2 → ℝ) j)
+          (fun (j : Fin 2) => if j = (0 : Fin 2) then (1 : ℝ) else 0) n (0 : Fin 1) ([] : List (Fin 1))) ∧
+    ∀ G : ℝ, Tendsto (fun (n : ℕ) => ugap (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) (1 / 2) Real.log
+          (fun (_ : Fin 1) => (2 : ℝ)) (fun (_ : Fin 1) (_ : List (Fin 1)) => (2 : ℝ)) n (0 : Fin 1) ([] : List (Fin 1))) atTop (𝓝 G) →
+      Tendsto (fun (n : ℕ) => term (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) (1 / 2) (fun (_ : Fin 1) => (1 : ℝ))
+          (fun (j : Fin 2) (_ : Fin 1) => (![2, 0] : Fin 2 → ℝ) j)
+          (fun (j : Fin 2) (_ : Fin 1) => (![2, 0] : Fin 2 → ℝ) j)
+          (fun (j : Fin 2) => if j = (0 : Fin 2) then (1 : ℝ) else 0)
+          (fun (_ : Fin 1) (_ : List (Fin 1)) (j : Fin 2) => (![1, 0] : Fin 2 → ℝ) j)
+          (fun (j : Fin 2) => if j = (0 : Fin 2) then (1 : ℝ) else 0) n (0 : Fin 1) ([] : List (Fin 1))) atTop (𝓝 0) → G ≤ 0 := by
+  have hπ : ∀ (s s' : Fin 1), (0 : ℝ) ≤ (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) s s' := fun (s s' : Fin 1) => by
+    norm_num
+  have hmu : ∀ s : Fin 1, (0 : ℝ) ≤ (fun (_ : Fin 1) => (1 : ℝ)) s := fun (s : Fin 1) => by norm_num
+  have hE : ∀ (j : Fin 2) (s : Fin 1), (fun (_ : Fin 1) => (1 : ℝ)) s
+        * (fun (j : Fin 2) (_ : Fin 1) => (![2, 0] : Fin 2 → ℝ) j) j s
+      = 1 / 2 * ∑ s' : Fin 1, (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) s s'
+          * ((fun (_ : Fin 1) => (1 : ℝ)) s'
+            * ((fun (j : Fin 2) (_ : Fin 1) => (![2, 0] : Fin 2 → ℝ) j) j s'
+              + (fun (j : Fin 2) (_ : Fin 1) => (![2, 0] : Fin 2 → ℝ) j) j s')) := by
+    intro j s
+    fin_cases j <;> norm_num [Fin.sum_univ_one]
+  have hd0 : ∀ s : Fin 1, (fun (j : Fin 2) (_ : Fin 1) => (![2, 0] : Fin 2 → ℝ) j) (0 : Fin 2) s
+      = (fun (_ : Fin 1) => (2 : ℝ)) s := fun (s : Fin 1) => by simp
+  have hbud : ∀ (s : Fin 1) (h : List (Fin 1)), (fun (_ : Fin 1) (_ : List (Fin 1)) => (2 : ℝ)) s h
+        + ∑ j : Fin 2, (fun (j : Fin 2) (_ : Fin 1) => (![2, 0] : Fin 2 → ℝ) j) j s
+            * (fun (_ : Fin 1) (_ : List (Fin 1)) (j : Fin 2) => (![1, 0] : Fin 2 → ℝ) j) s h j
+      ≤ ∑ j : Fin 2, inc (fun (_ : Fin 1) (_ : List (Fin 1)) (j : Fin 2) => (![1, 0] : Fin 2 → ℝ) j)
+            (fun (j : Fin 2) => if j = (0 : Fin 2) then (1 : ℝ) else 0) s h j
+          * ((fun (j : Fin 2) (_ : Fin 1) => (![2, 0] : Fin 2 → ℝ) j) j s
+            + (fun (j : Fin 2) (_ : Fin 1) => (![2, 0] : Fin 2 → ℝ) j) j s) := by
+    intro s h
+    cases h <;> norm_num [inc, Fin.sum_univ_two]
+  have hsg : ∀ (s : Fin 1) (h : List (Fin 1)), Real.log ((fun (_ : Fin 1) (_ : List (Fin 1)) => (2 : ℝ)) s h)
+      ≤ Real.log ((fun (_ : Fin 1) => (2 : ℝ)) s)
+        + (fun (_ : Fin 1) => (1 : ℝ)) s
+          * ((fun (_ : Fin 1) (_ : List (Fin 1)) => (2 : ℝ)) s h - (fun (_ : Fin 1) => (2 : ℝ)) s) := by
+    intro s h
+    simp
+  have hmain := hold_beats_every_plan
+      (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) (1 / 2) Real.log
+      (fun (_ : Fin 1) => (1 : ℝ)) (fun (_ : Fin 1) => (2 : ℝ))
+      (fun (j : Fin 2) (_ : Fin 1) => (![2, 0] : Fin 2 → ℝ) j)
+      (fun (j : Fin 2) (_ : Fin 1) => (![2, 0] : Fin 2 → ℝ) j) (0 : Fin 2)
+      (fun (_ : Fin 1) (_ : List (Fin 1)) => (2 : ℝ))
+      (fun (_ : Fin 1) (_ : List (Fin 1)) (j : Fin 2) => (![1, 0] : Fin 2 → ℝ) j)
+      (0 : Fin 1) hπ (by norm_num) hmu hE hd0 hbud hsg
+  exact ⟨hπ, by norm_num, hmu, hE, hd0, hbud, hsg, hmain.1, hmain.2⟩
+
+/-- NEGATIVE for `hold_beats_every_plan`, dropping the named budget
+hypothesis `hbud`. Same one-state, two-asset model and held portfolio, but
+consumption `4` instead of the dividend `2`: the budget fails at the root
+(`4 + 2 ≤ 4` is false) and already over one period the plan beats holding
+by `log 4 - log 2 > 0` with zero transversality term, so the conclusion
+fails. The budget is what stops the plan printing consumption. -/
+theorem hold_beats_every_plan_NEGATIVE :
+    (∀ (s s' : Fin 1), (0 : ℝ) ≤ (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) s s') ∧ (0 : ℝ) ≤ 1 / 2 ∧
+    (∀ s : Fin 1, (0 : ℝ) ≤ (fun (_ : Fin 1) => (1 : ℝ)) s) ∧
+    (∀ (j : Fin 2) (s : Fin 1), (fun (_ : Fin 1) => (1 : ℝ)) s
+        * (fun (j : Fin 2) (_ : Fin 1) => (![2, 0] : Fin 2 → ℝ) j) j s
+      = 1 / 2 * ∑ s' : Fin 1, (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) s s'
+          * ((fun (_ : Fin 1) => (1 : ℝ)) s'
+            * ((fun (j : Fin 2) (_ : Fin 1) => (![2, 0] : Fin 2 → ℝ) j) j s'
+              + (fun (j : Fin 2) (_ : Fin 1) => (![2, 0] : Fin 2 → ℝ) j) j s'))) ∧
+    (∀ s : Fin 1, (fun (j : Fin 2) (_ : Fin 1) => (![2, 0] : Fin 2 → ℝ) j) (0 : Fin 2) s
+      = (fun (_ : Fin 1) => (2 : ℝ)) s) ∧
+    ¬ (∀ (s : Fin 1) (h : List (Fin 1)), (fun (_ : Fin 1) (_ : List (Fin 1)) => (4 : ℝ)) s h
+        + ∑ j : Fin 2, (fun (j : Fin 2) (_ : Fin 1) => (![2, 0] : Fin 2 → ℝ) j) j s
+            * (fun (_ : Fin 1) (_ : List (Fin 1)) (j : Fin 2) => (![1, 0] : Fin 2 → ℝ) j) s h j
+      ≤ ∑ j : Fin 2, inc (fun (_ : Fin 1) (_ : List (Fin 1)) (j : Fin 2) => (![1, 0] : Fin 2 → ℝ) j)
+            (fun (j : Fin 2) => if j = (0 : Fin 2) then (1 : ℝ) else 0) s h j
+          * ((fun (j : Fin 2) (_ : Fin 1) => (![2, 0] : Fin 2 → ℝ) j) j s
+            + (fun (j : Fin 2) (_ : Fin 1) => (![2, 0] : Fin 2 → ℝ) j) j s)) ∧
+    (∀ (s : Fin 1) (h : List (Fin 1)), Real.log ((fun (_ : Fin 1) (_ : List (Fin 1)) => (4 : ℝ)) s h)
+      ≤ Real.log ((fun (_ : Fin 1) => (2 : ℝ)) s)
+        + (fun (_ : Fin 1) => (1 : ℝ)) s
+          * ((fun (_ : Fin 1) (_ : List (Fin 1)) => (4 : ℝ)) s h - (fun (_ : Fin 1) => (2 : ℝ)) s)) ∧
+    ¬ ((∀ n : ℕ, ugap (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) (1 / 2) Real.log (fun (_ : Fin 1) => (2 : ℝ))
+        (fun (_ : Fin 1) (_ : List (Fin 1)) => (4 : ℝ)) n (0 : Fin 1) ([] : List (Fin 1))
+      ≤ - term (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) (1 / 2) (fun (_ : Fin 1) => (1 : ℝ))
+          (fun (j : Fin 2) (_ : Fin 1) => (![2, 0] : Fin 2 → ℝ) j)
+          (fun (j : Fin 2) (_ : Fin 1) => (![2, 0] : Fin 2 → ℝ) j)
+          (fun (j : Fin 2) => if j = (0 : Fin 2) then (1 : ℝ) else 0)
+          (fun (_ : Fin 1) (_ : List (Fin 1)) (j : Fin 2) => (![1, 0] : Fin 2 → ℝ) j)
+          (fun (j : Fin 2) => if j = (0 : Fin 2) then (1 : ℝ) else 0) n (0 : Fin 1) ([] : List (Fin 1))) ∧
+    ∀ G : ℝ, Tendsto (fun (n : ℕ) => ugap (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) (1 / 2) Real.log
+          (fun (_ : Fin 1) => (2 : ℝ)) (fun (_ : Fin 1) (_ : List (Fin 1)) => (4 : ℝ)) n (0 : Fin 1) ([] : List (Fin 1))) atTop (𝓝 G) →
+      Tendsto (fun (n : ℕ) => term (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) (1 / 2) (fun (_ : Fin 1) => (1 : ℝ))
+          (fun (j : Fin 2) (_ : Fin 1) => (![2, 0] : Fin 2 → ℝ) j)
+          (fun (j : Fin 2) (_ : Fin 1) => (![2, 0] : Fin 2 → ℝ) j)
+          (fun (j : Fin 2) => if j = (0 : Fin 2) then (1 : ℝ) else 0)
+          (fun (_ : Fin 1) (_ : List (Fin 1)) (j : Fin 2) => (![1, 0] : Fin 2 → ℝ) j)
+          (fun (j : Fin 2) => if j = (0 : Fin 2) then (1 : ℝ) else 0) n (0 : Fin 1) ([] : List (Fin 1))) atTop (𝓝 0) → G ≤ 0) := by
+  have hπ : ∀ (s s' : Fin 1), (0 : ℝ) ≤ (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) s s' := fun (s s' : Fin 1) => by
+    norm_num
+  have hmu : ∀ s : Fin 1, (0 : ℝ) ≤ (fun (_ : Fin 1) => (1 : ℝ)) s := fun (s : Fin 1) => by norm_num
+  have hE : ∀ (j : Fin 2) (s : Fin 1), (fun (_ : Fin 1) => (1 : ℝ)) s
+        * (fun (j : Fin 2) (_ : Fin 1) => (![2, 0] : Fin 2 → ℝ) j) j s
+      = 1 / 2 * ∑ s' : Fin 1, (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) s s'
+          * ((fun (_ : Fin 1) => (1 : ℝ)) s'
+            * ((fun (j : Fin 2) (_ : Fin 1) => (![2, 0] : Fin 2 → ℝ) j) j s'
+              + (fun (j : Fin 2) (_ : Fin 1) => (![2, 0] : Fin 2 → ℝ) j) j s')) := by
+    intro j s
+    fin_cases j <;> norm_num [Fin.sum_univ_one]
+  have hd0 : ∀ s : Fin 1, (fun (j : Fin 2) (_ : Fin 1) => (![2, 0] : Fin 2 → ℝ) j) (0 : Fin 2) s
+      = (fun (_ : Fin 1) => (2 : ℝ)) s := fun (s : Fin 1) => by simp
+  have hsg : ∀ (s : Fin 1) (h : List (Fin 1)), Real.log ((fun (_ : Fin 1) (_ : List (Fin 1)) => (4 : ℝ)) s h)
+      ≤ Real.log ((fun (_ : Fin 1) => (2 : ℝ)) s)
+        + (fun (_ : Fin 1) => (1 : ℝ)) s
+          * ((fun (_ : Fin 1) (_ : List (Fin 1)) => (4 : ℝ)) s h - (fun (_ : Fin 1) => (2 : ℝ)) s) := by
+    intro s h
+    have hlog : Real.log 4 ≤ Real.log 2 + 2 := by
+      have h1 : Real.log 4 - Real.log 2 = Real.log 2 := by
+        rw [← Real.log_div (by norm_num) (by norm_num)]
+        congr 1
+        norm_num
+      have h2 : Real.log 2 < 1 := by
+        rw [Real.log_lt_iff_lt_exp (by norm_num)]
+        have := Real.exp_one_gt_d9
+        linarith
+      linarith
+    have h42 : ((4 : ℝ) - 2) = 2 := by norm_num
+    simpa [h42] using hlog
+  refine ⟨hπ, by norm_num, hmu, hE, hd0, ?_, hsg, ?_⟩
+  · intro h
+    have := h (0 : Fin 1) ([] : List (Fin 1))
+    simp only [inc, Fin.sum_univ_two, Matrix.cons_val_zero,
+      Matrix.cons_val_one] at this
+    norm_num at this
+  · intro h
+    have h1 := h.1 (0 + 1 : ℕ)
+    simp only [ugap, term, Fv, inc, Fin.sum_univ_two, Finset.univ_unique,
+      Finset.sum_singleton, Matrix.cons_val_zero, Matrix.cons_val_one] at h1
+    norm_num at h1
+    have hlog : Real.log 2 < Real.log 4 :=
+      Real.log_lt_log (by norm_num) (by norm_num)
+    linarith
+
 end LucasAssets
 
 end
@@ -347,3 +519,5 @@ end
 #print axioms LucasAssets.ugap_le
 #print axioms LucasAssets.hold_beats_every_plan
 #print axioms LucasAssets.power_plans
+#print axioms LucasAssets.hold_beats_every_plan_witness
+#print axioms LucasAssets.hold_beats_every_plan_NEGATIVE

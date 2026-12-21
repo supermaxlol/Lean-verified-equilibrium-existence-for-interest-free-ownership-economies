@@ -1,3 +1,14 @@
+'BallotRetainedContestability.canonical_tuple_ballot_retained_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BallotRetainedContestability.ballot_at_derived_shares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BallotRetainedContestability.floor_maintained_by_successor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BallotRetainedContestability.contestability_of_maintained_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BallotRetainedContestability.retained_maintained_accumulation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'BallotRetainedContestability.grant_shortfall_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BallotRetainedContestability.no_floor_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BallotRetainedContestability.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

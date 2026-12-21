@@ -76,6 +76,49 @@ alias clears_597 := BeliefComplete.clears
 /-- Stage 602: failure is priced at a premium whatever the beliefs. -/
 alias failure_premium_602 := HeteroFailurePricing.worst_overweight
 
+/-- Composition (fix-brief alias round, PARTIAL integration): `pibar_common` composed
+with Stage 597's `clears` (`clears_597`), applied in the proof, not merely cited.
+`representative_597` and `failure_premium_602` remain aliases not used in proofs. -/
+theorem pibar_clears_composition [Fintype S] [Nonempty I] {θ : I → ℝ} {π : I → S → ℝ}
+    {Y : S → ℝ} (hθsum : ∑ i, θ i = 1) (p : S → ℝ) (s : S)
+    (hθ : ∀ i, 0 < θ i) (hπ : ∀ i s, 0 < π i s) (hY : ∀ s, 0 < Y s) :
+    pibar θ (fun _ => p) s = p s ∧
+      ∑ i, BeliefComplete.xstar (π i) (θ i)
+          (fun t => BeliefComplete.pibar θ π t / Y t) s = Y s :=
+  ⟨pibar_common hθsum p s, clears_597 hθ hπ hY s⟩
+
+/-- Witness for `pibar_clears_composition` with one household and one state,
+`θ = 1`, `π = 1`, `Y = 2`, `p = 3`; hypotheses checked and the composition applied. -/
+theorem pibar_clears_composition_witness :
+    (∑ i : Fin 1, (fun _ => (1 : ℝ)) i = 1) ∧
+      (∀ i : Fin 1, 0 < (fun _ => (1 : ℝ)) i) ∧
+      (∀ (i : Fin 1) (s : Fin 1), 0 < (fun _ _ => (1 : ℝ)) i s) ∧
+      (∀ s : Fin 1, 0 < (fun _ => (2 : ℝ)) s) ∧
+      pibar (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => fun _ : Fin 1 => (3 : ℝ)) (0 : Fin 1) = 3 ∧
+      ∑ i : Fin 1, BeliefComplete.xstar ((fun _ : Fin 1 => fun _ : Fin 1 => (1 : ℝ)) i)
+          ((fun _ : Fin 1 => (1 : ℝ)) i)
+          (fun t : Fin 1 => BeliefComplete.pibar (fun _ : Fin 1 => (1 : ℝ))
+              (fun _ : Fin 1 => fun _ : Fin 1 => (1 : ℝ)) t /
+            (fun _ : Fin 1 => (2 : ℝ)) t) (0 : Fin 1) = 2 := by
+  refine ⟨by norm_num [Fin.sum_univ_one], fun _ => by norm_num, fun _ _ => by norm_num,
+    fun _ => by norm_num, ?_⟩
+  exact pibar_clears_composition (by norm_num [Fin.sum_univ_one]) (fun _ : Fin 1 => 3) (0 : Fin 1) (fun _ => by norm_num)
+    (fun _ _ => by norm_num) (fun _ => by norm_num)
+
+/-- NEGATIVE for `pibar_clears_composition`: dropping the named hypothesis `hθsum`
+(shares sum to one) in the same model breaks `pibar_common`: with `θ = 2` and common
+belief `p = 3` the average belief is `6`, not `3`. -/
+theorem pibar_clears_composition_NEGATIVE :
+    ¬ ∀ (θ : Fin 1 → ℝ) (π : Fin 1 → Fin 1 → ℝ) (Y p : Fin 1 → ℝ) (s : Fin 1),
+      (∀ i, 0 < θ i) → (∀ i s, 0 < π i s) → (∀ s, 0 < Y s) →
+      pibar θ (fun _ => p) s = p s ∧
+        ∑ i, BeliefComplete.xstar (π i) (θ i)
+          (fun t => BeliefComplete.pibar θ π t / Y t) s = Y s := by
+  intro h
+  have h1 := (h (fun _ => 2) (fun _ _ => 1) (fun _ => 2) (fun _ => 3) 0
+    (fun _ => by norm_num) (fun _ _ => by norm_num) (fun _ => by norm_num)).1
+  norm_num [pibar, Fin.sum_univ_one] at h1
+
 end BeliefPrices
 
 #print axioms BeliefPrices.pibar_common
@@ -85,3 +128,6 @@ end BeliefPrices
 #print axioms BeliefPrices.representative_597
 #print axioms BeliefPrices.clears_597
 #print axioms BeliefPrices.failure_premium_602
+#print axioms BeliefPrices.pibar_clears_composition
+#print axioms BeliefPrices.pibar_clears_composition_witness
+#print axioms BeliefPrices.pibar_clears_composition_NEGATIVE

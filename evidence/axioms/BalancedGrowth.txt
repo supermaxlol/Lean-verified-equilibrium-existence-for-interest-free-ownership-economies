@@ -2,3 +2,5 @@
 'BalancedGrowth.growth_rate_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BalancedGrowth.positive_balanced_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BalancedGrowth.no_balanced_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalancedGrowth.positive_balanced_growth_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalancedGrowth.positive_balanced_growth_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

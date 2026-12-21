@@ -248,6 +248,80 @@ theorem decentralised (H : Hyp μ m φ A α i0) {β : ℝ} (hβ : 0 < β) (hβ1 
   · rw [hk]
     exact golden_rule_d α A β δ H.hα H.hα1 H.hA hβ hβ1 hδ.le
 
+/-- Concrete witness applying `unequal` by name: two household types
+(`μ = 1`, `m = 0`, `φ = 1`) with saving fractions `κ = (1, 2)`, `A = 1`,
+`α = 1 / 2`, saving share `s = 1 / 2`, depreciation `δ = 1 / 2`, sold
+fraction `lam = 1 / 2`. The stationary state is the one supplied by Stage
+1015's `exists_unique` at the same parameters; some share is above `1 / 2`
+and some share is below `1 / 2`. -/
+theorem witness_unequal :
+    ∃ K L w r γ : ℝ, ∃ ℓ x : Fin 2 → ℝ,
+      IsStationary (fun _ : Fin 2 => (1 : ℝ)) (fun _ : Fin 2 => (0 : ℝ))
+          (fun _ : Fin 2 => (1 : ℝ)) (![1, 2] : Fin 2 → ℝ) 1 (1 / 2) (1 / 2)
+          (1 / 2) (1 / 2) K L w r γ ℓ x ∧
+        (∃ k, 1 / (Fintype.card (Fin 2) : ℝ) < x k) ∧
+        ∃ k, x k < 1 / (Fintype.card (Fin 2) : ℝ) := by
+  have hHyp : Hyp (fun _ : Fin 2 => (1 : ℝ)) (fun _ : Fin 2 => (0 : ℝ))
+      (fun _ : Fin 2 => (1 : ℝ)) 1 (1 / 2) 0 :=
+    ⟨fun _ => by norm_num, fun _ => by norm_num, fun _ => by norm_num, by norm_num,
+      by norm_num, by norm_num, rfl, by norm_num⟩
+  have hκ : ∀ i, 0 < (![1, 2] : Fin 2 → ℝ) i := by
+    intro i
+    fin_cases i
+    · norm_num [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
+    · norm_num [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
+  obtain ⟨⟨K, L, w, r, γ, ℓ, x, S⟩, -⟩ :=
+    IntegratedStationary.exists_unique (μ := fun _ : Fin 2 => (1 : ℝ))
+      (m := fun _ : Fin 2 => (0 : ℝ)) (φ := fun _ : Fin 2 => (1 : ℝ))
+      (κ := (![1, 2] : Fin 2 → ℝ)) (A := (1 : ℝ)) (α := (1 / 2 : ℝ))
+      (s := (1 / 2 : ℝ)) (δ := (1 / 2 : ℝ)) (lam := (1 / 2 : ℝ)) (i0 := (0 : Fin 2))
+      hHyp (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) hκ
+  exact ⟨K, L, w, r, γ, ℓ, x, S,
+    unequal (μ := fun _ : Fin 2 => (1 : ℝ)) (m := fun _ : Fin 2 => (0 : ℝ))
+      (φ := fun _ : Fin 2 => (1 : ℝ)) (κ := (![1, 2] : Fin 2 → ℝ)) (A := (1 : ℝ))
+      (α := (1 / 2 : ℝ)) (s := (1 / 2 : ℝ)) (δ := (1 / 2 : ℝ)) (lam := (1 / 2 : ℝ))
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num) hκ S 0 1
+      (by norm_num [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons])⟩
+
+/-- NEGATIVE: same model with equal saving fractions `κ = (1, 1)`, dropping
+the named hypothesis `hij` (`κ i < κ j`) of `unequal`. A stationary state
+still exists (first component, by Stage 1015's `exists_unique`), but by
+`uniform` every stationary share equals `1 / 2`, so no share is above and
+none is below the average: the conclusion of `unequal` fails. The other
+hypotheses (`0 < δ < 1`, `0 ≤ lam < 1`, `κ > 0`) hold. -/
+theorem unequal_NEGATIVE_dropping_hij :
+    (∃ K L w r γ : ℝ, ∃ ℓ x : Fin 2 → ℝ,
+      IsStationary (fun _ : Fin 2 => (1 : ℝ)) (fun _ : Fin 2 => (0 : ℝ))
+        (fun _ : Fin 2 => (1 : ℝ)) (fun _ : Fin 2 => (1 : ℝ)) 1 (1 / 2) (1 / 2)
+        (1 / 2) (1 / 2) K L w r γ ℓ x) ∧
+    ∀ K L w r γ : ℝ, ∀ ℓ x : Fin 2 → ℝ,
+      IsStationary (fun _ : Fin 2 => (1 : ℝ)) (fun _ : Fin 2 => (0 : ℝ))
+          (fun _ : Fin 2 => (1 : ℝ)) (fun _ : Fin 2 => (1 : ℝ)) 1 (1 / 2) (1 / 2)
+          (1 / 2) (1 / 2) K L w r γ ℓ x →
+        ¬ ((∃ k, 1 / (Fintype.card (Fin 2) : ℝ) < x k) ∧
+          ∃ k, x k < 1 / (Fintype.card (Fin 2) : ℝ)) := by
+  have hHyp : Hyp (fun _ : Fin 2 => (1 : ℝ)) (fun _ : Fin 2 => (0 : ℝ))
+      (fun _ : Fin 2 => (1 : ℝ)) 1 (1 / 2) 0 :=
+    ⟨fun _ => by norm_num, fun _ => by norm_num, fun _ => by norm_num, by norm_num,
+      by norm_num, by norm_num, rfl, by norm_num⟩
+  obtain ⟨hex, -⟩ :=
+    IntegratedStationary.exists_unique (μ := fun _ : Fin 2 => (1 : ℝ))
+      (m := fun _ : Fin 2 => (0 : ℝ)) (φ := fun _ : Fin 2 => (1 : ℝ))
+      (κ := fun _ : Fin 2 => (1 : ℝ)) (A := (1 : ℝ)) (α := (1 / 2 : ℝ))
+      (s := (1 / 2 : ℝ)) (δ := (1 / 2 : ℝ)) (lam := (1 / 2 : ℝ)) (i0 := (0 : Fin 2))
+      hHyp (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      (fun _ => by norm_num)
+  refine ⟨hex, ?_⟩
+  intro K L w r γ ℓ x S h
+  obtain ⟨⟨k, hk⟩, -⟩ := h
+  have hu := uniform (μ := fun _ : Fin 2 => (1 : ℝ)) (m := fun _ : Fin 2 => (0 : ℝ))
+    (φ := fun _ : Fin 2 => (1 : ℝ)) (κ := fun _ : Fin 2 => (1 : ℝ)) (A := (1 : ℝ))
+    (α := (1 / 2 : ℝ)) (s := (1 / 2 : ℝ)) (δ := (1 / 2 : ℝ)) (lam := (1 / 2 : ℝ))
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (fun _ => by norm_num) S
+    (fun i j => rfl) k
+  rw [hu] at hk
+  exact lt_irrefl _ hk
+
 end IntegratedWelfare
 
 #print axioms IntegratedWelfare.fixed
@@ -270,3 +344,5 @@ end IntegratedWelfare
 #print axioms IntegratedWelfare.no_overaccumulation
 #print axioms IntegratedWelfare.planner_optimal
 #print axioms IntegratedWelfare.decentralised
+#print axioms IntegratedWelfare.witness_unequal
+#print axioms IntegratedWelfare.unequal_NEGATIVE_dropping_hij

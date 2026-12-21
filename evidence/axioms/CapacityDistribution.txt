@@ -4,3 +4,5 @@
 'CapacityDistribution.saving_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CapacityDistribution.growth_cost_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CapacityDistribution.growth_cost_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapacityDistribution.growth_cost_bound_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapacityDistribution.growth_cost_bound_without_normalisation_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

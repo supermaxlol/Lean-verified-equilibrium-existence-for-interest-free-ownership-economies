@@ -2,7 +2,7 @@
 
 Author: Shehzad Ahmed
 Status: PARTIAL. Counts unchanged 0 / 2 / 10, no upgrade.
-Integrated on the feature branch; engineering compile does not upgrade the research label.
+Integrated on main; engineering compile does not upgrade the research label; engineering compile does not upgrade the research label.
 
 File: `EulerGovernanceTVC1809.lean`
 Imports: `ConstructiveDatedEconomy1803`, `CanonicalBridge1804`.
@@ -10,8 +10,7 @@ Stage 1806 is not imported (duplicate primitive types); its
 Euler and TVC patterns are reproved in Stage 1803 types.
 The Stage 1804 bridge is used only for `ballot = x`.
 
-Compile: `~/workspace/lean-local-check/check.sh
-~/workspace/residual-1785/drafts1807/EulerGovernanceTVC1809.lean`
+Compile: `lake env lean formal/EulerGovernanceTVC1809.lean`
 exit 0, 0 warnings, 0 errors. All ten qualified
 `#print axioms` lines report only propext, Classical.choice
 and Quot.sound. No sorry, no admit, no em dash.

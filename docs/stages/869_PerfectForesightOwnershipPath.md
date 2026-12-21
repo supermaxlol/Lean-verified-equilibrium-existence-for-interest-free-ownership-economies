@@ -2,7 +2,10 @@
 
 Status: PROVED
 
-File: [`formal/PerfectForesightOwnershipPath.lean`](../../formal/PerfectForesightOwnershipPath.lean) (6 audited declarations; imports DynamicIntegratedEconomy). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+Scope check: Infinite-horizon part is only one good with log utility, and optimality is shown only for paths whose utility sum converges. The claims below are limited to what the Lean states.
+
+
+File: [`formal/PerfectForesightOwnershipPath.lean`](../../formal/PerfectForesightOwnershipPath.lean) (8 audited declarations; imports DynamicIntegratedEconomy). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
 
 ## Why this stage
 
@@ -17,3 +20,7 @@ Closes the cross-period perfect-foresight dynamics open item in `docs/ROADMAP.md
 ## Not claimed
 
 - Global uniqueness of multi-period equilibria, or non-stationary infinite-horizon existence for arbitrary non-additive preferences.
+
+## Witness and NEGATIVE (backfill)
+
+Added in this backfill round: `infinite_horizon_stationary_perfect_foresight_witness` applies `infinite_horizon_stationary_perfect_foresight` by name at `I = Unit`, `β = 1/2`, `γ = 1`, `μ = 1/2`, `D = 2`, `ω = fun _ => 1`, `θ₀ = fun _ => 1` (stationary price, clearing, Euler equation, global dominance); `infinite_horizon_stationary_perfect_foresight_NEGATIVE` is the same model retaining `hβ0`, `hβ1`, `hγ0`, `hβγ`, `hμ0`, `hμ1`, `hω`, `hθ0`, `hθsum`, dropping the single named hypothesis `hD : 0 < D` (`D = -2`), where `0 < vStar` fails. Qualified `#print axioms` lines added for both (audited count 6 → 8). No existing statement was weakened or changed. **Label mismatch flagged:** the formal header carries no `Status:` label, so the note label **PROVED** cannot be aligned to a formal-header label; it is left unchanged and not upgraded.

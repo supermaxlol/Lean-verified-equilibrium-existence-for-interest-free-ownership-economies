@@ -5,6 +5,8 @@ Author: Shehzad Ahmed
 -/
 import DeterministicEndogenousEquilibrium
 import WholeDomainSuccessorClosure
+import HouseholdClosureFixedPoint
+import FirmIssuanceOwnershipFixedPoint
 
 /-!
 # Joint endogenous equilibrium capstone (Stage 1656, Gate D)
@@ -91,6 +93,43 @@ stationary coordinates. No hypothesis of the headline is dropped in
 the witness. The PARTIAL label below is unchanged: inhabiting the
 hypotheses does not discharge the residuals in the table.
 
+**Feasible composition added.** The headline proof now also applies,
+at the same kernel and the same tuple `eq`, Stage 1324
+`kernel_eq_predecessor`, `kernel_labour_pos` and `kernel_floors`, and
+exports every leg of Stage 1321 `same_tuple_legs` (previously the
+household/portfolio/joint-clearing existential, positive output,
+required allocation, operator quantity sum and operator supply best
+response were dropped). Two further legs are conditional implications
+inside the per-date conclusion, so no hypothesis is added to the
+headline and the witness still discharges it: under the named
+identifications `hμ : ∀ i, 0 < par.μ i`, `hσ : par.σ = 1`,
+`hκ : par.κ = OwnershipShareMap.weightsOf par` and used-rule agreement
+`hlam`, Stage 1636 `household_closure_at_supplied_kappa` is applied at
+`eq` and yields the binding package, derived dividend aggregation,
+derived saving decomposition, `weightsOf par = par.βi`, `par.κ =
+par.βi` and the share-successor form. Under a named Stage 1024 join
+`e`, `Ve : e.Valid`, `hl : e.lam = 1`, equilibrium `E` and settled-bid
+identification `hid`, Stage 1646
+`firm_issuance_ownership_at_supplied_settlement_join` is applied at
+`eq` and yields settled bids equal to investment, to price times
+issuance rate, to `e.s` times output, positive, reproducing shares by
+the priced issue, and equal to the tuple investment cash. Those
+identifications are hypotheses of the conditional legs only; they are
+not derived, which is why the label stays PARTIAL. Unapplicable legs,
+exactly: Euler supergradients (Stage 1634 is scalar CRRA/log in
+consumption `c` and price `p`; no map from this tuple's consumption
+and returns to that scalar model is proved, general Class B OPEN);
+price formation beyond unit cost (Stage 1643 is a separate
+price-discovery model at its own indices, with no identification of
+its price with `eq.eq.price t` beyond the unit-cost pin proved here);
+stochastic leg (Stage 1193 histories/states are a different type from
+this deterministic tuple, no tuple identification); aggregate saving
+share `par.s` (funding uses derived `savingsAt`; equality with the
+supplied share field or the Stage 1106 stationary pin is not proved
+at a non-stationary date); retained/distribution/issuance-rate/
+used-rule coordinates (selection coordinates, no theorem derives them
+from primitives at this tuple). Gate D unconditional remains OPEN.
+
 **Status: PARTIAL (COMPOSE, Gate D conditional).** A common tuple
 with household, firm, issuance, price, finance and infinite-viability
 legs at the same dates exists from every kernel-selected initial
@@ -133,6 +172,15 @@ theorem joint_endogenous_equilibrium_capstone_PARTIAL
       EndogenousFiniteHorizonExistence.GoodStates (P := P) par menu b S →
       S ⊆ WholeDomainSuccessorClosure.SuccessorViabilityKernel (P := P)
         par menu b) ∧
+    WholeDomainSuccessorClosure.SuccessorViabilityKernel (P := P)
+        par menu b
+      = WholeDomainSuccessorClosure.PredecessorSet (P := P) par menu b
+          (WholeDomainSuccessorClosure.SuccessorViabilityKernel (P := P)
+            par menu b) ∧
+    0 < InvariantDomainAndTruncation.labourOf par s0 ∧
+    (b.Kcmin ≤ s0.Kc ∧ b.cashMin ≤ s0.stocks.cash ∧
+      b.reserveMin ≤ s0.stocks.reserve ∧
+      s0.stocks.reserve ≤ s0.stocks.cash ∧ 0 ≤ s0.stocks.escrow) ∧
     (∀ T : ℕ, ∃ eq :
         DeterministicEndogenousEquilibrium.DeterministicEquilibrium
           (P := P) par menu b T,
@@ -185,7 +233,124 @@ theorem joint_endogenous_equilibrium_capstone_PARTIAL
                 (eq.eq.sel t).alloc ∧
         (eq.eq.state (t + 1)).x
           = ConstrainedShares.stepK (eq.eq.sel t).γi
-              (eq.eq.sel t).lamUsed par.κ (eq.eq.state t).x) ∧
+              (eq.eq.sel t).lamUsed par.κ (eq.eq.state t).x ∧
+        (∃ (gc : ℝ × ℝ) (C : ℝ) (x : J → ℝ) (alloc : ℝ) (w : ℝ)
+            (r : ℝ),
+          gc ∈ HouseholdBestResponseCorrespondence.householdDemandBR
+            par.θ (JointComputeFactorChoice.unitCost par.q par.a)
+            (EndogenousDateConsistency.ctxOf par (eq.eq.state t)
+              (eq.eq.sel t)).expenditure ∧
+          alloc ∈ HouseholdBestResponseCorrespondence.portfolioBR
+            (EndogenousDateConsistency.ctxOf par (eq.eq.state t)
+              (eq.eq.sel t)).Rg
+            (EndogenousDateConsistency.ctxOf par (eq.eq.state t)
+              (eq.eq.sel t)).Rc
+            (EndogenousDateConsistency.ctxOf par (eq.eq.state t)
+              (eq.eq.sel t)).funds ∧
+          JointGoodsLabourComputeClearing.JointClearing
+            par.A par.α par.γ (eq.eq.state t).K (eq.eq.sel t).L C w r
+            (JointComputeFactorChoice.unitCost par.q par.a) gc.1
+            (EndogenousDateConsistency.ctxOf par (eq.eq.state t)
+              (eq.eq.sel t)).invGoods
+            (JointComputeFactorChoice.unitCost par.q par.a * gc.2)
+            par.q par.a ∧
+          C = EndogenousDateConsistency.computeQty par (eq.eq.state t)
+            (eq.eq.sel t).L ∧
+          DynamicOperatorMarketClearing.ClearsAt
+            (EndogenousDateConsistency.ctxOf par (eq.eq.state t)
+              (eq.eq.sel t)).cost
+            (EndogenousDateConsistency.ctxOf par (eq.eq.state t)
+              (eq.eq.sel t)).cap
+            (EndogenousDateConsistency.ctxOf par (eq.eq.state t)
+              (eq.eq.sel t)).req
+            (EndogenousDateConsistency.ctxOf par (eq.eq.state t)
+              (eq.eq.sel t)).inputs
+            (JointComputeFactorChoice.unitCost par.q par.a * gc.2)
+            (JointComputeFactorChoice.unitCost par.q par.a) gc.2 x ∧
+          FirmComputeInvestmentFunding.Funding
+            (EndogenousDateConsistency.ctxOf par (eq.eq.state t)
+              (eq.eq.sel t)).savings
+            (EndogenousDateConsistency.ctxOf par (eq.eq.state t)
+              (eq.eq.sel t)).retained
+            (EndogenousDateConsistency.ctxOf par (eq.eq.state t)
+              (eq.eq.sel t)).invGoods
+            ((EndogenousDateConsistency.ctxOf par (eq.eq.state t)
+              (eq.eq.sel t)).funds - alloc)) ∧
+        0 < EndogenousDateConsistency.outputAt par (eq.eq.state t)
+            (eq.eq.sel t) ∧
+        (eq.eq.sel t).alloc
+          = FundingPortfolioAndGoodsClosure.allocRequired par.θ
+              (EndogenousDateConsistency.outputAt par (eq.eq.state t)
+                (eq.eq.sel t))
+              (EndogenousDateConsistency.expenditureAt par
+                (eq.eq.state t) (eq.eq.sel t))
+              (GoodsComputeResourceConstraint.resourceCostOf par.q par.a
+                (EndogenousDateConsistency.computeQty par
+                  (eq.eq.state t) (eq.eq.sel t).L)) ∧
+        (∑ j, (eq.eq.sel t).x j)
+          = EndogenousDateConsistency.computeQty par (eq.eq.state t)
+              (eq.eq.sel t).L ∧
+        (eq.eq.sel t).x
+          ∈ OperatorBestResponseCorrespondence.supplyBR par.q
+              (fun _ => par.a)
+              (OperatorSupplyAttainability.capOf
+                (eq.eq.state t).toDynamicState)
+              (JointComputeFactorChoice.unitCost par.q par.a) ∧
+        ((∀ i, 0 < par.μ i) → par.σ = 1 →
+          par.κ = OwnershipShareMap.weightsOf par →
+          (eq.eq.sel t).lamUsed
+            = GovernanceFeedbackAndAmendment.lamUsed
+                (eq.eq.state t).constitution (eq.eq.state t).x →
+          HouseholdOptimalityBinding.Binding par (eq.eq.state t)
+              (eq.eq.sel t) ∧
+            (∑ i, par.μ i
+                * EndogenousLabourAndHours.dividendIncome par
+                    (eq.eq.state t).toDynamicState (eq.eq.sel t).L
+                    (EndogenousDateConsistency.computeQty par
+                      (eq.eq.state t) (eq.eq.sel t).L) i
+              = ComputeAugmentedProduction.rentC par.A par.α par.γ
+                  (eq.eq.state t).toDynamicState.K (eq.eq.sel t).L
+                  (EndogenousDateConsistency.computeQty par
+                    (eq.eq.state t) (eq.eq.sel t).L)
+                * (eq.eq.state t).toDynamicState.K) ∧
+            EndogenousDateConsistency.savingsAt par (eq.eq.state t)
+                (eq.eq.sel t)
+              = ∑ i, par.μ i
+                  * (EndogenousIncomeExpenditureSaving.marginalSavingRate
+                      (par.βi i)
+                      (EndogenousDateConsistency.goodsReturn par
+                        (eq.eq.state t) (eq.eq.sel t).L)
+                    * EndogenousIncomeExpenditureSaving.incomeOf par
+                        (eq.eq.state t).toDynamicState (eq.eq.sel t).L
+                        (EndogenousDateConsistency.computeQty par
+                          (eq.eq.state t) (eq.eq.sel t).L)
+                        (eq.eq.sel t).D i) ∧
+            OwnershipShareMap.weightsOf par = par.βi ∧ par.κ = par.βi ∧
+            (eq.eq.state (t + 1)).x
+              = OwnershipShareMap.shareSuccessor par
+                  (eq.eq.state t).constitution (eq.eq.sel t).γi
+                  (eq.eq.state t).x) ∧
+        (∀ (e : ProductiveOwnershipEconomy I) (_Ve : e.Valid),
+          e.lam = 1 →
+          ∀ {K L w r γpath : ℕ → ℝ} {ell xsh : ℕ → I → ℝ},
+            e.Equilibrium K L w r γpath ell xsh →
+            IssuanceSettlement.settled e K xsh t
+              = DeterministicEndogenousEquilibrium.settlementCash par
+                  (eq.eq.state t) (eq.eq.sel t) →
+            IssuanceSettlement.settled e K xsh t
+                = EnterpriseInvest.invest e.δ (K t) (K (t + 1)) ∧
+              IssuanceSettlement.settled e K xsh t
+                = IntegratedIssuance.price e.δ (K t) * γpath t ∧
+              IssuanceSettlement.settled e K xsh t
+                = e.s * FactorPrices.output e.A e.α (K t) (L t) ∧
+              0 < IssuanceSettlement.settled e K xsh t ∧
+              PricedVote.pricedIssue (γpath t) 1
+                  (ConstrainedShares.saveStep e.κ (xsh t))
+                  (IssuanceSettlement.bid e K xsh t)
+                = xsh (t + 1) ∧
+              IssuanceSettlement.settled e K xsh t
+                = DeterministicEndogenousEquilibrium.investmentCash par
+                    (eq.eq.state t) (eq.eq.sel t))) ∧
     ∃ (state : ℕ → ESCBookBudgetDynamics.EndogenousState I P J)
       (sel : ℕ → EndogenousDateConsistency.DerivedSelection J),
       state 0 = s0 ∧
@@ -214,16 +379,31 @@ theorem joint_endogenous_equilibrium_capstone_PARTIAL
   refine ⟨WholeDomainSuccessorClosure.kernel_good (P := P) par menu b,
     fun S hS =>
       WholeDomainSuccessorClosure.kernel_maximal (P := P) par menu b S hS,
+    WholeDomainSuccessorClosure.kernel_eq_predecessor (P := P) par menu b,
+    WholeDomainSuccessorClosure.kernel_labour_pos (P := P) par menu b s0 hs0,
+    WholeDomainSuccessorClosure.kernel_floors (P := P) par menu b s0 hs0,
     fun T => ?_, hinf⟩
   obtain ⟨eq, hstate0, -⟩ := hfin T
   refine ⟨eq, hstate0, fun t ht => ?_⟩
-  obtain ⟨-, hsettle, hfund, hprice, hspend, -, hsimplex, hLagg,
-    hLfix, -, -, -, hclear, hdom, hregime, hsuccK, hsuccKc,
-    hsuccX⟩ :=
+  obtain ⟨hbr, hsettle, hfund, hprice, hspend, hYpos, hsimplex, hLagg,
+    hLfix, hallocReq, hsumx, hsupply, hclear, hdom, hregime, hsuccK,
+    hsuccKc, hsuccX⟩ :=
     DeterministicEndogenousEquilibrium.same_tuple_legs (P := P) par V menu b T
       eq hbK hbKc t ht
-  exact ⟨hsettle, hfund, hprice, hspend, hsimplex, hLagg, hLfix,
-    hclear, hdom, hregime, hsuccK, hsuccKc, hsuccX⟩
+  refine ⟨hsettle, hfund, hprice, hspend, hsimplex, hLagg, hLfix,
+    hclear, hdom, hregime, hsuccK, hsuccKc, hsuccX, hbr, hYpos,
+    hallocReq, hsumx, hsupply, fun hμ hσ hκ hlam => ?_,
+    fun e Ve hl K L w r γpath ell xsh E hid => ?_⟩
+  · obtain ⟨hbind, -, hrent, -, -, -, hsavings, -, -, -, -, hweights,
+      -, hsuccShare, hκβ, -, -, -, -, -, -, -⟩ :=
+      HouseholdClosureFixedPoint.household_closure_at_supplied_kappa
+        par V menu b T eq hbK hbKc t ht hμ hσ hκ hlam
+    exact ⟨hbind, hrent, hsavings, hweights, hκβ, hsuccShare⟩
+  · obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, hinvest,
+      hpriceγ, hsoutput, hpos, hpriced, hjoin⟩ :=
+      FirmIssuanceOwnershipFixedPoint.firm_issuance_ownership_at_supplied_settlement_join
+        par V menu b T eq hbK hbKc t ht e Ve hl E hid
+    exact ⟨hinvest, hpriceγ, hsoutput, hpos, hpriced, hjoin⟩
 
 /-- **NEGATIVE.** The capstone cannot start from an arbitrary
 feasible state: the zero-hours state is domain-feasible, outside the
@@ -345,9 +525,10 @@ theorem witness_concrete :
       hs0Good
   have hhead := joint_endogenous_equilibrium_capstone_PARTIAL par V
     menu b s0 hs0 hbK hbKc
-  obtain ⟨hgood, hmax, hfin, hinf⟩ := hhead
+  obtain ⟨hgood, hmax, -, -, -, hfin, hinf⟩ := hhead
   obtain ⟨eq, hstate0, hlegs⟩ := hfin 1
-  obtain ⟨hsettle, -, hprice, -, hsimplex, -, -, -, -, -, -, -, -⟩ :=
+  obtain ⟨hsettle, -, hprice, -, hsimplex, -, -, -, -, -, -, -, -,
+    -, -, -, -, -, -, -⟩ :=
     hlegs 0 (by norm_num)
   exact ⟨par, V, menu, b, s0, hbK, hbKc, hs0, hdom, hK, hKc, hgood,
     hmax, fun T => by

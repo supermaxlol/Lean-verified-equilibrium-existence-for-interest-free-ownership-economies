@@ -32,7 +32,7 @@ through the 1820 case.
 common path. Correction, independence, outcomes, timeliness and
 disclosure are Stages 1838-1842; no meaningful-appeal claim yet.
 Counts 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL unchanged.
-No publish/merge/push.
+
 -/
 
 namespace InstitutionalAccessControl

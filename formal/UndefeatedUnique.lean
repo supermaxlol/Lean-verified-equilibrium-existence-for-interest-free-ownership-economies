@@ -169,6 +169,78 @@ theorem csel_eq {Sx : Type*} [Fintype Sx] {δ : ι → ℝ} (hδ : ∀ k, -1 < �
     (fun k => BeliefVote.holder_strict (hδ k) (hπ k) (hy k) (hy' k) (hdiff k)) hfav hpk hs.1 hs.2
   exact median_unique hw hhalf hmed ⟨hlo, hhi⟩
 
+/-! ## Concrete witness and NEGATIVE for `median_unique`
+
+One holder (`Fin 1`) with favourite `t = 1 / 2`. The witness takes
+weight `w = 1` (no coalition holds exactly half of the total `1`)
+and applies `median_unique` by name against the median `1 / 2`.
+The NEGATIVE keeps the same holder and favourite, with `hw`
+retained, but takes `w = 0`, dropping the named hypothesis
+`hhalf` (the empty coalition holds exactly half of the total `0`);
+every rate is then a weighted median, so uniqueness fails. This
+instantiates leg (iii); `csel_eq` itself is not instantiated,
+since dropping `hhalf` cannot falsify its conclusion about the
+arbitrary selection `csel`. -/
+
+/-- Non-vacuity witness for `median_unique` on the model above. -/
+theorem median_unique_witness :
+    ∀ m : ℝ,
+      (∑ _k : Fin 1, (1 : ℝ)
+          ≤ 2 * ∑ _k ∈ univ.filter (fun _ : Fin 1 => (1 / 2 : ℝ) ≤ m), (1 : ℝ)) ∧
+        (∑ _k : Fin 1, (1 : ℝ)
+          ≤ 2 * ∑ _k ∈ univ.filter (fun _ : Fin 1 => m ≤ (1 / 2 : ℝ)), (1 : ℝ)) →
+        m = 1 / 2 := by
+  intro m hm
+  have hhalf : ∀ S : Finset (Fin 1),
+      2 * ∑ _k ∈ S, (1 : ℝ) ≠ ∑ _k : Fin 1, (1 : ℝ) := by
+    intro S
+    have hcard : S.card ≤ 1 := by
+      simpa using Finset.card_le_univ S
+    rcases Nat.le_one_iff_eq_zero_or_eq_one.1 hcard with h | h
+    · rw [Finset.card_eq_zero.1 h]
+      simp only [sum_empty, Fin.sum_univ_one, mul_zero]
+      norm_num
+    · rw [sum_const, h]
+      simp only [Fin.sum_univ_one, nsmul_eq_mul, Nat.cast_one, one_mul]
+      norm_num
+  refine median_unique (w := fun _ : Fin 1 => (1 : ℝ))
+    (t := fun _ : Fin 1 => (1 / 2 : ℝ)) (fun _ => by norm_num) hhalf hm ⟨?_, ?_⟩
+  · change (∑ _k : Fin 1, (1 : ℝ))
+        ≤ 2 * ∑ _k ∈ univ.filter (fun _ : Fin 1 => (1 / 2 : ℝ) ≤ 1 / 2), (1 : ℝ)
+    rw [Finset.filter_true_of_mem (fun k _ => le_rfl)]
+    simp only [Fin.sum_univ_one]
+    norm_num
+  · change (∑ _k : Fin 1, (1 : ℝ))
+        ≤ 2 * ∑ _k ∈ univ.filter (fun _ : Fin 1 => (1 / 2 : ℝ) ≤ 1 / 2), (1 : ℝ)
+    rw [Finset.filter_true_of_mem (fun k _ => le_rfl)]
+    simp only [Fin.sum_univ_one]
+    norm_num
+
+/-- NEGATIVE for `median_unique`: same holder and favourite as the
+witness except `w = 0`, with `hw` retained but the named
+hypothesis `hhalf` dropped; the weighted median is not unique. -/
+theorem median_unique_hhalf_drop_NEGATIVE :
+    (∀ k : Fin 1, 0 ≤ (fun _ : Fin 1 => (0 : ℝ)) k) ∧
+      ¬ (∀ S : Finset (Fin 1),
+          2 * ∑ _k ∈ S, (0 : ℝ) ≠ ∑ _k : Fin 1, (0 : ℝ)) ∧
+      ¬ ∀ m₁ m₂ : ℝ,
+          ((∑ _k : Fin 1, (0 : ℝ)
+              ≤ 2 * ∑ _k ∈ univ.filter (fun _ : Fin 1 => (1 / 2 : ℝ) ≤ m₁), (0 : ℝ)) ∧
+            (∑ _k : Fin 1, (0 : ℝ)
+              ≤ 2 * ∑ _k ∈ univ.filter (fun _ : Fin 1 => m₁ ≤ (1 / 2 : ℝ)), (0 : ℝ))) →
+          ((∑ _k : Fin 1, (0 : ℝ)
+              ≤ 2 * ∑ _k ∈ univ.filter (fun _ : Fin 1 => (1 / 2 : ℝ) ≤ m₂), (0 : ℝ)) ∧
+            (∑ _k : Fin 1, (0 : ℝ)
+              ≤ 2 * ∑ _k ∈ univ.filter (fun _ : Fin 1 => m₂ ≤ (1 / 2 : ℝ)), (0 : ℝ))) →
+          m₁ = m₂ := by
+  refine ⟨fun _ => by norm_num, ?_, ?_⟩
+  · intro hhalf
+    have h := hhalf ∅
+    simp at h
+  · intro h
+    have h01 := h 0 1 ⟨by simp, by simp⟩ ⟨by simp, by simp⟩
+    norm_num at h01
+
 end UndefeatedUnique
 
 end
@@ -176,3 +248,5 @@ end
 #print axioms UndefeatedUnique.undefeated_median
 #print axioms UndefeatedUnique.median_unique
 #print axioms UndefeatedUnique.csel_eq
+#print axioms UndefeatedUnique.median_unique_witness
+#print axioms UndefeatedUnique.median_unique_hhalf_drop_NEGATIVE

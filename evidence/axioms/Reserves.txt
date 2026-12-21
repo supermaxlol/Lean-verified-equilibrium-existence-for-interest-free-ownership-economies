@@ -1,3 +1,5 @@
 'Reserves.rpath_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Reserves.balance3' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Reserves.reserve_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reserves.rpath_exists_unique_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reserves.rpath_exists_unique_hd1_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

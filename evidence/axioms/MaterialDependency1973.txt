@@ -1,3 +1,4 @@
-'MaterialPower.materialDependency1973_PARTIAL' does not depend on any axioms
+'MaterialPower.materialDependency1973_canonical_check_PARTIAL' does not depend on any axioms
+'MaterialPower.materialDependency1973_PARTIAL' depends on axioms: [propext, Quot.sound]
 'MaterialPower.alternative_breaks_criticality_NEGATIVE' does not depend on any axioms
 'MaterialPower.witness_1973' depends on axioms: [propext, Quot.sound]

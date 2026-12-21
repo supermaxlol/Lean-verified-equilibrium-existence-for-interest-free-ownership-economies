@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/FullCycle.lean`](../../formal/FullCycle.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 13 clean audits, no sorryAx).
+File: [`formal/FullCycle.lean`](../../formal/FullCycle.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 15 clean audits, no sorryAx).
 
 Label: **proved**, under the assumptions below.
 
@@ -34,3 +34,8 @@ pool separately); log utility; `m`, claims, adjudication, the claims-pool rate a
 designs are given; managers' effort takes `m` as fixed and managers consume outside the household
 sector. Uniqueness is given the rules selecting among undefeated choices and needs holdings to be
 recoverable from wealth (`hinj`).
+
+## Witness/NEGATIVE backfill
+- `fstep_exists_witness`: concrete `fullWitnessEconomy` (one state/project/household, `θ = K = ![1]`, `c = ![0]`, payoff `![![2]]`, beliefs `![1]`, saving rate `1/2`, pooling `0`); `setup_exists` gives a setup (holdings recovered since state wealth is twice the single holding), savings `![4]`, and `fstep_exists` gives a full-cycle step in state `0`.
+- `fstep_exists_NEGATIVE`: same setup, named hypothesis `hS` (positive savings) dropped at `![-4]`; no step exists, since its equilibrium budget would spend `-4` at positive prices on nonnegative holdings.
+- Composition: `fstep_exists` composes the stage-490 equilibrium existence (`sel_exists`) on the setup economy `eco P` with the saving rule. Limits above (foresight, given `m`/claims/rates, `hinj` for uniqueness) unchanged.

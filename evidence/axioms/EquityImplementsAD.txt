@@ -2,3 +2,5 @@
 'EquityImplementsAD.equity_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EquityImplementsAD.shares_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EquityImplementsAD.equity_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EquityImplementsAD.witness_equity_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EquityImplementsAD.equity_equilibrium_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

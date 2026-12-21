@@ -1,8 +1,8 @@
 # Stage 819 — ChosenContributions (members choose their own contributions)
 
-Status: PROVED
+Status: PROVED (the formal header carries no explicit status label — mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim)
 
-File: [`formal/ChosenContributions.lean`](../../formal/ChosenContributions.lean) (8 theorems; imports FairShares). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 8 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
+File: [`formal/ChosenContributions.lean`](../../formal/ChosenContributions.lean) (10 theorems; imports FairShares). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for all declarations including the two new ones, but their audit output is not in evidence.
 
 ## Setting
 
@@ -21,6 +21,8 @@ File: [`formal/ChosenContributions.lean`](../../formal/ChosenContributions.lean)
 - **(iv) `join_beats_storage`.** With `D ≥ 0` every member does at least as well in the fund as with storage, strictly
   better when `D > 0`.
 - **(v) `chosen_equilibrium`.** All of the above at once.
+
+- **Witness/NEGATIVE (backfill).** `chosen_equilibrium_witness` applies `chosen_equilibrium` by name at two members with patience `1` and endowment `2`, `D = 1`, `κ = 1/2`, `ρ = 0`. `chosen_equilibrium_NEGATIVE` drops the named hypothesis `hδ` in the same model (patience `0`): total chosen contributions are `0`, so `0 < S δ w` fails.
 
 ## Not claimed
 

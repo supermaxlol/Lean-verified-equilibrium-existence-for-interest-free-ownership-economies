@@ -103,6 +103,44 @@ theorem Lsup_wage_only (μ m φ : I → ℝ) (hm0 : ∀ i, m i = 0) (hφ : ∀ i
   rw [hm0 i, wage_only hw (hφ i)]
   ring
 
+/-- Concrete witness for `Lsup_bounds`, applied by name with one type
+(`Fin 1`) of mass `2`, non-labour income `0` and leisure weight `1`, at
+wage `3`: aggregate supply lies between `0` and total mass. -/
+theorem Lsup_bounds_witness :
+    0 ≤ Lsup (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+        (fun _ : Fin 1 => (1 : ℝ)) 3 ∧
+      Lsup (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ)) 3 ≤
+        ∑ i : Fin 1, (fun _ : Fin 1 => (2 : ℝ)) i :=
+  Lsup_bounds (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+    (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (by norm_num : (0 : ℝ) ≤ 2))
+    (fun _ : Fin 1 => (by norm_num : (0 : ℝ) ≤ 0))
+    (fun _ : Fin 1 => (by norm_num : (0 : ℝ) < 1)) (by norm_num)
+
+/-- NEGATIVE for `Lsup_bounds`, dropping the single named hypothesis
+`hμ` (nonnegative masses) in the same model: one type with non-labour
+income `0`, leisure weight `1`, at wage `3`, but mass `-1` instead of
+`2`. Then aggregate supply is `-1 / 2`, so the lower bound `0 ≤ Lsup`
+fails without `hμ`; the other hypotheses `hm`, `hφ` and `hw` still
+hold. -/
+theorem Lsup_bounds_NEGATIVE :
+    ¬ (0 ≤ Lsup (fun _ : Fin 1 => (-1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+        (fun _ : Fin 1 => (1 : ℝ)) 3 ∧
+      Lsup (fun _ : Fin 1 => (-1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ)) 3 ≤
+        ∑ i : Fin 1, (fun _ : Fin 1 => (-1 : ℝ)) i) := by
+  intro h
+  have hsup : Lsup (fun _ : Fin 1 => (-1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+        (fun _ : Fin 1 => (1 : ℝ)) 3 = -1 / 2 := by
+    unfold Lsup
+    rw [Fin.sum_univ_one]
+    show (-1 : ℝ) * lopt 3 0 1 = -1 / 2
+    rw [wage_only (w := (3 : ℝ)) (φ := (1 : ℝ)) (by norm_num) (by norm_num)]
+    norm_num
+  rw [hsup] at h
+  have h0 := h.1
+  norm_num at h0
+
 end LabourAggregate
 
 #print axioms LabourAggregate.lopt_continuousOn
@@ -112,3 +150,5 @@ end LabourAggregate
 #print axioms LabourAggregate.Lsup_bounds
 #print axioms LabourAggregate.Lsup_lt_total
 #print axioms LabourAggregate.Lsup_wage_only
+#print axioms LabourAggregate.Lsup_bounds_witness
+#print axioms LabourAggregate.Lsup_bounds_NEGATIVE

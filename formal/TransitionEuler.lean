@@ -82,6 +82,38 @@ theorem cons_limit (α A β K0 : ℝ) (hα : 0 < α) (hα1 : α < 1) (hA : 0 < A
   have h := (converges α A β K0 hα hα1 hA hβ hK0).rpow_const (p := α) (Or.inl hK.ne')
   exact h.const_mul ((1 - α * β) * A)
 
+/-- Concrete witness for `transversality`, applied by name at `α = 1 / 4`,
+`A = 2`, `β = 1 / 2` and `K0 = 2`. -/
+theorem transversality_witness :
+    (∀ t, (1 / 2 : ℝ) ^ t * kpath (1 / 4) 2 (1 / 2) 2 (t + 1) /
+        cpath (1 / 4) 2 (1 / 2) 2 t =
+      (1 / 2) ^ t * ((1 / 4) * (1 / 2) / (1 - (1 / 4) * (1 / 2)))) ∧
+    Tendsto (fun t : ℕ => (1 / 2 : ℝ) ^ t * kpath (1 / 4) 2 (1 / 2) 2 (t + 1) /
+      cpath (1 / 4) 2 (1 / 2) 2 t) atTop (𝓝 0) :=
+  transversality (1 / 4) 2 (1 / 2) 2 (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num)
+
+/-- NEGATIVE for `transversality`, dropping the single named hypothesis
+`hβ1` (`β < 1`) in the same model with `β = 2`; `hα`, `hA`, `hβ`, `hK0`
+and `hab` (`α * β = 1 / 2 < 1`) still hold. The transversality term is
+then `2 ^ t`, which does not tend to zero. -/
+theorem transversality_NEGATIVE :
+    ¬ ((∀ t, (2 : ℝ) ^ t * kpath (1 / 4) 2 2 2 (t + 1) /
+          cpath (1 / 4) 2 2 2 t =
+        (2 : ℝ) ^ t * ((1 / 4) * 2 / (1 - (1 / 4) * 2))) ∧
+      Tendsto (fun t : ℕ => (2 : ℝ) ^ t * kpath (1 / 4) 2 2 2 (t + 1) /
+        cpath (1 / 4) 2 2 2 t) atTop (𝓝 0)) := by
+  intro h
+  have hge : ∀ t : ℕ, (1 : ℝ) ≤ (2 : ℝ) ^ t * kpath (1 / 4) 2 2 2 (t + 1) /
+      cpath (1 / 4) 2 2 2 t := by
+    intro t
+    have he : (2 : ℝ) ^ t * ((1 / 4) * 2 / (1 - (1 / 4) * 2)) = (2 : ℝ) ^ t := by
+      norm_num
+    rw [h.1 t, he]
+    exact one_le_pow₀ (by norm_num)
+  have hle := le_of_tendsto_of_tendsto' tendsto_const_nhds h.2 hge
+  norm_num at hle
+
 end TransitionEuler
 
 #print axioms TransitionEuler.resources
@@ -89,3 +121,5 @@ end TransitionEuler
 #print axioms TransitionEuler.euler
 #print axioms TransitionEuler.transversality
 #print axioms TransitionEuler.cons_limit
+#print axioms TransitionEuler.transversality_witness
+#print axioms TransitionEuler.transversality_NEGATIVE

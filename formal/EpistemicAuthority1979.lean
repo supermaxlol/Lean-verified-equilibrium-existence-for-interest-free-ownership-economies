@@ -28,7 +28,7 @@ to `Admissible`, not a second admissibility definition.
 **Status: PARTIAL (conditional).** Rule-dependence is proved
 in-model; which rulebooks are legitimate, who may issue them and
 appeal against exclusion are OPEN (contestability 1837–1844).
-Counts 0/2/10 unchanged. No repo edit, push, merge, CI or publish.
+Counts 0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace EpistemicPower

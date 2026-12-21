@@ -125,8 +125,20 @@ faithfully as a true one.
 **Supplied:** the admitted log and contract list, the gate and dispatch
 rules, the snapshot context, and the check functions `cc`/`sc` with
 their soundness hypotheses. **Derived:** determinism, idempotence,
-round-trip, dispatch soundness, the ledger join, and the two boundary
-results.
+round-trip, dispatch soundness, the ledger join, and the three
+boundary results.
+
+**Strict witness/NEGATIVE (backfill, not compiled in this round; no
+CI verdict in evidence).** `headline_witness` applies
+`ledger_replay_join` by name at `witnessLedger`: one contract of
+amount `5`, one admitted event with identifier `0`, recognised and
+paid sets `{0}`, stating the settled-stock, owed-stock,
+identifier-determines-event and find legs. `hwf_drop_NEGATIVE`
+keeps that contract and paid set and drops the single named
+hypothesis `hwf` (`EventHistory.WF (L.hist t)`) by duplicating the
+event in the history; replay then double-settles, paying `10`
+rather than the single amount `5`. This is a third NEGATIVE
+boundary, after `replay_not_truth` and `consistency_not_liveness`.
 
 **Built on.** Stage 1217 `ComputeEventRevenueLedger` (`RevenueLedger`,
 `owedAt`, `settledAt`, `duplicate_event_double_counts` — the replay
@@ -607,6 +619,62 @@ theorem consistency_not_liveness {H J S A : Type*} [Fintype H] [Fintype J]
     fun t => EvidenceGate.replay_log hN G x s0 t,
     fun t k => EvidenceGate.log_prefix G x t k⟩
 
+/-- Concrete ledger for the strict witness/NEGATIVE pair: one
+contract of amount `5` between the single parties, one admitted
+event with identifier `0` at time `0` in every history, and
+recognised and paid sets `{0}` at every date. -/
+def witnessLedger :
+    ComputeEventRevenueLedger.RevenueLedger Unit Unit :=
+  ⟨[⟨(), (), (), 5⟩], fun _ => [⟨0, 0, ()⟩],
+    fun _ => ⟨{0}, ∅, ∅, {0}⟩⟩
+
+/-- **Strict witness.** The headline `ledger_replay_join` applied by
+name at `witnessLedger` and date `0`: the replayed settled total is
+the ledger settled stock, the replayed recognised total is the owed
+stock, identifiers determine their events, and each event is found
+by its identifier. -/
+theorem headline_witness :
+    replaySettled ⟨witnessLedger.contracts, witnessLedger.hist 0⟩
+        (witnessLedger.state 0).paid
+      = ComputeEventRevenueLedger.settledAt witnessLedger 0 ∧
+    replaySettled ⟨witnessLedger.contracts, witnessLedger.hist 0⟩
+        (witnessLedger.state 0).recog
+      = ComputeEventRevenueLedger.owedAt witnessLedger 0 ∧
+    (∀ a ∈ witnessLedger.hist 0, ∀ b ∈ witnessLedger.hist 0,
+      a.id = b.id → a = b) ∧
+    (∀ e ∈ witnessLedger.hist 0,
+      (witnessLedger.hist 0).find? (fun a => decide (a.id = e.id))
+        = some e) := by
+  have hwf : EventHistory.WF (witnessLedger.hist 0) := by
+    show EventHistory.WF [⟨0, 0, ()⟩]
+    exact EventHistory.wf_append EventHistory.wf_nil (by simp) (by simp)
+  have h := ledger_replay_join witnessLedger 0 hwf
+  exact ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1⟩
+
+/-- **Strict NEGATIVE.** Same contract of amount `5` and paid set
+`{0}` as `headline_witness`, dropping the single named hypothesis
+`hwf` (`EventHistory.WF (L.hist t)`) by duplicating the admitted
+event in the history: the history is not well-formed and replay
+double-settles, paying `10` rather than the single amount `5`. -/
+theorem hwf_drop_NEGATIVE :
+    ¬ EventHistory.WF ([⟨0, 0, ()⟩, ⟨0, 0, ()⟩] :
+        List (Event Unit)) ∧
+    replaySettled ⟨[⟨(), (), (), 5⟩], [⟨0, 0, ()⟩, ⟨0, 0, ()⟩]⟩ {0}
+      = 10 ∧
+    ¬ replaySettled ⟨[⟨(), (), (), 5⟩], [⟨0, 0, ()⟩, ⟨0, 0, ()⟩]⟩ {0}
+      = 5 := by
+  have hwf : EventHistory.WF (witnessLedger.hist 0) := by
+    show EventHistory.WF [⟨0, 0, ()⟩]
+    exact EventHistory.wf_append EventHistory.wf_nil (by simp) (by simp)
+  have h := (ledger_replay_join witnessLedger 0 hwf).2.2.2.2.2
+    ⟨(), (), (), 5⟩ ⟨0, 0, ()⟩ rfl
+  have h10 : replaySettled
+      ⟨[⟨(), (), (), 5⟩], [⟨0, 0, ()⟩, ⟨0, 0, ()⟩]⟩ {0} = 10 := by
+    show EventEconomy.payable [⟨(), (), (), 5⟩]
+        [⟨0, 0, ()⟩, ⟨0, 0, ()⟩] {0} = 10
+    exact h.1
+  exact ⟨h.2, h10, fun h5 => by omega⟩
+
 end ComputeSettlementReplayConsistency
 
 #print axioms ComputeSettlementReplayConsistency.replaySettled
@@ -618,3 +686,6 @@ end ComputeSettlementReplayConsistency
 #print axioms ComputeSettlementReplayConsistency.regressions
 #print axioms ComputeSettlementReplayConsistency.replay_not_truth
 #print axioms ComputeSettlementReplayConsistency.consistency_not_liveness
+#print axioms ComputeSettlementReplayConsistency.witnessLedger
+#print axioms ComputeSettlementReplayConsistency.headline_witness
+#print axioms ComputeSettlementReplayConsistency.hwf_drop_NEGATIVE

@@ -53,6 +53,17 @@ debt instrument or interest payment is introduced as a financing leg.
   exhaustion (`ComputeLossIncidence.incidence_not_elimination` exhibited
   on the waterfall incidence).
 
+- Backfill witness/NEGATIVE (added in this round, not compiled here;
+  CI confirmation pending): `supplier_seniority_continuity_witness`
+  applies `supplier_seniority_continuity` by name at receipts `6`,
+  supplier due `4`, replacement due `3`, owner due `5`, with all three
+  hypotheses checked;
+  `supplier_seniority_continuity_NEGATIVE_dropping_hcover` drops the
+  named hypothesis `hcover` in the same waterfall with receipts `3`,
+  where supplier seniority pays `3`, not the supplier due in full.
+  Status stays PARTIAL; no label upgrade. 19 declarations, each with
+  `#print axioms`.
+
 ## Assumptions and imports
 
 Imports: `CreditorPriority`, `ComputeLossIncidence` (1201),

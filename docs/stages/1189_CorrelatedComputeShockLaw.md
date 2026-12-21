@@ -18,7 +18,7 @@ admissibility definition (Stage 1040 language only). Imports
 `ComputeDemandMarkovProcess` (1187) and
 `ComputeTechnologyMarkovShocks` (1188) by name; their declarations
 (`DemandShock`, `spend`, `TechShock`, `δcS`) were verified from the
-integrated files, since neither is in `formal/` yet.
+integrated files (both modules are now in `formal/`).
 
 **Supplied:** the joint kernel `P` (the correlation), marginal
 weighting laws, state-contingent price/quantity/revenue/shortfall
@@ -86,7 +86,20 @@ covariance decomposition.
   independence or negative-correlation hypothesis, which must be
   supplied, never assumed. Feeds Stage 1192.
 
-10 theorems, each with `#print axioms`; no sorry/admit.
+- `witness_marginalL_stochastic`: `marginalL_stochastic` applied by
+  name on `Fin 2 × Fin 2` at `ν = ![1 / 2, 1 / 2]` and constant joint
+  kernel `fun _ _ => 1 / 4`.
+- `marginalL_stochastic_NEGATIVE_dropping_hν` (NEGATIVE): same kernel,
+  weights `ν = ![1, 1]`, dropping only `hν : Law ν`; marginal rows sum
+  to `2`, so the marginal kernel is not stochastic.
+
+12 theorems, each with `#print axioms`; no sorry/admit. Label PARTIAL
+matches the formal header. Backfill additions
+(`witness_marginalL_stochastic`,
+`marginalL_stochastic_NEGATIVE_dropping_hν`) were not compiled in
+this round and no CI verdict for them is in evidence; qualified
+`#print axioms` lines are present, but their audit output is not in
+evidence.
 
 ## Design corrections
 
@@ -109,8 +122,9 @@ covariance decomposition.
 - `degenerate_recovers` added per wave discipline 5 (constant-shock
   recovery); `marginalL_stochastic` and `expected_shortfall_mono`
   make the design's import list (`Stochastic`, `ShockIncidence`)
-  load-bearing. Declaration count is 10 theorems, at the top of
-  the design's 8–10 estimate.
+  load-bearing. Declaration count was 10 theorems, at the top of
+  the design's 8–10 estimate, before the backfill witness/NEGATIVE
+  pair brought it to 12.
 - Stage 598's `D` is `CorrelatedFailure.D` and Stage 972's path is
   `ConstrainedShares.pathK`; both are cited under their true
   namespaces, with `aggregate_discount`/`price_cov`/`path_scale`

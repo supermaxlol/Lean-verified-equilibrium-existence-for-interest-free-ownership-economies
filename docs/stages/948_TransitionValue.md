@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/TransitionValue.lean`](../../formal/TransitionValue.lean) (3 audited declarations; imports Mathlib, `TransitionOptimal`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/TransitionValue.lean`](../../formal/TransitionValue.lean) (5 audited declarations; imports Mathlib, `TransitionOptimal`). This backfill edit was not compiled and no CI verdict for it is in evidence; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
 
 * `log_cons`: `log c_t = log ((1 - α β) A) + α log K_t`.
 * `value`: discounted log utility along the path converges, to
@@ -18,3 +18,10 @@ date, and converges to the stationary stock.
 ## Not claimed
 
 Depreciation below one, several households, and paths whose utility sums do not converge.
+
+## Backfill witness and NEGATIVE
+
+- Check-first: no witness/NEGATIVE was in file. Added `optimal_witness`, applying `optimal` by name at `α = 1/2`, `A = 2`, `β = 1/2`, `K0 = 1`, with the alternative path the transition path itself and `U'` its value from `value`.
+- Added `optimal_NEGATIVE`, dropping the single named hypothesis `hβ1` (`β < 1`) in the same model with `β = 2`, constant feasible path `kk = fun _ => 1` and `U' = 0`; the value expression is then `-(1/2) * log 4 < 0`, so `U' ≤ V` fails.
+- Audited count 3 → 5, with qualified `#print axioms` lines for both new declarations. No existing statement was changed or weakened.
+- Label mismatch flagged: the formal header states no PROVED/PARTIAL label, while this note keeps PROVED; the label is not upgraded. Not compiled in this evidence; no CI verdict.

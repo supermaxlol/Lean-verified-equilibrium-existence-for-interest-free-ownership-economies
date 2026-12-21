@@ -891,4 +891,53 @@ theorem demand_no_zero_price_extension (A α γ K L : ℝ)
 
 #print axioms OperatorBestResponseCorrespondence.demand_no_zero_price_extension
 
+/-- Backfill witness: `supplyBR_properties` applied by name at
+one operator, unit input price, unit requirement and unit
+capacity. -/
+theorem witness_supplyBR_properties_backfill :
+    ∃ q : Fin 1 → ℝ, ∃ a : Fin 1 → Fin 1 → ℝ,
+      ∃ cap : Fin 1 → ℝ,
+        (∀ j : Fin 1, 0 ≤ cap j) ∧
+        (∀ p : ℝ, (supplyBR q a cap p).Nonempty) ∧
+        ∀ p : ℝ, Convex ℝ (supplyBR q a cap p) := by
+  refine ⟨fun _ : Fin 1 => (1 : ℝ),
+    fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ),
+    fun _ : Fin 1 => (1 : ℝ),
+    fun _ => by show (0 : ℝ) ≤ 1; norm_num,
+    ?_, ?_⟩
+  · exact (supplyBR_properties (J := Fin 1) (ι := Fin 1)
+      (fun _ : Fin 1 => (1 : ℝ))
+      (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+      (fun _ : Fin 1 => (1 : ℝ))
+      (fun _ => by show (0 : ℝ) ≤ 1; norm_num)).1
+  · exact (supplyBR_properties (J := Fin 1) (ι := Fin 1)
+      (fun _ : Fin 1 => (1 : ℝ))
+      (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+      (fun _ : Fin 1 => (1 : ℝ))
+      (fun _ => by show (0 : ℝ) ≤ 1; norm_num)).2.1
+
+#print axioms OperatorBestResponseCorrespondence.witness_supplyBR_properties_backfill
+
+/-- **NEGATIVE (backfill): dropping `hcap`.** Same one-operator
+model with capacity `-1`: the capacity bound fails and supply is
+empty at price `0`, so `hcap` carries nonemptiness. -/
+theorem negative_supplyBR_without_hcap_backfill :
+    ∃ q : Fin 1 → ℝ, ∃ a : Fin 1 → Fin 1 → ℝ,
+      ∃ cap : Fin 1 → ℝ,
+        (¬ ∀ j : Fin 1, 0 ≤ cap j) ∧
+        ¬ (supplyBR q a cap (0 : ℝ)).Nonempty := by
+  refine ⟨fun _ : Fin 1 => (1 : ℝ),
+    fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ),
+    fun _ : Fin 1 => (-1 : ℝ),
+    ?_, ?_⟩
+  · intro hcap
+    have h0 : (0 : ℝ) ≤ -1 := hcap 0
+    norm_num at h0
+  · rintro ⟨x, hx⟩
+    obtain ⟨hx0, hxcap⟩ := hx.1 0
+    have hxcap' : x 0 ≤ (-1 : ℝ) := hxcap
+    linarith
+
+#print axioms OperatorBestResponseCorrespondence.negative_supplyBR_without_hcap_backfill
+
 end OperatorBestResponseCorrespondence

@@ -64,9 +64,26 @@ theorem holder_works_less (hw : 0 < w) (hφ : 0 < φ) (m : ℝ) (hm : 0 < m) :
   apply div_lt_div_of_pos_right _ (by positivity)
   nlinarith
 
+
+/-- Backfill witness (Stage 954): `holder_works_less` at wage `w = 2`,
+leisure weight `φ = 1` and capital income `m = 1`: the holder chooses
+strictly fewer hours than a household with no non-labour income. -/
+theorem witness_holder_works_less : lstar 2 1 1 < lstar 2 0 1 :=
+  holder_works_less (by norm_num) (by norm_num) 1 (by norm_num)
+
+/-- Backfill NEGATIVE (Stage 954): dropping the named hypothesis `hm`
+(`0 < m`) in the same model breaks `holder_works_less`: at `m = 0` the
+two chosen hours coincide, so the strict inequality fails. -/
+theorem holder_works_less_NEGATIVE :
+    ¬ ∀ w φ m : ℝ, 0 < w → 0 < φ → lstar w m φ < lstar w 0 φ := by
+  intro h
+  exact lt_irrefl _ (h 2 1 0 (by norm_num) (by norm_num))
+
 end LabourIncomeEffect
 
 #print axioms LabourIncomeEffect.corner
 #print axioms LabourIncomeEffect.no_income
 #print axioms LabourIncomeEffect.income_effect
 #print axioms LabourIncomeEffect.holder_works_less
+#print axioms LabourIncomeEffect.witness_holder_works_less
+#print axioms LabourIncomeEffect.holder_works_less_NEGATIVE

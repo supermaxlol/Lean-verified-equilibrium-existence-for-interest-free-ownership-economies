@@ -4,3 +4,5 @@
 'ExactClaims.solvent_truthful' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ExactClaims.solvent_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ExactClaims.robust_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactClaims.profitable_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactClaims.profitable_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

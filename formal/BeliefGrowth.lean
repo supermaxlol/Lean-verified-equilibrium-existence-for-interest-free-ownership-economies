@@ -86,6 +86,43 @@ theorem share_update [Nonempty Hh] (hS : ∀ h, 0 < S h) (hπ : ∀ h s, 0 < π 
   have := hR s
   field_simp
 
+/-- Witness: two households saving `1` and `2`, beliefs `(1/2,1/2)` and
+`(1/4,3/4)`, returns `(2,3)`, saving fractions `(1/4,1/2)` between `1/4` and
+`1/2` in state `0`; `growth_between` applies. -/
+theorem growth_between_witness :
+    ∃ (S : Fin 2 → ℝ) (π : Fin 2 → Fin 2 → ℝ) (R bh : Fin 2 → ℝ) (lo hi : ℝ) (s : Fin 2),
+      (∀ h, 0 < S h) ∧ (∀ h s, 0 < π h s) ∧ (∀ s, 0 ≤ R s) ∧
+      (∀ h, lo ≤ bh h) ∧ (∀ h, bh h ≤ hi) ∧
+      lo * (R s * ∑ h, S h) ≤ ∑ h, bh h * W R S π h s ∧
+      ∑ h, bh h * W R S π h s ≤ hi * (R s * ∑ h, S h) := by
+  refine ⟨![1, 2], ![![1 / 2, 1 / 2], ![1 / 4, 3 / 4]], ![2, 3], ![1 / 4, 1 / 2], 1 / 4, 1 / 2, 0,
+    fun h => by fin_cases h <;> norm_num,
+    fun h s => by fin_cases h <;> fin_cases s <;> norm_num,
+    fun s => by fin_cases s <;> norm_num,
+    fun h => by fin_cases h <;> norm_num,
+    fun h => by fin_cases h <;> norm_num, ?_⟩
+  exact growth_between (fun h => by fin_cases h <;> norm_num)
+    (fun h s => by fin_cases h <;> fin_cases s <;> norm_num)
+    (fun s => by fin_cases s <;> norm_num)
+    (fun h => by fin_cases h <;> norm_num)
+    (fun h => by fin_cases h <;> norm_num) 0
+
+/-- NEGATIVE: dropping the named hypothesis `hlo` (`lo` below every saving
+fraction) by taking `lo = 1` in the same economy, the lower growth bound
+fails: it would require `6 ≤ 9 / 4`. -/
+theorem growth_between_NEGATIVE :
+    ∃ (S : Fin 2 → ℝ) (π : Fin 2 → Fin 2 → ℝ) (R bh : Fin 2 → ℝ) (lo hi : ℝ) (s : Fin 2),
+      (∀ h, 0 < S h) ∧ (∀ h s, 0 < π h s) ∧ (∀ s, 0 ≤ R s) ∧
+      ¬ (∀ h, lo ≤ bh h) ∧ (∀ h, bh h ≤ hi) ∧
+      ¬ lo * (R s * ∑ h, S h) ≤ ∑ h, bh h * W R S π h s := by
+  refine ⟨![1, 2], ![![1 / 2, 1 / 2], ![1 / 4, 3 / 4]], ![2, 3], ![1 / 4, 1 / 2], 1, 1 / 2, 0,
+    fun h => by fin_cases h <;> norm_num,
+    fun h s => by fin_cases h <;> fin_cases s <;> norm_num,
+    fun s => by fin_cases s <;> norm_num,
+    fun h => by have := h 0; norm_num at this,
+    fun h => by fin_cases h <;> norm_num, ?_⟩
+  norm_num [W, P, Fin.sum_univ_two]
+
 end BeliefGrowth
 
 end
@@ -95,3 +132,5 @@ end
 #print axioms BeliefGrowth.growth_common
 #print axioms BeliefGrowth.growth_between
 #print axioms BeliefGrowth.share_update
+#print axioms BeliefGrowth.growth_between_witness
+#print axioms BeliefGrowth.growth_between_NEGATIVE

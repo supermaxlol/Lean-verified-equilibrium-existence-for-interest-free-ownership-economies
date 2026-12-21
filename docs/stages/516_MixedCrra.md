@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/MixedCrra.lean`](../../formal/MixedCrra.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 10 clean audits, no sorryAx).
+File: [`formal/MixedCrra.lean`](../../formal/MixedCrra.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 12 clean audits, no sorryAx).
 
 Label: **proved**, under the assumptions below.
 
@@ -21,3 +21,5 @@ Household `h` has relative risk aversion `1 + δ_h` with `δ_h > −1`: above on
 
 Limits: one period. Risk neutrality (`δ = −1`) and utilities outside the constant relative risk aversion class
 are not covered.
+
+Witness/NEGATIVE (fix pass): `mixed_exists_witness` (`δ = ![−1/2, 1]`, payoff `2`); `mixed_exists_hcov_drop_NEGATIVE` drops `hcov` with `hpay` retained — uncovered state wealth is `0`, so no `CEq` exists. Axiom audits for both added.

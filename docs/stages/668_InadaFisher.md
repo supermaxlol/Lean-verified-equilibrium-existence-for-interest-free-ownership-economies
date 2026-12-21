@@ -2,7 +2,10 @@
 
 Status: PARTIAL
 
-File: [`formal/InadaFisher.lean`](../../formal/InadaFisher.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx; 22 linter warnings, not errors).
+Scope check: Claims to close the CRRA risk-aversion-below-one item, but the CRRA instance of CEI is paper only. The claims below are limited to what the Lean states.
+
+
+File: [`formal/InadaFisher.lean`](../../formal/InadaFisher.lean). Axiom audits: 4 qualified `#print axioms` (`InadaFisher.max_inP`, `InadaFisher.equilibrium`, `InadaFisher.equilibrium_witness`, `InadaFisher.equilibrium_hB_drop_NEGATIVE`); `evidence/axioms/InadaFisher.txt` records only `propext`, `Classical.choice`, `Quot.sound` for the first 2, no `sorryAx`. The two witness/NEGATIVE audits are not yet recorded there: no compile verdict was obtained in the backfill round. The helper `linearCEI` carries no separate audit.
 
 **The gap.** 661 assumed supergradients and directional derivatives at every holding of positive value. With CRRA risk aversion below one, this fails. A holding can have positive value but pay nothing in a state the household thinks possible, and there the marginal value is infinite.
 
@@ -18,3 +21,9 @@ File: [`formal/InadaFisher.lean`](../../formal/InadaFisher.lean). Status: **comp
 - **(iii) `equilibrium`.** 661's conclusions hold under the weaker hypotheses: markets clear, prices are positive, budgets bind, and holdings are optimal.
 
 **CRRA instance (on paper):** P_k is holdings with positive wealth in every state of positive belief. Concavity comes from 660 `M_concave`. At zero wealth in a believed state s, any issue paying in s is unheld, and M(z + t·e_j) − M(z) ≥ c·t^(1−γ). So the slope is at least c·t^(−γ), which tends to infinity.
+
+Limits (actual): `equilibrium` assumes the abstract `CEI` package — continuity, homogeneity and concavity of `M k`, supergradient and directional derivatives only on `P k`, and the Inada property outside `P k` — plus positive budgets (`hB`) and valuedness (`hvalued`, some household has positive gradient for each issue at every feasible allocation in `P`). The CRRA instance of `CEI`, including its Inada property, is paper only, so the stage remains PARTIAL.
+
+## Witness and NEGATIVE
+
+`equilibrium_witness`: one household and one issue (`Fin 1`), linear `M k z = z 0`, gradient `1`, `P k` the feasible holdings of positive value, `B = 1`; `equilibrium` applied by name. In this model every feasible holding of positive value already lies in `P k`, so the `inada` field is vacuous and the witness does not exercise the Inada boundary. `equilibrium_hB_drop_NEGATIVE`: same `CEI` model and valuedness with `B = 0`; `hB` dropped, and clearing plus positive prices contradict the zero budget, so no equilibrium exists.

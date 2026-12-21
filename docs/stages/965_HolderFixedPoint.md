@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/HolderFixedPoint.lean`](../../formal/HolderFixedPoint.lean) (6 audited declarations; imports Mathlib, `LabourIncomeEffect`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/HolderFixedPoint.lean`](../../formal/HolderFixedPoint.lean) (8 audited declarations; imports Mathlib, `LabourIncomeEffect`). Not compiled in this backfill round; no CI verdict in evidence.
 
 Wage-only households supply the total `L_w > 0` (Stage 957). The capital holder chooses hours as
 in Stage 953, at the wage `w > 0`. Its capital income grows with total labour: `m = ρ L` with
@@ -21,3 +21,16 @@ hours are pinned down, in both the interior and the corner case.
 ## Not claimed
 
 That the wage and `ρ` are themselves set by the same equilibrium. Stage 966 does this at the stationary state only.
+
+## Backfill audit
+
+Witness: `fixed_witness` applies `fixed` by name at wage, capital
+income per unit of labour, leisure weight and wage-only labour all
+equal to one. NEGATIVE: `interior_iff_NEGATIVE` drops the named
+hypothesis `hρ` (`0 ≤ ρ`) in `interior_iff` at the same other
+parameters with `ρ = -3`; the right-hand inequality holds and the
+left-hand one fails, so the equivalence breaks.
+Label: the formal header carries no explicit status label, so the note
+label PROVED is retained and flagged as unmatched in the header, not
+upgraded. Not compiled in this backfill round; no CI verdict in
+evidence.

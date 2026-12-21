@@ -18,7 +18,7 @@ decisive at quota ≥ 1/2, single-holder decisive condition,
 complement weight bound (`VotingPower.quota_proper`,
 `single_decisive_iff`, `complement_blocks`, 1081) —
 grep-verified in `formal/`. stage integrated in v2.32 only; not
-integrated, no repo edits or commits. Neighbours 1410,
+integrated. Neighbours 1410,
 1411, 1413–1416 prose-cited only, not imported. **No
 institution in hand and none claimed**; parameters and
 outcomes are supplied numbers for two stated designs.
@@ -87,19 +87,18 @@ control; higher amendment quota ≠ stability/legitimacy.
 
 ## NEGATIVE
 
-- `single_holder_decisive_NEGATIVE`: top share 3/5 vs
-  decisive quota 1/2 ⇒ margin 1/10; broad top 1/5 margin
-  −3/10. Above quota one holder carries decisive weight
-  alone at stated numbers.
-- `amendment_quota_one_NEGATIVE`: quota 1 ⇒ blocking
-  threshold 0; 3/4 ⇒ 1/4; 3/5 ⇒ 2/5. Quota one needs
-  everyone: paralysis as arithmetic, not protection.
-- `floor_weight_one_NEGATIVE`: weight 1, payout 1000 ⇒
-  pool 0; weight 0 ⇒ floor/holder 0 at population 50;
-  weight 6/5 ⇒ pool −200. Extremes delete one side.
-- `output_gain_broad_loss_NEGATIVE`: output 1000 > 950
-  by 50, broad income at profit 300 falls 180 → 60, gap
-  −120; no dominance on both. Trade-off, not dominance.
+- `single_holder_decisive_NEGATIVE`: same witness record,
+  broad top share 3/5 vs decisive quota 1/2 ⇒ criterion
+  fails, top share reduction 0, positive reduction leg fails.
+- `amendment_quota_one_NEGATIVE`: same record, concentrated
+  quota 1 ⇒ quota-order hypothesis fails, blocking threshold
+  0, lower broad threshold leg fails.
+- `floor_weight_one_NEGATIVE`: same record, concentrated
+  floor weight 1 ⇒ weight-order hypothesis fails, pool 0,
+  lower broad pool leg fails.
+- `output_gain_broad_loss_NEGATIVE`: same record, broad
+  broad share 1/5 ⇒ broad-share criterion fails, gap 0,
+  positive gap leg fails.
 
 ## Witness (concrete)
 
@@ -165,8 +164,8 @@ landed `single_decisive_iff`, all transcribed with
 `div_lt_one`/`sub_div`/`mul_div_mul_left` forms; `ring`
 on floor scaling with division; tuple indices in
 joint/headline projections; import weight of
-`ConstitutionComparison`/`VotingPower`. Audit: 995 lines,
-32 declarations, 32 qualified `#print axioms` in
+`ConstitutionComparison`/`VotingPower`. Audit: 1061 lines,
+33 declarations, 33 qualified `#print axioms` in
 declaration order, fields one per line, clean token audit
 (no sorry/admit, no lambda, no tool mentions).
 
@@ -178,4 +177,6 @@ declaration order, fields one per line, clean token audit
   record. Evaluating a definition at numbers does not
   count as this witness.
 - Label stays PARTIAL. OPEN gaps stay as stated above.
+- Changed: all four NEGATIVEs. Old arithmetic legs. New same record forms. One named criterion fails in each. The matching conclusion leg fails.
+- Not compiled in this round: no local compile verdict; CI is the verdict.
 Composition OPEN: `cited_constitutional_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.

@@ -2,7 +2,7 @@
 
 Status: PARTIAL
 
-Lean 4.35 / Mathlib + `GEOverlap`, 7 audited declarations, all
+Lean 4.35 / Mathlib + `GEOverlap`, 9 audited declarations, plus the `witnessEconomy` definition, all
 `[propext, Classical.choice, Quot.sound]`. The stage-242 and stage-257 sources are inlined.
 
 Setting: `ArrowDebreu.Economy` — finitely many households and goods; each household has a
@@ -31,3 +31,18 @@ aggregate production set rather than one per firm; market clearing is with free 
 (`≤`); finite goods.
 
 Capstone witness/NEGATIVE pair: `formal/Witness260.lean`; see `docs/connect-bridges/CAPSTONE_WITNESSES.md`. PARTIAL; counts unchanged 0 / 2 / 10; no label upgraded.
+
+Four tests (fix brief section 1). Witness:
+`ArrowDebreu.Economy.witness_equilibrium_exists` applies the headline to
+the concrete economy `witnessEconomy` (distinct linear tastes,
+endowments `ω i s = i + s + 1`, equal shares, production set the convex
+hull of inaction and `![1, -1]`, `M = 4`), which satisfies every
+structure field. NEGATIVE: `ArrowDebreu.Economy.equilibrium_exists_NEGATIVE`
+drops the named field `Y_compact` with `Y = Set.univ`, still convex and
+containing inaction; profit is then unbounded at any simplex price and
+no plan maximises it. The same pair also exists in
+`formal/Witness260.lean`. Composition: the stage-242 and stage-257
+sources are inlined and the headline applies the set-valued
+Gale-Nikaido-Debreu theorem inside the file; no separate stage import is
+claimed. Hollow: the price, plan and optimal bundles are derived from
+the primitives, not returned from a supplied equilibrium.

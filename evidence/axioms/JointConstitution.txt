@@ -1,1 +1,5 @@
 'JointConstitution.joint_constitution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointConstitution.S_one_wit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointConstitution.dmin_wit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointConstitution.joint_constitution_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointConstitution.joint_constitution_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

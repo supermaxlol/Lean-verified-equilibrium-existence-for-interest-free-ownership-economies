@@ -113,7 +113,7 @@ end
 
 /-- Headline bridge (overlap audit reuse wiring): this stage's headline
 is wired to the existing `HouseholdOptimalityBinding.binding_and_field_projections_at_supplied_equilibrium`, used here as the proof;
-its hypotheses are supplied, not re-derived in this draft. -/
+its hypotheses are supplied, not re-derived in this module. -/
 theorem headline_bridge :
     ∀ {I : Type*} {κ : Type*} {J : Type*}
   {P : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J]

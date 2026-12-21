@@ -37,8 +37,7 @@ states what may be asked. No superseded index draft kept.
 **Status: PARTIAL (conditional).** Request shape only; authority
 to demand a proof, holder consent and concrete proof system are
 OPEN (Waves V/IX). Counts 0 closed-conditional /
-2 NEGATIVE-bounded / 10 PARTIAL unchanged. No repo edit, push,
-merge or publish.
+2 NEGATIVE-bounded / 10 PARTIAL unchanged. Merged to main; not a tagged release.
 -/
 
 namespace PrivacyGate
@@ -173,7 +172,7 @@ question to a named gate for a declared purpose under an exact
 rule version, identity attributes are never requestable, and
 the canonical request matches the recognition gate whose
 decision and whose private proof both succeed in-model. -/
-theorem proofRequestSemantics1905_PARTIAL :
+theorem proofRequestSemantics1905_canonical_check_PARTIAL :
     WellFormedProofRequest canonicalProofRequest ∧
       RequestMatchesGate recognitionGateSpec
         canonicalProofRequest ∧
@@ -184,7 +183,7 @@ theorem proofRequestSemantics1905_PARTIAL :
   ⟨witness_1905.1, witness_1905.2.1, request_identity_NEGATIVE.1,
     rfl⟩
 
-#print axioms PrivacyGate.proofRequestSemantics1905_PARTIAL
+#print axioms PrivacyGate.proofRequestSemantics1905_canonical_check_PARTIAL
 #print axioms PrivacyGate.request_identity_NEGATIVE
 #print axioms PrivacyGate.witness_1905
 

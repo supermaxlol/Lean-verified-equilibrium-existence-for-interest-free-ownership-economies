@@ -2,7 +2,7 @@
 
 Status: PARTIAL
 
-Lean 4.35 + Mathlib. 13 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/IncompleteMarketsExistence.lean`](../../formal/IncompleteMarketsExistence.lean).
+Lean 4.35 + Mathlib. 15 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/IncompleteMarketsExistence.lean`](../../formal/IncompleteMarketsExistence.lean).
 
 SCOPE: ONE GOOD PER STATE. Everything here is for a single consumption good in each state, so
 asset payoffs are real and do not depend on spot prices. With several goods per state,
@@ -39,3 +39,20 @@ demand depends on `ψ` only through its action on the marketed span, so demand n
 as some `ψ s → 0`; the boundary argument has to be made in the space of asset prices (the
 no-arbitrage cone), where the needed desirability bound near arbitrage prices is not proved
 here. Also limited to: spanned endowments, one date, CRRA marginal utility.
+
+Four tests (fix brief section 1). Witness: `witness_dem_continuousAt`
+with one state, one asset paying `1`, probability `![1]`, log utility,
+endowment portfolio `![1]` and state price `ψ0 = ![1]`; every hypothesis
+is checked and `dem_continuousAt` is applied. NEGATIVE:
+`dem_continuousAt_NEGATIVE` drops the named hypothesis
+`hψ0 : ∀ s, 0 < ψ0 s` at the zero state price; demand is `![1]` at every
+strictly positive price (the budget binds) but `0` at price zero, where no
+optimal payoff exists because doubling any marketed payoff is still
+affordable and strictly better, so demand is discontinuous there along
+prices `(1 / 2) ^ n`. This is a minimal one-state model; existence of a
+clearing price in the general setting remains NOT proved here, as stated
+above. Composition: OPEN across stages — the file is Mathlib-only and
+copies the stage 380 definitions rather than importing them; inside the
+file the headline is proved from `dem_spec`, `opt_floor`, `opt_le` and
+`opt_unique`. Hollow: continuity of demand is derived by the headline,
+not supplied.

@@ -79,8 +79,43 @@ theorem tie_distinct (γ lam : ℝ) (θ θ' : I → ℝ) (hγ : 0 < γ) (hl0 : 0
   rw [div_left_inj' (by linarith : (1 + γ) ≠ 0), add_left_inj] at hi
   exact mul_left_cancel₀ h1 hi
 
+/-- Concrete witness. Two households, issuance rate one, pro-rata
+fraction one half, distribution three quarters and one quarter: by
+`tie_rest` its issuance is a rest point for the saving fractions
+`θ i / s i`. -/
+theorem tie_rest_witness :
+    let s := issue 1 (1 / 2) (fun i : Fin 2 => if i = 0 then (3 : ℝ) / 4 else 1 / 4)
+    let κ : Fin 2 → ℝ :=
+      fun i => (if i = 0 then (3 : ℝ) / 4 else 1 / 4) / s i
+    (∀ i, 0 ≤ κ i) ∧ (∀ i, κ i = 0 ↔ (if i = 0 then (3 : ℝ) / 4 else 1 / 4) = 0) ∧
+      saveStep κ s = (fun i : Fin 2 => if i = 0 then (3 : ℝ) / 4 else 1 / 4) ∧
+      stepK 1 (1 / 2) κ s = s :=
+  tie_rest 1 (1 / 2) (fun i : Fin 2 => if i = 0 then (3 : ℝ) / 4 else 1 / 4)
+    (by norm_num) (by norm_num) (by norm_num)
+    ⟨fun i => by
+      show 0 ≤ (if i = 0 then (3 : ℝ) / 4 else 1 / 4)
+      split_ifs <;> norm_num,
+     by norm_num [Fin.sum_univ_two]⟩
+
+/-- NEGATIVE. Drop the single named hypothesis `hθ`: with the constant
+weights three quarters at both households (sum three halves, not a
+distribution) and the same issuance rate and pro-rata fraction, the
+saving step returns one half at household `0`, not three quarters, so
+the `saveStep κ s = θ` conjunct of `tie_rest` fails. -/
+theorem tie_rest_NEGATIVE :
+    ¬ saveStep
+        (fun i : Fin 2 =>
+          (3 : ℝ) / 4 / issue 1 (1 / 2) (fun _ : Fin 2 => (3 : ℝ) / 4) i)
+        (issue 1 (1 / 2) (fun _ : Fin 2 => (3 : ℝ) / 4)) =
+      (fun _ : Fin 2 => (3 : ℝ) / 4) := by
+  intro h
+  have h0 := congrFun h 0
+  norm_num [saveStep, issue, Fin.sum_univ_two] at h0
+
 end TieContinuum
 
 #print axioms TieContinuum.issue_pos
 #print axioms TieContinuum.tie_rest
 #print axioms TieContinuum.tie_distinct
+#print axioms TieContinuum.tie_rest_witness
+#print axioms TieContinuum.tie_rest_NEGATIVE

@@ -86,10 +86,19 @@ rather than defaults.
   `pool_and_dispatch_fail_together`). Capital calls are not insurance
   against aggregate risk.
 
+- Backfill witness/NEGATIVE (added in this round, not compiled here;
+  CI confirmation pending): `call_clears_iff_liquid_witness` applies
+  `call_clears_iff_liquid` by name to a one-owner call (share `1`, need
+  `4`, liquid wealth `5`, capped payment `4`) with `hshare` and `hpaid`
+  checked; `call_clears_iff_liquid_NEGATIVE_dropping_hshare` drops the
+  named hypothesis `hshare` in the same model with share `2` and capped
+  payment `5`, where `hpaid` still holds but the shortfall identity
+  fails. Status stays PARTIAL; no label upgrade.
+
 Definitions: `CapitalCall` (dated need, shares, statewise liquid
 wealth, capped payments), `CallClears`, `cappedCapacity` (aggregate
 capped pro-rata payments), `postCallShare` (dilution share formula).
-13 declarations, each with `#print axioms`.
+15 declarations, each with `#print axioms`.
 
 ## Built on
 

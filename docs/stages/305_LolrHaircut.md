@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-Lean 4.35 + Mathlib. 4 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
+Lean 4.35 + Mathlib. 6 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings.
 
 ## Setting
 A bank pledges collateral worth `V0` today, which will be worth `V s` in state `s` at repayment. The central bank lends `(1 − h) V0` at zero interest and recovers `min(V s, loan)`. To raise cash `X`:
@@ -27,3 +27,8 @@ The design has a tension: a safe haircut must be large, while a usable facility 
 - Solvency is not modelled. The theorem protects the central bank through collateral; it does not separate solvent from insolvent banks beyond that.
 - The encumbrance cost `λ` and market costs `m0`, `m1` are given constants, not derived.
 - One period, one bank, no general-equilibrium feedback from central-bank lending to collateral prices.
+
+## Witness and NEGATIVE (four tests)
+- `lolr_design_witness`: collateral `100` worth `90`/`110`, worst drop `1/10`, shadow cost `1/20`, market costs `1/25` and `1/5`. Every hypothesis of `lolr_design` holds and the headline is applied.
+- `lolr_design_NEGATIVE_without_hcap`: worst drop `1/2`, shadow cost `1`, stress cost `1` drops `hcap`; every safe haircut costs at least `2` per unit, so no design haircut exists.
+- OPEN: `safe_zero_loss`, `loss_antitone` and `market_iff` still have no named witness/NEGATIVE pair.

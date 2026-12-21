@@ -1,6 +1,6 @@
 # Stage 1016: IntegratedStability (stability of the integrated economy, and where it fails)
 
-File: [`formal/IntegratedStability.lean`](../../formal/IntegratedStability.lean) (17 audited declarations; imports Mathlib, `IntegratedStationary`, `ManySaverForget`, `ManySaverRate`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/IntegratedStability.lean`](../../formal/IntegratedStability.lean) (19 audited declarations; imports Mathlib, `IntegratedStationary`, `ManySaverForget`, `ManySaverRate`). Result: **PARTIAL** (label as in the formal header). The witness/NEGATIVE backfill below is not compiled in this round and has no CI verdict in evidence.
 
 Setting of Stages 1014-1015: constant saving share `s > 0`, `0 < δ < 1`, given fractions
 `κ_i > 0`, `0 ≤ λ < 1`, incomes `m_i` in the hours decision held fixed. Stage 1014's equilibrium
@@ -51,6 +51,15 @@ Status: **PARTIAL.** Global convergence of the whole integrated path is **PROVED
 constant saving share, given `κ_i > 0`, `λ < 1`, `0 < δ < 1` and incomes `m_i` fixed in the
 hours decision; the failure cases are **PROVED** (NEGATIVE results). The economy with optimal
 saving, or with dividend income in the hours decision, is **OPEN**.
+
+**Backfill witness and NEGATIVE** (not compiled, no CI verdict in evidence).
+
+* `witness_integrated_converge`: `integrated_converge` applied by name at one household type
+  (`μ = 1`, `m = 0`, `φ = 1`, `κ = 1`), `A = 1`, `α = s = δ = lam = 1 / 2`, `K0 = 1`,
+  starting shares `x0 = 1`, to the stationary state from Stage 1015's `exists_unique`.
+* `integrated_converge_NEGATIVE_dropping_h0`: same model with `K0 = 0`, dropping the named
+  hypothesis `h0` (`0 < K0`); capital stays at `0` every date, so it does not converge to the
+  positive stationary capital.
 
 ## Not claimed
 

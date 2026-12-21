@@ -25,8 +25,7 @@ separation via `separation_drop_NEGATIVE`.
 
 **Status: PARTIAL.** Context binding and union bound PROVED
 in-model; composition of concrete schemes under concurrent/
-adaptive adversaries is OPEN. Counts 0/2/10 unchanged. No repo edit,
-push, merge or publish.
+adaptive adversaries is OPEN. Counts 0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace InstitutionalAccessControl

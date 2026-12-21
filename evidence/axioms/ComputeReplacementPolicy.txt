@@ -6,10 +6,18 @@
 'ComputeReplacementPolicy.constant_rate_target' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeReplacementPolicy.wear_only_reserve_shortfall' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeReplacementPolicy.obsolescence_raises_required' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComputeReplacementPolicy.persistent_shortfall_exhausts_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeReplacementPolicy.persistent_shortfall_exhausts_capacity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'ComputeReplacementPolicy.reserve_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeReplacementPolicy.reserve_identity_preserving' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComputeReplacementPolicy.reserve_cannot_fund_persistent_shortfall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeReplacementPolicy.reserve_cannot_fund_persistent_shortfall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'ComputeReplacementPolicy.funded_preservation_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeReplacementPolicy.partial_depreciation_requirement' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeReplacementPolicy.policy_1147' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeReplacementPolicy.target_preserved_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeReplacementPolicy.target_preserved_NEGATIVE_dropping_hKc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

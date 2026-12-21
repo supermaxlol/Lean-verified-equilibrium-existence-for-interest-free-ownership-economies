@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/NetFX.lean`](../../formal/NetFX.lean) (11 theorems; imports `ShockIncidence`). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 11 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
+File: [`formal/NetFX.lean`](../../formal/NetFX.lean) (13 theorems; imports `ShockIncidence`). Status: **compiled** for the pre-backfill release version only (fresh build of the release in CI: 0 errors, 0 warnings, 11 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx); the backfill declarations below were not compiled in this round and their axiom-audit output is not in evidence.
 
 ## Setting
 
@@ -39,3 +39,7 @@ The project's gross foreign surplus is `G s = FXR s − FXI s`. The net contribu
 - The exchange rate and foreign prices are given. Stage 810 also takes `e` as exogenous.
 - `FXO` must be measured against a stated alternative use.
 - No claim is made about economy-wide welfare.
+
+## Backfill
+
+`netfx_witness` applies `nfx_own_eq`, `nfx_own_nonneg_iff`, `stranded_own`, `low_state_better`, `min_share` and `retention` by name at `β = 1 / 4`, `G = 8`, `O = 2`, `F = 3`, `Q = 2`, `M = 8`. `nfx_own_eq_without_nonneg_surplus_NEGATIVE` drops the named hypothesis `hG : 0 ≤ G` of `nfx_own_eq` in the same model (`β = 1 / 4`, `G = -4`, `O = 2`). Qualified `#print axioms` lines for both are in the source; they were not compiled in this round and audit output is not in evidence. Label check: the formal header carries no explicit PROVED/PARTIAL label, so the note's Status: PROVED has no header label to align to — mismatch flagged, label retained for the proved headlines.

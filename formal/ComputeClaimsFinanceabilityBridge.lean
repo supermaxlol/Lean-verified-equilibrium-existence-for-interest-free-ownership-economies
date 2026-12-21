@@ -133,6 +133,21 @@ settled net flows: no term in the financeability test reads it.
   the buffer term: waiving it admits exactly the
   insolvent-at-settlement projects of `par_accounting_overstates`.
 
+**Strict witness/NEGATIVE (backfill, not compiled in this round; no
+CI verdict in evidence).** `headline_witness` applies
+`claims_financeable_iff` by name at `witnessClaims` (subscriptions
+`3`, construction `1`, reserve `0`, settled flows `[-2, 2]`,
+receivables gap `2`): haircut exactly `2` and the full test
+`1 + 0 + 2 ≤ 3`, so the project is financeable.
+`hle_drop_NEGATIVE` keeps construction, reserve, flows and gap and
+drops the single named hypothesis `hle`
+(`construction + reserve + haircut ≤ subscriptions`) by lowering
+subscriptions to `2`: the par test `1 + 0 ≤ 2` still passes, the
+full test fails, and the project is not financeable. This is a
+third NEGATIVE boundary, after `recognised_not_financeable` and
+`haircut_cannot_be_waived`. Declarations 11 before, 15 after
+(1 structure, 4 definitions, 10 theorems); label remains PARTIAL.
+
 **Built on.** Stage B2 (`EscFinancedProject.financeable_from_activity`,
 `receivables_overstate`, `unrecognised_cannot_fund`,
 `recognition_lag_costs_buffer`, `bufferNeeded_antitone`,
@@ -906,6 +921,73 @@ theorem haircut_cannot_be_waived :
       have hle' := not_lt.mp hle
       exact hnf (hiff.mpr hle')
 
+/-- Concrete project for the strict witness/NEGATIVE pair:
+subscriptions `3`, construction `1`, reserve `0`, settled flows
+`[-2, 2]`, receivables gap `2`. -/
+def witnessClaims : ClaimsFinanceability where
+  subscriptions := 3
+  construction := 1
+  reserve := 0
+  netFlows := [-2, 2]
+  receivablesGap := 2
+
+/-- Same project with subscriptions lowered to `2`, dropping the
+named hypothesis `hle` of the financeability test. -/
+def witnessClaimsShort : ClaimsFinanceability where
+  subscriptions := 2
+  construction := 1
+  reserve := 0
+  netFlows := [-2, 2]
+  receivablesGap := 2
+
+/-- **Strict witness.** The headline `claims_financeable_iff`
+applied by name at `witnessClaims`: haircut exactly `2`, the full
+test `1 + 0 + 2 ≤ 3` holds, and the project is financeable. -/
+theorem headline_witness :
+    financeable witnessClaims ∧ haircut witnessClaims = 2 ∧
+      witnessClaims.construction + witnessClaims.reserve
+        + haircut witnessClaims ≤ witnessClaims.subscriptions := by
+  have hiff :=
+    (claims_financeable_iff.{0, 0, 0, 0, 0, 0, 0} witnessClaims).1
+  have hhair : haircut witnessClaims = 2 := by
+    show haircut ⟨3, 1, 0, [-2, 2], 2⟩ = 2
+    norm_num [haircut, FormationLedgerCore.bufferNeeded]
+  have hle : witnessClaims.construction + witnessClaims.reserve
+      + haircut witnessClaims ≤ witnessClaims.subscriptions := by
+    rw [hhair]
+    show (1 : ℝ) + 0 + 2 ≤ 3
+    norm_num
+  exact ⟨hiff.mpr hle, hhair, hle⟩
+
+/-- **Strict NEGATIVE.** Same construction, reserve, settled flows
+and receivables gap as `headline_witness`, dropping the single
+named hypothesis `hle`
+(`construction + reserve + haircut ≤ subscriptions`) by lowering
+subscriptions to `2`: the par test passes, the full test fails, and
+the project is not financeable. -/
+theorem hle_drop_NEGATIVE :
+    witnessClaimsShort.construction + witnessClaimsShort.reserve
+        ≤ witnessClaimsShort.subscriptions ∧
+      ¬ (witnessClaimsShort.construction + witnessClaimsShort.reserve
+        + haircut witnessClaimsShort
+        ≤ witnessClaimsShort.subscriptions) ∧
+      ¬ financeable witnessClaimsShort := by
+  have hiff :=
+    (claims_financeable_iff.{0, 0, 0, 0, 0, 0, 0}
+      witnessClaimsShort).1
+  have hhair : haircut witnessClaimsShort = 2 := by
+    show haircut ⟨2, 1, 0, [-2, 2], 2⟩ = 2
+    norm_num [haircut, FormationLedgerCore.bufferNeeded]
+  refine ⟨by show (1 : ℝ) + 0 ≤ 2; norm_num, ?_, ?_⟩
+  · rw [hhair]
+    show ¬ ((1 : ℝ) + 0 + 2 ≤ 2)
+    norm_num
+  · intro hfin
+    have hle := hiff.mp hfin
+    rw [hhair] at hle
+    have hle' : (1 : ℝ) + 0 + 2 ≤ 2 := hle
+    norm_num at hle'
+
 end ComputeClaimsFinanceabilityBridge
 
 #print axioms ComputeClaimsFinanceabilityBridge.ClaimsFinanceability
@@ -919,3 +1001,7 @@ end ComputeClaimsFinanceabilityBridge
 #print axioms ComputeClaimsFinanceabilityBridge.regressions
 #print axioms ComputeClaimsFinanceabilityBridge.recognised_not_financeable
 #print axioms ComputeClaimsFinanceabilityBridge.haircut_cannot_be_waived
+#print axioms ComputeClaimsFinanceabilityBridge.witnessClaims
+#print axioms ComputeClaimsFinanceabilityBridge.witnessClaimsShort
+#print axioms ComputeClaimsFinanceabilityBridge.headline_witness
+#print axioms ComputeClaimsFinanceabilityBridge.hle_drop_NEGATIVE

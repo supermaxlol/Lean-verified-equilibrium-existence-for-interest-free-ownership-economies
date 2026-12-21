@@ -63,6 +63,17 @@ zero funding contribution of secondary volume.
   depreciated stock. Signal without subscription response leaves
   capacity unchanged.
 
+- Backfill witness/NEGATIVE (added in this round, not compiled here;
+  CI confirmation pending): `secondary_creates_no_funding_witness`
+  applies `secondary_creates_no_funding` by name to a one-trader market
+  (share `1`, net trade `0`, price `5`) against Stage 1173 funding
+  (saving `3`, retained `1`, goods `1`, compute cash `3`), with
+  `htrade` and the funding identity checked;
+  `secondary_creates_no_funding_NEGATIVE_dropping_htrade` drops the
+  named hypothesis `htrade` in the same market with net trade `1`,
+  where aggregate cash paid is `5`, not zero. Status stays PARTIAL; no
+  label upgrade. 15 declarations, each with `#print axioms`.
+
 ## Built on
 
 `SecondaryTrading`, `OwnershipAMMAndConsensus`, Stage 1148

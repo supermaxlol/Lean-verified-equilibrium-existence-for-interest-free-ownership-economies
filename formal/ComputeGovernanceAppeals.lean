@@ -694,6 +694,39 @@ theorem amendment_access_appeal_composition [Fintype I]
     exact (((ComputeConstitutionalAmendments.amendment_validity.{_, 0, 0}
       (ι := I)).2.1 w c a Bᶜ).2.2.1 hent).mpr hdecB
 
+/-- Backfill witness (non-vacuity): `standing_threshold_incidence`
+applied by name at weights `![3 / 5, 2 / 5]`, threshold `1 / 2`;
+its exhibited standing legs. Stage label unchanged: PARTIAL. -/
+theorem standing_threshold_incidence_witness :
+    Standing (![3 / 5, 2 / 5] : Fin 2 → ℝ) (1 / 2) 0 ∧
+      ¬ Standing (![3 / 5, 2 / 5] : Fin 2 → ℝ) (1 / 2) 1 ∧
+      (∀ threshold' : ℝ, 2 / 5 < threshold' → threshold' ≤ 3 / 5 →
+        Standing (![3 / 5, 2 / 5] : Fin 2 → ℝ) threshold' 0 ∧
+          ¬ Standing (![3 / 5, 2 / 5] : Fin 2 → ℝ) threshold' 1) := by
+  have h := standing_threshold_incidence.{0, 0} (I := Fin 2)
+    ![3 / 5, 2 / 5] (fun _ => 0) ![10, 1 / 2] (1 / 2)
+    (fun _ _ _ => le_rfl)
+    { appellant := 1
+      arbiter := 0
+      bond := 1
+      window := 5
+      rounds := 3 }
+  exact ⟨h.2.2.2.2.2.1, h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2⟩
+
+/-- Backfill NEGATIVE: `standing_threshold_incidence` with its named
+hypothesis `hanti` (harm antitone in weight) dropped. At weights
+`![3 / 5, 2 / 5]`, threshold `1 / 2` and harm `![10, 0]`, the
+excluded holder `1` has harm `0` below the included holder `0`'s
+harm `10`, so the harm-ordering leg fails. Same model, one
+hypothesis removed; no label change. -/
+theorem standing_threshold_incidence_negative_without_hanti :
+    ¬ ∀ i j : Fin 2, Standing (![3 / 5, 2 / 5] : Fin 2 → ℝ) (1 / 2) j →
+      (![3 / 5, 2 / 5] : Fin 2 → ℝ) i < 1 / 2 →
+        (![10, 0] : Fin 2 → ℝ) j ≤ (![10, 0] : Fin 2 → ℝ) i := by
+  intro h
+  have hle := h 1 0 (by norm_num [Standing]) (by norm_num)
+  norm_num at hle
+
 end ComputeGovernanceAppeals
 
 #print axioms ComputeGovernanceAppeals.GovernanceAppeal
@@ -708,3 +741,5 @@ end ComputeGovernanceAppeals
 #print axioms ComputeGovernanceAppeals.appeal_theatre
 #print axioms ComputeGovernanceAppeals.finality_locks_capture
 #print axioms ComputeGovernanceAppeals.amendment_access_appeal_composition
+#print axioms ComputeGovernanceAppeals.standing_threshold_incidence_witness
+#print axioms ComputeGovernanceAppeals.standing_threshold_incidence_negative_without_hanti

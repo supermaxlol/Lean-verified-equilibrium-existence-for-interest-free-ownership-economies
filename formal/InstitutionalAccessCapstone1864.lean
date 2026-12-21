@@ -49,7 +49,7 @@ dynamics and endogenous rule formation (Phase I), wealth-to-power
 conversion (Phases H-J), and material, epistemic or normative
 validity of the supplied rules, topology, costs and capacities.
 Counts 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL
-unchanged. No publish, merge or push.
+unchanged.
 -/
 
 namespace InstitutionalAccessControl

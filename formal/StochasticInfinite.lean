@@ -14,7 +14,7 @@ probabilities `p s ≥ 0`, `Σ p = 1`, each `f · · s` continuous.
       converge to `v*(x0)`. So `v*` is the optimal value and a stationary policy attains it.
 Not claimed: history-dependent policies (Markov policies only); shocks with infinitely many values (needs
 measurable selection); unbounded rewards.
-Status: draft, not yet REPL-checked. 
+Status: compiled in the library build (see the stage note for the label). 
 Update 2026-12-02: partly closed by later stages: history-dependent policies (744); log rewards with finitely many shocks (746) (744, 746). The rest stays OPEN.
 -/
 noncomputable section
@@ -228,6 +228,73 @@ theorem greedy_tendsto (H : Hyp A r f p β Rb) {σ : X → Act}
   exact squeeze_zero (fun n => norm_nonneg _)
     (fun n => by rw [Real.norm_eq_abs]; exact greedy_close H hσ n x0) h0
 
+/-- Witness: state and action both `ℝ`, two shocks (`Fin 2`) with
+probability `1 / 2` each, action set `Icc 0 1`, constant reward `1`,
+unchanged state, discount `1 / 2`, reward bound `1`. `greedy` applied
+by name gives a stationary policy attaining the Bellman equation in
+every state (the expectation of the constant continuation value is that
+value), and that equation at `x = 0` gives `vstar H 0 = 2`. -/
+theorem greedy_witness :
+    ∃ H : Hyp (Set.Icc (0 : ℝ) 1) (fun (_ : ℝ) (_ : ℝ) => (1 : ℝ))
+        (fun (x : ℝ) (_ : ℝ) (_ : Fin 2) => x)
+        (fun _ : Fin 2 => (1 / 2 : ℝ)) (1 / 2 : ℝ) (1 : ℝ),
+      (∃ σ : ℝ → ℝ, ∀ x : ℝ, σ x ∈ Set.Icc (0 : ℝ) 1 ∧
+        vstar H x = (1 : ℝ) + (1 / 2 : ℝ) * vstar H x) ∧
+        vstar H (0 : ℝ) = 2 := by
+  let H : Hyp (Set.Icc (0 : ℝ) 1) (fun (_ : ℝ) (_ : ℝ) => (1 : ℝ))
+      (fun (x : ℝ) (_ : ℝ) (_ : Fin 2) => x)
+      (fun _ : Fin 2 => (1 / 2 : ℝ)) (1 / 2 : ℝ) (1 : ℝ) :=
+    ⟨isCompact_Icc, ⟨0, left_mem_Icc.2 zero_le_one⟩, continuous_const,
+      fun _ : Fin 2 => continuous_fst,
+      fun (_ : ℝ) (_ : ℝ) => le_of_eq abs_one,
+      fun _ : Fin 2 => by norm_num,
+      by rw [Fin.sum_univ_two]; norm_num, by norm_num, by norm_num⟩
+  obtain ⟨σ, hσ⟩ := greedy H
+  have hEv : ∀ x : ℝ,
+      Ev (fun (x : ℝ) (_ : ℝ) (_ : Fin 2) => x)
+        (fun _ : Fin 2 => (1 / 2 : ℝ)) (vstar H) x (σ x) = vstar H x := by
+    intro x
+    unfold Ev
+    show (∑ s : Fin 2, (1 / 2 : ℝ) * vstar H x) = vstar H x
+    rw [Fin.sum_univ_two]
+    ring
+  refine ⟨H, ⟨σ, fun x : ℝ => ⟨(hσ x).1, ?_⟩⟩, ?_⟩
+  · have h := (hσ x).2
+    change vstar H x = (1 : ℝ) + (1 / 2 : ℝ) *
+      Ev (fun (x : ℝ) (_ : ℝ) (_ : Fin 2) => x)
+        (fun _ : Fin 2 => (1 / 2 : ℝ)) (vstar H) x (σ x) at h
+    rw [hEv x] at h
+    exact h
+  · have h := (hσ (0 : ℝ)).2
+    change vstar H (0 : ℝ) = (1 : ℝ) + (1 / 2 : ℝ) *
+      Ev (fun (x : ℝ) (_ : ℝ) (_ : Fin 2) => x)
+        (fun _ : Fin 2 => (1 / 2 : ℝ)) (vstar H) (0 : ℝ) (σ (0 : ℝ)) at h
+    rw [hEv (0 : ℝ)] at h
+    linarith
+
+/-- NEGATIVE: dropping the named hypothesis `hp1 : ∑ s, p s = 1` in
+`Hyp`, in the same model but with `p s = 1` for both shocks (so
+`∑ s, p s = 2`; nonnegativity of `p`, compactness, continuity, the
+reward bound and `0 ≤ β < 1` with `β = 1 / 2` retained). A bounded
+continuous value function and a greedy policy would satisfy
+`v x = 1 + (1 / 2) * (2 * v x) = 1 + v x`, which is impossible. -/
+theorem greedy_without_probability_NEGATIVE :
+    ¬ ∃ v : ℝ →ᵇ ℝ, ∃ σ : ℝ → ℝ, ∀ x : ℝ, σ x ∈ Set.Icc (0 : ℝ) 1 ∧
+      v x = (1 : ℝ) + (1 / 2 : ℝ) *
+        Ev (fun (x : ℝ) (_ : ℝ) (_ : Fin 2) => x)
+          (fun _ : Fin 2 => (1 : ℝ)) v x (σ x) := by
+  rintro ⟨v, σ, hσ⟩
+  have hEv :
+      Ev (fun (x : ℝ) (_ : ℝ) (_ : Fin 2) => x)
+        (fun _ : Fin 2 => (1 : ℝ)) v (0 : ℝ) (σ (0 : ℝ)) = 2 * v (0 : ℝ) := by
+    unfold Ev
+    show (∑ s : Fin 2, (1 : ℝ) * v (0 : ℝ)) = 2 * v (0 : ℝ)
+    rw [Fin.sum_univ_two]
+    ring
+  have h := (hσ (0 : ℝ)).2
+  rw [hEv] at h
+  linarith
+
 end StochasticInfinite
 
 end
@@ -236,3 +303,5 @@ end
 #print axioms StochasticInfinite.greedy
 #print axioms StochasticInfinite.policy_le
 #print axioms StochasticInfinite.greedy_tendsto
+#print axioms StochasticInfinite.greedy_witness
+#print axioms StochasticInfinite.greedy_without_probability_NEGATIVE

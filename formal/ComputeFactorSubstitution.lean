@@ -44,6 +44,13 @@ price `p`, input requirements `a` and stocks `X`.
   policy changes factor shares; distributional claims need the
   value-added stage, not price manipulation within this stage.
 
+* `shares_constant_cd_witness`: `shares_constant_cd` applied by name at
+  `A = K = L = p = 1`, `α = 1 / 4`, `γ = 1 / 2`.
+* `shares_constant_cd_NEGATIVE_dropping_hp` (NEGATIVE): the same parameters
+  with `p = -1`, dropping only the named hypothesis `hp : 0 < p`; derived
+  demand is `1 / 4` and output positive, so `p * Cstar < 0 < γ * Y` and the
+  share identities fail.
+
 **Built on.** Stage 1167 (`ComputeAugmentedProduction.Y`, `wageC`,
 `factor_shares`, `output_pos`), Stage 1169
 (`FirmOptimalComputeDemand.Cstar`, `cstar_pos`, `demand_derived`,
@@ -158,6 +165,52 @@ theorem no_substitution_past_bottleneck {ι : Type*} (A α γ K L C : ℝ)
   unfold Y
   rw [Real.zero_rpow (ne_of_gt hγ), mul_zero]
 
+/-- **Non-vacuity witness for `shares_constant_cd`.** `A = K = L = p = 1`,
+`α = 1 / 4`, `γ = 1 / 2`: the headline share identities hold at the
+Stage 1169 optimum. -/
+theorem shares_constant_cd_witness :
+    rentC 1 (1 / 4) (1 / 2) 1 1 (Cstar 1 (1 / 4) (1 / 2) 1 1 1) * 1
+        = (1 / 4) * Y 1 (1 / 4) (1 / 2) 1 1 (Cstar 1 (1 / 4) (1 / 2) 1 1 1) ∧
+      wageC 1 (1 / 4) (1 / 2) 1 1 (Cstar 1 (1 / 4) (1 / 2) 1 1 1) * 1
+        = (1 - 1 / 4 - 1 / 2)
+          * Y 1 (1 / 4) (1 / 2) 1 1 (Cstar 1 (1 / 4) (1 / 2) 1 1 1) ∧
+      1 * Cstar 1 (1 / 4) (1 / 2) 1 1 1
+        = (1 / 2) * Y 1 (1 / 4) (1 / 2) 1 1 (Cstar 1 (1 / 4) (1 / 2) 1 1 1) :=
+  shares_constant_cd 1 (1 / 4) (1 / 2) 1 1 1 (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+/-- **NEGATIVE: `shares_constant_cd` needs a positive compute price.** The
+same `A = K = L = 1`, `α = 1 / 4`, `γ = 1 / 2` as
+`shares_constant_cd_witness`, but `p = -1`: only the named hypothesis
+`hp : 0 < p` fails. Derived demand is `1 / 4` and output is positive, so
+`p * Cstar` is negative while `γ * Y` is positive and the share identities
+fail. -/
+theorem shares_constant_cd_NEGATIVE_dropping_hp :
+    ¬ (0 : ℝ) < -1 ∧
+      ¬ (rentC 1 (1 / 4) (1 / 2) 1 1 (Cstar 1 (1 / 4) (1 / 2) 1 1 (-1)) * 1
+          = (1 / 4)
+            * Y 1 (1 / 4) (1 / 2) 1 1 (Cstar 1 (1 / 4) (1 / 2) 1 1 (-1)) ∧
+        wageC 1 (1 / 4) (1 / 2) 1 1 (Cstar 1 (1 / 4) (1 / 2) 1 1 (-1)) * 1
+          = (1 - 1 / 4 - 1 / 2)
+            * Y 1 (1 / 4) (1 / 2) 1 1 (Cstar 1 (1 / 4) (1 / 2) 1 1 (-1)) ∧
+        (-1) * Cstar 1 (1 / 4) (1 / 2) 1 1 (-1)
+          = (1 / 2)
+            * Y 1 (1 / 4) (1 / 2) 1 1 (Cstar 1 (1 / 4) (1 / 2) 1 1 (-1))) := by
+  refine ⟨by norm_num, fun h => ?_⟩
+  have hCval : Cstar 1 (1 / 4) (1 / 2) 1 1 (-1) = 1 / 4 := by
+    unfold FirmOptimalComputeDemand.Cstar FirmOptimalComputeDemand.base
+    rw [show (1 : ℝ) / (1 - 1 / 2) = ((2 : ℕ) : ℝ) by norm_num,
+      Real.rpow_natCast]
+    norm_num [Real.one_rpow]
+  have hC : 0 < Cstar 1 (1 / 4) (1 / 2) 1 1 (-1) := by
+    rw [hCval]
+    norm_num
+  have hY : 0 < Y 1 (1 / 4) (1 / 2) 1 1 (Cstar 1 (1 / 4) (1 / 2) 1 1 (-1)) :=
+    output_pos 1 (1 / 4) (1 / 2) 1 1 _ (by norm_num) (by norm_num)
+      (by norm_num) hC
+  have h3 := h.2.2
+  linarith [h3, hC, hY]
+
 end ComputeFactorSubstitution
 
 #print axioms ComputeFactorSubstitution.shares_constant_cd
@@ -169,3 +222,5 @@ end ComputeFactorSubstitution
 #print axioms ComputeFactorSubstitution.leontief_bound_binds
 #print axioms ComputeFactorSubstitution.substitution_range
 #print axioms ComputeFactorSubstitution.no_substitution_past_bottleneck
+#print axioms ComputeFactorSubstitution.shares_constant_cd_witness
+#print axioms ComputeFactorSubstitution.shares_constant_cd_NEGATIVE_dropping_hp

@@ -19,7 +19,7 @@ graph/citation support/contradiction abstention/capstone Theorem D).
   support in-model); computation/integrity verification never presented
   as truth verification.
 - Built: ToolCall (tool/input/output/nonce) committed via 1890; canonical tool 3 input 57 (1924 dot) returns 5, nonce 77 (1923); tamper/replay/substitution rejected.
-- Headline: toolExecutionProvenance1932_PARTIAL
+- Headline: toolExecutionProvenance1932_canonical_check_PARTIAL
 - Witness (Test A): witness_1932: tool output = source A value = executed output.
 - NEGATIVE (Test B, same model, named leg dropped): tool_record_not_correctness_NEGATIVE: wrong return 9 records/opens as well; constant commitment opens tampered call; record != correctness.
 - Composition (Test C, exact module/theorem): 1924 dotProduct/execute, 1923 canonicalRequest nonce, 1890 constantCommitment.

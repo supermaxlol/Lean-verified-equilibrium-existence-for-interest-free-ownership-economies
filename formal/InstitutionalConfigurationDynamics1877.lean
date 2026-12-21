@@ -35,7 +35,7 @@ second economy. Superseded index draft for 1877: 0 keep.
 simplest feedback consistent with Stages 1867-1873; empirical
 transition rates and configuration taxonomy adequacy OPEN.
 Counts 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL
-unchanged. No publish, merge or push.
+unchanged.
 -/
 
 namespace InstitutionalAccessControl

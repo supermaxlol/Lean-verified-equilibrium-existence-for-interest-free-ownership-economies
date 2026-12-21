@@ -7,3 +7,5 @@
 'EndogenousContribution.rho_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousContribution.tradeoff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousContribution.example3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousContribution.stage442_witness_tradeoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousContribution.stage442_negative_drop_n_gt_one' depends on axioms: [propext, Classical.choice, Quot.sound]

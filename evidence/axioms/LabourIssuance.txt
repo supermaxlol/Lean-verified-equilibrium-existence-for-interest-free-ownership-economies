@@ -2,3 +2,5 @@
 'LabourIssuance.issueL_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LabourIssuance.labour_single_saver' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LabourIssuance.labour_shares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabourIssuance.labour_single_saver_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabourIssuance.labour_single_saver_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

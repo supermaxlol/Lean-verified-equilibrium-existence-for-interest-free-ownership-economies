@@ -35,3 +35,18 @@ pooling resale price is settled for every value of `g(1 − f)`.
 
 ## Status
 PROVED. `LemonsActive.lean` is Lean-clean: 0 errors, 0 `sorryAx`, 2 audited statements (`exists_largest`, `resale_path`). Confirmed by the release CI build.
+
+## Witness / NEGATIVE backfill (check-first, this round)
+No witness/NEGATIVE pair was present in `formal/LemonsActive.lean`;
+added `LemonsActive.exists_largest_witness` (one unit, weight and quality
+`1`, `f = 0`, `g = 2`; `exists_largest` applied by name) and
+`LemonsActive.exists_largest_without_gains_NEGATIVE` (same one-unit model
+with `g = 1/2`, dropping the named hypothesis `hgf : 1 < g * (1 - f)`,
+all other hypotheses retained; no pooling equilibrium with trade
+exists), each with a qualified `#print axioms`. **Label mismatch
+flagged:** this note said PROVED while the module header carried no
+Status line; a `Status: PROVED.` line has been added to the header so
+header and note agree.
+Honest status of this round: the additions are **not compiled** (no local
+compile run) and the new axiom audits are **not in evidence** until a
+compile/CI verdict covers them.

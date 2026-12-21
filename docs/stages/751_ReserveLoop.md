@@ -46,3 +46,16 @@ The other 703 components (menu, failure/closure, learned contract values, netted
 any return distribution, provided next resources are proportional to savings, i.e. the reserve income is a return on
 savings (`random_bellman_eq`). With lump-sum income the β-rule breaks the Euler equation (`lumpsum_not_euler`,
 NEGATIVE), so in that reading it is behavioural. 751's existence result itself is unchanged.
+
+## Witness / NEGATIVE backfill (check-first, this round)
+No witness/NEGATIVE pair was present in `formal/ReserveLoop.lean`; added
+`ReserveLoop.reserve_loop_witness` (one household/issue/state, all `Unit`,
+`θ = K = π = R = y = β = S₀ = 1`, `c = 0`; `reserve_loop` applied by name)
+and `ReserveLoop.reserve_loop_without_beta_pos_NEGATIVE` (same model with
+`β = 0`, dropping the named hypothesis `hβ : 0 < β`; the recursion forces
+date-1 savings to `0`, contradicting positivity), each with a qualified
+`#print axioms`. Note label PROVED aligns with the module header
+(Status: PROVED); no mismatch. Honest status of this round: the additions
+are **not compiled** (no local compile run) and the new axiom audits are
+**not in evidence** until a compile/CI verdict covers them; the compiled
+status above refers to the pre-existing module.

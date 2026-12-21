@@ -1020,6 +1020,75 @@ theorem crra_witness :
 
 #print axioms StochasticFiniteCRRA.crra_witness
 
+/-- **Backfill witness.** The headline
+`stochastic_crra_equilibrium_exists` applied by name to the
+witness economy, whose validity is `crra_witness.1`. Clearing
+state prices and a nonpositive aggregate excess selection
+exist, with the floor regime split as in the headline. -/
+theorem stochastic_crra_equilibrium_exists_witness :
+    Valid witnessEconomy ∧
+    ∃ q : ↥(MaximumTheorem.simplex (Fin 2)),
+      ∃ x ∈ aggregateExcessDemand witnessEconomy q,
+        (∀ s, x s ≤ 0)
+          ∧ ((∀ s, witnessEconomy.qmin < q.1 s)
+            ∨ (∃ s, q.1 s ≤ witnessEconomy.qmin)) :=
+  ⟨crra_witness.1,
+    stochastic_crra_equilibrium_exists crra_witness.1⟩
+
+#print axioms StochasticFiniteCRRA.stochastic_crra_equilibrium_exists_witness
+
+/-- **Backfill NEGATIVE, dropping `hM`.** The same witness
+economy with only the cap changed, from `M = 5` to `M = -1`,
+dropping the single named validity hypothesis
+`hM : 0 ≤ E.M`. Every other validity field still holds:
+curvature, taste, endowments, floor, utility continuity and
+quasiconcavity. But every capped budget is now empty, since
+consumption must satisfy `0 ≤ c 0 ≤ -1`, so demand is empty
+and the headline conclusion fails: there is no clearing
+price with an aggregate excess selection. The cap hypothesis
+is load-bearing. -/
+theorem stochastic_crra_NEGATIVE_dropping_hM :
+    (∀ i, 0 < ({ witnessEconomy with M := (-1 : ℝ) }).σ i) ∧
+    (∀ i, 0 < ({ witnessEconomy with M := (-1 : ℝ) }).θ i) ∧
+    (∀ i, ({ witnessEconomy with M := (-1 : ℝ) }).θ i < 1) ∧
+    (∀ i s, 0 < ({ witnessEconomy with M := (-1 : ℝ) }).ω i s) ∧
+    0 < ({ witnessEconomy with M := (-1 : ℝ) }).qmin ∧
+    (∀ i, Continuous
+      (({ witnessEconomy with M := (-1 : ℝ) }).U i)) ∧
+    (∀ i q, QuasiconcaveOn ℝ
+      (MaximumTheorem.budget
+        ({ witnessEconomy with M := (-1 : ℝ) }).M
+        (({ witnessEconomy with M := (-1 : ℝ) }).ω i) q)
+      (({ witnessEconomy with M := (-1 : ℝ) }).U i)) ∧
+    ¬ Valid ({ witnessEconomy with M := (-1 : ℝ) }) ∧
+    ¬ ∃ q : ↥(MaximumTheorem.simplex (Fin 2)),
+      ∃ x ∈ aggregateExcessDemand
+          ({ witnessEconomy with M := (-1 : ℝ) }) q,
+        (∀ s, x s ≤ 0)
+          ∧ ((∀ s,
+              ({ witnessEconomy with M := (-1 : ℝ) }).qmin
+                < q.1 s)
+            ∨ (∃ s, q.1 s
+              ≤ ({ witnessEconomy with M := (-1 : ℝ) }).qmin)) := by
+  have hV := crra_witness.1
+  refine ⟨hV.hσ, hV.hθ0, hV.hθ1, hV.hω, hV.hqmin, hV.hUcont,
+    fun i q => crraUtility_quasiconcaveOn_budget (σ := 2)
+      (w := fun _ => (1 / 2 : ℝ)) (by norm_num)
+      (fun _ => by norm_num) (-1 : ℝ) (fun _ => (2 : ℝ)) q,
+    ?_, ?_⟩
+  · intro h
+    have hM : (0 : ℝ) ≤ -1 := h.hM
+    norm_num at hM
+  · rintro ⟨q, x, hx, -⟩
+    obtain ⟨c, hc, -⟩ := hx
+    have hbud : c 0 ∈ MaximumTheorem.budget (-1 : ℝ)
+        (witnessEconomy.ω 0) q.1 := (hc 0).1
+    have h0 := (hbud.1 0).1
+    have h1 := (hbud.1 0).2
+    linarith
+
+#print axioms StochasticFiniteCRRA.stochastic_crra_NEGATIVE_dropping_hM
+
 end StochasticFiniteCRRA
 
 end

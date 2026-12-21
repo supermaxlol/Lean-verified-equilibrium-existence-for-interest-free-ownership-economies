@@ -74,6 +74,21 @@ were supplied remain a false-recognition channel, named open.
 - `zero_unit_cost_no_unique_audit_NEGATIVE` (NEGATIVE): dropping
   positive unit cost breaks unique least-cost audit. A larger
   deterring allocation spends the same at zero unit cost.
+- `headline_witness` (backfill witness, not compiled in this round,
+  no CI verdict in evidence): `audit_allocation_equilibrium` applied
+  by name at two jobs with gain `2` each, penalty `4`, unit cost `2`
+  and budget `2`, stating the deterrence, exact-spend, least-cost and
+  unique least-cost legs.
+- `hF_drop_NEGATIVE` (backfill NEGATIVE, not compiled in this round,
+  no CI verdict in evidence): same gain, unit cost and budget,
+  dropping the named hypothesis `hF` (`0 < m.penalty`) at penalty
+  `-4`; the least-cost leg fails (allocation `-1` deters and spends
+  `-4`, below the required-audit spend `-2`). Fifth NEGATIVE
+  boundary, after `short_budget_someone_cheats`,
+  `underfunded_audit_theatre`, `audit_not_self_financing` and
+  `zero_unit_cost_no_unique_audit_NEGATIVE`. Label remains
+  **PARTIAL**, aligned with the formal header; manifest/axiom-log
+  counts follow CI confirmation.
 
 ## Supplied vs derived
 

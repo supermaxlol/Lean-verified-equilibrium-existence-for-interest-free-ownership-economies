@@ -29,3 +29,22 @@ File: [`formal/LaterClaims.lean`](../../formal/LaterClaims.lean) (5). Status: **
   constant in installed capacity is constant (`LaterClose.menu_const`), so the fixed menu covers it.
 - State-dependent certificates: continuity genuinely fails (counterexample `LaterClose.cert_breaks`). The
   restriction in (i) is necessary.
+
+## Backfill witness and NEGATIVE
+
+- `witness_799`: state `ℝ`, evidence/shock `Unit`, date step `p' = p + 1`,
+  always-true state-independent certificate, invariant set `Set.univ`; applies headline
+  component `gpath_cont` (i) by name at date `2`. The assembly headline
+  `later_forward` (v) is not instantiated.
+- `negative_799_drop_hT`: same model with date step
+  `p' = if 0 ≤ p then p + 1 else p`, dropping `gpath_cont`'s named hypothesis `hT`
+  (continuity of the date map); the gated state at date `1` jumps at `0` and is not
+  continuous on `Set.univ`.
+- Qualified `#print axioms` lines for both declarations were added.
+- Label alignment: this note says PARTIAL and the formal header states the core
+  G1–G2 continuity input is still OPEN, which is consistent with PARTIAL; **mismatch
+  flagged** only in that the header carries no explicit Status label, so the note label
+  is not header-confirmed word for word.
+- Verification honesty: these backfill additions are **not compiled** (no local build run
+  for them) and their axiom audits are **not in evidence**; the compiled/audited counts
+  above predate the additions and do not cover them. CI is the verdict.

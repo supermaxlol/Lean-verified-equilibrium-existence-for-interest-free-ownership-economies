@@ -73,8 +73,79 @@ theorem several_savers_tied {I : Type*} (β : I → ℝ) (R : ℝ) (W0 : I → �
   have := h1.trans h2.symm
   exact mul_right_cancel₀ hR this
 
+
+/-- Backfill witness (Stage 924): `holders_are_top` at one household with
+`β = 1 / 2`, `R = 2`, `W0 = 3`, constant grant `1` and constant holdings `1`
+(consumption is flat at `2`): the holder is exactly at `β R = 1`. -/
+theorem witness_holders_are_top :
+    (1 / 2 : ℝ) * 2 = 1 := by
+  refine holders_are_top (fun _ : Fin 1 => (1 / 2 : ℝ)) 2 (fun _ : Fin 1 => (3 : ℝ))
+    (fun _ : Fin 1 => fun _ : ℕ => (1 : ℝ)) (fun _ : Fin 1 => fun _ : ℕ => (1 : ℝ))
+    ?_ ?_ ?_ ?_ ?_ 0 0 ?_
+  · intro i
+    show (1 / 2 : ℝ) * 2 ≤ 1
+    norm_num
+  · intro i t
+    show (0 : ℝ) ≤ 1
+    norm_num
+  · intro i t
+    rcases t with _ | t
+    · show 0 < ConstrainedEuler.cons (2 : ℝ) (3 : ℝ) (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (1 : ℝ)) 0
+      rw [ConstrainedEuler.cons_zero]
+      norm_num
+    · show 0 < ConstrainedEuler.cons (2 : ℝ) (3 : ℝ) (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (1 : ℝ)) (t + 1)
+      rw [ConstrainedEuler.cons_succ]
+      norm_num
+  · intro i t
+    rcases t with _ | t
+    · show ConstrainedEuler.cons (2 : ℝ) (3 : ℝ) (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (1 : ℝ)) (0 + 1) =
+        ConstrainedEuler.cons (2 : ℝ) (3 : ℝ) (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (1 : ℝ)) 0
+      rw [ConstrainedEuler.cons_succ, ConstrainedEuler.cons_zero]
+      norm_num
+    · show ConstrainedEuler.cons (2 : ℝ) (3 : ℝ) (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (1 : ℝ)) (t + 1 + 1) =
+        ConstrainedEuler.cons (2 : ℝ) (3 : ℝ) (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (1 : ℝ)) (t + 1)
+      rw [ConstrainedEuler.cons_succ, ConstrainedEuler.cons_succ]
+  · intro i t _ht
+    rcases t with _ | t
+    · show (1 / 2 : ℝ) * 2 / ConstrainedEuler.cons (2 : ℝ) (3 : ℝ) (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (1 : ℝ)) (0 + 1) =
+        1 / ConstrainedEuler.cons (2 : ℝ) (3 : ℝ) (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (1 : ℝ)) 0
+      rw [ConstrainedEuler.cons_succ, ConstrainedEuler.cons_zero]
+      norm_num
+    · show (1 / 2 : ℝ) * 2 /
+          ConstrainedEuler.cons (2 : ℝ) (3 : ℝ) (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (1 : ℝ)) (t + 1 + 1) =
+        1 / ConstrainedEuler.cons (2 : ℝ) (3 : ℝ) (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (1 : ℝ)) (t + 1)
+      rw [ConstrainedEuler.cons_succ, ConstrainedEuler.cons_succ]
+      norm_num
+  · show (0 : ℝ) < 1
+    norm_num
+
+/-- Backfill NEGATIVE (Stage 924): dropping the named hypothesis `hlt`
+(`β R < 1`) in the same model breaks `impatient_saves_nothing`: at
+`β = 1 / 2`, `R = 2`, `W0 = 3`, grant and holdings both constant `1`, every
+other hypothesis holds at `t = 0` (flat consumption `2`, Euler equality),
+but holdings are `1`, not `0`. -/
+theorem impatient_saves_nothing_NEGATIVE :
+    (0 : ℝ) ≤ 1 ∧
+      0 < cons 2 3 (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (1 : ℝ)) 0 ∧
+      cons 2 3 (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (1 : ℝ)) (0 + 1) =
+        cons 2 3 (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (1 : ℝ)) 0 ∧
+      ((0 : ℝ) < 1 → (1 / 2 : ℝ) * 2 /
+          cons 2 3 (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (1 : ℝ)) (0 + 1) =
+        1 / cons 2 3 (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (1 : ℝ)) 0) ∧
+      ¬ ((1 / 2 : ℝ) * 2 < 1) ∧ ¬ ((1 : ℝ) = 0) := by
+  refine ⟨by norm_num, ?_, ?_, ?_, by norm_num, by norm_num⟩
+  · rw [cons_zero]
+    norm_num
+  · rw [cons_succ, cons_zero]
+    norm_num
+  · intro _h
+    rw [cons_succ, cons_zero]
+    norm_num
+
 end OnlyTopHolds
 
 #print axioms OnlyTopHolds.impatient_saves_nothing
 #print axioms OnlyTopHolds.holders_are_top
 #print axioms OnlyTopHolds.several_savers_tied
+#print axioms OnlyTopHolds.witness_holders_are_top
+#print axioms OnlyTopHolds.impatient_saves_nothing_NEGATIVE

@@ -92,6 +92,21 @@ separating counterexamples, degenerate regression.
 - `degenerate_recovers`: constant cash collapses all three
   quantifiers to `0 ≤ c`, insolvent mass `1` iff `c < 0` — the
   stochastic layer contains deterministic solvency.
+- `headline_witness` (backfill witness, not compiled in this round,
+  no CI verdict in evidence): `implication_chain` applied by name at
+  cash `3`/`1` by starting state, `cashS = ![3, 1]`, uniform law on
+  `Fin 2`; pathwise solvency gives law and expected solvency and
+  zero insolvent mass.
+- `hμ_drop_NEGATIVE` (backfill NEGATIVE, not compiled in this round,
+  no CI verdict in evidence): same cash and `cashS`, dropping the
+  named hypothesis `hμ` (`MarkovStationary.Law μ`) at
+  `μ = ![-1, 2]`; pathwise and law solvency hold, expected solvency
+  fails. Fifth NEGATIVE in the module, after
+  `refill_reserve_strict`, `expected_solvent_not_pathwise`,
+  `law_solvent_not_pathwise` and
+  `persistent_shortfall_any_quantifier`. Label remains **PARTIAL**,
+  aligned with the formal header; manifest/axiom-log counts follow
+  CI confirmation.
 
 ## Built on
 

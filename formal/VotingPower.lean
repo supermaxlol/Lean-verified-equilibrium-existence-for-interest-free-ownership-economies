@@ -95,6 +95,44 @@ theorem quota_proper_NEGATIVE :
     Decisive ![2, 2] (1 / 4) {0} ∧ Decisive ![2, 2] (1 / 4) {1} := by
   constructor <;> norm_num [Decisive, weight, Fin.sum_univ_two]
 
+/-- Composition (fix-brief alias round, PARTIAL integration): `quota_proper` composed
+with Stage 773's `tie_needed` (`tie_needed_773`), applied in the proof, not merely
+cited. The Stage 755, 891, 890 and 667 aliases remain not used in proofs. -/
+theorem quota_tie_composition {w : ι → ℝ} (hw : ∀ i, 0 ≤ w i) {q : ℝ}
+    (hq : 1 / 2 ≤ q) {S T : Finset ι} (hST : Disjoint S T) :
+    ¬ (Decisive w q S ∧ Decisive w q T) ∧
+      ∃ m m' : ℝ, m ≠ m' ∧ m ∈ Set.Icc (0 : ℝ) 1 ∧ m' ∈ Set.Icc (0 : ℝ) 1 ∧
+        (∀ x ∈ Set.Icc (0 : ℝ) 1, ∑ _k : Fin 2, (1 : ℝ) ≤
+          2 * ∑ _k ∈ Finset.univ.filter (fun k => HalfWeightTie.V k x ≤ HalfWeightTie.V k m),
+            (1 : ℝ)) ∧
+        (∀ x ∈ Set.Icc (0 : ℝ) 1, ∑ _k : Fin 2, (1 : ℝ) ≤
+          2 * ∑ _k ∈ Finset.univ.filter (fun k => HalfWeightTie.V k x ≤ HalfWeightTie.V k m'),
+            (1 : ℝ)) :=
+  ⟨quota_proper hw hq hST, tie_needed_773⟩
+
+/-- Witness for `quota_tie_composition` at weights `![3, 1, 1]`, quota `1 / 2`,
+coalitions `{0}` and `{1, 2}`; hypotheses checked and the composition applied. -/
+theorem quota_tie_composition_witness :
+    (∀ i : Fin 3, 0 ≤ ![3, 1, 1] i) ∧ (1 / 2 : ℝ) ≤ 1 / 2 ∧
+      ¬ (Decisive ![3, 1, 1] (1 / 2) {0} ∧ Decisive ![3, 1, 1] (1 / 2) {1, 2}) ∧
+      ∃ m m' : ℝ, m ≠ m' ∧ m ∈ Set.Icc (0 : ℝ) 1 ∧ m' ∈ Set.Icc (0 : ℝ) 1 ∧
+        (∀ x ∈ Set.Icc (0 : ℝ) 1, ∑ _k : Fin 2, (1 : ℝ) ≤
+          2 * ∑ _k ∈ Finset.univ.filter (fun k => HalfWeightTie.V k x ≤ HalfWeightTie.V k m),
+            (1 : ℝ)) ∧
+        (∀ x ∈ Set.Icc (0 : ℝ) 1, ∑ _k : Fin 2, (1 : ℝ) ≤
+          2 * ∑ _k ∈ Finset.univ.filter (fun k => HalfWeightTie.V k x ≤ HalfWeightTie.V k m'),
+            (1 : ℝ)) := by
+  refine ⟨fun i => by fin_cases i <;> norm_num, by norm_num, ?_⟩
+  exact quota_tie_composition (fun i => by fin_cases i <;> norm_num) (by norm_num)
+    (by decide)
+
+/-- NEGATIVE for `quota_tie_composition`: dropping the named hypothesis `hq`
+(`1 / 2 ≤ q`) breaks `quota_proper`: at quota `1 / 4` with weights `![2, 2]` both
+disjoint singletons are decisive. -/
+theorem quota_tie_composition_NEGATIVE :
+    Decisive ![2, 2] (1 / 4) {0} ∧ Decisive ![2, 2] (1 / 4) {1} := by
+  constructor <;> norm_num [Decisive, weight, Fin.sum_univ_two]
+
 end VotingPower
 
 #print axioms VotingPower.quota_proper
@@ -103,3 +141,6 @@ end VotingPower
 #print axioms VotingPower.decisive_mono
 #print axioms VotingPower.witness_quota_proper
 #print axioms VotingPower.quota_proper_NEGATIVE
+#print axioms VotingPower.quota_tie_composition
+#print axioms VotingPower.quota_tie_composition_witness
+#print axioms VotingPower.quota_tie_composition_NEGATIVE

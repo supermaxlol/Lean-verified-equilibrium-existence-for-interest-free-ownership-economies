@@ -85,9 +85,58 @@ alias bottleneck_815 := EnergyAllocation.q_le
 alias more_H_815 := EnergyAllocation.more_H_useless
 alias more_energy_815 := EnergyAllocation.more_energy_useless
 
+/-- Composition (fix-brief alias round): `slack_useless` composed with Stage 815's
+`more_H_useless` (`more_H_815`), applied in the proof: raising a slack input changes
+neither the general fixed-proportion output nor the five-input bottleneck output. -/
+theorem slack_bottleneck_composition [DecidableEq ι] {a x : ι → ℝ} (ha : ∀ i, 0 < a i)
+    {k : ι} {v : ℝ} (hslack : out a x < x k / a k) (hv : x k ≤ v)
+    {H H' Eg e C N Dm : ℝ} (hb : EnergyAllocation.Q H Eg e C N Dm < H) (hH : H ≤ H') :
+    out a (Function.update x k v) = out a x ∧
+      EnergyAllocation.Q H' Eg e C N Dm = EnergyAllocation.Q H Eg e C N Dm :=
+  ⟨slack_useless ha hslack hv, more_H_815 hb hH⟩
+
+/-- Witness for `slack_bottleneck_composition`: `a = ![1, 1]`, `x = ![1, 10]`, slack input
+`k = 1` raised to `v = 20` (output is at most `1 < 10` by `out_le`); bottleneck inputs
+`H = 10`, `H' = 20`, `Eg = 4`, `e = 2`, `C = 3`, `N = 5`, `Dm = 6`; hypotheses checked
+and the composition applied. -/
+theorem slack_bottleneck_composition_witness :
+    (∀ i, 0 < (![1, 1] : Fin 2 → ℝ) i) ∧
+      out ![1, 1] ![1, 10] < (![1, 10] : Fin 2 → ℝ) 1 / (![1, 1] : Fin 2 → ℝ) 1 ∧
+      (![1, 10] : Fin 2 → ℝ) 1 ≤ 20 ∧
+      EnergyAllocation.Q 10 4 2 3 5 6 < 10 ∧ (10 : ℝ) ≤ 20 ∧
+      out ![1, 1] (Function.update ![1, 10] 1 20) = out ![1, 1] ![1, 10] ∧
+      EnergyAllocation.Q 20 4 2 3 5 6 = EnergyAllocation.Q 10 4 2 3 5 6 := by
+  have ha : ∀ i, 0 < (![1, 1] : Fin 2 → ℝ) i := fun i => by fin_cases i <;> norm_num
+  have hslack : out ![1, 1] ![1, 10]
+      < (![1, 10] : Fin 2 → ℝ) 1 / (![1, 1] : Fin 2 → ℝ) 1 :=
+    lt_of_le_of_lt (out_le ![1, 1] ![1, 10] 0) (by norm_num)
+  refine ⟨ha, hslack, by norm_num, by norm_num [EnergyAllocation.Q], by norm_num, ?_⟩
+  exact slack_bottleneck_composition ha hslack (by norm_num)
+    (by norm_num [EnergyAllocation.Q]) (by norm_num)
+
+/-- NEGATIVE for `slack_bottleneck_composition`: dropping the named hypothesis `hb`
+(hardware not binding) in the same model breaks bottleneck invariance: at `H = 1`,
+`H' = 10`, `Eg = 4`, `e = 2`, `C = 3`, `N = 5`, `Dm = 6`, `Q 10 … = 2 ≠ 1 = Q 1 …`,
+while `hH` still holds. -/
+theorem slack_bottleneck_composition_NEGATIVE :
+    ¬ ∀ a x : Fin 2 → ℝ, (∀ i, 0 < a i) → ∀ (k : Fin 2) (v : ℝ),
+      out a x < x k / a k → x k ≤ v → ∀ H H' Eg e C N Dm : ℝ, H ≤ H' →
+      out a (Function.update x k v) = out a x ∧
+        EnergyAllocation.Q H' Eg e C N Dm = EnergyAllocation.Q H Eg e C N Dm := by
+  intro h
+  have hslack : out ![1, 1] ![1, 10]
+      < (![1, 10] : Fin 2 → ℝ) 1 / (![1, 1] : Fin 2 → ℝ) 1 :=
+    lt_of_le_of_lt (out_le ![1, 1] ![1, 10] 0) (by norm_num)
+  have h1 := (h ![1, 1] ![1, 10] (fun i => by fin_cases i <;> norm_num) 1 20 hslack
+    (by norm_num) 1 10 4 2 3 5 6 (by norm_num)).2
+  norm_num [EnergyAllocation.Q] at h1
+
 end IntermediateBottlenecks
 
 #print axioms IntermediateBottlenecks.out_mono
 #print axioms IntermediateBottlenecks.slack_useless
 #print axioms IntermediateBottlenecks.stock_closed
 #print axioms IntermediateBottlenecks.no_stockout_iff
+#print axioms IntermediateBottlenecks.slack_bottleneck_composition
+#print axioms IntermediateBottlenecks.slack_bottleneck_composition_witness
+#print axioms IntermediateBottlenecks.slack_bottleneck_composition_NEGATIVE

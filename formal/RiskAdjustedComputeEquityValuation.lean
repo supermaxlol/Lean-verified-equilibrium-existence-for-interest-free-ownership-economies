@@ -560,6 +560,39 @@ theorem equity_value_clears_issue (ψ cf : S → ℝ)
   exact ⟨e, rfl, rfl, rfl, rfl, hpos, hprice, hclear.2.2.1, hanchor,
     hproceeds⟩
 
+/-- Concrete witness for `issue_price_anchor` at pre-issue value `V = 10`,
+existing claims `N = 2`, new claims `n = 2` and issue price `π = 6`, above
+the fair price `5`; both hypotheses are checked and the headline is
+applied by name. -/
+theorem issue_price_anchor_witness :
+    (0 : ℝ) < 2 ∧ (0 : ℝ) < 2 ∧
+      ((2 : ℝ) * ((10 + 2 * 6) / (2 + 2)) - 2 * 6
+          = 2 * (10 - 2 * 6) / (2 + 2) ∧
+        ((6 : ℝ) = 10 / 2 →
+          (2 : ℝ) * ((10 + 2 * 6) / (2 + 2)) - 2 * 6 = 0) ∧
+        ((10 : ℝ) / 2 < 6 →
+          (2 : ℝ) * ((10 + 2 * 6) / (2 + 2)) - 2 * 6 < 0) ∧
+        (2 : ℝ) * ((10 + 2 * 6) / (2 + 2) - 10 / 2)
+          = -((2 : ℝ) * ((10 + 2 * 6) / (2 + 2)) - 2 * 6)) := by
+  refine ⟨by norm_num, by norm_num, ?_⟩
+  exact issue_price_anchor 10 2 2 6 (by norm_num) (by norm_num)
+
+/-- NEGATIVE for `issue_price_anchor`, dropping the named hypothesis
+`hn : 0 < n` in the same model (`V = 10`, `N = 2`, `π = 6`) with
+`n = -1`: `hN` still holds and the price is still above fair value, but
+the subscriber gain is `2`, not negative, so the signed-transfer leg
+fails. -/
+theorem issue_price_anchor_NEGATIVE_dropping_hn :
+    ¬ ∀ V N n π : ℝ, 0 < N →
+      n * ((V + n * π) / (N + n)) - n * π = n * (V - N * π) / (N + n) ∧
+        (π = V / N → n * ((V + n * π) / (N + n)) - n * π = 0) ∧
+        (V / N < π → n * ((V + n * π) / (N + n)) - n * π < 0) ∧
+        N * ((V + n * π) / (N + n) - V / N)
+          = -(n * ((V + n * π) / (N + n)) - n * π) := by
+  intro h
+  have h1 := (h 10 2 (-1) 6 (by norm_num)).2.2.1 (by norm_num)
+  norm_num at h1
+
 end RiskAdjustedComputeEquityValuation
 
 #print axioms RiskAdjustedComputeEquityValuation.equityValue
@@ -574,3 +607,5 @@ end RiskAdjustedComputeEquityValuation
 #print axioms RiskAdjustedComputeEquityValuation.expected_discounting_overstates
 #print axioms RiskAdjustedComputeEquityValuation.value_not_liquidity
 #print axioms RiskAdjustedComputeEquityValuation.equity_value_clears_issue
+#print axioms RiskAdjustedComputeEquityValuation.issue_price_anchor_witness
+#print axioms RiskAdjustedComputeEquityValuation.issue_price_anchor_NEGATIVE_dropping_hn

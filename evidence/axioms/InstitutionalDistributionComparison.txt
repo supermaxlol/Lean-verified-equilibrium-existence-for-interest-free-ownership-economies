@@ -3,7 +3,7 @@
 'InstitutionalDistributionComparison.concentratedNonOwner' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InstitutionalDistributionComparison.matched_total' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InstitutionalDistributionComparison.public_below_universal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'InstitutionalDistributionComparison.concentrated_nonowner_below_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstitutionalDistributionComparison.concentrated_nonowner_below_average_unfolding' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InstitutionalDistributionComparison.ranking_reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InstitutionalDistributionComparison.no_regime_dominates_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InstitutionalDistributionComparison.matched_arithmetic_distribution_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]

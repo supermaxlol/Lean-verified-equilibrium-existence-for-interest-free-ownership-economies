@@ -7,3 +7,5 @@
 'ComputeCapacityCycles.floor_truncates_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeCapacityCycles.damped_rule_stabilises' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeCapacityCycles.cycle_welfare_accounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeCapacityCycles.witness1162_stability_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeCapacityCycles.negative1162_dropping_hd' depends on axioms: [propext, Classical.choice, Quot.sound]

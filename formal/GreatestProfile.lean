@@ -84,8 +84,85 @@ theorem greatest_foreseen (hw : ∀ j k, 0 ≤ wc j k)
   have h2 : rf σ j = 1 - σ j := rfl
   linarith
 
+/-! ## Concrete witness and NEGATIVE for `greatest_foreseen`
+
+One project and one holder (`Unit`), voting weight `wc = 1`,
+mirroring 707's backfill. The witness takes constant favourites
+`fav = 1 / 2`, which are monotone. The NEGATIVE keeps the same
+weight, retaining `hw` and `hI`, but takes
+`fav τ = if τ () < 1 / 2 then 1 else 0`, dropping the named
+hypothesis `hmono` (the favourite falls from `1` to `0` as the
+anticipation rises from `0` to `1 / 2`); no profile is then
+foreseen, so the greatest-foreseen conclusion fails. -/
+
+/-- Non-vacuity witness: `greatest_foreseen` applied by name to
+constant favourites `1 / 2` and unit weight. -/
+theorem greatest_foreseen_witness :
+    ∃ τ ∈ Fore (fun (_ _ : Unit) (_ : Unit → ℝ) => (1 / 2 : ℝ))
+        (fun _ _ _ => (1 : ℝ)),
+      ∀ τ' ∈ Fore (fun (_ _ : Unit) (_ : Unit → ℝ) => (1 / 2 : ℝ))
+          (fun _ _ _ => (1 : ℝ)), τ' ≤ τ :=
+  greatest_foreseen (fav := fun (_ _ : Unit) (_ : Unit → ℝ) => (1 / 2 : ℝ))
+    (wc := fun _ _ => (1 : ℝ)) (fun _ _ => zero_le_one)
+    (fun _ _ _ => ⟨by norm_num, by norm_num⟩)
+    (fun _ _ _ _ _ => le_rfl)
+
+/-- NEGATIVE: the same unit weight with favourites
+`if τ () < 1 / 2 then 1 else 0`. `hw` and `hI` are retained,
+the named hypothesis `hmono` is dropped, and no foreseen
+profile exists. -/
+theorem greatest_foreseen_hmono_drop_NEGATIVE :
+    (∀ _j _k : Unit, (0 : ℝ) ≤ 1) ∧
+    (∀ (_j _k : Unit) (τ : Unit → ℝ),
+      (if τ () < 1 / 2 then (1 : ℝ) else 0) ∈ Set.Icc 0 1) ∧
+    ¬ (∀ (_j _k : Unit) (τ τ' : Unit → ℝ), τ ≤ τ' →
+        (if τ () < 1 / 2 then (1 : ℝ) else 0) ≤
+          if τ' () < 1 / 2 then (1 : ℝ) else 0) ∧
+    ¬ ∃ τ ∈ Fore
+        (fun (_ _ : Unit) (τ : Unit → ℝ) =>
+          if τ () < 1 / 2 then (1 : ℝ) else 0)
+        (fun _ _ _ => (1 : ℝ)),
+      ∀ τ' ∈ Fore
+          (fun (_ _ : Unit) (τ : Unit → ℝ) =>
+            if τ () < 1 / 2 then (1 : ℝ) else 0)
+          (fun _ _ _ => (1 : ℝ)), τ' ≤ τ := by
+  refine ⟨fun _ _ => zero_le_one, fun _j _k τ => ?_,
+    fun hmono => ?_, fun h => ?_⟩
+  · by_cases hlt : τ () < 1 / 2
+    · rw [ite_eq_left hlt]
+      exact ⟨zero_le_one, le_rfl⟩
+    · rw [ite_eq_right hlt]
+      exact ⟨le_rfl, zero_le_one⟩
+  · have h := hmono () () (fun _ => 0) (fun _ => 1 / 2)
+      (fun _ => by norm_num)
+    change (if (0 : ℝ) < 1 / 2 then (1 : ℝ) else 0) ≤
+      if (1 / 2 : ℝ) < 1 / 2 then (1 : ℝ) else 0 at h
+    rw [ite_eq_left (by norm_num : (0 : ℝ) < 1 / 2),
+      ite_eq_right (by norm_num : ¬ (1 / 2 : ℝ) < 1 / 2)] at h
+    norm_num at h
+  · obtain ⟨τ, hτ, _hgreatest⟩ := h
+    obtain ⟨_hcube, hmed⟩ := hτ
+    obtain ⟨hlow, hhigh⟩ := hmed ()
+    unfold Low at hlow
+    unfold High at hhigh
+    by_cases hlt : τ () < 1 / 2
+    · simp only [ite_eq_left hlt] at hlow
+      have hnot : ¬ (1 : ℝ) ≤ τ () := by linarith
+      rw [Finset.filter_false_of_mem (fun _k _ => hnot),
+        Finset.sum_empty, mul_zero, Fintype.sum_unique] at hlow
+      norm_num at hlow
+    · simp only [ite_eq_right hlt] at hhigh
+      have hnot : ¬ τ () ≤ (0 : ℝ) := by
+        have hge : (1 / 2 : ℝ) ≤ τ () := not_lt.1 hlt
+        linarith
+      rw [Finset.filter_false_of_mem (fun _k _ => hnot),
+        Finset.sum_empty, mul_zero, Fintype.sum_unique] at hhigh
+      norm_num at hhigh
+
 end GreatestProfile
 
 end
 
 #print axioms GreatestProfile.greatest_foreseen
+#print axioms GreatestProfile.greatest_foreseen_witness
+#print axioms GreatestProfile.greatest_foreseen_hmono_drop_NEGATIVE

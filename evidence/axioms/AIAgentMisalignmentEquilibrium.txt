@@ -1,6 +1,11 @@
 'AIAgentMisalignmentEquilibrium.control_cap_and_majority' depends on axioms: [propext, Classical.choice, Quot.sound]
-'AIAgentMisalignmentEquilibrium.collusion_raises_concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AIAgentMisalignmentEquilibrium.collusion_raises_concentration' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'AIAgentMisalignmentEquilibrium.penalty_above_gain_aligns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AIAgentMisalignmentEquilibrium.penalty_below_gain_misaligns_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'AIAgentMisalignmentEquilibrium.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AIAgentMisalignmentEquilibrium.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AIAgentMisalignmentEquilibrium.hM_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

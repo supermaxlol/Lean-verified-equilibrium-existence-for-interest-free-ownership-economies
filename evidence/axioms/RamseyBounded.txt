@@ -5,3 +5,5 @@
 'RamseyBounded.cons_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyBounded.inf_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyBounded.exists_optimal_inf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyBounded.exists_optimal_inf_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyBounded.exists_optimal_inf_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

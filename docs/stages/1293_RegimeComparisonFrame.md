@@ -101,3 +101,21 @@ equation in the NEGATIVE and witness; unqualified
 `ComputeEquilibriumParams` via `open DynamicComputeEquilibriumState`
 (1292 relies on transitive opens — check there too); unused-import
 lint (all five imports cited by qualified name).
+
+## Backfill audit (witness / NEGATIVE pair)
+
+Check-first: `regime_comparison_witness` applied
+`replacement_funding_gap` by name but not the load-bearing
+headline `restriction_recovers_r0`, and
+`replacement_not_equilibrium_map` shows a stronger claim
+failing rather than dropping one named hypothesis. Added
+one pair around `restriction_recovers_r0`:
+`restriction_recovers_r0_witness` applies it by name to the
+banned-arm replacement of the Stage 1292 witness
+equilibrium (debt and net borrowing vanish), and
+`restriction_without_hbanned_NEGATIVE` keeps the same
+witness equilibrium in the allowed arm, where the named
+hypothesis `hbanned` fails and the zero-debt conclusion
+fails with it (stock `1 / 4` at date `1`). Additions only;
+status remains **PARTIAL**, replacement clearing with moved
+issuance/vote weights still not claimed.

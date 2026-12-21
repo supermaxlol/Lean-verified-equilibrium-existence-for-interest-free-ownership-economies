@@ -1,6 +1,6 @@
 # Stage 995: RamseyFinite (an optimal finite-horizon capital path exists, with partial depreciation)
 
-File: [`formal/RamseyFinite.lean`](../../formal/RamseyFinite.lean) (6 audited declarations; imports Mathlib, `RamseyConcave`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx). Label: **PROVED** for the claims above.
+File: [`formal/RamseyFinite.lean`](../../formal/RamseyFinite.lean) (8 audited declarations; imports Mathlib, `RamseyConcave`). Not compiled in this backfill round; no CI verdict in evidence. Label: **PROVED** for the claims above.
 
 Resources `f(K) = A K^α + (1-δ)K` (Stage 979) with `0 ≤ α`, `0 ≤ A` and `δ ≤ 1`. Fix a horizon
 `T` and a start `K_0 ≥ 0`. A plan is a vector of capital stocks `k_0, ..., k_T` with
@@ -27,3 +27,16 @@ the formula `Σ β^t log c_t` does not mean log utility.
 Existence for log utility, which needs a separate argument that optimal consumption stays
 positive. Any Euler equation for the finite-horizon optimum. Any link between the
 finite-horizon optimum and the infinite-horizon optimum of Stage 980.
+
+## Backfill audit
+
+Witness: `exists_optimal_witness` applies `exists_optimal` by name at
+`α = 0`, `A = 1`, `δ = 1 / 2`, `β = 1 / 2`, `K0 = 1`, `T = 1`,
+`u = id`; some feasible plan has the largest value.
+NEGATIVE: `exists_optimal_NEGATIVE` drops the single named hypothesis
+`hK0` (`0 ≤ K0`) in the same model with `K0 = -4`; then
+`f(K0) = -1`, the feasible set is empty, and no optimal plan exists.
+Label: the formal header carries no explicit status label, so the note
+label PROVED is retained and flagged as unmatched in the header, not
+upgraded. Not compiled in this backfill round; no CI verdict in
+evidence.

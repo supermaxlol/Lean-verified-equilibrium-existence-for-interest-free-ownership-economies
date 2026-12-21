@@ -6,3 +6,5 @@
 'LucasAssets.ugap_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LucasAssets.hold_beats_every_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LucasAssets.power_plans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LucasAssets.hold_beats_every_plan_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LucasAssets.hold_beats_every_plan_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -28,7 +28,7 @@ privacy-preserving status mechanism.
 **Status: PARTIAL** (in-model legs proved; PROVED-CONDITIONAL on the
 supplied window). Who may suspend, notice, reinstatement and status
 checking without tracking are OPEN (Stages 1903, 1913-1920).
-Counts 0/2/10 unchanged. No publish, merge or push.
+Counts 0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace InstitutionalAccessControl

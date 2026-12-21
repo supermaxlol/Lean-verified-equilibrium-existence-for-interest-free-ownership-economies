@@ -22,3 +22,20 @@ through filing, attestation, dispute and ruling.
 **Not claimed.**
 - That the evidence is true in the world (532).
 - Joint simultaneous equilibrium of formation and the cycle (see 794).
+
+## Backfill witness and NEGATIVE
+
+- `witness_793`: concrete plan (capacity `10`, cost/buffer/outside `1`) and one-buyer,
+  one-state economy (income/output `1`), loss `2`, seed contribution `1/2`; applies `empty_ok`
+  and the admissibility component of headline `formed_dispute` by name. The cycle system and
+  formation equilibrium are supplied as named hypotheses, as in `formed_dispute` itself.
+- `negative_793_drop_seed_contribution_pos`: same model with seed contribution `0`, dropping
+  `formed_dispute`'s named hypothesis `hτ0 : 0 < τ0`; buffer exhausted, seeded fund `0`, formed
+  start not admissible.
+- Qualified `#print axioms` lines for both declarations were added.
+- Label alignment: **mismatch flagged** — this note says PROVED, but the formal header carries
+  no Status label to align it to, so the note label is retained only as flagged, not as
+  header-confirmed.
+- Verification honesty: these backfill additions are **not compiled** (no local build run for
+  them) and their axiom audits are **not in evidence**; the compiled/audited counts above
+  predate the additions and do not cover them. CI is the verdict.

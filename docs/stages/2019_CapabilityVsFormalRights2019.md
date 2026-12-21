@@ -47,7 +47,7 @@ own survival while population viability falls.
    specifications, not reclassified. Determinant indices,
    thresholds, transmission channels and the output proxy are
    supplied stipulations, disclosed in the module status.
-5. Results inventory: (a) headline `capabilityVsFormalRights2019_PARTIAL` PARTIAL as a stage,
+5. Results inventory: (a) headline `capabilityVsFormalRights2019_canonical_check_PARTIAL` PARTIAL as a stage,
    proved in-model; (b) auxiliary general/witness theorems named
    in the module, PROVED in-model; (c) boundary NEGATIVE and
    hollow theorems, NEGATIVE/PROVED in-model. OPEN: measurement
@@ -94,7 +94,7 @@ own survival while population viability falls.
     excluded parties bear no modelled cost. Omega size is not
     welfare (plan Wave VIII).
 13. Translation and loss audit: no translation — untranslated
-    coexistence, debt, for the uncompiled 2001-2016 power waves;
+    coexistence, debt, for the not-yet-built 2001-2016 power waves;
     bridges to 1996/1864/1992 predicates are definitional
     composition on the same path, preserved, loss: aggregation
     loss exhibited in Stages 2017/2023, invented: the Wave VIII
@@ -124,8 +124,8 @@ own survival while population viability falls.
 Four tests: witness (A), dropped-hypothesis NEGATIVE (B),
 composition (C, named above), hollow audit (D) — all in the
 module. Counts 0 closed-conditional / 2 NEGATIVE-bounded /
-10 PARTIAL unchanged. No repo edit, push, merge, CI or publish.
+10 PARTIAL unchanged. Merged to main; not a tagged release.
 
 ## Rewire correction (2026-12-19, 7.7 VIII→VI/VII)
 
-Supersedes every drafting-time statement above that a predecessor capstone was uncompiled, absent, undrafted or not imported, and every interface/rewire-owed statement for this wave. `PowerDistributionAcrossActors2017` imports `PowerConversionCapstone2008` and `PowerNetworkCapstone2016`; `PriorPowerInterface` is deleted and both headlines composed in the 2017 witness and as Stage 2024's final conjunct. `IntergenerationalPowerTransmission2022` imports `SocialReproductionMechanisms1997` and `SocialTemporalPowerCapstone2000`; `PriorReproductionInterface` is deleted and both headlines composed in the 2022 witness. Bridge witness/NEGATIVE/hollow and qualified axiom audits at 2017/2022. Wave VIII joined to IV, V, VI, VII. PARTIAL, counts 0/2/10. Fields 5/8/11/13/15/18 of the 18-field specification are updated by this correction: composition is now by the named real capstone headlines, translation loss is as stated here, and changed statements are exactly the rewire legs named here. No label upgrade; no push, CI, merge or publish.
+Supersedes every drafting-time statement above that a predecessor capstone was not-yet-built, absent, undrafted or not imported, and every interface/rewire-owed statement for this wave. `PowerDistributionAcrossActors2017` imports `PowerConversionCapstone2008` and `PowerNetworkCapstone2016`; `PriorPowerInterface` is deleted and both headlines composed in the 2017 witness and as Stage 2024's final conjunct. `IntergenerationalPowerTransmission2022` imports `SocialReproductionMechanisms1997` and `SocialTemporalPowerCapstone2000`; `PriorReproductionInterface` is deleted and both headlines composed in the 2022 witness. Bridge witness/NEGATIVE/hollow and qualified axiom audits at 2017/2022. Wave VIII joined to IV, V, VI, VII. PARTIAL, counts 0/2/10. Fields 5/8/11/13/15/18 of the 18-field specification are updated by this correction: composition is now by the named real capstone headlines, translation loss is as stated here, and changed statements are exactly the rewire legs named here. No label upgrade. Merged to main; not a tagged release.

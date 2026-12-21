@@ -2,8 +2,9 @@
 
 Module: `formal/OperatorValueBounds.lean`
 Namespace: `OperatorValueBounds`
-Status: **PARTIAL** (integrated in v2.31; compiled in the library --
-CI compiles the integrated library)
+Status: **PARTIAL** (aligned to the formal header; no upgrade).
+Backfill witness/NEGATIVE below are not compiled and no CI verdict
+is in evidence for them.
 
 ## Question
 
@@ -24,7 +25,7 @@ Supplied: vintage composition, running costs, `δ`, `ρ`, wave prices.
 Derived: value bounds, wave-loss decomposition, scrapped-vintage exit,
 book-value overstatement.
 
-## Results (12 audited declarations)
+## Results (14 audited declarations)
 
 - `value_bounds`: least/greatest vintage unit value times total stock bound
   operator value; composition moves value only inside the bounds.
@@ -53,6 +54,12 @@ book-value overstatement.
   states the bounds on `Kreg t` directly.
 - `valFloor_ge_val`: floored value is raw value plus scrapped vintages'
   negative running values written back.
+- `witness1165_value_bounds` — concrete witness (two vintages, running
+  costs `1` and `2`, stock `2` each, `δ = ρ = 1/4`, price `3`)
+  applying `value_bounds` by name.
+- `negative1165_dropping_hK` (NEGATIVE) — dropping named hypothesis
+  `hK` (`∀ v, 0 ≤ KcV v t`): vintage stocks `-10` and `1`, total
+  stock `-9`, value `-38`, lower bound fails.
 
 ## Limits
 

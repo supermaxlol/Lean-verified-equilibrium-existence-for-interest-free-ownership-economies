@@ -1,3 +1,5 @@
 'ChosenScale.balance_max' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ChosenScale.best_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ChosenScale.chosen_grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChosenScale.best_exists_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChosenScale.best_exists_hσm_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

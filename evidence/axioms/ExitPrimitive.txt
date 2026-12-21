@@ -16,3 +16,5 @@
 'ExitPrimitive.switchTotalTransferred' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ExitPrimitive.exit_cost_not_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ExitPrimitive.exit_primitive_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExitPrimitive.band_backfill_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExitPrimitive.band_backfill_negative_exit_cost_pos' depends on axioms: [propext, Classical.choice, Quot.sound]

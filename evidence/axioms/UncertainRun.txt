@@ -5,3 +5,5 @@
 'UncertainRun.closed_eq_run' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UncertainRun.closed_interface' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UncertainRun.closed_nonanticipating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UncertainRun.stage427_witness_every_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UncertainRun.stage427_negative_drop_path_agreement' depends on axioms: [propext, Classical.choice, Quot.sound]

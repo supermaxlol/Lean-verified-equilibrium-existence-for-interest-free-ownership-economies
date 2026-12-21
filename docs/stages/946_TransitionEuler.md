@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/TransitionEuler.lean`](../../formal/TransitionEuler.lean) (5 audited declarations; imports Mathlib, `TransitionPath`, `ModifiedGoldenRule`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/TransitionEuler.lean`](../../formal/TransitionEuler.lean) (7 audited declarations; imports Mathlib, `TransitionPath`, `ModifiedGoldenRule`). This backfill edit was not compiled and no CI verdict for it is in evidence; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
 
 Along the path of Stage 945, consumption is `c_t = (1 - α β) A K_t^α`, with `α β < 1`.
 
@@ -20,3 +20,10 @@ at the stationary state from any start.
 ## Not claimed
 
 That these conditions make the path optimal among all feasible paths (sufficiency) is not proved in this stage. Several households, depreciation below one, and wages are not covered.
+
+## Backfill witness and NEGATIVE
+
+- Check-first: no witness/NEGATIVE was in file. Added `transversality_witness`, applying `transversality` by name at `α = 1/4`, `A = 2`, `β = 1/2`, `K0 = 2`.
+- Added `transversality_NEGATIVE`, dropping the single named hypothesis `hβ1` (`β < 1`) in the same model with `β = 2` (`hab` still holds, `α * β = 1/2 < 1`); the transversality term is then `2^t`, which does not tend to zero.
+- Audited count 5 → 7, with qualified `#print axioms` lines for both new declarations. No existing statement was changed or weakened.
+- Label mismatch flagged: the formal header states no PROVED/PARTIAL label, while this note keeps PROVED; the label is not upgraded. Not compiled in this evidence; no CI verdict.

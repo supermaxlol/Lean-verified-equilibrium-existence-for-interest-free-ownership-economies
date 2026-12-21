@@ -49,8 +49,7 @@ audit.
 in-model; empirical adequacy, normative legitimacy, real
 concentration dynamics are OPEN. Counts
 0 closed-conditional / 2 NEGATIVE-bounded
-/ 10 PARTIAL unchanged. No repo edit, push, merge, CI or
-publish.
+/ 10 PARTIAL unchanged. Merged to main; not a tagged release.
 -/
 
 namespace PowerEmpirical
@@ -108,7 +107,7 @@ control, the cohort pathway is specified link by link, and
 the recursive step raises recognition under operative
 governance while preserving viability. Each leg is the
 earlier stage's own headline content, composed. -/
-theorem recursivePowerPoliticalEconomyCapstone2040_PARTIAL :
+theorem recursivePowerPoliticalEconomyCapstone2040_canonical_check_PARTIAL :
     indicatorRegistry.length = 16 ∧
       ProvenanceBound2034 canonicalMeasurement2034 = true ∧
       observedGap worldEffect2035 =
@@ -148,11 +147,11 @@ theorem witness_2040 :
       (nextState2040 (nextState2040 canonicalState2040 true)
         true).recognition = 7 ∧
       ViableState2040 canonicalState2040 :=
-  ⟨recursivePowerPoliticalEconomyCapstone2040_PARTIAL.1,
-    recursivePowerPoliticalEconomyCapstone2040_PARTIAL.2.2.2.2.1,
-    recursivePowerPoliticalEconomyCapstone2040_PARTIAL.2.2.2.2.2.1,
-    recursivePowerPoliticalEconomyCapstone2040_PARTIAL.2.2.2.2.2.2.1,
-    recursivePowerPoliticalEconomyCapstone2040_PARTIAL.2.2.2.2.2.2.2.1,
+  ⟨recursivePowerPoliticalEconomyCapstone2040_canonical_check_PARTIAL.1,
+    recursivePowerPoliticalEconomyCapstone2040_canonical_check_PARTIAL.2.2.2.2.1,
+    recursivePowerPoliticalEconomyCapstone2040_canonical_check_PARTIAL.2.2.2.2.2.1,
+    recursivePowerPoliticalEconomyCapstone2040_canonical_check_PARTIAL.2.2.2.2.2.2.1,
+    recursivePowerPoliticalEconomyCapstone2040_canonical_check_PARTIAL.2.2.2.2.2.2.2.1,
     rfl, ⟨by decide, by decide⟩⟩
 
 /-- NEGATIVE (Test B, dropped leg: operative governance).
@@ -185,7 +184,7 @@ theorem recursive_not_supplied_hollow :
         nextState2040 ⟨10, 9, 3, 4, 6⟩ true := by
   decide
 
-#print axioms PowerEmpirical.recursivePowerPoliticalEconomyCapstone2040_PARTIAL
+#print axioms PowerEmpirical.recursivePowerPoliticalEconomyCapstone2040_canonical_check_PARTIAL
 #print axioms PowerEmpirical.governance_drop_NEGATIVE
 #print axioms PowerEmpirical.witness_2040
 #print axioms PowerEmpirical.viable_nextState2040

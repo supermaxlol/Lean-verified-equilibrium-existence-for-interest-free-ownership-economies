@@ -375,6 +375,41 @@ theorem revaluation_witness :
     CollateralConstraint.investmentR1At,
     CollateralConstraint.borrowingBoundAt]
 
+/-- **Backfill witness: headline applied by name.** Own funds
+`0`, share `1 / 2`, land `1 / 2` revalued to `1`, sought
+`1 / 2`: `binding_response` gives response exactly
+`(1 / 2) * (1 - 1 / 2)`, strictly positive. -/
+theorem witness_binding_response_backfill :
+    (0 : ℝ) + (1 / 2) * 1 ≤ 1 / 2 ∧
+    (0 : ℝ) ≤ 0 + (1 / 2) * (1 / 2) ∧ (0 : ℝ) < 1 / 2 ∧
+    (1 : ℝ) / 2 < 1 ∧
+    response 0 (1 / 2) (1 / 2) 1 (1 / 2)
+        = (1 / 2) * (1 - 1 / 2) ∧
+    0 < response 0 (1 / 2) (1 / 2) 1 (1 / 2) := by
+  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, ?_⟩
+  exact binding_response 0 (1 / 2) (1 / 2) 1 (1 / 2)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+#print axioms ComparativeStaticsRevaluation.witness_binding_response_backfill
+
+/-- **NEGATIVE (backfill): dropping `hbind`.** Same own funds,
+share, initial land and sought, but land revalued to `2`:
+`hpos`, `hχ` and `hland` of `binding_response` still hold,
+`own + χ * land' ≤ sought` fails, and the response is not
+`χ * (land' - land)` — investment is capped at the amount
+sought. Binding at the revalued land value is load-bearing. -/
+theorem negative_binding_response_without_hbind_backfill :
+    ¬ (0 : ℝ) + (1 / 2) * 2 ≤ 1 / 2 ∧
+    (0 : ℝ) ≤ 0 + (1 / 2) * (1 / 2) ∧ (0 : ℝ) < 1 / 2 ∧
+    (1 : ℝ) / 2 < 2 ∧
+    response 0 (1 / 2) (1 / 2) 2 (1 / 2)
+      ≠ (1 / 2) * (2 - 1 / 2) := by
+  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, ?_⟩
+  norm_num [response, CollateralConstraint.investmentR1At,
+    CollateralConstraint.borrowingBoundAt]
+
+#print axioms ComparativeStaticsRevaluation.negative_binding_response_without_hbind_backfill
+
 end ComparativeStaticsRevaluation
 
 #print axioms ComparativeStaticsRevaluation.response

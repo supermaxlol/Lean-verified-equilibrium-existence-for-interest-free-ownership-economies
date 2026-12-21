@@ -3,7 +3,9 @@
 'WholeDomainSuccessorClosure.KernelApprox' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WholeDomainSuccessorClosure.WholeDomainClosureClauses' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WholeDomainSuccessorClosure.predecessorSet_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
-'WholeDomainSuccessorClosure.goodStates_iff_subset_predecessor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WholeDomainSuccessorClosure.goodStates_iff_subset_predecessor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'WholeDomainSuccessorClosure.mem_kernel_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WholeDomainSuccessorClosure.kernel_good' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WholeDomainSuccessorClosure.kernel_maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -21,10 +23,16 @@
 'WholeDomainSuccessorClosure.approx_succ_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WholeDomainSuccessorClosure.approx_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WholeDomainSuccessorClosure.kernel_subset_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
-'WholeDomainSuccessorClosure.whole_domain_good_iff_subset_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
-'WholeDomainSuccessorClosure.whole_domain_good_iff_kernel_eq_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WholeDomainSuccessorClosure.whole_domain_good_iff_subset_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WholeDomainSuccessorClosure.whole_domain_good_iff_kernel_eq_domain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'WholeDomainSuccessorClosure.kernel_eq_domain_of_clauses' depends on axioms: [propext, Classical.choice, Quot.sound]
-'WholeDomainSuccessorClosure.regime_everywhere_of_kernel_eq_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WholeDomainSuccessorClosure.regime_everywhere_of_kernel_eq_domain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'WholeDomainSuccessorClosure.equilibrium_from_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WholeDomainSuccessorClosure.not_mem_kernel_of_zero_hours' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WholeDomainSuccessorClosure.zeroHoursState' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -34,3 +42,4 @@
 'WholeDomainSuccessorClosure.zeroHours_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WholeDomainSuccessorClosure.feasible_not_viable_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WholeDomainSuccessorClosure.kernel_nonempty_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WholeDomainSuccessorClosure.equilibrium_from_kernel_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

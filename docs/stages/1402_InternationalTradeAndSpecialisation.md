@@ -141,16 +141,28 @@ headline; named-argument citations
 `home_retained` implicits, `EnergyAllocation`
 `more_energy_useless` implicits); import weight of
 `SelfReproduction`; `noncomputable section` placement.
-Audit: 992 lines, 32 declarations, 32 qualified
-`#print axioms`, fields one per line, clean token audit
-(clean of banned tokens and tool mentions).
+Audit (recounted 2026-12-21, plain read only, not
+compiled in this round): 33 declarations, 33 qualified
+`#print axioms`, fields one per line. Earlier line count
+removed as stale after the headline-witness addition.
+Flag: the formal header's witness prose says foreign
+autarky is 10 and 20 with the second good equal, but
+`witnessSystem.foreignAutarkyY = 10` (foreign consumption
+20 is strictly above it), as this note states; the
+formal prose is stale on that number.
 
 ## Headline witness fix
 
-- `headline_witness`: the concrete witness record satisfies every headline
-  hypothesis. Each hypothesis is a stated conjunct.
-  The last leg applies the headline theorem at that
-  record. Evaluating a definition at numbers does not
-  count as this witness.
-- Label stays PARTIAL. OPEN gaps stay as stated above.
+- `headline_witness` present, applying
+  `international_trade_and_specialisation` by name at
+  `witnessSystem` for its comparative-advantage leg only:
+  the stated conjuncts are the two positive unit-labour
+  hypotheses, the cross-product inequality, and the
+  resulting opportunity-cost inequality. It does not state
+  or discharge the hypotheses of the headline's other
+  legs; the earlier claim that it satisfies every
+  headline hypothesis was overstated and is corrected
+  here. Four NEGATIVEs present as listed.
+- Label stays PARTIAL, not upgraded. OPEN gaps stay as
+  stated above. Not compiled in this round.
 Composition OPEN: `cited_trade_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.

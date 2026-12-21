@@ -33,3 +33,20 @@ shock (for example a fuel shortfall, idle hardware or failed demand). The enterp
   contract (Stage 327, Innes).
 - This is a statement about where default and loss fall. It is not a welfare comparison.
 - Ownership moves risk to the investor; it does not remove it. Stage 808 states this exactly.
+
+## Backfill witness and NEGATIVE
+
+- Check-first: a witness and NEGATIVE were already present, so none were added.
+  `witness_equal_value` applies `equal_value` (iii) by name at two equally likely
+  states, revenues `![0, 10]`, debt face `5` (equal-value share exactly `1/2`);
+  `own_shortfall_zero_NEGATIVE` drops `own_shortfall_zero`'s named hypothesis
+  `hα1` (`α ≤ 1`) in the same model (claim `2 * 10` against revenue `10` has
+  shortfall `10`, not `0`). Qualified `#print axioms` lines for both were already
+  present; this round only pinned binder and vector-literal types in them.
+- Label alignment: **mismatch flagged** — this note says PROVED, but the formal header
+  carries no Status label to align it to, so the note label is retained only as flagged,
+  not as header-confirmed.
+- Verification honesty: the type-pinning edits in this round are **not compiled**
+  (no local build run for them) and the witness/NEGATIVE axiom audits are **not in
+  evidence** here; the compiled/audited counts above cover the 9 headline
+  declarations and do not cover them. CI is the verdict.

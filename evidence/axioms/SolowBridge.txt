@@ -1,3 +1,5 @@
 'SolowBridge.step_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SolowBridge.path_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SolowBridge.rest_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SolowBridge.path_eq_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SolowBridge.path_eq_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

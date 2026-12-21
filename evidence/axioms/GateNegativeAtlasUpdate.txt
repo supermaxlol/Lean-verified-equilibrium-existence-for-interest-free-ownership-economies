@@ -1,4 +1,7 @@
 'GateNegativeAtlasUpdate.negative_atlas_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GateNegativeAtlasUpdate.dominated_equilibrium_persists_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'GateNegativeAtlasUpdate.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GateNegativeAtlasUpdate.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GateNegativeAtlasUpdate.concrete_atlas_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

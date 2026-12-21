@@ -952,4 +952,50 @@ theorem patience_capture_breaks_cap [Nonempty I]
 
 #print axioms DynamicOwnershipVoteCaps.patience_capture_breaks_cap
 
+/-- Backfill witness (non-vacuity): `splitting_evades_cap` applied by
+name to shares `![3 / 5, 1 / 5, 1 / 5]`, holder `0`, cap `3 / 20`,
+split over `4` identities. Stage label unchanged: PARTIAL. -/
+theorem splitting_evades_cap_witness :
+    (∑ j : Fin 4,
+        min (splitHolding (![3 / 5, 1 / 5, 1 / 5] : Fin 3 → ℝ)
+          (0 : Fin 3) 4 j) (3 / 20 : ℝ)
+      = min ((![3 / 5, 1 / 5, 1 / 5] : Fin 3 → ℝ) (0 : Fin 3))
+          (((4 : ℕ) : ℝ) * (3 / 20 : ℝ))) ∧
+    ((![3 / 5, 1 / 5, 1 / 5] : Fin 3 → ℝ) (0 : Fin 3)
+        ≤ ((4 : ℕ) : ℝ) * (3 / 20 : ℝ) →
+      ∑ j : Fin 4,
+          min (splitHolding (![3 / 5, 1 / 5, 1 / 5] : Fin 3 → ℝ)
+            (0 : Fin 3) 4 j) (3 / 20 : ℝ)
+        = (![3 / 5, 1 / 5, 1 / 5] : Fin 3 → ℝ) (0 : Fin 3)) ∧
+    (∀ m : ℕ, 0 < m → m < 4 →
+      ((4 : ℕ) : ℝ) * (3 / 20 : ℝ)
+        ≤ (![3 / 5, 1 / 5, 1 / 5] : Fin 3 → ℝ) (0 : Fin 3) →
+      (∑ j : Fin m,
+          min (splitHolding (![3 / 5, 1 / 5, 1 / 5] : Fin 3 → ℝ)
+            (0 : Fin 3) m j) (3 / 20 : ℝ))
+        < ∑ j : Fin 4,
+            min (splitHolding (![3 / 5, 1 / 5, 1 / 5] : Fin 3 → ℝ)
+              (0 : Fin 3) 4 j) (3 / 20 : ℝ)) ∧
+    cappedWeights (I := Fin 3) (3 / 20 : ℝ)
+        (![3 / 5, 1 / 5, 1 / 5] : Fin 3 → ℝ) (0 : Fin 3)
+      = (3 / 20 : ℝ) :=
+  splitting_evades_cap (I := Fin 3)
+    (![3 / 5, 1 / 5, 1 / 5] : Fin 3 → ℝ) (0 : Fin 3)
+    (κ := (3 / 20 : ℝ))
+    (by norm_num) (by norm_num) (4 : ℕ) (by norm_num)
+
+/-- Backfill NEGATIVE: `splitting_evades_cap` with its named
+hypothesis `hx : κ < x i` dropped (`hκ : 0 < κ` retained). At cap
+`4 / 5` above the holder's `3 / 5` share, the capped weight is the
+share, not the cap, so the headline's last leg fails. Same shares,
+one hypothesis removed; no label change. -/
+theorem splitting_evades_cap_negative_without_hx :
+    ¬ cappedWeights (I := Fin 3) (4 / 5 : ℝ)
+        (![3 / 5, 1 / 5, 1 / 5] : Fin 3 → ℝ) (0 : Fin 3)
+      = (4 / 5 : ℝ) := by
+  norm_num [cappedWeights, UnilateralControl.capped]
+
+#print axioms DynamicOwnershipVoteCaps.splitting_evades_cap_witness
+#print axioms DynamicOwnershipVoteCaps.splitting_evades_cap_negative_without_hx
+
 end DynamicOwnershipVoteCaps

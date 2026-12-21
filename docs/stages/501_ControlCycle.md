@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/ControlCycle.lean`](../../formal/ControlCycle.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 11 clean audits, no sorryAx).
+File: [`formal/ControlCycle.lean`](../../formal/ControlCycle.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 13 clean audits, no sorryAx).
 
 Label: **proved**, under the assumptions below.
 
@@ -25,3 +25,7 @@ pool is then voted on (equal votes) given the tilts, and the period ends as in s
 Limits: in (i)–(iv) each vote takes the other projects at their issued designs and issue prices do
 not anticipate it; (v) covers anticipated prices only for designs that are themselves issued and
 not dearer, and for private losses proportional to payoffs, without the additive founders' surplus.
+## Witness/NEGATIVE backfill
+- `cpath_exists_unique_witness`: stage-491 `EndogenousCycle.witnessEconomy` (payoffs `![![1, 3], ![1, 0]]`, so `hinj` is checked from the two wealth equations), `B = 1`, `z = 1/2`, `γ = 1`, initial savings `4`, constant realised state `0`; all hypotheses checked and `cpath_exists_unique` applied.
+- `cpath_exists_unique_NEGATIVE`: same model with named hypothesis `hS0` dropped at initial savings `-4`; the conclusion's positivity clause already fails at `t = 0`.
+- Composition: `cpath_exists_unique` composes `cstep_exists`/`cstep_pos`/`cstep_unique`, with tilts from `control_undefeated`. The anticipation limit in (v) is unchanged.

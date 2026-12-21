@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/RankPreservation.lean`](../../formal/RankPreservation.lean) (5 audited declarations; imports Mathlib, `GrantSaving`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/RankPreservation.lean`](../../formal/RankPreservation.lean) (7 audited declarations; imports Mathlib, `GrantSaving`). This note edit was not compiled and no CI verdict for it is in evidence; the witness and NEGATIVE below were already in the formal file, with qualified `#print axioms` lines, but their audit output is not in evidence here.
 
 Stage 893 settled equal patience. With unequal patience and three or more households,
 uniqueness is still open. Here is one thing that does hold for any number of households with any
@@ -21,3 +21,5 @@ Any statement when the richer household is less patient; uniqueness of the resti
 ## Batch H 600 to 899
 
 rank_witness_composition applies jointPath_rank and jointPath_tie for two households. patience_order_without_simplex_NEGATIVE drops the simplex hypothesis in the same patience-step model.
+
+- Label mismatch flagged: the formal header states no PROVED/PARTIAL label, while this note keeps PROVED. The label is not upgraded. Audited-declaration count corrected to include the already-present witness and NEGATIVE.

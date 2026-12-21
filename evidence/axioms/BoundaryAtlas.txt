@@ -50,3 +50,5 @@
 'BoundaryAtlas.b50_euler_path_not_tvc' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BoundaryAtlas.b51_fiat_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BoundaryAtlas.b52_les_two_equilibria' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryAtlas.witness_b49_constant_not_priced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryAtlas.b49_NEGATIVE_dropping_hβ1' depends on axioms: [propext, Classical.choice, Quot.sound]

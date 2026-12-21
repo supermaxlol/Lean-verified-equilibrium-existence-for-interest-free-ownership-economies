@@ -302,6 +302,39 @@ theorem robust_iff {a F m N : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (hm : 0 < m) (hN 
       linarith
     exact truthful ha0 ha1 hF hP hN le_rfl hd hx hp
 
+/-- Witness for `profitable`: audit probability `a = 1 / 2`, no fine
+`F = 0`, gain `g = 1` per unit, honest resources `x = 10`, cap `D = 1`,
+so `a * F = 0 < 1 = g`. Every hypothesis is checked and `profitable`
+is applied. -/
+theorem profitable_witness :
+    0 < (1 / 2 : ℝ) ∧ (1 / 2 : ℝ) < 1 ∧ 0 < (10 : ℝ) ∧ 0 ≤ (1 : ℝ) ∧
+      (1 / 2 : ℝ) * 0 < 1 ∧ 0 < (1 : ℝ) ∧
+      ∃ d, 0 < d ∧ d ≤ 1 ∧ 0 < 10 + 1 * d - 0 * d ∧
+        Real.log 10 < U (1 / 2) 0 1 10 d :=
+  ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num,
+    by norm_num,
+    profitable (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num)⟩
+
+/-- NEGATIVE for `profitable`: same `a = 1 / 2`, `g = 1`, `x = 10`,
+`D = 1`, with the named hypothesis `hlt` (`a * F < g`) dropped at
+`F = 4`, so `a * F = 2 > 1 = g`. Every other hypothesis holds, and the
+conclusion fails: by stage 500's `honest_optimal_iff` no exaggeration
+beats honesty. -/
+theorem profitable_NEGATIVE :
+    0 < (1 / 2 : ℝ) ∧ (1 / 2 : ℝ) < 1 ∧ 0 < (10 : ℝ) ∧ 0 ≤ (1 : ℝ) ∧
+      ¬ (1 / 2 : ℝ) * 4 < 1 ∧ 0 < (1 : ℝ) ∧
+      ¬ ∃ d, 0 < d ∧ d ≤ 1 ∧ 0 < 10 + 1 * d - 4 * d ∧
+        Real.log 10 < U (1 / 2) 4 1 10 d := by
+  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num,
+    by norm_num, ?_⟩
+  rintro ⟨d, hd, -, hp, hU⟩
+  have hle := (honest_optimal_iff (a := 1 / 2) (F := 4) (g := 1) (x := 10)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)).2
+    (by norm_num) d hd.le hp
+  rw [U_zero] at hle
+  linarith
+
 end ExactClaims
 
 end
@@ -312,3 +345,5 @@ end
 #print axioms ExactClaims.solvent_truthful
 #print axioms ExactClaims.solvent_iff
 #print axioms ExactClaims.robust_iff
+#print axioms ExactClaims.profitable_witness
+#print axioms ExactClaims.profitable_NEGATIVE

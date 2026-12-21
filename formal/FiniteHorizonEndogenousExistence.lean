@@ -842,8 +842,7 @@ theorem finite_existence_from_kernel_witness :
   exact ⟨par, menu, b, s0, hviable, h.1 2 (hkernel 2),
     h.2 hviable 3, hK, hKc⟩
 
-#print axioms
-  FiniteHorizonEndogenousExistence.finite_existence_from_kernel_witness
+#print axioms FiniteHorizonEndogenousExistence.finite_existence_from_kernel_witness
 
 end FiniteHorizonEndogenousExistence
 

@@ -2,7 +2,9 @@
 
 Module: `formal/ComputeDemandGrowthCapacity.lean`
 Namespace: `ComputeDemandGrowthCapacity`
-Status: **PARTIAL** (integrated in v2.31; compiled in the library -- CI compiles the integrated library)
+Status: **PARTIAL** (aligned to the formal header; no upgrade).
+Backfill witness/NEGATIVE below are not compiled and no CI verdict
+is in evidence for them.
 
 Naming: the design name `LongRunComputeIndustryEquilibrium` was taken by
 Stage 1163's stationary long-run equilibrium, so this stage uses the
@@ -28,7 +30,7 @@ capacity, and for the price bridges a Stage 1155 `DynamicEq`.
 Derived: ratio path and limit, utilisation limit, eventual slack/shortage,
 price regime, required investment under growth, finance bound.
 
-## Results (16 audited declarations)
+## Results (18 audited declarations)
 
 - `demand_explicit`, `demand_pos`, `ratio_step`, `ratio_explicit`: ratio
   path in closed form,
@@ -55,6 +57,13 @@ price regime, required investment under growth, finance bound.
   `outrun_margin_eventually`: the shortfall has a uniform positive margin,
   so Stage 1152 persistent-overload backlog divergence applies to the
   shifted schedule.
+
+- `witness1164_capacity_tracks` — concrete witness (`δ = g = 1/2`,
+  `ι = 2`, demand `(3/2)^t`, capacity `2*(3/2)^t`) applying
+  `capacity_tracks` by name.
+- `negative1164_dropping_hI` (NEGATIVE) — dropping named hypothesis
+  `hI` (`∀ t, I t = ι * D t`): investment `0`, capacity `(1/2)^t`,
+  ratio tends to `0`, not `2/(δ+g)`.
 
 ## Built on
 

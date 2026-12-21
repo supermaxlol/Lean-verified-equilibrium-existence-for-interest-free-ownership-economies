@@ -1576,6 +1576,67 @@ theorem attester_common_knowledge_consensus_and_limit :
   intro Ω _ _ μ r₁ r₂ K E q₁ q₂ hCK hK hq₁ hq₂
   exact AumannCore.aumann_agreement μ E hCK hK hq₁ hq₂
 
+
+/-- Witness (Stage 866): `interest_free_cfmm_liquidity_duality` applied by
+name at the explicit parameters `M = AMMCore.cpmmMarketMaker 1`, reserve
+grid `G = ⟨1, fun j => (j.val : ℝ) + 1⟩` and interval `j = ⟨0, _⟩`:
+positive adjacent reserves, positive buy/sell rates, and exact adjacent-tick
+buy/sell duality. -/
+theorem interest_free_cfmm_liquidity_duality_witness :
+    0 < (⟨1, fun j : Fin (2 * 1 + 1) => (j.val : ℝ) + 1⟩ : AMMCore.ReserveGrid).grid
+        (⟨0, by norm_num⟩ : Fin (2 * 1)).castSucc ∧
+      0 < (⟨1, fun j : Fin (2 * 1 + 1) => (j.val : ℝ) + 1⟩ : AMMCore.ReserveGrid).grid
+        (⟨0, by norm_num⟩ : Fin (2 * 1)).succ ∧
+      0 < (AMMCore.cpmmMarketMaker 1).buyRate
+        (⟨1, fun j : Fin (2 * 1 + 1) => (j.val : ℝ) + 1⟩ : AMMCore.ReserveGrid)
+        ⟨0, by norm_num⟩ ∧
+      0 < (AMMCore.cpmmMarketMaker 1).sellRate
+        (⟨1, fun j : Fin (2 * 1 + 1) => (j.val : ℝ) + 1⟩ : AMMCore.ReserveGrid)
+        ⟨0, by norm_num⟩ ∧
+      (AMMCore.cpmmMarketMaker 1).buyRateAt
+          (⟨1, fun j : Fin (2 * 1 + 1) => (j.val : ℝ) + 1⟩ : AMMCore.ReserveGrid)
+          (⟨0, by norm_num⟩ : Fin (2 * 1)).succ =
+        (AMMCore.cpmmMarketMaker 1).sellRateAt
+          (⟨1, fun j : Fin (2 * 1 + 1) => (j.val : ℝ) + 1⟩ : AMMCore.ReserveGrid)
+          (⟨0, by norm_num⟩ : Fin (2 * 1)).castSucc := by
+  exact @interest_free_cfmm_liquidity_duality (AMMCore.cpmmMarketMaker 1)
+    (⟨1, fun j : Fin (2 * 1 + 1) => (j.val : ℝ) + 1⟩ : AMMCore.ReserveGrid)
+    (AMMCore.isCFMM_cpmmMarketMaker one_pos)
+    ⟨by
+      show (0 : ℝ) < ((0 : Fin (2 * 1 + 1)).val : ℝ) + 1
+      simp,
+     by
+      intro i j hij
+      show (i.val : ℝ) + 1 < (j.val : ℝ) + 1
+      have h : (i.val : ℝ) < (j.val : ℝ) := by exact_mod_cast hij
+      linarith⟩
+    ⟨0, by norm_num⟩
+
+/-- NEGATIVE (Stage 866): the same constant-product pool
+`M = AMMCore.cpmmMarketMaker 1` (with `AMMCore.IsCFMM M` retained),
+dropping the single named hypothesis `[AMMCore.IsReserveGrid G]` by taking
+the constant grid `G = ⟨1, fun _ => 1⟩`, whose `strictMono_grid` field
+fails. The positive buy-rate conclusion then fails: the buy rate is `0`. -/
+theorem interest_free_cfmm_liquidity_duality_NEGATIVE :
+    AMMCore.IsCFMM (AMMCore.cpmmMarketMaker 1) ∧
+      ¬ AMMCore.IsReserveGrid
+        (⟨1, fun _ : Fin (2 * 1 + 1) => (1 : ℝ)⟩ : AMMCore.ReserveGrid) ∧
+      ¬ (0 < (AMMCore.cpmmMarketMaker 1).buyRate
+        (⟨1, fun _ : Fin (2 * 1 + 1) => (1 : ℝ)⟩ : AMMCore.ReserveGrid)
+        ⟨0, by norm_num⟩) := by
+  refine ⟨AMMCore.isCFMM_cpmmMarketMaker one_pos, ?_, ?_⟩
+  · intro h
+    have hlt := h.strictMono_grid (show (0 : Fin (2 * 1 + 1)) < 1 by decide)
+    exact (lt_irrefl (1 : ℝ)) hlt
+  · have hrate : (AMMCore.cpmmMarketMaker 1).buyRate
+        (⟨1, fun _ : Fin (2 * 1 + 1) => (1 : ℝ)⟩ : AMMCore.ReserveGrid)
+        ⟨0, by norm_num⟩ = 0 := by
+      show ((AMMCore.cpmmMarketMaker 1).levelFun 1 -
+          (AMMCore.cpmmMarketMaker 1).levelFun 1) / (1 - 1) = 0
+      simp
+    rw [hrate]
+    exact lt_irrefl 0
+
 end LiquidityConsensusBridge
 
 end OwnershipAMMAndConsensus
@@ -1588,3 +1649,5 @@ end OwnershipAMMAndConsensus
 #print axioms OwnershipAMMAndConsensus.AumannCore.exists_counterexample_without_common_knowledge
 #print axioms OwnershipAMMAndConsensus.interest_free_cfmm_liquidity_duality
 #print axioms OwnershipAMMAndConsensus.attester_common_knowledge_consensus_and_limit
+#print axioms OwnershipAMMAndConsensus.interest_free_cfmm_liquidity_duality_witness
+#print axioms OwnershipAMMAndConsensus.interest_free_cfmm_liquidity_duality_NEGATIVE

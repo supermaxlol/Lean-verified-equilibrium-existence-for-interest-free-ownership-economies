@@ -5,3 +5,5 @@
 'TrancheFromProduction.gains_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TrancheFromProduction.nash_price' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TrancheFromProduction.tranche_from_production' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrancheFromProduction.tranche_from_production_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrancheFromProduction.tranche_from_production_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

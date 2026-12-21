@@ -15,3 +15,7 @@
 'IntegratedIssuance.sharePath_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IntegratedIssuance.invest_path_simplex' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IntegratedIssuance.sharePath_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegratedIssuance.witness_grant_transfer_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegratedIssuance.grant_transfer_zero_iff_NEGATIVE_dropping_hl1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

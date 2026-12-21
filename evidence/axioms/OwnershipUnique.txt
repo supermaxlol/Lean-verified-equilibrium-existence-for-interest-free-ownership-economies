@@ -1,1 +1,3 @@
 'OwnershipUnique.optimal_is_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipUnique.witness_optimal_is_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipUnique.optimal_is_share_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

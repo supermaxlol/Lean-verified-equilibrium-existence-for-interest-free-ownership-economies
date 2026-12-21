@@ -269,8 +269,7 @@ theorem ratio_drop_NEGATIVE :
 end GateNegativeAtlasUpdate
 
 #print axioms GateNegativeAtlasUpdate.negative_atlas_update
-#print axioms
-  GateNegativeAtlasUpdate.dominated_equilibrium_persists_NEGATIVE
+#print axioms GateNegativeAtlasUpdate.dominated_equilibrium_persists_NEGATIVE
 #print axioms GateNegativeAtlasUpdate.witness_concrete
 #print axioms GateNegativeAtlasUpdate.headline_witness
 #print axioms GateNegativeAtlasUpdate.concrete_atlas_witness

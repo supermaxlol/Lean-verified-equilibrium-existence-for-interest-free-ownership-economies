@@ -3,3 +3,5 @@
 'StatePrices.prices_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StatePrices.optimum_no_arb' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StatePrices.state_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StatePrices.state_prices_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StatePrices.state_prices_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

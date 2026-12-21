@@ -86,6 +86,47 @@ theorem settled_falls_without_run_NEGATIVE :
   change ({0} : Finset ℕ) ⊆ ∅ at hsub
   exact (by simp : (0 : ℕ) ∉ (∅ : Finset ℕ)) (hsub (by simp))
 
+/-- Witness (Stage 1102): `settled_mono` applied by name. Event `0` is
+recognised and final; one pay step pays it. The book has one contract
+paying one unit on that event, so the settled amount rises from `0` to
+`1` along the run. -/
+theorem witness_settled_mono :
+    payable ([⟨(), (), (), 1⟩] : List (Contract Unit Unit))
+        ([⟨0, 0, ()⟩] : List (Event Unit)) (∅ : Finset ℕ) ≤
+      payable ([⟨(), (), (), 1⟩] : List (Contract Unit Unit))
+        ([⟨0, 0, ()⟩] : List (Event Unit)) ({0} : Finset ℕ) ∧
+    payable ([⟨(), (), (), 1⟩] : List (Contract Unit Unit))
+        ([⟨0, 0, ()⟩] : List (Event Unit)) (∅ : Finset ℕ) = 0 ∧
+    payable ([⟨(), (), (), 1⟩] : List (Contract Unit Unit))
+        ([⟨0, 0, ()⟩] : List (Event Unit)) ({0} : Finset ℕ) = 1 := by
+  have hrun : Run (fun _ => True) (fun _ => True) (fun _ => True)
+      (⟨{0}, {0}, ∅, ∅⟩ : St) (⟨{0}, {0}, ∅, {0}⟩ : St) :=
+    Run.tail (Run.refl _) (Step.pay _ 0 (by simp) (by simp))
+  exact ⟨settled_mono hrun ([⟨(), (), (), 1⟩] : List (Contract Unit Unit))
+    ([⟨0, 0, ()⟩] : List (Event Unit)), by decide, by decide⟩
+
+/-- NEGATIVE (Stage 1102): dropping the single named hypothesis `h` (the
+run) in the same model breaks `settled_mono`: with the same contract and
+event, going from the paid state back to the unpaid state has no run
+joining them, and the settled amount falls from `1` to `0`. -/
+theorem settled_mono_NEGATIVE :
+    ¬ Run (fun _ => True) (fun _ => True) (fun _ => True)
+        (⟨{0}, {0}, ∅, {0}⟩ : St) (⟨{0}, {0}, ∅, ∅⟩ : St) ∧
+    ¬ (payable ([⟨(), (), (), 1⟩] : List (Contract Unit Unit))
+          ([⟨0, 0, ()⟩] : List (Event Unit)) ({0} : Finset ℕ) ≤
+        payable ([⟨(), (), (), 1⟩] : List (Contract Unit Unit))
+          ([⟨0, 0, ()⟩] : List (Event Unit)) (∅ : Finset ℕ)) := by
+  have hpay : payable ([⟨(), (), (), 1⟩] : List (Contract Unit Unit))
+        ([⟨0, 0, ()⟩] : List (Event Unit)) ({0} : Finset ℕ) = 1 := by
+    decide
+  have hnone : payable ([⟨(), (), (), 1⟩] : List (Contract Unit Unit))
+        ([⟨0, 0, ()⟩] : List (Event Unit)) (∅ : Finset ℕ) = 0 := by
+    decide
+  refine ⟨fun hrun => ?_, by rw [hpay, hnone]; norm_num⟩
+  have hsub := run_paid hrun
+  change ({0} : Finset ℕ) ⊆ ∅ at hsub
+  exact (by simp : (0 : ℕ) ∉ (∅ : Finset ℕ)) (hsub (by simp))
+
 end StatesToRights
 
 #print axioms StatesToRights.settled_falls_without_run_NEGATIVE
@@ -95,3 +136,5 @@ end StatesToRights
 #print axioms StatesToRights.step_paid
 #print axioms StatesToRights.run_paid
 #print axioms StatesToRights.settled_mono
+#print axioms StatesToRights.witness_settled_mono
+#print axioms StatesToRights.settled_mono_NEGATIVE

@@ -1,1 +1,3 @@
 'ClosedLoop.closed_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedLoop.witness_closed_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedLoop.closed_loop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

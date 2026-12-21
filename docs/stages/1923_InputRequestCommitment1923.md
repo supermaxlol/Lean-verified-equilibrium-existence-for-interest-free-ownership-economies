@@ -16,7 +16,7 @@ Theorem C, tests table, failure mode 5): item confirmed against task steer.
   concrete ZK inference system); execution proof never presented as
   factual truth, source reliability or sound reasoning.
 - Built: InputRequest tokens+nonce+purpose committed; input/nonce/purpose change fails opening (anti-replay).
-- Headline: inputRequestCommitment1923_PARTIAL
+- Headline: inputRequestCommitment1923_canonical_check_PARTIAL
 - Witness (Test A): witness_1923: nonce-distinct requests, cross-opening fails.
 - NEGATIVE (Test B, same model, named leg dropped): request_nonce_hiding_drop_NEGATIVE: input-only commitment replays across nonces; identity leaks encoding.
 - Composition (Test C, exact module/theorem): 1921 encodeWeights; 1890 identityCommitment; 1902 bindProof/verifyBound/bound_completeness via input_request_context_bridge1923.

@@ -18,7 +18,7 @@ item confirmed against task steer.
   a concrete scheme); proof validity never presented as claim truth,
   admission, or rule legitimacy; no global identifier by default.
 - Built: RawMetadata/MetadataView coarsening time/100, status epoch only, network suppressed.
-- Headline: metadataCorrelationResistance1917_PARTIAL
+- Headline: metadataCorrelationResistance1917_canonical_check_PARTIAL
 - Witness (Test A): witness_1917: diff time/network/relationship, identical metadata view ⟨10,10⟩.
 - NEGATIVE (Test B, same model, named hypothesis dropped): metadata_channel_NEGATIVE: raw distinguishes; global id joins; bucket boundary 1099/1100 residue.
 - Composition (Test C, exact module/theorem): 1916 joinedView; 1903 statusView/witnessSnapshot; 1913 pairwiseId/globalId; 1904 eligibilityView. No superseded draft, 0 keep.

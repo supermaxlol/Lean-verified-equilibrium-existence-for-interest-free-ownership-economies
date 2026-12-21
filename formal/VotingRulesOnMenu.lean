@@ -748,4 +748,37 @@ theorem rule_choice_not_chosen :
 
 #print axioms VotingRulesOnMenu.rule_choice_not_chosen
 
+/-- **NEGATIVE: `hq` in `beats_irrefl` cannot be dropped.** Same
+witness model as `voting_rules_witness`, which applies
+`beats_irrefl` by name at quota `3 / 4`: witness payoff, witness
+shares (non-negative, so `hx` holds) and the witness status quo.
+Only the named hypothesis `hq : 0 ≤ rule.quota` is dropped, at
+quota `-1`. The empty coalition is then decisive and vacuously
+strictly prefers, so the status quo beats itself and the
+`beats_irrefl` conclusion fails. -/
+theorem beats_irrefl_hq_drop_NEGATIVE :
+    (∀ i : Fin 3, 0 ≤ witnessShares i) ∧
+    ¬ (0 : ℝ) ≤ (supermajorityRule (-1 : ℝ) :
+      VotingRule (Fin 3)).quota ∧
+    Beats (supermajorityRule (-1 : ℝ) : VotingRule (Fin 3))
+      witnessPay witnessShares witnessStatusQuo
+      witnessStatusQuo := by
+  have htot : VotingPower.weight witnessShares Finset.univ
+      = 1 := by
+    norm_num [VotingPower.weight, Fin.sum_univ_three,
+      witnessShares]
+  have hempty : VotingPower.weight witnessShares
+      (∅ : Finset (Fin 3)) = 0 := by
+    simp only [VotingPower.weight, Finset.sum_empty]
+  refine ⟨voting_rules_witness.1.1,
+    by show ¬ (0 : ℝ) ≤ (-1 : ℝ); norm_num, ∅, ?_,
+    fun i hi => absurd hi (Finset.notMem_empty i)⟩
+  change (-1 : ℝ) * VotingPower.weight witnessShares
+      Finset.univ
+    < VotingPower.weight witnessShares (∅ : Finset (Fin 3))
+  rw [htot, hempty]
+  norm_num
+
+#print axioms VotingRulesOnMenu.beats_irrefl_hq_drop_NEGATIVE
+
 end VotingRulesOnMenu

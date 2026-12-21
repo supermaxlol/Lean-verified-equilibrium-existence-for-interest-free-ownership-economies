@@ -1,27 +1,32 @@
 # Verified Foundations for Interest-Free Finance
 
 **Can an economy run on ownership instead of interest?
-We proved that it can, and a computer checked every step.**
+We have machine-checked a large part of the answer, and we say plainly which parts are still open.**
 
-## Where we stand (v2.35, Stages up to 1784)
+## Where we stand (main, stages up to 2040)
 
-Release v2.35 (Stages up to 1784) has 1,618 Lean modules and 14,799 audited declarations,
-verified by a fresh CI build of the whole library with 0 errors and 0 warnings in formal
-modules. Unreleased branch work through Stage 1809 has 1,643 modules and 14,968 audited
-declarations in the retained manifest; it is PARTIAL and is not a published release.
+The last tagged release is v2.35 (stages up to 1784, 1,618 Lean modules, 14,799 audited
+declarations). Main now holds stages up to 2040 with 1,888 Lean modules and 16,266 audited
+declarations, all on the standard axioms only. Main after v2.35 is not a tagged release.
 
-**In one sentence:** we have built, and a computer has checked, an integrated productive-ownership
-economy, within a stated class of models, that runs on ownership instead of interest. It clears its
-markets, rebuilds its own capital, grows, and decides how new ownership is shared. It has formal
-extensions into ESC finance institutions, stochastic economics and governance. Every step is proved,
-and so are the places where it fails.
+**In one sentence:** within a stated class of models, a computer has checked an interest-free
+competitive equilibrium for a two-date exchange economy, and many results about production,
+reproduction, growth and ownership dynamics that rest on supplied inputs. The joint endogenous
+equilibrium that would close the whole loop (events, evidence, recognition, contracts, financing,
+production, income, saving, ownership, governance and settlement) is **PARTIAL**. Its named open
+gaps are per-date clearing prices in the dynamic economy, settlement equal to investment, the
+level of the saving weights κ, worker optimality with δ < 1, and a common fixed point of the
+joint map.
 
 What has been proved, from the ground up:
 
-1. **Markets clear with no interest rate.** A competitive equilibrium exists with positive prices,
-   binding budgets and exact clearing. Both welfare theorems hold. Time value comes from patience,
-   not from a lending rate. This holds with many households, incomplete markets, many dates and
-   production (Stages 183–390).
+1. **Markets clear with no interest rate, in an exchange economy.** In a two-date exchange economy
+   with supplied payoffs, a competitive equilibrium exists with positive prices, binding budgets and
+   exact clearing (`CRRAOwnershipLimit.nonnegative_initial_ownership_equilibrium`). Time value comes
+   from patience, not from a lending rate. Related results cover many households and incomplete
+   markets in one period (Stage 386). The first welfare theorem is proved. For the second, the
+   library proves only a nonzero separating price (`SecondWelfareWrapper`), with no sign and no
+   decentralisation to households (Stages 183–390).
 2. **One economy holds all the pieces at once.** Households, enterprises, competing funds, energy
    allocation, reserves and secondary share trading sit in one simultaneous equilibrium. It runs
    over time with perfect foresight and no debt or forward contracts (Stages 846, 852, 869).
@@ -88,16 +93,16 @@ What has been proved, from the ground up:
    (1667–1784); the Stage 1656 joint capstone, Stage 1665 flagship and the closure
    capstones (1716, 1728, 1758, 1769) are PARTIAL, with 12 named residuals in the
    Stage 1749 audit, so one unconditional dynamic equilibrium joining all of these
-   is not claimed.
+   is not claimed. Main additionally holds Stages 1785–2040 (PARTIAL, not a tagged release).
 
 **Why this is not nothing.**
 
-- **Scale.** Release v2.35 has 1,618 Lean modules and 14,799 audited results, each resting only on
+- **Scale.** Main has 1,888 Lean modules and 16,266 audited results (release v2.35: 1,618 and 14,799), each resting only on
   the three standard axioms of mathematics. To our knowledge this is one of the largest
   machine-checked bodies of economic theory. Anyone can rebuild it from source.
 - **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always
-  kept the loan contract. This work takes it out and still gets equilibrium, efficiency, growth
-  and capital reproduction.
+  kept the loan contract. This work takes it out and still gets equilibrium in the exchange
+  economy. Its growth and capital reproduction results rest on supplied inputs and are PARTIAL.
 - **It proves its own limits.** Each positive result comes with a proved failure case: where debt
   appears, where date-by-date budgets lose efficiency, where reproduction fails, where no fixed
   issuance rule works. A reviewer can see exactly where the claims stop.
@@ -149,7 +154,7 @@ Shariah ruling.
   No money is lost or created.
 - **The equilibrium path is unique** at every horizon and every issuance level, for any number of
   households with any patience profile (Stages 389, 392–394, 586).
-- **Every step is machine-checked.** Release v2.35 has 1,618 Lean modules and 14,799 audited
+- **Every step is machine-checked.** Main has 1,888 Lean modules and 16,266 audited
   results.
   Each one uses only the three standard axioms of mathematics (`propext`, `Classical.choice`,
   `Quot.sound`).
@@ -302,10 +307,10 @@ Interest-free finance is one instance. The result is secular and general.
   Profit income sits inside household budgets.
   Multi-issue interacting formation.
   Decreasing returns and a money object.
-  **Welfare.** First and second welfare theorems.
+  **Welfare.** First welfare theorem; second welfare only as a nonzero separating price, no sign, no decentralisation.
   A separating-hyperplane score and its wrapper from preferences.
   Core, uniqueness, money premium.
-  **Demand.** Both SMD directions. Micro-founded multi-household equilibrium.
+  **Demand.** Both SMD directions. Multi-household equilibrium in a consumption box (optimality inside the cap, clearing ≤, prices may be zero).
   Nash bargaining. Expenditure minimization.
   **Engines.** Set-valued Gale–Nikaido–Debreu. General Berge maximum theorem.
   Price extraction / separating price. Production-economy structure.

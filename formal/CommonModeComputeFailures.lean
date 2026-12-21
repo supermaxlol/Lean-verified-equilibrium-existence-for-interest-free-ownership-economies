@@ -483,6 +483,38 @@ theorem degenerate_recovers {cap : J → ℝ} :
         (μ := μ) hμ c f).1,
     fun hn σ2 => CorrelatedPool.independent hn σ2⟩
 
+/-- Concrete witness for `redundancy_bounded_by_correlation`, applied
+by name at `n = 2` operators, `σ2 = 4`, `ρ = 1 / 2`: the variance
+share is exactly `3`, above the common floor `ρ * σ2 = 2`, and the
+gain over the floor is within the bound `(1 - ρ) * σ2 = 2`. -/
+theorem redundancy_bounded_by_correlation_witness :
+    (1 / 2 : ℝ) * 4 ≤ CorrelatedPool.share 2 4 (1 / 2) ∧
+    CorrelatedPool.share 2 4 (1 / 2) = 3 ∧
+    CorrelatedPool.share 2 4 (1 / 2) - (1 / 2) * 4
+      ≤ (1 - 1 / 2) * 4 := by
+  have h := redundancy_bounded_by_correlation (S := Unit) (J := Unit)
+    (n := 2) (σ2 := 4) (ρ := 1 / 2)
+    (by norm_num) (by norm_num) (by norm_num)
+  refine ⟨h.1, ?_, h.2.2.1⟩
+  rw [h.2.1]
+  norm_num
+
+/-- NEGATIVE for `redundancy_bounded_by_correlation`, dropping the
+single named hypothesis `hρ` (`ρ ≤ 1`) in the same model `n = 2`,
+`σ2 = 4`, where `hn` and `hσ` still hold. At `ρ = 2` the floor leg
+fails: `ρ * σ2 = 8` is not below the share
+`(2 * 4 * 2 + (1 - 2) * 4) / 2 = 6`. -/
+theorem redundancy_bounded_by_correlation_NEGATIVE :
+    ¬ ∀ ρ : ℝ, ρ * 4 ≤ CorrelatedPool.share 2 4 ρ := by
+  intro h
+  have hshare : CorrelatedPool.share 2 4 2
+      = (2 * 4 * (2 : ℝ) + (1 - 2) * 4) / (2 : ℝ) := by
+    rw [CorrelatedPool.share_eq (n := 2) (by norm_num) (4 : ℝ) (2 : ℝ)]
+    norm_num
+  have h2 := h 2
+  rw [hshare] at h2
+  norm_num at h2
+
 end CommonModeComputeFailures
 
 #print axioms CommonModeComputeFailures.common_mode_shortfall
@@ -493,3 +525,5 @@ end CommonModeComputeFailures
 #print axioms CommonModeComputeFailures.more_operators_not_more_safety
 #print axioms CommonModeComputeFailures.independence_assumption_understates_reserve
 #print axioms CommonModeComputeFailures.degenerate_recovers
+#print axioms CommonModeComputeFailures.redundancy_bounded_by_correlation_witness
+#print axioms CommonModeComputeFailures.redundancy_bounded_by_correlation_NEGATIVE

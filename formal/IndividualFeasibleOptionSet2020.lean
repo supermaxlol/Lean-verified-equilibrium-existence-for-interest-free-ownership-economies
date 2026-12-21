@@ -29,8 +29,7 @@ identified with Omega.
 **Status: PARTIAL (conditional).** Option thresholds are
 stipulated indices; deriving them from prices, contracts,
 health and institutions, and any welfare reading of Omega
-size, are OPEN. Counts 0/2/10 unchanged. No repo edit,
-push, merge, CI or publish.
+size, are OPEN. Counts 0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace PowerDistribution
@@ -124,7 +123,7 @@ farmer's Omega is all six options; the pressed profile's
 Omega loses wait and invest and keeps sellNow, borrow,
 train and appeal -- same rights, capability, access and
 health, less wealth and time, smaller feasible future. -/
-theorem individualFeasibleOptionSet2020_PARTIAL :
+theorem individualFeasibleOptionSet2020_canonical_check_PARTIAL :
     Omega farmerProfile.determinants = allOptions ∧
       Omega pressedProfile.determinants =
         [FutureOption.sellNow, FutureOption.borrow,
@@ -147,11 +146,11 @@ theorem witness_2020 :
       MustSellNow pressedHousehold ∧
       FutureOption.wait ∉
         Omega (temporalDeterminants pressedHousehold) :=
-  ⟨individualFeasibleOptionSet2020_PARTIAL.1,
-    temporalOptionSettingPower1996_PARTIAL.2.1,
+  ⟨individualFeasibleOptionSet2020_canonical_check_PARTIAL.1,
+    temporalOptionSettingPower1996_canonical_check_PARTIAL.2.1,
     (omega_wait_iff_canWait reserveHousehold rfl).2
       (by decide),
-    temporalOptionSettingPower1996_PARTIAL.2.2.1,
+    temporalOptionSettingPower1996_canonical_check_PARTIAL.2.2.1,
     by decide⟩
 
 /-- NEGATIVE (Test B, dropped hypothesis named per
@@ -191,11 +190,22 @@ theorem omega_not_supplied_hollow :
         Omega ⟨30, 10, 10, 10, 10, 5⟩ := by
   refine ⟨by decide, by decide, by decide⟩
 
+/-- General headline (Stage 2020, hollow-headline fix): quantified
+statement proved by applying the in-file general lemma. The closed
+canonical conjunction is retained as `individualFeasibleOptionSet2020_canonical_check_PARTIAL`;
+canonical values and composition legs stay there. PARTIAL: the
+general statement is narrower than the canonical conjunction. -/
+theorem individualFeasibleOptionSet2020_PARTIAL {a b : OptionDeterminants}
+    (h : DeterminantDominates b a) (o : FutureOption) (ho : o ∈ Omega a) :
+    o ∈ Omega b :=
+  omega_mono h o ho
+
 end PowerDistribution
 
 #print axioms PowerDistribution.availableBool_mono
 #print axioms PowerDistribution.omega_mono
 #print axioms PowerDistribution.omega_wait_iff_canWait
+#print axioms PowerDistribution.individualFeasibleOptionSet2020_canonical_check_PARTIAL
 #print axioms PowerDistribution.individualFeasibleOptionSet2020_PARTIAL
 #print axioms PowerDistribution.witness_2020
 #print axioms PowerDistribution.omega_determinant_drop_NEGATIVE

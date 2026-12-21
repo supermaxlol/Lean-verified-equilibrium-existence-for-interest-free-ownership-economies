@@ -26,7 +26,7 @@ Composition (exact): Stage 1892 `ProofSystem`,
 **Status: PARTIAL.** Soundness interface and consequences
 PROVED-CONDITIONAL on the named assumptions; soundness of any
 concrete scheme, and knowledge soundness (extraction), are OPEN.
-Counts 0/2/10 unchanged. No repo edit, push, merge or publish.
+Counts 0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace InstitutionalAccessControl

@@ -30,4 +30,23 @@ The 746 optimality theorem itself for `R ≥ 2`. It needs 739 with a state-depen
 
 ## Status
 
-PROVED (partial closure). `UndominatedRates.lean` compiles clean on 2026-12-03: 0 errors, 2 linter warnings, standard axioms only, no `sorryAx`. The 746 optimality theorem for `R ≥ 2` stays OPEN (state-dependent action sets; monotone value).
+PARTIAL (proved partial closure). `UndominatedRates.lean` compiles clean on 2026-12-03: 0 errors, 2 linter warnings, standard axioms only, no `sorryAx`. The 746 optimality theorem for `R ≥ 2` stays OPEN (state-dependent action sets; monotone value).
+
+## Witness / NEGATIVE backfill (check-first, this round)
+
+No concrete witness/NEGATIVE pair for a headline theorem was present in
+`formal/UndominatedRates.lean`; added `UndominatedRates.invariant_witness`
+(`R = W = ρ = 4`, undominated rate `κ = 3/4`; `invariant` applied by name,
+giving `0 < g 4 (3/4)` and `4 * g 4 (3/4) ∈ Ioc 0 4`) and
+`UndominatedRates.invariant_without_undominated_NEGATIVE` (same
+`R = W = ρ = 4` with dominated rate `κ = 1/4`, dropping the named hypothesis
+`hz : (1 - κ) * W ≤ 1`; then `g 4 (1/4) = -3`, so positivity of next wealth
+and hence the conclusion fail), each with a qualified `#print axioms`.
+**Label mismatch flagged:** this note said PARTIAL at the top and
+"PROVED (partial closure)" at the bottom while the module header said
+`Status: draft.`; the header and the note's closing label have been aligned
+to PARTIAL (proved partial closure; the 746 optimality theorem for `R ≥ 2`
+stays OPEN), so header and note agree. Honest status of this round: the
+additions are **not compiled** (no local compile run) and the new axiom
+audits are **not in evidence** until a compile/CI verdict covers them; the
+compiled/audit evidence above is for the pre-existing declarations.

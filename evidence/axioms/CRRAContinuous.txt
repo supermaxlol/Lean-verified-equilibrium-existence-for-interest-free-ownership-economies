@@ -4,3 +4,5 @@
 'CRRAContinuous.iterate_hom' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CRRAContinuous.value_iteration' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CRRAContinuous.unique_hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRRAContinuous.value_iteration_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRRAContinuous.unique_hom_without_gamma_ne_one_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

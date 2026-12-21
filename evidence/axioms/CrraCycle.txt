@@ -7,3 +7,5 @@
 'CrraCycle.cpath_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CrraCycle.caccounts' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CrraCycle.ctotal_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrraCycle.cstep_exists_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrraCycle.cstep_exists_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

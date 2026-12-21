@@ -35,6 +35,9 @@ the unit of account.
 * `zero_labour_value_no_numeraire_NEGATIVE` (NEGATIVE): with every other `network_prices`
   hypothesis kept, a basket with zero labour value cannot be made to cost one. The positive
   labour value hypothesis cannot be dropped.
+* `network_prices_witness`: `network_prices` applied by name in the NEGATIVE's one-good model
+  with labour per unit `1` instead of `0`, so the basket has positive labour value and the
+  unique wage and price vector exist.
 
 **What this closes.** Stage 1079's "`π` and `w` are given", at the stationary state.
 
@@ -224,6 +227,53 @@ theorem zero_labour_value_no_numeraire_NEGATIVE :
   · rintro ⟨⟨w, p⟩, ⟨-, hp, hunit⟩, -⟩
     simp [hprice w p hp] at hunit
 
+/-- **Non-vacuity witness for `network_prices`.** The same one-good model as
+`zero_labour_value_no_numeraire_NEGATIVE`, except labour per unit is `1`.
+Discounting is `β = 1 / 2`, so the stationary return is `1`.
+Labour-value prices are `1`, so the one-unit basket has positive labour value.
+Every `network_prices` hypothesis holds, and the headline conclusion holds:
+owners' wealth is constant and there is exactly one wage and price vector
+with non-negative prices, the price equations and a unit-cost basket. -/
+theorem network_prices_witness :
+    (∀ g j : Unit, 0 ≤ (fun _ _ : Unit => (0 : ℝ)) g j) ∧
+      0 < (1 / 2 : ℝ) ∧ (1 / 2 : ℝ) ≤ 1 ∧
+      Productive (M (1 / (1 / 2 : ℝ) - 1) (fun _ _ : Unit => (0 : ℝ))) ∧
+      (∀ j : Unit, 0 ≤ (fun _ : Unit => (1 : ℝ)) j) ∧ 0 < (1 : ℝ) ∧
+      (∀ p₁ : Unit → ℝ,
+        Prices (fun _ _ : Unit => (0 : ℝ)) (1 / (1 / 2 : ℝ) - 1) 1
+            (fun _ : Unit => (1 : ℝ)) p₁ →
+          0 < ∑ g : Unit, p₁ g * (fun _ : Unit => (1 : ℝ)) g) ∧
+      (∀ t : ℕ, OwnerTransition.polW (1 / 2) 1
+          (fun _ : ℕ => 1 + (1 / (1 / 2 : ℝ) - 1)) t = 1) ∧
+      ∃! wp : ℝ × (Unit → ℝ), (∀ j : Unit, 0 ≤ wp.2 j) ∧
+        Prices (fun _ _ : Unit => (0 : ℝ)) (1 / (1 / 2 : ℝ) - 1) wp.1
+          (fun _ : Unit => (1 : ℝ)) wp.2 ∧
+        ∑ g : Unit, wp.2 g * (fun _ : Unit => (1 : ℝ)) g = 1 := by
+  have hA : ∀ g j : Unit, 0 ≤ (fun _ _ : Unit => (0 : ℝ)) g j :=
+    fun _ _ => le_rfl
+  have hP : Productive (M (1 / (1 / 2 : ℝ) - 1) (fun _ _ : Unit => (0 : ℝ))) :=
+    ⟨fun _ : Unit => (1 : ℝ), fun _ => by norm_num, fun g => by
+      simp [M, SelfReproduction.mulVec]⟩
+  have hl : ∀ j : Unit, 0 ≤ (fun _ : Unit => (1 : ℝ)) j :=
+    fun _ => by norm_num
+  have hv : ∀ p₁ : Unit → ℝ,
+      Prices (fun _ _ : Unit => (0 : ℝ)) (1 / (1 / 2 : ℝ) - 1) 1
+          (fun _ : Unit => (1 : ℝ)) p₁ →
+        0 < ∑ g : Unit, p₁ g * (fun _ : Unit => (1 : ℝ)) g := by
+    intro p₁ hp
+    have hp1 : p₁ () = 1 := by
+      have h := hp ()
+      simp [SelfReproduction.vecMul] at h
+      exact h
+    rw [Fintype.sum_unique]
+    simp only [hp1]
+    norm_num
+  obtain ⟨hwealth, huniq⟩ :=
+    network_prices (A := fun _ _ : Unit => (0 : ℝ)) (β := (1 / 2 : ℝ))
+      (l := fun _ : Unit => (1 : ℝ)) (d := fun _ : Unit => (1 : ℝ)) (W0 := (1 : ℝ))
+      hA (by norm_num) (by norm_num) hP hl (by norm_num) hv
+  exact ⟨hA, by norm_num, by norm_num, hP, hl, by norm_num, hv, hwealth, huniq⟩
+
 end NetworkPrices
 
 #print axioms NetworkPrices.owners_stationary
@@ -234,3 +284,4 @@ end NetworkPrices
 #print axioms NetworkPrices.wage_falls
 #print axioms NetworkPrices.network_prices
 #print axioms NetworkPrices.zero_labour_value_no_numeraire_NEGATIVE
+#print axioms NetworkPrices.network_prices_witness

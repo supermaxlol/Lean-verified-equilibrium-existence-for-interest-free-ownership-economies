@@ -17,8 +17,8 @@ load-bearing. Who is authorised to declare a version, and registry
 governance of model identities, are OPEN (Wave I issuer authority is
 the credential analogue; no bridge is claimed here).
 
-**Status: PARTIAL.** Counts 0/2/10 unchanged. No repo edit, push,
-merge, CI or publish.
+**Status: PARTIAL.** Counts 0/2/10 unchanged. Merged to main;
+not a tagged release.
 -/
 
 namespace VerifiableAI
@@ -42,7 +42,7 @@ def substitutedManifest : ModelManifest :=
 (10, 1); the substituted version and a different family both fail to
 open the canonical commitment, while the canonical manifest opens
 it. Silent substitution is therefore detectable at opening. -/
-theorem modelIdentityAndVersion1922_PARTIAL :
+theorem modelIdentityAndVersion1922_canonical_check_PARTIAL :
     canonicalIdentity = { family := 10, version := 1 } ∧
     identityOf substitutedManifest ≠ canonicalIdentity ∧
     verifyManifestOpening (manifestCommitment canonicalManifest 0)
@@ -79,7 +79,7 @@ theorem identity_not_supplied_hollow :
       manifestCommitment canonicalManifest 0 := by
   decide
 
-#print axioms VerifiableAI.modelIdentityAndVersion1922_PARTIAL
+#print axioms VerifiableAI.modelIdentityAndVersion1922_canonical_check_PARTIAL
 #print axioms VerifiableAI.version_leg_drop_NEGATIVE
 #print axioms VerifiableAI.witness_1922
 

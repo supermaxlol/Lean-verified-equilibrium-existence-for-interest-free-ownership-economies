@@ -1,1 +1,7 @@
-'ForeseenPoolCRRA.foreseen_pool_of_supplied_equilibrium_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForeseenPoolCRRA.foreseen_pool_of_supplied_equilibrium_graph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForeseenPoolCRRA.foreseen_pool_of_supplied_equilibrium_graph_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForeseenPoolCRRA.foreseen_pool_hU_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

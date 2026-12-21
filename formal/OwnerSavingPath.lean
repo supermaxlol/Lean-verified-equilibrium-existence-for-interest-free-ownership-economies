@@ -42,6 +42,11 @@ on returns: their saving is derived at every date and has a closed form.
 (`rent_capital`), Stage 1009 (`sstar`), Stage 1005 (`output`, `rent`, `prices_pos`), Stage 1007
 (`Leq`, `Leq_spec`).
 
+* `rule_iff_witness`: non-vacuity. `rule_iff` applied by name at `α = β = δ = 1 / 2`,
+  `K = 2`, `Y = 4`, `r = 1`, `s = 1 / 8`.
+* `rule_iff_rent_identity_NEGATIVE` (NEGATIVE): same model with `r = 0`, dropping the
+  named hypothesis `hrK : r * K = α * Y`; the `rule_iff` equivalence fails.
+
 Status: **PARTIAL.**
 
 **Not claimed here.** Workers' saving: here workers consume their pay. The share and issuance
@@ -206,8 +211,35 @@ theorem constant_share_negative {s β δ K₁ Y₁ r₁ K₂ Y₂ r₂ : ℝ} (h
     rw [mul_div_assoc', mul_div_assoc']; linarith
   exact mul_left_cancel₀ hc.ne' this
 
+/-- Non-vacuity witness. Apply `rule_iff` by name at `α = 1 / 2`, `K = 2`,
+`Y = 4`, `r = 1`, `s = 1 / 8`, `β = 1 / 2` and `δ = 1 / 2`.
+Both named hypotheses, `0 < Y` and `r * K = α * Y`, hold. -/
+theorem rule_iff_witness :
+    0 < (4 : ℝ) ∧ (1 : ℝ) * 2 = (1 / 2 : ℝ) * 4 ∧
+      ((1 / 8 : ℝ) * 4 + (1 - 1 / 2) * 2 = (1 / 2 : ℝ) * (1 - 1 / 2 + 1) * 2 ↔
+        (1 / 8 : ℝ) = (1 / 2 : ℝ) * (1 / 2) - (1 - 1 / 2) * (1 - 1 / 2) * 2 / 4) := by
+  exact ⟨by norm_num, by norm_num,
+    rule_iff (α := (1 / 2 : ℝ)) (K := (2 : ℝ)) (Y := (4 : ℝ)) (r := (1 : ℝ))
+      (s := (1 / 8 : ℝ)) (β := (1 / 2 : ℝ)) (δ := (1 / 2 : ℝ))
+      (by norm_num) (by norm_num)⟩
+
+/-- NEGATIVE. Same explicit model as `rule_iff_witness`, with the single named
+hypothesis `hrK : r * K = α * Y` dropped by taking `r = 0`.
+The hypothesis `0 < Y` still holds and `s = 1 / 8` still equals the right-hand
+share formula, but the accumulation equation fails, so the `rule_iff`
+equivalence fails. -/
+theorem rule_iff_rent_identity_NEGATIVE :
+    ¬ ∀ α K Y r s β δ : ℝ, 0 < Y →
+      (s * Y + (1 - δ) * K = β * (1 - δ + r) * K ↔
+        s = α * β - (1 - β) * (1 - δ) * K / Y) := by
+  intro h
+  have hacc := (h (1 / 2) 2 4 0 (1 / 8) (1 / 2) (1 / 2) (by norm_num)).2 (by norm_num)
+  norm_num at hacc
+
 end OwnerSavingPath
 
+#print axioms OwnerSavingPath.rule_iff_witness
+#print axioms OwnerSavingPath.rule_iff_rent_identity_NEGATIVE
 #print axioms OwnerSavingPath.owner_plan_optimal_at_generated_returns
 #print axioms OwnerSavingPath.saving_share
 #print axioms OwnerSavingPath.full_depreciation

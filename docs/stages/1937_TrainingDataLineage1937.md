@@ -23,7 +23,7 @@ runtime compiler/posthoc online/certificate; assurance chain separate).
   timing, lineage, attestation, evaluation or routing leg collapsed
   into execution, deployment or truth.
 - Built: TrainingSource/TrainingLineage committed via Stage 1890 interface; lineageComplete = nonempty + every source authenticated with declared transform + opening. Canonical lineage for model (10,1), sources 201/202.
-- Headline: trainingDataLineage1937_PARTIAL
+- Headline: trainingDataLineage1937_canonical_check_PARTIAL
 - Witness (Test A): witness_1937: recorded sources, same model executes 5, distinct encodings.
 - NEGATIVE (Test B, same model, named leg dropped): lineage_declaration_not_verification_NEGATIVE: unauthenticated lineage opens own commitment yet incomplete; undeclared transform and empty lineage incomplete.
 - Composition (Test C, exact module/theorem): 1936 evidenceGroundedOutputCapstone1936_PARTIAL.2.1 + canonicalCertificate legs; 1922 canonicalIdentity; 1890 identityCommitment via 1921 pattern.

@@ -95,6 +95,35 @@ investment capital falls to `5` after one date, not `10`. -/
 theorem replacement_holds_NEGATIVE : ¬ K (1 / 2) 0 10 1 = 10 := by
   norm_num [K]
 
+/-- Composition (fix-brief alias round, PARTIAL integration): `replacement_holds`
+composed with Stage 811's `own_no_gap` (`no_gap_811`), applied in the proof, not
+merely cited. The other Stage 811 and 812 aliases remain not used in proofs. -/
+theorem replacement_no_gap_composition (δ K0 : ℝ) (t : ℕ) {V0 β : ℝ}
+    (hV0 : 0 ≤ V0) (hδ : δ ≤ 1) (hβ1 : β ≤ 1) :
+    K δ (δ * K0) K0 t = K0 ∧
+      β * ObsolescenceGap.V V0 δ t ≤ ObsolescenceGap.V V0 δ t :=
+  ⟨replacement_holds δ K0 t, no_gap_811 hV0 hδ hβ1 t⟩
+
+/-- Witness for `replacement_no_gap_composition` at `δ = β = 1 / 2`, `K0 = V0 = 10`,
+`t = 3`; hypotheses checked and the composition applied. -/
+theorem replacement_no_gap_composition_witness :
+    (0 : ℝ) ≤ 10 ∧ (1 / 2 : ℝ) ≤ 1 ∧ K (1 / 2) ((1 / 2) * 10) 10 3 = 10 ∧
+      (1 / 2) * ObsolescenceGap.V 10 (1 / 2) 3 ≤ ObsolescenceGap.V 10 (1 / 2) 3 := by
+  refine ⟨by norm_num, by norm_num, ?_⟩
+  exact replacement_no_gap_composition (1 / 2) 10 3 (by norm_num) (by norm_num)
+    (by norm_num)
+
+/-- NEGATIVE for `replacement_no_gap_composition`: dropping the named hypothesis
+`hβ1` (`β ≤ 1`) breaks the no-gap bound: at `β = 2`, `V0 = 10`, `δ = 1 / 2`, `t = 0`
+the scaled value `20` exceeds the value `10`. -/
+theorem replacement_no_gap_composition_NEGATIVE :
+    ¬ ∀ (δ K0 : ℝ) (t : ℕ) (V0 β : ℝ), 0 ≤ V0 → δ ≤ 1 →
+      K δ (δ * K0) K0 t = K0 ∧
+        β * ObsolescenceGap.V V0 δ t ≤ ObsolescenceGap.V V0 δ t := by
+  intro h
+  have h1 := (h (1 / 2) 10 0 10 2 (by norm_num) (by norm_num)).2
+  norm_num [ObsolescenceGap.V] at h1
+
 end CapacityReplacement
 
 #print axioms CapacityReplacement.replacement_holds
@@ -103,3 +132,6 @@ end CapacityReplacement
 #print axioms CapacityReplacement.no_replacement_decays
 #print axioms CapacityReplacement.witness_replacement_holds
 #print axioms CapacityReplacement.replacement_holds_NEGATIVE
+#print axioms CapacityReplacement.replacement_no_gap_composition
+#print axioms CapacityReplacement.replacement_no_gap_composition_witness
+#print axioms CapacityReplacement.replacement_no_gap_composition_NEGATIVE

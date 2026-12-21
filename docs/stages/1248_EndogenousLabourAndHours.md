@@ -84,3 +84,14 @@ about a real economy.
 ## Priority 1 and 3 fix
 
 Witness and NEGATIVE added. `labour_fixed_point_exists_unique_witness` applies the headline in the shared one-type economy. `mass_sum_necessary_NEGATIVE` drops only the mass-sum bound. Positive tastes alone do not bound aggregate hours. Status remains PARTIAL.
+
+## Backfill check
+
+Pair already present, checked by reading: witness
+`labour_fixed_point_exists_unique_witness` applies the headline
+by name in the shared one-type economy, and
+`mass_sum_necessary_NEGATIVE` drops the single named mass-sum
+hypothesis `hμsum`. No formal change in this round. Corrected
+count: fourteen declarations (three definitions, eleven
+theorems), unchanged. Status remains PARTIAL; no label upgrade.
+Not compiled in this round; CI is the verdict.

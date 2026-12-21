@@ -51,7 +51,7 @@ Stage 1834 `critical_failure_blocks_eligibility`.
 **Status: PARTIAL.** One-step preservation proved in-model for the
 eight named disturbances under the maintenance action. Counts
 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL unchanged.
-No publish, merge or push.
+
 -/
 
 namespace InstitutionalAccessControl

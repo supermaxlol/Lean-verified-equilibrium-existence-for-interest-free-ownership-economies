@@ -266,9 +266,116 @@ theorem no_stationary_equilibrium {A : G → G → ℝ} {q cb : G → ℝ}
     rw [this]; exact mul_pos hZ hqc
   exact no_reproduction (c := fun g => Z * cb g) hqA h
 
+/-- Concrete witness for `stationary_ownership_equilibrium`,
+applied by name at one good and one household (`Unit`),
+input coefficient `1 / 2`, patience `β = 2 / 3`, residual return
+`π = 1 / 2` (so `β (1 + π) = 1`), wage `w = 1`, and unit labour
+coefficient, basket, labour supply and ownership share.
+Productivity `hP` and row productivity `hPπ` at coefficient
+`3 / 4` are proved inline. -/
+theorem stationary_ownership_equilibrium_witness :
+    ∃ (p x : Unit → ℝ) (Z K P : ℝ) (zs : Unit → ℝ),
+      K = ∑ j, SelfReproduction.vecMul p (fun _ _ : Unit => (1 / 2 : ℝ)) j * x j ∧
+      P = ∑ g, p g * (fun _ : Unit => (1 : ℝ)) g ∧
+      (∀ j, 0 ≤ p j) ∧
+      (∀ j, p j = (1 + (1 / 2 : ℝ)) *
+        SelfReproduction.vecMul p (fun _ _ : Unit => (1 / 2 : ℝ)) j +
+        1 * (fun _ : Unit => (1 : ℝ)) j) ∧
+      0 < P ∧ 0 ≤ K ∧ 0 < (1 / 2 : ℝ) ∧
+      (∀ g, 0 ≤ x g) ∧
+      (∀ g, x g = SelfReproduction.mulVec (fun _ _ : Unit => (1 / 2 : ℝ)) x g +
+        Z * (fun _ : Unit => (1 : ℝ)) g) ∧
+      0 < Z ∧
+      (∑ j, (fun _ : Unit => (1 : ℝ)) j * x j = ∑ i, (fun _ : Unit => (1 : ℝ)) i) ∧
+      (∀ g, ∑ i, zs i * (fun _ : Unit => (1 : ℝ)) g =
+        Z * (fun _ : Unit => (1 : ℝ)) g) ∧
+      (∑ i, (fun _ : Unit => (1 : ℝ)) i * K = K) ∧
+      (∀ i, 0 < zs i ∧ P * zs i + (fun _ : Unit => (1 : ℝ)) i * K =
+        1 * (fun _ : Unit => (1 : ℝ)) i +
+          (1 + (1 / 2 : ℝ)) * ((fun _ : Unit => (1 : ℝ)) i * K)) ∧
+      (∀ i (z a : ℕ → ℝ), (∀ t, 0 < z t) → (∀ t, 0 ≤ a t) →
+        P * z 0 + a 0 ≤ 1 * (fun _ : Unit => (1 : ℝ)) i +
+          (1 + (1 / 2 : ℝ)) * ((fun _ : Unit => (1 : ℝ)) i * K) →
+        (∀ t, P * z (t + 1) + a (t + 1) ≤
+          1 * (fun _ : Unit => (1 : ℝ)) i + (1 + (1 / 2 : ℝ)) * a t) →
+        (∀ N : ℕ, ∑ t ∈ Finset.range (N + 1),
+            (2 / 3 : ℝ) ^ t * (Real.log (z t) - Real.log (zs i)) ≤
+          (2 / 3 : ℝ) ^ N / (P * zs i) * ((fun _ : Unit => (1 : ℝ)) i * K - a N)) ∧
+        (∀ Lim : ℝ, Tendsto (fun N : ℕ => ∑ t ∈ Finset.range (N + 1),
+            (2 / 3 : ℝ) ^ t * (Real.log (z t) - Real.log (zs i))) atTop (𝓝 Lim) →
+          Lim ≤ 0)) := by
+  have hA : ∀ g j : Unit, 0 ≤ (fun _ _ : Unit => (1 / 2 : ℝ)) g j :=
+    fun _ _ => by norm_num
+  have hP : SelfReproduction.Productive (fun _ _ : Unit => (1 / 2 : ℝ)) := by
+    refine ⟨fun _ : Unit => 1, fun _ => one_pos, fun g => ?_⟩
+    unfold SelfReproduction.mulVec
+    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_unit,
+      nsmul_eq_mul, Nat.cast_one, one_mul]
+    norm_num
+  have hPπ : SelfReproduction.Productive
+      (fun j g : Unit => (1 + (1 / 2 : ℝ)) * (fun _ _ : Unit => (1 / 2 : ℝ)) g j) := by
+    refine ⟨fun _ : Unit => 1, fun _ => one_pos, fun g => ?_⟩
+    unfold SelfReproduction.mulVec
+    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_unit,
+      nsmul_eq_mul, Nat.cast_one, one_mul]
+    norm_num
+  exact stationary_ownership_equilibrium (G := Unit) (I := Unit)
+    (A := fun _ _ : Unit => (1 / 2 : ℝ)) (β := (2 / 3 : ℝ)) (π := (1 / 2 : ℝ))
+    (w := 1) (l := fun _ : Unit => 1) (cb := fun _ : Unit => 1)
+    (L := fun _ : Unit => 1) (θ₀ := fun _ : Unit => 1)
+    hA hP (by norm_num) (by norm_num) (by norm_num) hPπ one_pos
+    (fun _ => one_pos) (fun _ => zero_le_one) (by simp)
+    (fun _ => one_pos) (fun _ => zero_le_one) (by simp)
+
+/-- NEGATIVE for `stationary_ownership_equilibrium`, dropping the
+single named hypothesis `hcb1` (`0 < ∑ g, cb g`).
+The model is the witness model with the zero basket
+`cb = fun _ => 0` in place of the unit basket; every other
+parameter and hypothesis is unchanged.
+The conclusion is false: it requires `0 < P` with
+`P = ∑ g, p g * cb g = 0`. -/
+theorem stationary_ownership_equilibrium_NEGATIVE :
+    ¬ ∃ (p x : Unit → ℝ) (Z K P : ℝ) (zs : Unit → ℝ),
+      K = ∑ j, SelfReproduction.vecMul p (fun _ _ : Unit => (1 / 2 : ℝ)) j * x j ∧
+      P = ∑ g, p g * (fun _ : Unit => (0 : ℝ)) g ∧
+      (∀ j, 0 ≤ p j) ∧
+      (∀ j, p j = (1 + (1 / 2 : ℝ)) *
+        SelfReproduction.vecMul p (fun _ _ : Unit => (1 / 2 : ℝ)) j +
+        1 * (fun _ : Unit => (1 : ℝ)) j) ∧
+      0 < P ∧ 0 ≤ K ∧ 0 < (1 / 2 : ℝ) ∧
+      (∀ g, 0 ≤ x g) ∧
+      (∀ g, x g = SelfReproduction.mulVec (fun _ _ : Unit => (1 / 2 : ℝ)) x g +
+        Z * (fun _ : Unit => (0 : ℝ)) g) ∧
+      0 < Z ∧
+      (∑ j, (fun _ : Unit => (1 : ℝ)) j * x j = ∑ i, (fun _ : Unit => (1 : ℝ)) i) ∧
+      (∀ g, ∑ i, zs i * (fun _ : Unit => (0 : ℝ)) g =
+        Z * (fun _ : Unit => (0 : ℝ)) g) ∧
+      (∑ i, (fun _ : Unit => (1 : ℝ)) i * K = K) ∧
+      (∀ i, 0 < zs i ∧ P * zs i + (fun _ : Unit => (1 : ℝ)) i * K =
+        1 * (fun _ : Unit => (1 : ℝ)) i +
+          (1 + (1 / 2 : ℝ)) * ((fun _ : Unit => (1 : ℝ)) i * K)) ∧
+      (∀ i (z a : ℕ → ℝ), (∀ t, 0 < z t) → (∀ t, 0 ≤ a t) →
+        P * z 0 + a 0 ≤ 1 * (fun _ : Unit => (1 : ℝ)) i +
+          (1 + (1 / 2 : ℝ)) * ((fun _ : Unit => (1 : ℝ)) i * K) →
+        (∀ t, P * z (t + 1) + a (t + 1) ≤
+          1 * (fun _ : Unit => (1 : ℝ)) i + (1 + (1 / 2 : ℝ)) * a t) →
+        (∀ N : ℕ, ∑ t ∈ Finset.range (N + 1),
+            (2 / 3 : ℝ) ^ t * (Real.log (z t) - Real.log (zs i)) ≤
+          (2 / 3 : ℝ) ^ N / (P * zs i) * ((fun _ : Unit => (1 : ℝ)) i * K - a N)) ∧
+        (∀ Lim : ℝ, Tendsto (fun N : ℕ => ∑ t ∈ Finset.range (N + 1),
+            (2 / 3 : ℝ) ^ t * (Real.log (z t) - Real.log (zs i))) atTop (𝓝 Lim) →
+          Lim ≤ 0)) := by
+  intro h
+  obtain ⟨_p, _x, _Z, _K, P, _zs, _hK, hPeq, _hp0, _hp, hPpos, _hrest⟩ := h
+  simp only [mul_zero, Finset.sum_const_zero] at hPeq
+  rw [hPeq] at hPpos
+  exact lt_irrefl 0 hPpos
+
 end StationaryOwnershipEquilibrium
 
 #print axioms StationaryOwnershipEquilibrium.value_identity
 #print axioms StationaryOwnershipEquilibrium.stationary_dominance
 #print axioms StationaryOwnershipEquilibrium.stationary_ownership_equilibrium
 #print axioms StationaryOwnershipEquilibrium.no_stationary_equilibrium
+#print axioms StationaryOwnershipEquilibrium.stationary_ownership_equilibrium_witness
+#print axioms StationaryOwnershipEquilibrium.stationary_ownership_equilibrium_NEGATIVE

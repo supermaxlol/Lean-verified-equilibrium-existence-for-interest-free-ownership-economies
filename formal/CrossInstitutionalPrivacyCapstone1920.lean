@@ -29,8 +29,8 @@ Overlap audit (exact): composes 1913 `pairwiseId`, 1914
 **Status: PARTIAL (conditional crypto).** Concrete proof system,
 PRF unlinkability, network anonymity, registry governance and rule
 legitimacy (Wave IX) are OPEN. Counts 0 closed-conditional /
-2 NEGATIVE-bounded / 10 PARTIAL unchanged. No repo edit, push,
-merge, CI or publish.
+2 NEGATIVE-bounded / 10 PARTIAL unchanged. Merged to main;
+not a tagged release.
 -/
 
 namespace CrossInstitutionPrivacy

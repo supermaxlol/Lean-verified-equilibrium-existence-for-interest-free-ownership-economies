@@ -26,7 +26,7 @@ the Stage 1064 duty legs the remap assigned here are composed directly.
 **Status: PARTIAL.** Rights attachment and the recognition/financing
 separation are proved in-model. Legal ownership, enforceability and how
 facilities are granted are not established. Counts 0/2/10 unchanged.
-No publish/merge.
+
 -/
 
 namespace InstitutionalAccessControl

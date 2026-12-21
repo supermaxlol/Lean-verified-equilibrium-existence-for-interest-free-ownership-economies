@@ -8,6 +8,12 @@
 'ContingentComputePaymentRights.waterfall_rights_form' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ContingentComputePaymentRights.delayed_rights_backlog' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ContingentComputePaymentRights.contingent_right_not_cash' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ContingentComputePaymentRights.fixed_right_reintroduces_default' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ContingentComputePaymentRights.share_above_one_defaults_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContingentComputePaymentRights.fixed_right_reintroduces_default' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ContingentComputePaymentRights.share_above_one_defaults_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'ContingentComputePaymentRights.ledger_right_never_defaults' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContingentComputePaymentRights.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContingentComputePaymentRights.hpay_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

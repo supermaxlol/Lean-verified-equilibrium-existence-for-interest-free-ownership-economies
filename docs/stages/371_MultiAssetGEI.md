@@ -2,7 +2,7 @@
 
 Status: PARTIAL
 
-Lean 4.35 + Mathlib. 7 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/MultiAssetGEI.lean`](../../formal/MultiAssetGEI.lean).
+Lean 4.35 + Mathlib. 9 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/MultiAssetGEI.lean`](../../formal/MultiAssetGEI.lean).
 
 Stage 366 proved that the one-date economy with an equity and a bond has an equilibrium when
 households differ in CRRA risk aversion. This file goes beyond two assets.
@@ -43,3 +43,5 @@ assets) is not proved here. For that one would also need existence of each house
 at arbitrary no-arbitrage prices and continuity of demand in a multi-dimensional price, followed
 by a fixed point argument; none of these is in this file. Uniqueness of the equilibrium and
 multi-date economies are not covered.
+
+Four tests (fix brief section 1). Witness: `witness_exists_equilibrium_common` with two states, probabilities `(1 / 2, 1 / 2)`, Arrow assets `![![1, 0], ![0, 1]]`, endowment portfolios `(2, 1)` and `(1, 2)` and common `γ = 1` log utility; every hypothesis is checked and the headline is applied. NEGATIVE: `exists_equilibrium_common_NEGATIVE` drops the named hypothesis `he` (positive endowment consumption) with the second endowment `(1, -2)`; aggregate payoff in state `1` is then `-1`, while the conclusion requires each household's payoff there to be both positive and a positive share of that aggregate. Composition: OPEN across stages — the file is Mathlib-only; inside the file the headline is proved from `euler_sufficient`. Hollow: prices, portfolios and shares are obtained from the headline for a concrete two-asset economy, not supplied.

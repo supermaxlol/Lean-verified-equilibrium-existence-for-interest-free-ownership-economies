@@ -1,10 +1,10 @@
 # Stage 532: EvidenceInterface
 
-Status: NEGATIVE
+Status: PARTIAL (definitional interface; NEGATIVE scope only)
 
 File: [`formal/EvidenceInterface.lean`](../../formal/EvidenceInterface.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 5 clean audits, no sorryAx).
 
-Label: **NEGATIVE**, under the assumptions below.
+Label: **PARTIAL**, under the assumptions below. No theorem here shows a threshold must err under a stated attester model; that is OPEN.
 
 Where outside facts enter.
 
@@ -21,3 +21,5 @@ happened, and the rule accepts the event when at least `k` report yes.
 
 Limits: honesty of attesters is an assumption about people and institutions, not something proved. Legal, Shariah or
 social legitimacy is outside this model. See `docs/EVIDENCE_MAPPING.md`.
+
+Four tests: `threshold_trade_witness` constructs three attesters with threshold `2`, then applies `threshold_trade`. `threshold_trade_NEGATIVE` drops the named hypothesis `hkn` (threshold at most the number of attesters): with threshold `4` even unanimous yes is rejected. Composition: OPEN — this module imports only Mathlib, so no earlier stage theorem is used. Hollow: acceptance is computed from the report count, not supplied.

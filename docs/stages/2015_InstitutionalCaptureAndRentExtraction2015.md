@@ -35,7 +35,7 @@ Plan confirmation (FULL_PLAN_1961_2040_RECOVERED.md, Wave VII
    in-model; (c) boundary NEGATIVE and hollow theorems,
    NEGATIVE/PROVED in-model. OPEN: real topology/holdings,
    realised control, causal influence, legitimacy, and the
-   uncompiled 2001-2008 conversion wave.
+   not-yet-built 2001-2008 conversion wave.
 6. Validity domain: institutional validity in-model only;
    material, epistemic (beyond supplied edges/counts/shares)
    and normative validity OPEN/not established, per leg,
@@ -82,7 +82,7 @@ Plan confirmation (FULL_PLAN_1961_2040_RECOVERED.md, Wave VII
     semantics, eligibility; invented: relationship-kind
     labels for routes; theorem needed to upgrade: none
     claimed, bridge only. Otherwise no translation —
-    untranslated coexistence, debt, for the uncompiled
+    untranslated coexistence, debt, for the not-yet-built
     2001-2008 wave; other bridges are definitional
     composition on the same path, preserved, loss: none
     in-model. Theorem preservation: preserved.
@@ -111,8 +111,8 @@ Plan confirmation (FULL_PLAN_1961_2040_RECOVERED.md, Wave VII
 Four tests: witness (A), dropped-hypothesis NEGATIVE (B),
 composition (C, named above), hollow audit (D) — all in the
 module. Counts 0 closed-conditional / 2 NEGATIVE-bounded /
-10 PARTIAL unchanged. No repo edit, push, merge, CI or publish.
+10 PARTIAL unchanged. Merged to main; not a tagged release.
 
 ## Rewire correction (2026-12-19, 7.6 VII→VI)
 
-Supersedes every drafting-time statement above that a predecessor capstone was uncompiled, absent, undrafted or not imported, and every interface/rewire-owed statement for this wave. `MultilayerPowerNetwork2009` imports `PowerConversionCapstone2008`; `PriorNetworkInterface` is deleted and the 2008 headline composed as Stage 2016's final conjunct (`PowerConversionCapstone2008Headline`, proof the real 2008 theorem; conversion names qualified against Wave I profile names). Bridge witness/NEGATIVE/hollow and qualified axiom audits at 2009/2016. PARTIAL, counts 0/2/10. Fields 5/8/11/13/15/18 of the 18-field specification are updated by this correction: composition is now by the named real capstone headlines, translation loss is as stated here, and changed statements are exactly the rewire legs named here. No label upgrade; no push, CI, merge or publish.
+Supersedes every drafting-time statement above that a predecessor capstone was not-yet-built, absent, undrafted or not imported, and every interface/rewire-owed statement for this wave. `MultilayerPowerNetwork2009` imports `PowerConversionCapstone2008`; `PriorNetworkInterface` is deleted and the 2008 headline composed as Stage 2016's final conjunct (`PowerConversionCapstone2008Headline`, proof the real 2008 theorem; conversion names qualified against Wave I profile names). Bridge witness/NEGATIVE/hollow and qualified axiom audits at 2009/2016. PARTIAL, counts 0/2/10. Fields 5/8/11/13/15/18 of the 18-field specification are updated by this correction: composition is now by the named real capstone headlines, translation loss is as stated here, and changed statements are exactly the rewire legs named here. No label upgrade. Merged to main; not a tagged release.

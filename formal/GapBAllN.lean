@@ -405,8 +405,68 @@ theorem unique_all_N {N m : ℕ} {B π : ℕ → ℝ} {n : ℕ → ℕ} {p : ℝ
   unique_of_kernel hp hN hB hπ hπp hn hē
     fun _ _ hx he0 _ hz v hv hl => kernel_all hp he0 hB hπ hπp hx hz v hv hl
 
+/-! ## Concrete witness and NEGATIVE for `unique_all_N`
+
+The witness has horizon `2` and two patience classes.
+Patience values are `1` and `2`. Weights and multiplicities are `1`.
+Here `p = 2` and the issuance bound is `1`. -/
+
+/-- Non-vacuity witness. Every hypothesis of `unique_all_N` holds
+for the concrete classes. The conclusion is the headline conclusion
+for them. -/
+theorem unique_all_N_witness :
+    ∀ e, 0 ≤ e → e ≤ 1 → ∀ x y : Fin (2 + 1) → ℝ, (∀ i, 0 < x i) → (∀ i, 0 < y i) →
+      Φ 2 2 (fun j => 1 + (j : ℝ)) (fun _ => 1) (fun _ => ((1 : ℕ) : ℝ)) 2 (x, e) = 0 →
+      Φ 2 2 (fun j => 1 + (j : ℝ)) (fun _ => 1) (fun _ => ((1 : ℕ) : ℝ)) 2 (y, e) = 0 →
+      x = y :=
+  unique_all_N (N := 2) (m := 2) (B := fun j => 1 + (j : ℝ)) (π := fun _ => 1)
+    (n := fun _ => 1) (p := 2) (ē := 1) (by norm_num) (by norm_num)
+    (fun j _ => by positivity) (fun _ _ => zero_le_one) (by norm_num [Finset.sum_range_succ])
+    (fun _ _ => one_pos) (by norm_num)
+
+/-- One zero in the NEGATIVE below. Here the date `1` value is `4`. -/
+theorem phi_NEGATIVE_four :
+    Φ 1 1 (fun _ => 1) (fun _ => 5 / 2) (fun _ => 1) (1 / 2) (![1, 4], 0) = 0 := by
+  have hsqrt : (4 : ℝ) ^ ((1 : ℝ) / 2) = 2 := by
+    rw [← Real.sqrt_eq_rpow, show (4 : ℝ) = 2 ^ 2 by norm_num,
+      Real.sqrt_sq (by norm_num)]
+  funext i
+  fin_cases i
+  · unfold FrechetLink.Φ; norm_num
+  · unfold FrechetLink.Φ; simp only [FrechetLink.ext, CohortNondegenerate.T, Finset.sum_Ico_eq_sum_range, Finset.sum_range_succ]; norm_num [CohortNondegenerate.T, FrechetLink.ext, Finset.sum_Ico_eq_sum_range, Finset.sum_range_succ]
+
+/-- A second zero in the NEGATIVE below. Here the date `1` value is `1 / 4`. -/
+theorem phi_NEGATIVE_quarter :
+    Φ 1 1 (fun _ => 1) (fun _ => 5 / 2) (fun _ => 1) (1 / 2) (![1, 1 / 4], 0) = 0 := by
+  have hsqrt : (1 / 4 : ℝ) ^ ((1 : ℝ) / 2) = 1 / 2 := by
+    rw [← Real.sqrt_eq_rpow, show (1 / 4 : ℝ) = (1 / 2) ^ 2 by norm_num,
+      Real.sqrt_sq (by norm_num)]
+  funext i
+  fin_cases i
+  · unfold FrechetLink.Φ; norm_num
+  · unfold FrechetLink.Φ; simp only [FrechetLink.ext, CohortNondegenerate.T, Finset.sum_Ico_eq_sum_range, Finset.sum_range_succ]; norm_num [CohortNondegenerate.T, FrechetLink.ext, Finset.sum_Ico_eq_sum_range, Finset.sum_range_succ]
+
+/-- NEGATIVE. The same class system with the hypothesis `hp : 1 < p`
+dropped and `p = 1 / 2`. One class has patience `1`, weight `5 / 2`
+and multiplicity `1`. The horizon is `1` and issuance is `0`.
+Two positive zeros differ. So uniqueness fails. -/
+theorem unique_all_N_NEGATIVE :
+    ¬ ∀ x y : Fin (1 + 1) → ℝ, (∀ i, 0 < x i) → (∀ i, 0 < y i) →
+      Φ 1 1 (fun _ => 1) (fun _ => 5 / 2) (fun _ => 1) (1 / 2) (x, 0) = 0 →
+      Φ 1 1 (fun _ => 1) (fun _ => 5 / 2) (fun _ => 1) (1 / 2) (y, 0) = 0 →
+      x = y := by
+  intro h
+  have hxy := h ![1, 4] ![1, 1 / 4]
+    (fun i => by fin_cases i <;> norm_num)
+    (fun i => by fin_cases i <;> norm_num)
+    phi_NEGATIVE_four phi_NEGATIVE_quarter
+  have h1 := congrFun hxy 1
+  norm_num at h1
+
 end GapBAllN
 
 end
 
 #print axioms GapBAllN.unique_all_N
+#print axioms GapBAllN.unique_all_N_witness
+#print axioms GapBAllN.unique_all_N_NEGATIVE

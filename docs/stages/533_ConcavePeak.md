@@ -24,3 +24,5 @@ Applied to 524: take `F k := VC (δ k) (π k) (y k) (y' k)` and `VC_concave`; se
 Limits: this stage compares grid rates only. The continuum statement (every rate in `[0, 1]` compared) is not
 new: it is stage 494's `PoolVote.condorcet`, applied to 524 as `CombinedCycle.cundef_exists`. What this stage adds is
 the link to stage 526's ordered-design rule (`DesignRule.median_undefeated`, `low`).
+
+Four tests: `grid_condorcet_witness` constructs three grid designs at rates `0, 1/2, 1`, two weight-`1` voters with concave quadratic values peaked at `0` and `1`, then applies `grid_condorcet`. `grid_condorcet_NEGATIVE` drops the named hypothesis `hw` (nonnegative weights): with weights `(-1,0)` every grid rate fails against itself (`-1 ≤ -2` is false). Composition: passes — `grid_condorcet` uses stage 526's `DesignRule.median_undefeated` and `DesignRule.low_median`. Hollow: the undefeated median is derived, not supplied.

@@ -113,8 +113,116 @@ theorem equilibrium_exists [Nonempty S] (E : CorrProductionEconomy S) :
   rw [Pi.sub_apply] at this
   linarith
 
+/-- Non-vacuity witness for `equilibrium_exists`: two goods, constant
+demand correspondence `Z p = {![1, 1]}` and constant supply correspondence
+`Y p = {![2, 2]}`, with the same singletons as the compact convex bounds.
+Every structure field holds (Walras' law because prices are non-negative)
+and the headline is applied to this economy. -/
+theorem witness_equilibrium_exists :
+    ∃ E : CorrProductionEconomy (Fin 2),
+      (∀ p, E.Z p = {![1, 1]}) ∧ (∀ p, E.Y p = {![2, 2]}) ∧
+      E.KZ = {![1, 1]} ∧ E.KY = {![2, 2]} ∧
+      (∀ p ∈ priceSimplex (Fin 2), ∀ x ∈ E.Z p, ∀ y ∈ E.Y p,
+        (∑ s, p s * x s) ≤ (∑ s, p s * y s)) ∧
+      ∃ p ∈ priceSimplex (Fin 2), ∃ x ∈ E.Z p, ∃ y ∈ E.Y p,
+        ∀ s, x s ≤ y s := by
+  have hclosed : ∀ a : Fin 2 → ℝ,
+      IsClosed {pr : (Fin 2 → ℝ) × (Fin 2 → ℝ) | pr.2 ∈ ({a} : Set (Fin 2 → ℝ))} := by
+    intro a
+    have heq : {pr : (Fin 2 → ℝ) × (Fin 2 → ℝ) | pr.2 ∈ ({a} : Set (Fin 2 → ℝ))}
+        = Set.univ ×ˢ {a} := by
+      ext pr
+      simp
+    rw [heq]
+    exact isClosed_univ.prod isClosed_singleton
+  let E : CorrProductionEconomy (Fin 2) := {
+    Z := fun _ => {![1, 1]}
+    Y := fun _ => {![2, 2]}
+    KZ := {![1, 1]}
+    KY := {![2, 2]}
+    KZ_convex := convex_singleton _
+    KY_convex := convex_singleton _
+    KZ_compact := isCompact_singleton
+    KY_compact := isCompact_singleton
+    Z_sub := fun _ => Set.Subset.refl _
+    Y_sub := fun _ => Set.Subset.refl _
+    Z_convex := fun _ => convex_singleton _
+    Y_convex := fun _ => convex_singleton _
+    Z_nonempty := fun _ => Set.singleton_nonempty _
+    Y_nonempty := fun _ => Set.singleton_nonempty _
+    Z_closed := hclosed _
+    Y_closed := hclosed _
+    walras := by
+      intro p hp x hx y hy
+      rw [Set.mem_singleton_iff] at hx hy
+      rw [hx, hy]
+      apply Finset.sum_le_sum
+      intro s _
+      have hps : 0 ≤ p s := hp.1 s
+      have hle : (![1, 1] : Fin 2 → ℝ) s ≤ (![2, 2] : Fin 2 → ℝ) s := by
+        fin_cases s <;> norm_num
+      exact mul_le_mul_of_nonneg_left hle hps }
+  exact ⟨E, fun _ => rfl, fun _ => rfl, rfl, rfl, E.walras,
+    E.equilibrium_exists⟩
+
+/-- NEGATIVE for `equilibrium_exists`, dropping the named field `walras`.
+The same constant correspondences with demand and supply swapped,
+`Z p = {![2, 2]}` and `Y p = {![1, 1]}`, satisfy every other field
+(convex compact bounds, convex non-empty values, closed graphs), but
+Walras' law fails at `p = ![1 / 2, 1 / 2]` and no price, demand selection
+and supply selection satisfy `x s ≤ y s` in every good. -/
+theorem equilibrium_exists_NEGATIVE :
+    Convex ℝ ({![2, 2]} : Set (Fin 2 → ℝ)) ∧
+    Convex ℝ ({![1, 1]} : Set (Fin 2 → ℝ)) ∧
+    IsCompact ({![2, 2]} : Set (Fin 2 → ℝ)) ∧
+    IsCompact ({![1, 1]} : Set (Fin 2 → ℝ)) ∧
+    (∀ p : Fin 2 → ℝ, (fun _ => ({![2, 2]} : Set (Fin 2 → ℝ))) p ⊆ {![2, 2]}) ∧
+    (∀ p : Fin 2 → ℝ, (fun _ => ({![1, 1]} : Set (Fin 2 → ℝ))) p ⊆ {![1, 1]}) ∧
+    (∀ p : Fin 2 → ℝ, Convex ℝ ((fun _ => ({![2, 2]} : Set (Fin 2 → ℝ))) p)) ∧
+    (∀ p : Fin 2 → ℝ, Convex ℝ ((fun _ => ({![1, 1]} : Set (Fin 2 → ℝ))) p)) ∧
+    (∀ p : Fin 2 → ℝ, ((fun _ => ({![2, 2]} : Set (Fin 2 → ℝ))) p).Nonempty) ∧
+    (∀ p : Fin 2 → ℝ, ((fun _ => ({![1, 1]} : Set (Fin 2 → ℝ))) p).Nonempty) ∧
+    IsClosed {pr : (Fin 2 → ℝ) × (Fin 2 → ℝ) |
+      pr.2 ∈ (fun _ => ({![2, 2]} : Set (Fin 2 → ℝ))) pr.1} ∧
+    IsClosed {pr : (Fin 2 → ℝ) × (Fin 2 → ℝ) |
+      pr.2 ∈ (fun _ => ({![1, 1]} : Set (Fin 2 → ℝ))) pr.1} ∧
+    ¬ (∀ p ∈ priceSimplex (Fin 2),
+        ∀ x ∈ (fun _ => ({![2, 2]} : Set (Fin 2 → ℝ))) p,
+        ∀ y ∈ (fun _ => ({![1, 1]} : Set (Fin 2 → ℝ))) p,
+        (∑ s, p s * x s) ≤ (∑ s, p s * y s)) ∧
+    ¬ ∃ p ∈ priceSimplex (Fin 2),
+        ∃ x ∈ (fun _ => ({![2, 2]} : Set (Fin 2 → ℝ))) p,
+        ∃ y ∈ (fun _ => ({![1, 1]} : Set (Fin 2 → ℝ))) p,
+        ∀ s, x s ≤ y s := by
+  have hclosed : ∀ a : Fin 2 → ℝ,
+      IsClosed {pr : (Fin 2 → ℝ) × (Fin 2 → ℝ) | pr.2 ∈ ({a} : Set (Fin 2 → ℝ))} := by
+    intro a
+    have heq : {pr : (Fin 2 → ℝ) × (Fin 2 → ℝ) | pr.2 ∈ ({a} : Set (Fin 2 → ℝ))}
+        = Set.univ ×ˢ {a} := by
+      ext pr
+      simp
+    rw [heq]
+    exact isClosed_univ.prod isClosed_singleton
+  refine ⟨convex_singleton _, convex_singleton _, isCompact_singleton,
+    isCompact_singleton, fun _ => Set.Subset.refl _,
+    fun _ => Set.Subset.refl _, fun _ => convex_singleton _,
+    fun _ => convex_singleton _, fun _ => Set.singleton_nonempty _,
+    fun _ => Set.singleton_nonempty _, hclosed _, hclosed _, ?_, ?_⟩
+  · intro hwal
+    have h := hwal ![1 / 2, 1 / 2]
+      ⟨fun s => by fin_cases s <;> norm_num, by norm_num [Fin.sum_univ_two]⟩
+      ![2, 2] rfl ![1, 1] rfl
+    norm_num [Fin.sum_univ_two] at h
+  · rintro ⟨p, -, x, hx, y, hy, hle⟩
+    rw [Set.mem_singleton_iff] at hx hy
+    have h0 := hle 0
+    rw [hx, hy] at h0
+    norm_num at h0
+
 end CorrProductionEconomy
 
 #print axioms SetValuedGND.setValued_gnd
 #print axioms CorrProductionEconomy.net_closed
 #print axioms CorrProductionEconomy.equilibrium_exists
+#print axioms CorrProductionEconomy.witness_equilibrium_exists
+#print axioms CorrProductionEconomy.equilibrium_exists_NEGATIVE

@@ -47,10 +47,8 @@ All headline hypotheses discharged with numbers
 Stage 1309 observable map and top share; Stage 1262 floor
 bound and Herfindahl limit; Stage 1259 unequal-patience limit.
 Return-weighted successor form follows Stage 1282. Stage 1297
-is the intended supplier of the share path: its draft is
-complete and it integrates before this stage in stage order,
-but no name from it is cited here. No compiled or verified
-claim is made for this draft.
+is now imported and cited; see the composition update below
+for exactly what is and is not identified with it.
 
 ## Supplied vs derived
 
@@ -58,11 +56,11 @@ claim is made for this draft.
 |---|---|---|
 | Initial lender share `a`, productive return `Rg`, return gap `g = Rd - Rg` | Supplied parameters | The gap is supplied; no cleared-rate or rate-formation claim |
 | `lenderShare` formula, `successorShares`, closed-form `lenderSharePath` | Defined here | Two-holder return-weighted successor form following Stage 1282, stated in prose there; not cited from Stage 1297 |
-| Observable map and top share | Supplied, cited | Stage 1309 `ObservableMap` (draft) |
+| Observable map and top share | Supplied, cited | Stage 1309 `ObservableMap` |
 | Floor bound `floor_bounds_top`, Herfindahl limit `herf_tendsto_one`; unequal-patience limit `limit_no_grant_unique_max` | Supplied, cited | Stages 1262 and 1259 |
 | `lenderShare_mono_gap`, `lenderShare_strict_gap`, `lenderShare_zero_gap`, `topShare_mono_gap`, `lenderSharePath_tendsto_one`, zero-gap constant path, `floor_caps_static`, `observable_topShare_mono_gap`, `concentration_prediction` | Derived here | Sign, strictness, limit leg, floor truncation and bundled statement proved as stated for the two-holder successor |
 | `concentration_not_debt_signature` (NEGATIVE), witness values | Derived here | R0 unequal-patience concentration transported from Stages 1259/1262; numeric witness computed |
-| Identification of `lenderShare` with Stage 1297's first-step successor (`transferStep` / `regimeSuccessor`) | Remainder, unproved | Stage 1297's draft is complete and integrates before this stage, but the identification is asserted nowhere in the Lean and no lemma proves it; the many-holder path and issuance feedback remain Stage 1297's content, not claimed here |
+| Identification of `lenderShare` with Stage 1297's `transferStep` | Derived here, conditional | Proved at two holders, equal patience, interest transfer `a * g / Rg` (`lenderShare_eq_transferStep`); unequal patience, more holders, the `regimeSuccessor` issuance step and derivation of the transfer remain unidentified, not claimed here |
 
 ## Not claimed
 
@@ -82,3 +80,16 @@ derives the strict gap static there from Stage 1297
 two holders, the issuance step in `regimeSuccessor`, and
 derivation of the interest transfer from a debt stock and rate
 are not identified. Label remains PARTIAL.
+
+## Backfill pair
+
+`witness_lenderShare_strict_gap_backfill` applies
+`lenderShare_strict_gap` by name at initial share `1/2`,
+productive return `3/2`, gaps `0 < 1/2`.
+`negative_lenderShare_strict_gap_without_ha1_backfill` keeps
+`ha0`, `hRg`, `hg₁` and `hgg` at the same returns and gaps
+with initial share 1, drops only `ha1` (`a < 1`), and the
+lender share does not strictly rise. The existing
+`concentration_not_debt_signature` NEGATIVE and
+`concentration_witness` remain as stated; label remains
+PARTIAL, no claim upgraded.

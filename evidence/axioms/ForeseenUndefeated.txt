@@ -1,2 +1,5 @@
+'ForeseenUndefeated.concave_between' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ForeseenUndefeated.median_undefeated' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ForeseenUndefeated.foreseen_cundef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForeseenUndefeated.foreseen_cundef_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForeseenUndefeated.foreseen_cundef_hpk_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

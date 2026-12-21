@@ -445,6 +445,48 @@ theorem outrun_margin_eventually {ιmax : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1)
     mul_le_mul_of_nonneg_left hDge (by linarith)
   linarith
 
+/-- Concrete witness: `δ = g = 1 / 2`, intensity `ι = 2`,
+demand `(3 / 2) ^ t`, capacity `2 * (3 / 2) ^ t`, investment
+`2 * (3 / 2) ^ t`. Applies `capacity_tracks` by name. -/
+theorem witness1164_capacity_tracks :
+    Tendsto (fun t => ratio (fun t : ℕ => 2 * (3 / 2 : ℝ) ^ t)
+        (fun t : ℕ => (3 / 2 : ℝ) ^ t) t)
+      atTop (𝓝 (2 / ((1 / 2 : ℝ) + 1 / 2))) :=
+  capacity_tracks (K := fun t : ℕ => 2 * (3 / 2 : ℝ) ^ t)
+    (D := fun t : ℕ => (3 / 2 : ℝ) ^ t)
+    (I := fun t : ℕ => 2 * (3 / 2 : ℝ) ^ t)
+    (δ := 1 / 2) (g := 1 / 2) (ι := 2)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (fun t => by rw [pow_succ']; ring)
+    (fun t => by rw [pow_succ']; ring)
+    (fun _ => rfl)
+
+/-- NEGATIVE dropping the named hypothesis `hI`
+(`∀ t, I t = ι * D t`): same `δ = g = 1 / 2`, `ι = 2` and demand
+`(3 / 2) ^ t`, but investment is `0` and capacity `(1 / 2) ^ t`;
+the ratio tends to `0`, not to `2 / (δ + g)`. -/
+theorem negative1164_dropping_hI :
+    (¬ ∀ t : ℕ, (0 : ℝ) = 2 * (3 / 2 : ℝ) ^ t) ∧
+    ¬ Tendsto (fun t => ratio (fun t : ℕ => (1 / 2 : ℝ) ^ t)
+        (fun t : ℕ => (3 / 2 : ℝ) ^ t) t)
+      atTop (𝓝 (2 / ((1 / 2 : ℝ) + 1 / 2))) := by
+  have h0 : Tendsto (fun t => ratio (fun t : ℕ => (1 / 2 : ℝ) ^ t)
+        (fun t : ℕ => (3 / 2 : ℝ) ^ t) t)
+      atTop (𝓝 (0 / ((1 / 2 : ℝ) + 1 / 2))) :=
+    capacity_tracks (K := fun t : ℕ => (1 / 2 : ℝ) ^ t)
+      (D := fun t : ℕ => (3 / 2 : ℝ) ^ t)
+      (I := fun _ : ℕ => (0 : ℝ))
+      (δ := 1 / 2) (g := 1 / 2) (ι := 0)
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      (fun t => by rw [pow_succ']; ring)
+      (fun t => by rw [pow_succ']; ring)
+      (fun _ => by simp)
+  refine ⟨fun h => by
+    have h0 := h 0
+    norm_num at h0, fun hlim => ?_⟩
+  have huniq := tendsto_nhds_unique hlim (by simpa using h0)
+  norm_num at huniq
+
 #print axioms ComputeDemandGrowthCapacity.demand_explicit
 #print axioms ComputeDemandGrowthCapacity.demand_pos
 #print axioms ComputeDemandGrowthCapacity.ratio_step
@@ -461,5 +503,7 @@ theorem outrun_margin_eventually {ιmax : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1)
 #print axioms ComputeDemandGrowthCapacity.ratio_le_of_intensity_le
 #print axioms ComputeDemandGrowthCapacity.growth_outruns_finance
 #print axioms ComputeDemandGrowthCapacity.outrun_margin_eventually
+#print axioms ComputeDemandGrowthCapacity.witness1164_capacity_tracks
+#print axioms ComputeDemandGrowthCapacity.negative1164_dropping_hI
 
 end ComputeDemandGrowthCapacity

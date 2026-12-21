@@ -432,6 +432,35 @@ theorem leontief_bridge :
     ⟨CESComplementsUnique.leontief_two_equilibria.1,
       CESComplementsUnique.leontief_two_equilibria.2.1⟩⟩
 
+/-! ### Backfill witness and NEGATIVE (Stage 1035) -/
+
+/-- **Witness.** `les_exists_unique` with two issues, `θ = 1`, `K = 2`, `W = 3`,
+`β = 1 / 2`, `γ = 1`: subsistence lies strictly inside capacity and there is exactly one
+equilibrium. -/
+theorem witness_1035 :
+    ∃! q : Fin 2 → ℝ,
+      LESEq (fun _ : Fin 2 => (1 : ℝ)) (fun _ : Fin 2 => (2 : ℝ)) 3
+        (fun _ : Fin 2 => (1 / 2 : ℝ)) (fun _ : Fin 2 => (1 : ℝ)) q :=
+  les_exists_unique (fun _ : Fin 2 => (1 : ℝ)) (fun _ : Fin 2 => (2 : ℝ))
+    (fun _ : Fin 2 => by norm_num) (fun _ : Fin 2 => by norm_num) (by norm_num)
+    (fun _ : Fin 2 => by norm_num) (by norm_num [Fin.sum_univ_two])
+    (fun _ : Fin 2 => by norm_num) (fun _ : Fin 2 => by norm_num)
+    (by norm_num [Fin.sum_univ_two])
+
+/-- **NEGATIVE (dropped hypothesis `hγK`).** Same two issues with `K = 1 = γ`: the hypothesis
+`hγK : ∀ j, γ j < K j` of `les_unique` fails, and uniqueness fails with it — `q = (1, 2)` and
+`q = (2, 1)` are distinct equilibria (`les_two_equilibria`). -/
+theorem negative_1035_drop_hγK :
+    ¬ (∀ j : Fin 2, (fun _ : Fin 2 => (1 : ℝ)) j < (fun _ : Fin 2 => (1 : ℝ)) j) ∧
+      ∃ (q q' : Fin 2 → ℝ),
+        LESEq (fun _ : Fin 2 => (1 : ℝ)) (fun _ : Fin 2 => (1 : ℝ)) 3
+            (fun _ : Fin 2 => (1 / 2 : ℝ)) (fun _ : Fin 2 => (1 : ℝ)) q ∧
+          LESEq (fun _ : Fin 2 => (1 : ℝ)) (fun _ : Fin 2 => (1 : ℝ)) 3
+            (fun _ : Fin 2 => (1 / 2 : ℝ)) (fun _ : Fin 2 => (1 : ℝ)) q' ∧
+          q ≠ q' :=
+  ⟨fun h => lt_irrefl _ (h 0), (![1, 2] : Fin 2 → ℝ), (![2, 1] : Fin 2 → ℝ),
+    les_two_equilibria.1, les_two_equilibria.2.1, les_two_equilibria.2.2⟩
+
 end StoneGearyComplements
 
 end
@@ -458,3 +487,5 @@ end
 #print axioms StoneGearyComplements.les_exists_unique
 #print axioms StoneGearyComplements.les_two_equilibria
 #print axioms StoneGearyComplements.leontief_bridge
+#print axioms StoneGearyComplements.witness_1035
+#print axioms StoneGearyComplements.negative_1035_drop_hγK

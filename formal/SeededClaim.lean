@@ -97,6 +97,59 @@ theorem seeded_forward (Pl : Plan) (E : Economy I S) {L : S → ℝ} {ρ τ0 : �
       V = W ∧ p = q ∧ a = b :=
   forward_prorata (c := claim Pl E L ρ τ0) (claim_mem Pl E hρ hτ hL)
 
+/-! ### Concrete witness and NEGATIVE (backfill) -/
+
+/-- Concrete plan: capacity `10`, physical cost, buffer and outside option each `1`. -/
+def witnessPlan797 : Plan :=
+  ⟨(10 : ℕ), (1 : ℝ), (1 : ℝ), (1 : ℝ), by norm_num, by norm_num, by norm_num, by norm_num,
+    by norm_num⟩
+
+/-- Concrete one-buyer, one-state economy with income and output each `1`. -/
+def witnessEconomy797 : Economy (Fin 1) (Fin 1) where
+  buyers := fun _ : Fin 1 =>
+    ⟨(1 : ℝ), (1 : ℝ), fun _ : Fin 1 => (1 : ℝ), fun _ : Fin 1 => (1 : ℝ),
+      fun _ : Fin 1 => (1 : ℝ), fun _ : Fin 1 => (1 : ℝ), by norm_num, by norm_num,
+      fun _ : Fin 1 => by norm_num, fun _ : Fin 1 => by norm_num,
+      fun _ : Fin 1 => by norm_num, fun _ : Fin 1 => by norm_num⟩
+  output := fun _ : Fin 1 => (1 : ℝ)
+  output_nonneg := fun _ : Fin 1 => by norm_num
+  commonOutput := fun (_ : Fin 1) (_ : Fin 1) => rfl
+
+/-- Witness: `claim_nonneg` and the existence-iff component of the headline `seeded_forward`
+applied by name to the concrete plan and economy, loss rule constantly `2`, payout share and
+seed contribution each `1 / 2`. -/
+theorem witness_797 :
+    (0 : ℝ) ≤ claim witnessPlan797 witnessEconomy797 (fun _ : Fin 1 => (2 : ℝ)) (1 / 2 : ℝ)
+        (1 / 2 : ℝ) (supply witnessPlan797) (0 : Fin 1) ∧
+      ((∃ (V : Fin 1 → ℝ) (q : ℝ) (a : Fin 1 → ℝ),
+          Forward witnessPlan797 witnessEconomy797
+            (∑ s : Fin 1, claim witnessPlan797 witnessEconomy797 (fun _ : Fin 1 => (2 : ℝ))
+              (1 / 2 : ℝ) (1 / 2 : ℝ) (supply witnessPlan797) s)
+            (fun a : Fin 1 → ℝ => claim witnessPlan797 witnessEconomy797
+              (fun _ : Fin 1 => (2 : ℝ)) (1 / 2 : ℝ) (1 / 2 : ℝ) (∑ i : Fin 1, a i)) V q a) ↔
+        supply witnessPlan797 ≤ aggregate
+          (lift witnessEconomy797
+            (∑ s : Fin 1, claim witnessPlan797 witnessEconomy797 (fun _ : Fin 1 => (2 : ℝ))
+              (1 / 2 : ℝ) (1 / 2 : ℝ) (supply witnessPlan797) s)
+            (claim witnessPlan797 witnessEconomy797 (fun _ : Fin 1 => (2 : ℝ)) (1 / 2 : ℝ)
+              (1 / 2 : ℝ) (supply witnessPlan797)))
+          (floorPrice witnessPlan797)) :=
+  ⟨claim_nonneg witnessPlan797 witnessEconomy797 (by norm_num) (by norm_num)
+      (fun s : Fin 1 => by norm_num [supply, witnessPlan797, witnessEconomy797]) (0 : Fin 1),
+    (seeded_forward witnessPlan797 witnessEconomy797 (by norm_num) (by norm_num)
+      (fun s : Fin 1 => by norm_num [supply, witnessPlan797, witnessEconomy797])).1⟩
+
+/-- NEGATIVE: same plan, economy, payout share and seed contribution, loss rule constantly
+`100`, dropping `claim_nonneg`'s named hypothesis `hL` (791's loss bound). The per-unit loss
+`99 / 10` exceeds output `1`, so the derived claim at `supply` is negative. -/
+theorem negative_797_drop_loss_bound :
+    ¬ (0 : ℝ) ≤ claim witnessPlan797 witnessEconomy797 (fun _ : Fin 1 => (100 : ℝ)) (1 / 2 : ℝ)
+        (1 / 2 : ℝ) (supply witnessPlan797) (0 : Fin 1) := by
+  norm_num [claim, FormedCycle.unitLoss, supply, witnessPlan797, witnessEconomy797,
+    Fin.sum_univ_one]
+
+#print axioms SeededClaim.witness_797
+#print axioms SeededClaim.negative_797_drop_loss_bound
 #print axioms SeededClaim.seed_total
 #print axioms SeededClaim.prorata_income
 #print axioms SeededClaim.claim_nonneg

@@ -68,6 +68,30 @@ theorem no_fixed : ¬ ∃ r ∈ Icc (0 : ℝ) 1, (if r < 1 / 2 then (1 : ℝ) el
   · simp only [h2, ↓reduceIte] at h; linarith
   · simp only [h2, ↓reduceIte] at h; linarith
 
+/-- Witness: the vote `V x = (x + 1) / 2` is continuous on `[0,1]`, maps it into
+itself, and `fixed_of_continuous` gives it a foreseen rate. -/
+theorem fixed_of_continuous_witness :
+    ∃ V : ℝ → ℝ, ContinuousOn V (Set.Icc 0 1) ∧
+      (∀ x ∈ Set.Icc (0 : ℝ) 1, V x ∈ Set.Icc (0 : ℝ) 1) ∧
+      ∃ r ∈ Set.Icc (0 : ℝ) 1, V r = r := by
+  refine ⟨fun x => (x + 1) / 2,
+    ((continuous_id.add continuous_const).div_const 2).continuousOn,
+    fun x hx => ⟨by linarith [hx.1], by linarith [hx.2]⟩, ?_⟩
+  exact fixed_of_continuous ((continuous_id.add continuous_const).div_const 2).continuousOn
+    (fun x hx => ⟨by linarith [hx.1], by linarith [hx.2]⟩)
+
+/-- NEGATIVE: dropping the named hypothesis `hmap` (values in `[0,1]`), the
+continuous vote `V x = 2` has no foreseen rate in `[0,1]`. -/
+theorem fixed_of_continuous_NEGATIVE :
+    ∃ V : ℝ → ℝ, ContinuousOn V (Set.Icc 0 1) ∧
+      ¬ (∀ x ∈ Set.Icc (0 : ℝ) 1, V x ∈ Set.Icc (0 : ℝ) 1) ∧
+      ¬ ∃ r ∈ Set.Icc (0 : ℝ) 1, V r = r := by
+  refine ⟨fun _ => 2, continuousOn_const, fun h => by
+    have := (h 0 ⟨le_rfl, zero_le_one⟩).2; norm_num at this, ?_⟩
+  rintro ⟨r, hr, h⟩
+  simp only at h
+  linarith [hr.2]
+
 end ForeseenRate
 
 end
@@ -76,3 +100,5 @@ end
 #print axioms ForeseenRate.fixed_of_monotone
 #print axioms ForeseenRate.least_fixed
 #print axioms ForeseenRate.no_fixed
+#print axioms ForeseenRate.fixed_of_continuous_witness
+#print axioms ForeseenRate.fixed_of_continuous_NEGATIVE

@@ -26,6 +26,11 @@ The reading is a definition (`projectSys`), so nothing about the mapping is assu
   owners' return.
 * `obsolete_unsustainable` (NEGATIVE): after Stage 1138's shock, when the new net rent per unit
   `c' - u` falls below `q δh`, no start is sustainable. A reserve only delays the end.
+* `sustainable_iff_witness`: `sustainable_iff` applied by name at `q = 2`, `δB = 3`,
+  `r = 4`, `X = 5`, `g = 10`; the kernel is nonempty.
+* `sustainable_iff_NEGATIVE_dropping_hX` (NEGATIVE): the same model with band `X = -1`,
+  dropping only the named hypothesis `hX : 0 ≤ X`; the feasibility and upkeep
+  inequalities still hold, yet no state is in the band, so the equivalence fails.
 * `composition_competitive_value`: at the competitive price, the project is sustainable,
   Stage 1138 values a unit at exactly `q`, Stage 1125 makes holding exactly `B` optimal,
   and the surplus over upkeep is `q ρ B`. All four share `q`, `δh`, `ρ` and `B`.
@@ -127,6 +132,39 @@ theorem composition_obsolescence_shock {q δh ρ B r X c' u : ℝ}
     HardwareObsolescenceShocks.capital_loss hr c',
     HardwareObsolescenceShocks.loss_pos hr hgap⟩
 
+/-- **Non-vacuity witness for `sustainable_iff`.** Hardware price `q = 2`,
+capacity lost per period `δB = 3`, replacement cap `r = 4`, band `X = 5` and
+rent `g = 10`. Replacement is feasible and paid for, so the kernel is
+nonempty. -/
+theorem sustainable_iff_witness :
+    (0 : ℝ) < 2 ∧ (0 : ℝ) ≤ 3 ∧ (0 : ℝ) ≤ 5 ∧ (0 : ℝ) ≤ 4 ∧
+      (3 : ℝ) ≤ 4 ∧ 2 * 3 ≤ 10 ∧
+      (Kern (projectSys 2 3 4 5 10)).Nonempty := by
+  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num,
+    by norm_num, ?_⟩
+  exact (sustainable_iff (q := (2 : ℝ)) (δB := (3 : ℝ)) (r := (4 : ℝ))
+    (X := (5 : ℝ)) (g := (10 : ℝ)) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num)).mpr ⟨by norm_num, by norm_num⟩
+
+/-- **NEGATIVE: `sustainable_iff` needs a nonnegative band.** The same model
+as `sustainable_iff_witness`, except the band is `X = -1`. Only the named
+hypothesis `hX : 0 ≤ X` fails; `hq`, `hd` and `hr` still hold, and the
+feasibility and upkeep inequalities still hold. No state satisfies
+`|e| ≤ -1`, so the kernel is empty and the equivalence fails. -/
+theorem sustainable_iff_NEGATIVE_dropping_hX :
+    (0 : ℝ) < 2 ∧ (0 : ℝ) ≤ 3 ∧ ¬ (0 : ℝ) ≤ -1 ∧ (0 : ℝ) ≤ 4 ∧
+      (3 : ℝ) ≤ 4 ∧ 2 * 3 ≤ 10 ∧
+      ¬ ((Kern (projectSys 2 3 4 (-1) 10)).Nonempty ↔
+        (3 : ℝ) ≤ 4 ∧ 2 * 3 ≤ 10) := by
+  have hempty : ¬ (Kern (projectSys 2 3 4 (-1) 10)).Nonempty := by
+    rintro ⟨s, C, hInv, hsC⟩
+    have hle : |s.1| ≤ (-1 : ℝ) := (hInv.1 hsC).1
+    have hnn := abs_nonneg s.1
+    linarith
+  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num,
+    by norm_num, ?_⟩
+  intro hiff
+  exact hempty (hiff.mpr ⟨by norm_num, by norm_num⟩)
 
 end OWRVUpkeepBridge
 
@@ -137,3 +175,5 @@ end OWRVUpkeepBridge
 #print axioms OWRVUpkeepBridge.shock_in_value
 #print axioms OWRVUpkeepBridge.composition_competitive_value
 #print axioms OWRVUpkeepBridge.composition_obsolescence_shock
+#print axioms OWRVUpkeepBridge.sustainable_iff_witness
+#print axioms OWRVUpkeepBridge.sustainable_iff_NEGATIVE_dropping_hX

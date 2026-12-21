@@ -5,3 +5,5 @@
 'MultiGrowth.multi_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MultiGrowth.multi_grows' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MultiGrowth.multi_shrinks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiGrowth.multi_bounds_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiGrowth.multi_bounds_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

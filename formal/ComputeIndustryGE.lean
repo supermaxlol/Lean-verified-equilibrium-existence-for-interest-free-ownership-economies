@@ -26,6 +26,12 @@ Operators `j` serve demand shares `σ j ≥ 0` adding up to 1. Buyers spend `M >
 * `energy_inside`: the energy input's price clears the energy market exactly at `uE + f`.
 * `rho_from_households`: at Stage 1131's stationary state the gross return is `1 / β`, so the
   rate `ρ` in every holding cost is `1 / β - 1`, the households' own patience.
+* `outputs_clear_witness`: `outputs_clear` applied by name at requirements `a = (1, 2)`,
+  prices `q = (1, 1)` (unit cost `3`), shares `σ = (1/2, 1/2)`, `M = 12`; total output
+  is `4`.
+* `outputs_clear_NEGATIVE_dropping_hσ` (NEGATIVE): the same model with shares
+  `σ = (1, 1)`, dropping only the named hypothesis `hσ : ∑ j, σ j = 1`; total output is
+  `8`, not `M / c = 4`, so the clearing conclusion fails.
 * `split_free` (NEGATIVE): every division of demand among operators gives the same prices and
   totals. The model does not pin how many operators there are or how big each is.
 
@@ -97,6 +103,50 @@ theorem split_free {σ σ' : ι → ℝ} (hσ : ∑ j, σ j = 1) (hσ' : ∑ j, 
       ∑ j, a k * out q a M σ j = ∑ j, a k * out q a M σ' j := by
   rw [inputs_clear hσ, inputs_clear hσ', outputs_clear hσ, outputs_clear hσ']; simp
 
+/-- **Non-vacuity witness for `outputs_clear`.** Requirements `a = (1, 2)`,
+input prices `q = (1, 1)`, so unit cost is `3`; two operators with shares
+`σ = (1/2, 1/2)` and spending `M = 12` produce total output `4`. -/
+theorem outputs_clear_witness :
+    (∑ j : Fin 2, (fun _ : Fin 2 => (1 / 2 : ℝ)) j) = 1 ∧
+      (∑ j : Fin 2, out (fun _ : Fin 2 => (1 : ℝ)) (fun k : Fin 2 => if k = 0 then (1 : ℝ) else 2) 12
+        (fun _ : Fin 2 => (1 / 2 : ℝ)) j) =
+        12 / unitCost (fun _ : Fin 2 => (1 : ℝ)) (fun k : Fin 2 => if k = 0 then (1 : ℝ) else 2) ∧
+      (∑ j : Fin 2, out (fun _ : Fin 2 => (1 : ℝ)) (fun k : Fin 2 => if k = 0 then (1 : ℝ) else 2) 12
+        (fun _ : Fin 2 => (1 / 2 : ℝ)) j) = 4 := by
+  have hσ : (∑ j : Fin 2, (fun _ : Fin 2 => (1 / 2 : ℝ)) j) = 1 := by
+    rw [Fin.sum_univ_two]
+    norm_num
+  have hc : unitCost (fun _ : Fin 2 => (1 : ℝ)) (fun k : Fin 2 => if k = 0 then (1 : ℝ) else 2) = 3 := by
+    unfold unitCost
+    rw [Fin.sum_univ_two]
+    norm_num
+  have h := outputs_clear (q := fun _ : Fin 2 => (1 : ℝ)) (a := (fun k : Fin 2 => if k = 0 then (1 : ℝ) else 2))
+    (M := (12 : ℝ)) hσ
+  refine ⟨hσ, h, ?_⟩
+  rw [h, hc]
+  norm_num
+
+/-- **NEGATIVE: `outputs_clear` needs shares adding to one.** The same model
+as `outputs_clear_witness`, except shares are `σ = (1, 1)`. Only the named
+hypothesis `hσ : ∑ j, σ j = 1` fails. Total output is `8`, not `M / c = 4`,
+so the clearing conclusion fails. -/
+theorem outputs_clear_NEGATIVE_dropping_hσ :
+    ¬ (∑ j : Fin 2, (fun _ : Fin 2 => (1 : ℝ)) j) = 1 ∧
+      ¬ (∑ j : Fin 2, out (fun _ : Fin 2 => (1 : ℝ)) (fun k : Fin 2 => if k = 0 then (1 : ℝ) else 2) 12
+        (fun _ : Fin 2 => (1 : ℝ)) j) =
+        12 / unitCost (fun _ : Fin 2 => (1 : ℝ)) (fun k : Fin 2 => if k = 0 then (1 : ℝ) else 2) := by
+  have hc : unitCost (fun _ : Fin 2 => (1 : ℝ)) (fun k : Fin 2 => if k = 0 then (1 : ℝ) else 2) = 3 := by
+    unfold unitCost
+    rw [Fin.sum_univ_two]
+    norm_num
+  refine ⟨?_, ?_⟩
+  · rw [Fin.sum_univ_two]
+    norm_num
+  · rw [hc]
+    unfold out
+    rw [Fin.sum_univ_two, hc]
+    norm_num
+
 end ComputeIndustryGE
 
 #print axioms ComputeIndustryGE.operator_optimal
@@ -106,3 +156,5 @@ end ComputeIndustryGE
 #print axioms ComputeIndustryGE.energy_inside
 #print axioms ComputeIndustryGE.rho_from_households
 #print axioms ComputeIndustryGE.split_free
+#print axioms ComputeIndustryGE.outputs_clear_witness
+#print axioms ComputeIndustryGE.outputs_clear_NEGATIVE_dropping_hσ

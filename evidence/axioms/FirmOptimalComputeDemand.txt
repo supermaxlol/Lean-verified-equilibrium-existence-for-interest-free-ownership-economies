@@ -12,3 +12,5 @@
 'FirmOptimalComputeDemand.theta_not_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FirmOptimalComputeDemand.demand_vanishes_high_price' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FirmOptimalComputeDemand.demand_unbounded_low_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirmOptimalComputeDemand.witness1169_profit_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirmOptimalComputeDemand.negative1169_dropping_hγ1' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -24,8 +24,7 @@ the secret is already available to the prover.
 
 **Status: PARTIAL (conditional).** Device security, biometric
 unlock, backup encryption and malware resistance are OPEN
-implementation questions. Counts 0/2/10 unchanged. No repo edit,
-push, merge, CI or publish.
+implementation questions. Counts 0/2/10 unchanged. Merged to main; not a tagged release.
 -/
 
 namespace CrossInstitutionPrivacy
@@ -123,7 +122,7 @@ theorem wallet_not_supplied_hollow :
 /-- Headline, PARTIAL conditional: presentations require an unlocked
 wallet and exact granted consent, produce only a bound tag pair,
 and are withheld otherwise. -/
-theorem holderWalletSecurity1919_PARTIAL :
+theorem holderWalletSecurity1919_canonical_check_PARTIAL :
     walletPresent canonicalWallet canonicalConsent
         canonicalGateContext = some canonicalBound ∧
       walletPresent canonicalWallet
@@ -134,7 +133,7 @@ theorem holderWalletSecurity1919_PARTIAL :
   ⟨witness_1919.1, wallet_consent_drop_NEGATIVE.1,
     wallet_consent_drop_NEGATIVE.2.1⟩
 
-#print axioms CrossInstitutionPrivacy.holderWalletSecurity1919_PARTIAL
+#print axioms CrossInstitutionPrivacy.holderWalletSecurity1919_canonical_check_PARTIAL
 #print axioms CrossInstitutionPrivacy.wallet_consent_drop_NEGATIVE
 #print axioms CrossInstitutionPrivacy.witness_1919
 

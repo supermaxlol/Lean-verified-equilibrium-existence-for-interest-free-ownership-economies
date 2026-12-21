@@ -38,7 +38,7 @@ Composition (exact): Stage 1845 `holderCount` / `canonicalMatrix` /
 **Status: PARTIAL.** Gamma and dimension counts proved in-model over
 the stipulated matrix; veto power, dependencies between functions
 and real ownership data are not modelled. Counts 0/2/10 unchanged.
-No publish/merge/push.
+
 -/
 
 namespace InstitutionalAccessControl

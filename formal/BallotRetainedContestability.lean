@@ -363,19 +363,14 @@ theorem canonical_tuple_ballot_retained_floor
     CanonicalJointTuple.equilibrium_derived_coordinates h t
   exact ⟨hballot, hfloor, (h.date t).retained_eq, hesc⟩
 
-#print axioms
-  BallotRetainedContestability.canonical_tuple_ballot_retained_floor
+#print axioms BallotRetainedContestability.canonical_tuple_ballot_retained_floor
 
 end BallotRetainedContestability
 
-#print axioms
-  BallotRetainedContestability.ballot_at_derived_shares
-#print axioms
-  BallotRetainedContestability.floor_maintained_by_successor
-#print axioms
-  BallotRetainedContestability.contestability_of_maintained_floor
-#print axioms
-  BallotRetainedContestability.retained_maintained_accumulation
+#print axioms BallotRetainedContestability.ballot_at_derived_shares
+#print axioms BallotRetainedContestability.floor_maintained_by_successor
+#print axioms BallotRetainedContestability.contestability_of_maintained_floor
+#print axioms BallotRetainedContestability.retained_maintained_accumulation
 #print axioms BallotRetainedContestability.grant_shortfall_NEGATIVE
 #print axioms BallotRetainedContestability.no_floor_NEGATIVE
 #print axioms BallotRetainedContestability.witness_concrete

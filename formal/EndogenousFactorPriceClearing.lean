@@ -809,8 +809,7 @@ theorem endogenous_clearing_exists_witness :
   · exact Or.inl (by rw [hp, witness_unit_cost])
   · exact Or.inr (by rwa [witness_unit_cost] at hp)
 
-#print axioms
-  EndogenousFactorPriceClearing.endogenous_clearing_exists_witness
+#print axioms EndogenousFactorPriceClearing.endogenous_clearing_exists_witness
 
 end EndogenousFactorPriceClearing
 

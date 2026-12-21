@@ -7,3 +7,5 @@
 'NavPricedIssuance.nav_constant_price' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NavPricedIssuance.nav_wash_out' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NavPricedIssuance.nav_persist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NavPricedIssuance.nav_persist_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NavPricedIssuance.nav_persist_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

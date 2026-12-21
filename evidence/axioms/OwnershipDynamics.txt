@@ -17,3 +17,5 @@
 'OwnershipDynamics.threshold_equalizes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OwnershipDynamics.ex_equal_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OwnershipDynamics.ex_unequal_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipDynamics.witness_converges_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipDynamics.converges_tendsto_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

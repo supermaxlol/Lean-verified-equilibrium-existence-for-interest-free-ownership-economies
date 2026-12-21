@@ -177,6 +177,60 @@ theorem joint_iff [Nonempty I] (hAv : ∀ X, (Av X).Nonempty) (hr : Ok r) (hg : 
     exact (PrimaryCRRAFormation.formation_iff_cost_demand Pl _).mp ⟨q, a, hj.formation⟩
   · exact joint_exists hAv hr hg hτ0 hX hm
 
+/-! ### Concrete witness and NEGATIVE (backfill) -/
+
+/-- Concrete plan: capacity `10`, physical cost, buffer and outside option each `1`. -/
+def witnessPlan794 : Plan :=
+  ⟨(10 : ℕ), (1 : ℝ), (1 : ℝ), (1 : ℝ), by norm_num, by norm_num, by norm_num, by norm_num,
+    by norm_num⟩
+
+/-- Concrete one-buyer, one-state economy with income and output each `1`. -/
+def witnessEconomy794 : Economy (Fin 1) (Fin 1) where
+  buyers := fun _ : Fin 1 =>
+    ⟨(1 : ℝ), (1 : ℝ), fun _ : Fin 1 => (1 : ℝ), fun _ : Fin 1 => (1 : ℝ),
+      fun _ : Fin 1 => (1 : ℝ), fun _ : Fin 1 => (1 : ℝ), by norm_num, by norm_num,
+      fun _ : Fin 1 => by norm_num, fun _ : Fin 1 => by norm_num,
+      fun _ : Fin 1 => by norm_num, fun _ : Fin 1 => by norm_num⟩
+  output := fun _ : Fin 1 => (1 : ℝ)
+  output_nonneg := fun _ : Fin 1 => by norm_num
+  commonOutput := fun (_ : Fin 1) (_ : Fin 1) => rfl
+
+/-- Witness: `seed_ok'` and `future_eq` (the correct-expectations identity behind (i)
+`joint_consistent`) applied by name to the concrete plan and economy, holdings `1`, loss rule
+constantly `2`, seed contribution `1 / 2`. -/
+theorem witness_794 :
+    FOk (seed witnessPlan794 witnessEconomy794 (fun _ : Fin 1 => (1 : ℝ)) (0 : Fin 1) (2 : ℝ)
+        (1 / 2 : ℝ) (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))) ∧
+      future ((antEconomy witnessPlan794 witnessEconomy794 (fun _ : Fin 1 => (2 : ℝ))
+          (show (1 / 2 : ℝ) < 1 by norm_num)
+          (show ∀ s : Fin 1, max ((fun _ : Fin 1 => (2 : ℝ)) s - witnessPlan794.buffer) 0
+              ≤ supply witnessPlan794 * witnessEconomy794.output s by
+            intro s
+            norm_num [supply, witnessPlan794, witnessEconomy794])).buyers (0 : Fin 1))
+        (0 : Fin 1) ((fun _ : Fin 1 => (1 : ℝ)) (0 : Fin 1))
+        = (seed witnessPlan794 witnessEconomy794 (fun _ : Fin 1 => (1 : ℝ)) (0 : Fin 1)
+            ((fun _ : Fin 1 => (2 : ℝ)) (0 : Fin 1)) (1 / 2 : ℝ)
+            (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))).1.1 (0 : Fin 1) :=
+  ⟨seed_ok' witnessPlan794 witnessEconomy794 (fun _ : Fin 1 => by norm_num) (0 : Fin 1)
+      (by norm_num [supply, witnessPlan794, witnessEconomy794]) (by norm_num) (by norm_num)
+      (fun _ : Fin 1 => by norm_num) (fun _ : Fin 1 => by norm_num),
+    future_eq witnessPlan794 witnessEconomy794 (fun _ : Fin 1 => (2 : ℝ)) (by norm_num)
+      (fun s : Fin 1 => by norm_num [supply, witnessPlan794, witnessEconomy794])
+      (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+      (0 : Fin 1) (0 : Fin 1)⟩
+
+/-- NEGATIVE: same plan, economy, holdings and loss `2`, seed contribution `0`, dropping
+`seed_ok'`'s named hypothesis `hτ0 : 0 < τ0`. The buffer is exhausted (`max (1 - 2) 0 = 0`), so
+the seeded fund is `0` and the seed is not admissible. -/
+theorem negative_794_drop_seed_contribution_pos :
+    ¬ FOk (seed witnessPlan794 witnessEconomy794 (fun _ : Fin 1 => (1 : ℝ)) (0 : Fin 1) (2 : ℝ)
+        (0 : ℝ) (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))) := by
+  intro h
+  have hfund := h.2
+  norm_num [seed, witnessPlan794] at hfund
+
+#print axioms AnticipatedCycle.witness_794
+#print axioms AnticipatedCycle.negative_794_drop_seed_contribution_pos
 #print axioms AnticipatedCycle.unit_le
 #print axioms AnticipatedCycle.future_eq
 #print axioms AnticipatedCycle.seed_ok'

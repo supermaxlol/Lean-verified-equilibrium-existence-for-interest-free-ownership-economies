@@ -113,6 +113,29 @@ theorem step_smul (γ lam : ℝ) (κ s : I → ℝ) (r : ℝ) (hr : 0 < r) :
   · rw [h, mul_zero, div_zero, div_zero]
   · field_simp
 
+/-- Concrete witness. Two savers with saving fractions `5 / 8` and `1 / 4`,
+issuance growth `γ = 1` and equal-sharing weight `λ = 0`: the off-diagonal
+matrix entry `mat 1 0 ![5 / 8, 1 / 4] 0 1` is positive, by `mat_pos`. -/
+theorem mat_pos_witness : 0 < mat 1 0 ![5 / 8, 1 / 4] 0 1 :=
+  mat_pos 1 0 ![5 / 8, 1 / 4] (by norm_num) (by norm_num) (by norm_num)
+    (fun i : Fin 2 => by fin_cases i <;> norm_num) 0 1
+
+/-- NEGATIVE. Drop the single named hypothesis `hl1` (`lam < 1`) in the
+same two-saver model: at `lam = 1` no issuance is shared equally, the
+equal-grant term vanishes, and the off-diagonal entry
+`mat 1 1 ![5 / 8, 1 / 4] 0 1` is `0`, so the `mat_pos` conclusion fails.
+Every other hypothesis (`hγ`, `hl0`, `hκ`) still holds. -/
+theorem mat_pos_NEGATIVE :
+    ¬ ∀ (γ lam : ℝ) (κ : Fin 2 → ℝ), 0 < γ → 0 ≤ lam → (∀ i, 0 < κ i) →
+      ∀ i j, 0 < mat γ lam κ i j := by
+  intro h
+  have h1 := h 1 1 ![5 / 8, 1 / 4] (by norm_num) (by norm_num)
+    (fun i => by fin_cases i <;> norm_num) 0 1
+  revert h1
+  show ¬ 0 < (if (0 : Fin 2) = 1 then (1 + 1 * 1) * ![5 / 8, 1 / 4] 0 else 0) +
+    cc (Fin 2) 1 1 * ![5 / 8, 1 / 4] 1
+  norm_num [ManySaverReduce.cc, show ¬ (0 : Fin 2) = 1 from by decide]
+
 end ManySaverMap
 
 #print axioms ManySaverMap.lin_eq_mulVec
@@ -122,3 +145,5 @@ end ManySaverMap
 #print axioms ManySaverMap.step_lin
 #print axioms ManySaverMap.step_sum
 #print axioms ManySaverMap.step_smul
+#print axioms ManySaverMap.mat_pos_witness
+#print axioms ManySaverMap.mat_pos_NEGATIVE

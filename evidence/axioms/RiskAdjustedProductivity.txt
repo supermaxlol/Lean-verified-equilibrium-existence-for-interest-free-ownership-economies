@@ -5,3 +5,5 @@
 'RiskAdjustedProductivity.rs_example' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RiskAdjustedProductivity.discounted_total' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RiskAdjustedProductivity.discounted_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskAdjustedProductivity.rs_beats_pro_rata_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskAdjustedProductivity.rs_beats_pro_rata_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

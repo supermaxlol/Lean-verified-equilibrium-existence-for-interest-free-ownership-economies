@@ -2,3 +2,5 @@
 'BellmanConcave.bellman_concave' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BellmanConcave.value_concave' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BellmanConcave.loop_vote' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BellmanConcave.loop_rate_concave_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BellmanConcave.loop_rate_concave_without_discount_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

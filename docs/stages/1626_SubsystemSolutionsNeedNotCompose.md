@@ -3,9 +3,8 @@
 # Subsystem solutions need not compose (Stage 1626)
 
 Roadmap Joint Endogenous Equilibrium 1617--1666, Milestone 41,
-Stage 1626: `SubsystemSolutionsNeedNotCompose`. This is a separate
-draft in `drafts-1617-1666/`; it is integrated in v2.33 into the formal
-library and integrated in v2.33. It is the NEGATIVE capstone of Gate A:
+Stage 1626: `SubsystemSolutionsNeedNotCompose`, integrated into the
+formal library in v2.33. It is the NEGATIVE capstone of Gate A:
 household, firm and issuance solutions can each exist, uniquely, for
 every supplied input, and pairwise, with no common fixed point.
 Stage 1625 is dropped as a duplicate and is not created here.
@@ -87,7 +86,7 @@ exactly that the three solution conditions have no common point.
 | Stationary share `1 / 6` versus replacement share `1 / 2` | Derived arithmetic from `LabourConverge.sstar` |
 | Saving share, fractions, incomes in a joint equilibrium | Not derived; the point is that no joint object exists here to derive them at |
 
-**Status: NEGATIVE, proved as stated.** The claim proved is the
+**Status: NEGATIVE (TOY), proved as stated for the Bool model. Concrete-economy form OPEN.** The claim proved is the
 negative one: subsystem solvability, even with uniqueness and
 pairwise compatibility, does not imply a common fixed point, so
 composition is a fixed-point theorem and not a conjunction of

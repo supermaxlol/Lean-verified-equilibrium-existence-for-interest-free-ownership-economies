@@ -7,3 +7,5 @@
 'ProtectionIncentives.verified_full_first_best' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProtectionIncentives.example_max_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProtectionIncentives.example_verified_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProtectionIncentives.witness_ic_iff_le_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProtectionIncentives.ic_iff_le_max_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

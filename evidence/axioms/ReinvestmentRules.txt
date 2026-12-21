@@ -3,3 +3,5 @@
 'ReinvestmentRules.max_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ReinvestmentRules.pro_rata_minus_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ReinvestmentRules.tradeoff_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReinvestmentRules.next_le_max_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReinvestmentRules.next_le_max_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

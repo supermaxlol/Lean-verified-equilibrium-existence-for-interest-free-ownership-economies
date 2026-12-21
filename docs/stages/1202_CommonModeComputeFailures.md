@@ -11,7 +11,7 @@ priorities touches that factor. Correlation `ρ`, the joint law and the
 common factor are supplied assumptions about the world; deriving correlation
 from primitives is attestation territory (Stage 1221), not claimed here.
 
-**Status: PARTIAL** (per design). 3 definitions + 8 theorems (2 private
+**Status: PARTIAL** (per design). 3 definitions + 10 theorems (2 private
 covariance lemmas), each theorem with `#print axioms`; no sorry/admit.
 Characterisations given a supplied common factor, joint law and correlation.
 Endogenous operator entry under common-mode pricing and joint optimisation
@@ -103,3 +103,15 @@ Any estimate of `ρ` or `g` for a real fleet; that proportional impairment
 is the only common-mode form; that redundancy is worthless: its value is
 capped by `(1 - ρ) * σ2`, large when `ρ` is small. Manifest/lakefile/
 axiom-log entries follow CI confirmation.
+
+## Backfill audit
+
+Witness: `redundancy_bounded_by_correlation_witness` applies
+`redundancy_bounded_by_correlation` by name at `n = 2`, `σ2 = 4`,
+`ρ = 1 / 2`: variance share exactly `3`, above the common floor `2`,
+gain within `(1 - ρ) * σ2 = 2`. NEGATIVE:
+`redundancy_bounded_by_correlation_NEGATIVE` drops the single named
+hypothesis `hρ` (`ρ ≤ 1`) in the same model (`hn`, `hσ` retained); at
+`ρ = 2` the floor leg `8 ≤ share = 6` fails. Both carry qualified
+`#print axioms`. Label: PARTIAL, retained, not upgraded. Not compiled
+in this backfill round; no CI verdict in evidence.

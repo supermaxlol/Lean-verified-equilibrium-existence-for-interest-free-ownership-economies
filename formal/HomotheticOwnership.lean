@@ -103,6 +103,106 @@ theorem log_homogeneous (w y : ℝ) (hw : 0 < w) (hy : 0 < y) :
   have := hy.ne'
   field_simp
 
+/-- Non-vacuity witness for `ownership_equilibrium`: log utility with
+`m y = 1 / y` and `h v = 1 / v`, probabilities `1/2, 1/2`, output `2, 4`,
+endowments `![1, 1]` and `![1, 3]`. Every hypothesis holds, using
+`log_supergradient` and `log_homogeneous`, and the headline is applied. -/
+theorem witness_ownership_equilibrium :
+    (∀ s, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) s) ∧
+    (∀ s, 0 < (![2, 4] : Fin 2 → ℝ) s) ∧
+    (∀ i s, 0 < (![![1, 1], ![1, 3]] : Fin 2 → Fin 2 → ℝ) i s) ∧
+    (∀ s, ∑ i, (![![1, 1], ![1, 3]] : Fin 2 → Fin 2 → ℝ) i s
+      = (![2, 4] : Fin 2 → ℝ) s) ∧
+    (∀ y : ℝ, 0 < y → 0 < 1 / y) ∧
+    (∀ a b : ℝ, 0 < a → 0 < b →
+      Real.log a ≤ Real.log b + 1 / b * (a - b)) ∧
+    (∀ w y : ℝ, 0 < w → 0 < y → 1 / (w * y) = 1 / w * (1 / y)) ∧
+    (∀ w : ℝ, 0 < w → 0 ≤ 1 / w) ∧
+    ∃ w : Fin 2 → ℝ, (∀ i, 0 < w i) ∧ ∑ i, w i = 1 ∧
+      (∀ i, ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s
+            * (1 / (![2, 4] : Fin 2 → ℝ) s) * (w i * (![2, 4] : Fin 2 → ℝ) s)
+        = ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s
+            * (1 / (![2, 4] : Fin 2 → ℝ) s)
+            * (![![1, 1], ![1, 3]] : Fin 2 → Fin 2 → ℝ) i s) ∧
+      (∀ i (x : Fin 2 → ℝ), (∀ s, 0 < x s) →
+        ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s
+            * (1 / (![2, 4] : Fin 2 → ℝ) s) * x s
+          ≤ ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s
+            * (1 / (![2, 4] : Fin 2 → ℝ) s)
+            * (![![1, 1], ![1, 3]] : Fin 2 → Fin 2 → ℝ) i s →
+        ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s * Real.log (x s)
+          ≤ ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s
+            * Real.log (w i * (![2, 4] : Fin 2 → ℝ) s)) ∧
+      ∀ s, ∑ i, w i * (![2, 4] : Fin 2 → ℝ) s
+        = ∑ i, (![![1, 1], ![1, 3]] : Fin 2 → Fin 2 → ℝ) i s := by
+  have hπ : ∀ s, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) s := by
+    intro s; fin_cases s <;> norm_num
+  have hY : ∀ s, 0 < (![2, 4] : Fin 2 → ℝ) s := by
+    intro s; fin_cases s <;> norm_num
+  have hωpos : ∀ i s, 0 < (![![1, 1], ![1, 3]] : Fin 2 → Fin 2 → ℝ) i s := by
+    intro i s; fin_cases i <;> fin_cases s <;> norm_num
+  have hω : ∀ s, ∑ i, (![![1, 1], ![1, 3]] : Fin 2 → Fin 2 → ℝ) i s
+      = (![2, 4] : Fin 2 → ℝ) s := by
+    intro s; fin_cases s <;> norm_num [Fin.sum_univ_two]
+  have hm : ∀ y : ℝ, 0 < y → 0 < 1 / y := fun y hy => one_div_pos.2 hy
+  have hsg : ∀ a b : ℝ, 0 < a → 0 < b →
+      Real.log a ≤ Real.log b + 1 / b * (a - b) :=
+    fun a b ha hb => log_supergradient a b ha hb
+  have hhom : ∀ w y : ℝ, 0 < w → 0 < y → 1 / (w * y) = 1 / w * (1 / y) :=
+    fun w y hw hy => log_homogeneous w y hw hy
+  have hh : ∀ w : ℝ, 0 < w → 0 ≤ 1 / w :=
+    fun w hw => (one_div_pos.2 hw).le
+  exact ⟨hπ, hY, hωpos, hω, hm, hsg, hhom, hh,
+    ownership_equilibrium _ _ _ Real.log (fun y => 1 / y) (fun v => 1 / v)
+      hπ hY hωpos hω hm hsg hhom hh⟩
+
+/-- NEGATIVE for `ownership_equilibrium`, dropping the named hypothesis
+`hω` that endowments sum to output. Doubling the endowments to `![2, 2]`
+and `![2, 6]` keeps every other hypothesis in the same log model, but
+shares summing to one cannot clear against twice output. -/
+theorem ownership_equilibrium_NEGATIVE :
+    (∀ s, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) s) ∧
+    (∀ s, 0 < (![2, 4] : Fin 2 → ℝ) s) ∧
+    (∀ i s, 0 < (![![2, 2], ![2, 6]] : Fin 2 → Fin 2 → ℝ) i s) ∧
+    ¬ (∀ s, ∑ i, (![![2, 2], ![2, 6]] : Fin 2 → Fin 2 → ℝ) i s
+      = (![2, 4] : Fin 2 → ℝ) s) ∧
+    (∀ y : ℝ, 0 < y → 0 < 1 / y) ∧
+    (∀ a b : ℝ, 0 < a → 0 < b →
+      Real.log a ≤ Real.log b + 1 / b * (a - b)) ∧
+    (∀ w y : ℝ, 0 < w → 0 < y → 1 / (w * y) = 1 / w * (1 / y)) ∧
+    (∀ w : ℝ, 0 < w → 0 ≤ 1 / w) ∧
+    ¬ ∃ w : Fin 2 → ℝ, (∀ i, 0 < w i) ∧ ∑ i, w i = 1 ∧
+      (∀ i, ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s
+            * (1 / (![2, 4] : Fin 2 → ℝ) s) * (w i * (![2, 4] : Fin 2 → ℝ) s)
+        = ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s
+            * (1 / (![2, 4] : Fin 2 → ℝ) s)
+            * (![![2, 2], ![2, 6]] : Fin 2 → Fin 2 → ℝ) i s) ∧
+      (∀ i (x : Fin 2 → ℝ), (∀ s, 0 < x s) →
+        ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s
+            * (1 / (![2, 4] : Fin 2 → ℝ) s) * x s
+          ≤ ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s
+            * (1 / (![2, 4] : Fin 2 → ℝ) s)
+            * (![![2, 2], ![2, 6]] : Fin 2 → Fin 2 → ℝ) i s →
+        ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s * Real.log (x s)
+          ≤ ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s
+            * Real.log (w i * (![2, 4] : Fin 2 → ℝ) s)) ∧
+      ∀ s, ∑ i, w i * (![2, 4] : Fin 2 → ℝ) s
+        = ∑ i, (![![2, 2], ![2, 6]] : Fin 2 → Fin 2 → ℝ) i s := by
+  refine ⟨fun s => by fin_cases s <;> norm_num,
+    fun s => by fin_cases s <;> norm_num,
+    fun i s => by fin_cases i <;> fin_cases s <;> norm_num, ?_,
+    fun y hy => one_div_pos.2 hy,
+    fun a b ha hb => log_supergradient a b ha hb,
+    fun w y hw hy => log_homogeneous w y hw hy,
+    fun w hw => (one_div_pos.2 hw).le, ?_⟩
+  · intro hω
+    have h0 := hω 0
+    norm_num [Fin.sum_univ_two] at h0
+  · rintro ⟨w, -, hw1, -, -, hclear⟩
+    have h0 := hclear 0
+    simp [Fin.sum_univ_two] at h0 hw1
+    linarith
+
 end HomotheticOwnership
 
 end
@@ -111,3 +211,5 @@ end
 #print axioms HomotheticOwnership.ownership_equilibrium
 #print axioms HomotheticOwnership.log_supergradient
 #print axioms HomotheticOwnership.log_homogeneous
+#print axioms HomotheticOwnership.witness_ownership_equilibrium
+#print axioms HomotheticOwnership.ownership_equilibrium_NEGATIVE

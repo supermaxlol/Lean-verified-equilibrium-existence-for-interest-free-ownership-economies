@@ -2,7 +2,7 @@
 
 Status: PARTIAL
 
-Lean 4.35 + Mathlib. 9 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/PathUniquenessHetero.lean`](../../formal/PathUniquenessHetero.lean).
+Lean 4.35 + Mathlib. 11 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. Source: [`formal/PathUniquenessHetero.lean`](../../formal/PathUniquenessHetero.lean).
 
 Stage 370 proved uniqueness of the finite-horizon equilibrium path of stage 364 for log utility,
 for common patience, and for horizon one. It left open heterogeneous patience with `γ ≠ 1` and
@@ -32,3 +32,22 @@ horizon is given. The band `1 / 2 < γ ^ 2 < 2` is a sufficient condition from c
 a sharp one: for `γ` outside it uniqueness is neither proved nor refuted, and no example of two
 distinct equilibrium paths is given. Uniqueness is among equilibria with positive returns at
 dates 0 and 1. The infinite-horizon path is not covered.
+
+Four tests (fix brief section 1). Witness:
+`witness_unique_two_period_band` with patience factors `1` and `2`,
+`γ = 5 / 4`, `g = 1`, `σ = 2`, `c = 6 / 7` (so `amp = 0`, allowed by the
+hypotheses), starting distribution `(1 / 32, 1 / 48)` and the explicit
+equilibrium with returns `(32, 1)`; every hypothesis is checked, the
+equilibrium is verified, and `unique_two_period_band` is applied against
+an arbitrary second equilibrium with positive returns. NEGATIVE:
+`unique_two_period_band_NEGATIVE` drops the named hypothesis
+`hx0 : ∀ h, 0 ≤ x0 h` on the same economy with signed starting holdings
+`(81 / 8, -161 / 24)`; returns `(1, 1)` and `(32, 1)` are then both
+equilibria with the same distribution path, so uniqueness of returns
+fails. This does not settle uniqueness outside the band, which remains
+OPEN as stated in the limits. Composition: OPEN across stages — the file
+is Mathlib-only and restates the stage 364 definitions rather than
+importing them; inside the file the headline is proved from
+`unique_two_period` and `band`. Hollow: the second equilibrium is
+arbitrary and its equality with the explicit one is derived, not
+supplied.

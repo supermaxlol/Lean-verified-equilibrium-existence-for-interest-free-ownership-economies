@@ -94,6 +94,67 @@ theorem share_rule_frozen [Nonempty I] (γ lo : ℝ) (s0 : I → ℝ) (hγ : 0 �
           (votedPath γ lo (fun s => s) s0 t)) = votedRule lo s0 s0
     rw [step_frozen γ lo _ hγ hlo0 hlo1, ih]
 
+/-- Concrete witness for `share_rule_frozen`, applied by name at
+`γ = 1`, `lo = 0`, shares `2 / 5` and `3 / 10`, and date `t = 2`:
+the share-weighted vote at date `2` is the date-`0` vote. -/
+theorem share_rule_frozen_witness :
+    votedRule 0
+        (votedPath 1 0 (fun u : Bool → ℝ => u)
+          (fun b : Bool => if b then (3 / 10 : ℝ) else 2 / 5) 2)
+        (votedPath 1 0 (fun u : Bool → ℝ => u)
+          (fun b : Bool => if b then (3 / 10 : ℝ) else 2 / 5) 2)
+      = votedRule 0 (fun b : Bool => if b then (3 / 10 : ℝ) else 2 / 5)
+          (fun b : Bool => if b then (3 / 10 : ℝ) else 2 / 5) :=
+  share_rule_frozen 1 0 (fun b : Bool => if b then (3 / 10 : ℝ) else 2 / 5)
+    (by norm_num) le_rfl (by norm_num) 2
+
+/-- NEGATIVE for `share_rule_frozen`, dropping the single named
+hypothesis `hlo1` (`lo ≤ 1`). The model is the witness model with
+`lo = 9` in place of `lo = 0`; every other parameter and hypothesis
+is unchanged. The conclusion is false at date `1`: both households
+start below the equal share, so the date-`0` vote is `9`, but one
+step at rule `9` sends the shares to `0` and `-1 / 2`, whose
+share-weighted below weight is negative, so the vote flips to `1`. -/
+theorem share_rule_frozen_NEGATIVE :
+    ¬ votedRule 9
+        (votedPath 1 9 (fun u : Bool → ℝ => u)
+          (fun b : Bool => if b then (3 / 10 : ℝ) else 2 / 5) 1)
+        (votedPath 1 9 (fun u : Bool → ℝ => u)
+          (fun b : Bool => if b then (3 / 10 : ℝ) else 2 / 5) 1)
+      = votedRule 9 (fun b : Bool => if b then (3 / 10 : ℝ) else 2 / 5)
+          (fun b : Bool => if b then (3 / 10 : ℝ) else 2 / 5) := by
+  have hinit : votedRule 9 (fun b : Bool => if b then (3 / 10 : ℝ) else 2 / 5)
+      (fun b : Bool => if b then (3 / 10 : ℝ) else 2 / 5) = 9 := by
+    unfold votedRule above below
+    rw [Finset.sum_filter, Finset.sum_filter, Fintype.sum_bool, Fintype.sum_bool,
+      Fintype.card_bool]
+    norm_num
+  have hstep : issue 1 9 (fun b : Bool => if b then (3 / 10 : ℝ) else 2 / 5)
+      = fun b : Bool => if b then (-1 / 2 : ℝ) else 0 := by
+    funext b
+    cases b
+    · norm_num [issue, Fintype.card_bool]
+    · norm_num [issue, Fintype.card_bool]
+  have hnext : votedRule 9
+      (votedPath 1 9 (fun u : Bool → ℝ => u)
+        (fun b : Bool => if b then (3 / 10 : ℝ) else 2 / 5) 1)
+      (votedPath 1 9 (fun u : Bool → ℝ => u)
+        (fun b : Bool => if b then (3 / 10 : ℝ) else 2 / 5) 1) = 1 := by
+    show votedRule 9
+        (issue 1 (votedRule 9 (fun b : Bool => if b then (3 / 10 : ℝ) else 2 / 5)
+          (fun b : Bool => if b then (3 / 10 : ℝ) else 2 / 5))
+          (fun b : Bool => if b then (3 / 10 : ℝ) else 2 / 5))
+        (issue 1 (votedRule 9 (fun b : Bool => if b then (3 / 10 : ℝ) else 2 / 5)
+          (fun b : Bool => if b then (3 / 10 : ℝ) else 2 / 5))
+          (fun b : Bool => if b then (3 / 10 : ℝ) else 2 / 5)) = 1
+    rw [hinit, hstep]
+    unfold votedRule above below
+    rw [Finset.sum_filter, Finset.sum_filter, Fintype.sum_bool, Fintype.sum_bool,
+      Fintype.card_bool]
+    norm_num
+  rw [hnext, hinit]
+  norm_num
+
 end ShareWeightedVoting
 
 end
@@ -102,3 +163,5 @@ end
 #print axioms ShareWeightedVoting.below_grows
 #print axioms ShareWeightedVoting.step_frozen
 #print axioms ShareWeightedVoting.share_rule_frozen
+#print axioms ShareWeightedVoting.share_rule_frozen_witness
+#print axioms ShareWeightedVoting.share_rule_frozen_NEGATIVE

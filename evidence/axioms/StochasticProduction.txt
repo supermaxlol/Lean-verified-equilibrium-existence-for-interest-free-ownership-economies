@@ -11,3 +11,4 @@
 'StochasticProduction.income_exhausts' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StochasticProduction.resources' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StochasticProduction.investment_financed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticProduction.witness_euler_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

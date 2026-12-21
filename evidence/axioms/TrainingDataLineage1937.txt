@@ -1,3 +1,3 @@
-'VerifiableAI.trainingDataLineage1937_PARTIAL' depends on axioms: [propext, Quot.sound]
+'VerifiableAI.trainingDataLineage1937_canonical_check_PARTIAL' depends on axioms: [propext, Quot.sound]
 'VerifiableAI.lineage_declaration_not_verification_NEGATIVE' does not depend on any axioms
 'VerifiableAI.witness_1937' does not depend on any axioms

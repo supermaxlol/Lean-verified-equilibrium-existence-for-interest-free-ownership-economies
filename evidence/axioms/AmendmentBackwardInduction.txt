@@ -33,3 +33,6 @@
 'AmendmentBackwardInduction.backward_induction_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AmendmentBackwardInduction.agenda_dependence' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AmendmentBackwardInduction.spe_not_unique_off_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AmendmentBackwardInduction.backward_induction_hc0_drop_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -30,7 +30,7 @@ only through `cap`. Derived: Nash definition, markup equations,
 withholding, symmetric closed form and interior uniqueness, competitive
 limit as finite bounds, binding-cap recovery, degeneracy NEGATIVE.
 
-## Results (10 audited declarations)
+## Results (12 audited declarations)
 
 - `stratProfit_update` — deviation profit as concave quadratic in own
   quantity against rival quantity.
@@ -57,6 +57,11 @@ limit as finite bounds, binding-cap recovery, degeneracy NEGATIVE.
   under the stated merit-order hypothesis dispatch is cost-minimal at
   its total (Stage 1154 `merit_order_optimal`). Exact hypothesis stated;
   high-cost operator at capacity is not merit order in general.
+- `symmetric_equilibrium_witness` — `symmetric_equilibrium` applied by
+  name at one operator, `A = 3`, `B = 1`, cost `1`, capacity `10`.
+- `symmetric_equilibrium_NEGATIVE_dropping_hcA` (NEGATIVE) — cost `5`,
+  dropping only the named hypothesis `hcA : c₀ < A`; closed-form
+  quantity negative, not Nash.
 - `spending_demand_monopoly_degenerate` (NEGATIVE) — profit `M - c₀ * Q`
   strictly decreasing in `Q`, supremum `M` unattained; strategic
   competition cannot be bolted onto 1133 demand unchanged.
@@ -81,3 +86,9 @@ beyond quantity/price, demand foundations from households, strategic
 investment. Markup rents feeding back into Stage 1157's entry threshold
 and the joint entry-plus-conduct equilibrium are left to the long-run
 industry stage.
+
+Backfill evidence: `symmetric_equilibrium_witness` and
+`symmetric_equilibrium_NEGATIVE_dropping_hcA` added in this round
+(12 audited declarations in the formal file, up from 10); not compiled
+and no CI verdict in this evidence. Label aligned to the formal header
+(**PARTIAL**), no mismatch, no upgrade.

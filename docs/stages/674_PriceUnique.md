@@ -2,7 +2,7 @@
 
 Status: PARTIAL
 
-File: [`formal/PriceUnique.lean`](../../formal/PriceUnique.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 1 linter warning, not errors).
+File: [`formal/PriceUnique.lean`](../../formal/PriceUnique.lean). Axiom audits: 5 qualified `#print axioms` (`PriceUnique.holdings_unique`, `PriceUnique.price_formula`, `PriceUnique.prices_unique`, `PriceUnique.prices_unique_witness`, `PriceUnique.holdings_unique_hsq_drop_NEGATIVE`); `evidence/axioms/PriceUnique.txt` records only `propext`, `Classical.choice`, `Quot.sound` for the first three, no `sorryAx`. The two witness/NEGATIVE audits are not yet recorded there: no compile was run in the backfill round.
 
 Stage 662 showed that every equilibrium of the 659/661 Fisher markets gives each household the same certainty equivalent. Prices were proved unique only in the risk-neutral (linear) case, and holdings were not claimed unique.
 
@@ -32,3 +32,10 @@ The OPEN items above are kept as originally written. Later stages settled them a
 
 - Closed by 675: on-paper step removed.
 - Nothing in this note stays OPEN.
+
+
+Limits (actual): `holdings_unique` assumes homogeneity (`hhom`), concavity (`hconc`), strict quasi-concavity (`hsq`, i.e. `StrictQC`) and positive budgets (`hB`), for two equilibria `he`, `he'`; `prices_unique` additionally assumes coordinate differentiability (`hD`) at holdings with `z j > 0`. That CRRA certainty equivalents satisfy `StrictQC` is not proved in this stage (it is 675), concavity/homogeneity/differentiability of any particular `M` are hypotheses, and the linear case is excluded from holdings uniqueness (prices there are unique by 662).
+
+## Witness and NEGATIVE
+
+Added in this round (none was present), for the headlines `holdings_unique` and `prices_unique`. `prices_unique_witness`: one household and one issue (`Fin 1`), `B = 1`, `M k z = z 0`, `D = 1`, equilibrium `x = q = 1` checked in the proof; both headlines applied by name to any two equilibria. `holdings_unique_hsq_drop_NEGATIVE`: `B = 1` and the linear value form kept, expanded to two households and two issues (`Fin 2`) with `M k z = z 0 + z 1`, because in `Fin 1` clearing and the budget already pin holdings and prices so dropping `hsq` cannot falsify uniqueness there; `hhom`, `hconc`, `hB`, `he` and `he'` retained, named hypothesis `hsq` dropped, and identity versus swapped holdings are both equilibria at `q = q' = 1` with `x ≠ x'` (prices remain unique in this linear NEGATIVE). The witness is a singleton market: it checks non-vacuity, not competition or a genuinely strictly quasi-concave `M` across distinct holdings.

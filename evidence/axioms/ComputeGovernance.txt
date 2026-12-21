@@ -5,3 +5,5 @@
 'ComputeGovernance.uncapped_dictator' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeGovernance.grant_vote_transfers' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeGovernance.governed_rule_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeGovernance.cashflow_aligned_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeGovernance.cashflow_aligned_NEGATIVE_dropping_hs' depends on axioms: [propext, Classical.choice, Quot.sound]

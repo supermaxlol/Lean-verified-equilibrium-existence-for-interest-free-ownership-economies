@@ -6,3 +6,4 @@
 'ComputeInvestment.reserve_keeps' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeInvestment.reserve_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeInvestment.demand_loss_shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeInvestment.hardware_optimal_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -19,3 +19,5 @@
 'HouseholdPlan.cons_shift_other' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HouseholdPlan.shift_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HouseholdPlan.finite_optimal_euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HouseholdPlan.witness_wage_earner_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HouseholdPlan.wage_earner_optimal_NEGATIVE_dropping_hβR' depends on axioms: [propext, Classical.choice, Quot.sound]

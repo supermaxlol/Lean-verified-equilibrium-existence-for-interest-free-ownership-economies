@@ -3,3 +3,5 @@
 'DebreuDecomposition.decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DebreuDecomposition.exists_positive_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DebreuDecomposition.positive_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DebreuDecomposition.witness_positive_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DebreuDecomposition.positive_decomposition_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

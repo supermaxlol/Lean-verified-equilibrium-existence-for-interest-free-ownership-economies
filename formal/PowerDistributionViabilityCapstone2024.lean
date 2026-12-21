@@ -39,8 +39,7 @@ output from production, determinants from the economy,
 and any normative viability threshold are OPEN. No
 unconditional joint equilibrium and no legitimacy claim.
 Counts 0 closed-conditional / 2 NEGATIVE-bounded / 10
-PARTIAL unchanged. No repo edit, push, merge, CI or
-publish.
+PARTIAL unchanged. Merged to main; not a tagged release.
 -/
 
 namespace PowerDistribution
@@ -89,7 +88,8 @@ theorem aggregateOutput_transfer (a b : Actor)
     wealthProfile]
   omega
 
-/-- Core theorem (PARTIAL as a stage, proved in-model):
+/-- Canonical check (witness check, not a general headline;
+PARTIAL as a stage, proved in-model): core theorem --
 aggregate output is preserved (100 = 100) while the
 second population member's Omega strictly shrinks (invest
 and wait present before, absent after), population option
@@ -97,7 +97,7 @@ viability holds before and fails after, and the Stage
 1864 institutional state remains viable throughout --
 institutional survival does not certify population
 viability, and aggregate output does not certify either. -/
-theorem powerDistributionViabilityCapstone2024_PARTIAL :
+theorem powerDistributionViabilityCapstone2024_canonical_check_PARTIAL :
     aggregateOutput populationAfter =
         aggregateOutput populationBefore ∧
       aggregateOutput populationBefore = 100 ∧
@@ -137,15 +137,24 @@ theorem witness_2024 :
       aggregateOutput populationAfter =
         aggregateOutput populationBefore ∧
       ¬ PopulationViable populationAfter :=
-  ⟨powerDistributionAcrossActors2017_PARTIAL.2.2.2.1,
-    withinGroupAndBetweenGroupPower2018_PARTIAL.1,
-    capabilityVsFormalRights2019_PARTIAL.1,
-    individualFeasibleOptionSet2020_PARTIAL.1,
-    optionExpansionAndForeclosure2021_PARTIAL.2.2.2.2.1,
-    intergenerationalPowerTransmission2022_PARTIAL.2.1,
-    populationCohortPowerOutcomes2023_PARTIAL.1,
-    powerDistributionViabilityCapstone2024_PARTIAL.1,
-    powerDistributionViabilityCapstone2024_PARTIAL.2.2.2.1⟩
+  ⟨(powerDistributionAcrossActors2017_PARTIAL farmer ⟨2⟩ ⟨3⟩ ⟨4⟩
+      ⟨30, 10, 10, 10, 10, 30⟩ ⟨5, 10, 10, 10, 10, 5⟩
+      ⟨80, 10, 10, 10, 10, 30⟩ ⟨50, 20, 10, 20, 10, 30⟩
+      (by decide) (by decide) (by decide) (by decide)
+      (by decide) (by decide) (by decide) (by decide)).2.2.2.2.1,
+    (withinGroupAndBetweenGroupPower2018_PARTIAL 1 2 3
+      (wealthProfile farmer 60) (wealthProfile ⟨2⟩ 40)
+      (wealthProfile farmer 50) (wealthProfile ⟨2⟩ 50)
+      (wealthProfile farmer 20) (wealthProfile ⟨2⟩ 20)
+      (by decide) (by decide) (by decide) (by decide)
+      (by decide)).1,
+    capabilityVsFormalRights2019_canonical_check_PARTIAL.1,
+    individualFeasibleOptionSet2020_canonical_check_PARTIAL.1,
+    optionExpansionAndForeclosure2021_canonical_check_PARTIAL.2.2.2.2.1,
+    intergenerationalPowerTransmission2022_canonical_check_PARTIAL.2.1,
+    populationCohortPowerOutcomes2023_canonical_check_PARTIAL.1,
+    powerDistributionViabilityCapstone2024_canonical_check_PARTIAL.1,
+    powerDistributionViabilityCapstone2024_canonical_check_PARTIAL.2.2.2.1⟩
 
 /-- NEGATIVE (Test B, dropped hypothesis named: the
 population viability floor). Drop the floor and assess by
@@ -175,7 +184,7 @@ theorem capstone_not_supplied_hollow :
 end PowerDistribution
 
 #print axioms PowerDistribution.aggregateOutput_transfer
-#print axioms PowerDistribution.powerDistributionViabilityCapstone2024_PARTIAL
+#print axioms PowerDistribution.powerDistributionViabilityCapstone2024_canonical_check_PARTIAL
 #print axioms PowerDistribution.witness_2024
 #print axioms PowerDistribution.capstone_leg_drop_NEGATIVE
 #print axioms PowerDistribution.capstone_not_supplied_hollow

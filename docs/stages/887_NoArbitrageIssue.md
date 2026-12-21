@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/NoArbitrageIssue.lean`](../../formal/NoArbitrageIssue.lean) (11 audited declarations; imports Mathlib). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/NoArbitrageIssue.lean`](../../formal/NoArbitrageIssue.lean) (13 audited declarations; imports Mathlib). This backfill edit was not compiled and no CI verdict for it is in evidence.
 
 Stage 884 sold the pro-rata part of issuance at a price. The bids were a fixed rule. Here bidders
 choose how much to buy, taking the price as given.
@@ -33,3 +33,5 @@ Bidders with market power, borrowing limits on bidders, and uncertainty about th
 ## Batch H 600 to 899
 
 no_arbitrage_witness_composition applies noArb_iff, below_profitable, above_unprofitable and dilution_equals_grant at value 3, issue size 1 and sold fraction 1 / 2. below_price_not_profitable_without_lam_bound_NEGATIVE drops lam <= 1 in the same model.
+
+- Label mismatch flagged: the formal header states no PROVED/PARTIAL label, while this note keeps PROVED. The label is not upgraded. The witness and NEGATIVE above were already in-file; this backfill edit only corrected the audited-declaration count and this note.

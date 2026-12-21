@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/EndToEndRun.lean`](../../formal/EndToEndRun.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 7 clean audits).
+File: [`formal/EndToEndRun.lean`](../../formal/EndToEndRun.lean). Status: **proved** (7 previously audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings; 9 declarations with qualified `#print axioms` lines including the 2 witness/NEGATIVE declarations below, drafted and pending CI verification).
 
 ## Setup
 `e2eRun` runs the canonical state (409). It uses:
@@ -29,3 +29,9 @@ Stage 423 is one fixed numerical instance; this stage fixes nothing.
 - Which governance rule is better for welfare.
 - The probability law of the shocks.
 - That the evidence reflects the world, beyond the 428 honest-quorum condition.
+
+## Witness and NEGATIVE (four tests, drafted pending CI)
+* Witness: `stage430_witness_e2e_invariants_replay` applies `e2e_invariants` and `e2e_replay` to the shared model and gate at date `3`: shares sum to `1`, resources are positive, and replaying the record reproduces the state.
+* NEGATIVE: `stage430_negative_drop_cert` drops `hc` (`Cert G t`) of `e2e_interface` in the same model with settlement removed: date `0` is uncertified and the run is held at the initial state instead of taking the market step.
+* Hollow test: the witness conclusions are invariants and audit replay of the actual run, and the NEGATIVE distinguishes the held state from the market step by its reserve; neither restates a hypothesis.
+* Composition: OPEN. The witness does not compose the invariants/replay with `e2e_interface` loss accounting at a certified date in one statement for this model. Label unchanged: PROVED.

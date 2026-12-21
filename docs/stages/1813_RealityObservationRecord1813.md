@@ -76,3 +76,5 @@ Old index-based drafts untouched; salvage only where documented below.
     index-based stage 1813 topic replaced by recovered-plan Phase A
     objective for stage 1813 (governing plan + REMAP_1813_1820.md);
     label PARTIAL retained, no label upgrade. Baseline 2026-12-18.
+
+Correction (fix brief): Headline separates definitions by example. Faithful-record legs are definition conjuncts. Record to ESC identification OPEN. Witness does not apply the headline; it proves the canonical instance directly.

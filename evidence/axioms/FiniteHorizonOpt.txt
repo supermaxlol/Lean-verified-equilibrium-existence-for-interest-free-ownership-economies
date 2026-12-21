@@ -1,2 +1,4 @@
 'FiniteHorizonOpt.plan_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FiniteHorizonOpt.plan_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHorizonOpt.plan_attains_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHorizonOpt.plan_attains_without_compact_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

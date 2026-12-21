@@ -217,3 +217,5 @@ matched primitives they are proved to differ in general.
 ## Priority 1 and 3 audit
 
 `witness_1359` already applies `headline_benchmarks` at `witnessParams` with logarithmic utility. The existing NEGATIVE results use the same matched primitives. No Lean change was needed.
+
+Backfill recount (this round, note only): label remains **PARTIAL** in both the formal header and this note; no label upgrade. `witness_1359` already applies `headline_benchmarks` by name at concrete values, and 5 NEGATIVE declaration(s) are present in the same model, so no Lean addition was made. Declaration count is 60 with 60 qualified `#print axioms` lines (grep recount, comments excluded). Not compiled locally in this round; CI is the compile and axiom verdict.

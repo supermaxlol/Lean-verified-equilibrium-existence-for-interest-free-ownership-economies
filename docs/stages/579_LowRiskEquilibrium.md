@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/LowRiskEquilibrium.lean`](../../formal/LowRiskEquilibrium.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx; 11 linter warnings, not errors).
+File: [`formal/LowRiskEquilibrium.lean`](../../formal/LowRiskEquilibrium.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx; 11 linter warnings, not errors).
 
 Label: **proved**, under the assumptions below.
 
@@ -23,3 +23,20 @@ level floor gives nothing. The fix is a floor from the first-order condition.
     where `ũ = u`, and the lift (stage 577's argument on `[δ, E]`, `lift2`) gives optimality for
     `u` itself.
 (5) `crra_equilibrium_exists`: households with arbitrary `γ_i > 0`.
+
+## Witness and NEGATIVE
+
+Witness: `crra_equilibrium_exists_witness`.
+It uses the stage 575 witness economy.
+Risk aversion is `1 / 2` for household `0` and `2` for household `1`.
+Every headline hypothesis is checked. The headline is then applied.
+
+NEGATIVE: `crra_equilibrium_exists_NEGATIVE`.
+The same economy has endowment `0` everywhere.
+This drops the endowment positivity hypothesis `he`.
+Positive consumption cannot sum to zero endowment.
+So the headline conclusion fails.
+
+Limits: the witness applies the headline to that one economy; no explicit
+prices `q` or portfolios `θ` are exhibited. The NEGATIVE drops only the
+endowment positivity hypothesis `he` (endowment `0` everywhere).

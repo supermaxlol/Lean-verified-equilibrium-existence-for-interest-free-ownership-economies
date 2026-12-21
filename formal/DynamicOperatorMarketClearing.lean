@@ -56,6 +56,12 @@ proves the spending mode and the physical boundary, and does not blend them.
 * NEGATIVE `clearing_not_reproduction`: zero rents every date with
   replacement capex recurring exhausts cash in finite time. Clearing is
   not reproduction.
+* `stationary_equilibrium_exists_witness`: `stationary_equilibrium_exists`
+  applied by name at one operator, cost `1`, capacity `2`, dispatch,
+  spending, price and demand `1`.
+* `stationary_equilibrium_exists_NEGATIVE_dropping_hclear` (NEGATIVE):
+  same model with spending and demand `-1`, dropping only the named
+  hypothesis `hclear`; no dynamic equilibrium exists.
 * NEGATIVE `price_cannot_create_capacity`: demand above total capacity
   admits no clearing dispatch at any price, and in physical mode the
   excess is backlog.
@@ -343,6 +349,268 @@ theorem price_cannot_create_capacity
     have hid : B (t + 1) = B t + W t - S t := hSched.2.2.2 t
     linarith
 
+/-- **Non-vacuity witness for `stationary_equilibrium_exists`.** One
+operator, one shared input: cost `1`, capacity and serviceable stock
+`2`, dispatch `1`, spending, price and demand `1`, no additions or
+investment, receipts and input cost `1` every date and every other
+budget line zero. The constant path is a dynamic equilibrium. -/
+theorem stationary_equilibrium_exists_witness :
+    Nonempty (DynamicEq (fun (_ : Unit) (_ : ℕ) => (1 : ℝ))
+      (fun (_ : Unit) (_ : Unit) => (0 : ℝ))
+      (fun (_ : Unit) (_ : ℕ) => (0 : ℝ)) (fun _ : ℕ => (1 : ℝ)) 1
+      (fun _ : ℕ => (0 : ℝ)) (fun (_ : Unit) (_ : ℕ) => (2 : ℝ))) := by
+  have hclear : ClearsAt (fun _ : Unit => (1 : ℝ))
+      (fun _ : Unit => (2 : ℝ)) (fun (_ : Unit) (_ : Unit) => (0 : ℝ))
+      (fun _ : Unit => (0 : ℝ)) 1 1 1 (fun _ : Unit => (1 : ℝ)) :=
+    ⟨by norm_num, by norm_num,
+      ⟨fun _j : Unit => ⟨by norm_num, by norm_num⟩, by simp,
+        fun _k : Unit => by simp⟩,
+      1, fun _j : Unit => ⟨fun h => absurd h (lt_irrefl 1),
+        fun h => absurd h (lt_irrefl 1)⟩, le_rfl, fun _h => rfl⟩
+  have hsolv : ∀ j : Unit,
+      ((fun _ : Unit => ({
+          receipts := fun _ : ℕ => (1 : ℝ)
+          resaleProceeds := fun _ : ℕ => (0 : ℝ)
+          financeIn := fun _ : ℕ => (0 : ℝ)
+          inputCost := fun _ : ℕ => (1 : ℝ)
+          wages := fun _ : ℕ => (0 : ℝ)
+          maintenance := fun _ : ℕ => (0 : ℝ)
+          capex := fun _ : ℕ => (0 : ℝ)
+          distributions := fun _ : ℕ => (0 : ℝ)
+          reserveIn := fun _ : ℕ => (0 : ℝ)
+          reserveDraw := fun _ : ℕ => (0 : ℝ)
+          cash0 := 0
+          reserve0 := 0 } : Budget)) j).Valid ∧
+        ∀ T : ℕ, ((fun _ : Unit => ({
+          receipts := fun _ : ℕ => (1 : ℝ)
+          resaleProceeds := fun _ : ℕ => (0 : ℝ)
+          financeIn := fun _ : ℕ => (0 : ℝ)
+          inputCost := fun _ : ℕ => (1 : ℝ)
+          wages := fun _ : ℕ => (0 : ℝ)
+          maintenance := fun _ : ℕ => (0 : ℝ)
+          capex := fun _ : ℕ => (0 : ℝ)
+          distributions := fun _ : ℕ => (0 : ℝ)
+          reserveIn := fun _ : ℕ => (0 : ℝ)
+          reserveDraw := fun _ : ℕ => (0 : ℝ)
+          cash0 := 0
+          reserve0 := 0 } : Budget)) j).Solvent T := by
+    intro _j
+    refine ⟨⟨fun _t : ℕ => ⟨by show (0 : ℝ) ≤ 1; norm_num,
+        by show (0 : ℝ) ≤ 0; norm_num, by show (0 : ℝ) ≤ 0; norm_num,
+        by show (0 : ℝ) ≤ 1; norm_num, by show (0 : ℝ) ≤ 0; norm_num,
+        by show (0 : ℝ) ≤ 0; norm_num, by show (0 : ℝ) ≤ 0; norm_num,
+        by show (0 : ℝ) ≤ 0; norm_num, by show (0 : ℝ) ≤ 0; norm_num,
+        by show (0 : ℝ) ≤ 0; norm_num⟩,
+      fun _t : ℕ => by simp [Budget.reserve],
+      by norm_num, by norm_num⟩, ?_⟩
+    intro _T t _ht
+    have hnet : ∀ s : ℕ, ({
+        receipts := fun _ : ℕ => (1 : ℝ)
+        resaleProceeds := fun _ : ℕ => (0 : ℝ)
+        financeIn := fun _ : ℕ => (0 : ℝ)
+        inputCost := fun _ : ℕ => (1 : ℝ)
+        wages := fun _ : ℕ => (0 : ℝ)
+        maintenance := fun _ : ℕ => (0 : ℝ)
+        capex := fun _ : ℕ => (0 : ℝ)
+        distributions := fun _ : ℕ => (0 : ℝ)
+        reserveIn := fun _ : ℕ => (0 : ℝ)
+        reserveDraw := fun _ : ℕ => (0 : ℝ)
+        cash0 := 0
+        reserve0 := 0 } : Budget).net s = 0 :=
+      fun _s : ℕ => by
+        show (1 : ℝ) + 0 + 0 - 1 - 0 - 0 - 0 - 0 = 0
+        norm_num
+    simp [Budget.cash, hnet]
+  exact stationary_equilibrium_exists (J := Unit) (ι := Unit)
+    (fun _ : Unit => (1 : ℝ)) (fun _ : Unit => (2 : ℝ))
+    (fun _ : Unit => (1 : ℝ)) (fun _ : Unit => (2 : ℝ))
+    (fun _ : Unit => (0 : ℝ)) (fun (_ : Unit) (_ : Unit) => (0 : ℝ))
+    (fun _ : Unit => (0 : ℝ)) 1 1 1 1 0
+    (fun _ : Unit => ({
+      receipts := fun _ : ℕ => (1 : ℝ)
+      resaleProceeds := fun _ : ℕ => (0 : ℝ)
+      financeIn := fun _ : ℕ => (0 : ℝ)
+      inputCost := fun _ : ℕ => (1 : ℝ)
+      wages := fun _ : ℕ => (0 : ℝ)
+      maintenance := fun _ : ℕ => (0 : ℝ)
+      capex := fun _ : ℕ => (0 : ℝ)
+      distributions := fun _ : ℕ => (0 : ℝ)
+      reserveIn := fun _ : ℕ => (0 : ℝ)
+      reserveDraw := fun _ : ℕ => (0 : ℝ)
+      cash0 := 0
+      reserve0 := 0 } : Budget))
+    hclear (fun _j : Unit => le_rfl) (by simp)
+    (fun _j : Unit => fun _t : ℕ => by show (1 : ℝ) = 1 * 1; norm_num)
+    (fun _j : Unit => fun _t : ℕ => by show (1 : ℝ) = 1 * 1; norm_num)
+    (fun _j : Unit => fun _t : ℕ => by show (0 : ℝ) = 1 * 0; norm_num)
+    hsolv
+
+/-- **NEGATIVE: `stationary_equilibrium_exists` needs the named
+hypothesis `hclear`.** Same operator, costs, capacities, dispatch,
+price, additions and budget as the witness, with spending and demand
+instead `-1`: `hcap`, `hadd`, `hrec`, `hin`, `hcapex` and `hsolv`
+still hold, but `hclear` fails and no dynamic equilibrium exists at
+negative spending, since clearing would force negative total dispatch
+from non-negative dispatch. -/
+theorem stationary_equilibrium_exists_NEGATIVE_dropping_hclear :
+    (∀ j : Unit, (fun _ : Unit => (2 : ℝ)) j
+        ≤ (fun _ : Unit => (2 : ℝ)) j) ∧
+      (∑ j : Unit, (fun _ : Unit => (0 : ℝ)) j = 0) ∧
+      (∀ (j : Unit) (t : ℕ),
+        ((fun _ : Unit => ({
+          receipts := fun _ : ℕ => (1 : ℝ)
+          resaleProceeds := fun _ : ℕ => (0 : ℝ)
+          financeIn := fun _ : ℕ => (0 : ℝ)
+          inputCost := fun _ : ℕ => (1 : ℝ)
+          wages := fun _ : ℕ => (0 : ℝ)
+          maintenance := fun _ : ℕ => (0 : ℝ)
+          capex := fun _ : ℕ => (0 : ℝ)
+          distributions := fun _ : ℕ => (0 : ℝ)
+          reserveIn := fun _ : ℕ => (0 : ℝ)
+          reserveDraw := fun _ : ℕ => (0 : ℝ)
+          cash0 := 0
+          reserve0 := 0 } : Budget)) j).receipts t
+          = 1 * (fun _ : Unit => (1 : ℝ)) j) ∧
+      (∀ (j : Unit) (t : ℕ),
+        ((fun _ : Unit => ({
+          receipts := fun _ : ℕ => (1 : ℝ)
+          resaleProceeds := fun _ : ℕ => (0 : ℝ)
+          financeIn := fun _ : ℕ => (0 : ℝ)
+          inputCost := fun _ : ℕ => (1 : ℝ)
+          wages := fun _ : ℕ => (0 : ℝ)
+          maintenance := fun _ : ℕ => (0 : ℝ)
+          capex := fun _ : ℕ => (0 : ℝ)
+          distributions := fun _ : ℕ => (0 : ℝ)
+          reserveIn := fun _ : ℕ => (0 : ℝ)
+          reserveDraw := fun _ : ℕ => (0 : ℝ)
+          cash0 := 0
+          reserve0 := 0 } : Budget)) j).inputCost t
+          = (fun _ : Unit => (1 : ℝ)) j * (fun _ : Unit => (1 : ℝ)) j) ∧
+      (∀ (j : Unit) (t : ℕ),
+        ((fun _ : Unit => ({
+          receipts := fun _ : ℕ => (1 : ℝ)
+          resaleProceeds := fun _ : ℕ => (0 : ℝ)
+          financeIn := fun _ : ℕ => (0 : ℝ)
+          inputCost := fun _ : ℕ => (1 : ℝ)
+          wages := fun _ : ℕ => (0 : ℝ)
+          maintenance := fun _ : ℕ => (0 : ℝ)
+          capex := fun _ : ℕ => (0 : ℝ)
+          distributions := fun _ : ℕ => (0 : ℝ)
+          reserveIn := fun _ : ℕ => (0 : ℝ)
+          reserveDraw := fun _ : ℕ => (0 : ℝ)
+          cash0 := 0
+          reserve0 := 0 } : Budget)) j).capex t
+          = 1 * (fun _ : Unit => (0 : ℝ)) j) ∧
+      (∀ j : Unit,
+        ((fun _ : Unit => ({
+          receipts := fun _ : ℕ => (1 : ℝ)
+          resaleProceeds := fun _ : ℕ => (0 : ℝ)
+          financeIn := fun _ : ℕ => (0 : ℝ)
+          inputCost := fun _ : ℕ => (1 : ℝ)
+          wages := fun _ : ℕ => (0 : ℝ)
+          maintenance := fun _ : ℕ => (0 : ℝ)
+          capex := fun _ : ℕ => (0 : ℝ)
+          distributions := fun _ : ℕ => (0 : ℝ)
+          reserveIn := fun _ : ℕ => (0 : ℝ)
+          reserveDraw := fun _ : ℕ => (0 : ℝ)
+          cash0 := 0
+          reserve0 := 0 } : Budget)) j).Valid ∧
+          ∀ T : ℕ, ((fun _ : Unit => ({
+            receipts := fun _ : ℕ => (1 : ℝ)
+            resaleProceeds := fun _ : ℕ => (0 : ℝ)
+            financeIn := fun _ : ℕ => (0 : ℝ)
+            inputCost := fun _ : ℕ => (1 : ℝ)
+            wages := fun _ : ℕ => (0 : ℝ)
+            maintenance := fun _ : ℕ => (0 : ℝ)
+            capex := fun _ : ℕ => (0 : ℝ)
+            distributions := fun _ : ℕ => (0 : ℝ)
+            reserveIn := fun _ : ℕ => (0 : ℝ)
+            reserveDraw := fun _ : ℕ => (0 : ℝ)
+            cash0 := 0
+            reserve0 := 0 } : Budget)) j).Solvent T) ∧
+      ¬ ClearsAt (fun _ : Unit => (1 : ℝ)) (fun _ : Unit => (2 : ℝ))
+          (fun (_ : Unit) (_ : Unit) => (0 : ℝ))
+          (fun _ : Unit => (0 : ℝ)) (-1) 1 (-1)
+          (fun _ : Unit => (1 : ℝ)) ∧
+      ¬ Nonempty (DynamicEq (fun (_ : Unit) (_ : ℕ) => (1 : ℝ))
+          (fun (_ : Unit) (_ : Unit) => (0 : ℝ))
+          (fun (_ : Unit) (_ : ℕ) => (0 : ℝ)) (fun _ : ℕ => (-1 : ℝ)) 1
+          (fun _ : ℕ => (0 : ℝ)) (fun (_ : Unit) (_ : ℕ) => (2 : ℝ))) := by
+  have hsolv : ∀ j : Unit,
+      ((fun _ : Unit => ({
+          receipts := fun _ : ℕ => (1 : ℝ)
+          resaleProceeds := fun _ : ℕ => (0 : ℝ)
+          financeIn := fun _ : ℕ => (0 : ℝ)
+          inputCost := fun _ : ℕ => (1 : ℝ)
+          wages := fun _ : ℕ => (0 : ℝ)
+          maintenance := fun _ : ℕ => (0 : ℝ)
+          capex := fun _ : ℕ => (0 : ℝ)
+          distributions := fun _ : ℕ => (0 : ℝ)
+          reserveIn := fun _ : ℕ => (0 : ℝ)
+          reserveDraw := fun _ : ℕ => (0 : ℝ)
+          cash0 := 0
+          reserve0 := 0 } : Budget)) j).Valid ∧
+        ∀ T : ℕ, ((fun _ : Unit => ({
+          receipts := fun _ : ℕ => (1 : ℝ)
+          resaleProceeds := fun _ : ℕ => (0 : ℝ)
+          financeIn := fun _ : ℕ => (0 : ℝ)
+          inputCost := fun _ : ℕ => (1 : ℝ)
+          wages := fun _ : ℕ => (0 : ℝ)
+          maintenance := fun _ : ℕ => (0 : ℝ)
+          capex := fun _ : ℕ => (0 : ℝ)
+          distributions := fun _ : ℕ => (0 : ℝ)
+          reserveIn := fun _ : ℕ => (0 : ℝ)
+          reserveDraw := fun _ : ℕ => (0 : ℝ)
+          cash0 := 0
+          reserve0 := 0 } : Budget)) j).Solvent T := by
+    intro _j
+    refine ⟨⟨fun _t : ℕ => ⟨by show (0 : ℝ) ≤ 1; norm_num,
+        by show (0 : ℝ) ≤ 0; norm_num, by show (0 : ℝ) ≤ 0; norm_num,
+        by show (0 : ℝ) ≤ 1; norm_num, by show (0 : ℝ) ≤ 0; norm_num,
+        by show (0 : ℝ) ≤ 0; norm_num, by show (0 : ℝ) ≤ 0; norm_num,
+        by show (0 : ℝ) ≤ 0; norm_num, by show (0 : ℝ) ≤ 0; norm_num,
+        by show (0 : ℝ) ≤ 0; norm_num⟩,
+      fun _t : ℕ => by simp [Budget.reserve],
+      by norm_num, by norm_num⟩, ?_⟩
+    intro _T t _ht
+    have hnet : ∀ s : ℕ, ({
+        receipts := fun _ : ℕ => (1 : ℝ)
+        resaleProceeds := fun _ : ℕ => (0 : ℝ)
+        financeIn := fun _ : ℕ => (0 : ℝ)
+        inputCost := fun _ : ℕ => (1 : ℝ)
+        wages := fun _ : ℕ => (0 : ℝ)
+        maintenance := fun _ : ℕ => (0 : ℝ)
+        capex := fun _ : ℕ => (0 : ℝ)
+        distributions := fun _ : ℕ => (0 : ℝ)
+        reserveIn := fun _ : ℕ => (0 : ℝ)
+        reserveDraw := fun _ : ℕ => (0 : ℝ)
+        cash0 := 0
+        reserve0 := 0 } : Budget).net s = 0 :=
+      fun _s : ℕ => by
+        show (1 : ℝ) + 0 + 0 - 1 - 0 - 0 - 0 - 0 = 0
+        norm_num
+    simp [Budget.cash, hnet]
+  refine ⟨fun _j : Unit => le_rfl, by simp,
+    fun _j : Unit => fun _t : ℕ => by show (1 : ℝ) = 1 * 1; norm_num,
+    fun _j : Unit => fun _t : ℕ => by show (1 : ℝ) = 1 * 1; norm_num,
+    fun _j : Unit => fun _t : ℕ => by show (0 : ℝ) = 1 * 0; norm_num,
+    hsolv, ?_, ?_⟩
+  · intro hclear
+    have hsum := hclear.2.2.1.2.1
+    simp at hsum
+    norm_num at hsum
+  · rintro ⟨E⟩
+    obtain ⟨hp, hD, hfeas, -⟩ := E.clears 0
+    have hx0 : 0 ≤ E.x () 0 := (hfeas.1 ()).1
+    have hsum : ∑ j : Unit, E.x j 0 = E.x () 0 := by simp
+    have hxD : E.x () 0 = E.D 0 := by
+      rw [← hsum]
+      exact hfeas.2.1
+    have hDneg : E.D 0 < 0 := by
+      rw [hD]
+      exact div_neg_of_neg_of_pos (by norm_num) hp
+    linarith
+
 end DynamicOperatorMarketClearing
 
 #print axioms DynamicOperatorMarketClearing.clearing_identities
@@ -354,3 +622,5 @@ end DynamicOperatorMarketClearing
 #print axioms DynamicOperatorMarketClearing.stationary_equilibrium_exists
 #print axioms DynamicOperatorMarketClearing.clearing_not_reproduction
 #print axioms DynamicOperatorMarketClearing.price_cannot_create_capacity
+#print axioms DynamicOperatorMarketClearing.stationary_equilibrium_exists_witness
+#print axioms DynamicOperatorMarketClearing.stationary_equilibrium_exists_NEGATIVE_dropping_hclear

@@ -5,3 +5,6 @@
 'AppealsCorrection.no_pay_disputed_413' depends on axioms: [propext]
 'AppealsCorrection.reversed_unpaid_1068' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AppealsCorrection.funded_dispute_793' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AppealsCorrection.rounds_conservation_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AppealsCorrection.rounds_conservation_composition_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AppealsCorrection.rounds_conservation_composition_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

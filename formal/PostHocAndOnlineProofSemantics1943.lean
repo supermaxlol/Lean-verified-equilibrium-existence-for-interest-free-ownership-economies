@@ -22,8 +22,7 @@ records, justified in only one. Real clock, latency and
 proof-generation cost measurement are OPEN.
 
 **Status: PARTIAL.** Counts 0 closed-conditional / 2
-NEGATIVE-bounded / 10 PARTIAL unchanged. No repo edit, push, merge,
-CI or publish.
+NEGATIVE-bounded / 10 PARTIAL unchanged. Merged to main; not a tagged release.
 -/
 
 namespace VerifiableAI
@@ -70,7 +69,7 @@ proof (Stage 1927 verifier), online reliance is justified and
 post-hoc reliance is not justified at the time it occurred; the
 assurance chain (Stage 1942) remains incomplete in both cases, a
 third separate leg. -/
-theorem postHocAndOnlineProofSemantics1943_PARTIAL :
+theorem postHocAndOnlineProofSemantics1943_canonical_check_PARTIAL :
     proofTimingOf canonicalOnlineReliance =
       ProofTiming.onlineBeforeReliance ∧
     proofTimingOf canonicalPostHocReliance =
@@ -116,7 +115,7 @@ theorem timing_not_supplied_hollow :
       relianceJustified canonicalPostHocReliance true := by
   decide
 
-#print axioms VerifiableAI.postHocAndOnlineProofSemantics1943_PARTIAL
+#print axioms VerifiableAI.postHocAndOnlineProofSemantics1943_canonical_check_PARTIAL
 #print axioms VerifiableAI.posthoc_not_online_NEGATIVE
 #print axioms VerifiableAI.witness_1943
 

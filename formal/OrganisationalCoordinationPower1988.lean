@@ -31,7 +31,7 @@ of every function it coordinates.
 **Status: PARTIAL (conditional).** Coverage/capacity proved
 in-model over the stipulated matrix; how coalitions form, decide
 internally, or mobilise real resources is OPEN. Counts 0/2/10
-unchanged. No repo edit, push, merge, CI or publish.
+unchanged. Merged to main; not a tagged release.
 -/
 
 namespace InstitutionalPower

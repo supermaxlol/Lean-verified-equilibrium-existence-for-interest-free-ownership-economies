@@ -5,3 +5,9 @@
 'OwnershipFundCore.exists_isCBAOptimal_of_singleton_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OwnershipFundCore.supermodular_fund_core_shapley_cba' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OwnershipFundCore.majority_blocking_empty_core_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnershipFundCore.supermodular_fund_core_shapley_cba_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OwnershipFundCore.supermodular_fund_core_shapley_cba_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

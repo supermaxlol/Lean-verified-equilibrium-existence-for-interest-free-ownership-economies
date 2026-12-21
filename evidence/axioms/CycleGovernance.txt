@@ -6,3 +6,5 @@
 'CycleGovernance.issuance_dilutes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CycleGovernance.issuance_dilutes_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CycleGovernance.cycle_shares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleGovernance.witness_cycle_shares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleGovernance.cycle_shares_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

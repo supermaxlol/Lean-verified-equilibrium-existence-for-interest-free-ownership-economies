@@ -74,6 +74,87 @@ theorem split_clears {w : I → ℝ} {W : ℝ} (hW : 0 < W) (hsum : ∑ i, w i =
     ∑ i, w i / W = 1 := by
   rw [← sum_div, hsum, div_self hW.ne']
 
+/-! ## Concrete witness and NEGATIVE for `split_optimal`
+
+The stage 595 model: two states with probabilities `![1 / 2, 1 / 2]`,
+two projects `![![0, 1], ![0, 2]]` failing together in state `0`,
+total wealth `W = 8 / 5`, clearing cash `m = 1`, prices
+`![1 / 5, 2 / 5]`, and a household of wealth `w = 4 / 5`, half the
+total. The NEGATIVE keeps the same model and prices and drops `hb`. -/
+
+/-- Non-vacuity witness. Every hypothesis of `split_optimal` holds
+for the concrete model (`hp`, `hp1`, `hW`, `hc`, `hr : phi … 1 = 0`,
+`hw`, and `hb`, final wealth `![3 / 5, 8 / 5]` from holding
+`![1, 0]`, are checked in the proof), and the headline is applied by
+name: holding `![1, 0]` is no better than holding the wealth share
+`1 / 2` of every project. -/
+theorem split_optimal_witness :
+    U ![1 / 2, 1 / 2] (4 / 5) (price ![1 / 2, 1 / 2] (8 / 5) ![![0, 1], ![0, 2]] 1)
+        ![![0, 1], ![0, 2]] ![1, 0]
+      ≤ U ![1 / 2, 1 / 2] (4 / 5) (price ![1 / 2, 1 / 2] (8 / 5) ![![0, 1], ![0, 2]] 1)
+        ![![0, 1], ![0, 2]] (fun _ => 1 / 2) := by
+  have h := split_optimal (p := ![1 / 2, 1 / 2]) (W := 8 / 5) (m := 1)
+    (X := ![![0, 1], ![0, 2]]) (w := 4 / 5) (b := ![1, 0])
+    (fun s => by fin_cases s <;> norm_num) (by norm_num [Fin.sum_univ_two])
+    (by norm_num) (fun s => by fin_cases s <;> norm_num [D, Fin.sum_univ_two])
+    (by norm_num [phi, D, Fin.sum_univ_two]) (by norm_num)
+    (fun s => by fin_cases s <;> norm_num [wealth, price, D, Fin.sum_univ_two])
+  have e : (4 / 5 : ℝ) / (8 / 5) = 1 / 2 := by norm_num
+  rw [e] at h
+  exact h
+
+/-- NEGATIVE. The same model and prices with the named hypothesis
+`hb : ∀ s, 0 < wealth w (price p W X m) X b s` dropped for the
+holding `![10, 10]`; `hp`, `hp1`, `hW`, `hc`, `hr` and `hw` are
+retained. Final wealth is `![-26 / 5, 124 / 5]`, so `hb` indeed
+fails, and since `Real.log` of a negative number is the log of its
+absolute value, the formal utility of `![10, 10]` is positive while
+that of the wealth share `1 / 2` of every project (final wealth
+`![1 / 2, 2]`) is `0`: the optimality conclusion fails without
+`hb`. -/
+theorem split_optimal_hb_drop_NEGATIVE :
+    (∀ s, 0 ≤ (![1 / 2, 1 / 2] : Fin 2 → ℝ) s) ∧
+      (∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s) = 1 ∧
+      (0 : ℝ) < 8 / 5 ∧
+      (∀ s, 0 < 1 + D (![![0, 1], ![0, 2]] : Fin 2 → Fin 2 → ℝ) s) ∧
+      phi ![1 / 2, 1 / 2] (8 / 5) ![![0, 1], ![0, 2]] 1 = 0 ∧
+      (0 : ℝ) < 4 / 5 ∧
+      ¬ (∀ s, 0 < wealth (4 / 5) (price ![1 / 2, 1 / 2] (8 / 5) ![![0, 1], ![0, 2]] 1)
+          ![![0, 1], ![0, 2]] ![10, 10] s) ∧
+      ¬ U ![1 / 2, 1 / 2] (4 / 5) (price ![1 / 2, 1 / 2] (8 / 5) ![![0, 1], ![0, 2]] 1)
+          ![![0, 1], ![0, 2]] ![10, 10]
+        ≤ U ![1 / 2, 1 / 2] (4 / 5) (price ![1 / 2, 1 / 2] (8 / 5) ![![0, 1], ![0, 2]] 1)
+          ![![0, 1], ![0, 2]] (fun _ => 1 / 2) := by
+  refine ⟨fun s => by fin_cases s <;> norm_num, by norm_num [Fin.sum_univ_two],
+    by norm_num, fun s => by fin_cases s <;> norm_num [D, Fin.sum_univ_two],
+    by norm_num [phi, D, Fin.sum_univ_two], by norm_num, fun hb => ?_, fun hle => ?_⟩
+  · have h := hb 0
+    norm_num [wealth, price, D, Fin.sum_univ_two] at h
+  · have hL : 0
+        < U ![1 / 2, 1 / 2] (4 / 5) (price ![1 / 2, 1 / 2] (8 / 5) ![![0, 1], ![0, 2]] 1)
+          ![![0, 1], ![0, 2]] ![10, 10] := by
+      have e : U ![1 / 2, 1 / 2] (4 / 5)
+            (price ![1 / 2, 1 / 2] (8 / 5) ![![0, 1], ![0, 2]] 1)
+            ![![0, 1], ![0, 2]] ![10, 10]
+          = (1 / 2) * Real.log (26 / 5) + (1 / 2) * Real.log (124 / 5) := by
+        norm_num [U, wealth, price, D, Fin.sum_univ_two, Real.log_neg_eq_log]
+      rw [e]
+      have h1 : 0 < Real.log (26 / 5) := Real.log_pos (by norm_num)
+      have h2 : 0 < Real.log (124 / 5) := Real.log_pos (by norm_num)
+      linarith
+    have hR : U ![1 / 2, 1 / 2] (4 / 5)
+          (price ![1 / 2, 1 / 2] (8 / 5) ![![0, 1], ![0, 2]] 1)
+          ![![0, 1], ![0, 2]] (fun _ => 1 / 2) = 0 := by
+      have e : U ![1 / 2, 1 / 2] (4 / 5)
+            (price ![1 / 2, 1 / 2] (8 / 5) ![![0, 1], ![0, 2]] 1)
+            ![![0, 1], ![0, 2]] (fun _ => 1 / 2)
+          = (1 / 2) * Real.log (1 / 2) + (1 / 2) * Real.log 2 := by
+        norm_num [U, wealth, price, D, Fin.sum_univ_two]
+      rw [e, show (1 / 2 : ℝ) = (2 : ℝ)⁻¹ by norm_num, Real.log_inv]
+      ring
+    rw [hR] at hle
+    linarith
+
 end WealthSplit
 
 end
@@ -81,3 +162,5 @@ end
 #print axioms WealthSplit.scale
 #print axioms WealthSplit.split_optimal
 #print axioms WealthSplit.split_clears
+#print axioms WealthSplit.split_optimal_witness
+#print axioms WealthSplit.split_optimal_hb_drop_NEGATIVE

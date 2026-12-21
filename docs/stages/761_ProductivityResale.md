@@ -21,3 +21,17 @@ An installed unit of `j` has productivity `a > 0` relative to a new unit of `k`:
 - Productivity that differs by state (the two are then different assets; only the Kelly conditions apply).
 - Privately known productivity: that is lemons (716/760).
 - Existence with the installed stock as a second traded asset, in Lean (still OPEN from 701).
+
+## Witness / NEGATIVE backfill (check-first, this round)
+No witness/NEGATIVE pair was present in `formal/ProductivityResale.lean`;
+added `ProductivityResale.resale_eq_scaled_witness` (one state/household,
+two projects, productivity `a = 2`, payoffs and prices `2` and `1`,
+savings `3`, holdings `1` each; `resale_eq_scaled` applied by name) and
+`ProductivityResale.resale_eq_scaled_without_scaling_NEGATIVE` (same model
+with `a = 3`, dropping the named hypothesis `hjk : ∀ s, R s j = a * R s k`;
+`Kelly`, `0 < a` and positive holdings retained, yet `q 0 ≠ 3 * q 1`), each
+with a qualified `#print axioms`. Note label PROVED already matched the
+module header (PROVED); no mismatch.
+Honest status of this round: the additions are **not compiled** (no local
+compile run) and the new axiom audits are **not in evidence** until a
+compile/CI verdict covers them.

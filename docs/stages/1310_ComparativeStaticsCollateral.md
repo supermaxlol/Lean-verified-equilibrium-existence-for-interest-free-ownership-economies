@@ -63,8 +63,8 @@ land 2, `req = 3/4` is `1/8`. All hypotheses numeric.
 
 ## Built on
 
-Stage 1295 `CollateralConstraint` (draft), Stage 1309
-`ObservableMap` (draft), Stage 1143
+Stage 1295 `CollateralConstraint`, Stage 1309
+`ObservableMap`, Stage 1143
 `AdversarialComputeEvidence.underaudit_profits` (landed,
 grep-verified; named arguments `price`, `a`, `F` supplied).
 Imports beyond the design's {1309, 1295}: 1143, for the
@@ -75,8 +75,8 @@ NEGATIVE citation only.
 | Item | Supplied / derived | Source / status |
 |---|---|---|
 | Own funds, land value, amount sought, pledgeability share `χ` (requirement `req = 1 - χ`), output | Supplied parameters | Hypotheses of each statement; output and amount sought held fixed, one operator, one date |
-| `investmentR1At`, `investment_r1_mono_chi`, `investment_r1_eq_sought_of_bound` | Supplied, cited | Stage 1295 `CollateralConstraint` (draft); `investmentAtRequirement` is defined via `investmentR1At`, not restated |
-| `ModelQuantities`, `observableMap`; the `quantitiesAt` field values (debt 1, `invG` 0, shares `![1]`, default mass 0, state mass 1, `invC` set to the R1 investment) | Supplied interface, constructed here | Stage 1309 `ObservableMap` (draft). Remainder: no mapping lemma from operator quantities onto `ModelQuantities` beyond the `invC` assignment is proved here; that interface identification is inherited from Stage 1309 and remains open |
+| `investmentR1At`, `investment_r1_mono_chi`, `investment_r1_eq_sought_of_bound` | Supplied, cited | Stage 1295 `CollateralConstraint`; `investmentAtRequirement` is defined via `investmentR1At`, not restated |
+| `ModelQuantities`, `observableMap`; the `quantitiesAt` field values (debt 1, `invG` 0, shares `![1]`, default mass 0, state mass 1, `invC` set to the R1 investment) | Supplied interface, constructed here | Stage 1309 `ObservableMap`. Remainder: no mapping lemma from operator quantities onto `ModelQuantities` beyond the `invC` assignment is proved here; that interface identification is inherited from Stage 1309 and remains open |
 | Leakage scaling in `r0AuditedInvestment` (`subscribed * min 1 (a * F / price)`); `underaudit_profits` | Supplied reduced form for the NEGATIVE exhibit; cited result | The scaling is a stated reduced form, not Stage 1301's audit model (1301 owns the derived version); deterrence bound cited from Stage 1143 (landed) |
 | `investment_antitone_requirement`, `binding_formula`, `flat_above_kink`, `kink_located`, `strict_on_binding`, `flat_off_binding`, `zero_land_flat` | Derived here | Sign, binding formula, kink location and flat legs proved as stated |
 | `observable_rate_antitone`, `collateral_prediction` | Derived here | Observable-level sign and the bundled sign/region/observable statement |
@@ -92,9 +92,20 @@ Checking against data stays outside "proved".
 
 ## Risks
 
-Not compiled; CI compiles the integrated library (imports 1295/1309 are
-themselves drafts). Fix-forward spots: `show` defeq through
+Backfill additions not compiled locally; CI compiles the
+integrated library and is the verdict. Fix-forward spots: `show` defeq through
 `observableMap`/`quantitiesAt` structure projections in
 `observable_rate_antitone` and the witness `norm_num`;
 `div_le_div_right` name/form; `div_le_iff₀` in `kink_located`;
 unused-import lint (all three imports cited by qualified name).
+
+## Backfill pair
+
+`witness_strict_on_binding_backfill` applies
+`strict_on_binding` by name at own funds 0, land 1, sought 1,
+shares `1/4 < 1/2`. `negative_strict_on_binding_without_hland_backfill`
+keeps `hχ`, `hbind` and `hpos` at the same numbers with land 0,
+drops only `hland` (`0 < land`), and investment does not
+strictly rise. The existing `static_not_identification`
+NEGATIVE and `collateral_statics_witness` remain as stated;
+label remains PARTIAL, no claim upgraded.

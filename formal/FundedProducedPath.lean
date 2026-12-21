@@ -178,8 +178,79 @@ theorem funded_equilibrium_exists (E : PFHorizonEconomy I J G T) (F : Fund I)
     rw [hω] at h
     exact h
 
+/-- Concrete witness fund for Stage 873: one household contributing
+`τ = fun _ => 1 / 2` and receiving evidence share `σ = fun _ => 1`. -/
+noncomputable def stage873WitnessFund : Fund Unit where
+  τ := fun _ : Unit => (1 / 2 : ℝ)
+  τ_nonneg := fun _ => by norm_num
+  τ_lt_one := fun _ => by norm_num
+  σ := fun _ : Unit => (1 : ℝ)
+  σ_nonneg := fun _ => one_pos.le
+  σ_sum := by simp
+
+/-- Witness (Stage 873): `funded_equilibrium_exists` applied by name to
+Stage 872's `stage872WitnessEconomy` and `stage873WitnessFund`
+(semi-strict quasi-concavity holds since utility is linear in `c 0 ()`):
+a funded perfect-foresight equilibrium with goods clearing on the
+original endowments. -/
+theorem funded_equilibrium_exists_witness :
+    ∃ pv ∈ PPF 1 Unit Unit, ∃ (hh : Unit → HHPlan 1 Unit Unit)
+        (y : Fin (1 + 1) → Unit → Unit → ℝ),
+      (∀ t j, y t j ∈ stage872WitnessEconomy.Y t j ∧
+        ∀ y' ∈ stage872WitnessEconomy.Y t j,
+          val (pBlk pv t) y' ≤ val (pBlk pv t) (y t j)) ∧
+      (∀ i, (∀ t g, 0 ≤ (hh i).1 t g) ∧ (∀ t g, 0 ≤ (hh i).2.1 t g) ∧
+        (∀ t j, 0 ≤ (hh i).2.2 t j) ∧
+        (∀ t, stage872WitnessEconomy.budLHS pv y t (hh i) ≤
+          (1 - stage873WitnessFund.τ i) * stage872WitnessEconomy.budRHS i pv (hh, y) t +
+            stage873WitnessFund.σ i *
+              ∑ k, stage873WitnessFund.τ k * stage872WitnessEconomy.budRHS k pv (hh, y) t) ∧
+        (∀ x' : HHPlan 1 Unit Unit,
+          (∀ t g, 0 ≤ x'.1 t g) → (∀ t g, 0 ≤ x'.2.1 t g) →
+          (∀ t j, 0 ≤ x'.2.2 t j) →
+          (∀ t, stage872WitnessEconomy.budLHS pv y t x' ≤
+            (1 - stage873WitnessFund.τ i) * stage872WitnessEconomy.budRHS i pv (hh, y) t +
+              stage873WitnessFund.σ i *
+                ∑ k, stage873WitnessFund.τ k *
+                  stage872WitnessEconomy.budRHS k pv (hh, y) t) →
+          stage872WitnessEconomy.U i x'.1 ≤ stage872WitnessEconomy.U i (hh i).1)) ∧
+      (∀ t g, (∑ i, (hh i).1 t g) + (∑ i, PFHorizonEconomy.kOut (hh i).2.1 t g)
+        ≤ (∑ i, stage872WitnessEconomy.ω i t g) +
+          (∑ i, stage872WitnessEconomy.kIn (hh i).2.1 t g) + ∑ j, y t j g) ∧
+      (∀ (t : Fin 1) j, ∑ i, (hh i).2.2 t j ≤ 1) :=
+  funded_equilibrium_exists stage872WitnessEconomy stage873WitnessFund
+    (by
+      intro i c c' hlt α hα0 hα1
+      have hlt' : c 0 () < c' 0 () := hlt
+      show c 0 () < ((1 - α) • c + α • c') 0 ()
+      simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+      nlinarith [mul_pos hα0 (sub_pos.mpr hlt')])
+
+/-- NEGATIVE (Stage 873): the same 1-household fund model with
+`τ = fun _ => 1 / 2` (`τ_nonneg`, `τ_lt_one`, `σ_nonneg` retained),
+dropping the single named field `σ_sum : ∑ i, σ i = 1` of `Fund` by
+taking `σ = fun _ => 2`. Pool conservation (`pool_sum`, hence
+`fund_balanced`) then fails at wealth `x = fun _ => 2`: the fund pays
+out `3 ≠ 2`. -/
+theorem pool_sum_NEGATIVE :
+    (∀ i : Unit, 0 ≤ (fun _ : Unit => (1 / 2 : ℝ)) i) ∧
+      (∀ i : Unit, (fun _ : Unit => (1 / 2 : ℝ)) i < 1) ∧
+      (∀ i : Unit, 0 ≤ (fun _ : Unit => (2 : ℝ)) i) ∧
+      (∑ i : Unit, (fun _ : Unit => (2 : ℝ)) i ≠ 1) ∧
+      ¬ (∑ i : Unit, ((1 - (fun _ : Unit => (1 / 2 : ℝ)) i) * (fun _ : Unit => (2 : ℝ)) i +
+            (fun _ : Unit => (2 : ℝ)) i *
+              ∑ k : Unit, (fun _ : Unit => (1 / 2 : ℝ)) k * (fun _ : Unit => (2 : ℝ)) k) =
+        ∑ i : Unit, (fun _ : Unit => (2 : ℝ)) i) := by
+  refine ⟨fun _ => by norm_num, fun _ => by norm_num, fun _ => by norm_num, ?_, ?_⟩
+  · simp only [Finset.univ_unique, Finset.sum_singleton]
+    norm_num
+  · simp only [Finset.univ_unique, Finset.sum_singleton]
+    norm_num
+
 end FundedProducedPath
 
 #print axioms FundedProducedPath.fund_budget
 #print axioms FundedProducedPath.fund_balanced
 #print axioms FundedProducedPath.funded_equilibrium_exists
+#print axioms FundedProducedPath.funded_equilibrium_exists_witness
+#print axioms FundedProducedPath.pool_sum_NEGATIVE

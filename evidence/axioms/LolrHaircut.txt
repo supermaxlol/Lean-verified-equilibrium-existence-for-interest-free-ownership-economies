@@ -2,3 +2,5 @@
 'LolrHaircut.loss_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LolrHaircut.market_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LolrHaircut.lolr_design' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LolrHaircut.lolr_design_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LolrHaircut.lolr_design_NEGATIVE_without_hcap' depends on axioms: [propext, Classical.choice, Quot.sound]

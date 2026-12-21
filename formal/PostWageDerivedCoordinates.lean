@@ -241,10 +241,8 @@ theorem labour_income_drop_NEGATIVE :
 
 end PostWageDerivedCoordinates
 
-#print axioms
-  PostWageDerivedCoordinates.post_wage_derived_coordinates_PARTIAL
-#print axioms
-  PostWageDerivedCoordinates.assetless_post_wage_zero_income_NEGATIVE
+#print axioms PostWageDerivedCoordinates.post_wage_derived_coordinates_PARTIAL
+#print axioms PostWageDerivedCoordinates.assetless_post_wage_zero_income_NEGATIVE
 #print axioms PostWageDerivedCoordinates.witness_concrete
 #print axioms PostWageDerivedCoordinates.headline_witness
 #print axioms PostWageDerivedCoordinates.labour_income_drop_NEGATIVE

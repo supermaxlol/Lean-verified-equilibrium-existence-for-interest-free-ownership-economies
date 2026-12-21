@@ -476,6 +476,60 @@ theorem composition_entry_and_zero_profits {c₀ qh δh ρ B : ℝ}
   exact ⟨hp, hD, hrent, hrho, hprofit, hsplit.1, hsplit.2⟩
 
 
+/-- Concrete witness: one operator, `c₀ = 2`, `u₀ = 1`, spending
+`12`, capacity split `4`, slack shared input `10`. Applies
+`long_run_exists_symmetric` by name. -/
+theorem witness1163_long_run_exists_symmetric :
+    Nonempty (LongRunEq (J := Fin 1) (ι := Fin 1)
+      (fun _ => 2) (fun _ => 1) (fun _ _ => 1) (fun _ => 10)
+      12 (1 / 4)) :=
+  long_run_exists_symmetric (J := Fin 1) (ι := Fin 1)
+    (a := fun _ _ => (1 : ℝ)) (X := fun _ => (10 : ℝ)) (M := 12)
+    (δc := 1 / 4) (c₀ := 2) (u₀ := 1)
+    (by norm_num) (by norm_num) (by norm_num)
+    (fun _ => 4) (fun _ => by norm_num)
+    (by norm_num [Fin.sum_univ_one])
+    (fun _ => by norm_num [Fin.sum_univ_one])
+
+/-- NEGATIVE dropping the named hypothesis `hX` (shared-input
+slack): spending `20`, `c₀ = 3`, `u₀ = 2`, the symmetric split
+needs dispatch `4` but the shared input allows only `2`, and no
+long-run equilibrium exists. -/
+theorem negative1163_dropping_hX :
+    (∑ j : Fin 1, (fun _ => (4 : ℝ)) j = 20 / (3 + 2)) ∧
+    (¬ ∀ k : Fin 1,
+      ∑ j : Fin 1, (fun _ _ => (1 : ℝ)) j k * (fun _ => (4 : ℝ)) j
+        ≤ (fun _ => (2 : ℝ)) k) ∧
+    ¬ Nonempty (LongRunEq (J := Fin 1) (ι := Fin 1)
+      (fun _ => 3) (fun _ => 2) (fun _ _ => 1) (fun _ => 2)
+      20 (1 / 2)) := by
+  refine ⟨by norm_num [Fin.sum_univ_one], ?_, ?_⟩
+  · intro h
+    have h0 := h 0
+    norm_num [Fin.sum_univ_one] at h0
+  · rintro ⟨E⟩
+    obtain ⟨hp, hD, hfeas, -⟩ := E.clears
+    obtain ⟨-, hxD, hshared⟩ := hfeas
+    have hx : E.x 0 = E.cap 0 := E.full 0
+    have hsumx : E.x 0 = E.D := by
+      simpa [Fin.sum_univ_one] using hxD
+    have hshared0 : E.x 0 ≤ 2 := by
+      have h := hshared 0
+      simpa [Fin.sum_univ_one] using h
+    by_cases hcap : E.cap 0 = 0
+    · have hD0 : E.D = 0 := by rw [← hsumx, hx, hcap]
+      rw [hD] at hD0
+      have hpos : (0 : ℝ) < 20 / E.p := div_pos (by norm_num) hp
+      linarith
+    · have hzp := E.zero_econ_profit 0
+      have hp5 : E.p = 5 := by
+        rcases mul_eq_zero.mp hzp with h | h
+        · linarith [sub_eq_zero.mp h]
+        · exact absurd h hcap
+      rw [hD, hp5] at hsumx
+      norm_num at hsumx
+      linarith
+
 end LongRunComputeIndustryEquilibrium
 
 #print axioms LongRunComputeIndustryEquilibrium.long_run_characterisation
@@ -489,3 +543,5 @@ end LongRunComputeIndustryEquilibrium
 #print axioms LongRunComputeIndustryEquilibrium.recover_1133_1137
 #print axioms LongRunComputeIndustryEquilibrium.binding_shared_input_no_long_run_NEGATIVE
 #print axioms LongRunComputeIndustryEquilibrium.composition_entry_and_zero_profits
+#print axioms LongRunComputeIndustryEquilibrium.witness1163_long_run_exists_symmetric
+#print axioms LongRunComputeIndustryEquilibrium.negative1163_dropping_hX

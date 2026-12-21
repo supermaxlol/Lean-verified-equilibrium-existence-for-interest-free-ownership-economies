@@ -74,3 +74,21 @@ rather than hidden. Design import
 statement from it is used, avoiding unused-import lint.
 Existence in either arm and welfare ranking (1299) are not
 claimed. Not compiled locally; CI compiles the integrated library.
+
+## Backfill audit (witness / NEGATIVE pair)
+
+Check-first: `investment_equivalence_witness` evaluated the
+frozen numbers but did not apply `investment_equivalence`
+by name; the existing NEGATIVEs drop named hypotheses in
+general form but not at the witness numbers as one
+same-model pair. Added one pair:
+`investment_equivalence_headline_witness` applies
+`investment_equivalence` by name at the frozen numbers
+(every named hypothesis discharged there), and
+`equivalence_without_hnodefault_NEGATIVE` keeps those
+numbers with `hph`, `hRd`, `hRgRc` and `hcap` holding but
+receipts `1 / 4` against face `3 / 8`, where the named
+hypothesis `hnodefault` fails and the paid-at-face
+conclusion fails with it. Additions only; status remains
+**PARTIAL**, not a general Modigliani–Miller theorem, no
+existence or welfare claim added.

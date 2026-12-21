@@ -140,7 +140,7 @@ variable {Sx ι : Type*} [Fintype Sx] [Fintype ι]
 
 /-- Concavity survives an affine change of variable `λ ↦ p + λ q` on `[0,1]`. -/
 lemma concave_affine1 {D : Set ℝ} {f : ℝ → ℝ} (hf : ConcaveOn ℝ D f) {p q : ℝ}
-    (h : ∀ l ∈ Icc (0 : ℝ) 1, p + l * q ∈ D) : ConcaveOn ℝ (Icc 0 1) (fun l => f (p + l * q)) := by
+    (h : ∀ l ∈ Set.Icc (0 : ℝ) 1, p + l * q ∈ D) : ConcaveOn ℝ (Set.Icc 0 1) (fun l => f (p + l * q)) := by
   refine ⟨convex_Icc 0 1, fun x hx y hy a b ha hb hab => ?_⟩
   have e : p + (a • x + b • y) * q = a • (p + x * q) + b • (p + y * q) := by
     simp only [smul_eq_mul]; rw [show b = 1 - a by linarith]; ring
@@ -154,9 +154,9 @@ def rateVal (π : Sx → ℝ) (u W : ℝ → ℝ) (β : ℝ) (p q p' q' : Sx →
 /-- (v) The loop value of the retention rate is concave. -/
 theorem loop_rate_concave {Du DW : Set ℝ} {π : Sx → ℝ} {u W : ℝ → ℝ} {β : ℝ} {p q p' q' : Sx → ℝ}
     (hπ : ∀ s, 0 ≤ π s) (hβ : 0 ≤ β) (hu : ConcaveOn ℝ Du u) (hW : ConcaveOn ℝ DW W)
-    (hpu : ∀ s, ∀ l ∈ Icc (0 : ℝ) 1, p s + l * q s ∈ Du)
-    (hpW : ∀ s, ∀ l ∈ Icc (0 : ℝ) 1, p' s + l * q' s ∈ DW) :
-    ConcaveOn ℝ (Icc 0 1) (rateVal π u W β p q p' q') := by
+    (hpu : ∀ s, ∀ l ∈ Set.Icc (0 : ℝ) 1, p s + l * q s ∈ Du)
+    (hpW : ∀ s, ∀ l ∈ Set.Icc (0 : ℝ) 1, p' s + l * q' s ∈ DW) :
+    ConcaveOn ℝ (Set.Icc 0 1) (rateVal π u W β p q p' q') := by
   refine ⟨convex_Icc 0 1, fun x hx y hy a b ha hb hab => ?_⟩
   simp only [smul_eq_mul, rateVal]
   rw [mul_sum, mul_sum, ← sum_add_distrib]
@@ -172,11 +172,11 @@ omit [Fintype ι] in
 /-- (v) Ideal rates exist when `u` and `W` are also continuous. -/
 theorem loop_ideals {Du DW : Set ℝ} {π : ι → Sx → ℝ} {u W : ℝ → ℝ} {β : ℝ} {p q p' q' : ι → Sx → ℝ}
     (hu : ContinuousOn u Du) (hW : ContinuousOn W DW)
-    (hpu : ∀ k s, ∀ l ∈ Icc (0 : ℝ) 1, p k s + l * q k s ∈ Du)
-    (hpW : ∀ k s, ∀ l ∈ Icc (0 : ℝ) 1, p' k s + l * q' k s ∈ DW) :
-    ∃ tk : ι → ℝ, ∀ k, tk k ∈ Icc (0 : ℝ) 1 ∧ ∀ x ∈ Icc (0 : ℝ) 1,
+    (hpu : ∀ k s, ∀ l ∈ Set.Icc (0 : ℝ) 1, p k s + l * q k s ∈ Du)
+    (hpW : ∀ k s, ∀ l ∈ Set.Icc (0 : ℝ) 1, p' k s + l * q' k s ∈ DW) :
+    ∃ tk : ι → ℝ, ∀ k, tk k ∈ Set.Icc (0 : ℝ) 1 ∧ ∀ x ∈ Set.Icc (0 : ℝ) 1,
       rateVal (π k) u W β (p k) (q k) (p' k) (q' k) x ≤ rateVal (π k) u W β (p k) (q k) (p' k) (q' k) (tk k) := by
-  have hc : ∀ k, ContinuousOn (rateVal (π k) u W β (p k) (q k) (p' k) (q' k)) (Icc 0 1) := fun k => by
+  have hc : ∀ k, ContinuousOn (rateVal (π k) u W β (p k) (q k) (p' k) (q' k)) (Set.Icc 0 1) := fun k => by
     unfold rateVal
     refine continuousOn_finsetSum _ fun s _ => ContinuousOn.mul continuousOn_const (ContinuousOn.add ?_ ?_)
     · exact hu.comp (by fun_prop) (fun l hl => hpu k s l hl)
@@ -189,23 +189,69 @@ theorem loop_ideals {Du DW : Set ℝ} {π : ι → Sx → ℝ} {u W : ℝ → �
 theorem loop_vote {Du DW : Set ℝ} {π : ι → Sx → ℝ} {u W : ℝ → ℝ} {β : ℝ} {p q p' q' : ι → Sx → ℝ}
     (hπ : ∀ k s, 0 ≤ π k s) (hβ : 0 ≤ β) (hu : ConcaveOn ℝ Du u) (hW : ConcaveOn ℝ DW W)
     (huc : ContinuousOn u Du) (hWc : ContinuousOn W DW)
-    (hpu : ∀ k s, ∀ l ∈ Icc (0 : ℝ) 1, p k s + l * q k s ∈ Du)
-    (hpW : ∀ k s, ∀ l ∈ Icc (0 : ℝ) 1, p' k s + l * q' k s ∈ DW) {w : ι → ℝ} (hw : ∀ k, 0 ≤ w k) :
-    ∃ tk : ι → ℝ, (∀ k, tk k ∈ Icc (0 : ℝ) 1) ∧
-      (∀ i, ∀ r ∈ Icc (0 : ℝ) 1,
+    (hpu : ∀ k s, ∀ l ∈ Set.Icc (0 : ℝ) 1, p k s + l * q k s ∈ Du)
+    (hpW : ∀ k s, ∀ l ∈ Set.Icc (0 : ℝ) 1, p' k s + l * q' k s ∈ DW) {w : ι → ℝ} (hw : ∀ k, 0 ≤ w k) :
+    ∃ tk : ι → ℝ, (∀ k, tk k ∈ Set.Icc (0 : ℝ) 1) ∧
+      (∀ i, ∀ r ∈ Set.Icc (0 : ℝ) 1,
         rateVal (π i) u W β (p i) (q i) (p' i) (q' i) (RetentionVote.rmed w (Function.update tk i r)) ≤
         rateVal (π i) u W β (p i) (q i) (p' i) (q' i) (RetentionVote.rmed w tk)) ∧
-      ∀ x ∈ Icc (0 : ℝ) 1, ∑ k, w k ≤ 2 * ∑ k ∈ univ.filter (fun k =>
+      ∀ x ∈ Set.Icc (0 : ℝ) 1, ∑ k, w k ≤ 2 * ∑ k ∈ Finset.univ.filter (fun k =>
         rateVal (π k) u W β (p k) (q k) (p' k) (q' k) x ≤
         rateVal (π k) u W β (p k) (q k) (p' k) (q' k) (RetentionVote.rmed w tk)), w k := by
   obtain ⟨tk, htk⟩ := loop_ideals (π := π) (β := β) huc hWc hpu hpW
-  have hV : ∀ k, ConcaveOn ℝ (Icc 0 1) (rateVal (π k) u W β (p k) (q k) (p' k) (q' k)) :=
+  have hV : ∀ k, ConcaveOn ℝ (Set.Icc 0 1) (rateVal (π k) u W β (p k) (q k) (p' k) (q' k)) :=
     fun k => loop_rate_concave (hπ k) hβ hu hW (hpu k) (hpW k)
   refine ⟨tk, fun k => (htk k).1, fun i r hr => ?_, fun x hx => ?_⟩
   · exact MedianStrategyProof.concave_strategyproof hw hV (fun k => (htk k).1) (fun k => (htk k).2) i hr
   · exact RetentionIdeal.voted_undefeated hw hV (fun k => (htk k).1) (fun k => (htk k).2) x hx
 
 end loop
+
+/-- Witness: one state (`Sx = Unit`) with probability `1`, period
+utility `u = 0`, continuation value `W x = -(x ^ 2)`, discount
+factor `β = 1 / 2`, payouts `p = q = 0` and next-period wealth
+`p' + λ q'` with `p' = 0`, `q' = 1`, so the loop value of the
+retention rate is `λ ↦ -(λ ^ 2) / 2`. `loop_rate_concave`
+applied by name gives its concavity on `[0, 1]`. -/
+theorem loop_rate_concave_witness :
+    ConcaveOn ℝ (Set.Icc 0 1)
+      (rateVal (fun _ => (1 : ℝ) : Unit → ℝ) (fun _ => (0 : ℝ) : ℝ → ℝ)
+        (fun x : ℝ => -(x ^ 2)) (1 / 2 : ℝ) (fun _ => (0 : ℝ) : Unit → ℝ)
+        (fun _ => (0 : ℝ) : Unit → ℝ) (fun _ => (0 : ℝ) : Unit → ℝ)
+        (fun _ => (1 : ℝ) : Unit → ℝ)) := by
+  have hπ : ∀ s : Unit, 0 ≤ (fun _ => (1 : ℝ) : Unit → ℝ) s :=
+    fun _ => zero_le_one
+  have hW : ConcaveOn ℝ Set.univ (fun x : ℝ => -(x ^ 2)) := by
+    refine ⟨convex_univ, fun x _ y _ a b ha hb hab => ?_⟩
+    simp only [smul_eq_mul]
+    have key : a * (-(x ^ 2)) + b * (-(y ^ 2)) =
+        -((a * x + b * y) ^ 2) - a * b * (x - y) ^ 2 := by
+      linear_combination (a * x ^ 2 + b * y ^ 2) * hab
+    have hnn : (0 : ℝ) ≤ a * b * (x - y) ^ 2 :=
+      mul_nonneg (mul_nonneg ha hb) (sq_nonneg _)
+    linarith
+  exact loop_rate_concave hπ (by norm_num) (concaveOn_const 0 convex_univ) hW
+    (fun _ _ _ => Set.mem_univ _) (fun _ _ _ => Set.mem_univ _)
+
+/-- NEGATIVE: the same one-state model (probability `1`, `u = 0`,
+`W x = -(x ^ 2)`, `p = q = p' = 0`, `q' = 1` retained) with
+discount factor `β = -1`, dropping the named hypothesis
+`hβ : 0 ≤ β` of `loop_rate_concave`: the loop value is then
+`λ ↦ λ ^ 2`, which is not concave on `[0, 1]`, since at the
+midpoint `1 / 2` concavity would require `1 / 2 ≤ 1 / 4`. -/
+theorem loop_rate_concave_without_discount_NEGATIVE :
+    ¬ ConcaveOn ℝ (Set.Icc 0 1)
+      (rateVal (fun _ => (1 : ℝ) : Unit → ℝ) (fun _ => (0 : ℝ) : ℝ → ℝ)
+        (fun x : ℝ => -(x ^ 2)) (-1 : ℝ) (fun _ => (0 : ℝ) : Unit → ℝ)
+        (fun _ => (0 : ℝ) : Unit → ℝ) (fun _ => (0 : ℝ) : Unit → ℝ)
+        (fun _ => (1 : ℝ) : Unit → ℝ)) := by
+  intro hconc
+  have h := hconc.2 (show (0 : ℝ) ∈ Set.Icc (0 : ℝ) 1 from ⟨le_rfl, zero_le_one⟩)
+    (show (1 : ℝ) ∈ Set.Icc (0 : ℝ) 1 from ⟨zero_le_one, le_rfl⟩)
+    (show (0 : ℝ) ≤ 1 / 2 by norm_num) (show (0 : ℝ) ≤ 1 / 2 by norm_num)
+    (by norm_num : (1 / 2 : ℝ) + 1 / 2 = 1)
+  simp only [smul_eq_mul, rateVal, Finset.univ_unique, Finset.sum_singleton] at h
+  norm_num at h
 
 end BellmanConcave
 
@@ -215,3 +261,5 @@ end
 #print axioms BellmanConcave.bellman_concave
 #print axioms BellmanConcave.value_concave
 #print axioms BellmanConcave.loop_vote
+#print axioms BellmanConcave.loop_rate_concave_witness
+#print axioms BellmanConcave.loop_rate_concave_without_discount_NEGATIVE

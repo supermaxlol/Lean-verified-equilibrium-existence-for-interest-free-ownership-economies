@@ -1,8 +1,8 @@
 # Stage 1134: EnergySupplyInvestment (energy supply chosen by producers)
 
-File: [`formal/EnergySupplyInvestment.lean`](../../formal/EnergySupplyInvestment.lean) (6 audited declarations; imports `ComputeDemandClearing`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/EnergySupplyInvestment.lean`](../../formal/EnergySupplyInvestment.lean) (8 audited declarations; imports `ComputeDemandClearing`). The witness/NEGATIVE backfill below is not compiled in this round and has no CI verdict in evidence.
 
-Status: **PARTIAL**. Energy supply investment restrictions remain.
+Status: **PARTIAL**. Energy and compute prices are derived. Cooling and network are still priced as given inputs in `v` (Stage 1135). One fuel price, one technology.
 
 **Results.**
 
@@ -12,6 +12,7 @@ Status: **PARTIAL**. Energy supply investment restrictions remain.
 * `energy_owners_earn_patience`: owners of generation earn exactly `ρ` on it.
 * `energy_scarce`: with generation fixed at `G` and `eM > (u + v + ef)G`, energy clears at `pE = M/G - (u + v)/e > f` with all capacity used; compute output is `G/e`. `generation_pays_iff`: adding generation then pays exactly when that price beats `uE + f`.
 * `extra_hardware_idle` (NEGATIVE): when energy binds, hardware beyond `G/e` adds no output and strictly lowers owners' value when it costs anything. Investing in an input that does not bind has no return.
+* `two_markets_witness`: witness applying `two_markets` by name at `e = 1`, `M = 12`, `u = 3`, `v = 1`, `uE = 1`, `f = 1`, so `pE = 2`, `p = 6`, `Q = 2`, `E = 2`; `two_markets_NEGATIVE_dropping_hc` (NEGATIVE) is the same model with `uE = -3`, dropping the single named hypothesis `hc : 0 < uE + f`: the price and quantity equations still hold at `pE = -2`, `p = 2`, `Q = 6`, `E = 6`, yet the energy market does not clear with profit-maximising producers, so the equivalence fails. Backfill pair not compiled in this round; no CI verdict in evidence.
 
 **Built on.** Stage 1133 (`LongRunEq`, `long_run_iff`, `owners_earn_patience`), Stage 1125 (`value`, `hardware_optimal`), Stage 1126 (`cashFlow`, `owner_return`), Stage 1073 (replacement in the holding cost).
 

@@ -1,1 +1,3 @@
 'SingleIssueUnique.path_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleIssueUnique.eq_unique_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleIssueUnique.eq_unique_without_unique_issue_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

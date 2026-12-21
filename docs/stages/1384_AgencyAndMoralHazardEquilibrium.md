@@ -168,10 +168,13 @@ restatements matching sources exactly (especially
 `EffortContract.first_best_gap`'s bound variable and
 `MoralHazard.ps_ic_iff`'s share function); `norm_num`
 over the witness definitions; import weight of
-`EffortContract`. Audit: 1052 lines, 47 declarations,
-47 qualified `#print axioms`, fields one per line,
+`EffortContract`. Audit: 49 declarations,
+49 qualified `#print axioms` (includes `headline_witness`,
+`headline_NEGATIVE`), fields one per line,
 clean token audit (no sorry/admit, no lambda variable,
 no tool mentions).
 
 Fix note. `headline_witness` applies `agency_moral_hazard_equilibrium` at the witness problem. `headline_NEGATIVE` drops the threshold hypothesis. Status stays PARTIAL. OPEN: competing principals.
 Composition OPEN: `cited_agency_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.
+
+Backfill check (plain read, not compiled in this round): `headline_witness`/`headline_NEGATIVE` pair already present in formal; witness applies `agency_moral_hazard_equilibrium` by name at `witnessProblem`, NEGATIVE drops the named threshold hypothesis `thresholdShare ≤ 1` (effort cost `100`, same witness model, incentive compatibility fails). No formal edit needed. Label remains PARTIAL, not upgraded.

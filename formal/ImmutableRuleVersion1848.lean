@@ -34,7 +34,7 @@ Stage 1828 `modular_composition_canonical`, Stage 1825
 
 **Status: PARTIAL.** Append-only preservation proved in-model;
 storage integrity, signing and who may append are supplied or Stage
-1849, not established. Counts 0/2/10 unchanged. No publish/merge/push.
+1849, not established. Counts 0/2/10 unchanged.
 -/
 
 namespace InstitutionalAccessControl

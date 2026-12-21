@@ -5,3 +5,5 @@
 'DividendHours.labour_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DividendHours.output_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DividendHours.dividend_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DividendHours.witness_dividend_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DividendHours.dividend_equilibrium_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

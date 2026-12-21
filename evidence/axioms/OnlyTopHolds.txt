@@ -1,3 +1,5 @@
 'OnlyTopHolds.impatient_saves_nothing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OnlyTopHolds.holders_are_top' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OnlyTopHolds.several_savers_tied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnlyTopHolds.witness_holders_are_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnlyTopHolds.impatient_saves_nothing_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

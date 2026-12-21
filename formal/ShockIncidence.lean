@@ -117,9 +117,11 @@ revenues `![0, 10]`, debt face `5`: the equal-value ownership share exists
 and is exactly `1 / 2`. -/
 theorem witness_equal_value :
     ∃ α : ℝ, 0 ≤ α ∧ α ≤ 1 ∧ α = 1 / 2 := by
-  obtain ⟨α, h0, h1, hα⟩ := equal_value (π := ![1 / 2, 1 / 2]) (R := ![0, 10])
-    (D := 5) (fun s => by fin_cases s <;> norm_num)
-    (fun s => by fin_cases s <;> norm_num) (by norm_num)
+  obtain ⟨α, h0, h1, hα⟩ := equal_value
+    (π := (![(1 / 2 : ℝ), 1 / 2] : Fin 2 → ℝ))
+    (R := (![(0 : ℝ), 10] : Fin 2 → ℝ)) (D := (5 : ℝ))
+    (fun (s : Fin 2) => by fin_cases s <;> norm_num)
+    (fun (s : Fin 2) => by fin_cases s <;> norm_num) (by norm_num)
     (by norm_num [E, Fin.sum_univ_two])
   refine ⟨α, h0, h1, ?_⟩
   norm_num [E, Fin.sum_univ_two] at hα
@@ -128,8 +130,11 @@ theorem witness_equal_value :
 /-- Connect NEGATIVE (Stage 807): dropping the named hypothesis `hα1`
 (`α ≤ 1`) in the same model breaks `own_shortfall_zero`: an ownership claim
 of `2 * 10` against revenue `10` has shortfall `10`, not `0`. -/
-theorem own_shortfall_zero_NEGATIVE : ¬ shortfall (2 * 10) 10 = 0 := by
-  norm_num [shortfall]
+theorem own_shortfall_zero_NEGATIVE :
+    ¬ ∀ α r : ℝ, 0 ≤ r → shortfall (α * r) r = 0 := by
+  intro h
+  have h1 := h 2 10 (by norm_num)
+  norm_num [shortfall] at h1
 
 end ShockIncidence
 #print axioms ShockIncidence.witness_equal_value

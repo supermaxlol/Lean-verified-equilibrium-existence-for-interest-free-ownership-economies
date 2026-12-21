@@ -1,5 +1,7 @@
 # Stage 1322: Economically admissible domain
 
+File: [`formal/EconomicallyAdmissibleDomain.lean`](../../formal/EconomicallyAdmissibleDomain.lean) (26 audited declarations, matching 26 `#print axioms` lines; imports `CanonicalEconomicState`, `InvariantDomainAndTruncation`, `EndogenousFiniteHorizonExistence`). Label: **PARTIAL**, aligned with the formal header; not upgraded. The witness/NEGATIVE pair was already present, so no formal change was made in this backfill round; not compiled in this round and no CI verdict in evidence.
+
 **Status: PARTIAL.** Milestone 2 of the closure programme
 (1322--1326) opens. Stage 1238 defined feasible states at a
 supplied truncation (stock caps, price box); Stage 1254 defined
@@ -9,8 +11,7 @@ state, genuine economic and institutional constraints from
 truncation artefacts. This stage makes that separation, proves
 the invariant domain is exactly the admissible domain plus two
 caps, and keeps feasible, admissible and viable distinct: no
-feasible state is forced to be viable. Integrated in v2.32, compiled in the library;
-CI compiles the integrated library.
+feasible state is forced to be viable. Not compiled in this backfill round; no CI verdict in evidence for this note alignment.
 
 ## The domain
 
@@ -125,8 +126,8 @@ primitives; any number about a real economy.
 
 Label before and after: PARTIAL.
 
-Witness. `admissible_implies_feasible_witness` applies the feasibility theorem at the concrete admissible state.
+Witness. `admissible_implies_feasible_witness` applies `admissible_implies_feasible` by name at the concrete admissible state and truncation caps `⟨2, 2, 0, 2⟩`, with unit goods stock and distinct claims `3 / 2` and `5 / 2`.
 
-NEGATIVE. `witness_not_kernel_viable` and `admissible_claims_uncapped` are concrete negatives.
+NEGATIVE. Four NEGATIVE theorems are present: `admissible_not_viable_decay`, `admissible_not_kernel_above_stock`, `witness_not_kernel_viable` (the same witness state, dropping the named floor-at-or-below-stock / reserve-cover hypothesis: floor `2` above compute stock `1`), and `admissible_claims_uncapped` (no supplied claims cap).
 
 OPEN remainder. Admissibility does not give viability or compactness.

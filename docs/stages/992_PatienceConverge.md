@@ -1,6 +1,8 @@
 # Stage 992: PatienceConverge (households that save by patience: the share path converges, ordered by patience)
 
-File: [`formal/PatienceConverge.lean`](../../formal/PatienceConverge.lean) (6 audited declarations; imports Mathlib, `ManySaverConverge`, `ManySaverOrder`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx). Label: **PROVED** for the claims above.
+Status: PROVED
+
+File: [`formal/PatienceConverge.lean`](../../formal/PatienceConverge.lean) (8 audited declarations; imports Mathlib, `ManySaverConverge`, `ManySaverOrder`). Not compiled in this backfill round; no CI verdict in evidence.
 
 Stage 885 showed that a log saver with patience `β_i` carries the fraction `β_i` of its total
 wealth into the next date, and it put that rule on one path with issuance: the joint path
@@ -33,3 +35,17 @@ depends on returns, is not covered.
 
 Stages 988 (`ManySaverConverge`) and 970 (`ManySaverOrder`), both imported, Stage 885
 (`GrantSaving`), Stage 909 (`ConstrainedShares`) and Stages 984 to 990.
+
+## Backfill audit
+
+Witness: `joint_converges_witness` applies `joint_converges` by name
+at two households with patience `![2, 1]`, `γ = 1`, `λ = 0`: a unique
+stationary split reached from every starting split. NEGATIVE:
+`joint_converges_NEGATIVE` drops the named hypothesis `hl1`
+(`lam < 1`) in the same model with `λ = 1`; the joint path stays at
+its starting split, so no one split is reached from both `![1, 0]`
+and `![0, 1]`, and the conclusion fails.
+Label: the formal header carries no explicit status label, so the note
+label PROVED is retained and flagged as unmatched in the header, not
+upgraded. Not compiled in this backfill round; no CI verdict in
+evidence.

@@ -88,6 +88,15 @@ the double-count impossibility.
   next date's capital. Claims booked on installed hardware overstate
   assets by `q` times degraded stock; claims booked on dispatched
   hardware understate by `q` times idle stock.
+* `reconciles_iff_decomposition_witness`: the headline
+  `reconciles_iff_decomposition` applied by name to a one-operator register
+  (installed `10`, serviceable `8`, dispatched `6`, additions `2`, retired
+  `1`, resold `0`, wear `1`, retired units `2`, resold units `0`, constant
+  in date) against `Kc = 8`, `I = 2`, `δc = 1 / 4` at date `0`.
+* `reconciles_iff_decomposition_NEGATIVE_dropping_hI` (NEGATIVE): the same
+  register, `Kc` and `δc`, but `I = 5`, dropping only the named hypothesis
+  `hI : ∑ j, r.additions j t = I t`; validity and `hK` hold and the
+  decomposition side is true, yet the reconciliation equivalence fails.
 
 **Built on.** Stage 1147 (`Kc`, `inv`, `δc`, `spending_split`,
 `stock_flow`, `outflow_decomposition`), Stage 1126 (`cashFlow`,
@@ -416,6 +425,94 @@ theorem no_double_count (hr : r.Valid) (q : ℝ) (t : ℕ)
     unfold Register.Kreg
     ring
 
+/-- **Non-vacuity witness for `reconciles_iff_decomposition`.** One operator,
+constant in date: installed `10`, serviceable `8`, dispatched `6`,
+additions `2`, retired `1`, resold `0`, wear `1`, retired units `2`, resold
+units `0`. Against `Kc = 8`, `I = 2`, `δc = 1 / 4` at date `0` the register
+is valid, matches `Kc`, additions aggregate to `I`, and the headline
+equivalence holds with both sides true. -/
+theorem reconciles_iff_decomposition_witness :
+    ∃ r : Register Unit, r.Valid ∧ r.Kreg 0 = 8 ∧
+      (∑ j, r.additions j 0) = 2 ∧
+      (r.Kreg 1 = (1 - 1 / 4) * 8 + 2 ↔
+        (1 / 4 : ℝ) * 8 = (∑ j, r.wear j 0) + (∑ j, r.retired j 0)
+          + (∑ j, r.resold j 0)) ∧
+      r.Kreg 1 = 8 ∧
+      (1 / 4 : ℝ) * 8 = (∑ j, r.wear j 0) + (∑ j, r.retired j 0)
+        + (∑ j, r.resold j 0) := by
+  set r : Register Unit := ⟨fun (_ : Unit) (_ : ℕ) => (10 : ℝ),
+    fun (_ : Unit) (_ : ℕ) => (8 : ℝ), fun (_ : Unit) (_ : ℕ) => (6 : ℝ),
+    fun (_ : Unit) (_ : ℕ) => (2 : ℝ), fun (_ : Unit) (_ : ℕ) => (1 : ℝ),
+    fun (_ : Unit) (_ : ℕ) => (0 : ℝ), fun (_ : Unit) (_ : ℕ) => (1 : ℝ),
+    fun (_ : Unit) (_ : ℕ) => (2 : ℝ), fun (_ : Unit) (_ : ℕ) => (0 : ℝ)⟩
+    with hr_def
+  have hr : r.Valid := by
+    rw [hr_def]
+    refine ⟨fun j t => by
+        show (0 : ℝ) ≤ 10 ∧ (0 : ℝ) ≤ 8 ∧ (0 : ℝ) ≤ 6 ∧ (0 : ℝ) ≤ 2 ∧
+          (0 : ℝ) ≤ 1 ∧ (0 : ℝ) ≤ 0 ∧ (0 : ℝ) ≤ 1 ∧ (0 : ℝ) ≤ 2 ∧
+          (0 : ℝ) ≤ 0
+        norm_num,
+      fun j t => by
+        show (6 : ℝ) ≤ 8 ∧ (8 : ℝ) ≤ 10
+        norm_num,
+      fun j t => by
+        show (1 : ℝ) ≤ 2 ∧ (0 : ℝ) ≤ 0
+        norm_num,
+      fun j t => by
+        show (8 : ℝ) = 8 - 1 - 1 - 0 + 2
+        norm_num,
+      fun j t => by
+        show (10 : ℝ) = 10 + 2 - 2 - 0
+        norm_num⟩
+  have hKreg0 : r.Kreg 0 = 8 := by
+    rw [hr_def]
+    simp [Register.Kreg]
+  have hadd : (∑ j, r.additions j 0) = 2 := by
+    rw [hr_def]
+    simp
+  have hKreg1 : r.Kreg 1 = 8 := by
+    rw [hr_def]
+    simp [Register.Kreg]
+  have hwear : (∑ j, r.wear j 0) = 1 := by
+    rw [hr_def]
+    simp
+  have hretired : (∑ j, r.retired j 0) = 1 := by
+    rw [hr_def]
+    simp
+  have hresold : (∑ j, r.resold j 0) = 0 := by
+    rw [hr_def]
+    simp
+  have hdec : (1 / 4 : ℝ) * 8 = (∑ j, r.wear j 0) + (∑ j, r.retired j 0)
+      + (∑ j, r.resold j 0) := by
+    linarith [hwear, hretired, hresold]
+  have hiff := reconciles_iff_decomposition (J := Unit) (r := r)
+    (Kc := fun _ : ℕ => (8 : ℝ)) (I := fun _ : ℕ => (2 : ℝ))
+    (δc := fun _ : ℕ => (1 / 4 : ℝ)) hr 0 hKreg0 hadd
+  exact ⟨r, hr, hKreg0, hadd, hiff, hKreg1, hdec⟩
+
+/-- **NEGATIVE: `reconciles_iff_decomposition` needs `hI`.** The same register
+as `reconciles_iff_decomposition_witness`, with the same `Kc = 8` and
+`δc = 1 / 4`, but investment `I = 5`: only the named hypothesis
+`hI : ∑ j, r.additions j t = I t` fails (additions aggregate to `2`);
+validity `hr` and `hK` hold and the decomposition side is true, yet the
+reconciliation equivalence fails. -/
+theorem reconciles_iff_decomposition_NEGATIVE_dropping_hI :
+    ∃ r : Register Unit, r.Valid ∧ r.Kreg 0 = 8 ∧
+      ¬ (∑ j, r.additions j 0) = 5 ∧
+      ¬ (r.Kreg 1 = (1 - 1 / 4) * 8 + 5 ↔
+        (1 / 4 : ℝ) * 8 = (∑ j, r.wear j 0) + (∑ j, r.retired j 0)
+          + (∑ j, r.resold j 0)) := by
+  obtain ⟨r, hr, hKreg0, hadd, _hiff, hKreg1, hdec⟩ :=
+    reconciles_iff_decomposition_witness
+  refine ⟨r, hr, hKreg0, ?_, ?_⟩
+  · rw [hadd]
+    norm_num
+  · intro h
+    have hL := h.mpr hdec
+    rw [hKreg1] at hL
+    norm_num at hL
+
 end ComputeAssetRegister
 
 #print axioms ComputeAssetRegister.aggregate_transition
@@ -430,3 +527,5 @@ end ComputeAssetRegister
 #print axioms ComputeAssetRegister.resale_proceeds_and_loss
 #print axioms ComputeAssetRegister.scrapped_units_must_retire
 #print axioms ComputeAssetRegister.no_double_count
+#print axioms ComputeAssetRegister.reconciles_iff_decomposition_witness
+#print axioms ComputeAssetRegister.reconciles_iff_decomposition_NEGATIVE_dropping_hI

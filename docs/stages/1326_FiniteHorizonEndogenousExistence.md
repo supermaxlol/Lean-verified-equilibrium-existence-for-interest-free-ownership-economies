@@ -7,7 +7,7 @@ the viability kernel is characterised from the landed primitives,
 finite-horizon existence from the kernel is unconditional in the
 Stage 1255/1256 regime, and the one remaining hypothesis for a
 coherent infinite path is named as the Stage 1324 interface.
-Integrated in v2.32, compiled in the library; CI compiles the integrated library.
+Not compiled in this round; CI compiles the integrated library.
 
 ## The characterised kernel
 
@@ -127,7 +127,11 @@ economy.
 
 ## Priority 1 and 3 audit
 
-Label before and after: PARTIAL.
+Label before and after: PARTIAL (formal header and this note agree).
+Declarations: 22, each with qualified `#print axioms`.
+Flag: the formal module header still carries a stale compiled
+claim; this note does not repeat it and no compile was run in
+this round.
 
 Witness. `finite_existence_from_kernel_witness` applies the headline at horizons `2` and `3` from the same kernel state.
 

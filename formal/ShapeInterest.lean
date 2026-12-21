@@ -149,6 +149,62 @@ theorem zero_premium_dominates {π πH πL y : S → ℝ} (hπ : ∀ s, 0 ≤ π
       lender π y c D - lender π y c D0 ≤ resid π y D0 - resid π y D :=
   ⟨h0, surplus_anti hπ hc h, resid_anti hπ h, gain_anti hF h, lender_gain_le_loss hπ hc h⟩
 
+/-- Non-vacuity witness for `zero_premium_dominates`: two states with outputs
+`1` and `3`, equal probabilities under both effort distributions (so FOSD holds
+with equality), verification cost `1 / 10`, break-even face `D0 = 1` returning
+principal `I = 1`, and premium face `D = 2`. Every hypothesis is checked and
+the capstone is applied to these objects. -/
+theorem zero_premium_dominates_witness :
+    ∃ (π πH πL y : Fin 2 → ℝ) (c I D0 D : ℝ),
+      (∀ s, 0 ≤ π s) ∧ FOSD πH πL y ∧ 0 ≤ c ∧ I ≤ lender π y c D0 ∧ D0 ≤ D ∧
+      (I ≤ lender π y c D0 ∧
+        surplus π y c D ≤ surplus π y c D0 ∧
+        resid π y D ≤ resid π y D0 ∧
+        gain πH πL y D ≤ gain πH πL y D0 ∧
+        lender π y c D - lender π y c D0 ≤ resid π y D0 - resid π y D) := by
+  have hπ : ∀ s, 0 ≤ (![1 / 2, 1 / 2] : Fin 2 → ℝ) s := by
+    intro s
+    fin_cases s <;> norm_num
+  have hF : FOSD (![1 / 2, 1 / 2] : Fin 2 → ℝ) (![1 / 2, 1 / 2] : Fin 2 → ℝ)
+      (![1, 3] : Fin 2 → ℝ) := by
+    intro g _
+    exact le_rfl
+  have hI : (1 : ℝ) ≤ lender (![1 / 2, 1 / 2] : Fin 2 → ℝ) (![1, 3] : Fin 2 → ℝ)
+      (1 / 10) 1 := by
+    norm_num [lender, E, vprob, Fin.sum_univ_two]
+  exact ⟨![1 / 2, 1 / 2], ![1 / 2, 1 / 2], ![1 / 2, 1 / 2], ![1, 3], 1 / 10, 1, 1, 2,
+    hπ, hF, by norm_num, hI, by norm_num,
+    zero_premium_dominates hπ hF (by norm_num) hI (by norm_num)⟩
+
+/-- NEGATIVE for `zero_premium_dominates`, dropping the premium order
+`h : D0 ≤ D` on the same two-state model: at face `D = 0`, below the
+break-even face `D0 = 1`, the borrower's residual is `2`, strictly above the
+residual `1` at `D0`, so the capstone conclusion fails. All other hypotheses
+still hold. -/
+theorem zero_premium_dominates_without_premium_order_NEGATIVE :
+    ∃ (π πH πL y : Fin 2 → ℝ) (c I D0 D : ℝ),
+      (∀ s, 0 ≤ π s) ∧ FOSD πH πL y ∧ 0 ≤ c ∧ I ≤ lender π y c D0 ∧ ¬ D0 ≤ D ∧
+      ¬ (I ≤ lender π y c D0 ∧
+        surplus π y c D ≤ surplus π y c D0 ∧
+        resid π y D ≤ resid π y D0 ∧
+        gain πH πL y D ≤ gain πH πL y D0 ∧
+        lender π y c D - lender π y c D0 ≤ resid π y D0 - resid π y D) := by
+  have hπ : ∀ s, 0 ≤ (![1 / 2, 1 / 2] : Fin 2 → ℝ) s := by
+    intro s
+    fin_cases s <;> norm_num
+  have hF : FOSD (![1 / 2, 1 / 2] : Fin 2 → ℝ) (![1 / 2, 1 / 2] : Fin 2 → ℝ)
+      (![1, 3] : Fin 2 → ℝ) := by
+    intro g _
+    exact le_rfl
+  have hI : (1 : ℝ) ≤ lender (![1 / 2, 1 / 2] : Fin 2 → ℝ) (![1, 3] : Fin 2 → ℝ)
+      (1 / 10) 1 := by
+    norm_num [lender, E, vprob, Fin.sum_univ_two]
+  refine ⟨![1 / 2, 1 / 2], ![1 / 2, 1 / 2], ![1 / 2, 1 / 2], ![1, 3], 1 / 10, 1, 1, 0,
+    hπ, hF, by norm_num, hI, by norm_num, ?_⟩
+  intro hcon
+  have hres := hcon.2.2.1
+  norm_num [resid, E, Fin.sum_univ_two] at hres
+
 end ShapeInterest
 
 #print axioms ShapeInterest.surplus_split
@@ -164,3 +220,5 @@ end ShapeInterest
 #print axioms ShapeInterest.premium_transfer
 #print axioms ShapeInterest.lender_gain_le_loss
 #print axioms ShapeInterest.zero_premium_dominates
+#print axioms ShapeInterest.zero_premium_dominates_witness
+#print axioms ShapeInterest.zero_premium_dominates_without_premium_order_NEGATIVE

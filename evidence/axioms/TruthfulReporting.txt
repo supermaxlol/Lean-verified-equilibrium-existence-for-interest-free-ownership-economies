@@ -4,3 +4,9 @@
 'TruthfulReporting.truthful_541' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TruthfulReporting.challenge_549' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TruthfulReporting.coalition_553' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TruthfulReporting.quadratic_truthful_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TruthfulReporting.quadratic_truthful_composition_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TruthfulReporting.slash_truthful_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TruthfulReporting.quadratic_truthful_composition_NEGATIVE_dropping_hk2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

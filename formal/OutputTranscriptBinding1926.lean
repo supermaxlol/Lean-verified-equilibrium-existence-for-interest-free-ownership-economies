@@ -17,8 +17,8 @@ is detectable. Multi-token autoregressive transcripts, streaming
 and partial-output semantics are OPEN; one greedy token with a step
 count is the in-model case.
 
-**Status: PARTIAL.** Counts 0/2/10 unchanged. No repo edit, push,
-merge, CI or publish.
+**Status: PARTIAL.** Counts 0/2/10 unchanged. Merged to main;
+not a tagged release.
 -/
 
 namespace VerifiableAI
@@ -47,7 +47,7 @@ def canonicalTranscript : OutputTranscript :=
 /-- Headline (PARTIAL as a stage): the canonical transcript opens
 its commitment, its token is exactly the executed output of
 Stage 1924/1925, and a tampered token or step count fails. -/
-theorem outputTranscriptBinding1926_PARTIAL :
+theorem outputTranscriptBinding1926_canonical_check_PARTIAL :
     verifyTranscriptOpening (transcriptCommitment canonicalTranscript)
         canonicalTranscript = true ∧
     canonicalTranscript.tokens =
@@ -89,7 +89,7 @@ theorem transcript_not_supplied_hollow :
       transcriptCommitment { canonicalTranscript with steps := 9 } := by
   decide
 
-#print axioms VerifiableAI.outputTranscriptBinding1926_PARTIAL
+#print axioms VerifiableAI.outputTranscriptBinding1926_canonical_check_PARTIAL
 #print axioms VerifiableAI.transcript_binding_drop_NEGATIVE
 #print axioms VerifiableAI.witness_1926
 

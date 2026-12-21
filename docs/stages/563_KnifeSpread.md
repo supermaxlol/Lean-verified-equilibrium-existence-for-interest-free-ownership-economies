@@ -15,3 +15,5 @@ periods:
 
 Status: PROVED. Still OPEN: whether, path by path, the ratio returns infinitely often (recurrence of a mean-zero random
 walk), which would mean both households keep coming back. Mathlib does not yet provide this.
+
+Witness/NEGATIVE backfill: `spread_unbounded_witness` applies the headline to fair-coin coordinate states with one-period log ratio `![-1, 1]` of variance `1` (computed): some horizon has variance above `10`. `variance_grows_NEGATIVE` drops independence (`hind`) with perfectly correlated states: measurability and identical distribution hold, but two-period variance is `4`, not `2`. Label unchanged: PROVED; pathwise recurrence OPEN as above.

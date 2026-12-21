@@ -907,6 +907,56 @@ theorem integrated_date_budgets_inefficient
 
 end EfficiencyBoundary
 
+
+/-- Witness (Stage 847): `integrated_dynamic_path` applied by name to the
+constant sequence of `ineffEconomy` economies, with physical storage
+`storeCarry false true () (1 / 2)` and ownership-inheritance weight
+`μ = 1 / 2`, exporting the full infinite-horizon integrated path conclusion
+(the strong-funding proof used in `withState` is exported existentially). -/
+theorem integrated_dynamic_path_witness :
+    ∃ (st : ℕ → DynState Bool Unit Bool Unit)
+      (z : ℕ → EqTuple Bool Unit Unit Bool Unit),
+      (st 0).k = 0 ∧ (st 0).θ = ineffEconomy.θ₀ ∧
+      (∀ (t : ℕ), ∃ hStrong : ∀ (i : Bool) (g : Unit), ∑ j, ineffEconomy.c₀ j g <
+          ineffEconomy.ω i (ineffEconomy.d₀, g),
+        IsIntegratedEq (withState ineffEconomy hStrong (st t)) (z t)) ∧
+      (∀ (t : ℕ) (i : Bool), (st (t + 1)).k i =
+        storeCarry false true () (1 / 2) ((z t).2.1 i)) ∧
+      (∀ (t : ℕ) (i : Bool) (j : Unit), (st (t + 1)).θ i j
+        = (1 - 1 / 2) * (st t).θ i j +
+          (1 / 2) * θEnd (st t).θ (z t).2.2.1 (z t).2.2.2.2 i j) := by
+  have hss : ∀ (t : ℕ), SQC ((fun _ : ℕ => ineffEconomy) t) := by
+    intro _t i x x' h s hs0 _hs1
+    have hlin : ineffEconomy.U i ((1 - s) • x + s • x')
+        = (1 - s) * ineffEconomy.U i x + s * ineffEconomy.U i x' := by
+      show ineffU i ((1 - s) • x + s • x')
+        = (1 - s) * ineffU i x + s * ineffU i x'
+      cases i with
+      | false =>
+        simp only [ineffU, Bool.false_eq_true, ite_false, Pi.add_apply,
+          Pi.smul_apply, smul_eq_mul]
+        ring
+      | true =>
+        simp only [ineffU, ite_true, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+        ring
+    rw [hlin]
+    have hpos : (0 : ℝ) < s * (ineffEconomy.U i x' - ineffEconomy.U i x) :=
+      mul_pos hs0 (sub_pos.2 h)
+    linarith
+  have hStrong : ∀ (t : ℕ) (i : Bool) (g : Unit), ∑ j, ineffEconomy.c₀ j g <
+      ineffEconomy.ω i (ineffEconomy.d₀, g) := by
+    intro _t i _g
+    cases i with
+    | false => simp [ineffEconomy]
+    | true => simp [ineffEconomy]
+  have hΛ : ∀ x : Bool × Unit → ℝ, (∀ s, 0 ≤ x s) → ∀ s,
+      0 ≤ storeCarry false true () (1 / 2) x s :=
+    fun x hx s => storeCarry_nonneg false true () (by norm_num) x hx s
+  obtain ⟨st, z, h0k, h0θ, heq, hcarry, hθ⟩ :=
+    integrated_dynamic_path (fun _ : ℕ => ineffEconomy) hss hStrong
+      (storeCarry false true () (1 / 2)) hΛ (1 / 2) (by norm_num) (by norm_num)
+  exact ⟨st, z, h0k, h0θ, fun t => ⟨hStrong t, heq t⟩, hcarry, hθ⟩
+
 end DynamicIntegratedEconomy
 
 #print axioms DynamicIntegratedEconomy.spread_finset
@@ -917,3 +967,4 @@ end DynamicIntegratedEconomy
 #print axioms DynamicIntegratedEconomy.integrated_dynamic_path
 #print axioms DynamicIntegratedEconomy.integrated_first_welfare
 #print axioms DynamicIntegratedEconomy.integrated_date_budgets_inefficient
+#print axioms DynamicIntegratedEconomy.integrated_dynamic_path_witness

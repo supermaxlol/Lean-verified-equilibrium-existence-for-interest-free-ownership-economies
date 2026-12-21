@@ -13,7 +13,9 @@
 'ViabilityAndDomainBounds.ViableBoundsForever' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ViabilityAndDomainBounds.capacity_step_dated' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ViabilityAndDomainBounds.viableBounds_iff_viable' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ViabilityAndDomainBounds.supplied_path_bounds_iff_cumulative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ViabilityAndDomainBounds.supplied_path_bounds_iff_cumulative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'ViabilityAndDomainBounds.viableBoundsForever_iff_cumulative' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ViabilityAndDomainBounds.opening_cash_exact_forever' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ViabilityAndDomainBounds.governance_cost_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -28,3 +30,6 @@
 'ViabilityAndDomainBounds.witnessBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ViabilityAndDomainBounds.witnessPath' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ViabilityAndDomainBounds.witness_viableBounds_and_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ViabilityAndDomainBounds.viableBoundsForever_iff_cumulative_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

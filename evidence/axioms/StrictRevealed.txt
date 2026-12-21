@@ -3,3 +3,5 @@
 'StrictRevealed.strict_qc' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StrictRevealed.strict_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StrictRevealed.continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictRevealed.strict_mono_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictRevealed.strict_mono_hsl_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

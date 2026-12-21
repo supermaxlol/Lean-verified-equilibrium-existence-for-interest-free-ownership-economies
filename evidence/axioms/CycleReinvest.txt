@@ -3,3 +3,5 @@
 'CycleReinvest.floorPrice_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CycleReinvest.reinvestment_forms' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CycleReinvest.cycle_reinvests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleReinvest.witness_cycle_reinvests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleReinvest.cycle_reinvests_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

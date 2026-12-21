@@ -10,3 +10,6 @@
 'EvidenceAdmission.certified_not_true_428' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EvidenceAdmission.witness_honest_quorum_true' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EvidenceAdmission.honest_quorum_true_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceAdmission.admits_certified_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceAdmission.admits_certified_composition_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceAdmission.admits_certified_composition_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

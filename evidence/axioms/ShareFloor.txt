@@ -4,3 +4,5 @@
 'ShareFloor.share_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ShareFloor.share_floor_prim' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ShareFloor.floor_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShareFloor.after_ge_own_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShareFloor.after_ge_own_without_nonneg_rate_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

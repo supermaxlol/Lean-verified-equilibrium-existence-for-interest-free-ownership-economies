@@ -61,9 +61,30 @@ theorem total_falls_rho (hw : 0 < w) (hφ : 0 < φ) (Lw : ℝ) (hLw : 0 ≤ Lw) 
   exact div_le_div_of_nonneg_left (mul_nonneg hw.le h0) hd
     (by nlinarith [mul_le_mul_of_nonneg_left h hφ.le])
 
+/-- Concrete witness. Wage one, capital income per unit of labour one and
+leisure weight one: raising worker labour from `0` to `1 / 2` strictly
+lowers the holder's hours, by `hours_fall`. -/
+theorem hours_fall_witness :
+    Lstar 1 1 1 (1 / 2) - 1 / 2 < Lstar 1 1 1 0 - 0 :=
+  hours_fall (w := 1) (ρ := 1) (φ := 1) (by norm_num) (by norm_num)
+    (by norm_num) 0 (1 / 2) (by norm_num)
+
+/-- NEGATIVE. Drop the named hypothesis `hρ` (`0 < ρ`) in `hours_fall`.
+At the same wage, leisure weight and worker labour values, but with
+`ρ = 0`, the holder's hours are `1 / 2` in both cases, so the strict
+fall fails. -/
+theorem hours_fall_NEGATIVE :
+    ¬ ∀ w ρ φ Lw Lw' : ℝ, 0 < w → 0 < φ → Lw < Lw' →
+      HolderFixedPoint.Lstar w ρ φ Lw' - Lw' < HolderFixedPoint.Lstar w ρ φ Lw - Lw := by
+  intro h
+  have h1 := h 1 0 1 0 (1 / 2) (by norm_num) (by norm_num) (by norm_num)
+  norm_num [HolderFixedPoint.Lstar] at h1
+
 end HolderHoursResponse
 
 #print axioms HolderHoursResponse.hours_formula
 #print axioms HolderHoursResponse.hours_fall
 #print axioms HolderHoursResponse.total_rises
 #print axioms HolderHoursResponse.total_falls_rho
+#print axioms HolderHoursResponse.hours_fall_witness
+#print axioms HolderHoursResponse.hours_fall_NEGATIVE

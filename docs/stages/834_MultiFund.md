@@ -1,8 +1,8 @@
 # Stage 834 — MultiFund (several funds, joint contributions, returns fulfilled in every fund at once)
 
-Status: PROVED
+Status: PROVED (the formal header carries no explicit status label — mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded)
 
-File: [`formal/MultiFund.lean`](../../formal/MultiFund.lean) (9 theorems; imports IncomeFixedPoint, EffortFixedPoint). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 9 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
+File: [`formal/MultiFund.lean`](../../formal/MultiFund.lean) (11 theorems; imports IncomeFixedPoint, EffortFixedPoint). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for all declarations, but their audit output is not in evidence.
 
 ## Setting
 
@@ -34,3 +34,7 @@ Brouwer's theorem (704 `effort_fixed`) to `R ↦ 1 + n/S(R)` on that box.
 - Uniqueness of `R*` (with one fund it holds, 833; with several the cross effects can go either way).
 - Corner solutions, where a household would put nothing in some fund.
 - The inflows `n_f` are inputs here; 832 derives one fund's inflow, not several jointly.
+
+## Witness and NEGATIVE (backfill)
+
+The formal file carried no witness/NEGATIVE pair and there is no separate `Witness834` module, so an in-file pair was added. `multi_fund_witness` applies `multi_fund` by name at two households and two funds with `δ = 1`, `y = 1 / 4`, `w = 2` and inflow `n = 1` in each fund. `multi_fund_NEGATIVE` keeps the same primitives with `n = -1`, dropping the single named hypothesis `hn` (`0 ≤ n f`); positive contributions and `R f ≥ 1` make `(R f - 1) * Sf = -1` impossible.

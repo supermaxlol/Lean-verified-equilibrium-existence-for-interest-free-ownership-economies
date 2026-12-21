@@ -1,2 +1,4 @@
 'InadaFisher.max_inP' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InadaFisher.equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InadaFisher.equilibrium_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InadaFisher.equilibrium_hB_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

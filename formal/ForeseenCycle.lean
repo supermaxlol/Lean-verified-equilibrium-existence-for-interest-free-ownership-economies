@@ -166,6 +166,82 @@ theorem wplan_optimal [Nonempty Hh] {E : Economy Sx J Unit} (hτ : 0 < E.τ) {ς
     (Finset.single_le_sum (f := S') (fun k _ => hS'.1 k) (Finset.mem_univ h)) (hsav h) hc hv hb
     hpos hT
 
+
+/-- Concrete economy for the witness/NEGATIVE pair below: one state, one
+project (`θ = K = ![1]`, `c = ![0]`, payoff `![![2]]`), beliefs `![1]`,
+surplus share `1`, saving rate and bound `1 / 2`, pooling rate `1 / 2`. -/
+def foreseenWitnessEconomy : Economy (Fin 1) (Fin 1) (Unit) where
+  θ := ![1]
+  K := ![1]
+  c := ![0]
+  R := ![![2]]
+  π := fun _ => ![1]
+  ς := fun _ => 1
+  β := fun _ => 1 / 2
+  τ := 1 / 2
+  b := 1 / 2
+  hθ := fun j => by fin_cases j ; norm_num
+  hK := fun j => by fin_cases j ; norm_num
+  hc := fun j => by fin_cases j ; norm_num
+  hR := fun s j => by fin_cases s ; fin_cases j ; norm_num
+  hcov := fun s => by fin_cases s ; exact ⟨0, by norm_num⟩
+  hpay := fun j => by fin_cases j ; exact ⟨0, by norm_num⟩
+  hπ := fun _ s => by fin_cases s ; norm_num
+  hπ1 := fun _ => by norm_num [Fin.sum_univ_one]
+  hς := fun _ => by norm_num
+  hς1 := by simp
+  hβ := fun _ => by norm_num
+  hβb := fun _ => le_rfl
+  hτ0 := by norm_num
+  hτ1 := by norm_num
+
+/-- Witness for `wstep_exists`: `foreseenWitnessEconomy` (pooling rate
+`τ = 1 / 2`), two households with surplus shares `ς = ![1/2, 1/2]`,
+weights `γ = ![1, 2]`, admissible savings `S = ![2, 2]` and state `0`;
+every hypothesis is checked and `wstep_exists` is applied. -/
+theorem wstep_exists_witness :
+    0 < foreseenWitnessEconomy.τ ∧
+      (∀ h, 0 ≤ (![1 / 2, 1 / 2] : Fin 2 → ℝ) h) ∧
+      (∀ h, 0 < (![1, 2] : Fin 2 → ℝ) h) ∧
+      Good (![2, 2] : Fin 2 → ℝ) ∧
+      ∃ S' : Fin 2 → ℝ, WStep foreseenWitnessEconomy
+        (![1 / 2, 1 / 2] : Fin 2 → ℝ) (![1, 2] : Fin 2 → ℝ)
+        (![2, 2] : Fin 2 → ℝ) 0 S' := by
+  have hτ : 0 < foreseenWitnessEconomy.τ := by norm_num [foreseenWitnessEconomy]
+  have hς : ∀ h, 0 ≤ (![1 / 2, 1 / 2] : Fin 2 → ℝ) h :=
+    fun h => by fin_cases h <;> norm_num
+  have hγ : ∀ h, 0 < (![1, 2] : Fin 2 → ℝ) h :=
+    fun h => by fin_cases h <;> norm_num
+  have hS : Good (![2, 2] : Fin 2 → ℝ) :=
+    ⟨fun h => by fin_cases h <;> norm_num, by norm_num [Fin.sum_univ_two]⟩
+  exact ⟨hτ, hς, hγ, hS, wstep_exists hτ hς hγ hS 0⟩
+
+/-- NEGATIVE for `wstep_exists`: same economy, `ς`, `γ` and state,
+with the named hypothesis `hS` (admissible savings, `Good S`) dropped
+at `S = ![-2, -2]`, whose total is `-4`. No foreseen-pool step exists:
+its one-household equilibrium budget would spend `-4` at positive
+prices on nonnegative holdings. -/
+theorem wstep_exists_NEGATIVE :
+    0 < foreseenWitnessEconomy.τ ∧
+      (∀ h, 0 ≤ (![1 / 2, 1 / 2] : Fin 2 → ℝ) h) ∧
+      (∀ h, 0 < (![1, 2] : Fin 2 → ℝ) h) ∧
+      ¬ Good (![-2, -2] : Fin 2 → ℝ) ∧
+      ¬ ∃ S' : Fin 2 → ℝ, WStep foreseenWitnessEconomy
+        (![1 / 2, 1 / 2] : Fin 2 → ℝ) (![1, 2] : Fin 2 → ℝ)
+        (![-2, -2] : Fin 2 → ℝ) 0 S' := by
+  refine ⟨by norm_num [foreseenWitnessEconomy],
+    fun h => by fin_cases h <;> norm_num,
+    fun h => by fin_cases h <;> norm_num,
+    fun h => by have h2 := h.2; norm_num [Fin.sum_univ_two] at h2,
+    fun h => ?_⟩
+  obtain ⟨S', q, u, e, -, -⟩ := h
+  have hbudget := (e.kelly ()).budget
+  simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one] at hbudget
+
+  have hnn : 0 ≤ ∑ j, q j * u () j :=
+    Finset.sum_nonneg fun j _ => mul_nonneg (e.price_pos j).le ((e.kelly ()).nonneg j)
+  linarith
+
 end ForeseenCycle
 
 end
@@ -178,3 +254,5 @@ end
 #print axioms ForeseenCycle.wpath_exists_unique
 #print axioms ForeseenCycle.waccounts
 #print axioms ForeseenCycle.wplan_optimal
+#print axioms ForeseenCycle.wstep_exists_witness
+#print axioms ForeseenCycle.wstep_exists_NEGATIVE

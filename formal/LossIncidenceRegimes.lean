@@ -365,6 +365,61 @@ theorem loss_incidence_witness :
     by simp [ShockIncidence.defaults]; norm_num,
     by norm_num, by norm_num [Fin.sum_univ_two, lossOf, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]⟩
 
+/-- **Backfill witness: headline applied by name.** At face
+`3 / 2`, cushion `1 / 2`, receipts `![1 / 2, 2]`, owner shares
+`![1 / 2, 1 / 2]` and the equal law `![1 / 2, 1 / 2]`,
+`both_exhaust_same_loss` gives equal statewise totals in the
+two arms and expected incidence equal to expected loss in
+each arm. -/
+theorem witness_both_exhaust_backfill :
+    (∀ s : Fin 2,
+      ∑ k, r0Incidence (![(1 / 2 : ℝ), 1 / 2] : Fin 2 → ℝ)
+          (3 / 2) (1 / 2) (![(1 / 2 : ℝ), 2] : Fin 2 → ℝ) k s
+        = ∑ k, r1Incidence (3 / 2) (1 / 2)
+            (![(1 / 2 : ℝ), 2] : Fin 2 → ℝ) k s) ∧
+    (∑ k, ∑ s, (![(1 / 2 : ℝ), 1 / 2] : Fin 2 → ℝ) s *
+        r0Incidence (![(1 / 2 : ℝ), 1 / 2] : Fin 2 → ℝ)
+          (3 / 2) (1 / 2) (![(1 / 2 : ℝ), 2] : Fin 2 → ℝ) k s
+      = ∑ s, (![(1 / 2 : ℝ), 1 / 2] : Fin 2 → ℝ) s *
+          lossOf (3 / 2) (1 / 2)
+            (![(1 / 2 : ℝ), 2] : Fin 2 → ℝ) s) ∧
+    (∑ k, ∑ s, (![(1 / 2 : ℝ), 1 / 2] : Fin 2 → ℝ) s *
+        r1Incidence (3 / 2) (1 / 2)
+          (![(1 / 2 : ℝ), 2] : Fin 2 → ℝ) k s
+      = ∑ s, (![(1 / 2 : ℝ), 1 / 2] : Fin 2 → ℝ) s *
+          lossOf (3 / 2) (1 / 2)
+            (![(1 / 2 : ℝ), 2] : Fin 2 → ℝ) s) := by
+  exact both_exhaust_same_loss _
+    (by norm_num [Fin.sum_univ_two])
+    ((Fin.forall_fin_two).mpr ⟨by norm_num, by norm_num⟩)
+    _ _ (by norm_num) _ _
+
+#print axioms LossIncidenceRegimes.witness_both_exhaust_backfill
+
+/-- **NEGATIVE (backfill): dropping `hw1`.** Same face,
+cushion and receipts, but owner shares `![1 / 4, 1 / 4]`:
+shares are still non-negative (`hw0` kept), yet they sum to
+`1 / 2`, not `1`, and R0 incidence in the bad state totals
+`3 / 4`, not the loss `3 / 2`. The shares-sum-to-one
+hypothesis `hw1` of `both_exhaust_same_loss` is load-bearing
+for exhaustion. -/
+theorem negative_both_exhaust_without_hw1_backfill :
+    ¬ (∑ k, (![(1 / 4 : ℝ), 1 / 4] : Fin 2 → ℝ) k) = 1 ∧
+    (∀ k : Fin 2,
+      (0 : ℝ) ≤ (![(1 / 4 : ℝ), 1 / 4] : Fin 2 → ℝ) k) ∧
+    ¬ (∑ k, r0Incidence (![(1 / 4 : ℝ), 1 / 4] : Fin 2 → ℝ)
+          (3 / 2) (1 / 2) (![(1 / 2 : ℝ), 2] : Fin 2 → ℝ)
+          k (0 : Fin 2)
+        = lossOf (3 / 2) (1 / 2)
+            (![(1 / 2 : ℝ), 2] : Fin 2 → ℝ) (0 : Fin 2)) := by
+  refine ⟨by norm_num [Fin.sum_univ_two],
+    (Fin.forall_fin_two).mpr ⟨by norm_num, by norm_num⟩, ?_⟩
+  norm_num [Fin.sum_univ_two, r0Incidence,
+    ComputeLossIncidence.equityIncidence, lossOf,
+    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
+
+#print axioms LossIncidenceRegimes.negative_both_exhaust_without_hw1_backfill
+
 #print axioms LossIncidenceRegimes.lossOf
 #print axioms LossIncidenceRegimes.r0Incidence
 #print axioms LossIncidenceRegimes.r1Incidence

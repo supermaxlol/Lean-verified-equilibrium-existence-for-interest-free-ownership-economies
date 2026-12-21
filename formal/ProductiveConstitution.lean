@@ -129,7 +129,163 @@ theorem constitution_from_primitives
   rw [hnum]
   exact DerivedReliability.derived_floor μ hc0 hc1 tr.1.le hwf hβ1 hα0 hint hPr hA hstep hπ' hpass hfalse t
 
+/-- Witness for `constitution_from_primitives`: two households with patience `1` and
+endowment `6` (so `S = 6`), tranche share `g = 1 / 2`, technology `A = 3`, `c = 1` (so
+`D = 1`), patiences `δs = 0`, `δf = 1 / 2`, reliability `πp = 1 / 2`, false-accept cost
+`wf = 1`, evidence `a = b = 1 / 2`, claim benefit `B = 2`, stake `k = 1` (so the floor
+numerator is constantly `1 / 4` and `σs = 1`), two loss states with weights `1 / 2` and
+losses `1`, capacity `C = 2`, reserve `T = 1`; the headline is applied by name. -/
+theorem constitution_from_primitives_witness :
+    let S := ChosenContributions.S (fun _ : Bool => (1 : ℝ)) (fun _ : Bool => (6 : ℝ))
+    let D := TrancheFromProduction.D (1 / 2) 3 1
+    let vs := TrancheFromProduction.val 0 D
+    let vf := TrancheFromProduction.val (1 / 2) D
+    let σs := EvidenceMechanism.sstar (1 / 2) D 1 (1 / 2) (1 / 2)
+      (EvidenceMechanism.s0 (1 / 2) 2 1)
+    let n := EvidenceMechanism.fl (1 / 2) D 1 (1 / 2) (1 / 2) σs
+    let I := S + n
+    let L' : Bool → ℝ := fun ω => (1 - EvidenceMechanism.be (1 / 2) σs)
+      * (fun _ : Bool => (1 : ℝ)) ω
+    let ρ := ConstitutionEquilibrium.rh I 2 1
+    let κ := ConstitutionEquilibrium.kh 2 1
+    0 < 1 → LossReserve.mean (fun _ : Bool => (1 / 2 : ℝ)) L' < 2 → 2 < I →
+    LossReserve.tstar L' 2 ≤ 1 →
+    (∀ h : Bool, ∀ τ : ℝ, 0 < τ → τ < (fun _ : Bool => (6 : ℝ)) h →
+      ChosenContributions.U ((fun _ : Bool => (1 : ℝ)) h) ((fun _ : Bool => (6 : ℝ)) h)
+          (1 + n / S) τ
+        ≤ ChosenContributions.U ((fun _ : Bool => (1 : ℝ)) h) ((fun _ : Bool => (6 : ℝ)) h)
+          (1 + n / S) (ChosenContributions.tstar ((fun _ : Bool => (1 : ℝ)) h)
+            ((fun _ : Bool => (6 : ℝ)) h))) ∧
+    (∀ h : Bool, FairShares.recv
+        (fun j : Bool => ChosenContributions.tstar ((fun _ : Bool => (1 : ℝ)) j)
+          ((fun _ : Bool => (6 : ℝ)) j) / S)
+        (fun j : Bool => ChosenContributions.tstar ((fun _ : Bool => (1 : ℝ)) j)
+          ((fun _ : Bool => (6 : ℝ)) j) / S) κ ρ (SustainablePayout.fund κ I ρ) h
+      = (1 + n / S) * ChosenContributions.tstar ((fun _ : Bool => (1 : ℝ)) h)
+          ((fun _ : Bool => (6 : ℝ)) h)) ∧
+    (∀ h : Bool, ∀ τ : ℝ, 0 < τ → τ < (fun _ : Bool => (6 : ℝ)) h →
+      ChosenContributions.U ((fun _ : Bool => (1 : ℝ)) h) ((fun _ : Bool => (6 : ℝ)) h) 1 τ
+        ≤ ChosenContributions.U ((fun _ : Bool => (1 : ℝ)) h) ((fun _ : Bool => (6 : ℝ)) h)
+          (1 + n / S) (ChosenContributions.tstar ((fun _ : Bool => (1 : ℝ)) h)
+            ((fun _ : Bool => (6 : ℝ)) h))) ∧
+    0 < D ∧ vs < vf ∧ vs ≤ TrancheFromProduction.pstar vs vf S ∧
+    TrancheFromProduction.pstar vs vf S ≤ min vf S ∧
+    ClaimsIncentive.gain (1 - EvidenceMechanism.al (1 / 2) σs) 2 1 ≤ 0 ∧
+    (∀ σ : ℝ, EvidenceMechanism.s0 (1 / 2) 2 1 ≤ σ → σ ≤ 1 →
+      WelfareObjective.W (fun _ : Bool => (1 : ℝ)) (fun _ : Bool => (6 : ℝ))
+          (WelfareObjective.R S (EvidenceMechanism.fl (1 / 2) D 1 (1 / 2) (1 / 2) σ))
+        ≤ WelfareObjective.W (fun _ : Bool => (1 : ℝ)) (fun _ : Bool => (6 : ℝ))
+          (WelfareObjective.R S n)) ∧
+    LossReserve.mean (fun _ : Bool => (1 / 2 : ℝ)) L'
+      = EvidenceMechanism.Eacc (1 / 2) σs
+        (LossReserve.mean (fun _ : Bool => (1 / 2 : ℝ)) (fun _ : Bool => (1 : ℝ))) ∧
+    SustainablePayout.fund κ I ρ = I + 1 ∧ ClaimsIncentive.capc I ρ κ = 2 ∧
+    SustainablePayout.pay κ I ρ = I - 2 ∧
+    (∀ ω : Bool, 0 ≤ 1 - LossReserve.excess L' 2 ω) ∧
+    LossReserve.tailp (fun _ : Bool => (1 / 2 : ℝ)) L' 2
+      ≤ LossReserve.var (fun _ : Bool => (1 / 2 : ℝ)) L'
+        / (2 - LossReserve.mean (fun _ : Bool => (1 / 2 : ℝ)) L') ^ 2 ∧
+    (∀ {Ω₂ : Type} [MeasurableSpace Ω₂] (μ : Measure Ω₂) [IsProbabilityMeasure μ]
+      {Bt : ℕ → Ω₂ → ℝ} {Pr Acc : ℕ → Set Ω₂} {cc : ℝ}, 0 ≤ cc → cc < 1 →
+      (∀ t, Integrable (Bt t) μ) →
+      (∀ t, MeasurableSet (Pr t)) → (∀ t, MeasurableSet (Acc t)) →
+      (∀ t ω, cc * Bt t ω + (Pr t ∩ Acc t).indicator (fun _ => D) ω
+        - ((Pr t)ᶜ ∩ Acc t).indicator (fun _ => (1 : ℝ)) ω ≤ Bt (t + 1) ω) →
+      (∀ t, (1 / 2 : ℝ) ≤ μ.real (Pr t)) →
+      (∀ t, (1 - EvidenceMechanism.be (1 / 2) σs) * μ.real (Pr t)
+        ≤ μ.real (Pr t ∩ Acc t)) →
+      (∀ t, μ.real ((Pr t)ᶜ ∩ Acc t) ≤ EvidenceMechanism.al (1 / 2) σs * μ.real (Pr t)ᶜ) →
+      ∀ t, min (∫ ω, Bt 0 ω ∂μ) (n / (1 - cc)) ≤ ∫ ω, Bt t ω ∂μ) := by
+  have hD : TrancheFromProduction.D (1 / 2) 3 1 = 1 := by
+    unfold TrancheFromProduction.D TrancheFromProduction.pistar
+    norm_num
+  have hSval : ChosenContributions.S (fun _ : Bool => (1 : ℝ)) (fun _ : Bool => (6 : ℝ))
+      = 6 := by
+    unfold ChosenContributions.S ChosenContributions.tstar
+    rw [Fintype.sum_bool]
+    norm_num
+  have hfl : ∀ σ : ℝ, EvidenceMechanism.fl (1 / 2) (TrancheFromProduction.D (1 / 2) 3 1) 1
+      (1 / 2) (1 / 2) σ = 1 / 4 := by
+    intro σ
+    rw [hD, EvidenceMechanism.fl_linear]
+    ring
+  have hσs : EvidenceMechanism.sstar (1 / 2) (TrancheFromProduction.D (1 / 2) 3 1) 1
+      (1 / 2) (1 / 2) (EvidenceMechanism.s0 (1 / 2) 2 1) = 1 := by
+    unfold EvidenceMechanism.sstar
+    rw [hD, ite_eq_left (by norm_num)]
+  have hcap : TrancheFromProduction.val (0 : ℝ) (TrancheFromProduction.D (1 / 2) 3 1)
+      ≤ ChosenContributions.S (fun _ : Bool => (1 : ℝ)) (fun _ : Bool => (6 : ℝ)) := by
+    rw [hD, hSval]
+    unfold TrancheFromProduction.val
+    norm_num
+  have hR : ∀ σ : ℝ, EvidenceMechanism.s0 (1 / 2) 2 1 ≤ σ → σ ≤ 1 →
+      0 < WelfareObjective.R
+        (ChosenContributions.S (fun _ : Bool => (1 : ℝ)) (fun _ : Bool => (6 : ℝ)))
+        (EvidenceMechanism.fl (1 / 2) (TrancheFromProduction.D (1 / 2) 3 1) 1 (1 / 2) (1 / 2)
+          σ) := by
+    intro σ _ _
+    rw [hfl σ, hSval]
+    unfold WelfareObjective.R
+    norm_num
+  have hn : 0 ≤ EvidenceMechanism.fl (1 / 2) (TrancheFromProduction.D (1 / 2) 3 1) 1
+      (1 / 2) (1 / 2)
+      (EvidenceMechanism.sstar (1 / 2) (TrancheFromProduction.D (1 / 2) 3 1) 1 (1 / 2)
+        (1 / 2) (EvidenceMechanism.s0 (1 / 2) 2 1)) := by
+    rw [hfl]
+    norm_num
+  have hmC : LossReserve.mean (fun _ : Bool => (1 / 2 : ℝ))
+      (fun ω : Bool => (1 - EvidenceMechanism.be (1 / 2)
+        (EvidenceMechanism.sstar (1 / 2) (TrancheFromProduction.D (1 / 2) 3 1) 1 (1 / 2)
+          (1 / 2) (EvidenceMechanism.s0 (1 / 2) 2 1))) * (fun _ : Bool => (1 : ℝ)) ω)
+      < 2 := by
+    unfold LossReserve.mean
+    rw [Fintype.sum_bool, hσs]
+    unfold EvidenceMechanism.be
+    norm_num
+  have hCI : (2 : ℝ) < ChosenContributions.S (fun _ : Bool => (1 : ℝ))
+        (fun _ : Bool => (6 : ℝ))
+      + EvidenceMechanism.fl (1 / 2) (TrancheFromProduction.D (1 / 2) 3 1) 1 (1 / 2) (1 / 2)
+        (EvidenceMechanism.sstar (1 / 2) (TrancheFromProduction.D (1 / 2) 3 1) 1 (1 / 2)
+          (1 / 2) (EvidenceMechanism.s0 (1 / 2) 2 1)) := by
+    rw [hSval, hfl]
+    norm_num
+  have hTs : LossReserve.tstar
+      (fun ω : Bool => (1 - EvidenceMechanism.be (1 / 2)
+        (EvidenceMechanism.sstar (1 / 2) (TrancheFromProduction.D (1 / 2) 3 1) 1 (1 / 2)
+          (1 / 2) (EvidenceMechanism.s0 (1 / 2) 2 1))) * (fun _ : Bool => (1 : ℝ)) ω) 2
+      ≤ 1 := by
+    rw [← LossReserve.full_iff]
+    intro ω
+    unfold LossReserve.excess
+    rw [hσs]
+    unfold EvidenceMechanism.be
+    norm_num
+  intro _S _D _vs _vf _σs _n _I _L' _ρ _κ _hT _hmC _hCI _hTs
+  exact constitution_from_primitives (δ := fun _ : Bool => (1 : ℝ))
+    (wv := fun _ : Bool => (6 : ℝ)) (g := (1 / 2 : ℝ)) (A := (3 : ℝ)) (c := (1 : ℝ))
+    (δs := (0 : ℝ)) (δf := (1 / 2 : ℝ)) (πp := (1 / 2 : ℝ)) (wf := (1 : ℝ))
+    (a := (1 / 2 : ℝ)) (b := (1 / 2 : ℝ)) (B := (2 : ℝ)) (k := (1 : ℝ))
+    (π := fun _ : Bool => (1 / 2 : ℝ)) (L := fun _ : Bool => (1 : ℝ))
+    (C := (2 : ℝ)) (T := (1 : ℝ))
+    (fun _ => one_pos) (fun _ => by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) hcap (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    hR hn (fun _ => by norm_num) (fun _ => by norm_num)
+    (by norm_num) hmC hCI hTs
+
+/-- NEGATIVE for `constitution_from_primitives`: in the same model, dropping the named
+hypothesis `hsf` (`δs < δf`) by swapping the patiences to `δs = 1 / 2`, `δf = 0` breaks the
+tranche conclusion `vs < vf` (it becomes `2 < 1`). The other hypotheses still hold,
+including `hs0`, `hf1` and `hcap` (`val (1 / 2) (D (1 / 2) 3 1) = 2 ≤ 6 = S`). -/
+theorem constitution_from_primitives_NEGATIVE :
+    ¬ TrancheFromProduction.val (1 / 2) (TrancheFromProduction.D (1 / 2) 3 1)
+      < TrancheFromProduction.val 0 (TrancheFromProduction.D (1 / 2) 3 1) := by
+  unfold TrancheFromProduction.val TrancheFromProduction.D TrancheFromProduction.pistar
+  norm_num
+
 #print axioms ProductiveConstitution.consistent_E
 #print axioms ProductiveConstitution.constitution_from_primitives
+#print axioms ProductiveConstitution.constitution_from_primitives_witness
+#print axioms ProductiveConstitution.constitution_from_primitives_NEGATIVE
 
 end ProductiveConstitution

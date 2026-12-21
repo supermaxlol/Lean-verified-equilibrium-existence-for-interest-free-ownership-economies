@@ -72,9 +72,98 @@ theorem seller_neutral [DecidableEq J] {R : Sx → J → ℝ} {q u : J → ℝ} 
       Finset.sum_ite_eq', Finset.mem_univ, ite_true, hq]
     ring
 
+/-! ## Concrete witness and NEGATIVE for `resale_eq`
+
+One state and one household (`Fin 1`), two projects (`Fin 2`):
+belief `π = 1`, savings `S = 3`, holdings `u = 1` in each project.
+The witness has perfect substitutes, payoff `3 / 2` in each column
+and price `3 / 2` each, so `Kelly` holds (wealth `3`, reservation
+price `3 / 2` each) and `resale_eq` is applied by name. The
+NEGATIVE keeps the same belief, savings and holdings, retains
+`hK`, `hj` and `hk`, but takes payoffs and prices `2` for project
+`0` and `1` for project `1` (wealth still `3`, reservation prices
+`2` and `1`, so `Kelly` still holds), dropping the named
+hypothesis `hjk : ∀ s, R s j = R s k`; the prices then differ, so
+the conclusion fails. -/
+
+/-- Non-vacuity witness: `resale_eq` applied by name to the
+perfect-substitute model above. -/
+theorem resale_eq_witness :
+    (∀ _h : Fin 1, Kelly (fun _ : Fin 1 => (1 : ℝ))
+      (fun (_ : Fin 1) (_ : Fin 2) => (3 / 2 : ℝ)) 3
+      (fun _ : Fin 2 => (3 / 2 : ℝ)) (fun _ : Fin 2 => (1 : ℝ))) ∧
+    (∀ s : Fin 1, (fun (_ : Fin 1) (_ : Fin 2) => (3 / 2 : ℝ)) s 0 =
+      (fun (_ : Fin 1) (_ : Fin 2) => (3 / 2 : ℝ)) s 1) ∧
+    (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 ∧
+    (fun _ : Fin 2 => (3 / 2 : ℝ)) 0 = (fun _ : Fin 2 => (3 / 2 : ℝ)) 1 := by
+  have hK : ∀ h : Fin 1, Kelly (fun _ : Fin 1 => (1 : ℝ))
+      (fun (_ : Fin 1) (_ : Fin 2) => (3 / 2 : ℝ)) 3
+      (fun _ : Fin 2 => (3 / 2 : ℝ)) (fun _ : Fin 2 => (1 : ℝ)) := by
+    intro h
+    refine ⟨fun _ => zero_le_one, ?_, fun _ => ?_, fun _ => ?_, fun _ _ => ?_⟩
+    · rw [Fin.sum_univ_two]
+      norm_num
+    · unfold W
+      rw [Fin.sum_univ_two]
+      norm_num
+    · unfold resv W
+      rw [Fin.sum_univ_one, Fin.sum_univ_two]
+      norm_num
+    · unfold resv W
+      rw [Fin.sum_univ_one, Fin.sum_univ_two]
+      norm_num
+  exact ⟨hK, fun _ => rfl, one_pos, one_pos,
+    resale_eq (π := fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+      (R := fun (_ : Fin 1) (_ : Fin 2) => (3 / 2 : ℝ))
+      (S := fun _ : Fin 1 => (3 : ℝ)) (q := fun _ : Fin 2 => (3 / 2 : ℝ))
+      (u := fun (_ : Fin 1) (_ : Fin 2) => (1 : ℝ))
+      (j := (0 : Fin 2)) (k := (1 : Fin 2)) (h1 := (0 : Fin 1)) (h2 := (0 : Fin 1))
+      hK (fun _ => rfl) one_pos one_pos⟩
+
+/-- NEGATIVE: the same belief, savings and holdings with payoffs
+and prices `2` and `1`. `hK`, `hj` and `hk` are retained, the
+named hypothesis `hjk` is dropped, and the conclusion fails. -/
+theorem resale_eq_hjk_drop_NEGATIVE :
+    (∀ _h : Fin 1, Kelly (fun _ : Fin 1 => (1 : ℝ))
+      (fun (_ : Fin 1) (j : Fin 2) => if j = 0 then (2 : ℝ) else 1) 3
+      (fun j : Fin 2 => if j = 0 then (2 : ℝ) else 1)
+      (fun _ : Fin 2 => (1 : ℝ))) ∧
+    (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 ∧
+    ¬ (∀ s : Fin 1,
+      (fun (_ : Fin 1) (j : Fin 2) => if j = 0 then (2 : ℝ) else 1) s 0 =
+        (fun (_ : Fin 1) (j : Fin 2) => if j = 0 then (2 : ℝ) else 1) s 1) ∧
+    ¬ (fun j : Fin 2 => if j = 0 then (2 : ℝ) else 1) 0 =
+      (fun j : Fin 2 => if j = 0 then (2 : ℝ) else 1) 1 := by
+  refine ⟨fun h => ?_, one_pos, one_pos, ?_, by norm_num⟩
+  · refine ⟨fun _ => zero_le_one, ?_, fun _ => ?_, fun j => ?_, fun j _ => ?_⟩
+    · rw [Fin.sum_univ_two]
+      norm_num
+    · unfold W
+      rw [Fin.sum_univ_two]
+      norm_num
+    · fin_cases j
+      · unfold resv W
+        rw [Fin.sum_univ_one, Fin.sum_univ_two]
+        norm_num
+      · unfold resv W
+        rw [Fin.sum_univ_one, Fin.sum_univ_two]
+        norm_num
+    · fin_cases j
+      · unfold resv W
+        rw [Fin.sum_univ_one, Fin.sum_univ_two]
+        norm_num
+      · unfold resv W
+        rw [Fin.sum_univ_one, Fin.sum_univ_two]
+        norm_num
+  · intro hjk
+    have h0 := hjk 0
+    norm_num at h0
+
 end ResaleMarket
 
 end
 
 #print axioms ResaleMarket.resale_eq
 #print axioms ResaleMarket.seller_neutral
+#print axioms ResaleMarket.resale_eq_witness
+#print axioms ResaleMarket.resale_eq_hjk_drop_NEGATIVE

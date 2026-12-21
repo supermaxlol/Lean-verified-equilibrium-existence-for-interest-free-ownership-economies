@@ -251,8 +251,7 @@ end BankingReentryNegative
 #print axioms BankingReentryNegative.settlement_capacity_leg
 #print axioms BankingReentryNegative.escrow_not_cash_leg
 #print axioms BankingReentryNegative.waterfall_leg
-#print axioms
-  BankingReentryNegative.money_does_not_create_resources_NEGATIVE
+#print axioms BankingReentryNegative.money_does_not_create_resources_NEGATIVE
 #print axioms BankingReentryNegative.witness_concrete
 #print axioms BankingReentryNegative.headline_witness
 #print axioms BankingReentryNegative.hq1_drop_NEGATIVE

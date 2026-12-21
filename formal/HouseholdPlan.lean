@@ -517,6 +517,56 @@ theorem finite_optimal_euler (β φ : ℝ) (R w ℓ a : ℕ → ℝ) (T t : ℕ)
   have h'' := le_of_mul_le_mul_left h' hb
   linarith
 
+/-- Concrete witness applying `wage_earner_optimal` by name: `β = 1 / 2`,
+`φ = 1`, constant `R = 1`, `w = 2` (so `β R = 1 / 2 ≤ 1`), against the plan
+that works `1 / 2` and holds nothing, at horizon `T = 0`. -/
+theorem witness_wage_earner_optimal :
+    ∑ t ∈ range (0 + 1), (1 / 2 : ℝ) ^ t *
+        period 1 (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (2 : ℝ)) (fun _ : ℕ => (1 / 2 : ℝ))
+          (fun _ : ℕ => (0 : ℝ)) t ≤
+      ∑ t ∈ range (0 + 1), (1 / 2 : ℝ) ^ t *
+        (Real.log (2 / (1 + 1)) + 1 * Real.log (1 / (1 + 1))) :=
+  wage_earner_optimal (1 / 2) 1 1 2 (fun _ : ℕ => (1 / 2 : ℝ)) (fun _ : ℕ => (0 : ℝ))
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) rfl (fun _ => le_rfl)
+    (fun _ => ⟨by norm_num, by norm_num⟩)
+    (fun t => by rw [cons_eq]; norm_num) 0
+
+/-- NEGATIVE: same model (`β = 1 / 2`, `φ = 1`, `w = 2`, hours `1 / 2`)
+dropping the named hypothesis `hβR` (`β * R ≤ 1`) of `wage_earner_optimal`:
+at `R = 4`, so `β R = 2`, carrying `1 / 4` into date `1` strictly beats
+holding nothing at horizon `T = 1`. Consumption is `3 / 4` then `2`, against
+`1` then `1`; the gain is `(log (3 / 4) + (1 / 2) log 2) > 0` since
+`(3 / 4) ^ 2 * 2 = 9 / 8 > 1`. All other hypotheses still hold. -/
+theorem wage_earner_optimal_NEGATIVE_dropping_hβR :
+    ¬ (∑ t ∈ range (1 + 1), (1 / 2 : ℝ) ^ t *
+        period 1 (fun _ : ℕ => (4 : ℝ)) (fun _ : ℕ => (2 : ℝ)) (fun _ : ℕ => (1 / 2 : ℝ))
+          (fun t : ℕ => if t = 1 then (1 / 4 : ℝ) else 0) t ≤
+      ∑ t ∈ range (1 + 1), (1 / 2 : ℝ) ^ t *
+        (Real.log (2 / (1 + 1)) + 1 * Real.log (1 / (1 + 1)))) := by
+  intro h
+  have h2 : Real.log 2 + Real.log (1 / 2 : ℝ) = 0 := by
+    rw [← Real.log_mul (by norm_num) (by norm_num)]
+    norm_num
+  have hhalf : Real.log (1 / 2 : ℝ) = -Real.log 2 := by linarith
+  have hlog : 0 < Real.log (9 / 8 : ℝ) := Real.log_pos (by norm_num)
+  have hkey : Real.log (9 / 8 : ℝ) = 2 * Real.log (3 / 4 : ℝ) + Real.log 2 := by
+    have e : (9 / 8 : ℝ) = (3 / 4) ^ 2 * 2 := by norm_num
+    rw [e, Real.log_mul (by norm_num) (by norm_num), Real.log_pow]
+    norm_num
+  have ealt : ∑ t ∈ range (1 + 1), (1 / 2 : ℝ) ^ t *
+        period 1 (fun _ : ℕ => (4 : ℝ)) (fun _ : ℕ => (2 : ℝ)) (fun _ : ℕ => (1 / 2 : ℝ))
+          (fun t : ℕ => if t = 1 then (1 / 4 : ℝ) else 0) t =
+      Real.log (3 / 4 : ℝ) + Real.log (1 / 2 : ℝ) := by
+    norm_num [Finset.sum_range_succ, period, cons_eq]
+    linarith
+  have ecand : ∑ t ∈ range (1 + 1), (1 / 2 : ℝ) ^ t *
+        (Real.log (2 / (1 + 1)) + 1 * Real.log (1 / (1 + 1))) =
+      (3 / 2) * Real.log (1 / 2 : ℝ) := by
+    norm_num [Finset.sum_range_succ]
+    ring
+  rw [ealt, ecand] at h
+  linarith
+
 end HouseholdPlan
 
 #print axioms HouseholdPlan.grossReturn_one
@@ -540,3 +590,5 @@ end HouseholdPlan
 #print axioms HouseholdPlan.cons_shift_other
 #print axioms HouseholdPlan.shift_sum
 #print axioms HouseholdPlan.finite_optimal_euler
+#print axioms HouseholdPlan.witness_wage_earner_optimal
+#print axioms HouseholdPlan.wage_earner_optimal_NEGATIVE_dropping_hβR

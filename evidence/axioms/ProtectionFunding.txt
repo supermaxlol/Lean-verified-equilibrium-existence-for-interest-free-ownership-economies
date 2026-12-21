@@ -3,3 +3,5 @@
 'ProtectionFunding.interior_price' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProtectionFunding.pool_financed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProtectionFunding.pool_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProtectionFunding.pool_threshold_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProtectionFunding.pool_threshold_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

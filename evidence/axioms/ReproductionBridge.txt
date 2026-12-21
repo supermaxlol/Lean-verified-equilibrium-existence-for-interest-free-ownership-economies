@@ -24,3 +24,7 @@
 'ReproductionBridge.derived_stationary_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ReproductionBridge.integrated_stationary_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ReproductionBridge.derived_stationary_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReproductionBridge.witness_stationary_reproduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReproductionBridge.stationary_reproduction_NEGATIVE_dropping_hs1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
