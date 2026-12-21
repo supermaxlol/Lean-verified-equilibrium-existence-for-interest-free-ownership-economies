@@ -67,3 +67,19 @@ Old witness: same state in both states.
 New witness: states differ in cash by one. Both states are on domain. Both satisfy regime.
 Witness also exports failure after setting labour to zero.
 Status remains PARTIAL. Per-state domain and regime remain supplied.
+
+## Backfill pair
+
+Check-first: the existing witness proved pathwise consistency
+statewise but did not apply the main theorem
+`context_from_choices_exists` by name. Added
+`context_from_choices_exists_witness` (main theorem applied
+by name at the distinct-states witness; clearing state
+prices, pathwise consistency and pathwise clearing exported;
+the two price objects remain unidentified) and
+`context_from_choices_NEGATIVE_dropping_hr` (same witness
+states, domain membership, floors and Stage 1278 validity;
+only the named per-state regime hypothesis `hr` dropped, by
+setting labour to zero; pathwise consistency fails).
+Additions only; label remains PARTIAL; per-state domain and
+regime remain supplied in the main theorem.

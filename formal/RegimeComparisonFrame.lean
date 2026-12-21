@@ -582,6 +582,71 @@ theorem regime_comparison_witness :
   exact ⟨⟨Unit, par, menu, b, hsame, eq, hdebt, hcap, hdebt0',
     hbase', hgap'⟩, hshare, by norm_num, by norm_num⟩
 
+/-- **Witness applying the headline by name.** The Stage
+1292 witness equilibrium replaced into the banned arm, with
+`restriction_recovers_r0` applied by name to the replacement:
+its debt stock vanishes at every date up to the horizon and
+its net borrowing vanishes at every earlier date, the R0
+restriction at the witness numbers. -/
+theorem restriction_recovers_r0_witness :
+    ∃ (par : ComputeEquilibriumParams (Fin 1) (Fin 1) (Fin 1))
+      (menu : GovernanceFeedbackAndAmendment.GovernanceMenu
+        (Fin 1))
+      (b : InvariantDomainAndTruncation.DomainBounds)
+      (eq : DebtRegimeEquilibrium.DebtEquilibrium (P := Unit)
+        par menu b 2 DebtRegimeEquilibrium.witnessTerms)
+      (hcap : (0 : ℝ)
+        ≤ DebtRegimeEquilibrium.witnessTerms.cap),
+      (∀ t ≤ 2, (equityReplacement par menu b 2
+          DebtRegimeEquilibrium.witnessTerms hcap eq).debt t
+        = 0) ∧
+      (∀ t < 2, (equityReplacement par menu b 2
+          DebtRegimeEquilibrium.witnessTerms hcap
+          eq).netBorrowing t = 0) := by
+  obtain ⟨-, -, -, -, -, -, -, -, -, hEq⟩ :=
+    DebtRegimeEquilibrium.debt_regime_witness
+  obtain ⟨par, menu, b, eq, -, -, -⟩ := hEq
+  have hcap : (0 : ℝ)
+      ≤ DebtRegimeEquilibrium.witnessTerms.cap := by
+    norm_num [DebtRegimeEquilibrium.witnessTerms]
+  have hrest := restriction_recovers_r0 (P := Unit) par menu b 2
+    (bannedTerms DebtRegimeEquilibrium.witnessTerms)
+    (equityReplacement par menu b 2
+      DebtRegimeEquilibrium.witnessTerms hcap eq) rfl
+  exact ⟨par, menu, b, eq, hcap, hrest.1, hrest.2.1⟩
+
+#print axioms RegimeComparisonFrame.restriction_recovers_r0_witness
+
+/-- **NEGATIVE: dropping the named hypothesis `hbanned`.**
+Same Stage 1292 witness equilibrium, in the allowed arm:
+`hbanned` fails, since the witness terms allow debt, and
+the restriction conclusion fails with it — the debt stock
+at date `1` is `1 / 4`, not zero. The banned-arm hypothesis
+of `restriction_recovers_r0` is load-bearing. -/
+theorem restriction_without_hbanned_NEGATIVE :
+    ∃ (par : ComputeEquilibriumParams (Fin 1) (Fin 1) (Fin 1))
+      (menu : GovernanceFeedbackAndAmendment.GovernanceMenu
+        (Fin 1))
+      (b : InvariantDomainAndTruncation.DomainBounds)
+      (eq : DebtRegimeEquilibrium.DebtEquilibrium (P := Unit)
+        par menu b 2 DebtRegimeEquilibrium.witnessTerms),
+      eq.debt = DebtRegimeEquilibrium.witnessDebt ∧
+      ¬ DebtRegimeEquilibrium.witnessTerms.allowed = false ∧
+      eq.debt 1 = (1 : ℝ) / 4 ∧
+      ¬ (∀ t ≤ 2, eq.debt t = 0) := by
+  obtain ⟨-, -, -, -, -, -, -, -, -, hEq⟩ :=
+    DebtRegimeEquilibrium.debt_regime_witness
+  obtain ⟨par, menu, b, eq, hdebt, hdebt1, -⟩ := hEq
+  refine ⟨par, menu, b, eq, hdebt, ?_, hdebt1, ?_⟩
+  · intro hallowed
+    simp [DebtRegimeEquilibrium.witnessTerms] at hallowed
+  · intro hzero
+    have h1 := hzero 1 (by norm_num)
+    rw [hdebt1] at h1
+    norm_num at h1
+
+#print axioms RegimeComparisonFrame.restriction_without_hbanned_NEGATIVE
+
 #print axioms RegimeComparisonFrame.same_economy_shadow_rate
 #print axioms RegimeComparisonFrame.restriction_recovers_r0
 #print axioms RegimeComparisonFrame.restriction_governed_recovers_r0

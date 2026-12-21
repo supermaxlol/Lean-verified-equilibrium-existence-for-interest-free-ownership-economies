@@ -450,6 +450,34 @@ theorem luck_witness :
 
 #print axioms StochasticOwnershipLimit.luck_witness
 
+/-- **NEGATIVE: `hR` cannot be dropped.** At the luck start
+split, `hx` and `hden` of `share_map_stochastic_simplex`
+hold for the return profile `![-1, 2]`: the split is on the
+simplex and aggregate growth is `1 / 2`. Only the single
+named hypothesis `hR`, positivity of every return, fails.
+The renormalised split is not on the simplex: type `0`
+holds `-1`. -/
+theorem hR_necessary_same_model :
+    VotedOwnership.Simplex luckStart
+      ∧ (0 : ℝ) < ∑ j : Fin 2,
+          luckStart j * (![-1, 2] : Fin 2 → ℝ) j
+      ∧ ¬ ∀ i : Fin 2, (0 : ℝ) < (![-1, 2] : Fin 2 → ℝ) i
+      ∧ ¬ VotedOwnership.Simplex
+          (returnStep (![-1, 2] : Fin 2 → ℝ) luckStart) := by
+  refine ⟨luck_witness.2.2.2.1, ?_, ?_, ?_⟩
+  · norm_num [luckStart, Fin.sum_univ_two, Matrix.cons_val_zero,
+      Matrix.cons_val_one, Matrix.head_cons]
+  · intro hR
+    have h0 := hR 0
+    norm_num [Matrix.cons_val_zero] at h0
+  · intro hsimplex
+    have h0 := hsimplex.1 0
+    norm_num [returnStep, luckStart, Fin.sum_univ_two,
+      Matrix.cons_val_zero, Matrix.cons_val_one,
+      Matrix.head_cons] at h0
+
+#print axioms StochasticOwnershipLimit.hR_necessary_same_model
+
 end StochasticOwnershipLimit
 
 end

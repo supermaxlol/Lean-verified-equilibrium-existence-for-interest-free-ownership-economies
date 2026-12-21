@@ -102,3 +102,19 @@ argument against the section-implicit `D`; matrix-entry
 `waterfall_debt_exhausts` after the `min_comm`/ring rewrites;
 `simpa using` in `premium_pos`; unused-import lint (all six
 imports cited by qualified name).
+
+## Backfill audit (witness / NEGATIVE pair)
+
+Check-first: `debt_contract_witness` evaluated the numbers
+but did not apply a headline theorem by name, and
+`lender_bears_no_production_risk` / `premium_without_risk`
+are boundary statements, not a same-model failure from
+dropping one named hypothesis. Added one pair around
+`lender_bears_no_production_risk`: `lender_no_risk_witness`
+applies it by name at `witnessContract` with no-default
+receipts `![2, 3]`, and `lender_risk_without_hnd_NEGATIVE`
+keeps the same contract with `hP` and `hRd` holding but
+receipts `![1, 2]`, where the named hypothesis `hnd` fails
+and the constant-face conclusion fails with it. Additions
+only; status remains **PARTIAL** as above, no rate formation
+or equilibrium claim added.

@@ -149,3 +149,25 @@ New form: witness grid law and mean moment identity on model. Statewise shortfal
 Investment at grid point `1` is `1 / 4`. Requirement is `1 / 2`. Successor is `3 / 4`.
 Rounding errors are `-1 / 4` and `1 / 4`. Cash solvency is not claimed.
 Status remains PARTIAL. Continuum law and refinement limit stay OPEN.
+
+## Backfill check
+
+Witness pair check: `two_state_grid_witness` exhibited an
+explicit invariant law but did not apply the headline
+`grid_stationary_exists` by name, and no existing NEGATIVE
+dropped a single named hypothesis. New
+`grid_stationary_exists_witness` applies
+`grid_stationary_exists` by name at the witness technology,
+policy and grid, with every grid point bounded by `1` and
+stationary-law mean capital bounded by `1`. New
+`hstat_necessary_same_model` drops only `hstat` of
+`grid_law_moments`: same witness technology and policy and
+grid points `{0, 1}`, with the supplied projection sending
+every successor stock to `0` (on the witness grid itself
+both moment identities hold for every law, since projection
+returns the starting point). The law concentrated at shock
+state `0` and grid point `1` is a law but is not
+stationary, and the first moment identity fails, mean
+projected successor capital `0` against mean capital `1`. Qualified `#print axioms` on both;
+20 declarations. Status remains PARTIAL; the continuum
+invariant law and refinement limit stay OPEN.

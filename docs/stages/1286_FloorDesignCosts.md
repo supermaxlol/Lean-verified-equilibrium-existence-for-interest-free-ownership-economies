@@ -107,3 +107,23 @@ Old ratio arithmetic `9 / 10` and `27 / 20` is removed. Capital ratio is `81 / 1
 Consumption-share factor is `3 / 2`. Product is `243 / 200`.
 Identification of saving share with aggregate patience remains supplied.
 Status remains PARTIAL. Welfare sign remains criterion dependent.
+
+## Backfill NEGATIVE
+
+Check-first: the witness was already present —
+`floor_cost_witness` applies `floor_lowers_aggPatience` and
+`output_cost_conditional` by name at the Fin 2 numbers. The
+landed NEGATIVE `welfare_sign_not_unambiguous` is a
+criterion-dependence exhibit, not a same-model drop of one
+named hypothesis, so added
+`floor_lowers_aggPatience_hl1_drop_NEGATIVE`: same `γ = 1/3`,
+same `β = ![1/2, 5/6]`, same `i = 1`, dropping only
+`hl1 : lam < 1` at `lam = 1`, with `hγ`, `hl0`, `hβ`, `hmax`
+and `hlt` exported as still holding. The conclusion bundle
+fails there: no interior stationary split exists at full pro
+rata under unequal patience (Stage 1122
+`OwnerWeights.interior_stationary_iff`, cited by name). The
+active grant leg does the work. Label remains PARTIAL
+(NEGATIVE-led); supplied welfare criterion and supplied
+saving-share identification unchanged; no upgrade. Not
+compiled in this round; CI is the verdict.

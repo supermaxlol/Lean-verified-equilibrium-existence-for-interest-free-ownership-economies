@@ -840,6 +840,40 @@ theorem no_complete_stochastic_claim :
 
 #print axioms StochasticCapstone.no_complete_stochastic_claim
 
+/-- **NEGATIVE: `hB` cannot be dropped.** The capstone
+witness economies are valid at every date, so the `hV`
+field of `Assumptions` holds for them. Only the single
+named hypothesis `hB`, the uniform-in-date bound, fails at
+`B = -1`: the cap is `5`. The bounded-excess conclusion of
+`stochastic_crra_capstone` then fails at that bound, since
+no absolute excess is at most `-2`. The bound is supplied
+in `Assumptions`, not derived from validity. -/
+theorem hB_necessary_same_model :
+    ∃ (E : ℕ → StochasticFiniteCRRA.Economy (Fin 2) (Fin 1))
+        (B : ℝ),
+      (∀ t : ℕ, StochasticFiniteCRRA.Valid (E t))
+        ∧ ¬ (∀ t : ℕ, (E t).M ≤ B
+            ∧ ∀ (i : Fin 1) (s : Fin 2), (E t).ω i s ≤ B)
+        ∧ ¬ ∃ eq : StochasticCRRAInfinite.InfiniteEquilibrium E,
+            (∀ (t : ℕ) (s : Fin 2),
+                0 ≤ eq.q t s ∧ eq.q t s ≤ 1)
+              ∧ ∀ (t : ℕ) (s : Fin 2),
+                |eq.x t s|
+                  ≤ 2 * (Fintype.card (Fin 1) : ℝ) * B := by
+  refine ⟨fun _ => StochasticFiniteCRRA.witnessEconomy, -1,
+    StochasticCRRAInfinite.infinite_witness.1, ?_, ?_⟩
+  · intro hB
+    have h0 := (hB 0).1
+    norm_num [StochasticFiniteCRRA.witnessEconomy] at h0
+  · rintro ⟨eq, -, hbound⟩
+    have h := hbound 0 0
+    have hcard : (Fintype.card (Fin 1) : ℝ) = 1 := by norm_num
+    rw [hcard] at h
+    have habs := abs_nonneg (eq.x 0 0)
+    linarith
+
+#print axioms StochasticCapstone.hB_necessary_same_model
+
 end StochasticCapstone
 
 end

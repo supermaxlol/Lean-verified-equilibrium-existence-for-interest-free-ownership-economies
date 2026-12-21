@@ -623,6 +623,118 @@ theorem toolkit_witness :
 #print axioms FixedPointToolkit.closedGraph_not_hemicontinuity
 #print axioms FixedPointToolkit.toolkit_witness
 
+/-- **Backfill witness.** The headline interface
+`brouwer_interface` applied by name to the swap map on the
+two-state price simplex. The fixed point it returns is
+`![1 / 2, 1 / 2]`, and the swap map is not the identity. -/
+theorem brouwer_interface_witness :
+    ∃ x : GEOverlap.priceSimplex (Fin 2),
+      swapSimplex x = x ∧ x.1 = ![(1 / 2 : ℝ), 1 / 2] ∧
+        swapSimplex ≠ ContinuousMap.id _ := by
+  obtain ⟨x, hx⟩ := brouwer_interface
+    (GEOverlap.priceSimplex (Fin 2)) GEOverlap.priceSimplex_convex
+    GEOverlap.priceSimplex_compact GEOverlap.priceSimplex_nonempty
+    swapSimplex
+  refine ⟨x, hx, ?_, toolkit_witness.1.choose_spec.2.2⟩
+  have hval : x.1 = swapVec x.1 := by
+    have h := congrArg Subtype.val hx
+    exact h.symm
+  have h01 : x.1 0 = x.1 1 := by
+    have h := congrFun hval 0
+    simp only [swapVec, Matrix.cons_val_zero] at h
+    exact h
+  have hsum : x.1 0 + x.1 1 = 1 := by
+    have h := x.2.2
+    rw [Fin.sum_univ_two] at h
+    exact h
+  funext s
+  fin_cases s
+  · simp only [Matrix.cons_val_zero]
+    linarith
+  · simp only [Matrix.cons_val_one, Matrix.head_cons]
+    linarith
+
+#print axioms FixedPointToolkit.brouwer_interface_witness
+
+/-- **Backfill NEGATIVE, dropping `hcvx`.** The same swap map,
+restricted to the two-point set `{![1, 0], ![0, 1]}`. The set
+is compact and nonempty, so `hcmpct` and `hne` of
+`brouwer_interface` still hold, but the named hypothesis
+`hcvx : Convex ℝ s` fails: the midpoint `![1 / 2, 1 / 2]` is
+not in the set. The swap self-map of the two-point set has
+no fixed point. Convexity is load-bearing. -/
+theorem brouwer_NEGATIVE_dropping_hcvx :
+    ∃ s : Set (Fin 2 → ℝ), ∃ f : C(s, s),
+      IsCompact s ∧ s.Nonempty ∧ ¬ Convex ℝ s ∧
+        ¬ ∃ x, f x = x := by
+  refine ⟨{![(1 : ℝ), 0], ![0, 1]},
+    ⟨fun x => ⟨swapVec x.1, ?_⟩, ?_⟩, ?_, ?_, ?_, ?_⟩
+  · have hx2 : x.1 = ![(1 : ℝ), 0] ∨ x.1 = ![(0 : ℝ), 1] := by
+      simpa only [Set.mem_insert_iff, Set.mem_singleton_iff]
+        using x.2
+    show swapVec x.1 = ![(1 : ℝ), 0]
+      ∨ swapVec x.1 = ![(0 : ℝ), 1]
+    rcases hx2 with h | h
+    · right
+      rw [h]
+      funext s
+      fin_cases s
+      · simp [swapVec]
+      · simp [swapVec]
+    · left
+      rw [h]
+      funext s
+      fin_cases s
+      · simp [swapVec]
+      · simp [swapVec]
+  · exact Continuous.subtype_mk
+      (swapVec_continuous.comp continuous_subtype_val) _
+  · exact Set.Finite.isCompact
+      (Set.finite_insert _ (Set.finite_singleton _))
+  · exact ⟨![(1 : ℝ), 0], by
+      simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
+      exact Or.inl rfl⟩
+  · intro hcvx
+    have hmid := hcvx
+      (show (![(1 : ℝ), 0] : Fin 2 → ℝ)
+          ∈ {![(1 : ℝ), 0], ![0, 1]} from by
+        simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
+        exact Or.inl rfl)
+      (show (![(0 : ℝ), 1] : Fin 2 → ℝ)
+          ∈ {![(1 : ℝ), 0], ![0, 1]} from by
+        simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
+        exact Or.inr rfl)
+      (by norm_num) (by norm_num)
+      (by norm_num : (1 / 2 : ℝ) + 1 / 2 = 1)
+    have hmid' : (1 / 2 : ℝ) • ![(1 : ℝ), 0]
+          + (1 / 2 : ℝ) • ![(0 : ℝ), 1] = ![(1 : ℝ), 0]
+        ∨ (1 / 2 : ℝ) • ![(1 : ℝ), 0]
+          + (1 / 2 : ℝ) • ![(0 : ℝ), 1] = ![(0 : ℝ), 1] := by
+      simpa only [Set.mem_insert_iff, Set.mem_singleton_iff]
+        using hmid
+    rcases hmid' with h | h
+    · have hcoord := congrFun h 0
+      simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul,
+        Matrix.cons_val_zero] at hcoord
+      norm_num at hcoord
+    · have hcoord := congrFun h 0
+      simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul,
+        Matrix.cons_val_zero] at hcoord
+      norm_num at hcoord
+  · rintro ⟨x, hx⟩
+    have hcoord : swapVec x.1 0 = x.1 0 :=
+      congrFun (congrArg Subtype.val hx) 0
+    have hx2 : x.1 = ![(1 : ℝ), 0] ∨ x.1 = ![(0 : ℝ), 1] := by
+      simpa only [Set.mem_insert_iff, Set.mem_singleton_iff]
+        using x.2
+    rcases hx2 with h | h
+    · rw [h] at hcoord
+      simp [swapVec] at hcoord
+    · rw [h] at hcoord
+      simp [swapVec] at hcoord
+
+#print axioms FixedPointToolkit.brouwer_NEGATIVE_dropping_hcvx
+
 end FixedPointToolkit
 
 end

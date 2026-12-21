@@ -104,3 +104,17 @@ Bounded excess GND leg. Clearing selects the same point.
 Argmax objective is `-(x - 1 / 2) ^ 2`. Only maximiser is `1 / 2`.
 New declarations: `swapVec`, `swapVec_continuous`, `swapVec_mem`, `swapSimplex`, `swapCorr`, `gndDiff`, `gndExcess`.
 Status remains PARTIAL. Interface only. No Schauder claim.
+
+## Backfill pair
+
+Check-first: `toolkit_witness` applied the interface theorems
+by name, but `closedGraph_not_hemicontinuity` is not a
+same-model NEGATIVE dropping one named hypothesis of a
+headline interface. Added `brouwer_interface_witness`
+(`brouwer_interface` applied by name to the swap map; fixed
+point `![1 / 2, 1 / 2]`, swap not identity) and
+`brouwer_NEGATIVE_dropping_hcvx` (same swap map on the
+two-point set `{![1, 0], ![0, 1]}`; compact and nonempty, so
+`hcmpct` and `hne` hold, only the named hypothesis
+`hcvx : Convex ℝ s` dropped; no fixed point). Additions only;
+label remains PARTIAL, interface only, no Schauder claim.

@@ -508,6 +508,50 @@ theorem floor_cost_regressions [DecidableEq I]
   · exact (ZeroCapitalExit.grant_exit_capital (I := I) γi lam hγi
       hl0 hl1 κ x hκ hx i hi K hK).2.1
 
+/-- **NEGATIVE: `hl1` in `floor_lowers_aggPatience` cannot be
+dropped.** Same Fin 2 model as `floor_cost_witness`, which
+applies `floor_lowers_aggPatience` by name at `γ = 1/3`,
+`lam = 0`, `β = ![1/2, 5/6]`, `i = 1`: same `γ`, same `β`,
+same `i`. Only the named hypothesis `hl1 : lam < 1` is
+dropped, at `lam = 1`; `hγ`, `hl0`, `hβ`, `hmax` and `hlt`
+all still hold and are exported. The conclusion fails with
+it: at full pro rata there is no interior stationary split
+under unequal patience (Stage 1122
+`OwnerWeights.interior_stationary_iff`), so no split meets
+the conclusion bundle. The grant leg, not the floor label,
+does the work. -/
+theorem floor_lowers_aggPatience_hl1_drop_NEGATIVE :
+    (0 : ℝ) < 1 / 3 ∧ (0 : ℝ) ≤ 1 ∧
+    (∀ j : Fin 2, 0 < (![1 / 2, 5 / 6] : Fin 2 → ℝ) j) ∧
+    (∀ j : Fin 2, j ≠ 1 →
+      (![1 / 2, 5 / 6] : Fin 2 → ℝ) j
+        < (![1 / 2, 5 / 6] : Fin 2 → ℝ) 1) ∧
+    (∃ j : Fin 2, (![1 / 2, 5 / 6] : Fin 2 → ℝ) j
+      < (![1 / 2, 5 / 6] : Fin 2 → ℝ) 1) ∧
+    ¬ ∃ ss : Fin 2 → ℝ, VotedOwnership.Simplex ss ∧
+      ConstrainedShares.stepK (1 / 3 : ℝ) 1 ![1 / 2, 5 / 6] ss = ss ∧
+      (∀ j, 0 < ss j) ∧
+      UnequalPatienceComputeGE.aggPatience ![1 / 2, 5 / 6] ss
+        < (![1 / 2, 5 / 6] : Fin 2 → ℝ) 1 ∧
+      UnequalPatienceComputeGE.aggPatience ![1 / 2, 5 / 6]
+          (fun j => if j = 1 then (1 : ℝ) else 0)
+        = (![1 / 2, 5 / 6] : Fin 2 → ℝ) 1 := by
+  have hβ : ∀ j : Fin 2, 0 < (![1 / 2, 5 / 6] : Fin 2 → ℝ) j := by
+    intro j
+    fin_cases j
+    · norm_num
+    · norm_num
+  refine ⟨by norm_num, by norm_num, hβ, ?_, ⟨0, by norm_num⟩, ?_⟩
+  · intro j hj
+    fin_cases j
+    · norm_num
+    · exact absurd rfl hj
+  · rintro ⟨ss, hss, hfix, hpos, -, -⟩
+    have heq := (OwnerWeights.interior_stationary_iff
+      (β := ![1 / 2, 5 / 6]) (x := ss) hβ hpos hss.2
+      (γ := 1 / 3) (by norm_num)).1 hfix 0 1
+    norm_num at heq
+
 end FloorDesignCosts
 
 #print axioms FloorDesignCosts.patienceWelfare
@@ -522,3 +566,5 @@ end FloorDesignCosts
 #print axioms FloorDesignCosts.levy_alternative_incidence
 #print axioms FloorDesignCosts.floor_cost_witness
 #print axioms FloorDesignCosts.floor_cost_regressions
+#print axioms
+  FloorDesignCosts.floor_lowers_aggPatience_hl1_drop_NEGATIVE

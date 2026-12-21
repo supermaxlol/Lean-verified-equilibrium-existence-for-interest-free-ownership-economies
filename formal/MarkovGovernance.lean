@@ -874,4 +874,97 @@ theorem markov_governance_witness :
 
 #print axioms MarkovGovernance.markov_governance_witness
 
+/-- **NEGATIVE: `hβ1` in `mixed_stationary_equilibrium_exists`
+cannot be dropped.** Same Fin 3 cycle model as
+`markov_governance_witness`, which applies the headline by
+name at `β = 1/2`: same weights `1/3`, same quotas `1/2`,
+same agenda `cyclePropG`, same payoff `cyclePayG`, same bound
+`B = 2`. Only the named hypothesis `hβ1 : β < 1` is dropped,
+at `β = 1`; `hw`, `hq`, `hβ`, `hB0` and `hB` all still hold
+and are exported. No equilibrium exists there: the value
+equation at `β = 1` reads
+`p c * (V c i - V (cyclePropG c) i) = cyclePayG c i`, and the
+first holder column forces `p 0 > 0`, the second then forces
+`V 0 1 = V 2 1 < V 1 1`, against
+`p 2 * (V 2 1 - V 1 1) = 1` with `p 2 ≥ 0`. Discounting is
+essential, not a proof artefact. -/
+theorem mixed_stationary_equilibrium_beta_one_NEGATIVE :
+    (∀ c i : Fin 3,
+      0 ≤ ((fun _ _ => (1 : ℝ) / 3) : Fin 3 → Fin 3 → ℝ) c i) ∧
+    (∀ c : Fin 3,
+      (1 : ℝ) / 2 ≤ ((fun _ => (1 : ℝ) / 2) : Fin 3 → ℝ) c) ∧
+    (0 : ℝ) ≤ 1 ∧ ¬ (1 : ℝ) < 1 ∧ (0 : ℝ) ≤ 2 ∧
+    (∀ c i : Fin 3, |cyclePayG c i| ≤ 2) ∧
+    ¬ Nonempty (MixedStationaryVotingEquilibrium
+      ((fun _ _ => (1 : ℝ) / 3) : Fin 3 → Fin 3 → ℝ)
+      ((fun _ => (1 : ℝ) / 2) : Fin 3 → ℝ) cyclePropG cyclePayG 1) := by
+  have hpaybound : ∀ c i : Fin 3, |cyclePayG c i| ≤ 2 := by
+    intro c i
+    fin_cases c
+    · fin_cases i
+      · norm_num [cyclePayG]
+      · norm_num [cyclePayG]
+      · norm_num [cyclePayG]
+    · fin_cases i
+      · norm_num [cyclePayG]
+      · norm_num [cyclePayG]
+      · norm_num [cyclePayG]
+    · fin_cases i
+      · norm_num [cyclePayG]
+      · norm_num [cyclePayG]
+      · norm_num [cyclePayG]
+  refine ⟨fun _ _ => by norm_num, fun _ => le_refl _, by norm_num,
+    by norm_num, by norm_num, hpaybound, ?_⟩
+  rintro ⟨eq⟩
+  have hval : ∀ c i : Fin 3, eq.V c i
+      = cyclePayG c i + ((1 - eq.p c) * eq.V c i
+        + eq.p c * eq.V (cyclePropG c) i) := by
+    intro c i
+    have h := congrFun (congrFun eq.value_eq c) i
+    simp only [valueOp, one_mul] at h
+    exact h
+  have hsign : ∀ a b c d : ℝ, 0 ≤ a → 0 < d → a * (b - c) = d →
+      c < b := by
+    intro a b c d ha hd h
+    by_contra hle
+    push Not at hle
+    have hnonpos := mul_nonpos_of_nonneg_of_nonpos ha
+      (sub_nonpos.mpr hle)
+    linarith
+  have e00 : eq.p 0 * (eq.V 0 0 - eq.V 2 0) = 2 := by
+    have h := hval 0 0
+    norm_num [cyclePayG, cyclePropG] at h
+    linarith
+  have e01 : eq.p 0 * (eq.V 0 1 - eq.V 2 1) = 0 := by
+    have h := hval 0 1
+    norm_num [cyclePayG, cyclePropG] at h
+    linarith
+  have e11 : eq.p 1 * (eq.V 1 1 - eq.V 0 1) = 2 := by
+    have h := hval 1 1
+    norm_num [cyclePayG, cyclePropG] at h
+    linarith
+  have e21 : eq.p 2 * (eq.V 2 1 - eq.V 1 1) = 1 := by
+    have h := hval 2 1
+    norm_num [cyclePayG, cyclePropG] at h
+    linarith
+  have hp0 : 0 < eq.p 0 := by
+    by_contra hle
+    push Not at hle
+    have hzero : eq.p 0 = 0 := le_antisymm hle (eq.p_mem 0).1
+    rw [hzero] at e00
+    norm_num at e00
+  have hV01 : eq.V 0 1 = eq.V 2 1 := by
+    rcases mul_eq_zero.mp e01 with h | h
+    · exact absurd h hp0.ne'
+    · linarith
+  have hV11 : eq.V 0 1 < eq.V 1 1 :=
+    hsign _ _ _ _ (eq.p_mem 1).1 (by norm_num) e11
+  have hlt : eq.V 2 1 < eq.V 1 1 := by linarith
+  have hnonpos := mul_nonpos_of_nonneg_of_nonpos (eq.p_mem 2).1
+    (sub_nonpos.mpr hlt.le)
+  linarith
+
+#print axioms
+  MarkovGovernance.mixed_stationary_equilibrium_beta_one_NEGATIVE
+
 end MarkovGovernance

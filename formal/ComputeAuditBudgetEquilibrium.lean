@@ -509,7 +509,7 @@ theorem headline_witness :
               AuditMarket (Fin 2))) →
       ∀ i, a i = requiredAudit (⟨fun _ : Fin 2 => (2 : ℝ), 4, 2, 2⟩ :
         AuditMarket (Fin 2)) i) := by
-  have h := audit_allocation_equilibrium
+  have h := audit_allocation_equilibrium.{0, 0}
     (⟨fun _ : Fin 2 => (2 : ℝ), 4, 2, 2⟩ : AuditMarket (Fin 2))
     (by show (0 : ℝ) < 4; norm_num)
     (by show (0 : ℝ) < 2; norm_num)

@@ -729,4 +729,33 @@ theorem infinite_cycles_witness :
 
 #print axioms InfiniteAmendmentCycles.infinite_cycles_witness
 
+/-- **NEGATIVE: `hβ1` in `cycle_is_stationary_equilibrium`
+cannot be dropped.** Same Fin 3 cycle model as
+`infinite_cycles_witness`, which applies the principal
+theorem by name at `β = 1/2`: same weights `1/3`, same quotas
+`1/2`, same agenda `cyclePropG`, same payoff `cyclePayG`.
+Only the named hypothesis `hβ1 : β < 1` is dropped, at
+`β = 1`; `hβ : 0 ≤ β` still holds. The equilibrium leg of
+the conclusion then fails outright — no mixed stationary
+voting equilibrium exists on this data at `β = 1` (Stage 1287
+`mixed_stationary_equilibrium_beta_one_NEGATIVE`, applied by
+name) — while the path leg is unchanged: `cyclePath` still
+never settles. Patience below one is essential to the cycle
+equilibrium, and the non-settling path alone is not an
+equilibrium at `β = 1`. -/
+theorem cycle_equilibrium_beta_one_NEGATIVE :
+    (0 : ℝ) ≤ 1 ∧ ¬ (1 : ℝ) < 1 ∧
+    ¬ Nonempty (MixedStationaryVotingEquilibrium
+      ((fun _ _ => (1 : ℝ) / 3) : Fin 3 → Fin 3 → ℝ)
+      ((fun _ => (1 : ℝ) / 2) : Fin 3 → ℝ) cyclePropG cyclePayG 1) ∧
+    ¬ ∃ T : ℕ, ∀ t ≥ T, cyclePath t = cyclePath T :=
+  ⟨by norm_num, by norm_num,
+    (MarkovGovernance.mixed_stationary_equilibrium_beta_one_NEGATIVE
+      ).2.2.2.2.2.2,
+    (cycle_is_stationary_equilibrium (β := 1 / 2) (by norm_num)
+      (by norm_num)).2.2.2⟩
+
+#print axioms
+  InfiniteAmendmentCycles.cycle_equilibrium_beta_one_NEGATIVE
+
 end InfiniteAmendmentCycles
