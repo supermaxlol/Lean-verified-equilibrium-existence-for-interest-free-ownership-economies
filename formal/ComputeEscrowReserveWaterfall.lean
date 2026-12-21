@@ -737,7 +737,7 @@ theorem headline_witness :
           (PrimaryEscrow.initial (fun _ : Unit => (10 : ℝ)))
           .release).funds
         = (PrimaryEscrow.initial (fun _ : Unit => (10 : ℝ))).funds) := by
-  have h := gates_block_release witnessTerms
+  have h := gates_block_release.{0, 0} witnessTerms
     (fun _ : Unit => (10 : ℝ))
     (PrimaryEscrow.initial (fun _ : Unit => (10 : ℝ)))
     (PrimaryEscrow.initial_valid witnessTerms

@@ -1324,7 +1324,7 @@ theorem no_interior_governance_steady_state [Nonempty I]
 /-- Concrete patience vote for the strict witness/NEGATIVE pair:
 two owners, issue size `1`, low rule `0`, patience `![1, 2]`, equal
 initial shares `1 / 2`. -/
-def witnessPatience : PatienceVote (Fin 2) where
+noncomputable def witnessPatience : PatienceVote (Fin 2) where
   γ := 1
   lo := 0
   β := ![1, 2]

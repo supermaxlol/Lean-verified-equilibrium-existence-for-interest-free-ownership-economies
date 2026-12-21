@@ -4,8 +4,8 @@
 input price vector `q` that Stage 1174 and the Stage 1320 draft
 take as supplied is derived here as the goods price vector of
 an input-producing network, and goods, labour and compute clear
-at that vector. Integrated in v2.32, compiled in the library; CI compiles the integrated library. Manifest, lakefile and axiom-log entries follow CI
-confirmation.
+at that vector. Integrated in v2.32. Not compiled in this backfill
+round (no local compile run); CI compiles the integrated library.
 
 ## Objective and division of labour with Stage 1320
 
@@ -144,3 +144,16 @@ named for 1120). 1247/1255 and the 1320 draft are prose only.
 ## Priority 1 and 3 audit
 
 `derived_package_exists_witness` now applies `derived_package_exists` at the two goods numbers. Productivity and basket value are proved there. The existing NEGATIVE results drop labour or change the numeraire in the same model.
+
+## Backfill audit (2026-12-21)
+
+Label PARTIAL, aligned with the formal header; not upgraded. Pair already
+present, so no Lean change: `witness_derived_prices` applies
+`derived_vector_prices` by name and `derived_package_exists_witness`
+applies `derived_package_exists` by name at the two-goods numbers, and
+the four `negative_*` theorems are same-model NEGATIVEs (no labour /
+numeraire scaling). Count verified: 941 lines, 25 declarations,
+25 qualified `#print axioms` lines. Not compiled in this round.
+Stale header compiled claim flagged and corrected above: the old
+header's "compiled in the library" contradicted the limits section's
+"Not compiled"; no compile verdict is claimed here.

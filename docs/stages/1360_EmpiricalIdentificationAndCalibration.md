@@ -107,4 +107,4 @@ declarations quantified over `Fin 2` only.
 
 ## Priority 1 and 3 audit
 
-`calibration_bounds_witness` now applies `calibration_bounds` to the first witness economy. `outside_band_NEGATIVE` moves the same target outside the band. The same valid economy then leaves the approximate fibre. No data claim is added. The stage stays PARTIAL.
+`calibration_bounds_witness` now applies `calibration_bounds` to the first witness economy. `outside_band_NEGATIVE` moves the same target outside the band. The same valid economy then leaves the approximate fibre. No data claim is added. The stage stays PARTIAL. Declaration count is 17, with 17 qualified `#print axioms` lines. The appended pair was not compiled in this backfill round; CI is the compiler verdict, and no simulation or data number is proved.

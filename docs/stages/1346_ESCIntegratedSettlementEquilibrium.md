@@ -1,9 +1,9 @@
 # Stage 1346: ESCIntegratedSettlementEquilibrium
 
 **Status: PARTIAL.** Milestone 6 institutional release point,
-deepened from the 61-line stub to a full composition stage. Not
-integrated; draft only, separate from the branch. Not compiled
-locally (no local oleans) -- CI compiles the integrated library.
+deepened from the 61-line stub to a full composition stage.
+Not compiled in this backfill round (no local compile run) --
+CI compiles the integrated library.
 
 ## What this stage does
 
@@ -142,3 +142,16 @@ Witness. `esc_integrated_settlement_equilibrium_witness` applies the headline at
 NEGATIVE. Six named negatives cover gates, ledger cash, duplication, gaps, escrow, and shares.
 
 OPEN remainder. Settlement hypotheses remain supplied. No complete economy claim is made.
+
+## Backfill audit (2026-12-21)
+
+Label PARTIAL, aligned with the formal header; not upgraded. Pair already
+present, so no Lean change:
+`esc_integrated_settlement_equilibrium_witness` applies
+`esc_integrated_settlement_equilibrium` by name at `witnessPackage`, and
+the six `negative_*` theorems plus `no_complete_esc_economy_claim` are
+same-package NEGATIVE boundaries. Count verified: 1004 lines,
+42 declarations, 42 qualified `#print axioms` lines. Not compiled in
+this round. Stale header wording corrected above ("not integrated;
+draft only, separate from the branch"); no compiled claim was present
+in the formal header.

@@ -165,3 +165,24 @@ allocations.
 ## Priority 1 and 3 audit
 
 `pareto_headline_witness` now applies weighted aggregate agreement and compensation at the two type witness. The existing NEGATIVE results use the same type and allocation model.
+
+## Backfill audit (2026-12-21)
+
+Pair already present, so no Lean change in this round and no
+`Witness1353` module exists or was added.
+`pareto_headline_witness` applies
+`pareto_implies_weighted_aggregate` and
+`compensation_exists_of_surplus` by name at the two-type
+witness, with `witness_two_types` discharging the headline
+hypotheses at numbers; the same-model NEGATIVEs include
+`aggregate_improvement_not_pareto_NEGATIVE`,
+`ranking_flips_with_weights_NEGATIVE`,
+`compensation_possible_not_paid_NEGATIVE`,
+`aggregate_improvement_breaks_floor_NEGATIVE`,
+`zero_weight_type_invisible_NEGATIVE` and
+`equal_not_optimal_heterogeneous_NEGATIVE`. Label checked:
+PARTIAL in both the formal header and this note, retained and
+not upgraded. Count by plain read: 32 declarations, each with
+a qualified `#print axioms` line. Not compiled in this round;
+this audit is a plain-read check only and the CI/lane verdict
+remains the compiler verdict.

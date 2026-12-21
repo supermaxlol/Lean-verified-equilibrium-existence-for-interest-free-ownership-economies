@@ -178,3 +178,5 @@ their source order; `div_le_iff₀`/`div_lt_iff₀`/
 ## Priority 1 and 3 audit
 
 `witness_access_participation_protection` already applies the package theorem at concrete scheme numbers. The existing NEGATIVE results drop funding, participation or levy capacity in the same scheme model. No Lean change was needed.
+
+Backfill recount (this round, note only): label remains **PARTIAL** in both the formal header and this note; no label upgrade. `witness_access_participation_protection` already applies `access_participation_protection_package` by name at concrete values, and 7 NEGATIVE declaration(s) are present in the same model, so no Lean addition was made. Declaration count is 33 with 33 qualified `#print axioms` lines (grep recount, comments excluded). Not compiled locally in this round; CI is the compile and axiom verdict.

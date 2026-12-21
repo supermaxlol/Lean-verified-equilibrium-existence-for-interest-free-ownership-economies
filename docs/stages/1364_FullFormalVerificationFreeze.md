@@ -8,8 +8,7 @@ release), row 1364 of `CLOSURE_1317_1366_MAP.md`: base is
 at 1146; gap is a green full build plus harvest at the freeze
 head. This stage formalises the freeze criteria and proves each
 leg necessary. It does not perform the build, regenerate the
-manifest, or claim a freeze. Draft only: integrated in v2.32, not
-committed, not pushed.
+manifest, or claim a freeze. Integrated in v2.32.
 
 ## The position, plainly
 
@@ -27,7 +26,7 @@ documentation state, not a build outcome.
 ## Results
 
 - `standardAxioms` / `mem_standardAxioms_iff` /
-  `sorryAx_not_standard` / `standardAxioms_card`: the whitelist
+  `sorry_axiom_not_standard` / `standardAxioms_card`: the whitelist
   is exactly `propext`, `Classical.choice`, `Quot.sound`;
   `sorryAx` is outside it. This mirrors the `STANDARD` set in
   both scripts.
@@ -46,7 +45,7 @@ documentation state, not a build outcome.
   `head_mismatch_not_freeze`, `errors_not_freeze`,
   `sorry_not_freeze`, `missing_audit_not_freeze`,
   `extra_audit_not_freeze`, `nonstandard_axiom_not_freeze`,
-  `sorryAx_not_freeze`, `toolchain_not_freeze`, plus the
+  `sorry_axiom_not_freeze`, `toolchain_not_freeze`, plus the
   two-sided forms `overcovered_not_freeze` and
   `undercovered_not_freeze`.
 - `missingStages`, `missing_empty_iff`, `missing_card`,
@@ -158,8 +157,8 @@ anonymous-constructor flattening in `freeze_ready_iff` and the
 covered NEGATIVEs. Hygiene: no `sorry`/`admit`, no variable
 named with the lambda glyph, structure fields each on their
 own line, qualified `#print axioms` for every declaration
-(54 declarations, 54 prints).
+(56 declarations, 56 prints).
 
 ## Priority 1 and 3 audit
 
-`freeze_ready_iff_witness` now applies `freeze_ready_iff` to the witness record. `one_error_not_freeze_NEGATIVE` changes only the error count in that record. No freeze is performed. The stage stays PARTIAL.
+`freeze_ready_iff_witness` now applies `freeze_ready_iff` to the witness record. `one_error_not_freeze_NEGATIVE` changes only the error count in that record. No freeze is performed. The stage stays PARTIAL. Declaration count is 56, with 56 qualified `#print axioms` lines. The appended pair was not compiled in this backfill round; CI is the compiler verdict.

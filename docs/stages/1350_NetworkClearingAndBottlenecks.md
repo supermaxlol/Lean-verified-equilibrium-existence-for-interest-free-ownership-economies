@@ -105,3 +105,19 @@ the witness `norm_num`/`fin_cases` computations.
 ## Priority 1 and 3 audit
 
 `clearing_headline_witness` now applies uniqueness, total rent and shortfall to the two tied node clearings. `rent_split_not_pinned_NEGATIVE` keeps the same chain and varies only the rent split.
+
+## Backfill audit (2026-12-21)
+
+Pair already present, so no Lean change in this round and no
+`Witness1350` module exists or was added.
+`clearing_headline_witness` (with `witness_two_node` on
+`twoNodeChain`) applies `clearing_output_unique`,
+`clearing_total_rent` and `clearing_shortfall` by name at the
+two tied nodes; `rent_split_not_pinned_NEGATIVE` is the
+same-model NEGATIVE, holding output, price and allocation fixed
+while the rent split varies. Label checked: PARTIAL in both the
+formal header and this note, retained and not upgraded.
+Count by plain read: 12 declarations, each with a qualified
+`#print axioms` line. Not compiled in this round; this audit is
+a plain-read check only and the CI/lane verdict remains the
+compiler verdict.

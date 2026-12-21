@@ -829,7 +829,8 @@ theorem assembly_drop_hlink_NEGATIVE :
   intro h
   have hlaw := h (fun (_ : ℕ → Fin 1) (_ : ℕ) =>
     (by norm_num : (0 : ℝ) ≤ 1))
-  have h0 := hlaw (0 : Fin 1) (by norm_num : (0 : ℝ) < 1)
+  have h0 := hlaw (0 : Fin 1)
+    (by norm_num : (fun (_ : Fin 1) => (1 : ℝ)) (0 : Fin 1) ≠ 0)
   have h0' : (0 : ℝ) ≤ -1 := h0
   norm_num at h0'
 

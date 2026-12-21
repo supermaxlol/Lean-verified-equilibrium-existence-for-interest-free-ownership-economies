@@ -198,3 +198,22 @@ verified by grep against the landed modules.
 ## Priority 1 and 3 audit
 
 `long_run_distribution_characterisation_witness` now applies the characterisation at patience one half and five sixths. The patient share tends to one. The other share tends to zero. The existing NEGATIVE results use the same share dynamics.
+
+## Backfill audit (2026-12-21)
+
+Pair already present, so no Lean change in this round and no
+`Witness1352` module exists or was added.
+`long_run_distribution_characterisation_witness` applies
+`long_run_distribution_characterisation` by name at patience
+`(1/2, 5/6)` from the equal start, with `witness_distribution`
+discharging the headline hypotheses at numbers; the same-model
+NEGATIVEs include `equal_start_unequal_patience_NEGATIVE`
+(equal start without equal patience),
+`small_levy_does_not_prevent_concentration_NEGATIVE`,
+`floor_on_one_holder_NEGATIVE` (floor without participation by
+every holder) and `levy_rate_not_selected_NEGATIVE`. Label
+checked: PARTIAL in both the formal header and this note,
+retained and not upgraded. Count by plain read: 27
+declarations, each with a qualified `#print axioms` line.
+Not compiled in this round; this audit is a plain-read check
+only and the CI/lane verdict remains the compiler verdict.

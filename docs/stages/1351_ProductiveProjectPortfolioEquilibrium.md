@@ -160,3 +160,21 @@ and witness, and sum-manipulation lemma names
 ## Priority 1 and 3 audit
 
 `witness_two_projects` already applies the pro rata, priority and exhaustion results at the two project portfolio. Both NEGATIVE results use the same portfolio model. No Lean change was needed.
+
+## Backfill audit (2026-12-21)
+
+Pair already present, so no Lean change in this round and no
+`Witness1351` module exists or was added.
+`witness_two_projects` applies `prorata_equilibrium`,
+`equilibrium_exhaustion`, `priority_equilibrium`,
+`issue_proceeds_compete` and `subscription_competition` by name
+at `witnessPortfolio`; the same-model NEGATIVEs are
+`individual_feasibility_not_joint_NEGATIVE` (individual fit
+without joint fundability) and
+`priority_starves_higher_return_NEGATIVE` (priority funding
+without return maximality). Label checked: PARTIAL in both the
+formal header and this note, retained and not upgraded.
+Count by plain read: 24 declarations, each with a qualified
+`#print axioms` line. Not compiled in this round; this audit is
+a plain-read check only and the CI/lane verdict remains the
+compiler verdict.

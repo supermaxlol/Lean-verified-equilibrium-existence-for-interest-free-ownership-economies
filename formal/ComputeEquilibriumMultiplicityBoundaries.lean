@@ -678,8 +678,7 @@ theorem parameter_identification_boundary_witness :
         = CRRAOverlapSaving.srate (1 / 2 : ℝ) (1 : ℝ) (1 : ℝ) →
       m = 1 :=
   fun m hm h =>
-    (parameter_identification_boundary (ι := Fin 1) (J := Fin 1)
-      (S := Fin 1) (I := Fin 1)).2.2.2.2.2.2
+    parameter_identification_boundary.2.2.2.2.2.2
       (ρ := (1 / 2 : ℝ)) (β := (1 : ℝ)) (m₁ := m) (m₂ := (1 : ℝ))
       (by norm_num) (by norm_num) (by norm_num) hm (by norm_num) h
 

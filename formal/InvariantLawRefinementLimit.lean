@@ -663,21 +663,21 @@ is exactly `1 / 4`: stationary mean `1 / 2` at grid capital, `1 / 4` at the unpr
 successor. On the constant sequence the defect does not tend to zero. Mesh control `eps n →
 0` cannot be dropped; compare Stage 1281 `grid_law_not_capital_law`, the indicator case. -/
 theorem negative_tight_without_mesh : MarkovStationary.Law witnessLaw ∧ InvariantLaws.Stationary
-        (gridKernel witnessTech witnessPolicy witnessGrid)
+        (gridKernel ComputeCapitalInvariantLaw.witnessTech witnessPolicy witnessGrid)
         witnessLaw ∧ (∀ g : Fin 2, 0 ≤ witnessGrid.point g ∧ witnessGrid.point g ≤ 1) ∧
       LipschitzBound (fun x : ℝ => |x - 1 / 4|) 1 ∧
-      |((∑ a, witnessLaw a * |stepKc witnessTech witnessPolicy a.1 (witnessGrid.point a.2) - 1 / 4|)
+      |((∑ a, witnessLaw a * |stepKc ComputeCapitalInvariantLaw.witnessTech witnessPolicy a.1 (witnessGrid.point a.2) - 1 / 4|)
           - ∑ a, witnessLaw a * |witnessGrid.point a.2 - 1 / 4|)| = 1 / 4 ∧ ¬ Tendsto (fun _ : ℕ =>
-          |((∑ a, witnessLaw a * |stepKc witnessTech witnessPolicy a.1 (witnessGrid.point a.2) - 1 / 4|)
+          |((∑ a, witnessLaw a * |stepKc ComputeCapitalInvariantLaw.witnessTech witnessPolicy a.1 (witnessGrid.point a.2) - 1 / 4|)
               - ∑ a, witnessLaw a * |witnessGrid.point a.2 - 1 / 4|)|) atTop (𝓝 0) := by
   have hpoint : (∑ a, witnessLaw a * |witnessGrid.point a.2 - 1 / 4|) = 1 / 2 := by
     simp [witnessLaw, witnessGrid, Fintype.sum_prod_type, Fin.sum_univ_two]
     norm_num [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
-  have hstep : (∑ a, witnessLaw a * |stepKc witnessTech witnessPolicy a.1 (witnessGrid.point a.2)
+  have hstep : (∑ a, witnessLaw a * |stepKc ComputeCapitalInvariantLaw.witnessTech witnessPolicy a.1 (witnessGrid.point a.2)
             - 1 / 4|) = 1 / 4 := by
-    norm_num [witnessLaw, witnessTech, witnessPolicy, witnessGrid, stepKc, δcS, Fintype.sum_prod_type,
+    norm_num [witnessLaw, ComputeCapitalInvariantLaw.witnessTech, witnessPolicy, witnessGrid, stepKc, δcS, Fintype.sum_prod_type,
       Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
-  have hdefect : |((∑ a, witnessLaw a * |stepKc witnessTech witnessPolicy a.1
+  have hdefect : |((∑ a, witnessLaw a * |stepKc ComputeCapitalInvariantLaw.witnessTech witnessPolicy a.1
                 (witnessGrid.point a.2) - 1 / 4|)
           - ∑ a, witnessLaw a * |witnessGrid.point a.2 - 1 / 4|)| = 1 / 4 := by
     rw [hstep, hpoint]
@@ -690,7 +690,7 @@ theorem negative_tight_without_mesh : MarkovStationary.Law witnessLaw ∧ Invari
   intro hlim
   have hconst : Tendsto (fun _ : ℕ => (1 / 4 : ℝ)) atTop (𝓝 0) := by
     have hfun : (fun _ : ℕ =>
-          |((∑ a, witnessLaw a * |stepKc witnessTech witnessPolicy a.1 (witnessGrid.point a.2) - 1 / 4|)
+          |((∑ a, witnessLaw a * |stepKc ComputeCapitalInvariantLaw.witnessTech witnessPolicy a.1 (witnessGrid.point a.2) - 1 / 4|)
               - ∑ a, witnessLaw a * |witnessGrid.point a.2 - 1 / 4|)|)
         = fun _ : ℕ => (1 / 4 : ℝ) :=
       funext fun _ => hdefect
