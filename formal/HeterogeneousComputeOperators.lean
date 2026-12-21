@@ -70,6 +70,13 @@ merit-order inclusion, and the identical-technology recovery of Stage 1137.
 `no_production`, cited by name at `a := a j`), Stage 1137 (recovered, not restated),
 Stage 1148 (`Register.serviceable`, `Register.Valid`, `Register.Kreg`).
 
+* `frontier_cost_witness`: `frontier_cost` applied by name at price `3`,
+  requirement `2`, capacity `10`, output `4`, input plan `8`.
+* `frontier_cost_NEGATIVE_dropping_feasible` (NEGATIVE): same prices and
+  output with input plan `4`, dropping only the `Feasible` component of
+  the named hypothesis `hF : FeasibleOp a cap j t Q X`; the frontier
+  bound fails.
+
 **Status: PARTIAL.** The operator technology, frontier, regimes and bounds are exact
 for the stated requirements, prices and capacities, but prices are given, capacities
 are inherited from the register, and no allocation, clearing or entry is derived.
@@ -339,6 +346,51 @@ theorem register_capacity_consistency {r : ComputeAssetRegister.Register J} {t :
   exact ⟨sum_le_sum fun j _ => hbound j,
     le_trans (sum_le_sum fun j _ => hQ j) (sum_le_sum fun j _ => hbound j)⟩
 
+
+/-- **Non-vacuity witness for `frontier_cost`.** One operator, one input:
+input price `3`, requirement `2` (unit cost `6`), capacity `10`, output
+`4` on the proportional plan `X = 8`. The plan is `FeasibleOp` and its
+input bill `3 * 8` attains the frontier bound `6 * 4`. -/
+theorem frontier_cost_witness :
+    FeasibleOp (fun _ _ : Unit => (2 : ℝ)) (fun _ _ => (10 : ℝ)) () 0 4
+        (fun _ : Unit => (8 : ℝ)) ∧
+      unitCostOp (fun _ : Unit => (3 : ℝ)) (fun _ _ : Unit => (2 : ℝ)) ()
+          * 4
+        ≤ ∑ k : Unit, (fun _ : Unit => (3 : ℝ)) k
+            * (fun _ : Unit => (8 : ℝ)) k := by
+  have hF : FeasibleOp (fun _ _ : Unit => (2 : ℝ))
+      (fun _ _ => (10 : ℝ)) () 0 4 (fun _ : Unit => (8 : ℝ)) :=
+    ⟨by norm_num, by norm_num, fun _k => by
+      show (2 : ℝ) * 4 ≤ 8; norm_num⟩
+  exact ⟨hF, frontier_cost (J := Unit) (ι := Unit)
+    (a := fun _ _ : Unit => (2 : ℝ)) (q := fun _ : Unit => (3 : ℝ))
+    (cap := fun _ _ => (10 : ℝ)) (fun _k => by norm_num) hF⟩
+
+/-- **NEGATIVE: `frontier_cost` needs the input-covering leg of `hF`.**
+Same price `3`, requirement `2`, capacity `10` and output `4` as
+`frontier_cost_witness`, with output non-negative and within capacity,
+but input plan `X = 4` covers only half the requirement: only the
+`Feasible` component of the named hypothesis `hF : FeasibleOp a cap j t
+Q X` fails, and the frontier bound fails (`6 * 4 ≰ 3 * 4`). A plan that
+does not buy its inputs is cheaper than the frontier because it does
+not produce the output. -/
+theorem frontier_cost_NEGATIVE_dropping_feasible :
+    (0 : ℝ) ≤ 4 ∧ (4 : ℝ) ≤ (fun _ _ => (10 : ℝ)) () 0 ∧
+      ¬ JointComputeFactorChoice.Feasible
+          ((fun _ _ : Unit => (2 : ℝ)) ()) 4 (fun _ : Unit => (4 : ℝ)) ∧
+      ¬ unitCostOp (fun _ : Unit => (3 : ℝ)) (fun _ _ : Unit => (2 : ℝ)) ()
+            * 4
+          ≤ ∑ k : Unit, (fun _ : Unit => (3 : ℝ)) k
+              * (fun _ : Unit => (4 : ℝ)) k := by
+  refine ⟨by norm_num, by norm_num, ?_, ?_⟩
+  · intro hfeas
+    have h1 := hfeas ()
+    norm_num at h1
+  · intro hbound
+    unfold unitCostOp JointComputeFactorChoice.unitCost at hbound
+    simp only [Finset.univ_unique, Finset.sum_singleton] at hbound
+    norm_num at hbound
+
 end HeterogeneousComputeOperators
 
 #print axioms HeterogeneousComputeOperators.frontier_cost
@@ -354,3 +406,5 @@ end HeterogeneousComputeOperators
 #print axioms HeterogeneousComputeOperators.equal_cost_split_free
 #print axioms HeterogeneousComputeOperators.cheapest_cannot_serve_all
 #print axioms HeterogeneousComputeOperators.register_capacity_consistency
+#print axioms HeterogeneousComputeOperators.frontier_cost_witness
+#print axioms HeterogeneousComputeOperators.frontier_cost_NEGATIVE_dropping_feasible

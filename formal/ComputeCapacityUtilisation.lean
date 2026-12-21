@@ -85,6 +85,12 @@ and Stage 1125's `output_eq` are the aggregate, one-date ancestors of
 available capacity; their equilibrium and optimisation results are cited in
 prose, not re-proved.
 
+* `idle_decomposition_witness`: `idle_decomposition` applied by name at
+  serviceable `10`, output `6`, requirement `2`, input stock `12`.
+* `idle_decomposition_NEGATIVE_dropping_hQ` (NEGATIVE): same register and
+  stocks with output `8`, dropping only the named hypothesis `hQ`
+  (`Q ≤ available`); demand idle is negative.
+
 **Status: PARTIAL.** The identities, bounds and regime quantities are exact
 for the stated register and input stocks, but output and input stocks are
 supplied, prices enter only through Stage 1133's instantiation, and no
@@ -382,6 +388,61 @@ theorem utilisation_path {j : J} {t : ℕ}
   refine ⟨by unfold bottleneckIdle; rw [hs, h1, h2]; linarith,
     by rw [h1, h2]; exact hfall⟩
 
+
+/-- **Non-vacuity witness for `idle_decomposition`.** One operator, one
+input: installed `12`, serviceable `10`, dispatched/output `6`, input
+requirement `2` and input stock `12`, so available capacity is `6` and
+the named hypothesis `hQ` (`Q ≤ available`) holds with equality. Total
+idle `10 - 6` splits into bottleneck idle plus demand idle, both
+non-negative. -/
+theorem idle_decomposition_witness :
+    (6 : ℝ) ≤ available (fun _ : Unit => (2 : ℝ)) (⟨fun _ _ => (12 : ℝ), fun _ _ => (10 : ℝ), fun _ _ => (6 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ)⟩ : Register Unit)
+        (fun _ _ _ => (12 : ℝ)) () 0 ∧
+      (10 : ℝ) - 6
+        = bottleneckIdle (fun _ : Unit => (2 : ℝ)) (⟨fun _ _ => (12 : ℝ), fun _ _ => (10 : ℝ), fun _ _ => (6 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ)⟩ : Register Unit)
+            (fun _ _ _ => (12 : ℝ)) () 0
+          + demandIdle (fun _ : Unit => (2 : ℝ)) (fun _ _ => (6 : ℝ))
+              (⟨fun _ _ => (12 : ℝ), fun _ _ => (10 : ℝ), fun _ _ => (6 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ)⟩ : Register Unit) (fun _ _ _ => (12 : ℝ)) () 0 ∧
+      0 ≤ bottleneckIdle (fun _ : Unit => (2 : ℝ)) (⟨fun _ _ => (12 : ℝ), fun _ _ => (10 : ℝ), fun _ _ => (6 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ)⟩ : Register Unit)
+            (fun _ _ _ => (12 : ℝ)) () 0 ∧
+      0 ≤ demandIdle (fun _ : Unit => (2 : ℝ)) (fun _ _ => (6 : ℝ))
+            (⟨fun _ _ => (12 : ℝ), fun _ _ => (10 : ℝ), fun _ _ => (6 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ)⟩ : Register Unit) (fun _ _ _ => (12 : ℝ)) () 0 := by
+  have hQ : (6 : ℝ) ≤ available (fun _ : Unit => (2 : ℝ)) (⟨fun _ _ => (12 : ℝ), fun _ _ => (10 : ℝ), fun _ _ => (6 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ)⟩ : Register Unit)
+      (fun _ _ _ => (12 : ℝ)) () 0 :=
+    (feasible_iff_le_available (J := Unit) (ι := Unit)
+      (a := fun _ : Unit => (2 : ℝ)) (r := (⟨fun _ _ => (12 : ℝ), fun _ _ => (10 : ℝ), fun _ _ => (6 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ)⟩ : Register Unit))
+      (X := fun _ _ _ => (12 : ℝ)) (fun _k => by norm_num)
+      (j := ()) (t := 0) (q := 6)).mp
+      ⟨by show (6 : ℝ) ≤ 10; norm_num,
+        fun _k => by show (2 : ℝ) * 6 ≤ 12; norm_num⟩
+  have h := idle_decomposition (J := Unit) (ι := Unit)
+    (a := fun _ : Unit => (2 : ℝ)) (r := (⟨fun _ _ => (12 : ℝ), fun _ _ => (10 : ℝ), fun _ _ => (6 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ)⟩ : Register Unit))
+    (X := fun _ _ _ => (12 : ℝ)) (Q := fun _ _ => (6 : ℝ)) hQ
+  exact ⟨hQ, h.1, h.2.1, h.2.2.1⟩
+
+/-- **NEGATIVE: `idle_decomposition` needs `hQ`.** Same register,
+requirement and input stock as `idle_decomposition_witness`, but output
+`8` exceeds available capacity `6`: the named hypothesis `hQ` fails and
+demand idle is negative, so the decomposition's non-negativity
+conclusion fails. Output above available capacity is not idle capacity
+of either kind; it is infeasible. -/
+theorem idle_decomposition_NEGATIVE_dropping_hQ :
+    available (fun _ : Unit => (2 : ℝ)) (⟨fun _ _ => (12 : ℝ), fun _ _ => (10 : ℝ), fun _ _ => (6 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ)⟩ : Register Unit)
+        (fun _ _ _ => (12 : ℝ)) () 0 ≤ 6 ∧
+      ¬ (8 : ℝ) ≤ available (fun _ : Unit => (2 : ℝ)) (⟨fun _ _ => (12 : ℝ), fun _ _ => (10 : ℝ), fun _ _ => (6 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ)⟩ : Register Unit)
+          (fun _ _ _ => (12 : ℝ)) () 0 ∧
+      ¬ 0 ≤ demandIdle (fun _ : Unit => (2 : ℝ)) (fun _ _ => (8 : ℝ))
+          (⟨fun _ _ => (12 : ℝ), fun _ _ => (10 : ℝ), fun _ _ => (6 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ)⟩ : Register Unit) (fun _ _ _ => (12 : ℝ)) () 0 := by
+  have hb := (available_bounds (J := Unit) (ι := Unit)
+    (a := fun _ : Unit => (2 : ℝ)) (r := (⟨fun _ _ => (12 : ℝ), fun _ _ => (10 : ℝ), fun _ _ => (6 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ)⟩ : Register Unit))
+    (X := fun _ _ _ => (12 : ℝ)) (fun _k => by norm_num) () 0).2 ()
+  have hav : 2 * available (fun _ : Unit => (2 : ℝ)) (⟨fun _ _ => (12 : ℝ), fun _ _ => (10 : ℝ), fun _ _ => (6 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ), fun _ _ => (0 : ℝ)⟩ : Register Unit)
+      (fun _ _ _ => (12 : ℝ)) () 0 ≤ 12 := hb
+  refine ⟨by linarith, by linarith, ?_⟩
+  intro hd
+  unfold demandIdle at hd
+  linarith
+
 end ComputeCapacityUtilisation
 
 #print axioms ComputeCapacityUtilisation.available_bounds
@@ -396,3 +457,5 @@ end ComputeCapacityUtilisation
 #print axioms ComputeCapacityUtilisation.full_utilisation_iff
 #print axioms ComputeCapacityUtilisation.installed_overstates_output
 #print axioms ComputeCapacityUtilisation.utilisation_path
+#print axioms ComputeCapacityUtilisation.idle_decomposition_witness
+#print axioms ComputeCapacityUtilisation.idle_decomposition_NEGATIVE_dropping_hQ

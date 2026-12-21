@@ -1,6 +1,6 @@
 # Stage 1146: ComputationalOwnershipEquilibrium (One-period computational ownership equilibrium)
 
-File: [`formal/ComputationalOwnershipEquilibrium.lean`](../../formal/ComputationalOwnershipEquilibrium.lean) (5 audited declarations; imports `ComputeIndustryGE`, `ComputeGovernance`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/ComputationalOwnershipEquilibrium.lean`](../../formal/ComputationalOwnershipEquilibrium.lean) (7 audited declarations; imports `ComputeIndustryGE`, `ComputeGovernance`, `ComputeEventStateContracts`, `ComputeProjectFinanceability`). Count corrected in this round to the 7 `#print axioms` lines in the formal file (the note previously said 5); no formal change in this round, and no new compile or CI verdict is in evidence for this round.
 
 Status: **PARTIAL**. One period at a time, log utility and full depreciation. Bundle restrictions remain for later batches.
 

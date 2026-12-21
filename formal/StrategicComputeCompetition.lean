@@ -67,6 +67,11 @@ spending-demand degeneracy.
   is cost-minimal at its total (Stage 1154 `merit_order_optimal`). Tight
   capacity removes the withholding margin; slack capacity is where
   market power lives.
+* `symmetric_equilibrium_witness`: `symmetric_equilibrium` applied by
+  name at one operator, `A = 3`, `B = 1`, cost `1`, capacity `10`.
+* `symmetric_equilibrium_NEGATIVE_dropping_hcA` (NEGATIVE): cost raised
+  to `5`, dropping only the named hypothesis `hcA : c₀ < A`; the
+  closed-form quantity is negative and not Nash.
 * `spending_demand_monopoly_degenerate` (NEGATIVE): under `p = M / Q` a
   single operator's profit `M - c₀ * Q` is strictly decreasing in `Q`;
   every positive quantity is beaten by a smaller one, supremum `M` is
@@ -677,6 +682,52 @@ theorem strategic_not_cost_efficient {x : J → ℝ} {i j : J} (hB : 0 < B)
       have : (0:ℝ) < (c j - c i) * ε := mul_pos (by linarith) hεpos
       linarith⟩
 
+/-- **Non-vacuity witness for `symmetric_equilibrium`.** One operator,
+demand intercept `A = 3`, slope `B = 1`, common cost `c₀ = 1`, capacity
+`10`: the closed-form quantity `(3 - 1) / (1 * (1 + 1)) = 1` is Nash
+and is the unique interior Nash quantity. -/
+theorem symmetric_equilibrium_witness :
+    NashEq (fun _ : Unit => (1 : ℝ)) (fun _ : Unit => (10 : ℝ)) 3 1
+        (fun _ : Unit =>
+          ((3 : ℝ) - 1) / (1 * ((Fintype.card Unit : ℝ) + 1))) ∧
+      ∀ x : Unit → ℝ,
+        NashEq (fun _ : Unit => (1 : ℝ)) (fun _ : Unit => (10 : ℝ)) 3 1 x →
+        (∀ j : Unit, 0 < x j ∧ x j < (fun _ : Unit => (10 : ℝ)) j) →
+        ∀ j : Unit,
+          x j = ((3 : ℝ) - 1) / (1 * ((Fintype.card Unit : ℝ) + 1)) :=
+  symmetric_equilibrium (J := Unit) (c := fun _ : Unit => (1 : ℝ))
+    (cap := fun _ : Unit => (10 : ℝ)) (A := 3) (B := 1) (c₀ := 1)
+    (by norm_num) (by norm_num) (fun _j : Unit => rfl)
+    (fun _j : Unit => by simp only [Fintype.card_unit]; norm_num)
+
+/-- **NEGATIVE: `symmetric_equilibrium` needs the named hypothesis
+`hcA : c₀ < A`.** Same demand `A = 3`, slope `B = 1` and capacity `10`
+with common cost raised to `c₀ = 5`, so `hB`, `hc` and `hcap` still
+hold but `hcA` fails; the closed-form quantity is then negative, so it
+is not Nash and the conclusion fails. -/
+theorem symmetric_equilibrium_NEGATIVE_dropping_hcA :
+    (0 : ℝ) < 1 ∧
+      (∀ j : Unit, (fun _ : Unit => (5 : ℝ)) j = 5) ∧
+      (∀ j : Unit,
+        ((3 : ℝ) - 5) / (1 * ((Fintype.card Unit : ℝ) + 1))
+          ≤ (fun _ : Unit => (10 : ℝ)) j) ∧
+      ¬ (5 : ℝ) < 3 ∧
+      ¬ (NashEq (fun _ : Unit => (5 : ℝ)) (fun _ : Unit => (10 : ℝ)) 3 1
+          (fun _ : Unit =>
+            ((3 : ℝ) - 5) / (1 * ((Fintype.card Unit : ℝ) + 1))) ∧
+        ∀ x : Unit → ℝ,
+          NashEq (fun _ : Unit => (5 : ℝ)) (fun _ : Unit => (10 : ℝ)) 3 1 x →
+          (∀ j : Unit, 0 < x j ∧ x j < (fun _ : Unit => (10 : ℝ)) j) →
+          ∀ j : Unit,
+            x j = ((3 : ℝ) - 5) / (1 * ((Fintype.card Unit : ℝ) + 1))) := by
+  refine ⟨by norm_num, fun _j : Unit => rfl,
+    fun _j : Unit => by simp only [Fintype.card_unit]; norm_num,
+    by norm_num, ?_⟩
+  rintro ⟨hNash, -⟩
+  have hb := (hNash.1 ()).1
+  simp only [Fintype.card_unit] at hb
+  norm_num at hb
+
 end StrategicComputeCompetition
 
 #print axioms StrategicComputeCompetition.stratProfit_update
@@ -689,3 +740,5 @@ end StrategicComputeCompetition
 #print axioms StrategicComputeCompetition.binding_caps_competitive
 #print axioms StrategicComputeCompetition.spending_demand_monopoly_degenerate
 #print axioms StrategicComputeCompetition.strategic_not_cost_efficient
+#print axioms StrategicComputeCompetition.symmetric_equilibrium_witness
+#print axioms StrategicComputeCompetition.symmetric_equilibrium_NEGATIVE_dropping_hcA

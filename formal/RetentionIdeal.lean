@@ -123,7 +123,7 @@ three households with unit weights, ideal rates `![0, 1 / 2, 1]`,
 constant values `Vk = 0` and alternative rate `x = 1`. -/
 theorem voted_undefeated_witness :
     ∑ _k : Fin 3, (1 : ℝ) ≤
-      2 * ∑ k ∈ Finset.univ.filter
+      2 * ∑ _k ∈ Finset.univ.filter
         (fun k => (fun (_ : Fin 3) (_ : ℝ) => (0 : ℝ)) k 1 ≤
           (fun (_ : Fin 3) (_ : ℝ) => (0 : ℝ)) k
             (rmed (fun _ : Fin 3 => (1 : ℝ)) ![0, 1 / 2, 1])), (1 : ℝ) :=
@@ -157,7 +157,7 @@ theorem voted_undefeated_without_concavity_NEGATIVE :
         else if y = 1 then 1 else 0)) ∧
     rmed (fun _ : Fin 3 => (1 : ℝ)) ![0, 1 / 2, 1] = 1 / 2 ∧
     ¬ ∑ _k : Fin 3, (1 : ℝ) ≤
-      2 * ∑ k ∈ Finset.univ.filter
+      2 * ∑ _k ∈ Finset.univ.filter
         (fun k => (fun (k : Fin 3) (y : ℝ) =>
             if y = ![0, 1 / 2, 1] k then (2 : ℝ)
             else if y = 1 then 1 else 0) k 1 ≤
@@ -188,13 +188,19 @@ theorem voted_undefeated_without_concavity_NEGATIVE :
   refine ⟨fun _ => zero_le_one,
     fun k => by fin_cases k <;> refine ⟨?_, ?_⟩ <;> norm_num,
     fun k x _hx => ?_, ⟨zero_le_one, le_rfl⟩, fun hV => ?_, hrmed, ?_⟩
-  · dsimp only
-    rw [if_pos rfl]
+  · show (if x = ![(0 : ℝ), 1 / 2, 1] k then (2 : ℝ)
+        else if x = 1 then 1 else 0) ≤
+        (if ![(0 : ℝ), 1 / 2, 1] k = ![(0 : ℝ), 1 / 2, 1] k then (2 : ℝ)
+        else if ![(0 : ℝ), 1 / 2, 1] k = 1 then 1 else 0)
+    rw [ite_eq_left rfl]
     split_ifs <;> norm_num
-  · have hc := (hV 0).2 (x := (0 : ℝ)) (y := (1 : ℝ))
-      ⟨le_rfl, zero_le_one⟩ ⟨zero_le_one, le_rfl⟩
-      (a := 1 / 2) (b := 1 / 2) (by norm_num) (by norm_num) (by norm_num)
-    simp only [Matrix.cons_val_zero] at hc
+  · have hc := (hV (0 : Fin 3)).2
+      (show (0 : ℝ) ∈ Icc (0 : ℝ) 1 from ⟨le_rfl, zero_le_one⟩)
+      (show (1 : ℝ) ∈ Icc (0 : ℝ) 1 from ⟨zero_le_one, le_rfl⟩)
+      (show (0 : ℝ) ≤ 1 / 2 by norm_num)
+      (show (0 : ℝ) ≤ 1 / 2 by norm_num)
+      (show (1 / 2 : ℝ) + 1 / 2 = 1 by norm_num)
+    simp only [Matrix.cons_val_zero, smul_eq_mul] at hc
     norm_num at hc
   · rw [hrmed]
     simp only [Finset.sum_filter, Fin.sum_univ_three]

@@ -112,12 +112,14 @@ theorem ratio_ergodic_composition_witness :
         (nhds 0) := by
   have hmeas : Measurable (ErgodicShares.shift (Sx := Fin 1)) := by
     unfold ErgodicShares.shift
-    exact measurable_pi_lambda (fun y : ℕ → Fin 1 => fun i : ℕ => y (i + 1))
+    exact Measurable.of_eval
+      (f := fun y : ℕ → Fin 1 => fun i : ℕ => y (i + 1))
       fun i => measurable_pi_apply (i + 1)
   have herg : Ergodic ErgodicShares.shift
       (MeasureTheory.Measure.dirac (fun _ : ℕ => (0 : Fin 1))) := by
     refine ⟨⟨hmeas, ?_⟩, ⟨fun {s} _ _ => ?_⟩⟩
-    · simp [MeasureTheory.Measure.map_dirac hmeas, ErgodicShares.shift]
+    · exact MeasureTheory.Measure.map_dirac' hmeas
+        (fun _ : ℕ => (0 : Fin 1))
     · rw [Filter.eventuallyEmptyOrUniv_iff]
       by_cases ha : (fun _ : ℕ => (0 : Fin 1)) ∈ s
       · exact Or.inl (by rwa [MeasureTheory.ae_dirac_eq])
@@ -136,7 +138,7 @@ theorem ratio_ergodic_composition_witness :
   have hx : ∀ (y : ℕ → Fin 1) (t : ℕ) (h : Fin 2),
       0 < (fun (_ : ℕ → Fin 1) (t : ℕ) (k : Fin 2) => if k = 0 then (2 : ℝ) ^ t else 1) y t h := by
     intro y t h
-    by_cases hh : h = 0 <;> simp only [hh, if_true, if_false]
+    by_cases hh : h = 0; simp only [hh, ite_true, ite_false]
     · exact pow_pos (by norm_num) t
     · norm_num
   have hstep : ∀ (y : ℕ → Fin 1) (t : ℕ) (k : Fin 2),

@@ -84,6 +84,12 @@ reserve identity, and the funded-preservation inequality.
 **Built on.** Stages 1147, 1148 (register interface), 1149 (budget
 interface), 1073, 1138, 1139, 1141.
 
+* `target_preserved_witness`: `target_preserved_iff` applied by name at
+  target `10`, rates `1/20, 1/20, 0`, stock `10`, investment `1`.
+* `target_preserved_NEGATIVE_dropping_hKc` (NEGATIVE): same rates,
+  investment and target with stock path `10 + t`, dropping only the named
+  hypothesis `hKc` (the stock law); the equivalence fails.
+
 **Status: PARTIAL.** The policy accounting, trichotomy and both
 exhaustion results are proved for the stated dated model, but rates,
 price and inflow are supplied, investment is not chosen by operators,
@@ -366,6 +372,62 @@ theorem policy_1147 {ι : Type*} [Fintype ι] {A α β K0 : ℝ}
   unfold required ComputeCapitalTransition.δc
   exact Iff.rfl
 
+
+/-- **Non-vacuity witness for `target_preserved_iff`.** Target `B = 10`,
+wear and retirement rates `1 / 20` each, no obsolescence, constant stock
+`10` and constant investment `1`, exactly the required replacement
+`(1 / 20 + 1 / 20 + 0) * 10`. The stock law `hKc` holds and the target is
+held at every date. -/
+theorem target_preserved_witness :
+    (∀ t : ℕ, (fun _ : ℕ => (10 : ℝ)) (t + 1)
+        = (1 - ((fun _ : ℕ => (1 / 20 : ℝ)) t
+            + (fun _ : ℕ => (1 / 20 : ℝ)) t
+            + (fun _ : ℕ => (0 : ℝ)) t)) * (fun _ : ℕ => (10 : ℝ)) t
+          + (fun _ : ℕ => (1 : ℝ)) t) ∧
+      ∀ t : ℕ, (fun _ : ℕ => (10 : ℝ)) t = 10 := by
+  have hKc : ∀ t : ℕ, (fun _ : ℕ => (10 : ℝ)) (t + 1)
+      = (1 - ((fun _ : ℕ => (1 / 20 : ℝ)) t
+          + (fun _ : ℕ => (1 / 20 : ℝ)) t
+          + (fun _ : ℕ => (0 : ℝ)) t)) * (fun _ : ℕ => (10 : ℝ)) t
+        + (fun _ : ℕ => (1 : ℝ)) t := fun t => by norm_num
+  refine ⟨hKc, ?_⟩
+  exact (target_preserved_iff (Kc := fun _ : ℕ => (10 : ℝ))
+    (I := fun _ : ℕ => (1 : ℝ)) (δw := fun _ : ℕ => (1 / 20 : ℝ))
+    (δr := fun _ : ℕ => (1 / 20 : ℝ)) (δo := fun _ : ℕ => (0 : ℝ))
+    (B := 10) hKc).mpr ⟨rfl, fun t => by norm_num⟩
+
+/-- **NEGATIVE: `target_preserved_iff` needs the stock law `hKc`.** Same
+rates, investment `1` and target `10` as `target_preserved_witness`, and
+the stock starts at the target, but the stock path `Kc t = 10 + t` does
+not obey the named hypothesis `hKc`. The right-hand side of the
+equivalence holds while the target is not held, so the equivalence
+fails: meeting the requirement formula alone, without the stock law,
+does not preserve anything. -/
+theorem target_preserved_NEGATIVE_dropping_hKc :
+    (fun t : ℕ => (10 : ℝ) + t) 0 = 10 ∧
+      (∀ t : ℕ, (fun _ : ℕ => (1 : ℝ)) t
+        = ((fun _ : ℕ => (1 / 20 : ℝ)) t + (fun _ : ℕ => (1 / 20 : ℝ)) t
+            + (fun _ : ℕ => (0 : ℝ)) t) * 10) ∧
+      ¬ (∀ t : ℕ, (fun t : ℕ => (10 : ℝ) + t) (t + 1)
+          = (1 - ((fun _ : ℕ => (1 / 20 : ℝ)) t
+              + (fun _ : ℕ => (1 / 20 : ℝ)) t
+              + (fun _ : ℕ => (0 : ℝ)) t)) * (fun t : ℕ => (10 : ℝ) + t) t
+            + (fun _ : ℕ => (1 : ℝ)) t) ∧
+      ¬ ((∀ t : ℕ, (fun t : ℕ => (10 : ℝ) + t) t = 10) ↔
+        (fun t : ℕ => (10 : ℝ) + t) 0 = 10 ∧
+          ∀ t : ℕ, (fun _ : ℕ => (1 : ℝ)) t
+            = ((fun _ : ℕ => (1 / 20 : ℝ)) t
+                + (fun _ : ℕ => (1 / 20 : ℝ)) t
+                + (fun _ : ℕ => (0 : ℝ)) t) * 10) := by
+  refine ⟨by norm_num, fun t => by norm_num, ?_, ?_⟩
+  · intro hKc
+    have h0 := hKc 0
+    norm_num at h0
+  · intro hiff
+    have hheld := hiff.mpr ⟨by norm_num, fun t => by norm_num⟩
+    have h1 := hheld 1
+    norm_num at h1
+
 end ComputeReplacementPolicy
 
 #print axioms ComputeReplacementPolicy.required_decomposition
@@ -383,3 +445,5 @@ end ComputeReplacementPolicy
 #print axioms ComputeReplacementPolicy.funded_preservation_inequality
 #print axioms ComputeReplacementPolicy.partial_depreciation_requirement
 #print axioms ComputeReplacementPolicy.policy_1147
+#print axioms ComputeReplacementPolicy.target_preserved_witness
+#print axioms ComputeReplacementPolicy.target_preserved_NEGATIVE_dropping_hKc

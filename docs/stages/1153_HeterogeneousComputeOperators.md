@@ -37,6 +37,12 @@ the proportional special case (`a j k = a₀ k / θ j`), not a separate model.
   do not pin the split; same total output, same total cost.
 - `cheapest_cannot_serve_all` (NEGATIVE) — cheapest capacity below required output
   forces another producer and cost strictly above `c j₀ * Qtot`.
+- `frontier_cost_witness` — `frontier_cost` applied by name at price `3`,
+  requirement `2`, capacity `10`, output `4`, input plan `8` (frontier bound
+  attained, `6 * 4 ≤ 3 * 8`).
+- `frontier_cost_NEGATIVE_dropping_feasible` (NEGATIVE) — same prices and
+  output with input plan `4`, dropping only the `Feasible` component of the
+  named hypothesis `hF : FeasibleOp a cap j t Q X`; the frontier bound fails.
 - `register_capacity_consistency` — capacities aggregate to at most `Kreg t`; no
   feasible allocation exceeds the register stock.
 
@@ -49,6 +55,9 @@ capacity rent, aggregate accounting, cost bounds, merit-order inclusion, Stage 1
 recovery, both NEGATIVE boundaries, register consistency.
 Not derived: allocation/dispatch, clearing, price formation, entry/exit, strategic
 behaviour, rationing, tied-rent allocation, capacity choice, rent ownership.
+
+
+Backfill evidence: `frontier_cost_witness` and `frontier_cost_NEGATIVE_dropping_feasible` added in this round (15 audited declarations in the formal file, up from 13); not compiled and no CI verdict in this evidence. Label aligned to the formal header (**PARTIAL**), no mismatch, no upgrade.
 
 ## Built on
 

@@ -37,6 +37,12 @@ replacement reserve stays an earmarking inside cash.
   every horizon forces `δ * B ≤ r` and `q * δ * B ≤ g`, the constant
   path `I t = δ * B` is viable when they hold, and the kernel form is
   Stage 1139 `sustainable_iff`. No dated kernel claim.
+- `viable_iff_cumulative_witness`: headline `viable_iff_cumulative`
+  applied by name at constant stock/floor `1`, zero investment and
+  outflow rates, clearing every date, zero budget, horizon `1`.
+- `viable_iff_cumulative_NEGATIVE_dropping_hKc` (NEGATIVE): same model
+  with stock dropping `1` to `0` after date `0`, dropping only the named
+  hypothesis `hKc`; every cumulative leg holds, viability fails.
 - `viability_wave1`: for a Stage 1155 dynamic-equilibrium operator,
   clearing, solvency and market-pinned receipts/input costs/capex hold
   by construction, so viability is exactly capacity floor plus reserve
@@ -70,3 +76,9 @@ receipts clearing-pinned, not evidence-recognised; entry/exit is 1157;
 stochastic/system viability is 1192/1204. This is not the Stage 1186
 reproduction milestone: households, goods production and endogenous
 saving are absent. No real-economy number.
+
+Backfill evidence: `viable_iff_cumulative_witness` and
+`viable_iff_cumulative_NEGATIVE_dropping_hKc` added in this round
+(11 audited declarations in the formal file, up from 9); not compiled
+and no CI verdict in this evidence. Label aligned to the formal header
+(**PARTIAL**), no mismatch, no upgrade.

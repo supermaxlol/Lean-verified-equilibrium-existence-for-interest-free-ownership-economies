@@ -269,9 +269,8 @@ theorem unique_bottleneck_witness :
       simp
   have h := unique_bottleneck (by norm_num) hE hk0
   refine ⟨by norm_num, hk0, by norm_num, h.2.1, ?_, by norm_num, ?_⟩
-  · simpa using h.2.2.1
-  · have hrent := h.2.2.2.2
-    simpa using hrent
+  · simp
+  · simp
 
 /-- **NEGATIVE: `unique_bottleneck` needs a strict bottleneck.** The same
 spending, price and output as `unique_bottleneck_witness`, but capacities are

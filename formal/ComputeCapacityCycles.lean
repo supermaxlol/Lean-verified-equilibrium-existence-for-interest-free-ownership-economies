@@ -447,6 +447,52 @@ theorem cycle_welfare_accounts {δ M Kstar d : ℝ}
   rw [hs0, hs1]
   simp
 
+/-- Concrete witness: `δ = γ = 1 / 2`, rest point `10`, initial
+capacity `12`, spending `20`. Applies `stability_boundary` by name. -/
+theorem witness1162_stability_boundary :
+    Tendsto (fun t => cycleK (1 / 2) (1 / 2) 10 12 t) atTop (𝓝 10) ∧
+    Tendsto (fun t => 20 / cycleK (1 / 2) (1 / 2) 10 12 t)
+      atTop (𝓝 (20 / 10)) ∧
+    Tendsto (fun t => cycleI (1 / 2) (1 / 2) 10 12 t)
+      atTop (𝓝 ((1 / 2) * 10)) :=
+  (stability_boundary (δ := 1 / 2) (γ := 1 / 2) (Kstar := 10)
+    (K0 := 12) (M := 20) (by norm_num) (by norm_num)).mpr (by norm_num)
+
+/-- NEGATIVE dropping the named hypothesis `hd` (`K0 ≠ Kstar`):
+starting at the rest point `K0 = Kstar = 10` with `δ = 1 / 2`,
+`γ = 3`, outside the stability boundary, capacity, price and
+additions are nevertheless constant, hence convergent. -/
+theorem negative1162_dropping_hd :
+    Tendsto (fun t => cycleK (1 / 2) 3 10 10 t) atTop (𝓝 10) ∧
+    Tendsto (fun t => 20 / cycleK (1 / 2) 3 10 10 t)
+      atTop (𝓝 (20 / 10)) ∧
+    Tendsto (fun t => cycleI (1 / 2) 3 10 10 t)
+      atTop (𝓝 ((1 / 2) * 10)) ∧
+    ¬ |(1 : ℝ) - 1 / 2 - 3| < 1 := by
+  have hconst : ∀ t, cycleK (1 / 2) 3 10 10 t = 10 := by
+    intro t
+    have h := gap_multiplier (1 / 2) 3 10 10 t
+    rw [show (10 : ℝ) - 10 = 0 by norm_num, mul_zero, sub_eq_zero] at h
+    exact h
+  have hfunK : (fun t => cycleK (1 / 2) 3 10 10 t)
+      = fun _ : ℕ => (10 : ℝ) := funext hconst
+  have hfunP : (fun t => 20 / cycleK (1 / 2) 3 10 10 t)
+      = fun _ : ℕ => 20 / (10 : ℝ) := by
+    funext t
+    rw [hconst t]
+  have hfunI : (fun t => cycleI (1 / 2) 3 10 10 t)
+      = fun _ : ℕ => (1 / 2) * (10 : ℝ) := by
+    funext t
+    rw [cycleI, hconst t]
+    norm_num
+  refine ⟨?_, ?_, ?_, by norm_num⟩
+  · rw [hfunK]
+    exact tendsto_const_nhds
+  · rw [hfunP]
+    exact tendsto_const_nhds
+  · rw [hfunI]
+    exact tendsto_const_nhds
+
 end ComputeCapacityCycles
 
 #print axioms ComputeCapacityCycles.gap_multiplier
@@ -458,3 +504,5 @@ end ComputeCapacityCycles
 #print axioms ComputeCapacityCycles.floor_truncates_cycle
 #print axioms ComputeCapacityCycles.damped_rule_stabilises
 #print axioms ComputeCapacityCycles.cycle_welfare_accounts
+#print axioms ComputeCapacityCycles.witness1162_stability_boundary
+#print axioms ComputeCapacityCycles.negative1162_dropping_hd

@@ -323,26 +323,22 @@ theorem esc_transition_composition_witness :
       ⟨fun _ => one_pos, fun _ _ => by norm_num, fun _ => by simp⟩,
       fun _ => 0, fun _ => le_refl 0, 0, le_refl 0⟩,
     hw, h3, hf, hx, fun _ => one_pos, hcert, ?_⟩
-  exact esc_transition_composition (A := Unit) (P := Fin 2) (K := Bool)
+  have hcomp := esc_transition_composition (A := Unit) (P := Fin 2) (K := Bool)
     (H := Fin 1) (J := Fin 1) (S := Fin 1) (A' := Fin 1)
-    (N := fun _ : Fin 1 => (1 : ℝ)) hw h3 hf hx (fun _ : Fin 1 => one_pos)
+    (N := fun _ => (1 : ℝ)) hw h3 hf hx (fun _ => one_pos)
     ⟨fun _ => True, 0, fun _ _ => ∅, fun _ _ => ∅, fun _ => True⟩
-    (fun _ : ℕ => (⟨fun _ : Fin 1 => ⟨1, 1, fun _ : Fin 1 => (1 : ℝ),
-        fun _ : Fin 1 => (1 : ℝ), fun _ : Fin 1 => (1 : ℝ),
-        fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ), one_pos, one_pos,
-        fun _ : Fin 1 => one_pos, fun _ : Fin 1 => one_pos,
-        fun _ : Fin 1 => one_pos, fun (_ : Fin 1) (_ : Fin 1) => by norm_num,
-        hinj⟩,
-      fun _ : Fin 1 => (1 : ℝ), fun _ : Fin 1 => one_pos,
-      fun _ : Fin 1 => (0 : ℝ), fun _ : Fin 1 => (1 : ℝ),
-      fun _ : Fin 1 => (0 : ℝ), fun _ : Fin 1 => le_refl 0, 0, le_refl 0⟩ :
-      CanonicalState.Inputs (Fin 1) (Fin 1) (Fin 1)))
-    (⟨fun _ : Fin 1 => (1 : ℝ), fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ),
-      ⟨fun _ : Fin 1 => one_pos, fun (_ : Fin 1) (_ : Fin 1) => by norm_num,
-        fun _ : Fin 1 => by simp⟩,
-      fun _ : Fin 1 => (0 : ℝ), fun _ : Fin 1 => le_refl 0, 0, le_refl 0⟩ :
-      CanonicalState.State (Fin 1) (Fin 1) (fun _ : Fin 1 => (1 : ℝ)))
+    (fun _ => ⟨fun _ => ⟨1, 1, fun _ => 1, fun _ => 1, fun _ => 1,
+        fun _ _ => 1, one_pos, one_pos, fun _ => one_pos, fun _ => one_pos,
+        fun _ => one_pos, fun _ _ => by norm_num, hinj⟩,
+      fun _ => 1, fun _ => one_pos, fun _ => 0, fun _ => 1, fun _ => 0,
+      fun _ => le_refl 0, 0, le_refl 0⟩)
+    ⟨fun _ => 1, fun _ _ => 1,
+      ⟨fun _ => one_pos, fun _ _ => by norm_num, fun _ => by simp⟩,
+      fun _ => 0, fun _ => le_refl 0, 0, le_refl 0⟩
     0 hcert
+  refine ⟨?_, ?_⟩
+  · simpa using hcomp.1
+  · exact hcomp.2
 
 /-- NEGATIVE for `esc_transition_composition`: dropping the named hypothesis
 `hs` (reachability of the institution record) breaks the ESC conclusion in

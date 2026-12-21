@@ -477,7 +477,7 @@ theorem derived_stationary_equilibrium {J G Ih : Type*} [Fintype J] [Fintype G] 
 `K = L = 1`, `w = r = 1 / 2`, `γ = 1`, hours `1 / 2`, shares `1`. -/
 theorem witness_stationary_reproduction :
     SelfReproduction.Productive (fun _ _ : Unit => acoef 1 (1 / 2) (1 / 2) 1 1) ∧
-      (∀ g : Unit, 0 ≤ gross 1 (1 / 2) (1 / 2) 1 1) ∧
+      (∀ _g : Unit, 0 ≤ gross 1 (1 / 2) (1 / 2) 1 1) ∧
       (∀ g : Unit, gross 1 (1 / 2) (1 / 2) 1 1 =
         SelfReproduction.mulVec (fun _ _ : Unit => acoef 1 (1 / 2) (1 / 2) 1 1)
           (fun _ : Unit => gross 1 (1 / 2) (1 / 2) 1 1) g +

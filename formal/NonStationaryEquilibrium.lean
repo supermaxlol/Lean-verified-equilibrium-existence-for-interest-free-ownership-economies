@@ -414,9 +414,7 @@ theorem witness_exists_nonstationary :
         simp only [ConstrainedShares.stepK, ConstrainedShares.saveStep,
           VotedOwnership.issue, Fin.sum_univ_one, Fintype.card_fin]
         norm_num
-      simplex := ⟨fun _ : Fin 1 => by norm_num, by
-        rw [Fin.sum_univ_one]
-        norm_num⟩ }
+      simplex := ⟨fun _ : Fin 1 => by norm_num, by rw [Fin.sum_univ_one]⟩ }
   have hx0 : Simplex (fun _ : Fin 1 => (1 : ℝ)) :=
     ⟨fun _ : Fin 1 => by norm_num, by simp⟩
   exact exists_nonstationary hH (by norm_num) (by norm_num) (by norm_num)
@@ -470,9 +468,7 @@ theorem exists_nonstationary_NEGATIVE_dropping_hne :
         simp only [ConstrainedShares.stepK, ConstrainedShares.saveStep,
           VotedOwnership.issue, Fin.sum_univ_one, Fintype.card_fin]
         norm_num
-      simplex := ⟨fun _ : Fin 1 => by norm_num, by
-        rw [Fin.sum_univ_one]
-        norm_num⟩ }
+      simplex := ⟨fun _ : Fin 1 => by norm_num, by rw [Fin.sum_univ_one]⟩ }
   intro t
   exact (path_constant hH hS t).1
 

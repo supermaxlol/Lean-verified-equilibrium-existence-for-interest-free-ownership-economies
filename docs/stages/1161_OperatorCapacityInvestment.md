@@ -1,8 +1,9 @@
 # Stage 1161 — OperatorCapacityInvestment
 
-**Status: PARTIAL.** Symmetric equilibrium exact; asymmetric existence,
-dynamics and welfare not claimed. Integrated in v2.31; compiled in the library
-build (CI is the first full check).
+**Status: PARTIAL** (aligned to the formal header; no upgrade).
+Symmetric equilibrium exact; asymmetric existence, dynamics and
+welfare not claimed. Backfill witness/NEGATIVE below are not
+compiled and no CI verdict is in evidence for them.
 
 ## What is proved
 
@@ -48,6 +49,12 @@ operator income).
   response under fixed spending. The single-operator problem is bang-bang
   at a supplied price: Stage 1125's threshold, cited as
   `price_given_threshold`.
+
+- `witness1161_symmetric_nash` — concrete witness (`Fin 2`,
+  `M = 8`, `c = u = 1`) applying `symmetric_nash_exists` by name.
+- `negative1161_dropping_hn` (NEGATIVE) — dropping named hypothesis
+  `hn` (`2 ≤ Fintype.card J`): one operator, symmetric capacity `0`
+  is not Nash. (13 audited declarations in total.)
 
 ## Supplied versus derived
 
