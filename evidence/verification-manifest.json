@@ -12027,7 +12027,7 @@
       "stage": 760,
       "title": "LEMONS_LOOP",
       "source": "formal/LemonsLoop.lean",
-      "source_sha256": "6076a38d49f44ec3bcfb9a17a65f3007f61b93f30dbe57ef2a0a622cd61bf8f9",
+      "source_sha256": "2da2436c57d1209514e7c33a32d92e5655de402bd39801012e00d91c17a629a0",
       "audit_log": "evidence/axioms/LemonsLoop.txt",
       "audit_log_sha256": "f815ea7c3635671b2e380630325a424055c5298eb2c9d9496c26d41f0c0ec873",
       "audited_declarations": [
