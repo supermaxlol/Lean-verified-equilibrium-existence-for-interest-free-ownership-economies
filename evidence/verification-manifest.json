@@ -17,7 +17,7 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
   "module_count": 1890,
-  "audited_endpoints": 18532,
+  "audited_endpoints": 18535,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -18236,9 +18236,9 @@
       "stage": 1061,
       "title": "EVENT_HISTORY",
       "source": "formal/EventHistory.lean",
-      "source_sha256": "52d43a89a5911177836e031e170fdfd05b10673d42a20377e9f9a800819f23f5",
+      "source_sha256": "b7af874e319c1fc5ecabfe383513e14f3f05afcea87fc86d8b8c25acabd229e1",
       "audit_log": "evidence/axioms/EventHistory.txt",
-      "audit_log_sha256": "68cebfda8d351328088ba7509b8a92beeb0cf90aa75acf8f208768b8e9972d3b",
+      "audit_log_sha256": "1aaa12f403415d2e291225862aba19b2e5ad2d0f69aec6883119823fcec58158",
       "audited_declarations": [
         "EventHistory.wf_nil",
         "EventHistory.wf_append",
@@ -18252,7 +18252,10 @@
         "EventHistory.stored_event_identity",
         "EventHistory.wf_stored_composition",
         "EventHistory.wf_stored_composition_witness",
-        "EventHistory.wf_stored_composition_NEGATIVE"
+        "EventHistory.wf_stored_composition_NEGATIVE",
+        "EventHistory.wf_general",
+        "EventHistory.wf_general_witness",
+        "EventHistory.wf_general_NEGATIVE"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -20934,7 +20937,7 @@
       "stage": 1161,
       "title": "OPERATOR_CAPACITY_INVESTMENT",
       "source": "formal/OperatorCapacityInvestment.lean",
-      "source_sha256": "0bbd5d1f00282dd99f67a1c7d8cf7b0515383013479879d08cc34bda388ef01b",
+      "source_sha256": "629b3210d2912f5801a1c47b199dd790f34dbeb2db904beb2cecd82b41a1e135",
       "audit_log": "evidence/axioms/OperatorCapacityInvestment.txt",
       "audit_log_sha256": "4b0fdeb5ddabfed24e6e7adc8a3d224a4ceb8d18c76891d087f086f80cf7b0cf",
       "audited_declarations": [
@@ -22610,7 +22613,7 @@
       "stage": 1231,
       "title": "DYNAMIC_OWNERSHIP_VOTE_CAPS",
       "source": "formal/DynamicOwnershipVoteCaps.lean",
-      "source_sha256": "f5a2a31faffc86344ced62c3f375b4d15a286c588d150580300605ce3ebb9707",
+      "source_sha256": "f895461ee8a6956d869d6a35fe3f0d794c54e00efdc59a9f79b28e99332232e9",
       "audit_log": "evidence/axioms/DynamicOwnershipVoteCaps.txt",
       "audit_log_sha256": "cf090cb4b153898e059a4f3f6690a4e58b3ec2eb1567b9094f6695cb82721c49",
       "audited_declarations": [

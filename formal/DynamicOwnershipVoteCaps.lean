@@ -987,13 +987,22 @@ theorem splitting_evades_cap_witness :
 /-- Backfill NEGATIVE: `splitting_evades_cap` with its named
 hypothesis `hx : κ < x i` dropped (`hκ : 0 < κ` retained). At cap
 `4 / 5` above the holder's `3 / 5` share, the capped weight is the
-share, not the cap, so the headline's last leg fails. Same shares,
-one hypothesis removed; no label change. -/
+share, not the cap, so the headline's full conclusion fails. Stated
+over every holder, share vector, cap and split count `n > 0`; one
+hypothesis removed; no label change. -/
 theorem splitting_evades_cap_negative_without_hx :
-    ¬ cappedWeights (I := Fin 3) (4 / 5 : ℝ)
-        (![3 / 5, 1 / 5, 1 / 5] : Fin 3 → ℝ) (0 : Fin 3)
-      = (4 / 5 : ℝ) := by
-  norm_num [cappedWeights, UnilateralControl.capped]
+    ¬ ∀ (I : Type) (x : I → ℝ) (i : I) (κ : ℝ), 0 < κ → ∀ n : ℕ, 0 < n →
+      (∑ j : Fin n, min (splitHolding x i n j) κ = min (x i) (n * κ)) ∧
+      (x i ≤ n * κ →
+        ∑ j : Fin n, min (splitHolding x i n j) κ = x i) ∧
+      (∀ m : ℕ, 0 < m → m < n → n * κ ≤ x i →
+        (∑ j : Fin m, min (splitHolding x i m j) κ)
+          < ∑ j : Fin n, min (splitHolding x i n j) κ) ∧
+      cappedWeights κ x i = κ := by
+  intro h
+  have h1 := (h (Fin 3) (![3 / 5, 1 / 5, 1 / 5] : Fin 3 → ℝ) (0 : Fin 3)
+    (4 / 5 : ℝ) (by norm_num) 4 (by norm_num)).2.2.2
+  norm_num [cappedWeights, UnilateralControl.capped] at h1
 
 #print axioms DynamicOwnershipVoteCaps.splitting_evades_cap_witness
 #print axioms DynamicOwnershipVoteCaps.splitting_evades_cap_negative_without_hx

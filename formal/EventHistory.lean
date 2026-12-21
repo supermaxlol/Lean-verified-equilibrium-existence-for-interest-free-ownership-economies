@@ -112,12 +112,45 @@ theorem wf_stored_composition_witness :
     WF ([] : List (Event Unit)) ∧ Function.Injective (@AtomicEscrow.eventRow 1) :=
   wf_stored_composition
 
-/-- NEGATIVE for `wf_stored_composition`: dropping the named well-formedness condition
-(distinct identifiers) breaks it: a history recording identifier `1` twice is not
-well-formed, so `id_determines` does not apply to it. -/
+/-- Lemma-level NEGATIVE (`wf_stored_composition` has no hypothesis to drop): a history
+recording identifier `1` twice is not well formed, so `id_determines` does not apply to it.
+The strict NEGATIVE is `wf_general_NEGATIVE`. -/
 theorem wf_stored_composition_NEGATIVE :
     ¬ WF ([⟨1, 0, ()⟩, ⟨1, 1, ()⟩] : List (Event Unit)) := by
   simp [WF]
+
+/-- General form (PROVED): distinct identifiers and nondecreasing dates make a history
+well formed, and in a well-formed history an identifier determines its event and lookup by
+identifier returns that event. -/
+theorem wf_general {h : List (Event K)} (hid : (h.map Event.id).Nodup)
+    (ht : h.Pairwise fun a b => a.time ≤ b.time) :
+    WF h ∧ (∀ a ∈ h, ∀ b ∈ h, a.id = b.id → a = b) ∧
+      ∀ e ∈ h, h.find? (fun a => decide (a.id = e.id)) = some e :=
+  ⟨⟨hid, ht⟩, fun _ ha _ hb hab => id_determines ⟨hid, ht⟩ ha hb hab,
+    fun _ he => find_id ⟨hid, ht⟩ he⟩
+
+/-- Witness for `wf_general`: a two-event history with identifiers `1` and `2` at dates `0`
+and `1` meets both hypotheses, and the general form is applied. -/
+theorem wf_general_witness :
+    WF ([⟨1, 0, ()⟩, ⟨2, 1, ()⟩] : List (Event Unit)) ∧
+      (∀ a ∈ ([⟨1, 0, ()⟩, ⟨2, 1, ()⟩] : List (Event Unit)),
+        ∀ b ∈ ([⟨1, 0, ()⟩, ⟨2, 1, ()⟩] : List (Event Unit)), a.id = b.id → a = b) ∧
+      ∀ e ∈ ([⟨1, 0, ()⟩, ⟨2, 1, ()⟩] : List (Event Unit)),
+        ([⟨1, 0, ()⟩, ⟨2, 1, ()⟩] : List (Event Unit)).find?
+          (fun a => decide (a.id = e.id)) = some e :=
+  wf_general (by decide) (by simp)
+
+/-- NEGATIVE for `wf_general`: drop `hid` (distinct identifiers) and keep `ht`. The history
+recording identifier `1` at dates `0` and `1` has nondecreasing dates, yet the two events share
+an identifier and differ, so the full conclusion fails. -/
+theorem wf_general_NEGATIVE :
+    ¬ ∀ (K : Type) (h : List (Event K)), (h.Pairwise fun a b => a.time ≤ b.time) →
+      WF h ∧ (∀ a ∈ h, ∀ b ∈ h, a.id = b.id → a = b) ∧
+        ∀ e ∈ h, h.find? (fun a => decide (a.id = e.id)) = some e := by
+  intro hall
+  have h1 := (hall Unit [⟨1, 0, ()⟩, ⟨1, 1, ()⟩] (by simp)).2.1 ⟨1, 0, ()⟩ (by simp)
+    ⟨1, 1, ()⟩ (by simp) rfl
+  simp at h1
 
 end EventHistory
 
@@ -134,3 +167,6 @@ end EventHistory
 #print axioms EventHistory.wf_stored_composition
 #print axioms EventHistory.wf_stored_composition_witness
 #print axioms EventHistory.wf_stored_composition_NEGATIVE
+#print axioms EventHistory.wf_general
+#print axioms EventHistory.wf_general_witness
+#print axioms EventHistory.wf_general_NEGATIVE

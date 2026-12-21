@@ -11,3 +11,6 @@
 'EventHistory.wf_stored_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EventHistory.wf_stored_composition_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EventHistory.wf_stored_composition_NEGATIVE' depends on axioms: [propext, Quot.sound]
+'EventHistory.wf_general' depends on axioms: [propext, Quot.sound]
+'EventHistory.wf_general_witness' depends on axioms: [propext, Quot.sound]
+'EventHistory.wf_general_NEGATIVE' depends on axioms: [propext, Quot.sound]
