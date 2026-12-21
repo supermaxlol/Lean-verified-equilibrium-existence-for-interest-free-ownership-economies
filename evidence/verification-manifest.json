@@ -17,7 +17,7 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
   "module_count": 1889,
-  "audited_endpoints": 16282,
+  "audited_endpoints": 16287,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -38035,9 +38035,9 @@
       "stage": "LOOP",
       "title": "ENDOGENOUS_LOOP_CLOSURE",
       "source": "formal/EndogenousLoopClosure.lean",
-      "source_sha256": "548a3ba73178fecb61004485299451c25717f8abbe12879845160744817dcbf7",
+      "source_sha256": "80caa9f5baf480bc1ffde4d2b0f9660c27f61cc0f2eac84bca73bfa5fae1e73c",
       "audit_log": "evidence/axioms/EndogenousLoopClosure.txt",
-      "audit_log_sha256": "8be7dff7a96bd29496502ff962d8abee9f03d31bf522e6ef1dcbf705abdcd25f",
+      "audit_log_sha256": "7296b47950cccf8ea7724d8257b01fa0e7a9838f46b4b275567086bab4b0fc73",
       "audited_declarations": [
         "EndogenousLoopClosure.successorShares_eq_saveStep",
         "EndogenousLoopClosure.viable_subset_kernel",
@@ -38048,14 +38048,19 @@
         "EndogenousLoopClosure.datedPrice_clears_iff",
         "EndogenousLoopClosure.ownership_law_econ",
         "EndogenousLoopClosure.retainedSettlement_of_exact",
+        "EndogenousLoopClosure.stockSettlement_of_flow",
+        "EndogenousLoopClosure.goodsBalance_of_legs",
         "EndogenousLoopClosure.endogenous_loop_closes_PARTIAL",
         "EndogenousLoopClosure.loop_econ_unique",
+        "EndogenousLoopClosure.stockSettlement_of_conclusion",
+        "EndogenousLoopClosure.priceSlack_of_conclusion",
         "EndogenousLoopClosure.balanced_witness",
         "EndogenousLoopClosure.loop_fails_without_price",
         "EndogenousLoopClosure.loop_fails_excess_saving",
         "EndogenousLoopClosure.loop_fails_retained_short",
         "EndogenousLoopClosure.settlement_forces_equal_patience_NEGATIVE",
-        "EndogenousLoopClosure.moving_witness"
+        "EndogenousLoopClosure.moving_witness",
+        "EndogenousLoopClosure.stock_runs_dry_NEGATIVE"
       ],
       "lint_warnings": 0
     }

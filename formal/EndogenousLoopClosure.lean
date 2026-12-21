@@ -49,15 +49,30 @@ do not meet, so this file uses 1771 alone and does not touch 1321,
   dated unit-cost price fits capacity. This is gap B1 in the exact
   form the proof needs: `datedPrice_clears_iff` shows it is
   equivalent to the dated price clearing the compute market.
-- `hSettle : RetainedSettlement P x0 d`. At every date new saving
-  does not exceed investment, and the shortfall plus the
-  institution's maintenance funding fits in the retained pool. This
-  covers the Stage 1105 settlement gap and the fiscal-revenue
-  residual that Stage 1862 names as OPEN, since both draw on the same
-  pool. Retained escrow is held pro rata (`esc_i = x_i * retained`),
-  so financing part of investment from it leaves the 1771 share
-  update unchanged. One institutional budget unit is read as one
-  unit of output.
+- `hSettle : StockSettlement P R0 x0 d`. At every date new saving
+  does not exceed investment, and the retained escrow stock, started
+  at `R0` and run along the path, never goes negative. The stock is a
+  state variable (`retainedStock`): it fills with each date's
+  retention out of output and is drawn down by the financing draw
+  (investment less new saving) and by the institution's maintenance
+  funding. This covers the Stage 1105 settlement gap and the
+  fiscal-revenue residual that Stage 1862 names as OPEN. Escrow is
+  held pro rata (`esc_i = x_i * retained`), so drawing on it leaves
+  the 1771 share update unchanged. One institutional budget unit is
+  read as one unit of output.
+
+**Primitive condition (not a gap).** `hPay : PayoutCoversSaving P`:
+`β/(1+β) ≤ 1 - retainedRate` for every type, so paid-out dividends
+cover new saving and owner consumption is nonnegative. Used only for
+that conclusion.
+
+**What is derived about the stock.** Output splits exactly into
+paid-out dividends, wages and retention (`payout_split_of_legs`).
+Goods balance with the stock included: consumption, investment,
+funding and the stock's change use up output (`goodsBalance_of_legs`).
+Both named gaps are necessary as well as sufficient:
+`stockSettlement_of_conclusion` and `priceSlack_of_conclusion` read
+them back from the conclusion.
 
 **Why not exact settlement.** The earlier form, saving amounts equal
 to investment at every date (`SettlementMatchesInvestment`), fails
@@ -98,27 +113,35 @@ None of the three is hidden in a definition: `Regular`,
 `LinksAt`, `OwnershipLaw` and `LoopConclusion` contain no
 optimality, kappa-level or fixed-point condition.
 
-**Witnesses.** `moving_witness`: patience `1/4` and `1/2`, both
-named gaps hold at every date, exact settlement fails, the impatient
-type's share falls every date and the patient type's share tends to
-one; capital falls from 10000 but stays above 7000; new saving covers
-about seventy percent of investment and retained escrow the rest. The
-institution's budget is wiped and refilled every date.
-`balanced_witness`: the equal-patience case, where exact settlement
-holds and shares are frozen.
+**Witnesses.** `moving_witness`: patience `1/4` and `1/2`, retained
+rate `1/2`, starting stock zero. Both named gaps hold at every date.
+Retention covers the draw and the funding at every date, so the stock
+never falls and stays nonnegative forever. Exact settlement fails,
+the impatient type's share falls every date and the patient type's
+share tends to one; capital falls from 10000 but stays above 7000;
+new saving pays about seventy percent of investment and the retained
+stock the rest. The institution's budget is wiped and refilled every
+date. `balanced_witness`: the equal-patience case, where exact
+settlement holds and shares are frozen.
 
 **NEGATIVEs.** `loop_fails_without_price`: drop `hPrice` (capacity
 below demand), keep `hSettle`, and the conclusion fails.
-`loop_fails_excess_saving`: drop `hSettle` because new saving exceeds
-investment; price and funding hold, and the conclusion fails.
-`loop_fails_retained_short`: drop `hSettle` because the retained
-pool is below the funding; price and exact settlement hold, and the
-conclusion fails. `settlement_forces_equal_patience_NEGATIVE`: exact
-settlement fails with unequal patience (kept from the earlier form).
+`loop_fails_excess_saving`: new saving exceeds investment, so the
+settlement gap fails from every starting stock, and so does the
+conclusion. `loop_fails_retained_short`: price and exact settlement
+hold, but from a zero stock the retained flow (15) is below the
+funding (400), so the stock is negative at date 1.
+`stock_runs_dry_NEGATIVE`: the moving economy with retained rate
+`1/10` and starting stock `10000`; retention falls short of the draw
+plus funding by at least 800 every date, so the stock is at most
+`10000 - 800 t` and is negative by date 13.
+`settlement_forces_equal_patience_NEGATIVE`: exact settlement fails
+with unequal patience (kept from the first form).
 `idle_start_doomed_NEGATIVE`: no institutional strategy starting
 with the idle action is viable.
 
-**Status: PARTIAL.** Remaining hypotheses: `hPrice`, `hSettle`.
+**Status: PARTIAL.** Remaining hypotheses: `hPrice`, `hSettle`
+(plus the primitive condition `hPay`).
 Not claimed: optimality, kappa level, joint fixed point.
 PROVED only when the hypothesis list is empty.
 
@@ -323,11 +346,6 @@ def DatedPriceClears (P : CanonicalPrimitives I κ J) (z : JointState I κ J) :
       P.A P.α P.γ z.K P.Lbar P.q P.a P.cap w r p C cons invG Mh alloc ∧
     ∀ k, z.p k = p
 
-/-- Every owner's escrow balance covers its pro-rata share of the
-institution's funding. -/
-def EscrowCoversFunding (z : JointState I κ J) (funding : ℝ) : Prop :=
-  ∀ i, z.x i * funding ≤ z.esc i
-
 /-! ## The named open gaps -/
 
 /-- **Gap B1, in the form used.** At every date, compute demand at the
@@ -348,15 +366,6 @@ def RetainedFundsAdministration (P : CanonicalPrimitives I κ J)
     (x0 : InstitutionalState) (d : ℕ → Disturbance) : Prop :=
   ∀ t, ((maintenanceAction (instPath x0 d t)).funding : ℝ)
     ≤ (econPath P t).retained
-
-/-- Financing closes inside the economy at one date: new saving does
-not exceed investment, investment is paid by that saving plus a
-nonnegative draw on retained escrow, and every owner's escrow covers
-its pro-rata share of the draw and of the institution's funding. -/
-def FinancedInside (P : CanonicalPrimitives I κ J) (z : JointState I κ J)
-    (funding : ℝ) : Prop :=
-  settledSaving z ≤ investment P z ∧
-    ∀ i, z.x i * (investment P z - settledSaving z + funding) ≤ z.esc i
 
 /-- **Settlement gap, in the form used.** At every date, new saving
 does not exceed investment, and the shortfall plus the institution's
@@ -380,6 +389,72 @@ theorem retainedSettlement_of_exact {P : CanonicalPrimitives I κ J}
     RetainedSettlement P x0 d := fun t =>
   ⟨(hS t).le, by rw [hS t, sub_self, zero_add]; exact hF t⟩
 
+/-! ## The retained escrow stock -/
+
+/-- Owner `i`'s consumption: the dividend paid out (gross dividend
+less its escrowed part) less new saving. -/
+def ownerConsumption (z : JointState I κ J) (i : I) : ℝ :=
+  z.m i - z.esc i - z.kappa i * z.m i
+
+/-- Consumption with retention carved out of dividends: owners consume
+paid-out dividends net of new saving, workers consume wages. -/
+def consumptionNet (P : CanonicalPrimitives I κ J) (z : JointState I κ J) : ℝ :=
+  (∑ i, ownerConsumption z i) + z.w * P.Lbar
+
+/-- The draw on the retained stock that finances investment beyond new
+saving. -/
+def draw (P : CanonicalPrimitives I κ J) (z : JointState I κ J) : ℝ :=
+  investment P z - settledSaving z
+
+/-- **The retained escrow stock.** It starts at `R0`, fills with each
+date's retention out of output, and is drawn down by the financing
+draw and by the institution's funding. -/
+def retainedStock (P : CanonicalPrimitives I κ J) (R0 : ℝ)
+    (e : ℕ → JointState I κ J) (f : ℕ → ℝ) : ℕ → ℝ
+  | 0 => R0
+  | t + 1 => retainedStock P R0 e f t + (e t).retained - draw P (e t) - f t
+
+/-- Funding drawn by the institution along the institutional path. -/
+def fundingPath (x0 : InstitutionalState) (d : ℕ → Disturbance) (t : ℕ) : ℝ :=
+  ((maintenanceAction (instPath x0 d t)).funding : ℝ)
+
+/-- **Goods balance with the stock.** Consumption, investment, the
+institution's funding and the net addition to the retained stock use
+up output. -/
+def GoodsBalance (P : CanonicalPrimitives I κ J) (z : JointState I κ J)
+    (f R R' : ℝ) : Prop :=
+  consumptionNet P z + investment P z + f + (R' - R) = P.A * z.K
+
+/-- **Settlement gap, stock form (the hypothesis used).** At every date
+new saving does not exceed investment, and the retained stock, started
+at `R0` and run along the path, never goes negative. -/
+def StockSettlement (P : CanonicalPrimitives I κ J) (R0 : ℝ)
+    (x0 : InstitutionalState) (d : ℕ → Disturbance) : Prop :=
+  (∀ t, settledSaving (econPath P t) ≤ investment P (econPath P t)) ∧
+    ∀ t, 0 ≤ retainedStock P R0 (econPath P) (fundingPath x0 d) t
+
+/-- Paid-out dividends cover new saving: `β/(1+β) ≤ 1 - retainedRate`
+for every type. A condition on primitives only. -/
+def PayoutCoversSaving (P : CanonicalPrimitives I κ J) : Prop :=
+  ∀ i, focKappa P i ≤ 1 - P.retainedRate
+
+/-- The flow form implies the stock form from any nonnegative start:
+when retention covers the draw and the funding at every date, the
+stock never falls. -/
+theorem stockSettlement_of_flow {P : CanonicalPrimitives I κ J} {R0 : ℝ}
+    {x0 : InstitutionalState} {d : ℕ → Disturbance} (hR0 : 0 ≤ R0)
+    (h : RetainedSettlement P x0 d) : StockSettlement P R0 x0 d := by
+  refine ⟨fun t => (h t).1, fun t => ?_⟩
+  induction t with
+  | zero => exact hR0
+  | succ t ih =>
+    have h2 : investment P (econPath P t) - settledSaving (econPath P t)
+        + fundingPath x0 d t ≤ (econPath P t).retained := (h t).2
+    show 0 ≤ retainedStock P R0 (econPath P) (fundingPath x0 d) t
+      + (econPath P t).retained - draw P (econPath P t) - fundingPath x0 d t
+    unfold draw
+    linarith
+
 /-! ## Links of the loop -/
 
 /-- The links of the loop between one date and the next. -/
@@ -389,6 +464,9 @@ structure LinksAt (P : CanonicalPrimitives I κ J) (dt : Disturbance)
   income : ∀ i, u.econ.m i = u.econ.x i * dividendPool P u.econ.K
   /-- Income exhausts output: dividends plus wages equal output. -/
   income_exhausts : (∑ i, u.econ.m i) + u.econ.w * P.Lbar = P.A * u.econ.K
+  /-- Output splits into paid-out dividends, wages and retention. -/
+  payout_split : (∑ i, (u.econ.m i - u.econ.esc i)) + u.econ.w * P.Lbar
+    + u.econ.retained = P.A * u.econ.K
   /-- Recognition to contracts: escrow claims by ownership share. -/
   escrow : ∀ i, u.econ.esc i = u.econ.x i * u.econ.retained
   /-- Financing to production: next capital from investment. -/
@@ -413,9 +491,11 @@ def OwnershipLaw (P : CanonicalPrimitives I κ J) (path : ℕ → LoopState I κ
 /-- **The loop conclusion.** A dated path from the primitives and
 the institutional start on which every link holds at every date,
 the institution stays in K_I and in the OWRV kernel, ownership
-follows its law, the dated price clears the compute market, and
-financing closes inside the economy. -/
-def LoopConclusion (P : CanonicalPrimitives I κ J) (x0 : InstitutionalState)
+follows its law, the dated price clears the compute market, new
+saving does not exceed investment, the retained stock stays
+nonnegative, goods balance with the stock's drawdown included, and
+every owner's consumption is nonnegative. -/
+def LoopConclusion (P : CanonicalPrimitives I κ J) (R0 : ℝ) (x0 : InstitutionalState)
     (d : ℕ → Disturbance) : Prop :=
   ∃ path : ℕ → LoopState I κ J,
     JointEquilibrium P (fun t => (path t).econ) ∧
@@ -425,8 +505,15 @@ def LoopConclusion (P : CanonicalPrimitives I κ J) (x0 : InstitutionalState)
       (path t).inst ∈ OWRV.RecursiveViability.Kern institutionalSys) ∧
     OwnershipLaw P path ∧
     (∀ t, DatedPriceClears P (path t).econ) ∧
-    (∀ t, FinancedInside P (path t).econ
-      ((maintenanceAction (path t).inst).funding : ℝ))
+    (∀ t, settledSaving (path t).econ ≤ investment P (path t).econ) ∧
+    (∀ t, 0 ≤ retainedStock P R0 (fun s => (path s).econ)
+      (fun s => ((maintenanceAction (path s).inst).funding : ℝ)) t) ∧
+    (∀ t, GoodsBalance P (path t).econ ((maintenanceAction (path t).inst).funding : ℝ)
+      (retainedStock P R0 (fun s => (path s).econ)
+        (fun s => ((maintenanceAction (path s).inst).funding : ℝ)) t)
+      (retainedStock P R0 (fun s => (path s).econ)
+        (fun s => ((maintenanceAction (path s).inst).funding : ℝ)) (t + 1))) ∧
+    (∀ t i, 0 ≤ ownerConsumption (path t).econ i)
 
 /-! ## Lemmas used by the headline -/
 
@@ -611,36 +698,99 @@ theorem ownership_law_econ (P : CanonicalPrimitives I κ J) (hP : Regular P) :
     · exact hone.congr (fun t => by rw [hEq t])
     · exact (hvan j hj).congr (fun t => by rw [hEq t])
 
+omit [Nonempty I] in
+/-- Output splits into paid-out dividends, wages and retention on any
+state satisfying the 1771 legs. -/
+theorem payout_split_of_legs (P : CanonicalPrimitives I κ J)
+    (hL : 0 < P.Lbar) {z : JointState I κ J} (hz : StateLegs P z) :
+    (∑ i, (z.m i - z.esc i)) + z.w * P.Lbar + z.retained = P.A * z.K := by
+  have hY := income_exhausts_of_legs P hL hz
+  obtain ⟨-, -, hxsum, -, -, -, -, -, -, -, -, -, hesc, -, -⟩ := hz
+  have hE : (∑ i, z.esc i) = z.retained := by
+    rw [Finset.sum_congr rfl (fun i _ => hesc i), ← Finset.sum_mul, hxsum, one_mul]
+  rw [Finset.sum_sub_distrib, hE]
+  linarith
+
+omit [Nonempty I] in
+/-- **Goods balance, derived.** On any state satisfying the 1771 legs,
+with the stock moving by retention less draw less funding, goods
+balance with the stock's change included. -/
+theorem goodsBalance_of_legs (P : CanonicalPrimitives I κ J)
+    (hL : 0 < P.Lbar) {z : JointState I κ J} (hz : StateLegs P z) (f R : ℝ) :
+    GoodsBalance P z f R (R + z.retained - draw P z - f) := by
+  have hpay := payout_split_of_legs P hL hz
+  unfold GoodsBalance consumptionNet ownerConsumption draw settledSaving
+  have hsplit : (∑ i, (z.m i - z.esc i - z.kappa i * z.m i))
+      = (∑ i, (z.m i - z.esc i)) - ∑ i, z.kappa i * z.m i := by
+    rw [← Finset.sum_sub_distrib]
+  rw [hsplit]
+  linarith
+
+omit [Nonempty I] in
+/-- Owner consumption is nonnegative on any state satisfying the 1771
+legs, when paid-out dividends cover new saving. -/
+theorem ownerConsumption_nonneg (P : CanonicalPrimitives I κ J) (hP : Regular P)
+    (hPay : PayoutCoversSaving P) {z : JointState I κ J} (hz : StateLegs P z) (i : I) :
+    0 ≤ ownerConsumption z i := by
+  obtain ⟨hK, hx, -, -, hk, -, hm, -, -, -, hret, -, hesc, -, -⟩ := hz
+  unfold ownerConsumption
+  rw [hesc i, hm i, hret, hk]
+  have hV : 0 < dividendPool P z.K := mul_pos hP.α_pos (mul_pos hP.A_pos hK)
+  have h := hPay i
+  have : z.x i * dividendPool P z.K - z.x i * (P.retainedRate * dividendPool P z.K)
+      - focKappa P i * (z.x i * dividendPool P z.K)
+      = z.x i * dividendPool P z.K * (1 - P.retainedRate - focKappa P i) := by ring
+  rw [this]
+  exact mul_nonneg (mul_pos (hx i) hV).le (by linarith)
+
+omit [Nonempty I] [Fintype κ] [Fintype J] in
+/-- The institutional coordinate of any path meeting the links is the
+institutional path. -/
+theorem path_inst_eq {P : CanonicalPrimitives I κ J} {x0 : InstitutionalState}
+    {d : ℕ → Disturbance} {path : ℕ → LoopState I κ J} (h0 : (path 0).inst = x0)
+    (hl : ∀ t, LinksAt P (d t) (path t) (path (t + 1))) :
+    ∀ t, (path t).inst = instPath x0 d t := by
+  intro t
+  induction t with
+  | zero => exact h0
+  | succ t ih =>
+    rw [(hl t).institutions, ih]
+    rfl
+
 /-! ## The headline -/
 
 /-- **One theorem for the loop (PARTIAL).** From the Stage 1771
 primitives, a viable institutional start and any sequence of named
-disturbances, under the two named gaps `hPrice` and `hSettle`, there
-is a dated path on which every link of the loop holds
+disturbances, under the two named gaps `hPrice` and `hSettle` and the
+primitive condition `hPay`, there is a dated path on which every link of the loop holds
 at every date: production pays income that exhausts output, saving
 finances investment that builds next capital, ownership moves by the
 1181 saving step and concentrates on the most patient, ballots follow
 shares, the institution absorbs the disturbance and stays in K_I and
-in its OWRV kernel, the dated price clears the compute market, and
-investment and the institution are paid for by new saving and
-retained escrow, with every owner's escrow covering its share.
+in its OWRV kernel, the dated price clears the compute market, new
+saving does not exceed investment, the retained escrow stock stays
+nonnegative while it pays the rest of investment and the institution,
+goods balance with the stock's drawdown included, and every owner's
+consumption is nonnegative.
 
 Remaining hypotheses: `hPrice`, `hSettle`. Not claimed:
 household optimality (1108), kappa level (1793), joint fixed point
 (Gate D). -/
 theorem endogenous_loop_closes_PARTIAL (P : CanonicalPrimitives I κ J)
-    (hP : Regular P) (x0 : InstitutionalState) (hx0 : InstitutionalViability x0)
-    (d : ℕ → Disturbance)
+    (hP : Regular P) (R0 : ℝ) (x0 : InstitutionalState)
+    (hx0 : InstitutionalViability x0) (d : ℕ → Disturbance)
     (hPrice : DatedPriceSlack P)
-    (hSettle : RetainedSettlement P x0 d) :
-    LoopConclusion P x0 d := by
+    (hSettle : StockSettlement P R0 x0 d)
+    (hPay : PayoutCoversSaving P) :
+    LoopConclusion P R0 x0 d := by
   have hEq := econPath_equilibrium P hP
   have hlegs : ∀ t, StateLegs P (econPath P t) := hEq.1
   refine ⟨loopPath P x0 d, hEq, rfl, fun t => ?_, fun t => ?_, ?_,
-    fun t => ?_, fun t => ?_⟩
+    fun t => ?_, hSettle.1, hSettle.2, fun t => ?_, fun t i => ?_⟩
   · -- the links
     obtain ⟨hK, hx, hxsum, hbal, -, -, hm, -, -, -, -, -, hesc, -, -⟩ := hlegs t
-    refine ⟨hm, income_exhausts_of_legs P hP.Lbar_pos (hlegs t), hesc,
+    refine ⟨hm, income_exhausts_of_legs P hP.Lbar_pos (hlegs t),
+      payout_split_of_legs P hP.Lbar_pos (hlegs t), hesc,
       hEq.2.1 t, ?_, hbal, rfl⟩
     show (econPath P (t + 1)).x = _
     rw [hEq.2.2.1 t]
@@ -652,12 +802,10 @@ theorem endogenous_loop_closes_PARTIAL (P : CanonicalPrimitives I κ J)
     exact ownership_law_econ P hP
   · -- prices (gap B1)
     exact (datedPrice_clears_iff P hP (hlegs t)).mpr (hPrice t)
-  · -- financing closes inside (settlement gap)
-    refine ⟨(hSettle t).1, fun i => ?_⟩
-    obtain ⟨-, hx, -, -, -, -, -, -, -, -, -, -, hesc, -, -⟩ := hlegs t
-    show (econPath P t).x i * _ ≤ (econPath P t).esc i
-    rw [hesc i]
-    exact mul_le_mul_of_nonneg_left (hSettle t).2 (hx i).le
+  · -- goods balance with the stock (derived)
+    exact goodsBalance_of_legs P hP.Lbar_pos (hlegs t) _ _
+  · -- owner consumption (derived from `hPay`)
+    exact ownerConsumption_nonneg P hP hPay (hlegs t) i
 
 /-- The loop path is the only economic path: any path meeting the
 conclusion carries the 1771 path (Stage 1771 uniqueness). -/
@@ -775,6 +923,14 @@ theorem instPath_cut (t : ℕ) :
       rw [ht]
       exact Nat.add_assoc 10 t 1
 
+/-- The institution's funding under repeated budget cuts is 400 at
+every date. -/
+theorem fundingPath_cut (t : ℕ) :
+    fundingPath canonicalInstitutionalState cutEveryDate t = 400 := by
+  show ((4 * adminCost (instPath canonicalInstitutionalState cutEveryDate t) : ℕ) : ℝ) = 400
+  rw [(instPath_cut t).1]
+  norm_num
+
 /-- The witness economy: `A = 3`, `δ = 1/2`, `K0 = 10000`, `q = 75`,
 capacity one. -/
 noncomputable def witnessPar : CanonicalPrimitives (Fin 2) (Fin 1) (Fin 1) :=
@@ -799,7 +955,7 @@ theorem balanced_witness :
       SettlementMatchesInvestment witnessPar ∧
       RetainedFundsAdministration witnessPar canonicalInstitutionalState
         cutEveryDate ∧
-      LoopConclusion witnessPar canonicalInstitutionalState cutEveryDate ∧
+      LoopConclusion witnessPar 0 canonicalInstitutionalState cutEveryDate ∧
       (∀ t, (instPath canonicalInstitutionalState cutEveryDate t).time = 10 + t) ∧
       (∀ t, (econPath witnessPar t).K = 10000) := by
   have hP : Regular witnessPar :=
@@ -831,9 +987,12 @@ theorem balanced_witness :
       ≤ (stateOf witnessPar (pairPath witnessPar t)).retained
     rw [(instPath_cut t).1, hbal t]
     norm_num [stateOf, dividendPool, witnessPar, famPar]
+  have hPay : PayoutCoversSaving witnessPar := fun i => by
+    norm_num [focKappa, witnessPar, famPar]
   exact ⟨hP, canonical_institutional_viability, hPrice, hSettle, hFund,
-    endogenous_loop_closes_PARTIAL witnessPar hP _ canonical_institutional_viability
-      _ hPrice (retainedSettlement_of_exact hSettle hFund),
+    endogenous_loop_closes_PARTIAL witnessPar hP 0 _ canonical_institutional_viability
+      _ hPrice (stockSettlement_of_flow le_rfl (retainedSettlement_of_exact hSettle hFund))
+      hPay,
     fun t => (instPath_cut t).2, hK⟩
 
 /-- **NEGATIVE: drop the price gap.** Same economy with capacity
@@ -845,7 +1004,7 @@ theorem loop_fails_without_price :
       RetainedSettlement (famPar 3 (1 / 2) 10000 75 (1 / 2))
         canonicalInstitutionalState cutEveryDate ∧
       ¬ DatedPriceSlack (famPar 3 (1 / 2) 10000 75 (1 / 2)) ∧
-      ¬ LoopConclusion (famPar 3 (1 / 2) 10000 75 (1 / 2))
+      ¬ LoopConclusion (famPar 3 (1 / 2) 10000 75 (1 / 2)) 0
         canonicalInstitutionalState cutEveryDate := by
   set P := famPar 3 (1 / 2) 10000 75 (1 / 2) with hPdef
   have hP : Regular P :=
@@ -904,6 +1063,52 @@ theorem saving_investment_unique (P : CanonicalPrimitives I κ J) (hP : Regular 
   · unfold investment
     rw [hs, hK]
 
+/-- **The settlement gap is necessary.** Any path meeting the loop
+conclusion carries the 1771 path, its saving, investment, retention
+and institutional funding, so the conclusion gives back the stock
+form of the settlement gap. -/
+theorem stockSettlement_of_conclusion {P : CanonicalPrimitives I κ J} (hP : Regular P)
+    {R0 : ℝ} {x0 : InstitutionalState} {d : ℕ → Disturbance}
+    (h : LoopConclusion P R0 x0 d) : StockSettlement P R0 x0 d := by
+  unfold LoopConclusion at h
+  obtain ⟨path, hEq, h0, hl, -, -, -, hsav, hstock, -, -⟩ := h
+  have hinst := path_inst_eq h0 hl
+  have hst : ∀ t, retainedStock P R0 (fun s => (path s).econ)
+      (fun s => ((maintenanceAction (path s).inst).funding : ℝ)) t
+        = retainedStock P R0 (econPath P) (fundingPath x0 d) t := by
+    intro t
+    induction t with
+    | zero => rfl
+    | succ t ih =>
+      obtain ⟨h1, h2⟩ := saving_investment_unique P hP hEq t
+      have hret : (path t).econ.retained = (econPath P t).retained :=
+        (equilibrium_path_unique P hEq (econPath_equilibrium P hP) t).2.2.2.2.2.2.2.2.1
+      have e1 : draw P (path t).econ = draw P (econPath P t) := by
+        unfold draw
+        rw [h1, h2]
+      simp only [retainedStock]
+      rw [ih, hret, e1, hinst t]
+      rfl
+  refine ⟨fun t => ?_, fun t => ?_⟩
+  · obtain ⟨h1, h2⟩ := saving_investment_unique P hP hEq t
+    have := hsav t
+    rwa [h1, h2] at this
+  · rw [← hst t]
+    exact hstock t
+
+/-- **The price gap is necessary.** Any path meeting the loop
+conclusion carries the 1771 capital path, so the conclusion gives
+back `DatedPriceSlack`. -/
+theorem priceSlack_of_conclusion {P : CanonicalPrimitives I κ J} (hP : Regular P)
+    {R0 : ℝ} {x0 : InstitutionalState} {d : ℕ → Disturbance}
+    (h : LoopConclusion P R0 x0 d) : DatedPriceSlack P := by
+  unfold LoopConclusion at h
+  obtain ⟨path, hEq, -, -, -, -, hprice, -⟩ := h
+  intro t
+  have hc := (datedPrice_clears_iff P hP (hEq.1 t)).mp (hprice t)
+  have hK : (path t).econ.K = (econPath P t).K := (loop_econ_unique P hP hEq t).1
+  rwa [hK] at hc
+
 /-- **NEGATIVE: drop the settlement gap (excess saving).** `A = 5/2`,
 `δ = 1/4`, `q = 125/2`. Capital is balanced, demand fits capacity and
 retained funding holds, but new saving (one sixth of output) exceeds
@@ -914,10 +1119,10 @@ theorem loop_fails_excess_saving :
       DatedPriceSlack (famPar (5 / 2) (1 / 4) 10000 (125 / 2) 1) ∧
       RetainedFundsAdministration (famPar (5 / 2) (1 / 4) 10000 (125 / 2) 1)
         canonicalInstitutionalState cutEveryDate ∧
-      ¬ RetainedSettlement (famPar (5 / 2) (1 / 4) 10000 (125 / 2) 1)
-        canonicalInstitutionalState cutEveryDate ∧
-      ¬ LoopConclusion (famPar (5 / 2) (1 / 4) 10000 (125 / 2) 1)
-        canonicalInstitutionalState cutEveryDate := by
+      ∀ R0, ¬ StockSettlement (famPar (5 / 2) (1 / 4) 10000 (125 / 2) 1) R0
+          canonicalInstitutionalState cutEveryDate ∧
+        ¬ LoopConclusion (famPar (5 / 2) (1 / 4) 10000 (125 / 2) 1) R0
+          canonicalInstitutionalState cutEveryDate := by
   set P := famPar (5 / 2) (1 / 4) 10000 (125 / 2) 1 with hPdef
   have hP : Regular P :=
     famPar_regular (by norm_num) (by norm_num) (by norm_num) (by norm_num)
@@ -932,7 +1137,8 @@ theorem loop_fails_excess_saving :
     rw [hbal 0]
     norm_num [settledSaving, investment, stateOf, sOf, aggPatience, focKappa,
       dividendPool, hPdef, famPar, Fin.sum_univ_two]
-  refine ⟨hP, fun t => ?_, fun t => ?_, fun h => absurd (h 0).1 (not_le.mpr hgap), ?_⟩
+  refine ⟨hP, fun t => ?_, fun t => ?_, fun R0 => ⟨fun h => absurd (h.1 0) (not_le.mpr hgap),
+    fun h => absurd ((stockSettlement_of_conclusion hP h).1 0) (not_le.mpr hgap)⟩⟩
   · rw [show (econPath P t).K = 10000 from by
       show (pairPath P t).1 = 10000
       rw [hbal t]]
@@ -945,14 +1151,6 @@ theorem loop_fails_excess_saving :
       ≤ (stateOf P (pairPath P t)).retained
     rw [(instPath_cut t).1, hbal t]
     norm_num [stateOf, dividendPool, hPdef, famPar]
-  · intro hc0
-    unfold LoopConclusion at hc0
-    obtain ⟨path, hEq, -, -, -, -, -, hfin⟩ := hc0
-    obtain ⟨h1, h2⟩ := saving_investment_unique P hP hEq 0
-    have := (hfin 0).1
-    rw [h1, h2] at this
-    linarith
-
 /-- **NEGATIVE: drop the settlement gap (retained pool too small).**
 Same economy as the balanced witness with initial capital `100`.
 Demand fits capacity and exact settlement holds, but the retained pool
@@ -963,9 +1161,9 @@ theorem loop_fails_retained_short :
     Regular (famPar 3 (1 / 2) 100 75 1) ∧
       DatedPriceSlack (famPar 3 (1 / 2) 100 75 1) ∧
       SettlementMatchesInvestment (famPar 3 (1 / 2) 100 75 1) ∧
-      ¬ RetainedSettlement (famPar 3 (1 / 2) 100 75 1)
+      ¬ StockSettlement (famPar 3 (1 / 2) 100 75 1) 0
         canonicalInstitutionalState cutEveryDate ∧
-      ¬ LoopConclusion (famPar 3 (1 / 2) 100 75 1)
+      ¬ LoopConclusion (famPar 3 (1 / 2) 100 75 1) 0
         canonicalInstitutionalState cutEveryDate := by
   set P := famPar 3 (1 / 2) 100 75 1 with hPdef
   have hP : Regular P :=
@@ -979,8 +1177,6 @@ theorem loop_fails_retained_short :
     show (stateOf P (pairPath P 0)).retained = 15
     rw [hbal 0]
     norm_num [stateOf, dividendPool, hPdef, famPar]
-  have hfund0 : ((maintenanceAction canonicalInstitutionalState).funding : ℝ) = 400 := by
-    norm_num [maintenanceAction, adminCost, canonicalInstitutionalState]
   have hS : SettlementMatchesInvestment P := fun t => by
     show settledSaving (stateOf P (pairPath P t))
       = investment P (stateOf P (pairPath P t))
@@ -1001,22 +1197,22 @@ theorem loop_fails_retained_short :
     rw [h1, Real.one_rpow]
     norm_num
     exact Real.rpow_le_one (by norm_num) (by norm_num) (by norm_num)
-  · have h0 := (h 0).2
-    have hi0 : instPath canonicalInstitutionalState cutEveryDate 0
-        = canonicalInstitutionalState := rfl
-    rw [hi0, hfund0, hret, hS0, sub_self] at h0
-    norm_num at h0
-  · intro hc0
-    unfold LoopConclusion at hc0
-    obtain ⟨path, hEq, hinst, -, -, -, -, hfin⟩ := hc0
-    obtain ⟨h1, h2⟩ := saving_investment_unique P hP hEq 0
-    have hlegs := hEq.1 0
-    obtain ⟨-, hx, -, -, -, -, -, -, -, -, hretl, -, hescl, -, -⟩ := hlegs
-    have hK0 : (path 0).econ.K = 100 := hEq.2.2.2.1
-    have h0 := (hfin 0).2 0
-    rw [hinst, hfund0, hescl 0, hretl, hK0, h1, h2, hS0, sub_self, zero_add] at h0
-    norm_num [dividendPool, hPdef, famPar] at h0
-    nlinarith [hx 0]
+  · have h1 := h.2 1
+    have hfd : fundingPath canonicalInstitutionalState cutEveryDate 0 = 400 :=
+      fundingPath_cut 0
+    simp only [retainedStock] at h1
+    unfold draw at h1
+    rw [hret, hS0, sub_self, hfd] at h1
+    norm_num at h1
+  · intro hc
+    have h := stockSettlement_of_conclusion hP hc
+    have h1 := h.2 1
+    have hfd : fundingPath canonicalInstitutionalState cutEveryDate 0 = 400 :=
+      fundingPath_cut 0
+    simp only [retainedStock] at h1
+    unfold draw at h1
+    rw [hret, hS0, sub_self, hfd] at h1
+    norm_num at h1
 
 /-- Two types: the 1771 share of type 0 moves in one date exactly when
 patience differs. -/
@@ -1167,9 +1363,8 @@ theorem cstar_mono_K {A α γ L p K K' : ℝ} (hA : 0 ≤ A) (hα : 0 ≤ α) (h
 
 /-- The moving witness: two types with patience `1/4` and `1/2`,
 `A = 19/5`, `α = 1/2`, `γ = 1/4`, `δ = 9/10`, `K0 = 10000`, shares
-`1/20` and `19/20`, unit-cost price 95, capacity one, retained rate
-`1/2`. -/
-noncomputable def movePar : CanonicalPrimitives (Fin 2) (Fin 1) (Fin 1) where
+`1/20` and `19/20`, unit-cost price 95, capacity one, retained rate `r`. -/
+noncomputable def moveParR (r : ℝ) : CanonicalPrimitives (Fin 2) (Fin 1) (Fin 1) where
   β := ![1 / 4, 1 / 2]
   A := 19 / 5
   α := 1 / 2
@@ -1182,49 +1377,49 @@ noncomputable def movePar : CanonicalPrimitives (Fin 2) (Fin 1) (Fin 1) where
   q := fun _ => 95
   a := fun _ => 1
   cap := fun _ => 1
-  retainedRate := 1 / 2
+  retainedRate := r
   floorRate := 0
 
-theorem movePar_regular : Regular movePar where
-  β_pos := fun i => by fin_cases i <;> norm_num [movePar]
-  A_pos := by norm_num [movePar]
-  α_pos := by norm_num [movePar]
-  α_lt_one := by norm_num [movePar]
-  δ_le_one := by norm_num [movePar]
-  K0_pos := by norm_num [movePar]
-  x0_pos := fun i => by fin_cases i <;> norm_num [movePar]
-  x0_sum := by norm_num [movePar, Fin.sum_univ_two]
-  Lbar_pos := by norm_num [movePar]
-  γ_pos := by norm_num [movePar]
-  γ_lt_one := by norm_num [movePar]
-  unitCost_pos := by norm_num [movePar, JointComputeFactorChoice.unitCost]
-  cap_nonneg := fun _ => by norm_num [movePar]
-  cap_pos := by norm_num [movePar]
+theorem movePar_regular (r : ℝ) : Regular (moveParR r) where
+  β_pos := fun i => by fin_cases i <;> norm_num [moveParR]
+  A_pos := by norm_num [moveParR]
+  α_pos := by norm_num [moveParR]
+  α_lt_one := by norm_num [moveParR]
+  δ_le_one := by norm_num [moveParR]
+  K0_pos := by norm_num [moveParR]
+  x0_pos := fun i => by fin_cases i <;> norm_num [moveParR]
+  x0_sum := by norm_num [moveParR, Fin.sum_univ_two]
+  Lbar_pos := by norm_num [moveParR]
+  γ_pos := by norm_num [moveParR]
+  γ_lt_one := by norm_num [moveParR]
+  unitCost_pos := by norm_num [moveParR, JointComputeFactorChoice.unitCost]
+  cap_nonneg := fun _ => by norm_num [moveParR]
+  cap_pos := by norm_num [moveParR]
 
 /-- One date of the moving witness: capital shrinks by half the
 impatient share, and the share ratio shrinks by `9/10`. -/
-theorem move_step (t : ℕ) :
-    (pairPath movePar (t + 1)).1
-        = (1 - (pairPath movePar t).2 0 / 2) * (pairPath movePar t).1 ∧
-      (pairPath movePar (t + 1)).2 0 * (4 / 3 * (pairPath movePar t).2 1)
-        = 9 / 10 * (pairPath movePar (t + 1)).2 1 * (pairPath movePar t).2 0 * (4 / 3) := by
-  obtain ⟨hK, hx, hxsum⟩ := pairPath_spec' movePar movePar_regular t
-  set K := (pairPath movePar t).1 with hKdef
-  set x := (pairPath movePar t).2 with hxdef
+theorem move_step (r : ℝ) (t : ℕ) :
+    (pairPath (moveParR r) (t + 1)).1
+        = (1 - (pairPath (moveParR r) t).2 0 / 2) * (pairPath (moveParR r) t).1 ∧
+      (pairPath (moveParR r) (t + 1)).2 0 * (4 / 3 * (pairPath (moveParR r) t).2 1)
+        = 9 / 10 * (pairPath (moveParR r) (t + 1)).2 1 * (pairPath (moveParR r) t).2 0 * (4 / 3) := by
+  obtain ⟨hK, hx, hxsum⟩ := pairPath_spec' (moveParR r) (movePar_regular r) t
+  set K := (pairPath (moveParR r) t).1 with hKdef
+  set x := (pairPath (moveParR r) t).2 with hxdef
   have hs : x 0 + x 1 = 1 := by rwa [Fin.sum_univ_two] at hxsum
-  have hsh : (pairPath movePar (t + 1)).2
-      = ConstrainedShares.saveStep (shareWeights movePar) x :=
-    successorShares_eq_saveStep movePar movePar_regular.β_pos
-      movePar_regular.A_pos movePar_regular.α_pos hK (fun i => (hx i).le) hxsum
-  have hw0 : shareWeights movePar 0 = 6 / 5 := by
-    norm_num [shareWeights, focKappa, movePar]
-  have hw1 : shareWeights movePar 1 = 4 / 3 := by
-    norm_num [shareWeights, focKappa, movePar]
+  have hsh : (pairPath (moveParR r) (t + 1)).2
+      = ConstrainedShares.saveStep (shareWeights (moveParR r)) x :=
+    successorShares_eq_saveStep (moveParR r) (movePar_regular r).β_pos
+      (movePar_regular r).A_pos (movePar_regular r).α_pos hK (fun i => (hx i).le) hxsum
+  have hw0 : shareWeights (moveParR r) 0 = 6 / 5 := by
+    norm_num [shareWeights, focKappa, moveParR]
+  have hw1 : shareWeights (moveParR r) 1 = 4 / 3 := by
+    norm_num [shareWeights, focKappa, moveParR]
   refine ⟨?_, ?_⟩
-  · show (stepPair movePar (K, x)).1 = _
+  · show (stepPair (moveParR r) (K, x)).1 = _
     have hx1 : x 1 = 1 - x 0 := by linarith
     simp only [stepPair, sOf, aggPatience, Fin.sum_univ_two]
-    simp only [movePar, Matrix.cons_val_zero, Matrix.cons_val_one]
+    simp only [moveParR, Matrix.cons_val_zero, Matrix.cons_val_one]
     rw [hx1]
     have hK' := hK.ne'
     field_simp
@@ -1242,136 +1437,233 @@ theorem move_step (t : ℕ) :
 /-- The moving witness path: shares stay on the simplex with the
 impatient share falling geometrically, and capital falls but stays
 above `10000 * 28/38`. -/
-theorem move_spec (t : ℕ) :
-    0 < (pairPath movePar t).2 0 ∧ 0 < (pairPath movePar t).2 1 ∧
-      (pairPath movePar t).2 0 + (pairPath movePar t).2 1 = 1 ∧
-      (pairPath movePar t).2 0 * 19 = (9 / 10) ^ t * (pairPath movePar t).2 1 ∧
-      (pairPath movePar t).1 ≤ 10000 ∧
-      10000 * (1 - 10 / 38 * (1 - (9 / 10) ^ t)) ≤ (pairPath movePar t).1 := by
+theorem move_spec (r : ℝ) (t : ℕ) :
+    0 < (pairPath (moveParR r) t).2 0 ∧ 0 < (pairPath (moveParR r) t).2 1 ∧
+      (pairPath (moveParR r) t).2 0 + (pairPath (moveParR r) t).2 1 = 1 ∧
+      (pairPath (moveParR r) t).2 0 * 19 = (9 / 10) ^ t * (pairPath (moveParR r) t).2 1 ∧
+      (pairPath (moveParR r) t).1 ≤ 10000 ∧
+      10000 * (1 - 10 / 38 * (1 - (9 / 10) ^ t)) ≤ (pairPath (moveParR r) t).1 := by
   induction t with
   | zero =>
-    refine ⟨by norm_num [pairPath, movePar], by norm_num [pairPath, movePar],
-      by norm_num [pairPath, movePar], by norm_num [pairPath, movePar],
-      by norm_num [pairPath, movePar], by norm_num [pairPath, movePar]⟩
+    refine ⟨by norm_num [pairPath, moveParR], by norm_num [pairPath, moveParR],
+      by norm_num [pairPath, moveParR], by norm_num [pairPath, moveParR],
+      by norm_num [pairPath, moveParR], by norm_num [pairPath, moveParR]⟩
   | succ t ih =>
     obtain ⟨hx0, hx1, hs, hr, hKu, hKl⟩ := ih
-    obtain ⟨hK', hx', hxsum'⟩ := pairPath_spec' movePar movePar_regular (t + 1)
-    have hs' : (pairPath movePar (t + 1)).2 0 + (pairPath movePar (t + 1)).2 1 = 1 := by
+    obtain ⟨hK', hx', hxsum'⟩ := pairPath_spec' (moveParR r) (movePar_regular r) (t + 1)
+    have hs' : (pairPath (moveParR r) (t + 1)).2 0 + (pairPath (moveParR r) (t + 1)).2 1 = 1 := by
       rwa [Fin.sum_univ_two] at hxsum'
-    obtain ⟨hKstep, hshare⟩ := move_step t
+    obtain ⟨hKstep, hshare⟩ := move_step r t
     have hu0 : (0 : ℝ) ≤ (9 / 10) ^ t := by positivity
     have hu1 : (9 / 10 : ℝ) ^ t ≤ 1 := pow_le_one₀ (by norm_num) (by norm_num)
-    have hxb : (pairPath movePar t).2 0 ≤ (9 / 10) ^ t / 19 := by
+    have hxb : (pairPath (moveParR r) t).2 0 ≤ (9 / 10) ^ t / 19 := by
       rw [le_div_iff₀ (by norm_num)]
       nlinarith
     refine ⟨hx' 0, hx' 1, hs', ?_, ?_, ?_⟩
     · -- ratio invariant
-      have h43 : (0 : ℝ) < 4 / 3 * (pairPath movePar t).2 1 := by positivity
+      have h43 : (0 : ℝ) < 4 / 3 * (pairPath (moveParR r) t).2 1 := by positivity
       rw [pow_succ]
       have := hshare
       nlinarith [hr, hx1]
     · rw [hKstep]
-      have hK0 : 0 ≤ (pairPath movePar t).1 := by linarith [hKl, hu1]
+      have hK0 : 0 ≤ (pairPath (moveParR r) t).1 := by linarith [hKl, hu1]
       nlinarith
     · rw [hKstep, pow_succ]
-      have hB : 10000 * (1 - 10 / 38 * (1 - (9 / 10) ^ t)) ≤ (pairPath movePar t).1 := hKl
-      have hfac : 1 - (9 / 10) ^ t / 38 ≤ 1 - (pairPath movePar t).2 0 / 2 := by
+      have hB : 10000 * (1 - 10 / 38 * (1 - (9 / 10) ^ t)) ≤ (pairPath (moveParR r) t).1 := hKl
+      have hfac : 1 - (9 / 10) ^ t / 38 ≤ 1 - (pairPath (moveParR r) t).2 0 / 2 := by
         linarith
       have hfac0 : (0 : ℝ) ≤ 1 - (9 / 10) ^ t / 38 := by linarith
-      have hKpos : 0 ≤ (pairPath movePar t).1 := by nlinarith
+      have hKpos : 0 ≤ (pairPath (moveParR r) t).1 := by nlinarith
       calc 10000 * (1 - 10 / 38 * (1 - (9 / 10) ^ t * (9 / 10)))
           ≤ (1 - (9 / 10) ^ t / 38) * (10000 * (1 - 10 / 38 * (1 - (9 / 10) ^ t))) := by
             nlinarith
-        _ ≤ (1 - (9 / 10) ^ t / 38) * (pairPath movePar t).1 :=
+        _ ≤ (1 - (9 / 10) ^ t / 38) * (pairPath (moveParR r) t).1 :=
             mul_le_mul_of_nonneg_left hB hfac0
-        _ ≤ (1 - (pairPath movePar t).2 0 / 2) * (pairPath movePar t).1 :=
+        _ ≤ (1 - (pairPath (moveParR r) t).2 0 / 2) * (pairPath (moveParR r) t).1 :=
             mul_le_mul_of_nonneg_right hfac hKpos
 
-/-- **Witness with moving ownership.** Patience `1/4` and `1/2`. Both
-named gaps hold at every date, so the loop conclusion holds. Exact
-settlement fails here (new saving falls short of investment, and
-retained escrow covers the rest), shares move every date, and the
-patient type's share tends to one. -/
+/-- Flows on the moving witness at one date, in terms of capital `K`
+and the impatient share `x0`: new saving is `19/10 K (1/3 - 2/15 x0)`,
+investment is `K (9/10 - x0/2)`, retention is `19/10 r K`. -/
+theorem move_flows (r : ℝ) (t : ℕ) :
+    settledSaving (econPath (moveParR r) t)
+        = 19 / 10 * (pairPath (moveParR r) t).1 * (1 / 3 - 2 / 15 * (pairPath (moveParR r) t).2 0) ∧
+      investment (moveParR r) (econPath (moveParR r) t)
+        = (pairPath (moveParR r) t).1 * (9 / 10 - (pairPath (moveParR r) t).2 0 / 2) ∧
+      (econPath (moveParR r) t).retained = 19 / 10 * r * (pairPath (moveParR r) t).1 := by
+  obtain ⟨-, -, hs, -, -, -⟩ := move_spec r t
+  obtain ⟨hK, -, -⟩ := pairPath_spec' (moveParR r) (movePar_regular r) t
+  have hx1e : (pairPath (moveParR r) t).2 1 = 1 - (pairPath (moveParR r) t).2 0 := by linarith
+  show settledSaving (stateOf (moveParR r) (pairPath (moveParR r) t)) = _ ∧
+    investment (moveParR r) (stateOf (moveParR r) (pairPath (moveParR r) t)) = _ ∧
+    (stateOf (moveParR r) (pairPath (moveParR r) t)).retained = _
+  generalize pairPath (moveParR r) t = u at *
+  obtain ⟨K, x⟩ := u
+  simp only at hx1e hK ⊢
+  simp only [settledSaving, investment, stateOf, sOf, aggPatience, focKappa,
+    dividendPool, Fin.sum_univ_two]
+  simp only [moveParR, Matrix.cons_val_zero, Matrix.cons_val_one]
+  rw [hx1e]
+  have hKne := hK.ne'
+  refine ⟨by ring, ?_, by ring⟩
+  field_simp
+  ring
+
+/-- Bounds on the moving witness at one date: capital in
+`[7000, 10000]` and the impatient share in `(0, 1/19]`. -/
+theorem move_bounds (r : ℝ) (t : ℕ) :
+    7000 ≤ (pairPath (moveParR r) t).1 ∧ (pairPath (moveParR r) t).1 ≤ 10000 ∧
+      0 < (pairPath (moveParR r) t).2 0 ∧ (pairPath (moveParR r) t).2 0 ≤ 1 / 19 := by
+  obtain ⟨hx0, hx1, hs, hr, hKu, hKl⟩ := move_spec r t
+  have hu0 : (0 : ℝ) ≤ (9 / 10) ^ t := by positivity
+  have hu1 : (9 / 10 : ℝ) ^ t ≤ 1 := pow_le_one₀ (by norm_num) (by norm_num)
+  refine ⟨by nlinarith, hKu, hx0, ?_⟩
+  have : (pairPath (moveParR r) t).2 0 * 19 ≤ 1 := by
+    rw [hr]
+    nlinarith
+  linarith
+
+/-- New saving never exceeds investment on the moving witness. -/
+theorem move_saving_le (r : ℝ) (t : ℕ) :
+    settledSaving (econPath (moveParR r) t) ≤ investment (moveParR r) (econPath (moveParR r) t) := by
+  obtain ⟨h1, h2, -⟩ := move_flows r t
+  obtain ⟨hKl, -, hx0, hx0u⟩ := move_bounds r t
+  rw [h1, h2]
+  nlinarith
+
+/-- The dated price clears on the moving witness at every date. -/
+theorem move_priceSlack (r : ℝ) : DatedPriceSlack (moveParR r) := by
+  have hP := movePar_regular r
+  intro t
+  obtain ⟨-, hKu, -, -⟩ := move_bounds r t
+  obtain ⟨hK, -, -⟩ := pairPath_spec' (moveParR r) hP t
+  have hmono := cstar_mono_K (A := (moveParR r).A) (α := (moveParR r).α)
+    (γ := (moveParR r).γ) (L := (moveParR r).Lbar)
+    (p := JointComputeFactorChoice.unitCost (moveParR r).q (moveParR r).a)
+    (by norm_num [moveParR]) (by norm_num [moveParR]) (by norm_num [moveParR])
+    (by norm_num [moveParR]) (by norm_num [moveParR]) hP.unitCost_pos hK.le hKu
+  refine le_trans hmono ?_
+  have h := famPar_demand_one (A := 19 / 5) (by norm_num)
+  simp only [moveParR, JointComputeFactorChoice.unitCost,
+    Finset.univ_unique, Finset.sum_singleton]
+  norm_num at h ⊢
+  rw [h]
+
+theorem move_payout (r : ℝ) (hr : r ≤ 1 / 2) : PayoutCoversSaving (moveParR r) := by
+  intro i
+  fin_cases i <;> norm_num [focKappa, moveParR] <;> linarith
+
+/-- **Witness with moving ownership.** Patience `1/4` and `1/2`,
+retained rate `1/2`, starting stock zero. Both named gaps hold at
+every date, so the loop conclusion holds. Retention covers the draw
+and the funding at every date, so the retained stock never falls and
+stays nonnegative forever. Exact settlement fails, the impatient
+type's share falls every date and the patient type's share tends to
+one. -/
 theorem moving_witness :
-    Regular movePar ∧
+    Regular (moveParR (1 / 2)) ∧
       InstitutionalViability canonicalInstitutionalState ∧
-      DatedPriceSlack movePar ∧
-      RetainedSettlement movePar canonicalInstitutionalState cutEveryDate ∧
-      LoopConclusion movePar canonicalInstitutionalState cutEveryDate ∧
-      ¬ SettlementMatchesInvestment movePar ∧
-      (∀ t, (econPath movePar (t + 1)).x 0 < (econPath movePar t).x 0) ∧
-      Tendsto (fun t => (econPath movePar t).x 1) atTop (𝓝 1) := by
-  have hP := movePar_regular
-  have hne : movePar.β 0 ≠ movePar.β 1 := by norm_num [movePar]
-  have hPrice : DatedPriceSlack movePar := by
+      DatedPriceSlack (moveParR (1 / 2)) ∧
+      StockSettlement (moveParR (1 / 2)) 0 canonicalInstitutionalState cutEveryDate ∧
+      PayoutCoversSaving (moveParR (1 / 2)) ∧
+      LoopConclusion (moveParR (1 / 2)) 0 canonicalInstitutionalState cutEveryDate ∧
+      (∀ t, retainedStock (moveParR (1 / 2)) 0 (econPath (moveParR (1 / 2)))
+          (fundingPath canonicalInstitutionalState cutEveryDate) t
+        ≤ retainedStock (moveParR (1 / 2)) 0 (econPath (moveParR (1 / 2)))
+          (fundingPath canonicalInstitutionalState cutEveryDate) (t + 1)) ∧
+      ¬ SettlementMatchesInvestment (moveParR (1 / 2)) ∧
+      (∀ t, (econPath (moveParR (1 / 2)) (t + 1)).x 0 < (econPath (moveParR (1 / 2)) t).x 0) ∧
+      Tendsto (fun t => (econPath (moveParR (1 / 2)) t).x 1) atTop (𝓝 1) := by
+  have hP := movePar_regular (1 / 2)
+  have hne : (moveParR (1 / 2)).β 0 ≠ (moveParR (1 / 2)).β 1 := by norm_num [moveParR]
+  have hflow : ∀ t, draw (moveParR (1 / 2)) (econPath (moveParR (1 / 2)) t)
+      + fundingPath canonicalInstitutionalState cutEveryDate t
+      ≤ (econPath (moveParR (1 / 2)) t).retained := by
     intro t
-    obtain ⟨-, -, -, -, hKu, -⟩ := move_spec t
-    obtain ⟨hK, -, -⟩ := pairPath_spec' movePar hP t
-    have hmono := cstar_mono_K (A := movePar.A) (α := movePar.α) (γ := movePar.γ)
-      (L := movePar.Lbar) (p := JointComputeFactorChoice.unitCost movePar.q movePar.a)
-      (by norm_num [movePar]) (by norm_num [movePar]) (by norm_num [movePar])
-      (by norm_num [movePar]) (by norm_num [movePar]) hP.unitCost_pos hK.le hKu
-    refine le_trans hmono ?_
-    have h := famPar_demand_one (A := 19 / 5) (by norm_num)
-    simp only [movePar, JointComputeFactorChoice.unitCost,
-      Finset.univ_unique, Finset.sum_singleton]
-    norm_num at h ⊢
-    rw [h]
-  have hSettle : RetainedSettlement movePar canonicalInstitutionalState
-      cutEveryDate := by
-    intro t
-    obtain ⟨hx0, hx1, hs, -, hKu, hKl⟩ := move_spec t
-    obtain ⟨hK, -, -⟩ := pairPath_spec' movePar hP t
-    have hu1 : (9 / 10 : ℝ) ^ t ≤ 1 := pow_le_one₀ (by norm_num) (by norm_num)
-    have hKl' : 7000 ≤ (pairPath movePar t).1 := by
-      have : (0 : ℝ) ≤ (9 / 10) ^ t := by positivity
-      nlinarith
-    have hx1e : (pairPath movePar t).2 1 = 1 - (pairPath movePar t).2 0 := by linarith
-    have hfund : ((maintenanceAction (instPath canonicalInstitutionalState
-        cutEveryDate t)).funding : ℝ) = 400 := by
-      show ((4 * adminCost (instPath canonicalInstitutionalState cutEveryDate t) : ℕ) : ℝ)
-        = 400
-      rw [(instPath_cut t).1]
-      norm_num
-    rw [hfund]
-    show settledSaving (stateOf movePar (pairPath movePar t))
-        ≤ investment movePar (stateOf movePar (pairPath movePar t)) ∧
-      investment movePar (stateOf movePar (pairPath movePar t))
-          - settledSaving (stateOf movePar (pairPath movePar t)) + 400
-        ≤ (stateOf movePar (pairPath movePar t)).retained
-    generalize pairPath movePar t = u at *
-    obtain ⟨K, x⟩ := u
-    simp only at hx0 hx1 hKl' hx1e hK ⊢
-    simp only [settledSaving, investment, stateOf, sOf, aggPatience, focKappa,
-      dividendPool, Fin.sum_univ_two]
-    simp only [movePar, Matrix.cons_val_zero, Matrix.cons_val_one]
-    rw [hx1e]
-    have hKne := hK.ne'
-    have hdiv : (1 - (x 0 * (1 / 4) + (1 - x 0) * (1 / 2))) * (1 - 9 / 10) * K
-        / (19 / 5 * K) = (1 - (x 0 * (1 / 4) + (1 - x 0) * (1 / 2))) * (1 / 38) := by
-      field_simp
-      ring
-    rw [hdiv]
-    constructor <;> nlinarith
-  refine ⟨hP, canonical_institutional_viability, hPrice, hSettle,
-    endogenous_loop_closes_PARTIAL movePar hP _ canonical_institutional_viability
-      _ hPrice hSettle,
-    settlement_forces_equal_patience_NEGATIVE movePar hP hne, fun t => ?_, ?_⟩
-  · obtain ⟨hx0, hx1, -, hr, -, -⟩ := move_spec t
-    obtain ⟨hx0', hx1', hs', hr', -, -⟩ := move_spec (t + 1)
-    show (pairPath movePar (t + 1)).2 0 < (pairPath movePar t).2 0
-    have hs : (pairPath movePar t).2 0 + (pairPath movePar t).2 1 = 1 := (move_spec t).2.2.1
+    obtain ⟨h1, h2, h3⟩ := move_flows (1 / 2) t
+    obtain ⟨hKl, -, hx0, hx0u⟩ := move_bounds (1 / 2) t
+    unfold draw
+    rw [h1, h2, h3, fundingPath_cut]
+    nlinarith
+  have hSettle : RetainedSettlement (moveParR (1 / 2)) canonicalInstitutionalState
+      cutEveryDate := fun t => ⟨move_saving_le _ t, by
+    have := hflow t
+    unfold draw fundingPath at this
+    linarith⟩
+  have hStock := stockSettlement_of_flow (R0 := 0) le_rfl hSettle
+  have hPay := move_payout (1 / 2) le_rfl
+  refine ⟨hP, canonical_institutional_viability, move_priceSlack _, hStock, hPay,
+    endogenous_loop_closes_PARTIAL _ hP 0 _ canonical_institutional_viability
+      _ (move_priceSlack _) hStock hPay, fun t => ?_,
+    settlement_forces_equal_patience_NEGATIVE _ hP hne, fun t => ?_, ?_⟩
+  · have := hflow t
+    show _ ≤ _ + _ - _ - _
+    linarith
+  · obtain ⟨hx0, hx1, -, hr, -, -⟩ := move_spec (1 / 2) t
+    obtain ⟨hx0', hx1', hs', hr', -, -⟩ := move_spec (1 / 2) (t + 1)
+    show (pairPath (moveParR (1 / 2)) (t + 1)).2 0 < (pairPath (moveParR (1 / 2)) t).2 0
+    have hs : (pairPath (moveParR (1 / 2)) t).2 0 + (pairPath (moveParR (1 / 2)) t).2 1 = 1 :=
+      (move_spec (1 / 2) t).2.2.1
     have hu : (0 : ℝ) < (9 / 10) ^ t := by positivity
     rw [pow_succ] at hr'
-    -- ratio falls by 9/10 while shares sum to one
     by_contra hge
     push Not at hge
     nlinarith [mul_pos hu hx1, mul_pos hu hx1']
-  · have hlaw := (ownership_law_econ movePar hP).2 1 (fun j hj => by
+  · have hlaw := (ownership_law_econ (moveParR (1 / 2)) hP).2 1 (fun j hj => by
       fin_cases j
-      · norm_num [movePar]
+      · norm_num [moveParR]
       · exact absurd rfl hj)
     exact hlaw.1
+
+/-- **NEGATIVE: the stock runs dry.** The same economy with retained
+rate `1/10` and starting stock `10000`. Price clears, new saving never
+exceeds investment and payouts cover saving, but retention falls short
+of the draw plus the funding by at least `800` every date, so the
+stock is at most `10000 - 800 t` and is negative by date `13`. The
+settlement gap and the loop conclusion fail. -/
+theorem stock_runs_dry_NEGATIVE :
+    Regular (moveParR (1 / 10)) ∧
+      DatedPriceSlack (moveParR (1 / 10)) ∧
+      PayoutCoversSaving (moveParR (1 / 10)) ∧
+      (∀ t, settledSaving (econPath (moveParR (1 / 10)) t)
+        ≤ investment (moveParR (1 / 10)) (econPath (moveParR (1 / 10)) t)) ∧
+      (∀ t : ℕ, retainedStock (moveParR (1 / 10)) 10000 (econPath (moveParR (1 / 10)))
+          (fundingPath canonicalInstitutionalState cutEveryDate) t ≤ 10000 - 800 * t) ∧
+      retainedStock (moveParR (1 / 10)) 10000 (econPath (moveParR (1 / 10)))
+          (fundingPath canonicalInstitutionalState cutEveryDate) 13 < 0 ∧
+      ¬ StockSettlement (moveParR (1 / 10)) 10000 canonicalInstitutionalState cutEveryDate ∧
+      ¬ LoopConclusion (moveParR (1 / 10)) 10000 canonicalInstitutionalState
+        cutEveryDate := by
+  have hP := movePar_regular (1 / 10)
+  have hdef : ∀ t, (econPath (moveParR (1 / 10)) t).retained + 800
+      ≤ draw (moveParR (1 / 10)) (econPath (moveParR (1 / 10)) t)
+        + fundingPath canonicalInstitutionalState cutEveryDate t := by
+    intro t
+    obtain ⟨h1, h2, h3⟩ := move_flows (1 / 10) t
+    obtain ⟨hKl, -, hx0, hx0u⟩ := move_bounds (1 / 10) t
+    unfold draw
+    rw [h1, h2, h3, fundingPath_cut]
+    nlinarith
+  have hbound : ∀ t : ℕ, retainedStock (moveParR (1 / 10)) 10000
+      (econPath (moveParR (1 / 10))) (fundingPath canonicalInstitutionalState cutEveryDate) t
+        ≤ 10000 - 800 * t := by
+    intro t
+    induction t with
+    | zero => norm_num [retainedStock]
+    | succ t ih =>
+      have := hdef t
+      show _ + _ - _ - _ ≤ _
+      push_cast
+      linarith
+  have h13 : retainedStock (moveParR (1 / 10)) 10000 (econPath (moveParR (1 / 10)))
+      (fundingPath canonicalInstitutionalState cutEveryDate) 13 < 0 := by
+    have := hbound 13
+    norm_num at this
+    linarith
+  have hnot : ¬ StockSettlement (moveParR (1 / 10)) 10000 canonicalInstitutionalState
+      cutEveryDate := fun h => absurd (h.2 13) (not_le.mpr h13)
+  exact ⟨hP, move_priceSlack _, move_payout _ (by norm_num), move_saving_le _,
+    hbound, h13, hnot, fun h => hnot (stockSettlement_of_conclusion hP h)⟩
 
 end EndogenousLoopClosure
 
@@ -1384,11 +1676,16 @@ end EndogenousLoopClosure
 #print axioms EndogenousLoopClosure.datedPrice_clears_iff
 #print axioms EndogenousLoopClosure.ownership_law_econ
 #print axioms EndogenousLoopClosure.retainedSettlement_of_exact
+#print axioms EndogenousLoopClosure.stockSettlement_of_flow
+#print axioms EndogenousLoopClosure.goodsBalance_of_legs
 #print axioms EndogenousLoopClosure.endogenous_loop_closes_PARTIAL
 #print axioms EndogenousLoopClosure.loop_econ_unique
+#print axioms EndogenousLoopClosure.stockSettlement_of_conclusion
+#print axioms EndogenousLoopClosure.priceSlack_of_conclusion
 #print axioms EndogenousLoopClosure.balanced_witness
 #print axioms EndogenousLoopClosure.loop_fails_without_price
 #print axioms EndogenousLoopClosure.loop_fails_excess_saving
 #print axioms EndogenousLoopClosure.loop_fails_retained_short
 #print axioms EndogenousLoopClosure.settlement_forces_equal_patience_NEGATIVE
 #print axioms EndogenousLoopClosure.moving_witness
+#print axioms EndogenousLoopClosure.stock_runs_dry_NEGATIVE
