@@ -80,9 +80,50 @@ theorem rate_band {W κ : ℝ} (hW0 : 0 < W) (hW1 : W ≤ 1) (hκ : κ ∈ Icc (
       mul_neg_of_pos_of_neg hW2 (mul_neg_of_pos_of_neg (by linarith) hBk)
     linarith
 
+/-! ## Concrete witness and NEGATIVE for `rate_band`
+
+The objective `obj` of 708 at wealth `W = 1`: `exists_opt`
+supplies an optimal rate `κ ∈ [0, 1]`, `rate_band` applied by
+name puts it in `[1 / 2, 1 / 2 + 1 / 8]`, and `obj_eq` evaluates
+the objective at the price-taking rate: `obj 1 (1 / 2) = 3 / 8`.
+The NEGATIVE keeps the same objective and retains `hW1`, `hκ`
+and optimality `hopt`, but takes `W = 0` and `κ = 0`, dropping
+the named hypothesis `hW0 : 0 < W`; at `W = 0` the objective is
+identically `0`, so `κ = 0` is optimal, yet `1 / 2 ≤ κ` fails,
+so the band conclusion fails. -/
+
+/-- Non-vacuity witness: at `W = 1` an optimal rate exists,
+`rate_band` applied by name puts it in `[1 / 2, 1 / 2 + 1 / 8]`,
+and `obj 1 (1 / 2) = 3 / 8`. -/
+theorem rate_band_witness :
+    (∃ κ ∈ Icc (0 : ℝ) 1, (∀ κ' ∈ Icc (0 : ℝ) 1, obj 1 κ' ≤ obj 1 κ) ∧
+      1 / 2 ≤ κ ∧ κ ≤ 1 / 2 + 1 / 8) ∧
+    obj 1 (1 / 2) = 3 / 8 := by
+  obtain ⟨κ, hκ, hopt⟩ := exists_opt 1
+  refine ⟨⟨κ, hκ, hopt, rate_band (W := 1) (κ := κ) (by norm_num) le_rfl hκ hopt⟩, ?_⟩
+  rw [obj_eq]
+  norm_num
+
+/-- NEGATIVE: the same objective at `W = 0` with rate `κ = 0`.
+`hW1`, `hκ` and optimality `hopt` are retained, the named
+hypothesis `hW0 : 0 < W` is dropped, and `1 / 2 ≤ κ` fails, so
+the band conclusion fails. -/
+theorem rate_band_hW0_drop_NEGATIVE :
+    (0 : ℝ) ≤ 1 ∧ (0 : ℝ) ∈ Icc (0 : ℝ) 1 ∧
+    (∀ κ' ∈ Icc (0 : ℝ) 1, obj 0 κ' ≤ obj 0 0) ∧
+    ¬ (0 < (0 : ℝ)) ∧ ¬ (1 / 2 ≤ (0 : ℝ) ∧ (0 : ℝ) ≤ 1 / 2 + 0 / 8) := by
+  refine ⟨zero_le_one, ⟨le_rfl, zero_le_one⟩, fun κ' _hκ' => ?_, by norm_num,
+    fun h => by
+      have h1 := h.1
+      norm_num at h1⟩
+  rw [obj_eq, obj_eq]
+  norm_num
+
 end ImpactBound
 
 end
 
 #print axioms ImpactBound.exists_opt
 #print axioms ImpactBound.rate_band
+#print axioms ImpactBound.rate_band_witness
+#print axioms ImpactBound.rate_band_hW0_drop_NEGATIVE

@@ -16,7 +16,13 @@ that multiplies marginal supply `θ_j` and capacity `K_j`. Scale depreciates and
 (vi) `both_shrink`: if weights satisfy `b + w ι ≤ ρ` and `b M + w (1 − dep) ≤ ρ w` with `ρ < 1`, both vanish.
 
 Limits: additions to scale follow activity and use no resources (learning by doing); the law of motion is assumed
-rather than chosen by firms; (v) and (vi) are sufficient conditions, with a gap between them. -/
+rather than chosen by firms; (v) and (vi) are sufficient conditions, with a gap between them.
+
+**Witness/NEGATIVE (fix pass).** `kpath_exists_unique_witness` applies `kpath_exists_unique` to
+`growthWitnessEconomy`, initial state `(![4], 1)`, `dep = 0`, `ι = 1`, state `0` repeated.
+`kstep_good_hι_drop_NEGATIVE` drops `hι` (`0 < ι`) at `ι = 0`, `dep = 1` (so `hdep` is retained) in the same
+model: the next scale is `0`, so admissibility `Good` fails. The witness is the path statement (i) only; it does
+not exhibit the growth conclusion (v). -/
 noncomputable section
 open scoped BigOperators
 open scoped Classical
@@ -311,6 +317,45 @@ theorem both_shrink [Nonempty Hh] {M : ℝ} (hM : ∀ s, ∑ j, E.R s j * E.K j 
 
 end steps
 
+/-- Witness for `kpath_exists_unique`: the concrete `growthWitnessEconomy`
+(one state/project/household), initial savings `![4]`, initial scale `1`,
+`dep = 0`, `ι = 1`, state `0` repeated. Both named hypotheses `hdep` and
+`hι` and admissibility of the initial state are checked, and
+`kpath_exists_unique` gives exactly one admissible path. -/
+theorem kpath_exists_unique_witness :
+    ∃ x : ℕ → (Fin 1 → ℝ) × ℝ,
+      (x 0 = ((![4] : Fin 1 → ℝ), 1) ∧
+        ∀ t, KStep InvestmentGrowth.growthWitnessEconomy 0 1 (x t) ((fun _ => 0) t)
+          (x (t + 1))) ∧
+      (∀ t, Good (x t)) ∧
+      ∀ y : ℕ → (Fin 1 → ℝ) × ℝ,
+        (y 0 = ((![4] : Fin 1 → ℝ), 1) ∧
+          ∀ t, KStep InvestmentGrowth.growthWitnessEconomy 0 1 (y t) ((fun _ => 0) t)
+            (y (t + 1))) →
+        y = x :=
+  kpath_exists_unique (E := InvestmentGrowth.growthWitnessEconomy) (dep := 0) (ι := 1)
+    (by norm_num) (by norm_num)
+    ⟨fun h => by fin_cases h ; norm_num, by norm_num⟩ (fun _ => 0)
+
+/-- NEGATIVE for `kstep_good`: same `growthWitnessEconomy` and initial
+state `(![4], 1)`, but the named hypothesis `hι` (`0 < ι`) is dropped at
+`ι = 0`, while `hdep` is retained at `dep = 1`. A next state exists by
+`kstep_exists`, but its scale is `(1 - 1) * 1 + 0 * 4 = 0`, so the
+admissibility conclusion `Good` fails. -/
+theorem kstep_good_hι_drop_NEGATIVE :
+    (1 : ℝ) ≤ 1 ∧ ¬ (0 : ℝ) < 0 ∧
+      ∃ y : (Fin 1 → ℝ) × ℝ,
+        KStep InvestmentGrowth.growthWitnessEconomy 1 0 ((![4] : Fin 1 → ℝ), 1) 0 y ∧
+          ¬ Good y := by
+  have hx : Good ((![4] : Fin 1 → ℝ), 1) :=
+    ⟨fun h => by fin_cases h ; norm_num, by norm_num⟩
+  obtain ⟨y, hy⟩ := kstep_exists (E := InvestmentGrowth.growthWitnessEconomy)
+    (dep := 1) (ι := 0) hx 0
+  refine ⟨le_rfl, by norm_num, y, hy, fun hgood => ?_⟩
+  have h2 := hgood.2
+  rw [hy.2] at h2
+  norm_num at h2
+
 end ScaleLaw
 
 end
@@ -323,3 +368,5 @@ end
 #print axioms ScaleLaw.total_lower
 #print axioms ScaleLaw.both_grow
 #print axioms ScaleLaw.both_shrink
+#print axioms ScaleLaw.kpath_exists_unique_witness
+#print axioms ScaleLaw.kstep_good_hι_drop_NEGATIVE

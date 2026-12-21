@@ -103,3 +103,15 @@ on transported NEGATIVEs (checked against source, and
 unused-import lint if any import resolves only transitively (all
 six used by qualified name). Manifest/lakefile/axiom-log entries
 follow CI confirmation.
+
+## Backfill NEGATIVE
+
+The witness was already present: `voting_rules_witness` applies
+`beats_irrefl` by name at quota `3 / 4` on the witness model.
+Added `beats_irrefl_hq_drop_NEGATIVE`, same witness payoff,
+shares and status quo, dropping only the named hypothesis
+`hq : 0 ≤ rule.quota` at quota `-1` (`hx` still holds): the
+empty coalition is decisive and the status quo beats itself.
+Corrected count: 19 declarations (11 definitions, 8 theorems),
+superseding the 18 recorded above. Status remains PARTIAL; no
+label upgrade. Not compiled in this round; CI is the verdict.

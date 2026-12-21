@@ -832,4 +832,67 @@ theorem existence_not_viability
 
 #print axioms FiniteHorizonComputeEquilibriumExistence.existence_not_viability
 
+
+/-- **Concrete witness for `existence_scope`.** At the Stage 1237
+witness parameters, truncation with price box
+`Set.Icc (1 / 2) 2`, horizon `0` and the trivial terminal
+condition, the headline's rule-choice leg gives constitutions
+and weights at which midpoint decisiveness differs from both
+endpoints. This witnesses the scope theorem only; existence
+remains OPEN and the vacuous headline is not upgraded. -/
+theorem existence_scope_witness :
+    ∃ (c₁ c₂ : ComputeConstitutionalAmendments.Constitution)
+        (w : Fin 3 → ℝ) (S T : Finset (Fin 3)),
+      VotingPower.Decisive w c₁.quota S ∧
+      ¬ VotingPower.Decisive w
+          (ContractGovernanceCorrespondence.midpointConstitution
+            c₁ c₂).quota S ∧
+      VotingPower.Decisive w
+          (ContractGovernanceCorrespondence.midpointConstitution
+            c₁ c₂).quota T ∧
+      ¬ VotingPower.Decisive w c₂.quota T :=
+  (existence_scope (ι := Fin 1) (P := Unit)
+    DynamicComputeEquilibriumState.witnessParamsFin1
+    ({
+            Kmax := (8 : ℝ)
+            Kcmax := (4 : ℝ)
+            pmin := (1 / 2 : ℝ)
+            pmax := (2 : ℝ) } :
+            ComputeFeasibleStateInvariant.Truncation)
+    0 (fun _ => True)).2.2.1
+
+#print axioms FiniteHorizonComputeEquilibriumExistence.existence_scope_witness
+
+/-- **NEGATIVE (same model, dropping `hθ1 : par.θ < 1` of
+`per_date_clearing_exists`).** With taste raised to `1` and the
+witness parameters otherwise unchanged, no context, state and
+boxed price form a clearing selection: the household
+best-response component of excess demand is empty at full
+taste. -/
+theorem clearingSelection_full_taste_NEGATIVE :
+    ¬ ∃ (ctx : ComputeMarketClearingMap.ClearingContext (Fin 1)
+          (Fin 1))
+        (s : DynamicComputeEquilibriumState.DynamicState (Fin 1)
+          Unit) (p : ℝ),
+      ComputeMarketClearingMap.ClearingSelection
+        { DynamicComputeEquilibriumState.witnessParamsFin1 with
+          θ := (1 : ℝ) }
+        ({
+            Kmax := (8 : ℝ)
+            Kcmax := (4 : ℝ)
+            pmin := (1 / 2 : ℝ)
+            pmax := (2 : ℝ) } :
+            ComputeFeasibleStateInvariant.Truncation)
+        ctx s p := by
+  rintro ⟨ctx, s, p, hpbox, gc, C, x, alloc, hgc, -⟩
+  have hp : (0 : ℝ) < p :=
+    lt_of_lt_of_le (show (0 : ℝ) < 1 / 2 by norm_num) hpbox.1
+  change gc ∈ HouseholdBestResponseCorrespondence.householdDemandBR
+    (1 : ℝ) p ctx.expenditure at hgc
+  exact (Set.eq_empty_iff_forall_notMem.mp
+    (HouseholdBestResponseCorrespondence.demandBR_empty_full_taste
+      (p := p) (e := ctx.expenditure) hp) gc) hgc
+
+#print axioms FiniteHorizonComputeEquilibriumExistence.clearingSelection_full_taste_NEGATIVE
+
 end FiniteHorizonComputeEquilibriumExistence

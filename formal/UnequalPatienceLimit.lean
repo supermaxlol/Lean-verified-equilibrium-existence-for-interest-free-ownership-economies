@@ -875,6 +875,38 @@ theorem unequal_patience_witness :
 
 #print axioms UnequalPatienceLimit.unequal_patience_witness
 
+
+/-- **NEGATIVE: `hl1` cannot be dropped at the same witness.**
+The grant witness model: patience `(1 / 2, 5 / 6)` positive,
+issuance `1 / 4` positive and rule non-negative all hold, as in
+`limit_grant_interior`. Only the named hypothesis
+`hl1 : lam < 1` fails, at full pro rata `lam = 1`. No interior
+stationary split exists there, by `no_floor_no_interior`, so
+the interior-limit conclusion cannot hold without `hl1`. -/
+theorem hl1_necessary_same_witness :
+    (∀ j, 0 < (OwnershipShareMap.witnessParamsOf 1).βi j) ∧
+    0 < (1 / 4 : ℝ) ∧
+    ∃ lam : ℝ, lam = 1 ∧ 0 ≤ lam ∧ ¬ lam < 1 ∧
+      ¬ ∃ ss : Fin 2 → ℝ, VotedOwnership.Simplex ss ∧
+        ConstrainedShares.stepK (1 / 4) lam
+            (OwnershipShareMap.weightsOf
+              (OwnershipShareMap.witnessParamsOf 1)) ss = ss ∧
+        ∀ i, 0 < ss i := by
+  have hβ : ∀ j, 0 <
+      (OwnershipShareMap.witnessParamsOf 1).βi j :=
+    fun j => by
+      fin_cases j <;> norm_num [OwnershipShareMap.witnessParamsOf]
+  refine ⟨hβ, by norm_num, 1, rfl, by norm_num, by norm_num,
+    fun h => ?_⟩
+  obtain ⟨ss, hss, hfix, hpos⟩ := h
+  exact (no_floor_no_interior
+    (OwnershipShareMap.witnessParamsOf 1) (1 / 4) (by norm_num)
+    hβ).1
+    ⟨0, 1, by norm_num [OwnershipShareMap.witnessParamsOf]⟩
+    ⟨ss, hss, hpos, hfix⟩
+
+#print axioms UnequalPatienceLimit.hl1_necessary_same_witness
+
 end UnequalPatienceLimit
 
 end

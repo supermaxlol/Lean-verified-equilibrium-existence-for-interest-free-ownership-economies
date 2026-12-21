@@ -2,10 +2,8 @@
 
 **Label: PARTIAL.** Milestone 3 primary release target. One
 economy joining finite restrictions, the infinite path and the
-Stage 1273 stationary limit at the same tuple. Draft, not yet
-compiled; CI compiles the integrated library (no local oleans for the
-formal modules). Manifest, lakefile and axiom-log entries follow
-CI confirmation. integrated in v2.32, committed.
+Stage 1273 stationary limit at the same tuple. Not compiled in this backfill pass; no compile verdict is claimed here — CI on the integrated library is the verdict.
+Manifest, lakefile and axiom-log entries follow CI confirmation.
 
 ## What was partial, what this closes
 
@@ -37,7 +35,7 @@ hypothesis, not discharged.
 
 OPEN. No free Prop field carries them. No headline concludes them.
 
-## Declarations (11)
+## Declarations (13)
 
 - `InfiniteReproducingEconomy` — one economy: assumptions,
   infinite object on basin paths, finite objects on infinite
@@ -60,9 +58,11 @@ OPEN. No free Prop field carries them. No headline concludes them.
   stationary split = stationary shares, explicit floor.
 - `viability_criterion` — Stage 1275 criteria quantified over
   budgets; budget-to-dated-stocks joining not asserted.
-- `infinite_reproducing_economy` — headline assembly incl.
+- `supplied_infinite_economy_projection_bundle` — headline assembly incl.
   derived TVC, fundamental claim value under pricing
   hypothesis, interfaces passed through.
+- `composition_1317_1321_1330` — composition with Stages 1317,
+  1321 and 1330 at this economy (see Priority 4 update below).
 - `boundaries_negative` — NEGATIVE: unit-cost price pin;
   accumulation ≠ exact replacement (exhibited numbers);
   Stage 1276 `boundaries_m5` legs retained (non-uniformity,
@@ -75,6 +75,9 @@ OPEN. No free Prop field carries them. No headline concludes them.
   output `4`, constant basin, concrete interfaces, headline
   applies. Ownership regime hypotheses not instantiated
   (zero issuance), as in Stage 1276.
+- `infinite_reproducing_economy_witness` — headline witness:
+  applies `supplied_infinite_economy_projection_bundle` by name
+  at the concrete economy; multi-agent witness OPEN.
 
 ## Acceptance table
 
@@ -135,6 +138,11 @@ Witness. `infinite_reproducing_economy_witness` applies the headline at the conc
 NEGATIVE. `boundaries_negative` is retained at the same economy.
 
 OPEN remainder. OPEN. The witness has one household type. A multi-agent witness is not exhibited.
+
+Backfill check: witness+NEGATIVE pair already present in-module
+(no separate `Witness1331` module); 13 declarations, 12 qualified
+`#print axioms` (the `InfiniteReproducingEconomy` structure itself
+has none). Label PARTIAL in formal header and this note; not upgraded.
 
 ## Priority 2 hollow headline audit
 

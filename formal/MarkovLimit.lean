@@ -66,9 +66,67 @@ theorem coeff_limit_bounds {M : E → (E → ℝ) → ℝ} (hM : ∀ e (f g : E 
   have hb := fun n => Bm_bounds hM h0 hle hlo hhi n e
   exact ⟨le_of_tendsto_of_tendsto' gl he fun n => (hb n).1, le_of_tendsto_of_tendsto' he gh fun n => (hb n).2⟩
 
+/-- Witness: two states (`Fin 2`) with certainty equivalent
+`M e f = (1 / 2) * ((f 0 + f 1) / 2)`, monotone and satisfying Blackwell
+discounting with `ahi = 1 / 2` (with equality). `coeff_limit` applied by
+name gives a unique coefficient `Bs` solving `Bs e = 1 + M e Bs` in every
+state, with `Bm M n → Bs`; the two equations have the same right-hand
+side, so `Bs 0 = Bs 1` and `Bs 0 = 2`. -/
+theorem coeff_limit_witness :
+    ∃ Bs : Fin 2 → ℝ,
+      (∀ e : Fin 2, Bs e = 1 + (1 / 2 : ℝ) * ((Bs 0 + Bs 1) / 2)) ∧
+      (∀ W : Fin 2 → ℝ,
+        (∀ e : Fin 2, W e = 1 + (1 / 2 : ℝ) * ((W 0 + W 1) / 2)) → W = Bs) ∧
+      Tendsto (fun n : ℕ =>
+        Bm (fun (_ : Fin 2) (f : Fin 2 → ℝ) => (1 / 2 : ℝ) * ((f 0 + f 1) / 2)) n)
+        atTop (𝓝 Bs) ∧
+      Bs 0 = 2 := by
+  have hM : ∀ (e : Fin 2) (f g : Fin 2 → ℝ), f ≤ g →
+      (1 / 2 : ℝ) * ((f 0 + f 1) / 2) ≤ (1 / 2 : ℝ) * ((g 0 + g 1) / 2) := by
+    intro _e f g hfg
+    have h0 : f 0 ≤ g 0 := hfg 0
+    have h1 : f 1 ≤ g 1 := hfg 1
+    linarith
+  obtain ⟨Bs, hfix, huniq, hlim⟩ := coeff_limit (E := Fin 2)
+    (M := fun (_ : Fin 2) (f : Fin 2 → ℝ) => (1 / 2 : ℝ) * ((f 0 + f 1) / 2))
+    hM (ahi := (1 / 2 : ℝ)) (by norm_num) (by norm_num)
+    (fun (_e : Fin 2) (f : Fin 2 → ℝ) (c : ℝ) (_hc : 0 ≤ c) => by
+      show (1 / 2 : ℝ) * (((f 0 + c) + (f 1 + c)) / 2) ≤
+        (1 / 2 : ℝ) * ((f 0 + f 1) / 2) + (1 / 2 : ℝ) * c
+      linarith)
+  refine ⟨Bs, hfix, huniq, hlim, ?_⟩
+  have h0 := hfix 0
+  have h1 := hfix 1
+  linarith
+
+/-- NEGATIVE: dropping the named hypothesis `h1 : ahi < 1` in
+`coeff_limit` (here `ahi = 1`), in the same two-state model with the
+undiscounted certainty equivalent `M e f = (f 0 + f 1) / 2`, which is
+still monotone and still satisfies Blackwell discounting with
+`ahi = 1` (with equality), and `0 ≤ ahi` is retained. No coefficient
+solves `Bs e = 1 + M e Bs` in every state: the two equations give
+`Bs 0 = Bs 1`, hence `Bs 0 = 1 + Bs 0`. -/
+theorem coeff_limit_without_discount_NEGATIVE :
+    (∀ (_e : Fin 2) (f g : Fin 2 → ℝ), f ≤ g → (f 0 + f 1) / 2 ≤ (g 0 + g 1) / 2) ∧
+    (∀ (_e : Fin 2) (f : Fin 2 → ℝ) (c : ℝ), 0 ≤ c →
+      ((f 0 + c) + (f 1 + c)) / 2 ≤ (f 0 + f 1) / 2 + (1 : ℝ) * c) ∧
+    ¬ ∃ Bs : Fin 2 → ℝ, ∀ e : Fin 2, Bs e = 1 + (Bs 0 + Bs 1) / 2 := by
+  refine ⟨fun (_e : Fin 2) (f g : Fin 2 → ℝ) (hfg : f ≤ g) => by
+      have h0 : f 0 ≤ g 0 := hfg 0
+      have h1 : f 1 ≤ g 1 := hfg 1
+      linarith,
+    fun (_e : Fin 2) (f : Fin 2 → ℝ) (c : ℝ) (_hc : 0 ≤ c) => by linarith,
+    ?_⟩
+  rintro ⟨Bs, hfix⟩
+  have h0 := hfix 0
+  have h1 := hfix 1
+  linarith
+
 end MarkovLimit
 
 end
 
 #print axioms MarkovLimit.coeff_limit
 #print axioms MarkovLimit.coeff_limit_bounds
+#print axioms MarkovLimit.coeff_limit_witness
+#print axioms MarkovLimit.coeff_limit_without_discount_NEGATIVE

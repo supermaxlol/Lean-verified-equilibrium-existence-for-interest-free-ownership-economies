@@ -23,3 +23,10 @@ The OPEN items above are kept as originally written. Later stages settled them a
 
 - Partly closed by 744, 746: history-dependent policies (744); log rewards with finitely many shocks (746).
 - Infinitely many shocks and general unbounded rewards stay OPEN.
+
+## Witness / NEGATIVE backfill (check-first)
+
+Label: PARTIAL, as in this note (the file header defers to the note for the label; no mismatch, no label change).
+`greedy_witness` applies `greedy` by name to state/action `ℝ`, two shocks (`Fin 2`, probability `1/2` each), action set `Icc 0 1`, constant reward `1`, unchanged state, `β = 1/2`, bound `1`: a stationary policy attains the Bellman equation in every state and `vstar H 0 = 2`.
+`greedy_without_probability_NEGATIVE` drops the named hypothesis `hp1 : ∑ s, p s = 1` in the same model with `p s = 1` for both shocks (sum `2`; nonnegativity, compactness, continuity, reward bound and `0 ≤ β < 1` retained); a value function and greedy policy would satisfy `v x = 1 + (1/2) * (2 * v x)`, impossible.
+Added this round; not compiled yet and no axiom-audit output for these new declarations is in evidence yet (the qualified `#print axioms` audits for both are in the file, their output is not yet in evidence).

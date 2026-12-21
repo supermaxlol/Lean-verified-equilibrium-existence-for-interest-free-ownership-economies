@@ -118,3 +118,17 @@ It bundles safeguarded cycle legs with non-absorption. Path stays in safeguarded
 Witness now has a nonconstant absorbing path. It moves A to B, then stays at B.
 Headline theorem is applied to that path. Non-paralysis and stabilising legs are exported.
 Status remains PARTIAL. Floor maintenance remains supplied.
+
+## Check-first backfill
+
+Witness+NEGATIVE pair already present
+(`entrenchment_witness` applying `entrenchment_headline` by
+name at Fin 3 equal shares, floor `1/3`, quota `3/4`, and
+again on the nonconstant absorbing path;
+`no_floor_fixed_quota_fails` dropping the maintained-floor
+hypothesis `hf` at the same boundary quota `2/3`, bundled
+inside the witness itself). No formal change this round.
+Corrected count: 15 declarations (3 definitions, 12
+theorems), superseding the 13 recorded above; each carries a
+qualified `#print axioms`. Label remains PARTIAL, floor
+maintenance remains supplied, no upgrade.

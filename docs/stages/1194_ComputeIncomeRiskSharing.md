@@ -73,6 +73,18 @@ Nothing about the shock law is derived.
 - `constant_income_no_risk` (regression): constant income, zero
   transfers, constant consumption: the deterministic economy as the
   degenerate case.
+- `headline_witness` (backfill witness, not compiled in this round,
+  no CI verdict in evidence): `wage_risk_insurable_only_contingently`
+  applied by name at the uniform law on `Fin 2`, wage `![1, 3]`,
+  `c₀ = 2`, stating the full headline conclusion.
+- `hμ_drop_NEGATIVE` (backfill NEGATIVE, not compiled in this round,
+  no CI verdict in evidence): same wage and `c₀`, dropping the named
+  hypothesis `hμ` (`MarkovStationary.Law μ`) at `μ = ![-1, 2]`; the
+  covariance leg fails (covariance `8 > 0`). Third NEGATIVE boundary,
+  after `aggregate_risk_unshareable` and
+  `linear_equity_not_insurance`. Label remains **PARTIAL**, aligned
+  with the formal header; manifest/axiom-log counts follow CI
+  confirmation.
 
 ## Design corrections / deviations
 

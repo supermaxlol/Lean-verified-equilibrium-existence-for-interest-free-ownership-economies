@@ -394,6 +394,62 @@ theorem forward_prorata {Pl : Plan} {E : Economy I S} {M : ℝ} {c : ℝ → S �
     obtain ⟨hp, ha⟩ := actual_formation_unique Pl _ h1.formation h2.formation
     exact ⟨rfl, hp, ha⟩
 
+/-! ### Concrete witness and NEGATIVE (backfill) -/
+
+/-- Concrete plan: capacity `10`, physical cost, buffer and outside option each `1`. -/
+def witnessPlan795 : Plan :=
+  ⟨(10 : ℕ), (1 : ℝ), (1 : ℝ), (1 : ℝ), by norm_num, by norm_num, by norm_num, by norm_num,
+    by norm_num⟩
+
+/-- Concrete one-buyer, one-state economy with income and output each `1`. -/
+def witnessEconomy795 : Economy (Fin 1) (Fin 1) where
+  buyers := fun _ : Fin 1 =>
+    ⟨(1 : ℝ), (1 : ℝ), fun _ : Fin 1 => (1 : ℝ), fun _ : Fin 1 => (1 : ℝ),
+      fun _ : Fin 1 => (1 : ℝ), fun _ : Fin 1 => (1 : ℝ), by norm_num, by norm_num,
+      fun _ : Fin 1 => by norm_num, fun _ : Fin 1 => by norm_num,
+      fun _ : Fin 1 => by norm_num, fun _ : Fin 1 => by norm_num⟩
+  output := fun _ : Fin 1 => (1 : ℝ)
+  output_nonneg := fun _ : Fin 1 => by norm_num
+  commonOutput := fun (_ : Fin 1) (_ : Fin 1) => rfl
+
+/-- Witness: `pv_mem` applied by name at discount `1 / 2` with unit payout stream, and the
+existence-iff component of the headline `forward_prorata` applied by name to the concrete plan
+and economy with box bound `1` and constant pro-rata claim `1 / 2`. -/
+theorem witness_795 :
+    pv (1 / 2 : ℝ) (fun (_ : ℕ) (_ : Fin 1 → ℝ) (_ : Fin 1) => (1 : ℝ))
+        (fun _ : Fin 1 => (1 : ℝ)) ∈ box ((1 : ℝ) / (1 - 1 / 2)) ∧
+      ((∃ (V : Fin 1 → ℝ) (q : ℝ) (a : Fin 1 → ℝ),
+          Forward witnessPlan795 witnessEconomy795 (1 : ℝ)
+            (fun a : Fin 1 → ℝ =>
+              (fun (_ : ℝ) (_ : Fin 1) => (1 / 2 : ℝ)) (∑ i : Fin 1, a i)) V q a) ↔
+        supply witnessPlan795 ≤ aggregate
+          (lift witnessEconomy795 (1 : ℝ)
+            ((fun (_ : ℝ) (_ : Fin 1) => (1 / 2 : ℝ)) (supply witnessPlan795)))
+          (floorPrice witnessPlan795)) :=
+  ⟨pv_mem (by norm_num) (by norm_num)
+      (fun (_ : ℕ) (_ : Fin 1 → ℝ) (_ : Fin 1) => ⟨by norm_num, by norm_num⟩)
+      (fun _ : Fin 1 => (1 : ℝ)),
+    (forward_prorata (c := fun (_ : ℝ) (_ : Fin 1) => (1 / 2 : ℝ))
+      ⟨fun _ : Fin 1 => by norm_num, fun _ : Fin 1 => by norm_num⟩).1⟩
+
+/-- NEGATIVE: same discount `1 / 2`, bound `D = 1` and holdings, payout stream constantly `2`,
+dropping `pv_mem`'s named hypothesis `hd` (its bound `d t a s ≤ D`). The present value is
+`∑' t, (1 / 2) ^ t * 2 = 4`, outside the box bound `1 / (1 - 1 / 2) = 2`. -/
+theorem negative_795_drop_payout_bound :
+    ¬ pv (1 / 2 : ℝ) (fun (_ : ℕ) (_ : Fin 1 → ℝ) (_ : Fin 1) => (2 : ℝ))
+        (fun _ : Fin 1 => (1 : ℝ)) ∈ box ((1 : ℝ) / (1 - 1 / 2)) := by
+  intro hmem
+  have hle := hmem.2 (0 : Fin 1)
+  have hpv : pv (1 / 2 : ℝ) (fun (_ : ℕ) (_ : Fin 1 → ℝ) (_ : Fin 1) => (2 : ℝ))
+        (fun _ : Fin 1 => (1 : ℝ)) (0 : Fin 1) = 4 := by
+    show (∑' t : ℕ, (1 / 2 : ℝ) ^ t * 2) = 4
+    rw [tsum_mul_right, tsum_geometric_of_lt_one (by norm_num) (by norm_num)]
+    norm_num
+  rw [hpv] at hle
+  norm_num at hle
+
+#print axioms ForwardFormation.witness_795
+#print axioms ForwardFormation.negative_795_drop_payout_bound
 #print axioms ForwardFormation.lift_future
 #print axioms ForwardFormation.demand_jcont
 #print axioms ForwardFormation.price_cont

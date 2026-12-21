@@ -6,8 +6,9 @@ The base had the pieces as separate states — Stage 1237
 Stage 1148 `Register`, Stage 1254 `InvariantStates` — with the
 register and claims outside any state and coherence a relation
 between separate objects. This stage defines the one type all
-subsystems share and proves its projections round-trip. Draft,
-compiled in the library; CI compiles the integrated library.
+subsystems share and proves its projections round-trip. Not
+compiled in this backfill round; any CI verdict is the parent's
+to record.
 
 ## The state
 
@@ -139,3 +140,19 @@ Witness. `claims_total_witness` applies `claims_total` at the concrete coherent 
 NEGATIVE. `coherence_not_from_projection` and `claims_not_determined_by_ownership` are concrete same model negatives.
 
 OPEN remainder. Claims dynamics remain supplied. No coherence preservation across a step is claimed.
+
+## Backfill audit (routine, note only)
+
+Witness/NEGATIVE pair already present, so no formal addition.
+Headline applied by name: `claims_total`, in
+`claims_total_witness` at `witnessState` and total `4`.
+NEGATIVE: `coherence_not_from_projection` (dropping coherence
+of the lift — the projection alone does not supply it) and
+`claims_not_determined_by_ownership`, both on the witness model.
+Count: 33 declarations, each with a qualified `#print axioms`.
+Header/note flag: the formal header's Results list names
+`witness_coherent_and_values` but not the later
+`claims_total_witness`, and its Status paragraph still carries
+a compiled-in-the-library claim; this note does not repeat that
+claim and no compilation was run in this round. Label remains
+PARTIAL in both header and note; no upgrade.

@@ -108,11 +108,31 @@ theorem least_dynamic_reserve (x : ℕ → ℝ) (N : ℕ) {T : ℝ} (hT : 0 ≤ 
     change max 0 (d x t + x t) ≤ T at h1
     exact max_le (by linarith [le_max_right 0 (d x t + x t)]) (by linarith [d_nonneg x t])
 
+/-- Witness for `least_dynamic_reserve`: constant excess `x t = 1`, horizon `N = 2`, reserve
+`T = 2` (the boundary case: `d 2 = 2`); the headline is applied by name. -/
+theorem least_dynamic_reserve_witness :
+    (∀ t : ℕ, t < 2 → max ((fun _ : ℕ => (1 : ℝ)) t) 0 ≤ 2 - d (fun _ : ℕ => (1 : ℝ)) t) ↔
+      (∀ t : ℕ, t ≤ 2 → d (fun _ : ℕ => (1 : ℝ)) t ≤ 2) :=
+  least_dynamic_reserve (fun _ : ℕ => (1 : ℝ)) 2 (by norm_num)
+
+/-- NEGATIVE for `least_dynamic_reserve`: in the same model, dropping the named hypothesis
+`hT` (`0 ≤ T`) by taking `T = -1` and `N = 0` breaks the equivalence: paying every date
+before `0` is vacuous, but `d x 0 = 0` is not at most `-1`. -/
+theorem least_dynamic_reserve_NEGATIVE :
+    ¬ ((∀ t : ℕ, t < 0 → max ((fun _ : ℕ => (1 : ℝ)) t) 0 ≤ -1 - d (fun _ : ℕ => (1 : ℝ)) t) ↔
+      (∀ t : ℕ, t ≤ 0 → d (fun _ : ℕ => (1 : ℝ)) t ≤ -1)) := by
+  intro h
+  have h0 := h.1 (fun t ht => absurd ht (Nat.not_lt_zero t)) 0 le_rfl
+  change (0 : ℝ) ≤ -1 at h0
+  norm_num at h0
+
 #print axioms RepeatedShocks.d_nonneg
 #print axioms RepeatedShocks.window_le
 #print axioms RepeatedShocks.d_form
 #print axioms RepeatedShocks.all_paid_iff
 #print axioms RepeatedShocks.one_date_needed
 #print axioms RepeatedShocks.least_dynamic_reserve
+#print axioms RepeatedShocks.least_dynamic_reserve_witness
+#print axioms RepeatedShocks.least_dynamic_reserve_NEGATIVE
 
 end RepeatedShocks

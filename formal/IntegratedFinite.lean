@@ -336,6 +336,71 @@ theorem no_transfer_one [Nonempty I] (H : Hyp μ m φ A α i0) (hs : 0 < s) (hδ
 
 end Props
 
+/-- Concrete witness applying `exists_unique` by name: one household type
+(`μ = 1`, `m = 0`, `φ = 1`, `κ = 1`), `A = 1`, `α = 1 / 2`, saving share
+`s = 1 / 2`, depreciation `δ = 1 / 2`, sold fraction `lam = 1 / 2`,
+`K0 = 1`, starting shares `x0 = 1`, horizon `T = 2`. -/
+theorem witness_exists_unique :
+    (∃ K L w r γ : ℕ → ℝ, ∃ ℓ x : ℕ → Fin 1 → ℝ,
+      FiniteEq (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2)
+          (1 / 2) (1 / 2) 2 K L w r γ ℓ x ∧ K 0 = 1 ∧
+        x 0 = fun _ : Fin 1 => (1 : ℝ)) ∧
+    ∀ K L w r γ : ℕ → ℝ, ∀ ℓ x : ℕ → Fin 1 → ℝ,
+      FiniteEq (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2)
+          (1 / 2) (1 / 2) 2 K L w r γ ℓ x → K 0 = 1 →
+        x 0 = (fun _ : Fin 1 => (1 : ℝ)) →
+        ∀ t ≤ 2, K t = Kp (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+            (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2) (1 / 2) 1 t ∧
+          L t = Lp (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+            (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2) (1 / 2) 1 t ∧
+          x t = xp (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+            (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2)
+            (1 / 2) (1 / 2) 1 (fun _ : Fin 1 => (1 : ℝ)) t := by
+  have hHyp : Hyp (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+      (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) 0 :=
+    ⟨fun _ => by norm_num, fun _ => by norm_num, fun _ => by norm_num, by norm_num,
+      by norm_num, by norm_num, rfl, by norm_num⟩
+  exact exists_unique (μ := fun _ : Fin 1 => (1 : ℝ)) (m := fun _ : Fin 1 => (0 : ℝ))
+    (φ := fun _ : Fin 1 => (1 : ℝ)) (κ := fun _ : Fin 1 => (1 : ℝ)) (A := (1 : ℝ))
+    (α := (1 / 2 : ℝ)) (s := (1 / 2 : ℝ)) (δ := (1 / 2 : ℝ)) (lam := (1 / 2 : ℝ))
+    (K0 := (1 : ℝ)) (i0 := (0 : Fin 1)) (x0 := fun _ : Fin 1 => (1 : ℝ)) hHyp
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (fun _ => by norm_num) (by norm_num)
+    ⟨fun _ => by norm_num, by simp⟩ 2
+
+/-- NEGATIVE: same model with starting shares doubled (`x0 = 2`), dropping
+the named hypothesis `hx0` (`Simplex x0`) of `exists_unique`. An
+equilibrium starting at `x0` would have shares summing to `2` at date `0`,
+contradicting the simplex field, so the existence half fails. The other
+hypotheses (`Hyp`, `0 < s`, `0 < δ < 1`, `0 ≤ lam ≤ 1`, `κ > 0`,
+`0 < K0`) hold. -/
+theorem exists_unique_NEGATIVE_dropping_hx0 :
+    ¬ ((∃ K L w r γ : ℕ → ℝ, ∃ ℓ x : ℕ → Fin 1 → ℝ,
+      FiniteEq (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2)
+          (1 / 2) (1 / 2) 2 K L w r γ ℓ x ∧ K 0 = 1 ∧
+        x 0 = fun _ : Fin 1 => (2 : ℝ)) ∧
+    ∀ K L w r γ : ℕ → ℝ, ∀ ℓ x : ℕ → Fin 1 → ℝ,
+      FiniteEq (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2)
+          (1 / 2) (1 / 2) 2 K L w r γ ℓ x → K 0 = 1 →
+        x 0 = (fun _ : Fin 1 => (2 : ℝ)) →
+        ∀ t ≤ 2, K t = Kp (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+            (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2) (1 / 2) 1 t ∧
+          L t = Lp (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+            (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2) (1 / 2) 1 t ∧
+          x t = xp (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+            (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2)
+            (1 / 2) (1 / 2) 1 (fun _ : Fin 1 => (2 : ℝ)) t) := by
+  intro h
+  obtain ⟨⟨K, L, w, r, γ, ℓ, x, E, -, hx0⟩, -⟩ := h
+  have hsum := (E.simplex 0 (by norm_num)).2
+  rw [hx0] at hsum
+  simp only [Fin.sum_univ_one] at hsum
+  norm_num at hsum
+
 end IntegratedFinite
 
 #print axioms IntegratedFinite.issue_eq_issueRate
@@ -358,3 +423,5 @@ end IntegratedFinite
 #print axioms IntegratedFinite.rate_pos
 #print axioms IntegratedFinite.income_exhaust
 #print axioms IntegratedFinite.no_transfer_one
+#print axioms IntegratedFinite.witness_exists_unique
+#print axioms IntegratedFinite.exists_unique_NEGATIVE_dropping_hx0

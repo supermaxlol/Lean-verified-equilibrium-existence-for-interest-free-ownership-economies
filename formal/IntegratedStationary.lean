@@ -314,6 +314,57 @@ theorem holder_coincide [DecidableEq I] (H : Hyp μ m φ A α i0) {β : ℝ} (h�
   refine ⟨hK, ?_⟩
   rw [L_eq_Leq H S, hK, hLeq]
 
+/-- Concrete witness applying `exists_unique` by name: one household type
+(`μ = 1`, `m = 0`, `φ = 1`, `κ = 1`), `A = 1`, `α = 1 / 2`, saving share
+`s = 1 / 2`, depreciation `δ = 1 / 2`, sold fraction `lam = 1 / 2`. A
+stationary equilibrium exists and any two agree in every component. -/
+theorem witness_exists_unique :
+    (∃ K L w r γ : ℝ, ∃ ℓ x : Fin 1 → ℝ,
+      IsStationary (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+        (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2)
+        (1 / 2) (1 / 2) K L w r γ ℓ x) ∧
+    ∀ K L w r γ K' L' w' r' γ' : ℝ, ∀ ℓ x ℓ' x' : Fin 1 → ℝ,
+      IsStationary (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2)
+          (1 / 2) (1 / 2) K L w r γ ℓ x →
+      IsStationary (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2)
+          (1 / 2) (1 / 2) K' L' w' r' γ' ℓ' x' →
+        K = K' ∧ L = L' ∧ w = w' ∧ r = r' ∧ γ = γ' ∧ ℓ = ℓ' ∧ x = x' := by
+  have hHyp : Hyp (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+      (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) 0 :=
+    ⟨fun _ => by norm_num, fun _ => by norm_num, fun _ => by norm_num, by norm_num,
+      by norm_num, by norm_num, rfl, by norm_num⟩
+  exact exists_unique (μ := fun _ : Fin 1 => (1 : ℝ)) (m := fun _ : Fin 1 => (0 : ℝ))
+    (φ := fun _ : Fin 1 => (1 : ℝ)) (κ := fun _ : Fin 1 => (1 : ℝ)) (A := (1 : ℝ))
+    (α := (1 / 2 : ℝ)) (s := (1 / 2 : ℝ)) (δ := (1 / 2 : ℝ)) (lam := (1 / 2 : ℝ))
+    (i0 := (0 : Fin 1)) hHyp (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (fun _ => by norm_num)
+
+/-- NEGATIVE: same model with saving share `s = 0`, dropping the named
+hypothesis `hs` (`0 < s`) of `exists_unique`. Stationarity would give
+`K = (1 - δ) K = K / 2` with `K > 0`, so no stationary equilibrium exists
+and the existence half fails. The other hypotheses (`Hyp`, `0 < δ < 1`,
+`0 ≤ lam < 1`, `κ > 0`) hold. -/
+theorem exists_unique_NEGATIVE_dropping_hs :
+    ¬ ((∃ K L w r γ : ℝ, ∃ ℓ x : Fin 1 → ℝ,
+      IsStationary (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+        (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) 0
+        (1 / 2) (1 / 2) K L w r γ ℓ x) ∧
+    ∀ K L w r γ K' L' w' r' γ' : ℝ, ∀ ℓ x ℓ' x' : Fin 1 → ℝ,
+      IsStationary (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) 0
+          (1 / 2) (1 / 2) K L w r γ ℓ x →
+      IsStationary (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) 0
+          (1 / 2) (1 / 2) K' L' w' r' γ' ℓ' x' →
+        K = K' ∧ L = L' ∧ w = w' ∧ r = r' ∧ γ = γ' ∧ ℓ = ℓ' ∧ x = x') := by
+  intro h
+  obtain ⟨⟨K, L, w, r, γ, ℓ, x, S⟩, -⟩ := h
+  have hacc := S.accum
+  simp only [zero_mul, zero_add] at hacc
+  linarith [S.K_pos, hacc]
+
 end IntegratedStationary
 
 #print axioms IntegratedStationary.issue_eq_issueRate
@@ -332,3 +383,5 @@ end IntegratedStationary
 #print axioms IntegratedStationary.sstar_intensity
 #print axioms IntegratedStationary.ramsey_consistent
 #print axioms IntegratedStationary.holder_coincide
+#print axioms IntegratedStationary.witness_exists_unique
+#print axioms IntegratedStationary.exists_unique_NEGATIVE_dropping_hs

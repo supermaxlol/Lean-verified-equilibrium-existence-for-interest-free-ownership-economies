@@ -39,6 +39,11 @@ against every plan, for `γ > 1` against every plan meeting transversality.
 
 * `K_eq_needs_fixed_point_NEGATIVE` (NEGATIVE): without the pricing fixed point, the
   effective weight `K` need not equal `q ^ γ`.
+* `hold_attains_witness`: `hold_attains` applied by name on `Unit` at `β = b = 1 / 2`,
+  `γ = 2`, `π = Y = q = 1` and share `θ = 1`.
+* `bellman_eq_NEGATIVE_dropping_hq` (NEGATIVE): the same model with `q = 1 / 2`,
+  dropping the named hypothesis `hq` (the pricing fixed point `T β γ π Y q = q`);
+  at wealth `3` the attainment equality of `bellman_eq` fails (`-7 / 8 ≠ -3 / 4`).
 
 **What this closes.** Stage 1112 left open the optimality of holding for `γ ≠ 1`: it had only the
 Euler equation. Stage 286 has the Bellman inequality for log utility. This stage gives the same
@@ -471,8 +476,71 @@ theorem K_eq_needs_fixed_point_NEGATIVE :
   · rw [hK, Real.rpow_two]
     norm_num
 
+/-- Witness: `hold_attains` by name on `Unit` at `β = b = 1 / 2`, `γ = 2` and
+`π = Y = q = 1`, with share `θ = 1`. The ratio `q = 1` is the pricing fixed point,
+since the pricing operator sends it to `(1 / 2) * (1 + 1) = 1`. The holding plan
+meets transversality and its expected utility converges to `V`. -/
+theorem hold_attains_witness :
+    Hyp (1 / 2) 2 (fun _ _ : Unit => (1 : ℝ)) (fun _ : Unit => (1 : ℝ)) (1 / 2) ∧
+      T (1 / 2) 2 (fun _ _ : Unit => (1 : ℝ)) (fun _ : Unit => (1 : ℝ))
+          (fun _ : Unit => (1 : ℝ)) = (fun _ : Unit => (1 : ℝ)) ∧
+      Tendsto (fun n => tail (1 / 2) (fun _ _ : Unit => (1 : ℝ))
+          (fun _ : Unit => (1 : ℝ)) (fun _ : Unit => (1 : ℝ))
+          (hold (fun _ : Unit => (1 : ℝ)) ()) (V 2 (fun _ : Unit => (1 : ℝ))) n [] ()
+          (wealth (fun _ : Unit => (1 : ℝ)) (fun _ : Unit => (1 : ℝ)) 1 ())) atTop
+        (𝓝 0) ∧
+      Tendsto (fun n => val (1 / 2) 2 (fun _ _ : Unit => (1 : ℝ))
+          (fun _ : Unit => (1 : ℝ)) (fun _ : Unit => (1 : ℝ))
+          (hold (fun _ : Unit => (1 : ℝ)) ()) (fun _ _ => 0) n [] ()
+          (wealth (fun _ : Unit => (1 : ℝ)) (fun _ : Unit => (1 : ℝ)) 1 ())) atTop
+        (𝓝 (V 2 (fun _ : Unit => (1 : ℝ)) ()
+          (wealth (fun _ : Unit => (1 : ℝ)) (fun _ : Unit => (1 : ℝ)) 1 ()))) := by
+  have H : Hyp (1 / 2) 2 (fun _ _ : Unit => (1 : ℝ)) (fun _ : Unit => (1 : ℝ)) (1 / 2) :=
+    ⟨by norm_num, fun _ _ => by norm_num, fun _ => one_pos, by norm_num, by norm_num,
+      fun _ => by norm_num [M]⟩
+  have hT : T (1 / 2) 2 (fun _ _ : Unit => (1 : ℝ)) (fun _ : Unit => (1 : ℝ))
+      (fun _ : Unit => (1 : ℝ)) = (fun _ : Unit => (1 : ℝ)) := by
+    funext s
+    norm_num [T, M]
+  obtain ⟨htail, hval⟩ := hold_attains H (by norm_num) hT (fun _ => one_pos)
+    (by norm_num : (0 : ℝ) < 1) ()
+  exact ⟨H, hT, htail, hval⟩
+
+/-- NEGATIVE. Drop the named hypothesis `hq` (the pricing fixed point
+`T β γ π Y q = q`) in `bellman_eq`, in the same one-state model as
+`hold_attains_witness` (`β = b = 1 / 2`, `γ = 2`, `π = Y = 1`) but with `q = 1 / 2`.
+Every other hypothesis holds at wealth `W = 3`, but `q` is not a fixed point and the
+attainment equality fails: the left side is `-7 / 8`, while `V` is `-3 / 4`. -/
+theorem bellman_eq_NEGATIVE_dropping_hq :
+    Hyp (1 / 2) 2 (fun _ _ : Unit => (1 : ℝ)) (fun _ : Unit => (1 : ℝ)) (1 / 2) ∧
+      (0 : ℝ) < 2 ∧
+      ¬ T (1 / 2) 2 (fun _ _ : Unit => (1 : ℝ)) (fun _ : Unit => (1 : ℝ))
+          (fun _ : Unit => (1 / 2 : ℝ)) = (fun _ : Unit => (1 / 2 : ℝ)) ∧
+      (∀ s : Unit, 0 ≤ (fun _ : Unit => (1 / 2 : ℝ)) s) ∧
+      0 < (fun _ : Unit => (1 / 2 : ℝ)) () ∧
+      (0 : ℝ) < 3 ∧
+      u 2 ((1 - (fun _ : Unit => (1 / 2 : ℝ)) () /
+            (1 + (fun _ : Unit => (1 / 2 : ℝ)) ())) * 3) +
+          (1 / 2) * ∑ s', (fun _ _ : Unit => (1 : ℝ)) () s' *
+            V 2 (fun _ : Unit => (1 / 2 : ℝ)) s'
+              (ret (fun _ : Unit => (1 / 2 : ℝ)) (fun _ : Unit => (1 : ℝ)) () s' *
+                ((fun _ : Unit => (1 / 2 : ℝ)) () /
+                  (1 + (fun _ : Unit => (1 / 2 : ℝ)) ()) * 3)) ≠
+        V 2 (fun _ : Unit => (1 / 2 : ℝ)) () 3 := by
+  have H : Hyp (1 / 2) 2 (fun _ _ : Unit => (1 : ℝ)) (fun _ : Unit => (1 : ℝ)) (1 / 2) :=
+    ⟨by norm_num, fun _ _ => by norm_num, fun _ => one_pos, by norm_num, by norm_num,
+      fun _ => by norm_num [M]⟩
+  refine ⟨H, by norm_num, ?_, fun _ => by norm_num, by norm_num, by norm_num, ?_⟩
+  · intro h
+    have h' := congrFun h ()
+    norm_num [T, M] at h'
+  · norm_num [u, V, B, ret, Real.rpow_two, show (1 : ℝ) - 2 = -1 by norm_num,
+      Real.rpow_neg_one]
+
 end CRRATreeBellman
 
+#print axioms CRRATreeBellman.hold_attains_witness
+#print axioms CRRATreeBellman.bellman_eq_NEGATIVE_dropping_hq
 #print axioms CRRATreeBellman.K_eq_needs_fixed_point_NEGATIVE
 #print axioms CRRATreeBellman.K_eq
 #print axioms CRRATreeBellman.bellman_le

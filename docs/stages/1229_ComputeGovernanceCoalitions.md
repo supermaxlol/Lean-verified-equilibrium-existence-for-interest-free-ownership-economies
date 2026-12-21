@@ -74,6 +74,20 @@ the concentration link, and the Stage 863 core boundary.
   winning at shares `![3/5, 2/5]`, quota `1/2`, not decisive at some
   later date under patience `![1, 2]`. Agreements priced at today's
   weights expire.
+- `headline_witness` (backfill witness, not compiled in this round,
+  no CI verdict in evidence): `blocking_characterisation` applied
+  by name at weights `![3, 2, 3]`, quota `1 / 2`, coalition
+  `{0, 1}`; weight `5 ≥ (1 - 1 / 2) * 8`, blocks, and by
+  monotonicity the whole electorate blocks.
+- `hw_drop_NEGATIVE` (backfill NEGATIVE, not compiled in this
+  round, no CI verdict in evidence): middle weight sign flipped to
+  `![3, -2, 3]`, dropping the named hypothesis `hw`
+  (`∀ i, 0 ≤ w i`); `{0}` blocks but larger `{0, 1}` does not, so
+  blocking monotonicity fails without non-negative weights (the
+  characterisation leg itself needs none). Third NEGATIVE
+  boundary. Label remains **PARTIAL**; declarations 13 before, 17
+  after (5 definitions, 12 theorems); manifest/axiom-log counts
+  follow CI confirmation.
 
 ## Assumptions and imports
 

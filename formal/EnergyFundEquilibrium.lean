@@ -53,4 +53,54 @@ theorem debt_contrast {y D δb K0 : ℝ} (hyδ : δb ≤ y) (hgap : (y - δb) * 
 #print axioms EnergyFundEquilibrium.fund_equilibrium
 #print axioms EnergyFundEquilibrium.debt_contrast
 
+/-- Backfill witness: the `Unit` model with one use and one member,
+`y = 2`, `r = 1 / 2`, `δb = 1`, `δ = fun _ => 1`, `K0 = 10`,
+`Q = 2`, `M = 8`, `ρ = 1 / 2`, `E = 1`, capacity `1`, return `2`,
+allocation `1` and member weight `1`, applying `fund_equilibrium`
+by name; and debt service `D = 11` in the same parameters,
+applying `debt_contrast` by name. -/
+theorem energy_fund_witness :
+    ((∀ t : ℕ, (10 : ℝ) ≤
+        ObsolescenceReserve.Kown 2 (1 / 2) (fun _ : ℕ => (1 : ℝ)) 10 t) ∧
+      ((2 : ℝ) / 8 * 8 = 2 ∧ (1 - (2 : ℝ) / 8) * 8 = 8 - 2 ∧
+        0 ≤ (8 : ℝ) - 2 ∧ (2 : ℝ) / 8 ≤ 1) ∧
+      (∀ (h : Unit) (z : Unit → ℝ), feasible (fun _ : Unit => (1 : ℝ)) 1 z →
+        (fun _ : Unit => (1 : ℝ)) h * (1 / 2) * value (fun _ : Unit => (2 : ℝ)) z ≤
+          (fun _ : Unit => (1 : ℝ)) h * (1 / 2) *
+            value (fun _ : Unit => (2 : ℝ)) (fun _ : Unit => (1 : ℝ))) ∧
+      (∀ (α R : ℝ), α ≤ 1 → 0 ≤ R → ShockIncidence.shortfall (α * R) R = 0)) ∧
+      ∃ t : ℕ, ObsolescenceReserve.Kdebt 2 11 (fun _ : ℕ => (1 : ℝ)) 10 t < 0 := by
+  have hopt : ∀ z : Unit → ℝ, feasible (fun _ : Unit => (1 : ℝ)) 1 z →
+      value (fun _ : Unit => (2 : ℝ)) z ≤
+        value (fun _ : Unit => (2 : ℝ)) (fun _ : Unit => (1 : ℝ)) := by
+    intro z hz
+    unfold value
+    simp only [Fintype.univ_unit, Finset.sum_singleton]
+    have hz1 : z () ≤ 1 := (hz.1 ()).2
+    linarith
+  refine ⟨fund_equilibrium (ι := Unit) (H := Unit) (y := (2 : ℝ)) (r := (1 / 2 : ℝ))
+      (δb := (1 : ℝ)) (K0 := (10 : ℝ)) (Q := (2 : ℝ)) (M := (8 : ℝ)) (ρ := (1 / 2 : ℝ))
+      (E := (1 : ℝ)) (δ := fun _ : ℕ => (1 : ℝ)) (cap := fun _ : Unit => (1 : ℝ))
+      (v := fun _ : Unit => (2 : ℝ)) (x := fun _ : Unit => (1 : ℝ))
+      (w := fun _ : Unit => (1 : ℝ)) (by norm_num) (by norm_num)
+      (fun _ : ℕ => le_rfl) (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) (fun _ : Unit => one_pos) hopt, ?_⟩
+  exact debt_contrast (y := (2 : ℝ)) (D := (11 : ℝ)) (δb := (1 : ℝ)) (K0 := (10 : ℝ))
+    (by norm_num) (by norm_num)
+
+/-- Backfill NEGATIVE: dropping the named hypothesis `hQM : Q ≤ M`
+of `fund_equilibrium` in the same model, with `Q = 16` and
+`M = 8` the investor share `Q / M = 2` is infeasible and the
+retained surplus `M - Q` is negative, so part (b) of the
+conclusion fails. -/
+theorem fund_equilibrium_without_feasible_share_NEGATIVE :
+    ¬ ((16 : ℝ) / 8 * 8 = 16 ∧ (1 - (16 : ℝ) / 8) * 8 = 8 - 16 ∧
+      0 ≤ (8 : ℝ) - 16 ∧ (16 : ℝ) / 8 ≤ 1) := by
+  intro h
+  have hshare : (16 : ℝ) / 8 ≤ 1 := h.2.2.2
+  norm_num at hshare
+
+#print axioms EnergyFundEquilibrium.energy_fund_witness
+#print axioms EnergyFundEquilibrium.fund_equilibrium_without_feasible_share_NEGATIVE
+
 end EnergyFundEquilibrium

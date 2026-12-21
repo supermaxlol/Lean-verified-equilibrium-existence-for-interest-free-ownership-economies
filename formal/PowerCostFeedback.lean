@@ -175,6 +175,29 @@ theorem ratio_monotone {u : H → ℝ} (hpos : ∀ k, 0 < u k) (hb : 0 < b) (hr1
 theorem p_two_iff {p : ℝ} (hp : 1 < p) : 1 / (p - 1) ≤ 1 ↔ 2 ≤ p := by
   rw [div_le_one (by linarith)]; constructor <;> intro h <;> linarith
 
+/-- Witness: `b = 1`, exponent `r = 1/2 ≤ 1` (cost steeper than quadratic),
+holdings `(1, 3)`. `ratio_antitone` makes the larger-to-smaller ratio at
+date `1` at most its initial value `3`, and `p_two_iff` ties `r ≤ 1` to
+`p ≥ 2` at `p = 3`. -/
+theorem ratio_antitone_witness :
+    (pstep 1 (1 / 2))^[0 + 1] ![1, 3] 1 / (pstep 1 (1 / 2))^[0 + 1] ![1, 3] 0
+        ≤ (pstep 1 (1 / 2))^[0] ![1, 3] 1 / (pstep 1 (1 / 2))^[0] ![1, 3] 0 ∧
+      (pstep 1 (1 / 2))^[0] ![1, 3] 1 / (pstep 1 (1 / 2))^[0] ![1, 3] 0 = 3 ∧
+      (1 : ℝ) / (3 - 1) ≤ 1 := by
+  refine ⟨ratio_antitone (fun k => by fin_cases k <;> norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) 0, by norm_num,
+    (p_two_iff (by norm_num)).2 (by norm_num)⟩
+
+/-- NEGATIVE: same `b = 1` and holdings `(1, 3)`, but dropping the named
+hypothesis `hr1` (`r ≤ 1`) at `r = 2` (cost flatter than quadratic): the
+ratio rises from `3` to `57/17`, so `ratio_antitone` fails at date `0`. -/
+theorem ratio_antitone_NEGATIVE :
+    ¬ (2 : ℝ) ≤ 1 ∧
+    ¬ (pstep 1 2)^[0 + 1] ![1, 3] 1 / (pstep 1 2)^[0 + 1] ![1, 3] 0
+        ≤ (pstep 1 2)^[0] ![1, 3] 1 / (pstep 1 2)^[0] ![1, 3] 0 := by
+  refine ⟨by norm_num, ?_⟩
+  norm_num [Function.iterate_succ_apply', Function.iterate_zero_apply, pstep, x, Fin.sum_univ_two, Real.rpow_two]
+
 end PowerCostFeedback
 
 #print axioms PowerCostFeedback.power_best
@@ -187,3 +210,5 @@ end PowerCostFeedback
 #print axioms PowerCostFeedback.ratio_antitone
 #print axioms PowerCostFeedback.ratio_monotone
 #print axioms PowerCostFeedback.p_two_iff
+#print axioms PowerCostFeedback.ratio_antitone_witness
+#print axioms PowerCostFeedback.ratio_antitone_NEGATIVE

@@ -131,8 +131,28 @@ restatements matching sources exactly (especially the
 qualification); `simp`/`linarith` case splits in
 DSIC/IR/budget; `field_simp` in `audit_deterrence`;
 `norm_num` witness (25 conjuncts).
-Audit: 689 lines, 32 declarations, 32 qualified
+Audit: 737 lines, 34 declarations, 34 qualified
 `#print axioms`, fields one per line, clean token audit.
 
 Fix note. `headline_witness` applies `incentive_compatible_allocation` at the witness problem. `headline_NEGATIVE` drops truthful reports. Status stays PARTIAL. OPEN: collusion and multi unit demand.
 Composition OPEN: `cited_mechanism_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.
+
+## Backfill audit (1385–1389 round)
+
+Witness + NEGATIVE pair already present in formal, so no Lean
+change and no separate `Witness1389` module: `headline_witness`
+applies `incentive_compatible_allocation` by name at
+`witnessProblem`. Flag: the headline takes no hypothesis
+beyond the problem itself, so `headline_NEGATIVE` drops
+truthful reports in the conclusion on the same model (swapped
+reports 60/90 against values 90/60), where welfare no longer
+reaches `max valueOne valueTwo`. That is the load-bearing
+named condition, recorded here rather than relabelled.
+`witness_concrete` has 25 conjuncts. Count checked against
+formal: 737 lines, 34 declarations, 34 qualified
+`#print axioms` lines, names matching in order (stale audit
+count 689/32/32 corrected above). Label remains PARTIAL in
+formal and note (collusion/multi-unit demand and the
+cited-legs composition OPEN, as above); not upgraded. Not
+compiled in this round — note-only alignment; CI is the
+verdict.

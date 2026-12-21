@@ -2,7 +2,7 @@
 
 Status: **PARTIAL**. Foreign receipt and exchange results are algebra at revenues of an assumed Stage 846 equilibrium. Money stocks and price equations are supplied. Uniqueness and stability use a supplied excess demand and path properties.
 
-File: [`formal/IntegratedMonetaryFX.lean`](../../formal/IntegratedMonetaryFX.lean) (8 audited declarations; imports IntegratedOwnershipEconomy, NetFX, MoneyFX, GrossSubstitutes). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, standard axioms only, no sorryAx)
+File: [`formal/IntegratedMonetaryFX.lean`](../../formal/IntegratedMonetaryFX.lean) (10 audited declarations; imports IntegratedOwnershipEconomy, NetFX, MoneyFX, GrossSubstitutes). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
 
 ## Why this stage
 
@@ -42,3 +42,10 @@ space `PFin D G J d₀`.
 - That strict gross substitutes holds for arbitrary `OwnershipEconomy` preferences (false in general by Stages 233 and 353).
 - Why trades require local currency (cash-in-advance is a stated constraint).
 - Positive valuation of unbacked fiat money in an infinite horizon.
+
+## Witness and NEGATIVE (backfill)
+
+Neither was present in the formal file and there is no separate `Witness848` module, so both were added. The note label **PARTIAL** matches the formal header (`Status: PARTIAL. ...`); no label is upgraded.
+
+- **`foreign_receipt_on_finset_witness`** applies `foreign_receipt_on_finset` by name on the two operating dates `Bool` with weights `π = fun _ => 1 / 2`, revenues `X = fun d => if d then 6 else 2` (so `M = 4`) and required receipt `Q = 1` (so `βstar = 1 / 4`), exporting the full least-share and `NetFX` conclusion.
+- **`foreign_receipt_on_finset_NEGATIVE`** keeps the same model and weights, dropping the single named hypothesis `hX` (`∀ d ∈ s, 0 ≤ X d`) by taking revenues `X = fun d => if d then 6 else -2`. The other hypotheses still hold (`hπ1`: weights sum to `1`; `hM`: `M = 2 > 0`, and `Q = 1 ≤ M` with `βstar = 1 / 2`), but the no-FX-drain conclusion fails at `false`: `NetFX.nfxOwn (1 / 2) (-2) 0 = -2 < 0`.

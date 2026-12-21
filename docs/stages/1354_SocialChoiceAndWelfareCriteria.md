@@ -183,3 +183,22 @@ of `floor_weak_not_strict_NEGATIVE`.
 ## Priority 1 and 3 audit
 
 `pareto_agreement_witness` now applies forced agreement at three against two for both agents. `witness_criteria` already applies the weight threshold flip. The existing NEGATIVE results use the same allocation space.
+
+## Backfill audit (2026-12-21)
+
+Pair already present, so no Lean change in this round and no
+`Witness1354` module exists or was added.
+`pareto_agreement_witness` applies `pareto_strict_agreement`,
+`pareto_weak_agreement`, `utilitarian_strict` and
+`weighted_strict` by name at `![3, 3]` against `![2, 2]`, and
+`witness_criteria` applies `weight_threshold_flip` by name at
+the disagreeing pair; the same-model NEGATIVEs are
+`criteria_disagree_NEGATIVE`, `floor_weak_not_strict_NEGATIVE`
+(monotonicity without strict Pareto respect),
+`frontier_point_no_scalarisation_NEGATIVE` and
+`majority_cycle_no_score_NEGATIVE`. Label checked: PARTIAL in
+both the formal header and this note, retained and not
+upgraded. Count by plain read: 26 declarations, each with a
+qualified `#print axioms` line. Not compiled in this round;
+this audit is a plain-read check only and the CI/lane verdict
+remains the compiler verdict.

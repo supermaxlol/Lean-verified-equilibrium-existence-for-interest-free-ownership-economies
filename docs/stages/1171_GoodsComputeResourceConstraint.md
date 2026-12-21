@@ -2,7 +2,7 @@
 
 Module: `formal/GoodsComputeResourceConstraint.lean`
 Namespace: `GoodsComputeResourceConstraint`
-Status: **PARTIAL**
+Status: **PARTIAL** (11 audited declarations)
 
 Stage 1146 named its gap: compute was a consumption good and its resource
 cost was not taken out of goods output. Stage 1167 made compute productive,
@@ -43,6 +43,15 @@ gross output.
   `unitCost q a * C`; booking `cons + invG = Y` overstates available
   goods by that amount: the formal form of Stage 1146's gap.
 
+- `resource_cost_identity_of_supplied_prices_witness`: headline applied by
+  name at one input with unit cost `1 / 2`, `A = K = L = C = 1`,
+  `α = 1 / 4`, `γ = 1 / 2`, `cons = invG = 1 / 4`, `p = M = 1 / 2`;
+  `resource_cost_identity_of_supplied_prices_NEGATIVE_dropping_hp`
+  (NEGATIVE) is the same feasible split with `p = M = 1` (so `hM` holds),
+  dropping only `hp : p = unitCost q a`: booking full spending overstates
+  output and the headline identities fail. Backfill pair not compiled in
+  this round; no CI verdict in evidence.
+
 ## Supplied vs derived
 
 Supplied: `A`, `α`, `γ`, `K`, `L`, `C`, input prices `q`, requirements
@@ -65,11 +74,9 @@ PARTIAL: the identity and deducted-once headline are closed, but `C` and
 market clears `q`, and the consumption/investment split is not chosen.
 Joint clearing is Stage 1174. No equilibrium is claimed.
 
-Compile status: integrated, compiled in the library
-(1167–1169 are integrateds; CI compiles the integrated library). Proof scripts are
-elementary (`linarith`/`ring`/`linear_combination` over the cited
-identities); a stub-signature check of the core proofs was run at integrateding
-time. Manifest, lakefile and axiom-log entries follow CI confirmation.
+Compile status: the witness/NEGATIVE backfill above is not compiled in
+this round and has no CI verdict in evidence. Manifest, lakefile and
+axiom-log entries follow CI confirmation.
 
 ## Batch F hollow audit
 

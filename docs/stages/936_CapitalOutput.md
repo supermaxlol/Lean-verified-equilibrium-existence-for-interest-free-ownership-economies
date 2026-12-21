@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/CapitalOutput.lean`](../../formal/CapitalOutput.lean) (2 audited declarations; imports Mathlib, `DepreciationGolden`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/CapitalOutput.lean`](../../formal/CapitalOutput.lean) (4 audited declarations; imports Mathlib, `DepreciationGolden`). This backfill edit was not compiled and no CI verdict for it is in evidence; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
 
 At the stationary capital stock `K*_δ` of Stage 922:
 
@@ -15,3 +15,10 @@ So the ratio of capital to output depends only on the capital share `α`, patien
 ## Not claimed
 
 Paths away from the stationary state.
+
+## Backfill witness and NEGATIVE
+
+- `capital_output_witness` applies `capital_output` by name at `α = 1 / 2`, `A = 2`, `β = 1 / 2`, `δ = 0`.
+- `capital_output_NEGATIVE` drops the single named hypothesis `hβ1` (`β < 1`) in the same model with `β = 2`; then `kstar_d (1 / 2) 2 2 0 = 4`, the capital-output ratio is `1`, and the formula gives `-1`, so the conclusion fails.
+- Audited count 2 → 4, with qualified `#print axioms` lines for both new declarations. No existing statement was changed or weakened.
+- Label mismatch flagged: the formal header states no PROVED/PARTIAL label, while this note keeps PROVED; the label is not upgraded. Not compiled in this evidence; no CI verdict.

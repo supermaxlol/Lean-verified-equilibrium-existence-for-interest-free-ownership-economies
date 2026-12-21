@@ -48,3 +48,21 @@ some weaker condition; this note only shows that the abstract statement is false
 ## Status
 
 PROVED (NEGATIVE result). `StepMultiple.lean` compiles clean on 2026-12-03: 0 errors, 0 warnings, no `sorryAx`; every audited declaration uses only `propext`, `Classical.choice`, `Quot.sound`.
+
+## Witness / NEGATIVE backfill (check-first, this round)
+The module itself is the NEGATIVE for Stage 656, but no concrete
+witness/NEGATIVE pair for its headline `continuum` was present in
+`formal/StepMultiple.lean`; added `StepMultiple.continuum_witness`
+(`γ = 1`, `y = 2`; `continuum` applied by name, every `A ∈ Ioo 0 1` a
+step) and `StepMultiple.continuum_without_gamma_pos_NEGATIVE` (same
+`y = 2` with `γ = -2`, dropping the named hypothesis `hγ : 0 < γ`; the
+interval is `Ioo 0 4` but the lump sum `B - 4` is monotone, so the
+`¬ Monotone` component and hence the conclusion fail), each with a
+qualified `#print axioms`. **Label mismatch flagged:** this note said
+NEGATIVE / PROVED (NEGATIVE result) while the module header said
+`Status: draft.`; the header has been aligned to
+`Status: PROVED (NEGATIVE result).` so header and note agree (the note's
+compiled/audit evidence above is for the pre-existing declarations).
+Honest status of this round: the additions are **not compiled** (no local
+compile run) and the new axiom audits are **not in evidence** until a
+compile/CI verdict covers them.

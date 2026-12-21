@@ -20,3 +20,5 @@ Note: consistency needs `n ≤ 2k − 1` and a decision needs `n ≥ 2k − 1`; 
 Status: PROVED counting facts. Payment by stake and slash is stage 541 (`StakeSlash`): truthful
 reporting is an equilibrium, but so is coordinated false reporting. Independence of attesters is OUT OF SCOPE (an
 institutional matter; see `docs/EVIDENCE_MAPPING.md`).
+
+Four tests: `exact_quorum_witness` constructs three attesters, threshold `2` and reports yes/yes/no against no/no/yes, then applies `exact_quorum`. `exact_quorum_NEGATIVE` drops the named hypothesis `hn` (`n + 1 = 2k`): two attesters with threshold `2` and a split vote reach no decision. Composition: OPEN for the headline — `exact_quorum` combines this module's own `decides` and `no_contradiction`; stage 532 is imported but no earlier stage theorem is used. Hollow: the exactly-one-decision conclusion is derived by counting, not supplied.

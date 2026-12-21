@@ -2,7 +2,9 @@
 
 Status: PROVED
 
-File: [`formal/RankStrict.lean`](../../formal/RankStrict.lean) (6 audited declarations; imports Mathlib, `RankPreservation`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/RankStrict.lean`](../../formal/RankStrict.lean) (6 audited declarations; imports Mathlib, `RankPreservation`). Status: **not compiled in this backfill evidence; no CI verdict**.
+
+Label check (backfill): the formal header carries no PROVED/PARTIAL/NEGATIVE label, so the note label **PROVED** above is retained unchanged and flagged as a header/note mismatch; it is not upgraded. Witness and NEGATIVE were already in-file (`jointPath_strict_witness`, `patience_strict_NEGATIVE`); no formal edit in this round, count already correct at 6.
 
 Stage 897 showed weak rank order is kept. Here the strict version: a household that starts
 strictly richer and is at least as patient stays strictly richer at every date. The grant pulls

@@ -23,6 +23,8 @@ Utility is `∑ β^t log c_t` with `0 < β < 1`.
 * `gain_bound`: every other plan gains at most `β^n / (1 - β)` in discounted log utility up to
   date `n`. Its proof applies Stage 947's `log_diff_le` at each date.
 * `policy_optimal`: so if both utilities converge, no plan beats the policy.
+* `gain_bound_witness`: non-vacuity. `gain_bound` applied by name at `β = 1 / 2`, constant
+  returns `1`, initial wealth `1`, the policy plan and horizon `1`.
 * `borrowing_gain_NEGATIVE` (NEGATIVE): without the no-borrowing clause, `gain_bound` can
   fail in one period.
 
@@ -207,8 +209,28 @@ theorem borrowing_gain_NEGATIVE :
     rw [hloghalf]
     linarith
 
+/-- Non-vacuity witness. Apply `gain_bound` by name at `β = 1 / 2`, constant
+returns `R t = 1`, initial wealth `1`, the policy plan itself, and horizon `1`.
+All hypotheses of `gain_bound` hold at these explicit parameters. -/
+theorem gain_bound_witness :
+    (∀ t, 0 < (fun _ : ℕ => (1 : ℝ)) t) ∧ 0 < (1 / 2 : ℝ) ∧ (1 / 2 : ℝ) < 1 ∧
+      0 < (1 : ℝ) ∧
+      Plan (fun _ : ℕ => (1 : ℝ)) 1 (polW (1 / 2) 1 (fun _ : ℕ => (1 : ℝ)))
+        (polC (1 / 2) 1 (fun _ : ℕ => (1 : ℝ))) ∧
+      ∑ t ∈ range 1, (1 / 2 : ℝ) ^ t *
+          (Real.log (polC (1 / 2) 1 (fun _ : ℕ => (1 : ℝ)) t) -
+            Real.log (polC (1 / 2) 1 (fun _ : ℕ => (1 : ℝ)) t)) ≤
+        (1 / 2 : ℝ) ^ 1 / (1 - 1 / 2) := by
+  have hR : ∀ t, 0 < (fun _ : ℕ => (1 : ℝ)) t := fun _ => by norm_num
+  have hP : Plan (fun _ : ℕ => (1 : ℝ)) 1 (polW (1 / 2) 1 (fun _ : ℕ => (1 : ℝ)))
+      (polC (1 / 2) 1 (fun _ : ℕ => (1 : ℝ))) :=
+    policy_plan hR (by norm_num) (by norm_num) (by norm_num)
+  exact ⟨hR, by norm_num, by norm_num, by norm_num, hP,
+    gain_bound hR (by norm_num) (by norm_num) (by norm_num) hP 1⟩
+
 end OwnerTransition
 
+#print axioms OwnerTransition.gain_bound_witness
 #print axioms OwnerTransition.borrowing_gain_NEGATIVE
 #print axioms OwnerTransition.budget
 #print axioms OwnerTransition.policy_euler

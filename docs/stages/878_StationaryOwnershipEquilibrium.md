@@ -2,7 +2,7 @@
 
 Status: **PARTIAL** (relabelled from PROVED: the headline leans on a supplied input listed in this line). Fixed basket, fixed labour and linear technology. Wage is given. The return is tied to patience by an assumed equation. It is not derived from a market for the advance.
 
-File: [`formal/StationaryOwnershipEquilibrium.lean`](../../formal/StationaryOwnershipEquilibrium.lean) (4 audited declarations; imports Mathlib and Stage 876). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/StationaryOwnershipEquilibrium.lean`](../../formal/StationaryOwnershipEquilibrium.lean) (6 audited declarations; imports Mathlib and Stage 876). This backfill edit was not compiled and no CI verdict for it is in evidence.
 
 ## Why this stage
 
@@ -30,3 +30,9 @@ Goods are made from goods by a non-negative matrix `A`, with labour coefficients
 - Enterprise capacity is not modelled here; the technology is linear.
 
 Update (Stage 1109): in the one-good produced-capital economy, `β (1 + π) = 1` is no longer assumed. With `π = r - δ` the net rent set in the capital market, it holds at the unique stationary state at the patient saving share, households choose hours as well as saving, and the constant plan is optimal. Convergence of the Stage 874 finite-horizon equilibrium to this state stays OPEN.
+
+## Witness and NEGATIVE
+
+- `stationary_ownership_equilibrium_witness` applies `stationary_ownership_equilibrium` by name at one good and one household, input coefficient `1 / 2`, `β = 2 / 3`, `π = 1 / 2`, wage `1`, and unit labour coefficient, basket, labour supply and ownership share, proving productivity `hP` and row productivity `hPπ` inline.
+- `stationary_ownership_equilibrium_NEGATIVE` drops the single named hypothesis `hcb1` (`0 < ∑ g, cb g`): the same model with the zero basket. The conclusion is false, since it requires `0 < P` with `P = ∑ g, p g * cb g = 0`.
+- Label mismatch flagged: the formal header says "Proved (`stationary_ownership_equilibrium`)", while this note keeps PARTIAL because the headline leans on the supplied equation `β (1 + π) = 1`. The label is not upgraded.

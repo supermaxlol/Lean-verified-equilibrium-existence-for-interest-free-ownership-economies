@@ -233,6 +233,64 @@ theorem path_dichotomy {ν : Measure (ℕ → ℝ)} [IsProbabilityMeasure ν] (h
     exact lt_asymm hs (hN n hn)
   · exact path_recurrent hν hint
 
+/-! ## Concrete witness and NEGATIVE for `recurrent`
+
+Two points with `μ = dirac 0`, `f = id` (ergodic, checked in the proof)
+and `φ = ![0, 1]`, so `∫ φ dμ = φ 0 = 0`. The NEGATIVE keeps the same
+space, measure and map but takes `φ = fun _ => 1`, dropping the named
+hypothesis `h0 : ∫ y, φ y ∂μ = 0`; `hf`, `hφm` and `hφ` are retained,
+the mean is `1`, and the walk is `S_n = n`, so recurrence fails. -/
+
+/-- Non-vacuity witness. Every hypothesis of `recurrent` holds for
+`α = Fin 2`, `μ = Measure.dirac 0`, `f = id` and `φ = ![0, 1]`
+(`hf` checked in the proof, `hφm` by countability, `hφ` by finiteness,
+`h0` since `φ 0 = 0`), and the headline is applied by name. -/
+theorem recurrent_witness :
+    ∀ᵐ x ∂(Measure.dirac (0 : Fin 2)), ∀ δ : ℝ, 0 < δ → ∀ M : ℕ,
+      ∃ n, M ≤ n ∧ |birkhoffSum id ![0, 1] n x| < δ := by
+  have herg : Ergodic id (Measure.dirac (0 : Fin 2)) := by
+    refine ⟨MeasurePreserving.id _, ?_⟩
+    constructor
+    intro s _ _
+    rw [Filter.eventuallyEmptyOrUniv_iff]
+    by_cases hs : (0 : Fin 2) ∈ s
+    · exact Or.inl (by rwa [MeasureTheory.ae_dirac_eq])
+    · exact Or.inr (by rwa [MeasureTheory.ae_dirac_eq])
+  exact recurrent (μ := Measure.dirac (0 : Fin 2)) (f := id)
+    (φ := ![(0 : ℝ), 1]) herg (measurable_of_countable _)
+    Integrable.of_finite (by simp [integral_dirac])
+
+/-- NEGATIVE. The same `α = Fin 2`, `μ = Measure.dirac 0` and `f = id`
+as the witness, with `hf`, `hφm` and `hφ` retained for `φ = fun _ => 1`,
+but the named hypothesis `h0 : ∫ y, φ y ∂μ = 0` of `recurrent` is
+dropped: the mean is `1`. The conclusion fails: `S_n x = n` on every
+path, so return within `1 / 2` at a time `n ≥ 1` never happens. -/
+theorem recurrent_h0_drop_NEGATIVE :
+    Ergodic id (Measure.dirac (0 : Fin 2)) ∧
+      Measurable (fun _ : Fin 2 => (1 : ℝ)) ∧
+      Integrable (fun _ : Fin 2 => (1 : ℝ)) (Measure.dirac (0 : Fin 2)) ∧
+      ¬ (∫ _y : Fin 2, (1 : ℝ) ∂(Measure.dirac (0 : Fin 2))) = 0 ∧
+      ¬ ∀ᵐ x ∂(Measure.dirac (0 : Fin 2)), ∀ δ : ℝ, 0 < δ → ∀ M : ℕ,
+          ∃ n, M ≤ n ∧ |birkhoffSum id (fun _ : Fin 2 => (1 : ℝ)) n x| < δ := by
+  have herg : Ergodic id (Measure.dirac (0 : Fin 2)) := by
+    refine ⟨MeasurePreserving.id _, ?_⟩
+    constructor
+    intro s _ _
+    rw [Filter.eventuallyEmptyOrUniv_iff]
+    by_cases hs : (0 : Fin 2) ∈ s
+    · exact Or.inl (by rwa [MeasureTheory.ae_dirac_eq])
+    · exact Or.inr (by rwa [MeasureTheory.ae_dirac_eq])
+  refine ⟨herg, measurable_const, integrable_const 1,
+    by simp, ?_⟩
+  intro hrec
+  obtain ⟨x, hx⟩ := hrec.exists
+  obtain ⟨n, hn, hlt⟩ := hx (1 / 2) (by norm_num) 1
+  have hsum : birkhoffSum id (fun _ : Fin 2 => (1 : ℝ)) n x = n := by
+    simp [birkhoffSum]
+  rw [hsum, abs_of_nonneg (Nat.cast_nonneg n)] at hlt
+  have hn1 : (1 : ℝ) ≤ n := by exact_mod_cast hn
+  linarith
+
 end KnifeAtkinson
 
 end
@@ -240,3 +298,5 @@ end
 #print axioms KnifeAtkinson.null_A
 #print axioms KnifeAtkinson.recurrent
 #print axioms KnifeAtkinson.path_dichotomy
+#print axioms KnifeAtkinson.recurrent_witness
+#print axioms KnifeAtkinson.recurrent_h0_drop_NEGATIVE

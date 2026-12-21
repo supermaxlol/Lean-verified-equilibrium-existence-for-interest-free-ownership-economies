@@ -407,9 +407,84 @@ theorem equilibrium (hM : CEI M g P) (hB : ∀ k, 0 < B k)
         _ = M k (x k) := by field_simp [(hB k).ne']
     linarith
 
+/-! ## Concrete witness and NEGATIVE for `equilibrium`
+
+One household and one issue (`Fin 1`), the linear certainty
+equivalent `M k z = z 0` with gradient `g = 1`, and
+`P k = {z | (∀ j, 0 ≤ z j) ∧ 0 < z 0}`: every feasible holding of
+positive value already lies in `P k`, so the `inada` field of `CEI`
+is vacuous in this model — the witness does not exercise the Inada
+boundary, and the CRRA instance of `CEI` remains paper only. The
+witness takes `B = 1` and applies `equilibrium` by name. The
+NEGATIVE keeps the same `CEI` model and valuedness, but takes
+`B = 0`, dropping the named hypothesis `hB : ∀ k, 0 < B k`;
+clearing forces `x 0 0 = 1` and a positive price then makes the
+budget `q 0 = 0`, contradicting `q 0 > 0`. -/
+
+/-- The linear certainty equivalent on `Fin 1` satisfies `CEI`,
+with `inada` vacuous as explained above. -/
+lemma linearCEI : CEI (ι := Fin 1) (J := Fin 1) (fun _ z => z 0)
+    (fun _ _ _ => 1) (fun _ => {z | (∀ j, 0 ≤ z j) ∧ 0 < z 0}) :=
+  ⟨fun _ => (continuous_apply 0).continuousOn,
+   fun _ _ hz => hz 0,
+   fun _ _ _ _ _ => by simp [Pi.smul_apply, smul_eq_mul],
+   fun _ => ⟨fun x hx y hy a b ha hb _ j => by
+       simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+       exact add_nonneg (mul_nonneg ha (hx j)) (mul_nonneg hb (hy j)),
+     fun x _ y _ a b _ _ _ => by simp [smul_eq_mul]⟩,
+   fun _ _ hz => ⟨hz.1, hz.2⟩,
+   fun _ z _ z' _ => by simp only [Fin.sum_univ_one, one_mul]; linarith,
+   fun _ z _ d => by
+     show HasDerivAt (fun ε : ℝ => (z + ε • d) 0) (∑ j : Fin 1, (1 : ℝ) * d j) 0
+     rw [Fin.sum_univ_one, one_mul,
+       show (fun ε : ℝ => (z + ε • d) 0) = fun ε => z 0 + ε * d 0 from
+         funext fun ε => by simp [Pi.add_apply, Pi.smul_apply, smul_eq_mul]]
+     simpa using ((hasDerivAt_id (0 : ℝ)).mul_const (d 0)).const_add (z 0),
+   fun _ _ _ _ => zero_le_one,
+   fun _ => one_pos,
+   fun _ z hz hu hzP => absurd ⟨hz, hu⟩ hzP⟩
+
+/-- Non-vacuity witness: `equilibrium` applied by name to the
+linear `Fin 1` model with `B = 1`. -/
+theorem equilibrium_witness :
+    ∃ x : Fin 1 → Fin 1 → ℝ, Feas x ∧ (∀ j, ∑ k, x k j = 1) ∧
+      (∀ j, 0 < q (fun _ => 1) (fun _ z => z 0) (fun _ _ _ => 1) x j) ∧
+      (∀ k, ∑ j, q (fun _ => 1) (fun _ z => z 0) (fun _ _ _ => 1) x j * x k j = 1) ∧
+      ∀ k, ∀ z ∈ C, ∑ j, q (fun _ => 1) (fun _ z => z 0) (fun _ _ _ => 1) x j * z j ≤ 1 →
+        z 0 ≤ x k 0 :=
+  equilibrium linearCEI (fun _ => one_pos) (fun _ _ _ _ => ⟨0, one_pos⟩)
+
+/-- NEGATIVE: same linear model with `B = 0`. `CEI` and valuedness
+are retained, the named hypothesis `hB : ∀ k, 0 < B k` is dropped,
+and the equilibrium conclusion fails by clearing plus positive
+prices. -/
+theorem equilibrium_hB_drop_NEGATIVE :
+    CEI (ι := Fin 1) (J := Fin 1) (fun _ z => z 0) (fun _ _ _ => 1)
+      (fun _ => {z | (∀ j, 0 ≤ z j) ∧ 0 < z 0}) ∧
+    (∀ j : Fin 1, ∀ x : Fin 1 → Fin 1 → ℝ, Feas x →
+      (∀ k, x k ∈ (fun _ : Fin 1 => {z | (∀ j, 0 ≤ z j) ∧ 0 < z 0}) k) →
+      ∃ k, 0 < (fun _ _ _ => (1 : ℝ)) k (x k) j) ∧
+    ¬ (∀ k : Fin 1, 0 < (0 : Fin 1 → ℝ) k) ∧
+    ¬ ∃ x : Fin 1 → Fin 1 → ℝ, Feas x ∧ (∀ j, ∑ k, x k j = 1) ∧
+      (∀ j, 0 < q (0 : Fin 1 → ℝ) (fun _ z => z 0) (fun _ _ _ => 1) x j) ∧
+      (∀ k, ∑ j, q (0 : Fin 1 → ℝ) (fun _ z => z 0) (fun _ _ _ => 1) x j * x k j = 0) ∧
+      ∀ k, ∀ z ∈ C,
+        ∑ j, q (0 : Fin 1 → ℝ) (fun _ z => z 0) (fun _ _ _ => 1) x j * z j ≤ 0 →
+        z 0 ≤ x k 0 := by
+  refine ⟨linearCEI, fun _ _ _ _ => ⟨0, one_pos⟩,
+    fun h => lt_irrefl 0 (by simpa using h 0), ?_⟩
+  rintro ⟨x, -, hclear, hq, hbud, -⟩
+  have hc := hclear 0
+  rw [Fin.sum_univ_one] at hc
+  have hb := hbud 0
+  rw [Fin.sum_univ_one, hc, mul_one] at hb
+  exact (hq 0).ne' hb
+
 end InadaFisher
 
 end
 
 #print axioms InadaFisher.max_inP
 #print axioms InadaFisher.equilibrium
+#print axioms InadaFisher.equilibrium_witness
+#print axioms InadaFisher.equilibrium_hB_drop_NEGATIVE

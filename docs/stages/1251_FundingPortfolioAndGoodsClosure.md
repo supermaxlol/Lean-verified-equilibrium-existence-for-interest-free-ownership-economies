@@ -22,7 +22,7 @@ corner-or-equalisation condition. If it fails, the absorber must
 move (distribution, retained, price regime, expenditure target)
 — stated, not solved by fiat.
 
-## Declarations (11)
+## Declarations (14)
 
 Definitions: `fundsOf`, `invCOf`, `allocRequired` (scalar forms
 of the design's `par`-indexed definitions; `resource` is passed
@@ -98,3 +98,7 @@ name). Citations verified by grep against `formal/`.
 ## Priority 1 and 3 fix
 
 Witnesses added. `funding_by_construction_witness` applies the funding headline at concrete numbers. `fundable_interval_witness` applies the interval headline at concrete numbers. Status remains PARTIAL.
+
+## Stricter audit fix
+
+`funding_by_construction_witness` already applied the headline by name. `funding_hsav_necessary` drops only `hsav`: saving is minus one, retained one, allocation zero at zero funds, the other hypotheses hold, and `Funding` fails. Corrected count: 14 axiom-printed declarations (11 theorems), superseding the earlier 11. Not compiled in this round; CI is the verdict. Status remains PARTIAL.

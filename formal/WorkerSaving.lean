@@ -32,6 +32,9 @@ Setting: a worker with log utility and discount `β`, gross returns `R (t + 1) >
 * `consume_beyond_total_wealth_NEGATIVE` (NEGATIVE): with every other `worker_gain_bound`
   hypothesis kept, a plan that consumes beyond total wealth `a + H` beats the stated bound.
   The total wealth cap cannot be dropped.
+* `worker_gain_bound_witness`: `worker_gain_bound` applied by name with returns `1`, wages
+  and future-wage value `0`, discounting `β = 1 / 2`, wealth `(1 / 2) ^ t` and consumption
+  `(1 / 2) ^ (t + 1)`, so the cap holds and the gain bound holds at horizon `1`.
 
 **Built on.** Stage 1116 (`Plan`, `polW`, `polC`, `gain_bound`), Stage 885 (total wealth with
 grants, at a constant return), Stage 908 and Stage 950 (when a worker holds capital).
@@ -175,6 +178,65 @@ theorem consume_beyond_total_wealth_NEGATIVE :
     norm_num
     exact hlog
 
+/-- **Non-vacuity witness for `worker_gain_bound`.** Returns are `1`.
+Wages and the value of future wages are `0`. Discounting is `β = 1 / 2`.
+The worker starts with wealth `1`, holds `(1 / 2) ^ t` at date `t` and
+consumes `(1 / 2) ^ (t + 1)`. The budget law holds, consumption is positive,
+and the total wealth cap holds at every date.
+So the gain bound holds at horizon `1`. -/
+theorem worker_gain_bound_witness :
+    (∀ t : ℕ, 0 < (fun _ : ℕ => (1 : ℝ)) t) ∧
+      0 < (1 / 2 : ℝ) ∧ (1 / 2 : ℝ) < 1 ∧
+      0 < (fun t : ℕ => (1 / 2 : ℝ) ^ t) 0 + (fun _ : ℕ => (0 : ℝ)) 0 ∧
+      (∀ t : ℕ, (fun _ : ℕ => (1 : ℝ)) (t + 1) * (fun _ : ℕ => (0 : ℝ)) t =
+        (fun _ : ℕ => (0 : ℝ)) (t + 1) + (fun _ : ℕ => (0 : ℝ)) (t + 1)) ∧
+      (∀ t : ℕ, (fun t : ℕ => (1 / 2 : ℝ) ^ t) (t + 1) =
+        (fun _ : ℕ => (1 : ℝ)) (t + 1) *
+            ((fun t : ℕ => (1 / 2 : ℝ) ^ t) t -
+              (fun t : ℕ => (1 / 2 : ℝ) ^ (t + 1)) t) +
+          (fun _ : ℕ => (0 : ℝ)) (t + 1)) ∧
+      (∀ t : ℕ, 0 < (fun t : ℕ => (1 / 2 : ℝ) ^ (t + 1)) t) ∧
+      (∀ t : ℕ, (fun t : ℕ => (1 / 2 : ℝ) ^ (t + 1)) t ≤
+        (fun t : ℕ => (1 / 2 : ℝ) ^ t) t + (fun _ : ℕ => (0 : ℝ)) t) ∧
+      ∑ t ∈ range 1, (1 / 2 : ℝ) ^ t *
+          (Real.log ((fun t : ℕ => (1 / 2 : ℝ) ^ (t + 1)) t) -
+            Real.log (OwnerTransition.polC (1 / 2)
+              ((fun t : ℕ => (1 / 2 : ℝ) ^ t) 0 + (fun _ : ℕ => (0 : ℝ)) 0)
+              (fun _ : ℕ => (1 : ℝ)) t)) ≤
+        (1 / 2 : ℝ) ^ 1 / (1 - (1 / 2 : ℝ)) := by
+  have hR : ∀ t : ℕ, 0 < (fun _ : ℕ => (1 : ℝ)) t :=
+    fun _ => by norm_num
+  have hX : 0 < (fun t : ℕ => (1 / 2 : ℝ) ^ t) 0 + (fun _ : ℕ => (0 : ℝ)) 0 := by
+    norm_num
+  have hH : ∀ t : ℕ, (fun _ : ℕ => (1 : ℝ)) (t + 1) * (fun _ : ℕ => (0 : ℝ)) t =
+      (fun _ : ℕ => (0 : ℝ)) (t + 1) + (fun _ : ℕ => (0 : ℝ)) (t + 1) :=
+    fun _ => by norm_num
+  have ha : ∀ t : ℕ, (fun t : ℕ => (1 / 2 : ℝ) ^ t) (t + 1) =
+      (fun _ : ℕ => (1 : ℝ)) (t + 1) *
+          ((fun t : ℕ => (1 / 2 : ℝ) ^ t) t -
+            (fun t : ℕ => (1 / 2 : ℝ) ^ (t + 1)) t) +
+        (fun _ : ℕ => (0 : ℝ)) (t + 1) := by
+    intro t
+    show (1 / 2 : ℝ) ^ (t + 1) = 1 * ((1 / 2 : ℝ) ^ t - (1 / 2 : ℝ) ^ (t + 1)) + 0
+    rw [pow_succ]
+    ring
+  have hc : ∀ t : ℕ, 0 < (fun t : ℕ => (1 / 2 : ℝ) ^ (t + 1)) t := by
+    intro t
+    show 0 < (1 / 2 : ℝ) ^ (t + 1)
+    exact pow_pos (by norm_num) (t + 1)
+  have hcX : ∀ t : ℕ, (fun t : ℕ => (1 / 2 : ℝ) ^ (t + 1)) t ≤
+      (fun t : ℕ => (1 / 2 : ℝ) ^ t) t + (fun _ : ℕ => (0 : ℝ)) t := by
+    intro t
+    show (1 / 2 : ℝ) ^ (t + 1) ≤ (1 / 2 : ℝ) ^ t + 0
+    rw [pow_succ, add_zero]
+    have hpos : 0 < (1 / 2 : ℝ) ^ t := pow_pos (by norm_num) t
+    linarith
+  exact ⟨hR, by norm_num, by norm_num, hX, hH, ha, hc, hcX,
+    worker_gain_bound (R := fun _ : ℕ => (1 : ℝ)) (w := fun _ : ℕ => (0 : ℝ))
+      (H := fun _ : ℕ => (0 : ℝ)) (a := fun t : ℕ => (1 / 2 : ℝ) ^ t)
+      (c := fun t : ℕ => (1 / 2 : ℝ) ^ (t + 1)) (β := (1 / 2 : ℝ))
+      hR (by norm_num) (by norm_num) hX hH ha hc hcX 1⟩
+
 end WorkerSaving
 
 #print axioms WorkerSaving.total_plan
@@ -185,3 +247,4 @@ end WorkerSaving
 #print axioms WorkerSaving.no_borrowing_optimal
 #print axioms WorkerSaving.borrowing_needed
 #print axioms WorkerSaving.consume_beyond_total_wealth_NEGATIVE
+#print axioms WorkerSaving.worker_gain_bound_witness

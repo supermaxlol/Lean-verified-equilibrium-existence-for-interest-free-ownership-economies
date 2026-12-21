@@ -167,3 +167,5 @@ raising a quantity here raises it once prices and shares adjust.
 ## Priority 1 and 3 audit
 
 `witness_1358` already applies `headline_statics` at `witnessParams`. The existing NEGATIVE results vary one parameter in the same closed forms. No Lean change was needed.
+
+Backfill recount (this round, note only): label remains **PARTIAL** in both the formal header and this note; no label upgrade. `witness_1358` already applies `headline_statics` by name at concrete values, and 3 NEGATIVE declaration(s) are present in the same model, so no Lean addition was made. Declaration count is 56 with 56 qualified `#print axioms` lines (grep recount, comments excluded). Not compiled locally in this round; CI is the compile and axiom verdict.

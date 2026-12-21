@@ -102,9 +102,115 @@ theorem voted_undefeated {w : ι → ℝ} (hw : ∀ k, 0 ≤ w k) {Vk : ι → �
   simp only [cl_of_mem hx, cl_of_mem (rmed_mem hw ht)] at h
   exact h
 
+/-! ## Concrete witness and NEGATIVE for `voted_undefeated`
+
+Three households (`Fin 3`), unit weights, ideal rates
+`![0, 1 / 2, 1]`, alternative rate `x = 1`. The witness takes
+constant values `Vk = 0`, which are concave and maximised at
+every ideal rate. The NEGATIVE keeps the same weights, ideal
+rates, `ht`, `hmax` and `x`, but takes spike values
+`Vk k y = if y = tk k then 2 else if y = 1 then 1 else 0`,
+dropping the named hypothesis `hV` (concavity: for household
+`0`, concavity at `0` and `1` would force
+`(1 / 2) * 2 + (1 / 2) * 1 ≤ Vk 0 (1 / 2) = 0`). The voted
+median is `rmed = 1 / 2` (proved from the `sInf` definition:
+`1 / 2` satisfies the lower median condition, and no smaller
+rate in `[0, 1]` does), and only household `1` weakly prefers
+it to `x = 1`, so the undefeated conclusion `3 ≤ 2 * 1` fails. -/
+
+/-- Non-vacuity witness: `voted_undefeated` applied by name to
+three households with unit weights, ideal rates `![0, 1 / 2, 1]`,
+constant values `Vk = 0` and alternative rate `x = 1`. -/
+theorem voted_undefeated_witness :
+    ∑ _k : Fin 3, (1 : ℝ) ≤
+      2 * ∑ _k ∈ Finset.univ.filter
+        (fun k => (fun (_ : Fin 3) (_ : ℝ) => (0 : ℝ)) k 1 ≤
+          (fun (_ : Fin 3) (_ : ℝ) => (0 : ℝ)) k
+            (rmed (fun _ : Fin 3 => (1 : ℝ)) ![0, 1 / 2, 1])), (1 : ℝ) :=
+  voted_undefeated (ι := Fin 3) (w := fun _ : Fin 3 => (1 : ℝ))
+    (Vk := fun (_ : Fin 3) (_ : ℝ) => (0 : ℝ)) (tk := ![0, 1 / 2, 1])
+    (fun _ => zero_le_one)
+    (fun _ => ⟨convex_Icc (0 : ℝ) 1,
+      fun _x _ _y _ _a _b _ _ _ => by simp⟩)
+    (fun k => by fin_cases k <;> refine ⟨?_, ?_⟩ <;> norm_num)
+    (fun _k _x _hx => le_rfl) 1 ⟨zero_le_one, le_rfl⟩
+
+/-- NEGATIVE: spike values
+`Vk k y = if y = tk k then 2 else if y = 1 then 1 else 0` with
+the same unit weights and ideal rates `![0, 1 / 2, 1]`. `hw`,
+`ht`, `hmax` and `x = 1 ∈ Icc 0 1` are retained, the named
+hypothesis `hV` (concavity of each `Vk k`) is dropped, the
+voted median is `1 / 2`, and the undefeated conclusion fails. -/
+theorem voted_undefeated_without_concavity_NEGATIVE :
+    (∀ _k : Fin 3, (0 : ℝ) ≤ 1) ∧
+    (∀ k : Fin 3, ![0, 1 / 2, 1] k ∈ Icc (0 : ℝ) 1) ∧
+    (∀ (k : Fin 3) (x : ℝ), x ∈ Icc (0 : ℝ) 1 →
+      (fun (k : Fin 3) (y : ℝ) =>
+        if y = ![0, 1 / 2, 1] k then (2 : ℝ)
+        else if y = 1 then 1 else 0) k x ≤
+        (fun (k : Fin 3) (y : ℝ) =>
+          if y = ![0, 1 / 2, 1] k then (2 : ℝ)
+          else if y = 1 then 1 else 0) k (![0, 1 / 2, 1] k)) ∧
+    (1 : ℝ) ∈ Icc (0 : ℝ) 1 ∧
+    ¬ (∀ k : Fin 3, ConcaveOn ℝ (Icc 0 1)
+      (fun y : ℝ => if y = ![0, 1 / 2, 1] k then (2 : ℝ)
+        else if y = 1 then 1 else 0)) ∧
+    rmed (fun _ : Fin 3 => (1 : ℝ)) ![0, 1 / 2, 1] = 1 / 2 ∧
+    ¬ ∑ _k : Fin 3, (1 : ℝ) ≤
+      2 * ∑ _k ∈ Finset.univ.filter
+        (fun k => (fun (k : Fin 3) (y : ℝ) =>
+            if y = ![0, 1 / 2, 1] k then (2 : ℝ)
+            else if y = 1 then 1 else 0) k 1 ≤
+          (fun (k : Fin 3) (y : ℝ) =>
+            if y = ![0, 1 / 2, 1] k then (2 : ℝ)
+            else if y = 1 then 1 else 0) k
+            (rmed (fun _ : Fin 3 => (1 : ℝ)) ![0, 1 / 2, 1])), (1 : ℝ) := by
+  have hmem : (1 / 2 : ℝ) ∈
+      {m | m ∈ Icc (0 : ℝ) 1 ∧
+        Low (fun _ : Fin 3 => (1 : ℝ)) ![0, 1 / 2, 1] m} := by
+    refine ⟨⟨by norm_num, by norm_num⟩, ?_⟩
+    unfold Low
+    simp only [Finset.sum_filter, Fin.sum_univ_three]
+    norm_num
+  have hrmed : rmed (fun _ : Fin 3 => (1 : ℝ)) ![0, 1 / 2, 1] = 1 / 2 := by
+    unfold rmed
+    refine le_antisymm
+      (csInf_le ⟨0, fun _m hm => hm.1.1⟩ hmem) (le_csInf ⟨1 / 2, hmem⟩ ?_)
+    rintro m ⟨hmI, hmL⟩
+    by_contra hlt
+    push Not at hlt
+    unfold Low at hmL
+    simp only [Finset.sum_filter, Fin.sum_univ_three] at hmL
+    have h0 : (0 : ℝ) ≤ m := hmI.1
+    have h1 : ¬ (1 / 2 : ℝ) ≤ m := not_le.2 hlt
+    have h2 : ¬ (1 : ℝ) ≤ m := by linarith
+    norm_num [h0, h1, h2] at hmL
+  refine ⟨fun _ => zero_le_one,
+    fun k => by fin_cases k <;> refine ⟨?_, ?_⟩ <;> norm_num,
+    fun k x _hx => ?_, ⟨zero_le_one, le_rfl⟩, fun hV => ?_, hrmed, ?_⟩
+  · show (if x = ![(0 : ℝ), 1 / 2, 1] k then (2 : ℝ)
+        else if x = 1 then 1 else 0) ≤
+        (if ![(0 : ℝ), 1 / 2, 1] k = ![(0 : ℝ), 1 / 2, 1] k then (2 : ℝ)
+        else if ![(0 : ℝ), 1 / 2, 1] k = 1 then 1 else 0)
+    rw [ite_eq_left rfl]
+    split_ifs <;> norm_num
+  · have hc := (hV (0 : Fin 3)).2
+      (show (0 : ℝ) ∈ Icc (0 : ℝ) 1 from ⟨le_rfl, zero_le_one⟩)
+      (show (1 : ℝ) ∈ Icc (0 : ℝ) 1 from ⟨zero_le_one, le_rfl⟩)
+      (show (0 : ℝ) ≤ 1 / 2 by norm_num)
+      (show (0 : ℝ) ≤ 1 / 2 by norm_num)
+      (show (1 / 2 : ℝ) + 1 / 2 = 1 by norm_num)
+    simp only [Matrix.cons_val_zero, smul_eq_mul] at hc
+    norm_num at hc
+  · rw [hrmed]
+    simp only [Finset.sum_filter, Fin.sum_univ_three]
+    norm_num
+
 end RetentionIdeal
 
 end
 
 #print axioms RetentionIdeal.sp_of_concave
 #print axioms RetentionIdeal.voted_undefeated
+#print axioms RetentionIdeal.voted_undefeated_witness
+#print axioms RetentionIdeal.voted_undefeated_without_concavity_NEGATIVE

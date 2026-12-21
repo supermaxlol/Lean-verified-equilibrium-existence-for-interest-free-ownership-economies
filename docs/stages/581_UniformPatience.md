@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/UniformPatience.lean`](../../formal/UniformPatience.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 1 clean audit, no sorryAx).
+File: [`formal/UniformPatience.lean`](../../formal/UniformPatience.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx).
 
 Label: **proved**, under the assumptions below.
 
@@ -23,3 +23,22 @@ any issuance `e ≥ 0`:
 
 Heterogeneous patience with `e > 0` stays OPEN: there the transfer `e·Y_t` is the same for
 every household while tails differ, so the coefficients of the forcing sum vary with `t`, and no rescaling removes them.
+
+## Witness and NEGATIVE
+
+Witness: `unique_uniform_witness`.
+One household, weight `3 / 2`, uniform patience `β = 1`, horizon `2`,
+`p = 2`, issuance `e = 1`.
+Every headline hypothesis (`hπ`, `hβ`, `hp`, `he`) is checked, and
+`unique_uniform` is applied by name.
+
+NEGATIVE: `unique_uniform_hp_drop_NEGATIVE`.
+The same model with `p = 1 / 2`, dropping the named hypothesis
+`hp : 1 < p`; `hπ`, `hβ` and `he` are retained.
+The paths `ρ ≡ 1` and `ρ = (1, 1 / 4, 1 / 4)` both solve the system,
+so uniqueness fails.
+
+Limits: with one household the uniform-patience condition is vacuous
+across households; the witness does not exercise several households
+sharing `β`. Heterogeneous patience, left OPEN above, was later closed
+by stage 586.

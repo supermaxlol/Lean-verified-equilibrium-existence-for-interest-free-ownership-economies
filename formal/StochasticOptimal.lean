@@ -29,6 +29,8 @@ it is shown optimal against every history-dependent plan.
 * `limit_le`: a plan meeting transversality has limiting utility at most `V`.
 * `policy_tail`, `policy_attains`: the `α β` rule meets transversality (its terminal part is at
   most `β^n M`), and its expected utility converges to `V`.
+* `policy_attains_witness`: non-vacuity. One state, `P = Z = 1`, `α = β = 1 / 2`; `B` from
+  `B_exists`, then `policy_attains` applied by name at `k0 = 1`.
 * `undiscounted_no_state_part_NEGATIVE` (NEGATIVE): with `β = 1` and every other `B_exists`
   hypothesis kept, no state part `B` solves `TB P Z α β B = B`. The discount bound `β < 1`
   cannot be dropped.
@@ -405,8 +407,36 @@ theorem undiscounted_no_state_part_NEGATIVE :
   rw [hTB, hg] at h
   linarith
 
+/-- Non-vacuity witness. One state, stochastic kernel `P = 1`, productivity
+`Z = 1`, `α = 1 / 2` and `β = 1 / 2`. Obtain the state part `B` from
+`B_exists`, then apply `policy_attains` by name at state `()` and `k0 = 1`.
+All hypotheses hold at these explicit parameters. -/
+theorem policy_attains_witness :
+    Stochastic (fun _ _ : Unit => (1 : ℝ)) ∧
+      (∀ s : Unit, 0 < (fun _ : Unit => (1 : ℝ)) s) ∧
+      0 < (1 / 2 : ℝ) ∧ (1 / 2 : ℝ) < 1 ∧ 0 < (1 / 2 : ℝ) ∧ (1 / 2 : ℝ) < 1 ∧
+      ∃ B : Unit → ℝ,
+        TB (fun _ _ : Unit => (1 : ℝ)) (fun _ : Unit => (1 : ℝ)) (1 / 2) (1 / 2) B = B ∧
+        Tendsto (fun n => tail (fun _ _ : Unit => (1 : ℝ)) (fun _ : Unit => (1 : ℝ))
+            (1 / 2) (1 / 2) (pol (1 / 2) (1 / 2)) (V (1 / 2) (1 / 2) B) n [] () 1)
+          atTop (𝓝 0) ∧
+        Tendsto (fun n => val (fun _ _ : Unit => (1 : ℝ)) (fun _ : Unit => (1 : ℝ))
+            (1 / 2) (1 / 2) (pol (1 / 2) (1 / 2))
+            (fun (_ : Unit) (_ : ℝ) => (0 : ℝ)) n [] () 1)
+          atTop (𝓝 (V (1 / 2) (1 / 2) B () 1)) := by
+  have hP : Stochastic (fun _ _ : Unit => (1 : ℝ)) :=
+    ⟨fun _ _ => by norm_num, fun _ => by simp⟩
+  have hZ : ∀ s : Unit, 0 < (fun _ : Unit => (1 : ℝ)) s := fun _ => by norm_num
+  obtain ⟨B, hB, -⟩ := B_exists (β := (1 / 2 : ℝ)) hP (fun _ : Unit => (1 : ℝ))
+    (1 / 2) (by norm_num) (by norm_num)
+  have hmain := policy_attains (k0 := (1 : ℝ)) hP hZ (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) hB () (by norm_num)
+  exact ⟨hP, hZ, by norm_num, by norm_num, by norm_num, by norm_num, B, hB,
+    hmain.1, hmain.2⟩
+
 end StochasticOptimal
 
+#print axioms StochasticOptimal.policy_attains_witness
 #print axioms StochasticOptimal.log_step
 #print axioms StochasticOptimal.B_exists
 #print axioms StochasticOptimal.bellman_le

@@ -1,8 +1,8 @@
 # Stage 837 — ForwardUnique (uniqueness of the forward-looking equilibrium without a contraction)
 
-Status: **PROVED**. Uniqueness is conditional on monotonicity and strict subhomogeneity, or antitonicity in one state. Those properties are not shown for the Stage 788 map in general.
+Status: PROVED (the formal header carries no explicit status label — mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded). Uniqueness is conditional on monotonicity and strict subhomogeneity, or antitonicity in one state. Those properties are not shown for the Stage 788 map in general.
 
-File: [`formal/ForwardUnique.lean`](../../formal/ForwardUnique.lean) (4 theorems; imports ForwardFormation). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 4 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
+File: [`formal/ForwardUnique.lean`](../../formal/ForwardUnique.lean) (6 theorems; imports ForwardFormation). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for all declarations, but their audit output is not in evidence.
 
 ## Setting
 
@@ -25,3 +25,7 @@ example through dilution of a per-unit payout), the equilibrium is unique.
 - That the 788 cycle's `Φ` has either property in general. Without one of these conditions or 795's contraction,
   uniqueness is not proved.
 - Antitone uniqueness with several states (an antitone map on a box can have many fixed points).
+
+## Witness and NEGATIVE (backfill)
+
+The formal file carried no witness/NEGATIVE pair and there is no separate `Witness837` module, so an in-file pair was added. `fixed_unique_concave_witness` applies `fixed_unique_concave` by name at two states with `Φ V s = (V s + 1) / 2`, monotone and strictly sub-homogeneous. `fixed_unique_concave_NEGATIVE` takes the identity map on the same two states, dropping the single named hypothesis `hsub` (strict sub-homogeneity, while `hmono` still holds); the constant values `1` and `2` are then distinct positive fixed points.

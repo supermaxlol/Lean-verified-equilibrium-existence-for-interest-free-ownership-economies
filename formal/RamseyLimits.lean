@@ -248,6 +248,31 @@ theorem workers_save_one (α A β b : ℝ) (hα : 0 < α) (hα1 : α < 1) (hA : 
   obtain ⟨K0, hK0, h⟩ := TransitionWorkersSave.workers_save α A β b hα hα1 hA hβ hb
   exact ⟨K0, hK0, by rw [rgross_one]; exact h⟩
 
+/-- Concrete witness for `productivity_diverges`, applied by name at
+`α = 1 / 2`, `β = 1 / 2`, `δ = 1`, so the stationary stock tends to
+infinity as productivity `A` tends to infinity. -/
+theorem productivity_diverges_witness :
+    Tendsto (fun A : ℝ => kstar_d (1 / 2) A (1 / 2) 1) atTop atTop :=
+  productivity_diverges (1 / 2) (1 / 2) 1 (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num)
+
+/-- NEGATIVE for `productivity_diverges`, dropping the single named
+hypothesis `hα` (a positive capital share) in the same model
+`β = 1 / 2`, `δ = 1`. With `α = 0` instead, the stationary stock is
+`0` at every productivity `A`, so it does not tend to infinity and
+the `productivity_diverges` conclusion fails without `hα`. -/
+theorem productivity_diverges_NEGATIVE :
+    ¬ ∀ α : ℝ, Tendsto (fun A : ℝ => kstar_d α A (1 / 2) 1) atTop atTop := by
+  intro h
+  obtain ⟨A, hA⟩ := ((h 0).eventually_gt_atTop 1).exists
+  have hA2 : (1 : ℝ) < kstar_d 0 A (1 / 2) 1 := hA
+  have hk : kstar_d (0 : ℝ) A (1 / 2) 1 = 0 := by
+    unfold kstar_d
+    rw [zero_mul, zero_mul, zero_div]
+    exact Real.zero_rpow (by norm_num)
+  rw [hk] at hA2
+  norm_num at hA2
+
 end RamseyLimits
 
 #print axioms RamseyLimits.kstar_d_continuousAt_delta
@@ -268,3 +293,5 @@ end RamseyLimits
 #print axioms RamseyLimits.tvc_one_path
 #print axioms RamseyLimits.optimal_one
 #print axioms RamseyLimits.workers_save_one
+#print axioms RamseyLimits.productivity_diverges_witness
+#print axioms RamseyLimits.productivity_diverges_NEGATIVE

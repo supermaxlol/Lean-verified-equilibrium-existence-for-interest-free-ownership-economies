@@ -812,6 +812,60 @@ theorem fixed_cost_nonexistence :
 
 end NonConvexBoundary
 
+/-- Witness (Stage 854): `scaleTech_entry_exit_opt` applied by name with
+`D = Bool`, `G = Unit`, `d₀ = false`, unit input `kIn = 1`, output `4` at the
+later date, `a = b = T = 1` and unit prices `p = 1`, so input cost `C = 1`,
+operating revenue `R = 4`, optimal scale `tstar = 1` and optimal input
+`cstar = 3 / 2`: the optimal plan is feasible and value-maximising, entry is
+strictly positive exactly because `1 * 1 < 4`, and net value, capital called
+and gross return all clear their entry thresholds. -/
+theorem scaleTech_entry_exit_opt_witness :
+    scalePlan false (fun _ : Unit => (1 : ℝ))
+        (fun (d : Bool) (_ : Unit) => if d then (4 : ℝ) else 0) (1, 3 / 2)
+      ∈ scaleTech false (fun _ : Unit => (1 : ℝ))
+        (fun (d : Bool) (_ : Unit) => if d then (4 : ℝ) else 0) 1 1 1 ∧
+    (∀ y' ∈ scaleTech false (fun _ : Unit => (1 : ℝ))
+        (fun (d : Bool) (_ : Unit) => if d then (4 : ℝ) else 0) 1 1 1,
+      val (fun _ : Bool × Unit => (1 : ℝ)) y'
+        ≤ val (fun _ : Bool × Unit => (1 : ℝ))
+          (scalePlan false (fun _ : Unit => (1 : ℝ))
+            (fun (d : Bool) (_ : Unit) => if d then (4 : ℝ) else 0) (1, 3 / 2))) ∧
+    (0 < (1 : ℝ) ↔ (1 : ℝ) * 1 < 4) ∧
+    ((4 : ℝ) ≤ 1 * 1 →
+      scalePlan false (fun _ : Unit => (1 : ℝ))
+          (fun (d : Bool) (_ : Unit) => if d then (4 : ℝ) else 0) (1, 3 / 2) = 0) ∧
+    ((1 : ℝ) * 1 < 4 →
+      0 < val (fun _ : Bool × Unit => (1 : ℝ))
+          (scalePlan false (fun _ : Unit => (1 : ℝ))
+            (fun (d : Bool) (_ : Unit) => if d then (4 : ℝ) else 0) (1, 3 / 2)) ∧
+      0 < callV (fun d => vd (fun _ : Bool × Unit => (1 : ℝ)) d
+          (scalePlan false (fun _ : Unit => (1 : ℝ))
+            (fun (d : Bool) (_ : Unit) => if d then (4 : ℝ) else 0) (1, 3 / 2))) ∧
+      1 < ret (fun d => vd (fun _ : Bool × Unit => (1 : ℝ)) d
+          (scalePlan false (fun _ : Unit => (1 : ℝ))
+            (fun (d : Bool) (_ : Unit) => if d then (4 : ℝ) else 0) (1, 3 / 2)))) := by
+  have hf : Finset.univ.filter (fun d : Bool => d ≠ false) = {true} := by decide
+  have h := scaleTech_entry_exit_opt (D := Bool) (G := Unit) false
+    (fun _ : Unit => (1 : ℝ))
+    (fun (d : Bool) (_ : Unit) => if d then (4 : ℝ) else 0)
+    (fun _ => zero_le_one) (fun d _ => by cases d <;> norm_num)
+    (by norm_num : (0 : ℝ) < 1) (by norm_num : (0 : ℝ) < 1)
+    (by norm_num : (0 : ℝ) < 1) (fun _ : Bool × Unit => (1 : ℝ))
+    (fun _ => zero_le_one) (by simp)
+  simp only [hf, Finset.univ_unique, Finset.sum_singleton] at h
+  norm_num at h ⊢
+  exact h
+
+/-- NEGATIVE (Stage 854): same entry model as the witness (`a = b = C = 1`,
+`R = 4`) with the named hypothesis `hT : 0 < T` dropped by taking `T = -1`:
+the formula scale `tstar = min (-1) (max 0 ((4 - 1 * 1) / (1 * 1))) = -1` is
+not positive even though `1 * 1 < 4`, so the entry equivalence
+`0 < tstar ↔ a * C < R` fails without `hT`. -/
+theorem scaleTech_entry_exit_opt_negative_drop_hT :
+    ¬ (0 : ℝ) < -1 ∧
+    ¬ (0 < min (-1 : ℝ) (max 0 ((4 - 1 * 1) / (1 * 1))) ↔ (1 : ℝ) * 1 < 4) :=
+  ⟨by norm_num, by norm_num⟩
+
 end EndogenousEntryScale
 
 #print axioms EndogenousEntryScale.scaleTech_compact
@@ -822,3 +876,5 @@ end EndogenousEntryScale
 #print axioms EndogenousEntryScale.selective_entry_witness
 #print axioms EndogenousEntryScale.fixed_cost_entry_iff
 #print axioms EndogenousEntryScale.fixed_cost_nonexistence
+#print axioms EndogenousEntryScale.scaleTech_entry_exit_opt_witness
+#print axioms EndogenousEntryScale.scaleTech_entry_exit_opt_negative_drop_hT

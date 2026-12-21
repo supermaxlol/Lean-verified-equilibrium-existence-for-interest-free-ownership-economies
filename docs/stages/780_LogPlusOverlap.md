@@ -44,3 +44,21 @@ not CRRA and not homothetic. Households may have different bonuses `g_h`.
 
 ## Status
 PROVED. `LogPlusOverlap.lean` is Lean-clean: 0 errors, 0 `sorryAx`, 6 audited statements. Confirmed by the release CI build. This closes 490's non-CRRA item for existence.
+
+## Witness / NEGATIVE backfill (check-first, this round)
+
+No concrete witness/NEGATIVE pair was present in
+`formal/LogPlusOverlap.lean`; added `LogPlusOverlap.tangent_witness`
+(the bonus `g w = log (1 + max w 0)` with `g' w = (1 + w)⁻¹` and
+`B = 1` is shown to satisfy `Bonus`, and `tangent` applied by name at
+`x = 1`, `y = 3` gives the tangent inequality) and
+`LogPlusOverlap.tangent_without_nonneg_y_NEGATIVE` (same bonus and
+`x = 1` but `y = -2`, dropping the named hypothesis `hy : 0 ≤ y`;
+then the inequality would read `-log 2 ≤ -3/2`, which fails since
+`log 2 ≤ 1`), each with a qualified `#print axioms`. **Label mismatch
+flagged:** this note said PROVED while the module header said
+`Status: draft.`; the header has been aligned to `Status: PROVED.` so
+header and note agree. Honest status of this round: the additions are
+**not compiled** (no local compile run) and the new axiom audits are
+**not in evidence** until a compile/CI verdict covers them; the
+compiled/audit evidence above is for the pre-existing declarations.

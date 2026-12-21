@@ -224,6 +224,92 @@ theorem stage845_bound_not_necessary_witness :
   obtain ⟨R, ⟨hR1, hfix, -⟩, huniq⟩ := multi_fund_unconditionally_unique hδ hy hw hint hn
   exact ⟨hfail, R, ⟨hR1, hfix⟩, fun R' ⟨hR'1, hfix'⟩ => huniq R' hR'1 hfix'⟩
 
+
+/-- Witness (Stage 867): `multi_fund_unconditionally_unique` applied by name
+at the explicit parameters `H = Unit`, `F = Bool`, `δ = fun _ _ => 1`,
+`y = fun _ _ => 1`, `w = fun _ => 10`, `n = fun _ => 100`: an equilibrium
+return vector `R ≥ 1` fulfilling both funds with optimal household splits,
+unique among all such return vectors. -/
+theorem multi_fund_unconditionally_unique_witness :
+    ∃ R : Bool → ℝ,
+      ((∀ f, 1 ≤ R f) ∧
+        (∀ f, (R f - 1) * Sf (fun (_ : Unit) (_ : Bool) => (1 : ℝ)) (fun (_ : Unit) (_ : Bool) => (1 : ℝ))
+          (fun _ : Unit => (10 : ℝ)) R f = (fun _ : Bool => (100 : ℝ)) f) ∧
+        (∀ (h : Unit) (τ : Bool → ℝ), (∀ f, 0 ≤ τ f) → ∑ f, τ f < (fun _ : Unit => (10 : ℝ)) h →
+          U ((fun (_ : Unit) (_ : Bool) => (1 : ℝ)) h) ((fun (_ : Unit) (_ : Bool) => (1 : ℝ)) h)
+              ((fun _ : Unit => (10 : ℝ)) h) R τ ≤
+            U ((fun (_ : Unit) (_ : Bool) => (1 : ℝ)) h) ((fun (_ : Unit) (_ : Bool) => (1 : ℝ)) h)
+              ((fun _ : Unit => (10 : ℝ)) h) R
+              (tau ((fun (_ : Unit) (_ : Bool) => (1 : ℝ)) h) ((fun (_ : Unit) (_ : Bool) => (1 : ℝ)) h)
+                ((fun _ : Unit => (10 : ℝ)) h) R))) ∧
+      ∀ R' : Bool → ℝ, (∀ f, 1 ≤ R' f) →
+        (∀ f, (R' f - 1) * Sf (fun (_ : Unit) (_ : Bool) => (1 : ℝ))
+            (fun (_ : Unit) (_ : Bool) => (1 : ℝ)) (fun _ : Unit => (10 : ℝ)) R' f =
+          (fun _ : Bool => (100 : ℝ)) f) →
+        R' = R := by
+  refine multi_fund_unconditionally_unique ?_ ?_ ?_ ?_ ?_
+  · intro h f
+    exact one_pos
+  · intro h f
+    exact one_pos
+  · intro h
+    norm_num
+  · intro h f
+    show (1 + ∑ _g : Bool, (1 : ℝ)) * 1 < 1 * 10
+    simp only [Fintype.sum_bool]
+    norm_num
+  · intro f
+    norm_num
+
+/-- NEGATIVE (Stage 867): the same 1-household, 2-fund economy
+(`δ = fun _ _ => 1`, `y = fun _ _ => 1`, `w = fun _ => 10`), with `hδ`,
+`hy`, `hw` and interiority `hint` retained, dropping the single named
+hypothesis `hn : ∀ f, 0 ≤ n f` by taking `n = fun _ => -100`. The existence
+conclusion then fails: no return vector `R ≥ 1` fulfils either fund, since
+`(R f - 1) * Sf δ y w R f ≥ 0 > -100`. -/
+theorem multi_fund_unconditionally_unique_NEGATIVE :
+    (∀ (h : Unit) (f : Bool), 0 < (fun (_ : Unit) (_ : Bool) => (1 : ℝ)) h f) ∧
+      (∀ (h : Unit) (f : Bool), 0 < (fun (_ : Unit) (_ : Bool) => (1 : ℝ)) h f) ∧
+      (∀ h : Unit, 0 < (fun _ : Unit => (10 : ℝ)) h) ∧
+      (∀ (h : Unit) (f : Bool),
+        (1 + ∑ g, (fun (_ : Unit) (_ : Bool) => (1 : ℝ)) h g) *
+            (fun (_ : Unit) (_ : Bool) => (1 : ℝ)) h f <
+          (fun (_ : Unit) (_ : Bool) => (1 : ℝ)) h f * (fun _ : Unit => (10 : ℝ)) h) ∧
+      ¬ ∃ R : Bool → ℝ, (∀ f, 1 ≤ R f) ∧
+        ∀ f, (R f - 1) * Sf (fun (_ : Unit) (_ : Bool) => (1 : ℝ))
+            (fun (_ : Unit) (_ : Bool) => (1 : ℝ)) (fun _ : Unit => (10 : ℝ)) R f =
+          (fun _ : Bool => (-100 : ℝ)) f := by
+  have hδ : ∀ (h : Unit) (f : Bool), 0 < (fun (_ : Unit) (_ : Bool) => (1 : ℝ)) h f :=
+    fun _ _ => one_pos
+  have hy : ∀ (h : Unit) (f : Bool), 0 < (fun (_ : Unit) (_ : Bool) => (1 : ℝ)) h f :=
+    fun _ _ => one_pos
+  have hw : ∀ h : Unit, 0 < (fun _ : Unit => (10 : ℝ)) h := fun _ => by norm_num
+  have hint : ∀ (h : Unit) (f : Bool),
+      (1 + ∑ g, (fun (_ : Unit) (_ : Bool) => (1 : ℝ)) h g) *
+          (fun (_ : Unit) (_ : Bool) => (1 : ℝ)) h f <
+        (fun (_ : Unit) (_ : Bool) => (1 : ℝ)) h f * (fun _ : Unit => (10 : ℝ)) h := by
+    intro h f
+    show (1 + ∑ _g : Bool, (1 : ℝ)) * 1 < 1 * 10
+    simp only [Fintype.sum_bool]
+    norm_num
+  refine ⟨hδ, hy, hw, hint, ?_⟩
+  rintro ⟨R, hR, hfix⟩
+  have hm : 0 < m (fun (_ : Unit) (_ : Bool) => (1 : ℝ)) (fun (_ : Unit) (_ : Bool) => (1 : ℝ))
+      (fun _ : Unit => (10 : ℝ)) false := by
+    unfold m
+    simp only [Finset.univ_unique, Finset.sum_singleton, PUnit.default_eq_unit, Fintype.sum_bool]
+    norm_num
+  have hSf : 0 < Sf (fun (_ : Unit) (_ : Bool) => (1 : ℝ)) (fun (_ : Unit) (_ : Bool) => (1 : ℝ))
+      (fun _ : Unit => (10 : ℝ)) R false :=
+    hm.trans_le (Sf_ge hδ hy hR false)
+  have hfix' : (R false - 1) * Sf (fun (_ : Unit) (_ : Bool) => (1 : ℝ))
+      (fun (_ : Unit) (_ : Bool) => (1 : ℝ)) (fun _ : Unit => (10 : ℝ)) R false = -100 :=
+    hfix false
+  have hnonneg : 0 ≤ (R false - 1) * Sf (fun (_ : Unit) (_ : Bool) => (1 : ℝ))
+      (fun (_ : Unit) (_ : Bool) => (1 : ℝ)) (fun _ : Unit => (10 : ℝ)) R false :=
+    mul_nonneg (sub_nonneg.mpr (hR false)) hSf.le
+  linarith
+
 end SeveralFundSharpness
 
 #print axioms SeveralFundSharpness.tau_sum_sub_pos
@@ -231,3 +317,5 @@ end SeveralFundSharpness
 #print axioms SeveralFundSharpness.returns_unique_unconditional
 #print axioms SeveralFundSharpness.multi_fund_unconditionally_unique
 #print axioms SeveralFundSharpness.stage845_bound_not_necessary_witness
+#print axioms SeveralFundSharpness.multi_fund_unconditionally_unique_witness
+#print axioms SeveralFundSharpness.multi_fund_unconditionally_unique_NEGATIVE

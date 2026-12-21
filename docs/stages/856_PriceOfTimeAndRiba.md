@@ -2,7 +2,7 @@
 
 Status: **PARTIAL**. Theorem A is largely definitional. Theorem B is an identity at supplied shadow weights and one later date. Salam efficiency is one concrete economy. The Arrow Debreu equivalence is a budget identity at supplied prices.
 
-File: [`formal/PriceOfTimeAndRiba.lean`](../../formal/PriceOfTimeAndRiba.lean) (7 audited declarations; imports OwnershipLiquidityEfficiency, RiskSharingContracts, CRRAOwnershipLimit, PriceSeparation). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, standard axioms only, no sorryAx)
+File: [`formal/PriceOfTimeAndRiba.lean`](../../formal/PriceOfTimeAndRiba.lean) (9 audited declarations; imports OwnershipLiquidityEfficiency, RiskSharingContracts, CRRAOwnershipLimit, PriceSeparation). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
 
 ## Why this stage
 
@@ -32,3 +32,7 @@ Stage 856 formalises all four core mathematical propositions (Theorems A–D) in
 
 - That intertemporal ownership economies lack an intertemporal price of time: Theorem B explicitly derives the own-rate of time value from real production and patience, and Theorem D proves that complete *salam* markets reproduce the exact Arrow–Debreu lifetime budget set (differing in contractual form — goods-backed delivery vs. money-for-money loan — not by eliminating discounting).
 - That formal mathematical theorems substitute for independent legal, regulatory, or Shariah review.
+
+## Witness and NEGATIVE (backfill)
+
+No concrete witness/NEGATIVE backfill pair and no separate `Witness856` module were present, so both were added; the PARTIAL label above is aligned with the formal header and is not upgraded. `salam_arrow_debreu_equivalence_witness` applies `salam_arrow_debreu_equivalence` by name with `D = Bool`, `G = Unit`, `d₀ = false`, unit prices, discount weights `lw false = 1`, `lw true = 1 / 2`, endowment `ω = 2` at both dates and consumption `x = (3, 0)`, exporting the full *salam*/Arrow–Debreu budget equivalence for that plan. `salam_arrow_debreu_equivalence_negative_drop_hlw0` is the same two-date model with the named hypothesis `hlw0 : lw d₀ = 1` dropped (`lw false = 2`, all weights still positive): the *salam* side holds with delivery `q_sal = -2` but the lifetime budget side reads `6 ≤ 5`, so the equivalence fails without `hlw0`.

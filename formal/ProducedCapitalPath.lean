@@ -1358,7 +1358,92 @@ theorem diag_case {G : Type*} [Fintype G] [DecidableEq G] (γ : G → ℝ) (k : 
     ∑ g', (if g = g' then γ g else 0) * k g' = γ g * k g := by
   simp
 
+/-- Concrete witness economy for Stage 872: one household, one enterprise,
+one good, horizon `T = 1`, linear utility `U _ c = c 0 ()`, unit
+endowments and founding stake, input-output coefficient `A = fun _ _ => 1 / 2`,
+float `μ = 1 / 2`, and output set `Y _ _ = {0}`. -/
+def stage872WitnessEconomy : PFHorizonEconomy Unit Unit Unit 1 where
+  U := fun (_ : Unit) (c : Fin (1 + 1) → Unit → ℝ) => c 0 ()
+  U_cont := fun _ => (continuous_apply (())).comp (continuous_apply (0 : Fin (1 + 1)))
+  U_qc := by
+    intro _ r x hx y hy a b ha hb hab
+    have hx' : r ≤ x 0 () := hx
+    have hy' : r ≤ y 0 () := hy
+    show r ≤ (a • x + b • y) 0 ()
+    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    have h1 : a * r ≤ a * x 0 () := mul_le_mul_of_nonneg_left hx' ha
+    have h2 : b * r ≤ b * y 0 () := mul_le_mul_of_nonneg_left hy' hb
+    have hr : a * r + b * r = r := by rw [← add_mul, hab, one_mul]
+    linarith
+  ω := fun (_ : Unit) (_ : Fin (1 + 1)) (_ : Unit) => (1 : ℝ)
+  ω_pos := fun _ _ _ => one_pos
+  θ₀ := fun (_ : Unit) (_ : Unit) => (1 : ℝ)
+  θ₀_pos := fun _ _ => one_pos
+  θ₀_sum := fun _ => by simp
+  A := fun (_ : Unit) (_ : Unit) => (1 / 2 : ℝ)
+  A_nonneg := fun _ _ => by norm_num
+  μ := 1 / 2
+  μ_pos := by norm_num
+  μ_lt_one := by norm_num
+  Y := fun (_ : Fin (1 + 1)) (_ : Unit) => {(0 : Unit → ℝ)}
+  Y_compact := fun _ _ => isCompact_singleton
+  Y_convex := fun _ _ => convex_singleton 0
+  Y_zero := fun _ _ => Set.mem_singleton 0
+  Y_nonneg := by
+    intro _ _ y hy g
+    rw [Set.mem_singleton_iff] at hy
+    rw [hy]
+    exact le_rfl
+
+/-- Witness (Stage 872): `produced_capital_equilibrium_exists` applied by
+name to `stage872WitnessEconomy` (semi-strict quasi-concavity holds since
+utility is linear in `c 0 ()`): a perfect-foresight equilibrium with
+enterprise spot-value maximisation, household global optimality over all
+non-negative plans, goods clearing and ownership clearing. -/
+theorem produced_capital_equilibrium_exists_witness :
+    ∃ pv ∈ PPF 1 Unit Unit, ∃ (hh : Unit → HHPlan 1 Unit Unit)
+        (y : Fin (1 + 1) → Unit → Unit → ℝ),
+      (∀ t j, y t j ∈ stage872WitnessEconomy.Y t j ∧
+        ∀ y' ∈ stage872WitnessEconomy.Y t j,
+          val (pBlk pv t) y' ≤ val (pBlk pv t) (y t j)) ∧
+      (∀ i, (∀ t g, 0 ≤ (hh i).1 t g) ∧ (∀ t g, 0 ≤ (hh i).2.1 t g) ∧
+        (∀ t j, 0 ≤ (hh i).2.2 t j) ∧
+        (∀ t, stage872WitnessEconomy.budLHS pv y t (hh i) ≤
+          stage872WitnessEconomy.budRHS i pv (hh, y) t) ∧
+        (∀ x' : HHPlan 1 Unit Unit,
+          (∀ t g, 0 ≤ x'.1 t g) → (∀ t g, 0 ≤ x'.2.1 t g) →
+          (∀ t j, 0 ≤ x'.2.2 t j) →
+          (∀ t, stage872WitnessEconomy.budLHS pv y t x' ≤
+            stage872WitnessEconomy.budRHS i pv (hh, y) t) →
+          stage872WitnessEconomy.U i x'.1 ≤ stage872WitnessEconomy.U i (hh i).1)) ∧
+      (∀ t g, (∑ i, (hh i).1 t g) + (∑ i, PFHorizonEconomy.kOut (hh i).2.1 t g)
+        ≤ (∑ i, stage872WitnessEconomy.ω i t g) +
+          (∑ i, stage872WitnessEconomy.kIn (hh i).2.1 t g) + ∑ j, y t j g) ∧
+      (∀ (t : Fin 1) j, ∑ i, (hh i).2.2 t j ≤ 1) :=
+  stage872WitnessEconomy.produced_capital_equilibrium_exists
+    (by
+      intro i c c' hlt α hα0 hα1
+      have hlt' : c 0 () < c' 0 () := hlt
+      show c 0 () < ((1 - α) • c + α • c') 0 ()
+      simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+      nlinarith [mul_pos hα0 (sub_pos.mpr hlt')])
+
+/-- NEGATIVE (Stage 872): the same witness economy, dropping the single
+named hypothesis `hM : 0 ≤ M` of `PFHorizonEconomy.pf_bounded` (the
+bounded step of the headline proof) by taking `M = -1`. The bounded
+conclusion then fails: no household plan lies in `hhBud (-1)`, since its
+consumption would satisfy `0 ≤ c 0 () ≤ -1`. -/
+theorem pf_bounded_NEGATIVE :
+    ¬ ∃ pv ∈ PPF 1 Unit Unit, ∃ (hh : Unit → HHPlan 1 Unit Unit)
+        (y : Fin (1 + 1) → Unit → Unit → ℝ),
+      ∀ i, hh i ∈ stage872WitnessEconomy.hhBud (-1) i (pv, (hh, y)) := by
+  rintro ⟨pv, _, hh, y, hhbud⟩
+  have h := (hhbud ()).1.1 (0 : Fin (1 + 1)) ()
+  linarith [h.1, h.2]
+
 end ProducedCapitalPath
 
 #print axioms ProducedCapitalPath.PFHorizonEconomy.produced_capital_equilibrium_exists
 #print axioms ProducedCapitalPath.diag_case
+#print axioms ProducedCapitalPath.produced_capital_equilibrium_exists_witness
+#print axioms ProducedCapitalPath.pf_bounded_NEGATIVE

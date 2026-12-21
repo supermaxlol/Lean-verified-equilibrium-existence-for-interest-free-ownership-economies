@@ -2,7 +2,7 @@
 
 Status: NEGATIVE
 
-File: [`formal/LogPlusOverlapBoundary.lean`](../../formal/LogPlusOverlapBoundary.lean) (5 audited declarations; imports UniquenessBoundaries). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/LogPlusOverlapBoundary.lean`](../../formal/LogPlusOverlapBoundary.lean) (7 audited declarations; imports UniquenessBoundaries). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
 
 ## Why this stage
 
@@ -18,3 +18,7 @@ Resolves the open `RRA > 1` uniqueness question for Stage 780 (`LogPlusOverlap`)
 ## Not claimed
 
 - Multiplicity for homothetic CRRA utilities with `RRA > 1` (already proved unique in Stage 504).
+
+## Witness and NEGATIVE (backfill)
+
+Added in this backfill round: `logplus_rra_le_one_sharp_boundary_witness` applies `logplus_rra_le_one_sharp_boundary` by name (second conjunct, ramp bonus `gRamp`, symmetric Bool economy: `RRA > 1` with three pairwise distinct equilibria); `logplus_rra_le_one_sharp_boundary_NEGATIVE` retains `Bonus gRamp gRamp' 9` and drops the single named hypothesis `hRRA` (monotonicity of `w ↦ w * g' h w`), where price uniqueness fails (two equilibria, distinct prices). Qualified `#print axioms` lines added for both (audited count 5 → 7). No existing statement was weakened or changed. **Label mismatch flagged:** the formal header carries no `Status:` label, so the note label **NEGATIVE** cannot be aligned to a formal-header label; it is left unchanged and not upgraded.

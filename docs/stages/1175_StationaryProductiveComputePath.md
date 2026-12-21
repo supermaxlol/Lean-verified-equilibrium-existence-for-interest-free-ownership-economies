@@ -67,6 +67,12 @@ consumption, and all identities.
 - `wage_share_boundary` (NEGATIVE): `α + γ ≥ 1` gives non-positive
   wage share and wage at any positive state (Stage 1167
   `factor_shares`).
+- `stationary_exists_pos_witness`: headline applied by name at
+  `A = 4, α = 1/2, β = 2/3, γ = 1/4, uc = 1`.
+- `stationary_exists_pos_negative_gamma_zero` (NEGATIVE): dropping
+  `hγ : 0 < γ` to `γ = 0` (other headline hypotheses retained) forces
+  `C = 0` from the compute-bill equation, so no positive stationary
+  triple exists.
 
 ## Built on
 
@@ -88,6 +94,9 @@ convention rather than derived from a joint household problem with
 productive compute; coupled transition convergence is not proved.
 Partial depreciation and transition stability are Stages 1184–1185;
 integrated equilibrium is Stage 1176. Balanced growth not claimed.
-Integrated compiled in the library (Stage 1174 is itself a integrated and no
-oleans for the import chain are in this checkout); CI compiles the integrated library. Manifest, lakefile and axiom-log entries follow CI
-confirmation.
+
+Verification: the witness/NEGATIVE pair above was added in a backfill
+round that did not compile locally; CI is the verdict for it. The
+module carries 13 qualified `#print axioms` lines (11 pre-existing
+theorems plus the added pair); manifest and axiom-log entries follow
+CI confirmation.

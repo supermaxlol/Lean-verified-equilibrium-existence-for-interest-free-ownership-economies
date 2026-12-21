@@ -192,6 +192,33 @@ theorem par_trilemma_NEGATIVE :
   rintro ⟨i, -, hi⟩
   fin_cases i <;> norm_num at hi
 
+/-- Composition (fix-brief alias round, PARTIAL integration): `claims_total` composed
+with Stage 502's `pay_le_pool` (`pool_bound_502`), applied in the proof, not merely
+cited. `issue_raises`, `pro_rata_502`, `full_run_1033` and `run_incentive_1033` remain
+aliases not used in proofs. -/
+theorem claims_pool_composition (os : List (Obligation P)) {pool L : ℝ}
+    (hpool : 0 ≤ pool) :
+    total (os.map ofOblig) = RightsObligations.total os ∧
+      ClaimsCycle.frac pool L * L ≤ pool :=
+  ⟨claims_total os, pool_bound_502 hpool⟩
+
+/-- Witness for `claims_pool_composition`: one obligation of `7`, pool `5` against
+claims `10`; the hypothesis is checked and the composition applied. -/
+theorem claims_pool_composition_witness :
+    (0 : ℝ) ≤ 5 ∧
+      total (([⟨0, 1, 7, 1⟩] : List (Obligation (Fin 2))).map ofOblig) =
+        RightsObligations.total [⟨0, 1, 7, 1⟩] ∧
+      ClaimsCycle.frac 5 10 * 10 ≤ 5 := by
+  refine ⟨by norm_num, ?_⟩
+  exact claims_pool_composition [⟨0, 1, 7, 1⟩] (by norm_num)
+
+/-- NEGATIVE for `claims_pool_composition`: dropping the named hypothesis `hpool`
+(`0 ≤ pool`) breaks the pool bound at the degenerate claims total `L = 0`: a pool of
+`-5` does not bound `frac (-5) 0 * 0 = 0`. -/
+theorem claims_pool_composition_NEGATIVE :
+    ¬ ClaimsCycle.frac (-5) 0 * 0 ≤ (-5 : ℝ) := by
+  norm_num [ClaimsCycle.frac]
+
 end FinancingClaims
 
 #print axioms FinancingClaims.assign_keeps
@@ -217,3 +244,6 @@ end FinancingClaims
 #print axioms FinancingClaims.run_incentive_1033
 #print axioms FinancingClaims.witness_waterfall_sum
 #print axioms FinancingClaims.par_trilemma_NEGATIVE
+#print axioms FinancingClaims.claims_pool_composition
+#print axioms FinancingClaims.claims_pool_composition_witness
+#print axioms FinancingClaims.claims_pool_composition_NEGATIVE

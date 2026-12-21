@@ -592,4 +592,76 @@ theorem governance_exit_witness :
 
 #print axioms GovernanceExit.governance_exit_witness
 
+/-- **Backfill witness, headline by name.**
+`both_channels_closed` applied at the exhibit model: three
+equal holders, floor `1 / 3`, quota `3 / 4`, blocker holder
+`1`, exit cost `2`. Both channels are closed, the lock is
+not paralysis, and no coalition missing one holder is
+decisive. -/
+theorem both_channels_closed_witness_1307 :
+    BothChannelsClosed govPay govShares ((3 : ℝ) / 4)
+        govIncumbent govChallenger (fun _ : Fin 3 => (2 : ℝ)) ∧
+    Entrenchment.NonParalysing govShares ((3 : ℝ) / 4) ∧
+    ∀ i : Fin 3, ¬ VotingPower.Decisive govShares ((3 : ℝ) / 4)
+        (Finset.univ \ {i}) := by
+  have hsum := safeguard_protects_incumbent.1
+  have hfloor := safeguard_protects_incumbent.2.1
+  have hchal : ∀ i : Fin 3, govPay govChallenger i = (11 : ℝ) := by
+    intro i
+    fin_cases i
+    · norm_num [govPay, govChallenger, Matrix.cons_val_zero,
+        Matrix.cons_val_one, Matrix.head_cons]
+    · norm_num [govPay, govChallenger, Matrix.cons_val_zero,
+        Matrix.cons_val_one, Matrix.head_cons]
+    · norm_num [govPay, govChallenger, Matrix.cons_val_zero,
+        Matrix.cons_val_one, Matrix.head_cons]
+  have hblock : govPay govChallenger 1 ≤ govPay govIncumbent 1 := by
+    rw [hchal 1]
+    norm_num [govPay, govIncumbent, Matrix.cons_val_zero,
+      Matrix.cons_val_one, Matrix.head_cons]
+  have hgain : ∀ i : Fin 3,
+      ExitPrimitive.gain (govPay govIncumbent)
+        (govPay govChallenger) i ≤ (2 : ℝ) := by
+    intro i
+    unfold ExitPrimitive.gain
+    rw [hchal i]
+    fin_cases i
+    · norm_num [govPay, govIncumbent, Matrix.cons_val_zero,
+        Matrix.cons_val_one, Matrix.head_cons]
+    · norm_num [govPay, govIncumbent, Matrix.cons_val_zero,
+        Matrix.cons_val_one, Matrix.head_cons]
+    · norm_num [govPay, govIncumbent, Matrix.cons_val_zero,
+        Matrix.cons_val_one, Matrix.head_cons]
+  exact both_channels_closed (I := Fin 3) govPay govShares hsum
+    ((1 : ℝ) / 3) ((3 : ℝ) / 4) hfloor (by norm_num)
+    (by norm_num) govIncumbent govChallenger (1 : Fin 3) hblock
+    (fun _ : Fin 3 => (2 : ℝ)) hgain
+
+#print axioms GovernanceExit.both_channels_closed_witness_1307
+
+/-- **Backfill NEGATIVE, dropping `hqlo`.** Same exhibit
+model at quota `1 / 2`: the named lock-interval hypothesis
+`1 - f ≤ q` of `both_channels_closed` fails at floor
+`1 / 3` (`2 / 3 ≤ 1 / 2` is false), and the conclusion
+fails — the majority coalition `{0, 2}` beats the incumbent,
+so the channels are not both closed. The quota hypothesis
+is load-bearing. -/
+theorem negative_drop_hqlo_1307 :
+    ¬ ((1 : ℝ) - (1 : ℝ) / 3 ≤ (1 : ℝ) / 2) ∧
+    ¬ BothChannelsClosed govPay govShares ((1 : ℝ) / 2)
+        govIncumbent govChallenger (fun _ : Fin 3 => (2 : ℝ)) := by
+  have hdec := safeguard_protects_incumbent.2.2.2.2.2.2.1
+  have hpref : ∀ i ∈ ({0, 2} : Finset (Fin 3)),
+      govPay govIncumbent i < govPay govChallenger i := by
+    intro i hi
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hi
+    rcases hi with rfl | rfl
+    · exact safeguard_protects_incumbent.2.2.1
+    · exact safeguard_protects_incumbent.2.2.2.1
+  refine ⟨by norm_num, ?_⟩
+  intro hclosed
+  exact hclosed.1 ⟨{0, 2}, hdec, hpref⟩
+
+#print axioms GovernanceExit.negative_drop_hqlo_1307
+
 end GovernanceExit

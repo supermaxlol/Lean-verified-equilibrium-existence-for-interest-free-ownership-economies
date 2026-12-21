@@ -2,8 +2,11 @@
 
 **Status: PARTIAL.** Covered target, deepened as a
 composition/citation stage: recognition content is cited from the
-landed ESC work, not rebuilt. integrated in v2.32; draft only. Not
-compiled locally (no local oleans) -- CI compiles the integrated library.
+landed ESC work, not rebuilt. Present in `formal/` and listed as a
+`lakefile.toml` root (integrated in v2.32). This backfill round
+verified the existing witness+NEGATIVE pair by reading only, made
+no formal change, and did not compile locally; CI (the integrated
+library build) is the compile verdict.
 
 ## Coverage verdict
 
@@ -124,6 +127,12 @@ canonical state.
 - Imports `ComputeEventRevenueLedger` and `ESCBookBudgetDynamics`
   pull a large transitive cone; build time, not correctness, is
   the risk there.
+
+## Counts
+
+968 lines; 40 declarations (2 structures, 7 defs, 31 theorems);
+40 namespace-qualified `#print axioms`, one per declaration;
+8 `negative_*` theorems. No `sorry`/`admit` by text search.
 
 ## Priority 1 and 3 audit
 

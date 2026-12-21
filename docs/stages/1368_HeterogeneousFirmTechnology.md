@@ -127,3 +127,17 @@ occurrence order).
 
 `witness_two_firm` already applies the cutoff and aggregate decomposition results at the two firm population. The existing NEGATIVE results use the same firm population model. No Lean change was needed.
 Composition OPEN: `cited_heterogeneous_base_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.
+
+## Backfill audit (1365–1369 round)
+
+Witness + NEGATIVE pair already present in formal, so no Lean
+change: `witness_two_firm` applies `active_iff_cutoff` and
+`aggregate_eq_mean_add_reallocation` by name at
+`witnessPopulation`, and `aggregate_not_pinned_by_mean_NEGATIVE`
+/ `most_productive_need_not_be_largest_NEGATIVE` are same-model
+counterexamples at the same two-firm numbers. No separate
+`Witness1368` module. Count checked against formal: 20
+declarations, 20 qualified `#print axioms` lines. Label
+remains PARTIAL, composition of the cited base into the
+headline OPEN as flagged above; not upgraded. Not compiled in
+this round — note-only alignment; CI is the verdict.

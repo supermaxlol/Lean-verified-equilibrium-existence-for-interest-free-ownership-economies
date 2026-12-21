@@ -101,3 +101,20 @@ without error; that this observable list identifies the regime
 (Stage 1313 proves the opposite); any prediction sign (Stages
 1310–1312), parameter region (1314), or data checklist (1315,
 documentation). Any number about a real economy.
+
+## Backfill audit (routine, additions only)
+
+The thematic witness/NEGATIVE pair was already present
+(`observable_witness`, `observable_not_parameter`,
+`share_rationalises`), but no witness applying
+`observable_ranges` by name together with a same-model
+NEGATIVE dropping one named validity hypothesis was explicit.
+Added, additions only, no weakening and no label upgrade
+(still PARTIAL): `observable_ranges_witness_1309` applies
+`observable_ranges` by name at `fibrePoint₁` using the
+validity discharged in `observable_witness`;
+`negative_drop_pledgeable_le_debt_1309` drops the named
+hypothesis `pledgeable_le_debt` by raising `chi` to `2` on
+the same fibre model (debt `4`; land-collateral share is
+`2`, outside `[0, 1]`). Each carries a qualified
+`#print axioms`. Not compiled locally; CI is the verdict.

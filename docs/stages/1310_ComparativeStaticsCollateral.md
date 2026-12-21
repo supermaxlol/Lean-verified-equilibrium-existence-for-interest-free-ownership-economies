@@ -92,9 +92,20 @@ Checking against data stays outside "proved".
 
 ## Risks
 
-Not compiled; CI compiles the integrated library (imports 1295/1309 are
-themselves drafts). Fix-forward spots: `show` defeq through
+Backfill additions not compiled locally; CI compiles the
+integrated library and is the verdict. Fix-forward spots: `show` defeq through
 `observableMap`/`quantitiesAt` structure projections in
 `observable_rate_antitone` and the witness `norm_num`;
 `div_le_div_right` name/form; `div_le_iff₀` in `kink_located`;
 unused-import lint (all three imports cited by qualified name).
+
+## Backfill pair
+
+`witness_strict_on_binding_backfill` applies
+`strict_on_binding` by name at own funds 0, land 1, sought 1,
+shares `1/4 < 1/2`. `negative_strict_on_binding_without_hland_backfill`
+keeps `hχ`, `hbind` and `hpos` at the same numbers with land 0,
+drops only `hland` (`0 < land`), and investment does not
+strictly rise. The existing `static_not_identification`
+NEGATIVE and `collateral_statics_witness` remain as stated;
+label remains PARTIAL, no claim upgraded.

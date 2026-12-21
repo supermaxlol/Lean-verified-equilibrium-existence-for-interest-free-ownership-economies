@@ -173,6 +173,85 @@ theorem foreseen_vote {δ : ι → ℝ} (hδ : ∀ k, -1 < δ k) {π : ι → Sx
     exact this
   · exact median_fixed hfc hw hw0 fun k τ _ => (hfav k τ).1
 
+/-! ## Concrete witness and NEGATIVE for `foreseen_vote`
+
+One holder (`Fin 1`), one state (`Fin 1`), curvature `δ = 0`,
+belief `π = 1`, design incomes `A = 1`, `B = 2` (constant in the
+anticipated mixture `τ`, so all continuity hypotheses hold and the
+designs differ in the believed state). The witness takes vote
+weight `w = 1` and applies `foreseen_vote` by name. The NEGATIVE
+keeps the same holder, state, curvature, belief and incomes, with
+`hdiff` and continuity of the weights retained, but takes
+`w = -1`, dropping the named hypothesis `hw0`; the conclusion
+fails, since for every favourite and every `τ` at least one of the
+two median inequalities reads `-1 ≤ -2`. -/
+
+/-- Non-vacuity witness for `foreseen_vote` on the model above. -/
+theorem foreseen_vote_witness :
+    ∃ fav : Fin 1 → ℝ → ℝ, ∃ τ ∈ Icc (0 : ℝ) 1,
+      (∀ k, fav k τ ∈ Icc (0 : ℝ) 1) ∧
+        ∑ _k : Fin 1, (1 : ℝ)
+          ≤ 2 * ∑ _k ∈ univ.filter (fun k => fav k τ ≤ τ), (1 : ℝ) ∧
+        ∑ _k : Fin 1, (1 : ℝ)
+          ≤ 2 * ∑ _k ∈ univ.filter (fun k => τ ≤ fav k τ), (1 : ℝ) := by
+  obtain ⟨fav, hfav, τ, hτ, h1, h2⟩ := foreseen_vote
+    (δ := fun _ : Fin 1 => (0 : ℝ))
+    (π := fun _ : Fin 1 => fun _ : Fin 1 => (1 : ℝ))
+    (A := fun _ : Fin 1 => fun _ : ℝ => fun _ : Fin 1 => (1 : ℝ))
+    (B := fun _ : Fin 1 => fun _ : ℝ => fun _ : Fin 1 => (2 : ℝ))
+    (w := fun _ : Fin 1 => fun _ : ℝ => (1 : ℝ))
+    (fun k => by norm_num) (fun k s => by norm_num)
+    (fun k s => continuous_const) (fun k s => continuous_const)
+    (fun k τ s => by norm_num) (fun k τ s => by norm_num)
+    (fun k τ => ⟨0, by norm_num, by norm_num⟩)
+    (fun k => continuous_const) (fun k τ => by norm_num)
+  exact ⟨fav, τ, hτ, fun k => (hfav k τ).1, h1, h2⟩
+
+/-- NEGATIVE for `foreseen_vote`: same model as the witness except
+`w = -1`, with `hdiff` and weight continuity retained but the named
+hypothesis `hw0` dropped; no foreseen median design exists. -/
+theorem foreseen_vote_hw0_drop_NEGATIVE :
+    (∀ k : Fin 1, ∀ τ : ℝ, ∃ s : Fin 1,
+        0 < (fun _ : Fin 1 => fun _ : Fin 1 => (1 : ℝ)) k s ∧
+          (fun _ : Fin 1 => fun _ : ℝ => fun _ : Fin 1 => (1 : ℝ)) k τ s
+            ≠ (fun _ : Fin 1 => fun _ : ℝ => fun _ : Fin 1 => (2 : ℝ)) k τ s) ∧
+      (∀ k : Fin 1, Continuous ((fun _ : Fin 1 => fun _ : ℝ => (-1 : ℝ)) k)) ∧
+      ¬ (∀ k : Fin 1, ∀ τ : ℝ,
+          0 ≤ (fun _ : Fin 1 => fun _ : ℝ => (-1 : ℝ)) k τ) ∧
+      ¬ ∃ fav : Fin 1 → ℝ → ℝ,
+          (∀ k τ, fav k τ ∈ Icc (0 : ℝ) 1 ∧ ∀ a ∈ Icc (0 : ℝ) 1,
+              CombinedCycle.VC ((fun _ : Fin 1 => (0 : ℝ)) k)
+                  ((fun _ : Fin 1 => fun _ : Fin 1 => (1 : ℝ)) k)
+                  ((fun _ : Fin 1 => fun _ : ℝ => fun _ : Fin 1 => (1 : ℝ)) k (cl τ))
+                  ((fun _ : Fin 1 => fun _ : ℝ => fun _ : Fin 1 => (2 : ℝ)) k (cl τ)) a
+                ≤ CombinedCycle.VC ((fun _ : Fin 1 => (0 : ℝ)) k)
+                    ((fun _ : Fin 1 => fun _ : Fin 1 => (1 : ℝ)) k)
+                    ((fun _ : Fin 1 => fun _ : ℝ => fun _ : Fin 1 => (1 : ℝ)) k (cl τ))
+                    ((fun _ : Fin 1 => fun _ : ℝ => fun _ : Fin 1 => (2 : ℝ)) k (cl τ))
+                    (fav k τ)) ∧
+            ∃ τ ∈ Icc (0 : ℝ) 1,
+              ∑ k, (fun _ : Fin 1 => fun _ : ℝ => (-1 : ℝ)) k τ
+                ≤ 2 * ∑ k ∈ univ.filter (fun k => fav k τ ≤ τ),
+                    (fun _ : Fin 1 => fun _ : ℝ => (-1 : ℝ)) k τ ∧
+              ∑ k, (fun _ : Fin 1 => fun _ : ℝ => (-1 : ℝ)) k τ
+                ≤ 2 * ∑ k ∈ univ.filter (fun k => τ ≤ fav k τ),
+                    (fun _ : Fin 1 => fun _ : ℝ => (-1 : ℝ)) k τ := by
+  refine ⟨fun k τ => ⟨0, by norm_num, by norm_num⟩,
+    fun k => continuous_const, ?_, ?_⟩
+  · intro hw0
+    have h := hw0 0 0
+    norm_num at h
+  · rintro ⟨fav, _, τ, _, h1, h2⟩
+    rcases le_total (fav 0 τ) τ with hcase | hcase
+    · rw [Finset.filter_true_of_mem (fun k _ => by
+        rw [Subsingleton.elim k 0]; exact hcase)] at h1
+      simp only [Fin.sum_univ_one] at h1
+      norm_num at h1
+    · rw [Finset.filter_true_of_mem (fun k _ => by
+        rw [Subsingleton.elim k 0]; exact hcase)] at h2
+      simp only [Fin.sum_univ_one] at h2
+      norm_num at h2
+
 end BeliefVote
 
 end
@@ -180,3 +259,5 @@ end
 #print axioms BeliefVote.median_fixed
 #print axioms BeliefVote.holder_strict
 #print axioms BeliefVote.foreseen_vote
+#print axioms BeliefVote.foreseen_vote_witness
+#print axioms BeliefVote.foreseen_vote_hw0_drop_NEGATIVE

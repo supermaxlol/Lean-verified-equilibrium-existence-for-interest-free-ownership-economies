@@ -429,6 +429,88 @@ theorem fsaving_optimal [Nonempty Hh] {S S' : Hh → ℝ} {s : Sx} {q : J → �
   SavingChoice.joint_optimal (P.hγ h) (final_pos e h s) (hS' h ▸ e'.kelly h)
     (fun t => ((eco P).hπ h t).le) ((eco P).hπ1 h) hc hv hWv hb
 
+
+/-- Concrete economy for the witness/NEGATIVE pair below: one state, one
+project (`θ = K = ![1]`, `c = ![0]`, payoff `![![2]]`), beliefs `![1]`,
+surplus share `1`, saving rate and bound `1 / 2`, pooling rate `0`. -/
+def fullWitnessEconomy : Economy (Fin 1) (Fin 1) (Fin 1) where
+  θ := ![1]
+  K := ![1]
+  c := ![0]
+  R := ![![2]]
+  π := fun _ => ![1]
+  ς := fun _ => 1
+  β := fun _ => 1 / 2
+  τ := 0
+  b := 1 / 2
+  hθ := fun j => by fin_cases j ; norm_num
+  hK := fun j => by fin_cases j ; norm_num
+  hc := fun j => by fin_cases j ; norm_num
+  hR := fun s j => by fin_cases s ; fin_cases j ; norm_num
+  hcov := fun s => by fin_cases s ; exact ⟨0, by norm_num⟩
+  hpay := fun j => by fin_cases j ; exact ⟨0, by norm_num⟩
+  hπ := fun _ s => by fin_cases s ; norm_num
+  hπ1 := fun _ => by norm_num [Fin.sum_univ_one]
+  hς := fun _ => by norm_num
+  hς1 := by simp
+  hβ := fun _ => by norm_num
+  hβb := fun _ => le_rfl
+  hτ0 := by norm_num
+  hτ1 := by norm_num
+
+/-- Witness for `fstep_exists`: a setup for `fullWitnessEconomy` exists
+by `setup_exists` (payoffs `![![2]]` recover holdings, since state
+wealth is twice the single holding), savings are `![4]`, and
+`fstep_exists` gives a full-cycle step in state `0`. -/
+theorem fstep_exists_witness :
+    ∃ P : Setup (Fin 1) (Fin 1) (Fin 1), P.E = fullWitnessEconomy ∧
+      (∀ h, 0 < (![4] : Fin 1 → ℝ) h) ∧
+      ∃ S' : Fin 1 → ℝ, FStep P (![4] : Fin 1 → ℝ) 0 S' := by
+  have hinj : ∀ x y : Fin 1 → ℝ,
+      (∀ s : Fin 1, W fullWitnessEconomy.R x s = W fullWitnessEconomy.R y s) → x = y := by
+    intro (x : Fin 1 → ℝ) (y : Fin 1 → ℝ)
+      (h : ∀ s : Fin 1, W fullWitnessEconomy.R x s = W fullWitnessEconomy.R y s)
+    funext j
+    have hj : j = 0 := Subsingleton.elim j 0
+    subst hj
+    have h0 : W fullWitnessEconomy.R x 0 = W fullWitnessEconomy.R y 0 := h 0
+    unfold W at h0
+    norm_num [Fin.sum_univ_one, fullWitnessEconomy] at h0
+    linarith
+  obtain ⟨P, hPE, -, -, -, -⟩ := setup_exists fullWitnessEconomy hinj
+  have hS : ∀ h, 0 < (![4] : Fin 1 → ℝ) h :=
+    fun h => by fin_cases h ; norm_num
+  exact ⟨P, hPE, hS, fstep_exists P hS 0⟩
+
+/-- NEGATIVE for `fstep_exists`: the same setup for
+`fullWitnessEconomy`, with the named hypothesis `hS` (positive
+savings) dropped at savings `![-4]`. No full-cycle step exists: its
+equilibrium budget would spend `-4` at positive prices on nonnegative
+holdings. -/
+theorem fstep_exists_NEGATIVE :
+    ∃ P : Setup (Fin 1) (Fin 1) (Fin 1), P.E = fullWitnessEconomy ∧
+      ¬ (∀ h, 0 < (![-4] : Fin 1 → ℝ) h) ∧
+      ¬ ∃ S' : Fin 1 → ℝ, FStep P (![-4] : Fin 1 → ℝ) 0 S' := by
+  have hinj : ∀ x y : Fin 1 → ℝ,
+      (∀ s : Fin 1, W fullWitnessEconomy.R x s = W fullWitnessEconomy.R y s) → x = y := by
+    intro (x : Fin 1 → ℝ) (y : Fin 1 → ℝ)
+      (h : ∀ s : Fin 1, W fullWitnessEconomy.R x s = W fullWitnessEconomy.R y s)
+    funext j
+    have hj : j = 0 := Subsingleton.elim j 0
+    subst hj
+    have h0 : W fullWitnessEconomy.R x 0 = W fullWitnessEconomy.R y 0 := h 0
+    unfold W at h0
+    norm_num [Fin.sum_univ_one, fullWitnessEconomy] at h0
+    linarith
+  obtain ⟨P, hPE, -, -, -, -⟩ := setup_exists fullWitnessEconomy hinj
+  refine ⟨P, hPE, fun h => by have h0 := h 0; norm_num at h0, fun h => ?_⟩
+  obtain ⟨S', q, u, e, -⟩ := h
+  have hbudget := (e.kelly 0).budget
+  simp only [Matrix.cons_val_zero] at hbudget
+  have hnn : 0 ≤ ∑ j, q j * u 0 j :=
+    Finset.sum_nonneg fun j _ => mul_nonneg (e.price_pos j).le ((e.kelly 0).nonneg j)
+  linarith
+
 end FullCycle
 
 end
@@ -446,3 +528,5 @@ end
 #print axioms FullCycle.full_accounts
 #print axioms FullCycle.ftotal_step
 #print axioms FullCycle.fsaving_optimal
+#print axioms FullCycle.fstep_exists_witness
+#print axioms FullCycle.fstep_exists_NEGATIVE

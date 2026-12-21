@@ -90,3 +90,19 @@ histories are complete or truthful, that recognition tracks work done
 (a recognised false job enters `owedAt` exactly as a real one; B1
 `false_job_funds`), or any number about a real economy. Manifest,
 lakefile root and axiom-log entries follow CI confirmation.
+
+
+## Backfill witness/NEGATIVE (not compiled locally)
+
+Check-first found no witness/NEGATIVE pair in the formal module or
+this note. Added `duplicate_event_double_counts_witness` (contract
+party `0` to party `1`, trigger kind `0`, amount `5`; event
+identifier/time/kind `0` listed twice; headline applied by name)
+and `duplicate_event_double_counts_NEGATIVE_dropping_hkind` (same
+contract and event with kind `1`, dropping the named hypothesis
+`hkind : e.kind = c.trigger`; duplicated listing owed `0`, not
+twice `5`), with qualified `#print axioms` for both. Declaration
+count corrected to 16 (14 before: 1 structure, 5 definitions,
+8 theorems; +2 theorems = 10 theorems). Status remains PARTIAL;
+no label upgrade. These additions were not compiled locally; CI
+is the verdict.

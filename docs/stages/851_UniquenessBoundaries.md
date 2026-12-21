@@ -1,8 +1,8 @@
 # Stage 851 — UniquenessBoundaries (sharp multi-state step bound, multi-state antitone forward fixed points, and non-CRRA overlap uniqueness)
 
-Status: PROVED
+Status: PROVED (the formal header carries no explicit status label — mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded)
 
-File: [`formal/UniquenessBoundaries.lean`](../../formal/UniquenessBoundaries.lean) (7 audited declarations; imports StepMultiState, ForwardUnique, LogPlusOverlap). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, standard axioms only, no sorryAx)
+File: [`formal/UniquenessBoundaries.lean`](../../formal/UniquenessBoundaries.lean) (8 audited declarations; imports StepMultiState, ForwardUnique, LogPlusOverlap). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
 
 ## Why this stage
 
@@ -38,3 +38,7 @@ Closes three uniqueness boundaries left open in `docs/ROADMAP.md` after Stages 7
 
 - Uniqueness of `LogPlusOverlap` when `w ↦ w · g_h'(w)` decreases (`RRA > 1`).
 - Uniqueness of individual unit holdings across redundant issues (already known to fail by Stage 483).
+
+## Witness and NEGATIVE (backfill)
+
+Concrete NEGATIVEs were already present in the formal file (`multi_state_bound_sharp`, the sharpness counterexample for Stage 836's bound, and `anti_multi_not_unique`, the boundary-equality counterexample dropping the strictness in `hsub` of `fixed_unique_anti_multi`) and there is no separate `Witness851` module, but no concrete witness applying a headline theorem was present, so the missing witness was added. `multi_state_bound_sharp_witness` applies `multi_state_bound_sharp` by name at `γ = 1` and slope bound `k = 3 / 2` (strictly inside the one-state uniqueness region `k < 1 + γ = 2`), exporting the full conclusion: a two-state distribution `π`, income `y > 0`, and positive ratio profile `r` with slope bound `3 / 2` admitting two distinct strictly positive step equilibria `A₁ = 1 < 2 = A₂`.

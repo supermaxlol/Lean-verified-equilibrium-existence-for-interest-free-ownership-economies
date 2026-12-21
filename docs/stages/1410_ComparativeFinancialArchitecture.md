@@ -79,15 +79,18 @@ attribution of any gap to an architecture.
 
 ## NEGATIVE
 
-- `unmatched_baseline_NEGATIVE`: debt baseline 1800 vs
-  common 2000 ⇒ residual −200, outside tolerance 25 by 175.
-- `mixed_weight_outside_unit_NEGATIVE`: weight 6/5, mix of
-  1000 and 950 = 1010, above both sides; not a convex mix.
-- `claims_beyond_cover_NEGATIVE`: claims 950 vs assets 800
-  + reserves 50 = 850 ⇒ surplus −100, shortfall 100.
-- `output_gain_with_loss_tradeoff_NEGATIVE`: ownership
-  output 1000 > debt 950 by 50, ownership loss 150 > debt
-  120 by 30; trade-off, not dominance.
+- `unmatched_baseline_NEGATIVE`: same witness record, debt
+  baseline 1800 ⇒ matching hypothesis fails, residual −200,
+  equal-baselines leg fails.
+- `mixed_weight_outside_unit_NEGATIVE`: same record, mixed
+  weight 6/5 ⇒ zero-residual hypothesis fails, residual −30,
+  mixed-is-the-mix leg fails.
+- `claims_beyond_cover_NEGATIVE`: same record, ownership
+  claims 950 vs assets 800 + reserves 100 ⇒ cover hypothesis
+  fails, surplus −50, non-negative surplus leg fails.
+- `output_gain_with_loss_tradeoff_NEGATIVE`: same record,
+  ownership loss 150 > debt 120 ⇒ loss criterion fails, loss
+  reduction −30, positive reduction leg fails.
 
 ## Witness (concrete)
 
@@ -146,7 +149,7 @@ on `|residual|` in unmatched NEGATIVE; tuple indices in
 joint/headline projections; import weight of
 `ConstitutionComparison`; `norm_num` on `|residual|`
 NEGATIVE conjuncts; `noncomputable section` placement.
-Audit: 1005 lines, 34 declarations, 34 qualified
+Audit: 1077 lines, 35 declarations, 35 qualified
 `#print axioms` in declaration order, fields one per line,
 clean token audit (no sorry/admit, no lambda, no tool
 mentions).
@@ -159,4 +162,6 @@ mentions).
   record. Evaluating a definition at numbers does not
   count as this witness.
 - Label stays PARTIAL. OPEN gaps stay as stated above.
+- Changed: all four NEGATIVEs. Old arithmetic legs. New same record forms. One named criterion fails in each. The matching conclusion leg fails.
+- Not compiled in this round: no local compile verdict; CI is the verdict.
 Composition OPEN: `cited_architecture_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.

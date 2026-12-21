@@ -25,6 +25,12 @@ output at `D ≥ 0`. Compute sells at `p`. Unit cost is `c = Σ q k a k`.
 * `nonbinding_no_return` (NEGATIVE): adding `ε > 0` to an input `k0` while another input `j`
   binds leaves the largest feasible output at `X j / a j` and costs `q k0 ε`. A non-binding
   input has zero marginal product.
+* `joint_optimal_witness`: `joint_optimal` applied by name at requirements `a = (1, 2)`,
+  prices `q = (1, 1)` (unit cost `3`), `p = 5`, `D = 2`, plan `Q = 1`, `X = (1, 2)`;
+  profits are `2` against the optimal `4`.
+* `joint_optimal_NEGATIVE_dropping_hc` (NEGATIVE): the same model at `p = 2`, dropping
+  only the named hypothesis `hc : unitCost q a ≤ p`; the plan earns `-1` against the
+  proportional plan's `-2`, so the optimality conclusion fails.
 * `long_run_price`: with these unit costs the market price is `c` and output is `M / c`
   (Stage 1133). At the optimum every input binds, so no input earns Stage 1135's bottleneck
   rent in the long run.
@@ -33,7 +39,7 @@ output at `D ≥ 0`. Compute sells at `p`. Unit cost is `c = Σ q k a k`.
 Stage 1134 (energy at its unit cost), Stage 1135 (`slack_free`, `unique_bottleneck`),
 Stage 205 (the `min` technology).
 
-**Status: PROVED. Stated minimum technology, given input prices and demand cap. No bottleneck rent result is proved.
+**Status: PROVED.** Stated minimum technology, given input prices and demand cap. No bottleneck rent result is proved.
 prices are the inputs' holding costs.
 
 **Not claimed.** Substitution between inputs. Any number about real data centres.
@@ -124,6 +130,79 @@ theorem long_run_price {M p Q : ℝ} (hc : 0 < unitCost q a) (hM : 0 < M) :
       p = unitCost q a ∧ Q = M / unitCost q a :=
   ComputeDemandClearing.long_run_iff hc hM
 
+/-- **Non-vacuity witness for `joint_optimal`.** Requirements `a = (1, 2)`,
+input prices `q = (1, 1)`, so unit cost is `3`; compute price `p = 5`, demand
+cap `D = 2`, and the feasible plan `Q = 1`, `X = (1, 2)` earns profit `2`
+against the proportional plan's `4`. -/
+theorem joint_optimal_witness :
+    (∀ k : Fin 2, 0 ≤ (fun _ : Fin 2 => (1 : ℝ)) k) ∧
+      unitCost (fun _ : Fin 2 => (1 : ℝ)) (fun k : Fin 2 => if k = 0 then (1 : ℝ) else 2) ≤ 5 ∧
+      Feasible (fun k : Fin 2 => if k = 0 then (1 : ℝ) else 2) 1 (fun k : Fin 2 => if k = 0 then (1 : ℝ) else 2) ∧
+      (1 : ℝ) ≤ 2 ∧
+      profit 5 (fun _ : Fin 2 => (1 : ℝ)) 1 (fun k : Fin 2 => if k = 0 then (1 : ℝ) else 2) ≤
+        profit 5 (fun _ : Fin 2 => (1 : ℝ)) 2
+          (fun k : Fin 2 => (fun k : Fin 2 => if k = 0 then (1 : ℝ) else 2) k * 2) ∧
+      profit 5 (fun _ : Fin 2 => (1 : ℝ)) 1 (fun k : Fin 2 => if k = 0 then (1 : ℝ) else 2) = 2 ∧
+      profit 5 (fun _ : Fin 2 => (1 : ℝ)) 2
+          (fun k : Fin 2 => (fun k : Fin 2 => if k = 0 then (1 : ℝ) else 2) k * 2) = 4 := by
+  have hq : ∀ k : Fin 2, 0 ≤ (fun _ : Fin 2 => (1 : ℝ)) k := fun _ => by norm_num
+  have hc : unitCost (fun _ : Fin 2 => (1 : ℝ)) (fun k : Fin 2 => if k = 0 then (1 : ℝ) else 2) ≤ 5 := by
+    unfold unitCost
+    rw [Fin.sum_univ_two]
+    norm_num
+  have hF : Feasible (fun k : Fin 2 => if k = 0 then (1 : ℝ) else 2) 1 (fun k : Fin 2 => if k = 0 then (1 : ℝ) else 2) := by
+    unfold Feasible
+    intro k
+    fin_cases k
+    · norm_num
+    · norm_num
+  have h := joint_optimal hq hc hF (show (1 : ℝ) ≤ 2 by norm_num)
+  refine ⟨hq, hc, hF, by norm_num, h, ?_, ?_⟩
+  · unfold profit
+    rw [Fin.sum_univ_two]
+    norm_num
+  · unfold profit
+    rw [Fin.sum_univ_two]
+    norm_num
+
+/-- **NEGATIVE: `joint_optimal` needs unit cost at most price.** The same
+model as `joint_optimal_witness`, except the compute price is `p = 2`, below
+unit cost `3`. Only the named hypothesis `hc : unitCost q a ≤ p` fails; prices
+are nonnegative, the plan is feasible and `Q ≤ D` still hold. The plan earns
+`-1` against the proportional plan's `-2`, so the optimality conclusion
+fails. -/
+theorem joint_optimal_NEGATIVE_dropping_hc :
+    (∀ k : Fin 2, 0 ≤ (fun _ : Fin 2 => (1 : ℝ)) k) ∧
+      ¬ unitCost (fun _ : Fin 2 => (1 : ℝ)) (fun k : Fin 2 => if k = 0 then (1 : ℝ) else 2) ≤ 2 ∧
+      Feasible (fun k : Fin 2 => if k = 0 then (1 : ℝ) else 2) 1 (fun k : Fin 2 => if k = 0 then (1 : ℝ) else 2) ∧
+      (1 : ℝ) ≤ 2 ∧
+      ¬ profit 2 (fun _ : Fin 2 => (1 : ℝ)) 1 (fun k : Fin 2 => if k = 0 then (1 : ℝ) else 2) ≤
+        profit 2 (fun _ : Fin 2 => (1 : ℝ)) 2
+          (fun k : Fin 2 => (fun k : Fin 2 => if k = 0 then (1 : ℝ) else 2) k * 2) := by
+  have hq : ∀ k : Fin 2, 0 ≤ (fun _ : Fin 2 => (1 : ℝ)) k := fun _ => by norm_num
+  have hc : ¬ unitCost (fun _ : Fin 2 => (1 : ℝ)) (fun k : Fin 2 => if k = 0 then (1 : ℝ) else 2) ≤ 2 := by
+    unfold unitCost
+    rw [Fin.sum_univ_two]
+    norm_num
+  have hF : Feasible (fun k : Fin 2 => if k = 0 then (1 : ℝ) else 2) 1 (fun k : Fin 2 => if k = 0 then (1 : ℝ) else 2) := by
+    unfold Feasible
+    intro k
+    fin_cases k
+    · norm_num
+    · norm_num
+  have hp1 : profit 2 (fun _ : Fin 2 => (1 : ℝ)) 1 (fun k : Fin 2 => if k = 0 then (1 : ℝ) else 2) = -1 := by
+    unfold profit
+    rw [Fin.sum_univ_two]
+    norm_num
+  have hp2 : profit 2 (fun _ : Fin 2 => (1 : ℝ)) 2
+      (fun k : Fin 2 => (fun k : Fin 2 => if k = 0 then (1 : ℝ) else 2) k * 2) = -2 := by
+    unfold profit
+    rw [Fin.sum_univ_two]
+    norm_num
+  refine ⟨hq, hc, hF, by norm_num, ?_⟩
+  rw [hp1, hp2]
+  norm_num
+
 end JointComputeFactorChoice
 
 #print axioms JointComputeFactorChoice.cost_bound
@@ -132,3 +211,5 @@ end JointComputeFactorChoice
 #print axioms JointComputeFactorChoice.no_production
 #print axioms JointComputeFactorChoice.nonbinding_no_return
 #print axioms JointComputeFactorChoice.long_run_price
+#print axioms JointComputeFactorChoice.joint_optimal_witness
+#print axioms JointComputeFactorChoice.joint_optimal_NEGATIVE_dropping_hc

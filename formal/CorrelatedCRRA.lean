@@ -273,6 +273,101 @@ theorem aggregate_discount {pr : S → ℝ} {W e m : ℝ} {X : J → S → ℝ} 
     linarith
   exact lt_of_mul_lt_mul_right this hEg.le
 
+/-! ## Concrete witness and NEGATIVE
+
+Two states with probabilities `![1/4, 3/4]`, one project paying
+`![(0 : ℝ), 3]` (joint failure in state `0`), wealth `W = 28/19` and
+`e = -1`. The NEGATIVE keeps the same probabilities, wealth and `e`
+but the project pays `2` in both states, dropping the named
+hypothesis `h0 : D X s0 = 0` of `root_exists`. -/
+
+/-- Non-vacuity witness. Every hypothesis of `root_exists` holds for
+the concrete model, and `root_exists`, `sum_price`, `optimal`,
+`price_cov` and `aggregate_discount` are all applied by name at the
+root it gives. -/
+theorem root_exists_witness :
+    ∃ m ∈ Set.Ioo (0 : ℝ) (28 / 19),
+      psi (![1 / 4, 3 / 4] : Fin 2 → ℝ) (28 / 19) ((fun _ s => ![(0 : ℝ), 3] s) : Fin 1 → Fin 2 → ℝ) (-1) m = 0 ∧
+      (∑ j : Fin 1, priceC (![1 / 4, 3 / 4] : Fin 2 → ℝ) ((fun _ s => ![(0 : ℝ), 3] s) : Fin 1 → Fin 2 → ℝ) (-1) m j
+        = 28 / 19 - m) ∧
+      UC (![1 / 4, 3 / 4] : Fin 2 → ℝ) (28 / 19)
+          (priceC (![1 / 4, 3 / 4] : Fin 2 → ℝ) ((fun _ s => ![(0 : ℝ), 3] s) : Fin 1 → Fin 2 → ℝ) (-1) m)
+          ((fun _ s => ![(0 : ℝ), 3] s) : Fin 1 → Fin 2 → ℝ) (-1) (fun _ => 0)
+        ≤ UC (![1 / 4, 3 / 4] : Fin 2 → ℝ) (28 / 19)
+          (priceC (![1 / 4, 3 / 4] : Fin 2 → ℝ) ((fun _ s => ![(0 : ℝ), 3] s) : Fin 1 → Fin 2 → ℝ) (-1) m)
+          ((fun _ s => ![(0 : ℝ), 3] s) : Fin 1 → Fin 2 → ℝ) (-1) (fun _ => 1) ∧
+      priceC (![1 / 4, 3 / 4] : Fin 2 → ℝ) ((fun _ s => ![(0 : ℝ), 3] s) : Fin 1 → Fin 2 → ℝ) (-1) m 0
+        = (∑ s : Fin 2, (![1 / 4, 3 / 4] : Fin 2 → ℝ) s * ((fun _ s => ![(0 : ℝ), 3] s) : Fin 1 → Fin 2 → ℝ) 0 s)
+          + ((∑ s : Fin 2, (![1 / 4, 3 / 4] : Fin 2 → ℝ) s
+              * (((fun _ s => ![(0 : ℝ), 3] s) : Fin 1 → Fin 2 → ℝ) 0 s
+                * g ((fun _ s => ![(0 : ℝ), 3] s) : Fin 1 → Fin 2 → ℝ) (-1) m s))
+            - (∑ s : Fin 2, (![1 / 4, 3 / 4] : Fin 2 → ℝ) s * ((fun _ s => ![(0 : ℝ), 3] s) : Fin 1 → Fin 2 → ℝ) 0 s)
+              * ∑ s : Fin 2, (![1 / 4, 3 / 4] : Fin 2 → ℝ) s
+                * g ((fun _ s => ![(0 : ℝ), 3] s) : Fin 1 → Fin 2 → ℝ) (-1) m s)
+            / ∑ s : Fin 2, (![1 / 4, 3 / 4] : Fin 2 → ℝ) s
+              * g ((fun _ s => ![(0 : ℝ), 3] s) : Fin 1 → Fin 2 → ℝ) (-1) m s ∧
+      (∑ j : Fin 1, priceC (![1 / 4, 3 / 4] : Fin 2 → ℝ) ((fun _ s => ![(0 : ℝ), 3] s) : Fin 1 → Fin 2 → ℝ) (-1) m j)
+        < ∑ s : Fin 2, (![1 / 4, 3 / 4] : Fin 2 → ℝ) s * D ((fun _ s => ![(0 : ℝ), 3] s) : Fin 1 → Fin 2 → ℝ) s := by
+  have hp : ∀ s : Fin 2, (0 : ℝ) ≤ (![1 / 4, 3 / 4] : Fin 2 → ℝ) s := fun s => by
+    fin_cases s <;> norm_num
+  have hp1 : ∑ s : Fin 2, (![1 / 4, 3 / 4] : Fin 2 → ℝ) s = 1 := by
+    simp [Fin.sum_univ_two]; norm_num
+  have hX : ∀ (j : Fin 1) (s : Fin 2), (0 : ℝ) ≤ ((fun _ s => ![(0 : ℝ), 3] s) : Fin 1 → Fin 2 → ℝ) j s :=
+    fun j s => by fin_cases s <;> norm_num
+  have h0 : D ((fun _ s => ![(0 : ℝ), 3] s) : Fin 1 → Fin 2 → ℝ) (0 : Fin 2) = 0 := by
+    simp [D]
+  have h1 : (0 : ℝ) < D ((fun _ s => ![(0 : ℝ), 3] s) : Fin 1 → Fin 2 → ℝ) (1 : Fin 2) := by
+    norm_num [D]
+  obtain ⟨m, hm, hr⟩ := root_exists (S := Fin 2) (J := Fin 1) (W := 28 / 19) (e := -1) hp hp1
+    (by norm_num) hX (by norm_num) (by norm_num)
+    (s0 := 0) (by norm_num) h0 (s1 := 1) (by norm_num) h1
+  have hc : ∀ s : Fin 2, (0 : ℝ) < m + D ((fun _ s => ![(0 : ℝ), 3] s) : Fin 1 → Fin 2 → ℝ) s := fun s => by
+    have := D_nonneg hX s
+    linarith [hm.1]
+  refine ⟨m, hm, hr, sum_price hp hc (s0 := 0) (by norm_num) hr,
+    optimal hp (by norm_num) (by norm_num) hc (s0 := 0) (by norm_num) hr
+      (a := fun _ => 0) (fun s => by
+        unfold wealth; simp),
+    price_cov hp hp1 hc (s0 := 0) (by norm_num) 0,
+    aggregate_discount hp hp1 hX (by norm_num) hm.1 (s0 := 0) (by norm_num)
+      h0 (s1 := 1) (by norm_num) h1 hr⟩
+
+/-- NEGATIVE. The same probabilities, wealth and `e = -1`, but the
+project pays `2` in both states, dropping the named hypothesis
+`h0 : D X s0 = 0` of `root_exists`; the probability, wealth, payoff,
+`he1`, `he0` and positive-payoff hypotheses are retained. The
+clearing function is `(m + 10 / 19) * (m + 2) ^ (-2 : ℝ) > 0` on
+`(0, 28 / 19)`, so no clearing cash level exists there. -/
+theorem root_exists_h0_drop_NEGATIVE :
+    (∀ s : Fin 2, (0 : ℝ) ≤ (![1 / 4, 3 / 4] : Fin 2 → ℝ) s) ∧
+      (∑ s : Fin 2, (![1 / 4, 3 / 4] : Fin 2 → ℝ) s = 1) ∧
+      (0 : ℝ) < 28 / 19 ∧
+      (∀ (j : Fin 1) (s : Fin 2), (0 : ℝ) ≤ ((fun _ _ => (2 : ℝ)) : Fin 1 → Fin 2 → ℝ) j s) ∧
+      (-1 : ℝ) < 1 ∧ (-1 : ℝ) ≠ 0 ∧
+      (0 : ℝ) < (![1 / 4, 3 / 4] : Fin 2 → ℝ) (0 : Fin 2) ∧
+      (0 : ℝ) < (![1 / 4, 3 / 4] : Fin 2 → ℝ) (1 : Fin 2) ∧
+      (0 : ℝ) < D ((fun _ _ => (2 : ℝ)) : Fin 1 → Fin 2 → ℝ) (1 : Fin 2) ∧
+      ¬ D ((fun _ _ => (2 : ℝ)) : Fin 1 → Fin 2 → ℝ) (0 : Fin 2) = 0 ∧
+      ¬ ∃ m ∈ Set.Ioo (0 : ℝ) (28 / 19),
+        psi (![1 / 4, 3 / 4] : Fin 2 → ℝ) (28 / 19) ((fun _ _ => (2 : ℝ)) : Fin 1 → Fin 2 → ℝ) (-1) m = 0 := by
+  refine ⟨fun s => by fin_cases s <;> norm_num,
+    by simp [Fin.sum_univ_two]; norm_num, by norm_num,
+    fun j s => by norm_num, by norm_num, by norm_num, by norm_num,
+    by norm_num, by norm_num [D],
+    by norm_num [D], ?_⟩
+  rintro ⟨m, hm, hr⟩
+  have hpsi : psi (![1 / 4, 3 / 4] : Fin 2 → ℝ) (28 / 19) ((fun _ _ => (2 : ℝ)) : Fin 1 → Fin 2 → ℝ) (-1) m
+      = (m + 10 / 19) * (m + 2) ^ (-2 : ℝ) := by
+    unfold psi g D
+    simp only [Fin.sum_univ_two, Fin.sum_univ_one, Matrix.cons_val_zero,
+      Matrix.cons_val_one, show (-1 : ℝ) - 1 = -2 by norm_num]
+    ring
+  rw [hpsi] at hr
+  have hpos : (0 : ℝ) < (m + 10 / 19) * (m + 2) ^ (-2 : ℝ) :=
+    mul_pos (by linarith [hm.1])
+      (Real.rpow_pos_of_pos (by linarith [hm.1]) _)
+  linarith
+
 end CorrelatedCRRA
 
 end
@@ -282,3 +377,5 @@ end
 #print axioms CorrelatedCRRA.optimal
 #print axioms CorrelatedCRRA.price_cov
 #print axioms CorrelatedCRRA.aggregate_discount
+#print axioms CorrelatedCRRA.root_exists_witness
+#print axioms CorrelatedCRRA.root_exists_h0_drop_NEGATIVE

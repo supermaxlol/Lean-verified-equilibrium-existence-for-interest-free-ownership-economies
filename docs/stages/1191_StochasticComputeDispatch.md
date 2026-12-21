@@ -104,6 +104,21 @@ degenerate-kernel regression to Stage 1154.
   same served quantity, cost and optimality (Stage 1154
   `ties_not_pinned`). Shocks do not pin what cost minimisation
   leaves free.
+- `headline_witness` (backfill witness, not compiled in this round,
+  no CI verdict in evidence): `dispatch_optimal_statewise` applied
+  by name in the two-operator, two-state model of
+  `expected_dispatch_not_feasible_dispatch` against the fixed
+  dispatch `(5, 5)`; statewise optimality and strict mean optimality
+  under the uniform law (`10 < 50`).
+- `hyD_drop_NEGATIVE` (backfill NEGATIVE, not compiled in this
+  round, no CI verdict in evidence): same model, `dispatchS`
+  retained, dropping the named hypothesis `hyD` (comparison dispatch
+  serves the same quantity) at the zero dispatch; the statewise
+  optimality leg fails. Third NEGATIVE in the module, after
+  `expected_dispatch_not_feasible_dispatch` and
+  `ties_unpinned_statewise`. Label remains **PARTIAL**, aligned with
+  the formal header; manifest/axiom-log counts follow CI
+  confirmation.
 
 ## Design corrections and honest restrictions
 

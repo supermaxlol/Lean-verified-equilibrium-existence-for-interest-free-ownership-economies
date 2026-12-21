@@ -124,6 +124,52 @@ theorem a3_face [Nonempty Hh] {θ K c : J → ℝ} (hθ : ∀ j, 0 < θ j) (hK :
     exact this
   exact negishi_budget (hqeq h) (hu.1.1 h) hphi
 
+/-- Witness: one household (`Hh = Unit`), savings `S = 1`, top weight
+`wb = 2` and constant spending share `Φ = 1 / 2`, so the top-face
+condition holds with equality. `weights_face` applied by name gives a
+weight profile with `w * Φ = S`, and `floor_face` applied by name
+recovers the face inequality from the uniform floor `phimin = 1 / 2`. -/
+theorem weights_face_witness :
+    (∃ w ∈ fbox (fun _ : Unit => (1 : ℝ)) (fun _ : Unit => (2 : ℝ)),
+      ∀ h : Unit, w h * (fun (_ : Unit) (_ : Unit → ℝ) => (1 / 2 : ℝ)) h w =
+        (fun _ : Unit => (1 : ℝ)) h) ∧
+    (1 : ℝ) ≤ (1 : ℝ) / (1 / 2) * (1 / 2) := by
+  refine ⟨weights_face (Hh := Unit) (S := fun _ : Unit => (1 : ℝ))
+      (wb := fun _ : Unit => (2 : ℝ))
+      (Φ := fun (_ : Unit) (_ : Unit → ℝ) => (1 / 2 : ℝ))
+      (fun _ : Unit => one_pos) (fun _ : Unit => by norm_num)
+      (fun _ : Unit => continuousOn_const)
+      (fun (_ : Unit) (_ : Unit → ℝ) _ => by norm_num)
+      (fun (_ : Unit) (_ : Unit → ℝ) _ _ => by norm_num),
+    floor_face (Hh := Unit) (S := fun _ : Unit => (1 : ℝ))
+      (phimin := (1 / 2 : ℝ))
+      (Φ := fun (_ : Unit) (_ : Unit → ℝ) => (1 / 2 : ℝ))
+      (fun _ : Unit => one_pos) (by norm_num)
+      (fun (_ : Unit) (_ : Unit → ℝ) => le_refl (1 / 2 : ℝ))
+      () (fun _ : Unit => (1 : ℝ))⟩
+
+/-- NEGATIVE: dropping the named hypothesis `hface` of `weights_face`
+in the same one-household model (`S = 1`, `wb = 2`, continuity and
+`Φ ≤ 1` retained) but with `Φ = 0`: the face condition
+`1 ≤ 2 * 0` fails and no weight profile satisfies `w * Φ = S`. -/
+theorem weights_without_face_NEGATIVE :
+    (∀ h : Unit, ContinuousOn ((fun (_ : Unit) (_ : Unit → ℝ) => (0 : ℝ)) h)
+      (fbox (fun _ : Unit => (1 : ℝ)) (fun _ : Unit => (2 : ℝ)))) ∧
+    (∀ h : Unit, ∀ w ∈ fbox (fun _ : Unit => (1 : ℝ))
+        (fun _ : Unit => (2 : ℝ)),
+      (fun (_ : Unit) (_ : Unit → ℝ) => (0 : ℝ)) h w ≤ 1) ∧
+    ¬ ∃ w ∈ fbox (fun _ : Unit => (1 : ℝ)) (fun _ : Unit => (2 : ℝ)),
+      ∀ h : Unit, w h * (fun (_ : Unit) (_ : Unit → ℝ) => (0 : ℝ)) h w =
+        (fun _ : Unit => (1 : ℝ)) h := by
+  refine ⟨fun _ : Unit => continuousOn_const,
+    fun (_ : Unit) (_ : Unit → ℝ) _ => by norm_num, ?_⟩
+  rintro ⟨w, -, hw⟩
+  have h := hw ()
+  simp at h
+
+#print axioms NegishiFace.weights_face_witness
+#print axioms NegishiFace.weights_without_face_NEGATIVE
+
 end NegishiFace
 
 end

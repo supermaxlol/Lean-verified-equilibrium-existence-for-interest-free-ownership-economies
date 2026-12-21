@@ -41,7 +41,7 @@ any stage's transition can be recorded and replayed under them.
   (recompute and compare exactly).
   `replayCheck_eq_true_iff`: the check passes exactly when the
   recorded trace is the recomputed one.
-  `recorded_run_replays`: replaying the recorded specification
+  `recorded_run_replay_projection`: replaying the recorded specification
   reproduces the recorded trace.
 - `economyStep`: concrete transition. Capital grows and
   depreciates in basis points, loses the active shock; reserves
@@ -54,7 +54,7 @@ any stage's transition can be recorded and replayed under them.
 Version 2.3.0, growth 2000 bps, depreciation 1000 bps, reserve
 share 1000 bps, shock 1100 at period 1 for one period, seed 42,
 horizon 3, initial capital 10000, reserves 1000.
-`experiment_witness`: trace capital 10000, 11000, 11000, 12100
+`replay_specification_witness`: trace capital 10000, 11000, 11000, 12100
 with reserves 1000, 2042, 3184, 4326. Net growth
 adds 1000 in period 0, the shock exactly offsets the net gain
 in period 1, the seed draw adds 42 to reserves each period.
@@ -96,10 +96,11 @@ through the interface.
 
 ## Verification
 
-Standalone compile with `lean` (no imports): clean, no errors
-or warnings. Axiom audit: every declaration axiom-free except
+Standalone compile with `lean` (no imports), before the
+Priority 1 and 3 appended pair: clean, no errors
+or warnings. Axiom audit at that point: every declaration axiom-free except
 `spec_ext`, `replayCheck_eq_true_iff` and
-`recorded_run_replays`, which depend on `propext` only. No
+`recorded_run_replay_projection`, which depend on `propext` only. No
 `sorry`, no lambda character, qualified `#print axioms` after
 every declaration.
 
@@ -120,7 +121,7 @@ specification is proved; truth of the specification is not.
 
 ## Priority 1 and 3 audit
 
-`recorded_run_replays_witness` now applies `recorded_run_replays` to the recorded witness run. `wrong_trace_not_replay_NEGATIVE` alters one recorded state in the same specification. The check then fails. The harness itself stays outside Lean. The stage stays PARTIAL.
+`recorded_run_replays_witness` now applies `recorded_run_replay_projection` to the recorded witness run. `wrong_trace_not_replay_NEGATIVE` alters one recorded state in the same specification. The check then fails. The harness itself stays outside Lean. The stage stays PARTIAL. Declaration count is 29, with 29 qualified `#print axioms` lines. The appended pair was not compiled in this backfill round; CI is the compiler verdict, and no simulation number is proved as a claim about a real economy.
 
 ## Priority 2 hollow headline audit
 

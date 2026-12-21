@@ -530,6 +530,51 @@ theorem ledger_evidence_cost_composition {P K : Type*}
   unfold ComputeFirmBudgetPath.Budget.net
   dsimp only
 
+/-- Concrete witness for `perfect_evidence_not_free`: false-accept and
+false-reject scales `1 / 2`, zero evidence cost at every quality,
+price `1`, true claim mass `10`, at quality `1 / 2`. All five
+hypotheses are checked and the headline is applied by name. -/
+theorem perfect_evidence_not_free_witness :
+    0 < (⟨1 / 2, 1 / 2, fun _ => 0, 1, 10⟩ : EvidenceChoice).a ∧ 0 < (⟨1 / 2, 1 / 2, fun _ => 0, 1, 10⟩ : EvidenceChoice).b ∧ 0 < (⟨1 / 2, 1 / 2, fun _ => 0, 1, 10⟩ : EvidenceChoice).m ∧ (1 / 2 : ℝ) < 1 ∧
+      (⟨1 / 2, 1 / 2, fun _ => 0, 1, 10⟩ : EvidenceChoice).cost (1 / 2) ≤ (⟨1 / 2, 1 / 2, fun _ => 0, 1, 10⟩ : EvidenceChoice).cost 1 ∧
+      (EvidenceMechanism.al (⟨1 / 2, 1 / 2, fun _ => 0, 1, 10⟩ : EvidenceChoice).a (1 / 2) = 0 ↔ (1 / 2 : ℝ) = 1) ∧
+        (EvidenceMechanism.be (⟨1 / 2, 1 / 2, fun _ => 0, 1, 10⟩ : EvidenceChoice).b (1 / 2) = 0 ↔ (1 / 2 : ℝ) = 0) ∧
+        ¬ (EvidenceMechanism.al (⟨1 / 2, 1 / 2, fun _ => 0, 1, 10⟩ : EvidenceChoice).a (1 / 2) = 0
+          ∧ EvidenceMechanism.be (⟨1 / 2, 1 / 2, fun _ => 0, 1, 10⟩ : EvidenceChoice).b (1 / 2) = 0) ∧
+        EvidenceMechanism.al (⟨1 / 2, 1 / 2, fun _ => 0, 1, 10⟩ : EvidenceChoice).a 1 = 0 ∧
+        EvidenceMechanism.be (⟨1 / 2, 1 / 2, fun _ => 0, 1, 10⟩ : EvidenceChoice).b 1 = (⟨1 / 2, 1 / 2, fun _ => 0, 1, 10⟩ : EvidenceChoice).b ∧
+        netEvidenceValue (⟨1 / 2, 1 / 2, fun _ => 0, 1, 10⟩ : EvidenceChoice) 1 < netEvidenceValue (⟨1 / 2, 1 / 2, fun _ => 0, 1, 10⟩ : EvidenceChoice) (1 / 2) := by
+  refine ⟨by show (0 : ℝ) < 1 / 2; norm_num,
+    by show (0 : ℝ) < 1 / 2; norm_num,
+    by show (0 : ℝ) < 10; norm_num, by norm_num, le_refl 0, ?_⟩
+  exact perfect_evidence_not_free _ (σq := 1 / 2)
+    (by show (0 : ℝ) < 1 / 2; norm_num)
+    (by show (0 : ℝ) < 1 / 2; norm_num)
+    (by show (0 : ℝ) < 10; norm_num) (by norm_num) (le_refl 0)
+
+/-- NEGATIVE for `perfect_evidence_not_free`, dropping the named
+hypothesis `hm : 0 < e.m` in the same evidence choice with true
+claim mass lowered from `10` to `0`: `ha`, `hb`, `hσ` and `hcost`
+still hold, but net evidence value is `0` at both quality `1` and
+quality `1 / 2`, so the strict net-value leg fails. -/
+theorem perfect_evidence_not_free_NEGATIVE_dropping_hm :
+    0 < (⟨1 / 2, 1 / 2, fun _ => 0, 1, 0⟩ : EvidenceChoice).a ∧ 0 < (⟨1 / 2, 1 / 2, fun _ => 0, 1, 0⟩ : EvidenceChoice).b ∧ ¬ (0 < (⟨1 / 2, 1 / 2, fun _ => 0, 1, 0⟩ : EvidenceChoice).m) ∧ (1 / 2 : ℝ) < 1 ∧
+      (⟨1 / 2, 1 / 2, fun _ => 0, 1, 0⟩ : EvidenceChoice).cost (1 / 2) ≤ (⟨1 / 2, 1 / 2, fun _ => 0, 1, 0⟩ : EvidenceChoice).cost 1 ∧
+      ¬ ((EvidenceMechanism.al (⟨1 / 2, 1 / 2, fun _ => 0, 1, 0⟩ : EvidenceChoice).a (1 / 2) = 0 ↔ (1 / 2 : ℝ) = 1) ∧
+        (EvidenceMechanism.be (⟨1 / 2, 1 / 2, fun _ => 0, 1, 0⟩ : EvidenceChoice).b (1 / 2) = 0 ↔ (1 / 2 : ℝ) = 0) ∧
+        ¬ (EvidenceMechanism.al (⟨1 / 2, 1 / 2, fun _ => 0, 1, 0⟩ : EvidenceChoice).a (1 / 2) = 0
+          ∧ EvidenceMechanism.be (⟨1 / 2, 1 / 2, fun _ => 0, 1, 0⟩ : EvidenceChoice).b (1 / 2) = 0) ∧
+        EvidenceMechanism.al (⟨1 / 2, 1 / 2, fun _ => 0, 1, 0⟩ : EvidenceChoice).a 1 = 0 ∧
+        EvidenceMechanism.be (⟨1 / 2, 1 / 2, fun _ => 0, 1, 0⟩ : EvidenceChoice).b 1 = (⟨1 / 2, 1 / 2, fun _ => 0, 1, 0⟩ : EvidenceChoice).b ∧
+        netEvidenceValue (⟨1 / 2, 1 / 2, fun _ => 0, 1, 0⟩ : EvidenceChoice) 1 < netEvidenceValue (⟨1 / 2, 1 / 2, fun _ => 0, 1, 0⟩ : EvidenceChoice) (1 / 2)) := by
+  refine ⟨by show (0 : ℝ) < 1 / 2; norm_num,
+    by show (0 : ℝ) < 1 / 2; norm_num,
+    by show ¬ ((0 : ℝ) < 0); norm_num, by norm_num, le_refl 0,
+    fun h => ?_⟩
+  have hlast := h.2.2.2.2.2
+  simp [netEvidenceValue, EvidenceMechanism.Eacc,
+    EvidenceMechanism.be] at hlast
+
 end EndogenousComputeEvidenceQuality
 
 #print axioms EndogenousComputeEvidenceQuality.EvidenceChoice
@@ -543,3 +588,5 @@ end EndogenousComputeEvidenceQuality
 #print axioms EndogenousComputeEvidenceQuality.quality_not_truth
 #print axioms EndogenousComputeEvidenceQuality.perfect_evidence_not_free
 #print axioms EndogenousComputeEvidenceQuality.ledger_evidence_cost_composition
+#print axioms EndogenousComputeEvidenceQuality.perfect_evidence_not_free_witness
+#print axioms EndogenousComputeEvidenceQuality.perfect_evidence_not_free_NEGATIVE_dropping_hm

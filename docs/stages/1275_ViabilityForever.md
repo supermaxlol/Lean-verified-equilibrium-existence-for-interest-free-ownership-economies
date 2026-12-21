@@ -139,3 +139,17 @@ from the equilibrium step is OPEN: Stage 1271 does not identify
 budget cash and reserve with dated stocks, and does not
 decompose compute-capital motion into wear, replacement and
 obsolescence. Label remains PARTIAL.
+
+## Backfill pair
+
+Check-first: the existing witness proved forever-viability by
+`rent_covers_upkeep_dated`, not by the headline by name, and the
+shock NEGATIVE did not isolate one named headline leg on the
+same model. Added `viable_forever_iff_cumulative_witness`
+(headline applied by name to `witnessBudget`, cumulative legs
+exported) and `viable_forever_NEGATIVE_dropping_hclear` (same
+budget, stock, investment and rates; only the named clearing
+leg `hclear` dropped via `Clearing := fun _ => False`;
+shortfall, cash and reserve legs still hold, forever-viability
+fails). Additions only; label remains PARTIAL; budget, paths,
+floor and clearing remain supplied.

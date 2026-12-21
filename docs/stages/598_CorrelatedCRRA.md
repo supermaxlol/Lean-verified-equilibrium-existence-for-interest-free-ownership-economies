@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/CorrelatedCRRA.lean`](../../formal/CorrelatedCRRA.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 5 clean audits, no sorryAx; 3 linter warnings, not errors).
+File: [`formal/CorrelatedCRRA.lean`](../../formal/CorrelatedCRRA.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 7 clean audits, no sorryAx; 3 linter warnings, not errors).
 
 CRRA version of stage 595 (utility c^e/e, e = 1 − γ < 1, e ≠ 0; with 595 this covers every γ > 0).
 Marginal utility g = (m + D)^(e−1). Clearing equation E[(m + D − W) g] = 0 has a root m ∈ (0, W): positive at m = W,
@@ -19,3 +19,24 @@ The OPEN items above are kept as originally written. Later stages settled them a
 
 - Partly closed by 599, 602: pricing part.
 - Whatever the list does not cover stays OPEN.
+
+## Witness and NEGATIVE
+
+Witness: `root_exists_witness`.
+Two states, probabilities `![1/4, 3/4]`, one project paying `![0, 3]`
+(joint failure in state `0`), `W = 28/19`, `e = -1`.
+Every hypothesis of `root_exists` is checked, and `root_exists`,
+`sum_price`, `optimal`, `price_cov` and `aggregate_discount` are
+applied by name at the root it gives.
+
+NEGATIVE: `root_exists_h0_drop_NEGATIVE`.
+Same probabilities, wealth and `e`, but the project pays `2` in both
+states, dropping the named hypothesis `h0 : D X s0 = 0`; the other
+hypotheses are retained.
+The clearing function is `(m + 10/19) * (m + 2)^(-2) > 0` on
+`(0, 28/19)`, so no clearing cash level exists there.
+
+Limits: one project and two states in both. Label unchanged:
+PROVED for the stated results, PARTIAL as programme scope —
+different beliefs with incomplete markets and different γ across
+households remain OPEN as above.

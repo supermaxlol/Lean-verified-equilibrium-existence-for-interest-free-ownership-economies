@@ -88,7 +88,7 @@ abbrev CountervailingCapstone2032Headline : Prop :=
 itself, not a restated interface. -/
 theorem countervailing_capstone2032_composed :
     CountervailingCapstone2032Headline :=
-  countervailingPowerCapstone2032_PARTIAL
+  countervailingPowerCapstone2032_canonical_check_PARTIAL
 
 /-- Bridge witness (Test A): countervailing capstone applied
 -- capped weight below uncapped, coordination preserved --

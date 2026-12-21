@@ -138,9 +138,41 @@ theorem self_sustaining_cost [Nonempty Hh] {P : (J → ℝ) → Setup Sx J Hh} {
     (Finset.sum_nonneg fun h _ => ((hpos 0).1 h).le) hab
     (fun t => sav_step_cost hP ha hγ (hpos t).2 (hstep t)) t
 
+/-! ## Concrete witness and NEGATIVE for `qX_le`
+
+Step (i) above, the off-capacity value bound feeding
+`cap_floor`, at `θ = 1`, unit cost `c = 1` and price
+`q = 3`, so off-capacity supply is `1 * max (3 - 1) 0 = 2`.
+The witness takes capacity `K = 10`, so `X = 2 < K` and the
+bound is tight: `3 * 2 = 1 * 2 + 2 ^ 2 / 1`. The NEGATIVE
+keeps the same `θ`, `c` and `q`, retaining `hθ` and `hX`,
+but takes `K = 1`, dropping the named hypothesis
+`hXK : X < K` (supply is capped at `X = 1`); the bound then
+fails, `3 * 1 > 1 * 1 + 1 ^ 2 / 1`. This witnesses step (i)
+only: `cap_floor` and `self_sustaining_cost` themselves take
+a supplied equilibrium `Eqm (eco Q) S q u` / supplied
+`PrimC` data and path, which are not instantiated here. -/
+
+/-- Non-vacuity witness: `qX_le` applied by name at
+`θ = 1`, `K = 10`, `c = 1`, `q = 3`, `X = 2`. -/
+theorem qX_le_witness : (3 : ℝ) * 2 ≤ 1 * 2 + 2 ^ 2 / 1 :=
+  qX_le (θ := 1) (K := 10) (c := 1) (q := 3) (X := 2)
+    (by norm_num) (by unfold supplyC; norm_num) (by norm_num)
+
+/-- NEGATIVE: the same `θ = 1`, `c = 1`, `q = 3` with
+capacity `K = 1`, so `X = 1`. `hθ` and `hX` are retained,
+the named hypothesis `hXK` is dropped, and the bound fails. -/
+theorem qX_le_hXK_drop_NEGATIVE :
+    (0 : ℝ) < 1 ∧ (1 : ℝ) = supplyC 1 1 1 3 ∧ ¬ ((1 : ℝ) < 1) ∧
+    ¬ ((3 : ℝ) * 1 ≤ 1 * 1 + 1 ^ 2 / 1) := by
+  refine ⟨by norm_num, by unfold supplyC; norm_num, by norm_num,
+    by norm_num⟩
+
 end CostFloor
 
 end
 
 #print axioms CostFloor.cap_floor
 #print axioms CostFloor.self_sustaining_cost
+#print axioms CostFloor.qX_le_witness
+#print axioms CostFloor.qX_le_hXK_drop_NEGATIVE

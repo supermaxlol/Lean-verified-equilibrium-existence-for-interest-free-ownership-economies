@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/TieConvergence.lean`](../../formal/TieConvergence.lean) (4 audited declarations; imports Mathlib, `TieEqualStep`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/TieConvergence.lean`](../../formal/TieConvergence.lean) (6 audited declarations; imports Mathlib, `TieEqualStep`). Backfill additions not compiled in this round; no CI verdict in evidence.
 
 Take Stage 939's path: savers in `S` save the same fraction `q > 0`, others save nothing, then
 issuance `(γ, λ)` with `0 ≤ γ`, `0 ≤ λ ≤ 1`. Start from any shares `s_0` with `Σ_{j ∈ S} s_{0,j} > 0`.
@@ -22,3 +22,14 @@ arbitrary start, for this class of paths.
 
 Unequal saving fractions among the tied savers; that equal fractions are
 what the tied households choose.
+
+## Backfill audit
+
+Witness: `gap_vanishes_witness` applies `gap_vanishes` at two savers,
+`γ = 1`, `λ = 0`, `q = 1 / 2`, starting shares `3 / 4` and `1 / 4`; the
+gap tends to zero. NEGATIVE: `gap_vanishes_NEGATIVE` drops the named
+hypothesis `hl1 : lam < 1` at the same numbers with `λ = 1`; by
+`gap_decay` the gap stays `1 / 2` and does not tend to zero. No existing
+statement changed. Label flag: the formal header carries no status label;
+the note label PROVED is retained, not upgraded. Additions not compiled
+in this round; no CI verdict in evidence.

@@ -1,6 +1,6 @@
 # Stage 543: CycleEmbed
 
-File: [`formal/CycleEmbed.lean`](../../formal/CycleEmbed.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx).
+File: [`formal/CycleEmbed.lean`](../../formal/CycleEmbed.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 5 clean audits, no sorryAx).
 
 Label: **proved**, under the assumptions below.
 
@@ -20,3 +20,5 @@ This stage does the accounting part for the settle step.
 Status: PROVED as accounting. The shares here are read off stage 524's outcome, not chosen ex ante; the
 wind-down branch is not embedded, because stage 524 has no failing projects. Stage 552 (`FailureBranch`) adds failure states to
 the accounts; an equilibrium that prices failure remains OPEN.
+
+Witness/NEGATIVE backfill: `settle_delivers_witness` applies `settle_delivers` to final incomes `![1, 3]` with household cash `10, 20` and firm cash `1`, giving `11` and `23`. `settle_delivers_NEGATIVE` drops `hF` (`0 < ∑ F`): incomes `![1, -1]` sum to zero, all shares are `0`, and household 0 stays at `10`, not `11`. Label unchanged: PROVED as accounting only; shares are still read off the outcome, wind-down/failure pricing remains OPEN.

@@ -137,7 +137,7 @@ tuple indices in joint/headline/candidate-pair projections;
 `norm_num` on `|residual|` NEGATIVE/witness conjuncts;
 import weight of `ReserveChoice`; `noncomputable section`
 placement.
-Audit: 991 lines, 34 declarations, 34 qualified
+Audit: 1042 lines, 35 declarations, 35 qualified
 `#print axioms` in declaration order, fields one per line,
 clean token audit (no sorry/admit, no lambda, no tool
 mentions).
@@ -151,3 +151,25 @@ mentions).
   count as this witness.
 - Label stays PARTIAL. OPEN gaps stay as stated above.
 Composition OPEN: `cited_identification_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.
+
+## Backfill check (witness/NEGATIVE pair)
+
+- Pair already present, no formal edit this round: `witness_concrete`
+  plus `headline_witness`, which states all seven hypotheses of the
+  headline's first leg (scale nonzero, candidate and stated parameters
+  both matching the observed moment, sum/difference moments, target
+  residual within tolerance, positive weight) as conjuncts at
+  `witnessSystem` and applies
+  `structural_identification_and_calibration` by name for the last
+  leg. Four NEGATIVEs present: `product_equivalence_NEGATIVE`,
+  `one_moment_two_parameters_NEGATIVE`, `zero_scale_NEGATIVE`,
+  `calibration_miss_NEGATIVE`.
+- Label stays PARTIAL, not upgraded. This is an empirical-facing
+  stage: parameter/moment numbers are supplied concrete values, never
+  proved identification or calibration on real data; the NEGATIVEs
+  mark exactly where identification fails without the named
+  conditions.
+- Audit count corrected above to the current formal file
+  (1042 lines, 35 declarations, 35 qualified `#print axioms`).
+- Not compiled in this round: no local compile was run; compile/CI
+  verdict remains with the integration build and axiom harvest.

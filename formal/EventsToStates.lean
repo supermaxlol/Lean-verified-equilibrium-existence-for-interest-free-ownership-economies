@@ -71,8 +71,51 @@ theorem recognised_not_happened_NEGATIVE :
   refine ⟨⟨0, 0, ()⟩, by simp, rfl, ?_⟩
   refine ⟨by decide, le_rfl, le_rfl⟩
 
+/-- Witness (Stage 1101): `recognised_happened` applied by name. One
+authorised reporter reports yes on time about event `0`, which happened;
+the reporter is honest, so the honesty bound `hfew` holds (`0 < 1`), and
+the reachable state recognises event `0`. -/
+theorem witness_recognised_happened :
+    (0 : ℕ) ∈ ({0} : Finset ℕ) ∧
+    ((∀ i ∈ ({0} : Finset ℕ), (fun _ => True) i) ∧
+      ∀ i ∈ (∅ : Finset ℕ), (fun _ => True) i) := by
+  have hs : Reach (EscTransition.admRule ([⟨0, 0, ()⟩] : List (Event Unit))
+        ({()} : Finset Unit) 1 0 (fun _ _ => true) (fun _ => 0))
+      (fun _ => True) (fun _ => True) (⟨{0}, ∅, ∅, ∅⟩ : St) := by
+    refine Reach.step Reach.init ?_
+    refine Step.recognise DisputeFinality.init 0 ?_ (by simp [DisputeFinality.init])
+      (by simp [DisputeFinality.init])
+    refine ⟨⟨0, 0, ()⟩, by simp, rfl, ?_⟩
+    refine ⟨by decide, le_rfl, le_rfl⟩
+  refine ⟨by simp, recognised_happened hs (fun _ => True) (fun _ => True)
+    (fun i a _ _ => by simp) (by decide)⟩
+
+/-- NEGATIVE (Stage 1101): dropping the single named hypothesis `htruth`
+(honest reporters tell the truth) in the same model breaks the conclusion
+of `recognised_happened`: the same reachable state recognises event `0`,
+the honesty bound `hfew` still holds, but the honest reporter reports yes
+about an event that did not happen. -/
+theorem recognised_happened_NEGATIVE :
+    (Reach (EscTransition.admRule ([⟨0, 0, ()⟩] : List (Event Unit))
+        ({()} : Finset Unit) 1 0 (fun _ _ => true) (fun _ => 0))
+      (fun _ => True) (fun _ => True) (⟨{0}, ∅, ∅, ∅⟩ : St)) ∧
+    (({()} : Finset Unit).filter fun a => ¬ (fun _ => True) a).card < 1 ∧
+    ¬ (∀ i : ℕ, ∀ a : Unit, a ∈ ({()} : Finset Unit) → (fun _ => True) a →
+        (fun _ _ => true) i a = decide ((fun _ => False) i)) ∧
+    ¬ ∀ i ∈ ({0} : Finset ℕ), (fun _ => False) i := by
+  refine ⟨?_, by decide, fun htruth => ?_, by simp⟩
+  · refine Reach.step Reach.init ?_
+    refine Step.recognise DisputeFinality.init 0 ?_ (by simp [DisputeFinality.init])
+      (by simp [DisputeFinality.init])
+    refine ⟨⟨0, 0, ()⟩, by simp, rfl, ?_⟩
+    refine ⟨by decide, le_rfl, le_rfl⟩
+  · have h := htruth 0 () (by simp) True.intro
+    simp at h
+
 end EventsToStates
 
 #print axioms EventsToStates.state_valid
 #print axioms EventsToStates.recognised_happened
 #print axioms EventsToStates.recognised_not_happened_NEGATIVE
+#print axioms EventsToStates.witness_recognised_happened
+#print axioms EventsToStates.recognised_happened_NEGATIVE

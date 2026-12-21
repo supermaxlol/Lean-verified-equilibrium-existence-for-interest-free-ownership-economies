@@ -1,6 +1,6 @@
 # Stage 1127: GovernedEconomy (governance sets the issuance rule inside the economy)
 
-File: [`formal/GovernedEconomy.lean`](../../formal/GovernedEconomy.lean) (5 audited declarations; imports `OwnerWeights`, `ShareWeightedVoting`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/GovernedEconomy.lean`](../../formal/GovernedEconomy.lean) (5 audited declarations; imports `OwnerWeights`, `ShareWeightedVoting`). Witness and NEGATIVE were already present, so no declaration was added in this round; no CI verdict in evidence in this round.
 
 Status: **PARTIAL**. Equilibrium is assumed where stated. Governance restrictions remain.
 

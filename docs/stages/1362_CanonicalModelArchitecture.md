@@ -120,7 +120,7 @@ registry canonical, 2 orphans, sort counts 1 / 0 / 1.
 | Audit counts (292 orphans, 196/23/73, 105 modules, 184 bodies) in prose | Acyclicity consequences, wiring acceptance |
 | Landed definitions and theorems (257, 261, 242, root) | Transport criterion and non-survivor test |
 | Drafts 1317/1318 as prose antecedents | Copy-equalities, re-routed theorems |
-|  | Three NEGATIVE results, numerical witness |
+|  | Four NEGATIVE results, numerical witness |
 
 ## Built on
 
@@ -185,4 +185,4 @@ no economic claim beyond the toolkit identifications stated.
 
 ## Priority 1 and 3 audit
 
-`witness_1362` already applies `architecture_acceptance` to the clean registry. The existing NEGATIVE results use the same registry and budget model. No Lean change was needed.
+`witness_1362` already applies `architecture_acceptance` to the clean registry. The existing NEGATIVE results use the same registry and budget model. No Lean change was needed. The stage stays PARTIAL. Declaration count is 62, with 62 qualified `#print axioms` lines, as stated above. Nothing was compiled in this backfill round; CI is the compiler verdict.

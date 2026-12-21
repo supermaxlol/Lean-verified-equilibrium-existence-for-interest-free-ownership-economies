@@ -93,6 +93,13 @@ per-operator available capacity.
 is cited by name; none is re-proved. The core queue theorems are abstract in
 `W C S B`.
 
+* `backlog_accounting_witness`: `backlog_accounting` applied by name at
+  arrivals `3`, capacity/service `2`, backlog `B t = t`, horizon `4`.
+* `backlog_accounting_NEGATIVE_dropping_carry_forward` (NEGATIVE): same
+  arrivals and service with backlog identically `0`, dropping only the
+  carry-forward component of the named hypothesis `h : Schedule W C S B`;
+  conservation of work fails.
+
 **Status: PARTIAL.** The queue accounting, feasibility characterisation,
 greedy optimality and overload divergence are exact for the stated aggregate
 model, but arrivals and capacity are supplied, jobs are unit-sized and
@@ -425,6 +432,60 @@ theorem capacity_from_register {J ι : Type*} [Fintype J] [Fintype ι]
       fun t => Finset.sum_le_sum fun j _ => (hQ j t).2, hfit, hident⟩
   exact ⟨hsched, capacity_bound hsched t⟩
 
+
+/-- **Non-vacuity witness for `backlog_accounting`.** Arrivals `3` and
+capacity/service `2` at every date, backlog `B t = t`: a genuine
+`Schedule` in which the queue grows by one per date. Over four dates,
+closing backlog plus served equals opening backlog plus arrivals,
+`4 + 8 = 0 + 12`. -/
+theorem backlog_accounting_witness :
+    Schedule (fun _ : ℕ => (3 : ℝ)) (fun _ : ℕ => (2 : ℝ))
+        (fun _ : ℕ => (2 : ℝ)) (fun t : ℕ => (t : ℝ)) ∧
+      (fun t : ℕ => (t : ℝ)) 4
+          + ∑ s ∈ Finset.range 4, (fun _ : ℕ => (2 : ℝ)) s
+        = (fun t : ℕ => (t : ℝ)) 0
+          + ∑ s ∈ Finset.range 4, (fun _ : ℕ => (3 : ℝ)) s ∧
+      (4 : ℝ) + 8 = 0 + 12 := by
+  have hSched : Schedule (fun _ : ℕ => (3 : ℝ)) (fun _ : ℕ => (2 : ℝ))
+      (fun _ : ℕ => (2 : ℝ)) (fun t : ℕ => (t : ℝ)) := by
+    refine ⟨fun t => ⟨by norm_num, by norm_num, by norm_num,
+        Nat.cast_nonneg t⟩, fun _t => by norm_num, fun t => ?_, fun t => ?_⟩
+    · show (2 : ℝ) ≤ (t : ℝ) + 3
+      have ht : (0 : ℝ) ≤ (t : ℝ) := Nat.cast_nonneg t
+      linarith
+    · show ((t + 1 : ℕ) : ℝ) = (t : ℝ) + 3 - 2
+      push_cast
+      ring
+  exact ⟨hSched, backlog_accounting hSched 4, by norm_num⟩
+
+/-- **NEGATIVE: `backlog_accounting` needs the carry-forward law.** Same
+arrivals `3`, capacity and service `2` as `backlog_accounting_witness`,
+with non-negativity, the capacity bound and the work-present bound all
+holding, but backlog identically `0`: only the carry-forward component
+of the named hypothesis `h : Schedule W C S B` fails, unserved work
+vanishes, and conservation fails over four dates (`0 + 8 ≠ 0 + 12`). -/
+theorem backlog_accounting_NEGATIVE_dropping_carry_forward :
+    (∀ t : ℕ, 0 ≤ (fun _ : ℕ => (3 : ℝ)) t
+        ∧ 0 ≤ (fun _ : ℕ => (2 : ℝ)) t
+        ∧ 0 ≤ (fun _ : ℕ => (2 : ℝ)) t
+        ∧ 0 ≤ (fun _ : ℕ => (0 : ℝ)) t) ∧
+      (∀ t : ℕ, (fun _ : ℕ => (2 : ℝ)) t ≤ (fun _ : ℕ => (2 : ℝ)) t) ∧
+      (∀ t : ℕ, (fun _ : ℕ => (2 : ℝ)) t
+        ≤ (fun _ : ℕ => (0 : ℝ)) t + (fun _ : ℕ => (3 : ℝ)) t) ∧
+      ¬ (∀ t : ℕ, (fun _ : ℕ => (0 : ℝ)) (t + 1)
+          = (fun _ : ℕ => (0 : ℝ)) t + (fun _ : ℕ => (3 : ℝ)) t
+            - (fun _ : ℕ => (2 : ℝ)) t) ∧
+      ¬ ((fun _ : ℕ => (0 : ℝ)) 4
+            + ∑ s ∈ Finset.range 4, (fun _ : ℕ => (2 : ℝ)) s
+          = (fun _ : ℕ => (0 : ℝ)) 0
+            + ∑ s ∈ Finset.range 4, (fun _ : ℕ => (3 : ℝ)) s) := by
+  refine ⟨fun _t => ⟨by norm_num, by norm_num, by norm_num, by norm_num⟩,
+    fun _t => by norm_num, fun _t => by norm_num, ?_, ?_⟩
+  · intro hcarry
+    have h0 := hcarry 0
+    norm_num at h0
+  · norm_num [Finset.sum_range_succ]
+
 end ComputeWorkloadScheduling
 
 #print axioms ComputeWorkloadScheduling.backlog_accounting
@@ -441,3 +502,5 @@ end ComputeWorkloadScheduling
 #print axioms ComputeWorkloadScheduling.demand_shortfall_enters_backlog
 #print axioms ComputeWorkloadScheduling.served_bounds_recognised
 #print axioms ComputeWorkloadScheduling.capacity_from_register
+#print axioms ComputeWorkloadScheduling.backlog_accounting_witness
+#print axioms ComputeWorkloadScheduling.backlog_accounting_NEGATIVE_dropping_carry_forward

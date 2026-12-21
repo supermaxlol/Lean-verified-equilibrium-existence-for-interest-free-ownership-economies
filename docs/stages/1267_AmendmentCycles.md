@@ -99,3 +99,18 @@ shape. Manifest/lakefile/axiom-log entries follow CI confirmation.
 - Transitive name resolution: `DesignRule.SinglePeaked/Median`,
   `VotedOwnership.Simplex` (both used the same way in landed/draft
   files); unused-import lint if any import resolves only transitively.
+
+## Backfill NEGATIVE
+
+The witness was already present: `amendment_cycles_witness`
+applies `supermajority_stable_choice` by name at quota `3 / 4`
+on the cycle exhibit. Added
+`supermajority_stable_choice_hcond_drop_NEGATIVE`, same payoff,
+equal shares and menu (`hx` and `hmenu` still hold), dropping
+only the named hypothesis
+`hcond : ∀ i, ¬ Decisive x q (univ \ {i})` at quota `1 / 2`:
+the coalition missing holder `1` is decisive there and no menu
+constitution is unbeaten — the majority cycle. Corrected count:
+14 declarations (5 definitions, 9 theorems), superseding the 13
+recorded above. Label remains PARTIAL with NEGATIVE principal;
+no label upgrade. Not compiled in this round; CI is the verdict.

@@ -41,7 +41,25 @@ theorem saving_rate_below_alpha (α β δ : ℝ) (hα : 0 < α) (hβ : 0 < β) (
   rw [← mul_div_assoc, div_lt_iff₀ hD]
   nlinarith [mul_pos hα (sub_pos.2 hβ1)]
 
+/-- Concrete witness for `saving_rate_below_alpha`, applied by name at
+`α = 1 / 2`, `β = 1 / 2` and `δ = 1`. -/
+theorem saving_rate_below_alpha_witness :
+    (1 : ℝ) * ((1 / 2) * (1 / 2) / (1 - (1 / 2) * (1 - 1))) < 1 / 2 :=
+  saving_rate_below_alpha (1 / 2) (1 / 2) 1 (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)
+
+/-- NEGATIVE for `saving_rate_below_alpha`, dropping the single named
+hypothesis `hβ1` (`β < 1`) in the same model with `β = 2` in place of
+`β = 1 / 2`; `hα`, `hβ` and `hδ0` still hold. The investment rate is
+then `1 * ((1 / 2) * 2 / (1 - 2 * (1 - 1))) = 1`, which is not below
+`α = 1 / 2`, so the conclusion fails. -/
+theorem saving_rate_below_alpha_NEGATIVE :
+    ¬ (1 : ℝ) * ((1 / 2) * 2 / (1 - 2 * (1 - 1))) < 1 / 2 := by
+  norm_num
+
 end SavingRate
 
 #print axioms SavingRate.consumption_share
 #print axioms SavingRate.saving_rate_below_alpha
+#print axioms SavingRate.saving_rate_below_alpha_witness
+#print axioms SavingRate.saving_rate_below_alpha_NEGATIVE

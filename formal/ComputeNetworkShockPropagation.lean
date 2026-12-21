@@ -429,6 +429,75 @@ theorem local_viability_not_system_viability :
     (fun j s _ => le_refl 0)
   simp [StochasticComputeDispatch.shortfallMass] at h1
 
+/-- Concrete witness for `propagation_multiplier`, applied by name at
+the single-node network `J = Unit` with self-input coefficient
+`A = 1 / 2`, baseline final demand `f = 0` served by `x = 0`, and unit
+demand shock `Δf = 1` served by `x' = 2`: gross output rises by `2`,
+at least the direct shock `1`, in total and against baseline capacity
+in `nodeShortfall`. -/
+theorem propagation_multiplier_witness :
+    (1 : ℝ) ≤ 2 - 0 ∧
+    (∑ _j : Unit, (1 : ℝ) ≤ ∑ _j : Unit, ((2 : ℝ) - 0)) ∧
+    ∑ _j : Unit, (1 : ℝ)
+      ≤ nodeShortfall (J := Unit) (fun _ : Unit => 2)
+          (fun _ : Unit => 0) := by
+  have hP : Productive (fun _ _ : Unit => (1 / 2 : ℝ)) :=
+    ⟨fun _ => 1, fun _ => one_pos, fun j => by
+      have hmul : mulVec (fun _ _ : Unit => (1 / 2 : ℝ))
+          (fun _ => (1 : ℝ)) j = 1 / 2 := by
+        norm_num [mulVec]
+      show mulVec (fun _ _ : Unit => (1 / 2 : ℝ)) (fun _ => (1 : ℝ)) j
+        < (1 : ℝ)
+      rw [hmul]
+      norm_num⟩
+  have hx : Serves (fun _ _ : Unit => (1 / 2 : ℝ)) (fun _ => 0)
+      (fun _ => 0) :=
+    fun j => by
+      show (0 : ℝ) = mulVec (fun _ _ : Unit => (1 / 2 : ℝ))
+        (fun _ => (0 : ℝ)) j + 0
+      norm_num [mulVec]
+  have hx' : Serves (fun _ _ : Unit => (1 / 2 : ℝ))
+      (fun j => (fun _ : Unit => (0 : ℝ)) j
+        + (fun _ : Unit => (1 : ℝ)) j) (fun _ => 2) :=
+    fun j => by
+      have hmul : mulVec (fun _ _ : Unit => (1 / 2 : ℝ))
+          (fun _ => (2 : ℝ)) j = 1 := by
+        norm_num [mulVec]
+      show (2 : ℝ) = mulVec (fun _ _ : Unit => (1 / 2 : ℝ))
+        (fun _ => (2 : ℝ)) j + (0 + 1)
+      rw [hmul]
+      norm_num
+  have h := propagation_multiplier
+    (A := fun _ _ : Unit => (1 / 2 : ℝ)) (f := fun _ => 0)
+    (Δf := fun _ => 1) (x := fun _ => 0) (x' := fun _ => 2)
+    (fun _ _ => by norm_num) hP (fun _ => by norm_num) hx hx'
+  exact ⟨h.1 Unit.unit, h.2.1, h.2.2.1⟩
+
+/-- NEGATIVE for `propagation_multiplier`, dropping the single named
+hypothesis `hΔ` (non-negative shock `∀ j, 0 ≤ Δf j`) in the same
+single-node model `A = 1 / 2`, `f = 0`, `x = 0`, where `hA`, `hP` and
+`hx` still hold. With the negative shock `Δf = -1` served by
+`x' = -2`, the multiplier conclusion `-1 ≤ -2 - 0` fails. -/
+theorem propagation_multiplier_NEGATIVE :
+    ¬ ∀ (Δf x' : Unit → ℝ),
+      Serves (fun _ _ : Unit => (1 / 2 : ℝ))
+          (fun j => (0 : ℝ) + Δf j) x' →
+        ∀ j, Δf j ≤ x' j - (fun _ : Unit => (0 : ℝ)) j := by
+  intro h
+  have hx' : Serves (fun _ _ : Unit => (1 / 2 : ℝ))
+      (fun j => (0 : ℝ) + (fun _ : Unit => (-1 : ℝ)) j)
+      (fun _ => -2) :=
+    fun j => by
+      have hmul : mulVec (fun _ _ : Unit => (1 / 2 : ℝ))
+          (fun _ => (-2 : ℝ)) j = -1 := by
+        norm_num [mulVec]
+      show (-2 : ℝ) = mulVec (fun _ _ : Unit => (1 / 2 : ℝ))
+        (fun _ => (-2 : ℝ)) j + (0 + -1)
+      rw [hmul]
+      norm_num
+  have hle := h (fun _ => -1) (fun _ => -2) hx' Unit.unit
+  norm_num at hle
+
 end ComputeNetworkShockPropagation
 
 #print axioms ComputeNetworkShockPropagation.Serves
@@ -441,3 +510,5 @@ end ComputeNetworkShockPropagation
 #print axioms ComputeNetworkShockPropagation.network_shortfall_mass
 #print axioms ComputeNetworkShockPropagation.network_amplification
 #print axioms ComputeNetworkShockPropagation.local_viability_not_system_viability
+#print axioms ComputeNetworkShockPropagation.propagation_multiplier_witness
+#print axioms ComputeNetworkShockPropagation.propagation_multiplier_NEGATIVE

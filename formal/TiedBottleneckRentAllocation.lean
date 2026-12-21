@@ -456,6 +456,49 @@ theorem tied_expansion_value_zero [DecidableEq ι] {M Q₀ ε : ℝ}
         simp [Function.update_of_ne hk])]
       simp
 
+/-- Concrete witness: two tied inputs of capacity `2`, spending `6`,
+input prices `3 / 2` each. Applies `tied_rent_total_pinned` by name. -/
+theorem witness1160_tied_rent_total_pinned :
+    ∑ k : Fin 2, (fun _ : Fin 2 => (3 / 2 : ℝ)) k
+        * (fun _ : Fin 2 => (2 : ℝ)) k = 6 ∧
+    (∀ k : Fin 2, 0 ≤ (fun _ : Fin 2 => (3 / 2 : ℝ)) k
+        * (fun _ : Fin 2 => (2 : ℝ)) k ∧
+      (fun _ : Fin 2 => (3 / 2 : ℝ)) k
+        * (fun _ : Fin 2 => (2 : ℝ)) k ≤ 6) ∧
+    ∑ k : Fin 2, ((fun _ : Fin 2 => (3 / 2 : ℝ)) k
+        * (fun _ : Fin 2 => (2 : ℝ)) k) / 6 = 1 := by
+  have hE : ShortRun (fun _ : Fin 2 => (2 : ℝ)) 6 3 2
+      (fun _ : Fin 2 => (3 / 2 : ℝ)) :=
+    (tied_equilibria_characterised (ι := Fin 2)
+      (X := fun _ : Fin 2 => (2 : ℝ)) (M := 6) (p := 3) (Q := 2)
+      (Q₀ := 2) (w := fun _ : Fin 2 => (3 / 2 : ℝ))
+      (by norm_num) (by norm_num) (fun _ => le_rfl) ⟨0, rfl⟩).mpr
+      ⟨rfl, by norm_num, fun _ => by norm_num,
+        fun _ hk => absurd rfl hk, by norm_num [Fin.sum_univ_two]⟩
+  exact tied_rent_total_pinned (ι := Fin 2)
+    (X := fun _ : Fin 2 => (2 : ℝ)) (M := 6) (p := 3) (Q := 2)
+    (Q₀ := 2) (w := fun _ : Fin 2 => (3 / 2 : ℝ))
+    (by norm_num) (by norm_num) (fun _ => le_rfl) ⟨0, rfl⟩ hE
+
+/-- NEGATIVE dropping the named hypothesis `hmin'`
+(`∃ k, X k = Q₀`): capacities are both `3`, so with `Q₀ = 2` the
+hypotheses `hM`, `hQ` and `hmin` still hold, an equilibrium exists,
+but its output is `3`, not `Q₀ = 2`. -/
+theorem negative1160_dropping_hmin_exists :
+    (¬ ∃ k : Fin 2, (fun _ : Fin 2 => (3 : ℝ)) k = 2) ∧
+    ShortRun (fun _ : Fin 2 => (3 : ℝ)) 6 2 3
+      (fun _ : Fin 2 => (1 : ℝ)) ∧
+    ¬ (3 : ℝ) = 2 := by
+  refine ⟨fun h => ?_, ?_, by norm_num⟩
+  · obtain ⟨k, hk⟩ := h
+    exact absurd hk (by norm_num)
+  · exact (tied_equilibria_characterised (ι := Fin 2)
+      (X := fun _ : Fin 2 => (3 : ℝ)) (M := 6) (p := 2) (Q := 3)
+      (Q₀ := 3) (w := fun _ : Fin 2 => (1 : ℝ))
+      (by norm_num) (by norm_num) (fun _ => le_rfl) ⟨0, rfl⟩).mpr
+      ⟨rfl, by norm_num, fun _ => by norm_num,
+        fun _ hk => absurd rfl hk, by norm_num [Fin.sum_univ_two]⟩
+
 end TiedBottleneckRentAllocation
 
 #print axioms TiedBottleneckRentAllocation.tied_equilibria_characterised
@@ -466,3 +509,5 @@ end TiedBottleneckRentAllocation
 #print axioms TiedBottleneckRentAllocation.rent_accounting_identity
 #print axioms TiedBottleneckRentAllocation.shadow_price_support_tied
 #print axioms TiedBottleneckRentAllocation.tied_expansion_value_zero
+#print axioms TiedBottleneckRentAllocation.witness1160_tied_rent_total_pinned
+#print axioms TiedBottleneckRentAllocation.negative1160_dropping_hmin_exists

@@ -524,6 +524,48 @@ theorem supplied_S_overstates (m : SubscriptionMarket ι) (S K R : ℝ)
   · have heq : subscribed m = m.sought := hclear
     linarith
 
+/-- Concrete witness for `subscription_clearing_exists`, applied by
+name at `ι = Unit` with saving `10`, retained cash `2` and amount
+sought `7`, which lies between `2` and `2 + 10`: a common allocation
+rate in `[0, 1]` clears the issue. -/
+theorem subscription_clearing_exists_witness :
+    ∃ b : ℝ, 0 ≤ b ∧ b ≤ 1 ∧
+      Clears (⟨fun _ => (10 : ℝ), fun _ => b, 2, 7⟩ :
+        SubscriptionMarket Unit) := by
+  have hagg : 0 < ∑ _i : Unit, (10 : ℝ) := by
+    simp only [Finset.univ_unique, Finset.sum_singleton]
+    norm_num
+  exact (subscription_clearing_exists (ι := Unit)
+    ⟨fun _ => (10 : ℝ), fun _ => (1 / 2 : ℝ), 2, 7⟩ hagg).1.mpr
+    ⟨by norm_num, by
+      show (7 : ℝ) ≤ 2 + ∑ _i : Unit, (10 : ℝ)
+      simp only [Finset.univ_unique, Finset.sum_singleton]
+      norm_num⟩
+
+/-- NEGATIVE for `subscription_clearing_exists`, dropping the single
+named hypothesis `hagg` (positive aggregate saving) in the same
+`Unit` model with retained cash `2` and amount sought `7`, but
+saving `0`: no allocation rate in `[0, 1]` clears, since subscribed
+funds stay at the retained `2`, not `7`. -/
+theorem subscription_clearing_exists_NEGATIVE :
+    ¬ ∃ b : ℝ, 0 ≤ b ∧ b ≤ 1 ∧
+      Clears (⟨fun _ => (0 : ℝ), fun _ => b, 2, 7⟩ :
+        SubscriptionMarket Unit) := by
+  rintro ⟨b, -, -, hclear⟩
+  have hsub : subscribed (⟨fun _ => (0 : ℝ), fun _ => b, 2, 7⟩ :
+      SubscriptionMarket Unit) = 2 := by
+    unfold subscribed
+    simp only [Finset.univ_unique, Finset.sum_singleton]
+    show b * 0 + 2 = 2
+    ring
+  unfold Clears at hclear
+  rw [hsub] at hclear
+  change (2 : ℝ) = 7 at hclear
+  norm_num at hclear
+
+#print axioms EndogenousComputeSubscriptions.subscription_clearing_exists_witness
+#print axioms EndogenousComputeSubscriptions.subscription_clearing_exists_NEGATIVE
+
 end EndogenousComputeSubscriptions
 
 #print axioms EndogenousComputeSubscriptions.SubscriptionMarket

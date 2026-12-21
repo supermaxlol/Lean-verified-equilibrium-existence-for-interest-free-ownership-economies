@@ -26,7 +26,7 @@ where `ε ≤ w ≤ W` and `L_w` is a Lipschitz constant of `w`.
       CONCAVE utilities, for Lipschitz `z`.
 
 Not covered: excess demand that is only continuous (not Lipschitz) on the interior.
--/
+Status: PROVED. -/
 
 open scoped BigOperators
 open Finset
@@ -404,6 +404,92 @@ theorem decomposition (z : (S → ℝ) → S → ℝ) (ε M L K : ℝ) (hε : 0 
     fun k y y' h => mono hP hne (w k) k hε hK (hwε k) h,
     fun k => concave hP hne (w k) k hε hK (hwε k)⟩
 
+
+/-- Witness: one good (`S = Fin 1`), `ε = 1 / 2`, zero excess
+demand `z = 0`, bounds `M = L = 0` and `K = 128`, so
+`8 * ((0 / (1 / 2) + 1 + 0) / (1 / 2)) ^ 2 * (0 / (1 / 2) + 1 + 0)
+= 32 = 128 * (1 / 2) ^ 2`. The price `p = 1` lies in the
+`ε`-interior `P`, Walras, the bound and the Lipschitz hypothesis
+hold since `z = 0`, and `decomposition` applied by name gives
+the Debreu decomposition with continuous, monotone, concave
+utilities, showing its hypotheses are satisfiable. -/
+theorem decomposition_witness :
+    let P : Set (Fin 1 → ℝ) :=
+      {p | p ∈ (Cap : Set (Fin 1 → ℝ)) ∧ ∀ s, (1 / 2 : ℝ) ≤ p s}
+    (∀ p ∈ P, ∀ s, (0 : ℝ) =
+        ∑ k : Fin 1, trade (fun q => (0 / (1 / 2 : ℝ) + 1) * q k + 0) k p s) ∧
+    (∀ k : Fin 1, ∀ p ∈ P,
+        dot p (trade (fun q => (0 / (1 / 2 : ℝ) + 1) * q k + 0) k p) = 0) ∧
+    (∀ k : Fin 1, ∀ p ∈ P, ∀ y, dot p y ≤ 0 →
+        U P 128 (fun q => (0 / (1 / 2 : ℝ) + 1) * q k + 0) k y ≤
+          U P 128 (fun q => (0 / (1 / 2 : ℝ) + 1) * q k + 0) k
+            (trade (fun q => (0 / (1 / 2 : ℝ) + 1) * q k + 0) k p)) ∧
+    (∀ k : Fin 1,
+        Continuous (U P 128 (fun q => (0 / (1 / 2 : ℝ) + 1) * q k + 0) k)) ∧
+    (∀ (k : Fin 1) (y y' : Fin 1 → ℝ), (∀ s, y s ≤ y' s) →
+        U P 128 (fun q => (0 / (1 / 2 : ℝ) + 1) * q k + 0) k y ≤
+          U P 128 (fun q => (0 / (1 / 2 : ℝ) + 1) * q k + 0) k y') ∧
+    (∀ k : Fin 1,
+        ConcaveOn ℝ Set.univ (U P 128 (fun q => (0 / (1 / 2 : ℝ) + 1) * q k + 0) k)) := by
+  refine decomposition (fun (_ : Fin 1 → ℝ) (_ : Fin 1) => (0 : ℝ))
+    (1 / 2) 0 0 128 (by norm_num) le_rfl le_rfl (by norm_num) (by norm_num)
+    ?_ ?_ ?_ ?_
+  · refine ⟨fun _ : Fin 1 => (1 : ℝ), ?_⟩
+    show (dot (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) = 1 ∧
+        ∀ s, 0 < (fun _ : Fin 1 => (1 : ℝ)) s) ∧
+      ∀ s, (1 / 2 : ℝ) ≤ (fun _ : Fin 1 => (1 : ℝ)) s
+    refine ⟨⟨?_, fun _ => one_pos⟩, fun _ => by norm_num⟩
+    norm_num [dot, Fin.sum_univ_one]
+  · intro p _
+    simp [dot]
+  · intro k q _
+    simp
+  · intro k p _ q _
+    simp
+
+/-- NEGATIVE: the same one-good model (`S = Fin 1`, `ε = 1 / 2`,
+same `ε`-interior `P`, `L = 0`) with constant excess demand
+`z = 1`, bound `M = 1` and `K = 4608`, retaining `hne`, `hz`,
+`hzL` and the `K` bound
+`8 * ((1 / (1 / 2) + 1 + 0) / (1 / 2)) ^ 2 * (1 / (1 / 2) + 1 + 1)
+= 1152 = 4608 * (1 / 2) ^ 2`, but dropping the named hypothesis
+`hW : ∀ p ∈ P, dot p (z p) = 0` of `decomposition`: at `p = 1`
+the dot product is `1`. The decomposition component of the
+conclusion fails there too: the single trade is `0`, not
+`z p 0 = 1`. -/
+theorem decomposition_without_walras_NEGATIVE :
+    {p : Fin 1 → ℝ | p ∈ (Cap : Set (Fin 1 → ℝ)) ∧
+        ∀ s, (1 / 2 : ℝ) ≤ p s}.Nonempty ∧
+    (∀ _k : Fin 1, ∀ _q ∈ {p : Fin 1 → ℝ | p ∈ (Cap : Set (Fin 1 → ℝ)) ∧
+        ∀ s, (1 / 2 : ℝ) ≤ p s}, |(1 : ℝ)| ≤ 1) ∧
+    (∀ _k : Fin 1, ∀ p ∈ {p : Fin 1 → ℝ | p ∈ (Cap : Set (Fin 1 → ℝ)) ∧
+        ∀ s, (1 / 2 : ℝ) ≤ p s},
+      ∀ q ∈ {p : Fin 1 → ℝ | p ∈ (Cap : Set (Fin 1 → ℝ)) ∧
+        ∀ s, (1 / 2 : ℝ) ≤ p s}, |(1 : ℝ) - 1| ≤ 0 * √(dist2 p q)) ∧
+    8 * ((1 / (1 / 2 : ℝ) + 1 + 0) / (1 / 2)) ^ 2 *
+        (1 / (1 / 2 : ℝ) + 1 + 1) ≤ 4608 * (1 / 2 : ℝ) ^ 2 ∧
+    ¬ (∀ p ∈ {p : Fin 1 → ℝ | p ∈ (Cap : Set (Fin 1 → ℝ)) ∧
+        ∀ s, (1 / 2 : ℝ) ≤ p s}, dot p (fun _ : Fin 1 => (1 : ℝ)) = 0) ∧
+    ¬ (∀ p ∈ {p : Fin 1 → ℝ | p ∈ (Cap : Set (Fin 1 → ℝ)) ∧
+        ∀ s, (1 / 2 : ℝ) ≤ p s}, ∀ s, (1 : ℝ) =
+        ∑ k : Fin 1, trade (fun q => (1 / (1 / 2 : ℝ) + 1) * q k + 1) k p s) := by
+  have hp : (fun _ : Fin 1 => (1 : ℝ)) ∈
+      {p : Fin 1 → ℝ | p ∈ (Cap : Set (Fin 1 → ℝ)) ∧
+        ∀ s, (1 / 2 : ℝ) ≤ p s} := by
+    show (dot (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) = 1 ∧
+        ∀ s, 0 < (fun _ : Fin 1 => (1 : ℝ)) s) ∧
+      ∀ s, (1 / 2 : ℝ) ≤ (fun _ : Fin 1 => (1 : ℝ)) s
+    refine ⟨⟨?_, fun _ => one_pos⟩, fun _ => by norm_num⟩
+    norm_num [dot, Fin.sum_univ_one]
+  refine ⟨⟨fun _ : Fin 1 => (1 : ℝ), hp⟩, fun _ _ _ => by norm_num,
+    fun _ _ _ _ _ => by simp, by norm_num, ?_, ?_⟩
+  · intro hW
+    have h := hW (fun _ : Fin 1 => (1 : ℝ)) hp
+    norm_num [dot, Fin.sum_univ_one] at h
+  · intro h
+    have hsum := h (fun _ : Fin 1 => (1 : ℝ)) hp 0
+    norm_num [trade, dirk, Fin.sum_univ_one] at hsum
+
 end ConcaveRevealed
 
 end
@@ -416,3 +502,5 @@ end
 #print axioms ConcaveRevealed.concave
 #print axioms ConcaveRevealed.continuous
 #print axioms ConcaveRevealed.decomposition
+#print axioms ConcaveRevealed.decomposition_witness
+#print axioms ConcaveRevealed.decomposition_without_walras_NEGATIVE

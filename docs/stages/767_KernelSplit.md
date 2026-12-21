@@ -27,3 +27,23 @@ equal risk aversion are special cases, so the negative result covers different b
 
 ## Status
 PROVED (NEGATIVE result). `KernelSplit.lean` is Lean-clean: 0 errors, 0 `sorryAx`, 4 audited statements. Confirmed by the release CI build.
+
+## Witness / NEGATIVE backfill (check-first, this round)
+The module itself is the NEGATIVE counterexample, but no concrete
+witness/NEGATIVE pair for its headlines was present in
+`formal/KernelSplit.lean`; added
+`KernelSplit.equilibrium_kernels_witness` (`equilibrium` and
+`kernels_differ` applied by name: no trade optimal for both
+households at `q = 3/4`, state prices differ, no common `ψ`) and
+`KernelSplit.opt_without_reciprocal_sum_NEGATIVE` (same one-bond
+model with `e1 = e2 = 1`, `b = 1/4`, dropping the named hypothesis
+`hs : 1/e1 + 1/e2 = 3/2` of `opt`, positivity hypotheses retained;
+`V (3/4) 1 1 (1/4) = log (65/64) > 0 = V (3/4) 1 1 0`), each with a
+qualified `#print axioms`. **Label mismatch flagged:** this note said
+NEGATIVE / PROVED (NEGATIVE result) while the module header said
+`Status: draft.`; the header has been aligned to
+`Status: PROVED (NEGATIVE result).` so header and note agree (the
+note's compiled/audit evidence above is for the pre-existing
+declarations). Honest status of this round: the additions are **not
+compiled** (no local compile run) and the new axiom audits are **not
+in evidence** until a compile/CI verdict covers them.

@@ -28,7 +28,7 @@ continuous derivative `g_h'`, and `0 ≤ w · g_h'(w) ≤ B`. Examples: `g = β 
 
 Not claimed: uniqueness (the law-of-demand argument of 490/504 uses homotheticity), utilities whose elasticity
 `w v'(w)` is not bounded away from 0 and ∞, and the multi-period cycle.
-Status: draft. -/
+Status: PROVED. -/
 noncomputable section
 open scoped BigOperators
 open Set Filter Topology
@@ -694,6 +694,98 @@ theorem logplus_exists [Nonempty Hh] {θ K c : J → ℝ} (hθ : ∀ j, 0 < θ j
   exact house_optimal (hπ h) (hb h) (hwpos p h) (hfu.1 h) (hWu h) (fun j => hqle j h)
     (fun j hj => hqeq j h hj) (hbud h) hv hWv hbv
 
+/-- Witness: the bonus `g w = log (1 + max w 0)` (so `g w = log (1 + w)`
+for `w ≥ 0`, a non-CRRA bonus of the kind the stage is about) with
+`g' w = (1 + w)⁻¹` and `B = 1` satisfies `Bonus`, and `tangent`
+applied by name at `x = 1`, `y = 3` gives
+`g 3 - g 1 ≤ g' 1 * (3 - 1)`. -/
+theorem tangent_witness :
+    (fun w : ℝ => Real.log (1 + max w 0)) 3 -
+        (fun w : ℝ => Real.log (1 + max w 0)) 1 ≤
+      (fun w : ℝ => (1 + w)⁻¹) 1 * (3 - 1) := by
+  have hb : Bonus (fun w : ℝ => Real.log (1 + max w 0))
+      (fun w : ℝ => (1 + w)⁻¹) 1 := {
+    cont :=
+      (continuous_const.add (continuous_id.max continuous_const)).log
+        (fun w : ℝ => ne_of_gt (by
+          have hmax : (0 : ℝ) ≤ max w 0 := le_max_right w 0
+          show (0 : ℝ) < 1 + max w 0
+          linarith))
+    conc := by
+      refine ⟨convex_Ici 0, fun x hx y hy a b ha hb hab => ?_⟩
+      have hx0 : (0 : ℝ) ≤ x := mem_Ici.1 hx
+      have hy0 : (0 : ℝ) ≤ y := mem_Ici.1 hy
+      have hmid : (0 : ℝ) ≤ a • x + b • y :=
+        add_nonneg (smul_nonneg ha hx0) (smul_nonneg hb hy0)
+      show a • Real.log (1 + max x 0) + b • Real.log (1 + max y 0) ≤
+        Real.log (1 + max (a • x + b • y) 0)
+      rw [max_eq_left hx0, max_eq_left hy0, max_eq_left hmid]
+      have hlog := strictConcaveOn_log_Ioi.concaveOn.2
+        (mem_Ioi.2 (show (0 : ℝ) < 1 + x by linarith))
+        (mem_Ioi.2 (show (0 : ℝ) < 1 + y by linarith)) ha hb hab
+      have he : a • (1 + x) + b • (1 + y) = 1 + (a • x + b • y) := by
+        calc a • (1 + x) + b • (1 + y) = (a + b) + (a • x + b • y) := by
+              simp only [smul_eq_mul]; ring
+          _ = 1 + (a • x + b • y) := by rw [hab]
+      rw [he] at hlog
+      exact hlog
+    mono := fun x _hx y _hy hxy =>
+      Real.log_le_log
+        (by have hmax : (0 : ℝ) ≤ max x 0 := le_max_right x 0; linarith)
+        (by have hle : max x 0 ≤ max y 0 := max_le_max hxy le_rfl; linarith)
+    deriv := by
+      intro w hw
+      have hev : (fun t : ℝ => Real.log (1 + max t 0)) =ᶠ[𝓝 w]
+          (fun t : ℝ => Real.log (1 + t)) := by
+        filter_upwards [Ioi_mem_nhds hw] with t ht
+        rw [max_eq_left (mem_Ioi.1 ht).le]
+      have h1 : HasDerivAt (fun t : ℝ => 1 + t) 1 w := by
+        simpa using (hasDerivAt_id w).const_add (1 : ℝ)
+      have hd : HasDerivAt (fun t : ℝ => Real.log (1 + t)) ((1 + w)⁻¹) w := by
+        simpa [one_div] using
+          h1.log (ne_of_gt (show (0 : ℝ) < 1 + w by linarith))
+      exact hd.congr_of_eventuallyEq hev
+    dnn := fun w hw => inv_nonneg.2 (by linarith)
+    dle := fun w hw =>
+      calc w * (1 + w)⁻¹ ≤ (1 + w) * (1 + w)⁻¹ :=
+            mul_le_mul_of_nonneg_right (by linarith)
+              (inv_nonneg.2 (by linarith))
+        _ = 1 := mul_inv_cancel₀ (ne_of_gt (by linarith))
+    dcont :=
+      (continuous_const.add continuous_id).continuousOn.inv₀
+        (fun w hw => ne_of_gt (by
+          have hw0 : (0 : ℝ) < w := mem_Ioi.1 hw
+          show (0 : ℝ) < 1 + w
+          linarith)) }
+  exact tangent (g := fun w : ℝ => Real.log (1 + max w 0))
+    (g' := fun w : ℝ => (1 + w)⁻¹) (B := (1 : ℝ)) hb
+    (x := (1 : ℝ)) (y := (3 : ℝ)) (by norm_num) (by norm_num)
+
+/-- NEGATIVE: the same bonus `g w = log (1 + max w 0)` with
+`g' w = (1 + w)⁻¹` (which satisfies `Bonus` with `B = 1`, as shown in
+`tangent_witness`) at the same `x = 1`, but `y = -2`, dropping the
+named hypothesis `hy : 0 ≤ y` of `tangent` (`hb` and `hx` are
+retained). Then `g (-2) - g 1 = -log 2` while
+`g' 1 * (-2 - 1) = -3 / 2`, and `log 2 ≤ 1 < 3 / 2`, so the tangent
+inequality fails: it does not extend to negative wealth. -/
+theorem tangent_without_nonneg_y_NEGATIVE :
+    ¬ (0 : ℝ) ≤ -2 ∧
+      ¬ ((fun w : ℝ => Real.log (1 + max w 0)) (-2) -
+            (fun w : ℝ => Real.log (1 + max w 0)) 1 ≤
+          (fun w : ℝ => (1 + w)⁻¹) 1 * (-2 - 1)) := by
+  have hlog2 : Real.log 2 ≤ 1 := by
+    have hexp : (2 : ℝ) ≤ Real.exp 1 := by
+      have h := Real.add_one_le_exp (1 : ℝ)
+      linarith
+    have h := Real.log_le_log (by norm_num : (0 : ℝ) < 2) hexp
+    rwa [Real.log_exp] at h
+  refine ⟨by norm_num, fun h => ?_⟩
+  simp only [max_eq_right (show (-2 : ℝ) ≤ 0 by norm_num),
+    max_eq_left (show (0 : ℝ) ≤ 1 by norm_num), add_zero,
+    Real.log_one] at h
+  norm_num at h
+  linarith
+
 end LogPlusOverlap
 
 end
@@ -704,3 +796,5 @@ end
 #print axioms LogPlusOverlap.planner_vi_g
 #print axioms LogPlusOverlap.house_optimal
 #print axioms LogPlusOverlap.logplus_exists
+#print axioms LogPlusOverlap.tangent_witness
+#print axioms LogPlusOverlap.tangent_without_nonneg_y_NEGATIVE

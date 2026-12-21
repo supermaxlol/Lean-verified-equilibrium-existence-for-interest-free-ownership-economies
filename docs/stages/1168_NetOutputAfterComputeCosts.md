@@ -2,7 +2,9 @@
 
 Module: `formal/NetOutputAfterComputeCosts.lean`
 Namespace: `NetOutputAfterComputeCosts`
-Status: **PARTIAL** (integrated in v2.31; compiled in the library -- CI compiles the integrated library).
+Status: **PARTIAL** (aligned to the formal header; no upgrade).
+Backfill witness/NEGATIVE below are not compiled and no CI verdict
+is in evidence for them.
 
 ## Question
 
@@ -24,7 +26,7 @@ Supplied: `A α γ`, `K L C`, `λ`, `q`, input prices `w`, requirements
 `a`, taste share `θ`. Derived: net output, deduction equivalence,
 positivity conditions, spending decomposition.
 
-## Results (13 audited declarations)
+## Results (15 audited declarations)
 
 - `net_eq_gross_sub_resource`: `Ynet + rc = Y`.
 - `net_accounting_closes`: `Ynet + M_t = Y + q * I_t` via Stage 1147
@@ -56,6 +58,13 @@ positivity conditions, spending decomposition.
   `rc > 0`; a budget against gross `Y` overstates consumable output by
   exactly the resource cost, so Stage 1146's consumption path is
   infeasible as stated once compute is productive and resource-using.
+- `witness1168_net_pos_of_unitCost_le_rC` — concrete witness
+  (`A = K = L = C = 1`, `α = γ = 1/4`, one input price `1`,
+  requirement `1/4`, resource cost `1/4`) applying
+  `net_pos_of_unitCost_le_rC` by name.
+- `negative1168_dropping_hc` (NEGATIVE) — dropping named hypothesis
+  `hc` (`unitCost w a ≤ rC A α γ K L C`): unit cost and resource
+  cost `2` against marginal product `1/4`, net output `-1`.
 
 ## Built on
 

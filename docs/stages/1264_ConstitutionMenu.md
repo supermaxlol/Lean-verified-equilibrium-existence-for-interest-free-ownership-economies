@@ -1,6 +1,6 @@
 # Stage 1264 — ConstitutionMenu
 
-**Label: PARTIAL.** 13 declarations, `#print axioms` on each.
+**Label: PARTIAL.** 16 declarations, `#print axioms` on each.
 Integrated in v2.31, compiled in the library; CI compiles the integrated library. Manifest,
 lakefile and axiom-log entries follow CI confirmation.
 
@@ -185,3 +185,24 @@ and selection of the horizon-one path, literal `DateConsistency`,
 clearing at unit cost, and an inhabited value correspondence.
 Whole-domain goodness remains open in Stage 1256, and voting at
 the ambient menu is not switched on. Label remains PARTIAL.
+
+## Check-first backfill: witness+NEGATIVE pair
+
+No headline witness+NEGATIVE pair in the stricter form was
+present (`constitution_menu_witness` and the NEGATIVE
+`selection_multiplicity_value_conditional` existed, but no
+witness applying a headline by name with a same-model
+hypothesis-dropping NEGATIVE). Added, additions only:
+`selection_value_witness` extracts a fixed-rule equilibrium
+from `constitution_menu_witness`, applies
+`selection_multiplicity_value_conditional` and
+`equilibrium_value_formula` by name (distinct selection, equal
+values; value at discount one, horizon two is twice the payoff,
+and the payoff is the constitution version); and
+`selection_value_hT_necessary`, the same witness economy and
+menu items with distinct per-date payoffs (version vs
+version + 1) at horizon zero, dropping the named hypothesis
+`hT : 0 < T` — both values are zero, so distinct payoffs give
+no distinct values there. Value multiplicity remains
+conditional as stated above; label remains PARTIAL, no
+upgrade.

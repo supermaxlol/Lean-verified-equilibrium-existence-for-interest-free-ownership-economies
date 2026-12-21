@@ -85,6 +85,44 @@ theorem constrained_joint_state {I : Type*} [Fintype I] [Nonempty I] [DecidableE
     fun t => single_saver_path γ lam _ s0 i0 hγ hl0 hl1 hknn hk0 hkz hs0 hi0 t,
     saver_share γ lam i0, fun i h => other_share γ lam i0 i h⟩
 
+
+/-- Concrete witness for `constrained_joint_state`, applied by name at two
+households (`Fin 2`), patience `![1 / 2, 1 / 4]`, `R = 2`, grants
+`fun _ => 1`, saver `i0 = 0`, `K = 1`, `γ = 1`, `λ = 0` and equal starting
+shares: the share path is constant from date one and the saver's share is
+the stated issuance share. -/
+theorem constrained_joint_state_witness :
+    (∀ t, pathK 1 0 (fun _ : ℕ => kappa 2 1 (fun _ : Fin 2 => (1 : ℝ)) 0)
+        ![1 / 2, 1 / 2] (t + 1) =
+      issue 1 0 (fun i : Fin 2 => if i = 0 then (1 : ℝ) else 0)) ∧
+    issue 1 0 (fun i : Fin 2 => if i = 0 then (1 : ℝ) else 0) 0 =
+      ((1 + 0 * 1) + (1 - 0) * 1 / (Fintype.card (Fin 2) : ℝ)) / (1 + 1) := by
+  have h := constrained_joint_state (I := Fin 2) ![1 / 2, 1 / 4] 2
+    (fun _ : Fin 2 => (1 : ℝ)) 0 1 1 0 ![1 / 2, 1 / 2]
+    (fun i => by fin_cases i <;> norm_num) (by norm_num) (by norm_num)
+    (fun i => by fin_cases i <;> norm_num) (fun _ => by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    ⟨fun i => by fin_cases i <;> norm_num, by norm_num [Fin.sum_univ_two]⟩
+    (by norm_num)
+  exact ⟨h.2.1, h.2.2.1⟩
+
+/-- NEGATIVE for `constrained_joint_state`, dropping the single named
+hypothesis `hi0` (`0 < s0 i0`) in the same model with starting shares
+`![0, 1]` in place of `![1 / 2, 1 / 2]`; every other hypothesis still
+holds, including `hs0`. Nobody carries shares into issuance, so both
+households hold only the floor `1 / 4` at date one, not the saver's
+stationary share. -/
+theorem constrained_joint_state_NEGATIVE :
+    ¬ ∀ t, pathK 1 0 (fun _ : ℕ => kappa 2 1 (fun _ : Fin 2 => (1 : ℝ)) 0)
+        ![0, 1] (t + 1) =
+      issue 1 0 (fun i : Fin 2 => if i = 0 then (1 : ℝ) else 0) := by
+  intro h
+  have h0 := congrFun (h 0) 0
+  norm_num [pathK, stepK, saveStep, kappa, VotedOwnership.issue,
+    Fin.sum_univ_two, Fintype.card_fin] at h0
+
 end ConstrainedJointState
 
 #print axioms ConstrainedJointState.constrained_joint_state
+#print axioms ConstrainedJointState.constrained_joint_state_witness
+#print axioms ConstrainedJointState.constrained_joint_state_NEGATIVE

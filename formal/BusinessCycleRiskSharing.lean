@@ -914,6 +914,19 @@ theorem headline_witness :
   · exact (business_cycle_risk_sharing witnessEconomy (by norm_num [witnessEconomy]) (by norm_num [witnessEconomy]) (by norm_num [witnessEconomy]) (by norm_num [witnessEconomy]) (by norm_num [witnessEconomy]) (by norm_num [witnessEconomy]) (by norm_num [witnessEconomy]) (by norm_num [witnessEconomy])).2.2.1
 #print axioms BusinessCycleRiskSharing.headline_witness
 
+/-- **NEGATIVE.** Drop `hcycle` (`bustOutput < boomOutput`).
+With boom output below bust output in the same witness
+economy, the ownership entrepreneur payoff does not rise
+from bust to boom. -/
+theorem headline_NEGATIVE :
+    ¬ 0 < ownEntrepreneur { witnessEconomy with boomOutput := 30 }
+          { witnessEconomy with boomOutput := 30 }.boomOutput
+        - ownEntrepreneur { witnessEconomy with boomOutput := 30 }
+          { witnessEconomy with boomOutput := 30 }.bustOutput := by
+  norm_num [ownEntrepreneur, outsiderShare, witnessEconomy]
+
+#print axioms BusinessCycleRiskSharing.headline_NEGATIVE
+
 end
 
 end BusinessCycleRiskSharing

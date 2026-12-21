@@ -255,6 +255,30 @@ theorem gross_output_overstates (A α γ K L C rc : ℝ) (hrc : 0 < rc) :
   unfold Ynet
   refine ⟨by ring, by linarith, by linarith⟩
 
+/-- Concrete witness: `A = K = L = C = 1`, `α = γ = 1 / 4`, one
+input with price `1` and requirement `1 / 4`, resource cost
+`1 / 4`. Applies `net_pos_of_unitCost_le_rC` by name. -/
+theorem witness1168_net_pos_of_unitCost_le_rC :
+    0 < Ynet 1 (1 / 4) (1 / 4) 1 1 1 (1 / 4) :=
+  net_pos_of_unitCost_le_rC 1 (1 / 4) (1 / 4) 1 1 1 (1 / 4)
+    (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 / 4 : ℝ))
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num [unitCost, Fin.sum_univ_one])
+    (by norm_num [unitCost, rC, Fin.sum_univ_one])
+
+/-- NEGATIVE dropping the named hypothesis `hc`
+(`unitCost w a ≤ rC A α γ K L C`): same production parameters,
+with `γ < 1` and `rc = unitCost w a * C` retained, but one input
+with price `2` and requirement `1`, so unit cost and resource
+cost are `2` against marginal product `1 / 4` and gross output
+`1`. Net output is `-1`, not positive. -/
+theorem negative1168_dropping_hc :
+    (¬ unitCost (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) ≤
+      rC 1 (1 / 4) (1 / 4) 1 1 1) ∧
+    ¬ 0 < Ynet 1 (1 / 4) (1 / 4) 1 1 1 2 := by
+  refine ⟨by norm_num [unitCost, rC, Fin.sum_univ_one],
+    by norm_num [Ynet, Y]⟩
+
 end NetOutputAfterComputeCosts
 
 #print axioms NetOutputAfterComputeCosts.net_eq_gross_sub_resource
@@ -270,3 +294,5 @@ end NetOutputAfterComputeCosts
 #print axioms NetOutputAfterComputeCosts.derived_demand_setup
 #print axioms NetOutputAfterComputeCosts.resourceCost_pos
 #print axioms NetOutputAfterComputeCosts.gross_output_overstates
+#print axioms NetOutputAfterComputeCosts.witness1168_net_pos_of_unitCost_le_rC
+#print axioms NetOutputAfterComputeCosts.negative1168_dropping_hc

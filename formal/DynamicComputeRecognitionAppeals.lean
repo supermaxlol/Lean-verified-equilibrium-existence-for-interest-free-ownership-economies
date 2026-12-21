@@ -407,6 +407,46 @@ theorem late_truth_unpaid {P A : Type*} {auth : Finset A} {k w t : ℕ}
     exact Finset.mem_singleton_self e.id
   exact (DisputeFinality.paid_final hreach hpaid).2.2
 
+/-- Concrete witness for `appeal_error_decay`: initial error mass
+`8`, per-round survival factor `1 / 2`, `3` rounds allowed and zero
+delay cost. All three hypotheses are checked and the headline is
+applied by name. -/
+theorem appeal_error_decay_witness :
+    0 ≤ (⟨8, 1 / 2, 3, fun _ => 0⟩ : AppealProcess).e₁ ∧ 0 ≤ (⟨8, 1 / 2, 3, fun _ => 0⟩ : AppealProcess).e₂ ∧ (⟨8, 1 / 2, 3, fun _ => 0⟩ : AppealProcess).e₂ ≤ 1 ∧
+      (∀ r : ℕ, residualError (⟨8, 1 / 2, 3, fun _ => 0⟩ : AppealProcess) r
+            = (fun x => x * (⟨8, 1 / 2, 3, fun _ => 0⟩ : AppealProcess).e₂)^[r] (⟨8, 1 / 2, 3, fun _ => 0⟩ : AppealProcess).e₁) ∧
+        Antitone (residualError (⟨8, 1 / 2, 3, fun _ => 0⟩ : AppealProcess)) ∧
+        ((⟨8, 1 / 2, 3, fun _ => 0⟩ : AppealProcess).e₂ < 1
+          → Filter.Tendsto (residualError (⟨8, 1 / 2, 3, fun _ => 0⟩ : AppealProcess)) Filter.atTop (nhds 0)) ∧
+        ((⟨8, 1 / 2, 3, fun _ => 0⟩ : AppealProcess).e₂ = 1 → ∀ r : ℕ, residualError (⟨8, 1 / 2, 3, fun _ => 0⟩ : AppealProcess) r = (⟨8, 1 / 2, 3, fun _ => 0⟩ : AppealProcess).e₁) := by
+  refine ⟨by show (0 : ℝ) ≤ 8; norm_num,
+    by show (0 : ℝ) ≤ 1 / 2; norm_num,
+    by show (1 / 2 : ℝ) ≤ 1; norm_num, ?_⟩
+  exact appeal_error_decay _
+    (by show (0 : ℝ) ≤ 8; norm_num)
+    (by show (0 : ℝ) ≤ 1 / 2; norm_num)
+    (by show (1 / 2 : ℝ) ≤ 1; norm_num)
+
+/-- NEGATIVE for `appeal_error_decay`, dropping the named hypothesis
+`h2 : p.e₂ ≤ 1` in the same appeal process with the survival factor
+raised from `1 / 2` to `2`: `h1` and `h0` still hold, but residual
+error grows from `8` at zero rounds to `16` at one round, so the
+antitone leg fails. -/
+theorem appeal_error_decay_NEGATIVE_dropping_h2 :
+    0 ≤ (⟨8, 2, 3, fun _ => 0⟩ : AppealProcess).e₁ ∧ 0 ≤ (⟨8, 2, 3, fun _ => 0⟩ : AppealProcess).e₂ ∧ ¬ ((⟨8, 2, 3, fun _ => 0⟩ : AppealProcess).e₂ ≤ 1) ∧
+      ¬ ((∀ r : ℕ, residualError (⟨8, 2, 3, fun _ => 0⟩ : AppealProcess) r
+            = (fun x => x * (⟨8, 2, 3, fun _ => 0⟩ : AppealProcess).e₂)^[r] (⟨8, 2, 3, fun _ => 0⟩ : AppealProcess).e₁) ∧
+        Antitone (residualError (⟨8, 2, 3, fun _ => 0⟩ : AppealProcess)) ∧
+        ((⟨8, 2, 3, fun _ => 0⟩ : AppealProcess).e₂ < 1
+          → Filter.Tendsto (residualError (⟨8, 2, 3, fun _ => 0⟩ : AppealProcess)) Filter.atTop (nhds 0)) ∧
+        ((⟨8, 2, 3, fun _ => 0⟩ : AppealProcess).e₂ = 1 → ∀ r : ℕ, residualError (⟨8, 2, 3, fun _ => 0⟩ : AppealProcess) r = (⟨8, 2, 3, fun _ => 0⟩ : AppealProcess).e₁)) := by
+  refine ⟨by show (0 : ℝ) ≤ 8; norm_num,
+    by show (0 : ℝ) ≤ 2; norm_num,
+    by show ¬ ((2 : ℝ) ≤ 1); norm_num, fun h => ?_⟩
+  have hle := h.2.1 (Nat.zero_le 1)
+  change (8 : ℝ) * 2 ^ 1 ≤ 8 * 2 ^ 0 at hle
+  norm_num at hle
+
 end DynamicComputeRecognitionAppeals
 
 #print axioms DynamicComputeRecognitionAppeals.AppealProcess
@@ -420,3 +460,5 @@ end DynamicComputeRecognitionAppeals
 #print axioms DynamicComputeRecognitionAppeals.regressions
 #print axioms DynamicComputeRecognitionAppeals.appeals_delay_funding
 #print axioms DynamicComputeRecognitionAppeals.late_truth_unpaid
+#print axioms DynamicComputeRecognitionAppeals.appeal_error_decay_witness
+#print axioms DynamicComputeRecognitionAppeals.appeal_error_decay_NEGATIVE_dropping_h2

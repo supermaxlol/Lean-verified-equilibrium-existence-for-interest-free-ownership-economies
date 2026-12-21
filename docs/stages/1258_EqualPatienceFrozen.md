@@ -1,6 +1,6 @@
 # Stage 1258 — EqualPatienceFrozen
 
-**Label: PARTIAL** (assembly). Milestone 2, who owns what.
+**Label: PARTIAL** (assembly). 21 declarations, `#print axioms` on each. Milestone 2, who owns what.
 Module: `formal/EqualPatienceFrozen.lean` (integrated). Manifest, lakefile and
 axiom-log entries follow CI confirmation.
 
@@ -106,3 +106,18 @@ flattening (pattern copied from Stage 1257 witness);
 `jointPath` equation-lemma unfolding in the grant companion;
 unused-import lint if any import resolves only transitively
 (all used by qualified name).
+
+## Stricter audit fix
+
+`frozen_no_grant_witness` applies the headline
+`frozen_no_grant` by name at the witness instance (the earlier
+`equal_patience_witness` reached the path only through
+`frozen_lo_one`). `hlam_necessary_same_model` is the
+same-model NEGATIVE dropping the single named hypothesis
+`hlam` (used rule `1` at every date): equal patience
+`(2 / 3, 2 / 3, 2 / 3)`, simplex split `(3 / 5, 1 / 5, 1 / 5)`
+and issuance `1 / 4` hold, the capped constitution uses rule
+`0` at the initial split, and the path has moved by date one.
+Qualified `#print axioms` on both. Status remains PARTIAL
+(assembly); persistence of a below-one used rule along a path
+remains supplied, not derived.

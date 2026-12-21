@@ -17,7 +17,7 @@ problem as in 768 and no measurable-selection theorem is needed:
 Not claimed: value iteration from non-homogeneous starts (comparison of integrals needs integrability of `v₀`
 along shocks, not assumed here); the 739/746 log-reward models with continuous shocks (those need a measurable
 selection of maximisers, still OPEN); a verification theorem with continuous shocks.
-Status: draft. -/
+Status: PROVED. -/
 noncomputable section
 open scoped BigOperators
 open Set Filter Topology MeasureTheory
@@ -134,6 +134,90 @@ theorem unique_hom (H : Hyp γ β R μ) {A : ℝ} (hA : 0 < A) (hfix : Tμ γ β
   rw [hc'] at h
   exact tendsto_nhds_unique tendsto_const_nhds h
 
+/-- Witness: shock law `μ = Measure.dirac 1`, `γ = 2`, `β = 1 / 4`,
+`R = 1` (so `κ = 1 / 4`), homogeneous start `A0 = 1`, wealth
+`W = 1`. `value_iteration` applied by name gives that the iterates
+`Tμ^[n] (hom 2 1)` at `1` converge to the homogeneous value with
+coefficient `Astar 2 (kapμ 2 (1 / 4) 1 (Measure.dirac 1))`, showing
+the hypotheses of `Hyp` are satisfiable. -/
+theorem value_iteration_witness :
+    Tendsto (fun n : ℕ => (Tμ (2 : ℝ) (1 / 4 : ℝ) (1 : ℝ)
+        (Measure.dirac (1 : ℝ)))^[n] (hom (2 : ℝ) (1 : ℝ)) (1 : ℝ)) atTop
+      (𝓝 (hom (2 : ℝ) (Astar (2 : ℝ)
+        (kapμ (2 : ℝ) (1 / 4 : ℝ) (1 : ℝ) (Measure.dirac (1 : ℝ)))) (1 : ℝ))) := by
+  have hkap : kapμ (2 : ℝ) (1 / 4 : ℝ) (1 : ℝ) (Measure.dirac (1 : ℝ)) =
+      1 / 4 := by norm_num [kapμ, integral_dirac]
+  have hHyp : Hyp (2 : ℝ) (1 / 4 : ℝ) (1 : ℝ) (Measure.dirac (1 : ℝ)) :=
+    ⟨by norm_num, by norm_num, by norm_num,
+      (ae_dirac_iff measurableSet_Ioi).2 (by norm_num),
+      by rw [hkap]; norm_num, by rw [hkap]; norm_num⟩
+  exact value_iteration (γ := (2 : ℝ)) (β := (1 / 4 : ℝ)) (R := (1 : ℝ))
+    (μ := Measure.dirac (1 : ℝ)) (A0 := (1 : ℝ)) (W := (1 : ℝ))
+    hHyp one_pos one_pos
+
+/-- NEGATIVE: dropping the named hypothesis `hγ1 : γ ≠ 1` of `Hyp`
+(hence of `unique_hom`), in the same model with `γ = 1` instead of
+`2` (`β = 1 / 4`, `R = 1`, `μ = Measure.dirac 1`, so `0 < γ`,
+`0 < R`, `hpos` and `0 < κ = 1 / 4 < 1` are retained): at `γ = 1`
+every homogeneous value is `0`, so `A = 1` satisfies the fixed-point
+premise `hfix` of `unique_hom`, yet `1 ≠ Astar 1 (1 / 4) = 4 / 3`,
+so its conclusion fails. -/
+theorem unique_hom_without_gamma_ne_one_NEGATIVE :
+    (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 ∧
+      (∀ᵐ x : ℝ ∂(Measure.dirac (1 : ℝ)), (0 : ℝ) < x) ∧
+      (0 : ℝ) < kapμ (1 : ℝ) (1 / 4 : ℝ) (1 : ℝ) (Measure.dirac (1 : ℝ)) ∧
+      kapμ (1 : ℝ) (1 / 4 : ℝ) (1 : ℝ) (Measure.dirac (1 : ℝ)) < 1 ∧
+      ¬ ((1 : ℝ) ≠ 1) ∧
+      Tμ (1 : ℝ) (1 / 4 : ℝ) (1 : ℝ) (Measure.dirac (1 : ℝ))
+          (hom (1 : ℝ) (1 : ℝ)) (1 : ℝ) = hom (1 : ℝ) (1 : ℝ) (1 : ℝ) ∧
+      ¬ (1 : ℝ) = Astar (1 : ℝ)
+        (kapμ (1 : ℝ) (1 / 4 : ℝ) (1 : ℝ) (Measure.dirac (1 : ℝ))) := by
+  have hkap : kapμ (1 : ℝ) (1 / 4 : ℝ) (1 : ℝ) (Measure.dirac (1 : ℝ)) =
+      1 / 4 := by norm_num [kapμ, integral_dirac]
+  have hobj : ∀ s : ℝ, s ∈ Ioo (0 : ℝ) (1 : ℝ) →
+      objμ (1 : ℝ) (1 / 4 : ℝ) (1 : ℝ) (Measure.dirac (1 : ℝ))
+        (hom (1 : ℝ) (1 : ℝ)) (1 : ℝ) s = 0 := by
+    intro s _
+    simp [objμ, hom]
+  have hfix : Tμ (1 : ℝ) (1 / 4 : ℝ) (1 : ℝ) (Measure.dirac (1 : ℝ))
+        (hom (1 : ℝ) (1 : ℝ)) (1 : ℝ) = hom (1 : ℝ) (1 : ℝ) (1 : ℝ) := by
+    have hhom1 : hom (1 : ℝ) (1 : ℝ) (1 : ℝ) = 0 := by simp [hom]
+    rw [hhom1]
+    unfold Tμ
+    apply le_antisymm
+    · apply csSup_le
+      · exact ⟨objμ (1 : ℝ) (1 / 4 : ℝ) (1 : ℝ) (Measure.dirac (1 : ℝ))
+            (hom (1 : ℝ) (1 : ℝ)) (1 : ℝ) (1 / 2 : ℝ),
+          (1 / 2 : ℝ), ⟨by norm_num, by norm_num⟩, rfl⟩
+      · rintro _ ⟨s, hs, rfl⟩
+        exact le_of_eq (hobj s hs)
+    · have hbdd : BddAbove (objμ (1 : ℝ) (1 / 4 : ℝ) (1 : ℝ)
+            (Measure.dirac (1 : ℝ)) (hom (1 : ℝ) (1 : ℝ)) (1 : ℝ) ''
+            Ioo (0 : ℝ) (1 : ℝ)) :=
+        ⟨0, by
+          rintro _ ⟨s, hs, rfl⟩
+          exact le_of_eq (hobj s hs)⟩
+      have hle := le_csSup hbdd
+        (⟨(1 / 2 : ℝ), ⟨by norm_num, by norm_num⟩, rfl⟩ :
+          objμ (1 : ℝ) (1 / 4 : ℝ) (1 : ℝ) (Measure.dirac (1 : ℝ))
+              (hom (1 : ℝ) (1 : ℝ)) (1 : ℝ) (1 / 2 : ℝ) ∈
+            objμ (1 : ℝ) (1 / 4 : ℝ) (1 : ℝ) (Measure.dirac (1 : ℝ))
+              (hom (1 : ℝ) (1 : ℝ)) (1 : ℝ) '' Ioo (0 : ℝ) (1 : ℝ))
+      rw [hobj (1 / 2 : ℝ) ⟨by norm_num, by norm_num⟩] at hle
+      exact hle
+  have hAstar : Astar (1 : ℝ)
+        (kapμ (1 : ℝ) (1 / 4 : ℝ) (1 : ℝ) (Measure.dirac (1 : ℝ))) = 4 / 3 := by
+    rw [hkap]
+    unfold Astar
+    norm_num [Real.rpow_one]
+  refine ⟨by norm_num, by norm_num,
+    (ae_dirac_iff measurableSet_Ioi).2 (by norm_num),
+    by rw [hkap]; norm_num, by rw [hkap]; norm_num,
+    by norm_num, hfix, fun h : (1 : ℝ) = Astar (1 : ℝ)
+      (kapμ (1 : ℝ) (1 / 4 : ℝ) (1 : ℝ) (Measure.dirac (1 : ℝ))) => ?_⟩
+  rw [hAstar] at h
+  norm_num at h
+
 end CRRAContinuous
 
 end
@@ -144,3 +228,5 @@ end
 #print axioms CRRAContinuous.iterate_hom
 #print axioms CRRAContinuous.value_iteration
 #print axioms CRRAContinuous.unique_hom
+#print axioms CRRAContinuous.value_iteration_witness
+#print axioms CRRAContinuous.unique_hom_without_gamma_ne_one_NEGATIVE

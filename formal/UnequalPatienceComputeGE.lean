@@ -65,6 +65,12 @@ saving weight.
   (`lam < 1`, `γ > 0`) every type's share is instead bounded below by the issuance
   floor at every date after the first, and nobody is driven to zero.
 
+* `patient_concentration_witness`: the headline applied by name at two
+  types with patience `1 / 2` and `1 / 4` and equal initial shares.
+  `patient_concentration_NEGATIVE_dropping_hmax` (NEGATIVE): patience
+  swapped, dropping only `hmax` for the less patient type; its share
+  tends to zero, not one.
+
 **Built on.** Stage 1122 (`OwnerWeights`: `patient_grows`, `interior_stationary_iff`,
 `kappa_pinned`, `owner_economy`), Stage 1127 (`GovernedEconomy`:
 `governed_vote_constant`, `saving_flips_vote`, `equal_weights_keep`), milestone A2
@@ -394,6 +400,73 @@ theorem cap_binds_eventually [Nonempty I] {γ κ : ℝ} {β x0 : I → ℝ} {i :
           (hsimplex t).1) j
     exact ⟨hle, hf.trans_le hle⟩
 
+
+/-- **Non-vacuity witness for `patient_concentration`.** Two types,
+patience `1 / 2` for `true` and `1 / 4` for `false`, initial shares
+`1 / 2` each, issuance rate `0`: the uniquely most patient type's share
+is monotone, the other type's share tends to zero, and the most
+patient type's share tends to one. The headline is applied by name at
+these explicit parameters. -/
+theorem patient_concentration_witness :
+    Monotone (fun t => sharePath 0 1 (fun b : Bool => if b then (1 / 2 : ℝ) else 1 / 4) (fun _ : Bool => (1 / 2 : ℝ)) t true) ∧
+      (∀ j, j ≠ true → Tendsto (fun t => sharePath 0 1 (fun b : Bool => if b then (1 / 2 : ℝ) else 1 / 4) (fun _ : Bool => (1 / 2 : ℝ)) t j)
+        atTop (𝓝 0)) ∧
+      Tendsto (fun t => sharePath 0 1 (fun b : Bool => if b then (1 / 2 : ℝ) else 1 / 4) (fun _ : Bool => (1 / 2 : ℝ)) t true) atTop (𝓝 1) := by
+  exact patient_concentration (I := Bool) (γ := 0) (β := (fun b : Bool => if b then (1 / 2 : ℝ) else 1 / 4))
+    (x0 := (fun _ : Bool => (1 / 2 : ℝ))) (i := true) (by norm_num)
+    (by intro b; cases b <;> norm_num)
+    (by
+      refine ⟨?_, ?_⟩
+      · intro _b; norm_num
+      · norm_num [Fintype.sum_bool])
+    (by norm_num)
+    (by
+      intro j hj
+      cases j with
+      | false => norm_num
+      | true => exact absurd rfl hj)
+
+/-- **NEGATIVE: `patient_concentration` needs `hmax`.** The same two
+types, initial shares and issuance rate as
+`patient_concentration_witness`, with patience swapped: `true` has
+patience `1 / 4` and `false` has patience `1 / 2`. Non-negative
+issuance, positive patience, simplex initial shares and a positive
+initial share for `true` all still hold, and only the named hypothesis
+`hmax` fails for `i = true`. The headline conclusion then fails:
+applying the headline at the genuinely most patient type `false`, the
+share of `true` tends to zero, not to one. -/
+theorem patient_concentration_NEGATIVE_dropping_hmax :
+    (0 : ℝ) ≤ 0 ∧ (∀ j, 0 < (fun b : Bool => if b then (1 / 4 : ℝ) else 1 / 2) j) ∧ Simplex (fun _ : Bool => (1 / 2 : ℝ)) ∧
+      0 < (fun _ : Bool => (1 / 2 : ℝ)) true ∧
+      ¬ (∀ j, j ≠ true → (fun b : Bool => if b then (1 / 4 : ℝ) else 1 / 2) j < (fun b : Bool => if b then (1 / 4 : ℝ) else 1 / 2) true) ∧
+      ¬ (Monotone (fun t => sharePath 0 1 (fun b : Bool => if b then (1 / 4 : ℝ) else 1 / 2) (fun _ : Bool => (1 / 2 : ℝ)) t true) ∧
+      (∀ j, j ≠ true → Tendsto (fun t => sharePath 0 1 (fun b : Bool => if b then (1 / 4 : ℝ) else 1 / 2) (fun _ : Bool => (1 / 2 : ℝ)) t j)
+        atTop (𝓝 0)) ∧
+      Tendsto (fun t => sharePath 0 1 (fun b : Bool => if b then (1 / 4 : ℝ) else 1 / 2) (fun _ : Bool => (1 / 2 : ℝ)) t true) atTop (𝓝 1)) := by
+  have hβ : ∀ j, 0 < (fun b : Bool => if b then (1 / 4 : ℝ) else 1 / 2) j := by
+    intro j; cases j <;> norm_num
+  have hx0 : Simplex (fun _ : Bool => (1 / 2 : ℝ)) := by
+    refine ⟨?_, ?_⟩
+    · intro _b; norm_num
+    · norm_num [Fintype.sum_bool]
+  refine ⟨le_refl 0, hβ, hx0, by norm_num, ?_, ?_⟩
+  · intro h
+    have hlt := h false (by decide)
+    norm_num at hlt
+  · intro h
+    have hlim1 := h.2.2
+    have hlim0 := (patient_concentration (I := Bool) (γ := 0)
+      (β := (fun b : Bool => if b then (1 / 4 : ℝ) else 1 / 2)) (x0 := (fun _ : Bool => (1 / 2 : ℝ))) (i := false) (by norm_num) hβ hx0
+      (by norm_num)
+      (by
+        intro j hj
+        cases j with
+        | false => exact absurd rfl hj
+        | true => norm_num)).2.1
+      true (by decide)
+    have heq := tendsto_nhds_unique hlim1 hlim0
+    norm_num at heq
+
 end UnequalPatienceComputeGE
 
 #print axioms UnequalPatienceComputeGE.sharePath
@@ -406,3 +479,5 @@ end UnequalPatienceComputeGE
 #print axioms UnequalPatienceComputeGE.aggregate_saving_heterogeneous
 #print axioms UnequalPatienceComputeGE.no_interior_stationary_unequal
 #print axioms UnequalPatienceComputeGE.cap_binds_eventually
+#print axioms UnequalPatienceComputeGE.patient_concentration_witness
+#print axioms UnequalPatienceComputeGE.patient_concentration_NEGATIVE_dropping_hmax

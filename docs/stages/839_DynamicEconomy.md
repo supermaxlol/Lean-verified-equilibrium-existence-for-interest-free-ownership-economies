@@ -1,8 +1,8 @@
 # Stage 839 — DynamicEconomy (a general dynamic economy with every price derived)
 
-Status: PROVED
+Status: PROVED (the formal header carries no explicit status label — mismatch flagged; the label is retained as the header makes no stronger claim, and no label is upgraded).
 
-File: [`formal/DynamicEconomy.lean`](../../formal/DynamicEconomy.lean) (15 theorems; imports ArrowDebreuGeneral). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 15 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
+File: [`formal/DynamicEconomy.lean`](../../formal/DynamicEconomy.lean) (17 theorems, 17 audited declarations; imports ArrowDebreuGeneral). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for all declarations, but their audit output is not in evidence.
 
 ## Setting
 
@@ -74,3 +74,7 @@ enterprise.
 - **Date-by-date budgets.** Households trade dated goods under one budget each, so forward sales of goods are
   allowed. Stage 840 proves existence with a budget at every date and ownership as the only store of value. The price of a good at
   one date relative to another is a price of goods, not a contractual interest rate, but it need not equal one.
+
+## Witness and NEGATIVE (backfill)
+
+The formal file carried no witness/NEGATIVE pair and there is no separate `Witness839` module, so an in-file pair was added. `general_dynamic_witness` applies `general_dynamic` by name to two households, two enterprises, two dates and one good per date, with tastes `U i x = x (0, ()) + (i + 1) * x (1, ())`, endowments `ω i s = i + s.1 + 2`, half shares and production sets `{0}`; `hss` and `hns` are discharged and the full headline conclusion is stated. `general_dynamic_NEGATIVE` keeps the same tastes, endowments and shares with production sets `Set.univ`, dropping the single named field `Y_compact` (still convex, still containing inaction); firm profit is then unbounded at any simplex price, so the full headline conclusion is false.

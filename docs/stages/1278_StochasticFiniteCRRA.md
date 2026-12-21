@@ -123,3 +123,17 @@ New witness leg: distinct prices `![4 / 5, 1 / 5]`. Distinct demanded bundle `![
 The symmetric zero excess leg remains. It is labelled symmetric in the theorem doc.
 Demand proof uses tangent bounds for `1 / (y + 1)`. Budget is `4 * y 0 + y 1 <= 10`.
 Status remains PARTIAL. Truncated domain only. Adequacy remains supplied.
+
+## Backfill pair
+
+Check-first: `crra_witness` applied the headline by name, but
+the existing NEGATIVEs are not on the witness economy dropping
+one named validity hypothesis. Added
+`stochastic_crra_equilibrium_exists_witness` (headline applied
+by name at `witnessEconomy`) and
+`stochastic_crra_NEGATIVE_dropping_hM` (same witness economy
+with only the cap changed to `M = -1`, dropping the single
+named hypothesis `hM : 0 ≤ E.M`; every other validity field
+still holds, but capped budgets and demand are empty and the
+headline conclusion fails). Additions only; label remains
+PARTIAL, truncated domain only, adequacy remains supplied.

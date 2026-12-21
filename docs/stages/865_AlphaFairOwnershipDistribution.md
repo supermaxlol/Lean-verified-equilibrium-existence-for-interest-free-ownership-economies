@@ -2,7 +2,7 @@
 
 Status: PARTIAL as an ownership-economy result (standalone α-fairness / fair-division mathematics PROVED)
 
-File: [`formal/AlphaFairOwnershipDistribution.lean`](../../formal/AlphaFairOwnershipDistribution.lean) (7 audited declarations; imports Mathlib; ported and adapted from `PaperLib.Optimization.AlphaFairness` and `PaperLib.GameTheory.FairDivision`, The PaperLib contributors, Apache 2.0 license, with ownership distribution fairness bridges). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/AlphaFairOwnershipDistribution.lean`](../../formal/AlphaFairOwnershipDistribution.lean) (9 audited declarations; imports Mathlib; ported and adapted from `PaperLib.Optimization.AlphaFairness` and `PaperLib.GameTheory.FairDivision`, The PaperLib contributors, Apache 2.0 license, with ownership distribution fairness bridges). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
 
 ## Why this stage
 
@@ -19,3 +19,7 @@ Formalises distributional welfare criteria for both divisible ownership shares (
 - Universal coexistence of EF1 and MMS across arbitrary additive valuations.
 
 Correction (fix brief): the equal-ownership uniqueness bridge is proved only for two households on `budgetSimplexTwo` (the general α-fair maximiser-uniqueness theorem is for arbitrary finite index sets); this is a standalone port importing only Mathlib, not joined to the ownership economy.
+
+## Witness and NEGATIVE (backfill)
+
+Added in this backfill round: `equal_ownership_unique_alpha_fair_opt_witness` applies `equal_ownership_unique_alpha_fair_opt` by name at `α = 1` (unique maximiser `![(1 : ℝ), 1]` on `budgetSimplexTwo`); `equal_ownership_unique_alpha_fair_opt_NEGATIVE` is the same simplex dropping the single named hypothesis `hα : 0 < α` (`α = 0`), where two distinct allocations both maximise `alphaFairnessObj 0`, so uniqueness fails. Qualified `#print axioms` lines were added for both new declarations (audited count 7 → 9). No existing statement was weakened or changed. **Label mismatch flagged:** the formal header carries no `Status:` label, so the note label **PARTIAL as an ownership-economy result (standalone α-fairness / fair-division mathematics PROVED)** cannot be aligned to a formal-header label; it is left unchanged and not upgraded.

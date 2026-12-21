@@ -730,6 +730,155 @@ theorem no_borrowing_boundary {H : Type*} [Fintype H]
     (NoBorrowingComputeEquilibrium.constraint_wedge β R hβ hR W y
       hW hy).1⟩
 
+/-- **Witness for `endogenous_reproduction`.** The headline applied by
+name at the `worked_example_wave4` parameters: `A = 4`, `α = 1 / 2`,
+`γ = 1 / 4`, `uc = 1`, `β = 2 / 3`, `δ = δc = lam = 1 / 2`,
+`ph = p = 1`, `σ = 2`, `θ = 1 / 4`, two household types of patience
+`1 / 2` and `5 / 6` holding equal shares, chosen hours `1 / 2`, and
+supplied no-borrowing data `wealth = ![0, 1]`-form, `wedge = ![1 / 4, 0]`-form
+over `Bool`. The stationary tuple is `K = 8`, `C = 4`, `Kc = 4`. Unlike
+`worked_example_wave4`, which applies Stage 1184's `stationary_exists`
+directly, this witness goes through the headline theorem itself. -/
+theorem witness_endogenous_reproduction :
+    ∃ econ : ReproducingEconomy 4 (1 / 2) (1 / 4) 1 (2 / 3) (1 / 2)
+        (1 / 2) (1 / 2) 1 1 2 (1 / 4)
+        (fun _ : Bool => 1) (fun _ : Bool => 1)
+        (fun b : Bool => if b then 5 / 6 else 1 / 2) (fun _ : Bool => 1 / 2)
+        (fun _ : Bool => 1 / 2) (fun _ : Bool => 0)
+        (fun _ : Fin 1 => 1) (fun _ : Fin 1 => 1),
+      econ.eq.K = 8 ∧ econ.eq.C = 4 ∧ econ.eq.Kc = 4 := by
+  have hk : kappa (1 / 2) (2 / 3) (1 / 2) = 1 / 2 := by
+    unfold kappa LabourConverge.sstar
+    norm_num
+  have hbe : betaEff (1 / 2) (1 / 4) (2 / 3) (1 / 2) = 4 / 3 := by
+    unfold betaEff
+    rw [hk]
+    norm_num
+  have hratio : ratio (1 / 2) (4 / 3) (1 / 4) 1 = 2 := by
+    unfold ratio
+    norm_num
+  have hprod : (8 : ℝ) ^ ((1 : ℝ) / 2) * (4 : ℝ) ^ ((1 : ℝ) / 4) = 4 := by
+    have h8 : (8 : ℝ) ^ ((1 : ℝ) / 2) = (2 : ℝ) ^ ((3 : ℝ) / 2) := by
+      rw [show (8 : ℝ) = 2 ^ (3 : ℕ) by norm_num, ← Real.rpow_natCast,
+        ← Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 2)]
+      congr 1
+      norm_num
+    have h4 : (4 : ℝ) ^ ((1 : ℝ) / 4) = (2 : ℝ) ^ ((1 : ℝ) / 2) := by
+      rw [show (4 : ℝ) = 2 ^ (2 : ℕ) by norm_num, ← Real.rpow_natCast,
+        ← Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 2)]
+      congr 1
+      norm_num
+    rw [h8, h4, ← Real.rpow_add (by norm_num : (0 : ℝ) < 2),
+      show ((3 : ℝ) / 2 + 1 / 2) = 2 by norm_num,
+      show ((2 : ℝ) : ℝ) = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
+    norm_num
+  have hCs : Cs 4 (1 / 2) (4 / 3) (1 / 4) 1 = 4 := by
+    unfold Cs
+    rw [hratio, show (1 : ℝ) / (1 - 1 / 2 - 1 / 4) = 4 by norm_num,
+      show (1 / 4 : ℝ) * 4 * (2 : ℝ) ^ ((1 : ℝ) / 2) / 1
+        = (2 : ℝ) ^ ((1 : ℝ) / 2) by ring,
+      ← Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 2),
+      show ((1 : ℝ) / 2 * 4) = 2 by norm_num,
+      show ((2 : ℝ) : ℝ) = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
+    norm_num
+  have hKsC : KsC 4 (1 / 2) (4 / 3) (1 / 4) 1 = 8 := by
+    unfold KsC
+    rw [hratio, hCs]
+    norm_num
+  have hYs : Ys 4 (1 / 2) (4 / 3) (1 / 4) 1 = 16 := by
+    unfold Ys Y
+    rw [hKsC, hCs, Real.one_rpow,
+      show (4 : ℝ) * (8 : ℝ) ^ ((1 : ℝ) / 2) * 1
+          * (4 : ℝ) ^ ((1 : ℝ) / 4)
+        = 4 * ((8 : ℝ) ^ ((1 : ℝ) / 2) * (4 : ℝ) ^ ((1 : ℝ) / 4)) by ring,
+      hprod]
+    norm_num
+  have hKstar : Kstar 4 (1 / 2) (1 / 4) 1 (2 / 3) (1 / 2) = 8 := by
+    unfold Kstar
+    rw [hbe]
+    exact hKsC
+  have hCstar : Cstar 4 (1 / 2) (1 / 4) 1 (2 / 3) (1 / 2) = 4 := by
+    unfold Cstar
+    rw [hbe]
+    exact hCs
+  have hKcstar :
+      Kcstar 4 (1 / 2) (1 / 4) 1 (2 / 3) (1 / 2) (1 / 2) 1 (1 / 2) = 4 := by
+    unfold Kcstar Kcs
+    rw [hbe, hYs]
+    norm_num
+  have hwage : wageC 4 (1 / 2) (1 / 4) 8 1 4 = 4 := by
+    unfold wageC
+    rw [Real.one_rpow,
+      show (1 - 1 / 2 - 1 / 4 : ℝ) * 4 * (8 : ℝ) ^ ((1 : ℝ) / 2) * 1
+          * (4 : ℝ) ^ ((1 : ℝ) / 4)
+        = (8 : ℝ) ^ ((1 : ℝ) / 2) * (4 : ℝ) ^ ((1 : ℝ) / 4) by ring]
+    exact hprod
+  obtain ⟨econ, hK, hC, hKc, -⟩ :=
+    endogenous_reproduction (I := Bool) (κ := Fin 1)
+      4 (1 / 2) (1 / 4) 1 (2 / 3) (1 / 2) (1 / 2) (1 / 2) 1 1 2 (1 / 4)
+      (fun _ => 1) (fun _ => 1)
+      (fun b : Bool => if b then 5 / 6 else 1 / 2) (fun _ => 1 / 2)
+      (fun _ => 1 / 2) (fun _ => 0)
+      (fun _ : Fin 1 => 1) (fun _ : Fin 1 => 1)
+      (fun b : Bool => if b then 1 else 0)
+      (fun b : Bool => if b then 0 else 1 / 4)
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num)
+      (by simp [JointComputeFactorChoice.unitCost])
+      (by rw [hk]; norm_num)
+      (fun _ => by norm_num) (fun _ => by norm_num)
+      (fun _ => by norm_num)
+      (fun i => by
+        rw [hKstar, hCstar, hwage]
+        show (1 / 2 : ℝ) = LabourAllTypes.lopt 4 0 1
+        norm_num [LabourAllTypes.lopt, LabourChoice.lstar])
+      (by rw [Fintype.sum_bool]; norm_num)
+      ⟨fun _ => by norm_num, by rw [Fintype.sum_bool]; norm_num⟩
+      (by
+        simp only [UnequalPatienceComputeGE.aggPatience, Fintype.sum_bool,
+          ite_true]
+        norm_num)
+      (by
+        unfold HouseholdPortfolioComputeEquilibrium.computeReturn
+        norm_num)
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      (fun b => by
+        cases b
+        · simp
+        · simp)
+      (fun b => by
+        cases b
+        · simp
+        · simp)
+      (fun b => by
+        cases b
+        · simp
+        · simp)
+  exact ⟨econ, by rw [hK, hKstar], by rw [hC, hCstar],
+    by rw [hKc, hKcstar]⟩
+
+/-- **NEGATIVE for `endogenous_reproduction`, dropping `hx`.** Same
+parameters as `witness_endogenous_reproduction` except ownership shares
+`x = fun _ => 1` over `Bool` (with patience `βi = fun _ => 1 / 3`, so
+aggregate patience is still `2 / 3`): only the named hypothesis
+`hx : VotedOwnership.Simplex x` fails, since the shares sum to `2`.
+No `ReproducingEconomy` exists at these shares, because its Stage 1184
+object carries the simplex as a field. -/
+theorem endogenous_reproduction_NEGATIVE_dropping_hx :
+    ¬ ∃ econ : ReproducingEconomy 4 (1 / 2) (1 / 4) 1 (2 / 3) (1 / 2)
+        (1 / 2) (1 / 2) 1 1 2 (1 / 4)
+        (fun _ : Bool => 1) (fun _ : Bool => 1)
+        (fun _ : Bool => 1 / 3) (fun _ : Bool => 1)
+        (fun _ : Bool => 1 / 2) (fun _ : Bool => 0)
+        (fun _ : Fin 1 => 1) (fun _ : Fin 1 => 1),
+      econ.eq.K = 8 ∧ econ.eq.C = 4 ∧ econ.eq.Kc = 4 := by
+  rintro ⟨econ, -⟩
+  have hsum := econ.eq.simplex.2
+  rw [Fintype.sum_bool] at hsum
+  norm_num at hsum
+
 end EndogenousReproducingEconomy
 
 #print axioms EndogenousReproducingEconomy.endogenous_reproduction
@@ -741,3 +890,5 @@ end EndogenousReproducingEconomy
 #print axioms EndogenousReproducingEconomy.boundaries
 #print axioms EndogenousReproducingEconomy.regressions
 #print axioms EndogenousReproducingEconomy.no_borrowing_boundary
+#print axioms EndogenousReproducingEconomy.witness_endogenous_reproduction
+#print axioms EndogenousReproducingEconomy.endogenous_reproduction_NEGATIVE_dropping_hx

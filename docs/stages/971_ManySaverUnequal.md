@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/ManySaverUnequal.lean`](../../formal/ManySaverUnequal.lean) (3 audited declarations; imports Mathlib, `ManySaverOrder`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/ManySaverUnequal.lean`](../../formal/ManySaverUnequal.lean) (5 audited declarations; imports Mathlib, `ManySaverOrder`). Not compiled in this backfill round; no CI verdict in evidence.
 
 Setting of Stages 967 and 970, with a stationary split `s` on the simplex.
 
@@ -17,3 +17,18 @@ part of new issuance keeps every share above the floor of Stage 970, but does no
 ## Not claimed
 
 How large the gap is as a function of the `κ_i`.
+
+## Backfill audit
+
+Witness: `exists_above_witness` applies `exists_above` by name at two
+savers with saving fractions `![5 / 8, 1 / 4]`, `γ = 1`, `λ = 0`, at the
+stationary split `![2 / 3, 1 / 3]`: some household holds strictly more
+than `1 / 2`. NEGATIVE: `exists_above_NEGATIVE` drops the named
+hypothesis `hij` (`κ i < κ j` for some pair) with equal saving fractions
+`![1 / 2, 1 / 2]` at the same issuance growth and equal-sharing weight;
+the stationary split `![1 / 2, 1 / 2]` has no household above `1 / 2`,
+so the conclusion fails.
+Label: the formal header carries no explicit status label, so the note
+label PROVED is retained and flagged as unmatched in the header, not
+upgraded. Not compiled in this backfill round; no CI verdict in
+evidence.

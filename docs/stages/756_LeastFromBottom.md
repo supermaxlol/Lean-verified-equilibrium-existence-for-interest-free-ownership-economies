@@ -39,3 +39,18 @@ conditional result. Its hypothesis is the one 707 already uses.
 - Favourites that jump upward. The limit can then fail to be foreseen, although the unconditional part of (iii) still
   holds.
 - Rates of convergence (no contraction is assumed).
+
+## Witness / NEGATIVE backfill (check-first, this round)
+A NEGATIVE (`reacting_cycle`, reacting weights) was already present, but no
+concrete witness applying the headline `least_from_bottom` by name; added
+`LeastFromBottom.least_from_bottom_witness` (one project, one household,
+constant favourite `1 / 2`, weight `1`; iterates from `0` rise and stay below
+every foreseen profile) and
+`LeastFromBottom.least_from_bottom_without_monotone_NEGATIVE` (same model with
+favourite `1 - min (max (τ ()) 0) 1`, dropping the named hypothesis `hmono`
+while `hw` and `hI` are retained and proved; learning jumps `0 → 1 → 0`, so
+the iterates do not rise), each with a qualified `#print axioms`. Note label
+PROVED aligns with the module header (Status: PROVED); no mismatch.
+Honest status of this round: the additions are **not compiled** (no local
+compile run) and the new axiom audits are **not in evidence** until a
+compile/CI verdict covers them.

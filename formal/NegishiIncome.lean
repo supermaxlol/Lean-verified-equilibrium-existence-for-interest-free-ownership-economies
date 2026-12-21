@@ -96,6 +96,45 @@ theorem weights_exist {Hh : Type*} [Fintype Hh] {S : Hh → ℝ} {phimin : ℝ} 
   have hΦ : 0 < Φ h x.1 := hm.trans_le (hlo h x.1 x.2)
   rw [← h1, div_mul_cancel₀ _ hΦ.ne']
 
+/-- Witness: one household (`Unit`), savings `S = 1`, `phimin = 1 / 2`,
+constant spending share `Φ = 1 / 2`. `weights_exist` applied by name
+gives a weight profile in the box with `w h * (1 / 2) = 1` for every
+household, hence `w () = 2`. -/
+theorem weights_exist_witness :
+    ∃ w ∈ box (fun _ : Unit => (1 : ℝ)) (1 / 2 : ℝ),
+      (∀ h : Unit, w h * (1 / 2 : ℝ) = 1) ∧ w () = 2 := by
+  obtain ⟨w, hw, heq⟩ := weights_exist (Hh := Unit)
+    (S := fun _ : Unit => (1 : ℝ)) (phimin := (1 / 2 : ℝ))
+    (Φ := fun (_ : Unit) (_ : Unit → ℝ) => (1 / 2 : ℝ))
+    (fun _ : Unit => one_pos) (by norm_num) (by norm_num)
+    (fun _ : Unit => continuousOn_const)
+    (fun (_ : Unit) (w : Unit → ℝ)
+      (_ : w ∈ box (fun _ : Unit => (1 : ℝ)) (1 / 2 : ℝ)) => le_rfl)
+    (fun (_ : Unit) (w : Unit → ℝ)
+      (_ : w ∈ box (fun _ : Unit => (1 : ℝ)) (1 / 2 : ℝ)) => by norm_num)
+  refine ⟨w, hw, fun h : Unit => heq h, ?_⟩
+  have h := heq ()
+  change w () * (1 / 2 : ℝ) = 1 at h
+  linarith
+
+/-- NEGATIVE: dropping the named hypothesis
+`hc : ContinuousOn Φ (Icc S (S / phimin))` in `weight_exists`, with
+`S = 1`, `phimin = 1 / 2` (so the interval is `Icc 1 2`) and the
+discontinuous share `Φ w = if w ≤ 1 then 1 / 2 else 1`, which still
+satisfies `phimin ≤ Φ w ≤ 1` everywhere. No weight in `Icc 1 2`
+satisfies `w * Φ w = 1`: at `w = 1` the product is `1 / 2`, and for
+`w > 1` the product is `w > 1`. -/
+theorem weight_exists_without_continuity_NEGATIVE :
+    ¬ ∃ w ∈ Set.Icc (1 : ℝ) 2,
+      w * (if w ≤ (1 : ℝ) then (1 / 2 : ℝ) else (1 : ℝ)) = 1 := by
+  rintro ⟨w, hw, heq⟩
+  by_cases h : w ≤ (1 : ℝ)
+  · rw [ite_eq_left h] at heq
+    linarith [hw.1]
+  · rw [ite_eq_right h] at heq
+    have h' : (1 : ℝ) < w := lt_of_not_ge h
+    linarith
+
 end NegishiIncome
 
 end
@@ -103,3 +142,5 @@ end
 #print axioms NegishiIncome.negishi_budget
 #print axioms NegishiIncome.weight_exists
 #print axioms NegishiIncome.weights_exist
+#print axioms NegishiIncome.weights_exist_witness
+#print axioms NegishiIncome.weight_exists_without_continuity_NEGATIVE

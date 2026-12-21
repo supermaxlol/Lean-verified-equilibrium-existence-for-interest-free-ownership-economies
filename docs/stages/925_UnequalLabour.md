@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/UnequalLabour.lean`](../../formal/UnequalLabour.lean) (3 audited declarations; imports Mathlib, `WageGrant`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/UnequalLabour.lean`](../../formal/UnequalLabour.lean) (5 audited declarations; imports Mathlib, `WageGrant`). Status: **compiled** for the original declarations (0 errors, 0 warnings, standard axioms only, no sorryAx); the backfill witness and NEGATIVE below are added but not yet compiled.
 
 Stage 921 split one unit of labour equally. Here household `i` supplies `ℓ_i > 0`, with
 `Σ ℓ_i = 1`, and earns `ℓ_i w(K)`.
@@ -16,6 +16,8 @@ Stage 921 split one unit of labour equally. Here household `i` supplies `ℓ_i >
 
 So unequal labour changes how wages are split. It does not change who holds capital: that is
 still set by patience alone.
+
+Backfill (not yet compiled): `witness_unequal_stationary` applies `unequal_stationary` at `α = 1 / 2`, `A = 1`, patience `![1 / 2, 1 / 4]`, labour `![1 / 3, 2 / 3]`; `resources_unequal_NEGATIVE` drops the named hypothesis `hsum` (`∑ i, ℓ i = 1`) with labour `![1 / 3, 1 / 3]`, where total consumption falls short of output by a third of the wage.
 
 ## Not claimed
 

@@ -18,7 +18,9 @@ prices `q` (602's `Kkt`). Write `φ_h s = π_h s · M_h s` for its state prices.
       risk-adjusted weight is at least its own belief (602's `worst_overweight`, for all households at once).
 
 Not claimed: a closed form for prices with different `γ` (no aggregation result is expected; prices are
-characterised by the households' first-order conditions). -/
+characterised by the households' first-order conditions).
+
+Status: PROVED. -/
 noncomputable section
 open scoped BigOperators
 open Finset
@@ -97,6 +99,65 @@ theorem joint_failure_common [Fintype Hh] {π : Hh → Sx → ℝ} (hπ : ∀ h 
 #print axioms CommonSpan.common_kernel
 #print axioms CommonSpan.long_bound
 #print axioms CommonSpan.joint_failure_common
+
+/-- Witness: two states with beliefs `![1 / 2, 1 / 2]`, two
+projects (storage paying `1` in both states, and a risky project
+paying `![0, 2]`), savings `S = 1`, holdings `u = ![1, 0]` of
+storage only, `δ = 0` and prices `q = ![1, 2]`, so the household
+satisfies `Kkt` (the risky project is priced strictly above its
+kernel value `1`). For the long portfolio `a = ![0, 1]`,
+`long_bound` applied by name gives that the household values it
+at most at its cost `2` (its kernel value is `1`). -/
+theorem long_bound_witness :
+    ∑ s : Fin 2, φ (![(1 / 2 : ℝ), (1 / 2 : ℝ)] : Fin 2 → ℝ) (0 : ℝ) (fun (s : Fin 2) (j : Fin 2) => ![(1 : ℝ), ![(0 : ℝ), (2 : ℝ)] s] j) (1 : ℝ) (![(1 : ℝ), (0 : ℝ)] : Fin 2 → ℝ) s *
+        (∑ j : Fin 2, (![(0 : ℝ), (1 : ℝ)] : Fin 2 → ℝ) j * (fun (s : Fin 2) (j : Fin 2) => ![(1 : ℝ), ![(0 : ℝ), (2 : ℝ)] s] j) s j) ≤
+      ∑ j : Fin 2, (![(0 : ℝ), (1 : ℝ)] : Fin 2 → ℝ) j * (![(1 : ℝ), (2 : ℝ)] : Fin 2 → ℝ) j := by
+  have hk : Kkt (![(1 / 2 : ℝ), (1 / 2 : ℝ)] : Fin 2 → ℝ) (0 : ℝ) (fun (s : Fin 2) (j : Fin 2) => ![(1 : ℝ), ![(0 : ℝ), (2 : ℝ)] s] j)
+        (1 : ℝ) (![(1 : ℝ), (2 : ℝ)] : Fin 2 → ℝ) (![(1 : ℝ), (0 : ℝ)] : Fin 2 → ℝ) := by
+      refine ⟨fun j => by fin_cases j <;> norm_num,
+        by norm_num [Fin.sum_univ_two],
+        fun s => by fin_cases s <;> norm_num [W, Fin.sum_univ_two],
+        fun j => by fin_cases j <;> norm_num [mrs, G, kw, pw, W, Fin.sum_univ_two],
+        ?_⟩
+      intro j hj
+      fin_cases j
+      · norm_num [mrs, G, kw, pw, W, Fin.sum_univ_two]
+      · norm_num at hj
+  exact long_bound hk (fun j => by fin_cases j <;> norm_num)
+
+/-- NEGATIVE: the same household (same beliefs, payoffs, savings,
+holdings, `δ = 0`, prices and `Kkt`, as in `long_bound_witness`),
+but the short portfolio `a = ![0, -1]`, dropping the named
+hypothesis `ha : ∀ j, 0 ≤ a j` of `long_bound`. Its kernel value
+is `-1` while its cost is `-2`, so the conclusion of
+`long_bound` fails: a short position in a project priced above
+its kernel value is valued above its (negative) cost. -/
+theorem long_bound_without_nonneg_portfolio_NEGATIVE :
+    Kkt (![(1 / 2 : ℝ), (1 / 2 : ℝ)] : Fin 2 → ℝ) (0 : ℝ) (fun (s : Fin 2) (j : Fin 2) => ![(1 : ℝ), ![(0 : ℝ), (2 : ℝ)] s] j)
+        (1 : ℝ) (![(1 : ℝ), (2 : ℝ)] : Fin 2 → ℝ) (![(1 : ℝ), (0 : ℝ)] : Fin 2 → ℝ) ∧
+      ¬ (∀ (j : Fin 2), (0 : ℝ) ≤ (![(0 : ℝ), (-1 : ℝ)] : Fin 2 → ℝ) j) ∧
+      ¬ (∑ s : Fin 2, φ (![(1 / 2 : ℝ), (1 / 2 : ℝ)] : Fin 2 → ℝ) (0 : ℝ) (fun (s : Fin 2) (j : Fin 2) => ![(1 : ℝ), ![(0 : ℝ), (2 : ℝ)] s] j) (1 : ℝ) (![(1 : ℝ), (0 : ℝ)] : Fin 2 → ℝ) s *
+        (∑ j : Fin 2, (![(0 : ℝ), (-1 : ℝ)] : Fin 2 → ℝ) j * (fun (s : Fin 2) (j : Fin 2) => ![(1 : ℝ), ![(0 : ℝ), (2 : ℝ)] s] j) s j) ≤
+      ∑ j : Fin 2, (![(0 : ℝ), (-1 : ℝ)] : Fin 2 → ℝ) j * (![(1 : ℝ), (2 : ℝ)] : Fin 2 → ℝ) j) := by
+  have hk : Kkt (![(1 / 2 : ℝ), (1 / 2 : ℝ)] : Fin 2 → ℝ) (0 : ℝ) (fun (s : Fin 2) (j : Fin 2) => ![(1 : ℝ), ![(0 : ℝ), (2 : ℝ)] s] j)
+        (1 : ℝ) (![(1 : ℝ), (2 : ℝ)] : Fin 2 → ℝ) (![(1 : ℝ), (0 : ℝ)] : Fin 2 → ℝ) := by
+      refine ⟨fun j => by fin_cases j <;> norm_num,
+        by norm_num [Fin.sum_univ_two],
+        fun s => by fin_cases s <;> norm_num [W, Fin.sum_univ_two],
+        fun j => by fin_cases j <;> norm_num [mrs, G, kw, pw, W, Fin.sum_univ_two],
+        ?_⟩
+      intro j hj
+      fin_cases j
+      · norm_num [mrs, G, kw, pw, W, Fin.sum_univ_two]
+      · norm_num at hj
+  refine ⟨hk, ?_, ?_⟩
+  · intro ha
+    have h1 := ha 1
+    norm_num at h1
+  · norm_num [φ, M, G, pw, W, Fin.sum_univ_two]
+
+#print axioms CommonSpan.long_bound_witness
+#print axioms CommonSpan.long_bound_without_nonneg_portfolio_NEGATIVE
 
 end CommonSpan
 

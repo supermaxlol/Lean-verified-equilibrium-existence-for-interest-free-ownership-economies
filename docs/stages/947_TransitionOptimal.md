@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/TransitionOptimal.lean`](../../formal/TransitionOptimal.lean) (4 audited declarations; imports Mathlib, `TransitionEuler`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/TransitionOptimal.lean`](../../formal/TransitionOptimal.lean) (6 audited declarations; imports Mathlib, `TransitionEuler`). This backfill edit was not compiled and no CI verdict for it is in evidence; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
 
 Stage 946 showed that the transition path meets the Euler equation and transversality. This
 stage proves that those conditions are enough to rule out any better path.
@@ -22,3 +22,10 @@ concavity of `log` and of `K^α`, and the Euler equation to telescope the sum.
 ## Not claimed
 
 The limit statement is Stage 948.
+
+## Backfill witness and NEGATIVE
+
+- Check-first: no witness/NEGATIVE was in file. Added `gain_le_tail_witness`, applying `gain_le_tail` by name at `α = 1/2`, `A = 2`, `β = 1/2`, `K0 = 1`, constant feasible path `kk = fun _ => 1`, horizon `T = 0`.
+- Added `gain_le_tail_NEGATIVE`, dropping the single named hypothesis `hab` (`α * β < 1`) in the same model with `β = 3`; at `T = 0` the gain is `0` while the tail bound is `-3`, so the conclusion fails.
+- Audited count 4 → 6, with qualified `#print axioms` lines for both new declarations. No existing statement was changed or weakened.
+- Label mismatch flagged: the formal header states no PROVED/PARTIAL label, while this note keeps PROVED; the label is not upgraded. Not compiled in this evidence; no CI verdict.

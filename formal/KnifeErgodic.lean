@@ -83,6 +83,99 @@ theorem path_escape {ν : Measure (ℕ → ℝ)} [IsProbabilityMeasure ν] (hν 
   rw [hsn]
   linarith
 
+/-! ## Concrete witness and NEGATIVE for `ergodic_average`
+
+`Bool` with the Dirac measure at `true` and observable
+`φ = fun b => if b then 0 else 1`, so `∫ φ = 0`. The witness takes
+`f = id`, which is ergodic for this measure (every invariant set has
+full or null measure, since the mass sits at `true`). The NEGATIVE
+keeps the same space, measure and observable but takes the constant
+map `f = fun _ => false`, dropping the named hypothesis `hf`:
+`f` is not measure-preserving, hence not ergodic, and the time
+averages at `true` are `(n - 1) / n ≥ 1 / 2` for `n ≥ 2`, not
+tending to `∫ φ = 0`. -/
+
+/-- Non-vacuity witness. Every hypothesis of `ergodic_average` holds
+for `f = id` on `Bool` with the Dirac measure at `true` and
+`φ = fun b => if b then 0 else 1` (`hf`, ergodicity of `id` for the
+Dirac measure, and `hφ` are checked in the proof), and the headline
+is applied by name: almost surely the time averages tend to `∫ φ`.
+-/
+theorem ergodic_average_witness :
+    ∀ᵐ x ∂(Measure.dirac true),
+      Tendsto (fun n => birkhoffAverage ℝ id
+        (fun b => if b then (0 : ℝ) else 1) n x) atTop
+        (𝓝 (∫ y, (fun b => if b then (0 : ℝ) else 1) y
+          ∂(Measure.dirac true))) := by
+  have herg : Ergodic id (Measure.dirac true : Measure Bool) := by
+    refine ⟨MeasurePreserving.id _, ?_⟩
+    constructor
+    intro s _ _
+    rw [eventuallyEmptyOrUniv_iff]
+    by_cases h : true ∈ s
+    · exact Or.inl ((ae_dirac_iff MeasurableSet.of_discrete).2 h)
+    · exact Or.inr ((ae_dirac_iff MeasurableSet.of_discrete).2 h)
+  exact ergodic_average (μ := Measure.dirac true) (f := id)
+    (φ := fun b => if b then (0 : ℝ) else 1) herg
+    (integrable_dirac (by simp))
+
+/-- NEGATIVE. The same `Bool`, Dirac measure at `true` and observable
+`φ = fun b => if b then 0 else 1`, but `f = fun _ => false`: `hφ` is
+retained, while the named hypothesis `hf` of `ergodic_average` is
+dropped, since `f` is not measure-preserving (it sends the Dirac
+mass at `true` to `false`), hence not ergodic. The conclusion fails
+at `true`, a set of full measure: the averages are at least `1 / 2`
+from `n = 2` on, but `∫ φ = 0`. -/
+theorem ergodic_average_hf_drop_NEGATIVE :
+    ¬ Ergodic (fun _ : Bool => false) (Measure.dirac true) ∧
+      Integrable (fun b => if b then (0 : ℝ) else 1) (Measure.dirac true) ∧
+      ¬ ∀ᵐ x ∂(Measure.dirac true),
+          Tendsto (fun n => birkhoffAverage ℝ (fun _ : Bool => false)
+            (fun b => if b then (0 : ℝ) else 1) n x) atTop
+            (𝓝 (∫ y, (fun b => if b then (0 : ℝ) else 1) y
+              ∂(Measure.dirac true))) := by
+  have hnotmp : ¬ MeasurePreserving (fun _ : Bool => false)
+      (Measure.dirac true) (Measure.dirac true) := by
+    intro h
+    have hmap := h.map_eq
+    simp only [Measure.map_dirac] at hmap
+    have hcontra := congrFun (congrArg DFunLike.coe hmap) {true}
+    simp at hcontra
+  refine ⟨fun h => hnotmp h.toMeasurePreserving,
+    integrable_dirac (by simp), ?_⟩
+  intro hcon
+  have hlim := (ae_dirac_iff MeasurableSet.of_discrete).1 hcon
+  have hInt : (∫ y, (fun b => if b then (0 : ℝ) else 1) y
+      ∂(Measure.dirac true)) = 0 := by simp
+  rw [hInt] at hlim
+  obtain ⟨n, hnlt, hn2⟩ := ((hlim.eventually
+    (eventually_lt_nhds (show (0 : ℝ) < 1 / 2 by norm_num))).and
+    (eventually_ge_atTop 2)).exists
+  obtain ⟨m, rfl⟩ : ∃ m, n = m + 2 := ⟨n - 2, by omega⟩
+  change birkhoffAverage ℝ (fun _ : Bool => false)
+    (fun b => if b then (0 : ℝ) else 1) (m + 2) true < 1 / 2 at hnlt
+  have hiter : ∀ k, (fun _ : Bool => false)^[k] false = false := by
+    intro k
+    cases k with
+    | zero => rfl
+    | succ k => rw [Function.iterate_succ_apply']
+  have hsum : birkhoffSum (fun _ : Bool => false)
+      (fun b => if b then (0 : ℝ) else 1) (m + 2) true = m + 1 := by
+    rw [birkhoffSum, Finset.sum_range_succ']
+    simp [hiter]
+  have hge : (1 : ℝ) / 2 ≤ birkhoffAverage ℝ (fun _ : Bool => false)
+      (fun b => if b then (0 : ℝ) else 1) (m + 2) true := by
+    rw [birkhoffAverage, hsum, smul_eq_mul]
+    have hm : (0 : ℝ) ≤ m := Nat.cast_nonneg m
+    have h2 : ((m + 2 : ℕ) : ℝ)⁻¹ * ((m : ℝ) + 1)
+        = ((m : ℝ) + 1) / ((m : ℝ) + 2) := by
+      push_cast
+      rw [div_eq_mul_inv, mul_comm]
+    rw [h2, le_div_iff₀ (by positivity : (0 : ℝ) < m + 2)]
+    nlinarith
+  linarith
+
+
 end KnifeErgodic
 
 end
@@ -90,3 +183,5 @@ end
 #print axioms KnifeErgodic.ergodic_average
 #print axioms KnifeErgodic.path_lln
 #print axioms KnifeErgodic.path_escape
+#print axioms KnifeErgodic.ergodic_average_witness
+#print axioms KnifeErgodic.ergodic_average_hf_drop_NEGATIVE

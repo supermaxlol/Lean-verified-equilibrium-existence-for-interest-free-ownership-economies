@@ -87,6 +87,14 @@ consistency identity below.
   (Stage 1154 `infeasible_above_capacity`); within the date the
   shortage is backlog or rationing (Stages 1152, 1159), not a price.
 
+* `joint_clearing_consistent_witness`: the headline applied by name at one
+  input with unit cost `1 / 2`, `A = K = L = C = 1`, `α = 1 / 4`,
+  `γ = 1 / 2`, wage and rent `1 / 4`, `cons = invG = 1 / 4`, `p = Mh = 1 / 2`.
+* `joint_clearing_consistent_NEGATIVE_dropping_hp` (NEGATIVE): the same
+  state with input price `-1 / 2`, so `p = Mh = -1 / 2` and the
+  `JointClearing` package still holds, dropping only the named hypothesis
+  `hp : 0 < p`; factor payments plus the compute bill sum to `0`, not output.
+
 **Built on.** Stage 1171 (`ResourceFeasible`, `netOutput`,
 `resource_cost_identity_of_supplied_prices`, `resource_identity`), Stage 1167 (`Y`, `wageC`,
 `rentC`, `rC`, `euler_augmented`, `factor_shares`), Stage 1169
@@ -299,6 +307,68 @@ theorem price_cannot_clear_physical_shortage (cap : J → ℝ)
     ∀ x : J → ℝ, ¬ CostBasedComputeDispatch.FeasibleDispatch cap a X C x :=
   (CostBasedComputeDispatch.infeasible_above_capacity).1 hcap
 
+/-- **Non-vacuity witness for `joint_clearing_consistent`.** One input at
+price `1 / 2` and requirement `1`, so unit cost and compute price are
+`1 / 2`; `A = K = L = C = 1`, `α = 1 / 4`, `γ = 1 / 2`, wage and rent
+`1 / 4`, split `cons = invG = 1 / 4`, household spending `Mh = 1 / 2`, and
+`C = 1` is firm-optimal at that price: the headline consistency identities
+hold. -/
+theorem joint_clearing_consistent_witness :
+    (1 / 4) * 1 + (1 / 4) * 1 + (1 / 2) * 1 = Y 1 (1 / 4) (1 / 2) 1 1 1 ∧
+      (1 / 4) * 1 + (1 / 4) * 1
+        = netOutput 1 (1 / 4) (1 / 2) 1 1 1 (fun _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) ∧
+      (1 / 2 : ℝ) = (1 / 2) * Y 1 (1 / 4) (1 / 2) 1 1 1 ∧
+      (1 / 4 : ℝ) + 1 / 4 = (1 / 4) * 1 + (1 / 4) * 1 ∧
+      NetOutputAfterComputeCosts.inputDiversion (fun _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 = 1 / 2 :=
+  joint_clearing_consistent 1 (1 / 4) (1 / 2) 1 1 1 (1 / 4) (1 / 4)
+    (1 / 2) (1 / 4) (1 / 4) (1 / 2) (fun _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) ⟨⟨by norm_num, by norm_num, by
+        unfold resourceCostOf Y
+        norm_num [unitCost, Fin.sum_univ_one, Real.one_rpow]⟩,
+      by unfold wageC; norm_num [Real.one_rpow],
+      by unfold rentC; norm_num [Real.one_rpow],
+      by norm_num [unitCost, Fin.sum_univ_one], by norm_num,
+      by
+        unfold FirmOptimalComputeDemand.Cstar FirmOptimalComputeDemand.base
+        rw [show (1 : ℝ) / (1 - 1 / 2) = ((2 : ℕ) : ℝ) by norm_num,
+          Real.rpow_natCast]
+        norm_num [Real.one_rpow]⟩
+
+/-- **NEGATIVE: `joint_clearing_consistent` needs a positive compute price.**
+The same state, wage, rent and quantity as the witness, with input price
+`-1 / 2` so unit cost, compute price and household spending are `-1 / 2`
+and the split is `cons = 1`, `invG = 1 / 2`: the `JointClearing` package
+still holds and only the named hypothesis `hp : 0 < p` fails. Factor
+payments plus the compute bill then sum to `0`, not output `1`, and the
+headline conclusion fails. -/
+theorem joint_clearing_consistent_NEGATIVE_dropping_hp :
+    JointClearing 1 (1 / 4) (1 / 2) 1 1 1 (1 / 4) (1 / 4) (-1 / 2) 1
+        (1 / 2) (-1 / 2) (fun _ : Fin 1 => (-1 / 2 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) ∧
+      ¬ (0 : ℝ) < -1 / 2 ∧
+      ¬ ((1 / 4) * 1 + (1 / 4) * 1 + (-1 / 2) * 1
+          = Y 1 (1 / 4) (1 / 2) 1 1 1 ∧
+        (1 / 4) * 1 + (1 / 4) * 1
+          = netOutput 1 (1 / 4) (1 / 2) 1 1 1 (fun _ : Fin 1 => (-1 / 2 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) ∧
+        (-1 / 2 : ℝ) = (1 / 2) * Y 1 (1 / 4) (1 / 2) 1 1 1 ∧
+        (1 : ℝ) + 1 / 2 = (1 / 4) * 1 + (1 / 4) * 1 ∧
+        NetOutputAfterComputeCosts.inputDiversion (fun _ : Fin 1 => (-1 / 2 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1
+          = -1 / 2) := by
+  refine ⟨⟨⟨by norm_num, by norm_num, by
+        unfold resourceCostOf Y
+        norm_num [unitCost, Fin.sum_univ_one, Real.one_rpow]⟩,
+      by unfold wageC; norm_num [Real.one_rpow],
+      by unfold rentC; norm_num [Real.one_rpow],
+      by norm_num [unitCost, Fin.sum_univ_one], by norm_num,
+      by
+        unfold FirmOptimalComputeDemand.Cstar FirmOptimalComputeDemand.base
+        rw [show (1 : ℝ) / (1 - 1 / 2) = ((2 : ℕ) : ℝ) by norm_num,
+          Real.rpow_natCast]
+        norm_num [Real.one_rpow]⟩, by norm_num, fun h => ?_⟩
+  have h1 := h.1
+  unfold Y at h1
+  norm_num [Real.one_rpow] at h1
+
 end JointGoodsLabourComputeClearing
 
 #print axioms JointGoodsLabourComputeClearing.joint_clearing_consistent
@@ -310,3 +380,5 @@ end JointGoodsLabourComputeClearing
 #print axioms JointGoodsLabourComputeClearing.compute_raises_wage
 #print axioms JointGoodsLabourComputeClearing.clearing_without_funding
 #print axioms JointGoodsLabourComputeClearing.price_cannot_clear_physical_shortage
+#print axioms JointGoodsLabourComputeClearing.joint_clearing_consistent_witness
+#print axioms JointGoodsLabourComputeClearing.joint_clearing_consistent_NEGATIVE_dropping_hp

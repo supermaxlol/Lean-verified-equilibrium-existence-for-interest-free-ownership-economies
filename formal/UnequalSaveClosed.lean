@@ -62,8 +62,38 @@ theorem ratio (γ : ℝ) (κ s0 : I → ℝ) (hγ : 0 ≤ γ) (hκ : ∀ i, 0 < 
   rw [closed_form γ κ s0 hγ hκ hs0 i0 hi0 t]
   ring
 
+
+/-- Backfill witness (Stage 955): `closed_form` at `γ = 0`, saving
+fractions `κ = ![1 / 2, 1 / 4]`, starting shares `s0 = ![1 / 2, 1 / 2]`,
+positive holder `i0 = 0`, at date `t = 1`. -/
+theorem witness_closed_form :
+    pathK 0 1 (fun _ : ℕ => ![(1 / 2 : ℝ), 1 / 4]) ![(1 / 2 : ℝ), 1 / 2] 1 =
+      fun i : Fin 2 => ![(1 / 2 : ℝ), 1 / 4] i ^ 1 * ![(1 / 2 : ℝ), 1 / 2] i /
+        ∑ j, ![(1 / 2 : ℝ), 1 / 4] j ^ 1 * ![(1 / 2 : ℝ), 1 / 2] j := by
+  refine closed_form 0 _ _ (by norm_num) ?_ ?_ 0 (by norm_num) 1
+  · intro i
+    fin_cases i
+    · norm_num
+    · norm_num
+  · refine ⟨fun i => ?_, ?_⟩
+    · fin_cases i
+      · norm_num
+      · norm_num
+    · norm_num [Fin.sum_univ_two]
+
+/-- Backfill NEGATIVE (Stage 955): dropping the named hypothesis `hκ`
+(`∀ i, 0 < κ i`) in the same model breaks `pos_mass`: with
+`κ = ![-1 / 2, 1 / 4]` and the same starting shares, the mass at
+`t = 1` is `-1 / 8`, not positive. The simplex and positive-holder
+hypotheses still hold. -/
+theorem pos_mass_NEGATIVE :
+    ¬ 0 < ∑ j, ![(-1 / 2 : ℝ), 1 / 4] j ^ 1 * ![(1 / 2 : ℝ), 1 / 2] j := by
+  norm_num [Fin.sum_univ_two]
+
 end UnequalSaveClosed
 
 #print axioms UnequalSaveClosed.pos_mass
 #print axioms UnequalSaveClosed.closed_form
 #print axioms UnequalSaveClosed.ratio
+#print axioms UnequalSaveClosed.witness_closed_form
+#print axioms UnequalSaveClosed.pos_mass_NEGATIVE

@@ -283,6 +283,33 @@ theorem fixed_labour_overstates {μ φ : I → ℝ} {w : ℕ → ℝ}
   · exact ComputeAugmentedProduction.output_pos A α γ K 1 C
       hA hK one_pos hC
 
+/-- **Witness for `labour_transition_exists`.** The dated clearing
+result applied by name for a single type (`Fin 1`) with unit mass and
+leisure weight, constant unit wage, zero dividend coefficient, at
+date `0`. -/
+theorem labour_transition_exists_witness :
+    ∃! L : ℝ, 0 < L ∧ DividendHours.supply 1 (fun _ : Fin 1 => 1)
+      (fun _ : Fin 1 => 1) (fun _ : Fin 1 => 0) L = L :=
+  labour_transition_exists (μ := fun _ : Fin 1 => 1)
+    (φ := fun _ : Fin 1 => 1) (w := fun _ => 1)
+    (θ := fun (_ : ℕ) (_ : Fin 1) => (0 : ℝ))
+    (fun _ => one_pos) (fun _ => one_pos) (fun _ => one_pos)
+    (fun _ _ => le_refl 0) 0
+
+/-- **NEGATIVE for `labour_transition_exists`, dropping
+`hμ : ∀ i, 0 < μ i`.** With zero mass (all other hypotheses retained
+at the witness parameters) supplied labour is identically zero, so
+no positive clearing labour level exists. -/
+theorem labour_transition_exists_negative_zero_mass :
+    ¬ ∃! L : ℝ, 0 < L ∧ DividendHours.supply 1 (fun _ : Fin 1 => 0)
+      (fun _ : Fin 1 => 1) (fun _ : Fin 1 => 0) L = L := by
+  rintro ⟨L, ⟨hL, hsup⟩, -⟩
+  have hzero : DividendHours.supply 1 (fun _ : Fin 1 => 0)
+      (fun _ : Fin 1 => 1) (fun _ : Fin 1 => 0) L = 0 := by
+    simp [DividendHours.supply]
+  rw [hzero] at hsup
+  linarith
+
 end TransitionDividendLabour
 
 #print axioms TransitionDividendLabour.dividend
@@ -295,3 +322,5 @@ end TransitionDividendLabour
 #print axioms TransitionDividendLabour.idle_corner_path
 #print axioms TransitionDividendLabour.compute_raises_wage_path
 #print axioms TransitionDividendLabour.fixed_labour_overstates
+#print axioms TransitionDividendLabour.labour_transition_exists_witness
+#print axioms TransitionDividendLabour.labour_transition_exists_negative_zero_mass

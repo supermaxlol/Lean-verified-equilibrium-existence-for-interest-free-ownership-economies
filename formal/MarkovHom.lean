@@ -140,9 +140,85 @@ theorem coeff_limit_hom {ahi : ℝ} (h0 : 0 ≤ ahi) (h1 : ahi < 1)
 
 end
 
+/-- Witness: two states (`Fin 2`) with certainty equivalent
+`M e f = (1 / 2) * ((f 0 + f 1) / 2)`, monotone and positively
+homogeneous of degree 1, with `M e (fun _ => c) = (1 / 2) * c` on
+constants, so the bound holds with `ahi = 1 / 2`. `coeff_limit_hom`
+applied by name gives a nonnegative coefficient `Bs` solving
+`Bs e = 1 + M e Bs` in every state, unique among nonnegative solutions,
+with `Bm M n → Bs`; the two equations have the same right-hand side, so
+`Bs 0 = Bs 1` and `Bs 0 = 2`. -/
+theorem coeff_limit_hom_witness :
+    ∃ Bs : Fin 2 → ℝ,
+      (∀ e : Fin 2, Bs e = 1 + (1 / 2 : ℝ) * ((Bs 0 + Bs 1) / 2)) ∧
+      0 ≤ Bs ∧
+      (∀ W : Fin 2 → ℝ,
+        (∀ e : Fin 2, W e = 1 + (1 / 2 : ℝ) * ((W 0 + W 1) / 2)) → 0 ≤ W → W = Bs) ∧
+      Tendsto (fun n : ℕ =>
+        Bm (fun (_ : Fin 2) (f : Fin 2 → ℝ) => (1 / 2 : ℝ) * ((f 0 + f 1) / 2)) n)
+        atTop (𝓝 Bs) ∧
+      Bs 0 = 2 := by
+  have hM : ∀ (e : Fin 2) (f g : Fin 2 → ℝ), f ≤ g →
+      (1 / 2 : ℝ) * ((f 0 + f 1) / 2) ≤ (1 / 2 : ℝ) * ((g 0 + g 1) / 2) := by
+    intro _e f g hfg
+    have h0 : f 0 ≤ g 0 := hfg 0
+    have h1 : f 1 ≤ g 1 := hfg 1
+    linarith
+  have hH : ∀ (e : Fin 2) (f : Fin 2 → ℝ) (c : ℝ), 0 ≤ c →
+      (1 / 2 : ℝ) * (((fun x : Fin 2 => c * f x) 0 + (fun x : Fin 2 => c * f x) 1) / 2) =
+        c * ((1 / 2 : ℝ) * ((f 0 + f 1) / 2)) := by
+    intro _e f c _hc
+    show (1 / 2 : ℝ) * ((c * f 0 + c * f 1) / 2) = c * ((1 / 2 : ℝ) * ((f 0 + f 1) / 2))
+    ring
+  obtain ⟨Bs, hfix, hBs, huniq, hlim⟩ := coeff_limit_hom (E := Fin 2)
+    (M := fun (_ : Fin 2) (f : Fin 2 → ℝ) => (1 / 2 : ℝ) * ((f 0 + f 1) / 2))
+    hM hH (ahi := (1 / 2 : ℝ)) (by norm_num) (by norm_num)
+    (fun (_e : Fin 2) (c : ℝ) (_hc : 0 ≤ c) => by
+      show (1 / 2 : ℝ) * (((fun _ : Fin 2 => c) 0 + (fun _ : Fin 2 => c) 1) / 2) ≤
+        (1 / 2 : ℝ) * c
+      linarith)
+  refine ⟨Bs, hfix, hBs, huniq, hlim, ?_⟩
+  have h0 := hfix 0
+  have h1 := hfix 1
+  linarith
+
+/-- NEGATIVE: dropping the named hypothesis `h1 : ahi < 1` in
+`coeff_limit_hom` (here `ahi = 1`), in the same two-state model with
+the undiscounted certainty equivalent `M e f = (f 0 + f 1) / 2`, which
+is still monotone and positively homogeneous of degree 1, still
+satisfies `M e (fun _ => c) ≤ 1 * c` on constants, and `0 ≤ ahi` is
+retained. No nonnegative coefficient solves `Bs e = 1 + M e Bs` in
+every state: the two equations give `Bs 0 = Bs 1`, hence
+`Bs 0 = 1 + Bs 0`. -/
+theorem coeff_limit_hom_without_discount_NEGATIVE :
+    (∀ (_e : Fin 2) (f g : Fin 2 → ℝ), f ≤ g → (f 0 + f 1) / 2 ≤ (g 0 + g 1) / 2) ∧
+    (∀ (_e : Fin 2) (f : Fin 2 → ℝ) (c : ℝ), 0 ≤ c →
+      ((fun x : Fin 2 => c * f x) 0 + (fun x : Fin 2 => c * f x) 1) / 2 =
+        c * ((f 0 + f 1) / 2)) ∧
+    (∀ (_e : Fin 2) (c : ℝ), 0 ≤ c →
+      ((fun _ : Fin 2 => c) 0 + (fun _ : Fin 2 => c) 1) / 2 ≤ (1 : ℝ) * c) ∧
+    ¬ ∃ Bs : Fin 2 → ℝ, (∀ e : Fin 2, Bs e = 1 + (Bs 0 + Bs 1) / 2) ∧ 0 ≤ Bs := by
+  refine ⟨fun (_e : Fin 2) (f g : Fin 2 → ℝ) (hfg : f ≤ g) => by
+      have h0 : f 0 ≤ g 0 := hfg 0
+      have h1 : f 1 ≤ g 1 := hfg 1
+      linarith,
+    fun (_e : Fin 2) (f : Fin 2 → ℝ) (c : ℝ) (_hc : 0 ≤ c) => by
+      show (c * f 0 + c * f 1) / 2 = c * ((f 0 + f 1) / 2)
+      ring,
+    fun (_e : Fin 2) (c : ℝ) (_hc : 0 ≤ c) => by
+      show (c + c) / 2 ≤ (1 : ℝ) * c
+      linarith,
+    ?_⟩
+  rintro ⟨Bs, hfix, _hBs⟩
+  have h0 := hfix 0
+  have h1 := hfix 1
+  linarith
+
 end MarkovHom
 
 end
 
 #print axioms MarkovHom.fixed_unique
 #print axioms MarkovHom.coeff_limit_hom
+#print axioms MarkovHom.coeff_limit_hom_witness
+#print axioms MarkovHom.coeff_limit_hom_without_discount_NEGATIVE

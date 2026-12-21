@@ -1,8 +1,8 @@
 # Stage 840 — SequentialEconomy (a sequential economy with a budget at every date)
 
-Status: PROVED
+Status: PROVED (the formal header carries no explicit status label — mismatch flagged; the label is retained as the header makes no stronger claim, and no label is upgraded).
 
-File: [`formal/SequentialEconomy.lean`](../../formal/SequentialEconomy.lean) (16 audited declarations; imports ArrowDebreuGeneral). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 16 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
+File: [`formal/SequentialEconomy.lean`](../../formal/SequentialEconomy.lean) (18 audited declarations; imports ArrowDebreuGeneral). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for all declarations, but their audit output is not in evidence.
 
 ## Why this stage
 
@@ -52,3 +52,7 @@ Goods are dated, `D × G`, as in Stage 839.
 - **Convergence** of any adjustment process.
 - **An infinite horizon.** `D` is finite.
 - **Money and nominal exchange rates.**
+
+## Witness and NEGATIVE (backfill)
+
+The formal file carried no witness/NEGATIVE pair and there is no separate `Witness840` module, so an in-file pair was added. `sequential_equilibrium_witness` applies `sequential_equilibrium` by name to two households, two enterprises, two dates and one good per date, with tastes `U i x = x (0, ()) + (i + 1) * x (1, ())`, endowments `ω i s = i + s.1 + 2`, half shares, production sets `{0}` and funded capital-call bound `c = 1`; `hss` is discharged and the full headline conclusion is stated. `sequential_equilibrium_NEGATIVE` keeps the same tastes, endowments and shares but each production set is the segment from inaction to the plan calling `100` at date `0` and paying `1000` at date `1`, with `c = 100`, dropping the single named field `funded` (compactness, convexity, inaction, `Y_call` and `hss` still hold, and `funded` fails at household `0`, date `0`). Prices are forced to `1` at each date, each enterprise maximises only at the full plan, date-`0` owner wealth is negative, and the full headline conclusion is false.

@@ -86,8 +86,46 @@ theorem golden_share (hα : 0 < α) (hα1 : α < 1) (hA : 0 < A) (hδ : 0 < δ) 
 theorem optimal_share_below (hα : 0 < α) (β : ℝ) (hβ1 : β < 1) : α * β < α := by
   nlinarith
 
+/-- Concrete witness. Capital share one half, productivity two,
+depreciation one half and saving share one quarter: rest consumption at
+share one quarter is at most rest consumption at the golden share one
+half, by `golden_share`. -/
+theorem golden_share_witness :
+    crest (1 / 2 : ℝ) 2 (1 / 2) (1 / 4) ≤ crest (1 / 2 : ℝ) 2 (1 / 2) (1 / 2) :=
+  golden_share (by norm_num) (by norm_num) (by norm_num) (by norm_num) (1 / 4)
+    (by norm_num) (by norm_num)
+
+/-- NEGATIVE. Drop the named hypothesis `hα1` (`α < 1`). At capital share
+two, productivity two, depreciation one half and saving share one half,
+rest consumption is one quarter, while at the share `α = 2` it is
+negative, so the golden-share inequality fails. -/
+theorem golden_share_NEGATIVE :
+    ¬ crest (2 : ℝ) 2 (1 / 2) (1 / 2) ≤ crest (2 : ℝ) 2 (1 / 2) 2 := by
+  have hk1 : kss (2 : ℝ) 2 (1 / 2) (1 / 2) = 1 / 2 := by
+    unfold kss
+    rw [show ((1 / 2 : ℝ) * 2 / (1 / 2)) = 2 by norm_num,
+      show ((1 - (2 : ℝ))⁻¹) = -1 by norm_num, Real.rpow_neg_one]
+    norm_num
+  have hk2 : kss (2 : ℝ) 2 (1 / 2) 2 = 1 / 8 := by
+    unfold kss
+    rw [show ((2 : ℝ) * 2 / (1 / 2)) = 8 by norm_num,
+      show ((1 - (2 : ℝ))⁻¹) = -1 by norm_num, Real.rpow_neg_one]
+    norm_num
+  have hc1 : crest (2 : ℝ) 2 (1 / 2) (1 / 2) = 1 / 4 := by
+    unfold crest
+    rw [hk1, Real.rpow_two]
+    norm_num
+  have hc2 : crest (2 : ℝ) 2 (1 / 2) 2 = -1 / 32 := by
+    unfold crest
+    rw [hk2, Real.rpow_two]
+    norm_num
+  rw [hc1, hc2]
+  norm_num
+
 end SolowGoldenSaving
 
 #print axioms SolowGoldenSaving.log_cons
 #print axioms SolowGoldenSaving.golden_share
 #print axioms SolowGoldenSaving.optimal_share_below
+#print axioms SolowGoldenSaving.golden_share_witness
+#print axioms SolowGoldenSaving.golden_share_NEGATIVE

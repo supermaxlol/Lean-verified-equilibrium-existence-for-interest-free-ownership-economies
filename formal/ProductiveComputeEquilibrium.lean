@@ -262,6 +262,45 @@ theorem regressions (A α β γ K C : ℝ)
   have hess := no_compute_no_output A α γ K 1 hγ hA hK one_pos
   exact ⟨hzero, hess.1, hess.2.2⟩
 
+/-- **Witness for `productive_compute_assembly_supplied_allocation`.**
+The headline applied by name at `A = 4`, `α = 1 / 2`, `β = 2 / 3`,
+`γ = 1 / 4`, `uc = 1`, `lam = 1 / 2`, `ph = 1`, outflow
+`(1 / 2, 0, 0)`, for any input prices/requirements `q a` pricing the
+unit cost at `1`. -/
+theorem productive_compute_assembly_witness (q a : Fin 1 → ℝ)
+    (hqa : unitCost q a = 1) :
+    ∃ eq : ProductiveComputeEq 4 (1 / 2) (2 / 3) (1 / 4) 1 (1 / 2) 1
+        (1 / 2) 0 0 q a,
+      eq.K = KsC 4 (1 / 2) (2 / 3) (1 / 4) 1 ∧
+      eq.C = Cs 4 (1 / 2) (2 / 3) (1 / 4) 1 ∧
+      eq.Kc = Kcs 4 (1 / 2) (2 / 3) (1 / 4) 1 (1 / 2) 1 (1 / 2 + 0 + 0) ∧
+      ∀ _t : ℕ, JointClearing 4 (1 / 2) (1 / 4) eq.K 1 eq.C eq.w eq.r 1
+        eq.cons eq.K ((1 / 4) * Y 4 (1 / 2) (1 / 4) eq.K 1 eq.C) q a :=
+  productive_compute_assembly_supplied_allocation 4 (1 / 2) (2 / 3)
+    (1 / 4) 1 (1 / 2) 1 (1 / 2) 0 0 q a
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) hqa
+    (by norm_num) (by norm_num) (by norm_num)
+
+/-- **NEGATIVE for `productive_compute_assembly_supplied_allocation`,
+dropping `hlam : 0 < lam`.** At `lam = 0` (all other headline
+hypotheses retained at the witness parameters) the reproducing
+compute stock `Kcs` is zero, contradicting the equilibrium object's
+`Kc_pos`, so no equilibrium at the closed-form stocks exists. -/
+theorem productive_compute_assembly_negative_lam_zero (q a : Fin 1 → ℝ) :
+    ¬ ∃ eq : ProductiveComputeEq 4 (1 / 2) (2 / 3) (1 / 4) 1 0 1
+        (1 / 2) 0 0 q a,
+      eq.K = KsC 4 (1 / 2) (2 / 3) (1 / 4) 1 ∧
+      eq.C = Cs 4 (1 / 2) (2 / 3) (1 / 4) 1 ∧
+      eq.Kc = Kcs 4 (1 / 2) (2 / 3) (1 / 4) 1 0 1 (1 / 2 + 0 + 0) ∧
+      ∀ _t : ℕ, JointClearing 4 (1 / 2) (1 / 4) eq.K 1 eq.C eq.w eq.r 1
+        eq.cons eq.K ((1 / 4) * Y 4 (1 / 2) (1 / 4) eq.K 1 eq.C) q a := by
+  rintro ⟨eq, -, -, hKc, -⟩
+  have hKc0 : eq.Kc = 0 := by
+    rw [hKc]
+    simp [Kcs]
+  linarith [eq.Kc_pos]
+
 end ProductiveComputeEquilibrium
 
 #print axioms ProductiveComputeEquilibrium.productive_compute_assembly_supplied_allocation
@@ -269,3 +308,5 @@ end ProductiveComputeEquilibrium
 #print axioms ProductiveComputeEquilibrium.worked_example
 #print axioms ProductiveComputeEquilibrium.boundaries
 #print axioms ProductiveComputeEquilibrium.regressions
+#print axioms ProductiveComputeEquilibrium.productive_compute_assembly_witness
+#print axioms ProductiveComputeEquilibrium.productive_compute_assembly_negative_lam_zero

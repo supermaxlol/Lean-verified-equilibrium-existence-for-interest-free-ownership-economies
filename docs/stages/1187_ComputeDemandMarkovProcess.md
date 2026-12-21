@@ -85,7 +85,20 @@ mass, degenerate recovery, two NEGATIVE boundaries.
   alternates forever, no limit from a non-stationary start
   (Stage 1041 `no_convergence_flip`).
 
-11 theorems, each with `#print axioms`; no sorry/admit.
+- `witness_clearing_statewise`: `clearing_statewise` applied by name
+  at `θ = 1 / 2`, `p = 2`, two-state kernel
+  `MarkovShocks.kernel (1 / 2) (1 / 2)`, constant expenditure `4`.
+- `clearing_statewise_NEGATIVE_dropping_hθ1` (NEGATIVE): same price
+  and shock, `θ = 1`, dropping only `hθ1 : θ < 1`; derived goods
+  demand is `0`, so the headline conclusion fails.
+
+13 theorems, each with `#print axioms`; no sorry/admit. Label PARTIAL
+matches the formal header. Backfill additions
+(`witness_clearing_statewise`,
+`clearing_statewise_NEGATIVE_dropping_hθ1`) were not compiled in this
+round and no CI verdict for them is in evidence; qualified
+`#print axioms` lines are present, but their audit output is not in
+evidence.
 
 ## Design corrections
 
@@ -103,8 +116,9 @@ mass, degenerate recovery, two NEGATIVE boundaries.
 - `degenerate_recovers` added per wave discipline 5 (every
   stage generalising a deterministic result carries the
   constant-shock recovery); the 1187 design section did not
-  list it explicitly. Declaration count is therefore 11
-  theorems against the design's 8–10 estimate.
+  list it explicitly. Declaration count was therefore 11
+  theorems against the design's 8–10 estimate, before the backfill
+  witness/NEGATIVE pair brought it to 13.
 - Firm leg stated with state-contingent stocks `K s, L s`
   (design definitions carried only the household leg); the
   identity is Stage 1169's per state, nothing new is derived

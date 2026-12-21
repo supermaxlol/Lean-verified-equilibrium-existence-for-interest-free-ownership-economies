@@ -1,6 +1,6 @@
 # Stage 561: StrictPoolValue
 
-File: [`formal/StrictPoolValue.lean`](../../formal/StrictPoolValue.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx).
+File: [`formal/StrictPoolValue.lean`](../../formal/StrictPoolValue.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx).
 
 Label: **proved**, under the assumptions below.
 
@@ -19,3 +19,5 @@ Status: PROVED for log utility. CRRA with `δ ≠ 0` (every `δ > −1`) is stag
 (`StrictPoolCRRA`, PROVED, Lean-clean 2026-11-30). Because 524's values ignore the anticipated
 rate, the foreseen rate here is simply the median favourite; models where the anticipated rate enters values need
 stage 554 directly.
+
+Witness/NEGATIVE backfill: `vc_foreseen_witness` applies the headline to two households, own incomes `![![2, 1], ![1, 2]]`, pooled incomes `![![1, 1], ![1, 1]]`, state weights `1 / 2`. `vc_strict_NEGATIVE` drops the differing-income hypothesis (`hdiff`): own income equal to pooled income makes the pooling value constant, not strictly concave. The witness is for `vc_foreseen`; the NEGATIVE is for its strict-concavity input `vc_strict`, at the same state weights with own income set equal to pooled income. Label unchanged: PROVED for log utility (CRRA stage 585).

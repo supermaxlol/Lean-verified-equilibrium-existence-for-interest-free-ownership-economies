@@ -196,5 +196,5 @@ maintenance-path constancy after unfolding
 `min (1/25) (1/50)` in the witness; `nlinarith` hints in
 `credit_constraint` and `ownership_unchanged_NEGATIVE`.
 
-Fix note. New `human_capital_headline` joins investment, capture, skill path and wage legs. `headline_witness` applies it. `headline_NEGATIVE` drops positive capture. Status stays PARTIAL. OPEN: education time against production labour.
+Fix note. New `human_capital_headline` joins investment, capture, skill path and wage legs. `headline_witness` applies it. `headline_NEGATIVE` drops positive capture. Status stays PARTIAL. OPEN: education time against production labour. Pair already present on re-check (2026-12-21 backfill): no formal change this round, note only. Corrected count: 4 NEGATIVE theorems in total (3 stage NEGATIVEs above plus `headline_NEGATIVE`); 42 declarations, each with a qualified `#print axioms`. Not compiled locally this round; no compile claim — CI verdict is the parent's to obtain. Label remains PARTIAL, not upgraded.
 Composition OPEN: `cited_human_capital_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.

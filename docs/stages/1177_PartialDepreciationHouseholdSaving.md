@@ -49,6 +49,15 @@ saving share path, stationary share.
   the policy share violates the saving rule by the signed margin
   `(s - share) * Y`; the full-depreciation share `α * β` over-saves
   whenever `δ < 1`, because part of the stock survives.
+- `policy_not_constant_witness`: headline applied by name at
+  `A = 1, α = 1/2, γ = 1/4, β = δ = 1/2`, constant share `s = 0`, at
+  the distinct states `(1, 1, 1)` and `(2, 2, 2)`, where the saving
+  rule holds at both and the capital-output ratios agree.
+- `policy_not_constant_negative_full_depreciation` (NEGATIVE):
+  dropping `hδ1 : δ < 1` to `δ = 1` (other headline hypotheses
+  retained), the constant share `s = α * β = 1/4` satisfies the saving
+  rule at `(1, 1, 1)` and `(4, 1, 1)` while the capital-output ratios
+  are `1` and `2`: the headline conclusion fails.
 
 ## Not claimed
 
@@ -61,11 +70,11 @@ of `policy_optimal_partial`/`saving_share_partial`, not derived here.
 
 ## Verification
 
-Integrated in v2.31, compiled in the library: no oleans for the import chain
-(`OwnerSavingPath`, `JointHouseholdSaving`,
-`ComputeAugmentedProduction`, `FirmComputeInvestmentFunding`) in the
-local build tree, so CI compiles the integrated library. Named arguments are
-supplied explicitly on citations with section-implicit parameters
+The witness/NEGATIVE pair above was added in a backfill round that
+did not compile locally; CI is the verdict for it. Named arguments
+are supplied explicitly on citations with section-implicit parameters
 (`rule_iff`, `constant_share_negative`, `share_eq_sstar_iff`,
-`policy_optimal`, `Kp_pos`, `law`, `replacement_funded_iff`).
-Manifest, lakefile and axiom-log entries follow CI confirmation.
+`policy_optimal`, `Kp_pos`, `law`, `replacement_funded_iff`). The
+module carries 12 qualified `#print axioms` lines (10 pre-existing
+theorems plus the added pair); manifest and axiom-log entries follow
+CI confirmation.

@@ -115,6 +115,37 @@ theorem converges (α A β K0 : ℝ) (hα : 0 < α) (hα1 : α < 1) (hA : 0 < A)
   simp only [Function.comp]
   exact Real.exp_log (path_pos α A β K0 hα hA hβ hK0 t)
 
+/-- Concrete witness for `converges`, applied by name at `α = 1 / 2`,
+`A = 2`, `β = 1 / 2` and `K0 = 2`. -/
+theorem converges_witness :
+    Tendsto (kpath (1 / 2) 2 (1 / 2) 2) atTop (𝓝 (kstar_d (1 / 2) 2 (1 / 2) 1)) :=
+  converges (1 / 2) 2 (1 / 2) 2 (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)
+
+/-- NEGATIVE for `converges`, dropping the single named hypothesis `hα1`
+(`α < 1`) in the same model with `α = 1`; `hα`, `hA`, `hβ` and `hK0` still
+hold. The path is then constant at `2`, while the stationary stock is `1`,
+so it does not converge to the stationary stock. -/
+theorem converges_NEGATIVE :
+    ¬ Tendsto (kpath 1 2 (1 / 2) 2) atTop (𝓝 (kstar_d 1 2 (1 / 2) 1)) := by
+  have hconst : ∀ t : ℕ, kpath 1 2 (1 / 2) 2 t = 2 := by
+    intro t
+    induction t with
+    | zero => rfl
+    | succ t ih =>
+      show 1 * 2 * (1 / 2) * kpath 1 2 (1 / 2) 2 t ^ (1 : ℝ) = 2
+      rw [ih]
+      norm_num [Real.rpow_one]
+  have hkstar : kstar_d 1 2 (1 / 2) 1 = 1 := by
+    rw [kstar_one]
+    norm_num
+  intro h
+  rw [hkstar] at h
+  have hlim : Tendsto (fun _ : ℕ => (2 : ℝ)) atTop (𝓝 1) :=
+    h.congr (fun t => hconst t)
+  have heq := tendsto_nhds_unique hlim tendsto_const_nhds
+  norm_num at heq
+
 end TransitionPath
 
 #print axioms TransitionPath.path_pos
@@ -123,3 +154,5 @@ end TransitionPath
 #print axioms TransitionPath.log_gap
 #print axioms TransitionPath.fixed_point
 #print axioms TransitionPath.converges
+#print axioms TransitionPath.converges_witness
+#print axioms TransitionPath.converges_NEGATIVE

@@ -105,6 +105,38 @@ theorem equal_exact (γ lam c : ℝ) (hc : 0 < c) (s0 : I → ℝ) (hs0 : Simple
     field_simp
     ring
 
+
+/-- Concrete witness. Two households each saving the fraction `1 / 2`,
+issuance growth `γ = 1`, equal-sharing weight `λ = 0`, starting split
+`![1, 0]`: by `equal_exact` household `0`'s deviation from the equal
+share after one date is exactly `((1 + 0 * 1) / (1 + 1)) ^ 1` times its
+starting deviation. -/
+theorem equal_exact_witness :
+    path 1 0 (fun _ : Fin 2 => (1 / 2 : ℝ)) ![1, 0] 1 0 -
+        1 / (Fintype.card (Fin 2) : ℝ) =
+      ((1 + 0 * 1) / (1 + 1)) ^ 1 *
+        ((![1, 0] : Fin 2 → ℝ) 0 - 1 / (Fintype.card (Fin 2) : ℝ)) :=
+  equal_exact 1 0 (1 / 2) (by norm_num) ![1, 0]
+    ⟨fun i => by fin_cases i <;> norm_num, by norm_num [Fin.sum_univ_two]⟩
+    (by norm_num) (by norm_num) (by norm_num) 1 0
+
+/-- NEGATIVE. Drop the named hypothesis `hs0` (`Simplex s0`) in the same
+model, starting instead from `![2, 0]`, which is not on the simplex: the
+saving step renormalises it to `![1, 0]`, so after one date household
+`0` holds `3 / 4` and the `equal_exact` formula fails. -/
+theorem equal_exact_NEGATIVE :
+    ¬ (path 1 0 (fun _ : Fin 2 => (1 / 2 : ℝ)) ![2, 0] 1 0 -
+        1 / (Fintype.card (Fin 2) : ℝ) =
+      ((1 + 0 * 1) / (1 + 1)) ^ 1 *
+        ((![2, 0] : Fin 2 → ℝ) 0 - 1 / (Fintype.card (Fin 2) : ℝ))) := by
+  intro h
+  have hpath : path 1 0 (fun _ : Fin 2 => (1 / 2 : ℝ)) ![2, 0] 1 0 = 3 / 4 := by
+    norm_num [ManySaverInvariant.path, pathK, stepK, saveStep, VotedOwnership.issue,
+      Fin.sum_univ_two, Fintype.card_fin]
+  rw [hpath] at h
+  simp only [Fintype.card_fin, Matrix.cons_val_zero] at h
+  norm_num at h
+
 end ManySaverRate
 
 #print axioms ManySaverRate.mass_le_max
@@ -113,3 +145,5 @@ end ManySaverRate
 #print axioms ManySaverRate.rate_le_ratio
 #print axioms ManySaverRate.equal_rate
 #print axioms ManySaverRate.equal_exact
+#print axioms ManySaverRate.equal_exact_witness
+#print axioms ManySaverRate.equal_exact_NEGATIVE

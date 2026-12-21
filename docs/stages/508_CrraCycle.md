@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/CrraCycle.lean`](../../formal/CrraCycle.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 9 clean audits, no sorryAx).
+File: [`formal/CrraCycle.lean`](../../formal/CrraCycle.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 11 clean audits, no sorryAx).
 
 Label: **proved**, under the assumptions below.
 
@@ -23,3 +23,8 @@ substitution between now and later is one.
 Limits: the elasticity of substitution between consumption and wealth is one, which is what makes the
 saving rate constant; with a different elasticity it would depend on prices and is not treated. Later
 transfers are not foreseen. `path_of` is the general path construction.
+
+## Witness/NEGATIVE backfill
+- `cstep_exists_witness`: concrete `crraWitnessEconomy` (one state/project/household, `θ = K = ![1]`, `c = ![0]`, payoff `![![2]]`, beliefs `![1]`, saving rate `1/2`, pooling `0`), `δ = fun _ => 1`, savings `![4]`, state `0`; both hypotheses checked and `cstep_exists` applied.
+- `cstep_exists_NEGATIVE`: same economy/`δ`/state, named hypothesis `hS` (positive savings) dropped at `![-4]`; no CRRA step exists, since its equilibrium budget would spend `-4` at positive prices on nonnegative holdings.
+- Composition: `cstep_exists` composes stage 504's `crra_exists` with the stage-491 next-savings rule. Unit elasticity and unforseen transfers, as above, unchanged.

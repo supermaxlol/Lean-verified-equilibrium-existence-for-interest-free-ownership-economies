@@ -463,6 +463,40 @@ theorem liquidity_secondary_resolution_composition {ι : Type*}
     fun p hp => lt_of_le_of_lt (hcall.1 p hp) hliquid,
     hsec.1, hsec.2.2.1, hres.1, hres.2.1⟩
 
+/-- Concrete witness for `resolution_not_restoration` at assets `8`,
+dues `10`, owner loss `5` and equity `3`; both hypotheses are checked
+and the headline is applied by name. -/
+theorem resolution_not_restoration_witness :
+    (8 : ℝ) < 10 ∧ (3 : ℝ) < 5 ∧
+      (∀ _ : ResolutionOutcome, 0 < max ((10 : ℝ) - 8) 0) ∧
+      (∀ pay : ℝ, pay ≤ 8 → pay < 10) ∧
+      max ((5 : ℝ) - 3) 0 = 5 - 3 ∧
+      min (5 : ℝ) 3 = 3 ∧
+      (∃ (inc : Unit → ℝ) (net : Unit → ℝ) (a : Unit → Unit → ℝ),
+        (∀ i, 0 < inc i) ∧ (∀ i j, 0 ≤ a i j) ∧
+          CycleIterate.next inc net a () ≤ 0) := by
+  refine ⟨by norm_num, by norm_num, ?_⟩
+  exact resolution_not_restoration (assets := 8) (dues := 10)
+    (loss := 5) (equity := 3) (by norm_num) (by norm_num)
+
+/-- NEGATIVE for `resolution_not_restoration`, dropping the named
+hypothesis `hshort : assets < dues` in the same model (assets `8`,
+owner loss `5`, equity `3`) with dues lowered to `8`: `hexcess` still
+holds, but the write-off `max (8 - 8) 0` is `0`, so the
+positive-write-off leg fails. -/
+theorem resolution_not_restoration_NEGATIVE_dropping_hshort :
+    ¬ ((8 : ℝ) < 8) ∧ (3 : ℝ) < 5 ∧
+      ¬ ((∀ _ : ResolutionOutcome, 0 < max ((8 : ℝ) - 8) 0) ∧
+        (∀ pay : ℝ, pay ≤ 8 → pay < 8) ∧
+        max ((5 : ℝ) - 3) 0 = 5 - 3 ∧
+        min (5 : ℝ) 3 = 3 ∧
+        (∃ (inc : Unit → ℝ) (net : Unit → ℝ) (a : Unit → Unit → ℝ),
+          (∀ i, 0 < inc i) ∧ (∀ i j, 0 ≤ a i j) ∧
+            CycleIterate.next inc net a () ≤ 0)) := by
+  refine ⟨by norm_num, by norm_num, fun h => ?_⟩
+  have hpos := h.1 ResolutionOutcome.continue
+  norm_num at hpos
+
 end ComputeEnterpriseResolution
 
 #print axioms ComputeEnterpriseResolution.ResolutionOutcome
@@ -478,3 +512,5 @@ end ComputeEnterpriseResolution
 #print axioms ComputeEnterpriseResolution.resolution_not_restoration
 #print axioms ComputeEnterpriseResolution.bailout_is_transfer
 #print axioms ComputeEnterpriseResolution.liquidity_secondary_resolution_composition
+#print axioms ComputeEnterpriseResolution.resolution_not_restoration_witness
+#print axioms ComputeEnterpriseResolution.resolution_not_restoration_NEGATIVE_dropping_hshort

@@ -129,3 +129,38 @@ module. Counts 0 closed-conditional / 2 NEGATIVE-bounded /
 ## Rewire correction (2026-12-19, 7.7 VIII→VI/VII)
 
 Supersedes every drafting-time statement above that a predecessor capstone was not-yet-built, absent, undrafted or not imported, and every interface/rewire-owed statement for this wave. `PowerDistributionAcrossActors2017` imports `PowerConversionCapstone2008` and `PowerNetworkCapstone2016`; `PriorPowerInterface` is deleted and both headlines composed in the 2017 witness and as Stage 2024's final conjunct. `IntergenerationalPowerTransmission2022` imports `SocialReproductionMechanisms1997` and `SocialTemporalPowerCapstone2000`; `PriorReproductionInterface` is deleted and both headlines composed in the 2022 witness. Bridge witness/NEGATIVE/hollow and qualified axiom audits at 2017/2022. Wave VIII joined to IV, V, VI, VII. PARTIAL, counts 0/2/10. Fields 5/8/11/13/15/18 of the 18-field specification are updated by this correction: composition is now by the named real capstone headlines, translation loss is as stated here, and changed statements are exactly the rewire legs named here. No label upgrade. Merged to main; not a tagged release.
+
+## Generalisation correction (fix-brief hollow-headline round)
+
+The headline is now the quantified
+`powerDistributionAcrossActors2017_PARTIAL`: for any four
+actors and any four determinant profiles (individual,
+pressed individual, firm, institution), under named
+component conditions `hWealth`, `hRights`, `hCapability`,
+`hAccess`, `hHealth`, `hTime` and strict gaps
+`hFirmRightsGap`, `hInstitutionWealthGap`, the
+distribution spans individual/firm/institution kinds, the
+individual determinant-dominates the pressed profile and
+itself, firm and institution are incomparable in both
+directions, and aggregate wealth is exactly the sum of
+the four wealth components. The closed canonical
+conjunction is retained only as the witness check
+`powerDistributionAcrossActors2017_canonical_check_PARTIAL`;
+the Stage 2008/2016 capstone compositions and bridge
+witness/NEGATIVE/hollow are unchanged. Canonical witness
+`powerDistributionAcrossActors2017_PARTIAL_witness`
+applies the headline at the canonical actors and
+profiles. NEGATIVE
+`powerDistributionAcrossActors2017_general_NEGATIVE`
+drops the named hypothesis `hAccess` (access 0, other
+five components and both gaps holding): dominance fails
+although wealth is strictly higher. PARTIAL unchanged:
+measurement, derivation and 16-domain aggregation of the
+indices remain OPEN; no total-power scalar. Counts 0/2/10
+unchanged; no label upgrade. Fields 5/8/11/13/15/18 of
+the 18-field specification are updated by this
+correction: composition and translation loss are as
+stated here, and the changed statement is exactly the
+quantified headline replacing the closed canonical
+conjunction as headline. Merged to main; not a tagged
+release.

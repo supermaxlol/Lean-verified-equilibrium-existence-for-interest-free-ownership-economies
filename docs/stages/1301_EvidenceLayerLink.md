@@ -26,6 +26,12 @@ derived. Metering truth remains open (Stage 1252).
   investment.
 - `recognition_not_truth` (NEGATIVE): recognised is not done in
   either regime (Stage 1142).
+- Backfill pair: `evidence_backfill_witness` applies the headline
+  `underaudited_r0_worse` by name at the witness numbers;
+  `evidence_backfill_negative_h` (NEGATIVE) is the same model with
+  the single named hypothesis `h` (`a * F < price`) dropped by
+  raising the audit rate to the bound `1 / 4`, where the bound is
+  met and the headline conclusion fails.
 
 ## Witness
 

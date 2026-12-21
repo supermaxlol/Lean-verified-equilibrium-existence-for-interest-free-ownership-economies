@@ -37,6 +37,13 @@ rents, and the split is pinned exactly up to ties in unit cost.
   costs differ and nowhere else.
 - `infeasible_above_capacity`: demand above total capacity, or above what a shared
   input can support, admits no feasible dispatch.
+- `merit_order_optimal_witness`: `merit_order_optimal` applied by name at
+  costs `1, 2`, capacities `10, 10`, demand `12`, dispatch `(10, 2)` at
+  threshold `2`; no feasible dispatch meeting demand is cheaper.
+- `merit_order_optimal_NEGATIVE_dropping_hx` (NEGATIVE): same costs,
+  capacities and demand with reversed dispatch `(2, 10)`, dropping only the
+  named hypothesis `hx : MeritOrder c cap x lam`; cost `22` exceeds the
+  merit-order cost `14`, so optimality fails.
 - `dispatch_cost_is_input_bill`: at Stage 1153 unit costs `unitCostOp q a j`,
   dispatch cost is exactly the input bill at common prices `q`.
 
@@ -57,6 +64,9 @@ strong duality, not in the programme), rationing under excess demand (Stage 1159
 tied bottleneck rent split (Stage 1160), entry or capacity choice (Stages 1157/1163),
 strategic bidding (Stage 1158), multi-date clearing (Stage 1155), real-economy
 numbers.
+
+
+Backfill evidence: `merit_order_optimal_witness` and `merit_order_optimal_NEGATIVE_dropping_hx` added in this round (16 audited declarations in the formal file, up from 14); not compiled and no CI verdict in this evidence. Label aligned to the formal header (**PARTIAL**), no mismatch, no upgrade.
 
 ## Built on
 

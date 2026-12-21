@@ -102,6 +102,21 @@ the log does not already contain.
   happens at all. Liveness is claimed neither here nor in
   `EvidenceSafety`; it is a governance property (Wave 9, Stages
   1227–1236).
+- `headline_witness` (backfill witness, not compiled in this round,
+  no CI verdict in evidence): `ledger_replay_join` applied by name
+  at `witnessLedger` (one contract of amount `5`, one admitted event
+  with identifier `0`, recognised and paid sets `{0}`) and date `0`;
+  settled-stock, owed-stock, identifier-determines-event and find
+  legs stated.
+- `hwf_drop_NEGATIVE` (backfill NEGATIVE, not compiled in this
+  round, no CI verdict in evidence): same contract and paid set,
+  dropping the named hypothesis `hwf`
+  (`EventHistory.WF (L.hist t)`) by duplicating the event in the
+  history; replay double-settles, paying `10` rather than the single
+  amount `5`. Third NEGATIVE boundary, after `replay_not_truth` and
+  `consistency_not_liveness`. Label remains **PARTIAL**, aligned with
+  the formal header; manifest/axiom-log counts follow CI
+  confirmation.
 
 ## Supplied, derived, not claimed
 
@@ -147,9 +162,12 @@ Imports: `EvidenceGate`, `RecognitionTransitions`, `EventHistory`,
 `RecognisedReceipts`, `EventEconomy`, `EscPrimitives`,
 `CanonicalState`, `EvidenceAdmission`, `ComputeEventStateContracts`,
 `RightsObligations`, `PrimaryEscrow`: each used by name in the module.
-10 declarations (1 structure, 1 definition, 8 theorems), `#print axioms`
-on the definition and every theorem. Manifest, lakefile and axiom-log
-entries follow CI confirmation at the wave boundary.
+13 declarations (1 structure, 2 definitions including
+`witnessLedger`, 10 theorems) after the backfill witness/NEGATIVE
+pair; 10 declarations (1 structure, 1 definition, 8 theorems) before
+it. `#print axioms` on the definitions and every theorem. Manifest,
+lakefile and axiom-log entries follow CI confirmation at the wave
+boundary.
 
 ## Risks
 

@@ -123,3 +123,16 @@ Imports: `CorrelatedPool`, `PoolingLimit`, `RiskWelfare`,
 `HonestPool`, `StateContingentComputeClaims`,
 `ComputeIncomeRiskSharing`, `StochasticComputeSolvency`.
 Manifest, lakefile root and axiom-log entries follow CI confirmation.
+
+## Backfill witness / NEGATIVE
+
+Status remains **PARTIAL**; no label upgrade. The module now has
+1 structure + 1 definition + 10 theorems, each theorem (and the
+structure/definition) with qualified `#print axioms`.
+`pooling_gain_correlation_witness` applies
+`pooling_gain_correlation` by name at `n = 4`, `σ2 = 8`, `ρ = 1 / 2`,
+with share `5` above the floor `4` and tending to it.
+`pooling_gain_correlation_drop_hρ_NEGATIVE` keeps `n = 4`, `σ2 = 8`,
+drops the named hypothesis `hρ` at `ρ = 2`, and shows the floor leg
+then fails (share `14 < 16`). These additions were not compiled in
+this backfill round; CI is the verdict.

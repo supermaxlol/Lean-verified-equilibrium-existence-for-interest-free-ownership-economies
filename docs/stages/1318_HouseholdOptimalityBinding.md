@@ -1,8 +1,9 @@
 # Stage 1318: HouseholdOptimalityBinding — household optimality bound to the equilibrium path
 
 **Status: PARTIAL.** Milestone 1 of the closure programme,
-second stage. Integrated in v2.32, compiled in the library; CI compiles the integrated library. Manifest, lakefile and axiom-log entries follow CI
-confirmation. No complete-economy claim is made.
+second stage. Not compiled in this backfill round; any CI
+verdict, manifest, lakefile and axiom-log entries are the
+parent's to record. No complete-economy claim is made.
 
 ## Objective
 
@@ -52,7 +53,7 @@ compute quantity, distribution, returns and funds at every leg.
   price at unit cost, successor shares by `stepK` at `par.κ`,
   and stored hours at `t + 1` aggregating to `eq.sel (t + 1)`
   labour when `t + 1 < T`.
-- `kappa_pinned`: under the named identification
+- `kappa_equality_from_supplied_identification`: under the named identification
   `par.κ = OwnershipShareMap.weightsOf par` (Stage 1257) and
   vote agreement, successor shares are Stage 1257
   `shareSuccessor` at patience weights, the Stage 1240 saving
@@ -102,7 +103,7 @@ optimality, supply fill and the rest are regime hypotheses,
 discharged along a path only through the Stage 1256 good-set
 closure, whose whole-domain form remains open; the
 identification `par.κ = weightsOf par` and vote agreement in
-`kappa_pinned`; stationary expected income in the saving
+`kappa_equality_from_supplied_identification`; stationary expected income in the saving
 concept (Stage 1249), so the KKT leg is two-date at derived
 income, not full intertemporal plan optimality along the
 path; the unit-cost price of the slack regime (Stage 1255),
@@ -163,3 +164,23 @@ OPEN remainder. The regime at each date and the kappa identification remain supp
 Status: PARTIAL. The headline is a supplied, projection, consistency or bridge bundle where the name now says so.
 It is not a derivation of the supplied objects.
 Deriving those objects at one tuple, or proving the sharp form where a margin form is used, is OPEN.
+
+## Backfill audit (routine, note only)
+
+Witness/NEGATIVE pair already present, so no formal addition.
+Headline applied by name:
+`binding_and_field_projections_at_supplied_equilibrium`, in
+`equilibrium_household_binding_witness` at date `0`, horizon
+`1`, of the concrete equilibrium (labour `1 / 4`). NEGATIVE:
+`kappa_not_identified_on_path` — dropping the named
+identification `par.κ = weightsOf par`, the successor does not
+pin the saving weights beyond positive scale. Count: 12
+declarations, each with a qualified `#print axioms`.
+Header/note flag: the formal header's Results list names
+`binding_witness` but not the later
+`equilibrium_household_binding_witness`, and its Status
+paragraph still carries a compiled-in-the-library claim; this
+note does not repeat that claim and no compilation was run in
+this round. The stale name `kappa_pinned` in this note is
+corrected above to the formal name. Label remains PARTIAL in
+both header and note; no upgrade.

@@ -2,7 +2,7 @@
 
 **Status: PARTIAL.** Milestone 5 (endogenous governance), closure
 target 1338. Module: `EndogenousParticipationAndVoting.lean`
-(686 lines, 51 declarations, qualified `#print axioms` per
+(700 lines, 51 declarations, qualified `#print axioms` per
 declaration). Not compiled locally: the landed base modules have no
 prebuilt oleans in this workspace, so citations are grep-verified
 against exact names and signatures in `lean-work/formal/` and the
@@ -112,6 +112,22 @@ Witness. `participation_witness` applies the carrying characterisation through `
 NEGATIVE. `abstention_amplifies_decisiveness`, `share_alone_not_participation`, and `pure_fixed_point_may_fail` are the negatives.
 
 OPEN remainder. The voting rule and quota remain supplied.
+
+Backfill recheck (2026-12-21): no `Witness1338` module; the pair is
+already in `formal/EndogenousParticipationAndVoting.lean`
+(700 lines, 51 declarations, 51 qualified `#print axioms`).
+`participation_witness` is the concrete `Fin 3` model (shares
+`![2/5, 2/5, 1/5]`, participant set `{0}`, effective total `2 / 5`,
+gain `1` at cost `0`) and reaches the headline characterisation
+`carries_iff` by name through `witness_carries`
+(`rw [carries_iff]`); principal NEGATIVE
+`share_alone_not_participation` drops the cost-below-gain condition
+on the same share/rule/payoffs — cost `0` participates, cost `2`
+against gain `1` abstains — with
+`abstention_amplifies_decisiveness` dropping full participation.
+Three NEGATIVEs in total, as listed above. Label remains PARTIAL,
+not upgraded. This recheck was note-only and not compiled locally;
+no compile verdict is claimed for this round.
 
 ## Priority 2 hollow headline audit
 

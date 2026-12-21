@@ -204,6 +204,44 @@ theorem stationary_floor_pos [Nonempty I] (γ lam : ℝ) (hγ : 0 < γ) (hl1 : l
     0 < (1 - lam) * γ / (Fintype.card I : ℝ) / (1 + γ) :=
   div_pos (div_pos (mul_pos (by linarith) hγ) (card_pos_real (I := I))) (by linarith)
 
+/-- Concrete witness for `stationary_exists`, applied by name at two
+households (`Fin 2`), `γ = 1`, `λ = 1 / 2`, and equal patience
+`β = fun _ : Fin 2 => 1 / 2`: a stationary distribution of shares
+exists and every household holds at least the equal-grant floor in
+it. -/
+theorem stationary_exists_witness :
+    ∃ s : Fin 2 → ℝ, Simplex s ∧
+      jointStep 1 (1 / 2) (fun _ : Fin 2 => (1 / 2 : ℝ)) s = s ∧
+      ∀ i, (1 - 1 / 2) * 1 / (Fintype.card (Fin 2) : ℝ) / (1 + 1) ≤ s i :=
+  stationary_exists 1 (1 / 2) (fun _ : Fin 2 => (1 / 2 : ℝ))
+    (by norm_num) (by norm_num) (by norm_num) (fun j => by norm_num)
+
+/-- NEGATIVE for `stationary_exists`, dropping the single named
+hypothesis `hl0` (`0 ≤ lam`). The model is the witness model with
+`λ = -2` in place of `λ = 1 / 2`; every other parameter and
+hypothesis is unchanged, including `hl1`. The conclusion is false:
+equal patience makes `patienceStep` the identity on the simplex, so a
+fixed distribution satisfies `s i = (-s i + 3 / 2) / 2`, i.e. every
+share is `1 / 2`, below the floor `(1 - (-2)) / 2 / 2 = 3 / 4`. -/
+theorem stationary_exists_NEGATIVE :
+    ¬ ∃ s : Fin 2 → ℝ, Simplex s ∧
+      jointStep 1 (-2) (fun _ : Fin 2 => (1 / 2 : ℝ)) s = s ∧
+      ∀ i, (1 - (-2)) * 1 / (Fintype.card (Fin 2) : ℝ) / (1 + 1) ≤ s i := by
+  rintro ⟨s, hs, hfix, hfloor⟩
+  have hsumβ : ∑ j : Fin 2, (1 / 2 : ℝ) * s j = 1 / 2 := by
+    rw [← Finset.mul_sum, hs.2]
+    norm_num
+  have hi : ∀ i : Fin 2, s i = 1 / 2 := by
+    intro i
+    have h := congrFun hfix i
+    simp only [jointStep, VotedOwnership.issue, patienceStep] at h
+    rw [Fintype.card_fin, hsumβ,
+      show (1 / 2 : ℝ) * s i / (1 / 2) = s i by ring] at h
+    linarith
+  have hf := hfloor 0
+  rw [Fintype.card_fin, hi 0] at hf
+  norm_num at hf
+
 end GrantSaving
 
 end
@@ -219,3 +257,5 @@ end
 #print axioms GrantSaving.joint_floor
 #print axioms GrantSaving.stationary_exists
 #print axioms GrantSaving.stationary_floor_pos
+#print axioms GrantSaving.stationary_exists_witness
+#print axioms GrantSaving.stationary_exists_NEGATIVE

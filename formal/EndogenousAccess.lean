@@ -938,4 +938,89 @@ theorem backward_induction_access_path
 
 #print axioms EndogenousAccess.backward_induction_access_path
 
+/-- **NEGATIVE: `hq` in `closed_no_reopening` cannot be
+dropped.** Same witness model as `endogenous_access_witness`:
+same menu, same regime values, same shares, and a regime closed
+to the incumbents `{0, 1}` exactly as the witness closed regime,
+so `hclosed`, `hx` and `hinc` all hold — no incumbent strictly
+prefers the agenda proposal, which is the witness closed regime
+at the same regime value. Only the named hypothesis
+`hq : 0 ≤ r.quota` is dropped, at quota `-1`. The empty
+coalition is then decisive at the gated weights and vacuously
+strictly prefers, so the successor adopts the agenda regime
+instead of keeping the closed regime. -/
+theorem closed_no_reopening_hq_drop_NEGATIVE :
+    ∃ r : ComputeParticipationAccessGovernance.AccessRegime
+        (Fin 3),
+      ClosedRegime r ({0, 1} : Finset (Fin 3)) ∧
+      (∀ i : Fin 3, 0 ≤ witnessShares i) ∧
+      (∀ i ∈ ({0, 1} : Finset (Fin 3)),
+        ¬ witnessRegimeValue r i
+          < witnessRegimeValue (witnessMenu.agendaAccess r) i) ∧
+      ¬ (0 : ℝ) ≤ r.quota ∧
+      accessSuccessor witnessMenu witnessRegimeValue
+          witnessShares r = witnessClosed ∧
+      witnessClosed ≠ r := by
+  have htot : VotingPower.weight
+        (gatedWeights
+          (⟨({0, 1} : Finset (Fin 3)), ({0, 1} : Finset (Fin 3)),
+            (-1 : ℝ), 1⟩ :
+            ComputeParticipationAccessGovernance.AccessRegime
+              (Fin 3)) witnessShares)
+        Finset.univ = 4 / 5 := by
+    norm_num [VotingPower.weight, gatedWeights, witnessShares,
+      Fin.sum_univ_three]
+  have hempty : VotingPower.weight
+        (gatedWeights
+          (⟨({0, 1} : Finset (Fin 3)), ({0, 1} : Finset (Fin 3)),
+            (-1 : ℝ), 1⟩ :
+            ComputeParticipationAccessGovernance.AccessRegime
+              (Fin 3)) witnessShares)
+        (∅ : Finset (Fin 3)) = 0 := by
+    simp only [VotingPower.weight, Finset.sum_empty]
+  refine ⟨⟨({0, 1} : Finset (Fin 3)),
+      ({0, 1} : Finset (Fin 3)), (-1 : ℝ), 1⟩,
+    ⟨le_refl _, le_refl _⟩, endogenous_access_witness.1,
+    fun i _ => ?_, by show ¬ (0 : ℝ) ≤ (-1 : ℝ); norm_num,
+    ?_, ?_⟩
+  · show ¬ witnessRegimeValue
+        (⟨({0, 1} : Finset (Fin 3)), ({0, 1} : Finset (Fin 3)),
+          (-1 : ℝ), 1⟩ :
+          ComputeParticipationAccessGovernance.AccessRegime
+            (Fin 3)) i
+      < witnessRegimeValue witnessClosed i
+    rw [show witnessRegimeValue
+        (⟨({0, 1} : Finset (Fin 3)), ({0, 1} : Finset (Fin 3)),
+          (-1 : ℝ), 1⟩ :
+          ComputeParticipationAccessGovernance.AccessRegime
+            (Fin 3)) i
+      = witnessRegimeValue witnessClosed i from rfl]
+    exact lt_irrefl _
+  · apply (access_successor_preference_based witnessMenu
+      witnessRegimeValue witnessShares _).1
+    refine ⟨?_, ∅, ?_,
+      fun i hi => absurd hi (Finset.notMem_empty i)⟩
+    · show witnessClosed ∈ witnessMenu.accessRegimes
+      simp [witnessMenu]
+    · change (-1 : ℝ) * VotingPower.weight
+          (gatedWeights
+            (⟨({0, 1} : Finset (Fin 3)),
+              ({0, 1} : Finset (Fin 3)), (-1 : ℝ), 1⟩ :
+              ComputeParticipationAccessGovernance.AccessRegime
+                (Fin 3)) witnessShares) Finset.univ
+        < VotingPower.weight
+          (gatedWeights
+            (⟨({0, 1} : Finset (Fin 3)),
+              ({0, 1} : Finset (Fin 3)), (-1 : ℝ), 1⟩ :
+              ComputeParticipationAccessGovernance.AccessRegime
+                (Fin 3)) witnessShares) (∅ : Finset (Fin 3))
+      rw [htot, hempty]
+      norm_num
+  · intro h
+    have hquota := congrArg
+      ComputeParticipationAccessGovernance.AccessRegime.quota h
+    norm_num [witnessClosed] at hquota
+
+#print axioms EndogenousAccess.closed_no_reopening_hq_drop_NEGATIVE
+
 end EndogenousAccess

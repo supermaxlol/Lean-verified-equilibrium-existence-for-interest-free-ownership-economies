@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/ConstrainedShares.lean`](../../formal/ConstrainedShares.lean) (14 audited declarations; imports Mathlib, `VotedOwnership`, `GrantSaving`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/ConstrainedShares.lean`](../../formal/ConstrainedShares.lean) (16 audited declarations; imports Mathlib, `VotedOwnership`, `GrantSaving`). This backfill edit was not compiled and no CI verdict for it is in evidence.
 
 Shares move by saving fractions `κ_t` (which may be zero) and then by issuance.
 
@@ -19,3 +19,9 @@ Shares move by saving fractions `κ_t` (which may be zero) and then by issuance.
 ## Not claimed
 
 Several savers with different saving fractions.
+
+## Witness and NEGATIVE (already in file, checked in backfill)
+
+- `witness_floor_any_saving` applies `floor_any_saving` by name at two households, `γ = 1`, `λ = 0`, saving fractions `![1, 0]`, equal starting shares: household 1 holds at least the floor `1 / 4` after one date.
+- `floor_any_saving_NEGATIVE` drops the named hypothesis `hκ` (saving fractions nonnegative) in the same model with `κ = ![-2, 1]`: household 1 holds `-1 / 4`, below the floor. No new declaration was added in this backfill; only this note's count and label flag were corrected.
+- Label mismatch flagged: the formal header states no PROVED/PARTIAL label, while this note keeps PROVED; the label is not upgraded. Not compiled in this evidence; no CI verdict.

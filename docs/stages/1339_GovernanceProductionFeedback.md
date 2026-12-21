@@ -128,3 +128,20 @@ Witness. `governed_equilibrium_of_feedback_closure_witness` applies the headline
 NEGATIVE. `negative_version_mismatch_blocks`, `access_preference_blind_negative`, and `negative_constant_governance` are the negatives.
 
 OPEN remainder. Feedback closure remains a hypothesis in the general theorem.
+
+Backfill recheck (2026-12-21): no `Witness1339` module; the pair is
+already in `formal/GovernanceProductionFeedback.lean`
+(774 lines, 22 declarations, 22 qualified `#print axioms`).
+`governed_equilibrium_of_feedback_closure_witness` applies
+`governed_equilibrium_of_feedback_closure` by name at the concrete
+stationary `Fin 1` economy, singleton game and good set `{s0}` with
+derived `FeedbackClosure`; principal NEGATIVE
+`negative_version_mismatch_blocks` drops the successor-version
+condition — a successor constitution with version neither current
+nor current `+ 1` is unreachable by any derived step, so menu-only
+derivation without closure is false. Three NEGATIVEs and three
+witnesses (`feedback_closure_witness`,
+`governed_feedback_witness`,
+`governed_equilibrium_of_feedback_closure_witness`) in total.
+Label remains PARTIAL, not upgraded. This recheck was note-only and
+not compiled locally; no compile verdict is claimed for this round.

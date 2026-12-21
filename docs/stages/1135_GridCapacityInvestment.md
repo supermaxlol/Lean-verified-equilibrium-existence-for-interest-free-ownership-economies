@@ -1,6 +1,6 @@
 # Stage 1135: GridCapacityInvestment (grid, cooling and network capacity: who earns the bottleneck rent)
 
-File: [`formal/GridCapacityInvestment.lean`](../../formal/GridCapacityInvestment.lean) (8 audited declarations; imports `EnergySupplyInvestment`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/GridCapacityInvestment.lean`](../../formal/GridCapacityInvestment.lean) (10 audited declarations; imports `EnergySupplyInvestment`). The witness/NEGATIVE backfill below is not compiled in this round and has no CI verdict in evidence.
 
 Status: **PARTIAL**. Short run at given capacities.
 
@@ -14,6 +14,8 @@ Status: **PARTIAL**. Short run at given capacities.
 * `unique_bottleneck`, `exists_equilibrium`: when one input has strictly the smallest capacity, its owners receive all spending `M`, the others earn nothing, and the price of compute is `M / X_k0`; this allocation is an equilibrium.
 * `bottleneck_pays_iff`: adding bottleneck capacity pays exactly when `M / X_k0` beats its holding cost.
 * `composition_bottleneck_markets`: at a strict bottleneck, the same price and quantity clear Stage 1134's general market, form Stage 1133's short-run equilibrium with the bottleneck as the fixed stock, and make the bottleneck capacity Stage 1125's optimal holding when its holding cost is below the bottleneck price.
+
+* `unique_bottleneck_witness`: witness applying `unique_bottleneck` by name at capacities `1, 2`, `M = 4`, `p = 4`, `Q = 1`, `w = (4, 0)`; `unique_bottleneck_NEGATIVE_dropping_hk0` (NEGATIVE) is the same model with tied capacities `1, 1` and `w = (2, 2)`, dropping the single named hypothesis `hk0` (strict bottleneck): `hM` and every `ShortRun` field hold, yet the rent is split and the bottleneck conclusion fails. Backfill pair not compiled in this round; no CI verdict in evidence.
 
 **Built on.** Stage 1134 (`EnergySupplyInvestment.long_run_general`), Stage 1133 (`ComputeDemandClearing.ShortRunEq` and `short_run_full`), and Stage 1125 (`ComputeInvestment.hardware_optimal`). All three are applied in `composition_bottleneck_markets` at the strict bottleneck. Stage 205 is not imported or applied here. Its `min` of inputs is context only.
 

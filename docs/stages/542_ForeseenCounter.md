@@ -2,7 +2,7 @@
 
 
 Batch H status line: Status: PROVED for the stated conditional result only. Any warning count in the original note is a historical compile record, not a current verdict.
-File: [`formal/ForeseenCounter.lean`](../../formal/ForeseenCounter.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 2 linter warnings, not errors).
+File: [`formal/ForeseenCounter.lean`](../../formal/ForeseenCounter.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 5 clean audits, no sorryAx; 2 linter warnings, not errors).
 
 Label: **proved**, under the assumptions below.
 
@@ -29,3 +29,5 @@ common beliefs and log utility. A foreseen rate in this special case still exist
 stage 550 (`ForeseenFixed`) replaces the condition by continuity of favourites, which gives a foreseen median rate
 whenever favourites move continuously with the anticipated rate. A numerical
 search (random two- to seven-household economies) found such flips in about 8% of cases.
+
+Witness/NEGATIVE backfill: `favourite_flips_witness` applies `favourite_flips` to the concrete profiles `S0`/`S1` (via `S0_fix`/`S1_fix`). `profile_zero_NEGATIVE` drops `hT` (fixed-point hypothesis): the zero profile is not `S0`, so uniqueness fails without it. Label unchanged: PROVED counterexample; stage 534's condition still fails in general and existence here still rests on stage 520/550 arguments, not on increasing differences.

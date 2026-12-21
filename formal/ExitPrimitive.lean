@@ -377,4 +377,29 @@ theorem exit_primitive_witness :
 
 #print axioms ExitPrimitive.exit_primitive_witness
 
+/-- Backfill witness: the headline `band_nonempty_iff` applied
+by name at positive exit cost `2`. -/
+theorem band_backfill_witness :
+    ∃ vA vB : Fin 1 → ℝ,
+      LockedIn vA vB (fun _ : Fin 1 => (2 : ℝ)) 0 :=
+  (band_nonempty_iff (fun _ : Fin 1 => (2 : ℝ)) 0).2 (by norm_num)
+
+#print axioms ExitPrimitive.band_backfill_witness
+
+/-- Backfill NEGATIVE: same model with the single named
+hypothesis `0 < exitCost i` (positive exit cost) dropped, by
+setting the exit cost to `0`; no values then lock the agent
+in. -/
+theorem band_backfill_negative_exit_cost_pos :
+    ¬ (0 : ℝ) < (fun _ : Fin 1 => (0 : ℝ)) 0 ∧
+    ¬ ∃ vA vB : Fin 1 → ℝ,
+      LockedIn vA vB (fun _ : Fin 1 => (0 : ℝ)) 0 := by
+  refine ⟨by norm_num, ?_⟩
+  intro hlock
+  have hpos :=
+    (band_nonempty_iff (fun _ : Fin 1 => (0 : ℝ)) 0).1 hlock
+  norm_num at hpos
+
+#print axioms ExitPrimitive.band_backfill_negative_exit_cost_pos
+
 end ExitPrimitive

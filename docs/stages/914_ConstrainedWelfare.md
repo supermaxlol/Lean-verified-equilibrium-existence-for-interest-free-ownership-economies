@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/ConstrainedWelfare.lean`](../../formal/ConstrainedWelfare.lean) (9 audited declarations; imports Mathlib, `StationaryHolder`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/ConstrainedWelfare.lean`](../../formal/ConstrainedWelfare.lean) (9 audited declarations; imports Mathlib, `StationaryHolder`). This backfill check was not compiled and no CI verdict for it is in evidence.
 
 * `htm_value`: a household consuming a constant grant `y` gets `log y / (1 - β)`.
 * `holder_value`: the capital holder gets `log ((R - 1) K + y) / (1 - β)`.
@@ -21,4 +21,4 @@ discount factor one half, return two, capital three and grant one.
 NEGATIVE: `holder_gap_NEGATIVE` drops `1 < R` and the strict gap fails at
 return one. Composition: `holder_value_stationary_composition` applies the
 Stage 908 holder consumption path at the same parameters. Hollow test: the
-headline is proved in the file. Label unchanged: PROVED.
+headline is proved in the file. Label mismatch flagged: the formal header states no PROVED/PARTIAL label, while this note keeps PROVED; the label is not upgraded. Witness and NEGATIVE were already in the file, so no formal edit was made in this round. Not compiled in this evidence; no CI verdict.

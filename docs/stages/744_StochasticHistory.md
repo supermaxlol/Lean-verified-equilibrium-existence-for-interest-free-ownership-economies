@@ -26,3 +26,10 @@ The OPEN items above are kept as originally written. Later stages settled them a
 The 740 × 744 combination (log rewards with shocks and history-dependent policies together) is closed by 746 itself.
 `LogShock.JU_le`, `JL_eq` and `policy_optimal` quantify over `τ : List Sx → ℝ → ℝ`, the shock history and current
 wealth. Still OPEN: randomised policies, infinitely many shocks, and the limsup version (no convergence hypothesis).
+
+## Witness / NEGATIVE backfill (check-first)
+
+Label: PROVED, as in this note and the file header (no mismatch, no label change).
+`history_le_witness` applies `history_le` by name to state/action/shock all `Unit`, action set `univ`, constant reward `1`, unchanged state, shock probability `1`, `β = 1/2`, bound `1`, constant policy `τ h x = ()`, at `n = 1`: the one-period value is exactly `1`, bounded by `vstar H () + (1/2) * ‖vstar H‖`.
+`history_le_without_feasible_NEGATIVE` drops the named hypothesis `hτ : ∀ h x, τ h x ∈ A` in `history_le`, with state/shock `Unit`, action `Fin 2`, `A = {0}`, reward `r x a = a`, unchanged state, probability `1`, `β = 1/2`, bound `1` (every field of `Hyp` retained) and constant policy `τ h x = 1`: its two-period value is `3/2` while `vstar H () = 0`, so the `history_le` conclusion fails.
+Added this round; not compiled yet and no axiom-audit output for these new declarations is in evidence yet (the qualified `#print axioms` audits for both are in the file, their output is not yet in evidence).

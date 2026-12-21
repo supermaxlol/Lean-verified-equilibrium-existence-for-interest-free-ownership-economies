@@ -82,6 +82,34 @@ theorem reach {W ρ : ℝ} (hW : 1 < W) (hρ : 2 < ρ) :
   · have : 0 < 1 / W := div_pos one_pos hW0
     linarith
 
+
+/-- Witness: shock bound `R = 3 / 2`, wealth `W = 1`, rate
+`κ = 1 / 2` and shock `ρ = 3 / 2`. `range_invariant` applied by
+name gives next wealth `(3 / 2) * g 1 (1 / 2)` in `(0, 3 / 2]`,
+showing its hypotheses are satisfiable with `ρ > 1`. -/
+theorem range_invariant_witness :
+    (0 : ℝ) < (3 / 2) * g 1 (1 / 2) ∧ (3 / 2) * g 1 (1 / 2) ≤ 3 / 2 :=
+  range_invariant (R := (3 / 2 : ℝ)) (W := (1 : ℝ)) (κ := (1 / 2 : ℝ))
+    (ρ := (3 / 2 : ℝ)) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+/-- NEGATIVE: the same model with bound and wealth `R = W = 3`,
+rate `κ = 1 / 4` and shock `ρ = 1`, retaining `hW0`, `hWR`, `hκ0`,
+`hκ1`, `hρ0` and `hρR` but dropping the named hypothesis
+`hR : R < 2` of `range_invariant`; then
+`g 3 (1 / 4) = -9 / 16`, so next wealth is not positive and the
+invariance conclusion fails. -/
+theorem range_invariant_without_bound_NEGATIVE :
+    (0 : ℝ) < 3 ∧ (3 : ℝ) ≤ 3 ∧ (0 : ℝ) < 1 / 4 ∧ (1 / 4 : ℝ) < 1 ∧
+    (0 : ℝ) < 1 ∧ (1 : ℝ) ≤ 3 ∧ ¬ (3 : ℝ) < 2 ∧
+    ¬ ((0 : ℝ) < 1 * g 3 (1 / 4) ∧ 1 * g 3 (1 / 4) ≤ 3) := by
+  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num,
+    by norm_num, by norm_num, ?_⟩
+  intro h
+  obtain ⟨h1, -⟩ := h
+  unfold g at h1
+  norm_num at h1
+
 end ShockRange
 
 end
@@ -92,3 +120,5 @@ end
 #print axioms ShockRange.factor_bounds
 #print axioms ShockRange.ill_posed
 #print axioms ShockRange.reach
+#print axioms ShockRange.range_invariant_witness
+#print axioms ShockRange.range_invariant_without_bound_NEGATIVE

@@ -1,6 +1,6 @@
 # Stage 1008: LabourTransition (the transition with labour chosen in every period)
 
-File: [`formal/LabourTransition.lean`](../../formal/LabourTransition.lean) (27 audited declarations; imports Mathlib, `LabourCorners`, `LabourCapitalCRS`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/LabourTransition.lean`](../../formal/LabourTransition.lean) (29 audited declarations; imports Mathlib, `LabourCorners`, `LabourCapitalCRS`). Not compiled in this backfill round; no CI verdict in evidence.
 
 Result: **PROVED** for a constant saving share with incomes held fixed along the path.
 
@@ -35,3 +35,17 @@ Notation: `Λ = Σ μ_i`, `ℓ₀ = μ_{i0}/(1+φ_{i0})`, `k_s = (s A / δ)^(1/(
 ## Not claimed
 
 A saving rule derived from optimisation (Ramsey with chosen labour). Incomes that move with `K_t` or `L_t` along the path, such as the holder income `(rent - δ) K_t` of Stage 975.
+
+## Backfill audit
+
+Witness: `path_bounds_witness` applies `path_bounds` by name with one
+type (`Fin 1`) of mass `1`, non-labour income `0`, leisure weight
+`1`, at `A = 2`, `α = 1 / 2`, `s = 1 / 2`, `δ = 1 / 2`, `K₀ = 1`,
+`t = 1`. NEGATIVE: `path_bounds_NEGATIVE` drops the single named
+hypothesis `hδ1` (`δ ≤ 1`) in the same model with `δ = 10` instead;
+equilibrium labour at `K = 1` is `1 / 2` and output there is at most
+`2`, so next capital is negative and the positivity part of the
+conclusion fails without `hδ1` (`Hyp`, `hs`, `hδ`, `h₀` still hold).
+Label: PROVED, aligned with the formal header's "Status: PROVED for
+the constant-share saving rule with fixed incomes", not upgraded.
+Not compiled in this backfill round; no CI verdict in evidence.

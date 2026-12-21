@@ -164,6 +164,98 @@ theorem contrib_ratio_zero_ae (hν : Ergodic shift ν) {g : Hh → Sx → ℝ} (
   have hnn : ∀ n, 0 ≤ x y n k / x y n h := fun n => div_nonneg (hx y n k) (hxh y n).le
   exact squeeze_zero hnn hle hy
 
+/-! ## Concrete witness and NEGATIVE for `share_one_ae`
+
+One state (`Sx = Fin 1`) with `ν = dirac (fun _ => 0)`, so the shift is
+ergodic (checked in the proof), two households with return factors
+`g h s = ![2, 1] h` and holdings `x y t = ![2 ^ t, 1]`. The NEGATIVE
+keeps the same state law but equalises the returns at `g = fun _ _ => 1`
+with constant holdings `![1, 1]`, dropping the named hypothesis
+`hgap`; `hν`, `hg`, `hx` and `hstep` are retained and the share of
+household `0` is constantly `1 / 2`. -/
+
+/-- Non-vacuity witness. Every hypothesis of `share_one_ae` holds for
+the concrete model (`hν` checked in the proof, `hg`, `hx` and `hstep`
+directly, `hgap : log 1 < log 2`), and the headline is applied by
+name: almost surely household `0`'s share tends to `1`. -/
+theorem share_one_ae_witness :
+    ∀ᵐ _y ∂(Measure.dirac (fun _ : ℕ => (0 : Fin 1))),
+      Tendsto (fun n => ![(2 : ℝ) ^ n, 1] 0 / ∑ k, ![(2 : ℝ) ^ n, 1] k)
+        atTop (𝓝 1) := by
+  have hmeas : Measurable (shift (Sx := Fin 1)) := by
+    unfold shift
+    exact Measurable.of_eval fun i => measurable_pi_apply (i + 1)
+  have hν : Ergodic shift (Measure.dirac (fun _ : ℕ => (0 : Fin 1))) := by
+    refine ⟨⟨hmeas, ?_⟩, ⟨fun {s} _ _ => ?_⟩⟩
+    · exact Measure.map_dirac' hmeas (fun _ : ℕ => (0 : Fin 1))
+    · rw [Filter.eventuallyEmptyOrUniv_iff]
+      by_cases ha : (fun _ : ℕ => (0 : Fin 1)) ∈ s
+      · exact Or.inl (by rwa [MeasureTheory.ae_dirac_eq])
+      · exact Or.inr (by rwa [MeasureTheory.ae_dirac_eq])
+  refine share_one_ae (ν := Measure.dirac (fun _ : ℕ => (0 : Fin 1)))
+    (g := fun h _ => ![2, 1] h) (h := 0)
+    (x := fun _ t => ![(2 : ℝ) ^ t, 1]) hν ?_ ?_ ?_ ?_
+  · intro h s
+    fin_cases h <;> norm_num
+  · intro k hk
+    fin_cases k
+    · exact absurd rfl hk
+    · have hlog : (0 : ℝ) < Real.log 2 := Real.log_pos (by norm_num)
+      simp [hlog]
+  · intro y t h
+    fin_cases h
+    · exact pow_pos (by norm_num) t
+    · norm_num
+  · intro y t k
+    fin_cases k
+    · have h2 : (2 : ℝ) ^ (t + 1) ≠ 0 := pow_ne_zero _ (by norm_num)
+      have h2' : (2 : ℝ) ^ t ≠ 0 := pow_ne_zero _ (by norm_num)
+      simp [h2, h2']
+    · norm_num [pow_succ]
+
+/-- NEGATIVE. The same one-state law `ν = dirac (fun _ => 0)` as the
+witness, but both return factors equal `1` and holdings are constantly
+`![1, 1]`: `hν`, `hg`, `hx` and `hstep` are retained, while the named
+hypothesis `hgap` of `share_one_ae` is dropped, since `log 1 = log 1`.
+The conclusion fails: household `0`'s share is constantly `1 / 2`,
+which does not tend to `1`. -/
+theorem share_one_ae_hgap_drop_NEGATIVE :
+    Ergodic shift (Measure.dirac (fun _ : ℕ => (0 : Fin 1))) ∧
+      (∀ (h : Fin 2) (s : Fin 1), 0 < (fun _ _ => (1 : ℝ)) h s) ∧
+      (∀ (_y : ℕ → Fin 1) (_t : ℕ) (h : Fin 2), 0 < (![1, 1] : Fin 2 → ℝ) h) ∧
+      (∀ (_y : ℕ → Fin 1) (_t : ℕ) (k : Fin 2),
+        (![1, 1] : Fin 2 → ℝ) 0 / (![1, 1] : Fin 2 → ℝ) k =
+          (![1, 1] : Fin 2 → ℝ) 0 / (![1, 1] : Fin 2 → ℝ) k * ((1 : ℝ) / 1)) ∧
+      ¬ (∀ k : Fin 2, k ≠ 0 →
+          ∫ y, Real.log ((fun _ _ => (1 : ℝ)) k (y 0))
+              ∂(Measure.dirac (fun _ : ℕ => (0 : Fin 1))) <
+            ∫ y, Real.log ((fun _ _ => (1 : ℝ)) 0 (y 0))
+              ∂(Measure.dirac (fun _ : ℕ => (0 : Fin 1)))) ∧
+      ¬ ∀ᵐ _y ∂(Measure.dirac (fun _ : ℕ => (0 : Fin 1))),
+          Tendsto (fun _n : ℕ => (![1, 1] : Fin 2 → ℝ) 0 /
+            ∑ k : Fin 2, (![1, 1] : Fin 2 → ℝ) k) atTop (𝓝 1) := by
+  have hmeas : Measurable (shift (Sx := Fin 1)) := by
+    unfold shift
+    exact Measurable.of_eval fun i => measurable_pi_apply (i + 1)
+  have hν : Ergodic shift (Measure.dirac (fun _ : ℕ => (0 : Fin 1))) := by
+    refine ⟨⟨hmeas, ?_⟩, ⟨fun {s} _ _ => ?_⟩⟩
+    · exact Measure.map_dirac' hmeas (fun _ : ℕ => (0 : Fin 1))
+    · rw [Filter.eventuallyEmptyOrUniv_iff]
+      by_cases ha : (fun _ : ℕ => (0 : Fin 1)) ∈ s
+      · exact Or.inl (by rwa [MeasureTheory.ae_dirac_eq])
+      · exact Or.inr (by rwa [MeasureTheory.ae_dirac_eq])
+  refine ⟨hν, fun _ _ => one_pos,
+    fun _ _ h => by fin_cases h <;> norm_num,
+    fun _ _ k => by fin_cases k <;> norm_num, ?_, ?_⟩
+  · intro hgap
+    have h := hgap 1 (by norm_num)
+    simp at h
+  · intro hlim
+    obtain ⟨y, hy⟩ := hlim.exists
+    obtain ⟨n, hn⟩ :=
+      (hy.eventually_const_lt (show (3 / 4 : ℝ) < 1 by norm_num)).exists
+    norm_num [Fin.sum_univ_two] at hn
+
 end ErgodicShares
 
 end
@@ -171,3 +263,5 @@ end
 #print axioms ErgodicShares.log_sum_atTop
 #print axioms ErgodicShares.share_one_ae
 #print axioms ErgodicShares.contrib_ratio_zero_ae
+#print axioms ErgodicShares.share_one_ae_witness
+#print axioms ErgodicShares.share_one_ae_hgap_drop_NEGATIVE

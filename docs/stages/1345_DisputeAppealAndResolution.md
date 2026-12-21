@@ -1,7 +1,7 @@
 # Stage 1345: DisputeAppealAndResolution
 
-**Status: PARTIAL.** Draft only, separate from the programme, integrated in v2.32,
-not compiled locally (no local oleans; CI compiles the integrated library).
+**Status: PARTIAL.** Integrated in v2.32. Not compiled in this backfill round
+(no local compile run; CI compiles the integrated library).
 
 ## Target
 
@@ -134,3 +134,14 @@ Witness. `witness_values_and_hypotheses` already applies `dispute_to_resolution_
 NEGATIVE. Six named negatives cover delay, windows, priority, restoration, escrow, and bailouts.
 
 OPEN remainder. Dispute hypotheses remain supplied as a package.
+
+## Backfill audit (2026-12-21)
+
+Label PARTIAL, aligned with the formal header; not upgraded. Pair already
+present, so no Lean change: `witness_values_and_hypotheses` applies
+`dispute_to_resolution_path` by name at `witnessPackage`, and the six
+`negative_*` theorems are same-package NEGATIVEs. Count verified:
+922 lines, 35 declarations, 35 qualified `#print axioms` lines.
+Not compiled in this round. Stale header wording corrected above
+("draft only, separate from the programme" alongside "integrated in
+v2.32"); no compiled claim was present in the formal header.

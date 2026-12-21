@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/MultiGrowth.lean`](../../formal/MultiGrowth.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 7 clean audits, no sorryAx).
+File: [`formal/MultiGrowth.lean`](../../formal/MultiGrowth.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 9 clean audits, no sorryAx).
 
 Label: **proved**, under the assumptions below.
 
@@ -22,3 +22,8 @@ cost and `√θ_j ≤ K_j`. Household beliefs, shares and saving rates may diffe
 
 Between the two bounds the factor depends on the distribution of savings and beliefs; no exact
 long-run rate is claimed. Start-up costs and binding capacity are not covered.
+
+## Witness/NEGATIVE backfill
+- `multi_bounds_witness`: stage 498's `growthWitnessEconomy` (one state/project/household, `θ = K = ![1]`, `c = ![0]`, payoff `![![2]]`, saving rate `1/2`), savings `![4]`, state `0`, `β₀ = β₁ = 1/2`, `lo = 2 = R√θ`; every hypothesis checked, a step exists by `gstep_exists`, and `multi_bounds` is applied.
+- `multi_bounds_NEGATIVE`: same economy/savings/state/step/`β₁`/`lo`, named hypothesis `hβ0` (`β₀ ≤ β_h`) dropped at `β₀ = 1`; the claimed lower bound `10` exceeds the true upper bound `(1/2)(√4 + 1/2)·4 = 5`, so the lower-bound conclusion fails.
+- Composition: `multi_bounds` itself composes `output_bounds`/`surplus_half` with the pooling accounts. Between the bounds the factor still depends on the distribution; no exact long-run rate, start-up costs or binding capacity claimed.

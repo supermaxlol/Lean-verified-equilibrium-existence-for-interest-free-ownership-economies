@@ -102,6 +102,42 @@ theorem works_iff (hw : 0 < w) (hφ : 0 < φ) : 0 < lopt w m φ ↔ φ * m < w :
   · intro h
     exact lt_max_iff.mpr (Or.inr (key.mpr h))
 
+/-- Concrete witness for `lopt_optimal`, applied by name at wage
+`w = 2`, non-labour income `m = 1`, leisure weight `φ = 1` and
+comparison hours `ℓ = 0`, so `u(0) ≤ u(lopt)`. -/
+theorem lopt_optimal_witness :
+    util 2 1 1 0 ≤ util 2 1 1 (lopt 2 1 1) :=
+  lopt_optimal (w := (2 : ℝ)) (m := (1 : ℝ)) (φ := (1 : ℝ)) (by norm_num)
+    (by norm_num) (by norm_num) 0 (by norm_num) (by norm_num) (by norm_num)
+
+/-- NEGATIVE for `lopt_optimal`, dropping the single named hypothesis
+`hφ` (a positive leisure weight) in the same model `w = 2`, `m = 1`.
+With `φ = -1` instead, `lopt = 0` and `u(0) = 0`, but
+`u(1 / 2) = 2 log 2 > 0`, so the `lopt_optimal` conclusion fails
+without `hφ`. -/
+theorem lopt_optimal_NEGATIVE :
+    ¬ ∀ (φ ℓ : ℝ), 0 ≤ ℓ → ℓ < 1 → 0 < 1 + 2 * ℓ →
+      util 2 1 φ ℓ ≤ util 2 1 φ (lopt 2 1 φ) := by
+  intro h
+  have hlopt : lopt 2 1 (-1) = 0 := by
+    unfold lopt
+    rw [lstar]
+    norm_num
+  have hu_half : util 2 1 (-1) (1 / 2) = 2 * Real.log 2 := by
+    unfold util
+    rw [show (1 : ℝ) + 2 * (1 / 2) = 2 by norm_num,
+      show (1 : ℝ) - 1 / 2 = 2⁻¹ by norm_num, Real.log_inv]
+    ring
+  have hu_zero : util 2 1 (-1) 0 = 0 := by
+    unfold util
+    rw [show (1 : ℝ) + 2 * 0 = 1 by norm_num,
+      show (1 : ℝ) - 0 = 1 by norm_num, Real.log_one]
+    norm_num
+  have hle := h (-1) (1 / 2) (by norm_num) (by norm_num) (by norm_num)
+  rw [hlopt, hu_half, hu_zero] at hle
+  have hlog : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  linarith
+
 end LabourAllTypes
 
 #print axioms LabourAllTypes.lopt_interior
@@ -111,3 +147,5 @@ end LabourAllTypes
 #print axioms LabourAllTypes.wage_only
 #print axioms LabourAllTypes.lopt_antitone_income
 #print axioms LabourAllTypes.works_iff
+#print axioms LabourAllTypes.lopt_optimal_witness
+#print axioms LabourAllTypes.lopt_optimal_NEGATIVE

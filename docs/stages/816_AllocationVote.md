@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/AllocationVote.lean`](../../formal/AllocationVote.lean) (4 theorems; imports `EnergyAllocation`). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 4 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
+File: [`formal/AllocationVote.lean`](../../formal/AllocationVote.lean) (6 theorems; imports `EnergyAllocation`). Status: **compiled** for the pre-backfill release version only (fresh build of the release in CI: 0 errors, 0 warnings, 4 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx); the backfill declarations below were not compiled in this round and their axiom-audit output is not in evidence.
 
 ## Setting
 
@@ -31,3 +31,7 @@ member `h` receives `w h ρ V` when the allocation is worth `V`.
 ## Batch H 600 to 899
 
 unanimous_witness_composition applies unanimous_opt in a one-use Stage 815 allocation model and same_ranking at positive weight. zero_weight_ranking_NEGATIVE drops positive member weight in the same ranking model.
+
+## Backfill
+
+Check-first: the witness/NEGATIVE pair (`unanimous_witness_composition`, `zero_weight_ranking_NEGATIVE`, described under Batch H above) was already present in the source, so this round changed the note only — theorem count 4 to 6. Qualified `#print axioms` lines for both are in the source; they were not compiled in this round and audit output is not in evidence. Label check: the formal header carries no explicit PROVED/PARTIAL label, so the note's Status: PROVED has no header label to align to — mismatch flagged, label retained for the proved headlines.

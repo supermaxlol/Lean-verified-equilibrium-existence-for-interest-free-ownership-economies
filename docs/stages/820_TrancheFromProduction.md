@@ -1,8 +1,8 @@
 # Stage 820 — TrancheFromProduction (the dividend, the seller's valuation and the tranche price from production)
 
-Status: PROVED
+Status: PROVED (the formal header carries no explicit status label — mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim)
 
-File: [`formal/TrancheFromProduction.lean`](../../formal/TrancheFromProduction.lean) (7 theorems; imports TrancheContract). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 7 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
+File: [`formal/TrancheFromProduction.lean`](../../formal/TrancheFromProduction.lean) (9 theorems; imports TrancheContract). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for all declarations including the two new ones, but their audit output is not in evidence.
 
 ## Setting
 
@@ -20,6 +20,8 @@ fund value the dividend stream at patiences `δ_s` and `δ_f`.
 - **(v) `nash_price`.** On the prices acceptable to both and safe for the reserve, `[v_s, min v_f cap]` with the 803 cap,
   the symmetric Nash price `P* = min ((v_s + v_f)/2) cap` maximises `(P − v_s)(v_f − P)`.
 - **(vi) `tranche_from_production`.** All of the above from technology, tranche share and the two patiences.
+
+- **Witness/NEGATIVE (backfill).** `tranche_from_production_witness` applies `tranche_from_production` by name at `g = 1/2`, `A = 3`, `c = 1` (so `D = 1`), `δs = 0`, `δf = 1/2`, `cap = 2`. `tranche_from_production_NEGATIVE` drops the named hypothesis `hsf` in the same model (patiences swapped, `δs = 1/2`, `δf = 0`): the gains conclusion becomes `2 < 1` and fails.
 
 ## Not claimed
 

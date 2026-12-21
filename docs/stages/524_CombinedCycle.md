@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/CombinedCycle.lean`](../../formal/CombinedCycle.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 15 clean audits, no sorryAx).
+File: [`formal/CombinedCycle.lean`](../../formal/CombinedCycle.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 17 clean audits, no sorryAx).
 
 Label: **proved**, under the assumptions below.
 
@@ -28,3 +28,10 @@ Limits: those of stage 507 other than log utility. The control votes and the inc
 households buy; stages 510 and 514 treat foresight under common beliefs and do not extend to the different
 beliefs and risk aversions used here. Filing takes the pooling rate as given. Votes and filing use expected
 utility of resources. Penalties are paid out of equilibrium only.
+
+Witness/NEGATIVE (fix pass): `cundef_exists_witness` (one household/state, `δ = 0`, `π = 1`, `y = 1`, `y' = 2`,
+`w = 1`) applies `cundef_exists` by name with `hδ`, `hπ`, `hy`, `hy'`, `hw` all checked;
+`cundef_exists_hw_drop_NEGATIVE` drops `hw` at `w = -1` in the same model (other hypotheses retained) — at rival
+`x = m` the undefeated inequality reads `-1 ≤ -2`, so no undefeated choice exists. Axiom audits for both added
+(15 → 17). Limit: this is the vote-existence leg (i) at the log case `δ = 0` only; the `Setup` cycle,
+`xpath_exists_unique` and `xhonest` are not instantiated concretely here; label unchanged.

@@ -93,6 +93,65 @@ theorem trap_not_equalise {u : Fin 2 → ℝ} (hpos : ∀ k, 0 < u k) (h : 2 * u
   have := ge_of_tendsto hT (Eventually.of_forall fun t => trap_share hpos h t)
   norm_num at this
 
+
+/-- Witness for `trap_not_equalise`: `u = ![1, 2]`, so `2 * u 0 ≤ u 1`;
+positivity and the lead are checked, `trap_share` is composed for the
+`2/3` share bound at every date, and `trap_not_equalise` is applied. -/
+theorem trap_not_equalise_witness :
+    (∀ k, 0 < (![1, 2] : Fin 2 → ℝ) k) ∧
+      2 * (![1, 2] : Fin 2 → ℝ) 0 ≤ (![1, 2] : Fin 2 → ℝ) 1 ∧
+      (∀ t, 2 / 3 ≤ x ((gstep (fun k => k ^ 4) (1 / 10))^[t]
+          (![1, 2] : Fin 2 → ℝ)) 1) ∧
+      ¬ Tendsto (fun t => x ((gstep (fun k => k ^ 4) (1 / 10))^[t]
+          (![1, 2] : Fin 2 → ℝ)) 1) atTop (𝓝 (1 / 2)) := by
+  have hpos : ∀ k, 0 < (![1, 2] : Fin 2 → ℝ) k := fun k => by
+    fin_cases k <;> norm_num
+  have hlead : 2 * (![1, 2] : Fin 2 → ℝ) 0 ≤ (![1, 2] : Fin 2 → ℝ) 1 := by
+    norm_num
+  exact ⟨hpos, hlead, fun t => trap_share hpos hlead t,
+    trap_not_equalise hpos hlead⟩
+
+/-- NEGATIVE for `trap_not_equalise`: same response `g k = k ^ 4` and
+`lam = 1/10`, but the named lead hypothesis `h` (`2 * u 0 ≤ u 1`) is
+dropped at the equal start `u = ![1, 1]`; positivity still holds. The
+holdings stay equal, household `1`'s share stays `1/2`, and it does tend
+to `1/2`, so the non-equalisation conclusion fails. -/
+theorem trap_not_equalise_NEGATIVE :
+    (∀ k, 0 < (![1, 1] : Fin 2 → ℝ) k) ∧
+      ¬ 2 * (![1, 1] : Fin 2 → ℝ) 0 ≤ (![1, 1] : Fin 2 → ℝ) 1 ∧
+      Tendsto (fun t => x ((gstep (fun k => k ^ 4) (1 / 10))^[t]
+          (![1, 1] : Fin 2 → ℝ)) 1) atTop (𝓝 (1 / 2)) := by
+  have hpos : ∀ k, 0 < (![1, 1] : Fin 2 → ℝ) k := fun k => by
+    fin_cases k <;> norm_num
+  have heq : ∀ t, (gstep (fun k => k ^ 4) (1 / 10))^[t] (![1, 1] : Fin 2 → ℝ) 0
+      = (gstep (fun k => k ^ 4) (1 / 10))^[t] (![1, 1] : Fin 2 → ℝ) 1 ∧
+      0 < (gstep (fun k => k ^ 4) (1 / 10))^[t] (![1, 1] : Fin 2 → ℝ) 1 := by
+    intro t
+    induction t with
+    | zero => exact ⟨by norm_num, by norm_num⟩
+    | succ t ih =>
+      rw [Function.iterate_succ_apply']
+      set w := (gstep (fun k => k ^ 4) (1 / 10))^[t] (![1, 1] : Fin 2 → ℝ)
+        with hw
+      have hx : x w 0 = x w 1 := by unfold x; rw [ih.1]
+      constructor
+      · unfold gstep; rw [hx, ih.1]
+      · unfold gstep
+        have : 0 ≤ (kf (1 / 10) (x w 1)) ^ 4 := by positivity
+        linarith [ih.2]
+  have hshare : ∀ t, x ((gstep (fun k => k ^ 4) (1 / 10))^[t]
+      (![1, 1] : Fin 2 → ℝ)) 1 = 1 / 2 := by
+    intro t
+    obtain ⟨h1, h2⟩ := heq t
+    unfold x
+    rw [Fin.sum_univ_two, ← h1]
+    have ha : (gstep (fun k => k ^ 4) (1 / 10))^[t] (![1, 1] : Fin 2 → ℝ) 0 ≠ 0 :=
+      ne_of_gt (by rw [h1]; exact h2)
+    field_simp
+    norm_num
+  refine ⟨hpos, by norm_num, ?_⟩
+  exact tendsto_const_nhds.congr fun t => (hshare t).symm
+
 end PowerTrap
 
 end
@@ -103,3 +162,5 @@ end
 #print axioms PowerTrap.trap_condition
 #print axioms PowerTrap.trap_share
 #print axioms PowerTrap.trap_not_equalise
+#print axioms PowerTrap.trap_not_equalise_witness
+#print axioms PowerTrap.trap_not_equalise_NEGATIVE

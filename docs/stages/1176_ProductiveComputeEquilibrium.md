@@ -54,6 +54,13 @@ funding, reproduction identities.
   `zero_gamma_recovers`); `C = 0` with `γ > 0` gives zero output and
   does not recover the two-factor economy (1167 essentiality): the
   exact difference from Stage 1146's undeducted-cost accounting.
+- `productive_compute_assembly_witness`: headline applied by name at
+  the worked-example parameters (`lam = 1/2, ph = 1`, outflow
+  `(1/2, 0, 0)`), for any `q a : Fin 1 → ℝ` with `unitCost q a = 1`.
+- `productive_compute_assembly_negative_lam_zero` (NEGATIVE): dropping
+  `hlam : 0 < lam` to `lam = 0` (other headline hypotheses retained)
+  makes the reproducing compute stock `Kcs` zero, contradicting
+  `Kc_pos`; no equilibrium at the closed-form stocks exists.
 
 ## Acceptance against the Stage 1186 target
 
@@ -67,9 +74,11 @@ joint import build, axiom audit, manifest, full-library build.
 
 ## Verification
 
-Integrated in v2.31, compiled in the library: Stages 1174–1175 are not in `formal/`,
-so integration build / CI compiles the integrated library. No sorry/admit;
-`#print axioms` per declaration.
+The witness/NEGATIVE pair above was added in a backfill round that
+did not compile locally; CI is the verdict for it. No sorry/admit in
+the additions. The module carries 7 qualified `#print axioms` lines
+(5 pre-existing theorems plus the added pair); manifest and
+axiom-log entries follow CI confirmation.
 
 ## Batch F hollow audit
 

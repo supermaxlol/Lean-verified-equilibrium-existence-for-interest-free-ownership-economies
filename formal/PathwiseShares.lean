@@ -142,6 +142,90 @@ theorem ratio_zero_ae {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {G E :
     ∀ᵐ ω ∂μ, Tendsto (fun n => xs x0 (G ω) (E ω) n k / xs x0 (G ω) (E ω) n h) atTop (𝓝 0) :=
   hlln.mono fun ω hω => ratio_zero hx0 (hG ω) (hE ω) (hek ω) (gap_of_avg hc hω)
 
+/-! ## Concrete witness and NEGATIVE for `ratio_zero`
+
+Two households starting at `![1 / 2, 1 / 2]`, no contributions, returns
+`![2, 1]` every period: household `1`'s cumulative log-return gap against
+household `0` is `-n * log 2`. The NEGATIVE equalises the returns at
+`![1, 1]`, dropping the named hypothesis `hgap`; every other hypothesis is
+retained and the share ratio is constantly `1`. -/
+
+/-- Non-vacuity witness. Every hypothesis of `ratio_zero` holds for the
+concrete model (`hx0`, `hg`, `he`, `hek` and `hgap`, with the gap equal to
+`(-log 2) * n`, are checked in the proof), and the headline is applied by
+name: `x n 1 / x n 0` tends to `0`. -/
+theorem ratio_zero_witness :
+    Tendsto (fun (n : ℕ) => xs (![(1 / 2 : ℝ), 1 / 2] : Fin 2 → ℝ)
+        (fun _ : ℕ => (![(2 : ℝ), 1] : Fin 2 → ℝ))
+        (fun _ : ℕ => (![(0 : ℝ), 0] : Fin 2 → ℝ)) n (1 : Fin 2)
+      / xs (![(1 / 2 : ℝ), 1 / 2] : Fin 2 → ℝ)
+        (fun _ : ℕ => (![(2 : ℝ), 1] : Fin 2 → ℝ))
+        (fun _ : ℕ => (![(0 : ℝ), 0] : Fin 2 → ℝ)) n (0 : Fin 2))
+      atTop (𝓝 0) := by
+  have hlog : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  have hgap : Tendsto (gap (fun _ : ℕ => (![(2 : ℝ), 1] : Fin 2 → ℝ)) (0 : Fin 2) (1 : Fin 2)) atTop atBot := by
+    have heq : gap (fun _ : ℕ => (![(2 : ℝ), 1] : Fin 2 → ℝ)) (0 : Fin 2) (1 : Fin 2) = fun n : ℕ => (-Real.log 2) * n := by
+      funext n
+      simp [gap, Finset.sum_const, nsmul_eq_mul, mul_comm]
+    rw [heq]
+    exact tendsto_natCast_atTop_atTop.const_mul_atTop_of_neg (by linarith)
+  exact ratio_zero (x0 := (![(1 / 2 : ℝ), 1 / 2] : Fin 2 → ℝ))
+    (g := fun _ : ℕ => (![(2 : ℝ), 1] : Fin 2 → ℝ))
+    (e := fun _ : ℕ => (![(0 : ℝ), 0] : Fin 2 → ℝ)) (h := (0 : Fin 2)) (k := (1 : Fin 2))
+    (fun h => by fin_cases h <;> norm_num)
+    (fun _ h => by fin_cases h <;> norm_num)
+    (fun _ h => by fin_cases h <;> norm_num)
+    (fun _ => by norm_num) hgap
+
+/-- NEGATIVE. The same two households, start and zero contributions, but
+both return factors equal `1`: `hx0`, `hg`, `he` and `hek` are retained,
+while the named hypothesis `hgap` of `ratio_zero` is dropped, since the
+cumulative gap is constantly `0`. The conclusion fails: the shares never
+move, so `x n 1 / x n 0 = 1` for every `n`, which does not tend to `0`. -/
+theorem ratio_zero_hgap_drop_NEGATIVE :
+    (∀ (h : Fin 2), 0 < (![(1 / 2 : ℝ), 1 / 2] : Fin 2 → ℝ) h) ∧
+      (∀ (t : ℕ) (h : Fin 2), 0 < (fun _ : ℕ => (![(1 : ℝ), 1] : Fin 2 → ℝ)) t h) ∧
+      (∀ (t : ℕ) (h : Fin 2), 0 ≤ (fun _ : ℕ => (![(0 : ℝ), 0] : Fin 2 → ℝ)) t h) ∧
+      (∀ (t : ℕ), (fun _ : ℕ => (![(0 : ℝ), 0] : Fin 2 → ℝ)) t (1 : Fin 2) = 0) ∧
+      ¬ Tendsto (gap (fun _ : ℕ => (![(1 : ℝ), 1] : Fin 2 → ℝ)) (0 : Fin 2) (1 : Fin 2)) atTop atBot ∧
+      ¬ Tendsto (fun (n : ℕ) => xs (![(1 / 2 : ℝ), 1 / 2] : Fin 2 → ℝ)
+            (fun _ : ℕ => (![(1 : ℝ), 1] : Fin 2 → ℝ))
+            (fun _ : ℕ => (![(0 : ℝ), 0] : Fin 2 → ℝ)) n (1 : Fin 2)
+          / xs (![(1 / 2 : ℝ), 1 / 2] : Fin 2 → ℝ)
+            (fun _ : ℕ => (![(1 : ℝ), 1] : Fin 2 → ℝ))
+            (fun _ : ℕ => (![(0 : ℝ), 0] : Fin 2 → ℝ)) n (0 : Fin 2))
+          atTop (𝓝 0) := by
+  have hxs : ∀ (n : ℕ), xs (![(1 / 2 : ℝ), 1 / 2] : Fin 2 → ℝ)
+        (fun _ : ℕ => (![(1 : ℝ), 1] : Fin 2 → ℝ))
+        (fun _ : ℕ => (![(0 : ℝ), 0] : Fin 2 → ℝ)) n
+      = (![(1 / 2 : ℝ), 1 / 2] : Fin 2 → ℝ) := by
+    intro n
+    induction n with
+    | zero => rfl
+    | succ n ih =>
+        show ShareDynamics.next
+            (xs (![(1 / 2 : ℝ), 1 / 2] : Fin 2 → ℝ)
+              (fun _ : ℕ => (![(1 : ℝ), 1] : Fin 2 → ℝ))
+              (fun _ : ℕ => (![(0 : ℝ), 0] : Fin 2 → ℝ)) n)
+            (![(1 : ℝ), 1] : Fin 2 → ℝ) (![(0 : ℝ), 0] : Fin 2 → ℝ)
+          = (![(1 / 2 : ℝ), 1 / 2] : Fin 2 → ℝ)
+        rw [ih]
+        funext h
+        fin_cases h <;>
+          norm_num [ShareDynamics.next, ShareDynamics.raw, Fin.sum_univ_two]
+  refine ⟨fun h => by fin_cases h <;> norm_num,
+    fun _ h => by fin_cases h <;> norm_num,
+    fun _ h => by fin_cases h <;> norm_num,
+    fun _ => by norm_num, ?_, ?_⟩
+  · intro hgap
+    obtain ⟨n, hn⟩ := (hgap.eventually_lt_atBot (-1)).exists
+    norm_num [gap] at hn
+  · intro hlim
+    obtain ⟨n, hn⟩ :=
+      (hlim.eventually_lt_const (show (0 : ℝ) < 1 / 2 by norm_num)).exists
+    rw [hxs n] at hn
+    norm_num at hn
+
 end PathwiseShares
 
 end
@@ -149,3 +233,5 @@ end
 #print axioms PathwiseShares.ratio_zero
 #print axioms PathwiseShares.share_one
 #print axioms PathwiseShares.ratio_zero_ae
+#print axioms PathwiseShares.ratio_zero_witness
+#print axioms PathwiseShares.ratio_zero_hgap_drop_NEGATIVE

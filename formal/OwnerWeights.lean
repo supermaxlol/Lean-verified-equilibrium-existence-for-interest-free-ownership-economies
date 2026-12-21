@@ -31,6 +31,11 @@ the next date.
 * `patient_grows` (NEGATIVE for an interior rest point): with `λ = 1`, an owner more patient than
   the share-weighted average patience gains share next date. Stage 908 says who then holds the
   capital.
+* `kappa_pinned_witness`: `kappa_pinned` applied by name with two owners,
+  `κ = ![1, 1 / 2]`, `β = ![1 / 2, 1 / 4]` and `x = ![1 / 2, 1 / 2]`.
+* `kappa_pinned_NEGATIVE_dropping_hκ` (NEGATIVE): the same model with `κ` negated, dropping
+  the single named hypothesis `hκ : ∀ i, 0 < κ i`. The saving shares are unchanged, yet no
+  positive scale `c` gives `κ = c β`.
 
 **Built on.** Stage 1116 (`polW`, `polC`, `D`), Stage 909 (`saveStep`, `stepK`), Stage 882
 (`issue`), Stage 1024 (`Equilibrium`), Stage 908 (who holds capital at a stationary point).
@@ -150,6 +155,81 @@ theorem patient_grows [Nonempty I] {β x : I → ℝ} (hβ : ∀ i, 0 < β i) (h
   rw [lt_div_iff₀ hB]
   exact mul_lt_mul_of_pos_left hi (hx i) |>.trans_eq (by ring)
 
+/-- **Non-vacuity witness for `kappa_pinned`.** Two owners.
+Weights are `κ = ![1, 1 / 2]`, discount factors are `β = ![1 / 2, 1 / 4]`,
+and shares are `x = ![1 / 2, 1 / 2]`.
+Both give saving shares `![2 / 3, 1 / 3]`, and `κ = 2 β`. -/
+theorem kappa_pinned_witness :
+    (∀ i : Fin 2, 0 < (![1, 1 / 2] : Fin 2 → ℝ) i) ∧
+      (∀ i : Fin 2, 0 < (![1 / 2, 1 / 4] : Fin 2 → ℝ) i) ∧
+      (∀ i : Fin 2, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) i) ∧
+      (∀ i : Fin 2, saveStep (![1, 1 / 2] : Fin 2 → ℝ) (![1 / 2, 1 / 2] : Fin 2 → ℝ) i =
+        saveStep (![1 / 2, 1 / 4] : Fin 2 → ℝ) (![1 / 2, 1 / 2] : Fin 2 → ℝ) i) ∧
+      ∃ c : ℝ, 0 < c ∧ ∀ i : Fin 2,
+        (![1, 1 / 2] : Fin 2 → ℝ) i = c * (![1 / 2, 1 / 4] : Fin 2 → ℝ) i := by
+  have hκ : ∀ i : Fin 2, 0 < (![1, 1 / 2] : Fin 2 → ℝ) i := by
+    intro i
+    fin_cases i
+    · norm_num
+    · norm_num
+  have hβ : ∀ i : Fin 2, 0 < (![1 / 2, 1 / 4] : Fin 2 → ℝ) i := by
+    intro i
+    fin_cases i
+    · norm_num
+    · norm_num
+  have hx : ∀ i : Fin 2, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) i := by
+    intro i
+    fin_cases i
+    · norm_num
+    · norm_num
+  have hshares : ∀ i : Fin 2,
+      saveStep (![1, 1 / 2] : Fin 2 → ℝ) (![1 / 2, 1 / 2] : Fin 2 → ℝ) i =
+        saveStep (![1 / 2, 1 / 4] : Fin 2 → ℝ) (![1 / 2, 1 / 2] : Fin 2 → ℝ) i := by
+    intro i
+    fin_cases i
+    · norm_num [ConstrainedShares.saveStep, Fin.sum_univ_two]
+    · norm_num [ConstrainedShares.saveStep, Fin.sum_univ_two]
+  exact ⟨hκ, hβ, hx, hshares, kappa_pinned hκ hβ hx hshares⟩
+
+/-- **NEGATIVE: `kappa_pinned` needs positive weights.**
+The same model as `kappa_pinned_witness`, with `κ` negated to `![-1, -1 / 2]`.
+Only the named hypothesis `hκ : ∀ i, 0 < κ i` fails.
+The saving shares still agree, since scaling by `-1` changes no share and
+both denominators are non-zero. Yet no `c > 0` gives `κ = c β`. -/
+theorem kappa_pinned_NEGATIVE_dropping_hκ :
+    ¬ (∀ i : Fin 2, 0 < (![-1, -1 / 2] : Fin 2 → ℝ) i) ∧
+      (∀ i : Fin 2, 0 < (![1 / 2, 1 / 4] : Fin 2 → ℝ) i) ∧
+      (∀ i : Fin 2, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) i) ∧
+      (∀ i : Fin 2, saveStep (![-1, -1 / 2] : Fin 2 → ℝ) (![1 / 2, 1 / 2] : Fin 2 → ℝ) i =
+        saveStep (![1 / 2, 1 / 4] : Fin 2 → ℝ) (![1 / 2, 1 / 2] : Fin 2 → ℝ) i) ∧
+      ¬ ∃ c : ℝ, 0 < c ∧ ∀ i : Fin 2,
+        (![-1, -1 / 2] : Fin 2 → ℝ) i = c * (![1 / 2, 1 / 4] : Fin 2 → ℝ) i := by
+  have hβ : ∀ i : Fin 2, 0 < (![1 / 2, 1 / 4] : Fin 2 → ℝ) i := by
+    intro i
+    fin_cases i
+    · norm_num
+    · norm_num
+  have hx : ∀ i : Fin 2, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) i := by
+    intro i
+    fin_cases i
+    · norm_num
+    · norm_num
+  have hshares : ∀ i : Fin 2,
+      saveStep (![-1, -1 / 2] : Fin 2 → ℝ) (![1 / 2, 1 / 2] : Fin 2 → ℝ) i =
+        saveStep (![1 / 2, 1 / 4] : Fin 2 → ℝ) (![1 / 2, 1 / 2] : Fin 2 → ℝ) i := by
+    intro i
+    fin_cases i
+    · norm_num [ConstrainedShares.saveStep, Fin.sum_univ_two]
+    · norm_num [ConstrainedShares.saveStep, Fin.sum_univ_two]
+  refine ⟨?_, hβ, hx, hshares, ?_⟩
+  · intro hκ
+    have h0 := hκ 0
+    norm_num at h0
+  · rintro ⟨c, hc, hcκ⟩
+    have h0 := hcκ 0
+    simp only [Matrix.cons_val_zero] at h0
+    linarith
+
 end OwnerWeights
 
 #print axioms OwnerWeights.owner_carry
@@ -160,3 +240,5 @@ end OwnerWeights
 #print axioms OwnerWeights.issue_one
 #print axioms OwnerWeights.interior_stationary_iff
 #print axioms OwnerWeights.patient_grows
+#print axioms OwnerWeights.kappa_pinned_witness
+#print axioms OwnerWeights.kappa_pinned_NEGATIVE_dropping_hκ

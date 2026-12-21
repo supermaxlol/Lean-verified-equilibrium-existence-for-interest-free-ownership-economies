@@ -406,4 +406,54 @@ theorem coordination_witness :
 
 #print axioms CoordinationLockIn.coordination_witness
 
+/-- **Backfill witness, headline by name.** `two_equilibria`
+applied at `Fin 3`, `vA = 10`, `vB m = 8 + 2 * m`,
+`exitCost = 1`: both profiles are equilibria and all-leave
+pays every agent strictly more than all-stay. -/
+theorem two_equilibria_witness_1305 :
+    Equilibrium (I := Fin 3) (10 : ℝ) (1 : ℝ)
+        (fun m : ℕ => (8 : ℝ) + 2 * (m : ℝ)) (fun _ => false) ∧
+    Equilibrium (I := Fin 3) (10 : ℝ) (1 : ℝ)
+        (fun m : ℕ => (8 : ℝ) + 2 * (m : ℝ)) (fun _ => true) ∧
+    ∀ i : Fin 3, payoff (10 : ℝ) (1 : ℝ)
+        (fun m : ℕ => (8 : ℝ) + 2 * (m : ℝ)) (fun _ => false) i <
+      payoff (10 : ℝ) (1 : ℝ)
+        (fun m : ℕ => (8 : ℝ) + 2 * (m : ℝ)) (fun _ => true) i := by
+  have hcard : Fintype.card (Fin 3) = 3 := by simp
+  have h := two_equilibria (I := Fin 3) (10 : ℝ) (1 : ℝ)
+    (fun m : ℕ => (8 : ℝ) + 2 * (m : ℝ)) (by norm_num)
+    (by norm_num) (by rw [hcard]; norm_num)
+  exact ⟨h.1, h.2.1, h.2.2.1⟩
+
+#print axioms CoordinationLockIn.two_equilibria_witness_1305
+
+/-- **Backfill NEGATIVE, dropping `hlone`.** Same model with
+`vA = 8`: the named lone-switcher hypothesis
+`vB 1 - exitCost ≤ vA` of `two_equilibria` fails
+(`9 ≤ 8` is false), while `0 ≤ exitCost` and the
+full-coordination hypothesis still hold and all-leave is
+still an equilibrium. All-stay is not an equilibrium: the
+lone-switcher hypothesis is load-bearing. -/
+theorem negative_drop_hlone_1305 :
+    ¬ ((fun m : ℕ => (8 : ℝ) + 2 * (m : ℝ)) 1 - (1 : ℝ)
+        ≤ (8 : ℝ)) ∧
+    (0 : ℝ) ≤ (1 : ℝ) ∧
+    (8 : ℝ) < (fun m : ℕ => (8 : ℝ) + 2 * (m : ℝ))
+        (Fintype.card (Fin 3)) - (1 : ℝ) ∧
+    ¬ Equilibrium (I := Fin 3) (8 : ℝ) (1 : ℝ)
+        (fun m : ℕ => (8 : ℝ) + 2 * (m : ℝ)) (fun _ => false) ∧
+    Equilibrium (I := Fin 3) (8 : ℝ) (1 : ℝ)
+        (fun m : ℕ => (8 : ℝ) + 2 * (m : ℝ)) (fun _ => true) := by
+  have hcard : Fintype.card (Fin 3) = 3 := by simp
+  refine ⟨by norm_num, by norm_num, by rw [hcard]; norm_num, ?_, ?_⟩
+  · intro h
+    rw [all_stay_equilibrium_iff] at h
+    have h1 := h.1
+    norm_num at h1
+  · exact (all_leave_equilibrium_iff (I := Fin 3) (8 : ℝ) (1 : ℝ)
+      (fun m : ℕ => (8 : ℝ) + 2 * (m : ℝ))).mpr
+      (by rw [hcard]; norm_num)
+
+#print axioms CoordinationLockIn.negative_drop_hlone_1305
+
 end CoordinationLockIn

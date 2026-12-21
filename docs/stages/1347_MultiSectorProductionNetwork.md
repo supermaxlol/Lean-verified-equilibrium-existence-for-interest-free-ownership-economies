@@ -1,12 +1,11 @@
 # Stage 1347: MultiSectorProductionNetwork
 
-**Status: PARTIAL.** Draft, kept separate, integrated in v2.32.
-Compiled locally against locally built Stage 876/1070 oleans:
-that pass surfaced five proof errors, all fixed in place; the
-confirming recompile was interrupted before a verdict (local
-oleans lost), so a fresh compile is still required before any
-integration claim. Manifest, root-list and axiom-log entries
-follow that confirmation.
+**Status: PARTIAL.** Integrated in v2.32. Not compiled in this
+backfill round (no local compile run); CI compiles the integrated
+library. Historical note: an earlier local pass against locally built
+Stage 876/1070 oleans surfaced five proof errors, fixed in place, but
+its confirming recompile was interrupted before a verdict, so that
+pass is not a compile verdict for the current file.
 
 Milestone 7 (general productive economy), target 1347, verdict
 new in the closure map. Base: Stages 1167-1171 single
@@ -171,3 +170,18 @@ and not done here.
 ## Priority 1 and 3 audit
 
 `witness_headline` already applies `headline_package` at the two sector network. `negative_price_not_unique_without_productivity` drops transposed productivity in the same network model. No Lean change was needed.
+
+## Backfill audit (2026-12-21)
+
+Label PARTIAL, aligned with the formal header; not upgraded. Pair already
+present, so no Lean change: `witness_headline` applies
+`headline_package` by name at `witnessNetwork`, and
+`negative_price_not_unique_without_productivity`,
+`negative_productive_not_feasible` and
+`negative_unproductive_no_output` are same-model NEGATIVEs (dropping
+transposed productivity / factor-supply feasibility / productivity).
+Count verified: 992 lines, 53 declarations, 53 qualified
+`#print axioms` lines. Not compiled in this round. Stale/contradictory
+header compiled claim flagged and corrected above: the old header's
+"compiled locally" sat alongside the CI-risks section's "nothing here
+has been compiled"; neither is a verdict for the current file.

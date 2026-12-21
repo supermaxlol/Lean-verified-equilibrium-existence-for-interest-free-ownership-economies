@@ -739,6 +739,101 @@ theorem stationary_aggregates_of_assembled_economy [Nonempty S]
   exact ⟨μ, hμ, hstat', hsum,
     (acceptance_tests_stochastic econ).1⟩
 
+/-- Concrete witness applying `assembly_of_supplied_stochastic_parts`
+by name: one state, one household type, one dispatch operator.
+The Stage 1193 economy has constant kernel `1`, productivity `1`,
+zero outflow rates, shares `α = 1 / 2`, `γ = 1 / 4`, `β = δ = δc =
+1 / 2`, `K0 = 1`, unit labour and capital endowments and constant
+unit paths `K = Kc = L = C = 1`; joint kernel, law, cash, dispatch
+data are all constant `1`, income and transfer are `0`, `θ = 1 / 2`,
+`p = 1`. The headline assembly then exists with that law, statewise
+cost-minimal dispatch and the solvency implication chain. This is a
+structure witness for the assembly only; it does not link the
+supplied law field or joint kernel to the Stage 1195 stationary law,
+which remains OPEN. -/
+theorem assembly_of_supplied_stochastic_parts_witness :
+    ∃ econ : StochasticComputeEconomy (Fin 1) (Fin 1) (Fin 1),
+      econ.μ = (fun _ => (1 : ℝ)) ∧
+      (∀ s, CostBasedComputeDispatch.dispatchCost (fun j => econ.c j s)
+            (fun j => econ.x j s)
+          ≤ CostBasedComputeDispatch.dispatchCost (fun j => econ.c j s)
+            (fun j => econ.y j s)) ∧
+      (StochasticComputeSolvency.PathwiseSolvent econ.cash →
+        StochasticComputeSolvency.LawSolvent econ.μ econ.cashS) ∧
+      (StochasticComputeSolvency.LawSolvent econ.μ econ.cashS →
+        StochasticComputeSolvency.ExpectedSolvent econ.μ econ.cashS) := by
+  obtain ⟨econ, -, hμeq, -, hcost, hs1, hs2⟩ :=
+    assembly_of_supplied_stochastic_parts (S := Fin 1) (ι := Fin 1)
+      (J := Fin 1)
+      { tech :=
+          { P := fun _ _ => 1,
+            hP := ⟨fun _ _ => by norm_num, fun _ => by simp⟩,
+            A := fun _ => 1,
+            hA := fun _ => by norm_num,
+            δw := fun _ => 0,
+            δr := fun _ => 0,
+            δo := fun _ => 0,
+            hδ := fun _ => by norm_num },
+        demand :=
+          { P := fun _ _ => 1,
+            hP := ⟨fun _ _ => by norm_num, fun _ => by simp⟩,
+            e := fun _ => 1,
+            he := fun _ => by norm_num },
+        α := 1 / 2,
+        γ := 1 / 4,
+        β := 1 / 2,
+        δ := 1 / 2,
+        δc := 1 / 2,
+        K0 := 1,
+        H :=
+          { ℓ := fun _ => 1,
+            k0 := fun _ => 1,
+            ℓ_nonneg := fun _ => by norm_num,
+            k0_nonneg := fun _ => by norm_num,
+            has := fun _ => Or.inl (by norm_num),
+            ℓ_sum := by simp,
+            k0_sum := by simp },
+        K := fun _ _ => 1,
+        Kc := fun _ _ => 1,
+        L := fun _ _ => 1,
+        C := fun _ _ => 1 }
+      (fun _ _ => (1 : ℝ))
+      ⟨fun _ _ => by norm_num, fun _ => by simp⟩
+      (fun _ => (1 : ℝ)) ⟨fun _ => by norm_num, by simp⟩
+      (fun _ _ => (1 : ℝ)) (fun _ => (1 : ℝ))
+      (fun _ => ⟨fun _ => 0, 0, rfl⟩)
+      (fun _ _ => (1 : ℝ)) (fun _ _ => (1 : ℝ)) (fun _ _ => (1 : ℝ))
+      (fun _ _ => (1 : ℝ)) (fun _ => (1 : ℝ)) (fun _ => (1 : ℝ))
+      (fun _ => ⟨fun _ => ⟨fun _ => rfl, fun h => by norm_num at h⟩,
+        by simp⟩)
+      (fun _ _ => ⟨by norm_num, le_rfl⟩)
+      (fun _ _ => ⟨by norm_num, le_rfl⟩)
+      (fun _ => by simp)
+      (fun _ _ => (0 : ℝ)) (fun _ _ => (0 : ℝ)) (fun _ => by simp)
+      (1 / 2) 1 (by norm_num) (by norm_num) (by norm_num)
+      (fun _ _ => one_pos) (fun _ _ => one_pos) (fun _ _ => one_pos)
+  exact ⟨econ, hμeq, hcost, hs1, hs2⟩
+
+/-- NEGATIVE, same one-state model, dropping the named hypothesis
+`hlink`: with cash identically `1` on every history but state cash
+`cashS = -1` (which no history/date pair realises, so `hlink`
+fails), pathwise solvency holds while law solvency under the unit
+law fails. The solvency chain leg of the assembly therefore needs
+the cash link; it is not automatic from the two cash objects alone. -/
+theorem assembly_drop_hlink_NEGATIVE :
+    ¬ ((StochasticComputeSolvency.PathwiseSolvent
+          (fun (_ : ℕ → Fin 1) (_ : ℕ) => (1 : ℝ))) →
+        (StochasticComputeSolvency.LawSolvent (S := Fin 1)
+          (fun (_ : Fin 1) => (1 : ℝ))
+          (fun (_ : Fin 1) => (-1 : ℝ)))) := by
+  intro h
+  have hlaw := h (fun (_ : ℕ → Fin 1) (_ : ℕ) =>
+    (by norm_num : (0 : ℝ) ≤ 1))
+  have h0 := hlaw (0 : Fin 1)
+    (by norm_num : (fun (_ : Fin 1) => (1 : ℝ)) (0 : Fin 1) ≠ 0)
+  have h0' : (0 : ℝ) ≤ -1 := h0
+  norm_num at h0'
+
 end StochasticProductiveComputeGE
 
 #print axioms StochasticProductiveComputeGE.assembly_of_supplied_stochastic_parts
@@ -750,3 +845,5 @@ end StochasticProductiveComputeGE
 #print axioms StochasticProductiveComputeGE.welfare_leg
 #print axioms StochasticProductiveComputeGE.no_complete_stochastic_economy_claim
 #print axioms StochasticProductiveComputeGE.stationary_aggregates_of_assembled_economy
+#print axioms StochasticProductiveComputeGE.assembly_of_supplied_stochastic_parts_witness
+#print axioms StochasticProductiveComputeGE.assembly_drop_hlink_NEGATIVE

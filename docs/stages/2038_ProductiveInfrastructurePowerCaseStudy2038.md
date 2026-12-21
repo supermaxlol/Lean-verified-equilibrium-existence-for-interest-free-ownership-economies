@@ -22,7 +22,7 @@ and every canonical value is a stipulated placeholder.
 - Headline: productiveInfrastructurePowerCaseStudy2038_PARTIAL
 - Witness (Test A): witness_2038, applying the headline on the canonical path.
 - NEGATIVE (Test B, same model, named leg dropped): infrastructure_leg_drop_NEGATIVE.
-- Composition (Test C, exact module/theorem): 1976 materialPowerCapstone1976_PARTIAL (compute/platform access, critical dependency, title vs effective control) composed in headline; 2036/2035 legs composed.
+- Composition (Test C, exact module/theorem): 1976 materialPowerCapstone1976_canonical_check_PARTIAL (compute/platform access, critical dependency, title vs effective control) composed in headline; 2036/2035 legs composed.
 - Hollow audit (Test D): infrastructure_case_not_supplied_hollow; no conclusion is merely a supplied
   hypothesis, structure field or unfolded definition.
 - Remaining gaps: real dependency structure and substitutability OPEN; alternative routes must be declared, not assumed.
@@ -63,7 +63,7 @@ and every canonical value is a stipulated placeholder.
 10. NEGATIVEs: (a) dropped-hypothesis — infrastructure_leg_drop_NEGATIVE, named leg dropped in the
     same model; translation-loss/definitional-absence legs where stated in
     the module. No declared field silently inert; each leg shown to matter.
-11. Composition and imports: 1976 materialPowerCapstone1976_PARTIAL (compute/platform access, critical dependency, title vs effective control) composed in headline; 2036/2035 legs composed. Method: manual proof-term reading
+11. Composition and imports: 1976 materialPowerCapstone1976_canonical_check_PARTIAL (compute/platform access, critical dependency, title vs effective control) composed in headline; 2036/2035 legs composed. Method: manual proof-term reading
     plus scoped compile under shared lock (queue-compile.sh; verdict in
     compile logs), qualified `#print axioms` only
     propext/Classical.choice/Quot.sound (or none). Imported-but-unused:

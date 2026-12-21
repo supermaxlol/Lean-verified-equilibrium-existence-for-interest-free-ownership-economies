@@ -211,9 +211,127 @@ theorem recurrence (f : Sx → ℝ) (hm : ∀ i, Measurable (ω i)) (hind : iInd
     obtain ⟨n, hn, e⟩ := hx m
     exact ⟨n, hn, by rw [hSx n, e]; simpa using hδ⟩
 
+
+/-! ## Concrete witness and NEGATIVE for `recurrence`
+
+The fair-coin model of stage 563 (`KnifeSpread.witnessμ` on paths
+`ℕ → Fin 2`), one-period log ratio `f = ![-1, 1]`, state `s = 1`. The
+witness reads coordinate `i` at period `i` (`KnifeSpread.witnessω`); the
+NEGATIVE reads coordinate `0` at every period (`KnifeSpread.corrω`),
+dropping the named hypothesis `hind`. -/
+
+/-- Non-vacuity witness. Every hypothesis of `recurrence` holds for the
+concrete model (`hm`, `hind`, `hid`, `h0 : ∫ f (ω 0) = 0`,
+`hfs : ![-1, 1] 1 ≠ 0` and `hps`, the last since that probability is
+`1 / 2`, are checked in the proof), and the headline is applied by name:
+almost surely, for every `δ > 0`, `|S_n| < δ` at arbitrarily late dates. -/
+theorem recurrence_witness :
+    ∀ᵐ x ∂KnifeSpread.witnessμ, ∀ δ : ℝ, 0 < δ → ∀ m, ∃ n, m ≤ n ∧
+      |psum (![-1, 1] : Fin 2 → ℝ) KnifeSpread.witnessω n x| < δ := by
+  have hind : iIndepFun KnifeSpread.witnessω KnifeSpread.witnessμ := by
+    unfold KnifeSpread.witnessω KnifeSpread.witnessμ
+    exact ProbabilityTheory.iIndepFun_infinitePi (X := fun _ : ℕ => id)
+      (fun _ => measurable_id)
+  have hps : 0 < KnifeSpread.witnessμ (KnifeSpread.witnessω 0 ⁻¹' {1}) := by
+    have hprob : KnifeSpread.witnessμ (KnifeSpread.witnessω 0 ⁻¹' {1}) = 1 / 2 := by
+      rw [← MeasureTheory.Measure.map_apply (KnifeSpread.witnessω_measurable 0)
+        (measurableSet_singleton 1)]
+      show MeasureTheory.Measure.map (fun x : ℕ → Fin 2 => x 0)
+          KnifeSpread.witnessμ {1} = 1 / 2
+      unfold KnifeSpread.witnessμ
+      rw [MeasureTheory.Measure.infinitePi_map_eval,
+        MeasureTheory.Measure.uniformOfFinset_apply_singleton]
+      simp [one_div]
+    rw [hprob]
+    exact ENNReal.half_pos one_ne_zero
+  have h0 : ∫ x, (![-1, 1] : Fin 2 → ℝ) (KnifeSpread.witnessω 0 x)
+      ∂KnifeSpread.witnessμ = 0 := by
+    have h := KnifeSpread.witness_integral (![-1, 1] : Fin 2 → ℝ)
+    norm_num at h
+    exact h
+  exact recurrence (Sx := Fin 2) (Ω := ℕ → Fin 2) (μ := KnifeSpread.witnessμ)
+    (ω := KnifeSpread.witnessω) (![-1, 1] : Fin 2 → ℝ)
+    KnifeSpread.witnessω_measurable hind KnifeSpread.witnessω_ident h0
+    (s := 1) (by norm_num) hps
+
+/-- NEGATIVE. The same model with the named hypothesis
+`hind : iIndepFun ω μ` dropped and perfectly correlated periods
+`corrω`; `hm`, `hid`, `h0`, `hfs` and `hps` are retained. Independence
+indeed fails: a block of two `1`s is just the event `x 0 = 1`, of
+probability `1 / 2`, not `(1 / 2) ^ 2` as `KnifeWander.block_prob` would
+give. And the conclusion fails on every path: the partial sum at date
+`n` is `n * ![-1, 1] (x 0)`, of absolute value `n`, so after date `1` it
+is never within `1 / 2` of its start. -/
+theorem recurrence_hind_drop_NEGATIVE :
+    (∀ i, Measurable (KnifeSpread.corrω i)) ∧
+      (∀ i, IdentDistrib (KnifeSpread.corrω i) (KnifeSpread.corrω 0)
+        KnifeSpread.witnessμ KnifeSpread.witnessμ) ∧
+      (∫ x, (![-1, 1] : Fin 2 → ℝ) (KnifeSpread.corrω 0 x)
+        ∂KnifeSpread.witnessμ = 0) ∧
+      (![-1, 1] : Fin 2 → ℝ) 1 ≠ 0 ∧
+      0 < KnifeSpread.witnessμ (KnifeSpread.corrω 0 ⁻¹' {1}) ∧
+      ¬ iIndepFun KnifeSpread.corrω KnifeSpread.witnessμ ∧
+      ¬ ∀ᵐ x ∂KnifeSpread.witnessμ, ∀ δ : ℝ, 0 < δ → ∀ m, ∃ n, m ≤ n ∧
+          |psum (![-1, 1] : Fin 2 → ℝ) KnifeSpread.corrω n x| < δ := by
+  have hm : ∀ i, Measurable (KnifeSpread.corrω i) :=
+    fun _ => measurable_pi_apply 0
+  have hid : ∀ i, IdentDistrib (KnifeSpread.corrω i) (KnifeSpread.corrω 0)
+      KnifeSpread.witnessμ KnifeSpread.witnessμ :=
+    fun _ => IdentDistrib.refl (measurable_pi_apply 0).aemeasurable
+  have h0 : ∫ x, (![-1, 1] : Fin 2 → ℝ) (KnifeSpread.corrω 0 x)
+      ∂KnifeSpread.witnessμ = 0 := by
+    have h := KnifeSpread.witness_integral (![-1, 1] : Fin 2 → ℝ)
+    norm_num at h
+    exact h
+  have hprob : ∀ s : Fin 2,
+      KnifeSpread.witnessμ ((fun x : ℕ → Fin 2 => x 0) ⁻¹' {s}) = 1 / 2 := by
+    intro s
+    rw [← MeasureTheory.Measure.map_apply (measurable_pi_apply 0)
+      (measurableSet_singleton s)]
+    unfold KnifeSpread.witnessμ
+    rw [MeasureTheory.Measure.infinitePi_map_eval,
+      MeasureTheory.Measure.uniformOfFinset_apply_singleton]
+    simp [one_div]
+  have hprob1 : KnifeSpread.witnessμ (KnifeSpread.corrω 0 ⁻¹' {1}) = 1 / 2 :=
+    hprob 1
+  refine ⟨hm, hid, h0, by norm_num,
+    by rw [hprob1]; exact ENNReal.half_pos one_ne_zero, fun hind => ?_,
+    fun hcon => ?_⟩
+  · have hblock := KnifeWander.block_prob (ω := KnifeSpread.corrω)
+      (μ := KnifeSpread.witnessμ) hind hid 1 2 0
+    have hblockset : KnifeWander.blockE KnifeSpread.corrω 1 2 0
+        = KnifeSpread.corrω 0 ⁻¹' {1} := by
+      ext x
+      simp only [KnifeWander.blockE, Set.mem_iInter, Set.mem_preimage,
+        Set.mem_singleton_iff]
+      constructor
+      · intro hx
+        exact hx 0 (by norm_num)
+      · intro hx r _
+        exact hx
+    rw [hblockset, hprob1] at hblock
+    have h2 := congrArg ENNReal.toReal hblock
+    simp only [ENNReal.toReal_div, ENNReal.toReal_pow, ENNReal.toReal_one,
+      ENNReal.toReal_ofNat] at h2
+    norm_num at h2
+  · obtain ⟨x, hx⟩ := hcon.exists
+    obtain ⟨n, hn1, hnlt⟩ := hx (1 / 2) (by norm_num) 1
+    have hpsum : psum (![-1, 1] : Fin 2 → ℝ) KnifeSpread.corrω n x
+        = n * (![-1, 1] : Fin 2 → ℝ) (x 0) := by
+      simp [KnifeWander.psum, KnifeSpread.corrω, Finset.sum_const,
+        Finset.card_range, nsmul_eq_mul]
+    have hf : |(![-1, 1] : Fin 2 → ℝ) (x 0)| = 1 := by
+      generalize x 0 = s
+      fin_cases s <;> norm_num
+    rw [hpsum, abs_mul, hf, mul_one, abs_of_nonneg (Nat.cast_nonneg n)] at hnlt
+    have hn1' : (1 : ℝ) ≤ n := by exact_mod_cast hn1
+    linarith
+
 end KnifeRecurrence
 
 end
 
 #print axioms KnifeRecurrence.pos_neg
 #print axioms KnifeRecurrence.recurrence
+#print axioms KnifeRecurrence.recurrence_witness
+#print axioms KnifeRecurrence.recurrence_hind_drop_NEGATIVE

@@ -129,3 +129,27 @@ module. Counts 0 closed-conditional / 2 NEGATIVE-bounded /
 ## Rewire correction (2026-12-19, 7.7 VIII→VI/VII)
 
 Supersedes every drafting-time statement above that a predecessor capstone was not-yet-built, absent, undrafted or not imported, and every interface/rewire-owed statement for this wave. `PowerDistributionAcrossActors2017` imports `PowerConversionCapstone2008` and `PowerNetworkCapstone2016`; `PriorPowerInterface` is deleted and both headlines composed in the 2017 witness and as Stage 2024's final conjunct. `IntergenerationalPowerTransmission2022` imports `SocialReproductionMechanisms1997` and `SocialTemporalPowerCapstone2000`; `PriorReproductionInterface` is deleted and both headlines composed in the 2022 witness. Bridge witness/NEGATIVE/hollow and qualified axiom audits at 2017/2022. Wave VIII joined to IV, V, VI, VII. PARTIAL, counts 0/2/10. Fields 5/8/11/13/15/18 of the 18-field specification are updated by this correction: composition is now by the named real capstone headlines, translation loss is as stated here, and changed statements are exactly the rewire legs named here. No label upgrade. Merged to main; not a tagged release.
+
+## Hollow-headline true generalisation (2026-12-20)
+
+Label unchanged PARTIAL. New general headline
+`populationCohortPowerOutcomes2023_PARTIAL`: for any cohort
+labels, any four member profiles `p q` against `r s` and any
+future option, under named conditions — equal summed option
+counts (`hagg`), strict first-member count gap (`hgap`), the
+option outside `p`'s Omega (`hlack`) and inside `r`'s and
+`s`'s Omega (`hholdr`, `hholds`) — cohort aggregates are equal
+while the preserved outcome vectors differ, and aggregate
+equality forces the compensating strict gap `s` below `q`.
+Witness `populationCohortPowerOutcomes2023_PARTIAL_witness`
+applies it canonically (pressed/farmer against two mid
+profiles, invest). NEGATIVE
+`populationCohortPowerOutcomes2023_general_NEGATIVE` drops
+`hgap`: aggregate equality and option lack/hold hold (pressed
+against capability-pressed, four options each, a different
+four) yet vectors and aggregates coincide. Canonical
+conjunction is now only the witness check
+`populationCohortPowerOutcomes2023_canonical_check_PARTIAL`.
+No statement weakened. OPEN unchanged: demographic
+measurement, cohort formation, empirical outcomes. Counts
+unchanged.

@@ -1,8 +1,8 @@
 # Stage 833 — ConstitutionUnique (the numbers of the unified constitution are unique)
 
-Status: PROVED
+Status: PROVED (the formal header carries no explicit status label — mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded)
 
-File: [`formal/ConstitutionUnique.lean`](../../formal/ConstitutionUnique.lean) (4 theorems; imports UnifiedConstitution). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 4 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
+File: [`formal/ConstitutionUnique.lean`](../../formal/ConstitutionUnique.lean) (6 theorems; imports UnifiedConstitution). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for all declarations, but their audit output is not in evidence.
 
 ## Setting
 
@@ -31,3 +31,7 @@ between equally valued uses and the choice between equally good tests are left f
 
 - Uniqueness of `x` or `σ` themselves (shown false in general).
 - Uniqueness when `S(1) = 0`, i.e. when no member saves at return one.
+
+## Witness and NEGATIVE (backfill)
+
+The formal file carried no witness/NEGATIVE pair and there is no separate `Witness833` module, so an in-file pair was added. `numbers_unique_witness` applies `numbers_unique` by name at two households (`δ = 1`, `w = 2`, `yo = 1`, so `S(1) = 1` and `S(2) = 3 / 2`), two energy uses (`cp = v = 1`, budget `1`, `x = x' = ![1, 0]`), zero evidence functions with `πp = 1`, `D = 3 / 2`, `wf = 0`, `B = k = 1`, tests `σ = σ' = 0`, `δb = 0`, `K0 = Q = 1` and returns `R = R' = 2`. `numbers_unique_NEGATIVE` keeps the same primitives with first allocation `x = ![0, 0]`, dropping the single named hypothesis `hxo` (optimality of `x`); the conclusion is then false since `value v x = 0 ≠ 1 = value v x'`.

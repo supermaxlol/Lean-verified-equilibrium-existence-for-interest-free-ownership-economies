@@ -24,7 +24,7 @@ aggregates only where regimes overlap.
 ## Declarations (9)
 
 `projState`, `StationaryIntegrated`,
-`stationary_integrated_exists` (headline: stationary object +
+`stationary_path_from_supplied_regime_point` (headline: stationary object +
 constant finite equilibrium every horizon + constant infinite
 path with regime/consistency/clearing), `stationary_balances`
 (both replacements exact, shares fixed by share step),
@@ -77,3 +77,19 @@ Status remains PARTIAL.
 Status: PARTIAL. The headline is a supplied, projection, consistency or bridge bundle where the name now says so.
 It is not a derivation of the supplied objects.
 Deriving those objects at one tuple, or proving the sharp form where a margin form is used, is OPEN.
+
+## Backfill check (witness + NEGATIVE pair)
+
+Pair already present; no formal addition made. Witness
+`stationary_witness` applies the headline
+`stationary_path_from_supplied_regime_point` by name at the Stage
+1256 stationary instance (derived labour `1/4`, compute quantity
+`1`, output `4`, unit stocks). NEGATIVE
+`stationary_not_free_integrated` drops the named funding/regime
+condition: replacement bills above saving plus retained cash admit
+no funding identity, with the wage boundary and equal-patience
+legs; inhabited at explicit numbers by
+`stationary_not_free_witness`. Qualified `#print axioms` lines: 10
+(supersedes the declaration count above). Existence of a
+stationary regime point at general parameters remains OPEN. Label
+unchanged: PARTIAL, no upgrade.

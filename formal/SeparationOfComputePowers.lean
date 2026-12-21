@@ -804,4 +804,135 @@ theorem separation_not_stability :
 
 #print axioms SeparationOfComputePowers.separation_not_stability
 
+/-- Backfill witness:
+`separated_assignment_consequences_and_gate_legs` applied by name
+at a concrete separated assignment over four actors, equal weights,
+entrenched amendment, no singleton decisive. -/
+theorem witness_separated_assignment_backfill :
+    ∃ p : Powers (Fin 4), ∃ w : Fin 4 → ℝ,
+      ∃ c : ComputeConstitutionalAmendments.Constitution,
+      ∃ a : ComputeConstitutionalAmendments.Amendment,
+        Separated p ∧ a.entrenched = true ∧
+        (∀ x : Fin 4,
+          ¬ VotingPower.Decisive w c.amendQuota {x}) ∧
+        (∀ x : Fin 4, ¬ (x ∈ p.evidence ∧ x = p.payment ∧
+          x = p.audit ∧ x = p.appeal)) ∧
+        p.payment ≠ p.audit ∧ p.payment ≠ p.appeal ∧
+        p.audit ≠ p.appeal := by
+  have hsep : Separated
+      { evidence := ({0} : Finset (Fin 4))
+        payment := 1
+        audit := 2
+        appeal := 3
+        amendment := ({0, 1} : Finset (Fin 4)) } :=
+    ⟨by decide, by decide, by decide, by decide, by decide,
+      by decide⟩
+  have hnodict : ∀ x : Fin 4,
+      ¬ VotingPower.Decisive (fun _ : Fin 4 => (1 / 4 : ℝ))
+        (1 / 2 : ℝ) {x} := by
+    intro x hx
+    unfold VotingPower.Decisive VotingPower.weight at hx
+    simp only [Finset.sum_singleton, Finset.sum_const,
+      Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at hx
+    norm_num at hx
+  refine ⟨{ evidence := ({0} : Finset (Fin 4))
+            payment := 1
+            audit := 2
+            appeal := 3
+            amendment := ({0, 1} : Finset (Fin 4)) },
+    fun _ : Fin 4 => (1 / 4 : ℝ),
+    { lo := (0 : ℝ)
+      quota := (1 / 2 : ℝ)
+      amendQuota := (1 / 2 : ℝ)
+      voteCap := (1 : ℝ)
+      auditBudget := (1 : ℝ)
+      attestK := 1
+      attestWindow := 1
+      version := 0 },
+    { target := fun c0 :
+          ComputeConstitutionalAmendments.Constitution => c0
+      delay := 0
+      entrenched := true },
+    hsep, rfl, hnodict, ?_, ?_⟩
+  · exact (separated_assignment_consequences_and_gate_legs.{0, 0, 0} _
+      hsep (fun _ : Fin 4 => (1 / 4 : ℝ))
+      { lo := (0 : ℝ)
+        quota := (1 / 2 : ℝ)
+        amendQuota := (1 / 2 : ℝ)
+        voteCap := (1 : ℝ)
+        auditBudget := (1 : ℝ)
+        attestK := 1
+        attestWindow := 1
+        version := 0 }
+      { target := fun c0 :
+            ComputeConstitutionalAmendments.Constitution => c0
+        delay := 0
+        entrenched := true }
+      rfl hnodict).1
+  · exact (separated_assignment_consequences_and_gate_legs.{0, 0, 0} _
+      hsep (fun _ : Fin 4 => (1 / 4 : ℝ))
+      { lo := (0 : ℝ)
+        quota := (1 / 2 : ℝ)
+        amendQuota := (1 / 2 : ℝ)
+        voteCap := (1 : ℝ)
+        auditBudget := (1 : ℝ)
+        attestK := 1
+        attestWindow := 1
+        version := 0 }
+      { target := fun c0 :
+            ComputeConstitutionalAmendments.Constitution => c0
+        delay := 0
+        entrenched := true }
+      rfl hnodict).2.2.1
+
+#print axioms SeparationOfComputePowers.witness_separated_assignment_backfill
+
+/-- **NEGATIVE (backfill): dropping `hsep`.** Same four-actor
+model, same weights, constitution and entrenched amendment, with
+one actor holding every power: separation fails and the
+single-actor conclusion fails, so `hsep` carries it. -/
+theorem negative_separated_assignment_without_hsep_backfill :
+    ∃ p : Powers (Fin 4), ∃ w : Fin 4 → ℝ,
+      ∃ c : ComputeConstitutionalAmendments.Constitution,
+      ∃ a : ComputeConstitutionalAmendments.Amendment,
+        a.entrenched = true ∧
+        (∀ x : Fin 4,
+          ¬ VotingPower.Decisive w c.amendQuota {x}) ∧
+        ¬ Separated p ∧
+        ¬ ∀ x : Fin 4, ¬ (x ∈ p.evidence ∧ x = p.payment ∧
+          x = p.audit ∧ x = p.appeal) := by
+  have hnodict : ∀ x : Fin 4,
+      ¬ VotingPower.Decisive (fun _ : Fin 4 => (1 / 4 : ℝ))
+        (1 / 2 : ℝ) {x} := by
+    intro x hx
+    unfold VotingPower.Decisive VotingPower.weight at hx
+    simp only [Finset.sum_singleton, Finset.sum_const,
+      Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at hx
+    norm_num at hx
+  refine ⟨{ evidence := ({0} : Finset (Fin 4))
+            payment := 0
+            audit := 0
+            appeal := 0
+            amendment := ({0} : Finset (Fin 4)) },
+    fun _ : Fin 4 => (1 / 4 : ℝ),
+    { lo := (0 : ℝ)
+      quota := (1 / 2 : ℝ)
+      amendQuota := (1 / 2 : ℝ)
+      voteCap := (1 : ℝ)
+      auditBudget := (1 : ℝ)
+      attestK := 1
+      attestWindow := 1
+      version := 0 },
+    { target := fun c0 :
+          ComputeConstitutionalAmendments.Constitution => c0
+      delay := 0
+      entrenched := true },
+    rfl, hnodict, ?_, ?_⟩
+  · intro hsep
+    exact hsep.1 (Finset.mem_singleton_self 0)
+  · intro h
+    exact h 0 ⟨Finset.mem_singleton_self 0, rfl, rfl, rfl⟩
+
+#print axioms SeparationOfComputePowers.negative_separated_assignment_without_hsep_backfill
+
 end SeparationOfComputePowers

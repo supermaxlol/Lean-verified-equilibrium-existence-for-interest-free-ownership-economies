@@ -30,3 +30,20 @@ A joint equilibrium (`Joint`) has three parts:
   contribution to the fund, and later reserve income and dividends, are not priced at formation.
 - A fully forward-looking formation valuation of the whole cycle (an infinite-horizon fixed point) remains OPEN.
 - `L(s)` and `τ₀` are given, not chosen.
+
+## Backfill witness and NEGATIVE
+
+- `witness_794`: concrete plan (capacity `10`, cost/buffer/outside `1`) and one-buyer,
+  one-state economy (income/output `1`), holdings `1`, loss rule constantly `2`, seed
+  contribution `1/2`; applies `seed_ok'` and `future_eq` (the correct-expectations identity
+  behind (i) `joint_consistent`) by name.
+- `negative_794_drop_seed_contribution_pos`: same model with seed contribution `0`, dropping
+  `seed_ok'`'s named hypothesis `hτ0 : 0 < τ0`; buffer exhausted, seeded fund `0`, seed not
+  admissible.
+- Qualified `#print axioms` lines for both declarations were added.
+- Label alignment: **mismatch flagged** — this note says PROVED, but the formal header carries
+  no Status label to align it to, so the note label is retained only as flagged, not as
+  header-confirmed.
+- Verification honesty: these backfill additions are **not compiled** (no local build run for
+  them) and their axiom audits are **not in evidence**; the compiled/audited counts above
+  predate the additions and do not cover them. CI is the verdict.

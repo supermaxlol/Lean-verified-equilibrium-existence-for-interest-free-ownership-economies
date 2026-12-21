@@ -105,9 +105,40 @@ theorem labour_share (α A β δ : ℝ) (hα : 0 < α) (hα1 : α < 1) (hA : 0 <
   rw [div_eq_div_iff n1 n2]
   linear_combination hr
 
+/-- Concrete witness. At `α = 1 / 2`, `A = 2`, `β = 1 / 2`, `δ = 0`,
+leisure weight `φ = 1` and worker labour `Lw = 10`, the holder's hours
+are non-negative exactly when the deep-parameter inequality holds, by
+`works_iff`. -/
+theorem works_iff_witness :
+    (1 : ℝ) * (rho (1 / 2) 2 (1 / 2) 0 * 10) ≤ wk (1 / 2) 2 (1 / 2) 0 ↔
+      (1 : ℝ) * 10 * (1 / 2) * (1 - 1 / 2) ≤
+        (1 - 1 / 2) * (1 - (1 / 2) * (1 - 0)) :=
+  works_iff (1 / 2) 2 (1 / 2) 0 1 10 (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+/-- NEGATIVE. Drop the named hypothesis `hA` (`0 < A`) in `works_iff`.
+At the same `α = 1 / 2`, `β = 1 / 2`, `δ = 0`, `φ = 1` and `Lw = 10`,
+but with `A = 0`, both `wk` and `rho` are `0`, so the left-hand
+inequality holds while the deep-parameter inequality `5 / 2 ≤ 1 / 4`
+fails, and the equivalence breaks. -/
+theorem works_iff_NEGATIVE :
+    ¬ ((1 : ℝ) * (rho (1 / 2) 0 (1 / 2) 0 * 10) ≤ wk (1 / 2) 0 (1 / 2) 0 ↔
+      (1 : ℝ) * 10 * (1 / 2) * (1 - 1 / 2) ≤
+        (1 - 1 / 2) * (1 - (1 / 2) * (1 - 0))) := by
+  have hk : kstar_d (1 / 2) 0 (1 / 2) 0 = 0 := by
+    norm_num [DepreciationGolden.kstar_d]
+  have hwk : wk (1 / 2) 0 (1 / 2) 0 = 0 := by
+    norm_num [wk, WageGrant.wage, hk]
+  have hr : rho (1 / 2) 0 (1 / 2) 0 = 0 := by
+    simp only [rho, hk, mul_zero]
+  rw [hwk, hr]
+  norm_num
+
 end HolderIdleThreshold
 
 #print axioms HolderIdleThreshold.ratio
 #print axioms HolderIdleThreshold.works_iff
 #print axioms HolderIdleThreshold.works_strict_iff
 #print axioms HolderIdleThreshold.labour_share
+#print axioms HolderIdleThreshold.works_iff_witness
+#print axioms HolderIdleThreshold.works_iff_NEGATIVE

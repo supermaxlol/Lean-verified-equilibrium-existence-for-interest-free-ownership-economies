@@ -32,3 +32,21 @@ and strictly concave on `[0, ∞)`. Written with `rpow` it is correct at zero.
 
 ## Status
 PROVED. `CrraZeroState.lean` is Lean-clean: 0 errors, 0 `sorryAx`, 5 audited statements. Confirmed by the release CI build. This closes 675's zero-payoff item.
+
+## Witness / NEGATIVE backfill (check-first, this round)
+
+No concrete witness/NEGATIVE pair for a headline theorem was present in
+`formal/CrraZeroState.lean`; added `CrraZeroState.EU0_mid_witness`
+(`δ = -1/2`, two states, weights `π ≡ 1`, payoff vectors `![0, 1]` and
+`![1, 0]` each with a zero-payoff state; `EU0_mid` applied by name, giving
+strict midpoint concavity) and
+`CrraZeroState.EU0_mid_without_pos_weights_NEGATIVE` (same `δ` and payoff
+vectors with weights `π ≡ 0`, dropping the named hypothesis
+`hπ : ∀ s, 0 < π s`; expected utility is identically `0`, so the strict
+inequality fails), each with a qualified `#print axioms`. **Label mismatch
+flagged:** this note said PROVED while the module header said
+`Status: draft.`; the header has been aligned to `Status: PROVED.` so
+header and note agree. Honest status of this round: the additions are
+**not compiled** (no local compile run) and the new axiom audits are
+**not in evidence** until a compile/CI verdict covers them; the
+compiled/audit evidence above is for the pre-existing declarations.

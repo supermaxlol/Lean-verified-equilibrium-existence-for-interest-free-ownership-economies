@@ -519,6 +519,70 @@ theorem strict_debreu (z : (S → ℝ) → S → ℝ) (ε M : ℝ) (hε : 0 < ε
     fun p hp => budget _ k p hp.1.1, fun p hp y hy hne' => rational_strict (hF k) hp hy hne',
     StrictRevealed.continuous (hF k)⟩⟩
 
+
+/-! ## Concrete witness and NEGATIVE for `strict_debreu`
+
+One good (`S = Fin 1`), `ε = 1`, so `E 1` contains `![1]`. The
+witness takes `z = fun _ _ => 0` and `M = 0`. The NEGATIVE keeps
+the same `ε` and `E 1` but takes `z = fun _ _ => 1` and `M = 1`,
+dropping the named hypothesis `hW : ∀ p ∈ E ε, dot p (z p) = 0`;
+`hne`, `hz` and `hzc` are retained, `dot ![1] (z ![1]) = 1`, and
+the decomposition already fails at `p = ![1]`, `s = 0`, where the
+single trade is `0 ≠ 1`. -/
+
+/-- Non-vacuity witness. Every hypothesis of `strict_debreu` holds
+for `S = Fin 1`, `z = fun _ _ => 0`, `ε = 1` and `M = 0` (`hne`
+via `![1] ∈ E 1`, `hW`, `hz` and `hzc` since `z = 0`), and the
+headline is applied by name. -/
+theorem strict_debreu_witness :
+    ∃ h : Fin 1 → ℝ → ℝ, ∀ k, Flat (E (S := Fin 1) 1) 1 (0 / 1 + 1 + 0) (h k) k (fun q => (0 / 1 + 1) * q k + 0) ∧
+      (∀ p ∈ (E (S := Fin 1) 1), ∀ s, (0 : ℝ) = ∑ k, trade (fun q => (0 / 1 + 1) * q k + 0) k p s) ∧
+      (∀ p ∈ (E (S := Fin 1) 1), dot p (trade (fun q => (0 / 1 + 1) * q k + 0) k p) = 0) ∧
+      (∀ p ∈ (E (S := Fin 1) 1), ∀ y, dot p y ≤ 0 → y ≠ trade (fun q => (0 / 1 + 1) * q k + 0) k p →
+        U (E (S := Fin 1) 1) 1 (0 / 1 + 1 + 0) (h k) k (fun q => (0 / 1 + 1) * q k + 0) y
+          < U (E (S := Fin 1) 1) 1 (0 / 1 + 1 + 0) (h k) k (fun q => (0 / 1 + 1) * q k + 0) (trade (fun q => (0 / 1 + 1) * q k + 0) k p)) ∧
+      Continuous (U (E (S := Fin 1) 1) 1 (0 / 1 + 1 + 0) (h k) k (fun q => (0 / 1 + 1) * q k + 0)) := by
+  have hp : ![1] ∈ (E (S := Fin 1) 1) := by
+    show (![1] ∈ (Cap : Set (Fin 1 → ℝ)) ∧ ∀ s, (1 : ℝ) ≤ ![1] s)
+    refine ⟨⟨by norm_num [dot, Fin.sum_univ_one], fun s => ?_⟩, fun s => ?_⟩
+    · fin_cases s; norm_num
+    · fin_cases s; norm_num
+  exact strict_debreu (fun _ _ => 0) 1 0 (by norm_num) le_rfl ⟨![1], hp⟩
+    (fun p _ => by simp [dot]) (fun k q _ => by simp)
+    (fun k => continuousOn_const)
+
+/-- NEGATIVE. The same `S = Fin 1`, `ε = 1` and `E 1` as the
+witness, with `z = fun _ _ => 1` and `M = 1`: `hne`, `hz` and
+`hzc` are retained, but the named hypothesis
+`hW : ∀ p ∈ E ε, dot p (z p) = 0` of `strict_debreu` is dropped,
+since at `p = ![1]` the dot product is `1`. The conclusion fails:
+at that `p` and `s = 0` the single trade sums to `0`, not
+`z p 0 = 1`. -/
+theorem strict_debreu_hW_drop_NEGATIVE :
+    (0 < (1 : ℝ)) ∧ (0 ≤ (1 : ℝ)) ∧ (E (S := Fin 1) 1).Nonempty ∧
+      (∀ _k : Fin 1, ∀ q ∈ (E (S := Fin 1) 1), |(1 : ℝ)| ≤ 1) ∧
+      (∀ _k : Fin 1, ContinuousOn (fun _ : Fin 1 → ℝ => (1 : ℝ)) (E (S := Fin 1) 1)) ∧
+      ¬ (∀ p ∈ (E (S := Fin 1) 1), dot p (fun _ => (1 : ℝ)) = 0) ∧
+      ¬ (∃ h : Fin 1 → ℝ → ℝ, ∀ k, Flat (E (S := Fin 1) 1) 1 (1 / 1 + 1 + 1) (h k) k (fun q => (1 / 1 + 1) * q k + 1) ∧
+      (∀ p ∈ (E (S := Fin 1) 1), ∀ s, (1 : ℝ) = ∑ k, trade (fun q => (1 / 1 + 1) * q k + 1) k p s) ∧
+      (∀ p ∈ (E (S := Fin 1) 1), dot p (trade (fun q => (1 / 1 + 1) * q k + 1) k p) = 0) ∧
+      (∀ p ∈ (E (S := Fin 1) 1), ∀ y, dot p y ≤ 0 → y ≠ trade (fun q => (1 / 1 + 1) * q k + 1) k p →
+        U (E (S := Fin 1) 1) 1 (1 / 1 + 1 + 1) (h k) k (fun q => (1 / 1 + 1) * q k + 1) y
+          < U (E (S := Fin 1) 1) 1 (1 / 1 + 1 + 1) (h k) k (fun q => (1 / 1 + 1) * q k + 1) (trade (fun q => (1 / 1 + 1) * q k + 1) k p)) ∧
+      Continuous (U (E (S := Fin 1) 1) 1 (1 / 1 + 1 + 1) (h k) k (fun q => (1 / 1 + 1) * q k + 1))) := by
+  have hp : ![1] ∈ (E (S := Fin 1) 1) := by
+    show (![1] ∈ (Cap : Set (Fin 1 → ℝ)) ∧ ∀ s, (1 : ℝ) ≤ ![1] s)
+    refine ⟨⟨by norm_num [dot, Fin.sum_univ_one], fun s => ?_⟩, fun s => ?_⟩
+    · fin_cases s; norm_num
+    · fin_cases s; norm_num
+  refine ⟨by norm_num, by norm_num, ⟨![1], hp⟩, fun k q _ => by norm_num,
+    fun k => continuousOn_const, fun hW => ?_, fun hcon => ?_⟩
+  · have h := hW ![1] hp
+    norm_num [dot, Fin.sum_univ_one] at h
+  · obtain ⟨h, hh⟩ := hcon
+    have hdec := (hh 0).2.1 ![1] hp 0
+    norm_num [trade, dirk, Fin.sum_univ_one] at hdec
+
 end FlatExists
 
 end
@@ -527,3 +591,5 @@ end
 #print axioms FlatExists.flat_exists
 #print axioms FlatExists.E_compact
 #print axioms FlatExists.strict_debreu
+#print axioms FlatExists.strict_debreu_witness
+#print axioms FlatExists.strict_debreu_hW_drop_NEGATIVE

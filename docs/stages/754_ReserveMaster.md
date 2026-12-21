@@ -41,3 +41,16 @@ household's savings. Both are unique.
 - The savings rule from an intertemporal problem (stage 759).
 
 Capstone witness/NEGATIVE pair: `formal/Witness703_711_754.lean`; see `docs/connect-bridges/CAPSTONE_WITNESSES.md`. PARTIAL; counts unchanged 0 / 2 / 10; no label upgraded.
+
+## Witness / NEGATIVE check (check-first, this round)
+Checked first: a witness/NEGATIVE pair for the 754 headline already exists
+as the capstone pair `CapstoneWitness703.witness754` /
+`witness754_NEGATIVE` in `formal/Witness703_711_754.lean` (applying
+`ReserveMaster.rpath_exists_unique`; NEGATIVE drops `hp0`), recorded
+above and in `docs/connect-bridges/CAPSTONE_WITNESSES.md`. No duplicate
+pair was added to `formal/ReserveMaster.lean` in this round. Note label
+PROVED aligns with the module header (Status: PROVED); no mismatch.
+Honest status of this round: no new formal code was added here, nothing
+was compiled in this round (no local compile run), and no new axiom audit
+is in evidence from this round; the capstone compile evidence is the
+pre-existing record cited above, not a verdict from this round.

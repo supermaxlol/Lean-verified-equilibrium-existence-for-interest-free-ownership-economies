@@ -401,6 +401,21 @@ theorem no_balanced_growth (V : e.Valid) {g' : ℝ} (hg : 0 < 1 + g') (hdg : e.�
     InfiniteBoundary.growth_no_bgp V.hyp V.hs hg hdg V.hδ1 V.hl0 V.hl1 V.hκ V.hK0 V.hx0
   exact ⟨hex, fun _ _ _ _ _ _ _ G => hdiv G, fun _ _ _ _ _ _ _ G => hno G, hst⟩
 
+/-- Concrete witness applying `gamma_star_strictMono` by name at
+`δ₁ = 1 / 4`, `δ₂ = 1 / 2`: the stationary issuance rate rises from
+`(1 / 4) / (1 - 1 / 4)` to `(1 / 2) / (1 - 1 / 2)`. -/
+theorem witness_gamma_star_strictMono :
+    (1 / 4 : ℝ) / (1 - 1 / 4) < (1 / 2 : ℝ) / (1 - 1 / 2) :=
+  gamma_star_strictMono (by norm_num) (by norm_num)
+
+/-- NEGATIVE for `gamma_star_strictMono`, dropping the single named
+hypothesis `h2` (`δ₂ < 1`): the same `δ₁ = 1 / 4` with `δ₂ = 2` still
+satisfies `h12` (`1 / 4 < 2`), but the conclusion
+`(1 / 4) / (1 - 1 / 4) < 2 / (1 - 2)`, i.e. `1 / 3 < -2`, is false. -/
+theorem gamma_star_strictMono_NEGATIVE_dropping_h2 :
+    ¬ (1 / 4 : ℝ) / (1 - 1 / 4) < (2 : ℝ) / (1 - 2) := by
+  norm_num
+
 end DomainAtlas
 
 #print axioms DomainAtlas.Domain.set_s
@@ -435,3 +450,5 @@ end DomainAtlas
 #print axioms DomainAtlas.delta_zero
 #print axioms DomainAtlas.delta_one
 #print axioms DomainAtlas.no_balanced_growth
+#print axioms DomainAtlas.witness_gamma_star_strictMono
+#print axioms DomainAtlas.gamma_star_strictMono_NEGATIVE_dropping_h2

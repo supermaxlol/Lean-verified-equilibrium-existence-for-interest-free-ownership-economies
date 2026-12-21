@@ -1,6 +1,6 @@
 # Stage 1020 supplement: HorizonOptimal (Bellman contraction, value function, finite horizons converge)
 
-File: [`formal/HorizonOptimal.lean`](../../formal/HorizonOptimal.lean) (22 audited declarations; imports Mathlib, `RamseyBounded`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/HorizonOptimal.lean`](../../formal/HorizonOptimal.lean) (24 audited declarations; imports Mathlib, `RamseyBounded`). Label: **PROVED**, aligned with the formal header. The witness/NEGATIVE backfill below is not compiled in this round and has no CI verdict in evidence.
 
 Parts adapted from LeanEconomics (https://github.com/LeanEconomics/LeanEconomics), Apache License 2.0:
 Berge's maximum theorem (`Topology/Berge.lean`), hemicontinuity of intervals with continuous
@@ -51,6 +51,14 @@ continuous function is bounded). The space is complete.
 * `mem_policy_iff`: `k' ∈ policy(k)` iff `k' ∈ Γ(k)` attains `V(k)`.
 
 Status: **PROVED** (bounded continuous `u`, `0 ≤ β < 1`).
+
+**Backfill witness and NEGATIVE** (not compiled, no CI verdict in evidence).
+
+* `witness_cons_feasible`: `cons_feasible` applied by name at `α = 1 / 2`, `A = 1`, `δ = 1`,
+  start `K0 = 1`, first choice `a = 1 / 2`, horizon-`1` plan `q = (1 / 2, 0)` from `a`.
+* `cons_feasible_NEGATIVE_dropping_ha`: same model with first choice `a = 2` and plan
+  `q = (2, 0)` from `a`, dropping the named hypothesis `ha` (`a ≤ fK α A δ K0`); the consed
+  plan's second entry `2` exceeds `fK (1 / 2) 1 1 1 = 1`, so it is not feasible from `1`.
 
 ## Not claimed
 

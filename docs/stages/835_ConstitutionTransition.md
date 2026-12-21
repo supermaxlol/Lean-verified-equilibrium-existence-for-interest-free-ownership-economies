@@ -1,8 +1,8 @@
 # Stage 835 — ConstitutionTransition (time-varying primitives and the transition between steady states)
 
-Status: PROVED
+Status: PROVED (the formal header carries no explicit status label — mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded)
 
-File: [`formal/ConstitutionTransition.lean`](../../formal/ConstitutionTransition.lean) (7 theorems; imports ReserveChoice, ConstitutionEquilibrium). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 7 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
+File: [`formal/ConstitutionTransition.lean`](../../formal/ConstitutionTransition.lean) (9 theorems; imports ReserveChoice, ConstitutionEquilibrium). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for all declarations, but their audit output is not in evidence.
 
 ## Setting
 
@@ -32,3 +32,7 @@ phase-in of at most `T/(L1 − L0)` dates, during which members keep the higher 
 
 - Which phase-in length is best (it depends on the members' discounting).
 - Paths of the energy capacity between steady states (812 covers own-funded capacity under a depreciation bound).
+
+## Witness and NEGATIVE (backfill)
+
+The formal file carried no witness/NEGATIVE pair and there is no separate `Witness835` module, so an in-file pair was added. `phase_in_witness` applies `phase_in` by name at `t0 = 1`, `k = 2`, `L0 = 1`, `L1 = 2`, `T = 2`, and exports that the phase-in covers. `phase_in_NEGATIVE` takes `L0 = -2`, `L1 = -1`, `t0 = 1`, `k = 2`, `T = 0`, dropping the single named hypothesis `hL0` (`0 ≤ L0`, while `hL` still holds); `coversTV` then holds vacuously but `2 * (-1 - -2) ≤ 0` is false, so the equivalence fails.

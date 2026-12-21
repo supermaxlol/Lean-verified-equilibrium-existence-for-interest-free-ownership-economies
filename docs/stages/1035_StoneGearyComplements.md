@@ -1,6 +1,6 @@
 # Stage 1035: StoneGearyComplements (gross complements beyond CES)
 
-File: [`formal/StoneGearyComplements.lean`](../../formal/StoneGearyComplements.lean) (22 audited declarations; imports Mathlib, `CESComplementsUnique`, `GrossSubstitutes`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/StoneGearyComplements.lean`](../../formal/StoneGearyComplements.lean) (24 audited declarations; imports Mathlib, `CESComplementsUnique`, `GrossSubstitutes`). Backfill status: **not compiled** in this round; no CI verdict in evidence for the added declarations.
 
 Stage 870 (`CESGrossSubstitutesBoundary`) derived gross substitutes from CES preferences for
 `σ ≥ 1` and showed that it fails for every `σ < 1`, with three equilibria at `σ = 1/3` in an
@@ -45,6 +45,12 @@ limit.
 So gross complements do not break uniqueness in the issue model beyond CES either. What matters is
 that wealth `W` is fixed and that subsistence leaves room inside capacity. Stage 870's multiplicity
 arises in an exchange economy where income moves with prices.
+
+**Backfill.** `witness_1035` applies `les_exists_unique` by name with two issues, `θ = 1`,
+`K = 2`, `W = 3`, `β = 1/2`, `γ = 1`. `negative_1035_drop_hγK` drops the named hypothesis
+`hγK : ∀ j, γ j < K j` at `K = 1 = γ`: two distinct equilibria, so uniqueness fails.
+Qualified `#print axioms` added for both; not compiled, no CI verdict in evidence. Label
+aligned with the formal header (**PROVED**, boundary **NEGATIVE**); no mismatch, no upgrade.
 
 Status: **PROVED** for the claims above (the boundary example is **NEGATIVE**).
 

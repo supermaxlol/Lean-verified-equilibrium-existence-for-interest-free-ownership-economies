@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/RamseyStationary.lean`](../../formal/RamseyStationary.lean) (5 audited declarations; imports Mathlib, `RamseySufficient`, `WageGrant`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/RamseyStationary.lean`](../../formal/RamseyStationary.lean) (7 audited declarations; imports Mathlib, `RamseySufficient`, `WageGrant`). Not compiled in this backfill round; no CI verdict in evidence.
 
 Setting of Stage 980. Let `k* = K*_δ` (Stage 937) and `c* = A k*^α - δ k*`.
 
@@ -19,3 +19,19 @@ of the Euler equation but the optimum from that start.
 ## Not claimed
 
 The optimal path from `K_0 ≠ k*` when `δ < 1` (no closed form is known to us, and existence is not proved here).
+
+## Backfill audit
+
+Witness: `stay_optimal_witness` applies `stay_optimal` by name at
+`α = 1 / 2`, `A = 2`, `β = 1 / 2`, `δ = 0`, where the patient
+stationary stock is `1`, with comparison path constantly `1` and
+utility sum `log 2 / (1 - β)`, the staying value. NEGATIVE:
+`stay_optimal_NEGATIVE` drops the single named hypothesis `hkk0`
+(starting at the patient stationary stock) in the same model; the
+constant path `4` has positive capital and consumption and utility
+sum `log 4 / (1 - β)`, above the staying value, so the conclusion
+fails without `hkk0`.
+Label: the formal header carries no explicit status label, so the note
+label PROVED is retained and flagged as unmatched in the header, not
+upgraded. Not compiled in this backfill round; no CI verdict in
+evidence.

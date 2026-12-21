@@ -584,6 +584,97 @@ theorem invariant_not_attracting :
       ⟨by norm_num, by norm_num⟩⟩,
     hrec, hnot⟩
 
+/-- Backfill witness: `feasible_nonempty_compact_convex` applied
+by name at the concrete valid witness parameters and the explicit
+truncation with stock caps `8` and `4` and price box `[1 / 2, 2]`. -/
+theorem witness_feasible_nonempty_compact_convex_backfill :
+    ∃ tr : Truncation,
+      0 ≤ tr.Kmax ∧ 0 ≤ tr.Kcmax ∧ 0 < tr.pmin ∧
+      tr.pmin ≤ tr.pmax ∧
+      (Set.Icc (0 : ℝ) tr.Kmax ×ˢ Set.Icc (0 : ℝ) tr.Kcmax
+          ×ˢ shareSet (Fin 1) ×ˢ PriceBox tr).Nonempty ∧
+      IsCompact (Set.Icc (0 : ℝ) tr.Kmax
+        ×ˢ Set.Icc (0 : ℝ) tr.Kcmax
+        ×ˢ shareSet (Fin 1) ×ˢ PriceBox tr) ∧
+      Convex ℝ (Set.Icc (0 : ℝ) tr.Kmax
+        ×ˢ Set.Icc (0 : ℝ) tr.Kcmax
+        ×ˢ shareSet (Fin 1) ×ˢ PriceBox tr) := by
+  refine ⟨{ Kmax := (8 : ℝ)
+            Kcmax := (4 : ℝ)
+            pmin := (1 / 2 : ℝ)
+            pmax := (2 : ℝ) },
+    by show (0 : ℝ) ≤ 8; norm_num,
+    by show (0 : ℝ) ≤ 4; norm_num,
+    by show (0 : ℝ) < 1 / 2; norm_num,
+    by show (1 / 2 : ℝ) ≤ 2; norm_num,
+    ?_, ?_, ?_⟩
+  · exact (feasible_nonempty_compact_convex (I := Fin 1)
+      (κ := Fin 1) (J := Fin 1) (P := Unit)
+      DynamicComputeEquilibriumState.witnessParamsFin1
+      DynamicComputeEquilibriumState.witnessParamsFin1_valid
+      { Kmax := (8 : ℝ)
+        Kcmax := (4 : ℝ)
+        pmin := (1 / 2 : ℝ)
+        pmax := (2 : ℝ) }
+      (by show (0 : ℝ) ≤ 8; norm_num)
+      (by show (0 : ℝ) ≤ 4; norm_num)
+      (by show (0 : ℝ) < 1 / 2; norm_num)
+      (by show (1 / 2 : ℝ) ≤ 2; norm_num)).1
+  · exact (feasible_nonempty_compact_convex (I := Fin 1)
+      (κ := Fin 1) (J := Fin 1) (P := Unit)
+      DynamicComputeEquilibriumState.witnessParamsFin1
+      DynamicComputeEquilibriumState.witnessParamsFin1_valid
+      { Kmax := (8 : ℝ)
+        Kcmax := (4 : ℝ)
+        pmin := (1 / 2 : ℝ)
+        pmax := (2 : ℝ) }
+      (by show (0 : ℝ) ≤ 8; norm_num)
+      (by show (0 : ℝ) ≤ 4; norm_num)
+      (by show (0 : ℝ) < 1 / 2; norm_num)
+      (by show (1 / 2 : ℝ) ≤ 2; norm_num)).2.1
+  · exact (feasible_nonempty_compact_convex (I := Fin 1)
+      (κ := Fin 1) (J := Fin 1) (P := Unit)
+      DynamicComputeEquilibriumState.witnessParamsFin1
+      DynamicComputeEquilibriumState.witnessParamsFin1_valid
+      { Kmax := (8 : ℝ)
+        Kcmax := (4 : ℝ)
+        pmin := (1 / 2 : ℝ)
+        pmax := (2 : ℝ) }
+      (by show (0 : ℝ) ≤ 8; norm_num)
+      (by show (0 : ℝ) ≤ 4; norm_num)
+      (by show (0 : ℝ) < 1 / 2; norm_num)
+      (by show (1 / 2 : ℝ) ≤ 2; norm_num)).2.2.1
+
+#print axioms ComputeFeasibleStateInvariant.witness_feasible_nonempty_compact_convex_backfill
+
+/-- **NEGATIVE (backfill): dropping `hp`.** Same truncation
+except the price ceiling `1 / 4` below the floor `1 / 2`, all
+other named bounds kept: the price box is empty and the truncated
+projection is empty, so `hp : tr.pmin ≤ tr.pmax` carries
+nonemptiness. -/
+theorem negative_feasible_projection_without_hp_backfill :
+    ∃ tr : Truncation,
+      0 ≤ tr.Kmax ∧ 0 ≤ tr.Kcmax ∧ 0 < tr.pmin ∧
+      ¬ tr.pmin ≤ tr.pmax ∧
+      ¬ (Set.Icc (0 : ℝ) tr.Kmax ×ˢ Set.Icc (0 : ℝ) tr.Kcmax
+          ×ˢ shareSet (Fin 1) ×ˢ PriceBox tr).Nonempty := by
+  refine ⟨{ Kmax := (8 : ℝ)
+            Kcmax := (4 : ℝ)
+            pmin := (1 / 2 : ℝ)
+            pmax := (1 / 4 : ℝ) },
+    by show (0 : ℝ) ≤ 8; norm_num,
+    by show (0 : ℝ) ≤ 4; norm_num,
+    by show (0 : ℝ) < 1 / 2; norm_num,
+    by show ¬ (1 / 2 : ℝ) ≤ 1 / 4; norm_num,
+    ?_⟩
+  rintro ⟨⟨_K, _Kc, _x, p⟩, hmem⟩
+  obtain ⟨hp1, hp2⟩ := hmem.2.2.2
+  have hp1' : (1 / 2 : ℝ) ≤ p := hp1
+  have hp2' : p ≤ (1 / 4 : ℝ) := hp2
+  linarith
+
+#print axioms ComputeFeasibleStateInvariant.negative_feasible_projection_without_hp_backfill
+
 end ComputeFeasibleStateInvariant
 
 #print axioms ComputeFeasibleStateInvariant.Truncation

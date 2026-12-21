@@ -1,6 +1,6 @@
 # Stage 1001: RamseyLimits (boundary cases of the stationary stock, and the full-depreciation bridge)
 
-File: [`formal/RamseyLimits.lean`](../../formal/RamseyLimits.lean) (18 audited declarations; imports Mathlib, `RamseySpeed`, `GoldenCompare`, `TransitionValue`, `TransitionWorkersSave`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/RamseyLimits.lean`](../../formal/RamseyLimits.lean) (20 audited declarations; imports Mathlib, `RamseySpeed`, `GoldenCompare`, `TransitionValue`, `TransitionWorkersSave`). Not compiled in this backfill round; no CI verdict in evidence.
 
 Setting: resources `f(K) = A K^α + (1-δ)K`, log utility, `0 < α < 1`,
 `K*_δ = (α β A / (1 - β(1-δ)))^(1/(1-α))`.
@@ -47,3 +47,15 @@ Status: **PROVED** as stated.
 
 Limits of the optimal path itself, as opposed to its rest point, when `δ`, `β` or `A`
 moves. Uniform convergence of paths. Limits in `α`.
+
+## Backfill audit
+
+Witness: `productivity_diverges_witness` applies
+`productivity_diverges` by name at `α = 1 / 2`, `β = 1 / 2`, `δ = 1`,
+so the stationary stock tends to infinity as `A` tends to infinity.
+NEGATIVE: `productivity_diverges_NEGATIVE` drops the single named
+hypothesis `hα` (a positive capital share) in the same model; with
+`α = 0` the stationary stock is `0` at every `A`, so the conclusion
+fails without `hα`.
+Label: PROVED, aligned with the formal header, not upgraded. Not
+compiled in this backfill round; no CI verdict in evidence.

@@ -27,6 +27,9 @@ no borrowing, `c t ≤ a t`.
 * `saving_beats_wage_NEGATIVE` (NEGATIVE): with every other `hand_to_mouth_optimal` hypothesis
   kept and the wage growth condition dropped, saving part of the first wage beats consuming
   the wage. The condition cannot be dropped.
+* `hand_to_mouth_optimal_witness`: `hand_to_mouth_optimal` applied by name with discounting
+  `β = 1 / 2` and returns, wages, wealth and consumption all constantly `1`, so every
+  hypothesis including the wage growth condition holds and the bound holds at horizon `2`.
 
 **Built on.** Stage 1124 (`WorkerSaving.constant_saves_iff`, applied in
 `composition_workerSaving`). Stage 908 and Stage 950 are not imported or applied here.
@@ -197,6 +200,54 @@ theorem saving_beats_wage_NEGATIVE :
   · rw [hsum]
     exact not_le_of_gt hpos
 
+/-- **Non-vacuity witness for `hand_to_mouth_optimal`.** Discounting is
+`β = 1 / 2`. Returns, wages, wealth and consumption are all constantly `1`.
+So wealth starts at the wage, the budget law and no borrowing hold,
+consumption and wages are positive, and the wage growth condition holds
+since `β R w t = 1 / 2 ≤ 1 = w (t + 1)`. The bound holds at horizon `2`. -/
+theorem hand_to_mouth_optimal_witness :
+    0 < (1 / 2 : ℝ) ∧
+      (∀ t : ℕ, 0 < (fun _ : ℕ => (1 : ℝ)) t) ∧
+      (∀ t : ℕ, 0 < (fun _ : ℕ => (1 : ℝ)) t) ∧
+      (fun _ : ℕ => (1 : ℝ)) 0 = (fun _ : ℕ => (1 : ℝ)) 0 ∧
+      (∀ t : ℕ, (fun _ : ℕ => (1 : ℝ)) (t + 1) =
+        (fun _ : ℕ => (1 : ℝ)) (t + 1) *
+            ((fun _ : ℕ => (1 : ℝ)) t - (fun _ : ℕ => (1 : ℝ)) t) +
+          (fun _ : ℕ => (1 : ℝ)) (t + 1)) ∧
+      (∀ t : ℕ, 0 < (fun _ : ℕ => (1 : ℝ)) t) ∧
+      (∀ t : ℕ, (fun _ : ℕ => (1 : ℝ)) t ≤ (fun _ : ℕ => (1 : ℝ)) t) ∧
+      (∀ t : ℕ, (1 / 2 : ℝ) * (fun _ : ℕ => (1 : ℝ)) (t + 1) *
+          (fun _ : ℕ => (1 : ℝ)) t ≤ (fun _ : ℕ => (1 : ℝ)) (t + 1)) ∧
+      ∑ t ∈ range 2, (1 / 2 : ℝ) ^ t *
+          (Real.log ((fun _ : ℕ => (1 : ℝ)) t) -
+            Real.log ((fun _ : ℕ => (1 : ℝ)) t)) ≤ 0 := by
+  have hR : ∀ t : ℕ, 0 < (fun _ : ℕ => (1 : ℝ)) t :=
+    fun _ => by norm_num
+  have hw : ∀ t : ℕ, 0 < (fun _ : ℕ => (1 : ℝ)) t :=
+    fun _ => by norm_num
+  have ha0 : (fun _ : ℕ => (1 : ℝ)) 0 = (fun _ : ℕ => (1 : ℝ)) 0 := rfl
+  have ha : ∀ t : ℕ, (fun _ : ℕ => (1 : ℝ)) (t + 1) =
+      (fun _ : ℕ => (1 : ℝ)) (t + 1) *
+          ((fun _ : ℕ => (1 : ℝ)) t - (fun _ : ℕ => (1 : ℝ)) t) +
+        (fun _ : ℕ => (1 : ℝ)) (t + 1) := by
+    intro t
+    show (1 : ℝ) = 1 * (1 - 1) + 1
+    norm_num
+  have hc : ∀ t : ℕ, 0 < (fun _ : ℕ => (1 : ℝ)) t :=
+    fun _ => by norm_num
+  have hnb : ∀ t : ℕ, (fun _ : ℕ => (1 : ℝ)) t ≤ (fun _ : ℕ => (1 : ℝ)) t :=
+    fun _ => le_rfl
+  have hcond : ∀ t : ℕ, (1 / 2 : ℝ) * (fun _ : ℕ => (1 : ℝ)) (t + 1) *
+      (fun _ : ℕ => (1 : ℝ)) t ≤ (fun _ : ℕ => (1 : ℝ)) (t + 1) := by
+    intro t
+    show (1 / 2 : ℝ) * 1 * 1 ≤ 1
+    norm_num
+  exact ⟨by norm_num, hR, hw, ha0, ha, hc, hnb, hcond,
+    hand_to_mouth_optimal (β := (1 / 2 : ℝ))
+      (R := fun _ : ℕ => (1 : ℝ)) (w := fun _ : ℕ => (1 : ℝ))
+      (a := fun _ : ℕ => (1 : ℝ)) (c := fun _ : ℕ => (1 : ℝ))
+      (by norm_num) hR hw ha0 ha hc hnb hcond 2⟩
+
 end HandToMouth
 
 #print axioms HandToMouth.tele_bound
@@ -205,3 +256,4 @@ end HandToMouth
 #print axioms HandToMouth.constant_case
 #print axioms HandToMouth.composition_workerSaving
 #print axioms HandToMouth.saving_beats_wage_NEGATIVE
+#print axioms HandToMouth.hand_to_mouth_optimal_witness

@@ -1,8 +1,8 @@
 # Stage 831 — EnergyConstitution (the energy-to-compute fund inside the constitution, date by date)
 
-Status: PROVED
+Status: PROVED (the formal header carries no explicit status label — mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded)
 
-File: [`formal/EnergyConstitution.lean`](../../formal/EnergyConstitution.lean) (1 theorem; imports EnergyFundFeasible, ReserveChoice). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 1 audited declaration using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
+File: [`formal/EnergyConstitution.lean`](../../formal/EnergyConstitution.lean) (3 theorems; imports EnergyFundFeasible, ReserveChoice). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for all declarations, but their audit output is not in evidence.
 
 ## Setting
 
@@ -35,3 +35,8 @@ constitution's productive inflow is the energy project's home dividend, and both
   the contributions `S` are not the 830 fixed point in this theorem (830 and 831 are not yet one statement).
 - Prices and exchange rates are exogenous; there is no market clearing across funds; no transition between steady
   states.
+
+## Witness and NEGATIVE (backfill)
+
+- `energy_constitution_witness` applies `energy_constitution` by name at `y = 2`, `δb = 1`, `K0 = 1`, `β = 1 / 2`, `S = 3`, `Lmax = 1`, `T = 1` and the zero depreciation path, discharging every named hypothesis and exporting the full headline conclusion.
+- `energy_constitution_NEGATIVE` keeps the same model with `β = 2`, dropping the single named hypothesis `hβ1` (`β ≤ 1`); `Lmax = 1 < I0 = 2` still holds, but at revenue `R = 1` the investor claim `2 * 1` exceeds revenue, so the shortfall leg and hence the full headline conclusion are false.

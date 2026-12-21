@@ -46,6 +46,10 @@ wedge, complementary slackness).
 - `regressions`: full depreciation / log / `γ = 0` predecessor forms
   (1184); `γ = 0` recovers Stage 1131 capital, `C = 0` with `γ > 0`
   does not recover the two-factor economy (1176).
+- `witness_endogenous_reproduction`: headline applied by name at the
+  worked-example parameters, tuple `K = 8`, `C = 4`, `Kc = 4`.
+- `endogenous_reproduction_NEGATIVE_dropping_hx` (NEGATIVE): shares
+  summing to `2` admit no `ReproducingEconomy`; only `hx` dropped.
 
 ## Acceptance-test scoring
 
@@ -136,8 +140,24 @@ explicitly on section-implicit citations throughout. Manifest, lakefile
 and axiom-log entries follow CI confirmation; freeze as release after
 joint compile, axiom audit and fresh full build.
 
-Witness status: worked example applies `endogenous_reproduction` at explicit parameters. It is a headline witness for the supplied-consistency assembly.
+Witness status: `worked_example_wave4` is a concrete example at
+explicit parameters, but it applies Stage 1184's `stationary_exists`
+directly, not the headline. Backfill therefore adds
+`witness_endogenous_reproduction`, which applies
+`endogenous_reproduction` by name at the same explicit parameters
+(tuple `K = 8`, `C = 4`, `Kc = 4`), and
+`endogenous_reproduction_NEGATIVE_dropping_hx`, which drops only the
+named hypothesis `hx : VotedOwnership.Simplex x` (shares
+`x = fun _ => 1` over `Bool`, patience `βi = fun _ => 1 / 3` so
+aggregate patience is still `2 / 3`); no `ReproducingEconomy` exists
+at those shares. Declaration count is now 11 theorems, each with
+`#print axioms`. Label PARTIAL matches the formal header. Backfill
+additions were not compiled in this round and no CI verdict for them
+is in evidence; qualified `#print axioms` lines are present, but
+their audit output is not in evidence.
 
 ## Batch F hollow audit
 
-PARTIAL assembly. Wealth and wedge are supplied KKT data, returned by equality, not derived from Stage 1183 plans at these prices. Distribution, hours and price consistency are supplied. Worked example applies the headline at concrete parameters. Equal unequal-patience shares in that example are a supplied one-date tuple, not an invariant distribution.
+PARTIAL assembly. Wealth and wedge are supplied KKT data, returned by equality, not derived from Stage 1183 plans at these prices. Distribution, hours and price consistency are supplied. Worked example is at concrete parameters but applies Stage 1184's
+`stationary_exists`, not the headline; `witness_endogenous_reproduction`
+now applies the headline by name at the same parameters. Equal unequal-patience shares in that example are a supplied one-date tuple, not an invariant distribution.

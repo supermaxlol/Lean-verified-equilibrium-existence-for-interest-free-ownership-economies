@@ -68,8 +68,57 @@ alias debt_mono_809 := DebtCascade.debt_mono
 alias aggregate_discount_595 := CorrelatedFailure.aggregate_discount
 alias aggregate_risk_1048 := RiskWelfare.aggregate_risk_uninsurable
 
+/-- Composition (fix-brief alias round, PARTIAL integration): `own_reaches`
+composed with Stage 809's `contagion_iff` (`contagion_809`), applied in the
+proof, not merely cited. `default_passes_809` is already applied inside
+`debt_cut_off`; `own_never_defaults_809` is applied inside `own_total_le` as
+`own_never_defaults`; `own_mono_809`, `debt_mono_809`,
+`aggregate_discount_595` and `aggregate_risk_1048` remain aliases not used
+in proofs. -/
+theorem own_reaches_composition {Y a : ℕ → ℝ} (hY : ∀ k, 0 ≤ Y k)
+    (ha : ∀ k, 0 < a k) (hY0 : 0 < Y 0) (P R1 Y2 D2 : ℝ) :
+    (∀ k, 0 < pO Y a (k + 1)) ∧
+      (Y2 + min P R1 < D2 ↔ Y2 + P - D2 < max (P - R1) 0) :=
+  ⟨own_reaches hY ha hY0, contagion_809 P R1 Y2 D2⟩
+
+/-- Witness for `own_reaches_composition`: every enterprise earns `1` and
+passes on share `1 / 2`, and the contagion numbers are face `5`, receipt `3`,
+own revenue `1` and downstream debt `10`; hypotheses checked and the
+composition applied. -/
+theorem own_reaches_composition_witness :
+    (∀ k : ℕ, 0 ≤ (fun _ : ℕ => (1 : ℝ)) k) ∧
+      (∀ k : ℕ, 0 < (fun _ : ℕ => (1 / 2 : ℝ)) k) ∧
+      0 < (fun _ : ℕ => (1 : ℝ)) 0 ∧
+      (∀ k : ℕ, 0 < pO (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (1 / 2 : ℝ)) (k + 1)) ∧
+      ((1 : ℝ) + min 5 3 < 10 ↔ (1 : ℝ) + 5 - 10 < max (5 - 3) 0) := by
+  exact ⟨fun _ => by norm_num, fun _ => by norm_num, by norm_num,
+    own_reaches_composition (Y := fun _ : ℕ => (1 : ℝ))
+      (a := fun _ : ℕ => (1 / 2 : ℝ)) (fun _ => by norm_num)
+      (fun _ => by norm_num) (by norm_num) (5 : ℝ) (3 : ℝ) (1 : ℝ) (10 : ℝ)⟩
+
+/-- NEGATIVE for `own_reaches_composition`: dropping the named hypothesis
+`hY0` (`0 < Y 0`) breaks the reaches conclusion in the same chain: with every
+revenue `0` and share `1 / 2`, the first downstream payment is `0`, not
+positive. -/
+theorem own_reaches_composition_NEGATIVE :
+    (∀ k : ℕ, 0 ≤ (fun _ : ℕ => (0 : ℝ)) k) ∧
+      (∀ k : ℕ, 0 < (fun _ : ℕ => (1 / 2 : ℝ)) k) ∧
+      ¬ (0 : ℝ) < pO (fun _ : ℕ => (0 : ℝ)) (fun _ : ℕ => (1 / 2 : ℝ)) 1 := by
+  refine ⟨fun _ => by norm_num, fun _ => by norm_num, ?_⟩
+  simp [DebtCascade.pO]
+
 end SupplyChainRisk
 
 #print axioms SupplyChainRisk.own_total_le
 #print axioms SupplyChainRisk.own_reaches
 #print axioms SupplyChainRisk.debt_cut_off
+#print axioms SupplyChainRisk.contagion_809
+#print axioms SupplyChainRisk.default_passes_809
+#print axioms SupplyChainRisk.own_never_defaults_809
+#print axioms SupplyChainRisk.own_mono_809
+#print axioms SupplyChainRisk.debt_mono_809
+#print axioms SupplyChainRisk.aggregate_discount_595
+#print axioms SupplyChainRisk.aggregate_risk_1048
+#print axioms SupplyChainRisk.own_reaches_composition
+#print axioms SupplyChainRisk.own_reaches_composition_witness
+#print axioms SupplyChainRisk.own_reaches_composition_NEGATIVE

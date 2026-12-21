@@ -123,6 +123,25 @@ theorem neutral {MH MF VH VF lam : ℝ} (hVH : 0 < VH) (hVF : 0 < VF) (hMF : 0 <
 
 end FX
 
+
+/-- Witness (Stage 844): `fiat_worthless` applied by name at the identically
+zero price path `q = fun _ => 0` with last date `T = 2`; the backward-induction
+step hypothesis holds because no date has a positive price. -/
+theorem fiat_worthless_witness :
+    ∀ t : ℕ, t ≤ 2 + 1 → (fun _ : ℕ => (0 : ℝ)) t = 0 :=
+  fiat_worthless (fun _ => 0) (fun _ => le_rfl) 2 rfl
+    (fun _t _hnext hpos => absurd hpos (lt_irrefl (0 : ℝ)))
+
+/-- NEGATIVE (Stage 844): the constant price path `q = fun _ => 1` with the
+same `T = 2`, dropping the single named hypothesis `hT` (`q (T + 1) = 0`;
+`hq` still holds and `hstep` holds vacuously since `q (t + 1) = 1 ≠ 0`). The
+headline conclusion is then false already at `t = 0`. -/
+theorem fiat_worthless_NEGATIVE :
+    ¬ ∀ t : ℕ, t ≤ 2 + 1 → (fun _ : ℕ => (1 : ℝ)) t = 0 := by
+  intro h
+  have h0 := h 0 (by norm_num)
+  norm_num at h0
+
 end MoneyFX
 
 #print axioms MoneyFX.no_hold
@@ -131,3 +150,5 @@ end MoneyFX
 #print axioms MoneyFX.price_level
 #print axioms MoneyFX.nominal_fx
 #print axioms MoneyFX.neutral
+#print axioms MoneyFX.fiat_worthless_witness
+#print axioms MoneyFX.fiat_worthless_NEGATIVE

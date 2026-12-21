@@ -1,6 +1,6 @@
 # Stage 586: GapBAllN
 
-File: [`formal/GapBAllN.lean`](../../formal/GapBAllN.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 1 clean audit, no sorryAx).
+File: [`formal/GapBAllN.lean`](../../formal/GapBAllN.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx).
 
 Label: **PROVED.**
 
@@ -65,3 +65,5 @@ One class has patience `1`, weight `5 / 2` and multiplicity `1`.
 The horizon is `1` and issuance is `0`.
 Positive zeros with date `1` values `4` and `1 / 4` both occur.
 So uniqueness fails.
+
+Limits: the witness has horizon `2` and two classes; the NEGATIVE is horizon `1` at `p = 1 / 2`. Neither exercises a heterogeneous multiplicity profile.

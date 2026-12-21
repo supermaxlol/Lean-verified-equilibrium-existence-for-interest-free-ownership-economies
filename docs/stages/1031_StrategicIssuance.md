@@ -1,6 +1,6 @@
 # Stage 1031: StrategicIssuance (an issuer that chooses the issue price)
 
-File: [`formal/StrategicIssuance.lean`](../../formal/StrategicIssuance.lean) (16 audited declarations; imports Mathlib, `SecondaryTrading`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/StrategicIssuance.lean`](../../formal/StrategicIssuance.lean) (18 audited declarations; imports Mathlib, `SecondaryTrading`). Label: **PROVED**, aligned with the formal header. The witness/NEGATIVE backfill below is not compiled in this round and has no CI verdict in evidence.
 
 Stage 887 left bidders with market power out, and took the issue price as the one at which
 price-taking buyers buy. Here the issuer chooses the price. The question is how much value a
@@ -48,6 +48,14 @@ fraction `u_h = b_h / B` of the new units.
   makes every transfer zero. Stage 1013's `grant_transfer` gives the size at the fair price.
 
 Status: **PROVED** for the claims above, with the two **NEGATIVE** results as labelled.
+
+**Backfill witness and NEGATIVE** (not compiled, no CI verdict in evidence).
+
+* `witness_transfer_free_iff`: `transfer_free_iff` applied by name at `V0 = 3`, `γ = 1`,
+  `lam = 1 / 2`, `p = 2 = pstar 3 1 (1 / 2)`.
+* `transfer_free_iff_NEGATIVE_dropping_hlg`: same `V0 = 3`, `γ = 1`, `p = 2` with `lam = 0`,
+  dropping the named hypothesis `hlg` (`0 < lam * γ`) while keeping `hγ`, `hl1`; no units are
+  sold, so `buyerGain 3 1 0 2 = 0` while `p = 2 ≠ 3 / 2 = pstar 3 1 0`.
 
 ## Not claimed
 

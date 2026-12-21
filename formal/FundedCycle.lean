@@ -514,6 +514,66 @@ theorem replay (P : ∀ X : J → ℝ, Ξ → (J → ℝ) → RSetup Sx (Av X) H
       · rw [List.foldl_append, ← ih]; rfl
       · exact ih
 
+/-! ### Concrete witness and NEGATIVE (backfill) -/
+
+/-- Concrete one-household rules: `ρ = κ = 1 / 2`, `τ = 0`, full retention, no income or claims. -/
+def witnessRules : Rules (Fin 1) (Fin 1) (Fin 1) (Fin 1) where
+  ρ := (1 / 2 : ℝ)
+  κ := (1 / 2 : ℝ)
+  τ := (0 : ℝ)
+  ω := fun _ : Fin 1 => (1 : ℝ)
+  Lam := fun (_ : FSt (Fin 1) (Fin 1)) (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)
+  Inc := fun (_ : FSt (Fin 1) (Fin 1)) (_ : Fin 1) (_ : Fin 1) (_ : Fin 1 → ℝ)
+    (_ : Fin 1 → ℝ) (_ : Fin 1) => (0 : ℝ)
+  adm := fun (_ : FSt (Fin 1) (Fin 1)) (_ : Fin 1) (_ : Fin 1) (_ : Fin 1 → ℝ)
+    (_ : Fin 1 → ℝ) (_ : Fin 1) => (0 : ℝ)
+  F := fun (_ : Fin 1) (_ : Fin 1) => False
+  dS := fun (_ : Fin 1) (_ : Fin 1) => (0 : ℝ)
+  lr := fun _ : Fin 1 => (0 : ℝ)
+
+theorem witnessRules_ok : Ok witnessRules :=
+  ⟨by norm_num [witnessRules], by norm_num [witnessRules], by norm_num [witnessRules],
+    by norm_num [witnessRules], by norm_num [witnessRules], by norm_num [witnessRules],
+    fun _ : Fin 1 => by norm_num [witnessRules], by norm_num [witnessRules],
+    fun (_ : FSt (Fin 1) (Fin 1)) (_ : Fin 1) (_ : Fin 1) => by norm_num [witnessRules],
+    fun (_ : FSt (Fin 1) (Fin 1)) (_ : Fin 1) (_ : Fin 1) => by norm_num [witnessRules],
+    fun (_ : FSt (Fin 1) (Fin 1)) (_ : Fin 1) (_ : Fin 1) (_ : Fin 1 → ℝ)
+      (_ : Fin 1 → ℝ) (_ : Fin 1) => by norm_num [witnessRules],
+    fun (_ : FSt (Fin 1) (Fin 1)) (_ : Fin 1) (_ : Fin 1) (_ : Fin 1 → ℝ)
+      (_ : Fin 1 → ℝ) (_ : Fin 1) => by norm_num [witnessRules],
+    fun (_ : Fin 1) (_ : Fin 1) => by norm_num [witnessRules],
+    fun _ : Fin 1 => by norm_num [witnessRules],
+    fun _ : Fin 1 => by norm_num [witnessRules]⟩
+
+/-- Concrete admissible state with fund `2`. -/
+def witnessState : FSt (Fin 1) (Fin 1) :=
+  ((fun _ : Fin 1 => (1 : ℝ), fun _ : Fin 1 => (1 : ℝ), fun _ : Fin 1 => (1 : ℝ)), (2 : ℝ))
+
+/-- Witness: `fund_lower` and `funded_accounts` applied by name to the concrete model. -/
+theorem witness_787 :
+    (1 - witnessRules.ρ) * (1 - witnessRules.κ) * witnessState.2
+        ≤ nB witnessRules witnessState (0 : Fin 1) (0 : Fin 1)
+          (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (0 : ℝ)) ∧
+      ∑ h : Fin 1, nS witnessRules witnessState (0 : Fin 1) (0 : Fin 1)
+          (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (0 : ℝ)) h
+        + ∑ h : Fin 1, cons witnessRules witnessState (0 : Fin 1) (0 : Fin 1)
+          (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (0 : ℝ)) h
+        + nB witnessRules witnessState (0 : Fin 1) (0 : Fin 1)
+          (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+        = ∑ h : Fin 1, witnessRules.Inc witnessState (0 : Fin 1) (0 : Fin 1)
+            (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (0 : ℝ)) h + witnessState.2 :=
+  ⟨fund_lower witnessRules_ok (by norm_num [witnessState]), funded_accounts witnessRules_ok⟩
+
+/-- NEGATIVE: same rules and state except fund `-2`, dropping `fund_lower`'s named hypothesis
+`hB : 0 < p.2`. The conclusion would be `-1 / 2 ≤ -1`, which is false. -/
+theorem negative_787_drop_fund_pos :
+    ¬ ((1 - witnessRules.ρ) * (1 - witnessRules.κ) * (-2 : ℝ)
+        ≤ nB witnessRules (witnessState.1, (-2 : ℝ)) (0 : Fin 1) (0 : Fin 1)
+          (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))) := by
+  norm_num [nB, cl, pay, witnessRules]
+
+#print axioms FundedCycle.witness_787
+#print axioms FundedCycle.negative_787_drop_fund_pos
 #print axioms FundedCycle.claims_capped
 #print axioms FundedCycle.paid_le_admitted
 #print axioms FundedCycle.paid_attested

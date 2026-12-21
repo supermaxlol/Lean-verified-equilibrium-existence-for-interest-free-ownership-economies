@@ -285,6 +285,57 @@ theorem risk_share_tendsto {θ κ v : ℝ} (hθ : 0 < θ) (hκ : 0 < κ) (hv : 0
       (𝓝 (1 / Fintype.card H)) :=
   share_tendsto (risk_admissible hθ hκ hv hvk hl0 hl1) hpos i
 
+
+/-- Witness for `share_tendsto`: power response `g k = (1 * k) ^ (1/2)`,
+`lam = 1/2`, `u = ![1, 3]`. Admissibility is supplied by composing
+`power_admissible`, positivity is checked, and `share_tendsto` is applied. -/
+theorem share_tendsto_witness :
+    Admissible (fun k => (1 * k) ^ ((1 / 2 : ℝ))) (1 / 2) ∧
+      (∀ k, 0 < (![1, 3] : Fin 2 → ℝ) k) ∧
+      Tendsto (fun t => x ((gstep (fun k => (1 * k) ^ ((1 / 2 : ℝ))) (1 / 2))^[t]
+          (![1, 3] : Fin 2 → ℝ)) 0) atTop (𝓝 (1 / Fintype.card (Fin 2))) := by
+  have hg : Admissible (fun k => (1 * k) ^ ((1 / 2 : ℝ))) (1 / 2) :=
+    power_admissible (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num)
+  have hpos : ∀ k, 0 < (![1, 3] : Fin 2 → ℝ) k := fun k => by
+    fin_cases k <;> norm_num
+  exact ⟨hg, hpos, share_tendsto hg hpos 0⟩
+
+/-- NEGATIVE for `share_tendsto`: same `lam = 1/2` and `u = ![1, 3]`, but the
+named `Admissible.pos` hypothesis (`0 < g a` on `[lam, 1]`) is dropped at
+`g = 0`; the other admissibility fields still hold. Holdings are frozen, so
+household `0`'s share stays `1/4` and does not tend to `1/2`. -/
+theorem share_tendsto_NEGATIVE :
+    (0 : ℝ) < 1 / 2 ∧ (1 / 2 : ℝ) ≤ 1 ∧
+      (∀ a b : ℝ, 1 / 2 ≤ a → a ≤ b → b ≤ 1 →
+        (fun _ : ℝ => (0 : ℝ)) a ≤ (fun _ : ℝ => (0 : ℝ)) b) ∧
+      (∀ a b : ℝ, 1 / 2 ≤ a → a ≤ b → b ≤ 1 →
+        (fun _ : ℝ => (0 : ℝ)) b * a ≤ (fun _ : ℝ => (0 : ℝ)) a * b) ∧
+      ¬ (∀ a : ℝ, 1 / 2 ≤ a → a ≤ 1 → 0 < (fun _ : ℝ => (0 : ℝ)) a) ∧
+      (∀ k, 0 < (![1, 3] : Fin 2 → ℝ) k) ∧
+      ¬ Tendsto (fun t => x ((gstep (fun _ : ℝ => (0 : ℝ)) (1 / 2))^[t]
+          (![1, 3] : Fin 2 → ℝ)) 0) atTop (𝓝 (1 / Fintype.card (Fin 2))) := by
+  have hstep : gstep (fun _ : ℝ => (0 : ℝ)) (1 / 2) (![1, 3] : Fin 2 → ℝ)
+      = (![1, 3] : Fin 2 → ℝ) := by
+    funext i; simp [gstep]
+  have hiter : ∀ t, (gstep (fun _ : ℝ => (0 : ℝ)) (1 / 2))^[t]
+      (![1, 3] : Fin 2 → ℝ) = (![1, 3] : Fin 2 → ℝ) := by
+    intro t
+    induction t with
+    | zero => rfl
+    | succ t ih => rw [Function.iterate_succ_apply', ih, hstep]
+  have hshare : x (![1, 3] : Fin 2 → ℝ) 0 = 1 / 4 := by
+    unfold x; norm_num [Fin.sum_univ_two]
+  refine ⟨by norm_num, by norm_num, fun a b _ _ _ => by simp,
+    fun a b _ _ _ => by simp, fun h => by
+      have := h (1 / 2) le_rfl (by norm_num); simp at this,
+    fun k => by fin_cases k <;> norm_num, fun hT => ?_⟩
+  have hconst : Tendsto (fun _ : ℕ => (1 / 4 : ℝ)) atTop
+      (𝓝 (1 / Fintype.card (Fin 2))) :=
+    hT.congr fun t => by rw [hiter t, hshare]
+  have heq := tendsto_nhds_unique hconst tendsto_const_nhds
+  simp only [Fintype.card_fin] at heq; norm_num at heq
+
 end MixedGeneralLimit
 
 end
@@ -298,3 +349,5 @@ end
 #print axioms MixedGeneralLimit.risk_admissible
 #print axioms MixedGeneralLimit.power_share_tendsto
 #print axioms MixedGeneralLimit.risk_share_tendsto
+#print axioms MixedGeneralLimit.share_tendsto_witness
+#print axioms MixedGeneralLimit.share_tendsto_NEGATIVE

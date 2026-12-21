@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/EqualPatienceN.lean`](../../formal/EqualPatienceN.lean) (7 audited declarations; imports Mathlib, `GrantSaving`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/EqualPatienceN.lean`](../../formal/EqualPatienceN.lean) (9 audited declarations; imports Mathlib, `GrantSaving`). This note edit was not compiled and no CI verdict for it is in evidence; the witness and NEGATIVE below were already in the formal file.
 
 Stage 885 proved a resting share distribution exists for any number of households. Stage 888
 proved uniqueness and convergence for two. Here we prove both for any number of households
@@ -21,3 +21,5 @@ Unequal patience with three or more households.
 ## Batch H 600 to 899
 
 equal_patience_witness_composition applies jointPath_converges and uniform_stationary for two households. unequal_stationary_without_lam_bound_NEGATIVE drops lam < 1 and gives an unequal stationary distribution in the same model.
+
+- Label mismatch flagged: the formal header states no PROVED/PARTIAL label, while this note keeps PROVED. The label is not upgraded.

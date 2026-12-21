@@ -84,9 +84,50 @@ theorem step_unique {Hh : Type*} [Fintype Hh] {σ : Hh → ℝ → ℝ} {D : Set
   · have : ∑ k, σ k A ≤ ∑ k, σ k B := sum_le_sum fun k _ => hσ k hB hA h.le
     linarith
 
+/-! ## Concrete witness and NEGATIVE for `step_unique`
+
+One household (`Fin 1`) with saving rule `σ A = 1 - A`, antitone on
+`Set.univ`. The witness applies `step_unique` by name against the
+fixed point `A = 1 / 2`. The NEGATIVE keeps the one household and
+`D = Set.univ`, with membership and the fixed-point equations
+retained, but takes `σ A = A`, dropping the named hypothesis `hσ`;
+both `0` and `1` are then fixed points, so uniqueness fails. -/
+
+/-- Non-vacuity witness for `step_unique` on the model above. -/
+theorem step_unique_witness :
+    ∀ A : ℝ, (∑ _h : Fin 1, (1 - A)) = A → A = 1 / 2 := by
+  intro A hA
+  exact step_unique (σ := fun _ A => 1 - A) (D := Set.univ)
+    (fun _ => by
+      intro x _ y _ hxy
+      show 1 - y ≤ 1 - x
+      linarith)
+    (Set.mem_univ A) (Set.mem_univ (1 / 2)) hA
+    (by simp only [Fin.sum_univ_one]; norm_num)
+
+/-- NEGATIVE for `step_unique`: same one-household model on
+`Set.univ` except `σ A = A`, with membership and fixed-point
+equations retained but the named hypothesis `hσ` dropped. -/
+theorem step_unique_hσ_drop_NEGATIVE :
+    ¬ AntitoneOn (fun A : ℝ => A) Set.univ ∧
+      (∑ _h : Fin 1, (0 : ℝ)) = 0 ∧ (∑ _h : Fin 1, (1 : ℝ)) = 1 ∧
+      ¬ ∀ A B : ℝ, A ∈ Set.univ → B ∈ Set.univ →
+          (∑ _h : Fin 1, A) = A → (∑ _h : Fin 1, B) = B → A = B := by
+  refine ⟨?_, by simp only [Fin.sum_univ_one],
+    by simp only [Fin.sum_univ_one], ?_⟩
+  · intro h
+    have h01 := h (Set.mem_univ 0) (Set.mem_univ 1) zero_le_one
+    norm_num at h01
+  · intro h
+    have h01 := h 0 1 (Set.mem_univ 0) (Set.mem_univ 1)
+      (by simp only [Fin.sum_univ_one]) (by simp only [Fin.sum_univ_one])
+    norm_num at h01
+
 end SurplusUnique
 
 end
 
 #print axioms SurplusUnique.saving_antitone
 #print axioms SurplusUnique.step_unique
+#print axioms SurplusUnique.step_unique_witness
+#print axioms SurplusUnique.step_unique_hσ_drop_NEGATIVE

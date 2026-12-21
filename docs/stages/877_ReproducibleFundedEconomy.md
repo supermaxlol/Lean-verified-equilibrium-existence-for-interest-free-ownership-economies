@@ -2,7 +2,7 @@
 
 Status: PARTIAL
 
-File: [`formal/ReproducibleFundedEconomy.lean`](../../formal/ReproducibleFundedEconomy.lean) (4 audited declarations; imports ClosedProducedPath, FundedProducedPath, HawkinsSimon, SelfReproduction). Status: **compiled** (0 errors, standard axioms only, no sorryAx).
+File: [`formal/ReproducibleFundedEconomy.lean`](../../formal/ReproducibleFundedEconomy.lean) (6 audited declarations and two concrete definitions; imports ClosedProducedPath, FundedProducedPath, HawkinsSimon, SelfReproduction). This backfill edit was not compiled and no CI verdict for it is in evidence.
 
 ## Why this stage
 
@@ -20,3 +20,9 @@ Stages 872 to 876 were proved one by one. This stage states them together for on
 - An infinite horizon, or production sets `Y` derived from `A`. `Y` is still a primitive.
 
 Update (Stage 1109): on the infinite horizon the main open item is now PROVED in the produced-capital economy. At the patient saving share the unique stationary equilibrium is a Stage 876 reproduction, ownership prices exist with `β (1 + π) = 1`, and each household's constant plan is optimal. The identity for the finite-horizon Stage 874 allocation stays OPEN, because its terminal share price is zero.
+
+## Witness and NEGATIVE
+
+- `joined_economy_witness` applies `joined_economy` by name at `joinedWitnessEconomy` (the Stage 874 witness economy with input coefficient `1 / 2`) and `joinedWitnessFund` (contribution rate `1 / 2`, evidence share `1`), proving `hss`, `hsurv` and productivity `hA` inline.
+- `joined_economy_NEGATIVE` drops the single named hypothesis `hA`: the same model with coefficient `1` (`closedWitnessEconomy`, same fund), where `hss` and `hsurv` still hold. The joined conclusion is false, since its reproduction component at unit net demand would need `x 0 = x 0 + 1`.
+- Label: PARTIAL, aligned with the formal header, which keeps the equilibrium-path/reproduction-path identity and the infinite horizon OPEN. No upgrade.

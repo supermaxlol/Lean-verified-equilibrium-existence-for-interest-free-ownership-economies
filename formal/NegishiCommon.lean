@@ -205,6 +205,72 @@ theorem a3_common [Nonempty Hh] [Nonempty J] {θ K c : J → ℝ} (hθ : ∀ j, 
   calc S h ≤ T * y h * φ0 := hS1
     _ ≤ T * y h * phi π₀ R (y h) (u h) := mul_le_mul_of_nonneg_left hphi0 (mul_pos hT0 (hy h)).le
 
+/-- Witness: one household, one issue and one state (all `Unit`),
+`θ = K = 1`, `c = 0`, common beliefs `π₀ = 1`, returns `R = 1`,
+reserve income `y = 1` and savings `S = 1`. `a3_common` applied by
+name gives weights, positive prices and holdings satisfying
+feasibility, the first-order conditions, clearing and the budget. -/
+theorem a3_common_witness :
+    ∃ (w q : Unit → ℝ) (u : Unit → Unit → ℝ), (∀ h : Unit, 0 < w h) ∧
+      Feas (fun _ : Unit => (1 : ℝ)) u ∧ (∀ j : Unit, 0 < q j) ∧
+      (∀ (h j : Unit), resvY (fun _ : Unit => (1 : ℝ))
+          (fun (_ : Unit) (_ : Unit) => (1 : ℝ)) (w h)
+          ((fun _ : Unit => (1 : ℝ)) h) (u h) j ≤ q j) ∧
+      (∀ (h j : Unit), 0 < u h j → resvY (fun _ : Unit => (1 : ℝ))
+          (fun (_ : Unit) (_ : Unit) => (1 : ℝ)) (w h)
+          ((fun _ : Unit => (1 : ℝ)) h) (u h) j = q j) ∧
+      (∀ j : Unit, ∑ h : Unit, u h j =
+        supplyC ((fun _ : Unit => (1 : ℝ)) j) ((fun _ : Unit => (1 : ℝ)) j)
+          ((fun _ : Unit => (0 : ℝ)) j) (q j)) ∧
+      ∀ h : Unit, ∑ j : Unit, q j * u h j = (fun _ : Unit => (1 : ℝ)) h := by
+  exact a3_common (Sx := Unit) (J := Unit) (Hh := Unit)
+    (θ := fun _ : Unit => (1 : ℝ)) (K := fun _ : Unit => (1 : ℝ))
+    (c := fun _ : Unit => (0 : ℝ)) (fun _ : Unit => one_pos)
+    (fun _ : Unit => one_pos) (π₀ := fun _ : Unit => (1 : ℝ))
+    (fun _ : Unit => one_pos) (by simp)
+    (R := fun (_ : Unit) (_ : Unit) => (1 : ℝ))
+    (fun (_ : Unit) (_ : Unit) => zero_le_one)
+    (fun _ : Unit => ⟨(), one_pos⟩) (y := fun _ : Unit => (1 : ℝ))
+    (fun _ : Unit => one_pos) (S := fun _ : Unit => (1 : ℝ))
+    (fun _ : Unit => one_pos)
+
+/-- NEGATIVE: dropping the named hypothesis
+`hpay : ∀ j, ∃ s, 0 < R s j` of `a3_common` in the same
+one-household model, with returns `R = 0` instead of `1` (all other
+hypotheses retained): the reservation price is `0`, so the
+first-order equality at a positive price forces holdings to `0`,
+and the budget `q * u = S = 1` cannot hold. -/
+theorem a3_common_without_payoff_NEGATIVE :
+    ¬ ∃ (w q : Unit → ℝ) (u : Unit → Unit → ℝ), (∀ h : Unit, 0 < w h) ∧
+      Feas (fun _ : Unit => (1 : ℝ)) u ∧ (∀ j : Unit, 0 < q j) ∧
+      (∀ (h j : Unit), resvY (fun _ : Unit => (1 : ℝ))
+          (fun (_ : Unit) (_ : Unit) => (0 : ℝ)) (w h)
+          ((fun _ : Unit => (1 : ℝ)) h) (u h) j ≤ q j) ∧
+      (∀ (h j : Unit), 0 < u h j → resvY (fun _ : Unit => (1 : ℝ))
+          (fun (_ : Unit) (_ : Unit) => (0 : ℝ)) (w h)
+          ((fun _ : Unit => (1 : ℝ)) h) (u h) j = q j) ∧
+      (∀ j : Unit, ∑ h : Unit, u h j =
+        supplyC ((fun _ : Unit => (1 : ℝ)) j) ((fun _ : Unit => (1 : ℝ)) j)
+          ((fun _ : Unit => (0 : ℝ)) j) (q j)) ∧
+      ∀ h : Unit, ∑ j : Unit, q j * u h j = (fun _ : Unit => (1 : ℝ)) h := by
+  rintro ⟨w, q, u, -, hfeas, hq, -, heq, -, hbud⟩
+  have hu0 : u () () = 0 := by
+    rcases eq_or_lt_of_le (hfeas.1 () ()) with h0 | hpos
+    · exact h0.symm
+    · have he := heq () () hpos
+      have hres : resvY (fun _ : Unit => (1 : ℝ))
+            (fun (_ : Unit) (_ : Unit) => (0 : ℝ)) (w ())
+            ((fun _ : Unit => (1 : ℝ)) ()) (u ()) () = 0 := by
+        unfold resvY W
+        simp
+      rw [hres] at he
+      linarith [hq ()]
+  have hb := hbud ()
+  simp [hu0] at hb
+
+#print axioms NegishiCommon.a3_common_witness
+#print axioms NegishiCommon.a3_common_without_payoff_NEGATIVE
+
 end NegishiCommon
 
 end

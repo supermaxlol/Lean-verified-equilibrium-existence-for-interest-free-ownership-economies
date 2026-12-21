@@ -131,9 +131,9 @@ quantity identity witness); lemma names `div_lt_div_iff`,
 cited-bundle restatements matching sources exactly
 (especially `price_return`/`cons_id` qualified
 `price`/`ret`/`tr`); witness `norm_num` over
-`redenominated` projections. Audit: 930 lines, 40
-declarations, 40 qualified `#print axioms`, fields one per
+`redenominated` projections. Audit: 967 lines, 43
+declarations, 43 qualified `#print axioms`, fields one per
 line, clean token audit.
 
 Fix note. New `nominal_headline` joins dictionary, homogeneity and quantity legs. `headline_witness` applies it. `headline_NEGATIVE` drops positive price level. Status stays PARTIAL. OPEN: price level formation.
-Composition OPEN: `cited_nominal_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.
+Composition OPEN: `cited_nominal_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL. Count check (this backfill round, not compiled locally): 43 declarations, 43 qualified `#print axioms`, count-matched; `headline_witness` applies `nominal_headline` by name and `headline_NEGATIVE` is the same witness model with `priceLevel := -2`, dropping `0 < priceLevel`.

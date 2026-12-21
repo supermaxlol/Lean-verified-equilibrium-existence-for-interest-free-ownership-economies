@@ -155,8 +155,75 @@ theorem foreseen_profile [Nonempty ι]
   obtain ⟨x, hx⟩ := kakutani_fixed_point (cube J) hcvx hcmp hne (Φ fav w) hgraph hval
   exact ⟨x.1, x.2, hx.2⟩
 
+/-! ## Concrete witness and NEGATIVE for `foreseen_profile`
+
+One project and one holder (`Fin 1`), constant favourite `1 / 2`.
+The witness takes weight `w = 1` and applies `foreseen_profile` by
+name. The NEGATIVE keeps the same project, holder and favourite,
+with continuity of favourites and weights and `hI` retained, but
+takes `w = -1`, dropping the named hypothesis `hw0`; for every
+profile at least one median inequality then reads `-1 ≤ -2`. -/
+
+/-- Non-vacuity witness for `foreseen_profile` on the model above. -/
+theorem foreseen_profile_witness :
+    ∃ τ ∈ cube (Fin 1),
+      Low (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 / 2 : ℝ)) (τ 0) ∧
+        High (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 / 2 : ℝ)) (τ 0) := by
+  obtain ⟨τ, hτ, h⟩ := foreseen_profile
+    (fav := fun _ : Fin 1 => fun _ : Fin 1 => fun _ : Fin 1 → ℝ => (1 / 2 : ℝ))
+    (w := fun _ : Fin 1 => fun _ : Fin 1 => fun _ : Fin 1 → ℝ => (1 : ℝ))
+    (fun _ _ => continuous_const) (fun _ _ => continuous_const)
+    (fun _ _ _ => by norm_num) (fun _ _ _ => ⟨by norm_num, by norm_num⟩)
+  exact ⟨τ, hτ, h 0⟩
+
+/-- NEGATIVE for `foreseen_profile`: same model as the witness
+except `w = -1`, with continuity and `hI` retained but the named
+hypothesis `hw0` dropped; no foreseen profile exists. -/
+theorem foreseen_profile_hw0_drop_NEGATIVE :
+    (∀ j k : Fin 1,
+        Continuous ((fun _ : Fin 1 => fun _ : Fin 1 =>
+          fun _ : Fin 1 → ℝ => (1 / 2 : ℝ)) j k)) ∧
+      (∀ j k : Fin 1,
+        Continuous ((fun _ : Fin 1 => fun _ : Fin 1 =>
+          fun _ : Fin 1 → ℝ => (-1 : ℝ)) j k)) ∧
+      (∀ j k : Fin 1, ∀ τ : Fin 1 → ℝ,
+        (fun _ : Fin 1 => fun _ : Fin 1 =>
+          fun _ : Fin 1 → ℝ => (1 / 2 : ℝ)) j k τ ∈ Icc (0 : ℝ) 1) ∧
+      ¬ (∀ j k : Fin 1, ∀ τ : Fin 1 → ℝ,
+          0 ≤ (fun _ : Fin 1 => fun _ : Fin 1 =>
+            fun _ : Fin 1 → ℝ => (-1 : ℝ)) j k τ) ∧
+      ¬ ∃ τ ∈ cube (Fin 1), ∀ j : Fin 1,
+          Low (fun k => (fun _ : Fin 1 => fun _ : Fin 1 =>
+              fun _ : Fin 1 → ℝ => (-1 : ℝ)) j k τ)
+            (fun k => (fun _ : Fin 1 => fun _ : Fin 1 =>
+              fun _ : Fin 1 → ℝ => (1 / 2 : ℝ)) j k τ) (τ j) ∧
+            High (fun k => (fun _ : Fin 1 => fun _ : Fin 1 =>
+              fun _ : Fin 1 → ℝ => (-1 : ℝ)) j k τ)
+            (fun k => (fun _ : Fin 1 => fun _ : Fin 1 =>
+              fun _ : Fin 1 → ℝ => (1 / 2 : ℝ)) j k τ) (τ j) := by
+  refine ⟨fun _ _ => continuous_const, fun _ _ => continuous_const,
+    fun _ _ _ => ⟨by norm_num, by norm_num⟩, ?_, ?_⟩
+  · intro hw0
+    have h := hw0 0 0 0
+    norm_num at h
+  · rintro ⟨τ, _, h⟩
+    obtain ⟨hLow, hHigh⟩ := h 0
+    rcases le_total (1 / 2 : ℝ) (τ 0) with hcase | hcase
+    · change (∑ _k : Fin 1, (-1 : ℝ))
+          ≤ 2 * ∑ _k ∈ univ.filter (fun _ : Fin 1 => (1 / 2 : ℝ) ≤ τ 0), (-1 : ℝ) at hLow
+      rw [Finset.filter_true_of_mem (fun k _ => hcase)] at hLow
+      simp only [Fin.sum_univ_one] at hLow
+      norm_num at hLow
+    · change (∑ _k : Fin 1, (-1 : ℝ))
+          ≤ 2 * ∑ _k ∈ univ.filter (fun _ : Fin 1 => τ 0 ≤ (1 / 2 : ℝ)), (-1 : ℝ) at hHigh
+      rw [Finset.filter_true_of_mem (fun k _ => hcase)] at hHigh
+      simp only [Fin.sum_univ_one] at hHigh
+      norm_num at hHigh
+
 end ControlVotesForeseen
 
 end
 
 #print axioms ControlVotesForeseen.foreseen_profile
+#print axioms ControlVotesForeseen.foreseen_profile_witness
+#print axioms ControlVotesForeseen.foreseen_profile_hw0_drop_NEGATIVE

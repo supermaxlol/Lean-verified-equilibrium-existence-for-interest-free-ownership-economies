@@ -88,9 +88,93 @@ theorem policy_attains (hA : IsCompact A) (hne : A.Nonempty) (hr : Continuous (F
     rintro _ ⟨b, hb, rfl⟩
     exact hσmax n x hb
 
+/-- Witness: one period, state and action both `ℝ`, one shock (`Fin 1`) of
+weight `1`, action set `Icc 0 1`, reward equal to the action, state
+unchanged, terminal value `0`. `policy_attains` gives a feasible policy
+attaining `V` at every horizon and state, and `policy_le` applied to the
+constant policy `1` (which earns `1` in one period) shows `1 ≤ V 1 0`. -/
+theorem policy_attains_witness :
+    (∃ σ : ℕ → ℝ → ℝ, (∀ (n : ℕ) (x : ℝ), σ n x ∈ Set.Icc (0 : ℝ) 1) ∧
+      ∀ (n : ℕ) (x : ℝ),
+        tot (fun (_ : ℝ) (a : ℝ) => a) (fun (x : ℝ) (_ : ℝ) (_ : Fin 1) => x)
+            (fun _ : Fin 1 => (1 : ℝ)) (fun _ : ℝ => (0 : ℝ)) σ n x =
+          V (Set.Icc (0 : ℝ) 1) (fun (_ : ℝ) (a : ℝ) => a)
+            (fun (x : ℝ) (_ : ℝ) (_ : Fin 1) => x) (fun _ : Fin 1 => (1 : ℝ))
+            (fun _ : ℝ => (0 : ℝ)) n x) ∧
+      (1 : ℝ) ≤ V (Set.Icc (0 : ℝ) 1) (fun (_ : ℝ) (a : ℝ) => a)
+          (fun (x : ℝ) (_ : ℝ) (_ : Fin 1) => x) (fun _ : Fin 1 => (1 : ℝ))
+          (fun _ : ℝ => (0 : ℝ)) 1 0 := by
+  have hr : Continuous (Function.uncurry (fun (_ : ℝ) (a : ℝ) => a)) :=
+    continuous_snd
+  have hf : ∀ s : Fin 1, Continuous
+      (fun xa : ℝ × ℝ => (fun (x : ℝ) (_ : ℝ) (_ : Fin 1) => x) xa.1 xa.2 s) :=
+    fun _ : Fin 1 => continuous_fst
+  have hg : Continuous (fun _ : ℝ => (0 : ℝ)) := continuous_const
+  refine ⟨policy_attains (X := ℝ) (Act := ℝ) (Sx := Fin 1)
+    (A := Set.Icc (0 : ℝ) 1) (r := fun (_ : ℝ) (a : ℝ) => a)
+    (f := fun (x : ℝ) (_ : ℝ) (_ : Fin 1) => x) (p := fun _ : Fin 1 => (1 : ℝ))
+    (g := fun _ : ℝ => (0 : ℝ)) isCompact_Icc
+    ⟨0, left_mem_Icc.2 zero_le_one⟩ hr hf hg, ?_⟩
+  have hle := policy_le (X := ℝ) (Act := ℝ) (Sx := Fin 1)
+    (A := Set.Icc (0 : ℝ) 1) (r := fun (_ : ℝ) (a : ℝ) => a)
+    (f := fun (x : ℝ) (_ : ℝ) (_ : Fin 1) => x) (p := fun _ : Fin 1 => (1 : ℝ))
+    (g := fun _ : ℝ => (0 : ℝ)) isCompact_Icc hr hf hg
+    (fun _ : Fin 1 => zero_le_one)
+    (σ := fun (_ : ℕ) (_ : ℝ) => (1 : ℝ))
+    (fun (_ : ℕ) (_ : ℝ) => ⟨zero_le_one, le_rfl⟩) 1 0
+  have htot : tot (fun (_ : ℝ) (a : ℝ) => a)
+      (fun (x : ℝ) (_ : ℝ) (_ : Fin 1) => x) (fun _ : Fin 1 => (1 : ℝ))
+      (fun _ : ℝ => (0 : ℝ)) (fun (_ : ℕ) (_ : ℝ) => (1 : ℝ)) 1 0 = 1 := by
+    show (1 : ℝ) + (∑ _s : Fin 1, (1 : ℝ) * 0) = 1
+    simp only [Fin.sum_univ_one, mul_zero, add_zero]
+  rw [htot] at hle
+  exact hle
+
+/-- NEGATIVE: dropping the named hypothesis `hA : IsCompact A` in
+`policy_attains`, in the same one-period/one-shock model but with the
+non-compact action set `Ico 0 1` (nonempty, reward/transition/terminal
+value still continuous). The value is `sSup (Ico 0 1) = 1`, but every
+feasible policy earns its first action, which is `< 1`, so no feasible
+policy attains `V` at horizon `1`, state `0`. -/
+theorem policy_attains_without_compact_NEGATIVE :
+    ¬ ∃ σ : ℕ → ℝ → ℝ, (∀ (n : ℕ) (x : ℝ), σ n x ∈ Set.Ico (0 : ℝ) 1) ∧
+      ∀ (n : ℕ) (x : ℝ),
+        tot (fun (_ : ℝ) (a : ℝ) => a) (fun (x : ℝ) (_ : ℝ) (_ : Fin 1) => x)
+            (fun _ : Fin 1 => (1 : ℝ)) (fun _ : ℝ => (0 : ℝ)) σ n x =
+          V (Set.Ico (0 : ℝ) 1) (fun (_ : ℝ) (a : ℝ) => a)
+            (fun (x : ℝ) (_ : ℝ) (_ : Fin 1) => x) (fun _ : Fin 1 => (1 : ℝ))
+            (fun _ : ℝ => (0 : ℝ)) n x := by
+  rintro ⟨σ, hσ, hatt⟩
+  have hV : V (Set.Ico (0 : ℝ) 1) (fun (_ : ℝ) (a : ℝ) => a)
+      (fun (x : ℝ) (_ : ℝ) (_ : Fin 1) => x) (fun _ : Fin 1 => (1 : ℝ))
+      (fun _ : ℝ => (0 : ℝ)) 1 0 = 1 := by
+    show sSup ((fun a : ℝ => a + (∑ _s : Fin 1, (1 : ℝ) * 0)) ''
+      Set.Ico (0 : ℝ) 1) = 1
+    simp only [Fin.sum_univ_one, mul_zero, add_zero]
+    have himg : (fun a : ℝ => a) '' Set.Ico (0 : ℝ) 1 = Set.Ico (0 : ℝ) 1 := by
+      ext y
+      simp only [Set.mem_image, Set.mem_Ico]
+      constructor
+      · rintro ⟨a, ha, rfl⟩
+        exact ha
+      · intro hy
+        exact ⟨y, hy, rfl⟩
+    rw [himg]
+    exact csSup_Ico zero_lt_one
+  have htot : tot (fun (_ : ℝ) (a : ℝ) => a)
+      (fun (x : ℝ) (_ : ℝ) (_ : Fin 1) => x) (fun _ : Fin 1 => (1 : ℝ))
+      (fun _ : ℝ => (0 : ℝ)) σ 1 0 = σ 0 0 := by
+    show σ 0 0 + (∑ _s : Fin 1, (1 : ℝ) * 0) = σ 0 0
+    simp only [Fin.sum_univ_one, mul_zero, add_zero]
+  have heq := hatt 1 0
+  rw [htot, hV] at heq
+  exact absurd heq (ne_of_lt (hσ 0 0).2)
+
 end StochasticOpt
 
 end
 
 #print axioms StochasticOpt.policy_le
 #print axioms StochasticOpt.policy_attains
+#print axioms StochasticOpt.policy_attains_witness
+#print axioms StochasticOpt.policy_attains_without_compact_NEGATIVE

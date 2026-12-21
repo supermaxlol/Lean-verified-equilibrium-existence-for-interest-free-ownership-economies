@@ -98,6 +98,50 @@ theorem proportional_preserves {k : ℝ} (hk : 0 < k) {u0 : H → ℝ} (hN : 0 <
   simp only [Finset.sum_const_zero, add_zero, zero_mul, sub_zero]
   exact mul_div_mul_left _ _ hk.ne'
 
+/-- Witness: `k = 1`, initial units `(3, 1)`. With fixed contributions
+`a = (1, 1)`, `share_limit` sends household `0`'s share to `2/3` — the initial
+endowment keeps weight — and with `a = 0`, `proportional_preserves` keeps it
+at `3/4` at date `2`. -/
+theorem share_limit_witness :
+    Filter.Tendsto (fun t => share 1 ![3, 1] ![1, 1] t 0) Filter.atTop (nhds (2 / 3)) ∧
+      share 1 ![3, 1] (fun _ => 0) 2 0 = 3 / 4 := by
+  have h := share_limit (k := 1) (u0 := ![3, 1]) (a := ![1, 1]) (by norm_num)
+    (fun i => by fin_cases i <;> norm_num) (by norm_num [Fin.sum_univ_two]) 0
+  norm_num [Fin.sum_univ_two] at h
+  refine ⟨h, ?_⟩
+  have hp := proportional_preserves (k := 1) (u0 := ![3, 1]) (by norm_num)
+    (by norm_num [Fin.sum_univ_two]) 2 0
+  norm_num [Fin.sum_univ_two] at hp
+  exact hp
+
+/-- NEGATIVE: same initial units `(3, 1)` and zero fixed part, but dropping the
+named hypothesis `hk` (`0 < k`) at `k = 0`: holdings never move, household
+`0`'s share stays at `3/4`, and does not tend to the formula value `0 / 0 = 0`. -/
+theorem share_limit_NEGATIVE :
+    ¬ (0 : ℝ) < 0 ∧
+    ¬ Filter.Tendsto (fun t => share 0 ![3, 1] ![0, 0] t 0) Filter.atTop
+        (nhds ((0 * (![3, 1] : Fin 2 → ℝ) 0 + (![0, 0] : Fin 2 → ℝ) 0) /
+          (0 * ∑ j, (![3, 1] : Fin 2 → ℝ) j + ∑ j, (![0, 0] : Fin 2 → ℝ) j))) := by
+  refine ⟨by norm_num, ?_⟩
+  have hu : ∀ t, u 0 ![3, 1] ![0, 0] t = ![3, 1] := by
+    intro t
+    induction t with
+    | zero => rfl
+    | succ t ih => funext i; fin_cases i <;> simp [u, ih]
+  have heq : (fun t => share 0 ![3, 1] ![0, 0] t 0) = fun _ => (3 : ℝ) / 4 := by
+    funext t
+    unfold share
+    rw [hu t]
+    norm_num [Fin.sum_univ_two]
+  intro h
+  rw [heq] at h
+  have htarget : ((0 * (![3, 1] : Fin 2 → ℝ) 0 + (![0, 0] : Fin 2 → ℝ) 0) /
+      (0 * ∑ j, (![3, 1] : Fin 2 → ℝ) j + ∑ j, (![0, 0] : Fin 2 → ℝ) j)) = 0 := by
+    norm_num [Fin.sum_univ_two]
+  rw [htarget] at h
+  have := tendsto_nhds_unique h tendsto_const_nhds
+  norm_num at this
+
 end HoldingsContribution
 
 #print axioms HoldingsContribution.closed_form
@@ -105,3 +149,5 @@ end HoldingsContribution
 #print axioms HoldingsContribution.share_eq
 #print axioms HoldingsContribution.share_limit
 #print axioms HoldingsContribution.proportional_preserves
+#print axioms HoldingsContribution.share_limit_witness
+#print axioms HoldingsContribution.share_limit_NEGATIVE

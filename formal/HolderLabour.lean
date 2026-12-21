@@ -52,8 +52,31 @@ theorem holder_idle (α A β δ w φ : ℝ) (hα : 0 < α) (hα1 : α < 1) (hA :
       util w ((rgross α A δ (kstar_d α A β δ) - 1) * kstar_d α A β δ) φ 0 :=
   corner _ hw (holder_income_pos α A β δ hα hα1 hA hβ hβ1 hδ0) hφ hc ℓ hℓ0 hℓ1
 
+
+/-- Backfill witness (Stage 958): `holder_works_less` at `α = 1 / 2`,
+`A = 1`, `β = 1 / 2`, `δ = 0`, wage `w = 2` and leisure weight `φ = 1`:
+the stationary capital holder chooses strictly fewer hours than a
+wage-only household. -/
+theorem witness_holder_works_less :
+    lstar 2 ((rgross (1 / 2) 1 0 (kstar_d (1 / 2) 1 (1 / 2) 0) - 1) *
+      kstar_d (1 / 2) 1 (1 / 2) 0) 1 < lstar 2 0 1 :=
+  holder_works_less (1 / 2) 1 (1 / 2) 0 2 1 (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num)
+
+/-- Backfill NEGATIVE (Stage 958): dropping the named hypothesis `hφ`
+(`0 < φ`) in the same model breaks `holder_works_less`: at `φ = 0` both
+households choose one hour, so the strict inequality fails. -/
+theorem holder_works_less_NEGATIVE :
+    ¬ lstar 2 ((rgross (1 / 2) 1 0 (kstar_d (1 / 2) 1 (1 / 2) 0) - 1) *
+      kstar_d (1 / 2) 1 (1 / 2) 0) 0 < lstar 2 0 0 := by
+  unfold lstar
+  norm_num
+
 end HolderLabour
 
 #print axioms HolderLabour.holder_income_pos
 #print axioms HolderLabour.holder_works_less
 #print axioms HolderLabour.holder_idle
+#print axioms HolderLabour.witness_holder_works_less
+#print axioms HolderLabour.holder_works_less_NEGATIVE

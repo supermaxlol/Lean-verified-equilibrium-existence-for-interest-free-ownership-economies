@@ -46,14 +46,11 @@ Stage 1309 (`ObservableMap.ModelQuantities`, `ObservableVector`,
 `ParameterIdentified`), Stage 1291
 (`DebtContractPrimitive.premium`, `witnessContract`,
 `debt_contract_witness`). All citations grep-verified against
-`formal/` (1245) and the 1309/1291 drafts. Stages 1295, 1301
-and 1310–1312 are drafted complete and integrate before this
-stage in stage order, but their regime conditions (binding
-collateral, low audits, revaluation response) still enter here
-as named validity/separator fields and no name from those
-stages is cited; tying the fields to those stages is a named
-remainder below. No compiled or verified claim is made for
-this draft.
+`formal/`. The regime conditions of Stages 1295, 1301 and
+1310–1312 (binding collateral, low audits, revaluation
+response) still enter here as named validity/separator fields
+and no name from those stages is cited in this module; tying
+the fields to those stages is a named remainder below.
 
 ## Supplied vs derived
 
@@ -61,7 +58,7 @@ this draft.
 |---|---|---|
 | The observable list (`ModelQuantities`, `ObservableVector`, `observableMap`) | Supplied, cited | Stage 1309 `ObservableMap` |
 | Both economies' quantities and separator values (the explicit R0/R1 pair) | Supplied, constructed here | Values stated in `r0Quantities` / `r1Quantities` and the economy fields; not derived from equilibrium |
-| Regime validity conditions in `RegimeValid` (R0 no interest / no contractual default events; R1 `debt = chi * landValue`) | Supplied named fields | Remainder: the fields are not tied to Stage 1295's binding condition or Stage 1301's derived `auditBound`; no name from 1295/1301/1310–1312 is cited, although those drafts are complete and integrate earlier in stage order |
+| Regime validity conditions in `RegimeValid` (R0 no interest / no contractual default events; R1 `debt = chi * landValue`) | Supplied named fields | Remainder: the fields are not tied to Stage 1295's binding condition or Stage 1301's derived `auditBound`; no name from 1295/1301/1310–1312 is cited,  |
 | The `1/2` benchmark against which `1/10` counts as a low audit rate | Supplied benchmark | The derived audit bound is Stage 1301's; it is not used or reproduced here |
 | `IdentifiedSet`, `ParameterIdentified`; `premium`, `witnessContract` | Supplied, cited | Stage 1245 (landed) and Stage 1291 `DebtContractPrimitive` |
 | Observable equality, identified-set membership both ways, `regime_not_identified_from_observables`, `binding_share_one` | Derived here | Non-identification at the explicit valid pair, proved as stated |
@@ -79,11 +76,23 @@ contractual default events exist only in R1 and are a separator.
 
 ## Risks
 
-Not compiled locally (no oleans for the import chain); CI is the
-integrated library build. Fix-forward spots: `simp only [r0Quantities, …]`
-followed by `rw [topShare_r0]` matching in `observables_pair`
-(same pattern as the 1309 draft); anonymous-constructor
+Backfill additions not compiled locally; CI is the integrated
+library build and the verdict. Fix-forward spots: `simp only [r0Quantities, …]`
+followed by `rw [topShare_r0]` matching in `observables_pair`;
+anonymous-constructor
 flattening in the nested validity proofs; `simp [r0Economy] at h`
 closing the impossible-regime fields; structure-equality closing
 in `separators_differ`; unused-import lint (all three imports
 cited by qualified name).
+
+## Backfill pair
+
+`witness_binding_share_one_backfill` applies `binding_share_one`
+by name at `r1Economy` (debt 2, `chi * landValue = 2`).
+`negative_binding_share_one_without_hbind_backfill` uses the
+same regime-economy form with debt 4 in place of 2, keeps
+`hdebt`, drops only `hbind` (exact binding), and the
+land-collateral share is not 1. The headline
+`regime_not_identified_from_observables` NEGATIVE and
+`identification_witness` remain as stated; label remains
+PARTIAL, principal NEGATIVE, no claim upgraded.

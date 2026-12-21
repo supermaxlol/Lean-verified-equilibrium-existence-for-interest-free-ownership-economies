@@ -424,6 +424,89 @@ theorem fixed_share_suboptimal {A α γ s β δ K L C : ℝ}
       div_pos (mul_pos (mul_pos (by linarith) (by linarith)) hK) hY
     linarith
 
+/-- **Witness for `policy_not_constant`.** The headline applied by name
+at `A = 1`, `α = 1 / 2`, `γ = 1 / 4`, `β = δ = 1 / 2`, constant share
+`s = 0`, at the two distinct states `(K, L, C) = (1, 1, 1)` and
+`(2, 2, 2)`: the saving rule holds at both, and the headline concludes
+the capital-output ratios agree. -/
+theorem policy_not_constant_witness :
+    (1 : ℝ) / ComputeAugmentedProduction.Y 1 (1 / 2) (1 / 4) 1 1 1
+      = 2 / ComputeAugmentedProduction.Y 1 (1 / 2) (1 / 4) 2 2 2 := by
+  have hY₁ : ComputeAugmentedProduction.Y 1 (1 / 2) (1 / 4) 1 1 1 = 1 := by
+    simp [ComputeAugmentedProduction.Y]
+  have hY₂ : ComputeAugmentedProduction.Y 1 (1 / 2) (1 / 4) 2 2 2 = 2 := by
+    unfold ComputeAugmentedProduction.Y
+    rw [show (1 : ℝ) - 1 / 2 - 1 / 4 = 1 / 4 by norm_num]
+    simp only [one_mul]
+    rw [← Real.rpow_add (by norm_num : (0 : ℝ) < 2),
+      ← Real.rpow_add (by norm_num : (0 : ℝ) < 2),
+      show (1 : ℝ) / 2 + 1 / 4 + 1 / 4 = 1 by norm_num, Real.rpow_one]
+  have hr₁ : ComputeAugmentedProduction.rentC 1 (1 / 2) (1 / 4) 1 1 1 * 1
+      = (1 / 2) * ComputeAugmentedProduction.Y 1 (1 / 2) (1 / 4) 1 1 1 :=
+    (ComputeAugmentedProduction.factor_shares 1 (1 / 2) (1 / 4) 1 1 1
+      one_pos one_pos one_pos).1
+  have hr₂ : ComputeAugmentedProduction.rentC 1 (1 / 2) (1 / 4) 2 2 2 * 2
+      = (1 / 2) * ComputeAugmentedProduction.Y 1 (1 / 2) (1 / 4) 2 2 2 :=
+    (ComputeAugmentedProduction.factor_shares 1 (1 / 2) (1 / 4) 2 2 2
+      (by norm_num) (by norm_num) (by norm_num)).1
+  have e₁ : (0 : ℝ) * ComputeAugmentedProduction.Y 1 (1 / 2) (1 / 4) 1 1 1
+        + (1 - 1 / 2) * 1
+      = (1 / 2) * grossReturn 1 (1 / 2) (1 / 4) (1 / 2) 1 1 1 * 1 := by
+    unfold grossReturn
+    linarith [hr₁, hY₁]
+  have e₂ : (0 : ℝ) * ComputeAugmentedProduction.Y 1 (1 / 2) (1 / 4) 2 2 2
+        + (1 - 1 / 2) * 2
+      = (1 / 2) * grossReturn 1 (1 / 2) (1 / 4) (1 / 2) 2 2 2 * 2 := by
+    unfold grossReturn
+    linarith [hr₂, hY₂]
+  exact policy_not_constant (A := 1) (α := 1 / 2) (γ := 1 / 4) (s := 0)
+    (β := 1 / 2) (δ := 1 / 2) (K₁ := 1) (L₁ := 1) (C₁ := 1)
+    (K₂ := 2) (L₂ := 2) (C₂ := 2)
+    (by norm_num) (by norm_num) (by norm_num) one_pos one_pos one_pos
+    (by norm_num) (by norm_num) (by norm_num) e₁ e₂
+
+/-- **NEGATIVE for `policy_not_constant`, dropping `hδ1 : δ < 1`.** At
+full depreciation `δ = 1` (all other headline hypotheses retained:
+`β = 1 / 2 < 1`, `A = 1`, positive states) the constant share
+`s = α * β = 1 / 4` satisfies the saving rule at both `(1, 1, 1)` and
+`(4, 1, 1)`, yet the capital-output ratios are `1` and `2`: the
+headline conclusion fails exactly at the dropped hypothesis. -/
+theorem policy_not_constant_negative_full_depreciation :
+    ((1 / 4 : ℝ) * ComputeAugmentedProduction.Y 1 (1 / 2) (1 / 4) 1 1 1
+        + (1 - 1) * 1
+      = (1 / 2) * grossReturn 1 (1 / 2) (1 / 4) 1 1 1 1 * 1)
+    ∧ ((1 / 4 : ℝ) * ComputeAugmentedProduction.Y 1 (1 / 2) (1 / 4) 4 1 1
+        + (1 - 1) * 4
+      = (1 / 2) * grossReturn 1 (1 / 2) (1 / 4) 1 4 1 1 * 4)
+    ∧ (1 : ℝ) / ComputeAugmentedProduction.Y 1 (1 / 2) (1 / 4) 1 1 1
+      ≠ 4 / ComputeAugmentedProduction.Y 1 (1 / 2) (1 / 4) 4 1 1 := by
+  have hY₁ : ComputeAugmentedProduction.Y 1 (1 / 2) (1 / 4) 1 1 1 = 1 := by
+    simp [ComputeAugmentedProduction.Y]
+  have h4 : (4 : ℝ) ^ ((1 : ℝ) / 2) = 2 := by
+    rw [show (4 : ℝ) = (2 : ℝ) ^ ((2 : ℕ) : ℝ) by
+          norm_num [Real.rpow_natCast],
+      ← Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 2),
+      show ((2 : ℕ) : ℝ) * (1 / 2) = 1 by norm_num, Real.rpow_one]
+  have hY₂ : ComputeAugmentedProduction.Y 1 (1 / 2) (1 / 4) 4 1 1 = 2 := by
+    unfold ComputeAugmentedProduction.Y
+    simp only [one_mul, Real.one_rpow, mul_one]
+    exact h4
+  have hr₁ : ComputeAugmentedProduction.rentC 1 (1 / 2) (1 / 4) 1 1 1 * 1
+      = (1 / 2) * ComputeAugmentedProduction.Y 1 (1 / 2) (1 / 4) 1 1 1 :=
+    (ComputeAugmentedProduction.factor_shares 1 (1 / 2) (1 / 4) 1 1 1
+      one_pos one_pos one_pos).1
+  have hr₂ : ComputeAugmentedProduction.rentC 1 (1 / 2) (1 / 4) 4 1 1 * 4
+      = (1 / 2) * ComputeAugmentedProduction.Y 1 (1 / 2) (1 / 4) 4 1 1 :=
+    (ComputeAugmentedProduction.factor_shares 1 (1 / 2) (1 / 4) 4 1 1
+      (by norm_num) one_pos one_pos).1
+  refine ⟨?_, ?_, ?_⟩
+  · unfold grossReturn
+    linarith [hr₁]
+  · unfold grossReturn
+    linarith [hr₂]
+  · rw [hY₁, hY₂]
+    norm_num
+
 end PartialDepreciationHouseholdSaving
 
 #print axioms PartialDepreciationHouseholdSaving.grossReturn_pos
@@ -436,3 +519,5 @@ end PartialDepreciationHouseholdSaving
 #print axioms PartialDepreciationHouseholdSaving.full_depreciation_recovers_1130
 #print axioms PartialDepreciationHouseholdSaving.saving_funds_replacement
 #print axioms PartialDepreciationHouseholdSaving.fixed_share_suboptimal
+#print axioms PartialDepreciationHouseholdSaving.policy_not_constant_witness
+#print axioms PartialDepreciationHouseholdSaving.policy_not_constant_negative_full_depreciation

@@ -30,3 +30,17 @@ weight has ideal at or below `x`"; `rmed` is the least `x ∈ [0, 1]` with `Low(
 - 754b's reserve loop needs retention `> 0`; `rmed` can be 0 if half the weight wants zero retention. Using
   `rmed` there needs ideals bounded away from 0 (or the floor `max(ε, rmed)`, which is still strategy-proof since
   it is a monotone transform of the median, but that is not formalised).
+
+## Witness / NEGATIVE backfill (check-first, this round)
+No witness/NEGATIVE pair was present in `formal/MedianStrategyProof.lean`;
+added `MedianStrategyProof.rmed_strategyproof_witness` (two voters
+`Fin 2`, weights `![1,1]`, ideals `![0,1]`, voter 0 with single-peaked
+`U a = -|a|` reporting `1`; `rmed_strategyproof` applied by name) and
+`MedianStrategyProof.rmed_strategyproof_without_single_peaked_NEGATIVE`
+(same model with `U a = a`, dropping the named hypothesis `hsp`;
+truthful median `≤ 0`, median after the report `≥ 1`, so misreporting
+strictly gains), each with a qualified `#print axioms`. Note label
+PROVED aligns with the module header (Status: PROVED); no mismatch.
+Honest status of this round: the additions are **not compiled** (no local
+compile run) and the new axiom audits are **not in evidence** until a
+compile/CI verdict covers them.

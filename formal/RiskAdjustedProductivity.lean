@@ -78,6 +78,24 @@ theorem discounted_rank {β a b : ℝ} (h0 : 0 ≤ β) (h1 : β < 1) (hab : a < 
   rw [discounted_total h0 h1, discounted_total h0 h1]
   exact (div_lt_div_iff_of_pos_right (by linarith)).2 hab
 
+/-- Witness: `θ = κ = 1`, risk penalty `v = 4`, kept fraction `α = 1/2`
+(equal split, `n = 2`). `rs_beats_pro_rata` gives risk-adjusted surplus
+`3/16`, strictly above pro rata's `1/10`, reversing stage 460. -/
+theorem rs_beats_pro_rata_witness :
+    rsurplus 1 1 4 1 < rsurplus 1 1 4 (1 / 2) ∧
+      rsurplus 1 1 4 (ConvexContribution.alpha 0 2) = 3 / 16 ∧
+      rsurplus 1 1 4 (ConvexContribution.alpha 1 2) = 1 / 10 := by
+  refine ⟨rs_beats_pro_rata (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num), rs_example.1, rs_example.2⟩
+
+/-- NEGATIVE: same `θ = κ = 1`, `α = 1/2`, but dropping the named hypothesis
+`hlo` (`κ(1-α) < 2vα`) at `v = 0`: equal split gives `3/8`, below pro rata's
+`1/2`, so it does not beat pro rata. -/
+theorem rs_beats_pro_rata_NEGATIVE :
+    ¬ (1 : ℝ) * (1 - 1 / 2) < 2 * 0 * (1 / 2) ∧
+      ¬ rsurplus 1 1 0 1 < rsurplus 1 1 0 (1 / 2) ∧ rsurplus 1 1 0 (1 / 2) = 3 / 8 := by
+  refine ⟨by norm_num, by norm_num [rsurplus, cstar], by norm_num [rsurplus, cstar]⟩
+
 end RiskAdjustedProductivity
 
 #print axioms RiskAdjustedProductivity.rs_closed
@@ -87,3 +105,5 @@ end RiskAdjustedProductivity
 #print axioms RiskAdjustedProductivity.rs_example
 #print axioms RiskAdjustedProductivity.discounted_total
 #print axioms RiskAdjustedProductivity.discounted_rank
+#print axioms RiskAdjustedProductivity.rs_beats_pro_rata_witness
+#print axioms RiskAdjustedProductivity.rs_beats_pro_rata_NEGATIVE

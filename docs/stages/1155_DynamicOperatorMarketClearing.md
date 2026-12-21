@@ -36,6 +36,14 @@ claimed. Integrated in v2.31, compiled in CI.
   not long-run equilibrium with entry (1164).
 - NEGATIVE `clearing_not_reproduction`: zero rent every date plus
   recurring replacement capex exhausts cash in finite time.
+- `stationary_equilibrium_exists_witness`: `stationary_equilibrium_exists`
+  applied by name at one operator, cost `1`, capacity/serviceable `2`,
+  dispatch/spending/price/demand `1`, zero additions, receipts and input
+  cost `1` with all other budget lines zero.
+- `stationary_equilibrium_exists_NEGATIVE_dropping_hclear` (NEGATIVE):
+  same model with spending and demand `-1`, dropping only the named
+  hypothesis `hclear` (`hcap`/`hadd`/`hrec`/`hin`/`hcapex`/`hsolv` still
+  hold); clearing fails and no dynamic equilibrium exists.
 - NEGATIVE `price_cannot_create_capacity`: demand above total capacity
   admits no clearing dispatch at any price; physical excess is backlog.
 
@@ -68,3 +76,9 @@ is integrated), tie multiplicity along the path.
 - Imports assume 1154/1149/1152 integrateds land under their integrated module
   names; `ComputeDemandClearing` is imported for the demand shape but no
   name from it is cited directly: drop if lint requires.
+
+Backfill evidence: `stationary_equilibrium_exists_witness` and
+`stationary_equilibrium_exists_NEGATIVE_dropping_hclear` added in this
+round (11 audited declarations in the formal file, up from 9); not
+compiled and no CI verdict in this evidence. Label aligned to the formal
+header (**PARTIAL**), no mismatch, no upgrade.

@@ -87,6 +87,73 @@ theorem foreseen_median {ι : Type*} [Fintype ι] [Nonempty ι] {w : ι → ℝ}
   exact ForeseenFixed.foreseen_fixed hw hW (fun k => (hfc k).continuousOn)
     (fun k τ _ => (hf k τ).1)
 
+/-- A quadratic is strictly concave on `[0, 1]`: the gap is `a * b * (x - y) ^ 2`. -/
+theorem quad_strict (c : ℝ) : StrictConcaveOn ℝ (Icc (0 : ℝ) 1) (fun x => -(x - c) ^ 2) := by
+  refine ⟨convex_Icc 0 1, ?_⟩
+  intro x _ y _ hxy a b ha hb hab
+  simp only [smul_eq_mul]
+  have key : -((a * x + b * y) - c) ^ 2 - (a * (-(x - c) ^ 2) + b * (-(y - c) ^ 2))
+      = a * b * (x - y) ^ 2 := by
+    linear_combination -(a * x ^ 2 + b * y ^ 2 - c ^ 2) * hab
+  have hpos : 0 < a * b * (x - y) ^ 2 :=
+    mul_pos (mul_pos ha hb) (sq_pos_of_ne_zero (sub_ne_zero.mpr hxy))
+  linarith
+
+/-- Concrete values for the witness: household `k` peaks at `τ / 2 + (k + 1) / 4`. -/
+def witnessV (k : Fin 2) (q : ℝ × ℝ) : ℝ := -(q.2 - (q.1 / 2 + (k.val + 1) / 4)) ^ 2
+
+/-- Values for the NEGATIVE: the peak jumps from `1` to `0` at anticipated rate `1 / 2`. -/
+def stepV (_k : Fin 2) (q : ℝ × ℝ) : ℝ := -(q.2 - (if q.1 < 1 / 2 then 1 else 0)) ^ 2
+
+/-- Witness for `foreseen_median`: two households of weight `1` with values
+`witnessV`; joint continuity and strict concavity are checked and the headline applied. -/
+theorem foreseen_median_witness :
+    ∃ f : Fin 2 → ℝ → ℝ, (∀ k τ, ∀ x ∈ Icc (0 : ℝ) 1, witnessV k (τ, x) ≤ witnessV k (τ, f k τ)) ∧
+      ∃ τ ∈ Icc (0 : ℝ) 1, ForeseenFixed.lmed ![1, 1] (fun k => f k τ) = τ ∧
+        ∑ k, (![1, 1] : Fin 2 → ℝ) k
+          ≤ 2 * ∑ k ∈ Finset.univ.filter (fun k => f k τ ≤ τ), (![1, 1] : Fin 2 → ℝ) k ∧
+        ∑ k, (![1, 1] : Fin 2 → ℝ) k
+          ≤ 2 * ∑ k ∈ Finset.univ.filter (fun k => τ ≤ f k τ), (![1, 1] : Fin 2 → ℝ) k := by
+  refine foreseen_median (w := ![1, 1]) (V := witnessV) ?_ ?_ ?_ ?_
+  · intro k
+    fin_cases k <;> norm_num
+  · norm_num [Fin.sum_univ_two]
+  · intro k
+    unfold witnessV
+    fun_prop
+  · intro k τ
+    exact quad_strict (τ / 2 + (k.val + 1) / 4)
+
+/-- NEGATIVE for `foreseen_median`, dropping the named hypothesis `hV` (joint
+continuity) in the same two-household model: the values `stepV` are still strictly
+concave in the own rate, so each favourite is forced to be the peak (`1` below
+`1 / 2`, `0` at or above), and no anticipated rate is the median favourite. -/
+theorem foreseen_median_NEGATIVE :
+    (∀ k : Fin 2, ∀ τ, StrictConcaveOn ℝ (Icc (0 : ℝ) 1) (fun x => stepV k (τ, x))) ∧
+      ¬ ∃ f : Fin 2 → ℝ → ℝ,
+        (∀ k τ, ∀ x ∈ Icc (0 : ℝ) 1, stepV k (τ, x) ≤ stepV k (τ, f k τ)) ∧
+        ∃ τ ∈ Icc (0 : ℝ) 1, ForeseenFixed.lmed ![1, 1] (fun k => f k τ) = τ := by
+  constructor
+  · intro k τ
+    exact quad_strict (if τ < 1 / 2 then 1 else 0)
+  · rintro ⟨f, hf, τ, hτ, he⟩
+    have hpeak : ∀ k, f k τ = if τ < 1 / 2 then 1 else 0 := by
+      intro k
+      have hmem : (if τ < 1 / 2 then (1 : ℝ) else 0) ∈ Icc (0 : ℝ) 1 := by
+        split_ifs <;> constructor <;> norm_num
+      have hle := hf k τ _ hmem
+      unfold stepV at hle
+      simp only [sub_self, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, neg_zero] at hle
+      have hsq : (f k τ - (if τ < 1 / 2 then (1 : ℝ) else 0)) ^ 2 ≤ 0 := by linarith
+      have : f k τ - (if τ < 1 / 2 then (1 : ℝ) else 0) = 0 :=
+        pow_eq_zero_iff (by norm_num : (2 : ℕ) ≠ 0) |>.1 (le_antisymm hsq (sq_nonneg _))
+      linarith
+    obtain ⟨i, hi⟩ := ForeseenFixed.lmed_mem (w := ![1, 1])
+      (fun k => by fin_cases k <;> norm_num) (by norm_num [Fin.sum_univ_two])
+      (fun k => f k τ)
+    rw [hi, hpeak i] at he
+    split_ifs at he <;> linarith [hτ.1, hτ.2]
+
 end FavouriteContinuity
 
 end
@@ -94,3 +161,5 @@ end
 #print axioms FavouriteContinuity.argmax_continuousAt
 #print axioms FavouriteContinuity.favourite_continuous
 #print axioms FavouriteContinuity.foreseen_median
+#print axioms FavouriteContinuity.foreseen_median_witness
+#print axioms FavouriteContinuity.foreseen_median_NEGATIVE

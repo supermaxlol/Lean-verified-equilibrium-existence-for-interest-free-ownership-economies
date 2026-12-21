@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/ObsolescenceGap.lean`](../../formal/ObsolescenceGap.lean) (5 theorems; imports Mathlib only). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 5 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
+File: [`formal/ObsolescenceGap.lean`](../../formal/ObsolescenceGap.lean) (7 theorems; imports Mathlib only). Status: **compiled** for the pre-backfill release version only (fresh build of the release in CI: 0 errors, 0 warnings, 5 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx); the Batch H backfill declarations below were not compiled in this round and their axiom-audit output is not in evidence.
 
 ## Setting
 
@@ -30,3 +30,5 @@ period: `D t = D0 (1 − m)^t`. A collateral gap is a date with `V t < D t`.
 ## Batch H 600 to 899
 
 gap_witness_composition ties the numerical example to gap_opens, gap_persists and gap_never. gap_without_rate_order_NEGATIVE drops the rate order in the same debt model.
+
+Check-first in this round: witness and NEGATIVE already present with qualified `#print axioms` lines, so the formal file was not edited. Those declarations were not compiled in this round and audit output is not in evidence. Label check: the formal header carries no explicit PROVED/PARTIAL label, so the note's Status: PROVED has no header label to align to — mismatch flagged, label retained for the proved headlines.

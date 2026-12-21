@@ -62,9 +62,92 @@ theorem Bm_exact {M : E → (E → ℝ) → ℝ} (hM : ∀ e (f g : E → ℝ), 
   have h := Bm_bounds hM ha le_rfl (fun e c h => (hc e c h).ge) (fun e c h => (hc e c h).le) n e
   exact le_antisymm h.2 h.1
 
+/-- Witness: two states (`Fin 2`) with certainty equivalent
+`M e f = (1 / 2) * ((f 0 + f 1) / 2)`, monotone and scaling constants by
+`1 / 2`. `Bm_bounds` is applied by name with `alo = 1 / 4`, `ahi = 3 / 4`
+at `n = 2`, `e = 0`, and `Bm_exact` by name with `a = 1 / 2`: the root
+coefficient is exactly `1 + 1 / 2 + 1 / 4 = 7 / 4`, between the geometric
+bounds `21 / 16` and `37 / 16`. -/
+theorem Bm_bounds_witness :
+    (21 / 16 : ℝ) ≤
+        Bm (fun (_ : Fin 2) (f : Fin 2 → ℝ) => (1 / 2 : ℝ) * ((f 0 + f 1) / 2)) 2 0 ∧
+      Bm (fun (_ : Fin 2) (f : Fin 2 → ℝ) => (1 / 2 : ℝ) * ((f 0 + f 1) / 2)) 2 0 ≤
+        37 / 16 ∧
+      Bm (fun (_ : Fin 2) (f : Fin 2 → ℝ) => (1 / 2 : ℝ) * ((f 0 + f 1) / 2)) 2 0 =
+        7 / 4 := by
+  have hM : ∀ (e : Fin 2) (f g : Fin 2 → ℝ), f ≤ g →
+      (1 / 2 : ℝ) * ((f 0 + f 1) / 2) ≤ (1 / 2 : ℝ) * ((g 0 + g 1) / 2) := by
+    intro _e f g hfg
+    have h0 : f 0 ≤ g 0 := hfg 0
+    have h1 : f 1 ≤ g 1 := hfg 1
+    linarith
+  have hb := Bm_bounds (E := Fin 2)
+    (M := fun (_ : Fin 2) (f : Fin 2 → ℝ) => (1 / 2 : ℝ) * ((f 0 + f 1) / 2))
+    hM (alo := (1 / 4 : ℝ)) (ahi := (3 / 4 : ℝ)) (by norm_num) (by norm_num)
+    (fun (_e : Fin 2) (c : ℝ) (hc : 0 ≤ c) => by
+      show (1 / 4 : ℝ) * c ≤ (1 / 2 : ℝ) * ((c + c) / 2)
+      linarith)
+    (fun (_e : Fin 2) (c : ℝ) (hc : 0 ≤ c) => by
+      show (1 / 2 : ℝ) * ((c + c) / 2) ≤ (3 / 4 : ℝ) * c
+      linarith) 2 0
+  have he := Bm_exact (E := Fin 2)
+    (M := fun (_ : Fin 2) (f : Fin 2 → ℝ) => (1 / 2 : ℝ) * ((f 0 + f 1) / 2))
+    hM (a := (1 / 2 : ℝ)) (by norm_num)
+    (fun (_e : Fin 2) (c : ℝ) (_hc : 0 ≤ c) => by
+      show (1 / 2 : ℝ) * ((c + c) / 2) = (1 / 2 : ℝ) * c
+      ring) 2 0
+  refine ⟨?_, ?_, ?_⟩
+  · have h := hb.1
+    norm_num [Finset.sum_range_succ] at h
+    linarith
+  · have h := hb.2
+    norm_num [Finset.sum_range_succ] at h
+    linarith
+  · rw [he]
+    norm_num [Finset.sum_range_succ]
+
+/-- NEGATIVE: dropping the named hypothesis `hhi` (the upper bound
+`M e (fun _ => c) ≤ ahi * c` on constants) in `Bm_bounds`, in the same
+two-state model `M e f = (1 / 2) * ((f 0 + f 1) / 2)`, which is still
+monotone and still satisfies the lower bound with `alo = 0`, but with
+`ahi = 1 / 4`: on the constant `1`, `M e (fun _ => 1) = 1 / 2 > 1 / 4`,
+so `hhi` fails, and the upper geometric bound fails at `n = 2`:
+`Bm M 2 0 = 7 / 4 > 21 / 16 = 1 + 1 / 4 + 1 / 16`. -/
+theorem Bm_bounds_without_upper_NEGATIVE :
+    (∀ (_e : Fin 2) (f g : Fin 2 → ℝ), f ≤ g →
+      (1 / 2 : ℝ) * ((f 0 + f 1) / 2) ≤ (1 / 2 : ℝ) * ((g 0 + g 1) / 2)) ∧
+    (∀ (_e : Fin 2) (c : ℝ), 0 ≤ c →
+      (0 : ℝ) * c ≤ (1 / 2 : ℝ) * (((fun _ : Fin 2 => c) 0 +
+        (fun _ : Fin 2 => c) 1) / 2)) ∧
+    (¬ ∀ (_e : Fin 2) (c : ℝ), 0 ≤ c →
+      (1 / 2 : ℝ) * (((fun _ : Fin 2 => c) 0 +
+        (fun _ : Fin 2 => c) 1) / 2) ≤ (1 / 4 : ℝ) * c) ∧
+    ¬ Bm (fun (_ : Fin 2) (f : Fin 2 → ℝ) => (1 / 2 : ℝ) * ((f 0 + f 1) / 2)) 2 0 ≤
+        ∑ k ∈ Finset.range (2 + 1), (1 / 4 : ℝ) ^ k := by
+  have hM : ∀ (e : Fin 2) (f g : Fin 2 → ℝ), f ≤ g →
+      (1 / 2 : ℝ) * ((f 0 + f 1) / 2) ≤ (1 / 2 : ℝ) * ((g 0 + g 1) / 2) := by
+    intro _e f g hfg
+    have h0 : f 0 ≤ g 0 := hfg 0
+    have h1 : f 1 ≤ g 1 := hfg 1
+    linarith
+  have hBm : Bm (fun (_ : Fin 2) (f : Fin 2 → ℝ) =>
+      (1 / 2 : ℝ) * ((f 0 + f 1) / 2)) 2 0 = 7 / 4 := by
+    norm_num [Bm]
+  refine ⟨hM, ?_, ?_, ?_⟩
+  · intro _e c hc
+    show (0 : ℝ) * c ≤ (1 / 2 : ℝ) * ((c + c) / 2)
+    linarith
+  · intro hhi
+    have h := hhi 0 1 zero_le_one
+    norm_num at h
+  · rw [hBm]
+    norm_num [Finset.sum_range_succ]
+
 end MarkovCoeff
 
 end
 
 #print axioms MarkovCoeff.Bm_bounds
 #print axioms MarkovCoeff.Bm_exact
+#print axioms MarkovCoeff.Bm_bounds_witness
+#print axioms MarkovCoeff.Bm_bounds_without_upper_NEGATIVE

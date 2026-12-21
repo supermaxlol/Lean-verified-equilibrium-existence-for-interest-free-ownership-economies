@@ -26,3 +26,17 @@ side is 788.
 - Deadlines and appeals.
 - Strategic filing (685).
 - Filed amounts are taken as reported, floored at 0.
+
+## Backfill witness and NEGATIVE
+
+- `witness_790`: attested claim of `2` paid `1`, applying `no_overpay1` by name; and the same
+  register with the claim disputed, applying `disputed_unpaid` by name.
+- `negative_790_drop_payment_le_admitted`: same claim paid `3`, dropping `no_overpay1`'s named
+  hypothesis `hπ : π ≤ adm1 c dis` (`adm1 = 2`); the conclusion would be `3 ≤ 2`.
+- Qualified `#print axioms` lines for both declarations were added.
+- Label alignment: **mismatch flagged** — this note says PROVED, but the formal header carries
+  no Status label to align it to, so the note label is retained only as flagged, not as
+  header-confirmed.
+- Verification honesty: these backfill additions are **not compiled** (no local build run for
+  them) and their axiom audits are **not in evidence**; the compiled/audited counts above
+  predate the additions and do not cover them. CI is the verdict.

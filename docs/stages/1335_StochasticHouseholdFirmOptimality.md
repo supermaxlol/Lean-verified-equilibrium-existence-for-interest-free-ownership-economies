@@ -140,3 +140,17 @@ Witness. `joint_witness` already applies `joint_stochastic_optimality` at the tw
 NEGATIVE. Five named negatives cover unit cost identification, statewise optima, splits, expectation, and zero price.
 
 OPEN remainder. The joint package and its identification constants remain supplied.
+
+Backfill recheck (2026-12-21): no `Witness1335` module; the pair is
+already in `formal/StochasticHouseholdFirmOptimality.lean`
+(884 lines, 26 declarations, 26 qualified `#print axioms`).
+`joint_witness` applies `joint_stochastic_optimality` by name to the
+explicit `JointPackage (Fin 2) (Fin 1) (Fin 1) (Fin 1) Unit`
+(outflow `1 / 4`, constant policy `1`, band bounds `1`, `1 / 4`);
+principal NEGATIVE `negative_no_literal_unit_cost_identification`
+drops constancy at the unit value — a simplex price on at least two
+states is not `1` in every state, identification is up to scale only
+(uniform `1 / 2` at scale `1 / 2` in the witness). Five NEGATIVEs in
+total, as listed above. Label remains PARTIAL, not upgraded. This
+recheck was note-only and not compiled locally; no compile verdict
+is claimed for this round.

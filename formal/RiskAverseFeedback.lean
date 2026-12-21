@@ -120,6 +120,30 @@ theorem ratio_antitone {u : H → ℝ} (hpos : ∀ k, 0 < u k) (hθ : 0 ≤ θ) 
   rw [Function.iterate_succ_apply']
   linarith
 
+/-- Witness: `θ = κ = 1`, risk penalty `v = 1/2 ≤ κ`, holdings `(1, 3)`.
+`ratio_antitone` makes the larger-to-smaller ratio at date `1` at most its
+initial value `3`, and `order_iter` keeps household `1` ahead. -/
+theorem ratio_antitone_witness :
+    (rstep 1 1 (1 / 2))^[0 + 1] ![1, 3] 1 / (rstep 1 1 (1 / 2))^[0 + 1] ![1, 3] 0
+        ≤ (rstep 1 1 (1 / 2))^[0] ![1, 3] 1 / (rstep 1 1 (1 / 2))^[0] ![1, 3] 0 ∧
+      (rstep 1 1 (1 / 2))^[0] ![1, 3] 1 / (rstep 1 1 (1 / 2))^[0] ![1, 3] 0 = 3 ∧
+      (rstep 1 1 (1 / 2))^[2] ![1, 3] 0 ≤ (rstep 1 1 (1 / 2))^[2] ![1, 3] 1 := by
+  refine ⟨ratio_antitone (fun k => by fin_cases k <;> norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) 0, by norm_num,
+    order_iter (fun k => by fin_cases k <;> norm_num) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num) (by norm_num) 2⟩
+
+/-- NEGATIVE: same `κ = 1`, `v = 1/2` and holdings `(1, 3)`, but dropping the
+named hypothesis `hθ` (`0 ≤ θ`) at `θ = -1`: contributions are negative, the
+smaller holder loses proportionally more, and the ratio rises above `3`, so
+`ratio_antitone` fails at date `0`. -/
+theorem ratio_antitone_NEGATIVE :
+    ¬ (0 : ℝ) ≤ -1 ∧
+    ¬ (rstep (-1) 1 (1 / 2))^[0 + 1] ![1, 3] 1 / (rstep (-1) 1 (1 / 2))^[0 + 1] ![1, 3] 0
+        ≤ (rstep (-1) 1 (1 / 2))^[0] ![1, 3] 1 / (rstep (-1) 1 (1 / 2))^[0] ![1, 3] 0 := by
+  refine ⟨by norm_num, ?_⟩
+  norm_num [Function.iterate_succ_apply', Function.iterate_zero_apply, rstep, rcontrib, x, Fin.sum_univ_two]
+
 end RiskAverseFeedback
 
 #print axioms RiskAverseFeedback.rstep_eq
@@ -131,3 +155,5 @@ end RiskAverseFeedback
 #print axioms RiskAverseFeedback.pos_iter
 #print axioms RiskAverseFeedback.order_iter
 #print axioms RiskAverseFeedback.ratio_antitone
+#print axioms RiskAverseFeedback.ratio_antitone_witness
+#print axioms RiskAverseFeedback.ratio_antitone_NEGATIVE

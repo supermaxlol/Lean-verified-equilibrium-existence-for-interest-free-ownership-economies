@@ -125,6 +125,59 @@ theorem momentum_persists {γ lam n β : ℝ} (hγ : 0 < γ) (hl0 : 0 ≤ lam) (
     rw [abs_of_nonneg (by linarith)] at h
     linarith
 
+
+/-- Witness for `rebalancing_converges`: `γ = 1`, `lam = 0`, `n = 2`,
+rebalancing response `β = -1/2`, and the concrete path
+`y t = 1/2 + (1/4) ^ t * (1/4)` starting at `3/4`. Every hypothesis,
+including the trade recurrence at every date, is checked and
+`rebalancing_converges` is applied. -/
+theorem rebalancing_converges_witness :
+    (0 : ℝ) < 1 ∧ (0 : ℝ) ≤ 0 ∧ (0 : ℝ) < 1 ∧ (2 : ℝ) ≠ 0 ∧
+      (-1 : ℝ) ≤ -1 / 2 ∧ (-1 / 2 : ℝ) ≤ 0 ∧
+      (∀ t, (fun t => 1 / 2 + (1 / 4 : ℝ) ^ t * (1 / 4)) (t + 1) =
+        step 1 0 2 ((fun t => 1 / 2 + (1 / 4 : ℝ) ^ t * (1 / 4)) t +
+          (-1 / 2) * ((fun t => 1 / 2 + (1 / 4 : ℝ) ^ t * (1 / 4)) t -
+            1 / 2))) ∧
+      Tendsto (fun t => 1 / 2 + (1 / 4 : ℝ) ^ t * (1 / 4)) atTop
+        (𝓝 (1 / 2)) := by
+  have hy : ∀ t, (fun t => 1 / 2 + (1 / 4 : ℝ) ^ t * (1 / 4)) (t + 1) =
+      step 1 0 2 ((fun t => 1 / 2 + (1 / 4 : ℝ) ^ t * (1 / 4)) t +
+        (-1 / 2) * ((fun t => 1 / 2 + (1 / 4 : ℝ) ^ t * (1 / 4)) t -
+          1 / 2)) := by
+    intro t
+    simp only []
+    unfold step
+    rw [pow_succ]
+    ring
+  exact ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num,
+    by norm_num, hy,
+    rebalancing_converges (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num) (by norm_num) _ hy⟩
+
+/-- NEGATIVE for `rebalancing_converges`: same `γ = 1`, `lam = 0`, `n = 2`,
+but the named hypothesis `hb1` (`β ≤ 0`) is dropped at momentum response
+`β = 1` (while `-1 ≤ β` still holds), with the constant path `y t = 3/4`
+satisfying the trade recurrence. By composing `momentum_persists` the
+path does not tend to `1/2`, so the convergence conclusion fails. -/
+theorem rebalancing_converges_NEGATIVE :
+    (0 : ℝ) < 1 ∧ (0 : ℝ) ≤ 0 ∧ (0 : ℝ) < 1 ∧ (2 : ℝ) ≠ 0 ∧
+      (-1 : ℝ) ≤ 1 ∧ ¬ (1 : ℝ) ≤ 0 ∧
+      (∀ t, (fun _ : ℕ => (3 / 4 : ℝ)) (t + 1) =
+        step 1 0 2 ((fun _ : ℕ => (3 / 4 : ℝ)) t +
+          1 * ((fun _ : ℕ => (3 / 4 : ℝ)) t - 1 / 2))) ∧
+      ¬ Tendsto (fun _ : ℕ => (3 / 4 : ℝ)) atTop (𝓝 (1 / 2)) := by
+  have hy : ∀ t, (fun _ : ℕ => (3 / 4 : ℝ)) (t + 1) =
+      step 1 0 2 ((fun _ : ℕ => (3 / 4 : ℝ)) t +
+        1 * ((fun _ : ℕ => (3 / 4 : ℝ)) t - 1 / 2)) := by
+    intro t
+    simp only []
+    unfold step
+    norm_num
+  exact ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num,
+    by norm_num, hy,
+    momentum_persists (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) _ hy (by norm_num)⟩
+
 end TradeFeedback
 
 end
@@ -135,3 +188,5 @@ end
 #print axioms TradeFeedback.linear_iff
 #print axioms TradeFeedback.rebalancing_converges
 #print axioms TradeFeedback.momentum_persists
+#print axioms TradeFeedback.rebalancing_converges_witness
+#print axioms TradeFeedback.rebalancing_converges_NEGATIVE

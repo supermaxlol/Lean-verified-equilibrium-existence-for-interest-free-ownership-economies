@@ -82,6 +82,19 @@ theorem accuracy_mono_alpha_NEGATIVE :
     (0 : ℝ) ≤ 1 ∧ ¬ accuracy 2 1 0 ≤ accuracy 2 0 0 := by
   norm_num [accuracy]
 
+/-- NEGATIVE for the stage composition `accuracy_equilibrium_composition`: dropping its named
+hypothesis `hp` (`p ≤ 1`), with `hα`, `ha`, `hB` and `hk` still holding, the composed
+conclusion fails for every equilibrium strictness `σs`. At `p = 2`, `α = 1`, `α' = 0`,
+`β = 0`, `a = k = 1`, `B = 0`, the accuracy leg fails (accuracy falls from `2` to `1`). -/
+theorem accuracy_equilibrium_composition_NEGATIVE_dropping_hp :
+    ¬ (2 : ℝ) ≤ 1 ∧ (0 : ℝ) ≤ 1 ∧ (0 : ℝ) < 1 ∧ (0 : ℝ) ≤ 0 ∧ (0 : ℝ) < 1 ∧
+      ¬ ∃ σs, accuracy 2 1 0 ≤ accuracy 2 0 0 ∧
+        EvidenceMechanism.s0 1 0 1 ≤ σs ∧ σs ≤ 1 ∧
+        ClaimsIncentive.gain (1 - EvidenceMechanism.al 1 σs) 0 1 ≤ 0 := by
+  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, ?_⟩
+  rintro ⟨-, h, -⟩
+  norm_num [accuracy] at h
+
 end EvidenceEconomy
 
 #print axioms EvidenceEconomy.accuracy_mono_alpha
@@ -93,3 +106,4 @@ end EvidenceEconomy
 #print axioms EvidenceEconomy.accuracy_equilibrium_composition
 #print axioms EvidenceEconomy.accuracy_equilibrium_composition_witness
 #print axioms EvidenceEconomy.accuracy_mono_alpha_NEGATIVE
+#print axioms EvidenceEconomy.accuracy_equilibrium_composition_NEGATIVE_dropping_hp

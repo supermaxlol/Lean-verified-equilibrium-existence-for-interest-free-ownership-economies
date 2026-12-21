@@ -81,3 +81,17 @@ Any ranking at other parameters; any cardinal welfare
 comparison; derivation of the participation difference; any
 number about a real economy. One date, two agents,
 deterministic output per exhibit.
+
+## Backfill pair
+
+- `witness_no_general_ranking_backfill`: headline
+  `no_general_ranking` applied by name at the two exhibits,
+  with the Stage 1294/1296 legs.
+- `negative_pareto_without_strict_backfill`: NEGATIVE dropping
+  the named strict leg of `ParetoDominates` (some agent
+  strictly better) on the same exhibit-one R1 consumption
+  vector against itself: weak leg holds for every agent, no
+  Pareto dominance.
+- Additions only; label stays PARTIAL, headline NEGATIVE, no
+  weakening or upgrade. Not compiled in this round; CI is the
+  verdict.

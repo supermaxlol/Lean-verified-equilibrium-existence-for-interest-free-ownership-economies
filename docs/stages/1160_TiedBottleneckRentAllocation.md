@@ -1,7 +1,8 @@
 # Stage 1160 — Tied bottleneck rent allocation
 
-**Status: PARTIAL.** Integrated in v2.31, compiled in the library; CI compiles the integrated library.
-No compiled claim is made here.
+**Status: PARTIAL** (aligned to the formal header; no upgrade).
+Backfill witness/NEGATIVE below are not compiled and no CI verdict
+is in evidence for them.
 
 ## What this stage does
 
@@ -15,7 +16,7 @@ unit-requirement case, carries the general case as the named interface
 `ShadowPriceExistence`, and splits threshold revenue into dispatch
 cost, shared-input rent and operator capacity rent.
 
-## Results (8 audited declarations)
+## Results (10 audited declarations)
 
 - `tied_equilibria_characterised` — equilibrium input prices are
   exactly the simplex `{w ≥ 0 : supp w ⊆ TieSet X Q₀, ∑ w = M / Q₀}`;
@@ -44,6 +45,13 @@ cost, shared-input rent and operator capacity rent.
   equilibria paying it positively; joint expansion pays. Stage 1135
   `bottleneck_pays_iff` does not extend to ties. Tied grid/cooling
   capacity must expand jointly or not at all.
+
+- `witness1160_tied_rent_total_pinned` — concrete witness (two tied
+  inputs capacity `2`, spending `6`, prices `3/2`) applying
+  `tied_rent_total_pinned` by name.
+- `negative1160_dropping_hmin_exists` (NEGATIVE) — dropping named
+  hypothesis `hmin'` (`∃ k, X k = Q₀`): capacities `3`, `Q₀ = 2`,
+  equilibrium output `3 ≠ 2`.
 
 Definitions: `TieSet`, `ShadowPrices`, `capacityRent`,
 `ShadowPriceExistence`.

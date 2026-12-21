@@ -96,6 +96,30 @@ alias g04_error_bound := ErrorBounds.a_posteriori
 alias g05_interval := IntervalParameters.steady_capacity_mem
 alias g06_refinement := SoftwareRefinement.wfImpl_eq
 
+/-- Witness (Stage 1099): the indexed boundary `n22_no_dominance` applied by
+name with pooled shares `μ1 = 1 / 4` and `μ2 = 1 / 2`, payout `T = 10` and
+`N = 2` holders; every hypothesis is checked. -/
+theorem witness_n22_no_dominance :
+    (1 / 4 : ℝ) < 1 / 2 ∧ (0 : ℝ) < 10 ∧ (0 : ℝ) < 2 ∧
+    ((1 / 4 : ℝ) * 10 / 2 < (1 / 2) * 10 / 2 ∧
+      (1 - (1 / 2 : ℝ)) * 10 < (1 - 1 / 4) * 10) := by
+  have hμ : (1 / 4 : ℝ) < 1 / 2 := by norm_num
+  have hT : (0 : ℝ) < 10 := by norm_num
+  have hN : (0 : ℝ) < 2 := by norm_num
+  exact ⟨hμ, hT, hN, n22_no_dominance hμ hT hN⟩
+
+/-- NEGATIVE (Stage 1099): dropping the single named hypothesis `hμ`
+(`μ1 < μ2`) in the same model breaks `n22_no_dominance`: with the shares
+reversed, `μ1 = 1 / 2` and `μ2 = 1 / 4`, at the same `T = 10` and `N = 2` the
+first rule's floor is not below the second's. -/
+theorem n22_no_dominance_NEGATIVE :
+    ¬ (1 / 2 : ℝ) < 1 / 4 ∧ (0 : ℝ) < 10 ∧ (0 : ℝ) < 2 ∧
+    ¬ ((1 / 2 : ℝ) * 10 / 2 < (1 / 4) * 10 / 2 ∧
+      (1 - (1 / 4 : ℝ)) * 10 < (1 - 1 / 2) * 10) :=
+  ⟨by norm_num, by norm_num, by norm_num, fun h => by
+    have h1 := h.1
+    norm_num at h1⟩
+
 end VerificationAtlas
 
 #print axioms VerificationAtlas.n01_price_not_probability
@@ -124,3 +148,5 @@ end VerificationAtlas
 #print axioms VerificationAtlas.g04_error_bound
 #print axioms VerificationAtlas.g05_interval
 #print axioms VerificationAtlas.g06_refinement
+#print axioms VerificationAtlas.witness_n22_no_dominance
+#print axioms VerificationAtlas.n22_no_dominance_NEGATIVE

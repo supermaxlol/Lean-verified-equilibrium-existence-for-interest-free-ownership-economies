@@ -1,6 +1,6 @@
 # Stage 1034: CRRAOverlapSaving (CRRA saving with overlapping payoffs)
 
-File: [`formal/CRRAOverlapSaving.lean`](../../formal/CRRAOverlapSaving.lean) (16 audited declarations; imports Mathlib, `EISPlan`, `OverlappingPayoffs`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/CRRAOverlapSaving.lean`](../../formal/CRRAOverlapSaving.lean) (18 audited declarations; imports Mathlib, `EISPlan`, `OverlappingPayoffs`). Backfill status: **not compiled** in this round; no CI verdict in evidence for the added declarations.
 
 Stage 480 (`OverlappingPayoffs`) solved the log household's portfolio when issue payoffs overlap
 across states and left non-log utility with overlap open. Stage 504 (`CrraOverlap`) gave the
@@ -42,6 +42,13 @@ spending `q z` (`stateW_eq_W`). Utility is `U ρ c + β Σ_s π_s U ρ (stateW R
   the proportional rule `(3/2, 3/2)` is strictly worse. `crra_not_log`: under log utility the CRRA
   spending is strictly worse than the proportional rule. Spending on each issue depends on prices
   and risk aversion once utility is not log.
+
+**Backfill.** `witness_1034` applies `saving_closed` and `srate_injective` by name at
+`ρ = -1`, `β = 1/2`, `y = 3`, returns `m = 1` and `m = 2`. `negative_1034_drop_hρ0` drops
+the named hypothesis `hρ0 : ρ ≠ 0` at `ρ = 0`: the saving rates coincide at the log rate.
+Qualified `#print axioms` added for both; not compiled, no CI verdict in evidence. Label
+aligned with the formal header (**PROVED**, portfolio comparison **NEGATIVE**); no mismatch,
+no upgrade.
 
 Status: **PROVED** for the claims above (the portfolio comparison is **NEGATIVE** for the
 log rule beyond log).

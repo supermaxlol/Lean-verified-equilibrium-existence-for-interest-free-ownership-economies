@@ -119,3 +119,19 @@ argument shape; anonymous-constructor flattening in
 ascription matching Stage 1275's `shock_kernel_empty`
 conclusion; unused-import lint (all four imports cited by
 qualified name).
+
+## Backfill pair
+
+- `backfillChain` (face `3/2`, receipts `0`, slack `0`
+  everywhere) and `witness_defaults_all_from_backfill`:
+  headline `defaults_all_from` applied by name, default at
+  link `2`.
+- `backfillSlackChain` (face `3/2`, receipts `0` then `2`) and
+  `negative_defaults_all_from_without_hslack_backfill`:
+  NEGATIVE dropping the named hypothesis `hslack` on the same
+  faces with link `0` still defaulting: slack at link `0` is
+  `2` and link `1` does not default.
+- Additions only; label stays PARTIAL, principal NEGATIVE, no
+  weakening or upgrade. Counts above are now 33 declarations
+  (17 theorems). Not compiled in this round; CI is the
+  verdict.

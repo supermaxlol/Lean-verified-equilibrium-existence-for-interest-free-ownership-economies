@@ -629,6 +629,45 @@ theorem stationary_aggregates_of_stochGE [Nonempty S] {ι : Type*}
   exact ⟨μ, hμ, hstat, hsum, hmean _ _ hrent, hmean _ _ hwage,
     hmean _ _ hbill⟩
 
+/-- Concrete witness applying `stationary_aggregates_exist` by name:
+two states, constant kernel `1 / 2`, constant rent `1`, wage `2`,
+compute bill `3` and output `6`, so statewise exhaustion
+`1 + 2 + 3 = 6` holds and the headline gives a stationary law with
+the resource identity in mean. -/
+theorem stationary_aggregates_exist_witness :
+    ∃ μ : Fin 2 → ℝ, MarkovStationary.Law μ ∧
+      InvariantLaws.Stationary (fun _ _ => (1 / 2 : ℝ)) μ ∧
+      StationaryAggregates μ (fun _ => (1 : ℝ))
+          + StationaryAggregates μ (fun _ => (2 : ℝ))
+          + StationaryAggregates μ (fun _ => (3 : ℝ))
+        = StationaryAggregates μ (fun _ => (6 : ℝ)) := by
+  obtain ⟨μ, hμ, hstat, hsum, -, -, -⟩ :=
+    stationary_aggregates_exist (S := Fin 2) (fun _ _ => (1 / 2 : ℝ))
+      ⟨fun _ _ => by norm_num, fun _ => by norm_num [Fin.sum_univ_two]⟩
+      (fun _ => (1 : ℝ)) (fun _ => (2 : ℝ)) (fun _ => (3 : ℝ))
+      (fun _ => (6 : ℝ)) (fun _ => by norm_num)
+  exact ⟨μ, hμ, hstat, hsum⟩
+
+/-- NEGATIVE, same two-state constant-kernel model, dropping the named
+hypothesis `hexhaust`: with output `7` instead of `6`, statewise
+exhaustion fails (`1 + 2 + 3 ≠ 7`), and no law at all can give the
+resource identity in mean, since constant aggregates are their own
+means under every law. -/
+theorem stationary_aggregates_exist_drop_hexhaust_NEGATIVE :
+    ¬ ∃ μ : Fin 2 → ℝ, MarkovStationary.Law μ ∧
+      InvariantLaws.Stationary (fun _ _ => (1 / 2 : ℝ)) μ ∧
+      StationaryAggregates μ (fun _ => (1 : ℝ))
+          + StationaryAggregates μ (fun _ => (2 : ℝ))
+          + StationaryAggregates μ (fun _ => (3 : ℝ))
+        = StationaryAggregates μ (fun _ => (7 : ℝ)) := by
+  rintro ⟨μ, hμ, -, hsum⟩
+  have hconst : ∀ c : ℝ, StationaryAggregates μ (fun _ => c) = c := by
+    intro c
+    unfold StationaryAggregates ComputeTechnologyMarkovShocks.meanUnder
+    rw [← Finset.sum_mul, hμ.2, one_mul]
+  simp only [hconst] at hsum
+  norm_num at hsum
+
 end StationaryDistributionComputeGE
 
 #print axioms StationaryDistributionComputeGE.stationary_aggregates_exist
@@ -641,3 +680,5 @@ end StationaryDistributionComputeGE
 #print axioms StationaryDistributionComputeGE.stationary_not_unique_not_convergent
 #print axioms StationaryDistributionComputeGE.mean_reproduction_not_solvency
 #print axioms StationaryDistributionComputeGE.stationary_aggregates_of_stochGE
+#print axioms StationaryDistributionComputeGE.stationary_aggregates_exist_witness
+#print axioms StationaryDistributionComputeGE.stationary_aggregates_exist_drop_hexhaust_NEGATIVE

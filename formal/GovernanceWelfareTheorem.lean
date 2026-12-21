@@ -66,7 +66,42 @@ theorem capture_without_rules {w : ι → ℝ} {q : ℝ} {i : ι}
     VotingPower.Decisive w q {i} ∧ 0 < ControlRights.gain s dV b :=
   ⟨UnilateralControl.cap_dictator_contrast h, ControlRights.wedge_destroys hb⟩
 
+/-- Witness (Stage 1089): `governance_welfare` applied by name at `s = dV = 1`,
+weights constantly `1` on `Fin 2`, quota `q = 0`, cap `κ = 0`, estate levy
+`τ = 1 / 2` with `N = 2`, `x0 = 0`, mixed payout `μ = 1 / 2`, `T = 10`, shares
+constantly `1 / 2`, flat levy `τ' = 1 / 2` and incomes `![0, 10]`; every
+hypothesis is checked at these parameters. -/
+theorem witness_governance_welfare :
+    (0 < ControlRights.gain 1 1 0 ↔ 0 < (1 : ℝ)) ∧
+    (∀ i : Fin 2, ¬ VotingPower.Decisive
+      (UnilateralControl.capped (fun _ : Fin 2 => (1 : ℝ)) 0) 0 {i}) ∧
+    Tendsto (Inheritance.levy (1 / 2) 2 0) atTop (𝓝 (1 / 2)) ∧
+    ((∑ i, GovernanceComparison.mix (1 / 2) 10 (fun _ : Fin 2 => (1 / 2 : ℝ)) i) = 10 ∧
+      ∀ i : Fin 2, (1 / 2) * 10 / Fintype.card (Fin 2) ≤
+        GovernanceComparison.mix (1 / 2) 10 (fun _ : Fin 2 => (1 / 2 : ℝ)) i) ∧
+    ((∑ i, TaxRedistribution.post (1 / 2) ![(0 : ℝ), 10] i) =
+        ∑ i, ![(0 : ℝ), 10] i ∧
+      ∀ i j : Fin 2, TaxRedistribution.post (1 / 2) ![(0 : ℝ), 10] i -
+          TaxRedistribution.post (1 / 2) ![(0 : ℝ), 10] j =
+        (1 - 1 / 2) * (![(0 : ℝ), 10] i - ![(0 : ℝ), 10] j)) :=
+  @governance_welfare (Fin 2) _ _ 1 1 (by norm_num) (fun _ : Fin 2 => (1 : ℝ)) 0 0
+    (by simp) (1 / 2) (by norm_num) (by norm_num) 2 0 (1 / 2) 10 (by norm_num)
+    (by norm_num) (fun _ : Fin 2 => (1 / 2 : ℝ)) (by intro i; norm_num)
+    (by norm_num [Fin.sum_univ_two]) (1 / 2) ![(0 : ℝ), 10]
+
+/-- NEGATIVE (Stage 1089): dropping the single named hypothesis `hx`
+(shares sum to one) in the same model breaks the mixed-payout conjunct of
+`governance_welfare`: with shares constantly `1` (still non-negative, so
+`hx0` holds) and the same `μ = 1 / 2`, `T = 10`, the mix pays `15`, not `10`. -/
+theorem governance_welfare_NEGATIVE :
+    (∀ i : Fin 2, 0 ≤ (fun _ : Fin 2 => (1 : ℝ)) i) ∧
+      ¬ (∑ i, GovernanceComparison.mix (1 / 2) 10 (fun _ : Fin 2 => (1 : ℝ)) i) = 10 :=
+  ⟨fun _ => by norm_num, by
+    norm_num [GovernanceComparison.mix, Fin.sum_univ_two]⟩
+
 end GovernanceWelfareTheorem
 
 #print axioms GovernanceWelfareTheorem.governance_welfare
 #print axioms GovernanceWelfareTheorem.capture_without_rules
+#print axioms GovernanceWelfareTheorem.witness_governance_welfare
+#print axioms GovernanceWelfareTheorem.governance_welfare_NEGATIVE

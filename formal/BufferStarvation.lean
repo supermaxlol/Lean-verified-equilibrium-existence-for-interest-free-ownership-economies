@@ -483,4 +483,49 @@ theorem buffer_starvation_witness :
 
 #print axioms BufferStarvation.buffer_starvation_witness
 
+/-- **Backfill witness, headline by name.**
+`wanting_not_leaving` applied at incumbent `10`, alternative
+`13`, exit cost `2`, buffer `1 / 2`: the agent prefers to
+leave, does not actually leave, and is buffer-locked. -/
+theorem wanting_not_leaving_witness_1306 :
+    ExitPrimitive.Leaves (fun _ : Fin 1 => (10 : ℝ))
+        (fun _ : Fin 1 => (13 : ℝ)) (fun _ : Fin 1 => (2 : ℝ)) 0 ∧
+    ¬ ActuallyLeaves (fun _ : Fin 1 => (10 : ℝ))
+        (fun _ : Fin 1 => (13 : ℝ)) (fun _ : Fin 1 => (2 : ℝ))
+        (fun _ : Fin 1 => (1 : ℝ) / 2) 0 ∧
+    BufferLocked (fun _ : Fin 1 => (10 : ℝ))
+        (fun _ : Fin 1 => (13 : ℝ)) (fun _ : Fin 1 => (2 : ℝ))
+        (fun _ : Fin 1 => (1 : ℝ) / 2) 0 := by
+  have h := wanting_not_leaving (fun _ : Fin 1 => (10 : ℝ))
+    (fun _ : Fin 1 => (13 : ℝ)) (fun _ : Fin 1 => (2 : ℝ))
+    (fun _ : Fin 1 => (1 : ℝ) / 2) 0
+    (by norm_num [ExitPrimitive.gain]) (by norm_num)
+  exact ⟨h.1, h.2.1, h.2.2.2⟩
+
+#print axioms BufferStarvation.wanting_not_leaving_witness_1306
+
+/-- **Backfill NEGATIVE, dropping `hbuf`.** Same model with
+buffer `2`, equal to the exit cost: the named hypothesis
+`buffer i < exitCost i` of `wanting_not_leaving` fails, the
+gain hypothesis still holds, and the conclusion fails — the
+agent actually leaves and is not buffer-locked. The buffer
+hypothesis is load-bearing. -/
+theorem negative_drop_hbuf_1306 :
+    ¬ ((2 : ℝ) < (2 : ℝ)) ∧
+    ActuallyLeaves (fun _ : Fin 1 => (10 : ℝ))
+        (fun _ : Fin 1 => (13 : ℝ)) (fun _ : Fin 1 => (2 : ℝ))
+        (fun _ : Fin 1 => (2 : ℝ)) 0 ∧
+    ¬ BufferLocked (fun _ : Fin 1 => (10 : ℝ))
+        (fun _ : Fin 1 => (13 : ℝ)) (fun _ : Fin 1 => (2 : ℝ))
+        (fun _ : Fin 1 => (2 : ℝ)) 0 := by
+  refine ⟨by norm_num, ?_, ?_⟩
+  · exact (actuallyLeaves_iff (fun _ : Fin 1 => (10 : ℝ))
+      (fun _ : Fin 1 => (13 : ℝ)) (fun _ : Fin 1 => (2 : ℝ))
+      (fun _ : Fin 1 => (2 : ℝ)) 0).mpr
+      ⟨by norm_num [ExitPrimitive.gain], by norm_num⟩
+  · intro h
+    exact h.2 (by unfold CanFund; norm_num)
+
+#print axioms BufferStarvation.negative_drop_hbuf_1306
+
 end BufferStarvation

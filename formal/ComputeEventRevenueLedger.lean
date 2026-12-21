@@ -568,6 +568,39 @@ theorem duplicate_event_double_counts (c : Contract P K) (e : Event K)
     have := hw.1
     simp at this
 
+/-- Concrete witness for `duplicate_event_double_counts`: one contract
+from party `0` to party `1` triggered by kind `0` paying `5`, and one
+event of identifier `0`, time `0` and kind `0` listed twice. The
+kind hypothesis is checked and the headline is applied by name. -/
+theorem duplicate_event_double_counts_witness :
+    (⟨0, 0, 0⟩ : Event (Fin 2)).kind = (⟨0, 1, 0, 5⟩ : Contract (Fin 2) (Fin 2)).trigger ∧
+      RightsObligations.total (triggered (⟨0, 1, 0, 5⟩ : Contract (Fin 2) (Fin 2)) [(⟨0, 0, 0⟩ : Event (Fin 2)), (⟨0, 0, 0⟩ : Event (Fin 2))] {(⟨0, 0, 0⟩ : Event (Fin 2)).id})
+          = 2 * (⟨0, 1, 0, 5⟩ : Contract (Fin 2) (Fin 2)).amount ∧
+        RightsObligations.total (triggered (⟨0, 1, 0, 5⟩ : Contract (Fin 2) (Fin 2)) [(⟨0, 0, 0⟩ : Event (Fin 2))] {(⟨0, 0, 0⟩ : Event (Fin 2)).id})
+          = (⟨0, 1, 0, 5⟩ : Contract (Fin 2) (Fin 2)).amount ∧
+        EventEconomy.payable [(⟨0, 1, 0, 5⟩ : Contract (Fin 2) (Fin 2))] [(⟨0, 0, 0⟩ : Event (Fin 2)), (⟨0, 0, 0⟩ : Event (Fin 2))] {(⟨0, 0, 0⟩ : Event (Fin 2)).id}
+          = 2 * (⟨0, 1, 0, 5⟩ : Contract (Fin 2) (Fin 2)).amount ∧
+        ¬ EventHistory.WF [(⟨0, 0, 0⟩ : Event (Fin 2)), (⟨0, 0, 0⟩ : Event (Fin 2))] := by
+  exact ⟨rfl, duplicate_event_double_counts _ _ rfl⟩
+
+/-- NEGATIVE for `duplicate_event_double_counts`, dropping the named
+hypothesis `hkind : e.kind = c.trigger` in the same contract and
+event with the event kind changed from `0` to `1`: the event no
+longer fires the contract, so the duplicated listing is owed `0`,
+not twice the amount `5`, and the first leg fails. -/
+theorem duplicate_event_double_counts_NEGATIVE_dropping_hkind :
+    ¬ ((⟨0, 0, 1⟩ : Event (Fin 2)).kind = (⟨0, 1, 0, 5⟩ : Contract (Fin 2) (Fin 2)).trigger) ∧
+      ¬ (RightsObligations.total (triggered (⟨0, 1, 0, 5⟩ : Contract (Fin 2) (Fin 2)) [(⟨0, 0, 1⟩ : Event (Fin 2)), (⟨0, 0, 1⟩ : Event (Fin 2))] {(⟨0, 0, 1⟩ : Event (Fin 2)).id})
+          = 2 * (⟨0, 1, 0, 5⟩ : Contract (Fin 2) (Fin 2)).amount ∧
+        RightsObligations.total (triggered (⟨0, 1, 0, 5⟩ : Contract (Fin 2) (Fin 2)) [(⟨0, 0, 1⟩ : Event (Fin 2))] {(⟨0, 0, 1⟩ : Event (Fin 2)).id})
+          = (⟨0, 1, 0, 5⟩ : Contract (Fin 2) (Fin 2)).amount ∧
+        EventEconomy.payable [(⟨0, 1, 0, 5⟩ : Contract (Fin 2) (Fin 2))] [(⟨0, 0, 1⟩ : Event (Fin 2)), (⟨0, 0, 1⟩ : Event (Fin 2))] {(⟨0, 0, 1⟩ : Event (Fin 2)).id}
+          = 2 * (⟨0, 1, 0, 5⟩ : Contract (Fin 2) (Fin 2)).amount ∧
+        ¬ EventHistory.WF [(⟨0, 0, 1⟩ : Event (Fin 2)), (⟨0, 0, 1⟩ : Event (Fin 2))]) := by
+  refine ⟨by decide, fun h => ?_⟩
+  have h1 := h.1
+  simp [triggered, Fires, RightsObligations.total] at h1
+
 end ComputeEventRevenueLedger
 
 #print axioms ComputeEventRevenueLedger.ledger_decomposition
@@ -578,3 +611,5 @@ end ComputeEventRevenueLedger
 #print axioms ComputeEventRevenueLedger.recognition_monotone_ledger
 #print axioms ComputeEventRevenueLedger.ledger_not_cash
 #print axioms ComputeEventRevenueLedger.duplicate_event_double_counts
+#print axioms ComputeEventRevenueLedger.duplicate_event_double_counts_witness
+#print axioms ComputeEventRevenueLedger.duplicate_event_double_counts_NEGATIVE_dropping_hkind

@@ -84,6 +84,13 @@ supplied paths, so those citations are deferred.
   than wealth in hand. Any equilibrium claim imposing Euler equality on a
   constrained household is invalid.
 
+* `kkt_of_supplied_clearing_witness`: the headline applied by name at
+  one household, wealth and income `1`, discount `1 / 2`, zero saving;
+  clearing stays a named supplied hypothesis, joint inhabitation is
+  not claimed. `kkt_of_supplied_clearing_NEGATIVE_dropping_hkkt_euler`
+  (NEGATIVE): discount `2`, dropping only the Euler leg of `hkkt`; the
+  wedge is negative and the conclusion fails.
+
 **Built on.** Stage 907 (`ConstrainedEuler.cons`, `kkt_bound`,
 `hand_to_mouth_optimal`), Stage 1128 (`HandToMouth.hand_to_mouth_optimal`),
 Stage 1174 (`JointClearing`), Stage 1173 (`Funding`, `no_external_funds`, via
@@ -333,6 +340,115 @@ theorem unconstrained_euler_false (β R W y c₀ c₁ a : ℝ)
   have hc1 : y ≤ c₁ := by nlinarith [mul_nonneg hR.le ha]
   nlinarith [mul_le_mul_of_nonneg_left hc0 (mul_pos hβ hR).le]
 
+
+/-- **Conditional witness for `kkt_of_supplied_clearing`.** One
+household with wealth `1`, constant income `1`, gross return `1`,
+discount `1 / 2` and the zero saving plan, so consumption is `1` at
+every date and the KKT conditions hold. The Stage 1174 clearing tuple
+stays a named supplied hypothesis `hclear`: this application does not
+derive clearing, does not claim joint inhabitation, and does not link
+household plans to clearing aggregates; that link remains OPEN. The
+headline is applied by name at these explicit parameters. -/
+theorem kkt_of_supplied_clearing_witness
+    (hclear : JointGoodsLabourComputeClearing.JointClearing 1 (1 / 4) (1 / 2) 1 1 1 (1 / 4) (1 / 4) (1 / 2) (1 / 4) (1 / 4) (1 / 2) (fun _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))) :
+    JointGoodsLabourComputeClearing.JointClearing 1 (1 / 4) (1 / 2) 1 1 1 (1 / 4) (1 / 4) (1 / 2) (1 / 4) (1 / 4) (1 / 2) (fun _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) ∧
+      (∀ i, ∀ dev : ℕ → ℝ, (∀ t, 0 ≤ dev t) →
+        (∀ t, 0 < ConstrainedEuler.cons 1 ((fun _ : Fin 1 => (1 : ℝ)) i) ((fun _ : Fin 1 => fun _ : ℕ => (1 : ℝ)) i) dev t) →
+        ∀ T : ℕ,
+        ∑ t ∈ range (T + 1),
+            (1 / 2) ^ t * Real.log
+              (ConstrainedEuler.cons 1 ((fun _ : Fin 1 => (1 : ℝ)) i) ((fun _ : Fin 1 => fun _ : ℕ => (1 : ℝ)) i) dev t) ≤
+          ∑ t ∈ range (T + 1),
+              (1 / 2) ^ t * Real.log (ConstrainedEuler.cons 1 ((fun _ : Fin 1 => (1 : ℝ)) i) ((fun _ : Fin 1 => fun _ : ℕ => (1 : ℝ)) i) ((fun _ : Fin 1 => fun _ : ℕ => (0 : ℝ)) i) t)
+            + (1 / 2) ^ T * (fun _ : Fin 1 => fun _ : ℕ => (0 : ℝ)) i T / ConstrainedEuler.cons 1 ((fun _ : Fin 1 => (1 : ℝ)) i) ((fun _ : Fin 1 => fun _ : ℕ => (1 : ℝ)) i) ((fun _ : Fin 1 => fun _ : ℕ => (0 : ℝ)) i) T) ∧
+      (∀ i t, 0 ≤ wedge (1 / 2) 1 (ConstrainedEuler.cons 1 ((fun _ : Fin 1 => (1 : ℝ)) i) ((fun _ : Fin 1 => fun _ : ℕ => (1 : ℝ)) i) ((fun _ : Fin 1 => fun _ : ℕ => (0 : ℝ)) i) t)
+          (ConstrainedEuler.cons 1 ((fun _ : Fin 1 => (1 : ℝ)) i) ((fun _ : Fin 1 => fun _ : ℕ => (1 : ℝ)) i) ((fun _ : Fin 1 => fun _ : ℕ => (0 : ℝ)) i) (t + 1)) ∧
+        (fun _ : Fin 1 => fun _ : ℕ => (0 : ℝ)) i t * wedge (1 / 2) 1 (ConstrainedEuler.cons 1 ((fun _ : Fin 1 => (1 : ℝ)) i) ((fun _ : Fin 1 => fun _ : ℕ => (1 : ℝ)) i) ((fun _ : Fin 1 => fun _ : ℕ => (0 : ℝ)) i) t)
+          (ConstrainedEuler.cons 1 ((fun _ : Fin 1 => (1 : ℝ)) i) ((fun _ : Fin 1 => fun _ : ℕ => (1 : ℝ)) i) ((fun _ : Fin 1 => fun _ : ℕ => (0 : ℝ)) i) (t + 1)) = 0) := by
+  have hc : ∀ t, ConstrainedEuler.cons 1 1 (fun _ : ℕ => (1 : ℝ))
+      (fun _ : ℕ => (0 : ℝ)) t = 1 := by
+    intro t
+    cases t with
+    | zero => rw [ConstrainedEuler.cons_zero]; norm_num
+    | succ t => rw [ConstrainedEuler.cons_succ]; norm_num
+  exact kkt_of_supplied_clearing (H := Fin 1) (κ := Fin 1) (J := Fin 1)
+    1 (1 / 4) (1 / 2) 1 1 1 (1 / 4) (1 / 4) (1 / 2) (1 / 4) (1 / 4)
+    (1 / 2) (fun _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+    hclear (1 / 2) 1 (by norm_num) (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => fun _ : ℕ => (1 : ℝ)) (fun _ : Fin 1 => fun _ : ℕ => (0 : ℝ))
+    (fun _i => ⟨fun t => le_refl 0,
+      fun t => by
+        show 0 < ConstrainedEuler.cons 1 1 (fun _ : ℕ => (1 : ℝ))
+          (fun _ : ℕ => (0 : ℝ)) t
+        rw [hc t]; norm_num,
+      fun t => by
+        show (1 / 2) * 1 / ConstrainedEuler.cons 1 1
+            (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (0 : ℝ)) (t + 1)
+          ≤ 1 / ConstrainedEuler.cons 1 1 (fun _ : ℕ => (1 : ℝ))
+              (fun _ : ℕ => (0 : ℝ)) t
+        rw [hc (t + 1), hc t]; norm_num,
+      fun t ht => absurd ht (lt_irrefl (0 : ℝ))⟩)
+
+/-- **NEGATIVE: `kkt_of_supplied_clearing` needs the Euler leg of
+`hkkt`.** The same supplied clearing hypothesis, household, wealth,
+income, return and zero saving plan as
+`kkt_of_supplied_clearing_witness`, with discount raised to `2`:
+non-negative saving, positive consumption and complementary slackness
+where saving is positive all still hold, and only the Euler-inequality
+leg of `hkkt` fails, since `2 * 1 / 1` is not at most `1 / 1`. The
+headline conclusion then fails: the wedge at date `0` is `1 - 2 < 0`.
+Clearing remains supplied, not derived; joint inhabitation is not
+claimed. -/
+theorem kkt_of_supplied_clearing_NEGATIVE_dropping_hkkt_euler
+    (_hclear : JointGoodsLabourComputeClearing.JointClearing 1 (1 / 4) (1 / 2) 1 1 1 (1 / 4) (1 / 4) (1 / 2) (1 / 4) (1 / 4) (1 / 2) (fun _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))) :
+    (∀ i, (∀ t, 0 ≤ (fun _ : Fin 1 => fun _ : ℕ => (0 : ℝ)) i t) ∧ (∀ t, 0 < ConstrainedEuler.cons 1 ((fun _ : Fin 1 => (1 : ℝ)) i) ((fun _ : Fin 1 => fun _ : ℕ => (1 : ℝ)) i) ((fun _ : Fin 1 => fun _ : ℕ => (0 : ℝ)) i) t) ∧
+      (∀ t, 0 < (fun _ : Fin 1 => fun _ : ℕ => (0 : ℝ)) i t →
+        2 * 1 / ConstrainedEuler.cons 1 ((fun _ : Fin 1 => (1 : ℝ)) i) ((fun _ : Fin 1 => fun _ : ℕ => (1 : ℝ)) i) ((fun _ : Fin 1 => fun _ : ℕ => (0 : ℝ)) i) (t + 1) = 1 / ConstrainedEuler.cons 1 ((fun _ : Fin 1 => (1 : ℝ)) i) ((fun _ : Fin 1 => fun _ : ℕ => (1 : ℝ)) i) ((fun _ : Fin 1 => fun _ : ℕ => (0 : ℝ)) i) t)) ∧
+      ¬ (∀ i t, 2 * 1 / ConstrainedEuler.cons 1 ((fun _ : Fin 1 => (1 : ℝ)) i) ((fun _ : Fin 1 => fun _ : ℕ => (1 : ℝ)) i) ((fun _ : Fin 1 => fun _ : ℕ => (0 : ℝ)) i) (t + 1) ≤ 1 / ConstrainedEuler.cons 1 ((fun _ : Fin 1 => (1 : ℝ)) i) ((fun _ : Fin 1 => fun _ : ℕ => (1 : ℝ)) i) ((fun _ : Fin 1 => fun _ : ℕ => (0 : ℝ)) i) t) ∧
+      ¬ (JointGoodsLabourComputeClearing.JointClearing 1 (1 / 4) (1 / 2) 1 1 1 (1 / 4) (1 / 4) (1 / 2) (1 / 4) (1 / 4) (1 / 2) (fun _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) ∧
+      (∀ i, ∀ dev : ℕ → ℝ, (∀ t, 0 ≤ dev t) →
+        (∀ t, 0 < ConstrainedEuler.cons 1 ((fun _ : Fin 1 => (1 : ℝ)) i) ((fun _ : Fin 1 => fun _ : ℕ => (1 : ℝ)) i) dev t) →
+        ∀ T : ℕ,
+        ∑ t ∈ range (T + 1),
+            2 ^ t * Real.log
+              (ConstrainedEuler.cons 1 ((fun _ : Fin 1 => (1 : ℝ)) i) ((fun _ : Fin 1 => fun _ : ℕ => (1 : ℝ)) i) dev t) ≤
+          ∑ t ∈ range (T + 1),
+              2 ^ t * Real.log (ConstrainedEuler.cons 1 ((fun _ : Fin 1 => (1 : ℝ)) i) ((fun _ : Fin 1 => fun _ : ℕ => (1 : ℝ)) i) ((fun _ : Fin 1 => fun _ : ℕ => (0 : ℝ)) i) t)
+            + 2 ^ T * (fun _ : Fin 1 => fun _ : ℕ => (0 : ℝ)) i T / ConstrainedEuler.cons 1 ((fun _ : Fin 1 => (1 : ℝ)) i) ((fun _ : Fin 1 => fun _ : ℕ => (1 : ℝ)) i) ((fun _ : Fin 1 => fun _ : ℕ => (0 : ℝ)) i) T) ∧
+      (∀ i t, 0 ≤ wedge 2 1 (ConstrainedEuler.cons 1 ((fun _ : Fin 1 => (1 : ℝ)) i) ((fun _ : Fin 1 => fun _ : ℕ => (1 : ℝ)) i) ((fun _ : Fin 1 => fun _ : ℕ => (0 : ℝ)) i) t)
+          (ConstrainedEuler.cons 1 ((fun _ : Fin 1 => (1 : ℝ)) i) ((fun _ : Fin 1 => fun _ : ℕ => (1 : ℝ)) i) ((fun _ : Fin 1 => fun _ : ℕ => (0 : ℝ)) i) (t + 1)) ∧
+        (fun _ : Fin 1 => fun _ : ℕ => (0 : ℝ)) i t * wedge 2 1 (ConstrainedEuler.cons 1 ((fun _ : Fin 1 => (1 : ℝ)) i) ((fun _ : Fin 1 => fun _ : ℕ => (1 : ℝ)) i) ((fun _ : Fin 1 => fun _ : ℕ => (0 : ℝ)) i) t)
+          (ConstrainedEuler.cons 1 ((fun _ : Fin 1 => (1 : ℝ)) i) ((fun _ : Fin 1 => fun _ : ℕ => (1 : ℝ)) i) ((fun _ : Fin 1 => fun _ : ℕ => (0 : ℝ)) i) (t + 1)) = 0)) := by
+  have hc : ∀ t, ConstrainedEuler.cons 1 1 (fun _ : ℕ => (1 : ℝ))
+      (fun _ : ℕ => (0 : ℝ)) t = 1 := by
+    intro t
+    cases t with
+    | zero => rw [ConstrainedEuler.cons_zero]; norm_num
+    | succ t => rw [ConstrainedEuler.cons_succ]; norm_num
+  refine ⟨fun _i => ⟨fun t => le_refl 0,
+      fun t => by
+        show 0 < ConstrainedEuler.cons 1 1 (fun _ : ℕ => (1 : ℝ))
+          (fun _ : ℕ => (0 : ℝ)) t
+        rw [hc t]; norm_num,
+      fun t ht => absurd ht (lt_irrefl (0 : ℝ))⟩, ?_, ?_⟩
+  · intro h
+    have h01 := h 0 0
+    change 2 * 1 / ConstrainedEuler.cons 1 1 (fun _ : ℕ => (1 : ℝ))
+        (fun _ : ℕ => (0 : ℝ)) (0 + 1)
+      ≤ 1 / ConstrainedEuler.cons 1 1 (fun _ : ℕ => (1 : ℝ))
+          (fun _ : ℕ => (0 : ℝ)) 0 at h01
+    rw [hc (0 + 1), hc 0] at h01
+    norm_num at h01
+  · intro h
+    have hw := (h.2.2 0 0).1
+    change 0 ≤ wedge 2 1
+      (ConstrainedEuler.cons 1 1 (fun _ : ℕ => (1 : ℝ))
+        (fun _ : ℕ => (0 : ℝ)) 0)
+      (ConstrainedEuler.cons 1 1 (fun _ : ℕ => (1 : ℝ))
+        (fun _ : ℕ => (0 : ℝ)) (0 + 1)) at hw
+    rw [hc 0, hc (0 + 1)] at hw
+    unfold wedge at hw
+    norm_num at hw
+
 end NoBorrowingComputeEquilibrium
 
 #print axioms NoBorrowingComputeEquilibrium.wedge
@@ -344,3 +460,5 @@ end NoBorrowingComputeEquilibrium
 #print axioms NoBorrowingComputeEquilibrium.no_debt_needed
 #print axioms NoBorrowingComputeEquilibrium.relaxation_limit
 #print axioms NoBorrowingComputeEquilibrium.unconstrained_euler_false
+#print axioms NoBorrowingComputeEquilibrium.kkt_of_supplied_clearing_witness
+#print axioms NoBorrowingComputeEquilibrium.kkt_of_supplied_clearing_NEGATIVE_dropping_hkkt_euler

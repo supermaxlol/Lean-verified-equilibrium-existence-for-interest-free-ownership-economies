@@ -1067,6 +1067,29 @@ theorem non_lipschitz_no_concave_decomp {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε < 
     rw [div_le_iff₀ (by positivity)] at hle
     linarith
 
+/-- Witness (Stage 849): `non_lipschitz_no_concave_decomp` applied by name at
+`ε = 1 / 4`, exporting the full conclusion: `zWave` is continuous, Walrasian
+and bounded by `2` on the `1 / 4`-interior of the price cap, yet admits no
+finite concave decomposition. (The NEGATIVE content of this stage is the
+headline theorem itself, already in this file.) -/
+theorem non_lipschitz_no_concave_decomp_witness :
+    let P : Set (Fin 2 → ℝ) := {p | p ∈ (Cap : Set (Fin 2 → ℝ)) ∧ ∀ s, (1 / 4 : ℝ) ≤ p s}
+    ContinuousOn zWave P ∧
+    (∀ p ∈ P, dot p (zWave p) = 0) ∧
+    (∀ p ∈ P, ∀ s, |zWave p s| ≤ 2) ∧
+    ¬∃ (K : Type) (_ : Fintype K) (X : K → Set (Fin 2 → ℝ)) (U : K → (Fin 2 → ℝ) → ℝ)
+        (x : K → (Fin 2 → ℝ) → Fin 2 → ℝ) (M : K → ℝ),
+      (∀ k, Convex ℝ (X k)) ∧
+      (∀ k, ConcaveOn ℝ (X k) (U k)) ∧
+      (∀ k, ∀ p ∈ P, x k p ∈ X k) ∧
+      (∀ k, ∀ p ∈ P, dot p (x k p) = 0) ∧
+      (∀ k, ∀ p ∈ P, ∀ s, |x k p s| ≤ M k) ∧
+      (∀ k, ∀ p ∈ P, ∀ y ∈ X k, dot p y ≤ 0 → U k y ≤ U k (x k p)) ∧
+      (∀ k, ∀ p ∈ P, ∃ u₁ ∈ X k, 0 < dot p u₁ ∧ U k (x k p) < U k u₁) ∧
+      (∀ k, ∀ p ∈ P, ∃ z₀ ∈ X k, dot p z₀ < 0) ∧
+      (∀ p ∈ P, ∀ s, zWave p s = ∑ k, x k p s) :=
+  non_lipschitz_no_concave_decomp (ε := (1 / 4 : ℝ)) (by norm_num) (by norm_num)
+
 end ConcaveSMDImpossibility
 
 #print axioms ConcaveSMDImpossibility.concave_multiplier
@@ -1075,3 +1098,4 @@ end ConcaveSMDImpossibility
 #print axioms ConcaveSMDImpossibility.two_good_midpoint_neg
 #print axioms ConcaveSMDImpossibility.wave_grid_sum
 #print axioms ConcaveSMDImpossibility.non_lipschitz_no_concave_decomp
+#print axioms ConcaveSMDImpossibility.non_lipschitz_no_concave_decomp_witness

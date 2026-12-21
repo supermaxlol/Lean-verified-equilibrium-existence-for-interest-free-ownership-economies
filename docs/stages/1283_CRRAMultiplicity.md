@@ -84,3 +84,18 @@ New first leg: exhibit curvature equals witness curvature `2`. Taste differs, `1
 New first leg also exports Walras gap at every zero. Goods excess is `p / 2` and positive.
 Zeros leg is unchanged in second position. Downstream projection `.2` still gives zeros.
 General equilibrium multiplicity stays OPEN. Zeros are not equilibria.
+
+## Backfill check
+
+Witness pair check: `multiplicity_witness` already applies
+the headline `multiplicity_exhibit` by name, so no new
+witness was added. The existing NEGATIVEs did not drop a
+single named hypothesis with the remaining hypothesis
+checked on the same exhibit. New
+`zero_necessary_same_model` drops only `h` of `walras_gap`
+at `p = 1`: `hp` holds, `exhibitExcess 1` is negative and
+not zero, and goods excess is `3 / 4`, not `p / 2 = 1 / 2`.
+Qualified `#print axioms` on the new theorem; 13
+declarations. Status remains PARTIAL for the scalar exhibit
+class; general-equilibrium price multiplicity stays OPEN
+and the zeros are not equilibria.

@@ -108,6 +108,59 @@ theorem formation_dispute [Nonempty I] {Av : (J → ℝ) → Finset J} (hAv : �
   obtain ⟨h1, -, h3, -⟩ := formed_dispute hAv P hr hg ev Pl E he s hL hτ0 hτ1 hX hm cert ξ σ
   exact ⟨q, a, he, h1, h3⟩
 
+/-! ### Concrete witness and NEGATIVE (backfill) -/
+
+/-- Concrete plan: capacity `10`, physical cost, buffer and outside option each `1`. -/
+def witnessPlan793 : Plan :=
+  ⟨(10 : ℕ), (1 : ℝ), (1 : ℝ), (1 : ℝ), by norm_num, by norm_num, by norm_num, by norm_num,
+    by norm_num⟩
+
+/-- Concrete one-buyer, one-state economy with income and output each `1`. -/
+def witnessEconomy793 : Economy (Fin 1) (Fin 1) where
+  buyers := fun _ : Fin 1 =>
+    ⟨(1 : ℝ), (1 : ℝ), fun _ : Fin 1 => (1 : ℝ), fun _ : Fin 1 => (1 : ℝ),
+      fun _ : Fin 1 => (1 : ℝ), fun _ : Fin 1 => (1 : ℝ), by norm_num, by norm_num,
+      fun _ : Fin 1 => by norm_num, fun _ : Fin 1 => by norm_num,
+      fun _ : Fin 1 => by norm_num, fun _ : Fin 1 => by norm_num⟩
+  output := fun _ : Fin 1 => (1 : ℝ)
+  output_nonneg := fun _ : Fin 1 => by norm_num
+  commonOutput := fun (_ : Fin 1) (_ : Fin 1) => rfl
+
+/-- Witness: `empty_ok` and the admissibility component of the headline `formed_dispute` applied
+by name to the concrete plan and economy, loss `2`, seed contribution `1 / 2`. The cycle system
+(`Av`, `P`, `r`, `g`, `ev`, `cert`, `ξ`, `σ`) and the formation equilibrium are supplied as the
+named hypotheses, as in `formed_dispute` itself. -/
+theorem witness_793 {Av : (Fin 1 → ℝ) → Finset (Fin 1)}
+    (hAv : ∀ X : Fin 1 → ℝ, (Av X).Nonempty)
+    (P : ∀ X : Fin 1 → ℝ, Fin 1 → (Fin 1 → ℝ) → RSetup (Fin 1) (Av X) (Fin 1))
+    {r : Rules (Fin 1) (Fin 1) (Fin 1) (Fin 1)} (hr : Ok r)
+    {g : FSt (Fin 1) (Fin 1) → Fin 1 → Fin 1 → ℝ}
+    (hg : ∀ (p : FSt (Fin 1) (Fin 1)) (ξ : Fin 1) (j : Fin 1), 0 ≤ g p ξ j)
+    (ev : Fin 1 → Ev (Fin 1)) (q : ℝ) (a : Fin 1 → ℝ)
+    (he : Equilibrium witnessPlan793 witnessEconomy793 q a)
+    (cert : CSt (Fin 1) (Fin 1) → Fin 1 → Fin 1 → Prop) (ξ : ℕ → Fin 1) (σ : ℕ → Fin 1) :
+    COk1 (empty (0 : Fin 1)) ∧
+      ∀ t : ℕ, COk (GatedPath.gpath (CStep Av P r g ev) cert
+        (start witnessPlan793 witnessEconomy793 a (0 : Fin 1) (2 : ℝ) (1 / 2 : ℝ)
+          (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))) ξ σ t) :=
+  ⟨empty_ok (0 : Fin 1),
+    (formed_dispute hAv P hr hg ev witnessPlan793 witnessEconomy793 he (0 : Fin 1)
+      (by norm_num [supply, witnessPlan793, witnessEconomy793]) (by norm_num) (by norm_num)
+      (fun _ : Fin 1 => by norm_num) (fun _ : Fin 1 => by norm_num) cert ξ σ).1⟩
+
+/-- NEGATIVE: same plan, economy, equilibrium hypothesis and loss `2`, seed contribution `0`,
+dropping `formed_dispute`'s named hypothesis `hτ0 : 0 < τ0`. The buffer is exhausted
+(`max (1 - 2) 0 = 0`), so the seeded fund is `0` and the formed start is not admissible. -/
+theorem negative_793_drop_seed_contribution_pos (q : ℝ) (a : Fin 1 → ℝ)
+    (_he : Equilibrium witnessPlan793 witnessEconomy793 q a) :
+    ¬ COk (start witnessPlan793 witnessEconomy793 a (0 : Fin 1) (2 : ℝ) (0 : ℝ)
+        (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))) := by
+  intro h
+  have hfund := h.1.2
+  norm_num [start, seed, witnessPlan793] at hfund
+
+#print axioms FormedDispute.witness_793
+#print axioms FormedDispute.negative_793_drop_seed_contribution_pos
 #print axioms FormedDispute.empty_ok
 #print axioms FormedDispute.start_ok
 #print axioms FormedDispute.formed_dispute

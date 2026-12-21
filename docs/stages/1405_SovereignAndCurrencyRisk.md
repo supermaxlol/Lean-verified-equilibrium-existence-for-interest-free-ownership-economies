@@ -147,7 +147,7 @@ citations (`FinancingClaims.par_trilemma` implicit ι,
 implicits, `ImportedCapital` implicits); import weight of
 `FinancingClaims` and `ReserveChoice`; `noncomputable
 section` placement.
-Audit: 930 lines, 30 declarations, 30 qualified
+Audit: 951 lines, 31 declarations, 31 qualified
 `#print axioms` in declaration order, fields one per line,
 clean token audit (no sorry/admit, no lambda, no tool
 mentions).
@@ -161,3 +161,26 @@ mentions).
   count as this witness.
 - Label stays PARTIAL. OPEN gaps stay as stated above.
 Composition OPEN: `cited_risk_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.
+
+## Backfill check (witness/NEGATIVE pair)
+
+- Pair already present, no formal edit this round: `witness_concrete`
+  plus `headline_witness`, which applies `sovereign_and_currency_risk`
+  by name at `witnessSystem` — precisely, its blocked-share leg
+  (`.2.2.1`): `0 < transferRequestedForeign` and `blockedShare < 1`
+  are the stated conjuncts, and the last leg is that leg's positive
+  net-transfer conclusion. The headline has no single top-level
+  hypothesis list; its other conditional legs (liabilities above
+  assets, stressed-rate burden, deficit within reserve, haircut,
+  assets below claim) are not separately discharged inside
+  `headline_witness`, so "every headline hypothesis" above is read
+  as the blocked-share leg only. Four NEGATIVEs present:
+  `default_shortfall_NEGATIVE`, `transfer_blocked_NEGATIVE`,
+  `depreciation_mismatch_NEGATIVE`, `reserve_and_rollover_NEGATIVE`.
+- Label stays PARTIAL, not upgraded. Supplied claim/asset/share/rate
+  numbers are concrete arithmetic, not measured sovereign or
+  currency evidence.
+- Audit count corrected above to the current formal file
+  (951 lines, 31 declarations, 31 qualified `#print axioms`).
+- Not compiled in this round: no local compile was run; compile/CI
+  verdict remains with the integration build and axiom harvest.

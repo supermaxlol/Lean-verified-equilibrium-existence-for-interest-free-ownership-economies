@@ -219,9 +219,129 @@ theorem euler (α A δ β K0 : ℝ) (T : ℕ) (u u' : ℝ → ℝ) (hα : 0 ≤ 
   · exact absurd h hb
   · linarith
 
+/-- Concrete witness for `euler`, applied by name at `α = 0`, `A = 1`,
+`δ = 1 / 2`, `β = 2`, `K0 = 2`, horizon `T = 2`, utility `u = id` with
+`u' = fun _ => 1`, plan `![2, 1, 0]` and dates `s = 0`, `s' = 1`.
+Resources are `f(K) = 1 + K / 2`, so the value of a plan `m` from
+`K0 = 2` is `4 - 2 * m 2` and `![2, 1, 0]` is optimal; it is interior
+at date `1` since `0 < 1 < f(2) = 2` and `0 < f(1) = 3 / 2`. The Euler
+equation `1 = 2 * 1 * R(1)` holds. -/
+theorem euler_witness : (1 : ℝ) = 2 * 1 * rgross 0 1 (1 / 2) ((![2, 1, 0] : Fin 3 → ℝ) 1) := by
+  have hfK : ∀ x : ℝ, fK 0 1 (1 / 2) x = 1 + x / 2 := by
+    intro x
+    unfold fK
+    rw [Real.rpow_zero]
+    ring
+  have hv : ∀ m : Fin 3 → ℝ, value 0 1 (1 / 2) 2 id 2 m =
+      (1 + m 0 / 2 - m 1) + 2 * (1 + m 1 / 2 - m 2) := by
+    intro m
+    unfold value
+    rw [Fin.sum_univ_two]
+    show (2 : ℝ) ^ ((0 : Fin 2) : ℕ) * id (fK 0 1 (1 / 2) (m 0) - m 1) +
+        (2 : ℝ) ^ ((1 : Fin 2) : ℕ) * id (fK 0 1 (1 / 2) (m 1) - m 2) = _
+    rw [hfK (m 0), hfK (m 1)]
+    simp only [id_eq, Fin.val_zero, Fin.val_one, pow_zero, pow_one, one_mul]
+  have hk : ![2, 1, 0] ∈ feasible 0 1 (1 / 2) 2 2 := by
+    refine (mem_feasible 0 1 (1 / 2) 2 2 _).2 ⟨by norm_num, fun t => ?_⟩
+    fin_cases t
+    · norm_num [hfK]
+    · norm_num [hfK]
+  have hopt : ∀ k' ∈ feasible 0 1 (1 / 2) 2 2,
+      value 0 1 (1 / 2) 2 id 2 k' ≤ value 0 1 (1 / 2) 2 id 2 ![2, 1, 0] := by
+    intro k' hk'
+    obtain ⟨hk0, hkt⟩ := (mem_feasible 0 1 (1 / 2) 2 2 k').1 hk'
+    have h2 : 0 ≤ k' 2 := (hkt 1).1
+    have e0 : (![2, 1, 0] : Fin 3 → ℝ) (0 : Fin 3) = 2 := by norm_num
+    have e1 : (![2, 1, 0] : Fin 3 → ℝ) (1 : Fin 3) = 1 := by norm_num
+    have e2 : (![2, 1, 0] : Fin 3 → ℝ) (2 : Fin 3) = 0 := by norm_num
+    rw [hv k', hv ![2, 1, 0], hk0, e0, e1, e2]
+    linarith [h2]
+  have hpos : 0 < (![2, 1, 0] : Fin 3 → ℝ) (0 : Fin 2).succ := by norm_num
+  have hlt : ![2, 1, 0] (0 : Fin 2).succ <
+      fK 0 1 (1 / 2) (![2, 1, 0] (0 : Fin 2).castSucc) := by norm_num [hfK]
+  have hslack : ![2, 1, 0] (1 : Fin 2).succ <
+      fK 0 1 (1 / 2) (![2, 1, 0] (0 : Fin 2).succ) := by norm_num [hfK]
+  have hu1 : HasDerivAt id
+      ((fun _ : ℝ => 1) (fK 0 1 (1 / 2) (![2, 1, 0] (0 : Fin 2).castSucc) -
+        ![2, 1, 0] (0 : Fin 2).succ))
+      (fK 0 1 (1 / 2) (![2, 1, 0] (0 : Fin 2).castSucc) -
+        ![2, 1, 0] (0 : Fin 2).succ) :=
+    hasDerivAt_id' _
+  have hu2 : HasDerivAt id
+      ((fun _ : ℝ => 1) (fK 0 1 (1 / 2) (![2, 1, 0] (1 : Fin 2).castSucc) -
+        ![2, 1, 0] (1 : Fin 2).succ))
+      (fK 0 1 (1 / 2) (![2, 1, 0] (1 : Fin 2).castSucc) -
+        ![2, 1, 0] (1 : Fin 2).succ) :=
+    hasDerivAt_id' _
+  exact euler 0 1 (1 / 2) 2 2 2 id (fun _ : ℝ => 1) (by norm_num)
+    (by norm_num) ![2, 1, 0] hk hopt 0 1 rfl hpos hlt hslack hu1 hu2
+
+/-- NEGATIVE for `euler`, dropping the single named hypothesis `hlt`
+(`k_{s+1} < f(k_s)`, interiority at the earlier date) in the same
+production and utility model `α = 0`, `A = 1`, `δ = 1 / 2`, `K0 = 2`,
+`T = 2`, `u = id`, `u' = fun _ => 1`, `s = 0`, `s' = 1`, but with
+`β = 4` and the corner plan `![2, 2, 0]`. That plan is feasible and
+optimal, since the value of a plan `m` from `K0 = 2` is
+`6 + m 1 - 4 * m 2` with `m 1 ≤ f(2) = 2` and `m 2 ≥ 0`; it satisfies
+`hpos` and `hslack`, and `α ≥ 0`, `β > 0` and both derivative
+hypotheses hold as in `euler_witness`. But `hlt` fails, since
+`k_1 = 2 = f(k_0)`, and the Euler conclusion fails:
+`1 ≠ 4 * 1 * R(2) = 2`. -/
+theorem euler_NEGATIVE :
+    ![2, 2, 0] ∈ feasible 0 1 (1 / 2) 2 2 ∧
+    (∀ k' ∈ feasible 0 1 (1 / 2) 2 2,
+      value 0 1 (1 / 2) 4 id 2 k' ≤ value 0 1 (1 / 2) 4 id 2 ![2, 2, 0]) ∧
+    0 < (![2, 2, 0] : Fin 3 → ℝ) (0 : Fin 2).succ ∧
+    ![2, 2, 0] (1 : Fin 2).succ <
+      fK 0 1 (1 / 2) (![2, 2, 0] (0 : Fin 2).succ) ∧
+    ¬ ![2, 2, 0] (0 : Fin 2).succ <
+      fK 0 1 (1 / 2) (![2, 2, 0] (0 : Fin 2).castSucc) ∧
+    ¬ ((1 : ℝ) = 4 * 1 * rgross 0 1 (1 / 2) ((![2, 2, 0] : Fin 3 → ℝ) 1)) := by
+  have hfK : ∀ x : ℝ, fK 0 1 (1 / 2) x = 1 + x / 2 := by
+    intro x
+    unfold fK
+    rw [Real.rpow_zero]
+    ring
+  have hv : ∀ m : Fin 3 → ℝ, value 0 1 (1 / 2) 4 id 2 m =
+      (1 + m 0 / 2 - m 1) + 4 * (1 + m 1 / 2 - m 2) := by
+    intro m
+    unfold value
+    rw [Fin.sum_univ_two]
+    show (4 : ℝ) ^ ((0 : Fin 2) : ℕ) * id (fK 0 1 (1 / 2) (m 0) - m 1) +
+        (4 : ℝ) ^ ((1 : Fin 2) : ℕ) * id (fK 0 1 (1 / 2) (m 1) - m 2) = _
+    rw [hfK (m 0), hfK (m 1)]
+    simp only [id_eq, Fin.val_zero, Fin.val_one, pow_zero, pow_one, one_mul]
+  have hk : ![2, 2, 0] ∈ feasible 0 1 (1 / 2) 2 2 := by
+    refine (mem_feasible 0 1 (1 / 2) 2 2 _).2 ⟨by norm_num, fun t => ?_⟩
+    fin_cases t
+    · norm_num [hfK]
+    · norm_num [hfK]
+  have hopt : ∀ k' ∈ feasible 0 1 (1 / 2) 2 2,
+      value 0 1 (1 / 2) 4 id 2 k' ≤ value 0 1 (1 / 2) 4 id 2 ![2, 2, 0] := by
+    intro k' hk'
+    obtain ⟨hk0, hkt⟩ := (mem_feasible 0 1 (1 / 2) 2 2 k').1 hk'
+    have hb1 : k' 1 ≤ fK 0 1 (1 / 2) (k' 0) := (hkt 0).2
+    rw [hk0, hfK] at hb1
+    have h2 : 0 ≤ k' 2 := (hkt 1).1
+    have e0 : (![2, 2, 0] : Fin 3 → ℝ) (0 : Fin 3) = 2 := by norm_num
+    have e1 : (![2, 2, 0] : Fin 3 → ℝ) (1 : Fin 3) = 2 := by norm_num
+    have e2 : (![2, 2, 0] : Fin 3 → ℝ) (2 : Fin 3) = 0 := by norm_num
+    rw [hv k', hv ![2, 2, 0], hk0, e0, e1, e2]
+    linarith [hb1, h2]
+  have hrg : rgross 0 1 (1 / 2) ((![2, 2, 0] : Fin 3 → ℝ) 1) = 1 / 2 := by
+    have e1 : (![2, 2, 0] : Fin 3 → ℝ) (1 : Fin 3) = 2 := by norm_num
+    rw [e1]
+    unfold rgross mpk
+    norm_num
+  refine ⟨hk, hopt, by norm_num, by norm_num [hfK], by norm_num [hfK], ?_⟩
+  rw [hrg]
+  norm_num
+
 end RamseyEuler
 
 #print axioms RamseyEuler.fK_hasDerivAt
 #print axioms RamseyEuler.value_update
 #print axioms RamseyEuler.update_feasible
 #print axioms RamseyEuler.euler
+#print axioms RamseyEuler.euler_witness
+#print axioms RamseyEuler.euler_NEGATIVE

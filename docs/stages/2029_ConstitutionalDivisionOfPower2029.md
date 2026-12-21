@@ -99,3 +99,29 @@ not a tagged release.
 ## Rewire correction (2026-12-19, 7.8 IX→VIII)
 
 Supersedes every drafting-time statement above that a predecessor capstone was not-yet-built, absent, undrafted or not imported, and every interface/rewire-owed statement for this wave. `CollectiveBargainingAndWorkerPower2025` imports `PowerDistributionViabilityCapstone2024`; `PriorCountervailingInterface` is deleted and the 2024 headline composed in the 2025 headline and restated as Stage 2032's final conjunct. Waves VI/VII arrive transitively through 2024; the 2032 conditional theorem keeps transitive composition through 2024, not direct 2007/2014 concentration composition (shehzad decision). Bridge witness/NEGATIVE/hollow and qualified axiom audits at 2025. PARTIAL, counts 0/2/10. Fields 5/8/11/13/15/18 of the 18-field specification are updated by this correction: composition is now by the named real capstone headlines, translation loss is as stated here, and changed statements are exactly the rewire legs named here. No label upgrade. Merged to main; not a tagged release.
+
+## Hollow-headline true generalisation (2026-12-20)
+
+Label unchanged PARTIAL. New general headline
+`constitutionalDivisionOfPower2029_PARTIAL`: for any
+governance, matrix, dependence channels, assent list, extra
+assenting institution, archive pair and amendment proposal,
+under named conditions — formal separation (`hformal`),
+substantive verifier/registry independence (`hindep`), veto
+assent given (`hveto`), checks and balances (`hchecks`), valid
+amendment procedure (`hamend`) — power is divided and stays
+divided under the extra assent (Stage 1991
+`decisionPasses_mono` composed), the pair is nominally
+separated (Stage 1990 `substantive_imp_nominal` composed),
+and the amendment extends the archive append-only under a
+reviewer independent of its proposer. Witness
+`constitutionalDivisionOfPower2029_PARTIAL_witness` applies
+it canonically (bank assenting in addition). NEGATIVE
+`constitutionalDivisionOfPower2029_general_NEGATIVE` drops
+`hveto`: every other condition holds, the rule authority's
+assent is withheld, the bank's extra assent does not
+substitute, and power is not divided. Canonical conjunction
+is now only the witness check
+`constitutionalDivisionOfPower2029_canonical_check_PARTIAL`.
+No statement weakened. OPEN unchanged: constitutional
+legitimacy, entrenchment, veto politics. Counts unchanged.

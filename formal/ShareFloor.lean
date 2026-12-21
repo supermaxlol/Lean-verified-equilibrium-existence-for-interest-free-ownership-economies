@@ -22,7 +22,7 @@ leaves open the case with no lower bound on the rate. Here the founders' surplus
 Not claimed: a floor for a household with no surplus share, no claims share and no pooling. Its savings follow its own
 portfolio return, which nothing here bounds below one, so that case stays OPEN (no counterexample is built).
 `θm` is needed: with very elastic supply, price is close to cost and surplus is close to zero.
-Status: draft. -/
+Status: PARTIAL. -/
 noncomputable section
 open scoped BigOperators
 open scoped Classical
@@ -244,6 +244,54 @@ theorem floor_pos {a η ς0 n cm θm F : ℝ} {N : ℝ} (ha : 0 < a) (hη : 0 < 
 #print axioms ShareFloor.share_floor_prim
 #print axioms ShareFloor.floor_pos
 
+/-- Witness: two households (`Fin 2`) with resources `![2, 6]` in the
+single state (`Fin 1`), pooling at rate `τ = 1 / 2`. `after_ge_own`
+applied by name gives that household `0` keeps at least `1 / N` of its
+own resources: `2 / 2 = 1 ≤ 3`, where `3` is its resources after
+pooling (mean resources are `4`). -/
+theorem after_ge_own_witness :
+    (fun (h : Fin 2) (_ : Fin 1) => (![(2 : ℝ), 6] : Fin 2 → ℝ) h) 0 0 /
+        Fintype.card (Fin 2) ≤
+      PoolVote.after
+        ((fun (h : Fin 2) (_ : Fin 1) => (![(2 : ℝ), 6] : Fin 2 → ℝ) h) 0)
+        (PoolVote.mean
+          (fun (h : Fin 2) (_ : Fin 1) => (![(2 : ℝ), 6] : Fin 2 → ℝ) h))
+        (1 / 2 : ℝ) 0 :=
+  after_ge_own
+    (y := fun (h : Fin 2) (_ : Fin 1) => (![(2 : ℝ), 6] : Fin 2 → ℝ) h)
+    (τ := (1 / 2 : ℝ))
+    (fun k _t => by fin_cases k <;> norm_num) (by norm_num) (by norm_num) 0 0
+
+/-- NEGATIVE: the same two households with resources `![2, 6]`, but
+pooling rate `τ = -1`, dropping the named hypothesis `hτ0 : 0 ≤ τ` of
+`after_ge_own` (`hy` and `hτ1` are retained). Household `0`'s
+resources after pooling are then `2 * 2 - 4 = 0 < 1 = 2 / 2`, so the
+conclusion of `after_ge_own` fails: a negative pooling rate can take
+away the household's own-resources floor. -/
+theorem after_ge_own_without_nonneg_rate_NEGATIVE :
+    ¬ (0 : ℝ) ≤ -1 ∧
+      ¬ ((fun (h : Fin 2) (_ : Fin 1) => (![(2 : ℝ), 6] : Fin 2 → ℝ) h) 0 0 /
+            Fintype.card (Fin 2) ≤
+          PoolVote.after
+            ((fun (h : Fin 2) (_ : Fin 1) =>
+              (![(2 : ℝ), 6] : Fin 2 → ℝ) h) 0)
+            (PoolVote.mean
+              (fun (h : Fin 2) (_ : Fin 1) =>
+                (![(2 : ℝ), 6] : Fin 2 → ℝ) h))
+            (-1 : ℝ) 0) := by
+  have hval : PoolVote.after
+      ((fun (h : Fin 2) (_ : Fin 1) => (![(2 : ℝ), 6] : Fin 2 → ℝ) h) 0)
+      (PoolVote.mean
+        (fun (h : Fin 2) (_ : Fin 1) => (![(2 : ℝ), 6] : Fin 2 → ℝ) h))
+      (-1 : ℝ) 0 = 0 := by
+    unfold PoolVote.after PoolVote.mean
+    norm_num [Fin.sum_univ_two]
+  refine ⟨by norm_num, fun h => ?_⟩
+  rw [hval] at h
+  norm_num at h
+
 end ShareFloor
 
 end
+#print axioms ShareFloor.after_ge_own_witness
+#print axioms ShareFloor.after_ge_own_without_nonneg_rate_NEGATIVE

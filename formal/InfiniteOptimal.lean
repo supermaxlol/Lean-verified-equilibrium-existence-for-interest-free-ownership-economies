@@ -572,6 +572,48 @@ theorem hypotheses_consistent :
     rw [uq_eq hx, uq_eq hy]
     nlinarith [hx.1, hx.2, hy.1, hy.2]
 
+/-- Concrete witness applying `plan_mem` by name: in `exampleModel`
+(`α = 1 / 2`, `A = δ = K0 = 1`, `β = 1 / 2`, quadratic utility,
+`M = 1`), the plan starting at `k = 1` and then holding `0` is
+feasible and stays in `[0, M]` at every date. -/
+theorem witness_plan_mem :
+    ∀ t : ℕ, (fun t : ℕ => if t = 0 then (1 : ℝ) else 0) t ∈
+      Set.Icc 0 exampleModel.M := by
+  intro t
+  refine plan_mem exampleModel (k := (1 : ℝ))
+    (p := fun t : ℕ => if t = 0 then (1 : ℝ) else 0) ?_ ?_ t
+  · rw [exampleModel_M]
+    exact ⟨zero_le_one, le_refl 1⟩
+  · refine ⟨?_, fun s : ℕ => ⟨?_, ?_⟩⟩
+    · show (if (0 : ℕ) = 0 then (1 : ℝ) else 0) = 1
+      rw [ite_eq_left rfl]
+    · show (0 : ℝ) ≤ if s + 1 = 0 then (1 : ℝ) else 0
+      rw [ite_eq_right (by omega : ¬ (s + 1 = 0))]
+    · show (if s + 1 = 0 then (1 : ℝ) else 0) ≤
+        fK exampleModel.α exampleModel.A exampleModel.δ
+          (if s = 0 then (1 : ℝ) else 0)
+      rw [ite_eq_right (by omega : ¬ (s + 1 = 0))]
+      refine exampleModel.fK_nonneg ?_
+      show (0 : ℝ) ≤ if s = 0 then (1 : ℝ) else 0
+      by_cases hs : s = 0
+      · rw [ite_eq_left hs]
+        norm_num
+      · rw [ite_eq_right hs]
+
+/-- NEGATIVE for `plan_mem`, dropping the single named hypothesis `hk`
+(`k ∈ Set.Icc 0 P.M`): the same `exampleModel` and the same shape of
+plan, but starting at `k = 2`, outside `[0, M] = [0, 1]`, while the
+plan is still feasible from `2`. The conclusion fails already at
+date `0`, where the plan holds `2`. -/
+theorem plan_mem_NEGATIVE_dropping_hk :
+    ¬ ∀ t : ℕ, (fun t : ℕ => if t = 0 then (2 : ℝ) else 0) t ∈
+      Set.Icc 0 exampleModel.M := by
+  intro h
+  have h0 := (h 0).2
+  rw [exampleModel_M] at h0
+  change (2 : ℝ) ≤ 1 at h0
+  norm_num at h0
+
 end InfiniteOptimal
 
 #print axioms InfiniteOptimal.summable_term
@@ -598,3 +640,5 @@ end InfiniteOptimal
 #print axioms InfiniteOptimal.optimal_unique
 #print axioms InfiniteOptimal.exampleModel_M
 #print axioms InfiniteOptimal.hypotheses_consistent
+#print axioms InfiniteOptimal.witness_plan_mem
+#print axioms InfiniteOptimal.plan_mem_NEGATIVE_dropping_hk

@@ -1,6 +1,6 @@
 # Stage 1011: HouseholdPlan (household optimisation with depreciation and labour)
 
-File: [`formal/HouseholdPlan.lean`](../../formal/HouseholdPlan.lean) (21 audited declarations; imports Mathlib, `HouseholdState`, `RamseyDecentral`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/HouseholdPlan.lean`](../../formal/HouseholdPlan.lean) (23 audited declarations; imports Mathlib, `HouseholdState`, `RamseyDecentral`). The witness/NEGATIVE backfill below is not compiled in this round and has no CI verdict in evidence.
 
 Result: **PARTIAL.** Sufficiency is proved for the joint hours and saving problem, with and
 without the no-borrowing limit. Necessity is proved at finite horizons, for the saving margin.
@@ -48,6 +48,14 @@ Setting: given prices, a gross return `R_t = 1 - δ + r_t` (`grossReturn`) and a
 
 The proofs use only `log x - log y ≤ (x - y) / y`. The sufficiency argument is Stage 1002's
 `household_gain_bound` with an hours term and Stage 907's slackness step.
+
+**Backfill witness and NEGATIVE** (not compiled, no CI verdict in evidence).
+
+* `witness_wage_earner_optimal`: `wage_earner_optimal` applied by name at `β = 1 / 2`, `φ = 1`,
+  `R = 1`, `w = 2`, against working `1 / 2` and holding nothing, horizon `T = 0`.
+* `wage_earner_optimal_NEGATIVE_dropping_hβR`: same model at `R = 4` (`β R = 2`), dropping the
+  named hypothesis `hβR` (`β * R ≤ 1`); carrying `1 / 4` into date 1 (consumption `3 / 4` then
+  `2`) strictly beats holding nothing at horizon `T = 1`.
 
 ## Not claimed
 

@@ -2,8 +2,9 @@
 
 Module: `formal/ComputeCompetitionWelfare.lean`
 Namespace: `ComputeCompetitionWelfare`
-Status: **PARTIAL** (integrated in v2.31; compiled in the library --
-CI compiles the integrated library)
+Status: **PARTIAL** (aligned to the formal header; no upgrade).
+Backfill witness/NEGATIVE below are not compiled and no CI verdict
+is in evidence for them.
 
 ## Question
 
@@ -27,7 +28,7 @@ Supplied: spending path, entry/salvage costs, rationing priorities and
 class values, retained share of rents. Derived: decomposition, rent
 bounds, withholding loss sign/size, rationing order, funding condition.
 
-## Results (12 audited declarations)
+## Results (14 audited declarations)
 
 - `rents_decompose`, `spending_decomposition`: `M t = dispatchCost +
   (p t - λ) * D t + ∑ j, (λ - c j t) * x j t` every date under 1155
@@ -58,6 +59,13 @@ bounds, withholding loss sign/size, rationing order, funding condition.
 - `reversed_class_values_NEGATIVE` (NEGATIVE): dropping the
   class-value order `v 1 ≤ v 0` reverses the rationing order.
   Priority allocation is strictly worse at equal totals.
+- `witness1166_rents_decompose` — concrete witness (two operators,
+  costs `1` and `2`, dispatch `3` each, price `5`, reference
+  marginal cost `3`, served total `6`) applying `rents_decompose`
+  by name.
+- `negative1166_dropping_hxD` (NEGATIVE) — dropping named hypothesis
+  `hxD` (`∑ j, x j = D`): served total claimed as `10`, total rent
+  `21` against premium plus infra-marginal rent `29`.
 
 ## Not claimed
 
@@ -68,7 +76,8 @@ v2.32 after 1176).
 
 ## Compile risks
 
-Not compiled locally; CI compiles the integrated library. Likely fix-forward
+Backfill witness/NEGATIVE not compiled; no CI verdict in evidence
+for them. Likely fix-forward
 points: `markup_equation` projection shape in `markup_rent`,
 `PriorityAlloc` field projections in `rationing_welfare_order`,
 `Viable` conjunction projection in `competition_not_viability`, unused

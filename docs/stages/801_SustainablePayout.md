@@ -31,3 +31,20 @@ Stages 787–800 run the fund on a supplied payout share `ρ`. This module impor
 ## Batch H 600 to 899
 
 best_payout_witness_composition applies best_payout and unanimous at kappa = 1 / 4, inflow 3 and target 4. unattainable_target_NEGATIVE drops target attainability in the same fund model. Kappa remains supplied. Kappa level is OPEN.
+
+## Backfill witness and NEGATIVE (check-first)
+
+- Already present before this round, so no formal edit was made:
+  `best_payout_witness_composition` applies `best_payout` and `unanimous` by name at
+  `κ = 1/4`, inflow `3`, target `4` (see "Batch H 600 to 899" above), and
+  `unattainable_target_NEGATIVE` drops target attainability `T * κ ≤ I` in the same fund
+  model (target `16`). Qualified `#print axioms` lines for both are already present.
+- Label alignment: this note says PARTIAL as a fund result (supplied `κ`, `I`, `T`), and
+  the formal header's "Sharp" paragraph likewise states the target is supplied and the
+  inflow held fixed, consistent with PARTIAL; **mismatch flagged** only in that the
+  header carries no explicit Status label, so the note label is not header-confirmed word
+  for word.
+- Verification honesty: no new formal declarations were added in this round; the
+  pre-existing witness/NEGATIVE pair was **not compiled** in this round (no local build
+  run) and its axiom audits are **not in evidence** here; the compiled/audited count
+  above (9 declarations) predates that pair and does not cover it. CI is the verdict.

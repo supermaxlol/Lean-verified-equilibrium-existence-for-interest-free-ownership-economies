@@ -849,80 +849,92 @@ theorem comparative_financial_architecture (s : ArchitectureSystem) :
 
 #print axioms ComparativeFinancialArchitecture.comparative_financial_architecture
 
-/-- **NEGATIVE: unmatched baseline.** Debt baseline `1800`, common baseline `2000`:
-matching residual `-200`, outside tolerance `25` by `175`. -/
+/-- **NEGATIVE: unmatched baseline.** Same witness record with debt baseline
+capital `1800`: the matching hypothesis fails, the matching residual is `-200`,
+and the equal-baselines conclusion leg fails. -/
 theorem unmatched_baseline_NEGATIVE :
-    (matchingResidualOf 1800 2000 = -200) ∧
-    (¬ (|matchingResidualOf 1800 2000| ≤ 25)) ∧
-    (|matchingResidualOf 1800 2000| - 25 = 175) ∧ ((1800 : ℝ) ≠ 2000) ∧
-    (∀ (baseline : ℝ), ∀ (common : ℝ), ∀ (tolerance : ℝ),
-      tolerance < |matchingResidualOf baseline common| →
-      matchingResidualOf baseline common ≠ 0 ∨ tolerance < 0) := by
-  refine ⟨?_, ?_, ?_, by norm_num, ?_⟩
-  · norm_num [matchingResidualOf, differenceOf]
-  · norm_num [matchingResidualOf, differenceOf]
-  · norm_num [matchingResidualOf, differenceOf]
-  · intro baseline common tolerance hgt
-    by_cases hresidual : matchingResidualOf baseline common = 0
-    · right
-      rw [hresidual] at hgt
-      simp at hgt
-      exact hgt
-    · exact Or.inl hresidual
-
+    (¬ matchingResidualOf
+        ({ witnessSystem with debtBaselineCapital := 1800 } :
+          ArchitectureSystem).debtBaselineCapital
+        ({ witnessSystem with debtBaselineCapital := 1800 } :
+          ArchitectureSystem).baselineCapital = 0) ∧
+    (matchingResidualOf
+        ({ witnessSystem with debtBaselineCapital := 1800 } :
+          ArchitectureSystem).debtBaselineCapital
+        ({ witnessSystem with debtBaselineCapital := 1800 } :
+          ArchitectureSystem).baselineCapital = -200) ∧
+    (¬ ({ witnessSystem with debtBaselineCapital := 1800 } :
+          ArchitectureSystem).debtBaselineCapital =
+        ({ witnessSystem with debtBaselineCapital := 1800 } :
+          ArchitectureSystem).baselineCapital) := by
+  refine ⟨?_, ?_, ?_⟩ <;>
+    norm_num [matchingResidualOf, differenceOf, witnessSystem]
 #print axioms ComparativeFinancialArchitecture.unmatched_baseline_NEGATIVE
 
-/-- **NEGATIVE: mixed weight outside the unit interval.** At weight `6 / 5`, the mix of
-ownership output `1000` and debt output `950` is `1010`, above both sides. -/
+/-- **NEGATIVE: mixed weight outside the unit interval.** Same witness record
+with mixed weight `6 / 5`: the zero mixed-residual hypothesis fails, the mixed
+output residual is `-30`, and the mixed-output-is-the-mix conclusion leg fails. -/
 theorem mixed_weight_outside_unit_NEGATIVE :
-    (weightedMixOf (6 / 5) 1000 950 = 1010) ∧
-    ((1000 : ℝ) < weightedMixOf (6 / 5) 1000 950) ∧
-    ((950 : ℝ) < weightedMixOf (6 / 5) 1000 950) ∧ (1 < (6 / 5 : ℝ)) ∧
-    (∀ (weight : ℝ), ∀ (ownershipValue : ℝ), ∀ (debtValue : ℝ),
-      weightedMixOf weight ownershipValue debtValue - debtValue =
-        weight * (ownershipValue - debtValue)) := by
-  refine ⟨?_, ?_, ?_, by norm_num, ?_⟩
-  · norm_num [weightedMixOf]
-  · norm_num [weightedMixOf]
-  · norm_num [weightedMixOf]
-  · intro weight ownershipValue debtValue
-    unfold weightedMixOf
-    ring
-
+    (¬ mixedOutputResidual
+        { witnessSystem with mixedWeight := 6 / 5 } = 0) ∧
+    (mixedOutputResidual
+        { witnessSystem with mixedWeight := 6 / 5 } = -30) ∧
+    (¬ ({ witnessSystem with mixedWeight := 6 / 5 } :
+          ArchitectureSystem).mixedOutput =
+        weightedMixOf
+          ({ witnessSystem with mixedWeight := 6 / 5 } :
+            ArchitectureSystem).mixedWeight
+          ({ witnessSystem with mixedWeight := 6 / 5 } :
+            ArchitectureSystem).ownershipOutput
+          ({ witnessSystem with mixedWeight := 6 / 5 } :
+            ArchitectureSystem).debtOutput) := by
+  refine ⟨?_, ?_, ?_⟩ <;>
+    norm_num [mixedOutputResidual, weightedMixOf, witnessSystem]
 #print axioms ComparativeFinancialArchitecture.mixed_weight_outside_unit_NEGATIVE
 
-/-- **NEGATIVE: claims beyond cover.** Claims `950`, assets `800`, reserves `50`: cover
-`850`, cover surplus `-100`, shortfall `100`. -/
+/-- **NEGATIVE: claims beyond cover.** Same witness record with ownership
+claims `950`: the ownership-claims-in-cover hypothesis fails, the cover surplus
+is `-50`, and the non-negative cover surplus conclusion leg fails. -/
 theorem claims_beyond_cover_NEGATIVE :
-    (coverSurplusOf 800 50 950 = -100) ∧
-    (coverSurplusOf 800 50 950 < 0) ∧ ((950 : ℝ) - (800 + 50) = 100) ∧
-    ((800 : ℝ) + 50 = 850) ∧ (∀ (assets : ℝ), ∀ (reserves : ℝ),
-      ∀ (claims : ℝ), assets + reserves < claims →
-      coverSurplusOf assets reserves claims < 0) := by
-  refine ⟨?_, ?_, by norm_num, by norm_num, ?_⟩
-  · norm_num [coverSurplusOf]
-  · norm_num [coverSurplusOf]
-  · intro assets reserves claims hshort
-    unfold coverSurplusOf
-    linarith
-
+    (¬ ({ witnessSystem with ownershipClaims := 950 } :
+          ArchitectureSystem).ownershipClaims ≤
+        ({ witnessSystem with ownershipClaims := 950 } :
+          ArchitectureSystem).assets +
+          ({ witnessSystem with ownershipClaims := 950 } :
+            ArchitectureSystem).reserves) ∧
+    (coverSurplusOf
+        ({ witnessSystem with ownershipClaims := 950 } :
+          ArchitectureSystem).assets
+        ({ witnessSystem with ownershipClaims := 950 } :
+          ArchitectureSystem).reserves
+        ({ witnessSystem with ownershipClaims := 950 } :
+          ArchitectureSystem).ownershipClaims = -50) ∧
+    (¬ 0 ≤ coverSurplusOf
+        ({ witnessSystem with ownershipClaims := 950 } :
+          ArchitectureSystem).assets
+        ({ witnessSystem with ownershipClaims := 950 } :
+          ArchitectureSystem).reserves
+        ({ witnessSystem with ownershipClaims := 950 } :
+          ArchitectureSystem).ownershipClaims) := by
+  refine ⟨?_, ?_, ?_⟩ <;>
+    norm_num [coverSurplusOf, witnessSystem]
 #print axioms ComparativeFinancialArchitecture.claims_beyond_cover_NEGATIVE
 
-/-- **NEGATIVE: output gain with loss trade-off.** Ownership output `1000` exceeds debt
-output `950` by `50`, while ownership downside loss `150` exceeds debt loss `120` by `30`;
-neither side dominates on both criteria. -/
+/-- **NEGATIVE: output gain with loss trade-off.** Same witness record with
+ownership downside loss `150`: the ownership-loss-below-debt-loss criterion
+fails, the downside loss reduction is `-30`, and the positive loss reduction
+leg fails. -/
 theorem output_gain_with_loss_tradeoff_NEGATIVE :
-    ((1000 : ℝ) - 950 = 50) ∧ ((150 : ℝ) - 120 = 30) ∧
-    (¬ ((950 : ℝ) ≤ 1000 ∧ (150 : ℝ) ≤ 120)) ∧
-    (¬ ((1000 : ℝ) ≤ 950 ∧ (120 : ℝ) ≤ 150)) ∧
-    (∀ (debtOutput : ℝ), ∀ (ownershipOutput : ℝ), ∀ (debtLoss : ℝ),
-      ∀ (ownershipLoss : ℝ), debtOutput < ownershipOutput →
-      debtLoss < ownershipLoss →
-      ¬ (debtOutput ≤ ownershipOutput ∧ ownershipLoss ≤ debtLoss)) := by
-  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, ?_⟩
-  intro debtOutput ownershipOutput debtLoss ownershipLoss houtput hloss hboth
-  linarith
-
+    (¬ ({ witnessSystem with ownershipDownsideLoss := 150 } :
+          ArchitectureSystem).ownershipDownsideLoss <
+        ({ witnessSystem with ownershipDownsideLoss := 150 } :
+          ArchitectureSystem).debtDownsideLoss) ∧
+    (downsideLossReduction
+        { witnessSystem with ownershipDownsideLoss := 150 } = -30) ∧
+    (¬ 0 < downsideLossReduction
+        { witnessSystem with ownershipDownsideLoss := 150 }) := by
+  refine ⟨?_, ?_, ?_⟩ <;>
+    norm_num [downsideLossReduction, differenceOf, witnessSystem]
 #print axioms ComparativeFinancialArchitecture.output_gain_with_loss_tradeoff_NEGATIVE
 
 /-- **Cited landed legs.** Neither mixed payout rule beating the other on both floor and

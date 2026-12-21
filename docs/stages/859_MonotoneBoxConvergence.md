@@ -2,7 +2,7 @@
 
 Status: PARTIAL
 
-File: [`formal/MonotoneBoxConvergence.lean`](../../formal/MonotoneBoxConvergence.lean) (8 audited declarations; imports Mathlib; ported and adapted from `PaperLib.Analysis.FixedPoint.BoydWong` and `PaperLib.Analysis.FixedPoint.OrthantOrder`, The PaperLib contributors, Apache 2.0 license, with original forward-ownership bridges). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/MonotoneBoxConvergence.lean`](../../formal/MonotoneBoxConvergence.lean) (8 audited declarations; imports Mathlib; ported and adapted from `PaperLib.Analysis.FixedPoint.BoydWong` and `PaperLib.Analysis.FixedPoint.OrthantOrder`, The PaperLib contributors, Apache 2.0 license, with original forward-ownership bridges). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
 
 ## Why this stage
 
@@ -17,3 +17,7 @@ Strengthens Stage 837 (`ForwardUnique`) and Stage 851 (`UniquenessBoundaries`) f
 ## Not claimed
 
 - Convergence for non-monotone or anti-cooperative dynamics without a contraction gauge.
+
+## Witness and NEGATIVE (backfill)
+
+Witness and NEGATIVE were already present in the formal file, so no formal change was made in this round, and there is no separate `Witness859` module. `cooperative_two_fund_return_convergence` is the concrete 2-fund witness on `[1, 2] × [1, 2]`, and `exists_isCooperativeOn_unitSquare_two_fixedPts_not_same_limit` and `exists_continuousOn_unitSquare_unique_fixedPt_not_convergent` are the sharpness/NEGATIVE companions (dropping uniqueness of the fixed point, resp. cooperativity/monotonicity). **Label mismatch flagged:** the formal header carries no `Status:` label, so the note label **PARTIAL** cannot be aligned to a formal-header label; it is left unchanged and not upgraded.

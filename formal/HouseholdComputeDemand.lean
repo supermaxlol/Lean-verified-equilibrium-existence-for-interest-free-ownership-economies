@@ -54,6 +54,13 @@ fixed labour); household dynamics proper are Wave 4.
   demand curve it clears against are derived. Firm demand for compute as an
   input is Stage 1169, a different buyer; Stage 1174 adds the two.
 
+* `demand_derived_witness`: `demand_derived` applied by name at `θ = 1 / 2`,
+  `p = 2`, `e = 4`.
+* `demand_derived_NEGATIVE_dropping_theta_lt_one` (NEGATIVE): the same
+  `p = 2`, `e = 4` with `θ = 1`, dropping only the named hypothesis
+  `hθ1 : θ < 1`; derived goods demand is `0`, so the headline bundle is not
+  a `HouseholdDemand`.
+
 **Built on.** Stage 252 (`CobbDouglasDemand.term_le`, `term_lt`), Stage 1130
 (`Households`, `con`), Stage 1146 (`M`, `spending_derived`, `spending_pos`,
 `no_compute_demand`), Stage 1133 (`LongRunEq`, `long_run_iff`).
@@ -281,6 +288,40 @@ theorem clearing_quantity (hA : 0 < A) (hα : 0 < α) (hβ : 0 < β) (hK0 : 0 < 
   · rintro ⟨hp, hQ⟩
     exact ⟨hp, by rw [hQ, (aggregate_spending hA hα hβ hK0 hθ0 hθ1 hc h t hcon).2.2.1]⟩
 
+/-- **Non-vacuity witness for `demand_derived`.** Preference weight
+`θ = 1 / 2`, price `p = 2`, expenditure `e = 4`: the headline optimum,
+spending identity and uniqueness hold. -/
+theorem demand_derived_witness :
+    HouseholdDemand (1 / 2) 2 4 (goodsDemand (1 / 2) 4)
+        (computeDemand (1 / 2) 2 4) ∧
+      0 < computeDemand (1 / 2) 2 4 ∧
+      2 * computeDemand (1 / 2) 2 4 = (1 / 2) * 4 ∧
+      ∀ g' c', 0 < g' → 0 < c' → g' + 2 * c' = 4 →
+        utility (1 / 2) (goodsDemand (1 / 2) 4) (computeDemand (1 / 2) 2 4)
+          ≤ utility (1 / 2) g' c' →
+        g' = goodsDemand (1 / 2) 4 ∧ c' = computeDemand (1 / 2) 2 4 :=
+  demand_derived (θ := 1 / 2) (p := 2) (e := 4) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)
+
+/-- **NEGATIVE: `demand_derived` needs an interior preference weight.** The
+same price `p = 2` and expenditure `e = 4` as `demand_derived_witness`, but
+`θ = 1`: only the named hypothesis `hθ1 : θ < 1` fails. Derived goods demand
+is `0`, so the headline bundle is not a `HouseholdDemand` and the headline
+conclusion fails. -/
+theorem demand_derived_NEGATIVE_dropping_theta_lt_one :
+    ¬ (1 : ℝ) < 1 ∧
+      ¬ (HouseholdDemand 1 2 4 (goodsDemand 1 4) (computeDemand 1 2 4) ∧
+        0 < computeDemand 1 2 4 ∧
+        2 * computeDemand 1 2 4 = 1 * 4 ∧
+        ∀ g' c', 0 < g' → 0 < c' → g' + 2 * c' = 4 →
+          utility 1 (goodsDemand 1 4) (computeDemand 1 2 4)
+            ≤ utility 1 g' c' →
+          g' = goodsDemand 1 4 ∧ c' = computeDemand 1 2 4) := by
+  refine ⟨by norm_num, fun h => ?_⟩
+  have hg := h.1.g_pos
+  unfold goodsDemand at hg
+  norm_num at hg
+
 end HouseholdComputeDemand
 
 end
@@ -293,3 +334,5 @@ end
 #print axioms HouseholdComputeDemand.corner_full_taste
 #print axioms HouseholdComputeDemand.spending_not_quantity
 #print axioms HouseholdComputeDemand.clearing_quantity
+#print axioms HouseholdComputeDemand.demand_derived_witness
+#print axioms HouseholdComputeDemand.demand_derived_NEGATIVE_dropping_theta_lt_one

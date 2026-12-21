@@ -329,6 +329,42 @@ theorem price_signal_not_capacity {invGoods invComputeCash : ℝ}
     (invComputeCash := invComputeCash) hfund hgoods hcompute).2 rfl rfl
   exact ⟨h.1, h.2, fun p _ => by rw [h.2, add_zero]⟩
 
+/-- Concrete witness for `secondary_creates_no_funding`: one trader
+(`Fin 1`) holding share `1`, net trade `0` at price `5`, against Stage
+1173 funding with saving `3`, retained cash `1`, goods investment `1`
+and compute investment cash `3`; `htrade` and the funding identity are
+checked and the headline is applied by name. -/
+theorem secondary_creates_no_funding_witness :
+    (∑ _i : Fin 1, (0 : ℝ)) = 0 ∧
+      FirmComputeInvestmentFunding.Funding 3 1 1 3 ∧
+      ((∑ _i : Fin 1, (5 : ℝ) * 0) = 0 ∧
+        (1 : ℝ) + 3 = 3 + 1 ∧
+        (∀ Δ : ℝ, 0 < Δ →
+          ¬ FirmComputeInvestmentFunding.Funding 3 1 1 (3 + Δ)) ∧
+        ∀ t p : ℝ, ∃ m' : SecondaryMarket (Fin 2),
+          grossVolume m' = 2 * |t| ∧ m'.price = p ∧
+          (∑ i, m'.price * m'.trade i) = 0) := by
+  refine ⟨by norm_num [Fin.sum_univ_one],
+    ⟨by norm_num, by norm_num, by norm_num⟩, ?_⟩
+  exact secondary_creates_no_funding
+    ⟨fun _ : Fin 1 => (1 : ℝ), fun _ : Fin 1 => (0 : ℝ), (5 : ℝ)⟩
+    (by show (∑ _i : Fin 1, (0 : ℝ)) = 0
+        norm_num [Fin.sum_univ_one])
+    ⟨by norm_num, by norm_num, by norm_num⟩
+
+/-- NEGATIVE for `secondary_creates_no_funding`, dropping the named
+hypothesis `htrade : ∑ i, m.trade i = 0` in the same one-trader market
+(share `1`, price `5`, same Stage 1173 funding) with net trade `1`:
+aggregate cash paid by traders is `5`, not zero, so the zero-funding
+leg fails. -/
+theorem secondary_creates_no_funding_NEGATIVE_dropping_htrade :
+    ¬ ((∑ _i : Fin 1, (1 : ℝ)) = 0) ∧
+      FirmComputeInvestmentFunding.Funding 3 1 1 3 ∧
+      ¬ ((∑ _i : Fin 1, (5 : ℝ) * 1) = 0) := by
+  refine ⟨by norm_num [Fin.sum_univ_one],
+    ⟨by norm_num, by norm_num, by norm_num⟩,
+    by norm_num [Fin.sum_univ_one]⟩
+
 end ComputeSecondaryOwnershipMarket
 
 #print axioms ComputeSecondaryOwnershipMarket.SecondaryMarket
@@ -344,3 +380,5 @@ end ComputeSecondaryOwnershipMarket
 #print axioms ComputeSecondaryOwnershipMarket.round_trip_cost
 #print axioms ComputeSecondaryOwnershipMarket.secondary_creates_no_funding
 #print axioms ComputeSecondaryOwnershipMarket.price_signal_not_capacity
+#print axioms ComputeSecondaryOwnershipMarket.secondary_creates_no_funding_witness
+#print axioms ComputeSecondaryOwnershipMarket.secondary_creates_no_funding_NEGATIVE_dropping_htrade

@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/ProducedCapitalPath.lean`](../../formal/ProducedCapitalPath.lean) (2 audited declarations; imports DynamicIntegratedEconomy). Status: **compiled** (0 errors, standard axioms only, no sorryAx).
+File: [`formal/ProducedCapitalPath.lean`](../../formal/ProducedCapitalPath.lean) (4 audited declarations; imports DynamicIntegratedEconomy). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
 
 ## Why this stage
 
@@ -16,3 +16,7 @@ Stage 869 moved value across dates only by storing each good on its own. Here th
 ## Not claimed
 
 - Removing outside endowments of produced goods (Stage 874), uniqueness, stability, efficiency, or an infinite horizon.
+
+## Witness and NEGATIVE (backfill)
+
+Added in this backfill round: concrete `stage872WitnessEconomy` (`I = J = G = Unit`, `T = 1`, `U _ c = c 0 ()`, unit endowments/founding stake, `A = fun _ _ => 1/2`, `μ = 1/2`, `Y _ _ = {0}`) and `produced_capital_equilibrium_exists_witness` applying `produced_capital_equilibrium_exists` by name to it; `pf_bounded_NEGATIVE` is the same economy dropping the single named hypothesis `hM : 0 ≤ M` of `PFHorizonEconomy.pf_bounded` (`M = -1`), where no plan lies in `hhBud (-1)`. Qualified `#print axioms` lines added for both new theorems (audited count 2 → 4; the witness-economy definition is not an audited declaration). No existing statement was weakened or changed. **Label mismatch flagged:** the formal header carries no `Status:` label, so the note label **PROVED** cannot be aligned to a formal-header label; it is left unchanged and not upgraded.

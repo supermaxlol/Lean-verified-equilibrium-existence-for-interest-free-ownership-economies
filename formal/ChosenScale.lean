@@ -13,7 +13,13 @@ Stage 527's growth condition needs a rate `g > 1` with `g ≤ (1 − σ) β0 L` 
 
 Status: PROVED that a best `σ` exists and that it yields growth when its bound exceeds one. Firms in the model do not
 choose `σ`; stage 540 (`ScaleVote`) lets owners vote on it. The bound is a sufficient condition, so the true growth-
-maximising `σ` may differ. -/
+maximising `σ` may differ.
+
+**Witness/NEGATIVE (fix pass).** `best_exists_witness` applies `best_exists` to this stage's own sides
+`A 4` and `B 0 4` on `[0, 1/2]`, with `A_anti`, `B_mono` and `AB_cont` supplying the hypotheses.
+`best_exists_hσm_drop_NEGATIVE` drops `hσm` (`0 ≤ σm`) at `σm = -1/2` for the same sides, retaining antitonicity,
+monotonicity and continuity on the (empty) interval: no maximiser in `Icc 0 (-1/2)` exists. The witness is the
+existence leg (ii) only; it does not instantiate `chosen_grow` or its growth conclusion. -/
 noncomputable section
 open scoped BigOperators
 open scoped Classical
@@ -104,6 +110,38 @@ theorem chosen_grow [Nonempty Hh] {E : Economy Sx J Hh} {dep κ σm : ℝ} {β0 
   unfold A
   exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (hL _) hβ00) h1σ
 
+/-- Witness for `best_exists`: this stage's own sides with savings-side
+coefficient `c = 4` and scale side `dep = 0`, `κ = 4`, on `[0, 1/2]`.
+The named hypotheses are supplied by `A_anti`, `B_mono` and `AB_cont`,
+and `best_exists` gives a share maximising `min (A 4 σ) (B 0 4 σ)`. -/
+theorem best_exists_witness :
+    ∃ σs ∈ Icc (0 : ℝ) (1 / 2), ∀ σ ∈ Icc (0 : ℝ) (1 / 2),
+      min (A 4 σ) (B 0 4 σ) ≤ min (A 4 σs) (B 0 4 σs) := by
+  obtain ⟨hAc, hBc⟩ := AB_cont (c := 4) (dep := 0) (κ := 4) (σm := 1 / 2) (by norm_num)
+  exact best_exists (by norm_num) (A_anti (c := 4) (by norm_num) (1 / 2))
+    (B_mono (dep := 0) (κ := 4) (σm := 1 / 2) (by norm_num) (by norm_num)) hAc hBc
+
+/-- NEGATIVE for `best_exists`: same sides `A 4` and `B 0 4`, but the
+named hypothesis `hσm` (`0 ≤ σm`) is dropped at `σm = -1/2`, while
+antitonicity of `A 4`, monotonicity of `B 0 4` and continuity of both on
+`Icc 0 (-1/2)` are retained (via `A_anti`, `B_mono`, `AB_cont`). That
+interval is empty, so no maximiser in it exists and the conclusion of
+`best_exists` fails. -/
+theorem best_exists_hσm_drop_NEGATIVE :
+    ¬ (0 : ℝ) ≤ -1 / 2 ∧
+      AntitoneOn (A 4) (Icc (0 : ℝ) (-1 / 2)) ∧
+      MonotoneOn (B 0 4) (Icc (0 : ℝ) (-1 / 2)) ∧
+      ContinuousOn (A 4) (Icc (0 : ℝ) (-1 / 2)) ∧
+      ContinuousOn (B 0 4) (Icc (0 : ℝ) (-1 / 2)) ∧
+      ¬ ∃ σs ∈ Icc (0 : ℝ) (-1 / 2), ∀ σ ∈ Icc (0 : ℝ) (-1 / 2),
+        min (A 4 σ) (B 0 4 σ) ≤ min (A 4 σs) (B 0 4 σs) := by
+  obtain ⟨hAc, hBc⟩ := AB_cont (c := 4) (dep := 0) (κ := 4) (σm := -1 / 2) (by norm_num)
+  refine ⟨by norm_num, A_anti (c := 4) (by norm_num) (-1 / 2),
+    B_mono (dep := 0) (κ := 4) (σm := -1 / 2) (by norm_num) (by norm_num), hAc, hBc,
+    fun hex => ?_⟩
+  obtain ⟨σs, hs, -⟩ := hex
+  linarith [hs.1, hs.2]
+
 end ChosenScale
 
 end
@@ -111,3 +149,5 @@ end
 #print axioms ChosenScale.balance_max
 #print axioms ChosenScale.best_exists
 #print axioms ChosenScale.chosen_grow
+#print axioms ChosenScale.best_exists_witness
+#print axioms ChosenScale.best_exists_hσm_drop_NEGATIVE

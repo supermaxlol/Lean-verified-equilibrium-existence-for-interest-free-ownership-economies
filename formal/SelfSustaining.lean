@@ -154,6 +154,41 @@ theorem floor_needed {ρ x0 : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1) :
   refine ⟨fun t => le_of_eq (by ring), ?_⟩
   simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one hρ0 hρ1).mul_const x0
 
+
+/-! ## Concrete witness and NEGATIVE for `floor_rec`
+
+The witness is the constant sequence `x = fun _ => 2` with
+`α = 1`, `ρ = 1 / 2` at `t = 1`: the recursion
+`1 + (1 / 2) * 2 ≤ 2` holds with equality and the floor
+`min 2 (1 / (1 - 1 / 2)) = 2` is attained. The NEGATIVE keeps
+the same `α = 1`, `ρ = 1 / 2`, retaining `hρ0` and `hρ1`, but
+takes `x t = 2 / (t + 1)`, dropping the named hypothesis
+`hx : ∀ t, α + ρ * x t ≤ x (t + 1)` (it fails at `t = 0`:
+`1 + (1 / 2) * 2 = 2 > 1 = x 1`); the conclusion fails at
+`t = 1`, since `min (x 0) (α / (1 - ρ)) = 2 > 1 = x 1`. -/
+
+/-- Non-vacuity witness: `floor_rec` applied by name to the
+constant sequence `2` with `α = 1`, `ρ = 1 / 2`. -/
+theorem floor_rec_witness :
+    min (2 : ℝ) (1 / (1 - 1 / 2)) ≤ 2 :=
+  floor_rec (x := fun _ => 2) (α := 1) (ρ := 1 / 2)
+    (by norm_num) (by norm_num)
+    (fun _ => by show (1 : ℝ) + 1 / 2 * 2 ≤ 2; norm_num) 1
+
+/-- NEGATIVE: the same `α = 1`, `ρ = 1 / 2` with
+`x t = 2 / (t + 1)`. `hρ0` and `hρ1` are retained, the named
+hypothesis `hx` is dropped, and the conclusion fails at
+`t = 1`. -/
+theorem floor_rec_hx_drop_NEGATIVE :
+    (0 : ℝ) ≤ 1 / 2 ∧ (1 / 2 : ℝ) < 1 ∧
+    ¬ (∀ t : ℕ, (1 : ℝ) + 1 / 2 * (2 / ((t : ℝ) + 1)) ≤
+        2 / (((t + 1 : ℕ) : ℝ) + 1)) ∧
+    ¬ (min (2 / ((0 : ℝ) + 1)) (1 / (1 - 1 / 2 : ℝ)) ≤
+        2 / ((1 : ℝ) + 1)) := by
+  refine ⟨by norm_num, by norm_num, fun hx => ?_, by norm_num⟩
+  have h := hx 0
+  norm_num at h
+
 end SelfSustaining
 
 end
@@ -162,3 +197,5 @@ end
 #print axioms SelfSustaining.savings_ceiling
 #print axioms SelfSustaining.capacity_floor
 #print axioms SelfSustaining.floor_needed
+#print axioms SelfSustaining.floor_rec_witness
+#print axioms SelfSustaining.floor_rec_hx_drop_NEGATIVE

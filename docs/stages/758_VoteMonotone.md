@@ -29,3 +29,18 @@ over time. The question is therefore settled: PROVED under alignment, NEGATIVE w
 - Existence of a consistent value without monotonicity. The Brouwer route of 704 needs the vote to be continuous, and
   the lowest median is not continuous in general.
 - Which fixed point learning reaches when the vote reacts. 756's argument covers the profile, not `m`.
+
+## Witness / NEGATIVE backfill (check-first, this round)
+A NEGATIVE (`vote_not_mono`) was already present, but no concrete witness
+applying the headline `vval_mono` by name; added
+`VoteMonotone.vval_mono_witness` (one project/state/household, `κ = 1 / 4`,
+probability `1`, payoff `max (τ ()) 0`, clamped favourite, weight `1`;
+valuation at `m = 0` at most that at `m = 1 / 2`) and
+`VoteMonotone.vval_mono_without_payoff_monotone_NEGATIVE` (same model with
+payoff `max (1 - τ ()) 0`, dropping the named hypothesis `hRm` while `hR0`
+is retained; valuation `1 / 4` at `m = 1 / 2` and `0` at `m = 1`), each with
+a qualified `#print axioms`. Note label PROVED aligns with the module header
+(Status: PROVED); no mismatch.
+Honest status of this round: the additions are **not compiled** (no local
+compile run) and the new axiom audits are **not in evidence** until a
+compile/CI verdict covers them.

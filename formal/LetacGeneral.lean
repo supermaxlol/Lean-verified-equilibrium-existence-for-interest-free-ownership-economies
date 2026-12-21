@@ -344,6 +344,164 @@ theorem converge (hc : Contracting T K C κ) (hT : Measurable (Ψ T)) {x₀ : Y}
   rw [Zlim_indep hc hx hx₀ ω] at ht
   exact (ENNReal.continuous_coe.comp f.continuous).continuousAt.tendsto.comp ht
 
+/-! ## Concrete witness and NEGATIVE for `converge`
+
+One state (`A = Fin 1`, law `Measure.dirac 0`), `Y = ℝ`,
+`K = Set.Icc 0 1`, `C = 1`, `κ = 1/2`. The witness map is
+`witnessMap a y = y / 2`, so `Zb witnessMap n ω x = x / 2 ^ n`.
+The NEGATIVE keeps the same `K`, `C`, `κ` and measurability, but
+takes `negativeMap a y = y`, dropping the `close` field of
+`Contracting`: backward compositions never merge. -/
+
+/-- The halving map for the concrete witness. -/
+def witnessMap : Fin 1 → ℝ → ℝ := fun _ y => y / 2
+
+/-- The identity map for the NEGATIVE. -/
+def negativeMap : Fin 1 → ℝ → ℝ := fun _ y => y
+
+/-- A bounded continuous test function: `min |y| 1`. -/
+def witnessF : ℝ →ᵇ ℝ≥0 :=
+  BoundedContinuousFunction.mkOfBound
+    ⟨fun y : ℝ => (⟨min |y| 1, le_min (abs_nonneg _) zero_le_one⟩ : ℝ≥0),
+      by fun_prop⟩ 1 (fun y z => by
+      show dist (⟨min |y| 1, le_min (abs_nonneg _) zero_le_one⟩ : ℝ≥0)
+          (⟨min |z| 1, le_min (abs_nonneg _) zero_le_one⟩ : ℝ≥0) ≤ 1
+      simp only [Subtype.dist_eq, Real.dist_eq, abs_sub_le_iff]
+      have hy : (0 : ℝ) ≤ min |y| 1 := le_min (abs_nonneg _) zero_le_one
+      have hz : (0 : ℝ) ≤ min |z| 1 := le_min (abs_nonneg _) zero_le_one
+      constructor <;> linarith [min_le_right |y| (1 : ℝ), min_le_right |z| (1 : ℝ)])
+
+theorem witnessF_one : (witnessF 1 : ℝ≥0∞) = 1 := by
+  show ENNReal.ofNNReal ⟨min |(1 : ℝ)| 1,
+    le_min (abs_nonneg _) zero_le_one⟩ = 1
+  congr 1
+  apply Subtype.ext
+  norm_num
+
+theorem witnessF_zero : (witnessF 0 : ℝ≥0∞) = 0 := by
+  show ENNReal.ofNNReal ⟨min |(0 : ℝ)| 1,
+    le_min (abs_nonneg _) zero_le_one⟩ = 0
+  congr 1
+  apply Subtype.ext
+  norm_num
+
+theorem Zb_witnessMap (n : ℕ) (ω : ℕ → Fin 1) (x : ℝ) :
+    Zb witnessMap n ω x = x / 2 ^ n := by
+  induction n generalizing ω with
+  | zero => simp [Zb]
+  | succ n ih =>
+    show witnessMap (ω 0) (Zb witnessMap n (shift ω) x) = x / 2 ^ (n + 1)
+    rw [ih, pow_succ]
+    unfold witnessMap
+    rw [div_div]
+
+theorem Zb_negativeMap (n : ℕ) (ω : ℕ → Fin 1) (x : ℝ) :
+    Zb negativeMap n ω x = x := by
+  induction n generalizing ω with
+  | zero => rfl
+  | succ n ih => exact ih (shift ω)
+
+theorem X_negativeMap (n : ℕ) (ω : ℕ → Fin 1) (x : ℝ) :
+    X negativeMap n ω x = x := by
+  induction n generalizing ω with
+  | zero => rfl
+  | succ n ih => exact ih (shift ω)
+
+theorem Zlim_negativeMap (x : ℝ) (ω : ℕ → Fin 1) :
+    Zlim negativeMap x ω = x := by
+  have hfun : (fun n => Zb negativeMap n ω x) = fun _ => x :=
+    funext fun n => Zb_negativeMap n ω x
+  unfold Zlim
+  rw [hfun]
+  exact Filter.Tendsto.limUnder_eq tendsto_const_nhds
+
+/-- The halving map satisfies the contraction hypotheses on `[0, 1]`. -/
+theorem witnessMap_contracting :
+    Contracting witnessMap (Set.Icc 0 1) 1 (1 / 2) where
+  closed := isClosed_Icc
+  maps := fun a y hy => ⟨by unfold witnessMap; linarith [hy.1],
+    by unfold witnessMap; linarith [hy.1, hy.2]⟩
+  cont := fun a => (continuous_id.div_const (2 : ℝ)).continuousOn
+  κ0 := by norm_num
+  κ1 := by norm_num
+  close := fun n ω x hx y hy => by
+    rw [Zb_witnessMap, Zb_witnessMap, Real.dist_eq,
+      show x / 2 ^ n - y / 2 ^ n = (x - y) / 2 ^ n by ring, abs_div,
+      abs_of_pos (by positivity : (0 : ℝ) < 2 ^ n), one_mul, div_pow, one_pow]
+    exact (div_le_div_iff_of_pos_right (by positivity : (0 : ℝ) < 2 ^ n)).2
+      (abs_le.2 ⟨by linarith [hx.1, hx.2, hy.1, hy.2],
+        by linarith [hx.1, hx.2, hy.1, hy.2]⟩)
+
+theorem measurable_witnessMap : Measurable (Ψ witnessMap) :=
+  measurable_snd.div_const 2
+
+theorem measurable_negativeMap : Measurable (Ψ negativeMap) :=
+  measurable_snd
+
+/-- Non-vacuity witness. Every hypothesis of `converge` holds for
+the halving map (`witnessMap_contracting`, `measurable_witnessMap`,
+reference start `0 ∈ Set.Icc 0 1`, start `1 ∈ Set.Icc 0 1`), and
+the headline is applied by name: from `1` the forward chain
+converges in law to the law of `Zlim witnessMap 0`. -/
+theorem converge_witness (f : ℝ →ᵇ ℝ≥0) :
+    Tendsto (fun n => ∫⁻ ω, (f (X witnessMap n ω 1) : ℝ≥0∞)
+        ∂(Measure.infinitePi fun _ : ℕ => Measure.dirac (0 : Fin 1))) atTop
+      (𝓝 (∫⁻ z, (f z : ℝ≥0∞)
+        ∂((Measure.infinitePi fun _ : ℕ => Measure.dirac (0 : Fin 1)).map
+          (Zlim witnessMap 0)))) :=
+  converge (Measure.dirac 0) witnessMap_contracting measurable_witnessMap
+    ⟨le_refl 0, zero_le_one⟩ ⟨zero_le_one, le_refl 1⟩ f
+
+/-- NEGATIVE. The same `K = Set.Icc 0 1`, `C = 1`, `κ = 1/2`,
+one-state law and starts, but the map is the identity
+`negativeMap a y = y`: the `closed`, `maps`, `cont`, `κ0` and `κ1`
+fields of `Contracting`, joint measurability and both start
+memberships are retained, while the named hypothesis
+`close : ∀ n ω, ∀ x ∈ K, ∀ y ∈ K, dist (Zb T n ω x) (Zb T n ω y) ≤ C * κ ^ n`
+is dropped, since at `n = 1` the starts `0` and `1` are still at
+distance `1 > 1/2`. The conclusion fails for `witnessF`: the
+forward chain stays at `1`, so its test integral stays at `1`,
+while `Zlim negativeMap 0 = 0` gives `0`. -/
+theorem converge_close_drop_NEGATIVE :
+    IsClosed (Set.Icc (0 : ℝ) 1) ∧
+      (∀ a, ∀ y ∈ Set.Icc (0 : ℝ) 1, negativeMap a y ∈ Set.Icc (0 : ℝ) 1) ∧
+      (∀ a, ContinuousOn (negativeMap a) (Set.Icc (0 : ℝ) 1)) ∧
+      (0 : ℝ) ≤ 1 / 2 ∧ (1 : ℝ) / 2 < 1 ∧
+      ¬ (∀ n ω, ∀ x ∈ Set.Icc (0 : ℝ) 1, ∀ y ∈ Set.Icc (0 : ℝ) 1,
+          dist (Zb negativeMap n ω x) (Zb negativeMap n ω y) ≤ 1 * (1 / 2) ^ n) ∧
+      Measurable (Ψ negativeMap) ∧
+      (0 : ℝ) ∈ Set.Icc (0 : ℝ) 1 ∧ (1 : ℝ) ∈ Set.Icc (0 : ℝ) 1 ∧
+      ¬ Tendsto (fun n => ∫⁻ ω, (witnessF (X negativeMap n ω 1) : ℝ≥0∞)
+            ∂(Measure.infinitePi fun _ : ℕ => Measure.dirac (0 : Fin 1))) atTop
+          (𝓝 (∫⁻ z, (witnessF z : ℝ≥0∞)
+            ∂((Measure.infinitePi fun _ : ℕ => Measure.dirac (0 : Fin 1)).map
+              (Zlim negativeMap 0)))) := by
+  refine ⟨isClosed_Icc, fun a y hy => hy,
+    fun a => continuousOn_id, by norm_num, by norm_num, fun hclose => ?_,
+    measurable_negativeMap, ⟨le_refl 0, zero_le_one⟩,
+    ⟨zero_le_one, le_refl 1⟩, fun hlim => ?_⟩
+  · have h1 := hclose 1 (fun _ => 0) 0 ⟨le_refl 0, zero_le_one⟩ 1
+      ⟨zero_le_one, le_refl 1⟩
+    rw [Zb_negativeMap, Zb_negativeMap] at h1
+    norm_num [Real.dist_eq] at h1
+  · have hconst : (fun n => ∫⁻ ω, (witnessF (X negativeMap n ω 1) : ℝ≥0∞)
+          ∂(Measure.infinitePi fun _ : ℕ => Measure.dirac (0 : Fin 1)))
+        = fun _ => (1 : ℝ≥0∞) := by
+      funext n
+      rw [show (fun ω => (witnessF (X negativeMap n ω 1) : ℝ≥0∞)) = fun _ => 1 from
+        funext fun ω => by rw [X_negativeMap]; exact witnessF_one]
+      simp
+    have hRHS : (∫⁻ z, (witnessF z : ℝ≥0∞)
+          ∂((Measure.infinitePi fun _ : ℕ => Measure.dirac (0 : Fin 1)).map
+            (Zlim negativeMap 0))) = 0 := by
+      rw [show Zlim negativeMap 0 = fun _ => (0 : ℝ) from
+        funext fun ω => Zlim_negativeMap 0 ω, Measure.map_const]
+      simp only [measure_univ, one_smul]
+      simp [witnessF_zero]
+    rw [hconst, hRHS] at hlim
+    exact one_ne_zero (tendsto_nhds_unique tendsto_const_nhds hlim)
+
+
 end LetacGeneral
 
 end
@@ -352,3 +510,5 @@ end
 #print axioms LetacGeneral.stationary
 #print axioms LetacGeneral.unique
 #print axioms LetacGeneral.converge
+#print axioms LetacGeneral.converge_witness
+#print axioms LetacGeneral.converge_close_drop_NEGATIVE

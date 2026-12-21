@@ -65,6 +65,13 @@ worker policy, accumulation threshold, saving feedback.
   constrained consumption falls short by the signed gap `(1 - β) * H -
   β * w > 0`. Stochastic form is Stage 1193.
 
+- `saving_feedback_witness`: headline applied by name at one operator,
+  owner saving `3`, worker saving `2`, goods investment `2`, compute
+  investment `6`, constant capital `4`, depreciation `1 / 2`.
+- `saving_feedback_NEGATIVE_dropping_hfin` (NEGATIVE): same model with
+  owner saving `4`; every other headline hypothesis is retained and
+  only `hfin` fails, and the funding conclusion fails.
+
 ## Not claimed
 
 Labour and compute paths supplied (Stages 1179, 1174: 1179 had not
@@ -88,3 +95,5 @@ named arguments are supplied explicitly on citations with
 section-implicit parameters (`constant_saves_iff`, `constant_case`,
 `hand_to_mouth_optimal`, `borrowing_needed`, `funding_identity`).
 Manifest, lakefile and axiom-log entries follow CI confirmation.
+
+Backfill witness/NEGATIVE added in this pass, not compiled locally; CI is the verdict. Audited `#print axioms` count for this module: 9 → 11. Status remains PARTIAL.

@@ -1,7 +1,9 @@
 # Stage 1169: Firm optimal compute demand
 
 **Module:** `formal/FirmOptimalComputeDemand.lean`
-**Status: PARTIAL**
+**Status: PARTIAL** (aligned to the formal header; no upgrade).
+Backfill witness/NEGATIVE below are not compiled and no CI verdict
+is in evidence for them.
 
 ## What is proved
 
@@ -34,8 +36,15 @@ enter only as a positive constant.
   arbitrarily expensive compute.
 - `demand_unbounded_low_price` (NEGATIVE): `p → 0⁺` gives `Cstar → ∞`.
   The firm side alone does not pin the price; supply must.
+- `witness1169_profit_max` — concrete witness
+  (`A = K = L = p = rent = wage = 1`, `α = 1/4`, `γ = 1/2`)
+  applying `profit_max` by name.
+- `negative1169_dropping_hγ1` (NEGATIVE) — dropping named hypothesis
+  `hγ1` (`γ < 1`): `γ = 2` with `0 < γ` retained, profit at
+  `C = 10` exceeds profit at `Cstar`, so `Cstar` is not the global
+  maximiser.
 
-14 audited declarations, each with `#print axioms`.
+16 audited declarations, each with `#print axioms`.
 
 ## Supplied vs derived
 
@@ -60,6 +69,5 @@ real economy.
 
 ## Compile status
 
-Integrated. Import oleans are not present in the local build tree, so CI is the
-first full compiler; a stub-import compile of the module body was used to
-check proof scripts where possible.
+Backfill witness/NEGATIVE not compiled; no CI verdict in evidence
+for them.

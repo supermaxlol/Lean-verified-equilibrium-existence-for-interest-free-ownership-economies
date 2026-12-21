@@ -133,3 +133,20 @@ imports); unused-import lint if any import resolves only
 transitively (all are used by qualified name). Proofs are
 otherwise direct citations and elementary arithmetic; no
 statement gaps known.
+
+## Backfill witness/NEGATIVE (not compiled)
+
+Check-first found NEGATIVEs but no concrete witness applying a
+headline by name, so one pair was added, additions only:
+`funding_walras_leg_witness` applies `funding_walras_leg` at a
+one-operator, one-input context with zero goods investment,
+unit funds, saving `1` and retained cash `2` (par funding
+contribution at allocation `0`, Walras-value form at price `1`
+on `(1, 2, 3, 4)`); `funding_negative_saving_NEGATIVE` is the
+same model dropping the named hypothesis
+`hsav : 0 ≤ ctx.savings` (saving `-1`, retained `2`: funding
+component vanishes but `Funding` fails). Corrected count: 12
+declarations (1 definition, 1 structure, 10 theorems), 12
+`#print axioms` lines. Status unchanged; no label upgrade.
+These additions were not compiled in this round; the CI
+verdict is still owed.

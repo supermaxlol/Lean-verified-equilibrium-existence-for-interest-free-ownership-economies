@@ -1,6 +1,6 @@
 # Stage 1108: StochasticProduction (a stochastic economy with production and saving)
 
-File: [`formal/StochasticProduction.lean`](../../formal/StochasticProduction.lean) (13 audited declarations; imports `StochasticEconomy`, `EnterpriseInvest`, `LabourConverge`, `CRRAValueIteration`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/StochasticProduction.lean`](../../formal/StochasticProduction.lean) (14 audited declarations; imports `StochasticEconomy`, `EnterpriseInvest`, `LabourConverge`, `CRRAValueIteration`). Not compiled in this backfill round; no CI verdict in evidence. Label **PARTIAL** aligned to the formal header; no mismatch, no upgrade.
 
 Status: **PARTIAL**. Log utility and full depreciation in this stage. Euler pinning and transversality are stated. Owner worker equilibrium with partial depreciation is OPEN. Worker optimality with partial depreciation is OPEN. The planner problem with partial depreciation is OPEN.
 
@@ -15,6 +15,7 @@ Status: **PARTIAL**. Log utility and full depreciation in this stage. Euler pinn
 * `income_exhausts`, `resources`, `investment_financed`: rent plus wage is output in every state, consumption plus investment is output, and investment is the saved share of output, matched by the investment identity.
 
 * `euler_without_kernel_NEGATIVE` (NEGATIVE): without a stochastic kernel, `s = α β` need not satisfy the Euler equation.
+* `witness_euler_iff`: witness applying `euler_iff` by name at one state with the identity kernel, `Z = 1`, `α = β = 1 / 2`, `s = 1 / 4 = α β`, `k = 1`, where the Euler equation holds; the paired NEGATIVE is the existing `euler_without_kernel_NEGATIVE`, dropping the single named hypothesis `hP` in the same numerical model.
 
 **Built on.** Stage 1040 (`Stochastic`, `expect`, `expect_const`), Stage 1005 (`output`, `rent`, `wage`), Stage 1012 (`rent_mul`, `wage_mul`, `invest`), Stage 1009 (`sstar`), Stage 768 (`root_pow`).
 

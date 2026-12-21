@@ -33,3 +33,10 @@ The OPEN items above are kept as originally written. Later stages settled them a
 
 - Closed by 742, 747, 748, 749: price step and full D1.
 - Nothing in this note stays OPEN.
+
+## Witness / NEGATIVE backfill (check-first)
+
+Label: PROVED, as in this note (the file header defers to the note for the label; no mismatch, no label change).
+`negishi_shares_continuous_witness` applies `negishi_shares_continuous` by name to one household/state/asset (all `Unit`), `θ = 1`, `K = 0`, `c = 0`, `π = 1`, `R = 1`, `y = 1`: a maximiser selection for every positive weight profile with continuous wealth profile and spending shares.
+`argmax_image_without_unique_NEGATIVE` drops the named hypothesis `huniq` in `argmax_image_continuous`, with constant objective `F = 0`, `B = Icc 0 1`, `g = id`, selection `sel p = if p ≤ 0 then 0 else 1` (every `sel p` proved a maximiser; continuity of `F`/`g` and closedness/compactness of `B` retained in the model); `g ∘ sel` is discontinuous at `0`.
+Added this round; not compiled yet and no axiom-audit output for these new declarations is in evidence yet (the qualified `#print axioms` audits for both are in the file, their output is not yet in evidence).

@@ -346,6 +346,58 @@ theorem power_share_tendsto [Nonempty H] (hb : 0 < b) (hr : 0 ≤ r) (hl0 : 0 < 
   · exact share_tendsto (strict_gap hb hr hl0 hl1 h) hpos i
   · exact share_tendsto (edge_gap hb hl0 hl1 h) hpos i
 
+/-! ## Concrete witness and NEGATIVE for `power_share_tendsto`
+
+Three households, `r = 3`, `lam = 1 / 2`, on the two-household line
+`3 * (1 - 1 / 2) = 1 + 1 / 2`, start `![1, 2, 3]`. The witness has
+`b = 1`; the NEGATIVE has `b = 0`. -/
+
+/-- Non-vacuity witness. Every hypothesis of `power_share_tendsto` holds
+for the concrete model (`hb`, `hr`, `hl0`, `hl1`, `hcond` and `hpos` are
+checked in the proof), and the headline is applied by name: household
+`0`'s share tends to `1 / 3`. -/
+theorem power_share_tendsto_witness :
+    Tendsto (fun t => x ((gstep (fun k => ((1 : ℝ) * k) ^ (3 : ℝ)) (1 / 2))^[t]
+        ![1, 2, 3]) 0) atTop (𝓝 (1 / Fintype.card (Fin 3))) :=
+  power_share_tendsto (H := Fin 3) (b := 1) (r := 3) (lam := 1 / 2)
+    one_pos (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (fun k => by fin_cases k <;> norm_num) 0
+
+/-- NEGATIVE. The same model with the named hypothesis `hb : 0 < b`
+dropped and `b = 0`; `hr`, `hl0`, `hl1`, `hcond` and `hpos` are retained.
+With `b = 0` every contribution is `(0 * k) ^ 3 = 0`, so holdings never
+move and household `0`'s share stays at `1 / 6`, not `1 / 3`. -/
+theorem power_share_tendsto_hb_drop_NEGATIVE :
+    (0 : ℝ) ≤ 3 ∧ (0 : ℝ) < 1 / 2 ∧ (1 / 2 : ℝ) < 1 ∧
+      (3 : ℝ) * (1 - 1 / 2) ≤ 1 + 1 / 2 ∧
+      (∀ k, 0 < (![1, 2, 3] : Fin 3 → ℝ) k) ∧ ¬ (0 : ℝ) < 0 ∧
+      ¬ Tendsto (fun t => x ((gstep (fun k => ((0 : ℝ) * k) ^ (3 : ℝ)) (1 / 2))^[t]
+          ![1, 2, 3]) 0) atTop (𝓝 (1 / Fintype.card (Fin 3))) := by
+  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num,
+    fun k => by fin_cases k <;> norm_num, by norm_num, fun hT => ?_⟩
+  have hstep : ∀ v : Fin 3 → ℝ,
+      gstep (fun k => ((0 : ℝ) * k) ^ (3 : ℝ)) (1 / 2) v = v := by
+    intro v
+    funext i
+    show v i + ((0 : ℝ) * kf (1 / 2) (x v i)) ^ (3 : ℝ) = v i
+    rw [zero_mul, Real.zero_rpow (by norm_num), add_zero]
+  have hconst : ∀ t : ℕ,
+      x ((gstep (fun k => ((0 : ℝ) * k) ^ (3 : ℝ)) (1 / 2))^[t] ![1, 2, 3]) 0
+        = 1 / 6 := by
+    intro t
+    have hiter : (gstep (fun k => ((0 : ℝ) * k) ^ (3 : ℝ)) (1 / 2))^[t]
+        (![1, 2, 3] : Fin 3 → ℝ) = ![1, 2, 3] := by
+      induction t with
+      | zero => rfl
+      | succ t ih => rw [Function.iterate_succ_apply', ih, hstep]
+    rw [hiter]
+    norm_num [HoldingsFeedback.x, Fin.sum_univ_three]
+  have heq : (fun t => x ((gstep (fun k => ((0 : ℝ) * k) ^ (3 : ℝ)) (1 / 2))^[t]
+      ![1, 2, 3]) 0) = fun _ => (1 / 6 : ℝ) := funext hconst
+  rw [heq] at hT
+  have hlim := tendsto_nhds_unique hT tendsto_const_nhds
+  norm_num [Fintype.card_fin] at hlim
+
 end ManyEqualisation
 
 end
@@ -371,3 +423,5 @@ end
 #print axioms ManyEqualisation.strict_gap
 #print axioms ManyEqualisation.edge_gap
 #print axioms ManyEqualisation.power_share_tendsto
+#print axioms ManyEqualisation.power_share_tendsto_witness
+#print axioms ManyEqualisation.power_share_tendsto_hb_drop_NEGATIVE

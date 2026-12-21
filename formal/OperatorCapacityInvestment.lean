@@ -542,6 +542,36 @@ theorem price_given_threshold {p q δh ρ : ℝ} (hq : 0 < q) :
     q * (δh + ρ) < p ↔ δh < p / q - ρ :=
   ComputeInvestment.threshold_iff hq
 
+/-- Concrete witness: two operators, spending `8`, unit cost
+`c + u = 1 + 1`. Applies `symmetric_nash_exists` by name. -/
+theorem witness1161_symmetric_nash :
+    InvestNash 8 1 1 (fun _ : Fin 2 => 8 * ((Fintype.card (Fin 2) : ℝ) - 1)
+        / ((Fintype.card (Fin 2) : ℝ) ^ 2 * (1 + 1))) ∧
+    ∑ _i : Fin 2, 8 * ((Fintype.card (Fin 2) : ℝ) - 1)
+        / ((Fintype.card (Fin 2) : ℝ) ^ 2 * (1 + 1))
+      = 8 * ((Fintype.card (Fin 2) : ℝ) - 1)
+        / ((Fintype.card (Fin 2) : ℝ) * (1 + 1)) ∧
+    8 / (8 * ((Fintype.card (Fin 2) : ℝ) - 1)
+        / ((Fintype.card (Fin 2) : ℝ) * (1 + 1)))
+      = (Fintype.card (Fin 2) : ℝ) * (1 + 1)
+        / ((Fintype.card (Fin 2) : ℝ) - 1) ∧
+    ∀ j : Fin 2, investPayoff 8 1 1
+        (fun _ : Fin 2 => 8 * ((Fintype.card (Fin 2) : ℝ) - 1)
+          / ((Fintype.card (Fin 2) : ℝ) ^ 2 * (1 + 1))) j
+      = 8 / (Fintype.card (Fin 2) : ℝ) ^ 2 :=
+  symmetric_nash_exists (J := Fin 2) (M := 8) (c := 1) (u := 1)
+    (by norm_num) (by norm_num) (by norm_num [Fintype.card_fin])
+
+/-- NEGATIVE dropping the named hypothesis `hn`
+(`2 ≤ Fintype.card J`): with one operator the symmetric formula
+gives capacity `0`, whose total is not positive, so it is not Nash,
+although `hM` and `hw` still hold. -/
+theorem negative1161_dropping_hn :
+    (0 : ℝ) < 8 ∧ 0 < 1 + 1 ∧ ¬ 2 ≤ Fintype.card (Fin 1) ∧
+    ¬ InvestNash 8 1 1 (fun _ : Fin 1 => (0 : ℝ)) :=
+  ⟨by norm_num, by norm_num, by norm_num [Fintype.card_fin],
+    fun h => by simpa using h.2.1⟩
+
 end OperatorCapacityInvestment
 
 #print axioms OperatorCapacityInvestment.investPayoff_update
@@ -555,3 +585,5 @@ end OperatorCapacityInvestment
 #print axioms OperatorCapacityInvestment.tied_input_blocks_investment
 #print axioms OperatorCapacityInvestment.monopoly_degenerate
 #print axioms OperatorCapacityInvestment.price_given_threshold
+#print axioms OperatorCapacityInvestment.witness1161_symmetric_nash
+#print axioms OperatorCapacityInvestment.negative1161_dropping_hn

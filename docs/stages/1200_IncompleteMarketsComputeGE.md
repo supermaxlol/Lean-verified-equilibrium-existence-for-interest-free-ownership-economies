@@ -8,7 +8,7 @@ markets clear, spot markets clear as in Stage 1193, and the allocation is
 constrained-inefficient against the Stage 1194 Borch benchmark with the
 welfare gap signed.
 
-**Status: PARTIAL** (per design). 1 structure + 11 theorems, each theorem
+**Status: PARTIAL** (per design). 1 structure + 13 theorems, each theorem
 with `#print axioms`; no sorry/admit. Restricted existence by the
 Negishi/payoff-clearing route on finite states; production-side claim
 supply endogeneity is Wave 7 (Stages 1207–1208).
@@ -94,3 +94,15 @@ Uniqueness of equilibrium or state prices (opposite proved); efficiency
 of the restricted allocation; costless span expansion; general fixed
 point; any number about a real economy. Manifest/lakefile/axiom-log
 entries follow CI confirmation.
+
+## Backfill audit
+
+Witness: `zero_net_supply_clearing_witness` applies
+`zero_net_supply_clearing` by name at `ι = Fin 2`, `J = Unit`, holdings
+and endowments `1`/`-1` in the single claim, so the claim clears at
+`0`. NEGATIVE: `zero_net_supply_clearing_NEGATIVE` drops the single
+named hypothesis `hzero` (zero net supply) in the same model; clearing
+alone with constant holdings/endowments `1` leaves total holdings `2`,
+not `0`. Both carry qualified `#print axioms`. Label: PARTIAL,
+retained, not upgraded. Not compiled in this backfill round; no CI
+verdict in evidence.

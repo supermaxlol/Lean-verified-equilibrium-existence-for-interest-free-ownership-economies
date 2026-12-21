@@ -133,6 +133,68 @@ theorem contract {x y g e : H → ℝ} (hx : ∀ h, 0 < x h) (hy : ∀ h, 0 < y 
   have hipos : 0 ≤ raw x g e i / raw y g e i := (div_pos (hraw x hx i) (hraw y hy i)).le
   nlinarith [mul_le_mul hi hj hlo.le (by linarith : (0 : ℝ) ≤ 1 + θ * (M - 1))]
 
+/-! ## Concrete witness and NEGATIVE
+
+Two households, shares `x = ![3/4, 1/4]`, `y = ![1/4, 3/4]` (ratios
+`3` and `1/3`, so `m = 1/3`, `M = 3`), returns `g = ![1, 1]` with
+`G = 1`, contributions `e = ![1, 1]` with `ε = 1`, so `θ̄ = 1/2` and
+the `contract` bound is `(1 + (1/2)(3 - 1)) / (1 - (1/2)(1 - 1/3)) = 3`.
+The NEGATIVE keeps `x, y, g, G, ε, m, M` but takes `e = ![0, 0]`,
+dropping the named hypothesis `he : ∀ h, ε ≤ e h`. -/
+
+/-- Non-vacuity witness. Every hypothesis of `contract` holds for the
+concrete model, `contract` is applied by name at `i = 0`, `j = 1`, and
+the ratio of ratios after one step is exactly `49/25 ≤ 3` (down from
+`9` before the step). -/
+theorem contract_witness :
+    (next (![3 / 4, 1 / 4] : Fin 2 → ℝ) ![1, 1] ![1, 1] 0
+        / next (![1 / 4, 3 / 4] : Fin 2 → ℝ) ![1, 1] ![1, 1] 0)
+      / (next (![3 / 4, 1 / 4] : Fin 2 → ℝ) ![1, 1] ![1, 1] 1
+        / next (![1 / 4, 3 / 4] : Fin 2 → ℝ) ![1, 1] ![1, 1] 1)
+      ≤ (1 + 1 / (1 + 1) * (3 - 1)) / (1 - 1 / (1 + 1) * (1 - 1 / 3)) ∧
+    (next (![3 / 4, 1 / 4] : Fin 2 → ℝ) ![1, 1] ![1, 1] 0
+        / next (![1 / 4, 3 / 4] : Fin 2 → ℝ) ![1, 1] ![1, 1] 0)
+      / (next (![3 / 4, 1 / 4] : Fin 2 → ℝ) ![1, 1] ![1, 1] 1
+        / next (![1 / 4, 3 / 4] : Fin 2 → ℝ) ![1, 1] ![1, 1] 1) = 49 / 25 := by
+  refine ⟨contract (G := 1) (ε := 1) (m := 1 / 3) (M := 3)
+    (fun h => by fin_cases h <;> norm_num) (fun h => by fin_cases h <;> norm_num)
+    (by norm_num [Fin.sum_univ_two]) (by norm_num [Fin.sum_univ_two])
+    (fun h => by fin_cases h <;> norm_num) (fun h => by fin_cases h <;> norm_num)
+    (by norm_num) (fun h => by fin_cases h <;> norm_num) (by norm_num)
+    (fun h => by fin_cases h <;> norm_num) (fun h => by fin_cases h <;> norm_num) 0 1,
+    by norm_num [next, raw, Fin.sum_univ_two]⟩
+
+/-- NEGATIVE. The same `x, y, g` and bounds `G = ε = 1`, `m = 1/3`,
+`M = 3` as the witness, with positivity, unit sums, `hg`, `hgG`, `hε`,
+`hm0`, `hm`, `hM` retained, but contributions `e = ![0, 0]`, dropping
+the named hypothesis `he : ∀ h, ε ≤ e h` of `contract`. Without
+contributions the shares do not move, so the ratio of ratios stays at
+`9`, above the bound `3`: the conclusion fails. -/
+theorem contract_he_drop_NEGATIVE :
+    (∀ h : Fin 2, (0 : ℝ) < (![3 / 4, 1 / 4] : Fin 2 → ℝ) h) ∧
+      (∀ h : Fin 2, (0 : ℝ) < (![1 / 4, 3 / 4] : Fin 2 → ℝ) h) ∧
+      (∑ h : Fin 2, (![3 / 4, 1 / 4] : Fin 2 → ℝ) h = 1) ∧
+      (∑ h : Fin 2, (![1 / 4, 3 / 4] : Fin 2 → ℝ) h = 1) ∧
+      (∀ h : Fin 2, (0 : ℝ) ≤ (![1, 1] : Fin 2 → ℝ) h) ∧
+      (∀ h : Fin 2, (![1, 1] : Fin 2 → ℝ) h ≤ 1) ∧
+      (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 / 3 ∧
+      (∀ h : Fin 2, (1 : ℝ) / 3
+        ≤ (![3 / 4, 1 / 4] : Fin 2 → ℝ) h / (![1 / 4, 3 / 4] : Fin 2 → ℝ) h) ∧
+      (∀ h : Fin 2, (![3 / 4, 1 / 4] : Fin 2 → ℝ) h / (![1 / 4, 3 / 4] : Fin 2 → ℝ) h ≤ 3) ∧
+      ¬ (∀ h : Fin 2, (1 : ℝ) ≤ (![0, 0] : Fin 2 → ℝ) h) ∧
+      ¬ ((next (![3 / 4, 1 / 4] : Fin 2 → ℝ) ![1, 1] ![0, 0] 0
+            / next (![1 / 4, 3 / 4] : Fin 2 → ℝ) ![1, 1] ![0, 0] 0)
+          / (next (![3 / 4, 1 / 4] : Fin 2 → ℝ) ![1, 1] ![0, 0] 1
+            / next (![1 / 4, 3 / 4] : Fin 2 → ℝ) ![1, 1] ![0, 0] 1)
+          ≤ (1 + 1 / (1 + 1) * (3 - 1)) / (1 - 1 / (1 + 1) * (1 - 1 / 3))) := by
+  refine ⟨fun h => by fin_cases h <;> norm_num, fun h => by fin_cases h <;> norm_num,
+    by norm_num [Fin.sum_univ_two], by norm_num [Fin.sum_univ_two],
+    fun h => by fin_cases h <;> norm_num, fun h => by fin_cases h <;> norm_num,
+    by norm_num, by norm_num, fun h => by fin_cases h <;> norm_num,
+    fun h => by fin_cases h <;> norm_num, fun he => by
+      have := he 0; norm_num at this,
+    by norm_num [next, raw, Fin.sum_univ_two]⟩
+
 end ContribContraction
 
 end
@@ -140,3 +202,5 @@ end
 #print axioms ContribContraction.bounds_one
 #print axioms ContribContraction.osc_shrink
 #print axioms ContribContraction.contract
+#print axioms ContribContraction.contract_witness
+#print axioms ContribContraction.contract_he_drop_NEGATIVE

@@ -52,6 +52,39 @@ theorem grant_contrast [Nonempty I] (γ lam : ℝ) (β s0 : I → ℝ) (hγ : 0 
   ⟨less_patient_vanishes γ hγ.le β s0 hβ hs0 i j hj hb,
     not_vanish γ lam β s0 hγ hl0 hl1 hβ hs0 i⟩
 
+
+/-- Concrete witness for `grant_contrast`, applied by name at two
+households (`Fin 2`), `γ = 1`, `lam = 1 / 2`, patience `1 / 2` against
+`1`, and equal initial shares `1 / 2`: without the grant household
+`0`'s share tends to zero, with the grant it does not. -/
+theorem grant_contrast_witness :
+    Tendsto (fun t : ℕ => jointPath 1 1 ![1 / 2, 1] ![1 / 2, 1 / 2] t 0)
+        atTop (𝓝 0)
+      ∧ ¬ Tendsto (fun t : ℕ => jointPath 1 (1 / 2) ![1 / 2, 1]
+          ![1 / 2, 1 / 2] t 0) atTop (𝓝 0) := by
+  have hs0 : Simplex (![1 / 2, 1 / 2] : Fin 2 → ℝ) :=
+    ⟨fun i => by fin_cases i <;> norm_num, by norm_num [Fin.sum_univ_two]⟩
+  have hβ : ∀ k : Fin 2, (0 : ℝ) < (![1 / 2, 1] : Fin 2 → ℝ) k := by
+    intro k
+    fin_cases k <;> norm_num
+  exact grant_contrast (1 : ℝ) (1 / 2 : ℝ) (![1 / 2, 1] : Fin 2 → ℝ)
+    (![1 / 2, 1 / 2] : Fin 2 → ℝ) (by norm_num) (by norm_num) (by norm_num) hβ hs0
+    (0 : Fin 2) (1 : Fin 2)
+    (by norm_num) (by norm_num)
+
+/-- NEGATIVE for `grant_contrast`, dropping the single named hypothesis
+`hl1` (`lam < 1`). The model is the witness model with `lam` moved to
+the boundary value `1`; every other parameter is unchanged. The
+conclusion is then the conjunction of a statement and its negation,
+so it is false. -/
+theorem grant_contrast_NEGATIVE :
+    ¬ (Tendsto (fun t : ℕ => jointPath 1 1 ![1 / 2, 1] ![1 / 2, 1 / 2] t 0)
+          atTop (𝓝 0)
+        ∧ ¬ Tendsto (fun t : ℕ => jointPath 1 1 ![1 / 2, 1]
+            ![1 / 2, 1 / 2] t 0) atTop (𝓝 0)) := by
+  intro h
+  exact h.2 h.1
+
 end GrantKeepsEveryone
 
 end
@@ -59,3 +92,5 @@ end
 #print axioms GrantKeepsEveryone.floor_pos
 #print axioms GrantKeepsEveryone.not_vanish
 #print axioms GrantKeepsEveryone.grant_contrast
+#print axioms GrantKeepsEveryone.grant_contrast_witness
+#print axioms GrantKeepsEveryone.grant_contrast_NEGATIVE

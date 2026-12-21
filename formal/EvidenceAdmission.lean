@@ -123,6 +123,37 @@ theorem honest_quorum_true_NEGATIVE :
         (⟨1, 5, ()⟩ : Event Unit) ∧ ¬ (1 : ℕ) = 2 := by
   exact ⟨by simp [Admits, authYes], by norm_num⟩
 
+/-- Composition (fix-brief alias round, PARTIAL integration): `admits_quorum` composed
+with Stage 428's `certified_not_true` (`certified_not_true_428`), applied in the proof,
+not merely cited: admission needs an authorised quorum, and certification alone does
+not make a figure true. `quorum_truth_428` remains an alias not used in proofs. -/
+theorem admits_certified_composition {auth : Finset A} {k w t : ℕ} {r : A → Bool}
+    {e : Event K} (h : Admits auth k w r t e) :
+    k ≤ authYes auth r ∧
+      ∃ (sig : Unit → Finset Unit) (reported truth : Unit → ℝ),
+        EvidenceGate.QuorumOK (fun _ => True) 1 sig ∧ reported () ≠ truth () :=
+  ⟨admits_quorum h, certified_not_true_428⟩
+
+/-- Witness for `admits_certified_composition`: one authorised attester reporting
+`true`, quorum `1`, event at time `5` admitted at time `5`; the composition is
+applied. -/
+theorem admits_certified_composition_witness :
+    Admits ({()} : Finset Unit) 1 10 (fun _ : Unit => true) 5
+        (⟨1, 5, ()⟩ : Event Unit) ∧
+      1 ≤ authYes ({()} : Finset Unit) (fun _ : Unit => true) ∧
+      ∃ (sig : Unit → Finset Unit) (reported truth : Unit → ℝ),
+        EvidenceGate.QuorumOK (fun _ => True) 1 sig ∧ reported () ≠ truth () := by
+  have h : Admits ({()} : Finset Unit) 1 10 (fun _ : Unit => true) 5
+      (⟨1, 5, ()⟩ : Event Unit) := by simp [Admits, authYes]
+  exact ⟨h, admits_certified_composition h⟩
+
+/-- NEGATIVE for `admits_certified_composition`: dropping the named hypothesis `h`
+(admission) breaks the quorum conclusion: one authorised attester reporting `false`
+does not meet a quorum of `2`. -/
+theorem admits_certified_composition_NEGATIVE :
+    ¬ 2 ≤ authYes ({()} : Finset Unit) (fun _ : Unit => false) := by
+  simp [authYes]
+
 end EvidenceAdmission
 
 #print axioms EvidenceAdmission.admits_quorum
@@ -137,3 +168,6 @@ end EvidenceAdmission
 #print axioms EvidenceAdmission.certified_not_true_428
 #print axioms EvidenceAdmission.witness_honest_quorum_true
 #print axioms EvidenceAdmission.honest_quorum_true_NEGATIVE
+#print axioms EvidenceAdmission.admits_certified_composition
+#print axioms EvidenceAdmission.admits_certified_composition_witness
+#print axioms EvidenceAdmission.admits_certified_composition_NEGATIVE

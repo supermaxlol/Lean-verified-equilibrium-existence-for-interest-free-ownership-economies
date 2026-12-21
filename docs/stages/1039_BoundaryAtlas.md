@@ -1,6 +1,6 @@
 # Stage 1039: BoundaryAtlas (mathematical boundary atlas, Stages 984-1038)
 
-File: [`formal/BoundaryAtlas.lean`](../../formal/BoundaryAtlas.lean) (52 audited declarations; imports Mathlib, `DomainAtlas`, `RamseyLimits`, `StrategicIssuance`, `FundingProvider`, `ReserveExit`, `CRRAOverlapSaving`, `FiatNoBubble`, `StoneGearyComplements`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/BoundaryAtlas.lean`](../../formal/BoundaryAtlas.lean) (54 audited declarations: 52 atlas aliases plus 2 backfill declarations; imports Mathlib, `DomainAtlas`, `RamseyLimits`, `StrategicIssuance`, `FundingProvider`, `ReserveExit`, `CRRAOverlapSaving`, `FiatNoBubble`, `StoneGearyComplements`). Evidence status for this backfill round: not compiled, no CI verdict in evidence.
 
 This stage proves nothing new. It collects the boundary and counterexample theorems of Stages
 984-1038 into one indexed list. Each entry `BoundaryAtlas.bNN_…` is an `alias` of the original
@@ -65,8 +65,17 @@ nothing, the original is listed. Stage 1038 has no boundary theorem. Stage 1035'
 | B51 | 1037 | `b51_fiat_zero` (`FiatNoBubble.fiat_zero`): fiat money worth `0` | NEGATIVE | finite households, own Euler equations with equality, own transversality, fixed `M > 0` |
 | B52 | 1035 | `b52_les_two_equilibria` (`StoneGearyComplements.les_two_equilibria`): two equilibria | NEGATIVE | Stone-Geary demand with subsistence equal to capacity, `γ = K` |
 
-Status: **PARTIAL** (atlas by import). Every entry listed is proved in its home stage and re-exported here. PARTIAL relative to a complete atlas of the
-library: the atlas covers theorem-level boundaries of Stages 984-1038 only.
+Status (aligned to the formal header): **PROVED** (by import); the entries are **NEGATIVE**
+results or sharp boundaries as labelled in the table. Label mismatch flagged: this note
+previously said **PARTIAL** (atlas by import), which does not match the formal header; the
+header label is used here, with its by-import qualification, and nothing is upgraded beyond
+it. Every entry listed is proved in its home stage and re-exported here; the atlas covers
+theorem-level boundaries of Stages 984-1038 only.
+
+Backfill: `witness_b49_constant_not_priced` applies entry `b49_constant_not_priced` by name
+at `β = 1/2`, constant price `c = 1`. NEGATIVE `b49_NEGATIVE_dropping_hβ1` drops the named
+hypothesis `hβ1` (`β < 1`) in the same model: at `β = 1` the constant price `1` is priced,
+so the not-priced conclusion fails without `hβ1`.
 
 ## Not claimed
 
@@ -76,7 +85,9 @@ Stages 989, 993, 1000, 1016 and 1023 for the economy of Stage 1024 are not liste
 
 ## Batch H audit
 
-Hollow test: all 52 declarations are aliases, so this stage is an atlas,
-not a new proof. It is relabelled PARTIAL as an atlas. Witness and
-NEGATIVE content sits in the home stages listed in the table. Composition
-is by import only. No entry statement was changed.
+Hollow test: all 52 atlas declarations are aliases, so this stage is an atlas,
+not a new proof; the formal header label is PROVED (by import) and the earlier
+PARTIAL relabel in this note is flagged above as a mismatch, not retained.
+Witness and NEGATIVE content sits in the home stages listed in the table, plus
+the `b49` backfill pair above. Composition is by import only. No entry
+statement was changed.

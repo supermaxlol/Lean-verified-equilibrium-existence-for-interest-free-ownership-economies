@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/PoolVote.lean`](../../formal/PoolVote.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 8 clean audits, no sorryAx).
+File: [`formal/PoolVote.lean`](../../formal/PoolVote.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 10 clean audits, no sorryAx).
 
 Label: **proved**, under the assumptions below.
 
@@ -26,3 +26,8 @@ may be private to one household. Pooling at rate `τ ∈ [0,1]` leaves `(1-τ) y
 
 Limits: incomes are observed and not affected by the rate (no moral hazard, no hidden losses);
 membership is compulsory once the vote is taken.
+
+## Witness/NEGATIVE backfill
+- `pool_vote_witness`: two households, two states, beliefs `![1/2, 1/2]` for both, incomes `![![1, 3], ![3, 1]]`, equal weights `![1, 1]`; all hypotheses checked and `pool_vote` applied.
+- `pool_vote_NEGATIVE`: same beliefs/incomes, named hypothesis `hw` (nonnegative weights) dropped at `w = ![-1, -1]` (`hp`, `hy` retained); against rival `x = m` all voters weakly prefer `m`, so undefeatedness would read `-2 ≤ 2 * (-2)`, false — no such rate exists.
+- Composition: `pool_vote` itself composes `condorcet`/`weighted_median` with `peak_exists`, `V_concave` and `wants_pool_iff`. Moral hazard/hidden losses remain outside the stage, as above.

@@ -146,5 +146,5 @@ supplied by named argument), `nonneg_of_mul_nonneg_left`
 and `div_lt_iff₀` / `le_div_iff₀` spellings, and
 `Finset.sum_range_succ` in the share telescoping.
 
-Fix note. New `lifecycle_headline` joins budget, smoothing, dividend, labour and ownership legs. `headline_witness` applies it. `headline_NEGATIVE` drops gross return one. Status stays PARTIAL. OPEN: joint hours and saving choice.
+Fix note. New `lifecycle_headline` joins budget, smoothing, dividend, labour and ownership legs. `headline_witness` applies it. `headline_NEGATIVE` drops gross return one. Status stays PARTIAL. OPEN: joint hours and saving choice. Pair already present on re-check (2026-12-21 backfill): no formal change this round, note only. Corrected count: 4 NEGATIVE theorems in total (3 stage NEGATIVEs above plus `headline_NEGATIVE`); 32 declarations, each with a qualified `#print axioms`. Not compiled locally this round; no compile claim — CI verdict is the parent's to obtain. Label remains PARTIAL, not upgraded.
 Composition OPEN: `cited_household_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.

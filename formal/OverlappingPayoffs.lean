@@ -154,6 +154,68 @@ theorem example_strict : EU exπ exR exq (fun j => exπ j * 4) < EU exπ exR exq
   have := Real.log_lt_log (by norm_num : (0 : ℝ) < 16) (by norm_num : (16 : ℝ) < 18)
   linarith
 
+
+/-- Witness for `kelly_optimal`: the two-state example (`exπ`, `exR`, `exq`,
+optimal spending `exy = ![3, 1]`) against the proportional portfolio
+`![2, 2]`. Every hypothesis is checked (the first-order condition by
+composing `example_foc`, state wealth by `example_W`) and `kelly_optimal`
+is applied. -/
+theorem kelly_optimal_witness :
+    (∀ s, 0 ≤ exπ s) ∧ (∀ j, 0 < exq j) ∧ (∀ s, 0 < W exR exq exy s) ∧
+      (∀ s, 0 < W exR exq (![2, 2] : Fin 2 → ℝ) s) ∧
+      (∑ j, (![2, 2] : Fin 2 → ℝ) j) = ∑ j, exy j ∧
+      (∀ j, ∑ s, exπ s * exR s j / (exq j * W exR exq exy s) = 1 / 4) ∧
+      EU exπ exR exq (![2, 2] : Fin 2 → ℝ) ≤ EU exπ exR exq exy := by
+  obtain ⟨hW0, hW1⟩ := example_W
+  have hπ : ∀ s, 0 ≤ exπ s := fun s => by fin_cases s <;> simp [exπ]
+  have hq : ∀ j, 0 < exq j := fun j => by fin_cases j <;> simp [exq]
+  have hW : ∀ s, 0 < W exR exq exy s := fun s => by
+    fin_cases s <;> simp [hW0, hW1]
+  have hW' : ∀ s, 0 < W exR exq (![2, 2] : Fin 2 → ℝ) s := fun s => by
+    fin_cases s <;> simp [W, exR, exq, Fin.sum_univ_two]; norm_num
+  have hsum : (∑ j, (![2, 2] : Fin 2 → ℝ) j) = ∑ j, exy j := by
+    simp [exy, Fin.sum_univ_two]; norm_num
+  exact ⟨hπ, hq, hW, hW', hsum, example_foc,
+    kelly_optimal exπ exR exq exy (![2, 2] : Fin 2 → ℝ) hπ hq hW hW' hsum
+      example_foc⟩
+
+/-- NEGATIVE for `kelly_optimal`: same `exπ`, `exR`, `exq`, but the named
+first-order hypothesis `hfoc` is dropped by taking the proportional
+portfolio `y = ![2, 2]` as the candidate and `y' = exy = ![3, 1]` as the
+rival; the other hypotheses still hold. No multiplier satisfies the
+first-order condition at `![2, 2]` (its two values are `5/16` and `3/16`),
+and optimality fails: by composing `example_strict`, `exy` gives strictly
+higher expected utility. -/
+theorem kelly_optimal_NEGATIVE :
+    (∀ s, 0 ≤ exπ s) ∧ (∀ j, 0 < exq j) ∧
+      (∀ s, 0 < W exR exq (![2, 2] : Fin 2 → ℝ) s) ∧
+      (∀ s, 0 < W exR exq exy s) ∧
+      (∑ j, exy j) = ∑ j, (![2, 2] : Fin 2 → ℝ) j ∧
+      ¬ (∃ lam : ℝ, ∀ j, ∑ s, exπ s * exR s j /
+          (exq j * W exR exq (![2, 2] : Fin 2 → ℝ) s) = lam) ∧
+      ¬ EU exπ exR exq exy ≤ EU exπ exR exq (![2, 2] : Fin 2 → ℝ) := by
+  obtain ⟨hW0, hW1⟩ := example_W
+  have hW' : ∀ s, 0 < W exR exq (![2, 2] : Fin 2 → ℝ) s := fun s => by
+    fin_cases s <;> simp [W, exR, exq, Fin.sum_univ_two]; norm_num
+  have hfoc : ¬ (∃ lam : ℝ, ∀ j, ∑ s, exπ s * exR s j /
+      (exq j * W exR exq (![2, 2] : Fin 2 → ℝ) s) = lam) := by
+    rintro ⟨lam, hlam⟩
+    have h0 := hlam 0
+    have h1 := hlam 1
+    simp only [Fin.sum_univ_two, W, exπ, exR, exq, Matrix.cons_val_zero,
+      Matrix.cons_val_one] at h0 h1
+    norm_num at h0 h1
+    rw [← h0] at h1; norm_num at h1
+  have hEU : EU exπ exR exq (![2, 2] : Fin 2 → ℝ)
+      = EU exπ exR exq (fun j => exπ j * 4) := by
+    congr 1; funext j; fin_cases j <;> simp [exπ] <;> norm_num
+  refine ⟨fun s => by fin_cases s <;> simp [exπ],
+    fun j => by fin_cases j <;> simp [exq], hW',
+    fun s => by fin_cases s <;> simp [hW0, hW1],
+    by simp [exy, Fin.sum_univ_two]; norm_num, hfoc, fun h => ?_⟩
+  rw [hEU] at h
+  exact not_le_of_gt example_strict h
+
 end OverlappingPayoffs
 
 end
@@ -166,3 +228,5 @@ end
 #print axioms OverlappingPayoffs.example_optimal
 #print axioms OverlappingPayoffs.example_not_proportional
 #print axioms OverlappingPayoffs.example_strict
+#print axioms OverlappingPayoffs.kelly_optimal_witness
+#print axioms OverlappingPayoffs.kelly_optimal_NEGATIVE

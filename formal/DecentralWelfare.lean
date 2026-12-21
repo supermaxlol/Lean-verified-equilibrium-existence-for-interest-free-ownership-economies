@@ -53,6 +53,13 @@ stationary equilibrium with saving share `s*`):
   path meeting Euler and transversality is a competitive equilibrium of the one-household
   ownership economy, and conversely (Stage 1002).
 
+* `no_overaccumulation_witness`: Stage 1025's two-type economy with `s = 1/4`, which is
+  `s*` at `β = 4/5`, is `Valid` with `λ < 1`; its stationary intensity is below the golden
+  rule (`no_overaccumulation` applied by name).
+* `no_overaccumulation_NEGATIVE_hsβ`: Stage 1025's economy as it stands (`s = 1/2 ≠ s*` at
+  `β = 4/5`) meets every other hypothesis, but every stationary intensity equals the golden
+  rule intensity, so the strict conclusion fails. So `hsβ` cannot be dropped.
+
 Status: **PARTIAL.** Every statement above is **PROVED**. The market and transfer results hold
 for the many-household equilibrium of Stage 1021. The welfare results hold only in the
 representative, per-worker economy at `s = s*`; the distribution results only at the stationary
@@ -269,6 +276,102 @@ theorem equilibrium_is_planner (V : e.Valid) {β K0 : ℝ} (k kk : ℕ → ℝ) 
   RamseyDecentral.equilibrium_is_planner e.α e.A β e.δ K0 k kk V.hα V.hα1 V.hA hβ hk0 hkk0 hk
     hkk hc hcc heu htvc U U' hU hU'
 
+/-- **Witness for `no_overaccumulation`.** Stage 1025's two-type economy with the
+saving share set to `1 / 4`, which is the patient share `sstar (1 / 2) (4 / 5) (1 / 4)`.
+It is `Valid` with `lam = 1 / 2 < 1`, a stationary equilibrium exists, and its intensity
+is below the golden rule with stationary consumption at most the golden-rule level.
+The proof applies `no_overaccumulation` by name at `β = 4 / 5`. -/
+theorem no_overaccumulation_witness :
+    ∃ e : ProductiveOwnershipEconomy (Fin 2), e.Valid ∧ e.lam < 1 ∧
+      e.s = LabourConverge.sstar e.α (4 / 5) e.δ ∧
+      ∃ Ks Ls ws rs γs : ℝ, ∃ ℓs xs : Fin 2 → ℝ,
+        e.Stationary Ks Ls ws rs γs ℓs xs ∧
+          Ks / Ls < GoldenCompare.kgold e.α e.A e.δ ∧
+          e.A * (Ks / Ls) ^ e.α - e.δ * (Ks / Ls) ≤
+            e.A * GoldenCompare.kgold e.α e.A e.δ ^ e.α -
+              e.δ * GoldenCompare.kgold e.α e.A e.δ := by
+  have hV : ({ MainExistence.witnessEcon with s := 1 / 4 } :
+      ProductiveOwnershipEconomy (Fin 2)).Valid :=
+    { hμ := MainExistence.witnessEcon_valid.hμ
+      hm := MainExistence.witnessEcon_valid.hm
+      hφ := MainExistence.witnessEcon_valid.hφ
+      hκ := MainExistence.witnessEcon_valid.hκ
+      hα := MainExistence.witnessEcon_valid.hα
+      hα1 := MainExistence.witnessEcon_valid.hα1
+      hA := MainExistence.witnessEcon_valid.hA
+      hm0 := MainExistence.witnessEcon_valid.hm0
+      hμ0 := MainExistence.witnessEcon_valid.hμ0
+      hδ := MainExistence.witnessEcon_valid.hδ
+      hδ1 := MainExistence.witnessEcon_valid.hδ1
+      hs := by
+        show (0 : ℝ) < 1 / 4
+        norm_num
+      hs1 := by
+        show (1 / 4 : ℝ) < 1
+        norm_num
+      hl0 := MainExistence.witnessEcon_valid.hl0
+      hl1 := MainExistence.witnessEcon_valid.hl1
+      hg := MainExistence.witnessEcon_valid.hg
+      hdg := MainExistence.witnessEcon_valid.hdg
+      hK0 := MainExistence.witnessEcon_valid.hK0
+      hx0 := MainExistence.witnessEcon_valid.hx0 }
+  obtain ⟨⟨Ks, Ls, ws, rs, γs, ℓs, xs, S⟩, -⟩ :=
+    hV.stationary_exists_unique (by
+      show (1 / 2 : ℝ) < 1
+      norm_num)
+  exact ⟨{ MainExistence.witnessEcon with s := 1 / 4 }, hV, by
+      show (1 / 2 : ℝ) < 1
+      norm_num, by
+      show (1 / 4 : ℝ) = LabourConverge.sstar (1 / 2) (4 / 5) (1 / 4)
+      unfold LabourConverge.sstar
+      norm_num,
+    Ks, Ls, ws, rs, γs, ℓs, xs, S,
+    no_overaccumulation (β := (4 / 5 : ℝ)) hV (by norm_num) (by norm_num) (by
+      show (1 / 4 : ℝ) = LabourConverge.sstar (1 / 2) (4 / 5) (1 / 4)
+      unfold LabourConverge.sstar
+      norm_num) S⟩
+
+/-- **NEGATIVE for `no_overaccumulation`, dropping `hsβ` (`s = s*`).** Stage 1025's
+economy as it stands: `Valid`, and at `β = 4 / 5` the discount hypotheses hold, but
+`s = 1 / 2` is not `sstar (1 / 2) (4 / 5) (1 / 4) = 1 / 4`. Every stationary intensity
+then equals the golden rule intensity (`ks 2 (1 / 2) (1 / 2) (1 / 4)` and
+`kgold (1 / 2) 2 (1 / 4)` are both `4 ^ 2`), so the strict conclusion
+`Ks / Ls < kgold …` fails for every stationary state. -/
+theorem no_overaccumulation_NEGATIVE_hsβ :
+    MainExistence.witnessEcon.Valid ∧ (0 : ℝ) < 4 / 5 ∧ (4 / 5 : ℝ) < 1 ∧
+      MainExistence.witnessEcon.s ≠
+        LabourConverge.sstar MainExistence.witnessEcon.α (4 / 5)
+          MainExistence.witnessEcon.δ ∧
+      ∀ Ks Ls ws rs γs : ℝ, ∀ ℓs xs : Fin 2 → ℝ,
+        MainExistence.witnessEcon.Stationary Ks Ls ws rs γs ℓs xs →
+        ¬ (Ks / Ls < GoldenCompare.kgold MainExistence.witnessEcon.α
+              MainExistence.witnessEcon.A MainExistence.witnessEcon.δ ∧
+            MainExistence.witnessEcon.A * (Ks / Ls) ^ MainExistence.witnessEcon.α -
+                MainExistence.witnessEcon.δ * (Ks / Ls) ≤
+              MainExistence.witnessEcon.A *
+                  GoldenCompare.kgold MainExistence.witnessEcon.α
+                    MainExistence.witnessEcon.A MainExistence.witnessEcon.δ ^
+                    MainExistence.witnessEcon.α -
+                MainExistence.witnessEcon.δ *
+                  GoldenCompare.kgold MainExistence.witnessEcon.α
+                    MainExistence.witnessEcon.A MainExistence.witnessEcon.δ) := by
+  refine ⟨MainExistence.witnessEcon_valid, by norm_num, by norm_num, ?_, ?_⟩
+  · show (1 / 2 : ℝ) ≠ LabourConverge.sstar (1 / 2) (4 / 5) (1 / 4)
+    unfold LabourConverge.sstar
+    norm_num
+  · intro Ks Ls ws rs γs ℓs xs S h
+    have hr := IntegratedStationary.ratio_ks MainExistence.witnessEcon_valid.hyp
+      MainExistence.witnessEcon_valid.hs MainExistence.witnessEcon_valid.hδ S
+    have heq : LabourTransition.ks 2 (1 / 2) (1 / 2) (1 / 4) =
+        GoldenCompare.kgold (1 / 2) 2 (1 / 4) := by
+      unfold LabourTransition.ks GoldenCompare.kgold
+      norm_num
+    rw [hr] at h
+    have h1 : LabourTransition.ks 2 (1 / 2) (1 / 2) (1 / 4) <
+        GoldenCompare.kgold (1 / 2) 2 (1 / 4) := h.1
+    rw [heq] at h1
+    exact lt_irrefl _ h1
+
 end DecentralWelfare
 
 #print axioms DecentralWelfare.firm_optimal
@@ -289,3 +392,5 @@ end DecentralWelfare
 #print axioms DecentralWelfare.decentralised
 #print axioms DecentralWelfare.planner_is_equilibrium
 #print axioms DecentralWelfare.equilibrium_is_planner
+#print axioms DecentralWelfare.no_overaccumulation_witness
+#print axioms DecentralWelfare.no_overaccumulation_NEGATIVE_hsβ

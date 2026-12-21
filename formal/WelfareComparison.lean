@@ -369,6 +369,44 @@ theorem welfare_comparison_witness :
       DebtContractPrimitive.residual,
       DebtContractPrimitive.debtPayoff]
 
+/-- **Backfill witness: headline applied by name.**
+`no_general_ranking` at the two exhibits: R0 Pareto-dominates
+R1 in exhibit one, R1 Pareto-dominates R0 in exhibit two, with
+the Stage 1294 equivalence and Stage 1296 equal-total-loss
+legs. -/
+theorem witness_no_general_ranking_backfill :
+    ParetoDominates exhibitR0Consumption
+      exhibitR1Consumption ∧
+    ParetoDominates exhibitDebtConsumption
+      exhibitNoSubscriptionConsumption ∧
+    FundingPortfolioAndGoodsClosure.invCOf 1
+        (InvestmentEquivalence.armFunds ⟨0, 3 / 4, 1 / 4, 0, 0⟩)
+        (1 / 2) = 1 / 2 ∧
+    LossIncidenceRegimes.lossOf (3 / 2) (1 / 2)
+        (![(1 / 2 : ℝ), 2] : Fin 2 → ℝ) (0 : Fin 2)
+      = 3 / 2 :=
+  no_general_ranking
+
+#print axioms WelfareComparison.witness_no_general_ranking_backfill
+
+/-- **NEGATIVE (backfill): dropping the strict leg.** Same
+exhibit-one R1 consumption vector compared with itself: the
+weak leg of `ParetoDominates` holds for every agent, but the
+named strict leg — some agent strictly better — fails, so
+there is no Pareto dominance. Weak improvement alone, with
+no strict gainer, is not dominance in either exhibit. -/
+theorem negative_pareto_without_strict_backfill :
+    (∀ i : Fin 2,
+      exhibitR1Consumption i ≤ exhibitR1Consumption i) ∧
+    ¬ ParetoDominates exhibitR1Consumption
+        exhibitR1Consumption := by
+  refine ⟨fun i => le_rfl, ?_⟩
+  intro h
+  obtain ⟨-, i, hi⟩ := h
+  exact lt_irrefl _ hi
+
+#print axioms WelfareComparison.negative_pareto_without_strict_backfill
+
 end WelfareComparison
 
 #print axioms WelfareComparison.ParetoDominates

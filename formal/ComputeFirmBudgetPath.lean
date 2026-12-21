@@ -69,6 +69,13 @@ funding condition against Stage 1148, and receipts absorption at competitive pri
   Stage 1148 `no_double_count`.
 * `one_date_specialisation`: at one date with the Stage 1126 lines, net cash is Stage
   1126's `cashFlow`.
+* `reserve_integrity_witness`: `reserve_integrity` applied by name to a constant-flow
+  budget (receipts `10`, input cost `2`, wages `2`, maintenance `1`, capex `3`,
+  distributions `1`, all other flows `0`, opening cash `5`, opening reserve `2`).
+* `reserve_integrity_NEGATIVE_dropping_hv` (NEGATIVE): the same budget with opening
+  reserve `7` against opening cash `5`, dropping only the named hypothesis
+  `hv : b.Valid`; the earmarking step `hstep` still holds, yet the reserve exceeds
+  cash at date `0`.
 
 **Built on.** Stage 1147 (`inv`, `resourceCost`, `spending_split`, `replacement_iff`),
 Stage 1148 (register additions and the wear/retired/resold decomposition), Stage 1126
@@ -462,6 +469,83 @@ theorem one_date_specialisation (p q δh c B : ℝ) (t : ℕ)
   rw [hrec, hresale, hfin, hcapex, hdist]
   linarith [hflow, hop]
 
+/-- **Non-vacuity witness for `reserve_integrity`.** Constant flows: receipts
+`10`, input cost `2`, wages `2`, maintenance `1`, capex `3`, distributions
+`1`, resale, finance and both reserve lines `0`; opening cash `5`, opening
+reserve `2`, net cash `1` per date. The budget is valid, earmarking does not
+outrun net cash, and the reserve stays inside cash at every date. -/
+theorem reserve_integrity_witness :
+    ∃ b : Budget, b.Valid ∧
+      (∀ t, b.reserveIn t - b.reserveDraw t ≤ b.net t) ∧
+      (∀ t, 0 ≤ b.reserve t ∧ b.reserve t ≤ b.cash t) ∧
+      b.cash0 = 5 ∧ b.reserve0 = 2 ∧ b.net 0 = 1 := by
+  set b : Budget := ⟨fun _ : ℕ => (10 : ℝ), fun _ : ℕ => (0 : ℝ),
+    fun _ : ℕ => (0 : ℝ), fun _ : ℕ => (2 : ℝ), fun _ : ℕ => (2 : ℝ),
+    fun _ : ℕ => (1 : ℝ), fun _ : ℕ => (3 : ℝ), fun _ : ℕ => (1 : ℝ),
+    fun _ : ℕ => (0 : ℝ), fun _ : ℕ => (0 : ℝ), 5, 2⟩ with hb_def
+  have hv : b.Valid := by
+    rw [hb_def]
+    refine ⟨fun t => by
+        show (0 : ℝ) ≤ 10 ∧ (0 : ℝ) ≤ 0 ∧ (0 : ℝ) ≤ 0 ∧ (0 : ℝ) ≤ 2 ∧
+          (0 : ℝ) ≤ 2 ∧ (0 : ℝ) ≤ 1 ∧ (0 : ℝ) ≤ 3 ∧ (0 : ℝ) ≤ 1 ∧
+          (0 : ℝ) ≤ 0 ∧ (0 : ℝ) ≤ 0
+        norm_num,
+      fun t => by simp [Budget.reserve],
+      by
+        show (0 : ℝ) ≤ 2
+        norm_num,
+      by
+        show (2 : ℝ) ≤ 5
+        norm_num⟩
+  have hstep : ∀ t, b.reserveIn t - b.reserveDraw t ≤ b.net t := by
+    intro t
+    rw [hb_def]
+    show (0 : ℝ) - 0 ≤ 10 + 0 + 0 - 2 - 2 - 1 - 3 - 1
+    norm_num
+  have h := reserve_integrity (b := b) hv hstep
+  refine ⟨b, hv, hstep, h, by rw [hb_def], by rw [hb_def], ?_⟩
+  rw [hb_def]
+  show (10 : ℝ) + 0 + 0 - 2 - 2 - 1 - 3 - 1 = 1
+  norm_num
+
+/-- **NEGATIVE: `reserve_integrity` needs validity.** The same constant-flow
+budget as `reserve_integrity_witness`, but opening reserve `7` against
+opening cash `5`: only the named hypothesis `hv : b.Valid` fails (the
+opening reserve is not an earmarking of opening cash); the earmarking step
+`hstep` still holds. The reserve already exceeds cash at date `0`, so the
+integrity conclusion fails. -/
+theorem reserve_integrity_NEGATIVE_dropping_hv :
+    ∃ b : Budget,
+      (∀ t, b.reserveIn t - b.reserveDraw t ≤ b.net t) ∧
+      ¬ b.Valid ∧
+      (¬ ∀ t, 0 ≤ b.reserve t ∧ b.reserve t ≤ b.cash t) ∧
+      b.cash0 = 5 ∧ b.reserve0 = 7 := by
+  set b : Budget := ⟨fun _ : ℕ => (10 : ℝ), fun _ : ℕ => (0 : ℝ),
+    fun _ : ℕ => (0 : ℝ), fun _ : ℕ => (2 : ℝ), fun _ : ℕ => (2 : ℝ),
+    fun _ : ℕ => (1 : ℝ), fun _ : ℕ => (3 : ℝ), fun _ : ℕ => (1 : ℝ),
+    fun _ : ℕ => (0 : ℝ), fun _ : ℕ => (0 : ℝ), 5, 7⟩ with hb_def
+  have hstep : ∀ t, b.reserveIn t - b.reserveDraw t ≤ b.net t := by
+    intro t
+    rw [hb_def]
+    show (0 : ℝ) - 0 ≤ 10 + 0 + 0 - 2 - 2 - 1 - 3 - 1
+    norm_num
+  refine ⟨b, hstep, ?_, ?_, by rw [hb_def], by rw [hb_def]⟩
+  · intro hv
+    have hle := hv.2.2.2
+    rw [hb_def] at hle
+    change (7 : ℝ) ≤ 5 at hle
+    norm_num at hle
+  · intro h
+    have h0 := (h 0).2
+    have hres0 : b.reserve 0 = 7 := by
+      rw [hb_def]
+      simp [Budget.reserve]
+    have hcash0 : b.cash 0 = 5 := by
+      rw [hb_def]
+      simp [Budget.cash]
+    rw [hres0, hcash0] at h0
+    norm_num at h0
+
 end ComputeFirmBudgetPath
 
 #print axioms ComputeFirmBudgetPath.budget_identity
@@ -480,3 +564,5 @@ end ComputeFirmBudgetPath
 #print axioms ComputeFirmBudgetPath.payout_unfunds_path
 #print axioms ComputeFirmBudgetPath.reserve_double_count
 #print axioms ComputeFirmBudgetPath.one_date_specialisation
+#print axioms ComputeFirmBudgetPath.reserve_integrity_witness
+#print axioms ComputeFirmBudgetPath.reserve_integrity_NEGATIVE_dropping_hv

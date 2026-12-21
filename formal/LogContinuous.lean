@@ -18,7 +18,9 @@ measurable-selection theorem is needed:
 
 Not claimed: 746's price-impact model with continuous shocks (its value is not log-homogeneous; a measurable
 selection of maximisers is still needed there, OPEN); value iteration from non-homogeneous starts; a verification
-theorem over history-dependent policies with continuous shocks. -/
+theorem over history-dependent policies with continuous shocks.
+
+Status: PROVED. -/
 noncomputable section
 open scoped BigOperators
 open Set Filter Topology MeasureTheory
@@ -194,6 +196,64 @@ theorem unique_hom (H : Hyp β R μ) {A : ℝ} (hfix : T β R μ (lhom β A) 1 =
 #print axioms LogContinuous.coef_sub
 #print axioms LogContinuous.value_iteration
 #print axioms LogContinuous.unique_hom
+
+/-- Witness: discount `β = 1 / 2`, return `R = 1`, shock law
+`μ = Measure.dirac 1`, log-homogeneous start `A0 = 0` and wealth
+`W = 1`. The hypotheses of `Hyp` hold concretely, and
+`value_iteration` applied by name gives that the iterates
+`T^[n] (lhom (1 / 2) 0)` at `1` converge to
+`lhom (1 / 2) (Astar (1 / 2) 1 (Measure.dirac 1)) 1`; `bound`
+applied by name at `s = 1 / 4` gives the one-dimensional bound
+there. -/
+theorem value_iteration_witness :
+    Tendsto (fun n : ℕ => (T (1 / 2 : ℝ) (1 : ℝ)
+        (Measure.dirac (1 : ℝ)))^[n] (lhom (1 / 2 : ℝ) (0 : ℝ)) (1 : ℝ))
+      atTop (𝓝 (lhom (1 / 2 : ℝ)
+        (Astar (1 / 2 : ℝ) (1 : ℝ) (Measure.dirac (1 : ℝ))) (1 : ℝ))) ∧
+      Real.log (1 - (1 / 4 : ℝ)) +
+          (1 / 2 : ℝ) / (1 - (1 / 2 : ℝ)) * Real.log (1 / 4 : ℝ) ≤
+        Real.log (1 - (1 / 2 : ℝ)) +
+          (1 / 2 : ℝ) / (1 - (1 / 2 : ℝ)) * Real.log (1 / 2 : ℝ) := by
+  have hHyp : Hyp (1 / 2 : ℝ) (1 : ℝ) (Measure.dirac (1 : ℝ)) :=
+    ⟨by norm_num, by norm_num, by norm_num,
+      (ae_dirac_iff measurableSet_Ioi).2 (by norm_num),
+      integrable_dirac (by simp)⟩
+  exact ⟨value_iteration hHyp (0 : ℝ) one_pos,
+    bound hHyp (by norm_num) (by norm_num)⟩
+
+/-- NEGATIVE: the same return `R = 1` and shock law
+`μ = Measure.dirac 1` (so `hβ0`, `hR`, `hpos` and `hint` of
+`Hyp` are retained), but discount `β = 2`, dropping the named
+hypothesis `hβ1 : β < 1`. At `s = 1 / 2` the conclusion of
+`bound` becomes `log 2 ≤ -2 * log 2`, which fails since
+`log 2 > 0`: the one-dimensional bound reverses once `β > 1`. -/
+theorem bound_without_beta_lt_one_NEGATIVE :
+    (0 : ℝ) < 2 ∧ (0 : ℝ) < 1 ∧
+      (∀ᵐ x : ℝ ∂(Measure.dirac (1 : ℝ)), (0 : ℝ) < x) ∧
+      Integrable (fun x : ℝ => Real.log x) (Measure.dirac (1 : ℝ)) ∧
+      ¬ (2 : ℝ) < 1 ∧
+      ¬ (Real.log (1 - (1 / 2 : ℝ)) +
+          (2 : ℝ) / (1 - (2 : ℝ)) * Real.log (1 / 2 : ℝ) ≤
+        Real.log (1 - (2 : ℝ)) +
+          (2 : ℝ) / (1 - (2 : ℝ)) * Real.log (2 : ℝ)) := by
+  refine ⟨by norm_num, by norm_num,
+    (ae_dirac_iff measurableSet_Ioi).2 (by norm_num),
+    integrable_dirac (by simp), by norm_num, ?_⟩
+  intro h
+  have hlog2 : (0 : ℝ) < Real.log 2 := Real.log_pos (by norm_num)
+  have e1 : Real.log (1 - (1 / 2 : ℝ)) = -Real.log 2 := by
+    rw [show (1 : ℝ) - 1 / 2 = 1 / 2 by norm_num,
+      Real.log_div one_ne_zero (by norm_num), Real.log_one, zero_sub]
+  have e2 : Real.log (1 - (2 : ℝ)) = 0 := by
+    rw [show (1 : ℝ) - 2 = -1 by norm_num, Real.log_neg_eq_log, Real.log_one]
+  have e3 : Real.log (1 / 2 : ℝ) = -Real.log 2 := by
+    rw [Real.log_div one_ne_zero (by norm_num), Real.log_one, zero_sub]
+  have e4 : (2 : ℝ) / (1 - 2) = -2 := by norm_num
+  rw [e1, e2, e3, e4] at h
+  linarith
+
+#print axioms LogContinuous.value_iteration_witness
+#print axioms LogContinuous.bound_without_beta_lt_one_NEGATIVE
 
 end LogContinuous
 

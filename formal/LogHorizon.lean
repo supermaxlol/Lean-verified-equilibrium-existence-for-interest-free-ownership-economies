@@ -236,6 +236,65 @@ theorem rate_limit {β : ℝ} (hβ : 0 < β) (hβ1 : β < 1) :
   refine hinv.congr fun n => ?_
   rw [hform, one_div]
 
+/-! ## Concrete witness and NEGATIVE for `policy_value`
+
+One state and one issue (`Fin 1`), `π = 1`, `R = 1`, `q = 1`,
+`ℓ = 0` and `zs = 1`: the unit portfolio costs `1`, returns `1` in
+the only state, and `L π R zs = log 1 = 0 = ℓ`. The witness takes
+`β = 1 / 2` and applies `policy_value` by name. The NEGATIVE keeps
+the same market and portfolio, with `hπ1`, `hzs`, `hq`, `hrs` and
+`hLs` retained, but takes `β = 0`, dropping the named hypothesis
+`hβ : 0 < β`; the policy then saves nothing
+(`β * a β n * W / (1 + β * a β n) = 0`), so its portfolio costs
+`0` and feasibility, which requires positive cost, fails. -/
+
+/-- Non-vacuity witness: `policy_value` applied by name at
+`β = 1 / 2` in the unit market above. -/
+theorem policy_value_witness :
+    Feasible (fun _ : Fin 1 => (1 : ℝ))
+        (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+        (pol (S := Fin 1) (J := Fin 1) (1 / 2) (fun _ : Fin 1 => (1 : ℝ))) ∧
+      ∀ (n : ℕ) (h : List (Fin 1)) (W : ℝ), 0 < W →
+        val (fun _ : Fin 1 => (1 : ℝ))
+            (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) (1 / 2)
+            (pol (S := Fin 1) (J := Fin 1) (1 / 2) (fun _ : Fin 1 => (1 : ℝ))) n h W =
+          a (1 / 2) n * Real.log W + b (1 / 2) 0 n :=
+  policy_value (S := Fin 1) (J := Fin 1) (π := fun _ : Fin 1 => (1 : ℝ))
+    (R := fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+    (q := fun _ : Fin 1 => (1 : ℝ)) (ℓ := 0) (zs := fun _ : Fin 1 => (1 : ℝ))
+    (β := 1 / 2)
+    (by simp) (fun _ => zero_le_one) (by simp [cost])
+    (fun _ => by simp [ret]) (by simp [L, ret]) (by norm_num)
+
+/-- NEGATIVE: same market and portfolio with `β = 0`. The market
+hypotheses are retained, the named hypothesis `hβ` is dropped, and
+the policy is not feasible, so the conclusion fails. -/
+theorem policy_value_hβ_drop_NEGATIVE :
+    (∑ s : Fin 1, (fun _ : Fin 1 => (1 : ℝ)) s = 1) ∧
+    (∀ j : Fin 1, 0 ≤ (fun _ => (1 : ℝ)) j) ∧
+    cost (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) = 1 ∧
+    (∀ s : Fin 1, 0 < ret (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+      (fun _ : Fin 1 => (1 : ℝ)) s) ∧
+    L (fun _ : Fin 1 => (1 : ℝ)) (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+      (fun _ : Fin 1 => (1 : ℝ)) = 0 ∧
+    ¬ (0 : ℝ) < 0 ∧
+    ¬ (Feasible (fun _ : Fin 1 => (1 : ℝ))
+        (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+        (pol (S := Fin 1) (J := Fin 1) 0 (fun _ : Fin 1 => (1 : ℝ))) ∧
+      ∀ (n : ℕ) (h : List (Fin 1)) (W : ℝ), 0 < W →
+        val (fun _ : Fin 1 => (1 : ℝ))
+            (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) 0
+            (pol (S := Fin 1) (J := Fin 1) 0 (fun _ : Fin 1 => (1 : ℝ))) n h W =
+          a 0 n * Real.log W + b 0 0 n) := by
+  refine ⟨by simp, fun _ => zero_le_one, by simp [cost],
+    fun _ => by simp [ret], by simp [L, ret], lt_irrefl 0, ?_⟩
+  rintro ⟨hfeas, -⟩
+  obtain ⟨-, -, hcost, -, -⟩ := hfeas 0 [] 1 one_pos
+  have hzero : cost (fun _ : Fin 1 => (1 : ℝ))
+      ((pol (S := Fin 1) (J := Fin 1) 0 (fun _ : Fin 1 => (1 : ℝ)) 0 [] 1).2) = 0 := by
+    simp [pol, cost]
+  linarith
+
 end LogHorizon
 
 end
@@ -243,3 +302,5 @@ end
 #print axioms LogHorizon.plan_bound
 #print axioms LogHorizon.policy_value
 #print axioms LogHorizon.rate_limit
+#print axioms LogHorizon.policy_value_witness
+#print axioms LogHorizon.policy_value_hβ_drop_NEGATIVE

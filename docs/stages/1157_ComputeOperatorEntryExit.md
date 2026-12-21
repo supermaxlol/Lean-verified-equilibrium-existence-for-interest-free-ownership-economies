@@ -16,7 +16,7 @@ undiscounted cumulative rent over horizon `T`; one-date thresholds amortise
 as `F j / T`, `S j / T`. Deviations are single-operator. Exit is solvent
 voluntary exit only (insolvent resolution is Stage 1215).
 
-## Results (9 audited declarations)
+## Results (11 audited declarations)
 
 - `entry_threshold` — entry taken iff cumulative post-entry rent exceeds
   entry cost and entry is financeable (Stage 1140 `financeable_iff`
@@ -41,6 +41,11 @@ voluntary exit only (insolvent resolution is Stage 1215).
   exit threshold before entry and falls below it after.
 - `exists_entry_eq_identical` — identical-operator existence by explicit
   witness. General heterogeneous existence is open (Stages 1164/1244).
+- `hysteresis_band_witness` — `hysteresis_band` applied by name at
+  salvage `1`, entry cost `3`, horizon `2`.
+- `hysteresis_band_NEGATIVE_dropping_hSF` (NEGATIVE) — salvage/entry
+  cost swapped (`3`/`1`), dropping only the named hypothesis
+  `hSF : S j < F j`; no rent lies in the band.
 - `active_set_not_pinned` (NEGATIVE) — two different active sets are both
   equilibria at the same price and quantity; the entry form of Stage 1137
   `split_free`.
@@ -61,3 +66,9 @@ heterogeneous existence, insolvent resolution (1215).
 (1156), `ComputeDemandClearing` (1133), `ComputeProjectFinanceability`
 (1140). Stage 1156 is imported for the viability boundary the exit
 decision attaches to; its theorems are cited in prose, not re-proved.
+
+Backfill evidence: `hysteresis_band_witness` and
+`hysteresis_band_NEGATIVE_dropping_hSF` added in this round (11 audited
+declarations in the formal file, up from 9); not compiled and no CI
+verdict in this evidence. Label aligned to the formal header
+(**PARTIAL**), no mismatch, no upgrade.

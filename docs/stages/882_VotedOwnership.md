@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/VotedOwnership.lean`](../../formal/VotedOwnership.lean) (13 audited declarations; imports Mathlib and `SaverOptimalityAll`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/VotedOwnership.lean`](../../formal/VotedOwnership.lean) (15 audited declarations; imports Mathlib and `SaverOptimalityAll`). This backfill edit was not compiled and no CI verdict for it is in evidence; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
 
 ## Why this stage
 
@@ -47,3 +47,9 @@ Patience and issuance pull in opposite directions. Optimal saving with pro rata 
 - Patience and the common return are given. The issuance step has no prices or production.
 - The vote is pairwise majority among rules. No agenda, coalition or strategic voting is modelled.
 - Part B and the issuance step are proved separately. Their joint path with optimal saving and issuance at every date is not solved.
+
+## Witness and NEGATIVE (already in file)
+
+- `witness_issue_simplex` already applies `issue_simplex` by name at two households, `γ = 1`, `λ = 1 / 2`, concentrated shares `![1, 0]`: the issued shares are a distribution and household `1` receives exactly `1 / 8`.
+- `issue_simplex_NEGATIVE` already drops the single named hypothesis `hl1` (`λ ≤ 1`) in the same model: at `λ = 2` household `1`'s issued share is `-1 / 4`, so the result is not a distribution.
+- No formal change was made in this backfill round; the audited count above is corrected from 13 to the 15 qualified `#print axioms` lines actually in the file. **Label mismatch flagged:** the formal header carries no explicit `Status:` label, so the note label **PROVED** cannot be aligned to a formal-header label; it is left unchanged and not upgraded.

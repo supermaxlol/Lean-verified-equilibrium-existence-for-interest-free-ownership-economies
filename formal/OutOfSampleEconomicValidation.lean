@@ -823,54 +823,76 @@ theorem out_of_sample_economic_validation (s : ValidationSystem) :
 
 #print axioms OutOfSampleEconomicValidation.out_of_sample_economic_validation
 
-/-- **NEGATIVE: calibration/test overlap.** Calibration `120`, test `80`, overlap `15`:
-unique records `185`, not `200`, overlap rate `3 / 37` of unique records. -/
-theorem calibration_test_overlap_NEGATIVE :
-    ((120 : ℝ) + 80 - 15 = 185) ∧ ((185 : ℝ) ≠ 200) ∧
-    (ratioOf 15 185 = 3 / 37) ∧ ((200 : ℝ) - 185 = 15) ∧
-    (∀ (calibration : ℝ), ∀ (test : ℝ), ∀ (overlap : ℝ),
-      0 < overlap → calibration + test - overlap <
-        calibration + test) := by
-  refine ⟨by norm_num, by norm_num, ?_, by norm_num, ?_⟩
-  · norm_num [ratioOf]
-  · intro calibration test overlap hoverlap
-    linarith
+/-- The headline witness record: the concrete witness system with every
+test record within tolerance, so it satisfies the headline hypotheses.
+Defined before the NEGATIVEs, which are stated on this same record. -/
+def headlineWitnessRecord : ValidationSystem :=
+  { witnessSystem with withinToleranceCount := 80 }
+#print axioms OutOfSampleEconomicValidation.headlineWitnessRecord
 
+/-- **NEGATIVE: calibration/test overlap.** Same headline witness record with
+overlap count `15`: the zero-overlap hypothesis fails, unique records are
+`185`, and the split-adds-up conclusion leg fails. -/
+theorem calibration_test_overlap_NEGATIVE :
+    (¬ ({ headlineWitnessRecord with overlapCount := 15 } :
+          ValidationSystem).overlapCount = 0) ∧
+    (uniqueRecords
+        { headlineWitnessRecord with overlapCount := 15 } = 185) ∧
+    (¬ uniqueRecords
+        { headlineWitnessRecord with overlapCount := 15 } =
+        ({ headlineWitnessRecord with overlapCount := 15 } :
+          ValidationSystem).calibrationCount +
+          ({ headlineWitnessRecord with overlapCount := 15 } :
+            ValidationSystem).testCount) := by
+  refine ⟨?_, ?_, ?_⟩ <;>
+    norm_num [uniqueRecords, headlineWitnessRecord, witnessSystem]
 #print axioms OutOfSampleEconomicValidation.calibration_test_overlap_NEGATIVE
 
-/-- **NEGATIVE: benchmark beats model.** Actual output `1000`, model prediction `940`,
-benchmark prediction `990`: model error `60`, benchmark error `10`, improvement `-50`. -/
+/-- **NEGATIVE: benchmark beats model.** Same headline witness record with
+benchmark predicted output `990`: the model-error-below-benchmark-error
+criterion fails, benchmark error less model error is `-10`, and the positive
+benchmark improvement leg fails. -/
 theorem benchmark_beats_model_NEGATIVE :
-    (errorOf 1000 940 = 60) ∧ (errorOf 1000 990 = 10) ∧
-    (errorOf 1000 990 - errorOf 1000 940 = -50) ∧
-    ((10 : ℝ) < 60) ∧
-    (∀ (actual : ℝ), ∀ (model : ℝ), ∀ (benchmark : ℝ),
-      errorOf actual benchmark - errorOf actual model =
-        model - benchmark) := by
-  refine ⟨?_, ?_, ?_, by norm_num, ?_⟩
-  · norm_num [errorOf, differenceOf]
-  · norm_num [errorOf, differenceOf]
-  · norm_num [errorOf, differenceOf]
-  · intro actual model benchmark
-    unfold errorOf differenceOf
-    ring
-
+    (¬ outputError
+        { headlineWitnessRecord with
+          benchmarkPredictedOutput := 990 } <
+        benchmarkOutputError
+          { headlineWitnessRecord with
+            benchmarkPredictedOutput := 990 }) ∧
+    (benchmarkOutputError
+        { headlineWitnessRecord with
+          benchmarkPredictedOutput := 990 } -
+        outputError
+          { headlineWitnessRecord with
+            benchmarkPredictedOutput := 990 } = -10) ∧
+    (¬ 0 < benchmarkOutputError
+        { headlineWitnessRecord with
+          benchmarkPredictedOutput := 990 } -
+        outputError
+          { headlineWitnessRecord with
+            benchmarkPredictedOutput := 990 }) := by
+  refine ⟨?_, ?_, ?_⟩ <;>
+    norm_num [benchmarkOutputError, outputError, errorOf, differenceOf,
+      headlineWitnessRecord, witnessSystem]
 #print axioms OutOfSampleEconomicValidation.benchmark_beats_model_NEGATIVE
 
-/-- **NEGATIVE: interval miss and coverage shortfall.** Actual output `1100` lies `50`
-above an interval ending at `1050`; `40` hits in `80` test records give coverage
-`1 / 2` against nominal `9 / 10`, residual `-2 / 5`. -/
+/-- **NEGATIVE: interval miss and coverage shortfall.** Same headline witness
+record with interval hits `40`: the nominal-coverage hypothesis fails, the
+coverage rate is `1 / 2`, and the zero coverage residual conclusion leg
+fails. -/
 theorem interval_miss_and_coverage_shortfall_NEGATIVE :
-    ((1100 : ℝ) - 1050 = 50) ∧ (¬ ((1100 : ℝ) ≤ 1050)) ∧
-    (ratioOf 40 80 = 1 / 2) ∧ (ratioOf 40 80 - 9 / 10 = -2 / 5) ∧
-    (∀ (actual : ℝ), ∀ (upper : ℝ), upper < actual →
-      ¬ (actual ≤ upper)) := by
-  refine ⟨by norm_num, by norm_num, ?_, ?_, ?_⟩
-  · norm_num [ratioOf]
-  · norm_num [ratioOf]
-  · intro actual upper hupper hle
-    linarith
-
+    (¬ coverageRate
+        { headlineWitnessRecord with intervalHits := 40 } =
+        ({ headlineWitnessRecord with intervalHits := 40 } :
+          ValidationSystem).nominalCoverage) ∧
+    (coverageRate
+        { headlineWitnessRecord with intervalHits := 40 } = 1 / 2) ∧
+    (¬ coverageRate
+        { headlineWitnessRecord with intervalHits := 40 } -
+        ({ headlineWitnessRecord with intervalHits := 40 } :
+          ValidationSystem).nominalCoverage = 0) := by
+  refine ⟨?_, ?_, ?_⟩ <;>
+    norm_num [coverageRate, ratioOf, headlineWitnessRecord, witnessSystem]
 #print axioms OutOfSampleEconomicValidation.interval_miss_and_coverage_shortfall_NEGATIVE
 
 /-- **NEGATIVE: in-sample perfection.** The same validation record
@@ -980,10 +1002,6 @@ theorem witness_concrete :
       witnessSystem]
 
 #print axioms OutOfSampleEconomicValidation.witness_concrete
-
-def headlineWitnessRecord :=
-  { witnessSystem with withinToleranceCount := 80 }
-#print axioms OutOfSampleEconomicValidation.headlineWitnessRecord
 
 /-- **Headline witness.** The concrete record below satisfies
 every headline hypothesis. The last leg is the headline

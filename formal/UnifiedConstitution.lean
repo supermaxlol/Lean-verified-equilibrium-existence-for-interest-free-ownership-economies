@@ -123,4 +123,164 @@ theorem unified_constitution
 
 #print axioms UnifiedConstitution.unified_constitution
 
+/-- Witness (Stage 832): `unified_constitution` applied by name at the
+concrete two-household, two-energy-use primitives of
+`formal/Witness832.lean`: patiences `![1 / 2, 3 / 4]`, wealth
+`![4, 4]`, other income `![1 / 4, 1 / 4]`, evidence functions
+`σ / 4` and `σ / 2`, production `g = 1`, `A = 2`, `c = 1`, seller
+patience `1 / 4`, energy capacities `![1, 1]`, values `![3, 2]`,
+budget `1`, reference allocation `![1, 0]`, obsolescence bound
+`δb = 1`, initial capacity `K0 = 2`, required receipt `Q = 2`,
+depreciation path constantly `1 / 2`, claims bound `Lmax = 1` and
+reserve `T = 1`. Every named hypothesis is discharged at these
+parameters and the full headline conclusion is exported. -/
+theorem unified_constitution_witness :
+    let D : ℝ := TrancheFromProduction.D 1 2 1
+    ∃ x : Fin 2 → ℝ,
+      EnergyAllocation.feasible (![(1 : ℝ), 1] : Fin 2 → ℝ) 1 x ∧
+      (∀ x' : Fin 2 → ℝ,
+        EnergyAllocation.feasible (![(1 : ℝ), 1] : Fin 2 → ℝ) 1 x' →
+        EnergyAllocation.value (![(3 : ℝ), 2] : Fin 2 → ℝ) x' ≤
+          EnergyAllocation.value (![(3 : ℝ), 2] : Fin 2 → ℝ) x) ∧
+    let y : ℝ := EnergyAllocation.value (![(3 : ℝ), 2] : Fin 2 → ℝ) x
+    let M : ℝ := (y - 1) * 2
+    let β : ℝ := 2 / M
+    (0 ≤ β ∧ β ≤ 1 ∧ β * M = 2 ∧ ∀ β' : ℝ, 2 ≤ β' * M → β ≤ β') ∧
+    ∃ σs ∈ GeneralEvidence.feas (fun (σ : ℝ) => σ / 4) 1 1, ∃ R : ℝ, 1 ≤ R ∧
+      let fl : ℝ := GeneralEvidence.flg (1 / 2) D 1 (fun (σ : ℝ) => σ / 4)
+        (fun (σ : ℝ) => σ / 2) σs
+      let Df : ℝ := (1 - β) * M
+      let n : ℝ := fl + Df
+      let S : ℝ := IncomeFixedPoint.S (![(1 : ℝ) / 2, 3 / 4] : Fin 2 → ℝ)
+        (![(4 : ℝ), 4] : Fin 2 → ℝ) (![(1 : ℝ) / 4, 1 / 4] : Fin 2 → ℝ) R
+      let I : ℝ := S + fl + Df
+      let P : ℝ := TrancheFromProduction.pstar (TrancheFromProduction.val (1 / 4) D)
+        (TrancheFromProduction.val
+          (UnanimousTranche.dmin (![(1 : ℝ) / 2, 3 / 4] : Fin 2 → ℝ)) D) S
+      let K : ℕ → ℝ := ObsolescenceReserve.Kown y (1 / y)
+        (fun (_ : ℕ) => (1 : ℝ) / 2) 2
+      let Dt : ℕ → ℝ := fun (t : ℕ) => (1 - β) * ((1 - 1 / y) * y * K t)
+      ClaimsIncentive.gain (1 - σs / 4) 1 1 ≤ 0 ∧
+      (∀ σ : ℝ, σ ∈ GeneralEvidence.feas (fun (σ : ℝ) => σ / 4) 1 1 →
+        GeneralEvidence.flg (1 / 2) D 1 (fun (σ : ℝ) => σ / 4)
+          (fun (σ : ℝ) => σ / 2) σ ≤ fl) ∧
+      (R - 1) * S = n ∧
+      (∀ h : Fin 2, ∀ τ : ℝ, 0 ≤ τ → τ < (![(4 : ℝ), 4] : Fin 2 → ℝ) h →
+        IncomeFixedPoint.U ((![(1 : ℝ) / 2, 3 / 4] : Fin 2 → ℝ) h)
+            ((![(4 : ℝ), 4] : Fin 2 → ℝ) h)
+            ((![(1 : ℝ) / 4, 1 / 4] : Fin 2 → ℝ) h) R τ
+          ≤ IncomeFixedPoint.U ((![(1 : ℝ) / 2, 3 / 4] : Fin 2 → ℝ) h)
+            ((![(4 : ℝ), 4] : Fin 2 → ℝ) h)
+            ((![(1 : ℝ) / 4, 1 / 4] : Fin 2 → ℝ) h) R
+            (IncomeFixedPoint.ts ((![(1 : ℝ) / 2, 3 / 4] : Fin 2 → ℝ) h)
+              ((![(4 : ℝ), 4] : Fin 2 → ℝ) h)
+              ((![(1 : ℝ) / 4, 1 / 4] : Fin 2 → ℝ) h) R)) ∧
+      TrancheFromProduction.val (1 / 4) D ≤ P ∧ P ≤ S ∧
+      (∀ h : Fin 2,
+        0 ≤ IncomeFixedPoint.ts ((![(1 : ℝ) / 2, 3 / 4] : Fin 2 → ℝ) h)
+            ((![(4 : ℝ), 4] : Fin 2 → ℝ) h)
+            ((![(1 : ℝ) / 4, 1 / 4] : Fin 2 → ℝ) h) R / S
+          * TrancheFromProduction.val ((![(1 : ℝ) / 2, 3 / 4] : Fin 2 → ℝ) h) D
+        - IncomeFixedPoint.ts ((![(1 : ℝ) / 2, 3 / 4] : Fin 2 → ℝ) h)
+            ((![(4 : ℝ), 4] : Fin 2 → ℝ) h)
+            ((![(1 : ℝ) / 4, 1 / 4] : Fin 2 → ℝ) h) R / S * P) ∧
+      (∀ (t : ℕ), (2 : ℝ) ≤ K t) ∧ (∀ (t : ℕ), Df ≤ Dt t) ∧
+      fund (kh 1 1) I (rh I 1 1) = I + 1 ∧
+      capc I (rh I 1 1) (kh 1 1) = 1 ∧
+      ReserveChoice.covers 1 1 1 ∧
+      (∀ C T' : ℝ, 0 ≤ T' → ReserveChoice.covers 1 C T' → I - C ≤ I - 1) ∧
+      (∀ (t : ℕ), pay (kh 1 1) I (rh I 1 1) + (Dt t - Df) = S + fl + Dt t - 1 ∧
+        I - 1 ≤ pay (kh 1 1) I (rh I 1 1) + (Dt t - Df)) ∧
+      (∀ Rv : ℝ, 0 ≤ Rv → ShockIncidence.shortfall (β * Rv) Rv = 0) := by
+  have hS : (1 : ℝ) < IncomeFixedPoint.S (![(1 : ℝ) / 2, 3 / 4] : Fin 2 → ℝ)
+      (![(4 : ℝ), 4] : Fin 2 → ℝ) (![(1 : ℝ) / 4, 1 / 4] : Fin 2 → ℝ) 1 := by
+    rw [JointConstitution.S_one_wit]; norm_num
+  exact unified_constitution
+    (H := Fin 2) (δ := (![(1 : ℝ) / 2, 3 / 4] : Fin 2 → ℝ))
+    (wv := (![(4 : ℝ), 4] : Fin 2 → ℝ))
+    (yo := (![(1 : ℝ) / 4, 1 / 4] : Fin 2 → ℝ))
+    (by intro h; fin_cases h <;> norm_num)
+    (by intro h; fin_cases h <;> norm_num)
+    (by intro h; fin_cases h <;> norm_num)
+    (by intro h; fin_cases h <;> norm_num)
+    (al := fun (σ : ℝ) => σ / 4) (be := fun (σ : ℝ) => σ / 2)
+    (by continuity) (by continuity)
+    (πp := 1 / 2) (wf := 1) (B := 1) (k := 1) (by norm_num)
+    (g := 1) (A := 2) (c := 1) (δs := 1 / 4)
+    (by norm_num) (by norm_num) (by norm_num)
+    (by rw [JointConstitution.dmin_wit]; norm_num)
+    (by linarith)
+    (by
+      simp only [TrancheFromProduction.val, TrancheFromProduction.D,
+        TrancheFromProduction.pistar]
+      rw [JointConstitution.S_one_wit]; norm_num)
+    (by simp [GeneralEvidence.flg, TrancheFromProduction.D,
+      TrancheFromProduction.pistar]; norm_num)
+    (ι := Fin 2) (cp := (![(1 : ℝ), 1] : Fin 2 → ℝ))
+    (v := (![(3 : ℝ), 2] : Fin 2 → ℝ)) (Eg := 1)
+    (by intro i; fin_cases i <;> norm_num) (by norm_num)
+    (z := (![(1 : ℝ), 0] : Fin 2 → ℝ))
+    (by
+      refine ⟨fun i => ?_, ?_⟩
+      · fin_cases i <;> norm_num
+      · norm_num [Fin.sum_univ_two])
+    (δb := 1) (K0 := 2) (Q := 2) (δt := fun (_ : ℕ) => (1 : ℝ) / 2)
+    (by norm_num)
+    (by norm_num [EnergyAllocation.value, Fin.sum_univ_two])
+    (by norm_num)
+    (by intro t; norm_num)
+    (by norm_num)
+    (by norm_num [EnergyAllocation.value, Fin.sum_univ_two])
+    (Lmax := 1) (T := 1) (by norm_num) hS (by norm_num)
+
+/-- NEGATIVE (Stage 832): the same primitives with required receipt
+`Q = 100` instead of `2`, dropping the single named hypothesis
+`hQz` (`Q ≤ (value v z - δb) * K0`). The least-share leg of the
+headline conclusion is then false: any feasible optimal allocation
+has value `y ≤ 3`, so `M = (y - 1) * 2 ≤ 4`, while the conclusion
+demands a share `β ∈ [0, 1]` with `β * M = 100`. -/
+theorem unified_constitution_NEGATIVE :
+    ¬ (∃ x : Fin 2 → ℝ,
+        EnergyAllocation.feasible (![(1 : ℝ), 1] : Fin 2 → ℝ) 1 x ∧
+        (∀ x' : Fin 2 → ℝ,
+          EnergyAllocation.feasible (![(1 : ℝ), 1] : Fin 2 → ℝ) 1 x' →
+          EnergyAllocation.value (![(3 : ℝ), 2] : Fin 2 → ℝ) x' ≤
+            EnergyAllocation.value (![(3 : ℝ), 2] : Fin 2 → ℝ) x) ∧
+        let y : ℝ := EnergyAllocation.value (![(3 : ℝ), 2] : Fin 2 → ℝ) x
+        let M : ℝ := (y - 1) * 2
+        let β : ℝ := 100 / M
+        (0 ≤ β ∧ β ≤ 1 ∧ β * M = 100 ∧
+          ∀ β' : ℝ, 100 ≤ β' * M → β ≤ β')) := by
+  rintro ⟨x, hx, _hopt, hβ0, hβ1, hβM, _hmin⟩
+  obtain ⟨hxnn, hxsum⟩ := hx
+  have hx0 := (hxnn 0).1
+  have hx1 := (hxnn 1).1
+  rw [Fin.sum_univ_two] at hxsum
+  have hy : EnergyAllocation.value (![(3 : ℝ), 2] : Fin 2 → ℝ) x ≤ 3 := by
+    simp only [EnergyAllocation.value, Fin.sum_univ_two, Matrix.cons_val_zero,
+      Matrix.cons_val_one]
+    linarith
+  have hMpos : 0 < (EnergyAllocation.value (![(3 : ℝ), 2] : Fin 2 → ℝ) x - 1) * 2 := by
+    by_contra h
+    replace h : (EnergyAllocation.value (![(3 : ℝ), 2] : Fin 2 → ℝ) x - 1) * 2 ≤ 0 :=
+      not_lt.1 h
+    have hnonpos : (100 : ℝ) /
+        ((EnergyAllocation.value (![(3 : ℝ), 2] : Fin 2 → ℝ) x - 1) * 2)
+        * ((EnergyAllocation.value (![(3 : ℝ), 2] : Fin 2 → ℝ) x - 1) * 2) ≤ 0 :=
+      mul_nonpos_of_nonneg_of_nonpos hβ0 h
+    rw [hβM] at hnonpos
+    norm_num at hnonpos
+  have hMle : (EnergyAllocation.value (![(3 : ℝ), 2] : Fin 2 → ℝ) x - 1) * 2 ≤ 4 := by
+    linarith
+  have hβMle : (100 : ℝ) /
+      ((EnergyAllocation.value (![(3 : ℝ), 2] : Fin 2 → ℝ) x - 1) * 2)
+      * ((EnergyAllocation.value (![(3 : ℝ), 2] : Fin 2 → ℝ) x - 1) * 2)
+      ≤ (EnergyAllocation.value (![(3 : ℝ), 2] : Fin 2 → ℝ) x - 1) * 2 :=
+    mul_le_of_le_one_left hMpos.le hβ1
+  rw [hβM] at hβMle
+  linarith
+
+#print axioms UnifiedConstitution.unified_constitution_witness
+#print axioms UnifiedConstitution.unified_constitution_NEGATIVE
+
 end UnifiedConstitution

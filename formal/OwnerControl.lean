@@ -98,6 +98,86 @@ theorem majority_controls {p D : Hh → Sx → ℝ} {A B : Sx → ℝ} {u : Hh �
   have h2 := Finset.add_sum_erase Finset.univ u (Finset.mem_univ h)
   linarith
 
+
+/-- Witness for `share_vote`: two owners, two states, beliefs
+`![1/2, 1/2]` for both, other wealth `![1, 1]` for both, extreme payoffs
+`A = ![1, 0]`, `B = ![0, 1]` and holdings `u = ![2, 1]`. Every hypothesis
+is checked and `share_vote` is applied. -/
+theorem share_vote_witness :
+    (∀ h s, 0 ≤ (fun _ : Fin 2 => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) h s) ∧
+      (∀ h s, 0 < (fun _ : Fin 2 => (![1, 1] : Fin 2 → ℝ)) h s) ∧
+      (∀ s, 0 ≤ (![1, 0] : Fin 2 → ℝ) s) ∧
+      (∀ s, 0 ≤ (![0, 1] : Fin 2 → ℝ) s) ∧
+      (∀ h, 0 ≤ (![2, 1] : Fin 2 → ℝ) h) ∧
+      ∃ m ∈ Icc (0 : ℝ) 1, ∀ x ∈ Icc (0 : ℝ) 1,
+        ∑ k, (![2, 1] : Fin 2 → ℝ) k
+          ≤ 2 * ∑ k ∈ Finset.univ.filter
+            (fun k => value ((fun _ : Fin 2 => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) k)
+                ((fun _ : Fin 2 => (![1, 1] : Fin 2 → ℝ)) k)
+                (![1, 0] : Fin 2 → ℝ) (![0, 1] : Fin 2 → ℝ)
+                ((![2, 1] : Fin 2 → ℝ) k) x
+              ≤ value ((fun _ : Fin 2 => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) k)
+                ((fun _ : Fin 2 => (![1, 1] : Fin 2 → ℝ)) k)
+                (![1, 0] : Fin 2 → ℝ) (![0, 1] : Fin 2 → ℝ)
+                ((![2, 1] : Fin 2 → ℝ) k) m),
+            (![2, 1] : Fin 2 → ℝ) k := by
+  have hp : ∀ h s, 0 ≤ (fun _ : Fin 2 => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) h s :=
+    fun _ s => by fin_cases s <;> norm_num
+  have hD : ∀ h s, 0 < (fun _ : Fin 2 => (![1, 1] : Fin 2 → ℝ)) h s :=
+    fun _ s => by fin_cases s <;> norm_num
+  have hA : ∀ s, 0 ≤ (![1, 0] : Fin 2 → ℝ) s :=
+    fun s => by fin_cases s <;> norm_num
+  have hB : ∀ s, 0 ≤ (![0, 1] : Fin 2 → ℝ) s :=
+    fun s => by fin_cases s <;> norm_num
+  have hu : ∀ h, 0 ≤ (![2, 1] : Fin 2 → ℝ) h :=
+    fun h => by fin_cases h <;> norm_num
+  exact ⟨hp, hD, hA, hB, hu, share_vote hp hD hA hB hu⟩
+
+/-- NEGATIVE for `share_vote`: same beliefs, other wealth and extreme
+payoffs, but the named hypothesis `hu` (nonnegative holdings) is dropped
+at `u = ![-2, -1]`, while `hp`, `hD`, `hA` and `hB` still hold. Against
+the rival choice `x = m` every owner weakly prefers `m`, so the
+undefeated inequality would read `-3 ≤ 2 * (-3)`, which is false; hence
+no such choice exists. -/
+theorem share_vote_NEGATIVE :
+    (∀ h s, 0 ≤ (fun _ : Fin 2 => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) h s) ∧
+      (∀ h s, 0 < (fun _ : Fin 2 => (![1, 1] : Fin 2 → ℝ)) h s) ∧
+      (∀ s, 0 ≤ (![1, 0] : Fin 2 → ℝ) s) ∧
+      (∀ s, 0 ≤ (![0, 1] : Fin 2 → ℝ) s) ∧
+      ¬ (∀ h, 0 ≤ (![-2, -1] : Fin 2 → ℝ) h) ∧
+      ¬ ∃ m ∈ Icc (0 : ℝ) 1, ∀ x ∈ Icc (0 : ℝ) 1,
+        ∑ k, (![-2, -1] : Fin 2 → ℝ) k
+          ≤ 2 * ∑ k ∈ Finset.univ.filter
+            (fun k => value ((fun _ : Fin 2 => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) k)
+                ((fun _ : Fin 2 => (![1, 1] : Fin 2 → ℝ)) k)
+                (![1, 0] : Fin 2 → ℝ) (![0, 1] : Fin 2 → ℝ)
+                ((![-2, -1] : Fin 2 → ℝ) k) x
+              ≤ value ((fun _ : Fin 2 => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) k)
+                ((fun _ : Fin 2 => (![1, 1] : Fin 2 → ℝ)) k)
+                (![1, 0] : Fin 2 → ℝ) (![0, 1] : Fin 2 → ℝ)
+                ((![-2, -1] : Fin 2 → ℝ) k) m),
+            (![-2, -1] : Fin 2 → ℝ) k := by
+  refine ⟨fun _ s => by fin_cases s <;> norm_num,
+    fun _ s => by fin_cases s <;> norm_num,
+    fun s => by fin_cases s <;> norm_num,
+    fun s => by fin_cases s <;> norm_num,
+    fun h => by have := h 0; norm_num at this, fun h => ?_⟩
+  obtain ⟨m, hm, hc⟩ := h
+  have hself := hc m hm
+  have hfilter : Finset.univ.filter
+      (fun k => value ((fun _ : Fin 2 => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) k)
+          ((fun _ : Fin 2 => (![1, 1] : Fin 2 → ℝ)) k)
+          (![1, 0] : Fin 2 → ℝ) (![0, 1] : Fin 2 → ℝ)
+          ((![-2, -1] : Fin 2 → ℝ) k) m
+        ≤ value ((fun _ : Fin 2 => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) k)
+          ((fun _ : Fin 2 => (![1, 1] : Fin 2 → ℝ)) k)
+          (![1, 0] : Fin 2 → ℝ) (![0, 1] : Fin 2 → ℝ)
+          ((![-2, -1] : Fin 2 → ℝ) k) m)
+      = Finset.univ :=
+    Finset.filter_true_of_mem fun k _ => le_refl _
+  rw [hfilter] at hself
+  norm_num [Fin.sum_univ_two] at hself
+
 end OwnerControl
 
 end
@@ -106,3 +186,5 @@ end
 #print axioms OwnerControl.no_stake_no_vote
 #print axioms OwnerControl.wants_risk_iff
 #print axioms OwnerControl.majority_controls
+#print axioms OwnerControl.share_vote_witness
+#print axioms OwnerControl.share_vote_NEGATIVE

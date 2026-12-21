@@ -698,6 +698,45 @@ theorem alignment_not_free {I : Type*} (c : Controller I) (t : ℕ)
   · unfold ControlRights.gain
     linarith
 
+/-- Backfill witness (non-vacuity): `alignment_threshold` applied by
+name to a controller with stake `1 / 10` and benefit `1`, at
+`dV = -5`; its first leg is the approval equivalence below.
+Stage label unchanged: PARTIAL. -/
+theorem alignment_threshold_witness :
+    0 < extractionGain
+        { holder := (0 : Fin 1)
+          stake := 1 / 10
+          benefit := fun _ => 1
+          feeRate := 0 }
+        (-5) 0 ↔
+      (1 / 10 : ℝ) * (-(-5)) < 1 :=
+  (alignment_threshold
+    { holder := (0 : Fin 1)
+      stake := 1 / 10
+      benefit := fun _ => 1
+      feeRate := 0 }
+    0 (-5) (by show (0 : ℝ) ≤ 1 / 10; norm_num)
+    (by show (1 / 10 : ℝ) ≤ 1; norm_num)
+    (by show (0 : ℝ) ≤ 1; norm_num)).1
+
+/-- Backfill NEGATIVE: `alignment_threshold` with its named
+hypothesis `hs1 : c.stake ≤ 1` dropped (`hs0` and `hb` retained).
+At stake `2` the headline's `0 ≤ 1 - c.stake` leg fails. Same
+controller form, one hypothesis removed; no label change. -/
+theorem alignment_threshold_negative_without_hs1 :
+    ¬ (0 ≤ 1 -
+        ({ holder := (0 : Fin 1)
+           stake := 2
+           benefit := (fun _ => 1)
+           feeRate := 0 } : Controller (Fin 1)).stake ∧
+      0 ≤
+        ({ holder := (0 : Fin 1)
+           stake := 2
+           benefit := (fun _ => 1)
+           feeRate := 0 } : Controller (Fin 1)).benefit 0) := by
+  show ¬ (0 ≤ 1 - (2 : ℝ) ∧ 0 ≤ (1 : ℝ))
+  norm_num
+
 end ComputeControllerPrivateBenefits
 
 #print axioms ComputeControllerPrivateBenefits.alignment_threshold
@@ -708,3 +747,5 @@ end ComputeControllerPrivateBenefits
 #print axioms ComputeControllerPrivateBenefits.replacement_deterrence
 #print axioms ComputeControllerPrivateBenefits.controller_capture_despite_rules
 #print axioms ComputeControllerPrivateBenefits.alignment_not_free
+#print axioms ComputeControllerPrivateBenefits.alignment_threshold_witness
+#print axioms ComputeControllerPrivateBenefits.alignment_threshold_negative_without_hs1

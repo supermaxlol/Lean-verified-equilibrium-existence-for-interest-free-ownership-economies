@@ -58,9 +58,38 @@ theorem wage_income (w φ : ℝ) (hw : 0 < w) (hφ : 0 < φ) : w * lstar w 0 φ 
   rw [no_income hw hφ]
   ring
 
+
+/-- Backfill witness (Stage 957): `weights_simplex` at leisure weights
+`φ = ![1, 3]`: the normalised chosen hours are positive and form a
+simplex. -/
+theorem witness_weights_simplex :
+    (∀ i : Fin 2, 0 < (1 / (1 + ![(1 : ℝ), 3] i)) /
+        ∑ j, 1 / (1 + ![(1 : ℝ), 3] j)) ∧
+      Simplex (fun i : Fin 2 => (1 / (1 + ![(1 : ℝ), 3] i)) /
+        ∑ j, 1 / (1 + ![(1 : ℝ), 3] j)) := by
+  refine weights_simplex _ ?_
+  intro i
+  fin_cases i
+  · norm_num
+  · norm_num
+
+/-- Backfill NEGATIVE (Stage 957): dropping the named hypothesis `hφ`
+(`∀ i, 0 < φ i`) in the same model breaks `weights_simplex`: with
+`φ = ![-2, 1]` the second normalised weight is `-1`, not positive. -/
+theorem weights_simplex_NEGATIVE :
+    ¬ ((∀ i : Fin 2, 0 < (1 / (1 + ![(-2 : ℝ), 1] i)) /
+        ∑ j, 1 / (1 + ![(-2 : ℝ), 1] j)) ∧
+      Simplex (fun i : Fin 2 => (1 / (1 + ![(-2 : ℝ), 1] i)) /
+        ∑ j, 1 / (1 + ![(-2 : ℝ), 1] j))) := by
+  intro h
+  have h1 := h.1 1
+  norm_num [Fin.sum_univ_two] at h1
+
 end WorkersInelastic
 
 #print axioms WorkersInelastic.wage_free
 #print axioms WorkersInelastic.weights_simplex
 #print axioms WorkersInelastic.weights_chosen
 #print axioms WorkersInelastic.wage_income
+#print axioms WorkersInelastic.witness_weights_simplex
+#print axioms WorkersInelastic.weights_simplex_NEGATIVE

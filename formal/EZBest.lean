@@ -147,9 +147,68 @@ theorem hist_value {ρ β A y : ℝ} (hρ1 : ρ < 1) (hρ0 : ρ ≠ 0) (hβ : 0 
     hist_step hρ1 hρ0 hβ hA hm hy hb hc hz hbud hMz, ?_⟩
   exact (hist_attained hρ1 hβ hA hm hy hG (fun s => (ha s).le) hR hzs hq1 rfl).2
 
+
+/-! ## Concrete witness and NEGATIVE for `best_exists`
+
+One asset (`J = Fin 1`), prices `q = fun _ => 1`. The witness
+takes `M z = z 0`, continuous and homogeneous, positive on the
+budget set. The NEGATIVE keeps the same prices, retains `hq`,
+`hcont` and `hhom`, but takes `M z = -(z 0)`, dropping the named
+hypothesis `hpos : ∃ z0 ∈ Bud q, 0 < M z0` (on the budget set
+`z 0 = 1`, so `M z = -1`); the conclusion then fails, since it
+requires a nonnegative `zs` with `0 < M zs = -(zs 0)`. -/
+
+/-- Non-vacuity witness: `best_exists` applied by name to
+`M z = z 0` at unit prices. -/
+theorem best_exists_witness :
+    ∃ zs : Fin 1 → ℝ, (∀ j, 0 ≤ zs j) ∧
+      ∑ j, (fun _ : Fin 1 => (1 : ℝ)) j * zs j = 1 ∧
+      0 < (fun z : Fin 1 → ℝ => z 0) zs ∧
+      ∀ z : Fin 1 → ℝ, (∀ j, 0 ≤ z j) →
+        (fun z : Fin 1 → ℝ => z 0) z ≤
+          (fun z : Fin 1 → ℝ => z 0) zs * ∑ j, (fun _ : Fin 1 => (1 : ℝ)) j * z j :=
+  best_exists (M := fun z : Fin 1 → ℝ => z 0) (q := fun _ => 1)
+    (fun _ => one_pos) (continuous_apply (0 : Fin 1)).continuousOn
+    (fun z t _ _ => by
+      show (t • z) 0 = t * z 0
+      simp only [Pi.smul_apply, smul_eq_mul])
+    ⟨fun _ => 1, ⟨fun _ => zero_le_one, by simp⟩, one_pos⟩
+
+/-- NEGATIVE: the same unit prices with `M z = -(z 0)`. `hq`,
+`hcont` and `hhom` are retained, the named hypothesis `hpos` is
+dropped, and the conclusion fails. -/
+theorem best_exists_hpos_drop_NEGATIVE :
+    (∀ _j : Fin 1, (0 : ℝ) < 1) ∧
+    ContinuousOn (fun z : Fin 1 → ℝ => -(z 0)) {z | ∀ j, 0 ≤ z j} ∧
+    (∀ (z : Fin 1 → ℝ) (t : ℝ), (∀ j, 0 ≤ z j) → 0 < t →
+      (fun z : Fin 1 → ℝ => -(z 0)) (t • z) = t * (fun z : Fin 1 → ℝ => -(z 0)) z) ∧
+    ¬ (∃ z0 ∈ Bud (fun _ : Fin 1 => (1 : ℝ)), 0 < (fun z : Fin 1 → ℝ => -(z 0)) z0) ∧
+    ¬ ∃ zs : Fin 1 → ℝ, (∀ j, 0 ≤ zs j) ∧
+      ∑ j, (fun _ : Fin 1 => (1 : ℝ)) j * zs j = 1 ∧
+      0 < (fun z : Fin 1 → ℝ => -(z 0)) zs ∧
+      ∀ z : Fin 1 → ℝ, (∀ j, 0 ≤ z j) →
+        (fun z : Fin 1 → ℝ => -(z 0)) z ≤
+          (fun z : Fin 1 → ℝ => -(z 0)) zs * ∑ j, (fun _ : Fin 1 => (1 : ℝ)) j * z j := by
+  refine ⟨fun _ => one_pos, (continuous_apply (0 : Fin 1)).neg.continuousOn,
+    fun z t _ _ => by
+      show -((t • z) 0) = t * (-(z 0))
+      simp only [Pi.smul_apply, smul_eq_mul]
+      ring, ?_, ?_⟩
+  · rintro ⟨z, hz, hpos⟩
+    have hz2 := hz.2
+    simp only [Fin.sum_univ_one, one_mul] at hz2
+    dsimp only at hpos
+    linarith
+  · rintro ⟨zs, hzs, _hsum, hpos, _hbound⟩
+    dsimp only at hpos
+    have hzs0 := hzs 0
+    linarith
+
 end EZBest
 
 end
 
 #print axioms EZBest.best_exists
 #print axioms EZBest.hist_value
+#print axioms EZBest.best_exists_witness
+#print axioms EZBest.best_exists_hpos_drop_NEGATIVE

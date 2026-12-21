@@ -101,6 +101,68 @@ alias log_shock_746 := LogShock.policy_optimal
 /-- Stage 850: the same for any bound on the shocks. -/
 alias log_shock_any_R_850 := LogShockUnboundedR.greedy_value_R
 
+/-- Composition (fix-brief alias round, PARTIAL integration): `log_saving_optimal`
+composed with Stage 730's `policy_attains` (`finite_horizon_730`), applied in the
+proof, not merely cited. `log_shock_746` and `log_shock_any_R_850` remain aliases
+not used in proofs; precautionary saving for non-log CRRA and labour reacting to
+future risk remain OPEN here. -/
+theorem log_saving_policy_composition {X Act Sx : Type*} [TopologicalSpace X]
+    [TopologicalSpace Act] [Fintype Sx] {A : Set Act} {r : X → Act → ℝ}
+    {f : X → Act → Sx → X} {p : Sx → ℝ} {g : X → ℝ} (hA : IsCompact A)
+    (hne : A.Nonempty) (hr : Continuous (Function.uncurry r))
+    (hf : ∀ s, Continuous fun xa : X × Act => f xa.1 xa.2 s) (hg : Continuous g)
+    {P : S → S → ℝ} (hP : Stochastic P) (s₀ : S) {β W c : ℝ} {R : S → ℝ}
+    (hβ : 0 < β) (hW : 0 < W) (hR : ∀ s, 0 < R s) (hc0 : 0 < c) (hcW : c < W) :
+    (∃ σ : ℕ → X → Act, (∀ n x, σ n x ∈ A) ∧
+        ∀ n x, StochasticOpt.tot r f p g σ n x = StochasticOpt.V A r f p g n x) ∧
+      U P s₀ β W R c ≤ U P s₀ β W R (W / (1 + β)) :=
+  ⟨finite_horizon_730 hA hne hr hf hg, log_saving_optimal hP s₀ hβ hW hR hc0 hcW⟩
+
+/-- Witness for `log_saving_policy_composition`: one state, one action, one shock,
+zero reward and terminal value; `β = 1`, `W = 2`, `c = 1 / 2`, returns `1`.
+Hypotheses checked and the composition applied. -/
+theorem log_saving_policy_composition_witness :
+    Stochastic (fun _ _ : Fin 1 => (1 : ℝ)) ∧ (0 : ℝ) < 1 ∧ (0 : ℝ) < 2 ∧
+      (∀ s : Fin 1, 0 < (fun _ => (1 : ℝ)) s) ∧ (0 : ℝ) < 1 / 2 ∧ (1 : ℝ) / 2 < 2 ∧
+      (∃ σ : ℕ → Fin 1 → Fin 1, (∀ n x, σ n x ∈ Set.univ) ∧
+        ∀ n x, StochasticOpt.tot (fun _ _ : Fin 1 => (0 : ℝ))
+            (fun _ _ _ : Fin 1 => (0 : Fin 1))
+            (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ)) σ n x =
+          StochasticOpt.V Set.univ (fun _ _ : Fin 1 => (0 : ℝ))
+            (fun _ _ _ : Fin 1 => (0 : Fin 1))
+            (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ)) n x) ∧
+      U (fun _ _ : Fin 1 => (1 : ℝ)) 0 1 2 (fun _ => 1) (1 / 2) ≤
+        U (fun _ _ : Fin 1 => (1 : ℝ)) 0 1 2 (fun _ => 1) (2 / (1 + 1)) := by
+  refine ⟨⟨fun _ _ => by norm_num, fun _ => by simp⟩, by norm_num, by norm_num,
+    fun _ => by norm_num, by norm_num, by norm_num, ?_⟩
+  exact log_saving_policy_composition isCompact_univ ⟨0, trivial⟩ continuous_const
+    (fun _ => continuous_const) continuous_const
+    ⟨fun _ _ => by norm_num, fun _ => by simp⟩ 0 (by norm_num) (by norm_num)
+    (fun _ => by norm_num) (by norm_num) (by norm_num)
+
+/-- NEGATIVE for `log_saving_policy_composition`: dropping the named hypothesis
+`hβ` (`0 < β`) in the same one-state model breaks `log_saving_optimal`: with
+`β = -2`, `W = 2`, `c = 1` the candidate `W / (1 + β) = -2` gives strictly
+smaller utility than `c = 1`. -/
+theorem log_saving_policy_composition_NEGATIVE :
+    ¬ U (fun _ _ : Fin 1 => (1 : ℝ)) 0 (-2) 2 (fun _ => 1) 1 ≤
+      U (fun _ _ : Fin 1 => (1 : ℝ)) 0 (-2) 2 (fun _ => 1) (2 / (1 + (-2))) := by
+  have hlog : (0 : ℝ) < Real.log 2 := Real.log_pos (by norm_num)
+  have h4 : Real.log (4 : ℝ) = 2 * Real.log 2 := by
+    rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.log_pow]; norm_num
+  have hU1 : U (fun _ _ : Fin 1 => (1 : ℝ)) 0 (-2) 2 (fun _ => 1) 1 = 0 := by
+    simp [U, StochasticEconomy.expect]
+    norm_num
+  have hU2 : U (fun _ _ : Fin 1 => (1 : ℝ)) 0 (-2) 2 (fun _ => 1)
+        (2 / (1 + (-2))) = Real.log 2 - 2 * Real.log 4 := by
+    rw [show (2 : ℝ) / (1 + (-2)) = -2 by norm_num]
+    simp only [U, StochasticEconomy.expect, Fin.sum_univ_one]
+    norm_num [Real.log_neg_eq_log]
+    ring
+  intro hle
+  rw [hU1, hU2, h4] at hle
+  linarith
+
 end UncertainChoice
 
 #print axioms UncertainChoice.U_split
@@ -111,3 +173,6 @@ end UncertainChoice
 #print axioms UncertainChoice.finite_horizon_730
 #print axioms UncertainChoice.log_shock_746
 #print axioms UncertainChoice.log_shock_any_R_850
+#print axioms UncertainChoice.log_saving_policy_composition
+#print axioms UncertainChoice.log_saving_policy_composition_witness
+#print axioms UncertainChoice.log_saving_policy_composition_NEGATIVE

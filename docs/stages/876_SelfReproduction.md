@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/SelfReproduction.lean`](../../formal/SelfReproduction.lean) (7 audited declarations; imports Mathlib only). Status: **compiled** (0 errors, standard axioms only, no sorryAx).
+File: [`formal/SelfReproduction.lean`](../../formal/SelfReproduction.lean) (9 audited declarations; imports Mathlib only). This backfill edit was not compiled and no CI verdict for it is in evidence.
 
 ## Why this stage
 

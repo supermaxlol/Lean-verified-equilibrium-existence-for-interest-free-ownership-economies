@@ -79,6 +79,15 @@ the replacement fundability condition against Stage 1150's requirement.
   form of Stage 1149's `reserve_double_count`. The reserve is already inside
   retained cash; it cannot also fund distributions and investment.
 
+* `funding_identity_witness`: `funding_identity` applied by name to one
+  operator at date `0` (receipts `10`, finance-in `3`, operating lines
+  `2 + 3 + 1`, distributions `1`, capex `6`, retained cash `3`), saving `5`,
+  goods investment `2`, compute investment `6`.
+* `funding_identity_NEGATIVE_dropping_hcash` (NEGATIVE): the same operator
+  with capex `5`, dropping only the named hypothesis `hcash` (aggregate cash
+  unchanged); cash rises by `1` and investment no longer exhausts saving
+  plus retained cash.
+
 **Built on.** Stage 1147 (`inv`, `resourceCost`, `spending_split`), Stage 1149
 (`Budget`, `budget_identity`, `financeable_budget`, `payout_unfunds_path`,
 `reserve_double_count`), Stage 1150 (`required`, `shortfall`), Stage 1140
@@ -300,6 +309,42 @@ theorem double_funded {savings retained invGoods invComputeCash reserve : ℝ}
       ¬ Funding savings retained invGoods invComputeCash :=
   ⟨by ring, fun hfund => by linarith [hfund.identity, hplan, hres]⟩
 
+/-- **Non-vacuity witness for `funding_identity`.** One operator at date
+`0` with receipts `10`, finance-in `3`, operating lines `2 + 3 + 1`,
+distributions `1` and capex `6`, so retained cash is `3` and aggregate cash
+is unchanged; saving `5` with goods investment `2` funds compute investment
+`6` exactly. -/
+theorem funding_identity_witness :
+    Funding 5 (∑ j, retainedOf ((fun _ : Fin 1 => ({ receipts := fun _ : ℕ => (10 : ℝ), resaleProceeds := fun _ : ℕ => (0 : ℝ), financeIn := fun _ : ℕ => (3 : ℝ), inputCost := fun _ : ℕ => (2 : ℝ), wages := fun _ : ℕ => (3 : ℝ), maintenance := fun _ : ℕ => (1 : ℝ), capex := fun _ : ℕ => (6 : ℝ), distributions := fun _ : ℕ => (1 : ℝ), reserveIn := fun _ : ℕ => (0 : ℝ), reserveDraw := fun _ : ℕ => (0 : ℝ), cash0 := (0 : ℝ), reserve0 := (0 : ℝ) } : ComputeFirmBudgetPath.Budget)) j) 0) 2 6 ∧
+      2 + 6 = 5 + ∑ j, retainedOf ((fun _ : Fin 1 => ({ receipts := fun _ : ℕ => (10 : ℝ), resaleProceeds := fun _ : ℕ => (0 : ℝ), financeIn := fun _ : ℕ => (3 : ℝ), inputCost := fun _ : ℕ => (2 : ℝ), wages := fun _ : ℕ => (3 : ℝ), maintenance := fun _ : ℕ => (1 : ℝ), capex := fun _ : ℕ => (6 : ℝ), distributions := fun _ : ℕ => (1 : ℝ), reserveIn := fun _ : ℕ => (0 : ℝ), reserveDraw := fun _ : ℕ => (0 : ℝ), cash0 := (0 : ℝ), reserve0 := (0 : ℝ) } : ComputeFirmBudgetPath.Budget)) j) 0 := by
+  refine funding_identity _ 0 ?_ ?_ ?_ (by norm_num) ?_
+  · norm_num [Fin.sum_univ_one]
+  · norm_num [Fin.sum_univ_one, Finset.sum_range_one,
+      ComputeFirmBudgetPath.Budget.cash, ComputeFirmBudgetPath.Budget.net]
+  · norm_num [Fin.sum_univ_one]
+  · norm_num [Fin.sum_univ_one, retainedOf]
+
+/-- **NEGATIVE: `funding_identity` needs aggregate cash unchanged.** The same
+operator, saving and goods investment as `funding_identity_witness`, but
+capex `5` instead of `6`: finance-in, capex, saving and retained-cash
+hypotheses still hold, and only the named hypothesis `hcash` fails, since
+aggregate cash rises by `1`. Compute investment `5` then does not exhaust
+saving plus retained cash and the headline conclusion fails. -/
+theorem funding_identity_NEGATIVE_dropping_hcash :
+    (∑ j, ((fun _ : Fin 1 => ({ receipts := fun _ : ℕ => (10 : ℝ), resaleProceeds := fun _ : ℕ => (0 : ℝ), financeIn := fun _ : ℕ => (3 : ℝ), inputCost := fun _ : ℕ => (2 : ℝ), wages := fun _ : ℕ => (3 : ℝ), maintenance := fun _ : ℕ => (1 : ℝ), capex := fun _ : ℕ => (5 : ℝ), distributions := fun _ : ℕ => (1 : ℝ), reserveIn := fun _ : ℕ => (0 : ℝ), reserveDraw := fun _ : ℕ => (0 : ℝ), cash0 := (0 : ℝ), reserve0 := (0 : ℝ) } : ComputeFirmBudgetPath.Budget)) j).financeIn 0) = 5 - 2 ∧
+      (∑ j, ((fun _ : Fin 1 => ({ receipts := fun _ : ℕ => (10 : ℝ), resaleProceeds := fun _ : ℕ => (0 : ℝ), financeIn := fun _ : ℕ => (3 : ℝ), inputCost := fun _ : ℕ => (2 : ℝ), wages := fun _ : ℕ => (3 : ℝ), maintenance := fun _ : ℕ => (1 : ℝ), capex := fun _ : ℕ => (5 : ℝ), distributions := fun _ : ℕ => (1 : ℝ), reserveIn := fun _ : ℕ => (0 : ℝ), reserveDraw := fun _ : ℕ => (0 : ℝ), cash0 := (0 : ℝ), reserve0 := (0 : ℝ) } : ComputeFirmBudgetPath.Budget)) j).capex 0) = 5 ∧
+      (0 : ℝ) ≤ 5 ∧
+      0 ≤ ∑ j, retainedOf ((fun _ : Fin 1 => ({ receipts := fun _ : ℕ => (10 : ℝ), resaleProceeds := fun _ : ℕ => (0 : ℝ), financeIn := fun _ : ℕ => (3 : ℝ), inputCost := fun _ : ℕ => (2 : ℝ), wages := fun _ : ℕ => (3 : ℝ), maintenance := fun _ : ℕ => (1 : ℝ), capex := fun _ : ℕ => (5 : ℝ), distributions := fun _ : ℕ => (1 : ℝ), reserveIn := fun _ : ℕ => (0 : ℝ), reserveDraw := fun _ : ℕ => (0 : ℝ), cash0 := (0 : ℝ), reserve0 := (0 : ℝ) } : ComputeFirmBudgetPath.Budget)) j) 0 ∧
+      ¬ ((∑ j, ((fun _ : Fin 1 => ({ receipts := fun _ : ℕ => (10 : ℝ), resaleProceeds := fun _ : ℕ => (0 : ℝ), financeIn := fun _ : ℕ => (3 : ℝ), inputCost := fun _ : ℕ => (2 : ℝ), wages := fun _ : ℕ => (3 : ℝ), maintenance := fun _ : ℕ => (1 : ℝ), capex := fun _ : ℕ => (5 : ℝ), distributions := fun _ : ℕ => (1 : ℝ), reserveIn := fun _ : ℕ => (0 : ℝ), reserveDraw := fun _ : ℕ => (0 : ℝ), cash0 := (0 : ℝ), reserve0 := (0 : ℝ) } : ComputeFirmBudgetPath.Budget)) j).cash (0 + 1)) = ∑ j, ((fun _ : Fin 1 => ({ receipts := fun _ : ℕ => (10 : ℝ), resaleProceeds := fun _ : ℕ => (0 : ℝ), financeIn := fun _ : ℕ => (3 : ℝ), inputCost := fun _ : ℕ => (2 : ℝ), wages := fun _ : ℕ => (3 : ℝ), maintenance := fun _ : ℕ => (1 : ℝ), capex := fun _ : ℕ => (5 : ℝ), distributions := fun _ : ℕ => (1 : ℝ), reserveIn := fun _ : ℕ => (0 : ℝ), reserveDraw := fun _ : ℕ => (0 : ℝ), cash0 := (0 : ℝ), reserve0 := (0 : ℝ) } : ComputeFirmBudgetPath.Budget)) j).cash 0) ∧
+      ¬ (Funding 5 (∑ j, retainedOf ((fun _ : Fin 1 => ({ receipts := fun _ : ℕ => (10 : ℝ), resaleProceeds := fun _ : ℕ => (0 : ℝ), financeIn := fun _ : ℕ => (3 : ℝ), inputCost := fun _ : ℕ => (2 : ℝ), wages := fun _ : ℕ => (3 : ℝ), maintenance := fun _ : ℕ => (1 : ℝ), capex := fun _ : ℕ => (5 : ℝ), distributions := fun _ : ℕ => (1 : ℝ), reserveIn := fun _ : ℕ => (0 : ℝ), reserveDraw := fun _ : ℕ => (0 : ℝ), cash0 := (0 : ℝ), reserve0 := (0 : ℝ) } : ComputeFirmBudgetPath.Budget)) j) 0) 2 5 ∧
+        2 + 5 = 5 + ∑ j, retainedOf ((fun _ : Fin 1 => ({ receipts := fun _ : ℕ => (10 : ℝ), resaleProceeds := fun _ : ℕ => (0 : ℝ), financeIn := fun _ : ℕ => (3 : ℝ), inputCost := fun _ : ℕ => (2 : ℝ), wages := fun _ : ℕ => (3 : ℝ), maintenance := fun _ : ℕ => (1 : ℝ), capex := fun _ : ℕ => (5 : ℝ), distributions := fun _ : ℕ => (1 : ℝ), reserveIn := fun _ : ℕ => (0 : ℝ), reserveDraw := fun _ : ℕ => (0 : ℝ), cash0 := (0 : ℝ), reserve0 := (0 : ℝ) } : ComputeFirmBudgetPath.Budget)) j) 0) := by
+  refine ⟨by norm_num [Fin.sum_univ_one], by norm_num [Fin.sum_univ_one],
+    by norm_num, by norm_num [Fin.sum_univ_one, retainedOf], ?_, fun h => ?_⟩
+  · norm_num [Fin.sum_univ_one, Finset.sum_range_one,
+      ComputeFirmBudgetPath.Budget.cash, ComputeFirmBudgetPath.Budget.net]
+  · have h2 := h.2
+    norm_num [Fin.sum_univ_one, retainedOf] at h2
+
 end FirmComputeInvestmentFunding
 
 #print axioms FirmComputeInvestmentFunding.funding_identity
@@ -311,3 +356,5 @@ end FirmComputeInvestmentFunding
 #print axioms FirmComputeInvestmentFunding.unfunded_investment_impossible
 #print axioms FirmComputeInvestmentFunding.unfunded_capex_insolvent
 #print axioms FirmComputeInvestmentFunding.double_funded
+#print axioms FirmComputeInvestmentFunding.funding_identity_witness
+#print axioms FirmComputeInvestmentFunding.funding_identity_NEGATIVE_dropping_hcash

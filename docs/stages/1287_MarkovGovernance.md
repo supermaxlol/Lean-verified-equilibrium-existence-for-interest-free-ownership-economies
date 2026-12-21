@@ -69,3 +69,26 @@ Witness now applies headline existence theorem at cycle numbers.
 Witness excludes `p = 0` for every equilibrium on cycle data.
 Witness exports invariant law with kernel move probability one from state `0` to state `2`.
 Pure existence in general stays OPEN. Uniqueness is not claimed.
+
+## Backfill NEGATIVE
+
+Check-first: the witness was already present —
+`markov_governance_witness` applies
+`mixed_stationary_equilibrium_exists` by name at the Fin 3
+cycle numbers. The landed NEGATIVEs drop hypotheses of the
+value and quota legs (`beta_one_no_value`,
+`beats_both_ways_below_quota_NEGATIVE`), not of the headline
+existence theorem in the witness model, so added
+`mixed_stationary_equilibrium_beta_one_NEGATIVE`: same
+weights `1/3`, quotas `1/2`, agenda `cyclePropG`, payoff
+`cyclePayG` and bound `B = 2`, dropping only
+`hβ1 : β < 1` at `β = 1`, with `hw`, `hq`, `hβ`, `hB0` and
+`hB` exported as still holding. No mixed stationary voting
+equilibrium exists on this data at `β = 1`: the value
+equation forces `p 0 > 0` from the first holder column and
+`V 0 1 = V 2 1 < V 1 1` from the second, against
+`p 2 * (V 2 1 - V 1 1) = 1` with `p 2 ≥ 0`. Discounting is
+essential to existence, not only to the value leg. Label
+remains PARTIAL; pure existence in general and ballot-game
+equilibrium remain OPEN; no upgrade. Not compiled in this
+round; CI is the verdict.

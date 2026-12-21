@@ -126,3 +126,18 @@ transcription of the `recognised_happened` signature in `regressions`
 possible unused-import lint if any import's names resolve only
 transitively. Proofs are otherwise direct citations and elementary
 arithmetic. Manifest, lakefile and axiom log entries are integrated.
+
+
+## Backfill witness/NEGATIVE (not compiled locally)
+
+Check-first found no witness/NEGATIVE pair in the formal module or
+this note. Added `appeal_error_decay_witness` (initial error `8`,
+survival factor `1 / 2`, `3` rounds, zero delay cost; all three
+hypotheses checked, headline applied by name) and
+`appeal_error_decay_NEGATIVE_dropping_h2` (same process with
+survival factor `2`, dropping the named hypothesis
+`h2 : p.e₂ ≤ 1`; `h1`/`h0` retained, residual error grows
+`8` to `16` so the antitone leg fails), with qualified
+`#print axioms` for both. Declaration count corrected to 13
+(11 before, +2). Status remains PARTIAL; no label upgrade. These
+additions were not compiled locally; CI is the verdict.

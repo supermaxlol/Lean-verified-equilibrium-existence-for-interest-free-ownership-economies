@@ -1,6 +1,6 @@
 # Stage 1124: WorkerSaving (workers' saving along any path of wages and returns)
 
-File: [`formal/WorkerSaving.lean`](../../formal/WorkerSaving.lean) (8 audited declarations; imports `OwnerTransition`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/WorkerSaving.lean`](../../formal/WorkerSaving.lean) (9 audited declarations; imports `OwnerTransition`). The witness backfill below is not compiled in this round and has no CI verdict in evidence.
 
 Status: **PARTIAL**. Given wage and return paths. The no borrowing theorem bounds competing plans. It does not assume or prove the rule itself never carries a negative amount.
 
@@ -13,6 +13,7 @@ Status: **PARTIAL**. Given wage and return paths. The no borrowing theorem bound
 * `no_borrowing_optimal`: if the rule never carries a negative amount, it is also optimal among plans that may not borrow.
 * `borrowing_needed`: when `β w < (1 - β) H`, the rule asks a worker holding only the wage to borrow, so the no-borrowing limit binds.
 * `consume_beyond_total_wealth_NEGATIVE` (NEGATIVE): with every other `worker_gain_bound` hypothesis kept, a plan that consumes beyond total wealth `a + H` beats the stated bound. The total wealth cap cannot be dropped.
+* `worker_gain_bound_witness`: witness applying `worker_gain_bound` by name with returns `1`, wages and future-wage value `0`, `β = 1 / 2`, wealth `(1 / 2) ^ t` and consumption `(1 / 2) ^ (t + 1)`, so the budget law and total wealth cap hold at every date and the gain bound holds at horizon `1`. Backfill witness not compiled in this round; no CI verdict in evidence.
 
 **Built on.** Stage 1116 (`Plan`, `polC`, `gain_bound`), Stage 885 (total wealth with grants at a constant return), Stage 908 and Stage 950 (when a worker holds capital).
 

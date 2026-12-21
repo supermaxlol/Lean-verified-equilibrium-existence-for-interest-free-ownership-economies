@@ -64,6 +64,77 @@ theorem effort_unique {Φ : (J → ℝ) → (J → ℝ)} {L : ℝ} (_hL0 : 0 ≤
     nlinarith
   exact sub_eq_zero.1 (norm_eq_zero.1 h0)
 
+/-! ## Concrete witness and NEGATIVE for `effort_fixed`
+
+One project (`Fin 1`), box `lo = 0`, `hi = 1`, valuation of the
+form `Φ m j = m j / 2 + a`. The witness takes `a = 1 / 2`, which
+maps the box into itself (`hlh`, `hc` and `hmap` all hold), and
+applies `effort_fixed` by name. The NEGATIVE keeps the same box
+and form with `a = 2`, retains `hlh` and `hc`, but drops the
+named hypothesis `hmap : ∀ m ∈ Icc lo hi, Φ m ∈ Icc lo hi`; a
+fixed point would satisfy `m 0 / 2 + 2 = m 0`, i.e. `m 0 = 4`,
+outside the box, so no consistent value in the box exists. -/
+
+/-- Non-vacuity witness: `effort_fixed` applied by name to
+`Φ m j = m j / 2 + 1 / 2` on the unit box. -/
+theorem effort_fixed_witness :
+    (fun _ : Fin 1 => (0 : ℝ)) ≤ (fun _ : Fin 1 => (1 : ℝ)) ∧
+    ContinuousOn (fun (m : Fin 1 → ℝ) (j : Fin 1) => m j / 2 + 1 / 2)
+      (Icc (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))) ∧
+    (∀ m ∈ Icc (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)),
+      (fun (m : Fin 1 → ℝ) (j : Fin 1) => m j / 2 + 1 / 2) m ∈
+        Icc (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))) ∧
+    ∃ m ∈ Icc (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)),
+      (fun (m : Fin 1 → ℝ) (j : Fin 1) => m j / 2 + 1 / 2) m = m := by
+  have hlh : (fun _ : Fin 1 => (0 : ℝ)) ≤ (fun _ : Fin 1 => (1 : ℝ)) :=
+    Pi.le_def.2 fun _ => zero_le_one
+  have hc : ContinuousOn (fun (m : Fin 1 → ℝ) (j : Fin 1) => m j / 2 + 1 / 2)
+      (Icc (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))) :=
+    (continuous_pi fun j =>
+      ((continuous_apply j).div_const 2).add continuous_const).continuousOn
+  have hmap : ∀ m ∈ Icc (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)),
+      (fun (m : Fin 1 → ℝ) (j : Fin 1) => m j / 2 + 1 / 2) m ∈
+        Icc (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) := by
+    intro m hm
+    refine ⟨Pi.le_def.2 fun j => ?_, Pi.le_def.2 fun j => ?_⟩
+    · have h0 : (0 : ℝ) ≤ m j := Pi.le_def.1 hm.1 j
+      show (0 : ℝ) ≤ m j / 2 + 1 / 2
+      linarith
+    · have h1 : m j ≤ (1 : ℝ) := Pi.le_def.1 hm.2 j
+      show m j / 2 + 1 / 2 ≤ (1 : ℝ)
+      linarith
+  exact ⟨hlh, hc, hmap,
+    effort_fixed (lo := fun _ : Fin 1 => (0 : ℝ))
+      (hi := fun _ : Fin 1 => (1 : ℝ))
+      (Φ := fun (m : Fin 1 → ℝ) (j : Fin 1) => m j / 2 + 1 / 2) hlh hc hmap⟩
+
+/-- NEGATIVE: the same box and valuation form with `a = 2`.
+`hlh` and `hc` are retained, the named hypothesis `hmap` is
+dropped, and the conclusion fails: a fixed point in the box
+would need `m 0 = 4`. -/
+theorem effort_fixed_hmap_drop_NEGATIVE :
+    (fun _ : Fin 1 => (0 : ℝ)) ≤ (fun _ : Fin 1 => (1 : ℝ)) ∧
+    ContinuousOn (fun (m : Fin 1 → ℝ) (j : Fin 1) => m j / 2 + 2)
+      (Icc (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))) ∧
+    ¬ (∀ m ∈ Icc (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)),
+      (fun (m : Fin 1 → ℝ) (j : Fin 1) => m j / 2 + 2) m ∈
+        Icc (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))) ∧
+    ¬ ∃ m ∈ Icc (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)),
+      (fun (m : Fin 1 → ℝ) (j : Fin 1) => m j / 2 + 2) m = m := by
+  refine ⟨Pi.le_def.2 fun _ => zero_le_one,
+    (continuous_pi fun j =>
+      ((continuous_apply j).div_const 2).add continuous_const).continuousOn,
+    fun hmap => ?_, fun hfix => ?_⟩
+  · have hm0 : (fun _ : Fin 1 => (0 : ℝ)) ∈
+        Icc (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) :=
+      ⟨Pi.le_def.2 fun _ => le_rfl, Pi.le_def.2 fun _ => zero_le_one⟩
+    have h2 : (0 : ℝ) / 2 + 2 ≤ (1 : ℝ) := Pi.le_def.1 (hmap _ hm0).2 0
+    norm_num at h2
+  · obtain ⟨m, hm, hfm⟩ := hfix
+    have h0 : m 0 / 2 + 2 = m 0 := congrFun hfm 0
+    have h1 : m 0 ≤ (1 : ℝ) := Pi.le_def.1 hm.2 0
+    linarith
+
 end EffortFixedPoint
 
 end
@@ -71,3 +142,5 @@ end
 #print axioms EffortFixedPoint.effort_fixed
 #print axioms EffortFixedPoint.effort_equilibrium
 #print axioms EffortFixedPoint.effort_unique
+#print axioms EffortFixedPoint.effort_fixed_witness
+#print axioms EffortFixedPoint.effort_fixed_hmap_drop_NEGATIVE

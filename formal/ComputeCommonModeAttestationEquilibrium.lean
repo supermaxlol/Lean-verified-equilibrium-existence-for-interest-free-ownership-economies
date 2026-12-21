@@ -106,6 +106,19 @@ bribery bound and its converse, the reputation threshold, and the buffer consequ
 (`false_job_funds`), Stage B2 `EscFinancedProject` (`bufferNeeded_ge_of_losses`).
 Stage 1216 is not cited; nothing here needs multi-project joint clearing.
 
+**Strict witness/NEGATIVE (backfill, not compiled in this round; no
+CI verdict in evidence).** `headline_witness` applies
+`attestation_floor` by name at two authorised attesters, quorum `2`,
+common-mode mass `1 / 4`, idiosyncratic error `1 / 2`, reward `3`,
+slash `5` and gain `-1`, with uniform mass `1 / 2` on two states and
+shock set `{0}` inside the full wrong set, stating the floor, limit,
+product and shock-mass legs. `hc1_drop_NEGATIVE` keeps that regime
+except common-mode mass `2`, dropping the single named hypothesis
+`hc1` (`r.commonMode ≤ 1`); the floor leg then fails already at zero
+attesters, where joint error is `1 < 2`. This is a third NEGATIVE
+boundary, after `more_attesters_not_more_safety` and
+`quorum_not_truth`.
+
 **Status: PARTIAL.** The floor, boundary, multiplicity, bribery bound, reputation
 threshold and buffer consequence are proved for the stated regime, but the correlation
 structure and payoffs are supplied: endogenous attester entry, correlation formation,
@@ -375,6 +388,59 @@ theorem quorum_not_truth {P A : Type*} [Fintype A] (r : AttestationRegime A)
     b e hdone hk h1 h2 hhist0 hhist1 hpaid0 hpaid1 hout
   exact ⟨hadm, htotal, hrec, EvidenceGate.certified_not_true⟩
 
+/-- **Strict witness.** The headline `attestation_floor` applied by
+name at two authorised attesters, quorum `2`, common-mode mass
+`1 / 4`, idiosyncratic error `1 / 2`, reward `3`, slash `5` and gain
+`-1`, with uniform mass `1 / 2` on two states and shock set `{0}`
+inside the full wrong set: joint error is floored at `1 / 4`,
+converges to it, the independent product form holds, and the shock
+mass is at most the wrong mass. -/
+theorem headline_witness :
+    (∀ n : ℕ, (⟨{0, 1}, 2, 1 / 4, 1 / 2, 3, 5, -1⟩ :
+        AttestationRegime (Fin 2)).commonMode
+      ≤ jointError (⟨{0, 1}, 2, 1 / 4, 1 / 2, 3, 5, -1⟩ :
+          AttestationRegime (Fin 2)) n) ∧
+    Tendsto (fun n : ℕ => jointError
+        (⟨{0, 1}, 2, 1 / 4, 1 / 2, 3, 5, -1⟩ :
+          AttestationRegime (Fin 2)) n) atTop
+      (𝓝 (⟨{0, 1}, 2, 1 / 4, 1 / 2, 3, 5, -1⟩ :
+        AttestationRegime (Fin 2)).commonMode) ∧
+    (∀ n : ℕ, ∏ _i ∈ Finset.range n,
+        (⟨{0, 1}, 2, 1 / 4, 1 / 2, 3, 5, -1⟩ :
+          AttestationRegime (Fin 2)).indepErr
+      = (⟨{0, 1}, 2, 1 / 4, 1 / 2, 3, 5, -1⟩ :
+          AttestationRegime (Fin 2)).indepErr ^ n) ∧
+    (∑ ω ∈ ({0} : Finset (Fin 2)), (fun _ : Fin 2 => (1 / 2 : ℝ)) ω)
+      ≤ ∑ ω ∈ (Finset.univ : Finset (Fin 2)),
+          (fun _ : Fin 2 => (1 / 2 : ℝ)) ω := by
+  have h := attestation_floor
+    (⟨{0, 1}, 2, 1 / 4, 1 / 2, 3, 5, -1⟩ :
+      AttestationRegime (Fin 2))
+    (by show (1 / 4 : ℝ) ≤ 1; norm_num)
+    (by show (0 : ℝ) ≤ 1 / 2; norm_num)
+    (by show (1 / 2 : ℝ) < 1; norm_num)
+    (fun _ : Fin 2 => (1 / 2 : ℝ))
+    (fun _ => by norm_num)
+    (Finset.subset_univ {0})
+  exact ⟨h.1, h.2.1, h.2.2.2.1, h.2.2.2.2⟩
+
+/-- **Strict NEGATIVE.** Same regime as `headline_witness` except
+common-mode mass `2`, dropping the single named hypothesis `hc1`
+(`r.commonMode ≤ 1`): the floor leg of `attestation_floor` fails
+already at zero attesters, where joint error is
+`2 + (1 - 2) * (1 / 2) ^ 0 = 1 < 2`. -/
+theorem hc1_drop_NEGATIVE :
+    ¬ (⟨{0, 1}, 2, 2, 1 / 2, 3, 5, -1⟩ :
+        AttestationRegime (Fin 2)).commonMode ≤ 1 ∧
+    ¬ (∀ n : ℕ, (⟨{0, 1}, 2, 2, 1 / 2, 3, 5, -1⟩ :
+        AttestationRegime (Fin 2)).commonMode
+      ≤ jointError (⟨{0, 1}, 2, 2, 1 / 2, 3, 5, -1⟩ :
+          AttestationRegime (Fin 2)) n) := by
+  refine ⟨by show ¬ (2 : ℝ) ≤ 1; norm_num, fun hfloor => ?_⟩
+  have h0 := hfloor 0
+  change (2 : ℝ) ≤ 2 + (1 - 2) * (1 / 2 : ℝ) ^ 0 at h0
+  norm_num at h0
+
 #print axioms ComputeCommonModeAttestationEquilibrium.AttestationRegime
 #print axioms ComputeCommonModeAttestationEquilibrium.jointError
 #print axioms ComputeCommonModeAttestationEquilibrium.attestation_floor
@@ -385,5 +451,7 @@ theorem quorum_not_truth {P A : Type*} [Fintype A] (r : AttestationRegime A)
 #print axioms ComputeCommonModeAttestationEquilibrium.floor_priced_into_receipts
 #print axioms ComputeCommonModeAttestationEquilibrium.more_attesters_not_more_safety
 #print axioms ComputeCommonModeAttestationEquilibrium.quorum_not_truth
+#print axioms ComputeCommonModeAttestationEquilibrium.headline_witness
+#print axioms ComputeCommonModeAttestationEquilibrium.hc1_drop_NEGATIVE
 
 end ComputeCommonModeAttestationEquilibrium

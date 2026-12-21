@@ -1,8 +1,8 @@
 # Stage 1114: CRRATreeBellman (holding the CRRA tree is optimal)
 
-File: [`formal/CRRATreeBellman.lean`](../../formal/CRRATreeBellman.lean) (10 audited declarations; imports `CRRATree`, `CRRAValueIteration`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/CRRATreeBellman.lean`](../../formal/CRRATreeBellman.lean) (12 audited declarations; imports `CRRATree`, `CRRAValueIteration`). The witness/NEGATIVE backfill below is not compiled in this round and has no CI verdict in evidence.
 
-Status: **PROVED**. Risk aversion not equal to one. Positive ratio and transversality where required remain.
+Status: **PROVED** (label as in the formal header). Risk aversion not equal to one. Positive ratio and transversality where required remain.
 
 **Results.**
 
@@ -16,6 +16,7 @@ Status: **PROVED**. Risk aversion not equal to one. Positive ratio and transvers
 * So `V` is the value of the holder's problem and holding the share is optimal: for `γ < 1` against every plan, for `γ > 1` against every plan meeting transversality.
 
 * `K_eq_needs_fixed_point_NEGATIVE` (NEGATIVE): without the pricing fixed point, the effective weight `K` need not equal `q ^ γ`.
+* `hold_attains_witness`: witness applying `hold_attains` by name on `Unit` at `β = b = 1 / 2`, `γ = 2`, `π = Y = q = 1` (the pricing fixed point, since the operator sends `q` to `(1 / 2) * (1 + 1) = 1`) and share `θ = 1`, so holding meets transversality and its expected utility converges to `V`; `bellman_eq_NEGATIVE_dropping_hq` (NEGATIVE) is the same one-state model with `q = 1 / 2`, dropping the single named hypothesis `hq` (the pricing fixed point `T β γ π Y q = q`): every other `bellman_eq` hypothesis holds at wealth `3`, but the attainment equality fails (`-7 / 8 ≠ -3 / 4`). Backfill pair not compiled in this round; no CI verdict in evidence.
 
 **Built on.** Stage 1112 (`T`, `M`, `Hyp`), Stage 768 (`bound`, `attain`), Stage 769 (`val_le`, `limit_le`, `greedy_attains`, extended to Markov states), Stage 286 (the log case).
 

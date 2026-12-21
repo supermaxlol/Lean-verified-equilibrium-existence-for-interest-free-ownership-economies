@@ -13,7 +13,9 @@ expectation, or stationary-law; no almost-sure claim anywhere. Stage 1187
 with total rate below one. Derived definitions: `δcS tech s` (total
 outflow rate in state `s`), `requiredS tech Kc s = δcS tech s * Kc`,
 `kcPath tech h I Kc0` (capital along a history), `meanUnder μ f`,
-`scrapMass μ c u`. Ten theorems, each with `#print axioms`.
+`scrapMass μ c u`. Twelve theorems, each with `#print axioms`
+(including the backfill witness/NEGATIVE pair below). Label PARTIAL
+matches the formal header.
 
 - `transition_statewise` (pathwise): `Kc (n+1) = (1 - δcS tech (h n)) *
   Kc n + I n` on every history, outflow splits into worn / retired /
@@ -68,6 +70,12 @@ outflow rate in state `s`), `requiredS tech Kc s = δcS tech s * Kc`,
   Stage 1147 transition and Stage 1150 requirement at constant rates; a
   constant outflow rate is its own stationary mean under every law. The
   stochastic layer contains the deterministic layer.
+- `witness_output_shares_statewise`: `output_shares_statewise` applied
+  by name at `α = γ = 1 / 4`, `K = L = C = 1`, two-state shock with
+  `A s = 2`, `δw s = 1 / 4`, `δr s = δo s = 1 / 8`.
+- `output_shares_statewise_NEGATIVE_dropping_hK` (NEGATIVE): same
+  shock and parameters except `K = 0`, dropping only `hK : 0 < K`;
+  output is `0`, so the positivity conjunct fails.
 
 ## Supplied vs derived
 
@@ -104,7 +112,8 @@ derived beyond stationary existence and means.
    theorem parameters, as the design's supplied list allows.
 5. `output_shares_statewise` is added to bind `A s` into Stage 1167
    production (the design imports `Y`, `factor_shares` without a numbered
-   theorem); theorem count is ten, inside the design's 9–11.
+   theorem); theorem count was ten, inside the design's 9–11, before
+   the backfill witness/NEGATIVE pair brought it to twelve.
 
 ## Not claimed
 
@@ -117,7 +126,11 @@ Label PARTIAL: infrastructure for 1189–1193, not a closed economy.
 
 ## Verification status
 
-Integrated only, not compiled; no local build run. Citations verified by
+Backfill additions (`witness_output_shares_statewise`,
+`output_shares_statewise_NEGATIVE_dropping_hK`) were not compiled in
+this round and no CI verdict for them is in evidence; qualified
+`#print axioms` lines are present, but their audit output is not in
+evidence. Integrated only, not compiled; no local build run. Citations verified by
 reading the integrated modules: `StochasticEconomy.Stochastic/expect`
 (1040), `MarkovShocks.mean/stationary_mean` (1041),
 `MarkovStationary.Law/exists_stationary` (1110, conclusion uses

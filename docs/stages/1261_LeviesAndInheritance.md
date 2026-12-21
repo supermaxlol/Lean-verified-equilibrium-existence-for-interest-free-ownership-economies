@@ -137,3 +137,5 @@ coordinate extraction and `levy_witness` computations;
 ## Stricter audit fix
 
 `levy_interior_limit_witness` applies the headline at rate nine tenths. Uniqueness and convergence are included. `levy_zero_no_interiority` shows zero levy gives no positive floor. The headline is unchanged. Status remains PARTIAL.
+
+Check-first backfill: witness+NEGATIVE pair already present (`levy_interior_limit_witness` applying `levy_interior_limit` by name; `levy_zero_no_interiority` dropping `hτ0 : 0 < τ` in the same model). No formal change this round; label remains PARTIAL, no upgrade.

@@ -242,6 +242,59 @@ theorem priced_impatient_vanishes [Nonempty I] (γ : ℝ) (β s0 : I → ℝ) (h
     exact single_le_sum (fun i _ => ((inv t).1 i).le) (mem_univ h)
   exact (le_div_self ((inv t).1 k).le ((inv t).1 h) hh1).trans (hratio t)
 
+/-- Concrete witness for `priced_impatient_vanishes`, applied by name
+at two households (`Fin 2`), `γ = 1`, patience
+`β = fun j : Fin 2 => ((j.val : ℝ) + 1) / 4` (so `β 0 = 1 / 4` and
+`β 1 = 1 / 2`), and equal initial shares `fun _ : Fin 2 => 1 / 2`:
+the impatient household `0`'s share tends to zero. -/
+theorem priced_impatient_vanishes_witness :
+    Tendsto (fun t : ℕ => patiencePath 1
+      (fun j : Fin 2 => ((j.val : ℝ) + 1) / 4) (fun _ : Fin 2 => (1 / 2 : ℝ)) t 0)
+      atTop (𝓝 0) :=
+  priced_impatient_vanishes 1 (fun j : Fin 2 => ((j.val : ℝ) + 1) / 4)
+    (fun _ : Fin 2 => (1 / 2 : ℝ)) (by norm_num)
+    (fun j => by positivity) (fun j => by norm_num)
+    (by rw [Fin.sum_univ_two]; norm_num) 1 0 (by norm_num)
+
+/-- NEGATIVE for `priced_impatient_vanishes`, dropping the single
+named hypothesis `hhk` (`β k < β h`). The model is the witness model
+with the roles reversed, `k = 1` and `h = 0`, so `β k = 1 / 2` is not
+below `β h = 1 / 4`; every other parameter and hypothesis is
+unchanged. The conclusion is false: household `0`'s share tends to
+zero by the witness and the two shares sum to one at every date, so
+household `1`'s share tends to one, not zero. -/
+theorem priced_impatient_vanishes_NEGATIVE :
+    ¬ Tendsto (fun t : ℕ => patiencePath 1
+      (fun j : Fin 2 => ((j.val : ℝ) + 1) / 4) (fun _ : Fin 2 => (1 / 2 : ℝ)) t 1)
+      atTop (𝓝 0) := by
+  intro hT
+  have hsum : ∀ t : ℕ, patiencePath 1
+        (fun j : Fin 2 => ((j.val : ℝ) + 1) / 4) (fun _ : Fin 2 => (1 / 2 : ℝ)) t 0
+      + patiencePath 1
+        (fun j : Fin 2 => ((j.val : ℝ) + 1) / 4) (fun _ : Fin 2 => (1 / 2 : ℝ)) t 1
+      = 1 := by
+    intro t
+    have h := (patiencePath_pos_sum 1
+      (fun j : Fin 2 => ((j.val : ℝ) + 1) / 4) (fun _ : Fin 2 => (1 / 2 : ℝ))
+      (by norm_num) (fun j => by positivity) (fun j => by norm_num)
+      (by rw [Fin.sum_univ_two]; norm_num) t).2
+    rwa [Fin.sum_univ_two] at h
+  have hlim : Tendsto (fun t : ℕ => patiencePath 1
+        (fun j : Fin 2 => ((j.val : ℝ) + 1) / 4) (fun _ : Fin 2 => (1 / 2 : ℝ)) t 0
+      + patiencePath 1
+        (fun j : Fin 2 => ((j.val : ℝ) + 1) / 4) (fun _ : Fin 2 => (1 / 2 : ℝ)) t 1)
+      atTop (𝓝 (0 + 0)) :=
+    priced_impatient_vanishes_witness.add hT
+  rw [add_zero] at hlim
+  have hconst : Tendsto (fun t : ℕ => patiencePath 1
+        (fun j : Fin 2 => ((j.val : ℝ) + 1) / 4) (fun _ : Fin 2 => (1 / 2 : ℝ)) t 0
+      + patiencePath 1
+        (fun j : Fin 2 => ((j.val : ℝ) + 1) / 4) (fun _ : Fin 2 => (1 / 2 : ℝ)) t 1)
+      atTop (𝓝 1) := by
+    simp only [hsum]
+    exact tendsto_const_nhds
+  exact one_ne_zero (tendsto_nhds_unique hconst hlim)
+
 end PricedVote
 
 end
@@ -259,3 +312,5 @@ end
 #print axioms PricedVote.patience_pos_sum
 #print axioms PricedVote.patiencePath_pos_sum
 #print axioms PricedVote.priced_impatient_vanishes
+#print axioms PricedVote.priced_impatient_vanishes_witness
+#print axioms PricedVote.priced_impatient_vanishes_NEGATIVE

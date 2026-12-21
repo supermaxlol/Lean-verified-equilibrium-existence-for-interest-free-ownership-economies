@@ -146,9 +146,16 @@ cited restatements matching sources exactly (implicit
 `own_no_default`, `MonotoneOn`/`Set.Ioi` form and
 implicit wage in `LabourAggregate` legs); import weight
 of `LabourAggregate` via `LabourAllTypes`.
-Audit: 972 lines, 28 declarations, 28 qualified
+Audit: 1025 lines, 30 declarations, 30 qualified
 `#print axioms`, fields one per line, clean token audit
 (no sorry/admit, no lambda, no tool mentions).
 
 Fix note. `headline_witness` applies `aggregate_economic_fluctuations` at the witness macro economy. `headline_NEGATIVE` drops persistence below one. Status stays PARTIAL. OPEN: shocks from optimisation.
 Composition OPEN: `cited_fluctuation_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.
+
+Backfill check (1390–1394 round): `headline_witness`
+(applies `aggregate_economic_fluctuations` by name)
+and `headline_NEGATIVE` (drops `persistence < 1`)
+already present; no formal change this round. Label
+remains PARTIAL, not upgraded. Audit count corrected
+above. Not compiled in this round; no compile claim.

@@ -63,6 +63,11 @@ Stage 1215.
   witness. General heterogeneous existence is not claimed: with arbitrary
   costs, capacities, entry costs and salvage values the single-deviation
   conditions need not have a fixed point (Stages 1164/1244).
+* `hysteresis_band_witness`: `hysteresis_band` applied by name at
+  salvage `1`, entry cost `3`, horizon `2`.
+* `hysteresis_band_NEGATIVE_dropping_hSF` (NEGATIVE): salvage and entry
+  cost swapped, dropping only the named hypothesis `hSF : S j < F j`;
+  the band is empty.
 * `active_set_not_pinned` (NEGATIVE): identical operators, costless entry,
   two different active sets are both `EntryEq` at the same price and
   aggregate quantity — the entry form of Stage 1137 `split_free`.
@@ -275,6 +280,30 @@ theorem active_set_not_pinned :
     · simp [Finset.sum_fin_eq_sum_range, Finset.sum_range_succ]
     · intro j hj; fin_cases j <;> simp at hj ⊢
 
+/-- **Non-vacuity witness for `hysteresis_band`.** One operator with
+salvage `S = 1`, entry cost `F = 3`, horizon `T = 2`: some per-date rent
+lies strictly between `1 / 2` and `3 / 2`, so the operator neither
+enters nor exits at that rent. -/
+theorem hysteresis_band_witness :
+    ∃ r : ℝ, (1 : ℝ) / ((2 : ℕ) : ℝ) < r ∧ r < (3 : ℝ) / ((2 : ℕ) : ℝ) ∧
+      ¬ (3 : ℝ) / ((2 : ℕ) : ℝ) < r ∧ ¬ r < (1 : ℝ) / ((2 : ℕ) : ℝ) :=
+  hysteresis_band (J := Unit) (S := fun _ : Unit => (1 : ℝ))
+    (F := fun _ : Unit => (3 : ℝ)) (T := 2) (j := ())
+    (by norm_num) (by norm_num)
+
+/-- **NEGATIVE: `hysteresis_band` needs the named hypothesis
+`hSF : S j < F j`.** Same horizon `T = 2` with salvage and entry cost
+swapped (`S = 3`, `F = 1`), so `hT : 0 < T` still holds but `hSF`
+fails, and no rent lies strictly between `3 / 2` and `1 / 2`: the band
+is empty when salvage exceeds entry cost. -/
+theorem hysteresis_band_NEGATIVE_dropping_hSF :
+    0 < 2 ∧ ¬ (3 : ℝ) < 1 ∧
+      ¬ ∃ r : ℝ, (3 : ℝ) / ((2 : ℕ) : ℝ) < r ∧ r < (1 : ℝ) / ((2 : ℕ) : ℝ) ∧
+        ¬ (1 : ℝ) / ((2 : ℕ) : ℝ) < r ∧ ¬ r < (3 : ℝ) / ((2 : ℕ) : ℝ) := by
+  refine ⟨by norm_num, by norm_num, ?_⟩
+  rintro ⟨r, hr1, hr2, -, -⟩
+  linarith
+
 end ComputeOperatorEntryExit
 
 #print axioms ComputeOperatorEntryExit.entry_threshold
@@ -286,3 +315,5 @@ end ComputeOperatorEntryExit
 #print axioms ComputeOperatorEntryExit.entry_can_cause_exit
 #print axioms ComputeOperatorEntryExit.exists_entry_eq_identical
 #print axioms ComputeOperatorEntryExit.active_set_not_pinned
+#print axioms ComputeOperatorEntryExit.hysteresis_band_witness
+#print axioms ComputeOperatorEntryExit.hysteresis_band_NEGATIVE_dropping_hSF

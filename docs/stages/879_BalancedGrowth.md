@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/BalancedGrowth.lean`](../../formal/BalancedGrowth.lean) (4 audited declarations; imports Mathlib and Stage 876). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/BalancedGrowth.lean`](../../formal/BalancedGrowth.lean) (6 audited declarations; imports Mathlib and Stage 876). This backfill edit was not compiled and no CI verdict for it is in evidence; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
 
 ## Why this stage
 
@@ -19,3 +19,9 @@ Stage 876 proved that a productive technology reproduces one stock forever. This
 
 - The largest growth rate (the Perron–Frobenius root of `A`) is not computed.
 - Households, prices and labour are not in this module. For the path to be an equilibrium, labour must grow at the same rate, and that is not modelled.
+
+## Witness and NEGATIVE (backfill)
+
+- `positive_balanced_growth_witness` applies `positive_balanced_growth` by name at one good (`Unit`) with input coefficient `1 / 2`, proving productivity `hP` inline from the unit bundle.
+- `positive_balanced_growth_NEGATIVE` drops the single named hypothesis `hP` (`Productive A`): the same one-good model with input coefficient `1`, where every bundle needs inputs equal to itself. The conclusion is false, since date-`0` feasibility would require `(1 + γ) * x + c = x` with `γ, x, c > 0`.
+- Qualified `#print axioms` lines added for both (audited count 4 → 6). No existing statement was weakened or changed. Label: the formal header lists the results under "**Proved.**" but carries no explicit `Status:` label; the note label **PROVED** agrees with that list and is left unchanged, not upgraded.

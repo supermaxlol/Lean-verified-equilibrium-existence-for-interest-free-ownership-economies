@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/PathResources.lean`](../../formal/PathResources.lean) (8 audited declarations; imports Mathlib, `DepreciationWage`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/PathResources.lean`](../../formal/PathResources.lean) (8 audited declarations; imports Mathlib, `DepreciationWage`). Not compiled in this backfill round; no CI verdict in evidence.
 
 Stage 927 checked the goods market only at the stationary state. This stage checks it at every
 date, for any capital holdings and any saving choices.
@@ -35,3 +35,12 @@ labour weights summing to one and the identity fails. Composition:
 `net_income_resources_composition` applies Stage 923 net product at the
 same technology and total capital. Hollow test: the headline is proved
 from budgets in the file. Label unchanged: PROVED.
+
+## Backfill check
+
+Check-first: witness `income_total_witness` and NEGATIVE
+`income_total_NEGATIVE` (dropping labour weights summing to one) were
+already in file, with qualified `#print axioms` for both; no formal edit
+made. Count verified: 8 audited declarations. Label flag: the formal
+header carries no status label; the note label PROVED is retained, not
+upgraded. Not compiled in this round; no CI verdict in evidence.

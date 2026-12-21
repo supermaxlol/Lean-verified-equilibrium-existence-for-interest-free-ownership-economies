@@ -1,7 +1,7 @@
 # Stage 1307 — Governance exit
 
 Label: **PARTIAL**, principal NEGATIVE.
-14 declarations, each with qualified `#print axioms`.
+16 declarations, each with qualified `#print axioms`.
 Module: `GovernanceExit.lean` (draft; CI compiles the integrated library --
 local oleans cover only a few modules, import chain not built).
 
@@ -137,3 +137,20 @@ exhibits; `Fin.sum_univ_three` aggregate leg; empty-coalition
 leg of unbeaten proof; `exit_rights_form` component index
 `.2.1`; unused-import lint (all nine imports cited by qualified
 name).
+
+## Backfill audit (routine, additions only)
+
+The thematic witness/NEGATIVE pair was already present
+(`governance_exit_witness`, `safeguard_protects_incumbent`,
+whose load-bearing exhibits drop quota/cost in substance), but
+no witness applying `both_channels_closed` by name together
+with a same-model NEGATIVE dropping one named hypothesis was
+explicit as a pair. Added, additions only, no weakening and
+no label upgrade (still PARTIAL, principal NEGATIVE):
+`both_channels_closed_witness_1307` applies
+`both_channels_closed` by name at the exhibit model;
+`negative_drop_hqlo_1307` drops the named hypothesis `hqlo`
+at quota `1 / 2` (majority coalition beats the incumbent, so
+the channels are not both closed). Each carries a qualified
+`#print axioms`. Declaration count above corrected from 14
+to 16. Not compiled locally; CI is the verdict.

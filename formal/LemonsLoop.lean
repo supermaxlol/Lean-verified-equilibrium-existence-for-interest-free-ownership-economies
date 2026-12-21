@@ -59,6 +59,47 @@ theorem one_unit_trades {v f g : ℝ} (hv : 0 < v) (hg : 0 < g) (hgf : 1 < g * (
   have : 1 * v < (g * (1 - f)) * v := mul_lt_mul_of_pos_right hgf hv
   nlinarith
 
+/-- Witness: one potential unit (`ι = Unit`) with weight and quality
+`1`, price `p = 1`, friction `f = 0` and buyer value `g = 1`, so
+`g * (1 - f) = 1`; the empty sold set `A = ∅` satisfies the seller
+and pooling-price conditions, and `no_trade` applied by name gives
+`A = ∅`. This shows the hypotheses of `no_trade` are satisfiable. -/
+theorem no_trade_witness : (∅ : Finset Unit) = ∅ := by
+  have hw : ∀ k ∈ (∅ : Finset Unit), 0 < (fun _ => (1 : ℝ) : Unit → ℝ) k :=
+    fun k hk => absurd hk (Finset.notMem_empty k)
+  have hsell : ∀ k ∈ (∅ : Finset Unit),
+      (fun _ => (1 : ℝ) : Unit → ℝ) k < (1 - (0 : ℝ)) * 1 :=
+    fun k hk => absurd hk (Finset.notMem_empty k)
+  have hprice : (1 : ℝ) * ∑ k ∈ (∅ : Finset Unit), (fun _ => (1 : ℝ) : Unit → ℝ) k =
+      1 * ∑ k ∈ (∅ : Finset Unit),
+        (fun _ => (1 : ℝ) : Unit → ℝ) k * (fun _ => (1 : ℝ) : Unit → ℝ) k := by
+    simp only [Finset.sum_empty]
+  exact no_trade hw (by norm_num) (by norm_num) (by norm_num) hsell hprice
+
+/-- NEGATIVE: the same one-unit model with buyer value `g = 2` and
+price `p = 2` (weight and quality `1`, friction `f = 0` retained),
+dropping the named hypothesis `hgf : g * (1 - f) ≤ 1` of
+`no_trade`: the seller condition `1 < 2` and the pooling-price
+condition `2 * 1 = 2 * (1 * 1)` both hold for `A = {()}`, yet
+`A ≠ ∅`. So the no-trade conclusion fails without `hgf`. -/
+theorem no_trade_without_gains_bound_NEGATIVE :
+    (∀ k ∈ ({()} : Finset Unit), 0 < (fun _ => (1 : ℝ) : Unit → ℝ) k) ∧
+    (0 : ℝ) < 2 ∧ (0 : ℝ) ≤ 2 ∧
+    (∀ k ∈ ({()} : Finset Unit),
+      (fun _ => (1 : ℝ) : Unit → ℝ) k < (1 - (0 : ℝ)) * 2) ∧
+    (2 : ℝ) * ∑ k ∈ ({()} : Finset Unit), (fun _ => (1 : ℝ) : Unit → ℝ) k =
+      2 * ∑ k ∈ ({()} : Finset Unit),
+        (fun _ => (1 : ℝ) : Unit → ℝ) k * (fun _ => (1 : ℝ) : Unit → ℝ) k ∧
+    ({()} : Finset Unit) ≠ ∅ := by
+  refine ⟨fun k _ => by norm_num, by norm_num, by norm_num,
+    fun k _ => by norm_num, ?_, ?_⟩
+  · simp only [Finset.sum_singleton]
+    norm_num
+  · intro h
+    have hmem : () ∈ ({()} : Finset Unit) := Finset.mem_singleton_self ()
+    rw [h] at hmem
+    exact Finset.notMem_empty () hmem
+
 end LemonsLoop
 
 end
@@ -66,3 +107,5 @@ end
 #print axioms LemonsLoop.no_trade
 #print axioms LemonsLoop.lemons_loop
 #print axioms LemonsLoop.one_unit_trades
+#print axioms LemonsLoop.no_trade_witness
+#print axioms LemonsLoop.no_trade_without_gains_bound_NEGATIVE

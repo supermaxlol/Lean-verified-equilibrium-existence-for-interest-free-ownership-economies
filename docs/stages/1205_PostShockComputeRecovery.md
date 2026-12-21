@@ -66,7 +66,7 @@ criterion on each side, and exhibits hysteresis.
   `I / δ` contracts by exactly `1 - δ` per date (deterministic
   benchmark, Stage 1185 form).
 
-11 declarations (1 definition, 10 theorems), each theorem with
+13 declarations (1 definition, 12 theorems), each theorem with
 `#print axioms`. No sorry/admit.
 
 ## Supplied vs derived
@@ -88,3 +88,17 @@ number about a real economy.
 ## Batch F hollow audit
 
 PARTIAL conditional recovery legs. Shock, policy, reserve and ownership paths are supplied in the relevant legs. No single recovery equilibrium is constructed. Unconditional recovery probability is OPEN. Exact hollow leg: ownership drift theorem returns assumed capital convergence verbatim, then joins imported concentration.
+
+## Backfill audit
+
+Witness: `capital_recovery_path_witness` applies
+`capital_recovery_path` by name at `S = Unit`, total outflow rate
+`1 / 2`, constant investment `1`, post-shock stock `0`, band
+parameters `Ilo = Ihi = 1`, `δlo = δhi = 1 / 2`: the stock reaches
+within `1` of the lower band edge `2` in finite steps and never
+exceeds `2`. NEGATIVE: `capital_recovery_path_NEGATIVE` drops the
+single named hypothesis `hbelow` (`Kc0 ≤ Ilo / δhi`) in the same
+model with post-shock stock `10`; the upper-edge conclusion fails at
+`t = 0`. Both carry qualified `#print axioms`. Label: PARTIAL,
+retained, not upgraded. Not compiled in this backfill round; no CI
+verdict in evidence.

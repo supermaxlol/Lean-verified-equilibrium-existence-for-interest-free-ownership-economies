@@ -76,4 +76,30 @@ theorem own_mono {Y Y' a : ℕ → ℝ} (ha : ∀ k, 0 ≤ a k) (h : ∀ k, Y' k
 #print axioms DebtCascade.own_never_defaults
 #print axioms DebtCascade.own_mono
 
+/-- Backfill witness: one link with `P = 10`, `R1 = 4`, `Y2 = 1`,
+`D2 = 8` via `contagion_iff`, and a constant chain with revenue `1`
+and share `1 / 2` via `own_never_defaults` at `k = 0`. -/
+theorem debt_cascade_witness :
+    ((1 : ℝ) + min (10 : ℝ) 4 < 8 ↔ (1 : ℝ) + 10 - 8 < max ((10 : ℝ) - 4) 0) ∧
+      pO (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (1 / 2 : ℝ)) (0 + 1) ≤
+        (fun _ : ℕ => (1 : ℝ)) 0 + pO (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (1 / 2 : ℝ)) 0 :=
+  ⟨contagion_iff (10 : ℝ) 4 1 8,
+    own_never_defaults (Y := fun _ : ℕ => (1 : ℝ)) (a := fun _ : ℕ => (1 / 2 : ℝ))
+      (fun _ : ℕ => by norm_num) (fun _ : ℕ => by norm_num)
+      (fun _ : ℕ => by norm_num) 0⟩
+
+/-- Backfill NEGATIVE: dropping the named hypothesis
+`ha1 : ∀ k, a k ≤ 1` of `own_never_defaults` in the same chain
+(revenue `1`, share `2`), the ownership obligation at `k = 0`
+exceeds the payer's receipts. -/
+theorem own_never_defaults_without_share_le_one_NEGATIVE :
+    ¬ pO (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (2 : ℝ)) (0 + 1) ≤
+      (fun _ : ℕ => (1 : ℝ)) 0 + pO (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (2 : ℝ)) 0 := by
+  intro h
+  simp only [pO] at h
+  norm_num at h
+
+#print axioms DebtCascade.debt_cascade_witness
+#print axioms DebtCascade.own_never_defaults_without_share_le_one_NEGATIVE
+
 end DebtCascade

@@ -72,7 +72,7 @@ at `gamma = 1/2, 1, 2`.
 | Item | Supplied / derived | Source / status |
 |---|---|---|
 | Desired investment, land value, required collateral ratio `rho`, pledgeability `chi`, initial share `s`, lender/borrower returns `Rd`/`Rg`, `gamma`, `theta`, parameter boxes | Supplied parameters | Whether any real parameters lie in a region is empirical, not derived |
-| `cappedInvestment`, `collateralInvestment`, `revaluationInvestment`, `lenderShare`, `elasticity` reduced forms | Defined/restated here on primitives | Not cited from Stages 1295/1310–1312. Remainder: equivalence of the reduced forms to the Stage 1295/1310/1312 forms is unproved and holds only under the `own = 0` restriction (with `sought = desired`; this stage has no own-funds floor and no `max 0`), and to Stage 1311's `lenderShare` only at `Rd = Rg + g`. The sign regions below therefore formally apply to these reduced forms, not, as stated, to the 1310–1312 predictions they are named for |
+| `cappedInvestment`, `collateralInvestment`, `revaluationInvestment`, `lenderShare`, `elasticity` reduced forms | Defined/restated here on primitives | Equivalence to the Stage 1310/1311/1312 forms is proved only under the restrictions in the composition update below (`own = 0`, `sought = desired`, non-negativity so the `max 0` floor does not bind; Stage 1311 only at `Rd = Rg + g`). Outside those restrictions the sign regions apply to the reduced forms as stated, with no identification claimed |
 | `IntervalParameters.mul_mem_nonneg`; `demand_scaling`, `demand_strictAntiOn_price`, `cstar_pos`; `theta_endogenous_share`; `floor_bounds_top` | Supplied, cited | Stages 1092, 1169, 1172, 1262, grep-verified |
 | Collateral, concentration, revaluation, elasticity and expenditure-share sign/flat/boundary regions; `floor_cap_region` | Derived here | Proved as stated for the reduced forms above |
 | `capacity_box_binding`, `capacity_box_flat` | Derived here | Interval propagation in the Stage 1092 form |
@@ -81,18 +81,15 @@ at `gamma = 1/2, 1, 2`.
 ## Built on / not claimed
 
 Built on Stages 1092, 1169, 1172, 1262 (cited, grep-verified).
-Stages 1300 and 1310–1312 are drafted complete and integrate
-before this stage in stage order, but no name from them is
-cited here: regions are stated on the primitives those stages
-use, and the equivalence of the reduced forms to their forms
-(under the `own = 0` restriction) remains an unproved named
-remainder, as tabled above. The stage is integrated. Not claimed: that
+Stages 1310–1312 are now imported and composed under the
+restrictions in the composition update below; Stage 1300 is
+not imported and no constant from it is asserted. Not claimed: that
 any real parameters lie in any region, regime identification
 (1313), any estimate or sampling statement.
 
 ## Priority 1 and 3 fix
 
-NEGATIVE replaced. `strict_sign_needs_binding_NEGATIVE` stays inside the elasticity region. It drops binding or interior share only. `sign_region_not_point` is now an off-region formula remark. It is not counted as the in-model NEGATIVE. Reduced-form equivalence remains OPEN. Status remains PARTIAL.
+NEGATIVE replaced. `strict_sign_needs_binding_NEGATIVE` stays inside the elasticity region. It drops binding or interior share only. `sign_region_not_point` is now an off-region formula remark. It is not counted as the in-model NEGATIVE. Reduced-form equivalence is proved only under the restrictions in the composition update below. Status remains PARTIAL.
 
 ## Composition update: Stages 1310, 1311 and 1312 imported and used
 
@@ -111,3 +108,16 @@ form with the Stage 1312 investment form at own funds zero and
 non-negative capacity, and apply Stage 1312 `binding_response`.
 Outside those restrictions no identification is claimed. Label
 remains PARTIAL.
+
+## Backfill pair
+
+`witness_capacity_box_binding_backfill` applies
+`capacity_box_binding` by name at desired investment 2 with
+pledgeability `1/2` and land 2 pinned in degenerate boxes.
+`negative_capacity_box_binding_without_hbox_backfill` keeps
+`hchil`, `hlandl`, `hchi` and `hland` with land pinned at 8,
+drops only `hbox` (`chih * landh ≤ desired`), and revaluation
+investment is capped at desired investment rather than equal
+to capacity. The existing NEGATIVEs and
+`parameter_bounds_witness` remain as stated; label remains
+PARTIAL, no claim upgraded.

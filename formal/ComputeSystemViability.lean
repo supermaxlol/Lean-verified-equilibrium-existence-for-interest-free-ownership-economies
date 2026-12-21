@@ -614,4 +614,37 @@ theorem singleton_recovers (b : Budget) {Kc I δw δr δo : ℕ → ℝ}
 #print axioms ComputeSystemViability.viability_not_welfare
 #print axioms ComputeSystemViability.singleton_recovers
 
+/-- Concrete witness for `kernel_exit_persistent`, applied by name at
+persistent negative flow `s = 1`, capacity floor `B = 0`, and the state
+`Kc = 0`, `K = 0`, `reserve = 1` over `Fin 2`: the state exits the
+viability kernel at some finite horizon despite its positive reserve. -/
+theorem kernel_exit_persistent_witness :
+    ∃ T : ℕ,
+      ({ Kc := (0 : ℝ), K := 0, reserve := 1, s := (0 : Fin 2) } :
+        SystemState (Fin 2))
+        ∉ ViabilityKernel (fun _ => (-1 : ℝ)) 0 T :=
+  kernel_exit_persistent one_pos 0 _
+
+/-- NEGATIVE for `kernel_exit_persistent`, dropping the single named
+hypothesis `hs` (`0 < s`, persistent negative flow) in the same model
+`B = 0` and the same state `Kc = 0`, `K = 0`, `reserve = 1`. At
+`s = 0` the flow is identically zero and the state is in the kernel at
+every horizon, so no exit horizon exists. -/
+theorem kernel_exit_persistent_NEGATIVE :
+    ¬ ∃ T : ℕ,
+      ({ Kc := (0 : ℝ), K := 0, reserve := 1, s := (0 : Fin 2) } :
+        SystemState (Fin 2))
+        ∉ ViabilityKernel (fun _ => (-(0 : ℝ))) 0 T := by
+  intro h
+  obtain ⟨T, hT⟩ := h
+  apply hT
+  refine ⟨le_refl 0, le_refl 0, fun t _ => ?_⟩
+  show (0 : ℝ) ≤ 1 + ∑ _s ∈ Finset.range t, (-(0 : ℝ))
+  have hsum : ∑ _s ∈ Finset.range t, (-(0 : ℝ)) = 0 := by simp
+  rw [hsum]
+  norm_num
+
+#print axioms ComputeSystemViability.kernel_exit_persistent_witness
+#print axioms ComputeSystemViability.kernel_exit_persistent_NEGATIVE
+
 end ComputeSystemViability

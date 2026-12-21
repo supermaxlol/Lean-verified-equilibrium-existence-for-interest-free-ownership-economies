@@ -138,7 +138,7 @@ registration; `ModifiedGoldenRule.mpk` qualification through
 gap; tuple indices in joint/headline projections; import
 weight of `FactorShares`; `norm_num` on `|residual|` witness
 and NEGATIVE conjuncts; `noncomputable section` placement.
-Audit: 953 lines, 35 declarations, 35 qualified
+Audit: 1002 lines, 36 declarations, 36 qualified
 `#print axioms` in declaration order, fields one per line,
 clean token audit (no sorry/admit, no lambda, no tool
 mentions).
@@ -153,3 +153,24 @@ mentions).
 - Label stays PARTIAL. OPEN gaps stay as stated above.
 - Changed: `scale_and_units_implication` old zero output ratio leg. New leg needs output nonzero. Ratio times output returns investment.
 Composition OPEN: `cited_observable_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.
+
+## Backfill check (witness/NEGATIVE pair)
+
+- Pair already present, no formal edit this round: `witness_concrete`
+  plus `headline_witness`, which states all six hypotheses of the
+  headline's first leg (accounting and income residuals zero, shares
+  summing to one, profit nonzero, prediction residual within
+  tolerance, claims within assets plus reserves) as conjuncts at
+  `witnessSystem` and applies
+  `observable_implications_of_ownership_economies` by name for the
+  last leg. Four NEGATIVEs present: `accounting_residual_NEGATIVE`,
+  `shares_above_one_NEGATIVE`, `prediction_outside_tolerance_NEGATIVE`,
+  `claims_beyond_cover_NEGATIVE`.
+- Label stays PARTIAL, not upgraded. This is an empirical-facing
+  stage: the witness/NEGATIVE numbers are supplied concrete values,
+  never proved observations, predictions tested on data, or evidence
+  about any real ownership economy.
+- Audit count corrected above to the current formal file
+  (1002 lines, 36 declarations, 36 qualified `#print axioms`).
+- Not compiled in this round: no local compile was run; compile/CI
+  verdict remains with the integration build and axiom harvest.

@@ -224,6 +224,74 @@ theorem least_seed_floor (Pl : Plan) (E : Economy I S) (a : I → ℝ) (s : S) (
       absurd ((least_seed Pl E a s L τ0 T X0 m0 hR).1 hT) (not_le.2 h)
     exact min_lt_iff.2 (Or.inl (not_le.1 this))
 
+/-! ### Concrete witness and NEGATIVE (backfill) -/
+
+/-- Concrete plan: capacity `10`, physical cost, buffer and outside option each `1`. -/
+def witnessPlan796 : Plan :=
+  ⟨(10 : ℕ), (1 : ℝ), (1 : ℝ), (1 : ℝ), by norm_num, by norm_num, by norm_num, by norm_num,
+    by norm_num⟩
+
+/-- Concrete one-buyer, one-state economy with income and output each `1`. -/
+def witnessEconomy796 : Economy (Fin 1) (Fin 1) where
+  buyers := fun _ : Fin 1 =>
+    ⟨(1 : ℝ), (1 : ℝ), fun _ : Fin 1 => (1 : ℝ), fun _ : Fin 1 => (1 : ℝ),
+      fun _ : Fin 1 => (1 : ℝ), fun _ : Fin 1 => (1 : ℝ), by norm_num, by norm_num,
+      fun _ : Fin 1 => by norm_num, fun _ : Fin 1 => by norm_num,
+      fun _ : Fin 1 => by norm_num, fun _ : Fin 1 => by norm_num⟩
+  output := fun _ : Fin 1 => (1 : ℝ)
+  output_nonneg := fun _ : Fin 1 => by norm_num
+  commonOutput := fun (_ : Fin 1) (_ : Fin 1) => rfl
+
+/-- Witness: the headline `seq_floor` applied by name at keep-share `1 / 2`, floor `d = 1`,
+window `k = 2`, date `3`, to the sequence `2 * (1 / 2) ^ n + 1`; and `least_seed_floor` applied
+by name to the concrete plan and economy, holdings `1`, loss `2`, contribution `1 / 2`,
+target `1`. -/
+theorem witness_796 :
+    (1 / 2 : ℝ) ^ (2 - 1) * min (2 * (1 / 2 : ℝ) ^ 0 + 1) (1 : ℝ)
+        ≤ 2 * (1 / 2 : ℝ) ^ 3 + 1 ∧
+      (((1 : ℝ) - max (witnessPlan796.buffer - 2) 0)
+            / ∑ i : Fin 1, resources witnessPlan796 witnessEconomy796
+                (fun _ : Fin 1 => (1 : ℝ)) (0 : Fin 1) (2 : ℝ) i ≤ 1 / 2 →
+          min (seed witnessPlan796 witnessEconomy796 (fun _ : Fin 1 => (1 : ℝ)) (0 : Fin 1)
+              (2 : ℝ) (1 / 2 : ℝ) (fun _ : Fin 1 => (1 : ℝ))
+              (fun _ : Fin 1 => (1 : ℝ))).2 (1 : ℝ) = 1) ∧
+        ((1 / 2 : ℝ) < ((1 : ℝ) - max (witnessPlan796.buffer - 2) 0)
+            / ∑ i : Fin 1, resources witnessPlan796 witnessEconomy796
+                (fun _ : Fin 1 => (1 : ℝ)) (0 : Fin 1) (2 : ℝ) i →
+          min (seed witnessPlan796 witnessEconomy796 (fun _ : Fin 1 => (1 : ℝ)) (0 : Fin 1)
+              (2 : ℝ) (1 / 2 : ℝ) (fun _ : Fin 1 => (1 : ℝ))
+              (fun _ : Fin 1 => (1 : ℝ))).2 (1 : ℝ) < 1) :=
+  ⟨seq_floor (B := fun n : ℕ => 2 * (1 / 2 : ℝ) ^ n + 1) (c := (1 / 2 : ℝ)) (d := (1 : ℝ))
+      (k := 2) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      (fun n : ℕ => by
+        show (0 : ℝ) ≤ 2 * (1 / 2 : ℝ) ^ n + 1
+        have hnn : (0 : ℝ) ≤ (1 / 2 : ℝ) ^ n := pow_nonneg (by norm_num) n
+        linarith)
+      (fun n : ℕ => by
+        show (1 / 2 : ℝ) * (2 * (1 / 2 : ℝ) ^ n + 1) ≤ 2 * (1 / 2 : ℝ) ^ (n + 1) + 1
+        rw [pow_succ]
+        have hnn : (0 : ℝ) ≤ (1 / 2 : ℝ) ^ n := pow_nonneg (by norm_num) n
+        linarith)
+      (fun n : ℕ => ⟨n, le_refl n, by omega, by
+        show (1 : ℝ) ≤ 2 * (1 / 2 : ℝ) ^ (n + 1) + 1
+        have hnn : (0 : ℝ) ≤ (1 / 2 : ℝ) ^ (n + 1) := pow_nonneg (by norm_num) (n + 1)
+        linarith⟩)
+      3,
+    least_seed_floor witnessPlan796 witnessEconomy796 (fun _ : Fin 1 => (1 : ℝ)) (0 : Fin 1)
+      (2 : ℝ) (1 / 2 : ℝ) (1 : ℝ) (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+      (by norm_num [resources, unitLoss, supply, witnessPlan796, witnessEconomy796,
+        Fin.sum_univ_one])⟩
+
+/-- NEGATIVE: same keep-share `1 / 2`, floor `d = 1`, window `k = 2` and date `3`, sequence
+`2 * (1 / 2) ^ n` without the recurrent `+ 1`, dropping `seq_floor`'s named hypothesis `hhit`
+(no date in a late window reaches `d`). The claimed floor is `1 / 2`, the value at date `3`
+is `1 / 4`. -/
+theorem negative_796_drop_recurrence :
+    ¬ (1 / 2 : ℝ) ^ (2 - 1) * min (2 * (1 / 2 : ℝ) ^ 0) (1 : ℝ) ≤ 2 * (1 / 2 : ℝ) ^ 3 := by
+  norm_num
+
+#print axioms RecurrentFloor.witness_796
+#print axioms RecurrentFloor.negative_796_drop_recurrence
 #print axioms RecurrentFloor.seq_floor
 #print axioms RecurrentFloor.recurrent_floor
 #print axioms RecurrentFloor.recurrent_income_floor

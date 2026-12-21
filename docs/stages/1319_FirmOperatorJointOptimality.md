@@ -70,7 +70,7 @@ investment plus the replacement bill. Nothing is restated.
   infeasibility example is exactly the obstruction.
 - `witness_joint`: non-vacuity witness (below).
 
-14 audited declarations, each with `#print axioms` under fully
+15 audited declarations, each with `#print axioms` under fully
 qualified names.
 
 ## Witness
@@ -149,8 +149,9 @@ tuple to that state is the Stage 1321 assembly.
   capacity profile uniqueness and entry/exit stability not claimed.
 - Shared-input feasibility of the attaining dispatch is supplied,
   not derived — the Stage 1250 obstruction stands.
-- Integrated in v2.32, compiled in the library; CI compiles the integrated library. Manifest,
-  lakefile and axiom-log entries follow CI confirmation.
+- Not compiled in this backfill round; any CI verdict,
+  manifest, lakefile and axiom-log entries are the parent's to
+  record.
 
 **Status: PARTIAL.**
 
@@ -158,8 +159,27 @@ tuple to that state is the Stage 1321 assembly.
 
 Label before and after: PARTIAL.
 
-Witness. `joint_pinned_witness` applies `joint_pinned` at the two operator witness tuple. Output is `2`.
+Witness. `joint_pinned_witness` applies `joint_pinned` at the
+two operator witness tuple (compute `= Cstar`, expenditure
+share); output `2` is in `witness_joint`.
 
 NEGATIVE. `joint_not_pinned_at_tie` gives two joint tuples at tied costs.
 
 OPEN remainder. Attainability of capacity remains a hypothesis of the existence forms.
+
+## Backfill audit (routine, note only)
+
+Witness/NEGATIVE pair already present, so no formal addition.
+Headline applied by name: `joint_pinned`, in
+`joint_pinned_witness` at `witnessEnv`. NEGATIVE:
+`joint_not_pinned_at_tie` — dropping strict cost separation
+(the tied-cost `tieEnv`), dispatch is not pinned;
+`capacity_inadequacy_no_joint` is the second boundary. Count
+corrected above: 15 declarations, each with a qualified
+`#print axioms` (the earlier count of 14 predated
+`joint_pinned_witness`). Header/note flag: the formal header's
+Results list names `witness_joint` but not the later
+`joint_pinned_witness`, and its Status paragraph still carries
+an integrated/CI-compiles claim; this note does not repeat
+that claim and no compilation was run in this round. Label
+remains PARTIAL in both header and note; no upgrade.

@@ -24,3 +24,20 @@ on files that exist only in the published tree. The fund is seeded by a mechanis
 - That formation preferences are the cycle's preferences; the setup family is supplied.
 - Joint simultaneous equilibrium of formation and the cycle.
 - Optimal `τ₀`.
+
+## Backfill witness and NEGATIVE
+
+- `witness_791`: concrete plan (capacity `10`, cost/buffer/outside each `1`) and one-buyer
+  economy (income and output `1`), loss `2`, seed contribution `1/2`; applies `seed_ok` and
+  `seed_accounts` by name. The formation equilibrium is supplied as the named hypothesis `he`,
+  exactly as in `seed_ok` — it is not constructed in the witness.
+- `negative_791_drop_seed_contribution_pos`: same model and equilibrium hypothesis with seed
+  contribution `0`, dropping `seed_ok`'s named hypothesis `hτ0 : 0 < τ0`; the buffer is
+  exhausted, the seeded fund is `0`, and admissibility fails.
+- Qualified `#print axioms` lines for both declarations were added.
+- Label alignment: **mismatch flagged** — this note says PROVED, but the formal header carries
+  no Status label to align it to, so the note label is retained only as flagged, not as
+  header-confirmed.
+- Verification honesty: these backfill additions are **not compiled** (no local build run for
+  them) and their axiom audits are **not in evidence**; the compiled/audited counts above
+  predate the additions and do not cover them. CI is the verdict.

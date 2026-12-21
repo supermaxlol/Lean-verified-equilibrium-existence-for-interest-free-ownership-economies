@@ -1,6 +1,6 @@
 # Stage 986: ManySaverRatio (many savers: a Lyapunov ratio that shrinks every period)
 
-File: [`formal/ManySaverRatio.lean`](../../formal/ManySaverRatio.lean) (7 audited declarations; imports Mathlib, `ManySaverInvariant`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx). Label: **PROVED** for the claims above.
+File: [`formal/ManySaverRatio.lean`](../../formal/ManySaverRatio.lean) (9 audited declarations; imports Mathlib, `ManySaverInvariant`). Not compiled in this backfill round; no CI verdict in evidence. Label: **PROVED** for the claims above.
 
 Setting of Stages 984 and 985, with `κ_i > 0`, `γ > 0` and `0 ≤ λ < 1`. Let `s*` be the
 stationary split (Stage 985) and `M* = ∑ κ_j s*_j` its saving mass. Write
@@ -26,3 +26,18 @@ The limit of the path (Stages 987 and 988).
 ## Builds on
 
 Stage 985 (`ManySaverInvariant`, imported) and Stage 984 (`ManySaverMap`).
+
+## Backfill audit
+
+Witness: `ratio_step_witness` applies `ratio_step` by name at two
+households, `γ = 1`, `λ = 0`, saving fractions `![5 / 8, 1 / 4]`,
+stationary split `![2 / 3, 1 / 3]`, current split `![1 / 2, 1 / 2]`,
+`lo = 3 / 4`, `hi = 3 / 2`. NEGATIVE: `ratio_step_NEGATIVE` drops the
+single named hypothesis `hf` (stationarity of the reference split) in
+the same model with reference and current split `![0, 1]` and
+`lo = hi = 1`; household `0`'s new share `1 / 4` cannot be at most
+`hi' * 0`, so the conclusion fails.
+Label: the formal header carries no explicit status label, so the note
+label PROVED is retained and flagged as unmatched in the header, not
+upgraded. Not compiled in this backfill round; no CI verdict in
+evidence.

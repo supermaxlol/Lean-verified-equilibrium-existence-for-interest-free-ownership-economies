@@ -128,6 +128,110 @@ theorem wealth_floor (e : SelEq θ K c π R S q u) {Qm Smin πmin r0 : ℝ} (hQ 
       (mul_nonneg hπm hr0) (hSm.trans (hS h))
   linarith
 
+/-! ## Concrete witness and NEGATIVE for `price_floor`
+
+One state, one project and one household (`Fin 1`), all
+primitives equal to `1` except costs `c = 0`: slopes, capacities,
+beliefs, payoffs, savings, price and holdings are all `1`, which
+is a period equilibrium (Kelly: budget `1 * 1 = 1`, state wealth
+`1 > 0`, reservation price `1 = q`; clearing: supply
+`min (1 * max (1 - 0) 0) 1 = 1`). The witness applies
+`price_floor` with `Rb = Smin = πmin = r0 = 1`, giving the floor
+`1 * (1 * 1 / (1 * 1)) = 1 ≤ q`. The NEGATIVE keeps the same
+equilibrium and bounds but takes `r0 = 2`, dropping the named
+hypothesis `hpay` (no state pays `2` when every payoff is `1`);
+the claimed floor would be `2 ≤ q = 1`, which fails. -/
+
+/-- Non-vacuity witness: the all-ones period equilibrium, with
+`price_floor` applied by name at `Rb = Smin = πmin = r0 = 1`. -/
+theorem price_floor_witness :
+    SelEq (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+        (fun _ : Fin 1 => (0 : ℝ))
+        (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+        (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+        (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+        (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) ∧
+      (1 : ℝ) * (1 * 1 / (1 * ∑ _k : Fin 1, (1 : ℝ))) ≤
+        (fun _ : Fin 1 => (1 : ℝ)) 0 := by
+  have e : SelEq (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+      (fun _ : Fin 1 => (0 : ℝ))
+      (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+      (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+      (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+      (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) :=
+    ⟨fun _ => one_pos,
+      fun _ => ⟨fun _ => zero_le_one, by simp,
+        fun _ => by
+          unfold W
+          simp only [Fin.sum_univ_one]
+          norm_num,
+        fun _ => by
+          unfold resv W
+          simp only [Fin.sum_univ_one]
+          norm_num,
+        fun _ _ => by
+          unfold resv W
+          simp only [Fin.sum_univ_one]
+          norm_num⟩,
+      fun _ => by
+        simp only [Fin.sum_univ_one, supplyC]
+        norm_num⟩
+  refine ⟨e, ?_⟩
+  exact price_floor (Sx := Fin 1) (J := Fin 1) (Hh := Fin 1)
+    (θ := fun _ : Fin 1 => (1 : ℝ)) (K := fun _ : Fin 1 => (1 : ℝ))
+    (c := fun _ : Fin 1 => (0 : ℝ))
+    (π := fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+    (R := fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+    (S := fun _ : Fin 1 => (1 : ℝ)) (q := fun _ : Fin 1 => (1 : ℝ))
+    (u := fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+    (Rb := 1) (Smin := 1) (πmin := 1) (r0 := 1) e (by norm_num)
+    (fun _ _ => zero_le_one) (fun _ _ => le_rfl) (by norm_num)
+    (fun _ => le_rfl) (by norm_num) (fun _ _ => le_rfl) (by norm_num)
+    (fun _ => ⟨0, le_rfl⟩) 0 0
+
+/-- NEGATIVE: the same all-ones equilibrium and bounds
+(`Rb = Smin = πmin = 1`, `0 ≤ r0`) with `r0 = 2`. The named
+hypothesis `hpay` is dropped — every payoff is `1 < 2` — and
+the claimed floor `1 * (1 * 2 / (1 * 1)) = 2 ≤ q = 1` fails. -/
+theorem price_floor_without_hpay_NEGATIVE :
+    SelEq (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+        (fun _ : Fin 1 => (0 : ℝ))
+        (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+        (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+        (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+        (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) ∧
+      ¬ (∀ _j : Fin 1, ∃ _s : Fin 1, (2 : ℝ) ≤ 1) ∧
+      ¬ (1 : ℝ) * (1 * 2 / (1 * ∑ _k : Fin 1, (1 : ℝ))) ≤
+        (fun _ : Fin 1 => (1 : ℝ)) 0 := by
+  have e : SelEq (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+      (fun _ : Fin 1 => (0 : ℝ))
+      (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+      (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+      (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+      (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) :=
+    ⟨fun _ => one_pos,
+      fun _ => ⟨fun _ => zero_le_one, by simp,
+        fun _ => by
+          unfold W
+          simp only [Fin.sum_univ_one]
+          norm_num,
+        fun _ => by
+          unfold resv W
+          simp only [Fin.sum_univ_one]
+          norm_num,
+        fun _ _ => by
+          unfold resv W
+          simp only [Fin.sum_univ_one]
+          norm_num⟩,
+      fun _ => by
+        simp only [Fin.sum_univ_one, supplyC]
+        norm_num⟩
+  refine ⟨e, fun hpay => ?_, ?_⟩
+  · obtain ⟨_s, hs⟩ := hpay 0
+    norm_num at hs
+  · simp only [Fin.sum_univ_one]
+    norm_num
+
 end EqFloors
 
 end
@@ -135,3 +239,5 @@ end
 #print axioms EqFloors.price_floor
 #print axioms EqFloors.price_ceiling
 #print axioms EqFloors.wealth_floor
+#print axioms EqFloors.price_floor_witness
+#print axioms EqFloors.price_floor_without_hpay_NEGATIVE

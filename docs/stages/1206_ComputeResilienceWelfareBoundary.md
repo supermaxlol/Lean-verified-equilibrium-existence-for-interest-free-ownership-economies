@@ -121,6 +121,20 @@ CRRA stochastic equilibrium existence, capital invariant law
 endogenous claim supply remain open and are not closed by this
 wave. No numbers about any real compute market.
 
-11 declarations (1 structure, 2 definitions, 8 theorems), each with
+13 declarations (1 structure, 2 definitions, 10 theorems), each with
 `#print axioms`. Manifest, lakefile and axiom-log entries follow CI
 confirmation at the wave boundary.
+
+## Backfill audit
+
+Witness: `resilience_frontier_witness` applies
+`resilience_frontier` by name at `S = Unit`, law `1`, income `10`,
+loss `3`, holding cost `1 / 4`, reserve raised from `3` to `4` at
+unchanged premium `0`: past full cover, expected consumption
+strictly falls and insolvent mass is `0` at both reserves.
+NEGATIVE: `resilience_frontier_NEGATIVE` drops the single named
+hypothesis `hprem` (premium unchanged) in the same model with the
+premium falling to `-10`; expected consumption is `19`, not below
+`37 / 4`. Both carry qualified `#print axioms`. Label: PARTIAL,
+retained, not upgraded. Not compiled in this backfill round; no CI
+verdict in evidence.

@@ -234,6 +234,32 @@ theorem euler_without_kernel_NEGATIVE :
   · have he := hiff.mpr (by norm_num)
     norm_num [StochasticEconomy.expect, output_one] at he
 
+/-- Witness (Stage 1108): `euler_iff` applied by name. One state, the
+kernel sending it to itself with probability `1`, productivity
+`Z = 1`, `α = β = 1 / 2`, saving share `s = 1 / 4 = α β` and capital
+`k = 1`. The stochastic Euler equation holds at that share. The paired
+NEGATIVE is `euler_without_kernel_NEGATIVE` above, which drops the
+single named hypothesis `hP` in the same numerical model. -/
+theorem witness_euler_iff :
+    (1 / ((1 - (1 / 4 : ℝ)) * output 1 (1 / 2) 1 1) =
+        (1 / 2 : ℝ) * StochasticEconomy.expect (fun _ _ : Unit => (1 : ℝ))
+          (fun _ : Unit => rent 1 (1 / 2) (next 1 (1 / 2) (1 / 4) 1) 1 /
+            ((1 - (1 / 4 : ℝ)) * output 1 (1 / 2) (next 1 (1 / 2) (1 / 4) 1) 1)) () ↔
+      (1 / 4 : ℝ) = (1 / 2) * (1 / 2)) ∧
+    1 / ((1 - (1 / 4 : ℝ)) * output 1 (1 / 2) 1 1) =
+      (1 / 2 : ℝ) * StochasticEconomy.expect (fun _ _ : Unit => (1 : ℝ))
+        (fun _ : Unit => rent 1 (1 / 2) (next 1 (1 / 2) (1 / 4) 1) 1 /
+          ((1 - (1 / 4 : ℝ)) * output 1 (1 / 2) (next 1 (1 / 2) (1 / 4) 1) 1)) () ∧
+    (1 / 4 : ℝ) = (1 / 2) * (1 / 2) := by
+  have hP : StochasticEconomy.Stochastic (fun _ _ : Unit => (1 : ℝ)) :=
+    ⟨fun _ _ => by norm_num, fun _ => by simp⟩
+  have hiff := euler_iff (S := Unit) (P := fun _ _ : Unit => (1 : ℝ))
+    (Z := fun _ => (1 : ℝ)) (α := (1 / 2 : ℝ)) (β := (1 / 2 : ℝ))
+    (s := (1 / 4 : ℝ)) (k := (1 : ℝ)) hP
+    (fun _ => by show (0 : ℝ) < 1; norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) ()
+  exact ⟨hiff, hiff.mpr (by norm_num), by norm_num⟩
+
 end StochasticProduction
 
 #print axioms StochasticProduction.euler_without_kernel_NEGATIVE
@@ -249,3 +275,4 @@ end StochasticProduction
 #print axioms StochasticProduction.income_exhausts
 #print axioms StochasticProduction.resources
 #print axioms StochasticProduction.investment_financed
+#print axioms StochasticProduction.witness_euler_iff

@@ -63,8 +63,41 @@ theorem more_workers_less_holder (α A β δ φ : ℝ) (hα : 0 < α) (hα1 : α
   have hρ' : 0 < rho α A β δ := hρ
   exact hours_fall hw' hρ' hφ Lw Lw' h
 
+/-- Concrete witness. At `α = 1 / 2`, `A = 2`, `β = 1 / 2`, `δ = 0` and
+leisure weight `φ = 1`, raising worker labour from `0` to `1 / 2`
+strictly lowers the holder's stationary hours, by
+`more_workers_less_holder`. -/
+theorem more_workers_less_holder_witness :
+    Lstar (wk (1 / 2) 2 (1 / 2) 0) (rho (1 / 2) 2 (1 / 2) 0) 1 (1 / 2) -
+        1 / 2 <
+      Lstar (wk (1 / 2) 2 (1 / 2) 0) (rho (1 / 2) 2 (1 / 2) 0) 1 0 - 0 :=
+  more_workers_less_holder (1 / 2) 2 (1 / 2) 0 1 (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) 0 (1 / 2) (by norm_num)
+
+/-- NEGATIVE. Drop the named hypothesis `hφ` (`0 < φ`) in
+`more_workers_less_holder`. At the same `α = 1 / 2`, `A = 2`,
+`β = 1 / 2`, `δ = 0` and worker labour values, but with `φ = 0`, the
+stationary wage and capital income are both `1` and the holder's hours
+are `1` in both cases, so the strict fall fails. -/
+theorem more_workers_less_holder_NEGATIVE :
+    ¬ (Lstar (wk (1 / 2) 2 (1 / 2) 0) (rho (1 / 2) 2 (1 / 2) 0) 0 (1 / 2) -
+        1 / 2 <
+      Lstar (wk (1 / 2) 2 (1 / 2) 0) (rho (1 / 2) 2 (1 / 2) 0) 0 0 - 0) := by
+  have hk : kstar_d (1 / 2) 2 (1 / 2) 0 = 1 := by
+    norm_num [DepreciationGolden.kstar_d]
+  have hwk : wk (1 / 2) 2 (1 / 2) 0 = 1 := by
+    norm_num [HolderIdleThreshold.wk, WageGrant.wage, hk]
+  have hr : rho (1 / 2) 2 (1 / 2) 0 = 1 := by
+    norm_num [HolderIdleThreshold.rho, DepreciationGolden.rgross,
+      ModifiedGoldenRule.mpk, hk]
+  rw [hwk, hr]
+  norm_num [HolderFixedPoint.Lstar]
+
 end JointHolderHours
 
 #print axioms JointHolderHours.hours_nonneg_iff
 #print axioms JointHolderHours.hours_pos_iff
 #print axioms JointHolderHours.more_workers_less_holder
+#print axioms JointHolderHours.more_workers_less_holder_witness
+#print axioms JointHolderHours.more_workers_less_holder_NEGATIVE

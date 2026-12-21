@@ -85,6 +85,13 @@ next date's capital and wage.
   worse in consumption terms, by the signed gap `(1 - β) * H - β * w`.
   The stochastic form is Stage 1193.
 
+* `saving_feedback_witness`: the headline applied by name at one
+  operator, owner saving `3`, worker saving `2`, goods investment `2`,
+  compute investment `6`, constant capital `4`.
+  `saving_feedback_NEGATIVE_dropping_hfin` (NEGATIVE): the same model
+  with owner saving `4`, dropping only `hfin`; the funding conclusion
+  fails.
+
 **Built on.** Stage 1124 (`saves_iff`, `constant_saves_iff`,
 `borrowing_needed`, `no_borrowing_optimal`: supplied paths there, state
 paths here), Stage 1128 (`hand_to_mouth_optimal`, `constant_case`),
@@ -331,6 +338,70 @@ theorem ownership_not_insurance {β w H : ℝ} {cw cc : ℕ → ℝ} {s t : ℕ}
   refine ⟨WorkerSaving.borrowing_needed (β := β) (w := w) (H := H) hbelow,
     by ring, by linarith, by rw [hhtm s, hhtm t]; exact hmove⟩
 
+
+/-- **Non-vacuity witness for `saving_feedback`.** One operator at date
+`0` with receipts `10`, finance-in `3`, operating lines `2 + 3 + 1`,
+distributions `1` and capex `6`, so retained cash is `3` and aggregate
+cash is unchanged; owner saving `3` plus worker saving `2` funds goods
+investment `2` and compute investment `6`, and constant capital `4` at
+depreciation `1 / 2` is reproduced by that goods investment. The
+headline is applied by name at these explicit parameters. -/
+theorem saving_feedback_witness :
+    FirmComputeInvestmentFunding.Funding (3 + 2) (∑ j, FirmComputeInvestmentFunding.retainedOf ((fun _ : Fin 1 => ({ receipts := fun _ : ℕ => (10 : ℝ), resaleProceeds := fun _ : ℕ => (0 : ℝ), financeIn := fun _ : ℕ => (3 : ℝ), inputCost := fun _ : ℕ => (2 : ℝ), wages := fun _ : ℕ => (3 : ℝ), maintenance := fun _ : ℕ => (1 : ℝ), capex := fun _ : ℕ => (6 : ℝ), distributions := fun _ : ℕ => (1 : ℝ), reserveIn := fun _ : ℕ => (0 : ℝ), reserveDraw := fun _ : ℕ => (0 : ℝ), cash0 := (0 : ℝ), reserve0 := (0 : ℝ) } : ComputeFirmBudgetPath.Budget)) j) 0) 2 6 ∧
+      2 + 6 = 3 + 2 + (∑ j, FirmComputeInvestmentFunding.retainedOf ((fun _ : Fin 1 => ({ receipts := fun _ : ℕ => (10 : ℝ), resaleProceeds := fun _ : ℕ => (0 : ℝ), financeIn := fun _ : ℕ => (3 : ℝ), inputCost := fun _ : ℕ => (2 : ℝ), wages := fun _ : ℕ => (3 : ℝ), maintenance := fun _ : ℕ => (1 : ℝ), capex := fun _ : ℕ => (6 : ℝ), distributions := fun _ : ℕ => (1 : ℝ), reserveIn := fun _ : ℕ => (0 : ℝ), reserveDraw := fun _ : ℕ => (0 : ℝ), cash0 := (0 : ℝ), reserve0 := (0 : ℝ) } : ComputeFirmBudgetPath.Budget)) j) 0) ∧
+      (fun _ : ℕ => (4 : ℝ)) (0 + 1) = (1 - 1 / 2) * (fun _ : ℕ => (4 : ℝ)) 0 + (3 + 2 + (∑ j, FirmComputeInvestmentFunding.retainedOf ((fun _ : Fin 1 => ({ receipts := fun _ : ℕ => (10 : ℝ), resaleProceeds := fun _ : ℕ => (0 : ℝ), financeIn := fun _ : ℕ => (3 : ℝ), inputCost := fun _ : ℕ => (2 : ℝ), wages := fun _ : ℕ => (3 : ℝ), maintenance := fun _ : ℕ => (1 : ℝ), capex := fun _ : ℕ => (6 : ℝ), distributions := fun _ : ℕ => (1 : ℝ), reserveIn := fun _ : ℕ => (0 : ℝ), reserveDraw := fun _ : ℕ => (0 : ℝ), cash0 := (0 : ℝ), reserve0 := (0 : ℝ) } : ComputeFirmBudgetPath.Budget)) j) 0) - 6) ∧
+      wagePath 1 (1 / 4) (1 / 4) (fun _ : ℕ => (4 : ℝ)) (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (1 : ℝ)) 0 * (fun _ : ℕ => (1 : ℝ)) 0
+        = (1 - 1 / 4 - 1 / 4)
+          * ComputeAugmentedProduction.Y 1 (1 / 4) (1 / 4) ((fun _ : ℕ => (4 : ℝ)) 0)
+              ((fun _ : ℕ => (1 : ℝ)) 0) ((fun _ : ℕ => (1 : ℝ)) 0) ∧
+      wagePath 1 (1 / 4) (1 / 4) (fun _ : ℕ => (4 : ℝ)) (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (1 : ℝ)) (0 + 1)
+        = ComputeAugmentedProduction.wageC 1 (1 / 4) (1 / 4) ((fun _ : ℕ => (4 : ℝ)) (0 + 1))
+            ((fun _ : ℕ => (1 : ℝ)) (0 + 1)) ((fun _ : ℕ => (1 : ℝ)) (0 + 1)) := by
+  exact saving_feedback (J := Fin 1) (fun _ : Fin 1 => ({ receipts := fun _ : ℕ => (10 : ℝ), resaleProceeds := fun _ : ℕ => (0 : ℝ), financeIn := fun _ : ℕ => (3 : ℝ), inputCost := fun _ : ℕ => (2 : ℝ), wages := fun _ : ℕ => (3 : ℝ), maintenance := fun _ : ℕ => (1 : ℝ), capex := fun _ : ℕ => (6 : ℝ), distributions := fun _ : ℕ => (1 : ℝ), reserveIn := fun _ : ℕ => (0 : ℝ), reserveDraw := fun _ : ℕ => (0 : ℝ), cash0 := (0 : ℝ), reserve0 := (0 : ℝ) } : ComputeFirmBudgetPath.Budget)) 0 (A := 1) (α := 1 / 4)
+    (γ := 1 / 4) (δ := 1 / 2) (ownerSaving := 3) (workerSaving := 2)
+    (invGoods := 2) (invComputeCash := 6) (K := (fun _ : ℕ => (4 : ℝ))) (L := (fun _ : ℕ => (1 : ℝ)))
+    (C := (fun _ : ℕ => (1 : ℝ))) (by norm_num [Fin.sum_univ_one])
+    (by norm_num [Fin.sum_univ_one, Finset.sum_range_one,
+      ComputeFirmBudgetPath.Budget.cash, ComputeFirmBudgetPath.Budget.net])
+    (by norm_num [Fin.sum_univ_one]) (by norm_num)
+    (by norm_num [Fin.sum_univ_one, FirmComputeInvestmentFunding.retainedOf])
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+/-- **NEGATIVE: `saving_feedback` needs `hfin`.** The same operator,
+state, investments and worker saving as `saving_feedback_witness`, with
+owner saving raised to `4`: aggregate cash unchanged, capex, saving and
+retained-cash non-negativity, the capital step and state positivity all
+still hold, and only the named hypothesis `hfin` fails, since
+finance-in `3` is not `(4 + 2) - 2`. The headline conclusion then
+fails: investment `2 + 6` does not equal saving `4 + 2` plus retained
+cash `3`. -/
+theorem saving_feedback_NEGATIVE_dropping_hfin :
+    (∑ j, ((fun _ : Fin 1 => ({ receipts := fun _ : ℕ => (10 : ℝ), resaleProceeds := fun _ : ℕ => (0 : ℝ), financeIn := fun _ : ℕ => (3 : ℝ), inputCost := fun _ : ℕ => (2 : ℝ), wages := fun _ : ℕ => (3 : ℝ), maintenance := fun _ : ℕ => (1 : ℝ), capex := fun _ : ℕ => (6 : ℝ), distributions := fun _ : ℕ => (1 : ℝ), reserveIn := fun _ : ℕ => (0 : ℝ), reserveDraw := fun _ : ℕ => (0 : ℝ), cash0 := (0 : ℝ), reserve0 := (0 : ℝ) } : ComputeFirmBudgetPath.Budget)) j).cash (0 + 1)) = ∑ j, ((fun _ : Fin 1 => ({ receipts := fun _ : ℕ => (10 : ℝ), resaleProceeds := fun _ : ℕ => (0 : ℝ), financeIn := fun _ : ℕ => (3 : ℝ), inputCost := fun _ : ℕ => (2 : ℝ), wages := fun _ : ℕ => (3 : ℝ), maintenance := fun _ : ℕ => (1 : ℝ), capex := fun _ : ℕ => (6 : ℝ), distributions := fun _ : ℕ => (1 : ℝ), reserveIn := fun _ : ℕ => (0 : ℝ), reserveDraw := fun _ : ℕ => (0 : ℝ), cash0 := (0 : ℝ), reserve0 := (0 : ℝ) } : ComputeFirmBudgetPath.Budget)) j).cash 0 ∧
+      (∑ j, ((fun _ : Fin 1 => ({ receipts := fun _ : ℕ => (10 : ℝ), resaleProceeds := fun _ : ℕ => (0 : ℝ), financeIn := fun _ : ℕ => (3 : ℝ), inputCost := fun _ : ℕ => (2 : ℝ), wages := fun _ : ℕ => (3 : ℝ), maintenance := fun _ : ℕ => (1 : ℝ), capex := fun _ : ℕ => (6 : ℝ), distributions := fun _ : ℕ => (1 : ℝ), reserveIn := fun _ : ℕ => (0 : ℝ), reserveDraw := fun _ : ℕ => (0 : ℝ), cash0 := (0 : ℝ), reserve0 := (0 : ℝ) } : ComputeFirmBudgetPath.Budget)) j).capex 0) = 6 ∧
+      (0 : ℝ) ≤ 4 + 2 ∧
+      0 ≤ (∑ j, FirmComputeInvestmentFunding.retainedOf ((fun _ : Fin 1 => ({ receipts := fun _ : ℕ => (10 : ℝ), resaleProceeds := fun _ : ℕ => (0 : ℝ), financeIn := fun _ : ℕ => (3 : ℝ), inputCost := fun _ : ℕ => (2 : ℝ), wages := fun _ : ℕ => (3 : ℝ), maintenance := fun _ : ℕ => (1 : ℝ), capex := fun _ : ℕ => (6 : ℝ), distributions := fun _ : ℕ => (1 : ℝ), reserveIn := fun _ : ℕ => (0 : ℝ), reserveDraw := fun _ : ℕ => (0 : ℝ), cash0 := (0 : ℝ), reserve0 := (0 : ℝ) } : ComputeFirmBudgetPath.Budget)) j) 0) ∧
+      (fun _ : ℕ => (4 : ℝ)) (0 + 1) = (1 - 1 / 2) * (fun _ : ℕ => (4 : ℝ)) 0 + 2 ∧
+      0 < (fun _ : ℕ => (4 : ℝ)) 0 ∧ 0 < (fun _ : ℕ => (1 : ℝ)) 0 ∧ 0 < (fun _ : ℕ => (1 : ℝ)) 0 ∧
+      ¬ ((∑ j, ((fun _ : Fin 1 => ({ receipts := fun _ : ℕ => (10 : ℝ), resaleProceeds := fun _ : ℕ => (0 : ℝ), financeIn := fun _ : ℕ => (3 : ℝ), inputCost := fun _ : ℕ => (2 : ℝ), wages := fun _ : ℕ => (3 : ℝ), maintenance := fun _ : ℕ => (1 : ℝ), capex := fun _ : ℕ => (6 : ℝ), distributions := fun _ : ℕ => (1 : ℝ), reserveIn := fun _ : ℕ => (0 : ℝ), reserveDraw := fun _ : ℕ => (0 : ℝ), cash0 := (0 : ℝ), reserve0 := (0 : ℝ) } : ComputeFirmBudgetPath.Budget)) j).financeIn 0) = (4 + 2) - 2) ∧
+      ¬ (FirmComputeInvestmentFunding.Funding (4 + 2) (∑ j, FirmComputeInvestmentFunding.retainedOf ((fun _ : Fin 1 => ({ receipts := fun _ : ℕ => (10 : ℝ), resaleProceeds := fun _ : ℕ => (0 : ℝ), financeIn := fun _ : ℕ => (3 : ℝ), inputCost := fun _ : ℕ => (2 : ℝ), wages := fun _ : ℕ => (3 : ℝ), maintenance := fun _ : ℕ => (1 : ℝ), capex := fun _ : ℕ => (6 : ℝ), distributions := fun _ : ℕ => (1 : ℝ), reserveIn := fun _ : ℕ => (0 : ℝ), reserveDraw := fun _ : ℕ => (0 : ℝ), cash0 := (0 : ℝ), reserve0 := (0 : ℝ) } : ComputeFirmBudgetPath.Budget)) j) 0) 2 6 ∧
+        2 + 6 = 4 + 2 + (∑ j, FirmComputeInvestmentFunding.retainedOf ((fun _ : Fin 1 => ({ receipts := fun _ : ℕ => (10 : ℝ), resaleProceeds := fun _ : ℕ => (0 : ℝ), financeIn := fun _ : ℕ => (3 : ℝ), inputCost := fun _ : ℕ => (2 : ℝ), wages := fun _ : ℕ => (3 : ℝ), maintenance := fun _ : ℕ => (1 : ℝ), capex := fun _ : ℕ => (6 : ℝ), distributions := fun _ : ℕ => (1 : ℝ), reserveIn := fun _ : ℕ => (0 : ℝ), reserveDraw := fun _ : ℕ => (0 : ℝ), cash0 := (0 : ℝ), reserve0 := (0 : ℝ) } : ComputeFirmBudgetPath.Budget)) j) 0) ∧
+        (fun _ : ℕ => (4 : ℝ)) (0 + 1) = (1 - 1 / 2) * (fun _ : ℕ => (4 : ℝ)) 0 + (4 + 2 + (∑ j, FirmComputeInvestmentFunding.retainedOf ((fun _ : Fin 1 => ({ receipts := fun _ : ℕ => (10 : ℝ), resaleProceeds := fun _ : ℕ => (0 : ℝ), financeIn := fun _ : ℕ => (3 : ℝ), inputCost := fun _ : ℕ => (2 : ℝ), wages := fun _ : ℕ => (3 : ℝ), maintenance := fun _ : ℕ => (1 : ℝ), capex := fun _ : ℕ => (6 : ℝ), distributions := fun _ : ℕ => (1 : ℝ), reserveIn := fun _ : ℕ => (0 : ℝ), reserveDraw := fun _ : ℕ => (0 : ℝ), cash0 := (0 : ℝ), reserve0 := (0 : ℝ) } : ComputeFirmBudgetPath.Budget)) j) 0) - 6) ∧
+        wagePath 1 (1 / 4) (1 / 4) (fun _ : ℕ => (4 : ℝ)) (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (1 : ℝ)) 0 * (fun _ : ℕ => (1 : ℝ)) 0
+          = (1 - 1 / 4 - 1 / 4)
+            * ComputeAugmentedProduction.Y 1 (1 / 4) (1 / 4) ((fun _ : ℕ => (4 : ℝ)) 0)
+                ((fun _ : ℕ => (1 : ℝ)) 0) ((fun _ : ℕ => (1 : ℝ)) 0) ∧
+        wagePath 1 (1 / 4) (1 / 4) (fun _ : ℕ => (4 : ℝ)) (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (1 : ℝ)) (0 + 1)
+          = ComputeAugmentedProduction.wageC 1 (1 / 4) (1 / 4)
+              ((fun _ : ℕ => (4 : ℝ)) (0 + 1)) ((fun _ : ℕ => (1 : ℝ)) (0 + 1)) ((fun _ : ℕ => (1 : ℝ)) (0 + 1))) := by
+  refine ⟨by norm_num [Fin.sum_univ_one, Finset.sum_range_one,
+      ComputeFirmBudgetPath.Budget.cash, ComputeFirmBudgetPath.Budget.net],
+    by norm_num [Fin.sum_univ_one], by norm_num,
+    by norm_num [Fin.sum_univ_one, FirmComputeInvestmentFunding.retainedOf],
+    by norm_num, by norm_num, by norm_num, by norm_num,
+    by norm_num [Fin.sum_univ_one], fun h => ?_⟩
+  have h2 := h.2.1
+  norm_num [Fin.sum_univ_one, FirmComputeInvestmentFunding.retainedOf] at h2
+
 end WorkerSavingPartialDepreciation
 
 #print axioms WorkerSavingPartialDepreciation.wagePath
@@ -342,3 +413,5 @@ end WorkerSavingPartialDepreciation
 #print axioms WorkerSavingPartialDepreciation.worker_share_positive
 #print axioms WorkerSavingPartialDepreciation.stationary_worker_state
 #print axioms WorkerSavingPartialDepreciation.ownership_not_insurance
+#print axioms WorkerSavingPartialDepreciation.saving_feedback_witness
+#print axioms WorkerSavingPartialDepreciation.saving_feedback_NEGATIVE_dropping_hfin

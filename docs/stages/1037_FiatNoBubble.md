@@ -1,6 +1,6 @@
 # Stage 1037: FiatNoBubble (fiat money in an infinite horizon outside overlapping generations)
 
-File: [`formal/FiatNoBubble.lean`](../../formal/FiatNoBubble.lean) (14 audited declarations; imports Mathlib, `ForwardValuation`, `OLGMoney`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/FiatNoBubble.lean`](../../formal/FiatNoBubble.lean) (16 audited declarations; imports Mathlib, `ForwardValuation`, `OLGMoney`). Evidence status for this backfill round: not compiled, no CI verdict in evidence.
 
 Stage 369 (`OLGMoney`) gave fiat money positive value in an overlapping-generations economy under
 the Samuelson condition. The roadmap asks for positive value in an infinite horizon outside that
@@ -43,9 +43,16 @@ asset is priced when `Q_t p_t = Q_{t+1} (p_{t+1} + d_{t+1})` (`Prices`). Transve
 * `constant_service`, `constant_service_pos`: a constant service `c` gives exactly the price
   `β c / (1 - β)`, positive when `c > 0`.
 
-Status: **NEGATIVE** (proved) for positive value of fiat money without frictions: finite households,
-Euler equations with equality, individual transversality. **PARTIAL** for positive value: proved
-only when a service flow is supplied as a primitive.
+Status (aligned to the formal header, no mismatch): **NEGATIVE** for positive value of fiat
+money without frictions: finite households, Euler equations with equality, individual
+transversality. **PARTIAL** for positive value: proved only when a service flow is supplied as
+a primitive.
+
+Backfill: `witness_fiat_zero` applies `fiat_zero` by name at one household (`Fin 1`),
+`Q_t = (1/2)^t`, holdings `1`, stock `M = 1`, zero price path. NEGATIVE
+`fiat_zero_NEGATIVE_dropping_hT` drops the named hypothesis `hT` (transversality) in the same
+model: the Euler path `p_t = 2^t` is priced, `p_0 = 1 ≠ 0`, and `Q_t p_t = 1`, so
+transversality fails and the zero-value conclusion fails without `hT`.
 
 ## Not claimed
 

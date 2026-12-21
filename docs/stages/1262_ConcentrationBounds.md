@@ -55,3 +55,5 @@ entries follow CI confirmation.
 ## Stricter audit fix
 
 `herf_tendsto_one_witness` and `cap_holds_pathwise_joined_witness` apply their headlines at explicit numbers. `floor_bounds_top_hf_necessary` drops `hf`. The top and index bounds fail. Status remains PARTIAL.
+
+Check-first backfill: witness+NEGATIVE pair already present (headline witnesses applying `herf_tendsto_one` / `cap_holds_pathwise_joined` by name, `concentration_witness` applying `floor_bounds_top`; `floor_bounds_top_hf_necessary` dropping `hf` in the same two-holder model). No formal change this round; label remains PARTIAL, no upgrade.

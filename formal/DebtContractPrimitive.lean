@@ -473,6 +473,65 @@ theorem debt_contract_witness :
     fun s => ?_⟩
   fin_cases s <;> simp [debtPayoff, hface]; norm_num
 
+/-- **Witness applying the headline by name.** The
+`lender_bears_no_production_risk` theorem applied at
+`witnessContract` with no-default receipts `![2, 3]`: the
+lender payoff is the constant face in both states, residual
+variation equals receipts variation, and the premium is
+positive. -/
+theorem lender_no_risk_witness :
+    (∀ s : Fin 2, debtPayoff (face witnessContract)
+        (![(2 : ℝ), 3] s) = face witnessContract) ∧
+      (∀ s t : Fin 2,
+        residual (face witnessContract) (![(2 : ℝ), 3] s)
+          - residual (face witnessContract) (![(2 : ℝ), 3] t)
+          = ![(2 : ℝ), 3] s - ![(2 : ℝ), 3] t) ∧
+      0 < premium witnessContract := by
+  have hface : face witnessContract = 3 / 2 :=
+    debt_contract_witness.1
+  have hnd : ∀ s : Fin 2,
+      ¬ DebtDefault (face witnessContract) (![(2 : ℝ), 3] s) := by
+    intro s
+    fin_cases s
+    · rw [hface]
+      norm_num [DebtDefault]
+    · rw [hface]
+      norm_num [DebtDefault]
+  exact lender_bears_no_production_risk witnessContract
+    (by norm_num [witnessContract])
+    (by norm_num [witnessContract]) ![(2 : ℝ), 3] hnd
+
+#print axioms DebtContractPrimitive.lender_no_risk_witness
+
+/-- **NEGATIVE: dropping the named hypothesis `hnd`.** Same
+witness contract, with `hP` and `hRd` still holding, but
+receipts `![1, 2]` default in the first state, so the named
+no-default hypothesis `hnd` of
+`lender_bears_no_production_risk` fails and its constant-face
+conclusion fails with it: the lender does bear production
+risk once default is possible. -/
+theorem lender_risk_without_hnd_NEGATIVE :
+    0 < witnessContract.principal ∧
+      1 < witnessContract.grossRate ∧
+      ¬ (∀ s : Fin 2,
+        ¬ DebtDefault (face witnessContract) (![(1 : ℝ), 2] s)) ∧
+      ¬ (∀ s : Fin 2, debtPayoff (face witnessContract)
+        (![(1 : ℝ), 2] s) = face witnessContract) := by
+  have hface : face witnessContract = 3 / 2 :=
+    debt_contract_witness.1
+  refine ⟨by norm_num [witnessContract],
+    by norm_num [witnessContract], ?_, ?_⟩
+  · intro hnd
+    have h0 := hnd 0
+    rw [hface] at h0
+    norm_num [DebtDefault] at h0
+  · intro hconst
+    have h0 := hconst 0
+    rw [hface] at h0
+    norm_num [debtPayoff] at h0
+
+#print axioms DebtContractPrimitive.lender_risk_without_hnd_NEGATIVE
+
 #print axioms DebtContractPrimitive.debt_split_agree
 #print axioms DebtContractPrimitive.default_iff
 #print axioms DebtContractPrimitive.default_iff_payoff_lt

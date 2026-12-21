@@ -42,8 +42,45 @@ theorem Am_closed {β : ℝ} {P : E → E → ℝ} (hP : ∀ e, ∑ e', P e e' =
     simp only [ih]
     rw [← sum_mul, hP e, one_mul, geom_succ]
 
+/-- Witness: two states (`Fin 2`), `β = 1 / 2`, uniform transitions
+`P e e' = 1 / 2` (rows sum to `1`). `Am_closed` is applied by name at
+`n = 2`, `e = 0`, giving `Am (1 / 2) P 2 0 = 1 + 1 / 2 + 1 / 4 = 7 / 4`;
+`aeff_log` is applied by name at `β = 1 / 2`, `m = 3`. -/
+theorem Am_closed_witness :
+    Am (1 / 2 : ℝ) (fun (_ : Fin 2) (_ : Fin 2) => (1 / 2 : ℝ)) 2 0 = 7 / 4 ∧
+      aeff 0 (1 / 2 : ℝ) 3 = 1 / 2 := by
+  have hP : ∀ e : Fin 2, ∑ e' : Fin 2, (1 / 2 : ℝ) = 1 := by
+    intro _e
+    norm_num [Fin.sum_univ_two]
+  have h := Am_closed (E := Fin 2) (β := (1 / 2 : ℝ))
+    (P := fun (_ : Fin 2) (_ : Fin 2) => (1 / 2 : ℝ)) hP 2 0
+  refine ⟨?_, aeff_log (1 / 2 : ℝ) 3⟩
+  rw [h]
+  norm_num [Finset.sum_range_succ]
+
+/-- NEGATIVE: dropping the named hypothesis `hP` (transition rows sum to
+`1`) in `Am_closed`, in the same two-state model with `β = 1 / 2` but
+with `P e e' = 1`, so every row sums to `2`, not `1`. Then
+`Am (1 / 2) P 1 0 = 1 + (1 / 2) * 2 = 2`, whereas the closed form would
+give `1 + 1 / 2 = 3 / 2`, so the closed form fails. -/
+theorem Am_closed_without_row_sum_NEGATIVE :
+    (¬ ∀ _e : Fin 2, ∑ _e' : Fin 2, (1 : ℝ) = 1) ∧
+      Am (1 / 2 : ℝ) (fun (_ : Fin 2) (_ : Fin 2) => (1 : ℝ)) 1 0 = 2 ∧
+      Am (1 / 2 : ℝ) (fun (_ : Fin 2) (_ : Fin 2) => (1 : ℝ)) 1 0 ≠
+        ∑ k ∈ Finset.range (1 + 1), (1 / 2 : ℝ) ^ k := by
+  have hAm : Am (1 / 2 : ℝ) (fun (_ : Fin 2) (_ : Fin 2) => (1 : ℝ)) 1 0 = 2 := by
+    norm_num [Am, Fin.sum_univ_two]
+  refine ⟨?_, hAm, ?_⟩
+  · intro hrow
+    have h := hrow 0
+    norm_num [Fin.sum_univ_two] at h
+  · rw [hAm]
+    norm_num [Finset.sum_range_succ]
+
 end LogMarkov
 
 end
 
 #print axioms LogMarkov.Am_closed
+#print axioms LogMarkov.Am_closed_witness
+#print axioms LogMarkov.Am_closed_without_row_sum_NEGATIVE

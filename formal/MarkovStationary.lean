@@ -17,6 +17,11 @@ Closes the gap named in Stage 1047.
   probability law, in the sense of Stage 1047's `Stationary`.
 * `no_stationary_without_rows_NEGATIVE` (NEGATIVE): without row sums equal to one, a
   non-negative kernel can have no stationary law.
+* `exists_stationary_witness`: `exists_stationary` applied by name on `Fin 2` to the
+  constant kernel `1 / 2`.
+* `exists_stationary_NEGATIVE_dropping_hP1` (NEGATIVE): the same two-state constant-kernel
+  model at `1 / 4`, dropping the named hypothesis `hP1` (row sums equal to one); no
+  stationary law exists.
 
 The proof is Brouwer's theorem on the probability simplex, as in Stage 885's share law
 (`GrantSaving.stationary_exists`), with the same simplex argument.
@@ -102,8 +107,36 @@ theorem no_stationary_without_rows_NEGATIVE :
   simp at hsum hone
   linarith
 
+/-- Witness: `exists_stationary` by name on `Fin 2` for the constant kernel `1 / 2`,
+whose rows sum to one. -/
+theorem exists_stationary_witness :
+    ∃ μ : Fin 2 → ℝ, Law μ ∧ Stationary (fun _ _ : Fin 2 => (1 / 2 : ℝ)) μ :=
+  exists_stationary (S := Fin 2) (P := fun _ _ : Fin 2 => (1 / 2 : ℝ))
+    (fun _ _ => by norm_num) (fun _ => by norm_num [Fin.sum_univ_two])
+
+/-- NEGATIVE. Drop the named hypothesis `hP1` in `exists_stationary`, in the same
+two-state constant-kernel model with kernel value `1 / 4` in place of `1 / 2`.
+The kernel is non-negative, but its rows sum to `1 / 2`, not one. Stationarity would
+put mass `1 / 4` on each state, contradicting total mass one. -/
+theorem exists_stationary_NEGATIVE_dropping_hP1 :
+    (∀ s s' : Fin 2, 0 ≤ (fun _ _ : Fin 2 => (1 / 4 : ℝ)) s s') ∧
+      ¬ (∀ s : Fin 2, ∑ s', (fun _ _ : Fin 2 => (1 / 4 : ℝ)) s s' = 1) ∧
+      ¬ ∃ μ : Fin 2 → ℝ, Law μ ∧ Stationary (fun _ _ : Fin 2 => (1 / 4 : ℝ)) μ := by
+  refine ⟨fun _ _ => by norm_num, ?_, ?_⟩
+  · intro h
+    have h0 := h 0
+    norm_num [Fin.sum_univ_two] at h0
+  · rintro ⟨μ, hμ, hstat⟩
+    have hsum := hμ.2
+    have h0 := hstat 0
+    have h1 := hstat 1
+    norm_num [Fin.sum_univ_two] at hsum h0 h1
+    linarith
+
 end MarkovStationary
 
+#print axioms MarkovStationary.exists_stationary_witness
+#print axioms MarkovStationary.exists_stationary_NEGATIVE_dropping_hP1
 #print axioms MarkovStationary.no_stationary_without_rows_NEGATIVE
 #print axioms MarkovStationary.step_law
 #print axioms MarkovStationary.exists_stationary

@@ -2,7 +2,7 @@
 
 **Status: PARTIAL** (assembly of Stages 1303–1307, each PARTIAL).
 Module: `LockInCapstone.lean`, namespace `LockInCapstone`,
-9 theorems, qualified `#print axioms` on each.
+11 theorems, qualified `#print axioms` on each.
 
 ## What is proved
 
@@ -72,3 +72,20 @@ cost `2`, gain `3`; governance quota `3 / 4`, majority gain
 
 Release after 1308, Milestone 1 checklist form (roadmap
 1291–1316). No hypothesis was strengthened in this stage.
+
+## Backfill audit (routine, additions only)
+
+The thematic witness/NEGATIVE pair was already present
+(`lockin_capstone_witness`, `channels_distinct`,
+`boundaries_m9`), but no witness applying a channel headline
+by name together with a same-model NEGATIVE dropping one
+named hypothesis was explicit. Added, additions only, no
+weakening and no label upgrade (still PARTIAL):
+`coordination_channel_witness_1308` applies
+`coordination_channel` by name at the `Fin 3` witness
+numbers; `negative_drop_hfull_1308` drops the named
+hypothesis `hfull` at `vA = 14` (lone-switcher hypothesis
+still holds, all-stay still an equilibrium, all-leave not an
+equilibrium). Each carries a qualified `#print axioms`.
+Theorem count above corrected from 9 to 11. Not compiled
+locally; CI is the verdict.

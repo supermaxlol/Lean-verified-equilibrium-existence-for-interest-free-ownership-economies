@@ -73,9 +73,53 @@ theorem cycle_pos {Hh : Type*} [Fintype Hh] {σ : Hh → ℝ → ℝ} {Y : ℝ} 
       single_le_sum (f := fun h => σ h 0) (fun h _ => hσ0 h 0 ⟨le_rfl, hY⟩) (mem_univ h₀)
     linarith
 
+/-! ## Concrete witness and NEGATIVE for `cycle_pos`
+
+One household (`Fin 1`), income bound `Y = 1`, constant saving rule
+`σ = fun _ _ => 1 / 2`, positive at anticipated aggregate `0`. The
+NEGATIVE lowers the constant saving to `0` and drops the named
+hypothesis `hp` (some household saves a positive amount at `0`);
+`hY`, `hσ`, `hσ0` and `hσY` are retained, but the only fixed point
+is `A = 0`, so no positive fixed point exists. -/
+
+/-- Non-vacuity witness. Every hypothesis of `cycle_pos` holds for
+the constant saving rule above, and the headline is applied by name. -/
+theorem cycle_pos_witness :
+    ∃ A ∈ Icc (0 : ℝ) 1, 0 < A ∧ ∑ h : Fin 1, (fun _ _ => (1 / 2 : ℝ)) h A = A :=
+  cycle_pos (Hh := Fin 1) (σ := fun _ _ => 1 / 2) (Y := 1) (by norm_num)
+    (fun _ => continuousOn_const) (fun _ _ _ => by norm_num)
+    (fun _ _ => by
+      rw [Fin.sum_univ_one]
+      norm_num)
+    (h₀ := 0) (by norm_num)
+
+/-- NEGATIVE. The same constant saving rule lowered to `0`: `hY`,
+`hσ`, `hσ0` and `hσY` are retained, but the named hypothesis `hp` of
+`cycle_pos` is dropped, and the conclusion fails. -/
+theorem cycle_pos_hp_drop_NEGATIVE :
+    (0 : ℝ) ≤ 1 ∧
+    (∀ h : Fin 1, ContinuousOn ((fun _ _ => (0 : ℝ)) h) (Icc 0 1)) ∧
+    (∀ h : Fin 1, ∀ A ∈ Icc (0 : ℝ) 1, 0 ≤ (fun _ _ => (0 : ℝ)) h A) ∧
+    (∀ A ∈ Icc (0 : ℝ) 1, ∑ h : Fin 1, (fun _ _ => (0 : ℝ)) h A ≤ 1) ∧
+    ¬ (0 < (fun _ _ => (0 : ℝ)) 0 0) ∧
+    ¬ (∃ A ∈ Icc (0 : ℝ) 1, 0 < A ∧ ∑ h : Fin 1, (fun _ _ => (0 : ℝ)) h A = A) := by
+  refine ⟨by norm_num, fun _ => continuousOn_const, fun _ _ _ => le_rfl,
+    fun _ _ => by
+      rw [Fin.sum_univ_one]
+      norm_num,
+    by norm_num, fun hcon => ?_⟩
+  obtain ⟨A, -, hpos, hfix⟩ := hcon
+  rw [Fin.sum_univ_one] at hfix
+  have hfix' : (0 : ℝ) = A := hfix
+  linarith [hpos]
+
+
 end SurplusPositive
 
 end
 
+#print axioms SurplusPositive.V_deriv
 #print axioms SurplusPositive.opt_pos
 #print axioms SurplusPositive.cycle_pos
+#print axioms SurplusPositive.cycle_pos_witness
+#print axioms SurplusPositive.cycle_pos_hp_drop_NEGATIVE

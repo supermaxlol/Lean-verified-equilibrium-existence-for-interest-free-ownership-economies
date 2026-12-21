@@ -167,4 +167,4 @@ projections, `LabourAggregate.Lsup` implicit w);
 witness `norm_num` over structure updates.
 
 Fix note. New `demography_headline` joins accounting, replacement and dependency legs. `headline_witness` applies it. `headline_NEGATIVE` drops positive fertility. Status stays PARTIAL. OPEN: fertility and migration choice.
-Composition OPEN: `cited_demography_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.
+Composition OPEN: `cited_demography_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL. Count check (this backfill round, not compiled locally): 47 declarations, 47 qualified `#print axioms`, count-matched; `headline_witness` applies `demography_headline` by name and `headline_NEGATIVE` is the same witness model with `fertilityRate := -2`, dropping `0 < fertilityRate`.

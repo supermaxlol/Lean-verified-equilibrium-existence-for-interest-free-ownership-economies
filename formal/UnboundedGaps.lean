@@ -99,6 +99,76 @@ theorem restore {x : Fin 2 → ℝ} (hx : ∀ h, 0 ≤ x h) (hx1 : ∑ k, x k = 
   rw [show x 0 + ε + (x 1 + 1) = 2 + ε by linarith]
   exact div_le_div_of_nonneg_right (by linarith [hx 0]) (by linarith)
 
+/-! ## Concrete witness and NEGATIVE for `gap_floor`
+
+Two households with constant shares `x t = ![1 / 2, 1 / 2]`, returns
+`g t h = 1` and contributions `e t h = 1` (so `next` fixes the shares),
+`gmin = 1`, `D = 4` and `ε = 1`. The NEGATIVE keeps the same shares,
+returns, contributions and bounds but raises the threshold to `ε = 3`,
+dropping the named hypothesis `hs : ε ≤ e s h`; every other hypothesis
+is retained and the floor already fails at `i = 0`, where it would
+require `3 / 4 ≤ 1 / 2`. -/
+
+/-- Non-vacuity witness. Every hypothesis of `gap_floor` holds for the
+concrete model (`hx`, `hx1`, `he`, `hgmin`, `hg`, `hD`, `hgD`, `hε`,
+`hnext` and `hs : (1 : ℝ) ≤ e 0 0` checked directly), and the headline
+is applied by name. -/
+theorem gap_floor_witness :
+    ∀ i : ℕ, (1 : ℝ) / 4 * ((1 : ℝ) / 4) ^ i ≤ (1 / 2 : ℝ) := by
+  refine gap_floor (x := fun _ => ![1 / 2, 1 / 2]) (g := fun _ _ => 1)
+    (e := fun _ _ => 1) (gmin := 1) (D := 4) (ε := 1) (h := 0) (s := 0)
+    ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+  · intro t h
+    fin_cases h <;> norm_num
+  · intro t
+    norm_num [Fin.sum_univ_two]
+  · intro t h
+    norm_num
+  · norm_num
+  · intro t h
+    exact le_rfl
+  · intro t
+    norm_num [Fin.sum_univ_two]
+  · norm_num
+  · norm_num
+  · intro t
+    funext h
+    fin_cases h <;> norm_num [next, raw, Fin.sum_univ_two]
+  · exact le_rfl
+
+/-- NEGATIVE. The same shares `x t = ![1 / 2, 1 / 2]`, returns
+`g t h = 1`, contributions `e t h = 1`, `gmin = 1` and `D = 4` as the
+witness, but with threshold `ε = 3`: `hx`, `hx1`, `he`, `hgmin`, `hg`,
+`hD`, `hgD`, `hε` and `hnext` are retained, while the named hypothesis
+`hs : ε ≤ e s h` of `gap_floor` is dropped, since `e 0 0 = 1 < 3`. The
+conclusion fails at `i = 0`: it would require `3 / 4 ≤ 1 / 2`. -/
+theorem gap_floor_hs_drop_NEGATIVE :
+    (∀ (_t : ℕ) (h : Fin 2), 0 ≤ (![1 / 2, 1 / 2] : Fin 2 → ℝ) h) ∧
+      (∀ _t : ℕ, ∑ k : Fin 2, (![1 / 2, 1 / 2] : Fin 2 → ℝ) k = 1) ∧
+      (∀ (t : ℕ) (h : Fin 2), 0 ≤ (fun (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) t h) ∧
+      0 < (1 : ℝ) ∧
+      (∀ (t : ℕ) (h : Fin 2), (1 : ℝ) ≤ (fun (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) t h) ∧
+      (∀ t : ℕ, ∑ k : Fin 2, (fun (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) t k +
+          ∑ k : Fin 2, (fun (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) t k ≤ 4) ∧
+      (1 : ℝ) ≤ 4 ∧
+      0 < (3 : ℝ) ∧
+      (∀ _t : ℕ, (![1 / 2, 1 / 2] : Fin 2 → ℝ) =
+          next (![1 / 2, 1 / 2] : Fin 2 → ℝ) (fun _ => 1) (fun _ => 1)) ∧
+      ¬ (3 : ℝ) ≤ (fun (_ : ℕ) (_ : Fin 2) => (1 : ℝ)) 0 0 ∧
+      ¬ ∀ i : ℕ, (3 : ℝ) / 4 * ((1 : ℝ) / 4) ^ i ≤ (1 / 2 : ℝ) := by
+  refine ⟨fun t h => by fin_cases h <;> norm_num,
+    fun t => by norm_num [Fin.sum_univ_two],
+    fun t h => by norm_num, by norm_num,
+    fun t h => le_rfl,
+    fun t => by norm_num [Fin.sum_univ_two],
+    by norm_num, by norm_num, ?_, by norm_num, ?_⟩
+  · intro t
+    funext h
+    fin_cases h <;> norm_num [next, raw, Fin.sum_univ_two]
+  · intro hfloor
+    have h := hfloor 0
+    norm_num at h
+
 end UnboundedGaps
 
 end
@@ -107,3 +177,5 @@ end
 #print axioms UnboundedGaps.gap_decay
 #print axioms UnboundedGaps.no_uniform_floor
 #print axioms UnboundedGaps.restore
+#print axioms UnboundedGaps.gap_floor_witness
+#print axioms UnboundedGaps.gap_floor_hs_drop_NEGATIVE

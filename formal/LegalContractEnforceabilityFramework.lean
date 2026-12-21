@@ -813,67 +813,101 @@ theorem legal_contract_enforceability_framework
 
 #print axioms LegalContractEnforceabilityFramework.legal_contract_enforceability_framework
 
-/-- **NEGATIVE: recognition gap.** Formal claim `1000` with recognised `800` leaves
-a gap of `200` and ratio `4 / 5`; recognised `0` leaves the whole `1000`
-unrecognised. -/
+/-- **NEGATIVE: recognition gap.** Same witness record with recognised claim
+`0`: the full-recognition criterion fails, the recognition gap is `1000`, and
+the zero recognition gap leg fails. -/
 theorem recognition_gap_NEGATIVE :
-    ((1000 : ℝ) - 800 = 200) ∧ ((800 : ℝ) / 1000 = 4 / 5) ∧
-    ((1000 : ℝ) - 0 = 1000) ∧ ((900 : ℝ) - 800 = 100) ∧
-    (∀ (formal : ℝ), ∀ (recognised : ℝ), recognised < formal →
-      0 < formal - recognised) := by
-  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, ?_⟩
-  intro formal recognised hrecognised
-  linarith
-
+    (¬ ({ witnessSystem with recognisedClaim := 0 } :
+          EnforceabilitySystem).recognisedClaim =
+        ({ witnessSystem with recognisedClaim := 0 } :
+          EnforceabilitySystem).formalClaim) ∧
+    (recognitionGap
+        { witnessSystem with recognisedClaim := 0 } = 1000) ∧
+    (¬ recognitionGap
+        { witnessSystem with recognisedClaim := 0 } = 0) := by
+  refine ⟨?_, ?_, ?_⟩ <;>
+    norm_num [recognitionGap, differenceOf, witnessSystem]
 #print axioms LegalContractEnforceabilityFramework.recognition_gap_NEGATIVE
 
-/-- **NEGATIVE: collateral and priority shortfall.** Secured claim `600` against
-collateral `450` leaves surplus `-150`; assets `500` behind senior claims `200`
-leave residual `-300` against the secured claim. -/
+/-- **NEGATIVE: collateral and priority shortfall.** Same witness record
+with collateral value `450`: the secured-claim-within-collateral hypothesis
+fails, collateral less secured claim is `-150`, and the non-negative
+collateral surplus conclusion leg fails. -/
 theorem collateral_and_priority_shortfall_NEGATIVE :
-    ((450 : ℝ) - 600 = -150) ∧ ((450 : ℝ) / 600 = 3 / 4) ∧
-    ((500 : ℝ) - 200 - 600 = -300) ∧ ((200 : ℝ) + 600 = 800) ∧
-    (¬ ((600 : ℝ) ≤ 450)) := by
-  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num,
-    by norm_num⟩
-
+    (¬ ({ witnessSystem with collateralValue := 450 } :
+          EnforceabilitySystem).securedClaim ≤
+        ({ witnessSystem with collateralValue := 450 } :
+          EnforceabilitySystem).collateralValue) ∧
+    (({ witnessSystem with collateralValue := 450 } :
+        EnforceabilitySystem).collateralValue -
+        ({ witnessSystem with collateralValue := 450 } :
+          EnforceabilitySystem).securedClaim = -150) ∧
+    (¬ 0 ≤ ({ witnessSystem with collateralValue := 450 } :
+        EnforceabilitySystem).collateralValue -
+        ({ witnessSystem with collateralValue := 450 } :
+          EnforceabilitySystem).securedClaim) := by
+  refine ⟨?_, ?_, ?_⟩ <;>
+    norm_num [witnessSystem]
 #print axioms LegalContractEnforceabilityFramework.collateral_and_priority_shortfall_NEGATIVE
 
-/-- **NEGATIVE: enforcement costs exceed recovery.** Collected `100` against total
-cost `130` leaves net recovery `-30`, below a settlement offer of `90`. -/
+/-- **NEGATIVE: enforcement costs exceed recovery.** Same witness record
+with collected amount `100`: the total-cost-within-collected criterion fails,
+net recovery is `-40`, and the non-negative net recovery leg fails. -/
 theorem enforcement_costs_exceed_recovery_NEGATIVE :
-    (totalCostOf 60 40 10 20 = 130) ∧
-    (netRecoveryOf 100 (totalCostOf 60 40 10 20) = -30) ∧
-    ((90 : ℝ) - (-30) = 120) ∧
-    (netRecoveryOf 100 130 < 90) ∧
-    (∀ (collected : ℝ), ∀ (cost : ℝ), collected < cost →
-      netRecoveryOf collected cost < 0) := by
-  refine ⟨?_, ?_, by norm_num, ?_, ?_⟩
-  · norm_num [totalCostOf]
-  · norm_num [netRecoveryOf, totalCostOf]
-  · norm_num [netRecoveryOf]
-  · intro collected cost hcost
-    unfold netRecoveryOf
-    linarith
-
+    (¬ totalCostOf
+        ({ witnessSystem with collectedAmount := 100 } :
+          EnforceabilitySystem).enforcementCost
+        ({ witnessSystem with collectedAmount := 100 } :
+          EnforceabilitySystem).legalFee
+        ({ witnessSystem with collectedAmount := 100 } :
+          EnforceabilitySystem).filingFee
+        ({ witnessSystem with collectedAmount := 100 } :
+          EnforceabilitySystem).disputeCost ≤
+        ({ witnessSystem with collectedAmount := 100 } :
+          EnforceabilitySystem).collectedAmount) ∧
+    (netRecoveryOf
+        ({ witnessSystem with collectedAmount := 100 } :
+          EnforceabilitySystem).collectedAmount
+        (totalCostOf
+          ({ witnessSystem with collectedAmount := 100 } :
+            EnforceabilitySystem).enforcementCost
+          ({ witnessSystem with collectedAmount := 100 } :
+            EnforceabilitySystem).legalFee
+          ({ witnessSystem with collectedAmount := 100 } :
+            EnforceabilitySystem).filingFee
+          ({ witnessSystem with collectedAmount := 100 } :
+            EnforceabilitySystem).disputeCost) = -40) ∧
+    (¬ 0 ≤ netRecoveryOf
+        ({ witnessSystem with collectedAmount := 100 } :
+          EnforceabilitySystem).collectedAmount
+        (totalCostOf
+          ({ witnessSystem with collectedAmount := 100 } :
+            EnforceabilitySystem).enforcementCost
+          ({ witnessSystem with collectedAmount := 100 } :
+            EnforceabilitySystem).legalFee
+          ({ witnessSystem with collectedAmount := 100 } :
+            EnforceabilitySystem).filingFee
+          ({ witnessSystem with collectedAmount := 100 } :
+            EnforceabilitySystem).disputeCost)) := by
+  refine ⟨?_, ?_, ?_⟩ <;>
+    norm_num [netRecoveryOf, totalCostOf, witnessSystem]
 #print axioms LegalContractEnforceabilityFramework.enforcement_costs_exceed_recovery_NEGATIVE
 
-/-- **NEGATIVE: limitation and appeal expired.** Limitation period `6` with elapsed
-`7` leaves remaining `-1`; appeal window `30` with elapsed `45` leaves `-15`. -/
+/-- **NEGATIVE: limitation and appeal expired.** Same witness record with
+elapsed time `7`: the elapsed-within-limitation hypothesis fails, limitation
+time remaining is `-1`, and the positive limitation remaining conclusion leg
+fails. -/
 theorem limitation_and_appeal_expired_NEGATIVE :
-    (remainingOf 6 7 = -1) ∧ (remainingOf 30 45 = -15) ∧
-    (remainingOf 6 6 = 0) ∧ (remainingOf 6 2 = 4) ∧
-    (∀ (window : ℝ), ∀ (elapsed : ℝ), window < elapsed →
-      remainingOf window elapsed < 0) := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩
-  · norm_num [remainingOf]
-  · norm_num [remainingOf]
-  · norm_num [remainingOf]
-  · norm_num [remainingOf]
-  · intro window elapsed hwindow
-    unfold remainingOf
-    linarith
-
+    (¬ ({ witnessSystem with elapsedTime := 7 } :
+          EnforceabilitySystem).elapsedTime <
+        ({ witnessSystem with elapsedTime := 7 } :
+          EnforceabilitySystem).limitationPeriod) ∧
+    (limitationRemaining
+        { witnessSystem with elapsedTime := 7 } = -1) ∧
+    (¬ 0 < limitationRemaining
+        { witnessSystem with elapsedTime := 7 }) := by
+  refine ⟨?_, ?_, ?_⟩ <;>
+    norm_num [limitationRemaining, remainingOf, witnessSystem]
 #print axioms LegalContractEnforceabilityFramework.limitation_and_appeal_expired_NEGATIVE
 
 /-- **Cited landed legs.** Formed contracts carrying both consents, no

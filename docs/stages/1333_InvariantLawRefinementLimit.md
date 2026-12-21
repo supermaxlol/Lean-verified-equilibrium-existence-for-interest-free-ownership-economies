@@ -1,7 +1,7 @@
 # Stage 1333 — InvariantLawRefinementLimit
 
-**Status: PARTIAL.** Integrated in v2.32, compiled in the library; CI compiles the integrated library.
-Module: `InvariantLawRefinementLimit.lean` (935 lines, 34 declarations,
+**Status: PARTIAL.** Not compiled in this backfill pass; no compile verdict is claimed here — CI on the integrated library is the verdict.
+Module: `InvariantLawRefinementLimit.lean` (959 lines, 34 declarations,
 each with a qualified `#print axioms`). Imports
 `ComputeCapitalInvariantLaw` (Stage 1281) and
 `StationaryDistributionComputeGE` (Stage 1195).

@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/ImportedCapital.lean`](../../formal/ImportedCapital.lean) (7 theorems; imports Mathlib only). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 7 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
+File: [`formal/ImportedCapital.lean`](../../formal/ImportedCapital.lean) (9 theorems; imports Mathlib only). Status: **compiled** for the pre-backfill release version only (fresh build of the release in CI: 0 errors, 0 warnings, 7 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx); the backfill declarations below were not compiled in this round and their axiom-audit output is not in evidence.
 
 ## Setting
 
@@ -37,3 +37,7 @@ the cost back over `T > 0` periods, with no interest: `c / T` per period per uni
 ## Batch H 600 to 899
 
 site_witness_composition ties the site example to share_star, share_least, home_retained and nfx_pos_iff. no_repaying_share_without_surplus_NEGATIVE drops positive surplus in the same model.
+
+## Backfill
+
+Check-first: the witness/NEGATIVE pair (`site_witness_composition`, `no_repaying_share_without_surplus_NEGATIVE`, described under Batch H above) was already present in the source, so this round changed the note only — theorem count 7 to 9. Qualified `#print axioms` lines for both are in the source; they were not compiled in this round and audit output is not in evidence. Label check: the formal header carries no explicit PROVED/PARTIAL label, so the note's Status: PROVED has no header label to align to — mismatch flagged, label retained for the proved headlines.

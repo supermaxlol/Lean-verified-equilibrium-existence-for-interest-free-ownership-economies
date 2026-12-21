@@ -43,7 +43,7 @@ stochastic Euler equation for compute claims and its log collapse, the
 precautionary replacement buffer and its sign in `σ`, a pathwise
 invariant band for the stock, the statewise replacement trichotomy
 with the mean-rule shortfall quantified, expected
-marginal-utility-weighted portfolio equalisation, and the two
+marginal-utility-weighted portfolio equalisation, and the
 NEGATIVE boundaries below.
 
 * `policy_admissible` (pathwise): a Markov policy composed with any
@@ -133,6 +133,20 @@ Stage 1178 `precautionary_bridge` and `savingShare`), Stage 1123
 `shortfall`, `trichotomy`), Stage 1182 (`computeReturn`,
 `portfolioValue`, `portfolio_optimal`, `corner_characterisation`),
 Stage 1188 (`TechShock`, `δcS`, `requiredS`).
+
+**Strict witness/NEGATIVE (backfill, not compiled in this round; no
+CI verdict in evidence).** `headline_witness` applies
+`precautionary_replacement` by name at `witnessTech` (two states,
+uniform kernel, wear `0` and `1 / 2`, so compute returns `1` and
+`1 / 2` at prices `p = 0`, `q = 1`), `β = 1 / 8`, `σ = 2`,
+`F = 8`, state `0`, with both Stage 1111 `Hyp` packages stated and
+proved (`κ = 3 / 16` risky, `κ = 1 / 6` sure). `hF_drop_NEGATIVE`
+keeps that model and drops the single named hypothesis `hF`
+(`0 ≤ F`) at `F = -8`; the precautionary buffer leg
+`0 ≤ (sstar risky - sstar sure) * F` then fails, the saving-rate
+gap being strict. This is a third NEGATIVE boundary, after
+`no_statewise_return_equalisation` and
+`fixed_replacement_suboptimal`.
 
 **Status: PARTIAL.** This is a policy characterisation, not a general
 equilibrium existence result: prices `p q` and the kernel are
@@ -594,6 +608,170 @@ theorem degenerate_regression (tech : TechShock S) (π : Policy S)
     fun h n => by rw [pathKc]; unfold stepKc; rw [hδ (h n)],
     fun s => by simp [δcS, ComputeCapitalTransition.δc]⟩
 
+/-- Witness technology shocks for the strict witness: two states,
+uniform kernel, unit productivity, wear `0` in state `0` and
+`1 / 2` in state `1`, no retirement or obsolescence. At prices
+`p = 0`, `q = 1` the compute returns are `1` and `1 / 2`. -/
+noncomputable def witnessTech : TechShock (Fin 2) where
+  P := fun _ _ => 1 / 2
+  hP := ⟨fun _ _ => by norm_num, fun _ => by
+    norm_num [Fin.sum_univ_two]⟩
+  A := fun _ => 1
+  hA := fun _ => by norm_num
+  δw := ![0, 1 / 2]
+  δr := fun _ => 0
+  δo := fun _ => 0
+  hδ := fun s => by
+    fin_cases s
+    · norm_num
+    · norm_num
+
+/-- **Strict witness.** The headline `precautionary_replacement`
+applied by name at `witnessTech`, prices `p = 0`, `q = 1`,
+`β = 1 / 8`, `σ = 2`, funds `F = 8`, state `0`, with both Stage
+1111 `Hyp` packages stated and proved (`κ = 3 / 16` under the risky
+return profile `1`, `1 / 2`; `κ = 1 / 6` under the sure mean
+`3 / 4`). -/
+theorem headline_witness :
+    CRRAValueIteration.Hyp 2 (1 / 8) 1 (witnessTech.P 0)
+        (grossReturnC 0 1 witnessTech) ∧
+    CRRAValueIteration.Hyp 2 (1 / 8) 1 (witnessTech.P 0)
+        (CRRAPrecaution.sure (witnessTech.P 0)
+          (grossReturnC 0 1 witnessTech)) ∧
+    ((1 : ℝ) < 2 → CRRAVerification.sstar 2 (1 / 8) 1
+          (witnessTech.P 0)
+          (CRRAPrecaution.sure (witnessTech.P 0)
+            (grossReturnC 0 1 witnessTech))
+        ≤ CRRAVerification.sstar 2 (1 / 8) 1 (witnessTech.P 0)
+            (grossReturnC 0 1 witnessTech)) ∧
+    ((2 : ℝ) < 1 → CRRAVerification.sstar 2 (1 / 8) 1
+          (witnessTech.P 0) (grossReturnC 0 1 witnessTech)
+        ≤ CRRAVerification.sstar 2 (1 / 8) 1 (witnessTech.P 0)
+            (CRRAPrecaution.sure (witnessTech.P 0)
+              (grossReturnC 0 1 witnessTech))) ∧
+    ((1 : ℝ) < 2 →
+      CRRAVerification.sstar 2 (1 / 8) 1 (witnessTech.P 0)
+            (CRRAPrecaution.sure (witnessTech.P 0)
+              (grossReturnC 0 1 witnessTech)) * 8
+        ≤ CRRAVerification.sstar 2 (1 / 8) 1 (witnessTech.P 0)
+            (grossReturnC 0 1 witnessTech) * 8 ∧
+      0 ≤ (CRRAVerification.sstar 2 (1 / 8) 1 (witnessTech.P 0)
+            (grossReturnC 0 1 witnessTech) -
+          CRRAVerification.sstar 2 (1 / 8) 1 (witnessTech.P 0)
+            (CRRAPrecaution.sure (witnessTech.P 0)
+              (grossReturnC 0 1 witnessTech))) * 8) ∧
+    (∀ s' : Fin 2, CRRAPrecaution.sure (witnessTech.P 0)
+          (grossReturnC 0 1 witnessTech) s'
+        = StochasticEconomy.expect witnessTech.P
+            (grossReturnC 0 1 witnessTech) 0) := by
+  have hp1 : ∑ j : Fin 2, witnessTech.P 0 j = 1 := by
+    rw [Fin.sum_univ_two]
+    norm_num [witnessTech]
+  have hmean : ∑ j : Fin 2, witnessTech.P 0 j
+      * grossReturnC 0 1 witnessTech j = 3 / 4 := by
+    rw [Fin.sum_univ_two]
+    norm_num [witnessTech, grossReturnC, δcS,
+      HouseholdPortfolioComputeEquilibrium.computeReturn]
+  have hkap : CRRAValueIteration.kap 2 (1 / 8) 1 (witnessTech.P 0)
+      (grossReturnC 0 1 witnessTech) = 3 / 16 := by
+    unfold CRRAValueIteration.kap
+    rw [Fin.sum_univ_two, show (1 : ℝ) - 2 = -1 by norm_num]
+    norm_num [witnessTech, grossReturnC, δcS,
+      HouseholdPortfolioComputeEquilibrium.computeReturn,
+      Real.rpow_neg_one]
+  have hkapsure : CRRAValueIteration.kap 2 (1 / 8) 1
+      (witnessTech.P 0)
+      (CRRAPrecaution.sure (witnessTech.P 0)
+        (grossReturnC 0 1 witnessTech)) = 1 / 6 := by
+    rw [CRRAPrecaution.kap_sure hp1, hmean,
+      show (1 : ℝ) - 2 = -1 by norm_num]
+    norm_num [Real.rpow_neg_one]
+  have H : CRRAValueIteration.Hyp 2 (1 / 8) 1 (witnessTech.P 0)
+      (grossReturnC 0 1 witnessTech) :=
+    ⟨by norm_num, by norm_num, by norm_num, by norm_num,
+     fun j => by
+       fin_cases j
+       · norm_num [witnessTech]
+       · norm_num [witnessTech],
+     hp1,
+     fun j => by
+       fin_cases j
+       · norm_num [witnessTech, grossReturnC, δcS,
+           HouseholdPortfolioComputeEquilibrium.computeReturn]
+       · norm_num [witnessTech, grossReturnC, δcS,
+           HouseholdPortfolioComputeEquilibrium.computeReturn],
+     by rw [hkap]; norm_num⟩
+  have Hs : CRRAValueIteration.Hyp 2 (1 / 8) 1 (witnessTech.P 0)
+      (CRRAPrecaution.sure (witnessTech.P 0)
+        (grossReturnC 0 1 witnessTech)) :=
+    ⟨by norm_num, by norm_num, by norm_num, by norm_num,
+     fun j => by
+       fin_cases j
+       · norm_num [witnessTech]
+       · norm_num [witnessTech],
+     hp1,
+     fun _j => by
+       show 0 < ∑ j : Fin 2, witnessTech.P 0 j
+         * grossReturnC 0 1 witnessTech j
+       rw [hmean]
+       norm_num,
+     by rw [hkapsure]; norm_num⟩
+  exact ⟨H, Hs, precautionary_replacement witnessTech 0 1 (1 / 8) 2 8
+    0 (by norm_num) H Hs⟩
+
+/-- **Strict NEGATIVE.** Same model as `headline_witness`
+(`witnessTech`, `p = 0`, `q = 1`, `β = 1 / 8`, `σ = 2`, state `0`,
+both `Hyp` packages retained from the witness), dropping the
+single named hypothesis `hF` (`0 ≤ F`) at `F = -8`: the
+precautionary buffer leg `0 ≤ (sstar risky - sstar sure) * F`
+fails, the saving-rate gap being strict (`κ = 3 / 16` risky against
+`κ = 1 / 6` sure). -/
+theorem hF_drop_NEGATIVE :
+    ¬ (0 : ℝ) ≤ -8 ∧
+    ¬ 0 ≤ (CRRAVerification.sstar 2 (1 / 8) 1 (witnessTech.P 0)
+          (grossReturnC 0 1 witnessTech) -
+        CRRAVerification.sstar 2 (1 / 8) 1 (witnessTech.P 0)
+          (CRRAPrecaution.sure (witnessTech.P 0)
+            (grossReturnC 0 1 witnessTech))) * (-8) := by
+  obtain ⟨H, Hs, -⟩ := headline_witness
+  have hp1 : ∑ j : Fin 2, witnessTech.P 0 j = 1 := by
+    rw [Fin.sum_univ_two]
+    norm_num [witnessTech]
+  have hmean : ∑ j : Fin 2, witnessTech.P 0 j
+      * grossReturnC 0 1 witnessTech j = 3 / 4 := by
+    rw [Fin.sum_univ_two]
+    norm_num [witnessTech, grossReturnC, δcS,
+      HouseholdPortfolioComputeEquilibrium.computeReturn]
+  have hkap : CRRAValueIteration.kap 2 (1 / 8) 1 (witnessTech.P 0)
+      (grossReturnC 0 1 witnessTech) = 3 / 16 := by
+    unfold CRRAValueIteration.kap
+    rw [Fin.sum_univ_two, show (1 : ℝ) - 2 = -1 by norm_num]
+    norm_num [witnessTech, grossReturnC, δcS,
+      HouseholdPortfolioComputeEquilibrium.computeReturn,
+      Real.rpow_neg_one]
+  have hkapsure : CRRAValueIteration.kap 2 (1 / 8) 1
+      (witnessTech.P 0)
+      (CRRAPrecaution.sure (witnessTech.P 0)
+        (grossReturnC 0 1 witnessTech)) = 1 / 6 := by
+    rw [CRRAPrecaution.kap_sure hp1, hmean,
+      show (1 : ℝ) - 2 = -1 by norm_num]
+    norm_num [Real.rpow_neg_one]
+  have hgap : CRRAVerification.sstar 2 (1 / 8) 1 (witnessTech.P 0)
+        (CRRAPrecaution.sure (witnessTech.P 0)
+          (grossReturnC 0 1 witnessTech))
+      < CRRAVerification.sstar 2 (1 / 8) 1 (witnessTech.P 0)
+          (grossReturnC 0 1 witnessTech) := by
+    rw [CRRAPrecaution.sstar_eq Hs, CRRAPrecaution.sstar_eq H,
+      hkap, hkapsure]
+    exact Real.rpow_lt_rpow (by norm_num) (by norm_num) (by norm_num)
+  have hneg : (CRRAVerification.sstar 2 (1 / 8) 1 (witnessTech.P 0)
+        (grossReturnC 0 1 witnessTech) -
+      CRRAVerification.sstar 2 (1 / 8) 1 (witnessTech.P 0)
+        (CRRAPrecaution.sure (witnessTech.P 0)
+          (grossReturnC 0 1 witnessTech))) * (-8) < 0 :=
+    mul_neg_of_pos_of_neg (sub_pos.2 hgap) (by norm_num)
+  exact ⟨by norm_num, not_le_of_gt hneg⟩
+
 #print axioms StochasticComputeCapitalPolicy.policy_admissible
 #print axioms StochasticComputeCapitalPolicy.stochastic_euler_compute
 #print axioms StochasticComputeCapitalPolicy.precautionary_replacement
@@ -603,5 +781,8 @@ theorem degenerate_regression (tech : TechShock S) (π : Policy S)
 #print axioms StochasticComputeCapitalPolicy.no_statewise_return_equalisation
 #print axioms StochasticComputeCapitalPolicy.fixed_replacement_suboptimal
 #print axioms StochasticComputeCapitalPolicy.degenerate_regression
+#print axioms StochasticComputeCapitalPolicy.witnessTech
+#print axioms StochasticComputeCapitalPolicy.headline_witness
+#print axioms StochasticComputeCapitalPolicy.hF_drop_NEGATIVE
 
 end StochasticComputeCapitalPolicy

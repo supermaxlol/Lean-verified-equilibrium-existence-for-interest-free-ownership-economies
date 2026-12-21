@@ -440,6 +440,114 @@ theorem birkhoffErgodicTheorem' {Φ : α → ℝ} (hf : MeasurePreserving f μ �
 
 end BirkhoffThm
 
+/-! ## Concrete witness and NEGATIVE for `birkhoffErgodicTheorem'`
+
+`Bool` with the Dirac measure at `true` and observable
+`φ = fun b => if b then 0 else 1`. The witness takes `f = id`
+(measure-preserving). The NEGATIVE keeps the same space, measure and
+observable but takes the constant map `f = fun _ => false`, dropping
+the named hypothesis `hf`: `f` is not measure-preserving, the time
+averages at `true` are `(n - 1) / n ≥ 1 / 2` for `n ≥ 2`, while
+`invCondexp` at `true` is `0` (the invariant σ-algebra of a constant
+map is `⊥`, so the conditional expectation is the integral `φ true`).
+-/
+
+/-- Non-vacuity witness. Every hypothesis of
+`birkhoffErgodicTheorem'` holds for `f = id` on `Bool` with the Dirac
+measure at `true` and `φ = fun b => if b then 0 else 1` (`hf` and
+`hΦ` are checked in the proof), and the headline is applied by name.
+-/
+theorem birkhoffErgodicTheorem'_witness :
+    ∀ᵐ x ∂(MeasureTheory.Measure.dirac true),
+      Filter.Tendsto
+        (birkhoffAverage ℝ id (fun b => if b then (0 : ℝ) else 1) · x)
+        Filter.atTop
+        (nhds (invCondexp (MeasureTheory.Measure.dirac true) id
+          (fun b => if b then (0 : ℝ) else 1) x)) :=
+  birkhoffErgodicTheorem' (MeasureTheory.Measure.dirac true)
+    (MeasureTheory.MeasurePreserving.id _)
+    (MeasureTheory.integrable_dirac (by simp))
+
+/-- NEGATIVE. The same `Bool`, Dirac measure at `true` and observable
+`φ = fun b => if b then 0 else 1`, but `f = fun _ => false`: `hΦ` is
+retained, while the named hypothesis `hf` of
+`birkhoffErgodicTheorem'` is dropped, since `f` sends the Dirac mass
+at `true` to `false`. The conclusion fails at `true`, a set of full
+measure: the averages are at least `1 / 2` from `n = 2` on, but
+`invCondexp` at `true` is `0`. -/
+theorem birkhoffErgodicTheorem'_hf_drop_NEGATIVE :
+    ¬ MeasureTheory.MeasurePreserving (fun _ : Bool => false)
+        (MeasureTheory.Measure.dirac true) (MeasureTheory.Measure.dirac true) ∧
+      MeasureTheory.Integrable (fun b => if b then (0 : ℝ) else 1)
+        (MeasureTheory.Measure.dirac true) ∧
+      ¬ ∀ᵐ x ∂(MeasureTheory.Measure.dirac true),
+          Filter.Tendsto
+            (birkhoffAverage ℝ (fun _ : Bool => false)
+              (fun b => if b then (0 : ℝ) else 1) · x)
+            Filter.atTop
+            (nhds (invCondexp (MeasureTheory.Measure.dirac true)
+              (fun _ : Bool => false) (fun b => if b then (0 : ℝ) else 1) x)) := by
+  have hnotmp : ¬ MeasureTheory.MeasurePreserving (fun _ : Bool => false)
+      (MeasureTheory.Measure.dirac true) (MeasureTheory.Measure.dirac true) := by
+    intro h
+    have hmap := h.map_eq
+    simp only [MeasureTheory.Measure.map_dirac] at hmap
+    have hcontra := congrFun (congrArg DFunLike.coe hmap) {true}
+    simp at hcontra
+  refine ⟨hnotmp, MeasureTheory.integrable_dirac (by simp), ?_⟩
+  intro hcon
+  have hlim := (MeasureTheory.ae_dirac_iff MeasurableSet.of_discrete).1 hcon
+  have hinv : MeasurableSpace.invariants (fun _ : Bool => false) = ⊥ := by
+    apply le_antisymm _ bot_le
+    intro s hs
+    rw [MeasurableSpace.measurableSet_bot_iff]
+    by_cases h : false ∈ s
+    · right
+      have hpre : (fun _ : Bool => false) ⁻¹' s = Set.univ := by
+        ext x
+        simp [h]
+      rw [← hs.2, hpre]
+    · left
+      have hpre : (fun _ : Bool => false) ⁻¹' s = ∅ := by
+        ext x
+        simp [h]
+      rw [← hs.2, hpre]
+  have hval : invCondexp (MeasureTheory.Measure.dirac true)
+      (fun _ : Bool => false) (fun b => if b then (0 : ℝ) else 1) true = 0 := by
+    unfold invCondexp
+    rw [hinv, MeasureTheory.condExp_bot]
+    simp
+  rw [hval] at hlim
+  obtain ⟨n, hnlt, hn2⟩ := ((hlim.eventually
+    (eventually_lt_nhds (show (0 : ℝ) < 1 / 2 by norm_num))).and
+    (Filter.eventually_ge_atTop 2)).exists
+  obtain ⟨m, rfl⟩ : ∃ m, n = m + 2 := ⟨n - 2, by omega⟩
+  change birkhoffAverage ℝ (fun _ : Bool => false)
+    (fun b => if b then (0 : ℝ) else 1) (m + 2) true < 1 / 2 at hnlt
+  have hiter : ∀ k, (fun _ : Bool => false)^[k] false = false := by
+    intro k
+    cases k with
+    | zero => rfl
+    | succ k => rw [Function.iterate_succ_apply']
+  have hsum : birkhoffSum (fun _ : Bool => false)
+      (fun b => if b then (0 : ℝ) else 1) (m + 2) true = m + 1 := by
+    rw [birkhoffSum, Finset.sum_range_succ']
+    simp [hiter]
+  have hge : (1 : ℝ) / 2 ≤ birkhoffAverage ℝ (fun _ : Bool => false)
+      (fun b => if b then (0 : ℝ) else 1) (m + 2) true := by
+    rw [birkhoffAverage, hsum, smul_eq_mul]
+    have hm : (0 : ℝ) ≤ m := Nat.cast_nonneg m
+    have h2 : ((m + 2 : ℕ) : ℝ)⁻¹ * ((m : ℝ) + 1)
+        = ((m : ℝ) + 1) / ((m : ℝ) + 2) := by
+      push_cast
+      rw [div_eq_mul_inv, mul_comm]
+    rw [h2, le_div_iff₀ (by positivity : (0 : ℝ) < m + 2)]
+    nlinarith
+  linarith
+
+
 end KnifeBirkhoff
 
 #print axioms KnifeBirkhoff.birkhoffErgodicTheorem'
+#print axioms KnifeBirkhoff.birkhoffErgodicTheorem'_witness
+#print axioms KnifeBirkhoff.birkhoffErgodicTheorem'_hf_drop_NEGATIVE

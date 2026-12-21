@@ -79,3 +79,17 @@ follow CI confirmation.
 ## Priority 1 and 3 fix
 
 NEGATIVE replaced. `limit_not_stationary` now uses alternating demand selections inside one infinite equilibrium. The allocation path is not constant. No unrelated capital path is used. Status remains PARTIAL.
+
+## Backfill check
+
+Witness pair check: `infinite_witness` already applies the
+headline `stochastic_infinite_exists` by name at the witness
+economy with `B = 5`, so no new witness was added. The
+existing NEGATIVEs did not drop a single named hypothesis of
+the headline. New `hB_necessary_same_model`: the witness
+economy with cap `M = t` at date `t` is valid at every date,
+so `hV` holds, and only `hB` fails, since no real `B` bounds
+every cap. Date-by-date clearing is not denied. Qualified
+`#print axioms` on the new theorem; 11 declarations.
+Status remains PARTIAL; intertemporal budget linkage,
+uniqueness and stationarity remain not claimed.

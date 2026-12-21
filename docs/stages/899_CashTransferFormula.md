@@ -2,7 +2,9 @@
 
 Status: **PARTIAL** (relabelled from PROVED: the headline leans on a supplied input listed in this line). Exact transfer formula at supplied cash. The source of cash is not modelled.
 
-File: [`formal/CashTransferFormula.lean`](../../formal/CashTransferFormula.lean) (4 audited declarations; imports Mathlib, `ZeroSumShortfall`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/CashTransferFormula.lean`](../../formal/CashTransferFormula.lean) (6 audited declarations; imports Mathlib, `ZeroSumShortfall`). Status: **not compiled in this backfill evidence; no CI verdict**.
+
+Label check (backfill): the formal header carries no PROVED/PARTIAL/NEGATIVE label, so the note label **PARTIAL** above is retained unchanged and flagged as a header/note mismatch; it is not upgraded. Witness and NEGATIVE were already in-file (`transfer_witness_composition`, `transfer_formula_without_shortness_NEGATIVE`); no formal edit in this round, count corrected 4 → 6.
 
 Stage 895 showed a cash shortfall is a pure transfer from holders to buyers. Here we give its
 size as a function of the bidders' cash `C`. Write `D = 1 + (1 - λ)γ`.

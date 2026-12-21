@@ -1,6 +1,6 @@
 # Stage 1007: LabourCorners (who works at the equilibrium wage, and how the equilibrium moves with capital)
 
-File: [`formal/LabourCorners.lean`](../../formal/LabourCorners.lean) (22 audited declarations; imports Mathlib, `LabourEquilibrium`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/LabourCorners.lean`](../../formal/LabourCorners.lean) (24 audited declarations; imports Mathlib, `LabourEquilibrium`). Not compiled in this backfill round; no CI verdict in evidence.
 
 Result: **PROVED** (in the setting of Stage 1006, where the incomes `m i` are given numbers).
 
@@ -39,3 +39,17 @@ uniqueness to show any positive clearing level equals it (`Leq_eq`), and writes
 ## Not claimed
 
 Incomes that depend on `K` or `L` (for example a capital holder paid `(rent - δ) K`); then the comparative statics need not hold. Existence when no type has zero income (open in Stage 1006 too).
+
+## Backfill audit
+
+Witness: `weq_strictMono_witness` applies `weq_strictMono` by name
+with one type (`Fin 1`) of mass `1`, non-labour income `0`, leisure
+weight `1`, at `A = 2`, `α = 1 / 2`, so the equilibrium wage at
+capital `1` is strictly below that at capital `2`. NEGATIVE:
+`weq_strictMono_NEGATIVE` drops the single named hypothesis `h12`
+(`K₁ < K₂`) in the same model with the capitals reversed
+(`K₁ = 2`, `K₂ = 1`); the conclusion `weq 2 < weq 1` is then false
+(`Hyp` and `h₁` still hold). Label: PROVED, aligned with the formal
+header's "Status: PROVED (within the setting of Stage 1006, where
+incomes `m i` are given numbers)", not upgraded. Not compiled in
+this backfill round; no CI verdict in evidence.

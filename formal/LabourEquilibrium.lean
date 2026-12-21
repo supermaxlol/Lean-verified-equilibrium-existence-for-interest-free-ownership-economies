@@ -119,6 +119,43 @@ theorem exists_unique_equilibrium (μ m φ : I → ℝ) (A α K : ℝ) (hμ : �
   obtain ⟨hy0, hy1⟩ := hy
   exact equilibrium_unique μ m φ A α K hμ hm hφ hα hα1 hA hK y L hy0 hpos hy1 hL
 
+/-- Concrete witness for `exists_unique_equilibrium`, applied by name
+with one type (`Fin 1`) of mass `1`, non-labour income `0` and leisure
+weight `1`, at `A = 2`, `α = 1 / 2`, `K = 1`: exactly one positive
+labour level clears the market. -/
+theorem exists_unique_equilibrium_witness :
+    ∃! L : ℝ, 0 < L ∧
+      L = Lsup (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+        (fun _ : Fin 1 => (1 : ℝ)) (wage 2 (1 / 2) 1 L) :=
+  exists_unique_equilibrium (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+    (fun _ : Fin 1 => (1 : ℝ)) 2 (1 / 2) 1
+    (fun _ : Fin 1 => (by norm_num : (0 : ℝ) ≤ 1))
+    (fun _ : Fin 1 => (by norm_num : (0 : ℝ) ≤ 0))
+    (fun _ : Fin 1 => (by norm_num : (0 : ℝ) < 1)) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) 0 rfl (by norm_num : (0 : ℝ) < 1)
+
+/-- NEGATIVE for `exists_unique_equilibrium`, dropping the single named
+hypothesis `hμ0` (the wage-only type has positive mass) in the same
+model `A = 2`, `α = 1 / 2`, `K = 1`, non-labour income `0`, leisure
+weight `1`, but with mass `0` instead of `1`. Then aggregate supply is
+`0` at every wage, so no positive labour level clears and the
+conclusion fails without `hμ0`; the other hypotheses `hμ`, `hm`, `hφ`,
+`hα`, `hα1`, `hA`, `hK` and `hm0` still hold. -/
+theorem exists_unique_equilibrium_NEGATIVE :
+    ¬ ∃! L : ℝ, 0 < L ∧
+      L = Lsup (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+        (fun _ : Fin 1 => (1 : ℝ)) (wage 2 (1 / 2) 1 L) := by
+  intro h
+  obtain ⟨L, ⟨hLpos, hLeq⟩, -⟩ := h
+  have hsup : Lsup (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+        (fun _ : Fin 1 => (1 : ℝ)) (wage 2 (1 / 2) 1 L) = 0 := by
+    unfold Lsup
+    rw [Fin.sum_univ_one]
+    show (0 : ℝ) * lopt (wage 2 (1 / 2) 1 L) 0 1 = 0
+    rw [zero_mul]
+  rw [hsup] at hLeq
+  linarith
+
 end LabourEquilibrium
 
 #print axioms LabourEquilibrium.wage_continuousOn
@@ -126,3 +163,5 @@ end LabourEquilibrium
 #print axioms LabourEquilibrium.exists_equilibrium
 #print axioms LabourEquilibrium.equilibrium_unique
 #print axioms LabourEquilibrium.exists_unique_equilibrium
+#print axioms LabourEquilibrium.exists_unique_equilibrium_witness
+#print axioms LabourEquilibrium.exists_unique_equilibrium_NEGATIVE

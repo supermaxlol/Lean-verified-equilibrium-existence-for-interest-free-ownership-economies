@@ -1,6 +1,6 @@
 # Stage 1032: FundingProvider (interest-free credit from a funding provider)
 
-File: [`formal/FundingProvider.lean`](../../formal/FundingProvider.lean) (18 audited declarations; imports Mathlib, `CostlyVerification`, `CreditClosesGap`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/FundingProvider.lean`](../../formal/FundingProvider.lean) (20 audited declarations; imports Mathlib, `CostlyVerification`, `CreditClosesGap`). Backfill status: **not compiled** in this round; no CI verdict in evidence for the added declarations.
 
 Stage 301 (`CostlyVerification`) showed that interest-free debt breaks even only if output covers
 the principal on the support. Stage 900 (`CreditClosesGap`) gave bidders an interest-free credit
@@ -49,6 +49,12 @@ even exactly when that output covers `B*` in every state of positive weight.
 
 So the boundary is precise. The interest-free loan is neutral with ownership finance on the set
 `min_s y s ≥ I`. On `min_s y s < I ≤ E y` only ownership finance funds the project.
+
+**Backfill.** `witness_1032` applies `funding_gap` by name at equal weights, output `0`/`4`,
+principal `1`, cost `0`. `negative_1032_drop_hIE` drops the named hypothesis
+`hIE : I ≤ expect π y` at principal `3` (expected output `2`): no share in `[0, 1]` returns
+the principal. Qualified `#print axioms` added for both; not compiled, no CI verdict in
+evidence. Label aligned with the formal header (**PROVED**); no mismatch, no upgrade.
 
 Status: **PROVED** for the claims above.
 

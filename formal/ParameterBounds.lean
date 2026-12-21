@@ -581,6 +581,45 @@ theorem revaluation_strict_of_stage1312
 
 #print axioms ParameterBounds.revaluation_strict_of_stage1312
 
+/-- **Backfill witness: headline applied by name.** Desired
+investment `2`, pledgeability and land pinned at `1 / 2` and
+`2` in degenerate boxes: `capacity_box_binding` gives capacity
+in its box and revaluation investment equal to capacity. -/
+theorem witness_capacity_box_binding_backfill :
+    (0 : ℝ) ≤ 1 / 2 ∧ (0 : ℝ) ≤ 2 ∧
+    (1 : ℝ) / 2 ∈ Icc (1 / 2) (1 / 2) ∧
+    (2 : ℝ) ∈ Icc 2 2 ∧ (1 : ℝ) / 2 * 2 ≤ 2 ∧
+    (1 : ℝ) / 2 * 2 ∈ Icc ((1 / 2) * 2) ((1 / 2) * 2) ∧
+    revaluationInvestment 2 (1 / 2) 2 = (1 / 2) * 2 := by
+  refine ⟨by norm_num, by norm_num, ⟨le_rfl, le_rfl⟩,
+    ⟨le_rfl, le_rfl⟩, by norm_num, ?_⟩
+  exact capacity_box_binding (desired := (2 : ℝ))
+    (chi := (1 : ℝ) / 2) (land := (2 : ℝ))
+    (chil := (1 : ℝ) / 2) (chih := (1 : ℝ) / 2)
+    (landl := (2 : ℝ)) (landh := (2 : ℝ))
+    (by norm_num) (by norm_num) ⟨le_rfl, le_rfl⟩
+    ⟨le_rfl, le_rfl⟩ (by norm_num)
+
+#print axioms ParameterBounds.witness_capacity_box_binding_backfill
+
+/-- **NEGATIVE (backfill): dropping `hbox`.** Same desired
+investment and pledgeability, but land pinned at `8` in its
+box: `hchil`, `hlandl`, `hchi` and `hland` of
+`capacity_box_binding` still hold, the box bound
+`chih * landh ≤ desired` fails, and revaluation investment is
+capped at desired investment, not equal to capacity. The box
+lying in the binding region is load-bearing. -/
+theorem negative_capacity_box_binding_without_hbox_backfill :
+    (0 : ℝ) ≤ 1 / 2 ∧ (0 : ℝ) ≤ 8 ∧
+    (1 : ℝ) / 2 ∈ Icc (1 / 2) (1 / 2) ∧
+    (8 : ℝ) ∈ Icc 8 8 ∧ ¬ (1 : ℝ) / 2 * 8 ≤ 2 ∧
+    revaluationInvestment 2 (1 / 2) 8 ≠ (1 / 2) * 8 := by
+  refine ⟨by norm_num, by norm_num, ⟨le_rfl, le_rfl⟩,
+    ⟨le_rfl, le_rfl⟩, by norm_num, ?_⟩
+  norm_num [revaluationInvestment, cappedInvestment]
+
+#print axioms ParameterBounds.negative_capacity_box_binding_without_hbox_backfill
+
 end ParameterBounds
 
 #print axioms ParameterBounds.cappedInvestment

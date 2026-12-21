@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/GoldenCompare.lean`](../../formal/GoldenCompare.lean) (5 audited declarations; imports Mathlib, `DepreciationGolden`, `TransitionOptimal`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/GoldenCompare.lean`](../../formal/GoldenCompare.lean) (7 audited declarations; imports Mathlib, `DepreciationGolden`, `TransitionOptimal`). Not compiled in this backfill round; no CI verdict in evidence.
 
 With depreciation `0 < δ`, the golden-rule stock `k_g = (αA/δ)^(1/(1-α))` is where the marginal
 product equals depreciation.
@@ -18,3 +18,15 @@ that would maximise steady consumption, because waiting has a cost.
 ## Not claimed
 
 Anything about paths away from the stationary state.
+
+## Backfill audit
+
+Witness: `below_golden_witness` applies `below_golden` by name at
+`α = 1 / 2`, `A = 2`, `β = 1 / 2`, `δ = 1`. NEGATIVE:
+`below_golden_NEGATIVE` drops the single named hypothesis `hβ1`
+(`β < 1`) in the same model with `β = 2`; there the patient stock is
+`4` while the golden-rule stock is `1`, so the conclusion fails.
+Label: the formal header carries no explicit status label, so the note
+label PROVED is retained and flagged as unmatched in the header, not
+upgraded. Not compiled in this backfill round; no CI verdict in
+evidence.

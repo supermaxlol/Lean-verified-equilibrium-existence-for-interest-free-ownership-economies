@@ -383,6 +383,74 @@ theorem cond_iff_log {m : ℝ} (hl0 : 0 < lam) (hl1 : lam < 1) (hm : 0 ≤ m) {�
   rw [lt_div_iff₀ (Real.log_pos hq1), ← Real.log_rpow hq0,
     Real.log_lt_log_iff (Real.rpow_pos_of_pos hq0 r) (by linarith)]
 
+/-! ## Concrete witness and NEGATIVE for `power_exact`
+
+Three households, `b = 1`, `r = 1`, `lam = 1 / 2`, so `mm (Fin 3) = 2`
+and `q(ρ) = (ρ + 1) / (3 / 2 + ρ / 2) < ρ` for every `ρ > 1`. The
+NEGATIVE keeps the same `r`, `lam` and households and drops `hb`. -/
+
+/-- Non-vacuity witness. Every hypothesis of `power_exact` holds for
+`b = 1`, `r = 1`, `lam = 1 / 2` on `Fin 3` (`hb`, `hr`, `hl0`, `hl1`,
+`hn`, and the trap condition `q(ρ) ^ 1 < ρ` for all `ρ > 1`, checked
+in the proof), and the headline is applied by name: every share tends
+to `1 / 3` from every positive start. -/
+theorem power_exact_witness :
+    ∀ u : Fin 3 → ℝ, (∀ k, 0 < u k) → ∀ i : Fin 3,
+      Tendsto (fun t => x ((gstep (fun k => ((1 : ℝ) * k) ^ (1 : ℝ)) (1 / 2))^[t] u) i)
+        atTop (𝓝 (1 / 3)) := by
+  have hq : ∀ ρ, 1 < ρ →
+      ((ρ + (1 / 2) * mm (Fin 3)) / (1 + (1 / 2) * (mm (Fin 3) - 1) + (1 / 2) * ρ)) ^ (1 : ℝ)
+        < ρ := by
+    intro ρ hρ
+    have hmm : mm (Fin 3) = 2 := by norm_num [ManyTrap.mm]
+    rw [hmm, Real.rpow_one, div_lt_iff₀ (by linarith : (0 : ℝ) < 1 + 1 / 2 * (2 - 1) + 1 / 2 * ρ)]
+    nlinarith
+  have h := (power_exact (b := 1) (r := 1) (lam := 1 / 2) (H := Fin 3)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)).2 hq
+  intro u hu i
+  simpa using h u hu i
+
+/-- NEGATIVE. The same model with the named hypothesis `hb : 0 < b`
+dropped (`b = 0`); `hr`, `hl0`, `hl1` and `hn` are retained and the
+trap condition `q(ρ) ^ 1 < ρ` still holds for every `ρ > 1`. But with
+`b = 0` every payout is `0`, holdings never move, and from the start
+`![3, 1, 1]` household `0`'s share stays at `3 / 5`, so the
+equalisation side of the equivalence fails. -/
+theorem power_exact_hb_drop_NEGATIVE :
+    (0 : ℝ) ≤ 1 ∧ (0 : ℝ) < 1 / 2 ∧ (1 / 2 : ℝ) < 1 ∧ 1 < Fintype.card (Fin 3) ∧
+      ¬ (0 : ℝ) < 0 ∧
+      (∀ ρ, 1 < ρ →
+        ((ρ + (1 / 2) * mm (Fin 3)) / (1 + (1 / 2) * (mm (Fin 3) - 1) + (1 / 2) * ρ)) ^ (1 : ℝ)
+          < ρ) ∧
+      ¬ ∀ u : Fin 3 → ℝ, (∀ k, 0 < u k) → ∀ i : Fin 3,
+        Tendsto (fun t => x ((gstep (fun k => ((0 : ℝ) * k) ^ (1 : ℝ)) (1 / 2))^[t] u) i)
+          atTop (𝓝 (1 / 3)) := by
+  have hq : ∀ ρ, 1 < ρ →
+      ((ρ + (1 / 2) * mm (Fin 3)) / (1 + (1 / 2) * (mm (Fin 3) - 1) + (1 / 2) * ρ)) ^ (1 : ℝ)
+        < ρ := by
+    intro ρ hρ
+    have hmm : mm (Fin 3) = 2 := by norm_num [ManyTrap.mm]
+    rw [hmm, Real.rpow_one, div_lt_iff₀ (by linarith : (0 : ℝ) < 1 + 1 / 2 * (2 - 1) + 1 / 2 * ρ)]
+    nlinarith
+  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, hq, fun h => ?_⟩
+  have hlim := h ![3, 1, 1] (fun k => by fin_cases k <;> norm_num) 0
+  have hconst : ∀ t, (gstep (fun k => ((0 : ℝ) * k) ^ (1 : ℝ)) (1 / 2))^[t] ![3, 1, 1]
+      = ![3, 1, 1] := by
+    intro t
+    induction t with
+    | zero => rfl
+    | succ t ih =>
+      rw [Function.iterate_succ_apply', ih]
+      funext i
+      show ![3, 1, 1] i + ((0 : ℝ) * kf (1 / 2) (x ![3, 1, 1] i)) ^ (1 : ℝ) = ![3, 1, 1] i
+      norm_num
+  have hlim2 : Tendsto (fun _ : ℕ => (3 / 5 : ℝ)) atTop (𝓝 (1 / 3)) :=
+    Filter.Tendsto.congr (fun t => by
+      rw [hconst t]; norm_num [x, Fin.sum_univ_three]) hlim
+  have heq : (3 / 5 : ℝ) = 1 / 3 :=
+    tendsto_nhds_unique tendsto_const_nhds hlim2
+  norm_num at heq
+
 end ManyExact
 
 end
@@ -403,3 +471,5 @@ end
 #print axioms ManyExact.squeeze_tendsto
 #print axioms ManyExact.power_exact
 #print axioms ManyExact.cond_iff_log
+#print axioms ManyExact.power_exact_witness
+#print axioms ManyExact.power_exact_hb_drop_NEGATIVE

@@ -57,9 +57,50 @@ theorem unravel {A : Finset ι} (hA : A.Nonempty) {w v : ι → ℝ} (hw : ∀ k
   · have : g * (1 - f) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hg0 h1
     linarith
 
+/-- Witness: one unit of quality `1 / 2`, weight `1`, price `p = 1`, no
+friction `f = 0` and buyer valuation `g = 2`. The seller sells since
+`1 / 2 < (1 - 0) * 1`, buyers pay twice the average quality offered, and
+`trade_needs_gains` gives `1 < g * (1 - f)`. -/
+theorem trade_witness :
+    ∃ p f g : ℝ, 0 < p ∧ 0 ≤ g ∧
+      (∀ k ∈ ({()} : Finset Unit), (fun _ : Unit => (1 / 2 : ℝ)) k < (1 - f) * p) ∧
+      p * ∑ k ∈ ({()} : Finset Unit), (fun _ : Unit => (1 : ℝ)) k =
+        g * ∑ k ∈ ({()} : Finset Unit),
+          (fun _ : Unit => (1 : ℝ)) k * (fun _ : Unit => (1 / 2 : ℝ)) k ∧
+      1 < g * (1 - f) := by
+  refine ⟨1, 0, 2, one_pos, by norm_num, fun k _ => ?_, ?_, ?_⟩
+  · show (1 / 2 : ℝ) < (1 - 0) * 1
+    norm_num
+  · simp only [Finset.sum_singleton]
+    norm_num
+  · exact trade_needs_gains (ι := Unit) (A := {()}) (w := fun _ : Unit => (1 : ℝ))
+      (v := fun _ : Unit => (1 / 2 : ℝ)) (p := 1) (f := 0) (g := 2)
+      ⟨(), Finset.mem_singleton_self ()⟩ (fun k _ => one_pos) one_pos (by norm_num)
+      (fun k _ => by show (1 / 2 : ℝ) < (1 - 0) * 1; norm_num)
+      (by simp only [Finset.sum_singleton]; norm_num)
+
+/-- NEGATIVE: dropping the named hypothesis `hg0 : 0 ≤ g` in the same
+one-unit model. With `g = -1`, quality `v = -1`, weight `1`, `p = 1` and
+`f = 0`, the seller still sells (`-1 < (1 - 0) * 1`) and the pooling price
+equation still holds (`1 = (-1) * (-1)`), but the conclusion
+`1 < g * (1 - f)` fails. -/
+theorem trade_without_nonneg_g_NEGATIVE :
+    (∀ k ∈ ({()} : Finset Unit), (fun _ : Unit => (-1 : ℝ)) k < (1 - (0 : ℝ)) * 1) ∧
+      (1 : ℝ) * ∑ k ∈ ({()} : Finset Unit), (fun _ : Unit => (1 : ℝ)) k =
+        (-1) * ∑ k ∈ ({()} : Finset Unit),
+          (fun _ : Unit => (1 : ℝ)) k * (fun _ : Unit => (-1 : ℝ)) k ∧
+      ¬ (1 : ℝ) < (-1) * (1 - 0) := by
+  refine ⟨fun k _ => ?_, ?_, by norm_num⟩
+  · show (-1 : ℝ) < (1 - (0 : ℝ)) * 1
+    norm_num
+  · simp only [Finset.sum_singleton]
+    norm_num
+
 end Lemons
 
 end
 
 #print axioms Lemons.trade_needs_gains
 #print axioms Lemons.unravel
+#print axioms Lemons.trade_witness
+#print axioms Lemons.trade_without_nonneg_g_NEGATIVE

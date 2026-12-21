@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/StateContingentCRRA.lean`](../../formal/StateContingentCRRA.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 8 clean audits, no sorryAx).
+File: [`formal/StateContingentCRRA.lean`](../../formal/StateContingentCRRA.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 10 clean audits, no sorryAx).
 
 ## Setup
 Stage 453: issue `j` pays `x_j > 0` per unit only in outcome state `j` (probability `π_j > 0`); log households spend `π_j S` on issue `j` whatever payoffs and prices. Here households have CRRA utility `c^(1−γ)/(1−γ)`, `γ > 0`, `γ ≠ 1`. Write `p = 1 − γ`, `z_j = x_j/q_j`.
@@ -20,3 +20,8 @@ For `γ ≠ 1` payoffs enter the demand weights, so they change spending and pri
 ## Open
 - Payoffs overlapping across states (stage 480 gives the household problem, not the equilibrium).
 - Heterogeneous `γ` across households (stage 478).
+
+## Witness/NEGATIVE backfill
+- `crra_exists_unique_witness`: two issues, `θ = K = 1`, `γ = 2`, `S = 3`, beliefs `1/2`, payoffs `1`; all hypotheses checked and `crra_exists_unique` applied.
+- `crra_exists_unique_NEGATIVE`: same model with named hypothesis `hS` (`0 < S`) dropped at `S = 0`; demand `0` against positive supply, so no equilibrium exists.
+- Composition: `crra_exists_unique` composes the imported CES existence/uniqueness results (446/471 via `cesDemand`/`weights`).

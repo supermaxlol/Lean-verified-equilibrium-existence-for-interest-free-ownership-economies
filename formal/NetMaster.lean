@@ -152,6 +152,113 @@ theorem net_master_closed {P : ∀ X : J → ℝ, Ξ → (J → ℝ) → Setup S
   obtain ⟨HA, _, hH, _⟩ := hs
   rw [hH]; simp [EndogenousMenu.ext, hj]
 
+/-! ## Concrete witness and NEGATIVE for `nmpath_exists_unique`
+
+One state, one project, one household, one shock (`Fin 1`
+throughout), menu `Av = fun _ => Finset.univ` with 682's
+`menuUnitSetup` on the menu type, operating cost `oc = 0`,
+outside share `ω = 1 / 2`, no failure (`F = fun _ _ => False`),
+depreciation `dS = fun _ _ => 1 / 2`, learning rate
+`lr = fun _ => 1 / 2`, retention rule `Lam = fun _ _ _ => 1 / 2`,
+initial savings, installed holdings and reserve all `1`, initial
+contract value `8`, shock and state sequences `fun _ => 0`. The
+witness applies `nmpath_exists_unique` by name. The NEGATIVE
+keeps the same menu, setup family, operating cost, outside
+share, failure event, learning rate, retention rule, initial
+state and sequences, retains `hl0`, `hl1`, `hr0`, `hr1` and
+`hp0`, but takes `dS = fun _ _ => 2`, dropping the named
+hypothesis `hd1 : ∀ s j, dS s j ≤ 1`; the first step then forces
+next holdings `(1 - 2) * (1 + u 0 ⟨0, _⟩) ≤ -1`, contradicting
+admissibility, so no path as in the conclusion exists. -/
+
+/-- Non-vacuity witness: `nmpath_exists_unique` applied by name
+to the menu unit setup with depreciation, learning rate and
+retention `1 / 2`. -/
+theorem nmpath_exists_unique_witness :
+    ∃ Pa : ℕ → MSt (Fin 1) (Fin 1),
+      (Pa 0 = ((fun _ => (1 : ℝ)), fun _ _ => (1 : ℝ), (1 : ℝ), fun _ => (8 : ℝ)) ∧
+        ∀ t, NMStep (fun _ => Finset.univ) (fun _ _ _ => menuUnitSetup)
+          (fun _ _ _ _ => (0 : ℝ))
+          (fun _ : Fin 1 => (⟨1 / 2, by norm_num, by norm_num⟩ : Icc (0 : ℝ) 1))
+          (fun _ _ => False) (fun _ _ => (1 / 2 : ℝ)) (fun _ => (1 / 2 : ℝ))
+          (fun _ _ _ => (1 / 2 : ℝ)) (Pa t) (0 : Fin 1) (0 : Fin 1) (Pa (t + 1))) ∧
+      (∀ t, MOk (Pa t)) ∧
+      ∀ Qa : ℕ → MSt (Fin 1) (Fin 1),
+        (Qa 0 = ((fun _ => (1 : ℝ)), fun _ _ => (1 : ℝ), (1 : ℝ), fun _ => (8 : ℝ)) ∧
+          ∀ t, NMStep (fun _ => Finset.univ) (fun _ _ _ => menuUnitSetup)
+            (fun _ _ _ _ => (0 : ℝ))
+            (fun _ : Fin 1 => (⟨1 / 2, by norm_num, by norm_num⟩ : Icc (0 : ℝ) 1))
+            (fun _ _ => False) (fun _ _ => (1 / 2 : ℝ)) (fun _ => (1 / 2 : ℝ))
+            (fun _ _ _ => (1 / 2 : ℝ)) (Qa t) (0 : Fin 1) (0 : Fin 1) (Qa (t + 1))) →
+        Qa = Pa :=
+  nmpath_exists_unique (Sx := Fin 1) (J := Fin 1) (Hh := Fin 1) (Ξ := Fin 1)
+    (Av := fun _ => Finset.univ) (P := fun _ _ _ => menuUnitSetup)
+    (oc := fun _ _ _ _ => (0 : ℝ))
+    (ω := fun _ : Fin 1 => (⟨1 / 2, by norm_num, by norm_num⟩ : Icc (0 : ℝ) 1))
+    (F := fun _ _ => False) (dS := fun _ _ => (1 / 2 : ℝ)) (lr := fun _ => (1 / 2 : ℝ))
+    (Lam := fun _ _ _ => (1 / 2 : ℝ))
+    (p0 := ((fun _ => (1 : ℝ)), fun _ _ => (1 : ℝ), (1 : ℝ), fun _ => (8 : ℝ)))
+    (fun _ _ => by norm_num) (fun _ _ _ => by norm_num) (fun _ _ _ => by norm_num)
+    (fun _ => by norm_num) (fun _ => by norm_num)
+    ⟨fun _ => one_pos, fun _ _ => zero_le_one, zero_le_one, fun _ => by norm_num⟩
+    (fun _ => (0 : Fin 1)) (fun _ => (0 : Fin 1))
+
+/-- NEGATIVE: the same menu, setup family, operating cost,
+outside share, failure event, learning rate, retention rule,
+initial state and sequences with depreciation
+`dS = fun _ _ => 2`. `hl0`, `hl1`, `hr0`, `hr1` and `hp0` are
+retained, the named hypothesis `hd1` is dropped, and the
+conclusion fails: any first step gives next holdings
+`(1 - 2) * (1 + u 0 ⟨0, _⟩) ≤ -1`. -/
+theorem nmpath_exists_unique_hd1_drop_NEGATIVE :
+    (∀ _p : MSt (Fin 1) (Fin 1), ∀ _ξ _s : Fin 1, (0 : ℝ) ≤ 1 / 2) ∧
+    (∀ _p : MSt (Fin 1) (Fin 1), ∀ _ξ _s : Fin 1, (1 / 2 : ℝ) ≤ 1) ∧
+    (∀ _j : Fin 1, (0 : ℝ) ≤ 1 / 2) ∧ (∀ _j : Fin 1, (1 / 2 : ℝ) < 1) ∧
+    MOk (((fun _ : Fin 1 => (1 : ℝ)), (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)), (1 : ℝ),
+      (fun _ : Fin 1 => (8 : ℝ))) : MSt (Fin 1) (Fin 1)) ∧
+    ¬ (∀ _s _j : Fin 1, (2 : ℝ) ≤ 1) ∧
+    ¬ ∃ Pa : ℕ → MSt (Fin 1) (Fin 1),
+      (Pa 0 = ((fun _ => (1 : ℝ)), fun _ _ => (1 : ℝ), (1 : ℝ), fun _ => (8 : ℝ)) ∧
+        ∀ t, NMStep (fun _ => Finset.univ) (fun _ _ _ => menuUnitSetup)
+          (fun _ _ _ _ => (0 : ℝ))
+          (fun _ : Fin 1 => (⟨1 / 2, by norm_num, by norm_num⟩ : Icc (0 : ℝ) 1))
+          (fun _ _ => False) (fun _ _ => (2 : ℝ)) (fun _ => (1 / 2 : ℝ))
+          (fun _ _ _ => (1 / 2 : ℝ)) (Pa t) (0 : Fin 1) (0 : Fin 1) (Pa (t + 1))) ∧
+      (∀ t, MOk (Pa t)) ∧
+      ∀ Qa : ℕ → MSt (Fin 1) (Fin 1),
+        (Qa 0 = ((fun _ => (1 : ℝ)), fun _ _ => (1 : ℝ), (1 : ℝ), fun _ => (8 : ℝ)) ∧
+          ∀ t, NMStep (fun _ => Finset.univ) (fun _ _ _ => menuUnitSetup)
+            (fun _ _ _ _ => (0 : ℝ))
+            (fun _ : Fin 1 => (⟨1 / 2, by norm_num, by norm_num⟩ : Icc (0 : ℝ) 1))
+            (fun _ _ => False) (fun _ _ => (2 : ℝ)) (fun _ => (1 / 2 : ℝ))
+            (fun _ _ _ => (1 / 2 : ℝ)) (Qa t) (0 : Fin 1) (0 : Fin 1) (Qa (t + 1))) →
+        Qa = Pa := by
+  refine ⟨fun _ _ _ => by norm_num, fun _ _ _ => by norm_num,
+    fun _ => by norm_num, fun _ => by norm_num,
+    ⟨fun _ => one_pos, fun _ _ => zero_le_one, zero_le_one, fun _ => by norm_num⟩,
+    fun hd1 => by
+      have h0 := hd1 (0 : Fin 1) (0 : Fin 1)
+      norm_num at h0,
+    fun hP => ?_⟩
+  obtain ⟨Pa, hstep, hadm, _huniq⟩ := hP
+  obtain ⟨HA, hk, hH, _hm⟩ := hstep.2 0
+  obtain ⟨_q, u, e, _hn, hm, _hr⟩ := hk
+  have hm0 := hm 0 ⟨0, Finset.mem_univ 0⟩
+  unfold Dd at hm0
+  dsimp only [res] at hm0
+  rw [ite_eq_right not_false] at hm0
+  have hnext : (Pa (0 + 1)).2.1 0 0 = HA 0 ⟨0, Finset.mem_univ 0⟩ := by
+    rw [hH]
+    show EndogenousMenu.ext Finset.univ (HA 0) 0 = HA 0 ⟨0, Finset.mem_univ 0⟩
+    unfold EndogenousMenu.ext
+    exact dite_eq_left (Finset.mem_univ 0)
+  have hhold : (Pa 0).2.1 0 0 = 1 := by rw [hstep.1]
+  rw [hhold] at hm0
+  have hu : 0 ≤ u 0 ⟨0, Finset.mem_univ 0⟩ := (e.kelly 0).nonneg _
+  obtain ⟨_hsav, hnn, _hres, _hcon⟩ := hadm (0 + 1)
+  have hadm1 : 0 ≤ (Pa (0 + 1)).2.1 0 0 := hnn 0 0
+  linarith
+
 end NetMaster
 
 end
@@ -159,3 +266,5 @@ end
 #print axioms NetMaster.nmpath_exists_unique
 #print axioms NetMaster.net_master_accounts
 #print axioms NetMaster.net_master_failed
+#print axioms NetMaster.nmpath_exists_unique_witness
+#print axioms NetMaster.nmpath_exists_unique_hd1_drop_NEGATIVE

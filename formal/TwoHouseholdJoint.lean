@@ -215,6 +215,57 @@ theorem path_converges_unique {γ lam b1 b2 : ℝ} (hγ : 0 < γ) (hl0 : 0 ≤ l
   obtain ⟨M, hM0, hM1, hFM, hT⟩ := path_converges hγ.le hl0 hl1.le hb1 hb2 h0 h1
   rwa [fixed_unique hγ hl1 hb1 hb2 hL0 hL1 hM0 hM1 hFL hFM]
 
+/-- Concrete witness for `path_converges_unique`, applied by name at
+`γ = 1`, `λ = 1 / 2`, and patience `b₁ = 1 / 4`, `b₂ = 1 / 2`: there
+is a resting share in `[0, 1]` that every path reaches. -/
+theorem path_converges_unique_witness :
+    ∃ L, 0 ≤ L ∧ L ≤ 1 ∧ F 1 (1 / 2) (1 / 4) (1 / 2) L = L ∧
+      ∀ x0, 0 ≤ x0 → x0 ≤ 1 →
+        Tendsto (path 1 (1 / 2) (1 / 4) (1 / 2) x0) atTop (𝓝 L) :=
+  path_converges_unique (γ := 1) (lam := (1 / 2 : ℝ)) (b1 := (1 / 4 : ℝ))
+    (b2 := (1 / 2 : ℝ)) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)
+
+/-- NEGATIVE for `path_converges_unique`, dropping the single named
+hypothesis `hl1` (`lam < 1`). The model is the witness model with
+`λ = 1` in place of `λ = 1 / 2`; every other parameter and hypothesis
+is unchanged. The conclusion is false: with no equal grant the path
+from `0` stays at `0` and the path from `1` stays at `1`, so no
+single resting share is reached from every start. -/
+theorem path_converges_unique_NEGATIVE :
+    ¬ ∃ L, 0 ≤ L ∧ L ≤ 1 ∧ F 1 1 (1 / 4) (1 / 2) L = L ∧
+      ∀ x0, 0 ≤ x0 → x0 ≤ 1 →
+        Tendsto (path 1 1 (1 / 4) (1 / 2) x0) atTop (𝓝 L) := by
+  rintro ⟨L, -, -, -, hT⟩
+  have hp0 : ∀ t : ℕ, path 1 1 (1 / 4) (1 / 2) 0 t = 0 := by
+    intro t
+    induction t with
+    | zero => rfl
+    | succ t ih =>
+      show F 1 1 (1 / 4) (1 / 2) (path 1 1 (1 / 4) (1 / 2) 0 t) = 0
+      rw [ih]
+      norm_num [F, g]
+  have hp1 : ∀ t : ℕ, path 1 1 (1 / 4) (1 / 2) 1 t = 1 := by
+    intro t
+    induction t with
+    | zero => rfl
+    | succ t ih =>
+      show F 1 1 (1 / 4) (1 / 2) (path 1 1 (1 / 4) (1 / 2) 1 t) = 1
+      rw [ih]
+      norm_num [F, g]
+  have hlim0 : Tendsto (path 1 1 (1 / 4) (1 / 2) 0) atTop (𝓝 0) := by
+    have hfun : path 1 1 (1 / 4) (1 / 2) 0 = fun _ : ℕ => (0 : ℝ) := funext hp0
+    rw [hfun]
+    exact tendsto_const_nhds
+  have hlim1 : Tendsto (path 1 1 (1 / 4) (1 / 2) 1) atTop (𝓝 1) := by
+    have hfun : path 1 1 (1 / 4) (1 / 2) 1 = fun _ : ℕ => (1 : ℝ) := funext hp1
+    rw [hfun]
+    exact tendsto_const_nhds
+  have hL0 : L = 0 := tendsto_nhds_unique (hT 0 le_rfl zero_le_one) hlim0
+  have hL1 : L = 1 := tendsto_nhds_unique (hT 1 zero_le_one le_rfl) hlim1
+  rw [hL0] at hL1
+  exact zero_ne_one hL1
+
 end TwoHouseholdJoint
 
 end
@@ -234,3 +285,5 @@ end
 #print axioms TwoHouseholdJoint.limit_fixed
 #print axioms TwoHouseholdJoint.path_converges
 #print axioms TwoHouseholdJoint.path_converges_unique
+#print axioms TwoHouseholdJoint.path_converges_unique_witness
+#print axioms TwoHouseholdJoint.path_converges_unique_NEGATIVE

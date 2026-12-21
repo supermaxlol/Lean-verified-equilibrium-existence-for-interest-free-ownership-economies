@@ -70,8 +70,64 @@ theorem resale_regimes {ι : Type*} [Fintype ι] {u : ι → ℝ → ℝ} (hu : 
       ResalePrice.clearing_unique (hanti.strictAntiOn _) hp' hp hE' hE⟩
   · right; push Not at hq'; exact hq'
 
+/-- Witness: one seller (`Fin 1`) with value `u x = -(x ^ 2)`, trade
+capacity `b = -1`, outside supply `sup p = p`, `q = 1`. The seller's value
+is antitone on `Icc 0 1`, so `resale_regimes` is applied by name: the
+continuous optimal-share function exists, excess demand at price `0` is
+nonnegative (derived, not assumed), and either there is a unique clearing
+price in `Icc 0 1` or excess demand at `q = 1` is positive. -/
+theorem resale_regimes_witness :
+    ∃ g : Fin 1 → ℝ → ℝ, (∀ k : Fin 1, Continuous (g k)) ∧
+      (0 : ℝ) ≤ (∑ k : Fin 1, (-1 : ℝ) * g k 0) - 0 ∧
+      ((∃ (p : ℝ), p ∈ Icc (0 : ℝ) 1 ∧
+          (∑ k : Fin 1, (-1 : ℝ) * g k p) - p = 0 ∧
+          ∀ (p' : ℝ), p' ∈ Icc (0 : ℝ) 1 →
+            (∑ k : Fin 1, (-1 : ℝ) * g k p') - p' = 0 → p' = p) ∨
+        0 < (∑ k : Fin 1, (-1 : ℝ) * g k 1) - 1) := by
+  exact resale_regimes (ι := Fin 1)
+    (u := fun (_ : Fin 1) (x : ℝ) => -(x ^ 2))
+    (fun _ : Fin 1 => by fun_prop)
+    (fun _ : Fin 1 => (-1 : ℝ))
+    (fun (_ : Fin 1) (p : ℝ) =>
+      ((FavouriteContinuity.quad_strict (p / 2)).add_const
+        ((p / 2) ^ 2)).congr (fun (x : ℝ) (_hx : x ∈ Icc (0 : ℝ) 1) => by simp only [Pi.add_apply]; ring))
+    (fun (_k : Fin 1) (_hb : (-1 : ℝ) < 0) => by
+      intro x hx y hy hxy
+      show -(y ^ 2) ≤ -(x ^ 2)
+      nlinarith [mul_nonneg (sub_nonneg.mpr hxy) (add_nonneg hx.1 hy.1)])
+    (sup := fun p : ℝ => p) continuous_id strictMono_id le_rfl
+    (q := (1 : ℝ)) zero_le_one
+
+/-- NEGATIVE: dropping the named hypothesis `hsell` (a seller's non-price
+value is antitone) in `resale_regimes`, in the same one-seller model
+(capacity `b = -1`, supply `sup p = p`, `q = 1`) but with value
+`u x = -(x - 1) ^ 2`, which rises on `Icc 0 1` and is not antitone there.
+Strict concavity of the objective is retained. At price `0` the seller
+optimally sells the whole unit (`x = 1` maximises `u`), so excess demand
+at price `0` is `-1 - 0 = -1 < 0`: the derived sign `E 0 ≥ 0` fails.
+(The headline conclusion does not tie its existential `g` to optimality,
+so the failure is exhibited at the concrete optimal share `g ≡ 1`.) -/
+theorem resale_regimes_without_antitone_seller_NEGATIVE :
+    (∀ (p : ℝ), StrictConcaveOn ℝ (Icc (0 : ℝ) 1)
+      (fun x : ℝ => -(x - 1) ^ 2 - p * (-1 : ℝ) * x)) ∧
+    ¬ AntitoneOn (fun x : ℝ => -(x - 1) ^ 2) (Icc (0 : ℝ) 1) ∧
+    (∀ (x : ℝ), x ∈ Icc (0 : ℝ) 1 → -(x - 1) ^ 2 ≤ -((1 : ℝ) - 1) ^ 2) ∧
+    ¬ (0 : ℝ) ≤ (∑ _k : Fin 1, (-1 : ℝ) * (1 : ℝ)) - 0 := by
+  refine ⟨fun (p : ℝ) =>
+      ((FavouriteContinuity.quad_strict (1 + p / 2)).add_const
+        ((1 + p / 2) ^ 2 - 1)).congr
+        (fun (x : ℝ) (_hx : x ∈ Icc (0 : ℝ) 1) => by simp only [Pi.add_apply]; ring), ?_, ?_, ?_⟩
+  · intro hanti
+    have h := hanti ⟨le_rfl, zero_le_one⟩ ⟨zero_le_one, le_rfl⟩ zero_le_one
+    norm_num at h
+  · intro x _hx
+    nlinarith [sq_nonneg (x - 1)]
+  · norm_num [Fin.sum_univ_one]
+
 end ResaleBoundary
 
 end
 
 #print axioms ResaleBoundary.resale_regimes
+#print axioms ResaleBoundary.resale_regimes_witness
+#print axioms ResaleBoundary.resale_regimes_without_antitone_seller_NEGATIVE

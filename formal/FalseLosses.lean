@@ -192,6 +192,36 @@ theorem no_side_deal {a F P O M N L D : ℝ} {G : Finset Hh} (hG : G.Nonempty) (
   rw [h6] at h5
   nlinarith
 
+/-- Witness for `damage_never`: fund `P = 10`, others file `O = 0`,
+resources `m = 10`, `N = 2`, loss `l = 1`, damage `x = 1`, coverage
+`cov = 1 / 2` and contribution rate `τ = 1 / 2`, so `cov + τ = 1`.
+Every hypothesis is checked and `damage_never` is applied. -/
+theorem damage_never_witness :
+    0 ≤ (2 : ℝ) ∧ 0 ≤ (1 : ℝ) ∧ 0 ≤ (1 : ℝ) ∧ 0 ≤ (1 / 2 : ℝ) ∧
+      0 ≤ (1 / 2 : ℝ) ∧ 0 ≤ 10 - 1 / 2 * 1 ∧ (1 / 2 : ℝ) + 1 / 2 ≤ 1 ∧
+      res (10 - 1 / 2 * 1) 0 (10 - (1 - 1 / 2) * 1) 2 1 (1 / 2 * 1)
+        ≤ res 10 0 10 2 1 0 :=
+  ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num,
+    by norm_num, by norm_num,
+    damage_never (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num) (by norm_num)⟩
+
+/-- NEGATIVE for `damage_never`: same data with the named hypothesis
+`h` (`cov + τ ≤ 1`) dropped at coverage `cov = 2`, so
+`cov + τ = 5 / 2 > 1`. Every other hypothesis holds, and the conclusion
+fails: the fund covers all claims on both sides (`res_solvent`), and
+damage leaves `63 / 4 > 31 / 2` resources. -/
+theorem damage_never_NEGATIVE :
+    0 ≤ (2 : ℝ) ∧ 0 ≤ (1 : ℝ) ∧ 0 ≤ (1 : ℝ) ∧ 0 ≤ (2 : ℝ) ∧
+      0 ≤ (1 / 2 : ℝ) ∧ 0 ≤ 10 - 1 / 2 * 1 ∧ ¬ (2 : ℝ) + 1 / 2 ≤ 1 ∧
+      ¬ res (10 - 1 / 2 * 1) 0 (10 - (1 - 1 / 2) * 1) 2 1 (2 * 1)
+        ≤ res 10 0 10 2 1 0 := by
+  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num,
+    by norm_num, by norm_num, ?_⟩
+  rw [res_solvent (by norm_num : (0 : ℝ) + 1 + 2 * 1 ≤ 10 - 1 / 2 * 1),
+    res_solvent (by norm_num : (0 : ℝ) + 1 + 0 ≤ 10)]
+  norm_num
+
 end FalseLosses
 
 end
@@ -203,3 +233,5 @@ end
 #print axioms FalseLosses.coalition_sum
 #print axioms FalseLosses.coalition_truthful
 #print axioms FalseLosses.no_side_deal
+#print axioms FalseLosses.damage_never_witness
+#print axioms FalseLosses.damage_never_NEGATIVE

@@ -50,3 +50,17 @@ only when its evidence certifies it (`cert`); otherwise the state is held, and e
 - No long-run fund level is proved.
 - The rates ρ, κ, τ and Λ are rules, possibly voted, not optima (759: the β-rule is not optimal with lump-sum income).
 - The evidence is not shown to be true in the world (532).
+
+## Backfill witness and NEGATIVE
+
+- `witness_787`: concrete one-household rules (`ρ = κ = 1/2`, `τ = 0`) and state with fund `2`;
+  applies `fund_lower` and `funded_accounts` by name.
+- `negative_787_drop_fund_pos`: same model with fund `-2`, dropping `fund_lower`'s named
+  hypothesis `hB : 0 < p.2`; the conclusion would be `-1/2 ≤ -1`.
+- Qualified `#print axioms` lines for both declarations were added.
+- Label alignment: **mismatch flagged** — this note says PROVED, but the formal header carries
+  no Status label to align it to, so the note label is retained only as flagged, not as
+  header-confirmed.
+- Verification honesty: these backfill additions are **not compiled** (no local build run for
+  them) and their axiom audits are **not in evidence**; the compiled/audited counts above
+  predate the additions and do not cover them. CI is the verdict.

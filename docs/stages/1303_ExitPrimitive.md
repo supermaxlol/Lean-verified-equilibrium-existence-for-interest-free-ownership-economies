@@ -2,7 +2,7 @@
 
 Label: **PARTIAL** (definitions + band characterisation proved as
 stated; exit cost and arrangement values supplied primitives).
-18 declarations, each with qualified `#print axioms`.
+20 declarations, each with qualified `#print axioms`.
 Module: `ExitPrimitive.lean` (integrated; CI compiles the library).
 
 ## Question
@@ -43,6 +43,11 @@ supplies the primitive; 1304–1307 build on it.
 - `exit_primitive_witness` — gain 1; locked in at cost 2, stays at
   endpoint cost 1, leaves at 1/2 and at 0; both-direction hysteresis
   at cost 2. All hypotheses discharged with numbers.
+- Backfill pair: `band_backfill_witness` applies the headline
+  `band_nonempty_iff` by name at exit cost `2`;
+  `band_backfill_negative_exit_cost_pos` (NEGATIVE) is the same
+  model with the single named hypothesis `0 < exitCost i` dropped
+  (exit cost `0`), where no values lock the agent in.
 
 ## Supplied vs derived
 

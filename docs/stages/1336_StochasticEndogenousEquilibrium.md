@@ -167,3 +167,18 @@ Witness. `joined_witness` already applies `stochastic_endogenous_equilibrium` at
 NEGATIVE. Five named negatives cover zeros, curvature, reserve expectation, price indeterminacy, and luck concentration.
 
 OPEN remainder. Price multiplicity at curvature above one remains OPEN.
+
+Backfill recheck (2026-12-21): no `Witness1336` module; the pair is
+already in `formal/StochasticEndogenousEquilibrium.lean`
+(810 lines, 22 declarations, 22 qualified `#print axioms`).
+`joined_witness` applies `stochastic_endogenous_equilibrium` by name
+to the explicit `JoinedEconomy (Fin 2) (Fin 1) (Fin 1) (Fin 1) Unit
+(Fin 2) (Fin 2)` (`B = 5`, `qmin = 1 / 4`, `M = 5`, `σ = 2`,
+`θ = 1 / 4`, reserve law `1 / 2`, cash `1`, returns `2`, share `1`,
+`lam = 1 / 2`, reserve floor `1`); principal NEGATIVE
+`negative_zeros_not_equilibria` drops the clearing/Walras condition —
+the two scalar zeros at `σ = 2` leave goods excess `p / 2 > 0`, so
+they are not equilibria and GE multiplicity at `σ > 1` stays OPEN.
+Five NEGATIVEs in total, as listed above. Label remains PARTIAL,
+not upgraded. This recheck was note-only and not compiled locally;
+no compile verdict is claimed for this round.

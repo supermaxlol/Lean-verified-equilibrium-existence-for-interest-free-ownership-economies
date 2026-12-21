@@ -3568,6 +3568,48 @@ theorem co_investment_funds_supermodular_and_potential (g : Fin 2 → ℝ → �
     hSup.exists_least_greatest_isNashEquilibriumOn_Icc (fun _ => zero_le_one) hCont
   exact ⟨hPot, hSup, xL, xG, hL, hG, hLG⟩
 
+/-- Witness (Stage 860): `co_investment_funds_supermodular_and_potential`
+applied by name at the explicit parameters `g i x = x * (1 - x)` for both
+funds and spillover `c = 1` (so `hc : 0 ≤ 1`), giving least and greatest
+pure Nash equilibria on `[0, 1]²` for
+`u i x = x i * (1 - x i) + 1 * x 0 * x 1`. -/
+theorem co_investment_funds_witness :
+    ∃ xLeast xGreatest : Fin 2 → ℝ,
+      IsNashEquilibriumOn (fun _ : Fin 2 => Set.Icc (0 : ℝ) 1)
+        (fun i x => x i * (1 - x i) + 1 * x 0 * x 1) xLeast ∧
+      IsNashEquilibriumOn (fun _ : Fin 2 => Set.Icc (0 : ℝ) 1)
+        (fun i x => x i * (1 - x i) + 1 * x 0 * x 1) xGreatest ∧
+      xLeast ≤ xGreatest := by
+  have hg : ∀ i : Fin 2, ContinuousOn ((fun _ : Fin 2 => fun x : ℝ => x * (1 - x)) i)
+      (Set.Icc (0 : ℝ) 1) := fun _ =>
+    (continuous_id.mul (continuous_const.sub continuous_id)).continuousOn
+  obtain ⟨-, -, xLeast, xGreatest, hLeast, hGreatest, hle⟩ :=
+    co_investment_funds_supermodular_and_potential
+      (fun _ : Fin 2 => fun x : ℝ => x * (1 - x)) (c := 1) (by norm_num) hg
+  exact ⟨xLeast, xGreatest, hLeast, hGreatest, hle⟩
+
+/-- NEGATIVE (Stage 860): the same two funds and the same standalone yields
+`g i x = x * (1 - x)` (still continuous on `[0, 1]`), dropping the single
+named hypothesis `hc : 0 ≤ c` by taking `c = -1`. The supermodular-game
+conclusion of `co_investment_funds_supermodular_and_potential` is then
+false: player `0`'s payoff `x 0 * (1 - x 0) + (-1) * x 0 * x 1` fails
+increasing differences between `(0, 0)` and `(1, 1)`. -/
+theorem co_investment_funds_NEGATIVE :
+    (∀ _i : Fin 2, ContinuousOn (fun x : ℝ => x * (1 - x)) (Set.Icc (0 : ℝ) 1)) ∧
+    ¬ (0 : ℝ) ≤ -1 ∧
+    ¬ IsSupermodularGameOn (fun _ : Fin 2 => Set.Icc (0 : ℝ) 1)
+        (fun i x => x i * (1 - x i) + (-1) * x 0 * x 1) := by
+  refine ⟨fun _ => (continuous_id.mul (continuous_const.sub continuous_id)).continuousOn,
+    by norm_num, ?_⟩
+  intro hgame
+  have hid := hgame.increasingDifferences (by decide : (0 : Fin 2) ≠ 1)
+    (fun _ _ => ⟨le_rfl, zero_le_one⟩)
+  have h := hid 0 ⟨le_rfl, zero_le_one⟩ 1 ⟨zero_le_one, le_rfl⟩ zero_le_one
+    0 ⟨le_rfl, zero_le_one⟩ 1 ⟨zero_le_one, le_rfl⟩ zero_le_one
+  simp only [Function.update_self,
+    Function.update_of_ne (by decide : (1 : Fin 2) ≠ 0)] at h
+  norm_num at h
+
 end CompetingOwnershipFunds
 
 end SupermodularFundCompetition
@@ -3580,3 +3622,5 @@ end SupermodularFundCompetition
 #print axioms SupermodularFundCompetition.competing_funds_extremal_equilibria
 #print axioms SupermodularFundCompetition.competing_funds_unique_br_convergence
 #print axioms SupermodularFundCompetition.co_investment_funds_supermodular_and_potential
+#print axioms SupermodularFundCompetition.co_investment_funds_witness
+#print axioms SupermodularFundCompetition.co_investment_funds_NEGATIVE

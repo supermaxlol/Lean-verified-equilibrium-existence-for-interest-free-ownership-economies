@@ -80,6 +80,106 @@ theorem reduces_701 {Hh : Type*} {π : Hh → Sx → ℝ} {R : Sx → J → ℝ}
   have := resale_eq_scaled hK one_pos (a := 1) (fun s => by rw [one_mul]; exact hjk s) hj hk
   rwa [one_mul] at this
 
+
+/-- Witness: one state and one household (`Fin 1`), two projects
+(`Fin 2`), productivity `a = 2`: payoffs and prices `2` for project
+`0` and `1` for project `1`, belief `1`, savings `3`, holdings `1`
+in each project, so `Kelly` holds (wealth `3`, reservation prices
+`2` and `1`). `resale_eq_scaled` applied by name gives
+`q 0 = 2 * q 1`, showing its hypotheses are satisfiable. -/
+theorem resale_eq_scaled_witness :
+    (∀ _h : Fin 1, Kelly (fun _ : Fin 1 => (1 : ℝ))
+      (fun (_ : Fin 1) (j : Fin 2) => if j = 0 then (2 : ℝ) else 1) 3
+      (fun j : Fin 2 => if j = 0 then (2 : ℝ) else 1)
+      (fun _ : Fin 2 => (1 : ℝ))) ∧
+    (0 : ℝ) < 2 ∧
+    (∀ s : Fin 1,
+      (fun (_ : Fin 1) (j : Fin 2) => if j = 0 then (2 : ℝ) else 1) s 0 =
+        2 * (fun (_ : Fin 1) (j : Fin 2) => if j = 0 then (2 : ℝ) else 1) s 1) ∧
+    (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 ∧
+    (fun j : Fin 2 => if j = 0 then (2 : ℝ) else 1) 0 =
+      2 * (fun j : Fin 2 => if j = 0 then (2 : ℝ) else 1) 1 := by
+  have hK : ∀ h : Fin 1, Kelly (fun _ : Fin 1 => (1 : ℝ))
+      (fun (_ : Fin 1) (j : Fin 2) => if j = 0 then (2 : ℝ) else 1) 3
+      (fun j : Fin 2 => if j = 0 then (2 : ℝ) else 1)
+      (fun _ : Fin 2 => (1 : ℝ)) := by
+    intro h
+    refine ⟨fun _ => zero_le_one, ?_, fun _ => ?_, fun j => ?_, fun j _ => ?_⟩
+    · rw [Fin.sum_univ_two]
+      norm_num
+    · unfold W
+      rw [Fin.sum_univ_two]
+      norm_num
+    · fin_cases j
+      · unfold resv W
+        rw [Fin.sum_univ_one, Fin.sum_univ_two]
+        norm_num
+      · unfold resv W
+        rw [Fin.sum_univ_one, Fin.sum_univ_two]
+        norm_num
+    · fin_cases j
+      · unfold resv W
+        rw [Fin.sum_univ_one, Fin.sum_univ_two]
+        norm_num
+      · unfold resv W
+        rw [Fin.sum_univ_one, Fin.sum_univ_two]
+        norm_num
+  exact ⟨hK, by norm_num, fun _ => by norm_num, one_pos, one_pos,
+    resale_eq_scaled (π := fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+      (R := fun (_ : Fin 1) (j : Fin 2) => if j = 0 then (2 : ℝ) else 1)
+      (S := fun _ : Fin 1 => (3 : ℝ))
+      (q := fun j : Fin 2 => if j = 0 then (2 : ℝ) else 1)
+      (u := fun (_ : Fin 1) (_ : Fin 2) => (1 : ℝ)) (a := (2 : ℝ))
+      (j := (0 : Fin 2)) (k := (1 : Fin 2)) (h1 := (0 : Fin 1)) (h2 := (0 : Fin 1))
+      hK (by norm_num) (fun _ => by norm_num) one_pos one_pos⟩
+
+/-- NEGATIVE: the same one-state, one-household model (payoffs and
+prices `2` and `1`, belief `1`, savings `3`, holdings `1` each, so
+`hK`, `ha : 0 < a`, `hj` and `hk` are retained) with productivity
+`a = 3`, dropping the named hypothesis
+`hjk : ∀ s, R s j = a * R s k` of `resale_eq_scaled` (`2 ≠ 3 * 1`);
+the conclusion `q 0 = 3 * q 1` then fails (`2 ≠ 3`). -/
+theorem resale_eq_scaled_without_scaling_NEGATIVE :
+    (∀ _h : Fin 1, Kelly (fun _ : Fin 1 => (1 : ℝ))
+      (fun (_ : Fin 1) (j : Fin 2) => if j = 0 then (2 : ℝ) else 1) 3
+      (fun j : Fin 2 => if j = 0 then (2 : ℝ) else 1)
+      (fun _ : Fin 2 => (1 : ℝ))) ∧
+    (0 : ℝ) < 3 ∧ (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 ∧
+    ¬ (∀ s : Fin 1,
+      (fun (_ : Fin 1) (j : Fin 2) => if j = 0 then (2 : ℝ) else 1) s 0 =
+        3 * (fun (_ : Fin 1) (j : Fin 2) => if j = 0 then (2 : ℝ) else 1) s 1) ∧
+    ¬ (fun j : Fin 2 => if j = 0 then (2 : ℝ) else 1) 0 =
+      3 * (fun j : Fin 2 => if j = 0 then (2 : ℝ) else 1) 1 := by
+  have hK : ∀ h : Fin 1, Kelly (fun _ : Fin 1 => (1 : ℝ))
+      (fun (_ : Fin 1) (j : Fin 2) => if j = 0 then (2 : ℝ) else 1) 3
+      (fun j : Fin 2 => if j = 0 then (2 : ℝ) else 1)
+      (fun _ : Fin 2 => (1 : ℝ)) := by
+    intro h
+    refine ⟨fun _ => zero_le_one, ?_, fun _ => ?_, fun j => ?_, fun j _ => ?_⟩
+    · rw [Fin.sum_univ_two]
+      norm_num
+    · unfold W
+      rw [Fin.sum_univ_two]
+      norm_num
+    · fin_cases j
+      · unfold resv W
+        rw [Fin.sum_univ_one, Fin.sum_univ_two]
+        norm_num
+      · unfold resv W
+        rw [Fin.sum_univ_one, Fin.sum_univ_two]
+        norm_num
+    · fin_cases j
+      · unfold resv W
+        rw [Fin.sum_univ_one, Fin.sum_univ_two]
+        norm_num
+      · unfold resv W
+        rw [Fin.sum_univ_one, Fin.sum_univ_two]
+        norm_num
+  refine ⟨hK, by norm_num, one_pos, one_pos, ?_, by norm_num⟩
+  intro hjk
+  have h0 := hjk 0
+  norm_num at h0
+
 end ProductivityResale
 
 end
@@ -89,3 +189,5 @@ end
 #print axioms ProductivityResale.resale_eq_scaled
 #print axioms ProductivityResale.seller_neutral_scaled
 #print axioms ProductivityResale.reduces_701
+#print axioms ProductivityResale.resale_eq_scaled_witness
+#print axioms ProductivityResale.resale_eq_scaled_without_scaling_NEGATIVE

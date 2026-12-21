@@ -62,8 +62,47 @@ theorem steps_suffice {T : X → X} {K : ℝ} (hT : ∀ x y, dist (T x) (T y) �
 
 alias contract_608 := ContribContraction.contract
 
+/-- Witness (Stage 1091): `a_posteriori` applied by name to the halving map
+`T x = x / 2` on `ℝ` with contraction factor `K = 1 / 2`, fixed point `0` and
+starting point `2`; every hypothesis is checked at these parameters. -/
+theorem witness_a_posteriori :
+    (1 / 2 : ℝ) < 1 ∧
+    (∀ x y : ℝ, dist ((fun x : ℝ => x / 2) x) ((fun x : ℝ => x / 2) y) ≤
+      (1 / 2) * dist x y) ∧
+    (fun x : ℝ => x / 2) 0 = 0 ∧
+    dist (2 : ℝ) 0 ≤ dist (2 : ℝ) ((fun x : ℝ => x / 2) 2) / (1 - 1 / 2) := by
+  have hT : ∀ x y : ℝ, dist ((fun x : ℝ => x / 2) x) ((fun x : ℝ => x / 2) y) ≤
+      (1 / 2) * dist x y := by
+    intro x y
+    show dist (x / 2) (y / 2) ≤ (1 / 2) * dist x y
+    rw [Real.dist_eq, Real.dist_eq, show x / 2 - y / 2 = (x - y) / 2 by ring, abs_div,
+      abs_of_pos (by norm_num : (0 : ℝ) < 2)]
+    exact le_of_eq (by ring)
+  exact ⟨by norm_num, hT, by norm_num, a_posteriori (by norm_num) hT (by norm_num) 2⟩
+
+/-- NEGATIVE (Stage 1091): dropping the single named hypothesis `hxs`
+(`T xs = xs`) in the same halving model breaks `a_posteriori`: with the same
+`K = 1 / 2` and contraction, taking the non-fixed point `xs = 2` and `x = 0`
+would give `dist 0 2 ≤ dist 0 (T 0) / (1 - 1 / 2) = 0`, which fails. -/
+theorem a_posteriori_NEGATIVE :
+    (1 / 2 : ℝ) < 1 ∧
+    (∀ x y : ℝ, dist ((fun x : ℝ => x / 2) x) ((fun x : ℝ => x / 2) y) ≤
+      (1 / 2) * dist x y) ∧
+    ¬ (fun x : ℝ => x / 2) 2 = 2 ∧
+    ¬ dist (0 : ℝ) 2 ≤ dist (0 : ℝ) ((fun x : ℝ => x / 2) 0) / (1 - 1 / 2) := by
+  have hT : ∀ x y : ℝ, dist ((fun x : ℝ => x / 2) x) ((fun x : ℝ => x / 2) y) ≤
+      (1 / 2) * dist x y := by
+    intro x y
+    show dist (x / 2) (y / 2) ≤ (1 / 2) * dist x y
+    rw [Real.dist_eq, Real.dist_eq, show x / 2 - y / 2 = (x - y) / 2 by ring, abs_div,
+      abs_of_pos (by norm_num : (0 : ℝ) < 2)]
+    exact le_of_eq (by ring)
+  exact ⟨by norm_num, hT, by norm_num, by norm_num [Real.dist_eq]⟩
+
 end ErrorBounds
 
 #print axioms ErrorBounds.a_posteriori
 #print axioms ErrorBounds.a_priori
 #print axioms ErrorBounds.steps_suffice
+#print axioms ErrorBounds.witness_a_posteriori
+#print axioms ErrorBounds.a_posteriori_NEGATIVE

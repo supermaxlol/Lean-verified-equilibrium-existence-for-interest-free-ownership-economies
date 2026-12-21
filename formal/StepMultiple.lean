@@ -16,7 +16,7 @@ Only `c/a` enters the household problem, so the same holds with a fixed lump sum
      `A ∈ (0, γ y/(1+γ))` is a step and distinct steps carry distinct return rates: neither the step nor the
      equilibrium rate is unique.
 So the monotone ratio cannot simply be dropped: uniqueness needs some such condition.
-Status: draft. -/
+Status: PROVED (NEGATIVE result). -/
 noncomputable section
 open Set
 
@@ -88,6 +88,40 @@ theorem rates_continuum {γ y : ℝ} (hγ : 0 < γ) :
     have := hA.2; rw [lt_div_iff₀ h1] at this; linarith
   exact opt_rate (α := fun B => 1 + B) hγ (by linarith [hA.1]) hA.1 hAy
 
+
+/-- Witness: `γ = 1`, income `y = 2`. `continuum` applied by name
+gives that every anticipated aggregate `A ∈ Ioo 0 1` is a step
+(saving `A` optimal, aggregate saved `A`, lump-sum ratio not
+monotone), showing its hypothesis `hγ : 0 < γ` is satisfiable in
+a model with a nonempty interval of steps. -/
+theorem continuum_witness :
+    ∀ A ∈ Set.Ioo (0 : ℝ) (1 * 2 / (1 + 1)),
+      Opt 1 (fun _ : Unit => (1 : ℝ)) (fun (_ : ℝ) (_ : Unit) => (1 : ℝ))
+          (c 1 2) 2 A A ∧
+        ∑ _h : Unit, A = A ∧ ¬ Monotone fun B : ℝ => c 1 2 B () / 1 :=
+  continuum (γ := (1 : ℝ)) (y := (2 : ℝ)) (by norm_num)
+
+/-- NEGATIVE: the same income `y = 2` with `γ = -2`, dropping the
+named hypothesis `hγ : 0 < γ` of `continuum`. The interval is
+`Ioo 0 4`, so `A = 1` lies in it, but the lump sum
+`c (-2) 2 B () = B - 4` is monotone in `B`; hence the
+`¬ Monotone` component of the conclusion, and so the conclusion
+itself, fails. -/
+theorem continuum_without_gamma_pos_NEGATIVE :
+    ¬ (0 : ℝ) < -2 ∧ Monotone (fun B : ℝ => c (-2) 2 B () / 1) ∧
+    ¬ ∀ A ∈ Set.Ioo (0 : ℝ) ((-2) * 2 / (1 + -2)),
+      Opt (-2) (fun _ : Unit => (1 : ℝ)) (fun (_ : ℝ) (_ : Unit) => (1 : ℝ))
+          (c (-2) 2) 2 A A ∧
+        ∑ _h : Unit, A = A ∧ ¬ Monotone fun B : ℝ => c (-2) 2 B () / 1 := by
+  have hmono : Monotone (fun B : ℝ => c (-2) 2 B () / 1) := by
+    intro a b hab
+    simp only [c, div_one]
+    linarith
+  refine ⟨by norm_num, hmono, ?_⟩
+  intro h
+  have h1 := (h 1 ⟨by norm_num, by norm_num⟩).2.2
+  exact h1 hmono
+
 end StepMultiple
 
 end
@@ -96,3 +130,5 @@ end
 #print axioms StepMultiple.continuum
 #print axioms StepMultiple.opt_rate
 #print axioms StepMultiple.rates_continuum
+#print axioms StepMultiple.continuum_witness
+#print axioms StepMultiple.continuum_without_gamma_pos_NEGATIVE

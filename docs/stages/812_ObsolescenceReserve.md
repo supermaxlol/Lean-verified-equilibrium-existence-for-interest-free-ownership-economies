@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/ObsolescenceReserve.lean`](../../formal/ObsolescenceReserve.lean) (9 theorems; imports Mathlib only). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 9 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
+File: [`formal/ObsolescenceReserve.lean`](../../formal/ObsolescenceReserve.lean) (11 theorems; imports Mathlib only). Status: **compiled** for the pre-backfill release version only (fresh build of the release in CI: 0 errors, 0 warnings, 9 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx); the backfill declarations below were not compiled in this round and their axiom-audit output is not in evidence.
 
 ## Setting
 
@@ -31,3 +31,7 @@ A productive asset of value `K t` yields cash `y K t` per period, with `y > 0`. 
 
 - Yield per unit of value is taken as constant. If compute prices fall, `y` falls and `r*` rises with it.
 - Obsolescence is given as a bound, not as a distribution.
+
+## Backfill
+
+`obsolescence_reserve_witness` applies `own_floor` by name at `y = 1`, `r = 1 / 2`, `δb = 1 / 2`, `K0 = 10`, `t = 2`, and `debt_exhausts` by name in the same parameters with debt service `D = 6`. `own_floor_without_retention_cover_NEGATIVE` drops the named hypothesis `hr : δb ≤ r * y` of `own_floor` in the same model (`y = 1`, `r = 0`, `δb = 1 / 2`, `K0 = 10`, `t = 1`). Qualified `#print axioms` lines for both are in the source; they were not compiled in this round and audit output is not in evidence. Label check: the formal header carries no explicit PROVED/PARTIAL label, so the note's Status: PROVED has no header label to align to — mismatch flagged, label retained for the proved headlines.

@@ -74,9 +74,32 @@ theorem quadratic_truthful_composition_witness :
   rw [hupd]
   exact hpay a b
 
-/-- NEGATIVE for `slash_truthful`: dropping the named hypothesis `h` (`b ≤ c * S`) in the
-same model breaks deterrence: at `b = 5`, `c = S = 1`, `5 - 1 * 1 ≤ 0` is false. -/
-theorem slash_truthful_NEGATIVE : ¬ (5 : ℝ) - 1 * 1 ≤ 0 := by norm_num
+/-- NEGATIVE for `slash_truthful`: with the named hypothesis `h` (`b ≤ c * S`) dropped, the
+conclusion does not hold for all bribes, challenge rates and stakes: at `b = 5`, `c = S = 1`
+the bribe exceeds the expected slash and deterrence fails. -/
+theorem slash_truthful_NEGATIVE : ¬ ∀ b c S : ℝ, b - c * S ≤ 0 := by
+  intro h
+  have h5 := h 5 1 1
+  norm_num at h5
+
+/-- NEGATIVE for the stage composition `quadratic_truthful_composition`: dropping its named
+hypothesis `hk2` (`2 ≤ k`), with `hRS` and `hkn` still holding, the composed conclusion fails.
+At threshold `k = 1`, `R = 2`, `S = 1`, `g = 5`, truth no, three attesters, the score leg
+still holds at `p = 1/2`, `q = 1/4` but the payment leg fails: Stage 541's own NEGATIVE
+`StakeSlash.truthful_equilibrium_NEGATIVE` (attester `0` gains by deviating), reused here. -/
+theorem quadratic_truthful_composition_NEGATIVE_dropping_hk2 :
+    (-(1 : ℝ) ≤ 2) ∧ ¬ 2 ≤ 1 ∧ 1 + 1 ≤ Fintype.card (Fin 3) ∧
+      ¬ (score (1 / 2) (1 / 4) ≤ score (1 / 2) (1 / 2) ∧ ∀ (a : Fin 3) b,
+        StakeSlash.pay 2 1 5 1 (Function.update (fun _ : Fin 3 => false) a b) a
+          ≤ StakeSlash.pay 2 1 5 1 (fun _ : Fin 3 => false) a) := by
+  refine ⟨by norm_num, by norm_num, by simp, ?_⟩
+  rintro ⟨-, hpay⟩
+  have h0 := hpay 0 true
+  have hacc1 : StakeSlash.acc 1 (Function.update (fun _ : Fin 3 => false) 0 true) = true := by
+    decide
+  have hacc0 : StakeSlash.acc 1 (fun _ : Fin 3 => false) = false := by decide
+  simp [StakeSlash.pay, hacc1, hacc0] at h0
+  norm_num at h0
 
 end TruthfulReporting
 
@@ -89,3 +112,4 @@ end TruthfulReporting
 #print axioms TruthfulReporting.quadratic_truthful_composition
 #print axioms TruthfulReporting.quadratic_truthful_composition_witness
 #print axioms TruthfulReporting.slash_truthful_NEGATIVE
+#print axioms TruthfulReporting.quadratic_truthful_composition_NEGATIVE_dropping_hk2

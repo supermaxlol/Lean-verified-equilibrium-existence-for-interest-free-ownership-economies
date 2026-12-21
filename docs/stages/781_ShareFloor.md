@@ -34,3 +34,22 @@ some τ0 > 0. With no bound on the rate, pooling may do nothing. Here founders' 
   portfolio return, and nothing here bounds that return below by one. This case stays **OPEN**; no counterexample
   is built.
 - The bound `θm` is needed. With very elastic supply, price sits close to cost and surplus is close to zero.
+
+## Witness / NEGATIVE backfill (check-first, this round)
+
+No concrete witness/NEGATIVE pair was present in
+`formal/ShareFloor.lean`; added `ShareFloor.after_ge_own_witness`
+(two households with resources `![2, 6]`, `τ = 1/2`: household `0`
+keeps `3 ≥ 1 = 2/2`, by `after_ge_own` applied by name) and
+`ShareFloor.after_ge_own_without_nonneg_rate_NEGATIVE` (same
+households with `τ = -1`, dropping the named hypothesis
+`hτ0 : 0 ≤ τ`; household `0`'s resources after pooling are then
+`0 < 1`, so the conclusion fails), each with a qualified
+`#print axioms`. **Label mismatch flagged:** this note said PARTIAL
+while the module header said `Status: draft.`; the header has been
+aligned to `Status: PARTIAL.` so header and note agree (the
+zero-surplus-share case above stays OPEN). Honest status of this
+round: the additions are **not compiled** (no local compile run) and
+the new axiom audits are **not in evidence** until a compile/CI
+verdict covers them; the compiled/audit evidence above is for the
+pre-existing declarations.

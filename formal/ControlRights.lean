@@ -63,6 +63,35 @@ by `4`. -/
 theorem aligned_iff_NEGATIVE : ¬ (0 < gain 0 4 0 ↔ (0 : ℝ) < 4) := by
   norm_num [gain]
 
+/-- Composition (fix-brief alias round, PARTIAL integration): `aligned_iff` composed
+with Stage 496's `no_stake_no_vote` (`no_stake_496`), applied in the proof, not merely
+cited. `share_vote_496` and `majority_496` remain aliases not used in proofs. -/
+theorem aligned_no_stake_composition {s dV : ℝ} (hs : 0 < s)
+    {Sx : Type*} [Fintype Sx] (p D A B : Sx → ℝ) (a b : ℝ) :
+    (0 < gain s dV 0 ↔ 0 < dV) ∧
+      OwnerControl.value p D A B 0 a = OwnerControl.value p D A B 0 b :=
+  ⟨aligned_iff hs, no_stake_496 p D A B a b⟩
+
+/-- Witness for `aligned_no_stake_composition` at cash-flow share `1 / 2`, value
+change `4`, one state with all payoffs `1`, votes `0` and `1`; the hypothesis is
+checked and the composition applied. -/
+theorem aligned_no_stake_composition_witness :
+    (0 : ℝ) < 1 / 2 ∧ (0 < gain (1 / 2) 4 0 ↔ (0 : ℝ) < 4) ∧
+      OwnerControl.value (fun _ : Fin 1 => (1 : ℝ)) (fun _ => 1) (fun _ => 1)
+          (fun _ => 1) 0 0 =
+        OwnerControl.value (fun _ : Fin 1 => (1 : ℝ)) (fun _ => 1) (fun _ => 1)
+          (fun _ => 1) 0 1 := by
+  refine ⟨by norm_num, ?_⟩
+  exact aligned_no_stake_composition (by norm_num) (fun _ => 1) (fun _ => 1)
+    (fun _ => 1) (fun _ => 1) 0 1
+
+/-- NEGATIVE for `aligned_no_stake_composition`: dropping the named hypothesis `hs`
+(`0 < s`) breaks `aligned_iff`: at `s = 0` the gain is `0` although value rises by
+`4`. -/
+theorem aligned_no_stake_composition_NEGATIVE :
+    ¬ (0 < gain 0 4 0 ↔ (0 : ℝ) < 4) := by
+  norm_num [gain]
+
 end ControlRights
 
 #print axioms ControlRights.aligned_iff
@@ -71,3 +100,6 @@ end ControlRights
 #print axioms ControlRights.no_stake_follows_benefit
 #print axioms ControlRights.witness_aligned_iff
 #print axioms ControlRights.aligned_iff_NEGATIVE
+#print axioms ControlRights.aligned_no_stake_composition
+#print axioms ControlRights.aligned_no_stake_composition_witness
+#print axioms ControlRights.aligned_no_stake_composition_NEGATIVE

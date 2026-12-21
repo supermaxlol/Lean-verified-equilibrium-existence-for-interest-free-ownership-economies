@@ -322,6 +322,51 @@ theorem step_exists {Hh : Type*} [Fintype Hh] {σ : Hh → ℝ → ℝ} {Y : ℝ
     ∃ A ∈ Icc (0 : ℝ) Y, ∑ h, σ h A = A :=
   ForeseenSurplus.cycle_fixed hY hσ hσ0 hσY
 
+/-! ## Concrete witness and NEGATIVE for `step_exists`
+
+One household (`Fin 1`) with bound `Y = 1`. The witness takes the
+saving rule `σ A = 1 - A`, continuous and nonnegative on `Icc 0 1`
+with total at most `Y`, and applies `step_exists` by name. The
+NEGATIVE keeps the same household and bound, with `hY`, `hσ` and
+`hσ0` retained, but takes `σ A = 2`, dropping the named hypothesis
+`hσY`; no `A ∈ Icc 0 1` then equals total saving `2`. This
+instantiates leg (iii) only: the continuity of optimal saving in
+`A` remains a hypothesis of the stage, not derived here. -/
+
+/-- Non-vacuity witness for `step_exists` on the model above. -/
+theorem step_exists_witness :
+    ∃ A ∈ Icc (0 : ℝ) 1, (∑ _h : Fin 1, (1 - A)) = A := by
+  exact step_exists (σ := fun _ : Fin 1 => fun A : ℝ => 1 - A) (Y := 1)
+    (by norm_num)
+    (fun _ => continuousOn_const.sub continuousOn_id)
+    (fun _ A hA => by
+      show 0 ≤ 1 - A
+      linarith [hA.2])
+    (fun A hA => by
+      simp only [Fin.sum_univ_one]
+      linarith [hA.1])
+
+/-- NEGATIVE for `step_exists`: same model as the witness except
+`σ A = 2`, with `hY`, `hσ` and `hσ0` retained but the named
+hypothesis `hσY` dropped; no anticipated aggregate is realised. -/
+theorem step_exists_hσY_drop_NEGATIVE :
+    0 ≤ (1 : ℝ) ∧
+      (∀ h : Fin 1, ContinuousOn
+        ((fun _ : Fin 1 => fun _ : ℝ => (2 : ℝ)) h) (Icc 0 1)) ∧
+      (∀ h : Fin 1, ∀ A ∈ Icc (0 : ℝ) 1,
+        0 ≤ (fun _ : Fin 1 => fun _ : ℝ => (2 : ℝ)) h A) ∧
+      ¬ (∀ A ∈ Icc (0 : ℝ) 1, (∑ _h : Fin 1, (2 : ℝ)) ≤ 1) ∧
+      ¬ ∃ A ∈ Icc (0 : ℝ) 1, (∑ _h : Fin 1, (2 : ℝ)) = A := by
+  refine ⟨by norm_num, fun _ => continuousOn_const,
+    fun _ _ _ => by norm_num, ?_, ?_⟩
+  · intro hσY
+    have h := hσY 0 ⟨le_rfl, zero_le_one⟩
+    simp only [Fin.sum_univ_one] at h
+    norm_num at h
+  · rintro ⟨A, hA, hfix⟩
+    simp only [Fin.sum_univ_one] at hfix
+    linarith [hA.2]
+
 end ForeseenTransfers
 
 end
@@ -329,3 +374,5 @@ end
 #print axioms ForeseenTransfers.L_concave
 #print axioms ForeseenTransfers.opt_exists
 #print axioms ForeseenTransfers.saving_unique
+#print axioms ForeseenTransfers.step_exists_witness
+#print axioms ForeseenTransfers.step_exists_hσY_drop_NEGATIVE

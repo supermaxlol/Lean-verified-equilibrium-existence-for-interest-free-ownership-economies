@@ -20,3 +20,10 @@ profile (maximum theorem plus uniqueness of the planner's wealth profile; 729's 
 Side note (on paper, not checked): a direct Eisenberg–Gale potential does not exist in general here, because
 the household's first-order field `S·∇V/(u·∇V)` is a gradient only if `u·∇V` is a function of `V`, which holds with
 one state or `y = 0` but not generically. That is why the fixed-point route is used.
+
+## Witness / NEGATIVE backfill (check-first)
+
+Label: PARTIAL, as in this note (the file header defers to the note for the label; no mismatch, no label change).
+`weights_exist_witness` applies `weights_exist` by name to one household (`Unit`), `S = 1`, `phimin = 1/2`, constant share `Φ = 1/2`: a weight profile in the box satisfies `w h * (1/2) = 1` for every household, hence `w () = 2`.
+`weight_exists_without_continuity_NEGATIVE` drops the named hypothesis `hc : ContinuousOn Φ (Icc S (S / phimin))` in `weight_exists`, with `S = 1`, `phimin = 1/2` and discontinuous `Φ w = if w ≤ 1 then 1/2 else 1` (bounds `phimin ≤ Φ w ≤ 1` retained); no `w ∈ Icc 1 2` satisfies `w * Φ w = 1`.
+Added this round; not compiled yet and no axiom-audit output for these new declarations is in evidence yet (the qualified `#print axioms` audits for both are in the file, their output is not yet in evidence).

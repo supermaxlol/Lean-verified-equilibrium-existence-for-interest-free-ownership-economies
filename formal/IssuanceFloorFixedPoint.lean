@@ -832,4 +832,211 @@ theorem floor_fixed_point_regressions
 
 #print axioms IssuanceFloorFixedPoint.floor_fixed_point_regressions
 
+/-- **Non-vacuity witness applying the headline by name.** The
+Fin 3 model of `governance_witness_fin3`:
+`β = ![5/6, 1/2, 1/2]`, `γ = 36/19`, `lo = 0`,
+`ss = ![2/5, 3/10, 3/10]`. Uniqueness of the grant split is
+Stage 992 `ManySaverInvariant.exists_unique_fixed`; the
+existence and uniqueness conclusions are those of
+`governance_fixed_point_iff` itself, applied at these numbers,
+with the vote inequality `2/5 < 3/5` exported. -/
+theorem governance_fixed_point_headline_witness :
+    (∃ x : Fin 3 → ℝ, VotedOwnership.Simplex x ∧
+      (∀ i, 0 < x i) ∧
+      ConstrainedShares.stepK (36 / 19 : ℝ)
+        (VotedOwnership.votedRule 0 x x) ![5 / 6, 1 / 2, 1 / 2] x
+        = x) ∧
+    (∀ x : Fin 3 → ℝ, VotedOwnership.Simplex x →
+      (∀ i, 0 < x i) →
+      ConstrainedShares.stepK (36 / 19 : ℝ)
+        (VotedOwnership.votedRule 0 x x) ![5 / 6, 1 / 2, 1 / 2] x
+        = x →
+      x = ![2 / 5, 3 / 10, 3 / 10]) ∧
+    VotedOwnership.above ![2 / 5, 3 / 10, 3 / 10]
+        ![2 / 5, 3 / 10, 3 / 10]
+      < VotedOwnership.below ![2 / 5, 3 / 10, 3 / 10]
+        ![2 / 5, 3 / 10, 3 / 10] := by
+  have hw := governance_witness_fin3
+  have hβ : ∀ i : Fin 3, 0 < (![5 / 6, 1 / 2, 1 / 2] : Fin 3 → ℝ) i := by
+    intro i
+    fin_cases i
+    · norm_num
+    · norm_num
+    · norm_num
+  have huniq : ∀ x : Fin 3 → ℝ, VotedOwnership.Simplex x →
+      ConstrainedShares.stepK (36 / 19 : ℝ) 0 ![5 / 6, 1 / 2, 1 / 2] x
+        = x →
+      x = ![2 / 5, 3 / 10, 3 / 10] := by
+    intro x hx hfx
+    obtain ⟨ss', ⟨-, -⟩, hu⟩ :=
+      ManySaverInvariant.exists_unique_fixed (36 / 19 : ℝ) 0
+        ![5 / 6, 1 / 2, 1 / 2] (by norm_num) (by norm_num)
+        (by norm_num) hβ
+    exact (hu x ⟨hx, hfx⟩).trans (hu _ ⟨hw.1, hw.2.2.1⟩).symm
+  have hhead := governance_fixed_point_iff (36 / 19 : ℝ) 0
+    ![5 / 6, 1 / 2, 1 / 2] ![2 / 5, 3 / 10, 3 / 10] (by norm_num)
+    (by norm_num) (by norm_num) hβ ⟨0, 1, by norm_num⟩ hw.1
+    hw.2.2.1 huniq
+  have hvote : VotedOwnership.above ![2 / 5, 3 / 10, 3 / 10]
+        ![2 / 5, 3 / 10, 3 / 10]
+      < VotedOwnership.below ![2 / 5, 3 / 10, 3 / 10]
+        ![2 / 5, 3 / 10, 3 / 10] := by
+    rw [hw.2.2.2.1, hw.2.2.2.2.1]
+    norm_num
+  exact ⟨hhead.1.2 hvote, hhead.2, hvote⟩
+
+#print axioms
+  IssuanceFloorFixedPoint.governance_fixed_point_headline_witness
+
+/-- **NEGATIVE: `huneq` in `governance_fixed_point_iff` cannot
+be dropped.** Same Fin 3 model, same `γ = 36/19` and `lo = 0`,
+with patience equalised to `β = ![1/2, 1/2, 1/2]` and grant
+split `ss = ![1/3, 1/3, 1/3]`. Every other named hypothesis
+holds: `hγ`, `hlo0`, `hlo1`, `hβ`, `hss`, `hfix` and `huniq`
+are all exported. Only
+`huneq : ∃ i j, β i ≠ β j` fails. The conclusion fails with
+it: `above ss ss = below ss ss = 0`, so the vote inequality is
+false, yet `ss` itself is an interior endogenous-rule steady
+state (the vote selects rule `1` and equal patience freezes
+the uniform split), so the headline iff is false here. -/
+theorem governance_fixed_point_huneq_drop_NEGATIVE :
+    (0 : ℝ) < 36 / 19 ∧ (0 : ℝ) ≤ 0 ∧ (0 : ℝ) < 1 ∧
+    (∀ i : Fin 3, 0 < (![1 / 2, 1 / 2, 1 / 2] : Fin 3 → ℝ) i) ∧
+    (∀ i j : Fin 3, (![1 / 2, 1 / 2, 1 / 2] : Fin 3 → ℝ) i
+      = (![1 / 2, 1 / 2, 1 / 2] : Fin 3 → ℝ) j) ∧
+    VotedOwnership.Simplex (![1 / 3, 1 / 3, 1 / 3] : Fin 3 → ℝ) ∧
+    ConstrainedShares.stepK (36 / 19 : ℝ) 0 ![1 / 2, 1 / 2, 1 / 2]
+        ![1 / 3, 1 / 3, 1 / 3]
+      = ![1 / 3, 1 / 3, 1 / 3] ∧
+    (∀ x : Fin 3 → ℝ, VotedOwnership.Simplex x →
+      ConstrainedShares.stepK (36 / 19 : ℝ) 0 ![1 / 2, 1 / 2, 1 / 2] x
+        = x →
+      x = ![1 / 3, 1 / 3, 1 / 3]) ∧
+    ¬ (((∃ x : Fin 3 → ℝ, VotedOwnership.Simplex x ∧
+        (∀ i, 0 < x i) ∧
+        ConstrainedShares.stepK (36 / 19 : ℝ)
+          (VotedOwnership.votedRule 0 x x) ![1 / 2, 1 / 2, 1 / 2] x
+          = x) ↔
+      VotedOwnership.above ![1 / 3, 1 / 3, 1 / 3]
+          ![1 / 3, 1 / 3, 1 / 3]
+        < VotedOwnership.below ![1 / 3, 1 / 3, 1 / 3]
+          ![1 / 3, 1 / 3, 1 / 3]) ∧
+    ∀ x : Fin 3 → ℝ, VotedOwnership.Simplex x → (∀ i, 0 < x i) →
+      ConstrainedShares.stepK (36 / 19 : ℝ)
+        (VotedOwnership.votedRule 0 x x) ![1 / 2, 1 / 2, 1 / 2] x
+        = x →
+      x = ![1 / 3, 1 / 3, 1 / 3]) := by
+  have hcard : (Fintype.card (Fin 3) : ℝ) = 3 := by norm_num
+  have hβ : ∀ i : Fin 3, 0 < (![1 / 2, 1 / 2, 1 / 2] : Fin 3 → ℝ) i := by
+    intro i
+    fin_cases i
+    · norm_num
+    · norm_num
+    · norm_num
+  have hβeq : ∀ i j : Fin 3,
+      (![1 / 2, 1 / 2, 1 / 2] : Fin 3 → ℝ) i
+        = (![1 / 2, 1 / 2, 1 / 2] : Fin 3 → ℝ) j := by
+    have hentry : ∀ k : Fin 3,
+        (![1 / 2, 1 / 2, 1 / 2] : Fin 3 → ℝ) k = 1 / 2 := by
+      intro k
+      fin_cases k
+      · norm_num
+      · norm_num
+      · norm_num
+    intro i j
+    rw [hentry i, hentry j]
+  have hss : VotedOwnership.Simplex
+      (![1 / 3, 1 / 3, 1 / 3] : Fin 3 → ℝ) := by
+    refine ⟨fun i => ?_, by norm_num [Fin.sum_univ_three]⟩
+    fin_cases i
+    · norm_num
+    · norm_num
+    · norm_num
+  have hpos : ∀ i : Fin 3, 0 < (![1 / 3, 1 / 3, 1 / 3] : Fin 3 → ℝ) i := by
+    intro i
+    fin_cases i
+    · norm_num
+    · norm_num
+    · norm_num
+  have hfix : ConstrainedShares.stepK (36 / 19 : ℝ) 0
+        ![1 / 2, 1 / 2, 1 / 2] ![1 / 3, 1 / 3, 1 / 3]
+      = ![1 / 3, 1 / 3, 1 / 3] := by
+    funext i
+    fin_cases i
+    · norm_num [ConstrainedShares.stepK, ConstrainedShares.saveStep,
+        VotedOwnership.issue, Fin.sum_univ_three, hcard]
+    · norm_num [ConstrainedShares.stepK, ConstrainedShares.saveStep,
+        VotedOwnership.issue, Fin.sum_univ_three, hcard]
+    · norm_num [ConstrainedShares.stepK, ConstrainedShares.saveStep,
+        VotedOwnership.issue, Fin.sum_univ_three, hcard]
+  have huniq : ∀ x : Fin 3 → ℝ, VotedOwnership.Simplex x →
+      ConstrainedShares.stepK (36 / 19 : ℝ) 0 ![1 / 2, 1 / 2, 1 / 2] x
+        = x →
+      x = ![1 / 3, 1 / 3, 1 / 3] := by
+    intro x hx hfx
+    obtain ⟨ss', ⟨-, -⟩, hu⟩ :=
+      ManySaverInvariant.exists_unique_fixed (36 / 19 : ℝ) 0
+        ![1 / 2, 1 / 2, 1 / 2] (by norm_num) (by norm_num)
+        (by norm_num) hβ
+    exact (hu x ⟨hx, hfx⟩).trans (hu _ ⟨hss, hfix⟩).symm
+  have habove : VotedOwnership.above ![1 / 3, 1 / 3, 1 / 3]
+      ![1 / 3, 1 / 3, 1 / 3] = 0 := by
+    unfold VotedOwnership.above
+    have hempty : Finset.univ.filter (fun h =>
+        1 / (Fintype.card (Fin 3) : ℝ) < (![1 / 3, 1 / 3, 1 / 3] : Fin 3 → ℝ) h)
+        = ∅ :=
+      Finset.filter_false_of_mem (fun i _ => by
+        have hentry : (![1 / 3, 1 / 3, 1 / 3] : Fin 3 → ℝ) i = 1 / 3 := by
+          fin_cases i
+          · norm_num
+          · norm_num
+          · norm_num
+        rw [hentry, hcard]
+        norm_num)
+    rw [hempty]
+    simp
+  have hbelow : VotedOwnership.below ![1 / 3, 1 / 3, 1 / 3]
+      ![1 / 3, 1 / 3, 1 / 3] = 0 := by
+    unfold VotedOwnership.below
+    have hempty : Finset.univ.filter (fun h =>
+        (![1 / 3, 1 / 3, 1 / 3] : Fin 3 → ℝ) h < 1 / (Fintype.card (Fin 3) : ℝ))
+        = ∅ :=
+      Finset.filter_false_of_mem (fun i _ => by
+        have hentry : (![1 / 3, 1 / 3, 1 / 3] : Fin 3 → ℝ) i = 1 / 3 := by
+          fin_cases i
+          · norm_num
+          · norm_num
+          · norm_num
+        rw [hentry, hcard]
+        norm_num)
+    rw [hempty]
+    simp
+  have hvoted : ConstrainedShares.stepK (36 / 19 : ℝ)
+        (VotedOwnership.votedRule 0 ![1 / 3, 1 / 3, 1 / 3]
+          ![1 / 3, 1 / 3, 1 / 3])
+        ![1 / 2, 1 / 2, 1 / 2] ![1 / 3, 1 / 3, 1 / 3]
+      = ![1 / 3, 1 / 3, 1 / 3] := by
+    have hrule : VotedOwnership.votedRule 0 ![1 / 3, 1 / 3, 1 / 3]
+        ![1 / 3, 1 / 3, 1 / 3] = 1 := by
+      unfold VotedOwnership.votedRule
+      rw [ite_eq_right (by rw [habove, hbelow]; norm_num)]
+    rw [hrule]
+    funext i
+    fin_cases i
+    · norm_num [ConstrainedShares.stepK, ConstrainedShares.saveStep,
+        VotedOwnership.issue, Fin.sum_univ_three, hcard]
+    · norm_num [ConstrainedShares.stepK, ConstrainedShares.saveStep,
+        VotedOwnership.issue, Fin.sum_univ_three, hcard]
+    · norm_num [ConstrainedShares.stepK, ConstrainedShares.saveStep,
+        VotedOwnership.issue, Fin.sum_univ_three, hcard]
+  refine ⟨by norm_num, le_refl 0, by norm_num, hβ, hβeq, hss, hfix,
+    huniq, ?_⟩
+  intro hcon
+  have hvote := hcon.1.1 ⟨![1 / 3, 1 / 3, 1 / 3], hss, hpos, hvoted⟩
+  rw [habove, hbelow] at hvote
+  norm_num at hvote
+
+#print axioms
+  IssuanceFloorFixedPoint.governance_fixed_point_huneq_drop_NEGATIVE
+
 end IssuanceFloorFixedPoint

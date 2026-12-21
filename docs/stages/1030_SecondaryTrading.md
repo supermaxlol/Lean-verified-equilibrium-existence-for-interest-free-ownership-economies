@@ -1,6 +1,6 @@
 # Stage 1030: SecondaryTrading (secondary trading from household choice)
 
-File: [`formal/SecondaryTrading.lean`](../../formal/SecondaryTrading.lean) (19 audited declarations; imports Mathlib, `NoArbitrageIssue`, `VotedPricedIssuance`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/SecondaryTrading.lean`](../../formal/SecondaryTrading.lean) (21 audited declarations; imports Mathlib, `NoArbitrageIssue`, `VotedPricedIssuance`). Label: **PROVED**, aligned with the formal header. The witness/NEGATIVE backfill below is not compiled in this round and has no CI verdict in evidence.
 
 Stage 884 left open a price that also clears a secondary market in existing units. Stage 887
 derived the issue price from price-taking bidders. This stage derives the secondary price of
@@ -49,6 +49,15 @@ and no feasible trade gives more wealth.
   value move none either. The whole sequence is value-neutral for every household.
 
 Status: **PROVED** for the claims above.
+
+**Backfill witness and NEGATIVE** (not compiled, no CI verdict in evidence).
+
+* `witness_clearing_iff`: `clearing_iff` applied by name at `v = p = 2`, two households each
+  with cash `1` and units `1`.
+* `clearing_iff_NEGATIVE_dropping_hM`: same two households with units `1` but cash `0`, at
+  `v = 2`, `p = 1`, dropping the named hypothesis `hM` (`0 < ∑ i, m i`) while keeping `hp`,
+  `hm`, `hs`, `hS`; the zero profile clears (`below_unique`) while `p ≠ v`, so the
+  equivalence fails.
 
 ## Not claimed
 

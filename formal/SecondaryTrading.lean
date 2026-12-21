@@ -253,6 +253,35 @@ theorem fair_issue_then_trade [Nonempty I] (γ V0 : ℝ) (s b : I → ℝ) (hγ 
   rw [PricedVote.fair_sale_neutral γ V0 s b hγ hb hfair h, fair_no_gain]
   ring
 
+/-- Concrete witness applying `clearing_iff` by name at value and price
+`v = p = 2`, two households (`Fin 2`) each with cash `1` and units `1`:
+a clearing profile exists exactly at `p = v`. -/
+theorem witness_clearing_iff :
+    (∃ z : Fin 2 → ℝ, Clears 2 2 (fun _ : Fin 2 => (1 : ℝ))
+      (fun _ : Fin 2 => (1 : ℝ)) z) ↔ (2 : ℝ) = 2 :=
+  clearing_iff 2 2 (fun _ : Fin 2 => (1 : ℝ)) (fun _ : Fin 2 => (1 : ℝ))
+    (by norm_num) (fun _ : Fin 2 => by norm_num) (fun _ : Fin 2 => by norm_num)
+    (by norm_num [Fin.sum_univ_two]) (by norm_num [Fin.sum_univ_two])
+
+/-- NEGATIVE for `clearing_iff`, dropping the single named hypothesis
+`hM` (`0 < ∑ i, m i`): the same two households with units `1` each but
+cash `0`, at value `v = 2` and price `p = 1`, still satisfy `hp`, `hm`,
+`hs` and `hS`, yet the zero trade profile clears (each household's
+unique optimum below value is to spend its cash, `0 / 1 = 0`, by
+`below_unique`) while `p ≠ v`, so the equivalence fails. -/
+theorem clearing_iff_NEGATIVE_dropping_hM :
+    ¬ ((∃ z : Fin 2 → ℝ, Clears 2 1 (fun _ : Fin 2 => (0 : ℝ))
+      (fun _ : Fin 2 => (1 : ℝ)) z) ↔ (1 : ℝ) = 2) := by
+  intro hiff
+  have hex : ∃ z : Fin 2 → ℝ, Clears 2 1 (fun _ : Fin 2 => (0 : ℝ))
+      (fun _ : Fin 2 => (1 : ℝ)) z :=
+    ⟨fun _ : Fin 2 => (0 : ℝ),
+      fun i : Fin 2 => (below_unique 2 1 0 1 0 (by norm_num) (by norm_num)
+        (by norm_num) (by norm_num)).2 (by norm_num),
+      by simp⟩
+  have h12 : (1 : ℝ) = 2 := hiff.1 hex
+  norm_num at h12
+
 end SecondaryTrading
 
 end
@@ -276,3 +305,5 @@ end
 #print axioms SecondaryTrading.round_trip
 #print axioms SecondaryTrading.issue_dominated
 #print axioms SecondaryTrading.fair_issue_then_trade
+#print axioms SecondaryTrading.witness_clearing_iff
+#print axioms SecondaryTrading.clearing_iff_NEGATIVE_dropping_hM

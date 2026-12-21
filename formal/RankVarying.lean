@@ -58,6 +58,42 @@ theorem jointPathV_tie [Nonempty I] (γ : ℝ) (lam : ℕ → ℝ) (β s0 : I �
   le_antisymm (jointPathV_rank γ lam β s0 hγ hl0 hl1 hβ hs0 hb.le h0.le t)
     (jointPathV_rank γ lam β s0 hγ hl0 hl1 hβ hs0 hb.ge h0.ge t)
 
+
+/-- Concrete witness for `jointPathV_strict`, applied by name at two
+households (`Fin 2`), `γ = 1`, constant rule `lam = 1`, patience
+`1 / 2` against `1`, and initial shares `2 / 5` against `3 / 5`: the
+poorer, less patient household `0` stays strictly poorer at every
+date. -/
+theorem jointPathV_strict_witness : ∀ t : ℕ,
+    jointPathV 1 (fun _ : ℕ => (1 : ℝ)) ![1 / 2, 1] ![2 / 5, 3 / 5] t 0
+      < jointPathV 1 (fun _ : ℕ => (1 : ℝ)) ![1 / 2, 1] ![2 / 5, 3 / 5] t 1 := by
+  have hs0 : Simplex ![2 / 5, 3 / 5] :=
+    ⟨fun i => by fin_cases i <;> norm_num, by norm_num [Fin.sum_univ_two]⟩
+  have hβ : ∀ k : Fin 2, (0 : ℝ) < ![(1 : ℝ) / 2, 1] k := by
+    intro k
+    fin_cases k <;> norm_num
+  intro t
+  exact jointPathV_strict 1 (fun _ : ℕ => (1 : ℝ)) ![1 / 2, 1]
+    ![2 / 5, 3 / 5] (by norm_num) (fun _ => by norm_num)
+    (fun _ => by norm_num) hβ hs0 (by norm_num) (by norm_num) t
+
+/-- NEGATIVE for `jointPathV_strict`, dropping the single named
+hypothesis `hb` (`β i ≤ β j`). The model is the witness model with the
+patience weights swapped, so the poorer household `0` is now the more
+patient one; every other parameter is unchanged. At date `1` the
+order has already reversed, so strict rank order is not kept. -/
+theorem jointPathV_strict_NEGATIVE :
+    ¬ jointPathV 1 (fun _ : ℕ => (1 : ℝ)) ![1, 1 / 2] ![2 / 5, 3 / 5] (0 + 1) 0
+      < jointPathV 1 (fun _ : ℕ => (1 : ℝ)) ![1, 1 / 2] ![2 / 5, 3 / 5] (0 + 1) 1 := by
+  show ¬ jointStep 1 1 ![1, 1 / 2] ![2 / 5, 3 / 5] 0
+    < jointStep 1 1 ![1, 1 / 2] ![2 / 5, 3 / 5] 1
+  have e : jointStep 1 1 ![1, 1 / 2] ![2 / 5, 3 / 5]
+      = patienceStep ![1, 1 / 2] ![2 / 5, 3 / 5] :=
+    issue_one 1 _ (by norm_num)
+  rw [e]
+  simp only [patienceStep, Fin.sum_univ_two]
+  norm_num
+
 end RankVarying
 
 end
@@ -65,3 +101,5 @@ end
 #print axioms RankVarying.jointPathV_rank
 #print axioms RankVarying.jointPathV_strict
 #print axioms RankVarying.jointPathV_tie
+#print axioms RankVarying.jointPathV_strict_witness
+#print axioms RankVarying.jointPathV_strict_NEGATIVE

@@ -101,8 +101,95 @@ theorem log_optimal {A : Set Act} (hA : IsCompact A) (hne : A.Nonempty)
   rw [log_eq hc0 hg0 n _ _ hpos, log_eq hc0 hg0 n _ _ hP]
   exact Real.log_le_log hpos (hle p' hp')
 
+/-- Witness: state and action both `ℝ`, full action set `Icc 0 1` (no
+truncation), consumption `c x a = max a 0`, terminal wealth `gT x = 1`,
+state unchanged, one period from `x0 = 0`. `log_optimal` is applied by
+name: an optimal feasible plan exists, it maximises the consumption
+product, and it is log-optimal against every feasible plan with positive
+product. The constant plan `1` (product `1`, log sum `0`) shows the
+optimum's product is at least `1` and its log sum at least `0`. -/
+theorem log_optimal_witness :
+    ∃ p : ℕ → ℝ, (∀ i : ℕ, p i ∈ Icc (0 : ℝ) 1) ∧
+      (∀ p' : ℕ → ℝ, (∀ i : ℕ, p' i ∈ Icc (0 : ℝ) 1) →
+        prodc (fun (_ : ℝ) (a : ℝ) => max a 0) (fun _ : ℝ => (1 : ℝ))
+            (fun (x : ℝ) (_ : ℝ) => x) 1 0 p' ≤
+          prodc (fun (_ : ℝ) (a : ℝ) => max a 0) (fun _ : ℝ => (1 : ℝ))
+            (fun (x : ℝ) (_ : ℝ) => x) 1 0 p) ∧
+      (∀ p' : ℕ → ℝ, (∀ i : ℕ, p' i ∈ Icc (0 : ℝ) 1) →
+        0 < prodc (fun (_ : ℝ) (a : ℝ) => max a 0) (fun _ : ℝ => (1 : ℝ))
+            (fun (x : ℝ) (_ : ℝ) => x) 1 0 p' →
+        0 < prodc (fun (_ : ℝ) (a : ℝ) => max a 0) (fun _ : ℝ => (1 : ℝ))
+            (fun (x : ℝ) (_ : ℝ) => x) 1 0 p ∧
+          lsum (fun (_ : ℝ) (a : ℝ) => max a 0) (fun _ : ℝ => (1 : ℝ))
+              (fun (x : ℝ) (_ : ℝ) => x) 1 0 p' ≤
+            lsum (fun (_ : ℝ) (a : ℝ) => max a 0) (fun _ : ℝ => (1 : ℝ))
+              (fun (x : ℝ) (_ : ℝ) => x) 1 0 p) ∧
+      (1 : ℝ) ≤ prodc (fun (_ : ℝ) (a : ℝ) => max a 0) (fun _ : ℝ => (1 : ℝ))
+          (fun (x : ℝ) (_ : ℝ) => x) 1 0 p ∧
+      (0 : ℝ) ≤ lsum (fun (_ : ℝ) (a : ℝ) => max a 0) (fun _ : ℝ => (1 : ℝ))
+          (fun (x : ℝ) (_ : ℝ) => x) 1 0 p := by
+  obtain ⟨p, hp, hprod, hlog⟩ := log_optimal (X := ℝ) (Act := ℝ)
+    (A := Icc (0 : ℝ) 1)
+    (c := fun (_ : ℝ) (a : ℝ) => max a 0) (gT := fun _ : ℝ => (1 : ℝ))
+    (f := fun (x : ℝ) (_ : ℝ) => x)
+    isCompact_Icc ⟨0, left_mem_Icc.2 zero_le_one⟩
+    (continuous_snd.max continuous_const)
+    (fun (_x : ℝ) (a : ℝ) => le_max_right a 0)
+    continuous_const (fun _x : ℝ => zero_le_one) continuous_fst 1 0
+  have hone : prodc (fun (_ : ℝ) (a : ℝ) => max a 0) (fun _ : ℝ => (1 : ℝ))
+      (fun (x : ℝ) (_ : ℝ) => x) 1 0 (fun _ : ℕ => (1 : ℝ)) = 1 := by
+    norm_num [prodc]
+  have hlogone : lsum (fun (_ : ℝ) (a : ℝ) => max a 0) (fun _ : ℝ => (1 : ℝ))
+      (fun (x : ℝ) (_ : ℝ) => x) 1 0 (fun _ : ℕ => (1 : ℝ)) = 0 := by
+    norm_num [lsum]
+  have hfeas : ∀ i : ℕ, (fun _ : ℕ => (1 : ℝ)) i ∈ Icc (0 : ℝ) 1 :=
+    fun _i : ℕ => ⟨zero_le_one, le_rfl⟩
+  refine ⟨p, hp, hprod, hlog, ?_, ?_⟩
+  · have hle := hprod (fun _ : ℕ => (1 : ℝ)) hfeas
+    rw [hone] at hle
+    exact hle
+  · have hle := (hlog (fun _ : ℕ => (1 : ℝ)) hfeas (by rw [hone]; norm_num)).2
+    rw [hlogone] at hle
+    exact hle
+
+/-- NEGATIVE: dropping the named hypothesis `hA : IsCompact A` in
+`log_optimal`, in the same one-period model (consumption `max a 0`,
+terminal wealth `1`, state unchanged) but with the non-compact action set
+`Ico 0 1`, which is still nonempty with all continuity and nonnegativity
+hypotheses retained. Every feasible plan has product `max (p 0) 0 = p 0`
+with `p 0 < 1`, and the constant plan `(p 0 + 1) / 2` is feasible with a
+strictly larger product, so no feasible plan maximises the product: the
+existence conclusion of `log_optimal` fails. -/
+theorem log_optimal_without_compact_NEGATIVE :
+    (Ico (0 : ℝ) 1).Nonempty ∧
+    ¬ ∃ p : ℕ → ℝ, (∀ i : ℕ, p i ∈ Ico (0 : ℝ) 1) ∧
+        ∀ p' : ℕ → ℝ, (∀ i : ℕ, p' i ∈ Ico (0 : ℝ) 1) →
+          prodc (fun (_ : ℝ) (a : ℝ) => max a 0) (fun _ : ℝ => (1 : ℝ))
+              (fun (x : ℝ) (_ : ℝ) => x) 1 0 p' ≤
+            prodc (fun (_ : ℝ) (a : ℝ) => max a 0) (fun _ : ℝ => (1 : ℝ))
+              (fun (x : ℝ) (_ : ℝ) => x) 1 0 p := by
+  refine ⟨⟨0, left_mem_Ico.2 zero_lt_one⟩, ?_⟩
+  rintro ⟨p, hp, hmax⟩
+  have hprodc : ∀ r : ℕ → ℝ,
+      prodc (fun (_ : ℝ) (a : ℝ) => max a 0) (fun _ : ℝ => (1 : ℝ))
+          (fun (x : ℝ) (_ : ℝ) => x) 1 0 r = max (r 0) 0 := by
+    intro r
+    norm_num [prodc]
+  have hp0 : p 0 ∈ Ico (0 : ℝ) 1 := hp 0
+  have hfeas : ∀ i : ℕ, (fun _ : ℕ => (p 0 + 1) / 2) i ∈ Ico (0 : ℝ) 1 :=
+    fun _i : ℕ => ⟨by linarith [hp0.1], by linarith [hp0.2]⟩
+  have h := hmax (fun _ : ℕ => (p 0 + 1) / 2) hfeas
+  rw [hprodc, hprodc] at h
+  rw [max_eq_left hp0.1] at h
+  have hmid : max ((p 0 + 1) / 2) 0 = (p 0 + 1) / 2 :=
+    max_eq_left (by linarith [hp0.1])
+  rw [hmid] at h
+  linarith [hp0.2]
+
 end LogNoTruncation
 
 end
 
 #print axioms LogNoTruncation.log_optimal
+#print axioms LogNoTruncation.log_optimal_witness
+#print axioms LogNoTruncation.log_optimal_without_compact_NEGATIVE

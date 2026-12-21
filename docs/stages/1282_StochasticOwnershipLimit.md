@@ -89,3 +89,19 @@ Herfindahl is `37 / 72`. No-floor value is `5 / 9`. Initial value is `1 / 2`.
 One step dampens luck. It does not erase luck. Long-run floor design stays later work.
 `luck_witness` spelled type now matches distinct-state Stage 1279 witness.
 Status remains PARTIAL.
+
+## Backfill check
+
+Witness pair check: `luck_witness` already applies the
+headline `luck_concentrates` by name, so no new witness was
+added. The existing NEGATIVEs did not drop a single named
+hypothesis with the remaining hypotheses checked on the
+same model. New `hR_necessary_same_model` drops only `hR`
+of `share_map_stochastic_simplex` at the luck start split:
+the split is on the simplex and aggregate growth for
+returns `![-1, 2]` is `1 / 2`, so `hx` and `hden` hold,
+return positivity fails, and the renormalised split is not
+on the simplex. Qualified `#print axioms` on the new
+theorem; 14 declarations. Status remains PARTIAL; the
+headline remains a one-step exhibit and no long-run share
+law is claimed.

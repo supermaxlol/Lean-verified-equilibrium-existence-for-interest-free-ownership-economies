@@ -168,10 +168,29 @@ matching sources exactly (section implicits in `Pooling`,
 Greek named arguments in `ReserveExit`), `norm_num` over
 min/max in `witness_concrete`, `ring` over division in
 payoff identities, conjunct-index projections in the
-headline and loss-order proofs. Audit: 1072 lines, 57
-declarations, 57 qualified `#print axioms`, fields one
+headline and loss-order proofs. Audit: 1123 lines, 59
+declarations, 59 qualified `#print axioms`, fields one
 per line, clean token audit (no sorry/admit, no lambda
 variable or standalone fun, no tool mentions).
 
 Fix note. `headline_witness` applies `ownership_based_financial_intermediation` at the witness fund. `headline_NEGATIVE` drops assets below the fixed claim. Status stays PARTIAL. OPEN: fund size and fees under competition.
 Composition OPEN: `cited_intermediation_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.
+
+## Backfill audit (1385–1389 round)
+
+Witness + NEGATIVE pair already present in formal, so no Lean
+change and no separate `Witness1385` module: `headline_witness`
+applies `ownership_based_financial_intermediation` by name at
+`witnessFund`, discharging every headline hypothesis, and
+`headline_NEGATIVE` drops the single named hypothesis
+`hpar : totalAssets f < f.fixedClaim` on the same model
+(`{ witnessFund with fixedClaim := 500 }`, assets 600), where
+payment at total assets is no longer below the fixed claim.
+`witness_concrete` has 68 conjuncts. Count checked against
+formal: 1123 lines, 59 declarations, 59 qualified
+`#print axioms` lines, names matching in order (stale audit
+count 1072/57/57 corrected above). Label remains PARTIAL in
+formal and note (fund size/fees under competition and the
+cited-legs composition OPEN, as above); not upgraded. Not
+compiled in this round — note-only alignment; CI is the
+verdict.

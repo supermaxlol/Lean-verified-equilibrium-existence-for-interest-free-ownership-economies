@@ -84,9 +84,90 @@ alias no_output_876 := SelfReproduction.no_reproduction
 alias own_reaches_1076 := SupplyChainRisk.own_reaches
 alias debt_cut_off_1076 := SupplyChainRisk.debt_cut_off
 
+/-- Composition (fix-brief alias round, PARTIAL integration):
+`output_mono_demand` composed with Stage 1076's `own_reaches`
+(`own_reaches_1076`), applied in the proof, not merely cited: a demand rise
+raises gross output while positive ownership shares keep every downstream
+enterprise receiving something. The target of `no_output_876` is already
+applied inside `unproductive_fails` under its original name;
+`debt_cut_off_1076` remains an alias not used in proofs. No quantity bound
+or rerouting is claimed. -/
+theorem output_mono_demand_composition {A : G → G → ℝ} (hA : ∀ g j, 0 ≤ A g j)
+    (hP : Productive A) {c c' x x' : G → ℝ} (hcc : ∀ g, c g ≤ c' g)
+    (hx : ∀ g, x g = mulVec A x g + c g) (hx' : ∀ g, x' g = mulVec A x' g + c' g)
+    {Y a : ℕ → ℝ} (hY : ∀ k, 0 ≤ Y k) (ha : ∀ k, 0 < a k) (hY0 : 0 < Y 0)
+    (g : G) :
+    x g ≤ x' g ∧ ∀ k, 0 < DebtCascade.pO Y a (k + 1) :=
+  ⟨output_mono_demand hA hP hcc hx hx' g, own_reaches_1076 hY ha hY0⟩
+
+/-- Witness for `output_mono_demand_composition`: one good with input
+coefficient `1 / 2`, demand rising from `1` to `2` (gross output from `2`
+to `4`), and an ownership chain with revenue `1` and share `1 / 2` at every
+enterprise; hypotheses checked and the composition applied. -/
+theorem output_mono_demand_composition_witness :
+    (∀ g j : Fin 1, 0 ≤ (fun _ _ => (1 / 2 : ℝ)) g j) ∧
+    Productive (fun _ _ : Fin 1 => (1 / 2 : ℝ)) ∧
+    (∀ g : Fin 1, (fun _ => (1 : ℝ)) g ≤ (fun _ => (2 : ℝ)) g) ∧
+    (∀ g : Fin 1, (fun _ => (2 : ℝ)) g =
+      mulVec (fun _ _ => (1 / 2 : ℝ)) (fun _ => (2 : ℝ)) g + (fun _ => (1 : ℝ)) g) ∧
+    (∀ g : Fin 1, (fun _ => (4 : ℝ)) g =
+      mulVec (fun _ _ => (1 / 2 : ℝ)) (fun _ => (4 : ℝ)) g + (fun _ => (2 : ℝ)) g) ∧
+    (∀ k : ℕ, 0 ≤ (fun _ => (1 : ℝ)) k) ∧
+    (∀ k : ℕ, 0 < (fun _ => (1 / 2 : ℝ)) k) ∧
+    0 < (fun _ => (1 : ℝ)) 0 ∧
+    ((fun _ => (2 : ℝ)) 0 ≤ (fun _ => (4 : ℝ)) 0 ∧
+      ∀ k : ℕ, 0 < DebtCascade.pO (fun _ => (1 : ℝ)) (fun _ => (1 / 2 : ℝ)) (k + 1)) := by
+  have hP : Productive (fun _ _ : Fin 1 => (1 / 2 : ℝ)) :=
+    ⟨fun _ => 1, fun _ => one_pos, fun g => by
+      simp only [mulVec, Fin.sum_univ_one]
+      norm_num⟩
+  refine ⟨fun _ _ => by norm_num, hP, fun _ => by norm_num,
+    fun g => by norm_num [mulVec, Fin.sum_univ_one],
+    fun g => by norm_num [mulVec, Fin.sum_univ_one],
+    fun _ => by norm_num, fun _ => by norm_num, by norm_num, ?_⟩
+  exact output_mono_demand_composition (A := fun _ _ => (1 / 2 : ℝ))
+    (c := fun _ => (1 : ℝ)) (c' := fun _ => (2 : ℝ)) (x := fun _ => (2 : ℝ))
+    (x' := fun _ => (4 : ℝ)) (Y := fun _ => (1 : ℝ)) (a := fun _ => (1 / 2 : ℝ))
+    (fun _ _ => by norm_num) hP
+    (fun _ => by norm_num) (fun g => by norm_num [mulVec, Fin.sum_univ_one])
+    (fun g => by norm_num [mulVec, Fin.sum_univ_one]) (fun _ => by norm_num)
+    (fun _ => by norm_num) (by norm_num) 0
+
+/-- NEGATIVE for `output_mono_demand_composition`: dropping the named
+hypothesis `hcc` (`∀ g, c g ≤ c' g`) breaks the output conclusion in the
+same one-good model: with coefficient `1 / 2`, demand falling from `2` to
+`1` takes gross output from `4` to `2`, so output does not rise. The
+productivity, fixed-point and ownership-chain hypotheses are retained. -/
+theorem output_mono_demand_composition_NEGATIVE :
+    (∀ g j : Fin 1, 0 ≤ (fun _ _ => (1 / 2 : ℝ)) g j) ∧
+    Productive (fun _ _ : Fin 1 => (1 / 2 : ℝ)) ∧
+    ¬ (∀ g : Fin 1, (fun _ => (2 : ℝ)) g ≤ (fun _ => (1 : ℝ)) g) ∧
+    (∀ g : Fin 1, (fun _ => (4 : ℝ)) g =
+      mulVec (fun _ _ => (1 / 2 : ℝ)) (fun _ => (4 : ℝ)) g + (fun _ => (2 : ℝ)) g) ∧
+    (∀ g : Fin 1, (fun _ => (2 : ℝ)) g =
+      mulVec (fun _ _ => (1 / 2 : ℝ)) (fun _ => (2 : ℝ)) g + (fun _ => (1 : ℝ)) g) ∧
+    (∀ k : ℕ, 0 ≤ (fun _ => (1 : ℝ)) k) ∧
+    (∀ k : ℕ, 0 < (fun _ => (1 / 2 : ℝ)) k) ∧
+    0 < (fun _ => (1 : ℝ)) 0 ∧
+    ¬ (fun _ => (4 : ℝ)) 0 ≤ (fun _ => (2 : ℝ)) 0 := by
+  refine ⟨fun _ _ => by norm_num,
+    ⟨fun _ => 1, fun _ => one_pos, fun g => by
+      simp only [mulVec, Fin.sum_univ_one]
+      norm_num⟩,
+    fun h => by have h0 := h 0; norm_num at h0,
+    fun g => by norm_num [mulVec, Fin.sum_univ_one],
+    fun g => by norm_num [mulVec, Fin.sum_univ_one],
+    fun _ => by norm_num, fun _ => by norm_num, by norm_num, by norm_num⟩
+
 end NetworkResilience
 
 #print axioms NetworkResilience.output_mono_demand
 #print axioms NetworkResilience.demand_drop_bounded
 #print axioms NetworkResilience.output_mono_technology
 #print axioms NetworkResilience.unproductive_fails
+#print axioms NetworkResilience.no_output_876
+#print axioms NetworkResilience.own_reaches_1076
+#print axioms NetworkResilience.debt_cut_off_1076
+#print axioms NetworkResilience.output_mono_demand_composition
+#print axioms NetworkResilience.output_mono_demand_composition_witness
+#print axioms NetworkResilience.output_mono_demand_composition_NEGATIVE

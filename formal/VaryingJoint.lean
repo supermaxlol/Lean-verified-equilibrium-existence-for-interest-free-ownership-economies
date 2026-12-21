@@ -75,6 +75,51 @@ theorem jointPathV_floor [Nonempty I] (γ : ℝ) (lam : ℕ → ℝ) (β s0 : I 
   equal_part_floor γ (lam t) _ hγ (hl0 t)
     (patienceStep_simplex β _ hβ (jointPathV_simplex γ lam β s0 hγ hl0 hl1 hβ hs0 t)).1 i
 
+
+/-- Concrete witness for `equal_patience_converges`, applied by name at
+two households (`Fin 2`), `γ = 1`, constant rule `lam = 1 / 2` bounded
+by `hi = 1 / 2`, equal patience `c = 1`, and concentrated initial
+shares `![1, 0]`: household `0`'s share tends to the equal share. -/
+theorem equal_patience_converges_witness :
+    Tendsto (fun t : ℕ => jointPathV 1 (fun _ : ℕ => (1 : ℝ) / 2)
+        (fun _ : Fin 2 => (1 : ℝ)) ![1, 0] t 0) atTop
+      (𝓝 (1 / (Fintype.card (Fin 2) : ℝ))) := by
+  have hs0 : Simplex ![1, 0] :=
+    ⟨fun i => by fin_cases i <;> norm_num, by norm_num [Fin.sum_univ_two]⟩
+  exact equal_patience_converges 1 (1 / 2) (fun _ : ℕ => (1 : ℝ) / 2) 1
+    ![1, 0] (by norm_num) (fun _ => by norm_num) (fun _ => by norm_num)
+    (by norm_num) (by norm_num) hs0 0
+
+/-- NEGATIVE for `equal_patience_converges`, dropping the single named
+hypothesis `hhi1` (`hi < 1`). The model is the witness model with the
+constant rule moved to `lam = 1` (so `hi = 1`); every other parameter
+is unchanged. With no grant and equal patience the shares never move,
+so household `0`'s share stays `1` and does not tend to the equal
+share `1 / 2`. -/
+theorem equal_patience_converges_NEGATIVE :
+    ¬ Tendsto (fun t : ℕ => jointPathV 1 (fun _ : ℕ => (1 : ℝ))
+        (fun _ : Fin 2 => (1 : ℝ)) ![1, 0] t 0) atTop
+      (𝓝 (1 / (Fintype.card (Fin 2) : ℝ))) := by
+  have hs0 : Simplex ![1, 0] :=
+    ⟨fun i => by fin_cases i <;> norm_num, by norm_num [Fin.sum_univ_two]⟩
+  have hshare : ∀ t : ℕ, jointPathV 1 (fun _ : ℕ => (1 : ℝ))
+      (fun _ : Fin 2 => (1 : ℝ)) ![1, 0] t 0 = 1 := by
+    intro t
+    rw [equal_patience_plan 1 (fun _ : ℕ => (1 : ℝ)) 1 ![1, 0]
+      (by norm_num) (fun _ => by norm_num) (fun _ => by norm_num)
+      (by norm_num) hs0 t, planPath_one 1 ![1, 0] (by norm_num) t]
+    norm_num
+  intro h
+  have hlim : (1 : ℝ) / (Fintype.card (Fin 2) : ℝ) = 1 / 2 := by
+    norm_num [Fintype.card_fin]
+  rw [hlim] at h
+  obtain ⟨t, ht⟩ := (h.eventually
+    (Iio_mem_nhds (show (1 : ℝ) / 2 < 3 / 4 by norm_num))).exists
+  have ht' : jointPathV 1 (fun _ : ℕ => (1 : ℝ))
+      (fun _ : Fin 2 => (1 : ℝ)) ![1, 0] t 0 < 3 / 4 := ht
+  rw [hshare t] at ht'
+  norm_num at ht'
+
 end VaryingJoint
 
 end
@@ -83,3 +128,5 @@ end
 #print axioms VaryingJoint.equal_patience_plan
 #print axioms VaryingJoint.equal_patience_converges
 #print axioms VaryingJoint.jointPathV_floor
+#print axioms VaryingJoint.equal_patience_converges_witness
+#print axioms VaryingJoint.equal_patience_converges_NEGATIVE

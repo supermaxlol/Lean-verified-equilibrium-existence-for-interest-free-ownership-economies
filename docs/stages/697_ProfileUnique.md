@@ -1,8 +1,8 @@
 # Stage 697 — ProfileUnique
 
-Status: NEGATIVE
+Status: PARTIAL
 
-File: [`formal/ProfileUnique.lean`](../../formal/ProfileUnique.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx; 1 linter warning, not errors).
+File: [`formal/ProfileUnique.lean`](../../formal/ProfileUnique.lean). Axiom audits: 4 qualified `#print axioms` (`ProfileUnique.not_unique`, `ProfileUnique.profile_unique`, `ProfileUnique.profile_unique_witness`, `ProfileUnique.profile_unique_hgen_drop_NEGATIVE`); `evidence/axioms/ProfileUnique.txt` records only `propext`, `Classical.choice`, `Quot.sound` for the first 2, no `sorryAx`. The two witness/NEGATIVE audits are not yet recorded there: no compile was run in the backfill round.
 
 Is 684's anticipated vote profile unique? (684 open item)
 
@@ -26,3 +26,9 @@ The OPEN items above are kept as originally written. Later stages settled them a
 756 `LeastFromBottom` (compiled): with fixed weights and favourites that are monotone and continuous from below,
 learning from the bottom by the voted median rises to the least foreseen profile (`least_from_bottom`). With weights that
 react to the profile it can cycle for ever although a foreseen profile exists (`reacting_cycle`, NEGATIVE).
+
+Limits (actual): `profile_unique` assumes fixed voting weights `wc` (independent of the anticipated profile), `hw : ∀ j k, 0 ≤ wc j k`, generic weights `hgen : ∀ j, Generic (wc j)`, and contracting favourites `hlip` with `0 ≤ L < 1` in sup norm; both profiles are assumed foreseen. `not_unique` shows uniqueness fails without such conditions. Weights reacting to the profile and when 524/507 favourites satisfy `hlip` stay OPEN as above. The file header label is PARTIAL; this note previously said NEGATIVE and is corrected to PARTIAL to match (the NEGATIVE is `not_unique`, not the stage label).
+
+## Witness and NEGATIVE
+
+`profile_unique_witness`: one project/holder, favourites `τ j / 2`, `L = 1 / 2`, unit weight (generic, `generic_one`), zero profile foreseen; `profile_unique` applied by name. `profile_unique_hgen_drop_NEGATIVE`: same favourites and `L` with weight `0`; `hL0`, `hL`, `hw`, `hlip` retained, `hgen` dropped, and both `0` and `1` are foreseen, so uniqueness fails.

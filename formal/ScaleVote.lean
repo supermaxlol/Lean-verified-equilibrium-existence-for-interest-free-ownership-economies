@@ -16,7 +16,13 @@ two sides (`A k`, `B k`), and values `σ` through `h k (φ k σ)` with `h k` ris
 
 Limits: owners here value the growth bound only. Owners who also value what is paid out now are stage 548
 (`PayoutVote`): a median share still exists with concave values, and the vote need not pick the growth-maximising share. The bound is a sufficient condition
-for growth (stage 527), not the growth rate itself. -/
+for growth (stage 527), not the growth rate itself.
+
+**Witness/NEGATIVE (fix pass).** `scale_vote_witness` applies `scale_vote` to one owner with `c = ![4]`,
+`dep = ![0]`, `κ = ![1]`, `σm = 1/2`, value `h k = id` and weight `w = ![1]`.
+`scale_vote_hσm0_drop_NEGATIVE` drops `hσm0` (`0 ≤ σm`) at `σm = -1/2` for the same owner, retaining `hc`, `hκ`,
+`hσm`, `hh` and `hw`: the interval `Icc 0 (-1/2)` is empty, so no median share in it exists. A single owner makes
+the median step degenerate; this does not test disagreement between owners. -/
 noncomputable section
 open scoped BigOperators
 open scoped Classical
@@ -87,6 +93,54 @@ theorem scale_vote {c dep κ : ι → ℝ} (hc : ∀ k, 0 ≤ c k) (hκ : ∀ k,
     (fun k => A_anti (hc k) σm) (fun k => B_mono (hκ k) hσm) ht hmax hh hw
   exact ⟨t i, ht i, hi⟩
 
+/-- Witness for `scale_vote`: one owner (`Fin 1`) with savings-side
+coefficient `c = ![4]`, `dep = ![0]`, `κ = ![1]`, cap `σm = 1/2`, value
+function `h k = id` and weight `w = ![1]`. The named hypotheses `hc`,
+`hκ`, `hσm0`, `hσm`, `hh` and `hw` are checked, and `scale_vote` gives a
+median share on `[0, 1/2]` beaten by no share in the interval. -/
+theorem scale_vote_witness :
+    ∃ m ∈ Icc (0 : ℝ) (1 / 2), ∀ σ ∈ Icc (0 : ℝ) (1 / 2),
+      ∑ k : Fin 1, (![1] : Fin 1 → ℝ) k ≤ 2 * ∑ k ∈ Finset.univ.filter
+        (fun k : Fin 1 => (fun (_ : Fin 1) (x : ℝ) => x) k
+            (min (ChosenScale.A ((![4] : Fin 1 → ℝ) k) σ)
+              (ChosenScale.B ((![0] : Fin 1 → ℝ) k) ((![1] : Fin 1 → ℝ) k) σ))
+          ≤ (fun (_ : Fin 1) (x : ℝ) => x) k
+            (min (ChosenScale.A ((![4] : Fin 1 → ℝ) k) m)
+              (ChosenScale.B ((![0] : Fin 1 → ℝ) k) ((![1] : Fin 1 → ℝ) k) m))),
+        (![1] : Fin 1 → ℝ) k :=
+  scale_vote (ι := Fin 1) (c := ![4]) (dep := ![0]) (κ := ![1]) (σm := 1 / 2)
+    (h := fun (_ : Fin 1) (x : ℝ) => x) (w := ![1])
+    (fun k => by fin_cases k ; norm_num) (fun k => by fin_cases k ; norm_num)
+    (by norm_num) (by norm_num) (fun _ => monotone_id)
+    (fun k => by fin_cases k ; norm_num)
+
+/-- NEGATIVE for `scale_vote`: same single owner (`c = ![4]`, `dep = ![0]`,
+`κ = ![1]`, `h k = id`, `w = ![1]`, with `hc`, `hκ`, `hσm`, `hh`, `hw`
+retained), but the named hypothesis `hσm0` (`0 ≤ σm`) is dropped at
+`σm = -1/2`. The interval `Icc 0 (-1/2)` is empty, so no median share in
+it exists and the conclusion of `scale_vote` fails. -/
+theorem scale_vote_hσm0_drop_NEGATIVE :
+    (∀ k : Fin 1, 0 ≤ (![4] : Fin 1 → ℝ) k) ∧
+      (∀ k : Fin 1, 0 ≤ (![1] : Fin 1 → ℝ) k) ∧
+      (-1 / 2 : ℝ) < 1 ∧
+      (∀ k : Fin 1, Monotone ((fun (_ : Fin 1) (x : ℝ) => x) k)) ∧
+      (∀ k : Fin 1, 0 ≤ (![1] : Fin 1 → ℝ) k) ∧
+      ¬ (0 : ℝ) ≤ -1 / 2 ∧
+      ¬ ∃ m ∈ Icc (0 : ℝ) (-1 / 2), ∀ σ ∈ Icc (0 : ℝ) (-1 / 2),
+        ∑ k : Fin 1, (![1] : Fin 1 → ℝ) k ≤ 2 * ∑ k ∈ Finset.univ.filter
+          (fun k : Fin 1 => (fun (_ : Fin 1) (x : ℝ) => x) k
+              (min (ChosenScale.A ((![4] : Fin 1 → ℝ) k) σ)
+                (ChosenScale.B ((![0] : Fin 1 → ℝ) k) ((![1] : Fin 1 → ℝ) k) σ))
+            ≤ (fun (_ : Fin 1) (x : ℝ) => x) k
+              (min (ChosenScale.A ((![4] : Fin 1 → ℝ) k) m)
+                (ChosenScale.B ((![0] : Fin 1 → ℝ) k) ((![1] : Fin 1 → ℝ) k) m))),
+          (![1] : Fin 1 → ℝ) k := by
+  refine ⟨fun k => by fin_cases k ; norm_num, fun k => by fin_cases k ; norm_num,
+    by norm_num, fun _ => monotone_id, fun k => by fin_cases k ; norm_num,
+    by norm_num, fun hex => ?_⟩
+  obtain ⟨m, hm, -⟩ := hex
+  linarith [hm.1, hm.2]
+
 end ScaleVote
 
 end
@@ -95,3 +149,5 @@ end
 #print axioms ScaleVote.vote_undefeated
 #print axioms ScaleVote.shared_unanimous
 #print axioms ScaleVote.scale_vote
+#print axioms ScaleVote.scale_vote_witness
+#print axioms ScaleVote.scale_vote_hσm0_drop_NEGATIVE

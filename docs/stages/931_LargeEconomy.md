@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/LargeEconomy.lean`](../../formal/LargeEconomy.lean) (7 audited declarations; imports Mathlib, `FactorShares`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/LargeEconomy.lean`](../../formal/LargeEconomy.lean) (7 audited declarations; imports Mathlib, `FactorShares`). Witness and NEGATIVE were already in file; this check edit was not compiled and no CI verdict for it is in evidence; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
 
 Stages 909 and 928 give closed forms that depend on the number of households `n`. This stage
 asks what happens as `n` grows.
@@ -30,3 +30,8 @@ two. Composition: `holder_share_falls_factor_composition` applies the
 Stage 928 holder share formula at the same technology and patience, so the
 formula is no longer detached from the model. Hollow test: the arithmetic
 headline is now tied to Stage 928. Label unchanged: PROVED.
+
+## Backfill check
+
+- Witness `holder_share_falls_witness` and NEGATIVE `holder_share_falls_NEGATIVE` were already in file; no formal change made. Audited count checked: 7, matching the seven qualified `#print axioms` lines.
+- Label mismatch flagged: the formal header states no PROVED/PARTIAL label, while this note keeps PROVED; the label is not upgraded. Not compiled in this evidence; no CI verdict.

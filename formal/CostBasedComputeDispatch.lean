@@ -68,6 +68,12 @@ multiplicity under ties, infeasibility above capacity.
 boundary), Stage 1135 (shared capacities, `slack_free` shape), Stage 1133 (demand
 shape `D = M / p`), Stage 1137 (recovered as the all-tied case, not restated).
 
+* `merit_order_optimal_witness`: `merit_order_optimal` applied by name at
+  costs `1, 2`, capacities `10, 10`, demand `12`, dispatch `(10, 2)`.
+* `merit_order_optimal_NEGATIVE_dropping_hx` (NEGATIVE): same costs,
+  capacities and demand with reversed dispatch `(2, 10)`, dropping only
+  the named hypothesis `hx : MeritOrder c cap x lam`; optimality fails.
+
 **Status: PARTIAL.** The merit-order characterisation is exact in the unconstrained
 regime and sufficiency, identities, rents, ties and infeasibility are exact in
 general; but shadow-price existence under binding shared inputs is LP duality the
@@ -497,6 +503,63 @@ theorem dispatch_cost_is_input_bill {q : ι → ℝ} {x : J → ℝ} :
       = ∑ k, q k * (∑ j, a j k * x j) :=
   HeterogeneousComputeOperators.aggregate_cost
 
+
+/-- **Non-vacuity witness for `merit_order_optimal`.** Two operators with
+unit costs `1` and `2`, capacities `10` each, demand `12`: the
+merit-order dispatch runs the cheap operator at capacity and the dearer
+for `2`, at threshold `lam = 2`, and no feasible dispatch meeting demand
+is cheaper. -/
+theorem merit_order_optimal_witness :
+    MeritOrder (fun j : Fin 2 => if j = 0 then (1 : ℝ) else 2) (fun _ : Fin 2 => (10 : ℝ)) (fun j : Fin 2 => if j = 0 then (10 : ℝ) else 2) 2 ∧
+      (∀ j : Fin 2, 0 ≤ (fun j : Fin 2 => if j = 0 then (10 : ℝ) else 2) j ∧ (fun j : Fin 2 => if j = 0 then (10 : ℝ) else 2) j ≤ (fun _ : Fin 2 => (10 : ℝ)) j) ∧
+      ∑ j : Fin 2, (fun j : Fin 2 => if j = 0 then (10 : ℝ) else 2) j = 12 ∧
+      ∀ y : Fin 2 → ℝ, (∀ j : Fin 2, 0 ≤ y j ∧ y j ≤ (fun _ : Fin 2 => (10 : ℝ)) j) →
+        ∑ j : Fin 2, y j = 12 →
+        dispatchCost (fun j : Fin 2 => if j = 0 then (1 : ℝ) else 2) (fun j : Fin 2 => if j = 0 then (10 : ℝ) else 2) ≤ dispatchCost (fun j : Fin 2 => if j = 0 then (1 : ℝ) else 2) y := by
+  have hx : MeritOrder (fun j : Fin 2 => if j = 0 then (1 : ℝ) else 2) (fun _ : Fin 2 => (10 : ℝ)) (fun j : Fin 2 => if j = 0 then (10 : ℝ) else 2) 2 := by
+    intro j
+    fin_cases j
+    · exact ⟨fun _h => by norm_num, fun h => by norm_num at h⟩
+    · exact ⟨fun h => by norm_num at h, fun h => by norm_num at h⟩
+  have hxb : ∀ j : Fin 2, 0 ≤ (fun j : Fin 2 => if j = 0 then (10 : ℝ) else 2) j ∧ (fun j : Fin 2 => if j = 0 then (10 : ℝ) else 2) j ≤ (fun _ : Fin 2 => (10 : ℝ)) j := by
+    intro j
+    fin_cases j
+    · norm_num
+    · norm_num
+  have hxD : ∑ j : Fin 2, (fun j : Fin 2 => if j = 0 then (10 : ℝ) else 2) j = 12 := by
+    rw [Fin.sum_univ_two]
+    norm_num
+  exact ⟨hx, hxb, hxD, fun y hyb hyD =>
+    merit_order_optimal (J := Fin 2) (c := (fun j : Fin 2 => if j = 0 then (1 : ℝ) else 2)) (cap := (fun _ : Fin 2 => (10 : ℝ)))
+      (D := 12) (x := (fun j : Fin 2 => if j = 0 then (10 : ℝ) else 2)) (y := y) (lam := 2) hx hxb hxD hyb hyD⟩
+
+/-- **NEGATIVE: `merit_order_optimal` needs `hx : MeritOrder c cap x
+lam`.** Same costs `1, 2`, capacities `10, 10` and demand `12` as
+`merit_order_optimal_witness`, but the dispatch is reversed — cheap
+operator `2`, dearer operator at capacity `10` — so only the named
+hypothesis `hx` fails while bounds and demand still hold. Its cost `22`
+exceeds the merit-order cost `14`, so optimality fails. -/
+theorem merit_order_optimal_NEGATIVE_dropping_hx :
+    (∀ j : Fin 2, 0 ≤ (fun j : Fin 2 => if j = 0 then (2 : ℝ) else 10) j ∧ (fun j : Fin 2 => if j = 0 then (2 : ℝ) else 10) j ≤ (fun _ : Fin 2 => (10 : ℝ)) j) ∧
+      ∑ j : Fin 2, (fun j : Fin 2 => if j = 0 then (2 : ℝ) else 10) j = 12 ∧
+      ¬ MeritOrder (fun j : Fin 2 => if j = 0 then (1 : ℝ) else 2) (fun _ : Fin 2 => (10 : ℝ)) (fun j : Fin 2 => if j = 0 then (2 : ℝ) else 10) 2 ∧
+      ¬ dispatchCost (fun j : Fin 2 => if j = 0 then (1 : ℝ) else 2) (fun j : Fin 2 => if j = 0 then (2 : ℝ) else 10) ≤ dispatchCost (fun j : Fin 2 => if j = 0 then (1 : ℝ) else 2) (fun j : Fin 2 => if j = 0 then (10 : ℝ) else 2) := by
+  have hxb : ∀ j : Fin 2, 0 ≤ (fun j : Fin 2 => if j = 0 then (2 : ℝ) else 10) j ∧ (fun j : Fin 2 => if j = 0 then (2 : ℝ) else 10) j ≤ (fun _ : Fin 2 => (10 : ℝ)) j := by
+    intro j
+    fin_cases j
+    · norm_num
+    · norm_num
+  have hxD : ∑ j : Fin 2, (fun j : Fin 2 => if j = 0 then (2 : ℝ) else 10) j = 12 := by
+    rw [Fin.sum_univ_two]
+    norm_num
+  refine ⟨hxb, hxD, ?_, ?_⟩
+  · intro hx
+    have h0 := (hx 0).1 (by norm_num)
+    norm_num at h0
+  · unfold dispatchCost
+    rw [Fin.sum_univ_two, Fin.sum_univ_two]
+    norm_num
+
 end CostBasedComputeDispatch
 
 #print axioms CostBasedComputeDispatch.exchange_improves
@@ -513,3 +576,5 @@ end CostBasedComputeDispatch
 #print axioms CostBasedComputeDispatch.identical_costs_recover_1137
 #print axioms CostBasedComputeDispatch.infeasible_above_capacity
 #print axioms CostBasedComputeDispatch.dispatch_cost_is_input_bill
+#print axioms CostBasedComputeDispatch.merit_order_optimal_witness
+#print axioms CostBasedComputeDispatch.merit_order_optimal_NEGATIVE_dropping_hx

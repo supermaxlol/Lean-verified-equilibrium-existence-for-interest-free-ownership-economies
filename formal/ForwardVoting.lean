@@ -220,6 +220,53 @@ theorem forward_prefers_lower_iff [Nonempty I] (γ l l' : ℝ) (δ : ℕ → ℝ
       mul_neg_of_neg_of_pos (by linarith) hpos
     linarith
 
+/-- Concrete witness for `forward_prefers_lower_iff`, applied by name at
+two households (`Fin 2`), `γ = 1`, constant plans `l = 0` and `l' = 1`,
+unit weights `δ`, horizon `T = 1`, concentrated shares `![1, 0]` and
+household `1`, which starts below the equal share `1 / 2`. The second
+conjunct records the resulting strict preference for the lower plan. -/
+theorem forward_prefers_lower_iff_witness :
+    (fwdValue (1 : ℝ) (fun _ : ℕ => (1 : ℝ)) 1 (fun _ : ℕ => (1 : ℝ))
+        (![(1 : ℝ), 0] : Fin 2 → ℝ) (1 : Fin 2) <
+      fwdValue (1 : ℝ) (fun _ : ℕ => (1 : ℝ)) 1 (fun _ : ℕ => (0 : ℝ))
+        (![(1 : ℝ), 0] : Fin 2 → ℝ) (1 : Fin 2) ↔
+      (![(1 : ℝ), 0] : Fin 2 → ℝ) (1 : Fin 2) <
+        1 / (Fintype.card (Fin 2) : ℝ)) ∧
+    fwdValue (1 : ℝ) (fun _ : ℕ => (1 : ℝ)) 1 (fun _ : ℕ => (1 : ℝ))
+        (![(1 : ℝ), 0] : Fin 2 → ℝ) (1 : Fin 2) <
+      fwdValue (1 : ℝ) (fun _ : ℕ => (1 : ℝ)) 1 (fun _ : ℕ => (0 : ℝ))
+        (![(1 : ℝ), 0] : Fin 2 → ℝ) (1 : Fin 2) := by
+  have hiff := forward_prefers_lower_iff (I := Fin 2) (1 : ℝ) (0 : ℝ) (1 : ℝ)
+    (fun _ : ℕ => (1 : ℝ)) 1 (![(1 : ℝ), 0] : Fin 2 → ℝ) (by norm_num) le_rfl
+    (by norm_num) (fun _ => zero_le_one) 0 (by norm_num) one_pos (1 : Fin 2)
+  exact ⟨hiff, hiff.mpr (by norm_num [Fintype.card_fin])⟩
+
+/-- NEGATIVE for `forward_prefers_lower_iff`, dropping the single named
+hypothesis `hγ` (`0 < γ`). The model is the witness model with `γ = 0`
+in place of `γ = 1`; every other parameter and hypothesis is unchanged.
+With no issuance the rule cannot move shares, so both constant plans
+give household `1` the same forward value, while it still starts below
+the equal share, and the stated equivalence is false. -/
+theorem forward_prefers_lower_iff_NEGATIVE :
+    ¬ (fwdValue (0 : ℝ) (fun _ : ℕ => (1 : ℝ)) 1 (fun _ : ℕ => (1 : ℝ))
+        (![(1 : ℝ), 0] : Fin 2 → ℝ) (1 : Fin 2) <
+      fwdValue (0 : ℝ) (fun _ : ℕ => (1 : ℝ)) 1 (fun _ : ℕ => (0 : ℝ))
+        (![(1 : ℝ), 0] : Fin 2 → ℝ) (1 : Fin 2) ↔
+      (![(1 : ℝ), 0] : Fin 2 → ℝ) (1 : Fin 2) <
+        1 / (Fintype.card (Fin 2) : ℝ)) := by
+  intro hiff
+  have hlt := hiff.mpr (by norm_num [Fintype.card_fin])
+  have e1 := const_plan (I := Fin 2) (0 : ℝ) (1 : ℝ)
+    (![(1 : ℝ), 0] : Fin 2 → ℝ) le_rfl (1 : Fin 2) 1
+  have e0 := const_plan (I := Fin 2) (0 : ℝ) (0 : ℝ)
+    (![(1 : ℝ), 0] : Fin 2 → ℝ) le_rfl (1 : Fin 2) 1
+  norm_num [VotedOwnership.rho, Fintype.card_fin] at e1 e0
+  unfold fwdValue at hlt
+  rw [Finset.sum_range_one, Finset.sum_range_one] at hlt
+  simp only [zero_add] at hlt
+  rw [e1, e0] at hlt
+  norm_num at hlt
+
 end ForwardVoting
 
 end
@@ -241,3 +288,5 @@ end
 #print axioms ForwardVoting.forward_above_best
 #print axioms ForwardVoting.fwd_const_gap
 #print axioms ForwardVoting.forward_prefers_lower_iff
+#print axioms ForwardVoting.forward_prefers_lower_iff_witness
+#print axioms ForwardVoting.forward_prefers_lower_iff_NEGATIVE

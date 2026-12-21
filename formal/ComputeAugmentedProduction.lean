@@ -297,6 +297,29 @@ theorem shares_must_resplit (A α γ K L C : ℝ) (hγ : 0 < γ) (hA : 0 < A)
   · rw [h3]
     exact mul_pos hγ hY
 
+/-- Concrete witness: `A = K = L = C = 1`, `α = γ = 1 / 4`.
+Applies `prices_pos` by name. -/
+theorem witness1167_prices_pos :
+    0 < rentC 1 (1 / 4) (1 / 4) 1 1 1 ∧
+    0 < wageC 1 (1 / 4) (1 / 4) 1 1 1 ∧
+    0 < rC 1 (1 / 4) (1 / 4) 1 1 1 :=
+  prices_pos 1 (1 / 4) (1 / 4) 1 1 1
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num)
+
+/-- NEGATIVE dropping the named hypothesis `hγ` (`0 < γ`): same
+`A = K = L = C = 1` and `α = 1 / 4`, with `α + γ < 1` retained,
+but `γ = -1 / 4`. The compute marginal product is `-1 / 4`, so
+the three prices are not all positive. -/
+theorem negative1167_dropping_hγ :
+    (¬ 0 < (-1 / 4 : ℝ)) ∧
+    ¬ (0 < rentC 1 (1 / 4) (-1 / 4) 1 1 1 ∧
+      0 < wageC 1 (1 / 4) (-1 / 4) 1 1 1 ∧
+      0 < rC 1 (1 / 4) (-1 / 4) 1 1 1) := by
+  refine ⟨by norm_num, ?_⟩
+  rintro ⟨-, -, hr⟩
+  norm_num [rC] at hr
+
 end ComputeAugmentedProduction
 
 #print axioms ComputeAugmentedProduction.output_pos
@@ -313,3 +336,5 @@ end ComputeAugmentedProduction
 #print axioms ComputeAugmentedProduction.recovers_factor_prices
 #print axioms ComputeAugmentedProduction.no_compute_no_output
 #print axioms ComputeAugmentedProduction.shares_must_resplit
+#print axioms ComputeAugmentedProduction.witness1167_prices_pos
+#print axioms ComputeAugmentedProduction.negative1167_dropping_hγ

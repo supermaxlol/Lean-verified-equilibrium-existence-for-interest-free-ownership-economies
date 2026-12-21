@@ -18,7 +18,7 @@ Let `κ = β R^{1−γ} Σ_j p_j ρ_j^{1−γ}` and assume `κ < 1`.
       converge to `v*` at every `W > 0`. `unique`: `v*` is the only fixed point in this band.
 (v)   `hom_concave`: `v*` and every homogeneous iterate are concave. So 757 `value_concave` applies to the CRRA saver.
 Not claimed: that `v*` equals the supremum over all saving plans (a verification theorem with a transversality
-condition); starts outside the band; infinitely many shock values. Status: draft. -/
+condition); starts outside the band; infinitely many shock values. Status: PROVED. -/
 noncomputable section
 open scoped BigOperators
 open Set Filter Topology
@@ -359,6 +359,68 @@ theorem hom_concave {γ A : ℝ} (hγ : 0 < γ) (hγ1 : γ ≠ 1) (hA : 0 ≤ A)
   refine ((psi_concave he1 he0).smul hA).congr fun x _ => ?_
   simp only [hom, smul_eq_mul]; ring
 
+/-- Witness: `γ = 2`, coefficient factor `k = 1 / 2`, starting
+coefficient `A0 = 1`. `coef_tendsto` applied by name gives that the
+coefficients `coef 2 (1 / 2) 1` converge to `Astar 2 (1 / 2)`,
+showing its hypotheses `hγ`, `hk`, `hk1`, `hA0` are satisfiable. -/
+theorem coef_tendsto_witness :
+    Tendsto (coef (2 : ℝ) (1 / 2 : ℝ) (1 : ℝ)) atTop
+      (𝓝 (Astar (2 : ℝ) (1 / 2 : ℝ))) :=
+  coef_tendsto (γ := (2 : ℝ)) (k := (1 / 2 : ℝ)) (A0 := (1 : ℝ))
+    (by norm_num) (by norm_num) (by norm_num) one_pos
+
+/-- NEGATIVE: dropping the named hypothesis `hk1 : k < 1` of
+`coef_tendsto`, in the same model with `γ = 2`, `A0 = 1` but
+`k = 2` (so `hγ`, `hk : 0 < k` and `hA0` are retained): each step at
+least doubles the coefficient, `2 ^ n ≤ coef 2 2 1 n`, so the
+coefficients do not converge to the finite `Astar 2 2` and the
+conclusion of `coef_tendsto` fails. -/
+theorem coef_without_k_lt_one_NEGATIVE :
+    ¬ (2 : ℝ) < 1 ∧
+      ¬ Tendsto (coef (2 : ℝ) (2 : ℝ) (1 : ℝ)) atTop
+        (𝓝 (Astar (2 : ℝ) (2 : ℝ))) := by
+  refine ⟨by norm_num, fun htend : Tendsto (coef (2 : ℝ) (2 : ℝ) (1 : ℝ))
+      atTop (𝓝 (Astar (2 : ℝ) (2 : ℝ))) => ?_⟩
+  have hcoef : ∀ n : ℕ, (2 : ℝ) ^ n ≤ coef (2 : ℝ) (2 : ℝ) (1 : ℝ) n := by
+    intro n
+    induction n with
+    | zero => norm_num [coef]
+    | succ n ih =>
+      have hpos : (0 : ℝ) < coef (2 : ℝ) (2 : ℝ) (1 : ℝ) n :=
+        coef_pos (γ := (2 : ℝ)) (k := (2 : ℝ)) (A0 := (1 : ℝ))
+          (by norm_num) one_pos n
+      have ht : (0 : ℝ) ≤
+          ((2 : ℝ) * coef (2 : ℝ) (2 : ℝ) (1 : ℝ) n) ^ ((1 : ℝ) / 2) :=
+        Real.rpow_nonneg (mul_nonneg (by norm_num) hpos.le) _
+      have hsq : (((2 : ℝ) * coef (2 : ℝ) (2 : ℝ) (1 : ℝ) n) ^
+            ((1 : ℝ) / 2)) ^ 2 =
+          (2 : ℝ) * coef (2 : ℝ) (2 : ℝ) (1 : ℝ) n := by
+        rw [← Real.rpow_natCast,
+          ← Real.rpow_mul (mul_nonneg (by norm_num) hpos.le),
+          show (1 : ℝ) / 2 * ((2 : ℕ) : ℝ) = 1 by norm_num, Real.rpow_one]
+      show (2 : ℝ) ^ (n + 1) ≤
+        next (2 : ℝ) (2 : ℝ) (coef (2 : ℝ) (2 : ℝ) (1 : ℝ) n)
+      unfold next
+      rw [Real.rpow_two, pow_succ]
+      nlinarith [ih, ht, hsq]
+  have hev : ∀ᶠ n : ℕ in atTop,
+      coef (2 : ℝ) (2 : ℝ) (1 : ℝ) n < Astar (2 : ℝ) (2 : ℝ) + 1 :=
+    htend.eventually (Iio_mem_nhds
+      (by linarith : Astar (2 : ℝ) (2 : ℝ) < Astar (2 : ℝ) (2 : ℝ) + 1))
+  obtain ⟨N, hN⟩ := eventually_atTop.1 hev
+  have hpow : ∀ᶠ n : ℕ in atTop,
+      Astar (2 : ℝ) (2 : ℝ) + 1 < (2 : ℝ) ^ n :=
+    (tendsto_pow_atTop_atTop_of_one_lt
+      (show (1 : ℝ) < 2 by norm_num)).eventually_gt_atTop
+      (Astar (2 : ℝ) (2 : ℝ) + 1)
+  obtain ⟨M, hM⟩ := eventually_atTop.1 hpow
+  have h1 := hN (N + M) (Nat.le_add_right N M)
+  have h2 := hcoef (N + M)
+  have h3 : (2 : ℝ) ^ M ≤ (2 : ℝ) ^ (N + M) :=
+    pow_le_pow_right₀ (by norm_num) (Nat.le_add_left M N)
+  have h4 := hM M le_rfl
+  linarith
+
 end CRRAValueIteration
 
 end
@@ -369,3 +431,5 @@ end
 #print axioms CRRAValueIteration.value_iteration
 #print axioms CRRAValueIteration.unique
 #print axioms CRRAValueIteration.hom_concave
+#print axioms CRRAValueIteration.coef_tendsto_witness
+#print axioms CRRAValueIteration.coef_without_k_lt_one_NEGATIVE

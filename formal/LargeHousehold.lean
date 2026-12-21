@@ -56,8 +56,59 @@ theorem no_wealth_free_rate :
     have := mul_nonneg (sub_nonneg.2 hk) hf
     nlinarith
 
+/-! ## Concrete witness and NEGATIVE for `no_wealth_free_rate`
+
+The witness is the rate `κ = 1 / 2`: its objective values at
+`W = 1` and `W = 1 / 10` are `3 / 8` and `39 / 8000`, and
+`no_wealth_free_rate` applied by name says it is not optimal
+at both wealths. The headline has no hypotheses; the named
+condition inside it is `κ ∈ Icc 0 1`. The NEGATIVE keeps the
+same objective and the same two wealths but takes
+`κ = -20`, dropping that condition: outside `[0, 1]` the
+rate `-20` beats every rate in `[0, 1]` at both wealths
+(`obj 1 (-20) = 7980`, `obj (1 / 10) (-20) = 21 / 50`), so
+the conclusion fails without the domain restriction. -/
+
+/-- Non-vacuity witness: `no_wealth_free_rate` applied by
+name at the concrete rate `κ = 1 / 2`. -/
+theorem no_wealth_free_rate_witness :
+    obj 1 (1 / 2) = 3 / 8 ∧ obj (1 / 10) (1 / 2) = 39 / 8000 ∧
+    ¬ ((∀ κ' ∈ Icc (0 : ℝ) 1, obj 1 κ' ≤ obj 1 (1 / 2)) ∧
+      ∀ κ' ∈ Icc (0 : ℝ) 1, obj (1 / 10) κ' ≤ obj (1 / 10) (1 / 2)) := by
+  refine ⟨by norm_num [obj], by norm_num [obj], fun h => ?_⟩
+  exact no_wealth_free_rate
+    ⟨1 / 2, ⟨by norm_num, by norm_num⟩, h⟩
+
+/-- NEGATIVE: the same objective at the same two wealths with
+`κ = -20`. The named condition `κ ∈ Icc 0 1` is dropped, and
+`-20` is optimal at both wealths over `[0, 1]`. -/
+theorem no_wealth_free_rate_hκ_drop_NEGATIVE :
+    ¬ ((-20 : ℝ) ∈ Icc 0 1) ∧
+    (∀ κ' ∈ Icc (0 : ℝ) 1, obj 1 κ' ≤ obj 1 (-20)) ∧
+    ∀ κ' ∈ Icc (0 : ℝ) 1, obj (1 / 10) κ' ≤ obj (1 / 10) (-20) := by
+  refine ⟨fun h => by linarith [h.1], fun κ' hκ' => ?_,
+    fun κ' hκ' => ?_⟩
+  · rw [obj_one, obj_one]
+    have hR : (-20 : ℝ) - (-20) ^ 3 = 7980 := by norm_num
+    rw [hR]
+    have h3 : (0 : ℝ) ≤ κ' ^ 3 := pow_nonneg hκ'.1 3
+    linarith [hκ'.2]
+  · rw [obj_tenth, obj_tenth]
+    have hR : (-20 : ℝ) * (1 - -20) * (19 + -20) / 1000 = 21 / 50 := by
+      norm_num
+    rw [hR]
+    have hprod : κ' * (1 - κ') ≤ 1 / 4 := by
+      nlinarith [sq_nonneg (κ' - 1 / 2)]
+    have hbound : κ' * (1 - κ') * (19 + κ') ≤ 1 / 4 * 20 :=
+      mul_le_mul hprod (by linarith [hκ'.2] : 19 + κ' ≤ 20)
+        (by linarith [hκ'.1] : (0 : ℝ) ≤ 19 + κ')
+        (by norm_num : (0 : ℝ) ≤ 1 / 4)
+    linarith
+
 end LargeHousehold
 
 end
 
 #print axioms LargeHousehold.no_wealth_free_rate
+#print axioms LargeHousehold.no_wealth_free_rate_witness
+#print axioms LargeHousehold.no_wealth_free_rate_hκ_drop_NEGATIVE

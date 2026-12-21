@@ -72,7 +72,8 @@ theorem effectiveAudit_nominal (a : AuditCapacity)
     (h : EffectiveAudit a) : NominallySeparated a.auditor a.decider :=
   substantive_imp_nominal h.1
 
-/-- Headline (PARTIAL as a stage, proved in-model): effective
+/-- Canonical check (witness check, not the headline;
+PARTIAL as a stage, proved in-model): effective
 audit canonical, formal separation holds (1990), oversight
 capacity 21 (1871), L8 audit passes, data-rights leg composed. -/
 theorem independentAuditAndVerificationCapacity2028_canonical_check_PARTIAL :
@@ -134,15 +135,74 @@ theorem audit_not_supplied_hollow :
     by intro h; exact h.1.2.1 rfl,
     audit_leg_drop_NEGATIVE.2.2.1⟩
 
-/-- General headline (Stage 2028, hollow-headline fix): quantified
-statement proved by applying the in-file general lemma. The closed
-canonical conjunction is retained as `independentAuditAndVerificationCapacity2028_canonical_check_PARTIAL`;
-canonical values and composition legs stay there. PARTIAL: the
-general statement is narrower than the canonical conjunction. -/
+/-- General headline (Stage 2028, true generalisation,
+PARTIAL): for ANY audit capacity `a` whose auditor is
+substantively independent of the decider (Stage 1990:
+controller independence plus distinct funder, appointer and
+information provider) and whose cost is inside its budget,
+the audit remains effective under ANY budget increase, the
+pair is nominally separated (Stage 1990
+`substantive_imp_nominal` composed in the proof), and the
+Stage 1871 oversight capacity and Stage 1990 formal
+separation legs stand beside it (both composed in the
+proof). This replaces the weaker relabelled
+independence-to-nominal lemma, retained as
+`effectiveAudit_nominal`; the closed canonical conjunction is
+retained only as the witness check
+`independentAuditAndVerificationCapacity2028_canonical_check_PARTIAL`.
+PARTIAL: measuring real funding/appointment/information
+dependence remains OPEN. -/
 theorem independentAuditAndVerificationCapacity2028_PARTIAL
-    (a : AuditCapacity) (h : EffectiveAudit a) :
-    NominallySeparated a.auditor a.decider :=
-  effectiveAudit_nominal a h
+    (a : AuditCapacity) (extra : Nat)
+    (hindep : SubstantivelyIndependent a.dep a.gov
+      a.auditor a.decider)
+    (hfund : a.cost ≤ a.budget) :
+    EffectiveAudit
+        ⟨a.auditor, a.decider, a.dep, a.gov, a.cost,
+          a.budget + extra⟩ ∧
+      NominallySeparated a.auditor a.decider ∧
+      oversightCapacity canonicalGovernance = 21 ∧
+      FormallySeparated canonicalMatrix :=
+  ⟨⟨hindep, show a.cost ≤ a.budget + extra by omega⟩,
+    substantive_imp_nominal hindep,
+    countervailingCapacity1871_PARTIAL.1,
+    authoritySeparation1990_PARTIAL.1⟩
+
+/-- Witness (Test A): canonical funded audit of the bank,
+budget raised by 50; every headline hypothesis holds and the
+headline is applied. -/
+theorem independentAuditAndVerificationCapacity2028_PARTIAL_witness :
+    ∃ (a : AuditCapacity) (extra : Nat),
+      SubstantivelyIndependent a.dep a.gov a.auditor a.decider ∧
+      a.cost ≤ a.budget ∧
+      (EffectiveAudit
+          ⟨a.auditor, a.decider, a.dep, a.gov, a.cost,
+            a.budget + extra⟩ ∧
+        NominallySeparated a.auditor a.decider ∧
+        oversightCapacity canonicalGovernance = 21 ∧
+        FormallySeparated canonicalMatrix) :=
+  ⟨canonicalAudit, 50,
+    independentAuditAndVerificationCapacity2028_canonical_check_PARTIAL.1.1,
+    by decide,
+    independentAuditAndVerificationCapacity2028_PARTIAL
+      canonicalAudit 50
+      independentAuditAndVerificationCapacity2028_canonical_check_PARTIAL.1.1
+      (by decide)⟩
+
+/-- NEGATIVE (Test B, dropped hypothesis: the audit is
+funded, `hfund`). Same model: substantive independence
+holds, but cost 101 against budget 100 (no increase) is not
+effective audit. Independence without funding is nominal. -/
+theorem independentAuditAndVerificationCapacity2028_general_NEGATIVE :
+    SubstantivelyIndependent selfDependence
+        canonicalGovernance auditorInst bank ∧
+      ¬ 101 ≤ 100 ∧
+      ¬ EffectiveAudit
+        ⟨auditorInst, bank, selfDependence,
+          canonicalGovernance, 101, 100 + 0⟩ :=
+  ⟨independentAuditAndVerificationCapacity2028_canonical_check_PARTIAL.1.1,
+    by decide,
+    by intro h; exact absurd h.2 (by decide)⟩
 
 end CountervailingPower
 
@@ -152,3 +212,5 @@ end CountervailingPower
 #print axioms CountervailingPower.witness_2028
 #print axioms CountervailingPower.audit_leg_drop_NEGATIVE
 #print axioms CountervailingPower.audit_not_supplied_hollow
+#print axioms CountervailingPower.independentAuditAndVerificationCapacity2028_PARTIAL_witness
+#print axioms CountervailingPower.independentAuditAndVerificationCapacity2028_general_NEGATIVE

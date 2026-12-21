@@ -61,6 +61,11 @@ Euler growth factor, and the sign of the saving and share responses.
   the Stage 1146/1172 form misstates the quantity demanded there.
   Share-based accounting is a log-utility theorem, not a household
   theorem.
+- `crra_demand_witness`: headline applied by name at
+  `σ = 2, θ = 1/2, p = 1, e = 1`.
+- `crra_demand_negative_theta_one` (NEGATIVE): dropping
+  `hθ1 : θ < 1` to `θ = 1` (other headline hypotheses retained) makes
+  goods demand zero, so the headline's strict positivity fails.
 
 ## Built on
 
@@ -82,10 +87,9 @@ predecessor result, not used in proofs at `σ ≠ 1`.
 
 ## Verification
 
-Integrated in v2.31, compiled in the library (no local
-oleans for `CRRAPrecaution`/`HouseholdComputeDemand` in this
-checkout); a stub-signature compile attempt timed out at 280s during
-Mathlib import loading with no errors emitted: inconclusive, not a
-pass. Integration build / CI compiles the integrated library. No
-sorry/admit; `#print axioms` per declaration. Named arguments
-supplied explicitly on citations with implicit parameters.
+The witness/NEGATIVE pair above was added in a backfill round that
+did not compile locally; CI is the verdict for it. No sorry/admit in
+the additions. The module carries 9 qualified `#print axioms` lines
+(7 pre-existing theorems plus the added pair); manifest and
+axiom-log entries follow CI confirmation. Named arguments supplied
+explicitly on citations with implicit parameters.

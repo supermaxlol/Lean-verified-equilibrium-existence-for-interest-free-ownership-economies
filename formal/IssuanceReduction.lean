@@ -117,9 +117,64 @@ theorem eq_to_forward (g σ c γ : ℝ) (b x0 : H → ℝ) (hb : ∀ h, 0 < b h)
     unfold ex
     ring
 
+/-- Concrete equilibrium path from `witness_unique_noissuance`. -/
+def witnessX (t : ℕ) : Fin 2 → ℝ :=
+  if t = 0 then ![3 / 64, 1 / 32] else ![1 / 2, 1 / 2]
+
+/-- Concrete return path from `witness_unique_noissuance`. -/
+def witnessQ (t : ℕ) : ℝ := if t = 0 then 32 else 1
+
+/-- Witness for `eq_to_forward`: the concrete equilibrium of
+`witness_unique_noissuance` (`g = 0`, `σ = 2`, `c = 6 / 7`, `γ = 5 / 4`, patience
+`![1, 2]`, start `![3 / 64, 1 / 32]`, horizon `1`, return `32`); the forward
+cohort form is obtained by applying the headline. -/
+theorem eq_to_forward_witness :
+    (∀ h, v (5 / 4) ![1, 2] 1 witnessQ witnessX h 0
+      = (![3 / 64, 1 / 32] : Fin 2 → ℝ) h / Tm (5 / 4) ![1, 2] 1 witnessQ h 0) ∧
+    (∀ t < 1, P (5 / 4) ![1, 2] 1 witnessQ witnessX (t + 1)
+      = ∑ h, v (5 / 4) ![1, 2] 1 witnessQ witnessX h t * Tm (5 / 4) ![1, 2] 1 witnessQ h (t + 1)) ∧
+    (∀ t < 1, ∀ h, v (5 / 4) ![1, 2] 1 witnessQ witnessX h (t + 1)
+      = amp 0 2 / (1 + 0) * v (5 / 4) ![1, 2] 1 witnessQ witnessX h t
+        + 0 * 2 * (6 / 7) / (1 + 0) * P (5 / 4) ![1, 2] 1 witnessQ witnessX (t + 1)
+          / Tm (5 / 4) ![1, 2] 1 witnessQ h (t + 1)) ∧
+    (∀ t ≤ 1, rho (rr (5 / 4) witnessQ) t
+      = P (5 / 4) ![1, 2] 1 witnessQ witnessX t ^ (((5 / 4 : ℝ) - 1) / (5 / 4))) := by
+  obtain ⟨_, _, _, _, he, hQ, _⟩ := witness_unique_noissuance
+  refine eq_to_forward 0 2 (6 / 7) (5 / 4) ![1, 2] ![3 / 64, 1 / 32] ?_ (by norm_num)
+    (by norm_num) 1 witnessX witnessQ he hQ
+  intro h
+  fin_cases h <;> norm_num
+
+/-- NEGATIVE for `T_step`, dropping the named hypothesis `hb` (positive patience)
+in the same model with patience `![-2, 2]`: the annuity factor vanishes, the
+savings rate is `0` by the division convention, and the tail identity fails
+(`-1 ≠ 0`). -/
+theorem T_step_NEGATIVE :
+    ¬ (∀ h, 0 < (![-2, 2] : Fin 2 → ℝ) h) ∧
+      Tm (5 / 4) ![-2, 2] 1 witnessQ 0 1
+        ≠ savN (5 / 4) ![-2, 2] 1 witnessQ 0 0 * Tm (5 / 4) ![-2, 2] 1 witnessQ 0 0 := by
+  have hex : ex (5 / 4 : ℝ) = -1 / 5 := by norm_num [ex]
+  have hpow : (32 : ℝ) ^ (-1 / 5 : ℝ) = 1 / 2 := by
+    rw [show (32 : ℝ) = (2 : ℝ) ^ (5 : ℕ) by norm_num,
+      ← Real.rpow_natCast, ← Real.rpow_mul (by norm_num),
+      show ((5 : ℕ) : ℝ) * (-1 / 5) = -1 by norm_num, Real.rpow_neg_one]
+    norm_num
+  constructor
+  · intro h
+    have h0 := h 0
+    norm_num at h0
+  · have hsav : savN (5 / 4) ![-2, 2] 1 witnessQ 0 0 = 0 := by
+      norm_num [savN, F, rr, witnessQ, hex, hpow]
+    have hTm : Tm (5 / 4) ![-2, 2] 1 witnessQ 0 1 = -1 := by
+      norm_num [Tm, Tc, rho, rr, witnessQ, hex, hpow, Finset.sum_Ico_eq_sum_range, Finset.sum_range_succ]
+    rw [hsav, hTm]
+    norm_num
+
 end IssuanceReduction
 
 end
 
 #print axioms IssuanceReduction.T_step
 #print axioms IssuanceReduction.eq_to_forward
+#print axioms IssuanceReduction.eq_to_forward_witness
+#print axioms IssuanceReduction.T_step_NEGATIVE

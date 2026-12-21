@@ -140,6 +140,64 @@ theorem dichotomy (hXm : ∀ i, Measurable (X i)) (hX : iIndepFun X μ)
     exact lt_asymm hs (hN n hn)
   · exact chung_fuchs hXm hX hid hint
 
+/-! ## Concrete witness and NEGATIVE for `chung_fuchs`
+
+One-point space with the Dirac measure. Witness moves are constantly
+`0` (integrable, mean zero). The NEGATIVE keeps the same space with
+moves constantly `1`, dropping the named hypothesis `h0`: the moves
+stay integrable but the mean is `1`, and `|S n| < 1 / 2` never holds
+for `n ≥ 2`. -/
+
+/-- Non-vacuity witness. Every hypothesis of `chung_fuchs` holds for
+constant zero moves on the one-point space (`hXm`, `hX`, `hid`,
+`hint` and `h0` are checked in the proof), and the headline is
+applied by name: almost surely the walk returns within every
+`δ > 0` infinitely often. -/
+theorem chung_fuchs_witness :
+    ∀ᵐ ω ∂(Measure.dirac ()), ∀ δ : ℝ, 0 < δ → ∀ m, ∃ n, m ≤ n ∧
+      |KnifeWindow.S id (fun (_ : ℕ) (_ : Unit) => (0 : ℝ)) n ω| < δ := by
+  have hX : iIndepFun (fun (_ : ℕ) (_ : Unit) => (0 : ℝ)) (Measure.dirac ()) := by
+    rw [iIndepFun_iff_map_fun_eq_infinitePi_map (fun _ => measurable_const)]
+    simp
+  exact chung_fuchs (Ω := Unit) (μ := Measure.dirac ())
+    (X := fun (_ : ℕ) (_ : Unit) => (0 : ℝ))
+    (fun _ => measurable_const) hX
+    (fun _ => IdentDistrib.refl measurable_const.aemeasurable)
+    (integrable_const 0) (by simp)
+
+/-- NEGATIVE. The same one-point space, but moves are constantly `1`:
+`hXm`, `hX`, `hid` and `hint` are retained, while the named
+hypothesis `h0` of `chung_fuchs` is dropped, since the mean is `1`.
+The conclusion fails at `δ = 1 / 2`: `S n = n`, so `|S n| < 1 / 2`
+never holds for `n ≥ 2`. -/
+theorem chung_fuchs_h0_drop_NEGATIVE :
+    (∀ i, Measurable ((fun (_ : ℕ) (_ : Unit) => (1 : ℝ)) i)) ∧
+      iIndepFun (fun (_ : ℕ) (_ : Unit) => (1 : ℝ)) (Measure.dirac ()) ∧
+      (∀ i, IdentDistrib ((fun (_ : ℕ) (_ : Unit) => (1 : ℝ)) i)
+        ((fun (_ : ℕ) (_ : Unit) => (1 : ℝ)) 0) (Measure.dirac ()) (Measure.dirac ())) ∧
+      Integrable ((fun (_ : ℕ) (_ : Unit) => (1 : ℝ)) 0) (Measure.dirac ()) ∧
+      ¬ (∫ x, (fun (_ : ℕ) (_ : Unit) => (1 : ℝ)) 0 x ∂(Measure.dirac ()) = 0) ∧
+      ¬ ∀ᵐ ω ∂(Measure.dirac ()), ∀ δ : ℝ, 0 < δ → ∀ m, ∃ n, m ≤ n ∧
+          |KnifeWindow.S id (fun (_ : ℕ) (_ : Unit) => (1 : ℝ)) n ω| < δ := by
+  have hX : iIndepFun (fun (_ : ℕ) (_ : Unit) => (1 : ℝ)) (Measure.dirac ()) := by
+    rw [iIndepFun_iff_map_fun_eq_infinitePi_map (fun _ => measurable_const)]
+    simp
+  have hS : ∀ n (ω : Unit),
+      KnifeWindow.S id (fun (_ : ℕ) (_ : Unit) => (1 : ℝ)) n ω = n := by
+    intro n ω
+    simp [KnifeWindow.S]
+  refine ⟨fun _ => measurable_const, hX,
+    fun _ => IdentDistrib.refl measurable_const.aemeasurable,
+    integrable_const 1, by simp, ?_⟩
+  intro hcon
+  obtain ⟨ω, hω⟩ := hcon.exists
+  obtain ⟨n, hn, hlt⟩ := hω (1 / 2) (by norm_num) 2
+  rw [hS] at hlt
+  have hnR : (2 : ℝ) ≤ n := by exact_mod_cast hn
+  rw [abs_of_nonneg (Nat.cast_nonneg n)] at hlt
+  linarith
+
+
 end KnifeChungFuchs
 
 end
@@ -147,3 +205,5 @@ end
 #print axioms KnifeChungFuchs.sum_infinite
 #print axioms KnifeChungFuchs.chung_fuchs
 #print axioms KnifeChungFuchs.dichotomy
+#print axioms KnifeChungFuchs.chung_fuchs_witness
+#print axioms KnifeChungFuchs.chung_fuchs_h0_drop_NEGATIVE

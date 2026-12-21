@@ -129,6 +129,55 @@ theorem formation_to_cycle [Nonempty I] {Av : (J → ℝ) → Finset J} (hAv : �
   obtain ⟨h1, -, h3, -⟩ := formed_cycle hAv P hr hg Pl E he s hL hτ0 hτ1 hX hm cert ξ σ
   exact ⟨q, a, he, h1, h3⟩
 
+/-! ### Concrete witness and NEGATIVE (backfill) -/
+
+/-- Concrete plan: capacity `10`, physical cost, buffer and outside option each `1`. -/
+def witnessPlan : Plan :=
+  ⟨(10 : ℕ), (1 : ℝ), (1 : ℝ), (1 : ℝ), by norm_num, by norm_num, by norm_num, by norm_num,
+    by norm_num⟩
+
+/-- Concrete one-buyer, one-state economy with income and output each `1`. -/
+def witnessEconomy : Economy (Fin 1) (Fin 1) where
+  buyers := fun _ : Fin 1 =>
+    ⟨(1 : ℝ), (1 : ℝ), fun _ : Fin 1 => (1 : ℝ), fun _ : Fin 1 => (1 : ℝ),
+      fun _ : Fin 1 => (1 : ℝ), fun _ : Fin 1 => (1 : ℝ), by norm_num, by norm_num,
+      fun _ : Fin 1 => by norm_num, fun _ : Fin 1 => by norm_num,
+      fun _ : Fin 1 => by norm_num, fun _ : Fin 1 => by norm_num⟩
+  output := fun _ : Fin 1 => (1 : ℝ)
+  output_nonneg := fun _ : Fin 1 => by norm_num
+  commonOutput := fun (_ : Fin 1) (_ : Fin 1) => rfl
+
+/-- Witness: `seed_ok` and `seed_accounts` applied by name to the concrete plan and economy,
+loss `2` (exhausting the buffer `1`, within the loss bound) and seed contribution `1 / 2`.
+The formation equilibrium itself is supplied as the named hypothesis `he`, as in `seed_ok`. -/
+theorem witness_791 (q : ℝ) (a : Fin 1 → ℝ) (he : Equilibrium witnessPlan witnessEconomy q a) :
+    FOk (seed witnessPlan witnessEconomy a (0 : Fin 1) (2 : ℝ) (1 / 2 : ℝ)
+        (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))) ∧
+      ∑ i : Fin 1, (seed witnessPlan witnessEconomy a (0 : Fin 1) (2 : ℝ) (1 / 2 : ℝ)
+          (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))).1.1 i
+        + (seed witnessPlan witnessEconomy a (0 : Fin 1) (2 : ℝ) (1 / 2 : ℝ)
+          (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))).2
+        = ∑ i : Fin 1, resources witnessPlan witnessEconomy a (0 : Fin 1) (2 : ℝ) i
+          + max (witnessPlan.buffer - (2 : ℝ)) 0 :=
+  ⟨seed_ok witnessPlan witnessEconomy he (0 : Fin 1)
+      (by norm_num [supply, witnessPlan, witnessEconomy]) (by norm_num) (by norm_num)
+      (fun _ : Fin 1 => by norm_num) (fun _ : Fin 1 => by norm_num),
+    seed_accounts witnessPlan witnessEconomy a (0 : Fin 1) (2 : ℝ) (1 / 2 : ℝ)
+      (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))⟩
+
+/-- NEGATIVE: same plan, economy, equilibrium hypothesis and loss `2`, seed contribution `0`,
+dropping `seed_ok`'s named hypothesis `hτ0 : 0 < τ0`. The buffer is exhausted
+(`max (1 - 2) 0 = 0`), so the seeded fund is `0` and the state is not admissible. -/
+theorem negative_791_drop_seed_contribution_pos (q : ℝ) (a : Fin 1 → ℝ)
+    (_he : Equilibrium witnessPlan witnessEconomy q a) :
+    ¬ FOk (seed witnessPlan witnessEconomy a (0 : Fin 1) (2 : ℝ) (0 : ℝ)
+        (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))) := by
+  intro h
+  have hfund := h.2
+  norm_num [seed, witnessPlan] at hfund
+
+#print axioms FormedCycle.witness_791
+#print axioms FormedCycle.negative_791_drop_seed_contribution_pos
 #print axioms FormedCycle.resources_pos
 #print axioms FormedCycle.seed_ok
 #print axioms FormedCycle.seed_accounts

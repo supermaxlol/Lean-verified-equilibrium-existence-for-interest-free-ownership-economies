@@ -4,7 +4,11 @@
 Status: **PARTIAL**. Goods convergence uses full depreciation and fixed labour. Goods output has no productive compute. Coupled partial depreciation convergence is OPEN.
 **Module:** `formal/ComputeTransitionStability.lean`
 **Label:** PARTIAL
-**Declarations:** 8 theorems, each with `#print axioms`.
+**Declarations:** 10 theorems, each with `#print axioms`. Label PARTIAL
+matches the formal header. Backfill additions (`witness_goods_log_gap`,
+`goods_log_gap_NEGATIVE_dropping_hK0`) were not compiled in this round
+and no CI verdict for them is in evidence; qualified `#print axioms`
+lines are present, but their audit output is not in evidence.
 
 ## What is proved
 
@@ -36,6 +40,12 @@ Status: **PARTIAL**. Goods convergence uses full depreciation and fixed labour. 
   stock-flow accounts clear, yet the path is an exact two-cycle and does not
   converge from any other initial stock (Stage 1162 `persistent_cycle`).
   Dated clearing plus dated funding does not imply convergence.
+- `witness_goods_log_gap`: `goods_log_gap` applied by name at
+  `A = 2`, `α = β = 1 / 2`, `K0 = 1`, `t = 1`.
+- `goods_log_gap_NEGATIVE_dropping_hK0` (NEGATIVE): same parameters
+  except `K0 = 0`, dropping only the named hypothesis `hK0 : 0 < K0`;
+  `Kp` at `t = 1` is `0` while `Ks = 1 / 4`, so the log-gap identity
+  fails.
 
 ## Supplied vs derived
 

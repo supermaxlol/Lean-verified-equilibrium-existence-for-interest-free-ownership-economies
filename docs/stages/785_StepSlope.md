@@ -22,3 +22,26 @@ settles the one-state case (no idiosyncratic risk) exactly.
 - One-state case: CLOSED (sharp condition, with a counterexample at the boundary).
 - Multi-state case with increasing returns: OPEN. It needs a bound on how the optimum moves with `a` and `c`
   state by state.
+
+## Witness / NEGATIVE backfill (check-first, this round)
+
+A sharpness NEGATIVE was already present (`continuum`,
+`continuum_opt`), but no concrete witness applying `step_unique`
+by name; added `StepSlope.step_unique_witness` (one household,
+`γ = 1`, `y = 2`, ratio `r A = 1 - A/2` falling at rate
+`k = 1/2`, so `k/(1+γ) = 1/4 < 1`: `A = 2/3` is a step and any
+two steps coincide, by `step_unique` applied by name) and
+`StepSlope.step_unique_without_slope_bound_NEGATIVE` (same
+household with `r A = 2 - 2A`, `k = 2`, dropping the named
+hypothesis `hK : ∑ h, k h / (1 + γ h) < 1` with the other
+hypotheses retained; both `1/4` and `1/2` are steps, so
+uniqueness fails — the `continuum` boundary stated for
+`step_unique` itself), each with a qualified `#print axioms`.
+**Label mismatch flagged:** this note said PARTIAL while the
+module header carried no status label; the header has been
+aligned to `Status: PARTIAL.` so header and note agree (the
+multi-state case above stays OPEN). Honest status of this round:
+the additions are **not compiled** (no local compile run) and
+the new axiom audits are **not in evidence** until a compile/CI
+verdict covers them; the compiled/audit evidence above is for
+the pre-existing declarations.

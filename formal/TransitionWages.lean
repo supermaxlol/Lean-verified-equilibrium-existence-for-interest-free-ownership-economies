@@ -81,6 +81,30 @@ theorem decentralised {I : Type*} [Fintype I] [DecidableEq I] (α A β K0 : ℝ)
   have hr := TransitionEuler.resources α A β K0 t
   linarith
 
+/-- Concrete witness. Two households with equal labour weights, capital
+share one half, productivity two, patience one half, starting stock one,
+holder household zero, at date zero. Total consumption equals planner
+consumption, by `decentralised`. -/
+theorem decentralised_witness :
+    ∑ i : Fin 2, consumption (1 / 2 : ℝ) 2 1 (fun _ : Fin 2 => (1 / 2 : ℝ))
+      (fun i : Fin 2 => if i = 0 then kpath (1 / 2 : ℝ) 2 (1 / 2) 1 0 else 0)
+      (fun i : Fin 2 => if i = 0 then kpath (1 / 2 : ℝ) 2 (1 / 2) 1 (0 + 1) else 0) i =
+      cpath (1 / 2 : ℝ) 2 (1 / 2) 1 0 :=
+  decentralised (1 / 2 : ℝ) 2 (1 / 2) 1 (fun _ : Fin 2 => (1 / 2 : ℝ)) 0
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num [Fin.sum_univ_two]) 0
+
+/-- NEGATIVE. Drop the named hypothesis `hℓ` that labour weights sum to
+one. At the same capital share, productivity, patience and starting
+stock, with one household of labour weight zero, total consumption at
+date zero is one half, not planner consumption three halves. -/
+theorem decentralised_NEGATIVE :
+    ¬ ∑ i : Fin 1, consumption (1 / 2 : ℝ) 2 1 (fun _ : Fin 1 => (0 : ℝ))
+      (fun i : Fin 1 => if i = 0 then kpath (1 / 2 : ℝ) 2 (1 / 2) 1 0 else 0)
+      (fun i : Fin 1 => if i = 0 then kpath (1 / 2 : ℝ) 2 (1 / 2) 1 (0 + 1) else 0) i =
+      cpath (1 / 2 : ℝ) 2 (1 / 2) 1 0 := by
+  norm_num [consumption, income, rgross, mpk, cpath, kpath]
+
 end TransitionWages
 
 #print axioms TransitionWages.rgross_one
@@ -89,3 +113,5 @@ end TransitionWages
 #print axioms TransitionWages.holder_euler
 #print axioms TransitionWages.cons_split
 #print axioms TransitionWages.decentralised
+#print axioms TransitionWages.decentralised_witness
+#print axioms TransitionWages.decentralised_NEGATIVE

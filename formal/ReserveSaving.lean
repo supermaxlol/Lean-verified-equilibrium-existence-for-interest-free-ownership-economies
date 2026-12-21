@@ -81,6 +81,55 @@ theorem lumpsum_not_euler {β R X y : ℝ} (hβ1 : β < 1) (hX : 0 < X) (hy : 0 
     β * R < (1 - β) * (R * (β * X) + y) / ((1 - β) * X) := by
   rw [lumpsum_euler_gap hβ1 hX]; linarith [div_pos hy hX]
 
+/-- Witness: one state (`Sx = Unit`) with probability `1`, gross
+return `R = 2`, discount factor `β = 1 / 2`, consumption `c = 1`
+and resources `X = 2`. `random_bellman_le` applied by name gives
+that consuming `1` does not beat the candidate value at the
+certainty-equivalent return. -/
+theorem random_bellman_le_witness :
+    Real.log (1 : ℝ) + (1 / 2 : ℝ) * ∑ s : Unit,
+        (fun _ => (1 : ℝ) : Unit → ℝ) s *
+          saverValue (1 / 2 : ℝ) ((fun _ => (2 : ℝ) : Unit → ℝ) s)
+            ((fun _ => (2 : ℝ) : Unit → ℝ) s * (2 - 1)) ≤
+      saverValue (1 / 2 : ℝ)
+        (Real.exp (EL (fun _ => (1 : ℝ) : Unit → ℝ) (fun _ => (2 : ℝ) : Unit → ℝ))) 2 := by
+  have hp1 : ∑ s : Unit, (fun _ => (1 : ℝ) : Unit → ℝ) s = 1 := by
+    simp only [Finset.univ_unique, Finset.sum_singleton]
+  have hR : ∀ s : Unit, 0 < (fun _ => (2 : ℝ) : Unit → ℝ) s :=
+    fun _ => by norm_num
+  exact random_bellman_le hp1 hR (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+/-- NEGATIVE: the same one-state model (probability `1`, return
+`R = 2`, consumption `c = 1`, resources `X = 2` retained) with
+discount factor `β = 2`, dropping the named hypothesis
+`hβ1 : β < 1` of `random_bellman_le`: the Bellman inequality
+fails, since after evaluating `EL = log 2` and the candidate
+value it reads `6 * log 2 ≤ 3 * log 2` with `log 2 > 0`. -/
+theorem random_bellman_le_without_discount_bound_NEGATIVE :
+    ¬ (Real.log (1 : ℝ) + (2 : ℝ) * ∑ s : Unit,
+        (fun _ => (1 : ℝ) : Unit → ℝ) s *
+          saverValue (2 : ℝ) ((fun _ => (2 : ℝ) : Unit → ℝ) s)
+            ((fun _ => (2 : ℝ) : Unit → ℝ) s * (2 - 1)) ≤
+      saverValue (2 : ℝ)
+        (Real.exp (EL (fun _ => (1 : ℝ) : Unit → ℝ) (fun _ => (2 : ℝ) : Unit → ℝ))) 2) := by
+  intro h
+  have hEL : EL (fun _ => (1 : ℝ) : Unit → ℝ) (fun _ => (2 : ℝ) : Unit → ℝ) =
+      Real.log 2 := by
+    unfold EL
+    simp only [Finset.univ_unique, Finset.sum_singleton]
+    exact one_mul _
+  rw [hEL, Real.exp_log (by norm_num : (0 : ℝ) < 2)] at h
+  unfold saverValue valueConst at h
+  simp only [Finset.univ_unique, Finset.sum_singleton, Real.log_one] at h
+  have e1 : Real.log (1 - (2 : ℝ)) = 0 := by
+    rw [show (1 : ℝ) - 2 = -1 by norm_num, Real.log_neg_eq_log, Real.log_one]
+  have e2 : Real.log (2 * (2 - (1 : ℝ))) = Real.log 2 := by
+    rw [show (2 : ℝ) * (2 - 1) = 2 by norm_num]
+  rw [e1, e2] at h
+  ring_nf at h
+  have hlog : (0 : ℝ) < Real.log 2 := Real.log_pos (by norm_num)
+  linarith
+
 end ReserveSaving
 
 end
@@ -89,3 +138,5 @@ end
 #print axioms ReserveSaving.random_bellman_le
 #print axioms ReserveSaving.random_bellman_eq
 #print axioms ReserveSaving.lumpsum_not_euler
+#print axioms ReserveSaving.random_bellman_le_witness
+#print axioms ReserveSaving.random_bellman_le_without_discount_bound_NEGATIVE

@@ -1,8 +1,8 @@
 # Stage 830 — JointConstitution (the companions of 823 inside one theorem)
 
-Status: PROVED
+Status: PROVED (the formal header carries no explicit status label — mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded)
 
-File: [`formal/JointConstitution.lean`](../../formal/JointConstitution.lean) (5 theorems; imports UnanimousTranche, GeneralEvidence, IncomeFixedPoint, ReserveChoice, LossReserve). Status: **compiled** (fresh build of the release in CI: 0 errors, 0 warnings, 5 audited declarations using only `propext`, `Classical.choice` and `Quot.sound`, no sorryAx)
+File: [`formal/JointConstitution.lean`](../../formal/JointConstitution.lean) (5 theorems; imports UnanimousTranche, GeneralEvidence, IncomeFixedPoint, ReserveChoice, LossReserve). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for all declarations, but their audit output is not in evidence.
 
 ## Setting
 
@@ -36,6 +36,8 @@ shock. 824–827 and 829 each relax one of these. Here they hold together for on
 - The energy-to-compute fund is in Stage 831, not in this theorem.
 
 ## Witness and NEGATIVE
+
+Witness and NEGATIVE were already present in the formal file, so no formal change was made in this round.
 
 - `joint_constitution_witness` gives concrete primitives.
   Two households have patiences `1 / 2` and `3 / 4`.

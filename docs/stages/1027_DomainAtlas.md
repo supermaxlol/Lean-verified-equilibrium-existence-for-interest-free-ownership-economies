@@ -1,8 +1,10 @@
 # Stage 1027: DomainAtlas (uniqueness, stability and comparative statics on a stated domain)
 
-Status: PARTIAL (supplied inputs; see scope below).
+Status: PARTIAL (supplied inputs; see scope below). **Label mismatch flagged:** the formal
+header says **PROVED**; this note keeps the lower **PARTIAL** label (never upgraded here)
+because the domain results restate Stage 1025's PARTIAL headlines.
 
-File: [`formal/DomainAtlas.lean`](../../formal/DomainAtlas.lean) (32 audited declarations; imports Mathlib, `DecentralWelfare`, `InfiniteBoundary`, `RamseySpeed`, `TiedSavers`, `ManySaverBoundary`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/DomainAtlas.lean`](../../formal/DomainAtlas.lean) (34 audited declarations; imports Mathlib, `DecentralWelfare`, `InfiniteBoundary`, `RamseySpeed`, `TiedSavers`, `ManySaverBoundary`). Label: **PARTIAL** (mismatch with the formal header's PROVED flagged above, not upgraded). The witness/NEGATIVE backfill below is not compiled in this round and has no CI verdict in evidence.
 
 Setting: the economy `e` of Stage 1024. Write `n` for the number of household types,
 `k_s = (s A / δ)^(1/(1-α))` for the stationary capital intensity (Stage 1015's `ratio_ks`) and
@@ -51,8 +53,9 @@ economy `e` in one primitive, all other hypotheses kept).
   (Stage 1023's `lambda_one_vanishes'`).
 * `delta_zero`: `δ = 0`: an equilibrium exists, its capital tends to `+∞`, and there is no
   stationary state (Stage 1023).
-* `delta_one`: `δ = 1`: the formal equilibrium has `γ_t = 0`, the unit price is `0`, investment
-  is positive, and no issuance rate finances it (Stage 1023).
+* `delta_one`: `δ = 1`: **no** infinite-horizon equilibrium exists, because the financing
+  equation reads `0 = I_t` while investment is positive (Stage 1023; the earlier `γ_t = 0`
+  claim is withdrawn in the formal header).
 * `no_balanced_growth`: `δ + g ≤ 0` with `1 + g > 0`: growth equilibria exist, detrended capital
   tends to `+∞`, no growth equilibrium is a balanced path, and the detrended economy has no
   stationary state (Stage 1023).
@@ -68,6 +71,15 @@ economy `e` in one primitive, all other hypotheses kept).
 Status: **PARTIAL** (relabelled from PROVED: it restates the PARTIAL headlines of Stage 1025). The domain results are those of Stages 1015-1026 for
 the economy of Stage 1024 (constant saving share `s`, given `κ_i` and `m_i`); the boundary
 results are **NEGATIVE**.
+
+**Backfill witness and NEGATIVE** (not compiled, no CI verdict in evidence). The file already
+carried substantive boundary NEGATIVEs (`lambda_one_not_unique`, `delta_one`, `ks_alpha_not_mono`,
+etc.) but no concrete witness applying a headline by name.
+
+* `witness_gamma_star_strictMono`: `gamma_star_strictMono` applied by name at `δ₁ = 1 / 4`,
+  `δ₂ = 1 / 2`.
+* `gamma_star_strictMono_NEGATIVE_dropping_h2`: same `δ₁ = 1 / 4` with `δ₂ = 2`, dropping the
+  named hypothesis `h2` (`δ₂ < 1`) while keeping `h12`; the conclusion `1 / 3 < -2` is false.
 
 ## Not claimed
 

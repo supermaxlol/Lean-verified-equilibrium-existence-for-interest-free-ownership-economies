@@ -64,6 +64,45 @@ theorem market_shares {Hh : Type*} [Fintype Hh] [Nonempty Hh] {Sh : Hh → ℝ} 
   obtain ⟨v, hv, hb⟩ := spanned_attains (S := Sh h) hq hspan hp (hπ1 h)
   exact ⟨v, by rw [hv, market_rule hS hπ hR h], hb⟩
 
+/-- Witness: two states and two firms with identity payoffs, state prices
+`(1, 2)`, share prices `(1, 2)`, belief `(1/2, 1/2)`, savings `10`;
+`spanned_attains` applies: some portfolio buys the claims optimum. -/
+theorem spanned_attains_witness :
+    ∃ (R : Fin 2 → Fin 2 → ℝ) (p π : Fin 2 → ℝ) (q : Fin 2 → ℝ) (S : ℝ),
+      (∀ j, q j = ∑ s, p s * R s j) ∧ (∀ x : Fin 2 → ℝ, ∃ v, pay R v = x) ∧
+      (∀ s, 0 < p s) ∧ (∑ s, π s = 1) ∧
+      ∃ v, pay R v = LogPortfolio.opt S π p ∧ ∑ j, q j * v j = S := by
+  refine ⟨fun s j => if s = j then 1 else 0, ![1, 2], ![1 / 2, 1 / 2], ![1, 2], 10,
+    fun j => by fin_cases j <;> simp,
+    fun x => ⟨x, by funext s; fin_cases s <;> simp [pay]⟩,
+    fun s => by fin_cases s <;> norm_num,
+    by simp [Fin.sum_univ_two]; norm_num, ?_⟩
+  exact spanned_attains
+    (fun j => by fin_cases j <;> simp)
+    (fun x => ⟨x, by funext s; fin_cases s <;> simp [pay]⟩)
+    (fun s => by fin_cases s <;> norm_num)
+    (by simp [Fin.sum_univ_two]; norm_num)
+
+/-- NEGATIVE: dropping the named hypothesis `hspan` (spanning) with zero
+payoffs and zero share prices in the same market, every portfolio pays `0`
+while the claims optimum pays `5` in state `0`, so the conclusion fails. -/
+theorem spanned_attains_NEGATIVE :
+    ∃ (R : Fin 2 → Fin 2 → ℝ) (p π : Fin 2 → ℝ) (q : Fin 2 → ℝ) (S : ℝ),
+      (∀ j, q j = ∑ s, p s * R s j) ∧ ¬ (∀ x : Fin 2 → ℝ, ∃ v, pay R v = x) ∧
+      (∀ s, 0 < p s) ∧ (∑ s, π s = 1) ∧
+      ¬ ∃ v, pay R v = LogPortfolio.opt S π p ∧ ∑ j, q j * v j = S := by
+  refine ⟨fun _ _ => 0, ![1, 2], ![1 / 2, 1 / 2], ![0, 0], 10,
+    fun j => by fin_cases j <;> simp,
+    fun h => by
+      obtain ⟨v, hv⟩ := h ![1, 0]
+      have := congrFun hv 0
+      simp [pay] at this,
+    fun s => by fin_cases s <;> norm_num,
+    by simp [Fin.sum_univ_two]; norm_num, ?_⟩
+  rintro ⟨v, hv, -⟩
+  have := congrFun hv 0
+  simp [pay, LogPortfolio.opt] at this
+
 end SpannedPortfolio
 
 end
@@ -72,3 +111,5 @@ end
 #print axioms SpannedPortfolio.shares_optimal
 #print axioms SpannedPortfolio.spanned_attains
 #print axioms SpannedPortfolio.market_shares
+#print axioms SpannedPortfolio.spanned_attains_witness
+#print axioms SpannedPortfolio.spanned_attains_NEGATIVE
