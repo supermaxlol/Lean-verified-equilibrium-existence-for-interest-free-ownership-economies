@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 1888,
-  "audited_endpoints": 16265,
+  "module_count": 1889,
+  "audited_endpoints": 16289,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -38028,6 +38028,41 @@
         "PowerEmpirical.governance_drop_NEGATIVE",
         "PowerEmpirical.witness_2040",
         "PowerEmpirical.viable_nextState2040"
+      ],
+      "lint_warnings": 0
+    },
+    "EndogenousLoopClosure": {
+      "stage": "LOOP",
+      "title": "ENDOGENOUS_LOOP_CLOSURE",
+      "source": "formal/EndogenousLoopClosure.lean",
+      "source_sha256": "4868cb4fb31ff1928543745e8a18ca879197f08b0cd839c96b90ff65f285f56f",
+      "audit_log": "evidence/axioms/EndogenousLoopClosure.txt",
+      "audit_log_sha256": "52b09257c8ea4db9f79a456d6d2460e6e98444d79a97b0fb4b7de2b8c1d1df20",
+      "audited_declarations": [
+        "EndogenousLoopClosure.successorShares_eq_saveStep",
+        "EndogenousLoopClosure.viable_subset_kernel",
+        "EndogenousLoopClosure.kernel_eq_viable",
+        "EndogenousLoopClosure.viable_recursive",
+        "EndogenousLoopClosure.idle_start_doomed_NEGATIVE",
+        "EndogenousLoopClosure.goodsClear_iff_settlement",
+        "EndogenousLoopClosure.datedPrice_clears_iff",
+        "EndogenousLoopClosure.ownership_law_econ",
+        "EndogenousLoopClosure.retainedSettlement_of_exact",
+        "EndogenousLoopClosure.stockSettlement_of_flow",
+        "EndogenousLoopClosure.goodsBalance_of_legs",
+        "EndogenousLoopClosure.endogenous_loop_closes_PARTIAL",
+        "EndogenousLoopClosure.loop_closes_flow_form",
+        "EndogenousLoopClosure.ownerConsumption_path",
+        "EndogenousLoopClosure.loop_econ_unique",
+        "EndogenousLoopClosure.stockSettlement_of_conclusion",
+        "EndogenousLoopClosure.priceSlack_of_conclusion",
+        "EndogenousLoopClosure.balanced_witness",
+        "EndogenousLoopClosure.loop_fails_without_price",
+        "EndogenousLoopClosure.loop_fails_excess_saving",
+        "EndogenousLoopClosure.loop_fails_retained_short",
+        "EndogenousLoopClosure.settlement_forces_equal_patience_NEGATIVE",
+        "EndogenousLoopClosure.moving_witness",
+        "EndogenousLoopClosure.stock_runs_dry_NEGATIVE"
       ],
       "lint_warnings": 0
     }
