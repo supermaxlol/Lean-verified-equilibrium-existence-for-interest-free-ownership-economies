@@ -191,6 +191,54 @@ theorem crra_exists_unique [Nonempty J] (θ K : J → ℝ) (hθ : ∀ j, 0 < θ 
       (weights_pos (γ := γ) hpb hx)
       hq' hq⟩
 
+
+/-- Witness for `crra_exists_unique`: two issues, `θ = K = 1`, `γ = 2`,
+`S = 3`, beliefs `1/2`, payoffs `1`; every hypothesis is checked and
+`crra_exists_unique` is applied. -/
+theorem crra_exists_unique_witness :
+    (∀ j, 0 < (fun _ : Fin 2 => (1 : ℝ)) j) ∧
+      (∀ j, 0 < (fun _ : Fin 2 => (1 : ℝ)) j) ∧ (0 : ℝ) < 2 ∧ (0 : ℝ) < 3 ∧
+      (∀ j, 0 < (fun _ : Fin 2 => (1 / 2 : ℝ)) j) ∧
+      (∀ j, 0 < (fun _ : Fin 2 => (1 : ℝ)) j) ∧
+      ∃ q, MultiJoint (fun _ : Fin 2 => (1 : ℝ)) (fun _ : Fin 2 => (1 : ℝ))
+          (cesDemand 3 (1 / (2 : ℝ))
+            (weights 2 (fun _ : Fin 2 => (1 / 2 : ℝ)) (fun _ : Fin 2 => (1 : ℝ)))) q ∧
+        ∀ q', MultiJoint (fun _ : Fin 2 => (1 : ℝ)) (fun _ : Fin 2 => (1 : ℝ))
+            (cesDemand 3 (1 / (2 : ℝ))
+              (weights 2 (fun _ : Fin 2 => (1 / 2 : ℝ))
+                (fun _ : Fin 2 => (1 : ℝ)))) q' → q' = q := by
+  exact ⟨fun _ => one_pos, fun _ => one_pos, by norm_num, by norm_num,
+    fun _ => by norm_num, fun _ => one_pos,
+    crra_exists_unique _ _ (fun _ => one_pos) (fun _ => one_pos)
+      (by norm_num) (by norm_num) (fun _ => by norm_num) (fun _ => one_pos)⟩
+
+/-- NEGATIVE for `crra_exists_unique`: same two issues, `θ = K = 1`, `γ = 2`,
+beliefs `1/2`, payoffs `1`, but the named hypothesis `hS` (`0 < S`) is dropped
+at `S = 0`. Demand is then `0` while supply at positive prices is positive,
+so no equilibrium exists and the existence-and-uniqueness conclusion fails. -/
+theorem crra_exists_unique_NEGATIVE :
+    (∀ j, 0 < (fun _ : Fin 2 => (1 : ℝ)) j) ∧
+      (∀ j, 0 < (fun _ : Fin 2 => (1 : ℝ)) j) ∧ (0 : ℝ) < 2 ∧ ¬ (0 : ℝ) < 0 ∧
+      (∀ j, 0 < (fun _ : Fin 2 => (1 / 2 : ℝ)) j) ∧
+      (∀ j, 0 < (fun _ : Fin 2 => (1 : ℝ)) j) ∧
+      ¬ ∃ q, MultiJoint (fun _ : Fin 2 => (1 : ℝ)) (fun _ : Fin 2 => (1 : ℝ))
+          (cesDemand 0 (1 / (2 : ℝ))
+            (weights 2 (fun _ : Fin 2 => (1 / 2 : ℝ)) (fun _ : Fin 2 => (1 : ℝ)))) q ∧
+        ∀ q', MultiJoint (fun _ : Fin 2 => (1 : ℝ)) (fun _ : Fin 2 => (1 : ℝ))
+            (cesDemand 0 (1 / (2 : ℝ))
+              (weights 2 (fun _ : Fin 2 => (1 / 2 : ℝ))
+                (fun _ : Fin 2 => (1 : ℝ)))) q' → q' = q := by
+  refine ⟨fun _ => one_pos, fun _ => one_pos, by norm_num, by norm_num,
+    fun _ => by norm_num, fun _ => one_pos, fun h => ?_⟩
+  obtain ⟨q, hq, -⟩ := h
+  have hc := hq.clears 0
+  have hp := hq.price_pos 0
+  simp only [cesDemand, zero_mul, zero_div] at hc
+  have hsup : 0 < supplyAt ((fun _ : Fin 2 => (1 : ℝ)) 0)
+      ((fun _ : Fin 2 => (1 : ℝ)) 0) (q 0) := by
+    unfold supplyAt; simp only []; exact lt_min (by simpa using hp) one_pos
+  rw [← hc] at hsup; exact lt_irrefl 0 hsup
+
 end StateContingentCRRA
 
 end
@@ -203,3 +251,5 @@ end
 #print axioms StateContingentCRRA.w_eq
 #print axioms StateContingentCRRA.crra_units_eq
 #print axioms StateContingentCRRA.crra_exists_unique
+#print axioms StateContingentCRRA.crra_exists_unique_witness
+#print axioms StateContingentCRRA.crra_exists_unique_NEGATIVE

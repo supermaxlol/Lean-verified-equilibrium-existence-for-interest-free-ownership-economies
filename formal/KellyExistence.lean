@@ -242,6 +242,71 @@ theorem kelly_exists_optimal [Nonempty J] {π : Sx → ℝ} {R : Sx → J → �
   exact ⟨u, hk, fun v hv hWv hb =>
     kelly_kkt_optimal hk hS (fun s => (hπ s).le) hπ1 hv hWv hb⟩
 
+/-- Witness for `kelly_exists_optimal`: two states, two issues, beliefs
+`![1/2, 1/2]`, payoffs `![![1, 3], ![1, 0]]`, prices `![1, 1]`, savings
+`4`; every hypothesis is checked and `kelly_exists_optimal` is applied. -/
+theorem kelly_exists_optimal_witness :
+    (∀ s, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) s) ∧
+      (∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s = 1) ∧
+      (∀ s j, 0 ≤ (![![1, 3], ![1, 0]] : Fin 2 → Fin 2 → ℝ) s j) ∧
+      (∀ s, ∃ j, 0 < (![![1, 3], ![1, 0]] : Fin 2 → Fin 2 → ℝ) s j) ∧
+      (∀ j, 0 < (![1, 1] : Fin 2 → ℝ) j) ∧ (0 : ℝ) < 4 ∧
+      ∃ u, Kelly (![1 / 2, 1 / 2] : Fin 2 → ℝ)
+          (![![1, 3], ![1, 0]] : Fin 2 → Fin 2 → ℝ) 4 (![1, 1] : Fin 2 → ℝ) u ∧
+        ∀ v : Fin 2 → ℝ, (∀ j, 0 ≤ v j) →
+          (∀ s, 0 < W (![![1, 3], ![1, 0]] : Fin 2 → Fin 2 → ℝ) v s) →
+          ∑ j, (![1, 1] : Fin 2 → ℝ) j * v j ≤ 4 →
+          EU (![1 / 2, 1 / 2] : Fin 2 → ℝ)
+              (![![1, 3], ![1, 0]] : Fin 2 → Fin 2 → ℝ) v ≤
+            EU (![1 / 2, 1 / 2] : Fin 2 → ℝ)
+              (![![1, 3], ![1, 0]] : Fin 2 → Fin 2 → ℝ) u := by
+  have hπ : ∀ s, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) s := fun s => by
+    fin_cases s <;> norm_num
+  have hπ1 : ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s = 1 := by
+    norm_num [Fin.sum_univ_two]
+  have hR : ∀ s j, 0 ≤ (![![1, 3], ![1, 0]] : Fin 2 → Fin 2 → ℝ) s j :=
+    fun s j => by fin_cases s <;> fin_cases j <;> norm_num
+  have hcov : ∀ s, ∃ j, 0 < (![![1, 3], ![1, 0]] : Fin 2 → Fin 2 → ℝ) s j :=
+    fun s => by fin_cases s <;> exact ⟨0, by norm_num⟩
+  have hq : ∀ j, 0 < (![1, 1] : Fin 2 → ℝ) j := fun j => by
+    fin_cases j <;> norm_num
+  exact ⟨hπ, hπ1, hR, hcov, hq, by norm_num,
+    kelly_exists_optimal hπ hπ1 hR hcov hq (by norm_num)⟩
+
+/-- NEGATIVE for `kelly_exists_optimal`: same beliefs, prices and savings,
+but the named hypothesis `hcov` (every state is covered) is dropped by
+zeroing state `1`'s payoffs, `R = ![![1, 3], ![0, 0]]` (payoffs remain
+nonnegative). Wealth in state `1` is then `0` for every portfolio, so no
+portfolio satisfies the `Kelly` positive-wealth condition and the
+existence conclusion fails. -/
+theorem kelly_exists_optimal_NEGATIVE :
+    (∀ s, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) s) ∧
+      (∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s = 1) ∧
+      (∀ s j, 0 ≤ (![![1, 3], ![0, 0]] : Fin 2 → Fin 2 → ℝ) s j) ∧
+      ¬ (∀ s, ∃ j, 0 < (![![1, 3], ![0, 0]] : Fin 2 → Fin 2 → ℝ) s j) ∧
+      (∀ j, 0 < (![1, 1] : Fin 2 → ℝ) j) ∧ (0 : ℝ) < 4 ∧
+      ¬ ∃ u, Kelly (![1 / 2, 1 / 2] : Fin 2 → ℝ)
+          (![![1, 3], ![0, 0]] : Fin 2 → Fin 2 → ℝ) 4 (![1, 1] : Fin 2 → ℝ) u ∧
+        ∀ v : Fin 2 → ℝ, (∀ j, 0 ≤ v j) →
+          (∀ s, 0 < W (![![1, 3], ![0, 0]] : Fin 2 → Fin 2 → ℝ) v s) →
+          ∑ j, (![1, 1] : Fin 2 → ℝ) j * v j ≤ 4 →
+          EU (![1 / 2, 1 / 2] : Fin 2 → ℝ)
+              (![![1, 3], ![0, 0]] : Fin 2 → Fin 2 → ℝ) v ≤
+            EU (![1 / 2, 1 / 2] : Fin 2 → ℝ)
+              (![![1, 3], ![0, 0]] : Fin 2 → Fin 2 → ℝ) u := by
+  refine ⟨fun s => by fin_cases s <;> norm_num,
+    by norm_num [Fin.sum_univ_two],
+    fun s j => by fin_cases s <;> fin_cases j <;> norm_num,
+    fun h => ?_, fun j => by fin_cases j <;> norm_num, by norm_num,
+    fun h => ?_⟩
+  · obtain ⟨j, hj⟩ := h 1
+    fin_cases j <;> norm_num at hj
+  · obtain ⟨u, hk, -⟩ := h
+    have hw := hk.wpos 1
+    unfold OverlapUniqueness.W at hw
+    rw [Fin.sum_univ_two] at hw
+    norm_num at hw
+
 end KellyExistence
 
 end
@@ -251,3 +316,5 @@ end
 #print axioms KellyExistence.lin_sum
 #print axioms KellyExistence.kelly_exists
 #print axioms KellyExistence.kelly_exists_optimal
+#print axioms KellyExistence.kelly_exists_optimal_witness
+#print axioms KellyExistence.kelly_exists_optimal_NEGATIVE

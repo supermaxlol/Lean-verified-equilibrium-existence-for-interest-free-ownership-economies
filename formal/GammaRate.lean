@@ -94,6 +94,70 @@ theorem P_asymptotic {H : Type*} [Fintype H] [Nonempty H] {θ κ lam : ℝ} {u :
   refine h.congr fun n => ?_
   rw [P_rescaled u hD]
 
+/-- Witness for `P_asymptotic`: two households `u = ![1, 3]`, `θ = κ = 1`,
+`lam = 1/2`; every hypothesis is checked and `P_asymptotic` is applied. -/
+theorem P_asymptotic_witness :
+    (0 : ℝ) < ∑ j, (![1, 3] : Fin 2 → ℝ) j ∧ (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 ∧
+      (0 : ℝ) ≤ 1 / 2 ∧ (1 / 2 : ℝ) ≤ 1 ∧
+      Tendsto (fun n : ℕ => (n : ℝ) ^ alpha (D (Fin 2) 1 1 (1 / 2)) (A 1 1 (1 / 2)) *
+          P 1 1 (1 / 2) (![1, 3] : Fin 2 → ℝ) (n + 1))
+        atTop (𝓝 (Real.Gamma ((∑ j, (![1, 3] : Fin 2 → ℝ) j +
+            D (Fin 2) 1 1 (1 / 2)) / D (Fin 2) 1 1 (1 / 2)) /
+          Real.Gamma ((∑ j, (![1, 3] : Fin 2 → ℝ) j + A 1 1 (1 / 2)) /
+            D (Fin 2) 1 1 (1 / 2)))) := by
+  have hN : (0 : ℝ) < ∑ j, (![1, 3] : Fin 2 → ℝ) j := by
+    norm_num [Fin.sum_univ_two]
+  exact ⟨hN, by norm_num, by norm_num, by norm_num, by norm_num,
+    P_asymptotic hN (by norm_num) (by norm_num) (by norm_num) (by norm_num)⟩
+
+/-- NEGATIVE for `P_asymptotic`: same `u = ![1, 3]`, `θ = κ = 1`, but the
+named hypothesis `hl0` (`0 ≤ lam`) is dropped at `lam = -1` (while
+`lam ≤ 1` still holds). Then `D = 0` and `A = 2`, so every factor of `P`
+is `(4 + 2) / 4 = 3 / 2`, `alpha = 0`, and the rescaled sequence is
+`(3 / 2) ^ (n + 1)`, whereas the stated Gamma-ratio limit is
+`Γ(0) / Γ(0) = 0`. Hence the conclusion fails. -/
+theorem P_asymptotic_NEGATIVE :
+    (0 : ℝ) < ∑ j, (![1, 3] : Fin 2 → ℝ) j ∧ (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 ∧
+      ¬ (0 : ℝ) ≤ -1 ∧ (-1 : ℝ) ≤ 1 ∧
+      ¬ Tendsto (fun n : ℕ => (n : ℝ) ^ alpha (D (Fin 2) 1 1 (-1)) (A 1 1 (-1)) *
+          P 1 1 (-1) (![1, 3] : Fin 2 → ℝ) (n + 1))
+        atTop (𝓝 (Real.Gamma ((∑ j, (![1, 3] : Fin 2 → ℝ) j +
+            D (Fin 2) 1 1 (-1)) / D (Fin 2) 1 1 (-1)) /
+          Real.Gamma ((∑ j, (![1, 3] : Fin 2 → ℝ) j + A 1 1 (-1)) /
+            D (Fin 2) 1 1 (-1)))) := by
+  have hN : (0 : ℝ) < ∑ j, (![1, 3] : Fin 2 → ℝ) j := by
+    norm_num [Fin.sum_univ_two]
+  refine ⟨hN, by norm_num, by norm_num, by norm_num, by norm_num, fun h => ?_⟩
+  have hD : D (Fin 2) 1 1 (-1 : ℝ) = 0 := by
+    norm_num [MixedPayoutFeedback.D, Fintype.card_fin]
+  have hA : A 1 1 (-1 : ℝ) = 2 := by
+    norm_num [MixedPayoutFeedback.A]
+  have hsum : ∑ j, (![1, 3] : Fin 2 → ℝ) j = 4 := by
+    norm_num [Fin.sum_univ_two]
+  have hlim : Real.Gamma ((4 + 0 : ℝ) / 0) / Real.Gamma ((4 + 2 : ℝ) / 0) = 0 := by
+    norm_num [Real.Gamma_zero]
+  rw [hD, hA, hsum, hlim] at h
+  have hev := h.eventually (Metric.ball_mem_nhds (0 : ℝ) one_pos)
+  obtain ⟨n, hn⟩ := Filter.eventually_atTop.1 hev
+  have hn1 := hn n le_rfl
+  have hP : P 1 1 (-1 : ℝ) (![1, 3] : Fin 2 → ℝ) (n + 1) = (3 / 2 : ℝ) ^ (n + 1) := by
+    unfold MixedWelfarePath.P
+    rw [hD, hA, hsum]
+    have hfactor : ∀ s ∈ Finset.range (n + 1),
+        (4 + (s : ℝ) * 0 + 2) / (4 + (s : ℝ) * 0 + 0) = 3 / 2 :=
+      fun s _ => by norm_num
+    rw [Finset.prod_congr rfl hfactor, Finset.prod_const, Finset.card_range]
+  have halpha : alpha (0 : ℝ) 2 = 0 := by norm_num [alpha]
+  have hseq : (n : ℝ) ^ alpha (0 : ℝ) 2 *
+      P 1 1 (-1 : ℝ) (![1, 3] : Fin 2 → ℝ) (n + 1) = (3 / 2 : ℝ) ^ (n + 1) := by
+    rw [hP, halpha, Real.rpow_zero, one_mul]
+  rw [hseq] at hn1
+  have hge : (1 : ℝ) ≤ (3 / 2 : ℝ) ^ (n + 1) :=
+    one_le_pow₀ (by norm_num)
+  simp only [dist_zero_right, Real.norm_eq_abs,
+    abs_of_pos (by positivity : (0 : ℝ) < (3 / 2 : ℝ) ^ (n + 1))] at hn1
+  linarith
+
 end GammaRate
 
 end
@@ -103,3 +167,5 @@ end
 #print axioms GammaRate.gap_alpha
 #print axioms GammaRate.C_pos
 #print axioms GammaRate.P_asymptotic
+#print axioms GammaRate.P_asymptotic_witness
+#print axioms GammaRate.P_asymptotic_NEGATIVE

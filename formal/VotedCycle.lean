@@ -217,6 +217,70 @@ theorem vtotal_step [Nonempty Hh] (E : Economy Sx J Hh) {z : Hh → Sx → ℝ}
       (by rw [e.clears j]; exact min_le_right _ _) (E.hR s j)
   linarith [hM s]
 
+
+/-- Witness for `vpath_exists_unique`: the stage-491 `witnessEconomy`
+(two states, two issues, one household), private-loss retention
+`z = 1 / 2`, saving weight `γ = 1`, initial savings `4` and the constant
+realised-state sequence `0`. Every hypothesis is checked and
+`vpath_exists_unique` is applied. -/
+theorem vpath_exists_unique_witness :
+    (∀ h s, 0 < (fun _ : Fin 1 => fun _ : Fin 2 => (1 / 2 : ℝ)) h s) ∧
+      (∀ h, 0 < (fun _ : Fin 1 => (1 : ℝ)) h) ∧
+      (∀ h, 0 < (fun _ : Fin 1 => (4 : ℝ)) h) ∧
+      ∃ S : ℕ → Fin 1 → ℝ,
+        (S 0 = (fun _ : Fin 1 => (4 : ℝ)) ∧
+          ∀ t, VStep witnessEconomy
+            (fun _ : Fin 1 => fun _ : Fin 2 => (1 / 2 : ℝ))
+            (fun _ : Fin 1 => (1 : ℝ)) (S t)
+            ((fun _ : ℕ => (0 : Fin 2)) t) (S (t + 1))) ∧
+        (∀ t h, 0 < S t h) ∧
+        ∀ T : ℕ → Fin 1 → ℝ,
+          (T 0 = (fun _ : Fin 1 => (4 : ℝ)) ∧
+            ∀ t, VStep witnessEconomy
+              (fun _ : Fin 1 => fun _ : Fin 2 => (1 / 2 : ℝ))
+              (fun _ : Fin 1 => (1 : ℝ)) (T t)
+              ((fun _ : ℕ => (0 : Fin 2)) t) (T (t + 1))) → T = S := by
+  have hz : ∀ h s, 0 < (fun _ : Fin 1 => fun _ : Fin 2 => (1 / 2 : ℝ)) h s :=
+    fun _ _ => by norm_num
+  have hγ : ∀ h, 0 < (fun _ : Fin 1 => (1 : ℝ)) h := fun _ => by norm_num
+  have hS0 : ∀ h, 0 < (fun _ : Fin 1 => (4 : ℝ)) h := fun _ => by norm_num
+  exact ⟨hz, hγ, hS0, vpath_exists_unique witnessEconomy hz hγ hS0
+    (fun _ => 0)⟩
+
+/-- NEGATIVE for `vpath_exists_unique`: same `witnessEconomy`, retention
+`z = 1 / 2`, initial savings `4` and realised states, but the named
+hypothesis `hγ` (positive saving weight) is dropped at `γ = -1`, while
+`hz` and `hS0` still hold. The first `VStep` then forces next savings
+`γ * pooled / (1 + γ) = -pooled / 0 = 0`, contradicting the conclusion's
+positivity clause at `t = 1`; hence no such path exists. -/
+theorem vpath_exists_unique_NEGATIVE :
+    (∀ h s, 0 < (fun _ : Fin 1 => fun _ : Fin 2 => (1 / 2 : ℝ)) h s) ∧
+      ¬ (∀ h, 0 < (fun _ : Fin 1 => (-1 : ℝ)) h) ∧
+      (∀ h, 0 < (fun _ : Fin 1 => (4 : ℝ)) h) ∧
+      ¬ ∃ S : ℕ → Fin 1 → ℝ,
+        (S 0 = (fun _ : Fin 1 => (4 : ℝ)) ∧
+          ∀ t, VStep witnessEconomy
+            (fun _ : Fin 1 => fun _ : Fin 2 => (1 / 2 : ℝ))
+            (fun _ : Fin 1 => (-1 : ℝ)) (S t)
+            ((fun _ : ℕ => (0 : Fin 2)) t) (S (t + 1))) ∧
+        (∀ t h, 0 < S t h) ∧
+        ∀ T : ℕ → Fin 1 → ℝ,
+          (T 0 = (fun _ : Fin 1 => (4 : ℝ)) ∧
+            ∀ t, VStep witnessEconomy
+              (fun _ : Fin 1 => fun _ : Fin 2 => (1 / 2 : ℝ))
+              (fun _ : Fin 1 => (-1 : ℝ)) (T t)
+              ((fun _ : ℕ => (0 : Fin 2)) t) (T (t + 1))) → T = S := by
+  refine ⟨fun _ _ => by norm_num,
+    fun h => by have := h 0; norm_num at this,
+    fun _ => by norm_num, fun h => ?_⟩
+  obtain ⟨S, ⟨-, hstep⟩, hpos, -⟩ := h
+  obtain ⟨q, u, -, hn⟩ := hstep 0
+  have h1 := hn 0
+  simp at h1
+  have hpos1 := hpos 1 0
+  rw [h1] at hpos1
+  exact lt_irrefl 0 hpos1
+
 end VotedCycle
 
 end
@@ -232,3 +296,5 @@ end
 #print axioms VotedCycle.vaccounts
 #print axioms VotedCycle.pool_balances
 #print axioms VotedCycle.vtotal_step
+#print axioms VotedCycle.vpath_exists_unique_witness
+#print axioms VotedCycle.vpath_exists_unique_NEGATIVE

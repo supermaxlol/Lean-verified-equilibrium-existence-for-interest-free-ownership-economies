@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/TradeFeedback.lean`](../../formal/TradeFeedback.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 6 clean audits, no sorryAx).
+File: [`formal/TradeFeedback.lean`](../../formal/TradeFeedback.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 8 clean audits, no sorryAx).
 
 ## Setup
 This is the stage 435/439 issuance law with secondary trade, as in stage 472: `y_{t+1} = step(γ, lam, n, y_t + e_t)`. Stage 472 took the trade `e_t` as a given sequence. Here trade depends on the household's own distance from the equal share, `d_t = y_t − 1/n`. Then `d_{t+1} = ρ(d_t + e_t)` with `ρ = (1 + γ lam)/(1 + γ)` (`dev_step`).
@@ -20,3 +20,8 @@ The long-run effect of secondary trade depends on how trade responds to holdings
 - The trade rule is assumed, not derived from household optimisation.
 - Feasibility of the trades (shares staying in `[0, 1]`) is not checked.
 - Nonlinear and market-wide trade rules (trade that depends on other households' holdings).
+
+## Witness/NEGATIVE backfill
+- `rebalancing_converges_witness`: `γ = 1`, `lam = 0`, `n = 2`, `β = -1/2`, concrete path `y t = 1/2 + (1/4)^t * (1/4)`; recurrence checked at every date and `rebalancing_converges` applied.
+- `rebalancing_converges_NEGATIVE`: same `γ`/`lam`/`n` with named hypothesis `hb1` (`β ≤ 0`) dropped at momentum `β = 1` (`-1 ≤ β` retained), constant path `3/4` satisfying the recurrence; non-convergence composed from `momentum_persists`.
+- Composition: imported `ShareConvergence.step`/`rho`. Trade-rule derivation and feasibility remain OPEN as above.

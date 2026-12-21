@@ -215,6 +215,59 @@ theorem crra_hetero_unique [Nonempty J] (θ K : J → ℝ) (hθ : ∀ j, 0 < θ 
   hetero_unique θ K hθ hK hS (fun h => (one_le_div (hγ h)).2 (hγ1 h))
     (fun h => weights_pos (γ := γ h) (hpb h) hx) h1 h2
 
+
+/-- Witness for `crra_hetero_exists`: two issues and two households,
+`θ = K = 1`, savings `![1, 2]`, risk aversions `![1/2, 2]`, beliefs `1/2`,
+payoffs `1`, distinguished household `0`; every hypothesis is checked and
+`crra_hetero_exists` is applied. -/
+theorem crra_hetero_exists_witness :
+    (∀ j, 0 < (fun _ : Fin 2 => (1 : ℝ)) j) ∧
+      (∀ j, 0 < (fun _ : Fin 2 => (1 : ℝ)) j) ∧
+      (∀ h, 0 ≤ (![1, 2] : Fin 2 → ℝ) h) ∧
+      (∀ h, 0 < (![1 / 2, 2] : Fin 2 → ℝ) h) ∧
+      (∀ h j, 0 < (fun _ _ : Fin 2 => (1 / 2 : ℝ)) h j) ∧
+      (∀ j, 0 < (fun _ : Fin 2 => (1 : ℝ)) j) ∧
+      (0 : ℝ) < (![1, 2] : Fin 2 → ℝ) 0 ∧
+      ∃ q, MultiJoint (fun _ : Fin 2 => (1 : ℝ)) (fun _ : Fin 2 => (1 : ℝ))
+        (crraDemand (![1, 2] : Fin 2 → ℝ) (![1 / 2, 2] : Fin 2 → ℝ)
+          (fun _ _ : Fin 2 => (1 / 2 : ℝ)) (fun _ : Fin 2 => (1 : ℝ))) q := by
+  exact ⟨fun _ => one_pos, fun _ => one_pos,
+    fun h => by fin_cases h <;> norm_num,
+    fun h => by fin_cases h <;> norm_num,
+    fun _ _ => by norm_num, fun _ => one_pos, by norm_num,
+    crra_hetero_exists _ _ (fun _ => one_pos) (fun _ => one_pos)
+      (fun h => by fin_cases h <;> norm_num)
+      (fun h => by fin_cases h <;> norm_num)
+      (fun _ _ => by norm_num) (fun _ => one_pos) 0 (by norm_num)⟩
+
+/-- NEGATIVE for `crra_hetero_exists`: same two issues, `θ = K = 1`, risk
+aversions `![1/2, 2]`, beliefs `1/2`, payoffs `1`, but the named hypothesis
+`hS0` (`0 < S h0`) is dropped with every savings at `0` (while `0 ≤ S h`
+still holds). Aggregate demand is then `0` while supply at positive prices
+is positive, so no equilibrium exists. -/
+theorem crra_hetero_exists_NEGATIVE :
+    (∀ j, 0 < (fun _ : Fin 2 => (1 : ℝ)) j) ∧
+      (∀ j, 0 < (fun _ : Fin 2 => (1 : ℝ)) j) ∧
+      (∀ h, 0 ≤ (fun _ : Fin 2 => (0 : ℝ)) h) ∧
+      (∀ h, 0 < (![1 / 2, 2] : Fin 2 → ℝ) h) ∧
+      (∀ h j, 0 < (fun _ _ : Fin 2 => (1 / 2 : ℝ)) h j) ∧
+      (∀ j, 0 < (fun _ : Fin 2 => (1 : ℝ)) j) ∧
+      ¬ (0 : ℝ) < (fun _ : Fin 2 => (0 : ℝ)) 0 ∧
+      ¬ ∃ q, MultiJoint (fun _ : Fin 2 => (1 : ℝ)) (fun _ : Fin 2 => (1 : ℝ))
+        (crraDemand (fun _ : Fin 2 => (0 : ℝ)) (![1 / 2, 2] : Fin 2 → ℝ)
+          (fun _ _ : Fin 2 => (1 / 2 : ℝ)) (fun _ : Fin 2 => (1 : ℝ))) q := by
+  refine ⟨fun _ => one_pos, fun _ => one_pos, fun _ => le_rfl,
+    fun h => by fin_cases h <;> norm_num,
+    fun _ _ => by norm_num, fun _ => one_pos, by norm_num, fun h => ?_⟩
+  obtain ⟨q, hq⟩ := h
+  have hc := hq.clears 0
+  have hp := hq.price_pos 0
+  simp only [crraDemand, aggDemand, cesDemand, Fin.sum_univ_two,
+    zero_mul, zero_div, add_zero] at hc
+  have hsup : 0 < supplyAt 1 1 (q 0) := by
+    unfold supplyAt; exact lt_min (by simpa using hp) one_pos
+  exact (ne_of_lt hsup) hc
+
 end HeterogeneousCRRA
 
 end
@@ -226,3 +279,5 @@ end
 #print axioms HeterogeneousCRRA.hetero_exists
 #print axioms HeterogeneousCRRA.crra_hetero_exists
 #print axioms HeterogeneousCRRA.crra_hetero_unique
+#print axioms HeterogeneousCRRA.crra_hetero_exists_witness
+#print axioms HeterogeneousCRRA.crra_hetero_exists_NEGATIVE

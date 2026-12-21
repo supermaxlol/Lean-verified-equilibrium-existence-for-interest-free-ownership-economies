@@ -2,7 +2,7 @@
 
 Status: NEGATIVE
 
-File: [`formal/PowerTrap.lean`](../../formal/PowerTrap.lean). Status: **compiled** (full compile: 0 errors, 0 warnings, 6 clean audits, no sorryAx).
+File: [`formal/PowerTrap.lean`](../../formal/PowerTrap.lean). Status: **compiled** (full compile: 0 errors, 0 warnings, 8 clean audits, no sorryAx).
 
 ## Setup
 This is the stage 476/479 mixed-payout dynamic. Household `i` keeps the fraction `k_i = lam + (1 − lam) x_i` of its own contribution's output. It adds `g(k_i)` to its holdings, where `g(k) = (bk)^r`. Stage 479 proved equalisation when `lam (lam^{−r} − 1) < 1`. The region `lam (lam^{−r} − 1) ≥ 1` was open.
@@ -19,3 +19,8 @@ Stage 479's sufficient condition cannot simply be dropped. With strongly convex 
 - The exact boundary. A local calculation, not proved, suggests `r(1 − lam) = 1 + (n − 1) lam`.
 - Whether persistent shares converge to an unequal limit.
 - Rates of convergence.
+
+## Witness/NEGATIVE backfill
+- `trap_not_equalise_witness`: `u = ![1, 2]`; positivity and lead `2 * u 0 ≤ u 1` checked, `trap_share` composed (`2/3` bound every date), then `trap_not_equalise` applied.
+- `trap_not_equalise_NEGATIVE`: same `g k = k^4`, `lam = 1/10`, with named lead hypothesis `h` dropped at equal start `u = ![1, 1]`; holdings stay equal, share stays `1/2` and does tend to `1/2`.
+- Composition: imported stage-476/479 `gstep`/`kf`/`x`. Exact equalisation boundary remains OPEN as above.

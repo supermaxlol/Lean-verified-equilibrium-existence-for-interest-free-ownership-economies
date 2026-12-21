@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/BoundedMixedLimit.lean`](../../formal/BoundedMixedLimit.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 11 clean audits, no sorryAx).
+File: [`formal/BoundedMixedLimit.lean`](../../formal/BoundedMixedLimit.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 13 clean audits, no sorryAx).
 
 ## Setup
 Stage 476 assumed the contribution response `g` is nondecreasing on `[lam, 1]` and that `g(k)/k` is nonincreasing. Two cases stayed open when `lam > 0`: risk aversion with `v > κ` (then `g(k) = θk/(κ + vk²)` falls on part of `[lam, 1]`) and power costs with `1 < p < 2` (then `g(k) = (bk)^r` with `r > 1`, so `g(k)/k` rises).
@@ -23,3 +23,8 @@ A positive contributor share `lam` equalises ownership even when contributions a
 ## Open
 - Power costs with `r > 1` when `lam(lam^(−r) − 1) ≥ 1`.
 - Rates of convergence.
+
+## Witness/NEGATIVE backfill
+- `share_tendsto_witness`: mean-variance response `g k = k / (1 + 2k²)` (`v = 2 > κ = 1`), `lam = 1/2`, `u = ![1, 3]`; `Bounded` composed from `risk_bounded`, then `share_tendsto` applied.
+- `share_tendsto_NEGATIVE`: same `lam`/`L`/`gmin`/`gmax`/`u` with named `Bounded.lower` dropped at `g = 0` (other `Bounded` fields retained); holdings frozen, share stays `1/4`, not `1/2`.
+- Composition: imported stage-476 `gstep`/`x`. The `lam (lam^(−r) − 1) ≥ 1` power region remains OPEN in this stage (stage 485 gives a trap example).
