@@ -2,7 +2,7 @@
 
 Status: PARTIAL
 
-File: [`formal/VoteContinuity.lean`](../../formal/VoteContinuity.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 5 clean audits, no sorryAx; 4 linter warnings, not errors).
+File: [`formal/VoteContinuity.lean`](../../formal/VoteContinuity.lean). Axiom audits: 7 qualified `#print axioms` (`VoteContinuity.budget`, `VoteContinuity.optimal`, `VoteContinuity.clears`, `VoteContinuity.v_cont`, `VoteContinuity.foreseen_equilibrium`, `VoteContinuity.foreseen_equilibrium_witness`, `VoteContinuity.foreseen_equilibrium_hvpos_drop_NEGATIVE`); `evidence/axioms/VoteContinuity.txt` records only `propext`, `Classical.choice`, `Quot.sound` for the first 5, no `sorryAx`. The two witness/NEGATIVE audits are not yet recorded there: no compile was run in the backfill round.
 
 **Settles:** the hypothesis stage 645 left open — a family of price equilibria indexed by the anticipated design, continuous in it — for log holders under spanning. With 645 this closes 514's different-beliefs case in that setting.
 
@@ -33,3 +33,9 @@ All three can be checked for given data.
 
 - General CRRA holders: the equilibrium is not explicit, so its continuity in `τ` is not proved.
 - Incomplete spanning.
+
+Limits (actual): `foreseen_equilibrium` assumes entrywise continuity of `Rm` (`hRm`), invertibility at every `τ` (`hdet`), positive beliefs (`hπ`), positive incomes under both designs along the family (`hA`, `hB`), positive holdings of the voted firm (`hvpos`) and designs differing in some state (`hD`); it does not itself assume `S h > 0`, beliefs summing to one, or `Rt > 0` (those are hypotheses of `budget`/`optimal`/`clears`). General CRRA holders and incomplete spanning remain OPEN (above).
+
+## Witness and NEGATIVE
+
+`foreseen_equilibrium_witness`: one state/firm and one holder (`Fin 1`), `Rm = fun _ => 1`, `X0 = S = π = 1`, designs `1` and `2` (incomes `1` and `2`, holdings `v = 1`); `foreseen_equilibrium` applied by name. `foreseen_equilibrium_hvpos_drop_NEGATIVE`: same matrix, savings and beliefs with supply flipped to `X0 = fun _ => -1` and designs `-1`, `-2` so `hA`/`hB`/`hD` are retained (incomes `1` and `2`) but `hvpos` is dropped (`v = -1`); with a single holder of weight `-1` the two median inequalities cannot both hold. The witness is a one-holder toy: it does not exhibit disagreement between holders, which remains as proved in the headline itself.

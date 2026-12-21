@@ -165,6 +165,72 @@ theorem equilibrium_branches (E : Economy Sx J H) {F : Sx → J → Prop} {ρ a 
     (branch F ρ a c (fun k => u k j) s j st).h h = st.h h + (withFailure E F ρ a c hρ hcov hpay).R s j * u h j :=
   branch_delivers hX s j st hf h
 
+/-! ## Concrete witness and NEGATIVE for `branch_delivers`
+
+One state, one project, one holder, one claimant (`Fin 1` throughout):
+the project fails (`F = fun _ _ => True`) with salvage `a = 2` and
+claims `c = 1`, so `Rf = windR 2 c = max 0 (2 - 1) = 1`; holdings
+`v = fun _ => 1` and the firm account holds `st.f = 2 = (∑ v) * a`.
+The NEGATIVE keeps the same data and `hv` but takes `st.f = 0`,
+dropping the named hypothesis `hf : F s j → st.f = (∑ k, v k) * a s j`;
+the wind-down then credits the holder `0`, not `Rf * v h = 1`. -/
+
+/-- Non-vacuity witness. Every hypothesis of `branch_delivers` holds
+for the one-state failure model above (`hv` since `∑ v = 1`, `hf`
+since `st.f = 2`), and the headline is applied by name. -/
+theorem branch_delivers_witness :
+    (branch (fun (_ : Fin 1) (_ : Fin 1) => True)
+        (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+        (fun (_ : Fin 1) (_ : Fin 1) => (2 : ℝ))
+        (fun (_ : Fin 1) (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+        (fun _ : Fin 1 => (1 : ℝ)) (0 : Fin 1) (0 : Fin 1)
+        ({ h := fun _ => 0, e := fun _ => 0, f := 2, x := 0 } : St (Fin 1))).h 0
+      = ({ h := fun _ => 0, e := fun _ => 0, f := 2, x := 0 } : St (Fin 1)).h 0
+        + Rf (fun (_ : Fin 1) (_ : Fin 1) => True)
+            (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+            (fun (_ : Fin 1) (_ : Fin 1) => (2 : ℝ))
+            (fun (_ : Fin 1) (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+            (0 : Fin 1) (0 : Fin 1) * (fun _ : Fin 1 => (1 : ℝ)) 0 :=
+  branch_delivers (I := Fin 1) (H := Fin 1) (Sx := Fin 1) (J := Fin 1)
+    (F := fun (_ : Fin 1) (_ : Fin 1) => True)
+    (ρ := fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+    (a := fun (_ : Fin 1) (_ : Fin 1) => (2 : ℝ))
+    (c := fun (_ : Fin 1) (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+    (v := fun _ : Fin 1 => (1 : ℝ))
+    (by simp) (0 : Fin 1) (0 : Fin 1)
+    ({ h := fun _ => 0, e := fun _ => 0, f := 2, x := 0 } : St (Fin 1))
+    (fun _ => by simp) (0 : Fin 1)
+
+/-- NEGATIVE. The same failure model as the witness, with `hv`
+retained, but the named hypothesis
+`hf : F s j → st.f = (∑ k, v k) * a s j` of `branch_delivers` is
+dropped: with `st.f = 0` the wind-down credits the holder `0`
+(claims of `1` exceed the empty firm account), while
+`Rf * v h = 1`, so the conclusion fails. -/
+theorem branch_delivers_hf_drop_NEGATIVE :
+    (0 < ∑ k : Fin 1, (fun _ => (1 : ℝ)) k) ∧
+      ¬ ((fun (_ : Fin 1) (_ : Fin 1) => True) (0 : Fin 1) (0 : Fin 1) →
+          ({ h := fun _ => 0, e := fun _ => 0, f := 0, x := 0 } : St (Fin 1)).f
+            = (∑ k : Fin 1, (fun _ : Fin 1 => (1 : ℝ)) k) *
+              (fun (_ : Fin 1) (_ : Fin 1) => (2 : ℝ)) (0 : Fin 1) (0 : Fin 1)) ∧
+      ¬ ((branch (fun (_ : Fin 1) (_ : Fin 1) => True)
+            (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+            (fun (_ : Fin 1) (_ : Fin 1) => (2 : ℝ))
+            (fun (_ : Fin 1) (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+            (fun _ : Fin 1 => (1 : ℝ)) (0 : Fin 1) (0 : Fin 1)
+            ({ h := fun _ => 0, e := fun _ => 0, f := 0, x := 0 } : St (Fin 1))).h 0
+          = ({ h := fun _ => 0, e := fun _ => 0, f := 0, x := 0 } : St (Fin 1)).h 0
+            + Rf (fun (_ : Fin 1) (_ : Fin 1) => True)
+                (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+                (fun (_ : Fin 1) (_ : Fin 1) => (2 : ℝ))
+                (fun (_ : Fin 1) (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+                (0 : Fin 1) (0 : Fin 1) * (fun _ : Fin 1 => (1 : ℝ)) 0) := by
+  refine ⟨by simp, fun hf => ?_, fun hcon => ?_⟩
+  · have h := hf trivial
+    norm_num [Fin.sum_univ_one] at h
+  · norm_num [branch, Rf, windR, hold, wind, own, rest, Restructuring.C,
+      Fin.sum_univ_one] at hcon
+
 end WindDownEmbed
 
 end
@@ -173,3 +239,5 @@ end
 #print axioms WindDownEmbed.branch_delivers
 #print axioms WindDownEmbed.failure_path
 #print axioms WindDownEmbed.equilibrium_branches
+#print axioms WindDownEmbed.branch_delivers_witness
+#print axioms WindDownEmbed.branch_delivers_hf_drop_NEGATIVE

@@ -287,6 +287,180 @@ theorem continuous (F : Flat P ε W h k w) : Continuous (U P ε W h k w) := by
   ext v
   simp only [mem_image, mem_univ, true_and, Subtype.exists, exists_prop]
 
+
+/-! ## Concrete witness and NEGATIVE for `strict_mono`
+
+One good (`S = Fin 1`), price set `P = {![1]}`, `ε = W = 1`,
+weight `w = fun _ => 1`, `k = 0`, and flattening
+`h t = (Real.sqrt (1 + t ^ 2) - 1) / 2`: continuous, `h 0 = 0`,
+positive off `0`, strictly convex, and of slope below one since
+`|h b - h a| ≤ |b - a| / 2`; compatibility is equality `0 ≤ 0`
+because `P` is a singleton. The NEGATIVE keeps the same `P`, `ε`,
+`W`, `k` and `w` but takes `h t = t ^ 2`, which satisfies every
+other `Flat` field, dropping the named hypothesis
+`hsl : ∀ a b, a < b → h b - h a < b - a` (it fails at `a = 0`,
+`b = 2`). Strict monotonicity then fails: `U 0 = -1` while
+`U (fun _ => 2) = -3`. -/
+
+/-- Non-vacuity witness. The `Flat` hypotheses hold for the
+one-good model above (checked field by field in the proof), and
+`strict_mono` is applied by name to `fun _ => 0 ≤ fun _ => 1`. -/
+theorem strict_mono_witness :
+    U ({![1]} : Set (Fin 1 → ℝ)) 1 1 (fun t : ℝ => (Real.sqrt (1 + t ^ 2) - 1) / 2) 0 (fun _ => 1) (fun _ => 0)
+      < U ({![1]} : Set (Fin 1 → ℝ)) 1 1 (fun t : ℝ => (Real.sqrt (1 + t ^ 2) - 1) / 2) 0 (fun _ => 1) (fun _ => 1) := by
+  have hlip : ∀ s t : ℝ,
+      |Real.sqrt (1 + s ^ 2) - Real.sqrt (1 + t ^ 2)| ≤ |s - t| := by
+    intro s t
+    have hA2 : Real.sqrt (1 + s ^ 2) ^ 2 = 1 + s ^ 2 :=
+      Real.sq_sqrt (by positivity)
+    have hB2 : Real.sqrt (1 + t ^ 2) ^ 2 = 1 + t ^ 2 :=
+      Real.sq_sqrt (by positivity)
+    have hsA : |s| ≤ Real.sqrt (1 + s ^ 2) := Real.abs_le_sqrt (by nlinarith)
+    have htB : |t| ≤ Real.sqrt (1 + t ^ 2) := Real.abs_le_sqrt (by nlinarith)
+    set A := Real.sqrt (1 + s ^ 2)
+    set B := Real.sqrt (1 + t ^ 2)
+    have hA0 : 0 ≤ A := Real.sqrt_nonneg _
+    have hB0 : 0 ≤ B := Real.sqrt_nonneg _
+    have hpos : 0 < A + B := by nlinarith
+    have e : (A - B) * (A + B) = (s - t) * (s + t) := by
+      linear_combination hA2 - hB2
+    have key : |A - B| * (A + B) ≤ |s - t| * (A + B) :=
+      calc |A - B| * (A + B) = |(A - B) * (A + B)| := by
+            rw [abs_mul, abs_of_pos hpos]
+        _ = |s - t| * |s + t| := by rw [e, abs_mul]
+        _ ≤ |s - t| * (A + B) :=
+            mul_le_mul_of_nonneg_left (by linarith [abs_add_le s t])
+              (abs_nonneg _)
+    exact le_of_mul_le_mul_right key hpos
+  have hF : Flat ({![1]} : Set (Fin 1 → ℝ)) 1 1 (fun t : ℝ => (Real.sqrt (1 + t ^ 2) - 1) / 2) 0 (fun _ => 1) := by
+    refine ⟨by norm_num, by norm_num, ?_, ?_, isCompact_singleton,
+      ⟨![1], by simp⟩, continuousOn_const, fun p _ => by norm_num,
+      fun p _ => by norm_num, ?_, by simp, ?_, ?_, ?_, ?_⟩
+    · intro p hp
+      rw [Set.mem_singleton_iff] at hp
+      subst hp
+      exact ⟨by norm_num [dot, Fin.sum_univ_one],
+        fun s => by fin_cases s; norm_num⟩
+    · intro p hp s
+      rw [Set.mem_singleton_iff] at hp
+      subst hp
+      fin_cases s; norm_num
+    · exact ((Real.continuous_sqrt.comp
+        (continuous_const.add (continuous_pow 2))).sub
+        continuous_const).div_const _
+    · intro t ht
+      have h2 : (0 : ℝ) < t ^ 2 := sq_pos_of_ne_zero ht
+      have hlt := Real.sqrt_lt_sqrt zero_le_one
+        (show (1 : ℝ) < 1 + t ^ 2 by linarith)
+      rw [Real.sqrt_one] at hlt
+      show (0 : ℝ) < (Real.sqrt (1 + t ^ 2) - 1) / 2
+      linarith
+    · refine ⟨convex_univ, ?_⟩
+      intro x _ y _ hxy a b ha hb hab
+      simp only [smul_eq_mul]
+      have hA2 : Real.sqrt (1 + x ^ 2) ^ 2 = 1 + x ^ 2 :=
+        Real.sq_sqrt (by positivity)
+      have hB2 : Real.sqrt (1 + y ^ 2) ^ 2 = 1 + y ^ 2 :=
+        Real.sq_sqrt (by positivity)
+      have hC2 : Real.sqrt (1 + (a * x + b * y) ^ 2) ^ 2
+          = 1 + (a * x + b * y) ^ 2 := Real.sq_sqrt (by positivity)
+      set A := Real.sqrt (1 + x ^ 2)
+      set B := Real.sqrt (1 + y ^ 2)
+      set C := Real.sqrt (1 + (a * x + b * y) ^ 2)
+      have hA0 : 0 ≤ A := Real.sqrt_nonneg _
+      have hB0 : 0 ≤ B := Real.sqrt_nonneg _
+      have hd : (0 : ℝ) < (x - y) ^ 2 := sq_pos_of_ne_zero (sub_ne_zero.2 hxy)
+      have hAB : 1 + x * y < A * B := by
+        have h1 : (1 + x * y) ^ 2 < (A * B) ^ 2 := by
+          rw [mul_pow, hA2, hB2]; nlinarith
+        exact lt_of_pow_lt_pow_left₀ 2 (mul_nonneg hA0 hB0) h1
+      have hab2 : (a + b) ^ 2 = 1 := by rw [hab]; norm_num
+      have e : (a * A + b * B) ^ 2 - C ^ 2
+          = 2 * a * b * (A * B - (1 + x * y)) := by
+        rw [hC2]; linear_combination a ^ 2 * hA2 + b ^ 2 * hB2 + hab2
+      have h2 : C ^ 2 < (a * A + b * B) ^ 2 := by
+        have hpos := mul_pos (mul_pos (mul_pos two_pos ha) hb)
+          (sub_pos.2 hAB)
+        linarith
+      have h3 : C < a * A + b * B :=
+        lt_of_pow_lt_pow_left₀ 2 (by positivity) h2
+      linarith
+    · intro a b hab
+      have h1 := hlip b a
+      rw [abs_of_pos (sub_pos.2 hab)] at h1
+      have key : Real.sqrt (1 + b ^ 2) - Real.sqrt (1 + a ^ 2) ≤ b - a :=
+        (le_abs_self _).trans h1
+      show (Real.sqrt (1 + b ^ 2) - 1) / 2
+          - (Real.sqrt (1 + a ^ 2) - 1) / 2 < b - a
+      linarith
+    · intro p hp q hq
+      rw [Set.mem_singleton_iff] at hp hq
+      subst hp; subst hq
+      norm_num [dot, Fin.sum_univ_one]
+  exact strict_mono hF (fun s => by norm_num)
+    (fun hcon => by
+      have h := congrFun hcon 0
+      norm_num at h)
+
+/-- NEGATIVE. The same `P`, `ε`, `W`, `k` and `w` as the witness,
+with `h t = t ^ 2`: every `Flat` field except `hsl` is retained
+(including strict convexity and compatibility, the latter since
+`P` is a singleton), but the named hypothesis
+`hsl : ∀ a b, a < b → h b - h a < b - a` is dropped, failing at
+`a = 0`, `b = 2`. The `strict_mono` conclusion fails:
+`U (fun _ => 0) = -1` is not below `U (fun _ => 2) = -3`. -/
+theorem strict_mono_hsl_drop_NEGATIVE :
+    (0 < (1 : ℝ)) ∧ (0 < (1 : ℝ)) ∧ ({![1]} : Set (Fin 1 → ℝ)) ⊆ (Cap : Set (Fin 1 → ℝ)) ∧
+      (∀ p ∈ ({![1]} : Set (Fin 1 → ℝ)), ∀ s, (1 : ℝ) ≤ p s) ∧ IsCompact ({![1]} : Set (Fin 1 → ℝ)) ∧ ({![1]} : Set (Fin 1 → ℝ)).Nonempty ∧
+      ContinuousOn (fun _ : Fin 1 → ℝ => (1 : ℝ)) ({![1]} : Set (Fin 1 → ℝ)) ∧
+      (∀ p ∈ ({![1]} : Set (Fin 1 → ℝ)), (1 : ℝ) ≤ (fun _ : Fin 1 → ℝ => (1 : ℝ)) p) ∧
+      (∀ p ∈ ({![1]} : Set (Fin 1 → ℝ)), (fun _ : Fin 1 → ℝ => (1 : ℝ)) p ≤ 1) ∧
+      Continuous (fun t : ℝ => t ^ 2) ∧ (fun t : ℝ => t ^ 2) 0 = 0 ∧
+      (∀ t : ℝ, t ≠ 0 → 0 < (fun t : ℝ => t ^ 2) t) ∧
+      StrictConvexOn ℝ univ (fun t : ℝ => t ^ 2) ∧
+      (∀ p ∈ ({![1]} : Set (Fin 1 → ℝ)), ∀ q ∈ ({![1]} : Set (Fin 1 → ℝ)),
+        ∑ s, q s * (fun t : ℝ => t ^ 2) (trade (fun _ => 1) 0 p s
+          - trade (fun _ => 1) 0 q s)
+          ≤ (1 : ℝ) ^ 2 * (1 - dot q p)) ∧
+      ¬ (∀ a b : ℝ, a < b → (fun t : ℝ => t ^ 2) b - (fun t : ℝ => t ^ 2) a < b - a) ∧
+      ¬ (U ({![1]} : Set (Fin 1 → ℝ)) 1 1 (fun t : ℝ => t ^ 2) 0 (fun _ => 1) (fun _ => 0)
+          < U ({![1]} : Set (Fin 1 → ℝ)) 1 1 (fun t : ℝ => t ^ 2) 0 (fun _ => 1) (fun _ => 2)) := by
+  refine ⟨by norm_num, by norm_num, ?_, ?_, isCompact_singleton,
+    ⟨![1], by simp⟩, continuousOn_const, fun p _ => by norm_num,
+    fun p _ => by norm_num, continuous_pow 2, by norm_num,
+    fun t ht => sq_pos_of_ne_zero ht, ?_, ?_, fun hsl => ?_,
+    fun hlt => ?_⟩
+  · intro p hp
+    rw [Set.mem_singleton_iff] at hp
+    subst hp
+    exact ⟨by norm_num [dot, Fin.sum_univ_one],
+      fun s => by fin_cases s; norm_num⟩
+  · intro p hp s
+    rw [Set.mem_singleton_iff] at hp
+    subst hp
+    fin_cases s; norm_num
+  · refine ⟨convex_univ, ?_⟩
+    intro x _ y _ hxy a b ha hb hab
+    simp only [smul_eq_mul]
+    have hpos : (0 : ℝ) < a * b * (x - y) ^ 2 :=
+      mul_pos (mul_pos ha hb) (sq_pos_of_ne_zero (sub_ne_zero.2 hxy))
+    have e : a * x ^ 2 + b * y ^ 2 - (a * x + b * y) ^ 2
+        = a * b * (x - y) ^ 2 := by
+      linear_combination (-(a * x ^ 2 + b * y ^ 2)) * hab
+    linarith
+  · intro p hp q hq
+    rw [Set.mem_singleton_iff] at hp hq
+    subst hp; subst hq
+    norm_num [dot, Fin.sum_univ_one]
+  · have h := hsl 0 2 (by norm_num)
+    norm_num at h
+  · have h0v : U ({![1]} : Set (Fin 1 → ℝ)) 1 1 (fun t : ℝ => t ^ 2) 0 (fun _ => 1) (fun _ => 0) = -1 := by
+      norm_num [U, G, ψ, I, trade, dirk, Fin.sum_univ_one]
+    have h2v : U ({![1]} : Set (Fin 1 → ℝ)) 1 1 (fun t : ℝ => t ^ 2) 0 (fun _ => 1) (fun _ => 2) = -3 := by
+      norm_num [U, G, ψ, I, trade, dirk, Fin.sum_univ_one]
+    rw [h0v, h2v] at hlt
+    norm_num at hlt
+
 end StrictRevealed
 
 end
@@ -296,3 +470,5 @@ end
 #print axioms StrictRevealed.strict_qc
 #print axioms StrictRevealed.strict_mono
 #print axioms StrictRevealed.continuous
+#print axioms StrictRevealed.strict_mono_witness
+#print axioms StrictRevealed.strict_mono_hsl_drop_NEGATIVE

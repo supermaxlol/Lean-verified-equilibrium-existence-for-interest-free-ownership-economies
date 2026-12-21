@@ -1,8 +1,8 @@
 # Stage 643 — IncompleteStatePrices
 
-Status: PROVED
+Status: PARTIAL (aligned to the `formal/IncompleteStatePrices.lean` file header, which says PARTIAL; this note previously said PROVED — label mismatch flagged)
 
-File: [`formal/IncompleteStatePrices.lean`](../../formal/IncompleteStatePrices.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx; 3 linter warnings, not errors).
+File: [`formal/IncompleteStatePrices.lean`](../../formal/IncompleteStatePrices.lean). Axiom audits: 4 qualified `#print axioms` (`IncompleteStatePrices.foc_dir`, `IncompleteStatePrices.state_prices`, `IncompleteStatePrices.state_prices_witness`, `IncompleteStatePrices.state_prices_ho_drop_NEGATIVE`); `evidence/axioms/IncompleteStatePrices.txt` records only `propext`, `Classical.choice`, `Quot.sound` for the first two, no `sorryAx`. The two witness/NEGATIVE audits are not yet recorded there: no compile was run in the backfill round.
 
 ## What it corrects
 
@@ -28,3 +28,9 @@ That is right about uniqueness of `p` but wrong about existence. Stage 371 (`Mul
 
 - Uniqueness of `p`.
 - Spanning: stage 544 (iii) still needs it, which is the inherent limit of incomplete markets.
+
+Limits (actual): `state_prices` assumes differentiability with `u' > 0` on positive consumption, positive beliefs, a positive budget, and an `Optimum` (budget exhausted, positive payoffs, optimality among admissible portfolios in a neighbourhood); existence of such an optimum/equilibrium is not proved here. Uniqueness of the state prices `p` and spanning are not claimed — with incomplete markets `p` need not be unique.
+
+## Witness and NEGATIVE
+
+Added in this round (none was present), for the headline `state_prices`. `state_prices_witness`: two states (`Fin 2`), one firm (`Fin 1`, incomplete markets), beliefs `π = 1 / 2`, log utility, payoff `R = 1` in both states, `q = 1`, `w = 1`, `Adm = univ`, holding `v = 1` (an `Optimum`, checked in the proof: feasible expected utility is `log (v' 0) ≤ 0`); headline applied by name. `state_prices_ho_drop_NEGATIVE`: same model except `q = -1`, with `hu`, `hu'`, `hπ`, `hw` retained and the named hypothesis `ho` dropped (budget not exhausted); no positive `p` represents `q`, since that would require `-1 = p 0 + p 1 > 0`. The model checks non-vacuity of `state_prices` under incomplete markets and the necessity of `ho`; it does not address uniqueness of `p` or spanning.

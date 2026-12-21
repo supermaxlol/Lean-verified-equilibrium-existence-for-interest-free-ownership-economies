@@ -147,6 +147,83 @@ theorem price_eq [Nonempty Hh] (hspan : ∀ x : Sx → ℝ, ∃ v, pay R v = x) 
   unfold BeliefGrowth.W
   field_simp [(hS h).ne', (hπ h t).ne']
 
+/-! ## Concrete witness and NEGATIVE for `log_price`
+
+Two states (`Fin 2`), one firm (`Fin 1`, no spanning), payoff
+`R = 1` in both states, price `q = 1`, savings/budget `w = 1`,
+`Adm = univ`, holding `v = 1`, log utility. With beliefs
+`π = 1 / 2` (summing to `1`) the holding is an `Optimum` exactly as
+in stage 643's witness, and the witness applies `log_price` by
+name. The NEGATIVE keeps every other part of the model, with `hw`
+and `ho` retained (expected utility is now `2 * log (v' 0) ≤ 0` on
+the budget set), but takes `π = 1`, dropping the named hypothesis
+`hπ1` (beliefs sum to `2`); the conclusion fails, since its
+right-hand side is `2`, not `q = 1`. -/
+
+/-- Non-vacuity witness for `log_price` on the model above. -/
+theorem log_price_witness :
+    ∀ j : Fin 1, (fun _ : Fin 1 => (1 : ℝ)) j
+      = ∑ s : Fin 2, (1 : ℝ) * (fun _ : Fin 2 => (1 / 2 : ℝ)) s
+          / pay (fun _ : Fin 2 => fun _ : Fin 1 => (1 : ℝ))
+              (fun _ : Fin 1 => (1 : ℝ)) s
+          * (fun _ : Fin 2 => fun _ : Fin 1 => (1 : ℝ)) s j := by
+  have ho : Optimum (fun _ : Fin 2 => (1 / 2 : ℝ)) Real.log
+      (fun _ : Fin 2 => fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1
+      Set.univ (fun _ : Fin 1 => (1 : ℝ)) := by
+    refine ⟨by simp, fun s => by simp [pay], Filter.univ_mem, ?_⟩
+    intro v' _ hb hp
+    simp only [Fin.sum_univ_one, one_mul] at hb
+    have hp0 : 0 < v' 0 := by
+      have h := hp 0
+      simpa [pay] using h
+    have hEU : EU (fun _ : Fin 2 => (1 / 2 : ℝ)) Real.log
+        (fun _ : Fin 2 => fun _ : Fin 1 => (1 : ℝ)) v' = Real.log (v' 0) := by
+      simp [EU, pay]
+    have hEUv : EU (fun _ : Fin 2 => (1 / 2 : ℝ)) Real.log
+        (fun _ : Fin 2 => fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) = 0 := by
+      simp [EU, pay]
+    rw [hEU, hEUv]
+    exact Real.log_nonpos hp0.le hb
+  intro j
+  exact log_price (by norm_num [Fin.sum_univ_two]) one_pos ho j
+
+/-- NEGATIVE for `log_price`: same model as the witness except
+`π = 1`, with `hw` and `ho` retained but the named hypothesis
+`hπ1` dropped; the log-rule price formula fails. -/
+theorem log_price_hπ1_drop_NEGATIVE :
+    ¬ (∑ s : Fin 2, (fun _ : Fin 2 => (1 : ℝ)) s) = 1 ∧
+      (0 : ℝ) < 1 ∧
+      Optimum (fun _ : Fin 2 => (1 : ℝ)) Real.log
+        (fun _ : Fin 2 => fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1
+        Set.univ (fun _ : Fin 1 => (1 : ℝ)) ∧
+      ¬ ∀ j : Fin 1, (fun _ : Fin 1 => (1 : ℝ)) j
+          = ∑ s : Fin 2, (1 : ℝ) * (fun _ : Fin 2 => (1 : ℝ)) s
+              / pay (fun _ : Fin 2 => fun _ : Fin 1 => (1 : ℝ))
+                  (fun _ : Fin 1 => (1 : ℝ)) s
+              * (fun _ : Fin 2 => fun _ : Fin 1 => (1 : ℝ)) s j := by
+  have ho : Optimum (fun _ : Fin 2 => (1 : ℝ)) Real.log
+      (fun _ : Fin 2 => fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1
+      Set.univ (fun _ : Fin 1 => (1 : ℝ)) := by
+    refine ⟨by simp, fun s => by simp [pay], Filter.univ_mem, ?_⟩
+    intro v' _ hb hp
+    simp only [Fin.sum_univ_one, one_mul] at hb
+    have hp0 : 0 < v' 0 := by
+      have h := hp 0
+      simpa [pay] using h
+    have hEU : EU (fun _ : Fin 2 => (1 : ℝ)) Real.log
+        (fun _ : Fin 2 => fun _ : Fin 1 => (1 : ℝ)) v' = 2 * Real.log (v' 0) := by
+      simp [EU, pay]
+    have hEUv : EU (fun _ : Fin 2 => (1 : ℝ)) Real.log
+        (fun _ : Fin 2 => fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) = 0 := by
+      simp [EU, pay]
+    rw [hEU, hEUv]
+    have hlog : Real.log (v' 0) ≤ 0 := Real.log_nonpos hp0.le hb
+    linarith
+  refine ⟨by norm_num [Fin.sum_univ_two], one_pos, ho, ?_⟩
+  intro hcon
+  have h0 := hcon 0
+  norm_num [pay, Fin.sum_univ_two] at h0
+
 end BeliefLink
 
 end
@@ -155,3 +232,5 @@ end
 #print axioms BeliefLink.span_inj
 #print axioms BeliefLink.wealth_eq
 #print axioms BeliefLink.price_eq
+#print axioms BeliefLink.log_price_witness
+#print axioms BeliefLink.log_price_hπ1_drop_NEGATIVE

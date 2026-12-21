@@ -152,9 +152,142 @@ theorem count (hXm : ∀ i, Measurable (X i)) (hX : iIndepFun X μ)
         push_cast
         ring
 
+/-! ## Concrete witness and NEGATIVE for `count`
+
+One-point space with the Dirac measure, `ε = 1`, `k = 2`. Witness
+moves are constantly `0`. The NEGATIVE keeps the same space, `ε` and
+`k`, with a single unit move at time `0` and zero moves afterwards, so
+`S n = 1` for `n ≥ 1`: `hXm`, `hX` and `hε` are retained, while the
+named hypothesis `hid` is dropped (move `1` is `0`, move `0` is `1`),
+and the counting inequality fails (`∞ ≤ 4 · 1` is false). -/
+
+/-- Non-vacuity witness. Every hypothesis of `count` holds for
+constant zero moves on the one-point space at `ε = 1`, `k = 2`
+(`hXm`, `hX`, `hid` and `hε` are checked in the proof), and the
+headline is applied by name. -/
+theorem count_witness :
+    ∑' n, (Measure.dirac ())
+        {ω | |KnifeWindow.S id (fun (_ : ℕ) (_ : Unit) => (0 : ℝ)) n ω| < ((2 : ℕ) : ℝ) * 1}
+      ≤ 2 * ((2 : ℕ) : ℝ≥0∞) * ∑' m, (Measure.dirac ())
+        {ω | |KnifeWindow.S id (fun (_ : ℕ) (_ : Unit) => (0 : ℝ)) m ω| < 1} := by
+  have hX : iIndepFun (fun (_ : ℕ) (_ : Unit) => (0 : ℝ)) (Measure.dirac ()) := by
+    rw [iIndepFun_iff_map_fun_eq_infinitePi_map (fun _ => measurable_const)]
+    simp
+  exact count (Ω := Unit) (μ := Measure.dirac ())
+    (X := fun (_ : ℕ) (_ : Unit) => (0 : ℝ)) (ε := 1)
+    (fun _ => measurable_const) hX
+    (fun _ => IdentDistrib.refl measurable_const.aemeasurable) one_pos 2
+
+/-- NEGATIVE. The same one-point space, `ε = 1` and `k = 2`, but the
+first move is `1` and later moves are `0`, so `S 0 = 0` and
+`S n = 1` for `n ≥ 1`: `hXm`, `hX` and `hε` are retained, while the
+named hypothesis `hid` of `count` is dropped, since move `1` is
+constantly `0` and move `0` is constantly `1`. The conclusion fails:
+the left sum is `∞` and the right sum is `1`. -/
+theorem count_hid_drop_NEGATIVE :
+    (∀ i, Measurable ((fun (i : ℕ) (_ : Unit) => if i = 0 then (1 : ℝ) else 0) i)) ∧
+      iIndepFun (fun (i : ℕ) (_ : Unit) => if i = 0 then (1 : ℝ) else 0)
+        (Measure.dirac ()) ∧
+      (0 : ℝ) < 1 ∧
+      ¬ (∀ i, IdentDistrib
+          ((fun (i : ℕ) (_ : Unit) => if i = 0 then (1 : ℝ) else 0) i)
+          ((fun (i : ℕ) (_ : Unit) => if i = 0 then (1 : ℝ) else 0) 0)
+          (Measure.dirac ()) (Measure.dirac ())) ∧
+      ¬ (∑' n, (Measure.dirac ())
+            {ω | |KnifeWindow.S id
+              (fun (i : ℕ) (_ : Unit) => if i = 0 then (1 : ℝ) else 0) n ω|
+              < ((2 : ℕ) : ℝ) * 1}
+          ≤ 2 * ((2 : ℕ) : ℝ≥0∞) * ∑' m, (Measure.dirac ())
+            {ω | |KnifeWindow.S id
+              (fun (i : ℕ) (_ : Unit) => if i = 0 then (1 : ℝ) else 0) m ω| < 1}) := by
+  have hX : iIndepFun (fun (i : ℕ) (_ : Unit) => if i = 0 then (1 : ℝ) else 0)
+      (Measure.dirac ()) := by
+    rw [iIndepFun_iff_map_fun_eq_infinitePi_map (fun _ => measurable_const)]
+    simp
+  have hS : ∀ n (ω : Unit), KnifeWindow.S id
+      (fun (i : ℕ) (_ : Unit) => if i = 0 then (1 : ℝ) else 0) n ω
+      = if n = 0 then 0 else 1 := by
+    intro n ω
+    cases n with
+    | zero => simp [KnifeWindow.S]
+    | succ n =>
+      simp only [Nat.succ_ne_zero, ↓reduceIte]
+      simp only [KnifeWindow.S, id]
+      rw [Finset.sum_eq_single 0]
+      · simp
+      · intro b _ hb
+        simp [hb]
+      · simp
+  refine ⟨fun _ => measurable_const, hX, one_pos, ?_, ?_⟩
+  · intro hid
+    have hmap := (hid 1).map_eq
+    have h1 : (Measure.dirac ()).map
+        ((fun (i : ℕ) (_ : Unit) => if i = 0 then (1 : ℝ) else 0) 1)
+        = Measure.dirac 0 := by simp
+    have h0 : (Measure.dirac ()).map
+        ((fun (i : ℕ) (_ : Unit) => if i = 0 then (1 : ℝ) else 0) 0)
+        = Measure.dirac 1 := by simp
+    rw [h1, h0] at hmap
+    have hcontra := congrFun (congrArg DFunLike.coe hmap) {0}
+    simp at hcontra
+  · have hlhs : ∑' n, (Measure.dirac ())
+        {ω | |KnifeWindow.S id
+          (fun (i : ℕ) (_ : Unit) => if i = 0 then (1 : ℝ) else 0) n ω|
+          < ((2 : ℕ) : ℝ) * 1} = ∞ := by
+      have h : ∀ n, (Measure.dirac ())
+          {ω | |KnifeWindow.S id
+            (fun (i : ℕ) (_ : Unit) => if i = 0 then (1 : ℝ) else 0) n ω|
+            < ((2 : ℕ) : ℝ) * 1} = 1 := by
+        intro n
+        have hset : {ω : Unit | |KnifeWindow.S id
+            (fun (i : ℕ) (_ : Unit) => if i = 0 then (1 : ℝ) else 0) n ω|
+            < ((2 : ℕ) : ℝ) * 1} = Set.univ := by
+          ext ω
+          simp only [Set.mem_ofPred_eq, Set.mem_univ, iff_true]
+          rw [hS]
+          split <;> norm_num
+        rw [hset]
+        simp
+      simp_rw [h]
+      exact ENNReal.tsum_const_eq_top_of_ne_zero one_ne_zero
+    have hrhs : ∑' m, (Measure.dirac ())
+        {ω | |KnifeWindow.S id
+          (fun (i : ℕ) (_ : Unit) => if i = 0 then (1 : ℝ) else 0) m ω| < 1} = 1 := by
+      have h : ∀ m, (Measure.dirac ())
+          {ω | |KnifeWindow.S id
+            (fun (i : ℕ) (_ : Unit) => if i = 0 then (1 : ℝ) else 0) m ω| < 1}
+          = if m = 0 then 1 else 0 := by
+        intro m
+        cases m with
+        | zero =>
+          have hset : {ω : Unit | |KnifeWindow.S id
+              (fun (i : ℕ) (_ : Unit) => if i = 0 then (1 : ℝ) else 0) 0 ω| < 1}
+              = Set.univ := by
+            ext ω
+            simp [hS]
+          rw [hset]
+          simp
+        | succ m =>
+          have hset : {ω : Unit | |KnifeWindow.S id
+              (fun (i : ℕ) (_ : Unit) => if i = 0 then (1 : ℝ) else 0) (m + 1) ω| < 1}
+              = ∅ := by
+            ext ω
+            simp [hS]
+          rw [hset]
+          simp
+      simp_rw [h]
+      rw [tsum_eq_single 0 (fun b hb => by simp [hb])]
+      simp
+    rw [hlhs, hrhs]
+    simp only [mul_one]
+    exact fun h => (ENNReal.mul_ne_top (by norm_num) (ENNReal.natCast_ne_top 2)) (top_le_iff.1 h)
+
+
 end KnifeCount
 
 end
 
 #print axioms KnifeCount.cell
 #print axioms KnifeCount.count
+#print axioms KnifeCount.count_witness
+#print axioms KnifeCount.count_hid_drop_NEGATIVE

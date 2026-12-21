@@ -303,6 +303,93 @@ theorem link522 [Nonempty Hh] {E : Economy Sx J Hh} {π : Sx → ℝ} (hcom : �
 
 end Link
 
+/-! ## Concrete witness and NEGATIVE for `rate_gap`
+
+One household (`Fin 1`), one state (`Unit`), `g = 0`, `e = 1`, so
+`Bounds` holds with `G = 0`, `ε = 1`, `D = 1`, the growth factor is
+`Γ = 1` at every share vector, and the floor is `ε / D = 1`. The
+witness takes the constant savings path `S n = 1`, which satisfies
+`hstep`, and applies `rate_gap` by name. The NEGATIVE keeps the
+same `g`, `e`, bounds, starting shares and window sequence, with
+`hS` and the floor hypothesis retained, but takes
+`S n = Real.exp n`, dropping the named hypothesis `hstep` (already
+at `n = 0`: `exp 1 ≠ 1`); the conclusion fails, since the
+normalised gap is constantly `1` for `n ≥ 1`, not tending to `0`. -/
+
+/-- Non-vacuity witness for `rate_gap` on the one-household,
+one-state model above, with the constant savings path. -/
+theorem rate_gap_witness :
+    Tendsto (fun n : ℕ => (Real.log (tot (fun _ : ℕ => fun _ : Fin 1 => (1 : ℝ)) n)
+        - ∑ t ∈ range n, Real.log (Γ (fun _ : Unit => fun _ : Fin 1 => (0 : ℝ))
+            (fun _ : Unit => fun _ : Fin 1 => (1 : ℝ)) ((fun _ : ℤ => ()) t)
+            (X (fun _ : Unit => fun _ : Fin 1 => (0 : ℝ))
+              (fun _ : Unit => fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+              (fun _ : ℤ => ()) t))) / n) atTop (𝓝 0) ∧
+      Γ (fun _ : Unit => fun _ : Fin 1 => (0 : ℝ))
+          (fun _ : Unit => fun _ : Fin 1 => (1 : ℝ)) () (fun _ : Fin 1 => (1 : ℝ)) = 1 := by
+  have hb : Bounds (fun _ : Unit => fun _ : Fin 1 => (0 : ℝ))
+      (fun _ : Unit => fun _ : Fin 1 => (1 : ℝ)) 0 1 1 :=
+    ⟨fun a h => le_refl 0, fun a h => le_refl 0, one_pos, fun a h => le_refl 1,
+      fun a => by simp⟩
+  refine ⟨rate_gap hb (fun h => by norm_num) (by simp) (fun _ : ℤ => ())
+    (fun n k => one_pos) (fun n k => by simp) (fun h => by simp [sh, tot]), ?_⟩
+  simp [Γ, raw]
+
+/-- NEGATIVE for `rate_gap`: same model as the witness, with the
+bounds, positivity and floor hypotheses retained, but the named
+hypothesis `hstep` dropped (`S n = Real.exp n` does not follow the
+savings step); the normalised gap does not tend to `0`. -/
+theorem rate_gap_hstep_drop_NEGATIVE :
+    Bounds (fun _ : Unit => fun _ : Fin 1 => (0 : ℝ))
+        (fun _ : Unit => fun _ : Fin 1 => (1 : ℝ)) 0 1 1 ∧
+      (∀ (n : ℕ) (_k : Fin 1), 0 < Real.exp (n : ℝ)) ∧
+      (∀ h : Fin 1, (1 : ℝ) / 1
+        ≤ sh (fun n : ℕ => fun _ : Fin 1 => Real.exp (n : ℝ)) 0 h) ∧
+      ¬ (∀ (n : ℕ) (k : Fin 1), Real.exp ((n + 1 : ℕ) : ℝ)
+          = (fun _ : Unit => fun _ : Fin 1 => (0 : ℝ)) ((fun _ : ℤ => ()) n) k
+              * Real.exp (n : ℝ)
+            + (fun _ : Unit => fun _ : Fin 1 => (1 : ℝ)) ((fun _ : ℤ => ()) n) k
+              * ∑ _i : Fin 1, Real.exp (n : ℝ)) ∧
+      ¬ Tendsto (fun n : ℕ =>
+          (Real.log (tot (fun n : ℕ => fun _ : Fin 1 => Real.exp (n : ℝ)) n)
+            - ∑ t ∈ range n, Real.log (Γ (fun _ : Unit => fun _ : Fin 1 => (0 : ℝ))
+                (fun _ : Unit => fun _ : Fin 1 => (1 : ℝ)) ((fun _ : ℤ => ()) t)
+                (X (fun _ : Unit => fun _ : Fin 1 => (0 : ℝ))
+                  (fun _ : Unit => fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+                  (fun _ : ℤ => ()) t))) / n) atTop (𝓝 0) := by
+  have hb : Bounds (fun _ : Unit => fun _ : Fin 1 => (0 : ℝ))
+      (fun _ : Unit => fun _ : Fin 1 => (1 : ℝ)) 0 1 1 :=
+    ⟨fun a h => le_refl 0, fun a h => le_refl 0, one_pos, fun a h => le_refl 1,
+      fun a => by simp⟩
+  refine ⟨hb, fun n _k => Real.exp_pos _, fun h => by simp [sh, tot], ?_, ?_⟩
+  · intro hstep
+    have h0 := hstep 0 0
+    simp only [Fin.sum_univ_one] at h0
+    norm_num at h0
+  · intro hlim
+    obtain ⟨n, hnlt, hn1⟩ := ((hlim.eventually
+      (eventually_lt_nhds (show (0 : ℝ) < 1 / 2 by norm_num))).and
+      (eventually_ge_atTop 1)).exists
+    have hn0 : (n : ℝ) ≠ 0 := by
+      exact_mod_cast (by omega : n ≠ 0)
+    have hΓ : ∀ t : ℕ, Γ (fun _ : Unit => fun _ : Fin 1 => (0 : ℝ))
+        (fun _ : Unit => fun _ : Fin 1 => (1 : ℝ)) ((fun _ : ℤ => ()) t)
+        (X (fun _ : Unit => fun _ : Fin 1 => (0 : ℝ))
+          (fun _ : Unit => fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+          (fun _ : ℤ => ()) t) = 1 := fun t => by simp [Γ, raw]
+    have hE : (Real.log (tot (fun n : ℕ => fun _ : Fin 1 => Real.exp (n : ℝ)) n)
+        - ∑ t ∈ range n, Real.log (Γ (fun _ : Unit => fun _ : Fin 1 => (0 : ℝ))
+            (fun _ : Unit => fun _ : Fin 1 => (1 : ℝ)) ((fun _ : ℤ => ()) t)
+            (X (fun _ : Unit => fun _ : Fin 1 => (0 : ℝ))
+              (fun _ : Unit => fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+              (fun _ : ℤ => ()) t))) / n = 1 := by
+      have htot : tot (fun n : ℕ => fun _ : Fin 1 => Real.exp (n : ℝ)) n
+          = Real.exp (n : ℝ) := by simp [tot]
+      rw [htot, Real.log_exp]
+      simp [hΓ, hn0]
+    rw [hE] at hnlt
+    norm_num at hnlt
+
 end RandomGrowthRate
 
 end
@@ -311,3 +398,5 @@ end
 #print axioms RandomGrowthRate.average_ae
 #print axioms RandomGrowthRate.growth_rate
 #print axioms RandomGrowthRate.link522
+#print axioms RandomGrowthRate.rate_gap_witness
+#print axioms RandomGrowthRate.rate_gap_hstep_drop_NEGATIVE

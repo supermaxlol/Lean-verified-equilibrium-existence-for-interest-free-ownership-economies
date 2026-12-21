@@ -1,8 +1,8 @@
 # Stage 648: FlatExists. Closes Gap D (strictly quasi-concave version)
 
-Status: PROVED
+Status: PARTIAL (aligned to the `formal/FlatExists.lean` file header; this note previously said PROVED — label mismatch flagged)
 
-File: [`formal/FlatExists.lean`](../../formal/FlatExists.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx; 14 linter warnings, not errors).
+File: [`formal/FlatExists.lean`](../../formal/FlatExists.lean). Axiom audits: 6 qualified `#print axioms` (`FlatExists.flat_strict`, `FlatExists.flat_exists`, `FlatExists.E_compact`, `FlatExists.strict_debreu`, `FlatExists.strict_debreu_witness`, `FlatExists.strict_debreu_hW_drop_NEGATIVE`); `evidence/axioms/FlatExists.txt` records only `propext`, `Classical.choice`, `Quot.sound` for the first 4, no `sorryAx`. The two witness/NEGATIVE audits are not yet recorded there: no compile was run in the backfill round.
 
 **Construction of the flattening `h`:**
 - `h = ∑_n a_n T_{2^{-n}}`.
@@ -29,3 +29,9 @@ File: [`formal/FlatExists.lean`](../../formal/FlatExists.lean). Status: **compil
 **Status of Gap D:**
 - CLOSED for strictly quasi-concave preferences.
 - OPEN for concave utilities. This variant is not claimed.
+
+Limits (actual): `strict_debreu` assumes `ε > 0` (`hε`), `M ≥ 0` (`hM`), the `ε`-interior `E ε` nonempty (`hne`), Walras' law on `E ε` (`hW`), the bound `|z q k| ≤ M` on `E ε` (`hz`) and continuity of each `z · k` on `E ε` (`hzc`) — continuity of `z` is essential here, unlike stage 637. Gap D is closed for strictly quasi-concave utilities only; concave utilities remain OPEN and are not claimed.
+
+## Witness and NEGATIVE
+
+`strict_debreu_witness`: one good (`Fin 1`), `ε = 1` (so `![1] ∈ E 1`), `z = 0`, `M = 0`; `strict_debreu` applied by name. `strict_debreu_hW_drop_NEGATIVE`: same `ε` and `E 1` with `z = fun _ _ => 1`, `M = 1`; `hne`, `hz`, `hzc` retained, `hW` dropped (`dot ![1] (z ![1]) = 1`), and the decomposition already fails at `p = ![1]`, `s = 0`, where the single trade is `0 ≠ 1`. The witness has `z = 0`, so it does not exhibit a nonzero excess demand.
