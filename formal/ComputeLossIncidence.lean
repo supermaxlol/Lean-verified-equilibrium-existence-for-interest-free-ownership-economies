@@ -503,4 +503,36 @@ theorem equal_expected_incidence_not_equal_risk (c : ℝ) :
 #print axioms ComputeLossIncidence.incidence_not_elimination
 #print axioms ComputeLossIncidence.equal_expected_incidence_not_equal_risk
 
+/-- Concrete witness for `incidence_exhausts`, applied by name at
+`S = Unit`, `κ = Fin 2`, constant loss `L = 2`, each of the two bearer
+classes bearing `1`, and law `π = 1`: statewise, expected-total and
+bearer-by-bearer expected incidence all equal the loss `2`. -/
+theorem incidence_exhausts_witness :
+    (∑ k : Fin 2, (1 : ℝ) = 2) ∧
+    (∑ _s : Unit, (1 : ℝ) * ∑ k : Fin 2, (1 : ℝ)
+      = ∑ _s : Unit, (1 : ℝ) * 2) ∧
+    (∑ k : Fin 2, ∑ _s : Unit, (1 : ℝ) * (1 : ℝ)
+      = ∑ _s : Unit, (1 : ℝ) * 2) := by
+  have h := incidence_exhausts (S := Unit) (κ := Fin 2)
+    (fun _ => 2) (fun _ _ => 1)
+    (fun _s => by rw [Fin.sum_univ_two]; norm_num) (fun _ => 1)
+  exact ⟨h.1 Unit.unit, h.2.1, h.2.2⟩
+
+/-- NEGATIVE for `incidence_exhausts`, dropping the single named
+hypothesis `h` (statewise exhaustion `Exhausts L inc`) in the same
+model `S = Unit`, `κ = Fin 2`, `L = 2`, `π = 1`. Without exhaustion
+the expected-incidence identity fails: the zero incidence has expected
+total `0`, not the expected loss `2`. -/
+theorem incidence_exhausts_NEGATIVE :
+    ¬ ∀ inc : Incidence Unit (Fin 2),
+      ∑ s : Unit, (1 : ℝ) * ∑ k : Fin 2, inc k s
+        = ∑ _s : Unit, (1 : ℝ) * 2 := by
+  intro h
+  have h0 := h (fun _ _ => 0)
+  simp only [Fintype.sum_unique, Fin.sum_univ_two] at h0
+  norm_num at h0
+
+#print axioms ComputeLossIncidence.incidence_exhausts_witness
+#print axioms ComputeLossIncidence.incidence_exhausts_NEGATIVE
+
 end ComputeLossIncidence

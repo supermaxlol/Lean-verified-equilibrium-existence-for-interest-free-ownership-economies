@@ -12,7 +12,7 @@ statewise loss `L s` in every state. Structures differ in assignment,
 concentration, timing and side-effects (default, rationing, exhaustion
 dates); none reduces the total.
 
-**Status: PARTIAL** (per design). 4 definitions + 9 theorems (2 private
+**Status: PARTIAL** (per design). 4 definitions + 11 theorems (2 private
 capped-incidence lemmas), each declaration with `#print axioms`; no
 sorry/admit. Accounting and the concave ranking only: no equilibrium
 incidence response (Stage 1200 prices feeding back into structure
@@ -137,7 +137,8 @@ named argument `lam := thr`.
   `max ((D + E) - R s) 0`, loss against total capital `D + E`. Stated
   that way so exhaustion is exact; claimant leg proved equal to
   `shortfall D (R s)` for `E ≥ 0`.
-- **Declaration count:** 4 definitions + 9 theorems against the
+- **Declaration count:** 4 definitions + 11 theorems (9 original plus
+  the backfill witness/NEGATIVE pair below) against the
   design's 9–11; the two extra definitions are the two incidence
   forms (`equityIncidence`, `cappedIncidence`) that keep the
   fixed-claim and reserve readings from being conflated.
@@ -160,3 +161,15 @@ in theorem 9; (6) transitive name resolution for
 `HardwareObsolescenceShocks.V` (all reachable through direct imports,
 standard in this repo). No statement gaps known; manifest, lakefile
 and axiom-log entries follow CI confirmation.
+
+## Backfill audit
+
+Witness: `incidence_exhausts_witness` applies `incidence_exhausts` by
+name at `S = Unit`, `κ = Fin 2`, constant loss `2` borne `1` by each
+class under law `1`: statewise, expected-total and bearer-by-bearer
+expected incidence all equal `2`. NEGATIVE:
+`incidence_exhausts_NEGATIVE` drops the single named hypothesis `h`
+(statewise exhaustion) in the same model; zero incidence has expected
+total `0`, not the expected loss `2`. Both carry qualified
+`#print axioms`. Label: PARTIAL, retained, not upgraded. Not compiled
+in this backfill round; no CI verdict in evidence.

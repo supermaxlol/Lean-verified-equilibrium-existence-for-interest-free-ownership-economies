@@ -386,6 +386,37 @@ theorem price_indeterminacy_real :
    (StateContingentComputeClaims.state_prices_not_unique_incomplete
       (S := Fin 2) (J := Fin 1)).2.1⟩
 
+/-- Concrete witness for `zero_net_supply_clearing`, applied by name at
+`ι = Fin 2`, `J = Unit`, with holdings and endowment portfolios both
+`1` for household `0` and `-1` for household `1` in the single claim:
+zero net supply clears the claim, `1 + (-1) = 0`. -/
+theorem zero_net_supply_clearing_witness :
+    ∑ i : Fin 2, (if i = 0 then (1 : ℝ) else -1) = 0 := by
+  have hzero : ∑ i : Fin 2,
+      (fun i (_ : Unit) => if i = 0 then (1 : ℝ) else -1) i = 0 := by
+    rw [Fin.sum_univ_two]
+    funext _j
+    simp only [Pi.add_apply, Pi.zero_apply]
+    rw [ite_eq_left rfl, ite_eq_right (by decide : ¬ ((1 : Fin 2) = 0))]
+    norm_num
+  exact zero_net_supply_clearing
+    (θh := fun i (_ : Unit) => if i = 0 then (1 : ℝ) else -1)
+    (e := fun i (_ : Unit) => if i = 0 then (1 : ℝ) else -1)
+    rfl hzero Unit.unit
+
+/-- NEGATIVE for `zero_net_supply_clearing`, dropping the single named
+hypothesis `hzero` (zero net supply) in the same `Fin 2`/`Unit` model.
+Clearing `hclear` alone does not clear the claim: with holdings and
+endowments both constantly `1`, `hclear` holds by `rfl` but total
+holdings in the claim are `2`, not `0`. -/
+theorem zero_net_supply_clearing_NEGATIVE :
+    ¬ ∀ θh e : Fin 2 → Unit → ℝ,
+      ∑ i, θh i = ∑ i, e i → ∑ i, θh i Unit.unit = 0 := by
+  intro h
+  have h1 := h (fun _ _ => 1) (fun _ _ => 1) rfl
+  rw [Fin.sum_univ_two] at h1
+  norm_num at h1
+
 end IncompleteMarketsComputeGE
 
 #print axioms IncompleteMarketsComputeGE.equilibrium_exists_restricted
@@ -399,3 +430,5 @@ end IncompleteMarketsComputeGE
 #print axioms IncompleteMarketsComputeGE.aggregate_risk_leg
 #print axioms IncompleteMarketsComputeGE.incomplete_not_complete_welfare
 #print axioms IncompleteMarketsComputeGE.price_indeterminacy_real
+#print axioms IncompleteMarketsComputeGE.zero_net_supply_clearing_witness
+#print axioms IncompleteMarketsComputeGE.zero_net_supply_clearing_NEGATIVE

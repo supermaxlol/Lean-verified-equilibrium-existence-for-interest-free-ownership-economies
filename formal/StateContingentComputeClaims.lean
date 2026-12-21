@@ -560,6 +560,46 @@ theorem state_prices_not_unique_incomplete :
     simp only [hne, ite_true, ite_false]
     norm_num
 
+/-- Concrete witness applying `wage_insurance_priced` by name: two
+states, wages `![0, 1]`, floor `F = 2`, constant state prices
+`1 / 2` and uniform law `1 / 2`. The floor claim lifts each wage to
+`max (w s) 2` and its premium is `3 / 2 > 0`. -/
+theorem wage_insurance_priced_witness :
+    (∀ s, (![0, 1] : Fin 2 → ℝ) s
+        + wageClaim (![0, 1] : Fin 2 → ℝ) 2 s
+      = max ((![0, 1] : Fin 2 → ℝ) s) 2) ∧
+    priceOf (fun _ => (1 / 2 : ℝ)) (wageClaim (![0, 1] : Fin 2 → ℝ) 2)
+      = 3 / 2 ∧
+    0 < priceOf (fun _ => (1 / 2 : ℝ))
+      (wageClaim (![0, 1] : Fin 2 → ℝ) 2) := by
+  have h := wage_insurance_priced (S := Fin 2) (fun _ => (1 / 2 : ℝ))
+    (![0, 1] : Fin 2 → ℝ) (fun _ => by norm_num) 2
+    (fun _ => (1 / 2 : ℝ))
+    ⟨fun _ => by norm_num, by norm_num [Fin.sum_univ_two]⟩
+  have hprice : priceOf (fun _ => (1 / 2 : ℝ))
+        (wageClaim (![0, 1] : Fin 2 → ℝ) 2) = 3 / 2 := by
+    rw [h.2.2.2.1]
+    norm_num [Fin.sum_univ_two, Matrix.cons_val_zero,
+      Matrix.cons_val_one, Matrix.head_cons]
+  exact ⟨h.1, hprice, by rw [hprice]; norm_num⟩
+
+/-- NEGATIVE, same wages `![0, 1]` and floor `F = 2`, dropping the
+named hypothesis `hψ` (state prices nonnegative): at
+`ψ = ![1, -10]` the premium is `1 * 2 + (-10) * 1 = -8`, not
+positive, although state `0` has positive price and wage below the
+floor. The premium-positivity criterion fails without `hψ`. -/
+theorem wage_insurance_priced_drop_hψ_NEGATIVE :
+    ¬ (0 < priceOf (![1, -10] : Fin 2 → ℝ)
+          (wageClaim (![0, 1] : Fin 2 → ℝ) 2) ↔
+        ∃ s, 0 < (![1, -10] : Fin 2 → ℝ) s
+          ∧ (![0, 1] : Fin 2 → ℝ) s < 2) := by
+  intro h
+  have hpos := h.mpr ⟨0, by norm_num [Matrix.cons_val_zero],
+    by norm_num [Matrix.cons_val_zero]⟩
+  unfold priceOf wageClaim at hpos
+  norm_num [Fin.sum_univ_two, Matrix.cons_val_zero,
+    Matrix.cons_val_one, Matrix.head_cons] at hpos
+
 end StateContingentComputeClaims
 
 #print axioms StateContingentComputeClaims.state_prices_compute
@@ -571,3 +611,5 @@ end StateContingentComputeClaims
 #print axioms StateContingentComputeClaims.default_free_claims
 #print axioms StateContingentComputeClaims.unspanned_wage_risk
 #print axioms StateContingentComputeClaims.state_prices_not_unique_incomplete
+#print axioms StateContingentComputeClaims.wage_insurance_priced_witness
+#print axioms StateContingentComputeClaims.wage_insurance_priced_drop_hψ_NEGATIVE

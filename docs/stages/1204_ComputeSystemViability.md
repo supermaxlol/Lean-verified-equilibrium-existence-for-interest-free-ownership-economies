@@ -125,3 +125,16 @@ Infinite-horizon or almost-sure system viability (OWRV
 claim), stationary distribution for system stocks, welfare ranking of
 viable systems (Stage 1206), recovery dynamics (Stage 1205), any
 real-economy number.
+
+## Backfill audit
+
+22 audited declarations, each with `#print axioms`. Witness:
+`kernel_exit_persistent_witness` applies `kernel_exit_persistent` by
+name at persistent negative flow `s = 1`, floor `B = 0`, state
+`Kc = 0`, `K = 0`, `reserve = 1` over `Fin 2`: the state exits the
+kernel at some finite horizon. NEGATIVE:
+`kernel_exit_persistent_NEGATIVE` drops the single named hypothesis
+`hs` (`0 < s`) in the same model; at `s = 0` the same state is in the
+kernel at every horizon, so no exit horizon exists. Both carry
+qualified `#print axioms`. Label: PARTIAL, retained, not upgraded.
+Not compiled in this backfill round; no CI verdict in evidence.

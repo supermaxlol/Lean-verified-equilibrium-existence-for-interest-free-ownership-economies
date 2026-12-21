@@ -55,7 +55,7 @@ quantifiers of Stage 1192.
   conjunction of project viabilities.
 
 Definitions: `Serves` (Leontief serving relation), `nodeShortfall`
-(total unmet gross requirement against node capacities). 10
+(total unmet gross requirement against node capacities). 12
 declarations, each with `#print axioms`.
 
 ## Built on
@@ -103,3 +103,16 @@ do not cut off. Joint shock laws across nodes beyond the
 binding/slack distinction. Any number about a real network.
 
 Manifest, lakefile and axiom-log entries follow CI confirmation.
+
+## Backfill audit
+
+Witness: `propagation_multiplier_witness` applies
+`propagation_multiplier` by name at the single-node network
+`J = Unit`, `A = 1 / 2`, `f = 0`, `x = 0`, unit shock `Δf = 1` served
+by `x' = 2`: output rises by `2 ≥ 1`, in total and in `nodeShortfall`
+against baseline. NEGATIVE: `propagation_multiplier_NEGATIVE` drops
+the single named hypothesis `hΔ` (non-negative shock) in the same
+model (`hA`, `hP`, `hx` retained); shock `Δf = -1` served by
+`x' = -2` makes the conclusion `-1 ≤ -2` fail. Both carry qualified
+`#print axioms`. Label: PARTIAL, retained, not upgraded. Not compiled
+in this backfill round; no CI verdict in evidence.

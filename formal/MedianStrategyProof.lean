@@ -143,10 +143,13 @@ theorem rmed_strategyproof_witness :
           (fun a b => Classical.propDecidable (a = b))
           (![(0 : ℝ), 1] : Fin 2 → ℝ) 0 1 := by
     funext k
-    by_cases hk : k = 0
-    · subst hk
-      rw [Function.update_self, Function.update_self]
-    · rw [Function.update_noteq hk, Function.update_noteq hk]
+    -- `simp [Function.update, hk]` reduces both updates without
+    -- synthesising a `DecidableEq (Fin 2)` instance, so it works
+    -- for the `Classical.propDecidable` update as well (whereas
+    -- `rw [Function.update_self]` synthesises `instDecidableEqFin`
+    -- and fails to match, and `Function.update_noteq` does not
+    -- exist in this Mathlib -- it is `Function.update_of_ne`).
+    by_cases hk : k = 0 <;> simp [Function.update, hk]
   rw [hupd]
   exact rmed_strategyproof (ι := Fin 2) (w := (![(1 : ℝ), 1] : Fin 2 → ℝ))
     (t := (![(0 : ℝ), 1] : Fin 2 → ℝ)) (U := fun a : ℝ => -|a|) (r := (1 : ℝ))

@@ -393,6 +393,30 @@ theorem pool_not_reserve {n : ℕ} (hn : 0 < n) {σ2 ρ : ℝ}
   · exact hμnn s
   · exact le_refl 0
 
+/-- Concrete witness applying `pooling_gain_correlation` by name:
+pool size `n = 4`, loss variance `σ2 = 8`, correlation `ρ = 1 / 2`.
+The per-member variance share is `5`, above the common floor
+`(1 / 2) * 8 = 4`, and tends to that floor. -/
+theorem pooling_gain_correlation_witness :
+    CorrelatedPool.share 4 8 (1 / 2) = 5 ∧
+    (1 / 2 : ℝ) * 8 ≤ CorrelatedPool.share 4 8 (1 / 2) ∧
+    Tendsto (PoolingLimit.pv (1 / 2) 8) atTop (𝓝 ((1 / 2 : ℝ) * 8)) := by
+  have h := pooling_gain_correlation (n := 4) (by norm_num) 8 (1 / 2)
+    (by norm_num) (by norm_num)
+  refine ⟨?_, h.2.2.2.1, h.2.2.2.2.2.2⟩
+  rw [h.1]
+  norm_num
+
+/-- NEGATIVE, same pool size `n = 4` and variance `σ2 = 8`, dropping
+the named hypothesis `hρ` (`ρ ≤ 1`): at `ρ = 2` the share is
+`8 * (1 + 3 * 2) / 4 = 14`, below the would-be floor `2 * 8 = 16`.
+The variance floor leg fails outside `ρ ≤ 1`. -/
+theorem pooling_gain_correlation_drop_hρ_NEGATIVE :
+    ¬ ((2 : ℝ) * 8 ≤ CorrelatedPool.share 4 8 2) := by
+  intro h
+  rw [CorrelatedPool.share_eq (n := 4) (by norm_num) 8 2] at h
+  norm_num at h
+
 end VoluntaryComputeRiskPool
 
 #print axioms VoluntaryComputeRiskPool.Pool
@@ -405,3 +429,5 @@ end VoluntaryComputeRiskPool
 #print axioms VoluntaryComputeRiskPool.pool_size_tradeoff
 #print axioms VoluntaryComputeRiskPool.voluntary_pool_excludes_worst_risks
 #print axioms VoluntaryComputeRiskPool.pool_not_reserve
+#print axioms VoluntaryComputeRiskPool.pooling_gain_correlation_witness
+#print axioms VoluntaryComputeRiskPool.pooling_gain_correlation_drop_hρ_NEGATIVE
