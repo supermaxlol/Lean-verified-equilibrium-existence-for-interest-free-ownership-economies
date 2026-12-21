@@ -39939,7 +39939,7 @@
       "stage": 2024,
       "title": "POWER_DISTRIBUTION_VIABILITY_CAPSTONE2024",
       "source": "formal/PowerDistributionViabilityCapstone2024.lean",
-      "source_sha256": "ee712158b408740305861ed743ffe7dccd80f3eee4eea98bac3078df48ec8e8b",
+      "source_sha256": "ce90b9db40eb5ce70e2ea044ab3f2378ef6cbac6b63d08072b671b83301c7b4f",
       "audit_log": "evidence/axioms/PowerDistributionViabilityCapstone2024.txt",
       "audit_log_sha256": "5f197dc31351f33664167458192a7d1f141c6122bd539f15c2c6df8596d6e140",
       "audited_declarations": [

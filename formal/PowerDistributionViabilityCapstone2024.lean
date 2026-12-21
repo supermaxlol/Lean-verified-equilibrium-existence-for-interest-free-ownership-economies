@@ -121,7 +121,11 @@ theorem powerDistributionViabilityCapstone2024_canonical_check_PARTIAL :
 dominance (2017), within/between independence (2018),
 exercise (2019), farmer Omega (2020), foreclosure (2021),
 transmission persistence (2022), cohort aggregate loss
-(2023), and the core aggregate-preserved shrink. -/
+(2023), and the core aggregate-preserved shrink. The 2019,
+2021 and 2023 legs are read off those stages' general
+headlines. The 2020 and 2022 legs stay canonical facts:
+those headlines are monotonicity results and cannot give an
+equality of option sets or a missing option. -/
 theorem witness_2024 :
     DeterminantDominates farmerProfile.determinants
         pressedProfile.determinants ∧
@@ -148,11 +152,19 @@ theorem witness_2024 :
       (wealthProfile farmer 20) (wealthProfile ⟨2⟩ 20)
       (by decide) (by decide) (by decide) (by decide)
       (by decide)).1,
-    capabilityVsFormalRights2019_canonical_check_PARTIAL.1,
+    capabilityVsFormalRights2019_PARTIAL (q := midProfile farmer)
+      (by decide) (by decide),
     individualFeasibleOptionSet2020_canonical_check_PARTIAL.1,
-    optionExpansionAndForeclosure2021_canonical_check_PARTIAL.2.2.2.2.1,
+    (optionExpansionAndForeclosure2021_PARTIAL.2 farmerProfile.determinants).1,
     intergenerationalPowerTransmission2022_canonical_check_PARTIAL.2.1,
-    populationCohortPowerOutcomes2023_canonical_check_PARTIAL.1,
+    by
+      have h := (populationCohortPowerOutcomes2023_PARTIAL 1 2
+        pressedProfile farmerProfile (midProfile farmer) (midProfile ⟨2⟩)
+        FutureOption.invest (by decide) (by decide) (by decide)
+        (by decide) (by decide)).1
+      simp only [cohortAggregate, cohortOptionCounts, List.map_cons,
+        List.map_nil, List.sum_cons, List.sum_nil, add_zero] at h ⊢
+      simpa [cohortA, cohortB, Nat.add_comm] using h,
     powerDistributionViabilityCapstone2024_canonical_check_PARTIAL.1,
     powerDistributionViabilityCapstone2024_canonical_check_PARTIAL.2.2.2.1⟩
 
