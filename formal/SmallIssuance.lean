@@ -210,6 +210,117 @@ theorem gronwall {y : ℕ → ℝ} {A : ℝ} (hA : 0 ≤ A)
         mul_le_mul_of_nonneg_right ih (by linarith : (0 : ℝ) ≤ 1 + A)]
   exact (hy t).trans (h t)
 
+/-- Concrete system for the witness: `Φ (x, e) = x`. -/
+def witnessΦ (p : ℝ × ℝ) : ℝ := p.1
+
+/-- Concrete system for the stage-572 NEGATIVE: `Φ (x, e) = x (x - 1) - e`. -/
+def negΦ (p : ℝ × ℝ) : ℝ := p.1 * (p.1 - 1) - p.2
+
+theorem witnessΦ_deriv :
+    HasStrictFDerivAt witnessΦ (ContinuousLinearMap.fst ℝ ℝ ℝ) (0, 0) := by
+  unfold witnessΦ
+  exact (ContinuousLinearMap.fst ℝ ℝ ℝ).hasStrictFDerivAt
+
+theorem witnessΦ_lower : ∀ v : ℝ, 1 * ‖v‖ ≤ ‖ContinuousLinearMap.fst ℝ ℝ ℝ (v, 0)‖ := by
+  intro v
+  simp
+
+/-- Witness for `unique_small_issuance` (stage 564): system `witnessΦ`, compact
+box `Icc (-1) 1` containing every zero, unique zero `0` at `e = 0`; uniqueness
+holds for all small issuance levels. -/
+theorem unique_small_issuance_witness :
+    ∃ ē > 0, ∀ e, 0 ≤ e → e < ē → ∀ x y : ℝ,
+      witnessΦ (x, e) = 0 → witnessΦ (y, e) = 0 → x = y := by
+  refine unique_small_issuance (K := Set.Icc (-1) 1) witnessΦ_deriv (by norm_num) witnessΦ_lower ?_
+    isCompact_Icc ?_ ?_
+  · unfold witnessΦ
+    exact continuous_fst
+  · intro x e _ hx
+    unfold witnessΦ at hx
+    change x = 0 at hx
+    rw [hx]
+    constructor <;> norm_num
+  · intro x hx
+    exact hx
+
+/-- Witness for `unique_small_issuance_on` (stage 572): the same system and box,
+with continuity only on `Icc (-1) 1 ×ˢ Icc 0 1`. -/
+theorem unique_small_issuance_on_witness :
+    ∃ ē > 0, ∀ e, 0 ≤ e → e < ē → ∀ x y : ℝ,
+      witnessΦ (x, e) = 0 → witnessΦ (y, e) = 0 → x = y := by
+  refine unique_small_issuance_on (K := Set.Icc (-1) 1) witnessΦ_deriv (by norm_num) witnessΦ_lower
+    isCompact_Icc ?_ ?_ ?_
+  · unfold witnessΦ
+    exact continuous_fst.continuousOn
+  · intro x e _ hx
+    unfold witnessΦ at hx
+    change x = 0 at hx
+    rw [hx]
+    constructor <;> norm_num
+  · intro x hx
+    exact hx
+
+/-- NEGATIVE for `local_unique` (stage 564), dropping the named hypothesis `hA`
+(derivative bounded below): the zero system has strict derivative `0` at `(0, 0)`,
+the lower bound fails, and local uniqueness fails in every neighbourhood. -/
+theorem local_unique_NEGATIVE :
+    HasStrictFDerivAt (fun _ : ℝ × ℝ => (0 : ℝ)) (0 : (ℝ × ℝ) →L[ℝ] ℝ) ((0, 0) : ℝ × ℝ) ∧
+      ¬ (∀ v : ℝ, 1 * ‖v‖ ≤ ‖(0 : ℝ × ℝ →L[ℝ] ℝ) (v, 0)‖) ∧
+      ¬ ∃ δ > 0, ∀ x y : ℝ, ∀ e : ℝ, dist (x, e) (0, (0 : ℝ)) < δ →
+        dist (y, e) (0, (0 : ℝ)) < δ →
+        (fun _ : ℝ × ℝ => (0 : ℝ)) (x, e) = (fun _ : ℝ × ℝ => (0 : ℝ)) (y, e) → x = y := by
+  refine ⟨hasStrictFDerivAt_const (0 : ℝ) ((0, 0) : ℝ × ℝ), ?_, ?_⟩
+  · intro h
+    have h1 := h 1
+    norm_num at h1
+  · rintro ⟨δ, hδ, hloc⟩
+    have h := hloc (δ / 2) 0 0 ?_ ?_ rfl
+    · linarith
+    · rw [Prod.dist_eq]
+      simp [abs_of_pos hδ]
+      linarith
+    · rw [Prod.dist_eq]
+      simp [hδ]
+
+/-- NEGATIVE for `small_unique_on` (stage 572), dropping the named hypothesis
+`h0` (unique zero at `e = 0`): system `negΦ` is continuous on the compact box
+`Icc (-1) 2`, every zero with `e ∈ [0, 1]` lies in the box, and local uniqueness
+near `0` holds with `δ = 1 / 4`, but `0` and `1` are both zeros at `e = 0`, so
+uniqueness for small issuance fails. -/
+theorem small_unique_on_NEGATIVE :
+    ContinuousOn negΦ (Set.Icc (-1) 2 ×ˢ Set.Icc (0 : ℝ) 1) ∧
+      (∀ x e, e ∈ Set.Icc (0 : ℝ) 1 → negΦ (x, e) = 0 → x ∈ Set.Icc (-1 : ℝ) 2) ∧
+      (∀ x y : ℝ, ∀ e : ℝ, dist (x, e) (0, (0 : ℝ)) < 1 / 4 →
+        dist (y, e) (0, (0 : ℝ)) < 1 / 4 → negΦ (x, e) = negΦ (y, e) → x = y) ∧
+      ¬ ∃ ē > 0, ∀ e, 0 ≤ e → e < ē → ∀ x y : ℝ,
+        negΦ (x, e) = 0 → negΦ (y, e) = 0 → x = y := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · unfold negΦ
+    fun_prop
+  · intro x e he hx
+    unfold negΦ at hx
+    change x * (x - 1) - e = 0 at hx
+    constructor <;> by_contra hcon <;> push Not at hcon <;> nlinarith [he.1, he.2]
+  · intro x y e hx hy hxy
+    have hx' : |x| < 1 / 4 := by
+      rw [Prod.dist_eq] at hx
+      have h := lt_of_le_of_lt (le_max_left _ _) hx
+      simpa [Real.dist_eq] using h
+    have hy' : |y| < 1 / 4 := by
+      rw [Prod.dist_eq] at hy
+      have h := lt_of_le_of_lt (le_max_left _ _) hy
+      simpa [Real.dist_eq] using h
+    unfold negΦ at hxy
+    change x * (x - 1) - e = y * (y - 1) - e at hxy
+    have hfactor : (x - y) * (x + y - 1) = 0 := by linarith [hxy]
+    rcases mul_eq_zero.1 hfactor with h | h
+    · linarith
+    · rw [abs_lt] at hx' hy'
+      linarith
+  · rintro ⟨ē, hē, h⟩
+    have h01 := h 0 le_rfl hē 0 1 (by norm_num [negΦ]) (by norm_num [negΦ])
+    norm_num at h01
+
 end SmallIssuance
 
 end
@@ -222,3 +333,7 @@ end
 #print axioms SmallIssuance.unique_small_issuance_on
 #print axioms SmallIssuance.small_unique_in
 #print axioms SmallIssuance.unique_small_issuance_in
+#print axioms SmallIssuance.unique_small_issuance_witness
+#print axioms SmallIssuance.unique_small_issuance_on_witness
+#print axioms SmallIssuance.local_unique_NEGATIVE
+#print axioms SmallIssuance.small_unique_on_NEGATIVE

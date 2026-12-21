@@ -224,6 +224,56 @@ theorem lower_box (hb : ∀ h, 0 < bh h) (hπ : ∀ h, 0 ≤ π h) {W : ℝ} (h�
   rw [Real.rpow_rpow_inv (hf.2.1 t htN).le (by linarith : (0 : ℝ) < p).ne'] at this
   exact ⟨Real.rpow_pos_of_pos hLpos _, this⟩
 
+/-- Constant path `1`. -/
+def constOne (_t : ℕ) : ℝ := 1
+
+/-- Path jumping to `3` after date `0`, for the NEGATIVE. -/
+def jumpThree (t : ℕ) : ℝ := if t = 0 then 1 else 3
+
+theorem constOne_isFix : IsFix 1 ![2] ![1] 2 0 constOne := by
+  refine ⟨rfl, ?_, ?_⟩
+  · intro k _
+    norm_num [constOne]
+  · intro t h1 hN
+    interval_cases t
+    norm_num [RHS, T, constOne, Fin.sum_univ_one, Finset.sum_Ico_eq_sum_range, Finset.sum_range_succ]
+
+/-- Witness for `lower_box` and `le_M`: one household, weight `2`, patience `1`,
+`p = 2`, no issuance, constant path `1` (checked to solve the system); the path
+lies in the box at date `1`. -/
+theorem lower_box_witness :
+    (let c := cl 1 ![2] ![1] (max 1 2 * (1 + 0 * Fintype.card (Fin 1)) ^ 1);
+      0 < (c * c ^ (2 - 1 : ℝ)⁻¹) ^ (2 : ℝ)⁻¹ ∧
+        (c * c ^ (2 - 1 : ℝ)⁻¹) ^ (2 : ℝ)⁻¹ ≤ constOne 1) ∧
+      constOne 1 ≤ max 1 2 * (1 + 0 * Fintype.card (Fin 1)) ^ 1 := by
+  have hb : ∀ h, 0 < (![1] : Fin 1 → ℝ) h := by
+    intro h
+    fin_cases h
+    norm_num
+  have hπ : ∀ h, 0 ≤ (![2] : Fin 1 → ℝ) h := by
+    intro h
+    fin_cases h
+    norm_num
+  refine ⟨lower_box hb hπ (W := 2) ?_ ?_ (by norm_num) (by norm_num) constOne_isFix
+    (by norm_num) (by norm_num) (by norm_num), ?_⟩
+  · norm_num [Fin.sum_univ_one]
+  · norm_num [Fin.sum_univ_one]
+  · exact le_M hb hπ (W := 2) (by norm_num [Fin.sum_univ_one]) (by norm_num)
+      (by norm_num) constOne_isFix (by norm_num)
+
+/-- NEGATIVE for `le_M`, dropping the named hypothesis `hf` (the path solves the
+system) in the same model with path `jumpThree`: every other hypothesis holds,
+the path is not a solution, and it escapes the upper box at date `1`. -/
+theorem le_M_NEGATIVE :
+    ¬ IsFix 1 ![2] ![1] 2 0 jumpThree ∧
+      ¬ jumpThree 1 ≤ max 1 2 * (1 + 0 * Fintype.card (Fin 1)) ^ 1 := by
+  constructor
+  · intro hf
+    have h := hf.2.2 1 (by norm_num) (by norm_num)
+    norm_num [RHS, T, jumpThree, Fin.sum_univ_one, Finset.sum_Ico_eq_sum_range, Finset.sum_range_succ,
+      show (2 : ℝ) = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast] at h
+  · norm_num [jumpThree]
+
 end CohortBox
 
 end
@@ -233,3 +283,5 @@ end
 #print axioms CohortBox.cl_pos
 #print axioms CohortBox.lower
 #print axioms CohortBox.lower_box
+#print axioms CohortBox.lower_box_witness
+#print axioms CohortBox.le_M_NEGATIVE

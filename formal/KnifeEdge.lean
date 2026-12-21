@@ -58,9 +58,83 @@ theorem equal_types {π : Hh → Sx → ℝ} (hπ : ∀ h s, 0 < π h s) {h k : 
   | succ n ih =>
     rw [hstep, ih, hsame, div_self (hπ k _).ne', mul_one, mul_one]
 
+/-- Concrete beliefs: household `0` puts `3 / 4` on state `0`, household `1` puts `1 / 4`. -/
+def witnessπ : Fin 2 → Fin 2 → ℝ := ![![3 / 4, 1 / 4], ![1 / 4, 3 / 4]]
+
+/-- The realised state is always state `0`. -/
+def witnessω (_i : ℕ) (_x : Unit) : Fin 2 := 0
+
+/-- Constant wealths `2` and `1`. -/
+def witnessT (_x : Unit) (_t : ℕ) (h : Fin 2) : ℝ := if h = 0 then 2 else 1
+
+/-- Wealths with household `0` growing by a factor `3` each period. -/
+def growingT (_x : Unit) (t : ℕ) (h : Fin 2) : ℝ := if h = 0 then 2 * 3 ^ t else 1
+
+theorem witnessπ_pos : ∀ h s, 0 < witnessπ h s := by
+  intro h s
+  fin_cases h <;> fin_cases s <;> norm_num [witnessπ]
+
+/-- Witness for `mean_log_ratio`: beliefs `witnessπ`, state `0` realised for sure
+(`q = ![1, 0]`), saving ratio `β = 1 / 3` exactly offsetting the belief ratio `3`
+in the realised state, wealths `witnessT`; the expected log ratio at period `3`
+is its starting value `log 2`. -/
+theorem mean_log_ratio_witness :
+    ∫ x, Real.log (witnessT x 3 0 / witnessT x 3 1) ∂(MeasureTheory.Measure.dirac ()) = Real.log 2 := by
+  refine mean_log_ratio (q := ![1, 0]) (π := witnessπ) (h := 0) (k := 1) (β := 1 / 3)
+    (ω := witnessω) (T := witnessT) ?_ witnessπ_pos (by norm_num) ?_ ?_ ?_ ?_ ?_
+    (Real.log 2) ?_ ?_ 3
+  · norm_num [Fin.sum_univ_two]
+  · have h34 : Real.log (3 / 4 : ℝ) + Real.log 4 = Real.log 3 := by
+      rw [← Real.log_mul (by norm_num) (by norm_num)]
+      congr 1
+      norm_num
+    simp [Fin.sum_univ_two, d, witnessπ]
+    linarith [h34]
+  · intro i
+    exact measurable_const
+  · intro i
+    exact IdentDistrib.refl measurable_const.aemeasurable
+  · intro s
+    fin_cases s <;> simp [witnessω]
+  · intro x t h
+    fin_cases h <;> norm_num [witnessT]
+  · intro x
+    norm_num [witnessT]
+  · intro x t
+    norm_num [witnessT, witnessπ, witnessω]
+
+/-- NEGATIVE for `mean_log_ratio`, dropping the named hypothesis `hzero` (zero
+total drift) in the same model with saving ratio `β = 1`: the drift is `log 3`,
+wealths `growingT` satisfy the step equation, and the expected log ratio at
+period `3` is `log 54`, not the starting `log 2`. -/
+theorem mean_log_ratio_NEGATIVE :
+    Real.log 1 + ∑ s, (![1, 0] : Fin 2 → ℝ) s * d witnessπ 0 1 s ≠ 0 ∧
+      (∀ x t, growingT x (t + 1) 0 / growingT x (t + 1) 1
+        = growingT x t 0 / growingT x t 1
+          * (1 * (witnessπ 0 (witnessω t x) / witnessπ 1 (witnessω t x)))) ∧
+      ∫ x, Real.log (growingT x 3 0 / growingT x 3 1) ∂(MeasureTheory.Measure.dirac ())
+        ≠ Real.log 2 := by
+  have hlog : Real.log (3 / 4 : ℝ) - Real.log (1 / 4 : ℝ) = Real.log 3 := by
+    rw [← Real.log_div (by norm_num) (by norm_num)]
+    norm_num
+  refine ⟨?_, ?_, ?_⟩
+  · simp only [Fin.sum_univ_two]
+    norm_num [d, witnessπ, hlog, Real.log_pos (by norm_num : (1 : ℝ) < 3)]
+  · intro x t
+    norm_num [growingT, witnessπ, witnessω, pow_succ]
+    ring
+  · have hval : ∫ x, Real.log (growingT x 3 0 / growingT x 3 1)
+        ∂(MeasureTheory.Measure.dirac ()) = Real.log 54 := by
+      simp [growingT]
+      norm_num
+    rw [hval]
+    exact ne_of_gt (Real.log_lt_log (by norm_num) (by norm_num))
+
 end KnifeEdge
 
 end
 
 #print axioms KnifeEdge.mean_log_ratio
 #print axioms KnifeEdge.equal_types
+#print axioms KnifeEdge.mean_log_ratio_witness
+#print axioms KnifeEdge.mean_log_ratio_NEGATIVE

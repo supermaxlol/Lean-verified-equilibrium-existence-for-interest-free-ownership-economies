@@ -50,6 +50,106 @@ theorem spread_unbounded (f : Sx → ℝ) {ω : ℕ → Ω → Sx} (hm : ∀ i, 
   rw [variance_grows f hm hind hid n]
   rwa [div_lt_iff₀ hpos] at hn
 
+/-- Fair-coin product measure on sequences of states. -/
+def witnessμ : MeasureTheory.Measure (ℕ → Fin 2) :=
+  MeasureTheory.Measure.infinitePi
+    (fun _ => MeasureTheory.Measure.uniformOfFinset Finset.univ)
+
+/-- Coordinate states: period `i` reads coordinate `i`. -/
+def witnessω (i : ℕ) (x : ℕ → Fin 2) : Fin 2 := x i
+
+/-- Perfectly correlated states: every period reads coordinate `0`. -/
+def corrω (_i : ℕ) (x : ℕ → Fin 2) : Fin 2 := x 0
+
+instance : IsProbabilityMeasure
+    (MeasureTheory.Measure.uniformOfFinset (Finset.univ : Finset (Fin 2))) :=
+  ⟨by
+    simp [MeasureTheory.Measure.uniformOfFinset_apply]
+    exact ENNReal.div_self (by norm_num) (by norm_num)⟩
+
+instance : IsProbabilityMeasure witnessμ := by
+  unfold witnessμ
+  infer_instance
+
+theorem witnessω_measurable : ∀ i, Measurable (witnessω i) :=
+  fun i => measurable_pi_apply i
+
+theorem witnessω_indep : Pairwise fun i j => IndepFun (witnessω i) (witnessω j) witnessμ := by
+  intro i j hij
+  exact (ProbabilityTheory.iIndepFun_infinitePi (X := fun _ : ℕ => id)
+    (fun _ => measurable_id)).indepFun hij
+
+theorem witnessω_ident : ∀ i, IdentDistrib (witnessω i) (witnessω 0) witnessμ witnessμ := by
+  intro i
+  refine ⟨(measurable_pi_apply i).aemeasurable, (measurable_pi_apply 0).aemeasurable, ?_⟩
+  show MeasureTheory.Measure.map (fun x : ℕ → Fin 2 => x i) witnessμ
+    = MeasureTheory.Measure.map (fun x : ℕ → Fin 2 => x 0) witnessμ
+  unfold witnessμ
+  rw [MeasureTheory.Measure.infinitePi_map_eval, MeasureTheory.Measure.infinitePi_map_eval]
+
+theorem witness_integral (g : Fin 2 → ℝ) :
+    ∫ x, g (x 0) ∂witnessμ = (g 0 + g 1) / 2 := by
+  have hmap : MeasureTheory.Measure.map (fun x : ℕ → Fin 2 => x 0) witnessμ
+      = MeasureTheory.Measure.uniformOfFinset Finset.univ := by
+    unfold witnessμ
+    exact MeasureTheory.Measure.infinitePi_map_eval _ _
+  rw [← integral_map (measurable_pi_apply 0).aemeasurable
+    (measurable_of_countable g).aestronglyMeasurable, hmap]
+  simp only [MeasureTheory.Measure.uniformOfFinset]
+  rw [integral_finsetSum_measure]
+  · simp [Fin.sum_univ_two, integral_smul_measure]
+    ring
+  · intro a _
+    exact (integrable_dirac (f := g) (a := a) (by simp)).smul_measure (by simp)
+
+/-- One period of `![-1, 1]` under the fair coin has variance `1`. -/
+theorem witness_variance :
+    variance (fun x : ℕ → Fin 2 => (![-1, 1] : Fin 2 → ℝ) (x 0)) witnessμ = 1 := by
+  have hmem : MemLp (fun x : ℕ → Fin 2 => (![-1, 1] : Fin 2 → ℝ) (x 0)) 2 witnessμ :=
+    memLp_comp _ (measurable_pi_apply 0)
+  rw [variance_eq_sub hmem]
+  have hsq : ∫ x, ((fun x : ℕ → Fin 2 => (![-1, 1] : Fin 2 → ℝ) (x 0)) ^ 2) x ∂witnessμ = 1 := by
+    simp only [Pi.pow_apply]
+    have h := witness_integral (fun y : Fin 2 => (![-1, 1] : Fin 2 → ℝ) y ^ 2)
+    norm_num at h
+    exact h
+  have hmean : ∫ x, (![-1, 1] : Fin 2 → ℝ) (x 0) ∂witnessμ = 0 := by
+    rw [witness_integral]
+    norm_num
+  rw [hsq, hmean]
+  norm_num
+
+/-- Witness for `spread_unbounded`: fair-coin coordinates `witnessω`, one-period
+log ratio `![-1, 1]` of variance `1`; some horizon has variance above `10`. -/
+theorem spread_unbounded_witness :
+    ∃ n, 10 < variance (fun x => ∑ i ∈ range n, (![-1, 1] : Fin 2 → ℝ) (witnessω i x)) witnessμ := by
+  refine spread_unbounded (![-1, 1]) witnessω_measurable witnessω_indep witnessω_ident ?_ 10
+  show 0 < variance (fun x : ℕ → Fin 2 => (![-1, 1] : Fin 2 → ℝ) (x 0)) witnessμ
+  rw [witness_variance]
+  norm_num
+
+/-- NEGATIVE for `variance_grows`, dropping the named hypothesis `hind`
+(independence) in the same model with perfectly correlated states `corrω`:
+measurability and identical distribution still hold, but the two-period variance
+is `4`, not `2` times the one-period variance `1`. -/
+theorem variance_grows_NEGATIVE :
+    (∀ i, Measurable (corrω i)) ∧
+      (∀ i, IdentDistrib (corrω i) (corrω 0) witnessμ witnessμ) ∧
+      ¬ variance (fun x => ∑ i ∈ range 2, (![-1, 1] : Fin 2 → ℝ) (corrω i x)) witnessμ
+        = 2 * variance (fun x => (![-1, 1] : Fin 2 → ℝ) (corrω 0 x)) witnessμ := by
+  refine ⟨fun _ => measurable_pi_apply 0,
+    fun _ => IdentDistrib.refl (measurable_pi_apply 0).aemeasurable, ?_⟩
+  intro h
+  have hsum : (fun x : ℕ → Fin 2 => ∑ i ∈ range 2, (![-1, 1] : Fin 2 → ℝ) (corrω i x))
+      = fun x => 2 * (![-1, 1] : Fin 2 → ℝ) (x 0) := by
+    funext x
+    simp [corrω]
+  rw [hsum, variance_const_mul] at h
+  have hv : variance (fun x : ℕ → Fin 2 => (![-1, 1] : Fin 2 → ℝ) (corrω 0 x)) witnessμ = 1 :=
+    witness_variance
+  rw [hv, witness_variance] at h
+  norm_num at h
+
 end KnifeSpread
 
 end
@@ -57,3 +157,5 @@ end
 #print axioms KnifeSpread.memLp_comp
 #print axioms KnifeSpread.variance_grows
 #print axioms KnifeSpread.spread_unbounded
+#print axioms KnifeSpread.spread_unbounded_witness
+#print axioms KnifeSpread.variance_grows_NEGATIVE

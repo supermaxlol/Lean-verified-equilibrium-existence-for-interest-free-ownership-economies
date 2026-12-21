@@ -30,3 +30,5 @@ spaces are antilipschitz, which is the bound.
 Status: PROVED. Not done here: the merge of households with equal patience into classes (bookkeeping), and global
 continuity of `Φ` as stage 564 (ii) asks (Lean's `x/0 = 0` makes `Φ` discontinuous where a tail vanishes; the
 box of stages 565/569 keeps solutions away from there, but the compactness step must be restated on that region).
+
+Witness/NEGATIVE backfill: `frechet_link_witness` applies the headline at horizon `1`, one class, patience `1`, weight `2`, multiplicity `1`, `p = 2`, zero `![1, 1]`. `frechet_link_NEGATIVE` drops `1 < p` (`hp`) with `p = 1 / 2`: `![1, 1]` is still a zero, but the derivative in direction `![0, 1]` vanishes, so no lower bound holds. Label unchanged: PROVED conditional result as above; class merge/global continuity PARTIAL/OPEN where stated.

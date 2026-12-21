@@ -21,3 +21,5 @@ The OPEN items above are kept as originally written. Later stages settled them a
 
 - Closed by 627, 628, 633: vanishing ruled out: knife-edge recurrence (finite-state 627, bounded 628, general Chung–Fuchs 633).
 - Nothing in this note stays OPEN.
+
+Witness/NEGATIVE backfill: `mean_log_ratio_witness` applies the headline to beliefs `![![3 / 4, 1 / 4], ![1 / 4, 3 / 4]]`, state `0` realised for sure, saving ratio `1 / 3` offsetting the belief ratio `3`, constant wealths `2` and `1`: expected log ratio at period `3` is `log 2`. `mean_log_ratio_NEGATIVE` drops zero drift (`hzero`) with saving ratio `1`: drift is `log 3`, the step equation holds for growing wealths, and the expected log ratio is `log 54`, not `log 2`. Label unchanged: PROVED; recurrence settled by later stages as noted above.

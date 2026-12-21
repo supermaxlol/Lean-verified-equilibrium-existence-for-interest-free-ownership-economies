@@ -372,6 +372,40 @@ theorem exists_eps (π e : Nd → ℝ) (he : ∀ n, 0 < e n) :
     rw [one_div_one_div] at this
     exact this.le
 
+/-- Witness for `floor`: capped log utility `logCap 2`, two nodes, weights
+`![1 / 2, 1 / 2]`, endowment and consumption `![1, 1]`; the floor at node `0`
+is positive and bounds consumption there, and below the cap utility is `log`. -/
+theorem floor_witness :
+    0 < δ (logCap 2 (by norm_num)) ![1 / 2, 1 / 2] ![1, 1] 0 ∧
+      δ (logCap 2 (by norm_num)) ![1 / 2, 1 / 2] ![1, 1] 0 ≤ (![1, 1] : Fin 2 → ℝ) 0 ∧
+      (logCap 2 (by norm_num)).u 1 = Real.log 1 := by
+  refine ⟨δ_pos _ _ _ _, floor _ _ _ _ ?_ ?_ ?_ 0, logCap_u_eq (by norm_num) (by norm_num)⟩
+  · intro n
+    fin_cases n <;> norm_num
+  · intro n
+    fin_cases n <;> norm_num
+  · exact le_refl _
+
+/-- NEGATIVE for `floor`, dropping the named hypothesis `hπ` (positive weights)
+in the same model with weights `![0, 1 / 2]` and consumption `![1 / 2, 1]`:
+participation still holds, but the floor at node `0` is `1`, above consumption
+`1 / 2` there. -/
+theorem floor_NEGATIVE :
+    ¬ (∀ n, 0 < (![0, 1 / 2] : Fin 2 → ℝ) n) ∧
+      U (logCap 2 (by norm_num)) ![0, 1 / 2] ![1, 1]
+        ≤ U (logCap 2 (by norm_num)) ![0, 1 / 2] ![1 / 2, 1] ∧
+      ¬ δ (logCap 2 (by norm_num)) ![0, 1 / 2] ![1, 1] 0 ≤ (![1 / 2, 1] : Fin 2 → ℝ) 0 := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro h
+    have h0 := h 0
+    norm_num at h0
+  · norm_num [U, Fin.sum_univ_two, logCap, lu]
+  · have hδ : δ (logCap 2 (by norm_num)) ![0, 1 / 2] ![1, 1] 0 = 1 := by
+      unfold δ lev
+      norm_num [logCap, Fin.sum_univ_two]
+    rw [hδ]
+    norm_num
+
 end UtilFloor
 
 end
@@ -380,3 +414,5 @@ end
 #print axioms UtilFloor.logCap
 #print axioms UtilFloor.uh_cont
 #print axioms UtilFloor.U_mid_lt
+#print axioms UtilFloor.floor_witness
+#print axioms UtilFloor.floor_NEGATIVE

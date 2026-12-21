@@ -20,3 +20,5 @@ rescaled path in a box `[m, M]` with `m > 0` and `M` depending only on the data.
 stage 564, now for the model itself.
 
 Status: PROVED. With stages 564–568 this leaves one link: the derivative of the map (stage 570).
+
+Witness/NEGATIVE backfill: `box_witness` applies `box` to the concrete equilibrium of `witness_unique_noissuance`. `box_NEGATIVE` drops `0 < amp g σ` (`ham`) with `g = 1`, `σ = 2`, `c = 1 / 2`: the same path is still an equilibrium, but rescaling divides by `0` and no box with `m > 0` contains the rescaled path. Label unchanged: PROVED; derivative link stage 570.

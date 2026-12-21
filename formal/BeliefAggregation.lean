@@ -59,6 +59,52 @@ theorem clearing_hetero {W π : I → ℝ} (hW : ∀ i, 0 < W i) (hπ0 : ∀ i, 
   obtain ⟨q, hq, hc⟩ := clearing_exists h0 h1 hS hX
   exact ⟨q, hq, by rw [demand_sum hW]; exact hc⟩
 
+/-- Witness for `clearing_hetero` and `demand_sum`: wealths `![1, 3]`, beliefs
+`![1 / 4, 3 / 4]`, payoff `4`; a clearing price exists below the wealth-weighted
+average belief times payoff, and total demand at price `1` aggregates. -/
+theorem clearing_hetero_witness :
+    (∃ q ∈ Ioo 0 (avg ![1, 3] ![1 / 4, 3 / 4] * 4),
+      ∑ i, astar (![1 / 4, 3 / 4] i) (![1, 3] i) 4 q = 1) ∧
+      ∑ i, astar (![1 / 4, 3 / 4] i) (![1, 3] i) 4 1
+        = astar (avg ![1, 3] ![1 / 4, 3 / 4]) (∑ i, (![1, 3] : Fin 2 → ℝ) i) 4 1 := by
+  have hW : ∀ i, 0 < (![1, 3] : Fin 2 → ℝ) i := by
+    intro i
+    fin_cases i <;> norm_num
+  refine ⟨clearing_hetero hW ?_ ?_ (by norm_num), demand_sum hW 4 1⟩
+  · intro i
+    fin_cases i <;> norm_num
+  · intro i
+    fin_cases i <;> norm_num
+
+/-- NEGATIVE for `clearing_hetero`, dropping the named hypothesis `hπ1` (beliefs
+below `1`) in the same model with beliefs `![1 / 4, 2]`: the wealth-weighted
+average belief is `25 / 16`, aggregate demand never equals the one share, and no
+clearing price exists. -/
+theorem clearing_hetero_NEGATIVE :
+    ¬ (∀ i, (![1 / 4, 2] : Fin 2 → ℝ) i < 1) ∧
+      ¬ ∃ q ∈ Ioo 0 (avg ![1, 3] ![1 / 4, 2] * 4),
+        ∑ i, astar (![1 / 4, 2] i) (![1, 3] i) 4 q = 1 := by
+  constructor
+  · intro h
+    have h1 := h 1
+    norm_num at h1
+  · rintro ⟨q, hq, hsum⟩
+    have hW : ∀ i, 0 < (![1, 3] : Fin 2 → ℝ) i := by
+      intro i
+      fin_cases i <;> norm_num
+    rw [demand_sum hW] at hsum
+    have havg : avg ![1, 3] ![1 / 4, 2] = 25 / 16 := by
+      norm_num [avg, Fin.sum_univ_two]
+    rw [havg] at hsum hq
+    norm_num [Fin.sum_univ_two] at hsum
+    unfold astar at hsum
+    by_cases hq4 : q = 4
+    · rw [hq4] at hsum
+      norm_num at hsum
+    · have hden : q * (4 - q) ≠ 0 := mul_ne_zero hq.1.ne' (sub_ne_zero.mpr (Ne.symm hq4))
+      rw [div_eq_one_iff_eq hden] at hsum
+      nlinarith [sq_nonneg (q - 4)]
+
 end BeliefAggregation
 
 end
@@ -66,3 +112,5 @@ end
 #print axioms BeliefAggregation.demand_sum
 #print axioms BeliefAggregation.avg_mem
 #print axioms BeliefAggregation.clearing_hetero
+#print axioms BeliefAggregation.clearing_hetero_witness
+#print axioms BeliefAggregation.clearing_hetero_NEGATIVE

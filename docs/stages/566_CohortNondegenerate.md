@@ -22,3 +22,5 @@ equation gives weights `W t ≤ ρ t^(p-1) < p ρ t^(p-1)`, so the signs of `X` 
 Status: PROVED (linear-algebraic form). That this formula is the Fréchet derivative of the system, and the lower
 bound `c ‖X‖ ≤ ‖Φ' X‖` that stage 564 needs, are stage 570 (`FrechetLink`). Gap B for all issuance levels stays
 OPEN.
+
+Witness/NEGATIVE backfill: `nondegenerate_witness` applies the headline at horizon `1`, one class, patience `1`, weight `2`, constant path `1`, `p = 2`, for every linearised direction. `nondegenerate_NEGATIVE` drops `1 < p` (`hp`) with `p = 1 / 2`: constant path still solves the system and the step direction solves the linearised system without vanishing. Label unchanged: PROVED linear-algebraic form; Fréchet link stage 570, general issuance OPEN.
