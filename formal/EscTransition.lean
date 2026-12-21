@@ -323,7 +323,10 @@ theorem esc_transition_composition_witness :
       ⟨fun _ => one_pos, fun _ _ => by norm_num, fun _ => by simp⟩,
       fun _ => 0, fun _ => le_refl 0, 0, le_refl 0⟩,
     hw, h3, hf, hx, fun _ => one_pos, hcert, ?_⟩
-  exact esc_transition_composition hw h3 hf hx (fun _ => one_pos) _ _ _ 0 hcert
+  exact esc_transition_composition (A := Unit) (P := Fin 2) (K := Bool)
+    (H := Fin 1) (J := Fin 1) (S := Fin 1) (A' := Fin 1)
+    (N := fun _ : Fin 1 => (1 : ℝ)) hw h3 hf hx (fun _ : Fin 1 => one_pos)
+    _ _ _ 0 hcert
 
 /-- NEGATIVE for `esc_transition_composition`: dropping the named hypothesis
 `hs` (reachability of the institution record) breaks the ESC conclusion in

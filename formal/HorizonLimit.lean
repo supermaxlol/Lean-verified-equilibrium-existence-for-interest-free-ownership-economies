@@ -348,9 +348,7 @@ theorem witness_horizon_limit :
         simp only [ConstrainedShares.stepK, ConstrainedShares.saveStep, VotedOwnership.issue,
           Fin.sum_univ_one, Fintype.card_fin]
         norm_num
-      simplex := ⟨fun _ : Fin 1 => by norm_num, by
-        rw [Fin.sum_univ_one]
-        norm_num⟩ }
+      simplex := ⟨fun _ : Fin 1 => by norm_num, by rw [Fin.sum_univ_one]⟩ }
   exact horizon_limit hH (by norm_num) (fun T : ℕ => constant_finiteEq hS T)
     (fun _ : ℕ => rfl) (fun _ : ℕ => rfl)
 
@@ -366,7 +364,7 @@ theorem horizon_limit_NEGATIVE_dropping_hK0 :
         1 (1 / 2) (1 / 2) (1 / 2) 2)) := by
   intro h
   have huniq := tendsto_nhds_unique h
-    (tendsto_const_nhds (a := fun _ : ℕ => (1 : ℝ)) (l := atTop))
+    (tendsto_const_nhds (x := fun _ : ℕ => (1 : ℝ)) (f := atTop))
   have h0 := congrFun huniq 0
   change (2 : ℝ) = 1 at h0
   norm_num at h0

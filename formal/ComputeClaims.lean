@@ -64,7 +64,11 @@ theorem owner_return {p q δh ρ B : ℝ} (hq : 0 < q) (hB : 0 < B) :
     rw [cash_flow]; field_simp; ring
   refine ⟨h1, ?_⟩
   rw [h1, ComputeInvestment.threshold_iff hq]
-  constructor <;> intro h <;> linarith
+  constructor
+  · intro h
+    linarith
+  · intro h
+    linarith
 
 /-- **Ownership claims add up to the cash flow.** -/
 theorem claims_conserve {H : Type*} [Fintype H] (α : H → ℝ) (hsum : ∑ i, α i = 1) (z : ℝ) :
@@ -100,9 +104,11 @@ hardware price is `q = 2`, wear is `δh = 1 / 4`, the patience rate is
 exceeds `ρ` exactly when investment pays. -/
 theorem owner_return_witness :
     0 < (2 : ℝ) ∧ 0 < (4 : ℝ) ∧
-      (cashFlow 3 2 (1 / 4) 0 4 / (2 * 4) = 3 / 2 - 1 / 4 ∧
-        ((1 / 2 : ℝ) < cashFlow 3 2 (1 / 4) 0 4 / (2 * 4) ↔
-          2 * (1 / 4 + 1 / 2) < 3)) :=
+      (cashFlow (3 : ℝ) (2 : ℝ) (1 / 4 : ℝ) (0 : ℝ) (4 : ℝ) /
+          ((2 : ℝ) * (4 : ℝ)) = (3 : ℝ) / (2 : ℝ) - (1 / 4 : ℝ) ∧
+        ((1 / 2 : ℝ) < cashFlow (3 : ℝ) (2 : ℝ) (1 / 4 : ℝ) (0 : ℝ) (4 : ℝ) /
+            ((2 : ℝ) * (4 : ℝ)) ↔
+          (2 : ℝ) * ((1 / 4 : ℝ) + (1 / 2 : ℝ)) < (3 : ℝ))) :=
   ⟨by norm_num, by norm_num,
     owner_return (p := (3 : ℝ)) (q := (2 : ℝ)) (δh := (1 / 4 : ℝ))
       (ρ := (1 / 2 : ℝ)) (B := (4 : ℝ)) (by norm_num) (by norm_num)⟩

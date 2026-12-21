@@ -345,10 +345,12 @@ theorem integrated_equilibrium_exists {H : Type*} [Fintype H] {μL m φ : H → 
 good, recipe `σ = 1`, `v = 1`, aggregate derived output `Yb = 2`. Some
 enterprise can produce a strictly positive amount of every good. -/
 theorem witness_survival :
-    ∃ j, ∃ y' ∈ cap ({ σ := fun _ : Fin 1 => (1 : ℝ),
-        σ_nonneg := fun _ => by norm_num,
-        σ_sum := by simp [Fin.sum_univ_one], v := fun _ : Fin 1 => (1 : ℝ),
-        v_pos := fun _ => by norm_num,
+    ∃ j, ∃ y' ∈ cap ({
+        σ := fun _ : Fin 1 => (1 : ℝ)
+        σ_nonneg := fun _ => by norm_num
+        σ_sum := by simp [Fin.sum_univ_one]
+        v := fun _ : Fin 1 => (1 : ℝ)
+        v_pos := fun _ => by norm_num
         v_sum := by simp [Fin.sum_univ_one] } : Recipe (Fin 1) (Fin 1)) 2 j,
       ∀ g, 0 < y' g :=
   survival _ (by norm_num)
@@ -358,10 +360,12 @@ the named hypothesis `hYb` (`0 < Yb`) of `survival`. Every capacity bundle
 then has every component at most `σ j * 0 * v g = 0`, so no enterprise can
 produce a strictly positive amount of the good. -/
 theorem survival_NEGATIVE_dropping_hYb :
-    ¬ ∃ j, ∃ y' ∈ cap ({ σ := fun _ : Fin 1 => (1 : ℝ),
-        σ_nonneg := fun _ => by norm_num,
-        σ_sum := by simp [Fin.sum_univ_one], v := fun _ : Fin 1 => (1 : ℝ),
-        v_pos := fun _ => by norm_num,
+    ¬ ∃ j, ∃ y' ∈ cap ({
+        σ := fun _ : Fin 1 => (1 : ℝ)
+        σ_nonneg := fun _ => by norm_num
+        σ_sum := by simp [Fin.sum_univ_one]
+        v := fun _ : Fin 1 => (1 : ℝ)
+        v_pos := fun _ => by norm_num
         v_sum := by simp [Fin.sum_univ_one] } : Recipe (Fin 1) (Fin 1)) 0 j,
       ∀ g, 0 < y' g := by
   rintro ⟨j, y', hy, hypos⟩

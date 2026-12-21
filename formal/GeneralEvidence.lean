@@ -32,7 +32,11 @@ def flg (π d w : ℝ) (al be : ℝ → ℝ) (σ : ℝ) : ℝ := π * (1 - be σ
 theorem ic_on {al : ℝ → ℝ} {B k σ : ℝ} :
     ClaimsIncentive.gain (1 - al σ) B k ≤ 0 ↔ al σ * (B + k) ≤ k := by
   unfold ClaimsIncentive.gain
-  constructor <;> intro h <;> nlinarith
+  constructor
+  · intro h
+    nlinarith
+  · intro h
+    nlinarith
 
 /-- (ii) The feasible tests form a compact set, nonempty if the strictest test is feasible. -/
 theorem feasible_compact {al : ℝ → ℝ} (hal : Continuous al) (B k : ℝ) : IsCompact (feas al B k) :=
@@ -98,10 +102,10 @@ theorem general_equilibrium_witness :
               (flg (1 / 2) 2 2 (EvidenceMechanism.al (1 / 2)) (EvidenceMechanism.be (1 / 2)) σs))) ∧
       (1 - EvidenceMechanism.be (1 / 2) σs) * 4 = 4 - EvidenceMechanism.be (1 / 2) σs * 4 := by
   have hal : Continuous (EvidenceMechanism.al (1 / 2)) :=
-    (continuous_const (c := (1 / 2 : ℝ))).mul
-      ((continuous_const (c := (1 : ℝ))).sub continuous_id)
+    (continuous_const (y := (1 / 2 : ℝ))).mul
+      ((continuous_const (y := (1 : ℝ))).sub continuous_id)
   have hbe : Continuous (EvidenceMechanism.be (1 / 2)) :=
-    (continuous_const (c := (1 / 2 : ℝ))).mul continuous_id
+    (continuous_const (y := (1 / 2 : ℝ))).mul continuous_id
   have h1 : EvidenceMechanism.al (1 / 2) 1 * (2 + 1) ≤ 1 := by
     unfold EvidenceMechanism.al
     norm_num

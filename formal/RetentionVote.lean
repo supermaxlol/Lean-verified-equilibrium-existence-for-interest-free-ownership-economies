@@ -155,7 +155,8 @@ theorem voted_path_witness :
     (ω := fun _ : Fin 1 => (⟨1 / 2, by norm_num, by norm_num⟩ : Icc (0 : ℝ) 1))
     (F := fun _ _ => False) (dS := fun _ _ => (1 / 2 : ℝ)) (lr := fun _ => (1 / 2 : ℝ))
     (wv := fun _ _ _ _ => (1 : ℝ)) (tv := fun _ _ _ _ => (1 / 2 : ℝ))
-    (p0 := ((fun _ => (1 : ℝ)), fun _ _ => (1 : ℝ), (1 : ℝ), fun _ => (8 : ℝ)))
+    (p0 := (((fun _ : Fin 1 => (1 : ℝ)), (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)),
+      (1 : ℝ), (fun _ : Fin 1 => (8 : ℝ))) : MSt (Fin 1) (Fin 1)))
     (fun _ _ => by norm_num) (fun _ => by norm_num) (fun _ => by norm_num)
     (fun _ _ _ _ => zero_le_one)
     (fun _ _ _ _ => ⟨by norm_num, by norm_num⟩)
@@ -173,7 +174,8 @@ theorem voted_path_hd1_drop_NEGATIVE :
     (∀ _j : Fin 1, (0 : ℝ) ≤ 1 / 2) ∧ (∀ _j : Fin 1, (1 / 2 : ℝ) < 1) ∧
     (∀ _p : MSt (Fin 1) (Fin 1), ∀ _ξ _s _k : Fin 1, (0 : ℝ) ≤ 1) ∧
     (∀ _p : MSt (Fin 1) (Fin 1), ∀ _ξ _s _k : Fin 1, (1 / 2 : ℝ) ∈ Icc (0 : ℝ) 1) ∧
-    MOk ((fun _ => (1 : ℝ)), fun _ _ => (1 : ℝ), (1 : ℝ), fun _ => (8 : ℝ)) ∧
+    MOk (((fun _ : Fin 1 => (1 : ℝ)), (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)), (1 : ℝ),
+      (fun _ : Fin 1 => (8 : ℝ))) : MSt (Fin 1) (Fin 1)) ∧
     ¬ (∀ _s _j : Fin 1, (2 : ℝ) ≤ 1) ∧
     ¬ ∃ Pa : ℕ → MSt (Fin 1) (Fin 1),
       (Pa 0 = ((fun _ => (1 : ℝ)), fun _ _ => (1 : ℝ), (1 : ℝ), fun _ => (8 : ℝ)) ∧

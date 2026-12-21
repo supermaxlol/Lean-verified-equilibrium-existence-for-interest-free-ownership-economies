@@ -128,7 +128,7 @@ theorem evidence_equilibrium_NEGATIVE :
     ¬ s0 (1 / 2) (-4) 1 ≤ sstar (1 / 2) 2 2 (1 / 2) (1 / 2) (s0 (1 / 2) (-4) 1) := by
   have hslope : (0 : ℝ) ≤ 1 / 2 * (1 - 1 / 2) * 2 - 1 / 2 * (1 / 2) * 2 := by norm_num
   unfold sstar
-  rw [if_pos hslope]
+  rw [ite_eq_left hslope]
   unfold s0
   norm_num
 

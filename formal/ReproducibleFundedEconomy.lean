@@ -197,7 +197,7 @@ noncomputable def joinedWitnessEconomy : PFClosedEconomy (Fin 1) (Fin 1) (Fin 1)
 
 /-- Concrete fund for the `joined_economy` witness:
 contribution rate `1 / 2`, evidence share `1`. -/
-def joinedWitnessFund : Fund (Fin 1) where
+noncomputable def joinedWitnessFund : Fund (Fin 1) where
   τ := fun _ : Fin 1 => (1 / 2 : ℝ)
   τ_nonneg := fun _ => by norm_num
   τ_lt_one := fun _ => by norm_num
@@ -217,8 +217,10 @@ theorem joined_economy_witness :
             ∑ k, joinedWitnessFund.τ k * joinedWitnessEconomy.wealth k pv (hh, y) t) ∧
       (∀ t, ∑ i, (withFundC joinedWitnessEconomy joinedWitnessFund).wealth i pv (hh, y) t =
         ∑ i, joinedWitnessEconomy.wealth i pv (hh, y) t)) ∧
-    (IsUnit (1 - (joinedWitnessEconomy.A : Matrix (Fin 1) (Fin 1) ℝ)) ∧
-      ∀ g j, 0 ≤ (1 - (joinedWitnessEconomy.A : Matrix (Fin 1) (Fin 1) ℝ))⁻¹ g j) ∧
+    (IsUnit (@HSub.hSub (Matrix (Fin 1) (Fin 1) ℝ) (Matrix (Fin 1) (Fin 1) ℝ)
+        (Matrix (Fin 1) (Fin 1) ℝ) _ 1 joinedWitnessEconomy.A) ∧
+      ∀ g j, 0 ≤ (@HSub.hSub (Matrix (Fin 1) (Fin 1) ℝ) (Matrix (Fin 1) (Fin 1) ℝ)
+        (Matrix (Fin 1) (Fin 1) ℝ) _ 1 joinedWitnessEconomy.A)⁻¹ g j) ∧
     (∀ c : Fin 1 → ℝ, (∀ g, 0 ≤ c g) →
       ∃! x : Fin 1 → ℝ, (∀ g, 0 ≤ x g) ∧
         x = (joinedWitnessEconomy.A : Matrix (Fin 1) (Fin 1) ℝ) *ᵥ x + c) ∧
@@ -251,7 +253,7 @@ theorem joined_economy_witness :
       show (0 : ℝ) ≤ 1 / 2
       norm_num
     · intro i
-      simp only [Matrix.mulVec, Matrix.dotProduct, Fin.sum_univ_one]
+      simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_one]
       show (1 / 2 : ℝ) * 1 < 1
       norm_num
   exact joined_economy joinedWitnessEconomy joinedWitnessFund hss hsurv hA
@@ -271,8 +273,10 @@ theorem joined_economy_NEGATIVE :
             ∑ k, joinedWitnessFund.τ k * closedWitnessEconomy.wealth k pv (hh, y) t) ∧
       (∀ t, ∑ i, (withFundC closedWitnessEconomy joinedWitnessFund).wealth i pv (hh, y) t =
         ∑ i, closedWitnessEconomy.wealth i pv (hh, y) t)) ∧
-    (IsUnit (1 - (closedWitnessEconomy.A : Matrix (Fin 1) (Fin 1) ℝ)) ∧
-      ∀ g j, 0 ≤ (1 - (closedWitnessEconomy.A : Matrix (Fin 1) (Fin 1) ℝ))⁻¹ g j) ∧
+    (IsUnit (@HSub.hSub (Matrix (Fin 1) (Fin 1) ℝ) (Matrix (Fin 1) (Fin 1) ℝ)
+        (Matrix (Fin 1) (Fin 1) ℝ) _ 1 closedWitnessEconomy.A) ∧
+      ∀ g j, 0 ≤ (@HSub.hSub (Matrix (Fin 1) (Fin 1) ℝ) (Matrix (Fin 1) (Fin 1) ℝ)
+        (Matrix (Fin 1) (Fin 1) ℝ) _ 1 closedWitnessEconomy.A)⁻¹ g j) ∧
     (∀ c : Fin 1 → ℝ, (∀ g, 0 ≤ c g) →
       ∃! x : Fin 1 → ℝ, (∀ g, 0 ≤ x g) ∧
         x = (closedWitnessEconomy.A : Matrix (Fin 1) (Fin 1) ℝ) *ᵥ x + c) ∧

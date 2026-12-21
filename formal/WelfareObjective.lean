@@ -138,7 +138,7 @@ theorem welfare_equilibrium_NEGATIVE :
   have hσs : sstar (1 / 2) 2 2 (1 / 2) (5 / 2) (s0 (1 / 2) 2 1) = 1 / 3 := by
     have hslope : ¬ (0 : ℝ) ≤ 1 / 2 * (1 - 1 / 2) * 2 - 1 / 2 * (5 / 2) * 2 := by norm_num
     unfold sstar s0
-    rw [if_neg hslope]
+    rw [ite_eq_right hslope]
     norm_num
   have hfl : fl (1 / 2) 2 2 (1 / 2) (5 / 2) (sstar (1 / 2) 2 2 (1 / 2) (5 / 2) (s0 (1 / 2) 2 1))
       = -1 / 6 := by

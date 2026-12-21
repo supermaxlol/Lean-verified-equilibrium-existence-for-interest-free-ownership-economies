@@ -87,26 +87,26 @@ and `1` for type `1`, holdings `2 ^ t` and `1`; locally `gk = xk = xh = 1`,
 theorem ratio_ergodic_composition_witness :
     Ergodic ErgodicShares.shift
         (MeasureTheory.Measure.dirac (fun _ : ℕ => (0 : Fin 1))) ∧
-      (∀ h s, 0 < (fun (k : Fin 2) (_ : Fin 1) => if k = 0 then (2 : ℝ) else 1) h s) ∧
+      (∀ (h : Fin 2) (s : Fin 1), 0 < (fun (k : Fin 2) (_ : Fin 1) => if k = 0 then (2 : ℝ) else 1) h s) ∧
       (∀ k : Fin 2, k ≠ 0 →
         ∫ y, Real.log ((fun (k : Fin 2) (_ : Fin 1) => if k = 0 then (2 : ℝ) else 1) k (y 0))
             ∂(MeasureTheory.Measure.dirac (fun _ : ℕ => (0 : Fin 1))) <
           ∫ y, Real.log ((fun (k : Fin 2) (_ : Fin 1) => if k = 0 then (2 : ℝ) else 1) 0 (y 0))
             ∂(MeasureTheory.Measure.dirac (fun _ : ℕ => (0 : Fin 1)))) ∧
       (∀ (y : ℕ → Fin 1) (t : ℕ) (h : Fin 2),
-        0 < (fun _ t k => if k = 0 then (2 : ℝ) ^ t else 1) y t h) ∧
+        0 < (fun (_ : ℕ → Fin 1) (t : ℕ) (k : Fin 2) => if k = 0 then (2 : ℝ) ^ t else 1) y t h) ∧
       (∀ (y : ℕ → Fin 1) (t : ℕ) (k : Fin 2),
-        (fun _ t k => if k = 0 then (2 : ℝ) ^ t else 1) y (t + 1) 0 /
-            (fun _ t k => if k = 0 then (2 : ℝ) ^ t else 1) y (t + 1) k =
-          (fun _ t k => if k = 0 then (2 : ℝ) ^ t else 1) y t 0 /
-              (fun _ t k => if k = 0 then (2 : ℝ) ^ t else 1) y t k *
+        (fun (_ : ℕ → Fin 1) (t : ℕ) (k : Fin 2) => if k = 0 then (2 : ℝ) ^ t else 1) y (t + 1) 0 /
+            (fun (_ : ℕ → Fin 1) (t : ℕ) (k : Fin 2) => if k = 0 then (2 : ℝ) ^ t else 1) y (t + 1) k =
+          (fun (_ : ℕ → Fin 1) (t : ℕ) (k : Fin 2) => if k = 0 then (2 : ℝ) ^ t else 1) y t 0 /
+              (fun (_ : ℕ → Fin 1) (t : ℕ) (k : Fin 2) => if k = 0 then (2 : ℝ) ^ t else 1) y t k *
             ((fun (k : Fin 2) (_ : Fin 1) => if k = 0 then (2 : ℝ) else 1) 0 (y t) /
               (fun (k : Fin 2) (_ : Fin 1) => if k = 0 then (2 : ℝ) else 1) k (y t))) ∧
       (0 : ℝ) ≤ 1 ∧ (1 : ℝ) < 2 ∧
       (∀ᵐ y ∂(MeasureTheory.Measure.dirac (fun _ : ℕ => (0 : Fin 1))),
         Filter.Tendsto
-          (fun n => (fun _ t k => if k = 0 then (2 : ℝ) ^ t else 1) y n 0 /
-            ∑ k, (fun _ t k => if k = 0 then (2 : ℝ) ^ t else 1) y n k)
+          (fun n => (fun (_ : ℕ → Fin 1) (t : ℕ) (k : Fin 2) => if k = 0 then (2 : ℝ) ^ t else 1) y n 0 /
+            ∑ k : Fin 2, (fun (_ : ℕ → Fin 1) (t : ℕ) (k : Fin 2) => if k = 0 then (2 : ℝ) ^ t else 1) y n k)
           Filter.atTop (nhds 1)) ∧
       Filter.Tendsto (fun n : ℕ => ((1 : ℝ) ^ n * 1) / (2 ^ n * 1)) Filter.atTop
         (nhds 0) := by
@@ -121,7 +121,7 @@ theorem ratio_ergodic_composition_witness :
       by_cases ha : (fun _ : ℕ => (0 : Fin 1)) ∈ s
       · exact Or.inl (by rwa [MeasureTheory.ae_dirac_eq])
       · exact Or.inr (by rwa [MeasureTheory.ae_dirac_eq])
-  have hg : ∀ h s, 0 < (fun (k : Fin 2) (_ : Fin 1) => if k = 0 then (2 : ℝ) else 1) h s := by
+  have hg : ∀ (h : Fin 2) (s : Fin 1), 0 < (fun (k : Fin 2) (_ : Fin 1) => if k = 0 then (2 : ℝ) else 1) h s := by
     intro h s; fin_cases h <;> norm_num
   have hgap : ∀ k : Fin 2, k ≠ 0 →
       ∫ y, Real.log ((fun (k : Fin 2) (_ : Fin 1) => if k = 0 then (2 : ℝ) else 1) k (y 0))
@@ -133,16 +133,16 @@ theorem ratio_ergodic_composition_witness :
     · exact absurd rfl hk
     · simp [Real.log_pos (by norm_num : (1 : ℝ) < 2)]
   have hx : ∀ (y : ℕ → Fin 1) (t : ℕ) (h : Fin 2),
-      0 < (fun _ t k => if k = 0 then (2 : ℝ) ^ t else 1) y t h := by
+      0 < (fun (_ : ℕ → Fin 1) (t : ℕ) (k : Fin 2) => if k = 0 then (2 : ℝ) ^ t else 1) y t h := by
     intro y t h
     by_cases hh : h = 0 <;> simp only [hh, if_true, if_false]
     · exact pow_pos (by norm_num) t
     · norm_num
   have hstep : ∀ (y : ℕ → Fin 1) (t : ℕ) (k : Fin 2),
-      (fun _ t k => if k = 0 then (2 : ℝ) ^ t else 1) y (t + 1) 0 /
-          (fun _ t k => if k = 0 then (2 : ℝ) ^ t else 1) y (t + 1) k =
-        (fun _ t k => if k = 0 then (2 : ℝ) ^ t else 1) y t 0 /
-            (fun _ t k => if k = 0 then (2 : ℝ) ^ t else 1) y t k *
+      (fun (_ : ℕ → Fin 1) (t : ℕ) (k : Fin 2) => if k = 0 then (2 : ℝ) ^ t else 1) y (t + 1) 0 /
+          (fun (_ : ℕ → Fin 1) (t : ℕ) (k : Fin 2) => if k = 0 then (2 : ℝ) ^ t else 1) y (t + 1) k =
+        (fun (_ : ℕ → Fin 1) (t : ℕ) (k : Fin 2) => if k = 0 then (2 : ℝ) ^ t else 1) y t 0 /
+            (fun (_ : ℕ → Fin 1) (t : ℕ) (k : Fin 2) => if k = 0 then (2 : ℝ) ^ t else 1) y t k *
           ((fun (k : Fin 2) (_ : Fin 1) => if k = 0 then (2 : ℝ) else 1) 0 (y t) /
             (fun (k : Fin 2) (_ : Fin 1) => if k = 0 then (2 : ℝ) else 1) k (y t)) := by
     intro y t k
@@ -157,9 +157,9 @@ theorem ratio_ergodic_composition_NEGATIVE :
     ¬ Filter.Tendsto (fun n : ℕ => ((1 : ℝ) ^ n * 1) / (1 ^ n * 1)) Filter.atTop
       (nhds 0) := by
   intro hlim
-  have h1 : Filter.Tendsto (fun _ : ℕ => (1 : ℝ)) Filter.atTop (nhds 0) := by
-    simpa using hlim
-  have := Filter.Tendsto.unique h1 tendsto_const_nhds
+  have h1 : Filter.Tendsto (fun _ : ℕ => (1 : ℝ)) Filter.atTop (nhds 0) :=
+    hlim.congr fun n => by simp
+  have := tendsto_nhds_unique h1 tendsto_const_nhds
   norm_num at this
 
 end StochasticBoundaries

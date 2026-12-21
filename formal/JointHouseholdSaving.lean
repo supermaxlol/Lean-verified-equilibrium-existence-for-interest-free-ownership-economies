@@ -27,6 +27,13 @@ Capital follows `K (t + 1) = α β A K t^α`.
 * `equilibrium`: all of these at once.
 * `worker_owns_nothing` (NEGATIVE): a household that starts with labour and no capital owns no
   capital at any date. Ownership stays where it started.
+* `equilibrium_witness`: `equilibrium` applied by name at `A = 2`, `α = β = 1 / 2`,
+  `K0 = 1`, with two households, labour `![1, 0]` and initial capital `![0, 1]`: a worker
+  who owns nothing and an owner with no labour.
+* `equilibrium_NEGATIVE_dropping_hβ1` (NEGATIVE): the same model with `β = 2`, dropping
+  the single named hypothesis `hβ1 : β < 1`. The worker's own plan is admissible, its
+  one-period gain over itself is `0`, and the equilibrium optimality bound is `-2`, so
+  the `equilibrium` conclusion fails.
 
 **Built on.** Stage 1129 (`WorkerCapital`), Stage 1124 (`WorkerSaving`), Stage 1116
 (`OwnerTransition`), Stage 966 (`FactorPrices`: output, rent, wage as derivatives), the
@@ -182,6 +189,163 @@ theorem worker_owns_nothing (hA : 0 < A) (hα : 0 < α) (hβ : 0 < β) (hK0 : 0 
   unfold kap; rw [hi]
   exact WorkerCapital.no_capital_stays (Kp_pos hA hα hβ hK0) law t
 
+/-- **Non-vacuity witness for `equilibrium`.** Take `A = 2`,
+`α = β = 1 / 2` and `K0 = 1`, with two households: labour
+`![1, 0]` and initial capital `![0, 1]`, a worker who owns nothing
+and an owner with no labour. Such households exist, every
+`equilibrium` hypothesis holds, and the headline conclusion holds:
+prices are marginal products, capital and goods clear, incomes
+exhaust output, and every household is optimal. -/
+theorem equilibrium_witness :
+    (∃ H : Households (Fin 2) 1, H.ℓ = (![1, 0] : Fin 2 → ℝ) ∧
+      H.k0 = (![0, 1] : Fin 2 → ℝ)) ∧
+    ∀ H : Households (Fin 2) 1, H.ℓ = (![1, 0] : Fin 2 → ℝ) →
+      H.k0 = (![0, 1] : Fin 2 → ℝ) →
+      (0 : ℝ) < 2 ∧ (0 : ℝ) < 1 / 2 ∧ (1 / 2 : ℝ) < 1 ∧ (0 : ℝ) < 1 / 2 ∧
+        (1 / 2 : ℝ) < 1 ∧ (0 : ℝ) < 1 ∧
+        ((∀ t, WorkerCapital.R (1 / 2) (Yp 2 (1 / 2) (1 / 2) 1)
+            (Kp 2 (1 / 2) (1 / 2) 1) t =
+          FactorPrices.rent 2 (1 / 2) (Kp 2 (1 / 2) (1 / 2) 1 t) 1) ∧
+        (∀ t, ∑ i, kap 2 (1 / 2) (1 / 2) 1 H i t = Kp 2 (1 / 2) (1 / 2) 1 t) ∧
+        (∀ t, ∑ i, con 2 (1 / 2) (1 / 2) 1 H i t +
+            Kp 2 (1 / 2) (1 / 2) 1 (t + 1) = Yp 2 (1 / 2) (1 / 2) 1 t) ∧
+        (∀ t, ∑ i, inc 2 (1 / 2) (1 / 2) 1 H i t = Yp 2 (1 / 2) (1 / 2) 1 t) ∧
+        (∀ i {a' c' : ℕ → ℝ}, a' 0 = inc 2 (1 / 2) (1 / 2) 1 H i 0 →
+          (∀ t, a' (t + 1) =
+            FactorPrices.rent 2 (1 / 2) (Kp 2 (1 / 2) (1 / 2) 1 (t + 1)) 1 *
+              (a' t - c' t) +
+            H.ℓ i * FactorPrices.wage 2 (1 / 2)
+              (Kp 2 (1 / 2) (1 / 2) 1 (t + 1)) 1) →
+          (∀ t, 0 < c' t) → (∀ t, c' t ≤ a' t) → ∀ n,
+          ∑ t ∈ range n, (1 / 2 : ℝ) ^ t *
+              (Real.log (c' t) - Real.log (con 2 (1 / 2) (1 / 2) 1 H i t)) ≤
+            (1 / 2 : ℝ) ^ n / (1 - 1 / 2))) := by
+  refine ⟨⟨⟨![1, 0], ![0, 1], ?_, ?_, ?_, ?_, ?_⟩, rfl, rfl⟩, ?_⟩
+  · intro i
+    fin_cases i
+    · norm_num
+    · norm_num
+  · intro i
+    fin_cases i
+    · norm_num
+    · norm_num
+  · intro i
+    fin_cases i
+    · exact Or.inl (by norm_num)
+    · exact Or.inr (by norm_num)
+  · simp [Fin.sum_univ_two]
+  · simp [Fin.sum_univ_two]
+  · intro H _ _
+    exact ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num,
+      by norm_num,
+      equilibrium (A := (2 : ℝ)) (α := (1 / 2 : ℝ)) (β := (1 / 2 : ℝ))
+        (K0 := (1 : ℝ)) (by norm_num) (by norm_num) (by norm_num)
+        (by norm_num) (by norm_num) (by norm_num) H⟩
+
+/-- **NEGATIVE: `equilibrium` needs `β < 1`.**
+The same model as `equilibrium_witness`, except `β = 2`.
+Only the named hypothesis `hβ1 : β < 1` fails; `hA`, `hα`, `hα1`,
+`hβ` and `hK0` still hold, and the same households exist.
+The worker's own plan is admissible at these prices, so the
+equilibrium optimality clause applied to it at `n = 1` would bound
+its one-period gain over itself, which is `0`, by
+`2 ^ 1 / (1 - 2) = -2`. That is false, so the headline conclusion
+fails. -/
+theorem equilibrium_NEGATIVE_dropping_hβ1 :
+    (∃ H : Households (Fin 2) 1, H.ℓ = (![1, 0] : Fin 2 → ℝ) ∧
+      H.k0 = (![0, 1] : Fin 2 → ℝ)) ∧
+    ∀ H : Households (Fin 2) 1, H.ℓ = (![1, 0] : Fin 2 → ℝ) →
+      H.k0 = (![0, 1] : Fin 2 → ℝ) →
+      (0 : ℝ) < 2 ∧ (0 : ℝ) < 1 / 2 ∧ (1 / 2 : ℝ) < 1 ∧ (0 : ℝ) < 2 ∧
+        ¬ (2 : ℝ) < 1 ∧ (0 : ℝ) < 1 ∧
+        ¬ ((∀ t, WorkerCapital.R (1 / 2) (Yp 2 (1 / 2) 2 1)
+              (Kp 2 (1 / 2) 2 1) t =
+            FactorPrices.rent 2 (1 / 2) (Kp 2 (1 / 2) 2 1 t) 1) ∧
+          (∀ t, ∑ i, kap 2 (1 / 2) 2 1 H i t = Kp 2 (1 / 2) 2 1 t) ∧
+          (∀ t, ∑ i, con 2 (1 / 2) 2 1 H i t +
+              Kp 2 (1 / 2) 2 1 (t + 1) = Yp 2 (1 / 2) 2 1 t) ∧
+          (∀ t, ∑ i, inc 2 (1 / 2) 2 1 H i t = Yp 2 (1 / 2) 2 1 t) ∧
+          (∀ i {a' c' : ℕ → ℝ}, a' 0 = inc 2 (1 / 2) 2 1 H i 0 →
+            (∀ t, a' (t + 1) =
+              FactorPrices.rent 2 (1 / 2) (Kp 2 (1 / 2) 2 1 (t + 1)) 1 *
+                (a' t - c' t) +
+              H.ℓ i * FactorPrices.wage 2 (1 / 2)
+                (Kp 2 (1 / 2) 2 1 (t + 1)) 1) →
+            (∀ t, 0 < c' t) → (∀ t, c' t ≤ a' t) → ∀ n,
+            ∑ t ∈ range n, (2 : ℝ) ^ t *
+                (Real.log (c' t) - Real.log (con 2 (1 / 2) 2 1 H i t)) ≤
+              (2 : ℝ) ^ n / (1 - 2))) := by
+  refine ⟨⟨⟨![1, 0], ![0, 1], ?_, ?_, ?_, ?_, ?_⟩, rfl, rfl⟩, ?_⟩
+  · intro i
+    fin_cases i
+    · norm_num
+    · norm_num
+  · intro i
+    fin_cases i
+    · norm_num
+    · norm_num
+  · intro i
+    fin_cases i
+    · exact Or.inl (by norm_num)
+    · exact Or.inr (by norm_num)
+  · simp [Fin.sum_univ_two]
+  · simp [Fin.sum_univ_two]
+  · intro H hℓ hk0
+    refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num,
+      by norm_num, ?_⟩
+    intro heq
+    obtain ⟨-, -, -, -, hopt⟩ := heq
+    have hℓ0 : H.ℓ 0 = 1 := by simp [hℓ]
+    have hk00 : H.k0 0 = 0 := by simp [hk0]
+    have hcon : ∀ t, con 2 (1 / 2) 2 1 H 0 t = Yp 2 (1 / 2) 2 1 t / 2 := by
+      intro t
+      unfold con WorkerCapital.cons WorkerCapital.wage
+      rw [hℓ0, hk00,
+        WorkerCapital.no_capital_stays
+          (Kp_pos (A := (2 : ℝ)) (α := (1 / 2 : ℝ)) (β := (2 : ℝ))
+            (K0 := (1 : ℝ)) (by norm_num) (by norm_num) (by norm_num)
+            (by norm_num))
+          (law (A := (2 : ℝ)) (α := (1 / 2 : ℝ)) (β := (2 : ℝ))
+            (K0 := (1 : ℝ)))]
+      ring
+    have hinc : ∀ t, inc 2 (1 / 2) 2 1 H 0 t = Yp 2 (1 / 2) 2 1 t / 2 := by
+      intro t
+      unfold inc WorkerCapital.assets WorkerCapital.wage
+      rw [hℓ0, hk00,
+        WorkerCapital.no_capital_stays
+          (Kp_pos (A := (2 : ℝ)) (α := (1 / 2 : ℝ)) (β := (2 : ℝ))
+            (K0 := (1 : ℝ)) (by norm_num) (by norm_num) (by norm_num)
+            (by norm_num))
+          (law (A := (2 : ℝ)) (α := (1 / 2 : ℝ)) (β := (2 : ℝ))
+            (K0 := (1 : ℝ)))]
+      ring
+    have ha : ∀ t, inc 2 (1 / 2) 2 1 H 0 (t + 1) =
+        FactorPrices.rent 2 (1 / 2) (Kp 2 (1 / 2) 2 1 (t + 1)) 1 *
+          (inc 2 (1 / 2) 2 1 H 0 t - con 2 (1 / 2) 2 1 H 0 t) +
+        H.ℓ 0 * FactorPrices.wage 2 (1 / 2) (Kp 2 (1 / 2) 2 1 (t + 1)) 1 := by
+      intro t
+      unfold inc con
+      rw [WorkerCapital.assets_law,
+        rent_eq (A := (2 : ℝ)) (α := (1 / 2 : ℝ)) (β := (2 : ℝ))
+          (K0 := (1 : ℝ)) (by norm_num) (by norm_num) (by norm_num)
+          (by norm_num) (t + 1),
+        wage_eq]
+    have hc : ∀ t, 0 < con 2 (1 / 2) 2 1 H 0 t := by
+      intro t
+      rw [hcon t]
+      exact div_pos
+        (Yp_pos (A := (2 : ℝ)) (α := (1 / 2 : ℝ)) (β := (2 : ℝ))
+          (K0 := (1 : ℝ)) (by norm_num) (by norm_num) (by norm_num)
+          (by norm_num) t)
+        (by norm_num)
+    have hnb : ∀ t, con 2 (1 / 2) 2 1 H 0 t ≤ inc 2 (1 / 2) 2 1 H 0 t := by
+      intro t
+      rw [hcon t, hinc t]
+    have hle := hopt 0 (a' := inc 2 (1 / 2) 2 1 H 0)
+      (c' := con 2 (1 / 2) 2 1 H 0) rfl ha hc hnb 1
+    simp only [Finset.sum_range_one, sub_self, mul_zero] at hle
+    norm_num at hle
+
 end JointHouseholdSaving
 
 #print axioms JointHouseholdSaving.rent_eq
@@ -192,3 +356,5 @@ end JointHouseholdSaving
 #print axioms JointHouseholdSaving.goods_clear
 #print axioms JointHouseholdSaving.equilibrium
 #print axioms JointHouseholdSaving.worker_owns_nothing
+#print axioms JointHouseholdSaving.equilibrium_witness
+#print axioms JointHouseholdSaving.equilibrium_NEGATIVE_dropping_hβ1

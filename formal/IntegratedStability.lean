@@ -599,7 +599,7 @@ theorem witness_integrated_converge :
       (i0 := (0 : Fin 1)) (K0 := (1 : ℝ)) (x0 := fun _ : Fin 1 => (1 : ℝ)) hHyp
       (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
       (fun _ => by norm_num) S (by norm_num)
-      ⟨fun _ => by norm_num, by simp [Fin.sum_univ_one]⟩⟩
+      ⟨fun _ => by norm_num, by simp⟩⟩
 
 /-- NEGATIVE: same model with starting capital `K0 = 0`, dropping the named
 hypothesis `h0` (`0 < K0`) of `integrated_converge`. Capital then stays at

@@ -212,7 +212,7 @@ theorem constitution_from_primitives_witness :
   have hσs : EvidenceMechanism.sstar (1 / 2) (TrancheFromProduction.D (1 / 2) 3 1) 1
       (1 / 2) (1 / 2) (EvidenceMechanism.s0 (1 / 2) 2 1) = 1 := by
     unfold EvidenceMechanism.sstar
-    rw [hD, if_pos (by norm_num)]
+    rw [hD, ite_eq_left (by norm_num)]
   have hcap : TrancheFromProduction.val (0 : ℝ) (TrancheFromProduction.D (1 / 2) 3 1)
       ≤ ChosenContributions.S (fun _ : Bool => (1 : ℝ)) (fun _ : Bool => (6 : ℝ)) := by
     rw [hD, hSval]
@@ -260,6 +260,7 @@ theorem constitution_from_primitives_witness :
     rw [hσs]
     unfold EvidenceMechanism.be
     norm_num
+  intro _S _D _vs _vf _σs _n _I _L' _ρ _κ _hT _hmC _hCI _hTs
   exact constitution_from_primitives (δ := fun _ : Bool => (1 : ℝ))
     (wv := fun _ : Bool => (6 : ℝ)) (g := (1 / 2 : ℝ)) (A := (3 : ℝ)) (c := (1 : ℝ))
     (δs := (0 : ℝ)) (δf := (1 / 2 : ℝ)) (πp := (1 / 2 : ℝ)) (wf := (1 : ℝ))

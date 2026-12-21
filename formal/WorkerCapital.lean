@@ -244,7 +244,7 @@ theorem worker_optimal_witness :
   have hlaw : ∀ t : ℕ, (fun _ : ℕ => (1 : ℝ)) (t + 1) =
       (1 / 2 : ℝ) * (1 / 2 : ℝ) * (fun _ : ℕ => (4 : ℝ)) t := by
     intro t
-    show (1 : ℝ) = 1 / 2 * 1 / 2 * 4
+    show (1 : ℝ) = (1 / 2 : ℝ) * (1 / 2 : ℝ) * (4 : ℝ)
     norm_num
   have ha0 : (fun _ : ℕ => (4 : ℝ)) 0 =
       assets (1 / 2) (1 / 2) (fun _ : ℕ => (4 : ℝ))
@@ -260,7 +260,7 @@ theorem worker_optimal_witness :
     intro t
     show (4 : ℝ) =
       R (1 / 2) (fun _ : ℕ => (4 : ℝ)) (fun _ : ℕ => (1 : ℝ)) (t + 1) *
-          (4 - 3) + wage (1 / 2) (fun _ : ℕ => (4 : ℝ)) 1 (t + 1)
+          ((4 : ℝ) - (3 : ℝ)) + wage (1 / 2) (fun _ : ℕ => (4 : ℝ)) 1 (t + 1)
     simp only [R, wage]
     norm_num
   have hc : ∀ t : ℕ, 0 < (fun _ : ℕ => (3 : ℝ)) t :=
@@ -268,7 +268,7 @@ theorem worker_optimal_witness :
   have hnb : ∀ t : ℕ, (fun _ : ℕ => (3 : ℝ)) t ≤
       (fun _ : ℕ => (4 : ℝ)) t := by
     intro t
-    show (3 : ℝ) ≤ 4
+    show (3 : ℝ) ≤ (4 : ℝ)
     norm_num
   exact ⟨by norm_num, by norm_num, by norm_num, by norm_num, hY, hK, hlaw,
     by norm_num, by norm_num, Or.inl (by norm_num), ha0, ha, hc, hnb,

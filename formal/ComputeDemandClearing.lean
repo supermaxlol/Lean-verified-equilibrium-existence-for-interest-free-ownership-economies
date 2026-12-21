@@ -29,6 +29,13 @@ prices. Operators face constant returns.
 * `demand_fall_loss` (NEGATIVE): with hardware fixed at `B`, if spending falls below `(u + v) B`
   the hardware earns less than its holding cost, so owners' return falls below `ρ`. The loss
   lands on ownership claims (Stage 1126's `claim_bears_demand`).
+* `long_run_iff_witness`: `long_run_iff` applied by name at unit cost `c = 2` (hardware
+  holding cost `u = 1` plus other inputs `v = 1`), spending `M = 6`, price `p = 2` and
+  quantity `Q = 3`.
+* `long_run_iff_NEGATIVE_dropping_hc` (NEGATIVE): the same spending with unit cost, price
+  and quantity negated, dropping the single named hypothesis `hc : 0 < c`. The price and
+  quantity equations `p = c` and `Q = M / c` still hold, yet `(p, Q)` is not a long-run
+  equilibrium, so the `long_run_iff` equivalence fails.
 
 **Built on.** Stage 1125 (`value`, `hardware_optimal`, `threshold_iff`), Stage 1126
 (`cashFlow`, `owner_return`), Stage 205 (the compute enterprise).
@@ -148,6 +155,32 @@ theorem demand_fall_loss {u v B M p Q : ℝ} (hv : 0 < v) (hB : 0 < B) (hu : 0 <
   · obtain ⟨hp, -⟩ := (short_run_idle hv hM h).1 heq
     rw [hp]; linarith
 
+/-- **Non-vacuity witness for `long_run_iff`.** Unit cost `c = 2`, as hardware
+holding cost `u = 1` plus other inputs `v = 1`; spending `M = 6`.
+Every `long_run_iff` hypothesis holds at price `p = 2` and quantity `Q = 3`,
+and `(p, Q)` is a long-run equilibrium exactly as the headline states. -/
+theorem long_run_iff_witness :
+    (0 : ℝ) < 2 ∧ (0 : ℝ) < 6 ∧ LongRunEq 2 6 2 3 ∧
+      ((2 : ℝ) = 2 ∧ (3 : ℝ) = 6 / 2) := by
+  refine ⟨by norm_num, by norm_num, ?_, rfl, by norm_num⟩
+  exact (long_run_iff (c := (2 : ℝ)) (M := (6 : ℝ)) (p := (2 : ℝ)) (Q := (3 : ℝ))
+    (by norm_num) (by norm_num)).2 ⟨rfl, by norm_num⟩
+
+/-- **NEGATIVE: `long_run_iff` needs positive unit cost.**
+The same spending `M = 6` as `long_run_iff_witness`, with unit cost, price
+and quantity negated to `c = p = -2` and `Q = -3`.
+Only the named hypothesis `hc : 0 < c` fails; `hM : 0 < M` still holds.
+The equations `p = c` and `Q = M / c` still hold, yet `(p, Q)` is not a
+long-run equilibrium because the price is not positive, so the headline
+equivalence fails. -/
+theorem long_run_iff_NEGATIVE_dropping_hc :
+    ¬ (0 : ℝ) < -2 ∧ (0 : ℝ) < 6 ∧
+      ¬ (LongRunEq (-2) 6 (-2) (-3) ↔ (-2 : ℝ) = -2 ∧ (-3 : ℝ) = 6 / -2) := by
+  refine ⟨by norm_num, by norm_num, ?_⟩
+  intro hiff
+  obtain ⟨hp, -, -, -⟩ := hiff.2 ⟨rfl, by norm_num⟩
+  norm_num at hp
+
 end ComputeDemandClearing
 
 #print axioms ComputeDemandClearing.long_run_iff
@@ -156,3 +189,5 @@ end ComputeDemandClearing
 #print axioms ComputeDemandClearing.short_run_full
 #print axioms ComputeDemandClearing.short_run_idle
 #print axioms ComputeDemandClearing.demand_fall_loss
+#print axioms ComputeDemandClearing.long_run_iff_witness
+#print axioms ComputeDemandClearing.long_run_iff_NEGATIVE_dropping_hc
