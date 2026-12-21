@@ -99,3 +99,24 @@ not a tagged release.
 ## Rewire correction (2026-12-19, 7.8 IX→VIII)
 
 Supersedes every drafting-time statement above that a predecessor capstone was not-yet-built, absent, undrafted or not imported, and every interface/rewire-owed statement for this wave. `CollectiveBargainingAndWorkerPower2025` imports `PowerDistributionViabilityCapstone2024`; `PriorCountervailingInterface` is deleted and the 2024 headline composed in the 2025 headline and restated as Stage 2032's final conjunct. Waves VI/VII arrive transitively through 2024; the 2032 conditional theorem keeps transitive composition through 2024, not direct 2007/2014 concentration composition (shehzad decision). Bridge witness/NEGATIVE/hollow and qualified axiom audits at 2025. PARTIAL, counts 0/2/10. Fields 5/8/11/13/15/18 of the 18-field specification are updated by this correction: composition is now by the named real capstone headlines, translation loss is as stated here, and changed statements are exactly the rewire legs named here. No label upgrade. Merged to main; not a tagged release.
+
+## Hollow-headline true generalisation (2026-12-20)
+
+Relabel corrected to a fix, label unchanged PARTIAL. Old headline
+statement (monotonicity only, retained as
+`democraticAgenda_mono_participant`) is replaced, same name
+`democraticAgendaAndParticipation2030_PARTIAL`, by the quantified
+claim: for any participation with agenda power within slots, quorum
+met and financing attended, and any aggregation mechanism/rankings/
+proposals with a chosen winner, adding any participant preserves the
+democratic agenda, attended issues stay within slots (Stage 1993
+`agenda_scarcity` composed), and the winner is a listed, eligible
+proposal (Stage 1874 `aggregateChoice_eligible` composed). Witness
+`democraticAgendaAndParticipation2030_PARTIAL_witness` applies it
+canonically (proposal A). NEGATIVE
+`democraticAgendaAndParticipation2030_general_NEGATIVE` drops quorum:
+quorum 5, agenda/attendance/choice hold, not a democratic agenda.
+Canonical conjunction is now only the witness check
+`democraticAgendaAndParticipation2030_canonical_check_PARTIAL`. No
+statement weakened. OPEN unchanged: representation, turnout, agenda
+capture; a Borda winner is not legitimacy. Counts unchanged.

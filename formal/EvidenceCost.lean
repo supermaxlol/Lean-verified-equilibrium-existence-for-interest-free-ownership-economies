@@ -54,6 +54,31 @@ alias arbiter_audit_418 := ArbiterIncentives.minAudit_deters
 /-- Stage 301: costly state verification. -/
 alias costly_verification_301 := CostlyVerification.townsend
 
+/-- Composition (fix-brief alias round): `least_audit_cost` composed with Stage 313's
+`need_anti` (`bounded_penalty_313`), applied in the proof: a larger penalty bound lowers
+both the least deterring audit cost and the needed audit rate. -/
+theorem least_audit_cost_composition {G F F' c D : ℝ} (hG : 0 ≤ G) (hc : 0 ≤ c)
+    (hF : 0 < F) (h : F ≤ F') (hD : 0 ≤ D) :
+    c * (G / F') ≤ c * (G / F) ∧ BoundedPenalty.need D F' ≤ BoundedPenalty.need D F :=
+  ⟨least_audit_cost hG hc hF h, bounded_penalty_313 D F F' hD hF h⟩
+
+/-- Witness for `least_audit_cost_composition` at `G = D = 4`, `F = 2`, `F' = 4`, `c = 1`;
+hypotheses checked and the composition applied. -/
+theorem least_audit_cost_composition_witness :
+    (0 : ℝ) ≤ 4 ∧ (0 : ℝ) ≤ 1 ∧ (0 : ℝ) < 2 ∧ (2 : ℝ) ≤ 4 ∧ (0 : ℝ) ≤ 4 ∧
+      (1 : ℝ) * (4 / 4) ≤ 1 * (4 / 2) ∧
+      BoundedPenalty.need 4 4 ≤ BoundedPenalty.need 4 2 := by
+  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, ?_⟩
+  exact least_audit_cost_composition (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)
+
+/-- NEGATIVE for `least_audit_cost_composition`: dropping the named hypothesis `h`
+(`F ≤ F'`) in the same model breaks the cost bound: at `G = 4`, `F = 4`, `F' = 2`, `c = 1`,
+`1 * (4 / 2) ≤ 1 * (4 / 4)` is false, while the other hypotheses still hold. -/
+theorem least_audit_cost_composition_NEGATIVE :
+    (0 : ℝ) ≤ 4 ∧ (0 : ℝ) ≤ 1 ∧ (0 : ℝ) < 4 ∧ ¬ (1 : ℝ) * (4 / 2) ≤ 1 * (4 / 4) := by
+  norm_num
+
 end EvidenceCost
 
 #print axioms EvidenceCost.deters_iff
@@ -65,3 +90,6 @@ end EvidenceCost
 #print axioms EvidenceCost.bounded_penalty_313
 #print axioms EvidenceCost.arbiter_audit_418
 #print axioms EvidenceCost.costly_verification_301
+#print axioms EvidenceCost.least_audit_cost_composition
+#print axioms EvidenceCost.least_audit_cost_composition_witness
+#print axioms EvidenceCost.least_audit_cost_composition_NEGATIVE

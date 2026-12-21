@@ -30,6 +30,7 @@ knowledge of their posteriors cannot agree to disagree.
 namespace CorrelatedAttesters
 
 open Finset BigOperators
+open scoped Classical
 
 theorem independent_all_wrong (e : ℝ) (n : ℕ) : ∏ _i ∈ Finset.range n, e = e ^ n := by simp
 
@@ -48,6 +49,51 @@ alias quorum_truth_428 := EvidenceGate.quorum_truth
 /-- Stage 866: no agreeing to disagree. -/
 alias aumann_866 := OwnershipAMMAndConsensus.AumannCore.aumann_agreement
 
+/-- Composition (fix-brief alias round): `common_error_floor` composed with Stage 539's
+`no_contradiction` (`quorum_consistent_539`), applied in the proof: the common-shock mass
+is a floor for the wrong mass, and a strict quorum never accepts and rejects together. -/
+theorem common_error_quorum_composition {Ω A : Type*} [DecidableEq Ω] [Fintype A]
+    (μ : Ω → ℝ) (hμ : ∀ ω, 0 ≤ μ ω) {shock wrong : Finset Ω} (h : shock ⊆ wrong)
+    {k f : ℕ} {y no : A → Bool}
+    (heq : (QuorumConsistency.Y y ∩ QuorumConsistency.N no).card ≤ f)
+    (hk : Fintype.card A + f < 2 * k) :
+    (∑ ω ∈ shock, μ ω ≤ ∑ ω ∈ wrong, μ ω) ∧
+      ¬ (k ≤ (QuorumConsistency.Y y).card ∧ k ≤ (QuorumConsistency.N no).card) :=
+  ⟨common_error_floor μ hμ h, quorum_consistent_539 heq hk⟩
+
+/-- Witness for `common_error_quorum_composition`: `μ = ![1, 1]`, `shock = {0}`,
+`wrong = {0, 1}`; three attesters, `k = 2`, `f = 0`, yes-votes `![true, true, false]`,
+no-votes `![false, false, true]`; hypotheses checked and the composition applied. -/
+theorem common_error_quorum_composition_witness :
+    (∀ ω, 0 ≤ (![1, 1] : Fin 2 → ℝ) ω) ∧ ({0} : Finset (Fin 2)) ⊆ {0, 1} ∧
+      (QuorumConsistency.Y ![true, true, false] ∩
+        QuorumConsistency.N ![false, false, true]).card ≤ 0 ∧
+      Fintype.card (Fin 3) + 0 < 2 * 2 ∧
+      (∑ ω ∈ ({0} : Finset (Fin 2)), (![1, 1] : Fin 2 → ℝ) ω
+        ≤ ∑ ω ∈ ({0, 1} : Finset (Fin 2)), (![1, 1] : Fin 2 → ℝ) ω) ∧
+      ¬ (2 ≤ (QuorumConsistency.Y ![true, true, false]).card ∧
+        2 ≤ (QuorumConsistency.N ![false, false, true]).card) := by
+  refine ⟨fun ω => by fin_cases ω <;> norm_num, by decide, by decide, by norm_num, ?_⟩
+  refine common_error_quorum_composition (Ω := Fin 2) (A := Fin 3)
+    (shock := ({0} : Finset (Fin 2))) (wrong := ({0, 1} : Finset (Fin 2)))
+    (k := 2) (f := 0) (y := ![true, true, false]) (no := ![false, false, true])
+    (![1, 1] : Fin 2 → ℝ)
+    (fun ω => by fin_cases ω <;> norm_num) (by decide) ?_ (by norm_num)
+  rw [Nat.le_zero, Finset.card_eq_zero]
+  ext x
+  fin_cases x <;> simp [QuorumConsistency.Y, QuorumConsistency.N]
+
+/-- NEGATIVE for `common_error_quorum_composition`: dropping the named hypothesis `hk`
+(`Fintype.card A + f < 2 * k`) in the same model breaks quorum consistency: four attesters,
+`k = 2`, `f = 0`, yes-votes `![true, true, false, false]` and no-votes
+`![false, false, true, true]` accept and reject together, while `heq` still holds. -/
+theorem common_error_quorum_composition_NEGATIVE :
+    (QuorumConsistency.Y ![true, true, false, false] ∩
+      QuorumConsistency.N ![false, false, true, true]).card ≤ 0 ∧
+      2 ≤ (QuorumConsistency.Y ![true, true, false, false]).card ∧
+      2 ≤ (QuorumConsistency.N ![false, false, true, true]).card := by
+  decide
+
 end CorrelatedAttesters
 
 #print axioms CorrelatedAttesters.independent_all_wrong
@@ -56,3 +102,6 @@ end CorrelatedAttesters
 #print axioms CorrelatedAttesters.quorum_consistent_539
 #print axioms CorrelatedAttesters.quorum_truth_428
 #print axioms CorrelatedAttesters.aumann_866
+#print axioms CorrelatedAttesters.common_error_quorum_composition
+#print axioms CorrelatedAttesters.common_error_quorum_composition_witness
+#print axioms CorrelatedAttesters.common_error_quorum_composition_NEGATIVE
