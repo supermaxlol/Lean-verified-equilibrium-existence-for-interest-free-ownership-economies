@@ -21,3 +21,5 @@ Stage 414 took household demand for issues as given. Here that demand comes from
 ## Open
 - Issues whose payoffs overlap across states (general incomplete markets).
 - Utility other than log, where spending depends on payoffs and prices together.
+
+Four tests: `contingent_optimal_witness` applies `contingent_optimal` at probabilities `(1/2,1/2)`, payoffs and prices `1`, savings `2`, spending `(3/2,1/2)`, and `contingent_exists_unique` for the resulting demand. `contingent_optimal_NEGATIVE` keeps that model and drops the named hypothesis `hyS` (`∑ y = S`): spending `(2,2)` beats the claimed optimum. Composition: existence and uniqueness compose stages 414 and 421 through `contingent_exists_unique`. Hollow: the optimal expected utility is computed as `0` and the negative instance exceeds it by `log 2`.

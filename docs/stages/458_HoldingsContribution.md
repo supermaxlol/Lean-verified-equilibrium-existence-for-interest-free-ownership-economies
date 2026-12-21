@@ -23,3 +23,5 @@ This bears directly on governance: rules that fund new issues from fixed contrib
 ## Open
 - Contributions that are nonlinear in holdings.
 - New units sold at a market price.
+
+Four tests: `share_limit_witness` applies `share_limit` at `k=1`, initial units `(3,1)`, fixed part `(1,1)` (limit `2/3`, so the endowment persists) and `proportional_preserves` with zero fixed part (share `3/4`). `share_limit_NEGATIVE` keeps the initial units and zero fixed part and drops the named hypothesis `hk` (`0 < k`) at `k=0`: the share stays at `3/4`, not the formula value `0`. Composition: the contrast is stage 455, where fixed contributions alone wash the endowment out. Hollow: limits `2/3`, `3/4` and `0` are distinct computed values.

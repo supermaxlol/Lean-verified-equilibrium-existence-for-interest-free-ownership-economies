@@ -22,3 +22,5 @@ Risk aversion alone equalises ownership in the long run under pure pro-rata payo
 ## Open
 - The rate of convergence beyond the harmonic bound.
 - The limit for `v > κ` under pure pro-rata payout (`lam = 0`). Stage 479 covers `v > κ` only when `lam > 0`.
+
+Four tests: `share_tendsto_witness` applies `share_tendsto` and `strict_ratio_step` at `θ=κ=1`, `v=1/2`, holdings `(1,3)`: household 0's share tends to `1/2` and the ratio falls strictly below `3` at once. `share_tendsto_NEGATIVE` keeps `κ, v` and the holdings and drops the named hypothesis `hθ` (`0 < θ`) at `θ=0`: the share stays at `1/4`. Composition: the one-step ratio behaviour is stage 467's, contracted here via `contract_tendsto`. Hollow: frozen share `1/4` and limit `1/2` are computed and distinct.

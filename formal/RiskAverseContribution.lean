@@ -66,6 +66,23 @@ theorem ra_nonmono_example :
       best 1 1 4 (ConvexContribution.alpha 1 2) < best 1 1 4 (ConvexContribution.alpha 0 2) := by
   refine ⟨?_, ?_, ?_⟩ <;> norm_num [best, ConvexContribution.alpha]
 
+/-- Witness: `θ = 2`, `κ = 1`, risk penalty `v = 3`, kept fraction `α = 1/2`.
+The best contribution is `4/7`; `ra_best_unique` makes `0` strictly worse and
+`risk_lowers` bounds it by the risk-neutral level `1`. -/
+theorem ra_best_unique_witness :
+    best 2 1 3 (1 / 2) = 4 / 7 ∧ pay 2 1 3 (1 / 2) 0 < pay 2 1 3 (1 / 2) (best 2 1 3 (1 / 2)) ∧
+      best 2 1 3 (1 / 2) ≤ 2 * (1 / 2) / 1 := by
+  refine ⟨by norm_num [best],
+    ra_best_unique (by norm_num) (by norm_num) (1 / 2) 0 (by norm_num [best]),
+    risk_lowers (by norm_num) (by norm_num) (by norm_num) (by norm_num)⟩
+
+/-- NEGATIVE: same `θ = 2`, `κ = 1`, `α = 1/2`, but dropping the named
+hypothesis `hv` (`0 ≤ v`) with a risk subsidy `v = -3`: the best contribution
+is `4`, above the risk-neutral level `1`, so `risk_lowers` fails. -/
+theorem risk_lowers_NEGATIVE :
+    ¬ (0 : ℝ) ≤ -3 ∧ best 2 1 (-3) (1 / 2) = 4 ∧ ¬ best 2 1 (-3) (1 / 2) ≤ 2 * (1 / 2) / 1 := by
+  refine ⟨by norm_num, by norm_num [best], by norm_num [best]⟩
+
 end RiskAverseContribution
 
 #print axioms RiskAverseContribution.ra_best_response
@@ -73,3 +90,5 @@ end RiskAverseContribution
 #print axioms RiskAverseContribution.risk_lowers
 #print axioms RiskAverseContribution.ra_mono_of_low_risk
 #print axioms RiskAverseContribution.ra_nonmono_example
+#print axioms RiskAverseContribution.ra_best_unique_witness
+#print axioms RiskAverseContribution.risk_lowers_NEGATIVE

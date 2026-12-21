@@ -80,6 +80,44 @@ theorem geometric_shares {u0 c : H → ℝ} (hN : 0 < ∑ i, u0 i) (hC : 0 < ∑
       (𝓝 ((u0 i + 2 * c i) / (∑ j, u0 j + 2 * ∑ j, c j))) :=
   fast_prices_persist hN hC (by norm_num) geometric_example i
 
+/-- Witness: initial units `(3, 1)`, contributions `(1, 1)`. With cumulative
+purchasing power `x t = t`, `slow_prices_wash_out` sends household `0`'s share
+to `1/2`; with geometric prices `p s = 2^s`, `geometric_shares` sends it to
+`5/8` instead — the endowment persists. -/
+theorem slow_prices_wash_out_witness :
+    Filter.Tendsto (fun t : ℕ => share ![3, 1] ![1, 1] t 0) Filter.atTop (nhds (1 / 2)) ∧
+      Filter.Tendsto (fun t => share ![3, 1] ![1, 1] (S (fun s => (2 : ℝ) ^ s) t) 0)
+        Filter.atTop (nhds (5 / 8)) := by
+  have h1 := slow_prices_wash_out (u0 := ![3, 1]) (c := ![1, 1])
+    (by norm_num [Fin.sum_univ_two]) (by norm_num [Fin.sum_univ_two])
+    (x := fun t : ℕ => t) (fun t => Nat.cast_nonneg t)
+    tendsto_natCast_atTop_atTop 0
+  norm_num [Fin.sum_univ_two] at h1
+  have h2 := geometric_shares (u0 := ![3, 1]) (c := ![1, 1])
+    (by norm_num [Fin.sum_univ_two]) (by norm_num [Fin.sum_univ_two]) 0
+  norm_num [Fin.sum_univ_two] at h2
+  exact ⟨h1, h2⟩
+
+/-- NEGATIVE: same initial units and contributions, but dropping the named
+hypothesis `hx` (`Tendsto x atTop atTop`) with constant purchasing power
+`x t = 0`: household `0`'s share stays at `3/4` and does not wash out to
+`1/2`. -/
+theorem slow_prices_wash_out_NEGATIVE :
+    ¬ Filter.Tendsto (fun _ : ℕ => (0 : ℝ)) Filter.atTop Filter.atTop ∧
+    ¬ Filter.Tendsto (fun _t : ℕ => share ![3, 1] ![1, 1] 0 0) Filter.atTop (nhds (1 / 2)) := by
+  refine ⟨fun h => by
+    have := (Filter.tendsto_atTop.1 h) 1
+    obtain ⟨t, ht⟩ := Filter.eventually_atTop.1 this
+    have := ht t le_rfl
+    norm_num at this, ?_⟩
+  have heq : (fun _t : ℕ => share ![3, 1] ![1, 1] 0 0) = fun _ => (3 : ℝ) / 4 := by
+    funext t
+    norm_num [share, Fin.sum_univ_two]
+  intro h
+  rw [heq] at h
+  have := tendsto_nhds_unique h tendsto_const_nhds
+  norm_num at this
+
 end PricedIssuance
 
 #print axioms PricedIssuance.total_eq
@@ -88,3 +126,5 @@ end PricedIssuance
 #print axioms PricedIssuance.fast_prices_persist
 #print axioms PricedIssuance.geometric_example
 #print axioms PricedIssuance.geometric_shares
+#print axioms PricedIssuance.slow_prices_wash_out_witness
+#print axioms PricedIssuance.slow_prices_wash_out_NEGATIVE

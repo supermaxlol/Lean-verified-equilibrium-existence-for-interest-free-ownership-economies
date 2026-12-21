@@ -20,3 +20,5 @@ Whether pro rata maximises output depends on how much risk contributors bear. Wi
 
 ## Open
 - The infinite horizon with feedback, where rules change holdings and holdings change later contributions.
+
+Four tests: `rs_beats_pro_rata_witness` applies `rs_beats_pro_rata` and `rs_example` at `θ=κ=1`, `v=4`, `α=1/2`: risk-adjusted surplus `3/16` beats pro rata's `1/10`. `rs_beats_pro_rata_NEGATIVE` keeps `θ, κ, α` and drops the named hypothesis `hlo` (`κ(1-α) < 2vα`) at `v=0`, where equal split `3/8` loses to pro rata `1/2`. Composition: `rs_no_risk` identifies the `v=0` case with stage 460's surplus. Hollow: the ranking flips between computed values, not by restating a hypothesis.

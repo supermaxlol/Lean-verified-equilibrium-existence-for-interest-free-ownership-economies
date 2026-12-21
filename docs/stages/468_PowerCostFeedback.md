@@ -22,3 +22,5 @@ The quadratic case is the knife edge. Steeper cost curvature makes contributions
 - Strict monotonicity and limits of the ratio.
 - Cost families other than power costs.
 - Power costs combined with mixed payout rules (`lam > 0`) and risk aversion.
+
+Four tests: `ratio_antitone_witness` applies `ratio_antitone` and `p_two_iff` at `b=1`, `r=1/2`, holdings `(1,3)`: the ratio does not rise above `3`. `ratio_antitone_NEGATIVE` keeps `b` and the holdings and drops the named hypothesis `hr1` (`r ≤ 1`) at `r=2`, where the ratio rises to `57/17`. Composition: `r = 1` is stage 462's quadratic case with frozen ratios. Hollow: initial and negative ratios `3` and `57/17` are computed.

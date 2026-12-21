@@ -22,3 +22,5 @@ Payouts follow the same pattern as contribution surplus (stage 465). Below-avera
 ## Open
 - Risk aversion.
 - Non-quadratic costs.
+
+Four tests: `payout_limit_witness` applies `payout_limit` and `payout_above_falls` at `θ=κ=1`, `lam=1/2`, holdings `(3,1)`: the above-average household's payout falls toward `3/4`. `payout_limit_NEGATIVE` keeps `θ, κ` and the holdings and drops the named hypothesis `hl0` (`0 < lam`) at `lam=0`: its payout stays at `3/4`, not `m = 1/2`. Composition: payouts are built from stage 463 contributions and stage 465's gap product. Hollow: frozen payout and limit are computed distinct numbers.

@@ -81,6 +81,39 @@ theorem rich_stay_ahead {u0 c : H → ℝ} (hN : 0 < ∑ i, u0 i) (hC : 0 < ∑ 
   rw [div_lt_div_iff₀ hC hN] at h0
   linarith
 
+/-- Witness: initial units `(3, 1)`, contributions `(1, 1)` per period.
+`share_limit` sends household `0`'s share to `1/2`, and `rich_stay_ahead`
+keeps it strictly above `1/2` at date `2`. -/
+theorem share_limit_witness :
+    Filter.Tendsto (fun t : ℕ => units ![3, 1] ![1, 1] t 0 / total ![3, 1] ![1, 1] t)
+        Filter.atTop (nhds (1 / 2)) ∧
+      (1 : ℝ) / 2 < units ![3, 1] ![1, 1] 2 0 / total ![3, 1] ![1, 1] 2 := by
+  have h := share_limit (u0 := ![3, 1]) (c := ![1, 1])
+    (by norm_num [Fin.sum_univ_two]) (by norm_num [Fin.sum_univ_two]) 0
+  norm_num [Fin.sum_univ_two] at h
+  refine ⟨h, ?_⟩
+  have h2 := rich_stay_ahead (u0 := ![3, 1]) (c := ![1, 1])
+    (by norm_num [Fin.sum_univ_two]) (by norm_num [Fin.sum_univ_two]) 0
+    (by norm_num [Fin.sum_univ_two]) 2
+  convert h2 using 1
+  norm_num [Fin.sum_univ_two]
+
+/-- NEGATIVE: same initial units `(3, 1)`, but dropping the named hypothesis
+`hC` (`0 < ∑ c`) with zero contributions: household `0`'s share stays at `3/4`
+and does not tend to the formula value `0 / 0 = 0`. -/
+theorem share_limit_NEGATIVE :
+    ¬ (0 : ℝ) < ∑ k, (![0, 0] : Fin 2 → ℝ) k ∧
+    ¬ Filter.Tendsto (fun t : ℕ => units ![3, 1] ![0, 0] t 0 / total ![3, 1] ![0, 0] t)
+        Filter.atTop (nhds ((![0, 0] : Fin 2 → ℝ) 0 / ∑ k, (![0, 0] : Fin 2 → ℝ) k)) := by
+  refine ⟨by norm_num [Fin.sum_univ_two], ?_⟩
+  have heq : (fun t : ℕ => units ![3, 1] ![0, 0] t 0 / total ![3, 1] ![0, 0] t)
+      = fun _ => (3 : ℝ) / 4 := by
+    funext t
+    norm_num [units, total, Fin.sum_univ_two]
+  intro h
+  rw [heq] at h
+  norm_num [Fin.sum_univ_two] at h
+
 end DynamicContribution
 
 #print axioms DynamicContribution.total_eq
@@ -88,3 +121,5 @@ end DynamicContribution
 #print axioms DynamicContribution.share_limit
 #print axioms DynamicContribution.equal_costs_equalize
 #print axioms DynamicContribution.rich_stay_ahead
+#print axioms DynamicContribution.share_limit_witness
+#print axioms DynamicContribution.share_limit_NEGATIVE

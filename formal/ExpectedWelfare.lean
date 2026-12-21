@@ -67,9 +67,49 @@ theorem risk_cost_example :
     linarith
   · norm_num; ring
 
+/-- Witness: two equally likely states, resources `9` and `7`, utility
+`u x = -(x - 8)^2`. `expected_jensen` applies and the bound is strict:
+expected welfare `-1` is below welfare `0` of the mean resource `8`. -/
+theorem expected_jensen_witness :
+    (∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s * (fun x : ℝ => -(x - 8) ^ 2) ((![9, 7] : Fin 2 → ℝ) s)
+      ≤ (fun x : ℝ => -(x - 8) ^ 2)
+        (∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s * (![9, 7] : Fin 2 → ℝ) s)) ∧
+    (∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s * (fun x : ℝ => -(x - 8) ^ 2) ((![9, 7] : Fin 2 → ℝ) s) = -1) ∧
+    ((fun x : ℝ => -(x - 8) ^ 2)
+        (∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s * (![9, 7] : Fin 2 → ℝ) s) = 0) := by
+  have hconc : ConcaveOn ℝ Set.univ (fun x : ℝ => -(x - 8) ^ 2) := by
+    refine ⟨convex_univ, ?_⟩
+    intro x _ y _ a b ha hb hab
+    have hb' : b = 1 - a := by linarith
+    subst hb'
+    simp only [smul_eq_mul]
+    nlinarith [mul_nonneg (mul_nonneg ha hb) (sq_nonneg (x - y))]
+  refine ⟨expected_jensen (Sh := Fin 2) _ hconc ![1 / 2, 1 / 2]
+    (fun s => by fin_cases s <;> norm_num)
+    (by norm_num [Fin.sum_univ_two]) ![9, 7], ?_, ?_⟩ <;>
+    norm_num [Fin.sum_univ_two]
+
+/-- NEGATIVE: same states, probabilities and resources, but dropping the named
+hypothesis `hu` (concavity): with the convex utility `u x = (x - 8)^2` the
+Jensen conclusion fails, `1 ≤ 0` being false. -/
+theorem expected_jensen_NEGATIVE :
+    ¬ ConcaveOn ℝ Set.univ (fun x : ℝ => (x - 8) ^ 2) ∧
+    ¬ (∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s * (fun x : ℝ => (x - 8) ^ 2) ((![9, 7] : Fin 2 → ℝ) s)
+      ≤ (fun x : ℝ => (x - 8) ^ 2)
+        (∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s * (![9, 7] : Fin 2 → ℝ) s)) := by
+  constructor
+  · intro h
+    have := h.2 (Set.mem_univ 9) (Set.mem_univ 7)
+      (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num : (0 : ℝ) ≤ 1 / 2)
+      (by norm_num : (1 : ℝ) / 2 + 1 / 2 = 1)
+    norm_num at this
+  · norm_num [Fin.sum_univ_two]
+
 end ExpectedWelfare
 
 #print axioms ExpectedWelfare.expected_rule_bound
 #print axioms ExpectedWelfare.expected_equalizing_attains
 #print axioms ExpectedWelfare.expected_jensen
 #print axioms ExpectedWelfare.risk_cost_example
+#print axioms ExpectedWelfare.expected_jensen_witness
+#print axioms ExpectedWelfare.expected_jensen_NEGATIVE
