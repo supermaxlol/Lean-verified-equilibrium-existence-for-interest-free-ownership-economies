@@ -1,10 +1,9 @@
 # What has been constructed, proved and tested
 
-As of 21 December 2026. Main through Stage 2040, including the PARTIAL loop theorem
-on the Stage 1771 core, has 1,889 Lean modules and 16,289 audited declarations in
-`evidence/verification-manifest.json`; main CI run 50755667167 succeeded in both
-jobs with 0 formal errors, 0 formal warnings, 17 OWRV dependency warnings and no
-`sorryAx`. This main state is not a published release. Latest published release
+As of 21 December 2026. Main through Stage 2040, including both loop theorem forms
+on the Stage 1771 core, has 1,890 Lean modules and 16,336 audited declarations in
+`evidence/verification-manifest.json` at main head `3c4c374`. Main CI run 50785343940
+is in progress for that head. This main state is not a published release. Latest published release
 v2.35 (Stages up to 1784) has 1,618 Lean modules and 14,799 audited declarations.
 Capstones
 remain PARTIAL and residual counts remain 0 closed-conditional, 2 NEGATIVE-bounded,

@@ -7,11 +7,10 @@ We proved that it can, and a computer checked every step.**
 
 Counts below are main counts. Branch counts are not main counts.
 
-Main through Stage 2040, including the PARTIAL loop theorem on the Stage 1771 core, has
-1,889 Lean modules and 16,289 audited declarations in
-`evidence/verification-manifest.json`. Main CI run 50755667167 succeeded in both jobs:
-retained evidence and fresh Lean build/axiom audit, with 0 formal errors, 0 formal
-warnings, 17 OWRV dependency warnings and no `sorryAx`. This main state is not a
+Main through Stage 2040, including both loop theorem forms on the Stage 1771 core, has
+1,890 Lean modules and 16,336 audited declarations in
+`evidence/verification-manifest.json` at main head `3c4c374`. Main CI run 50785343940
+is in progress for that head. This main state is not a
 published release. Latest published release v2.35 (Stages up to 1784) has 1,618 Lean
 modules and 14,799 audited declarations.
 
@@ -97,7 +96,7 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** Main has 1,889 Lean modules and 16,289 audited results; release v2.35 has
+- **Scale.** Main has 1,890 Lean modules and 16,336 audited results; release v2.35 has
   1,618 Lean modules and 14,799 audited results, each resting only on
   the three standard axioms of mathematics. To our knowledge this is one of the largest
   machine-checked bodies of economic theory. Anyone can rebuild it from source.
