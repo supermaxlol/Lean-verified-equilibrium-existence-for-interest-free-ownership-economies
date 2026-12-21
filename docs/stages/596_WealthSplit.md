@@ -1,6 +1,6 @@
 # Stage 596 — WealthSplit
 
-Status: PROVED
+Status: PARTIAL (aligned to the Lean file header; this note previously said PROVED)
 
 File: [`formal/WealthSplit.lean`](../../formal/WealthSplit.lean). Status: previously **compiled** (full compile against the repository imports: 0 errors, no sorryAx; 7 linter warnings, not errors); with the witness and NEGATIVE below there are now 5 `#print axioms` audits, pending a compile verdict for the two new declarations in this round.
 
