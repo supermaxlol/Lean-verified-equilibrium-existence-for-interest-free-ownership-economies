@@ -90,7 +90,7 @@ theorem crra_voted_undefeated_witness :
       (fun _ : Unit => (2 : ℝ)) (tk ()) at hmax
   rw [hVC, hVC] at hmax
   by_contra hne
-  have hlt : tk () < 1 := lt_of_le_of_ne (htk ()).1.2 (Ne.symm hne)
+  have hlt : tk () < 1 := lt_of_le_of_ne (htk ()).1.2 hne
   have hlog : Real.log (1 + tk ()) < Real.log (1 + (1 : ℝ)) :=
     Real.log_lt_log (by linarith [(htk ()).1.1]) (by linarith)
   linarith
@@ -145,7 +145,7 @@ theorem crra_voted_undefeated_without_weight_NEGATIVE :
         (fun _ : Unit => (2 : ℝ)) (tk ()) at hmax
     rw [hVC, hVC] at hmax
     by_contra hne
-    have hlt : tk () < 1 := lt_of_le_of_ne (htk ()).1.2 (Ne.symm hne)
+    have hlt : tk () < 1 := lt_of_le_of_ne (htk ()).1.2 hne
     have hlog : Real.log (1 + tk ()) < Real.log (1 + (1 : ℝ)) :=
       Real.log_lt_log (by linarith [(htk ()).1.1]) (by linarith)
     linarith

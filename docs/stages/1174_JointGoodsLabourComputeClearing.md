@@ -2,7 +2,7 @@
 
 Module: `formal/JointGoodsLabourComputeClearing.lean`
 Namespace: `JointGoodsLabourComputeClearing`
-Status: **PARTIAL**
+Status: **PARTIAL** (11 audited declarations)
 
 Earlier stages cleared one market at a time: Stage 1130 goods and capital
 with compute absent, Stage 1137 compute with spending given, Stage 1155
@@ -59,6 +59,16 @@ rent, slack-regime price, quantity, and all consistency identities.
   1154 `infeasible_above_capacity`); within the date it is backlog or
   rationing (Stages 1152, 1159).
 
+- `joint_clearing_consistent_witness`: headline applied by name at one
+  input with unit cost `1 / 2`, `A = K = L = C = 1`, `α = 1 / 4`,
+  `γ = 1 / 2`, wage and rent `1 / 4`, `cons = invG = 1 / 4`,
+  `p = Mh = 1 / 2`; `joint_clearing_consistent_NEGATIVE_dropping_hp`
+  (NEGATIVE) is the same state with input price `-1 / 2`, so
+  `p = Mh = -1 / 2` and `JointClearing` still holds, dropping only
+  `hp : 0 < p`: factor payments plus the compute bill sum to `0`, not
+  output. Backfill pair not compiled in this round; no CI verdict in
+  evidence.
+
 ## Built on
 
 Stage 1171 (`ResourceFeasible`, `netOutput`, `resource_cost_identity_of_supplied_prices`,
@@ -79,6 +89,6 @@ on the spending-consistency equation, binding-capacity prices are
 characterised rather than derived from dispatch, and log utility with
 full depreciation of goods capital is inherited. No general existence
 claim. Stationarity is Stage 1175; the integrated equilibrium is Stage
-1176. Integrated compiled in the library (no oleans for the import chain in
-this checkout); CI compiles the integrated library. Manifest, lakefile and
-axiom-log entries follow CI confirmation.
+1176. The witness/NEGATIVE backfill above is not compiled in this round
+and has no CI verdict in evidence. Manifest, lakefile and axiom-log
+entries follow CI confirmation.

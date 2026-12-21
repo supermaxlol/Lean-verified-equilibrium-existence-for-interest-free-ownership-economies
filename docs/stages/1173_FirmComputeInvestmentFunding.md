@@ -2,7 +2,7 @@
 
 Module: `formal/FirmComputeInvestmentFunding.lean`
 Namespace: `FirmComputeInvestmentFunding`
-Status: **PARTIAL**. Subscriptions are defined as allocated saving plus retained reserve. Allocation and reserve are supplied. Household choice is not derived.
+Status: **PARTIAL**. Subscriptions are defined as allocated saving plus retained reserve. Allocation and reserve are supplied. Household choice is not derived. (11 audited declarations)
 
 Stage 1147 derived compute investment and Stage 1149 gave one firm a dated
 budget, but Stage 1140's subscriptions `S` were supplied and Stage 1130's
@@ -47,6 +47,16 @@ external-funds term and no debt instrument anywhere in the identity.
   plus reserve overstates funds by exactly the reserve; the reserve is
   already inside retained cash (Stage 1149 `reserve_double_count`).
 
+- `funding_identity_witness`: headline applied by name to one operator at
+  date `0` (receipts `10`, finance-in `3`, operating lines `2 + 3 + 1`,
+  distributions `1`, capex `6`, retained cash `3`), saving `5`, goods
+  investment `2`, compute investment `6`;
+  `funding_identity_NEGATIVE_dropping_hcash` (NEGATIVE) is the same
+  operator with capex `5`, dropping only `hcash` (aggregate cash
+  unchanged): cash rises by `1` and investment no longer exhausts saving
+  plus retained cash. Backfill pair not compiled in this round; no CI
+  verdict in evidence.
+
 ## Supplied vs derived
 
 Supplied: allocation of saving between goods and compute capital (portfolio
@@ -73,11 +83,9 @@ consolidation assumes aggregate operator cash is unchanged across the date
 and finance-in is exactly the allocated saving; relaxing either adds a
 cash-change term to the identity rather than changing its content.
 
-Compile status: integrated, compiled in the library; CI is
-the integrated library build. A stub-signature check of the exact module body (cited
-results as axioms with their checked signatures) compiled clean with no
-warnings; residual risk is real-import signature drift only. Manifest,
-lakefile and axiom-log entries follow CI confirmation.
+Compile status: the witness/NEGATIVE backfill above is not compiled in
+this round and has no CI verdict in evidence. Manifest, lakefile and
+axiom-log entries follow CI confirmation.
 
 ## Batch F hollow audit
 

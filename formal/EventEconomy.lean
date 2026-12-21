@@ -131,7 +131,11 @@ theorem witness_institutional_and_network_bundle :
         ([⟨0, 0, ()⟩] : List (Event Unit)) ({0} : Finset ℕ) = 1 := by
   have hs : Reach (fun _ => True) (fun _ => True) (fun _ => True)
       (⟨{0}, {0}, ∅, {0}⟩ : St) := by
-    refine Reach.step (Reach.step (Reach.step Reach.init ?_) ?_) ?_
+    refine Reach.step (s := (⟨{0}, {0}, ∅, ∅⟩ : St))
+      (t := (⟨{0}, {0}, ∅, {0}⟩ : St))
+      (Reach.step (s := (⟨{0}, ∅, ∅, ∅⟩ : St)) (t := (⟨{0}, {0}, ∅, ∅⟩ : St))
+        (Reach.step (s := DisputeFinality.init) (t := (⟨{0}, ∅, ∅, ∅⟩ : St))
+          Reach.init ?_) ?_) ?_
     · exact Step.recognise DisputeFinality.init 0 True.intro
         (by simp [DisputeFinality.init]) (by simp [DisputeFinality.init])
     · exact Step.finalise (⟨{0}, ∅, ∅, ∅⟩ : St) 0 (by simp) True.intro

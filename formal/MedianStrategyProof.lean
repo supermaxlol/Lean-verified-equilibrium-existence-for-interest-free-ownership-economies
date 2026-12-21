@@ -86,7 +86,7 @@ theorem concave_strategyproof {w : ι → ℝ} (hw : ∀ k, 0 ≤ w k) {Vk : ι 
     by_cases hk : k = i
     · subst hk; simp [hr]
     · simp [hk, ht k]
-  have h := rmed_strategyproof (U := fun y => Vk i (cl y)) hw ht i hsp hr
+  have h := rmed_strategyproof (w := w) (t := tk) (U := fun y => Vk i (cl y)) (r := r) hw ht i hsp hr
   simp only [cl_of_mem (rmed_mem hw ht), cl_of_mem (rmed_mem hw ht')] at h
   exact h
 
@@ -105,7 +105,9 @@ theorem rmed_strategyproof_witness :
         (rmed (![(1 : ℝ), 1] : Fin 2 → ℝ) (![(0 : ℝ), 1] : Fin 2 → ℝ)) := by
   have hw : ∀ k : Fin 2, 0 ≤ (![(1 : ℝ), 1] : Fin 2 → ℝ) k := by
     intro k
-    fin_cases k <;> norm_num
+    fin_cases k
+    · exact zero_le_one
+    · exact zero_le_one
   have ht : ∀ k : Fin 2, (![(0 : ℝ), 1] : Fin 2 → ℝ) k ∈ Icc (0 : ℝ) 1 := by
     intro k
     fin_cases k
@@ -118,15 +120,18 @@ theorem rmed_strategyproof_witness :
     intro a b hab
     show -|b| ≤ -|a|
     rcases hab with ⟨ha, hab⟩ | ⟨hba, ha⟩
-    · change (0 : ℝ) ≤ a at ha
+    · simp only [Matrix.cons_val_zero] at ha
       exact neg_le_neg (by
         rw [abs_of_nonneg ha]
         exact le_trans hab (le_abs_self b))
-    · change a ≤ (0 : ℝ) at ha
+    · simp only [Matrix.cons_val_zero] at ha
       exact neg_le_neg (by
         rw [abs_of_nonpos ha]
-        linarith [neg_le_abs b])
-  exact rmed_strategyproof hw ht 0 hsp ⟨zero_le_one, le_rfl⟩
+        exact le_trans (neg_le_neg hba) (neg_le_abs b))
+  have hr : (1 : ℝ) ∈ Icc (0 : ℝ) 1 := ⟨zero_le_one, le_rfl⟩
+  exact rmed_strategyproof (ι := Fin 2) (w := (![(1 : ℝ), 1] : Fin 2 → ℝ))
+    (t := (![(0 : ℝ), 1] : Fin 2 → ℝ)) (U := fun a : ℝ => -|a|) (r := (1 : ℝ))
+    hw ht (0 : Fin 2) hsp hr
 
 /-- NEGATIVE: dropping the named hypothesis `hsp` (single-peaked
 preferences at the true ideal) of `rmed_strategyproof` in the
@@ -145,7 +150,9 @@ theorem rmed_strategyproof_without_single_peaked_NEGATIVE :
         (rmed (![(1 : ℝ), 1] : Fin 2 → ℝ) (![(0 : ℝ), 1] : Fin 2 → ℝ)) := by
   have hw : ∀ k : Fin 2, 0 ≤ (![(1 : ℝ), 1] : Fin 2 → ℝ) k := by
     intro k
-    fin_cases k <;> norm_num
+    fin_cases k
+    · exact zero_le_one
+    · exact zero_le_one
   have ht : ∀ k : Fin 2, (![(0 : ℝ), 1] : Fin 2 → ℝ) k ∈ Icc (0 : ℝ) 1 := by
     intro k
     fin_cases k
@@ -155,9 +162,9 @@ theorem rmed_strategyproof_without_single_peaked_NEGATIVE :
       Function.update (![(0 : ℝ), 1] : Fin 2 → ℝ) 0 1 k ∈ Icc (0 : ℝ) 1 := by
     intro k
     fin_cases k
-    · rw [Function.update_self]
+    · show (1 : ℝ) ∈ Icc (0 : ℝ) 1
       exact ⟨zero_le_one, le_rfl⟩
-    · rw [Function.update_of_ne (by norm_num : (1 : Fin 2) ≠ 0)]
+    · show (1 : ℝ) ∈ Icc (0 : ℝ) 1
       exact ⟨zero_le_one, le_rfl⟩
   have htot : ∑ k : Fin 2, (![(1 : ℝ), 1] : Fin 2 → ℝ) k = 2 := by
     rw [Fin.sum_univ_two]
@@ -168,8 +175,12 @@ theorem rmed_strategyproof_without_single_peaked_NEGATIVE :
     have hge : (1 : ℝ) ≤ ∑ k ∈ Finset.univ.filter
         (fun k : Fin 2 => (![(0 : ℝ), 1] : Fin 2 → ℝ) k ≤ 0),
         (![(1 : ℝ), 1] : Fin 2 → ℝ) k :=
-      Finset.single_le_sum (fun k _ => hw k)
-        (Finset.mem_filter.2 ⟨Finset.mem_univ 0, le_rfl⟩)
+      Finset.single_le_sum
+        (s := Finset.univ.filter
+          (fun k : Fin 2 => (![(0 : ℝ), 1] : Fin 2 → ℝ) k ≤ 0))
+        (f := (![(1 : ℝ), 1] : Fin 2 → ℝ)) (i := (0 : Fin 2))
+        (fun k _ => hw k)
+        (Finset.mem_filter.2 ⟨Finset.mem_univ (0 : Fin 2), by simp⟩)
     unfold Low
     rw [htot]
     linarith
@@ -185,7 +196,7 @@ theorem rmed_strategyproof_without_single_peaked_NEGATIVE :
       intro k
       fin_cases k
       · exact Function.update_self _ _ _
-      · rw [Function.update_of_ne (by norm_num : (1 : Fin 2) ≠ 0)]
+      · exact rfl
     have hempty : Finset.univ.filter
         (fun k : Fin 2 =>
           Function.update (![(0 : ℝ), 1] : Fin 2 → ℝ) 0 1 k ≤

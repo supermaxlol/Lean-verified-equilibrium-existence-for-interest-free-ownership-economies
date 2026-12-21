@@ -298,6 +298,67 @@ theorem price_rise_no_wave_loss_NEGATIVE (hr : 0 < δ + ρ) {p' : ℝ}
       (div_neg_of_neg_of_pos (by linarith) hr)
   exact ⟨hneg, not_lt_of_ge hneg.le⟩
 
+/-- Concrete witness: two vintages with running costs `1` and `2`,
+stock `2` in each, `δ = ρ = 1 / 4`, price `3`, date `0`.
+Applies `value_bounds` by name. -/
+theorem witness1165_value_bounds :
+    (Finset.univ.inf' Finset.univ_nonempty
+        (fun v : Fin 2 => HardwareObsolescenceShocks.V ((v.val : ℝ) + 1)
+          (1 / 4) (1 / 4) 3)) *
+        totalStock (fun _ _ => (2 : ℝ)) 0 ≤
+      Val (fun _ _ => (2 : ℝ)) (fun v : Fin 2 => (v.val : ℝ) + 1)
+        (1 / 4) (1 / 4) 0 3 ∧
+    Val (fun _ _ => (2 : ℝ)) (fun v : Fin 2 => (v.val : ℝ) + 1)
+        (1 / 4) (1 / 4) 0 3 ≤
+      (Finset.univ.sup' Finset.univ_nonempty
+        (fun v : Fin 2 => HardwareObsolescenceShocks.V ((v.val : ℝ) + 1)
+          (1 / 4) (1 / 4) 3)) *
+        totalStock (fun _ _ => (2 : ℝ)) 0 :=
+  value_bounds (ι := Fin 2) (KcV := fun _ _ => (2 : ℝ))
+    (u := fun v : Fin 2 => (v.val : ℝ) + 1)
+    (δ := 1 / 4) (ρ := 1 / 4) (p := 3) (t := 0)
+    (fun _ => by norm_num)
+
+/-- NEGATIVE dropping the named hypothesis `hK`
+(`∀ v, 0 ≤ KcV v t`): same running costs, rates and price, but
+vintage stocks `-10` and `1`. Total stock is `-9` and value is
+`-38`, while the least vintage unit value is at most `4`, so the
+lower bound in `value_bounds` fails. -/
+theorem negative1165_dropping_hK :
+    (¬ ∀ v : Fin 2, 0 ≤ (fun w _ => (w.val : ℝ) * 11 - 10) v 0) ∧
+    ¬ ((Finset.univ.inf' Finset.univ_nonempty
+          (fun v : Fin 2 => HardwareObsolescenceShocks.V ((v.val : ℝ) + 1)
+            (1 / 4) (1 / 4) 3)) *
+          totalStock (fun w _ => (w.val : ℝ) * 11 - 10) 0 ≤
+        Val (fun w _ => (w.val : ℝ) * 11 - 10)
+          (fun v : Fin 2 => (v.val : ℝ) + 1) (1 / 4) (1 / 4) 0 3 ∧
+      Val (fun w _ => (w.val : ℝ) * 11 - 10)
+          (fun v : Fin 2 => (v.val : ℝ) + 1) (1 / 4) (1 / 4) 0 3 ≤
+        (Finset.univ.sup' Finset.univ_nonempty
+          (fun v : Fin 2 => HardwareObsolescenceShocks.V ((v.val : ℝ) + 1)
+            (1 / 4) (1 / 4) 3)) *
+          totalStock (fun w _ => (w.val : ℝ) * 11 - 10) 0) := by
+  refine ⟨?_, ?_⟩
+  · intro h
+    have h0 := h 0
+    norm_num at h0
+  · rintro ⟨hlo, -⟩
+    have htotal : totalStock (fun w _ => (w.val : ℝ) * 11 - 10) 0 = -9 := by
+      norm_num [totalStock, Fin.sum_univ_two]
+    have hval : Val (fun w _ => (w.val : ℝ) * 11 - 10)
+        (fun v : Fin 2 => (v.val : ℝ) + 1) (1 / 4) (1 / 4) 0 3 = -38 := by
+      norm_num [Val, HardwareObsolescenceShocks.V, Fin.sum_univ_two]
+    have hinf : Finset.univ.inf' Finset.univ_nonempty
+        (fun v : Fin 2 => HardwareObsolescenceShocks.V ((v.val : ℝ) + 1)
+          (1 / 4) (1 / 4) 3) ≤ 4 := by
+      have hle := Finset.inf'_le
+        (fun v : Fin 2 => HardwareObsolescenceShocks.V ((v.val : ℝ) + 1)
+          (1 / 4) (1 / 4) 3) (Finset.mem_univ (0 : Fin 2))
+      norm_num [HardwareObsolescenceShocks.V] at hle
+      exact hle
+    rw [htotal, hval] at hlo
+    linarith
+
 end OperatorValueBounds
 
 #print axioms OperatorValueBounds.value_bounds
@@ -312,3 +373,5 @@ end OperatorValueBounds
 #print axioms OperatorValueBounds.register_value_bounds
 #print axioms OperatorValueBounds.valFloor_ge_val
 #print axioms OperatorValueBounds.price_rise_no_wave_loss_NEGATIVE
+#print axioms OperatorValueBounds.witness1165_value_bounds
+#print axioms OperatorValueBounds.negative1165_dropping_hK

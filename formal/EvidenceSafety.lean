@@ -27,6 +27,8 @@ is recognised twice. Stage 539's `no_contradiction` (`consistency_539`). Stage 1
 
 namespace EvidenceSafety
 
+open scoped Classical
+
 /-- Reachability in a transition system. -/
 inductive Reach {σ : Type*} (init : σ) (step : σ → σ → Prop) : σ → Prop
   | start : Reach init step init
@@ -69,8 +71,14 @@ theorem invariant_consistency_composition_witness :
       ¬ (2 ≤ (QuorumConsistency.Y ![true, true, false]).card ∧
         2 ≤ (QuorumConsistency.N ![false, false, true]).card) := by
   refine ⟨by decide, by norm_num, ?_⟩
-  exact invariant_consistency_composition (I := fun _ : ℕ => True) trivial
-    (fun _ _ _ _ => trivial) Reach.start (by decide) (by norm_num)
+  refine invariant_consistency_composition (σ := ℕ) (init := 0)
+    (step := fun _ _ : ℕ => True) (I := fun _ : ℕ => True) (s := 0)
+    (A := Fin 3) (k := 2) (f := 0) (y := ![true, true, false])
+    (no := ![false, false, true]) trivial (fun _ _ _ _ => trivial)
+    Reach.start ?_ (by norm_num)
+  rw [Nat.le_zero, Finset.card_eq_zero]
+  ext x
+  fin_cases x <;> simp [QuorumConsistency.Y, QuorumConsistency.N]
 
 /-- NEGATIVE for `invariant_consistency_composition`: dropping the named hypothesis
 `hk` (`Fintype.card A + f < 2 * k`) breaks the consistency conclusion: with three

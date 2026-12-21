@@ -63,6 +63,14 @@ Stage 1174.
   accounting, cost undeducted — overstates available goods by that
   amount. This is the formal statement of the gap Stage 1146 named.
 
+* `resource_cost_identity_of_supplied_prices_witness`: the headline applied
+  by name at one input with unit cost `1 / 2`, `A = K = L = C = 1`,
+  `α = 1 / 4`, `γ = 1 / 2`, `cons = invG = 1 / 4`, `p = M = 1 / 2`.
+* `resource_cost_identity_of_supplied_prices_NEGATIVE_dropping_hp`
+  (NEGATIVE): the same feasible split with `p = M = 1`, dropping only the
+  named hypothesis `hp : p = unitCost q a`; booking full spending overstates
+  output and the headline identities fail.
+
 **Built on.** Stage 1168 (`Ynet`, `inputDiversion`, `inputDiversion_eq`,
 `no_double_deduction` — net output and the input bill are defined there
 and cited, not redefined), Stage 1167 (`Y`, `recovers_factor_prices`),
@@ -244,6 +252,46 @@ theorem compute_not_free (A α γ K L C : ℝ) (q a : κ → ℝ)
   refine ⟨by linarith [h.exhausts], by linarith [h.exhausts],
     fun heq => by linarith [h.exhausts]⟩
 
+/-- **Non-vacuity witness for `resource_cost_identity_of_supplied_prices`.**
+One input at price `1 / 2` and requirement `1`, so unit cost is `1 / 2`;
+`A = K = L = C = 1`, `α = 1 / 4`, `γ = 1 / 2`, output `1`, split
+`cons = invG = 1 / 4`, price `p = 1 / 2` and spending `M = 1 / 2`: the
+headline deducted-once identities hold. -/
+theorem resource_cost_identity_of_supplied_prices_witness :
+    1 / 4 + 1 / 4 + 1 / 2 = Y 1 (1 / 4) (1 / 2) 1 1 1 ∧
+      inputDiversion (fun _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 = 1 / 2 ∧
+      (1 / 4 + 1 / 4 + 1 / 2 + inputDiversion (fun _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1)
+        - Y 1 (1 / 4) (1 / 2) 1 1 1 = 1 / 2 :=
+  resource_cost_identity_of_supplied_prices 1 (1 / 4) (1 / 2) 1 1 1
+    (1 / 2) (1 / 2) (fun _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (1 / 4) (1 / 4)
+    ⟨by norm_num, by norm_num, by
+        unfold resourceCostOf Y
+        norm_num [unitCost, Fin.sum_univ_one, Real.one_rpow]⟩ (by norm_num)
+    (by norm_num [unitCost, Fin.sum_univ_one])
+
+/-- **NEGATIVE: the headline needs the zero-profit price.** The same feasible
+split, output and quantities as the witness, with price `p = 1` and spending
+`M = 1` so `hM : M = p * C` still holds: only the named hypothesis
+`hp : p = unitCost q a` fails, since unit cost is `1 / 2`. Booking the full
+spending on top of the split overstates output, so the headline identities
+fail. -/
+theorem resource_cost_identity_of_supplied_prices_NEGATIVE_dropping_hp :
+    ResourceFeasible 1 (1 / 4) (1 / 2) 1 1 1 (fun _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+        (1 / 4) (1 / 4) ∧
+      (1 : ℝ) = 1 * 1 ∧
+      ¬ (1 : ℝ) = unitCost (fun _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) ∧
+      ¬ (1 / 4 + 1 / 4 + 1 = Y 1 (1 / 4) (1 / 2) 1 1 1 ∧
+        inputDiversion (fun _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 = 1 ∧
+        (1 / 4 + 1 / 4 + 1 + inputDiversion (fun _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1)
+          - Y 1 (1 / 4) (1 / 2) 1 1 1 = 1) := by
+  refine ⟨⟨by norm_num, by norm_num, by
+        unfold resourceCostOf Y
+        norm_num [unitCost, Fin.sum_univ_one, Real.one_rpow]⟩, by norm_num,
+    by norm_num [unitCost, Fin.sum_univ_one], fun h => ?_⟩
+  have h1 := h.1
+  unfold Y at h1
+  norm_num [Real.one_rpow] at h1
+
 end GoodsComputeResourceConstraint
 
 #print axioms GoodsComputeResourceConstraint.resourceCostOf_eq_inputDiversion
@@ -255,3 +303,5 @@ end GoodsComputeResourceConstraint
 #print axioms GoodsComputeResourceConstraint.feasible_iff_net_nonneg
 #print axioms GoodsComputeResourceConstraint.net_at_optimal_demand
 #print axioms GoodsComputeResourceConstraint.compute_not_free
+#print axioms GoodsComputeResourceConstraint.resource_cost_identity_of_supplied_prices_witness
+#print axioms GoodsComputeResourceConstraint.resource_cost_identity_of_supplied_prices_NEGATIVE_dropping_hp
