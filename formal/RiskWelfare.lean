@@ -106,6 +106,23 @@ theorem pooling_gain_NEGATIVE :
     (fun s => by fin_cases s <;> norm_num) (by norm_num [Fin.sum_univ_two])
   norm_num [Fin.sum_univ_two] at h1
 
+/-- NEGATIVE for `pooling_expected_composition`: dropping its named hypothesis `hu`
+(concavity) and keeping `hπ`, `h1`, `hπ'` and `hd`, the composed conclusion fails: at
+`u x = x ^ 2`, `π = ![1/2, 1/2]`, `c = ![0, 2]` the pooling leg reads `2 ≤ 1`. -/
+theorem pooling_expected_composition_NEGATIVE_dropping_hu :
+    ¬ ∀ (u : ℝ → ℝ) (π c : Fin 2 → ℝ), (∀ s, 0 ≤ π s) → ∑ s, π s = 1 →
+      ∀ π' : Fin 1 → ℝ, (∀ s, 0 ≤ π' s) → ∀ (b d : Fin 1 → Fin 1 → ℝ) (T : Fin 1 → ℝ),
+      (∀ s, ∑ i, d s i = T s) →
+      (∑ s, π s * u (c s) ≤ u (∑ s, π s * c s)) ∧
+        ∑ s, π' s * ∑ i, u (b s i + d s i)
+          ≤ ∑ s, π' s * (Fintype.card (Fin 1) * u ((∑ i, b s i + T s) / Fintype.card (Fin 1))) := by
+  intro h
+  have h1 := (h (fun x => x ^ 2) ![1 / 2, 1 / 2] ![0, 2]
+    (fun s => by fin_cases s <;> norm_num) (by norm_num [Fin.sum_univ_two])
+    (fun _ => 1) (fun _ => by norm_num) (fun _ _ => 0) (fun _ _ => 0) (fun _ => 0)
+    (fun _ => by simp)).1
+  norm_num [Fin.sum_univ_two] at h1
+
 end RiskWelfare
 
 #print axioms RiskWelfare.aggregate_risk_uninsurable
@@ -117,3 +134,4 @@ end RiskWelfare
 #print axioms RiskWelfare.pooling_expected_composition
 #print axioms RiskWelfare.pooling_expected_composition_witness
 #print axioms RiskWelfare.pooling_gain_NEGATIVE
+#print axioms RiskWelfare.pooling_expected_composition_NEGATIVE_dropping_hu

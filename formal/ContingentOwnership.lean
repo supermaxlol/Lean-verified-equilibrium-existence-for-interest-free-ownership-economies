@@ -118,9 +118,17 @@ theorem shares_contingent_composition_witness :
 (positive total weight) in the same model breaks `shares_feasible`: with `w = 0` the
 shares pay `0`, not `Y = 2`. -/
 theorem shares_contingent_composition_NEGATIVE :
-    ¬ ∀ (w : Fin 1 → ℝ) (Y : ℝ), ∑ i, w i / (∑ j, w j) * Y = Y := by
+    ¬ ∀ (w : Fin 1 → ℝ) (Y : ℝ) (π x q y : Fin 1 → ℝ) (T : ℝ),
+      (∀ j, 0 < π j) → ∑ j, π j = 1 → (∀ j, 0 < x j) → (∀ j, 0 < q j) → 0 < T →
+      (∀ j, 0 < y j) → ∑ j, y j = T →
+      (∑ i, w i / (∑ j, w j) * Y = Y) ∧
+        StateContingentIssues.EU π x q y ≤
+          StateContingentIssues.EU π x q (fun j => π j * T) := by
   intro h
-  have h1 := h (fun _ => 0) 2
+  have h1 := (h (fun _ => 0) 2 (fun _ => 1) (fun _ => 1) (fun _ => 1) (fun _ => 1) 1
+    (fun _ => by norm_num) (by norm_num [Fin.sum_univ_one]) (fun _ => by norm_num)
+    (fun _ => by norm_num) (by norm_num) (fun _ => by norm_num)
+    (by norm_num [Fin.sum_univ_one])).1
   norm_num [Fin.sum_univ_one] at h1
 
 /-- NEGATIVE (backfill) for `shares_contingent_composition`, replacing the

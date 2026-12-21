@@ -88,12 +88,12 @@ At threshold `k = 1`, `R = 2`, `S = 1`, `g = 5`, truth no, three attesters, the 
 still holds at `p = 1/2`, `q = 1/4` but the payment leg fails: Stage 541's own NEGATIVE
 `StakeSlash.truthful_equilibrium_NEGATIVE` (attester `0` gains by deviating), reused here. -/
 theorem quadratic_truthful_composition_NEGATIVE_dropping_hk2 :
-    (-(1 : ℝ) ≤ 2) ∧ ¬ 2 ≤ 1 ∧ 1 + 1 ≤ Fintype.card (Fin 3) ∧
-      ¬ (score (1 / 2) (1 / 4) ≤ score (1 / 2) (1 / 2) ∧ ∀ (a : Fin 3) b,
-        StakeSlash.pay 2 1 5 1 (Function.update (fun _ : Fin 3 => false) a b) a
-          ≤ StakeSlash.pay 2 1 5 1 (fun _ : Fin 3 => false) a) := by
-  refine ⟨by norm_num, by norm_num, by simp, ?_⟩
-  rintro ⟨-, hpay⟩
+    ¬ ∀ (p q R S g : ℝ) (k : ℕ), -S ≤ R → k + 1 ≤ Fintype.card (Fin 3) → ∀ θ : Bool,
+      score p q ≤ score p p ∧ ∀ (a : Fin 3) b,
+        StakeSlash.pay R S g k (Function.update (fun _ : Fin 3 => θ) a b) a
+          ≤ StakeSlash.pay R S g k (fun _ : Fin 3 => θ) a := by
+  intro h
+  have hpay := (h (1 / 2) (1 / 4) 2 1 5 1 (by norm_num) (by simp) false).2
   have h0 := hpay 0 true
   have hacc1 : StakeSlash.acc 1 (Function.update (fun _ : Fin 3 => false) 0 true) = true := by
     decide

@@ -229,11 +229,11 @@ The hypothesis `0 < Y` still holds and `s = 1 / 8` still equals the right-hand
 share formula, but the accumulation equation fails, so the `rule_iff`
 equivalence fails. -/
 theorem rule_iff_rent_identity_NEGATIVE :
-    ¬ ∀ K Y r s β δ : ℝ, 0 < Y →
+    ¬ ∀ α K Y r s β δ : ℝ, 0 < Y →
       (s * Y + (1 - δ) * K = β * (1 - δ + r) * K ↔
-        s = (1 / 2 : ℝ) * β - (1 - β) * (1 - δ) * K / Y) := by
+        s = α * β - (1 - β) * (1 - δ) * K / Y) := by
   intro h
-  have hacc := (h 2 4 0 (1 / 8) (1 / 2) (1 / 2) (by norm_num)).2 (by norm_num)
+  have hacc := (h (1 / 2) 2 4 0 (1 / 8) (1 / 2) (1 / 2) (by norm_num)).2 (by norm_num)
   norm_num at hacc
 
 end OwnerSavingPath

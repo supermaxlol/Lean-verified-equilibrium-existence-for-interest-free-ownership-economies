@@ -94,10 +94,26 @@ of `fund_equilibrium` in the same model, with `Q = 16` and
 retained surplus `M - Q` is negative, so part (b) of the
 conclusion fails. -/
 theorem fund_equilibrium_without_feasible_share_NEGATIVE :
-    ¬ ∀ Q M : ℝ, 0 < M →
-      (Q / M * M = Q ∧ (1 - Q / M) * M = M - Q ∧ 0 ≤ M - Q ∧ Q / M ≤ 1) := by
+    ¬ ∀ (y r δb K0 Q M ρ E : ℝ) (δ : ℕ → ℝ) (cap v x w : Unit → ℝ),
+      0 < y → 0 ≤ K0 → (∀ t, δ t ≤ δb) → δb / y ≤ r → 0 < M → 0 < ρ → (∀ h, 0 < w h) →
+      (∀ z, feasible cap E z → value v z ≤ value v x) →
+      (∀ t, K0 ≤ ObsolescenceReserve.Kown y r δ K0 t) ∧
+      (Q / M * M = Q ∧ (1 - Q / M) * M = M - Q ∧ 0 ≤ M - Q ∧ Q / M ≤ 1) ∧
+      (∀ h z, feasible cap E z → w h * ρ * value v z ≤ w h * ρ * value v x) ∧
+      (∀ (α R : ℝ), α ≤ 1 → 0 ≤ R → ShockIncidence.shortfall (α * R) R = 0) := by
   intro h
-  have hshare : (16 : ℝ) / 8 ≤ 1 := (h 16 8 (by norm_num)).2.2.2
+  have hopt : ∀ z : Unit → ℝ, feasible (fun _ : Unit => (1 : ℝ)) 1 z →
+      value (fun _ : Unit => (2 : ℝ)) z ≤
+        value (fun _ : Unit => (2 : ℝ)) (fun _ : Unit => (1 : ℝ)) := by
+    intro z hz
+    unfold value
+    simp only [Fintype.univ_unit, Finset.sum_singleton]
+    have hz1 : z () ≤ 1 := (hz.1 ()).2
+    linarith
+  have hshare : (16 : ℝ) / 8 ≤ 1 :=
+    (h 2 (1 / 2) 1 10 16 8 (1 / 2) 1 (fun _ => 1) (fun _ => 1) (fun _ => 2) (fun _ => 1)
+      (fun _ => 1) (by norm_num) (by norm_num) (fun _ => le_rfl) (by norm_num) (by norm_num)
+      (by norm_num) (fun _ => one_pos) hopt).2.1.2.2.2
   norm_num at hshare
 
 #print axioms EnergyFundEquilibrium.energy_fund_witness

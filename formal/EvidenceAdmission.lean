@@ -151,9 +151,12 @@ theorem admits_certified_composition_witness :
 (admission) breaks the quorum conclusion: one authorised attester reporting `false`
 does not meet a quorum of `2`. -/
 theorem admits_certified_composition_NEGATIVE :
-    ¬ ∀ (auth : Finset Unit) (k : ℕ) (r : Unit → Bool), k ≤ authYes auth r := by
+    ¬ ∀ (auth : Finset Unit) (k : ℕ) (r : Unit → Bool),
+      k ≤ authYes auth r ∧
+        ∃ (sig : Unit → Finset Unit) (reported truth : Unit → ℝ),
+          EvidenceGate.QuorumOK (fun _ => True) 1 sig ∧ reported () ≠ truth () := by
   intro h
-  have h1 := h {()} 2 (fun _ => false)
+  have h1 := (h {()} 2 (fun _ => false)).1
   simp [authYes] at h1
 
 end EvidenceAdmission

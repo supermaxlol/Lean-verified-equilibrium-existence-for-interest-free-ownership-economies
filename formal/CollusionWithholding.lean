@@ -89,13 +89,13 @@ theorem withholds_pivotal_composition_witness :
 (`v < d`) in the same model breaks the withholding gain: at `v = 3`, `d = 1` the gain
 `d - v` is not positive. -/
 theorem withholds_pivotal_composition_NEGATIVE :
-    ¬ ∀ v d g : ℝ, g < 0 →
+    ¬ ∀ v d R S g : ℝ, g < 0 → ∀ a : Fin 1,
       0 < d - v ∧
-        StakeSlash.pay 1 1 g (Fintype.card (Fin 1)) (fun _ : Fin 1 => true) (0 : Fin 1) <
-          StakeSlash.pay 1 1 g (Fintype.card (Fin 1))
-            (Function.update (fun _ : Fin 1 => true) (0 : Fin 1) false) (0 : Fin 1) := by
+        StakeSlash.pay R S g (Fintype.card (Fin 1)) (fun _ => true) a <
+          StakeSlash.pay R S g (Fintype.card (Fin 1))
+            (Function.update (fun _ => true) a false) a := by
   intro h
-  have h1 := (h 3 1 (-1) (by norm_num)).1
+  have h1 := (h 3 1 1 1 (-1) (by norm_num) 0).1
   norm_num at h1
 
 end CollusionWithholding

@@ -119,10 +119,16 @@ theorem slack_bottleneck_composition_witness :
 `H' = 10`, `Eg = 4`, `e = 2`, `C = 3`, `N = 5`, `Dm = 6`, `Q 10 … = 2 ≠ 1 = Q 1 …`,
 while `hH` still holds. -/
 theorem slack_bottleneck_composition_NEGATIVE :
-    ¬ ∀ H H' Eg e C N Dm : ℝ, H ≤ H' →
-      EnergyAllocation.Q H' Eg e C N Dm = EnergyAllocation.Q H Eg e C N Dm := by
+    ¬ ∀ a x : Fin 2 → ℝ, (∀ i, 0 < a i) → ∀ (k : Fin 2) (v : ℝ),
+      out a x < x k / a k → x k ≤ v → ∀ H H' Eg e C N Dm : ℝ, H ≤ H' →
+      out a (Function.update x k v) = out a x ∧
+        EnergyAllocation.Q H' Eg e C N Dm = EnergyAllocation.Q H Eg e C N Dm := by
   intro h
-  have h1 := h 1 10 4 2 3 5 6 (by norm_num)
+  have hslack : out ![1, 1] ![1, 10]
+      < (![1, 10] : Fin 2 → ℝ) 1 / (![1, 1] : Fin 2 → ℝ) 1 :=
+    lt_of_le_of_lt (out_le ![1, 1] ![1, 10] 0) (by norm_num)
+  have h1 := (h ![1, 1] ![1, 10] (fun i => by fin_cases i <;> norm_num) 1 20 hslack
+    (by norm_num) 1 10 4 2 3 5 6 (by norm_num)).2
   norm_num [EnergyAllocation.Q] at h1
 
 end IntermediateBottlenecks

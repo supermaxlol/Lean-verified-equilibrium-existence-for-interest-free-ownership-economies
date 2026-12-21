@@ -724,11 +724,24 @@ hypothesis `hs1 : c.stake ≤ 1` dropped (`hs0` and `hb` retained).
 At stake `2` the headline's `0 ≤ 1 - c.stake` leg fails. Same
 controller form, one hypothesis removed; no label change. -/
 theorem alignment_threshold_negative_without_hs1 :
-    ¬ ∀ (c : Controller (Fin 1)) (t : ℕ), 0 ≤ c.stake → 0 ≤ c.benefit t →
-      (0 ≤ 1 - c.stake ∧ 0 ≤ c.benefit t) := by
+    ¬ ∀ (c : Controller (Fin 1)) (t : ℕ) (dV : ℝ), 0 ≤ c.stake → 0 ≤ c.benefit t →
+      (0 < extractionGain c dV t ↔ c.stake * (-dV) < c.benefit t) ∧
+      (dV < 0 → (0 < extractionGain c dV t ↔
+        c.stake < c.benefit t / (-dV))) ∧
+      (dV < 0 → (c.benefit t ≤ c.stake * (-dV) ↔
+        c.benefit t / (-dV) ≤ c.stake)) ∧
+      (c.benefit t = 0 → 0 < c.stake →
+        (0 < extractionGain c dV t ↔ 0 < dV)) ∧
+      (c.stake = 0 → (0 < extractionGain c dV t ↔ 0 < c.benefit t)) ∧
+      (c.stake * (-dV) < c.benefit t → ∀ V : ℝ,
+        0 < extractionGain c dV t ∧
+        (1 - c.stake) * (V + dV) - (1 - c.stake) * V
+          = -((1 - c.stake) * (-dV))) ∧
+      (0 ≤ 1 - c.stake ∧ 0 ≤ c.benefit t) ∧
+      (dV ≤ 0 → 0 ≤ c.stake * (-dV)) := by
   intro h
-  have h1 := (h { holder := 0, stake := 2, benefit := fun _ => 1, feeRate := 0 } 0
-    (show (0 : ℝ) ≤ 2 by norm_num) (show (0 : ℝ) ≤ 1 by norm_num)).1
+  have h1 := (h { holder := 0, stake := 2, benefit := fun _ => 1, feeRate := 0 } 0 0
+    (show (0 : ℝ) ≤ 2 by norm_num) (show (0 : ℝ) ≤ 1 by norm_num)).2.2.2.2.2.2.1.1
   change (0 : ℝ) ≤ 1 - 2 at h1
   norm_num at h1
 

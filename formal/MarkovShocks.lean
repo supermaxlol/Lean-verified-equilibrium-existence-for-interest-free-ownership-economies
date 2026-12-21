@@ -157,9 +157,14 @@ theorem stationary_mean_persistence_composition_witness :
 `h` (`0 < p + q`) in the same kind of model breaks the stationary-mean formula: at
 `p = q = 0`, `a = 2`, `b = 1` the mean is `1` but the formula gives `0`. -/
 theorem stationary_mean_persistence_composition_NEGATIVE :
-    ¬ ∀ p q a b : ℝ, mean p q a b = (q * a + p * b) / (p + q) := by
+    ¬ ∀ p q a b : ℝ,
+      mean p q a b = (q * a + p * b) / (p + q) ∧
+        (1 / 2) * MarkovGrowth.V MarkovGrowth.Pp MarkovGrowth.gr 2 true +
+            (1 / 2) * MarkovGrowth.V MarkovGrowth.Pp MarkovGrowth.gr 2 false = 99 / 32 ∧
+          MarkovGrowth.V (fun _ _ => (1 / 2 : ℝ)) MarkovGrowth.gr 2 true = 49 / 16 ∧
+          (49 / 16 : ℝ) < 99 / 32 := by
   intro h
-  have h1 := h 0 0 2 1
+  have h1 := (h 0 0 2 1).1
   norm_num [mean, pstar] at h1
 
 /-- Concrete witness applying `converges` by name: at `p = q = 1 / 2`

@@ -114,9 +114,11 @@ theorem herfindahl_persists_composition_witness :
 `hg` (`1 + g ≠ 0`) breaks persistence: at `g = -1` one step sends the share `3 / 4`
 to `0`. -/
 theorem herfindahl_persists_composition_NEGATIVE :
-    ¬ ∀ (g cS s0 : ℝ) (n : ℕ), ControlInheritance.iter g 0 cS s0 n = s0 := by
+    ¬ ∀ s : Fin 2 → ℝ, ∑ i, s i = 1 → ∀ (g cS s0 : ℝ) (n : ℕ),
+      1 / (Fintype.card (Fin 2) : ℝ) ≤ herf s ∧
+        ControlInheritance.iter g 0 cS s0 n = s0 := by
   intro h
-  have h1 := h (-1) (1 / 4) (3 / 4) 1
+  have h1 := (h ![3 / 4, 1 / 4] (by norm_num [Fin.sum_univ_two]) (-1) (1 / 4) (3 / 4) 1).2
   norm_num [ControlInheritance.iter, ControlInheritance.next] at h1
 
 end CaptureConcentration

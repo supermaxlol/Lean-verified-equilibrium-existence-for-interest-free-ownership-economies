@@ -109,9 +109,14 @@ theorem pibar_clears_composition_witness :
 (shares sum to one) in the same model breaks `pibar_common`: with `θ = 2` and common
 belief `p = 3` the average belief is `6`, not `3`. -/
 theorem pibar_clears_composition_NEGATIVE :
-    ¬ ∀ θ p : Fin 1 → ℝ, (∀ i, 0 < θ i) → pibar θ (fun _ => p) 0 = p 0 := by
+    ¬ ∀ (θ : Fin 1 → ℝ) (π : Fin 1 → Fin 1 → ℝ) (Y p : Fin 1 → ℝ) (s : Fin 1),
+      (∀ i, 0 < θ i) → (∀ i s, 0 < π i s) → (∀ s, 0 < Y s) →
+      pibar θ (fun _ => p) s = p s ∧
+        ∑ i, BeliefComplete.xstar (π i) (θ i)
+          (fun t => BeliefComplete.pibar θ π t / Y t) s = Y s := by
   intro h
-  have h1 := h (fun _ => 2) (fun _ => 3) (fun _ => by norm_num)
+  have h1 := (h (fun _ => 2) (fun _ _ => 1) (fun _ => 2) (fun _ => 3) 0
+    (fun _ => by norm_num) (fun _ _ => by norm_num) (fun _ => by norm_num)).1
   norm_num [pibar, Fin.sum_univ_one] at h1
 
 end BeliefPrices

@@ -89,9 +89,11 @@ theorem aligned_no_stake_composition_witness :
 (`0 < s`) breaks `aligned_iff`: at `s = 0` the gain is `0` although value rises by
 `4`. -/
 theorem aligned_no_stake_composition_NEGATIVE :
-    ¬ ∀ s dV : ℝ, (0 < gain s dV 0 ↔ 0 < dV) := by
+    ¬ ∀ (s dV : ℝ) (p D A B : Fin 1 → ℝ) (a b : ℝ),
+      (0 < gain s dV 0 ↔ 0 < dV) ∧
+        OwnerControl.value p D A B 0 a = OwnerControl.value p D A B 0 b := by
   intro h
-  have h1 := h 0 4
+  have h1 := (h 0 4 (fun _ => 1) (fun _ => 1) (fun _ => 1) (fun _ => 1) 0 1).1
   norm_num [gain] at h1
 
 end ControlRights

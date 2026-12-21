@@ -7,3 +7,6 @@
 'RiskWelfare.pooling_expected_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RiskWelfare.pooling_expected_composition_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RiskWelfare.pooling_gain_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskWelfare.pooling_expected_composition_NEGATIVE_dropping_hu' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -420,10 +420,15 @@ sold fraction `1 / 2`, but cash `1 / 2` instead of `2`: cash
 the cash-limited `1`, not the no-arbitrage price `2`. -/
 theorem issue_clears_at_pstar_NEGATIVE :
     ¬ ∀ e : EquityIssue, 0 < e.gi → 0 < e.lam → e.lam ≤ 1 →
-      issuePrice e = NoArbitrageIssue.pstar e.V0 e.gi e.lam := by
+      issuePrice e = NoArbitrageIssue.pstar e.V0 e.gi e.lam ∧
+      NoArbitrageIssue.unitValue e.V0 e.gi e.lam (issuePrice e)
+        = issuePrice e ∧
+      StrategicIssuance.buyerGain e.V0 e.gi e.lam (issuePrice e) = 0 ∧
+      (e.lam = 1 → issuePrice e = e.V0 ∧
+        NoArbitrageIssue.pstar e.V0 e.gi 1 = e.V0) := by
   intro h
-  have h1 := h ⟨3, 1, 1 / 2, 1 / 2⟩ (show (0 : ℝ) < 1 by norm_num)
-    (show (0 : ℝ) < 1 / 2 by norm_num) (show (1 / 2 : ℝ) ≤ 1 by norm_num)
+  have h1 := (h ⟨3, 1, 1 / 2, 1 / 2⟩ (show (0 : ℝ) < 1 by norm_num)
+    (show (0 : ℝ) < 1 / 2 by norm_num) (show (1 / 2 : ℝ) ≤ 1 by norm_num)).1
   change CashLimitedIssue.cashPrice 3 1 (1 / 2) (1 / 2)
     = NoArbitrageIssue.pstar 3 1 (1 / 2) at h1
   unfold CashLimitedIssue.cashPrice NoArbitrageIssue.pstar at h1

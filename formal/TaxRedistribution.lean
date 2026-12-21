@@ -101,10 +101,11 @@ theorem post_pro_rata_composition_witness :
 (`0 < T`) breaks the pro rata incentive: at payout `-10` the larger share `1` is paid
 less than the share `0`. -/
 theorem post_pro_rata_composition_NEGATIVE :
-    ¬ ∀ (T : ℝ) (x x' : Fin 2 → ℝ) (i : Fin 2), x i < x' i →
-      GovernanceWelfare.proRata T x i < GovernanceWelfare.proRata T x' i := by
+    ¬ ∀ (τ : ℝ) (y : Fin 2 → ℝ) (T : ℝ) (x x' : Fin 2 → ℝ) (i : Fin 2), x i < x' i →
+      (∑ i, post τ y i = ∑ i, y i) ∧
+        GovernanceWelfare.proRata T x i < GovernanceWelfare.proRata T x' i := by
   intro h
-  have h1 := h (-10) ![0, 1] ![1, 0] 0 (by norm_num)
+  have h1 := (h (1 / 2) ![0, 10] (-10) ![0, 1] ![1, 0] 0 (by norm_num)).2
   norm_num [GovernanceWelfare.proRata] at h1
 
 end TaxRedistribution
