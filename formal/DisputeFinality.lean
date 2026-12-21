@@ -226,9 +226,15 @@ theorem paid_final_audit_composition_witness :
   have h3 : Reach (fun _ => True) (fun _ => False) (fun _ => True)
       { init with recog := {1}, fin := {1}, paid := {1} } :=
     Reach.step h2 (Step.pay _ 1 (by simp) (by simp [init]))
-  exact ⟨h3, by simp, DisputeAudit.Reachable.refl,
-    paid_final_audit_composition h3 (by simp) 5 (fun _ => 5)
-      DisputeAudit.Reachable.refl⟩
+  exact ⟨h3, by simp,
+    DisputeAudit.Reachable.refl (attests := fun _ : Fin 1 => True)
+      (upholds := fun _ : Fin 1 => False),
+    paid_final_audit_composition (n := 1)
+      (attests := fun _ : Fin 1 => True)
+      (upholds' := fun _ : Fin 1 => False)
+      h3 (by simp) 5 (fun _ : Fin 1 => 5)
+      (DisputeAudit.Reachable.refl (attests := fun _ : Fin 1 => True)
+        (upholds := fun _ : Fin 1 => False))⟩
 
 /-- NEGATIVE for `paid_final_audit_composition`: dropping the named
 hypothesis `hs` (`Reach`) breaks the paid-final conclusion in the same record
@@ -241,7 +247,8 @@ theorem paid_final_audit_composition_NEGATIVE :
         (DisputeAudit.initial 5 (fun _ => 5)) ∧
       ¬ ((fun _ : ℕ => False) 1 ∧ 1 ∈ (⟨∅, ∅, ∅, {1}⟩ : St).fin ∧
         1 ∉ (⟨∅, ∅, ∅, {1}⟩ : St).rev) :=
-  ⟨DisputeAudit.Reachable.refl, by simp⟩
+  ⟨DisputeAudit.Reachable.refl (attests := fun _ : Fin 1 => True)
+      (upholds := fun _ : Fin 1 => False), by simp⟩
 
 end DisputeFinality
 

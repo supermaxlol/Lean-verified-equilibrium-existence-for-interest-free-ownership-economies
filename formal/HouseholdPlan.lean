@@ -563,6 +563,7 @@ theorem wage_earner_optimal_NEGATIVE_dropping_hβR :
         (Real.log (2 / (1 + 1)) + 1 * Real.log (1 / (1 + 1))) =
       (3 / 2) * Real.log (1 / 2 : ℝ) := by
     norm_num [Finset.sum_range_succ]
+    ring
   rw [ealt, ecand] at h
   linarith
 

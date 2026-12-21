@@ -23,6 +23,8 @@ converges to it from every start in a band, it is the only fixed point there, an
 * `crra_loop_vote`: with CRRA period utility and the continuation value `v*`, the weighted median
   of the households' ideal retention rates is undefeated by majority, and no household gains by
   misreporting its ideal rate.
+* `crra_loop_vote_witness`: non-vacuity. `crra_loop_vote` applied by name at `γ = 1 / 2`,
+  `β = 1 / 4`, `R = 1`, one shock, one household and weight `1`.
 * `negative_weight_NEGATIVE` (NEGATIVE): without non-negative weights, the majority clause
   in `crra_loop_vote` can fail for every ideal-rate profile.
 
@@ -167,8 +169,74 @@ theorem negative_weight_NEGATIVE :
     simp at hle
   norm_num at hval
 
+
+/-- Non-vacuity witness. Apply `crra_loop_vote` by name at `γ = 1 / 2`,
+`β = 1 / 4`, `R = 1`, one shock and one household, probabilities and
+productivity equal to `1`, payouts and next wealth identically `1`, and
+household weight `1`. All hypotheses of `crra_loop_vote` hold. This is the
+same explicit model as `negative_weight_NEGATIVE`, with the dropped
+non-negative-weights hypothesis restored. -/
+theorem crra_loop_vote_witness :
+    CRRAValueIteration.Hyp (1 / 2) (1 / 4) 1 (fun _ : Unit => (1 : ℝ))
+        (fun _ : Unit => (1 : ℝ)) ∧
+      (∀ k s : Unit, 0 ≤ (fun _ _ : Unit => (1 : ℝ)) k s) ∧
+      (0 : ℝ) ≤ 1 / 4 ∧
+      (∀ k s : Unit, ∀ l ∈ Icc (0 : ℝ) 1,
+        (fun _ _ : Unit => (1 : ℝ)) k s + l * (fun _ _ : Unit => (0 : ℝ)) k s ∈
+          Ioi (0 : ℝ)) ∧
+      (∀ k s : Unit, ∀ l ∈ Icc (0 : ℝ) 1,
+        (fun _ _ : Unit => (1 : ℝ)) k s + l * (fun _ _ : Unit => (0 : ℝ)) k s ∈
+          Ioi (0 : ℝ)) ∧
+      (∀ k : Unit, 0 ≤ (fun _ : Unit => (1 : ℝ)) k) ∧
+      let u := hom (1 / 2) 1
+        let v := hom (1 / 2) (Astar (1 / 2)
+          (kap (1 / 2) (1 / 4) 1 (fun _ : Unit => (1 : ℝ)) (fun _ : Unit => (1 : ℝ))))
+        ∃ tk : Unit → ℝ, (∀ k, tk k ∈ Icc (0 : ℝ) 1) ∧
+          (∀ i, ∀ r ∈ Icc (0 : ℝ) 1,
+            BellmanConcave.rateVal ((fun _ _ : Unit => (1 : ℝ)) i) u v (1 / 4)
+                ((fun _ _ : Unit => (1 : ℝ)) i) ((fun _ _ : Unit => (0 : ℝ)) i)
+                ((fun _ _ : Unit => (1 : ℝ)) i) ((fun _ _ : Unit => (0 : ℝ)) i)
+                (RetentionVote.rmed (fun _ : Unit => (1 : ℝ))
+                  (Function.update tk i r)) ≤
+              BellmanConcave.rateVal ((fun _ _ : Unit => (1 : ℝ)) i) u v (1 / 4)
+                ((fun _ _ : Unit => (1 : ℝ)) i) ((fun _ _ : Unit => (0 : ℝ)) i)
+                ((fun _ _ : Unit => (1 : ℝ)) i) ((fun _ _ : Unit => (0 : ℝ)) i)
+                (RetentionVote.rmed (fun _ : Unit => (1 : ℝ)) tk)) ∧
+          ∀ x ∈ Icc (0 : ℝ) 1, ∑ k, (fun _ : Unit => (1 : ℝ)) k ≤
+            2 * ∑ k ∈ Finset.univ.filter (fun k =>
+              BellmanConcave.rateVal ((fun _ _ : Unit => (1 : ℝ)) k) u v (1 / 4)
+                  ((fun _ _ : Unit => (1 : ℝ)) k) ((fun _ _ : Unit => (0 : ℝ)) k)
+                  ((fun _ _ : Unit => (1 : ℝ)) k) ((fun _ _ : Unit => (0 : ℝ)) k) x ≤
+                BellmanConcave.rateVal ((fun _ _ : Unit => (1 : ℝ)) k) u v (1 / 4)
+                  ((fun _ _ : Unit => (1 : ℝ)) k) ((fun _ _ : Unit => (0 : ℝ)) k)
+                  ((fun _ _ : Unit => (1 : ℝ)) k) ((fun _ _ : Unit => (0 : ℝ)) k)
+                  (RetentionVote.rmed (fun _ : Unit => (1 : ℝ)) tk)),
+              (fun _ : Unit => (1 : ℝ)) k := by
+  have hkap : kap (1 / 2) (1 / 4) 1 (fun _ : Unit => (1 : ℝ))
+      (fun _ : Unit => (1 : ℝ)) = 1 / 4 := by
+    norm_num [kap]
+  have H : CRRAValueIteration.Hyp (1 / 2) (1 / 4) 1 (fun _ : Unit => (1 : ℝ))
+      (fun _ : Unit => (1 : ℝ)) :=
+    ⟨by norm_num, by norm_num, by norm_num, by norm_num, fun _ => by norm_num,
+      by simp, fun _ => one_pos, by rw [hkap]; norm_num⟩
+  have hπ : ∀ k s : Unit, 0 ≤ (fun _ _ : Unit => (1 : ℝ)) k s :=
+    fun k s => by norm_num
+  have hpu : ∀ k s : Unit, ∀ l ∈ Icc (0 : ℝ) 1,
+      (fun _ _ : Unit => (1 : ℝ)) k s + l * (fun _ _ : Unit => (0 : ℝ)) k s ∈
+        Ioi (0 : ℝ) :=
+    fun k s l _ => by simp
+  have hpW : ∀ k s : Unit, ∀ l ∈ Icc (0 : ℝ) 1,
+      (fun _ _ : Unit => (1 : ℝ)) k s + l * (fun _ _ : Unit => (0 : ℝ)) k s ∈
+        Ioi (0 : ℝ) :=
+    fun k s l _ => by simp
+  have hw : ∀ k : Unit, 0 ≤ (fun _ : Unit => (1 : ℝ)) k :=
+    fun k => by norm_num
+  exact ⟨H, hπ, by norm_num, hpu, hpW, hw,
+    crra_loop_vote (Sx := Unit) (ι := Unit) H hπ (by norm_num) hpu hpW hw⟩
+
 end RetentionLoopCRRA
 
+#print axioms RetentionLoopCRRA.crra_loop_vote_witness
 #print axioms RetentionLoopCRRA.negative_weight_NEGATIVE
 #print axioms RetentionLoopCRRA.value_concave_continuous
 #print axioms RetentionLoopCRRA.crra_loop_vote

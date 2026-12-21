@@ -158,7 +158,7 @@ theorem closed_loop_NEGATIVE :
   have h0 := congrFun h 0
   rw [pathK_succ] at h0
   simp only [pathK, issue, saveStep, kappa, Fin.sum_univ_two, Fintype.card_fin,
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons] at h0
+    Matrix.cons_val_zero, Matrix.cons_val_one] at h0
   norm_num at h0
 
 end ClosedLoop

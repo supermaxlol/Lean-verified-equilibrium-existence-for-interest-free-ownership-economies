@@ -27,6 +27,12 @@ state. It faces state prices `ψ s > 0`, so asset `j` costs `∑ ψ s d j s`.
 * `portfolio_continuous`: with non-redundant assets the optimal portfolios themselves converge.
 * `payoff_without_probability_NEGATIVE` (NEGATIVE): without positive state probabilities,
   optimal payoffs need not converge. Every affordable payoff is then optimal.
+* `payoff_continuous_witness`: `payoff_continuous` applied by name with one state and
+  one asset, `π = ψ = 1`, log utility, asset payoff `1`, endowment `3` and the constant
+  optimal portfolio `3` at constant state prices `1`.
+* `payoff_continuous_NEGATIVE_dropping_hπ` (NEGATIVE): the same model with `π = 0`,
+  dropping the named hypothesis `hπ` (positive state probabilities); alternating
+  optimal payoffs `1` and `2` do not converge to the optimal payoff `3`.
 
 **What this closes.** Stage 380 proved the optimum exists and is unique at each price, and left
 continuity in the state prices OPEN. That is the second of the three ingredients that Stages
@@ -427,8 +433,101 @@ theorem payoff_without_probability_NEGATIVE :
     have hval := congrFun huniq ()
     norm_num at hval
 
+/-- Witness: `payoff_continuous` by name with one state and one asset. The state
+probability and state price are `1`, utility is log (`γ = 1`), the asset pays `1` and
+the endowment portfolio is `3`. The portfolio `3` is optimal at the constant state
+prices, and the constant sequence of optimal payoffs converges to its payoff. -/
+theorem payoff_continuous_witness :
+    Opt (fun _ : Unit => (1 : ℝ)) Real.log (fun _ _ : Unit => (1 : ℝ))
+        (fun _ : Unit => (3 : ℝ)) (fun _ : Unit => (1 : ℝ)) (fun _ : Unit => (3 : ℝ)) ∧
+      (∀ _n : ℕ, Opt (fun _ : Unit => (1 : ℝ)) Real.log (fun _ _ : Unit => (1 : ℝ))
+        (fun _ : Unit => (3 : ℝ)) (fun _ : Unit => (1 : ℝ)) (fun _ : Unit => (3 : ℝ))) ∧
+      Tendsto (fun _n : ℕ => fun s : Unit => pay (fun _ _ : Unit => (1 : ℝ))
+          (fun _ : Unit => (3 : ℝ)) s) atTop
+        (𝓝 fun s : Unit => pay (fun _ _ : Unit => (1 : ℝ)) (fun _ : Unit => (3 : ℝ)) s) := by
+  have hu : ∀ c, 0 < c → HasDerivAt Real.log (c ^ (-(1 : ℝ))) c := fun c hc => by
+    rw [Real.rpow_neg_one]
+    exact Real.hasDerivAt_log hc.ne'
+  have he : ∀ s : Unit, 0 < pay (fun _ _ : Unit => (1 : ℝ)) (fun _ : Unit => (3 : ℝ)) s :=
+    fun s => by simp [pay]
+  have hopt : Opt (fun _ : Unit => (1 : ℝ)) Real.log (fun _ _ : Unit => (1 : ℝ))
+      (fun _ : Unit => (3 : ℝ)) (fun _ : Unit => (1 : ℝ)) (fun _ : Unit => (3 : ℝ)) := by
+    unfold Opt
+    refine ⟨by simp [cost, qp], fun s => by simp [pay], ?_⟩
+    intro θ' hcost hpos
+    have hle : θ' () ≤ 3 := by simpa [cost, qp] using hcost
+    have hp : 0 < θ' () := by simpa [pay] using hpos ()
+    have hlog := Real.log_le_log hp hle
+    simpa [EU, pay] using hlog
+  exact ⟨hopt, fun _ => hopt,
+    payoff_continuous (fun _ : Unit => (1 : ℝ)) (fun _ => one_pos) 1 one_pos Real.log hu
+      (fun _ _ : Unit => (1 : ℝ)) (fun _ : Unit => (3 : ℝ)) he
+      (ψ := fun _ : Unit => (1 : ℝ)) (ψn := fun _ _ : Unit => (1 : ℝ))
+      (θ := fun _ : Unit => (3 : ℝ)) (θn := fun _ _ : Unit => (3 : ℝ))
+      (fun _ => one_pos) (fun _ _ => one_pos) tendsto_const_nhds hopt (fun _ => hopt)⟩
+
+/-- NEGATIVE. Drop the named hypothesis `hπ` in `payoff_continuous`, in the same
+one-state, one-asset model as `payoff_continuous_witness` but with state probability
+`0`. Every other hypothesis holds. Every affordable positive payoff is optimal, so
+the alternating optimal payoffs `1` and `2` do not converge to the optimal payoff
+`3`. -/
+theorem payoff_continuous_NEGATIVE_dropping_hπ :
+    ¬ (∀ s : Unit, 0 < (fun _ : Unit => (0 : ℝ)) s) ∧
+      (∀ c, 0 < c → HasDerivAt Real.log (c ^ (-(1 : ℝ))) c) ∧
+      (∀ s : Unit, 0 < pay (fun _ _ : Unit => (1 : ℝ)) (fun _ : Unit => (3 : ℝ)) s) ∧
+      (∀ s : Unit, 0 < (fun _ : Unit => (1 : ℝ)) s) ∧
+      (∀ (n : ℕ) (s : Unit), 0 < (fun (_ : ℕ) (_ : Unit) => (1 : ℝ)) n s) ∧
+      Tendsto (fun (_ : ℕ) (_ : Unit) => (1 : ℝ)) atTop
+        (𝓝 fun _ : Unit => (1 : ℝ)) ∧
+      Opt (fun _ : Unit => (0 : ℝ)) Real.log (fun _ _ : Unit => (1 : ℝ))
+        (fun _ : Unit => (3 : ℝ)) (fun _ : Unit => (1 : ℝ)) (fun _ : Unit => (3 : ℝ)) ∧
+      (∀ n : ℕ, Opt (fun _ : Unit => (0 : ℝ)) Real.log (fun _ _ : Unit => (1 : ℝ))
+        (fun _ : Unit => (3 : ℝ)) (fun _ : Unit => (1 : ℝ))
+        (fun _ : Unit => if Even n then (1 : ℝ) else 2)) ∧
+      ¬ Tendsto (fun n : ℕ => fun s : Unit => pay (fun _ _ : Unit => (1 : ℝ))
+          (fun _ : Unit => if Even n then (1 : ℝ) else 2) s) atTop
+        (𝓝 fun s : Unit => pay (fun _ _ : Unit => (1 : ℝ)) (fun _ : Unit => (3 : ℝ)) s) := by
+  have hopt : ∀ θ : Unit → ℝ, θ () ≤ 3 → 0 < θ () →
+      Opt (fun _ : Unit => (0 : ℝ)) Real.log (fun _ _ : Unit => (1 : ℝ))
+        (fun _ : Unit => (3 : ℝ)) (fun _ : Unit => (1 : ℝ)) θ := by
+    intro θ hle hpos
+    unfold Opt
+    refine ⟨?_, fun s => ?_, fun θ' _ _ => ?_⟩
+    · simpa [cost, qp] using hle
+    · simpa [pay] using hpos
+    · simp [EU]
+  refine ⟨by simp, fun c hc => ?_, fun s => by simp [pay], fun s => one_pos,
+    fun n s => one_pos, tendsto_const_nhds, hopt _ (by norm_num) (by norm_num),
+    fun n => hopt _ ?_ ?_, ?_⟩
+  · rw [Real.rpow_neg_one]
+    exact Real.hasDerivAt_log hc.ne'
+  · by_cases hn : Even n <;> simp only [hn, ↓reduceIte] <;> norm_num
+  · by_cases hn : Even n <;> simp [hn]
+  · intro hlim
+    have hcomp := hlim.comp
+      (tendsto_atTop_mono (fun n : ℕ => by omega : ∀ n : ℕ, n ≤ 2 * n + 1)
+        tendsto_id)
+    have heq : (fun n => fun s => pay (fun _ _ : Unit => (1 : ℝ))
+        (fun _ => if Even (2 * n + 1) then (1 : ℝ) else 2) s) =
+        fun _ => fun _ : Unit => (2 : ℝ) := by
+      funext n
+      funext s
+      have hn : ¬ Even (2 * n + 1) := Nat.not_even_iff_odd.mpr ⟨n, rfl⟩
+      simp [pay, hn]
+    have hlimθ : (fun s => pay (fun _ _ : Unit => (1 : ℝ))
+        (fun _ : Unit => (3 : ℝ)) s) = fun _ : Unit => (3 : ℝ) := by
+      funext s
+      simp [pay]
+    simp only [Function.comp_def] at hcomp
+    rw [heq, hlimθ] at hcomp
+    have huniq := tendsto_nhds_unique hcomp tendsto_const_nhds
+    have hval := congrFun huniq ()
+    norm_num at hval
+
 end CRRADemandContinuity
 
+#print axioms CRRADemandContinuity.payoff_continuous_witness
+#print axioms CRRADemandContinuity.payoff_continuous_NEGATIVE_dropping_hπ
 #print axioms CRRADemandContinuity.payoff_without_probability_NEGATIVE
 #print axioms CRRADemandContinuity.opt_exists
 #print axioms CRRADemandContinuity.upper_bound

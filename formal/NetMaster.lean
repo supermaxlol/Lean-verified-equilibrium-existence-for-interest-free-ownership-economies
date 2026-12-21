@@ -214,7 +214,8 @@ theorem nmpath_exists_unique_hd1_drop_NEGATIVE :
     (∀ _p : MSt (Fin 1) (Fin 1), ∀ _ξ _s : Fin 1, (0 : ℝ) ≤ 1 / 2) ∧
     (∀ _p : MSt (Fin 1) (Fin 1), ∀ _ξ _s : Fin 1, (1 / 2 : ℝ) ≤ 1) ∧
     (∀ _j : Fin 1, (0 : ℝ) ≤ 1 / 2) ∧ (∀ _j : Fin 1, (1 / 2 : ℝ) < 1) ∧
-    MOk ((fun _ => (1 : ℝ)), fun _ _ => (1 : ℝ), (1 : ℝ), fun _ => (8 : ℝ)) ∧
+    MOk (((fun _ : Fin 1 => (1 : ℝ)), (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)), (1 : ℝ),
+      (fun _ : Fin 1 => (8 : ℝ))) : MSt (Fin 1) (Fin 1)) ∧
     ¬ (∀ _s _j : Fin 1, (2 : ℝ) ≤ 1) ∧
     ¬ ∃ Pa : ℕ → MSt (Fin 1) (Fin 1),
       (Pa 0 = ((fun _ => (1 : ℝ)), fun _ _ => (1 : ℝ), (1 : ℝ), fun _ => (8 : ℝ)) ∧
@@ -247,8 +248,8 @@ theorem nmpath_exists_unique_hd1_drop_NEGATIVE :
     hm 0 ⟨0, Finset.mem_univ 0⟩
   have hnext : (Pa (0 + 1)).2.1 0 0 = HA 0 ⟨0, Finset.mem_univ 0⟩ := by
     rw [hH]
-    show ext Finset.univ (HA 0) 0 = HA 0 ⟨0, Finset.mem_univ 0⟩
-    unfold ext
+    show EndogenousMenu.ext Finset.univ (HA 0) 0 = HA 0 ⟨0, Finset.mem_univ 0⟩
+    unfold EndogenousMenu.ext
     exact dif_pos (Finset.mem_univ 0)
   have hhold : (Pa 0).2.1 0 0 = 1 := by rw [hstep.1]
   rw [hhold] at hm0

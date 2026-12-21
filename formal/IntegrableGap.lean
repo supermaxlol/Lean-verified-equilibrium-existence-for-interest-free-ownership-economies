@@ -234,11 +234,11 @@ the concrete model (`hT`, `herg`, `hGpos`, `hFm`, `hFi`, `hE`, `hx0`,
 headline is applied by name: almost surely `x n 1 / x n 0` tends to `0`. -/
 theorem shares_ergodic_int_witness :
     ∀ᵐ ω ∂(Measure.dirac ()),
-      Tendsto (fun n => xs ![1 / 2, 1 / 2]
-          (fun t => (fun _ => ![2, 1]) (id^[t] ω))
-          ((fun _ _ _ => ![0, 0]) ω) n 1
-          / xs ![1 / 2, 1 / 2] (fun t => (fun _ => ![2, 1]) (id^[t] ω))
-              ((fun _ _ _ => ![0, 0]) ω) n 0) atTop (𝓝 0) := by
+      Tendsto (fun n => xs (![1 / 2, 1 / 2] : Fin 2 → ℝ)
+          (fun t => (fun _ : Unit => (![2, 1] : Fin 2 → ℝ)) (id^[t] ω))
+          ((fun (_ : Unit) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) ω) n 1
+          / xs (![1 / 2, 1 / 2] : Fin 2 → ℝ) (fun t => (fun _ : Unit => (![2, 1] : Fin 2 → ℝ)) (id^[t] ω))
+              ((fun (_ : Unit) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) ω) n 0) atTop (𝓝 0) := by
   have herg : Ergodic id (Measure.dirac ()) := by
     refine ⟨MeasurePreserving.id _, ?_⟩
     constructor
@@ -255,8 +255,8 @@ theorem shares_ergodic_int_witness :
         exact hs)
   have hlog : 0 < Real.log 2 := Real.log_pos (by norm_num)
   exact shares_ergodic_int (Ω := Unit) (μ := Measure.dirac ()) (T := id)
-    (G := fun _ => ![2, 1]) (E := fun _ _ _ => ![0, 0]) (x0 := ![1 / 2, 1 / 2])
-    (h := 0) (k := 1)
+    (H := Fin 2) (G := (fun _ : Unit => (![2, 1] : Fin 2 → ℝ))) (E := (fun (_ : Unit) (_ : ℕ) (_ : Fin 2) => (0 : ℝ))) (x0 := (![1 / 2, 1 / 2] : Fin 2 → ℝ))
+    (h := (0 : Fin 2)) (k := (1 : Fin 2))
     (MeasurePreserving.id _) herg
     (fun _ j => by fin_cases j <;> norm_num)
     (by simpa using (measurable_const (c := -Real.log 2)))
@@ -266,8 +266,8 @@ theorem shares_ergodic_int_witness :
     (fun j => by fin_cases j <;> norm_num)
     (fun _ _ => by simp)
     (by
-      have hint : (∫ ω, (Real.log ((fun _ => ![2, 1]) ω 1)
-          - Real.log ((fun _ => ![2, 1]) ω 0)) ∂(Measure.dirac ()))
+      have hint : (∫ ω, (Real.log ((fun _ : Unit => (![2, 1] : Fin 2 → ℝ)) ω 1)
+          - Real.log ((fun _ : Unit => (![2, 1] : Fin 2 → ℝ)) ω 0)) ∂(Measure.dirac ()))
           = -Real.log 2 := by simp [integral_dirac]
       rw [hint]; linarith)
 
@@ -281,22 +281,22 @@ to `0`. -/
 theorem shares_ergodic_int_hneg_drop_NEGATIVE :
     MeasurePreserving id (Measure.dirac ()) (Measure.dirac ()) ∧
       Ergodic id (Measure.dirac ()) ∧
-      (∀ ω j, 0 < (fun _ => ![1, 1]) ω j) ∧
-      Measurable (fun ω : Unit => Real.log ((fun _ => ![1, 1]) ω 1)
-        - Real.log ((fun _ => ![1, 1]) ω 0)) ∧
-      Integrable (fun ω : Unit => Real.log ((fun _ => ![1, 1]) ω 1)
-        - Real.log ((fun _ => ![1, 1]) ω 0)) (Measure.dirac ()) ∧
-      (∀ ω t j, 0 ≤ (fun _ _ _ => ![0, 0]) ω t j) ∧
-      (∀ j, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) j) ∧
-      (∀ ω t, (fun _ _ _ => ![0, 0]) ω t 1 = 0) ∧
-      ¬ (∫ ω, (Real.log ((fun _ => ![1, 1]) ω 1)
-          - Real.log ((fun _ => ![1, 1]) ω 0)) ∂(Measure.dirac ()) < 0) ∧
+      (∀ (ω : Unit) (j : Fin 2), 0 < (fun _ : Unit => (![1, 1] : Fin 2 → ℝ)) ω j) ∧
+      Measurable (fun ω : Unit => Real.log ((fun _ : Unit => (![1, 1] : Fin 2 → ℝ)) ω 1)
+        - Real.log ((fun _ : Unit => (![1, 1] : Fin 2 → ℝ)) ω 0)) ∧
+      Integrable (fun ω : Unit => Real.log ((fun _ : Unit => (![1, 1] : Fin 2 → ℝ)) ω 1)
+        - Real.log ((fun _ : Unit => (![1, 1] : Fin 2 → ℝ)) ω 0)) (Measure.dirac ()) ∧
+      (∀ (ω : Unit) (t : ℕ) (j : Fin 2), 0 ≤ (fun (_ : Unit) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) ω t j) ∧
+      (∀ j : Fin 2, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) j) ∧
+      (∀ (ω : Unit) (t : ℕ), (fun (_ : Unit) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) ω t 1 = (0 : ℝ)) ∧
+      ¬ (∫ ω, (Real.log ((fun _ : Unit => (![1, 1] : Fin 2 → ℝ)) ω 1)
+          - Real.log ((fun _ : Unit => (![1, 1] : Fin 2 → ℝ)) ω 0)) ∂(Measure.dirac ()) < 0) ∧
       ¬ ∀ᵐ ω ∂(Measure.dirac ()),
-          Tendsto (fun n => xs ![1 / 2, 1 / 2]
-              (fun t => (fun _ => ![1, 1]) (id^[t] ω))
-              ((fun _ _ _ => ![0, 0]) ω) n 1
-              / xs ![1 / 2, 1 / 2] (fun t => (fun _ => ![1, 1]) (id^[t] ω))
-                  ((fun _ _ _ => ![0, 0]) ω) n 0) atTop (𝓝 0) := by
+          Tendsto (fun n => xs (![1 / 2, 1 / 2] : Fin 2 → ℝ)
+              (fun t => (fun _ : Unit => (![1, 1] : Fin 2 → ℝ)) (id^[t] ω))
+              ((fun (_ : Unit) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) ω) n 1
+              / xs (![1 / 2, 1 / 2] : Fin 2 → ℝ) (fun t => (fun _ : Unit => (![1, 1] : Fin 2 → ℝ)) (id^[t] ω))
+                  ((fun (_ : Unit) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) ω) n 0) atTop (𝓝 0) := by
   have herg : Ergodic id (Measure.dirac ()) := by
     refine ⟨MeasurePreserving.id _, ?_⟩
     constructor
@@ -311,15 +311,18 @@ theorem shares_ergodic_int_hneg_drop_NEGATIVE :
         have hx : x = () := Subsingleton.elim _ _
         subst hx
         exact hs)
-  have hxs : ∀ n, xs ![1 / 2, 1 / 2] (fun _ => ![1, 1]) (fun _ => ![0, 0]) n
+  have hxs : ∀ (n : ℕ) (ω : Unit), xs (![1 / 2, 1 / 2] : Fin 2 → ℝ)
+        (fun t => (fun _ : Unit => (![1, 1] : Fin 2 → ℝ)) (id^[t] ω))
+        ((fun (_ : Unit) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) ω) n
       = ![1 / 2, 1 / 2] := by
-    intro n
+    intro n ω
     induction n with
     | zero => rfl
     | succ n ih =>
         show ShareDynamics.next
-            (xs ![1 / 2, 1 / 2] (fun _ => ![1, 1]) (fun _ => ![0, 0]) n)
-            ![1, 1] ![0, 0] = ![1 / 2, 1 / 2]
+            (xs (![1 / 2, 1 / 2] : Fin 2 → ℝ) (fun t => (fun _ : Unit => (![1, 1] : Fin 2 → ℝ)) (id^[t] ω))
+              ((fun (_ : Unit) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) ω) n)
+            ![1, 1] (fun _ : Fin 2 => (0 : ℝ)) = ![1 / 2, 1 / 2]
         rw [ih]
         funext h
         fin_cases h <;>
@@ -337,10 +340,11 @@ theorem shares_ergodic_int_hneg_drop_NEGATIVE :
   obtain ⟨ω, hω⟩ := hlim.exists
   obtain ⟨n, hn⟩ :=
     (hω.eventually_lt_const (show (0 : ℝ) < 1 / 2 by norm_num)).exists
-  have hn' : xs ![1 / 2, 1 / 2] (fun _ => ![1, 1]) (fun _ => ![0, 0]) n 1
-      / xs ![1 / 2, 1 / 2] (fun _ => ![1, 1]) (fun _ => ![0, 0]) n 0 < 1 / 2 :=
-    hn
-  rw [hxs n] at hn'
+  have hn' : xs (![1 / 2, 1 / 2] : Fin 2 → ℝ) (fun t => (fun _ : Unit => (![1, 1] : Fin 2 → ℝ)) (id^[t] ω))
+      ((fun (_ : Unit) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) ω) n 1
+      / xs (![1 / 2, 1 / 2] : Fin 2 → ℝ) (fun t => (fun _ : Unit => (![1, 1] : Fin 2 → ℝ)) (id^[t] ω))
+          ((fun (_ : Unit) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) ω) n 0 < 1 / 2 := hn
+  rw [hxs n ω] at hn'
   norm_num at hn'
 
 end Shares

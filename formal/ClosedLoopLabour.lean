@@ -119,7 +119,7 @@ goods-resources component of the headline conclusion. -/
 theorem closed_loop_labour_witness :
     let K := kstar_d (1 / 2 : ℝ) 1 (1 / 2) 0
     let R := rgross (1 / 2 : ℝ) 1 0 K
-    let y : Fin 2 → ℝ := fun i => (1 / 2 : ℝ) * wage (1 / 2) 1 K
+    let y : Fin 2 → ℝ := fun _i => (1 / 2 : ℝ) * wage (1 / 2) 1 K
     ∑ i, ((if i = 0 then (R - 1) * K else 0) + y i) =
       1 * K ^ (1 / 2 : ℝ) - 0 * K :=
   (closed_loop_labour (I := Fin 2) (1 / 2) 1 0 1 0 (fun _ : Fin 2 => (1 / 2 : ℝ))
@@ -140,7 +140,7 @@ replacement by the positive wage, so the full headline conclusion fails. -/
 theorem closed_loop_labour_NEGATIVE :
     ¬ (let K := kstar_d (1 / 2 : ℝ) 1 (1 / 2) 0
        let R := rgross (1 / 2 : ℝ) 1 0 K
-       let y : Fin 2 → ℝ := fun i => (1 : ℝ) * wage (1 / 2) 1 K
+       let y : Fin 2 → ℝ := fun _i => (1 : ℝ) * wage (1 / 2) 1 K
        ∑ i, ((if i = 0 then (R - 1) * K else 0) + y i) =
          1 * K ^ (1 / 2 : ℝ) - 0 * K) := by
   intro h

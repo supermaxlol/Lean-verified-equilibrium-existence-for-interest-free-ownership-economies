@@ -162,6 +162,93 @@ theorem impatient_share_NEGATIVE :
   rw [hs]
   norm_num [output]
 
+/-- Witness (Stage 1109): `reproduction_equilibrium` applied by name.
+One type with mass `1`, non-labour income `0`, leisure weight `1` and
+saving fraction `1`; `A = 1`, `α = δ = β = 1 / 2`, `lam = 0`, so the
+patient saving share is `sstar (1 / 2) (1 / 2) (1 / 2) = 1 / 6`. The
+unique stationary state at that share is the reproduction, with
+positive consumption, ownership prices and `β (1 + (r - δ)) = 1`. -/
+theorem witness_reproduction_equilibrium :
+    (∃ K L w r γ : ℝ, ∃ ℓ x : Fin 1 → ℝ,
+      IsStationary (fun _ => (1 : ℝ)) (fun _ => (0 : ℝ)) (fun _ => (1 : ℝ))
+        (fun _ => (1 : ℝ)) 1 (1 / 2)
+        (LabourConverge.sstar (1 / 2) (1 / 2) (1 / 2)) (1 / 2) 0 K L w r γ ℓ x ∧
+      SelfReproduction.Productive (fun _ _ : Unit => acoef 1 (1 / 2) (1 / 2) K L) ∧
+      0 < (1 - LabourConverge.sstar (1 / 2 : ℝ) (1 / 2) (1 / 2)) *
+        output 1 (1 / 2) K L ∧
+      (∃ p : Unit → ℝ, (∀ j, 0 ≤ p j) ∧
+        ∀ j, p j = (1 + (r - 1 / 2)) *
+          SelfReproduction.vecMul p (fun _ _ => acoef 1 (1 / 2) (1 / 2) K L) j +
+          w * (fun _ => lcoef 1 (1 / 2) (1 / 2) K L) j) ∧
+      0 ≤ r - 1 / 2 ∧ (1 / 2 : ℝ) * (1 + (r - 1 / 2)) = 1 ∧
+      ∀ K' L' w' r' γ' : ℝ, ∀ ℓ' x' : Fin 1 → ℝ,
+        IsStationary (fun _ => (1 : ℝ)) (fun _ => (0 : ℝ)) (fun _ => (1 : ℝ))
+          (fun _ => (1 : ℝ)) 1 (1 / 2)
+          (LabourConverge.sstar (1 / 2) (1 / 2) (1 / 2)) (1 / 2) 0
+          K' L' w' r' γ' ℓ' x' →
+          K = K' ∧ L = L' ∧ w = w' ∧ r = r') ∧
+    LabourConverge.sstar (1 / 2 : ℝ) (1 / 2) (1 / 2) = 1 / 6 := by
+  have hHyp : Hyp (fun _ => (1 : ℝ)) (fun _ => (0 : ℝ)) (fun _ => (1 : ℝ))
+      1 (1 / 2) (0 : Fin 1) :=
+    ⟨fun _ => by show (0 : ℝ) ≤ 1; norm_num,
+      fun _ => by show (0 : ℝ) ≤ 0; norm_num,
+      fun _ => by show (0 : ℝ) < 1; norm_num,
+      by norm_num, by norm_num, by norm_num, rfl,
+      by show (0 : ℝ) < 1; norm_num⟩
+  exact ⟨reproduction_equilibrium (I := Fin 1) (μ := fun _ => (1 : ℝ))
+    (m := fun _ => (0 : ℝ)) (φ := fun _ => (1 : ℝ)) (κ := fun _ => (1 : ℝ))
+    (A := (1 : ℝ)) (α := (1 / 2 : ℝ)) (δ := (1 / 2 : ℝ)) (lam := (0 : ℝ))
+    (i0 := (0 : Fin 1)) (β := (1 / 2 : ℝ)) hHyp
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)
+    (fun _ => by show (0 : ℝ) < 1; norm_num), by
+    unfold LabourConverge.sstar; norm_num⟩
+
+/-- NEGATIVE (Stage 1109): dropping the single named hypothesis `hβ1`
+(`β < 1`) in the same model as `witness_reproduction_equilibrium`,
+with `β = 3 / 2` instead of `1 / 2` and every other parameter
+unchanged. Then `sstar (1 / 2) (3 / 2) (1 / 2) = 3 / 2`, so positive
+consumption `(1 - s*)` times output fails at any stationary state,
+and the conclusion of `reproduction_equilibrium` fails. -/
+theorem reproduction_equilibrium_NEGATIVE :
+    Hyp (fun _ => (1 : ℝ)) (fun _ => (0 : ℝ)) (fun _ => (1 : ℝ))
+        1 (1 / 2) (0 : Fin 1) ∧
+      ¬ (3 / 2 : ℝ) < 1 ∧
+      ¬ ∃ K L w r γ : ℝ, ∃ ℓ x : Fin 1 → ℝ,
+        IsStationary (fun _ => (1 : ℝ)) (fun _ => (0 : ℝ)) (fun _ => (1 : ℝ))
+          (fun _ => (1 : ℝ)) 1 (1 / 2)
+          (LabourConverge.sstar (1 / 2) (3 / 2) (1 / 2)) (1 / 2) 0 K L w r γ ℓ x ∧
+        SelfReproduction.Productive (fun _ _ : Unit => acoef 1 (1 / 2) (1 / 2) K L) ∧
+        0 < (1 - LabourConverge.sstar (1 / 2 : ℝ) (3 / 2) (1 / 2)) *
+          output 1 (1 / 2) K L ∧
+        (∃ p : Unit → ℝ, (∀ j, 0 ≤ p j) ∧
+          ∀ j, p j = (1 + (r - 1 / 2)) *
+            SelfReproduction.vecMul p (fun _ _ => acoef 1 (1 / 2) (1 / 2) K L) j +
+            w * (fun _ => lcoef 1 (1 / 2) (1 / 2) K L) j) ∧
+        0 ≤ r - 1 / 2 ∧ (3 / 2 : ℝ) * (1 + (r - 1 / 2)) = 1 ∧
+        ∀ K' L' w' r' γ' : ℝ, ∀ ℓ' x' : Fin 1 → ℝ,
+          IsStationary (fun _ => (1 : ℝ)) (fun _ => (0 : ℝ)) (fun _ => (1 : ℝ))
+            (fun _ => (1 : ℝ)) 1 (1 / 2)
+            (LabourConverge.sstar (1 / 2) (3 / 2) (1 / 2)) (1 / 2) 0
+            K' L' w' r' γ' ℓ' x' →
+            K = K' ∧ L = L' ∧ w = w' ∧ r = r' := by
+  have hHyp : Hyp (fun _ => (1 : ℝ)) (fun _ => (0 : ℝ)) (fun _ => (1 : ℝ))
+      1 (1 / 2) (0 : Fin 1) :=
+    ⟨fun _ => by show (0 : ℝ) ≤ 1; norm_num,
+      fun _ => by show (0 : ℝ) ≤ 0; norm_num,
+      fun _ => by show (0 : ℝ) < 1; norm_num,
+      by norm_num, by norm_num, by norm_num, rfl,
+      by show (0 : ℝ) < 1; norm_num⟩
+  refine ⟨hHyp, by norm_num, ?_⟩
+  rintro ⟨K, L, _w, _r, _γ, _ℓ, _x, S, -, hcons, -⟩
+  have hs : LabourConverge.sstar (1 / 2 : ℝ) (3 / 2) (1 / 2) = 3 / 2 := by
+    unfold LabourConverge.sstar
+    norm_num
+  rw [hs] at hcons
+  have hY : 0 < output 1 (1 / 2) K L :=
+    output_pos (A := (1 : ℝ)) (α := (1 / 2 : ℝ)) (by norm_num) S.K_pos S.L_pos
+  nlinarith [hcons, hY]
+
 end ReproductionEquilibrium
 
 #print axioms ReproductionEquilibrium.impatient_share_NEGATIVE
@@ -169,3 +256,5 @@ end ReproductionEquilibrium
 #print axioms ReproductionEquilibrium.holders_optimal
 #print axioms ReproductionEquilibrium.reproduction_path
 #print axioms ReproductionEquilibrium.reproduction_equilibrium
+#print axioms ReproductionEquilibrium.witness_reproduction_equilibrium
+#print axioms ReproductionEquilibrium.reproduction_equilibrium_NEGATIVE

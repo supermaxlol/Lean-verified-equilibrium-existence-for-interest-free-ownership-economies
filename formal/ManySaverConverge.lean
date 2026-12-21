@@ -117,7 +117,7 @@ theorem global_rate_witness :
     |path 1 0 ![5 / 8, 1 / 4] ![1, 0] (0 + 1) 0 - ![2 / 3, 1 / 3] 0| ≤
       rate 1 0 ![5 / 8, 1 / 4] (∑ j, ![5 / 8, 1 / 4] j * ![2 / 3, 1 / 3] j) ^ 0 *
         (1 / (cc (Fin 2) 1 0 / (1 + 1)) ^ 2 - 1) * ![2 / 3, 1 / 3] 0 := by
-  have hκ : ∀ i : Fin 2, 0 < ![5 / 8, 1 / 4] i := fun i => by
+  have hκ : ∀ i : Fin 2, (0 : ℝ) < (![5 / 8, 1 / 4] : Fin 2 → ℝ) i := fun i => by
     fin_cases i <;> norm_num
   have hs : Simplex ![2 / 3, 1 / 3] :=
     ⟨fun i => by fin_cases i <;> norm_num, by norm_num [Fin.sum_univ_two]⟩

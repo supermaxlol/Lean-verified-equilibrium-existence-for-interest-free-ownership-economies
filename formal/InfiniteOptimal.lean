@@ -580,7 +580,8 @@ theorem witness_plan_mem :
     ∀ t : ℕ, (fun t : ℕ => if t = 0 then (1 : ℝ) else 0) t ∈
       Set.Icc 0 exampleModel.M := by
   intro t
-  refine plan_mem exampleModel (k := (1 : ℝ)) ?_ ?_ t
+  refine plan_mem exampleModel (k := (1 : ℝ))
+    (p := fun t : ℕ => if t = 0 then (1 : ℝ) else 0) ?_ ?_ t
   · rw [exampleModel_M]
     exact ⟨zero_le_one, le_refl 1⟩
   · refine ⟨?_, fun s : ℕ => ⟨?_, ?_⟩⟩

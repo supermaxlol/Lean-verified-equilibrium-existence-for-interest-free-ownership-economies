@@ -260,7 +260,7 @@ theorem witness_796 :
                 (fun _ : Fin 1 => (1 : ℝ)) (0 : Fin 1) (2 : ℝ) i →
           min (seed witnessPlan796 witnessEconomy796 (fun _ : Fin 1 => (1 : ℝ)) (0 : Fin 1)
               (2 : ℝ) (1 / 2 : ℝ) (fun _ : Fin 1 => (1 : ℝ))
-              (fun _ : Fin 1 => (1 : ℝ))).2 (1 : ℝ) < 1)) :=
+              (fun _ : Fin 1 => (1 : ℝ))).2 (1 : ℝ) < 1) :=
   ⟨seq_floor (B := fun n : ℕ => 2 * (1 / 2 : ℝ) ^ n + 1) (c := (1 / 2 : ℝ)) (d := (1 : ℝ))
       (k := 2) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
       (fun n : ℕ => by

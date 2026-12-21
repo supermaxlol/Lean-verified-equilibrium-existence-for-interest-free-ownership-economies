@@ -28,6 +28,11 @@ probabilities `p j`. The saver keeps a fraction `s` of wealth each date.
   the price.
 * `precautionary_needs_gamma_NEGATIVE` (NEGATIVE): at `γ = 1 / 2`, risk lowers saving. The
   precautionary inequality for `γ > 1` fails.
+* `precautionary_witness`: `precautionary` applied by name at `γ = 2`, `β = 1 / 8`,
+  `R = 1`, two equally likely shocks `1` and `4`.
+* `precautionary_NEGATIVE_dropping_hγ` (NEGATIVE): the same model at `γ = 1 / 2`,
+  dropping the named hypothesis `hγ : 1 < γ`; risk lowers saving, so the precautionary
+  inequality fails.
 
 **What this closes.** Stage 1042 proved the risk result for log utility only. This stage gives
 the sign of the risk effect at every CRRA level.
@@ -249,8 +254,104 @@ theorem precautionary_needs_gamma_NEGATIVE :
   rw [hsq]
   norm_num
 
+/-- Witness: `precautionary` by name at `γ = 2`, `β = 1 / 8` and `R = 1`.
+The shock is `1` or `4`, each with probability `1 / 2`, so the sure mean is `5 / 2`.
+Both hypotheses hold (`κ = 5 / 64` under risk, `κ = 1 / 20` under the sure mean),
+and saving under risk is at least saving under the sure mean. -/
+theorem precautionary_witness :
+    CRRAValueIteration.Hyp 2 (1 / 8) 1 (fun _ : Fin 2 => (1 / 2 : ℝ)) ![1, 4] ∧
+      CRRAValueIteration.Hyp 2 (1 / 8) 1 (fun _ : Fin 2 => (1 / 2 : ℝ))
+        (sure (fun _ : Fin 2 => (1 / 2 : ℝ)) ![1, 4]) ∧
+      sstar 2 (1 / 8) 1 (fun _ : Fin 2 => (1 / 2 : ℝ))
+          (sure (fun _ : Fin 2 => (1 / 2 : ℝ)) ![1, 4]) ≤
+        sstar 2 (1 / 8) 1 (fun _ : Fin 2 => (1 / 2 : ℝ)) ![1, 4] := by
+  have hp1 : ∑ _j : Fin 2, (1 / 2 : ℝ) = 1 := by
+    norm_num [Fin.sum_univ_two]
+  have hmean : ∑ j : Fin 2, (1 / 2 : ℝ) * ![1, 4] j = 5 / 2 := by
+    norm_num [Fin.sum_univ_two]
+  have hkap : kap 2 (1 / 8) 1 (fun _ : Fin 2 => (1 / 2 : ℝ)) ![1, 4] = 5 / 64 := by
+    unfold kap
+    simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one]
+    rw [show (1 : ℝ) - 2 = -1 by norm_num]
+    simp only [Real.rpow_neg_one]
+    norm_num
+  have hkapsure : kap 2 (1 / 8) 1 (fun _ : Fin 2 => (1 / 2 : ℝ))
+      (sure (fun _ : Fin 2 => (1 / 2 : ℝ)) ![1, 4]) = 1 / 20 := by
+    rw [kap_sure hp1, hmean, show (1 : ℝ) - 2 = -1 by norm_num]
+    simp only [Real.rpow_neg_one]
+    norm_num
+  have H : CRRAValueIteration.Hyp 2 (1 / 8) 1
+      (fun _ : Fin 2 => (1 / 2 : ℝ)) ![1, 4] :=
+    ⟨by norm_num, by norm_num, by norm_num, by norm_num, fun _ => by norm_num, hp1,
+      fun j => by fin_cases j <;> norm_num, by rw [hkap]; norm_num⟩
+  have Hs : CRRAValueIteration.Hyp 2 (1 / 8) 1
+      (fun _ : Fin 2 => (1 / 2 : ℝ))
+      (sure (fun _ : Fin 2 => (1 / 2 : ℝ)) ![1, 4]) :=
+    ⟨by norm_num, by norm_num, by norm_num, by norm_num, fun _ => by norm_num, hp1,
+      fun j => by
+        show 0 < ∑ i : Fin 2, (1 / 2 : ℝ) * ![1, 4] i
+        rw [hmean]
+        norm_num,
+      by rw [hkapsure]; norm_num⟩
+  exact ⟨H, Hs, precautionary H Hs (by norm_num)⟩
+
+/-- NEGATIVE. Drop the named hypothesis `hγ : 1 < γ` in `precautionary`, in the same
+model as `precautionary_witness` (`β = 1 / 8`, `R = 1`, shocks `1` and `4` with
+probability `1 / 2` each) but at `γ = 1 / 2`. Both hypotheses hold, yet saving under
+risk is below saving under the sure mean. -/
+theorem precautionary_NEGATIVE_dropping_hγ :
+    CRRAValueIteration.Hyp (1 / 2) (1 / 8) 1 (fun _ : Fin 2 => (1 / 2 : ℝ)) ![1, 4] ∧
+      CRRAValueIteration.Hyp (1 / 2) (1 / 8) 1 (fun _ : Fin 2 => (1 / 2 : ℝ))
+        (sure (fun _ : Fin 2 => (1 / 2 : ℝ)) ![1, 4]) ∧
+      ¬ (1 : ℝ) < 1 / 2 ∧
+      ¬ sstar (1 / 2) (1 / 8) 1 (fun _ : Fin 2 => (1 / 2 : ℝ))
+          (sure (fun _ : Fin 2 => (1 / 2 : ℝ)) ![1, 4]) ≤
+        sstar (1 / 2) (1 / 8) 1 (fun _ : Fin 2 => (1 / 2 : ℝ)) ![1, 4] := by
+  have hp1 : ∑ _j : Fin 2, (1 / 2 : ℝ) = 1 := by
+    norm_num [Fin.sum_univ_two]
+  have hmean : ∑ j : Fin 2, (1 / 2 : ℝ) * ![1, 4] j = 5 / 2 := by
+    norm_num [Fin.sum_univ_two]
+  have hsqrt4 : (4 : ℝ) ^ ((1 : ℝ) / 2) = 2 := by
+    rw [← Real.sqrt_eq_rpow, show (4 : ℝ) = 2 ^ 2 by norm_num,
+      Real.sqrt_sq (by norm_num)]
+  have hkap : kap (1 / 2) (1 / 8) 1 (fun _ : Fin 2 => (1 / 2 : ℝ)) ![1, 4] = 3 / 16 := by
+    unfold kap
+    simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one]
+    norm_num [show (1 : ℝ) - 1 / 2 = 1 / 2 by norm_num, hsqrt4]
+  have hkapsure : kap (1 / 2) (1 / 8) 1 (fun _ : Fin 2 => (1 / 2 : ℝ))
+      (sure (fun _ : Fin 2 => (1 / 2 : ℝ)) ![1, 4]) =
+      (1 / 8) * (5 / 2 : ℝ) ^ ((1 : ℝ) / 2) := by
+    rw [kap_sure hp1, hmean]
+    norm_num [show (1 : ℝ) - 1 / 2 = 1 / 2 by norm_num]
+  have hsqrt : (5 / 2 : ℝ) ^ ((1 : ℝ) / 2) < 2 := by
+    rw [← Real.sqrt_eq_rpow, Real.sqrt_lt' (by norm_num)]
+    norm_num
+  have H : CRRAValueIteration.Hyp (1 / 2) (1 / 8) 1
+      (fun _ : Fin 2 => (1 / 2 : ℝ)) ![1, 4] :=
+    ⟨by norm_num, by norm_num, by norm_num, by norm_num, fun _ => by norm_num, hp1,
+      fun j => by fin_cases j <;> norm_num, by rw [hkap]; norm_num⟩
+  have Hs : CRRAValueIteration.Hyp (1 / 2) (1 / 8) 1
+      (fun _ : Fin 2 => (1 / 2 : ℝ))
+      (sure (fun _ : Fin 2 => (1 / 2 : ℝ)) ![1, 4]) :=
+    ⟨by norm_num, by norm_num, by norm_num, by norm_num, fun _ => by norm_num, hp1,
+      fun j => by
+        show 0 < ∑ i : Fin 2, (1 / 2 : ℝ) * ![1, 4] i
+        rw [hmean]
+        norm_num,
+      by rw [hkapsure]; linarith⟩
+  refine ⟨H, Hs, by norm_num, ?_⟩
+  rw [sstar_eq Hs, sstar_eq H, hkap, hkapsure,
+    show (1 : ℝ) / (1 / 2) = 2 by norm_num, Real.rpow_two, Real.rpow_two]
+  have hsq : ((1 / 8 : ℝ) * (5 / 2 : ℝ) ^ ((1 : ℝ) / 2)) ^ 2 = 5 / 128 := by
+    rw [mul_pow, ← Real.sqrt_eq_rpow, Real.sq_sqrt (by norm_num)]
+    norm_num
+  rw [hsq]
+  norm_num
+
 end CRRAPrecaution
 
+#print axioms CRRAPrecaution.precautionary_witness
+#print axioms CRRAPrecaution.precautionary_NEGATIVE_dropping_hγ
 #print axioms CRRAPrecaution.precautionary_needs_gamma_NEGATIVE
 #print axioms CRRAPrecaution.sstar_eq
 #print axioms CRRAPrecaution.sstar_strictMono

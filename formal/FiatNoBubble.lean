@@ -296,9 +296,8 @@ theorem witness_fiat_zero :
     (fun _ : Fin 1 => fun _ : ℕ => (1 : ℝ)) (M := 1) (by norm_num)
     (fun _i : Fin 1 => fun t : ℕ => pow_pos (by norm_num) t)
     (fun _i : Fin 1 => fun t : ℕ => by simp)
-    (fun _t : ℕ => by simp [Fin.sum_univ_one])
-    (fun _i : Fin 1 => by
-      simpa using (tendsto_const_nhds (x := (0 : ℝ)))) t
+    (fun _t : ℕ => by simp)
+    (fun _i : Fin 1 => by simp) t
 
 /-- NEGATIVE for `fiat_zero`, dropping the single named hypothesis `hT`
 (the household transversality condition): the same one-household model

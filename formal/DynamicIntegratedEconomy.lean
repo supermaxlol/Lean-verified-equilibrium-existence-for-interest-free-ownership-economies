@@ -917,15 +917,15 @@ theorem integrated_dynamic_path_witness :
     ∃ (st : ℕ → DynState Bool Unit Bool Unit)
       (z : ℕ → EqTuple Bool Unit Unit Bool Unit),
       (st 0).k = 0 ∧ (st 0).θ = ineffEconomy.θ₀ ∧
-      (∀ t, ∃ hStrong : ∀ i g, ∑ j, ineffEconomy.c₀ j g <
+      (∀ (t : ℕ), ∃ hStrong : ∀ (i : Bool) (g : Unit), ∑ j, ineffEconomy.c₀ j g <
           ineffEconomy.ω i (ineffEconomy.d₀, g),
         IsIntegratedEq (withState ineffEconomy hStrong (st t)) (z t)) ∧
-      (∀ t i, (st (t + 1)).k i =
+      (∀ (t : ℕ) (i : Bool), (st (t + 1)).k i =
         storeCarry false true () (1 / 2) ((z t).2.1 i)) ∧
-      (∀ t i j, (st (t + 1)).θ i j
+      (∀ (t : ℕ) (i : Bool) (j : Unit), (st (t + 1)).θ i j
         = (1 - 1 / 2) * (st t).θ i j +
           (1 / 2) * θEnd (st t).θ (z t).2.2.1 (z t).2.2.2.2 i j) := by
-  have hss : ∀ t, SQC ((fun _ => ineffEconomy) t) := by
+  have hss : ∀ (t : ℕ), SQC ((fun _ : ℕ => ineffEconomy) t) := by
     intro _t i x x' h s hs0 _hs1
     have hlin : ineffEconomy.U i ((1 - s) • x + s • x')
         = (1 - s) * ineffEconomy.U i x + s * ineffEconomy.U i x' := by
@@ -943,7 +943,7 @@ theorem integrated_dynamic_path_witness :
     have hpos : (0 : ℝ) < s * (ineffEconomy.U i x' - ineffEconomy.U i x) :=
       mul_pos hs0 (sub_pos.2 h)
     linarith
-  have hStrong : ∀ t i g, ∑ j, ineffEconomy.c₀ j g <
+  have hStrong : ∀ (t : ℕ) (i : Bool) (g : Unit), ∑ j, ineffEconomy.c₀ j g <
       ineffEconomy.ω i (ineffEconomy.d₀, g) := by
     intro _t i _g
     cases i with
@@ -953,7 +953,7 @@ theorem integrated_dynamic_path_witness :
       0 ≤ storeCarry false true () (1 / 2) x s :=
     fun x hx s => storeCarry_nonneg false true () (by norm_num) x hx s
   obtain ⟨st, z, h0k, h0θ, heq, hcarry, hθ⟩ :=
-    integrated_dynamic_path (fun _ => ineffEconomy) hss hStrong
+    integrated_dynamic_path (fun _ : ℕ => ineffEconomy) hss hStrong
       (storeCarry false true () (1 / 2)) hΛ (1 / 2) (by norm_num) (by norm_num)
   exact ⟨st, z, h0k, h0θ, fun t => ⟨hStrong t, heq t⟩, hcarry, hθ⟩
 

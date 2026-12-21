@@ -1,6 +1,6 @@
 # Stage 1105: InstitutionalFinance (end-to-end institutional-finance theorem)
 
-File: [`formal/InstitutionalFinance.lean`](../../formal/InstitutionalFinance.lean) (6 audited declarations; imports `EventsToStates`, `ContractsToProduction`, `DynamicSettlement`, `EndToEnd`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/InstitutionalFinance.lean`](../../formal/InstitutionalFinance.lean) (6 audited declarations; imports `EventsToStates`, `ContractsToProduction`, `DynamicSettlement`, `EndToEnd`). Not compiled in this backfill round; no CI verdict in evidence. Label **PARTIAL** aligned to the formal header; no mismatch, no upgrade. Witness and NEGATIVE already present, so no formal change in this round.
 
 Status: **PARTIAL**. Settlement financing assumes validity, equilibrium and the investment identity. Stage 1121 defines bids from investment. It does not derive independent settlement.
 

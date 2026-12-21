@@ -341,15 +341,15 @@ and `hgap` are checked in the proof), and the headline is applied by
 name: almost surely `x n 1 / x n 0` tends to `0`. -/
 theorem shares_nonergodic_witness :
     ∀ᵐ ω ∂(Measure.dirac ()),
-      Tendsto (fun n => xs ![1 / 2, 1 / 2]
-          (fun t => (fun _ => ![2, 1]) (id^[t] ω))
-          ((fun _ _ _ => ![0, 0]) ω) n 1
-          / xs ![1 / 2, 1 / 2] (fun t => (fun _ => ![2, 1]) (id^[t] ω))
-              ((fun _ _ _ => ![0, 0]) ω) n 0) atTop (𝓝 0) := by
+      Tendsto (fun n => xs (![1 / 2, 1 / 2] : Fin 2 → ℝ)
+          (fun t => (fun _ : Unit => (![2, 1] : Fin 2 → ℝ)) (id^[t] ω))
+          ((fun (_ : Unit) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) ω) n 1
+          / xs (![1 / 2, 1 / 2] : Fin 2 → ℝ) (fun t => (fun _ : Unit => (![2, 1] : Fin 2 → ℝ)) (id^[t] ω))
+              ((fun (_ : Unit) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) ω) n 0) atTop (𝓝 0) := by
   have hlog : 0 < Real.log 2 := Real.log_pos (by norm_num)
   refine shares_nonergodic (Ω := Unit) (μ := Measure.dirac ()) (T := id)
-    (G := fun _ => ![2, 1]) (E := fun _ _ _ => ![0, 0])
-    (x0 := ![1 / 2, 1 / 2]) (h := 0) (k := 1) (gmin := 1) (Gmax := 2)
+    (H := Fin 2) (G := (fun _ : Unit => (![2, 1] : Fin 2 → ℝ))) (E := (fun (_ : Unit) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)))
+    (x0 := (![1 / 2, 1 / 2] : Fin 2 → ℝ)) (h := (0 : Fin 2)) (k := (1 : Fin 2)) (gmin := (1 : ℝ)) (Gmax := (2 : ℝ))
     (MeasurePreserving.id _) (fun _ => measurable_const) (by norm_num)
     (fun _ h => by fin_cases h <;> norm_num)
     (fun _ _ h => by fin_cases h <;> norm_num)
@@ -358,8 +358,8 @@ theorem shares_nonergodic_witness :
   intro A hA _ hApos
   have htoReal : 0 < (Measure.dirac () A).toReal :=
     ENNReal.toReal_pos hApos.ne' (measure_ne_top _ _)
-  calc ∫ ω in A, (Real.log ((fun _ => ![2, 1]) ω 1)
-        - Real.log ((fun _ => ![2, 1]) ω 0)) ∂(Measure.dirac ())
+  calc ∫ ω in A, (Real.log ((fun _ : Unit => (![2, 1] : Fin 2 → ℝ)) ω 1)
+        - Real.log ((fun _ : Unit => (![2, 1] : Fin 2 → ℝ)) ω 0)) ∂(Measure.dirac ())
       = ∫ _ω in A, (-Real.log 2) ∂(Measure.dirac ()) :=
         setIntegral_congr_fun hA (fun ω _ => by simp)
     _ = (Measure.dirac () A).toReal * (-Real.log 2) := by
@@ -375,32 +375,35 @@ negative. The conclusion fails: the shares never move, so
 `x n 1 / x n 0 = 1` for every `n`, which does not tend to `0`. -/
 theorem shares_nonergodic_hgap_drop_NEGATIVE :
     MeasurePreserving id (Measure.dirac ()) (Measure.dirac ()) ∧
-      (∀ h, Measurable fun ω : Unit => (fun _ => ![1, 1]) ω h) ∧
+      (∀ h : Fin 2, Measurable fun ω : Unit => (fun _ : Unit => (![1, 1] : Fin 2 → ℝ)) ω h) ∧
       0 < (1 : ℝ) ∧
-      (∀ ω h, (1 : ℝ) ≤ (fun _ => ![1, 1]) ω h
-        ∧ (fun _ => ![1, 1]) ω h ≤ 2) ∧
-      (∀ ω t h, 0 ≤ (fun _ _ _ => ![0, 0]) ω t h) ∧
-      (∀ h, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) h) ∧
-      (∀ ω t, (fun _ _ _ => ![0, 0]) ω t 1 = 0) ∧
+      (∀ (ω : Unit) (h : Fin 2), (1 : ℝ) ≤ (fun _ : Unit => (![1, 1] : Fin 2 → ℝ)) ω h
+        ∧ (fun _ : Unit => (![1, 1] : Fin 2 → ℝ)) ω h ≤ 2) ∧
+      (∀ (ω : Unit) (t : ℕ) (h : Fin 2), 0 ≤ (fun (_ : Unit) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) ω t h) ∧
+      (∀ h : Fin 2, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) h) ∧
+      (∀ (ω : Unit) (t : ℕ), (fun (_ : Unit) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) ω t 1 = (0 : ℝ)) ∧
       ¬ (∀ A : Set Unit, MeasurableSet A
           → id ⁻¹' A =ᵐ[Measure.dirac ()] A → 0 < Measure.dirac () A
-          → ∫ ω in A, (Real.log ((fun _ => ![1, 1]) ω 1)
-              - Real.log ((fun _ => ![1, 1]) ω 0)) ∂(Measure.dirac ()) < 0) ∧
+          → ∫ ω in A, (Real.log ((fun _ : Unit => (![1, 1] : Fin 2 → ℝ)) ω 1)
+              - Real.log ((fun _ : Unit => (![1, 1] : Fin 2 → ℝ)) ω 0)) ∂(Measure.dirac ()) < 0) ∧
       ¬ ∀ᵐ ω ∂(Measure.dirac ()),
-          Tendsto (fun n => xs ![1 / 2, 1 / 2]
-              (fun t => (fun _ => ![1, 1]) (id^[t] ω))
-              ((fun _ _ _ => ![0, 0]) ω) n 1
-              / xs ![1 / 2, 1 / 2] (fun t => (fun _ => ![1, 1]) (id^[t] ω))
-                  ((fun _ _ _ => ![0, 0]) ω) n 0) atTop (𝓝 0) := by
-  have hxs : ∀ n, xs ![1 / 2, 1 / 2] (fun _ => ![1, 1]) (fun _ => ![0, 0]) n
+          Tendsto (fun n => xs (![1 / 2, 1 / 2] : Fin 2 → ℝ)
+              (fun t => (fun _ : Unit => (![1, 1] : Fin 2 → ℝ)) (id^[t] ω))
+              ((fun (_ : Unit) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) ω) n 1
+              / xs (![1 / 2, 1 / 2] : Fin 2 → ℝ) (fun t => (fun _ : Unit => (![1, 1] : Fin 2 → ℝ)) (id^[t] ω))
+                  ((fun (_ : Unit) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) ω) n 0) atTop (𝓝 0) := by
+  have hxs : ∀ (n : ℕ) (ω : Unit), xs (![1 / 2, 1 / 2] : Fin 2 → ℝ)
+        (fun t => (fun _ : Unit => (![1, 1] : Fin 2 → ℝ)) (id^[t] ω))
+        ((fun (_ : Unit) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) ω) n
       = ![1 / 2, 1 / 2] := by
-    intro n
+    intro n ω
     induction n with
     | zero => rfl
     | succ n ih =>
         show ShareDynamics.next
-            (xs ![1 / 2, 1 / 2] (fun _ => ![1, 1]) (fun _ => ![0, 0]) n)
-            ![1, 1] ![0, 0] = ![1 / 2, 1 / 2]
+            (xs (![1 / 2, 1 / 2] : Fin 2 → ℝ) (fun t => (fun _ : Unit => (![1, 1] : Fin 2 → ℝ)) (id^[t] ω))
+              ((fun (_ : Unit) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) ω) n)
+            ![1, 1] (fun _ : Fin 2 => (0 : ℝ)) = ![1 / 2, 1 / 2]
         rw [ih]
         funext h
         fin_cases h <;>
@@ -417,10 +420,11 @@ theorem shares_nonergodic_hgap_drop_NEGATIVE :
     obtain ⟨ω, hω⟩ := hlim.exists
     obtain ⟨n, hn⟩ :=
       (hω.eventually_lt_const (show (0 : ℝ) < 1 / 2 by norm_num)).exists
-    have hn' : xs ![1 / 2, 1 / 2] (fun _ => ![1, 1]) (fun _ => ![0, 0]) n 1
-        / xs ![1 / 2, 1 / 2] (fun _ => ![1, 1]) (fun _ => ![0, 0]) n 0
-        < 1 / 2 := hn
-    rw [hxs n] at hn'
+    have hn' : xs (![1 / 2, 1 / 2] : Fin 2 → ℝ) (fun t => (fun _ : Unit => (![1, 1] : Fin 2 → ℝ)) (id^[t] ω))
+        ((fun (_ : Unit) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) ω) n 1
+        / xs (![1 / 2, 1 / 2] : Fin 2 → ℝ) (fun t => (fun _ : Unit => (![1, 1] : Fin 2 → ℝ)) (id^[t] ω))
+            ((fun (_ : Unit) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) ω) n 0 < 1 / 2 := hn
+    rw [hxs n ω] at hn'
     norm_num at hn'
 
 end Shares

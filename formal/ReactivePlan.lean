@@ -299,27 +299,38 @@ theorem scale_val_hG_drop_NEGATIVE :
   have hVal : Val (-1 : ℝ) (1 : ℝ) (fun (_ : Fin 1) (v : Fin 1 → ℝ) => v 0 + 1) (fun (_ : Fin 1) (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
       (fun (_ : Fin 1) (_ : ℝ) (_ : Fin 1 → ℝ) (_ : Fin 1) => (0 : Fin 1)) (fun (_ : ℕ) (_ : Fin 1) (_ : ℝ) => ((1 / 2 : ℝ), fun _ : Fin 1 => (1 : ℝ))) 1 0 1 =
       -8 / 3 := by
-    show U (-1) ((1 / 2) * 1) + 1 * U (-1) ((fun _ v => v 0 + 1) 0
-      (fun s => Uinv (-1) (Val (-1 : ℝ) (1 : ℝ) (fun (_ : Fin 1) (v : Fin 1 → ℝ) => v 0 + 1) (fun _ _ _ => 1)
-        (fun _ _ _ _ => 0) (fun (_ : ℕ) (_ : Fin 1) (_ : ℝ) => ((1 / 2 : ℝ), fun _ : Fin 1 => (1 : ℝ))) 0
-        ((fun _ _ _ _ => (0 : Fin 1)) 0 (1 / 2) (fun _ => 1) s)
-        (nextW (fun _ _ _ => 1) (fun (_ : ℕ) (_ : Fin 1) (_ : ℝ) => ((1 / 2 : ℝ), fun _ : Fin 1 => (1 : ℝ)))
+    show U (-1) ((1 / 2) * 1) + 1 * U (-1)
+        ((fun (_ : Fin 1) (v : Fin 1 → ℝ) => v 0 + 1) 0
+      (fun s : Fin 1 => Uinv (-1) (Val (-1 : ℝ) (1 : ℝ)
+        (fun (_ : Fin 1) (v : Fin 1 → ℝ) => v 0 + 1)
+        (fun (_ : Fin 1) (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+        (fun (_ : Fin 1) (_ : ℝ) (_ : Fin 1 → ℝ) (_ : Fin 1) => (0 : Fin 1))
+        (fun (_ : ℕ) (_ : Fin 1) (_ : ℝ) => ((1 / 2 : ℝ), fun _ : Fin 1 => (1 : ℝ))) 0
+        ((fun (_ : Fin 1) (_ : ℝ) (_ : Fin 1 → ℝ) (_ : Fin 1) => (0 : Fin 1)) 0 (1 / 2)
+          (fun _ : Fin 1 => (1 : ℝ)) s)
+        (nextW (fun (_ : Fin 1) (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+          (fun (_ : ℕ) (_ : Fin 1) (_ : ℝ) => ((1 / 2 : ℝ), fun _ : Fin 1 => (1 : ℝ)))
           0 0 1 s)))) = -8 / 3
-    simp only [nextW, pay, Fin.sum_univ_one, one_mul, mul_one]
+    simp only [Val, nextW, pay, Fin.sum_univ_one, one_mul, mul_one]
     rw [show (1 - (1 / 2 : ℝ)) = 1 / 2 by norm_num, hU12, hUinv,
       show (1 / 2 : ℝ) + 1 = 3 / 2 by norm_num, hU32]
     norm_num
   have hValS : Val (-1 : ℝ) (1 : ℝ) (fun (_ : Fin 1) (v : Fin 1 → ℝ) => v 0 + 1) (fun (_ : Fin 1) (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
       (fun (_ : Fin 1) (_ : ℝ) (_ : Fin 1 → ℝ) (_ : Fin 1) => (0 : Fin 1)) (scale (fun (_ : ℕ) (_ : Fin 1) (_ : ℝ) => ((1 / 2 : ℝ), fun _ : Fin 1 => (1 : ℝ))) (2 : ℝ))
       1 0 (2 * 1) = -3 / 2 := by
-    show U (-1) ((1 / 2) * (2 * 1)) + 1 * U (-1) ((fun _ v => v 0 + 1) 0
-      (fun s => Uinv (-1) (Val (-1 : ℝ) (1 : ℝ) (fun (_ : Fin 1) (v : Fin 1 → ℝ) => v 0 + 1) (fun _ _ _ => 1)
-        (fun _ _ _ _ => 0) (scale (fun (_ : ℕ) (_ : Fin 1) (_ : ℝ) => ((1 / 2 : ℝ), fun _ : Fin 1 => (1 : ℝ))) (2 : ℝ)) 0
-        ((fun _ _ _ _ => (0 : Fin 1)) 0 (1 / 2) (fun _ => 1) s)
-        (nextW (fun _ _ _ => 1)
+    show U (-1) ((1 / 2) * (2 * 1)) + 1 * U (-1)
+        ((fun (_ : Fin 1) (v : Fin 1 → ℝ) => v 0 + 1) 0
+      (fun s : Fin 1 => Uinv (-1) (Val (-1 : ℝ) (1 : ℝ)
+        (fun (_ : Fin 1) (v : Fin 1 → ℝ) => v 0 + 1)
+        (fun (_ : Fin 1) (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+        (fun (_ : Fin 1) (_ : ℝ) (_ : Fin 1 → ℝ) (_ : Fin 1) => (0 : Fin 1))
+        (scale (fun (_ : ℕ) (_ : Fin 1) (_ : ℝ) => ((1 / 2 : ℝ), fun _ : Fin 1 => (1 : ℝ))) (2 : ℝ)) 0
+        ((fun (_ : Fin 1) (_ : ℝ) (_ : Fin 1 → ℝ) (_ : Fin 1) => (0 : Fin 1)) 0 (1 / 2)
+          (fun _ : Fin 1 => (1 : ℝ)) s)
+        (nextW (fun (_ : Fin 1) (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
           (scale (fun (_ : ℕ) (_ : Fin 1) (_ : ℝ) => ((1 / 2 : ℝ), fun _ : Fin 1 => (1 : ℝ))) (2 : ℝ)) 0 0 (2 * 1) s)))) =
       -3 / 2
-    simp only [nextW, scale, pay, Fin.sum_univ_one, one_mul, mul_one]
+    simp only [Val, nextW, scale, pay, Fin.sum_univ_one, one_mul, mul_one]
     rw [show (1 - (1 / 2 : ℝ)) * (2 * 1) = 1 by norm_num,
       show (1 / 2 : ℝ) * (2 * 1) = 1 by norm_num, hU1, hUinv1,
       show (1 : ℝ) + 1 = 2 by norm_num, hU2]

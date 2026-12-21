@@ -257,7 +257,7 @@ theorem witness_grant_transfer_zero_iff :
         1 / (Fintype.card (Fin 2) : ℝ) :=
   grant_transfer_zero_iff 1 (1 / 2) 2 (fun i : Fin 2 => if i = 0 then (1 : ℝ) else 0)
     (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-    ⟨fun i => by split_ifs with hi; norm_num; norm_num, by simp [Fin.sum_univ_two]⟩ 0
+    ⟨fun i => by by_cases hi : i = 0 <;> simp [hi], by simp⟩ 0
 
 /-- NEGATIVE: same model, dropping the named hypothesis `hl1` (`lam < 1`) of
 `grant_transfer_zero_iff`. With every new unit sold (`lam = 1`) there is no
@@ -275,7 +275,7 @@ theorem grant_transfer_zero_iff_NEGATIVE_dropping_hl1 :
       (fun j : Fin 2 => 1 * 1 * 2 * (fun i : Fin 2 => if i = 0 then (1 : ℝ) else 0) j) 0 = 0 := by
     rw [grant_transfer 1 1 2 (fun i : Fin 2 => if i = 0 then (1 : ℝ) else 0) (by norm_num)
       (by norm_num)
-      ⟨fun i => by split_ifs with hi; norm_num; norm_num, by simp [Fin.sum_univ_two]⟩ 0]
+      ⟨fun i => by by_cases hi : i = 0 <;> simp [hi], by simp⟩ 0]
     norm_num
   have hx0 := hiff.1 ht
   norm_num at hx0

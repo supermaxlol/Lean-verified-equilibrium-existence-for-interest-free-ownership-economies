@@ -186,9 +186,9 @@ the named hypothesis `hmono` is dropped, and no foreseen
 profile exists. -/
 theorem least_foreseen_hmono_drop_NEGATIVE :
     (∀ _j _k : Unit, (0 : ℝ) ≤ 1) ∧
-    (∀ (j k : Unit) (τ : Unit → ℝ),
+    (∀ (_j _k : Unit) (τ : Unit → ℝ),
       (if τ () < 1 / 2 then (1 : ℝ) else 0) ∈ Set.Icc 0 1) ∧
-    ¬ (∀ (j k : Unit) (τ τ' : Unit → ℝ), τ ≤ τ' →
+    ¬ (∀ (_j _k : Unit) (τ τ' : Unit → ℝ), τ ≤ τ' →
         (if τ () < 1 / 2 then (1 : ℝ) else 0) ≤
           if τ' () < 1 / 2 then (1 : ℝ) else 0) ∧
     ¬ ∃ τ ∈ Fore
