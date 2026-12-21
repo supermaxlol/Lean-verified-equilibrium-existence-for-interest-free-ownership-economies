@@ -12,3 +12,6 @@
 'DisputeFinality.funded_dispute' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DisputeFinality.witness_paid_final' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DisputeFinality.paid_final_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DisputeFinality.paid_final_audit_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DisputeFinality.paid_final_audit_composition_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DisputeFinality.paid_final_audit_composition_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -7,3 +7,7 @@
 'ComputeProjectViabilityPath.finite_reserve_negative_upkeep' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeProjectViabilityPath.constant_case_1139' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeProjectViabilityPath.viability_wave1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeProjectViabilityPath.viable_iff_cumulative_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeProjectViabilityPath.viable_iff_cumulative_NEGATIVE_dropping_hKc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

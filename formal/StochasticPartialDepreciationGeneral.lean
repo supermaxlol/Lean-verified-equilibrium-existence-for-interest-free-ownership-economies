@@ -261,10 +261,8 @@ theorem full_depreciation_drop_NEGATIVE :
 
 end StochasticPartialDepreciationGeneral
 
-#print axioms
-  StochasticPartialDepreciationGeneral.stochastic_partial_depreciation_general_PARTIAL
-#print axioms
-  StochasticPartialDepreciationGeneral.constant_share_false_general_NEGATIVE
+#print axioms StochasticPartialDepreciationGeneral.stochastic_partial_depreciation_general_PARTIAL
+#print axioms StochasticPartialDepreciationGeneral.constant_share_false_general_NEGATIVE
 #print axioms StochasticPartialDepreciationGeneral.witness_concrete
 #print axioms StochasticPartialDepreciationGeneral.witnessStochGE
 #print axioms StochasticPartialDepreciationGeneral.headline_witness

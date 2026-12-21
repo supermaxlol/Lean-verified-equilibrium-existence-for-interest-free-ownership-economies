@@ -14,3 +14,5 @@
 'FixedPointToolkit.escapeCorr' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FixedPointToolkit.closedGraph_not_hemicontinuity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FixedPointToolkit.toolkit_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedPointToolkit.brouwer_interface_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedPointToolkit.brouwer_NEGATIVE_dropping_hcvx' depends on axioms: [propext, Classical.choice, Quot.sound]

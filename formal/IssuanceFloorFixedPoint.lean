@@ -885,8 +885,7 @@ theorem governance_fixed_point_headline_witness :
     norm_num
   exact ⟨hhead.1.2 hvote, hhead.2, hvote⟩
 
-#print axioms
-  IssuanceFloorFixedPoint.governance_fixed_point_headline_witness
+#print axioms IssuanceFloorFixedPoint.governance_fixed_point_headline_witness
 
 /-- **NEGATIVE: `huneq` in `governance_fixed_point_iff` cannot
 be dropped.** Same Fin 3 model, same `γ = 36/19` and `lo = 0`,
@@ -1036,7 +1035,6 @@ theorem governance_fixed_point_huneq_drop_NEGATIVE :
   rw [habove, hbelow] at hvote
   norm_num at hvote
 
-#print axioms
-  IssuanceFloorFixedPoint.governance_fixed_point_huneq_drop_NEGATIVE
+#print axioms IssuanceFloorFixedPoint.governance_fixed_point_huneq_drop_NEGATIVE
 
 end IssuanceFloorFixedPoint

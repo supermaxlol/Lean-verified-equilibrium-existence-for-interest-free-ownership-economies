@@ -2,3 +2,5 @@
 'WindDownEmbed.branch_delivers' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WindDownEmbed.failure_path' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WindDownEmbed.equilibrium_branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindDownEmbed.branch_delivers_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindDownEmbed.branch_delivers_hf_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

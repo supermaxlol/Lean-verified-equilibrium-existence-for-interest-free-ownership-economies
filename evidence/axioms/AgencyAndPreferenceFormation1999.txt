@@ -3,3 +3,6 @@
 'SocialTemporalPower.witness_1999' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SocialTemporalPower.agency_leg_drop_NEGATIVE' depends on axioms: [propext]
 'SocialTemporalPower.agency_not_supplied_hollow' depends on axioms: [propext]
+'SocialTemporalPower.agencyAndPreferenceFormation1999_PARTIAL' depends on axioms: [propext]
+'SocialTemporalPower.agencyAndPreferenceFormation1999_PARTIAL_witness' depends on axioms: [propext]
+'SocialTemporalPower.agencyAndPreferenceFormation1999_general_NEGATIVE' depends on axioms: [propext]

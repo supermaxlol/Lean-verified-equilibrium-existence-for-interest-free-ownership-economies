@@ -4,3 +4,5 @@
 'LowRiskAversion.log_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LowRiskAversion.log_inada' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LowRiskAversion.level_floor_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LowRiskAversion.level_floor_fails_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LowRiskAversion.level_floor_fails_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

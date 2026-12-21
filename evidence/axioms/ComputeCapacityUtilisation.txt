@@ -10,3 +10,7 @@
 'ComputeCapacityUtilisation.full_utilisation_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeCapacityUtilisation.installed_overstates_output' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeCapacityUtilisation.utilisation_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeCapacityUtilisation.idle_decomposition_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeCapacityUtilisation.idle_decomposition_NEGATIVE_dropping_hQ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

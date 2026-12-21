@@ -20,3 +20,6 @@
 'ProductiveOwnershipEconomy.Valid.growth_path' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProductiveOwnershipEconomy.Valid.growth_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProductiveOwnershipEconomy.Valid.derived_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductiveOwnershipEconomy.canonicalWitness_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductiveOwnershipEconomy.exists_unique_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductiveOwnershipEconomy.exists_unique_NEGATIVE_hK0' depends on axioms: [propext, Classical.choice, Quot.sound]

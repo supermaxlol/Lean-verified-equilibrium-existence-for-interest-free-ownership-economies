@@ -1,2 +1,4 @@
 'IssuanceReduction.T_step' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IssuanceReduction.eq_to_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IssuanceReduction.eq_to_forward_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IssuanceReduction.T_step_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

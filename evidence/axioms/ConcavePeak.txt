@@ -1,3 +1,5 @@
 'ConcavePeak.singlePeaked_of_concave' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ConcavePeak.grid_condorcet' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ConcavePeak.uniform_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConcavePeak.grid_condorcet_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConcavePeak.grid_condorcet_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

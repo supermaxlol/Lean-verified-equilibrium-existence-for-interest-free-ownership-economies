@@ -1,3 +1,5 @@
 'FisherUnique.eqm_maximises' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FisherUnique.values_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FisherUnique.prices_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FisherUnique.eqm_maximises_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FisherUnique.eqm_maximises_hhom_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

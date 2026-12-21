@@ -407,14 +407,11 @@ theorem canonical_tuple_active_sector_esc
   exact ⟨(h.date t).active_iff, (h.date t).sector_nonneg,
     (h.date t).sector_sum, hesc⟩
 
-#print axioms
-  HeterogeneityEntryExitESC.canonical_tuple_active_sector_esc
+#print axioms HeterogeneityEntryExitESC.canonical_tuple_active_sector_esc
 
 end HeterogeneityEntryExitESC
 
-#print axioms
-  HeterogeneityEntryExitESC.heterogeneity_entry_exit_esc_PARTIAL
-#print axioms
-  HeterogeneityEntryExitESC.productivity_not_selection_NEGATIVE
+#print axioms HeterogeneityEntryExitESC.heterogeneity_entry_exit_esc_PARTIAL
+#print axioms HeterogeneityEntryExitESC.productivity_not_selection_NEGATIVE
 #print axioms HeterogeneityEntryExitESC.witness_concrete
 #print axioms HeterogeneityEntryExitESC.canonical_tuple_bridge

@@ -6,3 +6,5 @@
 'CostlyGrowth.costly_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CostlyGrowth.costly_grows' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CostlyGrowth.costly_shrinks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CostlyGrowth.costly_bounds_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CostlyGrowth.costly_shrinks_hg_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

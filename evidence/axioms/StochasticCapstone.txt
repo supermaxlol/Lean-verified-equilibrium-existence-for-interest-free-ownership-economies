@@ -6,3 +6,4 @@
 'StochasticCapstone.deterministic_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StochasticCapstone.capstone_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StochasticCapstone.no_complete_stochastic_claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticCapstone.hB_necessary_same_model' depends on axioms: [propext, Classical.choice, Quot.sound]

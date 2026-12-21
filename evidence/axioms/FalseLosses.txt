@@ -1,3 +1,9 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
 'FalseLosses.underclaim' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FalseLosses.res_fund_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FalseLosses.damage_never' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -5,3 +11,5 @@
 'FalseLosses.coalition_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FalseLosses.coalition_truthful' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FalseLosses.no_side_deal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FalseLosses.damage_never_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FalseLosses.damage_never_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

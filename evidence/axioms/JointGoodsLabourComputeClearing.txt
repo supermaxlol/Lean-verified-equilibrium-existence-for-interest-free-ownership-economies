@@ -6,4 +6,12 @@
 'JointGoodsLabourComputeClearing.price_unique_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
 'JointGoodsLabourComputeClearing.compute_raises_wage' depends on axioms: [propext, Classical.choice, Quot.sound]
 'JointGoodsLabourComputeClearing.clearing_without_funding' depends on axioms: [propext, Classical.choice, Quot.sound]
-'JointGoodsLabourComputeClearing.price_cannot_clear_physical_shortage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointGoodsLabourComputeClearing.price_cannot_clear_physical_shortage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JointGoodsLabourComputeClearing.joint_clearing_consistent_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JointGoodsLabourComputeClearing.joint_clearing_consistent_NEGATIVE_dropping_hp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

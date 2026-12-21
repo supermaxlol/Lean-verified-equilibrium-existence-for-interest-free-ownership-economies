@@ -1,3 +1,5 @@
 'UnequalSaveClosed.pos_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UnequalSaveClosed.closed_form' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UnequalSaveClosed.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnequalSaveClosed.witness_closed_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnequalSaveClosed.pos_mass_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

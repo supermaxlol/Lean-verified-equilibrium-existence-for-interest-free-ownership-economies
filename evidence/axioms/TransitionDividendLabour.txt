@@ -8,3 +8,7 @@
 'TransitionDividendLabour.idle_corner_path' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TransitionDividendLabour.compute_raises_wage_path' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TransitionDividendLabour.fixed_labour_overstates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransitionDividendLabour.labour_transition_exists_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransitionDividendLabour.labour_transition_exists_negative_zero_mass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

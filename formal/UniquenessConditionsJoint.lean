@@ -190,10 +190,8 @@ theorem euler_drop_NEGATIVE :
 
 end UniquenessConditionsJoint
 
-#print axioms
-  UniquenessConditionsJoint.joint_uniqueness_conditions_PARTIAL
-#print axioms
-  UniquenessConditionsJoint.equal_fractions_full_sale_not_unique_NEGATIVE
+#print axioms UniquenessConditionsJoint.joint_uniqueness_conditions_PARTIAL
+#print axioms UniquenessConditionsJoint.equal_fractions_full_sale_not_unique_NEGATIVE
 #print axioms UniquenessConditionsJoint.witness_concrete
 #print axioms UniquenessConditionsJoint.headline_witness
 #print axioms UniquenessConditionsJoint.euler_drop_NEGATIVE

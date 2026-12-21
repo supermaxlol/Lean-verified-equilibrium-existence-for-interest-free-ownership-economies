@@ -16,3 +16,5 @@
 'PairEqualisation.trap_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PairEqualisation.power_trap_share' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PairEqualisation.power_not_equalise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairEqualisation.power_share_tendsto_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairEqualisation.power_share_tendsto_hcond_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -3,4 +3,10 @@
 'AdversarialEvidenceGE.unchallenged_collusion_persists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AdversarialEvidenceGE.equilibrium_bribe_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AdversarialEvidenceGE.bribery_breaks_under_low_stake' depends on axioms: [propext, Classical.choice, Quot.sound]
-'AdversarialEvidenceGE.integrated_collusion_proof_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdversarialEvidenceGE.integrated_collusion_proof_equilibrium' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AdversarialEvidenceGE.derived_audit_curves_valid_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdversarialEvidenceGE.derived_audit_curves_valid_negative_drop_hα' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

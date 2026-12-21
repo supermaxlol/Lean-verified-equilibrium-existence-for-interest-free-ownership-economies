@@ -1,3 +1,5 @@
+'TrancheContract.witness_803' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrancheContract.negative_803_drop_hP' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TrancheContract.path_between' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TrancheContract.reserve_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TrancheContract.reserve_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]

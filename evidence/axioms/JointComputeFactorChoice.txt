@@ -4,3 +4,5 @@
 'JointComputeFactorChoice.no_production' depends on axioms: [propext, Classical.choice, Quot.sound]
 'JointComputeFactorChoice.nonbinding_no_return' depends on axioms: [propext, Classical.choice, Quot.sound]
 'JointComputeFactorChoice.long_run_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointComputeFactorChoice.joint_optimal_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointComputeFactorChoice.joint_optimal_NEGATIVE_dropping_hc' depends on axioms: [propext, Classical.choice, Quot.sound]

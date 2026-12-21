@@ -6,3 +6,6 @@
 'EscTransition.gated_interface_428' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EscTransition.esc_transition_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EscTransition.esc_transition_NEGATIVE_hs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EscTransition.esc_transition_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EscTransition.esc_transition_composition_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EscTransition.esc_transition_composition_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

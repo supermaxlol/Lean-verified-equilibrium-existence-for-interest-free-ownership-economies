@@ -964,7 +964,6 @@ theorem mixed_stationary_equilibrium_beta_one_NEGATIVE :
     (sub_nonpos.mpr hlt.le)
   linarith
 
-#print axioms
-  MarkovGovernance.mixed_stationary_equilibrium_beta_one_NEGATIVE
+#print axioms MarkovGovernance.mixed_stationary_equilibrium_beta_one_NEGATIVE
 
 end MarkovGovernance

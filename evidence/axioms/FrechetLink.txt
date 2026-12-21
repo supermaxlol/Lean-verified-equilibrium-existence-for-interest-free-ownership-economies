@@ -1,3 +1,5 @@
 'FrechetLink.deriv_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FrechetLink.frechet_link' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FrechetLink.local_unique_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrechetLink.frechet_link_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrechetLink.frechet_link_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

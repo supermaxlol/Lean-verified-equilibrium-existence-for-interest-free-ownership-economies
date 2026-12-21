@@ -7,3 +7,5 @@
 'LockInCapstone.acceptance_tests_m9' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LockInCapstone.boundaries_m9' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LockInCapstone.lockin_capstone_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LockInCapstone.coordination_channel_witness_1308' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LockInCapstone.negative_drop_hfull_1308' depends on axioms: [propext, Classical.choice, Quot.sound]

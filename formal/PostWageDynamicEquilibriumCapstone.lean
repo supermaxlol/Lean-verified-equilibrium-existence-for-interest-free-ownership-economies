@@ -367,8 +367,7 @@ theorem post_wage_dynamic_equilibrium_composed_PARTIAL
     PostWageGeneralEquilibrium.supplied_good_set_bridge_corollary
       E.A.par E.A.V E.A.menu E.A.b (Set.range E.inf.state) hGood
       (E.inf.state 0) ⟨0, rfl⟩ E.A.hbK E.A.hbKc⟩
-#print axioms
-  PostWageDynamicEquilibriumCapstone.post_wage_dynamic_equilibrium_composed_PARTIAL
+#print axioms PostWageDynamicEquilibriumCapstone.post_wage_dynamic_equilibrium_composed_PARTIAL
 
 /-- **Non-vacuity witness for the composed headline.** The concrete
 economy from `InfiniteReproducingEconomy.infinite_reproducing_witness`
@@ -385,8 +384,7 @@ theorem composed_headline_witness :
     InfiniteReproducingEconomy.infinite_reproducing_witness
   exact ⟨E, hL, hK, hKc,
     post_wage_dynamic_equilibrium_composed_PARTIAL E⟩
-#print axioms
-  PostWageDynamicEquilibriumCapstone.composed_headline_witness
+#print axioms PostWageDynamicEquilibriumCapstone.composed_headline_witness
 
 /-- **NEGATIVE (dropped named hypothesis).** Stage 1441's
 deterministic-existence conclusion fails when the hypothesis
@@ -453,8 +451,7 @@ theorem initial_state_outside_good_set_NEGATIVE :
                     EndogenousFiniteHorizonExistence.Step' par
                       (sel t) (state t) (state (t + 1))) :=
   PostWageGeneralEquilibrium.initial_state_outside_good_set_NEGATIVE
-#print axioms
-  PostWageDynamicEquilibriumCapstone.initial_state_outside_good_set_NEGATIVE
+#print axioms PostWageDynamicEquilibriumCapstone.initial_state_outside_good_set_NEGATIVE
 
 
 /-- Bridge corollary (not the headline): this corollary restates the existing `InfiniteReproducingEconomy.supplied_infinite_economy_projection_bundle`, used here as the proof;

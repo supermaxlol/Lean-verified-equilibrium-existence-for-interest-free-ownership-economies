@@ -4,3 +4,5 @@
 'HonestClaims.truthful' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HonestClaims.filed_truthful' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HonestClaims.cycle_truthful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HonestClaims.truthful_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HonestClaims.truthful_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

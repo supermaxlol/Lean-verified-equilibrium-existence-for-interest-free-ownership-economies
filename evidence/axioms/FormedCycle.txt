@@ -1,3 +1,5 @@
+'FormedCycle.witness_791' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FormedCycle.negative_791_drop_seed_contribution_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FormedCycle.resources_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FormedCycle.seed_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FormedCycle.seed_accounts' depends on axioms: [propext, Classical.choice, Quot.sound]

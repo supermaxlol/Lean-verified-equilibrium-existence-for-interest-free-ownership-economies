@@ -4,3 +4,7 @@
 'DebtCascade.own_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DebtCascade.own_never_defaults' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DebtCascade.own_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DebtCascade.debt_cascade_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DebtCascade.own_never_defaults_without_share_le_one_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

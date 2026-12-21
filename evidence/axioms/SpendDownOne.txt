@@ -3,3 +3,5 @@
 'SpendDownOne.plan_cons_late' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SpendDownOne.spend_down_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SpendDownOne.explicit_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpendDownOne.spend_down_optimal_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpendDownOne.spend_down_optimal_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

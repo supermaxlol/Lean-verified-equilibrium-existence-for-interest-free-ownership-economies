@@ -1,3 +1,5 @@
 'EffortFixedPoint.effort_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EffortFixedPoint.effort_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EffortFixedPoint.effort_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffortFixedPoint.effort_fixed_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffortFixedPoint.effort_fixed_hmap_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

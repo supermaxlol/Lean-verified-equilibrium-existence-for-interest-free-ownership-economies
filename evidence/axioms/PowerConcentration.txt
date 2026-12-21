@@ -7,3 +7,5 @@
 'PowerConcentration.share_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PowerConcentration.leader_share_tendsto_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PowerConcentration.tie_stays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerConcentration.leader_share_tendsto_one_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerConcentration.leader_share_tendsto_one_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

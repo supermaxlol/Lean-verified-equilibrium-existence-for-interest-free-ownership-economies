@@ -154,6 +154,5 @@ end KappaIdentificationConditions
 
 #print axioms KappaIdentificationConditions.kappa_eq_of_saveStep_eq
 #print axioms KappaIdentificationConditions.kappa_identified
-#print axioms
-  KappaIdentificationConditions.level_condition_load_bearing_NEGATIVE
+#print axioms KappaIdentificationConditions.level_condition_load_bearing_NEGATIVE
 #print axioms KappaIdentificationConditions.witness_concrete

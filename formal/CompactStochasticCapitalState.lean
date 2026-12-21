@@ -830,7 +830,6 @@ theorem compact_stochastic_capital_state_witness :
     ComputeCapitalInvariantLaw.witnessGrid hgrid hqmin
   exact ⟨h.1.1, h.2.2.1, hcapdom⟩
 
-#print axioms
-  CompactStochasticCapitalState.compact_stochastic_capital_state_witness
+#print axioms CompactStochasticCapitalState.compact_stochastic_capital_state_witness
 
 end CompactStochasticCapitalState

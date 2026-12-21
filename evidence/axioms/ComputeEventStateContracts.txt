@@ -6,3 +6,7 @@
 'ComputeEventStateContracts.recognised_job_done' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeEventStateContracts.certified_not_done' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeEventStateContracts.reach_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeEventStateContracts.all_metered_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeEventStateContracts.all_metered_NEGATIVE_dropping_hall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

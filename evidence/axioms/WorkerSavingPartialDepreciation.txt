@@ -7,3 +7,7 @@
 'WorkerSavingPartialDepreciation.worker_share_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WorkerSavingPartialDepreciation.stationary_worker_state' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WorkerSavingPartialDepreciation.ownership_not_insurance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WorkerSavingPartialDepreciation.saving_feedback_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WorkerSavingPartialDepreciation.saving_feedback_NEGATIVE_dropping_hfin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,1 +1,3 @@
 'ConstrainedJointState.constrained_joint_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstrainedJointState.constrained_joint_state_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstrainedJointState.constrained_joint_state_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

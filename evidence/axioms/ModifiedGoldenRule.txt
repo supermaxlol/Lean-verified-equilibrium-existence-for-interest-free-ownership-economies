@@ -2,3 +2,5 @@
 'ModifiedGoldenRule.mpk_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ModifiedGoldenRule.golden_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ModifiedGoldenRule.golden_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModifiedGoldenRule.golden_rule_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModifiedGoldenRule.golden_rule_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

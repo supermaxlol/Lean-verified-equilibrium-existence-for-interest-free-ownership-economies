@@ -14,3 +14,5 @@
 'IntegratedStationary.sstar_intensity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IntegratedStationary.ramsey_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IntegratedStationary.holder_coincide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegratedStationary.witness_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegratedStationary.exists_unique_NEGATIVE_dropping_hs' depends on axioms: [propext, Classical.choice, Quot.sound]

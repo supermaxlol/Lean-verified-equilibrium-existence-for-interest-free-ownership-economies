@@ -20,3 +20,5 @@
 'LabourCorners.Leq_continuousOn' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LabourCorners.weq_continuousAt' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LabourCorners.weq_continuousOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabourCorners.weq_strictMono_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabourCorners.weq_strictMono_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

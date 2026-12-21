@@ -336,14 +336,11 @@ theorem canonical_tuple_sector_income
     CanonicalJointTuple.equilibrium_derived_coordinates h t
   exact ⟨(h.date t).sector_nonneg, (h.date t).sector_sum, hm, hs⟩
 
-#print axioms
-  MultiSectorPostWageStability.canonical_tuple_sector_income
+#print axioms MultiSectorPostWageStability.canonical_tuple_sector_income
 
 end MultiSectorPostWageStability
 
-#print axioms
-  MultiSectorPostWageStability.multi_sector_post_wage_stability_PARTIAL
-#print axioms
-  MultiSectorPostWageStability.pro_rata_no_convergence_NEGATIVE
+#print axioms MultiSectorPostWageStability.multi_sector_post_wage_stability_PARTIAL
+#print axioms MultiSectorPostWageStability.pro_rata_no_convergence_NEGATIVE
 #print axioms MultiSectorPostWageStability.witness_concrete
 #print axioms MultiSectorPostWageStability.canonical_tuple_bridge

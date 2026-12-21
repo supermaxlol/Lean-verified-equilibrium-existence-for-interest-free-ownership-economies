@@ -14,3 +14,5 @@
 'CRRAOverlapSaving.crra_diag_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CRRAOverlapSaving.proportional_not_crra' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CRRAOverlapSaving.crra_not_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRRAOverlapSaving.witness_1034' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRRAOverlapSaving.negative_1034_drop_hρ0' depends on axioms: [propext, Classical.choice, Quot.sound]

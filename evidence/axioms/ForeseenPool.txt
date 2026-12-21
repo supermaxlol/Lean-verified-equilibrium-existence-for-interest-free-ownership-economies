@@ -10,3 +10,5 @@
 'ForeseenPool.total_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ForeseenPool.crowding_out' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ForeseenPool.equal_saving_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForeseenPool.crowding_out_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForeseenPool.crowding_out_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

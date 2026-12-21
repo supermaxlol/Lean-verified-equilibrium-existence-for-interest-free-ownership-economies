@@ -1,2 +1,4 @@
 'ConstitutionComparison.no_dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ConstitutionComparison.ownership_vs_debt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstitutionComparison.witness_ownership_vs_debt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstitutionComparison.ownership_vs_debt_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

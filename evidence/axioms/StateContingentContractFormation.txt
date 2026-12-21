@@ -9,7 +9,9 @@
 'StateContingentContractFormation.salesOf' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StateContingentContractFormation.zeroLines' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StateContingentContractFormation.FormationHypotheses' depends on axioms: [propext, Classical.choice, Quot.sound]
-'StateContingentContractFormation.payoff_eq_receipts_and_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StateContingentContractFormation.payoff_eq_receipts_and_split' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'StateContingentContractFormation.claim_eq_share_payoff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StateContingentContractFormation.ledger_owed_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StateContingentContractFormation.ledger_settled_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -17,8 +19,12 @@
 'StateContingentContractFormation.net_receipts_eq_receipts' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StateContingentContractFormation.obligations_form_claims' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StateContingentContractFormation.priced_from_recognised' depends on axioms: [propext, Classical.choice, Quot.sound]
-'StateContingentContractFormation.never_defaults_from_recognised' depends on axioms: [propext, Classical.choice, Quot.sound]
-'StateContingentContractFormation.span_and_residual_at_package' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StateContingentContractFormation.never_defaults_from_recognised' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StateContingentContractFormation.span_and_residual_at_package' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'StateContingentContractFormation.waterfall_formation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StateContingentContractFormation.budget_from_recognised' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StateContingentContractFormation.reserve_first_formation' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -26,15 +32,33 @@
 'StateContingentContractFormation.successor_coherence' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StateContingentContractFormation.settled_le_owed_at_package' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StateContingentContractFormation.haircut_escrow_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
-'StateContingentContractFormation.formation_from_recognised_states' depends on axioms: [propext, Classical.choice, Quot.sound]
-'StateContingentContractFormation.negative_right_not_cash_at_package' depends on axioms: [propext, Classical.choice, Quot.sound]
-'StateContingentContractFormation.negative_fixed_amount_reintroduces_default' depends on axioms: [propext, Classical.choice, Quot.sound]
-'StateContingentContractFormation.negative_unrecognised_forms_no_right' depends on axioms: [propext, Classical.choice, Quot.sound]
-'StateContingentContractFormation.negative_unsettled_recognition_forms_no_payoff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'StateContingentContractFormation.negative_recognition_does_not_pin_share_or_price' depends on axioms: [propext, Classical.choice, Quot.sound]
-'StateContingentContractFormation.negative_unspanned_price_not_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
-'StateContingentContractFormation.negative_duplicate_event_double_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
-'StateContingentContractFormation.negative_payout_before_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StateContingentContractFormation.formation_from_recognised_states' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StateContingentContractFormation.negative_right_not_cash_at_package' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StateContingentContractFormation.negative_fixed_amount_reintroduces_default' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StateContingentContractFormation.negative_unrecognised_forms_no_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StateContingentContractFormation.negative_unsettled_recognition_forms_no_payoff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StateContingentContractFormation.negative_recognition_does_not_pin_share_or_price' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StateContingentContractFormation.negative_unspanned_price_not_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StateContingentContractFormation.negative_duplicate_event_double_counts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StateContingentContractFormation.negative_payout_before_reserve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'StateContingentContractFormation.witnessStateAt' depends on axioms: [propext, Quot.sound]
 'StateContingentContractFormation.witnessHist' does not depend on any axioms
 'StateContingentContractFormation.witnessPackage' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -42,3 +66,6 @@
 'StateContingentContractFormation.witness_amounts' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StateContingentContractFormation.witness_payoff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StateContingentContractFormation.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StateContingentContractFormation.formation_from_recognised_states_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

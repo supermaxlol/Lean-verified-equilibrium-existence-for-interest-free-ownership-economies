@@ -2,3 +2,5 @@
 'IntermittentForgetting.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IntermittentForgetting.forget_block' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IntermittentForgetting.forget_iter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntermittentForgetting.forget_iter_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntermittentForgetting.forget_iter_hwin_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

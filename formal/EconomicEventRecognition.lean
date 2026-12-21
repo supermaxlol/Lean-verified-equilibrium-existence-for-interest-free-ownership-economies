@@ -962,7 +962,6 @@ theorem economic_event_recognition_witness :
   ⟨(economic_event_recognition witnessPackage 0 witness.1).1,
     witness.2.1, witness.2.2.1, witness.2.2.2.2.1⟩
 
-#print axioms
-  EconomicEventRecognition.economic_event_recognition_witness
+#print axioms EconomicEventRecognition.economic_event_recognition_witness
 
 end EconomicEventRecognition

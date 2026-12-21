@@ -6,3 +6,5 @@
 'ScaleLaw.total_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ScaleLaw.both_grow' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ScaleLaw.both_shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleLaw.kpath_exists_unique_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleLaw.kstep_good_hι_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

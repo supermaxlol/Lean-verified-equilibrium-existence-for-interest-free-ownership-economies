@@ -4,3 +4,5 @@
 'UnequalSaving.profile_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UnequalSaving.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UnequalSaving.plan_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnequalSaving.profile_exists_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnequalSaving.profile_exists_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

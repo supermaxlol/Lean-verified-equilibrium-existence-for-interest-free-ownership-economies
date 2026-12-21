@@ -2,3 +2,5 @@
 'KernelSplit.equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KernelSplit.kernels_differ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KernelSplit.overweight_differ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KernelSplit.equilibrium_kernels_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KernelSplit.opt_without_reciprocal_sum_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

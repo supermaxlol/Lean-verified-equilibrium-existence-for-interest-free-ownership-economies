@@ -544,7 +544,6 @@ theorem supermajority_stable_choice_hcond_drop_NEGATIVE :
   exact ⟨fun i => by norm_num [cycleShares],
     ⟨cycleA, by simp⟩, ⟨1, hdec⟩, majority_cycle.2.2.2⟩
 
-#print axioms
-  AmendmentCycles.supermajority_stable_choice_hcond_drop_NEGATIVE
+#print axioms AmendmentCycles.supermajority_stable_choice_hcond_drop_NEGATIVE
 
 end AmendmentCycles

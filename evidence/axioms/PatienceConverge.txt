@@ -4,3 +4,5 @@
 'PatienceConverge.patience_order' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PatienceConverge.patience_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PatienceConverge.limit_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PatienceConverge.joint_converges_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PatienceConverge.joint_converges_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

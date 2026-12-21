@@ -1,1 +1,3 @@
 'LogMarkov.Am_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogMarkov.Am_closed_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogMarkov.Am_closed_without_row_sum_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

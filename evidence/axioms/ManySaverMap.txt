@@ -5,3 +5,5 @@
 'ManySaverMap.step_lin' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ManySaverMap.step_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ManySaverMap.step_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManySaverMap.mat_pos_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManySaverMap.mat_pos_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

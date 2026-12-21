@@ -4,6 +4,9 @@
 'BankingReentryNegative.settlement_capacity_leg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BankingReentryNegative.escrow_not_cash_leg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BankingReentryNegative.waterfall_leg' depends on axioms: [propext, Quot.sound]
+'BankingReentryNegative.money_does_not_create_resources_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'BankingReentryNegative.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BankingReentryNegative.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BankingReentryNegative.hq1_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

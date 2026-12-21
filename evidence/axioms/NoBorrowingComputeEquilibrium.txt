@@ -2,8 +2,16 @@
 'NoBorrowingComputeEquilibrium.desiredSaving' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NoBorrowingComputeEquilibrium.kkt_of_supplied_clearing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NoBorrowingComputeEquilibrium.constrained_share' depends on axioms: [propext, Classical.choice, Quot.sound]
-'NoBorrowingComputeEquilibrium.constrained_worker_hand_to_mouth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoBorrowingComputeEquilibrium.constrained_worker_hand_to_mouth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'NoBorrowingComputeEquilibrium.constraint_wedge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NoBorrowingComputeEquilibrium.no_debt_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NoBorrowingComputeEquilibrium.relaxation_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NoBorrowingComputeEquilibrium.unconstrained_euler_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoBorrowingComputeEquilibrium.kkt_of_supplied_clearing_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NoBorrowingComputeEquilibrium.kkt_of_supplied_clearing_NEGATIVE_dropping_hkkt_euler' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

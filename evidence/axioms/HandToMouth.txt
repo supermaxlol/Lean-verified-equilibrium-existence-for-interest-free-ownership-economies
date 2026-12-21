@@ -4,3 +4,4 @@
 'HandToMouth.constant_case' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HandToMouth.composition_workerSaving' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HandToMouth.saving_beats_wage_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HandToMouth.hand_to_mouth_optimal_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

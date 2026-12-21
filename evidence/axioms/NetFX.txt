@@ -9,3 +9,5 @@
 'NetFX.min_share' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NetFX.min_share_least' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NetFX.retention' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NetFX.netfx_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NetFX.nfx_own_eq_without_nonneg_surplus_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

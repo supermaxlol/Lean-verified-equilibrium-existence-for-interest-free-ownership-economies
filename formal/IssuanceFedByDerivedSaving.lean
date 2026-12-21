@@ -292,8 +292,7 @@ theorem identification_drop_NEGATIVE :
 end IssuanceFedByDerivedSaving
 
 #print axioms IssuanceFedByDerivedSaving.issuance_fed_by_derived_saving_PARTIAL
-#print axioms
-  IssuanceFedByDerivedSaving.grant_regime_settlement_shortfall_NEGATIVE
+#print axioms IssuanceFedByDerivedSaving.grant_regime_settlement_shortfall_NEGATIVE
 #print axioms IssuanceFedByDerivedSaving.witness_concrete
 
 #print axioms IssuanceFedByDerivedSaving.identification_drop_NEGATIVE

@@ -989,7 +989,6 @@ theorem formation_from_recognised_states_witness :
       witness.1).1,
     witness.2.1, witness.2.2.1⟩
 
-#print axioms
-  StateContingentContractFormation.formation_from_recognised_states_witness
+#print axioms StateContingentContractFormation.formation_from_recognised_states_witness
 
 end StateContingentContractFormation

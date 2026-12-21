@@ -6,3 +6,5 @@
 'IntegratedMonetaryFX.integrated_fiat_worthless' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IntegratedMonetaryFX.eq_of_PFin_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IntegratedMonetaryFX.integrated_gross_substitutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegratedMonetaryFX.foreign_receipt_on_finset_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegratedMonetaryFX.foreign_receipt_on_finset_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

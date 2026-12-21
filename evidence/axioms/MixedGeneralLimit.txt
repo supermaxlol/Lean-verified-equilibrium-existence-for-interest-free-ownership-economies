@@ -7,3 +7,5 @@
 'MixedGeneralLimit.risk_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MixedGeneralLimit.power_share_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MixedGeneralLimit.risk_share_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedGeneralLimit.share_tendsto_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedGeneralLimit.share_tendsto_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

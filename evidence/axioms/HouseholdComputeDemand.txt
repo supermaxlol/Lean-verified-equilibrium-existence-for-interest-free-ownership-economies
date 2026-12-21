@@ -6,3 +6,7 @@
 'HouseholdComputeDemand.corner_full_taste' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HouseholdComputeDemand.spending_not_quantity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HouseholdComputeDemand.clearing_quantity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HouseholdComputeDemand.demand_derived_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HouseholdComputeDemand.demand_derived_NEGATIVE_dropping_theta_lt_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

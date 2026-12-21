@@ -3,3 +3,5 @@
 'ConcaveApprox.infc_abs_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ConcaveApprox.approx' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ConcaveApprox.approx_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConcaveApprox.approx_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConcaveApprox.approx_without_pos_delta_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

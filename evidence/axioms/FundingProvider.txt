@@ -16,3 +16,5 @@
 'FundingProvider.funding_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FundingProvider.example_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FundingProvider.bidder_credit_funded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FundingProvider.witness_1032' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FundingProvider.negative_1032_drop_hIE' depends on axioms: [propext, Classical.choice, Quot.sound]

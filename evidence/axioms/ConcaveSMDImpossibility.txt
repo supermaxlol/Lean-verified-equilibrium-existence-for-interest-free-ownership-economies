@@ -4,3 +4,6 @@
 'ConcaveSMDImpossibility.two_good_midpoint_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ConcaveSMDImpossibility.wave_grid_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ConcaveSMDImpossibility.non_lipschitz_no_concave_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConcaveSMDImpossibility.non_lipschitz_no_concave_decomp_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

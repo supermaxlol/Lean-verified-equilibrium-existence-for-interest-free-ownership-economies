@@ -1,3 +1,5 @@
+'OwnerSavingPath.rule_iff_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnerSavingPath.rule_iff_rent_identity_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OwnerSavingPath.owner_plan_optimal_at_generated_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OwnerSavingPath.saving_share' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OwnerSavingPath.full_depreciation' depends on axioms: [propext, Classical.choice, Quot.sound]

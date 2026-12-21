@@ -1,3 +1,7 @@
+'WalrasClearingDerivedIncomes.walras_clearing_derived_incomes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WalrasClearingDerivedIncomes.walras_not_automatic_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WalrasClearingDerivedIncomes.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WalrasClearingDerivedIncomes.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WalrasClearingDerivedIncomes.gamma_two_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

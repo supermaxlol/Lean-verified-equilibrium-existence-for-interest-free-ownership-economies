@@ -9,3 +9,7 @@
 'RepeatedComputeIssuanceVoting.priced_repeated_issue' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RepeatedComputeIssuanceVoting.retaken_vote_not_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RepeatedComputeIssuanceVoting.vote_not_funding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepeatedComputeIssuanceVoting.witnessVote' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepeatedComputeIssuanceVoting.witnessVoteBad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepeatedComputeIssuanceVoting.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepeatedComputeIssuanceVoting.hx0_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

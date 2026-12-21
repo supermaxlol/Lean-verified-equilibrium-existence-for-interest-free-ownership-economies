@@ -9,3 +9,5 @@
 'InfiniteEquilibrium.converges' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InfiniteEquilibrium.ramsey_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InfiniteEquilibrium.horizon_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteEquilibrium.witness_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteEquilibrium.exists_unique_NEGATIVE_dropping_hx0' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -25,3 +25,5 @@
 'LabourTransition.Khi_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LabourTransition.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LabourTransition.path_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabourTransition.path_bounds_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabourTransition.path_bounds_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

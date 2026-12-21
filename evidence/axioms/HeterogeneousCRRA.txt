@@ -5,3 +5,5 @@
 'HeterogeneousCRRA.hetero_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HeterogeneousCRRA.crra_hetero_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HeterogeneousCRRA.crra_hetero_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeterogeneousCRRA.crra_hetero_exists_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeterogeneousCRRA.crra_hetero_exists_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

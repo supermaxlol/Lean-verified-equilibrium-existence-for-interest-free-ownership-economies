@@ -2,3 +2,5 @@
 'FailureBranch.period_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FailureBranch.owners_absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FailureBranch.xperiod_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FailureBranch.period_total_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FailureBranch.period_total_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

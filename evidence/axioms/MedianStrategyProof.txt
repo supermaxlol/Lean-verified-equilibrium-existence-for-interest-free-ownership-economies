@@ -1,2 +1,6 @@
 'MedianStrategyProof.rmed_strategyproof' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MedianStrategyProof.concave_strategyproof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MedianStrategyProof.rmed_strategyproof_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MedianStrategyProof.rmed_strategyproof_without_single_peaked_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

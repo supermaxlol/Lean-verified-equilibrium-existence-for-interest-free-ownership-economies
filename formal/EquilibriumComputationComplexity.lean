@@ -181,14 +181,10 @@ theorem hε_drop_NEGATIVE :
 
 end EquilibriumComputationComplexity
 
-#print axioms
-  EquilibriumComputationComplexity.bisection_reaches_epsilon
-#print axioms
-  EquilibriumComputationComplexity.certified_epsilon_pin
-#print axioms
-  EquilibriumComputationComplexity.iterate_certificate_pin
-#print axioms
-  EquilibriumComputationComplexity.finite_precision_not_exact_NEGATIVE
+#print axioms EquilibriumComputationComplexity.bisection_reaches_epsilon
+#print axioms EquilibriumComputationComplexity.certified_epsilon_pin
+#print axioms EquilibriumComputationComplexity.iterate_certificate_pin
+#print axioms EquilibriumComputationComplexity.finite_precision_not_exact_NEGATIVE
 #print axioms EquilibriumComputationComplexity.witness_concrete
 #print axioms EquilibriumComputationComplexity.headline_witness
 #print axioms EquilibriumComputationComplexity.hε_drop_NEGATIVE

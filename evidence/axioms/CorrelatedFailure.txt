@@ -3,3 +3,5 @@
 'CorrelatedFailure.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CorrelatedFailure.price_cov' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CorrelatedFailure.aggregate_discount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorrelatedFailure.optimal_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorrelatedFailure.optimal_ha_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

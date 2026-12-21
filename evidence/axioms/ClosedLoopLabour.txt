@@ -1,2 +1,4 @@
 'ClosedLoopLabour.resources_labour' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ClosedLoopLabour.closed_loop_labour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedLoopLabour.closed_loop_labour_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedLoopLabour.closed_loop_labour_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

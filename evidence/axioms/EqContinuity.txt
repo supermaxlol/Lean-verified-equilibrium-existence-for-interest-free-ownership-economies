@@ -1,1 +1,3 @@
 'EqContinuity.eq_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqContinuity.eq_continuous_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqContinuity.eq_continuous_without_unique_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

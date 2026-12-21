@@ -1035,8 +1035,7 @@ theorem stochastic_crra_equilibrium_exists_witness :
   ⟨crra_witness.1,
     stochastic_crra_equilibrium_exists crra_witness.1⟩
 
-#print axioms
-  StochasticFiniteCRRA.stochastic_crra_equilibrium_exists_witness
+#print axioms StochasticFiniteCRRA.stochastic_crra_equilibrium_exists_witness
 
 /-- **Backfill NEGATIVE, dropping `hM`.** The same witness
 economy with only the cap changed, from `M = 5` to `M = -1`,

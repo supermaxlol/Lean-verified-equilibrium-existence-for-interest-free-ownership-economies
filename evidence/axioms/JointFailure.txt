@@ -1,3 +1,5 @@
 'JointFailure.no_eq_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
 'JointFailure.storage_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'JointFailure.holds_storage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointFailure.storage_exists_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointFailure.storage_exists_hKs_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

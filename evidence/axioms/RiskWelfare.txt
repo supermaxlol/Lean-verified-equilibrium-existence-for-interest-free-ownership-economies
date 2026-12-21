@@ -4,3 +4,6 @@
 'RiskWelfare.expected_bound_450' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RiskWelfare.discounted_bound_451' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RiskWelfare.price_cov_598' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskWelfare.pooling_expected_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskWelfare.pooling_expected_composition_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskWelfare.pooling_gain_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

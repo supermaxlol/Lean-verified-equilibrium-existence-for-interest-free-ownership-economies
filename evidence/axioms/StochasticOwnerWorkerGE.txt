@@ -6,3 +6,5 @@
 'StochasticOwnerWorkerGE.incomes_exhaust' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StochasticOwnerWorkerGE.goods_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StochasticOwnerWorkerGE.wage_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticOwnerWorkerGE.each_optimal_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticOwnerWorkerGE.each_optimal_NEGATIVE_dropping_hβ1' depends on axioms: [propext, Classical.choice, Quot.sound]

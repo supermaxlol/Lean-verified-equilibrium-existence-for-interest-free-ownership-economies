@@ -2,3 +2,5 @@
 'ShareForgetting.step' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ShareForgetting.forget' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ShareForgetting.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShareForgetting.forget_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShareForgetting.forget_he_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

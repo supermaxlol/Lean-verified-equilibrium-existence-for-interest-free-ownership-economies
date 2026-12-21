@@ -3,3 +3,5 @@
 'WindDownFull.division_delivers' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WindDownFull.claimants_receive' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WindDownFull.failure_xpath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindDownFull.division_delivers_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindDownFull.division_delivers_hw_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

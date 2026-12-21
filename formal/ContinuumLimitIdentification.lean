@@ -257,8 +257,7 @@ end ContinuumLimitIdentification
 #print axioms ContinuumLimitIdentification.continuum_price_afriat_leg
 #print axioms ContinuumLimitIdentification.continuum_price_unique_leg
 #print axioms ContinuumLimitIdentification.finite_grid_refinement_leg
-#print axioms
-  ContinuumLimitIdentification.finite_agent_concentration_leg
+#print axioms ContinuumLimitIdentification.finite_agent_concentration_leg
 #print axioms ContinuumLimitIdentification.stationary_selection_NEGATIVE
 #print axioms ContinuumLimitIdentification.escaping_no_tightness_NEGATIVE
 #print axioms ContinuumLimitIdentification.witness_concrete

@@ -18,3 +18,5 @@
 'IntegratedWelfare.no_overaccumulation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IntegratedWelfare.planner_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IntegratedWelfare.decentralised' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegratedWelfare.witness_unequal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegratedWelfare.unequal_NEGATIVE_dropping_hij' depends on axioms: [propext, Classical.choice, Quot.sound]

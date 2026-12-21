@@ -1,1 +1,3 @@
 'KnifeBirkhoff.birkhoffErgodicTheorem'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnifeBirkhoff.birkhoffErgodicTheorem'_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnifeBirkhoff.birkhoffErgodicTheorem'_hf_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

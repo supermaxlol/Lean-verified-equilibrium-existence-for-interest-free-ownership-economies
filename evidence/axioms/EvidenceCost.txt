@@ -7,3 +7,6 @@
 'EvidenceCost.bounded_penalty_313' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EvidenceCost.arbiter_audit_418' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EvidenceCost.costly_verification_301' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceCost.least_audit_cost_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceCost.least_audit_cost_composition_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceCost.least_audit_cost_composition_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,3 +1,5 @@
 'TieContinuum.issue_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TieContinuum.tie_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TieContinuum.tie_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TieContinuum.tie_rest_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TieContinuum.tie_rest_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

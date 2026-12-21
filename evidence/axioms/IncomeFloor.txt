@@ -1,3 +1,5 @@
 'IncomeFloor.agg_income_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IncomeFloor.invest_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IncomeFloor.self_sustaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncomeFloor.grow_rec_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncomeFloor.grow_rec_hx_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

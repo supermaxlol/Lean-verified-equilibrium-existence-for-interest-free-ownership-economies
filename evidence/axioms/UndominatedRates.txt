@@ -2,3 +2,5 @@
 'UndominatedRates.undominated_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UndominatedRates.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UndominatedRates.factor_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UndominatedRates.invariant_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UndominatedRates.invariant_without_undominated_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

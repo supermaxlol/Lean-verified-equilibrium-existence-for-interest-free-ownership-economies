@@ -1,3 +1,5 @@
+'GrossSubstitutes.unique_of_grossSub_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrossSubstitutes.unique_of_grossSub_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GrossSubstitutes.unique_of_grossSub' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GrossSubstitutes.step' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GrossSubstitutes.dist_le' depends on axioms: [propext, Classical.choice, Quot.sound]

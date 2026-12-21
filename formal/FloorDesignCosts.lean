@@ -566,5 +566,4 @@ end FloorDesignCosts
 #print axioms FloorDesignCosts.levy_alternative_incidence
 #print axioms FloorDesignCosts.floor_cost_witness
 #print axioms FloorDesignCosts.floor_cost_regressions
-#print axioms
-  FloorDesignCosts.floor_lowers_aggPatience_hl1_drop_NEGATIVE
+#print axioms FloorDesignCosts.floor_lowers_aggPatience_hl1_drop_NEGATIVE

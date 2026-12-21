@@ -4,3 +4,8 @@
 'CorrelatedAttesters.quorum_consistent_539' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CorrelatedAttesters.quorum_truth_428' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CorrelatedAttesters.aumann_866' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorrelatedAttesters.common_error_quorum_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorrelatedAttesters.common_error_quorum_composition_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorrelatedAttesters.common_error_quorum_composition_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

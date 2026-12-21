@@ -16,3 +16,5 @@
 'DecentralWelfare.decentralised' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DecentralWelfare.planner_is_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DecentralWelfare.equilibrium_is_planner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecentralWelfare.no_overaccumulation_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecentralWelfare.no_overaccumulation_NEGATIVE_hsβ' depends on axioms: [propext, Classical.choice, Quot.sound]

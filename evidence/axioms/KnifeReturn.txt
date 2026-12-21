@@ -6,3 +6,5 @@
 'KnifeReturn.below' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KnifeReturn.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KnifeReturn.ae_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnifeReturn.ae_returns_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnifeReturn.ae_returns_hind_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -755,7 +755,6 @@ theorem cycle_equilibrium_beta_one_NEGATIVE :
     (cycle_is_stationary_equilibrium (β := 1 / 2) (by norm_num)
       (by norm_num)).2.2.2⟩
 
-#print axioms
-  InfiniteAmendmentCycles.cycle_equilibrium_beta_one_NEGATIVE
+#print axioms InfiniteAmendmentCycles.cycle_equilibrium_beta_one_NEGATIVE
 
 end InfiniteAmendmentCycles

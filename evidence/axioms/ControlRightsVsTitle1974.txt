@@ -1,3 +1,5 @@
+'MaterialPower.ownership_not_equivalent_effective_control1974_PARTIAL' does not depend on any axioms
+'MaterialPower.ownership_not_equivalent_effective_control1974_general_NEGATIVE' does not depend on any axioms
 'MaterialPower.ownership_not_equivalent_effective_control1974_canonical_check_PARTIAL' does not depend on any axioms
 'MaterialPower.title_operation_veto_NEGATIVE' does not depend on any axioms
 'MaterialPower.witness_1974' does not depend on any axioms

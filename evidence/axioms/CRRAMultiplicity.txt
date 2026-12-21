@@ -10,3 +10,4 @@
 'CRRAMultiplicity.multiplicity_not_identification_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CRRAMultiplicity.selection_not_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CRRAMultiplicity.multiplicity_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRRAMultiplicity.zero_necessary_same_model' depends on axioms: [propext, Classical.choice, Quot.sound]

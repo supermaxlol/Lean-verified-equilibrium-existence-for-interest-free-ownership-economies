@@ -3,3 +3,5 @@
 'BeliefGrowth.growth_common' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BeliefGrowth.growth_between' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BeliefGrowth.share_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeliefGrowth.growth_between_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeliefGrowth.growth_between_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

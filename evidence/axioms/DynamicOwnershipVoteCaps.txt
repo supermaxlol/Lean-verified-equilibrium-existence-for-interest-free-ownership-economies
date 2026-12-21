@@ -10,3 +10,7 @@
 'DynamicOwnershipVoteCaps.cap_not_decentralisation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DynamicOwnershipVoteCaps.cap_evasion_free_lunch' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DynamicOwnershipVoteCaps.patience_capture_breaks_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DynamicOwnershipVoteCaps.splitting_evades_cap_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DynamicOwnershipVoteCaps.splitting_evades_cap_negative_without_hx' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

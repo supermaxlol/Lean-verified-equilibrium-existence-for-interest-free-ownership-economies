@@ -1,4 +1,6 @@
+'PriceDiscoveryFixedPoint.clearing_is_unique_fixed_point' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PriceDiscoveryFixedPoint.gap_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceDiscoveryFixedPoint.speed_destroys_discovery_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PriceDiscoveryFixedPoint.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PriceDiscoveryFixedPoint.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PriceDiscoveryFixedPoint.speed_zero_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -7,3 +7,7 @@
 'ComputeFactorSubstitution.leontief_bound_binds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeFactorSubstitution.substitution_range' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeFactorSubstitution.no_substitution_past_bottleneck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeFactorSubstitution.shares_constant_cd_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeFactorSubstitution.shares_constant_cd_NEGATIVE_dropping_hp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

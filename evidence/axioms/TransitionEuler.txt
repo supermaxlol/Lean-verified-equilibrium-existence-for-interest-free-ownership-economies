@@ -3,3 +3,5 @@
 'TransitionEuler.euler' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TransitionEuler.transversality' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TransitionEuler.cons_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransitionEuler.transversality_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransitionEuler.transversality_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

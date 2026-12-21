@@ -244,10 +244,8 @@ theorem levy_rate_two_drop_NEGATIVE :
 
 end OwnershipSuccessorDerivedKappa
 
-#print axioms
-  OwnershipSuccessorDerivedKappa.ownership_successor_derived_kappa_PARTIAL
-#print axioms
-  OwnershipSuccessorDerivedKappa.successor_does_not_pin_kappa_level_NEGATIVE
+#print axioms OwnershipSuccessorDerivedKappa.ownership_successor_derived_kappa_PARTIAL
+#print axioms OwnershipSuccessorDerivedKappa.successor_does_not_pin_kappa_level_NEGATIVE
 #print axioms OwnershipSuccessorDerivedKappa.witness_concrete
 
 #print axioms OwnershipSuccessorDerivedKappa.witnessState

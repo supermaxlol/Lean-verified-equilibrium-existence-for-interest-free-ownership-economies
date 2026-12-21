@@ -1,3 +1,14 @@
+'WelfareSelectionMultiplicityRanking.pareto_ranked_multiplicity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WelfareSelectionMultiplicityRanking.no_criterion_free_ranking_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WelfareSelectionMultiplicityRanking.selection_not_canonical_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'WelfareSelectionMultiplicityRanking.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WelfareSelectionMultiplicityRanking.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
-'WelfareSelectionMultiplicityRanking.full_coordination_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WelfareSelectionMultiplicityRanking.full_coordination_drop_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

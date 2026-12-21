@@ -2,3 +2,5 @@
 'KnifeGeneral.ae_supp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KnifeGeneral.window_return' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KnifeGeneral.ae_all_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnifeGeneral.ae_all_windows_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnifeGeneral.ae_all_windows_h0_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

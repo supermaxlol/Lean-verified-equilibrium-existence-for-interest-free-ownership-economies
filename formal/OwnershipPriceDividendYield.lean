@@ -132,7 +132,6 @@ theorem witness_concrete :
 end OwnershipPriceDividendYield
 
 #print axioms OwnershipPriceDividendYield.ownership_price_yield
-#print axioms
-  OwnershipPriceDividendYield.price_not_pinned_by_dividends_NEGATIVE
+#print axioms OwnershipPriceDividendYield.price_not_pinned_by_dividends_NEGATIVE
 #print axioms OwnershipPriceDividendYield.witness_concrete
 

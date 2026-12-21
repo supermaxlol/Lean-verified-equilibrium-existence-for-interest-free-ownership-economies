@@ -832,7 +832,7 @@ theorem witness_separated_assignment_backfill :
         (1 / 2 : ℝ) {x} := by
     intro x hx
     unfold VotingPower.Decisive VotingPower.weight at hx
-    simp only [Finset.sum_singleton, Finset.sum_const,
+    simp only [Finset.sum_const,
       Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at hx
     norm_num at hx
   refine ⟨{ evidence := ({0} : Finset (Fin 4))
@@ -906,7 +906,7 @@ theorem negative_separated_assignment_without_hsep_backfill :
         (1 / 2 : ℝ) {x} := by
     intro x hx
     unfold VotingPower.Decisive VotingPower.weight at hx
-    simp only [Finset.sum_singleton, Finset.sum_const,
+    simp only [Finset.sum_const,
       Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at hx
     norm_num at hx
   refine ⟨{ evidence := ({0} : Finset (Fin 4))

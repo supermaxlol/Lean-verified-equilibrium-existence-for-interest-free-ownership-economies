@@ -1,9 +1,17 @@
+'ComputeResilienceWelfareBoundary.resilience_frontier_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComputeResilienceWelfareBoundary.resilience_frontier_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'ComputeResilienceWelfareBoundary.ResiliencePolicy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeResilienceWelfareBoundary.consAt' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeResilienceWelfareBoundary.frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeResilienceWelfareBoundary.expected_cons_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeResilienceWelfareBoundary.resilience_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComputeResilienceWelfareBoundary.welfare_ranking_where_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeResilienceWelfareBoundary.welfare_ranking_where_valid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'ComputeResilienceWelfareBoundary.acceptance_tests_wave6' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeResilienceWelfareBoundary.boundaries_wave6' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeResilienceWelfareBoundary.worked_example_resilience' depends on axioms: [propext, Classical.choice, Quot.sound]

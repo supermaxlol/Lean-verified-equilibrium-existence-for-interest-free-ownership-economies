@@ -1,3 +1,5 @@
+'FormedDispute.witness_793' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FormedDispute.negative_793_drop_seed_contribution_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FormedDispute.empty_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FormedDispute.start_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FormedDispute.formed_dispute' depends on axioms: [propext, Classical.choice, Quot.sound]

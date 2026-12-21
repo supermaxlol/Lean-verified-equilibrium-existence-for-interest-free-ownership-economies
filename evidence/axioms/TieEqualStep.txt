@@ -6,3 +6,5 @@
 'TieEqualStep.step_out' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TieEqualStep.diff_step' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TieEqualStep.mass_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TieEqualStep.diff_step_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TieEqualStep.diff_step_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,3 +1,5 @@
 'EZHorizon.bellman_step' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EZHorizon.bellman_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EZHorizon.horizon_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EZHorizon.horizon_value_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EZHorizon.horizon_value_hbound_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

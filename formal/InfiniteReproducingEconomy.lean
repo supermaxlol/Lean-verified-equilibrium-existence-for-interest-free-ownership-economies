@@ -918,7 +918,6 @@ theorem infinite_reproducing_economy_witness :
   exact ⟨E, hL,
     (supplied_infinite_economy_projection_bundle E).1, hlimK⟩
 
-#print axioms
-  InfiniteReproducingEconomy.infinite_reproducing_economy_witness
+#print axioms InfiniteReproducingEconomy.infinite_reproducing_economy_witness
 
 end InfiniteReproducingEconomy

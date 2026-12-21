@@ -16,3 +16,4 @@
 'VotingRulesOnMenu.witnessShares' depends on axioms: [propext, Classical.choice, Quot.sound]
 'VotingRulesOnMenu.voting_rules_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'VotingRulesOnMenu.rule_choice_not_chosen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VotingRulesOnMenu.beats_irrefl_hq_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

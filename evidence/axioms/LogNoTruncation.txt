@@ -1,1 +1,3 @@
 'LogNoTruncation.log_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogNoTruncation.log_optimal_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogNoTruncation.log_optimal_without_compact_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,3 +1,5 @@
 'TwoSaverConverge.limit_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TwoSaverConverge.converges' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TwoSaverConverge.converges_frugal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoSaverConverge.converges_frugal_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoSaverConverge.converges_frugal_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

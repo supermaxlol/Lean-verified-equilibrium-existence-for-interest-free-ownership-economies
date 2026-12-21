@@ -22,3 +22,5 @@
 'LabourConverge.wrong_saving_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LabourConverge.no_depreciation_diverges' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LabourConverge.no_saving_collapses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabourConverge.witness_converge_solow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabourConverge.converge_solow_NEGATIVE_dropping_hs' depends on axioms: [propext, Classical.choice, Quot.sound]

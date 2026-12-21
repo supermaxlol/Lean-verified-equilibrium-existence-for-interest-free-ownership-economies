@@ -3,3 +3,5 @@
 'CertifiedAlgorithms.certified_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CertifiedAlgorithms.iterate_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CertifiedAlgorithms.bisection_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CertifiedAlgorithms.witness_certified_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CertifiedAlgorithms.certified_bounds_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -5,7 +5,9 @@
 'EconomicallyAdmissibleDomain.admissible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EconomicallyAdmissibleDomain.admissible_mono_floors' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EconomicallyAdmissibleDomain.admissible_implies_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
-'EconomicallyAdmissibleDomain.inDomain_iff_admissible_and_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EconomicallyAdmissibleDomain.inDomain_iff_admissible_and_caps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'EconomicallyAdmissibleDomain.KernelViable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EconomicallyAdmissibleDomain.admissible_kernel_of_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EconomicallyAdmissibleDomain.admissible_kernel_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -20,6 +22,11 @@
 'EconomicallyAdmissibleDomain.witness_coherent' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EconomicallyAdmissibleDomain.witness_admissible_and_values' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EconomicallyAdmissibleDomain.admissible_not_viable_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
-'EconomicallyAdmissibleDomain.admissible_not_kernel_above_stock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EconomicallyAdmissibleDomain.admissible_not_kernel_above_stock' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'EconomicallyAdmissibleDomain.witness_not_kernel_viable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EconomicallyAdmissibleDomain.admissible_claims_uncapped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EconomicallyAdmissibleDomain.admissible_implies_feasible_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

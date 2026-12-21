@@ -1,1 +1,3 @@
 'ResaleUnique.resale_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResaleUnique.resale_unique_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResaleUnique.resale_unique_without_strict_supply_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

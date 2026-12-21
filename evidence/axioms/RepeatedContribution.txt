@@ -25,3 +25,5 @@
 'RepeatedContribution.ownership_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RepeatedContribution.pro_rata_455' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RepeatedContribution.pro_rata_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepeatedContribution.witness_share_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepeatedContribution.share_limit_NEGATIVE_dropping_hl0' depends on axioms: [propext, Classical.choice, Quot.sound]

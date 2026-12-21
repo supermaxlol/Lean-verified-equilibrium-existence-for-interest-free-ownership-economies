@@ -600,7 +600,7 @@ theorem debt_path_without_cap_NEGATIVE :
         = witnessDebt t + witnessNetBorrowing t) ∧
       (∀ t ≤ 2, (∑ _i : Fin 2, witnessDebt t / 2)
         = witnessDebt t) ∧
-      (∀ (i : Fin 2) (t : ℕ), t ≤ 2
+      (∀ (_i : Fin 2) (t : ℕ), t ≤ 2
         → 0 ≤ witnessDebt t / 2) ∧
       witnessDebt 2 ≤ witnessDebt 0 ∧
       ¬ witnessDebt 1 ≤ (1 : ℝ) / 8 := by

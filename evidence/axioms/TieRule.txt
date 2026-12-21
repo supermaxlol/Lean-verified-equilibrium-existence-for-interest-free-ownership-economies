@@ -1,3 +1,5 @@
 'TieRule.lowest_undefeated' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TieRule.cselLow_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TieRule.foreseen_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TieRule.foreseen_low_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TieRule.foreseen_low_hf_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

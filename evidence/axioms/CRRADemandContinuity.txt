@@ -1,3 +1,5 @@
+'CRRADemandContinuity.payoff_continuous_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRRADemandContinuity.payoff_continuous_NEGATIVE_dropping_hπ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CRRADemandContinuity.payoff_without_probability_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CRRADemandContinuity.opt_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CRRADemandContinuity.upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

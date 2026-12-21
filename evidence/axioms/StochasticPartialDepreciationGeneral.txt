@@ -1,4 +1,12 @@
+'StochasticPartialDepreciationGeneral.stochastic_partial_depreciation_general_PARTIAL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StochasticPartialDepreciationGeneral.constant_share_false_general_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'StochasticPartialDepreciationGeneral.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StochasticPartialDepreciationGeneral.witnessStochGE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StochasticPartialDepreciationGeneral.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
-'StochasticPartialDepreciationGeneral.full_depreciation_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticPartialDepreciationGeneral.full_depreciation_drop_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

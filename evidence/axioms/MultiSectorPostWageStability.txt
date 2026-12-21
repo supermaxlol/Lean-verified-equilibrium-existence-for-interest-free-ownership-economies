@@ -1,2 +1,9 @@
+'MultiSectorPostWageStability.canonical_tuple_sector_income' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiSectorPostWageStability.multi_sector_post_wage_stability_PARTIAL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MultiSectorPostWageStability.pro_rata_no_convergence_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MultiSectorPostWageStability.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MultiSectorPostWageStability.canonical_tuple_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]

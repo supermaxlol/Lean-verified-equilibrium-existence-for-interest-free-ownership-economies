@@ -6,3 +6,5 @@
 'JointHouseholdSaving.goods_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
 'JointHouseholdSaving.equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
 'JointHouseholdSaving.worker_owns_nothing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointHouseholdSaving.equilibrium_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointHouseholdSaving.equilibrium_NEGATIVE_dropping_hβ1' depends on axioms: [propext, Classical.choice, Quot.sound]

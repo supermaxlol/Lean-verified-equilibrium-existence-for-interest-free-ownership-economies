@@ -1,3 +1,9 @@
+'OwnershipSuccessorDerivedKappa.ownership_successor_derived_kappa_PARTIAL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OwnershipSuccessorDerivedKappa.successor_does_not_pin_kappa_level_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'OwnershipSuccessorDerivedKappa.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OwnershipSuccessorDerivedKappa.witnessState' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OwnershipSuccessorDerivedKappa.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

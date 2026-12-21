@@ -1,1 +1,3 @@
 'ResaleDemand.resale_clears' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResaleDemand.resale_clears_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResaleDemand.resale_clears_without_continuity_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

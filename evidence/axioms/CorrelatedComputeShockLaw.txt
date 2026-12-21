@@ -8,3 +8,7 @@
 'CorrelatedComputeShockLaw.expected_shortfall_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CorrelatedComputeShockLaw.degenerate_recovers' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CorrelatedComputeShockLaw.correlation_not_hedge_by_default' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorrelatedComputeShockLaw.witness_marginalL_stochastic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorrelatedComputeShockLaw.marginalL_stochastic_NEGATIVE_dropping_hν' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

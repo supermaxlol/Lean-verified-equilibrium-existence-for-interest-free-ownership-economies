@@ -390,8 +390,7 @@ theorem witness_binding_response_backfill :
   exact binding_response 0 (1 / 2) (1 / 2) 1 (1 / 2)
     (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
-#print axioms
-  ComparativeStaticsRevaluation.witness_binding_response_backfill
+#print axioms ComparativeStaticsRevaluation.witness_binding_response_backfill
 
 /-- **NEGATIVE (backfill): dropping `hbind`.** Same own funds,
 share, initial land and sought, but land revalued to `2`:

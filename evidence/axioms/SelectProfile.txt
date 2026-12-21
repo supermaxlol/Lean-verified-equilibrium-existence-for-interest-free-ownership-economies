@@ -1,1 +1,3 @@
 'SelectProfile.least_foreseen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectProfile.least_foreseen_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectProfile.least_foreseen_hmono_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

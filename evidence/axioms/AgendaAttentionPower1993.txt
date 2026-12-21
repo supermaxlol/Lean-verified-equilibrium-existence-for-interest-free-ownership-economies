@@ -1,8 +1,12 @@
+'SocialTemporalPower.AgendaAttentionPower1993_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocialTemporalPower.agendaAttentionPower1993_general_NEGATIVE' depends on axioms: [propext]
 'SocialTemporalPower.agenda_scarcity' does not depend on any axioms
 'SocialTemporalPower.institutional1992_agenda_bridge_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SocialTemporalPower.institutional1992_agenda_bridge_NEGATIVE' depends on axioms: [propext, Quot.sound]
-'SocialTemporalPower.institutional1992_agenda_bridge_hollow' depends on axioms: [propext, Quot.sound]
-'SocialTemporalPower.agendaAttentionPower1993_canonical_check_PARTIAL' depends on axioms: [propext, Quot.sound]
-'SocialTemporalPower.witness_1993' depends on axioms: [propext, Quot.sound]
+'SocialTemporalPower.institutional1992_agenda_bridge_hollow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocialTemporalPower.agendaAttentionPower1993_canonical_check_PARTIAL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SocialTemporalPower.witness_1993' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SocialTemporalPower.agenda_leg_drop_NEGATIVE' depends on axioms: [propext, Quot.sound]
-'SocialTemporalPower.agenda_not_supplied_hollow' depends on axioms: [propext, Quot.sound]
+'SocialTemporalPower.agenda_not_supplied_hollow' depends on axioms: [propext, Classical.choice, Quot.sound]

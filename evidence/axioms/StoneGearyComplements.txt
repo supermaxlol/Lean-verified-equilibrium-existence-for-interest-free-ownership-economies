@@ -20,3 +20,5 @@
 'StoneGearyComplements.les_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StoneGearyComplements.les_two_equilibria' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StoneGearyComplements.leontief_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StoneGearyComplements.witness_1035' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StoneGearyComplements.negative_1035_drop_hγK' depends on axioms: [propext, Classical.choice, Quot.sound]

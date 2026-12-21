@@ -2,3 +2,5 @@
 'TieConvergence.mass_val' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TieConvergence.gap_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TieConvergence.gap_vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TieConvergence.gap_vanishes_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TieConvergence.gap_vanishes_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

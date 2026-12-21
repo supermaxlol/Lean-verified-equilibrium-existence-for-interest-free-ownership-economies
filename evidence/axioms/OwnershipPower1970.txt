@@ -1,4 +1,6 @@
 'MaterialPower.ownershipPower1970_canonical_check_PARTIAL' does not depend on any axioms
-'MaterialPower.ownershipPower1970_PARTIAL' does not depend on any axioms
+'MaterialPower.ownershipPower1970_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MaterialPower.income_without_control_NEGATIVE' does not depend on any axioms
 'MaterialPower.witness_1970' does not depend on any axioms
+'MaterialPower.ownershipPower1970_PARTIAL_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaterialPower.ownershipPower1970_general_NEGATIVE' depends on axioms: [propext, Quot.sound]

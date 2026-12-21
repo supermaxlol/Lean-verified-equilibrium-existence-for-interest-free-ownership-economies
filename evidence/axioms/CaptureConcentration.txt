@@ -4,3 +4,10 @@
 'CaptureConcentration.majority_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CaptureConcentration.witness_herfindahl' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CaptureConcentration.herfindahl_le_one_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CaptureConcentration.herfindahl_persists_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CaptureConcentration.herfindahl_persists_composition_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CaptureConcentration.herfindahl_persists_composition_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

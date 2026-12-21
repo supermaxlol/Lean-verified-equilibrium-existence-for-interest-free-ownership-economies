@@ -1,3 +1,5 @@
 'SavingPositive.saving_zero_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SavingPositive.saving_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SavingPositive.agg_pos_of_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SavingPositive.saving_pos_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SavingPositive.saving_pos_hD_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

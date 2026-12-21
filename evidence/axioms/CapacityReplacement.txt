@@ -4,3 +4,6 @@
 'CapacityReplacement.no_replacement_decays' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CapacityReplacement.witness_replacement_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CapacityReplacement.replacement_holds_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapacityReplacement.replacement_no_gap_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapacityReplacement.replacement_no_gap_composition_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapacityReplacement.replacement_no_gap_composition_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

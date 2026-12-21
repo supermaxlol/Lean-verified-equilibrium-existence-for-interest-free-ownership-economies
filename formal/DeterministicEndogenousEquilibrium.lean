@@ -804,8 +804,7 @@ theorem deterministic_exists_witness :
       fun t => (h.2.choose_spec.choose_spec.2 t).1⟩,
     hL, hK, hKc⟩
 
-#print axioms
-  DeterministicEndogenousEquilibrium.deterministic_exists_witness
+#print axioms DeterministicEndogenousEquilibrium.deterministic_exists_witness
 
 end DeterministicEndogenousEquilibrium
 

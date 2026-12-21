@@ -1,11 +1,28 @@
+'ComputeEquilibriumMultiplicityBoundaries.parameter_identification_boundary_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'ComputeEquilibriumMultiplicityBoundaries.observables' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeEquilibriumMultiplicityBoundaries.IdentifiedSet' does not depend on any axioms
 'ComputeEquilibriumMultiplicityBoundaries.ParameterIdentified' does not depend on any axioms
 'ComputeEquilibriumMultiplicityBoundaries.fibre_characterisation' does not depend on any axioms
-'ComputeEquilibriumMultiplicityBoundaries.aggregates_unique_splits_free' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComputeEquilibriumMultiplicityBoundaries.state_price_identified_set' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComputeEquilibriumMultiplicityBoundaries.parameter_identification_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComputeEquilibriumMultiplicityBoundaries.multiplicity_regressions' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComputeEquilibriumMultiplicityBoundaries.multiplicity_not_identification_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComputeEquilibriumMultiplicityBoundaries.identification_not_existence' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComputeEquilibriumMultiplicityBoundaries.log_curvature_saving_rate_not_identified_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeEquilibriumMultiplicityBoundaries.aggregates_unique_splits_free' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComputeEquilibriumMultiplicityBoundaries.state_price_identified_set' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComputeEquilibriumMultiplicityBoundaries.parameter_identification_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComputeEquilibriumMultiplicityBoundaries.multiplicity_regressions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComputeEquilibriumMultiplicityBoundaries.multiplicity_not_identification_failure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComputeEquilibriumMultiplicityBoundaries.identification_not_existence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComputeEquilibriumMultiplicityBoundaries.log_curvature_saving_rate_not_identified_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

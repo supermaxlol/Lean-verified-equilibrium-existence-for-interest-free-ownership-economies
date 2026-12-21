@@ -2,3 +2,5 @@
 'PatienceSpillover.wage_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PatienceSpillover.spillover' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PatienceSpillover.return_falls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PatienceSpillover.spillover_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PatienceSpillover.spillover_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

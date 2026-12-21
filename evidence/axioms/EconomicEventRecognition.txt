@@ -26,7 +26,9 @@
 'EconomicEventRecognition.negative_certified_not_done' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EconomicEventRecognition.negative_false_job_funds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EconomicEventRecognition.negative_unrecognised_unpaid' depends on axioms: [propext, Classical.choice, Quot.sound]
-'EconomicEventRecognition.negative_recognised_unsettled_not_cash' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EconomicEventRecognition.negative_recognised_unsettled_not_cash' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'EconomicEventRecognition.negative_ledger_not_cash' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EconomicEventRecognition.negative_duplicate_event' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EconomicEventRecognition.negative_recognition_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -37,3 +39,4 @@
 'EconomicEventRecognition.witnessPackage' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EconomicEventRecognition.witness_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EconomicEventRecognition.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EconomicEventRecognition.economic_event_recognition_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

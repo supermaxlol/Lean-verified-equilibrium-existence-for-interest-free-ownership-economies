@@ -22,3 +22,5 @@
 'InfiniteOptimal.optimal_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InfiniteOptimal.exampleModel_M' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InfiniteOptimal.hypotheses_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteOptimal.witness_plan_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteOptimal.plan_mem_NEGATIVE_dropping_hk' depends on axioms: [propext, Classical.choice, Quot.sound]

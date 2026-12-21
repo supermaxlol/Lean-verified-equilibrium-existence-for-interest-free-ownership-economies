@@ -1,2 +1,4 @@
 'RetentionIdeal.sp_of_concave' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RetentionIdeal.voted_undefeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RetentionIdeal.voted_undefeated_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RetentionIdeal.voted_undefeated_without_concavity_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

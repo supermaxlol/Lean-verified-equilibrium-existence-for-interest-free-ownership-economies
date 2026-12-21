@@ -2,13 +2,20 @@
 'EndogenousFactorPriceClearing.clearing_price_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousFactorPriceClearing.clearing_regimes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousFactorPriceClearing.clearing_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
-'EndogenousFactorPriceClearing.no_clearing_below_cost_or_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousFactorPriceClearing.no_clearing_below_cost_or_capacity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'EndogenousFactorPriceClearing.clearing_price_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousFactorPriceClearing.scarcity_price_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousFactorPriceClearing.clearing_of_price' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousFactorPriceClearing.slack_clearing_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousFactorPriceClearing.endogenous_clearing_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousFactorPriceClearing.network_instance' depends on axioms: [propext, Classical.choice, Quot.sound]
-'EndogenousFactorPriceClearing.network_price_not_pinned_by_technology' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousFactorPriceClearing.network_price_not_pinned_by_technology' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'EndogenousFactorPriceClearing.witness_unit_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousFactorPriceClearing.witness_clearing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousFactorPriceClearing.endogenous_clearing_exists_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

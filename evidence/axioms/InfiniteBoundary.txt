@@ -13,3 +13,5 @@
 'InfiniteBoundary.wrong_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InfiniteBoundary.no_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InfiniteBoundary.growth_no_bgp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteBoundary.growth_no_bgp_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteBoundary.growth_no_bgp_NEGATIVE_hdg' depends on axioms: [propext, Classical.choice, Quot.sound]

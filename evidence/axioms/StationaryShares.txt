@@ -2,3 +2,5 @@
 'StationaryShares.Zlim_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StationaryShares.Zlim_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StationaryShares.law_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StationaryShares.Zlim_indep_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StationaryShares.Zlim_indep_he_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

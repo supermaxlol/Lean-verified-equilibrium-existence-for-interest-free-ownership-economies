@@ -144,11 +144,9 @@ theorem speed_zero_drop_NEGATIVE :
 
 end PriceDiscoveryFixedPoint
 
-#print axioms
-  PriceDiscoveryFixedPoint.clearing_is_unique_fixed_point
+#print axioms PriceDiscoveryFixedPoint.clearing_is_unique_fixed_point
 #print axioms PriceDiscoveryFixedPoint.gap_contraction
-#print axioms
-  PriceDiscoveryFixedPoint.speed_destroys_discovery_NEGATIVE
+#print axioms PriceDiscoveryFixedPoint.speed_destroys_discovery_NEGATIVE
 #print axioms PriceDiscoveryFixedPoint.witness_concrete
 
 #print axioms PriceDiscoveryFixedPoint.headline_witness

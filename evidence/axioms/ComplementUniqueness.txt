@@ -7,3 +7,5 @@
 'ComplementUniqueness.hetero_unique_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComplementUniqueness.crra_hetero_unique_all' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComplementUniqueness.crra_hetero_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplementUniqueness.crra_hetero_exists_unique_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplementUniqueness.crra_hetero_exists_unique_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

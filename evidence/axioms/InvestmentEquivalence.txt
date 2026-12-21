@@ -7,3 +7,9 @@
 'InvestmentEquivalence.equivalence_fails_collateral' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InvestmentEquivalence.equivalence_fails_rate_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InvestmentEquivalence.investment_equivalence_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvestmentEquivalence.investment_equivalence_headline_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InvestmentEquivalence.equivalence_without_hnodefault_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

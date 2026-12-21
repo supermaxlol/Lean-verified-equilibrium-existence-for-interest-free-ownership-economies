@@ -3,3 +3,5 @@
 'LabourEquilibrium.exists_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LabourEquilibrium.equilibrium_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LabourEquilibrium.exists_unique_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabourEquilibrium.exists_unique_equilibrium_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabourEquilibrium.exists_unique_equilibrium_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

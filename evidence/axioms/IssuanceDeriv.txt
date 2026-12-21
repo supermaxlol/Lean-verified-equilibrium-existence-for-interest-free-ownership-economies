@@ -1,1 +1,3 @@
 'IssuanceDeriv.unique_of_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IssuanceDeriv.unique_of_kernel_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IssuanceDeriv.unique_of_kernel_hp_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

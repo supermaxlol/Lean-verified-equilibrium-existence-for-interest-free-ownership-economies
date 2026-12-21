@@ -5,3 +5,5 @@
 'PayoutPath.payout_below_rises' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PayoutPath.payout_above_falls' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PayoutPath.payout_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PayoutPath.payout_limit_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PayoutPath.payout_limit_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

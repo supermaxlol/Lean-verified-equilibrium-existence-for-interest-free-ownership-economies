@@ -5,3 +5,5 @@
 'ReachableSplits.possible_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ReachableSplits.possible_not_single' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ReachableSplits.reached_uniform_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReachableSplits.possible_rest_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReachableSplits.possible_rest_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

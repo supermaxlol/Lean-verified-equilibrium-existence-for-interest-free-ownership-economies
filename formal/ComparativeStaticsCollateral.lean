@@ -339,8 +339,7 @@ theorem witness_strict_on_binding_backfill :
   exact strict_on_binding (χ₁ := (1 : ℝ) / 4) (χ₂ := (1 : ℝ) / 2)
     (by norm_num) 0 1 1 (by norm_num) (by norm_num) (by norm_num)
 
-#print axioms
-  ComparativeStaticsCollateral.witness_strict_on_binding_backfill
+#print axioms ComparativeStaticsCollateral.witness_strict_on_binding_backfill
 
 /-- **NEGATIVE (backfill): dropping `hland`.** Same own funds,
 sought and shares, but land `0`: `hχ`, `hbind` and `hpos` of

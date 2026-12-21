@@ -1,3 +1,5 @@
 'KnifeAtkinson.null_A' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KnifeAtkinson.recurrent' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KnifeAtkinson.path_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnifeAtkinson.recurrent_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnifeAtkinson.recurrent_h0_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

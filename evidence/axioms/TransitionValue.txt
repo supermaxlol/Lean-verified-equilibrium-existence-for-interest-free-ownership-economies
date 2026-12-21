@@ -1,3 +1,5 @@
 'TransitionValue.log_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TransitionValue.value' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TransitionValue.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransitionValue.optimal_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransitionValue.optimal_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

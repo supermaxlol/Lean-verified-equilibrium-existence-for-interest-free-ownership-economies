@@ -3,3 +3,5 @@
 'NoGrantConcentration.le_one_of_simplex' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NoGrantConcentration.share_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NoGrantConcentration.less_patient_vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoGrantConcentration.less_patient_vanishes_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoGrantConcentration.less_patient_vanishes_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

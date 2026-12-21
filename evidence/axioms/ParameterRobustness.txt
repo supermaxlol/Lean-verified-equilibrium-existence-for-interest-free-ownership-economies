@@ -2,3 +2,5 @@
 'ParameterRobustness.output_upper_robust' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ParameterRobustness.output_lower_robust' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ParameterRobustness.output_robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParameterRobustness.witness_output_robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParameterRobustness.output_robust_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

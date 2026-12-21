@@ -3,3 +3,5 @@
 'EventEconomy.payable_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EventEconomy.institutional_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EventEconomy.institutional_and_network_bundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EventEconomy.witness_institutional_and_network_bundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EventEconomy.institutional_and_network_bundle_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

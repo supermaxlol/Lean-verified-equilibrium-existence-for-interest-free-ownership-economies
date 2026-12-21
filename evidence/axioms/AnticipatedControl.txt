@@ -5,3 +5,5 @@
 'AnticipatedControl.no_design_better' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AnticipatedControl.unanimous' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AnticipatedControl.wealth_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AnticipatedControl.exists_eq_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AnticipatedControl.exists_eq_hcov_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -378,24 +378,18 @@ theorem canonical_tuple_interior_coordinates
     CanonicalJointTuple.equilibrium_derived_coordinates h t
   exact ⟨(h.viable t).1, (h.viable t).2, (h.date t).ph_pos, hs⟩
 
-#print axioms
-  EnvelopeInteriorityTVC.canonical_tuple_interior_coordinates
+#print axioms EnvelopeInteriorityTVC.canonical_tuple_interior_coordinates
 
 end EnvelopeInteriorityTVC
 
-#print axioms
-  EnvelopeInteriorityTVC.envelope_euler_finite_optimum
+#print axioms EnvelopeInteriorityTVC.envelope_euler_finite_optimum
 #print axioms EnvelopeInteriorityTVC.crra_marginal_hasDerivAt
-#print axioms
-  EnvelopeInteriorityTVC.crra_supergradient_interior
+#print axioms EnvelopeInteriorityTVC.crra_supergradient_interior
 #print axioms EnvelopeInteriorityTVC.crra_euler_growth
-#print axioms
-  EnvelopeInteriorityTVC.concave_interior_supergradient
-#print axioms
-  EnvelopeInteriorityTVC.inada_no_supergradient_at_corner
+#print axioms EnvelopeInteriorityTVC.concave_interior_supergradient
+#print axioms EnvelopeInteriorityTVC.inada_no_supergradient_at_corner
 #print axioms EnvelopeInteriorityTVC.tvc_of_bounded
-#print axioms
-  EnvelopeInteriorityTVC.corner_supergradient_NEGATIVE
+#print axioms EnvelopeInteriorityTVC.corner_supergradient_NEGATIVE
 #print axioms EnvelopeInteriorityTVC.tvc_unbounded_NEGATIVE
 #print axioms EnvelopeInteriorityTVC.witness_concrete
 #print axioms EnvelopeInteriorityTVC.canonical_tuple_bridge

@@ -1,1 +1,3 @@
 'EnergyConstitution.energy_constitution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EnergyConstitution.energy_constitution_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EnergyConstitution.energy_constitution_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

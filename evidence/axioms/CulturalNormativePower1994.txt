@@ -1,6 +1,8 @@
+'SocialTemporalPower.CulturalNormativePower1994_PARTIAL' does not depend on any axioms
+'SocialTemporalPower.culturalNormativePower1994_general_NEGATIVE' depends on axioms: [propext]
 'SocialTemporalPower.coherent_not_both' does not depend on any axioms
 'SocialTemporalPower.canonicalNorms_coherent' depends on axioms: [propext]
 'SocialTemporalPower.culturalNormativePower1994_canonical_check_PARTIAL' depends on axioms: [propext, Quot.sound]
-'SocialTemporalPower.witness_1994' depends on axioms: [propext, Quot.sound]
+'SocialTemporalPower.witness_1994' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SocialTemporalPower.norm_leg_drop_NEGATIVE' depends on axioms: [propext, Quot.sound]
 'SocialTemporalPower.norm_not_supplied_hollow' depends on axioms: [propext]

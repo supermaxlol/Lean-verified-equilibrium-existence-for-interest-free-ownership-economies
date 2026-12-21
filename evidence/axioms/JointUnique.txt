@@ -1,1 +1,3 @@
 'JointUnique.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointUnique.unique_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointUnique.unique_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

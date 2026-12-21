@@ -1,6 +1,9 @@
 'NormalisationIdentification.normalised_sum_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NormalisationIdentification.saveStep_normalised' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NormalisationIdentification.normalised_unique_in_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormalisationIdentification.normalisation_loses_level_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'NormalisationIdentification.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NormalisationIdentification.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NormalisationIdentification.scale_one_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

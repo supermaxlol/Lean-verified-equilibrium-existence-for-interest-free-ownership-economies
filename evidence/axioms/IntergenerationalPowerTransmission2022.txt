@@ -5,7 +5,9 @@
 'PowerDistribution.reproduction_bridge_NEGATIVE' depends on axioms: [propext, Quot.sound]
 'PowerDistribution.reproduction_bridge_hollow' depends on axioms: [propext]
 'PowerDistribution.intergenerationalPowerTransmission2022_canonical_check_PARTIAL' depends on axioms: [propext]
-'PowerDistribution.intergenerationalPowerTransmission2022_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerDistribution.intergenerationalPowerTransmission2022_PARTIAL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'PowerDistribution.witness_2022' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PowerDistribution.transmission_leg_drop_NEGATIVE' depends on axioms: [propext]
 'PowerDistribution.transmission_not_supplied_hollow' depends on axioms: [propext]

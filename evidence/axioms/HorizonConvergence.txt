@@ -15,3 +15,5 @@
 'HorizonConvergence.consumption_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HorizonConvergence.holdings_converge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HorizonConvergence.aggregate_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HorizonConvergence.horizon_optimal_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HorizonConvergence.horizon_optimal_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -11,3 +11,7 @@
 'HeterogeneousComputeOperators.equal_cost_split_free' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HeterogeneousComputeOperators.cheapest_cannot_serve_all' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HeterogeneousComputeOperators.register_capacity_consistency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeterogeneousComputeOperators.frontier_cost_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeterogeneousComputeOperators.frontier_cost_NEGATIVE_dropping_feasible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

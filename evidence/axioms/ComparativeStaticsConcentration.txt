@@ -9,7 +9,21 @@
 'ComparativeStaticsConcentration.lenderSharePath_zero_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComparativeStaticsConcentration.lenderSharePath_tendsto_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComparativeStaticsConcentration.floor_caps_static' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComparativeStaticsConcentration.observable_topShare_mono_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComparativeStaticsConcentration.observable_topShare_mono_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'ComparativeStaticsConcentration.concentration_prediction' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComparativeStaticsConcentration.concentration_not_debt_signature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComparativeStaticsConcentration.concentration_not_debt_signature' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'ComparativeStaticsConcentration.concentration_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComparativeStaticsConcentration.lenderShare_eq_transferStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComparativeStaticsConcentration.lenderShare_strict_gap_of_transferStep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComparativeStaticsConcentration.witness_lenderShare_strict_gap_backfill' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComparativeStaticsConcentration.negative_lenderShare_strict_gap_without_ha1_backfill' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

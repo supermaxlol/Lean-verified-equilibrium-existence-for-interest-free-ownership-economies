@@ -2,3 +2,5 @@
 'FlatExists.flat_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FlatExists.E_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FlatExists.strict_debreu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatExists.strict_debreu_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatExists.strict_debreu_hW_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

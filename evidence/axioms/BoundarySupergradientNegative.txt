@@ -1,2 +1,10 @@
+'BoundarySupergradientNegative.no_supergradient_at_corner_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundarySupergradientNegative.log_supergradient_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundarySupergradientNegative.log_candidate_fails_at_zero_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundarySupergradientNegative.kink_supergradients_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BoundarySupergradientNegative.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BoundarySupergradientNegative.kink_slope_two_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

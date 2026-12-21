@@ -6,3 +6,6 @@
 'UncertainChoice.finite_horizon_730' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UncertainChoice.log_shock_746' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UncertainChoice.log_shock_any_R_850' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UncertainChoice.log_saving_policy_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UncertainChoice.log_saving_policy_composition_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UncertainChoice.log_saving_policy_composition_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

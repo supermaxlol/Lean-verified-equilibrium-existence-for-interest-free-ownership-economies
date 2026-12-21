@@ -5,3 +5,7 @@
 'PriceOfTimeAndRiba.household_shadow_rates_strictly_differ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PriceOfTimeAndRiba.salam_restores_efficiency' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PriceOfTimeAndRiba.salam_arrow_debreu_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceOfTimeAndRiba.salam_arrow_debreu_equivalence_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceOfTimeAndRiba.salam_arrow_debreu_equivalence_negative_drop_hlw0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

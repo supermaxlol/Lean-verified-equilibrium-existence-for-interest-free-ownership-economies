@@ -2,3 +2,5 @@
 'StakeSlash.unanimous_best' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StakeSlash.truthful_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StakeSlash.collusive_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StakeSlash.truthful_equilibrium_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StakeSlash.truthful_equilibrium_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

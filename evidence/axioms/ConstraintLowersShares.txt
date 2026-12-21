@@ -1,2 +1,4 @@
 'ConstraintLowersShares.unconstrained_above_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ConstraintLowersShares.constraint_lowers_shares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstraintLowersShares.constraint_lowers_shares_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstraintLowersShares.constraint_lowers_shares_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

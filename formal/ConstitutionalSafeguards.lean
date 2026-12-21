@@ -893,7 +893,6 @@ theorem safeguard_amendment_needs_unanimity_hc_drop_NEGATIVE :
   rw [htot, hS]
   norm_num
 
-#print axioms
-  ConstitutionalSafeguards.safeguard_amendment_needs_unanimity_hc_drop_NEGATIVE
+#print axioms ConstitutionalSafeguards.safeguard_amendment_needs_unanimity_hc_drop_NEGATIVE
 
 end ConstitutionalSafeguards

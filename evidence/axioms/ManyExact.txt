@@ -14,3 +14,5 @@
 'ManyExact.squeeze_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ManyExact.power_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ManyExact.cond_iff_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManyExact.power_exact_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManyExact.power_exact_hb_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

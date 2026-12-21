@@ -3,3 +3,6 @@
 'StochasticBoundaries.knife_edge_1049' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StochasticBoundaries.nonergodic_1049' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StochasticBoundaries.ergodic_takeover_1049' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticBoundaries.ratio_ergodic_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticBoundaries.ratio_ergodic_composition_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticBoundaries.ratio_ergodic_composition_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

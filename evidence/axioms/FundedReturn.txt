@@ -1,3 +1,5 @@
+'FundedReturn.witness_788' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FundedReturn.negative_788_drop_tranche_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GatedPath.gated_path' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GatedPath.executed_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GatedPath.logs_certified' depends on axioms: [propext, Classical.choice, Quot.sound]

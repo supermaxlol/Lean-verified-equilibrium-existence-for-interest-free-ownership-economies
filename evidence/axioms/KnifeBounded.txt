@@ -2,3 +2,5 @@
 'KnifeBounded.freq_big' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KnifeBounded.ae_unbdd' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KnifeBounded.ae_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnifeBounded.ae_returns_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnifeBounded.ae_returns_h0_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

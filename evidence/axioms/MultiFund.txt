@@ -7,3 +7,5 @@
 'MultiFund.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MultiFund.tau_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MultiFund.multi_fund' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiFund.multi_fund_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiFund.multi_fund_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

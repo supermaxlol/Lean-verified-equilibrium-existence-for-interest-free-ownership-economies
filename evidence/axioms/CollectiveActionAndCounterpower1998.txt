@@ -2,8 +2,16 @@
 'SocialTemporalPower.coalition1988_bridge_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SocialTemporalPower.coalition1988_bridge_NEGATIVE' depends on axioms: [propext]
 'SocialTemporalPower.coalition1988_bridge_hollow' depends on axioms: [propext]
-'SocialTemporalPower.collectiveActionAndCounterpower1998_canonical_check_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SocialTemporalPower.collectiveActionAndCounterpower1998_PARTIAL' depends on axioms: [propext, Quot.sound]
+'SocialTemporalPower.collectiveActionAndCounterpower1998_canonical_check_PARTIAL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SocialTemporalPower.collectiveActionAndCounterpower1998_PARTIAL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'SocialTemporalPower.witness_1998' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SocialTemporalPower.counterpower_leg_drop_NEGATIVE' does not depend on any axioms
 'SocialTemporalPower.counterpower_not_supplied_hollow' does not depend on any axioms
+'SocialTemporalPower.collectiveActionAndCounterpower1998_PARTIAL_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SocialTemporalPower.collectiveActionAndCounterpower1998_general_NEGATIVE' depends on axioms: [propext]

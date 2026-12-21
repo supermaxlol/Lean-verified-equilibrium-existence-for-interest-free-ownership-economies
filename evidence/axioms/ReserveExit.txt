@@ -12,3 +12,5 @@
 'ReserveExit.nav_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ReserveExit.cash_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ReserveExit.drains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReserveExit.witness_1033' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReserveExit.negative_1033_drop_hρ' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -4,3 +4,6 @@
 'Inheritance.levy_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Inheritance.levy_total' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Inheritance.no_levy_persists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Inheritance.levy_estate_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Inheritance.levy_estate_composition_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Inheritance.levy_estate_composition_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -4,3 +4,5 @@
 'IncomeFixedPoint.S_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IncomeFixedPoint.S_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IncomeFixedPoint.fixed_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncomeFixedPoint.fixed_point_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncomeFixedPoint.fixed_point_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

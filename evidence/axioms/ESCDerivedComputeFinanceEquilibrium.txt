@@ -2,9 +2,19 @@
 'ESCDerivedComputeFinanceEquilibrium.institutionalCost' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ESCDerivedComputeFinanceEquilibrium.costShare' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ESCDerivedComputeFinanceEquilibrium.IsEscEquilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ESCDerivedComputeFinanceEquilibrium.esc_equilibrium_exists_restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ESCDerivedComputeFinanceEquilibrium.esc_equilibrium_exists_restricted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'ESCDerivedComputeFinanceEquilibrium.equilibrium_accounting' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ESCDerivedComputeFinanceEquilibrium.institutional_cost_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ESCDerivedComputeFinanceEquilibrium.institutional_cost_share' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'ESCDerivedComputeFinanceEquilibrium.acceptance_tests_wave8' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ESCDerivedComputeFinanceEquilibrium.worked_example_esc_finance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ESCDerivedComputeFinanceEquilibrium.worked_example_esc_finance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'ESCDerivedComputeFinanceEquilibrium.boundaries_wave8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ESCDerivedComputeFinanceEquilibrium.witnessEsc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ESCDerivedComputeFinanceEquilibrium.witnessEscBad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ESCDerivedComputeFinanceEquilibrium.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ESCDerivedComputeFinanceEquilibrium.he_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

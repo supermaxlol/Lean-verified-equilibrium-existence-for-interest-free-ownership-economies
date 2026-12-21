@@ -4,3 +4,5 @@
 'EnergySupplyInvestment.energy_scarce' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EnergySupplyInvestment.generation_pays_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EnergySupplyInvestment.extra_hardware_idle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EnergySupplyInvestment.two_markets_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EnergySupplyInvestment.two_markets_NEGATIVE_dropping_hc' depends on axioms: [propext, Classical.choice, Quot.sound]

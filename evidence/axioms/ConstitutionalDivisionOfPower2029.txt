@@ -1,5 +1,16 @@
 'CountervailingPower.division_imp_formal' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CountervailingPower.constitutionalDivisionOfPower2029_canonical_check_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountervailingPower.constitutionalDivisionOfPower2029_canonical_check_PARTIAL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'CountervailingPower.witness_2029' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CountervailingPower.division_leg_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CountervailingPower.division_not_supplied_hollow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountervailingPower.constitutionalDivisionOfPower2029_PARTIAL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CountervailingPower.constitutionalDivisionOfPower2029_PARTIAL_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CountervailingPower.constitutionalDivisionOfPower2029_general_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -6,16 +6,33 @@
 'FiniteHorizonEndogenousExistence.kernelAt_subset_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FiniteHorizonEndogenousExistence.kernelAt_succ_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FiniteHorizonEndogenousExistence.kernelAt_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FiniteHorizonEndogenousExistence.kernelAt_iff_exists_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FiniteHorizonEndogenousExistence.finite_existence_from_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHorizonEndogenousExistence.kernelAt_iff_exists_equilibrium' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiniteHorizonEndogenousExistence.finite_existence_from_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'FiniteHorizonEndogenousExistence.good_subset_viableForever' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FiniteHorizonEndogenousExistence.stage1324_kernel_subset_viableForever' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FiniteHorizonEndogenousExistence.successor_closure_on_stage1324_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHorizonEndogenousExistence.stage1324_kernel_subset_viableForever' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiniteHorizonEndogenousExistence.successor_closure_on_stage1324_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'FiniteHorizonEndogenousExistence.successorClosure1324_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FiniteHorizonEndogenousExistence.viableForever_greatest_good_of_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FiniteHorizonEndogenousExistence.endogenous_existence_from_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FiniteHorizonEndogenousExistence.governed_existence_from_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHorizonEndogenousExistence.viableForever_greatest_good_of_closure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiniteHorizonEndogenousExistence.endogenous_existence_from_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiniteHorizonEndogenousExistence.governed_existence_from_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'FiniteHorizonEndogenousExistence.idleState' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FiniteHorizonEndogenousExistence.domain_not_viable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FiniteHorizonEndogenousExistence.kernel_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FiniteHorizonEndogenousExistence.acceptance_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHorizonEndogenousExistence.finite_existence_from_kernel_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

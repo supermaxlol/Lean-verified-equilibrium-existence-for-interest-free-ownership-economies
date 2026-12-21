@@ -5,3 +5,5 @@
 'CRRAComputeHouseholds.compute_share_price_response' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CRRAComputeHouseholds.precautionary_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CRRAComputeHouseholds.log_not_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRRAComputeHouseholds.crra_demand_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRRAComputeHouseholds.crra_demand_negative_theta_one' depends on axioms: [propext, Classical.choice, Quot.sound]

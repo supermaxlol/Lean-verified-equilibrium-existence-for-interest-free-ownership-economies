@@ -1,2 +1,4 @@
 'LogHorizonHist.plan_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogHorizonHist.policy_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogHorizonHist.plan_bound_policy_value_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogHorizonHist.policy_value_hrs_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

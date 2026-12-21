@@ -1,3 +1,5 @@
+'WelfareComparison.witness_no_general_ranking_backfill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WelfareComparison.negative_pareto_without_strict_backfill' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WelfareComparison.ParetoDominates' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WelfareComparison.operatorConsumption' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WelfareComparison.funderConsumption' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1559,7 +1559,6 @@ theorem backward_induction_hc0_drop_NEGATIVE :
     by simp [witnessGameA, witnessMenu], hc_out,
     fun hpath => hc_out (hpath 0).1⟩
 
-#print axioms
-  AmendmentBackwardInduction.backward_induction_hc0_drop_NEGATIVE
+#print axioms AmendmentBackwardInduction.backward_induction_hc0_drop_NEGATIVE
 
 end AmendmentBackwardInduction

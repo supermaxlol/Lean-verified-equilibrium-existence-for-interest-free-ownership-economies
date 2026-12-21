@@ -4,3 +4,5 @@
 'ShareDynamics.excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ShareDynamics.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ShareDynamics.equal_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShareDynamics.entry_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShareDynamics.entry_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

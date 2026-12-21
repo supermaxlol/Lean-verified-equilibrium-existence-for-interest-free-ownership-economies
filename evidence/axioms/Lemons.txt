@@ -1,2 +1,4 @@
 'Lemons.trade_needs_gains' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Lemons.unravel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lemons.trade_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lemons.trade_without_nonneg_g_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

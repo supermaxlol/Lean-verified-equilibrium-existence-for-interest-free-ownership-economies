@@ -3,3 +3,6 @@
 'EvidenceSafety.no_double_recognition_1063' depends on axioms: [propext, Quot.sound]
 'EvidenceSafety.consistency_539' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EvidenceSafety.esc_1069' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceSafety.invariant_consistency_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceSafety.invariant_consistency_composition_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceSafety.invariant_consistency_composition_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -12,3 +12,5 @@
 'GovernanceExit.safeguard_protects_incumbent' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GovernanceExit.cycle_bias_with_exit_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GovernanceExit.governance_exit_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GovernanceExit.both_channels_closed_witness_1307' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GovernanceExit.negative_drop_hqlo_1307' depends on axioms: [propext, Classical.choice, Quot.sound]

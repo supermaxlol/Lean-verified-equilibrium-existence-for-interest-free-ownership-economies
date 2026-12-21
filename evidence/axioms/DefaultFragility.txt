@@ -27,3 +27,9 @@
 'DefaultFragility.witnessChain' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DefaultFragility.baseChain' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DefaultFragility.default_fragility_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefaultFragility.backfillChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefaultFragility.witness_defaults_all_from_backfill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefaultFragility.backfillSlackChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefaultFragility.negative_defaults_all_from_without_hslack_backfill' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

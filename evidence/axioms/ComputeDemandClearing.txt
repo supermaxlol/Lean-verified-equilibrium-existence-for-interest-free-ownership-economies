@@ -4,3 +4,5 @@
 'ComputeDemandClearing.short_run_full' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeDemandClearing.short_run_idle' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeDemandClearing.demand_fall_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeDemandClearing.long_run_iff_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeDemandClearing.long_run_iff_NEGATIVE_dropping_hc' depends on axioms: [propext, Classical.choice, Quot.sound]

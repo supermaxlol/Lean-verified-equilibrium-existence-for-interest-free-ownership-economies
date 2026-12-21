@@ -2,3 +2,5 @@
 'ContinuousRevealed.continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ContinuousRevealed.quasiconcave' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ContinuousRevealed.decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousRevealed.decomposition_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousRevealed.decomposition_hW_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

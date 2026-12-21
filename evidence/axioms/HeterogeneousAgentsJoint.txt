@@ -1,3 +1,7 @@
+'HeterogeneousAgentsJoint.heterogeneous_agents_joint_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeterogeneousAgentsJoint.consumption_share_not_wealth_share_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'HeterogeneousAgentsJoint.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HeterogeneousAgentsJoint.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HeterogeneousAgentsJoint.wealth_sum_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

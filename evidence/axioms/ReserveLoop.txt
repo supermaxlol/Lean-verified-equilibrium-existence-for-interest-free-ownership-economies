@@ -1,1 +1,3 @@
 'ReserveLoop.reserve_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReserveLoop.reserve_loop_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReserveLoop.reserve_loop_without_beta_pos_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

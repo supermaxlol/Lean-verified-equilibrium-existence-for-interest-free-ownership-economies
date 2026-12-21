@@ -4,3 +4,5 @@
 'ShockRange.factor_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ShockRange.ill_posed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ShockRange.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShockRange.range_invariant_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShockRange.range_invariant_without_bound_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

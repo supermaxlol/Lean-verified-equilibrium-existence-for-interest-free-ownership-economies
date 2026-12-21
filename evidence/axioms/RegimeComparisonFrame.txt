@@ -1,3 +1,5 @@
+'RegimeComparisonFrame.restriction_recovers_r0_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegimeComparisonFrame.restriction_without_hbanned_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RegimeComparisonFrame.same_economy_shadow_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RegimeComparisonFrame.restriction_recovers_r0' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RegimeComparisonFrame.restriction_governed_recovers_r0' depends on axioms: [propext, Classical.choice, Quot.sound]

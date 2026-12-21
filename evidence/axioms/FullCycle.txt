@@ -11,3 +11,5 @@
 'FullCycle.full_accounts' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FullCycle.ftotal_step' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FullCycle.fsaving_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullCycle.fstep_exists_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullCycle.fstep_exists_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,2 +1,9 @@
+'HeterogeneityEntryExitESC.canonical_tuple_active_sector_esc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeterogeneityEntryExitESC.heterogeneity_entry_exit_esc_PARTIAL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HeterogeneityEntryExitESC.productivity_not_selection_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'HeterogeneityEntryExitESC.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HeterogeneityEntryExitESC.canonical_tuple_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]

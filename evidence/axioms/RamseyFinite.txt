@@ -4,3 +4,5 @@
 'RamseyFinite.feasible_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyFinite.exists_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyFinite.terminal_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyFinite.exists_optimal_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyFinite.exists_optimal_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

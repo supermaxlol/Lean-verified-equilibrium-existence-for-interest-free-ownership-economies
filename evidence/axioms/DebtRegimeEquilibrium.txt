@@ -1,3 +1,4 @@
+'DebtRegimeEquilibrium.debt_path_without_cap_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DebtRegimeEquilibrium.interestOn_eq_premium' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DebtRegimeEquilibrium.funding_identity_debt' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DebtRegimeEquilibrium.debt_funding_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -8,7 +9,9 @@
 'DebtRegimeEquilibrium.arbitrage_trichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DebtRegimeEquilibrium.debt_without_cap_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DebtRegimeEquilibrium.debt_equilibrium_from_supplied_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
-'DebtRegimeEquilibrium.governed_debt_equilibrium_from_supplied_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DebtRegimeEquilibrium.governed_debt_equilibrium_from_supplied_parts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'DebtRegimeEquilibrium.rate_above_return_no_debt' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DebtRegimeEquilibrium.issuance_at_debt_funds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DebtRegimeEquilibrium.debt_regime_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

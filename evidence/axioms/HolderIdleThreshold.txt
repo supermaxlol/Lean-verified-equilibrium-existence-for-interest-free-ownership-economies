@@ -2,3 +2,5 @@
 'HolderIdleThreshold.works_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HolderIdleThreshold.works_strict_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HolderIdleThreshold.labour_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HolderIdleThreshold.works_iff_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HolderIdleThreshold.works_iff_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -10,3 +10,7 @@
 'ComputeAssetRegister.resale_proceeds_and_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeAssetRegister.scrapped_units_must_retire' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeAssetRegister.no_double_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeAssetRegister.reconciles_iff_decomposition_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeAssetRegister.reconciles_iff_decomposition_NEGATIVE_dropping_hI' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

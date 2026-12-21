@@ -1,1 +1,3 @@
 'OverlapExistence.overlap_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapExistence.overlap_exists_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapExistence.overlap_exists_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

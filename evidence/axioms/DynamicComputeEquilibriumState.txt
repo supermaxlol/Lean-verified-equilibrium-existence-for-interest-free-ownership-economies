@@ -1,6 +1,12 @@
 'DynamicComputeEquilibriumState.witnessParamsFin1' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DynamicComputeEquilibriumState.witnessStateFin1' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DynamicComputeEquilibriumState.witnessParamsFin1_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DynamicComputeEquilibriumState.witness_register_budget_book_coherence_backfill' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DynamicComputeEquilibriumState.negative_register_coherence_without_hcoh_backfill' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'DynamicComputeEquilibriumState.ComputeEquilibriumParams' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DynamicComputeEquilibriumState.outflowRate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DynamicComputeEquilibriumState.ParamsValid' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -12,7 +18,9 @@
 'DynamicComputeEquilibriumState.state_projection_1024' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DynamicComputeEquilibriumState.stationary_state_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DynamicComputeEquilibriumState.step_determinacy_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
-'DynamicComputeEquilibriumState.register_budget_book_coherence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DynamicComputeEquilibriumState.register_budget_book_coherence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'DynamicComputeEquilibriumState.governance_fields_live' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DynamicComputeEquilibriumState.state_not_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DynamicComputeEquilibriumState.supplied_lam_not_voted_lam' depends on axioms: [propext, Classical.choice, Quot.sound]

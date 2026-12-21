@@ -1,1 +1,3 @@
 'ControlVotesForeseen.foreseen_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ControlVotesForeseen.foreseen_profile_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ControlVotesForeseen.foreseen_profile_hw0_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

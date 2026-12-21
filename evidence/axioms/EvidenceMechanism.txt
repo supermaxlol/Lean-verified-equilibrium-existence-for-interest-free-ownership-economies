@@ -6,3 +6,5 @@
 'EvidenceMechanism.fl_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EvidenceMechanism.best_test' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EvidenceMechanism.evidence_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceMechanism.evidence_equilibrium_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceMechanism.evidence_equilibrium_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

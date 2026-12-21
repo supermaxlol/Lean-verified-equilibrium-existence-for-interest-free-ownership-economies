@@ -3,3 +3,5 @@
 'GoldenCompare.golden_max' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GoldenCompare.below_golden' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GoldenCompare.cons_below_golden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldenCompare.below_golden_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldenCompare.below_golden_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

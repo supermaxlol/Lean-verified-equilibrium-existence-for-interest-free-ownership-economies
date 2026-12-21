@@ -1,3 +1,5 @@
+'CRRAPrecaution.precautionary_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRRAPrecaution.precautionary_NEGATIVE_dropping_hγ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CRRAPrecaution.precautionary_needs_gamma_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CRRAPrecaution.sstar_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CRRAPrecaution.sstar_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]

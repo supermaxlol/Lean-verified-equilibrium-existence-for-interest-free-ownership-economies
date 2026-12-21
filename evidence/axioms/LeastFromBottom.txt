@@ -2,3 +2,5 @@
 'LeastFromBottom.rmed_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LeastFromBottom.least_from_bottom' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LeastFromBottom.reacting_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastFromBottom.least_from_bottom_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastFromBottom.least_from_bottom_without_monotone_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

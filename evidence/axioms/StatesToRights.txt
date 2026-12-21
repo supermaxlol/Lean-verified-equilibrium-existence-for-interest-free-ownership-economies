@@ -5,3 +5,5 @@
 'StatesToRights.step_paid' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StatesToRights.run_paid' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StatesToRights.settled_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StatesToRights.witness_settled_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StatesToRights.settled_mono_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

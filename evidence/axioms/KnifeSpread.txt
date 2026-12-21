@@ -1,3 +1,5 @@
 'KnifeSpread.memLp_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KnifeSpread.variance_grows' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KnifeSpread.spread_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnifeSpread.spread_unbounded_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnifeSpread.variance_grows_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

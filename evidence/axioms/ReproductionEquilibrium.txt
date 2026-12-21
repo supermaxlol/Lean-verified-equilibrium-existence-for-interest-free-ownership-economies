@@ -3,3 +3,5 @@
 'ReproductionEquilibrium.holders_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ReproductionEquilibrium.reproduction_path' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ReproductionEquilibrium.reproduction_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReproductionEquilibrium.witness_reproduction_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReproductionEquilibrium.reproduction_equilibrium_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,2 +1,4 @@
 'InfiniteSequential.summable_disc' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InfiniteSequential.infinite_sequential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteSequential.infinite_sequential_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteSequential.infinite_sequential_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

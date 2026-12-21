@@ -735,8 +735,7 @@ theorem menu_value_from_finite_horizon_existence
   · exact EndogenousDateConsistency.derived_clearing par V
       (singletonMenu menu c r) b s0 (eq1.sel 0) hs' hbK hbKc hr
 
-#print axioms
-  ConstitutionMenu.menu_value_from_finite_horizon_existence
+#print axioms ConstitutionMenu.menu_value_from_finite_horizon_existence
 
 /-- **Selection and value witness.** The two-constitution
 witness economy supplies a fixed-rule equilibrium. Applying

@@ -9,4 +9,8 @@
 'ComputeAuditBudgetEquilibrium.regressions' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeAuditBudgetEquilibrium.underfunded_audit_theatre' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeAuditBudgetEquilibrium.audit_not_self_financing' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComputeAuditBudgetEquilibrium.zero_unit_cost_no_unique_audit_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeAuditBudgetEquilibrium.zero_unit_cost_no_unique_audit_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComputeAuditBudgetEquilibrium.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeAuditBudgetEquilibrium.hF_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

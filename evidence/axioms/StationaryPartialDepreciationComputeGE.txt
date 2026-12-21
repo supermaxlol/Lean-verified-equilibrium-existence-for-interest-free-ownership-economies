@@ -1,9 +1,27 @@
-'StationaryPartialDepreciationComputeGE.stationary_aggregates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StationaryPartialDepreciationComputeGE.stationary_aggregates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'StationaryPartialDepreciationComputeGE.stationary_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
-'StationaryPartialDepreciationComputeGE.stationary_unique_aggregates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StationaryPartialDepreciationComputeGE.stationary_unique_aggregates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'StationaryPartialDepreciationComputeGE.distribution_leg' depends on axioms: [propext, Classical.choice, Quot.sound]
-'StationaryPartialDepreciationComputeGE.reproduction_exact_wave4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StationaryPartialDepreciationComputeGE.reproduction_exact_wave4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'StationaryPartialDepreciationComputeGE.regressions' depends on axioms: [propext, Classical.choice, Quot.sound]
-'StationaryPartialDepreciationComputeGE.parameter_region_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
-'StationaryPartialDepreciationComputeGE.stationary_not_free_wave4' depends on axioms: [propext, Classical.choice, Quot.sound]
-'StationaryPartialDepreciationComputeGE.shares_above_one_no_positive_wage_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StationaryPartialDepreciationComputeGE.parameter_region_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StationaryPartialDepreciationComputeGE.stationary_not_free_wave4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StationaryPartialDepreciationComputeGE.shares_above_one_no_positive_wage_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StationaryPartialDepreciationComputeGE.stationary_exists_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StationaryPartialDepreciationComputeGE.stationary_exists_NEGATIVE_dropping_hprice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

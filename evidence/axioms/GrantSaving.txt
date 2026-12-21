@@ -9,3 +9,5 @@
 'GrantSaving.joint_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GrantSaving.stationary_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GrantSaving.stationary_floor_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrantSaving.stationary_exists_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrantSaving.stationary_exists_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

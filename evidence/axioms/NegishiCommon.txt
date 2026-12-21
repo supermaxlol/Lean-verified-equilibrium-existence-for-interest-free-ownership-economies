@@ -1,1 +1,3 @@
+'NegishiCommon.a3_common_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NegishiCommon.a3_common_without_payoff_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NegishiCommon.a3_common' depends on axioms: [propext, Classical.choice, Quot.sound]

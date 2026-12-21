@@ -1104,8 +1104,7 @@ theorem viable_forever_on_infinite_equilibrium_path
       hresle, -, -, -, -, -, -⟩ := (hpath t).2.1
     exact ⟨hKcmin, hcashfloor, hresfloor, hresle⟩
 
-#print axioms
-  ViabilityForever.viable_forever_on_infinite_equilibrium_path
+#print axioms ViabilityForever.viable_forever_on_infinite_equilibrium_path
 
 /-- **Backfill witness.** The headline
 `viable_forever_iff_cumulative` applied by name to the witness

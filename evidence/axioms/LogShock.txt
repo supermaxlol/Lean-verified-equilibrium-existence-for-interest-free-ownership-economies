@@ -1,3 +1,5 @@
+'LogShock.greedy_policy_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogShock.next_wealth_without_shock_bound_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogShock.bell_all' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogShock.policy_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogShock.greedy_value' depends on axioms: [propext, Classical.choice, Quot.sound]

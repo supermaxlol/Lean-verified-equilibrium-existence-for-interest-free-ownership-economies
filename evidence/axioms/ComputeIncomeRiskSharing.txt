@@ -1,6 +1,8 @@
 'ComputeIncomeRiskSharing.borch_compute_income' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeIncomeRiskSharing.nonlinear_dominates_linear_income' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComputeIncomeRiskSharing.wage_risk_insurable_only_contingently' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeIncomeRiskSharing.wage_risk_insurable_only_contingently' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'ComputeIncomeRiskSharing.convex_order_ranking' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeIncomeRiskSharing.floor_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeIncomeRiskSharing.log_benchmark' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -9,3 +11,5 @@
 'ComputeIncomeRiskSharing.constant_income_no_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeIncomeRiskSharing.wageBillOfStochGE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeIncomeRiskSharing.wage_bill_risk_sharing_on_stochGE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeIncomeRiskSharing.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeIncomeRiskSharing.hμ_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,3 +1,5 @@
 'ManySaverExist.den_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ManySaverExist.F_low' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ManySaverExist.exists_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManySaverExist.exists_fixed_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManySaverExist.den_mono_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

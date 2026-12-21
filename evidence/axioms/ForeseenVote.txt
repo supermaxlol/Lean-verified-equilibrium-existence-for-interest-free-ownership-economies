@@ -6,3 +6,5 @@
 'ForeseenVote.foreseen_vote_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ForeseenVote.poor_majority_full' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ForeseenVote.zero_rate_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForeseenVote.foreseen_vote_exists_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForeseenVote.foreseen_vote_exists_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

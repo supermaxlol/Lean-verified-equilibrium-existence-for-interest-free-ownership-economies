@@ -21,3 +21,5 @@
 'RamseySpeed.q_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseySpeed.alpha_root' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseySpeed.delta_one_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseySpeed.log_gap_ratio_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseySpeed.log_gap_ratio_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

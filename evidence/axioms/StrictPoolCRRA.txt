@@ -1,3 +1,5 @@
 'StrictPoolCRRA.ut_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StrictPoolCRRA.vc_strict_crra' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StrictPoolCRRA.vc_foreseen_crra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictPoolCRRA.vc_foreseen_crra_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictPoolCRRA.vc_strict_crra_hδ_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

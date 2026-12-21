@@ -1,6 +1,8 @@
 'PowerConversion.social_temporal_capstone2000_composed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PowerConversion.social_temporal_capstone2000_bridge_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PowerConversion.social_temporal_capstone2000_bridge_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerConversion.social_temporal_capstone2000_bridge_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'PowerConversion.social_temporal_capstone2000_bridge_hollow' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PowerConversion.powerConversionCapstone2008_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PowerConversion.witness_2008' depends on axioms: [propext, Classical.choice, Quot.sound]

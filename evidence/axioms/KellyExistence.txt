@@ -3,3 +3,5 @@
 'KellyExistence.lin_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KellyExistence.kelly_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KellyExistence.kelly_exists_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KellyExistence.kelly_exists_optimal_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KellyExistence.kelly_exists_optimal_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -895,8 +895,7 @@ theorem access_successor_is_backward_induction_component
   · rw [ite_eq_right h,
       ite_eq_right (fun h' => h ⟨h'.1, hbeats.mpr h'.2⟩)]
 
-#print axioms
-  EndogenousAccess.access_successor_is_backward_induction_component
+#print axioms EndogenousAccess.access_successor_is_backward_induction_component
 
 /-- **Backward induction access path from Stage 1266.** For the
 governance game built from this menu, a voting rule, a dated

@@ -4,7 +4,9 @@
 'ComputeWorkloadScheduling.schedule_exists_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeWorkloadScheduling.exists_work_conserving' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeWorkloadScheduling.work_conserving_maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComputeWorkloadScheduling.backlog_clears_of_capacity_dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeWorkloadScheduling.backlog_clears_of_capacity_dominates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'ComputeWorkloadScheduling.drain_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeWorkloadScheduling.delay_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeWorkloadScheduling.persistent_overload_diverges' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -12,3 +14,7 @@
 'ComputeWorkloadScheduling.demand_shortfall_enters_backlog' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeWorkloadScheduling.served_bounds_recognised' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeWorkloadScheduling.capacity_from_register' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeWorkloadScheduling.backlog_accounting_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeWorkloadScheduling.backlog_accounting_NEGATIVE_dropping_carry_forward' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

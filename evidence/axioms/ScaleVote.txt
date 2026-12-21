@@ -2,3 +2,5 @@
 'ScaleVote.vote_undefeated' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ScaleVote.shared_unanimous' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ScaleVote.scale_vote' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleVote.scale_vote_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleVote.scale_vote_hσm0_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

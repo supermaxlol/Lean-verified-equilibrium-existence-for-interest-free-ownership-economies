@@ -4,3 +4,5 @@
 'TradeFeedback.linear_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TradeFeedback.rebalancing_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TradeFeedback.momentum_persists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TradeFeedback.rebalancing_converges_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TradeFeedback.rebalancing_converges_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

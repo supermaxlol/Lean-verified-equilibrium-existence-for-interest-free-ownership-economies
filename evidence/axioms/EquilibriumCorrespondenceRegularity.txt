@@ -8,21 +8,43 @@
 'EquilibriumCorrespondenceRegularity.economicBR_on_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EquilibriumCorrespondenceRegularity.governedBR' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EquilibriumCorrespondenceRegularity.portfolio_closedGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
-'EquilibriumCorrespondenceRegularity.singleton_closedGraph_of_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EquilibriumCorrespondenceRegularity.singleton_closedGraph_of_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'EquilibriumCorrespondenceRegularity.closedGraph_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
-'EquilibriumCorrespondenceRegularity.closedGraph_prod_assembly' depends on axioms: [propext, Classical.choice, Quot.sound]
-'EquilibriumCorrespondenceRegularity.economicBR_values_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
-'EquilibriumCorrespondenceRegularity.economicBR_domain_closedGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
-'EquilibriumCorrespondenceRegularity.kakutani_ready_of_supplied_identification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EquilibriumCorrespondenceRegularity.closedGraph_prod_assembly' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EquilibriumCorrespondenceRegularity.economicBR_values_regular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EquilibriumCorrespondenceRegularity.economicBR_domain_closedGraph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EquilibriumCorrespondenceRegularity.kakutani_ready_of_supplied_identification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'EquilibriumCorrespondenceRegularity.governance_leg_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EquilibriumCorrespondenceRegularity.governedBR_empty_menu' depends on axioms: [propext, Classical.choice, Quot.sound]
-'EquilibriumCorrespondenceRegularity.governance_no_fake_convexity_governed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EquilibriumCorrespondenceRegularity.governance_no_fake_convexity_governed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'EquilibriumCorrespondenceRegularity.governance_weights_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
-'EquilibriumCorrespondenceRegularity.economicBR_empty_of_household_full_taste' depends on axioms: [propext, Classical.choice, Quot.sound]
-'EquilibriumCorrespondenceRegularity.economicBR_empty_of_dispatch_above_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EquilibriumCorrespondenceRegularity.economicBR_empty_of_household_full_taste' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EquilibriumCorrespondenceRegularity.economicBR_empty_of_dispatch_above_capacity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'EquilibriumCorrespondenceRegularity.regularity_boundaries' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EquilibriumCorrespondenceRegularity.witnessPar' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EquilibriumCorrespondenceRegularity.witnessTruncation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EquilibriumCorrespondenceRegularity.witnessSignal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EquilibriumCorrespondenceRegularity.witness_supplied' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EquilibriumCorrespondenceRegularity.witness_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EquilibriumCorrespondenceRegularity.economicBR_values_regular_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EquilibriumCorrespondenceRegularity.negative_full_taste_no_choice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

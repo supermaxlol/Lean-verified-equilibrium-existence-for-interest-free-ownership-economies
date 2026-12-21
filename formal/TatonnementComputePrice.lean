@@ -263,10 +263,8 @@ theorem speed_band_drop_NEGATIVE :
 end TatonnementComputePrice
 
 #print axioms TatonnementComputePrice.tatonnement_tendsto_clearing
-#print axioms
-  TatonnementComputePrice.compute_price_tatonnement_PARTIAL
-#print axioms
-  TatonnementComputePrice.calibration_not_derived_NEGATIVE
+#print axioms TatonnementComputePrice.compute_price_tatonnement_PARTIAL
+#print axioms TatonnementComputePrice.calibration_not_derived_NEGATIVE
 #print axioms TatonnementComputePrice.speed_band_sharp_NEGATIVE
 #print axioms TatonnementComputePrice.witness_concrete
 #print axioms TatonnementComputePrice.headline_witness

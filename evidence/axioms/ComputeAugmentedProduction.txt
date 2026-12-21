@@ -4,7 +4,9 @@
 'ComputeAugmentedProduction.factor_shares' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeAugmentedProduction.rC_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeAugmentedProduction.euler_augmented' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComputeAugmentedProduction.euler_augmented_extends_factor_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeAugmentedProduction.euler_augmented_extends_factor_prices' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'ComputeAugmentedProduction.hasDerivAt_K' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeAugmentedProduction.hasDerivAt_L' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeAugmentedProduction.hasDerivAt_C' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -12,3 +14,5 @@
 'ComputeAugmentedProduction.recovers_factor_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeAugmentedProduction.no_compute_no_output' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeAugmentedProduction.shares_must_resplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeAugmentedProduction.witness1167_prices_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeAugmentedProduction.negative1167_dropping_hγ' depends on axioms: [propext, Classical.choice, Quot.sound]

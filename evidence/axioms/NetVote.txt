@@ -1,3 +1,5 @@
 'NetVote.nvotes_undefeated' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NetVote.balanceN' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NetVote.npath_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NetVote.npath_exists_unique_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NetVote.npath_exists_unique_hd1_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

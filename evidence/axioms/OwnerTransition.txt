@@ -1,3 +1,4 @@
+'OwnerTransition.gain_bound_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OwnerTransition.borrowing_gain_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OwnerTransition.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OwnerTransition.policy_euler' depends on axioms: [propext, Classical.choice, Quot.sound]

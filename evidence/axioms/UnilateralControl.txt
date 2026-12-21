@@ -1,3 +1,6 @@
 'UnilateralControl.no_dictator_of_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UnilateralControl.cap_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UnilateralControl.cap_dictator_contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnilateralControl.cap_quota_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnilateralControl.cap_quota_composition_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnilateralControl.cap_quota_composition_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

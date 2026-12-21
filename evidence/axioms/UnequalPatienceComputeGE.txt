@@ -8,3 +8,7 @@
 'UnequalPatienceComputeGE.aggregate_saving_heterogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UnequalPatienceComputeGE.no_interior_stationary_unequal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UnequalPatienceComputeGE.cap_binds_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnequalPatienceComputeGE.patient_concentration_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnequalPatienceComputeGE.patient_concentration_NEGATIVE_dropping_hmax' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

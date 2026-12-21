@@ -11,3 +11,7 @@
 'NetOutputAfterComputeCosts.derived_demand_setup' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NetOutputAfterComputeCosts.resourceCost_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NetOutputAfterComputeCosts.gross_output_overstates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NetOutputAfterComputeCosts.witness1168_net_pos_of_unitCost_le_rC' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NetOutputAfterComputeCosts.negative1168_dropping_hc' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -6,3 +6,5 @@
 'StepMultiState.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StepMultiState.step_unique_multi' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StepMultiState.isOpt_of_V' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StepMultiState.step_unique_multi_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StepMultiState.step_unique_multi_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

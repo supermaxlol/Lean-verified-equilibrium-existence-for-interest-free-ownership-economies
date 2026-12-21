@@ -21,3 +21,7 @@
 'StochasticFiniteCRRA.degenerate_kernel_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StochasticFiniteCRRA.witnessEconomy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StochasticFiniteCRRA.crra_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticFiniteCRRA.stochastic_crra_equilibrium_exists_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StochasticFiniteCRRA.stochastic_crra_NEGATIVE_dropping_hM' depends on axioms: [propext, Classical.choice, Quot.sound]

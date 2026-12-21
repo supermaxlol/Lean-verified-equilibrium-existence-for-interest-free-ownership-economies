@@ -7,3 +7,5 @@
 'RiskAverseFeedback.pos_iter' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RiskAverseFeedback.order_iter' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RiskAverseFeedback.ratio_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskAverseFeedback.ratio_antitone_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskAverseFeedback.ratio_antitone_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

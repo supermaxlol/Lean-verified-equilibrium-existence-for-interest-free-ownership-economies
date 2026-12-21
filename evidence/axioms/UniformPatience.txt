@@ -1,1 +1,3 @@
 'UniformPatience.unique_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformPatience.unique_uniform_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformPatience.unique_uniform_hp_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

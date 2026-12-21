@@ -6,3 +6,7 @@
 'EndogenousEntryScale.selective_entry_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousEntryScale.fixed_cost_entry_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousEntryScale.fixed_cost_nonexistence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousEntryScale.scaleTech_entry_exit_opt_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousEntryScale.scaleTech_entry_exit_opt_negative_drop_hT' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,3 +1,9 @@
+'EndogenousComputeSubscriptions.subscription_clearing_exists_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EndogenousComputeSubscriptions.subscription_clearing_exists_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'EndogenousComputeSubscriptions.SubscriptionMarket' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousComputeSubscriptions.subscribed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousComputeSubscriptions.Clears' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -7,5 +13,7 @@
 'EndogenousComputeSubscriptions.financeable_iff_subscribed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousComputeSubscriptions.rationing_rule_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousComputeSubscriptions.fractional_access_leg' depends on axioms: [propext, Classical.choice, Quot.sound]
-'EndogenousComputeSubscriptions.subscriptions_cannot_exceed_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousComputeSubscriptions.subscriptions_cannot_exceed_saving' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'EndogenousComputeSubscriptions.supplied_S_overstates' depends on axioms: [propext, Classical.choice, Quot.sound]

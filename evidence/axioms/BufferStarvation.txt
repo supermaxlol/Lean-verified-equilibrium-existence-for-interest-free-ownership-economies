@@ -14,3 +14,5 @@
 'BufferStarvation.debtFinancedNetGain' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BufferStarvation.credit_for_exit_reintroduces_debt' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BufferStarvation.buffer_starvation_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BufferStarvation.wanting_not_leaving_witness_1306' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BufferStarvation.negative_drop_hbuf_1306' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -14,3 +14,7 @@
 'NonStationaryEquilibrium.L_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NonStationaryEquilibrium.techUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NonStationaryEquilibrium.const_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonStationaryEquilibrium.witness_exists_nonstationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonStationaryEquilibrium.exists_nonstationary_NEGATIVE_dropping_hne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

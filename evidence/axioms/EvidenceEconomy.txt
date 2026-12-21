@@ -4,3 +4,9 @@
 'EvidenceEconomy.uninformative' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EvidenceEconomy.reads_only_reports_532' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EvidenceEconomy.evidence_equilibrium_821' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceEconomy.accuracy_equilibrium_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceEconomy.accuracy_equilibrium_composition_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceEconomy.accuracy_mono_alpha_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceEconomy.accuracy_equilibrium_composition_NEGATIVE_dropping_hp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

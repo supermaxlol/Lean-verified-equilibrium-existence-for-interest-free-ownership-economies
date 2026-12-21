@@ -15,3 +15,5 @@
 'ForwardVoting.forward_above_best' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ForwardVoting.fwd_const_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ForwardVoting.forward_prefers_lower_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForwardVoting.forward_prefers_lower_iff_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForwardVoting.forward_prefers_lower_iff_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -249,8 +249,7 @@ end Decentralisation1119Discharged
 
 #print axioms Decentralisation1119Discharged.supergradient_of_concave
 #print axioms Decentralisation1119Discharged.decentralisation_derived
-#print axioms
-  Decentralisation1119Discharged.corner_blocks_discharge_NEGATIVE
+#print axioms Decentralisation1119Discharged.corner_blocks_discharge_NEGATIVE
 #print axioms Decentralisation1119Discharged.witness_concrete
 
 #print axioms Decentralisation1119Discharged.headline_witness

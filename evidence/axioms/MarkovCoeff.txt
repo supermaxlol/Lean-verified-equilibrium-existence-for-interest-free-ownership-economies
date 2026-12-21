@@ -1,2 +1,4 @@
 'MarkovCoeff.Bm_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MarkovCoeff.Bm_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovCoeff.Bm_bounds_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovCoeff.Bm_bounds_without_upper_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

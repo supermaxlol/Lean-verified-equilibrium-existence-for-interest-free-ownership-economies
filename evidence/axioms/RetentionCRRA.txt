@@ -1,1 +1,3 @@
 'RetentionCRRA.crra_voted_undefeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RetentionCRRA.crra_voted_undefeated_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RetentionCRRA.crra_voted_undefeated_without_weight_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

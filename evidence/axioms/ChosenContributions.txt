@@ -6,3 +6,5 @@
 'ChosenContributions.fair_return' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ChosenContributions.join_beats_storage' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ChosenContributions.chosen_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChosenContributions.chosen_equilibrium_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChosenContributions.chosen_equilibrium_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

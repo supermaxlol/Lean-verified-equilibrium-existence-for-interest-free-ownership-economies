@@ -9,3 +9,4 @@
 'WorkerCapital.worker_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WorkerCapital.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WorkerCapital.zero_capital_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WorkerCapital.worker_optimal_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

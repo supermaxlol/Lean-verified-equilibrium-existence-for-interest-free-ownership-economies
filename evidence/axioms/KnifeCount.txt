@@ -1,2 +1,4 @@
 'KnifeCount.cell' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KnifeCount.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnifeCount.count_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnifeCount.count_hid_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

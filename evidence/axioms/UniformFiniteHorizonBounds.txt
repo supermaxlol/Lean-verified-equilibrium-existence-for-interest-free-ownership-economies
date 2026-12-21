@@ -2,7 +2,9 @@
 'UniformFiniteHorizonBounds.SuppliedCaps' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UniformFiniteHorizonBounds.state_uniform_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UniformFiniteHorizonBounds.selection_uniform_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
-'UniformFiniteHorizonBounds.uniform_bounds_of_coherent_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformFiniteHorizonBounds.uniform_bounds_of_coherent_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'UniformFiniteHorizonBounds.canonical_uniform_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UniformFiniteHorizonBounds.truncated_diagonal_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UniformFiniteHorizonBounds.supplied_caps_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -12,3 +14,6 @@
 'UniformFiniteHorizonBounds.abstract_supplied_cap_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UniformFiniteHorizonBounds.uniform_bounds_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UniformFiniteHorizonBounds.regression1276Boundaries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformFiniteHorizonBounds.negative_unbounded_cash_path_no_uniform_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -3,4 +3,10 @@
 'ComputeOwnershipDistribution.dividends_by_share' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeOwnershipDistribution.fee_wedge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeOwnershipDistribution.losses_by_share' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComputeOwnershipDistribution.composition_rho_from_households' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeOwnershipDistribution.composition_rho_from_households' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComputeOwnershipDistribution.dividends_by_share_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeOwnershipDistribution.dividends_by_share_NEGATIVE_dropping_hd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,6 +1,12 @@
 'ClosedConditionalCapstone.witnessPathPrimitives' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ClosedConditionalCapstone.ComposedResidualLegs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedConditionalCapstone.closed_conditional_capstone_PARTIAL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'ClosedConditionalCapstone.composed_headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedConditionalCapstone.joint_equilibrium_hypothesis_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'ClosedConditionalCapstone.enumeration_complete' does not depend on any axioms
 'ClosedConditionalCapstone.partial_of_missing_residual' does not depend on any axioms
 'ClosedConditionalCapstone.kappa_level_saveStep_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

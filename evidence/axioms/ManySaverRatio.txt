@@ -5,3 +5,5 @@
 'ManySaverRatio.rate_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ManySaverRatio.step_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ManySaverRatio.ratio_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManySaverRatio.ratio_step_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManySaverRatio.ratio_step_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

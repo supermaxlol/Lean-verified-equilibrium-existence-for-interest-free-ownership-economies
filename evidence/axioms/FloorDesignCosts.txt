@@ -10,3 +10,4 @@
 'FloorDesignCosts.levy_alternative_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FloorDesignCosts.floor_cost_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FloorDesignCosts.floor_cost_regressions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloorDesignCosts.floor_lowers_aggPatience_hl1_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

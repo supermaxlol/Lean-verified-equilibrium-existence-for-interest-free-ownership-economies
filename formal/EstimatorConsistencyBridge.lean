@@ -211,8 +211,7 @@ end EstimatorConsistencyBridge
 #print axioms EstimatorConsistencyBridge.weak_identification_rescaling
 #print axioms EstimatorConsistencyBridge.tolerance_widens_fibre
 #print axioms EstimatorConsistencyBridge.falsifier_leg_1664
-#print axioms
-  EstimatorConsistencyBridge.no_observable_only_estimator_NEGATIVE
+#print axioms EstimatorConsistencyBridge.no_observable_only_estimator_NEGATIVE
 #print axioms EstimatorConsistencyBridge.witness_concrete
 #print axioms EstimatorConsistencyBridge.headline_witness
 #print axioms EstimatorConsistencyBridge.hfactor_drop_NEGATIVE

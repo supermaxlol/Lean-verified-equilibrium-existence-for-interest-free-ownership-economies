@@ -694,8 +694,7 @@ theorem negative_unbounded_cash_path_no_uniform_bound :
     rw [abs_of_nonneg (by positivity)] at hle
     linarith
 
-#print axioms
-  UniformFiniteHorizonBounds.negative_unbounded_cash_path_no_uniform_bound
+#print axioms UniformFiniteHorizonBounds.negative_unbounded_cash_path_no_uniform_bound
 
 end UniformFiniteHorizonBounds
 

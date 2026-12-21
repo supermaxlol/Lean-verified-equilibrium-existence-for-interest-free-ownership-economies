@@ -17,3 +17,5 @@
 'ObservableMap.observable_not_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ObservableMap.share_rationalises' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ObservableMap.observable_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObservableMap.observable_ranges_witness_1309' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObservableMap.negative_drop_pledgeable_le_debt_1309' depends on axioms: [propext, Classical.choice, Quot.sound]

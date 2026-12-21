@@ -674,8 +674,7 @@ theorem closed_conditional_capstone_PARTIAL
    kappa_level_saveStep_NEGATIVE,
    ⟨fun _r hr => partial_of_missing_residual hr,
      fun h => partial_of_missing_scope_or_process h⟩⟩
-#print axioms
-  ClosedConditionalCapstone.closed_conditional_capstone_PARTIAL
+#print axioms ClosedConditionalCapstone.closed_conditional_capstone_PARTIAL
 
 /-- **Non-vacuity witness for the composed headline.** The composed
 headline is applied at the Stage 1770 witness primitives and constant
@@ -768,8 +767,7 @@ theorem joint_equilibrium_hypothesis_NEGATIVE :
   · intro h
     have hK := (h.1 0).1
     exact lt_irrefl 0 hK
-#print axioms
-  ClosedConditionalCapstone.joint_equilibrium_hypothesis_NEGATIVE
+#print axioms ClosedConditionalCapstone.joint_equilibrium_hypothesis_NEGATIVE
 
 /-- Non-vacuity witness under the standard witness name: the composed
 headline applied at the witness objects, as in

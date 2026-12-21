@@ -1,2 +1,4 @@
 'JointLoop.jpath_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'JointLoop.jcapacity_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointLoop.jpath_exists_unique_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointLoop.jpath_exists_unique_hd1_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

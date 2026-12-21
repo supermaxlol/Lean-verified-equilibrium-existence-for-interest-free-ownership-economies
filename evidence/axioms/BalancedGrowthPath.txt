@@ -27,3 +27,5 @@
 'BalancedGrowthPath.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BalancedGrowthPath.converge_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BalancedGrowthPath.saving_level_not_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalancedGrowthPath.bgp_exists_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalancedGrowthPath.bgp_exists_NEGATIVE_hs' depends on axioms: [propext, Classical.choice, Quot.sound]

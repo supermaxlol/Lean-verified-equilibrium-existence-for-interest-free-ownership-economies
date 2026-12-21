@@ -1,9 +1,17 @@
 'ComputeReserveOptimization.optimal_reserve_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeReserveOptimization.quantile_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeReserveOptimization.worst_run_vs_quantile' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComputeReserveOptimization.correlation_raises_cost_not_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeReserveOptimization.correlation_raises_cost_not_reserve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'ComputeReserveOptimization.chebyshev_bound_honest' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeReserveOptimization.obsolescence_reserve_leg' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComputeReserveOptimization.expected_cost_optimum_not_solvent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeReserveOptimization.expected_cost_optimum_not_solvent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'ComputeReserveOptimization.paid_plus_shortfall' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeReserveOptimization.degenerate_recovers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeReserveOptimization.optimal_reserve_exists_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeReserveOptimization.optimal_reserve_exists_drop_hκ1_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

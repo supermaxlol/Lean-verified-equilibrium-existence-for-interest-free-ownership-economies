@@ -11,3 +11,4 @@
 'StochasticOwnershipLimit.floor_mechanism_dampens_luck' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StochasticOwnershipLimit.deterministic_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StochasticOwnershipLimit.luck_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StochasticOwnershipLimit.hR_necessary_same_model' depends on axioms: [propext, Classical.choice, Quot.sound]

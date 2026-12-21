@@ -1,12 +1,22 @@
+'ComputeFeasibleStateInvariant.witness_feasible_nonempty_compact_convex_backfill' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComputeFeasibleStateInvariant.negative_feasible_projection_without_hp_backfill' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'ComputeFeasibleStateInvariant.Truncation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeFeasibleStateInvariant.shareSet' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeFeasibleStateInvariant.shareSet_eq_priceSimplex' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeFeasibleStateInvariant.PriceBox' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeFeasibleStateInvariant.GovRanges' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeFeasibleStateInvariant.FeasibleStates' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComputeFeasibleStateInvariant.feasible_nonempty_compact_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeFeasibleStateInvariant.feasible_nonempty_compact_convex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'ComputeFeasibleStateInvariant.feasible_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComputeFeasibleStateInvariant.feasible_projection_regressions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeFeasibleStateInvariant.feasible_projection_regressions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'ComputeFeasibleStateInvariant.kernel_inside_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeFeasibleStateInvariant.feasible_not_viable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeFeasibleStateInvariant.invariant_not_attracting' depends on axioms: [propext, Classical.choice, Quot.sound]

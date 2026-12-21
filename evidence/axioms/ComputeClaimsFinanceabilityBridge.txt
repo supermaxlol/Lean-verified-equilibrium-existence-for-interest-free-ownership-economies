@@ -7,5 +7,11 @@
 'ComputeClaimsFinanceabilityBridge.audit_budget_in_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeClaimsFinanceabilityBridge.rights_sale_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeClaimsFinanceabilityBridge.regressions' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ComputeClaimsFinanceabilityBridge.recognised_not_financeable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeClaimsFinanceabilityBridge.recognised_not_financeable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'ComputeClaimsFinanceabilityBridge.haircut_cannot_be_waived' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeClaimsFinanceabilityBridge.witnessClaims' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeClaimsFinanceabilityBridge.witnessClaimsShort' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeClaimsFinanceabilityBridge.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeClaimsFinanceabilityBridge.hle_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -11,3 +11,7 @@
 'ComputeGovernanceCoalitions.coalition_not_stable_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeGovernanceCoalitions.coalition_not_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ComputeGovernanceCoalitions.retaken_vote_coalition_capture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeGovernanceCoalitions.witnessWeights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeGovernanceCoalitions.witnessWeightsNeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeGovernanceCoalitions.headline_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputeGovernanceCoalitions.hw_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

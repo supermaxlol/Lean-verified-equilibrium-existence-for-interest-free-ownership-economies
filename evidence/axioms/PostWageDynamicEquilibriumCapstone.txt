@@ -1,6 +1,21 @@
 'PostWageDynamicEquilibriumCapstone.ComposedCapstoneLegs' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PostWageDynamicEquilibriumCapstone.supplied_infinite_economy_bridge_corollary' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PostWageDynamicEquilibriumCapstone.replacement_shortfall_boundary_corollary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PostWageDynamicEquilibriumCapstone.post_wage_dynamic_equilibrium_composed_PARTIAL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PostWageDynamicEquilibriumCapstone.composed_headline_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PostWageDynamicEquilibriumCapstone.initial_state_outside_good_set_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PostWageDynamicEquilibriumCapstone.supplied_infinite_economy_bridge_corollary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PostWageDynamicEquilibriumCapstone.replacement_shortfall_boundary_corollary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'PostWageDynamicEquilibriumCapstone.headline_bridge_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PostWageDynamicEquilibriumCapstone.feasible_not_viable_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PostWageDynamicEquilibriumCapstone.feasible_not_viable_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'PostWageDynamicEquilibriumCapstone.witness_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]

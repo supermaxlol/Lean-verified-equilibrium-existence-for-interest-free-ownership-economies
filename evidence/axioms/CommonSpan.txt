@@ -4,3 +4,5 @@
 'CommonSpan.common_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CommonSpan.long_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CommonSpan.joint_failure_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommonSpan.long_bound_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommonSpan.long_bound_without_nonneg_portfolio_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

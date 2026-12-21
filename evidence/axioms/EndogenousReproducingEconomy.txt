@@ -7,3 +7,9 @@
 'EndogenousReproducingEconomy.boundaries' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousReproducingEconomy.regressions' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousReproducingEconomy.no_borrowing_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousReproducingEconomy.witness_endogenous_reproduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EndogenousReproducingEconomy.endogenous_reproduction_NEGATIVE_dropping_hx' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

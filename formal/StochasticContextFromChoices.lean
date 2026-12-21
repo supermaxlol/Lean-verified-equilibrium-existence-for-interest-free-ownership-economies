@@ -484,7 +484,7 @@ slack price remain distinct objects; no identification is
 claimed. -/
 theorem context_from_choices_exists_witness :
     ∃ (par : ComputeEquilibriumParams (Fin 1) (Fin 1) (Fin 1))
-      (menu : GovernanceFeedbackAndAmendment.GovernanceMenu
+      (_menu : GovernanceFeedbackAndAmendment.GovernanceMenu
         (Fin 1))
       (b : InvariantDomainAndTruncation.DomainBounds)
       (sd : StochasticDerivedSelection (Fin 2) (Fin 1) Unit
@@ -510,8 +510,7 @@ theorem context_from_choices_exists_witness :
     context_from_choices_exists hE par V menu b sd hs hbK hbKc hr,
     hdistinct⟩
 
-#print axioms
-  StochasticContextFromChoices.context_from_choices_exists_witness
+#print axioms StochasticContextFromChoices.context_from_choices_exists_witness
 
 /-- **Backfill NEGATIVE, dropping `hr`.** The same witness
 states, domain membership, floors and Stage 1278 validity,
@@ -545,8 +544,7 @@ theorem context_from_choices_NEGATIVE_dropping_hr :
     pathwiseConsistent_fails_of_L_zero_NEGATIVE par b
       ⟨sd.state, fun s => { sd.sel s with L := 0 }⟩ 0 rfl⟩
 
-#print axioms
-  StochasticContextFromChoices.context_from_choices_NEGATIVE_dropping_hr
+#print axioms StochasticContextFromChoices.context_from_choices_NEGATIVE_dropping_hr
 
 end StochasticContextFromChoices
 

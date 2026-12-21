@@ -246,14 +246,10 @@ theorem lam_one_drop_NEGATIVE :
 
 end StabilityConvergenceShareOwnershipPrice
 
-#print axioms
-  StabilityConvergenceShareOwnershipPrice.share_tendsto_iff_sstar
-#print axioms
-  StabilityConvergenceShareOwnershipPrice.rent_tendsto_of_ratio
-#print axioms
-  StabilityConvergenceShareOwnershipPrice.ownership_converges_geometric
-#print axioms
-  StabilityConvergenceShareOwnershipPrice.pro_rata_no_convergence_NEGATIVE
+#print axioms StabilityConvergenceShareOwnershipPrice.share_tendsto_iff_sstar
+#print axioms StabilityConvergenceShareOwnershipPrice.rent_tendsto_of_ratio
+#print axioms StabilityConvergenceShareOwnershipPrice.ownership_converges_geometric
+#print axioms StabilityConvergenceShareOwnershipPrice.pro_rata_no_convergence_NEGATIVE
 #print axioms StabilityConvergenceShareOwnershipPrice.witness_concrete
 #print axioms StabilityConvergenceShareOwnershipPrice.headline_witness
 #print axioms StabilityConvergenceShareOwnershipPrice.lam_one_drop_NEGATIVE

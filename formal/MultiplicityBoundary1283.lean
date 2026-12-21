@@ -147,8 +147,7 @@ end MultiplicityBoundary1283
 
 #print axioms MultiplicityBoundary1283.multiplicity_boundary
 #print axioms MultiplicityBoundary1283.curvature_threshold
-#print axioms
-  MultiplicityBoundary1283.zeros_not_equilibria_NEGATIVE
+#print axioms MultiplicityBoundary1283.zeros_not_equilibria_NEGATIVE
 #print axioms MultiplicityBoundary1283.witness_concrete
 
 #print axioms MultiplicityBoundary1283.headline_witness

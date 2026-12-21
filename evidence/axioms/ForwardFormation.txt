@@ -1,3 +1,5 @@
+'ForwardFormation.witness_795' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForwardFormation.negative_795_drop_payout_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ForwardFormation.lift_future' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ForwardFormation.demand_jcont' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ForwardFormation.price_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
