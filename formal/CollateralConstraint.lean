@@ -483,6 +483,38 @@ theorem collateral_witness :
       EndogenousComputeSubscriptions.subscribed,
       EndogenousComputeSubscriptions.Clears, Fin.sum_univ_one]
 
+/-- **Backfill witness: headline applied by name.** At the
+witness toggle and operators, operator `0` has zero land, zero
+own funds and a positive amount sought, so
+`zero_land_investment_r1_zero` gives R1 investment zero. -/
+theorem witness_zero_land_r1_backfill :
+    (0 : ℝ) < witnessOp.sought (0 : Fin 2) ∧
+    investmentR1 witnessTerms witnessOp (0 : Fin 2) = 0 := by
+  refine ⟨by norm_num [witnessOp], ?_⟩
+  exact zero_land_investment_r1_zero witnessTerms witnessOp
+    (0 : Fin 2) (by norm_num [witnessOp])
+    (by norm_num [witnessOp]) (by norm_num [witnessOp])
+
+#print axioms CollateralConstraint.witness_zero_land_r1_backfill
+
+/-- **NEGATIVE (backfill): dropping `hland`.** Same witness
+toggle and operators, operator `1`: own funds are still zero
+and the amount sought is still non-negative, but land is `2`,
+not zero, and R1 investment is `1 / 2`, not zero. The zero-land
+hypothesis `hland` of `zero_land_investment_r1_zero` is
+load-bearing. -/
+theorem negative_zero_land_r1_without_hland_backfill :
+    ¬ witnessOp.landValue (1 : Fin 2) = 0 ∧
+    witnessOp.ownFunds (1 : Fin 2) = 0 ∧
+    (0 : ℝ) ≤ witnessOp.sought (1 : Fin 2) ∧
+    investmentR1 witnessTerms witnessOp (1 : Fin 2) ≠ 0 := by
+  refine ⟨by norm_num [witnessOp], by norm_num [witnessOp],
+    by norm_num [witnessOp], ?_⟩
+  norm_num [investmentR1, investmentR1At, borrowingBoundAt,
+    witnessTerms, witnessOp]
+
+#print axioms CollateralConstraint.negative_zero_land_r1_without_hland_backfill
+
 end CollateralConstraint
 
 #print axioms CollateralConstraint.OperatorFunds

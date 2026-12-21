@@ -82,3 +82,15 @@ zero-investment theorems, section-implicit named arguments on the
 Stage 1207/301 citations, transitive `FormationLedgerCore` names in
 `r0_financeable_of_clearing`, unused-import lint (all four imports
 cited by qualified name).
+
+## Backfill pair
+
+- `witness_zero_land_r1_backfill`: headline
+  `zero_land_investment_r1_zero` applied by name at the witness
+  toggle/operators (operator `0`, positive amount sought).
+- `negative_zero_land_r1_without_hland_backfill`: NEGATIVE
+  dropping the named hypothesis `hland` on the same witness
+  model (operator `1`, land `2`): own funds zero and amount
+  sought non-negative kept, R1 investment `1/2`, not zero.
+- Additions only; label stays PARTIAL, no weakening or upgrade.
+  Not compiled in this round; CI is the verdict.

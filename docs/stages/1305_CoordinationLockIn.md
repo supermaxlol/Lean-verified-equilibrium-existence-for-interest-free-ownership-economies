@@ -88,3 +88,18 @@ equilibrium characterisations; cast normalisation in witness
 into `stability_is_status_quo_bias` (checked against statement:
 `.1`, `.2.1`, `.2.2.2.2`); `Classical.arbitrary I` in
 `coordination_not_cost` needs the `Nonempty I` instance in scope.
+
+## Backfill audit (routine, additions only)
+
+The thematic witness/NEGATIVE pair was already present
+(`coordination_witness`, `no_individual_escape`,
+`coordination_not_cost`), but no witness applying the headline
+by name together with a same-model NEGATIVE dropping one named
+hypothesis was explicit. Added, additions only, no weakening
+and no label upgrade (still PARTIAL, principal NEGATIVE):
+`two_equilibria_witness_1305` applies `two_equilibria` by name
+at the `Fin 3` witness numbers; `negative_drop_hlone_1305`
+drops the named hypothesis `hlone` at `vA = 8` (other
+hypotheses hold, all-leave still an equilibrium, all-stay not
+an equilibrium). Each carries a qualified `#print axioms`.
+Not compiled locally; CI is the verdict.

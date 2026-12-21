@@ -1,7 +1,7 @@
 # Stage 1300: Conditions for R0 dominance
 
 **Status: PARTIAL.** Sufficient conditions, each with its own
-witness; necessity open. Module `R0DominanceConditions`, 14
+witness; necessity open. Module `R0DominanceConditions`, 17
 declarations with qualified `#print axioms`.
 
 ## What is proved
@@ -23,6 +23,12 @@ declarations with qualified `#print axioms`.
   shortfall bounded below gives positive expected loss.
 - `r0_dominance_of_conditions`: the three conditions together give
   strictly higher R0 investment and strictly lower first-loss burden.
+- Backfill pair: `r0_dominance_backfill_witness` applies the
+  headline `r0_dominance_of_conditions` by name at the witness
+  numbers; `r0_dominance_backfill_negative_hsub` (NEGATIVE) is the
+  same model with the single named hypothesis `hsub` dropped
+  (subscriptions `0`), every other headline hypothesis retained,
+  and the headline conclusion failing.
 
 ## NEGATIVE results
 
@@ -51,7 +57,7 @@ equality), zero loss (incidence equality).
 | Item | Status | Basis |
 |---|---|---|
 | Own funds, pledgeability `χ`, land value, amount sought, subscriptions | Supplied | Arguments of the investment theorems (Stage 1295 quantities) |
-| Land positive, amount sought non-negative, subscriptions covering the amount sought | Supplied | Named hypotheses where stated |
+| Land positive, amount sought positive, subscriptions covering the amount sought | Supplied | Named hypotheses where stated |
 | Binding collateral / low pledgeability | Supplied as hypothesis in the headline; defined here | `BindingCollateral`, `LowPledgeability` definitions; assumed, not shown to hold in any economy |
 | Equity cushion, face, loss size and their bounds | Supplied | Arguments/hypotheses of the incidence leg (Stage 1296 quantities) |
 | Shock masses, receipts, default state, shortfall lower bound | Supplied | Arguments/hypotheses of `default_mass_loss_positive` |
@@ -74,6 +80,7 @@ Drafts 1291–1316 are complete and integrate in stage order, so
 Stage 1299 precedes this stage on integration; this module still
 does not import or cite Stage 1299, and its welfare criterion
 remains a named extra hypothesis only, with the identification
-remainder named above. This draft is not compiled or verified
-here. No Pareto ranking, no claim the conditions hold in any
+remainder named above. The backfill pair was added without a
+local compile; its verdict is the CI build. No Pareto ranking,
+no claim the conditions hold in any
 real economy, no claim about every concentration measure.

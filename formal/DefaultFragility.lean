@@ -523,4 +523,53 @@ theorem default_fragility_witness :
 
 #print axioms DefaultFragility.default_fragility_witness
 
+/-- Backfill chain with no slack anywhere: face `3 / 2` and
+receipts `0` at every link, so slack is `0` at every link. -/
+noncomputable def backfillChain : DebtChain where
+  faces := fun _ : ℕ => (3 / 2 : ℝ)
+  receipts := fun _ : ℕ => (0 : ℝ)
+
+#print axioms DefaultFragility.backfillChain
+
+/-- **Backfill witness: headline applied by name.** On
+`backfillChain` there is no slack at any link and link `0`
+defaults, so `defaults_all_from` gives default at link `2`. -/
+theorem witness_defaults_all_from_backfill :
+    defaultsAt backfillChain 2 := by
+  refine defaults_all_from backfillChain 0 ?_ ?_ 2
+  · intro j _
+    norm_num [slack, backfillChain]
+  · norm_num [defaultsAt, payment, backfillChain,
+      DebtCascade.pD]
+
+#print axioms DefaultFragility.witness_defaults_all_from_backfill
+
+/-- Backfill chain with downstream slack: face `3 / 2` at
+every link, receipts `0` at link `0` and `2` at every later
+link, so slack at link `0` is `2`. -/
+noncomputable def backfillSlackChain : DebtChain where
+  faces := fun _ : ℕ => (3 / 2 : ℝ)
+  receipts := fun k : ℕ => if k = 0 then (0 : ℝ) else 2
+
+#print axioms DefaultFragility.backfillSlackChain
+
+/-- **NEGATIVE (backfill): dropping `hslack`.** Same face
+`3 / 2` at every link and link `0` still defaults, but
+downstream receipts `2` give slack `2` at link `0`, so the
+no-slack hypothesis `hslack` of `defaults_all_from` fails —
+and link `1` does not default. Default at the head does not
+cascade without the no-slack condition. -/
+theorem negative_defaults_all_from_without_hslack_backfill :
+    defaultsAt backfillSlackChain 0 ∧
+    ¬ slack backfillSlackChain 0 ≤ 0 ∧
+    ¬ defaultsAt backfillSlackChain 1 := by
+  refine ⟨by norm_num [defaultsAt, payment, backfillSlackChain,
+      DebtCascade.pD],
+    by norm_num [slack, backfillSlackChain], ?_⟩
+  show ¬ defaultsAt backfillSlackChain (0 + 1)
+  norm_num [defaultsAt, payment, backfillSlackChain,
+    DebtCascade.pD]
+
+#print axioms DefaultFragility.negative_defaults_all_from_without_hslack_backfill
+
 end DefaultFragility

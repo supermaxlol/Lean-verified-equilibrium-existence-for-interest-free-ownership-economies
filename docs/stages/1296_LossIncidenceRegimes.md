@@ -100,3 +100,17 @@ bundles (`.2.2.2.2.2.1` etc., checked against the landed statement);
 `r0_pro_rata`; `Finset.sum_mul` direction; matrix-entry `norm_num`
 in the witness; `simp [ShockIncidence.defaults]` membership goals;
 unused-import lint (all five imports cited by qualified name).
+
+## Backfill pair
+
+- `witness_both_exhaust_backfill`: headline
+  `both_exhaust_same_loss` applied by name at face `3/2`,
+  cushion `1/2`, receipts `![1/2, 2]`, shares and law
+  `![1/2, 1/2]`.
+- `negative_both_exhaust_without_hw1_backfill`: NEGATIVE
+  dropping the named hypothesis `hw1` (shares sum to one) on
+  the same face/cushion/receipts with shares `![1/4, 1/4]`:
+  `hw0` kept, bad-state R0 total `3/4`, not the loss `3/2`.
+- Additions only; label stays PARTIAL, no weakening or upgrade.
+  Declaration count above is now 14. Not compiled in this
+  round; CI is the verdict.

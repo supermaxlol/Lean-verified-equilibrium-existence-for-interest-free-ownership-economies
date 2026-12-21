@@ -431,4 +431,56 @@ theorem observable_witness :
 
 #print axioms ObservableMap.observable_witness
 
+/-- **Backfill witness, headline by name.**
+`observable_ranges` applied at `fibrePoint₁`, whose validity
+is discharged in `observable_witness`: every observable of
+the first fibre point lies in `[0, 1]`. -/
+theorem observable_ranges_witness_1309 :
+    (observableMap fibrePoint₁).landCollateralShare
+        ∈ Set.Icc (0 : ℝ) (1 : ℝ) ∧
+    (observableMap fibrePoint₁).investmentRate
+        ∈ Set.Icc (0 : ℝ) (1 : ℝ) ∧
+    (observableMap fibrePoint₁).topShare
+        ∈ Set.Icc (0 : ℝ) (1 : ℝ) ∧
+    (observableMap fibrePoint₁).herf
+        ∈ Set.Icc (0 : ℝ) (1 : ℝ) ∧
+    (observableMap fibrePoint₁).defaultRate
+        ∈ Set.Icc (0 : ℝ) (1 : ℝ) :=
+  observable_ranges observable_witness.1
+
+#print axioms ObservableMap.observable_ranges_witness_1309
+
+/-- **Backfill NEGATIVE, dropping `pledgeable_le_debt`.**
+Same fibre model with pledgeability raised to `2`: the named
+validity hypothesis `chi * landValue ≤ debt` of
+`QuantitiesValid` fails (`2 * 4 ≤ 4` is false, at debt `4`),
+and the range conclusion of `observable_ranges` fails for
+the land-collateral share, which is `2`, outside `[0, 1]`.
+The pledgeability hypothesis is load-bearing. -/
+theorem negative_drop_pledgeable_le_debt_1309 :
+    ¬ (({ fibrePoint₁ with chi := (2 : ℝ) } :
+          ModelQuantities (Fin 2)).chi *
+        ({ fibrePoint₁ with chi := (2 : ℝ) } :
+          ModelQuantities (Fin 2)).landValue ≤
+      ({ fibrePoint₁ with chi := (2 : ℝ) } :
+          ModelQuantities (Fin 2)).debt) ∧
+    (observableMap
+        ({ fibrePoint₁ with chi := (2 : ℝ) } :
+          ModelQuantities (Fin 2))).landCollateralShare = (2 : ℝ) ∧
+    ¬ ((observableMap
+        ({ fibrePoint₁ with chi := (2 : ℝ) } :
+          ModelQuantities (Fin 2))).landCollateralShare
+        ∈ Set.Icc (0 : ℝ) (1 : ℝ)) := by
+  refine ⟨?_, ?_, ?_⟩
+  · show ¬ ((2 : ℝ) * 4 ≤ 4)
+    norm_num
+  · show (2 : ℝ) * 4 / 4 = (2 : ℝ)
+    norm_num
+  · intro h
+    have h2 := h.2
+    change (2 : ℝ) * 4 / 4 ≤ (1 : ℝ) at h2
+    norm_num at h2
+
+#print axioms ObservableMap.negative_drop_pledgeable_le_debt_1309
+
 end ObservableMap

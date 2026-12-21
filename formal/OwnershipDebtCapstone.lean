@@ -503,6 +503,75 @@ theorem capstone_witness :
   · exact R0DominanceConditions.r0_dominance_witness.2.2.2.1
   · exact EvidenceLayerLink.evidence_witness.2.1
 
+/-- Backfill witness: the headline `ownership_debt_capstone`
+applied by name at the Stage 1300/1301 witness numbers, with
+every supplied field listed. -/
+theorem capstone_backfill_witness :
+    ∃ h : OwnershipDebtAssumptions,
+      CollateralConstraint.investmentR1At h.own h.pledgeability
+          h.land h.sought
+        < CollateralConstraint.investmentR0At h.own h.subscribed
+            h.sought ∧
+      ShockSharing.eqEntrepreneur h.equity h.face h.loss
+        < ShockSharing.debtEntrepreneur h.equity h.loss ∧
+      EvidenceLayerLink.leakage h.audit_price h.audit_rate
+        h.audit_penalty ≤ 0 :=
+  ⟨{
+    terms := CollateralConstraint.witnessTerms
+    terms_valid := CollateralConstraint.collateral_witness.1
+    own := (0 : ℝ)
+    pledgeability := (1 / 4 : ℝ)
+    land := (2 : ℝ)
+    sought := (1 : ℝ)
+    subscribed := (1 : ℝ)
+    equity := (1 / 2 : ℝ)
+    face := (3 / 2 : ℝ)
+    loss := (1 : ℝ)
+    land_pos := by norm_num
+    sought_pos := by norm_num
+    low_pledgeability :=
+      R0DominanceConditions.r0_dominance_witness.1
+    subscription_covers := by norm_num
+    equity_pos := by norm_num
+    face_pos := by norm_num
+    loss_pos := by norm_num
+    loss_lt := by norm_num
+    audit_price := (1 : ℝ)
+    audit_rate := (1 / 4 : ℝ)
+    audit_penalty := (4 : ℝ)
+    audit_penalty_pos := by norm_num
+    audit_bound_met := by
+      norm_num [EvidenceLayerLink.auditBound]
+  }, ownership_debt_capstone _⟩
+
+/-- Backfill NEGATIVE: same model with the single named field
+`audit_bound_met` dropped, by lowering the audit rate to
+`1 / 8`, below the bound `1 / 4`; low pledgeability,
+subscription cover and the loss bounds are retained and the
+headline conclusion fails on the leakage leg. -/
+theorem capstone_backfill_negative_audit_bound_met :
+    R0DominanceConditions.LowPledgeability (0 : ℝ) (1 / 4 : ℝ)
+        (2 : ℝ) (1 : ℝ) ∧
+    (1 : ℝ) ≤ 0 + 1 ∧
+    (1 : ℝ) < 1 / 2 + 3 / 2 ∧
+    (0 : ℝ) < 4 ∧
+    ¬ EvidenceLayerLink.auditBound (1 : ℝ) (4 : ℝ)
+        ≤ (1 / 8 : ℝ) ∧
+    ¬ (CollateralConstraint.investmentR1At (0 : ℝ) (1 / 4 : ℝ)
+          (2 : ℝ) (1 : ℝ)
+        < CollateralConstraint.investmentR0At (0 : ℝ) (1 : ℝ)
+            (1 : ℝ) ∧
+      ShockSharing.eqEntrepreneur (1 / 2 : ℝ) (3 / 2 : ℝ) (1 : ℝ)
+        < ShockSharing.debtEntrepreneur (1 / 2 : ℝ) (1 : ℝ) ∧
+      EvidenceLayerLink.leakage (1 : ℝ) (1 / 8 : ℝ) (4 : ℝ)
+        ≤ 0) := by
+  refine ⟨R0DominanceConditions.r0_dominance_witness.1,
+    by norm_num, by norm_num, by norm_num,
+    by norm_num [EvidenceLayerLink.auditBound], ?_⟩
+  intro hcon
+  have hleak := hcon.2.2
+  norm_num [EvidenceLayerLink.leakage] at hleak
+
 #print axioms OwnershipDebtCapstone.OwnershipDebtAssumptions
 #print axioms OwnershipDebtCapstone.ownership_debt_capstone
 #print axioms OwnershipDebtCapstone.channels_exact
@@ -510,5 +579,7 @@ theorem capstone_witness :
 #print axioms OwnershipDebtCapstone.boundaries_m8
 #print axioms OwnershipDebtCapstone.no_complete_debt_claim
 #print axioms OwnershipDebtCapstone.capstone_witness
+#print axioms OwnershipDebtCapstone.capstone_backfill_witness
+#print axioms OwnershipDebtCapstone.capstone_backfill_negative_audit_bound_met
 
 end OwnershipDebtCapstone

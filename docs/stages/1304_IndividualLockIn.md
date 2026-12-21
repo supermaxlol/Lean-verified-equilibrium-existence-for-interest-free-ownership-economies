@@ -24,6 +24,12 @@ costs). Integrated in v2.31, compiled in the library; CI compiles the integrated
   (Stage 1303 `exit_cost_not_transfer`), so staying alone proves
   neither inefficient choice nor welfare loss.
 - `small_cost_no_lockin`: gain above cost leaves. Band, not trap.
+- Backfill pair: `staying_backfill_witness` applies the headline
+  `staying_optimal` by name at the transfer-tax witness numbers;
+  `staying_backfill_negative_h` (NEGATIVE) is the same model with
+  the single named hypothesis `h` (gain below exit cost) dropped
+  by raising the alternative value to `112` (gain `12` above cost
+  `10`), positive gain retained, headline conclusion failing.
 
 ## Witnesses
 

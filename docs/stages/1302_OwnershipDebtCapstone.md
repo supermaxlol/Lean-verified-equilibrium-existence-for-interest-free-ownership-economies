@@ -2,7 +2,7 @@
 
 **Status: PARTIAL** (assembly of Stages 1291–1301, each PARTIAL).
 Module `OwnershipDebtCapstone`, namespace `OwnershipDebtCapstone`,
-7 declarations, qualified `#print axioms` each.
+9 declarations, qualified `#print axioms` each.
 
 ## Statement
 
@@ -16,7 +16,15 @@ channels and the default failure of equivalence as quantified
 legs. `acceptance_tests_m8` is a witness panel: one evaluated
 witness leg per stage 1291–1301 in landed form. No single
 witness economy is claimed; the Stage 1299 exhibits are
-incompatible by construction.
+incompatible by construction. Backfill pair:
+`capstone_backfill_witness` applies the headline
+`ownership_debt_capstone` by name at the Stage 1300/1301 witness
+numbers with every supplied field listed;
+`capstone_backfill_negative_audit_bound_met` (NEGATIVE) is the
+same model with the single named field `audit_bound_met` dropped
+(audit rate `1 / 8`, below the bound `1 / 4`), the other retained
+conditions stated, and the headline conclusion failing on the
+leakage leg.
 
 ## NEGATIVE results retained
 
@@ -43,7 +51,7 @@ that an earlier stage did not prove.
 |---|---|---|---|
 | Quoted rate, cap, collateral share, validity | Supplied | `terms`, `terms_valid` | 1292 toggle, both arms |
 | Own funds, pledgeability, land, sought, subscribed | Supplied | `own`…`subscribed` | 1295/1300 |
-| Land positive, sought non-negative, subscriptions covering sought | Supplied | `land_pos`, `sought_nonneg`, `subscription_covers` | 1300 |
+| Land positive, sought positive, subscriptions covering sought | Supplied | `land_pos`, `sought_pos`, `subscription_covers` | 1300 |
 | Low pledgeability (binding collateral) | Supplied | `low_pledgeability` | 1300 |
 | Equity, face, loss size and bounds | Supplied | `equity`, `face`, `loss`, `equity_pos`, `face_pos`, `loss_pos`, `loss_lt` | 1296/1300 |
 | Audit price, rate, penalty, bound met | Supplied | `audit_price`, `audit_rate`, `audit_penalty`, `audit_penalty_pos`, `audit_bound_met` | 1301 |
@@ -68,7 +76,7 @@ metering truth (1252). None discharged here.
 1293 same-economy banned/allowed arms; 1294 funds 1 both arms,
 default shortfall 1/2; 1295 zero-land R1 investment 0, R0 1/2;
 1296 loss 3/2 split 3/4+3/4 in R0, borrower-first in R1;
-1297 lender share 5/8 → 2/3 under interest; 1298 cascade
+1297 lender share 5/8 → 5/7 under interest; 1298 cascade
 threshold 1/2; 1299 both Pareto directions; 1300 investment
 1/2 vs 1, first loss 1/4 vs 1/2; 1301 audit bound 1/4, leakage
 0 at bound, 1/2 below it. `capstone_witness` evaluates the

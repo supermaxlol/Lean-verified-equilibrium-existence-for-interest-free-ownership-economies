@@ -649,9 +649,11 @@ theorem brouwer_interface_witness :
     exact h
   funext s
   fin_cases s
-  · simp only [Matrix.cons_val_zero]
+  · show x.1 (0 : Fin 2) = ![(1 / 2 : ℝ), 1 / 2] 0
+    simp only [Matrix.cons_val_zero]
     linarith
-  · simp only [Matrix.cons_val_one, Matrix.head_cons]
+  · show x.1 (1 : Fin 2) = ![(1 / 2 : ℝ), 1 / 2] 1
+    simp only [Matrix.cons_val_one, Matrix.head_cons]
     linarith
 
 #print axioms FixedPointToolkit.brouwer_interface_witness
@@ -690,20 +692,20 @@ theorem brouwer_NEGATIVE_dropping_hcvx :
   · exact Continuous.subtype_mk
       (swapVec_continuous.comp continuous_subtype_val) _
   · exact Set.Finite.isCompact
-      (Set.finite_insert _ (Set.finite_singleton _))
+      (Set.finite_insert.mpr (Set.finite_singleton _))
   · exact ⟨![(1 : ℝ), 0], by
       simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
-      exact Or.inl rfl⟩
+      exact Or.inl trivial⟩
   · intro hcvx
     have hmid := hcvx
       (show (![(1 : ℝ), 0] : Fin 2 → ℝ)
           ∈ {![(1 : ℝ), 0], ![0, 1]} from by
         simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
-        exact Or.inl rfl)
+        exact Or.inl trivial)
       (show (![(0 : ℝ), 1] : Fin 2 → ℝ)
           ∈ {![(1 : ℝ), 0], ![0, 1]} from by
         simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
-        exact Or.inr rfl)
+        exact Or.inr trivial)
       (by norm_num) (by norm_num)
       (by norm_num : (1 / 2 : ℝ) + 1 / 2 = 1)
     have hmid' : (1 / 2 : ℝ) • ![(1 : ℝ), 0]

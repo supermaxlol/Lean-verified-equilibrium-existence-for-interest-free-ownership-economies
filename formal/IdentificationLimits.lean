@@ -542,4 +542,56 @@ theorem identification_witness :
 
 #print axioms IdentificationLimits.identification_witness
 
+/-- **Backfill witness: headline applied by name.** At the R1
+economy, debt `2` equals `chi * landValue = (1 / 4) * 8` and is
+positive, so `binding_share_one` gives land-collateral share
+`1`. -/
+theorem witness_binding_share_one_backfill :
+    r1Economy.quantities.debt
+      = r1Economy.quantities.chi * r1Economy.quantities.landValue ∧
+    (0 : ℝ) < r1Economy.quantities.debt ∧
+    (regimeObservables r1Economy).landCollateralShare = 1 := by
+  refine ⟨by norm_num [r1Economy, r1Quantities],
+    by norm_num [r1Economy, r1Quantities], ?_⟩
+  exact binding_share_one (e := r1Economy)
+    (by norm_num [r1Economy, r1Quantities])
+    (by norm_num [r1Economy, r1Quantities])
+
+#print axioms IdentificationLimits.witness_binding_share_one_backfill
+
+/-- **NEGATIVE (backfill): dropping `hbind`.** The same regime
+economy form as `r1Economy` but with debt `4` in place of `2`:
+`hdebt` of `binding_share_one` still holds, exact binding
+`debt = chi * landValue` fails, and the land-collateral share
+is `1 / 2`, not `1`. Exact binding is load-bearing. -/
+theorem negative_binding_share_one_without_hbind_backfill :
+    ∃ e : RegimeEconomy (Fin 2),
+      (0 : ℝ) < e.quantities.debt ∧
+      e.quantities.debt
+        ≠ e.quantities.chi * e.quantities.landValue ∧
+      (regimeObservables e).landCollateralShare ≠ 1 := by
+  refine ⟨{
+    regime := Regime.R1
+    quantities := {
+      chi := (1 : ℝ) / 4
+      landValue := 8
+      debt := 4
+      invG := 2
+      invC := 2
+      output := 8
+      shares := (![(1 : ℝ) / 4, 3 / 4] : Fin 2 → ℝ)
+      defaultMass := 2
+      stateMass := 8 }
+    auditRate := 0
+    auditSpend := 0
+    interestPayments := 1 / 2
+    defaultEvents := 1
+    collateralComposition := 1
+    revaluationResponse := 1 / 2 }, ?_, ?_, ?_⟩
+  · norm_num
+  · norm_num
+  · norm_num [regimeObservables, ObservableMap.observableMap]
+
+#print axioms IdentificationLimits.negative_binding_share_one_without_hbind_backfill
+
 end IdentificationLimits

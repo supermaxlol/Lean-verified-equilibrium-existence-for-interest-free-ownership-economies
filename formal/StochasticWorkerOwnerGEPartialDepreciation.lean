@@ -666,8 +666,7 @@ theorem headline_witness :
     (by norm_num [witnessStochGE]) (by norm_num [witnessStochGE])
     (fun _ => 0) (fun _ => 1) (i := 0)
     (by show (![(0 : ℝ), 1] : Fin 2 → ℝ) 0 = 0; simp)
-    (by show (0 : ℝ) < (![(1 : ℝ), 0] : Fin 2 → ℝ) 0;
-      norm_num [Matrix.cons_val_zero]) 0
+    (by show (0 : ℝ) < (![(1 : ℝ), 0] : Fin 2 → ℝ) 0; simp) 0
     (fun j hj => absurd hj (Nat.not_lt_zero j))
     (by norm_num [witnessStochGE])
     (w := 0) (Hh := 1) (cw := fun n : ℕ => (n : ℝ))

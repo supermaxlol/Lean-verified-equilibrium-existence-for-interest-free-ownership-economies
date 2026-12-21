@@ -850,6 +850,102 @@ theorem ownership_dynamics_witness :
 
 #print axioms OwnershipDynamicsRegimes.ownership_dynamics_witness
 
+/-- **Backfill witness: headline applied by name.** At the
+Stage 1257 witness parameters and constitution, issuance rate
+`1 / 4`, equal shares, lender the patient type `1`, witness
+debt terms and debt stock `1 / 4`,
+`r1_lender_share_gt_r0` gives the lender's R1 successor share
+strictly above its R0 successor share. -/
+theorem witness_r1_lender_share_backfill :
+    OwnershipShareMap.shareSuccessor
+        (OwnershipShareMap.witnessParamsOf (1 : ℝ))
+        OwnershipShareMap.witnessConstitution (1 / 4)
+        (![(1 / 2 : ℝ), 1 / 2] : Fin 2 → ℝ) (1 : Fin 2)
+      < regimeSuccessor
+          (OwnershipShareMap.witnessParamsOf (1 : ℝ))
+          OwnershipShareMap.witnessConstitution (1 / 4)
+          (DebtRegimeEquilibrium.interestOn witnessTerms (1 / 4))
+          (1 : Fin 2)
+          (![(1 / 2 : ℝ), 1 / 2] : Fin 2 → ℝ) (1 : Fin 2) := by
+  have hnonneg : ∀ j : Fin 2,
+      (0 : ℝ) ≤ (OwnershipShareMap.witnessParamsOf (1 : ℝ)).βi j
+        * (![(1 / 2 : ℝ), 1 / 2] : Fin 2 → ℝ) j :=
+    (Fin.forall_fin_two).mpr
+      ⟨by norm_num [OwnershipShareMap.witnessParamsOf],
+        by norm_num [OwnershipShareMap.witnessParamsOf,
+          Matrix.cons_val_one, Matrix.head_cons]⟩
+  have hothers : (0 : ℝ)
+      < ∑ j ∈ Finset.univ.erase (1 : Fin 2),
+          (OwnershipShareMap.witnessParamsOf (1 : ℝ)).βi j
+            * (![(1 / 2 : ℝ), 1 / 2] : Fin 2 → ℝ) j := by
+    refine lt_of_lt_of_le ?_
+      (Finset.single_le_sum (fun j _ => hnonneg j)
+        (by decide : (0 : Fin 2) ∈ Finset.univ.erase (1 : Fin 2)))
+    norm_num [OwnershipShareMap.witnessParamsOf]
+  exact r1_lender_share_gt_r0 _ _
+    (by norm_num [OwnershipShareMap.witnessConstitution])
+    (by norm_num [OwnershipShareMap.witnessConstitution])
+    (by norm_num) (1 : Fin 2)
+    (by norm_num [OwnershipShareMap.witnessParamsOf,
+      Matrix.cons_val_one, Matrix.head_cons])
+    (hnonneg (1 : Fin 2)) hothers witnessTerms
+    ⟨by norm_num [witnessTerms], by norm_num [witnessTerms],
+      by norm_num [witnessTerms]⟩
+    (by norm_num)
+
+#print axioms OwnershipDynamicsRegimes.witness_r1_lender_share_backfill
+
+/-- **NEGATIVE (backfill): dropping `hdebt`.** Same witness
+parameters, constitution, issuance rate, shares, lender and
+debt terms, but debt stock `0`: the positive-debt hypothesis
+`hdebt` of `r1_lender_share_gt_r0` fails, cash interest is
+zero, and the lender's successor share in the debt arm equals
+its R0 successor share — the strict regime difference does
+not hold. Permission to borrow without a positive stock
+moves nothing. -/
+theorem negative_r1_lender_share_without_hdebt_backfill :
+    ¬ (0 : ℝ) < 0 ∧
+    OwnershipShareMap.shareSuccessor
+        (OwnershipShareMap.witnessParamsOf (1 : ℝ))
+        OwnershipShareMap.witnessConstitution (1 / 4)
+        (![(1 / 2 : ℝ), 1 / 2] : Fin 2 → ℝ) (1 : Fin 2)
+      = regimeSuccessor
+          (OwnershipShareMap.witnessParamsOf (1 : ℝ))
+          OwnershipShareMap.witnessConstitution (1 / 4)
+          (DebtRegimeEquilibrium.interestOn witnessTerms (0 : ℝ))
+          (1 : Fin 2)
+          (![(1 / 2 : ℝ), 1 / 2] : Fin 2 → ℝ) (1 : Fin 2) ∧
+    ¬ OwnershipShareMap.shareSuccessor
+        (OwnershipShareMap.witnessParamsOf (1 : ℝ))
+        OwnershipShareMap.witnessConstitution (1 / 4)
+        (![(1 / 2 : ℝ), 1 / 2] : Fin 2 → ℝ) (1 : Fin 2)
+      < regimeSuccessor
+          (OwnershipShareMap.witnessParamsOf (1 : ℝ))
+          OwnershipShareMap.witnessConstitution (1 / 4)
+          (DebtRegimeEquilibrium.interestOn witnessTerms (0 : ℝ))
+          (1 : Fin 2)
+          (![(1 / 2 : ℝ), 1 / 2] : Fin 2 → ℝ) (1 : Fin 2) := by
+  have hint : DebtRegimeEquilibrium.interestOn witnessTerms
+      (0 : ℝ) = 0 := by
+    unfold DebtRegimeEquilibrium.interestOn
+    ring
+  have heq : OwnershipShareMap.shareSuccessor
+        (OwnershipShareMap.witnessParamsOf (1 : ℝ))
+        OwnershipShareMap.witnessConstitution (1 / 4)
+        (![(1 / 2 : ℝ), 1 / 2] : Fin 2 → ℝ) (1 : Fin 2)
+      = regimeSuccessor
+          (OwnershipShareMap.witnessParamsOf (1 : ℝ))
+          OwnershipShareMap.witnessConstitution (1 / 4)
+          (DebtRegimeEquilibrium.interestOn witnessTerms (0 : ℝ))
+          (1 : Fin 2)
+          (![(1 / 2 : ℝ), 1 / 2] : Fin 2 → ℝ) (1 : Fin 2) := by
+    rw [hint]
+    exact congrFun (zero_interest_recovers _ _ _ _ _).symm
+      (1 : Fin 2)
+  exact ⟨by norm_num, heq, by rw [heq]; exact lt_irrefl _⟩
+
+#print axioms OwnershipDynamicsRegimes.negative_r1_lender_share_without_hdebt_backfill
+
 end OwnershipDynamicsRegimes
 
 end

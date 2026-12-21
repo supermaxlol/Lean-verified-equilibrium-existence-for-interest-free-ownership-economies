@@ -71,3 +71,14 @@ that a null confirms non-binding pledgeability, aggregation
 across operators of differing binding status, endogenous land
 values, or response of sought/rate to the revaluation.
 Consistent is not confirmed.
+
+## Backfill pair
+
+`witness_binding_response_backfill` applies `binding_response`
+by name at own funds 0, share `1/2`, land `1/2` revalued to 1,
+sought `1/2`. `negative_binding_response_without_hbind_backfill`
+keeps `hpos`, `hχ` and `hland` with land revalued to 2, drops
+only `hbind` (`own + χ * land' ≤ sought`), and the response is
+not `χ * (land' - land)`. The existing `null_not_confirmation`
+NEGATIVE and `revaluation_witness` remain as stated; label
+remains PARTIAL, no claim upgraded.

@@ -116,3 +116,17 @@ ranking of concentration (Stage 1299); a cleared rate; splitting
 the transfer across holders by holdings (same formula summed, not
 proved here); date-varying issuance rates or constitutions along
 the path; any number about a real economy.
+
+## Backfill pair
+
+- `witness_r1_lender_share_backfill`: headline
+  `r1_lender_share_gt_r0` applied by name at the Stage 1257
+  witness parameters/constitution, issuance `1/4`, equal
+  shares, lender type `1`, witness terms, debt stock `1/4`.
+- `negative_r1_lender_share_without_hdebt_backfill`: NEGATIVE
+  dropping the named hypothesis `hdebt` on the same model with
+  debt stock `0`: cash interest zero and the lender's
+  successor share equals its R0 share, so the strict regime
+  difference fails.
+- Additions only; label stays PARTIAL, no weakening or upgrade.
+  Not compiled in this round; CI is the verdict.
