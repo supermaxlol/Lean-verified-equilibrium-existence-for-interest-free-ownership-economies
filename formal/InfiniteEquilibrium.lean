@@ -225,6 +225,60 @@ theorem horizon_limit (H : Hyp μ m φ A α i0) (hδ1 : δ < 1)
   rw [hK, hL, hw, hr, hγ, hℓ, hx]
   exact HorizonLimit.horizon_limit H hδ1 ET hK0 hx0
 
+/-- Concrete witness applying `exists_unique` by name: one type
+(`Fin 1`) of mass `2`, income `0`, leisure weight `1`, saving fraction
+`κ = 1`, at `A = 1`, `α = s = δ = lam = 1 / 2`, started at `K0 = 1`
+with shares `x0 = 1`: an infinite-horizon equilibrium exists and is
+unique. -/
+theorem witness_exists_unique :
+    (∃ K L w r γ : ℕ → ℝ, ∃ ℓ x : ℕ → Fin 1 → ℝ,
+      InfEq (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+        (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2)
+        (1 / 2) (1 / 2) K L w r γ ℓ x ∧
+      K 0 = 1 ∧ x 0 = fun _ : Fin 1 => (1 : ℝ)) ∧
+    ∀ K L w r γ K' L' w' r' γ' : ℕ → ℝ, ∀ ℓ x ℓ' x' : ℕ → Fin 1 → ℝ,
+      InfEq (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+        (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2)
+        (1 / 2) (1 / 2) K L w r γ ℓ x →
+      K 0 = 1 → x 0 = fun _ : Fin 1 => (1 : ℝ) →
+      InfEq (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+        (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2)
+        (1 / 2) (1 / 2) K' L' w' r' γ' ℓ' x' →
+      K' 0 = 1 → x' 0 = fun _ : Fin 1 => (1 : ℝ) →
+        K = K' ∧ L = L' ∧ w = w' ∧ r = r' ∧ γ = γ' ∧ ℓ = ℓ' ∧ x = x' := by
+  have hH : Hyp (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+      (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) 0 :=
+    { hμ := fun _ : Fin 1 => (by norm_num : (0 : ℝ) ≤ 2)
+      hm := fun _ : Fin 1 => (by norm_num : (0 : ℝ) ≤ 0)
+      hφ := fun _ : Fin 1 => (by norm_num : (0 : ℝ) < 1)
+      hα := by norm_num
+      hα1 := by norm_num
+      hA := by norm_num
+      hm0 := rfl
+      hμ0 := by norm_num }
+  exact exists_unique hH (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (fun _ : Fin 1 => by norm_num) (by norm_num)
+    ⟨fun _ : Fin 1 => by norm_num, by
+      rw [Fin.sum_univ_one]
+      norm_num⟩
+
+/-- NEGATIVE for `exists_unique`, dropping the single named hypothesis
+`hx0` (`Simplex x0`): the same model and start `K0 = 1`, but claimed
+starting shares `x0 = 2`, which are not on the simplex, while `Hyp`,
+`hs`, `hδ`, `hδ1`, `hl0`, `hl1`, `hκ` and `h0` still hold. The
+existence part of the conclusion then fails: an equilibrium's shares
+lie on the simplex at date `0`, so they cannot start at `2`. -/
+theorem exists_unique_NEGATIVE_dropping_hx0 :
+    ¬ ∃ K L w r γ : ℕ → ℝ, ∃ ℓ x : ℕ → Fin 1 → ℝ,
+      InfEq (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+        (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2)
+        (1 / 2) (1 / 2) K L w r γ ℓ x ∧
+      K 0 = 1 ∧ x 0 = fun _ : Fin 1 => (2 : ℝ) := by
+  rintro ⟨K, L, w, r, γ, ℓ, x, hE, -, hx⟩
+  have hs := (hE.simplex 0).2
+  rw [hx, Fin.sum_univ_one] at hs
+  norm_num at hs
+
 end InfiniteEquilibrium
 
 #print axioms InfiniteEquilibrium.InfEq.issue_eq_issueRate
@@ -238,3 +292,5 @@ end InfiniteEquilibrium
 #print axioms InfiniteEquilibrium.converges
 #print axioms InfiniteEquilibrium.ramsey_limit
 #print axioms InfiniteEquilibrium.horizon_limit
+#print axioms InfiniteEquilibrium.witness_exists_unique
+#print axioms InfiniteEquilibrium.exists_unique_NEGATIVE_dropping_hx0

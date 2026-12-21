@@ -112,7 +112,7 @@ theorem interval_undefeated_without_upper_NEGATIVE :
   have h1 := h (3 / 4 : ℝ) ⟨by norm_num, by norm_num⟩
   have hempty : univ.filter (fun k : Fin 2 => V k (3 / 4 : ℝ) ≤ V k (1 : ℝ)) = ∅ := by
     ext k
-    simp only [mem_filter, mem_univ, true_and, notMem_empty, iff_false]
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.notMem_empty, iff_false]
     fin_cases k
     · simp only [Fin.zero_eta, V, t0]
       norm_num
@@ -122,7 +122,8 @@ theorem interval_undefeated_without_upper_NEGATIVE :
     rw [Fin.sum_univ_two]
     norm_num
   rw [hempty, hL] at h1
-  simp at h1
+  simp only [Finset.sum_empty, mul_zero] at h1
+  norm_num at h1
 
 end HalfWeightTie
 

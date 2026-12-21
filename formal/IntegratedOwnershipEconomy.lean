@@ -3592,7 +3592,7 @@ def constUtilityWitnessEconomy : OwnershipEconomy Bool Unit Unit Bool Unit :=
   { witnessEconomy with
     U := fun _ _ => 0
     U_cont := fun _ => continuous_const
-    U_qc := fun _ r x hx _y _hy _a _b _ha _hb _hab => ⟨Set.mem_univ _, hx.2⟩ }
+    U_qc := fun _ _r _x hx _y _hy _a _b _ha _hb _hab => ⟨Set.mem_univ _, hx.2⟩ }
 
 /-- Joint price vector with zero date-`false` goods price, unit date-`true`
 goods price and unit enterprise ownership price. -/
@@ -3608,17 +3608,17 @@ remaining hypothesis of `strict_monotone_clearing` holds (`hpv`, `_hy_op`,
 `hx`, `hc0G`, `hc0J`, `hcD`), but its first conclusion leg, strict positivity
 of every goods price, is false at `(false, ())`. -/
 theorem strict_monotone_clearing_NEGATIVE :
-    (¬ ∀ i (x x' : Bool × Unit → ℝ), (∀ s, x s ≤ x' s) →
-      (∃ s, x s < x' s) → constUtilityWitnessEconomy.U i x <
+    (¬ ∀ (i : Bool) (x x' : Bool × Unit → ℝ), (∀ (s : Bool × Unit), x s ≤ x' s) →
+      (∃ (s : Bool × Unit), x s < x' s) → constUtilityWitnessEconomy.U i x <
         constUtilityWitnessEconomy.U i x') ∧
     zeroSpotPricePv ∈ PFin Bool Unit Unit constUtilityWitnessEconomy.d₀ ∧
-    (∀ j d, d ≠ constUtilityWitnessEconomy.d₀ →
+    (∀ (j : Unit) (d : Bool), d ≠ constUtilityWitnessEconomy.d₀ →
       0 ≤ vd (pg zeroSpotPricePv) d ((fun _ _ => (0 : ℝ)) j)) ∧
-    (∀ i, (∀ s, 0 ≤ (fun _ _ => (0 : ℝ)) i s) ∧
-      (∀ f, 0 ≤ (fun _ _ => (0 : ℝ)) i f) ∧
+    (∀ (i : Bool), (∀ (s : Bool × Unit), 0 ≤ (fun _ _ => (0 : ℝ)) i s) ∧
+      (∀ (f : Unit), 0 ≤ (fun _ _ => (0 : ℝ)) i f) ∧
       (vd (pg zeroSpotPricePv) constUtilityWitnessEconomy.d₀
           ((fun _ _ => (0 : ℝ)) i) +
-        ∑ f, ((∑ j, ve zeroSpotPricePv j *
+        ∑ (f : Unit), ((∑ (j : Unit), ve zeroSpotPricePv j *
             ((fun _ => ((fun _ => (0 : ℝ)), (fun _ _ => (0 : ℝ)), (0 : ℝ))) f).1 j)
           + ∑ d ∈ constUtilityWitnessEconomy.laterDates,
             val (blockD zeroSpotPricePv constUtilityWitnessEconomy.d₀)
@@ -3626,14 +3626,14 @@ theorem strict_monotone_clearing_NEGATIVE :
                 (0 : ℝ))) f).2.1 d)) * (fun _ _ => (0 : ℝ)) i f
         ≤ vd (pg zeroSpotPricePv) constUtilityWitnessEconomy.d₀
             (constUtilityWitnessEconomy.ω i) +
-          ∑ j, constUtilityWitnessEconomy.θ₀ i j *
+          ∑ (j : Unit), constUtilityWitnessEconomy.θ₀ i j *
             (ve zeroSpotPricePv j +
               vd (pg zeroSpotPricePv) constUtilityWitnessEconomy.d₀
                 ((fun _ _ => (0 : ℝ)) j))) ∧
-      (∀ d, d ≠ constUtilityWitnessEconomy.d₀ →
+      (∀ (d : Bool), d ≠ constUtilityWitnessEconomy.d₀ →
         vd (pg zeroSpotPricePv) d ((fun _ _ => (0 : ℝ)) i)
           ≤ vd (pg zeroSpotPricePv) d (constUtilityWitnessEconomy.ω i) +
-            ∑ f, ((∑ k, (fun _ _ => (0 : ℝ)) k f) *
+            ∑ (f : Unit), ((∑ (k : Bool), (fun _ _ => (0 : ℝ)) k f) *
                 constUtilityWitnessEconomy.γ i f d *
                 ((1 - constUtilityWitnessEconomy.βe f
                     ((fun _ => ((fun _ => (0 : ℝ)), (fun _ _ => (0 : ℝ)),
@@ -3641,7 +3641,7 @@ theorem strict_monotone_clearing_NEGATIVE :
                   val (blockD zeroSpotPricePv d)
                     (constUtilityWitnessEconomy.Lhon f d))
               + (fun _ _ => (0 : ℝ)) i f *
-                ((∑ j, ((fun _ => ((fun _ => (0 : ℝ)), (fun _ _ => (0 : ℝ)),
+                ((∑ (j : Unit), ((fun _ => ((fun _ => (0 : ℝ)), (fun _ _ => (0 : ℝ)),
                       (0 : ℝ))) f).1 j *
                     vd (pg zeroSpotPricePv) d ((fun _ _ => (0 : ℝ)) j)) +
                   (val (blockD zeroSpotPricePv d)
@@ -3657,10 +3657,10 @@ theorem strict_monotone_clearing_NEGATIVE :
                           (0 : ℝ))) f).2.2 *
                       val (blockD zeroSpotPricePv d)
                         (constUtilityWitnessEconomy.Lfal f d))))) ∧
-      (∀ (x' : Bool × Unit → ℝ) (h' : Unit → ℝ), (∀ s, 0 ≤ x' s) →
-        (∀ f, 0 ≤ h' f) →
+      (∀ (x' : Bool × Unit → ℝ) (h' : Unit → ℝ), (∀ (s : Bool × Unit), 0 ≤ x' s) →
+        (∀ (f : Unit), 0 ≤ h' f) →
         (vd (pg zeroSpotPricePv) constUtilityWitnessEconomy.d₀ x' +
-          ∑ f, ((∑ j, ve zeroSpotPricePv j *
+          ∑ (f : Unit), ((∑ (j : Unit), ve zeroSpotPricePv j *
               ((fun _ => ((fun _ => (0 : ℝ)), (fun _ _ => (0 : ℝ)),
                 (0 : ℝ))) f).1 j) +
             ∑ d ∈ constUtilityWitnessEconomy.laterDates,
@@ -3669,14 +3669,14 @@ theorem strict_monotone_clearing_NEGATIVE :
                   (0 : ℝ))) f).2.1 d)) * h' f
           ≤ vd (pg zeroSpotPricePv) constUtilityWitnessEconomy.d₀
               (constUtilityWitnessEconomy.ω i) +
-            ∑ j, constUtilityWitnessEconomy.θ₀ i j *
+            ∑ (j : Unit), constUtilityWitnessEconomy.θ₀ i j *
               (ve zeroSpotPricePv j +
                 vd (pg zeroSpotPricePv) constUtilityWitnessEconomy.d₀
                   ((fun _ _ => (0 : ℝ)) j))) →
-        (∀ d, d ≠ constUtilityWitnessEconomy.d₀ →
+        (∀ (d : Bool), d ≠ constUtilityWitnessEconomy.d₀ →
           vd (pg zeroSpotPricePv) d x'
             ≤ vd (pg zeroSpotPricePv) d (constUtilityWitnessEconomy.ω i) +
-              ∑ f, ((∑ k, (fun _ _ => (0 : ℝ)) k f) *
+              ∑ (f : Unit), ((∑ (k : Bool), (fun _ _ => (0 : ℝ)) k f) *
                   constUtilityWitnessEconomy.γ i f d *
                   ((1 - constUtilityWitnessEconomy.βe f
                       ((fun _ => ((fun _ => (0 : ℝ)), (fun _ _ => (0 : ℝ)),
@@ -3684,7 +3684,7 @@ theorem strict_monotone_clearing_NEGATIVE :
                     val (blockD zeroSpotPricePv d)
                       (constUtilityWitnessEconomy.Lhon f d)) +
                 h' f *
-                  ((∑ j, ((fun _ => ((fun _ => (0 : ℝ)),
+                  ((∑ (j : Unit), ((fun _ => ((fun _ => (0 : ℝ)),
                         (fun _ _ => (0 : ℝ)), (0 : ℝ))) f).1 j *
                       vd (pg zeroSpotPricePv) d ((fun _ _ => (0 : ℝ)) j)) +
                     (val (blockD zeroSpotPricePv d)
@@ -3702,25 +3702,25 @@ theorem strict_monotone_clearing_NEGATIVE :
                           (constUtilityWitnessEconomy.Lfal f d))))) →
         constUtilityWitnessEconomy.U i x' ≤
           constUtilityWitnessEconomy.U i ((fun _ _ => (0 : ℝ)) i))) ∧
-    (∀ g, (∑ i, (fun _ _ => (0 : ℝ)) i (constUtilityWitnessEconomy.d₀, g)) +
-      (∑ f, ∑ d ∈ constUtilityWitnessEconomy.laterDates,
-        (∑ i, (fun _ _ => (0 : ℝ)) i f) *
+    (∀ (g : Unit), (∑ (i : Bool), (fun _ _ => (0 : ℝ)) i (constUtilityWitnessEconomy.d₀, g)) +
+      (∑ (f : Unit), ∑ d ∈ constUtilityWitnessEconomy.laterDates,
+        (∑ (i : Bool), (fun _ _ => (0 : ℝ)) i f) *
           ((fun _ => ((fun _ => (0 : ℝ)), (fun _ _ => (0 : ℝ)),
             (0 : ℝ))) f).2.1 d g)
-      ≤ (∑ i, constUtilityWitnessEconomy.ω i
+      ≤ (∑ (i : Bool), constUtilityWitnessEconomy.ω i
           (constUtilityWitnessEconomy.d₀, g)) +
-        ∑ j, (fun _ _ => (0 : ℝ)) j (constUtilityWitnessEconomy.d₀, g)) ∧
-    (∀ j, ∑ f, (∑ i, (fun _ _ => (0 : ℝ)) i f) *
+        ∑ (j : Unit), (fun _ _ => (0 : ℝ)) j (constUtilityWitnessEconomy.d₀, g)) ∧
+    (∀ (j : Unit), ∑ (f : Unit), (∑ (i : Bool), (fun _ _ => (0 : ℝ)) i f) *
       ((fun _ => ((fun _ => (0 : ℝ)), (fun _ _ => (0 : ℝ)), (0 : ℝ))) f).1 j
       ≤ 1) ∧
-    (∀ d, d ≠ constUtilityWitnessEconomy.d₀ → ∀ g,
-      ∑ i, (fun _ _ => (0 : ℝ)) i (d, g)
-        ≤ (∑ i, constUtilityWitnessEconomy.ω i (d, g)) +
-          (∑ j, (fun _ _ => (0 : ℝ)) j (d, g)) +
-          ∑ f, (∑ i, (fun _ _ => (0 : ℝ)) i f) *
+    (∀ (d : Bool), d ≠ constUtilityWitnessEconomy.d₀ → ∀ (g : Unit),
+      ∑ (i : Bool), (fun _ _ => (0 : ℝ)) i (d, g)
+        ≤ (∑ (i : Bool), constUtilityWitnessEconomy.ω i (d, g)) +
+          (∑ (j : Unit), (fun _ _ => (0 : ℝ)) j (d, g)) +
+          ∑ (f : Unit), (∑ (i : Bool), (fun _ _ => (0 : ℝ)) i f) *
             ((fun _ => ((fun _ => (0 : ℝ)), (fun _ _ => (0 : ℝ)),
               (0 : ℝ))) f).2.1 d g) ∧
-    ¬ ∀ s, 0 < pg zeroSpotPricePv s := by
+    ¬ ∀ (s : Bool × Unit), 0 < pg zeroSpotPricePv s := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro hmono
     have hlt := hmono false (fun _ => (0 : ℝ))

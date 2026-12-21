@@ -358,6 +358,124 @@ theorem const_path [Nonempty I] (H : Hyp μ m φ A α i0) (hs : 0 < s) (hδ1 : �
 
 end ClassC
 
+/-- Concrete witness applying `exists_nonstationary` by name: one type
+(`Fin 1`) of mass `2`, income `0`, leisure weight `1`, saving fraction
+`κ = 1`, at `A = 1`, `α = s = δ = lam = 1 / 2`, with stationary state
+`K = L = 1`, `w = r = 1 / 2`, `γ = 1`, hours `1 / 2`, shares `1`. From
+`K0 = 2 ≠ 1` and shares `1` the equilibrium exists, is non-stationary,
+and is unique in capital. -/
+theorem witness_exists_nonstationary :
+    InfEq (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2) (1 / 2) (1 / 2)
+        (Kp (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2) (1 / 2) 2) (Lp (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2) (1 / 2) 2) (wp (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2) (1 / 2) 2) (rp (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2) (1 / 2) 2)
+        (γp (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2) (1 / 2) 2) (ℓp (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2) (1 / 2) 2)
+        (xp (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2) (1 / 2) (1 / 2) 2 (fun _ : Fin 1 => (1 : ℝ))) ∧
+      ¬ (∀ t : ℕ, Kp (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2) (1 / 2) 2 t = 2) ∧
+      ∀ K' L' w' r' γ' : ℕ → ℝ, ∀ ℓ' x' : ℕ → Fin 1 → ℝ,
+        InfEq (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2) (1 / 2) (1 / 2)
+            K' L' w' r' γ' ℓ' x' →
+          K' 0 = 2 → x' 0 = (fun _ : Fin 1 => (1 : ℝ)) → K' = Kp (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2) (1 / 2) 2 := by
+  have hH : Hyp (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (0 : Fin 1) :=
+    { hμ := fun _ : Fin 1 => by norm_num
+      hm := fun _ : Fin 1 => by norm_num
+      hφ := fun _ : Fin 1 => by norm_num
+      hα := by norm_num
+      hα1 := by norm_num
+      hA := by norm_num
+      hm0 := rfl
+      hμ0 := by norm_num }
+  have hS : IsStationary (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2) (1 / 2) (1 / 2)
+      1 1 (1 / 2) (1 / 2) 1 (fun _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) :=
+    { K_pos := by norm_num
+      L_pos := by norm_num
+      hours_nonneg := fun _ : Fin 1 => by norm_num
+      hours := fun _ : Fin 1 => ⟨by norm_num, fun _ => by norm_num⟩
+      clear := by
+        rw [Fin.sum_univ_one]
+        norm_num
+      wage_eq := by
+        show (1 / 2 : ℝ) = wage 1 (1 / 2) 1 1
+        unfold wage
+        norm_num [Real.one_rpow]
+      rent_eq := by
+        show (1 / 2 : ℝ) = rent 1 (1 / 2) 1 1
+        unfold rent
+        norm_num [Real.one_rpow]
+      accum := by
+        show (1 : ℝ) = (1 / 2) * output 1 (1 / 2) 1 1 + (1 - 1 / 2) * 1
+        unfold output
+        norm_num [Real.one_rpow]
+      issue := by
+        show Finances (1 / 2) 1 (invest (1 / 2) 1 1) 1
+        unfold Finances invest
+        norm_num
+      shares := by
+        funext i
+        show stepK 1 (1 / 2) (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) i = 1
+        simp only [ConstrainedShares.stepK, ConstrainedShares.saveStep,
+          VotedOwnership.issue, Fin.sum_univ_one, Fintype.card_fin]
+        norm_num
+      simplex := ⟨fun _ : Fin 1 => by norm_num, by
+        rw [Fin.sum_univ_one]
+        norm_num⟩ }
+  have hx0 : Simplex (fun _ : Fin 1 => (1 : ℝ)) :=
+    ⟨fun _ : Fin 1 => by norm_num, by simp⟩
+  exact exists_nonstationary hH (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (fun _ : Fin 1 => by norm_num) hS
+    (by norm_num) (by norm_num) hx0
+
+/-- NEGATIVE for `exists_nonstationary`, dropping the single named
+hypothesis `hne` (`K0 ≠ Ks`): the same one-type model and stationary
+state as the witness, but started at `K0 = 1 = Ks`. The capital path is
+then constant at `1` by `path_constant`, so the non-stationarity part
+of the conclusion fails without `hne`. -/
+theorem exists_nonstationary_NEGATIVE_dropping_hne :
+    ∀ t : ℕ, Kp (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2) (1 / 2) 1 t = 1 := by
+  have hH : Hyp (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (0 : Fin 1) :=
+    { hμ := fun _ : Fin 1 => by norm_num
+      hm := fun _ : Fin 1 => by norm_num
+      hφ := fun _ : Fin 1 => by norm_num
+      hα := by norm_num
+      hα1 := by norm_num
+      hA := by norm_num
+      hm0 := rfl
+      hμ0 := by norm_num }
+  have hS : IsStationary (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2) (1 / 2) (1 / 2)
+      1 1 (1 / 2) (1 / 2) 1 (fun _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) :=
+    { K_pos := by norm_num
+      L_pos := by norm_num
+      hours_nonneg := fun _ : Fin 1 => by norm_num
+      hours := fun _ : Fin 1 => ⟨by norm_num, fun _ => by norm_num⟩
+      clear := by
+        rw [Fin.sum_univ_one]
+        norm_num
+      wage_eq := by
+        show (1 / 2 : ℝ) = wage 1 (1 / 2) 1 1
+        unfold wage
+        norm_num [Real.one_rpow]
+      rent_eq := by
+        show (1 / 2 : ℝ) = rent 1 (1 / 2) 1 1
+        unfold rent
+        norm_num [Real.one_rpow]
+      accum := by
+        show (1 : ℝ) = (1 / 2) * output 1 (1 / 2) 1 1 + (1 - 1 / 2) * 1
+        unfold output
+        norm_num [Real.one_rpow]
+      issue := by
+        show Finances (1 / 2) 1 (invest (1 / 2) 1 1) 1
+        unfold Finances invest
+        norm_num
+      shares := by
+        funext i
+        show stepK 1 (1 / 2) (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) i = 1
+        simp only [ConstrainedShares.stepK, ConstrainedShares.saveStep,
+          VotedOwnership.issue, Fin.sum_univ_one, Fintype.card_fin]
+        norm_num
+      simplex := ⟨fun _ : Fin 1 => by norm_num, by
+        rw [Fin.sum_univ_one]
+        norm_num⟩ }
+  intro t
+  exact (path_constant hH hS t).1
+
 end NonStationaryEquilibrium
 
 end
@@ -378,3 +496,5 @@ end
 #print axioms NonStationaryEquilibrium.L_eq
 #print axioms NonStationaryEquilibrium.techUnique
 #print axioms NonStationaryEquilibrium.const_path
+#print axioms NonStationaryEquilibrium.witness_exists_nonstationary
+#print axioms NonStationaryEquilibrium.exists_nonstationary_NEGATIVE_dropping_hne

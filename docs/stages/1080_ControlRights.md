@@ -1,6 +1,6 @@
 # Stage 1080: ControlRights (control versus financial rights)
 
-File: [`formal/ControlRights.lean`](../../formal/ControlRights.lean) (7 audited declarations; imports Mathlib, `OwnerControl`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/ControlRights.lean`](../../formal/ControlRights.lean) (9 audited declarations; imports Mathlib, `OwnerControl`). Evidence status for this backfill round: not compiled, no CI verdict in evidence.
 
 **Results.**
 
@@ -12,7 +12,7 @@ File: [`formal/ControlRights.lean`](../../formal/ControlRights.lean) (7 audited 
 
 **Built on.** Stage 496 (`share_vote_496`, `no_stake_496`, `majority_496`).
 
-Status: **PROVED**.
+Status: the formal header states no PROVED/PARTIAL label (one action and one controller; no contracting on the private benefit; the composition is labelled PARTIAL integration in-file). Label mismatch flagged: this note previously said **PROVED**, which has no counterpart in the formal header; no label is upgraded or asserted beyond the header. Witness and NEGATIVE were already in-file (`witness_aligned_iff`, applying `aligned_iff` by name at share `1 / 2`, value change `4`, and `aligned_iff_NEGATIVE`, dropping the named hypothesis `hs` at `s = 0`; likewise `aligned_no_stake_composition_witness` and `aligned_no_stake_composition_NEGATIVE`), so this round changed only this note (label alignment; count corrected 7 to 9).
 
 ## Not claimed
 

@@ -1,6 +1,6 @@
 # Stage 1028: EndToEnd (end-to-end productive-ownership theorem)
 
-File: [`formal/EndToEnd.lean`](../../formal/EndToEnd.lean) (11 audited declarations; imports Mathlib, `DomainAtlas`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/EndToEnd.lean`](../../formal/EndToEnd.lean) (11 audited declarations; imports Mathlib, `DomainAtlas`). Label: **PARTIAL**, aligned with the formal header. No backfill added in this round: the witness/NEGATIVE pair for `productive_ownership` already exists in `formal/Witness1028.lean` (see below), so no duplicate pair was added in-file; nothing here is newly compiled and there is no new CI verdict in evidence.
 
 Setting: a valid economy `e` of Stage 1024 with `λ < 1` (the domain of Stage 1027). The
 primitives are household types with masses `μ_i`, leisure weights `φ_i`, incomes `m_i` used in

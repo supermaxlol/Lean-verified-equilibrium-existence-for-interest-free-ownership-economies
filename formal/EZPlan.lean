@@ -283,7 +283,8 @@ theorem plan_bound_witness :
     | zero => exact le_refl 1
     | succ n =>
       show (1 : ℝ) ≤ nextA (-1 : ℝ) (1 : ℝ) (1 : ℝ) (1 : ℝ)
-      have hk := kap_pos (γ := (1 : ℝ) * 1) (ρ := (-1 : ℝ)) (m := (1 : ℝ)) one_pos one_pos
+      have hk := kap_pos (γ := (1 : ℝ) * 1) (ρ := (-1 : ℝ)) (m := (1 : ℝ))
+        (by norm_num : (0 : ℝ) < (1 : ℝ) * 1) one_pos
       unfold nextA
       rw [show (1 : ℝ) - -1 = (2 : ℝ) by norm_num, Real.rpow_two]
       nlinarith [hk, mul_pos hk hk]
@@ -382,7 +383,7 @@ theorem plan_bound_hbound_drop_NEGATIVE :
         (pay ((fun (_ : List (Fin 1)) (_ _ : Fin 1) => (1 : ℝ)) []) ((fun (_ : ℕ) (_ : List (Fin 1)) (_ : ℝ) (_ : Fin 1) => (1 / 2 : ℝ)) 0 [] (1 : ℝ)) s)))) = (-3 : ℝ)
     simp only [pay, Fin.sum_univ_one, one_mul]
     rw [hU12, hUinv]
-    show (-2 : ℝ) + (1 : ℝ) * U (-1 : ℝ) ((2 : ℝ) * (1 / 2 : ℝ)) = (-3 : ℝ)
+    show (-2 : ℝ) + U (-1 : ℝ) ((2 : ℝ) * (1 / 2 : ℝ)) = (-3 : ℝ)
     rw [show (2 : ℝ) * (1 / 2 : ℝ) = (1 : ℝ) by norm_num, hU1]
     norm_num
   refine ⟨by norm_num, by norm_num, one_pos,

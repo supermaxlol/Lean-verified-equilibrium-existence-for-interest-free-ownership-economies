@@ -1,6 +1,6 @@
 # Stage 1043: BeliefPrices (heterogeneous beliefs and prices)
 
-File: [`formal/BeliefPrices.lean`](../../formal/BeliefPrices.lean) (10 audited declarations; imports Mathlib, `BeliefComplete`, `HeteroFailurePricing`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/BeliefPrices.lean`](../../formal/BeliefPrices.lean) (10 audited declarations; imports Mathlib, `BeliefComplete`, `HeteroFailurePricing`). Evidence status for this backfill round: not compiled, no CI verdict in evidence.
 
 Households with different beliefs; state claims priced at the wealth-weighted average belief over output (Stage 597).
 
@@ -15,7 +15,7 @@ Households with different beliefs; state claims priced at the wealth-weighted av
 
 **Built on.** Stage 597 (`representative_597`, `clears_597`), Stage 602 (`failure_premium_602`).
 
-Status: **PROVED**.
+Status: the formal header states no PROVED/PARTIAL label (learning and belief heterogeneity with incomplete markets beyond Stage 602 are not claimed there). Label mismatch flagged: this note previously said **PROVED**, which has no counterpart in the formal header; no label is upgraded or asserted beyond the header. Witness and NEGATIVE were already in-file (`pibar_clears_composition_witness`, `pibar_clears_composition_NEGATIVE`), so this round changed only this note (label alignment; count verified 10).
 
 ## Not claimed
 

@@ -471,6 +471,132 @@ theorem derived_stationary_equilibrium {J G Ih : Type*} [Fintype J] [Fintype G] 
     exact this
   · rw [hV t j, Yd_stationary H S]
 
+/-- Concrete witness applying `stationary_reproduction` by name: one type
+(`Fin 1`) of mass `2`, income `0`, leisure weight `1`, saving fraction
+`κ = 1`, at `A = 1`, `α = s = δ = lam = 1 / 2`, stationary
+`K = L = 1`, `w = r = 1 / 2`, `γ = 1`, hours `1 / 2`, shares `1`. -/
+theorem witness_stationary_reproduction :
+    SelfReproduction.Productive (fun _ _ : Unit => acoef 1 (1 / 2) (1 / 2) 1 1) ∧
+      (∀ g : Unit, 0 ≤ gross 1 (1 / 2) (1 / 2) 1 1) ∧
+      (∀ g : Unit, gross 1 (1 / 2) (1 / 2) 1 1 =
+        SelfReproduction.mulVec (fun _ _ : Unit => acoef 1 (1 / 2) (1 / 2) 1 1)
+          (fun _ : Unit => gross 1 (1 / 2) (1 / 2) 1 1) g +
+          (fun _ : Unit => (1 - 1 / 2) * output 1 (1 / 2) 1 1) g) ∧
+      (∀ g : Unit, 0 ≤ (fun _ : Unit => (1 - 1 / 2) * output 1 (1 / 2) 1 1) g) ∧
+      lcoef 1 (1 / 2) (1 / 2) 1 1 * gross 1 (1 / 2) (1 / 2) 1 1 = 1 ∧
+      ∀ y : Unit → ℝ, (∀ g : Unit, 0 ≤ y g) →
+        (∀ g : Unit, y g = SelfReproduction.mulVec
+          (fun _ _ : Unit => acoef 1 (1 / 2) (1 / 2) 1 1) y g +
+          (fun _ : Unit => (1 - 1 / 2) * output 1 (1 / 2) 1 1) g) →
+        y = fun _ : Unit => gross 1 (1 / 2) (1 / 2) 1 1 := by
+  have hH : Hyp (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+      (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) 0 :=
+    { hμ := fun _ : Fin 1 => (by norm_num : (0 : ℝ) ≤ 2)
+      hm := fun _ : Fin 1 => (by norm_num : (0 : ℝ) ≤ 0)
+      hφ := fun _ : Fin 1 => (by norm_num : (0 : ℝ) < 1)
+      hα := by norm_num
+      hα1 := by norm_num
+      hA := by norm_num
+      hm0 := rfl
+      hμ0 := by norm_num }
+  have hS : IsStationary (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+      (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2)
+      (1 / 2) (1 / 2) 1 1 (1 / 2) (1 / 2) 1 (fun _ : Fin 1 => (1 / 2 : ℝ))
+      (fun _ : Fin 1 => (1 : ℝ)) :=
+    { K_pos := by norm_num
+      L_pos := by norm_num
+      hours_nonneg := fun _ : Fin 1 => by norm_num
+      hours := fun _ : Fin 1 => ⟨by norm_num, fun _ => by norm_num⟩
+      clear := by
+        rw [Fin.sum_univ_one]
+        norm_num
+      wage_eq := by
+        show (1 / 2) = wage 1 (1 / 2) 1 1
+        unfold wage
+        norm_num [Real.one_rpow]
+      rent_eq := by
+        show (1 / 2) = rent 1 (1 / 2) 1 1
+        unfold rent
+        norm_num [Real.one_rpow]
+      accum := by
+        show (1 : ℝ) = (1 / 2) * output 1 (1 / 2) 1 1 + (1 - 1 / 2) * 1
+        unfold output
+        norm_num [Real.one_rpow]
+      issue := by
+        show EnterpriseInvest.Finances (1 / 2) 1 (EnterpriseInvest.invest (1 / 2) 1 1) 1
+        unfold EnterpriseInvest.Finances EnterpriseInvest.invest
+        norm_num
+      shares := by
+        funext i
+        show ConstrainedShares.stepK 1 (1 / 2) (fun _ : Fin 1 => (1 : ℝ))
+            (fun _ : Fin 1 => (1 : ℝ)) i = 1
+        simp only [ConstrainedShares.stepK, ConstrainedShares.saveStep, VotedOwnership.issue,
+          Fin.sum_univ_one, Fintype.card_fin]
+        norm_num
+      simplex := ⟨fun _ : Fin 1 => by norm_num, by
+        rw [Fin.sum_univ_one]
+        norm_num⟩ }
+  exact stationary_reproduction hH (by norm_num) (by norm_num) hS
+
+/-- NEGATIVE for `stationary_reproduction`, dropping the single named
+hypothesis `hs1` (`s < 1`): the same one-type model with
+`K = L = 1`, `δ = lam = 1 / 2`, `γ = 1`, hours `1 / 2`, shares `1`, but
+`s = 1` (with `A = 1 / 2`, `w = r = 1 / 4`, so the stationary state
+still exists and `Hyp`, `hδ1` still hold). The one-good process is then
+not productive, by `selfrep_productive`, so the productivity part of
+the conclusion fails without `hs1`. -/
+theorem stationary_reproduction_NEGATIVE_dropping_hs1 :
+    ¬ SelfReproduction.Productive (fun _ _ : Unit => acoef (1 / 2) (1 / 2) (1 / 2) 1 1) := by
+  have hH : Hyp (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+      (fun _ : Fin 1 => (1 : ℝ)) (1 / 2) (1 / 2) 0 :=
+    { hμ := fun _ : Fin 1 => (by norm_num : (0 : ℝ) ≤ 2)
+      hm := fun _ : Fin 1 => (by norm_num : (0 : ℝ) ≤ 0)
+      hφ := fun _ : Fin 1 => (by norm_num : (0 : ℝ) < 1)
+      hα := by norm_num
+      hα1 := by norm_num
+      hA := by norm_num
+      hm0 := rfl
+      hμ0 := by norm_num }
+  have hS : IsStationary (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+      (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (1 / 2) (1 / 2) 1
+      (1 / 2) (1 / 2) 1 1 (1 / 4) (1 / 4) 1 (fun _ : Fin 1 => (1 / 2 : ℝ))
+      (fun _ : Fin 1 => (1 : ℝ)) :=
+    { K_pos := by norm_num
+      L_pos := by norm_num
+      hours_nonneg := fun _ : Fin 1 => by norm_num
+      hours := fun _ : Fin 1 => ⟨by norm_num, fun _ => by norm_num⟩
+      clear := by
+        rw [Fin.sum_univ_one]
+        norm_num
+      wage_eq := by
+        show (1 / 4) = wage (1 / 2) (1 / 2) 1 1
+        unfold wage
+        norm_num [Real.one_rpow]
+      rent_eq := by
+        show (1 / 4) = rent (1 / 2) (1 / 2) 1 1
+        unfold rent
+        norm_num [Real.one_rpow]
+      accum := by
+        show (1 : ℝ) = 1 * output (1 / 2) (1 / 2) 1 1 + (1 - 1 / 2) * 1
+        unfold output
+        norm_num [Real.one_rpow]
+      issue := by
+        show EnterpriseInvest.Finances (1 / 2) 1 (EnterpriseInvest.invest (1 / 2) 1 1) 1
+        unfold EnterpriseInvest.Finances EnterpriseInvest.invest
+        norm_num
+      shares := by
+        funext i
+        show ConstrainedShares.stepK 1 (1 / 2) (fun _ : Fin 1 => (1 : ℝ))
+            (fun _ : Fin 1 => (1 : ℝ)) i = 1
+        simp only [ConstrainedShares.stepK, ConstrainedShares.saveStep, VotedOwnership.issue,
+          Fin.sum_univ_one, Fintype.card_fin]
+        norm_num
+      simplex := ⟨fun _ : Fin 1 => by norm_num, by
+        rw [Fin.sum_univ_one]
+        norm_num⟩ }
+  rw [selfrep_productive hH (by norm_num) hS]
+  norm_num
+
 end ReproductionBridge
 
 #print axioms ReproductionBridge.output_ray
@@ -499,3 +625,5 @@ end ReproductionBridge
 #print axioms ReproductionBridge.derived_stationary_capacity
 #print axioms ReproductionBridge.integrated_stationary_capacity
 #print axioms ReproductionBridge.derived_stationary_equilibrium
+#print axioms ReproductionBridge.witness_stationary_reproduction
+#print axioms ReproductionBridge.stationary_reproduction_NEGATIVE_dropping_hs1

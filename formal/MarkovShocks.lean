@@ -160,6 +160,23 @@ theorem stationary_mean_persistence_composition_NEGATIVE :
     ¬ mean 0 0 2 1 = (0 * 2 + 0 * 1) / (0 + 0 : ℝ) := by
   norm_num [mean, pstar]
 
+/-- Concrete witness applying `converges` by name: at `p = q = 1 / 2`
+(so `0 < p + q < 2`), the good-state probability starting from `x = 0`
+converges to the stationary probability `pstar (1 / 2) (1 / 2)`. -/
+theorem witness_converges :
+    Filter.Tendsto (fun n : ℕ => (step (1 / 2) (1 / 2))^[n] (0 : ℝ)) Filter.atTop
+      (nhds (pstar (1 / 2) (1 / 2))) :=
+  converges (by norm_num) (by norm_num) 0
+
+/-- NEGATIVE for `converges`, dropping the single named hypothesis `h2`
+(`p + q < 2`): the same starting value `x = 0` with `p = q = 1`, where
+`h0` (`0 < p + q`) still holds, does not converge to any limit, by
+`no_convergence_flip`. No division-by-zero mechanism is used. -/
+theorem converges_NEGATIVE_dropping_h2 :
+    ¬ ∃ L : ℝ, Filter.Tendsto (fun n : ℕ => (step 1 1)^[n] (0 : ℝ)) Filter.atTop
+      (nhds L) :=
+  no_convergence_flip (by norm_num)
+
 end MarkovShocks
 
 #print axioms MarkovShocks.two_state_stochastic
@@ -176,3 +193,5 @@ end MarkovShocks
 #print axioms MarkovShocks.stationary_mean_persistence_composition
 #print axioms MarkovShocks.stationary_mean_persistence_composition_witness
 #print axioms MarkovShocks.stationary_mean_persistence_composition_NEGATIVE
+#print axioms MarkovShocks.witness_converges
+#print axioms MarkovShocks.converges_NEGATIVE_dropping_h2

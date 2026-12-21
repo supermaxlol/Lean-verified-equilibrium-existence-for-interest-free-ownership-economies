@@ -386,8 +386,8 @@ theorem growing_funded_equilibrium_witness :
     (by rw [Fintype.sum_unique]; norm_num)
     (L := fun _ : Unit => (1 : ℝ)) (θ := fun _ : Unit => (1 : ℝ))
     (σ := fun _ : Unit => (1 : ℝ)) (fun _ => one_pos) (fun _ => zero_le_one)
-    (by rw [Fintype.sum_unique]; norm_num) (fun _ => zero_le_one)
-    (by rw [Fintype.sum_unique]; norm_num) (φ := (1 / 2 : ℝ)) (by norm_num)
+    (by rw [Fintype.sum_unique]) (fun _ => zero_le_one)
+    (by rw [Fintype.sum_unique]) (φ := (1 / 2 : ℝ)) (by norm_num)
     (by norm_num)
 
 /-- NEGATIVE for `growing_funded_equilibrium`, dropping the single named

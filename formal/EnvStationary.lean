@@ -358,12 +358,12 @@ surely. -/
 theorem shares_witness :
     ∀ᵐ ω ∂(Measure.dirac fun _ : ℤ => ()),
       Zp (Tw (fun (_ : Unit) (_ : ℕ) => ![1, 1])
-          (fun (_ : Unit) (_ : ℕ) => ![1, 1]) (1 + 1)) (Ω₀ Set.univ)
+          (fun (_ : Unit) (_ : ℕ) => ![1, 1]) (1 + 1)) (GapStationary.Ω₀ (Set.univ : Set Unit))
           ![1 / 2, 1 / 2] (θ ω)
         = Tw (fun (_ : Unit) (_ : ℕ) => ![1, 1])
             (fun (_ : Unit) (_ : ℕ) => ![1, 1]) (1 + 1) (ω 0)
             (Zp (Tw (fun (_ : Unit) (_ : ℕ) => ![1, 1])
-              (fun (_ : Unit) (_ : ℕ) => ![1, 1]) (1 + 1)) (Ω₀ Set.univ)
+              (fun (_ : Unit) (_ : ℕ) => ![1, 1]) (1 + 1)) (GapStationary.Ω₀ (Set.univ : Set Unit))
               ![1 / 2, 1 / 2] ω) := by
   have gb : GBounds (fun (_ : Unit) (_ : ℕ) => ![1, 1])
       (fun (_ : Unit) (_ : ℕ) => ![1, 1]) 1 1 4 :=
@@ -377,7 +377,8 @@ theorem shares_witness :
   have hθ : MeasurePreserving θ (Measure.dirac fun _ : ℤ => ())
       (Measure.dirac fun _ : ℤ => ()) :=
     ⟨measurable_θ, by rw [Measure.map_dirac' measurable_θ]⟩
-  have hfull : ∀ᵐ ω ∂(Measure.dirac fun _ : ℤ => ()), pst ω ∈ Ω₀ Set.univ :=
+  have hfull : ∀ᵐ ω ∂(Measure.dirac fun _ : ℤ => ()),
+      pst ω ∈ GapStationary.Ω₀ (Set.univ : Set Unit) :=
     Eventually.of_forall fun ω => by
       rw [GapStationary.mem_Ω₀]
       intro a
@@ -405,7 +406,7 @@ theorem shares_hgood_drop_NEGATIVE :
       MeasurableSet (Set.univ : Set Unit) ∧
       MeasurePreserving θ (Measure.dirac fun _ : ℤ => ())
         (Measure.dirac fun _ : ℤ => ()) ∧
-      (∀ᵐ ω ∂(Measure.dirac fun _ : ℤ => ()), pst ω ∈ Ω₀ Set.univ) ∧
+      (∀ᵐ ω ∂(Measure.dirac fun _ : ℤ => ()), pst ω ∈ GapStationary.Ω₀ (Set.univ : Set Unit)) ∧
       (∀ s, Measurable fun p : Unit × (Fin 2 → ℝ) =>
         ShareDynamics.next p.2 ![1, 1] ![0, 0]) ∧
       ![1 / 2, 1 / 2] ∈ Sx ∧
@@ -417,7 +418,7 @@ theorem shares_hgood_drop_NEGATIVE :
               (fun (_ : Unit) (_ : ℕ) => ![0, 0]) (1 + 1) (ω 0) (Z' ω)) →
           ∀ᵐ ω ∂(Measure.dirac fun _ : ℤ => ()),
             Z' ω = Zp (Tw (fun (_ : Unit) (_ : ℕ) => ![1, 1])
-              (fun (_ : Unit) (_ : ℕ) => ![0, 0]) (1 + 1)) (Ω₀ Set.univ)
+              (fun (_ : Unit) (_ : ℕ) => ![0, 0]) (1 + 1)) (GapStationary.Ω₀ (Set.univ : Set Unit))
               ![1 / 2, 1 / 2] ω := by
   have gb : GBounds (fun (_ : Unit) (_ : ℕ) => ![1, 1])
       (fun (_ : Unit) (_ : ℕ) => ![0, 0]) 1 1 4 :=
@@ -428,7 +429,8 @@ theorem shares_hgood_drop_NEGATIVE :
   have hθ : MeasurePreserving θ (Measure.dirac fun _ : ℤ => ())
       (Measure.dirac fun _ : ℤ => ()) :=
     ⟨measurable_θ, by rw [Measure.map_dirac' measurable_θ]⟩
-  have hfull : ∀ᵐ ω ∂(Measure.dirac fun _ : ℤ => ()), pst ω ∈ Ω₀ Set.univ :=
+  have hfull : ∀ᵐ ω ∂(Measure.dirac fun _ : ℤ => ()),
+      pst ω ∈ GapStationary.Ω₀ (Set.univ : Set Unit) :=
     Eventually.of_forall fun ω => by
       rw [GapStationary.mem_Ω₀]
       intro a
@@ -483,9 +485,9 @@ theorem shares_hgood_drop_NEGATIVE :
           fin_cases h <;>
             norm_num [ShareDynamics.next, ShareDynamics.raw, Fin.sum_univ_two]
     have hZp : Zp (Tw (fun (_ : Unit) (_ : ℕ) => ![1, 1])
-          (fun (_ : Unit) (_ : ℕ) => ![0, 0]) (1 + 1)) (Ω₀ Set.univ)
+          (fun (_ : Unit) (_ : ℕ) => ![0, 0]) (1 + 1)) (GapStationary.Ω₀ (Set.univ : Set Unit))
           ![1 / 2, 1 / 2] ω = ![1 / 2, 1 / 2] := by
-      have hmemΩ : pst ω ∈ Ω₀ Set.univ := by
+      have hmemΩ : pst ω ∈ GapStationary.Ω₀ (Set.univ : Set Unit) := by
         rw [GapStationary.mem_Ω₀]
         intro a
         exact ⟨a, le_rfl, Set.mem_univ _⟩

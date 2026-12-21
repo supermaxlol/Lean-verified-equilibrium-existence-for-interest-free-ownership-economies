@@ -1,6 +1,6 @@
 # Stage 1050: EvidenceEconomy (the information and evidence economy)
 
-File: [`formal/EvidenceEconomy.lean`](../../formal/EvidenceEconomy.lean) (9 audited declarations; imports Mathlib, `EvidenceInterface`, `EvidenceMechanism`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/EvidenceEconomy.lean`](../../formal/EvidenceEconomy.lean) (9 audited declarations; imports Mathlib, `EvidenceInterface`, `EvidenceMechanism`). Evidence status for this backfill round: not compiled, no CI verdict in evidence.
 
 A test reports on a true or false state with false-positive rate `α` and false-negative rate `β`; the prior of the true state is `p`.
 
@@ -14,7 +14,12 @@ A test reports on a true or false state with false-positive rate `α` and false-
 
 **Built on.** Stage 532 (`reads_only_reports_532`), Stage 821 (`evidence_equilibrium_821`).
 
-Status: **PROVED**.
+Status: the formal header states no PROVED/PARTIAL label (reporter truthfulness not
+claimed; every result follows from the stated error rates). Label mismatch flagged:
+this note previously said **PROVED**, which has no counterpart in the formal header; no
+label is upgraded or asserted beyond the header. Witness and NEGATIVE were already
+in-file (`accuracy_equilibrium_composition_witness`, `accuracy_mono_alpha_NEGATIVE`), so
+this round changed only this note (label alignment; count verified 9).
 
 Boundary: these results follow from the evidence system's assumptions; they do not show that witnesses are truthful.
 

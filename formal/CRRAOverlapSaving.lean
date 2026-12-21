@@ -297,6 +297,25 @@ theorem crra_not_log :
   have h3 : Real.log (1 / 2) < Real.log (9 / 16) := Real.log_lt_log (by norm_num) (by norm_num)
   linarith
 
+/-! ### Backfill witness and NEGATIVE (Stage 1034) -/
+
+/-- **Witness.** `saving_closed` and `srate_injective` at `ρ = -1` (risk aversion `2`),
+`β = 1 / 2`, resources `y = 3`: saving is the closed-form share of resources at return
+`m = 2`, and the saving rate at `m = 1` differs from the rate at `m = 2`. -/
+theorem witness_1034 :
+    3 - 3 / (1 + kap (-1) (1 / 2) 2) = srate (-1) (1 / 2) 2 * 3 ∧
+      srate (-1) (1 / 2) 1 ≠ srate (-1) (1 / 2) 2 :=
+  ⟨saving_closed (ρ := -1) (β := 1 / 2) (y := 3) (m := 2) (by norm_num) (by norm_num),
+    srate_injective (ρ := -1) (β := 1 / 2) (m1 := 1) (m2 := 2) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num)⟩
+
+/-- **NEGATIVE (dropped hypothesis `hρ0`).** Same `β = 1 / 2` and returns `m = 1`, `m = 2`,
+but `ρ = 0`: the hypothesis `hρ0 : ρ ≠ 0` of `srate_injective` fails, and the saving rates
+coincide at the log rate (`srate_log`). -/
+theorem negative_1034_drop_hρ0 :
+    ¬ (0 : ℝ) ≠ 0 ∧ srate 0 (1 / 2) 1 = srate 0 (1 / 2) 2 :=
+  ⟨not_not_intro rfl, by rw [srate_log, srate_log]⟩
+
 end CRRAOverlapSaving
 
 end
@@ -317,3 +336,5 @@ end
 #print axioms CRRAOverlapSaving.crra_diag_optimal
 #print axioms CRRAOverlapSaving.proportional_not_crra
 #print axioms CRRAOverlapSaving.crra_not_log
+#print axioms CRRAOverlapSaving.witness_1034
+#print axioms CRRAOverlapSaving.negative_1034_drop_hρ0

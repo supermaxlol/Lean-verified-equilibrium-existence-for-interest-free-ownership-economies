@@ -53,6 +53,12 @@ the many-saver map.
   (`converge_growth`). **Growth is not endogenous in this economy**: with `α < 1` neither saving
   nor issuance moves the long-run growth rate.
 * `no_growth`: with `g = 0` the detrended economy is the original one.
+* `bgp_exists_witness`: one concrete one-type economy (`A = 2`, `α = 1/2`, `s = 1/2`,
+  `δ = 1/4`, `λ = 1/2`, `g = 1/4`) meets every hypothesis of `bgp_exists`; the balanced
+  growth path conclusion holds for it.
+* `bgp_exists_NEGATIVE_hs`: the same economy with `s = 0` meets every other hypothesis,
+  but no detrended stationary state (hence no balanced path of the stated form) exists:
+  detrended accumulation would give `ks = (3/5) ks` with `ks > 0`. So `hs` cannot be dropped.
 
 Status: **PARTIAL.** A balanced growth path with **exogenous** labour-augmenting technical change
 (and incomes `m_i` growing at the same rate) is **PROVED** to exist, to be unique given the start,
@@ -431,6 +437,70 @@ theorem saving_level_not_growth (H : Hyp μ m φ A α i0) {s₁ s₂ : ℝ} (h�
   unfold sg at this
   exact (div_left_inj' hg.ne').1 this
 
+/-- **Witness for `bgp_exists`.** One type (`Fin 1`) of mass `1`, non-labour income `0`,
+leisure weight `1`, saving fraction `1`, at `A = 2`, `α = 1 / 2`, `s = 1 / 2`,
+`δ = 1 / 4`, `lam = 1 / 2`, `g = 1 / 4`: a balanced growth path exists, with issuance
+rate `(δ + g) / (1 - δ)`. The proof applies `bgp_exists` by name. -/
+theorem bgp_exists_witness :
+    ∃ ks Ls ws rs γs : ℝ, ∃ ℓs xs : Fin 1 → ℝ,
+      IsStationary (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 2 (1 / 2)
+          (sg (1 / 2) (1 / 4)) (dg (1 / 4) (1 / 4)) (1 / 2) ks Ls ws rs γs ℓs xs ∧
+        GrowthEq (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 2 (1 / 2) (1 / 2)
+          (1 / 4) (1 / 2) (1 / 4) (fun t => ks * tech (1 / 4) t) (fun _ => Ls)
+          (fun t => ws * tech (1 / 4) t) (fun _ => rs) (fun _ => γs) (fun _ => ℓs)
+          (fun _ => xs) ∧
+        γs = ((1 / 4) + 1 / 4) / (1 - 1 / 4) ∧
+        ∀ t, output 2 (1 / 2) (ks * tech (1 / 4) t) (tech (1 / 4) t * Ls) =
+          output 2 (1 / 2) ks Ls * tech (1 / 4) t := by
+  have hH : Hyp (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+      (fun _ : Fin 1 => (1 : ℝ)) 2 (1 / 2) 0 :=
+    ⟨fun _ : Fin 1 => by norm_num, fun _ : Fin 1 => by norm_num,
+      fun _ : Fin 1 => by norm_num, by norm_num, by norm_num, by norm_num, rfl,
+      by norm_num⟩
+  exact bgp_exists (s := (1 / 2 : ℝ)) (δ := (1 / 4 : ℝ)) (lam := (1 / 2 : ℝ))
+    (g := (1 / 4 : ℝ)) (κ := fun _ : Fin 1 => (1 : ℝ)) hH (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (fun _ : Fin 1 => by norm_num)
+
+/-- **NEGATIVE for `bgp_exists`, dropping `hs` (`0 < s`).** The same one-type economy
+with `s = 0` instead of `1 / 2`. Every other hypothesis holds: `Hyp`, `0 < 1 + g`,
+`0 < δ + g`, `δ < 1`, `0 ≤ lam`, `lam < 1` and `κ > 0`, at `δ = 1 / 4`, `lam = 1 / 2`,
+`g = 1 / 4`. But the conclusion fails: a detrended stationary state would satisfy
+`ks = (3 / 5) * ks` by detrended accumulation (detrended saving is `0` and detrended
+depreciation is `2 / 5`), contradicting `ks > 0`. -/
+theorem bgp_exists_NEGATIVE_hs :
+    Hyp (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+        (fun _ : Fin 1 => (1 : ℝ)) 2 (1 / 2) 0 ∧
+      (0 : ℝ) < 1 + 1 / 4 ∧ (0 : ℝ) < 1 / 4 + 1 / 4 ∧ (1 / 4 : ℝ) < 1 ∧
+      (0 : ℝ) ≤ 1 / 2 ∧ (1 / 2 : ℝ) < 1 ∧
+      (∀ i : Fin 1, (0 : ℝ) < (fun _ : Fin 1 => (1 : ℝ)) i) ∧
+      ¬ ∃ ks Ls ws rs γs : ℝ, ∃ ℓs xs : Fin 1 → ℝ,
+        IsStationary (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+            (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 2 (1 / 2)
+            (sg 0 (1 / 4)) (dg (1 / 4) (1 / 4)) (1 / 2) ks Ls ws rs γs ℓs xs ∧
+          GrowthEq (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+            (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 2 (1 / 2) 0
+            (1 / 4) (1 / 2) (1 / 4) (fun t => ks * tech (1 / 4) t) (fun _ => Ls)
+            (fun t => ws * tech (1 / 4) t) (fun _ => rs) (fun _ => γs) (fun _ => ℓs)
+            (fun _ => xs) ∧
+          γs = ((1 / 4) + 1 / 4) / (1 - 1 / 4) ∧
+          ∀ t, output 2 (1 / 2) (ks * tech (1 / 4) t) (tech (1 / 4) t * Ls) =
+            output 2 (1 / 2) ks Ls * tech (1 / 4) t := by
+  have hH : Hyp (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+      (fun _ : Fin 1 => (1 : ℝ)) 2 (1 / 2) 0 :=
+    ⟨fun _ : Fin 1 => by norm_num, fun _ : Fin 1 => by norm_num,
+      fun _ : Fin 1 => by norm_num, by norm_num, by norm_num, by norm_num, rfl,
+      by norm_num⟩
+  refine ⟨hH, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num,
+    fun _ : Fin 1 => by norm_num, ?_⟩
+  rintro ⟨ks, Ls, ws, rs, γs, ℓs, xs, S, -, -, -⟩
+  have h := S.accum
+  unfold sg dg at h
+  have hK := S.K_pos
+  linarith
+
 end BalancedGrowthPath
 
 #print axioms BalancedGrowthPath.tech_pos
@@ -462,3 +532,5 @@ end BalancedGrowthPath
 #print axioms BalancedGrowthPath.balanced
 #print axioms BalancedGrowthPath.converge_growth
 #print axioms BalancedGrowthPath.saving_level_not_growth
+#print axioms BalancedGrowthPath.bgp_exists_witness
+#print axioms BalancedGrowthPath.bgp_exists_NEGATIVE_hs

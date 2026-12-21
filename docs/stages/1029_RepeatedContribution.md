@@ -1,6 +1,6 @@
 # Stage 1029: RepeatedContribution (contributions chosen cycle by cycle)
 
-File: [`formal/RepeatedContribution.lean`](../../formal/RepeatedContribution.lean) (27 audited declarations; imports Mathlib, `RiskAverseContribution`, `DynamicContribution`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/RepeatedContribution.lean`](../../formal/RepeatedContribution.lean) (29 audited declarations; imports Mathlib, `RiskAverseContribution`, `DynamicContribution`). Label: **PROVED**, aligned with the formal header. The witness/NEGATIVE backfill below is not compiled in this round and has no CI verdict in evidence.
 
 Stages 442, 452 and 454 gave one-shot contribution choices. Stage 455 let contributions buy
 units, with contributions fixed. Stage 458 let contributions depend on holdings by an assumed
@@ -43,6 +43,14 @@ where `α_i = λ + (1 - λ) s_i` (`alphaOwn`). Each unit contributed buys one ne
   contributions `θ / κ`, and Stage 455's `equal_costs_equalize` applies.
 
 Status: **PROVED** for the claims above.
+
+**Backfill witness and NEGATIVE** (not compiled, no CI verdict in evidence).
+
+* `witness_share_limit`: `share_limit` applied by name at `θ = κ = 1`, `lam = 1 / 2`, two
+  households with starting units `![1, 3]`; household `0`'s share tends to `1 / 2`.
+* `share_limit_NEGATIVE_dropping_hl0`: same model with `lam = 0`, dropping the named hypothesis
+  `hl0` (`0 < lam`) while keeping `hθ`, `hκ`, `hl1`, `hN`; the share stays at `1 / 4`
+  (`ownership_preserves`), so it does not tend to `1 / 2`.
 
 ## Not claimed
 

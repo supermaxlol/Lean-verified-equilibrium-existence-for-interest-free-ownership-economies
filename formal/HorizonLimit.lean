@@ -276,6 +276,101 @@ theorem not_uniform [Nonempty I] (H : Hyp μ m φ A α i0) (hs : 0 < s) (hδ : 0
   have hb := (path_bounds H hs hδ hδ1.le h0 (T + 1)).2.1
   exact hb.trans (le_abs_self _)
 
+/-- Concrete witness applying `horizon_limit` by name: one type
+(`Fin 1`) of mass `2`, income `0`, leisure weight `1`, saving fraction
+`κ = 1`, at `A = 1`, `α = s = δ = lam = 1 / 2`, with every horizon's
+equilibrium the constant stationary path `K = L = 1`, `w = r = 1 / 2`,
+`γ = 1`, hours `1 / 2`, shares `1`, started at `K0 = 1`, `x0 = 1`. -/
+theorem witness_horizon_limit :
+    Tendsto (fun _ _ : ℕ => (1 : ℝ)) atTop
+        (𝓝 (Kp (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+          1 (1 / 2) (1 / 2) (1 / 2) 1)) ∧
+      Tendsto (fun _ _ : ℕ => (1 : ℝ)) atTop
+        (𝓝 (Lp (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+          1 (1 / 2) (1 / 2) (1 / 2) 1)) ∧
+      Tendsto (fun _ _ : ℕ => (1 / 2 : ℝ)) atTop
+        (𝓝 (wp (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+          1 (1 / 2) (1 / 2) (1 / 2) 1)) ∧
+      Tendsto (fun _ _ : ℕ => (1 / 2 : ℝ)) atTop
+        (𝓝 (rp (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+          1 (1 / 2) (1 / 2) (1 / 2) 1)) ∧
+      Tendsto (fun _ _ : ℕ => (1 : ℝ)) atTop
+        (𝓝 (γp (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+          1 (1 / 2) (1 / 2) (1 / 2) 1)) ∧
+      Tendsto (fun (_ _ : ℕ) (_ : Fin 1) => (1 / 2 : ℝ)) atTop
+        (𝓝 (ℓp (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+          1 (1 / 2) (1 / 2) (1 / 2) 1)) ∧
+      Tendsto (fun (_ _ : ℕ) (_ : Fin 1) => (1 : ℝ)) atTop
+        (𝓝 (xp (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2)
+          (1 / 2) (1 / 2) 1 (fun _ : Fin 1 => (1 : ℝ)))) := by
+  have hH : Hyp (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+      (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) 0 :=
+    { hμ := fun _ : Fin 1 => (by norm_num : (0 : ℝ) ≤ 2)
+      hm := fun _ : Fin 1 => (by norm_num : (0 : ℝ) ≤ 0)
+      hφ := fun _ : Fin 1 => (by norm_num : (0 : ℝ) < 1)
+      hα := by norm_num
+      hα1 := by norm_num
+      hA := by norm_num
+      hm0 := rfl
+      hμ0 := by norm_num }
+  have hS : IsStationary (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+      (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2)
+      (1 / 2) (1 / 2) 1 1 (1 / 2) (1 / 2) 1 (fun _ : Fin 1 => (1 / 2 : ℝ))
+      (fun _ : Fin 1 => (1 : ℝ)) :=
+    { K_pos := by norm_num
+      L_pos := by norm_num
+      hours_nonneg := fun _ : Fin 1 => by norm_num
+      hours := fun _ : Fin 1 => ⟨by norm_num, fun _ => by norm_num⟩
+      clear := by
+        rw [Fin.sum_univ_one]
+        norm_num
+      wage_eq := by
+        show (1 / 2) = wage 1 (1 / 2) 1 1
+        unfold wage
+        norm_num [Real.one_rpow]
+      rent_eq := by
+        show (1 / 2) = rent 1 (1 / 2) 1 1
+        unfold rent
+        norm_num [Real.one_rpow]
+      accum := by
+        show (1 : ℝ) = (1 / 2) * output 1 (1 / 2) 1 1 + (1 - 1 / 2) * 1
+        unfold output
+        norm_num [Real.one_rpow]
+      issue := by
+        show EnterpriseInvest.Finances (1 / 2) 1 (EnterpriseInvest.invest (1 / 2) 1 1) 1
+        unfold EnterpriseInvest.Finances EnterpriseInvest.invest
+        norm_num
+      shares := by
+        funext i
+        show ConstrainedShares.stepK 1 (1 / 2) (fun _ : Fin 1 => (1 : ℝ))
+            (fun _ : Fin 1 => (1 : ℝ)) i = 1
+        simp only [ConstrainedShares.stepK, ConstrainedShares.saveStep, VotedOwnership.issue,
+          Fin.sum_univ_one, Fintype.card_fin]
+        norm_num
+      simplex := ⟨fun _ : Fin 1 => by norm_num, by
+        rw [Fin.sum_univ_one]
+        norm_num⟩ }
+  exact horizon_limit hH (by norm_num) (fun T : ℕ => constant_finiteEq hS T)
+    (fun _ : ℕ => rfl) (fun _ : ℕ => rfl)
+
+/-- NEGATIVE for `horizon_limit`, dropping the single named hypothesis
+`hK0` (`∀ T, KT T 0 = K0`): the same constant stationary family, but
+with the claimed starting capital `K0 = 2` instead of `1`, so `hK0`
+fails (`1 ≠ 2`) while `Hyp`, `hδ1`, the equilibrium family and `hx0`
+still hold. The capital family is constantly `1`, so it does not tend
+to the constructed path started at `2`, whose date-`0` value is `2`. -/
+theorem horizon_limit_NEGATIVE_dropping_hK0 :
+    ¬ Tendsto (fun _ _ : ℕ => (1 : ℝ)) atTop
+      (𝓝 (Kp (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+        1 (1 / 2) (1 / 2) (1 / 2) 2)) := by
+  intro h
+  have huniq := tendsto_nhds_unique h
+    (tendsto_const_nhds (a := fun _ : ℕ => (1 : ℝ)) (l := atTop))
+  have h0 := congrFun huniq 0
+  change (2 : ℝ) = 1 at h0
+  norm_num at h0
+
 end HorizonLimit
 
 #print axioms HorizonLimit.restrict
@@ -296,3 +391,5 @@ end HorizonLimit
 #print axioms HorizonLimit.diagonal
 #print axioms HorizonLimit.iterated_limit
 #print axioms HorizonLimit.not_uniform
+#print axioms HorizonLimit.witness_horizon_limit
+#print axioms HorizonLimit.horizon_limit_NEGATIVE_dropping_hK0

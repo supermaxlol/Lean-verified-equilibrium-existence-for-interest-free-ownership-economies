@@ -89,33 +89,33 @@ theorem witness_holders_are_top :
     show (0 : ℝ) ≤ 1
     norm_num
   · intro i t
-    cases t
-    · show 0 < cons 2 3 (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (1 : ℝ)) 0
-      rw [cons_zero]
+    rcases t with _ | t
+    · show 0 < ConstrainedEuler.cons (2 : ℝ) (3 : ℝ) (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (1 : ℝ)) 0
+      rw [ConstrainedEuler.cons_zero]
       norm_num
-    · show 0 < cons 2 3 (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (1 : ℝ)) (t + 1)
-      rw [cons_succ]
+    · show 0 < ConstrainedEuler.cons (2 : ℝ) (3 : ℝ) (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (1 : ℝ)) (t + 1)
+      rw [ConstrainedEuler.cons_succ]
       norm_num
   · intro i t
-    cases t
-    · show cons 2 3 (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (1 : ℝ)) (0 + 1) =
-        cons 2 3 (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (1 : ℝ)) 0
-      rw [cons_succ, cons_zero]
+    rcases t with _ | t
+    · show ConstrainedEuler.cons (2 : ℝ) (3 : ℝ) (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (1 : ℝ)) (0 + 1) =
+        ConstrainedEuler.cons (2 : ℝ) (3 : ℝ) (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (1 : ℝ)) 0
+      rw [ConstrainedEuler.cons_succ, ConstrainedEuler.cons_zero]
       norm_num
-    · show cons 2 3 (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (1 : ℝ)) (t + 1 + 1) =
-        cons 2 3 (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (1 : ℝ)) (t + 1)
-      rw [cons_succ, cons_succ]
+    · show ConstrainedEuler.cons (2 : ℝ) (3 : ℝ) (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (1 : ℝ)) (t + 1 + 1) =
+        ConstrainedEuler.cons (2 : ℝ) (3 : ℝ) (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (1 : ℝ)) (t + 1)
+      rw [ConstrainedEuler.cons_succ, ConstrainedEuler.cons_succ]
       norm_num
   · intro i t _ht
-    cases t
-    · show (1 / 2 : ℝ) * 2 / cons 2 3 (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (1 : ℝ)) (0 + 1) =
-        1 / cons 2 3 (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (1 : ℝ)) 0
-      rw [cons_succ, cons_zero]
+    rcases t with _ | t
+    · show (1 / 2 : ℝ) * 2 / ConstrainedEuler.cons (2 : ℝ) (3 : ℝ) (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (1 : ℝ)) (0 + 1) =
+        1 / ConstrainedEuler.cons (2 : ℝ) (3 : ℝ) (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (1 : ℝ)) 0
+      rw [ConstrainedEuler.cons_succ, ConstrainedEuler.cons_zero]
       norm_num
     · show (1 / 2 : ℝ) * 2 /
-          cons 2 3 (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (1 : ℝ)) (t + 1 + 1) =
-        1 / cons 2 3 (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (1 : ℝ)) (t + 1)
-      rw [cons_succ, cons_succ]
+          ConstrainedEuler.cons (2 : ℝ) (3 : ℝ) (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (1 : ℝ)) (t + 1 + 1) =
+        1 / ConstrainedEuler.cons (2 : ℝ) (3 : ℝ) (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (1 : ℝ)) (t + 1)
+      rw [ConstrainedEuler.cons_succ, ConstrainedEuler.cons_succ]
       norm_num
   · show (0 : ℝ) < 1
     norm_num

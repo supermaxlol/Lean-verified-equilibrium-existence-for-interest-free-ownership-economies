@@ -56,6 +56,13 @@ constructed path of Stage 1014 is `capital`, `labour`, `wagePath`, `rentPath`, `
   the constructed path (Stage 1014).
 * `Valid.derived_pos`: derived output is positive at positive capital (Stage 1018).
 
+* `canonicalWitness`, `canonicalWitness_valid`: one concrete one-type economy
+  (`A = 2`, `α = 1/2`, `δ = 1/4`, `s = 1/2`, `λ = 1/2`, `g = 1/4`, `K0 = 1`) is `Valid`.
+* `exists_unique_witness`: `Valid.exists_unique` applied by name to that economy: exactly
+  one infinite-horizon equilibrium from its start.
+* `exists_unique_NEGATIVE_hK0`: the same economy with `K0 = 0` meets every other `Valid`
+  field, but no equilibrium starts there. So `hK0` cannot be dropped.
+
 Status: **PROVED** (definitions and projections). Nothing new about the economy is proved here.
 
 **Not claimed here.** That the primitives are derived from anything: `κ_i`, `m_i` and `s` are
@@ -302,6 +309,87 @@ theorem derived_pos (V : e.Valid) {K : ℝ} (hK : 0 < K) : 0 < e.derivedOutput K
 
 end Valid
 
+/-- The concrete one-type economy for the witness: mass `1`, leisure weight `1`,
+non-labour income `0`, saving fraction `1`, `A = 2`, `α = 1 / 2`, `δ = 1 / 4`,
+`s = 1 / 2`, `lam = 1 / 2`, `g = 1 / 4`, `K0 = 1`, ownership split `1`. -/
+def canonicalWitness : ProductiveOwnershipEconomy (Fin 1) where
+  μ := fun _ : Fin 1 => (1 : ℝ)
+  φ := fun _ : Fin 1 => (1 : ℝ)
+  m := fun _ : Fin 1 => (0 : ℝ)
+  κ := fun _ : Fin 1 => (1 : ℝ)
+  i0 := 0
+  A := 2
+  α := 1 / 2
+  δ := 1 / 4
+  s := 1 / 2
+  lam := 1 / 2
+  g := 1 / 4
+  K0 := 1
+  x0 := fun _ : Fin 1 => (1 : ℝ)
+
+theorem canonicalWitness_valid : canonicalWitness.Valid where
+  hμ := fun _ : Fin 1 => by norm_num [canonicalWitness]
+  hm := fun _ : Fin 1 => by norm_num [canonicalWitness]
+  hφ := fun _ : Fin 1 => by norm_num [canonicalWitness]
+  hκ := fun _ : Fin 1 => by norm_num [canonicalWitness]
+  hα := by norm_num [canonicalWitness]
+  hα1 := by norm_num [canonicalWitness]
+  hA := by norm_num [canonicalWitness]
+  hm0 := by norm_num [canonicalWitness]
+  hμ0 := by norm_num [canonicalWitness]
+  hδ := by norm_num [canonicalWitness]
+  hδ1 := by norm_num [canonicalWitness]
+  hs := by norm_num [canonicalWitness]
+  hs1 := by norm_num [canonicalWitness]
+  hl0 := by norm_num [canonicalWitness]
+  hl1 := by norm_num [canonicalWitness]
+  hg := by norm_num [canonicalWitness]
+  hdg := by norm_num [canonicalWitness]
+  hK0 := by norm_num [canonicalWitness]
+  hx0 := ⟨fun _ : Fin 1 => by norm_num [canonicalWitness], by
+    rw [Fin.sum_univ_one]
+    norm_num [canonicalWitness]⟩
+
+/-- **Witness for `Valid.exists_unique`.** The concrete economy `canonicalWitness`
+is `Valid` with `lam = 1 / 2`, and exactly one infinite-horizon equilibrium starts
+from its `(K0, x0)`. The proof applies `Valid.exists_unique` by name. -/
+theorem exists_unique_witness :
+    canonicalWitness.Valid ∧ canonicalWitness.lam = 1 / 2 ∧
+      (∃ K L w r γ : ℕ → ℝ, ∃ ℓ x : ℕ → Fin 1 → ℝ,
+        canonicalWitness.Equilibrium K L w r γ ℓ x ∧ K 0 = canonicalWitness.K0 ∧
+          x 0 = canonicalWitness.x0) ∧
+      ∀ K L w r γ K' L' w' r' γ' : ℕ → ℝ, ∀ ℓ x ℓ' x' : ℕ → Fin 1 → ℝ,
+        canonicalWitness.Equilibrium K L w r γ ℓ x → K 0 = canonicalWitness.K0 →
+        x 0 = canonicalWitness.x0 →
+        canonicalWitness.Equilibrium K' L' w' r' γ' ℓ' x' →
+        K' 0 = canonicalWitness.K0 → x' 0 = canonicalWitness.x0 →
+          K = K' ∧ L = L' ∧ w = w' ∧ r = r' ∧ γ = γ' ∧ ℓ = ℓ' ∧ x = x' :=
+  ⟨canonicalWitness_valid, rfl, Valid.exists_unique canonicalWitness_valid⟩
+
+/-- **NEGATIVE for `Valid.exists_unique`, dropping `hK0`.** The same economy with
+`K0 = 0`. Every other `Valid` field holds. But no equilibrium starts at `K 0 = 0`:
+an equilibrium has positive capital at every date. -/
+theorem exists_unique_NEGATIVE_hK0 :
+    ∃ e : ProductiveOwnershipEconomy (Fin 1),
+      (∀ i, 0 ≤ e.μ i) ∧ (∀ i, 0 ≤ e.m i) ∧ (∀ i, 0 < e.φ i) ∧
+      (∀ i, 0 < e.κ i) ∧ 0 < e.α ∧ e.α < 1 ∧ 0 < e.A ∧ e.m e.i0 = 0 ∧
+      0 < e.μ e.i0 ∧ 0 < e.δ ∧ e.δ < 1 ∧ 0 < e.s ∧ e.s < 1 ∧
+      0 ≤ e.lam ∧ e.lam ≤ 1 ∧ 0 < 1 + e.g ∧ 0 < e.δ + e.g ∧
+      Simplex e.x0 ∧ e.K0 = 0 ∧
+      ¬ ∃ K L w r γ : ℕ → ℝ, ∃ ℓ x : ℕ → Fin 1 → ℝ,
+        e.Equilibrium K L w r γ ℓ x ∧ K 0 = e.K0 ∧ x 0 = e.x0 := by
+  refine ⟨{ canonicalWitness with K0 := 0 }, canonicalWitness_valid.hμ,
+    canonicalWitness_valid.hm, canonicalWitness_valid.hφ, canonicalWitness_valid.hκ,
+    canonicalWitness_valid.hα, canonicalWitness_valid.hα1, canonicalWitness_valid.hA,
+    canonicalWitness_valid.hm0, canonicalWitness_valid.hμ0, canonicalWitness_valid.hδ,
+    canonicalWitness_valid.hδ1, canonicalWitness_valid.hs, canonicalWitness_valid.hs1,
+    canonicalWitness_valid.hl0, canonicalWitness_valid.hl1, canonicalWitness_valid.hg,
+    canonicalWitness_valid.hdg, canonicalWitness_valid.hx0, rfl, ?_⟩
+  rintro ⟨K, _L, _w, _r, _γ, _ℓ, _x, hE, hK0, -⟩
+  have hpos := hE.K_pos 0
+  rw [hK0] at hpos
+  exact lt_irrefl 0 hpos
+
 end ProductiveOwnershipEconomy
 
 #print axioms ProductiveOwnershipEconomy.Valid.hyp
@@ -326,3 +414,6 @@ end ProductiveOwnershipEconomy
 #print axioms ProductiveOwnershipEconomy.Valid.growth_path
 #print axioms ProductiveOwnershipEconomy.Valid.growth_unique
 #print axioms ProductiveOwnershipEconomy.Valid.derived_pos
+#print axioms ProductiveOwnershipEconomy.canonicalWitness_valid
+#print axioms ProductiveOwnershipEconomy.exists_unique_witness
+#print axioms ProductiveOwnershipEconomy.exists_unique_NEGATIVE_hK0

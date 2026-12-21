@@ -82,12 +82,12 @@ theorem witness_spend_down_exists :
     show (0 : ℝ) ≤ 0
     norm_num
   · intro t
-    cases t
-    · show 0 < cons 1 3 (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (0 : ℝ)) 0
-      rw [cons_zero]
+    rcases t with _ | t
+    · show 0 < ConstrainedEuler.cons (1 : ℝ) (3 : ℝ) (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (0 : ℝ)) 0
+      rw [ConstrainedEuler.cons_zero]
       norm_num
-    · show 0 < cons 1 3 (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (0 : ℝ)) (t + 1)
-      rw [cons_succ]
+    · show 0 < ConstrainedEuler.cons (1 : ℝ) (3 : ℝ) (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (0 : ℝ)) (t + 1)
+      rw [ConstrainedEuler.cons_succ]
       norm_num
 
 /-- Backfill NEGATIVE (Stage 926): dropping the named hypothesis `hcap`

@@ -185,16 +185,18 @@ theorem ratio_step_witness :
       hi' / lo' - 1 ≤
         rate 1 0 ![5 / 8, 1 / 4] (∑ j, ![5 / 8, 1 / 4] j * ![2 / 3, 1 / 3] j) *
           (3 / 2 / (3 / 4) - 1) := by
-  have hκ : ∀ i : Fin 2, 0 < ![5 / 8, 1 / 4] i := fun i => by
+  have hκ : ∀ i : Fin 2, (0 : ℝ) < (![5 / 8, 1 / 4] : Fin 2 → ℝ) i := fun i => by
     fin_cases i <;> norm_num
-  have hs : Simplex ![2 / 3, 1 / 3] :=
+  have hs : Simplex (![2 / 3, 1 / 3] : Fin 2 → ℝ) :=
     ⟨fun i => by fin_cases i <;> norm_num, by norm_num [Fin.sum_univ_two]⟩
-  have hfix : stepK 1 0 ![5 / 8, 1 / 4] ![2 / 3, 1 / 3] = ![2 / 3, 1 / 3] := by
+  have hfix : stepK (1 : ℝ) (0 : ℝ) (![5 / 8, 1 / 4] : Fin 2 → ℝ)
+      (![2 / 3, 1 / 3] : Fin 2 → ℝ) = (![2 / 3, 1 / 3] : Fin 2 → ℝ) := by
     funext i
     fin_cases i <;> norm_num [stepK, saveStep, VotedOwnership.issue, Fin.sum_univ_two]
-  exact ratio_step 1 0 ![5 / 8, 1 / 4] ![2 / 3, 1 / 3] ![1 / 2, 1 / 2]
-    (by norm_num) (by norm_num) (by norm_num) hκ hs hfix
-    (fun i : Fin 2 => by fin_cases i <;> norm_num) (3 / 4) (3 / 2) (by norm_num)
+  exact ratio_step (1 : ℝ) (0 : ℝ) (![5 / 8, 1 / 4] : Fin 2 → ℝ)
+    (![2 / 3, 1 / 3] : Fin 2 → ℝ) (![1 / 2, 1 / 2] : Fin 2 → ℝ) (by norm_num)
+    (by norm_num) (by norm_num) hκ hs hfix
+    (fun i : Fin 2 => by fin_cases i <;> norm_num) (3 / 4 : ℝ) (3 / 2 : ℝ) (by norm_num)
     (fun i : Fin 2 => by fin_cases i <;> norm_num)
     (fun i : Fin 2 => by fin_cases i <;> norm_num)
 

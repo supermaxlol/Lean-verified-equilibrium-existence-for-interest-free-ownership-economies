@@ -1,6 +1,6 @@
 # Stage 1058: ReputationAttestation (reputation and repeated attestation)
 
-File: [`formal/ReputationAttestation.lean`](../../formal/ReputationAttestation.lean) (8 audited declarations; imports Mathlib, `StakeSlash`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/ReputationAttestation.lean`](../../formal/ReputationAttestation.lean) (8 audited declarations; imports Mathlib, `StakeSlash`). Evidence status for this backfill round: not compiled, no CI verdict in evidence.
 
 An honest attester earns `g` each period; a false report pays `b` once and ends its role; discount `δ`.
 
@@ -15,7 +15,13 @@ An honest attester earns `g` each period; a false report pays `b` once and ends 
 
 **Built on.** Stage 541 (`one_shot_541`).
 
-Status: **PROVED**.
+Status: the formal header states no PROVED/PARTIAL label (imperfect detection and
+return under another name not claimed; `myopic_fails` is the header's NEGATIVE).
+Label mismatch flagged: this note previously said **PROVED**, which has no counterpart
+in the formal header; no label is upgraded or asserted beyond the header. Witness and
+NEGATIVE were already in-file (`reputation_one_shot_composition_witness`,
+`reputation_one_shot_composition_NEGATIVE`), so this round changed only this note
+(label alignment; count verified 8).
 
 Boundary: these results follow from the evidence system's assumptions; they do not show that witnesses are truthful.
 

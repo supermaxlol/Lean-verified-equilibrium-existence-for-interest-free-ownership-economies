@@ -466,9 +466,12 @@ theorem multi_unique_without_positive_savings_NEGATIVE :
       · unfold resvY W
         rw [Fintype.sum_unique]
         norm_num [Fin.sum_univ_two]
-    refine ⟨fun h => by fin_cases h
-        · simpa using ha0
-        · norm_num,
+    have hwpos : ∀ h : Fin 2, 0 < ((![a, (3 : ℝ)] : Fin 2 → ℝ) h) := by
+      intro h
+      fin_cases h
+      · simpa using ha0
+      · norm_num
+    refine ⟨hwpos,
       ⟨fun h j => by fin_cases h <;> fin_cases j <;> norm_num,
         fun j => by fin_cases j <;> norm_num [Fin.sum_univ_two]⟩,
       fun j => by rw [hq2 j]; norm_num,

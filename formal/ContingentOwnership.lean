@@ -121,6 +121,30 @@ theorem shares_contingent_composition_NEGATIVE :
     ¬ (∑ i : Fin 1, (fun _ => (0 : ℝ)) i / (∑ j : Fin 1, (fun _ => (0 : ℝ)) j) * 2 = 2) := by
   norm_num [Fin.sum_univ_one]
 
+/-- NEGATIVE (backfill) for `shares_contingent_composition`, replacing the
+division-by-zero mechanism above (at `w = 0` the share term is `0 / 0`), which is
+left unchanged but not counted: dropping the single named hypothesis `hyT`
+(`∑ j, y j = T`) in the same one-household/one-outcome model, with
+`π = x = q = 1`, `T = 1` and `y = 2` (all other hypotheses holding), expected
+utility is `log 2 > 0`, above the claimed optimum `0`, so the optimality bound
+in the composition fails. -/
+theorem shares_contingent_composition_NEGATIVE_dropping_hyT :
+    (∑ j : Fin 1, (fun _ : Fin 1 => (2 : ℝ)) j) ≠ 1 ∧
+      ¬ StateContingentIssues.EU (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (2 : ℝ)) ≤
+        StateContingentIssues.EU (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ)) (fun j : Fin 1 => (fun _ : Fin 1 => (1 : ℝ)) j * 1) := by
+  refine ⟨by norm_num [Fin.sum_univ_one], ?_⟩
+  have hlog : (0 : ℝ) < Real.log 2 := Real.log_pos (by norm_num)
+  have hEU : StateContingentIssues.EU (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+        (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (2 : ℝ)) = Real.log 2 := by
+    simp [StateContingentIssues.EU]
+  have hEU2 : StateContingentIssues.EU (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
+        (fun _ : Fin 1 => (1 : ℝ)) (fun j : Fin 1 => (fun _ : Fin 1 => (1 : ℝ)) j * 1) = 0 := by
+    simp [StateContingentIssues.EU]
+  rw [hEU, hEU2]
+  exact not_le_of_gt hlog
+
 end ContingentOwnership
 
 #print axioms ContingentOwnership.share_optimal
@@ -132,3 +156,4 @@ end ContingentOwnership
 #print axioms ContingentOwnership.shares_contingent_composition
 #print axioms ContingentOwnership.shares_contingent_composition_witness
 #print axioms ContingentOwnership.shares_contingent_composition_NEGATIVE
+#print axioms ContingentOwnership.shares_contingent_composition_NEGATIVE_dropping_hyT

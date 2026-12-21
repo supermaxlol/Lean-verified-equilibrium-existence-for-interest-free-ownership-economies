@@ -85,14 +85,14 @@ theorem tie_stationary_witness :
     (∑ i : Fin 2, (if i = 0 then (1 : ℝ) else 0)) =
       ∑ i ∈ ({0} : Finset (Fin 2)), (if i = 0 then (1 : ℝ) else 0) :=
   (tie_stationary (fun _ : Fin 2 => (1 / 2 : ℝ)) 2 (fun _ : Fin 2 => (1 : ℝ))
-    (fun i : Fin 2 => if i = 0 then (1 : ℝ) else 0) {0}
+    (fun i : Fin 2 => if i = 0 then (1 : ℝ) else 0) ({0} : Finset (Fin 2))
     (fun _ => by norm_num) (fun _ _ => by norm_num) (fun _ _ => by norm_num)
     (fun _ => by norm_num) (fun _ => by norm_num)
-    (fun i => by split; norm_num)
+    (fun i => by split <;> norm_num)
     (fun i hi => by
       rw [Finset.mem_singleton] at hi
       exact ite_eq_right hi)
-    (fun i _ => by split; norm_num)).1
+    (fun i _ => by split <;> norm_num)).1
 
 /-- NEGATIVE for `tie_stationary`, dropping the single named hypothesis
 `hout` (holdings zero outside `S`) in the same model with

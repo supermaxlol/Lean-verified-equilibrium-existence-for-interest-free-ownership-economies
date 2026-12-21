@@ -1,6 +1,6 @@
 # Stage 1059: EvidenceFinancing (evidence, verification and financing together)
 
-File: [`formal/EvidenceFinancing.lean`](../../formal/EvidenceFinancing.lean) (7 audited declarations; imports Mathlib, `EvidenceMechanism`, `GeneralEvidence`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/EvidenceFinancing.lean`](../../formal/EvidenceFinancing.lean) (7 audited declarations; imports Mathlib, `EvidenceMechanism`, `GeneralEvidence`). Evidence status for this backfill round: not compiled, no CI verdict in evidence.
 
 Joins deterrence with pool financing.
 
@@ -13,7 +13,11 @@ Joins deterrence with pool financing.
 
 **Built on.** Stages 821, 824, and 855 through Stage 1054.
 
-Status: **PARTIAL. One equilibrium determining evidence quality, audit rates and the financing of the Stage 1024 economy together is OPEN**.
+Status: **PARTIAL** (aligned to the formal header; no mismatch). One equilibrium
+determining evidence quality, audit rates and the financing of the Stage 1024 economy
+together is OPEN. Witness and NEGATIVE were already in-file
+(`financed_evidence_composition_witness`, `financed_evidence_composition_NEGATIVE`),
+so this round changed only this note (label alignment; count verified 7).
 
 Boundary: these results follow from the evidence system's assumptions; they do not show that witnesses are truthful.
 

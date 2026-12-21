@@ -57,6 +57,13 @@ to `0` (Stage 1009's `no_saving_collapses`).
   capital `K_t/(1+g)^t` tends to `+∞`, and no growth equilibrium is a balanced path
   `K_t = k (1 + g)^t`. (For `δ + g > 0` one exists: Stage 1022's `bgp_exists`.)
 
+* `growth_no_bgp_witness`: one concrete one-type economy (`A = 2`, `α = 1/2`, `s = 1/2`,
+  `δ = 0`, `λ = 1/2`, `g = 0`, `K0 = 1`) meets every hypothesis of `growth_no_bgp`; its
+  four-part boundary conclusion holds for it.
+* `growth_no_bgp_NEGATIVE_hdg`: the same economy with `g = 1/4` (so `δ + g > 0`) meets
+  every other hypothesis, but the conclusion fails: Stage 1022's `bgp_exists` gives a
+  detrended stationary state, contradicting the fourth component. So `hdg` cannot be dropped.
+
 Status: **PROVED** (NEGATIVE results at each boundary), for the economy of Stages 1014-1022.
 
 **Not claimed here.** Boundaries of the economy with optimal saving; `1 + g ≤ 0` (technology not
@@ -302,6 +309,88 @@ theorem growth_no_bgp [Nonempty I] (H : Hyp μ m φ A α i0) {g : ℝ} (hs : 0 <
     simp only [hk] at h
     exact not_tendsto_const_atTop k atTop h
 
+/-- **Witness for `growth_no_bgp`.** One type (`Fin 1`) of mass `1`, non-labour income
+`0`, leisure weight `1`, saving fraction `1`, at `A = 2`, `α = 1 / 2`, `s = 1 / 2`,
+`δ = 0`, `lam = 1 / 2`, `g = 0`, `K0 = 1`, `x0 = 1`: growth equilibria exist, detrended
+capital is unbounded, no growth equilibrium is a balanced path, and the detrended
+economy has no stationary state. The proof applies `growth_no_bgp` by name. -/
+theorem growth_no_bgp_witness :
+    (∃ K L w r γ : ℕ → ℝ, ∃ ℓ x : ℕ → Fin 1 → ℝ,
+      GrowthEq (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 2 (1 / 2) (1 / 2) 0
+          (1 / 2) 0 K L w r γ ℓ x ∧ K 0 = 1 ∧ x 0 = fun _ : Fin 1 => (1 : ℝ)) ∧
+    (∀ {K L w r γ : ℕ → ℝ} {ℓ x : ℕ → Fin 1 → ℝ},
+      GrowthEq (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 2 (1 / 2) (1 / 2) 0
+          (1 / 2) 0 K L w r γ ℓ x →
+        Tendsto (fun t => K t / tech 0 t) atTop atTop) ∧
+    (∀ {K L w r γ : ℕ → ℝ} {ℓ x : ℕ → Fin 1 → ℝ},
+      GrowthEq (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 2 (1 / 2) (1 / 2) 0
+          (1 / 2) 0 K L w r γ ℓ x →
+        ∀ k : ℝ, ¬ ∀ t, K t = k * tech 0 t) ∧
+    ∀ Ks Ls ws rs γs : ℝ, ∀ ℓs xs : Fin 1 → ℝ,
+      ¬ IsStationary (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 2 (1 / 2)
+          (sg (1 / 2) 0) (dg 0 0) (1 / 2) Ks Ls ws rs γs ℓs xs := by
+  have hH : Hyp (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+      (fun _ : Fin 1 => (1 : ℝ)) 2 (1 / 2) 0 :=
+    ⟨fun _ : Fin 1 => by norm_num, fun _ : Fin 1 => by norm_num,
+      fun _ : Fin 1 => by norm_num, by norm_num, by norm_num, by norm_num, rfl,
+      by norm_num⟩
+  exact growth_no_bgp (s := (1 / 2 : ℝ)) (δ := (0 : ℝ)) (lam := (1 / 2 : ℝ))
+    (g := (0 : ℝ)) (κ := fun _ : Fin 1 => (1 : ℝ)) (K0 := (1 : ℝ)) hH (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (fun _ : Fin 1 => by norm_num) (by norm_num)
+    ⟨fun _ : Fin 1 => by norm_num, by rw [Fin.sum_univ_one]⟩
+
+/-- **NEGATIVE for `growth_no_bgp`, dropping `hdg` (`δ + g ≤ 0`).** The same one-type
+economy with `g = 1 / 4` instead of `0`, so `δ + g = 1 / 4 > 0`. Every other hypothesis
+holds: `Hyp`, `0 < s`, `0 < 1 + g`, `δ < 1`, `0 ≤ lam`, `lam ≤ 1`, `κ > 0`, `0 < K0`
+and `x0` on the simplex, at `s = 1 / 2`, `δ = 0`, `lam = 1 / 2`, `K0 = 1`. But the
+four-part conclusion fails: its fourth component says the detrended economy has no
+stationary state, while Stage 1022's `bgp_exists` gives one. -/
+theorem growth_no_bgp_NEGATIVE_hdg :
+    Hyp (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+        (fun _ : Fin 1 => (1 : ℝ)) 2 (1 / 2) 0 ∧
+      (0 : ℝ) < 1 / 2 ∧ (0 : ℝ) < 1 + 1 / 4 ∧ (0 : ℝ) < 1 ∧ (0 : ℝ) ≤ 1 / 2 ∧
+      (1 / 2 : ℝ) ≤ 1 ∧ (∀ i : Fin 1, (0 : ℝ) < (fun _ : Fin 1 => (1 : ℝ)) i) ∧
+      (0 : ℝ) < 1 ∧ Simplex (fun _ : Fin 1 => (1 : ℝ)) ∧
+      ¬ ((∃ K L w r γ : ℕ → ℝ, ∃ ℓ x : ℕ → Fin 1 → ℝ,
+          GrowthEq (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+              (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 2 (1 / 2) (1 / 2) 0
+              (1 / 2) (1 / 4) K L w r γ ℓ x ∧ K 0 = 1 ∧
+            x 0 = fun _ : Fin 1 => (1 : ℝ)) ∧
+        (∀ {K L w r γ : ℕ → ℝ} {ℓ x : ℕ → Fin 1 → ℝ},
+          GrowthEq (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+              (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 2 (1 / 2) (1 / 2) 0
+              (1 / 2) (1 / 4) K L w r γ ℓ x →
+            Tendsto (fun t => K t / tech (1 / 4) t) atTop atTop) ∧
+        (∀ {K L w r γ : ℕ → ℝ} {ℓ x : ℕ → Fin 1 → ℝ},
+          GrowthEq (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+              (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 2 (1 / 2) (1 / 2) 0
+              (1 / 2) (1 / 4) K L w r γ ℓ x →
+            ∀ k : ℝ, ¬ ∀ t, K t = k * tech (1 / 4) t) ∧
+        ∀ Ks Ls ws rs γs : ℝ, ∀ ℓs xs : Fin 1 → ℝ,
+          ¬ IsStationary (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+              (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 2 (1 / 2)
+              (sg (1 / 2) (1 / 4)) (dg 0 (1 / 4)) (1 / 2) Ks Ls ws rs γs ℓs xs) := by
+  have hH : Hyp (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
+      (fun _ : Fin 1 => (1 : ℝ)) 2 (1 / 2) 0 :=
+    ⟨fun _ : Fin 1 => by norm_num, fun _ : Fin 1 => by norm_num,
+      fun _ : Fin 1 => by norm_num, by norm_num, by norm_num, by norm_num, rfl,
+      by norm_num⟩
+  refine ⟨hH, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num,
+    fun _ : Fin 1 => by norm_num, by norm_num,
+    ⟨fun _ : Fin 1 => by norm_num, by rw [Fin.sum_univ_one]⟩, ?_⟩
+  intro h
+  obtain ⟨ks, Ls, ws, rs, γs, ℓs, xs, S, -, -, -⟩ :=
+    bgp_exists (s := (1 / 2 : ℝ)) (δ := (0 : ℝ)) (lam := (1 / 2 : ℝ))
+      (g := (1 / 4 : ℝ)) (κ := fun _ : Fin 1 => (1 : ℝ)) hH (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      (fun _ : Fin 1 => by norm_num)
+  exact h.2.2.2 ks Ls ws rs γs ℓs xs S
+
 end InfiniteBoundary
 
 #print axioms InfiniteBoundary.path_infEq_of
@@ -319,3 +408,5 @@ end InfiniteBoundary
 #print axioms InfiniteBoundary.wrong_saving
 #print axioms InfiniteBoundary.no_saving
 #print axioms InfiniteBoundary.growth_no_bgp
+#print axioms InfiniteBoundary.growth_no_bgp_witness
+#print axioms InfiniteBoundary.growth_no_bgp_NEGATIVE_hdg

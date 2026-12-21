@@ -591,6 +591,51 @@ theorem mem_policy_iff (k : P.St) (a : ℝ) :
 
 end Model
 
+/-- Concrete witness applying `cons_feasible` by name: at `α = 1 / 2`,
+`A = 1`, `δ = 1`, start `K0 = 1`, first choice `a = 1 / 2` (feasible,
+since `fK (1 / 2) 1 1 1 = 1`) and the horizon-`1` plan
+`q = (1 / 2, 0)` from `a`; the consed plan is feasible over horizon
+`2` from `1`. -/
+theorem witness_cons_feasible :
+    (Fin.cons (1 : ℝ) (fun i : Fin 2 => if i = 0 then (1 / 2 : ℝ) else 0) :
+      Fin (1 + 1 + 1) → ℝ) ∈ feasible (1 / 2) 1 1 1 (1 + 1) := by
+  refine cons_feasible (a := (1 / 2 : ℝ)) (by norm_num) ?_ ?_
+  · show (1 / 2 : ℝ) ≤ fK (1 / 2) 1 1 1
+    unfold fK
+    norm_num [Real.one_rpow]
+  · refine ⟨?_, fun t : Fin 1 => ?_⟩
+    · show (fun i : Fin 2 => if i = 0 then (1 / 2 : ℝ) else 0) 0 = 1 / 2
+      rw [ite_eq_left rfl]
+    · have ht : t = 0 := Subsingleton.elim t 0
+      subst ht
+      constructor
+      · show (0 : ℝ) ≤ (fun i : Fin 2 => if i = 0 then (1 / 2 : ℝ) else 0) (0 : Fin 1).succ
+        rw [ite_eq_right (by decide : ¬ ((0 : Fin 1).succ = 0))]
+      · show (fun i : Fin 2 => if i = 0 then (1 / 2 : ℝ) else 0) (0 : Fin 1).succ ≤
+          fK (1 / 2) 1 1 ((fun i : Fin 2 => if i = 0 then (1 / 2 : ℝ) else 0)
+            (0 : Fin 1).castSucc)
+        rw [ite_eq_right (by decide : ¬ ((0 : Fin 1).succ = 0)),
+          ite_eq_left (by decide : (0 : Fin 1).castSucc = 0)]
+        unfold fK
+        positivity
+
+/-- NEGATIVE for `cons_feasible`, dropping the single named hypothesis
+`ha` (`a ≤ fK α A δ K0`): the same model `α = 1 / 2`, `A = 1`,
+`δ = 1`, `K0 = 1`, but first choice `a = 2` with horizon-`1` plan
+`q = (2, 0)` from `a` (`ha0` and feasibility of `q` from `2` still
+hold, since `0 ≤ fK (1 / 2) 1 1 2`). The consed plan has second entry
+`2 > 1 = fK (1 / 2) 1 1 1`, so it is not feasible from `1` without
+`ha`. -/
+theorem cons_feasible_NEGATIVE_dropping_ha :
+    ¬ ((Fin.cons (1 : ℝ) (fun i : Fin 2 => if i = 0 then (2 : ℝ) else 0) :
+      Fin (1 + 1 + 1) → ℝ) ∈ feasible (1 / 2) 1 1 1 (1 + 1)) := by
+  intro h
+  have h1 := (h.2 (0 : Fin (1 + 1))).2
+  simp only [Fin.succ_zero_eq_one, Fin.cons_one, Fin.castSucc_zero, Fin.cons_zero] at h1
+  rw [ite_eq_left rfl] at h1
+  unfold fK at h1
+  norm_num [Real.one_rpow] at h1
+
 end HorizonOptimal
 
 #print axioms HorizonOptimal.continuous_maxValue
@@ -615,3 +660,5 @@ end HorizonOptimal
 #print axioms HorizonOptimal.Model.policy_nonempty
 #print axioms HorizonOptimal.Model.policy_uhc
 #print axioms HorizonOptimal.Model.mem_policy_iff
+#print axioms HorizonOptimal.witness_cons_feasible
+#print axioms HorizonOptimal.cons_feasible_NEGATIVE_dropping_ha

@@ -62,13 +62,14 @@ theorem grant_contrast_witness :
         atTop (𝓝 0)
       ∧ ¬ Tendsto (fun t : ℕ => jointPath 1 (1 / 2) ![1 / 2, 1]
           ![1 / 2, 1 / 2] t 0) atTop (𝓝 0) := by
-  have hs0 : Simplex ![1 / 2, 1 / 2] :=
+  have hs0 : Simplex (![1 / 2, 1 / 2] : Fin 2 → ℝ) :=
     ⟨fun i => by fin_cases i <;> norm_num, by norm_num [Fin.sum_univ_two]⟩
-  have hβ : ∀ k : Fin 2, 0 < ![1 / 2, 1] k := by
+  have hβ : ∀ k : Fin 2, (0 : ℝ) < (![1 / 2, 1] : Fin 2 → ℝ) k := by
     intro k
     fin_cases k <;> norm_num
-  exact grant_contrast 1 (1 / 2) ![1 / 2, 1] ![1 / 2, 1 / 2]
-    (by norm_num) (by norm_num) (by norm_num) hβ hs0 0 1
+  exact grant_contrast (1 : ℝ) (1 / 2 : ℝ) (![1 / 2, 1] : Fin 2 → ℝ)
+    (![1 / 2, 1 / 2] : Fin 2 → ℝ) (by norm_num) (by norm_num) (by norm_num) hβ hs0
+    (0 : Fin 2) (1 : Fin 2)
     (by norm_num) (by norm_num)
 
 /-- NEGATIVE for `grant_contrast`, dropping the single named hypothesis

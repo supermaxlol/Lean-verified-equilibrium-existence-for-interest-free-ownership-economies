@@ -1,6 +1,6 @@
 # Stage 1061: EventHistory (Event histories)
 
-File: [`formal/EventHistory.lean`](../../formal/EventHistory.lean) (13 audited declarations; imports Mathlib, `EvidenceGate`, `AtomicEscrow`, `EscPrimitives`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/EventHistory.lean`](../../formal/EventHistory.lean) (13 audited declarations; imports Mathlib, `EvidenceGate`, `AtomicEscrow`, `EscPrimitives`). Evidence status for this backfill round: not compiled, no CI verdict in evidence.
 
 A well-formed history has distinct event ids and nondecreasing times.
 
@@ -14,7 +14,14 @@ A well-formed history has distinct event ids and nondecreasing times.
 
 **Built on.** Stage 428 (`gated_log_prefix`, `gated_replay`), the escrow store (`stored_event_identity`).
 
-Status: **PROVED**.
+Status: the formal header states no PROVED/PARTIAL label (truth of dates or
+provenance and clock agreement not claimed; the composition is labelled PARTIAL
+integration in-file, with `gated_log_prefix` and `gated_replay` remaining aliases not
+used in proofs). Label mismatch flagged: this note previously said **PROVED**, which
+has no counterpart in the formal header; no label is upgraded or asserted beyond the
+header. Witness and NEGATIVE were already in-file (`wf_stored_composition_witness`,
+`wf_stored_composition_NEGATIVE`), so this round changed only this note (label
+alignment; count verified 13).
 
 ## Not claimed
 

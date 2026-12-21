@@ -1,6 +1,6 @@
 # Stage 1021: InfiniteEquilibrium (infinite-horizon dynamic equilibrium with endogenous labour)
 
-File: [`formal/InfiniteEquilibrium.lean`](../../formal/InfiniteEquilibrium.lean) (10 audited declarations; imports Mathlib, `HorizonLimit`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/InfiniteEquilibrium.lean`](../../formal/InfiniteEquilibrium.lean) (13 audited declarations; imports Mathlib, `HorizonLimit`; count corrected from 10: the file had 11 `#print axioms` declarations before this backfill). Label: **PARTIAL**, aligned with the formal header. The witness/NEGATIVE backfill below is not compiled in this round and has no CI verdict in evidence.
 
 Setting of Stages 1014-1016 (constant saving share `s > 0`, `0 < δ < 1`, fractions `κ_i > 0`,
 `λ ∈ [0, 1]`, incomes `m_i` given in the hours decision, Stage 1006's `Hyp`).
@@ -27,6 +27,15 @@ equilibrium with endogenous labour are **PROVED** for the constant saving share 
 `κ_i` and `m_i`. Saving is not optimal: the economy whose saving solves the households'
 infinite-horizon problems (Euler equations and transversality consistent with the equilibrium
 prices) is **OPEN**.
+
+**Backfill witness and NEGATIVE** (not compiled, no CI verdict in evidence).
+
+* `witness_exists_unique`: `exists_unique` applied by name at one type (`Fin 1`) of mass `2`,
+  income `0`, leisure weight `1`, `κ = 1`, `A = 1`, `α = s = δ = lam = 1 / 2`, started at
+  `K0 = 1` with shares `x0 = 1`.
+* `exists_unique_NEGATIVE_dropping_hx0`: same model and start `K0 = 1` with claimed starting
+  shares `x0 = 2`, dropping the named hypothesis `hx0` (`Simplex x0`); the existence part
+  fails, since an equilibrium's date-`0` shares lie on the simplex.
 
 ## Not claimed
 

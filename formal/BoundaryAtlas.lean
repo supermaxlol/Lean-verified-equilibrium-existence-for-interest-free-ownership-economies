@@ -237,6 +237,23 @@ alias b51_fiat_zero := FiatNoBubble.fiat_zero
 uniqueness fails at the boundary `γ = K`. -/
 alias b52_les_two_equilibria := StoneGearyComplements.les_two_equilibria
 
+/-- Concrete witness applying atlas entry `b49_constant_not_priced` by
+name: at `β = 1 / 2`, a constant fiat price `c = 1` is not priced. -/
+theorem witness_b49_constant_not_priced :
+    ¬ FiatNoBubble.Prices (fun t : ℕ => (1 / 2 : ℝ) ^ t) (fun _ : ℕ => (1 : ℝ))
+      (fun _ : ℕ => (0 : ℝ)) :=
+  b49_constant_not_priced (by norm_num) (by norm_num)
+
+/-- NEGATIVE for `b49_constant_not_priced`, dropping the single named
+hypothesis `hβ1` (`β < 1`): the same constant price `c = 1` with `β = 1`
+is priced, since `1^t * 1 = 1^(t+1) * (1 + 0)`, so the not-priced
+conclusion fails without `hβ1`. -/
+theorem b49_NEGATIVE_dropping_hβ1 :
+    FiatNoBubble.Prices (fun t : ℕ => (1 : ℝ) ^ t) (fun _ : ℕ => (1 : ℝ))
+      (fun _ : ℕ => (0 : ℝ)) := by
+  intro t
+  simp
+
 end BoundaryAtlas
 
 #print axioms BoundaryAtlas.b01_many_saver_not_unique
@@ -291,3 +308,5 @@ end BoundaryAtlas
 #print axioms BoundaryAtlas.b50_euler_path_not_tvc
 #print axioms BoundaryAtlas.b51_fiat_zero
 #print axioms BoundaryAtlas.b52_les_two_equilibria
+#print axioms BoundaryAtlas.witness_b49_constant_not_priced
+#print axioms BoundaryAtlas.b49_NEGATIVE_dropping_hβ1

@@ -1,6 +1,6 @@
 # Stage 1019: ReproductionBridge (from produced-capital equilibrium to stationary reproduction)
 
-File: [`formal/ReproductionBridge.lean`](../../formal/ReproductionBridge.lean) (26 audited declarations; imports Mathlib, `DerivedOutput`, `IntegratedStationary`, `SelfReproduction`, `HawkinsSimon`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/ReproductionBridge.lean`](../../formal/ReproductionBridge.lean) (28 audited declarations; imports Mathlib, `DerivedOutput`, `IntegratedStationary`, `SelfReproduction`, `HawkinsSimon`). Label: **PARTIAL**, aligned with the formal header. The witness/NEGATIVE backfill below is not compiled in this round and has no CI verdict in evidence.
 
 ## The two frameworks
 
@@ -39,6 +39,17 @@ that ray the technology is exactly a fixed-coefficient process with `a = K / X`,
   (only `hss` assumed), with every enterprise producing to capacity in value and positive wealth.
 
 Status: **PARTIAL.**
+
+**Backfill witness and NEGATIVE** (not compiled, no CI verdict in evidence).
+
+* `witness_stationary_reproduction`: `stationary_reproduction` applied by name at one type
+  (`Fin 1`) of mass `2`, income `0`, leisure weight `1`, `κ = 1`, `A = 1`,
+  `α = s = δ = lam = 1 / 2`, stationary `K = L = 1`, `w = r = 1 / 2`, `γ = 1`, hours `1 / 2`,
+  shares `1`.
+* `stationary_reproduction_NEGATIVE_dropping_hs1`: same one-type model with `K = L = 1`,
+  `δ = lam = 1 / 2`, `γ = 1`, hours `1 / 2`, shares `1`, but `s = 1` (with `A = 1 / 2`,
+  `w = r = 1 / 4`, so the stationary state still exists), dropping the named hypothesis
+  `hs1` (`s < 1`); the one-good process is then not productive.
 
 ## The gap
 

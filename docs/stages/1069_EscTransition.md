@@ -1,6 +1,6 @@
 # Stage 1069: EscTransition (The ESC transition theorem)
 
-File: [`formal/EscTransition.lean`](../../formal/EscTransition.lean) (11 audited declarations; imports Mathlib, `EventHistory`, `EvidenceAdmission`, `RightsObligations`, `ContractFormation`, `ContractLifecycle`, `FinancingClaims`, `DisputeFinality`). Status: **PROVED for the ESC chain. PARTIAL for the roadmap goal.** The witness batch below awaits the coordinator compile. No new compile verdict is claimed here.
+File: [`formal/EscTransition.lean`](../../formal/EscTransition.lean) (11 audited declarations; imports Mathlib, `EventHistory`, `EvidenceAdmission`, `RightsObligations`, `ContractFormation`, `ContractLifecycle`, `FinancingClaims`, `DisputeFinality`). Status: **PROVED for the ESC chain. PARTIAL for the roadmap goal** (aligned to the formal header; no mismatch). Evidence status for this backfill round: not compiled, no CI verdict in evidence.
 
 The chain put together: every payment of a formed contract traces to one recorded event of the trigger kind, admitted on evidence, final and not reversed, with the contract's parties and amount, and both parties' consent.
 
@@ -24,6 +24,12 @@ Status: **PROVED for the ESC chain. PARTIAL for the roadmap goal.** Stages 1100-
 * `esc_transition_NEGATIVE_hs`: the same history, contract and payment.
   The record lists the event as paid with nothing final. That record is not
   reachable. The conclusion fails there. Reachability cannot be dropped.
+
+Witness and NEGATIVE were already in-file (`esc_transition_witness`,
+applying `esc_transition` by name, and `esc_transition_NEGATIVE_hs`,
+dropping the named hypothesis `hs`; also the `esc_transition_composition`
+witness/NEGATIVE pair), so this round changed only this note (label
+alignment; count verified 11).
 
 ## Not claimed
 

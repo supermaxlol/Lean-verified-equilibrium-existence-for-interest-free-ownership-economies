@@ -461,6 +461,39 @@ theorem pro_rata_limit [Nonempty I] (θ κ : ℝ) (u0 : I → ℝ) (hθ : 0 < θ
   rw [pro_rata_455]
   rfl
 
+/-- Concrete witness applying `share_limit` by name at `θ = κ = 1`,
+`lam = 1 / 2`, two households (`Fin 2`) with starting units `![1, 3]`:
+household `0`'s share tends to `1 / 2`. -/
+theorem witness_share_limit :
+    Tendsto (fun t : ℕ => share (units 1 1 (1 / 2) (![1, 3] : Fin 2 → ℝ) t) (0 : Fin 2))
+      atTop (𝓝 (1 / (Fintype.card (Fin 2) : ℝ))) :=
+  share_limit 1 1 (1 / 2) (![1, 3] : Fin 2 → ℝ) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num [Fin.sum_univ_two]) (0 : Fin 2)
+
+/-- NEGATIVE for `share_limit`, dropping the single named hypothesis
+`hl0` (`0 < lam`): the same `θ = κ = 1` and starting units `![1, 3]`
+with `lam = 0` still satisfy `hθ`, `hκ`, `hl1` and `hN`, but household
+`0`'s share stays at `1 / 4` (`ownership_preserves`), so it does not
+tend to `1 / 2`. -/
+theorem share_limit_NEGATIVE_dropping_hl0 :
+    ¬ Tendsto (fun t : ℕ => share (units 1 1 0 (![1, 3] : Fin 2 → ℝ) t) (0 : Fin 2))
+      atTop (𝓝 (1 / (Fintype.card (Fin 2) : ℝ))) := by
+  intro hlim
+  have hN : (0 : ℝ) < ∑ j, (![1, 3] : Fin 2 → ℝ) j := by
+    norm_num [Fin.sum_univ_two]
+  have hconst : ∀ t : ℕ,
+      share (units 1 1 0 (![1, 3] : Fin 2 → ℝ) t) (0 : Fin 2) = 1 / 4 := by
+    intro t
+    rw [ownership_preserves 1 1 (![1, 3] : Fin 2 → ℝ) (by norm_num) (by norm_num)
+      hN t (0 : Fin 2)]
+    norm_num [share, Fin.sum_univ_two]
+  have heq : (fun t : ℕ => share (units 1 1 0 (![1, 3] : Fin 2 → ℝ) t) (0 : Fin 2)) =
+      fun _ : ℕ => (1 / 4 : ℝ) :=
+    funext hconst
+  rw [heq] at hlim
+  have huniq := tendsto_nhds_unique hlim tendsto_const_nhds
+  norm_num [Fintype.card_fin] at huniq
+
 end RepeatedContribution
 
 #print axioms RepeatedContribution.cycle_payoff
@@ -490,3 +523,5 @@ end RepeatedContribution
 #print axioms RepeatedContribution.ownership_preserves
 #print axioms RepeatedContribution.pro_rata_455
 #print axioms RepeatedContribution.pro_rata_limit
+#print axioms RepeatedContribution.witness_share_limit
+#print axioms RepeatedContribution.share_limit_NEGATIVE_dropping_hl0

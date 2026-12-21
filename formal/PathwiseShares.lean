@@ -155,18 +155,23 @@ concrete model (`hx0`, `hg`, `he`, `hek` and `hgap`, with the gap equal to
 `(-log 2) * n`, are checked in the proof), and the headline is applied by
 name: `x n 1 / x n 0` tends to `0`. -/
 theorem ratio_zero_witness :
-    Tendsto (fun n => xs ![1 / 2, 1 / 2] (fun _ => ![2, 1]) (fun _ => ![0, 0]) n 1
-      / xs ![1 / 2, 1 / 2] (fun _ => ![2, 1]) (fun _ => ![0, 0]) n 0)
+    Tendsto (fun (n : ℕ) => xs (![(1 / 2 : ℝ), 1 / 2] : Fin 2 → ℝ)
+        (fun _ : ℕ => (![(2 : ℝ), 1] : Fin 2 → ℝ))
+        (fun _ : ℕ => (![(0 : ℝ), 0] : Fin 2 → ℝ)) n (1 : Fin 2)
+      / xs (![(1 / 2 : ℝ), 1 / 2] : Fin 2 → ℝ)
+        (fun _ : ℕ => (![(2 : ℝ), 1] : Fin 2 → ℝ))
+        (fun _ : ℕ => (![(0 : ℝ), 0] : Fin 2 → ℝ)) n (0 : Fin 2))
       atTop (𝓝 0) := by
   have hlog : 0 < Real.log 2 := Real.log_pos (by norm_num)
-  have hgap : Tendsto (gap (fun _ => ![2, 1]) 0 1) atTop atBot := by
-    have heq : gap (fun _ => ![2, 1]) 0 1 = fun n : ℕ => (-Real.log 2) * n := by
+  have hgap : Tendsto (gap (fun _ : ℕ => (![(2 : ℝ), 1] : Fin 2 → ℝ)) (0 : Fin 2) (1 : Fin 2)) atTop atBot := by
+    have heq : gap (fun _ : ℕ => (![(2 : ℝ), 1] : Fin 2 → ℝ)) (0 : Fin 2) (1 : Fin 2) = fun n : ℕ => (-Real.log 2) * n := by
       funext n
       simp [gap, Finset.sum_const, nsmul_eq_mul, mul_comm]
     rw [heq]
     exact tendsto_natCast_atTop_atTop.const_mul_atTop_of_neg (by linarith)
-  exact ratio_zero (x0 := ![1 / 2, 1 / 2]) (g := fun _ => ![2, 1])
-    (e := fun _ => ![0, 0]) (h := 0) (k := 1)
+  exact ratio_zero (x0 := (![(1 / 2 : ℝ), 1 / 2] : Fin 2 → ℝ))
+    (g := fun _ : ℕ => (![(2 : ℝ), 1] : Fin 2 → ℝ))
+    (e := fun _ : ℕ => (![(0 : ℝ), 0] : Fin 2 → ℝ)) (h := (0 : Fin 2)) (k := (1 : Fin 2))
     (fun h => by fin_cases h <;> norm_num)
     (fun _ h => by fin_cases h <;> norm_num)
     (fun _ h => by fin_cases h <;> norm_num)
@@ -178,24 +183,32 @@ while the named hypothesis `hgap` of `ratio_zero` is dropped, since the
 cumulative gap is constantly `0`. The conclusion fails: the shares never
 move, so `x n 1 / x n 0 = 1` for every `n`, which does not tend to `0`. -/
 theorem ratio_zero_hgap_drop_NEGATIVE :
-    (∀ h, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) h) ∧
-      (∀ t h, 0 < (fun _ => ![1, 1]) t h) ∧
-      (∀ t h, 0 ≤ (fun _ => ![0, 0]) t h) ∧
-      (∀ t, (fun _ => ![0, 0]) t 1 = 0) ∧
-      ¬ Tendsto (gap (fun _ => ![1, 1]) 0 1) atTop atBot ∧
-      ¬ Tendsto (fun n => xs ![1 / 2, 1 / 2] (fun _ => ![1, 1])
-          (fun _ => ![0, 0]) n 1
-          / xs ![1 / 2, 1 / 2] (fun _ => ![1, 1]) (fun _ => ![0, 0]) n 0)
+    (∀ (h : Fin 2), 0 < (![(1 / 2 : ℝ), 1 / 2] : Fin 2 → ℝ) h) ∧
+      (∀ (t : ℕ) (h : Fin 2), 0 < (fun _ : ℕ => (![(1 : ℝ), 1] : Fin 2 → ℝ)) t h) ∧
+      (∀ (t : ℕ) (h : Fin 2), 0 ≤ (fun _ : ℕ => (![(0 : ℝ), 0] : Fin 2 → ℝ)) t h) ∧
+      (∀ (t : ℕ), (fun _ : ℕ => (![(0 : ℝ), 0] : Fin 2 → ℝ)) t (1 : Fin 2) = 0) ∧
+      ¬ Tendsto (gap (fun _ : ℕ => (![(1 : ℝ), 1] : Fin 2 → ℝ)) (0 : Fin 2) (1 : Fin 2)) atTop atBot ∧
+      ¬ Tendsto (fun (n : ℕ) => xs (![(1 / 2 : ℝ), 1 / 2] : Fin 2 → ℝ)
+            (fun _ : ℕ => (![(1 : ℝ), 1] : Fin 2 → ℝ))
+            (fun _ : ℕ => (![(0 : ℝ), 0] : Fin 2 → ℝ)) n (1 : Fin 2)
+          / xs (![(1 / 2 : ℝ), 1 / 2] : Fin 2 → ℝ)
+            (fun _ : ℕ => (![(1 : ℝ), 1] : Fin 2 → ℝ))
+            (fun _ : ℕ => (![(0 : ℝ), 0] : Fin 2 → ℝ)) n (0 : Fin 2))
           atTop (𝓝 0) := by
-  have hxs : ∀ n, xs ![1 / 2, 1 / 2] (fun _ => ![1, 1]) (fun _ => ![0, 0]) n
-      = ![1 / 2, 1 / 2] := by
+  have hxs : ∀ (n : ℕ), xs (![(1 / 2 : ℝ), 1 / 2] : Fin 2 → ℝ)
+        (fun _ : ℕ => (![(1 : ℝ), 1] : Fin 2 → ℝ))
+        (fun _ : ℕ => (![(0 : ℝ), 0] : Fin 2 → ℝ)) n
+      = (![(1 / 2 : ℝ), 1 / 2] : Fin 2 → ℝ) := by
     intro n
     induction n with
     | zero => rfl
     | succ n ih =>
         show ShareDynamics.next
-            (xs ![1 / 2, 1 / 2] (fun _ => ![1, 1]) (fun _ => ![0, 0]) n)
-            ![1, 1] ![0, 0] = ![1 / 2, 1 / 2]
+            (xs (![(1 / 2 : ℝ), 1 / 2] : Fin 2 → ℝ)
+              (fun _ : ℕ => (![(1 : ℝ), 1] : Fin 2 → ℝ))
+              (fun _ : ℕ => (![(0 : ℝ), 0] : Fin 2 → ℝ)) n)
+            (![(1 : ℝ), 1] : Fin 2 → ℝ) (![(0 : ℝ), 0] : Fin 2 → ℝ)
+          = (![(1 / 2 : ℝ), 1 / 2] : Fin 2 → ℝ)
         rw [ih]
         funext h
         fin_cases h <;>
@@ -206,7 +219,7 @@ theorem ratio_zero_hgap_drop_NEGATIVE :
     fun _ => by norm_num, ?_, ?_⟩
   · intro hgap
     obtain ⟨n, hn⟩ := (hgap.eventually_lt_atBot (-1)).exists
-    simp [gap] at hn
+    norm_num [gap] at hn
   · intro hlim
     obtain ⟨n, hn⟩ :=
       (hlim.eventually_lt_const (show (0 : ℝ) < 1 / 2 by norm_num)).exists

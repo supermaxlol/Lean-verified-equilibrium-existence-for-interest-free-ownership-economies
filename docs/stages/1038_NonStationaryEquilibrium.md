@@ -1,6 +1,6 @@
 # Stage 1038: NonStationaryEquilibrium (non-stationary infinite-horizon equilibrium for stated classes)
 
-File: [`formal/NonStationaryEquilibrium.lean`](../../formal/NonStationaryEquilibrium.lean) (15 audited declarations; imports Mathlib, `InfiniteEquilibrium`, `InfiniteOptimal`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/NonStationaryEquilibrium.lean`](../../formal/NonStationaryEquilibrium.lean) (18 audited declarations; imports Mathlib, `InfiniteEquilibrium`, `InfiniteOptimal`). Evidence status for this backfill round: not compiled, no CI verdict in evidence.
 
 Stages 1021-1022 proved existence and uniqueness of infinite-horizon equilibria and convergence to
 a stationary state. This stage shows, for stated classes, that these equilibria include
@@ -36,8 +36,20 @@ supplement `InfiniteOptimal`, `β > 0`).
   Stage 1014's path.
 * Only `A_t > 0` is used. Bounds `0 < a ≤ A_t ≤ b` are not needed for existence or uniqueness.
 
-Status: **PARTIAL** overall. Classes A and C are proved for the Stage 1014 economy with constant saving share and given `κ_i`, `m_i` (so they inherit Stage 1015's PARTIAL inputs). Class B: the optimum is characterised, but
-which starts are fixed points of `g` is not computed, and the optimum is not decentralised.
+Status (aligned to the formal header): **PROVED** for Classes A and C; **PARTIAL** for
+Class B (the optimum is characterised, but which starts are fixed points of `g` is not
+computed, and the optimum is not decentralised). Label mismatch flagged: this note previously
+said **PARTIAL** overall, which does not match the formal header; the header label is used
+here and nothing is upgraded beyond it. Classes A and C are for the Stage 1014 economy with
+constant saving share and given `κ_i`, `m_i`.
+
+Backfill: `witness_exists_nonstationary` applies `exists_nonstationary` by name at one type
+(`Fin 1`, mass `2`, income `0`, leisure weight `1`, `κ = 1`), `A = 1`,
+`α = s = δ = lam = 1/2`, stationary `K = L = 1`, `w = r = 1/2`, `γ = 1`, hours `1/2`,
+shares `1`, started at `K0 = 2 ≠ 1`. NEGATIVE
+`exists_nonstationary_NEGATIVE_dropping_hne` drops the named hypothesis `hne` (`K0 ≠ Ks`) in
+the same model: started at `K0 = 1 = Ks` the capital path is constant at `1`
+(`path_constant`), so non-stationarity fails without `hne`.
 
 ## Not claimed
 

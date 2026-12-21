@@ -1,6 +1,6 @@
 # Stage 1057: EvidenceSafety (safety of evidence-dependent transitions)
 
-File: [`formal/EvidenceSafety.lean`](../../formal/EvidenceSafety.lean) (8 audited declarations; imports Mathlib, `DisputeFinality`, `RecognitionTransitions`, `QuorumConsistency`, `EscTransition`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/EvidenceSafety.lean`](../../formal/EvidenceSafety.lean) (8 audited declarations; imports Mathlib, `DisputeFinality`, `RecognitionTransitions`, `QuorumConsistency`, `EscTransition`). Evidence status for this backfill round: not compiled, no CI verdict in evidence.
 
 Transition systems driven by evidence.
 
@@ -13,7 +13,14 @@ Transition systems driven by evidence.
 
 **Built on.** Stage 1063 (`no_double_recognition_1063`), Stage 539 (`consistency_539`), Stage 1069 (`esc_1069`).
 
-Status: **PROVED**.
+Status: the formal header states no PROVED/PARTIAL label (liveness not claimed; the
+composition is labelled PARTIAL integration in-file, with `safety_1068`,
+`no_double_recognition_1063` and `esc_1069` remaining aliases not used in proofs).
+Label mismatch flagged: this note previously said **PROVED**, which has no counterpart
+in the formal header; no label is upgraded or asserted beyond the header. Witness and
+NEGATIVE were already in-file (`invariant_consistency_composition_witness`,
+`invariant_consistency_composition_NEGATIVE`), so this round changed only this note
+(label alignment; count verified 8).
 
 Boundary: these results follow from the evidence system's assumptions; they do not show that witnesses are truthful.
 

@@ -147,7 +147,9 @@ theorem tpath_exists_hd1_drop_NEGATIVE :
   refine ⟨fun _ _ _ => continuous_const, fun _ _ _ => continuous_const,
     fun _ _ _ _ => zero_le_one, fun _ _ _ _ => ⟨by norm_num, by norm_num⟩,
     ⟨fun _ => one_pos, fun _ _ => zero_le_one⟩,
-    fun hd1 => by norm_num [hd1 0], fun hP => ?_⟩
+    fun hd1 => by
+      have h := hd1 (0 : Fin 1)
+      norm_num at h, fun hP => ?_⟩
   obtain ⟨Pa, h0, hstep, hadm⟩ := hP
   obtain ⟨_τ, _hτ, hPS⟩ := hstep 0
   obtain ⟨_q, u, e, _hn, hm⟩ := hPS

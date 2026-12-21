@@ -247,8 +247,8 @@ theorem plan_unique_witness :
       have h := Real.rpow_le_rpow (by linarith [hb2] : (0 : ℝ) ≤ 1 - m 2)
         (by linarith [h2nn] : 1 - m 2 ≤ 1) (by norm_num : (0 : ℝ) ≤ 1 / 2)
       rwa [Real.one_rpow] at h
-    have e1 : ![1, 0, 0] (1 : Fin 3) = 0 := by norm_num
-    have e2 : ![1, 0, 0] (2 : Fin 3) = 0 := by norm_num
+    have e1 : (![1, 0, 0] : Fin 3 → ℝ) (1 : Fin 3) = (0 : ℝ) := by norm_num
+    have e2 : (![1, 0, 0] : Fin 3 → ℝ) (2 : Fin 3) = (0 : ℝ) := by norm_num
     rw [hv m, hv ![1, 0, 0], e1, e2, sub_zero, Real.one_rpow]
     linarith [hr1, hr2]
   have hu : StrictConcaveOn ℝ (Set.Ici 0)
@@ -324,14 +324,14 @@ theorem plan_unique_NEGATIVE :
       value 0 1 1 0 (fun c : ℝ => c ^ ((1 : ℝ) / 2)) 2 m ≤
         value 0 1 1 0 (fun c : ℝ => c ^ ((1 : ℝ) / 2)) 2 ![1, 0, 0] := by
     intro m hm
-    have e1 : ![1, 0, 0] (1 : Fin 3) = 0 := by norm_num
+    have e1 : (![1, 0, 0] : Fin 3 → ℝ) (1 : Fin 3) = (0 : ℝ) := by norm_num
     rw [hv ![1, 0, 0], e1, sub_zero, Real.one_rpow]
     exact key m hm
   have hopt' : ∀ m ∈ feasible 0 1 1 1 2,
       value 0 1 1 0 (fun c : ℝ => c ^ ((1 : ℝ) / 2)) 2 m ≤
         value 0 1 1 0 (fun c : ℝ => c ^ ((1 : ℝ) / 2)) 2 ![1, 0, 1] := by
     intro m hm
-    have e1 : ![1, 0, 1] (1 : Fin 3) = 0 := by norm_num
+    have e1 : (![1, 0, 1] : Fin 3 → ℝ) (1 : Fin 3) = (0 : ℝ) := by norm_num
     rw [hv ![1, 0, 1], e1, sub_zero, Real.one_rpow]
     exact key m hm
   refine ⟨hk, hk', hopt, hopt', fun h => ?_⟩

@@ -1,6 +1,6 @@
 # Stage 1075: EnterpriseOwnership (ownership and finance across enterprises)
 
-File: [`formal/EnterpriseOwnership.lean`](../../formal/EnterpriseOwnership.lean) (6 audited declarations; imports Mathlib, `ProductiveNetwork`, `ClaimantHouseholds`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/EnterpriseOwnership.lean`](../../formal/EnterpriseOwnership.lean) (6 audited declarations; imports Mathlib, `ProductiveNetwork`, `ClaimantHouseholds`). Evidence status for this backfill round: not compiled, no CI verdict in evidence.
 
 **Results.**
 
@@ -12,7 +12,19 @@ File: [`formal/EnterpriseOwnership.lean`](../../formal/EnterpriseOwnership.lean)
 
 **Built on.** Stage 1070 (network output), Stage 776 (`col_sum_776`, `income_kept_776`).
 
-Status: **PROVED**.
+Status: the formal header states no PROVED/PARTIAL label (no trading of
+the cross-holdings and no control rights claimed; values are accounting
+values; the composition is labelled PARTIAL integration in-file). Label
+mismatch flagged: this note previously said **PROVED**, which has no
+counterpart in the formal header; no label is upgraded or asserted beyond
+the header.
+Witness and NEGATIVE were already in-file
+(`no_double_col_composition_witness`, applying
+`no_double_col_composition` by name at one enterprise, claim class and
+household with `C = 0`, `V = y = 1`, `σ = 1`, `H = 3`, and
+`no_double_col_composition_NEGATIVE`, dropping the named hypothesis `hσ1`
+with `σ = 0`), so this round changed only this note (label alignment;
+count verified 6).
 
 ## Not claimed
 

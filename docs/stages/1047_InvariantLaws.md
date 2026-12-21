@@ -1,6 +1,6 @@
 # Stage 1047: InvariantLaws (stationary distributions)
 
-File: [`formal/InvariantLaws.lean`](../../formal/InvariantLaws.lean) (10 audited declarations; imports Mathlib, `MarkovShocks`, `StationaryLaw`, `StationaryUnique`, `ShareLawConvergence`, `ErgodicShares`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/InvariantLaws.lean`](../../formal/InvariantLaws.lean) (10 audited declarations; imports Mathlib, `MarkovShocks`, `StationaryLaw`, `StationaryUnique`, `ShareLawConvergence`, `ErgodicShares`). Evidence status for this backfill round: not compiled, no CI verdict in evidence.
 
 Stationary laws of a finite Markov kernel.
 
@@ -12,7 +12,14 @@ Stationary laws of a finite Markov kernel.
 
 **Built on.** Stage 613 (`share_law_613`), Stage 614 (`share_law_unique_614`), Stage 615 (`share_law_converge_615`), Stage 638 (`ergodic_share_638`).
 
-Status: **PARTIAL here; existence is closed by Stage 1110** (`MarkovStationary.exists_stationary`). Together the two stages give existence for every finite kernel.
+Status: the formal header states no PROVED/PARTIAL label (existence for every finite
+kernel, uniqueness and convergence rates not claimed here; the in-file composition is
+labelled PARTIAL integration, with uniqueness and rates OPEN). Label mismatch flagged:
+this note previously said **PARTIAL here; existence is closed by Stage 1110**, which has
+no counterpart label in the formal header; no label is upgraded or asserted beyond the
+header. Witness and NEGATIVE were already in-file
+(`two_state_share_composition_witness`, `two_state_share_composition_NEGATIVE`), so this
+round changed only this note (label alignment; count verified 10).
 
 ## Not claimed
 

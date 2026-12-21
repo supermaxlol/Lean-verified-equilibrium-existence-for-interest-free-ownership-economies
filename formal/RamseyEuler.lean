@@ -226,7 +226,7 @@ Resources are `f(K) = 1 + K / 2`, so the value of a plan `m` from
 `K0 = 2` is `4 - 2 * m 2` and `![2, 1, 0]` is optimal; it is interior
 at date `1` since `0 < 1 < f(2) = 2` and `0 < f(1) = 3 / 2`. The Euler
 equation `1 = 2 * 1 * R(1)` holds. -/
-theorem euler_witness : (1 : ℝ) = 2 * 1 * rgross 0 1 (1 / 2) ![2, 1, 0] 1 := by
+theorem euler_witness : (1 : ℝ) = 2 * 1 * rgross 0 1 (1 / 2) ((![2, 1, 0] : Fin 3 → ℝ) 1) := by
   have hfK : ∀ x : ℝ, fK 0 1 (1 / 2) x = 1 + x / 2 := by
     intro x
     unfold fK
@@ -251,12 +251,12 @@ theorem euler_witness : (1 : ℝ) = 2 * 1 * rgross 0 1 (1 / 2) ![2, 1, 0] 1 := b
     intro k' hk'
     obtain ⟨hk0, hkt⟩ := (mem_feasible 0 1 (1 / 2) 2 2 k').1 hk'
     have h2 : 0 ≤ k' 2 := (hkt 1).1
-    have e0 : ![2, 1, 0] (0 : Fin 3) = 2 := by norm_num
-    have e1 : ![2, 1, 0] (1 : Fin 3) = 1 := by norm_num
-    have e2 : ![2, 1, 0] (2 : Fin 3) = 0 := by norm_num
+    have e0 : (![2, 1, 0] : Fin 3 → ℝ) (0 : Fin 3) = 2 := by norm_num
+    have e1 : (![2, 1, 0] : Fin 3 → ℝ) (1 : Fin 3) = 1 := by norm_num
+    have e2 : (![2, 1, 0] : Fin 3 → ℝ) (2 : Fin 3) = 0 := by norm_num
     rw [hv k', hv ![2, 1, 0], hk0, e0, e1, e2]
     linarith [h2]
-  have hpos : 0 < ![2, 1, 0] (0 : Fin 2).succ := by norm_num
+  have hpos : 0 < (![2, 1, 0] : Fin 3 → ℝ) (0 : Fin 2).succ := by norm_num
   have hlt : ![2, 1, 0] (0 : Fin 2).succ <
       fK 0 1 (1 / 2) (![2, 1, 0] (0 : Fin 2).castSucc) := by norm_num [hfK]
   have hslack : ![2, 1, 0] (1 : Fin 2).succ <
@@ -291,12 +291,12 @@ theorem euler_NEGATIVE :
     ![2, 2, 0] ∈ feasible 0 1 (1 / 2) 2 2 ∧
     (∀ k' ∈ feasible 0 1 (1 / 2) 2 2,
       value 0 1 (1 / 2) 4 id 2 k' ≤ value 0 1 (1 / 2) 4 id 2 ![2, 2, 0]) ∧
-    0 < ![2, 2, 0] (0 : Fin 2).succ ∧
+    0 < (![2, 2, 0] : Fin 3 → ℝ) (0 : Fin 2).succ ∧
     ![2, 2, 0] (1 : Fin 2).succ <
       fK 0 1 (1 / 2) (![2, 2, 0] (0 : Fin 2).succ) ∧
     ¬ ![2, 2, 0] (0 : Fin 2).succ <
       fK 0 1 (1 / 2) (![2, 2, 0] (0 : Fin 2).castSucc) ∧
-    ¬ ((1 : ℝ) = 4 * 1 * rgross 0 1 (1 / 2) ![2, 2, 0] 1) := by
+    ¬ ((1 : ℝ) = 4 * 1 * rgross 0 1 (1 / 2) ((![2, 2, 0] : Fin 3 → ℝ) 1)) := by
   have hfK : ∀ x : ℝ, fK 0 1 (1 / 2) x = 1 + x / 2 := by
     intro x
     unfold fK
@@ -323,13 +323,13 @@ theorem euler_NEGATIVE :
     have hb1 : k' 1 ≤ fK 0 1 (1 / 2) (k' 0) := (hkt 0).2
     rw [hk0, hfK] at hb1
     have h2 : 0 ≤ k' 2 := (hkt 1).1
-    have e0 : ![2, 2, 0] (0 : Fin 3) = 2 := by norm_num
-    have e1 : ![2, 2, 0] (1 : Fin 3) = 2 := by norm_num
-    have e2 : ![2, 2, 0] (2 : Fin 3) = 0 := by norm_num
+    have e0 : (![2, 2, 0] : Fin 3 → ℝ) (0 : Fin 3) = 2 := by norm_num
+    have e1 : (![2, 2, 0] : Fin 3 → ℝ) (1 : Fin 3) = 2 := by norm_num
+    have e2 : (![2, 2, 0] : Fin 3 → ℝ) (2 : Fin 3) = 0 := by norm_num
     rw [hv k', hv ![2, 2, 0], hk0, e0, e1, e2]
     linarith [hb1, h2]
-  have hrg : rgross 0 1 (1 / 2) ![2, 2, 0] 1 = 1 / 2 := by
-    have e1 : ![2, 2, 0] (1 : Fin 3) = 2 := by norm_num
+  have hrg : rgross 0 1 (1 / 2) ((![2, 2, 0] : Fin 3 → ℝ) 1) = 1 / 2 := by
+    have e1 : (![2, 2, 0] : Fin 3 → ℝ) (1 : Fin 3) = 2 := by norm_num
     rw [e1]
     unfold rgross mpk
     norm_num

@@ -1,6 +1,6 @@
 # Stage 1051: EvidenceCost (the cost and incentives of evidence)
 
-File: [`formal/EvidenceCost.lean`](../../formal/EvidenceCost.lean) (12 audited declarations; imports Mathlib, `RandomAudit`, `BoundedPenalty`, `ArbiterIncentives`, `CostlyVerification`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/EvidenceCost.lean`](../../formal/EvidenceCost.lean) (12 audited declarations; imports Mathlib, `RandomAudit`, `BoundedPenalty`, `ArbiterIncentives`, `CostlyVerification`). Evidence status for this backfill round: not compiled, no CI verdict in evidence.
 
 A false claim gains `G`; a check finds it with probability `a` and imposes `F`; a check costs `c`.
 
@@ -14,7 +14,12 @@ A false claim gains `G`; a check finds it with probability `a` and imposes `F`; 
 
 **Built on.** Stages 301, 308, 313 and 418.
 
-Status: **PROVED**.
+Status: the formal header states no PROVED/PARTIAL label (unbounded penalties not
+claimed; penalties are taken as given numbers). Label mismatch flagged: this note
+previously said **PROVED**, which has no counterpart in the formal header; no label is
+upgraded or asserted beyond the header. Witness and NEGATIVE were already in-file
+(`least_audit_cost_composition_witness`, `least_audit_cost_composition_NEGATIVE`), so
+this round changed only this note (label alignment; count verified 12).
 
 Boundary: these results follow from the evidence system's assumptions; they do not show that witnesses are truthful.
 
