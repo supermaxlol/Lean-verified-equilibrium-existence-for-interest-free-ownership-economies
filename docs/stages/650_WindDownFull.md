@@ -1,8 +1,8 @@
 # Stage 650: WindDownFull
 
-Status: PROVED
+Status: PARTIAL (aligned to the `formal/WindDownFull.lean` file header; this note previously said PROVED — label mismatch flagged)
 
-File: [`formal/WindDownFull.lean`](../../formal/WindDownFull.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 5 clean audits, no sorryAx; 2 linter warnings, not errors).
+File: [`formal/WindDownFull.lean`](../../formal/WindDownFull.lean). Axiom audits: 7 qualified `#print axioms` (`WindDownFull.net_rest`, `WindDownFull.paid_pay`, `WindDownFull.division_delivers`, `WindDownFull.claimants_receive`, `WindDownFull.failure_xpath`, `WindDownFull.division_delivers_witness`, `WindDownFull.division_delivers_hw_drop_NEGATIVE`); `evidence/axioms/WindDownFull.txt` records only `propext`, `Classical.choice`, `Quot.sound` for the first 5, no `sorryAx`. The two witness/NEGATIVE audits are not yet recorded there: no compile was run in the backfill round.
 
 **Question:** After stage 649, do stage 524's tilt and pool layers still hold on the failure payoffs?
 
@@ -17,3 +17,9 @@ File: [`formal/WindDownFull.lean`](../../formal/WindDownFull.lean). Status: **co
 **Closes:** the 538/543/552 item "embed failure pricing into 524", and the 524 re-check that 649 left open.
 
 **Not claimed:** voting and filing rules beyond 524's own limits.
+
+Limits (actual): `division_delivers` assumes a positive division weight (`hw : 0 < w`), positive total holdings (`hu`) and the firm account holding capacity times gross payoff (`hf`); `failure_xpath` assumes `δ h > -1` (`hδ`) and positive initial savings (`hS0`). Voting and filing rules beyond stage 524's own limits are not claimed.
+
+## Witness and NEGATIVE
+
+`division_delivers_witness`: one state, project and holder (`Fin 1`), allowed claims bucket `φ * D = 1 / 2`, gross payoff `R = 2` (so `net = 3 / 2`), `w = 1`, `u = 1`, firm account `st.f = 2`; `division_delivers` applied by name. `division_delivers_hw_drop_NEGATIVE`: same claims, payoff and holdings with `hu` and `hf` retained for `w = -1` (hence `st.f = -2`), dropping `hw`; the wind-down credits the holder `0`, not `w * u h * net = -3 / 2`.

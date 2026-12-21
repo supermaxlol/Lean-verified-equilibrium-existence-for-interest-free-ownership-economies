@@ -137,6 +137,55 @@ theorem agg_pos_of_D {Hh : Type*} [Fintype Hh] {γ : Hh → ℝ} {π : T → ℝ
   agg_pos (fun k => (hσ k).1)
     (saving_pos (hγ h) hπ (ha h) (hc h) ((hσ h).1.trans_lt (hσ h).2) hD (hσ h) (hopt h))
 
+/-! ## Concrete witness and NEGATIVE for `saving_pos`
+
+One state (`Fin 1`), `γ = π = c = y = 1`. The witness takes `a = 2`,
+so `D = 2 > 1 = 1/y`; an optimum from stage 654's `opt_exists` is
+then strictly positive by `saving_pos`. The NEGATIVE keeps the same
+parameters except `a = 1/2`, so `D = 1/2`; the named hypothesis
+`hD : 1 / y < γ * ∑ t, π t * (a t / c t)` is dropped, `x = 0` is
+optimal by `saving_zero`, and `0 < x` fails. -/
+
+/-- Non-vacuity witness: `saving_pos` applied by name at `a = 2`. -/
+theorem saving_pos_witness :
+    ∃ x ∈ Ico (0 : ℝ) 1,
+      (∀ x' ∈ Ico (0 : ℝ) 1,
+        V 1 (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (2 : ℝ))
+            (fun _ : Fin 1 => (1 : ℝ)) 1 x' ≤
+          V 1 (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (2 : ℝ))
+            (fun _ : Fin 1 => (1 : ℝ)) 1 x) ∧ 0 < x := by
+  obtain ⟨x, hx, hm⟩ := opt_exists (T := Fin 1) (γ := (1 : ℝ))
+    (π := fun _ : Fin 1 => (1 : ℝ)) (a := fun _ : Fin 1 => (2 : ℝ))
+    (c := fun _ : Fin 1 => (1 : ℝ)) (y := (1 : ℝ)) zero_le_one
+    (fun _ => zero_le_one) (fun _ => by norm_num) (fun _ => by norm_num) one_pos
+  exact ⟨x, hx, hm, saving_pos (T := Fin 1) (γ := (1 : ℝ))
+    (π := fun _ : Fin 1 => (1 : ℝ)) (a := fun _ : Fin 1 => (2 : ℝ))
+    (c := fun _ : Fin 1 => (1 : ℝ)) (y := (1 : ℝ)) (x := x)
+    zero_le_one (fun _ => zero_le_one)
+    (fun _ => by norm_num) (fun _ => by norm_num) one_pos
+    (by norm_num [Fin.sum_univ_one]) hx hm⟩
+
+/-- NEGATIVE: same parameters with `a = 1/2`. All hypotheses except
+the named `hD` are retained, `0` is optimal, and `0 < 0` fails. -/
+theorem saving_pos_hD_drop_NEGATIVE :
+    (0 ≤ (1 : ℝ)) ∧ (∀ _t : Fin 1, 0 ≤ (1 : ℝ)) ∧
+    (∀ _t : Fin 1, 0 < (1 / 2 : ℝ)) ∧ (∀ _t : Fin 1, 0 < (1 : ℝ)) ∧
+    (0 < (1 : ℝ)) ∧ (0 : ℝ) ∈ Ico (0 : ℝ) 1 ∧
+    (∀ x' ∈ Ico (0 : ℝ) 1,
+      V 1 (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 / 2 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ)) 1 x' ≤
+        V 1 (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 / 2 : ℝ))
+          (fun _ : Fin 1 => (1 : ℝ)) 1 0) ∧
+    ¬ (1 / (1 : ℝ) < 1 * ∑ _t : Fin 1, (1 : ℝ) * ((1 / 2) / 1)) ∧
+    ¬ (0 < (0 : ℝ)) :=
+  ⟨zero_le_one, fun _ => zero_le_one, fun _ => by norm_num,
+   fun _ => one_pos, one_pos, ⟨le_rfl, one_pos⟩,
+   saving_zero (T := Fin 1) (γ := (1 : ℝ)) (π := fun _ : Fin 1 => (1 : ℝ))
+     (a := fun _ : Fin 1 => (1 / 2 : ℝ)) (c := fun _ : Fin 1 => (1 : ℝ))
+     (y := (1 : ℝ)) zero_le_one (fun _ => zero_le_one) (fun _ => by norm_num)
+     (fun _ => one_pos) one_pos (by norm_num [Fin.sum_univ_one]),
+   by norm_num [Fin.sum_univ_one], lt_irrefl 0⟩
+
 end SavingPositive
 
 end
@@ -144,3 +193,5 @@ end
 #print axioms SavingPositive.saving_zero_unique
 #print axioms SavingPositive.saving_pos
 #print axioms SavingPositive.agg_pos_of_D
+#print axioms SavingPositive.saving_pos_witness
+#print axioms SavingPositive.saving_pos_hD_drop_NEGATIVE

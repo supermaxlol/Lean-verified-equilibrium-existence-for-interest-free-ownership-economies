@@ -1,8 +1,8 @@
 # Stage 666: uniqueness of the portfolio in stage 660 (closes 660's "only saving is unique")
 
-Status: PROVED
+Status: PARTIAL (aligned to the `formal/PortfolioUnique.lean` file header, which says PARTIAL; this note previously said PROVED — label mismatch flagged)
 
-File: [`formal/PortfolioUnique.lean`](../../formal/PortfolioUnique.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx; 5 linter warnings, not errors).
+File: [`formal/PortfolioUnique.lean`](../../formal/PortfolioUnique.lean). Axiom audits: 6 qualified `#print axioms` (`PortfolioUnique.L_strict`, `PortfolioUnique.Llog_strict`, `PortfolioUnique.wealth_unique`, `PortfolioUnique.portfolio_unique`, `PortfolioUnique.portfolio_unique_witness`, `PortfolioUnique.portfolio_unique_hinj_drop_NEGATIVE`); `evidence/axioms/PortfolioUnique.txt` records only `propext`, `Classical.choice`, `Quot.sound` for the first 4, no `sorryAx`. The two witness/NEGATIVE audits are not yet recorded there: no compile verdict was obtained in the backfill round.
 
 Setting (stage 660): holdings z ≥ 0 with q·z < y maximise log(y − q·z) + γ L(Rz + τ). Here L is the log of the CRRA certainty equivalent (ρ < 1, ρ ≠ 0), or Σ π log w in the log case.
 
@@ -14,3 +14,9 @@ Setting (stage 660): holdings z ≥ 0 with q·z < y maximise log(y − q·z) + �
 - **(iv) `portfolio_unique`.** If no issue is redundant (Rz = Rz' forces z = z'), the portfolio itself is unique.
 
 **Not claimed:** with redundant issues, only state wealth (all that matters for payoffs) is pinned down, not the holdings.
+
+Limits (actual): `portfolio_unique` assumes a strictly concave `Lf`, `γ > 0`, `R ≥ 0`, `τ > 0`, no redundant issues (`hinj`), and two feasible portfolios already known optimal; existence of an optimum is stage 660's, not proved here. `L_strict` needs `ρ < 1`, `ρ ≠ 0` and every state probability positive; `Llog_strict` is the log case. With redundant issues only state wealth is pinned down, not holdings.
+
+## Witness and NEGATIVE
+
+`portfolio_unique_witness`: one state and one issue (`Fin 1`), log `Lf` via `Llog_strict`, `γ = 1`, `y = 2`, `q = R = τ = 1`, interior optimum `z = 1/2` (optimality from `(2 - t)(t + 1) ≤ 9/4`); `portfolio_unique` applied by name. `portfolio_unique_hinj_drop_NEGATIVE`: same state and parameters with two redundant issues (`Fin 2`, `R = 1` for both); strict concavity, `hγ`, `hR`, `hτ`, feasibility and optimality of both `![1/2, 0]` and `![0, 1/2]` retained, `hinj` dropped, and the two optimal portfolios differ.
