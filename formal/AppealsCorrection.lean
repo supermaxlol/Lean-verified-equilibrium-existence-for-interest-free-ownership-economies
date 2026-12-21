@@ -81,11 +81,21 @@ theorem rounds_conservation_composition_witness :
     rounds_conservation_composition 10 (fun _ => 3) hr (1 / 2) (by norm_num)
       (by norm_num)⟩
 
-/-- NEGATIVE for `rounds_conservation_composition`: dropping the named
-hypothesis `h2` (`e₂ ≤ 1`) in `appeal_helps`, same error model with
-`e₁ = 1`, `e₂ = 2`: the appeal doubles the error instead of reducing it. -/
+/-- NEGATIVE for `rounds_conservation_composition`: dropping its named
+hypothesis `h1` (`e₂ < 1`), with `h0` and the witness's reachable state kept,
+the composed conclusion fails for some error rates: at `e₁ = 1`, `e₂ = 2` the
+error grows as `2 ^ k` and does not vanish. -/
 theorem rounds_conservation_composition_NEGATIVE :
-    ¬ (1 : ℝ) * 2 ≤ 1 := by norm_num
+    ¬ ∀ e₁ e₂ : ℝ, 0 ≤ e₂ →
+      ((DisputeAudit.initial 10 (fun _ : Fin 1 => 3)).funds +
+          ∑ i, DisputeAudit.paidAmt (DisputeAudit.initial 10 (fun _ : Fin 1 => 3)) i =
+        10) ∧
+      Filter.Tendsto (fun k : ℕ => e₁ * e₂ ^ k) Filter.atTop (nhds 0) := by
+  intro h
+  have h2 := (h 1 2 (by norm_num)).2
+  have hinf : Filter.Tendsto (fun k : ℕ => (1 : ℝ) * 2 ^ k) Filter.atTop Filter.atTop := by
+    simpa using tendsto_pow_atTop_atTop_of_one_lt (by norm_num : (1 : ℝ) < 2)
+  exact not_tendsto_nhds_of_tendsto_atTop hinf 0 h2
 
 end AppealsCorrection
 

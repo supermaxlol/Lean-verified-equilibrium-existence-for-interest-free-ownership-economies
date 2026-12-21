@@ -76,8 +76,11 @@ theorem least_audit_cost_composition_witness :
 (`F ≤ F'`) in the same model breaks the cost bound: at `G = 4`, `F = 4`, `F' = 2`, `c = 1`,
 `1 * (4 / 2) ≤ 1 * (4 / 4)` is false, while the other hypotheses still hold. -/
 theorem least_audit_cost_composition_NEGATIVE :
-    (0 : ℝ) ≤ 4 ∧ (0 : ℝ) ≤ 1 ∧ (0 : ℝ) < 4 ∧ ¬ (1 : ℝ) * (4 / 2) ≤ 1 * (4 / 4) := by
-  norm_num
+    ¬ ∀ G F F' c D : ℝ, 0 ≤ G → 0 ≤ c → 0 < F → 0 ≤ D →
+      c * (G / F') ≤ c * (G / F) ∧ BoundedPenalty.need D F' ≤ BoundedPenalty.need D F := by
+  intro h
+  have h1 := (h 4 4 2 1 4 (by norm_num) (by norm_num) (by norm_num) (by norm_num)).1
+  norm_num at h1
 
 end EvidenceCost
 

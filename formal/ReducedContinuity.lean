@@ -197,10 +197,11 @@ theorem witness_800 :
 implication `0 < -1 → 0 = 1` holds vacuously while `(-1) * (1 - 0) = -1 ≠ 0`,
 so the closed-condition equivalence fails. -/
 theorem negative_800_drop_hu :
-    ¬ (((0 : ℝ) < -1 → (0 : ℝ) = 1) ↔ (-1 : ℝ) * (1 - 0) = 0) := by
+    ¬ ∀ u r q : ℝ, r ≤ q → ((0 < u → r = q) ↔ u * (q - r) = 0) := by
   intro h
   have hprod : (-1 : ℝ) * (1 - 0) = 0 :=
-    h.mp (fun (hlt : (0 : ℝ) < -1) => absurd hlt (by norm_num))
+    (h (-1) 0 1 (by norm_num)).mp
+      (fun (hlt : (0 : ℝ) < -1) => absurd hlt (by norm_num))
   norm_num at hprod
 
 #print axioms ReducedContinuity.witness_800

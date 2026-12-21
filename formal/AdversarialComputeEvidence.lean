@@ -123,8 +123,10 @@ probability `a = 1 / 2` and fine `F = 20` as
 the named hypothesis `h : price ≤ a * F` fails (`12 ≤ 10` is false),
 and the false job gains `12 - 10 = 2 > 0`, so the conclusion fails. -/
 theorem false_job_unprofitable_NEGATIVE_dropping_h :
-    ¬ (12 : ℝ) ≤ (1 / 2) * 20 ∧ ¬ (12 : ℝ) - (1 / 2) * 20 ≤ 0 :=
-  ⟨by norm_num, by norm_num⟩
+    ¬ ∀ price a F : ℝ, price - a * F ≤ 0 := by
+  intro h
+  have h12 := h 12 (1 / 2) 20
+  norm_num at h12
 
 end AdversarialComputeEvidence
 

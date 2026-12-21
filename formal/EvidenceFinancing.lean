@@ -71,8 +71,12 @@ theorem financed_evidence_composition_witness :
 (`G ≤ a * F`) in the same model breaks honesty: at `G = 3`, `F = 2`, `a = 1`,
 `3 - 1 * 2 ≤ 0` is false, while `ha`, `hB` and `hk` still hold. -/
 theorem financed_evidence_composition_NEGATIVE :
-    (0 : ℝ) < 1 ∧ (0 : ℝ) ≤ 0 ∧ (0 : ℝ) < 1 ∧ ¬ (3 : ℝ) - 1 * 2 ≤ 0 := by
-  norm_num
+    ¬ ∀ G F a B k : ℝ, 0 < a → 0 ≤ B → 0 < k →
+      ∃ σs, G - a * F ≤ 0 ∧ EvidenceMechanism.s0 a B k ≤ σs ∧ σs ≤ 1 ∧
+        ClaimsIncentive.gain (1 - EvidenceMechanism.al a σs) B k ≤ 0 := by
+  intro h
+  obtain ⟨_, h1, -⟩ := h 3 2 1 0 1 (by norm_num) (by norm_num) (by norm_num)
+  norm_num at h1
 
 end EvidenceFinancing
 

@@ -413,8 +413,10 @@ hypothesis `h2` (`δ₂ < 1`): the same `δ₁ = 1 / 4` with `δ₂ = 2` still
 satisfies `h12` (`1 / 4 < 2`), but the conclusion
 `(1 / 4) / (1 - 1 / 4) < 2 / (1 - 2)`, i.e. `1 / 3 < -2`, is false. -/
 theorem gamma_star_strictMono_NEGATIVE_dropping_h2 :
-    ¬ (1 / 4 : ℝ) / (1 - 1 / 4) < (2 : ℝ) / (1 - 2) := by
-  norm_num
+    ¬ ∀ δ₁ δ₂ : ℝ, δ₁ < δ₂ → δ₁ / (1 - δ₁) < δ₂ / (1 - δ₂) := by
+  intro h
+  have h2 := h (1 / 4) 2 (by norm_num)
+  norm_num at h2
 
 end DomainAtlas
 

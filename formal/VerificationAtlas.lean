@@ -113,12 +113,11 @@ theorem witness_n22_no_dominance :
 reversed, `μ1 = 1 / 2` and `μ2 = 1 / 4`, at the same `T = 10` and `N = 2` the
 first rule's floor is not below the second's. -/
 theorem n22_no_dominance_NEGATIVE :
-    ¬ (1 / 2 : ℝ) < 1 / 4 ∧ (0 : ℝ) < 10 ∧ (0 : ℝ) < 2 ∧
-    ¬ ((1 / 2 : ℝ) * 10 / 2 < (1 / 4) * 10 / 2 ∧
-      (1 - (1 / 4 : ℝ)) * 10 < (1 - 1 / 2) * 10) :=
-  ⟨by norm_num, by norm_num, by norm_num, fun h => by
-    have h1 := h.1
-    norm_num at h1⟩
+    ¬ ∀ μ1 μ2 T N : ℝ, 0 < T → 0 < N →
+      μ1 * T / N < μ2 * T / N ∧ (1 - μ2) * T < (1 - μ1) * T := by
+  intro h
+  have h1 := (h (1 / 2) (1 / 4) 10 2 (by norm_num) (by norm_num)).1
+  norm_num at h1
 
 end VerificationAtlas
 

@@ -54,8 +54,11 @@ hypothesis `hβ1` (`β < 1`) in the same model with `β = 2` in place of
 then `1 * ((1 / 2) * 2 / (1 - 2 * (1 - 1))) = 1`, which is not below
 `α = 1 / 2`, so the conclusion fails. -/
 theorem saving_rate_below_alpha_NEGATIVE :
-    ¬ (1 : ℝ) * ((1 / 2) * 2 / (1 - 2 * (1 - 1))) < 1 / 2 := by
-  norm_num
+    ¬ ∀ α β δ : ℝ, 0 < α → 0 < β → 0 ≤ δ →
+      δ * (α * β / (1 - β * (1 - δ))) < α := by
+  intro h
+  have h1 := h (1 / 2) 2 1 (by norm_num) (by norm_num) (by norm_num)
+  norm_num at h1
 
 end SavingRate
 

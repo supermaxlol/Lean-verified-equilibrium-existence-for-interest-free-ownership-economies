@@ -94,10 +94,10 @@ of `fund_equilibrium` in the same model, with `Q = 16` and
 retained surplus `M - Q` is negative, so part (b) of the
 conclusion fails. -/
 theorem fund_equilibrium_without_feasible_share_NEGATIVE :
-    ¬ ((16 : ℝ) / 8 * 8 = 16 ∧ (1 - (16 : ℝ) / 8) * 8 = 8 - 16 ∧
-      0 ≤ (8 : ℝ) - 16 ∧ (16 : ℝ) / 8 ≤ 1) := by
+    ¬ ∀ Q M : ℝ, 0 < M →
+      (Q / M * M = Q ∧ (1 - Q / M) * M = M - Q ∧ 0 ≤ M - Q ∧ Q / M ≤ 1) := by
   intro h
-  have hshare : (16 : ℝ) / 8 ≤ 1 := h.2.2.2
+  have hshare : (16 : ℝ) / 8 ≤ 1 := (h 16 8 (by norm_num)).2.2.2
   norm_num at hshare
 
 #print axioms EnergyFundEquilibrium.energy_fund_witness

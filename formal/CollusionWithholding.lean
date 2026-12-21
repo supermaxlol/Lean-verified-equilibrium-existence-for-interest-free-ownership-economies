@@ -88,7 +88,15 @@ theorem withholds_pivotal_composition_witness :
 /-- NEGATIVE for `withholds_pivotal_composition`: dropping the named hypothesis `h`
 (`v < d`) in the same model breaks the withholding gain: at `v = 3`, `d = 1` the gain
 `d - v` is not positive. -/
-theorem withholds_pivotal_composition_NEGATIVE : ¬ (0 : ℝ) < 1 - 3 := by norm_num
+theorem withholds_pivotal_composition_NEGATIVE :
+    ¬ ∀ v d g : ℝ, g < 0 →
+      0 < d - v ∧
+        StakeSlash.pay 1 1 g (Fintype.card (Fin 1)) (fun _ : Fin 1 => true) (0 : Fin 1) <
+          StakeSlash.pay 1 1 g (Fintype.card (Fin 1))
+            (Function.update (fun _ : Fin 1 => true) (0 : Fin 1) false) (0 : Fin 1) := by
+  intro h
+  have h1 := (h 3 1 (-1) (by norm_num)).1
+  norm_num at h1
 
 end CollusionWithholding
 

@@ -583,10 +583,11 @@ theorem issue_price_anchor_witness :
 the subscriber gain is `2`, not negative, so the signed-transfer leg
 fails. -/
 theorem issue_price_anchor_NEGATIVE_dropping_hn :
-    (0 : ℝ) < 2 ∧ ¬ ((0 : ℝ) < -1) ∧
-      ¬ ((10 : ℝ) / 2 < 6 →
-        (-1 : ℝ) * ((10 + (-1) * 6) / (2 + (-1))) - (-1) * 6 < 0) := by
-  norm_num
+    ¬ ∀ V N n π : ℝ, 0 < N →
+      (V / N < π → n * ((V + n * π) / (N + n)) - n * π < 0) := by
+  intro h
+  have h1 := h 10 2 (-1) 6 (by norm_num) (by norm_num)
+  norm_num at h1
 
 end RiskAdjustedComputeEquityValuation
 
