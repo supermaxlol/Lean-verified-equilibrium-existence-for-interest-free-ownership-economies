@@ -74,7 +74,8 @@ theorem democraticAgenda_mono_participant (p : Participation)
   simp only [List.length_cons]
   omega
 
-/-- Headline (PARTIAL as a stage, proved in-model): democratic
+/-- Canonical check (witness check, not the headline;
+PARTIAL as a stage, proved in-model): democratic
 agenda canonical, aggregate choice is proposal A under
 eligibility constraints (1874), herd health still excluded by
 scarce slots (1993), L8 audit passes, division leg composed. -/
@@ -132,15 +133,95 @@ theorem agenda_not_supplied_hollow :
   ⟨democraticAgendaAndParticipation2030_canonical_check_PARTIAL.1,
     agenda_leg_drop_NEGATIVE.1, agenda_leg_drop_NEGATIVE.2.1⟩
 
-/-- General headline (Stage 2030, hollow-headline fix): quantified
-statement proved by applying the in-file general lemma. The closed
-canonical conjunction is retained as `democraticAgendaAndParticipation2030_canonical_check_PARTIAL`;
-canonical values and composition legs stay there. PARTIAL: the
-general statement is narrower than the canonical conjunction. -/
-theorem democraticAgendaAndParticipation2030_PARTIAL (p : Participation)
-    (a : Actor) (h : DemocraticAgenda p) :
-    DemocraticAgenda ⟨p.agenda, a :: p.participants, p.quorum⟩ :=
-  democraticAgenda_mono_participant p a h
+/-- General headline (Stage 2030, true generalisation,
+PARTIAL): for ANY participation `p` whose agenda is exercised
+within its slot bound (Stage 1993), whose quorum is met and
+whose financing-access issue is attended, and ANY aggregation
+mechanism, rankings and proposal list whose aggregate choice
+is a proposal, adding ANY participant `a` preserves the
+democratic agenda, the agenda attends no more issues than it
+has slots (Stage 1993 `agenda_scarcity` composed in the
+proof), the aggregated winner is among the proposals and is
+eligible under the constitutional/veto/capacity constraints
+(Stage 1874 `aggregateChoice_eligible` composed in the
+proof), and `a` participates. This replaces the weaker
+relabelled monotonicity lemma, retained as
+`democraticAgenda_mono_participant`; the closed canonical
+conjunction is retained only as the witness check
+`democraticAgendaAndParticipation2030_canonical_check_PARTIAL`.
+PARTIAL: real representation, turnout and agenda capture
+dynamics remain OPEN; a Borda winner is not legitimacy. -/
+theorem democraticAgendaAndParticipation2030_PARTIAL
+    (p : Participation) (a : Actor)
+    (m : GovernmentMechanism) (rankings : List (List Nat))
+    (ps : List PolicyProposal) (proposal : PolicyProposal)
+    (hagenda : AgendaPower p.agenda)
+    (hquorum : p.quorum ≤ p.participants.length)
+    (hatt : Attended p.agenda Issue.financingAccess)
+    (hchoice : aggregateChoice m rankings ps = some proposal) :
+    DemocraticAgenda ⟨p.agenda, a :: p.participants, p.quorum⟩ ∧
+      p.agenda.items.length ≤ p.agenda.slots ∧
+      proposal ∈ ps ∧
+      proposalEligible m proposal = true ∧
+      a ∈ a :: p.participants := by
+  have hdem : DemocraticAgenda p := ⟨hagenda, hquorum, hatt⟩
+  have helig := aggregateChoice_eligible m rankings ps proposal
+    hchoice
+  exact ⟨democraticAgenda_mono_participant p a hdem,
+    agenda_scarcity hagenda, helig.1, helig.2,
+    List.mem_cons_self⟩
+
+/-- Witness (Test A): canonical participation (coalition
+members, quorum 3, financing attended) and the canonical
+aggregation choosing proposal A; every headline hypothesis
+holds and the headline is applied. -/
+theorem democraticAgendaAndParticipation2030_PARTIAL_witness :
+    ∃ (p : Participation) (a : Actor)
+      (m : GovernmentMechanism) (rankings : List (List Nat))
+      (ps : List PolicyProposal) (proposal : PolicyProposal),
+      AgendaPower p.agenda ∧
+      p.quorum ≤ p.participants.length ∧
+      Attended p.agenda Issue.financingAccess ∧
+      aggregateChoice m rankings ps = some proposal ∧
+      (DemocraticAgenda
+          ⟨p.agenda, a :: p.participants, p.quorum⟩ ∧
+        p.agenda.items.length ≤ p.agenda.slots ∧
+        proposal ∈ ps ∧
+        proposalEligible m proposal = true ∧
+        a ∈ a :: p.participants) :=
+  ⟨canonicalParticipation, farmer, canonicalMechanism,
+    canonicalRankings, canonicalProposals, proposalA,
+    democraticAgendaAndParticipation2030_canonical_check_PARTIAL.1.1,
+    by decide,
+    democraticAgendaAndParticipation2030_canonical_check_PARTIAL.1.2.2,
+    constitutionalChoiceAggregation1874_PARTIAL.1,
+    democraticAgendaAndParticipation2030_PARTIAL
+      canonicalParticipation farmer canonicalMechanism
+      canonicalRankings canonicalProposals proposalA
+      democraticAgendaAndParticipation2030_canonical_check_PARTIAL.1.1
+      (by decide)
+      democraticAgendaAndParticipation2030_canonical_check_PARTIAL.1.2.2
+      constitutionalChoiceAggregation1874_PARTIAL.1⟩
+
+/-- NEGATIVE (Test B, dropped hypothesis: quorum met,
+`hquorum`). Same model: agenda power, financing attended and
+aggregate choice all hold, but quorum 5 against three
+participants (four after adding the farmer) is not a
+democratic agenda. Participation below quorum is nominal. -/
+theorem democraticAgendaAndParticipation2030_general_NEGATIVE :
+    AgendaPower canonicalAgenda ∧
+      Attended canonicalAgenda Issue.financingAccess ∧
+      aggregateChoice canonicalMechanism canonicalRankings
+          canonicalProposals = some proposalA ∧
+      ¬ 5 ≤ canonicalCoalition.members.length ∧
+      ¬ DemocraticAgenda
+        ⟨canonicalAgenda, farmer :: canonicalCoalition.members,
+          5⟩ :=
+  ⟨democraticAgendaAndParticipation2030_canonical_check_PARTIAL.1.1,
+    democraticAgendaAndParticipation2030_canonical_check_PARTIAL.1.2.2,
+    constitutionalChoiceAggregation1874_PARTIAL.1,
+    by decide,
+    by intro h; exact absurd h.2.1 (by decide)⟩
 
 end CountervailingPower
 
@@ -150,3 +231,5 @@ end CountervailingPower
 #print axioms CountervailingPower.witness_2030
 #print axioms CountervailingPower.agenda_leg_drop_NEGATIVE
 #print axioms CountervailingPower.agenda_not_supplied_hollow
+#print axioms CountervailingPower.democraticAgendaAndParticipation2030_PARTIAL_witness
+#print axioms CountervailingPower.democraticAgendaAndParticipation2030_general_NEGATIVE

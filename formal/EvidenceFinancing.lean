@@ -45,9 +45,41 @@ alias evidence_821 := EvidenceMechanism.evidence_equilibrium
 /-- Stage 824: the general evidence equilibrium. -/
 alias general_824 := GeneralEvidence.general_equilibrium
 
+/-- Composition (fix-brief alias round): `financed_honest` composed with Stage 821's
+`evidence_equilibrium` (`evidence_821`), applied in the proof at the same audit rate `a`:
+the financed claim's false gain is nonpositive and an equilibrium strictness `σs` exists
+with the evidence gain nonpositive. -/
+theorem financed_evidence_composition {G F a π d w b B k m : ℝ}
+    (h : G ≤ a * F) (ha : 0 < a) (hB : 0 ≤ B) (hk : 0 < k) :
+    ∃ σs, G - a * F ≤ 0 ∧ EvidenceMechanism.s0 a B k ≤ σs ∧ σs ≤ 1 ∧
+      ClaimsIncentive.gain (1 - EvidenceMechanism.al a σs) B k ≤ 0 := by
+  obtain ⟨h1, h2, h3, -, -⟩ :=
+    evidence_821 (π := π) (d := d) (w := w) (b := b) (m := m) ha hB hk
+  exact ⟨_, financed_honest h, h1, h2, h3⟩
+
+/-- Witness for `financed_evidence_composition` at `G = 1`, `F = 2`, `a = k = 1`, `B = 0`;
+hypotheses checked and the composition applied. -/
+theorem financed_evidence_composition_witness :
+    (1 : ℝ) ≤ 1 * 2 ∧ (0 : ℝ) < 1 ∧ (0 : ℝ) ≤ 0 ∧ (0 : ℝ) < 1 ∧
+      ∃ σs, (1 : ℝ) - 1 * 2 ≤ 0 ∧ EvidenceMechanism.s0 1 0 1 ≤ σs ∧ σs ≤ 1 ∧
+        ClaimsIncentive.gain (1 - EvidenceMechanism.al 1 σs) 0 1 ≤ 0 := by
+  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, ?_⟩
+  exact financed_evidence_composition (π := 0) (d := 0) (w := 0) (b := 0) (m := 0)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+/-- NEGATIVE for `financed_evidence_composition`: dropping the named hypothesis `h`
+(`G ≤ a * F`) in the same model breaks honesty: at `G = 3`, `F = 2`, `a = 1`,
+`3 - 1 * 2 ≤ 0` is false, while `ha`, `hB` and `hk` still hold. -/
+theorem financed_evidence_composition_NEGATIVE :
+    (0 : ℝ) < 1 ∧ (0 : ℝ) ≤ 0 ∧ (0 : ℝ) < 1 ∧ ¬ (3 : ℝ) - 1 * 2 ≤ 0 := by
+  norm_num
+
 end EvidenceFinancing
 
 #print axioms EvidenceFinancing.financed_honest
 #print axioms EvidenceFinancing.financing_feasible
 #print axioms EvidenceFinancing.evidence_821
 #print axioms EvidenceFinancing.general_824
+#print axioms EvidenceFinancing.financed_evidence_composition
+#print axioms EvidenceFinancing.financed_evidence_composition_witness
+#print axioms EvidenceFinancing.financed_evidence_composition_NEGATIVE

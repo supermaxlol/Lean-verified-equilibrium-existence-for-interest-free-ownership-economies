@@ -99,3 +99,24 @@ not a tagged release.
 ## Rewire correction (2026-12-19, 7.8 IX→VIII)
 
 Supersedes every drafting-time statement above that a predecessor capstone was not-yet-built, absent, undrafted or not imported, and every interface/rewire-owed statement for this wave. `CollectiveBargainingAndWorkerPower2025` imports `PowerDistributionViabilityCapstone2024`; `PriorCountervailingInterface` is deleted and the 2024 headline composed in the 2025 headline and restated as Stage 2032's final conjunct. Waves VI/VII arrive transitively through 2024; the 2032 conditional theorem keeps transitive composition through 2024, not direct 2007/2014 concentration composition (shehzad decision). Bridge witness/NEGATIVE/hollow and qualified axiom audits at 2025. PARTIAL, counts 0/2/10. Fields 5/8/11/13/15/18 of the 18-field specification are updated by this correction: composition is now by the named real capstone headlines, translation loss is as stated here, and changed statements are exactly the rewire legs named here. No label upgrade. Merged to main; not a tagged release.
+
+## Hollow-headline true generalisation (2026-12-20)
+
+Relabel corrected to a fix, label unchanged PARTIAL. Old headline
+statement (monotonicity only, retained as
+`effectiveCompetition_mono_provider`) is replaced, same name
+`competitionAndInteroperabilityPower2026_PARTIAL`, by the quantified
+claim: for any provider access with at least two providers and an
+interoperable route, any two gates interoperable under any common
+standard, and any unshifted L8 audit, adding any provider preserves
+effective competition, provider count +1, interoperability symmetric
+(Stage 1850 `interoperable_symm` composed in the proof), control not
+shifted to the new provider. Witness
+`competitionAndInteroperabilityPower2026_PARTIAL_witness` applies it
+canonically. NEGATIVE
+`competitionAndInteroperabilityPower2026_general_NEGATIVE` drops the
+interoperable-route hypothesis: two providers, no route, not
+effective competition. Canonical conjunction is now only the witness
+check `competitionAndInteroperabilityPower2026_canonical_check_PARTIAL`.
+No statement weakened. OPEN unchanged: entry/switching costs, network
+effects, real market structure. Counts unchanged.

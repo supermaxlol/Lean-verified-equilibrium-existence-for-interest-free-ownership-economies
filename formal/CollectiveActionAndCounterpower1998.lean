@@ -81,7 +81,8 @@ theorem counterpower_mono_member {c : Coalition} (a : Actor)
   simp
   omega
 
-/-- Headline (PARTIAL as a stage, proved in-model): the
+/-- Canonical check (witness check, not the headline;
+PARTIAL as a stage, proved in-model): the
 coalition has counterpower, the farmer alone does not, and
 institutional oversight capacity 21 exceeds the bank's
 weight 15 (Stage 1871) -- organised members and independent
@@ -169,15 +170,67 @@ theorem coalition1988_bridge_hollow :
     coordination_not_supplied_hollow.1,
     coordination_leg_drop_NEGATIVE.2.2⟩
 
-/-- General headline (Stage 1998, hollow-headline fix): quantified
-statement proved by applying the in-file general lemma. The closed
-canonical conjunction is retained as `collectiveActionAndCounterpower1998_canonical_check_PARTIAL`;
-canonical values and composition legs stay there. PARTIAL: the
-general statement is narrower than the canonical conjunction. -/
-theorem collectiveActionAndCounterpower1998_PARTIAL {c : Coalition}
-    (a : Actor) (h : Counterpower c) :
-    Counterpower ⟨a :: c.members, c.threshold⟩ :=
-  counterpower_mono_member a h
+/-- General headline (Stage 1998, true generalisation,
+PARTIAL): for ANY coalition `c` whose organised membership
+meets its bargaining threshold and ANY member `a` and ANY
+further actor `x`, organising `x` as well yields a coalition
+with counterpower (Stage 1998 monotonicity), bargaining
+weight exactly one more, `a` still a member, and the
+independent-checker leg of counterpower stands beside it:
+oversight capacity 21 exceeds the bank's rule-writing weight
+(Stage 1871 `countervailingCapacity1871_PARTIAL` composed in
+the proof). Organised members and independent checkers remain
+distinct legs, neither identified with the other. This
+replaces the weaker relabelled monotonicity lemma, retained
+as `counterpower_mono_member`; the closed canonical
+conjunction is retained only as the witness check
+`collectiveActionAndCounterpower1998_canonical_check_PARTIAL`.
+PARTIAL: organising costs, free-riding and bargaining
+outcomes remain OPEN. -/
+theorem collectiveActionAndCounterpower1998_PARTIAL
+    (c : Coalition) (a x : Actor)
+    (hthr : c.threshold ≤ c.members.length)
+    (hmem : a ∈ c.members) :
+    Counterpower ⟨x :: c.members, c.threshold⟩ ∧
+      BargainingWeight ⟨x :: c.members, c.threshold⟩ =
+        BargainingWeight c + 1 ∧
+      a ∈ x :: c.members ∧
+      oversightCapacity canonicalGovernance >
+        ruleWritingWeight bankResources := by
+  have hcp : Counterpower c := hthr
+  refine ⟨counterpower_mono_member x hcp, ?_,
+    List.mem_cons_of_mem x hmem,
+    countervailingCapacity1871_PARTIAL.2.2.1⟩
+  unfold BargainingWeight
+  simp
+
+/-- Witness (Test A): the canonical three-member coalition,
+farmer a member, one further actor organised; every headline
+hypothesis holds and the headline is applied. -/
+theorem collectiveActionAndCounterpower1998_PARTIAL_witness :
+    ∃ (c : Coalition) (a x : Actor),
+      c.threshold ≤ c.members.length ∧ a ∈ c.members ∧
+      (Counterpower ⟨x :: c.members, c.threshold⟩ ∧
+        BargainingWeight ⟨x :: c.members, c.threshold⟩ =
+          BargainingWeight c + 1 ∧
+        a ∈ x :: c.members ∧
+        oversightCapacity canonicalGovernance >
+          ruleWritingWeight bankResources) :=
+  ⟨canonicalCoalition, farmer, ⟨4⟩, by decide, by decide,
+    collectiveActionAndCounterpower1998_PARTIAL
+      canonicalCoalition farmer ⟨4⟩ (by decide) (by decide)⟩
+
+/-- NEGATIVE (Test B, dropped hypothesis: organised weight
+meets the threshold, `hthr`). Same model: the farmer alone is
+a member, the threshold is unmet, and even organising one
+further actor does not reach counterpower. -/
+theorem collectiveActionAndCounterpower1998_general_NEGATIVE :
+    farmer ∈ aloneCoalition.members ∧
+      ¬ aloneCoalition.threshold ≤
+        aloneCoalition.members.length ∧
+      ¬ Counterpower
+        ⟨⟨4⟩ :: aloneCoalition.members, aloneCoalition.threshold⟩ :=
+  ⟨by decide, by decide, by decide⟩
 
 end SocialTemporalPower
 
@@ -190,3 +243,5 @@ end SocialTemporalPower
 #print axioms SocialTemporalPower.witness_1998
 #print axioms SocialTemporalPower.counterpower_leg_drop_NEGATIVE
 #print axioms SocialTemporalPower.counterpower_not_supplied_hollow
+#print axioms SocialTemporalPower.collectiveActionAndCounterpower1998_PARTIAL_witness
+#print axioms SocialTemporalPower.collectiveActionAndCounterpower1998_general_NEGATIVE

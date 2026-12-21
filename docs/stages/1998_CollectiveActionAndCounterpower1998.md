@@ -112,3 +112,23 @@ module. Counts 0 closed-conditional / 2 NEGATIVE-bounded /
 ## Rewire correction (2026-12-19, 7.4 V→IV)
 
 Supersedes every drafting-time statement above that a predecessor capstone was not-yet-built, absent, undrafted or not imported, and every interface/rewire-owed statement for this wave. `AgendaAttentionPower1993` imports `InstitutionalPowerCapstone1992`; `PriorSocialInterface` is deleted and the 1992 headline composed as Stage 2000's final conjunct (`InstitutionalCapstone1992Headline`, proof the real 1992 theorem). Companion bridge at 1998: `Coalition` counterpower composed beside Stage 1988 `CoalitionCovers`/`coordinationCapacity`, bridged not identified (actor-membership threshold vs institutional pipeline coverage), with witness/NEGATIVE/hollow loss audit. PARTIAL, counts 0/2/10. Fields 5/8/11/13/15/18 of the 18-field specification are updated by this correction: composition is now by the named real capstone headlines, translation loss is as stated here, and changed statements are exactly the rewire legs named here. No label upgrade. Merged to main; not a tagged release.
+
+## Hollow-headline true generalisation (2026-12-20)
+
+Relabel corrected to a fix, label unchanged PARTIAL. Old headline
+statement (monotonicity only: counterpower survives adding a member,
+retained as `counterpower_mono_member`) is replaced, same name
+`collectiveActionAndCounterpower1998_PARTIAL`, by the quantified
+claim: for any coalition whose organised membership meets its
+threshold, any member and any further actor, organising the further
+actor gives counterpower, bargaining weight exactly one more, the
+member retained, beside the Stage 1871 oversight leg
+(`countervailingCapacity1871_PARTIAL` composed in the proof).
+Witness `collectiveActionAndCounterpower1998_PARTIAL_witness` applies
+it to the canonical coalition/farmer. NEGATIVE
+`collectiveActionAndCounterpower1998_general_NEGATIVE` drops the
+threshold hypothesis: farmer alone, threshold unmet, one more actor
+still no counterpower. Canonical conjunction is now only the witness
+check `collectiveActionAndCounterpower1998_canonical_check_PARTIAL`.
+No statement weakened. OPEN unchanged: organising costs, free-riding,
+bargaining outcomes. Counts unchanged.
