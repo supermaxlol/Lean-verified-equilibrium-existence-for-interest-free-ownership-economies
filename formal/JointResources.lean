@@ -59,9 +59,13 @@ and `L = 1`, but with `Lw = 3`, the holder's consumption expression is
 `-1`, so its positivity fails; the other hypotheses of
 `holder_cons_pos` still hold at these parameters. -/
 theorem holder_cons_pos_NEGATIVE :
-    ¬ (0 : ℝ) < (rgross (1 / 2) 2 0 1 - 1) * 1 * 1 +
-      wage (1 / 2) 2 1 * (1 - 3) := by
-  norm_num [DepreciationGolden.rgross, ModifiedGoldenRule.mpk, WageGrant.wage]
+    ¬ ∀ α A δ k L Lw : ℝ, α < 1 → 0 < A → 0 < k → 0 < L →
+      0 < (rgross α A δ k - 1) * k →
+      0 < (rgross α A δ k - 1) * k * L + wage α A k * (L - Lw) := by
+  intro h
+  have h1 := h (1 / 2) 2 0 1 1 3 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num [DepreciationGolden.rgross, ModifiedGoldenRule.mpk])
+  norm_num [DepreciationGolden.rgross, ModifiedGoldenRule.mpk, WageGrant.wage] at h1
 
 end JointResources
 

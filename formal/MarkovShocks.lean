@@ -157,8 +157,10 @@ theorem stationary_mean_persistence_composition_witness :
 `h` (`0 < p + q`) in the same kind of model breaks the stationary-mean formula: at
 `p = q = 0`, `a = 2`, `b = 1` the mean is `1` but the formula gives `0`. -/
 theorem stationary_mean_persistence_composition_NEGATIVE :
-    ¬ mean 0 0 2 1 = (0 * 2 + 0 * 1) / (0 + 0 : ℝ) := by
-  norm_num [mean, pstar]
+    ¬ ∀ p q a b : ℝ, mean p q a b = (q * a + p * b) / (p + q) := by
+  intro h
+  have h1 := h 0 0 2 1
+  norm_num [mean, pstar] at h1
 
 /-- Concrete witness applying `converges` by name: at `p = q = 1 / 2`
 (so `0 < p + q < 2`), the good-state probability starting from `x = 0`
@@ -173,9 +175,10 @@ theorem witness_converges :
 `h0` (`0 < p + q`) still holds, does not converge to any limit, by
 `no_convergence_flip`. No division-by-zero mechanism is used. -/
 theorem converges_NEGATIVE_dropping_h2 :
-    ¬ ∃ L : ℝ, Filter.Tendsto (fun n : ℕ => (step 1 1)^[n] (0 : ℝ)) Filter.atTop
-      (nhds L) :=
-  no_convergence_flip (by norm_num)
+    ¬ ∀ p q x : ℝ, 0 < p + q →
+      Filter.Tendsto (fun n => (step p q)^[n] x) Filter.atTop (nhds (pstar p q)) := by
+  intro h
+  exact no_convergence_flip (by norm_num) ⟨_, h 1 1 0 (by norm_num)⟩
 
 end MarkovShocks
 

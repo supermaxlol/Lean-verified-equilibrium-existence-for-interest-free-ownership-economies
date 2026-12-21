@@ -126,9 +126,13 @@ saving fractions and issuance growth, but with equal-sharing weight
 `lam = -3`, the share map sends zero to one and one to zero, so it is
 not increasing. -/
 theorem g_mono_NEGATIVE :
-    ¬ g (1 / 2 : ℝ) (1 / 4) 1 (-3) 0 ≤ g (1 / 2 : ℝ) (1 / 4) 1 (-3) 1 := by
-  unfold g
-  norm_num
+    ¬ ∀ κ₁ κ₂ γ lam : ℝ, 0 < κ₁ → 0 < κ₂ → 0 ≤ γ → ∀ x y : ℝ,
+      x ∈ Icc (0 : ℝ) 1 → y ∈ Icc (0 : ℝ) 1 → x ≤ y → g κ₁ κ₂ γ lam x ≤ g κ₁ κ₂ γ lam y := by
+  intro h
+  have h1 := h (1 / 2) (1 / 4) 1 (-3) (by norm_num) (by norm_num) (by norm_num) 0 1
+    ⟨le_rfl, by norm_num⟩ ⟨by norm_num, le_rfl⟩ (by norm_num)
+  unfold g at h1
+  norm_num at h1
 
 end TwoSaverMonotone
 

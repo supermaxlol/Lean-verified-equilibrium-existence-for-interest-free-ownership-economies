@@ -106,9 +106,13 @@ theorem witness_803 :
 named hypothesis `hP` (`P ≤ B₀ - T`, here `9 ≤ 6` fails). The fund is
 already below target at date `0`: `path … 0 = 10 - 9 = 1 < 4`. -/
 theorem negative_803_drop_hP :
-    ¬ (4 : ℝ) ≤ path (1 / 2 : ℝ) ((4 : ℝ) + 2) (1 / 2 : ℝ) ((10 : ℝ) - 9) 0 := by
-  simp only [path]
-  norm_num
+    ¬ ∀ κ I ρ d B₀ P T : ℝ, 0 < κ → κ < 1 → 0 ≤ ρ → ρ ≤ 1 →
+      T ≤ fund κ (I + d) ρ → ∀ n : ℕ, T ≤ path κ (I + d) ρ (B₀ - P) n := by
+  intro h
+  have h1 := h (1 / 2) 4 (1 / 2) 2 10 9 4 (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num [fund]) 0
+  simp only [path] at h1
+  norm_num at h1
 
 #print axioms TrancheContract.witness_803
 #print axioms TrancheContract.negative_803_drop_hP

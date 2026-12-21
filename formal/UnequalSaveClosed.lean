@@ -87,8 +87,13 @@ theorem witness_closed_form :
 `t = 1` is `-1 / 8`, not positive. The simplex and positive-holder
 hypotheses still hold. -/
 theorem pos_mass_NEGATIVE :
-    ¬ 0 < ∑ j, ![(-1 / 2 : ℝ), 1 / 4] j ^ 1 * ![(1 / 2 : ℝ), 1 / 2] j := by
-  norm_num [Fin.sum_univ_two]
+    ¬ ∀ κ s0 : Fin 2 → ℝ, Simplex s0 → ∀ i0, 0 < s0 i0 → ∀ t : ℕ,
+      0 < ∑ j, κ j ^ t * s0 j := by
+  intro h
+  have h1 := h ![(-1 / 2 : ℝ), 1 / 4] ![(1 / 2 : ℝ), 1 / 2]
+    ⟨fun i => by fin_cases i <;> norm_num, by norm_num [Fin.sum_univ_two]⟩ 0
+    (by norm_num) 1
+  norm_num [Fin.sum_univ_two] at h1
 
 end UnequalSaveClosed
 

@@ -130,8 +130,11 @@ theorem witness_equal_value :
 /-- Connect NEGATIVE (Stage 807): dropping the named hypothesis `hα1`
 (`α ≤ 1`) in the same model breaks `own_shortfall_zero`: an ownership claim
 of `2 * 10` against revenue `10` has shortfall `10`, not `0`. -/
-theorem own_shortfall_zero_NEGATIVE : ¬ shortfall ((2 : ℝ) * 10) (10 : ℝ) = 0 := by
-  norm_num [shortfall]
+theorem own_shortfall_zero_NEGATIVE :
+    ¬ ∀ α r : ℝ, 0 ≤ r → shortfall (α * r) r = 0 := by
+  intro h
+  have h1 := h 2 10 (by norm_num)
+  norm_num [shortfall] at h1
 
 end ShockIncidence
 #print axioms ShockIncidence.witness_equal_value

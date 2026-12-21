@@ -129,10 +129,11 @@ place of `R = 2`, so `β * R = 3 / 2 ≠ 1`; every other parameter and
 hypothesis is unchanged. The exact gap formula is then false: the
 left side is `1 / 4` and the right side is `1 / 3`. -/
 theorem holding_gap_NEGATIVE :
-    ¬ (1 : ℝ) - aH 3 1 (0 + 1) 0
-        = 1 * ((1 / 2 : ℝ) ^ 1 - (1 / 2 : ℝ) ^ (0 + 1 + 1))
-            / (1 - (1 / 2 : ℝ) ^ (0 + 1 + 1)) := by
-  norm_num [aH, kH]
+    ¬ ∀ β R a₀ : ℝ, 0 < β → 1 < R → ∀ t d : ℕ,
+      a₀ - aH R a₀ (t + d) t = a₀ * (β ^ d - β ^ (t + d + 1)) / (1 - β ^ (t + d + 1)) := by
+  intro h
+  have h1 := h (1 / 2) 3 1 (by norm_num) (by norm_num) 0 1
+  norm_num [aH, kH] at h1
 
 end HorizonGap
 

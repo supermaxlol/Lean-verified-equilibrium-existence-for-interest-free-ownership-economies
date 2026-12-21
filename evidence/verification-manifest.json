@@ -12956,7 +12956,7 @@
       "stage": 803,
       "title": "TRANCHE_CONTRACT",
       "source": "formal/TrancheContract.lean",
-      "source_sha256": "7cecbcc5450975a911cbd5cec276fd294bf389933774b453ec03b6f074df208e",
+      "source_sha256": "afe80301170b90fdfee0b9cc83f06bf316fc2426f00d0217b43b23e518f91cc7",
       "audit_log": "evidence/axioms/TrancheContract.txt",
       "audit_log_sha256": "34c0d76fb11541687e71454232aa8bd6a629399e551890dc278c55edb3f447bc",
       "audited_declarations": [
@@ -13034,7 +13034,7 @@
       "stage": 807,
       "title": "SHOCK_INCIDENCE",
       "source": "formal/ShockIncidence.lean",
-      "source_sha256": "204c521f105ba378d25c2120edc53f40daeec3910ef97ed35c3bc2333310605f",
+      "source_sha256": "bd067df75efecc583982e7367cc8d72cdfbab5088a4b72082144d7737a7e1832",
       "audit_log": "evidence/axioms/ShockIncidence.txt",
       "audit_log_sha256": "1bc888885d3ff7f99d2b5e9bd56d06494420ed197f2bca5be19fb541d1b1e4be",
       "audited_declarations": [
@@ -14721,7 +14721,7 @@
       "stage": 889,
       "title": "HORIZON_GAP",
       "source": "formal/HorizonGap.lean",
-      "source_sha256": "7e4077c77a8eeaeaa7b79f1739126c03e4a476da03c1de86dc03487498f3d74e",
+      "source_sha256": "7f487b87f617ecf7e29f8604eb95d9baaf3af64da89e2817e4ffb6f2b4d2972c",
       "audit_log": "evidence/axioms/HorizonGap.txt",
       "audit_log_sha256": "8cc4f4bc609d691bb216f9cb676df09e17e7eaaf64cc2c088d7a6f9da2bef89a",
       "audited_declarations": [
@@ -15942,7 +15942,7 @@
       "stage": 955,
       "title": "UNEQUAL_SAVE_CLOSED",
       "source": "formal/UnequalSaveClosed.lean",
-      "source_sha256": "eff40c9cf0023d87b7a99c494844eb5017855f0d84426efd9d9f88e8871b5376",
+      "source_sha256": "4b22e0b29c3343ffb4b836ab1d9624a99bdd48efbc5d06c3639638b91d39f851",
       "audit_log": "evidence/axioms/UnequalSaveClosed.txt",
       "audit_log_sha256": "66d95160f53b20702cb643e528a3a711c99e292e758c813eb51e252903f0c6ba",
       "audited_declarations": [
@@ -16078,7 +16078,7 @@
       "stage": 963,
       "title": "TWO_SAVER_MONOTONE",
       "source": "formal/TwoSaverMonotone.lean",
-      "source_sha256": "3edeede6f33e2f32ed3920e01898e024c78f0c9e2c6817643591baa9ae7a8f7f",
+      "source_sha256": "f68295090090c271f926afb3ac0c0b9bcf40b415e58b69e564ffd0947e3c3a24",
       "audit_log": "evidence/axioms/TwoSaverMonotone.txt",
       "audit_log_sha256": "f84ef8afacd04831edb003afd6e579fad5c1c985da8004f860100b5929d50e56",
       "audited_declarations": [
@@ -16299,7 +16299,7 @@
       "stage": 975,
       "title": "JOINT_RESOURCES",
       "source": "formal/JointResources.lean",
-      "source_sha256": "d1cc6c1352de890cea086808439d433ce14384620692838994ac2ddc7ec5a3b7",
+      "source_sha256": "e6b68e5aa95fe7ca7768059e6dff0f39cb440bd082208ca84441f9ac3b08b3ab",
       "audit_log": "evidence/axioms/JointResources.txt",
       "audit_log_sha256": "332f1ce106c70184c242a53828c48919e537df06d8baf899d471114df3f488c0",
       "audited_declarations": [
@@ -16455,7 +16455,7 @@
       "stage": 984,
       "title": "MANY_SAVER_MAP",
       "source": "formal/ManySaverMap.lean",
-      "source_sha256": "54f3c2d73b39a68aca4afd3b1548c73d1627854e46af18cacecdaa8432a8d20f",
+      "source_sha256": "b72c533d760a254bfe09d5d79ce434caf0279be36ba597bbf5378026cd48d023",
       "audit_log": "evidence/axioms/ManySaverMap.txt",
       "audit_log_sha256": "a5231778389286e2b5c4378c80f52c90b6cf6a6fdc534923f6e742e00d234019",
       "audited_declarations": [
@@ -18496,7 +18496,7 @@
       "stage": 1041,
       "title": "MARKOV_SHOCKS",
       "source": "formal/MarkovShocks.lean",
-      "source_sha256": "a03b8b988a557083e371fa9666efab9497e3b5f9df319efff549581f24f34be7",
+      "source_sha256": "c84b645c1dd487a2901531dd13e91bbd2a55c567f21cba668cc1e58d4998fcae",
       "audit_log": "evidence/axioms/MarkovShocks.txt",
       "audit_log_sha256": "ebdcc740f0ee8fa9b32baede68029e1e100810d7da7c8545bb543404a60d6ad6",
       "audited_declarations": [
@@ -19271,7 +19271,7 @@
       "stage": 1087,
       "title": "TAX_REDISTRIBUTION",
       "source": "formal/TaxRedistribution.lean",
-      "source_sha256": "54d380379d79f4f28d4435c1b1de1c89f5dede6afd23f0012de070f27a5a59d9",
+      "source_sha256": "d661fb7af6c94b20c29c61f110e974128c362f269c76027cd6dd7484f68ebd7d",
       "audit_log": "evidence/axioms/TaxRedistribution.txt",
       "audit_log_sha256": "0618eb7bee354921c0fdae310d8e4ac96ff74c0a3bfbc735beae69abc22a026e",
       "audited_declarations": [
