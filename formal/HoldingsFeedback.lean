@@ -108,6 +108,24 @@ theorem equal_attains [Nonempty H] (hN : 0 < ∑ j, u j) (hκ : 0 < κ)
   simp only [hxe, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
   field_simp
 
+/-- Witness: `θ = κ = 1`, holdings `(3, 1)`. `iterate` preserves shares
+exactly to date `2`, surplus is `11/16`, and `equal_best` bounds it by the
+equal-holdings level `3/4`. -/
+theorem equal_best_witness :
+    x ((step 1 1)^[2] ![3, 1]) = x ![3, 1] ∧ surplus 1 1 ![3, 1] = 11 / 16 ∧
+      surplus 1 1 ![3, 1] ≤ 1 ^ 2 / 1 - 1 ^ 2 / (2 * 1) * (1 / Fintype.card (Fin 2)) := by
+  refine ⟨(iterate (by norm_num [Fin.sum_univ_two]) (by norm_num) (by norm_num) 2).2,
+    by norm_num [surplus, contrib, x, Fin.sum_univ_two],
+    equal_best (by norm_num [Fin.sum_univ_two]) (by norm_num)⟩
+
+/-- NEGATIVE: same `θ = 1` and holdings `(3, 1)`, but dropping the named
+hypothesis `hκ` (`0 < κ`) at `κ = -1`: surplus `-11/16` exceeds the
+equal-holdings bound `-3/4`, so `equal_best` fails. -/
+theorem equal_best_NEGATIVE :
+    ¬ (0 : ℝ) < -1 ∧
+      ¬ surplus 1 (-1) ![3, 1] ≤ 1 ^ 2 / (-1) - 1 ^ 2 / (2 * (-1)) * (1 / Fintype.card (Fin 2)) := by
+  refine ⟨by norm_num, by norm_num [surplus, contrib, x, Fin.sum_univ_two, Fintype.card_fin]⟩
+
 end HoldingsFeedback
 
 #print axioms HoldingsFeedback.step_eq
@@ -119,3 +137,5 @@ end HoldingsFeedback
 #print axioms HoldingsFeedback.discounted
 #print axioms HoldingsFeedback.equal_best
 #print axioms HoldingsFeedback.equal_attains
+#print axioms HoldingsFeedback.equal_best_witness
+#print axioms HoldingsFeedback.equal_best_NEGATIVE

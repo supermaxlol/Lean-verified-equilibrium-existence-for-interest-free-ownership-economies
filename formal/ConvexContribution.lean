@@ -90,6 +90,23 @@ theorem equal_split_positive {θ κ n : ℝ} (hθ : 0 < θ) (hκ : 0 < κ) (hn :
   refine ⟨by unfold alpha; field_simp; ring, ?_⟩
   unfold alpha; positivity
 
+/-- Witness: `θ = 2`, `κ = 1`, equal split (`lam = 0`) among `n = 2`, so
+`α = 1/2`. `underprovision` gives best contribution `1`, half the efficient
+`2`, and `best_unique` makes contributing `0` strictly worse. -/
+theorem underprovision_witness :
+    (2 * alpha 0 2 / 1 = alpha 0 2 * (2 / 1) ∧ 2 * alpha 0 2 / 1 < 2 / 1) ∧
+    2 * alpha 0 2 / 1 = 1 ∧ pay 2 1 0 2 0 < pay 2 1 0 2 (2 * alpha 0 2 / 1) := by
+  refine ⟨underprovision (by norm_num) (by norm_num) (by norm_num) (by norm_num), ?_,
+    best_unique (by norm_num) 0 2 0 (by norm_num [alpha])⟩
+  norm_num [alpha]
+
+/-- NEGATIVE: same `θ = 2`, `κ = 1`, `n = 2`, but dropping the named hypothesis
+`hl1` (`lam < 1`) at full pro rata `lam = 1`: the best contribution equals the
+efficient level, so strict under-provision fails. -/
+theorem underprovision_NEGATIVE :
+    ¬ (1 : ℝ) < 1 ∧ ¬ (2 * alpha 1 2 / 1 < 2 / 1) ∧ 2 * alpha 1 2 / 1 = 2 / 1 := by
+  refine ⟨by norm_num, by norm_num [alpha], by norm_num [alpha]⟩
+
 end ConvexContribution
 
 #print axioms ConvexContribution.best_response
@@ -98,3 +115,5 @@ end ConvexContribution
 #print axioms ConvexContribution.underprovision
 #print axioms ConvexContribution.response_strictMono
 #print axioms ConvexContribution.equal_split_positive
+#print axioms ConvexContribution.underprovision_witness
+#print axioms ConvexContribution.underprovision_NEGATIVE

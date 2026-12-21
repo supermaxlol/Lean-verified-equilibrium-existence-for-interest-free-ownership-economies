@@ -26,3 +26,5 @@ With stages 431 and 446, the CES model has an equilibrium for every `σ ≥ 0`. 
 ## Open
 - Nothing remains open for this CES model.
 - Other non-CES demand systems with complements are not covered.
+
+Four tests: `ces_unique_pos_witness` exhibits the equilibrium `q=(3/2,3/2)` at `θ=K=a=1`, `W=3`, `σ=1` and applies `ces_unique_pos` to make it the only one. `ces_unique_pos_NEGATIVE` keeps `θ, K, a, W` and drops the named hypothesis `hσ0` (`0 < σ`) at `σ=0`, where `leontief_two_equilibria` gives two distinct equilibria. Composition: `ces_unique_pos` composes this stage's complements argument with stage 429's substitutes uniqueness. Hollow: an explicit equilibrium is exhibited and checked, not assumed.

@@ -81,6 +81,27 @@ theorem validation :
    RiskAverseContribution.ra_nonmono_example.2.2,
    ⟨ReinvestmentRules.tradeoff_example.1, ReinvestmentRules.tradeoff_example.2.1⟩⟩
 
+/-- Witness: `validation` itself, with two components extracted and checked
+against concrete values: formation shares are `1/2`, and the date-1 net
+returns are `(2, 1)`. -/
+theorem validation_witness :
+    (∀ i : Fin 2, CycleGovernance.share (VoluntaryPrimaryMarket.supply IntegratedExample.plan)
+        (fun _ => (3 : ℝ)) i = 1 / 2) ∧
+      net L1 B out N 2 (by norm_num) = ![2, 1] :=
+  ⟨validation.1, validation.2.2.1⟩
+
+/-- NEGATIVE: `validation` has no hypotheses to drop, so this is the falsified
+variant instead: the date-1 distribution is `(10, 11, 9)`, not `(10, 11, 10)`.
+Hypothesis-drop NEGATIVE is therefore OPEN for this stage. -/
+theorem validation_NEGATIVE :
+    dist hold ![2, 1] = ![10, 11, 9] ∧ dist hold ![2, 1] ≠ ![10, 11, 10] := by
+  refine ⟨validation.2.2.2.1, fun h => ?_⟩
+  rw [validation.2.2.2.1] at h
+  have := congrFun h 2
+  norm_num at this
+
 end ValidationSuite
 
 #print axioms ValidationSuite.validation
+#print axioms ValidationSuite.validation_witness
+#print axioms ValidationSuite.validation_NEGATIVE

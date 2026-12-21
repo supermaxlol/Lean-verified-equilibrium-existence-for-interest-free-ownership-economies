@@ -20,3 +20,5 @@ With any `lam > 0`, output rises over time towards the equal-holdings level. Wit
 - Risk aversion.
 - Non-quadratic costs.
 - Welfare paths for individual households rather than the total.
+
+Four tests: `welfare_limit_witness` applies `welfare_limit` and `welfare_mono` at `θ=κ=1`, `lam=1/2`, holdings `(3,1)`: total surplus rises to `Seq = 15/16`. `welfare_limit_NEGATIVE` keeps `θ, κ` and the holdings and drops the named hypothesis `hl0` (`0 < lam`) at `lam=0`: surplus stays at `11/16`, not `Seq = 3/4`. Composition: the gap product `P` and share dynamics are stage 463's. Hollow: `11/16`, `15/16` and `3/4` are computed surplus levels.

@@ -69,6 +69,25 @@ theorem tradeoff_example :
     rw [← Real.log_mul (by norm_num) (by norm_num)]
     exact Real.log_lt_log (by norm_num) (by norm_num)
 
+/-- Witness: productivities `m = (2, 1)`, payout `d = (3, 1)`, total `T = 4`,
+bound `M = 2`. `next_le_max` gives next resources `7 ≤ 8`, and `max_attains`
+shows paying everything to household `0` attains `8`. -/
+theorem next_le_max_witness :
+    next ![2, 1] ![3, 1] = 7 ∧ next ![2, 1] ![3, 1] ≤ 4 * 2 ∧
+      next ![2, 1] (fun i => if i = (0 : Fin 2) then (4 : ℝ) else 0) = 4 * (![2, 1] : Fin 2 → ℝ) 0 := by
+  refine ⟨by norm_num [next, Fin.sum_univ_two],
+    next_le_max (fun i => by fin_cases i <;> norm_num) (by norm_num [Fin.sum_univ_two])
+      (fun i => by fin_cases i <;> norm_num),
+    max_attains ![2, 1] 4 0⟩
+
+/-- NEGATIVE: same productivities, payout and total, but dropping the named
+hypothesis `hM` (`∀ i, m i ≤ M`) with the false bound `M = 1`: next resources
+`7` exceed `T * M = 4`. -/
+theorem next_le_max_NEGATIVE :
+    ¬ (∀ i, (![2, 1] : Fin 2 → ℝ) i ≤ 1) ∧ ¬ next ![2, 1] ![3, 1] ≤ 4 * 1 := by
+  refine ⟨fun h => by have := h 0; norm_num at this,
+    by norm_num [next, Fin.sum_univ_two]⟩
+
 end ReinvestmentRules
 
 #print axioms ReinvestmentRules.common_neutral
@@ -76,3 +95,5 @@ end ReinvestmentRules
 #print axioms ReinvestmentRules.max_attains
 #print axioms ReinvestmentRules.pro_rata_minus_equal
 #print axioms ReinvestmentRules.tradeoff_example
+#print axioms ReinvestmentRules.next_le_max_witness
+#print axioms ReinvestmentRules.next_le_max_NEGATIVE

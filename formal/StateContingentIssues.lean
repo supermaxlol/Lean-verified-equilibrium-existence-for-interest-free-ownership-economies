@@ -73,7 +73,46 @@ omit [Fintype J] in
 theorem payoff_irrelevant (π : J → ℝ) (S : ℝ) (_x _x' : J → ℝ) :
     demand π S = demand π S := rfl
 
+/-- Witness: two issues, probabilities `(1/2, 1/2)`, payoffs and prices `1`,
+savings `S = 2`, spending `y = (3/2, 1/2)`. `contingent_optimal` bounds its
+expected utility by that of `y = (1, 1)`, whose expected utility is `0`, and
+`contingent_exists_unique` gives a unique joint equilibrium for this demand. -/
+theorem contingent_optimal_witness :
+    EU ![1 / 2, 1 / 2] ![1, 1] ![1, 1] ![3 / 2, 1 / 2]
+        ≤ EU ![1 / 2, 1 / 2] ![1, 1] ![1, 1] (fun j => (![1 / 2, 1 / 2] : Fin 2 → ℝ) j * 2) ∧
+      EU ![1 / 2, 1 / 2] ![1, 1] ![1, 1] (fun j => (![1 / 2, 1 / 2] : Fin 2 → ℝ) j * 2) = 0 ∧
+      ∃ q, MultiJoint ![1, 1] ![1, 1] (demand ![1 / 2, 1 / 2] 2) q ∧
+        ∀ q', MultiJoint ![1, 1] ![1, 1] (demand ![1 / 2, 1 / 2] 2) q' → q' = q := by
+  refine ⟨contingent_optimal _ _ _ _ (fun j => by fin_cases j <;> norm_num)
+    (by norm_num [Fin.sum_univ_two]) (fun j => by fin_cases j <;> norm_num)
+    (fun j => by fin_cases j <;> norm_num) (by norm_num)
+    (fun j => by fin_cases j <;> norm_num) (by norm_num [Fin.sum_univ_two]), ?_,
+    contingent_exists_unique _ _ _ (fun j => by fin_cases j <;> norm_num)
+      (fun j => by fin_cases j <;> norm_num) (fun j => by fin_cases j <;> norm_num)
+      (by norm_num)⟩
+  norm_num [EU, Fin.sum_univ_two]
+
+/-- NEGATIVE: same probabilities, payoffs, prices and savings, but dropping the
+named hypothesis `hyS` (`∑ y = S`): spending `y = (2, 2)` has expected utility
+`log 2 > 0`, above the claimed optimum, so the optimality bound fails. -/
+theorem contingent_optimal_NEGATIVE :
+    (∑ j, (![2, 2] : Fin 2 → ℝ) j) ≠ 2 ∧
+    ¬ EU ![1 / 2, 1 / 2] ![1, 1] ![1, 1] ![2, 2]
+        ≤ EU ![1 / 2, 1 / 2] ![1, 1] ![1, 1] (fun j => (![1 / 2, 1 / 2] : Fin 2 → ℝ) j * 2) := by
+  refine ⟨by norm_num [Fin.sum_univ_two], ?_⟩
+  have hlog : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  have hEU : EU ![1 / 2, 1 / 2] ![1, 1] ![1, 1] ![2, 2] = Real.log 2 := by
+    norm_num [EU, Fin.sum_univ_two]
+    ring
+  have hEU2 : EU ![1 / 2, 1 / 2] ![1, 1] ![1, 1]
+      (fun j => (![1 / 2, 1 / 2] : Fin 2 → ℝ) j * 2) = 0 := by
+    norm_num [EU, Fin.sum_univ_two]
+  rw [hEU, hEU2]
+  linarith
+
 end StateContingentIssues
 
 #print axioms StateContingentIssues.contingent_optimal
 #print axioms StateContingentIssues.contingent_exists_unique
+#print axioms StateContingentIssues.contingent_optimal_witness
+#print axioms StateContingentIssues.contingent_optimal_NEGATIVE

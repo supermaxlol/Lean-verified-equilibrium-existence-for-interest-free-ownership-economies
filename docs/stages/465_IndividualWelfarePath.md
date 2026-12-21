@@ -22,3 +22,5 @@ Total surplus rises over time (stage 464), but the move toward equal holdings is
 - Risk aversion.
 - Non-quadratic costs.
 - Paths for payouts received, as opposed to contribution surplus.
+
+Four tests: `individual_limit_witness` applies `individual_limit` and `above_falls` at `θ=κ=1`, `lam=1/2`, holdings `(3,1)`: the above-average household's surplus falls toward `15/32`. `individual_limit_NEGATIVE` keeps `θ, κ` and the holdings and drops the named hypothesis `hl0` (`0 < lam`) at `lam=0`: its surplus stays at `15/32`, not the equal-holdings `3/8`. Composition: the share-gap product is stage 463's and total surplus is stage 464's. Hollow: the two levels `15/32` and `3/8` are computed and distinct.

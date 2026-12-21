@@ -110,6 +110,54 @@ theorem payout_limit {u : H → ℝ} (hN : 0 < ∑ j, u j) (hθ : 0 < θ) (hκ :
     ((tendsto_const_nhds (x := (1 - lam) * (lam + Fintype.card H * m H lam) *
       (x u i - 1 / (Fintype.card H : ℝ)))).mul hp))
 
+/-- Witness: `θ = κ = 1`, `lam = 1/2`, holdings `(3, 1)`. Household `0`
+starts above the equal share, so `payout_above_falls` makes its payout fall
+from date `0` to date `1`, and `payout_limit` sends it to `m = 3/4`. -/
+theorem payout_limit_witness :
+    Filter.Tendsto (fun t => payout 1 1 (1 / 2) ((step 1 1 (1 / 2))^[t] ![3, 1]) 0)
+        Filter.atTop (nhds (1 ^ 2 / 1 * m (Fin 2) (1 / 2))) ∧
+      1 ^ 2 / 1 * m (Fin 2) (1 / 2) = 3 / 4 ∧
+      payout 1 1 (1 / 2) ((step 1 1 (1 / 2))^[0 + 1] ![3, 1]) 0
+        ≤ payout 1 1 (1 / 2) ((step 1 1 (1 / 2))^[0] ![3, 1]) 0 := by
+  refine ⟨payout_limit (by norm_num [Fin.sum_univ_two]) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) 0, by norm_num [m, Fintype.card_fin],
+    payout_above_falls (by norm_num [Fin.sum_univ_two]) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num) (by norm_num [x, Fin.sum_univ_two]) 0⟩
+
+/-- NEGATIVE: same `θ = κ = 1` and holdings `(3, 1)`, but dropping the named
+hypothesis `hl0` (`0 < lam`) at `lam = 0`: household `0`'s payout stays at
+`3/4` (its frozen share of output) and does not tend to `m = 1/2`. -/
+theorem payout_limit_NEGATIVE :
+    ¬ (0 : ℝ) < 0 ∧
+    ¬ Filter.Tendsto (fun t => payout 1 1 0 ((step 1 1 0)^[t] ![3, 1]) 0)
+        Filter.atTop (nhds (1 ^ 2 / 1 * m (Fin 2) 0)) := by
+  refine ⟨by norm_num, ?_⟩
+  have hP : ∀ t, P 1 1 0 ![3, 1] t = 1 := by
+    intro t
+    unfold P
+    apply Finset.prod_eq_one
+    intro s _
+    have hAD : A 1 1 0 = D (Fin 2) 1 1 0 := by norm_num [A, D]
+    rw [hAD]
+    apply div_self
+    apply ne_of_gt
+    have hD : D (Fin 2) 1 1 0 = 1 := by norm_num [D]
+    rw [hD]
+    simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, mul_one]
+    linarith [Nat.cast_nonneg (α := ℝ) s]
+  have heq : (fun t => payout 1 1 0 ((step 1 1 0)^[t] ![3, 1]) 0)
+      = fun _ => (3 : ℝ) / 4 := by
+    funext t
+    rw [payout_iter (by norm_num [Fin.sum_univ_two]) (by norm_num)
+      (by norm_num [D]) t 0, hP t]
+    norm_num [m, x, Fin.sum_univ_two, Fintype.card_fin]
+  intro h
+  rw [heq] at h
+  have hlim : (1 : ℝ) ^ 2 / 1 * m (Fin 2) 0 = 1 / 2 := by norm_num [m, Fintype.card_fin]
+  rw [hlim] at h
+  have := tendsto_nhds_unique h tendsto_const_nhds
+  norm_num at this
+
 end PayoutPath
 
 #print axioms PayoutPath.payout_total
@@ -119,3 +167,5 @@ end PayoutPath
 #print axioms PayoutPath.payout_below_rises
 #print axioms PayoutPath.payout_above_falls
 #print axioms PayoutPath.payout_limit
+#print axioms PayoutPath.payout_limit_witness
+#print axioms PayoutPath.payout_limit_NEGATIVE
