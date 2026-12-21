@@ -164,6 +164,131 @@ theorem recurrent_income_floor [Nonempty Hh] (hAv : ∀ X, (Av X).Nonempty)
   unfold yF
   exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hF hr.hρ0.le) (hr.hω h).le
 
+/-- Concrete rules for the 796 headline witness and NEGATIVE: two states, payout and
+claims shares `1 / 2`, no contributions, full retention, unit net income, no claims. -/
+def witnessRules796 : Rules (Fin 2) (Fin 1) (Fin 1) (Fin 1) where
+  ρ := (1 / 2 : ℝ)
+  κ := (1 / 2 : ℝ)
+  τ := (0 : ℝ)
+  ω := fun _ : Fin 1 => (1 : ℝ)
+  Lam := fun (_ : FSt (Fin 1) (Fin 1)) (_ : Fin 1) (_ : Fin 2) => (1 : ℝ)
+  Inc := fun (_ : FSt (Fin 1) (Fin 1)) (_ : Fin 1) (_ : Fin 2) (_ : Fin 1 → ℝ)
+    (_ : Fin 1 → ℝ) (_ : Fin 1) => (1 : ℝ)
+  adm := fun (_ : FSt (Fin 1) (Fin 1)) (_ : Fin 1) (_ : Fin 2) (_ : Fin 1 → ℝ)
+    (_ : Fin 1 → ℝ) (_ : Fin 1) => (0 : ℝ)
+  F := fun (_ : Fin 2) (_ : Fin 1) => False
+  dS := fun (_ : Fin 2) (_ : Fin 1) => (0 : ℝ)
+  lr := fun _ : Fin 1 => (0 : ℝ)
+
+theorem witnessRules796_ok : Ok witnessRules796 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
+    intros <;> norm_num [witnessRules796]
+
+/-- Constant one-issue setup over two states: unit capacity, zero cost, return `0` in
+state `0` and `1` in state `1`. -/
+def rsetup796 : RSetup (Fin 2) (↥(Finset.univ : Finset (Fin 1))) (Fin 1) where
+  θ := fun _ => 1
+  K := fun _ => 1
+  c := fun _ => 0
+  π := fun _ _ => 1 / 2
+  R := fun s _ => if s = 0 then 0 else 1
+  hθ := fun _ => one_pos
+  hK := fun _ => one_pos
+  hπ := fun _ _ => by norm_num
+  hπ1 := fun _ => by simp
+  hR := fun s _ => by split_ifs <;> norm_num
+  hpay := fun _ => ⟨1, by simp⟩
+
+/-- In state `0` the tranche returns nothing, so with every date certified the fund
+halves at every date. -/
+theorem fund_halves_796 (t : ℕ) :
+    (GatedPath.gpath (FundedReturn.RStep (fun _ => (Finset.univ : Finset (Fin 1)))
+        (fun _ _ _ => rsetup796) witnessRules796 (fun _ _ _ => (1 : ℝ)))
+        (fun _ _ _ => True) witnessState (fun _ : ℕ => (0 : Fin 1))
+        (fun _ : ℕ => (0 : Fin 2)) t).2 = 2 * (1 / 2 : ℝ) ^ t := by
+  obtain ⟨-, hst, -⟩ := GatedPath.gated_path
+    (Step := FundedReturn.RStep (fun _ => (Finset.univ : Finset (Fin 1)))
+      (fun _ _ _ => rsetup796) witnessRules796 (fun _ _ _ => (1 : ℝ)))
+    (cert := fun _ _ _ => True) (ξ := fun _ : ℕ => (0 : Fin 1)) (σ := fun _ : ℕ => (0 : Fin 2)) FOk
+    (fun p hp a b => rstep_exists (fun _ => ⟨0, Finset.mem_univ _⟩) _ witnessRules796_ok hp a b)
+    (fun p a b p' hp hs => rstep_pos witnessRules796_ok (fun _ _ _ => zero_le_one) hp hs)
+    (fun p a b p1 p2 hp h1 h2 => rstep_unique witnessRules796_ok hp h1 h2) witnessState_fok
+  induction t with
+  | zero => simp [GatedPath.gpath, witnessState]
+  | succ n ih =>
+      rcases hst n with ⟨-, hs⟩ | ⟨hc, -⟩
+      · obtain ⟨x, -, heq⟩ := hs
+        rw [heq]
+        simp only [nB, cl, pay, FundedReturn.div, witnessRules796, rsetup796] at ih ⊢
+        rw [ih]
+        simp
+        ring
+      · exact absurd trivial hc
+
+/-- Witness for the headline `recurrent_floor`, applied by name: every date is in
+state `1` and certified, so a good date recurs in every window of length `k = 1`.
+Every hypothesis is discharged; the floor is `min 2 1 = 1`. -/
+theorem witness_796_headline :
+    ((1 - witnessRules796.ρ) * (1 - witnessRules796.κ)) ^ (1 - 1) *
+        min witnessState.2 (1 * 1 * min 1 (1 / 1))
+      ≤ (GatedPath.gpath (FundedReturn.RStep (fun _ => (Finset.univ : Finset (Fin 1)))
+          (fun _ _ _ => rsetup796) witnessRules796 (fun _ _ _ => (1 : ℝ)))
+          (fun _ _ _ => True) witnessState (fun _ : ℕ => (0 : Fin 1))
+          (fun _ : ℕ => (1 : Fin 2)) 3).2 :=
+  recurrent_floor (r := witnessRules796) (Av := fun _ => (Finset.univ : Finset (Fin 1)))
+    (g := fun _ _ _ => (1 : ℝ)) (fun _ => ⟨0, Finset.mem_univ _⟩) (fun _ _ _ => rsetup796)
+    witnessRules796_ok (k0 := 1) (Qb := 1) (g0 := 1) (rbar := 1) (ι := 1) (lam0 := 1) (m := 1)
+    (r0 := fun s => if s = 0 then 0 else 1)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (fun s => by split_ifs <;> norm_num) (by norm_num) (by norm_num)
+    (fun _ _ _ _ => by norm_num [rsetup796]) (fun _ _ _ _ => by norm_num [rsetup796])
+    (fun _ _ _ s _ => by simp only [rsetup796]; split_ifs <;> norm_num)
+    (fun _ _ _ => le_rfl)
+    (fun _ _ _ _ _ _ => by norm_num [witnessRules796])
+    (fun _ _ _ => by norm_num [witnessRules796])
+    (by norm_num) (by norm_num [witnessRules796])
+    (fun _ _ _ => True) witnessState_fok (fun _ => by norm_num [witnessState])
+    (fun _ => 0) (fun _ => 1) one_pos
+    (fun n => ⟨n, le_rfl, by omega, by simp, trivial⟩) 3
+
+/-- NEGATIVE for `recurrent_floor`: drop `hrec` (a good date recurs in every window)
+and keep the other twenty hypotheses. Same rules, setup and floor parameters, but every
+date is in state `0`, whose yield floor `0` is below `r̄ = 1`: no good date ever comes,
+the fund halves at every date (`fund_halves_796`) and is `1 / 2` at date `2`, below
+the claimed floor `1`. -/
+theorem recurrent_floor_NEGATIVE_dropping_hrec :
+    ¬ ∀ (Sx J Hh Ξ : Type) [Fintype Sx] [Fintype Hh] [Nonempty Hh]
+      (r : Rules Sx J Hh Ξ) (Av : (J → ℝ) → Finset J) (g : FSt Hh J → Ξ → J → ℝ),
+      (∀ X, (Av X).Nonempty) →
+      ∀ (P : ∀ X : J → ℝ, Ξ → (J → ℝ) → RSetup Sx (Av X) Hh), Ok r →
+      ∀ (k0 Qb g0 rbar ι lam0 m : ℝ) (r0 : Sx → ℝ), 0 ≤ k0 → 0 < Qb → 0 ≤ g0 →
+      0 ≤ rbar → (∀ s, 0 ≤ r0 s) → 0 ≤ ι → 0 ≤ lam0 →
+      (∀ X ξ mv j, k0 ≤ (P X ξ mv).K j) →
+      (∀ X ξ mv j, (P X ξ mv).c j + (P X ξ mv).K j / (P X ξ mv).θ j ≤ Qb) →
+      (∀ X ξ mv s j, r0 s ≤ (P X ξ mv).R s j) → (∀ p ξ j, g0 ≤ g p ξ j) →
+      (∀ p ξ s Wv V h, ι ≤ r.Inc p ξ s Wv V h) → (∀ p ξ s, lam0 ≤ r.Lam p ξ s) →
+      0 ≤ m → m ≤ lam0 * ((1 - r.τ) * ι) →
+      ∀ (cert : FSt Hh J → Ξ → Sx → Prop) (p0 : FSt Hh J), FOk p0 → (∀ h, m ≤ p0.1.1 h) →
+      ∀ (ξ : ℕ → Ξ) (σ : ℕ → Sx) (k : ℕ), 0 < k → ∀ t : ℕ,
+      ((1 - r.ρ) * (1 - r.κ)) ^ (k - 1) * min p0.2 (g0 * rbar * min k0 (m / Qb))
+        ≤ (GatedPath.gpath (FundedReturn.RStep Av P r g) cert p0 ξ σ t).2 := by
+  intro h
+  have h1 := h (Fin 2) (Fin 1) (Fin 1) (Fin 1) witnessRules796
+    (fun _ => (Finset.univ : Finset (Fin 1))) (fun _ _ _ => (1 : ℝ))
+    (fun _ => ⟨0, Finset.mem_univ _⟩) (fun _ _ _ => rsetup796) witnessRules796_ok
+    1 1 1 1 1 1 1 (fun _ => 0) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (fun _ => le_rfl) (by norm_num) (by norm_num)
+    (fun _ _ _ _ => by norm_num [rsetup796]) (fun _ _ _ _ => by norm_num [rsetup796])
+    (fun _ _ _ s _ => by simp only [rsetup796]; split_ifs <;> norm_num)
+    (fun _ _ _ => le_rfl)
+    (fun _ _ _ _ _ _ => by norm_num [witnessRules796])
+    (fun _ _ _ => by norm_num [witnessRules796])
+    (by norm_num) (by norm_num [witnessRules796])
+    (fun _ _ _ => True) witnessState witnessState_fok (fun _ => by norm_num [witnessState])
+    (fun _ => 0) (fun _ => 0) 1 one_pos 2
+  rw [fund_halves_796 2] at h1
+  norm_num [witnessState] at h1
+
 end RecurrentFloor
 
 /-! ### The least formation contribution attaining the guaranteed floor -/
@@ -285,13 +410,18 @@ theorem witness_796 :
 /-- NEGATIVE: same keep-share `1 / 2`, floor `d = 1`, window `k = 2` and date `3`, sequence
 `2 * (1 / 2) ^ n` without the recurrent `+ 1`, dropping `seq_floor`'s named hypothesis `hhit`
 (no date in a late window reaches `d`). The claimed floor is `1 / 2`, the value at date `3`
-is `1 / 4`. -/
+is `1 / 4`. Lemma-level only; the headline NEGATIVE is
+`recurrent_floor_NEGATIVE_dropping_hrec`. -/
 theorem negative_796_drop_recurrence :
     ¬ (1 / 2 : ℝ) ^ (2 - 1) * min (2 * (1 / 2 : ℝ) ^ 0) (1 : ℝ) ≤ 2 * (1 / 2 : ℝ) ^ 3 := by
   norm_num
 
 #print axioms RecurrentFloor.witness_796
 #print axioms RecurrentFloor.negative_796_drop_recurrence
+#print axioms RecurrentFloor.witnessRules796_ok
+#print axioms RecurrentFloor.fund_halves_796
+#print axioms RecurrentFloor.witness_796_headline
+#print axioms RecurrentFloor.recurrent_floor_NEGATIVE_dropping_hrec
 #print axioms RecurrentFloor.seq_floor
 #print axioms RecurrentFloor.recurrent_floor
 #print axioms RecurrentFloor.recurrent_income_floor
