@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/KnifeEdgeEqualisation.lean`](../../formal/KnifeEdgeEqualisation.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 14 clean audits, no sorryAx).
+File: [`formal/KnifeEdgeEqualisation.lean`](../../formal/KnifeEdgeEqualisation.lean). Status: previously **compiled** (full compile against the repository imports: 0 errors, no sorryAx); with the witness and NEGATIVE below there are now 16 `#print axioms` audits, pending a compile verdict for the two new declarations in this round.
 
 Label: **proved**, under the assumptions below.
 
@@ -36,3 +36,23 @@ The OPEN items above are kept as originally written. Later stages settled them a
 
 - Closed by 593: n ≥ 3 boundary: 593 gives inf_{ρ>1} log ρ / log q(ρ).
 - Nothing in this note stays OPEN.
+
+## Witness and NEGATIVE
+
+Witness: `power_knife_share_tendsto_witness`.
+Two households, `b = 1`, `lam = 1 / 2`, `r = 3`, on the knife-edge
+`3 * (1 - 1 / 2) = 1 + 1 / 2`.
+Every headline hypothesis (`hb`, `hl0`, `hl1`, `hcond`) is checked, and
+`power_knife_share_tendsto` is applied by name: both shares tend to
+`1 / 2` from every positive start.
+
+NEGATIVE: `power_knife_share_tendsto_hcond_drop_NEGATIVE`.
+The same model with `r = 4`, dropping the named hypothesis
+`hcond : r * (1 - lam) = 1 + lam`; `hb`, `hl0` and `hl1` are retained.
+Above the knife-edge some positive start keeps a lead (stage 587), so
+both shares do not tend to `1 / 2` from every positive start.
+
+Limits: the witness is exactly on the knife-edge at one parameter
+point and gives no convergence rate; the NEGATIVE jumps to `r = 4`,
+well above the edge, and its failing start is the one supplied by
+stage 587 rather than a closed-form start.

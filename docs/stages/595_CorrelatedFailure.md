@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/CorrelatedFailure.lean`](../../formal/CorrelatedFailure.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 5 clean audits, no sorryAx; 1 linter warning, not errors).
+File: [`formal/CorrelatedFailure.lean`](../../formal/CorrelatedFailure.lean). Status: previously **compiled** (full compile against the repository imports: 0 errors, no sorryAx; 1 linter warning, not errors); with the witness and NEGATIVE below there are now 7 `#print axioms` audits, pending a compile verdict for the two new declarations in this round.
 
 Closes the stage 562 open item "several projects with correlated failures" for the log, representative-household case.
 
@@ -27,3 +27,32 @@ The OPEN items above are kept as originally written. Later stages settled them a
 
 - Partly closed by 602: pricing part of different beliefs / different γ (CRRA embedding still OPEN).
 - Whatever the list does not cover stays OPEN.
+
+## Witness and NEGATIVE
+
+Witness: `optimal_witness`.
+Two states with probabilities `![1 / 2, 1 / 2]`, two projects
+`![![0, 1], ![0, 2]]` failing together in state `0`, wealth
+`W = 8 / 5`, clearing cash `m = 1`, prices `![1 / 5, 2 / 5]`.
+Every headline hypothesis (`hp`, `hp1`, `hW`, `hc`, `hr`, `ha` for
+the holding `![2, 0]`, final wealth `![6 / 5, 16 / 5]`) is checked,
+and `optimal` is applied by name: holding `![2, 0]` is no better
+than holding one share of every project.
+
+NEGATIVE: `optimal_ha_drop_NEGATIVE`.
+The same model and prices with the holding `![10, 10]`, dropping the
+named hypothesis `ha : ∀ s, 0 < wealth W (price p W X m) X a s`;
+`hp`, `hp1`, `hW`, `hc` and `hr` are retained.
+Final wealth is `![-22 / 5, 128 / 5]`, so `ha` indeed fails, and
+since `Real.log` of a negative number is the log of its absolute
+value, the formal utility of `![10, 10]` exceeds that of one share
+of every project: the optimality conclusion fails without `ha`.
+
+Limits: the witness checks one alternative holding at one clearing
+price vector; it does not re-witness `root_exists`, `price_cov` or
+`aggregate_discount`. The NEGATIVE exploits the formal `Real.log`
+extension to negative wealth, not an economically admissible
+holding. The file header labels the stage PARTIAL: the theorems are
+proved under the stated assumptions, and the OPEN extensions above
+(CRRA, heterogeneous households, embedding into stage 524) remain
+OPEN except as the update records.

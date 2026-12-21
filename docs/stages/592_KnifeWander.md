@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/KnifeWander.lean`](../../formal/KnifeWander.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 7 clean audits, no sorryAx; 6 linter warnings, not errors).
+File: [`formal/KnifeWander.lean`](../../formal/KnifeWander.lean). Status: previously **compiled** (full compile against the repository imports: 0 errors, no sorryAx; 6 linter warnings, not errors); with the witness and NEGATIVE below there are now 9 `#print axioms` audits, pending a compile verdict for the two new declarations in this round.
 
 Label: **proved**, under the assumptions below.
 
@@ -30,3 +30,25 @@ The OPEN items above are kept as originally written. Later stages settled them a
 
 - Closed by 628, 633: recurrence beyond finitely many states.
 - Nothing in this note stays OPEN.
+
+## Witness and NEGATIVE
+
+Witness: `ae_unbounded_witness`.
+The fair-coin model of stage 563 (`KnifeSpread.witnessμ`,
+`KnifeSpread.witnessω`), one-period log ratio `f = ![0, 1]`, state
+`s = 1` of probability `1 / 2`.
+Every headline hypothesis (`hm`, `hind`, `hid`, `hfs`, `hps`) is
+checked, and `ae_unbounded` is applied by name: almost every path
+leaves every bounded band.
+
+NEGATIVE: `ae_unbounded_hind_drop_NEGATIVE`.
+The same model with perfectly correlated periods `KnifeSpread.corrω`,
+dropping the named hypothesis `hind : iIndepFun ω μ`; `hm`, `hid`,
+`hfs` and `hps` are retained, and independence indeed fails (a block
+of two `1`s has probability `1 / 2`, not `(1 / 2) ^ 2`).
+On the paths with `x 0 = 0`, of probability `1 / 2`, every partial sum
+is `0`, so almost-everywhere unboundedness is false.
+
+Limits: `f = ![0, 1]` is one-sided, so the witness says nothing about
+which side is visited or about recurrence; the NEGATIVE is the extreme
+of perfect correlation, not a weakly dependent case.

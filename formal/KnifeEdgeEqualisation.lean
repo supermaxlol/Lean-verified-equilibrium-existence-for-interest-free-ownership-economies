@@ -433,6 +433,48 @@ theorem power_equalise_iff {b r : ℝ} (hb : 0 < b) (hr : 0 ≤ r) (hl0 : 0 < la
     · exact (power_share_tendsto hb hr hl0 hl1 hlt hpos).2
     · exact (power_knife_share_tendsto hb hl0 hl1 heq hpos).2
 
+/-! ## Concrete witness and NEGATIVE for `power_knife_share_tendsto`
+
+Two households, `b = 1`, `lam = 1 / 2`. The witness is on the knife-edge
+`r = 3`, where `3 * (1 - 1 / 2) = 1 + 1 / 2`; the NEGATIVE has `r = 4`. -/
+
+/-- Non-vacuity witness. Every hypothesis of `power_knife_share_tendsto`
+holds for the concrete model (`hb`, `hl0`, `hl1` and the knife-edge
+equality `hcond` are checked in the proof), and the headline is applied
+by name: from every positive start both shares tend to `1 / 2`. -/
+theorem power_knife_share_tendsto_witness :
+    ∀ u : Fin 2 → ℝ, (∀ k, 0 < u k) →
+      Tendsto (fun t => x ((gstep (fun k => ((1 : ℝ) * k) ^ (3 : ℝ)) (1 / 2))^[t] u) 0)
+          atTop (𝓝 (1 / 2)) ∧
+        Tendsto (fun t => x ((gstep (fun k => ((1 : ℝ) * k) ^ (3 : ℝ)) (1 / 2))^[t] u) 1)
+          atTop (𝓝 (1 / 2)) :=
+  fun u hpos => power_knife_share_tendsto (b := 1) (r := 3) (lam := 1 / 2)
+    one_pos (by norm_num) (by norm_num) (by norm_num) hpos
+
+/-- NEGATIVE. The same model with the named hypothesis
+`hcond : r * (1 - lam) = 1 + lam` dropped and `r = 4`; `hb`, `hl0` and
+`hl1` are retained. Above the knife-edge some positive start keeps a
+lead (stage 587, `PairEqualisation.power_not_equalise`), so it is not
+the case that both shares tend to `1 / 2` from every positive start. -/
+theorem power_knife_share_tendsto_hcond_drop_NEGATIVE :
+    (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 / 2 ∧ (1 / 2 : ℝ) < 1 ∧
+      ¬ (4 : ℝ) * (1 - 1 / 2) = 1 + 1 / 2 ∧
+      ¬ ∀ u : Fin 2 → ℝ, (∀ k, 0 < u k) →
+        Tendsto (fun t => x ((gstep (fun k => ((1 : ℝ) * k) ^ (4 : ℝ)) (1 / 2))^[t] u) 0)
+            atTop (𝓝 (1 / 2)) ∧
+          Tendsto (fun t => x ((gstep (fun k => ((1 : ℝ) * k) ^ (4 : ℝ)) (1 / 2))^[t] u) 1)
+            atTop (𝓝 (1 / 2)) := by
+  refine ⟨one_pos, by norm_num, by norm_num, by norm_num, fun hall => ?_⟩
+  obtain ⟨ρ, hρ1, hne⟩ := PairEqualisation.power_not_equalise (b := 1) (r := 4)
+    (lam := 1 / 2) one_pos (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  have hu : ∀ k, 0 < (![1, ρ] : Fin 2 → ℝ) k := by
+    intro k
+    fin_cases k
+    · simp
+    · simp
+      linarith
+  exact hne _ hu (by simp) (hall _ hu).2
+
 end KnifeEdgeEqualisation
 
 end
@@ -451,3 +493,5 @@ end
 #print axioms KnifeEdgeEqualisation.power_pairEdge
 #print axioms KnifeEdgeEqualisation.power_knife_share_tendsto
 #print axioms KnifeEdgeEqualisation.power_equalise_iff
+#print axioms KnifeEdgeEqualisation.power_knife_share_tendsto_witness
+#print axioms KnifeEdgeEqualisation.power_knife_share_tendsto_hcond_drop_NEGATIVE

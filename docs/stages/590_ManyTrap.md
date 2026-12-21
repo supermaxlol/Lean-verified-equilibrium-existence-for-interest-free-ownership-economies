@@ -2,7 +2,7 @@
 
 Status: NEGATIVE
 
-File: [`formal/ManyTrap.lean`](../../formal/ManyTrap.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 10 clean audits, no sorryAx; 1 linter warning, not errors).
+File: [`formal/ManyTrap.lean`](../../formal/ManyTrap.lean). Status: previously **compiled** (full compile against the repository imports: 0 errors, no sorryAx; 1 linter warning, not errors); with the witness and NEGATIVE below there are now 12 `#print axioms` audits, pending a compile verdict for the two new declarations in this round.
 
 Label: **NEGATIVE**, under the assumptions below.
 
@@ -31,3 +31,24 @@ The OPEN items above are kept as originally written. Later stages settled them a
 
 - Closed by 593: bracket for n ≥ 3.
 - Nothing in this note stays OPEN.
+
+## Witness and NEGATIVE
+
+Witness: `power_not_equalise_witness`.
+Three households, `b = 1`, `lam = 1 / 2`, `r = 5`, leader `0`; the
+local value is `1 + mm (Fin 3) * lam = 2 < 5 * (1 - 1 / 2)`.
+Every headline hypothesis (`hb`, `hr`, `hl0`, `hl1`, `hn`, `hcond`)
+is checked, and `power_not_equalise` is applied by name: some positive
+start keeps household `0`'s share away from `1 / 3` forever.
+
+NEGATIVE: `power_not_equalise_hcond_drop_NEGATIVE`.
+The same model with `r = 3`, dropping the named hypothesis
+`hcond : 1 + mm H * lam < r * (1 - lam)`; `hb`, `hr`, `hl0`, `hl1`
+and `hn` are retained.
+On the two-household line every share equalises (stage 589), so no
+positive start keeps household `0` away from `1 / 3`.
+
+Limits: the witness is well above the local value and its failing
+start is supplied by the headline, not written in closed form; the
+NEGATIVE sits on the two-household line, far below the local value,
+so neither declaration locates the exact boundary inside the bracket.

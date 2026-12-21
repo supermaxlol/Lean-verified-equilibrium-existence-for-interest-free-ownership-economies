@@ -261,6 +261,44 @@ theorem power_bracket [Nonempty H] {b r : ℝ} (hb : 0 < b) (hr : 0 ≤ r) (hl0 
   ⟨fun h _ hpos i => ManyEqualisation.power_share_tendsto hb hr hl0 hl1 h hpos i,
     fun hn hc L => power_not_equalise hb hr hl0 hl1 hn L hc⟩
 
+/-! ## Concrete witness and NEGATIVE for `power_not_equalise`
+
+Three households, `b = 1`, `lam = 1 / 2`, leader `0`, so
+`mm (Fin 3) = 2` and the local value is `1 + 2 * (1 / 2) = 2`. The
+witness has `r = 5`, above it; the NEGATIVE has `r = 3`, on the
+two-household line. -/
+
+/-- Non-vacuity witness. Every hypothesis of `power_not_equalise` holds
+for the concrete model (`hb`, `hr`, `hl0`, `hl1`, `hn` and `hcond` are
+checked in the proof), and the headline is applied by name: some
+positive start keeps household `0`'s share away from `1 / 3` forever. -/
+theorem power_not_equalise_witness :
+    ∃ u : Fin 3 → ℝ, (∀ k, 0 < u k) ∧
+      ¬ Tendsto (fun t => x ((gstep (fun k => ((1 : ℝ) * k) ^ (5 : ℝ)) (1 / 2))^[t] u) 0)
+        atTop (𝓝 (1 / Fintype.card (Fin 3))) :=
+  power_not_equalise (H := Fin 3) (b := 1) (r := 5) (lam := 1 / 2)
+    one_pos (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num [Fintype.card_fin]) 0 (by norm_num [mm, Fintype.card_fin])
+
+/-- NEGATIVE. The same model with the named hypothesis
+`hcond : 1 + mm H * lam < r * (1 - lam)` dropped and `r = 3`; `hb`,
+`hr`, `hl0`, `hl1` and `hn` are retained. On the two-household line
+every share equalises (stage 589, `ManyEqualisation.power_share_tendsto`),
+so no positive start keeps household `0` away from `1 / 3`. -/
+theorem power_not_equalise_hcond_drop_NEGATIVE :
+    (0 : ℝ) < 1 ∧ (0 : ℝ) ≤ 3 ∧ (0 : ℝ) < 1 / 2 ∧ (1 / 2 : ℝ) < 1 ∧
+      1 < Fintype.card (Fin 3) ∧
+      ¬ 1 + mm (Fin 3) * (1 / 2) < (3 : ℝ) * (1 - 1 / 2) ∧
+      ¬ ∃ u : Fin 3 → ℝ, (∀ k, 0 < u k) ∧
+        ¬ Tendsto (fun t => x ((gstep (fun k => ((1 : ℝ) * k) ^ (3 : ℝ)) (1 / 2))^[t] u) 0)
+          atTop (𝓝 (1 / Fintype.card (Fin 3))) := by
+  refine ⟨one_pos, by norm_num, by norm_num, by norm_num,
+    by norm_num [Fintype.card_fin], by norm_num [mm, Fintype.card_fin],
+    fun ⟨u, hpos, hnot⟩ => hnot ?_⟩
+  exact ManyEqualisation.power_share_tendsto (H := Fin 3) (b := 1) (r := 3)
+    (lam := 1 / 2) one_pos (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) hpos 0
+
 end ManyTrap
 
 end
@@ -275,3 +313,5 @@ end
 #print axioms ManyTrap.not_equalise_of_trap
 #print axioms ManyTrap.power_not_equalise
 #print axioms ManyTrap.power_bracket
+#print axioms ManyTrap.power_not_equalise_witness
+#print axioms ManyTrap.power_not_equalise_hcond_drop_NEGATIVE
