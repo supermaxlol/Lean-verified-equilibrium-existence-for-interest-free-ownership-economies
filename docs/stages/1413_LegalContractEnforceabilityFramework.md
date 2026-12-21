@@ -82,18 +82,18 @@ time.
 
 ## NEGATIVE
 
-- `recognition_gap_NEGATIVE`: formal 1000, recognised 800 ⇒
-  gap 200, ratio 4/5; recognised 0 ⇒ gap 1000. Formal right ≠
-  recognised amount.
-- `collateral_and_priority_shortfall_NEGATIVE`: secured 600,
-  collateral 450 ⇒ surplus −150; assets 500, senior 200 ⇒
-  residual −300. Shortfalls not cured by formal claim.
-- `enforcement_costs_exceed_recovery_NEGATIVE`: collected 100,
-  total cost 130 ⇒ net −30, below settlement offer 90.
-  Winning/collecting ≠ net recovery.
-- `limitation_and_appeal_expired_NEGATIVE`: period 6, elapsed
-  7 ⇒ remaining −1; appeal 30, elapsed 45 ⇒ −15. Elapsed beyond
-  window closes stated route as arithmetic.
+- `recognition_gap_NEGATIVE`: same witness record, recognised
+  0 ⇒ full-recognition criterion fails, gap 1000, zero gap
+  leg fails.
+- `collateral_and_priority_shortfall_NEGATIVE`: same record,
+  collateral 450 vs secured 600 ⇒ cover hypothesis fails,
+  surplus −150, non-negative surplus leg fails.
+- `enforcement_costs_exceed_recovery_NEGATIVE`: same record,
+  collected 100 vs total cost 140 ⇒ cost criterion fails,
+  net −40, non-negative net leg fails.
+- `limitation_and_appeal_expired_NEGATIVE`: same record,
+  elapsed 7 vs period 6 ⇒ window hypothesis fails, remaining
+  −1, positive remaining leg fails.
 
 ## Witness (concrete)
 
@@ -157,8 +157,8 @@ order `[DecidableEq K]` (variable) then `[DecidableEq P]`
 `DisputeFinality` implicit `{adm upholds closed}`/`{s}`/`{i}`;
 `div_lt_one`/`mul_div_mul_left`/`div_mul_cancel₀` forms;
 tuple indices in joint/headline projections; import weight of
-`ContractFormation`/`DisputeFinality`. Audit: 1030 lines, 32
-declarations, 32 qualified `#print axioms` in declaration
+`ContractFormation`/`DisputeFinality`. Audit: 1108 lines, 33
+declarations, 33 qualified `#print axioms` in declaration
 order, fields one per line, clean token audit (no
 sorry/admit as words, no lambda, no tool mentions).
 
@@ -170,4 +170,6 @@ sorry/admit as words, no lambda, no tool mentions).
   record. Evaluating a definition at numbers does not
   count as this witness.
 - Label stays PARTIAL. OPEN gaps stay as stated above.
+- Changed: all four NEGATIVEs. Old arithmetic legs. New same record forms. One named criterion fails in each. The matching conclusion leg fails.
+- Not compiled in this round: no local compile verdict; CI is the verdict.
 Composition OPEN: `cited_legal_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.

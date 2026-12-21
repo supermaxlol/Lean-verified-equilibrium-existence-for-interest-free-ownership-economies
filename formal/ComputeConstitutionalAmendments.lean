@@ -738,12 +738,18 @@ theorem entrenchment_not_protection :
 name at weights `![2, 2, 3]`, giving its exhibited blocking leg.
 Stage label unchanged: PARTIAL. -/
 theorem entrenchment_binds_witness :
-    ComputeGovernanceCoalitions.Blocking ![2, 2, 3] (2 / 3) {2} ∧
+    ComputeGovernanceCoalitions.Blocking
+        (![2, 2, 3] : Fin 3 → ℝ) (2 / 3 : ℝ) ({2} : Finset (Fin 3)) ∧
       ∀ (c : Constitution) (a : Amendment),
         c.amendQuota = 2 / 3 → a.entrenched = true →
-        ¬ Amends ![2, 2, 3] c a ({2} : Finset (Fin 3))ᶜ :=
-  (entrenchment_binds (ι := Fin 3) (w := ![2, 2, 3])
-    (by intro i; fin_cases i; norm_num)).2.2.2
+        ¬ Amends (![2, 2, 3] : Fin 3 → ℝ) c a
+          ({2} : Finset (Fin 3))ᶜ :=
+  (entrenchment_binds (ι := Fin 3) (w := (![2, 2, 3] : Fin 3 → ℝ))
+    (by
+      intro i
+      fin_cases i <;>
+        norm_num [Matrix.cons_val_one, Matrix.cons_val_two,
+          Matrix.head_cons, Matrix.tail_cons])).2.2.2
 
 /-- Backfill NEGATIVE: `entrenchment_binds` with its named hypothesis
 `hw : ∀ i, 0 ≤ w i` dropped. At weights `![-10, 0]` (negative total)

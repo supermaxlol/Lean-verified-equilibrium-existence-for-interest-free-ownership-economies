@@ -140,7 +140,7 @@ tuple indices in headline; named-argument citations
 `SelfReproduction.leontief_solution` implicit A/c);
 import weight of `GovernanceWelfare` (pulls
 `CycleGovernance`); `noncomputable section` placement.
-Audit: 1005 lines, 37 declarations, 37 qualified
+Audit: 1029 lines, 38 declarations, 38 qualified
 `#print axioms`, fields one per line, clean token audit
 (no sorry/admit, no lambda, no tool mentions).
 
@@ -153,3 +153,10 @@ Audit: 1005 lines, 37 declarations, 37 qualified
   count as this witness.
 - Label stays PARTIAL. OPEN gaps stay as stated above.
 Composition OPEN: `cited_collective_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.
+
+Backfill check (2026-12-21): witness/NEGATIVE pair already present
+in formal — `headline_witness` applies the headline theorem by
+name at `witnessSystem`, with `free_rider_NEGATIVE`, `congestion_NEGATIVE`, `unfunded_maintenance_NEGATIVE`, `nonpivotal_contribution_NEGATIVE` (4 NEGATIVEs).
+No formal edit made in this round. Label PARTIAL aligns formal
+and note; not upgraded. Not compiled locally in this round;
+no compile claim — CI/lane verdict remains the check.

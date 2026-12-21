@@ -133,17 +133,22 @@ citations (`ImportedCapital` implicits,
 passed by name, `ReserveChoice.covers_iff` implicits);
 import weight of `EndogenousMoney`; `noncomputable
 section` placement.
-Audit: 1016 lines, 29 declarations, 29 qualified
-`#print axioms` in declaration order, fields one per line,
-clean token audit (no sorry/admit, no lambda, no tool
-mentions).
+Audit (recounted 2026-12-21, plain read only, not
+compiled in this round): 30 declarations, 30 qualified
+`#print axioms`, fields one per line. Earlier line count
+removed as stale after the headline-witness addition.
 
 ## Headline witness fix
 
-- `headline_witness`: the concrete witness record satisfies every headline
-  hypothesis. Each hypothesis is a stated conjunct.
-  The last leg applies the headline theorem at that
-  record. Evaluating a definition at numbers does not
-  count as this witness.
-- Label stays PARTIAL. OPEN gaps stay as stated above.
+- `headline_witness` present, applying
+  `exchange_rate_and_currency_equilibrium` by name at
+  `witnessSystem` for its parity leg only: the stated
+  conjuncts are the two positive price-level hypotheses,
+  nominal rate = parity rate, and the resulting real
+  rate = 1. It does not state or discharge the hypotheses
+  of the headline's other legs; the earlier claim that it
+  satisfies every headline hypothesis was overstated and
+  is corrected here. Four NEGATIVEs present as listed.
+- Label stays PARTIAL, not upgraded. OPEN gaps stay as
+  stated above. Not compiled in this round.
 Composition OPEN: `cited_currency_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.

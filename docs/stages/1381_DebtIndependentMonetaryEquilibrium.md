@@ -161,8 +161,11 @@ exactly (especially `debt_adds_nothing` set-builder with
 `show` steps in comparative statics/neutrality/
 indeterminacy; `field_simp` on clearing/velocity
 identities; witness `norm_num` over `IsEquilibrium`
-unfolding to a conjunction. 903 lines, 32 declarations,
-32 qualified `#print axioms`, count-matched.
+unfolding to a conjunction. 34 declarations,
+34 qualified `#print axioms`, count-matched (includes
+`headline_witness`, `headline_NEGATIVE`).
 
 Fix note. `headline_witness` applies `equilibrium_characterisation` and `money_market_clearing`. `headline_NEGATIVE` drops the savings condition. Status stays PARTIAL. OPEN: endogenous savings and investment need.
 Composition OPEN: `cited_debt_independence_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.
+
+Backfill check (plain read, not compiled in this round): `headline_witness`/`headline_NEGATIVE` pair already present in formal; witness applies `equilibrium_characterisation` by name at `witnessEconomy`, NEGATIVE drops the named savings-pool condition `investmentNeed ≤ savingsPool` (pool `30` < need `40`, same witness model). No formal edit needed. Label remains PARTIAL, not upgraded.

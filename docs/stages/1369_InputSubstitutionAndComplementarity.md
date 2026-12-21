@@ -120,3 +120,17 @@ form by `rfl`. Import weight: `CESGrossSubstitutesBoundary`
 pulls the integrated-economy chain.
 
 Fix note. `headline_witness` applies `cross_demand_response`, `cross_share_response` and the bottleneck cap at the two input system. `headline_NEGATIVE` drops the substitute regime. Status stays PARTIAL. OPEN: cost minimisation deriving CES demand.
+
+## Backfill audit (1365–1369 round)
+
+Witness + NEGATIVE pair already present in formal, so no Lean
+change: `headline_witness` applies `cross_demand_response` and
+`cross_share_response` by name at `boolSystem 2`, and
+`headline_NEGATIVE` drops the single named substitute-regime
+hypothesis `1 < sigmaSub` in the same `boolSystem` model (at
+`sigmaSub = 1 / 2` the conclusion reverses). No separate
+`Witness1369` module. Count checked against formal: 30
+declarations, 30 qualified `#print axioms` lines. Label
+remains PARTIAL (CES demand derivation from cost minimisation
+OPEN); not upgraded. Not compiled in this round — note-only
+alignment; CI is the verdict.

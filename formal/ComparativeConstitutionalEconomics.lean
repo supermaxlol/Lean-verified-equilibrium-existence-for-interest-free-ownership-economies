@@ -829,64 +829,87 @@ theorem comparative_constitutional_economics (s : ConstitutionSystem) :
 
 #print axioms ComparativeConstitutionalEconomics.comparative_constitutional_economics
 
-/-- **NEGATIVE: single holder decisive.** Top share `3 / 5` against decisive quota
-`1 / 2`: top margin `1 / 10`, and the top share is above one half. -/
+/-- **NEGATIVE: single holder decisive.** Same witness record with broad top
+share `3 / 5`: the top-share-below-decisive-quota criterion fails, the top
+share reduction is `0`, and the positive top share reduction leg fails. -/
 theorem single_holder_decisive_NEGATIVE :
-    ((3 / 5 : ℝ) - 1 / 2 = 1 / 10) ∧ ((1 / 2 : ℝ) < 3 / 5) ∧
-    (0 < (3 / 5 : ℝ) - 1 / 2) ∧ ((1 / 5 : ℝ) - 1 / 2 = -3 / 10) ∧
-    (∀ (top : ℝ), ∀ (quota : ℝ), quota < top → 0 < top - quota) := by
-  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, ?_⟩
-  intro top quota hquota
-  linarith
-
+    (¬ ({ witnessSystem with broadTopShare := 3 / 5 } :
+          ConstitutionSystem).broadTopShare <
+        ({ witnessSystem with broadTopShare := 3 / 5 } :
+          ConstitutionSystem).broadDecisiveQuota) ∧
+    (topShareReduction
+        { witnessSystem with broadTopShare := 3 / 5 } = 0) ∧
+    (¬ 0 < topShareReduction
+        { witnessSystem with broadTopShare := 3 / 5 }) := by
+  refine ⟨?_, ?_, ?_⟩ <;>
+    norm_num [topShareReduction, differenceOf, witnessSystem]
 #print axioms ComparativeConstitutionalEconomics.single_holder_decisive_NEGATIVE
 
-/-- **NEGATIVE: amendment quota one.** Quota `1` leaves blocking threshold `0`; quota
-`3 / 4` leaves `1 / 4`; quota `3 / 5` leaves `2 / 5`. -/
+/-- **NEGATIVE: amendment quota one.** Same witness record with concentrated
+amendment quota `1`: the concentrated-quota-below-broad-quota hypothesis
+fails, the concentrated blocking threshold is `0`, and the lower broad
+blocking threshold conclusion leg fails. -/
 theorem amendment_quota_one_NEGATIVE :
-    (blockingThresholdOf 1 = 0) ∧ (blockingThresholdOf (3 / 4) = 1 / 4) ∧
-    (blockingThresholdOf (3 / 5) = 2 / 5) ∧
-    (blockingThresholdOf (3 / 4) < blockingThresholdOf (3 / 5)) ∧
-    (∀ (quota : ℝ), 1 < quota → blockingThresholdOf quota < 0) := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩
-  · norm_num [blockingThresholdOf]
-  · norm_num [blockingThresholdOf]
-  · norm_num [blockingThresholdOf]
-  · norm_num [blockingThresholdOf]
-  · intro quota hquota
-    unfold blockingThresholdOf
-    linarith
-
+    (¬ ({ witnessSystem with concentratedAmendmentQuota := 1 } :
+          ConstitutionSystem).concentratedAmendmentQuota <
+        ({ witnessSystem with concentratedAmendmentQuota := 1 } :
+          ConstitutionSystem).broadAmendmentQuota) ∧
+    (blockingThresholdOf
+        ({ witnessSystem with concentratedAmendmentQuota := 1 } :
+          ConstitutionSystem).concentratedAmendmentQuota = 0) ∧
+    (¬ blockingThresholdOf
+        ({ witnessSystem with concentratedAmendmentQuota := 1 } :
+          ConstitutionSystem).broadAmendmentQuota <
+        blockingThresholdOf
+          ({ witnessSystem with concentratedAmendmentQuota := 1 } :
+            ConstitutionSystem).concentratedAmendmentQuota) := by
+  refine ⟨?_, ?_, ?_⟩ <;>
+    norm_num [blockingThresholdOf, witnessSystem]
 #print axioms ComparativeConstitutionalEconomics.amendment_quota_one_NEGATIVE
 
-/-- **NEGATIVE: floor weight extremes.** Floor weight `1` at payout `1000` leaves a
-pro-rata pool of `0`; floor weight `0` leaves a floor per holder of `0` at population
-`50`; floor weight `6 / 5` leaves a negative pool of `-200`. -/
+/-- **NEGATIVE: floor weight one.** Same witness record with concentrated
+floor weight `1`: the concentrated-weight-below-broad-weight hypothesis
+fails, the concentrated pro-rata pool is `0`, and the lower broad pro-rata
+pool conclusion leg fails. -/
 theorem floor_weight_one_NEGATIVE :
-    (prorataPoolOf 1 1000 = 0) ∧ (floorPerHolderOf 0 1000 50 = 0) ∧
-    (prorataPoolOf (6 / 5) 1000 = -200) ∧
-    (floorPerHolderOf 1 1000 50 = 20) ∧
-    (∀ (payout : ℝ), prorataPoolOf 1 payout = 0) := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩
-  · norm_num [prorataPoolOf]
-  · norm_num [floorPerHolderOf]
-  · norm_num [prorataPoolOf]
-  · norm_num [floorPerHolderOf]
-  · intro payout
-    unfold prorataPoolOf
-    ring
-
+    (¬ ({ witnessSystem with concentratedFloorWeight := 1 } :
+          ConstitutionSystem).concentratedFloorWeight <
+        ({ witnessSystem with concentratedFloorWeight := 1 } :
+          ConstitutionSystem).broadFloorWeight) ∧
+    (prorataPoolOf
+        ({ witnessSystem with concentratedFloorWeight := 1 } :
+          ConstitutionSystem).concentratedFloorWeight
+        ({ witnessSystem with concentratedFloorWeight := 1 } :
+          ConstitutionSystem).payout = 0) ∧
+    (¬ prorataPoolOf
+        ({ witnessSystem with concentratedFloorWeight := 1 } :
+          ConstitutionSystem).broadFloorWeight
+        ({ witnessSystem with concentratedFloorWeight := 1 } :
+          ConstitutionSystem).payout <
+        prorataPoolOf
+          ({ witnessSystem with concentratedFloorWeight := 1 } :
+            ConstitutionSystem).concentratedFloorWeight
+          ({ witnessSystem with concentratedFloorWeight := 1 } :
+            ConstitutionSystem).payout) := by
+  refine ⟨?_, ?_, ?_⟩ <;>
+    norm_num [prorataPoolOf, witnessSystem]
 #print axioms ComparativeConstitutionalEconomics.floor_weight_one_NEGATIVE
 
-/-- **NEGATIVE: output gain with broad income loss.** Output `1000` exceeds `950` by
-`50` while broad income at profit `300` falls from `180` to `60`, a gap of `-120`;
-neither side dominates on both criteria. -/
+/-- **NEGATIVE: output gain with broad income loss.** Same witness record
+with broad broad share `1 / 5`: the concentrated-broad-share-below-broad
+criterion fails, the broad share gap is `0`, and the positive broad share gap
+leg fails. -/
 theorem output_gain_broad_loss_NEGATIVE :
-    ((1000 : ℝ) - 950 = 50) ∧ ((1 / 5 : ℝ) * 300 = 60) ∧
-    ((3 / 5 : ℝ) * 300 = 180) ∧ ((60 : ℝ) - 180 = -120) ∧
-    (¬ ((950 : ℝ) ≤ 1000 ∧ (180 : ℝ) ≤ 60)) := by
-  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num⟩
-
+    (¬ ({ witnessSystem with broadBroadShare := 1 / 5 } :
+          ConstitutionSystem).concentratedBroadShare <
+        ({ witnessSystem with broadBroadShare := 1 / 5 } :
+          ConstitutionSystem).broadBroadShare) ∧
+    (broadShareGap
+        { witnessSystem with broadBroadShare := 1 / 5 } = 0) ∧
+    (¬ 0 < broadShareGap
+        { witnessSystem with broadBroadShare := 1 / 5 }) := by
+  refine ⟨?_, ?_, ?_⟩ <;>
+    norm_num [broadShareGap, differenceOf, witnessSystem]
 #print axioms ComparativeConstitutionalEconomics.output_gain_broad_loss_NEGATIVE
 
 /-- **Cited landed legs.** Neither mixed payout rule beating the other on both floor

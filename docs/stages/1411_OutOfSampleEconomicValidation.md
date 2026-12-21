@@ -83,15 +83,15 @@ record sets are disjoint or leak-free.
 
 ## NEGATIVE
 
-- `calibration_test_overlap_NEGATIVE`: calibration 120,
-  test 80, overlap 15 ⇒ unique 185 ≠ 200, overlap rate
-  3/37. Calibration records are not held out.
-- `benchmark_beats_model_NEGATIVE`: actual 1000, model
-  940, benchmark 990 ⇒ errors 60 vs 10, improvement −50.
-  Beating tolerance ≠ beating the benchmark.
-- `interval_miss_and_coverage_shortfall_NEGATIVE`:
-  actual 1100 is 50 above interval ending 1050; 40/80
-  hits ⇒ coverage 1/2 vs nominal 9/10, residual −2/5.
+- `calibration_test_overlap_NEGATIVE`: same headline record,
+  overlap 15 ⇒ zero-overlap hypothesis fails, unique 185,
+  split-adds-up leg fails.
+- `benchmark_beats_model_NEGATIVE`: same record, benchmark
+  prediction 990 ⇒ model-error criterion fails, improvement
+  −10, positive improvement leg fails.
+- `interval_miss_and_coverage_shortfall_NEGATIVE`: same
+  record, hits 40 ⇒ nominal-coverage hypothesis fails,
+  coverage 1/2, zero residual leg fails.
 - `in_sample_perfection_NEGATIVE`: in-sample MSE 0, out
   MSE 400 ⇒ degradation 400; ratio form has no positive
   in-sample denominator. Perfect calibration fit says
@@ -156,8 +156,8 @@ transcribed from 1409; `div_eq_zero_iff`/`div_lt_one`/
 `lt_abs`/`mul_div_mul_left` forms; `norm_num` on
 `|outputError|` witness conjunct and ratio NEGATIVEs;
 tuple indices in joint/headline projections; import
-weight of `EvidenceInterface`. Audit: 965 lines, 34
-declarations, 34 qualified `#print axioms` in declaration
+weight of `EvidenceInterface`. Audit: 1033 lines, 36
+declarations, 36 qualified `#print axioms` in declaration
 order, fields one per line, clean token audit (no
 sorry/admit, no lambda, no tool mentions).
 
@@ -171,4 +171,6 @@ sorry/admit, no lambda, no tool mentions).
 - Label stays PARTIAL. OPEN gaps stay as stated above.
 - Changed: `in_sample_perfection_NEGATIVE` old arithmetic legs with a zero denominator ratio. New same record form. In-sample error is zero. Degradation is `400`. Zero degradation fails.
 - Changed: headline witness record sets within tolerance count to `80`. It equals test count `80`.
+- Changed: overlap, benchmark and coverage NEGATIVEs. Old arithmetic legs. New same headline record forms. One named criterion fails in each. The matching conclusion leg fails.
+- Not compiled in this round: no local compile verdict; CI is the verdict.
 Composition OPEN: `cited_validation_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.

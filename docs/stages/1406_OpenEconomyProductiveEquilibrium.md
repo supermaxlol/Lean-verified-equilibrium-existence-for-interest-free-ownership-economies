@@ -145,7 +145,7 @@ implicits, `EndogenousMoney.price_return`/`cons_id`
 explicit binders, `FinancingClaims.par_trilemma` implicit
 ι); import weight of `FinancingClaims`; `noncomputable
 section` placement.
-Audit: 958 lines, 32 declarations, 32 qualified
+Audit: 1001 lines, 33 declarations, 33 qualified
 `#print axioms` in declaration order, fields one per line,
 clean token audit (no sorry/admit, no lambda, no tool
 mentions).
@@ -159,3 +159,20 @@ mentions).
   count as this witness.
 - Label stays PARTIAL. OPEN gaps stay as stated above.
 Composition OPEN: `cited_open_economy_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.
+
+## Backfill check (witness/NEGATIVE pair)
+
+- Pair already present, no formal edit this round: `witness_concrete`
+  plus `headline_witness`, which states all seven hypotheses of the
+  headline's first leg (both goods gaps zero, mirrored exports/imports,
+  both price levels positive, nominal rate at parity) as conjuncts at
+  `witnessSystem` and applies `open_economy_productive_equilibrium`
+  by name for the last leg. Four NEGATIVEs present:
+  `both_surplus_NEGATIVE`, `goods_gap_NEGATIVE`,
+  `reserve_sum_NEGATIVE`, `entitlement_beyond_profit_NEGATIVE`.
+- Label stays PARTIAL, not upgraded. Supplied two-economy numbers are
+  concrete arithmetic, not an observed open-economy equilibrium.
+- Audit count corrected above to the current formal file
+  (1001 lines, 33 declarations, 33 qualified `#print axioms`).
+- Not compiled in this round: no local compile was run; compile/CI
+  verdict remains with the integration build and axiom harvest.

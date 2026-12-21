@@ -75,9 +75,11 @@ The supplied record `currentEvidence` is a historical snapshot of the v2.34 cand
   30, tag and citation version "v2.31" as an illustration of
   the criteria, DOI decision recorded, notes present, scope
   stated, no complete economy claimed, counts zero, manifest
-  current), alongside the current record failing, its missing
-  count of seven strictly reduced by completing 1331, and both
-  exemplars. The predicate is neither vacuous nor automatic.
+  current), alongside the snapshot record failing on the DOI
+  leg, its missing count of zero (1331 already covered in the
+  snapshot, so completing it again leaves the count at zero),
+  and both exemplars. The predicate is neither vacuous nor
+  automatic.
 
 ## Built on
 
@@ -171,7 +173,7 @@ reducing the projections; `Bool.noConfusion` closing the flag
 NEGATIVEs after rewriting. Hygiene: no `sorry`/`admit` as proof
 terms, no variable named with the lambda glyph, structure
 fields each on their own line with their own type, qualified
-`#print axioms` for every declaration (51 declarations, 51
+`#print axioms` for every declaration (55 declarations, 55
 prints).
 
 ## Priority 1 and 3 audit
@@ -194,3 +196,18 @@ proof at their numbers. The exemplars do not feed the release
 predicate and the predicate does not certify the exemplars.
 Joining milestone coverage in the record to the actual
 milestone theorems is OPEN. Label remains PARTIAL.
+
+## Backfill audit (1365–1369 round)
+
+Witness + NEGATIVE pair already present in formal, so no Lean
+change: `release_synthesis_witness` applies `release_synthesis`
+by name at `witnessEvidence`/`witness_release_ready` (with
+`release_witness` and the composed headline
+`release_synthesis_composed` beside it), and
+`version_held_not_release_NEGATIVE` drops the single named
+`version_advances` leg in the same witness record. No separate
+`Witness1366` module. Count corrected against formal: 55
+declarations, 55 qualified `#print axioms` lines (note
+previously said 51). Label remains PARTIAL; not upgraded, no
+release performed or claimed. Not compiled in this round —
+note-only alignment; CI is the verdict.

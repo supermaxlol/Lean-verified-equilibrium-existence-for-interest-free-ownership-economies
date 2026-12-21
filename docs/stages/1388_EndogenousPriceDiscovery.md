@@ -128,9 +128,27 @@ names; structure-update projections in comparative
 statics; `priceIter` recursion unfolding in witness
 `norm_num`; cited restatement matching source exactly
 (`entry_lowers_price` implicit M).
-Audit: 1023 lines, 37 declarations, 37 qualified
+Audit: 1069 lines, 39 declarations, 39 qualified
 `#print axioms`, fields one per line, clean token audit
 (no sorry/admit, no lambda, no tool mentions).
 
 Fix note. `headline_witness` applies `endogenous_price_discovery` at the witness market. `headline_NEGATIVE` drops adjustment stability. Status stays PARTIAL. OPEN: strategic quote formation.
 Composition OPEN: `cited_price_discovery_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.
+
+## Backfill audit (1385–1389 round)
+
+Witness + NEGATIVE pair already present in formal, so no Lean
+change and no separate `Witness1388` module: `headline_witness`
+applies `endogenous_price_discovery` by name at `witnessMarket`
+(price 10), and `headline_NEGATIVE` drops the single named
+hypothesis `hk1 : m.adjustmentSpeed * (m.demandSlope +
+m.supplySlope) < 1` on the same model
+(`{ witnessMarket with adjustmentSpeed := 1 }`), where one
+revision no longer moves the price closer to clearing.
+`witness_concrete` has 30 conjuncts. Count checked against
+formal: 1069 lines, 39 declarations, 39 qualified
+`#print axioms` lines, names matching in order (stale audit
+count 1023/37/37 corrected above). Label remains PARTIAL in
+formal and note (strategic quote formation and the cited-legs
+composition OPEN, as above); not upgraded. Not compiled in
+this round — note-only alignment; CI is the verdict.

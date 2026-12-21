@@ -985,6 +985,16 @@ theorem headline_witness :
   · exact (systemic_crisis_and_contagion witnessSystem (by norm_num [witnessSystem]) (by norm_num [witnessSystem]) (by norm_num [witnessSystem]) (by norm_num [witnessSystem]) (by norm_num [witnessSystem])).2.1 (by norm_num [distress1, shortfall, witnessSystem]) (by norm_num [distress2, shortfall, transmitted12, distress1, witnessSystem])
 #print axioms SystemicCrisisAndContagion.headline_witness
 
+/-- **NEGATIVE.** Drop `hb1` (`0 ≤ buffer1`). With a negative
+first buffer in the same witness system, node one is
+distressed even at zero initial loss, so containment at
+zero loss fails. -/
+theorem headline_NEGATIVE :
+    ¬ distress1 { witnessSystem with buffer1 := -10 } 0 = 0 := by
+  norm_num [distress1, shortfall, witnessSystem]
+
+#print axioms SystemicCrisisAndContagion.headline_NEGATIVE
+
 end
 
 end SystemicCrisisAndContagion

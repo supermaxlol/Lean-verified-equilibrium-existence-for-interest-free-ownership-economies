@@ -143,7 +143,7 @@ unfolding witness structure projections and min/max;
 named-argument citations (`DebtCascade.pO/pD` implicit
 binders) matching sources exactly; import weight of
 `SupplyChainRisk`.
-Audit: 949 lines, 32 declarations, 32 qualified
+Audit: 1000 lines, 34 declarations, 34 qualified
 `#print axioms`, fields one per line, clean token
 audit (no sorry/admit, no lambda, no tool mentions).
 
@@ -156,3 +156,13 @@ audit (no sorry/admit, no lambda, no tool mentions).
   count as this witness.
 - Label stays PARTIAL. OPEN gaps stay as stated above.
 Composition OPEN: `cited_contagion_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.
+
+Backfill (1390–1394 round): `headline_witness` already
+present (applies `systemic_crisis_and_contagion` by
+name); `headline_NEGATIVE` added — drops `hb1`
+(`0 ≤ buffer1`) in the same witness system with
+`buffer1 := -10`, where node one is distressed even
+at zero initial loss. Qualified `#print axioms`
+added. Label remains PARTIAL, not upgraded. Audit
+count corrected above. Not compiled in this round;
+no compile claim.

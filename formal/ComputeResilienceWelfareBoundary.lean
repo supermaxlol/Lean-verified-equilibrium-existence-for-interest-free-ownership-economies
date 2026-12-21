@@ -675,14 +675,18 @@ reserve raised from `3` to `4` at unchanged premium `0`: past full
 cover, expected consumption strictly falls and insolvent mass is
 already `0` at both reserves. -/
 theorem resilience_frontier_witness :
-    (frontier (fun _ => (1 : ℝ)) (fun _ => (10 : ℝ))
-        (fun _ => (3 : ℝ)) (1 / 4) ⟨4, 0, 0, 0⟩).1
-      < (frontier (fun _ => (1 : ℝ)) (fun _ => (10 : ℝ))
-        (fun _ => (3 : ℝ)) (1 / 4) ⟨3, 0, 0, 0⟩).1 ∧
-    (frontier (fun _ => (1 : ℝ)) (fun _ => (10 : ℝ))
-        (fun _ => (3 : ℝ)) (1 / 4) ⟨3, 0, 0, 0⟩).2.1 = 0 ∧
-    (frontier (fun _ => (1 : ℝ)) (fun _ => (10 : ℝ))
-        (fun _ => (3 : ℝ)) (1 / 4) ⟨4, 0, 0, 0⟩).2.1 = 0 :=
+    (frontier (S := Unit) (fun _ : Unit => (1 : ℝ))
+        (fun _ : Unit => (10 : ℝ))
+        (fun _ : Unit => (3 : ℝ)) (1 / 4) ⟨4, 0, 0, 0⟩).1
+      < (frontier (S := Unit) (fun _ : Unit => (1 : ℝ))
+        (fun _ : Unit => (10 : ℝ))
+        (fun _ : Unit => (3 : ℝ)) (1 / 4) ⟨3, 0, 0, 0⟩).1 ∧
+    (frontier (S := Unit) (fun _ : Unit => (1 : ℝ))
+        (fun _ : Unit => (10 : ℝ))
+        (fun _ : Unit => (3 : ℝ)) (1 / 4) ⟨3, 0, 0, 0⟩).2.1 = 0 ∧
+    (frontier (S := Unit) (fun _ : Unit => (1 : ℝ))
+        (fun _ : Unit => (10 : ℝ))
+        (fun _ : Unit => (3 : ℝ)) (1 / 4) ⟨4, 0, 0, 0⟩).2.1 = 0 :=
   (resilience_frontier (S := Unit) (κ := (1 / 4 : ℝ)) (fun _ => (1 : ℝ))
     (fun _ => (10 : ℝ)) (fun _ => (3 : ℝ))
     (fun _ => by norm_num) (by simp) (by norm_num)

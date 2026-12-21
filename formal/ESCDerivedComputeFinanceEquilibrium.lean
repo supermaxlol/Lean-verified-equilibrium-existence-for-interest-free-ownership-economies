@@ -1065,7 +1065,7 @@ theorem boundaries_wave8 :
 /-- Concrete equilibrium bundle for the strict witness/NEGATIVE
 pair: institutional cost `2 + 1 + 1 + 2 = 6`, and uses
 `8 + 5 + 5 + 6` exhaust receipts plus proceeds `20 + 4`. -/
-def witnessEsc : EscFinanceEquilibrium where
+noncomputable def witnessEsc : EscFinanceEquilibrium where
   quality := 1 / 2
   auditBudget := 1
   subscriptions := 10
@@ -1081,7 +1081,7 @@ def witnessEsc : EscFinanceEquilibrium where
 
 /-- Same bundle with distribution raised to `6`, dropping the named
 hypothesis `he` (`IsEscEquilibrium e`). -/
-def witnessEscBad : EscFinanceEquilibrium where
+noncomputable def witnessEscBad : EscFinanceEquilibrium where
   quality := 1 / 2
   auditBudget := 1
   subscriptions := 10
@@ -1114,7 +1114,7 @@ theorem headline_witness :
       by norm_num [witnessEsc], ?_, by norm_num [witnessEsc],
       by norm_num [witnessEsc]⟩
     norm_num [witnessEsc, institutionalCost]
-  have h := equilibrium_accounting witnessEsc he
+  have h := equilibrium_accounting.{0, 0, 0, 0} witnessEsc he
   exact ⟨he, h.1, h.2.1, h.2.2.2.1⟩
 
 /-- **Strict NEGATIVE.** Same bundle as `headline_witness` except
@@ -1130,7 +1130,7 @@ theorem he_drop_NEGATIVE :
         = witnessEscBad.receipts + witnessEscBad.proceeds) ∧
       witnessEscBad.distribution = 6 := by
   refine ⟨fun he => ?_, ?_, rfl⟩
-  · have h := (equilibrium_accounting witnessEscBad he).1
+  · have h := (equilibrium_accounting.{0, 0, 0, 0} witnessEscBad he).1
     norm_num [witnessEscBad, institutionalCost] at h
   · norm_num [witnessEscBad, institutionalCost]
 

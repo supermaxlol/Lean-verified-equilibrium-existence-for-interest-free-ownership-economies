@@ -141,8 +141,8 @@ separations, comparative statics); `positivity` for
 `0 < 1 * turnoverRate`; cited-bundle restatements matching
 sources exactly (especially `distribution_total` instance/
 sum form and named-argument filling); witness `norm_num`
-over the equilibrium disjunctions. 35 declarations, 35
+over the equilibrium disjunctions. 37 declarations, 37
 qualified `#print axioms`, count-matched.
 
 Fix note. `headline_witness` applies `settlement_equilibrium_bundle` at the witness economy. `headline_NEGATIVE` drops the acceptance benefit hypothesis. Status stays PARTIAL. OPEN: acceptance benefit from network formation.
-Composition OPEN: `cited_settlement_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.
+Composition OPEN: `cited_settlement_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL. Count check (this backfill round, not compiled locally): 37 declarations, 37 qualified `#print axioms`, count-matched; `headline_witness` applies `settlement_equilibrium_bundle` by name and `headline_NEGATIVE` is the same witness model with `acceptanceBenefit := 1 / 20`, dropping the acceptance-benefit hypothesis.

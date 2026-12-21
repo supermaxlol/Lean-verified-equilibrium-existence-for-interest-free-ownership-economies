@@ -147,9 +147,9 @@ and structure-update `show` steps (comparative statics,
 adoption, asymmetry); cited-bundle restatements matching
 sources exactly (especially `precautionary` with qualified
 `sstar`/`sure`/`Hyp`, and `balances_anti`/`IsEq`); witness
-`norm_num` over structure updates. File is ~1,060 lines,
+`norm_num` over structure updates. File is 1,123 lines,
 slightly over the ~700–1,000 target, mostly statement
 width; no content padding.
 
 Fix note. New `liquidity_headline` joins need, optimal balance and demand gap legs. `headline_witness` applies it. `headline_NEGATIVE` drops positive opportunity cost. Status stays PARTIAL. OPEN: endogenous shock exposure and lag.
-Composition OPEN: `cited_liquidity_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.
+Composition OPEN: `cited_liquidity_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL. Count check (this backfill round, not compiled locally): 39 declarations, 39 qualified `#print axioms`, count-matched; `headline_witness` applies `liquidity_headline` by name and `headline_NEGATIVE` is the same witness model with `opportunityCost := -2`, dropping `0 < opportunityCost`.
