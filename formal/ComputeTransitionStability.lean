@@ -367,8 +367,7 @@ theorem goods_log_gap_NEGATIVE_dropping_hK0 :
           - Real.log (EndogenousStationaryGE.Ks 2 (1 / 2) (1 / 2)))) := by
   intro h
   have hKp : JointHouseholdSaving.Kp 2 (1 / 2) (1 / 2) 0 1 = 0 := by
-    simp [JointHouseholdSaving.Kp, FactorPrices.output,
-      Real.zero_rpow (show (1 / 2 : ℝ) ≠ 0 by norm_num)]
+    simp [JointHouseholdSaving.Kp, FactorPrices.output]
   have hKs : EndogenousStationaryGE.Ks 2 (1 / 2) (1 / 2) = 1 / 4 := by
     unfold EndogenousStationaryGE.Ks
     rw [show (1 : ℝ) / (1 - 1 / 2) = 2 by norm_num, Real.rpow_two]

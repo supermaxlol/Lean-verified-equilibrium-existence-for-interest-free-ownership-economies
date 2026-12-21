@@ -170,3 +170,20 @@ Mathlib alone); possible unused-import lint if any import resolves
 only transitively (all 15 imports are used by qualified name).
 Proofs are otherwise direct citations and elementary arithmetic;
 no statement gaps known.
+
+## Backfill witness/NEGATIVE (not compiled)
+
+Check-first found NEGATIVEs but no concrete witness applying a
+headline by name, so one pair was added, additions only:
+`governanceBR_finite_closed_witness` applies
+`governanceBR_finite_closed` at one holder of weight `1`,
+constitution/access quotas `1 / 2` and empty menus (finite,
+nonempty-iff-decisive-menu-item, discrete-closed);
+`governanceBR_negative_weight_NEGATIVE` is the same one-holder
+model dropping the named hypothesis `hw : ∀ i, 0 ≤ w i`
+(weight `-1`, quota `1 / 2`: `∅` decisive, `Finset.univ` not,
+so decisive monotonicity fails). Corrected count: 13
+declarations (5 definitions/abbreviations, 8 theorems), 13
+`#print axioms` lines. Status unchanged; no label upgrade.
+These additions were not compiled in this round; the CI
+verdict is still owed.

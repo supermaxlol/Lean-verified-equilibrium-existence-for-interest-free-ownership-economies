@@ -139,3 +139,15 @@ Witnesses added. `crossing_price_unique_witness` applies the crossing lemma at c
 ## Stricter audit fix
 
 `consistency_domain_hs0_necessary` drops `hs0`. Validity holds. Goods capital is minus one. Zeroing compute capital stays infeasible. Status remains PARTIAL.
+
+## Backfill check
+
+Pair already present, checked by reading: witnesses
+`crossing_price_unique_witness` and
+`attainability_characterised_witness` apply their headlines by
+name, and `consistency_domain_hs0_necessary` is the same-model
+NEGATIVE dropping the named hypothesis `hs0`. No formal change
+in this round. Corrected count: thirteen declarations (one
+definition, twelve theorems), unchanged. Status remains
+PARTIAL; no label upgrade. Not compiled in this round; CI is
+the verdict.

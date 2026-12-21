@@ -131,3 +131,7 @@ Witness added. `cumulative_solvency_witness` applies the solvency headline at ze
 ## Stricter audit fix
 
 `solvency_hdraw_necessary` drops `hdraw`. Every other solvency hypothesis holds. Successor reserve is minus five. Status remains PARTIAL.
+
+## Backfill check
+
+Pair already present: `cumulative_solvency_witness` applies the headline by name and `solvency_hdraw_necessary` drops only `hdraw`. No formal change in this round. Corrected count: 25 axiom-printed declarations (13 theorems). Not compiled in this round; CI is the verdict. Status remains PARTIAL.

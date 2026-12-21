@@ -244,10 +244,14 @@ theorem crra_loop_vote_witness :
   intro i r hr
   have h := hvote i r hr
   have hupd : ∀ (d : DecidableEq Unit) (f : Unit → ℝ) (a : Unit) (s : ℝ),
-      @Function.update Unit ℝ d f a s = Function.update f a s := by
+      @Function.update Unit (fun _ : Unit => ℝ) d f a s
+        = Function.update f a s := by
     intro d f a s
     funext b
-    by_cases hb : b = a <;> simp [Function.update, hb]
+    by_cases hb : b = a
+    · subst hb
+      simp only [Function.update_self]
+    · simp only [Function.update_of_ne hb]
   rw [hupd] at h
   exact h
 

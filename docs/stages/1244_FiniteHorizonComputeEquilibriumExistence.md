@@ -157,3 +157,21 @@ statement gaps known beyond the named hypotheses.
 ## Batch F hollow audit
 
 NEGATIVE-superseded. VACUOUS headline. Consistency hypothesis is unsatisfiable by Stage 1247. Existence is OPEN. Per-date clearing remains conditional on supplied attainability and boundary signs.
+
+## Backfill witness/NEGATIVE (not compiled)
+
+Check-first found NEGATIVEs but no concrete witness applying a
+headline by name, so one pair was added, additions only, with
+existence still OPEN and the vacuous headline not upgraded:
+`existence_scope_witness` applies `existence_scope` at the
+Stage 1237 witness parameters, price box `Set.Icc (1 / 2) 2`,
+horizon `0` and the trivial terminal condition (its
+rule-choice/midpoint-decisiveness leg);
+`clearingSelection_full_taste_NEGATIVE` is the same model
+dropping the named hypothesis `hθ1 : par.θ < 1` of
+`per_date_clearing_exists` (`θ = 1`: no context, state and
+boxed price form a clearing selection). Corrected count: 11
+declarations (2 structures, 9 theorems), 11 `#print axioms`
+lines. Status remains NEGATIVE-superseded / VACUOUS headline /
+existence OPEN. These additions were not compiled in this
+round; the CI verdict is still owed.

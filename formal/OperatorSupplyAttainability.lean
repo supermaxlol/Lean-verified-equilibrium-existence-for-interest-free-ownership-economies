@@ -652,4 +652,64 @@ theorem heterogeneous_interval_exact_witness :
 
 #print axioms OperatorSupplyAttainability.heterogeneous_interval_exact_witness
 
+/-- **NEGATIVE: `hcap` cannot be dropped.** Same one-operator
+model as the witness, with capacity `-1` in place of `2` and
+price `2` above unit cost `1`. Demand `-1` lies in the supply
+interval, but no supply best response exists, since every
+coordinate must lie between `0` and `-1`. The interval
+characterisation therefore fails without `hcap`. -/
+theorem heterogeneous_interval_hcap_necessary :
+    (¬ ∀ _j : Fin 1, (0 : ℝ) ≤ (-1 : ℝ)) ∧
+      (-1 : ℝ) ∈ supplyInterval (J := Fin 1)
+        (fun j : Fin 1 => HeterogeneousComputeOperators.unitCostOp
+          (fun _ : Fin 1 => (1 : ℝ))
+          (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) j)
+        (fun _ : Fin 1 => (-1 : ℝ)) 2 ∧
+      ¬ ∃ x : Fin 1 → ℝ,
+        x ∈ OperatorBestResponseCorrespondence.supplyBR
+          (J := Fin 1) (ι := Fin 1)
+          (fun _ : Fin 1 => (1 : ℝ))
+          (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+          (fun _ : Fin 1 => (-1 : ℝ)) 2 ∧
+        (∑ j : Fin 1, x j) = -1 := by
+  have hcost : ∀ j : Fin 1,
+      HeterogeneousComputeOperators.unitCostOp
+        (fun _ : Fin 1 => (1 : ℝ))
+        (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) j = 1 := by
+    intro j
+    norm_num [HeterogeneousComputeOperators.unitCostOp,
+      JointComputeFactorChoice.unitCost, Fin.sum_univ_one]
+  refine ⟨by norm_num, ?_, ?_⟩
+  · have hlow : (∑ j ∈ Finset.univ.filter
+        (fun j : Fin 1 =>
+          HeterogeneousComputeOperators.unitCostOp
+            (fun _ : Fin 1 => (1 : ℝ))
+            (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) j < 2),
+        (fun _ : Fin 1 => (-1 : ℝ)) j) = -1 := by
+      rw [Finset.filter_true_of_mem
+        (fun j _ => by rw [hcost j]; norm_num)]
+      norm_num [Fin.sum_univ_one]
+    have hhigh : (∑ j ∈ Finset.univ.filter
+        (fun j : Fin 1 =>
+          HeterogeneousComputeOperators.unitCostOp
+            (fun _ : Fin 1 => (1 : ℝ))
+            (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ)) j ≤ 2),
+        (fun _ : Fin 1 => (-1 : ℝ)) j) = -1 := by
+      rw [Finset.filter_true_of_mem
+        (fun j _ => by rw [hcost j]; norm_num)]
+      norm_num [Fin.sum_univ_one]
+    unfold supplyInterval
+    rw [hlow, hhigh]
+    norm_num
+  · rintro ⟨x, hx, -⟩
+    have hb : (0 : ℝ) ≤ x 0 ∧ x 0 ≤ -1 :=
+      ((OperatorBestResponseCorrespondence.supplyBR_characterisation
+        (J := Fin 1) (ι := Fin 1)
+        (fun _ : Fin 1 => (1 : ℝ))
+        (fun (_ : Fin 1) (_ : Fin 1) => (1 : ℝ))
+        (fun _ : Fin 1 => (-1 : ℝ)) 2 x).mp hx).1 0
+    linarith
+
+#print axioms OperatorSupplyAttainability.heterogeneous_interval_hcap_necessary
+
 end OperatorSupplyAttainability

@@ -104,3 +104,17 @@ stages. No claim about a real economy.
 ## Priority 1 and 3 fix
 
 Witness added. `distribution_meets_spending_witness` applies the headline in the shared one-type economy. Labour is one quarter. Expenditure is three plus distribution. The target is four. Status remains PARTIAL.
+
+## Backfill NEGATIVE
+
+NEGATIVE added. The witness was already present:
+`distribution_meets_spending_witness` applies the headline by
+name in the shared one-type economy.
+`distribution_meets_spending_hRg_necessary_NEGATIVE` drops the
+single named hypothesis `hRg : 0 < Rg` in the same economy: at
+`Rg = -1` desired saving equals income, expenditure is zero at
+every non-negative distribution, and the uniqueness leg of
+`distribution_meets_spending` fails at distributions `0` and
+`1`. Corrected count: sixteen declarations (six definitions,
+ten theorems). Status remains PARTIAL; no label upgrade. Not
+compiled in this round; CI is the verdict.

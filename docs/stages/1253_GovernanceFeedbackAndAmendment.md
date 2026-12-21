@@ -81,3 +81,7 @@ Witness added. `median_policy_equilibrium_witness` applies the median headline t
 ## Stricter audit fix
 
 `menu_successor_hc_necessary` drops `hc`. Access membership and menu ranges hold. The successor stays outside the menu. Governance ranges fail there. Status remains PARTIAL.
+
+## Backfill check
+
+Pair already present: `median_policy_equilibrium_witness` applies the headline by name and `menu_successor_hc_necessary` drops only `hc`. No formal change in this round. Corrected count: 16 axiom-printed declarations (11 theorems). Not compiled in this round; CI is the verdict. Status remains PARTIAL.

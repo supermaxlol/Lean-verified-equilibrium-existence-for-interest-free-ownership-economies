@@ -131,3 +131,7 @@ about a real economy.
 ## Priority 1 and 3 fix
 
 Witness added. `heterogeneous_interval_exact_witness` applies the interval headline at one operator type. Unit cost and capacity two are concrete. Demand one is attainable. Status remains PARTIAL.
+
+## Stricter audit fix
+
+`heterogeneous_interval_exact_witness` already applied the headline by name. `heterogeneous_interval_hcap_necessary` drops only `hcap`: capacity is minus one, price two, demand minus one lies in the interval, and no supply best response exists. Corrected count: 12 axiom-printed declarations (8 theorems). Not compiled in this round; CI is the verdict. Status remains PARTIAL.

@@ -1192,6 +1192,132 @@ theorem boundary_price_not_clearing
 
 #print axioms ComputeMarketClearingMap.boundary_price_not_clearing
 
+
+/-- **Concrete witness for `excessDemand_nonempty_convex_closed`.**
+Stage 1237 witness parameters and state, truncation with price
+box `Set.Icc (1 / 2) 2`, unit labour/expenditure/capacities and
+zero goods investment, saving and retained cash: at price `1`
+the headline gives a nonempty, convex excess-demand value. -/
+theorem excessDemand_nonempty_convex_witness :
+    (excessDemand DynamicComputeEquilibriumState.witnessParamsFin1
+        ({
+            cap := fun _ : Fin 1 => (1 : ℝ)
+            cost := fun _ : Fin 1 => (1 : ℝ)
+            req := fun _ : Fin 1 => fun _ : Fin 1 => (1 : ℝ)
+            inputPrice := fun _ : Fin 1 => (1 : ℝ)
+            inputs := fun _ : Fin 1 => (1 : ℝ)
+            labour := (1 : ℝ)
+            expenditure := (1 : ℝ)
+            invGoods := (0 : ℝ)
+            Rg := (1 : ℝ)
+            Rc := (1 : ℝ)
+            funds := (1 : ℝ)
+            savings := (0 : ℝ)
+            retained := (0 : ℝ) } :
+            ClearingContext (Fin 1) (Fin 1))
+        DynamicComputeEquilibriumState.witnessStateFin1 1).Nonempty ∧
+      Convex ℝ
+        (excessDemand
+          DynamicComputeEquilibriumState.witnessParamsFin1
+          ({
+            cap := fun _ : Fin 1 => (1 : ℝ)
+            cost := fun _ : Fin 1 => (1 : ℝ)
+            req := fun _ : Fin 1 => fun _ : Fin 1 => (1 : ℝ)
+            inputPrice := fun _ : Fin 1 => (1 : ℝ)
+            inputs := fun _ : Fin 1 => (1 : ℝ)
+            labour := (1 : ℝ)
+            expenditure := (1 : ℝ)
+            invGoods := (0 : ℝ)
+            Rg := (1 : ℝ)
+            Rc := (1 : ℝ)
+            funds := (1 : ℝ)
+            savings := (0 : ℝ)
+            retained := (0 : ℝ) } :
+            ClearingContext (Fin 1) (Fin 1))
+          DynamicComputeEquilibriumState.witnessStateFin1 1) := by
+  have h := excessDemand_nonempty_convex_closed
+    DynamicComputeEquilibriumState.witnessParamsFin1
+    ({
+            Kmax := (8 : ℝ)
+            Kcmax := (4 : ℝ)
+            pmin := (1 / 2 : ℝ)
+            pmax := (2 : ℝ) } :
+            ComputeFeasibleStateInvariant.Truncation)
+    ({
+            cap := fun _ : Fin 1 => (1 : ℝ)
+            cost := fun _ : Fin 1 => (1 : ℝ)
+            req := fun _ : Fin 1 => fun _ : Fin 1 => (1 : ℝ)
+            inputPrice := fun _ : Fin 1 => (1 : ℝ)
+            inputs := fun _ : Fin 1 => (1 : ℝ)
+            labour := (1 : ℝ)
+            expenditure := (1 : ℝ)
+            invGoods := (0 : ℝ)
+            Rg := (1 : ℝ)
+            Rc := (1 : ℝ)
+            funds := (1 : ℝ)
+            savings := (0 : ℝ)
+            retained := (0 : ℝ) } :
+            ClearingContext (Fin 1) (Fin 1))
+    DynamicComputeEquilibriumState.witnessStateFin1
+    (by norm_num [DynamicComputeEquilibriumState.witnessParamsFin1])
+    (by norm_num [DynamicComputeEquilibriumState.witnessParamsFin1])
+    (by norm_num [DynamicComputeEquilibriumState.witnessParamsFin1])
+    (by norm_num [DynamicComputeEquilibriumState.witnessParamsFin1])
+    (by norm_num [DynamicComputeEquilibriumState.witnessStateFin1])
+    (show (0 : ℝ) < 1 by norm_num)
+    (by norm_num [DynamicComputeEquilibriumState.witnessParamsFin1])
+    (by norm_num [DynamicComputeEquilibriumState.witnessParamsFin1])
+    (show (0 : ℝ) < 1 / 2 by norm_num)
+    (show (0 : ℝ) < 1 by norm_num)
+    (fun _ => show (0 : ℝ) ≤ 1 by norm_num)
+    (show (0 : ℝ) ≤ 1 by norm_num)
+  have hpbox : (1 : ℝ) ∈ ComputeFeasibleStateInvariant.PriceBox
+      ({
+            Kmax := (8 : ℝ)
+            Kcmax := (4 : ℝ)
+            pmin := (1 / 2 : ℝ)
+            pmax := (2 : ℝ) } :
+            ComputeFeasibleStateInvariant.Truncation) :=
+    show (1 : ℝ) ∈ Set.Icc (1 / 2 : ℝ) 2 from
+      ⟨by norm_num, by norm_num⟩
+  exact ⟨h.1 1 hpbox, h.2.1 1 hpbox⟩
+
+#print axioms ComputeMarketClearingMap.excessDemand_nonempty_convex_witness
+
+/-- **NEGATIVE (same model, dropping `hθ1 : par.θ < 1`).** With
+taste raised to `1` and every other witness parameter, context
+and state unchanged, excess demand at price `1` is empty: the
+household best-response component is empty at full taste, so
+the headline's nonemptiness fails. -/
+theorem excessDemand_full_taste_NEGATIVE :
+    ¬ (excessDemand
+        { DynamicComputeEquilibriumState.witnessParamsFin1 with
+          θ := (1 : ℝ) }
+        ({
+            cap := fun _ : Fin 1 => (1 : ℝ)
+            cost := fun _ : Fin 1 => (1 : ℝ)
+            req := fun _ : Fin 1 => fun _ : Fin 1 => (1 : ℝ)
+            inputPrice := fun _ : Fin 1 => (1 : ℝ)
+            inputs := fun _ : Fin 1 => (1 : ℝ)
+            labour := (1 : ℝ)
+            expenditure := (1 : ℝ)
+            invGoods := (0 : ℝ)
+            Rg := (1 : ℝ)
+            Rc := (1 : ℝ)
+            funds := (1 : ℝ)
+            savings := (0 : ℝ)
+            retained := (0 : ℝ) } :
+            ClearingContext (Fin 1) (Fin 1))
+        DynamicComputeEquilibriumState.witnessStateFin1 1).Nonempty := by
+  rintro ⟨z, gc, C, x, alloc, hgc, -⟩
+  change gc ∈ HouseholdBestResponseCorrespondence.householdDemandBR
+    (1 : ℝ) 1 1 at hgc
+  exact (Set.eq_empty_iff_forall_notMem.mp
+    (HouseholdBestResponseCorrespondence.demandBR_empty_full_taste
+      (p := (1 : ℝ)) (e := (1 : ℝ)) one_pos) gc) hgc
+
+#print axioms ComputeMarketClearingMap.excessDemand_full_taste_NEGATIVE
+
 end ComputeMarketClearingMap
 
 end

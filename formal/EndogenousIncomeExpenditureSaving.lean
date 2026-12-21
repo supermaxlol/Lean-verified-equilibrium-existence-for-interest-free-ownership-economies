@@ -795,6 +795,84 @@ theorem distribution_meets_spending_witness :
 
 #print axioms EndogenousIncomeExpenditureSaving.distribution_meets_spending_witness
 
+/-- **NEGATIVE: the named hypothesis `hRg` cannot be dropped.**
+In the same one-type witness economy as
+`distribution_meets_spending_witness`, at gross return
+`Rg = -1` instead of `1`, desired saving equals income exactly,
+so saving absorbs all income and expenditure is zero at every
+non-negative distribution. The uniqueness leg of
+`distribution_meets_spending` therefore fails: distributions
+`0` and `1` give equal expenditure. Positivity of the gross
+return is what keeps the marginal saving rate below one. -/
+theorem distribution_meets_spending_hRg_necessary_NEGATIVE :
+    ¬ ∀ D₁ D₂ : ℝ, 0 ≤ D₁ → 0 ≤ D₂ →
+      expenditureOf DynamicComputeEquilibriumState.witnessParamsFin1
+          DynamicComputeEquilibriumState.witnessStateFin1
+          (1 / 4 : ℝ) (1 : ℝ) D₁ (-1 : ℝ)
+        = expenditureOf
+            DynamicComputeEquilibriumState.witnessParamsFin1
+            DynamicComputeEquilibriumState.witnessStateFin1
+            (1 / 4 : ℝ) (1 : ℝ) D₂ (-1 : ℝ) →
+      D₁ = D₂ := by
+  set par := DynamicComputeEquilibriumState.witnessParamsFin1 with hpar
+  set s := DynamicComputeEquilibriumState.witnessStateFin1 with hs
+  have hV : ParamsValid par :=
+    DynamicComputeEquilibriumState.witnessParamsFin1_valid
+  have hμ : ∀ i, 0 < par.μ i := fun i => by
+    norm_num [hpar, DynamicComputeEquilibriumState.witnessParamsFin1]
+  have hx : VotedOwnership.Simplex s.x := by
+    constructor
+    · intro i
+      norm_num [hs, DynamicComputeEquilibriumState.witnessStateFin1]
+    · simp [hs, DynamicComputeEquilibriumState.witnessStateFin1]
+  have hK : 0 < s.K := by
+    norm_num [hs, DynamicComputeEquilibriumState.witnessStateFin1]
+  have hfix : (1 / 4 : ℝ) = labourMap par s 1 (1 / 4) := by
+    have hhours := hoursOf_eq par s 1 (1 / 4) hV hμ hK
+      (by norm_num) (by norm_num) (default : Fin 1)
+    have hhours' : hoursOf par s (1 / 4) 1 default = 1 / 4 := by
+      rw [hhours]
+      norm_num [hpar, hs,
+        DynamicComputeEquilibriumState.witnessParamsFin1,
+        DynamicComputeEquilibriumState.witnessStateFin1]
+    unfold labourMap
+    simp only [Finset.univ_unique, Finset.sum_singleton, hhours']
+    norm_num [hpar, DynamicComputeEquilibriumState.witnessParamsFin1]
+  have hexp : ∀ D : ℝ, 0 ≤ D →
+      expenditureOf par s (1 / 4 : ℝ) (1 : ℝ) D (-1 : ℝ) = 0 := by
+    intro D hD
+    have hid := savings_nonneg_identity par s (1 / 4) 1 1 hV hμ hx
+      hK (by norm_num) (by norm_num) hfix (by norm_num) D
+    have hinc : 0 ≤ incomeOf par s (1 / 4) 1 D default :=
+      (hid.1 default hD).1
+    have hsav : savingOf par s (1 / 4) 1 D (-1) default
+        = incomeOf par s (1 / 4) 1 D default := by
+      have hβ : par.βi default = 1 / 2 := by
+        norm_num [hpar,
+          DynamicComputeEquilibriumState.witnessParamsFin1]
+      unfold savingOf NoBorrowingComputeEquilibrium.desiredSaving
+      rw [hβ]
+      have heq : ((1 / 2 : ℝ) * (-1)
+            * incomeOf par s (1 / 4) 1 D default
+          - incomeOf par s (1 / 4) 1 D default)
+          / ((-1 : ℝ) * (1 + 1 / 2))
+          = incomeOf par s (1 / 4) 1 D default := by
+        ring
+      rw [heq]
+      exact max_eq_right hinc
+    have hμ1 : par.μ default = 1 := by
+      norm_num [hpar, DynamicComputeEquilibriumState.witnessParamsFin1]
+    unfold expenditureOf savingsAgg
+    simp only [Finset.univ_unique, Finset.sum_singleton]
+    rw [hμ1, hsav]
+    ring
+  intro h
+  have h01 := h 0 1 le_rfl (by norm_num)
+    (by rw [hexp 0 le_rfl, hexp 1 (by norm_num)])
+  norm_num at h01
+
+#print axioms EndogenousIncomeExpenditureSaving.distribution_meets_spending_hRg_necessary_NEGATIVE
+
 end EndogenousIncomeExpenditureSaving
 
 #print axioms EndogenousIncomeExpenditureSaving.distShare

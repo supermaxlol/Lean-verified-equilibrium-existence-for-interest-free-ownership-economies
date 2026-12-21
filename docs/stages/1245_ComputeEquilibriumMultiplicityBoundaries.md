@@ -162,3 +162,15 @@ standard in this repo); possible unused-import lint if any import
 resolves only transitively (all sixteen imports are used by name).
 Proofs are otherwise direct citations and elementary arithmetic;
 no statement gaps known.
+
+## Backfill witness
+
+Witness added. `parameter_identification_boundary_witness`
+applies the saving-rate leg of `parameter_identification_boundary`
+by name at `ρ = 1 / 2`, `β = 1`: every positive return is
+identified from its saving rate. The same-model NEGATIVE was
+already present: `log_curvature_saving_rate_not_identified_NEGATIVE`
+drops the named hypothesis `ρ ≠ 0`. Corrected count: twelve
+declarations (three definitions, nine theorems), superseding the
+eleven recorded above. Status remains PARTIAL; no label upgrade.
+Not compiled in this round; CI is the verdict.

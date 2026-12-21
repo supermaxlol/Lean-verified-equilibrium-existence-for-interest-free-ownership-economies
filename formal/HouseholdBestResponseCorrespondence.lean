@@ -654,6 +654,49 @@ theorem demandBR_corner_artefact :
 
 #print axioms HouseholdBestResponseCorrespondence.demandBR_corner_artefact
 
+
+/-- **Concrete witness for `householdDemandBR_singleton_continuous`.**
+At taste `1 / 2`, price box `Set.Icc 1 2`, price `1` and
+expenditure `1`, the headline gives the singleton best response,
+budget exhaustion and compute spending `1 / 2`. -/
+theorem householdDemandBR_singleton_witness :
+    householdDemandBR (1 / 2 : ℝ) 1 1 =
+        {(HouseholdComputeDemand.goodsDemand (1 / 2 : ℝ) 1,
+          HouseholdComputeDemand.computeDemand (1 / 2 : ℝ) 1 1)} ∧
+      HouseholdComputeDemand.goodsDemand (1 / 2 : ℝ) 1 +
+          1 * HouseholdComputeDemand.computeDemand (1 / 2 : ℝ) 1 1
+        = 1 ∧
+      1 * HouseholdComputeDemand.computeDemand (1 / 2 : ℝ) 1 1
+        = (1 / 2 : ℝ) * 1 :=
+  (householdDemandBR_singleton_continuous.{0} (θ := (1 / 2 : ℝ))
+    (pmin := (1 : ℝ)) (pmax := (2 : ℝ)) (by norm_num) (by norm_num)
+    (by norm_num)).1 1 1 ⟨by norm_num, by norm_num⟩ (by norm_num)
+
+#print axioms HouseholdBestResponseCorrespondence.householdDemandBR_singleton_witness
+
+/-- **NEGATIVE (same model, dropping `hθ1 : θ < 1`).** At full
+taste `θ = 1`, with the same price and expenditure `1`, the best
+response is empty and in particular is not the singleton demand
+the headline gives under `hθ1`. -/
+theorem householdDemandBR_full_taste_NEGATIVE :
+    householdDemandBR (1 : ℝ) 1 1 = ∅ ∧
+      ¬ householdDemandBR (1 : ℝ) 1 1 =
+        {(HouseholdComputeDemand.goodsDemand (1 : ℝ) 1,
+          HouseholdComputeDemand.computeDemand (1 : ℝ) 1 1)} := by
+  have hempty := demandBR_empty_full_taste (p := (1 : ℝ))
+    (e := (1 : ℝ)) one_pos
+  refine ⟨hempty, ?_⟩
+  rw [hempty]
+  intro h
+  have hmem : (HouseholdComputeDemand.goodsDemand (1 : ℝ) 1,
+        HouseholdComputeDemand.computeDemand (1 : ℝ) 1 1)
+      ∈ (∅ : Set (ℝ × ℝ)) := by
+    rw [h]
+    exact Set.mem_singleton _
+  exact (Set.eq_empty_iff_forall_notMem.mp rfl _) hmem
+
+#print axioms HouseholdBestResponseCorrespondence.householdDemandBR_full_taste_NEGATIVE
+
 end HouseholdBestResponseCorrespondence
 
 end

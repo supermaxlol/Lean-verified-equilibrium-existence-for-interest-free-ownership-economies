@@ -439,7 +439,8 @@ theorem propagation_multiplier_witness :
     (1 : ℝ) ≤ 2 - 0 ∧
     (∑ _j : Unit, (1 : ℝ) ≤ ∑ _j : Unit, ((2 : ℝ) - 0)) ∧
     ∑ _j : Unit, (1 : ℝ)
-      ≤ nodeShortfall (fun _ => 2) (fun _ => 0) := by
+      ≤ nodeShortfall (J := Unit) (fun _ : Unit => 2)
+          (fun _ : Unit => 0) := by
   have hP : Productive (fun _ _ : Unit => (1 / 2 : ℝ)) :=
     ⟨fun _ => 1, fun _ => one_pos, fun j => by
       have hmul : mulVec (fun _ _ : Unit => (1 / 2 : ℝ))

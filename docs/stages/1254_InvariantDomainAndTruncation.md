@@ -1,6 +1,6 @@
 # Stage 1254 — InvariantDomainAndTruncation
 
-**Label: PARTIAL.** 12 declarations, `#print axioms` on each. Draft,
+**Label: PARTIAL.** 27 declarations, `#print axioms` on each. Draft,
 compiled in the library; CI compiles the integrated library. Manifest, lakefile and
 axiom-log entries follow CI confirmation.
 
@@ -111,3 +111,7 @@ truncation, feasibility, terminal floor, non-attraction transport.
 ## Stricter audit fix
 
 `successor_preserves_domain_witness` keeps every hypothesis. `successor_cashfloor_necessary` drops only the cash floor. Successor cash is five against floor six. Status remains PARTIAL.
+
+## Backfill check
+
+Pair already present: `successor_preserves_domain_witness` applies the headline by name and `successor_cashfloor_necessary` drops only the cash floor. No formal change in this round. Corrected count: 27 axiom-printed declarations (13 theorems), superseding the earlier 12. Not compiled in this round; CI is the verdict. Status remains PARTIAL.

@@ -503,4 +503,28 @@ theorem fundable_interval_witness :
 
 #print axioms FundingPortfolioAndGoodsClosure.fundable_interval_witness
 
+/-- **NEGATIVE: `hsav` cannot be dropped.** Same returns, price
+and retained cash as the funding witness, with saving `-1` and
+allocation `0` at zero funds. The retained, price and portfolio
+hypotheses of `funding_by_construction` all hold, but the
+`Funding` conclusion fails because saving is negative. -/
+theorem funding_hsav_necessary :
+    (0 : ℝ) ≤ (1 : ℝ) ∧ (0 : ℝ) < (1 : ℝ) ∧
+      (0 : ℝ) ∈ HouseholdBestResponseCorrespondence.portfolioBR
+        (1 : ℝ) (1 : ℝ) (fundsOf (-1 : ℝ) (1 : ℝ)) ∧
+      ¬ FirmComputeInvestmentFunding.Funding (-1 : ℝ) (1 : ℝ) (0 : ℝ)
+          (fundsOf (-1 : ℝ) (1 : ℝ) - (0 : ℝ)) ∧
+      ¬ (0 : ℝ) ≤ (-1 : ℝ) := by
+  refine ⟨by norm_num, by norm_num, ?_, ?_, by norm_num⟩
+  · refine ⟨by norm_num, by norm_num [fundsOf], ?_⟩
+    intro y hy0 hyF
+    unfold HouseholdPortfolioComputeEquilibrium.portfolioValue
+    norm_num [fundsOf] at hyF
+    linarith [hy0, hyF]
+  · intro hfund
+    have hsav := hfund.savings_nonneg
+    norm_num at hsav
+
+#print axioms FundingPortfolioAndGoodsClosure.funding_hsav_necessary
+
 end FundingPortfolioAndGoodsClosure

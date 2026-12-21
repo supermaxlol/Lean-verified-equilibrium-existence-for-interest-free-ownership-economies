@@ -508,8 +508,9 @@ theorem redundancy_bounded_by_correlation_NEGATIVE :
     ¬ ∀ ρ : ℝ, ρ * 4 ≤ CorrelatedPool.share 2 4 ρ := by
   intro h
   have hshare : CorrelatedPool.share 2 4 2
-      = (2 * 4 * (2 : ℝ) + (1 - 2) * 4) / (2 : ℝ) :=
-    CorrelatedPool.share_eq (by norm_num)
+      = (2 * 4 * (2 : ℝ) + (1 - 2) * 4) / (2 : ℝ) := by
+    rw [CorrelatedPool.share_eq (n := 2) (by norm_num) (4 : ℝ) (2 : ℝ)]
+    norm_num
   have h2 := h 2
   rw [hshare] at h2
   norm_num at h2
