@@ -102,8 +102,10 @@ theorem mix_pro_rata_composition_witness :
 /-- NEGATIVE for `mix_pro_rata_composition`: dropping the named hypothesis `hx`
 (shares sum to one) breaks `mix_total`: shares `![1, 1]` pay out `15`, not `10`. -/
 theorem mix_pro_rata_composition_NEGATIVE :
-    ¬ (∑ i : Fin 2, mix (1 / 2) 10 ![1, 1] i) = 10 := by
-  norm_num [mix, Fin.sum_univ_two]
+    ¬ ∀ (x : Fin 2 → ℝ) (μ T : ℝ), ∑ i, mix μ T x i = T := by
+  intro h
+  have h1 := h ![1, 1] (1 / 2) 10
+  norm_num [mix, Fin.sum_univ_two] at h1
 
 end GovernanceComparison
 

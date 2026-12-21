@@ -68,10 +68,13 @@ theorem witness_holder_works_less :
 (`0 < φ`) in the same model breaks `holder_works_less`: at `φ = 0` both
 households choose one hour, so the strict inequality fails. -/
 theorem holder_works_less_NEGATIVE :
-    ¬ lstar 2 ((rgross (1 / 2) 1 0 (kstar_d (1 / 2) 1 (1 / 2) 0) - 1) *
-      kstar_d (1 / 2) 1 (1 / 2) 0) 0 < lstar 2 0 0 := by
-  unfold lstar
-  norm_num
+    ¬ ∀ α A β δ w φ : ℝ, 0 < α → α < 1 → 0 < A → 0 < β → β < 1 → 0 ≤ δ → 0 < w →
+      lstar w ((rgross α A δ (kstar_d α A β δ) - 1) * kstar_d α A β δ) φ < lstar w 0 φ := by
+  intro h
+  have h1 := h (1 / 2) 1 (1 / 2) 0 2 0 (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  unfold lstar at h1
+  norm_num at h1
 
 end HolderLabour
 

@@ -89,8 +89,10 @@ theorem aligned_no_stake_composition_witness :
 (`0 < s`) breaks `aligned_iff`: at `s = 0` the gain is `0` although value rises by
 `4`. -/
 theorem aligned_no_stake_composition_NEGATIVE :
-    ¬ (0 < gain 0 4 0 ↔ (0 : ℝ) < 4) := by
-  norm_num [gain]
+    ¬ ∀ s dV : ℝ, (0 < gain s dV 0 ↔ 0 < dV) := by
+  intro h
+  have h1 := h 0 4
+  norm_num [gain] at h1
 
 end ControlRights
 

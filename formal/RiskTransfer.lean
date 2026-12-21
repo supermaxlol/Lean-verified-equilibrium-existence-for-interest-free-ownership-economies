@@ -78,10 +78,11 @@ theorem risk_transfer_witness :
 of `low_states` in the same model (`α = 2`, `D = 10`, `r = 4`, so
 `r ≤ D / α`), ownership pays more than debt in the low state. -/
 theorem low_states_without_alpha_le_one_NEGATIVE :
-    ¬ (2 : ℝ) * 4 ≤ min (10 : ℝ) 4 := by
+    ¬ ∀ α D r : ℝ, 0 < α → 0 ≤ r → r ≤ D / α → α * r ≤ min D r := by
   intro h
-  rw [min_eq_right (by norm_num : (4 : ℝ) ≤ 10)] at h
-  norm_num at h
+  have h1 := h 2 10 4 (by norm_num) (by norm_num) (by norm_num)
+  rw [min_eq_right (by norm_num : (4 : ℝ) ≤ 10)] at h1
+  norm_num at h1
 
 #print axioms RiskTransfer.risk_transfer_witness
 #print axioms RiskTransfer.low_states_without_alpha_le_one_NEGATIVE

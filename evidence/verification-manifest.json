@@ -13057,7 +13057,7 @@
       "stage": 808,
       "title": "RISK_TRANSFER",
       "source": "formal/RiskTransfer.lean",
-      "source_sha256": "ee96d9248500afbfd9f088642a5746b66864b6f5487b856332ee8a5d5c5e6a95",
+      "source_sha256": "568afa97796ac8f3eff21b17582f995b1f2c622b57ca99d4ebb5457b4a5d7012",
       "audit_log": "evidence/axioms/RiskTransfer.txt",
       "audit_log_sha256": "abf542f2fb79a71ee02e73be5d5ae35af590f42d15382d0cf8352221a2509349",
       "audited_declarations": [
@@ -13282,7 +13282,7 @@
       "stage": 819,
       "title": "CHOSEN_CONTRIBUTIONS",
       "source": "formal/ChosenContributions.lean",
-      "source_sha256": "b8e970c9237f0a62ca26815b45c6c63f29e2b75f32dd145f5dbbb5700fd1008a",
+      "source_sha256": "29729c1f42e694323fbda467f997198064e6c1e1facc3d4baf2144005735f7bb",
       "audit_log": "evidence/axioms/ChosenContributions.txt",
       "audit_log_sha256": "b8252587d1b86b62284687b0edf908ce6ba618b880c25e8114166864866bed0a",
       "audited_declarations": [
@@ -15524,7 +15524,7 @@
       "stage": 932,
       "title": "PATIENCE_SPILLOVER",
       "source": "formal/PatienceSpillover.lean",
-      "source_sha256": "8d885bd458acd23f5b24de576fc00d2a587a3a7a9cdb366512cb21cf264adb28",
+      "source_sha256": "b9163a03420648743f0ce8797b003a5ed19dd906943562ee8d31ba2f7d25354a",
       "audit_log": "evidence/axioms/PatienceSpillover.txt",
       "audit_log_sha256": "a99abb80f7e14f6e66d75f460d29beb5c272bfe97ecf09c34a36ea106db05562",
       "audited_declarations": [
@@ -15924,7 +15924,7 @@
       "stage": 954,
       "title": "LABOUR_INCOME_EFFECT",
       "source": "formal/LabourIncomeEffect.lean",
-      "source_sha256": "06977db2a71941217c8590dcc8bdc6342e5307e7459ca3dc84b17dca99c523b0",
+      "source_sha256": "f8b8fb8cf97509802f08168fde1a3147b13346e37c4bc4a34e655fb37255a72f",
       "audit_log": "evidence/axioms/LabourIncomeEffect.txt",
       "audit_log_sha256": "e4f2cfaee8258f40b338ee7397f03a8557adc23d14c70f68538fe053a3b0b771",
       "audited_declarations": [
@@ -15994,7 +15994,7 @@
       "stage": 958,
       "title": "HOLDER_LABOUR",
       "source": "formal/HolderLabour.lean",
-      "source_sha256": "11c6667bda9fe931235c2b70318723ddabb4fe4fee55fe6f0ee1e51b33f0bb4f",
+      "source_sha256": "781ed2a694b475461b71b051a7d9a8b9bfc33767d41bb4f32be74f032439eb14",
       "audit_log": "evidence/axioms/HolderLabour.txt",
       "audit_log_sha256": "4d6c6fbbfd03191ca703fd8dece358dc5fcbb0576ae3496c501e9f1d97cdf808",
       "audited_declarations": [
@@ -16117,7 +16117,7 @@
       "stage": 965,
       "title": "HOLDER_FIXED_POINT",
       "source": "formal/HolderFixedPoint.lean",
-      "source_sha256": "825393d5b6dad33e2c32938712f32fa85f994aa50eb444d1f0e135548b8aeff9",
+      "source_sha256": "3bce75c6cc37c0c668cb23d01a38be0688a20881aeaddc30979c2d184bc5ec67",
       "audit_log": "evidence/axioms/HolderFixedPoint.txt",
       "audit_log_sha256": "f0ef9440d3f8c0abc0a5cf74d037bb0f23335424c329ba899cad587b5043f15d",
       "audited_declarations": [
@@ -16174,7 +16174,7 @@
       "stage": 968,
       "title": "MANY_SAVER_EXIST",
       "source": "formal/ManySaverExist.lean",
-      "source_sha256": "c160dcbd595fbc6173ca267e2c5ce37ec92f264f38f40b95c7a7b34d716d6b66",
+      "source_sha256": "c371fcfd01f93c0bb247a71255ed30dfb714058e43807b0f2ae30b55d2fa3b9f",
       "audit_log": "evidence/axioms/ManySaverExist.txt",
       "audit_log_sha256": "b8001b55722fb5ae709fb35e2ac39a3d31fb6dc789d8c6c972b7f1f46d900466",
       "audited_declarations": [
@@ -16281,7 +16281,7 @@
       "stage": 974,
       "title": "HOLDER_HOURS_RESPONSE",
       "source": "formal/HolderHoursResponse.lean",
-      "source_sha256": "4b9ec5ba81e38965a840690f1627fbbfb9525f9269026f14b89bc6cd99726a9b",
+      "source_sha256": "55f4bb48e6ae2fbd383092f6e13d3b3f25cf56d8567ef8eacb02d0d6f19a813a",
       "audit_log": "evidence/axioms/HolderHoursResponse.txt",
       "audit_log_sha256": "c05ce7e0bacf488392933639996b8855945ec8f93a938ad8efdad89b18ffa275",
       "audited_declarations": [
@@ -18210,7 +18210,7 @@
       "stage": 1060,
       "title": "ESC_PRIMITIVES",
       "source": "formal/EscPrimitives.lean",
-      "source_sha256": "63606899a88d30debdd8f399541d675e90b805301cc10992c40c9837f4681259",
+      "source_sha256": "d033fcc4723c39c2cda61235eb3c501fdce6f1f12d6a498265237aea67b221ee",
       "audit_log": "evidence/axioms/EscPrimitives.txt",
       "audit_log_sha256": "1dbff8b4863a51fa7029e14a6beb7268a98cec5162768d41eef496bc4aa490cd",
       "audited_declarations": [
@@ -18261,7 +18261,7 @@
       "stage": 1062,
       "title": "EVIDENCE_ADMISSION",
       "source": "formal/EvidenceAdmission.lean",
-      "source_sha256": "d93888f69112649cdf4313d9e8d613ddbb0c3538415519436fa53ce5fe9d899d",
+      "source_sha256": "973741d737706beedef0185872ee7330909eb0681869c23d0544aa34770f0a57",
       "audit_log": "evidence/axioms/EvidenceAdmission.txt",
       "audit_log_sha256": "c4ab2b4f6d44f199303b2a731dff2d99d57d5f971ed7a85c21e3639e68fa6a86",
       "audited_declarations": [
@@ -18378,7 +18378,7 @@
       "stage": 1067,
       "title": "FINANCING_CLAIMS",
       "source": "formal/FinancingClaims.lean",
-      "source_sha256": "3616ce20f8804defaac9800524b88f702a0af390ebce3b5ed1b742a55d2d67bf",
+      "source_sha256": "48c6652e9269666c3d8b89aa7954611e8ede84eaba2d13886d0546e86d52415f",
       "audit_log": "evidence/axioms/FinancingClaims.txt",
       "audit_log_sha256": "9c2c334d75bfb0fb03ae9e08b187a60a28dbd6068fad736a4b56c57ceeeb9c0e",
       "audited_declarations": [
@@ -18547,7 +18547,7 @@
       "stage": 1043,
       "title": "BELIEF_PRICES",
       "source": "formal/BeliefPrices.lean",
-      "source_sha256": "584a85d487b4261ed88c7d4d68d07a1715b4e8a28c8a0f9f46ad5d43d08554a1",
+      "source_sha256": "bc44c666dd1c37634d7ccbc6c4579bbf8b2287b6eb8781c05163fe62ae7b7802",
       "audit_log": "evidence/axioms/BeliefPrices.txt",
       "audit_log_sha256": "1125d4a47fda8143d30fc27347db609a9a935e720520adf0fc8a437d4e676e5c",
       "audited_declarations": [
@@ -18590,7 +18590,7 @@
       "stage": 1045,
       "title": "CONTINGENT_OWNERSHIP",
       "source": "formal/ContingentOwnership.lean",
-      "source_sha256": "944fb6476cf2d42ae28421b8bb83ca9f71fbb6449c8722ff45615eb7deb73bb8",
+      "source_sha256": "da82843bc0036d85b28ed13ee6c25c769549bcf845c9fff7d713fb306ee14ff5",
       "audit_log": "evidence/axioms/ContingentOwnership.txt",
       "audit_log_sha256": "8f973810b61fd6a7be9f7520ae96bd12cc1a276215179f9db592f0f316a8e295",
       "audited_declarations": [
@@ -18971,7 +18971,7 @@
       "stage": 1073,
       "title": "CAPACITY_REPLACEMENT",
       "source": "formal/CapacityReplacement.lean",
-      "source_sha256": "1f5f1216f0c86a3bea72836558faa169d1a0684f68e4cbf09f8bca7a3608ed25",
+      "source_sha256": "ce5212df8e6a38ca3b05c5f03261d0ad335ab3b5ba12f32ef5e19f74e461023a",
       "audit_log": "evidence/axioms/CapacityReplacement.txt",
       "audit_log_sha256": "26eae9746348cd3e1fc2e774cf335bd2529a954b759abfeab03fd33309ae8c75",
       "audited_declarations": [
@@ -19127,7 +19127,7 @@
       "stage": 1080,
       "title": "CONTROL_RIGHTS",
       "source": "formal/ControlRights.lean",
-      "source_sha256": "4d162430bfc1c10d823f3b6be7fe49ed58ed6f88d79380daeb64af0a01456a4e",
+      "source_sha256": "18876cf88db524fd35c625c3cace77820749fbbd7a340ce8fde7ca35af220079",
       "audit_log": "evidence/axioms/ControlRights.txt",
       "audit_log_sha256": "a690be3e1f5084c079d4a33330bfa62ce7cf2aabd36475850950fbd1594a2064",
       "audited_declarations": [
@@ -19192,7 +19192,7 @@
       "stage": 1083,
       "title": "CAPTURE_CONCENTRATION",
       "source": "formal/CaptureConcentration.lean",
-      "source_sha256": "f938bc75fe6854cfa4f966b5794e53b9cd760fb050f10793c7d8c7d6f9c690be",
+      "source_sha256": "278782806e306a45951298e53f6657f0c240b41c84c3a414b99bf5ba3a50bd0d",
       "audit_log": "evidence/axioms/CaptureConcentration.txt",
       "audit_log_sha256": "e27c97aee224d99496fc313ada5a3cf82496f9695514bde29461ccf33f3404ab",
       "audited_declarations": [
@@ -19292,7 +19292,7 @@
       "stage": 1088,
       "title": "GOVERNANCE_COMPARISON",
       "source": "formal/GovernanceComparison.lean",
-      "source_sha256": "1e564e6508b2700b6d1e6aa739b029a680e07b394a35381f1bb565a94dde70d9",
+      "source_sha256": "555190fe5257bb10924023b3cac11a7b383eb34fadf00d78bf611e82a32fbfcb",
       "audit_log": "evidence/axioms/GovernanceComparison.txt",
       "audit_log_sha256": "fbdeaf246e6234819bc1afbd8b745b6283b0e0f86e040833ad3b06fdba8929da",
       "audited_declarations": [
@@ -19365,7 +19365,7 @@
       "stage": 1092,
       "title": "INTERVAL_PARAMETERS",
       "source": "formal/IntervalParameters.lean",
-      "source_sha256": "f3f6d88d0b38d5ea104aa4d5a86b4118b8101f29109b4f170c0af318334981eb",
+      "source_sha256": "04c8f670a515623ff742558c6d4cf4898f155805e04a7e6d793082150fa6e300",
       "audit_log": "evidence/axioms/IntervalParameters.txt",
       "audit_log_sha256": "e5ec20723d4a554ab9abe75b600514961a4db3758670f6104536f424ef683f56",
       "audited_declarations": [
@@ -22122,7 +22122,7 @@
       "stage": 1208,
       "title": "COMPUTE_EQUITY_ISSUE_CLEARING",
       "source": "formal/ComputeEquityIssueClearing.lean",
-      "source_sha256": "51b908ef3d4fab138b94600d14560fbdcf9fdf47c65773231906d75bc6629b0a",
+      "source_sha256": "5a34f2aa12f7207823b82921b528153950f461198c373b1ffea0433f47541ea0",
       "audit_log": "evidence/axioms/ComputeEquityIssueClearing.txt",
       "audit_log_sha256": "b3971dfb7a6740ff19c447ffb2f2aaa110e0a4555942b4d2ade2603ddc32b9a0",
       "audited_declarations": [
@@ -22663,7 +22663,7 @@
       "stage": 1232,
       "title": "COMPUTE_CONTROLLER_PRIVATE_BENEFITS",
       "source": "formal/ComputeControllerPrivateBenefits.lean",
-      "source_sha256": "b3fa6558d48fab35171edd6e2f4911f44bbf2e94201efbd67e7a43b02cfdfb73",
+      "source_sha256": "08abfd57a06ec7a1538cf59cd7b17a6d2caf17c84232b309d6c59d8186855304",
       "audit_log": "evidence/axioms/ComputeControllerPrivateBenefits.txt",
       "audit_log_sha256": "788994084ef9c38c1fd1345eaa0890ac5fe86f48eb9e5f01da34beab5442357b",
       "audited_declarations": [

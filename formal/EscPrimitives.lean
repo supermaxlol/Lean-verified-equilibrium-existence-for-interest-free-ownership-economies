@@ -188,9 +188,10 @@ theorem triggered_reads_composition_witness :
 (the two worlds give the same reports) breaks the settlement equality: a report that
 follows the world is accepted in one world and not the other. -/
 theorem triggered_reads_composition_NEGATIVE :
-    EvidenceInterface.accept 1 ((fun (b : Bool) (_ : Fin 1) => b) true) ≠
-      EvidenceInterface.accept 1 ((fun (b : Bool) (_ : Fin 1) => b) false) := by
-  decide
+    ¬ ∀ (report : Bool → Fin 1 → Bool) (k : ℕ) (w₁ w₂ : Bool),
+      EvidenceInterface.accept k (report w₁) = EvidenceInterface.accept k (report w₂) := by
+  intro h
+  exact absurd (h (fun b _ => b) 1 true false) (by decide)
 
 end EscPrimitives
 

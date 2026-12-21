@@ -106,9 +106,11 @@ theorem fixed_witness :
 but with `ρ = -3`, the right-hand inequality holds while the left-hand
 one fails, so the equivalence breaks. -/
 theorem interior_iff_NEGATIVE :
-    ¬ ((1 : ℝ) * ((-3) * Lstar 1 (-3) 1 1) ≤ 1 ↔
-      (1 : ℝ) * ((-3) * 1) ≤ 1) := by
-  norm_num [Lstar]
+    ¬ ∀ w ρ φ Lw : ℝ, 0 < w → 0 < φ →
+      (φ * (ρ * Lstar w ρ φ Lw) ≤ w ↔ φ * (ρ * Lw) ≤ w) := by
+  intro h
+  have h1 := h 1 (-3) 1 1 (by norm_num) (by norm_num)
+  norm_num [Lstar] at h1
 
 end HolderFixedPoint
 

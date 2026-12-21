@@ -74,8 +74,10 @@ theorem witness_holder_works_less : lstar 2 1 1 < lstar 2 0 1 :=
 /-- Backfill NEGATIVE (Stage 954): dropping the named hypothesis `hm`
 (`0 < m`) in the same model breaks `holder_works_less`: at `m = 0` the
 two chosen hours coincide, so the strict inequality fails. -/
-theorem holder_works_less_NEGATIVE : ¬ lstar 2 0 1 < lstar 2 0 1 :=
-  lt_irrefl _
+theorem holder_works_less_NEGATIVE :
+    ¬ ∀ w φ m : ℝ, 0 < w → 0 < φ → lstar w m φ < lstar w 0 φ := by
+  intro h
+  exact lt_irrefl _ (h 2 1 0 (by norm_num) (by norm_num))
 
 end LabourIncomeEffect
 

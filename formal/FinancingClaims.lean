@@ -216,8 +216,10 @@ theorem claims_pool_composition_witness :
 (`0 ≤ pool`) breaks the pool bound at the degenerate claims total `L = 0`: a pool of
 `-5` does not bound `frac (-5) 0 * 0 = 0`. -/
 theorem claims_pool_composition_NEGATIVE :
-    ¬ ClaimsCycle.frac (-5) 0 * 0 ≤ (-5 : ℝ) := by
-  norm_num [ClaimsCycle.frac]
+    ¬ ∀ pool L : ℝ, ClaimsCycle.frac pool L * L ≤ pool := by
+  intro h
+  have h1 := h (-5) 0
+  norm_num [ClaimsCycle.frac] at h1
 
 end FinancingClaims
 

@@ -117,8 +117,11 @@ theorem replacement_no_gap_composition_witness :
 `hβ1` (`β ≤ 1`) breaks the no-gap bound: at `β = 2`, `V0 = 10`, `δ = 1 / 2`, `t = 0`
 the scaled value `20` exceeds the value `10`. -/
 theorem replacement_no_gap_composition_NEGATIVE :
-    ¬ (2 : ℝ) * ObsolescenceGap.V 10 (1 / 2) 0 ≤ ObsolescenceGap.V 10 (1 / 2) 0 := by
-  norm_num [ObsolescenceGap.V]
+    ¬ ∀ V0 δ β : ℝ, 0 ≤ V0 → δ ≤ 1 → ∀ t : ℕ,
+      β * ObsolescenceGap.V V0 δ t ≤ ObsolescenceGap.V V0 δ t := by
+  intro h
+  have h1 := h 10 (1 / 2) 2 (by norm_num) (by norm_num) 0
+  norm_num [ObsolescenceGap.V] at h1
 
 end CapacityReplacement
 

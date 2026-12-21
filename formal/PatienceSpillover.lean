@@ -78,10 +78,13 @@ with the patience order reversed, the wage share at patience one half
 is not below that at patience one quarter, by `spillover` itself, so
 the conclusion fails. -/
 theorem spillover_NEGATIVE :
-    ¬ wage ((1 : ℝ) / 2) 1 (kstar (1 / 2) 1 (1 / 2)) / 2 <
-      wage (1 / 2) 1 (kstar (1 / 2) 1 (1 / 4)) / 2 :=
-  not_lt.2 (spillover (1 / 2) 1 (1 / 4) (1 / 2) 2 (by norm_num) (by norm_num)
-    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)).le
+    ¬ ∀ α A b1 b2 n : ℝ, 0 < α → α < 1 → 0 < A → 0 < b1 → b2 < 1 → 0 < n →
+      wage α A (kstar α A b1) / n < wage α A (kstar α A b2) / n := by
+  intro h
+  have h1 := h (1 / 2) 1 (1 / 2) (1 / 4) 2 (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num)
+  exact lt_asymm h1 (spillover (1 / 2) 1 (1 / 4) (1 / 2) 2 (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num))
 
 end PatienceSpillover
 

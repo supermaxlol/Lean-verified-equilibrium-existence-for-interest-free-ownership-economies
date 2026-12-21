@@ -69,10 +69,11 @@ theorem witness_steady_capacity_mem :
 `Il = 2`, `Ih = 6`, `δl = 1`, `δh = 2` and `I = 4`, taking wear `δ = 8` outside
 `[1, 2]` gives steady capacity `4 / 8`, which is not in `[2 / 2, 6 / 1]`. -/
 theorem steady_capacity_mem_NEGATIVE :
-    (0 : ℝ) ≤ 2 ∧ (0 : ℝ) < 1 ∧ (4 : ℝ) ∈ Icc 2 6 ∧ ¬ (8 : ℝ) ∈ Icc 1 2 ∧
-    ¬ (4 : ℝ) / 8 ∈ Icc (2 / 2) (6 / 1) :=
-  ⟨by norm_num, by norm_num, ⟨by norm_num, by norm_num⟩,
-    by norm_num [Set.mem_Icc], by norm_num [Set.mem_Icc]⟩
+    ¬ ∀ I δ Il Ih δl δh : ℝ, 0 ≤ Il → 0 < δl → I ∈ Icc Il Ih →
+      I / δ ∈ Icc (Il / δh) (Ih / δl) := by
+  intro h
+  have h1 := h 4 8 2 6 1 2 (by norm_num) (by norm_num) ⟨by norm_num, by norm_num⟩
+  norm_num [Set.mem_Icc] at h1
 
 end IntervalParameters
 

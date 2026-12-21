@@ -167,7 +167,10 @@ theorem chosen_equilibrium_witness :
 /-- NEGATIVE for `chosen_equilibrium`: in the same model, dropping the named hypothesis `hδ`
 (`∀ h, 0 < δ h`) by taking patience `0` breaks the first conclusion `0 < S δ w`. -/
 theorem chosen_equilibrium_NEGATIVE :
-    ¬ 0 < S (fun _ : Bool => (0 : ℝ)) (fun _ : Bool => (2 : ℝ)) := by
+    ¬ ∀ δ w : Bool → ℝ, (∀ h, 0 < w h) → 0 < S δ w := by
+  intro h
+  have h1 := h (fun _ => 0) (fun _ => 2) (fun _ => by norm_num)
+  revert h1
   unfold S tstar
   rw [Fintype.sum_bool]
   norm_num

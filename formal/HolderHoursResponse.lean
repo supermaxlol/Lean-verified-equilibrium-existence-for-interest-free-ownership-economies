@@ -74,8 +74,11 @@ At the same wage, leisure weight and worker labour values, but with
 `ρ = 0`, the holder's hours are `1 / 2` in both cases, so the strict
 fall fails. -/
 theorem hours_fall_NEGATIVE :
-    ¬ (Lstar 1 0 1 (1 / 2) - 1 / 2 < Lstar 1 0 1 0 - 0) := by
-  norm_num [HolderFixedPoint.Lstar]
+    ¬ ∀ w ρ φ Lw Lw' : ℝ, 0 < w → 0 < φ → Lw < Lw' →
+      HolderFixedPoint.Lstar w ρ φ Lw' - Lw' < HolderFixedPoint.Lstar w ρ φ Lw - Lw := by
+  intro h
+  have h1 := h 1 0 1 0 (1 / 2) (by norm_num) (by norm_num) (by norm_num)
+  norm_num [HolderFixedPoint.Lstar] at h1
 
 end HolderHoursResponse
 

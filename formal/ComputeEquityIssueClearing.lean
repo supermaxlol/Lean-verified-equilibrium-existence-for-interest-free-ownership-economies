@@ -419,12 +419,15 @@ sold fraction `1 / 2`, but cash `1 / 2` instead of `2`: cash
 `1 / 2` is below `(1 / 2) * 1 * 2 = 1`, and the clearing price is
 the cash-limited `1`, not the no-arbitrage price `2`. -/
 theorem issue_clears_at_pstar_NEGATIVE :
-    issuePrice ⟨3, 1, 1 / 2, 1 / 2⟩
-      ≠ NoArbitrageIssue.pstar 3 1 (1 / 2) := by
-  show CashLimitedIssue.cashPrice 3 1 (1 / 2) (1 / 2)
-    ≠ NoArbitrageIssue.pstar 3 1 (1 / 2)
-  unfold CashLimitedIssue.cashPrice NoArbitrageIssue.pstar
-  norm_num
+    ¬ ∀ e : EquityIssue, 0 < e.gi → 0 < e.lam → e.lam ≤ 1 →
+      issuePrice e = NoArbitrageIssue.pstar e.V0 e.gi e.lam := by
+  intro h
+  have h1 := h ⟨3, 1, 1 / 2, 1 / 2⟩ (show (0 : ℝ) < 1 by norm_num)
+    (show (0 : ℝ) < 1 / 2 by norm_num) (show (1 / 2 : ℝ) ≤ 1 by norm_num)
+  change CashLimitedIssue.cashPrice 3 1 (1 / 2) (1 / 2)
+    = NoArbitrageIssue.pstar 3 1 (1 / 2) at h1
+  unfold CashLimitedIssue.cashPrice NoArbitrageIssue.pstar at h1
+  norm_num at h1
 
 #print axioms ComputeEquityIssueClearing.issue_clears_at_pstar_witness
 #print axioms ComputeEquityIssueClearing.issue_clears_at_pstar_NEGATIVE

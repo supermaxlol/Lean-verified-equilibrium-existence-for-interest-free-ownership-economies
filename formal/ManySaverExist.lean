@@ -134,9 +134,12 @@ theorem exists_fixed_witness :
 denominator falls as the saving mass rises from one to two, so the
 monotonicity conclusion fails. -/
 theorem den_mono_NEGATIVE :
-    ¬ den 1 (-2) (fun _ : Fin 2 => (1 / 2 : ℝ)) 1 0 ≤
-      den 1 (-2) (fun _ : Fin 2 => (1 / 2 : ℝ)) 2 0 := by
-  norm_num [den]
+    ¬ ∀ (γ lam : ℝ) (κ : Fin 2 → ℝ), 0 ≤ γ → (∀ i, 0 < κ i) → ∀ M M' : ℝ,
+      0 < M → M ≤ M' → ∀ i, den γ lam κ M i ≤ den γ lam κ M' i := by
+  intro h
+  have h1 := h 1 (-2) (fun _ => 1 / 2) (by norm_num) (fun _ => by norm_num) 1 2
+    (by norm_num) (by norm_num) 0
+  norm_num [den] at h1
 
 end ManySaverExist
 
