@@ -485,8 +485,7 @@ theorem reconciles_iff_decomposition_witness :
     simp
   have hdec : (1 / 4 : ℝ) * 8 = (∑ j, r.wear j 0) + (∑ j, r.retired j 0)
       + (∑ j, r.resold j 0) := by
-    rw [hwear, hretired, hresold]
-    norm_num
+    linarith [hwear, hretired, hresold]
   have hiff := reconciles_iff_decomposition (J := Unit) (r := r)
     (Kc := fun _ : ℕ => (8 : ℝ)) (I := fun _ : ℕ => (2 : ℝ))
     (δc := fun _ : ℕ => (1 / 4 : ℝ)) hr 0 hKreg0 hadd

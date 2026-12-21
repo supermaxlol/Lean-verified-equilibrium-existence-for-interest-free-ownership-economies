@@ -582,6 +582,76 @@ theorem retention_not_rescue {F g I δw δr δo receipts : ℕ → ℝ}
     mul_nonneg (by linarith) hrec
   linarith
 
+/-- Concrete witness for `optimal_retention_exists` at claims share
+`κ = 1 / 2`, inflow `I = 4` and target fund `T = 4`; all five hypotheses
+are checked and the headline is applied by name. -/
+theorem optimal_retention_exists_witness :
+    (0 : ℝ) < 1 / 2 ∧ (1 / 2 : ℝ) < 1 ∧ (0 : ℝ) < 4 ∧ (0 : ℝ) < 4 ∧
+      (4 : ℝ) * (1 / 2) ≤ 4 ∧
+      ∃ pol : RetentionPolicy,
+        payoutShare pol = SustainablePayout.best (1 / 2) 4 4 ∧
+        (4 : ℝ) ≤ SustainablePayout.fund (1 / 2) 4 (payoutShare pol) ∧
+        (∀ pol' : RetentionPolicy,
+          (4 : ℝ) ≤ SustainablePayout.fund (1 / 2) 4 (payoutShare pol') →
+          pol.r ≤ pol'.r ∧
+          SustainablePayout.pay (1 / 2) 4 (payoutShare pol')
+            ≤ SustainablePayout.pay (1 / 2) 4 (payoutShare pol)) ∧
+        (∀ pol' : RetentionPolicy,
+          (4 : ℝ) ≤ SustainablePayout.fund (1 / 2) 4 (payoutShare pol') →
+          SustainablePayout.pay (1 / 2) 4 (payoutShare pol')
+            = SustainablePayout.pay (1 / 2) 4 (payoutShare pol) →
+          pol'.r = pol.r) ∧
+        (∀ r : ℝ, 0 ≤ r → r < pol.r → r ≤ 1 →
+          SustainablePayout.fund (1 / 2) 4 (1 - r) < 4) ∧
+        (∀ (A α γ δ K L C δc p q F : ℝ), 0 < F →
+          ((∃ x, 0 < x ∧ x < F ∧ ∀ y, 0 ≤ y → y ≤ F →
+              HouseholdPortfolioComputeEquilibrium.portfolioValue
+                  (PartialDepreciationHouseholdSaving.grossReturn
+                    A α γ δ K L C)
+                  (HouseholdPortfolioComputeEquilibrium.computeReturn
+                    δc p q)
+                  F y
+                ≤ HouseholdPortfolioComputeEquilibrium.portfolioValue
+                  (PartialDepreciationHouseholdSaving.grossReturn
+                    A α γ δ K L C)
+                  (HouseholdPortfolioComputeEquilibrium.computeReturn
+                    δc p q)
+                  F x)
+            ↔ PartialDepreciationHouseholdSaving.grossReturn
+                  A α γ δ K L C
+                = HouseholdPortfolioComputeEquilibrium.computeReturn
+                    δc p q)) := by
+  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num,
+    by norm_num, ?_⟩
+  exact optimal_retention_exists (κ := (1 / 2 : ℝ)) (I := (4 : ℝ))
+    (T := (4 : ℝ)) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)
+
+/-- NEGATIVE for `optimal_retention_exists`, dropping the named
+hypothesis `hTI : T * κ ≤ I` in the same model (`κ = 1 / 2`, `I = 4`)
+with target `T = 12`: the other four hypotheses still hold, but
+`best (1 / 2) 4 12 = -1 / 3` is not the payout share of any retention
+policy, whose payout share is nonnegative, so the headline conclusion
+fails at its first leg. -/
+theorem optimal_retention_exists_NEGATIVE_dropping_hTI :
+    (0 : ℝ) < 1 / 2 ∧ (1 / 2 : ℝ) < 1 ∧ (0 : ℝ) < 4 ∧ (0 : ℝ) < 12 ∧
+      ¬ ((12 : ℝ) * (1 / 2) ≤ 4) ∧
+      ¬ ∃ pol : RetentionPolicy,
+        payoutShare pol = SustainablePayout.best (1 / 2) 4 12 ∧
+        (12 : ℝ) ≤ SustainablePayout.fund (1 / 2) 4 (payoutShare pol) := by
+  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num,
+    by norm_num, ?_⟩
+  rintro ⟨pol, hshare, -⟩
+  have hnonneg : (0 : ℝ) ≤ payoutShare pol := by
+    unfold payoutShare
+    linarith [pol.hr1]
+  have hbest : SustainablePayout.best (1 / 2 : ℝ) 4 12 = -(1 / 3 : ℝ) := by
+    unfold SustainablePayout.best
+    rw [min_eq_right (by norm_num)]
+    norm_num
+  rw [hshare, hbest] at hnonneg
+  linarith
+
 end OptimalComputeRetentionPayout
 
 #print axioms OptimalComputeRetentionPayout.retentionRate
@@ -595,3 +665,5 @@ end OptimalComputeRetentionPayout
 #print axioms OptimalComputeRetentionPayout.retention_reserve_joint
 #print axioms OptimalComputeRetentionPayout.full_payout_unfunds_replacement
 #print axioms OptimalComputeRetentionPayout.retention_not_rescue
+#print axioms OptimalComputeRetentionPayout.optimal_retention_exists_witness
+#print axioms OptimalComputeRetentionPayout.optimal_retention_exists_NEGATIVE_dropping_hTI

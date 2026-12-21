@@ -110,3 +110,17 @@ repeated-issue price path (`PricedIssuance`, `NavPricedIssuance`) not
 re-derived; recognition quality behind subscriber cash supplied
 (Wave 8); bidding-rule governance Wave 9. No number about a real
 economy. Manifest, lakefile and axiom log entries are integrated.
+
+## Backfill audit
+
+14 declarations (1 structure, 2 definitions, 11 theorems), each with
+`#print axioms`. Witness: `issue_clears_at_pstar_witness` applies
+`issue_clears_at_pstar` by name at value `3`, issue size `1`, sold
+fraction `1 / 2`, subscriber cash `2`: the issue clears at the
+no-arbitrage price `2` and proceeds are `1`. NEGATIVE:
+`issue_clears_at_pstar_NEGATIVE` drops the single named hypothesis
+`hcash` (cash covers the sold fraction at `pstar`) in the same model
+with cash `1 / 2`; the clearing price is the cash-limited `1`, not
+`2`. Both carry qualified `#print axioms`. Label: PARTIAL, retained,
+not upgraded. Not compiled in this backfill round; no CI verdict in
+evidence.

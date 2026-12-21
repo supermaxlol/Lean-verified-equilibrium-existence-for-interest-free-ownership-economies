@@ -422,6 +422,40 @@ theorem priority_not_elimination (w : Waterfall)
       (fun _ _ => 0) (fun _ _ => 0) (fun t => by simp)
     exact hne.1 s
 
+/-- Concrete witness for `supplier_seniority_continuity` at receipts
+`6`, supplier due `4`, replacement due `3` and owner due `5`; all three
+hypotheses are checked and the headline is applied by name. -/
+theorem supplier_seniority_continuity_witness :
+    (0 : ℝ) < 4 ∧ (4 : ℝ) ≤ 6 ∧ (6 : ℝ) - 5 < 4 ∧
+      (paySupplier ⟨(6 : ℝ), 4, 3, 5⟩ = 4 ∧
+        paySupplierOwnerFirst ⟨(6 : ℝ), 4, 3, 5⟩ < 4 ∧
+        0 < (4 : ℝ) - paySupplierOwnerFirst ⟨(6 : ℝ), 4, 3, 5⟩) := by
+  refine ⟨by norm_num, by norm_num, by norm_num, ?_⟩
+  exact supplier_seniority_continuity _
+    (by show (0 : ℝ) < 4
+        norm_num)
+    (by show (4 : ℝ) ≤ 6
+        norm_num)
+    (by show (6 : ℝ) - 5 < 4
+        norm_num)
+
+/-- NEGATIVE for `supplier_seniority_continuity`, dropping the named
+hypothesis `hcover : w.supplierDue ≤ w.receipts` in the same waterfall
+(supplier due `4`, replacement due `3`, owner due `5`) with receipts
+`3`: `hspos` and `hshort` still hold, but supplier seniority pays
+`min 4 3 = 3`, not the supplier due in full, so the continuity leg
+fails. -/
+theorem supplier_seniority_continuity_NEGATIVE_dropping_hcover :
+    (0 : ℝ) < 4 ∧ ¬ ((4 : ℝ) ≤ 3) ∧ (3 : ℝ) - 5 < 4 ∧
+      ¬ (paySupplier ⟨(3 : ℝ), 4, 3, 5⟩ = 4 ∧
+        paySupplierOwnerFirst ⟨(3 : ℝ), 4, 3, 5⟩ < 4 ∧
+        0 < (4 : ℝ) - paySupplierOwnerFirst ⟨(3 : ℝ), 4, 3, 5⟩) := by
+  refine ⟨by norm_num, by norm_num, by norm_num, ?_⟩
+  intro h
+  have hpay : min (4 : ℝ) 3 = 4 := h.1
+  rw [min_eq_right (by norm_num)] at hpay
+  norm_num at hpay
+
 #print axioms ComputeSupplierOwnerLossPriority.Waterfall
 #print axioms ComputeSupplierOwnerLossPriority.operatingDue
 #print axioms ComputeSupplierOwnerLossPriority.paySupplier
@@ -439,5 +473,7 @@ theorem priority_not_elimination (w : Waterfall)
 #print axioms ComputeSupplierOwnerLossPriority.optimal_priority_boundary
 #print axioms ComputeSupplierOwnerLossPriority.senior_fixed_claim_reintroduces_default
 #print axioms ComputeSupplierOwnerLossPriority.priority_not_elimination
+#print axioms ComputeSupplierOwnerLossPriority.supplier_seniority_continuity_witness
+#print axioms ComputeSupplierOwnerLossPriority.supplier_seniority_continuity_NEGATIVE_dropping_hcover
 
 end ComputeSupplierOwnerLossPriority

@@ -607,4 +607,68 @@ theorem recovery_path_system_viable {J : Type*} [Fintype J]
 
 #print axioms PostShockComputeRecovery.recovery_path_system_viable
 
+/-- Concrete witness for `capital_recovery_path`, applied by name at
+`S = Unit` with total outflow rate `1 / 2` in the single state,
+constant policy investment `1`, post-shock stock `0`, and band
+parameters `Ilo = Ihi = 1`, `δlo = δhi = 1 / 2`: the stock reaches
+within `1` of the lower band edge `2` in finite steps and never
+exceeds the upper edge `2`. -/
+theorem capital_recovery_path_witness :
+    ∃ t : ℕ, (2 : ℝ) - 1
+        ≤ pathKc
+          (⟨fun _ _ => (1 : ℝ),
+            ⟨fun _ _ => by norm_num, fun _ => by simp⟩,
+            fun _ => (1 : ℝ), fun _ => one_pos,
+            fun _ => (1 / 2 : ℝ), fun _ => (0 : ℝ), fun _ => (0 : ℝ),
+            fun _ => ⟨by norm_num, by norm_num, by norm_num,
+              by norm_num⟩⟩ : TechShock Unit)
+          (fun _ _ => (1 : ℝ)) (fun _ => Unit.unit) 0 t ∧
+      pathKc
+          (⟨fun _ _ => (1 : ℝ),
+            ⟨fun _ _ => by norm_num, fun _ => by simp⟩,
+            fun _ => (1 : ℝ), fun _ => one_pos,
+            fun _ => (1 / 2 : ℝ), fun _ => (0 : ℝ), fun _ => (0 : ℝ),
+            fun _ => ⟨by norm_num, by norm_num, by norm_num,
+              by norm_num⟩⟩ : TechShock Unit)
+          (fun _ _ => (1 : ℝ)) (fun _ => Unit.unit) 0 t ≤ 2 := by
+  obtain ⟨t, ht1, ht2⟩ := (capital_recovery_path (S := Unit)
+    (⟨fun _ _ => (1 : ℝ),
+      ⟨fun _ _ => by norm_num, fun _ => by simp⟩,
+      fun _ => (1 : ℝ), fun _ => one_pos,
+      fun _ => (1 / 2 : ℝ), fun _ => (0 : ℝ), fun _ => (0 : ℝ),
+      fun _ => ⟨by norm_num, by norm_num, by norm_num,
+        by norm_num⟩⟩ : TechShock Unit)
+    (fun _ _ => (1 : ℝ)) (fun _ => Unit.unit) 0 1 1 (1 / 2) (1 / 2)
+    (by norm_num) (le_refl (1 / 2)) (by norm_num)
+    (fun _ => ⟨by norm_num [δcS], by norm_num [δcS]⟩)
+    (by norm_num) (le_refl (1 : ℝ))
+    (fun _ _ => ⟨le_refl (1 : ℝ), le_refl (1 : ℝ)⟩)
+    (le_refl (0 : ℝ)) (by norm_num)).2 1 one_pos
+  have h2 : (1 : ℝ) / (1 / 2) = 2 := by norm_num
+  rw [h2] at ht1 ht2
+  exact ⟨t, ht1, ht2⟩
+
+/-- NEGATIVE for `capital_recovery_path`, dropping the single named
+hypothesis `hbelow` (`Kc0 ≤ Ilo / δhi`) in the same `Unit` model:
+outflow rate `1 / 2`, constant investment `1`, band edges both `2`,
+but post-shock stock `10`, so `hbelow` fails as `10 ≤ 2` is false
+while every other hypothesis still holds. The upper-edge conclusion
+fails already at `t = 0`, where the stock is `10`. -/
+theorem capital_recovery_path_NEGATIVE :
+    ¬ ∀ t : ℕ, pathKc
+        (⟨fun _ _ => (1 : ℝ),
+          ⟨fun _ _ => by norm_num, fun _ => by simp⟩,
+          fun _ => (1 : ℝ), fun _ => one_pos,
+          fun _ => (1 / 2 : ℝ), fun _ => (0 : ℝ), fun _ => (0 : ℝ),
+          fun _ => ⟨by norm_num, by norm_num, by norm_num,
+            by norm_num⟩⟩ : TechShock Unit)
+        (fun _ _ => (1 : ℝ)) (fun _ => Unit.unit) 10 t ≤ 2 := by
+  intro h
+  have h0 := h 0
+  simp only [pathKc] at h0
+  norm_num at h0
+
+#print axioms PostShockComputeRecovery.capital_recovery_path_witness
+#print axioms PostShockComputeRecovery.capital_recovery_path_NEGATIVE
+
 end PostShockComputeRecovery

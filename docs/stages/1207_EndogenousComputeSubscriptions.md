@@ -108,3 +108,17 @@ optimality is a hypothesis at the Stage 1182 margin, not re-derived;
 recognition quality behind the B2 leg is supplied (Wave 8). No
 equilibrium beyond the stated clearing is claimed, and no number about
 a real economy.
+
+## Backfill audit
+
+13 declarations (1 structure, 2 definitions, 10 theorems), each with
+`#print axioms`. Witness: `subscription_clearing_exists_witness`
+applies `subscription_clearing_exists` by name at `ι = Unit`,
+saving `10`, retained cash `2`, amount sought `7`: a common
+allocation rate in `[0, 1]` clears the issue. NEGATIVE:
+`subscription_clearing_exists_NEGATIVE` drops the single named
+hypothesis `hagg` (positive aggregate saving) in the same model with
+saving `0`; subscribed funds stay at the retained `2`, so no rate in
+`[0, 1]` clears `7`. Both carry qualified `#print axioms`. Label:
+PARTIAL, retained, not upgraded. Not compiled in this backfill
+round; no CI verdict in evidence.

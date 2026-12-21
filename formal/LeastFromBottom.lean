@@ -73,7 +73,7 @@ theorem kleene_cube (hmap : ∀ τ ∈ cube J, f τ ∈ cube J)
   set x : ℕ → J → ℝ := fun n => f^[n] 0 with hx
   have hxc : ∀ n, x n ∈ cube J := iter_cube hmap
   have hxm : Monotone x := iter_mono hmap hmono
-  have bdd : ∀ j, BddAbove (range fun n => x n j) := fun j =>
+  have bdd : ∀ j, BddAbove (Set.range fun n => x n j) := fun j =>
     ⟨1, by rintro _ ⟨n, rfl⟩; exact (hxc n j (mem_univ _)).2⟩
   set s : J → ℝ := fun i => ⨆ n, x n i with hs
   have hsc : s ∈ cube J := fun j _ =>
@@ -98,21 +98,21 @@ section med
 variable {ι : Type*} [Fintype ι]
 
 /-- (ii) The lowest median is monotone in the favourites. -/
-theorem rmed_mono {w t t' : ι → ℝ} (hw : ∀ k, 0 ≤ w k) (ht : ∀ k, t k ∈ Icc (0 : ℝ) 1)
-    (ht' : ∀ k, t' k ∈ Icc (0 : ℝ) 1) (h : ∀ k, t k ≤ t' k) : rmed w t ≤ rmed w t' :=
+theorem rmed_mono {w t t' : ι → ℝ} (hw : ∀ k, 0 ≤ w k) (ht : ∀ k, t k ∈ Set.Icc (0 : ℝ) 1)
+    (ht' : ∀ k, t' k ∈ Set.Icc (0 : ℝ) 1) (h : ∀ k, t k ≤ t' k) : rmed w t ≤ rmed w t' :=
   rmed_le hw ht (rmed_mem hw ht') (low_mono_set hw (fun k hk => (h k).trans hk) (rmed_low hw ht'))
 
 /-- (ii) The lowest median is continuous from below along rising sequences. -/
 theorem rmed_cont {w : ι → ℝ} (hw : ∀ k, 0 ≤ w k) {t : ℕ → ι → ℝ} (hmono : Monotone t)
-    (ht : ∀ n k, t n k ∈ Icc (0 : ℝ) 1) :
+    (ht : ∀ n k, t n k ∈ Set.Icc (0 : ℝ) 1) :
     rmed w (fun k => ⨆ n, t n k) ≤ ⨆ n, rmed w (t n) := by
-  have bk : ∀ k, BddAbove (range fun n => t n k) := fun k => ⟨1, by rintro _ ⟨n, rfl⟩; exact (ht n k).2⟩
-  have bm : BddAbove (range fun n => rmed w (t n)) :=
+  have bk : ∀ k, BddAbove (Set.range fun n => t n k) := fun k => ⟨1, by rintro _ ⟨n, rfl⟩; exact (ht n k).2⟩
+  have bm : BddAbove (Set.range fun n => rmed w (t n)) :=
     ⟨1, by rintro _ ⟨n, rfl⟩; exact (rmed_mem hw (ht n)).2⟩
   set L := ⨆ n, rmed w (t n) with hLdef
-  have hts : ∀ k, (fun k => ⨆ n, t n k) k ∈ Icc (0 : ℝ) 1 := fun k =>
+  have hts : ∀ k, (fun k => ⨆ n, t n k) k ∈ Set.Icc (0 : ℝ) 1 := fun k =>
     ⟨(ht 0 k).1.trans (le_ciSup (bk k) 0), ciSup_le fun n => (ht n k).2⟩
-  have hL : L ∈ Icc (0 : ℝ) 1 :=
+  have hL : L ∈ Set.Icc (0 : ℝ) 1 :=
     ⟨(rmed_mem hw (ht 0)).1.trans (le_ciSup bm 0), ciSup_le fun n => (rmed_mem hw (ht n)).2⟩
   have hn : ∀ k, ∃ n, L < (⨆ m, t m k) → L < t n k := fun k => by
     by_cases h : L < ⨆ m, t m k
@@ -120,7 +120,7 @@ theorem rmed_cont {w : ι → ℝ} (hw : ∀ k, 0 ≤ w k) {t : ℕ → ι → �
       exact ⟨n, fun _ => hn⟩
     · exact ⟨0, fun h' => absurd h' h⟩
   choose nk hnk using hn
-  set N := univ.sup nk
+  set N := Finset.univ.sup nk
   have hlowN : Low w (t N) L :=
     low_mono_set hw (fun k hk => hk.trans (le_ciSup bm N)) (rmed_low hw (ht N))
   have hlow : Low w (fun k => ⨆ n, t n k) L := low_mono_set hw (fun k hk => by
@@ -141,7 +141,7 @@ def learn (fav : J → Hh → (J → ℝ) → ℝ) (wc : J → Hh → ℝ) (τ :
 
 /-- (iii) Learning from the bottom. -/
 theorem least_from_bottom {fav : J → Hh → (J → ℝ) → ℝ} {wc : J → Hh → ℝ} (hw : ∀ j k, 0 ≤ wc j k)
-    (hI : ∀ j k τ, fav j k τ ∈ Icc (0 : ℝ) 1)
+    (hI : ∀ j k τ, fav j k τ ∈ Set.Icc (0 : ℝ) 1)
     (hmono : ∀ j k (τ τ' : J → ℝ), τ ≤ τ' → fav j k τ ≤ fav j k τ') :
     Monotone (fun n => (learn fav wc)^[n] 0) ∧
     (∀ τ' ∈ Fore fav (fun j k _ => wc j k), ∀ n, (learn fav wc)^[n] 0 ≤ τ') ∧
@@ -161,9 +161,9 @@ theorem least_from_bottom {fav : J → Hh → (J → ℝ) → ℝ} {wc : J → H
       learn fav wc (fun i => ⨆ n, τ n i) ≤ fun i => ⨆ n, learn fav wc (τ n) i := by
     intro τ hτ hτc j
     have hu : Monotone fun n => fun k => fav j k (τ n) := fun a b hab k => hmono j k _ _ (hτ hab)
-    have bu : ∀ k, BddAbove (range fun n => fav j k (τ n)) :=
+    have bu : ∀ k, BddAbove (Set.range fun n => fav j k (τ n)) :=
       fun k => ⟨1, by rintro _ ⟨n, rfl⟩; exact (hI j k _).2⟩
-    have hus : ∀ k, (fun k => ⨆ n, fav j k (τ n)) k ∈ Icc (0 : ℝ) 1 := fun k =>
+    have hus : ∀ k, (fun k => ⨆ n, fav j k (τ n)) k ∈ Set.Icc (0 : ℝ) 1 := fun k =>
       ⟨(hI j k _).1.trans (le_ciSup (bu k) 0), ciSup_le fun n => (hI j k _).2⟩
     have a := rmed_mono (hw j) (fun k => hI j k (fun i => ⨆ n, τ n i)) hus (fun k => hc j k τ hτ hτc)
     exact a.trans (rmed_cont (hw j) hu (fun n k => hI j k (τ n)))
@@ -185,7 +185,7 @@ def wr (τ : Unit → ℝ) : Fin 2 → ℝ := ![τ (), 1 - τ ()]
 /-- Learning with reacting weights. -/
 def learnR (τ : Unit → ℝ) : Unit → ℝ := fun _ => rmed (wr τ) t0
 
-lemma t0_mem : ∀ k, t0 k ∈ Icc (0 : ℝ) 1 := by
+lemma t0_mem : ∀ k, t0 k ∈ Set.Icc (0 : ℝ) 1 := by
   intro k; fin_cases k <;> simp [t0]
 
 lemma learnR_zero : learnR 0 = fun _ => 1 := by
@@ -246,7 +246,7 @@ theorem least_from_bottom_witness :
     fun _ _ => zero_le_one
   have hI : ∀ (j k : Unit) (τ : Unit → ℝ),
       (fun _ _ _ => (1 / 2 : ℝ) : Unit → Unit → (Unit → ℝ) → ℝ) j k τ ∈
-        Icc (0 : ℝ) 1 :=
+        Set.Icc (0 : ℝ) 1 :=
     fun _ _ _ => ⟨by norm_num, by norm_num⟩
   have hmono : ∀ (j k : Unit) (τ τ' : Unit → ℝ), τ ≤ τ' →
       (fun _ _ _ => (1 / 2 : ℝ) : Unit → Unit → (Unit → ℝ) → ℝ) j k τ ≤
@@ -266,16 +266,16 @@ theorem least_from_bottom_without_monotone_NEGATIVE :
     (∀ j k : Unit, 0 ≤ (fun _ _ => (1 : ℝ) : Unit → Unit → ℝ) j k) ∧
     (∀ (j k : Unit) (τ : Unit → ℝ),
       (fun _ _ τ => 1 - min (max (τ ()) 0) 1 :
-        Unit → Unit → (Unit → ℝ) → ℝ) j k τ ∈ Icc (0 : ℝ) 1) ∧
+        Unit → Unit → (Unit → ℝ) → ℝ) j k τ ∈ Set.Icc (0 : ℝ) 1) ∧
     ¬ Monotone (fun n : ℕ =>
       (learn (fun _ _ τ => 1 - min (max (τ ()) 0) 1 :
           Unit → Unit → (Unit → ℝ) → ℝ)
         (fun _ _ => (1 : ℝ) : Unit → Unit → ℝ))^[n] 0) := by
-  have hrmed : ∀ t : Unit → ℝ, t () ∈ Icc (0 : ℝ) 1 →
+  have hrmed : ∀ t : Unit → ℝ, t () ∈ Set.Icc (0 : ℝ) 1 →
       rmed (fun _ => (1 : ℝ)) t = t () := by
     intro t ht
     have hw : ∀ k : Unit, (0 : ℝ) ≤ (fun _ => (1 : ℝ)) k := fun _ => zero_le_one
-    have ht' : ∀ k : Unit, t k ∈ Icc (0 : ℝ) 1 := fun k => by
+    have ht' : ∀ k : Unit, t k ∈ Set.Icc (0 : ℝ) 1 := fun k => by
       cases k
       exact ht
     refine le_antisymm (rmed_le hw ht' ht ?_) ?_
@@ -296,8 +296,8 @@ theorem least_from_bottom_without_monotone_NEGATIVE :
     show rmed (fun _ => (1 : ℝ)) (fun _ => 1 - min (max (0 : ℝ) 0) 1) = 1
     have hc : (1 : ℝ) - min (max (0 : ℝ) 0) 1 = 1 := by
       rw [max_self, min_eq_left zero_le_one, sub_zero]
-    have ht : (fun _ => (1 : ℝ) - min (max (0 : ℝ) 0) 1) () ∈ Icc (0 : ℝ) 1 := by
-      show (1 : ℝ) - min (max (0 : ℝ) 0) 1 ∈ Icc (0 : ℝ) 1
+    have ht : (fun _ => (1 : ℝ) - min (max (0 : ℝ) 0) 1) () ∈ Set.Icc (0 : ℝ) 1 := by
+      show (1 : ℝ) - min (max (0 : ℝ) 0) 1 ∈ Set.Icc (0 : ℝ) 1
       rw [hc]
       exact ⟨zero_le_one, le_rfl⟩
     rw [hrmed _ ht]
@@ -313,22 +313,22 @@ theorem least_from_bottom_without_monotone_NEGATIVE :
     have hc : (1 : ℝ) - min (max (1 : ℝ) 0) 1 = 0 := by
       rw [max_eq_left zero_le_one, min_self]
       norm_num
-    have ht : (fun _ => (1 : ℝ) - min (max (1 : ℝ) 0) 1) () ∈ Icc (0 : ℝ) 1 := by
-      show (1 : ℝ) - min (max (1 : ℝ) 0) 1 ∈ Icc (0 : ℝ) 1
+    have ht : (fun _ => (1 : ℝ) - min (max (1 : ℝ) 0) 1) () ∈ Set.Icc (0 : ℝ) 1 := by
+      show (1 : ℝ) - min (max (1 : ℝ) 0) 1 ∈ Set.Icc (0 : ℝ) 1
       rw [hc]
       exact ⟨le_rfl, zero_le_one⟩
     rw [hrmed _ ht]
     exact hc
   refine ⟨fun _ _ => zero_le_one, ?_, ?_⟩
   · intro j k τ
-    show (1 : ℝ) - min (max (τ ()) 0) 1 ∈ Icc (0 : ℝ) 1
+    show (1 : ℝ) - min (max (τ ()) 0) 1 ∈ Set.Icc (0 : ℝ) 1
     have h1 : (0 : ℝ) ≤ min (max (τ ()) 0) 1 :=
       le_min (le_max_right _ _) zero_le_one
     have h2 : min (max (τ ()) 0) 1 ≤ 1 := min_le_right _ _
     exact ⟨by linarith, by linarith⟩
   · intro hmono
     have h := hmono (by norm_num : (1 : ℕ) ≤ 2) ()
-    rw [e1, e2] at h
+    simp only [e1, e2] at h
     norm_num at h
 
 end LeastFromBottom

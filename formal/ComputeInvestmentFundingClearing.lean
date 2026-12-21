@@ -434,6 +434,69 @@ theorem cheap_equity_not_cheap_capacity {ι : Type*} [Fintype ι]
     (ι := ι) (A := A) (α := α) (β := β) (K0 := K0) (q := q) hq θ lam
     h t
 
+/-- Concrete witness for `funding_split_of_supplied_funds`, applied
+by name at `ι = Unit`: saving `10` at allocation rate `1 / 2` plus
+retained `2` clears the amount sought `7`; the issue has value `3`,
+size `1`, sold fraction `1 / 2`, cash `2`; savings `10` plus retained
+`2` fund either priority, goods `5` with compute residual `7`, or
+compute `4` with goods residual `8`, each split totalling `12`.
+Return equalisation holds at `A = K = L = C = q = 1` and
+`α = γ = δ = δc = p = 0`, where both returns are `1`. -/
+theorem funding_split_of_supplied_funds_witness :
+    ∃ f f' : FundingClearing, f.invGoods = 5 ∧
+      f.invComputeCash = 7 ∧ f'.invGoods = 8 ∧
+      f'.invComputeCash = 4 ∧
+      f.invGoods + f.invComputeCash = 12 := by
+  have hclear : EndogenousComputeSubscriptions.Clears
+      (⟨fun _ => (10 : ℝ), fun _ => (1 / 2 : ℝ), 2, 7⟩ :
+        EndogenousComputeSubscriptions.SubscriptionMarket Unit) := by
+    show EndogenousComputeSubscriptions.subscribed
+        (⟨fun _ => (10 : ℝ), fun _ => (1 / 2 : ℝ), 2, 7⟩ :
+          EndogenousComputeSubscriptions.SubscriptionMarket Unit) = 7
+    unfold EndogenousComputeSubscriptions.subscribed
+    simp only [Finset.univ_unique, Finset.sum_singleton]
+    show (1 / 2 : ℝ) * 10 + 2 = 7
+    norm_num
+  have heq : PartialDepreciationHouseholdSaving.grossReturn
+        1 0 0 0 1 1 1
+      = HouseholdPortfolioComputeEquilibrium.computeReturn 0 0 1 := by
+    unfold PartialDepreciationHouseholdSaving.grossReturn
+      HouseholdPortfolioComputeEquilibrium.computeReturn
+      ComputeAugmentedProduction.rentC
+    norm_num
+  obtain ⟨f, f', h1, h2, h3, h4, -, -, -, -, hsum, -, -, -, -, -, -⟩ :=
+    funding_split_of_supplied_funds (ι := Unit)
+      ⟨fun _ => (10 : ℝ), fun _ => (1 / 2 : ℝ), 2, 7⟩ hclear
+      ⟨3, 1, 1 / 2, 2⟩ one_pos (by norm_num) 10 2 5 4
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num) (by norm_num)
+      1 0 0 0 1 1 1 0 0 1 heq
+  refine ⟨f, f', h1, ?_, ?_, h3, ?_⟩
+  · rw [h2]
+    norm_num
+  · rw [h4]
+    norm_num
+  · rw [hsum]
+    norm_num
+
+/-- NEGATIVE for `funding_split_of_supplied_funds`, dropping the
+single named hypothesis `hg0le` (desired goods investment fits
+inside savings plus retained cash) in the same funds model with
+savings `10` and retained `2`: at desired goods investment `20`,
+above the total `12`, no funding clearing with those savings and
+retained cash has nonnegative compute investment, since the funding
+identity would force it to `-8`. -/
+theorem funding_split_of_supplied_funds_NEGATIVE :
+    ¬ ∃ f : FundingClearing, f.invGoods = 20 ∧ f.savings = 10 ∧
+      f.retained = 2 ∧ 0 ≤ f.invComputeCash := by
+  rintro ⟨f, hgoods, hsavings, hretained, hcompute⟩
+  have hid := f.hfund.identity
+  rw [hgoods, hsavings, hretained] at hid
+  linarith
+
+#print axioms ComputeInvestmentFundingClearing.funding_split_of_supplied_funds_witness
+#print axioms ComputeInvestmentFundingClearing.funding_split_of_supplied_funds_NEGATIVE
+
 end ComputeInvestmentFundingClearing
 
 #print axioms ComputeInvestmentFundingClearing.FundingClearing

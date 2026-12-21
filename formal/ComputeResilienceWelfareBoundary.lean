@@ -669,6 +669,47 @@ theorem no_free_resilience (Y L : S → ℝ) (κ : ℝ)
       mul_lt_mul_of_pos_left hR hκ
     linarith
 
+/-- Concrete witness for `resilience_frontier`, applied by name at
+`S = Unit` with law `1`, income `10`, loss `3`, holding cost `1 / 4`,
+reserve raised from `3` to `4` at unchanged premium `0`: past full
+cover, expected consumption strictly falls and insolvent mass is
+already `0` at both reserves. -/
+theorem resilience_frontier_witness :
+    (frontier (fun _ => (1 : ℝ)) (fun _ => (10 : ℝ))
+        (fun _ => (3 : ℝ)) (1 / 4) ⟨4, 0, 0, 0⟩).1
+      < (frontier (fun _ => (1 : ℝ)) (fun _ => (10 : ℝ))
+        (fun _ => (3 : ℝ)) (1 / 4) ⟨3, 0, 0, 0⟩).1 ∧
+    (frontier (fun _ => (1 : ℝ)) (fun _ => (10 : ℝ))
+        (fun _ => (3 : ℝ)) (1 / 4) ⟨3, 0, 0, 0⟩).2.1 = 0 ∧
+    (frontier (fun _ => (1 : ℝ)) (fun _ => (10 : ℝ))
+        (fun _ => (3 : ℝ)) (1 / 4) ⟨4, 0, 0, 0⟩).2.1 = 0 :=
+  (resilience_frontier (S := Unit) (κ := (1 / 4 : ℝ)) (fun _ => (1 : ℝ))
+    (fun _ => (10 : ℝ)) (fun _ => (3 : ℝ))
+    (fun _ => by norm_num) (by simp) (by norm_num)
+    ⟨3, 0, 0, 0⟩ ⟨4, 0, 0, 0⟩ rfl (by norm_num)).2.2.2.2
+    (by norm_num) (by norm_num) (fun _ => le_refl (3 : ℝ))
+
+/-- NEGATIVE for `resilience_frontier`, dropping the single named
+hypothesis `hprem` (premium unchanged) in the same `Unit` model:
+law `1`, income `10`, loss `3`, holding cost `1 / 4`, reserve raised
+from `3` to `4` past full cover, but the premium falls from `0` to
+`-10`. The expected-consumption leg of the frontier conclusion
+fails: expected consumption is `19` at the larger reserve, not
+below `37 / 4` at the smaller reserve. -/
+theorem resilience_frontier_NEGATIVE :
+    ¬ (∑ s : Unit, (1 : ℝ) * consAt (fun _ => (10 : ℝ))
+        (fun _ => (3 : ℝ)) (1 / 4) ⟨4, -10, 0, 0⟩ s)
+      < ∑ s : Unit, (1 : ℝ) * consAt (fun _ => (10 : ℝ))
+        (fun _ => (3 : ℝ)) (1 / 4) ⟨3, 0, 0, 0⟩ s := by
+  unfold consAt
+  simp only [Finset.univ_unique, Finset.sum_singleton]
+  show ¬ (1 : ℝ) * (10 - (1 / 4) * 4 - -10 - max (3 - 4) 0)
+    < (1 : ℝ) * (10 - (1 / 4) * 3 - 0 - max (3 - 3) 0)
+  norm_num
+
+#print axioms ComputeResilienceWelfareBoundary.resilience_frontier_witness
+#print axioms ComputeResilienceWelfareBoundary.resilience_frontier_NEGATIVE
+
 end ComputeResilienceWelfareBoundary
 
 #print axioms ComputeResilienceWelfareBoundary.ResiliencePolicy

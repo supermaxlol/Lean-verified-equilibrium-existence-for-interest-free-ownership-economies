@@ -77,9 +77,18 @@ the safe factor `β` is a state-price normalisation.
   `state_prices_not_unique_incomplete`): untraded-component value is
   interval-valued.
 
+- Backfill witness/NEGATIVE (added in this round, not compiled here;
+  CI confirmation pending): `issue_price_anchor_witness` applies
+  `issue_price_anchor` by name at `V = 10`, `N = 2`, `n = 2`, `π = 6`
+  with both hypotheses checked;
+  `issue_price_anchor_NEGATIVE_dropping_hn` drops the named hypothesis
+  `hn : 0 < n` in the same model with `n = -1`, where the
+  above-fair-price subscriber gain is `2`, not negative. Status stays
+  PARTIAL; no label upgrade.
+
 Definitions: `equityValue` (Stage 1197 `priceOf` of the enterprise
 claim), `bookValue` (replacement-cost mark), `ownerClaim` (Stage 1126
-`cashFlow` at state-contingent price). 12 declarations, each with
+`cashFlow` at state-contingent price). 14 declarations, each with
 `#print axioms`.
 
 ## Built on
