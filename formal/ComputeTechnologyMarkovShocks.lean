@@ -585,8 +585,7 @@ theorem output_shares_statewise_NEGATIVE_dropping_hK :
           (1 / 4) (1 / 4) 0 1 1 := by
   refine ⟨by norm_num, fun h => ?_⟩
   have h0 := h 0
-  simp [ComputeAugmentedProduction.Y,
-    Real.zero_rpow (show (1 / 4 : ℝ) ≠ 0 by norm_num)] at h0
+  simp [ComputeAugmentedProduction.Y] at h0
 
 end ComputeTechnologyMarkovShocks
 

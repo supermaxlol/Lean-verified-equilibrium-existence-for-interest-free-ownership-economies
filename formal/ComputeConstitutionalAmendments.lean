@@ -734,6 +734,45 @@ theorem entrenchment_not_protection :
     rw [hcompl]
     norm_num [VotingPower.weight, Fin.sum_univ_three]
 
+/-- Backfill witness (non-vacuity): `entrenchment_binds` applied by
+name at weights `![2, 2, 3]`, giving its exhibited blocking leg.
+Stage label unchanged: PARTIAL. -/
+theorem entrenchment_binds_witness :
+    ComputeGovernanceCoalitions.Blocking ![2, 2, 3] (2 / 3) {2} ∧
+      ∀ (c : Constitution) (a : Amendment),
+        c.amendQuota = 2 / 3 → a.entrenched = true →
+        ¬ Amends ![2, 2, 3] c a ({2} : Finset (Fin 3))ᶜ :=
+  (entrenchment_binds (ι := Fin 3) (w := ![2, 2, 3])
+    (by intro i; fin_cases i; norm_num)).2.2.2
+
+/-- Backfill NEGATIVE: `entrenchment_binds` with its named hypothesis
+`hw : ∀ i, 0 ≤ w i` dropped. At weights `![-10, 0]` (negative total)
+the quota-monotonicity leg fails: `{1}` is decisive at quota `1`
+but not at quota `0`, although `0 ≤ 1`. Same model, one hypothesis
+removed; no label change. -/
+theorem entrenchment_binds_negative_without_hw :
+    ¬ ∀ (c : Constitution) (S : Finset (Fin 2)),
+      c.quota ≤ c.amendQuota →
+      VotingPower.Decisive ![-10, 0] c.amendQuota S →
+      VotingPower.Decisive ![-10, 0] c.quota S := by
+  intro h
+  have hdec := h
+    { lo := 0
+      quota := 0
+      amendQuota := 1
+      voteCap := 1
+      auditBudget := 0
+      attestK := 1
+      attestWindow := 0
+      version := 0 }
+    {1} (by norm_num)
+    (by norm_num [VotingPower.Decisive, VotingPower.weight,
+      Fin.sum_univ_two])
+  norm_num [VotingPower.Decisive, VotingPower.weight,
+    Fin.sum_univ_two] at hdec
+
+#print axioms ComputeConstitutionalAmendments.entrenchment_binds_witness
+#print axioms ComputeConstitutionalAmendments.entrenchment_binds_negative_without_hw
 #print axioms ComputeConstitutionalAmendments.Constitution
 #print axioms ComputeConstitutionalAmendments.Amendment
 #print axioms ComputeConstitutionalAmendments.Amends

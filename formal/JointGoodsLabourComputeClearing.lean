@@ -318,7 +318,7 @@ theorem joint_clearing_consistent_witness :
       (1 / 4) * 1 + (1 / 4) * 1
         = netOutput 1 (1 / 4) (1 / 2) 1 1 1 (fun _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) ∧
       (1 / 2 : ℝ) = (1 / 2) * Y 1 (1 / 4) (1 / 2) 1 1 1 ∧
-      1 / 4 + 1 / 4 = (1 / 4) * 1 + (1 / 4) * 1 ∧
+      (1 / 4 : ℝ) + 1 / 4 = (1 / 4) * 1 + (1 / 4) * 1 ∧
       NetOutputAfterComputeCosts.inputDiversion (fun _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 = 1 / 2 :=
   joint_clearing_consistent 1 (1 / 4) (1 / 2) 1 1 1 (1 / 4) (1 / 4)
     (1 / 2) (1 / 4) (1 / 4) (1 / 2) (fun _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))
@@ -351,7 +351,7 @@ theorem joint_clearing_consistent_NEGATIVE_dropping_hp :
         (1 / 4) * 1 + (1 / 4) * 1
           = netOutput 1 (1 / 4) (1 / 2) 1 1 1 (fun _ : Fin 1 => (-1 / 2 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) ∧
         (-1 / 2 : ℝ) = (1 / 2) * Y 1 (1 / 4) (1 / 2) 1 1 1 ∧
-        1 + 1 / 2 = (1 / 4) * 1 + (1 / 4) * 1 ∧
+        (1 : ℝ) + 1 / 2 = (1 / 4) * 1 + (1 / 4) * 1 ∧
         NetOutputAfterComputeCosts.inputDiversion (fun _ : Fin 1 => (-1 / 2 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1
           = -1 / 2) := by
   refine ⟨⟨⟨by norm_num, by norm_num, by

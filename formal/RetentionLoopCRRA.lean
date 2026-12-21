@@ -231,8 +231,14 @@ theorem crra_loop_vote_witness :
     fun k s l _ => by simp
   have hw : ∀ k : Unit, 0 ≤ (fun _ : Unit => (1 : ℝ)) k :=
     fun k => by norm_num
-  exact ⟨H, hπ, by norm_num, hpu, hpW, hw,
-    crra_loop_vote (Sx := Unit) (ι := Unit) H hπ (by norm_num) hpu hpW hw⟩
+  refine ⟨H, hπ, by norm_num, hpu, hpW, hw, ?_⟩
+  exact crra_loop_vote (J := Unit) (γ := (1 / 2 : ℝ)) (β := (1 / 4 : ℝ))
+    (R := (1 : ℝ)) (p := fun _ : Unit => (1 : ℝ))
+    (ρ := fun _ : Unit => (1 : ℝ)) (Sx := Unit) (ι := Unit)
+    (π := fun _ _ : Unit => (1 : ℝ)) (pp := fun _ _ : Unit => (1 : ℝ))
+    (qq := fun _ _ : Unit => (0 : ℝ)) (pp' := fun _ _ : Unit => (1 : ℝ))
+    (qq' := fun _ _ : Unit => (0 : ℝ)) (w := fun _ : Unit => (1 : ℝ))
+    H hπ (by norm_num) hpu hpW hw
 
 end RetentionLoopCRRA
 

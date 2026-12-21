@@ -159,3 +159,20 @@ with production (Wave 10, Stage 1244), almost-sure ruin and
 history measures. Ownership split across households is not
 unique and is not claimed to be. Manifest, lakefile and
 axiom-log entries follow CI confirmation at the wave boundary.
+
+
+## Backfill witness/NEGATIVE (not compiled locally)
+
+Check-first found no witness/NEGATIVE pair in the formal module or
+this note. Added `aggregate_funding_identity_witness` (one
+household, one project: allocation/saving/subscribed/sought `1`,
+retained `0`, goods investment `0`, compute investment `1`,
+zero-trade secondary market at price `2`; clearing and side
+hypotheses checked, headline applied by name) and
+`aggregate_funding_identity_NEGATIVE_dropping_hclear` (same model,
+sought raised to `2`, dropping the named hypothesis
+`hclear : Clears e`; other hypotheses retained,
+subscribed-equals-sought leg fails), with qualified
+`#print axioms` for both. Declaration count corrected to 12
+(10 before, +2). Status remains PARTIAL; no label upgrade. These
+additions were not compiled locally; CI is the verdict.

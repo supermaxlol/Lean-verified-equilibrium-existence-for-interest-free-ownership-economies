@@ -368,28 +368,32 @@ theorem stationary_equilibrium_exists_witness :
       1, fun _j : Unit => ⟨fun h => absurd h (lt_irrefl 1),
         fun h => absurd h (lt_irrefl 1)⟩, le_rfl, fun _h => rfl⟩
   have hsolv : ∀ j : Unit,
-      ((fun _ : Unit => ({ receipts := fun _ : ℕ => (1 : ℝ),
-          resaleProceeds := fun _ : ℕ => (0 : ℝ),
-          financeIn := fun _ : ℕ => (0 : ℝ),
-          inputCost := fun _ : ℕ => (1 : ℝ),
-          wages := fun _ : ℕ => (0 : ℝ),
-          maintenance := fun _ : ℕ => (0 : ℝ),
-          capex := fun _ : ℕ => (0 : ℝ),
-          distributions := fun _ : ℕ => (0 : ℝ),
-          reserveIn := fun _ : ℕ => (0 : ℝ),
-          reserveDraw := fun _ : ℕ => (0 : ℝ),
-          cash0 := 0, reserve0 := 0 } : Budget)) j).Valid ∧
-        ∀ T : ℕ, ((fun _ : Unit => ({ receipts := fun _ : ℕ => (1 : ℝ),
-          resaleProceeds := fun _ : ℕ => (0 : ℝ),
-          financeIn := fun _ : ℕ => (0 : ℝ),
-          inputCost := fun _ : ℕ => (1 : ℝ),
-          wages := fun _ : ℕ => (0 : ℝ),
-          maintenance := fun _ : ℕ => (0 : ℝ),
-          capex := fun _ : ℕ => (0 : ℝ),
-          distributions := fun _ : ℕ => (0 : ℝ),
-          reserveIn := fun _ : ℕ => (0 : ℝ),
-          reserveDraw := fun _ : ℕ => (0 : ℝ),
-          cash0 := 0, reserve0 := 0 } : Budget)) j).Solvent T := by
+      ((fun _ : Unit => ({
+          receipts := fun _ : ℕ => (1 : ℝ)
+          resaleProceeds := fun _ : ℕ => (0 : ℝ)
+          financeIn := fun _ : ℕ => (0 : ℝ)
+          inputCost := fun _ : ℕ => (1 : ℝ)
+          wages := fun _ : ℕ => (0 : ℝ)
+          maintenance := fun _ : ℕ => (0 : ℝ)
+          capex := fun _ : ℕ => (0 : ℝ)
+          distributions := fun _ : ℕ => (0 : ℝ)
+          reserveIn := fun _ : ℕ => (0 : ℝ)
+          reserveDraw := fun _ : ℕ => (0 : ℝ)
+          cash0 := 0
+          reserve0 := 0 } : Budget)) j).Valid ∧
+        ∀ T : ℕ, ((fun _ : Unit => ({
+          receipts := fun _ : ℕ => (1 : ℝ)
+          resaleProceeds := fun _ : ℕ => (0 : ℝ)
+          financeIn := fun _ : ℕ => (0 : ℝ)
+          inputCost := fun _ : ℕ => (1 : ℝ)
+          wages := fun _ : ℕ => (0 : ℝ)
+          maintenance := fun _ : ℕ => (0 : ℝ)
+          capex := fun _ : ℕ => (0 : ℝ)
+          distributions := fun _ : ℕ => (0 : ℝ)
+          reserveIn := fun _ : ℕ => (0 : ℝ)
+          reserveDraw := fun _ : ℕ => (0 : ℝ)
+          cash0 := 0
+          reserve0 := 0 } : Budget)) j).Solvent T := by
     intro _j
     refine ⟨⟨fun _t : ℕ => ⟨by show (0 : ℝ) ≤ 1; norm_num,
         by show (0 : ℝ) ≤ 0; norm_num, by show (0 : ℝ) ≤ 0; norm_num,
@@ -400,17 +404,19 @@ theorem stationary_equilibrium_exists_witness :
       fun _t : ℕ => by simp [Budget.reserve],
       by norm_num, by norm_num⟩, ?_⟩
     intro _T t _ht
-    have hnet : ∀ s : ℕ, ({ receipts := fun _ : ℕ => (1 : ℝ),
-        resaleProceeds := fun _ : ℕ => (0 : ℝ),
-        financeIn := fun _ : ℕ => (0 : ℝ),
-        inputCost := fun _ : ℕ => (1 : ℝ),
-        wages := fun _ : ℕ => (0 : ℝ),
-        maintenance := fun _ : ℕ => (0 : ℝ),
-        capex := fun _ : ℕ => (0 : ℝ),
-        distributions := fun _ : ℕ => (0 : ℝ),
-        reserveIn := fun _ : ℕ => (0 : ℝ),
-        reserveDraw := fun _ : ℕ => (0 : ℝ),
-        cash0 := 0, reserve0 := 0 } : Budget).net s = 0 :=
+    have hnet : ∀ s : ℕ, ({
+        receipts := fun _ : ℕ => (1 : ℝ)
+        resaleProceeds := fun _ : ℕ => (0 : ℝ)
+        financeIn := fun _ : ℕ => (0 : ℝ)
+        inputCost := fun _ : ℕ => (1 : ℝ)
+        wages := fun _ : ℕ => (0 : ℝ)
+        maintenance := fun _ : ℕ => (0 : ℝ)
+        capex := fun _ : ℕ => (0 : ℝ)
+        distributions := fun _ : ℕ => (0 : ℝ)
+        reserveIn := fun _ : ℕ => (0 : ℝ)
+        reserveDraw := fun _ : ℕ => (0 : ℝ)
+        cash0 := 0
+        reserve0 := 0 } : Budget).net s = 0 :=
       fun _s : ℕ => by
         show (1 : ℝ) + 0 + 0 - 1 - 0 - 0 - 0 - 0 = 0
         norm_num
@@ -420,17 +426,19 @@ theorem stationary_equilibrium_exists_witness :
     (fun _ : Unit => (1 : ℝ)) (fun _ : Unit => (2 : ℝ))
     (fun _ : Unit => (0 : ℝ)) (fun (_ : Unit) (_ : Unit) => (0 : ℝ))
     (fun _ : Unit => (0 : ℝ)) 1 1 1 1 0
-    (fun _ : Unit => ({ receipts := fun _ : ℕ => (1 : ℝ),
-      resaleProceeds := fun _ : ℕ => (0 : ℝ),
-      financeIn := fun _ : ℕ => (0 : ℝ),
-      inputCost := fun _ : ℕ => (1 : ℝ),
-      wages := fun _ : ℕ => (0 : ℝ),
-      maintenance := fun _ : ℕ => (0 : ℝ),
-      capex := fun _ : ℕ => (0 : ℝ),
-      distributions := fun _ : ℕ => (0 : ℝ),
-      reserveIn := fun _ : ℕ => (0 : ℝ),
-      reserveDraw := fun _ : ℕ => (0 : ℝ),
-      cash0 := 0, reserve0 := 0 } : Budget))
+    (fun _ : Unit => ({
+      receipts := fun _ : ℕ => (1 : ℝ)
+      resaleProceeds := fun _ : ℕ => (0 : ℝ)
+      financeIn := fun _ : ℕ => (0 : ℝ)
+      inputCost := fun _ : ℕ => (1 : ℝ)
+      wages := fun _ : ℕ => (0 : ℝ)
+      maintenance := fun _ : ℕ => (0 : ℝ)
+      capex := fun _ : ℕ => (0 : ℝ)
+      distributions := fun _ : ℕ => (0 : ℝ)
+      reserveIn := fun _ : ℕ => (0 : ℝ)
+      reserveDraw := fun _ : ℕ => (0 : ℝ)
+      cash0 := 0
+      reserve0 := 0 } : Budget))
     hclear (fun _j : Unit => le_rfl) (by simp)
     (fun _j : Unit => fun _t : ℕ => by show (1 : ℝ) = 1 * 1; norm_num)
     (fun _j : Unit => fun _t : ℕ => by show (1 : ℝ) = 1 * 1; norm_num)
@@ -449,67 +457,77 @@ theorem stationary_equilibrium_exists_NEGATIVE_dropping_hclear :
         ≤ (fun _ : Unit => (2 : ℝ)) j) ∧
       (∑ j : Unit, (fun _ : Unit => (0 : ℝ)) j = 0) ∧
       (∀ (j : Unit) (t : ℕ),
-        ((fun _ : Unit => ({ receipts := fun _ : ℕ => (1 : ℝ),
-          resaleProceeds := fun _ : ℕ => (0 : ℝ),
-          financeIn := fun _ : ℕ => (0 : ℝ),
-          inputCost := fun _ : ℕ => (1 : ℝ),
-          wages := fun _ : ℕ => (0 : ℝ),
-          maintenance := fun _ : ℕ => (0 : ℝ),
-          capex := fun _ : ℕ => (0 : ℝ),
-          distributions := fun _ : ℕ => (0 : ℝ),
-          reserveIn := fun _ : ℕ => (0 : ℝ),
-          reserveDraw := fun _ : ℕ => (0 : ℝ),
-          cash0 := 0, reserve0 := 0 } : Budget)) j).receipts t
+        ((fun _ : Unit => ({
+          receipts := fun _ : ℕ => (1 : ℝ)
+          resaleProceeds := fun _ : ℕ => (0 : ℝ)
+          financeIn := fun _ : ℕ => (0 : ℝ)
+          inputCost := fun _ : ℕ => (1 : ℝ)
+          wages := fun _ : ℕ => (0 : ℝ)
+          maintenance := fun _ : ℕ => (0 : ℝ)
+          capex := fun _ : ℕ => (0 : ℝ)
+          distributions := fun _ : ℕ => (0 : ℝ)
+          reserveIn := fun _ : ℕ => (0 : ℝ)
+          reserveDraw := fun _ : ℕ => (0 : ℝ)
+          cash0 := 0
+          reserve0 := 0 } : Budget)) j).receipts t
           = 1 * (fun _ : Unit => (1 : ℝ)) j) ∧
       (∀ (j : Unit) (t : ℕ),
-        ((fun _ : Unit => ({ receipts := fun _ : ℕ => (1 : ℝ),
-          resaleProceeds := fun _ : ℕ => (0 : ℝ),
-          financeIn := fun _ : ℕ => (0 : ℝ),
-          inputCost := fun _ : ℕ => (1 : ℝ),
-          wages := fun _ : ℕ => (0 : ℝ),
-          maintenance := fun _ : ℕ => (0 : ℝ),
-          capex := fun _ : ℕ => (0 : ℝ),
-          distributions := fun _ : ℕ => (0 : ℝ),
-          reserveIn := fun _ : ℕ => (0 : ℝ),
-          reserveDraw := fun _ : ℕ => (0 : ℝ),
-          cash0 := 0, reserve0 := 0 } : Budget)) j).inputCost t
+        ((fun _ : Unit => ({
+          receipts := fun _ : ℕ => (1 : ℝ)
+          resaleProceeds := fun _ : ℕ => (0 : ℝ)
+          financeIn := fun _ : ℕ => (0 : ℝ)
+          inputCost := fun _ : ℕ => (1 : ℝ)
+          wages := fun _ : ℕ => (0 : ℝ)
+          maintenance := fun _ : ℕ => (0 : ℝ)
+          capex := fun _ : ℕ => (0 : ℝ)
+          distributions := fun _ : ℕ => (0 : ℝ)
+          reserveIn := fun _ : ℕ => (0 : ℝ)
+          reserveDraw := fun _ : ℕ => (0 : ℝ)
+          cash0 := 0
+          reserve0 := 0 } : Budget)) j).inputCost t
           = (fun _ : Unit => (1 : ℝ)) j * (fun _ : Unit => (1 : ℝ)) j) ∧
       (∀ (j : Unit) (t : ℕ),
-        ((fun _ : Unit => ({ receipts := fun _ : ℕ => (1 : ℝ),
-          resaleProceeds := fun _ : ℕ => (0 : ℝ),
-          financeIn := fun _ : ℕ => (0 : ℝ),
-          inputCost := fun _ : ℕ => (1 : ℝ),
-          wages := fun _ : ℕ => (0 : ℝ),
-          maintenance := fun _ : ℕ => (0 : ℝ),
-          capex := fun _ : ℕ => (0 : ℝ),
-          distributions := fun _ : ℕ => (0 : ℝ),
-          reserveIn := fun _ : ℕ => (0 : ℝ),
-          reserveDraw := fun _ : ℕ => (0 : ℝ),
-          cash0 := 0, reserve0 := 0 } : Budget)) j).capex t
+        ((fun _ : Unit => ({
+          receipts := fun _ : ℕ => (1 : ℝ)
+          resaleProceeds := fun _ : ℕ => (0 : ℝ)
+          financeIn := fun _ : ℕ => (0 : ℝ)
+          inputCost := fun _ : ℕ => (1 : ℝ)
+          wages := fun _ : ℕ => (0 : ℝ)
+          maintenance := fun _ : ℕ => (0 : ℝ)
+          capex := fun _ : ℕ => (0 : ℝ)
+          distributions := fun _ : ℕ => (0 : ℝ)
+          reserveIn := fun _ : ℕ => (0 : ℝ)
+          reserveDraw := fun _ : ℕ => (0 : ℝ)
+          cash0 := 0
+          reserve0 := 0 } : Budget)) j).capex t
           = 1 * (fun _ : Unit => (0 : ℝ)) j) ∧
       (∀ j : Unit,
-        ((fun _ : Unit => ({ receipts := fun _ : ℕ => (1 : ℝ),
-          resaleProceeds := fun _ : ℕ => (0 : ℝ),
-          financeIn := fun _ : ℕ => (0 : ℝ),
-          inputCost := fun _ : ℕ => (1 : ℝ),
-          wages := fun _ : ℕ => (0 : ℝ),
-          maintenance := fun _ : ℕ => (0 : ℝ),
-          capex := fun _ : ℕ => (0 : ℝ),
-          distributions := fun _ : ℕ => (0 : ℝ),
-          reserveIn := fun _ : ℕ => (0 : ℝ),
-          reserveDraw := fun _ : ℕ => (0 : ℝ),
-          cash0 := 0, reserve0 := 0 } : Budget)) j).Valid ∧
-          ∀ T : ℕ, ((fun _ : Unit => ({ receipts := fun _ : ℕ => (1 : ℝ),
-            resaleProceeds := fun _ : ℕ => (0 : ℝ),
-            financeIn := fun _ : ℕ => (0 : ℝ),
-            inputCost := fun _ : ℕ => (1 : ℝ),
-            wages := fun _ : ℕ => (0 : ℝ),
-            maintenance := fun _ : ℕ => (0 : ℝ),
-            capex := fun _ : ℕ => (0 : ℝ),
-            distributions := fun _ : ℕ => (0 : ℝ),
-            reserveIn := fun _ : ℕ => (0 : ℝ),
-            reserveDraw := fun _ : ℕ => (0 : ℝ),
-            cash0 := 0, reserve0 := 0 } : Budget)) j).Solvent T) ∧
+        ((fun _ : Unit => ({
+          receipts := fun _ : ℕ => (1 : ℝ)
+          resaleProceeds := fun _ : ℕ => (0 : ℝ)
+          financeIn := fun _ : ℕ => (0 : ℝ)
+          inputCost := fun _ : ℕ => (1 : ℝ)
+          wages := fun _ : ℕ => (0 : ℝ)
+          maintenance := fun _ : ℕ => (0 : ℝ)
+          capex := fun _ : ℕ => (0 : ℝ)
+          distributions := fun _ : ℕ => (0 : ℝ)
+          reserveIn := fun _ : ℕ => (0 : ℝ)
+          reserveDraw := fun _ : ℕ => (0 : ℝ)
+          cash0 := 0
+          reserve0 := 0 } : Budget)) j).Valid ∧
+          ∀ T : ℕ, ((fun _ : Unit => ({
+            receipts := fun _ : ℕ => (1 : ℝ)
+            resaleProceeds := fun _ : ℕ => (0 : ℝ)
+            financeIn := fun _ : ℕ => (0 : ℝ)
+            inputCost := fun _ : ℕ => (1 : ℝ)
+            wages := fun _ : ℕ => (0 : ℝ)
+            maintenance := fun _ : ℕ => (0 : ℝ)
+            capex := fun _ : ℕ => (0 : ℝ)
+            distributions := fun _ : ℕ => (0 : ℝ)
+            reserveIn := fun _ : ℕ => (0 : ℝ)
+            reserveDraw := fun _ : ℕ => (0 : ℝ)
+            cash0 := 0
+            reserve0 := 0 } : Budget)) j).Solvent T) ∧
       ¬ ClearsAt (fun _ : Unit => (1 : ℝ)) (fun _ : Unit => (2 : ℝ))
           (fun (_ : Unit) (_ : Unit) => (0 : ℝ))
           (fun _ : Unit => (0 : ℝ)) (-1) 1 (-1)
@@ -519,28 +537,32 @@ theorem stationary_equilibrium_exists_NEGATIVE_dropping_hclear :
           (fun (_ : Unit) (_ : ℕ) => (0 : ℝ)) (fun _ : ℕ => (-1 : ℝ)) 1
           (fun _ : ℕ => (0 : ℝ)) (fun (_ : Unit) (_ : ℕ) => (2 : ℝ))) := by
   have hsolv : ∀ j : Unit,
-      ((fun _ : Unit => ({ receipts := fun _ : ℕ => (1 : ℝ),
-          resaleProceeds := fun _ : ℕ => (0 : ℝ),
-          financeIn := fun _ : ℕ => (0 : ℝ),
-          inputCost := fun _ : ℕ => (1 : ℝ),
-          wages := fun _ : ℕ => (0 : ℝ),
-          maintenance := fun _ : ℕ => (0 : ℝ),
-          capex := fun _ : ℕ => (0 : ℝ),
-          distributions := fun _ : ℕ => (0 : ℝ),
-          reserveIn := fun _ : ℕ => (0 : ℝ),
-          reserveDraw := fun _ : ℕ => (0 : ℝ),
-          cash0 := 0, reserve0 := 0 } : Budget)) j).Valid ∧
-        ∀ T : ℕ, ((fun _ : Unit => ({ receipts := fun _ : ℕ => (1 : ℝ),
-          resaleProceeds := fun _ : ℕ => (0 : ℝ),
-          financeIn := fun _ : ℕ => (0 : ℝ),
-          inputCost := fun _ : ℕ => (1 : ℝ),
-          wages := fun _ : ℕ => (0 : ℝ),
-          maintenance := fun _ : ℕ => (0 : ℝ),
-          capex := fun _ : ℕ => (0 : ℝ),
-          distributions := fun _ : ℕ => (0 : ℝ),
-          reserveIn := fun _ : ℕ => (0 : ℝ),
-          reserveDraw := fun _ : ℕ => (0 : ℝ),
-          cash0 := 0, reserve0 := 0 } : Budget)) j).Solvent T := by
+      ((fun _ : Unit => ({
+          receipts := fun _ : ℕ => (1 : ℝ)
+          resaleProceeds := fun _ : ℕ => (0 : ℝ)
+          financeIn := fun _ : ℕ => (0 : ℝ)
+          inputCost := fun _ : ℕ => (1 : ℝ)
+          wages := fun _ : ℕ => (0 : ℝ)
+          maintenance := fun _ : ℕ => (0 : ℝ)
+          capex := fun _ : ℕ => (0 : ℝ)
+          distributions := fun _ : ℕ => (0 : ℝ)
+          reserveIn := fun _ : ℕ => (0 : ℝ)
+          reserveDraw := fun _ : ℕ => (0 : ℝ)
+          cash0 := 0
+          reserve0 := 0 } : Budget)) j).Valid ∧
+        ∀ T : ℕ, ((fun _ : Unit => ({
+          receipts := fun _ : ℕ => (1 : ℝ)
+          resaleProceeds := fun _ : ℕ => (0 : ℝ)
+          financeIn := fun _ : ℕ => (0 : ℝ)
+          inputCost := fun _ : ℕ => (1 : ℝ)
+          wages := fun _ : ℕ => (0 : ℝ)
+          maintenance := fun _ : ℕ => (0 : ℝ)
+          capex := fun _ : ℕ => (0 : ℝ)
+          distributions := fun _ : ℕ => (0 : ℝ)
+          reserveIn := fun _ : ℕ => (0 : ℝ)
+          reserveDraw := fun _ : ℕ => (0 : ℝ)
+          cash0 := 0
+          reserve0 := 0 } : Budget)) j).Solvent T := by
     intro _j
     refine ⟨⟨fun _t : ℕ => ⟨by show (0 : ℝ) ≤ 1; norm_num,
         by show (0 : ℝ) ≤ 0; norm_num, by show (0 : ℝ) ≤ 0; norm_num,
@@ -551,17 +573,19 @@ theorem stationary_equilibrium_exists_NEGATIVE_dropping_hclear :
       fun _t : ℕ => by simp [Budget.reserve],
       by norm_num, by norm_num⟩, ?_⟩
     intro _T t _ht
-    have hnet : ∀ s : ℕ, ({ receipts := fun _ : ℕ => (1 : ℝ),
-        resaleProceeds := fun _ : ℕ => (0 : ℝ),
-        financeIn := fun _ : ℕ => (0 : ℝ),
-        inputCost := fun _ : ℕ => (1 : ℝ),
-        wages := fun _ : ℕ => (0 : ℝ),
-        maintenance := fun _ : ℕ => (0 : ℝ),
-        capex := fun _ : ℕ => (0 : ℝ),
-        distributions := fun _ : ℕ => (0 : ℝ),
-        reserveIn := fun _ : ℕ => (0 : ℝ),
-        reserveDraw := fun _ : ℕ => (0 : ℝ),
-        cash0 := 0, reserve0 := 0 } : Budget).net s = 0 :=
+    have hnet : ∀ s : ℕ, ({
+        receipts := fun _ : ℕ => (1 : ℝ)
+        resaleProceeds := fun _ : ℕ => (0 : ℝ)
+        financeIn := fun _ : ℕ => (0 : ℝ)
+        inputCost := fun _ : ℕ => (1 : ℝ)
+        wages := fun _ : ℕ => (0 : ℝ)
+        maintenance := fun _ : ℕ => (0 : ℝ)
+        capex := fun _ : ℕ => (0 : ℝ)
+        distributions := fun _ : ℕ => (0 : ℝ)
+        reserveIn := fun _ : ℕ => (0 : ℝ)
+        reserveDraw := fun _ : ℕ => (0 : ℝ)
+        cash0 := 0
+        reserve0 := 0 } : Budget).net s = 0 :=
       fun _s : ℕ => by
         show (1 : ℝ) + 0 + 0 - 1 - 0 - 0 - 0 - 0 = 0
         norm_num

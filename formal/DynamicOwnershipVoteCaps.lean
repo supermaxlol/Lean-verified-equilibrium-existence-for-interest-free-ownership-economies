@@ -952,4 +952,37 @@ theorem patience_capture_breaks_cap [Nonempty I]
 
 #print axioms DynamicOwnershipVoteCaps.patience_capture_breaks_cap
 
+/-- Backfill witness (non-vacuity): `splitting_evades_cap` applied by
+name to shares `![3 / 5, 1 / 5, 1 / 5]`, holder `0`, cap `3 / 20`,
+split over `4` identities. Stage label unchanged: PARTIAL. -/
+theorem splitting_evades_cap_witness :
+    (∑ j : Fin 4,
+        min (splitHolding ![3 / 5, 1 / 5, 1 / 5] 0 4 j) (3 / 20)
+      = min (![3 / 5, 1 / 5, 1 / 5] (0 : Fin 3)) (4 * (3 / 20))) ∧
+    (![3 / 5, 1 / 5, 1 / 5] (0 : Fin 3) ≤ 4 * (3 / 20) →
+      ∑ j : Fin 4,
+          min (splitHolding ![3 / 5, 1 / 5, 1 / 5] 0 4 j) (3 / 20)
+        = ![3 / 5, 1 / 5, 1 / 5] (0 : Fin 3)) ∧
+    (∀ m : ℕ, 0 < m → m < 4 →
+      4 * (3 / 20 : ℝ) ≤ ![3 / 5, 1 / 5, 1 / 5] (0 : Fin 3) →
+      (∑ j : Fin m,
+          min (splitHolding ![3 / 5, 1 / 5, 1 / 5] 0 m j) (3 / 20))
+        < ∑ j : Fin 4,
+            min (splitHolding ![3 / 5, 1 / 5, 1 / 5] 0 4 j) (3 / 20)) ∧
+    cappedWeights (3 / 20) ![3 / 5, 1 / 5, 1 / 5] 0 = 3 / 20 :=
+  splitting_evades_cap ![3 / 5, 1 / 5, 1 / 5] 0 (κ := 3 / 20)
+    (by norm_num) (by norm_num) 4 (by norm_num)
+
+/-- Backfill NEGATIVE: `splitting_evades_cap` with its named
+hypothesis `hx : κ < x i` dropped (`hκ : 0 < κ` retained). At cap
+`4 / 5` above the holder's `3 / 5` share, the capped weight is the
+share, not the cap, so the headline's last leg fails. Same shares,
+one hypothesis removed; no label change. -/
+theorem splitting_evades_cap_negative_without_hx :
+    ¬ cappedWeights (4 / 5) ![3 / 5, 1 / 5, 1 / 5] 0 = 4 / 5 := by
+  norm_num [cappedWeights, UnilateralControl.capped]
+
+#print axioms DynamicOwnershipVoteCaps.splitting_evades_cap_witness
+#print axioms DynamicOwnershipVoteCaps.splitting_evades_cap_negative_without_hx
+
 end DynamicOwnershipVoteCaps

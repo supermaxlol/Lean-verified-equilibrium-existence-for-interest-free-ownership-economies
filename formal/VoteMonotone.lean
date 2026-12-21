@@ -172,7 +172,9 @@ theorem vval_mono_without_payoff_monotone_NEGATIVE :
     show rmed (fun _ => (1 : ℝ)) (fun _ => min (max c 0) 1) = c
     rw [max_eq_left hc.1, min_eq_left hc.2]
     exact rmed_one (t := fun _ => c) hc
-  have hmax1 : max (1 - (1 / 2 : ℝ)) 0 = 1 / 2 := max_eq_left (by norm_num)
+  have hmax1 : max (1 - (1 / 2 : ℝ)) 0 = 1 / 2 := by
+    rw [show (1 : ℝ) - 1 / 2 = 1 / 2 by norm_num]
+    exact max_eq_left (by norm_num)
   have hmax2 : max (1 - (1 : ℝ)) 0 = 0 := by
     rw [show (1 : ℝ) - 1 = 0 by norm_num]
     exact max_eq_right le_rfl

@@ -129,8 +129,8 @@ settled-receipts payoff process, the pool and its priority order, the
 dated inflow and claim filings. **Derived:** obligation-to-claim
 conversion with total preserved, pricing and its covariance sign,
 default-freedom of the contingent form, the span residual and its
-non-unique price, waterfall incidence, backlog clearing, and the two
-boundaries.
+non-unique price, waterfall incidence, backlog clearing, and the
+four boundaries.
 
 **Built on.** Stage 1197 `StateContingentComputeClaims` (`Claim`,
 `priceOf`, `Span`, `span_characterisation`,
@@ -156,6 +156,19 @@ boundaries.
 `ComputeEventRevenueLedger` (`RevenueLedger`, `ledgerReceipts`,
 `ledgerReceivables`, `settledAt`, `ledger_telescope`,
 `settled_le_owed_ledger`).
+
+**Strict witness/NEGATIVE (backfill, not compiled in this round; no
+CI verdict in evidence).** `headline_witness` applies
+`contingent_never_defaults` by name at share `1 / 2` on settled
+receipts `![4, 8]` over two states, stating the never-above-receipts,
+default-free and zero-shortfall legs. `hpay_drop_NEGATIVE` keeps
+that holder and share and drops the single named hypothesis `hpay`
+(`∀ s, 0 ≤ r.payoff s`) at receipts `![4, -8]`; the
+never-above-receipts leg then fails in the second state, where the
+claim is `-4` against receipts `-8`. This is a fourth NEGATIVE
+boundary, after `contingent_right_not_cash`,
+`fixed_right_reintroduces_default` and
+`share_above_one_defaults_NEGATIVE`.
 
 **Status: PARTIAL.** Pricing, default-freedom, span and waterfall
 results are proved given supplied state prices, shares and payoff
@@ -566,6 +579,56 @@ theorem ledger_right_never_defaults (holder : P) (share : ℝ)
   · exact (ComputeEventRevenueLedger.settled_le_owed_ledger
       (L s) t (hreach s)).2.2.2
 
+/-- **Strict witness.** The headline `contingent_never_defaults`
+applied by name at share `1 / 2` on settled receipts `![4, 8]` over
+two states: the claim never promises more than realised settled
+receipts, is default-free against them, and has zero shortfall in
+every state. -/
+theorem headline_witness :
+    (∀ s, rightClaim (⟨(), 1 / 2, ![4, 8]⟩ :
+        PaymentRight Unit (Fin 2)) s
+      ≤ (⟨(), 1 / 2, ![4, 8]⟩ : PaymentRight Unit (Fin 2)).payoff s) ∧
+    RiskSharingContracts.IsDefaultFree Finset.univ
+      (⟨(), 1 / 2, ![4, 8]⟩ : PaymentRight Unit (Fin 2)).payoff
+      (rightClaim (⟨(), 1 / 2, ![4, 8]⟩ :
+        PaymentRight Unit (Fin 2))) ∧
+    (∀ s, ShockIncidence.shortfall
+        (rightClaim (⟨(), 1 / 2, ![4, 8]⟩ :
+          PaymentRight Unit (Fin 2)) s)
+        ((⟨(), 1 / 2, ![4, 8]⟩ :
+          PaymentRight Unit (Fin 2)).payoff s) = 0) := by
+  have h := contingent_never_defaults
+    (⟨(), 1 / 2, ![4, 8]⟩ : PaymentRight Unit (Fin 2))
+    (by show (0 : ℝ) ≤ 1 / 2; norm_num)
+    (by show (1 / 2 : ℝ) ≤ 1; norm_num)
+    (fun s => by
+      fin_cases s
+      · norm_num
+      · norm_num)
+  exact ⟨h.1, h.2.1, h.2.2.1⟩
+
+/-- **Strict NEGATIVE.** Same holder and share `1 / 2` as
+`headline_witness`, dropping the single named hypothesis `hpay`
+(`∀ s, 0 ≤ r.payoff s`) at settled receipts `![4, -8]`: the
+never-above-receipts leg of `contingent_never_defaults` fails in the
+second state, where the claim is `-4` against receipts `-8`. -/
+theorem hpay_drop_NEGATIVE :
+    ¬ (∀ s, 0 ≤ (⟨(), 1 / 2, ![4, -8]⟩ :
+        PaymentRight Unit (Fin 2)).payoff s) ∧
+    ¬ (∀ s, rightClaim (⟨(), 1 / 2, ![4, -8]⟩ :
+        PaymentRight Unit (Fin 2)) s
+      ≤ (⟨(), 1 / 2, ![4, -8]⟩ :
+          PaymentRight Unit (Fin 2)).payoff s) := by
+  refine ⟨fun hpay => ?_, fun hle => ?_⟩
+  · have h := hpay 1
+    change (0 : ℝ) ≤ (![4, -8] : Fin 2 → ℝ) 1 at h
+    norm_num [Matrix.cons_val_one, Matrix.head_cons] at h
+  · have h := hle 1
+    change rightClaim (⟨(), 1 / 2, ![4, -8]⟩ :
+        PaymentRight Unit (Fin 2)) 1
+      ≤ (![4, -8] : Fin 2 → ℝ) 1 at h
+    norm_num [rightClaim, Matrix.cons_val_one, Matrix.head_cons] at h
+
 end ContingentComputePaymentRights
 
 #print axioms ContingentComputePaymentRights.PaymentRight
@@ -581,3 +644,5 @@ end ContingentComputePaymentRights
 #print axioms ContingentComputePaymentRights.fixed_right_reintroduces_default
 #print axioms ContingentComputePaymentRights.share_above_one_defaults_NEGATIVE
 #print axioms ContingentComputePaymentRights.ledger_right_never_defaults
+#print axioms ContingentComputePaymentRights.headline_witness
+#print axioms ContingentComputePaymentRights.hpay_drop_NEGATIVE

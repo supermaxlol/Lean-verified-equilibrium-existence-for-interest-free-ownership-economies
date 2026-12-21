@@ -83,6 +83,21 @@ price is not cash, and recognition is not truth.
 - `share_above_one_defaults_NEGATIVE` (NEGATIVE): dropping
   `share ≤ 1` makes the claim exceed receipts. Default-freedom
   fails. The shortfall is positive.
+- `headline_witness` (backfill witness, not compiled in this round,
+  no CI verdict in evidence): `contingent_never_defaults` applied by
+  name at share `1 / 2` on settled receipts `![4, 8]` over two
+  states; never-above-receipts, default-free and zero-shortfall legs
+  stated.
+- `hpay_drop_NEGATIVE` (backfill NEGATIVE, not compiled in this
+  round, no CI verdict in evidence): same holder and share, dropping
+  the named hypothesis `hpay` (`∀ s, 0 ≤ r.payoff s`) at receipts
+  `![4, -8]`; the never-above-receipts leg fails in the second state
+  (claim `-4` against receipts `-8`). Fourth NEGATIVE boundary,
+  after `contingent_right_not_cash`,
+  `fixed_right_reintroduces_default` and
+  `share_above_one_defaults_NEGATIVE`. Label remains **PARTIAL**,
+  aligned with the formal header; manifest/axiom-log counts follow
+  CI confirmation.
 
 ## Supplied versus derived
 
@@ -91,7 +106,7 @@ process, pool and priority order, dated inflow and filings. Derived:
 obligation-to-claim conversion with total preserved, pricing and
 covariance sign, default-freedom of the contingent form, span
 residual with non-unique price, waterfall incidence, backlog
-clearing, both boundaries.
+clearing, the four boundaries.
 
 ## Corrections and adaptations to the design
 

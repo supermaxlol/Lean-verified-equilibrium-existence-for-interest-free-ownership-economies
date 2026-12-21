@@ -305,16 +305,16 @@ theorem witness1165_value_bounds :
     (Finset.univ.inf' Finset.univ_nonempty
         (fun v : Fin 2 => HardwareObsolescenceShocks.V ((v.val : ℝ) + 1)
           (1 / 4) (1 / 4) 3)) *
-        totalStock (fun _ _ => (2 : ℝ)) 0 ≤
-      Val (fun _ _ => (2 : ℝ)) (fun v : Fin 2 => (v.val : ℝ) + 1)
+        totalStock (fun (_ : Fin 2) _ => (2 : ℝ)) 0 ≤
+      Val (fun (_ : Fin 2) _ => (2 : ℝ)) (fun v : Fin 2 => (v.val : ℝ) + 1)
         (1 / 4) (1 / 4) 0 3 ∧
-    Val (fun _ _ => (2 : ℝ)) (fun v : Fin 2 => (v.val : ℝ) + 1)
+    Val (fun (_ : Fin 2) _ => (2 : ℝ)) (fun v : Fin 2 => (v.val : ℝ) + 1)
         (1 / 4) (1 / 4) 0 3 ≤
       (Finset.univ.sup' Finset.univ_nonempty
         (fun v : Fin 2 => HardwareObsolescenceShocks.V ((v.val : ℝ) + 1)
           (1 / 4) (1 / 4) 3)) *
-        totalStock (fun _ _ => (2 : ℝ)) 0 :=
-  value_bounds (ι := Fin 2) (KcV := fun _ _ => (2 : ℝ))
+        totalStock (fun (_ : Fin 2) _ => (2 : ℝ)) 0 :=
+  value_bounds (ι := Fin 2) (KcV := fun (_ : Fin 2) _ => (2 : ℝ))
     (u := fun v : Fin 2 => (v.val : ℝ) + 1)
     (δ := 1 / 4) (ρ := 1 / 4) (p := 3) (t := 0)
     (fun _ => by norm_num)
@@ -325,27 +325,27 @@ vintage stocks `-10` and `1`. Total stock is `-9` and value is
 `-38`, while the least vintage unit value is at most `4`, so the
 lower bound in `value_bounds` fails. -/
 theorem negative1165_dropping_hK :
-    (¬ ∀ v : Fin 2, 0 ≤ (fun w _ => (w.val : ℝ) * 11 - 10) v 0) ∧
+    (¬ ∀ v : Fin 2, 0 ≤ (fun (w : Fin 2) _ => (w.val : ℝ) * 11 - 10) v 0) ∧
     ¬ ((Finset.univ.inf' Finset.univ_nonempty
           (fun v : Fin 2 => HardwareObsolescenceShocks.V ((v.val : ℝ) + 1)
             (1 / 4) (1 / 4) 3)) *
-          totalStock (fun w _ => (w.val : ℝ) * 11 - 10) 0 ≤
-        Val (fun w _ => (w.val : ℝ) * 11 - 10)
+          totalStock (fun (w : Fin 2) _ => (w.val : ℝ) * 11 - 10) 0 ≤
+        Val (fun (w : Fin 2) _ => (w.val : ℝ) * 11 - 10)
           (fun v : Fin 2 => (v.val : ℝ) + 1) (1 / 4) (1 / 4) 0 3 ∧
-      Val (fun w _ => (w.val : ℝ) * 11 - 10)
+      Val (fun (w : Fin 2) _ => (w.val : ℝ) * 11 - 10)
           (fun v : Fin 2 => (v.val : ℝ) + 1) (1 / 4) (1 / 4) 0 3 ≤
         (Finset.univ.sup' Finset.univ_nonempty
           (fun v : Fin 2 => HardwareObsolescenceShocks.V ((v.val : ℝ) + 1)
             (1 / 4) (1 / 4) 3)) *
-          totalStock (fun w _ => (w.val : ℝ) * 11 - 10) 0) := by
+          totalStock (fun (w : Fin 2) _ => (w.val : ℝ) * 11 - 10) 0) := by
   refine ⟨?_, ?_⟩
   · intro h
     have h0 := h 0
     norm_num at h0
   · rintro ⟨hlo, -⟩
-    have htotal : totalStock (fun w _ => (w.val : ℝ) * 11 - 10) 0 = -9 := by
+    have htotal : totalStock (fun (w : Fin 2) _ => (w.val : ℝ) * 11 - 10) 0 = -9 := by
       norm_num [totalStock, Fin.sum_univ_two]
-    have hval : Val (fun w _ => (w.val : ℝ) * 11 - 10)
+    have hval : Val (fun (w : Fin 2) _ => (w.val : ℝ) * 11 - 10)
         (fun v : Fin 2 => (v.val : ℝ) + 1) (1 / 4) (1 / 4) 0 3 = -38 := by
       norm_num [Val, HardwareObsolescenceShocks.V, Fin.sum_univ_two]
     have hinf : Finset.univ.inf' Finset.univ_nonempty
