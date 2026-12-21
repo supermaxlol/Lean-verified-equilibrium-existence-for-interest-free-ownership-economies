@@ -585,13 +585,13 @@ theorem witness_plan_mem :
   · rw [exampleModel_M]
     exact ⟨zero_le_one, le_refl 1⟩
   · refine ⟨?_, fun s : ℕ => ⟨?_, ?_⟩⟩
-    · show (fun t : ℕ => if t = 0 then (1 : ℝ) else 0) 0 = 1
+    · show (if (0 : ℕ) = 0 then (1 : ℝ) else 0) = 1
       rw [ite_eq_left rfl]
-    · show (0 : ℝ) ≤ (fun t : ℕ => if t = 0 then (1 : ℝ) else 0) (s + 1)
+    · show (0 : ℝ) ≤ if s + 1 = 0 then (1 : ℝ) else 0
       rw [ite_eq_right (by omega : ¬ (s + 1 = 0))]
-    · show (fun t : ℕ => if t = 0 then (1 : ℝ) else 0) (s + 1) ≤
+    · show (if s + 1 = 0 then (1 : ℝ) else 0) ≤
         fK exampleModel.α exampleModel.A exampleModel.δ
-          ((fun t : ℕ => if t = 0 then (1 : ℝ) else 0) s)
+          (if s = 0 then (1 : ℝ) else 0)
       rw [ite_eq_right (by omega : ¬ (s + 1 = 0))]
       refine exampleModel.fK_nonneg ?_
       show (0 : ℝ) ≤ if s = 0 then (1 : ℝ) else 0

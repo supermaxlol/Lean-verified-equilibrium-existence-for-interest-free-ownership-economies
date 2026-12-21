@@ -462,8 +462,8 @@ theorem payoff_continuous_witness :
   exact ⟨hopt, fun _ => hopt,
     payoff_continuous (fun _ : Unit => (1 : ℝ)) (fun _ => one_pos) 1 one_pos Real.log hu
       (fun _ _ : Unit => (1 : ℝ)) (fun _ : Unit => (3 : ℝ)) he
-      (ψ := fun _ : Unit => (1 : ℝ)) (ψn := fun _ _ : Unit => (1 : ℝ))
-      (θ := fun _ : Unit => (3 : ℝ)) (θn := fun _ _ : Unit => (3 : ℝ))
+      (ψ := fun _ : Unit => (1 : ℝ)) (ψn := fun (_ : ℕ) (_ : Unit) => (1 : ℝ))
+      (θ := fun _ : Unit => (3 : ℝ)) (θn := fun (_ : ℕ) (_ : Unit) => (3 : ℝ))
       (fun _ => one_pos) (fun _ _ => one_pos) tendsto_const_nhds hopt (fun _ => hopt)⟩
 
 /-- NEGATIVE. Drop the named hypothesis `hπ` in `payoff_continuous`, in the same

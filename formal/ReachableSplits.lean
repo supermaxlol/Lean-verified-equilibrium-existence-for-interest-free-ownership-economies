@@ -144,30 +144,30 @@ theorem possible_rest_witness :
 
 /-- NEGATIVE for `possible_rest`, dropping the single named hypothesis
 `hs` (the split is possible) in the same model `γ = 1`, `λ = 0` with two
-households. The split `![1, 0]` is on the simplex but household `1` is
+households. The split `![(1 : ℝ), 0]` is on the simplex but household `1` is
 below the floor `1 / 4`, so it is not possible, and no nonnegative
 saving fractions rest there: a resting split would be possible by
 `rest_possible`. Every other hypothesis of `possible_rest` holds. -/
 theorem possible_rest_NEGATIVE :
-    ¬ Possible (I := Fin 2) 1 0 ![1, 0] ∧
-      ¬ ∃ κ : Fin 2 → ℝ, (∀ i, 0 ≤ κ i) ∧ stepK 1 0 κ ![1, 0] = ![1, 0] := by
+    ¬ Possible (I := Fin 2) 1 0 ![(1 : ℝ), 0] ∧
+      ¬ ∃ κ : Fin 2 → ℝ, (∀ i, 0 ≤ κ i) ∧ stepK 1 0 κ ![(1 : ℝ), 0] = ![(1 : ℝ), 0] := by
   have hfloor : ∀ s : Fin 2 → ℝ, Possible (I := Fin 2) 1 0 s →
       cc (Fin 2) 1 0 / (1 + 1) ≤ s 1 := fun s hs => hs.2 1
-  have hnot : ¬ Possible (I := Fin 2) 1 0 ![1, 0] := by
+  have hnot : ¬ Possible (I := Fin 2) 1 0 ![(1 : ℝ), 0] := by
     intro hp
-    have h1 := hfloor ![1, 0] hp
+    have h1 := hfloor ![(1 : ℝ), 0] hp
     unfold cc at h1
     rw [Fintype.card_fin] at h1
     norm_num at h1
   refine ⟨hnot, fun h => ?_⟩
   obtain ⟨κ, hκ, hf⟩ := h
-  have hs0 : ∀ i : Fin 2, 0 ≤ ![1, 0] i := by
+  have hs0 : ∀ i : Fin 2, 0 ≤ ![(1 : ℝ), 0] i := by
     intro i
     fin_cases i
     · norm_num
     · norm_num
-  have hs : Simplex ![1, 0] := ⟨hs0, by norm_num [Fin.sum_univ_two]⟩
-  exact hnot (rest_possible 1 0 κ ![1, 0] (by norm_num) (by norm_num) hκ hs hf)
+  have hs : Simplex ![(1 : ℝ), 0] := ⟨hs0, by norm_num [Fin.sum_univ_two]⟩
+  exact hnot (rest_possible 1 0 κ ![(1 : ℝ), 0] (by norm_num) (by norm_num) hκ hs hf)
 
 end ReachableSplits
 

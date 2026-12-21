@@ -363,7 +363,7 @@ theorem shares_nonergodic_witness :
       = ∫ _ω in A, (-Real.log 2) ∂(Measure.dirac ()) :=
         setIntegral_congr_fun hA (fun ω _ => by simp)
     _ = (Measure.dirac () A).toReal * (-Real.log 2) := by
-        rw [setIntegral_const, smul_eq_mul]
+        rw [setIntegral_const, smul_eq_mul, measureReal_def]
     _ < 0 := mul_neg_of_pos_of_neg htoReal (by linarith)
 
 /-- NEGATIVE. The same two households, start, zero contributions and

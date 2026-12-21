@@ -485,6 +485,7 @@ theorem hold_attains_witness :
       T (1 / 2) 2 (fun _ _ : Unit => (1 : ℝ)) (fun _ : Unit => (1 : ℝ))
           (fun _ : Unit => (1 : ℝ)) = (fun _ : Unit => (1 : ℝ)) ∧
       Tendsto (fun n => tail (1 / 2) (fun _ _ : Unit => (1 : ℝ))
+          (fun _ : Unit => (1 : ℝ)) (fun _ : Unit => (1 : ℝ))
           (hold (fun _ : Unit => (1 : ℝ)) ()) (V 2 (fun _ : Unit => (1 : ℝ))) n [] ()
           (wealth (fun _ : Unit => (1 : ℝ)) (fun _ : Unit => (1 : ℝ)) 1 ())) atTop
         (𝓝 0) ∧

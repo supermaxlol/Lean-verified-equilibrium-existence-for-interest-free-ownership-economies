@@ -168,7 +168,9 @@ theorem witness_798 :
     show (1 / 2 : ℝ) * (4 + 4 * (1 / 2 : ℝ) ^ t) + 2 ≤ 4 + 4 * (1 / 2 : ℝ) ^ (t + 1)
     linarith [hstep_eq]
   · show (1 : ℝ) ≤ (Measure.dirac ()).real Set.univ
-    simp only [MeasureTheory.Measure.real, measure_univ, ENNReal.one_toReal, le_refl]
+    have hreal : (Measure.dirac ()).real Set.univ = 1 := by
+      rw [measureReal_def, measure_univ, ENNReal.toReal_one]
+    exact le_of_eq hreal.symm
 
 /-- NEGATIVE: same one-point probability space, share `c = 1 / 2`, addition
 `d = 2`, certain event and `p = 1`, and the same initial balance `8`, but the

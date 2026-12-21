@@ -180,7 +180,7 @@ theorem funded_equilibrium_exists (E : PFHorizonEconomy I J G T) (F : Fund I)
 
 /-- Concrete witness fund for Stage 873: one household contributing
 `τ = fun _ => 1 / 2` and receiving evidence share `σ = fun _ => 1`. -/
-def stage873WitnessFund : Fund Unit where
+noncomputable def stage873WitnessFund : Fund Unit where
   τ := fun _ : Unit => (1 / 2 : ℝ)
   τ_nonneg := fun _ => by norm_num
   τ_lt_one := fun _ => by norm_num

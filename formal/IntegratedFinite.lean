@@ -350,7 +350,7 @@ theorem witness_exists_unique :
       FiniteEq (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
           (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2)
           (1 / 2) (1 / 2) 2 K L w r γ ℓ x → K 0 = 1 →
-        x 0 = fun _ : Fin 1 => (1 : ℝ) →
+        x 0 = (fun _ : Fin 1 => (1 : ℝ)) →
         ∀ t ≤ 2, K t = Kp (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
             (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2) (1 / 2) 1 t ∧
           L t = Lp (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
@@ -368,7 +368,7 @@ theorem witness_exists_unique :
     (K0 := (1 : ℝ)) (i0 := (0 : Fin 1)) (x0 := fun _ : Fin 1 => (1 : ℝ)) hHyp
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     (fun _ => by norm_num) (by norm_num)
-    ⟨fun _ => by norm_num, by simp [Fin.sum_univ_one]⟩ 2
+    ⟨fun _ => by norm_num, by simp⟩ 2
 
 /-- NEGATIVE: same model with starting shares doubled (`x0 = 2`), dropping
 the named hypothesis `hx0` (`Simplex x0`) of `exists_unique`. An
@@ -386,7 +386,7 @@ theorem exists_unique_NEGATIVE_dropping_hx0 :
       FiniteEq (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
           (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2)
           (1 / 2) (1 / 2) 2 K L w r γ ℓ x → K 0 = 1 →
-        x 0 = fun _ : Fin 1 => (2 : ℝ) →
+        x 0 = (fun _ : Fin 1 => (2 : ℝ)) →
         ∀ t ≤ 2, K t = Kp (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
             (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2) (1 / 2) 1 t ∧
           L t = Lp (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))

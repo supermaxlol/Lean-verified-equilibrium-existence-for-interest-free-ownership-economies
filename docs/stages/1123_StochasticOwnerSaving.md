@@ -1,6 +1,6 @@
 # Stage 1123: StochasticOwnerSaving (owners' saving under shocks with partial depreciation)
 
-File: [`formal/StochasticOwnerSaving.lean`](../../formal/StochasticOwnerSaving.lean) (7 audited declarations; imports `StochasticProduction`, `OwnerTransition`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/StochasticOwnerSaving.lean`](../../formal/StochasticOwnerSaving.lean) (8 audited declarations; imports `StochasticProduction`, `OwnerTransition`). The witness backfill below is not compiled in this round and has no CI verdict in evidence.
 
 Status: **PARTIAL**. Owners living on returns. Workers do not save. This is not an owner worker equilibrium with partial depreciation.
 
@@ -13,6 +13,7 @@ Status: **PARTIAL**. Owners living on returns. Workers do not save. This is not 
 * `saving_share`: investment is `α β Y - (1 - β)(1 - δ) k`, so the saving share is `α β - (1 - β)(1 - δ) k / Y` state by state, and `α β` when `δ = 1` (Stage 1108).
 * `resources`: owners' consumption plus wages plus next capital equals output plus undepreciated capital.
 * `nonstochastic_kernel_euler_NEGATIVE` (NEGATIVE): with every other `owner_euler` hypothesis kept, weights that sum to two make the Euler expression equal two, not one. The kernel must be stochastic.
+* `owner_euler_witness`: witness applying `owner_euler` by name in the NEGATIVE's one-state model with the stochastic kernel (weights `1` instead of `2`; productivity `1`, depreciation, capital share and discounting `1 / 2`, capital `1`), so every hypothesis holds and the Euler expression equals one. Backfill witness not compiled in this round; no CI verdict in evidence.
 
 **Built on.** Stage 1116 (`Plan`, `polW`, `polC`, `D`, `gain_bound`), Stage 1117 (the same formula without shocks), Stage 1108 (`StochasticProduction`), Stage 1040 (`Stochastic`, `expect`, `expect_const`), Stage 966 (`output`).
 

@@ -1,6 +1,6 @@
 # Stage 1125: ComputeInvestment (owners choose compute hardware)
 
-File: [`formal/ComputeInvestment.lean`](../../formal/ComputeInvestment.lean) (8 audited declarations; imports `EnergyComputeOwnership`, `CapacityReplacement`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/ComputeInvestment.lean`](../../formal/ComputeInvestment.lean) (9 audited declarations; imports `EnergyComputeOwnership`, `CapacityReplacement`). The witness backfill below is not compiled in this round and has no CI verdict in evidence.
 
 Status: **PARTIAL**. Compute investment restrictions remain.
 
@@ -12,6 +12,7 @@ Status: **PARTIAL**. Compute investment restrictions remain.
 * `threshold_iff`: investment pays exactly when `δh < p / q - ρ`. Faster obsolescence needs a higher price of compute.
 * `reserve_keeps`, `reserve_converges`: a replacement reserve of `δh B` units each period keeps hardware at `B`, and from any start brings it to `B`.
 * `demand_loss_shared`: if demand falls to `D' ≤ B`, receipts fall by `p (B - D')`, and owners with shares `α` bear the loss in proportion, with nothing left over.
+* `hardware_optimal_witness`: witness applying `hardware_optimal` by name at price `p = 3`, holding cost `u = 1` and binding capacity `B = 2`, so holding exactly `2` units maximises value and no other nonnegative holding does as well. Backfill witness not compiled in this round; no CI verdict in evidence.
 
 **Built on.** Stage 205 (`EnergyComputeOwnership`: `Capacity`, `output`, `ownership_allocation_conservation`), Stage 1073 (`CapacityReplacement`: `K`, `replacement_holds`, `converges`), Stage 1120 (`ρ = 1/β - 1` at the stationary state).
 

@@ -259,16 +259,15 @@ theorem shares_ergodic_int_witness :
     (h := (0 : Fin 2)) (k := (1 : Fin 2))
     (MeasurePreserving.id _) herg
     (fun _ j => by fin_cases j <;> norm_num)
-    (by simpa using (measurable_const (c := -Real.log 2)))
-    (by simpa using (integrable_const (-Real.log 2) :
-      Integrable (fun _ : Unit => -Real.log 2) (Measure.dirac ())))
+    (by simp)
+    (by simp)
     (fun _ _ j => by fin_cases j <;> norm_num)
     (fun j => by fin_cases j <;> norm_num)
     (fun _ _ => by simp)
     (by
       have hint : (∫ ω, (Real.log ((fun _ : Unit => (![2, 1] : Fin 2 → ℝ)) ω 1)
           - Real.log ((fun _ : Unit => (![2, 1] : Fin 2 → ℝ)) ω 0)) ∂(Measure.dirac ()))
-          = -Real.log 2 := by simp [integral_dirac]
+          = -Real.log 2 := by simp
       rw [hint]; linarith)
 
 /-- NEGATIVE. The same two households, start, zero contributions and
@@ -329,13 +328,12 @@ theorem shares_ergodic_int_hneg_drop_NEGATIVE :
           norm_num [ShareDynamics.next, ShareDynamics.raw, Fin.sum_univ_two]
   refine ⟨MeasurePreserving.id _, herg,
     fun _ j => by fin_cases j <;> norm_num,
-    by simpa using (measurable_const (c := (0 : ℝ))),
-    by simpa using (integrable_const (0 : ℝ) :
-      Integrable (fun _ : Unit => (0 : ℝ)) (Measure.dirac ())),
+    by simp,
+    by simp,
     fun _ _ j => by fin_cases j <;> norm_num,
     fun j => by fin_cases j <;> norm_num,
     fun _ _ => by simp,
-    by simp [integral_dirac], ?_⟩
+    by simp, ?_⟩
   intro hlim
   obtain ⟨ω, hω⟩ := hlim.exists
   obtain ⟨n, hn⟩ :=

@@ -305,9 +305,13 @@ theorem esc_transition_composition_witness :
     intro a b hab
     funext j
     have h0 := congrFun hab 0
-    simp [Fin.sum_univ_one] at h0
+    simp at h0
     rw [Subsingleton.elim j 0]
     exact h0
+  have hcert : EvidenceGate.Cert
+      (⟨fun _ => True, 0, fun _ _ => ∅, fun _ _ => ∅, fun _ => True⟩ :
+        EvidenceGate.Gate (Fin 1) (Fin 1)) 0 :=
+    ⟨fun _ => Nat.zero_le _, fun _ => Nat.zero_le _, trivial⟩
   refine ⟨{ init with recog := {1}, fin := {1}, paid := {1} }, ⟨0, 1, 7, 1⟩,
     ⟨fun _ => True, 0, fun _ _ => ∅, fun _ _ => ∅, fun _ => True⟩,
     fun _ => ⟨fun _ => ⟨1, 1, fun _ => 1, fun _ => 1, fun _ => 1,
@@ -318,10 +322,8 @@ theorem esc_transition_composition_witness :
     ⟨fun _ => 1, fun _ _ => 1,
       ⟨fun _ => one_pos, fun _ _ => by norm_num, fun _ => by simp⟩,
       fun _ => 0, fun _ => le_refl 0, 0, le_refl 0⟩,
-    hw, h3, hf, hx, fun _ => one_pos,
-    ⟨fun _ => Nat.zero_le _, fun _ => Nat.zero_le _, trivial⟩, ?_⟩
-  exact esc_transition_composition hw h3 hf hx (fun _ => one_pos) _ _ _ 0
-    ⟨fun _ => Nat.zero_le _, fun _ => Nat.zero_le _, trivial⟩
+    hw, h3, hf, hx, fun _ => one_pos, hcert, ?_⟩
+  exact esc_transition_composition hw h3 hf hx (fun _ => one_pos) _ _ _ 0 hcert
 
 /-- NEGATIVE for `esc_transition_composition`: dropping the named hypothesis
 `hs` (reachability of the institution record) breaks the ESC conclusion in

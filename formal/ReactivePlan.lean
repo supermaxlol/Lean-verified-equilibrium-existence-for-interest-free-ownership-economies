@@ -331,8 +331,8 @@ theorem scale_val_hG_drop_NEGATIVE :
           (scale (fun (_ : ℕ) (_ : Fin 1) (_ : ℝ) => ((1 / 2 : ℝ), fun _ : Fin 1 => (1 : ℝ))) (2 : ℝ)) 0 0 (2 * 1) s)))) =
       -3 / 2
     simp only [Val, nextW, scale, pay, Fin.sum_univ_one, one_mul, mul_one]
-    rw [show (1 - (1 / 2 : ℝ)) * (2 * 1) = 1 by norm_num,
-      show (1 / 2 : ℝ) * (2 * 1) = 1 by norm_num, hU1, hUinv1,
+    rw [show (1 - (1 / 2 : ℝ)) * 2 = 1 by norm_num,
+      show (1 / 2 : ℝ) * 2 = 1 by norm_num, hU1, hUinv1,
       show (1 : ℝ) + 1 = 2 by norm_num, hU2]
     norm_num
   refine ⟨by norm_num, one_pos,

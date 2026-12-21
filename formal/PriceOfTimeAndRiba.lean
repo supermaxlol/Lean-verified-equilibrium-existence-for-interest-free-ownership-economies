@@ -745,7 +745,7 @@ theorem salam_arrow_debreu_equivalence_negative_drop_hlw0 :
           ≤ vd (fun _ : Bool × Unit => (1 : ℝ)) d
               (fun _ : Bool × Unit => (2 : ℝ))
             + ∑ g : Unit, (fun _ : Bool × Unit => (1 : ℝ)) (d, g) * q_sal d g) :=
-    ⟨fun _ _ => (-2 : ℝ), by norm_num [vd, hf], fun d hd => by
+    ⟨fun _ _ => (-2 : ℝ), by rw [hf]; norm_num [vd], fun d hd => by
       cases d
       · exact absurd rfl hd
       · norm_num [vd]⟩

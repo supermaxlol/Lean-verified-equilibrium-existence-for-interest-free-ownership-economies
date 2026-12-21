@@ -221,7 +221,10 @@ theorem witness_799 :
   have hnext : ∀ (p : ℝ) (a b : Unit),
       GatedPath.gnext (fun (q : ℝ) (_ : Unit) (_ : Unit) (q' : ℝ) => q' = q + 1) p a b
         = p + 1 :=
-    fun (p : ℝ) (a b : Unit) => GatedPath.gnext_spec ⟨p + 1, rfl⟩
+    fun (p : ℝ) (a b : Unit) =>
+      GatedPath.gnext_spec
+        (Step := fun (q : ℝ) (_ : Unit) (_ : Unit) (q' : ℝ) => q' = q + 1)
+        (p := p) (a := a) (b := b) ⟨p + 1, rfl⟩
   refine gpath_cont (St := ℝ) (Ξ := Unit) (Sx := Unit)
     (Step := fun (p : ℝ) (_ : Unit) (_ : Unit) (p' : ℝ) => p' = p + 1)
     (c := fun (_ : Unit) (_ : Unit) => True)
@@ -253,14 +256,16 @@ theorem negative_799_drop_hT :
           (fun _ : ℕ => ()) (fun _ : ℕ => ()) 1
         = if 0 ≤ p0 then p0 + 1 else p0 := by
     intro p0
-    rw [GatedPath.gpath_succ]
-    show (if True then
-        GatedPath.gnext
-          (fun (p : ℝ) (_ : Unit) (_ : Unit) (p' : ℝ) =>
-            p' = if 0 ≤ p then p + 1 else p) p0 () ()
-      else p0) = if 0 ≤ p0 then p0 + 1 else p0
-    rw [if_pos trivial]
-    exact GatedPath.gnext_spec ⟨if 0 ≤ p0 then p0 + 1 else p0, rfl⟩
+    rw [GatedPath.gpath_succ, ite_eq_left trivial]
+    show GatedPath.gnext
+        (fun (p : ℝ) (_ : Unit) (_ : Unit) (p' : ℝ) =>
+          p' = if 0 ≤ p then p + 1 else p) p0 () ()
+      = if 0 ≤ p0 then p0 + 1 else p0
+    exact GatedPath.gnext_spec
+      (Step := fun (p : ℝ) (_ : Unit) (_ : Unit) (p' : ℝ) =>
+        p' = if 0 ≤ p then p + 1 else p)
+      (p := p0) (a := ()) (b := ())
+      ⟨if 0 ≤ p0 then p0 + 1 else p0, rfl⟩
   intro hc
   have hcont : Continuous
       (fun p0 : ℝ => GatedPath.gpath
@@ -274,6 +279,11 @@ theorem negative_799_drop_hT :
           p' = if 0 ≤ p then p + 1 else p)
         (fun (_ : ℝ) (_ : Unit) (_ : Unit) => True) p0
         (fun _ : ℕ => ()) (fun _ : ℕ => ()) 1) 0 = 1 := by
+    show GatedPath.gpath
+        (fun (p : ℝ) (_ : Unit) (_ : Unit) (p' : ℝ) =>
+          p' = if 0 ≤ p then p + 1 else p)
+        (fun (_ : ℝ) (_ : Unit) (_ : Unit) => True) (0 : ℝ)
+        (fun _ : ℕ => ()) (fun _ : ℕ => ()) 1 = 1
     rw [hf 0]
     norm_num
   have h1 : Filter.Tendsto
@@ -300,8 +310,12 @@ theorem negative_799_drop_hT :
       (continuous_id.tendsto (0 : ℝ))).congr'
       (eventually_nhdsWithin_of_forall fun (p : ℝ) (hp : p ∈ Set.Iio 0) => ?_)
     have hp' : ¬ (0 : ℝ) ≤ p := not_le.mpr hp
-    rw [hf p, if_neg hp']
-    rfl
+    show p = GatedPath.gpath
+        (fun (q : ℝ) (_ : Unit) (_ : Unit) (q' : ℝ) =>
+          q' = if 0 ≤ q then q + 1 else q)
+        (fun (_ : ℝ) (_ : Unit) (_ : Unit) => True) p
+        (fun _ : ℕ => ()) (fun _ : ℕ => ()) 1
+    rw [hf p, ite_eq_right hp']
   have hlim := tendsto_nhds_unique h1 h2
   rw [h0] at hlim
   norm_num at hlim
