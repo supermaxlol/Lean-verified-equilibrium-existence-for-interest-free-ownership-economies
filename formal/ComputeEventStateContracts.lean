@@ -27,6 +27,13 @@ job; a service contract pays the buyer `penalty` per recognised outage.
 * `reach_consistent`: along any reachable dispute state of the ESC machine, what is paid on the
   compute book is at most what is final, which is at most what is recognised (Stage 1100).
 
+* `all_metered_witness`: `all_metered` applied by name with buyer `0`, operator `1`,
+  price `7`, one finished job (identifier `1`) in the history, and recognised set
+  `{1}`: the buyer owes `7`.
+* `all_metered_NEGATIVE_dropping_hall` (NEGATIVE): the same contract and history
+  with recognised set `∅`, dropping the single named hypothesis
+  `hall : ∀ e ∈ h, e.kind = .done → e.id ∈ R`. Nothing is recognised, the buyer
+  owes `0`, and the `all_metered` conclusion fails.
 **Built on.** Stage 1060 `EscPrimitives` (`Event`, `Contract`, `Fires`, `triggered`, `triggered_empty`),
 Stage 1064 (`duty_contract`), Stage 1069 (`total_mono`), Stage 1062 (`honest_quorum_true`,
 `false_recognised`), Stage 1100 (`institutional_consistent`), Stage 1101 (`EventsToStates`).
@@ -116,6 +123,44 @@ theorem reach_consistent {adm upholds closed : ℕ → Prop} {s : DisputeFinalit
   obtain ⟨a, b, -, -⟩ := EventEconomy.institutional_consistent hs cs h
   exact ⟨a, b⟩
 
+/-- **Non-vacuity witness for `all_metered`.** Buyer `0`, operator `1`,
+price `7`, a history with one finished job of identifier `1`, and
+recognised set `{1}`. The named hypothesis `hall` holds, and the buyer
+owes `7` for the one finished job. -/
+theorem all_metered_witness :
+    (∀ e ∈ ([⟨1, 0, JobKind.done⟩] : List (Event JobKind)),
+      e.kind = JobKind.done → e.id ∈ ({1} : Finset ℕ)) ∧
+    RightsObligations.total
+      (triggered (useContract (0 : ℕ) 1 7) [⟨1, 0, JobKind.done⟩] {1}) = 7 := by
+  have hall : ∀ e ∈ ([⟨1, 0, JobKind.done⟩] : List (Event JobKind)),
+      e.kind = JobKind.done → e.id ∈ ({1} : Finset ℕ) := by
+    intro e he _
+    simp only [List.mem_singleton] at he
+    simp [he]
+  have hcount : ([⟨1, 0, JobKind.done⟩] : List (Event JobKind)).countP
+      (fun e : Event JobKind => decide (e.kind = JobKind.done)) = 1 := by
+    simp
+  refine ⟨hall, ?_⟩
+  rw [all_metered (0 : ℕ) 1 7 _ {1} hall, hcount]
+
+/-- **NEGATIVE: `all_metered` needs `hall`.** The same contract and
+history as `all_metered_witness`, except the recognised set is `∅`.
+Only the named hypothesis
+`hall : ∀ e ∈ h, e.kind = .done → e.id ∈ R` fails: the finished job's
+identifier `1` is not recognised. Nothing is owed, so the
+`all_metered` conclusion (the buyer owes `7`) fails. -/
+theorem all_metered_NEGATIVE_dropping_hall :
+    ¬ (∀ e ∈ ([⟨1, 0, JobKind.done⟩] : List (Event JobKind)),
+      e.kind = JobKind.done → e.id ∈ (∅ : Finset ℕ)) ∧
+    ¬ RightsObligations.total
+      (triggered (useContract (0 : ℕ) 1 7) [⟨1, 0, JobKind.done⟩] ∅) = 7 := by
+  refine ⟨?_, ?_⟩
+  · intro hall
+    have hmem := hall ⟨1, 0, JobKind.done⟩ (by simp) rfl
+    simp at hmem
+  · rw [nothing_unrecognised]
+    simp [RightsObligations.total]
+
 end ComputeEventStateContracts
 
 #print axioms ComputeEventStateContracts.buyer_owes
@@ -126,3 +171,5 @@ end ComputeEventStateContracts
 #print axioms ComputeEventStateContracts.recognised_job_done
 #print axioms ComputeEventStateContracts.certified_not_done
 #print axioms ComputeEventStateContracts.reach_consistent
+#print axioms ComputeEventStateContracts.all_metered_witness
+#print axioms ComputeEventStateContracts.all_metered_NEGATIVE_dropping_hall

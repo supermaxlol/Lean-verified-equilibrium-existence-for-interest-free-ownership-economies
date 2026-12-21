@@ -534,8 +534,7 @@ theorem witness_stationary_reproduction :
           Fin.sum_univ_one, Fintype.card_fin]
         norm_num
       simplex := ⟨fun _ : Fin 1 => by norm_num, by
-        rw [Fin.sum_univ_one]
-        norm_num⟩ }
+        rw [Fin.sum_univ_one]⟩ }
   exact stationary_reproduction hH (by norm_num) (by norm_num) hS
 
 /-- NEGATIVE for `stationary_reproduction`, dropping the single named
@@ -592,8 +591,7 @@ theorem stationary_reproduction_NEGATIVE_dropping_hs1 :
           Fin.sum_univ_one, Fintype.card_fin]
         norm_num
       simplex := ⟨fun _ : Fin 1 => by norm_num, by
-        rw [Fin.sum_univ_one]
-        norm_num⟩ }
+        rw [Fin.sum_univ_one]⟩ }
   rw [selfrep_productive hH (by norm_num) hS]
   norm_num
 

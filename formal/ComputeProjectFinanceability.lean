@@ -40,6 +40,12 @@ minus replacement, and its subscriptions are what households settle (Stage 1121)
   sustainable, the buffer for the shocked net cash grows linearly, and no fixed reserve
   covers every horizon.
 
+* `free_cash_safe_witness`: `free_cash_safe` applied by name at cash `b = 10`, payout
+  `d = 3` and dated net cash `[-2, 5]`, whose buffer is `2`.
+* `free_cash_safe_NEGATIVE_dropping_hd` (NEGATIVE): the same cash and dated net cash
+  with payout `d = 9`, dropping the single named hypothesis
+  `hd : d ≤ b - bufferNeeded xs`. The payout exceeds the free cash `8`, and the
+  remaining cash `1` does not cover the buffer `2`, so `CashSafe` fails.
 **Built on.** `FormationLedgerCore` (`bufferNeeded`, `CashSafe`, `safe_iff_buffer`,
 `formation_funding_iff`, used by Stage 222's frontier), Stage 1139 (`owners_surplus`,
 applied in `nonnegative_replicate_no_buffer`, and `obsolete_unsustainable`, applied in
@@ -153,6 +159,32 @@ theorem composition_shock_buffer {q δh B r X c' u : ℝ}
   ring
 
 
+/-- **Non-vacuity witness for `free_cash_safe`.** Cash `b = 10`, payout
+`d = 3`, dated net cash `[-2, 5]` with buffer `2`. The named hypothesis
+`hd : d ≤ b - bufferNeeded xs` holds (`3 ≤ 10 - 2`), and paying out `3`
+keeps every later bill affordable. -/
+theorem free_cash_safe_witness :
+    (3 : ℝ) ≤ 10 - bufferNeeded [(-2 : ℝ), 5] ∧
+      CashSafe (10 - 3) [(-2 : ℝ), 5] := by
+  have hb : bufferNeeded [(-2 : ℝ), 5] = 2 := by norm_num [bufferNeeded]
+  refine ⟨by rw [hb]; norm_num, ?_⟩
+  exact free_cash_safe (b := (10 : ℝ)) (d := (3 : ℝ)) [(-2 : ℝ), 5]
+    (by rw [hb]; norm_num)
+
+/-- **NEGATIVE: `free_cash_safe` needs `hd`.** The same cash `b = 10` and
+dated net cash `[-2, 5]` as `free_cash_safe_witness`, with the payout
+raised to `d = 9`. Only the named hypothesis
+`hd : d ≤ b - bufferNeeded xs` fails (`9 ≤ 10 - 2` is false), and the
+remaining cash `10 - 9 = 1` does not cover the buffer `2`, so the
+`free_cash_safe` conclusion fails. -/
+theorem free_cash_safe_NEGATIVE_dropping_hd :
+    ¬ (9 : ℝ) ≤ 10 - bufferNeeded [(-2 : ℝ), 5] ∧
+      ¬ CashSafe (10 - 9) [(-2 : ℝ), 5] := by
+  have hb : bufferNeeded [(-2 : ℝ), 5] = 2 := by norm_num [bufferNeeded]
+  refine ⟨by rw [hb]; norm_num, ?_⟩
+  exact overpay_unsafe (b := (10 : ℝ)) (d := (9 : ℝ)) [(-2 : ℝ), 5]
+    (by rw [hb]; norm_num)
+
 end ComputeProjectFinanceability
 
 #print axioms ComputeProjectFinanceability.financeable_iff
@@ -165,3 +197,5 @@ end ComputeProjectFinanceability
 #print axioms ComputeProjectFinanceability.no_reserve_forever
 #print axioms ComputeProjectFinanceability.composition_settled_subscriptions
 #print axioms ComputeProjectFinanceability.composition_shock_buffer
+#print axioms ComputeProjectFinanceability.free_cash_safe_witness
+#print axioms ComputeProjectFinanceability.free_cash_safe_NEGATIVE_dropping_hd

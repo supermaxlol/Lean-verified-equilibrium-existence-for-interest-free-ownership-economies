@@ -110,9 +110,10 @@ theorem ratio_ergodic_composition_witness :
           Filter.atTop (nhds 1)) ∧
       Filter.Tendsto (fun n : ℕ => ((1 : ℝ) ^ n * 1) / (2 ^ n * 1)) Filter.atTop
         (nhds 0) := by
-  have hmeas : Measurable ErgodicShares.shift := by
+  have hmeas : Measurable (ErgodicShares.shift (Sx := Fin 1)) := by
     unfold ErgodicShares.shift
-    exact measurable_pi_lambda _ fun i => measurable_pi_apply (i + 1)
+    exact measurable_pi_lambda (fun y : ℕ → Fin 1 => fun i : ℕ => y (i + 1))
+      fun i => measurable_pi_apply (i + 1)
   have herg : Ergodic ErgodicShares.shift
       (MeasureTheory.Measure.dirac (fun _ : ℕ => (0 : Fin 1))) := by
     refine ⟨⟨hmeas, ?_⟩, ⟨fun {s} _ _ => ?_⟩⟩

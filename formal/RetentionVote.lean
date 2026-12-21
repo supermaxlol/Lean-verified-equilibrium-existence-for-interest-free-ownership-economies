@@ -206,14 +206,15 @@ theorem voted_path_hd1_drop_NEGATIVE :
   obtain ⟨Pa, hstep, hadm, _huniq⟩ := hP
   obtain ⟨HA, hk, hH, _hm⟩ := hstep.2 0
   obtain ⟨_q, u, e, _hn, hm, _hr⟩ := hk
-  have hm0 : HA 0 ⟨0, Finset.mem_univ 0⟩ =
-      (1 - 2) * ((Pa 0).2.1 0 0 + u 0 ⟨0, Finset.mem_univ 0⟩) :=
-    hm 0 ⟨0, Finset.mem_univ 0⟩
+  have hm0 := hm 0 ⟨0, Finset.mem_univ 0⟩
+  unfold FailureLoop.Dd at hm0
+  dsimp only [EndogenousMenu.res] at hm0
+  rw [ite_eq_right not_false] at hm0
   have hnext : (Pa (0 + 1)).2.1 0 0 = HA 0 ⟨0, Finset.mem_univ 0⟩ := by
     rw [hH]
-    show ext Finset.univ (HA 0) 0 = HA 0 ⟨0, Finset.mem_univ 0⟩
-    unfold ext
-    exact dif_pos (Finset.mem_univ 0)
+    show EndogenousMenu.ext Finset.univ (HA 0) 0 = HA 0 ⟨0, Finset.mem_univ 0⟩
+    unfold EndogenousMenu.ext
+    exact dite_eq_left (Finset.mem_univ 0)
   have hhold : (Pa 0).2.1 0 0 = 1 := by rw [hstep.1]
   rw [hhold] at hm0
   have hu : 0 ≤ u 0 ⟨0, Finset.mem_univ 0⟩ := (e.kelly 0).nonneg _

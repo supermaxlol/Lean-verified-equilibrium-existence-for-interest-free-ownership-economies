@@ -29,6 +29,11 @@ use is at most capacity, and an input with unused capacity has price zero.
 * `slack_input_takes_rent_NEGATIVE` (NEGATIVE): with every other `ShortRun` field kept and
   complementary slackness dropped, a slack input takes half of spending and the strict
   bottleneck does not take all of it. Complementary slackness cannot be dropped.
+* `unique_bottleneck_witness`: `unique_bottleneck` applied by name at capacities `1, 2`,
+  `M = 4`, `p = 4`, `Q = 1`, `w = (4, 0)`.
+* `unique_bottleneck_NEGATIVE_dropping_hk0` (NEGATIVE): tied capacities `1, 1` with
+  `w = (2, 2)`, dropping only the named hypothesis `hk0` (strict bottleneck); every
+  `ShortRun` field and `hM` hold, yet the bottleneck conclusion fails.
 * `unique_bottleneck`: when one input has strictly the smallest capacity, its owners receive all
   of buyers' spending `M`, every other input earns nothing, and the price of compute is
   `M / X k0`.
@@ -221,6 +226,88 @@ theorem slack_input_takes_rent_NEGATIVE :
     have h1 := huniq.2.1 1 (by decide)
     norm_num at h1
 
+/-- **Non-vacuity witness for `unique_bottleneck`.** Two inputs with capacities
+`1` and `2`, spending `M = 4`, price `p = 4`, output `Q = 1` and input prices
+`w = (4, 0)`. The strict bottleneck (input `0`) takes all spending. -/
+theorem unique_bottleneck_witness :
+    (0 : ℝ) < 4 ∧
+      (∀ j : Fin 2, j ≠ 0 →
+        (fun k : Fin 2 => if k = 0 then (1 : ℝ) else 2) 0 <
+          (fun k : Fin 2 => if k = 0 then (1 : ℝ) else 2) j) ∧
+      (1 : ℝ) = 1 ∧
+      (∀ j : Fin 2, j ≠ 0 → (fun k : Fin 2 => if k = 0 then (4 : ℝ) else 0) j = 0) ∧
+      (fun k : Fin 2 => if k = 0 then (4 : ℝ) else 0) 0 = 4 ∧
+      (4 : ℝ) = 4 / 1 ∧
+      (fun k : Fin 2 => if k = 0 then (4 : ℝ) else 0) 0 * 1 = 4 := by
+  have hk0 : ∀ j : Fin 2, j ≠ 0 →
+      (fun k : Fin 2 => if k = 0 then (1 : ℝ) else 2) 0 <
+        (fun k : Fin 2 => if k = 0 then (1 : ℝ) else 2) j := by
+    intro j hj
+    fin_cases j
+    · exact absurd rfl hj
+    · norm_num
+  have hsum : ∑ k : Fin 2, (fun k : Fin 2 => if k = 0 then (4 : ℝ) else 0) k = 4 := by
+    rw [Fin.sum_univ_two]
+    norm_num
+  have hE : ShortRun (fun k : Fin 2 => if k = 0 then (1 : ℝ) else 2) 4 4 1
+      (fun k : Fin 2 => if k = 0 then (4 : ℝ) else 0) := by
+    refine ⟨by norm_num, by norm_num, ?_, ?_, ?_, ?_, by norm_num⟩
+    · intro k
+      fin_cases k
+      · norm_num
+      · norm_num
+    · intro k
+      fin_cases k
+      · norm_num
+      · norm_num
+    · intro k hk
+      fin_cases k
+      · norm_num at hk
+      · norm_num
+    · intro Q' _
+      rw [hsum]
+      simp
+  have h := unique_bottleneck (by norm_num) hE hk0
+  refine ⟨by norm_num, hk0, by norm_num, h.2.1, ?_, by norm_num, ?_⟩
+  · simpa using h.2.2.1
+  · have hrent := h.2.2.2.2
+    simpa using hrent
+
+/-- **NEGATIVE: `unique_bottleneck` needs a strict bottleneck.** The same
+spending, price and output as `unique_bottleneck_witness`, but capacities are
+tied at `1, 1` and input prices are `w = (2, 2)`. Only the named hypothesis
+`hk0` (input `0` strictly smallest) fails; `hM` and every `ShortRun` field,
+including complementary slackness, still hold. The rent is split, so the
+bottleneck conclusion fails. -/
+theorem unique_bottleneck_NEGATIVE_dropping_hk0 :
+    (0 : ℝ) < 4 ∧
+      ShortRun (fun _ : Fin 2 => (1 : ℝ)) 4 4 1 (fun _ : Fin 2 => (2 : ℝ)) ∧
+      ¬ (∀ j : Fin 2, j ≠ 0 → (fun _ : Fin 2 => (1 : ℝ)) 0 <
+          (fun _ : Fin 2 => (1 : ℝ)) j) ∧
+      ¬ ((1 : ℝ) = (fun _ : Fin 2 => (1 : ℝ)) 0 ∧
+        (∀ j : Fin 2, j ≠ 0 → (fun _ : Fin 2 => (2 : ℝ)) j = 0) ∧
+        (fun _ : Fin 2 => (2 : ℝ)) 0 = 4 ∧
+        (4 : ℝ) = 4 / (fun _ : Fin 2 => (1 : ℝ)) 0 ∧
+        (fun _ : Fin 2 => (2 : ℝ)) 0 * (fun _ : Fin 2 => (1 : ℝ)) 0 = 4) := by
+  have hsum : ∑ k : Fin 2, (fun _ : Fin 2 => (2 : ℝ)) k = 4 := by
+    rw [Fin.sum_univ_two]
+    norm_num
+  have hE : ShortRun (fun _ : Fin 2 => (1 : ℝ)) 4 4 1 (fun _ : Fin 2 => (2 : ℝ)) := by
+    refine ⟨by norm_num, by norm_num, fun _ => by norm_num, fun _ => by norm_num,
+      ?_, ?_, by norm_num⟩
+    · intro k hk
+      norm_num at hk
+    · intro Q' _
+      rw [hsum]
+      simp
+  refine ⟨by norm_num, hE, ?_, ?_⟩
+  · intro hk0
+    have h1 := hk0 1 (by decide)
+    norm_num at h1
+  · intro hconcl
+    have h1 := hconcl.2.1 1 (by decide)
+    norm_num at h1
+
 end GridCapacityInvestment
 
 #print axioms GridCapacityInvestment.zero_profit
@@ -231,3 +318,5 @@ end GridCapacityInvestment
 #print axioms GridCapacityInvestment.bottleneck_pays_iff
 #print axioms GridCapacityInvestment.composition_bottleneck_markets
 #print axioms GridCapacityInvestment.slack_input_takes_rent_NEGATIVE
+#print axioms GridCapacityInvestment.unique_bottleneck_witness
+#print axioms GridCapacityInvestment.unique_bottleneck_NEGATIVE_dropping_hk0

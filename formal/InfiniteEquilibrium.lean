@@ -235,16 +235,16 @@ theorem witness_exists_unique :
       InfEq (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
         (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2)
         (1 / 2) (1 / 2) K L w r γ ℓ x ∧
-      K 0 = 1 ∧ x 0 = fun _ : Fin 1 => (1 : ℝ)) ∧
+      K 0 = 1 ∧ x 0 = (fun _ : Fin 1 => (1 : ℝ))) ∧
     ∀ K L w r γ K' L' w' r' γ' : ℕ → ℝ, ∀ ℓ x ℓ' x' : ℕ → Fin 1 → ℝ,
       InfEq (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
         (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2)
         (1 / 2) (1 / 2) K L w r γ ℓ x →
-      K 0 = 1 → x 0 = fun _ : Fin 1 => (1 : ℝ) →
+      K 0 = 1 → x 0 = (fun _ : Fin 1 => (1 : ℝ)) →
       InfEq (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
         (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2)
         (1 / 2) (1 / 2) K' L' w' r' γ' ℓ' x' →
-      K' 0 = 1 → x' 0 = fun _ : Fin 1 => (1 : ℝ) →
+      K' 0 = 1 → x' 0 = (fun _ : Fin 1 => (1 : ℝ)) →
         K = K' ∧ L = L' ∧ w = w' ∧ r = r' ∧ γ = γ' ∧ ℓ = ℓ' ∧ x = x' := by
   have hH : Hyp (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
       (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) 0 :=
@@ -256,11 +256,13 @@ theorem witness_exists_unique :
       hA := by norm_num
       hm0 := rfl
       hμ0 := by norm_num }
-  exact exists_unique hH (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-    (by norm_num) (fun _ : Fin 1 => by norm_num) (by norm_num)
-    ⟨fun _ : Fin 1 => by norm_num, by
-      rw [Fin.sum_univ_one]
-      norm_num⟩
+  exact exists_unique (μ := fun _ : Fin 1 => (2 : ℝ)) (m := fun _ : Fin 1 => (0 : ℝ))
+    (φ := fun _ : Fin 1 => (1 : ℝ)) (κ := fun _ : Fin 1 => (1 : ℝ)) (A := (1 : ℝ))
+    (α := (1 / 2 : ℝ)) (s := (1 / 2 : ℝ)) (δ := (1 / 2 : ℝ)) (lam := (1 / 2 : ℝ))
+    (K0 := (1 : ℝ)) (i0 := (0 : Fin 1)) (x0 := fun _ : Fin 1 => (1 : ℝ)) hH
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (fun _ : Fin 1 => by norm_num) (by norm_num)
+    ⟨fun _ : Fin 1 => by norm_num, by simp⟩
 
 /-- NEGATIVE for `exists_unique`, dropping the single named hypothesis
 `hx0` (`Simplex x0`): the same model and start `K0 = 1`, but claimed
@@ -273,7 +275,7 @@ theorem exists_unique_NEGATIVE_dropping_hx0 :
       InfEq (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ))
         (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) 1 (1 / 2) (1 / 2)
         (1 / 2) (1 / 2) K L w r γ ℓ x ∧
-      K 0 = 1 ∧ x 0 = fun _ : Fin 1 => (2 : ℝ) := by
+      K 0 = 1 ∧ x 0 = (fun _ : Fin 1 => (2 : ℝ)) := by
   rintro ⟨K, L, w, r, γ, ℓ, x, hE, -, hx⟩
   have hs := (hE.simplex 0).2
   rw [hx, Fin.sum_univ_one] at hs

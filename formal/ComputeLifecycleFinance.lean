@@ -25,6 +25,12 @@ period. The project lives `n` cycles.
   buffer over `n` cycles is `n Q`. Paying the sinking fund out as dividends leaves replacement
   unfunded.
 
+* `sinking_fund_witness`: `sinking_fund` applied by name at rent `r = 2`, replacement
+  `Q = 5`, cycle length `k + 1 = 3`, life `n = 3` cycles, subscriptions `S = 10`,
+  construction `K = 3` and outside option `R = 2`.
+* `sinking_fund_NEGATIVE_dropping_hQ` (NEGATIVE): the same model with replacement
+  `Q = 7`, dropping the single named hypothesis `hQ : Q ≤ (k + 1) * r`. The life
+  then needs buffer `3`, so the no-buffer conclusion fails.
 **Built on.** Stage 1140 (`financeable_iff`, `buffer_nonneg_path`, the free-cash rule),
 `FormationLedgerCore` (`bufferNeeded`, `safe_iff_buffer`), Stage 1125 (holding cost), Stage 1139
 (`owners_surplus`).
@@ -120,6 +126,36 @@ theorem payout_unfunds (k : ℕ) {Q : ℝ} (hQ : 0 ≤ Q) (n : ℕ) :
     bufferNeeded (life k 0 Q n) = n * Q := by
   rw [life_buffer le_rfl, mul_zero, sub_zero, max_eq_right hQ]
 
+/-- **Non-vacuity witness for `sinking_fund`.** Rent `r = 2` per period,
+replacement `Q = 5`, cycles of `k + 1 = 3` periods, a life of `n = 3`
+cycles, subscriptions `S = 10`, construction `K = 3` and outside option
+`R = 2`. Both named hypotheses hold (`0 ≤ 2` and `5 ≤ 3 * 2`), the whole
+life needs no buffer, and financeability is exactly `K + R ≤ S`. -/
+theorem sinking_fund_witness :
+    (0 : ℝ) ≤ 2 ∧ (5 : ℝ) ≤ ((2 : ℕ) + 1) * 2 ∧
+      bufferNeeded (life 2 2 5 3) = 0 ∧
+      (CashSafe (10 - (3 + 2)) (life 2 2 5 3) ↔ (3 : ℝ) + 2 ≤ 10) := by
+  refine ⟨by norm_num, by norm_num, ?_⟩
+  exact sinking_fund (r := (2 : ℝ)) (Q := (5 : ℝ)) (by norm_num) 2 3
+    (by norm_num) 10 3 2
+
+/-- **NEGATIVE: `sinking_fund` needs `hQ`.** The same model as
+`sinking_fund_witness`, except the replacement rises to `Q = 7`. Only
+the named hypothesis `hQ : Q ≤ (k + 1) * r` fails (`7 ≤ 3 * 2` is
+false); `hr : 0 ≤ r` still holds. By `life_buffer` the life needs
+buffer `3 * max 0 (7 - 3 * 2) = 3`, not `0`, so the `sinking_fund`
+conclusion fails. -/
+theorem sinking_fund_NEGATIVE_dropping_hQ :
+    (0 : ℝ) ≤ 2 ∧ ¬ (7 : ℝ) ≤ ((2 : ℕ) + 1) * 2 ∧
+      ¬ (bufferNeeded (life 2 2 7 3) = 0 ∧
+        (CashSafe (10 - (3 + 2)) (life 2 2 7 3) ↔ (3 : ℝ) + 2 ≤ 10)) := by
+  refine ⟨by norm_num, by norm_num, ?_⟩
+  intro hcon
+  have hb := life_buffer (r := (2 : ℝ)) (by norm_num) 2 7 3
+  have h1 := hcon.1
+  rw [hb, max_eq_right (by norm_num : (0 : ℝ) ≤ 7 - ((2 : ℕ) + 1) * 2)] at h1
+  norm_num at h1
+
 end ComputeLifecycleFinance
 
 #print axioms ComputeLifecycleFinance.buffer_append
@@ -130,3 +166,5 @@ end ComputeLifecycleFinance
 #print axioms ComputeLifecycleFinance.competitive_cycle
 #print axioms ComputeLifecycleFinance.underfunded_cycle
 #print axioms ComputeLifecycleFinance.payout_unfunds
+#print axioms ComputeLifecycleFinance.sinking_fund_witness
+#print axioms ComputeLifecycleFinance.sinking_fund_NEGATIVE_dropping_hQ

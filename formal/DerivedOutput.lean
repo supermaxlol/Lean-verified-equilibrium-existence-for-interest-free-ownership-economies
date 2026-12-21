@@ -348,10 +348,10 @@ theorem witness_survival :
     ∃ j, ∃ y' ∈ cap ({
         σ := fun _ : Fin 1 => (1 : ℝ)
         σ_nonneg := fun _ => by norm_num
-        σ_sum := by simp [Fin.sum_univ_one]
+        σ_sum := by simp
         v := fun _ : Fin 1 => (1 : ℝ)
         v_pos := fun _ => by norm_num
-        v_sum := by simp [Fin.sum_univ_one] } : Recipe (Fin 1) (Fin 1)) 2 j,
+        v_sum := by simp } : Recipe (Fin 1) (Fin 1)) 2 j,
       ∀ g, 0 < y' g :=
   survival _ (by norm_num)
 
@@ -363,10 +363,10 @@ theorem survival_NEGATIVE_dropping_hYb :
     ¬ ∃ j, ∃ y' ∈ cap ({
         σ := fun _ : Fin 1 => (1 : ℝ)
         σ_nonneg := fun _ => by norm_num
-        σ_sum := by simp [Fin.sum_univ_one]
+        σ_sum := by simp
         v := fun _ : Fin 1 => (1 : ℝ)
         v_pos := fun _ => by norm_num
-        v_sum := by simp [Fin.sum_univ_one] } : Recipe (Fin 1) (Fin 1)) 0 j,
+        v_sum := by simp } : Recipe (Fin 1) (Fin 1)) 0 j,
       ∀ g, 0 < y' g := by
   rintro ⟨j, y', hy, hypos⟩
   have hle := (hy 0).2

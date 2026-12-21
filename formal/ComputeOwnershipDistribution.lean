@@ -33,6 +33,13 @@ may charge a platform fee, and bears losses. This stage collects what reaches ea
 * `losses_by_share`: an obsolescence loss is borne by owners in proportion to their shares, and
   by nobody else (Stage 1138).
 
+* `dividends_by_share_witness`: `dividends_by_share` applied by name with two
+  owners holding shares `![1 / 4, 3 / 4]`, cash `b = 10`, dividend `d = 3` and
+  dated net cash `[-2, 5]`, whose buffer is `2`.
+* `dividends_by_share_NEGATIVE_dropping_hd` (NEGATIVE): the same shares, cash and
+  dated net cash with dividend `d = 9`, dropping the single named hypothesis
+  `hd : d ≤ b - bufferNeeded xs`. The remaining cash `1` does not cover the
+  buffer `2`, so the free-cash conclusion fails.
 **Built on.** Stage 887 (`NoArbitrageIssue.pstar_one`, `pstar_lt`,
 `dilution_equals_grant` and `unitValue_pstar`, applied in `fair_issue` and
 `grant_dilutes`), Stage 1140 (`ComputeProjectFinanceability.free_cash_safe`, applied in
@@ -121,6 +128,64 @@ theorem composition_rho_from_households {A α β φ qh δh : ℝ}
     fee_wedge hφ0 hρ⟩
 
 
+/-- **Non-vacuity witness for `dividends_by_share`.** Two owners with
+shares `![1 / 4, 3 / 4]`, cash `b = 10`, dividend `d = 3` and dated net
+cash `[-2, 5]` with buffer `2`. Every named hypothesis holds, including
+`hd : d ≤ b - bufferNeeded xs` (`3 ≤ 10 - 2`): paying the dividend
+keeps every later bill affordable, the shares of it add up to `3`, and
+each owner's amount is nonnegative. -/
+theorem dividends_by_share_witness :
+    (∀ i : Fin 2, 0 ≤ (![(1 / 4 : ℝ), 3 / 4] : Fin 2 → ℝ) i) ∧
+      (∑ i : Fin 2, (![(1 / 4 : ℝ), 3 / 4] : Fin 2 → ℝ) i) = 1 ∧
+      (0 : ℝ) ≤ 3 ∧
+      (3 : ℝ) ≤ 10 - FormationLedgerCore.bufferNeeded [(-2 : ℝ), 5] ∧
+      (FormationLedgerCore.CashSafe (10 - 3) [(-2 : ℝ), 5] ∧
+        (∑ i : Fin 2, (![(1 / 4 : ℝ), 3 / 4] : Fin 2 → ℝ) i * 3) = 3 ∧
+        ∀ i : Fin 2, 0 ≤ (![(1 / 4 : ℝ), 3 / 4] : Fin 2 → ℝ) i * 3) := by
+  have hb : FormationLedgerCore.bufferNeeded [(-2 : ℝ), 5] = 2 := by
+    norm_num [FormationLedgerCore.bufferNeeded]
+  have hα : ∀ i : Fin 2, 0 ≤ (![(1 / 4 : ℝ), 3 / 4] : Fin 2 → ℝ) i := by
+    intro i
+    fin_cases i
+    · norm_num
+    · norm_num
+  have hsum : (∑ i : Fin 2, (![(1 / 4 : ℝ), 3 / 4] : Fin 2 → ℝ) i) = 1 := by
+    norm_num [Fin.sum_univ_two]
+  have hd : (3 : ℝ) ≤ 10 - FormationLedgerCore.bufferNeeded [(-2 : ℝ), 5] := by
+    rw [hb]; norm_num
+  exact ⟨hα, hsum, by norm_num, hd,
+    dividends_by_share (![(1 / 4 : ℝ), 3 / 4] : Fin 2 → ℝ) hα hsum
+      [(-2 : ℝ), 5] (by norm_num) hd⟩
+
+/-- **NEGATIVE: `dividends_by_share` needs `hd`.** The same shares
+`![1 / 4, 3 / 4]`, cash `b = 10` and dated net cash `[-2, 5]` as
+`dividends_by_share_witness`, with the dividend raised to `d = 9`.
+The share hypotheses `hα`, `hsum` and `hd0 : 0 ≤ d` still hold; only
+the named hypothesis `hd : d ≤ b - bufferNeeded xs` fails
+(`9 ≤ 10 - 2` is false). The remaining cash `10 - 9 = 1` does not
+cover the buffer `2`, so the `dividends_by_share` conclusion fails. -/
+theorem dividends_by_share_NEGATIVE_dropping_hd :
+    (∀ i : Fin 2, 0 ≤ (![(1 / 4 : ℝ), 3 / 4] : Fin 2 → ℝ) i) ∧
+      (∑ i : Fin 2, (![(1 / 4 : ℝ), 3 / 4] : Fin 2 → ℝ) i) = 1 ∧
+      (0 : ℝ) ≤ 9 ∧
+      ¬ (9 : ℝ) ≤ 10 - FormationLedgerCore.bufferNeeded [(-2 : ℝ), 5] ∧
+      ¬ (FormationLedgerCore.CashSafe (10 - 9) [(-2 : ℝ), 5] ∧
+        (∑ i : Fin 2, (![(1 / 4 : ℝ), 3 / 4] : Fin 2 → ℝ) i * 9) = 9 ∧
+        ∀ i : Fin 2, 0 ≤ (![(1 / 4 : ℝ), 3 / 4] : Fin 2 → ℝ) i * 9) := by
+  have hb : FormationLedgerCore.bufferNeeded [(-2 : ℝ), 5] = 2 := by
+    norm_num [FormationLedgerCore.bufferNeeded]
+  have hα : ∀ i : Fin 2, 0 ≤ (![(1 / 4 : ℝ), 3 / 4] : Fin 2 → ℝ) i := by
+    intro i
+    fin_cases i
+    · norm_num
+    · norm_num
+  have hsum : (∑ i : Fin 2, (![(1 / 4 : ℝ), 3 / 4] : Fin 2 → ℝ) i) = 1 := by
+    norm_num [Fin.sum_univ_two]
+  refine ⟨hα, hsum, by norm_num, by rw [hb]; norm_num, ?_⟩
+  intro hcon
+  exact ComputeProjectFinanceability.overpay_unsafe (b := (10 : ℝ))
+    (d := (9 : ℝ)) [(-2 : ℝ), 5] (by rw [hb]; norm_num) hcon.1
+
 end ComputeOwnershipDistribution
 
 #print axioms ComputeOwnershipDistribution.fair_issue
@@ -129,3 +194,5 @@ end ComputeOwnershipDistribution
 #print axioms ComputeOwnershipDistribution.fee_wedge
 #print axioms ComputeOwnershipDistribution.losses_by_share
 #print axioms ComputeOwnershipDistribution.composition_rho_from_households
+#print axioms ComputeOwnershipDistribution.dividends_by_share_witness
+#print axioms ComputeOwnershipDistribution.dividends_by_share_NEGATIVE_dropping_hd
