@@ -5,6 +5,8 @@ We proved that it can, and a computer checked every step.**
 
 ## Where we stand (main through Stage 2040; latest release v2.35)
 
+Counts below are main counts. Branch counts are not main counts.
+
 Main through Stage 2040, including the PARTIAL loop theorem on the Stage 1771 core, has
 1,889 Lean modules and 16,289 audited declarations in
 `evidence/verification-manifest.json`. Main CI run 50755667167 succeeded in both jobs:
@@ -1442,7 +1444,7 @@ saves its progress, and re-running it continues where it stopped.
 - `GEOverlap.lean` — Stage-1 fixed-point core and warm-up module (historical seal preserved unchanged).
 - `AXIOM_AUDIT.txt` — the GEOverlap axiom audit (its theorems: `[propext, Classical.choice, Quot.sound]`).
 - `SEAL_GND.json` — historical foundations snapshot, not the latest gap ledger.
-- `formal/` -- accepted productive-ownership extension sources (Stages 183–249, 250–870 and 872–1784 published, 1785–1806 unreleased).
+- `formal/` -- accepted productive-ownership extension sources (Stages 183 to 249, 250 to 870 and 872 to 1784 published. Stages 1785 to 2040 are on main and unreleased).
 - `docs/stages/` — statement and limits of each stage from 250 on.
 - `evidence/verification-manifest.json` — portable module/stage/hash inventory.
 - `evidence/axioms/` — clean retained extension compiler/axiom logs.
