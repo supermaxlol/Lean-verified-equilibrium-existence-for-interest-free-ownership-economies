@@ -196,6 +196,184 @@ theorem esc_transition_NEGATIVE_hs :
   · rintro ⟨e, _he, -, -, -, -, hfin, -⟩
     simp at hfin
 
+/-- Composition (fix-brief alias round, PARTIAL integration): `esc_transition`
+composed with Stage 428's `gated_interface` (`gated_interface_428`), applied
+in the proof, not merely cited. The ESC payment traces to its admitted, final,
+unreversed event with both parties' consent, and a certified date of the
+canonical run meets the Stage 409 date equilibrium with exact loss
+accounting. This does not link the ESC claims to Stage 1024 prices or
+ownership; that remains PARTIAL and OPEN. -/
+theorem esc_transition_composition {h : List (Event K)} (hw : WF h)
+    {auth : Finset A} {k w : ℕ} {r : ℕ → A → Bool} {tf : ℕ → ℕ}
+    {upholds closed : ℕ → Prop} {s : St}
+    (hs : Reach (admRule h auth k w r tf) upholds closed s)
+    {o : Offer P K} {a : Acceptance P K} (hf : Forms o a)
+    {x : Obligation P} (hx : x ∈ triggered o.terms h s.paid)
+    {H J S A' : Type*} [Fintype H] [Fintype J] [Fintype S] [Nonempty H]
+    {N : J → ℝ} (hN : ∀ j, 0 < N j) (G : EvidenceGate.Gate A' J)
+    (y : ℕ → CanonicalState.Inputs H J S) (s0 : CanonicalState.State H J N)
+    (t : ℕ) (hc : EvidenceGate.Cert G t) :
+    (∃ e ∈ h, x.source = e.id ∧ (∀ e' ∈ h, e'.id = e.id → e' = e) ∧
+      e.kind = o.terms.trigger ∧ Admits auth k w (r e.id) (tf e.id) e ∧
+      e.id ∈ s.fin ∧ e.id ∉ s.rev ∧ x.payer = o.terms.payer ∧
+      x.payee = o.terms.payee ∧ x.amount = o.terms.amount ∧
+      ((o.proposer = o.terms.payer ∧ a.acceptor = o.terms.payee) ∨
+        (o.proposer = o.terms.payee ∧ a.acceptor = o.terms.payer))) ∧
+      (let s' := EvidenceGate.gatedRun hN G y s0 t
+       OwnershipPositive.IsEquilibrium (y t).data s'.resources s'.ownership N
+           (CanonicalState.market hN (y t) s').1
+           (CanonicalState.market hN (y t) s').2.1
+           (CanonicalState.market hN (y t) s').2.2 ∧
+         (EvidenceGate.gatedRun hN G y s0 (t + 1)).ownership =
+           (CanonicalState.market hN (y t) s').2.2 ∧
+         (∀ j, CycleWaterfall.reserveUse (y t).loss s'.reserve j
+           + FundedProtection.payout
+               (CycleWaterfall.pool (y t).loss s'.reserve s'.pool
+                 s'.pool_nonneg) j
+           + CycleResolution.limitedLoss (y t).loss s'.reserve (y t).output N
+               s'.pool s'.pool_nonneg j
+           + CycleResolution.writeOff (y t).loss s'.reserve (y t).output N
+               s'.pool s'.pool_nonneg j
+             = (y t).loss j)) :=
+  ⟨esc_transition hw hs hf hx, gated_interface_428 hN G y s0 t hc⟩
+
+/-- Witness for `esc_transition_composition`: the one-event ESC witness
+(recognised, finalised, paid; payment of `7` from party `0` to party `1`)
+together with a one-household, one-enterprise, one-state canonical run at
+date `0` whose gate needs a quorum of `0` and has settlement evidence;
+hypotheses checked and the composition applied. -/
+theorem esc_transition_composition_witness :
+    ∃ (s : St) (x : Obligation (Fin 2))
+      (G : EvidenceGate.Gate (Fin 1) (Fin 1))
+      (y : ℕ → CanonicalState.Inputs (Fin 1) (Fin 1) (Fin 1))
+      (s0 : CanonicalState.State (Fin 1) (Fin 1) (fun _ => 1)),
+      WF ([⟨1, 0, true⟩] : List (Event Bool)) ∧
+        Reach (admRule [⟨1, 0, true⟩] {()} 1 10 (fun _ _ => true) (fun _ => 0))
+            (fun _ => False) (fun _ => True) s ∧
+        Forms (⟨0, ⟨0, 1, true, 7⟩⟩ : Offer (Fin 2) Bool)
+          (⟨1, ⟨0, 1, true, 7⟩⟩ : Acceptance (Fin 2) Bool) ∧
+        x ∈ triggered (⟨0, 1, true, 7⟩ : Contract (Fin 2) Bool) [⟨1, 0, true⟩]
+          s.paid ∧
+        (∀ j : Fin 1, 0 < (fun _ => (1 : ℝ)) j) ∧
+        EvidenceGate.Cert G 0 ∧
+        (∃ e ∈ ([⟨1, 0, true⟩] : List (Event Bool)), x.source = e.id ∧
+          (∀ e' ∈ ([⟨1, 0, true⟩] : List (Event Bool)), e'.id = e.id → e' = e) ∧
+          e.kind = true ∧ Admits {()} 1 10 (fun _ => true) 0 e ∧
+          e.id ∈ s.fin ∧ e.id ∉ s.rev ∧ x.payer = 0 ∧ x.payee = 1 ∧
+          x.amount = 7 ∧ ((0 = 0 ∧ 1 = 1) ∨ (0 = (1 : Fin 2) ∧ 1 = 0))) ∧
+        (let s' := EvidenceGate.gatedRun (fun _ => one_pos) G y s0 0
+         OwnershipPositive.IsEquilibrium (y 0).data s'.resources s'.ownership
+             (fun _ => 1) (CanonicalState.market (fun _ => one_pos) (y 0) s').1
+             (CanonicalState.market (fun _ => one_pos) (y 0) s').2.1
+             (CanonicalState.market (fun _ => one_pos) (y 0) s').2.2 ∧
+           (EvidenceGate.gatedRun (fun _ => one_pos) G y s0 (0 + 1)).ownership =
+             (CanonicalState.market (fun _ => one_pos) (y 0) s').2.2 ∧
+           (∀ j, CycleWaterfall.reserveUse (y 0).loss s'.reserve j
+             + FundedProtection.payout
+                 (CycleWaterfall.pool (y 0).loss s'.reserve s'.pool
+                   s'.pool_nonneg) j
+             + CycleResolution.limitedLoss (y 0).loss s'.reserve (y 0).output
+                 (fun _ => 1) s'.pool s'.pool_nonneg j
+             + CycleResolution.writeOff (y 0).loss s'.reserve (y 0).output
+                 (fun _ => 1) s'.pool s'.pool_nonneg j
+               = (y 0).loss j)) := by
+  have hw : WF ([⟨1, 0, true⟩] : List (Event Bool)) := by simp [WF]
+  have hadm : admRule [⟨1, 0, true⟩] {()} 1 10 (fun _ _ => true) (fun _ => 0) 1 :=
+    ⟨⟨1, 0, true⟩, by simp, rfl, by simp [Admits, authYes]⟩
+  have h1 : Reach (admRule [⟨1, 0, true⟩] {()} 1 10 (fun _ _ => true)
+        (fun _ => 0)) (fun _ => False) (fun _ => True)
+      { init with recog := {1} } :=
+    Reach.step Reach.init
+      (Step.recognise init 1 hadm (by simp [init]) (by simp [init]))
+  have h2 : Reach (admRule [⟨1, 0, true⟩] {()} 1 10 (fun _ _ => true)
+        (fun _ => 0)) (fun _ => False) (fun _ => True)
+      { init with recog := {1}, fin := {1} } :=
+    Reach.step h1 (Step.finalise _ 1 (by simp) trivial)
+  have h3 : Reach (admRule [⟨1, 0, true⟩] {()} 1 10 (fun _ _ => true)
+        (fun _ => 0)) (fun _ => False) (fun _ => True)
+      { init with recog := {1}, fin := {1}, paid := {1} } :=
+    Reach.step h2 (Step.pay _ 1 (by simp) (by simp [init]))
+  have hf : Forms (⟨0, ⟨0, 1, true, 7⟩⟩ : Offer (Fin 2) Bool)
+      (⟨1, ⟨0, 1, true, 7⟩⟩ : Acceptance (Fin 2) Bool) :=
+    forms_example (⟨0, 1, true, 7⟩ : Contract (Fin 2) Bool) (by decide)
+      (by norm_num)
+  have hx : (⟨0, 1, 7, 1⟩ : Obligation (Fin 2)) ∈
+      triggered (⟨0, 1, true, 7⟩ : Contract (Fin 2) Bool) [⟨1, 0, true⟩]
+        { init with recog := {1}, fin := {1}, paid := {1} }.paid := by decide
+  have hinj : Function.Injective
+      (fun a : Fin 1 → ℝ => fun s : Fin 1 => ∑ j, (1 : ℝ) * a j) := by
+    intro a b hab
+    funext j
+    have h0 := congrFun hab 0
+    simp at h0
+    rw [Subsingleton.elim j 0]
+    exact h0
+  have hcert : EvidenceGate.Cert
+      (⟨fun _ => True, 0, fun _ _ => ∅, fun _ _ => ∅, fun _ => True⟩ :
+        EvidenceGate.Gate (Fin 1) (Fin 1)) 0 :=
+    ⟨fun _ => Nat.zero_le _, fun _ => Nat.zero_le _, trivial⟩
+  refine ⟨{ init with recog := {1}, fin := {1}, paid := {1} }, ⟨0, 1, 7, 1⟩,
+    ⟨fun _ => True, 0, fun _ _ => ∅, fun _ _ => ∅, fun _ => True⟩,
+    fun _ => ⟨fun _ => ⟨1, 1, fun _ => 1, fun _ => 1, fun _ => 1,
+        fun _ _ => 1, one_pos, one_pos, fun _ => one_pos, fun _ => one_pos,
+        fun _ => one_pos, fun _ _ => by norm_num, hinj⟩,
+      fun _ => 1, fun _ => one_pos, fun _ => 0, fun _ => 1, fun _ => 0,
+      fun _ => le_refl 0, 0, le_refl 0⟩,
+    ⟨fun _ => 1, fun _ _ => 1,
+      ⟨fun _ => one_pos, fun _ _ => by norm_num, fun _ => by simp⟩,
+      fun _ => 0, fun _ => le_refl 0, 0, le_refl 0⟩,
+    hw, h3, hf, hx, fun _ => one_pos, hcert, ?_⟩
+  have hcomp := esc_transition_composition (A := Unit) (P := Fin 2) (K := Bool)
+    (H := Fin 1) (J := Fin 1) (S := Fin 1) (A' := Fin 1)
+    (N := fun _ => (1 : ℝ)) hw h3 hf hx (fun _ => one_pos)
+    ⟨fun _ => True, 0, fun _ _ => ∅, fun _ _ => ∅, fun _ => True⟩
+    (fun _ => ⟨fun _ => ⟨1, 1, fun _ => 1, fun _ => 1, fun _ => 1,
+        fun _ _ => 1, one_pos, one_pos, fun _ => one_pos, fun _ => one_pos,
+        fun _ => one_pos, fun _ _ => by norm_num, hinj⟩,
+      fun _ => 1, fun _ => one_pos, fun _ => 0, fun _ => 1, fun _ => 0,
+      fun _ => le_refl 0, 0, le_refl 0⟩)
+    ⟨fun _ => 1, fun _ _ => 1,
+      ⟨fun _ => one_pos, fun _ _ => by norm_num, fun _ => by simp⟩,
+      fun _ => 0, fun _ => le_refl 0, 0, le_refl 0⟩
+    0 hcert
+  refine ⟨?_, ?_⟩
+  · simpa using hcomp.1
+  · exact hcomp.2
+
+/-- NEGATIVE for `esc_transition_composition`: dropping the named hypothesis
+`hs` (reachability of the institution record) breaks the ESC conclusion in
+the same model, although the gate certificate still holds: the record lists
+event `1` as paid with nothing final, and the payment conclusion is false
+for it. -/
+theorem esc_transition_composition_NEGATIVE :
+    ∃ G : EvidenceGate.Gate (Fin 1) (Fin 1),
+      EvidenceGate.Cert G 0 ∧
+        WF ([⟨1, 0, true⟩] : List (Event Bool)) ∧
+        Forms (⟨0, ⟨0, 1, true, 7⟩⟩ : Offer (Fin 2) Bool)
+          (⟨1, ⟨0, 1, true, 7⟩⟩ : Acceptance (Fin 2) Bool) ∧
+        (⟨0, 1, 7, 1⟩ : Obligation (Fin 2)) ∈
+          triggered (⟨0, 1, true, 7⟩ : Contract (Fin 2) Bool) [⟨1, 0, true⟩]
+            (⟨∅, ∅, ∅, {1}⟩ : St).paid ∧
+        ¬ ∃ e ∈ ([⟨1, 0, true⟩] : List (Event Bool)),
+            (⟨0, 1, 7, 1⟩ : Obligation (Fin 2)).source = e.id ∧
+            (∀ e' ∈ ([⟨1, 0, true⟩] : List (Event Bool)), e'.id = e.id →
+              e' = e) ∧
+            e.kind = true ∧ Admits {()} 1 10 (fun _ => true) 0 e ∧
+            e.id ∈ (⟨∅, ∅, ∅, {1}⟩ : St).fin ∧
+            e.id ∉ (⟨∅, ∅, ∅, {1}⟩ : St).rev ∧
+            (⟨0, 1, 7, 1⟩ : Obligation (Fin 2)).payer = 0 ∧
+            (⟨0, 1, 7, 1⟩ : Obligation (Fin 2)).payee = 1 ∧
+            (⟨0, 1, 7, 1⟩ : Obligation (Fin 2)).amount = 7 ∧
+            ((0 = 0 ∧ 1 = 1) ∨ (0 = (1 : Fin 2) ∧ 1 = 0)) := by
+  refine ⟨⟨fun _ => True, 0, fun _ _ => ∅, fun _ _ => ∅, fun _ => True⟩,
+    ⟨fun _ => Nat.zero_le _, fun _ => Nat.zero_le _, trivial⟩,
+    by simp [WF],
+    forms_example (⟨0, 1, true, 7⟩ : Contract (Fin 2) Bool) (by decide)
+      (by norm_num),
+    by decide, ?_⟩
+  rintro ⟨e, _he, -, -, -, -, hfin, -⟩
+  simp at hfin
+
 end EscTransition
 
 #print axioms EscTransition.esc_transition
@@ -206,3 +384,6 @@ end EscTransition
 #print axioms EscTransition.gated_interface_428
 #print axioms EscTransition.esc_transition_witness
 #print axioms EscTransition.esc_transition_NEGATIVE_hs
+#print axioms EscTransition.esc_transition_composition
+#print axioms EscTransition.esc_transition_composition_witness
+#print axioms EscTransition.esc_transition_composition_NEGATIVE

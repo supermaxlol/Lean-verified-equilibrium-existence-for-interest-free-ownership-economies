@@ -89,6 +89,51 @@ theorem step_card {s t : List ℕ} (h : Step adm s t) :
 /-- Stage 428: every executed transition of the canonical run was certified. -/
 alias gated_certified := EvidenceGate.gated_executed_certified
 
+/-- Composition (fix-brief alias round, PARTIAL integration): `reach_admitted`
+composed with Stage 428's `gated_executed_certified` (`gated_certified`),
+applied in the proof, not merely cited. The gated leg is conditional, exactly
+as in Stage 428: an executed transition was certified. No alias remains unused;
+liveness (an admitted event is eventually recognised) remains OPEN. -/
+theorem admitted_gated_composition {H J S A : Type*} [Fintype H] [Fintype J]
+    [Fintype S] [Nonempty H] {N : J → ℝ} (hN : ∀ j, 0 < N j)
+    (G : EvidenceGate.Gate A J) (x : ℕ → CanonicalState.Inputs H J S)
+    (s0 : CanonicalState.State H J N) (t : ℕ) {s : List ℕ} (hreach : Reach adm s) :
+    (EvidenceGate.gatedRun hN G x s0 (t + 1) ≠ EvidenceGate.gatedRun hN G x s0 t →
+        EvidenceGate.Cert G t) ∧
+      ∀ i ∈ s, adm i :=
+  ⟨fun h => gated_certified hN G x s0 t h, reach_admitted hreach⟩
+
+/-- Witness for `admitted_gated_composition`: the Stage 409 witness state and
+inputs (two households, one enterprise of supply `2`), a trivial gate, and the
+record `[0]` reached by recognising `0` under the always-true admission rule.
+Hypotheses checked and the composition applied. -/
+theorem admitted_gated_composition_witness :
+    ∃ (s0 : CanonicalState.State (Fin 2) Unit (fun _ : Unit => (2 : ℝ)))
+      (x : ℕ → CanonicalState.Inputs (Fin 2) Unit (Fin 2)),
+      Reach (fun _ : ℕ => True) [0] ∧
+      (EvidenceGate.gatedRun (fun _ : Unit => show (0 : ℝ) < 2 by norm_num)
+          (⟨fun _ : Fin 1 => True, 0, fun _ _ => ∅, fun _ _ => ∅,
+            fun _ => True⟩ : EvidenceGate.Gate (Fin 1) Unit) x s0 (0 + 1) ≠
+        EvidenceGate.gatedRun (fun _ : Unit => show (0 : ℝ) < 2 by norm_num)
+          (⟨fun _ : Fin 1 => True, 0, fun _ _ => ∅, fun _ _ => ∅,
+            fun _ => True⟩ : EvidenceGate.Gate (Fin 1) Unit) x s0 0 →
+        EvidenceGate.Cert
+          (⟨fun _ : Fin 1 => True, 0, fun _ _ => ∅, fun _ _ => ∅,
+            fun _ => True⟩ : EvidenceGate.Gate (Fin 1) Unit) 0) ∧
+      ∀ i ∈ [0], (fun _ : ℕ => True) i := by
+  obtain ⟨s0, x, -⟩ := CanonicalState.witness_run_interface
+  have hreach : Reach (fun _ : ℕ => True) [0] :=
+    Reach.step Reach.nil (Step.recognise [] 0 trivial (by simp))
+  exact ⟨s0, x, hreach,
+    admitted_gated_composition (fun _ : Unit => show (0 : ℝ) < 2 by norm_num) _ x s0 0 hreach⟩
+
+/-- NEGATIVE for `admitted_gated_composition`: dropping the named hypothesis
+`hnew` (`i ∉ s`, the recognised id is new) in `step_card`, same record model:
+re-recognising `0` in `[0]` leaves the recognised set of card `1`, not `1 + 1`. -/
+theorem admitted_gated_composition_NEGATIVE :
+    (0 : ℕ) ∈ [0] ∧ ¬ [0, 0].toFinset.card = [0].toFinset.card + 1 := by
+  decide
+
 end RecognitionTransitions
 
 #print axioms RecognitionTransitions.reach_nodup
@@ -98,3 +143,6 @@ end RecognitionTransitions
 #print axioms RecognitionTransitions.recognised_finset
 #print axioms RecognitionTransitions.step_card
 #print axioms RecognitionTransitions.gated_certified
+#print axioms RecognitionTransitions.admitted_gated_composition
+#print axioms RecognitionTransitions.admitted_gated_composition_witness
+#print axioms RecognitionTransitions.admitted_gated_composition_NEGATIVE

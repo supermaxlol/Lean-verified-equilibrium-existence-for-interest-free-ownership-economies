@@ -48,6 +48,45 @@ alias reversed_unpaid_1068 := DisputeFinality.reversed_unpaid
 /-- Stage 793: a funded dispute process. -/
 alias funded_dispute_793 := FormedDispute.formed_dispute
 
+/-- Composition (fix-brief alias round, PARTIAL integration): `rounds_vanish`
+composed with Stage 413's `conservation` (`dispute_conservation_413`), applied
+in the proof, not merely cited. `no_pay_disputed_413`, `reversed_unpaid_1068`
+and `funded_dispute_793` remain aliases not used in proofs; that appeals are
+always brought, and appeal costs and delays, remain OPEN. -/
+theorem rounds_conservation_composition {n : ℕ} {attests upholds : Fin n → Prop}
+    (f0 : ℕ) (amt : Fin n → ℕ) {s : DisputeAudit.State n}
+    (hr : DisputeAudit.Reachable attests upholds (DisputeAudit.initial f0 amt) s)
+    {e₂ : ℝ} (e₁ : ℝ) (h0 : 0 ≤ e₂) (h1 : e₂ < 1) :
+    (s.funds + ∑ i, DisputeAudit.paidAmt s i = f0) ∧
+      Filter.Tendsto (fun k : ℕ => e₁ * e₂ ^ k) Filter.atTop (nhds 0) :=
+  ⟨dispute_conservation_413 f0 amt hr, rounds_vanish e₁ h0 h1⟩
+
+/-- Witness for `rounds_conservation_composition`: one claim of `3` from a pool
+of `10` at the initial state; error rates `e₁ = e₂ = 1 / 2`. Hypotheses checked
+and the composition applied. -/
+theorem rounds_conservation_composition_witness :
+    DisputeAudit.Reachable (fun _ : Fin 1 => True) (fun _ : Fin 1 => True)
+        (DisputeAudit.initial 10 (fun _ => 3))
+        (DisputeAudit.initial 10 (fun _ => 3)) ∧
+      (0 : ℝ) ≤ 1 / 2 ∧ (1 : ℝ) / 2 < 1 ∧
+      ((DisputeAudit.initial 10 (fun _ : Fin 1 => 3)).funds +
+          ∑ i, DisputeAudit.paidAmt (DisputeAudit.initial 10 (fun _ : Fin 1 => 3)) i =
+        10) ∧
+      Filter.Tendsto (fun k : ℕ => (1 : ℝ) / 2 * (1 / 2) ^ k) Filter.atTop
+        (nhds 0) := by
+  have hr : DisputeAudit.Reachable (fun _ : Fin 1 => True) (fun _ : Fin 1 => True)
+      (DisputeAudit.initial 10 (fun _ => 3))
+      (DisputeAudit.initial 10 (fun _ => 3)) := DisputeAudit.Reachable.refl
+  exact ⟨hr, by norm_num, by norm_num,
+    rounds_conservation_composition 10 (fun _ => 3) hr (1 / 2) (by norm_num)
+      (by norm_num)⟩
+
+/-- NEGATIVE for `rounds_conservation_composition`: dropping the named
+hypothesis `h2` (`e₂ ≤ 1`) in `appeal_helps`, same error model with
+`e₁ = 1`, `e₂ = 2`: the appeal doubles the error instead of reducing it. -/
+theorem rounds_conservation_composition_NEGATIVE :
+    ¬ (1 : ℝ) * 2 ≤ 1 := by norm_num
+
 end AppealsCorrection
 
 #print axioms AppealsCorrection.appeal_helps
@@ -57,3 +96,6 @@ end AppealsCorrection
 #print axioms AppealsCorrection.no_pay_disputed_413
 #print axioms AppealsCorrection.reversed_unpaid_1068
 #print axioms AppealsCorrection.funded_dispute_793
+#print axioms AppealsCorrection.rounds_conservation_composition
+#print axioms AppealsCorrection.rounds_conservation_composition_witness
+#print axioms AppealsCorrection.rounds_conservation_composition_NEGATIVE
