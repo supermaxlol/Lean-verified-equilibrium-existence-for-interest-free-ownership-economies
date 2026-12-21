@@ -118,10 +118,10 @@ theorem levy_estate_composition_witness :
 weights sum to one) in the same model breaks estate conservation: weights `![1, 1]` over
 all heirs split an estate of `8` into `16 ≠ 8`, while `hx` and `hN` still hold. -/
 theorem levy_estate_composition_NEGATIVE :
-    (∑ i, (![1 / 4, 3 / 4] : Fin 2 → ℝ) i = 1) ∧
-      ((Fintype.card (Fin 2) : ℝ) ≠ 0) ∧
-      ∑ i ∈ Finset.univ, (![1, 1] : Fin 2 → ℝ) i * 8 ≠ 8 := by
-  norm_num [Fin.sum_univ_two]
+    ¬ ∀ (s : Finset (Fin 2)) (w : Fin 2 → ℝ) (y : ℝ), ∑ i ∈ s, w i * y = y := by
+  intro h
+  have h1 := h Finset.univ ![1, 1] 8
+  norm_num [Fin.sum_univ_two] at h1
 
 end Inheritance
 

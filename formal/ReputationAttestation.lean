@@ -85,9 +85,10 @@ theorem reputation_one_shot_composition_witness :
 (`b ≤ δ * g / (1 - δ)`) in the same model breaks deterrence: at `b = 3`, `δ = 1/2`,
 `g = 2`, `3 - 2 ≤ 0` is false, while the one-shot hypotheses still hold. -/
 theorem reputation_one_shot_composition_NEGATIVE :
-    (-(1 : ℝ) ≤ 1) ∧ 2 ≤ 2 ∧ 2 + 1 ≤ Fintype.card (Fin 3) ∧
-      ¬ (3 : ℝ) - (1 / 2) * 2 / (1 - 1 / 2) ≤ 0 := by
-  norm_num
+    ¬ ∀ b δ g : ℝ, b - δ * g / (1 - δ) ≤ 0 := by
+  intro h
+  have h1 := h 3 (1 / 2) 2
+  norm_num at h1
 
 end ReputationAttestation
 

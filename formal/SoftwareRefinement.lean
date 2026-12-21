@@ -82,9 +82,9 @@ theorem witness_wfImpl_refinement :
 and junior claims `[4, 5]` but senior claim `2`, the senior claim is paid in
 full and `1` remains, so the juniors do not all receive `0`. -/
 theorem wfImpl_senior_NEGATIVE :
-    ¬ min 3 2 < 2 ∧
-    ¬ wfImpl (3 - min 3 2) [4, 5] = List.replicate [4, 5].length 0 :=
-  ⟨by decide, by decide⟩
+    ¬ ∀ (P c : ℕ) (cs : List ℕ), wfImpl (P - min P c) cs = List.replicate cs.length 0 := by
+  intro h
+  exact absurd (h 3 2 [4, 5]) (by decide)
 
 end SoftwareRefinement
 

@@ -352,10 +352,11 @@ the named hypothesis `hN` (`1 < N`) dropped at `N = 1`. Then
 `keep (1/2) 1 = 1`, both sides equal `2`, and the strict crowding-out
 inequality fails: with one household the pool returns everything. -/
 theorem crowding_out_NEGATIVE :
-    (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 / 2 ∧ (1 / 2 : ℝ) ≤ 1 ∧ ¬ (1 : ℝ) < 1 ∧
-      (0 : ℝ) < 4 ∧
-      ¬ 1 * keep (1 / 2) 1 * 4 / (1 + 1 * keep (1 / 2) 1) < 1 * 4 / (1 + 1) := by
-  norm_num [keep]
+    ¬ ∀ γ τ N Y : ℝ, 0 < γ → 0 < τ → τ ≤ 1 → 0 < Y →
+      γ * keep τ N * Y / (1 + γ * keep τ N) < γ * Y / (1 + γ) := by
+  intro h
+  have h1 := h 1 (1 / 2) 1 4 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  norm_num [keep] at h1
 
 end ForeseenPool
 

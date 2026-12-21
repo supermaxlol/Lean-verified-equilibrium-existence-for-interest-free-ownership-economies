@@ -224,9 +224,12 @@ theorem witness_1033 :
 `hρ : rstar eb ℓb ≤ ρ` of `guarantee` fails, and the boundary date `e = 1 / 5`, `ℓ = 1 / 20`
 is not honoured (`sharp`). -/
 theorem negative_1033_drop_hρ :
-    ¬ rstar (1 / 5) (1 / 20) ≤ 1 / 10 ∧ ¬ Honoured (1 / 10) (1 / 20) (1 / 5) :=
-  ⟨by norm_num [rstar],
-    sharp (by norm_num) (by norm_num) (by norm_num [rstar])⟩
+    ¬ ∀ ρ eb ℓb : ℝ, eb ≤ 1 → ℓb ≤ 1 →
+      ∀ e ℓ, 0 ≤ e → e ≤ eb → ℓ ≤ ℓb → Honoured ρ ℓ e := by
+  intro h
+  exact sharp (by norm_num) (by norm_num) (by norm_num [rstar])
+    (h (1 / 10) (1 / 5) (1 / 20) (by norm_num) (by norm_num) (1 / 5) (1 / 20)
+      (by norm_num) le_rfl le_rfl)
 
 end ReserveExit
 

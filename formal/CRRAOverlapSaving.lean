@@ -313,8 +313,11 @@ theorem witness_1034 :
 but `ρ = 0`: the hypothesis `hρ0 : ρ ≠ 0` of `srate_injective` fails, and the saving rates
 coincide at the log rate (`srate_log`). -/
 theorem negative_1034_drop_hρ0 :
-    ¬ (0 : ℝ) ≠ 0 ∧ srate 0 (1 / 2) 1 = srate 0 (1 / 2) 2 :=
-  ⟨not_not_intro rfl, by rw [srate_log, srate_log]⟩
+    ¬ ∀ ρ β m1 m2 : ℝ, ρ < 1 → 0 < β → 0 < m1 → 0 < m2 → m1 ≠ m2 →
+      srate ρ β m1 ≠ srate ρ β m2 := by
+  intro h
+  exact h 0 (1 / 2) 1 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by rw [srate_log, srate_log])
 
 end CRRAOverlapSaving
 

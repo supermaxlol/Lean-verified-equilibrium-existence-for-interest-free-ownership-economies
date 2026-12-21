@@ -95,17 +95,16 @@ theorem pooling_expected_composition_witness :
     (fun _ => 1) (fun _ => by norm_num) 0 (fun _ _ => 1) (fun _ => 1)
     (fun s => by simp)
 
-/-- NEGATIVE for `pooling_gain`: dropping the named hypothesis `hu` (concavity) in the same
-model breaks pooling: `u x = x ^ 2`, `π = ![1/2, 1/2]`, `c = ![0, 2]` gives `2 ≤ 1`, false,
+/-- NEGATIVE for `pooling_gain` and the first leg of `pooling_expected_composition`:
+dropping the named hypothesis `hu` (concavity) in the same model breaks pooling: `u x = x ^ 2`, `π = ![1/2, 1/2]`, `c = ![0, 2]` gives `2 ≤ 1`, false,
 while `hπ` and `h1` still hold. -/
 theorem pooling_gain_NEGATIVE :
-    (∀ s, 0 ≤ (![1 / 2, 1 / 2] : Fin 2 → ℝ) s) ∧
-      (∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s = 1) ∧
-      ¬ (∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s * (fun x : ℝ => x ^ 2) ((![0, 2] : Fin 2 → ℝ) s)
-        ≤ (fun x : ℝ => x ^ 2)
-            (∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s * (![0, 2] : Fin 2 → ℝ) s)) := by
-  refine ⟨fun s => by fin_cases s <;> norm_num, by norm_num [Fin.sum_univ_two], ?_⟩
-  norm_num [Fin.sum_univ_two]
+    ¬ ∀ (u : ℝ → ℝ) (π c : Fin 2 → ℝ), (∀ s, 0 ≤ π s) → ∑ s, π s = 1 →
+      ∑ s, π s * u (c s) ≤ u (∑ s, π s * c s) := by
+  intro h
+  have h1 := h (fun x => x ^ 2) ![1 / 2, 1 / 2] ![0, 2]
+    (fun s => by fin_cases s <;> norm_num) (by norm_num [Fin.sum_univ_two])
+  norm_num [Fin.sum_univ_two] at h1
 
 end RiskWelfare
 

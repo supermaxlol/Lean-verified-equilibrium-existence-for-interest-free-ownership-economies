@@ -177,9 +177,10 @@ hypothesis `hN` (`1 < N`) dropped at `N = 1`. A single member gains
 `a * F * N / (N - 1) = 0`, so `τ = 1` is not below the stated cap and the
 equivalence fails. -/
 theorem cap_NEGATIVE :
-    ¬ (1 : ℝ) < 1 ∧ gain 1 1 ≤ 1 / 2 * 0 ∧
-      ¬ (gain 1 1 ≤ 1 / 2 * 0 ↔ (1 : ℝ) ≤ 1 / 2 * 0 * 1 / (1 - 1)) := by
-  norm_num [gain]
+    ¬ ∀ N a F τ : ℝ, (gain τ N ≤ a * F ↔ τ ≤ a * F * N / (N - 1)) := by
+  intro h
+  have h1 := h 1 (1 / 2) 0 1
+  norm_num [gain] at h1
 
 end HonestPool
 

@@ -7408,7 +7408,7 @@
       "stage": 500,
       "title": "HONEST_POOL",
       "source": "formal/HonestPool.lean",
-      "source_sha256": "edd63ad07bae7b89279f999a4815960e6296298a676b04721223072be621ad2d",
+      "source_sha256": "356f33ae2430abe0bb03ebad1f4dbfcb1e3d68d3b3368a068828c645dce2438a",
       "audit_log": "evidence/axioms/HonestPool.txt",
       "audit_log_sha256": "f075b495892f2ac7254d9a6a3bcdc9a322fb16570e8313499ae6e72d4cb11a6e",
       "audited_declarations": [
@@ -7478,7 +7478,7 @@
       "stage": 503,
       "title": "FORESEEN_POOL",
       "source": "formal/ForeseenPool.lean",
-      "source_sha256": "6a25f84639379c9df1650aef8abd54bb10c3a7dbe4be4b619c5d0852e8c65332",
+      "source_sha256": "c7af82eed945f693f79436b2bc6f66bca79f5c78a4233de5e25d3b9ae2e62684",
       "audit_log": "evidence/axioms/ForeseenPool.txt",
       "audit_log_sha256": "0507f73bbd326a53a9f9f57a7b6802fd211aec43ee06d7f23cb6ce5ac7007b58",
       "audited_declarations": [
@@ -18020,7 +18020,7 @@
       "stage": 1033,
       "title": "RESERVE_EXIT",
       "source": "formal/ReserveExit.lean",
-      "source_sha256": "cd0db67ce7a385d2f482c3ac013d48430c937095c316af93a35d80955b61e8f0",
+      "source_sha256": "ebfa6c77f5f112242d7deb1724068c8ace19edd281637c6ad4aec0c88d965db3",
       "audit_log": "evidence/axioms/ReserveExit.txt",
       "audit_log_sha256": "ad16baf8b2ddb4f72d8b72518c3e147d4deaa4999da57b29c4ae2bc367d482f9",
       "audited_declarations": [
@@ -18078,7 +18078,7 @@
       "stage": 1034,
       "title": "CRRA_OVERLAP_SAVING",
       "source": "formal/CRRAOverlapSaving.lean",
-      "source_sha256": "71694c664f47521953f49b5d7b285fb482da528d32f423f8647f126abf70d026",
+      "source_sha256": "71fb4d145703e2dc9890f089e9cf550f3970a57c7e52d39010a40671dec55011",
       "audit_log": "evidence/axioms/CRRAOverlapSaving.txt",
       "audit_log_sha256": "5d1d583d3798a8a37d76c70940b290e00fe0168f0d4b41ed08f1ae5c074bdf16",
       "audited_declarations": [
@@ -18654,7 +18654,7 @@
       "stage": 1048,
       "title": "RISK_WELFARE",
       "source": "formal/RiskWelfare.lean",
-      "source_sha256": "6c4b1daf617b5c1f08f94da15a7e060786b1cdcd090807a2411fcfcba996daac",
+      "source_sha256": "35a4f38a1e81c0ef1edcb3f6886b44208f5f65eb1a1463f9838552e44c426249",
       "audit_log": "evidence/axioms/RiskWelfare.txt",
       "audit_log_sha256": "43ffa0a3d4ca25dad0c5900a5751887594c581134e56cce633bbc6a835a30f7d",
       "audited_declarations": [
@@ -18868,7 +18868,7 @@
       "stage": 1058,
       "title": "REPUTATION_ATTESTATION",
       "source": "formal/ReputationAttestation.lean",
-      "source_sha256": "e1dc001105760f2b38e7d57b231da52cf7729d6d1cda9d9b7a02d55aa31ba397",
+      "source_sha256": "0bf104a218170c4782636f6ad5339cf775bafd76a8858072e8ed3a7f2c7ea898",
       "audit_log": "evidence/axioms/ReputationAttestation.txt",
       "audit_log_sha256": "c2f42e47c28d093d9f213faefae319c0dc1ba020e1aa3041ee42c0c5b23c2d82",
       "audited_declarations": [
@@ -18952,7 +18952,7 @@
       "stage": 1072,
       "title": "INTERMEDIATE_BOTTLENECKS",
       "source": "formal/IntermediateBottlenecks.lean",
-      "source_sha256": "059766a878ae330456c73c70f04e4fbb8971684a53a860198d0e0f27499e3a93",
+      "source_sha256": "0de1540f1cbc2fe721a1844a6348c088e610b665dc94fe1514e93408f3edab60",
       "audit_log": "evidence/axioms/IntermediateBottlenecks.txt",
       "audit_log_sha256": "664739a5bb2afce0016063ff8d3a851befad8d6a08392388a3326343107bae45",
       "audited_declarations": [
@@ -19231,7 +19231,7 @@
       "stage": 1085,
       "title": "ACCESS_FINANCE",
       "source": "formal/AccessFinance.lean",
-      "source_sha256": "a0f4aad862a94e70b5df3f870deb3e106079178148b0e051e4b86296ef015ac4",
+      "source_sha256": "aac411d4f49b68a98214f86e6bc4d98bc4ad8f37294537484f2eb97bc7e6fc20",
       "audit_log": "evidence/axioms/AccessFinance.txt",
       "audit_log_sha256": "9c85577e27c11a8b2ba3d38d6c948820bd79dbebc43228d680c1d9108869b829",
       "audited_declarations": [
@@ -19250,7 +19250,7 @@
       "stage": 1086,
       "title": "INHERITANCE",
       "source": "formal/Inheritance.lean",
-      "source_sha256": "895e0acc620056a44a3a05b59be36ff9665f4e71dc15432f5368bed04a33856e",
+      "source_sha256": "06d3772718e5ab67594049006e5b46f06c042cbc45ad8f28911440a5b1a965d3",
       "audit_log": "evidence/axioms/Inheritance.txt",
       "audit_log_sha256": "5599268a6261a56a0ea4547b3bf94cc20ba5d24ca148228ba32bf75f3c0cffbb",
       "audited_declarations": [
@@ -19417,7 +19417,7 @@
       "stage": 1097,
       "title": "SOFTWARE_REFINEMENT",
       "source": "formal/SoftwareRefinement.lean",
-      "source_sha256": "b6e1f199076d07f92d8183db8b6aa92839a3dea211383e0814d220bc05bbaa0c",
+      "source_sha256": "6463c811c71c99f93447b916c990692dfb090e38019ed3f39b4a07b7f62398f0",
       "audit_log": "evidence/axioms/SoftwareRefinement.txt",
       "audit_log_sha256": "d144b08943b47fb22a18531742d03e58938dfeaa01dbb00720c5f556e3ed60e1",
       "audited_declarations": [

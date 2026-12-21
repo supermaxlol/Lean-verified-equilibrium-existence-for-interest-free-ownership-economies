@@ -76,9 +76,11 @@ theorem fractional_floor_composition_witness :
 (`lam < 1`) in the same model breaks floor monotonicity: at `lam = 2`, `n = 2`, `g1 = 0`,
 `g2 = 1`, the floor falls from `0` to `-1/4`, while the other hypotheses still hold. -/
 theorem fractional_floor_composition_NEGATIVE :
-    (0 : ℝ) < 4 ∧ (0 : ℝ) < 1 ∧ (0 : ℝ) < 2 ∧ (0 : ℝ) ≤ 0 ∧ (0 : ℝ) < 1 ∧
-      ¬ IssuanceLevers.floor 2 0 2 < IssuanceLevers.floor 2 1 2 := by
-  norm_num [IssuanceLevers.floor]
+    ¬ ∀ n g1 g2 lam : ℝ, 0 < n → 0 ≤ g1 → g1 < g2 →
+      IssuanceLevers.floor n g1 lam < IssuanceLevers.floor n g2 lam := by
+  intro h
+  have h1 := h 2 0 1 2 (by norm_num) (by norm_num) (by norm_num)
+  norm_num [IssuanceLevers.floor] at h1
 
 end AccessFinance
 
