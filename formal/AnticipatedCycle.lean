@@ -221,7 +221,8 @@ theorem witness_794 :
 
 /-- NEGATIVE: same plan, economy, holdings and loss `2`, seed contribution `0`, dropping
 `seed_ok'`'s named hypothesis `hτ0 : 0 < τ0`. The buffer is exhausted (`max (1 - 2) 0 = 0`), so
-the seeded fund is `0` and the seed is not admissible. -/
+the seeded fund is `0` and the seed is not admissible. Lemma-level only; the headline
+NEGATIVE is `joint_exists_NEGATIVE_dropping_hc`. -/
 theorem negative_794_drop_seed_contribution_pos :
     ¬ FOk (seed witnessPlan794 witnessEconomy794 (fun _ : Fin 1 => (1 : ℝ)) (0 : Fin 1) (2 : ℝ)
         (0 : ℝ) (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ))) := by
@@ -229,7 +230,109 @@ theorem negative_794_drop_seed_contribution_pos :
   have hfund := h.2
   norm_num [seed, witnessPlan794] at hfund
 
+/-- Constant one-issue setup for the 794 witnesses: unit capacity and return, zero cost. -/
+def rsetup794 : RSetup (Fin 1) (↥(Finset.univ : Finset (Fin 1))) (Fin 1) where
+  θ := fun _ => 1
+  K := fun _ => 1
+  c := fun _ => 0
+  π := fun _ _ => 1
+  R := fun _ _ => 1
+  hθ := fun _ => one_pos
+  hK := fun _ => one_pos
+  hπ := fun _ _ => one_pos
+  hπ1 := fun _ => by simp
+  hR := fun _ _ => zero_le_one
+  hpay := fun _ => ⟨0, one_pos⟩
+
+/-- Plan for the 794 headline witness: capacity `1`, each cost `1 / 10` (floor price `3 / 10`). -/
+def plan794b : Plan :=
+  ⟨(1 : ℕ), (1 / 10 : ℝ), (1 / 10 : ℝ), (1 / 10 : ℝ), by norm_num, by norm_num, by norm_num,
+    by norm_num, by norm_num⟩
+
+/-- One buyer with cash `10`, unit CRRA curvatures, income, weight and output `1`. -/
+def economy794b : Economy (Fin 1) (Fin 1) where
+  buyers := fun _ : Fin 1 =>
+    ⟨(10 : ℝ), (1 : ℝ), fun _ : Fin 1 => (1 : ℝ), fun _ : Fin 1 => (1 : ℝ),
+      fun _ : Fin 1 => (1 : ℝ), fun _ : Fin 1 => (1 : ℝ), by norm_num, by norm_num,
+      fun _ : Fin 1 => by norm_num, fun _ : Fin 1 => by norm_num,
+      fun _ : Fin 1 => by norm_num, fun _ : Fin 1 => by norm_num⟩
+  output := fun _ : Fin 1 => (1 : ℝ)
+  output_nonneg := fun _ : Fin 1 => by norm_num
+  commonOutput := fun (_ : Fin 1) (_ : Fin 1) => rfl
+
+/-- The zero loss rule meets the loss bound. -/
+theorem hL794b : ∀ s : Fin 1, max ((fun _ : Fin 1 => (0 : ℝ)) s - plan794b.buffer) 0
+    ≤ supply plan794b * economy794b.output s := by
+  intro s; norm_num [supply, plan794b, economy794b]
+
+/-- The cost-demand condition holds in the anticipating economy: at the floor price the
+buyer's first-order score at one unit is positive, so demand exceeds the one unit supplied. -/
+theorem cost_demand_794b :
+    supply plan794b ≤ aggregate (antEconomy plan794b economy794b (fun _ : Fin 1 => (0 : ℝ))
+      (τ0 := (1 / 2 : ℝ)) (by norm_num) hL794b) (floorPrice plan794b) := by
+  have hq : (0 : ℝ) < floorPrice plan794b := by norm_num [floorPrice, supply, plan794b]
+  have h := positive_score_below
+    ((antEconomy plan794b economy794b (fun _ : Fin 1 => (0 : ℝ)) (τ0 := (1 / 2 : ℝ))
+      (by norm_num) hL794b).buyers 0) (x := 1) hq ?_ ?_
+  · simp only [PrimaryCRRAFormation.aggregate, Finset.univ_unique, Finset.sum_singleton]
+    norm_num [supply, plan794b]
+    exact h.le
+  · refine ⟨by norm_num, ?_⟩
+    norm_num [current, antEconomy, economy794b, floorPrice, supply, plan794b]
+  · norm_num [score, marginal, current, future, antEconomy, economy794b, floorPrice, supply,
+      plan794b, unitLoss, Real.rpow_neg_one]
+
+/-- Witness for the headline `joint_exists`, applied by name: on `plan794b` and
+`economy794b`, with the unit rules of `FundedCycle.witnessRules`, seed contribution `1 / 2`,
+holdings and learning values `1` and every date certified, a joint equilibrium exists. -/
+theorem witness_794_headline :
+    ∃ q a path, Joint (fun _ => (Finset.univ : Finset (Fin 1))) (fun _ _ _ => rsetup794)
+      witnessRules (fun _ _ _ => (1 : ℝ)) plan794b economy794b
+      (fun _ : Fin 1 => (0 : ℝ)) (τ0 := (1 / 2 : ℝ)) (by norm_num) hL794b
+      (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun _ _ _ => True)
+      (fun _ : ℕ => (0 : Fin 1)) (fun _ : ℕ => (0 : Fin 1)) q a path :=
+  joint_exists (fun _ => ⟨0, Finset.mem_univ _⟩) witnessRules_ok (fun _ _ _ => zero_le_one)
+    (by norm_num) (fun _ => zero_le_one) (fun _ => one_pos) cost_demand_794b
+
+/-- NEGATIVE for `joint_exists`: drop `hc` (the cost-demand condition) and keep the other
+six hypotheses. On `witnessPlan794` (capacity `10`, floor price `3 / 10`) with one buyer of
+cash `1`, demand stays below `1 / (3 / 10) < 10`, so no formation equilibrium and hence no
+joint equilibrium exists. -/
+theorem joint_exists_NEGATIVE_dropping_hc :
+    ¬ ∀ (I S Sx J Ξ : Type) [Fintype I] [Fintype S] [Fintype Sx] [Nonempty I]
+      (Av : (J → ℝ) → Finset J) (P : ∀ X : J → ℝ, Ξ → (J → ℝ) → RSetup Sx (Av X) I)
+      (r : Rules Sx J I Ξ) (g : FSt I J → Ξ → J → ℝ) (Pl : Plan) (E : Economy I S)
+      (Lm : S → ℝ) (τ0 : ℝ) (hτ1 : τ0 < 1)
+      (hL : ∀ s, max (Lm s - Pl.buffer) 0 ≤ supply Pl * E.output s) (X0 m0 : J → ℝ)
+      (cert : FSt I J → Ξ → Sx → Prop) (ξ : ℕ → Ξ) (σ : ℕ → Sx),
+      (∀ X, (Av X).Nonempty) → Ok r → (∀ p ξ j, 0 ≤ g p ξ j) → 0 < τ0 →
+      (∀ j, 0 ≤ X0 j) → (∀ j, 0 < m0 j) →
+      ∃ q a path, Joint Av P r g Pl E Lm hτ1 hL X0 m0 cert ξ σ q a path := by
+  intro h
+  have hL2 : ∀ s : Fin 1, max ((fun _ : Fin 1 => (2 : ℝ)) s - witnessPlan794.buffer) 0
+      ≤ supply witnessPlan794 * witnessEconomy794.output s := by
+    intro s; norm_num [supply, witnessPlan794, witnessEconomy794]
+  obtain ⟨q, a, path, hj⟩ := h (Fin 1) (Fin 1) (Fin 1) (Fin 1) (Fin 1)
+    (fun _ => (Finset.univ : Finset (Fin 1))) (fun _ _ _ => rsetup794) witnessRules
+    (fun _ _ _ => (1 : ℝ)) witnessPlan794 witnessEconomy794 (fun _ : Fin 1 => (2 : ℝ))
+    (1 / 2) (by norm_num) hL2 (fun _ => 1) (fun _ => 1) (fun _ _ _ => True)
+    (fun _ => 0) (fun _ => 0) (fun _ => ⟨0, Finset.mem_univ _⟩) witnessRules_ok
+    (fun _ _ _ => zero_le_one) (by norm_num) (fun _ => zero_le_one) (fun _ => one_pos)
+  have hc := (PrimaryCRRAFormation.formation_iff_cost_demand witnessPlan794 _).mp
+    ⟨q, a, hj.formation⟩
+  have hq : (0 : ℝ) < floorPrice witnessPlan794 := by
+    norm_num [floorPrice, supply, witnessPlan794]
+  have hu := demand_upper ((antEconomy witnessPlan794 witnessEconomy794
+    (fun _ : Fin 1 => (2 : ℝ)) (τ0 := (1 / 2 : ℝ)) (by norm_num) hL2).buyers 0) hq
+  simp only [PrimaryCRRAFormation.aggregate, Finset.univ_unique, Finset.sum_singleton] at hc
+  norm_num [supply, floorPrice, witnessPlan794, antEconomy, witnessEconomy794] at hc hu
+  linarith
+
 #print axioms AnticipatedCycle.witness_794
+#print axioms AnticipatedCycle.hL794b
+#print axioms AnticipatedCycle.cost_demand_794b
+#print axioms AnticipatedCycle.witness_794_headline
+#print axioms AnticipatedCycle.joint_exists_NEGATIVE_dropping_hc
 #print axioms AnticipatedCycle.negative_794_drop_seed_contribution_pos
 #print axioms AnticipatedCycle.unit_le
 #print axioms AnticipatedCycle.future_eq

@@ -17,7 +17,7 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
   "module_count": 1890,
-  "audited_endpoints": 18545,
+  "audited_endpoints": 18549,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -12675,11 +12675,15 @@
       "stage": 794,
       "title": "ANTICIPATED_CYCLE",
       "source": "formal/AnticipatedCycle.lean",
-      "source_sha256": "5784ef92493877cb986c7778b4bdac991a103e0019ecdb1695501bc85da64618",
+      "source_sha256": "d3324501489b8d4d4c08e7e588302dc8e2a550ea4a858b6ad7faa1a814140e3d",
       "audit_log": "evidence/axioms/AnticipatedCycle.txt",
-      "audit_log_sha256": "82b0e980b51005d789d7650b586de7a841217b71234a9cd8c96d7fd0f1869869",
+      "audit_log_sha256": "ddd2d69fe3f2b59497d149cc0ea99802afdcc73b268b77651028d8bc2d90be17",
       "audited_declarations": [
         "AnticipatedCycle.witness_794",
+        "AnticipatedCycle.hL794b",
+        "AnticipatedCycle.cost_demand_794b",
+        "AnticipatedCycle.witness_794_headline",
+        "AnticipatedCycle.joint_exists_NEGATIVE_dropping_hc",
         "AnticipatedCycle.negative_794_drop_seed_contribution_pos",
         "AnticipatedCycle.unit_le",
         "AnticipatedCycle.future_eq",
