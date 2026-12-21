@@ -10,7 +10,8 @@ Builds on `EndogenousLoopClosure.lean`, which is unchanged. Author: Shehzad Ahme
 | Retained stock sits idle without bound | Fixed. Surplus above a buffer is paid out; the stock never exceeds the buffer. |
 | Dated price gap (`DatedPriceSlack`) | Closed. Equivalent to the primitive condition `PriceCapacity` when one type is uniquely most patient. |
 | Stock settlement gap | Open in general. Derived from primitives on a knife edge. Off the knife edge it fails when the institution draws positive funding. |
-| Restated headline | `endogenous_loop_closes_active_PARTIAL`, one named gap left (`hSettle`). |
+| Restated headline (fixed capacity) | `endogenous_loop_closes_active_PARTIAL`, one named gap left (`hSettle`). |
+| Capacity that grows with capital (model change) | `loop_closes_with_capacity_growth`, PROVED from primitive and event conditions, off the knife edge. |
 
 ## 1. The active stock
 
@@ -110,6 +111,38 @@ other):
   fails.
 - `active_fails_when_shrinking`: the general shrinking side of the knife edge.
 
+## 5. Capacity that grows with capital (model change)
+
+The knife edge comes from fixed compute capacity. The model change is one named
+law, `grownCap θ K`: at a date with capital `K`, operator `j` has capacity
+`θ j * K`. The 1771 core, its capital law and its share law are reused
+unchanged; only the price leg reads capacity from the law
+(`DatedPriceClearsGrown`).
+
+- `cstar_le_linear`: with `α + γ <= 1`, compute demand grows at most linearly
+  in capital.
+- `K0_le_K`: if every type has `β g >= 1` (`NoShrink`), capital never falls
+  below its start.
+- `grownPriceSlack`, `grownPrice_clears`: under `CapacityGrowth` and
+  `NoShrink`, the dated price clears at every date under the law.
+- `retainedSettlement_of_floor`: settlement from a capital floor, here the
+  start capital (`CoverageAtStart`).
+- `loop_closes_with_capacity_growth` (**PROVED under the capacity law**): every
+  hypothesis is a condition on primitives or on the institutional events. No
+  outcome-level gap is assumed, and the most patient type may sit strictly
+  above the knife edge.
+- `grown_witness`: patience 1/4 and 1/2, `A = 8`, full depreciation, `g = 4`.
+  The most patient type has `β g = 2`; capital grows at least by 39/20 every
+  date and without bound; the patient share tends to one; the loop closes.
+- `loop_fails_with_frozen_capacity` (NEGATIVE, drops capacity growth): the same
+  economy with capacity frozen at its start level. Settlement still holds, but
+  the price fails and so does the fixed-capacity loop.
+- `loop_fails_without_coverage` (NEGATIVE, drops coverage): retained rate zero;
+  the stock is negative by date 26 and the loop fails.
+
+The section 5 conditions are sufficient, not necessary. `NoShrink` asks every
+type, not only the most patient one, to have `β g >= 1`.
+
 **Not claimed.** Household optimality (1108), the kappa level (1793), the joint
-fixed point (Gate D). No `sorry`, `admit`, `native_decide` or new axiom; 35
+fixed point (Gate D). No `sorry`, `admit`, `native_decide` or new axiom; 47
 audited declarations, standard axioms only.

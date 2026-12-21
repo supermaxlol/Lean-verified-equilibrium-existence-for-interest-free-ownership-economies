@@ -114,12 +114,49 @@ keeps the other).**
   rate `1/10`, start stock and buffer `10000`. The price condition
   holds; the active stock is negative by date 13; the loop fails.
 
-**Status: PARTIAL.** Remaining named gap: `hSettle`. The price gap is
-gone (replaced by the primitive condition `PriceCapacity`, which is
-also necessary with a uniquely most patient type). On the knife edge
-the remaining gap is discharged by primitive conditions. Not claimed,
-as before: household optimality (1108), kappa level (1793), joint
-fixed point (Gate D).
+## 5. Capacity that grows with capital (model change)
+
+The knife edge comes from fixed compute capacity. Section 5 changes
+the model in one named place: the capacity law `grownCap θ K`, under
+which operator `j`'s capacity at a date is `θ j` times that date's
+capital. The 1771 core, its capital law and its share law are reused
+unchanged; only the price leg reads capacity from the law
+(`DatedPriceClearsGrown`).
+
+- `cstar_le_linear`: with `α + γ ≤ 1` compute demand grows at most
+  linearly in capital.
+- `K0_le_K`: if no type shrinks (`NoShrink`, every `β g ≥ 1`), capital
+  never falls below its start.
+- `grownPriceSlack`, `grownPrice_clears`: under `CapacityGrowth` and
+  `NoShrink` the dated price clears at every date under the law
+  (Stage 1247 construction through `unitCost_clears_iff`).
+- `retainedSettlement_of_floor`: settlement from a capital floor; here
+  the floor is the start capital (`CoverageAtStart`).
+- `loop_closes_with_capacity_growth` (**PROVED under the capacity
+  law**): every hypothesis is a condition on primitives or on the
+  institutional events, and both price and settlement hold with growth
+  allowed, so the most patient type may sit strictly above the knife
+  edge.
+- `grown_witness`: patience `1/4` and `1/2`, `A = 8`, full
+  depreciation, `g = 4`. The most patient type has `β g = 2` (off the
+  knife edge), capital grows at least by `39/20` every date and
+  without bound, the patient share tends to one, and the loop closes.
+- `loop_fails_with_frozen_capacity` (NEGATIVE, drops capacity growth):
+  the same economy with capacity frozen at its start level; settlement
+  still holds, the price fails and so does the fixed-capacity loop.
+- `loop_fails_without_coverage` (NEGATIVE, drops coverage): retained
+  rate zero; the stock is negative by date 26 and the loop fails.
+
+The conditions of section 5 are sufficient, not necessary. `NoShrink`
+asks every type, not only the most patient, to have `β g ≥ 1`.
+
+**Status.** Fixed capacity: PARTIAL, remaining named gap `hSettle`;
+the price gap is gone (`PriceCapacity`, also necessary with a uniquely
+most patient type); the settlement gap is discharged only on the
+knife edge, which the two gaps force. Grown capacity (model change):
+PROVED from primitive and event conditions, off the knife edge. Not
+claimed in either form: household optimality (1108), kappa level
+(1793), joint fixed point (Gate D).
 -/
 
 namespace EndogenousLoopGaps
@@ -981,6 +1018,534 @@ theorem loop_closes_on_knife_edge (P : CanonicalPrimitives I κ J) (hP : Regular
     (activeSettlement_of_primitives P hP hconc hedge hD hcov hF hR0 hR0B)
 
 
+/-! ## 5. Capacity that grows with capital (model change) -/
+
+/-- **Capacity law (model change).** At a date with capital `K`,
+operator `j`'s compute capacity is `θ j * K`. The 1771 core keeps a
+fixed capacity record; this law replaces it in the price leg only. -/
+def grownCap (θ : J → ℝ) (K : ℝ) : J → ℝ := fun j => θ j * K
+
+/-- The compute market clears at the dated price coordinate, with the
+capacity law at the date's capital. -/
+def DatedPriceClearsGrown (P : CanonicalPrimitives I κ J) (θ : J → ℝ)
+    (z : JointState I κ J) : Prop :=
+  ∃ w r p C cons invG Mh : ℝ, ∃ alloc : J → ℝ,
+    EndogenousFactorPriceClearing.FactorPriceClearing
+      P.A P.α P.γ z.K P.Lbar P.q P.a (grownCap θ z.K) w r p C cons invG Mh alloc ∧
+    ∀ k, z.p k = p
+
+/-- No type shrinks: `β g ≥ 1` for every type. -/
+def NoShrink (P : CanonicalPrimitives I κ J) : Prop :=
+  ∀ i, 1 ≤ P.β i * growth P
+
+/-- **The capacity-growth condition.** Capacity per unit of capital is
+nonnegative with a positive total, capital and compute shares together
+leave labour a nonnegative share (`α + γ ≤ 1`), and demand at the start
+capital fits the start capacity. Conditions on primitives only. -/
+structure CapacityGrowth (P : CanonicalPrimitives I κ J) (θ : J → ℝ) : Prop where
+  θ_nonneg : ∀ j, 0 ≤ θ j
+  θ_pos : 0 < ∑ j, θ j
+  returns : P.α + P.γ ≤ 1
+  start : FirmOptimalComputeDemand.Cstar P.A P.α P.γ P.K0 P.Lbar
+    (JointComputeFactorChoice.unitCost P.q P.a) ≤ (∑ j, θ j) * P.K0
+
+/-- **Coverage at the start capital.** Every type's retention less its
+draw, at the start capital, covers `F`. A condition on primitives
+only. -/
+def CoverageAtStart (P : CanonicalPrimitives I κ J) (F : ℝ) : Prop :=
+  ∀ j, F ≤ P.K0 * (P.retainedRate * (P.α * P.A) - typeDraw P j)
+
+omit [Nonempty I] in
+/-- Compute demand grows at most linearly in capital when `α + γ ≤ 1`. -/
+theorem cstar_le_linear {A α γ L p K0 K : ℝ} (hA : 0 < A) (hγ : 0 < γ) (hγ1 : γ < 1)
+    (hL : 0 < L) (hp : 0 < p) (hαγ : α + γ ≤ 1) (hK0 : 0 < K0) (hK : K0 ≤ K) :
+    FirmOptimalComputeDemand.Cstar A α γ K L p
+      ≤ FirmOptimalComputeDemand.Cstar A α γ K0 L p * (K / K0) := by
+  have hKpos : 0 < K := lt_of_lt_of_le hK0 hK
+  set s := 1 / (1 - γ) with hs
+  set c := γ * A * L ^ (1 - α - γ) / p with hc
+  have hc0 : 0 < c := div_pos (mul_pos (mul_pos hγ hA) (Real.rpow_pos_of_pos hL _)) hp
+  have hform : ∀ X : ℝ, 0 < X →
+      FirmOptimalComputeDemand.Cstar A α γ X L p = c ^ s * X ^ (α * s) := by
+    intro X hX
+    unfold FirmOptimalComputeDemand.Cstar FirmOptimalComputeDemand.base
+    rw [show γ * (A * X ^ α * L ^ (1 - α - γ)) / p = c * X ^ α by rw [hc]; ring]
+    rw [Real.mul_rpow hc0.le (Real.rpow_nonneg hX.le _), ← Real.rpow_mul hX.le]
+  rw [hform K hKpos, hform K0 hK0]
+  have hr : 1 ≤ K / K0 := (one_le_div hK0).mpr hK
+  have hexp : α * s ≤ 1 := by
+    rw [hs, mul_one_div, div_le_one (by linarith)]
+    linarith
+  have h1 : (K / K0) ^ (α * s) ≤ K / K0 := by
+    have := Real.rpow_le_rpow_of_exponent_le hr hexp
+    rwa [Real.rpow_one] at this
+  have hsplit : K ^ (α * s) = (K / K0) ^ (α * s) * K0 ^ (α * s) := by
+    rw [← Real.mul_rpow (div_nonneg hKpos.le hK0.le) hK0.le, div_mul_cancel₀ _ hK0.ne']
+  rw [hsplit]
+  have hc' : 0 ≤ c ^ s := Real.rpow_nonneg hc0.le _
+  have hK0' : 0 ≤ K0 ^ (α * s) := Real.rpow_nonneg hK0.le _
+  calc c ^ s * ((K / K0) ^ (α * s) * K0 ^ (α * s))
+      = c ^ s * K0 ^ (α * s) * (K / K0) ^ (α * s) := by ring
+    _ ≤ c ^ s * K0 ^ (α * s) * (K / K0) :=
+        mul_le_mul_of_nonneg_left h1 (mul_nonneg hc' hK0')
+
+/-- Under `NoShrink`, capital never falls below its start. -/
+theorem K0_le_K (P : CanonicalPrimitives I κ J) (hP : Regular P) (hN : NoShrink P) :
+    ∀ t, P.K0 ≤ (econPath P t).K := by
+  intro t
+  induction t with
+  | zero => exact le_rfl
+  | succ t ih =>
+    rw [K_step P hP t]
+    have hm : 1 ≤ aggPatience P (econPath P t).x * growth P := by
+      rw [agg_growth_eq]
+      calc (1 : ℝ) = ∑ i, (econPath P t).x i * 1 := by
+            rw [← Finset.sum_mul, econPath_x_sum P hP t, one_mul]
+        _ ≤ ∑ i, (econPath P t).x i * (P.β i * growth P) :=
+            Finset.sum_le_sum (fun i _ =>
+              mul_le_mul_of_nonneg_left (hN i) (econPath_x_pos P hP t i).le)
+    have hK := econPath_K_pos P hP t
+    nlinarith
+
+/-- **Price with the capacity law, from primitives.** Under
+`CapacityGrowth` and `NoShrink`, demand at the unit-cost price fits the
+grown capacity at every date. -/
+theorem grownPriceSlack (P : CanonicalPrimitives I κ J) (hP : Regular P) {θ : J → ℝ}
+    (hC : CapacityGrowth P θ) (hN : NoShrink P) (t : ℕ) :
+    FirmOptimalComputeDemand.Cstar P.A P.α P.γ (econPath P t).K P.Lbar
+      (JointComputeFactorChoice.unitCost P.q P.a) ≤ ∑ j, grownCap θ (econPath P t).K j := by
+  have hK0 := hP.K0_pos
+  have hle := K0_le_K P hP hN t
+  have h := cstar_le_linear hP.A_pos hP.γ_pos hP.γ_lt_one hP.Lbar_pos hP.unitCost_pos
+    hC.returns hK0 hle
+  have hsum : (∑ j, grownCap θ (econPath P t).K j) = (∑ j, θ j) * (econPath P t).K := by
+    unfold grownCap
+    rw [Finset.sum_mul]
+  rw [hsum]
+  refine le_trans h ?_
+  have hr : 0 ≤ (econPath P t).K / P.K0 := div_nonneg (econPath_K_pos P hP t).le hK0.le
+  calc FirmOptimalComputeDemand.Cstar P.A P.α P.γ P.K0 P.Lbar
+        (JointComputeFactorChoice.unitCost P.q P.a) * ((econPath P t).K / P.K0)
+      ≤ (∑ j, θ j) * P.K0 * ((econPath P t).K / P.K0) := mul_le_mul_of_nonneg_right hC.start hr
+    _ = (∑ j, θ j) * (econPath P t).K := by field_simp
+
+omit [Nonempty I] in
+/-- Regularity survives a change of the capacity record. -/
+theorem regular_withCap {P : CanonicalPrimitives I κ J} (hP : Regular P) {c : J → ℝ}
+    (hc : ∀ j, 0 ≤ c j) (hcpos : 0 < ∑ j, c j) : Regular { P with cap := c } where
+  β_pos := hP.β_pos
+  A_pos := hP.A_pos
+  α_pos := hP.α_pos
+  α_lt_one := hP.α_lt_one
+  δ_le_one := hP.δ_le_one
+  K0_pos := hP.K0_pos
+  x0_pos := hP.x0_pos
+  x0_sum := hP.x0_sum
+  Lbar_pos := hP.Lbar_pos
+  γ_pos := hP.γ_pos
+  γ_lt_one := hP.γ_lt_one
+  unitCost_pos := hP.unitCost_pos
+  cap_nonneg := hc
+  cap_pos := hcpos
+
+/-- At every date of the 1771 path the dated price clears the compute
+market under the capacity law (Stage 1247 construction through
+`unitCost_clears_iff`). -/
+theorem grownPrice_clears (P : CanonicalPrimitives I κ J) (hP : Regular P) {θ : J → ℝ}
+    (hC : CapacityGrowth P θ) (hN : NoShrink P) (t : ℕ) :
+    DatedPriceClearsGrown P θ (econPath P t) := by
+  have hK := econPath_K_pos P hP t
+  have hc : ∀ j, 0 ≤ grownCap θ (econPath P t).K j :=
+    fun j => mul_nonneg (hC.θ_nonneg j) hK.le
+  have hcpos : 0 < ∑ j, grownCap θ (econPath P t).K j := by
+    unfold grownCap
+    rw [← Finset.sum_mul]
+    exact mul_pos hC.θ_pos hK
+  have hPt := regular_withCap hP hc hcpos
+  obtain ⟨w, r, C, cons, invG, Mh, alloc, h⟩ :=
+    (unitCost_clears_iff { P with cap := grownCap θ (econPath P t).K } hPt hK).mpr
+      (grownPriceSlack P hP hC hN t)
+  exact ⟨w, r, _, C, cons, invG, Mh, alloc, h, fun k => rfl⟩
+
+/-- **Settlement from a capital floor.** With capital never below
+`Kf > 0`, every type's draw nonnegative, retention less draw at `Kf`
+covering `F`, and funding at most `F`, retention covers the draw and
+the funding at every date. -/
+theorem retainedSettlement_of_floor (P : CanonicalPrimitives I κ J) (hP : Regular P)
+    {Kf F : ℝ} (hKf : 0 < Kf) (hfl : ∀ t, Kf ≤ (econPath P t).K)
+    (hD : SavingWithinInvestment P)
+    (hcov : ∀ j, F ≤ Kf * (P.retainedRate * (P.α * P.A) - typeDraw P j))
+    {x0 : InstitutionalState} {d : ℕ → Disturbance} (hF : FundingBound x0 d F) :
+    RetainedSettlement P x0 d := by
+  have hF0 : 0 ≤ F := le_trans (by unfold fundingPath; positivity) (hF 0)
+  intro t
+  refine ⟨saving_le_investment_of_types P hP hD t, ?_⟩
+  have hflow := retained_sub_draw P hP t
+  have he : ∀ j, F ≤ (econPath P t).K * (P.retainedRate * (P.α * P.A) - typeDraw P j) := by
+    intro j
+    have hc := hcov j
+    have hej : 0 ≤ P.retainedRate * (P.α * P.A) - typeDraw P j := by
+      by_contra hneg
+      push Not at hneg
+      have : Kf * (P.retainedRate * (P.α * P.A) - typeDraw P j) < 0 :=
+        mul_neg_of_pos_of_neg hKf hneg
+      linarith
+    exact le_trans hc (mul_le_mul_of_nonneg_right (hfl t) hej)
+  have hsum : F ≤ (econPath P t).K * ∑ j, (econPath P t).x j
+      * (P.retainedRate * (P.α * P.A) - typeDraw P j) := by
+    rw [Finset.mul_sum]
+    have h2 : (∑ j, (econPath P t).x j * F) = F := by
+      rw [← Finset.sum_mul, econPath_x_sum P hP t, one_mul]
+    rw [← h2]
+    refine Finset.sum_le_sum (fun j _ => ?_)
+    have := mul_le_mul_of_nonneg_left (he j) (econPath_x_pos P hP t j).le
+    linarith
+  have hft := hF t
+  unfold fundingPath at hft
+  unfold draw at hflow
+  linarith
+
+/-- **The loop conclusion with grown capacity.** As
+`LoopConclusionActive`, with the dated price clearing the compute
+market under the capacity law. -/
+def LoopConclusionGrown (P : CanonicalPrimitives I κ J) (θ : J → ℝ) (R0 B : ℝ)
+    (x0 : InstitutionalState) (d : ℕ → Disturbance) : Prop :=
+  ∃ path : ℕ → LoopState I κ J,
+    JointEquilibrium P (fun t => (path t).econ) ∧
+    (path 0).inst = x0 ∧
+    (∀ t, LinksAt P (d t) (path t) (path (t + 1))) ∧
+    (∀ t, InstitutionalViability (path t).inst ∧
+      (path t).inst ∈ OWRV.RecursiveViability.Kern institutionalSys) ∧
+    OwnershipLaw P path ∧
+    (∀ t, DatedPriceClearsGrown P θ (path t).econ) ∧
+    (∀ t, settledSaving (path t).econ ≤ investment P (path t).econ) ∧
+    (∀ t, 0 ≤ activeStock P R0 B (fun s => (path s).econ) (pathFunding path) t) ∧
+    (∀ t, activeStock P R0 B (fun s => (path s).econ) (pathFunding path) t ≤ B) ∧
+    (∀ t, 0 ≤ payout P R0 B (fun s => (path s).econ) (pathFunding path) t) ∧
+    (∀ t, GoodsBalancePaid P (path t).econ (pathFunding path t)
+      (payout P R0 B (fun s => (path s).econ) (pathFunding path) t)
+      (activeStock P R0 B (fun s => (path s).econ) (pathFunding path) t)
+      (activeStock P R0 B (fun s => (path s).econ) (pathFunding path) (t + 1))) ∧
+    (∀ t i, (path t).econ.x i * (draw P (path t).econ + pathFunding path t)
+      ≤ (path t).econ.esc i
+        + (path t).econ.x i * activeStock P R0 B (fun s => (path s).econ) (pathFunding path) t)
+
+/-- The settlement gap can be read back from the grown conclusion. -/
+theorem activeSettlement_of_grown_conclusion {P : CanonicalPrimitives I κ J} (hP : Regular P)
+    {θ : J → ℝ} {R0 B : ℝ} {x0 : InstitutionalState} {d : ℕ → Disturbance}
+    (h : LoopConclusionGrown P θ R0 B x0 d) : ActiveSettlement P R0 B x0 d := by
+  obtain ⟨path, hEq, h0, hl, -, -, -, hsav, hstock, -⟩ := h
+  refine ⟨fun t => ?_, fun t => ?_⟩
+  · obtain ⟨h1, h2⟩ := saving_investment_unique P hP hEq t
+    have := hsav t
+    rwa [h1, h2] at this
+  · rw [← activeStock_path_eq hP hEq h0 hl t]
+    exact hstock t
+
+/-- **The loop closes off the knife edge with growing capacity
+(PROVED under the capacity law).** From the Stage 1771 primitives, the
+capacity law `grownCap θ`, a viable institutional start and any named
+disturbances, under conditions on primitives and events only
+(`CapacityGrowth`, `NoShrink`, `SavingWithinInvestment`,
+`CoverageAtStart`, `FundingBound`) and `0 ≤ R0 ≤ B`, the whole loop
+closes: every link, institutions in K_I and the OWRV kernel, the
+ownership law, the dated price clearing under grown capacity, new
+saving within investment, the active stock nonnegative and at most
+`B`, nonnegative payouts, goods balance with payouts, and per-owner
+financing. No outcome-level gap is assumed. Not claimed: household
+optimality (1108), kappa level (1793), joint fixed point (Gate D). -/
+theorem loop_closes_with_capacity_growth (P : CanonicalPrimitives I κ J) (hP : Regular P)
+    {θ : J → ℝ} (hC : CapacityGrowth P θ) (hN : NoShrink P) (hD : SavingWithinInvestment P)
+    {F : ℝ} (hcov : CoverageAtStart P F) {x0 : InstitutionalState}
+    (hx0 : InstitutionalViability x0) {d : ℕ → Disturbance} (hF : FundingBound x0 d F)
+    {R0 B : ℝ} (hR0 : 0 ≤ R0) (hR0B : R0 ≤ B) :
+    LoopConclusionGrown P θ R0 B x0 d := by
+  have hSettle : ActiveSettlement P R0 B x0 d :=
+    activeSettlement_of_flow hR0 hR0B
+      (retainedSettlement_of_floor P hP hP.K0_pos (K0_le_K P hP hN) hD hcov hF)
+  have hEq := econPath_equilibrium P hP
+  have hlegs : ∀ t, StateLegs P (econPath P t) := hEq.1
+  refine ⟨loopPath P x0 d, hEq, rfl, fun t => ?_, fun t => ?_, ownership_law_econ P hP,
+    fun t => grownPrice_clears P hP hC hN t, hSettle.1, hSettle.2,
+    activeStock_le_buffer P hR0B _ _, payout_nonneg P R0 B _ _, fun t => ?_, fun t i => ?_⟩
+  · obtain ⟨hK, hx, hxsum, hbal, -, -, hm, -, -, -, -, -, hesc, -, -⟩ := hlegs t
+    refine ⟨hm, income_exhausts_of_legs P hP.Lbar_pos (hlegs t),
+      payout_split_of_legs P hP.Lbar_pos (hlegs t), hesc,
+      hEq.2.1 t, ?_, hbal, rfl⟩
+    show (econPath P (t + 1)).x = _
+    rw [hEq.2.2.1 t]
+    exact successorShares_eq_saveStep P hP.β_pos hP.A_pos hP.α_pos hK (fun i => (hx i).le) hxsum
+  · have hv := instPath_viable x0 hx0 d t
+    exact ⟨hv, viable_subset_kernel hv⟩
+  · show GoodsBalancePaid P (econPath P t) (fundingPath x0 d t)
+      (payout P R0 B (econPath P) (fundingPath x0 d) t)
+      (activeStock P R0 B (econPath P) (fundingPath x0 d) t)
+      (activeStock P R0 B (econPath P) (fundingPath x0 d) (t + 1))
+    refine goodsBalancePaid_of_legs P hP.Lbar_pos (hlegs t) _ _ _ _ ?_
+    unfold payout preStock
+    ring
+  · obtain ⟨-, hx, -, -, -, -, -, -, -, -, -, -, hesc, -, -⟩ := hlegs t
+    have hnn := hSettle.2 (t + 1)
+    rw [activeStock_succ] at hnn
+    have hpre := le_trans hnn (min_le_right _ _)
+    unfold preStock at hpre
+    show (econPath P t).x i * (draw P (econPath P t) + fundingPath x0 d t)
+      ≤ (econPath P t).esc i
+        + (econPath P t).x i * activeStock P R0 B (econPath P) (fundingPath x0 d) t
+    rw [hesc i]
+    nlinarith [mul_nonneg (hx i).le hpre]
+
+/-! ### Witness off the knife edge -/
+
+/-- The growing economy: patience `1/4` and `1/2`, `A = 8`, `α = 1/2`,
+`γ = 1/4`, full depreciation, `K0 = 10000`, shares `1/20` and `19/20`,
+unit-cost price 200, fixed capacity record one, retained rate `r`.
+Here `g = 4`: the impatient type has `β g = 1` and the patient type
+`β g = 2`, so the most patient type is off the knife edge. -/
+noncomputable def growParR (r : ℝ) : CanonicalPrimitives (Fin 2) (Fin 1) (Fin 1) where
+  β := ![1 / 4, 1 / 2]
+  A := 8
+  α := 1 / 2
+  γ := 1 / 4
+  δ := 1
+  lam := 1
+  Lbar := 1
+  K0 := 10000
+  x0 := ![1 / 20, 19 / 20]
+  q := fun _ => 200
+  a := fun _ => 1
+  cap := fun _ => 1
+  retainedRate := r
+  floorRate := 0
+
+/-- Capacity per unit of capital in the growing witness. -/
+noncomputable def growTheta : Fin 1 → ℝ := fun _ => 1 / 10000
+
+theorem growPar_regular (r : ℝ) : Regular (growParR r) where
+  β_pos := fun i => by fin_cases i <;> norm_num [growParR]
+  A_pos := by norm_num [growParR]
+  α_pos := by norm_num [growParR]
+  α_lt_one := by norm_num [growParR]
+  δ_le_one := by norm_num [growParR]
+  K0_pos := by norm_num [growParR]
+  x0_pos := fun i => by fin_cases i <;> norm_num [growParR]
+  x0_sum := by norm_num [growParR, Fin.sum_univ_two]
+  Lbar_pos := by norm_num [growParR]
+  γ_pos := by norm_num [growParR]
+  γ_lt_one := by norm_num [growParR]
+  unitCost_pos := by norm_num [growParR, JointComputeFactorChoice.unitCost]
+  cap_nonneg := fun _ => by norm_num [growParR]
+  cap_pos := by norm_num [growParR]
+
+theorem grow_cstar_start (r : ℝ) :
+    FirmOptimalComputeDemand.Cstar (growParR r).A (growParR r).α (growParR r).γ
+      (growParR r).K0 (growParR r).Lbar
+      (JointComputeFactorChoice.unitCost (growParR r).q (growParR r).a) = 1 := by
+  have h := famPar_demand_one (A := 8) (by norm_num)
+  simp only [growParR, JointComputeFactorChoice.unitCost, Finset.univ_unique,
+    Finset.sum_singleton]
+  norm_num at h ⊢
+  exact h
+
+/-- The growing economy meets every primitive condition of the grown
+headline, with funding bound `400`, at any retained rate `r ≥ 1/2`. -/
+theorem grow_conditions :
+    CapacityGrowth (growParR (1 / 2)) growTheta ∧ NoShrink (growParR (1 / 2)) ∧
+      SavingWithinInvestment (growParR (1 / 2)) ∧ CoverageAtStart (growParR (1 / 2)) 400 ∧
+      FundingBound canonicalInstitutionalState cutEveryDate 400 := by
+  refine ⟨⟨fun _ => by norm_num [growTheta], by norm_num [growTheta],
+    by norm_num [growParR], ?_⟩, fun i => ?_, fun i => ?_, fun j => ?_,
+    fun t => (fundingPath_cut t).le⟩
+  · rw [grow_cstar_start]
+    norm_num [growTheta, growParR]
+  · fin_cases i <;> norm_num [growth, growParR]
+  · fin_cases i <;> norm_num [typeDraw, focKappa, growParR]
+  · fin_cases j <;> norm_num [CoverageAtStart, typeDraw, focKappa, growParR]
+
+/-- Capital on the growing economy: `K' = (1 + x_1) K`. -/
+theorem grow_step (r : ℝ) (t : ℕ) :
+    (econPath (growParR r) (t + 1)).K
+      = (1 + (econPath (growParR r) t).x 1) * (econPath (growParR r) t).K := by
+  have hP := growPar_regular r
+  rw [K_step _ hP t]
+  have hs := econPath_x_sum _ hP t
+  rw [Fin.sum_univ_two] at hs
+  have ha : aggPatience (growParR r) (econPath (growParR r) t).x * growth (growParR r)
+      = 1 + (econPath (growParR r) t).x 1 := by
+    unfold aggPatience growth
+    rw [Fin.sum_univ_two]
+    have h0 : (growParR r).β 0 = 1 / 4 := by simp [growParR]
+    have h1 : (growParR r).β 1 = 1 / 2 := by simp [growParR]
+    have h2 : (growParR r).δ = 1 := rfl
+    have h3 : (growParR r).α = 1 / 2 := rfl
+    have h4 : (growParR r).A = 8 := rfl
+    rw [h0, h1, h2, h3, h4]
+    linear_combination hs
+  rw [ha]
+
+/-- The patient share never falls below its start on the growing
+economy (Stage 1181 monotonicity through join W1). -/
+theorem grow_share_mono (r : ℝ) (t : ℕ) : 19 / 20 ≤ (econPath (growParR r) t).x 1 := by
+  have hP := growPar_regular r
+  have hsimp : VotedOwnership.Simplex (growParR r).x0 :=
+    ⟨fun i => (hP.x0_pos i).le, hP.x0_sum⟩
+  have hmax : ∀ j, j ≠ (1 : Fin 2) → (growParR r).β j < (growParR r).β 1 := by
+    intro j hj
+    fin_cases j
+    · norm_num [growParR]
+    · exact absurd rfl hj
+  obtain ⟨hmono, -, -⟩ := UnequalPatienceComputeGE.patient_concentration
+    (γ := 0) (β := shareWeights (growParR r)) (x0 := (growParR r).x0) (i := 1) le_rfl
+    (shareWeights_pos _ hP.β_pos) hsimp (hP.x0_pos 1)
+    (fun j hj => (shareWeights_lt_iff _ hP.β_pos 1 j).mpr (hmax j hj))
+  have h := hmono (Nat.zero_le t)
+  have hE := pairPath_shares_eq _ hP t
+  have hE0 := pairPath_shares_eq _ hP 0
+  show 19 / 20 ≤ (pairPath (growParR r) t).2 1
+  rw [hE]
+  have h0 : UnequalPatienceComputeGE.sharePath 0 1 (shareWeights (growParR r))
+      (growParR r).x0 0 1 = 19 / 20 := by
+    rw [← hE0]
+    norm_num [pairPath, growParR]
+  simp only at h
+  linarith
+
+/-- **Witness (off the knife edge, grown capacity).** Every primitive
+condition of `loop_closes_with_capacity_growth` holds, the loop closes
+from a zero stock and buffer, the most patient type has `β g = 2`
+(off the knife edge), capital grows at least by the factor `39/20`
+every date and without bound, and the patient type's share tends to
+one. -/
+theorem grown_witness :
+    Regular (growParR (1 / 2)) ∧
+      InstitutionalViability canonicalInstitutionalState ∧
+      CapacityGrowth (growParR (1 / 2)) growTheta ∧ NoShrink (growParR (1 / 2)) ∧
+      SavingWithinInvestment (growParR (1 / 2)) ∧ CoverageAtStart (growParR (1 / 2)) 400 ∧
+      FundingBound canonicalInstitutionalState cutEveryDate 400 ∧
+      LoopConclusionGrown (growParR (1 / 2)) growTheta 0 0 canonicalInstitutionalState
+        cutEveryDate ∧
+      (growParR (1 / 2)).β 1 * growth (growParR (1 / 2)) = 2 ∧
+      (∀ t, 39 / 20 * (econPath (growParR (1 / 2)) t).K
+        ≤ (econPath (growParR (1 / 2)) (t + 1)).K) ∧
+      Tendsto (fun t => (econPath (growParR (1 / 2)) t).K) atTop atTop ∧
+      Tendsto (fun t => (econPath (growParR (1 / 2)) t).x 1) atTop (𝓝 1) := by
+  have hP := growPar_regular (1 / 2)
+  obtain ⟨hC, hN, hD, hcov, hF⟩ := grow_conditions
+  have hstep : ∀ t, 39 / 20 * (econPath (growParR (1 / 2)) t).K
+      ≤ (econPath (growParR (1 / 2)) (t + 1)).K := by
+    intro t
+    rw [grow_step]
+    have := grow_share_mono (1 / 2) t
+    have hK := econPath_K_pos _ hP t
+    nlinarith
+  have hpow : ∀ t : ℕ, (39 / 20 : ℝ) ^ t * 10000 ≤ (econPath (growParR (1 / 2)) t).K := by
+    intro t
+    induction t with
+    | zero => norm_num; rfl
+    | succ t ih =>
+      rw [pow_succ]
+      have := hstep t
+      nlinarith
+  have hlim : Tendsto (fun t : ℕ => (39 / 20 : ℝ) ^ t * 10000) atTop atTop :=
+    (tendsto_pow_atTop_atTop_of_one_lt (by norm_num)).atTop_mul_const (by norm_num)
+  refine ⟨hP, canonical_institutional_viability, hC, hN, hD, hcov, hF,
+    loop_closes_with_capacity_growth _ hP hC hN hD hcov canonical_institutional_viability hF
+      le_rfl le_rfl, by norm_num [growth, growParR], hstep, tendsto_atTop_mono hpow hlim, ?_⟩
+  exact ((ownership_law_econ _ hP).2 1 (fun j hj => by
+    fin_cases j
+    · norm_num [growParR]
+    · exact absurd rfl hj)).1
+
+/-- **NEGATIVE: drop capacity growth.** The same growing economy with
+its capacity frozen at the start level (`θ K0 = 1`, the fixed capacity
+record of `growParR`). Every other condition holds, including the
+settlement gap, but the most patient type has `β g = 2 > 1`, so demand
+outgrows the fixed capacity: the dated price fails and so does the
+fixed-capacity loop conclusion. -/
+theorem loop_fails_with_frozen_capacity :
+    Regular (growParR (1 / 2)) ∧
+      InstitutionalViability canonicalInstitutionalState ∧
+      (∀ j, (growParR (1 / 2)).cap j = grownCap growTheta (growParR (1 / 2)).K0 j) ∧
+      NoShrink (growParR (1 / 2)) ∧ SavingWithinInvestment (growParR (1 / 2)) ∧
+      CoverageAtStart (growParR (1 / 2)) 400 ∧
+      FundingBound canonicalInstitutionalState cutEveryDate 400 ∧
+      ActiveSettlement (growParR (1 / 2)) 0 0 canonicalInstitutionalState cutEveryDate ∧
+      ¬ DatedPriceSlack (growParR (1 / 2)) ∧
+      ¬ LoopConclusionActive (growParR (1 / 2)) 0 0 canonicalInstitutionalState
+        cutEveryDate := by
+  have hP := growPar_regular (1 / 2)
+  obtain ⟨-, hN, hD, hcov, hF⟩ := grow_conditions
+  have hS : ActiveSettlement (growParR (1 / 2)) 0 0 canonicalInstitutionalState
+      cutEveryDate :=
+    activeSettlement_of_flow le_rfl le_rfl
+      (retainedSettlement_of_floor _ hP hP.K0_pos (K0_le_K _ hP hN) hD hcov hF)
+  have hmax : ∀ j, j ≠ (1 : Fin 2) → (growParR (1 / 2)).β j < (growParR (1 / 2)).β 1 := by
+    intro j hj
+    fin_cases j
+    · norm_num [growParR]
+    · exact absurd rfl hj
+  have hnot : ¬ DatedPriceSlack (growParR (1 / 2)) := by
+    intro h
+    have := (capacity_of_priceSlack _ hP hmax h).1 1
+    norm_num [growth, growParR] at this
+  exact ⟨hP, canonical_institutional_viability,
+    fun j => by norm_num [grownCap, growTheta, growParR], hN, hD, hcov, hF, hS, hnot,
+    fun h => hnot (priceSlack_of_active_conclusion hP h)⟩
+
+/-- **NEGATIVE: drop coverage.** The growing economy with retained rate
+zero, start stock and buffer `10000`. Capacity growth, `NoShrink`,
+saving within investment and the funding bound hold, but retention is
+zero while the institution draws 400 every date: the active stock falls
+by at least 400 every date, is negative by date 26, and the grown loop
+conclusion fails. -/
+theorem loop_fails_without_coverage :
+    Regular (growParR 0) ∧
+      InstitutionalViability canonicalInstitutionalState ∧
+      CapacityGrowth (growParR 0) growTheta ∧ NoShrink (growParR 0) ∧
+      SavingWithinInvestment (growParR 0) ∧
+      FundingBound canonicalInstitutionalState cutEveryDate 400 ∧
+      ¬ CoverageAtStart (growParR 0) 400 ∧
+      activeStock (growParR 0) 10000 10000 (econPath (growParR 0))
+        (fundingPath canonicalInstitutionalState cutEveryDate) 26 < 0 ∧
+      ¬ LoopConclusionGrown (growParR 0) growTheta 10000 10000 canonicalInstitutionalState
+        cutEveryDate := by
+  have hP := growPar_regular 0
+  have hC : CapacityGrowth (growParR 0) growTheta :=
+    ⟨fun _ => by norm_num [growTheta], by norm_num [growTheta], by norm_num [growParR], by
+      rw [grow_cstar_start]; norm_num [growTheta, growParR]⟩
+  have hN : NoShrink (growParR 0) := fun i => by fin_cases i <;> norm_num [growth, growParR]
+  have hD : SavingWithinInvestment (growParR 0) := fun i => by
+    fin_cases i <;> norm_num [typeDraw, focKappa, growParR]
+  have hbound : ∀ t : ℕ, activeStock (growParR 0) 10000 10000 (econPath (growParR 0))
+      (fundingPath canonicalInstitutionalState cutEveryDate) t ≤ 10000 - 400 * t := by
+    intro t
+    induction t with
+    | zero => norm_num [activeStock]
+    | succ t ih =>
+      rw [activeStock_succ]
+      refine le_trans (min_le_right _ _) ?_
+      unfold preStock
+      have hret : (econPath (growParR 0) t).retained = 0 := by
+        rw [retained_eq]; norm_num [growParR]
+      have hdraw : 0 ≤ draw (growParR 0) (econPath (growParR 0) t) := by
+        have := saving_le_investment_of_types _ hP hD t
+        unfold draw; linarith
+      rw [hret, fundingPath_cut]
+      push_cast
+      linarith
+  have h26 : activeStock (growParR 0) 10000 10000 (econPath (growParR 0))
+      (fundingPath canonicalInstitutionalState cutEveryDate) 26 < 0 := by
+    have := hbound 26
+    norm_num at this
+    linarith
+  refine ⟨hP, canonical_institutional_viability, hC, hN, hD,
+    fun t => (fundingPath_cut t).le, fun h => ?_, h26, fun h => ?_⟩
+  · have := h 1
+    norm_num [CoverageAtStart, typeDraw, focKappa, growParR] at this
+  · have := (activeSettlement_of_grown_conclusion hP h).2 26
+    linarith
+
+
 /-! ## Witness and NEGATIVEs -/
 
 /-- The moving economy at retained rate `1/2` meets every primitive
@@ -1182,3 +1747,15 @@ end EndogenousLoopGaps
 #print axioms EndogenousLoopGaps.active_fails_without_capacity
 #print axioms EndogenousLoopGaps.active_fails_without_settlement
 #print axioms EndogenousLoopGaps.active_fails_when_shrinking
+#print axioms EndogenousLoopGaps.cstar_le_linear
+#print axioms EndogenousLoopGaps.K0_le_K
+#print axioms EndogenousLoopGaps.grownPriceSlack
+#print axioms EndogenousLoopGaps.grownPrice_clears
+#print axioms EndogenousLoopGaps.retainedSettlement_of_floor
+#print axioms EndogenousLoopGaps.activeSettlement_of_grown_conclusion
+#print axioms EndogenousLoopGaps.loop_closes_with_capacity_growth
+#print axioms EndogenousLoopGaps.grow_conditions
+#print axioms EndogenousLoopGaps.grow_share_mono
+#print axioms EndogenousLoopGaps.grown_witness
+#print axioms EndogenousLoopGaps.loop_fails_with_frozen_capacity
+#print axioms EndogenousLoopGaps.loop_fails_without_coverage
