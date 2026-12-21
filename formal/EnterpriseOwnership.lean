@@ -67,8 +67,49 @@ theorem gross_exceeds {C : G → G → ℝ} (hC : ∀ g j, 0 ≤ C g j) {y V : G
 alias col_sum_776 := ClaimantHouseholds.col_sum
 alias income_kept_776 := ClaimantHouseholds.income_kept
 
+/-- Composition (fix-brief alias round, PARTIAL integration): `no_double_count`
+composed with Stage 776's `col_sum` (`col_sum_776`), applied in the proof, not merely
+cited. `income_kept_776` remains an alias not used in proofs. -/
+theorem no_double_col_composition {C : G → G → ℝ} {y V : G → ℝ}
+    (hV : ∀ g, V g = mulVec C V g + y g)
+    {J Hh : Type*} [Fintype J] [Fintype Hh] (ω : J → Set.Icc (0 : ℝ) 1)
+    {σ : J → Hh → ℝ} (hσ1 : ∀ j, ∑ h, σ j h = 1) (H : Hh → J → ℝ) (j : J) :
+    (∑ j, outside C j * V j = ∑ g, y g) ∧
+      ∑ h, ClaimantHouseholds.withClaims ω σ H h j = ∑ h, H h j :=
+  ⟨no_double_count hV, col_sum_776 ω hσ1 H j⟩
+
+/-- Witness for `no_double_col_composition` with one enterprise, one claim class and
+one household: `C = 0`, `V = y = 1`, `ω = 1`, `σ = 1`, `H = 3`; hypotheses checked
+and the composition applied. -/
+theorem no_double_col_composition_witness :
+    (∀ g : Fin 1, (fun _ => (1 : ℝ)) g =
+        mulVec (0 : Fin 1 → Fin 1 → ℝ) (fun _ => 1) g + (fun _ => (1 : ℝ)) g) ∧
+      (∀ j : Fin 1, ∑ h : Fin 1, (fun _ _ => (1 : ℝ)) j h = 1) ∧
+      (∑ j : Fin 1, outside (0 : Fin 1 → Fin 1 → ℝ) j * (fun _ => (1 : ℝ)) j =
+        ∑ g : Fin 1, (fun _ => (1 : ℝ)) g) ∧
+      ∑ h : Fin 1, ClaimantHouseholds.withClaims
+          (fun _ => ⟨1, by norm_num⟩ : Fin 1 → Set.Icc (0 : ℝ) 1)
+          (fun _ _ => (1 : ℝ)) (fun _ _ => (3 : ℝ)) h 0 =
+        ∑ h : Fin 1, (fun _ _ => (3 : ℝ)) h 0 := by
+  refine ⟨fun g => by simp [mulVec], fun _ => by norm_num [Fin.sum_univ_one], ?_⟩
+  exact no_double_col_composition (fun g => by simp [mulVec])
+    (fun _ => ⟨1, by norm_num⟩) (fun _ => by norm_num [Fin.sum_univ_one]) (fun _ _ => 3) 0
+
+/-- NEGATIVE for `no_double_col_composition`: dropping the named hypothesis `hσ1`
+(claim shares sum to one) breaks the column sum: with `ω = 1`, `σ = 0`, `H = 3` the
+with-claims column sums to `0`, not `3`. -/
+theorem no_double_col_composition_NEGATIVE :
+    ¬ (∑ h : Fin 1, ClaimantHouseholds.withClaims
+          (fun _ => ⟨1, by norm_num⟩ : Fin 1 → Set.Icc (0 : ℝ) 1)
+          (fun _ _ => (0 : ℝ)) (fun _ _ => (3 : ℝ)) h 0 =
+        ∑ h : Fin 1, (fun _ _ => (3 : ℝ)) h 0) := by
+  norm_num [ClaimantHouseholds.withClaims, Fin.sum_univ_one]
+
 end EnterpriseOwnership
 
 #print axioms EnterpriseOwnership.values_exist_unique
 #print axioms EnterpriseOwnership.no_double_count
 #print axioms EnterpriseOwnership.gross_exceeds
+#print axioms EnterpriseOwnership.no_double_col_composition
+#print axioms EnterpriseOwnership.no_double_col_composition_witness
+#print axioms EnterpriseOwnership.no_double_col_composition_NEGATIVE

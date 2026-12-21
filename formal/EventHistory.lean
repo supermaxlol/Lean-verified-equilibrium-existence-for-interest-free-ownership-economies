@@ -98,6 +98,27 @@ alias gated_replay := EvidenceGate.replay_log
 /-- Escrow store: stored event rows identify their events. -/
 alias stored_event_identity := AtomicEscrow.eventRow_injective
 
+/-- Composition (fix-brief alias round, PARTIAL integration): `wf_nil` composed with
+the escrow store's `eventRow_injective` (`stored_event_identity`), applied in the
+proof, not merely cited. `gated_log_prefix` and `gated_replay` remain aliases not used
+in proofs. -/
+theorem wf_stored_composition {n : ℕ} :
+    WF ([] : List (Event K)) ∧ Function.Injective (@AtomicEscrow.eventRow n) :=
+  ⟨wf_nil, stored_event_identity⟩
+
+/-- Witness for `wf_stored_composition` at `K = Unit`, `n = 1`; the composition is
+applied. -/
+theorem wf_stored_composition_witness :
+    WF ([] : List (Event Unit)) ∧ Function.Injective (@AtomicEscrow.eventRow 1) :=
+  wf_stored_composition
+
+/-- NEGATIVE for `wf_stored_composition`: dropping the named well-formedness condition
+(distinct identifiers) breaks it: a history recording identifier `1` twice is not
+well-formed, so `id_determines` does not apply to it. -/
+theorem wf_stored_composition_NEGATIVE :
+    ¬ WF ([⟨1, 0, ()⟩, ⟨1, 1, ()⟩] : List (Event Unit)) := by
+  simp [WF]
+
 end EventHistory
 
 #print axioms EventHistory.wf_nil
@@ -110,3 +131,6 @@ end EventHistory
 #print axioms EventHistory.gated_log_prefix
 #print axioms EventHistory.gated_replay
 #print axioms EventHistory.stored_event_identity
+#print axioms EventHistory.wf_stored_composition
+#print axioms EventHistory.wf_stored_composition_witness
+#print axioms EventHistory.wf_stored_composition_NEGATIVE

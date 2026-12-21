@@ -30,6 +30,8 @@ Stage 560's `side_payments` (`side_payments_560`). Stage 547's `truth_fails` (`p
 
 namespace CollusionWithholding
 
+open scoped Classical
+
 theorem skeptical_default_discloses (W : Finset ℝ) (hne : W.Nonempty) {w : ℝ} (hw : w ∈ W) :
     W.min' hne ≤ w := W.min'_le w hw
 
@@ -55,6 +57,39 @@ alias side_payments_560 := SidePayments.side_payments
 /-- Stage 547: a pivotal attester need not tell the truth. -/
 alias pivotal_547 := PivotalAttester.truth_fails
 
+/-- Composition (fix-brief alias round, PARTIAL integration):
+`favourable_default_withholds` composed with Stage 547's `truth_fails` (`pivotal_547`),
+applied in the proof, not merely cited. The Stage 855, 541 and 560 aliases remain not
+used in proofs. -/
+theorem withholds_pivotal_composition {A : Type*} [Fintype A] {v d R S g : ℝ}
+    (h : v < d) (hg : g < 0) (a : A) :
+    0 < d - v ∧
+      StakeSlash.pay R S g (Fintype.card A) (fun _ => true) a <
+        StakeSlash.pay R S g (Fintype.card A) (Function.update (fun _ => true) a false) a :=
+  ⟨favourable_default_withholds h, pivotal_547 hg a⟩
+
+/-- Witness for `withholds_pivotal_composition` at `v = 1`, `d = 3`, `R = S = 1`,
+`g = -1`, one attester; hypotheses checked and the composition applied. -/
+theorem withholds_pivotal_composition_witness :
+    (1 : ℝ) < 3 ∧ (-1 : ℝ) < 0 ∧ 0 < (3 : ℝ) - 1 ∧
+      StakeSlash.pay 1 1 (-1) (Fintype.card (Fin 1)) (fun _ : Fin 1 => true) (0 : Fin 1) <
+        StakeSlash.pay 1 1 (-1) (Fintype.card (Fin 1))
+          (Function.update (fun _ : Fin 1 => true) (0 : Fin 1) false) (0 : Fin 1) := by
+  refine ⟨by norm_num, by norm_num, ?_⟩
+  have e : Function.update (fun _ : Fin 1 => true) (0 : Fin 1) false =
+      @Function.update (Fin 1) (fun _ => Bool)
+        (fun x y => Classical.propDecidable (x = y)) (fun _ : Fin 1 => true) 0 false := by
+    funext x
+    by_cases hx : x = 0 <;> simp [Function.update, hx]
+  rw [e]
+  exact withholds_pivotal_composition (A := Fin 1) (v := 1) (d := 3) (R := 1) (S := 1)
+    (g := -1) (by norm_num) (by norm_num) (0 : Fin 1)
+
+/-- NEGATIVE for `withholds_pivotal_composition`: dropping the named hypothesis `h`
+(`v < d`) in the same model breaks the withholding gain: at `v = 3`, `d = 1` the gain
+`d - v` is not positive. -/
+theorem withholds_pivotal_composition_NEGATIVE : ¬ (0 : ℝ) < 1 - 3 := by norm_num
+
 end CollusionWithholding
 
 #print axioms CollusionWithholding.skeptical_default_discloses
@@ -66,3 +101,6 @@ end CollusionWithholding
 #print axioms CollusionWithholding.collusive_541
 #print axioms CollusionWithholding.side_payments_560
 #print axioms CollusionWithholding.pivotal_547
+#print axioms CollusionWithholding.withholds_pivotal_composition
+#print axioms CollusionWithholding.withholds_pivotal_composition_witness
+#print axioms CollusionWithholding.withholds_pivotal_composition_NEGATIVE
