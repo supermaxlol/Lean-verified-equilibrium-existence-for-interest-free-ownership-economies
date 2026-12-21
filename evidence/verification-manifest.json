@@ -17,7 +17,7 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
   "module_count": 1890,
-  "audited_endpoints": 18549,
+  "audited_endpoints": 18554,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -12789,11 +12789,16 @@
       "stage": 799,
       "title": "LATER_CLAIMS",
       "source": "formal/LaterClaims.lean",
-      "source_sha256": "f0908caae4a2321c2add357d55db338fab3af7e0c7964933765c63170c2f446c",
+      "source_sha256": "c407a72d09f1e1619ca5031d0731cdb2d85f1fc36db4978988041f8d9a3e036f",
       "audit_log": "evidence/axioms/LaterClaims.txt",
-      "audit_log_sha256": "67f74cfdc2c5c7f71a4001f2dfa95693de0d8177380abd1cbc835a8a1ce71d59",
+      "audit_log_sha256": "e48bbcaeca99d4369737d5eaf13c058a7cae01d714f7b5f9dc1dfe7d33aa179a",
       "audited_declarations": [
         "LaterClaims.witness_799",
+        "LaterClaims.witnessRules799_ok",
+        "LaterClaims.gnext_799",
+        "LaterClaims.admits_799",
+        "LaterClaims.next799_cont",
+        "LaterClaims.witness_799_headline",
         "LaterClaims.negative_799_drop_hT",
         "LaterClaims.gpath_cont",
         "LaterClaims.fund_upper",
