@@ -907,6 +907,97 @@ theorem witnessParamsFin1_valid : ParamsValid witnessParamsFin1 :=
 
 #print axioms DynamicComputeEquilibriumState.witnessParamsFin1_valid
 
+/-- Backfill witness: `register_budget_book_coherence` applied by
+name at the concrete witness parameters and state, with a register
+whose serviceable stock reconciles to the compute stock. -/
+theorem witness_register_budget_book_coherence_backfill :
+    ∃ r : ComputeAssetRegister.Register (Fin 1),
+      Coherent witnessParamsFin1 witnessStateFin1 r 0 ∧
+      VotedOwnership.Simplex witnessStateFin1.x ∧
+      EscFinancedProject.escBudget witnessStateFin1.book
+          witnessStateFin1.budget
+        = witnessStateFin1.budget := by
+  have hcoh : Coherent witnessParamsFin1 witnessStateFin1
+      { installed := fun (_ : Fin 1) (_ : ℕ) => (1 : ℝ)
+        serviceable := fun (_ : Fin 1) (_ : ℕ) => (1 : ℝ)
+        dispatched := fun (_ : Fin 1) (_ : ℕ) => (0 : ℝ)
+        additions := fun (_ : Fin 1) (_ : ℕ) => (0 : ℝ)
+        retired := fun (_ : Fin 1) (_ : ℕ) => (0 : ℝ)
+        resold := fun (_ : Fin 1) (_ : ℕ) => (0 : ℝ)
+        wear := fun (_ : Fin 1) (_ : ℕ) => (0 : ℝ)
+        retiredUnits := fun (_ : Fin 1) (_ : ℕ) => (0 : ℝ)
+        resoldUnits := fun (_ : Fin 1) (_ : ℕ) => (0 : ℝ) } 0 := by
+    refine ⟨⟨fun _ => ?_, ?_⟩, ?_, ?_, ?_, ?_⟩
+    · show (0 : ℝ) ≤ 1
+      norm_num
+    · show (∑ _i : Fin 1, (1 : ℝ)) = 1
+      simp
+    · show (∑ _j : Fin 1, (1 : ℝ)) = 1
+      simp
+    · show (fun _ : ℕ => (0 : ℝ))
+        = RecognisedReceipts.receipts
+          { buyer := ()
+            op := ()
+            price := 0
+            penalty := 0
+            hist := fun _ : ℕ => []
+            state := fun _ : ℕ => DisputeFinality.init }
+      funext t
+      show (0 : ℝ) = RecognisedReceipts.receipts
+        { buyer := ()
+          op := ()
+          price := 0
+          penalty := 0
+          hist := fun _ : ℕ => []
+          state := fun _ : ℕ => DisputeFinality.init } t
+      unfold RecognisedReceipts.receipts
+        RecognisedReceipts.settledDone
+        RecognisedReceipts.settledOutage
+      simp [EscPrimitives.triggered_nil, RightsObligations.total]
+    · show (0 : ℝ) ≤ 1
+      norm_num
+    · show (0 : ℝ) ≤ 1
+      norm_num
+  refine ⟨_, hcoh, ?_, ?_⟩
+  · exact (register_budget_book_coherence (I := Fin 1) (κ := Fin 1)
+      (J := Fin 1) (P := Unit) witnessParamsFin1 witnessStateFin1
+      _ 0 hcoh).1
+  · exact (register_budget_book_coherence (I := Fin 1) (κ := Fin 1)
+      (J := Fin 1) (P := Unit) witnessParamsFin1 witnessStateFin1
+      _ 0 hcoh).2.2.2.1
+
+#print axioms DynamicComputeEquilibriumState.witness_register_budget_book_coherence_backfill
+
+/-- **NEGATIVE (backfill): dropping `hcoh`.** Same witness
+parameters, register and state except shares doubled off the
+simplex: coherence fails and the simplex conclusion fails, so
+`hcoh` carries it. -/
+theorem negative_register_coherence_without_hcoh_backfill :
+    ∃ s : DynamicState (Fin 1) Unit,
+      ∃ r : ComputeAssetRegister.Register (Fin 1),
+        ¬ Coherent witnessParamsFin1 s r 0 ∧
+        ¬ VotedOwnership.Simplex s.x := by
+  refine ⟨{ witnessStateFin1 with
+              x := fun _ : Fin 1 => (2 : ℝ) },
+    { installed := fun (_ : Fin 1) (_ : ℕ) => (1 : ℝ)
+      serviceable := fun (_ : Fin 1) (_ : ℕ) => (1 : ℝ)
+      dispatched := fun (_ : Fin 1) (_ : ℕ) => (0 : ℝ)
+      additions := fun (_ : Fin 1) (_ : ℕ) => (0 : ℝ)
+      retired := fun (_ : Fin 1) (_ : ℕ) => (0 : ℝ)
+      resold := fun (_ : Fin 1) (_ : ℕ) => (0 : ℝ)
+      wear := fun (_ : Fin 1) (_ : ℕ) => (0 : ℝ)
+      retiredUnits := fun (_ : Fin 1) (_ : ℕ) => (0 : ℝ)
+      resoldUnits := fun (_ : Fin 1) (_ : ℕ) => (0 : ℝ) },
+    ?_, ?_⟩
+  · intro hcoh
+    have hsum := hcoh.1.2
+    norm_num [Fin.sum_univ_one] at hsum
+  · intro hsx
+    have hsum := hsx.2
+    norm_num [Fin.sum_univ_one] at hsum
+
+#print axioms DynamicComputeEquilibriumState.negative_register_coherence_without_hcoh_backfill
+
 end DynamicComputeEquilibriumState
 
 #print axioms DynamicComputeEquilibriumState.ComputeEquilibriumParams

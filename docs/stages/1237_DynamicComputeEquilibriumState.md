@@ -168,8 +168,23 @@ register/stock/outflow paths, Stage 1149 budget, Stage 1154
 dispatch data, Stage 1185 path data, Stage 1217 ledger types,
 Stage 1230 holder type).
 
-15 declarations: `ComputeEquilibriumParams`, `outflowRate`,
+20 declarations: `ComputeEquilibriumParams`, `outflowRate`,
 `ParamsValid`, `DynamicState`, `Selection`, `StepWith`, `Step`,
-`Coherent`, and seven theorems, each with `#print axioms`. No
+`Coherent`, `witnessParamsFin1`, `witnessStateFin1`, and nine
+theorems, each with `#print axioms`. No
 sorry/admit, no variable named with the lambda symbol, structure
 fields each on their own line with their own type.
+
+## Backfill witness/NEGATIVE (not compiled)
+
+Added `witness_register_budget_book_coherence_backfill`, applying
+`register_budget_book_coherence` by name at the concrete
+`witnessParamsFin1`/`witnessStateFin1` with a reconciling register,
+and `negative_register_coherence_without_hcoh_backfill`, the same
+model with shares doubled off the simplex, dropping the single
+named hypothesis `hcoh` so the simplex conclusion fails. Additions
+only, no weakening and no label upgrade: status remains PARTIAL.
+Corrected declaration count: 20 (18 before this backfill, including
+`witnessParamsFin1`, `witnessStateFin1` and
+`witnessParamsFin1_valid`, which the earlier count of 15 omitted).
+Not compiled locally; CI is the verdict.

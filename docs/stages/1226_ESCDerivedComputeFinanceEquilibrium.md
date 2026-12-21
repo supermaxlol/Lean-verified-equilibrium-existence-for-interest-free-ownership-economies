@@ -126,6 +126,19 @@ trade and right prices never appear on the funding side.
   rules themselves (Wave 9), general equilibrium existence with
   production (Stage 1244), metering truth, almost-sure ruin. No
   complete-ESC-economy claim.
+- `headline_witness` (backfill witness, not compiled in this round,
+  no CI verdict in evidence): `equilibrium_accounting` applied by
+  name at `witnessEsc` (receipts `20`, proceeds `4`, operating `8`,
+  replacement `5`, distribution `5`, institutional cost `6`);
+  equilibrium, identity `8 + 5 + 5 + 6 = 20 + 4`, distribution
+  residual, replacement inside receipts. This witnesses the
+  accounting headline, not the restricted existence assembly.
+- `he_drop_NEGATIVE` (backfill NEGATIVE, not compiled in this
+  round, no CI verdict in evidence): same bundle with distribution
+  `6`, dropping the named hypothesis `he`
+  (`IsEscEquilibrium e`); not an equilibrium, identity fails.
+  Second NEGATIVE theorem after `boundaries_wave8`. Label remains
+  **PARTIAL**; manifest/axiom-log counts follow CI confirmation.
 
 ## Supplied, derived, not claimed
 
@@ -199,8 +212,9 @@ Imports: `ComputeEventRevenueLedger`,
 `EscrowSnapshot`, `DisputeFinality`, `EventEconomy`, `ShockIncidence`,
 `PrimaryEscrow`, `AdversarialEvidenceGE`, `ChallengeRound`,
 `CoalitionChallenge`, `ComputeReplacementPolicy`, `NoArbitrageIssue`
-— each used by name in the module. 10 declarations (1 structure, 3
-definitions, 6 theorems), `#print axioms` on each. Manifest, lakefile
+— each used by name in the module. 14 declarations (1 structure, 5
+definitions, 8 theorems) after the backfill pair; 10 before it
+(1 structure, 3 definitions, 6 theorems), `#print axioms` on each. Manifest, lakefile
 and axiom-log entries follow CI confirmation at the wave boundary.
 
 ## Risks
@@ -228,4 +242,9 @@ share; possible unused-import lint if any import's names resolve only
 transitively. Proofs are otherwise direct citations, `linarith`, and
 elementary arithmetic; no statement gaps known.
 
-Witness status: OPEN. Headline form is decided in Batch F before a witness is added. The accounting example is not a headline witness.
+Witness status: strict backfill pair added (`headline_witness` /
+`he_drop_NEGATIVE`, not compiled in this round, no CI verdict in
+evidence). The witness applies the accounting headline
+`equilibrium_accounting` by name at a concrete bundle; the
+restricted existence assembly is not re-instantiated, and the
+worked accounting example remains a separate exhibit.

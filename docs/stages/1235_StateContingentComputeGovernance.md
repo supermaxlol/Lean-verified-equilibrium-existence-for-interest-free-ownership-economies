@@ -136,3 +136,16 @@ the value comparison is at state prices and the three
 quantifiers remain distinct; identity uniqueness behind the
 declaring coalition not claimed. Manifest/lakefile/axiom-log
 entries follow CI confirmation at the wave boundary.
+
+## Backfill witness/NEGATIVE (not compiled)
+
+Added `witness_constant_regression_backfill`, applying
+`constant_regression` by name at a concrete constant contingent
+constitution over `Fin 2` states, and
+`negative_constant_regression_without_hconst_backfill`, the same
+two-state model with the low rule differing across states, dropping
+the single named hypothesis `hconst` so the constant-regression
+conclusion fails. Additions only, no weakening and no label
+upgrade: status remains PARTIAL. Corrected declaration count: 13
+(11 before this backfill). Not compiled locally; CI is the
+verdict.

@@ -71,6 +71,19 @@ This is the spine Stages 1228–1231 consume.
   saving and zero retained cash subscribes zero, clears no positive
   issue (Stage 1207), and funds zero investment (Stage 1213
   `price_signal_not_capacity`). Winning the vote creates no cash.
+- `headline_witness` (backfill witness, not compiled in this round,
+  no CI verdict in evidence): `vote_path_simplex` applied by name
+  at `witnessVote` (two owners, `γ = 1`, `lo = 0`, saving weights
+  `1`, share weights, equal shares `1 / 2`); date-`1` simplex,
+  owner `0` positive, rule on the ballot.
+- `hx0_drop_NEGATIVE` (backfill NEGATIVE, not compiled in this
+  round, no CI verdict in evidence): same vote with initial shares
+  `1` each, dropping the named hypothesis `hx0`
+  (`VotedOwnership.Simplex v.x0`); shares sum to `2`, date-`0` path
+  off the simplex. Third NEGATIVE boundary. Label remains
+  **PARTIAL**; declarations 11 before, 15 after (1 structure,
+  4 definitions, 10 theorems); manifest/axiom-log counts follow CI
+  confirmation.
 
 ## Supplied versus derived
 

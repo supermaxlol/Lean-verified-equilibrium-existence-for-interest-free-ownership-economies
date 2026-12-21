@@ -104,6 +104,21 @@ settlement and priced legs at a date-varying rule.
   date-indexed). Winning the vote creates no cash; only primary
   subscription out of saving does.
 
+**Strict witness/NEGATIVE (backfill, not compiled in this round; no
+CI verdict in evidence).** `headline_witness` applies
+`vote_path_simplex` by name at `witnessVote` (two owners, issue
+size `1`, low rule `0`, constant saving weights `1`, share vote
+weights, equal initial shares `1 / 2`): at date `1` shares are on
+the simplex, owner `0` stays positive, and the voted rule is on the
+ballot. `hx0_drop_NEGATIVE` keeps issue size, ballot and weights
+and drops the single named hypothesis `hx0`
+(`VotedOwnership.Simplex v.x0`) by doubling initial shares to `1`
+each: initial shares sum to `2`, so neither they nor the date-`0`
+path are on the simplex, while owner `0` still starts positive.
+This is a third NEGATIVE boundary, after `retaken_vote_not_stable`
+and `vote_not_funding`. Declarations 11 before, 15 after
+(1 structure, 4 definitions, 10 theorems); label remains PARTIAL.
+
 **Built on.** Stage 891 (`Simplex`, `issue`, `below`, `above`,
 `votedRule`, `votedPath`, `issue_simplex`, `equal_part_floor`,
 `equal_part_positive`, `low_beats_iff`, `high_beats_iff`,
@@ -787,6 +802,66 @@ theorem vote_not_funding (v : RepeatedVote I) (hlo : v.lo = 1) :
       hfund hg hc 0 0 0
     exact ⟨h.1, h.2.1⟩
 
+/-- Concrete repeated vote for the strict witness/NEGATIVE pair:
+two owners, issue size `1`, low rule `0`, constant saving weights
+`1`, share vote weights, equal initial shares `1 / 2`. -/
+def witnessVote : RepeatedVote (Fin 2) where
+  γ := 1
+  lo := 0
+  saveW := fun _ _ => 1
+  wt := id
+  x0 := fun _ => 1 / 2
+
+/-- Same vote with initial shares doubled to `1` each, dropping the
+named hypothesis `hx0` (`VotedOwnership.Simplex v.x0`). -/
+def witnessVoteBad : RepeatedVote (Fin 2) where
+  γ := 1
+  lo := 0
+  saveW := fun _ _ => 1
+  wt := id
+  x0 := fun _ => 1
+
+/-- **Strict witness.** The headline `vote_path_simplex` applied by
+name at `witnessVote` and owner `0`: at date `1` shares are on the
+simplex, owner `0` stays positive, and the voted rule is on the
+ballot. -/
+theorem headline_witness :
+    VotedOwnership.Simplex (votePath witnessVote 1) ∧
+      0 < votePath witnessVote 1 0 ∧
+      (lamAt witnessVote 1 = witnessVote.lo ∨
+        lamAt witnessVote 1 = 1) := by
+  have hx0 : VotedOwnership.Simplex witnessVote.x0 := by
+    refine ⟨fun _ => by norm_num [witnessVote], ?_⟩
+    norm_num [witnessVote, Fin.sum_univ_two]
+  have h := vote_path_simplex witnessVote 0
+    (by norm_num [witnessVote]) (by norm_num [witnessVote])
+    (by norm_num [witnessVote])
+    (fun _ _ => by norm_num [witnessVote])
+    (fun _ => by norm_num [witnessVote]) hx0
+    (by norm_num [witnessVote]) 1
+  exact ⟨h.1, h.2.1, h.2.2.1⟩
+
+/-- **Strict NEGATIVE.** Same issue size, ballot and weights as
+`headline_witness`, dropping the single named hypothesis `hx0`
+(`VotedOwnership.Simplex v.x0`) by doubling initial shares to `1`
+each: they sum to `2`, so neither they nor the date-`0` path are on
+the simplex, while owner `0` still starts positive. -/
+theorem hx0_drop_NEGATIVE :
+    ¬ VotedOwnership.Simplex witnessVoteBad.x0 ∧
+      ¬ VotedOwnership.Simplex (votePath witnessVoteBad 0) ∧
+      0 < witnessVoteBad.x0 0 := by
+  have hsum : ∑ i, witnessVoteBad.x0 i = 2 := by
+    norm_num [witnessVoteBad, Fin.sum_univ_two]
+  refine ⟨fun h => ?_, fun h => ?_,
+    by norm_num [witnessVoteBad]⟩
+  · rw [h.2] at hsum
+    norm_num at hsum
+  · have h2 := h.2
+    rw [show votePath witnessVoteBad 0 = witnessVoteBad.x0 from rfl]
+      at h2
+    rw [h2] at hsum
+    norm_num at hsum
+
 end RepeatedComputeIssuanceVoting
 
 #print axioms RepeatedComputeIssuanceVoting.RepeatedVote
@@ -800,3 +875,7 @@ end RepeatedComputeIssuanceVoting
 #print axioms RepeatedComputeIssuanceVoting.priced_repeated_issue
 #print axioms RepeatedComputeIssuanceVoting.retaken_vote_not_stable
 #print axioms RepeatedComputeIssuanceVoting.vote_not_funding
+#print axioms RepeatedComputeIssuanceVoting.witnessVote
+#print axioms RepeatedComputeIssuanceVoting.witnessVoteBad
+#print axioms RepeatedComputeIssuanceVoting.headline_witness
+#print axioms RepeatedComputeIssuanceVoting.hx0_drop_NEGATIVE

@@ -179,7 +179,7 @@ Stages 1227–1235 (`RepeatedComputeIssuanceVoting`,
 against `formal/`; named arguments supplied on section-implicit
 citations throughout.
 
-11 declarations: `Powers`, `Separated`, `briberyCost`, and eight
+13 declarations: `Powers`, `Separated`, `briberyCost`, and ten
 theorems, each with `#print axioms`. No sorry/admit, no variable
 named with the lambda symbol, structure fields each on their own
 line with their own type.
@@ -187,3 +187,17 @@ line with their own type.
 ## Batch F hollow audit
 
 PARTIAL supplied-assignment result. Separation is a property of a supplied role assignment. Arising or persistence of separated assignments in equilibrium is OPEN. Exact hollow legs: distinctness conjuncts project the supplied Separated definition. Gate legs do not mention the assignment. Bribery cost is defined as sum of supplied leg bounds. Capture cost theorem is OPEN.
+
+## Backfill witness/NEGATIVE (not compiled)
+
+Added `witness_separated_assignment_backfill`, applying
+`separated_assignment_consequences_and_gate_legs` by name at a
+concrete separated assignment over four actors with equal weights,
+entrenched amendment and no singleton decisive, and
+`negative_separated_assignment_without_hsep_backfill`, the same
+model with one actor holding every power, dropping the single
+named hypothesis `hsep` (entrenched amendment and no-dictator kept)
+so the single-actor conclusion fails. Additions only, no weakening
+and no label upgrade: status remains PARTIAL. Corrected
+declaration count: 13 (11 before this backfill). Not compiled
+locally; CI is the verdict.

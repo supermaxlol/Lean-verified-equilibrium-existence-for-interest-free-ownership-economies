@@ -82,6 +82,19 @@ repeated vote at saving weights `β` and share weights;
   `no_interior_stationary_unequal`, `stationary_distribution`); a
   constant interior retaken-vote path votes `lo` at every date.
   Floor-regime fixed-point existence is characterised, not proved.
+- `headline_witness` (backfill witness, not compiled in this round,
+  no CI verdict in evidence): `patience_path` applied by name at
+  `witnessPatience` (two owners, `γ = 1`, `lo = 0`,
+  `β = ![1, 2]`, equal shares `1 / 2`); simplex at every date,
+  owner `1` in the patient set, patient set nonempty.
+- `hx0_drop_NEGATIVE` (backfill NEGATIVE, not compiled in this
+  round, no CI verdict in evidence): same vote with initial shares
+  `1` each, dropping the named hypothesis `hx0`
+  (`VotedOwnership.Simplex p.x0`); shares sum to `2`, date-`0` path
+  off the simplex, patience still positive. Third NEGATIVE
+  boundary. Label remains **PARTIAL**; declarations 12 before, 16
+  after (1 structure, 4 definitions, 11 theorems);
+  manifest/axiom-log counts follow CI confirmation.
 
 ## Supplied versus derived
 
@@ -89,7 +102,7 @@ Supplied: patience profile, ballot `{lo, 1}` and its menu, issue
 size `γ`, initial shares, sincere share-weighted voting, value
 paths on the incidence leg. Derived: the two-regime dichotomy, the
 one-half absorbing crossing, the protection threshold, the feedback
-sign and exact ratio factor, incidence limits, and the two
+sign and exact ratio factor, incidence limits, and the three
 boundaries. Ownership, vote weight and rule are kept distinct
 throughout: shares `x t`, weights equal to shares, rule `lamAt t`
 on the ballot.

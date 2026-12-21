@@ -232,13 +232,24 @@ theorem crra_loop_vote_witness :
   have hw : ∀ k : Unit, 0 ≤ (fun _ : Unit => (1 : ℝ)) k :=
     fun k => by norm_num
   refine ⟨H, hπ, by norm_num, hpu, hpW, hw, ?_⟩
-  exact crra_loop_vote (J := Unit) (γ := (1 / 2 : ℝ)) (β := (1 / 4 : ℝ))
-    (R := (1 : ℝ)) (p := fun _ : Unit => (1 : ℝ))
+  intro u v
+  obtain ⟨tk, htk, hvote, hmaj⟩ := crra_loop_vote (J := Unit) (γ := (1 / 2 : ℝ))
+    (β := (1 / 4 : ℝ)) (R := (1 : ℝ)) (p := fun _ : Unit => (1 : ℝ))
     (ρ := fun _ : Unit => (1 : ℝ)) (Sx := Unit) (ι := Unit)
     (π := fun _ _ : Unit => (1 : ℝ)) (pp := fun _ _ : Unit => (1 : ℝ))
     (qq := fun _ _ : Unit => (0 : ℝ)) (pp' := fun _ _ : Unit => (1 : ℝ))
     (qq' := fun _ _ : Unit => (0 : ℝ)) (w := fun _ : Unit => (1 : ℝ))
     H hπ (by norm_num) hpu hpW hw
+  refine ⟨tk, htk, ?_, fun x hx => hmaj x hx⟩
+  intro i r hr
+  have h := hvote i r hr
+  have hupd : ∀ (d : DecidableEq Unit) (f : Unit → ℝ) (a : Unit) (s : ℝ),
+      @Function.update Unit ℝ d f a s = Function.update f a s := by
+    intro d f a s
+    funext b
+    by_cases hb : b = a <;> simp [Function.update, hb]
+  rw [hupd] at h
+  exact h
 
 end RetentionLoopCRRA
 

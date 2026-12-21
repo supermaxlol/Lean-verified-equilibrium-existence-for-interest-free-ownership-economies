@@ -354,8 +354,7 @@ theorem negative1165_dropping_hK :
       have hle := Finset.inf'_le
         (fun v : Fin 2 => HardwareObsolescenceShocks.V ((v.val : ℝ) + 1)
           (1 / 4) (1 / 4) 3) (Finset.mem_univ (0 : Fin 2))
-      norm_num [HardwareObsolescenceShocks.V] at hle
-      exact hle
+      exact hle.trans (by norm_num [HardwareObsolescenceShocks.V])
     rw [htotal, hval] at hlo
     linarith
 

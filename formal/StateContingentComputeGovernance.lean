@@ -698,6 +698,85 @@ theorem unspanned_governance_risk
   have hinc := StateContingentComputeClaims.state_prices_not_unique_incomplete (S := S) (J := J)
   exact ⟨h.1, h.2.1, hinc.2.2.2.2.2.2.1, hinc.2.2.2.2.2.2.2⟩
 
+/-- Backfill witness: `constant_regression` applied by name at a
+concrete constant contingent constitution over two states. -/
+theorem witness_constant_regression_backfill :
+    ∃ c : ContingentConstitution (Fin 2) (Fin 1),
+      ∃ k : ComputeConstitutionalAmendments.Constitution,
+        c.rule = fun _ : Fin 2 => k ∧
+        ∀ s : Fin 2, c.rule s = k ∧ contingentLam c s = k.lo := by
+  refine ⟨{ rule := fun _ : Fin 2 =>
+              { lo := (0 : ℝ)
+                quota := (1 / 2 : ℝ)
+                amendQuota := (1 / 2 : ℝ)
+                voteCap := (1 : ℝ)
+                auditBudget := (1 : ℝ)
+                attestK := 1
+                attestWindow := 1
+                version := 0 }
+            declaredBy := fun _ : Fin 2 => (∅ : Finset (Fin 1))
+            version := 0 },
+    { lo := (0 : ℝ)
+      quota := (1 / 2 : ℝ)
+      amendQuota := (1 / 2 : ℝ)
+      voteCap := (1 : ℝ)
+      auditBudget := (1 : ℝ)
+      attestK := 1
+      attestWindow := 1
+      version := 0 },
+    rfl, ?_⟩
+  exact (constant_regression (S := Fin 2) (ι := Fin 1) (J := Fin 1)
+    _ _ rfl).1
+
+#print axioms StateContingentComputeGovernance.witness_constant_regression_backfill
+
+/-- **NEGATIVE (backfill): dropping `hconst`.** Same two-state
+model with the low rule differing across states: the constant
+regression conclusion fails, so constancy of the rule is the
+hypothesis carrying it. -/
+theorem negative_constant_regression_without_hconst_backfill :
+    ∃ c : ContingentConstitution (Fin 2) (Fin 1),
+      ∃ k : ComputeConstitutionalAmendments.Constitution,
+        c.rule ≠ fun _ : Fin 2 => k ∧
+        ¬ ∀ s : Fin 2, c.rule s = k ∧ contingentLam c s = k.lo := by
+  refine ⟨{ rule := ![{ lo := (0 : ℝ)
+                          quota := (1 / 2 : ℝ)
+                          amendQuota := (1 / 2 : ℝ)
+                          voteCap := (1 : ℝ)
+                          auditBudget := (1 : ℝ)
+                          attestK := 1
+                          attestWindow := 1
+                          version := 0 },
+                        { lo := (1 : ℝ)
+                          quota := (1 / 2 : ℝ)
+                          amendQuota := (1 / 2 : ℝ)
+                          voteCap := (1 : ℝ)
+                          auditBudget := (1 : ℝ)
+                          attestK := 1
+                          attestWindow := 1
+                          version := 0 }]
+            declaredBy := fun _ : Fin 2 => (∅ : Finset (Fin 1))
+            version := 0 },
+    { lo := (0 : ℝ)
+      quota := (1 / 2 : ℝ)
+      amendQuota := (1 / 2 : ℝ)
+      voteCap := (1 : ℝ)
+      auditBudget := (1 : ℝ)
+      attestK := 1
+      attestWindow := 1
+      version := 0 },
+    ?_, ?_⟩
+  · intro h
+    have hlo := congrArg
+      ComputeConstitutionalAmendments.Constitution.lo (congrFun h 1)
+    simp at hlo
+  · intro h
+    have hlo := congrArg
+      ComputeConstitutionalAmendments.Constitution.lo (h 1).1
+    simp at hlo
+
+#print axioms StateContingentComputeGovernance.negative_constant_regression_without_hconst_backfill
+
 #print axioms StateContingentComputeGovernance.ContingentConstitution
 #print axioms StateContingentComputeGovernance.contingentLam
 #print axioms StateContingentComputeGovernance.datedRule

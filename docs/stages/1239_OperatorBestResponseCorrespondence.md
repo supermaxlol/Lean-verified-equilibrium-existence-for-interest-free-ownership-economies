@@ -180,3 +180,15 @@ equilibrium leg; possible unused-import lint if any of the 9
 imports resolves only transitively (all used by name). Proofs
 are otherwise direct citations, sequential closedness, and
 elementary sum arithmetic; no statement gaps known.
+
+## Backfill witness/NEGATIVE (not compiled)
+
+Added `witness_supplyBR_properties_backfill`, applying
+`supplyBR_properties` by name at one operator with unit input
+price, unit requirement and unit capacity, and
+`negative_supplyBR_without_hcap_backfill`, the same one-operator
+model with capacity `-1`, dropping the single named hypothesis
+`hcap` so supply is empty at price `0`. Additions only, no
+weakening and no label upgrade: status remains PARTIAL. Corrected
+declaration count: 14 (12 before this backfill). Not compiled
+locally; CI is the verdict.

@@ -598,6 +598,7 @@ theorem stationary_equilibrium_exists_NEGATIVE_dropping_hclear :
   · intro hclear
     have hsum := hclear.2.2.1.2.1
     simp at hsum
+    norm_num at hsum
   · rintro ⟨E⟩
     obtain ⟨hp, hD, hfeas, -⟩ := E.clears 0
     have hx0 : 0 ≤ E.x () 0 := (hfeas.1 ()).1

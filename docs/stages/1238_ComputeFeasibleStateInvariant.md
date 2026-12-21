@@ -155,3 +155,17 @@ lint if any import resolves only transitively (all 14 imports used
 by name). Proofs are otherwise direct citations, `linarith`, and
 elementary product topology. Manifest, lakefile and axiom-log
 entries follow CI confirmation.
+
+## Backfill witness/NEGATIVE (not compiled)
+
+Added `witness_feasible_nonempty_compact_convex_backfill`, applying
+`feasible_nonempty_compact_convex` by name at the concrete valid
+witness parameters and the explicit truncation with stock caps `8`
+and `4` and price box `[1 / 2, 2]`, and
+`negative_feasible_projection_without_hp_backfill`, the same
+truncation with price ceiling `1 / 4` below the floor `1 / 2`,
+dropping the single named hypothesis `hp : tr.pmin ≤ tr.pmax`
+(the other named bounds kept) so the truncated projection is
+empty. Additions only, no weakening and no label upgrade: label
+remains PARTIAL. Corrected declaration count: 14 (12 before this
+backfill). Not compiled locally; CI is the verdict.

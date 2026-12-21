@@ -142,6 +142,26 @@ assignment, restated in the accounting, not derived.
   and almost-sure ruin. No complete-ESC-economy claim; the
   equilibrium is restricted-form given supplied rules and prices.
 
+**Strict witness/NEGATIVE (backfill, not compiled in this round; no
+CI verdict in evidence).** `headline_witness` applies
+`equilibrium_accounting` by name at `witnessEsc` (quality `1 / 2`,
+audit budget `1`, subscriptions `10`, proceeds `4`, buffer `3`,
+receipts `20`, operating cost `8`, replacement `5`, distribution
+`5`, evidence cost `2`, delay buffer `1`, attestation buffer `2`;
+institutional cost `6`): the bundle is an equilibrium, uses exhaust
+receipts plus proceeds (`8 + 5 + 5 + 6 = 20 + 4`), distribution is
+the residual, and replacement sits inside receipts. This witnesses
+the accounting headline, not the restricted existence assembly,
+whose supplied stage objects are not re-instantiated here.
+`he_drop_NEGATIVE` keeps every field except distribution, raised
+to `6`, dropping the single named hypothesis `he`
+(`IsEscEquilibrium e`) of `equilibrium_accounting`: the bundle is
+not an equilibrium and the funding identity fails
+(`8 + 5 + 6 + 6 ≠ 20 + 4`). This is a second NEGATIVE theorem,
+after the bundled `boundaries_wave8`. Declarations 10 before, 14
+after (1 structure, 5 definitions, 8 theorems); label remains
+PARTIAL.
+
 **Built on.** Stage 1217 (`ComputeEventRevenueLedger.ledger_telescope`,
 `ledger_not_cash`, `duplicate_event_double_counts`), Stage 1218
 (`EndogenousComputeEvidenceQuality.optimal_quality_exists`,
@@ -1042,6 +1062,78 @@ theorem boundaries_wave8 :
   · exact
       ComputeClaimsFinanceabilityBridge.haircut_cannot_be_waived.2.2.1
 
+/-- Concrete equilibrium bundle for the strict witness/NEGATIVE
+pair: institutional cost `2 + 1 + 1 + 2 = 6`, and uses
+`8 + 5 + 5 + 6` exhaust receipts plus proceeds `20 + 4`. -/
+def witnessEsc : EscFinanceEquilibrium where
+  quality := 1 / 2
+  auditBudget := 1
+  subscriptions := 10
+  proceeds := 4
+  buffer := 3
+  receipts := 20
+  operatingCost := 8
+  replacement := 5
+  distribution := 5
+  evidenceCost := 2
+  delayBuffer := 1
+  attestationBuffer := 2
+
+/-- Same bundle with distribution raised to `6`, dropping the named
+hypothesis `he` (`IsEscEquilibrium e`). -/
+def witnessEscBad : EscFinanceEquilibrium where
+  quality := 1 / 2
+  auditBudget := 1
+  subscriptions := 10
+  proceeds := 4
+  buffer := 3
+  receipts := 20
+  operatingCost := 8
+  replacement := 5
+  distribution := 6
+  evidenceCost := 2
+  delayBuffer := 1
+  attestationBuffer := 2
+
+/-- **Strict witness.** The headline `equilibrium_accounting`
+applied by name at `witnessEsc`: the bundle is an equilibrium, uses
+exhaust settled receipts plus primary proceeds, distribution is the
+residual, and replacement sits inside settled receipts. -/
+theorem headline_witness :
+    IsEscEquilibrium witnessEsc ∧
+      witnessEsc.operatingCost + witnessEsc.replacement
+          + witnessEsc.distribution + institutionalCost witnessEsc
+        = witnessEsc.receipts + witnessEsc.proceeds ∧
+      witnessEsc.distribution = witnessEsc.receipts
+        + witnessEsc.proceeds - witnessEsc.operatingCost
+        - witnessEsc.replacement - institutionalCost witnessEsc ∧
+      witnessEsc.replacement ≤ witnessEsc.receipts := by
+  have he : IsEscEquilibrium witnessEsc := by
+    refine ⟨⟨by norm_num [witnessEsc], by norm_num [witnessEsc]⟩,
+      by norm_num [witnessEsc], by norm_num [witnessEsc],
+      by norm_num [witnessEsc], ?_, by norm_num [witnessEsc],
+      by norm_num [witnessEsc]⟩
+    norm_num [witnessEsc, institutionalCost]
+  have h := equilibrium_accounting witnessEsc he
+  exact ⟨he, h.1, h.2.1, h.2.2.2.1⟩
+
+/-- **Strict NEGATIVE.** Same bundle as `headline_witness` except
+distribution raised from `5` to `6`, dropping the single named
+hypothesis `he` (`IsEscEquilibrium e`) of
+`equilibrium_accounting`: the bundle is not an equilibrium and the
+funding identity fails. -/
+theorem he_drop_NEGATIVE :
+    ¬ IsEscEquilibrium witnessEscBad ∧
+      ¬ (witnessEscBad.operatingCost + witnessEscBad.replacement
+          + witnessEscBad.distribution
+          + institutionalCost witnessEscBad
+        = witnessEscBad.receipts + witnessEscBad.proceeds) ∧
+      witnessEscBad.distribution = 6 := by
+  refine ⟨fun he => ?_, ?_, rfl⟩
+  · have h := (equilibrium_accounting witnessEscBad he).1
+    norm_num [witnessEscBad, institutionalCost] at h
+  · norm_num [witnessEscBad, institutionalCost]
+
 #print axioms ESCDerivedComputeFinanceEquilibrium.EscFinanceEquilibrium
 #print axioms ESCDerivedComputeFinanceEquilibrium.institutionalCost
 #print axioms ESCDerivedComputeFinanceEquilibrium.costShare
@@ -1052,5 +1144,9 @@ theorem boundaries_wave8 :
 #print axioms ESCDerivedComputeFinanceEquilibrium.acceptance_tests_wave8
 #print axioms ESCDerivedComputeFinanceEquilibrium.worked_example_esc_finance
 #print axioms ESCDerivedComputeFinanceEquilibrium.boundaries_wave8
+#print axioms ESCDerivedComputeFinanceEquilibrium.witnessEsc
+#print axioms ESCDerivedComputeFinanceEquilibrium.witnessEscBad
+#print axioms ESCDerivedComputeFinanceEquilibrium.headline_witness
+#print axioms ESCDerivedComputeFinanceEquilibrium.he_drop_NEGATIVE
 
 end ESCDerivedComputeFinanceEquilibrium
