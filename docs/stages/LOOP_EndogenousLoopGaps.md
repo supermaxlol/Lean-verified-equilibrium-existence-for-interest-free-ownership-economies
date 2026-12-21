@@ -127,16 +127,18 @@ unchanged; only the price leg reads capacity from the law
   `NoShrink`, the dated price clears at every date under the law.
 - `retainedSettlement_of_floor`: settlement from a capital floor, here the
   start capital (`CoverageAtStart`).
-- `loop_closes_with_capacity_growth` (**PROVED under the capacity law**): every
-  hypothesis is a condition on primitives or on the institutional events. No
+- `loop_closes_with_capacity_growth` (**PROVED under the capacity law**): the
+  law itself is a named hypothesis (`hLaw : CapacityLaw P θ capPath`, the dated
+  capacity path is `θ` times each date's capital), and every other hypothesis
+  is a condition on primitives or on the institutional events. No
   outcome-level gap is assumed, and the most patient type may sit strictly
   above the knife edge.
 - `grown_witness`: patience 1/4 and 1/2, `A = 8`, full depreciation, `g = 4`.
   The most patient type has `β g = 2`; capital grows at least by 39/20 every
   date and without bound; the patient share tends to one; the loop closes.
-- `loop_fails_with_frozen_capacity` (NEGATIVE, drops capacity growth): the same
-  economy with capacity frozen at its start level. Settlement still holds, but
-  the price fails and so does the fixed-capacity loop.
+- `loop_fails_with_frozen_capacity` (NEGATIVE, drops `hLaw` and keeps every
+  other hypothesis): the same economy with the dated capacity frozen at its
+  start level. The law fails from date 1, the price fails and so does the loop.
 - `loop_fails_without_coverage` (NEGATIVE, drops coverage): retained rate zero;
   the stock is negative by date 26 and the loop fails.
 

@@ -38070,7 +38070,7 @@
       "stage": "LOOP",
       "title": "ENDOGENOUS_LOOP_GAPS",
       "source": "formal/EndogenousLoopGaps.lean",
-      "source_sha256": "7ad63e3168aa0a44ec58961c908d3dd7829763accfe0a6ec3308e638761feb62",
+      "source_sha256": "407cfeae633b71547964d627218f9c14107e8f3185a89eab12d63c1b7e54aa5e",
       "audit_log": "evidence/axioms/EndogenousLoopGaps.txt",
       "audit_log_sha256": "ca9af3d27d9c31c91404454748420cdcd51a2c06fee3a8d64c1f5d55c4111d3d",
       "audited_declarations": [

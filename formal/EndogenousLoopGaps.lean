@@ -141,9 +141,10 @@ unchanged; only the price leg reads capacity from the law
   depreciation, `g = 4`. The most patient type has `β g = 2` (off the
   knife edge), capital grows at least by `39/20` every date and
   without bound, the patient share tends to one, and the loop closes.
-- `loop_fails_with_frozen_capacity` (NEGATIVE, drops capacity growth):
-  the same economy with capacity frozen at its start level; settlement
-  still holds, the price fails and so does the fixed-capacity loop.
+- `loop_fails_with_frozen_capacity` (NEGATIVE, drops the capacity law
+  `hLaw` and keeps every other hypothesis): the same economy with the
+  dated capacity frozen at its start level; the price fails and so
+  does the loop conclusion.
 - `loop_fails_without_coverage` (NEGATIVE, drops coverage): retained
   rate zero; the stock is negative by date 26 and the loop fails.
 
@@ -1025,14 +1026,27 @@ operator `j`'s compute capacity is `θ j * K`. The 1771 core keeps a
 fixed capacity record; this law replaces it in the price leg only. -/
 def grownCap (θ : J → ℝ) (K : ℝ) : J → ℝ := fun j => θ j * K
 
-/-- The compute market clears at the dated price coordinate, with the
-capacity law at the date's capital. -/
-def DatedPriceClearsGrown (P : CanonicalPrimitives I κ J) (θ : J → ℝ)
+/-- The compute market clears at the dated price coordinate against a
+given capacity `c`. With `c = P.cap` this is `DatedPriceClears`. -/
+def DatedPriceClearsCap (P : CanonicalPrimitives I κ J) (c : J → ℝ)
     (z : JointState I κ J) : Prop :=
   ∃ w r p C cons invG Mh : ℝ, ∃ alloc : J → ℝ,
     EndogenousFactorPriceClearing.FactorPriceClearing
-      P.A P.α P.γ z.K P.Lbar P.q P.a (grownCap θ z.K) w r p C cons invG Mh alloc ∧
+      P.A P.α P.γ z.K P.Lbar P.q P.a c w r p C cons invG Mh alloc ∧
     ∀ k, z.p k = p
+
+/-- The compute market clears at the dated price coordinate, with the
+capacity law at the date's capital. -/
+abbrev DatedPriceClearsGrown (P : CanonicalPrimitives I κ J) (θ : J → ℝ)
+    (z : JointState I κ J) : Prop :=
+  DatedPriceClearsCap P (grownCap θ z.K) z
+
+/-- **The capacity law as a hypothesis.** The dated capacity path
+`capPath` follows the law: at every date it is `θ` times that date's
+capital on the 1771 path. -/
+def CapacityLaw (P : CanonicalPrimitives I κ J) (θ : J → ℝ) (capPath : ℕ → J → ℝ) :
+    Prop :=
+  ∀ t, capPath t = grownCap θ (econPath P t).K
 
 /-- No type shrinks: `β g ≥ 1` for every type. -/
 def NoShrink (P : CanonicalPrimitives I κ J) : Prop :=
@@ -1205,10 +1219,10 @@ theorem retainedSettlement_of_floor (P : CanonicalPrimitives I κ J) (hP : Regul
   unfold draw at hflow
   linarith
 
-/-- **The loop conclusion with grown capacity.** As
+/-- **The loop conclusion with a dated capacity path.** As
 `LoopConclusionActive`, with the dated price clearing the compute
-market under the capacity law. -/
-def LoopConclusionGrown (P : CanonicalPrimitives I κ J) (θ : J → ℝ) (R0 B : ℝ)
+market against `capPath t` at date `t`. -/
+def LoopConclusionGrown (P : CanonicalPrimitives I κ J) (capPath : ℕ → J → ℝ) (R0 B : ℝ)
     (x0 : InstitutionalState) (d : ℕ → Disturbance) : Prop :=
   ∃ path : ℕ → LoopState I κ J,
     JointEquilibrium P (fun t => (path t).econ) ∧
@@ -1217,7 +1231,7 @@ def LoopConclusionGrown (P : CanonicalPrimitives I κ J) (θ : J → ℝ) (R0 B 
     (∀ t, InstitutionalViability (path t).inst ∧
       (path t).inst ∈ OWRV.RecursiveViability.Kern institutionalSys) ∧
     OwnershipLaw P path ∧
-    (∀ t, DatedPriceClearsGrown P θ (path t).econ) ∧
+    (∀ t, DatedPriceClearsCap P (capPath t) (path t).econ) ∧
     (∀ t, settledSaving (path t).econ ≤ investment P (path t).econ) ∧
     (∀ t, 0 ≤ activeStock P R0 B (fun s => (path s).econ) (pathFunding path) t) ∧
     (∀ t, activeStock P R0 B (fun s => (path s).econ) (pathFunding path) t ≤ B) ∧
@@ -1232,8 +1246,8 @@ def LoopConclusionGrown (P : CanonicalPrimitives I κ J) (θ : J → ℝ) (R0 B 
 
 /-- The settlement gap can be read back from the grown conclusion. -/
 theorem activeSettlement_of_grown_conclusion {P : CanonicalPrimitives I κ J} (hP : Regular P)
-    {θ : J → ℝ} {R0 B : ℝ} {x0 : InstitutionalState} {d : ℕ → Disturbance}
-    (h : LoopConclusionGrown P θ R0 B x0 d) : ActiveSettlement P R0 B x0 d := by
+    {capPath : ℕ → J → ℝ} {R0 B : ℝ} {x0 : InstitutionalState} {d : ℕ → Disturbance}
+    (h : LoopConclusionGrown P capPath R0 B x0 d) : ActiveSettlement P R0 B x0 d := by
   obtain ⟨path, hEq, h0, hl, -, -, -, hsav, hstock, -⟩ := h
   refine ⟨fun t => ?_, fun t => ?_⟩
   · obtain ⟨h1, h2⟩ := saving_investment_unique P hP hEq t
@@ -1244,8 +1258,9 @@ theorem activeSettlement_of_grown_conclusion {P : CanonicalPrimitives I κ J} (h
 
 /-- **The loop closes off the knife edge with growing capacity
 (PROVED under the capacity law).** From the Stage 1771 primitives, the
-capacity law `grownCap θ`, a viable institutional start and any named
-disturbances, under conditions on primitives and events only
+capacity law as a named hypothesis (`hLaw`: the dated capacity path is
+`grownCap θ` at each date's capital), a viable institutional start and
+any named disturbances, under conditions on primitives and events only
 (`CapacityGrowth`, `NoShrink`, `SavingWithinInvestment`,
 `CoverageAtStart`, `FundingBound`) and `0 ≤ R0 ≤ B`, the whole loop
 closes: every link, institutions in K_I and the OWRV kernel, the
@@ -1255,18 +1270,19 @@ saving within investment, the active stock nonnegative and at most
 financing. No outcome-level gap is assumed. Not claimed: household
 optimality (1108), kappa level (1793), joint fixed point (Gate D). -/
 theorem loop_closes_with_capacity_growth (P : CanonicalPrimitives I κ J) (hP : Regular P)
-    {θ : J → ℝ} (hC : CapacityGrowth P θ) (hN : NoShrink P) (hD : SavingWithinInvestment P)
+    {θ : J → ℝ} {capPath : ℕ → J → ℝ} (hLaw : CapacityLaw P θ capPath)
+    (hC : CapacityGrowth P θ) (hN : NoShrink P) (hD : SavingWithinInvestment P)
     {F : ℝ} (hcov : CoverageAtStart P F) {x0 : InstitutionalState}
     (hx0 : InstitutionalViability x0) {d : ℕ → Disturbance} (hF : FundingBound x0 d F)
     {R0 B : ℝ} (hR0 : 0 ≤ R0) (hR0B : R0 ≤ B) :
-    LoopConclusionGrown P θ R0 B x0 d := by
+    LoopConclusionGrown P capPath R0 B x0 d := by
   have hSettle : ActiveSettlement P R0 B x0 d :=
     activeSettlement_of_flow hR0 hR0B
       (retainedSettlement_of_floor P hP hP.K0_pos (K0_le_K P hP hN) hD hcov hF)
   have hEq := econPath_equilibrium P hP
   have hlegs : ∀ t, StateLegs P (econPath P t) := hEq.1
   refine ⟨loopPath P x0 d, hEq, rfl, fun t => ?_, fun t => ?_, ownership_law_econ P hP,
-    fun t => grownPrice_clears P hP hC hN t, hSettle.1, hSettle.2,
+    fun t => by rw [hLaw t]; exact grownPrice_clears P hP hC hN t, hSettle.1, hSettle.2,
     activeStock_le_buffer P hR0B _ _, payout_nonneg P R0 B _ _, fun t => ?_, fun t i => ?_⟩
   · obtain ⟨hK, hx, hxsum, hbal, -, -, hm, -, -, -, -, -, hesc, -, -⟩ := hlegs t
     refine ⟨hm, income_exhausts_of_legs P hP.Lbar_pos (hlegs t),
@@ -1320,6 +1336,14 @@ noncomputable def growParR (r : ℝ) : CanonicalPrimitives (Fin 2) (Fin 1) (Fin 
 
 /-- Capacity per unit of capital in the growing witness. -/
 noncomputable def growTheta : Fin 1 → ℝ := fun _ => 1 / 10000
+
+/-- The dated capacity path that follows the law on the growing
+economy. -/
+noncomputable def growCapPath (r : ℝ) : ℕ → Fin 1 → ℝ :=
+  fun t => grownCap growTheta (econPath (growParR r) t).K
+
+/-- Capacity frozen at its start level `θ K0 = 1` at every date. -/
+noncomputable def frozenCap : ℕ → Fin 1 → ℝ := fun _ _ => 1
 
 theorem growPar_regular (r : ℝ) : Regular (growParR r) where
   β_pos := fun i => by fin_cases i <;> norm_num [growParR]
@@ -1422,8 +1446,9 @@ theorem grown_witness :
       CapacityGrowth (growParR (1 / 2)) growTheta ∧ NoShrink (growParR (1 / 2)) ∧
       SavingWithinInvestment (growParR (1 / 2)) ∧ CoverageAtStart (growParR (1 / 2)) 400 ∧
       FundingBound canonicalInstitutionalState cutEveryDate 400 ∧
-      LoopConclusionGrown (growParR (1 / 2)) growTheta 0 0 canonicalInstitutionalState
-        cutEveryDate ∧
+      CapacityLaw (growParR (1 / 2)) growTheta (growCapPath (1 / 2)) ∧
+      LoopConclusionGrown (growParR (1 / 2)) (growCapPath (1 / 2)) 0 0
+        canonicalInstitutionalState cutEveryDate ∧
       (growParR (1 / 2)).β 1 * growth (growParR (1 / 2)) = 2 ∧
       (∀ t, 39 / 20 * (econPath (growParR (1 / 2)) t).K
         ≤ (econPath (growParR (1 / 2)) (t + 1)).K) ∧
@@ -1448,37 +1473,35 @@ theorem grown_witness :
       nlinarith
   have hlim : Tendsto (fun t : ℕ => (39 / 20 : ℝ) ^ t * 10000) atTop atTop :=
     (tendsto_pow_atTop_atTop_of_one_lt (by norm_num)).atTop_mul_const (by norm_num)
-  refine ⟨hP, canonical_institutional_viability, hC, hN, hD, hcov, hF,
-    loop_closes_with_capacity_growth _ hP hC hN hD hcov canonical_institutional_viability hF
-      le_rfl le_rfl, by norm_num [growth, growParR], hstep, tendsto_atTop_mono hpow hlim, ?_⟩
+  refine ⟨hP, canonical_institutional_viability, hC, hN, hD, hcov, hF, fun t => rfl,
+    loop_closes_with_capacity_growth _ hP (fun t => rfl) hC hN hD hcov
+      canonical_institutional_viability hF le_rfl le_rfl, by norm_num [growth, growParR], hstep, tendsto_atTop_mono hpow hlim, ?_⟩
   exact ((ownership_law_econ _ hP).2 1 (fun j hj => by
     fin_cases j
     · norm_num [growParR]
     · exact absurd rfl hj)).1
 
-/-- **NEGATIVE: drop capacity growth.** The same growing economy with
-its capacity frozen at the start level (`θ K0 = 1`, the fixed capacity
-record of `growParR`). Every other condition holds, including the
-settlement gap, but the most patient type has `β g = 2 > 1`, so demand
-outgrows the fixed capacity: the dated price fails and so does the
-fixed-capacity loop conclusion. -/
+/-- **NEGATIVE: drop the capacity law.** The same growing economy,
+with every other hypothesis of `loop_closes_with_capacity_growth`
+kept (`CapacityGrowth` for `growTheta`, `NoShrink`, saving within
+investment, coverage at start, the funding bound, the viable start,
+`0 ≤ R0 ≤ B`), but the dated capacity path frozen at its start level
+`θ K0 = 1` instead of following the law. The law fails from date 1,
+the most patient type has `β g = 2 > 1`, demand outgrows the frozen
+capacity, and the loop conclusion fails. -/
 theorem loop_fails_with_frozen_capacity :
     Regular (growParR (1 / 2)) ∧
       InstitutionalViability canonicalInstitutionalState ∧
-      (∀ j, (growParR (1 / 2)).cap j = grownCap growTheta (growParR (1 / 2)).K0 j) ∧
+      CapacityGrowth (growParR (1 / 2)) growTheta ∧
       NoShrink (growParR (1 / 2)) ∧ SavingWithinInvestment (growParR (1 / 2)) ∧
       CoverageAtStart (growParR (1 / 2)) 400 ∧
       FundingBound canonicalInstitutionalState cutEveryDate 400 ∧
-      ActiveSettlement (growParR (1 / 2)) 0 0 canonicalInstitutionalState cutEveryDate ∧
-      ¬ DatedPriceSlack (growParR (1 / 2)) ∧
-      ¬ LoopConclusionActive (growParR (1 / 2)) 0 0 canonicalInstitutionalState
+      frozenCap 0 = grownCap growTheta (growParR (1 / 2)).K0 ∧
+      ¬ CapacityLaw (growParR (1 / 2)) growTheta frozenCap ∧
+      ¬ LoopConclusionGrown (growParR (1 / 2)) frozenCap 0 0 canonicalInstitutionalState
         cutEveryDate := by
   have hP := growPar_regular (1 / 2)
-  obtain ⟨-, hN, hD, hcov, hF⟩ := grow_conditions
-  have hS : ActiveSettlement (growParR (1 / 2)) 0 0 canonicalInstitutionalState
-      cutEveryDate :=
-    activeSettlement_of_flow le_rfl le_rfl
-      (retainedSettlement_of_floor _ hP hP.K0_pos (K0_le_K _ hP hN) hD hcov hF)
+  obtain ⟨hC, hN, hD, hcov, hF⟩ := grow_conditions
   have hmax : ∀ j, j ≠ (1 : Fin 2) → (growParR (1 / 2)).β j < (growParR (1 / 2)).β 1 := by
     intro j hj
     fin_cases j
@@ -1488,9 +1511,28 @@ theorem loop_fails_with_frozen_capacity :
     intro h
     have := (capacity_of_priceSlack _ hP hmax h).1 1
     norm_num [growth, growParR] at this
-  exact ⟨hP, canonical_institutional_viability,
-    fun j => by norm_num [grownCap, growTheta, growParR], hN, hD, hcov, hF, hS, hnot,
-    fun h => hnot (priceSlack_of_active_conclusion hP h)⟩
+  refine ⟨hP, canonical_institutional_viability, hC, hN, hD, hcov, hF, ?_, fun hlaw => ?_,
+    fun hc => ?_⟩
+  · funext j
+    norm_num [frozenCap, grownCap, growTheta, growParR]
+  · have h := congrFun (hlaw 1) 0
+    have hK1 : (econPath (growParR (1 / 2)) 1).K
+        = (1 + (econPath (growParR (1 / 2)) 0).x 1) * (econPath (growParR (1 / 2)) 0).K :=
+      grow_step (1 / 2) 0
+    have hx : (econPath (growParR (1 / 2)) 0).x 1 = 19 / 20 := by
+      norm_num [econPath, stateOf, pairPath, growParR]
+    have hK0 : (econPath (growParR (1 / 2)) 0).K = 10000 := rfl
+    rw [hx, hK0] at hK1
+    simp only [frozenCap, grownCap, growTheta] at h
+    rw [hK1] at h
+    norm_num at h
+  · obtain ⟨path, hEq, -, -, -, -, hprice, -⟩ := hc
+    refine hnot (fun t => ?_)
+    have hcl : DatedPriceClears (growParR (1 / 2)) (path t).econ := hprice t
+    have h := (datedPrice_clears_iff _ hP (hEq.1 t)).mp hcl
+    have hK : (path t).econ.K = (econPath (growParR (1 / 2)) t).K :=
+      (loop_econ_unique _ hP hEq t).1
+    rwa [hK] at h
 
 /-- **NEGATIVE: drop coverage.** The growing economy with retained rate
 zero, start stock and buffer `10000`. Capacity growth, `NoShrink`,
@@ -1507,8 +1549,9 @@ theorem loop_fails_without_coverage :
       ¬ CoverageAtStart (growParR 0) 400 ∧
       activeStock (growParR 0) 10000 10000 (econPath (growParR 0))
         (fundingPath canonicalInstitutionalState cutEveryDate) 26 < 0 ∧
-      ¬ LoopConclusionGrown (growParR 0) growTheta 10000 10000 canonicalInstitutionalState
-        cutEveryDate := by
+      CapacityLaw (growParR 0) growTheta (growCapPath 0) ∧
+      ¬ LoopConclusionGrown (growParR 0) (growCapPath 0) 10000 10000
+        canonicalInstitutionalState cutEveryDate := by
   have hP := growPar_regular 0
   have hC : CapacityGrowth (growParR 0) growTheta :=
     ⟨fun _ => by norm_num [growTheta], by norm_num [growTheta], by norm_num [growParR], by
@@ -1539,7 +1582,7 @@ theorem loop_fails_without_coverage :
     norm_num at this
     linarith
   refine ⟨hP, canonical_institutional_viability, hC, hN, hD,
-    fun t => (fundingPath_cut t).le, fun h => ?_, h26, fun h => ?_⟩
+    fun t => (fundingPath_cut t).le, fun h => ?_, h26, fun t => rfl, fun h => ?_⟩
   · have := h 1
     norm_num [CoverageAtStart, typeDraw, focKappa, growParR] at this
   · have := (activeSettlement_of_grown_conclusion hP h).2 26
