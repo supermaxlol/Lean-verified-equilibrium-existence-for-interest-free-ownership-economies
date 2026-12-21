@@ -1,6 +1,6 @@
 # Stage 601 — StorageSetup
 
-Status: PROVED
+Status: PARTIAL (aligned to the Lean file header; this note previously said PROVED)
 
 File: [`formal/StorageSetup.lean`](../../formal/StorageSetup.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 6 clean audits, no sorryAx; 4 linter warnings, not errors).
 

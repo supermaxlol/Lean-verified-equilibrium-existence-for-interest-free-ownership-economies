@@ -1,6 +1,6 @@
 # Stage 599 — CRRASplit
 
-Status: PROVED
+Status: PARTIAL (aligned to the Lean file header; this note previously said PROVED)
 
 File: [`formal/CRRASplit.lean`](../../formal/CRRASplit.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx).
 

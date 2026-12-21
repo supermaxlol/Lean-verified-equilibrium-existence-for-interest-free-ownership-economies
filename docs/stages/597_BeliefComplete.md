@@ -1,6 +1,6 @@
 # Stage 597 — BeliefComplete
 
-Status: PROVED
+Status: PARTIAL (aligned to the Lean file header; this note previously said PROVED)
 
 File: [`formal/BeliefComplete.lean`](../../formal/BeliefComplete.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 8 clean audits, no sorryAx; 4 linter warnings, not errors).
 

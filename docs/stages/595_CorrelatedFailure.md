@@ -1,6 +1,6 @@
 # Stage 595 — CorrelatedFailure
 
-Status: PROVED
+Status: PARTIAL (aligned to the Lean file header; this note previously said PROVED)
 
 File: [`formal/CorrelatedFailure.lean`](../../formal/CorrelatedFailure.lean). Status: previously **compiled** (full compile against the repository imports: 0 errors, no sorryAx; 1 linter warning, not errors); with the witness and NEGATIVE below there are now 7 `#print axioms` audits, pending a compile verdict for the two new declarations in this round.
 

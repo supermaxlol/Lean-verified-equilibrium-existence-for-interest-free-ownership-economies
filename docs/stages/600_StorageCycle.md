@@ -1,6 +1,6 @@
 # Stage 600 — StorageCycle
 
-Status: PROVED
+Status: PARTIAL (aligned to the Lean file header; this note previously said PROVED)
 
 File: [`formal/StorageCycle.lean`](../../formal/StorageCycle.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 7 clean audits, no sorryAx; 1 linter warning, not errors).
 
