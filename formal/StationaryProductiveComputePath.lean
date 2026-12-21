@@ -422,6 +422,30 @@ theorem wage_share_boundary (A α γ K C : ℝ) (hK : 0 < K) (hC : 0 < C)
     exact mul_nonpos_of_nonpos_of_nonneg (by linarith) hY.le
   simpa using hle
 
+/-- **Witness for `stationary_exists_pos`.** The headline applied by
+name at `A = 4`, `α = 1 / 2`, `β = 2 / 3`, `γ = 1 / 4`, `uc = 1`. -/
+theorem stationary_exists_pos_witness :
+    ∃ K C Ystar : ℝ, 0 < K ∧ 0 < C ∧ (1 : ℝ) * C = (1 / 4) * Ystar ∧
+      K = (1 / 2) * (2 / 3) * (1 - 1 / 4) * Ystar ∧
+      Ystar = Y 4 (1 / 2) (1 / 4) K 1 C ∧
+      C = FirmOptimalComputeDemand.Cstar 4 (1 / 2) (1 / 4) K 1 1 :=
+  stationary_exists_pos 4 (1 / 2) (2 / 3) (1 / 4) 1
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num)
+
+/-- **NEGATIVE for `stationary_exists_pos`, dropping `hγ : 0 < γ`.**
+At `γ = 0` (all other headline hypotheses retained at the witness
+parameters) the compute-bill equation forces `C = 0`, so no positive
+stationary triple exists. -/
+theorem stationary_exists_pos_negative_gamma_zero :
+    ¬ ∃ K C Ystar : ℝ, 0 < K ∧ 0 < C ∧ (1 : ℝ) * C = (0 : ℝ) * Ystar ∧
+      K = (1 / 2) * (2 / 3) * (1 - 0) * Ystar ∧
+      Ystar = Y 4 (1 / 2) 0 K 1 C ∧
+      C = FirmOptimalComputeDemand.Cstar 4 (1 / 2) 0 K 1 1 := by
+  rintro ⟨_, C, _, _, hC, hbill, -⟩
+  have hC0 : C = 0 := by simpa using hbill
+  linarith
+
 end StationaryProductiveComputePath
 
 #print axioms StationaryProductiveComputePath.Cs_pow
@@ -435,3 +459,5 @@ end StationaryProductiveComputePath
 #print axioms StationaryProductiveComputePath.zero_gamma_recovers
 #print axioms StationaryProductiveComputePath.stationary_not_free
 #print axioms StationaryProductiveComputePath.wage_share_boundary
+#print axioms StationaryProductiveComputePath.stationary_exists_pos_witness
+#print axioms StationaryProductiveComputePath.stationary_exists_pos_negative_gamma_zero

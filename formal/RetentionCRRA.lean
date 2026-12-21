@@ -53,7 +53,7 @@ maximised on `[0, 1]` only at `t = 1`, the ideal rate is `tk () = 1`. -/
 theorem crra_voted_undefeated_witness :
     ∃ tk : Unit → ℝ, tk () = 1 ∧
       ∀ x : ℝ, x ∈ Icc (0 : ℝ) 1 →
-        ∑ _k : Unit, (1 : ℝ) ≤ 2 * ∑ k ∈ Finset.univ.filter
+        ∑ _k : Unit, (1 : ℝ) ≤ 2 * ∑ _k ∈ Finset.univ.filter
           (fun k : Unit => VC ((fun _ : Unit => (0 : ℝ)) k)
               ((fun (_ : Unit) (_ : Unit) => (1 : ℝ)) k)
               ((fun (_ : Unit) (_ : Unit) => (1 : ℝ)) k)
@@ -117,7 +117,7 @@ theorem crra_voted_undefeated_without_weight_NEGATIVE :
               ((fun (_ : Unit) (_ : Unit) => (1 : ℝ)) k)
               ((fun (_ : Unit) (_ : Unit) => (2 : ℝ)) k) (tk k)) ∧
       ∀ x : ℝ, x ∈ Icc (0 : ℝ) 1 →
-        ∑ _k : Unit, (-1 : ℝ) ≤ 2 * ∑ k ∈ Finset.univ.filter
+        ∑ _k : Unit, (-1 : ℝ) ≤ 2 * ∑ _k ∈ Finset.univ.filter
           (fun k : Unit => VC ((fun _ : Unit => (0 : ℝ)) k)
               ((fun (_ : Unit) (_ : Unit) => (1 : ℝ)) k)
               ((fun (_ : Unit) (_ : Unit) => (1 : ℝ)) k)

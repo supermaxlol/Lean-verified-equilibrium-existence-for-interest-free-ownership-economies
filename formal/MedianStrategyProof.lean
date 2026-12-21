@@ -129,6 +129,9 @@ theorem rmed_strategyproof_witness :
         rw [abs_of_nonpos ha]
         exact le_trans (neg_le_neg hba) (neg_le_abs b))
   have hr : (1 : ℝ) ∈ Icc (0 : ℝ) 1 := ⟨zero_le_one, le_rfl⟩
+  show -|rmed (![(1 : ℝ), 1] : Fin 2 → ℝ)
+          (Function.update (![(0 : ℝ), 1] : Fin 2 → ℝ) 0 1)| ≤
+      -|rmed (![(1 : ℝ), 1] : Fin 2 → ℝ) (![(0 : ℝ), 1] : Fin 2 → ℝ)|
   exact rmed_strategyproof (ι := Fin 2) (w := (![(1 : ℝ), 1] : Fin 2 → ℝ))
     (t := (![(0 : ℝ), 1] : Fin 2 → ℝ)) (U := fun a : ℝ => -|a|) (r := (1 : ℝ))
     hw ht (0 : Fin 2) hsp hr
@@ -178,7 +181,7 @@ theorem rmed_strategyproof_without_single_peaked_NEGATIVE :
       Finset.single_le_sum
         (s := Finset.univ.filter
           (fun k : Fin 2 => (![(0 : ℝ), 1] : Fin 2 → ℝ) k ≤ 0))
-        (f := (![(1 : ℝ), 1] : Fin 2 → ℝ)) (i := (0 : Fin 2))
+        (f := (![(1 : ℝ), 1] : Fin 2 → ℝ)) (a := (0 : Fin 2))
         (fun k _ => hw k)
         (Finset.mem_filter.2 ⟨Finset.mem_univ (0 : Fin 2), by simp⟩)
     unfold Low

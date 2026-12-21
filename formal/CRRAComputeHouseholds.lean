@@ -436,6 +436,35 @@ theorem log_not_generic {σ θ e : ℝ} (hσ : 0 < σ) (hσ1 : σ ≠ 1)
     exact ⟨2, by norm_num, h2, hdem_ne 2 (by norm_num) h2⟩
   · exact ⟨1, one_pos, h1, hdem_ne 1 one_pos h1⟩
 
+/-- **Witness for `crra_demand`.** The headline applied by name at
+`σ = 2`, `θ = 1 / 2`, `p = 1`, `e = 1`. -/
+theorem crra_demand_witness :
+    goodsDemand 2 (1 / 2) 1 1 + 1 * computeDemand 2 (1 / 2) 1 1 = 1 ∧
+      0 < goodsDemand 2 (1 / 2) 1 1 ∧ 0 < computeDemand 2 (1 / 2) 1 1 ∧
+      1 * computeDemand 2 (1 / 2) 1 1 = share 2 (1 / 2) 1 * 1 ∧
+      ∀ g' c', 0 < g' → 0 < c' → g' + 1 * c' = 1 →
+        utility 2 (1 / 2) g' c' ≤
+          utility 2 (1 / 2) (goodsDemand 2 (1 / 2) 1 1)
+            (computeDemand 2 (1 / 2) 1 1) :=
+  crra_demand (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)
+
+/-- **NEGATIVE for `crra_demand`, dropping `hθ1 : θ < 1`.** At `θ = 1`
+(all other headline hypotheses retained at the witness parameters)
+the compute share is the whole expenditure and goods demand is zero,
+so the headline's strict positivity of goods demand fails. -/
+theorem crra_demand_negative_theta_one :
+    ¬ (goodsDemand 2 1 1 1 + 1 * computeDemand 2 1 1 1 = 1 ∧
+      0 < goodsDemand 2 1 1 1 ∧ 0 < computeDemand 2 1 1 1 ∧
+      1 * computeDemand 2 1 1 1 = share 2 1 1 * 1 ∧
+      ∀ g' c', 0 < g' → 0 < c' → g' + 1 * c' = 1 →
+        utility 2 1 g' c' ≤
+          utility 2 1 (goodsDemand 2 1 1 1) (computeDemand 2 1 1 1)) := by
+  rintro ⟨-, hg, -⟩
+  have hg0 : goodsDemand 2 1 1 1 = 0 := by
+    simp [goodsDemand, share, denom]
+  linarith
+
 end CRRAComputeHouseholds
 
 end
@@ -447,3 +476,5 @@ end
 #print axioms CRRAComputeHouseholds.compute_share_price_response
 #print axioms CRRAComputeHouseholds.precautionary_bridge
 #print axioms CRRAComputeHouseholds.log_not_generic
+#print axioms CRRAComputeHouseholds.crra_demand_witness
+#print axioms CRRAComputeHouseholds.crra_demand_negative_theta_one

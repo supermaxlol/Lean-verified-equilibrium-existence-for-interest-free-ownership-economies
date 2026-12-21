@@ -88,6 +88,14 @@ hypotheses; binding them is deferred, not claimed.
   dropping `α + γ < 1` kills the positive-wage leg at the
   closed-form stocks. Every other parameter hypothesis stays.
 
+* `stationary_exists_witness`: the headline applied by name at explicit
+  parameters, with distribution, hours, labour-aggregate, input-price
+  and claim-price consistency as named supplied hypotheses; this
+  conditional application does not close joint inhabitation, which
+  remains OPEN. `stationary_exists_NEGATIVE_dropping_hprice`
+  (NEGATIVE): claim receipts `p = 0`, dropping only `hprice`; the
+  portfolio and Euler legs contradict each other.
+
 **Status: PARTIAL.** Cobb-Douglas, deterministic, conditional parameter
 region, unit-labour normalisation, distribution/hours/price consistency
 supplied, Stages 1180/1183 legs deferred as hypotheses. General
@@ -530,6 +538,103 @@ theorem shares_above_one_no_positive_wage_NEGATIVE
     hα hβ hβ1 hδ hδ1 hA hK hC).1 hαγ
   exact ⟨hw, not_lt_of_ge hw⟩
 
+
+/-- **Conditional witness for `stationary_exists`.** Explicit
+parameters `A = uc = ph = 1`, `α = γ = 1 / 4`, `β = δ = δc = lam =
+1 / 2`, `p = 3 / 2`, `σ = 2`, `θ = 1 / 2`, one household type with
+mass `2`, hours `1 / 2`, patience `1 / 2` and full ownership share:
+the parameter-region hypotheses, including
+`δ * kappa α β δ < 1 - γ`, are discharged by computation. The
+distribution, hours, labour-aggregate, input-price and claim-price
+consistency legs stay named supplied hypotheses (`hqa`, `hℓ`, `hlab`,
+`hx`, `hagg`, `hprice`): this conditional application does not derive
+them and does not close joint inhabitation, which remains OPEN. The
+headline is applied by name at these explicit parameters. -/
+theorem stationary_exists_witness
+    (hqa : unitCost (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) = 1)
+    (hℓ : ∀ i, (fun _ : Fin 1 => (1 / 2 : ℝ)) i = LabourAllTypes.lopt
+      (wageC 1 (1 / 4) (1 / 4) (Kstar 1 (1 / 4) (1 / 4) 1 (1 / 2) (1 / 2)) 1
+        (Cstar 1 (1 / 4) (1 / 4) 1 (1 / 2) (1 / 2))) ((fun _ : Fin 1 => (0 : ℝ)) i) ((fun _ : Fin 1 => (1 : ℝ)) i))
+    (hlab : ∑ i, (fun _ : Fin 1 => (2 : ℝ)) i * (fun _ : Fin 1 => (1 / 2 : ℝ)) i = 1)
+    (hx : VotedOwnership.Simplex (fun _ : Fin 1 => (1 : ℝ)))
+    (hagg : UnequalPatienceComputeGE.aggPatience (fun _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) = 1 / 2)
+    (hprice : HouseholdPortfolioComputeEquilibrium.computeReturn
+      (1 / 2) (3 / 2) 1 = 1 / (1 / 2)) :
+    (∃ eq : Wave4Eq 1 (1 / 4) (1 / 4) 1 (1 / 2) (1 / 2) (1 / 2) (1 / 2) 1 (3 / 2) 2 (1 / 2) (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)),
+      eq.K = Kstar 1 (1 / 4) (1 / 4) 1 (1 / 2) (1 / 2) ∧
+      eq.C = Cstar 1 (1 / 4) (1 / 4) 1 (1 / 2) (1 / 2) ∧
+      eq.Kc = Kcstar 1 (1 / 4) (1 / 4) 1 (1 / 2) (1 / 2) (1 / 2) 1 (1 / 2) ∧
+      ∃ x0 : ℝ, 0 < x0 ∧ x0 < eq.savings + eq.retained ∧
+        ∀ y, 0 ≤ y → y ≤ eq.savings + eq.retained →
+          HouseholdPortfolioComputeEquilibrium.portfolioValue
+              (PartialDepreciationHouseholdSaving.grossReturn 1 (1 / 4)
+                (1 / 4) (1 / 2) eq.K 1 eq.C)
+              (HouseholdPortfolioComputeEquilibrium.computeReturn (1 / 2) (3 / 2) 1)
+              (eq.savings + eq.retained) y
+            ≤ HouseholdPortfolioComputeEquilibrium.portfolioValue
+              (PartialDepreciationHouseholdSaving.grossReturn 1 (1 / 4)
+                (1 / 4) (1 / 2) eq.K 1 eq.C)
+              (HouseholdPortfolioComputeEquilibrium.computeReturn (1 / 2) (3 / 2) 1)
+              (eq.savings + eq.retained) x0) := by
+  exact stationary_exists (I := Fin 1) (κ := Fin 1) 1 (1 / 4) (1 / 4) 1
+    (1 / 2) (1 / 2) (1 / 2) (1 / 2) 1 (3 / 2) 2 (1 / 2) (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 / 2 : ℝ))
+    (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) hqa
+    (by unfold kappa LabourConverge.sstar; norm_num)
+    (fun _i => by norm_num) (fun _i => by norm_num)
+    (fun _i => le_refl 0) hℓ hlab hx hagg hprice (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num)
+
+/-- **NEGATIVE: `stationary_exists` needs `hprice`.** The same explicit
+parameters and the same named supplied consistency hypotheses as
+`stationary_exists_witness`, with claim receipts `p` lowered to `0`:
+only the named hypothesis `hprice` fails, since the compute return is
+then `1 / 2`, not `1 / β = 2`. The headline conclusion then fails: any
+`Wave4Eq` at these parameters would need its portfolio leg to equate
+the goods gross return with `1 / 2` while its Euler leg forces that
+return to be `2`. Joint inhabitation remains OPEN; nothing here
+derives the supplied consistency legs. -/
+theorem stationary_exists_NEGATIVE_dropping_hprice
+    (_hqa : unitCost (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) = 1)
+    (_hℓ : ∀ i, (fun _ : Fin 1 => (1 / 2 : ℝ)) i = LabourAllTypes.lopt
+      (wageC 1 (1 / 4) (1 / 4) (Kstar 1 (1 / 4) (1 / 4) 1 (1 / 2) (1 / 2)) 1
+        (Cstar 1 (1 / 4) (1 / 4) 1 (1 / 2) (1 / 2))) ((fun _ : Fin 1 => (0 : ℝ)) i) ((fun _ : Fin 1 => (1 : ℝ)) i))
+    (_hlab : ∑ i, (fun _ : Fin 1 => (2 : ℝ)) i * (fun _ : Fin 1 => (1 / 2 : ℝ)) i = 1)
+    (_hx : VotedOwnership.Simplex (fun _ : Fin 1 => (1 : ℝ)))
+    (_hagg : UnequalPatienceComputeGE.aggPatience (fun _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) = 1 / 2) :
+    ¬ HouseholdPortfolioComputeEquilibrium.computeReturn (1 / 2) 0 1
+        = 1 / (1 / 2) ∧
+      ¬ (∃ eq : Wave4Eq 1 (1 / 4) (1 / 4) 1 (1 / 2) (1 / 2) (1 / 2) (1 / 2) 1 0 2 (1 / 2) (fun _ : Fin 1 => (2 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 / 2 : ℝ)) (fun _ : Fin 1 => (0 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)),
+      eq.K = Kstar 1 (1 / 4) (1 / 4) 1 (1 / 2) (1 / 2) ∧
+      eq.C = Cstar 1 (1 / 4) (1 / 4) 1 (1 / 2) (1 / 2) ∧
+      eq.Kc = Kcstar 1 (1 / 4) (1 / 4) 1 (1 / 2) (1 / 2) (1 / 2) 1 (1 / 2) ∧
+      ∃ x0 : ℝ, 0 < x0 ∧ x0 < eq.savings + eq.retained ∧
+        ∀ y, 0 ≤ y → y ≤ eq.savings + eq.retained →
+          HouseholdPortfolioComputeEquilibrium.portfolioValue
+              (PartialDepreciationHouseholdSaving.grossReturn 1 (1 / 4)
+                (1 / 4) (1 / 2) eq.K 1 eq.C)
+              (HouseholdPortfolioComputeEquilibrium.computeReturn (1 / 2) 0 1)
+              (eq.savings + eq.retained) y
+            ≤ HouseholdPortfolioComputeEquilibrium.portfolioValue
+              (PartialDepreciationHouseholdSaving.grossReturn 1 (1 / 4)
+                (1 / 4) (1 / 2) eq.K 1 eq.C)
+              (HouseholdPortfolioComputeEquilibrium.computeReturn (1 / 2) 0 1)
+              (eq.savings + eq.retained) x0) := by
+  refine ⟨by
+      unfold HouseholdPortfolioComputeEquilibrium.computeReturn
+      norm_num, fun h => ?_⟩
+  obtain ⟨eq, -, -, -, -⟩ := h
+  have hport := eq.portfolio
+  have heuler := eq.euler
+  have hc : HouseholdPortfolioComputeEquilibrium.computeReturn (1 / 2) 0 1
+      = 1 / 2 := by
+    unfold HouseholdPortfolioComputeEquilibrium.computeReturn
+    norm_num
+  rw [hc] at hport
+  linarith [hport, heuler]
+
 end StationaryPartialDepreciationComputeGE
 
 #print axioms StationaryPartialDepreciationComputeGE.stationary_aggregates
@@ -541,3 +646,5 @@ end StationaryPartialDepreciationComputeGE
 #print axioms StationaryPartialDepreciationComputeGE.parameter_region_boundary
 #print axioms StationaryPartialDepreciationComputeGE.stationary_not_free_wave4
 #print axioms StationaryPartialDepreciationComputeGE.shares_above_one_no_positive_wage_NEGATIVE
+#print axioms StationaryPartialDepreciationComputeGE.stationary_exists_witness
+#print axioms StationaryPartialDepreciationComputeGE.stationary_exists_NEGATIVE_dropping_hprice

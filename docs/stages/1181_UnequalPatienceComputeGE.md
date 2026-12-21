@@ -58,6 +58,13 @@ share-weighted vote along the path, and the aggregate saving weight.
   concentration; equal grant: every type is held above the issuance
   floor at every date after the first and nobody is driven to zero.
 
+- `patient_concentration_witness`: headline applied by name at two
+  types, patience `1 / 2` (`true`) and `1 / 4` (`false`), initial
+  shares `1 / 2` each, issuance rate `0`.
+- `patient_concentration_NEGATIVE_dropping_hmax` (NEGATIVE): patience
+  swapped; every other headline hypothesis is retained and only
+  `hmax` fails for `true`, whose share tends to zero, not one.
+
 ## Corrections to the design
 
 - Design theorem 2 ("monotone and tends to its issuance-floor-adjusted
@@ -100,3 +107,5 @@ section-implicit (`interior_stationary_iff`, `unequal_patience_excluded`,
 `equal_weights_keep`, `saving_flips_vote`, `share_dynamics`,
 `patient_concentration`). Manifest, lakefile and axiom-log entries
 follow CI confirmation.
+
+Backfill witness/NEGATIVE added in this pass, not compiled locally; CI is the verdict. Audited `#print axioms` count for this module: 10 → 12. Status remains PARTIAL.

@@ -151,7 +151,7 @@ theorem ratio_ergodic_composition_witness :
           ((fun (k : Fin 2) (_ : Fin 1) => if k = 0 then (2 : ℝ) else 1) 0 (y t) /
             (fun (k : Fin 2) (_ : Fin 1) => if k = 0 then (2 : ℝ) else 1) k (y t)) := by
     intro y t k
-    fin_cases k <;> simp [pow_succ] <;> ring
+    fin_cases k <;> simp [pow_succ]
   exact ⟨herg, hg, hgap, hx, hstep, by norm_num, by norm_num,
     ratio_ergodic_composition herg hg hgap hx hstep (by norm_num) (by norm_num)⟩
 
