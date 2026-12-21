@@ -383,7 +383,7 @@ theorem shares_witness :
       rw [GapStationary.mem_Ω₀]
       intro a
       exact ⟨a, le_rfl, Set.mem_univ _⟩
-  have hΦ : ∀ s, Measurable fun p : Unit × (Fin 2 → ℝ) =>
+  have hΦ : ∀ s : ℕ, Measurable fun p : Unit × (Fin 2 → ℝ) =>
       ShareDynamics.next p.2 ![1, 1] ![1, 1] :=
     fun _ => by unfold ShareDynamics.next ShareDynamics.raw; fun_prop
   have hx0 : ![1 / 2, 1 / 2] ∈ Sx :=
@@ -407,7 +407,7 @@ theorem shares_hgood_drop_NEGATIVE :
       MeasurePreserving θ (Measure.dirac fun _ : ℤ => ())
         (Measure.dirac fun _ : ℤ => ()) ∧
       (∀ᵐ ω ∂(Measure.dirac fun _ : ℤ => ()), pst ω ∈ GapStationary.Ω₀ (Set.univ : Set Unit)) ∧
-      (∀ s, Measurable fun p : Unit × (Fin 2 → ℝ) =>
+      (∀ s : ℕ, Measurable fun p : Unit × (Fin 2 → ℝ) =>
         ShareDynamics.next p.2 ![1, 1] ![0, 0]) ∧
       ![1 / 2, 1 / 2] ∈ Sx ∧
       ¬ Good Set.univ (fun (_ : Unit) (_ : ℕ) => ![0, 0]) 1 1 ∧
@@ -435,7 +435,7 @@ theorem shares_hgood_drop_NEGATIVE :
       rw [GapStationary.mem_Ω₀]
       intro a
       exact ⟨a, le_rfl, Set.mem_univ _⟩
-  have hΦ : ∀ s, Measurable fun p : Unit × (Fin 2 → ℝ) =>
+  have hΦ : ∀ s : ℕ, Measurable fun p : Unit × (Fin 2 → ℝ) =>
       ShareDynamics.next p.2 ![1, 1] ![0, 0] :=
     fun _ => by unfold ShareDynamics.next ShareDynamics.raw; fun_prop
   refine ⟨gb, by norm_num, ⟨(), Set.mem_univ ()⟩, MeasurableSet.univ, hθ,

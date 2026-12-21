@@ -280,7 +280,7 @@ theorem witness_income_exhaust :
     ⟨fun _ => ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num,
         by norm_num, by norm_num⟩,
       by norm_num,
-      ⟨fun _ => by norm_num, by simp [shares]⟩,
+      ⟨fun _ => by show (0 : ℝ) ≤ 1; norm_num, by simp [shares]⟩,
       fun _ => by norm_num⟩
     (by norm_num)
 

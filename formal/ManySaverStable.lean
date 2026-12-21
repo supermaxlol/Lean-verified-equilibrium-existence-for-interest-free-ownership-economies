@@ -151,15 +151,18 @@ theorem stable_witness :
     ∃ δ > 0, ∀ s0 : Fin 2 → ℝ, Simplex s0 →
       (∀ i, |s0 i - ![2 / 3, 1 / 3] i| ≤ δ) →
       ∀ t i, |path 1 0 ![5 / 8, 1 / 4] s0 t i - ![2 / 3, 1 / 3] i| ≤ 1 / 10 := by
-  have hκ : ∀ i : Fin 2, 0 < ![5 / 8, 1 / 4] i := fun i => by
-    fin_cases i <;> norm_num
-  have hs : Simplex ![2 / 3, 1 / 3] :=
-    ⟨fun i => by fin_cases i <;> norm_num, by norm_num [Fin.sum_univ_two]⟩
-  have hfix : stepK 1 0 ![5 / 8, 1 / 4] ![2 / 3, 1 / 3] = ![2 / 3, 1 / 3] := by
+  have hκ : ∀ i : Fin 2, (0 : ℝ) < (![5 / 8, 1 / 4] : Fin 2 → ℝ) i := fun i => by
+    fin_cases i <;> norm_num [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
+  have hs : Simplex (![2 / 3, 1 / 3] : Fin 2 → ℝ) :=
+    ⟨fun i => by fin_cases i <;> norm_num [Matrix.cons_val_zero, Matrix.cons_val_one,
+        Matrix.head_cons], by norm_num [Fin.sum_univ_two]⟩
+  have hfix : stepK (1 : ℝ) (0 : ℝ) (![5 / 8, 1 / 4] : Fin 2 → ℝ)
+      (![2 / 3, 1 / 3] : Fin 2 → ℝ) = (![2 / 3, 1 / 3] : Fin 2 → ℝ) := by
     funext i
     fin_cases i <;> norm_num [stepK, saveStep, VotedOwnership.issue, Fin.sum_univ_two]
-  exact stable 1 0 ![5 / 8, 1 / 4] ![2 / 3, 1 / 3] (by norm_num) (by norm_num)
-    (by norm_num) hκ hs hfix (1 / 10) (by norm_num)
+  exact stable (1 : ℝ) (0 : ℝ) (![5 / 8, 1 / 4] : Fin 2 → ℝ)
+    (![2 / 3, 1 / 3] : Fin 2 → ℝ) (by norm_num) (by norm_num)
+    (by norm_num) hκ hs hfix (1 / 10 : ℝ) (by norm_num)
 
 /-- NEGATIVE. Drop the single named hypothesis `hf`
 (`stepK γ lam κ ss = ss`, stationarity of the reference split) in the
@@ -172,8 +175,9 @@ theorem stable_NEGATIVE :
       (∀ i, |s0 i - ![0, 1] i| ≤ δ) →
       ∀ t i, |path 1 0 ![5 / 8, 1 / 4] s0 t i - ![0, 1] i| ≤ 1 / 10 := by
   rintro ⟨δ, hδ, h⟩
-  have hs : Simplex ![0, 1] :=
-    ⟨fun i => by fin_cases i <;> norm_num, by norm_num [Fin.sum_univ_two]⟩
+  have hs : Simplex (![(0 : ℝ), 1] : Fin 2 → ℝ) :=
+    ⟨fun i => by fin_cases i <;> norm_num [Matrix.cons_val_zero, Matrix.cons_val_one,
+        Matrix.head_cons], by norm_num [Fin.sum_univ_two]⟩
   have h1 := h ![0, 1] hs
     (fun i : Fin 2 => by rw [sub_self, abs_zero]; exact hδ.le) 1 0
   have hpath : path 1 0 ![5 / 8, 1 / 4] ![0, 1] 1 0 = 1 / 4 := by

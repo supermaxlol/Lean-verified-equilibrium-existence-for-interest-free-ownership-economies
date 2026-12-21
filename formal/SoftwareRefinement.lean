@@ -67,6 +67,25 @@ theorem mixQ_refines (μ T : ℚ) (x : ι → ℚ) (i : ι) :
     ((mixQ μ T x i : ℚ) : ℝ) = GovernanceComparison.mix (μ : ℝ) (T : ℝ) (fun j => (x j : ℝ)) i := by
   unfold mixQ GovernanceComparison.mix; push_cast; ring
 
+/-- Witness (Stage 1097): `wfImpl_senior` applied by name with pool `3`, senior
+claim `5` and junior claims `[4, 5]`, so the senior claim exhausts the pool and
+the juniors receive nothing; `wfImpl_eq` is also applied by name on the concrete
+run `wfImpl 10 [4, 5, 3]`. -/
+theorem witness_wfImpl_refinement :
+    min 3 5 < 5 ∧
+    wfImpl (3 - min 3 5) [4, 5] = List.replicate [4, 5].length 0 ∧
+    wfImpl 10 [4, 5, 3] = waterfall 10 [4, 5, 3] :=
+  ⟨by decide, wfImpl_senior 3 5 [4, 5] (by decide), wfImpl_eq 10 [4, 5, 3]⟩
+
+/-- NEGATIVE (Stage 1097): dropping the single named hypothesis `h`
+(`min P c < c`) in the same model breaks `wfImpl_senior`: with the same pool `3`
+and junior claims `[4, 5]` but senior claim `2`, the senior claim is paid in
+full and `1` remains, so the juniors do not all receive `0`. -/
+theorem wfImpl_senior_NEGATIVE :
+    ¬ min 3 2 < 2 ∧
+    ¬ wfImpl (3 - min 3 2) [4, 5] = List.replicate [4, 5].length 0 :=
+  ⟨by decide, by decide⟩
+
 end SoftwareRefinement
 
 #print axioms SoftwareRefinement.wfAcc_eq
@@ -75,3 +94,5 @@ end SoftwareRefinement
 #print axioms SoftwareRefinement.wfImpl_senior
 #print axioms SoftwareRefinement.wf_example
 #print axioms SoftwareRefinement.mixQ_refines
+#print axioms SoftwareRefinement.witness_wfImpl_refinement
+#print axioms SoftwareRefinement.wfImpl_senior_NEGATIVE

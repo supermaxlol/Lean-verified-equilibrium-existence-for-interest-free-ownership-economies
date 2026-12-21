@@ -202,36 +202,34 @@ theorem least_foreseen_hmono_drop_NEGATIVE :
   refine ⟨fun _ _ => zero_le_one, fun _j _k τ => ?_,
     fun hmono => ?_, fun h => ?_⟩
   · by_cases hlt : τ () < 1 / 2
-    · rw [if_pos hlt]
+    · rw [ite_eq_left hlt]
       exact ⟨zero_le_one, le_rfl⟩
-    · rw [if_neg hlt]
+    · rw [ite_eq_right hlt]
       exact ⟨le_rfl, zero_le_one⟩
   · have h := hmono () () (fun _ => 0) (fun _ => 1 / 2)
       (fun _ => by norm_num)
-    dsimp only at h
-    rw [if_pos (by norm_num : (0 : ℝ) < 1 / 2),
-      if_neg (by norm_num : ¬ (1 / 2 : ℝ) < 1 / 2)] at h
+    change (if (0 : ℝ) < 1 / 2 then (1 : ℝ) else 0) ≤
+      if (1 / 2 : ℝ) < 1 / 2 then (1 : ℝ) else 0 at h
+    rw [ite_eq_left (by norm_num : (0 : ℝ) < 1 / 2),
+      ite_eq_right (by norm_num : ¬ (1 / 2 : ℝ) < 1 / 2)] at h
     norm_num at h
   · obtain ⟨τ, hτ, _hleast⟩ := h
     obtain ⟨_hcube, hmed⟩ := hτ
     obtain ⟨hlow, hhigh⟩ := hmed ()
     unfold Low at hlow
     unfold High at hhigh
-    dsimp only at hlow hhigh
     by_cases hlt : τ () < 1 / 2
-    · rw [if_pos hlt] at hlow
+    · simp only [ite_eq_left hlt] at hlow
       have hnot : ¬ (1 : ℝ) ≤ τ () := by linarith
       rw [Finset.filter_false_of_mem (fun _k _ => hnot),
         Finset.sum_empty, mul_zero, Fintype.sum_unique] at hlow
-      dsimp only at hlow
       norm_num at hlow
-    · rw [if_neg hlt] at hhigh
+    · simp only [ite_eq_right hlt] at hhigh
       have hnot : ¬ τ () ≤ (0 : ℝ) := by
         have hge : (1 / 2 : ℝ) ≤ τ () := not_lt.1 hlt
         linarith
       rw [Finset.filter_false_of_mem (fun _k _ => hnot),
         Finset.sum_empty, mul_zero, Fintype.sum_unique] at hhigh
-      dsimp only at hhigh
       norm_num at hhigh
 
 end SelectProfile

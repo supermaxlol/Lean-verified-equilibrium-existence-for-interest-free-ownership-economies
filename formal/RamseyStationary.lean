@@ -103,7 +103,7 @@ theorem stay_optimal_witness :
       norm_num, Real.one_rpow]
   have hcons : ∀ t : ℕ, cons (1 / 2) 2 0 (fun _ : ℕ => (1 : ℝ)) t = 2 := by
     intro t
-    unfold cons RamseyConcave.fK
+    unfold RamseySufficient.cons RamseyConcave.fK
     show 2 * (1 : ℝ) ^ (1 / 2 : ℝ) + (1 - 0) * 1 - 1 = 2
     rw [Real.one_rpow]
     norm_num
@@ -147,7 +147,7 @@ theorem stay_optimal_NEGATIVE :
       Real.sqrt_sq (by norm_num)]
   have hcons : ∀ t : ℕ, cons (1 / 2) 2 0 (fun _ : ℕ => (4 : ℝ)) t = 4 := by
     intro t
-    unfold cons RamseyConcave.fK
+    unfold RamseySufficient.cons RamseyConcave.fK
     show 2 * (4 : ℝ) ^ (1 / 2 : ℝ) + (1 - 0) * 4 - 4 = 4
     rw [hsqrt4]
     norm_num

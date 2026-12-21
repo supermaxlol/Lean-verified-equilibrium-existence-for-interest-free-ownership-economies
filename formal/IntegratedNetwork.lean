@@ -164,12 +164,12 @@ theorem network_equilibrium_composition_NEGATIVE :
     by norm_num, ?_, by norm_num, fun _ => by norm_num,
     fun _ => by norm_num, fun g => by norm_num [mulVec, Fin.sum_univ_one], ?_⟩
   · rintro ⟨xb, -, hlt⟩
-    have h : xb 0 < xb 0 := by
-      simpa [mulVec, Fin.sum_univ_one] using hlt 0
-    exact lt_irrefl _ h
+    have h0 := hlt 0
+    simp only [mulVec, Fin.sum_univ_one] at h0
+    linarith
   · rintro ⟨p, -, hp⟩
     have h := hp 0
-    simp [vecMul, Fin.sum_univ_one] at h
+    simp [vecMul] at h
     linarith
 
 end IntegratedNetwork

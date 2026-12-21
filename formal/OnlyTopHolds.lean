@@ -105,7 +105,6 @@ theorem witness_holders_are_top :
     · show ConstrainedEuler.cons (2 : ℝ) (3 : ℝ) (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (1 : ℝ)) (t + 1 + 1) =
         ConstrainedEuler.cons (2 : ℝ) (3 : ℝ) (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (1 : ℝ)) (t + 1)
       rw [ConstrainedEuler.cons_succ, ConstrainedEuler.cons_succ]
-      norm_num
   · intro i t _ht
     rcases t with _ | t
     · show (1 / 2 : ℝ) * 2 / ConstrainedEuler.cons (2 : ℝ) (3 : ℝ) (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => (1 : ℝ)) (0 + 1) =

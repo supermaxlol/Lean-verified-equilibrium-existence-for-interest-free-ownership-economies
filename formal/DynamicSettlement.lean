@@ -68,6 +68,48 @@ theorem reversed_paid_without_reach_NEGATIVE :
   refine ⟨Run.refl _, fun hs => ?_, by simp⟩
   exact reversed_unpaid hs (s := (⟨∅, ∅, {0}, {0}⟩ : St)) (i := 0) (by simp) (by simp)
 
+/-- Witness (Stage 1104): `settlement_path` applied by name. Event `0`
+is recognised and final in the reachable starting state; one pay step
+pays it. The book has one contract paying one unit on that event, so the
+settled amount rises to `1`, final events stay final, and no reversed
+event is paid. -/
+theorem witness_settlement_path :
+    (payable ([⟨(), (), (), 1⟩] : List (Contract Unit Unit))
+        ([⟨0, 0, ()⟩] : List (Event Unit)) (∅ : Finset ℕ) ≤
+      payable ([⟨(), (), (), 1⟩] : List (Contract Unit Unit))
+        ([⟨0, 0, ()⟩] : List (Event Unit)) ({0} : Finset ℕ) ∧
+    ({0} : Finset ℕ) ⊆ ({0} : Finset ℕ) ∧
+    ∀ i ∈ (∅ : Finset ℕ), i ∉ ({0} : Finset ℕ)) ∧
+    payable ([⟨(), (), (), 1⟩] : List (Contract Unit Unit))
+        ([⟨0, 0, ()⟩] : List (Event Unit)) ({0} : Finset ℕ) = 1 := by
+  have hs : Reach (fun _ => True) (fun _ => True) (fun _ => True)
+      (⟨{0}, {0}, ∅, ∅⟩ : St) := by
+    refine Reach.step (Reach.step Reach.init ?_) ?_
+    · exact Step.recognise DisputeFinality.init 0 True.intro
+        (by simp [DisputeFinality.init]) (by simp [DisputeFinality.init])
+    · exact Step.finalise (⟨{0}, ∅, ∅, ∅⟩ : St) 0 (by simp) True.intro
+  have hrun : Run (fun _ => True) (fun _ => True) (fun _ => True)
+      (⟨{0}, {0}, ∅, ∅⟩ : St) (⟨{0}, {0}, ∅, {0}⟩ : St) :=
+    Run.tail (Run.refl _) (Step.pay _ 0 (by simp) (by simp))
+  exact ⟨settlement_path hs hrun
+    ([⟨(), (), (), 1⟩] : List (Contract Unit Unit))
+    ([⟨0, 0, ()⟩] : List (Event Unit)), by decide⟩
+
+/-- NEGATIVE (Stage 1104): dropping the single named hypothesis `hs`
+(reachability) in the same model breaks the last conjunct of
+`settlement_path`: with the same contract and event, a state that has
+event `0` both reversed and paid is not reachable, the empty run does not
+repair it, and a reversed event is paid. -/
+theorem settlement_path_NEGATIVE :
+    Run (fun _ => True) (fun _ => True) (fun _ => True)
+        (⟨{0}, {0}, {0}, {0}⟩ : St) (⟨{0}, {0}, {0}, {0}⟩ : St) ∧
+    ¬ Reach (fun _ => True) (fun _ => True) (fun _ => True)
+        (⟨{0}, {0}, {0}, {0}⟩ : St) ∧
+    ¬ ∀ i ∈ ({0} : Finset ℕ), i ∉ ({0} : Finset ℕ) := by
+  refine ⟨Run.refl _, fun hs => ?_, by simp⟩
+  exact reversed_unpaid hs (s := (⟨{0}, {0}, {0}, {0}⟩ : St)) (i := 0)
+    (by simp) (by simp)
+
 end DynamicSettlement
 
 #print axioms DynamicSettlement.reversed_paid_without_reach_NEGATIVE
@@ -75,3 +117,5 @@ end DynamicSettlement
 #print axioms DynamicSettlement.settlement_path
 #print axioms DynamicSettlement.distribution_total
 #print axioms DynamicSettlement.waterfall_total
+#print axioms DynamicSettlement.witness_settlement_path
+#print axioms DynamicSettlement.settlement_path_NEGATIVE

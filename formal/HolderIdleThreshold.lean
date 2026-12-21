@@ -130,7 +130,7 @@ theorem works_iff_NEGATIVE :
   have hwk : wk (1 / 2) 0 (1 / 2) 0 = 0 := by
     norm_num [wk, WageGrant.wage, hk]
   have hr : rho (1 / 2) 0 (1 / 2) 0 = 0 := by
-    simp [rho, hk]
+    simp only [rho, hk, mul_zero]
   rw [hwk, hr]
   norm_num
 

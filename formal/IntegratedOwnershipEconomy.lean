@@ -3613,117 +3613,119 @@ theorem strict_monotone_clearing_NEGATIVE :
         constUtilityWitnessEconomy.U i x') ∧
     zeroSpotPricePv ∈ PFin Bool Unit Unit constUtilityWitnessEconomy.d₀ ∧
     (∀ (j : Unit) (d : Bool), d ≠ constUtilityWitnessEconomy.d₀ →
-      0 ≤ vd (pg zeroSpotPricePv) d ((fun _ _ => (0 : ℝ)) j)) ∧
-    (∀ (i : Bool), (∀ (s : Bool × Unit), 0 ≤ (fun _ _ => (0 : ℝ)) i s) ∧
-      (∀ (f : Unit), 0 ≤ (fun _ _ => (0 : ℝ)) i f) ∧
+      0 ≤ vd (pg zeroSpotPricePv) d ((fun (_ : Unit) (_ : Bool × Unit) => (0 : ℝ)) j)) ∧
+    (∀ (i : Bool), (∀ (s : Bool × Unit), 0 ≤ (fun (_ : Bool) (_ : Bool × Unit) => (0 : ℝ)) i s) ∧
+      (∀ (f : Unit), 0 ≤ (fun (_ : Bool) (_ : Unit) => (0 : ℝ)) i f) ∧
       (vd (pg zeroSpotPricePv) constUtilityWitnessEconomy.d₀
-          ((fun _ _ => (0 : ℝ)) i) +
+          ((fun (_ : Bool) (_ : Bool × Unit) => (0 : ℝ)) i) +
         ∑ (f : Unit), ((∑ (j : Unit), ve zeroSpotPricePv j *
-            ((fun _ => ((fun _ => (0 : ℝ)), (fun _ _ => (0 : ℝ)), (0 : ℝ))) f).1 j)
+            ((fun (_ : Unit) => ((fun _ : Unit => (0 : ℝ)),
+                (fun (_ : Bool) (_ : Unit) => (0 : ℝ)), (0 : ℝ))) f).1 j)
           + ∑ d ∈ constUtilityWitnessEconomy.laterDates,
             val (blockD zeroSpotPricePv constUtilityWitnessEconomy.d₀)
-              (((fun _ => ((fun _ => (0 : ℝ)), (fun _ _ => (0 : ℝ)),
-                (0 : ℝ))) f).2.1 d)) * (fun _ _ => (0 : ℝ)) i f
+              (((fun (_ : Unit) => ((fun _ : Unit => (0 : ℝ)),
+                (fun (_ : Bool) (_ : Unit) => (0 : ℝ)), (0 : ℝ))) f).2.1 d)) * (fun (_ : Bool) (_ : Unit) => (0 : ℝ)) i f
         ≤ vd (pg zeroSpotPricePv) constUtilityWitnessEconomy.d₀
             (constUtilityWitnessEconomy.ω i) +
           ∑ (j : Unit), constUtilityWitnessEconomy.θ₀ i j *
             (ve zeroSpotPricePv j +
               vd (pg zeroSpotPricePv) constUtilityWitnessEconomy.d₀
-                ((fun _ _ => (0 : ℝ)) j))) ∧
+                ((fun (_ : Unit) (_ : Bool × Unit) => (0 : ℝ)) j))) ∧
       (∀ (d : Bool), d ≠ constUtilityWitnessEconomy.d₀ →
-        vd (pg zeroSpotPricePv) d ((fun _ _ => (0 : ℝ)) i)
+        vd (pg zeroSpotPricePv) d ((fun (_ : Bool) (_ : Bool × Unit) => (0 : ℝ)) i)
           ≤ vd (pg zeroSpotPricePv) d (constUtilityWitnessEconomy.ω i) +
-            ∑ (f : Unit), ((∑ (k : Bool), (fun _ _ => (0 : ℝ)) k f) *
+            ∑ (f : Unit), ((∑ (k : Bool), (fun (_ : Bool) (_ : Unit) => (0 : ℝ)) k f) *
                 constUtilityWitnessEconomy.γ i f d *
                 ((1 - constUtilityWitnessEconomy.βe f
-                    ((fun _ => ((fun _ => (0 : ℝ)), (fun _ _ => (0 : ℝ)),
-                      (0 : ℝ))) f).2.2) *
+                    ((fun (_ : Unit) => ((fun _ : Unit => (0 : ℝ)),
+                (fun (_ : Bool) (_ : Unit) => (0 : ℝ)), (0 : ℝ))) f).2.2) *
                   val (blockD zeroSpotPricePv d)
                     (constUtilityWitnessEconomy.Lhon f d))
-              + (fun _ _ => (0 : ℝ)) i f *
-                ((∑ (j : Unit), ((fun _ => ((fun _ => (0 : ℝ)), (fun _ _ => (0 : ℝ)),
-                      (0 : ℝ))) f).1 j *
-                    vd (pg zeroSpotPricePv) d ((fun _ _ => (0 : ℝ)) j)) +
+              + (fun (_ : Bool) (_ : Unit) => (0 : ℝ)) i f *
+                ((∑ (j : Unit), ((fun (_ : Unit) => ((fun _ : Unit => (0 : ℝ)),
+                (fun (_ : Bool) (_ : Unit) => (0 : ℝ)), (0 : ℝ))) f).1 j *
+                    vd (pg zeroSpotPricePv) d ((fun (_ : Unit) (_ : Bool × Unit) => (0 : ℝ)) j)) +
                   (val (blockD zeroSpotPricePv d)
-                      (((fun _ => ((fun _ => (0 : ℝ)), (fun _ _ => (0 : ℝ)),
-                        (0 : ℝ))) f).2.1 d) -
+                      (((fun (_ : Unit) => ((fun _ : Unit => (0 : ℝ)),
+                (fun (_ : Bool) (_ : Unit) => (0 : ℝ)), (0 : ℝ))) f).2.1 d) -
                     (1 - constUtilityWitnessEconomy.βe f
-                        ((fun _ => ((fun _ => (0 : ℝ)), (fun _ _ => (0 : ℝ)),
-                          (0 : ℝ))) f).2.2) *
+                        ((fun (_ : Unit) => ((fun _ : Unit => (0 : ℝ)),
+                (fun (_ : Bool) (_ : Unit) => (0 : ℝ)), (0 : ℝ))) f).2.2) *
                       val (blockD zeroSpotPricePv d)
                         (constUtilityWitnessEconomy.Lhon f d) -
                     constUtilityWitnessEconomy.αe f
-                        ((fun _ => ((fun _ => (0 : ℝ)), (fun _ _ => (0 : ℝ)),
-                          (0 : ℝ))) f).2.2 *
+                        ((fun (_ : Unit) => ((fun _ : Unit => (0 : ℝ)),
+                (fun (_ : Bool) (_ : Unit) => (0 : ℝ)), (0 : ℝ))) f).2.2 *
                       val (blockD zeroSpotPricePv d)
                         (constUtilityWitnessEconomy.Lfal f d))))) ∧
       (∀ (x' : Bool × Unit → ℝ) (h' : Unit → ℝ), (∀ (s : Bool × Unit), 0 ≤ x' s) →
         (∀ (f : Unit), 0 ≤ h' f) →
         (vd (pg zeroSpotPricePv) constUtilityWitnessEconomy.d₀ x' +
           ∑ (f : Unit), ((∑ (j : Unit), ve zeroSpotPricePv j *
-              ((fun _ => ((fun _ => (0 : ℝ)), (fun _ _ => (0 : ℝ)),
-                (0 : ℝ))) f).1 j) +
+              ((fun (_ : Unit) => ((fun _ : Unit => (0 : ℝ)),
+                (fun (_ : Bool) (_ : Unit) => (0 : ℝ)), (0 : ℝ))) f).1 j) +
             ∑ d ∈ constUtilityWitnessEconomy.laterDates,
               val (blockD zeroSpotPricePv constUtilityWitnessEconomy.d₀)
-                (((fun _ => ((fun _ => (0 : ℝ)), (fun _ _ => (0 : ℝ)),
-                  (0 : ℝ))) f).2.1 d)) * h' f
+                (((fun (_ : Unit) => ((fun _ : Unit => (0 : ℝ)),
+                (fun (_ : Bool) (_ : Unit) => (0 : ℝ)), (0 : ℝ))) f).2.1 d)) * h' f
           ≤ vd (pg zeroSpotPricePv) constUtilityWitnessEconomy.d₀
               (constUtilityWitnessEconomy.ω i) +
             ∑ (j : Unit), constUtilityWitnessEconomy.θ₀ i j *
               (ve zeroSpotPricePv j +
                 vd (pg zeroSpotPricePv) constUtilityWitnessEconomy.d₀
-                  ((fun _ _ => (0 : ℝ)) j))) →
+                  ((fun (_ : Unit) (_ : Bool × Unit) => (0 : ℝ)) j))) →
         (∀ (d : Bool), d ≠ constUtilityWitnessEconomy.d₀ →
           vd (pg zeroSpotPricePv) d x'
             ≤ vd (pg zeroSpotPricePv) d (constUtilityWitnessEconomy.ω i) +
-              ∑ (f : Unit), ((∑ (k : Bool), (fun _ _ => (0 : ℝ)) k f) *
+              ∑ (f : Unit), ((∑ (k : Bool), (fun (_ : Bool) (_ : Unit) => (0 : ℝ)) k f) *
                   constUtilityWitnessEconomy.γ i f d *
                   ((1 - constUtilityWitnessEconomy.βe f
-                      ((fun _ => ((fun _ => (0 : ℝ)), (fun _ _ => (0 : ℝ)),
-                        (0 : ℝ))) f).2.2) *
+                      ((fun (_ : Unit) => ((fun _ : Unit => (0 : ℝ)),
+                (fun (_ : Bool) (_ : Unit) => (0 : ℝ)), (0 : ℝ))) f).2.2) *
                     val (blockD zeroSpotPricePv d)
                       (constUtilityWitnessEconomy.Lhon f d)) +
                 h' f *
-                  ((∑ (j : Unit), ((fun _ => ((fun _ => (0 : ℝ)),
-                        (fun _ _ => (0 : ℝ)), (0 : ℝ))) f).1 j *
-                      vd (pg zeroSpotPricePv) d ((fun _ _ => (0 : ℝ)) j)) +
+                  ((∑ (j : Unit), ((fun (_ : Unit) => ((fun _ : Unit => (0 : ℝ)),
+                (fun (_ : Bool) (_ : Unit) => (0 : ℝ)), (0 : ℝ))) f).1 j *
+                      vd (pg zeroSpotPricePv) d ((fun (_ : Unit) (_ : Bool × Unit) => (0 : ℝ)) j)) +
                     (val (blockD zeroSpotPricePv d)
-                        (((fun _ => ((fun _ => (0 : ℝ)), (fun _ _ => (0 : ℝ)),
-                          (0 : ℝ))) f).2.1 d) -
+                        (((fun (_ : Unit) => ((fun _ : Unit => (0 : ℝ)),
+                (fun (_ : Bool) (_ : Unit) => (0 : ℝ)), (0 : ℝ))) f).2.1 d) -
                       (1 - constUtilityWitnessEconomy.βe f
-                          ((fun _ => ((fun _ => (0 : ℝ)),
-                            (fun _ _ => (0 : ℝ)), (0 : ℝ))) f).2.2) *
+                          ((fun (_ : Unit) => ((fun _ : Unit => (0 : ℝ)),
+                (fun (_ : Bool) (_ : Unit) => (0 : ℝ)), (0 : ℝ))) f).2.2) *
                         val (blockD zeroSpotPricePv d)
                           (constUtilityWitnessEconomy.Lhon f d) -
                       constUtilityWitnessEconomy.αe f
-                          ((fun _ => ((fun _ => (0 : ℝ)),
-                            (fun _ _ => (0 : ℝ)), (0 : ℝ))) f).2.2 *
+                          ((fun (_ : Unit) => ((fun _ : Unit => (0 : ℝ)),
+                (fun (_ : Bool) (_ : Unit) => (0 : ℝ)), (0 : ℝ))) f).2.2 *
                         val (blockD zeroSpotPricePv d)
                           (constUtilityWitnessEconomy.Lfal f d))))) →
         constUtilityWitnessEconomy.U i x' ≤
-          constUtilityWitnessEconomy.U i ((fun _ _ => (0 : ℝ)) i))) ∧
-    (∀ (g : Unit), (∑ (i : Bool), (fun _ _ => (0 : ℝ)) i (constUtilityWitnessEconomy.d₀, g)) +
+          constUtilityWitnessEconomy.U i ((fun (_ : Bool) (_ : Bool × Unit) => (0 : ℝ)) i))) ∧
+    (∀ (g : Unit), (∑ (i : Bool), (fun (_ : Bool) (_ : Bool × Unit) => (0 : ℝ)) i (constUtilityWitnessEconomy.d₀, g)) +
       (∑ (f : Unit), ∑ d ∈ constUtilityWitnessEconomy.laterDates,
-        (∑ (i : Bool), (fun _ _ => (0 : ℝ)) i f) *
-          ((fun _ => ((fun _ => (0 : ℝ)), (fun _ _ => (0 : ℝ)),
-            (0 : ℝ))) f).2.1 d g)
+        (∑ (i : Bool), (fun (_ : Bool) (_ : Unit) => (0 : ℝ)) i f) *
+          ((fun (_ : Unit) => ((fun _ : Unit => (0 : ℝ)),
+                (fun (_ : Bool) (_ : Unit) => (0 : ℝ)), (0 : ℝ))) f).2.1 d g)
       ≤ (∑ (i : Bool), constUtilityWitnessEconomy.ω i
           (constUtilityWitnessEconomy.d₀, g)) +
-        ∑ (j : Unit), (fun _ _ => (0 : ℝ)) j (constUtilityWitnessEconomy.d₀, g)) ∧
-    (∀ (j : Unit), ∑ (f : Unit), (∑ (i : Bool), (fun _ _ => (0 : ℝ)) i f) *
-      ((fun _ => ((fun _ => (0 : ℝ)), (fun _ _ => (0 : ℝ)), (0 : ℝ))) f).1 j
+        ∑ (j : Unit), (fun (_ : Unit) (_ : Bool × Unit) => (0 : ℝ)) j (constUtilityWitnessEconomy.d₀, g)) ∧
+    (∀ (j : Unit), ∑ (f : Unit), (∑ (i : Bool), (fun (_ : Bool) (_ : Unit) => (0 : ℝ)) i f) *
+      ((fun (_ : Unit) => ((fun _ : Unit => (0 : ℝ)),
+                (fun (_ : Bool) (_ : Unit) => (0 : ℝ)), (0 : ℝ))) f).1 j
       ≤ 1) ∧
     (∀ (d : Bool), d ≠ constUtilityWitnessEconomy.d₀ → ∀ (g : Unit),
-      ∑ (i : Bool), (fun _ _ => (0 : ℝ)) i (d, g)
+      ∑ (i : Bool), (fun (_ : Bool) (_ : Bool × Unit) => (0 : ℝ)) i (d, g)
         ≤ (∑ (i : Bool), constUtilityWitnessEconomy.ω i (d, g)) +
-          (∑ (j : Unit), (fun _ _ => (0 : ℝ)) j (d, g)) +
-          ∑ (f : Unit), (∑ (i : Bool), (fun _ _ => (0 : ℝ)) i f) *
-            ((fun _ => ((fun _ => (0 : ℝ)), (fun _ _ => (0 : ℝ)),
-              (0 : ℝ))) f).2.1 d g) ∧
+          (∑ (j : Unit), (fun (_ : Unit) (_ : Bool × Unit) => (0 : ℝ)) j (d, g)) +
+          ∑ (f : Unit), (∑ (i : Bool), (fun (_ : Bool) (_ : Unit) => (0 : ℝ)) i f) *
+            ((fun (_ : Unit) => ((fun _ : Unit => (0 : ℝ)),
+                (fun (_ : Bool) (_ : Unit) => (0 : ℝ)), (0 : ℝ))) f).2.1 d g) ∧
     ¬ ∀ (s : Bool × Unit), 0 < pg zeroSpotPricePv s := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro hmono
-    have hlt := hmono false (fun _ => (0 : ℝ))
+    have hlt := hmono false (fun _ : Bool × Unit => (0 : ℝ))
       (fun s => if s = (false, ()) then (1 : ℝ) else 0)
       (fun s => by
         split_ifs with hs

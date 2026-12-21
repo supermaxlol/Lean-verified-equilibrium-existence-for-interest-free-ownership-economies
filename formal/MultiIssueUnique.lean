@@ -474,18 +474,28 @@ theorem multi_unique_without_positive_savings_NEGATIVE :
     refine ⟨hwpos,
       ⟨fun h j => by fin_cases h <;> fin_cases j <;> norm_num,
         fun j => by fin_cases j <;> norm_num [Fin.sum_univ_two]⟩,
-      fun j => by rw [hq2 j]; norm_num,
+      fun j => by
+        show 0 < (![(2 : ℝ), 2] : Fin 2 → ℝ) j
+        rw [hq2 j]
+        norm_num,
       fun h j => by
-        rw [hres h j, hq2 j]
+        rw [hres h j]
+        show (![a, (2 : ℝ)] : Fin 2 → ℝ) h ≤ (![(2 : ℝ), 2] : Fin 2 → ℝ) j
+        rw [hq2 j]
         fin_cases h
         · simpa using ha2
         · norm_num,
       fun h j hpos => by
-        rw [hres h j, hq2 j]
+        rw [hres h j]
+        show (![a, (2 : ℝ)] : Fin 2 → ℝ) h = (![(2 : ℝ), 2] : Fin 2 → ℝ) j
+        rw [hq2 j]
         fin_cases h
         · fin_cases j <;> norm_num at hpos
         · norm_num,
       fun j => by
+        show (∑ h, (![![(0 : ℝ), 0], ![(1 / 4 : ℝ), 1 / 4]] :
+              Fin 2 → Fin 2 → ℝ) h j) =
+            supplyC (1 / 8) 2 0 ((![(2 : ℝ), 2] : Fin 2 → ℝ) j)
         rw [hq2 j]
         fin_cases j <;> norm_num [supplyC, Fin.sum_univ_two],
       fun h => by fin_cases h <;> norm_num [Fin.sum_univ_two]⟩

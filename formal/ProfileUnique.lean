@@ -163,7 +163,7 @@ and `1` are foreseen, so the uniqueness conclusion fails. -/
 theorem profile_unique_hgen_drop_NEGATIVE :
     (0 : ℝ) ≤ 1 / 2 ∧ (1 / 2 : ℝ) < 1 ∧
     (∀ _j _k : Unit, (0 : ℝ) ≤ 0) ∧
-    (∀ (j k : Unit) (τ τ' : Unit → ℝ),
+    (∀ (j _k : Unit) (τ τ' : Unit → ℝ),
       |τ j / 2 - τ' j / 2| ≤ (1 / 2 : ℝ) * ‖τ - τ'‖) ∧
     ¬ (∀ _j : Unit, Generic (fun _ : Unit => (0 : ℝ))) ∧
     (fun _ : Unit => (0 : ℝ)) ∈

@@ -1,6 +1,6 @@
 # Stage 1085: AccessFinance (access to assets and finance)
 
-File: [`formal/AccessFinance.lean`](../../formal/AccessFinance.lean) (7 audited declarations; imports Mathlib, `IssuanceLevers`, `GrantKeepsEveryone`). Status: **compiled** (0 errors, 0 warnings, standard axioms only, no sorryAx).
+File: [`formal/AccessFinance.lean`](../../formal/AccessFinance.lean) (7 audited declarations; imports Mathlib, `IssuanceLevers`, `GrantKeepsEveryone`). Evidence status for this backfill round: not compiled, no CI verdict in evidence.
 
 **Results.**
 
@@ -12,7 +12,7 @@ File: [`formal/AccessFinance.lean`](../../formal/AccessFinance.lean) (7 audited 
 
 **Built on.** Stages 904 (`floor_pos_904`), 933 (`floor_mono_933`, `floor_zero_933`).
 
-Status: **PROVED**.
+Status: the formal header states no PROVED/PARTIAL label (transaction costs of fractional ownership and credit for whole units are not claimed there; `whole_unit_excludes` is labelled NEGATIVE there). Label mismatch flagged: this note previously said **PROVED**, which has no counterpart in the formal header; no label is upgraded or asserted beyond the header. Witness and NEGATIVE were already in-file (`fractional_floor_composition_witness`, applying `fractional_floor_composition` by name at `P = 4`, `m = 1`, `n = 2`, `g1 = 0`, `g2 = 1`, `lam = 1 / 2`, and `fractional_floor_composition_NEGATIVE`, dropping the named hypothesis `hl` (`lam < 1`) at `lam = 2` while the other hypotheses still hold), so this round changed only this note (label alignment; count verified 7).
 
 ## Not claimed
 

@@ -133,6 +133,7 @@ theorem stationary_d_NEGATIVE :
   have hR : R = 2 := by linarith
   have ha : ∀ t : ℕ, 0 ≤ (fun t : ℕ => if t = 0 then y / 4 else 0) t := by
     intro t
+    show 0 ≤ if t = 0 then y / 4 else 0
     split
     · linarith
     · norm_num
@@ -148,7 +149,7 @@ theorem stationary_d_NEGATIVE :
       rw [cons_succ, hR]
       show 0 < 2 * (if s = 0 then y / 4 else 0) + y -
         (if s + 1 = 0 then y / 4 else 0)
-      rw [ite_eq_right (by omega)]
+      rw [ite_eq_right (Nat.succ_ne_zero s)]
       split
       · linarith
       · linarith
@@ -173,7 +174,6 @@ theorem stationary_d_NEGATIVE :
   have hRhs : (∑ t ∈ range (1 + 1), (1 : ℝ) ^ t * Real.log y) =
       2 * Real.log y := by
     norm_num [Finset.sum_range_succ, Finset.sum_range_one]
-    ring
   rw [hL, hRhs] at hle
   have hprod : Real.log (3 * y / 4) + Real.log (3 * y / 2) =
       Real.log (9 * y ^ 2 / 8) := by

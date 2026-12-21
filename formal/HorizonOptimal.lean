@@ -604,16 +604,15 @@ theorem witness_cons_feasible :
     unfold fK
     norm_num [Real.one_rpow]
   · refine ⟨?_, fun t : Fin 1 => ?_⟩
-    · show (fun i : Fin 2 => if i = 0 then (1 / 2 : ℝ) else 0) 0 = 1 / 2
+    · show (if (0 : Fin 2) = 0 then (1 / 2 : ℝ) else 0) = 1 / 2
       rw [ite_eq_left rfl]
     · have ht : t = 0 := Subsingleton.elim t 0
       subst ht
       constructor
-      · show (0 : ℝ) ≤ (fun i : Fin 2 => if i = 0 then (1 / 2 : ℝ) else 0) (0 : Fin 1).succ
+      · show (0 : ℝ) ≤ if (0 : Fin 1).succ = 0 then (1 / 2 : ℝ) else 0
         rw [ite_eq_right (by decide : ¬ ((0 : Fin 1).succ = 0))]
-      · show (fun i : Fin 2 => if i = 0 then (1 / 2 : ℝ) else 0) (0 : Fin 1).succ ≤
-          fK (1 / 2) 1 1 ((fun i : Fin 2 => if i = 0 then (1 / 2 : ℝ) else 0)
-            (0 : Fin 1).castSucc)
+      · show (if (0 : Fin 1).succ = 0 then (1 / 2 : ℝ) else 0) ≤
+          fK (1 / 2) 1 1 (if (0 : Fin 1).castSucc = 0 then (1 / 2 : ℝ) else 0)
         rw [ite_eq_right (by decide : ¬ ((0 : Fin 1).succ = 0)),
           ite_eq_left (by decide : (0 : Fin 1).castSucc = 0)]
         unfold fK
@@ -632,7 +631,7 @@ theorem cons_feasible_NEGATIVE_dropping_ha :
   intro h
   have h1 := (h.2 (0 : Fin (1 + 1))).2
   simp only [Fin.succ_zero_eq_one, Fin.cons_one, Fin.castSucc_zero, Fin.cons_zero] at h1
-  rw [ite_eq_left rfl] at h1
+  rw [ite_eq_left trivial] at h1
   unfold fK at h1
   norm_num [Real.one_rpow] at h1
 

@@ -317,7 +317,7 @@ fails, and no bounded solution exists (`beta_one_no_bounded`). -/
 theorem negative_1036_drop_hβ1 :
     0 ≤ (1 : ℝ) ∧ ¬ (1 : ℝ) < 1 ∧
       ¬ ∃ (v : ℕ → ℝ) (B : ℝ), (∀ t : ℕ, |v t| ≤ B) ∧ Solves 1 (fun _ : ℕ => (1 : ℝ)) v :=
-  ⟨le_rfl, lt_irrefl 1, beta_one_no_bounded⟩
+  ⟨zero_le_one, lt_irrefl 1, beta_one_no_bounded⟩
 
 end ForwardValuation
 

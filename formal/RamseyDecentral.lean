@@ -308,7 +308,7 @@ theorem path_return_witness :
         cons (1 / 2) 2 0 (fun _ : ℕ => (1 : ℝ)) 0) / (1 / 2) := by
   have hcons : ∀ t : ℕ, cons (1 / 2) 2 0 (fun _ : ℕ => (1 : ℝ)) t = 2 := by
     intro t
-    unfold cons RamseyConcave.fK
+    unfold RamseySufficient.cons RamseyConcave.fK
     show 2 * (1 : ℝ) ^ ((1 : ℝ) / 2) + (1 - 0) * 1 - 1 = 2
     rw [Real.one_rpow]
     norm_num
@@ -348,7 +348,7 @@ theorem path_return_NEGATIVE :
     norm_num
   have hcons4 : ∀ t : ℕ, cons (1 / 2) 2 0 (fun _ : ℕ => (4 : ℝ)) t = 4 := by
     intro t
-    unfold cons RamseyConcave.fK
+    unfold RamseySufficient.cons RamseyConcave.fK
     show 2 * (4 : ℝ) ^ ((1 : ℝ) / 2) + (1 - 0) * 4 - 4 = 4
     rw [hsqrt4]
     norm_num
