@@ -10,6 +10,8 @@
 'EndogenousLoopClosure.stockSettlement_of_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousLoopClosure.goodsBalance_of_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousLoopClosure.endogenous_loop_closes_PARTIAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousLoopClosure.loop_closes_flow_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndogenousLoopClosure.ownerConsumption_path' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousLoopClosure.loop_econ_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousLoopClosure.stockSettlement_of_conclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EndogenousLoopClosure.priceSlack_of_conclusion' depends on axioms: [propext, Classical.choice, Quot.sound]

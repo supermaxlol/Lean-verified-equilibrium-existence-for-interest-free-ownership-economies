@@ -61,10 +61,18 @@ do not meet, so this file uses 1771 alone and does not touch 1321,
   the 1771 share update unchanged. One institutional budget unit is
   read as one unit of output.
 
-**Primitive condition (not a gap).** `hPay : PayoutCoversSaving P`:
-`β/(1+β) ≤ 1 - retainedRate` for every type, so paid-out dividends
-cover new saving and owner consumption is nonnegative. Used only for
-that conclusion.
+**Per-owner financing.** The headline concludes, for every owner and
+date, that its escrow plus its pro-rata share of the stock covers its
+share of the draw and of the funding. `loop_closes_flow_form`
+recovers the earlier, stronger per-owner form (escrow alone covers
+the share, `FinancedInside`) whenever the earlier flow hypothesis
+`RetainedSettlement` holds, so nothing proved before is lost.
+
+**Owner consumption (separate corollary).** `ownerConsumption_path`:
+under the primitive condition `PayoutCoversSaving P`
+(`β/(1+β) ≤ 1 - retainedRate` for every type) every owner's
+consumption is nonnegative at every date. This condition is not a
+hypothesis of the headline.
 
 **What is derived about the stock.** Output splits exactly into
 paid-out dividends, wages and retention (`payout_split_of_legs`).
@@ -124,8 +132,10 @@ stock the rest. The institution's budget is wiped and refilled every
 date. `balanced_witness`: the equal-patience case, where exact
 settlement holds and shares are frozen.
 
-**NEGATIVEs.** `loop_fails_without_price`: drop `hPrice` (capacity
-below demand), keep `hSettle`, and the conclusion fails.
+**NEGATIVEs.** Each NEGATIVE keeps every other headline hypothesis (standing
+conditions, viable start) and drops one named gap.
+`loop_fails_without_price`: drop `hPrice` (capacity below demand),
+keep `hSettle`, and the conclusion fails.
 `loop_fails_excess_saving`: new saving exceeds investment, so the
 settlement gap fails from every starting stock, and so does the
 conclusion. `loop_fails_retained_short`: price and exact settlement
@@ -140,8 +150,7 @@ with unequal patience (kept from the first form).
 `idle_start_doomed_NEGATIVE`: no institutional strategy starting
 with the idle action is viable.
 
-**Status: PARTIAL.** Remaining hypotheses: `hPrice`, `hSettle`
-(plus the primitive condition `hPay`).
+**Status: PARTIAL.** Remaining hypotheses: `hPrice`, `hSettle`.
 Not claimed: optimality, kappa level, joint fixed point.
 PROVED only when the hypothesis list is empty.
 
@@ -494,7 +503,8 @@ the institution stays in K_I and in the OWRV kernel, ownership
 follows its law, the dated price clears the compute market, new
 saving does not exceed investment, the retained stock stays
 nonnegative, goods balance with the stock's drawdown included, and
-every owner's consumption is nonnegative. -/
+each owner's escrow plus its pro-rata share of the stock covers its
+share of the draw and of the institution's funding. -/
 def LoopConclusion (P : CanonicalPrimitives I κ J) (R0 : ℝ) (x0 : InstitutionalState)
     (d : ℕ → Disturbance) : Prop :=
   ∃ path : ℕ → LoopState I κ J,
@@ -513,7 +523,18 @@ def LoopConclusion (P : CanonicalPrimitives I κ J) (R0 : ℝ) (x0 : Institution
         (fun s => ((maintenanceAction (path s).inst).funding : ℝ)) t)
       (retainedStock P R0 (fun s => (path s).econ)
         (fun s => ((maintenanceAction (path s).inst).funding : ℝ)) (t + 1))) ∧
-    (∀ t i, 0 ≤ ownerConsumption (path t).econ i)
+    (∀ t i, (path t).econ.x i * (draw P (path t).econ
+        + ((maintenanceAction (path t).inst).funding : ℝ))
+      ≤ (path t).econ.esc i + (path t).econ.x i * retainedStock P R0
+        (fun s => (path s).econ) (fun s => ((maintenanceAction (path s).inst).funding : ℝ)) t)
+
+/-- Financing closes inside the economy at one date, flow form: new
+saving does not exceed investment, and every owner's escrow covers its
+pro-rata share of the draw and of the institution's funding. -/
+def FinancedInside (P : CanonicalPrimitives I κ J) (z : JointState I κ J)
+    (funding : ℝ) : Prop :=
+  settledSaving z ≤ investment P z ∧
+    ∀ i, z.x i * (investment P z - settledSaving z + funding) ≤ z.esc i
 
 /-! ## Lemmas used by the headline -/
 
@@ -761,8 +782,8 @@ theorem path_inst_eq {P : CanonicalPrimitives I κ J} {x0 : InstitutionalState}
 
 /-- **One theorem for the loop (PARTIAL).** From the Stage 1771
 primitives, a viable institutional start and any sequence of named
-disturbances, under the two named gaps `hPrice` and `hSettle` and the
-primitive condition `hPay`, there is a dated path on which every link of the loop holds
+disturbances, under the two named gaps `hPrice` and `hSettle`, there
+is a dated path on which every link of the loop holds
 at every date: production pays income that exhausts output, saving
 finances investment that builds next capital, ownership moves by the
 1181 saving step and concentrates on the most patient, ballots follow
@@ -770,8 +791,9 @@ shares, the institution absorbs the disturbance and stays in K_I and
 in its OWRV kernel, the dated price clears the compute market, new
 saving does not exceed investment, the retained escrow stock stays
 nonnegative while it pays the rest of investment and the institution,
-goods balance with the stock's drawdown included, and every owner's
-consumption is nonnegative.
+goods balance with the stock's drawdown included, and each owner's
+escrow plus its share of the stock covers its share of the draw and of
+the institution's funding.
 
 Remaining hypotheses: `hPrice`, `hSettle`. Not claimed:
 household optimality (1108), kappa level (1793), joint fixed point
@@ -780,8 +802,7 @@ theorem endogenous_loop_closes_PARTIAL (P : CanonicalPrimitives I κ J)
     (hP : Regular P) (R0 : ℝ) (x0 : InstitutionalState)
     (hx0 : InstitutionalViability x0) (d : ℕ → Disturbance)
     (hPrice : DatedPriceSlack P)
-    (hSettle : StockSettlement P R0 x0 d)
-    (hPay : PayoutCoversSaving P) :
+    (hSettle : StockSettlement P R0 x0 d) :
     LoopConclusion P R0 x0 d := by
   have hEq := econPath_equilibrium P hP
   have hlegs : ∀ t, StateLegs P (econPath P t) := hEq.1
@@ -804,8 +825,42 @@ theorem endogenous_loop_closes_PARTIAL (P : CanonicalPrimitives I κ J)
     exact (datedPrice_clears_iff P hP (hlegs t)).mpr (hPrice t)
   · -- goods balance with the stock (derived)
     exact goodsBalance_of_legs P hP.Lbar_pos (hlegs t) _ _
-  · -- owner consumption (derived from `hPay`)
-    exact ownerConsumption_nonneg P hP hPay (hlegs t) i
+  · -- per-owner financing from the stock (derived from `hSettle`)
+    obtain ⟨-, hx, -, -, -, -, -, -, -, -, -, -, hesc, -, -⟩ := hlegs t
+    have h1 : 0 ≤ retainedStock P R0 (econPath P) (fundingPath x0 d) t
+        + (econPath P t).retained - draw P (econPath P t) - fundingPath x0 d t :=
+      hSettle.2 (t + 1)
+    show (econPath P t).x i * (draw P (econPath P t) + fundingPath x0 d t)
+      ≤ (econPath P t).esc i
+        + (econPath P t).x i * retainedStock P R0 (econPath P) (fundingPath x0 d) t
+    rw [hesc i]
+    nlinarith [mul_nonneg (hx i).le h1]
+
+/-- **Flow form recovers the per-owner escrow conclusion.** When
+retention covers the draw and the funding at every date
+(`RetainedSettlement`, the earlier hypothesis), the loop conclusion
+holds from a zero stock and, at every date, each owner's escrow alone
+covers its share of the draw and of the funding (`FinancedInside`). -/
+theorem loop_closes_flow_form (P : CanonicalPrimitives I κ J)
+    (hP : Regular P) (x0 : InstitutionalState)
+    (hx0 : InstitutionalViability x0) (d : ℕ → Disturbance)
+    (hPrice : DatedPriceSlack P) (hFlow : RetainedSettlement P x0 d) :
+    LoopConclusion P 0 x0 d ∧
+      ∀ t, FinancedInside P (econPath P t) (fundingPath x0 d t) := by
+  refine ⟨endogenous_loop_closes_PARTIAL P hP 0 x0 hx0 d hPrice
+    (stockSettlement_of_flow le_rfl hFlow), fun t => ⟨(hFlow t).1, fun i => ?_⟩⟩
+  obtain ⟨-, hx, -, -, -, -, -, -, -, -, -, -, hesc, -, -⟩ :=
+    (econPath_equilibrium P hP).1 t
+  rw [hesc i]
+  exact mul_le_mul_of_nonneg_left (hFlow t).2 (hx i).le
+
+/-- **Owner consumption on the path.** Under the primitive condition
+`hPay` (paid-out dividends cover new saving), every owner's
+consumption is nonnegative at every date. -/
+theorem ownerConsumption_path (P : CanonicalPrimitives I κ J) (hP : Regular P)
+    (hPay : PayoutCoversSaving P) :
+    ∀ t i, 0 ≤ ownerConsumption (econPath P t) i := fun t i =>
+  ownerConsumption_nonneg P hP hPay ((econPath_equilibrium P hP).1 t) i
 
 /-- The loop path is the only economic path: any path meeting the
 conclusion carries the 1771 path (Stage 1771 uniqueness). -/
@@ -987,21 +1042,20 @@ theorem balanced_witness :
       ≤ (stateOf witnessPar (pairPath witnessPar t)).retained
     rw [(instPath_cut t).1, hbal t]
     norm_num [stateOf, dividendPool, witnessPar, famPar]
-  have hPay : PayoutCoversSaving witnessPar := fun i => by
-    norm_num [focKappa, witnessPar, famPar]
   exact ⟨hP, canonical_institutional_viability, hPrice, hSettle, hFund,
     endogenous_loop_closes_PARTIAL witnessPar hP 0 _ canonical_institutional_viability
-      _ hPrice (stockSettlement_of_flow le_rfl (retainedSettlement_of_exact hSettle hFund))
-      hPay,
+      _ hPrice (stockSettlement_of_flow le_rfl (retainedSettlement_of_exact hSettle hFund)),
     fun t => (instPath_cut t).2, hK⟩
 
 /-- **NEGATIVE: drop the price gap.** Same economy with capacity
-`1/2`. The settlement gap still holds and the institution starts
-viable, but compute demand at the dated price exceeds capacity, so
-the loop conclusion fails. -/
+`1/2`. Every other hypothesis of the headline holds (standing
+conditions, viable start, the stock settlement gap from a zero stock),
+but compute demand at the dated price exceeds capacity, so the loop
+conclusion fails. -/
 theorem loop_fails_without_price :
     Regular (famPar 3 (1 / 2) 10000 75 (1 / 2)) ∧
-      RetainedSettlement (famPar 3 (1 / 2) 10000 75 (1 / 2))
+      InstitutionalViability canonicalInstitutionalState ∧
+      StockSettlement (famPar 3 (1 / 2) 10000 75 (1 / 2)) 0
         canonicalInstitutionalState cutEveryDate ∧
       ¬ DatedPriceSlack (famPar 3 (1 / 2) 10000 75 (1 / 2)) ∧
       ¬ LoopConclusion (famPar 3 (1 / 2) 10000 75 (1 / 2)) 0
@@ -1034,7 +1088,8 @@ theorem loop_fails_without_price :
       ≤ (stateOf P (pairPath P t)).retained
     rw [(instPath_cut t).1, hbal t]
     norm_num [stateOf, dividendPool, hPdef, famPar]
-  refine ⟨hP, retainedSettlement_of_exact hS hF, fun h => hdem ?_, ?_⟩
+  refine ⟨hP, canonical_institutional_viability,
+    stockSettlement_of_flow le_rfl (retainedSettlement_of_exact hS hF), fun h => hdem ?_, ?_⟩
   · have := h 0
     rwa [show (econPath P 0).K = 10000 from by
       show (pairPath P 0).1 = 10000
@@ -1116,6 +1171,7 @@ investment (one tenth of output): saving has nowhere to go, the
 settlement gap fails and so does the loop conclusion. -/
 theorem loop_fails_excess_saving :
     Regular (famPar (5 / 2) (1 / 4) 10000 (125 / 2) 1) ∧
+      InstitutionalViability canonicalInstitutionalState ∧
       DatedPriceSlack (famPar (5 / 2) (1 / 4) 10000 (125 / 2) 1) ∧
       RetainedFundsAdministration (famPar (5 / 2) (1 / 4) 10000 (125 / 2) 1)
         canonicalInstitutionalState cutEveryDate ∧
@@ -1137,7 +1193,8 @@ theorem loop_fails_excess_saving :
     rw [hbal 0]
     norm_num [settledSaving, investment, stateOf, sOf, aggPatience, focKappa,
       dividendPool, hPdef, famPar, Fin.sum_univ_two]
-  refine ⟨hP, fun t => ?_, fun t => ?_, fun R0 => ⟨fun h => absurd (h.1 0) (not_le.mpr hgap),
+  refine ⟨hP, canonical_institutional_viability, fun t => ?_, fun t => ?_,
+    fun R0 => ⟨fun h => absurd (h.1 0) (not_le.mpr hgap),
     fun h => absurd ((stockSettlement_of_conclusion hP h).1 0) (not_le.mpr hgap)⟩⟩
   · rw [show (econPath P t).K = 10000 from by
       show (pairPath P t).1 = 10000
@@ -1159,6 +1216,7 @@ fails, owners' escrow cannot cover the institution and the loop
 conclusion fails. -/
 theorem loop_fails_retained_short :
     Regular (famPar 3 (1 / 2) 100 75 1) ∧
+      InstitutionalViability canonicalInstitutionalState ∧
       DatedPriceSlack (famPar 3 (1 / 2) 100 75 1) ∧
       SettlementMatchesInvestment (famPar 3 (1 / 2) 100 75 1) ∧
       ¬ StockSettlement (famPar 3 (1 / 2) 100 75 1) 0
@@ -1184,7 +1242,7 @@ theorem loop_fails_retained_short :
     norm_num [settledSaving, investment, stateOf, sOf, aggPatience, focKappa,
       dividendPool, hPdef, famPar, Fin.sum_univ_two]
   have hS0 : investment P (econPath P 0) = settledSaving (econPath P 0) := (hS 0).symm
-  refine ⟨hP, fun t => ?_, hS, fun h => ?_, ?_⟩
+  refine ⟨hP, canonical_institutional_viability, fun t => ?_, hS, fun h => ?_, ?_⟩
   · rw [show (econPath P t).K = 100 from by
       show (pairPath P t).1 = 100
       rw [hbal t]]
@@ -1594,7 +1652,7 @@ theorem moving_witness :
   have hPay := move_payout (1 / 2) le_rfl
   refine ⟨hP, canonical_institutional_viability, move_priceSlack _, hStock, hPay,
     endogenous_loop_closes_PARTIAL _ hP 0 _ canonical_institutional_viability
-      _ (move_priceSlack _) hStock hPay, fun t => ?_,
+      _ (move_priceSlack _) hStock, fun t => ?_,
     settlement_forces_equal_patience_NEGATIVE _ hP hne, fun t => ?_, ?_⟩
   · have := hflow t
     show _ ≤ _ + _ - _ - _
@@ -1623,6 +1681,7 @@ stock is at most `10000 - 800 t` and is negative by date `13`. The
 settlement gap and the loop conclusion fail. -/
 theorem stock_runs_dry_NEGATIVE :
     Regular (moveParR (1 / 10)) ∧
+      InstitutionalViability canonicalInstitutionalState ∧
       DatedPriceSlack (moveParR (1 / 10)) ∧
       PayoutCoversSaving (moveParR (1 / 10)) ∧
       (∀ t, settledSaving (econPath (moveParR (1 / 10)) t)
@@ -1662,7 +1721,8 @@ theorem stock_runs_dry_NEGATIVE :
     linarith
   have hnot : ¬ StockSettlement (moveParR (1 / 10)) 10000 canonicalInstitutionalState
       cutEveryDate := fun h => absurd (h.2 13) (not_le.mpr h13)
-  exact ⟨hP, move_priceSlack _, move_payout _ (by norm_num), move_saving_le _,
+  exact ⟨hP, canonical_institutional_viability, move_priceSlack _,
+    move_payout _ (by norm_num), move_saving_le _,
     hbound, h13, hnot, fun h => hnot (stockSettlement_of_conclusion hP h)⟩
 
 end EndogenousLoopClosure
@@ -1679,6 +1739,8 @@ end EndogenousLoopClosure
 #print axioms EndogenousLoopClosure.stockSettlement_of_flow
 #print axioms EndogenousLoopClosure.goodsBalance_of_legs
 #print axioms EndogenousLoopClosure.endogenous_loop_closes_PARTIAL
+#print axioms EndogenousLoopClosure.loop_closes_flow_form
+#print axioms EndogenousLoopClosure.ownerConsumption_path
 #print axioms EndogenousLoopClosure.loop_econ_unique
 #print axioms EndogenousLoopClosure.stockSettlement_of_conclusion
 #print axioms EndogenousLoopClosure.priceSlack_of_conclusion

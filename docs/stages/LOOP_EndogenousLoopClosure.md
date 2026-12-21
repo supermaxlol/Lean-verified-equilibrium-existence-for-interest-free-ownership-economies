@@ -27,8 +27,13 @@ date:
   funding.
 - Goods balance with the stock included: consumption, investment, the
   institution's funding and the change in the retained stock use up output.
-- Every owner's consumption (paid-out dividend less new saving) is
-  nonnegative.
+- Each owner's escrow plus its pro-rata share of the stock covers its share of
+  the draw and of the institution's funding.
+
+`loop_closes_flow_form`: under the earlier flow hypothesis (retention covers
+the draw and the funding at each date) the conclusion holds from a zero stock,
+and each owner's escrow alone covers its share (`FinancedInside`, the per-owner
+conclusion of the earlier version). So no earlier conclusion is dropped.
 
 ## The retained escrow stock
 
@@ -40,7 +45,9 @@ assumed:
 - output splits exactly into paid-out dividends, wages and retention
   (`payout_split_of_legs`);
 - goods balance with the stock's change included (`goodsBalance_of_legs`);
-- owner consumption is nonnegative under `hPay` (`ownerConsumption_nonneg`).
+- owner consumption is nonnegative under the primitive condition
+  `PayoutCoversSaving` (`ownerConsumption_path`, a separate corollary, not a
+  hypothesis of the headline).
 
 ## Remaining hypotheses (the open gaps used)
 
@@ -48,10 +55,6 @@ assumed:
 | --- | --- | --- | --- |
 | `hPrice : DatedPriceSlack P` | compute demand at the dated unit-cost price fits capacity at every date | B1 (1079, 1656 price pin) | yes, `priceSlack_of_conclusion` |
 | `hSettle : StockSettlement P R0 x0 d` | new saving does not exceed investment, and the retained stock never goes negative | 1105, and the fiscal revenue residual named OPEN in 1862 | yes, `stockSettlement_of_conclusion` |
-
-Primitive condition (not a gap): `hPay : PayoutCoversSaving P`,
-`β/(1+β) ≤ 1 - retainedRate` for every type. Used only for nonnegative owner
-consumption.
 
 Standing conditions (not gaps): `Regular P` (positivity, `0 < α < 1`,
 `0 < γ < 1`, `δ ≤ 1`, interior shares on the simplex, capacity), a viable
@@ -118,6 +121,9 @@ uses 1771 alone.
   shares are frozen.
 
 ## NEGATIVEs
+
+Each keeps every other headline hypothesis (standing conditions, viable
+institutional start) and drops one named gap.
 
 - `loop_fails_without_price`: capacity `1/2`. The settlement gap holds;
   demand at the dated price exceeds capacity; the conclusion fails.
