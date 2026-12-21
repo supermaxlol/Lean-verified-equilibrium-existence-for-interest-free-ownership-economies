@@ -1,5 +1,15 @@
 # Next release notes
 
+## Main count sync, 21 December 2026
+
+Main `667f5c0` through Stage 2040, including the PARTIAL loop theorem on the
+Stage 1771 core, has 1,889 modules and 16,289 audited declarations in
+`evidence/verification-manifest.json`. Main CI run 50755667167 succeeded in
+both jobs, with 0 formal errors, 0 formal warnings, 17 OWRV dependency
+warnings and no `sorryAx`. Latest published release remains v2.35 through
+Stage 1784, with 1,618 modules and 14,799 audited declarations. No tag,
+release or publish follows from this documentation sync.
+
 ## Merge record, stages 1785 to 1812, PARTIAL with debt register
 
 Stages 1785 to 1812 merge to main labelled exactly as they stand.

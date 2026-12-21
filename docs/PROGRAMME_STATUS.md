@@ -1,9 +1,12 @@
 # What has been constructed, proved and tested
 
-As of 17 December 2026. Release v2.35 (Stages up to 1784) has 1,618 Lean modules and
-14,799 audited declarations, verified by a fresh CI build of the whole library with
-0 errors and 0 warnings in formal modules. Unreleased branch work through Stage 1809
-has 1,643 modules and 14,968 audited declarations in the retained manifest; capstones
+As of 21 December 2026. Main through Stage 2040, including the PARTIAL loop theorem
+on the Stage 1771 core, has 1,889 Lean modules and 16,289 audited declarations in
+`evidence/verification-manifest.json`; main CI run 50755667167 succeeded in both
+jobs with 0 formal errors, 0 formal warnings, 17 OWRV dependency warnings and no
+`sorryAx`. This main state is not a published release. Latest published release
+v2.35 (Stages up to 1784) has 1,618 Lean modules and 14,799 audited declarations.
+Capstones
 remain PARTIAL and residual counts remain 0 closed-conditional, 2 NEGATIVE-bounded,
 10 PARTIAL survivors. Every audited declaration uses only the
 three standard axioms. The summary directly below was first written for v2.30 and is

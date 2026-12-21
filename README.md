@@ -3,12 +3,15 @@
 **Can an economy run on ownership instead of interest?
 We proved that it can, and a computer checked every step.**
 
-## Where we stand (v2.35, Stages up to 1784)
+## Where we stand (main through Stage 2040; latest release v2.35)
 
-Release v2.35 (Stages up to 1784) has 1,618 Lean modules and 14,799 audited declarations,
-verified by a fresh CI build of the whole library with 0 errors and 0 warnings in formal
-modules. Unreleased branch work through Stage 1809 has 1,643 modules and 14,968 audited
-declarations in the retained manifest; it is PARTIAL and is not a published release.
+Main through Stage 2040, including the PARTIAL loop theorem on the Stage 1771 core, has
+1,889 Lean modules and 16,289 audited declarations in
+`evidence/verification-manifest.json`. Main CI run 50755667167 succeeded in both jobs:
+retained evidence and fresh Lean build/axiom audit, with 0 formal errors, 0 formal
+warnings, 17 OWRV dependency warnings and no `sorryAx`. This main state is not a
+published release. Latest published release v2.35 (Stages up to 1784) has 1,618 Lean
+modules and 14,799 audited declarations.
 
 **In one sentence:** we have built, and a computer has checked, an integrated productive-ownership
 economy, within a stated class of models, that runs on ownership instead of interest. It clears its
@@ -92,7 +95,8 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** Release v2.35 has 1,618 Lean modules and 14,799 audited results, each resting only on
+- **Scale.** Main has 1,889 Lean modules and 16,289 audited results; release v2.35 has
+  1,618 Lean modules and 14,799 audited results, each resting only on
   the three standard axioms of mathematics. To our knowledge this is one of the largest
   machine-checked bodies of economic theory. Anyone can rebuild it from source.
 - **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always
