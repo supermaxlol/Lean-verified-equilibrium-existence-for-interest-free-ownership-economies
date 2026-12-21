@@ -1,5 +1,7 @@
 # Stage 1323: Viability and domain bounds
 
+File: [`formal/ViabilityAndDomainBounds.lean`](../../formal/ViabilityAndDomainBounds.lean) (31 audited declarations, matching 31 `#print axioms` lines; imports `ComputeProjectViabilityPath`, `ComputeSystemViability`, `ComputeEquilibriumViability`, `ViabilityForever`, `DynamicComputeEquilibriumState`, `ESCBookBudgetDynamics`). Label: **PARTIAL**, aligned with the formal header; not upgraded. The witness/NEGATIVE pair was already present, so no formal change was made in this backfill round; not compiled in this round and no CI verdict in evidence.
+
 **Status: PARTIAL.** Milestone 2 of the closure programme
 (1322--1326). Stages 1156, 1204, 1246 and 1275 characterised
 viability cumulatively on supplied paths and budgets; no stage
@@ -7,8 +9,7 @@ read the bounds off the transition rules of one state. This
 stage does that reading: positivity, capacity, cash, reserve
 and solvency bounds derived from the Stage 1237 stock
 transitions and the Stage 1252 dated-stock transition, with
-each bound's exact hypothesis named. Integrated in v2.32, compiled in the library;
-CI compiles the integrated library.
+each bound's exact hypothesis named. Not compiled in this backfill round; no CI verdict in evidence for this note alignment.
 
 ## The canonical-path interface
 
@@ -70,7 +71,7 @@ ranges from Stage 1237 `ParamsValid`.
   is Stage 1156 `Viable` at the path's own budget, capacity and
   investment paths, constant component rates and clearing
   predicate.
-- `viableBounds_iff_cumulative` (headline): exactly clearing
+- `supplied_path_bounds_iff_cumulative` (headline; the supplied path is in the name): exactly clearing
   plus three cumulative bounds -- replacement shortfall against
   capacity slack (Stage 1156 `viable_iff_cumulative`, cited),
   net flow against opening cash, reserve gap against opening
@@ -181,9 +182,9 @@ confirmation.
 
 Label before and after: PARTIAL.
 
-Witness. `viableBoundsForever_iff_cumulative_witness` applies the forever characterisation at the concrete path. Capacity is `4`. Cash is `5`.
+Witness. `viableBoundsForever_iff_cumulative_witness` applies `viableBoundsForever_iff_cumulative` by name at the concrete path (capacity `4`, cash `5`, floor `3`). Flag: this is the forever form, not a direct application of the finite-horizon headline `supplied_path_bounds_iff_cumulative`; the path itself is supplied/constant, so the bounds are read off a supplied path, not derived dynamics.
 
-NEGATIVE. `negative_positivity_not_bounds` and `negative_no_uniform_cap` are the negatives.
+NEGATIVE. Three NEGATIVE theorems are present: `finite_reserve_negative_bounds`, `negative_positivity_not_bounds` (dropping the named `step_bounds` cover hypotheses -- investment covering the floor, net flow covering cash, earmarking fitting free cash -- all three at once in one explicit step, not a single-hypothesis isolation), and `negative_no_uniform_cap`. Flag: the prose above still calls Stages 1317 and 1322 drafts; they are not imported by this module, but that description of the tree is stale.
 
 OPEN remainder. The witness path is constant. Non-constant path bounds rest on the general theorems.
 

@@ -1,5 +1,7 @@
 # Stage 1320: EndogenousFactorPriceClearing — prices formed by supply, demand and resources
 
+File: [`formal/EndogenousFactorPriceClearing.lean`](../../formal/EndogenousFactorPriceClearing.lean) (15 audited declarations, matching 15 `#print axioms` lines; imports `JointGoodsLabourComputeClearing`, `OperatorBestResponseCorrespondence`, `IntegratedNetwork`). Label: **PARTIAL**, aligned with the formal header; not upgraded. The witness/NEGATIVE pair was already present, so no formal change was made in this backfill round; not compiled in this round and no CI verdict in evidence.
+
 **Status: PARTIAL.** Milestone 1 price leg. The compute price,
 wage, rent, quantity, household spending and regime are derived
 from primitives; input prices, capacities, factor quantities and
@@ -171,6 +173,6 @@ Label before and after: PARTIAL.
 
 Witness. `endogenous_clearing_exists_witness` applies the headline at two operators with capacities `1 / 4` and `1 / 2`.
 
-NEGATIVE. `no_clearing_below_cost_or_capacity` and `network_price_not_pinned_by_technology` are the negatives.
+NEGATIVE. Three NEGATIVE theorems are present: `no_clearing_below_cost_or_capacity` (dropping the named positive-total-capacity hypothesis, and separately price at or above unit cost), `clearing_price_unique` (price/spending are not free supplied inputs), and `network_price_not_pinned_by_technology` (dropping a derived wage in the Stage 1079 network instance).
 
 OPEN remainder. Network wage and markup remain supplied in the network instance.

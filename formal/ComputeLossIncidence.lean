@@ -508,10 +508,10 @@ theorem equal_expected_incidence_not_equal_risk (c : ℝ) :
 classes bearing `1`, and law `π = 1`: statewise, expected-total and
 bearer-by-bearer expected incidence all equal the loss `2`. -/
 theorem incidence_exhausts_witness :
-    (∑ k : Fin 2, (1 : ℝ) = 2) ∧
-    (∑ _s : Unit, (1 : ℝ) * ∑ k : Fin 2, (1 : ℝ)
+    (∑ _k : Fin 2, (1 : ℝ) = 2) ∧
+    (∑ _s : Unit, (1 : ℝ) * ∑ _k : Fin 2, (1 : ℝ)
       = ∑ _s : Unit, (1 : ℝ) * 2) ∧
-    (∑ k : Fin 2, ∑ _s : Unit, (1 : ℝ) * (1 : ℝ)
+    (∑ _k : Fin 2, ∑ _s : Unit, (1 : ℝ) * (1 : ℝ)
       = ∑ _s : Unit, (1 : ℝ) * 2) := by
   have h := incidence_exhausts (S := Unit) (κ := Fin 2)
     (fun _ => 2) (fun _ _ => 1)

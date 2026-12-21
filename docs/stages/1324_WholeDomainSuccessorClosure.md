@@ -1,5 +1,7 @@
 # Stage 1324: Whole-domain successor closure
 
+File: [`formal/WholeDomainSuccessorClosure.lean`](../../formal/WholeDomainSuccessorClosure.lean) (37 audited declarations, matching 37 `#print axioms` lines; imports `EndogenousFiniteHorizonExistence`, `InvariantDomainAndTruncation`, `EndogenousDateConsistency`, `ComputeEquilibriumViability`). Label: **PARTIAL**, aligned with the formal header; not upgraded. The witness/NEGATIVE pair was already present, so no formal change was made in this backfill round; not compiled in this round and no CI verdict in evidence.
+
 **Status: PARTIAL.** Milestone 2 of the closure programme
 (1322--1326), verdict NEW in `CLOSURE_1317_1366_MAP.md`:
 Stage 1256 `GoodStates` is supplied, and successor adequacy,
@@ -136,8 +138,8 @@ about a real economy.
 
 Label before and after: PARTIAL.
 
-Witness. `equilibrium_from_kernel_witness` applies `equilibrium_from_kernel` at the concrete kernel state.
+Witness. `equilibrium_from_kernel_witness` applies `equilibrium_from_kernel` by name at a kernel state with unit stocks, giving equilibria at every horizon from that state; the parameters, menu, bounds and state are existential, inherited from Stage 1256 `equilibrium_witness`, not explicit numeric parameters in this module.
 
-NEGATIVE. `feasible_not_viable_kernel` shows the domain is strictly larger than the kernel.
+NEGATIVE. `feasible_not_viable_kernel` shows the domain is strictly larger than the kernel, supported by `zeroHours_in_domain`, `zeroHours_no_regime`, `zeroHours_not_mem_kernel`, `zeroHours_approx` and the general `not_mem_kernel_of_zero_hours`. The named hypothesis dropped is positive stored hours: the domain has no positive-hours clause, and at zero hours the regime's positive labour cannot equal the zero aggregate. Flag: the prose above still describes the Stage 1317/1322 port targets as drafts not yet landed, which is stale as a description of the tree.
 
 OPEN remainder. The witness step is stationary. A non-constant witness path is OPEN. Whole domain closure is false at the witness parameters.

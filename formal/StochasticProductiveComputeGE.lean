@@ -821,14 +821,17 @@ fails), pathwise solvency holds while law solvency under the unit
 law fails. The solvency chain leg of the assembly therefore needs
 the cash link; it is not automatic from the two cash objects alone. -/
 theorem assembly_drop_hlink_NEGATIVE :
-    ¬ (StochasticComputeSolvency.PathwiseSolvent
-          (fun (_ : ℕ → Fin 1) _ => (1 : ℝ)) →
-        StochasticComputeSolvency.LawSolvent (fun _ => (1 : ℝ))
-          (fun _ => (-1 : ℝ))) := by
+    ¬ ((StochasticComputeSolvency.PathwiseSolvent
+          (fun (_ : ℕ → Fin 1) (_ : ℕ) => (1 : ℝ))) →
+        (StochasticComputeSolvency.LawSolvent (S := Fin 1)
+          (fun (_ : Fin 1) => (1 : ℝ))
+          (fun (_ : Fin 1) => (-1 : ℝ)))) := by
   intro h
-  have hlaw := h (fun _ _ => by norm_num)
-  have h0 := hlaw 0 (by norm_num)
-  norm_num at h0
+  have hlaw := h (fun (_ : ℕ → Fin 1) (_ : ℕ) =>
+    (by norm_num : (0 : ℝ) ≤ 1))
+  have h0 := hlaw (0 : Fin 1) (by norm_num : (0 : ℝ) < 1)
+  have h0' : (0 : ℝ) ≤ -1 := h0
+  norm_num at h0'
 
 end StochasticProductiveComputeGE
 

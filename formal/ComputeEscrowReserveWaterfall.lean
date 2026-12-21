@@ -743,7 +743,8 @@ theorem headline_witness :
     (PrimaryEscrow.initial_valid witnessTerms
       (fun _ : Unit => (10 : ℝ)) (fun _ => by norm_num))
     (Or.inl rfl)
-  exact ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.2.1⟩
+  exact ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.2.1.1,
+    h.2.2.2.2.2.1.2.1⟩
 
 /-- **Strict NEGATIVE.** Same `witnessTerms`, cash `10` and
 collecting phase as `headline_witness`, dropping the single named

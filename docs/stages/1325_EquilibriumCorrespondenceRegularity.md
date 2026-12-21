@@ -173,7 +173,9 @@ demand; any number about a real economy.
 
 ## Priority 1 and 3 audit
 
-Label before and after: PARTIAL.
+Label before and after: PARTIAL (formal header and this note agree).
+Declarations: 30, each with qualified `#print axioms`.
+Not compiled in this round; CI compiles the integrated library.
 
 Witness. `economicBR_values_regular_witness` applies the regularity headline at the concrete signal.
 

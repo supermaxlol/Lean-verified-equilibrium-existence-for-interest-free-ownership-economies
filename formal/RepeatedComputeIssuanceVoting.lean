@@ -805,7 +805,7 @@ theorem vote_not_funding (v : RepeatedVote I) (hlo : v.lo = 1) :
 /-- Concrete repeated vote for the strict witness/NEGATIVE pair:
 two owners, issue size `1`, low rule `0`, constant saving weights
 `1`, share vote weights, equal initial shares `1 / 2`. -/
-def witnessVote : RepeatedVote (Fin 2) where
+noncomputable def witnessVote : RepeatedVote (Fin 2) where
   γ := 1
   lo := 0
   saveW := fun _ _ => 1

@@ -740,8 +740,6 @@ theorem hstat_necessary_same_model :
       · norm_num [Matrix.cons_val_zero, Matrix.cons_val_one,
           Matrix.head_cons]
   · simp [Fintype.sum_prod_type, Fin.sum_univ_two]
-    norm_num [Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons]
   · intro hstat
     have h := hstat (0, 0)
     norm_num [gridKernel, witnessTech, witnessPolicy,

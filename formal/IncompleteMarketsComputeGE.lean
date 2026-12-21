@@ -397,7 +397,6 @@ theorem zero_net_supply_clearing_witness :
     rw [Fin.sum_univ_two]
     funext _j
     simp only [Pi.add_apply, Pi.zero_apply]
-    rw [ite_eq_left rfl, ite_eq_right (by decide : ¬ ((1 : Fin 2) = 0))]
     norm_num
   exact zero_net_supply_clearing
     (θh := fun i (_ : Unit) => if i = 0 then (1 : ℝ) else -1)

@@ -1,6 +1,7 @@
 # Stage 1332: CompactStochasticCapitalState
 
-**Status: PARTIAL.** Integrated in v2.32, compiled in the library; CI compiles the integrated library.
+**Status: PARTIAL.** Not compiled in this backfill pass; no compile verdict is claimed here — CI on the integrated library is the verdict.
+Declarations: 29, each with a qualified `#print axioms`.
 
 Milestone 4 (stochastic closure), first target. Stage 1278 put state
 prices on a truncated simplex and Stage 1281 put compute capital on a
@@ -80,7 +81,9 @@ subsequential convergence of grid means; the boundaries below.
 
 ## Non-vacuity witness
 
-`compact_state_witness`: Stage 1281 two-state instance (kernel
+`compact_state_witness` and `compact_stochastic_capital_state_witness`
+(the latter applies the headline `compact_stochastic_capital_state`
+by name): Stage 1281 two-state instance (kernel
 `p = 1/4`, `q = 1/2`, outflow `1/2`, investment `1/4`, grid `{0,1}`)
 at caps `Kmax = Rmax = 1`, `d = 1/2`, `qmin = 1/4`. Every headline
 hypothesis holds with numbers; invariance derived; explicit invariant

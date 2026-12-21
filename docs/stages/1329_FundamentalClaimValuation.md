@@ -1,12 +1,9 @@
 # Stage 1329 — FundamentalClaimValuation
 
 **Label: PARTIAL.** Milestone 3 (infinite horizon), target 1329.
-Integrated in v2.32, compiled in the library; CI compiles the integrated library. Manifest,
-lakefile and axiom-log entries follow CI confirmation. Local
-compile was attempted and stopped at import resolution: no
-oleans for `TransversalityNoBubble` /
-`RiskAdjustedComputeEquityValuation` exist in the local build
-tree, so no local verdict is claimed.
+Not compiled in this round; CI compiles the integrated library.
+Manifest, lakefile and axiom-log entries follow CI confirmation.
+No local verdict is claimed.
 
 ## Gap addressed
 
@@ -31,7 +28,7 @@ hypothesis discharged. Transversality is Stage 1272 derived.
 Stage 1210 `value_fixed_point` identifies the discounted sum of
 the constant required stream with `par.ph`.
 
-## Declarations (11)
+## Declarations (12, each with qualified `#print axioms`)
 
 - `requiredDividend` — distribution level the constant claim
   price requires at type `i`'s patience.
@@ -72,6 +69,11 @@ the constant required stream with `par.ph`.
   fundamental sum every date, Stage 1210 discounted sum `1`,
   required distribution at stationary parameters `1`. Does not
   assert the canonical distribution equals the required level.
+- `pricing_iff_required_witness` — pricing characterisation and
+  positive required distribution at the concrete infinite
+  equilibrium. This is not a witness for the headline
+  `fundamental_claim_valuation`: no concrete `PricedClaim` is
+  exhibited, so the headline witness remains OPEN.
 
 ## Supplied vs derived
 
@@ -120,7 +122,7 @@ optimality; any number about a real economy.
 
 ## Priority 1 and 3 audit
 
-Label before and after: PARTIAL.
+Label before and after: PARTIAL (formal header and this note agree).
 
 Witness. `pricing_iff_required_witness` applies the pricing characterisation at the concrete infinite equilibrium.
 

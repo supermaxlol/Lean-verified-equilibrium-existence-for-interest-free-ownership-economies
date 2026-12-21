@@ -1,5 +1,7 @@
 # Stage 1321 — DeterministicEndogenousEquilibrium
 
+File: [`formal/DeterministicEndogenousEquilibrium.lean`](../../formal/DeterministicEndogenousEquilibrium.lean) (16 audited declarations, matching 16 `#print axioms` lines; imports `EndogenousFiniteHorizonExistence`, `EndogenousReproducingEconomy`, `FinalCapstone`). Label: **PARTIAL**, aligned with the formal header; not upgraded. The witness/NEGATIVE pair was already present, so no formal change was made in this backfill round; not compiled in this round and no CI verdict in evidence.
+
 **Status: PARTIAL.** Draft only, not compiled; CI compiles the integrated library.
 Milestone 1 (1317–1321) closing stage, per
 `CLOSURE_1317_1366_MAP.md`: base 1186 assembly, 1255 derived
@@ -124,8 +126,8 @@ stocks in the state; any number about a real economy.
 
 Label before and after: PARTIAL.
 
-Witness. `deterministic_exists_witness` applies `deterministic_exists` at the concrete economy. It gives every horizon and an infinite path.
+Witness. `deterministic_exists_witness` applies `deterministic_exists` by name. It gives every horizon and an infinite path, with labour `1 / 4` and unit stocks; the parameters, menu, bounds and state themselves are existential, inherited from Stage 1256 `equilibrium_witness`, not explicit numeric parameters in this module.
 
-NEGATIVE. `boundaries_negative` covers zero hardware price, non stationary replacement, and the unit cost pin.
+NEGATIVE. `boundaries_negative` covers zero hardware price, non-stationary replacement, and the unit cost pin. The clean named-hypothesis leg is stationarity dropped (`δ = 1 / 2`, `K = 2`, `alloc = 0`: accumulation holds, exact replacement fails); the `ph = 0` settlement leg turns on `invCOf` at zero price and is not counted here as a clean single-hypothesis NEGATIVE. Flag: the interface-hypotheses prose above still describes Stages 1317--1320 as drafts not imported, which is stale as a description of the tree even though this module's import list is unchanged.
 
 OPEN remainder. The witness path is stationary. A non-constant witness path is OPEN.

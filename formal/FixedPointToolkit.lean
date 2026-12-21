@@ -647,14 +647,16 @@ theorem brouwer_interface_witness :
     have h := x.2.2
     rw [Fin.sum_univ_two] at h
     exact h
+  have hx0 : x.1 (0 : Fin 2) = 1 / 2 := by linarith
+  have hx1 : x.1 (1 : Fin 2) = 1 / 2 := by linarith
   funext s
   fin_cases s
   · show x.1 (0 : Fin 2) = ![(1 / 2 : ℝ), 1 / 2] 0
     simp only [Matrix.cons_val_zero]
-    linarith
+    exact hx0
   · show x.1 (1 : Fin 2) = ![(1 / 2 : ℝ), 1 / 2] 1
-    simp only [Matrix.cons_val_one, Matrix.head_cons]
-    linarith
+    simp only [Matrix.cons_val_one, Matrix.cons_val_zero]
+    exact hx1
 
 #print axioms FixedPointToolkit.brouwer_interface_witness
 

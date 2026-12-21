@@ -1,7 +1,7 @@
 # Stage 1334 — PathwiseSolvencyAndRiskSharing
 
 **Label: PARTIAL.** Milestone 4 (stochastic closure), target
-1334. Integrated in v2.32, compiled in the library; CI compiles the integrated library.
+1334. Not compiled in this backfill pass; no compile verdict is claimed here — CI on the integrated library is the verdict.
 Manifest, lakefile and axiom-log entries follow CI
 confirmation. No local Lean compile is claimed.
 
@@ -51,9 +51,9 @@ Stage 1331 pattern.
   cash path and state-cash link, income, balanced transfer,
   loss, exhausting incidence, Stage 1317 interface `Prop`
   field. Each field own line and type.
-- `package_solvency_chain`, `package_accounting` — chain and
+- `package_solvency_chain`, `supplied_package_accounting_bundle` — chain and
   accounting at one package.
-- `pathwise_solvency_and_risk_sharing` (headline) — pathwise
+- `supplied_package_solvency_and_accounting_bundle` (headline) — pathwise
   solvency implies law/expected solvency, zero insolvent mass,
   aggregate conservation with some-household form, statewise
   and expected incidence exhaustion, interface passed through.

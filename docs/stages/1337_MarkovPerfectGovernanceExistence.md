@@ -100,3 +100,19 @@ Witness. `markov_perfect_governance_witness` already applies `admissible_equilib
 NEGATIVE. Eight named negatives cover constant cycles, pure ballots, quota, discount one, uniqueness, invariant laws, and agenda dependence.
 
 OPEN remainder. Ballot game Markov perfect equilibrium remains OPEN.
+
+Backfill recheck (2026-12-21): no `Witness1337` module; the pair is
+already in `formal/MarkovPerfectGovernanceExistence.lean`
+(823 lines, 30 declarations, 30 qualified `#print axioms`).
+`markov_perfect_governance_witness` applies
+`admissible_equilibrium_exists` by name at `cycleData`
+(`Fin 3`, weights `1 / 3`, quotas `1 / 2`, discount `1 / 2`, payoff
+bound `2`, `V 0 0 = 18 / 7`); principal NEGATIVE
+`negative_quota_below_half_both_beat` drops the quota-at-least-half
+hypothesis (`quotas_ge_half`) — at quota `1 / 4` both sides beat at
+once — and `negative_no_pure_ballot_equilibrium` refutes pure ballot
+existence on `matchingPenniesGame`. Eight NEGATIVEs in total, as
+listed above. Label remains PARTIAL, not upgraded; ballot
+Markov-perfect existence remains OPEN. This recheck was note-only
+and not compiled locally; no compile verdict is claimed for this
+round.

@@ -21,7 +21,7 @@ capital, shares and price uniformly. Cash/reserve/escrow/
 retained/labour have floors only in the base: ceilings are
 supplied data (`SuppliedCaps`), never derived — hence PARTIAL.
 
-## Declarations (14, qualified `#print axioms` on each)
+## Declarations (15, qualified `#print axioms` on each)
 
 - `uniformConstant`, `SuppliedCaps` (supplied ceilings, each
   field own line/type).
@@ -52,6 +52,10 @@ supplied data (`SuppliedCaps`), never derived — hence PARTIAL.
   at constant family `1`, `B = 1`. Abstract only.
 - `uniform_bounds_witness` — non-vacuity, below.
 - `regression1276Boundaries` — 1276 `boundaries_m5` cited.
+- `negative_unbounded_cash_path_no_uniform_bound` (NEGATIVE) —
+  cash path `t` bounded on every finite horizon, no single
+  uniform bound; abstract cash path, not the concrete witness
+  economy, dropping the closed good set / supplied caps.
 
 ## Non-vacuity witness
 
@@ -120,7 +124,8 @@ per 1276.
 
 ## Priority 1 and 3 audit
 
-Label before and after: PARTIAL.
+Label before and after: PARTIAL (formal header and this note agree).
+Not compiled in this round; CI compiles the integrated library.
 
 Witness. `uniform_bounds_witness` already applies `canonical_uniform_bounds` at the concrete economy.
 
