@@ -19,3 +19,5 @@ factor this period and `e h ≥ 0` its new contribution.
 (vi) `equal_returns`: with equal returns and no contributions, shares never change.
 
 Limits: returns are given, not derived from an equilibrium; convergence of shares under random returns is open.
+
+Four tests: `entry_witness` constructs shares `(1,0)`, returns `(1,2)` and contributions `(0,1)`, then applies `entry` to household `1`. `entry_NEGATIVE` drops the named hypothesis `heh` (positive contribution) by moving the contribution to household `0`: household `1` keeps share `0`. Composition: OPEN — this module imports only Mathlib, so no earlier stage theorem is used. Hollow: positivity of the next share is derived from the raw-share formula, not supplied.

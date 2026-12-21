@@ -62,6 +62,23 @@ theorem threshold_trade {k : ℕ} (hk : 0 < k) (hkn : k ≤ Fintype.card A) :
   · simp [accept, yes, hkn]
   · simp [accept, yes]; omega
 
+/-- Witness: three attesters and threshold `2`; `threshold_trade` applies:
+unanimous yes is accepted and unanimous no is rejected. -/
+theorem threshold_trade_witness :
+    ∃ k : ℕ, 0 < k ∧ k ≤ Fintype.card (Fin 3) ∧
+      accept k (fun _ : Fin 3 => true) = true ∧ accept k (fun _ : Fin 3 => false) = false :=
+  ⟨2, by norm_num, by simp, threshold_trade (by norm_num) (by simp)⟩
+
+/-- NEGATIVE: dropping the named hypothesis `hkn` (threshold at most the
+number of attesters) with threshold `4` and three attesters, even unanimous
+yes is rejected, so the conclusion of `threshold_trade` fails. -/
+theorem threshold_trade_NEGATIVE :
+    ∃ k : ℕ, 0 < k ∧ ¬ k ≤ Fintype.card (Fin 3) ∧
+      ¬ (accept k (fun _ : Fin 3 => true) = true ∧
+        accept k (fun _ : Fin 3 => false) = false) := by
+  refine ⟨4, by norm_num, by simp, ?_⟩
+  simp [accept, yes]
+
 end EvidenceInterface
 
 end
@@ -71,3 +88,5 @@ end
 #print axioms EvidenceInterface.honest_accepts
 #print axioms EvidenceInterface.few_liars_reject
 #print axioms EvidenceInterface.threshold_trade
+#print axioms EvidenceInterface.threshold_trade_witness
+#print axioms EvidenceInterface.threshold_trade_NEGATIVE

@@ -95,9 +95,78 @@ theorem saver_wins_ae {q : Sx → ℝ} (hq1 : ∑ s, q s = 1) {π : Hh → Sx �
     exact Real.log_pos hβ
   exact ratio_zero_ae hq1 hπ (by linarith) hpos hm hind hid hlaw hT hstep
 
+/-- Concrete equal beliefs for the witness and NEGATIVE: both households put
+`1 / 2` on each state. -/
+def witnessπ : Fin 2 → Fin 2 → ℝ := ![![1 / 2, 1 / 2], ![1 / 2, 1 / 2]]
+
+/-- The realised state is always state `0` (so `q = ![1, 0]`). -/
+def witnessω (_i : ℕ) (_x : Unit) : Fin 2 := 0
+
+/-- Wealths with household `0` doubling each period (saving ratio `β = 2`). -/
+def witnessT (_x : Unit) (n : ℕ) (h : Fin 2) : ℝ := if h = 0 then 2 ^ n else 1
+
+/-- Wealths with household `0` halving each period (saving ratio `β = 1 / 2`). -/
+def negT (_x : Unit) (n : ℕ) (h : Fin 2) : ℝ := if h = 0 then (1 / 2) ^ n else 1
+
+/-- Witness: `saver_wins_ae` applied to equal beliefs `witnessπ`, saving ratio
+`β = 2`, state `0` realised for sure and wealths `witnessT`: household `1`'s
+wealth vanishes relative to household `0`'s almost surely. -/
+theorem saver_wins_ae_witness :
+    ∀ᵐ x ∂(MeasureTheory.Measure.dirac ()),
+      Tendsto (fun n => witnessT x n 1 / witnessT x n 0) atTop (𝓝 0) := by
+  refine saver_wins_ae (q := ![1, 0]) (π := witnessπ) (h := 0) (k := 1) (β := 2)
+    (ω := witnessω) (T := witnessT) ?_ ?_ rfl (by norm_num) ?_ ?_ ?_ ?_ ?_ ?_
+  · norm_num [Fin.sum_univ_two]
+  · intro h s
+    fin_cases h <;> fin_cases s <;> norm_num [witnessπ]
+  · intro i
+    exact measurable_const
+  · intro i j _
+    exact ProbabilityTheory.indepFun_const_left 0 _
+  · intro i
+    exact IdentDistrib.refl measurable_const.aemeasurable
+  · intro s
+    fin_cases s <;> simp [witnessω]
+  · intro x t h
+    unfold witnessT
+    split <;> positivity
+  · intro x t
+    norm_num [witnessT, witnessπ, witnessω, pow_succ]
+
+/-- NEGATIVE for `saver_wins_ae`, dropping the named hypothesis `hβ`
+(`1 < β`): in the same model with saving ratio `β = 1 / 2` and wealths `negT`
+satisfying the step equation, household `1`'s relative wealth is `2 ^ n`, which
+does not tend to `0`, so the conclusion fails. -/
+theorem saver_wins_ae_NEGATIVE :
+    (∑ s, (![1, 0] : Fin 2 → ℝ) s = 1) ∧ (∀ h s, 0 < witnessπ h s) ∧
+    witnessπ 0 = witnessπ 1 ∧ ¬ (1 < (1 / 2 : ℝ)) ∧
+    (∀ x t, negT x (t + 1) 0 / negT x (t + 1) 1
+      = negT x t 0 / negT x t 1 * ((1 / 2) * (witnessπ 0 (witnessω t x)
+        / witnessπ 1 (witnessω t x)))) ∧
+    ¬ ∀ᵐ x ∂(MeasureTheory.Measure.dirac ()),
+      Tendsto (fun n => negT x n 1 / negT x n 0) atTop (𝓝 0) := by
+  refine ⟨by norm_num [Fin.sum_univ_two],
+    fun h s => by fin_cases h <;> fin_cases s <;> norm_num [witnessπ],
+    rfl, by norm_num, ?_, ?_⟩
+  · intro x t
+    norm_num [negT, witnessπ, witnessω, pow_succ]
+  · intro hcon
+    have hfalse : ∀ᵐ x ∂(MeasureTheory.Measure.dirac ()), False :=
+      hcon.mono fun x hx => by
+        have heq : (fun n => negT x n 1 / negT x n 0) = fun n => (2 : ℝ) ^ n := by
+          funext n
+          simp [negT, one_div, ← inv_pow]
+        rw [heq] at hx
+        exact not_tendsto_atTop_of_tendsto_nhds hx
+          (tendsto_pow_atTop_atTop_of_one_lt (by norm_num : (1 : ℝ) < 2))
+    rw [MeasureTheory.ae_iff] at hfalse
+    simp at hfalse
+
 end SelectionDrift
 
 end
 
 #print axioms SelectionDrift.ratio_zero_ae
 #print axioms SelectionDrift.saver_wins_ae
+#print axioms SelectionDrift.saver_wins_ae_witness
+#print axioms SelectionDrift.saver_wins_ae_NEGATIVE

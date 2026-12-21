@@ -17,3 +17,5 @@ Stage 540 lets owners vote on the scale share `σ` when they value only the grow
 Status: PROVED. Concavity is assumed, not derived: the min-of-sides bound of stage 537 is concave when both sides are
 (e.g. affine), and payout `1 − σ` is affine. Owners who value payout highly may vote for less scale than growth
 alone would pick; whether that is good is not a question this stage answers.
+
+Four tests: `payout_vote_witness` constructs two weight-`1` owners with payout part `1 - σ` and growth part `σ / 2`, both concave and continuous, then applies `payout_vote`. `payout_vote_NEGATIVE` drops the named hypothesis `hw` (nonnegative weights): with weights `(-1,0)` every share fails against itself (`-1 ≤ -2` is false). Composition: passes — `payout_vote` uses stage 494's `PoolVote.condorcet`. Hollow: the undefeated share is derived from concavity via the median voter result, not supplied.

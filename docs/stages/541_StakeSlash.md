@@ -23,3 +23,5 @@ with the outcome, not truth, since the truth is not observed. Truth is one equil
 coordinated false reports needs something outside this game (an outside check on outcomes, challenge rounds,
 independence of attesters). Stage 549 (`ChallengeRound`) adds a challenge round with an outside check; stage 547
 (`PivotalAttester`) treats pivotal attesters. Groups of deviators are not covered.
+
+Four tests: `truthful_equilibrium_witness` constructs three attesters, threshold `2`, reward `2`, stake `1`, private gain `5` and truth yes, then applies `truthful_equilibrium`. `truthful_equilibrium_NEGATIVE` drops the named hypothesis `hk2` (`2 ≤ k`): with threshold `1` and truth no, deviating to yes pays `7 > 2`. Composition: OPEN for the headline — the proof uses this module's own `acc_update` and stage 539's `Y` definition, but no earlier stage theorem. Hollow: the equilibrium inequality is derived from outcome invariance, not supplied.

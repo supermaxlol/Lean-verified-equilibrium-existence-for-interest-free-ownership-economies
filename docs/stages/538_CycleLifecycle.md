@@ -18,3 +18,5 @@ into the expense bucket `x` (suppliers, workers), and the rest goes to household
 
 Status: PROVED at the level of the period accounts. Stage 543 (`CycleEmbed`) embeds the settle step into stage
 524's equilibrium; the wind-down branch needs project failure in stage 524 and remains OPEN.
+
+Four tests: `wind_total_witness` constructs claims `3, 4`, owner shares `1/4, 3/4`, household cash `1, 2` and firm cash `10`, then applies `wind_total`. `wind_total_NEGATIVE` drops the named hypothesis `hσ` (shares sum to one): with both shares `1` the wind-down total rises from `14` to `17`. Composition: passes — `wind_total` uses stage 529's `Restructuring.paid_sum` inside stage 530's accounts. Hollow: total conservation is derived from the payout identity, not supplied.

@@ -107,6 +107,51 @@ theorem accurate_gains {q : Sx → ℝ} (hq : ∀ s, 0 < q s) (hq1 : ∑ s, q s 
   rw [Finset.sum_congr rfl fun s _ => e s, Finset.sum_neg_distrib]
   linarith
 
+/-- Witness: two states with true probabilities `(1/2, 1/2)`; household `0`
+holds the true belief and household `1` believes `(1/4, 3/4)`;
+`accurate_gains` applies to the pair. -/
+theorem accurate_gains_witness :
+    ∃ (q : Fin 2 → ℝ) (π : Fin 2 → Fin 2 → ℝ) (h k : Fin 2),
+      (∀ s, 0 < q s) ∧ (∑ s, q s = 1) ∧ (∀ h s, 0 < π h s) ∧
+      (∀ h, ∑ s, π h s = 1) ∧ π h = q ∧
+      0 ≤ ∑ s, q s * (Real.log (π h s) - Real.log (π k s)) ∧
+      (π k ≠ q → 0 < ∑ s, q s * (Real.log (π h s) - Real.log (π k s))) := by
+  refine ⟨![1 / 2, 1 / 2], ![![1 / 2, 1 / 2], ![1 / 4, 3 / 4]], 0, 1,
+    fun s => by fin_cases s <;> norm_num,
+    by simp [Fin.sum_univ_two]; norm_num,
+    fun h s => by fin_cases h <;> fin_cases s <;> norm_num,
+    fun h => by fin_cases h <;> simp [Fin.sum_univ_two] <;> norm_num,
+    rfl, ?_⟩
+  exact accurate_gains (fun s => by fin_cases s <;> norm_num)
+    (by simp [Fin.sum_univ_two]; norm_num)
+    (fun h s => by fin_cases h <;> fin_cases s <;> norm_num)
+    (fun h => by fin_cases h <;> simp [Fin.sum_univ_two] <;> norm_num) rfl
+
+/-- NEGATIVE: dropping the named hypothesis `htrue` (household `h` holds the
+true belief) by swapping the households in the same economy, the expected
+log-ratio change is strictly negative, so the conclusion fails. -/
+theorem accurate_gains_NEGATIVE :
+    ∃ (q : Fin 2 → ℝ) (π : Fin 2 → Fin 2 → ℝ) (h k : Fin 2),
+      (∀ s, 0 < q s) ∧ (∑ s, q s = 1) ∧ (∀ h s, 0 < π h s) ∧
+      (∀ h, ∑ s, π h s = 1) ∧ ¬ π h = q ∧
+      ¬ 0 ≤ ∑ s, q s * (Real.log (π h s) - Real.log (π k s)) := by
+  refine ⟨![1 / 2, 1 / 2], ![![1 / 2, 1 / 2], ![1 / 4, 3 / 4]], 1, 0,
+    fun s => by fin_cases s <;> norm_num,
+    by simp [Fin.sum_univ_two]; norm_num,
+    fun h s => by fin_cases h <;> fin_cases s <;> norm_num,
+    fun h => by fin_cases h <;> simp [Fin.sum_univ_two] <;> norm_num,
+    fun h => by have := congrFun h 0; norm_num at this, ?_⟩
+  have hpos := (accurate_gains (q := ![1 / 2, 1 / 2])
+    (π := ![![1 / 2, 1 / 2], ![1 / 4, 3 / 4]]) (h := 0) (k := 1)
+    (fun s => by fin_cases s <;> norm_num)
+    (by simp [Fin.sum_univ_two]; norm_num)
+    (fun h s => by fin_cases h <;> fin_cases s <;> norm_num)
+    (fun h => by fin_cases h <;> simp [Fin.sum_univ_two] <;> norm_num) rfl).2
+    (fun h => by have := congrFun h 0; norm_num at this)
+  simp only [Fin.sum_univ_two] at hpos ⊢
+  norm_num at hpos ⊢
+  linarith
+
 end MarketSelection
 
 end
@@ -116,3 +161,5 @@ end
 #print axioms MarketSelection.kl_nonneg
 #print axioms MarketSelection.drift_eq_kl
 #print axioms MarketSelection.accurate_gains
+#print axioms MarketSelection.accurate_gains_witness
+#print axioms MarketSelection.accurate_gains_NEGATIVE

@@ -80,6 +80,26 @@ theorem no_increasing_differences :
   have h2 : Real.log (81 / 944) < Real.log (273 / 2360) := Real.log_lt_log (by norm_num) (by norm_num)
   linarith
 
+/-- Witness: `favourite_flips` applied to the concrete profiles `S0` and `S1`
+(via `S0_fix` and `S1_fix`): household 0 strictly prefers full pooling at the
+rate-0 profile and strictly prefers no pooling at the rate-1 profile. -/
+theorem favourite_flips_witness : val S0 0 < val S0 1 ∧ val S1 1 < val S1 0 :=
+  ⟨favourite_flips.1 S0 S0_fix, favourite_flips.2 S1 S1_fix⟩
+
+/-- NEGATIVE for `profile_zero`, dropping the named hypothesis `hT` (the profile
+is a stage 509 fixed point at anticipated rate 0): the zero profile is not `S0`,
+so the uniqueness conclusion fails without `hT`. -/
+theorem profile_zero_NEGATIVE :
+    ∃ T : Fin 2 → ℝ, ¬ (∀ h, T h = best 0 2 (γ h) (y h) (∑ k, T k)) ∧ T ≠ S0 := by
+  refine ⟨fun _ => 0, ?_, ?_⟩
+  · intro hc
+    have h := profile_zero hc
+    have h0 := congrFun h 0
+    norm_num [S0] at h0
+  · intro h
+    have h0 := congrFun h 0
+    norm_num [S0] at h0
+
 end ForeseenCounter
 
 end
@@ -87,3 +107,5 @@ end
 #print axioms ForeseenCounter.profile_zero
 #print axioms ForeseenCounter.favourite_flips
 #print axioms ForeseenCounter.no_increasing_differences
+#print axioms ForeseenCounter.favourite_flips_witness
+#print axioms ForeseenCounter.profile_zero_NEGATIVE

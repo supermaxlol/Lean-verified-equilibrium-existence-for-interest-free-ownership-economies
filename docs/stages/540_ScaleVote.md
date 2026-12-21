@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/ScaleVote.lean`](../../formal/ScaleVote.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx; 1 linter warning, not errors).
+File: [`formal/ScaleVote.lean`](../../formal/ScaleVote.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 6 clean audits, no sorryAx; 1 linter warning, not errors).
 
 Label: **proved**, under the assumptions below.
 
@@ -22,3 +22,10 @@ two sides (`A k`, `B k`), and values `σ` through `h k (φ k σ)` with `h k` ris
 Limits: owners here value the growth bound only. Owners who also value what is paid out now are stage 548
 (`PayoutVote`): a median share still exists with concave values, and the vote need not pick the growth-maximising share. The bound is a sufficient condition
 for growth (stage 527), not the growth rate itself.
+
+Witness/NEGATIVE (fix pass): `scale_vote_witness` (one owner, `c = ![4]`, `dep = ![0]`, `κ = ![1]`,
+`σm = 1/2`, `h k = id`, `w = ![1]`) applies `scale_vote` by name with `hc`, `hκ`, `hσm0`, `hσm`, `hh`, `hw` all
+checked; `scale_vote_hσm0_drop_NEGATIVE` drops `hσm0` at `σm = -1/2` for the same owner (other hypotheses
+retained) — `Icc 0 (-1/2)` is empty, so no median share in it exists. Axiom audits for both added (4 → 6).
+Limit: a single owner makes the median step degenerate and does not test disagreement between owners; label
+unchanged.

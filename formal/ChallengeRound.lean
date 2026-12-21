@@ -55,6 +55,48 @@ theorem truth_dominant {R S g : ℝ} (hRS : -S < R) (k : ℕ) (θ : Bool) (r : A
 theorem challenge_pays {ρ S D c : ℝ} {m : ℕ} (h : D + c < ρ * S * m) : 0 < ρ * S * m - D - c := by
   linarith
 
+/-- Witness: three attesters, threshold `2`, reward `2`, stake `1`, private
+gain `5`, truth yes, all others reporting no; `truth_dominant` applies to
+attester `0`. -/
+theorem truth_dominant_witness :
+    ∃ (R S g : ℝ) (k : ℕ) (θ : Bool) (r : Fin 3 → Bool) (a : Fin 3),
+      -S < R ∧
+      pay' R S g (final k (Function.update r a (!θ)) θ
+          (decide (StakeSlash.acc k (Function.update r a (!θ)) ≠ θ)))
+          (Function.update r a (!θ)) a <
+        pay' R S g (final k (Function.update r a θ) θ
+          (decide (StakeSlash.acc k (Function.update r a θ) ≠ θ)))
+          (Function.update r a θ) a := by
+  refine ⟨2, 1, 5, 2, true, fun _ => false, 0, by norm_num, ?_⟩
+  have h := truth_dominant (A := Fin 3) (R := 2) (S := 1) (g := 5) (by norm_num) 2 true
+    (fun _ => false) 0
+  have e : ∀ b : Bool, Function.update (fun _ : Fin 3 => false) 0 b =
+      @Function.update (Fin 3) (fun _ => Bool)
+        (fun x y => Classical.propDecidable (x = y)) (fun _ : Fin 3 => false) 0 b := by
+    intro b
+    funext x
+    by_cases hx : x = 0 <;> simp [Function.update, hx]
+  rw [e (!true), e true]
+  exact h
+
+/-- NEGATIVE: dropping the named hypothesis `hRS` (`-S < R`) with reward `-2`
+and stake `1` in the same challenge round, lying pays `4` against `3` for
+truth, so the conclusion of `truth_dominant` fails. -/
+theorem truth_dominant_NEGATIVE :
+    ∃ (R S g : ℝ) (k : ℕ) (θ : Bool) (r : Fin 3 → Bool) (a : Fin 3),
+      ¬ -S < R ∧
+      ¬ pay' R S g (final k (Function.update r a (!θ)) θ
+          (decide (StakeSlash.acc k (Function.update r a (!θ)) ≠ θ)))
+          (Function.update r a (!θ)) a <
+        pay' R S g (final k (Function.update r a θ) θ
+          (decide (StakeSlash.acc k (Function.update r a θ) ≠ θ)))
+          (Function.update r a θ) a := by
+  refine ⟨-2, 1, 5, 2, true, fun _ => false, 0, by norm_num, ?_⟩
+  have hacc0 : StakeSlash.acc 2 (Function.update (fun _ : Fin 3 => false) 0 true)
+      = false := by decide
+  simp [pay', final, hacc0]
+  norm_num
+
 end ChallengeRound
 
 end
@@ -62,3 +104,5 @@ end
 #print axioms ChallengeRound.final_true
 #print axioms ChallengeRound.truth_dominant
 #print axioms ChallengeRound.challenge_pays
+#print axioms ChallengeRound.truth_dominant_witness
+#print axioms ChallengeRound.truth_dominant_NEGATIVE

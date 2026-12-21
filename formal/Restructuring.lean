@@ -96,6 +96,28 @@ theorem continue_unanimous {A V : ℝ} {c : I → ℝ} {σ : O → ℝ} (hσ : �
     (hV : rest A c ≤ V) (o : O) : own A c σ o ≤ σ o * V :=
   mul_le_mul_of_nonneg_left hV (hσ o)
 
+/-- Witness: assets `10`, claims `3` and `4`, owner shares `1/4` and `3/4`;
+`paid_sum` applies, so claimants and owners together receive exactly `10`. -/
+theorem paid_sum_witness :
+    ∃ (A : ℝ) (c : Fin 2 → ℝ) (σ : Fin 2 → ℝ),
+      0 ≤ A ∧ (∀ i, 0 ≤ c i) ∧ (∑ o, σ o = 1) ∧
+      ∑ i, pay A c i + ∑ o, own A c σ o = A := by
+  exact ⟨10, ![3, 4], ![1 / 4, 3 / 4], by norm_num,
+    fun i => by fin_cases i <;> norm_num,
+    by simp [Fin.sum_univ_two]; norm_num,
+    paid_sum (by norm_num) (fun i => by fin_cases i <;> norm_num)
+      (by simp [Fin.sum_univ_two]; norm_num)⟩
+
+/-- NEGATIVE: dropping the named hypothesis `hσ` (shares sum to one) by
+giving both owners share `1` in the same firm, total payments are `13 ≠ 10`. -/
+theorem paid_sum_NEGATIVE :
+    ∃ (A : ℝ) (c : Fin 2 → ℝ) (σ : Fin 2 → ℝ),
+      0 ≤ A ∧ (∀ i, 0 ≤ c i) ∧ ¬ (∑ o, σ o = 1) ∧
+      ¬ ∑ i, pay A c i + ∑ o, own A c σ o = A := by
+  refine ⟨10, ![3, 4], ![1, 1], by norm_num,
+    fun i => by fin_cases i <;> norm_num, ?_, ?_⟩ <;>
+    norm_num [pay, own, frac, C, rest, Fin.sum_univ_two]
+
 end Restructuring
 
 end
@@ -106,3 +128,5 @@ end
 #print axioms Restructuring.limited
 #print axioms Restructuring.loss_split
 #print axioms Restructuring.continue_unanimous
+#print axioms Restructuring.paid_sum_witness
+#print axioms Restructuring.paid_sum_NEGATIVE

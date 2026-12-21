@@ -65,6 +65,37 @@ theorem contradiction_possible {k : ℕ} (hk : 2 * k ≤ Fintype.card A) :
     rw [e, Finset.card_sdiff_of_subset hTs, Finset.card_univ, hTc]
     omega
 
+/-- Witness: three attesters, threshold `2`, reports yes, yes, no against
+no, no, yes; `exact_quorum` applies: exactly one decision is reached. -/
+theorem exact_quorum_witness :
+    ∃ (k : ℕ) (y no : Fin 3 → Bool),
+      (∀ a, y a = true ∨ no a = true) ∧ Y y ∩ N no = ∅ ∧
+      Fintype.card (Fin 3) + 1 = 2 * k ∧
+      (k ≤ (Y y).card ∨ k ≤ (N no).card) ∧ ¬ (k ≤ (Y y).card ∧ k ≤ (N no).card) := by
+  refine ⟨2, ![true, true, false], ![false, false, true],
+    fun a => by fin_cases a <;> simp, ?_, by simp, ?_⟩
+  · ext a
+    fin_cases a <;> simp [Y, N]
+  · exact exact_quorum (fun a => by fin_cases a <;> simp)
+      (by ext a; fin_cases a <;> simp [Y, N]) (by simp)
+
+/-- NEGATIVE: dropping the named hypothesis `hn` (`n + 1 = 2k`) with two
+attesters, threshold `2`, and an honest split vote, neither side reaches the
+threshold, so the conclusion of `exact_quorum` fails. -/
+theorem exact_quorum_NEGATIVE :
+    ∃ (k : ℕ) (y no : Fin 2 → Bool),
+      (∀ a, y a = true ∨ no a = true) ∧ Y y ∩ N no = ∅ ∧
+      ¬ Fintype.card (Fin 2) + 1 = 2 * k ∧
+      ¬ ((k ≤ (Y y).card ∨ k ≤ (N no).card) ∧ ¬ (k ≤ (Y y).card ∧ k ≤ (N no).card)) := by
+  refine ⟨2, ![true, false], ![false, true],
+    fun a => by fin_cases a <;> simp, ?_, by simp, ?_⟩
+  · ext a
+    fin_cases a <;> simp [Y, N]
+  · have hY : (Y ![true, false]).card = 1 := by decide
+    have hN : (N ![false, true]).card = 1 := by decide
+    rw [hY, hN]
+    norm_num
+
 end QuorumConsistency
 
 end
@@ -73,3 +104,5 @@ end
 #print axioms QuorumConsistency.decides
 #print axioms QuorumConsistency.exact_quorum
 #print axioms QuorumConsistency.contradiction_possible
+#print axioms QuorumConsistency.exact_quorum_witness
+#print axioms QuorumConsistency.exact_quorum_NEGATIVE

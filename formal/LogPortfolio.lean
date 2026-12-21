@@ -102,6 +102,41 @@ theorem market_rule [Nonempty Hh] {Sh : Hh → ℝ} {πh : Hh → Sx → ℝ} (h
   have := hR s
   field_simp
 
+/-- Witness: savings `10`, belief `(1/2, 1/2)`, state prices `(1, 2)`, and the
+positive plan `(5, 5/2)` on the budget; `log_optimal` applies. -/
+theorem log_optimal_witness :
+    ∃ (S : ℝ) (π p x : Fin 2 → ℝ),
+      0 < S ∧ (∀ s, 0 < π s) ∧ (∑ s, π s = 1) ∧ (∀ s, 0 < p s) ∧
+      (∀ s, 0 < x s) ∧ (∑ s, p s * x s = S) ∧ EU π x ≤ EU π (opt S π p) := by
+  refine ⟨10, ![1 / 2, 1 / 2], ![1, 2], ![5, 5 / 2], by norm_num,
+    fun s => by fin_cases s <;> norm_num,
+    by simp [Fin.sum_univ_two]; norm_num,
+    fun s => by fin_cases s <;> norm_num,
+    fun s => by fin_cases s <;> norm_num,
+    by simp [Fin.sum_univ_two]; norm_num, ?_⟩
+  exact log_optimal (by norm_num) (fun s => by fin_cases s <;> norm_num)
+    (by simp [Fin.sum_univ_two]; norm_num) (fun s => by fin_cases s <;> norm_num)
+    (fun s => by fin_cases s <;> norm_num) (by simp [Fin.sum_univ_two]; norm_num)
+
+/-- NEGATIVE: dropping the named hypothesis `hbud` (the plan is on the
+budget) with the plan `(20, 20)` in the same market, expected log utility
+exceeds the candidate optimum, so the conclusion of `log_optimal` fails. -/
+theorem log_optimal_NEGATIVE :
+    ∃ (S : ℝ) (π p x : Fin 2 → ℝ),
+      0 < S ∧ (∀ s, 0 < π s) ∧ (∑ s, π s = 1) ∧ (∀ s, 0 < p s) ∧
+      (∀ s, 0 < x s) ∧ ¬ (∑ s, p s * x s = S) ∧ ¬ EU π x ≤ EU π (opt S π p) := by
+  refine ⟨10, ![1 / 2, 1 / 2], ![1, 2], ![20, 20], by norm_num,
+    fun s => by fin_cases s <;> norm_num,
+    by simp [Fin.sum_univ_two]; norm_num,
+    fun s => by fin_cases s <;> norm_num,
+    fun s => by fin_cases s <;> norm_num,
+    by simp [Fin.sum_univ_two]; norm_num, ?_⟩
+  have h1 : Real.log 5 < Real.log 20 := Real.log_lt_log (by norm_num) (by norm_num)
+  have h2 : Real.log (5 / 2) < Real.log 20 := Real.log_lt_log (by norm_num) (by norm_num)
+  simp only [EU, opt, Fin.sum_univ_two]
+  norm_num
+  linarith
+
 end LogPortfolio
 
 end
@@ -110,3 +145,5 @@ end
 #print axioms LogPortfolio.log_optimal
 #print axioms LogPortfolio.log_unique
 #print axioms LogPortfolio.market_rule
+#print axioms LogPortfolio.log_optimal_witness
+#print axioms LogPortfolio.log_optimal_NEGATIVE
