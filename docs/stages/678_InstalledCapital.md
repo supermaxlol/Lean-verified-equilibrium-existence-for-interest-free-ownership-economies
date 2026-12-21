@@ -1,8 +1,8 @@
 # Stage 678: installed capital carried across periods
 
-Status: PROVED
+Status: PARTIAL
 
-File: [`formal/InstalledCapital.lean`](../../formal/InstalledCapital.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 1 linter warning, not errors).
+File: [`formal/InstalledCapital.lean`](../../formal/InstalledCapital.lean). Axiom audits: 5 qualified `#print axioms` (`InstalledCapital.lpath_exists_unique`, `InstalledCapital.capacity_law`, `InstalledCapital.installed_output`, `InstalledCapital.lpath_exists_unique_witness`, `InstalledCapital.lpath_exists_unique_hd1_drop_NEGATIVE`); `evidence/axioms/InstalledCapital.txt` records only `propext`, `Classical.choice`, `Quot.sound` for the first 3, no `sorryAx`. The two witness/NEGATIVE audits are not yet recorded there: no compile was run in the backfill round.
 
 **Setting.**
 - State: savings S_h > 0 and installed holdings H_hj ≥ 0. Installed capacity is X_j = Σ_h H_hj.
@@ -32,3 +32,9 @@ The OPEN items above are kept as originally written. Later stages settled them a
 
 - Closed by 691, 700, 701: installed votes; outside claims; resale.
 - Nothing in this note stays OPEN.
+
+Limits (actual): `lpath_exists_unique` assumes depreciation `hd1 : ∀ j, d j ≤ 1`, payoffs determining holdings `hinj` for every economy `E X` in the supplied family, and an admissible initial state `hp0` (savings positive, holdings nonnegative); the family `E` indexed by installed capacity and the shock sequence are supplied, uniqueness is only under `hinj`, and there is no resale market, no foresight of how capital changes technology, and no effort/control/failure inside this loop. The file header label is PARTIAL; this note previously said PROVED and is aligned to the header.
+
+## Witness and NEGATIVE
+
+`lpath_exists_unique_witness`: one state/project/household, constant family `fun _ => unitEconomy` (all primitives `1` except `c = 0`, `τ = 0`), initial savings and holdings `1`, shocks `fun _ => 0`, depreciation `1 / 2`; `lpath_exists_unique` applied by name. `lpath_exists_unique_hd1_drop_NEGATIVE`: same family, initial state and shocks with depreciation `d = fun _ => 2`; `hinj` and `hp0` retained, `hd1` dropped, and any first step forces next holdings `(1 - 2) * (1 + u 0 0) ≤ -1`, contradicting admissibility.

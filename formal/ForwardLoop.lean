@@ -104,6 +104,63 @@ theorem stationary_saves {P : ℕ → (J → ℝ) → Setup Sx J Hh} {β : Hh �
   rw [h2]
   field_simp
 
+
+/-! ## Concrete witness and NEGATIVE for `dpath_exists_unique`
+
+One state, one project, one household (`Fin 1` throughout): the
+constant dated setup family `fun _ _ => unitSetup` (679's unit
+setup), initial savings and installed holdings both `1`, state
+sequence `fun _ => 0`. The witness takes depreciation
+`d = fun _ => 1 / 2`. The NEGATIVE keeps the same setup family,
+initial state and states, retains `hp0`, but takes
+`d = fun _ => 2`, dropping the named hypothesis
+`hd1 : ∀ j, d j ≤ 1`; the first step then forces next holdings
+`(1 - 2) * (1 + u 0 0) ≤ -1`, contradicting admissibility, so no
+path as in the conclusion exists. -/
+
+/-- Non-vacuity witness: `dpath_exists_unique` applied by name to
+the unit setup with depreciation `1 / 2`. -/
+theorem dpath_exists_unique_witness :
+    ∃ Pa : ℕ → (Fin 1 → ℝ) × (Fin 1 → Fin 1 → ℝ),
+      (Pa 0 = ((fun _ => (1 : ℝ)), fun _ _ => 1) ∧
+        ∀ t, PStep ((fun _ _ => unitSetup) t) (fun _ => 1 / 2) (Pa t) 0 (Pa (t + 1))) ∧
+      (∀ t, (∀ h, 0 < (Pa t).1 h) ∧ ∀ h j, 0 ≤ (Pa t).2 h j) ∧
+      ∀ Qa : ℕ → (Fin 1 → ℝ) × (Fin 1 → Fin 1 → ℝ),
+        (Qa 0 = ((fun _ => (1 : ℝ)), fun _ _ => 1) ∧
+          ∀ t, PStep ((fun _ _ => unitSetup) t) (fun _ => 1 / 2) (Qa t) 0 (Qa (t + 1))) →
+        Qa = Pa :=
+  dpath_exists_unique (P := fun _ _ => unitSetup) (d := fun _ => 1 / 2)
+    (p0 := ((fun _ => (1 : ℝ)), fun _ _ => 1))
+    (fun _ => by norm_num)
+    ⟨fun _ => one_pos, fun _ _ => zero_le_one⟩ (fun _ => 0)
+
+/-- NEGATIVE: the same unit setup, initial state and states with
+depreciation `d = fun _ => 2`. `hp0` is retained, the named
+hypothesis `hd1` is dropped, and the conclusion fails: any first
+step gives next holdings `(1 - 2) * (1 + u 0 0) ≤ -1`. -/
+theorem dpath_exists_unique_hd1_drop_NEGATIVE :
+    ((∀ _h : Fin 1, (0 : ℝ) < 1) ∧ ∀ _h _j : Fin 1, (0 : ℝ) ≤ 1) ∧
+    ¬ (∀ _j : Fin 1, (2 : ℝ) ≤ 1) ∧
+    ¬ ∃ Pa : ℕ → (Fin 1 → ℝ) × (Fin 1 → Fin 1 → ℝ),
+      (Pa 0 = ((fun _ => (1 : ℝ)), fun _ _ => 1) ∧
+        ∀ t, PStep ((fun _ _ => unitSetup) t) (fun _ => 2) (Pa t) 0 (Pa (t + 1))) ∧
+      (∀ t, (∀ h, 0 < (Pa t).1 h) ∧ ∀ h j, 0 ≤ (Pa t).2 h j) ∧
+      ∀ Qa : ℕ → (Fin 1 → ℝ) × (Fin 1 → Fin 1 → ℝ),
+        (Qa 0 = ((fun _ => (1 : ℝ)), fun _ _ => 1) ∧
+          ∀ t, PStep ((fun _ _ => unitSetup) t) (fun _ => 2) (Qa t) 0 (Qa (t + 1))) →
+        Qa = Pa := by
+  refine ⟨⟨fun _ => one_pos, fun _ _ => zero_le_one⟩,
+    fun hd1 => (by norm_num : ¬ (2 : ℝ) ≤ 1) (hd1 0), fun hP => ?_⟩
+  obtain ⟨Pa, hstep, hadm, _huniq⟩ := hP
+  obtain ⟨_q, u, e, _hn, hm⟩ := hstep.2 0
+  have hm0 := hm 0 0
+  dsimp only at hm0
+  have hhold : (Pa 0).2 0 0 = 1 := by rw [hstep.1]
+  rw [hhold] at hm0
+  have hu : 0 ≤ u 0 0 := (e.kelly 0).nonneg 0
+  have hadm1 : 0 ≤ (Pa (0 + 1)).2 0 0 := (hadm (0 + 1)).2 0 0
+  linarith
+
 end ForwardLoop
 
 end
@@ -111,3 +168,5 @@ end
 #print axioms ForwardLoop.dpath_exists_unique
 #print axioms ForwardLoop.consumes_forward
 #print axioms ForwardLoop.stationary_saves
+#print axioms ForwardLoop.dpath_exists_unique_witness
+#print axioms ForwardLoop.dpath_exists_unique_hd1_drop_NEGATIVE
