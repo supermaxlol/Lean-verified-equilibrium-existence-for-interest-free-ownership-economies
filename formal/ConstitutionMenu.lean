@@ -738,6 +738,115 @@ theorem menu_value_from_finite_horizon_existence
 #print axioms
   ConstitutionMenu.menu_value_from_finite_horizon_existence
 
+/-- **Selection and value witness.** The two-constitution
+witness economy supplies a fixed-rule equilibrium. Applying
+`selection_multiplicity_value_conditional` by name gives a
+distinct selection at the same menu item with equal value at
+every discount and horizon. Applying
+`equilibrium_value_formula` by name at discount one and
+horizon two gives value twice the per-date payoff. That payoff
+is the constitution version. -/
+theorem selection_value_witness :
+    ∃ (par : ComputeEquilibriumParams (Fin 1) (Fin 1) (Fin 1))
+      (menu : GovernanceFeedbackAndAmendment.GovernanceMenu
+        (Fin 1))
+      (b : InvariantDomainAndTruncation.DomainBounds)
+      (c : ComputeConstitutionalAmendments.Constitution)
+      (r : ComputeParticipationAccessGovernance.AccessRegime
+        (Fin 1))
+      (eq : FixedRuleEquilibrium (P := Unit) par b menu c r),
+      (∃ eq' : FixedRuleEquilibrium (P := Unit) par b menu c r,
+        eq'.sel ≠ eq.sel ∧
+        ∀ (β : ℝ) (T : ℕ) (i : Fin 1),
+          equilibriumValue menu β T c eq' i
+            = equilibriumValue menu β T c eq i) ∧
+      equilibriumValue menu (1 : ℝ) 2 c eq 0
+        = (2 : ℝ)
+          * GovernanceFeedbackAndAmendment.amendmentPayoff
+            menu eq.s.x c 0 ∧
+      GovernanceFeedbackAndAmendment.amendmentPayoff
+          menu eq.s.x c 0
+        = (c.version : ℝ) := by
+  obtain ⟨par, _V, menu, b, c, _c', r, v, _v', _hc, _hc', _hr,
+    _hver, hvmem, _hv'mem, hv, _hv', _hne, _heqex,
+    _heq'ex⟩ := constitution_menu_witness
+  obtain ⟨eq, heqval⟩ := hvmem
+  have hsel := selection_multiplicity_value_conditional
+    par b menu c r eq
+  have hform2 := (equilibrium_value_formula menu (1 : ℝ) 2
+    c eq 0).2
+  rw [heqval, hv] at hform2
+  push_cast at hform2
+  refine ⟨par, menu, b, c, r, eq, hsel.1, ?_, ?_⟩
+  · have hform := (equilibrium_value_formula menu (1 : ℝ) 2
+      c eq 0).2
+    push_cast at hform
+    exact hform
+  · linarith
+
+#print axioms ConstitutionMenu.selection_value_witness
+
+/-- **NEGATIVE: `hT` cannot be dropped.** Same witness
+economy and menu items as `constitution_menu_witness`. The
+per-date payoffs at the two items are distinct. They are the
+version and the version plus one. At horizon zero the named
+hypothesis `hT : 0 < T` of
+`selection_multiplicity_value_conditional` fails. Both values
+are zero. Distinct payoffs give no distinct values there. -/
+theorem selection_value_hT_necessary :
+    ∃ (par : ComputeEquilibriumParams (Fin 1) (Fin 1) (Fin 1))
+      (menu : GovernanceFeedbackAndAmendment.GovernanceMenu
+        (Fin 1))
+      (b : InvariantDomainAndTruncation.DomainBounds)
+      (c : ComputeConstitutionalAmendments.Constitution)
+      (c' : ComputeConstitutionalAmendments.Constitution)
+      (r : ComputeParticipationAccessGovernance.AccessRegime
+        (Fin 1))
+      (eq : FixedRuleEquilibrium (P := Unit) par b menu c r)
+      (eq' : FixedRuleEquilibrium (P := Unit) par b menu c' r),
+      GovernanceFeedbackAndAmendment.amendmentPayoff
+          menu eq.s.x c 0
+        ≠ GovernanceFeedbackAndAmendment.amendmentPayoff
+          menu eq'.s.x c' 0 ∧
+      ¬ (0 : ℕ) < 0 ∧
+      equilibriumValue menu (1 : ℝ) 0 c eq 0 = 0 ∧
+      equilibriumValue menu (1 : ℝ) 0 c' eq' 0 = 0 ∧
+      equilibriumValue menu (1 : ℝ) 0 c eq 0
+        = equilibriumValue menu (1 : ℝ) 0 c' eq' 0 := by
+  obtain ⟨par, _V, menu, b, c, c', r, v, v', _hc, _hc', _hr,
+    _hver, hvmem, hv'mem, hv, hv', _hne, _heqex,
+    _heq'ex⟩ := constitution_menu_witness
+  obtain ⟨eq, heqval⟩ := hvmem
+  obtain ⟨eq', heq'val⟩ := hv'mem
+  have hform2 := (equilibrium_value_formula menu (1 : ℝ) 2
+    c eq 0).2
+  rw [heqval, hv] at hform2
+  push_cast at hform2
+  have hform2' := (equilibrium_value_formula menu (1 : ℝ) 2
+    c' eq' 0).2
+  rw [heq'val, hv'] at hform2'
+  push_cast at hform2'
+  have hpay : GovernanceFeedbackAndAmendment.amendmentPayoff
+        menu eq.s.x c 0
+      = (c.version : ℝ) := by linarith
+  have hpay' : GovernanceFeedbackAndAmendment.amendmentPayoff
+        menu eq'.s.x c' 0
+      = (c.version : ℝ) + 1 := by linarith
+  have hv0 : equilibriumValue menu (1 : ℝ) 0 c eq 0 = 0 := by
+    rw [(equilibrium_value_formula menu (1 : ℝ) 0 c eq 0).2]
+    norm_num
+  have hv0' : equilibriumValue menu (1 : ℝ) 0 c' eq' 0
+      = 0 := by
+    rw [(equilibrium_value_formula menu (1 : ℝ) 0 c' eq' 0).2]
+    norm_num
+  refine ⟨par, menu, b, c, c', r, eq, eq', ?_,
+    fun h => Nat.lt_irrefl 0 h, hv0, hv0', by rw [hv0, hv0']⟩
+  rw [hpay, hpay']
+  intro hcontra
+  linarith
+
+#print axioms ConstitutionMenu.selection_value_hT_necessary
+
 end ConstitutionMenu
 
 end

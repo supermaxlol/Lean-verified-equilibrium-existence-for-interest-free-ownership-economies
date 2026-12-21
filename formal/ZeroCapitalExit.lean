@@ -585,6 +585,55 @@ theorem floor_exit_limit_witness :
 
 #print axioms ZeroCapitalExit.floor_exit_limit_witness
 
+/-- **NEGATIVE: `hl1` cannot be dropped.** Same model as
+`floor_exit_limit_witness`: two types, initial shares zero and
+one, saving zero, issuance one. Every other hypothesis of
+`floor_exit_limit` in share form holds. The rule is full pro
+rata, so `hl1 : lam < 1` fails. The zero-start share stays
+zero at every date and tends to zero. No positive floor holds.
+The floor conclusion of the headline fails without `hl1`. -/
+theorem floor_exit_limit_hl1_necessary :
+    (0 : ℝ) < 1 ∧ (0 : ℝ) ≤ 1 ∧
+    (∀ j, (0 : ℝ) ≤ (fun _ : Fin 2 => (0 : ℝ)) j) ∧
+    (∀ j, (0 : ℝ) ≤ (![0, 1] : Fin 2 → ℝ) j) ∧
+    (![0, 1] : Fin 2 → ℝ) 0 = 0 ∧
+    (∀ t, ConstrainedShares.pathK (1 : ℝ) 1
+        (fun _ => fun _ : Fin 2 => (0 : ℝ))
+        (![0, 1] : Fin 2 → ℝ) t 0 = 0) ∧
+    Filter.Tendsto
+        (fun t => ConstrainedShares.pathK (1 : ℝ) 1
+          (fun _ => fun _ : Fin 2 => (0 : ℝ))
+          (![0, 1] : Fin 2 → ℝ) t 0)
+        Filter.atTop (𝓝 0) ∧
+    ∀ f : ℝ, 0 < f →
+      ¬ ∀ t, f ≤ ConstrainedShares.pathK (1 : ℝ) 1
+          (fun _ => fun _ : Fin 2 => (0 : ℝ))
+          (![0, 1] : Fin 2 → ℝ) (t + 1) 0 := by
+  have hzero : ∀ t, ConstrainedShares.pathK (1 : ℝ) 1
+      (fun _ => fun _ : Fin 2 => (0 : ℝ))
+      (![0, 1] : Fin 2 → ℝ) t 0 = 0 :=
+    fun t => (zero_absorbing_no_grant.{0, 0} (1 : ℝ)
+      (by norm_num) (fun _ : Fin 2 => (0 : ℝ))
+      (![0, 1] : Fin 2 → ℝ) 0 (by norm_num)).1 t
+  refine ⟨by norm_num, by norm_num, fun _ => le_rfl,
+    fun j => by
+      fin_cases j
+      · norm_num
+      · norm_num,
+    by norm_num, hzero, ?_, ?_⟩
+  · have hfun : (fun t => ConstrainedShares.pathK (1 : ℝ) 1
+        (fun _ => fun _ : Fin 2 => (0 : ℝ))
+        (![0, 1] : Fin 2 → ℝ) t 0) = fun _ => (0 : ℝ) :=
+      funext hzero
+    rw [hfun]
+    exact tendsto_const_nhds
+  · intro f hf hfloor
+    have h1 := hfloor 0
+    rw [hzero 1] at h1
+    linarith
+
+#print axioms ZeroCapitalExit.floor_exit_limit_hl1_necessary
+
 end ZeroCapitalExit
 
 end

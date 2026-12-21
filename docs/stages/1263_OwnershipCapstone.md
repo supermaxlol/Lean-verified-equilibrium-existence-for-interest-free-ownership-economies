@@ -124,3 +124,5 @@ qualified name). Manifest, lakefile and axiom-log entries are integrated.
 ## Stricter audit fix
 
 `capstone_lam_one_no_grant` sets the rule to one. No interior stationary vector exists at the worked economy. A zero share stays zero. Status remains PARTIAL.
+
+Check-first backfill: witness+NEGATIVE pair already present (`worked_example_ownership` applying `ownership_capstone` by name at `witnessAssumptions`; `capstone_lam_one_no_grant` dropping `lam < 1` in the same worked economy). No formal change this round; label remains PARTIAL, no upgrade.

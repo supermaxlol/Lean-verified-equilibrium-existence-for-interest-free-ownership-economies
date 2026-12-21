@@ -1,7 +1,7 @@
 # Stage 1260 — ZeroCapitalExit
 
-**Label: PARTIAL.** Milestone 2 (who owns what). Draft, not yet
-compiled; CI compiles the integrated library. Manifest, lakefile and
+**Label: PARTIAL.** Milestone 2 (who owns what). Integrated;
+CI compiles the integrated library. Manifest, lakefile and
 axiom-log entries follow CI confirmation.
 
 ## Objective
@@ -12,7 +12,7 @@ positive capital holdings — proved in GE capital with clearing,
 not only in share space. Fixed type `I`; zero is a holdings
 value, not an entrant type. Population entry/exit named open.
 
-## Declarations (13)
+## Declarations (15)
 
 - `holdings` — share times aggregate capital.
 - `zero_absorbing_no_grant` (NEGATIVE) — full pro rata keeps a
@@ -90,3 +90,5 @@ value, not an entrant type. Population entry/exit named open.
 ## Priority 1 and 3 fix
 
 Witness added. `floor_exit_limit_witness` applies the floor headline to two household types. Initial shares are zero and one. The floor and dividend conclusions hold. Status remains PARTIAL.
+
+Check-first backfill: that witness was present but its same-model NEGATIVE was not. Added `floor_exit_limit_hl1_necessary`: same two types, initial shares zero and one, saving zero, issuance one, every other share-form hypothesis of `floor_exit_limit` holds, but `hl1 : lam < 1` is dropped (full pro rata). The zero-start share stays zero at every date, tends to zero, and no positive floor holds. Headline unchanged; label remains PARTIAL, no upgrade.

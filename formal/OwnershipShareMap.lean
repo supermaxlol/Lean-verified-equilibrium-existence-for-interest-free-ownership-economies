@@ -1124,6 +1124,53 @@ theorem successor_simplex_floor_witness :
 
 #print axioms OwnershipShareMap.successor_simplex_floor_witness
 
+
+/-- **NEGATIVE: `hσ` cannot be dropped at the same witness.**
+The witness model at curvature `2`: validity, positive return
+`2`, positive wealth `(1, 1)` and non-negative issuance `1/4`
+all hold, exactly as in `weights_derived_log_witness`. Only the
+named hypothesis `hσ : par.σ = 1` fails. The first conclusion
+leg fails at type `1`: the saving best response is the singleton
+at `(5 / 12) ^ (1 / 2)`, not at patience `5 / 6`. -/
+theorem hsigma_necessary_same_witness :
+    ParamsValid (witnessParamsOf 2) ∧
+    (witnessParamsOf 2).σ ≠ 1 ∧
+    0 < (2 : ℝ) ∧
+    (∀ i, 0 < (![1, 1] : Fin 2 → ℝ) i) ∧
+    0 ≤ (1 / 4 : ℝ) ∧
+    ¬ ∀ i, HouseholdBestResponseCorrespondence.savingBR
+        (witnessParamsOf 2).σ ((witnessParamsOf 2).βi i) 2
+      = {(witnessParamsOf 2).βi i} := by
+  have hβ1 : (witnessParamsOf 2).βi 1 = 5 / 6 := by
+    norm_num [witnessParamsOf]
+  have hσ2 : (witnessParamsOf 2).σ = 2 := rfl
+  have hshare : CRRAComputeHouseholds.savingShare (2 : ℝ)
+        (5 / 6) 2 = (5 / 12 : ℝ) ^ (1 / 2 : ℝ) := by
+    unfold CRRAComputeHouseholds.savingShare
+    have hbase : (5 / 6 : ℝ) * (2 : ℝ) ^ ((1 : ℝ) - 2)
+        = 5 / 12 := by
+      rw [show (1 : ℝ) - 2 = -1 by norm_num,
+        Real.rpow_neg_one]
+      norm_num
+    rw [hbase]
+  have hsq : ((5 / 12 : ℝ) ^ (1 / 2 : ℝ)) ^ 2 = 5 / 12 := by
+    rw [← Real.rpow_natCast, ← Real.rpow_mul (by norm_num),
+      show (1 / 2 : ℝ) * ((2 : ℕ) : ℝ) = 1 by norm_num,
+      Real.rpow_one]
+  refine ⟨witness_valid 2 (by norm_num), by rw [hσ2]; norm_num,
+    by norm_num, fun i => by fin_cases i <;> norm_num,
+    by norm_num, fun h => ?_⟩
+  have h1 := h 1
+  rw [hσ2, hβ1] at h1
+  unfold HouseholdBestResponseCorrespondence.savingBR at h1
+  have heq : CRRAComputeHouseholds.savingShare (2 : ℝ) (5 / 6) 2
+      = 5 / 6 := Set.singleton_eq_singleton_iff.mp h1
+  rw [hshare] at heq
+  rw [heq] at hsq
+  norm_num at hsq
+
+#print axioms OwnershipShareMap.hsigma_necessary_same_witness
+
 end OwnershipShareMap
 
 end

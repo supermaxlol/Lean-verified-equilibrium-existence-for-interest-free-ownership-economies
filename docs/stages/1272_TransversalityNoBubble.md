@@ -81,3 +81,18 @@ Discount factors are evaluated at dates zero, one and two.
 Claim price and dividend are evaluated.
 A constant dividend price is evaluated at numbers.
 Status remains PARTIAL.
+
+## Backfill check (witness + NEGATIVE pair)
+
+Pair already present; no formal addition made. Witness
+`transversality_witness` applies the headline `tvc_derived` by
+name at the Stage 1271 witness equilibrium, with evaluated
+interior/corner saving rates; evaluated discount/claim legs are in
+`sdf_claim_evaluated`, not in the witness itself (correcting the
+results list above). NEGATIVE `bubble_without_tvc` drops the
+single named bounded-position/domain hypothesis: a positive
+zero-dividend Euler price path then violates transversality, while
+with transversality the same claim is worth zero. Qualified
+`#print axioms` lines: 13. General consumption-path discounting,
+claim-price formation away from `par.ph` and Euler equality at the
+corner remain OPEN. Label unchanged: PARTIAL, no upgrade.

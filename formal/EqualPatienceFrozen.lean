@@ -701,6 +701,137 @@ theorem equal_patience_witness :
 
 #print axioms EqualPatienceFrozen.equal_patience_witness
 
+
+/-- **Headline witness by name.** `frozen_no_grant` applied at
+the witness instance: equal patience `(2 / 3, 2 / 3)`, split
+`(3 / 4, 1 / 4)` on the simplex, issuance `1 / 4`, and the used
+rule is `1` at every date because the constitution low rule is
+`1`. The whole path is the initial split. -/
+theorem frozen_no_grant_witness :
+    ParamsValid witnessParams ∧
+    (∀ i, witnessParams.βi i = 2 / 3) ∧
+    VotedOwnership.Simplex (![3 / 4, 1 / 4] : Fin 2 → ℝ) ∧
+    (∀ t, GovernanceFeedbackAndAmendment.lamUsed
+        witnessConstitution
+        (sharePathOf witnessParams witnessConstitution (1 / 4)
+          (![3 / 4, 1 / 4] : Fin 2 → ℝ) t) = 1) ∧
+    ∀ t, sharePathOf witnessParams witnessConstitution (1 / 4)
+        (![3 / 4, 1 / 4] : Fin 2 → ℝ) t
+      = (![3 / 4, 1 / 4] : Fin 2 → ℝ) := by
+  obtain ⟨hV, hβeq, hsimplex, hlo, -, -, -, -, -, -⟩ :=
+    equal_patience_witness
+  have hlam : ∀ t, GovernanceFeedbackAndAmendment.lamUsed
+      witnessConstitution
+      (sharePathOf witnessParams witnessConstitution (1 / 4)
+        (![3 / 4, 1 / 4] : Fin 2 → ℝ) t) = 1 :=
+    fun t => lamUsed_lo_one witnessConstitution hlo _
+  exact ⟨hV, hβeq, hsimplex, hlam,
+    frozen_no_grant witnessParams (by norm_num) hβeq
+      witnessConstitution (1 / 4) (by norm_num)
+      (![3 / 4, 1 / 4] : Fin 2 → ℝ) hsimplex hlam⟩
+
+#print axioms EqualPatienceFrozen.frozen_no_grant_witness
+
+/-- **NEGATIVE: `hlam` cannot be dropped.** Equal patience
+`(2 / 3, 2 / 3, 2 / 3)`, split `(3 / 5, 1 / 5, 1 / 5)` on the
+simplex and issuance `1 / 4` hold, as in `frozen_no_grant`.
+Only the named hypothesis `hlam`, used rule `1` at every date,
+fails: the capped constitution of `grant_rule_attainable` uses
+rule `0` at the initial split. The path is not frozen; date
+one already differs at type `0`. -/
+theorem hlam_necessary_same_model :
+    ∃ (par : ComputeEquilibriumParams (Fin 3) (Fin 1) (Fin 1))
+      (con : ComputeConstitutionalAmendments.Constitution),
+      ParamsValid par ∧
+      (∀ i, par.βi i = 2 / 3) ∧
+      VotedOwnership.Simplex
+        (![3 / 5, 1 / 5, 1 / 5] : Fin 3 → ℝ) ∧
+      con.lo = 0 ∧
+      GovernanceFeedbackAndAmendment.lamUsed con
+          (![3 / 5, 1 / 5, 1 / 5] : Fin 3 → ℝ) = 0 ∧
+      (¬ ∀ t, GovernanceFeedbackAndAmendment.lamUsed con
+          (sharePathOf par con (1 / 4)
+            (![3 / 5, 1 / 5, 1 / 5] : Fin 3 → ℝ) t) = 1) ∧
+      ¬ ∀ t, sharePathOf par con (1 / 4)
+          (![3 / 5, 1 / 5, 1 / 5] : Fin 3 → ℝ) t
+        = (![3 / 5, 1 / 5, 1 / 5] : Fin 3 → ℝ) := by
+  obtain ⟨con, hlo, -, hlam0⟩ := grant_rule_attainable
+  have hV : ParamsValid
+      (⟨⟨![1 / 3, 1 / 3, 1 / 3], fun _ => 2, fun _ => 0,
+          ![2 / 3, 2 / 3, 2 / 3], 0, 8, 1 / 4, 1 / 2, 1 / 2,
+          1 / 2, 0, 1, ![1 / 3, 1 / 3, 1 / 3]⟩,
+        1 / 4, 1 / 2, 0, 0, 1 / 4, 1, 1, 1,
+        ![2 / 3, 2 / 3, 2 / 3], fun _ => 1, fun _ => 1, 1 / 2⟩ :
+        ComputeEquilibriumParams (Fin 3) (Fin 1) (Fin 1)) :=
+    ⟨⟨fun i => by fin_cases i <;> norm_num,
+      fun i => by fin_cases i <;> norm_num,
+      fun _ => by norm_num,
+      fun i => by fin_cases i <;> norm_num,
+      by norm_num, by norm_num, by norm_num, by norm_num,
+      by norm_num, by norm_num, by norm_num, by norm_num,
+      by norm_num, by norm_num, by norm_num, by norm_num,
+      by norm_num, by norm_num,
+      ⟨fun i => by fin_cases i <;> norm_num,
+        by norm_num [Fin.sum_univ_three]⟩⟩,
+    by norm_num, by norm_num, by norm_num, by norm_num,
+    by norm_num, by norm_num,
+    by unfold outflowRate; norm_num,
+    by unfold outflowRate; norm_num,
+    by norm_num, by norm_num, by norm_num, by norm_num,
+    by norm_num,
+    fun i => by fin_cases i <;> norm_num,
+    fun i => by fin_cases i <;> norm_num,
+    fun _ => by norm_num, fun _ => by norm_num,
+    by norm_num, by norm_num⟩
+  have hβeq : ∀ i,
+      (⟨⟨![1 / 3, 1 / 3, 1 / 3], fun _ => 2, fun _ => 0,
+          ![2 / 3, 2 / 3, 2 / 3], 0, 8, 1 / 4, 1 / 2, 1 / 2,
+          1 / 2, 0, 1, ![1 / 3, 1 / 3, 1 / 3]⟩,
+        1 / 4, 1 / 2, 0, 0, 1 / 4, 1, 1, 1,
+        ![2 / 3, 2 / 3, 2 / 3], fun _ => 1, fun _ => 1, 1 / 2⟩ :
+        ComputeEquilibriumParams (Fin 3) (Fin 1) (Fin 1)).βi i
+      = 2 / 3 :=
+    fun i => by fin_cases i <;> norm_num
+  have hsimplex : VotedOwnership.Simplex
+      (![3 / 5, 1 / 5, 1 / 5] : Fin 3 → ℝ) :=
+    ⟨fun i => by fin_cases i <;> norm_num,
+      by norm_num [Fin.sum_univ_three]⟩
+  refine ⟨_, con, hV, hβeq, hsimplex, hlo, hlam0, fun h => ?_,
+    fun hpath => ?_⟩
+  · have h0 := h 0
+    change GovernanceFeedbackAndAmendment.lamUsed con
+        (![3 / 5, 1 / 5, 1 / 5] : Fin 3 → ℝ) = 1 at h0
+    rw [hlam0] at h0
+    norm_num at h0
+  · have h1 := hpath 1
+    have hstep : sharePathOf
+          (⟨⟨![1 / 3, 1 / 3, 1 / 3], fun _ => 2, fun _ => 0,
+              ![2 / 3, 2 / 3, 2 / 3], 0, 8, 1 / 4, 1 / 2, 1 / 2,
+              1 / 2, 0, 1, ![1 / 3, 1 / 3, 1 / 3]⟩,
+            1 / 4, 1 / 2, 0, 0, 1 / 4, 1, 1, 1,
+            ![2 / 3, 2 / 3, 2 / 3], fun _ => 1, fun _ => 1,
+            1 / 2⟩ :
+            ComputeEquilibriumParams (Fin 3) (Fin 1) (Fin 1))
+          con (1 / 4) (![3 / 5, 1 / 5, 1 / 5] : Fin 3 → ℝ) 1
+        = OwnershipShareMap.shareSuccessor
+            (⟨⟨![1 / 3, 1 / 3, 1 / 3], fun _ => 2, fun _ => 0,
+                ![2 / 3, 2 / 3, 2 / 3], 0, 8, 1 / 4, 1 / 2, 1 / 2,
+                1 / 2, 0, 1, ![1 / 3, 1 / 3, 1 / 3]⟩,
+              1 / 4, 1 / 2, 0, 0, 1 / 4, 1, 1, 1,
+              ![2 / 3, 2 / 3, 2 / 3], fun _ => 1, fun _ => 1,
+              1 / 2⟩ :
+              ComputeEquilibriumParams (Fin 3) (Fin 1) (Fin 1))
+            con (1 / 4) (![3 / 5, 1 / 5, 1 / 5] : Fin 3 → ℝ) :=
+      rfl
+    rw [hstep, successor_eq_issue _ (by norm_num) hβeq con
+      (1 / 4) _ hsimplex, hlam0] at h1
+    have h0 := congrFun h1 0
+    unfold VotedOwnership.issue at h0
+    simp only [Matrix.cons_val_zero] at h0
+    norm_num [Fintype.card_fin] at h0
+
+#print axioms EqualPatienceFrozen.hlam_necessary_same_model
+
 end EqualPatienceFrozen
 
 end

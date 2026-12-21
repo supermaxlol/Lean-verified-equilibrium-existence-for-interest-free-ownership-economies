@@ -243,16 +243,19 @@ theorem crra_loop_vote_witness :
   refine ⟨tk, htk, ?_, fun x hx => hmaj x hx⟩
   intro i r hr
   have h := hvote i r hr
-  have hupd : ∀ (d : DecidableEq Unit) (f : Unit → ℝ) (a : Unit) (s : ℝ),
-      @Function.update Unit (fun _ : Unit => ℝ) d f a s
-        = Function.update f a s := by
-    intro d f a s
+  -- `crra_loop_vote` is stated for a generic `ι` with no `DecidableEq ι`
+  -- instance, so its `Function.update` uses `Classical.propDecidable`,
+  -- while this witness goal, at concrete `Unit`, uses
+  -- `instDecidableEqPUnit`; the two updates are equal by funext but not
+  -- definitionally, so transport the goal along that equality, with both
+  -- instances pinned explicitly, before applying `h`.
+  have hupd : @Function.update Unit (fun _ : Unit => ℝ)
+        instDecidableEqPUnit tk i r
+      = @Function.update Unit (fun _ : Unit => ℝ)
+          (fun a b => Classical.propDecidable (a = b)) tk i r := by
     funext b
-    by_cases hb : b = a
-    · subst hb
-      simp only [Function.update_self]
-    · simp only [Function.update_of_ne hb]
-  rw [hupd] at h
+    by_cases hb : b = i <;> simp [Function.update, hb]
+  rw [hupd]
   exact h
 
 end RetentionLoopCRRA

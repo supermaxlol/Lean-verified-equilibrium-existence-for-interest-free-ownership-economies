@@ -850,4 +850,50 @@ theorem safeguards_amendable_witness :
 
 #print axioms ConstitutionalSafeguards.safeguards_amendable_witness
 
+/-- **NEGATIVE: `hc` in `safeguard_amendment_needs_unanimity`
+cannot be dropped.** Same witness model as
+`constitutional_safeguards_witness`, which applies
+`safeguard_amendment_needs_unanimity` by name: same safeguards,
+same equal shares, so `hx` and the stabilising hypothesis
+`hstab` both hold at the amendment-quota floor `3 / 4`. Only
+the named hypothesis `hc : sg.amendFloor ≤ c.amendQuota` is
+dropped, at a constitution whose amendment quota is `1 / 2`,
+below the floor. The three-holder coalition `{0, 1, 2}` weighs
+`3 / 4` and is decisive at that quota, yet it is not the whole
+electorate, so the unanimity conclusion fails. -/
+theorem safeguard_amendment_needs_unanimity_hc_drop_NEGATIVE :
+    (∀ i : Fin 4, 0 ≤ witnessShares i) ∧
+    (∀ i : Fin 4, ¬ VotingPower.Decisive witnessShares
+      witnessSafeguards.amendFloor (Finset.univ \ {i})) ∧
+    ¬ witnessSafeguards.amendFloor
+      ≤ ({ witnessConstitution with
+          amendQuota := (1 / 2 : ℝ) }).amendQuota ∧
+    VotingPower.Decisive witnessShares
+      ({ witnessConstitution with
+        amendQuota := (1 / 2 : ℝ) }).amendQuota
+      ({0, 1, 2} : Finset (Fin 4)) ∧
+    ({0, 1, 2} : Finset (Fin 4)) ≠ Finset.univ := by
+  have htot : VotingPower.weight witnessShares Finset.univ
+      = 1 :=
+    constitutional_safeguards_witness.2.1
+  have hS : VotingPower.weight witnessShares
+      ({0, 1, 2} : Finset (Fin 4)) = 3 / 4 := by
+    unfold VotingPower.weight
+    rw [Finset.sum_insert (by decide),
+      Finset.sum_insert (by decide), Finset.sum_singleton]
+    norm_num [witnessShares]
+  refine ⟨constitutional_safeguards_witness.1,
+    constitutional_safeguards_witness.2.2.2.2.2.2.2.2.2.1,
+    by norm_num [witnessSafeguards, witnessConstitution],
+    ?_, by decide⟩
+  change (1 / 2 : ℝ) * VotingPower.weight witnessShares
+      Finset.univ
+    < VotingPower.weight witnessShares
+      ({0, 1, 2} : Finset (Fin 4))
+  rw [htot, hS]
+  norm_num
+
+#print axioms
+  ConstitutionalSafeguards.safeguard_amendment_needs_unanimity_hc_drop_NEGATIVE
+
 end ConstitutionalSafeguards

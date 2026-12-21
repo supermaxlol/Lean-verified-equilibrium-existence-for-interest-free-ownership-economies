@@ -105,3 +105,18 @@ regime value at zero remaining dates and recurses at fixed
 shares, while `govValue` is zero at zero remaining dates, is
 dated, moves constitution and access together, and pays the
 Stage 1253 constitution channel. Label remains PARTIAL.
+
+## Backfill NEGATIVE
+
+The witness was already present: `endogenous_access_witness`
+applies `access_closure_absorbing` by name on the witness model.
+Added `closed_no_reopening_hq_drop_NEGATIVE`, same menu, regime
+values and shares, at a regime closed to `{0, 1}` as the witness
+closed regime (`hclosed`, `hx` and `hinc` still hold), dropping
+only the named hypothesis `hq : 0 ≤ r.quota` at quota `-1`: the
+empty coalition is decisive at the gated weights and the
+successor adopts the agenda regime instead of keeping the closed
+regime. Corrected count: 27 declarations (12 definitions, 15
+theorems), superseding the 24 recorded above, which predates the
+Stage 1266 composition theorems. Status remains PARTIAL; no
+label upgrade. Not compiled in this round; CI is the verdict.

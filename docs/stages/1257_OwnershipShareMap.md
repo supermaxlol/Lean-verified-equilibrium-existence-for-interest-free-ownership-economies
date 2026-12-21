@@ -1,6 +1,6 @@
 # Stage 1257 — OwnershipShareMap
 
-**Label: PARTIAL.** 23 declarations, `#print axioms` on each.
+**Label: PARTIAL.** 26 declarations, `#print axioms` on each.
 Integrated in v2.31, compiled in the library; CI compiles the integrated library. Manifest,
 lakefile and axiom-log entries follow CI confirmation.
 
@@ -138,3 +138,16 @@ and amount multiplicativity refuted, not assumed.
 ## Stricter audit fix
 
 `weights_derived_log_witness` keeps every leg. `successor_simplex_floor_witness` has used rule one half and floor one thirtieth. Status remains PARTIAL.
+
+## Backfill check (1255-1259 round)
+
+Witness already present (`weights_derived_log_witness` applies
+`weights_derived_log` by name, `successor_simplex_floor_witness`
+applies `successor_simplex_floor` by name); the same-model
+NEGATIVE was missing and is added:
+`hsigma_necessary_same_witness` drops the single named
+hypothesis `hσ : par.σ = 1` at the witness model with
+curvature `2` (validity, return `2`, wealth `(1, 1)`, issuance
+`1 / 4` all hold) and the saving-best-response leg fails at
+type `1`, where the share is `(5 / 12) ^ (1 / 2)`, not `5 / 6`.
+Qualified `#print axioms` added. Label remains PARTIAL.

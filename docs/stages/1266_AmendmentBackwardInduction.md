@@ -112,3 +112,16 @@ first full compiler.
 Both identity games are subgame-perfect from the status quo.
 Both are subgame-perfect from the challenger.
 Off-path values still differ. Status remains PARTIAL.
+
+## Backfill NEGATIVE
+
+The witness was already present: `backward_induction_witness`
+applies `backward_induction_exists` by name at witness game A.
+Added `backward_induction_hc0_drop_NEGATIVE`, same game and
+witness access regime (`hr0` still holds), dropping only the
+named hypothesis `hc0 : c0 ∈ game.menu.constitutions` at an
+initial constitution with `lo = 2` outside the menu: the path
+starts outside the menu, so stays-in-menu fails at date zero.
+Corrected count: 36 declarations (19 definitions, 17 theorems),
+superseding the 35 recorded above. Status remains PARTIAL; no
+label upgrade. Not compiled in this round; CI is the verdict.

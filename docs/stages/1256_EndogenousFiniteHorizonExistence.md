@@ -1,6 +1,6 @@
 # Stage 1256 — EndogenousFiniteHorizonExistence
 
-**Label: PARTIAL.** 12 declarations, `#print axioms` on each.
+**Label: PARTIAL.** 13 declarations, `#print axioms` on each.
 Integrated in v2.31, compiled in the library; CI compiles the integrated library. Manifest,
 lakefile and axiom-log entries follow CI confirmation.
 
@@ -136,3 +136,14 @@ adapted from the Stage 1255 witness proof with `θ = 2/7`,
 Status: PARTIAL. The headline is a supplied, projection, consistency or bridge bundle where the name now says so.
 It is not a derivation of the supplied objects.
 Deriving those objects at one tuple, or proving the sharp form where a margin form is used, is OPEN.
+
+## Backfill check (1255-1259 round)
+
+Pair already present, note only, no formal change:
+`equilibrium_witness` applies the headline
+`equilibrium_from_supplied_good_set` by name at the stationary
+witness, and `initial_outside_domain_no_equilibrium` is the
+same-model NEGATIVE dropping the single named hypothesis
+`hs0 : s0 ∈ Good` (closed good set and positive floors hold;
+no equilibrium or domain path starts below the floor).
+Label remains PARTIAL; whole-domain goodness remains OPEN.

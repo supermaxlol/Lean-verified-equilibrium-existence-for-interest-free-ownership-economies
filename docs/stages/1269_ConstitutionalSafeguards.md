@@ -117,3 +117,20 @@ The whole electorate lowers the quota to zero.
 Zero is below the safeguard floor.
 The amended constitution leaves the safeguarded menu.
 Status remains PARTIAL.
+
+## Backfill NEGATIVE
+
+The witness was already present:
+`constitutional_safeguards_witness` applies
+`safeguard_amendment_needs_unanimity` by name on the witness
+model. Added
+`safeguard_amendment_needs_unanimity_hc_drop_NEGATIVE`, same
+safeguards and equal shares (`hx` and `hstab` still hold at the
+floor `3 / 4`), dropping only the named hypothesis
+`hc : sg.amendFloor ≤ c.amendQuota` at amendment quota `1 / 2`:
+the three-holder coalition `{0, 1, 2}` is decisive there and is
+not the whole electorate, so unanimity fails. Corrected count:
+22 declarations (10 definitions including the structure, 12
+theorems), superseding the 20 recorded above, which predates
+`safeguards_amendable_witness`. Status remains PARTIAL; no label
+upgrade. Not compiled in this round; CI is the verdict.

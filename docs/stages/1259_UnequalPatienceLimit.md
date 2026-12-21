@@ -1,6 +1,6 @@
 # Stage 1259 — UnequalPatienceLimit
 
-**Label: PARTIAL.** Milestone 2 (who owns what). Module:
+**Label: PARTIAL.** 19 declarations, `#print axioms` on each. Milestone 2 (who owns what). Module:
 `formal/UnequalPatienceLimit.lean` (integrated; CI compiles the library).
 
 ## Objective
@@ -93,3 +93,17 @@ governance inside the loop (Milestone 3).
 Draft only. `#print axioms` on every declaration; no
 sorry/admit. Manifest, lakefile and axiom-log entries follow CI
 confirmation.
+
+## Stricter audit fix
+
+Witness already present: `unequal_patience_witness` applies
+`limit_no_grant_unique_max`, `limit_no_grant_tied_max` and
+`limit_grant_interior` by name at explicit instances. The
+same-model NEGATIVE was missing and is added:
+`hl1_necessary_same_witness` drops the single named
+hypothesis `hl1 : lam < 1` at the grant witness model
+(patience `(1 / 2, 5 / 6)`, issuance `1 / 4`, rule
+non-negative); at full pro rata `lam = 1` no interior
+stationary split exists, by `no_floor_no_interior`.
+Qualified `#print axioms` added. Status remains PARTIAL;
+date-varying grant-regime convergence remains OPEN.
