@@ -18,7 +18,9 @@ share beliefs `π`, total savings are `A`, and supply has start-up and convex co
 (v) `wealth_unique`: state wealth, total capacities and the prices of financed projects are unique.
 
 Limits: common beliefs and proportional owners. Founders' surplus and private losses are excluded. With different
-beliefs owners disagree, and prices that anticipate a majority vote remain open. -/
+beliefs owners disagree, and prices that anticipate a majority vote remain open.
+
+**Witness/NEGATIVE (fix pass).** `exists_eq_witness` applies `exists_eq` at one state/project/design, payoff `2`, `A = 1`. `exists_eq_hcov_drop_NEGATIVE` drops `hcov` (state `1` uncovered, `hpay` retained); state wealth there is `0`, so no `AEq` exists. -/
 noncomputable section
 open scoped BigOperators
 open scoped Classical
@@ -507,6 +509,63 @@ theorem wealth_unique (hθ : ∀ j, 0 < θ j) (hA : 0 < A) (hπ : ∀ s, 0 < π 
 
 end properties
 
+/-- Witness for `exists_eq`: one state, one project, one design
+(`θ = K = ![1]`, `c = ![0]`, beliefs `![1]`, payoff `![![![2]]]`,
+savings `A = 1`); every hypothesis is checked and `exists_eq` applied. -/
+theorem exists_eq_witness :
+    (∀ j, 0 < (![1] : Fin 1 → ℝ) j) ∧
+      (∀ j, 0 ≤ (![0] : Fin 1 → ℝ) j) ∧
+      (∀ s, 0 < (![1] : Fin 1 → ℝ) s) ∧
+      (∑ s, (![1] : Fin 1 → ℝ) s = 1) ∧
+      (∀ t s j, 0 ≤ (![![![2]]] : Fin 1 → Fin 1 → Fin 1 → ℝ) t s j) ∧
+      (∀ s, ∃ t j, 0 < (![![![2]]] : Fin 1 → Fin 1 → Fin 1 → ℝ) t s j) ∧
+      (∀ t j, ∃ s, 0 < (![![![2]]] : Fin 1 → Fin 1 → Fin 1 → ℝ) t s j) ∧
+      (0 : ℝ) < 1 ∧
+      ∃ q X a, AEq (![1] : Fin 1 → ℝ) (![1] : Fin 1 → ℝ) (![0] : Fin 1 → ℝ)
+        (![1] : Fin 1 → ℝ) (![![![2]]] : Fin 1 → Fin 1 → Fin 1 → ℝ) 1 q X a := by
+  have hθ : ∀ j, 0 < (![1] : Fin 1 → ℝ) j := fun j => by fin_cases j ; norm_num
+  have hc0 : ∀ j, 0 ≤ (![0] : Fin 1 → ℝ) j := fun j => by fin_cases j ; norm_num
+  have hπ : ∀ s, 0 < (![1] : Fin 1 → ℝ) s := fun s => by fin_cases s ; norm_num
+  have hπ1 : ∑ s, (![1] : Fin 1 → ℝ) s = 1 := by norm_num [Fin.sum_univ_one]
+  have hD : ∀ t s j, 0 ≤ (![![![2]]] : Fin 1 → Fin 1 → Fin 1 → ℝ) t s j :=
+    fun t s j => by fin_cases t ; fin_cases s ; fin_cases j ; norm_num
+  have hcov : ∀ s, ∃ t j, 0 < (![![![2]]] : Fin 1 → Fin 1 → Fin 1 → ℝ) t s j :=
+    fun s => by fin_cases s ; exact ⟨0, 0, by norm_num⟩
+  have hpay : ∀ t j, ∃ s, 0 < (![![![2]]] : Fin 1 → Fin 1 → Fin 1 → ℝ) t s j :=
+    fun t j => by fin_cases t ; fin_cases j ; exact ⟨0, by norm_num⟩
+  exact ⟨hθ, hc0, hπ, hπ1, hD, hcov, hpay, one_pos,
+    exists_eq hθ hc0 hθ hπ hπ1 hD hcov hpay one_pos⟩
+
+/-- NEGATIVE for `exists_eq`: same `θ = K = ![1]`, `c = ![0]`, `A = 1`,
+one design and one project, but two states with beliefs `![1/2, 1/2]`
+and payoffs `![![![1], ![0]]]`; the named hypothesis `hcov` is dropped
+(state `1` is covered by no design), while `hpay` still holds. State
+wealth in state `1` is `0` under every mixture, contradicting the
+positive-wealth leg of `AEq`, so no anticipated equilibrium exists. -/
+theorem exists_eq_hcov_drop_NEGATIVE :
+    (∀ j, 0 < (![1] : Fin 1 → ℝ) j) ∧
+      (∀ j, 0 ≤ (![0] : Fin 1 → ℝ) j) ∧
+      (∀ s, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) s) ∧
+      (∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s = 1) ∧
+      (∀ t s j, 0 ≤ (![![![1], ![0]]] : Fin 1 → Fin 2 → Fin 1 → ℝ) t s j) ∧
+      ¬ (∀ s, ∃ t j, 0 < (![![![1], ![0]]] : Fin 1 → Fin 2 → Fin 1 → ℝ) t s j) ∧
+      (∀ t j, ∃ s, 0 < (![![![1], ![0]]] : Fin 1 → Fin 2 → Fin 1 → ℝ) t s j) ∧
+      (0 : ℝ) < 1 ∧
+      ¬ ∃ q X a, AEq (![1] : Fin 1 → ℝ) (![1] : Fin 1 → ℝ) (![0] : Fin 1 → ℝ)
+        (![1 / 2, 1 / 2] : Fin 2 → ℝ)
+        (![![![1], ![0]]] : Fin 1 → Fin 2 → Fin 1 → ℝ) 1 q X a := by
+  refine ⟨fun j => by fin_cases j ; norm_num,
+    fun j => by fin_cases j ; norm_num,
+    fun s => by fin_cases s <;> norm_num,
+    by norm_num [Fin.sum_univ_two],
+    fun t s j => by fin_cases t ; fin_cases s <;> fin_cases j <;> norm_num,
+    fun h => by obtain ⟨t, j, hj⟩ := h 1; fin_cases t ; fin_cases j ; norm_num at hj,
+    fun t j => by fin_cases t ; fin_cases j ; exact ⟨0, by norm_num⟩,
+    one_pos, fun h => ?_⟩
+  obtain ⟨q, X, a, e⟩ := h
+  have hw := e.kelly.wpos 1
+  simp [W, mix] at hw
+
 end AnticipatedControl
 
 end
@@ -518,3 +577,5 @@ end
 #print axioms AnticipatedControl.no_design_better
 #print axioms AnticipatedControl.unanimous
 #print axioms AnticipatedControl.wealth_unique
+#print axioms AnticipatedControl.exists_eq_witness
+#print axioms AnticipatedControl.exists_eq_hcov_drop_NEGATIVE

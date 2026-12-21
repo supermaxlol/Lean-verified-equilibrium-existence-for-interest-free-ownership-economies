@@ -234,6 +234,75 @@ theorem pure_cycle :
   simp only [add_zero, Real.log_one, mul_zero, zero_add]
   refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> linarith
 
+/-- Witness for `no_design`: the equal mixture `a = ![1 / 3, 1 / 3, 1 / 3]`.
+Every hypothesis is checked and `no_design` is applied: some admissible
+mixture is strictly preferred by two of the three owners. -/
+theorem no_design_witness :
+    (∀ t : Fin 3, 0 ≤ (![1 / 3, 1 / 3, 1 / 3] : Fin 3 → ℝ) t) ∧
+      (∑ t : Fin 3, (![1 / 3, 1 / 3, 1 / 3] : Fin 3 → ℝ) t) = 1 ∧
+      ∃ b : Fin 3 → ℝ, (∀ t, 0 ≤ b t) ∧ ∑ t, b t = 1 ∧
+        ∃ h k : Fin 3, h ≠ k ∧
+          EUm h (![1 / 3, 1 / 3, 1 / 3] : Fin 3 → ℝ) < EUm h b ∧
+          EUm k (![1 / 3, 1 / 3, 1 / 3] : Fin 3 → ℝ) < EUm k b :=
+  ⟨fun t => by fin_cases t <;> norm_num,
+    by norm_num [Fin.sum_univ_three],
+    no_design _ (fun t => by fin_cases t <;> norm_num)
+      (by norm_num [Fin.sum_univ_three])⟩
+
+/-- NEGATIVE for `no_design`: the named hypothesis `hs` (the mixture
+weights sum to one) dropped at `a = ![10, 10, 10]`, whose weights sum
+to `30`. Nonnegativity still holds, and the conclusion fails: every
+state pays `40` under `a`, so each owner's value is `log 40 > 2`, while
+any admissible mixture `b` pays `1 + b s` in state `s` and has value at
+most `1 / 2` (beliefs at most `1 / 2`, `log (1 + b s) ≤ b s`). -/
+theorem no_design_NEGATIVE :
+    (∀ t : Fin 3, 0 ≤ (![10, 10, 10] : Fin 3 → ℝ) t) ∧
+      ¬ (∑ t : Fin 3, (![10, 10, 10] : Fin 3 → ℝ) t) = 1 ∧
+      ¬ ∃ b : Fin 3 → ℝ, (∀ t, 0 ≤ b t) ∧ ∑ t, b t = 1 ∧
+        ∃ h k : Fin 3, h ≠ k ∧
+          EUm h (![10, 10, 10] : Fin 3 → ℝ) < EUm h b ∧
+          EUm k (![10, 10, 10] : Fin 3 → ℝ) < EUm k b := by
+  have hbound : ∀ (h : Fin 3) (b : Fin 3 → ℝ), (∀ t, 0 ≤ b t) →
+      ∑ t, b t = 1 → EUm h b ≤ 1 / 2 := by
+    intro h b hb hs
+    have hs' : b 0 + b 1 + b 2 = 1 := by
+      rwa [Fin.sum_univ_three] at hs
+    have hpay : ∀ s : Fin 3, ∑ t, b t * pay t s = 1 + b s := by
+      intro s
+      fin_cases s <;> simp [Fin.sum_univ_three, pay] <;> linarith
+    have hbel : ∀ s : Fin 3, bel h s ≤ 1 / 2 :=
+      fun s => by fin_cases h <;> fin_cases s <;> norm_num [bel]
+    unfold EUm
+    simp only [hpay]
+    calc ∑ s, bel h s * Real.log (1 + b s)
+        ≤ ∑ s, (1 / 2) * b s := by
+          refine Finset.sum_le_sum fun s _ => ?_
+          have hlog : Real.log (1 + b s) ≤ b s := by
+            have h1 := Real.log_le_sub_one_of_pos
+              (show (0 : ℝ) < 1 + b s by linarith [hb s])
+            linarith
+          exact le_trans
+            (mul_le_mul_of_nonneg_left hlog (bel_pos h s).le)
+            (mul_le_mul_of_nonneg_right (hbel s) (hb s))
+      _ = 1 / 2 := by rw [← Finset.mul_sum, hs]; norm_num
+  have hlog : (2 : ℝ) < Real.log 40 := by
+    rw [Real.lt_log_iff_exp_lt (by norm_num)]
+    have he : Real.exp 1 < 3 := lt_trans Real.exp_one_lt_d9 (by norm_num)
+    have hsq : (Real.exp 1) ^ 2 < 9 := by
+      nlinarith [Real.exp_pos 1, he]
+    have hexp : Real.exp 2 = (Real.exp 1) ^ 2 := by
+      rw [show (2 : ℝ) = 1 + 1 by norm_num, Real.exp_add]; ring
+    linarith
+  have hval : ∀ h : Fin 3, (1 / 2 : ℝ) < EUm h (![10, 10, 10] : Fin 3 → ℝ) := by
+    intro h
+    fin_cases h <;> simp [EUm, bel, pay, Fin.sum_univ_three] <;> linarith
+  refine ⟨fun t => by fin_cases t <;> norm_num,
+    by norm_num [Fin.sum_univ_three], ?_⟩
+  rintro ⟨b, hb, hsb, h, k, -, hh, -⟩
+  have h1 := hval h
+  have h2 := hbound h b hb hsb
+  linarith
+
 end DesignCycle
 
 end
@@ -243,3 +312,5 @@ end
 #print axioms DesignCycle.no_design
 #print axioms DesignCycle.bel_pos
 #print axioms DesignCycle.bel_sum
+#print axioms DesignCycle.no_design_witness
+#print axioms DesignCycle.no_design_NEGATIVE

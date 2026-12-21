@@ -324,6 +324,100 @@ theorem ktotal_step [Nonempty Hh] {γ : Hh → ℝ} {b M : ℝ} (hb0 : 0 ≤ b)
       (by rw [e.clears j]; exact min_le_right _ _) (E.hR s j)
   linarith [hM s]
 
+/-- Concrete claims for the witness/NEGATIVE pair below: two states, two
+issues, one household; claims `D = 1/2` per unit with adjudication fraction
+`φ = 1/2` (so allowed claims are `1/4` per unit), private-loss factor
+`z = 1/2`, pool allowance fraction `d = 1/2`, claimant share `ρ = 1` and
+pool rate `τ = 1/2`. -/
+def witnessClaims : Claims (Fin 2) (Fin 2) (Fin 1) where
+  D := fun _ _ => 1 / 2
+  φ := fun _ _ => 1 / 2
+  z := fun _ _ => 1 / 2
+  d := fun _ _ => 1 / 2
+  ρ := fun _ => 1
+  τ := 1 / 2
+  hD := fun _ _ => by norm_num
+  hφ := fun _ _ => by norm_num
+  hz := fun _ _ => by norm_num
+  hz1 := fun _ _ => by norm_num
+  hd := fun _ _ => by norm_num
+  hρ := fun _ => by norm_num
+  hρ1 := by simp
+  hτ0 := by norm_num
+  hτ1 := by norm_num
+
+/-- Witness for `kpath_exists_unique`: the stage-491
+`EndogenousCycle.witnessEconomy` (payoffs `![![1, 3], ![1, 0]]`) with
+`witnessClaims` above, so net payoffs are `![![3/4, 11/4], ![3/4, 0]]` and
+`hcov`/`hpay` hold; saving weight `γ = 1`, initial savings `4` and the
+constant realised-state sequence `0`. Every hypothesis is checked and
+`kpath_exists_unique` is applied. -/
+theorem kpath_exists_unique_witness :
+    (∀ s, ∃ j, 0 < net witnessClaims EndogenousCycle.witnessEconomy.R s j) ∧
+      (∀ j, ∃ s, 0 < net witnessClaims EndogenousCycle.witnessEconomy.R s j) ∧
+      (∀ h, 0 < (fun _ : Fin 1 => (1 : ℝ)) h) ∧
+      (∀ h, 0 < (fun _ : Fin 1 => (4 : ℝ)) h) ∧
+      ∃ S : ℕ → Fin 1 → ℝ,
+        (S 0 = (fun _ : Fin 1 => (4 : ℝ)) ∧
+          ∀ t, KStep EndogenousCycle.witnessEconomy witnessClaims
+            (fun _ : Fin 1 => (1 : ℝ)) (S t) ((fun _ : ℕ => (0 : Fin 2)) t)
+            (S (t + 1))) ∧
+        (∀ t h, 0 < S t h) ∧
+        ∀ T : ℕ → Fin 1 → ℝ,
+          (T 0 = (fun _ : Fin 1 => (4 : ℝ)) ∧
+            ∀ t, KStep EndogenousCycle.witnessEconomy witnessClaims
+              (fun _ : Fin 1 => (1 : ℝ)) (T t) ((fun _ : ℕ => (0 : Fin 2)) t)
+              (T (t + 1))) → T = S := by
+  have hcov : ∀ s, ∃ j, 0 < net witnessClaims EndogenousCycle.witnessEconomy.R s j := by
+    intro s
+    fin_cases s <;>
+      exact ⟨0, by norm_num [net, witnessClaims, EndogenousCycle.witnessEconomy]⟩
+  have hpay : ∀ j, ∃ s, 0 < net witnessClaims EndogenousCycle.witnessEconomy.R s j := by
+    intro j
+    fin_cases j <;>
+      exact ⟨0, by norm_num [net, witnessClaims, EndogenousCycle.witnessEconomy]⟩
+  have hγ : ∀ h, 0 < (fun _ : Fin 1 => (1 : ℝ)) h := fun _ => by norm_num
+  have hS0 : ∀ h, 0 < (fun _ : Fin 1 => (4 : ℝ)) h := fun _ => by norm_num
+  exact ⟨hcov, hpay, hγ, hS0,
+    kpath_exists_unique (E := EndogenousCycle.witnessEconomy) (C := witnessClaims)
+      hcov hpay hγ hS0 (fun _ => 0)⟩
+
+/-- NEGATIVE for `kpath_exists_unique`: same economy, claims, `hcov`,
+`hpay`, `γ` and realised states, with the named hypothesis `hS0` (positive
+initial savings) dropped at initial savings `-4`. The conclusion's
+positivity clause already fails at `t = 0`, since the path must start at
+`-4`. -/
+theorem kpath_exists_unique_NEGATIVE :
+    (∀ s, ∃ j, 0 < net witnessClaims EndogenousCycle.witnessEconomy.R s j) ∧
+      (∀ j, ∃ s, 0 < net witnessClaims EndogenousCycle.witnessEconomy.R s j) ∧
+      (∀ h, 0 < (fun _ : Fin 1 => (1 : ℝ)) h) ∧
+      ¬ (∀ h, 0 < (fun _ : Fin 1 => (-4 : ℝ)) h) ∧
+      ¬ ∃ S : ℕ → Fin 1 → ℝ,
+        (S 0 = (fun _ : Fin 1 => (-4 : ℝ)) ∧
+          ∀ t, KStep EndogenousCycle.witnessEconomy witnessClaims
+            (fun _ : Fin 1 => (1 : ℝ)) (S t) ((fun _ : ℕ => (0 : Fin 2)) t)
+            (S (t + 1))) ∧
+        (∀ t h, 0 < S t h) ∧
+        ∀ T : ℕ → Fin 1 → ℝ,
+          (T 0 = (fun _ : Fin 1 => (-4 : ℝ)) ∧
+            ∀ t, KStep EndogenousCycle.witnessEconomy witnessClaims
+              (fun _ : Fin 1 => (1 : ℝ)) (T t) ((fun _ : ℕ => (0 : Fin 2)) t)
+              (T (t + 1))) → T = S := by
+  have hcov : ∀ s, ∃ j, 0 < net witnessClaims EndogenousCycle.witnessEconomy.R s j := by
+    intro s
+    fin_cases s <;>
+      exact ⟨0, by norm_num [net, witnessClaims, EndogenousCycle.witnessEconomy]⟩
+  have hpay : ∀ j, ∃ s, 0 < net witnessClaims EndogenousCycle.witnessEconomy.R s j := by
+    intro j
+    fin_cases j <;>
+      exact ⟨0, by norm_num [net, witnessClaims, EndogenousCycle.witnessEconomy]⟩
+  refine ⟨hcov, hpay, fun _ => by norm_num,
+    fun h => by have := h 0; norm_num at this, fun h => ?_⟩
+  obtain ⟨S, ⟨h0, -⟩, hpos, -⟩ := h
+  have h00 := hpos 0 0
+  rw [h0] at h00
+  norm_num at h00
+
 end ClaimsCycle
 
 end
@@ -340,3 +434,5 @@ end
 #print axioms ClaimsCycle.kstep_unique
 #print axioms ClaimsCycle.kpath_exists_unique
 #print axioms ClaimsCycle.ktotal_step
+#print axioms ClaimsCycle.kpath_exists_unique_witness
+#print axioms ClaimsCycle.kpath_exists_unique_NEGATIVE

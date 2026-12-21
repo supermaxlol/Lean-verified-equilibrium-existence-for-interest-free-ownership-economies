@@ -335,6 +335,28 @@ theorem equal_saving_exists [Nonempty Hh] {γ τ y : ℝ} (hγ : 0 < γ) (hτ : 
     field_simp
     ring
 
+/-- Witness for `crowding_out`: `γ = 1`, pooling rate `τ = 1/2`, `N = 2`
+households and total income `Y = 4`; every hypothesis is checked and
+`crowding_out` is applied, so foreseen pooling strictly lowers total
+saving (`keep (1/2) 2 = 3/4`). -/
+theorem crowding_out_witness :
+    (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 / 2 ∧ (1 / 2 : ℝ) ≤ 1 ∧ (1 : ℝ) < 2 ∧
+      (0 : ℝ) < 4 ∧
+      1 * keep (1 / 2) 2 * 4 / (1 + 1 * keep (1 / 2) 2) < 1 * 4 / (1 + 1) := by
+  exact ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num,
+    crowding_out (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num)⟩
+
+/-- NEGATIVE for `crowding_out`: same `γ = 1`, `τ = 1/2` and `Y = 4`, with
+the named hypothesis `hN` (`1 < N`) dropped at `N = 1`. Then
+`keep (1/2) 1 = 1`, both sides equal `2`, and the strict crowding-out
+inequality fails: with one household the pool returns everything. -/
+theorem crowding_out_NEGATIVE :
+    (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 / 2 ∧ (1 / 2 : ℝ) ≤ 1 ∧ ¬ (1 : ℝ) < 1 ∧
+      (0 : ℝ) < 4 ∧
+      ¬ 1 * keep (1 / 2) 1 * 4 / (1 + 1 * keep (1 / 2) 1) < 1 * 4 / (1 + 1) := by
+  norm_num [keep]
+
 end ForeseenPool
 
 end
@@ -351,3 +373,5 @@ end
 #print axioms ForeseenPool.total_saving
 #print axioms ForeseenPool.crowding_out
 #print axioms ForeseenPool.equal_saving_exists
+#print axioms ForeseenPool.crowding_out_witness
+#print axioms ForeseenPool.crowding_out_NEGATIVE

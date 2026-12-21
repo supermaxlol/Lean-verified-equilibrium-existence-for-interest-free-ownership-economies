@@ -2,7 +2,7 @@
 
 Status: PARTIAL
 
-File: [`formal/ForeseenPool.lean`](../../formal/ForeseenPool.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 12 clean audits, no sorryAx).
+File: [`formal/ForeseenPool.lean`](../../formal/ForeseenPool.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 14 clean audits, no sorryAx).
 
 Label: **PARTIAL**, under the assumptions below.
 
@@ -32,3 +32,7 @@ rate of stages 493–497 is not the choice of households that foresee pooling.
 Limits: common beliefs; only portfolio payoffs are pooled (no founders' surplus, no private
 losses); each household treats the rate as independent of its own plan; with unequal incomes the
 saving profile in (iv) may fail to be interior and existence is not shown.
+## Witness/NEGATIVE backfill
+- `crowding_out_witness`: `γ = 1`, `τ = 1/2`, `N = 2`, `Y = 4` (`keep (1/2) 2 = 3/4`); all hypotheses checked and `crowding_out` applied.
+- `crowding_out_NEGATIVE`: same `γ`, `τ`, `Y` with named hypothesis `hN` (`1 < N`) dropped at `N = 1`; then `keep (1/2) 1 = 1`, both sides equal `2`, and strict crowding out fails.
+- Composition: `crowding_out` compares the `total_saving` formula at `k = keep τ N` against no pooling. Label remains PARTIAL: unequal-income interior saving existence is still not shown.

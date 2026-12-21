@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/HonestPool.lean`](../../formal/HonestPool.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 5 clean audits, no sorryAx).
+File: [`formal/HonestPool.lean`](../../formal/HonestPool.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 7 clean audits, no sorryAx).
 
 Label: **proved**, under the assumptions below.
 
@@ -22,3 +22,7 @@ after the pool under an honest report.
 
 Audit probability and fine are given and audits are accurate: the truth of a report is established
 by evidence outside the model. Audit costs and collusion are not included.
+## Witness/NEGATIVE backfill
+- `cap_witness`: `N = 2`, `a = 1/2`, `F = 2`, `τ = 1/2`; `hN` checked, `cap` applied, and the incentive constraint itself holds (`gain (1/2) 2 = 1/4 ≤ 1 = a * F`).
+- `cap_NEGATIVE`: same `a = 1/2` with `F = 0`, `τ = 1` and named hypothesis `hN` (`1 < N`) dropped at `N = 1`; then `gain 1 1 = 0 ≤ a * F` but the cap formula gives `0`, so the equivalence fails.
+- Composition: `cap` is the rate form of `honest_optimal_iff` (`g ≤ a * F`); `honest_vote` then selects an undefeated rate among those satisfying it. Audit accuracy/cost and collusion remain outside the model as above.

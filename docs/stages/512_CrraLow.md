@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/CrraLow.lean`](../../formal/CrraLow.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 8 clean audits, no sorryAx).
+File: [`formal/CrraLow.lean`](../../formal/CrraLow.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 10 clean audits, no sorryAx).
 
 Label: **proved**, under the assumptions below.
 
@@ -21,3 +21,8 @@ stage 504 at `δ = −ε`.
 (vi) `low_unique`: state wealth, capacities and prices of financed projects are unique.
 
 Limits: one period. All households are below one here; mixing with those above one, and the cycle, are not covered.
+
+## Witness/NEGATIVE backfill
+- `low_optimal_witness`: one state/project, `π = ![1]`, `R = ![![1]]`, `ε = 1 / 2`, `S = 1`, `q = u = ![1]` satisfying the Kuhn–Tucker conditions (reservation price `1`), affordable alternative `v = ![1 / 2]`; every hypothesis checked and `low_optimal` applied.
+- `low_optimal_NEGATIVE`: same data and Kuhn–Tucker portfolio, named hypothesis `hb` (affordability) dropped at `v = ![4]` costing `4 > S = 1`; all other hypotheses hold and the conclusion fails, `4 ^ (1 / 2) = 2 > 1`.
+- Composition: `low_optimal` rests on `kkt_gap_low`/`grad_low`; `low_exists` composes `programme`, `interior` and the planner step. One period, all households below one, as above.

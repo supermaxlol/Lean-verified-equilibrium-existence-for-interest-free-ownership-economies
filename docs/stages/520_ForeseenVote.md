@@ -2,7 +2,7 @@
 
 Status: PROVED
 
-File: [`formal/ForeseenVote.lean`](../../formal/ForeseenVote.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 8 clean audits, no sorryAx).
+File: [`formal/ForeseenVote.lean`](../../formal/ForeseenVote.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 10 clean audits, no sorryAx).
 
 Label: **proved**, under the assumptions below.
 
@@ -25,3 +25,8 @@ consistent if it is undefeated given the savings chosen in anticipation of it.
 
 Limits: common beliefs and log utility; one vote per household; the consistent rate need not be unique; households
 take the rate as given and do not vote strategically through their savings.
+
+## Witness/NEGATIVE backfill
+- `foreseen_vote_exists_witness`: two households, `γ = ![1, 1]`, `y = ![2, 4]`; every hypothesis checked and `foreseen_vote_exists` applied.
+- `foreseen_vote_exists_NEGATIVE`: same `γ`, named hypothesis `hy` (positive incomes) dropped at `y = ![-2, -4]`; the saving-weight hypothesis holds and the conclusion fails, since its bounds `0 ≤ S 0 < y 0 = -2` are impossible.
+- Composition: `foreseen_vote_exists` composes `sav_exists`/`sav_unique` (stage 509 via `sav_iff`), `one_side`, closedness of the up/down rate sets and `undefeated_of`. Common beliefs, log utility, non-unique consistent rate, as above.

@@ -148,6 +148,47 @@ theorem cycle_truthful {S : Hh → ℝ} {q : J → ℝ} {u : Hh → J → ℝ}
     (truthful ha0 ha1 hF (fund_nonneg e s) (Nat.cast_nonneg _) (allowed_nonneg e h s) (hd s)
       (base_pos e (O s) h s) (hpos s)) (E.hπ h s).le
 
+/-- Witness for `truthful`: audit probability `a = 1 / 2`, fine rate
+`F = 2` (so `a * F = 1`), fund `P = 10`, others file `O = 0`, own
+resources `m = 10`, `N = 2` members, allowed claim `l = 1` and
+exaggeration `d = 1`. Truthful resources are `31 / 2`, exaggerated
+resources net of the fine are `14`, both positive; every hypothesis
+is checked and `truthful` is applied. -/
+theorem truthful_witness :
+    0 < (1 / 2 : ℝ) ∧ (1 / 2 : ℝ) < 1 ∧ (1 : ℝ) ≤ 1 / 2 * 2 ∧
+      0 ≤ (10 : ℝ) ∧ 0 ≤ (2 : ℝ) ∧ 0 ≤ (1 : ℝ) ∧ 0 ≤ (1 : ℝ) ∧
+      0 < res 10 0 10 2 1 0 ∧ 0 < res 10 0 10 2 1 1 - 2 * 1 ∧
+      value (1 / 2) 2 10 0 10 2 1 1 ≤ value (1 / 2) 2 10 0 10 2 1 0 := by
+  have hx : res 10 0 10 2 1 0 = 31 / 2 := by norm_num [res, frac]
+  have hd : res 10 0 10 2 1 1 = 16 := by norm_num [res, frac]
+  exact ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num,
+    by norm_num, by norm_num, by rw [hx]; norm_num, by rw [hd]; norm_num,
+    truthful (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num) (by norm_num)
+      (by rw [hx]; norm_num) (by rw [hd]; norm_num)⟩
+
+/-- NEGATIVE for `truthful`: same fund, filings and exaggeration, with
+the named hypothesis `hF` (`1 ≤ a * F`) dropped at fine rate `F = 0`,
+so `a * F = 0`. Every other hypothesis holds, and the conclusion
+fails: with no fine the exaggerated value is `log 16`, strictly above
+the truthful value `log (31 / 2)`. -/
+theorem truthful_NEGATIVE :
+    0 < (1 / 2 : ℝ) ∧ (1 / 2 : ℝ) < 1 ∧ ¬ (1 : ℝ) ≤ 1 / 2 * 0 ∧
+      0 ≤ (10 : ℝ) ∧ 0 ≤ (2 : ℝ) ∧ 0 ≤ (1 : ℝ) ∧ 0 ≤ (1 : ℝ) ∧
+      0 < res 10 0 10 2 1 0 ∧ 0 < res 10 0 10 2 1 1 - 0 * 1 ∧
+      ¬ value (1 / 2) 0 10 0 10 2 1 1 ≤ value (1 / 2) 0 10 0 10 2 1 0 := by
+  have hx : res 10 0 10 2 1 0 = 31 / 2 := by norm_num [res, frac]
+  have hd : res 10 0 10 2 1 1 = 16 := by norm_num [res, frac]
+  have hval : value (1 / 2) 0 10 0 10 2 1 1 = Real.log 16 := by
+    unfold value
+    rw [hd]
+    norm_num only [mul_zero, sub_zero]
+    ring
+  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num,
+    by norm_num, by norm_num, by rw [hx]; norm_num, by rw [hd]; norm_num, ?_⟩
+  rw [hval, value_zero, hx]
+  exact not_le.2 (Real.log_lt_log (by norm_num) (by norm_num))
+
 end HonestClaims
 
 end
@@ -158,3 +199,5 @@ end
 #print axioms HonestClaims.truthful
 #print axioms HonestClaims.filed_truthful
 #print axioms HonestClaims.cycle_truthful
+#print axioms HonestClaims.truthful_witness
+#print axioms HonestClaims.truthful_NEGATIVE

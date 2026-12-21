@@ -14,7 +14,9 @@ Household `h` has relative risk aversion `1 + δ_h` with `δ_h > −1`: above on
 (v) `mixed_unique`: state wealth, capacities and prices of financed projects are unique.
 
 Limits: one period. Risk neutrality (`δ = −1`) and utilities outside the constant relative risk aversion class
-are not covered. -/
+are not covered.
+
+**Witness/NEGATIVE (fix pass).** `mixed_exists_witness` applies `mixed_exists` at `δ = ![−1/2, 1]`, one state/project, payoff `2`. `mixed_exists_hcov_drop_NEGATIVE` drops `hcov` (state `1` uncovered, `hpay` retained); state wealth there is `0`, so no `CEq` exists. -/
 noncomputable section
 open scoped BigOperators
 open Filter Topology
@@ -785,6 +787,75 @@ theorem mixed_unique (hθ : ∀ j, 0 < θ j) (hS : ∀ h, 0 < S h) (hπ : ∀ h 
 
 end programme
 
+/-- Witness for `mixed_exists`: two households with `δ = ![−1/2, 1]`
+(below and above log), one state, one project (`θ = K = ![1]`,
+`c = ![0]`, payoff `![![2]]`, beliefs `![1]`, savings `![1, 1]`);
+every hypothesis is checked and `mixed_exists` applied. -/
+theorem mixed_exists_witness :
+    (∀ j, 0 < (![1] : Fin 1 → ℝ) j) ∧
+      (∀ j, 0 ≤ (![0] : Fin 1 → ℝ) j) ∧
+      (∀ h, 0 < (![1, 1] : Fin 2 → ℝ) h) ∧
+      (∀ h s, 0 < (fun _ : Fin 2 => (![1] : Fin 1 → ℝ)) h s) ∧
+      (∀ h, ∑ s, (fun _ : Fin 2 => (![1] : Fin 1 → ℝ)) h s = 1) ∧
+      (∀ h, -1 < (![-1 / 2, 1] : Fin 2 → ℝ) h) ∧
+      (∀ s j, 0 ≤ (![![2]] : Fin 1 → Fin 1 → ℝ) s j) ∧
+      (∀ s, ∃ j, 0 < (![![2]] : Fin 1 → Fin 1 → ℝ) s j) ∧
+      (∀ j, ∃ s, 0 < (![![2]] : Fin 1 → Fin 1 → ℝ) s j) ∧
+      ∃ q u, CEq (![1] : Fin 1 → ℝ) (![1] : Fin 1 → ℝ) (![0] : Fin 1 → ℝ)
+        (fun _ : Fin 2 => (![1] : Fin 1 → ℝ)) (![-1 / 2, 1] : Fin 2 → ℝ)
+        (![![2]] : Fin 1 → Fin 1 → ℝ) (![1, 1] : Fin 2 → ℝ) q u := by
+  have hθ : ∀ j, 0 < (![1] : Fin 1 → ℝ) j := fun j => by fin_cases j ; norm_num
+  have hc0 : ∀ j, 0 ≤ (![0] : Fin 1 → ℝ) j := fun j => by fin_cases j ; norm_num
+  have hS : ∀ h, 0 < (![1, 1] : Fin 2 → ℝ) h := fun h => by fin_cases h <;> norm_num
+  have hπ : ∀ h s, 0 < (fun _ : Fin 2 => (![1] : Fin 1 → ℝ)) h s :=
+    fun h s => by fin_cases h <;> fin_cases s <;> norm_num
+  have hπ1 : ∀ h, ∑ s, (fun _ : Fin 2 => (![1] : Fin 1 → ℝ)) h s = 1 :=
+    fun h => by fin_cases h <;> norm_num [Fin.sum_univ_one]
+  have hδ : ∀ h, -1 < (![-1 / 2, 1] : Fin 2 → ℝ) h :=
+    fun h => by fin_cases h <;> norm_num
+  have hR : ∀ s j, 0 ≤ (![![2]] : Fin 1 → Fin 1 → ℝ) s j :=
+    fun s j => by fin_cases s ; fin_cases j ; norm_num
+  have hcov : ∀ s, ∃ j, 0 < (![![2]] : Fin 1 → Fin 1 → ℝ) s j :=
+    fun s => by fin_cases s ; exact ⟨0, by norm_num⟩
+  have hpay : ∀ j, ∃ s, 0 < (![![2]] : Fin 1 → Fin 1 → ℝ) s j :=
+    fun j => by fin_cases j ; exact ⟨0, by norm_num⟩
+  exact ⟨hθ, hc0, hS, hπ, hπ1, hδ, hR, hcov, hpay,
+    mixed_exists hθ hc0 hθ hS hπ hπ1 hδ hR hcov hpay⟩
+
+/-- NEGATIVE for `mixed_exists`: one household (`δ = ![−1/2]`,
+savings `![1]`, beliefs `![1/2, 1/2]`), `θ = K = ![1]`, `c = ![0]`,
+two states and one project with payoffs `![![1], ![0]]`; the named
+hypothesis `hcov` is dropped (state `1` is covered by no project),
+while `hpay` still holds. State wealth in state `1` is `0`,
+contradicting the positive-wealth leg of `Kkt`, so no mixed-CRRA
+equilibrium exists. -/
+theorem mixed_exists_hcov_drop_NEGATIVE :
+    (∀ j, 0 < (![1] : Fin 1 → ℝ) j) ∧
+      (∀ j, 0 ≤ (![0] : Fin 1 → ℝ) j) ∧
+      (∀ h, 0 < (![1] : Fin 1 → ℝ) h) ∧
+      (∀ h s, 0 < (fun _ : Fin 1 => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) h s) ∧
+      (∀ h, ∑ s, (fun _ : Fin 1 => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) h s = 1) ∧
+      (∀ h, -1 < (![-1 / 2] : Fin 1 → ℝ) h) ∧
+      (∀ s j, 0 ≤ (![![1], ![0]] : Fin 2 → Fin 1 → ℝ) s j) ∧
+      ¬ (∀ s, ∃ j, 0 < (![![1], ![0]] : Fin 2 → Fin 1 → ℝ) s j) ∧
+      (∀ j, ∃ s, 0 < (![![1], ![0]] : Fin 2 → Fin 1 → ℝ) s j) ∧
+      ¬ ∃ q u, CEq (![1] : Fin 1 → ℝ) (![1] : Fin 1 → ℝ) (![0] : Fin 1 → ℝ)
+        (fun _ : Fin 1 => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) (![-1 / 2] : Fin 1 → ℝ)
+        (![![1], ![0]] : Fin 2 → Fin 1 → ℝ) (![1] : Fin 1 → ℝ) q u := by
+  refine ⟨fun j => by fin_cases j ; norm_num,
+    fun j => by fin_cases j ; norm_num,
+    fun h => by fin_cases h ; norm_num,
+    fun h s => by fin_cases h ; fin_cases s <;> norm_num,
+    fun h => by fin_cases h ; norm_num [Fin.sum_univ_two],
+    fun h => by fin_cases h ; norm_num,
+    fun s j => by fin_cases s <;> fin_cases j <;> norm_num,
+    fun h => by obtain ⟨j, hj⟩ := h 1; fin_cases j ; norm_num at hj,
+    fun j => by fin_cases j ; exact ⟨0, by norm_num⟩,
+    fun h => ?_⟩
+  obtain ⟨q, u, e⟩ := h
+  have hw := (e.kkt 0).wpos 1
+  simp [W] at hw
+
 end MixedCrra
 
 end
@@ -799,3 +870,5 @@ end
 #print axioms MixedCrra.mixed_vi
 #print axioms MixedCrra.mixed_exists
 #print axioms MixedCrra.mixed_unique
+#print axioms MixedCrra.mixed_exists_witness
+#print axioms MixedCrra.mixed_exists_hcov_drop_NEGATIVE

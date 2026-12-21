@@ -306,6 +306,40 @@ theorem lambda_bounds [Nonempty Hh] {E : Economy Sx J Hh} {w σ lam : ℝ} {v : 
     rw [← Finset.mul_sum, hT] at a
     exact a
 
+/-- Witness for `perron`: two households with `a = ![0, 0]` and
+`b = ![1, 1]`, so `hb` holds. `perron` is applied, giving reproducing
+shares and a growth factor. -/
+theorem perron_witness :
+    (∀ h : Fin 2, 0 < (![1, 1] : Fin 2 → ℝ) h) ∧
+      ∃ (lam : ℝ) (v : Fin 2 → ℝ),
+        (∀ h, (![0, 0] : Fin 2 → ℝ) h < lam) ∧ (∀ h, 0 < v h) ∧
+        ∑ h, v h = 1 ∧
+        ∀ h, lam * v h = (![0, 0] : Fin 2 → ℝ) h * v h
+          + (![1, 1] : Fin 2 → ℝ) h :=
+  ⟨fun h => by fin_cases h <;> norm_num,
+    perron (fun h => by fin_cases h <;> norm_num)⟩
+
+/-- NEGATIVE for `perron`: same `a = ![0, 0]`, with the named hypothesis
+`hb` (every `b h` positive) dropped at `b = ![0, 0]`. The conclusion
+fails: reproducing shares would force `lam * v 0 = 0` with `v 0 > 0`,
+so `lam = 0`, contradicting `a 0 = 0 < lam`. -/
+theorem perron_NEGATIVE :
+    ¬ (∀ h : Fin 2, 0 < (![0, 0] : Fin 2 → ℝ) h) ∧
+      ¬ ∃ (lam : ℝ) (v : Fin 2 → ℝ),
+        (∀ h, (![0, 0] : Fin 2 → ℝ) h < lam) ∧ (∀ h, 0 < v h) ∧
+        ∑ h, v h = 1 ∧
+        ∀ h, lam * v h = (![0, 0] : Fin 2 → ℝ) h * v h
+          + (![0, 0] : Fin 2 → ℝ) h := by
+  refine ⟨fun hb => lt_irrefl 0 (hb 0), ?_⟩
+  rintro ⟨lam, v, hl, hv, -, hfix⟩
+  have h0 : lam * v 0 = 0 := by
+    have h := hfix 0
+    simpa using h
+  have hlam : lam = 0 :=
+    (mul_eq_zero.1 h0).resolve_right (hv 0).ne'
+  have hlt : (0 : ℝ) < lam := hl 0
+  linarith
+
 end UnequalGrowth
 
 end
@@ -318,3 +352,5 @@ end
 #print axioms UnequalGrowth.sandwich
 #print axioms UnequalGrowth.exact_rate
 #print axioms UnequalGrowth.lambda_bounds
+#print axioms UnequalGrowth.perron_witness
+#print axioms UnequalGrowth.perron_NEGATIVE

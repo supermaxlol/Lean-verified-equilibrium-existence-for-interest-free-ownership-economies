@@ -362,6 +362,132 @@ theorem control_anticipated {π z : Sx → ℝ} {R : Sx → J → ℝ} {S : ℝ}
   have h5 := mul_nonpos_of_nonneg_of_nonpos (mul_nonneg ha.1 h0.le) h4
   linarith
 
+/-- Witness for `cpath_exists_unique`: the stage-491
+`EndogenousCycle.witnessEconomy` (two states, two issues, one household;
+payoffs `![![1, 3], ![1, 0]]`, from which holdings are recovered, so `hinj`
+holds), alternative design `B = 1`, private-loss factor `z = 1/2`, saving
+weight `γ = 1`, initial savings `4` and the constant realised-state
+sequence `0`; every hypothesis is checked and `cpath_exists_unique` is
+applied. -/
+theorem cpath_exists_unique_witness :
+    (∀ x y : Fin 2 → ℝ,
+        (∀ s, W EndogenousCycle.witnessEconomy.R x s
+          = W EndogenousCycle.witnessEconomy.R y s) → x = y) ∧
+      (∀ s j, 0 ≤ (fun _ : Fin 2 => fun _ : Fin 2 => (1 : ℝ)) s j) ∧
+      (∀ s j, 0 < EndogenousCycle.witnessEconomy.R s j →
+        0 < (fun _ : Fin 2 => fun _ : Fin 2 => (1 : ℝ)) s j) ∧
+      (∀ h s, 0 < (fun _ : Fin 1 => fun _ : Fin 2 => (1 / 2 : ℝ)) h s) ∧
+      (∀ h, 0 < (fun _ : Fin 1 => (1 : ℝ)) h) ∧
+      (∀ h, 0 < (fun _ : Fin 1 => (4 : ℝ)) h) ∧
+      ∃ S : ℕ → Fin 1 → ℝ,
+        (S 0 = (fun _ : Fin 1 => (4 : ℝ)) ∧
+          ∀ t, CStep EndogenousCycle.witnessEconomy
+            (fun _ : Fin 2 => fun _ : Fin 2 => (1 : ℝ))
+            (fun _ : Fin 1 => fun _ : Fin 2 => (1 / 2 : ℝ))
+            (fun _ : Fin 1 => (1 : ℝ)) (S t) ((fun _ : ℕ => (0 : Fin 2)) t)
+            (S (t + 1))) ∧
+        (∀ t h, 0 < S t h) ∧
+        ∀ T : ℕ → Fin 1 → ℝ,
+          (T 0 = (fun _ : Fin 1 => (4 : ℝ)) ∧
+            ∀ t, CStep EndogenousCycle.witnessEconomy
+              (fun _ : Fin 2 => fun _ : Fin 2 => (1 : ℝ))
+              (fun _ : Fin 1 => fun _ : Fin 2 => (1 / 2 : ℝ))
+              (fun _ : Fin 1 => (1 : ℝ)) (T t) ((fun _ : ℕ => (0 : Fin 2)) t)
+              (T (t + 1))) → T = S := by
+  have hinj : ∀ x y : Fin 2 → ℝ,
+      (∀ s, W EndogenousCycle.witnessEconomy.R x s
+        = W EndogenousCycle.witnessEconomy.R y s) → x = y := by
+    intro x y h
+    have h0 := h 0
+    have h1 := h 1
+    have hR00 : EndogenousCycle.witnessEconomy.R 0 0 = 1 := by
+      norm_num [EndogenousCycle.witnessEconomy]
+    have hR01 : EndogenousCycle.witnessEconomy.R 0 1 = 3 := by
+      norm_num [EndogenousCycle.witnessEconomy]
+    have hR10 : EndogenousCycle.witnessEconomy.R 1 0 = 1 := by
+      norm_num [EndogenousCycle.witnessEconomy]
+    have hR11 : EndogenousCycle.witnessEconomy.R 1 1 = 0 := by
+      norm_num [EndogenousCycle.witnessEconomy]
+    simp only [W, Fin.sum_univ_two, hR00, hR01] at h0
+    simp only [W, Fin.sum_univ_two, hR10, hR11] at h1
+    have hx0 : x 0 = y 0 := by linarith
+    have hx1 : x 1 = y 1 := by linarith
+    funext j
+    fin_cases j
+    · simpa using hx0
+    · simpa using hx1
+  have hB0 : ∀ s j, 0 ≤ (fun _ : Fin 2 => fun _ : Fin 2 => (1 : ℝ)) s j :=
+    fun _ _ => by norm_num
+  have hB : ∀ s j, 0 < EndogenousCycle.witnessEconomy.R s j →
+      0 < (fun _ : Fin 2 => fun _ : Fin 2 => (1 : ℝ)) s j :=
+    fun _ _ _ => by norm_num
+  have hz : ∀ h s, 0 < (fun _ : Fin 1 => fun _ : Fin 2 => (1 / 2 : ℝ)) h s :=
+    fun _ _ => by norm_num
+  have hγ : ∀ h, 0 < (fun _ : Fin 1 => (1 : ℝ)) h := fun _ => by norm_num
+  have hS0 : ∀ h, 0 < (fun _ : Fin 1 => (4 : ℝ)) h := fun _ => by norm_num
+  exact ⟨hinj, hB0, hB, hz, hγ, hS0,
+    cpath_exists_unique EndogenousCycle.witnessEconomy hinj hB0 hB hz hγ hS0
+      (fun _ => 0)⟩
+
+/-- NEGATIVE for `cpath_exists_unique`: same economy, `hinj`, `B`, `z`, `γ`
+and realised states, with the named hypothesis `hS0` (positive initial
+savings) dropped at initial savings `-4`. The conclusion's positivity
+clause already fails at `t = 0`, since the path must start at `-4`. -/
+theorem cpath_exists_unique_NEGATIVE :
+    (∀ x y : Fin 2 → ℝ,
+        (∀ s, W EndogenousCycle.witnessEconomy.R x s
+          = W EndogenousCycle.witnessEconomy.R y s) → x = y) ∧
+      (∀ s j, 0 ≤ (fun _ : Fin 2 => fun _ : Fin 2 => (1 : ℝ)) s j) ∧
+      (∀ s j, 0 < EndogenousCycle.witnessEconomy.R s j →
+        0 < (fun _ : Fin 2 => fun _ : Fin 2 => (1 : ℝ)) s j) ∧
+      (∀ h s, 0 < (fun _ : Fin 1 => fun _ : Fin 2 => (1 / 2 : ℝ)) h s) ∧
+      (∀ h, 0 < (fun _ : Fin 1 => (1 : ℝ)) h) ∧
+      ¬ (∀ h, 0 < (fun _ : Fin 1 => (-4 : ℝ)) h) ∧
+      ¬ ∃ S : ℕ → Fin 1 → ℝ,
+        (S 0 = (fun _ : Fin 1 => (-4 : ℝ)) ∧
+          ∀ t, CStep EndogenousCycle.witnessEconomy
+            (fun _ : Fin 2 => fun _ : Fin 2 => (1 : ℝ))
+            (fun _ : Fin 1 => fun _ : Fin 2 => (1 / 2 : ℝ))
+            (fun _ : Fin 1 => (1 : ℝ)) (S t) ((fun _ : ℕ => (0 : Fin 2)) t)
+            (S (t + 1))) ∧
+        (∀ t h, 0 < S t h) ∧
+        ∀ T : ℕ → Fin 1 → ℝ,
+          (T 0 = (fun _ : Fin 1 => (-4 : ℝ)) ∧
+            ∀ t, CStep EndogenousCycle.witnessEconomy
+              (fun _ : Fin 2 => fun _ : Fin 2 => (1 : ℝ))
+              (fun _ : Fin 1 => fun _ : Fin 2 => (1 / 2 : ℝ))
+              (fun _ : Fin 1 => (1 : ℝ)) (T t) ((fun _ : ℕ => (0 : Fin 2)) t)
+              (T (t + 1))) → T = S := by
+  have hinj : ∀ x y : Fin 2 → ℝ,
+      (∀ s, W EndogenousCycle.witnessEconomy.R x s
+        = W EndogenousCycle.witnessEconomy.R y s) → x = y := by
+    intro x y h
+    have h0 := h 0
+    have h1 := h 1
+    have hR00 : EndogenousCycle.witnessEconomy.R 0 0 = 1 := by
+      norm_num [EndogenousCycle.witnessEconomy]
+    have hR01 : EndogenousCycle.witnessEconomy.R 0 1 = 3 := by
+      norm_num [EndogenousCycle.witnessEconomy]
+    have hR10 : EndogenousCycle.witnessEconomy.R 1 0 = 1 := by
+      norm_num [EndogenousCycle.witnessEconomy]
+    have hR11 : EndogenousCycle.witnessEconomy.R 1 1 = 0 := by
+      norm_num [EndogenousCycle.witnessEconomy]
+    simp only [W, Fin.sum_univ_two, hR00, hR01] at h0
+    simp only [W, Fin.sum_univ_two, hR10, hR11] at h1
+    have hx0 : x 0 = y 0 := by linarith
+    have hx1 : x 1 = y 1 := by linarith
+    funext j
+    fin_cases j
+    · simpa using hx0
+    · simpa using hx1
+  refine ⟨hinj, fun _ _ => by norm_num, fun _ _ _ => by norm_num,
+    fun _ _ => by norm_num, fun _ => by norm_num,
+    fun h => by have := h 0; norm_num at this, fun h => ?_⟩
+  obtain ⟨S, ⟨h0, -⟩, hpos, -⟩ := h
+  have h00 := hpos 0 0
+  rw [h0] at h00
+  norm_num at h00
+
 end ControlCycle
 
 end
@@ -377,3 +503,5 @@ end
 #print axioms ControlCycle.ctotal_step
 #print axioms ControlCycle.majority_rules
 #print axioms ControlCycle.control_anticipated
+#print axioms ControlCycle.cpath_exists_unique_witness
+#print axioms ControlCycle.cpath_exists_unique_NEGATIVE
