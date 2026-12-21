@@ -17,7 +17,7 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
   "module_count": 1890,
-  "audited_endpoints": 18554,
+  "audited_endpoints": 18556,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -16400,14 +16400,16 @@
       "stage": 980,
       "title": "RAMSEY_SUFFICIENT",
       "source": "formal/RamseySufficient.lean",
-      "source_sha256": "3b5fad7d1fc2a89ca4626675a65ffe4af63aa20590b81d7820a4e3039cd20dc7",
+      "source_sha256": "21224fdfe9f9b28d0801052e42c8eae03565b4d627f0bacd1ee8239ab21782b9",
       "audit_log": "evidence/axioms/RamseySufficient.txt",
-      "audit_log_sha256": "b74392bf4e35a004928e95bedfd678d003a169432805bbb8b32b12af28cbae61",
+      "audit_log_sha256": "3a9a8613ea98e7449189ab57557706b3cffa9da4952263e329849a479a40981b",
       "audited_declarations": [
         "RamseySufficient.gain_bound",
         "RamseySufficient.gain_le_tail",
         "RamseySufficient.optimal",
         "RamseySufficient.optimal_witness",
+        "RamseySufficient.quarter_rpow_half",
+        "RamseySufficient.optimal_witness_two_paths",
         "RamseySufficient.optimal_NEGATIVE"
       ],
       "lint_warnings": 0,

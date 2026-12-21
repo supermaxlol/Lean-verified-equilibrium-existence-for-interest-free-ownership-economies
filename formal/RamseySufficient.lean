@@ -170,6 +170,81 @@ theorem optimal_witness :
     (fun t : ℕ => by rw [hcons t]; norm_num)
     (fun t : ℕ => by rw [hcons t]; norm_num) heu htvc _ _ hU hU
 
+/-- The comparison path: start at `1`, then `1 / 4` for ever. -/
+def kk980 (t : ℕ) : ℝ := if t = 0 then 1 else 1 / 4
+
+/-- `(1 / 4) ^ (1 / 2) = 1 / 2`. -/
+theorem quarter_rpow_half : (1 / 4 : ℝ) ^ (1 / 2 : ℝ) = 1 / 2 := by
+  rw [show (1 / 4 : ℝ) = (1 / 2) ^ (2 : ℝ) by norm_num, ← Real.rpow_mul (by norm_num)]
+  norm_num
+
+/-- Witness for `optimal` comparing two different paths, applied by name at the same
+parameters as `optimal_witness`: the candidate is the constant path `1` (consumption `2`),
+the comparison path drops to `1 / 4` after date `0` (consumption `11 / 4`, then `1` for
+ever). Every hypothesis is discharged, and the comparison's discounted log utility
+`log (11 / 4)` is below the candidate's `2 log 2`. -/
+theorem optimal_witness_two_paths :
+    Real.log (11 / 4) ≤ Real.log 2 * (1 - 1 / 2)⁻¹ := by
+  have hcons : ∀ t : ℕ, cons (1 / 2) 2 0 (fun _ : ℕ => (1 : ℝ)) t = 2 := by
+    intro t
+    unfold cons RamseyConcave.fK
+    show 2 * (1 : ℝ) ^ (1 / 2 : ℝ) + (1 - 0) * 1 - 1 = 2
+    rw [Real.one_rpow]
+    norm_num
+  have hkk0 : cons (1 / 2) 2 0 kk980 0 = 11 / 4 := by
+    unfold cons RamseyConcave.fK kk980
+    norm_num
+  have hkk : ∀ t : ℕ, cons (1 / 2) 2 0 kk980 (t + 1) = 1 := by
+    intro t
+    unfold cons RamseyConcave.fK kk980
+    simp only [Nat.add_one_ne_zero, ite_false]
+    rw [quarter_rpow_half]
+    norm_num
+  have heu : ∀ t : ℕ, cons (1 / 2) 2 0 (fun _ : ℕ => (1 : ℝ)) (t + 1) =
+      (1 / 2) * rgross (1 / 2) 2 0 ((fun _ : ℕ => (1 : ℝ)) (t + 1)) *
+        cons (1 / 2) 2 0 (fun _ : ℕ => (1 : ℝ)) t := by
+    intro t
+    rw [hcons (t + 1), hcons t]
+    show (2 : ℝ) = (1 / 2) * rgross (1 / 2) 2 0 1 * 2
+    unfold DepreciationGolden.rgross ModifiedGoldenRule.mpk
+    rw [Real.one_rpow]
+    norm_num
+  have htvc : Tendsto (fun T : ℕ => (1 / 2 : ℝ) ^ T *
+      (fun _ : ℕ => (1 : ℝ)) (T + 1) /
+        cons (1 / 2) 2 0 (fun _ : ℕ => (1 : ℝ)) T) atTop (𝓝 0) := by
+    have h := (tendsto_pow_atTop_nhds_zero_of_lt_one
+      (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num)).mul_const (1 / 2 : ℝ)
+    rw [zero_mul] at h
+    refine h.congr (fun T => ?_)
+    rw [hcons T]
+    show (1 / 2 : ℝ) ^ T * (1 / 2) = (1 / 2) ^ T * 1 / 2
+    ring
+  have hU : Tendsto (fun n => ∑ t ∈ range n, (1 / 2 : ℝ) ^ t *
+      Real.log (cons (1 / 2) 2 0 (fun _ : ℕ => (1 : ℝ)) t)) atTop
+      (𝓝 (Real.log 2 * (1 - 1 / 2)⁻¹)) := by
+    have h := ((hasSum_geometric_of_lt_one
+      (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num)).mul_left
+      (Real.log 2)).tendsto_sum_nat
+    refine h.congr (fun n => sum_congr rfl (fun t _ => ?_))
+    rw [hcons t]
+    ring
+  have hU' : Tendsto (fun n => ∑ t ∈ range n, (1 / 2 : ℝ) ^ t *
+      Real.log (cons (1 / 2) 2 0 kk980 t)) atTop (𝓝 (Real.log (11 / 4))) := by
+    refine tendsto_const_nhds.congr' ?_
+    filter_upwards [eventually_ge_atTop 1] with n hn
+    obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le' hn
+    rw [Finset.sum_range_succ']
+    simp only [hkk, hkk0, Real.log_one, mul_zero, Finset.sum_const_zero, pow_zero, one_mul,
+      zero_add]
+  exact optimal (1 / 2) 2 (1 / 2) 0 1 (fun _ : ℕ => (1 : ℝ)) kk980
+    (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) rfl (by simp [kk980]) (fun _ : ℕ => by norm_num)
+    (fun t : ℕ => by unfold kk980; split_ifs <;> norm_num)
+    (fun t : ℕ => by rw [hcons t]; norm_num)
+    (fun t : ℕ => by cases t with
+      | zero => rw [hkk0]; norm_num
+      | succ t => rw [hkk t]; norm_num) heu htvc _ _ hU hU'
+
 /-- NEGATIVE for `optimal`, dropping the single named hypothesis `hcc`
 (positive consumption on the comparison path) in the same model
 `α = 1 / 2`, `A = 2`, `β = 1 / 2`, `δ = 0`, `K0 = 1` with the same
@@ -239,4 +314,6 @@ end RamseySufficient
 #print axioms RamseySufficient.gain_le_tail
 #print axioms RamseySufficient.optimal
 #print axioms RamseySufficient.optimal_witness
+#print axioms RamseySufficient.quarter_rpow_half
+#print axioms RamseySufficient.optimal_witness_two_paths
 #print axioms RamseySufficient.optimal_NEGATIVE
