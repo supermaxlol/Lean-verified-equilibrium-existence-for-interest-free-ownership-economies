@@ -23,8 +23,9 @@ What stays open: the nondegeneracy hypothesis itself. Numerically (open_problems
 150 cases, γ ∈ [1.2, 50]) the Jacobian is `pI − M` with spectral radius of `M` below `0.986 p`,
 so it is invertible at every equilibrium found. That is evidence, not a proof.
 
-Status: PROVED as a conditional theorem (Lean-clean 2026-11-29, axioms
-propext/Classical.choice/Quot.sound). The nondegeneracy hypothesis is OPEN. -/
+Status: PARTIAL. (1)-(4) are PROVED as conditional theorems (Lean-clean 2026-11-29, axioms
+propext/Classical.choice/Quot.sound). The named gap is the nondegeneracy hypothesis, which is OPEN, so
+uniqueness on every `[0, ē]` is not proved unconditionally. -/
 
 noncomputable section
 

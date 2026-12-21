@@ -15,7 +15,8 @@ income may hold nothing at low weight, `Φ_h = 0`). Here only the top face of a 
       clearing, every budget `Σ_j q_j u_hj = S_h`) under the face condition on planner maximisers only.
 Still OPEN: deriving the face condition from primitives. It says a household at its top weight spends at least its
 savings whatever the others' weights in the box; with bounded capacity this can fail for some primitives.
-Status: PROVED (REPL-clean 2026-12-02); the face condition of (iii) is OPEN. 
+Status: PARTIAL. (i) and (ii) are PROVED (REPL-clean 2026-12-02). (iii) is PROVED only as a conditional theorem:
+the face condition is a named hypothesis, not derived in this stage. Later stages derive it (below). 
 Update 2026-12-02: closed by later stages: face condition derived from primitives (748, 749).
 Update 2026-12-02: the face condition is derived from primitives in 748 (common beliefs) and 749 (different beliefs).
 -/

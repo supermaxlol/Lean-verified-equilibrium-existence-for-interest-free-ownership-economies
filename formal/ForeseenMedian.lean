@@ -13,9 +13,10 @@ rate `r`, and we ask for `r` equal to the winner.
      median is a weighted median of favourites at `r`.
 (iii) `foreseen_undefeated`: with concave values as well, that foreseen rate is beaten by no grid rate.
 
-Status: proved under the increasing-favourites condition. That condition can FAIL for stage 524's values: stage 542
-(`ForeseenCounter`) gives a two-household counterexample with common beliefs and log utility; stage 550
-(`ForeseenFixed`) uses continuity of favourites instead. -/
+Status: PARTIAL. (i)-(iii) are PROVED, but (ii) and (iii) are conditional on the increasing-favourites
+condition, a named hypothesis. That condition can FAIL for stage 524's values: stage 542 (`ForeseenCounter`)
+gives a two-household counterexample with common beliefs and log utility; stage 550 (`ForeseenFixed`) uses
+continuity of favourites instead. A foreseen rate without the condition is OPEN here. -/
 noncomputable section
 open scoped BigOperators
 open scoped Classical

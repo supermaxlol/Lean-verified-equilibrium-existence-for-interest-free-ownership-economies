@@ -22,7 +22,8 @@ The model here is reduced form: `m` is any function of aggregate saving that is 
 OPEN: (a) uniqueness for `ρ < 0`. No counterexample is constructed, and no general uniqueness proof is given.
 (b) Wiring this into the full loop's step (507's `hinj` solve with `m` from the loop's prices). The reduced-form
 continuity of `m` is assumed here, not derived from the loop's primitives.
-Status: PROVED ON PAPER (reduced form), Lean draft compiled in the library. -/
+Status: PARTIAL. (i)–(iii) are PROVED in Lean for the reduced form (compiled in the library). The named gaps are
+(a) uniqueness for `ρ < 0` and (b) the wiring into the full loop, both OPEN. -/
 noncomputable section
 open Finset Set
 

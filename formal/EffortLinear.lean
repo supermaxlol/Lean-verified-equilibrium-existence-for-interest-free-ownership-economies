@@ -15,7 +15,8 @@ knife edge `E_p[r_j] = 4 κ_j` the only consistent value is `m_j = 0` (no effort
 consistent. A box `[lo, hi]` with `lo > 0` is mapped into itself only on the knife edge.
 Not claimed: the case where the control vote reacts to `m` through the equilibrium (monotonicity there is OPEN);
 other effort technologies.
-Status: PROVED (REPL-clean 2026-12-02); vote-reactive case OPEN. -/
+Status: PARTIAL. (i)–(iii) are PROVED for the fixed-control case (REPL-clean 2026-12-02). The named gap is the
+vote-reactive case, where the control vote responds to `m`; monotonicity there is OPEN. -/
 noncomputable section
 open scoped BigOperators
 
