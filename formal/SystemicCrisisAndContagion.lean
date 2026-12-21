@@ -985,13 +985,44 @@ theorem headline_witness :
   · exact (systemic_crisis_and_contagion witnessSystem (by norm_num [witnessSystem]) (by norm_num [witnessSystem]) (by norm_num [witnessSystem]) (by norm_num [witnessSystem]) (by norm_num [witnessSystem])).2.1 (by norm_num [distress1, shortfall, witnessSystem]) (by norm_num [distress2, shortfall, transmitted12, distress1, witnessSystem])
 #print axioms SystemicCrisisAndContagion.headline_witness
 
-/-- **NEGATIVE.** Drop `hb1` (`0 ≤ buffer1`). With a negative
-first buffer in the same witness system, node one is
-distressed even at zero initial loss, so containment at
-zero loss fails. -/
+/-- **NEGATIVE.** Drop `hb2` (`0 ≤ buffer2`) and keep every
+other headline hypothesis. The headline's full conclusion
+then fails for some system: the witness system with zero
+initial loss and second buffer `-10` meets the containment
+premise at node one, yet node two shows distress `10`. -/
 theorem headline_NEGATIVE :
-    ¬ distress1 { witnessSystem with buffer1 := -10 } 0 = 0 := by
-  norm_num [distress1, shortfall, witnessSystem]
+    ¬ ∀ c : CrisisSystem, 0 ≤ c.buffer1 → 0 ≤ c.buffer3 →
+      0 ≤ c.exposure12 → 0 ≤ c.exposure23 →
+    (c.initialLoss ≤ c.buffer1 →
+      distress1 c c.initialLoss = 0 ∧ distress2 c c.initialLoss = 0 ∧
+      distress3 c c.initialLoss = 0) ∧
+    (distress1 c c.initialLoss ≤ c.exposure12 →
+      distress2 c c.initialLoss ≤ c.exposure23 →
+      distress3 c c.initialLoss =
+        shortfall (c.buffer1 + c.buffer2 + c.buffer3) c.initialLoss) ∧
+    (c.exposure12 ≤ c.buffer2 → distress2 c c.initialLoss = 0) ∧
+    (∀ loss₁ : ℝ, ∀ loss₂ : ℝ, loss₁ ≤ loss₂ →
+      distress3 c loss₁ ≤ distress3 c loss₂) ∧
+    (0 < liquidityGap c ↔ liquidResources c < c.withdrawalDemand) ∧
+    (netWorth c - fireSaleLoss c < 0 ↔ fireSaleLoss c > netWorth c) ∧
+    (c.inputShare2 * c.upstreamOutput ≤ c.supplyCapacity2 →
+      c.inputShare2 * c.shockedUpstreamOutput ≤ c.supplyCapacity2 →
+      downstreamOutput c.supplyCapacity2 c.inputShare2 c.upstreamOutput -
+          downstreamOutput c.supplyCapacity2 c.inputShare2
+            c.shockedUpstreamOutput =
+        c.inputShare2 * (c.upstreamOutput - c.shockedUpstreamOutput)) ∧
+    (∀ face : ℝ, ∀ receipts : ℝ,
+      min face receipts < face ↔ receipts < face) ∧
+    (∀ share : ℝ, ∀ receipts : ℝ,
+      0 ≤ share → share ≤ 1 → 0 ≤ receipts →
+      share * receipts ≤ receipts) := by
+  intro h
+  have h1 := ((h { witnessSystem with initialLoss := 0, buffer2 := -10 }
+    (by norm_num [witnessSystem]) (by norm_num [witnessSystem])
+    (by norm_num [witnessSystem]) (by norm_num [witnessSystem])).1
+    (by norm_num [witnessSystem])).2.1
+  norm_num [distress2, transmitted12, distress1, shortfall,
+    witnessSystem] at h1
 
 #print axioms SystemicCrisisAndContagion.headline_NEGATIVE
 

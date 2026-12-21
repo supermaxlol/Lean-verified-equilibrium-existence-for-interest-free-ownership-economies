@@ -990,7 +990,9 @@ theorem funding_walras_leg_witness :
 With saving `-1`, retained cash `2`, zero goods investment and
 unit funds at allocation `0`, the funding component still
 vanishes, but `Funding` fails: vanishing of the component does
-not give funding without non-negative saving. -/
+not give funding without non-negative saving. Lemma-level only:
+`funding_walras_leg_without_sign_hypotheses` shows the headline
+itself does not need `hsav`. -/
 theorem funding_negative_saving_NEGATIVE :
     (0 : ℝ) + (1 - 0) - ((-1 : ℝ) + 2) = 0 ∧
       ¬ FirmComputeInvestmentFunding.Funding (-1 : ℝ) 2 0 1 :=
@@ -998,6 +1000,72 @@ theorem funding_negative_saving_NEGATIVE :
     fun h => (by norm_num : ¬ (0 : ℝ) ≤ -1) h.savings_nonneg⟩
 
 #print axioms ComputeBudgetWalrasConsistency.funding_negative_saving_NEGATIVE
+
+
+omit [DecidableEq J] in
+/-- **Hypotheses `hsav` and `hret` are not needed (lemma-level
+audit of the ledger entry).** The headline's conclusion holds for
+every clearing context with no sign condition on saving or retained
+cash: its first two legs are identities and its later legs do not
+mention the context. So no NEGATIVE that drops `hsav` alone can
+refute the headline. `funding_negative_saving_NEGATIVE` above stays
+a fact about `Funding` itself, not about the headline. -/
+theorem funding_walras_leg_without_sign_hypotheses
+    (ctx : ComputeMarketClearingMap.ClearingContext J ι) :
+    (∀ alloc : ℝ,
+      -(ctx.invGoods + (ctx.funds - alloc)
+          - (ctx.savings + ctx.retained))
+        = ctx.savings + ctx.retained
+          - (ctx.invGoods + (ctx.funds - alloc))) ∧
+    (∀ (p : ℝ) (z : ℝ × ℝ × ℝ × ℝ),
+      walrasValue p z
+        = (z.1 + p * z.2.1 + p * z.2.2.1) - z.2.2.2) ∧
+    (∀ (e : MultiProjectComputePortfolioGE.MultiProjectGE ι J),
+      MultiProjectComputePortfolioGE.Clears e →
+      (∀ i, 0 ≤ e.saving i) → (∀ j, 0 ≤ e.retained j) →
+      ∀ (m : ComputeSecondaryOwnershipMarket.SecondaryMarket ι),
+        ∑ i, m.trade i = 0 →
+        (∑ j, (e.invGoods j + e.invComputeCash j))
+            = (∑ i, e.saving i) + ∑ j, e.retained j ∧
+          (∑ j, e.subscribed j) = ∑ j, e.sought j ∧
+          (∑ i, m.price * m.trade i) = 0 ∧
+          ∀ Δ : ℝ, 0 < Δ →
+            ¬ FirmComputeInvestmentFunding.Funding (∑ i, e.saving i)
+              (∑ j, e.retained j) (∑ j, e.invGoods j)
+              ((∑ j, e.invComputeCash j) + Δ)) ∧
+    (∀ (m : ComputeSecondaryOwnershipMarket.SecondaryMarket ι),
+      ∑ i, m.trade i = 0 →
+      ∀ (savings retained invGoods invComputeCash : ℝ),
+        FirmComputeInvestmentFunding.Funding savings retained invGoods
+          invComputeCash →
+        (∑ i, m.price * m.trade i) = 0 ∧
+          invGoods + invComputeCash = savings + retained ∧
+          (∀ Δ : ℝ, 0 < Δ →
+            ¬ FirmComputeInvestmentFunding.Funding savings retained
+              invGoods (invComputeCash + Δ)) ∧
+          ∀ t p : ℝ, ∃ m' :
+              ComputeSecondaryOwnershipMarket.SecondaryMarket (Fin 2),
+            ComputeSecondaryOwnershipMarket.grossVolume m' = 2 * |t| ∧
+            m'.price = p ∧ (∑ i, m'.price * m'.trade i) = 0) ∧
+    (∀ (e e' : ComputeEquityIssueClearing.EquityIssue),
+      0 < e.gi → 0 < e.lam → e.lam ≤ 1 →
+      e'.gi = e.gi → e'.lam = e.lam → e'.cash = e.cash →
+      e.V0 < e'.V0 →
+      e.cash < e.lam * e.gi
+        * NoArbitrageIssue.pstar e.V0 e.gi e.lam →
+      e'.cash < e'.lam * e'.gi
+        * NoArbitrageIssue.pstar e'.V0 e'.gi e'.lam →
+      ComputeEquityIssueClearing.proceeds e = e.cash ∧
+        ComputeEquityIssueClearing.proceeds e' = e.cash ∧
+        ComputeEquityIssueClearing.proceeds e'
+          = ComputeEquityIssueClearing.proceeds e ∧
+        ComputeEquityIssueClearing.proceeds e ≤ e.cash) := by
+  have h := funding_walras_leg
+    ({ ctx with savings := 0, retained := 0 } :
+      ComputeMarketClearingMap.ClearingContext J ι) le_rfl le_rfl
+  exact ⟨fun alloc => by ring, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2⟩
+
+#print axioms ComputeBudgetWalrasConsistency.funding_walras_leg_without_sign_hypotheses
 
 end ComputeBudgetWalrasConsistency
 

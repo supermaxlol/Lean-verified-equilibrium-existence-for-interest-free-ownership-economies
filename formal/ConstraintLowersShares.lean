@@ -87,11 +87,24 @@ of `λ = 0`; `hγ`, `hl1`, `hβ`, `hs`, `hfix` and `hi` still hold, since
 at equal patience and equal shares the joint step still rests at
 `![1 / 2, 1 / 2]`. But the floor rises to
 `(1 - (-1)) * 1 / 2 / (1 + 1) = 1 / 2`, exactly the resting share, so
-the strict lowering fails. -/
+the strict lowering fails. Stated over every index type and every
+parameter with all other hypotheses kept. -/
 theorem constraint_lowers_shares_NEGATIVE :
-    ¬ issue 1 (-1) (fun k : Fin 2 => if k = 0 then (1 : ℝ) else 0) 1 <
-      (![1 / 2, 1 / 2] : Fin 2 → ℝ) 1 := by
-  norm_num [VotedOwnership.issue, Fintype.card_fin]
+    ¬ ∀ (I : Type) [Fintype I] [Nonempty I] [DecidableEq I] (γ lam : ℝ) (β s : I → ℝ),
+      0 < γ → lam < 1 → (∀ j, 0 < β j) → Simplex s →
+      jointStep γ lam β s = s → ∀ (i0 i : I), i ≠ i0 →
+      issue γ lam (fun k => if k = i0 then (1 : ℝ) else 0) i < s i := by
+  intro h
+  have hs : Simplex (![1 / 2, 1 / 2] : Fin 2 → ℝ) :=
+    ⟨fun i => by fin_cases i <;> norm_num, by norm_num [Fin.sum_univ_two]⟩
+  have hfix : jointStep 1 (-1) (fun _ : Fin 2 => (1 / 2 : ℝ)) ![1 / 2, 1 / 2] =
+      ![1 / 2, 1 / 2] := by
+    funext i
+    fin_cases i <;> norm_num [jointStep, patienceStep, VotedOwnership.issue,
+      Fin.sum_univ_two, Fintype.card_fin]
+  have h1 := h (Fin 2) 1 (-1) (fun _ : Fin 2 => (1 / 2 : ℝ)) ![1 / 2, 1 / 2]
+    (by norm_num) (by norm_num) (fun _ => by norm_num) hs hfix 0 1 (by decide)
+  norm_num [VotedOwnership.issue, Fintype.card_fin] at h1
 
 end ConstraintLowersShares
 

@@ -141,12 +141,18 @@ theorem witness_797 :
 
 /-- NEGATIVE: same plan, economy, payout share and seed contribution, loss rule constantly
 `100`, dropping `claim_nonneg`'s named hypothesis `hL` (791's loss bound). The per-unit loss
-`99 / 10` exceeds output `1`, so the derived claim at `supply` is negative. -/
+`99 / 10` exceeds output `1`, so the derived claim at `supply` is negative. `hρ` and
+`hτ` are kept; the statement ranges over every plan, economy and loss rule. -/
 theorem negative_797_drop_loss_bound :
-    ¬ (0 : ℝ) ≤ claim witnessPlan797 witnessEconomy797 (fun _ : Fin 1 => (100 : ℝ)) (1 / 2 : ℝ)
-        (1 / 2 : ℝ) (supply witnessPlan797) (0 : Fin 1) := by
+    ¬ ∀ (I S : Type) [Fintype I] [Fintype S] (Pl : Plan) (E : Economy I S)
+      (L : S → ℝ) (ρ τ0 : ℝ), 0 ≤ ρ → 0 ≤ τ0 → ∀ s : S,
+      0 ≤ claim Pl E L ρ τ0 (supply Pl) s := by
+  intro h
+  have h1 := h (Fin 1) (Fin 1) witnessPlan797 witnessEconomy797
+    (fun _ : Fin 1 => (100 : ℝ)) (1 / 2 : ℝ) (1 / 2 : ℝ) (by norm_num) (by norm_num)
+    (0 : Fin 1)
   norm_num [claim, FormedCycle.unitLoss, supply, witnessPlan797, witnessEconomy797,
-    Fin.sum_univ_one]
+    Fin.sum_univ_one] at h1
 
 #print axioms SeededClaim.witness_797
 #print axioms SeededClaim.negative_797_drop_loss_bound

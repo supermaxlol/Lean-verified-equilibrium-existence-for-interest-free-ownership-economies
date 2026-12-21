@@ -17,7 +17,7 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
   "module_count": 1890,
-  "audited_endpoints": 18531,
+  "audited_endpoints": 18532,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -12568,7 +12568,7 @@
       "stage": 790,
       "title": "DISPUTED_FUND",
       "source": "formal/DisputedFund.lean",
-      "source_sha256": "0fee57abaaf52d065cd7e003ac71a258ce7dc28101e0caee2530e076db69ec50",
+      "source_sha256": "afe75cac97994f3862da30cc1fb40af58c2cd8b998c4ff1c0ec9ccbfa7c73c39",
       "audit_log": "evidence/axioms/DisputedFund.txt",
       "audit_log_sha256": "a89e8173d827b06ef02a4be515e7dc27ded63d4b1ba4012f4cd41d61dd755568",
       "audited_declarations": [
@@ -12739,7 +12739,7 @@
       "stage": 797,
       "title": "SEEDED_CLAIM",
       "source": "formal/SeededClaim.lean",
-      "source_sha256": "209ea9e70ae94f06e38598ff04ac186c5350cb2f9393bc6b5222e42c410e563d",
+      "source_sha256": "1c5f45858d28f314732849d1ac3524dde997b291f1eccdd9cb15017d31696032",
       "audit_log": "evidence/axioms/SeededClaim.txt",
       "audit_log_sha256": "bdc36045753e475f55a232e15ee41a4626e2115409db542e5b4523f908121fb0",
       "audited_declarations": [
@@ -13304,7 +13304,7 @@
       "stage": 820,
       "title": "TRANCHE_FROM_PRODUCTION",
       "source": "formal/TrancheFromProduction.lean",
-      "source_sha256": "4a77dbe2f1d03a0026a6b4164402b9f5056b4b55c1d310e199ea976ac3d8581f",
+      "source_sha256": "76aae25a3124108dd699842f4c5bfe1e12044143eebf49c28fbe4ab82cb2e36f",
       "audit_log": "evidence/axioms/TrancheFromProduction.txt",
       "audit_log_sha256": "4f69f8edcb0d9d7565db26ffe23f8e8296f2c57ec66b6885c1800fc2f10c4461",
       "audited_declarations": [
@@ -15280,7 +15280,7 @@
       "stage": 918,
       "title": "CONSTRAINT_LOWERS_SHARES",
       "source": "formal/ConstraintLowersShares.lean",
-      "source_sha256": "67c5e0f66e6f82d465052a08732ff0e9fccec981e3517842ce60f3aa7d7ed9b0",
+      "source_sha256": "2e03f8075e4f5614df15bd537e2affa06629dc3484da4ccd9c7de8affb15aa63",
       "audit_log": "evidence/axioms/ConstraintLowersShares.txt",
       "audit_log_sha256": "92042bc30e35b6647c26e89c44a04f5e79a4a0d9198dde8141d1b489372d0dd6",
       "audited_declarations": [
@@ -15450,7 +15450,7 @@
       "stage": 928,
       "title": "FACTOR_SHARES",
       "source": "formal/FactorShares.lean",
-      "source_sha256": "d3d5d4c4d08cecb26218222a582b913e56012d50c848ab980f6ec8caac3065a3",
+      "source_sha256": "c3385602c8b6cf7fb6e95b95251b7bb8d9116779c302f64f77c4d585754498e6",
       "audit_log": "evidence/axioms/FactorShares.txt",
       "audit_log_sha256": "7d456ceab195e62ad487e413be4a246ff27ee5966d994536d650f780e5a1a080",
       "audited_declarations": [
@@ -18288,7 +18288,7 @@
       "stage": 1063,
       "title": "RECOGNITION_TRANSITIONS",
       "source": "formal/RecognitionTransitions.lean",
-      "source_sha256": "42309bcebf11340ce99e8074a5c1be5a3122c4b1f312af0b25ea4fd04d8bec6a",
+      "source_sha256": "92a5224d1353f598b6bd69af7765b77eded95c62aa628c655608c54241b4e99e",
       "audit_log": "evidence/axioms/RecognitionTransitions.txt",
       "audit_log_sha256": "92a0e2e2cd14703775c4cdcbcd7307f8391d5f0ba3c464c89a3384877e686ce4",
       "audited_declarations": [
@@ -22999,9 +22999,9 @@
       "stage": 1243,
       "title": "COMPUTE_BUDGET_WALRAS_CONSISTENCY",
       "source": "formal/ComputeBudgetWalrasConsistency.lean",
-      "source_sha256": "d6e95d026385f26f3124c339350bbb4635865e60b2b7e15c5115f41f25521dce",
+      "source_sha256": "5cf66cd4615072debb216a0aed94d5b4249e0487010f30ca201fe56f2cee19e9",
       "audit_log": "evidence/axioms/ComputeBudgetWalrasConsistency.txt",
-      "audit_log_sha256": "2a04d2b0f17a3f6e7abd831d6d26f0c24e1a769f979f25d7f67f37c296056ef8",
+      "audit_log_sha256": "6215e5a59b0f94623c4958e7b3a3629c8d719f8c2cc4cf8f2c1946c9e1a3fcd4",
       "audited_declarations": [
         "ComputeBudgetWalrasConsistency.walrasValue",
         "ComputeBudgetWalrasConsistency.BudgetConsistent",
@@ -23014,7 +23014,8 @@
         "ComputeBudgetWalrasConsistency.par_accounting_breaks_walras",
         "ComputeBudgetWalrasConsistency.income_clause_dropped_walras_positive_NEGATIVE",
         "ComputeBudgetWalrasConsistency.funding_walras_leg_witness",
-        "ComputeBudgetWalrasConsistency.funding_negative_saving_NEGATIVE"
+        "ComputeBudgetWalrasConsistency.funding_negative_saving_NEGATIVE",
+        "ComputeBudgetWalrasConsistency.funding_walras_leg_without_sign_hypotheses"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -29487,7 +29488,7 @@
       "stage": 1394,
       "title": "SYSTEMIC_CRISIS_AND_CONTAGION",
       "source": "formal/SystemicCrisisAndContagion.lean",
-      "source_sha256": "ce05aa69bba9421353be5898b327140ae4e9d7ea4d4ef01976aba31965ff9b58",
+      "source_sha256": "0b4cfc123c77b10049a2d9e4effd843a608a9a2b396b1154165196e9bbd110c3",
       "audit_log": "evidence/axioms/SystemicCrisisAndContagion.txt",
       "audit_log_sha256": "3d843d372993e48262f01d07b5c0ec233a4868b0fc7dc2ef88ab4fc67612bcaf",
       "audited_declarations": [
