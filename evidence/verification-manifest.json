@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 1889,
-  "audited_endpoints": 16289,
+  "module_count": 1890,
+  "audited_endpoints": 16324,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -38063,6 +38063,52 @@
         "EndogenousLoopClosure.settlement_forces_equal_patience_NEGATIVE",
         "EndogenousLoopClosure.moving_witness",
         "EndogenousLoopClosure.stock_runs_dry_NEGATIVE"
+      ],
+      "lint_warnings": 0
+    },
+    "EndogenousLoopGaps": {
+      "stage": "LOOP",
+      "title": "ENDOGENOUS_LOOP_GAPS",
+      "source": "formal/EndogenousLoopGaps.lean",
+      "source_sha256": "8655fcc9b060080be3d7024e0087c215ac820c0f83422783dc9f799bfda19835",
+      "audit_log": "evidence/axioms/EndogenousLoopGaps.txt",
+      "audit_log_sha256": "8e27079b3dfe8ebef609af2f00b823a738271749d4deb2a9e5351643ae18ba88",
+      "audited_declarations": [
+        "EndogenousLoopGaps.payout_nonneg",
+        "EndogenousLoopGaps.payout_eq",
+        "EndogenousLoopGaps.activeStock_le_buffer",
+        "EndogenousLoopGaps.activeStock_le_retainedStock",
+        "EndogenousLoopGaps.stockSettlement_of_active",
+        "EndogenousLoopGaps.activeSettlement_of_flow",
+        "EndogenousLoopGaps.goodsBalancePaid_of_legs",
+        "EndogenousLoopGaps.reinvestment_breaks_capital_law",
+        "EndogenousLoopGaps.K_step",
+        "EndogenousLoopGaps.K_le_K0",
+        "EndogenousLoopGaps.priceSlack_of_capacity",
+        "EndogenousLoopGaps.cstar_tendsto_atTop",
+        "EndogenousLoopGaps.agg_tendsto",
+        "EndogenousLoopGaps.capacity_of_priceSlack",
+        "EndogenousLoopGaps.priceSlack_iff_capacity",
+        "EndogenousLoopGaps.draw_eq",
+        "EndogenousLoopGaps.saving_le_investment_of_types",
+        "EndogenousLoopGaps.stock_fails_when_shrinking",
+        "EndogenousLoopGaps.gaps_force_knife_edge",
+        "EndogenousLoopGaps.share_ratio_bound",
+        "EndogenousLoopGaps.one_sub_share_le",
+        "EndogenousLoopGaps.capital_floor",
+        "EndogenousLoopGaps.retainedSettlement_of_primitives",
+        "EndogenousLoopGaps.activeSettlement_of_primitives",
+        "EndogenousLoopGaps.activeStock_path_eq",
+        "EndogenousLoopGaps.activeSettlement_of_conclusion",
+        "EndogenousLoopGaps.priceSlack_of_active_conclusion",
+        "EndogenousLoopGaps.endogenous_loop_closes_active_PARTIAL",
+        "EndogenousLoopGaps.loop_closes_on_knife_edge",
+        "EndogenousLoopGaps.move_knife_conditions",
+        "EndogenousLoopGaps.old_stock_hoards",
+        "EndogenousLoopGaps.knife_edge_witness",
+        "EndogenousLoopGaps.active_fails_without_capacity",
+        "EndogenousLoopGaps.active_fails_without_settlement",
+        "EndogenousLoopGaps.active_fails_when_shrinking"
       ],
       "lint_warnings": 0
     }
