@@ -124,6 +124,18 @@ Stage 1188 (`frontier_shifts`), Stage 1189 (`cov`,
 `cov_decomposition`, joint law), Stage 1040 (`Stochastic`, `expect`,
 `expect_mono`), Stage 1110 (`Law`).
 
+**Strict witness/NEGATIVE (backfill, not compiled in this round; no
+CI verdict in evidence).** `headline_witness` applies
+`dispatch_optimal_statewise` by name in the two-operator, two-state
+model of `expected_dispatch_not_feasible_dispatch` (costs
+`![![1, 9], ![9, 1]]`, capacities `10`, demand `10`, merit dispatch
+`![![10, 0], ![0, 10]]`, threshold `5`) against the fixed dispatch
+`(5, 5)` in every state: statewise cost optimality and strict mean
+cost optimality under the uniform law (`10 < 50`).
+`hyD_drop_NEGATIVE` keeps that model and drops the single named
+hypothesis `hyD` (the comparison dispatch serves the same quantity)
+at the zero dispatch; the statewise optimality leg then fails.
+
 **Status: PARTIAL.** Dispatch is characterised given the supplied
 joint law, state-contingent costs, capacities and demand; existence of
 a merit-order dispatch in each state is assumed through `dispatchS`,
@@ -577,6 +589,115 @@ theorem ties_unpinned_statewise {c cap : J → S → ℝ} {M : S → ℝ}
     hne, hfeas'.1, hfeas'.2.1, hcost',
     fun y hy hsum => hopt y hy hsum⟩
 
+/-- **Strict witness.** The headline `dispatch_optimal_statewise`
+applied by name in the two-operator, two-state model of
+`expected_dispatch_not_feasible_dispatch`, against the fixed
+dispatch `(5, 5)` in every state: statewise cost optimality, and
+strict mean cost optimality under the uniform law (`10 < 50`). -/
+theorem headline_witness :
+    (∀ s : Fin 2, CostBasedComputeDispatch.dispatchCost
+        (fun j => (![![1, 9], ![9, 1]] : Fin 2 → Fin 2 → ℝ) j s)
+        (fun j => (![![10, 0], ![0, 10]] : Fin 2 → Fin 2 → ℝ) j s)
+      ≤ CostBasedComputeDispatch.dispatchCost
+        (fun j => (![![1, 9], ![9, 1]] : Fin 2 → Fin 2 → ℝ) j s)
+        (fun j => (fun (_ _ : Fin 2) => (5 : ℝ)) j s)) ∧
+    meanS (![1 / 2, 1 / 2] : Fin 2 → ℝ)
+        (fun s => CostBasedComputeDispatch.dispatchCost
+          (fun j => (![![1, 9], ![9, 1]] : Fin 2 → Fin 2 → ℝ) j s)
+          (fun j => (![![10, 0], ![0, 10]] : Fin 2 → Fin 2 → ℝ) j s))
+      < meanS (![1 / 2, 1 / 2] : Fin 2 → ℝ)
+        (fun s => CostBasedComputeDispatch.dispatchCost
+          (fun j => (![![1, 9], ![9, 1]] : Fin 2 → Fin 2 → ℝ) j s)
+          (fun j => (fun (_ _ : Fin 2) => (5 : ℝ)) j s)) := by
+  have hx : dispatchS (![![1, 9], ![9, 1]] : Fin 2 → Fin 2 → ℝ)
+      (![![10, 10], ![10, 10]] : Fin 2 → Fin 2 → ℝ)
+      (![10, 10] : Fin 2 → ℝ)
+      (![![10, 0], ![0, 10]] : Fin 2 → Fin 2 → ℝ)
+      (![5, 5] : Fin 2 → ℝ) :=
+    expected_dispatch_not_feasible_dispatch.1
+  have hxb : ∀ (s j : Fin 2),
+      0 ≤ (![![10, 0], ![0, 10]] : Fin 2 → Fin 2 → ℝ) j s ∧
+      (![![10, 0], ![0, 10]] : Fin 2 → Fin 2 → ℝ) j s
+        ≤ (![![10, 10], ![10, 10]] : Fin 2 → Fin 2 → ℝ) j s := by
+    intro s j
+    fin_cases s
+    · fin_cases j
+      · norm_num
+      · norm_num
+    · fin_cases j
+      · norm_num
+      · norm_num
+  have hyb : ∀ (s j : Fin 2),
+      0 ≤ (fun (_ _ : Fin 2) => (5 : ℝ)) j s ∧
+      (fun (_ _ : Fin 2) => (5 : ℝ)) j s
+        ≤ (![![10, 10], ![10, 10]] : Fin 2 → Fin 2 → ℝ) j s := by
+    intro s j
+    fin_cases s
+    · fin_cases j
+      · norm_num
+      · norm_num
+    · fin_cases j
+      · norm_num
+      · norm_num
+  have hyD : ∀ s : Fin 2,
+      ∑ j : Fin 2, (fun (_ _ : Fin 2) => (5 : ℝ)) j s
+        = min ((![10, 10] : Fin 2 → ℝ) s)
+            (∑ j : Fin 2,
+              (![![10, 10], ![10, 10]] : Fin 2 → Fin 2 → ℝ) j s) := by
+    intro s
+    fin_cases s
+    · norm_num [Fin.sum_univ_two]
+    · norm_num [Fin.sum_univ_two]
+  have h := dispatch_optimal_statewise hx hxb hyb hyD
+  refine ⟨h.1, ?_⟩
+  have e1 : meanS (![1 / 2, 1 / 2] : Fin 2 → ℝ)
+        (fun s => CostBasedComputeDispatch.dispatchCost
+          (fun j => (![![1, 9], ![9, 1]] : Fin 2 → Fin 2 → ℝ) j s)
+          (fun j => (![![10, 0], ![0, 10]] : Fin 2 → Fin 2 → ℝ) j s))
+      = 10 := by
+    norm_num [meanS, CostBasedComputeDispatch.dispatchCost,
+      Fin.sum_univ_two]
+  have e2 : meanS (![1 / 2, 1 / 2] : Fin 2 → ℝ)
+        (fun s => CostBasedComputeDispatch.dispatchCost
+          (fun j => (![![1, 9], ![9, 1]] : Fin 2 → Fin 2 → ℝ) j s)
+          (fun j => (fun (_ _ : Fin 2) => (5 : ℝ)) j s))
+      = 50 := by
+    norm_num [meanS, CostBasedComputeDispatch.dispatchCost,
+      Fin.sum_univ_two]
+  rw [e1, e2]
+  norm_num
+
+/-- **Strict NEGATIVE.** Same two-operator, two-state model as
+`headline_witness`, with `dispatchS` retained, dropping the single
+named hypothesis `hyD` (the comparison dispatch serves
+`min (M s) (∑ j, cap j s)`) at the zero dispatch: it serves `0`,
+not `10`, and the statewise cost-optimality leg of
+`dispatch_optimal_statewise` fails against it. -/
+theorem hyD_drop_NEGATIVE :
+    dispatchS (![![1, 9], ![9, 1]] : Fin 2 → Fin 2 → ℝ)
+        (![![10, 10], ![10, 10]] : Fin 2 → Fin 2 → ℝ)
+        (![10, 10] : Fin 2 → ℝ)
+        (![![10, 0], ![0, 10]] : Fin 2 → Fin 2 → ℝ)
+        (![5, 5] : Fin 2 → ℝ) ∧
+    ¬ (∀ s : Fin 2,
+        ∑ j : Fin 2, (fun (_ _ : Fin 2) => (0 : ℝ)) j s
+          = min ((![10, 10] : Fin 2 → ℝ) s)
+              (∑ j : Fin 2,
+                (![![10, 10], ![10, 10]] : Fin 2 → Fin 2 → ℝ) j s)) ∧
+    ¬ (∀ s : Fin 2, CostBasedComputeDispatch.dispatchCost
+        (fun j => (![![1, 9], ![9, 1]] : Fin 2 → Fin 2 → ℝ) j s)
+        (fun j => (![![10, 0], ![0, 10]] : Fin 2 → Fin 2 → ℝ) j s)
+      ≤ CostBasedComputeDispatch.dispatchCost
+        (fun j => (![![1, 9], ![9, 1]] : Fin 2 → Fin 2 → ℝ) j s)
+        (fun j => (fun (_ _ : Fin 2) => (0 : ℝ)) j s)) := by
+  refine ⟨expected_dispatch_not_feasible_dispatch.1, fun hyD => ?_,
+    fun hle => ?_⟩
+  · have h0 := hyD 0
+    norm_num [Fin.sum_univ_two] at h0
+  · have h0 := hle 0
+    norm_num [CostBasedComputeDispatch.dispatchCost,
+      Fin.sum_univ_two] at h0
+
 end StochasticComputeDispatch
 
 #print axioms StochasticComputeDispatch.dispatchS
@@ -592,3 +713,5 @@ end StochasticComputeDispatch
 #print axioms StochasticComputeDispatch.degenerate_recovers
 #print axioms StochasticComputeDispatch.expected_dispatch_not_feasible_dispatch
 #print axioms StochasticComputeDispatch.ties_unpinned_statewise
+#print axioms StochasticComputeDispatch.headline_witness
+#print axioms StochasticComputeDispatch.hyD_drop_NEGATIVE

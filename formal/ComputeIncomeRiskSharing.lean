@@ -36,7 +36,7 @@ Stage 1193 economy), the law `μ` / state weights `π`, utilities and curvatures
 contract weights, the reserve path. **Derived:** the Borch condition,
 nonlinear-over-linear dominance for household income, the insurability
 criterion, the convex-order/Jensen welfare ranking, floor capacity, and
-the two NEGATIVE boundaries. Nothing about the shock law is derived.
+the NEGATIVE boundaries. Nothing about the shock law is derived.
 
 * `borch_compute_income` (statewise): at an interior state of an optimal
   default-free sharing of aggregate compute-economy income, marginal
@@ -112,6 +112,16 @@ general insurability criterion is stated for an arbitrary wage
 process. The composition theorem instantiates it at the Stage 1193
 aggregate wage bill. The household wage and dividend split is not
 derived here.
+
+**Strict witness/NEGATIVE (backfill, not compiled in this round; no
+CI verdict in evidence).** `headline_witness` applies
+`wage_risk_insurable_only_contingently` by name at the uniform law on
+`Fin 2`, wage `![1, 3]` and `c₀ = 2`. `hμ_drop_NEGATIVE` keeps that
+wage and `c₀` and drops the named hypothesis `hμ`
+(`MarkovStationary.Law μ`) at `μ = ![-1, 2]`; the covariance leg
+`cov μ w (fun s => c₀ - w s) ≤ 0` then fails (the covariance is
+`8`). This is a third NEGATIVE boundary, after
+`aggregate_risk_unshareable` and `linear_equity_not_insurance`.
 
 **Status: PARTIAL.** Contract characterisation given the income process:
 existence of the optimal contract is assumed in the Borch leg (the
@@ -431,6 +441,56 @@ theorem wage_bill_risk_sharing_on_stochGE
   exact ⟨fun s => (hclear.1 (fun _ => s) 0).2.1, hshare.1, hshare.2.1,
     hshare.2.2.1, hshare.2.2.2.2⟩
 
+/-- **Strict witness.** The headline
+`wage_risk_insurable_only_contingently` applied by name at the
+uniform law on `Fin 2`, wage `![1, 3]` and `c₀ = 2`. -/
+theorem headline_witness :
+    (∀ s : Fin 2, (![1, 3] : Fin 2 → ℝ) s
+        + (2 - (![1, 3] : Fin 2 → ℝ) s) = 2) ∧
+    CorrelatedComputeShockLaw.cov (![1 / 2, 1 / 2] : Fin 2 → ℝ)
+        (![1, 3] : Fin 2 → ℝ)
+        (fun s => 2 - (![1, 3] : Fin 2 → ℝ) s)
+      = (∑ s : Fin 2, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s
+            * (![1, 3] : Fin 2 → ℝ) s) ^ 2
+        - ∑ s : Fin 2, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s
+            * (![1, 3] : Fin 2 → ℝ) s ^ 2 ∧
+    CorrelatedComputeShockLaw.cov (![1 / 2, 1 / 2] : Fin 2 → ℝ)
+        (![1, 3] : Fin 2 → ℝ)
+        (fun s => 2 - (![1, 3] : Fin 2 → ℝ) s) ≤ 0 ∧
+    (∀ τ : Fin 2 → ℝ, ∀ s₁ s₂ : Fin 2,
+      (![1, 3] : Fin 2 → ℝ) s₁ + τ s₁
+          = (![1, 3] : Fin 2 → ℝ) s₂ + τ s₂ →
+        τ s₁ - τ s₂
+          = (![1, 3] : Fin 2 → ℝ) s₂ - (![1, 3] : Fin 2 → ℝ) s₁) ∧
+    (∀ (τ : Fin 2 → ℝ) (t : ℝ), (∀ s : Fin 2, τ s = t) →
+      ∀ s₁ s₂ : Fin 2, (![1, 3] : Fin 2 → ℝ) s₁
+          ≠ (![1, 3] : Fin 2 → ℝ) s₂ →
+        (![1, 3] : Fin 2 → ℝ) s₁ + τ s₁
+          ≠ (![1, 3] : Fin 2 → ℝ) s₂ + τ s₂) := by
+  have hμ : MarkovStationary.Law (![1 / 2, 1 / 2] : Fin 2 → ℝ) :=
+    ⟨fun s => by
+      fin_cases s
+      · norm_num
+      · norm_num,
+     by norm_num [Fin.sum_univ_two]⟩
+  exact wage_risk_insurable_only_contingently
+    (![1 / 2, 1 / 2] : Fin 2 → ℝ) (![1, 3] : Fin 2 → ℝ) hμ 2
+
+/-- **Strict NEGATIVE.** Same wage `![1, 3]` and `c₀ = 2` as
+`headline_witness`, dropping the single named hypothesis `hμ`
+(`MarkovStationary.Law μ`) at `μ = ![-1, 2]`: `μ` is not a law and
+the covariance leg of the headline fails, the covariance being
+`8 > 0`. -/
+theorem hμ_drop_NEGATIVE :
+    ¬ MarkovStationary.Law (![-1, 2] : Fin 2 → ℝ) ∧
+    ¬ CorrelatedComputeShockLaw.cov (![-1, 2] : Fin 2 → ℝ)
+        (![1, 3] : Fin 2 → ℝ)
+        (fun s => 2 - (![1, 3] : Fin 2 → ℝ) s) ≤ 0 := by
+  refine ⟨fun hμ => ?_, ?_⟩
+  · have h0 := hμ.1 0
+    norm_num at h0
+  · norm_num [CorrelatedComputeShockLaw.cov, Fin.sum_univ_two]
+
 end ComputeIncomeRiskSharing
 
 #print axioms ComputeIncomeRiskSharing.borch_compute_income
@@ -444,3 +504,5 @@ end ComputeIncomeRiskSharing
 #print axioms ComputeIncomeRiskSharing.constant_income_no_risk
 #print axioms ComputeIncomeRiskSharing.wageBillOfStochGE
 #print axioms ComputeIncomeRiskSharing.wage_bill_risk_sharing_on_stochGE
+#print axioms ComputeIncomeRiskSharing.headline_witness
+#print axioms ComputeIncomeRiskSharing.hμ_drop_NEGATIVE

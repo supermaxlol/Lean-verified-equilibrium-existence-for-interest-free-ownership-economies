@@ -90,6 +90,22 @@ retained NEGATIVE.
 - `taste_above_one_no_household_demand_NEGATIVE` (NEGATIVE): dropping
   `θ < 1` makes goods demand negative. The household clearing leg
   fails in the same `StochGE` economy.
+- `witnessStochGE`, `headline_witness` (backfill witness, not
+  compiled in this round, no CI verdict in evidence): the headline
+  `ownership_does_not_insure_wage_risk` applied by name at two shock
+  states (productivity `1`, `2`), uniform kernels,
+  `α = β = δ = 1 / 2`, `γ = δc = 1 / 4`, `K0 = 1`, households
+  `ℓ = ![1, 0]`, `k0 = ![0, 1]`, unit paths, histories constant `0`
+  and constant `1`, household `0`, date `0`, `w = 0`, `Hh = 1`.
+- `hdiff_drop_NEGATIVE` (backfill NEGATIVE, not compiled in this
+  round, no CI verdict in evidence): same economy, dropping the
+  named hypothesis `hdiff` (productivity differs at date `t`) by
+  taking both histories constant `0`; the consumption-difference
+  leg fails. Third NEGATIVE in the module, after the headline
+  wage-risk NEGATIVE and
+  `taste_above_one_no_household_demand_NEGATIVE`. Label remains
+  **PARTIAL**, aligned with the formal header; manifest/axiom-log
+  counts follow CI confirmation.
 
 ## Built on
 

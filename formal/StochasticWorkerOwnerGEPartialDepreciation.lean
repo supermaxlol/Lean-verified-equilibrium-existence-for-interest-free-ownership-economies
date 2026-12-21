@@ -152,6 +152,20 @@ Stage 1177 (`grossReturn`, `euler_partial`), Stage 1179
 language `StochasticEconomy.Stochastic`, inside `tech` and `demand`).
 All citations with section-implicit parameters supply named arguments.
 
+**Strict witness/NEGATIVE (backfill, not compiled in this round; no
+CI verdict in evidence).** `headline_witness` applies the headline
+`ownership_does_not_insure_wage_risk` by name at `witnessStochGE`
+(two shock states with productivity `1` and `2`, uniform kernels,
+`α = β = δ = 1 / 2`, `γ = δc = 1 / 4`, `K0 = 1`, households
+`ℓ = ![1, 0]`, `k0 = ![0, 1]`, unit paths), histories constant `0`
+and constant `1`, household `0`, date `0`, `w = 0`, `Hh = 1`.
+`hdiff_drop_NEGATIVE` keeps that economy and drops the single
+named hypothesis `hdiff` (productivity differs at date `t`) by
+taking both histories constant `0`; the consumption-difference leg
+then fails. This is a third NEGATIVE in the module, after the
+headline wage-risk NEGATIVE and
+`taste_above_one_no_household_demand_NEGATIVE`.
+
 **Status: PARTIAL.** Restricted form, as designed: log-utility pathwise
 core, CRRA only as a saving-sign leg, paths constructed from policy rules
 rather than a general fixed-point existence theorem (Stage 1046's open
@@ -576,6 +590,112 @@ theorem taste_above_one_no_household_demand_NEGATIVE
   have he := E.demand.he s
   nlinarith [mul_pos (show (0 : ℝ) < θ - 1 by linarith) he]
 
+/-- Witness economy for the strict witness: two shock states with
+productivity `1` and `2`, uniform kernels, wear `1 / 4`,
+expenditure `1`, `α = β = δ = 1 / 2`, `γ = δc = 1 / 4`, `K0 = 1`,
+two household types with `ℓ = ![1, 0]` and `k0 = ![0, 1]`, and
+unit capital, compute, labour and compute-service paths. -/
+noncomputable def witnessStochGE : StochGE (Fin 2) (Fin 2) where
+  tech :=
+    { P := fun _ _ => 1 / 2
+      hP := ⟨fun _ _ => by norm_num, fun _ => by
+        norm_num [Fin.sum_univ_two]⟩
+      A := ![1, 2]
+      hA := fun s => by
+        fin_cases s
+        · norm_num
+        · norm_num
+      δw := fun _ => 1 / 4
+      δr := fun _ => 0
+      δo := fun _ => 0
+      hδ := fun _ => by norm_num }
+  demand :=
+    { P := fun _ _ => 1 / 2
+      hP := ⟨fun _ _ => by norm_num, fun _ => by
+        norm_num [Fin.sum_univ_two]⟩
+      e := fun _ => 1
+      he := fun _ => by norm_num }
+  α := 1 / 2
+  γ := 1 / 4
+  β := 1 / 2
+  δ := 1 / 2
+  δc := 1 / 4
+  K0 := 1
+  H :=
+    { ℓ := ![1, 0]
+      k0 := ![0, 1]
+      ℓ_nonneg := fun i => by
+        fin_cases i
+        · norm_num
+        · norm_num
+      k0_nonneg := fun i => by
+        fin_cases i
+        · norm_num
+        · norm_num
+      has := fun i => by
+        fin_cases i
+        · exact Or.inl (by norm_num)
+        · exact Or.inr (by norm_num)
+      ℓ_sum := by norm_num [Fin.sum_univ_two]
+      k0_sum := by norm_num [Fin.sum_univ_two] }
+  K := fun _ _ => 1
+  Kc := fun _ _ => 1
+  L := fun _ _ => 1
+  C := fun _ _ => 1
+
+/-- **Strict witness.** The headline
+`ownership_does_not_insure_wage_risk` applied by name at
+`witnessStochGE`, histories constant `0` and constant `1`,
+household `0` (labour only: `k0 = 0`, `ℓ = 1`), date `0`, below
+the accumulation threshold at `w = 0`, `Hh = 1`, with consumption
+paths `cw = cc = fun n => (n : ℝ)` at dates `0` and `1`. -/
+theorem headline_witness :
+    (StochasticOwnerWorkerGE.con witnessStochGE.tech.A
+        witnessStochGE.α witnessStochGE.β witnessStochGE.K0
+        (fun _ => 0) witnessStochGE.H 0 0
+      ≠ StochasticOwnerWorkerGE.con witnessStochGE.tech.A
+        witnessStochGE.α witnessStochGE.β witnessStochGE.K0
+        (fun _ => 1) witnessStochGE.H 0 0) ∧
+    ((0 : ℝ) - (1 - witnessStochGE.β) * (0 + 1) < 0 ∧
+      (1 - witnessStochGE.β) * (0 + 1) - 0
+        = (1 - witnessStochGE.β) * 1 - witnessStochGE.β * 0 ∧
+      0 < (1 - witnessStochGE.β) * 1 - witnessStochGE.β * 0 ∧
+      (fun n : ℕ => (n : ℝ)) 0 ≠ (fun n : ℕ => (n : ℝ)) 1) :=
+  ownership_does_not_insure_wage_risk witnessStochGE
+    (by norm_num [witnessStochGE]) (by norm_num [witnessStochGE])
+    (by norm_num [witnessStochGE]) (by norm_num [witnessStochGE])
+    (fun _ => 0) (fun _ => 1) (i := 0)
+    (by norm_num [witnessStochGE]) (by norm_num [witnessStochGE]) 0
+    (fun j hj => absurd hj (Nat.not_lt_zero j))
+    (by norm_num [witnessStochGE])
+    (w := 0) (Hh := 1) (cw := fun n : ℕ => (n : ℝ))
+    (cc := fun n : ℕ => (n : ℝ)) (s := 0) (u := 1)
+    (by norm_num [witnessStochGE]) (fun _v => rfl) (by norm_num)
+
+/-- **Strict NEGATIVE.** Same economy `witnessStochGE`, household
+`0` and date `0` as `headline_witness`, dropping the single named
+hypothesis `hdiff` (`E.tech.A (h t) ≠ E.tech.A (h' t)`) by taking
+both histories constant `0`: productivity does not differ, and the
+consumption-difference leg of the headline fails. The remaining
+hypotheses of the witness (`hα`, `hα1`, `hβ`, `hK0`, `hi`, `hℓ`,
+`hagree` at date `0`, `hbelow`, `hhtm`, `hmove`) are unchanged. -/
+theorem hdiff_drop_NEGATIVE :
+    ¬ (witnessStochGE.tech.A ((fun _ => (0 : Fin 2)) 0)
+        ≠ witnessStochGE.tech.A ((fun _ => (0 : Fin 2)) 0)) ∧
+    StochasticOwnerWorkerGE.con witnessStochGE.tech.A
+        witnessStochGE.α witnessStochGE.β witnessStochGE.K0
+        (fun _ => 0) witnessStochGE.H 0 0
+      = StochasticOwnerWorkerGE.con witnessStochGE.tech.A
+        witnessStochGE.α witnessStochGE.β witnessStochGE.K0
+        (fun _ => 0) witnessStochGE.H 0 0 ∧
+    ¬ (StochasticOwnerWorkerGE.con witnessStochGE.tech.A
+        witnessStochGE.α witnessStochGE.β witnessStochGE.K0
+        (fun _ => 0) witnessStochGE.H 0 0
+      ≠ StochasticOwnerWorkerGE.con witnessStochGE.tech.A
+        witnessStochGE.α witnessStochGE.β witnessStochGE.K0
+        (fun _ => 0) witnessStochGE.H 0 0) :=
+  ⟨fun hne => hne rfl, rfl, fun hne => hne rfl⟩
+
 #print axioms StochasticWorkerOwnerGEPartialDepreciation.StochGE
 #print axioms StochasticWorkerOwnerGEPartialDepreciation.outPath
 #print axioms StochasticWorkerOwnerGEPartialDepreciation.clearing_every_history
@@ -589,5 +709,8 @@ theorem taste_above_one_no_household_demand_NEGATIVE
 #print axioms StochasticWorkerOwnerGEPartialDepreciation.degenerate_and_independent_regression
 #print axioms StochasticWorkerOwnerGEPartialDepreciation.ownership_does_not_insure_wage_risk
 #print axioms StochasticWorkerOwnerGEPartialDepreciation.taste_above_one_no_household_demand_NEGATIVE
+#print axioms StochasticWorkerOwnerGEPartialDepreciation.witnessStochGE
+#print axioms StochasticWorkerOwnerGEPartialDepreciation.headline_witness
+#print axioms StochasticWorkerOwnerGEPartialDepreciation.hdiff_drop_NEGATIVE
 
 end StochasticWorkerOwnerGEPartialDepreciation

@@ -132,6 +132,22 @@ theorem rmed_strategyproof_witness :
   show -|rmed (![(1 : ℝ), 1] : Fin 2 → ℝ)
           (Function.update (![(0 : ℝ), 1] : Fin 2 → ℝ) 0 1)| ≤
       -|rmed (![(1 : ℝ), 1] : Fin 2 → ℝ) (![(0 : ℝ), 1] : Fin 2 → ℝ)|
+  -- `rmed_strategyproof` is stated for a generic `ι` with no
+  -- `DecidableEq ι` instance, so its `Function.update` uses
+  -- `Classical.propDecidable`, while the witness goal above, at
+  -- concrete `Fin 2`, uses `instDecidableEqFin`; the two updates
+  -- are equal by funext but not definitionally, so transport the
+  -- goal along that equality before applying the headline.
+  have hupd : Function.update (![(0 : ℝ), 1] : Fin 2 → ℝ) 0 1
+      = @Function.update (Fin 2) (fun a => ℝ)
+          (fun a b => Classical.propDecidable (a = b))
+          (![(0 : ℝ), 1] : Fin 2 → ℝ) 0 1 := by
+    funext k
+    by_cases hk : k = 0
+    · subst hk
+      rw [Function.update_self, Function.update_self]
+    · rw [Function.update_noteq hk, Function.update_noteq hk]
+  rw [hupd]
   exact rmed_strategyproof (ι := Fin 2) (w := (![(1 : ℝ), 1] : Fin 2 → ℝ))
     (t := (![(0 : ℝ), 1] : Fin 2 → ℝ)) (U := fun a : ℝ => -|a|) (r := (1 : ℝ))
     hw ht (0 : Fin 2) hsp hr

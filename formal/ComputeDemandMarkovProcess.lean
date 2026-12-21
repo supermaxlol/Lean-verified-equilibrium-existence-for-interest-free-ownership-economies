@@ -358,6 +358,40 @@ theorem flip_demand {a b x : ℝ} (hab : a ≠ b) (hx : x ≠ 1 / 2) :
   rw [hfun] at h2
   exact h2
 
+/-- **Witness for `clearing_statewise`.** The headline statewise clearing
+applied by name at `θ = 1 / 2`, `p = 2`, for the two-state demand shock
+with kernel `MarkovShocks.kernel (1 / 2) (1 / 2)` and constant
+expenditure `e s = 4`. -/
+theorem witness_clearing_statewise :
+    ∃ d : DemandShock (Fin 2), ∀ s : Fin 2,
+      HouseholdComputeDemand.HouseholdDemand (1 / 2) 2 (d.e s)
+          (HouseholdComputeDemand.goodsDemand (1 / 2) (d.e s))
+          (qty (1 / 2) 2 d s)
+        ∧ 2 * qty (1 / 2) 2 d s = spend (1 / 2) d s :=
+  ⟨⟨MarkovShocks.kernel (1 / 2) (1 / 2), MarkovShocks.two_state_stochastic (by norm_num) (by norm_num) (by norm_num) (by norm_num), fun _ => 4, fun _ => by norm_num⟩,
+    clearing_statewise (S := Fin 2) (θ := 1 / 2) (p := 2)
+      (by norm_num) (by norm_num) (by norm_num)
+      ⟨MarkovShocks.kernel (1 / 2) (1 / 2), MarkovShocks.two_state_stochastic (by norm_num) (by norm_num) (by norm_num) (by norm_num), fun _ => 4, fun _ => by norm_num⟩⟩
+
+/-- **NEGATIVE for `clearing_statewise`, dropping `hθ1`.** Same price
+`p = 2` and same demand shock as `witness_clearing_statewise`, but
+`θ = 1`, so only the named hypothesis `hθ1 : θ < 1` fails. Derived goods
+demand is then `0`, so the headline bundle is not a `HouseholdDemand`
+and the headline conclusion fails. -/
+theorem clearing_statewise_NEGATIVE_dropping_hθ1 :
+    ¬ (1 : ℝ) < 1 ∧
+      ¬ ∀ s : Fin 2,
+        HouseholdComputeDemand.HouseholdDemand 1 2
+            ((⟨MarkovShocks.kernel (1 / 2) (1 / 2), MarkovShocks.two_state_stochastic (by norm_num) (by norm_num) (by norm_num) (by norm_num), fun _ => 4, fun _ => by norm_num⟩ : DemandShock (Fin 2)).e s)
+            (HouseholdComputeDemand.goodsDemand 1
+              ((⟨MarkovShocks.kernel (1 / 2) (1 / 2), MarkovShocks.two_state_stochastic (by norm_num) (by norm_num) (by norm_num) (by norm_num), fun _ => 4, fun _ => by norm_num⟩ : DemandShock (Fin 2)).e s))
+            (qty 1 2 ⟨MarkovShocks.kernel (1 / 2) (1 / 2), MarkovShocks.two_state_stochastic (by norm_num) (by norm_num) (by norm_num) (by norm_num), fun _ => 4, fun _ => by norm_num⟩ s)
+          ∧ 2 * qty 1 2 ⟨MarkovShocks.kernel (1 / 2) (1 / 2), MarkovShocks.two_state_stochastic (by norm_num) (by norm_num) (by norm_num) (by norm_num), fun _ => 4, fun _ => by norm_num⟩ s
+            = spend 1 ⟨MarkovShocks.kernel (1 / 2) (1 / 2), MarkovShocks.two_state_stochastic (by norm_num) (by norm_num) (by norm_num) (by norm_num), fun _ => 4, fun _ => by norm_num⟩ s := by
+  refine ⟨by norm_num, fun h => ?_⟩
+  have hg := (h 0).1.g_pos
+  norm_num [HouseholdComputeDemand.goodsDemand] at hg
+
 end ComputeDemandMarkovProcess
 
 #print axioms ComputeDemandMarkovProcess.demand_admissible
@@ -371,3 +405,5 @@ end ComputeDemandMarkovProcess
 #print axioms ComputeDemandMarkovProcess.degenerate_recovers
 #print axioms ComputeDemandMarkovProcess.mean_demand_not_demand
 #print axioms ComputeDemandMarkovProcess.flip_demand
+#print axioms ComputeDemandMarkovProcess.witness_clearing_statewise
+#print axioms ComputeDemandMarkovProcess.clearing_statewise_NEGATIVE_dropping_hθ1
