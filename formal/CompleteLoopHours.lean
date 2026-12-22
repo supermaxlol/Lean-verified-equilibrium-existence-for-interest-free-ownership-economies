@@ -938,7 +938,7 @@ theorem grossW_marginal [DecidableEq J] {P : CanonicalPrimitives I κ J} (hP : R
 /-- **The chain's properties, read with chosen hours (PROVED).** -/
 theorem hoursProps_of [DecidableEq J] [Nonempty I] {E : HEcon I κ J} (H : HReg E)
     {m M ρlo k lbar : ℝ} (G : HRange E m M ρlo k lbar) {L : ℕ → ℝ}
-    (hEq : IsOneEq (toEcon E) L m M) (hP : OneProps (toEcon E) L)
+    (hP : OneProps (toEcon E) L)
     (hc : ∀ j t, 0 < cjL (toEcon E) L j t) : HoursProps E L := by
   have hP' := hP
   obtain ⟨hstart, hplan, hall⟩ := hP
@@ -1005,7 +1005,7 @@ theorem hours_chain_closes [DecidableEq J] [Nonempty I] {E : HEcon I κ J} (H : 
     ∃ L : ℕ → ℝ, IsOneEq (toEcon E) L m M ∧ HoursProps E L := by
   have HO := toEcon_ohyp H G
   obtain ⟨L, hEq, hh, hB⟩ := one_chain_exists HO
-  refine ⟨L, hEq, hoursProps_of H G hEq (oneProps_of HO hEq hh hB) fun j t => ?_⟩
+  refine ⟨L, hEq, hoursProps_of H G (oneProps_of HO hEq hh hB) fun j t => ?_⟩
   exact mul_pos (sub_pos.mpr (phiL_lt HO hEq j t)) (OmjL_pos HO hEq hh j t)
 
 /-! ## Hours stay below their level at the top of the range -/
@@ -1134,11 +1134,11 @@ theorem wage_levy_lowers {E : HEcon I κ J} (H : HReg E) {τ' : ℝ} (h : E.τ <
     linarith
   have hN : LN (withTau E τ') K < LN E K := by
     have a1 : N1 (withTau E τ') K < N1 E K := by
-      refine Real.rpow_lt_rpow (c1_pos H' hK).le ?_ (one_div_pos.mpr (sub_pos.mpr (r1_lt H)))
+      refine Real.rpow_lt_rpow (c1_pos H' hK).le ?_ (one_div_pos.mpr (sub_pos.mpr (r1_lt H')))
       exact mul_lt_mul_of_pos_right (mul_lt_mul_of_pos_right hg (D1_pos H.reg))
         (Real.rpow_pos_of_pos hK _)
     have a2 : N2 (withTau E τ') K < N2 E K := by
-      refine Real.rpow_lt_rpow (c2_pos H' hK).le ?_ (one_div_pos.mpr (sub_pos.mpr (r2_lt H)))
+      refine Real.rpow_lt_rpow (c2_pos H' hK).le ?_ (one_div_pos.mpr (sub_pos.mpr (r2_lt H')))
       exact mul_lt_mul_of_pos_right (mul_lt_mul_of_pos_right hg (D2_pos H.reg))
         (Real.rpow_pos_of_pos hK _)
     exact min_lt_min a1 a2
@@ -1370,7 +1370,7 @@ theorem hours_chain_witness {d : ℕ → Disturbance} (hd : ∀ t, d t ≠ Distu
   have HO := toEcon_ohyp H G
   obtain ⟨L, hEq, hh, hB⟩ := one_chain_exists HO
   have hO : OneProps (toEcon (witH d)) L := oneProps_of HO hEq hh hB
-  have hP : HoursProps (witH d) L := hoursProps_of H G hEq hO fun j t =>
+  have hP : HoursProps (witH d) L := hoursProps_of H G hO fun j t =>
     mul_pos (sub_pos.mpr (phiL_lt HO hEq j t)) (OmjL_pos HO hEq hh j t)
   have hell : (toEcon (witH d)).ℓ = ![0, 1 / 5, 4 / 5] := witH_ell d
   have hPL : CompleteLoopHouseholds.PatientLabour (toEcon (witH d)).P (toEcon (witH d)).ℓ := by
@@ -1431,7 +1431,7 @@ theorem full_wage_levy_NEGATIVE (d : ℕ → Disturbance) :
     have hs : supply (withTau (witH d) (1 / 4)) 0 = 0 := by
       unfold supply hoursAt
       refine Finset.sum_eq_zero fun j _ => ?_
-      rw [zero_mul, show hrs _ _ 0 = 0 from hrs_zero H.ψ_pos, mul_zero]
+      rw [zero_mul, hrs_zero (show 0 < (withTau (witH d) (1 / 4)).ψ from H.ψ_pos), mul_zero]
     rw [hw, hs]
     exact hN.ne
 
