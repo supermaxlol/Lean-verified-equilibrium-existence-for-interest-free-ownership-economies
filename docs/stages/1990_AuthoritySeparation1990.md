@@ -1,5 +1,7 @@
 # Stage 1990 — AuthoritySeparation (Wave IV, PARTIAL)
 
+**Status: PARTIAL (conditional).** Separation and its failure modes proved in-model over supplied dependence channels; measuring real funding/appointment/information dependence is OPEN. Counts 0/2/10 unchanged. Merged to main; not a tagged release.
+
 Plan confirmation (FULL_PLAN_1961_2040_RECOVERED.md, Wave IV
 1985-1992, read verbatim entire with ROIE_SPECIFICATION.md):
 1990 `AuthoritySeparation` — separate observation, verification, recognition, authorization, enforcement, audit, appeal and amendment. Wave objective: how power becomes

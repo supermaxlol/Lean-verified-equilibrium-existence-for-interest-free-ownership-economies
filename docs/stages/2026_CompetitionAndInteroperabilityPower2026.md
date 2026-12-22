@@ -1,5 +1,7 @@
 # Stage 2026 — CompetitionAndInteroperabilityPower (Wave IX, PARTIAL)
 
+**Status: PARTIAL (conditional).** Provider-count/interoperability arithmetic in-model; entry costs, switching costs, network effects and real market structure OPEN. Counts 0/2/10 unchanged. Merged to main; not a tagged release.
+
 Plan confirmation (FULL_PLAN_1961_2040_RECOVERED.md read verbatim
 entire with ROIE_SPECIFICATION.md): 2025 collective bargaining, 2026 competition/interoperability, 2027 public info/data rights, 2028 independent audit (substantive independence 1990), 2029 constitutional division, 2030 democratic agenda/participation, 2031 appeal/correction/remedy (1837-44), 2032 capstone; L8 seven questions per intervention, conditional theorem reduce cross-domain concentration preserving coordination, countervailing can be captured negative, Parts V/VII. This stage:
 2026 competition/interoperability. Wave objective: constrain concentrated power

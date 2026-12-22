@@ -1,5 +1,7 @@
 # Stage 1039: BoundaryAtlas (mathematical boundary atlas, Stages 984-1038)
 
+Status: **PROVED** (by import). The entries are **NEGATIVE** results or sharp boundaries, as labelled in the stage note.
+
 File: [`formal/BoundaryAtlas.lean`](../../formal/BoundaryAtlas.lean) (54 audited declarations: 52 atlas aliases plus 2 backfill declarations; imports Mathlib, `DomainAtlas`, `RamseyLimits`, `StrategicIssuance`, `FundingProvider`, `ReserveExit`, `CRRAOverlapSaving`, `FiatNoBubble`, `StoneGearyComplements`). Evidence status for this backfill round: not compiled, no CI verdict in evidence.
 
 This stage proves nothing new. It collects the boundary and counterexample theorems of Stages

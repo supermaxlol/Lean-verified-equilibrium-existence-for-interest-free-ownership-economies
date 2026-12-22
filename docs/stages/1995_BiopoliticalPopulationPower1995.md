@@ -1,5 +1,7 @@
 # Stage 1995 — BiopoliticalPopulationPower (Wave V, PARTIAL)
 
+**Status: PARTIAL (conditional).** The arrangement -> conditions mapping and every empirical link are supplied / OPEN; material and normative validity are not established. Counts 0/2/10 unchanged. Merged to main; not a tagged release.
+
 Plan confirmation (FULL_PLAN_1961_2040_RECOVERED.md, Wave V
 1993-2000, read verbatim entire with ROIE_SPECIFICATION.md):
 1995 `BiopoliticalPopulationPower` — institutional influence over population health, education and living conditions via arrangements -> exposures -> health/capability -> opportunities; empirical pathway separate, no DNA theorem. Wave objective: formalise how power

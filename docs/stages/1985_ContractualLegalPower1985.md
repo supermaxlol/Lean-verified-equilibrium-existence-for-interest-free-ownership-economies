@@ -1,5 +1,7 @@
 # Stage 1985 — ContractualLegalPower (Wave IV, PARTIAL)
 
+**Status: PARTIAL (conditional).** Enforceability proved in-model over supplied recognition, facility list and matrix; legal validity in any real jurisdiction, contract formation, consent and normative legitimacy are OPEN. Counts 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL unchanged. Merged to main; not a tagged release.
+
 Plan confirmation (FULL_PLAN_1961_2040_RECOVERED.md, Wave IV
 1985-1992, read verbatim entire with ROIE_SPECIFICATION.md):
 1985 `ContractualLegalPower` — creation, interpretation and enforcement of contractual rights. Wave objective: how power becomes

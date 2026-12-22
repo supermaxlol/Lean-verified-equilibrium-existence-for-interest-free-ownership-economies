@@ -1,5 +1,7 @@
 # Stage 1980 — ClassificationPower1980
 
+**Status: PARTIAL (conditional).** Operative-gate condition and recursion are proved in-model; real gate wiring, transition magnitudes and legitimacy of criteria are OPEN. Counts 0/2/10 unchanged. Merged to main; not a tagged release.
+
 Module: `ClassificationPower1980.lean` (rebuild1977-1984, Wave III informational/epistemic
 power). Label: **PARTIAL** (conditional; in-model legs proved, gaps in
 fields 5/8/12). Counts 0 closed-conditional / 2 NEGATIVE-bounded /

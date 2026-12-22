@@ -1,5 +1,7 @@
 # Stage 1988 — OrganisationalCoordinationPower (Wave IV, PARTIAL)
 
+**Status: PARTIAL (conditional).** Coverage/capacity proved in-model over the stipulated matrix; how coalitions form, decide internally, or mobilise real resources is OPEN. Counts 0/2/10 unchanged. Merged to main; not a tagged release.
+
 Plan confirmation (FULL_PLAN_1961_2040_RECOVERED.md, Wave IV
 1985-1992, read verbatim entire with ROIE_SPECIFICATION.md):
 1988 `OrganisationalCoordinationPower` — ability to organise people and resources for collective action. Wave objective: how power becomes

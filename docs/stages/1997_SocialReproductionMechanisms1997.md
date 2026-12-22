@@ -1,5 +1,7 @@
 # Stage 1997 — SocialReproductionMechanisms (Wave V, PARTIAL)
 
+**Status: PARTIAL (conditional).** One-step transmission arithmetic proved in-model over supplied access and barrier; real inheritance channels (wealth, education, networks) and their magnitudes are OPEN and empirical. Counts 0/2/10 unchanged. Merged to main; not a tagged release.
+
 Plan confirmation (FULL_PLAN_1961_2040_RECOVERED.md, Wave V
 1993-2000, read verbatim entire with ROIE_SPECIFICATION.md):
 1997 `SocialReproductionMechanisms` — how institutions transmit opportunities and disadvantages across generations. Wave objective: formalise how power

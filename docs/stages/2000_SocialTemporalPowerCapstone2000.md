@@ -1,5 +1,7 @@
 # Stage 2000 — SocialTemporalPowerCapstone (Wave V, PARTIAL)
 
+**Status: PARTIAL (conditional).** Integration proved in-model; material magnitude, normative legitimacy, empirical adequacy (including every biopolitical pathway link, Stage 1995) are OPEN. Counts 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL unchanged. Merged to main; not a tagged release.
+
 Plan confirmation (FULL_PLAN_1961_2040_RECOVERED.md, Wave V
 1993-2000, read verbatim entire with ROIE_SPECIFICATION.md):
 2000 `SocialTemporalPowerCapstone` — integrate cultural, population, attention and temporal dimensions. Wave objective: formalise how power

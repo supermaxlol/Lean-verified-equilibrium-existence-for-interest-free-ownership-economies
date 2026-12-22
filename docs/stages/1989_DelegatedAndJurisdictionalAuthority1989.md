@@ -1,5 +1,7 @@
 # Stage 1989 — DelegatedAndJurisdictionalAuthority (Wave IV, PARTIAL)
 
+**Status: PARTIAL (conditional).** Valid bounded delegation proved in-model; chains, revocation timing, sub-delegation and real jurisdictional law are OPEN. Counts 0/2/10 unchanged. No repo edit, push, merge, CI or publish.
+
 Plan confirmation (FULL_PLAN_1961_2040_RECOVERED.md, Wave IV
 1985-1992, read verbatim entire with ROIE_SPECIFICATION.md):
 1989 `DelegatedAndJurisdictionalAuthority` — allocation of decision-making authority across institutions. Wave objective: how power becomes

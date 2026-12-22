@@ -1,5 +1,7 @@
 # Stage 2015 — InstitutionalCaptureAndRentExtraction (Wave VII, PARTIAL)
 
+**Status: PARTIAL (conditional).** Capture-rent conjunction and their separation proved in-model; real capture, fee-setting, demand response, welfare effects and legitimacy of the preferential rule are OPEN. Counts 0/2/10 unchanged. Merged to main; not a tagged release.
+
 Plan confirmation (FULL_PLAN_1961_2040_RECOVERED.md, Wave VII
 2009-2016, read verbatim entire with ROIE_SPECIFICATION.md):
 2015 `InstitutionalCaptureAndRentExtraction` — model capture, preferential rules and extraction mechanisms. Item-by-item: 2009 multilayer network typed edges, 2010 dependency asymmetry/outside options, 2011 centrality is not control, 2012 chokepoints/cut sets composing 1830-1836, 2013 domain concentration, 2014 cross-domain concentration profile with no total score, 2015 capture/rent composing 1867 and 1873-1880, 2016 capstone. Wave objective: model power as a network of relationships rather than simply a property of individual actors. Part V: shared 1813-1960 objects only, no second identity/gate/contract/authority system. Part VII: witness/NEGATIVE/composition/hollow per stage, causal discipline (position/separation/shares are not causal control), empirical boundary. Prior capstone 2008 not compiled (rebuild2001-2008 empty): interface + rewire in 2016, compiled 1968/1836/1880 capstones imported in 2009.

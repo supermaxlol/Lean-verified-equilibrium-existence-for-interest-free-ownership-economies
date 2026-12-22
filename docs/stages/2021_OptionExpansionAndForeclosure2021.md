@@ -1,5 +1,7 @@
 # Stage 2021 — OptionExpansionAndForeclosure (Wave VIII, PARTIAL)
 
+**Status: PARTIAL (conditional).** Decisions are stipulated profile transformations; who decides, under what authority and contestability (Waves IV/VII, Stages 1837-1852), and whether a real decision moves these determinants, are OPEN. Counts 0/2/10 unchanged. Merged to main; not a tagged release.
+
 Plan confirmation (FULL_PLAN_1961_2040_RECOVERED.md, Wave VIII
 2017-2024, read verbatim entire with ROIE_SPECIFICATION.md):
 2021 `OptionExpansionAndForeclosure` — option expansion and foreclosure. Wave objective: determine how power

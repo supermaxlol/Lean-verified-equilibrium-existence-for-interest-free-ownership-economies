@@ -1,5 +1,7 @@
 # Stage 1986 — ConstitutionalRulemakingPower (Wave IV, PARTIAL)
 
+**Status: PARTIAL (conditional), legitimacy OPEN.** Counts 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL unchanged. Merged to main; not a tagged release.
+
 Plan confirmation (FULL_PLAN_1961_2040_RECOVERED.md, Wave IV
 1985-1992, read verbatim entire with ROIE_SPECIFICATION.md):
 1986 `ConstitutionalRulemakingPower` — authority to establish and change institutional rules. Wave objective: how power becomes

@@ -1,5 +1,7 @@
 # Stage 1991 — InstitutionalDependenceAndVeto (Wave IV, PARTIAL)
 
+**Status: PARTIAL (conditional).** Veto/bottleneck logic proved in-model over supplied veto lists and channels; who should hold vetoes, bargaining, and real dependence magnitudes are OPEN. Counts 0/2/10 unchanged. Merged to main; not a tagged release.
+
 Plan confirmation (FULL_PLAN_1961_2040_RECOVERED.md, Wave IV
 1985-1992, read verbatim entire with ROIE_SPECIFICATION.md):
 1991 `InstitutionalDependenceAndVeto` — veto rights, institutional dependencies and decision bottlenecks. Wave objective: how power becomes

@@ -1,5 +1,7 @@
 # Stage 2019 — CapabilityVsFormalRights (Wave VIII, PARTIAL)
 
+**Status: PARTIAL (conditional).** Threshold arithmetic proved in-model; where rights, capability and access thresholds come from, and their measurement, are OPEN. Normative legitimacy of any right is not established (ROIE Section 3). Counts 0/2/10 unchanged. Merged to main; not a tagged release.
+
 Plan confirmation (FULL_PLAN_1961_2040_RECOVERED.md, Wave VIII
 2017-2024, read verbatim entire with ROIE_SPECIFICATION.md):
 2019 `CapabilityVsFormalRights` — capability versus formal rights. Wave objective: determine how power

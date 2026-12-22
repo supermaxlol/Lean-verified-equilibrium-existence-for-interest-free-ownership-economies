@@ -1,5 +1,7 @@
 # Stage 1970 — OwnershipPower1970
 
+**Status: PARTIAL (conditional).** Rights shares are stipulated; how claims are issued, transferred, recognised or enforced is OPEN. Counts 0/2/10 unchanged. Merged to main; not a tagged release.
+
 Module: `OwnershipPower1970.lean` (rebuild1969-1976, Wave II material and
 economic power). Label: **PARTIAL** (conditional; in-model legs
 proved, gaps in fields 5/8/12). Counts 0 closed-conditional /
