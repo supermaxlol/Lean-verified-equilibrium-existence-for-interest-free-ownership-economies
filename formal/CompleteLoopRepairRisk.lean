@@ -501,7 +501,7 @@ theorem surv_antitone (h : List S) : Antitone fun n => surv e x0 f P n h := by
     split_ifs
     exacts [mul_le_mul_of_nonneg_left (ih _) (hP0 h s), le_rfl]
 
-include hP0 hP1 in
+include hP1 in
 /-- The chance of a failure by date `n`, as an expectation. -/
 theorem one_sub_surv (n : ℕ) :
     evalHist P (fun h => if Unbroken e x0 f h then 0 else 1) n [] = 1 - surv e x0 f P n [] := by
@@ -542,7 +542,7 @@ theorem surv_eq_one_iff (n : ℕ) :
     have hpos := evalHist_pos hP0 (s :: h)
       (F := fun h => if Unbroken e x0 f h then 0 else 1)
       (fun h => by split_ifs <;> norm_num) ⟨hs, hr⟩ (by rw [ite_eq_right fun hh => hc hh.1]; norm_num)
-    rw [one_sub_surv hP0 hP1] at hpos
+    rw [one_sub_surv hP1] at hpos
     have hle : surv e x0 f P n [] ≤ surv e x0 f P (s :: h).length [] :=
       surv_antitone hP0 hP1 [] (by simpa using hn)
     linarith
@@ -557,7 +557,7 @@ theorem surv_eq_one_iff (n : ℕ) :
         exact ⟨(worst_le_iff h).1 (hcov h hr.2 hn') s hr.1, ih hr.2 hn'.le⟩
     have := evalHist_zero hP0 n (F := fun h => if Unbroken e x0 f h then 0 else 1)
       fun h hr hn => ite_eq_left (hU h hr hn.le)
-    rw [one_sub_surv hP0 hP1] at this
+    rw [one_sub_surv hP1] at this
     linarith
 
 /-! ### On OWRV's trajectory measure -/
@@ -577,8 +577,9 @@ theorem measurableSet_prefix (n : ℕ) (Q : List S → Prop) :
 state at date `n` has a property is the backward recursion of its indicator. -/
 theorem state_law (Q : InstitutionalState → Prop) [DecidablePred Q] (n : ℕ) :
     (trajLaw P hP0 hP1 {ω | Q (stateAt e x0 f (prefixList n ω))}).toReal
-      = evalHist P (fun h => if Q (stateAt e x0 f h) then 1 else 0) n [] :=
-  trajLaw_prefix_set hP0 hP1 n fun h => Q (stateAt e x0 f h)
+      = evalHist P (fun h => if Q (stateAt e x0 f h) then 1 else 0) n [] := by
+  have := Classical.decEq S
+  exact trajLaw_prefix_set hP0 hP1 n fun h => Q (stateAt e x0 f h)
 
 /-- **The chance that financing is open at the next date (PROVED)**, earlier
 failures included: the expected chance that the levy covers the cost. -/
@@ -599,6 +600,7 @@ theorem open_chance (hx0 : InstitutionalViability x0) (n : ℕ) :
 theorem survival_chance (hx0 : InstitutionalViability x0) (n : ℕ) :
     (trajLaw P hP0 hP1 {ω | ∀ t ≤ n,
       InstitutionalViability (stateAt e x0 f (prefixList t ω))}).toReal = surv e x0 f P n [] := by
+  have := Classical.decEq S
   simp only [← unbroken_iff hx0]
   rw [trajLaw_prefix_set hP0 hP1 n (Unbroken e x0 f), evalHist_unbroken,
     ite_eq_left (show Unbroken e x0 f [] from trivial)]
