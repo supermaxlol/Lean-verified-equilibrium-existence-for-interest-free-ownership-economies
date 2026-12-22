@@ -1,4 +1,4 @@
-# Stage 1190 — Stochastic compute capital policy
+# Stage 1190: Stochastic compute capital policy
 
 Module: `formal/StochasticComputeCapitalPolicy.lean`
 Namespace: `StochasticComputeCapitalPolicy`
@@ -37,7 +37,7 @@ the NEGATIVE boundaries, degenerate regression.
 - `policy_admissible` (pathwise): Markov policy composed with an
   admissible stock process is `Admissible` (Stage 1040
   `markov_admissible`, `admissible_comp`); a rule differing on two
-  histories agreeing up to `t` is not admissible — future-peeking
+  histories agreeing up to `t` is not admissible, future-peeking
   rules are non-implementable.
 - `stochastic_euler_compute` (in expectation): proportional next
   consumption `c' s' = β * grossReturnC p q tech s' * c` makes the

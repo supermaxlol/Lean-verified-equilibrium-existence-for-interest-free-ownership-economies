@@ -1,4 +1,4 @@
-# Overlap audit — Wave X power rebuild 2033–2040
+# Overlap audit: Wave X power rebuild 2033–2040
 
 Governing plan read full verbatim entire
 (`FULL_PLAN_1961_2040_RECOVERED.md`, Wave X table/objective, Parts V/VII,
@@ -11,7 +11,7 @@ empirical boundary) with `ROIE_SPECIFICATION.md` entire (Section 12,
   `power_taxonomy_capstone1968_PARTIAL`: the 16 domains the 2033 registry
   specifies indicators for. No second taxonomy.
 - 1982 `standardsAndMeasurementPower1982_PARTIAL`: classification flips
-  with rule version on unchanged data — indicator readings are relative to
+  with rule version on unchanged data, indicator readings are relative to
   their standard. 1982 is standard-setting power; 2033 is indicator-spec
   requirements. Bridge, not duplicate.
 - 1929 `aiDataSourceProvenance1929_PARTIAL`, `provenanceRecorded`,
@@ -26,10 +26,10 @@ empirical boundary) with `ROIE_SPECIFICATION.md` entire (Section 12,
   mechanism 2036 specifies a case study over. No second gate,
   classification or credential system.
 - 1944 `aiExecutionCertificateCapstone1944_PARTIAL`: execution verified,
-  assurance incomplete, factual truth not established — the verification
+  assurance incomplete, factual truth not established, the verification
   legs 2037 specifies a case study over. No second model/verification system.
 - 1976 `materialPowerCapstone1976_canonical_check_PARTIAL`: compute/platform access,
-  critical dependency, title vs effective control — the infrastructure
+  critical dependency, title vs effective control, the infrastructure
   legs 2038 specifies a case study over. No second ownership/dependency system.
 - 1995 `biopoliticalPopulationPower1995_PARTIAL`: capability bound by the
   weakest condition; supplied arrangement-to-conditions step. 2039 adds
@@ -68,7 +68,7 @@ empirical boundary) with `ROIE_SPECIFICATION.md` entire (Section 12,
   specification and decomposition; aggregation loss exhibited.
 - 2040 `RecursiveState2040`/`nextState2040`: one-step conditional
   transition with governance as explicit input; bridged to, not identified
-  with, Stage 2007 conversion transition or any viability kernel —
+  with, Stage 2007 conversion transition or any viability kernel,
   identification would need its own loss audit (ROIE Section 6).
 
 ## Name collisions

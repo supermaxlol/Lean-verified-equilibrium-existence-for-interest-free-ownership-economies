@@ -1,4 +1,4 @@
-# Release notes — 2 December 2026 (v2.8)
+# Release notes: 2 December 2026 (v2.8)
 
 Extends v2.7 (329 modules, 3,198 audited declarations) with Stages 490–762.
 
@@ -50,7 +50,7 @@ See the README section "New in this release: Stages 490–762 (v2.8)".
 - Not provable here: identity and authorisation, attester honesty, off-chain asset and settlement
   checks, calibration, legal and Shariah review, and an implementation shown to refine the model.
 
-## Update — 3 December 2026
+## Update: 3 December 2026
 
 A cold build of the whole library from source was run on the published tree
 (`d7f1ede`, toolchain `v4.35.0`): 602 of 602 modules compiled, 0 errors, no `sorryAx`,

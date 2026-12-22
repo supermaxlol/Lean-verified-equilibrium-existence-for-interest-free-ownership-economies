@@ -1,4 +1,4 @@
-# Release notes — 4 December 2026 (v2.11)
+# Release notes: 4 December 2026 (v2.11)
 
 Extends v2.10 (644 modules, 4,524 audited declarations) with Stages 801–806, and removes every linter warning.
 

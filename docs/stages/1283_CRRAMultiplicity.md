@@ -1,4 +1,4 @@
-# Stage 1283: CRRA scalar excess demand — two zeros; GE multiplicity OPEN
+# Stage 1283: CRRA scalar excess demand: two zeros; GE multiplicity OPEN
 
 **Label: PARTIAL** (scalar exhibit class); **OPEN** for
 general-equilibrium price multiplicity at `σ > 1`. Module:

@@ -44,10 +44,10 @@ equilibrium existence.
 - `recover_1133_1137`: `u = 0` recovers Stage 1133 `long_run_iff`.
 - `composition_entry_and_zero_profits`: at that same price, Stage 1157 costless entry gives zero rent for every dispatch and owners earning `ρ`. Stage 1137 gives zero operator profit at the long-run price when unit cost equals `c₀`, and the split of output among operators is free at the same spending `M`.
 
-- `witness1163_long_run_exists_symmetric` — concrete witness (one
+- `witness1163_long_run_exists_symmetric`, concrete witness (one
   operator, `c₀ = 2`, `u₀ = 1`, `M = 12`, split `4`, slack input
   `10`) applying `long_run_exists_symmetric` by name.
-- `negative1163_dropping_hX` (NEGATIVE) — dropping named hypothesis
+- `negative1163_dropping_hX` (NEGATIVE), dropping named hypothesis
   `hX`: split needs dispatch `4`, shared input allows `2`, no
   long-run equilibrium.
 

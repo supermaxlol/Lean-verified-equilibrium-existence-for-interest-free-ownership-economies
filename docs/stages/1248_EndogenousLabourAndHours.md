@@ -1,4 +1,4 @@
-# Stage 1248: EndogenousLabourAndHours — hours and labour at the joined wage
+# Stage 1248: EndogenousLabourAndHours: hours and labour at the joined wage
 
 **Status: PARTIAL.** Wave 11, eliminating Stage 1244's supplied
 `DateConsistency` clause by clause. This stage closes `labour_eq`

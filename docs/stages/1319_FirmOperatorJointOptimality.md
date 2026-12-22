@@ -8,12 +8,12 @@
 Milestone 1 of the closure programme: derive production, input
 demand, operator dispatch, capacity and replacement choices jointly
 in one tuple, instead of one subsystem at a time. The base had each
-leg separately — Stage 1169 firm derived demand, Stage 1136 joint
+leg separately. Stage 1169 firm derived demand, Stage 1136 joint
 input choice, Stage 1153 heterogeneous unit costs, Stage 1154
 merit-order dispatch, Stage 1161 capacity Nash, Stage 1239 supply
 and dispatch correspondences, Stage 1250 supply attainability as
 the exact supply interval, Stage 1150 replacement requirement,
-Stage 1173 funding — but no one choice tuple satisfying all legs at
+Stage 1173 funding, but no one choice tuple satisfying all legs at
 the same compute quantity, dispatch, capacity profile and
 replacement quantity. Heterogeneous requirements
 `req : J → ι → ℝ` with common input prices `q : ι → ℝ` are carried
@@ -25,7 +25,7 @@ fixed factors, compute price, requirements, input prices, shared
 input supplies, capacity-game spending and charges, capacity price,
 funding sources, dated stock/investment/depreciation paths).
 `Choice` is the tuple: output, compute, dispatch, input demand,
-capacity, replacement — each field own line, own type.
+capacity, replacement, each field own line, own type.
 `JointOptimal` conjoins the original legs with the original
 definitions: Stage 1167 output at the chosen compute, Stage 1169
 profit maximality, Stage 1239 supply best response aggregating to
@@ -37,7 +37,7 @@ investment plus the replacement bill. Nothing is restated.
 
 ## What is proved
 
-- `compute_eq_cstar`: the compute leg is pinned — any jointly
+- `compute_eq_cstar`: the compute leg is pinned, any jointly
   optimal tuple chooses exactly Stage 1169 `Cstar`, by strict profit
   maximality against the tuple's own maximality, non-negativity of
   compute read off the dispatch bounds.
@@ -63,7 +63,7 @@ investment plus the replacement bill. Nothing is restated.
   assemble into one jointly optimal tuple with identified
   components.
 - `joint_exists_of_interval`: the dispatch leg derived through
-  Stage 1250 `heterogeneous_interval_exact` — `Cstar` in the exact
+  Stage 1250 `heterogeneous_interval_exact`, `Cstar` in the exact
   heterogeneous supply interval at a Nash profile gives an
   attaining supply best response. Shared-input feasibility of every
   such response remains a hypothesis; Stage 1250's merit-order
@@ -77,7 +77,7 @@ qualified names.
 
 `witnessEnv` / `witness_joint`: two operators, one input,
 heterogeneous requirements `1` and `2` at unit input price, compute
-price `1` — a tie for the cheap operator, shutdown for the dear one.
+price `1`, a tie for the cheap operator, shutdown for the dear one.
 `γ = 1 / 2`, `K = L = 4` give derived demand `1` and output `2`
 (`witness_cstar`). Dispatch is concentrated on the cheap operator,
 shared input supply `1` binds exactly, input demand `1` and `0`.
@@ -93,13 +93,13 @@ theorem.
 ## NEGATIVE
 
 - `capacity_inadequacy_no_joint`: total capacity below derived
-  demand `Cstar` admits no jointly optimal tuple at that profile —
+  demand `Cstar` admits no jointly optimal tuple at that profile,
   firm optimality pins compute at `Cstar`, dispatch bounds aggregate
   to at most total capacity. Joint-tuple form of Stage 1250 capacity
   adequacy; price or demand-side adjustment is not optional.
 - `joint_not_pinned_at_tie`: at a cost tie (`tieEnv`, both unit
   costs equal to price) two jointly optimal tuples agree on compute,
-  capacity and replacement and differ in dispatch — the whole unit
+  capacity and replacement and differ in dispatch, the whole unit
   of derived demand can sit on either operator, input demand with
   it. Dispatch and the input split are set-valued at ties (Stage
   1239); joint optimality manufactures no selection.
@@ -109,16 +109,16 @@ theorem.
 Supplied: compute price and input prices (price formation is Stage
 1320); fixed factors `K`, `L` and factor prices; the capacity Nash
 profile in the construction (Stage 1161 symmetric profile or a
-supplied asymmetric one — asymmetric existence not claimed);
+supplied asymmetric one, asymmetric existence not claimed);
 shared-input feasibility of the attaining dispatch; stock,
 investment and depreciation paths; funding sources; production
 parameters and requirements.
 
 Derived: the joint tuple itself and every leg read off it at the
-same quantities — compute as `Cstar`, output, expenditure share,
+same quantities, compute as `Cstar`, output, expenditure share,
 marginal-product pricing, feasible merit-order dispatch as a
 dispatch best response, unique frontier input demand, capacity
-dichotomy, stock-preserving replacement, funding bound — plus
+dichotomy, stock-preserving replacement, funding bound, plus
 construction from attainability and from the supply interval, and
 the two NEGATIVE boundaries.
 
@@ -135,7 +135,7 @@ Stage 1169 (`Cstar`, `profit`, `profit_max`, `demand_derived`,
 (`supplyBR`, `dispatchBR`, `supplyBR_characterisation`,
 `dispatchBR_identification`), Stage 1250 (`supplyInterval`,
 `heterogeneous_interval_exact`), Stage 1150 (`required`,
-`trichotomy`), Stage 1173 (`Funding`) — signatures checked against
+`trichotomy`), Stage 1173 (`Funding`), signatures checked against
 source, named arguments supplied where section-implicit parameters
 apply. Stage 1317's canonical state is not imported; binding this
 tuple to that state is the Stage 1321 assembly.
@@ -148,7 +148,7 @@ tuple to that state is the Stage 1321 assembly.
 - Uniqueness of the joint tuple is false at ties (NEGATIVE above);
   capacity profile uniqueness and entry/exit stability not claimed.
 - Shared-input feasibility of the attaining dispatch is supplied,
-  not derived — the Stage 1250 obstruction stands.
+  not derived, the Stage 1250 obstruction stands.
 - Not compiled in this backfill round; any CI verdict,
   manifest, lakefile and axiom-log entries are the parent's to
   record.
@@ -172,7 +172,7 @@ OPEN remainder. Attainability of capacity remains a hypothesis of the existence 
 Witness/NEGATIVE pair already present, so no formal addition.
 Headline applied by name: `joint_pinned`, in
 `joint_pinned_witness` at `witnessEnv`. NEGATIVE:
-`joint_not_pinned_at_tie` — dropping strict cost separation
+`joint_not_pinned_at_tie`, dropping strict cost separation
 (the tied-cost `tieEnv`), dispatch is not pinned;
 `capacity_inadequacy_no_joint` is the second boundary. Count
 corrected above: 15 declarations, each with a qualified

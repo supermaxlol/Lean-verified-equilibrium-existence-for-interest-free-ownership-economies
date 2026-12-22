@@ -1,7 +1,7 @@
-# Overlap audit — Phase H rebuild 1865–1868
+# Overlap audit: Phase H rebuild 1865–1868
 
 Governing plan read full verbatim: `FULL_PLAN_1813_1880_RECOVERED.md`
-Phase H (lines 558–589) confirmed item by item — 1865 economic/org
+Phase H (lines 558–589) confirmed item by item. 1865 economic/org
 resources; 1866 concentration over critical gates; 1867 benefits of
 scarce access infrastructure with rent conditions investigated, not
 assumed; 1868 information/classification/org capability accumulation;
@@ -33,16 +33,16 @@ path throughout. Counts 0/2/10 PARTIAL unchanged; no repo/push/publish.
   `gate_concentration_not_gamma_hollow`). Neither renamed nor identified.
 - Repo `CaptureConcentration.herf`, `ConcentrationBounds.herf_eq_hhi`,
   `PowerConcentration` (ratio/share dynamics), `NoGrantConcentration`:
-  **drop for this phase** — supplied ownership-share weights, different
+  **drop for this phase**, supplied ownership-share weights, different
   ontology from counted gate-control assignments; not imported.
 - Repo `EndogenousWealthDistribution.wealthOf` / wealth conservation:
-  **drop** — share-times-value ownership wealth, not institutional
+  **drop**, share-times-value ownership wealth, not institutional
   resource profiles (1865); not identified.
 - Repo `TiedBottleneckRentAllocation` (1160, `tied_rent_total_pinned`,
-  `tied_split_not_pinned`): **bridge only** — rent to owners of tied
+  `tied_split_not_pinned`): **bridge only**, rent to owners of tied
   productive capacity over supplied shadow prices; 1867 rent accrues to
   a non-owning gate controller under route scarcity. Not imported.
-- Phase B classification (1823–1826): **bridge by subject** — classifying
+- Phase B classification (1823–1826): **bridge by subject**, classifying
   claims under rule versions ≠ accumulating an actor's information stock
   (1868). Not identified.
 - Superseded index drafts `batch1861-1868/WealthInfrastructure1865`,

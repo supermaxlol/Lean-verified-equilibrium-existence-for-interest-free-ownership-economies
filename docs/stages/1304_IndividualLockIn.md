@@ -13,7 +13,7 @@ costs). Integrated in v2.31, compiled in the library; CI compiles the integrated
   every agent stays, even when the alternative is better in
   aggregate (Pareto case included). No individual move reaches it.
 - `frozen_split_remains_chosen`: composed with Stage 1131
-  `distribution_free` — both divisions of `Ks A α β` stationary,
+  `distribution_free`, both divisions of `Ks A α β` stationary,
   same aggregate, and every household stays at the incumbent
   division when gains (valued at holdings) are below exit costs.
 
@@ -45,7 +45,7 @@ costs). Integrated in v2.31, compiled in the library; CI compiles the integrated
 ## Correction to design sketch
 
 The equal split is not Pareto-better than the unequal split of the
-same total — household 0 loses gross. Proved instead: aggregate
+same total, household 0 loses gross. Proved instead: aggregate
 product comparison `75 * 25 < 50 * 50` (log-welfare in product
 form), gaining household locked in. Genuine Pareto-better
 alternatives are covered by `aggregate_better_unreachable`. The

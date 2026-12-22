@@ -1,4 +1,4 @@
-# Stage 1278 — StochasticFiniteCRRA
+# Stage 1278: StochasticFiniteCRRA
 
 **Label: PARTIAL.** Finite states, finite types, general CRRA curvature,
 existence of clearing state prices from choices, on a truncated domain
@@ -10,7 +10,7 @@ Per-type demand is the argmax over `MaximumTheorem.budget M (ω i) q`, so
 every selection satisfies `val q (c i) ≤ val q (ω i)`. Aggregate excess
 demand `x = ∑ i, c i − ∑ i, ω i` therefore satisfies
 `∑ s, q s * x s = ∑ i, (val q (c i) − val q (ω i)) ≤ 0` at simplex
-prices — exactly the form the Gale–Nikaido–Debreu argument consumes, no
+prices, exactly the form the Gale–Nikaido–Debreu argument consumes, no
 `(1, p, p, −1)` mismatch. Route: correspondence + Kakutani via the
 auctioneer correspondence `priceAdjust x ×ˢ aggregateExcessDemand q` on
 `priceSimplex ×ˢ excessBox`, using `FixedPointToolkit.kakutani_interface`

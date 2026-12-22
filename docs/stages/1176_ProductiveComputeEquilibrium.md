@@ -18,7 +18,7 @@ full goods-capital depreciation, common patience, fixed labour
 (`L = 1`), slack operator capacity, and a supplied allocation of
 saving between the two capital stocks. Coupled transition convergence
 is not claimed (Stage 1175 `legs_converge` covers the inherited legs
-separately). The roadmap stages not absorbed by 1171–1175 —
+separately). The roadmap stages not absorbed by 1171–1175,
 input–output network, endogenous compute productivity, value-added
 distribution: are recorded here as post-1176 extensions requiring a
 renumbering decision, not silently dropped.

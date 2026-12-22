@@ -1,4 +1,4 @@
-# Stage 1253: GovernanceFeedbackAndAmendment — constitution, access and issuance evolve inside the horizon
+# Stage 1253: GovernanceFeedbackAndAmendment: constitution, access and issuance evolve inside the horizon
 
 **Status: PARTIAL.** Amendment as equilibrium selection over a
 supplied finite menu with a supplied agenda and supplied payoff
@@ -13,8 +13,8 @@ disconnected from the share step. This stage wires the successor:
 
 - `GovernanceMenu`: finite constitutions and access regimes, agenda
   proposal rules (supplied agenda power, named), and the payoff
-  channels — distribution per unit share, audit-cost incidence,
-  access value — as supplied functions of the constitution.
+  channels, distribution per unit share, audit-cost incidence,
+  access value, as supplied functions of the constitution.
   `amendmentPayoff` is built from those landed channels only; no new
   preference primitive is introduced silently.
 - `ruleSuccessor`: the agenda proposal is adopted exactly when it is
@@ -22,7 +22,7 @@ disconnected from the share step. This stage wires the successor:
   prefers it; otherwise the status quo stands (tie rule named).
   Access successor by the same selection at the regime quota.
 - `menu_successor_valid`: successor in menu; Stage 1238 `GovRanges`
-  at the successor from ranges on the menu — the successor-ranges
+  at the successor from ranges on the menu, the successor-ranges
   hypothesis is discharged by menu restriction.
 - `capped_decisive_amendment`: cap condition ⇒ no singleton amends;
   cap ≥ 1 recovers uncapped `Amends` on the simplex; Stage 1231
@@ -36,7 +36,7 @@ disconnected from the share step. This stage wires the successor:
   vote and clearing, closing `γi = 0` and the `lo` disconnect.
 - `access_gates_activity`: rationing incidence at the subscriber
   gate (1207); authorised-set quorum monotonicity; exclusion
-  without expropriation — share positive always, vote weight → 0
+  without expropriation, share positive always, vote weight → 0
   (1233); access decisions are decisiveness at regime quota.
 - `audit_attest_feedback`: `gateParams` makes Stage 1241
   `ruleAgreement` definitional; amending audit below deterrence
@@ -45,7 +45,7 @@ disconnected from the share step. This stage wires the successor:
   powers block the single actor at any successor (1236).
 - `median_policy_equilibrium`: undefeated median for 1-D policy
   (1230 regression); required distribution implemented iff median
-  policy in the feasible interval — condition named for Stage 1249.
+  policy in the feasible interval, condition named for Stage 1249.
 - `median_blocks_clearing` (NEGATIVE): peaks `0, 0, 1`, decisive
   `{0,1}` strictly prefers status quo to every payout in
   `[3/4, 1]`. Governance equilibrium and clearing conflict;
@@ -69,7 +69,7 @@ gate-amendment consequences.
 
 Strategic proposal formation; identity uniqueness; join to dated
 budget/book dynamics (1252) and distribution/retention policy
-(1251) — interfaces named, not proved here, since those drafts land
+(1251), interfaces named, not proved here, since those drafts land
 in parallel; multi-dimensional menu selection uniqueness (1229/1245
 non-uniqueness retained); that governance equilibrium implies
 clearing (`median_blocks_clearing`).

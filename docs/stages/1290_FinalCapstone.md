@@ -1,4 +1,4 @@
-# Stage 1290 — FinalCapstone
+# Stage 1290: FinalCapstone
 
 Label: **PARTIAL** (assembly; headline hypothesis inhabited
 at two holders and two states, witness panel for the
@@ -21,13 +21,13 @@ never conjoined about one path.
 
 ## Declarations (7 + joint witness)
 
-- `FinalAssumptions` — supplied packages, each field own
+- `FinalAssumptions`, supplied packages, each field own
   line/type. Milestone 2, 5 and 6 packages are separate
   instantiations; the one stated join is the governed leg
   running at the Milestone 5 parameters and domain bounds.
   No consistency field; no share-consistency field (shares
   realised by definition, Stage 1270).
-- `final_capstone` — headline conjunction, one leg-block
+- `final_capstone`, headline conjunction, one leg-block
   per milestone: M2 successor/floor at `γ` (1263); M4
   governed existence, subgame-perfect at realised shares,
   value-sum identity (1270); M5 infinite path at unit-cost
@@ -38,22 +38,22 @@ never conjoined about one path.
   exists (1287), amendment cycle stationary and never
   settling (1288), entrenchment absorption/non-paralysis
   (1289).
-- `acceptance_tests_final` — witness panel in landed form
+- `acceptance_tests_final`, witness panel in landed form
   (1263, 1270, 1276, 1284, 1285, 1287, 1289), cited not
   re-derived.
-- `boundaries_final` — NEGATIVE bundle of components:
+- `boundaries_final`. NEGATIVE bundle of components:
   pure fixed point may not exist (1285); governed clearing
   can fail (1270/1253); equilibrium not unique and
   invariant law not equilibrium (1287); no floor, every
   fixed quota fails; no self-entrenchment (1289); no value
   at discount one (1287).
-- `worked_example_final` — evaluated numbers: successor
+- `worked_example_final`, evaluated numbers: successor
   `![3/8, 5/8]`, floor `12/55`, aggregate patience `3/4`
   gap `1/12`, cycle value `18/7`.
-- `final_regressions` — 1285 constant-rule/equal-patience
+- `final_regressions`. 1285 constant-rule/equal-patience
   forms; 1288 finite cycle not channel-realisable; 1289
   quota-one paralysis, appeal theatre, cap veto player.
-- `final_assumptions_witness` / `final_capstone_witness` —
+- `final_assumptions_witness` / `final_capstone_witness`,
   joint witness at `I = Fin 2`, `S = Fin 2`: duplicated
   stationary economy (shares `![1/2, 1/2]`, unit stocks,
   labour `1/4`), duplicated two-state stochastic agent
@@ -63,7 +63,7 @@ never conjoined about one path.
   Markov discount `1/2`, entrenchment floor `1/4`, quota
   `3/4`. Headline applied; successor `![3/8, 5/8]`, price
   `1`, governance move evaluated.
-- `no_complete_economy_claim` — NEGATIVE honesty bundle:
+- `no_complete_economy_claim`. NEGATIVE honesty bundle:
   cycle never settles, no canonical clearing price
   (1283), floor welfare sign ambiguous (1286), pure fixed
   point may not exist (1285).
@@ -97,7 +97,7 @@ quota `1/2`; entrenchment equal shares, floor `1/4`, quota
 applies the headline and evaluates successor
 `![3/8, 5/8]`, price `1`, governance move. One correction
 against the duplication specification: aggregate saving
-share `s = 1/2`, not `0` — validity requires `0 < s`; no
+share `s = 1/2`, not `0`, validity requires `0 < s`; no
 other field reads `s`.
 
 The panel remains for boundary regimes, incompatible by
@@ -136,7 +136,7 @@ joins; no single economy at panel numbers is claimed.
 - Conjunction projection indices into cited bundles
   (`hstoch.2.1.2.1`, `.2.2.1`, `.2.2.2.1`; witness
   projections in `worked_example_final` and
-  `no_complete_economy_claim`) — checked against landed
+  `no_complete_economy_claim`), checked against landed
   statements, still the main fix-forward spot.
 - Restated witness/boundary statements must match landed
   types up to defeq; qualified names supplied throughout
@@ -167,7 +167,7 @@ Status remains PARTIAL. No complete economy claim. Retained opens stand.
 ## Backfill audit (witness / NEGATIVE pair)
 
 Check-first: the witness side was already present in strict
-form — `final_capstone_witness` applies `final_capstone` by
+form, `final_capstone_witness` applies `final_capstone` by
 name at the joint two-holder, two-state witness. The existing
 NEGATIVEs (`boundaries_final`, `no_complete_economy_claim`)
 are bundles of component boundaries, not a same-model

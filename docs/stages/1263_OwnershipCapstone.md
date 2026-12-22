@@ -1,4 +1,4 @@
-# Stage 1263 — OwnershipCapstone
+# Stage 1263: OwnershipCapstone
 
 Milestone 2 capstone: who owns what in the joined restricted
 model, one assembly theorem citing Stages 1257–1262 with every
@@ -16,13 +16,13 @@ open (Milestone 7, Stages 1285–1286).
 
 ## Declarations (6)
 
-- `OwnershipAssumptions` — supplied primitive set, fields each
+- `OwnershipAssumptions`, supplied primitive set, fields each
   own line/type: parameters, constitution, validity,
   identification `par.κ = weightsOf par`, positive patience,
   low rule in `[0, 1]`, at least two holders, initial shares
   on the simplex. Identity assignment is the supplied index
   type; population fixed.
-- `ownership_capstone` — headline, 13 quantified legs:
+- `ownership_capstone`, headline, 13 quantified legs:
   successor simplex + grant floor (1257); equal-patience
   frozen iff (1258); grant uniform convergence (1258);
   unique-maximum concentration (1259); grant interior
@@ -32,13 +32,13 @@ open (Milestone 7, Stages 1285–1286).
   per-capita grant (1261); floor top/Herfindahl bounds
   (1262); Herfindahl tends to one (1262); pathwise cap
   decisiveness bounds (1262).
-- `acceptance_tests_m2` — one evaluated witness leg per stage
+- `acceptance_tests_m2`, one evaluated witness leg per stage
   1257–1262.
-- `boundaries_m2` — NEGATIVE bundle, 8 legs, each cited to its
+- `boundaries_m2`. NEGATIVE bundle, 8 legs, each cited to its
   stage NEGATIVE (see below).
-- `witnessAssumptions` + `worked_example_ownership` —
+- `witnessAssumptions` + `worked_example_ownership`,
   non-vacuity witness (see below).
-- `capstone_regressions` — 1131 distribution-freedom form,
+- `capstone_regressions`. 1131 distribution-freedom form,
   1181 concentration form, interior stationary limit, 1231
   cap exhibit, 1262 static bounds.
 
@@ -76,7 +76,7 @@ open (Milestone 6); floor design costs open (Milestone 7).
 
 ## Non-vacuity witness
 
-`witnessAssumptions`: Stage 1257 witness economy — `Fin 2`,
+`witnessAssumptions`: Stage 1257 witness economy, `Fin 2`,
 patience `(1/2, 5/6)`, constitution low rule `1/2`, equal
 initial shares `![1/2, 1/2]`. Every `OwnershipAssumptions`
 field proved at construction (validity and identification
@@ -86,7 +86,7 @@ at issuance `1/4`; patient share tends to one at full pro
 rata; grant stationary point with floor `1/20`; grant-exit
 floor `1/10` at `γi = 1/4`, `lam = 0`. Equal-patience leg at
 its own instance from Stage 1258's witness (frozen path
-`![3/4, 1/4]`), as the design prescribes — not the same
+`![3/4, 1/4]`), as the design prescribes, not the same
 economy.
 
 ## Built on

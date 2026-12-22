@@ -4,7 +4,7 @@ Base imported: RecursivePoliticalEconomyCapstone1880 (compiled),
 hence 1837-1844 appeals, 1845-1852 authority/government,
 1853-1880 feedback/viability/wealth/influence/government.
 Prior power capstone 1984 unavailable (rebuild1977-1984 oleans:
-1977-1980 only; 1961-1976 likewise incomplete) — interface +
+1977-1980 only; 1961-1976 likewise incomplete), interface +
 rewire in 1992, no import of uncompiled modules.
 
 - 1985 bridges 1817 RecognizedClaim/Facility/FinancingAuthorized/
@@ -23,7 +23,7 @@ rewire in 1992, no import of uncompiled modules.
 - 1990 bridges 1846 NominallySeparatedMatrix as
   FormallySeparated and 1839 IndependentOf; new content is
   DependenceChannels (funder/appointer/info provider) and
-  SubstantivelyIndependent — channels beyond the 1839/1846
+  SubstantivelyIndependent, channels beyond the 1839/1846
   controller, each alone breaking independence. Plan eight
   functions vs 1845 nine powers: recording bridged in witness.
 - 1991 bridges 1990 channels, 1849 amendment assent pair, 1844

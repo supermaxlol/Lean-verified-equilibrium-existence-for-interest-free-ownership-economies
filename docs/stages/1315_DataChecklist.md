@@ -1,4 +1,4 @@
-# Stage 1315 — Data checklist
+# Stage 1315: Data checklist
 
 Label: **DOC** (documentation, not Lean). No formal module, no
 theorem, no declaration; this stage consumes its number as a stage
@@ -27,7 +27,7 @@ low audits and R1 debt with binding collateral generate the same
 vector), so every test below needs at least one separator series
 alongside the headline series.
 
-### P1 — Collateral (Stage 1310, region Stage 1314)
+### P1: Collateral (Stage 1310, region Stage 1314)
 
 Investment of zero-land and low-land operators decreases in the
 pledgeability requirement: strictly on the binding region
@@ -41,7 +41,7 @@ Series that would test it:
 
 - Firm/operator-level investment (capital expenditure) and
   output or sales, with land owned recorded separately from
-  other fixed assets — listed-firm financial statements are the
+  other fixed assets, listed-firm financial statements are the
   candidate source for the listed segment; unlisted operators
   need a survey or administrative source. Coverage of either:
   to-confirm.
@@ -55,7 +55,7 @@ Series that would test it:
   untestable, since the sign is stated for that group.
   To-confirm.
 
-### P2 — Concentration (Stage 1311, region Stage 1314)
+### P2: Concentration (Stage 1311, region Stage 1314)
 
 Top ownership share rises with the lender–borrower return gap:
 strictly for interior initial shares, flat at share boundaries,
@@ -83,7 +83,7 @@ Series that would test it:
   as the cause; the test is the co-movement with the return
   gap, plus a separator (interest payments exist only in R1).
 
-### P3 — Revaluation (Stage 1312, region Stage 1314)
+### P3: Revaluation (Stage 1312, region Stage 1314)
 
 Land revaluation raises borrowing capacity and investment in R1
 only where pledgeability binds; where it does not bind the
@@ -144,15 +144,15 @@ response).
 
 Missing, in order of blocking severity:
 
-1. Binding-status data (loan against collateral limit) — blocks
+1. Binding-status data (loan against collateral limit), blocks
    P1's kink and P3's split, the two sharpest tests.
-2. Zero/low-land operator investment — blocks P1 as stated;
+2. Zero/low-land operator investment, blocks P1 as stated;
    listed-firm data alone may contain no zero-land group.
-3. Holder-level shareholding history — blocks P2's Herfindahl
+3. Holder-level shareholding history, blocks P2's Herfindahl
    leg; largest-holder share alone tests only half of it.
-4. Dated land revaluation events with pre/post borrowing —
+4. Dated land revaluation events with pre/post borrowing,
    blocks P3.
-5. Audit/verification expenditure — the separator with no
+5. Audit/verification expenditure, the separator with no
    standard accounts line; without it or another separator,
    regime identification fails by Stage 1313 regardless of
    sample size (more of the same observables does not help).
@@ -178,7 +178,7 @@ untested.
   contractual default events counted separately from the
   failure/default mass both regimes admit.
 - All observables are ratios: scale-invariant by Stage 1309, so
-  currency units and economy size cancel — but numerator and
+  currency units and economy size cancel, but numerator and
   denominator must share currency, period, and population, or
   the ratio measures the mismatch, not the model quantity.
 

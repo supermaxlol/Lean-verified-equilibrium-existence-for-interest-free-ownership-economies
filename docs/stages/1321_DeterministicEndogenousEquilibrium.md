@@ -1,4 +1,4 @@
-# Stage 1321 — DeterministicEndogenousEquilibrium
+# Stage 1321: DeterministicEndogenousEquilibrium
 
 File: [`formal/DeterministicEndogenousEquilibrium.lean`](../../formal/DeterministicEndogenousEquilibrium.lean) (16 audited declarations, matching 16 `#print axioms` lines; imports `EndogenousFiniteHorizonExistence`, `EndogenousReproducingEconomy`, `FinalCapstone`). Label: **PARTIAL**, aligned with the formal header; not upgraded. The witness/NEGATIVE pair was already present, so no formal change was made in this backfill round; not compiled in this round and no CI verdict in evidence.
 
@@ -26,7 +26,7 @@ the labour leg. The draft cites both in their correct roles.
 - `DeterministicEquilibrium`: wrapper over Stage 1256's
   `EndogenousEquilibrium`. No allocation field, no context field,
   no supplied terminal predicate.
-- `same_tuple_legs` (headline): at one date of one tuple, jointly —
+- `same_tuple_legs` (headline): at one date of one tuple, jointly,
   household demand BR, portfolio BR, Stage 1174 `JointClearing`
   (firm leg: `C = computeQty`, firm-optimal demand), Stage 1155
   `ClearsAt`, Stage 1173 `Funding`, settlement = investment with
@@ -98,7 +98,7 @@ signatures were guessed. Named interfaces instead:
 | Non-vacuity witness | explicit, 1256 economy | `deterministic_witness` |
 | NEGATIVE boundaries | bundled + cited | `boundaries_negative`, regressions |
 | Uniqueness (path/splits/dispatch) | not claimed | 1245 multiplicity retained |
-| Welfare optimality | not claimed | — |
+| Welfare optimality | not claimed |, |
 
 ## Not claimed
 

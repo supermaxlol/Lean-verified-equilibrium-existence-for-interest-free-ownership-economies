@@ -35,7 +35,7 @@ book-value overstatement.
 - `cheaper_vintage_worth_more`: unit value antitone in running cost; scarcity
   gap between vintages is the cost gap capitalised, `(u w - u v) / (δ + ρ)`.
 - `wave_loss_decomposition`, `wave_loss_pos`: wave loss is the sum of
-  per-vintage losses and collapses to `totalStock * (p - p') / (δ + ρ)` —
+  per-vintage losses and collapses to `totalStock * (p - p') / (δ + ρ)`,
   `V` has the same price slope for every vintage, so composition decides
   which units scrap, not the loss on units that keep running.
 - `scrapped_vintage_exits`: post-wave price below running cost ⇒ floored unit
@@ -54,10 +54,10 @@ book-value overstatement.
   states the bounds on `Kreg t` directly.
 - `valFloor_ge_val`: floored value is raw value plus scrapped vintages'
   negative running values written back.
-- `witness1165_value_bounds` — concrete witness (two vintages, running
+- `witness1165_value_bounds`, concrete witness (two vintages, running
   costs `1` and `2`, stock `2` each, `δ = ρ = 1/4`, price `3`)
   applying `value_bounds` by name.
-- `negative1165_dropping_hK` (NEGATIVE) — dropping named hypothesis
+- `negative1165_dropping_hK` (NEGATIVE), dropping named hypothesis
   `hK` (`∀ v, 0 ≤ KcV v t`): vintage stocks `-10` and `1`, total
   stock `-9`, value `-38`, lower bound fails.
 
@@ -66,5 +66,5 @@ book-value overstatement.
 PARTIAL: composition, costs and wave prices supplied, not derived from entry
 or dispatch; no priced obsolescence risk before arrival; replacement choice
 after a wave is Stages 1150/1161. `HeterogeneousComputeOperators` is imported
-for the unit-cost reading of `u v` but no 1153 name is cited in proofs —
+for the unit-cost reading of `u v` but no 1153 name is cited in proofs,
 drop in the integrated library if lint flags the unused import.

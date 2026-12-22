@@ -48,7 +48,7 @@ the explicit forms make direct proofs shorter).
   spend share `share σ θ p`; share price-response sign by `σ`
   against 1 (Stage 1178 `compute_share_price_response`); at
   `σ = 1`, share is `θ` and the explicit demand lies in the log
-  best-response set (Stage 1178 `log_recovers`). Membership only —
+  best-response set (Stage 1178 `log_recovers`). Membership only,
   no singleton claim.
 - `portfolioBR_interval`: best response is `{F}`, `{0}` or
   `Set.Icc 0 F` according as `Rc ⋚ Rg` (Stage 1182

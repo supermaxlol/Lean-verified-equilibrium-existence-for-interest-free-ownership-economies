@@ -1,7 +1,7 @@
-# Stage 1330 — EndogenousStationaryConvergence
+# Stage 1330: EndogenousStationaryConvergence
 
 **Label: PARTIAL.** Milestone 3 (infinite horizon), target 1330.
-Not compiled in this backfill pass; no compile verdict is claimed here — CI on the integrated library is the verdict. Manifest,
+Not compiled in this backfill pass; no compile verdict is claimed here. CI on the integrated library is the verdict. Manifest,
 lakefile and axiom-log entries follow CI confirmation.
 
 ## Gap addressed
@@ -30,43 +30,43 @@ with `|c| ≤ q`, componentwise.
 
 ## Declarations (11)
 
-- `reducedMap_affine` — exact affine form of the reduced map.
-- `affine_map_clauses` — Stage 1274 `map_mono`/`map_up`/`map_down`/
+- `reducedMap_affine`, exact affine form of the reduced map.
+- `affine_map_clauses`. Stage 1274 `map_mono`/`map_up`/`map_down`/
   `map_cont`/`map_contract` derived on the slope region.
-- `gap_of_step` — affine gap step with `|c| ≤ q` yields the gap
+- `gap_of_step`, affine gap step with `|c| ≤ q` yields the gap
   contraction clause.
-- `DerivedBasin` — primitive package only: path, selections,
+- `DerivedBasin`, primitive package only: path, selections,
   allocation rule and slope, rate, component coefficients, domain,
   regime, derived steps, reduced following, `alloc_at_star`,
   affine allocation, slope region, positivity, affine component
   steps with coefficient bounds, eventual constancy. No regularity
   or gap-contraction field. Each field own line and type.
-- `toBasin` — conversion to Stage 1274 `Basin`; every regularity
+- `toBasin`, conversion to Stage 1274 `Basin`; every regularity
   and gap clause derived in the conversion (allocation fixing from
   `stationary_balances`, contraction upgraded slope → `q`).
-- `endogenous_stationary_converges` (headline) — componentwise
+- `endogenous_stationary_converges` (headline), componentwise
   convergence of the Stage 1273 projection and derived labour to
   `(st.sStar, st.sel)`, geometric goods rate `q`, allocation along
   the path → `st.sel.alloc = par.δ * st.sStar.K`, stationary stock
   a reduced-map fixed point, uniqueness of any positive convergent
   reduced-path limit (`L = st.sStar.K`).
-- `limit_is_stationary_tuple` — under Stage 1273 identification
+- `limit_is_stationary_tuple`, under Stage 1273 identification
   restriction (unit derived labour, compute-bill and capital-output
   equations): goods limit is Stage 1184/1186 `Kstar`, stationary
   compute quantity is `Cstar`, Euler equation holds there.
-- `limit_is_reproducing_economy_stock` — same limit stated as
+- `limit_is_reproducing_economy_stock`, same limit stated as
   `econ.eq.K` for a Stage 1186 `ReproducingEconomy` whose stock is
   the closed form (the tuple `endogenous_reproduction` constructs;
   its conclusion is the named hypothesis `heconK`, plus `uc`
   identified with unit cost).
-- `clearing_not_convergence_retained` (NEGATIVE) — Stage 1185
+- `clearing_not_convergence_retained` (NEGATIVE). Stage 1185
   two-cycle at `γ = 2 - δc` via Stage 1274, verbatim: dated
   clearing, no convergence.
-- `basin_slope_sharp` (NEGATIVE) — slope region sharp at both ends:
+- `basin_slope_sharp` (NEGATIVE), slope region sharp at both ends:
   slope `1` gives identity map and a non-convergent constant path;
   slope `-1` gives an exact two-cycle around `K*`, no convergence
   from `K0 ≠ K*`.
-- `derived_basin_witness` (non-vacuity) — Stage 1273 stationary
+- `derived_basin_witness` (non-vacuity). Stage 1273 stationary
   instance, constant path, `alloc = par.δ`, `m = 0`,
   `q = 1 - par.δ`, zero coefficients; headline convergence and
   allocation limit concluded; reduced iterates at `K = 1` and
@@ -86,7 +86,7 @@ identification under the restriction.
 ## Not claimed
 
 Affine allocation or affine component steps derived from household
-or firm choices at general parameters — deriving the allocation
+or firm choices at general parameters, deriving the allocation
 rule from the derived selection is the remaining gap, hence
 PARTIAL. Basin = whole domain; compute-quantity/output path
 limits; governance convergence beyond eventual constancy; closed-form

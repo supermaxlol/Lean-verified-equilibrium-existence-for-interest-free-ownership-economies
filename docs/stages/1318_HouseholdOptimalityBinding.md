@@ -1,4 +1,4 @@
-# Stage 1318: HouseholdOptimalityBinding — household optimality bound to the equilibrium path
+# Stage 1318: HouseholdOptimalityBinding: household optimality bound to the equilibrium path
 
 **Status: PARTIAL.** Milestone 1 of the closure programme,
 second stage. Not compiled in this backfill round; any CI
@@ -17,13 +17,13 @@ derived, Stage 1183 KKT conditions, Stage 1255 derived context
 and regime at one date, Stage 1256 the equilibrium path whose
 dates carry that regime, Stage 1257 share successor at derived
 weights. No landed stage stated these as one household plan
-read off the path tuple — same state, selection, labour,
+read off the path tuple, same state, selection, labour,
 compute quantity, distribution, returns and funds at every leg.
 
 ## What is proved
 
 - `Binding par s sel`: the per-date package, each field own
-  line/type — Stage 1248 `Intra` labour optimality at the
+  line/type. Stage 1248 `Intra` labour optimality at the
   joined wage on dividend income; chosen hours and stored
   hours each aggregating to `sel.L`; consumption bundle the
   unique Stage 1240 interior best response at unit cost and
@@ -64,7 +64,7 @@ compute quantity, distribution, returns and funds at every leg.
   capital, ownership and chosen hours, and carries the same
   binding package.
 - `binding_witness` (non-vacuity): Stage 1256 stationary
-  witness — labour `1 / 4`, compute quantity `1`, output `4`,
+  witness, labour `1 / 4`, compute quantity `1`, output `4`,
   unit goods/compute stocks, positive expenditure, package
   satisfied, hypotheses discharged by `equilibrium_witness`.
 
@@ -78,7 +78,7 @@ compute quantity, distribution, returns and funds at every leg.
   not recovered from the successor.
 - `equal_patience_saveStep` (via `saveStep_const_weights`):
   at equal patience the saving step is the identity on simplex
-  shares — pinned only up to the initial split.
+  shares, pinned only up to the initial split.
 - `portfolio_unpinned_on_path`: at equalised derived returns
   and positive funds, distinct splits of the tuple's funds are
   both portfolio-optimal (Stage 1240); the allocation is
@@ -98,7 +98,7 @@ named hypotheses, the canonical-state transport, and the four
 NEGATIVE statements at the tuple's quantities.
 
 Supplied (not derived here): the Stage 1255 regime at each
-date — labour consistency, spending equation, allocation
+date, labour consistency, spending equation, allocation
 optimality, supply fill and the rest are regime hypotheses,
 discharged along a path only through the Stage 1256 good-set
 closure, whose whole-domain form remains open; the
@@ -172,7 +172,7 @@ Headline applied by name:
 `binding_and_field_projections_at_supplied_equilibrium`, in
 `equilibrium_household_binding_witness` at date `0`, horizon
 `1`, of the concrete equilibrium (labour `1 / 4`). NEGATIVE:
-`kappa_not_identified_on_path` — dropping the named
+`kappa_not_identified_on_path`, dropping the named
 identification `par.κ = weightsOf par`, the successor does not
 pin the saving weights beyond positive scale. Count: 12
 declarations, each with a qualified `#print axioms`.

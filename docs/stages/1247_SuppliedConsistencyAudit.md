@@ -1,4 +1,4 @@
-# Stage 1247: SuppliedConsistencyAudit — vacuity and degeneracy on record
+# Stage 1247: SuppliedConsistencyAudit: vacuity and degeneracy on record
 
 **Status: PARTIAL.** Audit stage opening Wave 11 (eliminating
 Stage 1244's supplied `DateConsistency`): the two defects in
@@ -21,9 +21,9 @@ axiom-log entries follow CI confirmation.
    labour to zero against `labour_pos`. The principal theorem's
    hypothesis package is contradictory; as landed it proves
    nothing about any economy. The per-date lemma is not
-   impugned. Repair is domain restriction — consistency on an
+   impugned. Repair is domain restriction, consistency on an
    invariant subset closed under the successor construction,
-   context defined from parameters, state and selections —
+   context defined from parameters, state and selections,
    Stages 1254–1255, not a cleverer supplied context.
 2. **The boundary signs force a degenerate price box.** Firm
    compute spending `p * Cstar p` is strictly decreasing in
@@ -60,7 +60,7 @@ axiom-log entries follow CI confirmation.
   `supplyBR_characterisation`; sufficiency by proportional
   fill in the tied group at a common fill rate
   `r = (t - lo) / T` (zero when the tied capacity `T` is zero)
-  — new lemma, consumed by Stage 1250. Corollaries below all
+  : new lemma, consumed by Stage 1250. Corollaries below all
   costs `{0}` and above all costs `{∑ cap}` recover Stage 1242
   `boundary_price_not_clearing` legs as special cases, cited
   in the header rather than restated.
@@ -68,7 +68,7 @@ axiom-log entries follow CI confirmation.
   price `p` iff firm demand lies in the interval; identical
   technology at the slack price iff firm demand does not
   exceed total capacity. Capacity adequacy is thereby isolated
-  as the domain condition it is — false at `Kc = 0`, preserved
+  as the domain condition it is, false at `Kc = 0`, preserved
   (Stage 1254) or not at all.
 - `crossing_price_unique`: unique positive crossing price for
   positive household compute spending, by divergence at low

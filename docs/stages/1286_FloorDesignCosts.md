@@ -1,4 +1,4 @@
-# Stage 1286 — FloorDesignCosts
+# Stage 1286: FloorDesignCosts
 
 **Label: PARTIAL** (NEGATIVE-led).
 
@@ -39,7 +39,7 @@
   itself is zero-sum, output cost runs only through the saving
   channel.
 - `welfare_sign_not_unambiguous` (NEGATIVE): witness split
-  `![1/4, 3/4]` vs vertex `![0, 1]`, pool 1 — utilitarian log
+  `![1/4, 3/4]` vs vertex `![0, 1]`, pool 1, utilitarian log
   welfare strictly higher at the interior split for all `y > 0`
   (product `(y+1/4)(y+3/4) > y(y+1)`), patience-weighted welfare
   higher at `y = 1/10`, lower at `y = 1` (explicit log-power
@@ -110,7 +110,7 @@ Status remains PARTIAL. Welfare sign remains criterion dependent.
 
 ## Backfill NEGATIVE
 
-Check-first: the witness was already present —
+Check-first: the witness was already present,
 `floor_cost_witness` applies `floor_lowers_aggPatience` and
 `output_cost_conditional` by name at the Fin 2 numbers. The
 landed NEGATIVE `welfare_sign_not_unambiguous` is a

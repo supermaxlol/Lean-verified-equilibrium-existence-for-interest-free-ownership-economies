@@ -1,4 +1,4 @@
-# Overlap audit — Wave I power rebuild 1961–1968
+# Overlap audit: Wave I power rebuild 1961–1968
 
 Governing plan read full verbatim:
 `FULL_PLAN_1961_2040_RECOVERED.md` (987 lines; Wave I table,
@@ -20,13 +20,13 @@ read. Items confirmed item-by-item in `README.md`.
   functions), `Controls`, `canonicalMatrix`, `ruleAuthority`,
   `witness_1845`, `canonical_matrix_coverage`. Formal authority
   (1964 `hasFormalAuthority`) is defined as matrix `Controls`
-  — a bridge, not a second authority type.
+  : a bridge, not a second authority type.
 - Within wave: each stage composes the previous headline by
   name (1968 `witness_1968` joins all seven earlier headlines).
 
 ## Not imported, and why (not counted as composition)
 
-- `EvidenceRecord` (1814), `Credential` (1884/1897 — two
+- `EvidenceRecord` (1814), `Credential` (1884/1897, two
   definitions exist in drafts; neither chosen), `DecisionReceipt`
   (1910): no Wave I leg uses them; importing unused would
   overstate composition (ROIE field 11). Epistemic/verification
@@ -53,7 +53,7 @@ read. Items confirmed item-by-item in `README.md`.
   object-of-power ontology; payloads reuse canonical types.
 - 1962 `Agent`/`AgentKind`: 1845 assigns powers to institutions
   only; no coalition/organisation agent existed. Ids inherited
-  by embedding — not a second identity system.
+  by embedding, not a second identity system.
 - 1963 `PowerDomain` (16) / `DomainFamily` / `PowerMechanism`
   (12) / `PowerRelation`: Part V names `PowerRelation`; no
   earlier compiled module defines it. Name collision recorded:

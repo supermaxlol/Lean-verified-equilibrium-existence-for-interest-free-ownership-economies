@@ -1,4 +1,4 @@
-# Stage 1158 — Strategic compute competition
+# Stage 1158: Strategic compute competition
 
 **Status: PARTIAL.** Integrated in v2.31; compiled in the library (Stage 1154
 must land first for `CostBasedComputeDispatch`). The module was checked
@@ -32,40 +32,40 @@ limit as finite bounds, binding-cap recovery, degeneracy NEGATIVE.
 
 ## Results (12 audited declarations)
 
-- `stratProfit_update` — deviation profit as concave quadratic in own
+- `stratProfit_update`, deviation profit as concave quadratic in own
   quantity against rival quantity.
-- `markup_equation` — Nash iff first-order conditions: interior margin
+- `markup_equation`. Nash iff first-order conditions: interior margin
   `A - B * Q - c j = B * x j`, priced-out boundary, capacity boundary
   (would expand if it could). Engine for the stage; both directions
   algebraic.
-- `spending_demand_markup` — under `p = M / Q` with positive rival
+- `spending_demand_markup`, under `p = M / Q` with positive rival
   quantity, interior best response has margin `p * (x j / Q)`: price
   times market share.
-- `interior_aggregate` — asymmetric interior Nash total pinned by costs,
+- `interior_aggregate`, asymmetric interior Nash total pinned by costs,
   shares pinned by own cost; contrast Stage 1137 `split_free`.
-- `symmetric_equilibrium` — closed form `(A - c₀) / (B * (n + 1))` is
+- `symmetric_equilibrium`, closed form `(A - c₀) / (B * (n + 1))` is
   Nash (explicit witness) and the unique interior Nash. General
   existence with binding caps/arbitrary costs not claimed.
-- `withholding` — strategic total strictly below competitive quantity
+- `withholding`, strategic total strictly below competitive quantity
   `(A - c₀) / B`, price `(A + n * c₀) / (n + 1)` strictly above cost,
   excess capacity idle at above-cost price. Distinct from Stage 1151
   bottleneck idle and Stage 1155 scarcity.
-- `competitive_limit` — share `≤ ε` bounds margin by `ε * p`; symmetric
+- `competitive_limit`, share `≤ ε` bounds margin by `ε * p`; symmetric
   margin `≤ (A - c₀) / n` finite bound; zero margin recovers Stage 1133
   `long_run_iff`. No filter limit claimed.
-- `binding_caps_competitive` — all at capacity: each would expand, and
+- `binding_caps_competitive`, all at capacity: each would expand, and
   under the stated merit-order hypothesis dispatch is cost-minimal at
   its total (Stage 1154 `merit_order_optimal`). Exact hypothesis stated;
   high-cost operator at capacity is not merit order in general.
-- `symmetric_equilibrium_witness` — `symmetric_equilibrium` applied by
+- `symmetric_equilibrium_witness`, `symmetric_equilibrium` applied by
   name at one operator, `A = 3`, `B = 1`, cost `1`, capacity `10`.
-- `symmetric_equilibrium_NEGATIVE_dropping_hcA` (NEGATIVE) — cost `5`,
+- `symmetric_equilibrium_NEGATIVE_dropping_hcA` (NEGATIVE), cost `5`,
   dropping only the named hypothesis `hcA : c₀ < A`; closed-form
   quantity negative, not Nash.
-- `spending_demand_monopoly_degenerate` (NEGATIVE) — profit `M - c₀ * Q`
+- `spending_demand_monopoly_degenerate` (NEGATIVE), profit `M - c₀ * Q`
   strictly decreasing in `Q`, supremum `M` unattained; strategic
   competition cannot be bolted onto 1133 demand unchanged.
-- `strategic_not_cost_efficient` (NEGATIVE) — cheaper operator below
+- `strategic_not_cost_efficient` (NEGATIVE), cheaper operator below
   capacity while dearer produces: not pairwise merit order, same-total
   dispatch with strictly lower cost exists (Stage 1154 exchange).
 

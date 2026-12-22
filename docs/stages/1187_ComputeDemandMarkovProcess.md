@@ -1,11 +1,11 @@
-# Stage 1187 — Compute demand as a Markov process
+# Stage 1187: Compute demand as a Markov process
 
 Module: `formal/ComputeDemandMarkovProcess.lean`
 Namespace: `ComputeDemandMarkovProcess`
 Status: **PARTIAL**
 
 First stage of Wave 5 (stochastic ownership economy, milestone C).
-Stages 1169/1172 derived compute demand at one date — households
+Stages 1169/1172 derived compute demand at one date, households
 spend share `θ` of expenditure, firms spend share `γ` of output
 value. This stage puts demand under finite-state Markov shocks in
 Stage 1040's probability language: supplied kernel `P` with
@@ -34,7 +34,7 @@ mass, degenerate recovery, two NEGATIVE boundaries.
   or admissibility definition (Stage 1040 language only).
 - `demand_admissible` (pathwise): the demand policy
   `fun t h => spend θ d (h t)` is `Admissible`
-  (Stage 1040 `markov_admissible`) — demand at `t` uses no future
+  (Stage 1040 `markov_admissible`), demand at `t` uses no future
   information.
 - `clearing_statewise` (pathwise): in every state, `qty θ p d s`
   is the derived household optimum at expenditure `e s` and
@@ -75,11 +75,11 @@ mass, degenerate recovery, two NEGATIVE boundaries.
   no a.s. claim.
 - `degenerate_recovers` (regression, wave discipline 5):
   constant expenditure recovers deterministic Stage 1172 demand
-  — mean spending `θ * e₀` under any law, quantity
+  : mean spending `θ * e₀` under any law, quantity
   `computeDemand θ p e₀` in every state.
 - `mean_demand_not_demand` (NEGATIVE): stationary-mean spending
   can clear (`meanSpend μ 1 d = 1 * 2`) while spending clears in
-  no state — two-state example, both states miss in opposite
+  no state, two-state example, both states miss in opposite
   directions. Mean clearing is not clearing.
 - `flip_demand` (NEGATIVE): `p = q = 1` expected spending
   alternates forever, no limit from a non-stationary start
@@ -133,4 +133,4 @@ of any kind; CRRA stochastic demand (household leg is Stage
 1172 log demand; CRRA enters Wave 5 through saving signs);
 any number about a real economy. Infrastructure for stochastic
 dispatch (1191) and the restricted stochastic owner–worker
-economy (1193/1196), not a closed economy — hence PARTIAL.
+economy (1193/1196), not a closed economy, hence PARTIAL.

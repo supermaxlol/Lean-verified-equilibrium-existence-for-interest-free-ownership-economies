@@ -1,10 +1,10 @@
-# Stage 1269 — ConstitutionalSafeguards
+# Stage 1269: ConstitutionalSafeguards
 
 **Label: PARTIAL** (safeguards, menu, agenda, shares, regime values and
 discount supplied; floor preservation, closure exclusion, the unanimity
 condition and the appeal/separation join derived). 20 declarations
 (3 definitions, 1 structure, 9 theorems, 7 witness definitions),
-`#print axioms` on each. Not compiled at drafting — the import chain's
+`#print axioms` on each. Not compiled at drafting, the import chain's
 oleans are not built locally, so CI compiles the integrated library. Imports
 `EndogenousAccess` (1268), `ComputeGovernanceAppeals` (1234),
 `SeparationOfComputePowers` (1236), `ComputeConstitutionalAmendments`
@@ -15,7 +15,7 @@ the `Unbeaten`/`Beats` names in statements; all landed in `formal/`
 ## Design form chosen
 
 - `Safeguards I`: `entryFloor`, `appealThreshold`, `amendFloor`,
-  `powers`, `separated` — each field own line/type, separation carried
+  `powers`, `separated`, each field own line/type, separation carried
   as a field proof.
 - `Safeguarded sg x c r`: floor authorised, floor holders have
   `Standing` at the threshold, `amendFloor ≤ c.amendQuota`. Shares `x`
@@ -23,7 +23,7 @@ the `Unbeaten`/`Beats` names in statements; all landed in `formal/`
 - `safeguardedMenu menu sg`: constitutions filtered to
   `amendFloor ≤ amendQuota`, regimes filtered to
   `entryFloor ⊆ auth`; agenda and channels unchanged. The safeguard
-  works by removing closure from the reachable set — stated plainly in
+  works by removing closure from the reachable set, stated plainly in
   the module, not dressed as emergence. Nonemptiness is a hypothesis
   where used, witnessed.
 
@@ -35,7 +35,7 @@ the `Unbeaten`/`Beats` names in statements; all landed in `formal/`
   safeguarded menu stays in-menu and keeps `entryFloor ⊆ auth` at
   every date (induction on the successor dichotomy).
 - `closure_not_sustainable_under_floor`: a `ClosedRegime` excluding a
-  floor holder is not in the safeguarded menu — 1268's absorbing
+  floor holder is not in the safeguarded menu. 1268's absorbing
   closure is unreachable there.
 - `floor_weight_intact`: floor holders' gated weight is their full
   share in safeguarded regimes; singleton decisiveness transports at
@@ -64,7 +64,7 @@ the `Unbeaten`/`Beats` names in statements; all landed in `formal/`
   transported); bribery cost is the exact leg-cost sum and at least
   each leg at non-negative costs. Neither free nor self-entrenching.
 - `safeguards_regressions`: 1234 `appeal_theatre` and 1267
-  quota-one paralysis transported — threshold/bond exclusion and
+  quota-one paralysis transported, threshold/bond exclusion and
   paralysis are the degenerate ends.
 
 ## Non-vacuity witness
@@ -105,7 +105,7 @@ legitimacy of any floor or agenda; anything about a real economy.
 - Anonymous-constructor flattening in witness bundles; defeq
   projections (`witnessOpen.auth = univ`, `witnessShares i = 1/4`).
 - Component indices into `Separated`, `separated_assignment_consequences_and_gate_legs`
-  and `appeal_error_governance` conjunctions — checked against source.
+  and `appeal_error_governance` conjunctions, checked against source.
 - Unused-import lint if any import resolves only transitively (all six
   used by qualified name).
 

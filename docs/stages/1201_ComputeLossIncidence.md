@@ -1,7 +1,7 @@
 # Stage 1201: ComputeLossIncidence
 
 Wave 6 (risk allocation, incomplete markets, viability). Stages
-1197–1200 built the instruments that allocate compute-economy risk —
+1197–1200 built the instruments that allocate compute-economy risk,
 state-contingent claims, a voluntary pool, reserves, incomplete claim
 markets. This stage does the accounting every instrument must satisfy:
 who bears the loss, bearer class by bearer class (equity owners, fixed

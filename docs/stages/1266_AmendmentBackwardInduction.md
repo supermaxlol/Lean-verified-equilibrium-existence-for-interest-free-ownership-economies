@@ -1,4 +1,4 @@
-# Stage 1266 — AmendmentBackwardInduction
+# Stage 1266: AmendmentBackwardInduction
 
 **Status: PARTIAL.** Menu, agenda, voting rule, share path, discount,
 horizon and payoff channels are supplied; continuation values,
@@ -16,7 +16,7 @@ the method boundary, bundled in the NEGATIVE).
   agenda proposal exactly when it is in-menu and either is the
   status quo or `Beats` it in continuation payoff (Stage 1265
   `Beats`); non-beating proposals, indifference included, keep the
-  status quo. Access component likewise at `AccessBeats` —
+  status quo. Access component likewise at `AccessBeats`,
   preference-based, repairing Stage 1253's preference-blind access
   step.
 - `successor_in_menu`, `pathFrom_succ_shift`, `value_eq_sum`:
@@ -33,7 +33,7 @@ the method boundary, bundled in the NEGATIVE).
   recovers the fixed rule. Stage 1227 `retaken_vote_not_stable`
   transported.
 - NEGATIVE `agenda_dependence`: same menu/rule/payoffs, swap vs
-  identity agenda — different paths, values `2` vs `0`; Stage 1241
+  identity agenda, different paths, values `2` vs `0`; Stage 1241
   `no_fake_convexity` bundled. Backward induction selects given
   agenda power, it does not dissolve it.
 - NEGATIVE `spe_not_unique_off_path`: identity agenda, doubling the
@@ -52,7 +52,7 @@ differing only in `lo`, channels reading `lo`.
 - Game B (distribution `4 * (1 - lo)`, access value `(5/2) * lo`,
   agenda always proposes challenger, shares concentrate to
   `![1, 0]`): challenger beats status quo myopically at date zero
-  (`5/2` vs `2` per holder) but forward-looking play refuses it —
+  (`5/2` vs `2` per holder) but forward-looking play refuses it,
   tomorrow's decisive holder gets `5/2` under the challenger
   against `4` under the status quo and no return is ever proposed.
   Values `6` (holder 0) and `2` (holder 1). This refusal is what
@@ -79,7 +79,7 @@ differing only in `lo`, channels reading `lo`.
   proposes the status quo itself outside the menu (successor equals
   proposal, membership clause false).
 - Share path is a named interface (Stage 1257's share map generates
-  it in Stage 1270); discount may be one — finite horizon needs no
+  it in Stage 1270); discount may be one, finite horizon needs no
   contraction.
 
 ## Built on

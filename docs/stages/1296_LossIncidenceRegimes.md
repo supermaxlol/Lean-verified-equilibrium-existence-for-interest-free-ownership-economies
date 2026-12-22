@@ -24,7 +24,7 @@ claim.
 
 - `r0_pro_rata` (pathwise): shares summing to one split the loss pro
   rata, exhaust it statewise, bear it nonnegatively, and no owner's
-  share exceeds the loss — shortfall zero in every state (Stage 807
+  share exceeds the loss, shortfall zero in every state (Stage 807
   `own_shortfall_zero`). No default state in R0.
 - `r1_borrower_first_lender_beyond` (pathwise): Stage 1201
   `fixed_claim_incidence_concentrated` at face `F`, cushion `E`:
@@ -71,7 +71,7 @@ R1 bad state: borrower `1/2` (whole cushion), lender shortfall `1`;
 bad state is the unique default state; largest bearer `1` (R1)
 against `3/4` (R0). Expected loss under the equal law `3/4`, both
 arms. Note: the design sketch's lender shortfall `1/2` does not
-survive the arithmetic at these numbers — `max (F - R) 0 =
+survive the arithmetic at these numbers, `max (F - R) 0 =
 max (3/2 - 1/2) 0 = 1`; the computed value is used.
 
 ## Supplied vs derived

@@ -1,4 +1,4 @@
-# Stage 1179 — Chosen labour along the transition
+# Stage 1179: Chosen labour along the transition
 
 Module: `formal/TransitionDividendLabour.lean`
 Namespace: `TransitionDividendLabour`
@@ -38,11 +38,11 @@ aggregate labour path, dated clearing labour level.
   `∑ μ (m + wℓ) + δK = output A α K L`; with compute present the factor
   split net of the compute bill is the share `1 - γ` of
   compute-augmented output (Stage 1167 `factor_shares`). Note Stage A1's
-  identity itself has no compute share — its output is the
-  two-factor `output` — so the `γ` split is stated as the separate
+  identity itself has no compute share, its output is the
+  two-factor `output`, so the `γ` split is stated as the separate
   compute-augmented conjunct rather than inserted into A1's identity.
-- `idle_corner_path`: Stage A2's idle condition dated —
-  `ℓ i t = 0 ↔ w t ≤ φ i * m i t` — with aggregate labour strictly
+- `idle_corner_path`: Stage A2's idle condition dated,
+  `ℓ i t = 0 ↔ w t ≤ φ i * m i t`, with aggregate labour strictly
   positive while some type is interior.
 - `compute_raises_wage_path`: deeper compute raises the dated wage at
   given capital and labour (Stage 1174 `compute_raises_wage`).

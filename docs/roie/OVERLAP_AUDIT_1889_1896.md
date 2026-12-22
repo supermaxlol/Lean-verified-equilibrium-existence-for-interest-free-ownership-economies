@@ -1,4 +1,4 @@
-# Overlap audit — Wave II rebuild 1889–1896
+# Overlap audit: Wave II rebuild 1889–1896
 
 Author: Shehzad Ahmed. Date: 2026-12-19. Method: manual proof-term
 reading at build time + compile. Duplicate = bridge/drop: no Phase A/B

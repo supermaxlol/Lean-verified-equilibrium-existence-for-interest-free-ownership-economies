@@ -8,13 +8,13 @@ level, for funding access).
 - `borrowingBoundAt χ land = χ * land`; operator bound
   `borrowingBound terms op i` at the Stage 1292 toggle's collateral
   share. Per-operator bound; aggregate bound is the sum
-  (`aggregate_borrowing_bound`), stated explicitly — the aggregate
+  (`aggregate_borrowing_bound`), stated explicitly, the aggregate
   debt stock does not see the distribution.
 - `zero_land_zero_borrowing`, `zero_land_debt_zero`: zero pledgeable
   land gives a zero bound and zero admissible debt.
-- Headline R1: `zero_land_investment_r1_zero` — zero land, zero own
+- Headline R1: `zero_land_investment_r1_zero`, zero land, zero own
   funds, investment zero in R1 at any amount sought and any `χ`.
-- Headline R0: `zero_land_investment_r0_positive` — same operator
+- Headline R0: `zero_land_investment_r0_positive`, same operator
   invests the full amount sought, positively, when profit-sharing
   subscriptions clear in the Stage 1207 sense (sought in
   `[retained, retained + aggregate saving]`); clearing rate exists by
@@ -31,7 +31,7 @@ level, for funding access).
 
 - `collateral_not_productivity`: identical gross return, own funds
   and amount sought, differing only in land, gives R1 investment
-  zero against the full amount sought — allocation by pledgeable
+  zero against the full amount sought, allocation by pledgeable
   wealth, not return.
 - `r0_access_not_free`: zero aggregate saving and zero retained cash
   clears no positive issue (Stage 1207

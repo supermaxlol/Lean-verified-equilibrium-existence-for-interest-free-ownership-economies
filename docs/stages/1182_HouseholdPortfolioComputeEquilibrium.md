@@ -1,4 +1,4 @@
-# Stage 1182 — Household portfolio allocation between goods capital and compute claims
+# Stage 1182: Household portfolio allocation between goods capital and compute claims
 
 Module: `formal/HouseholdPortfolioComputeEquilibrium.lean`
 Namespace: `HouseholdPortfolioComputeEquilibrium`
@@ -34,7 +34,7 @@ split.
   optimum is replacement-only there.
 - `allocation_derived`: an interior Stage 1173 funded split forces
   return equalisation, exhausts saving plus retained, shares sum to
-  one — and every feasible split is then optimal, so returns alone
+  one, and every feasible split is then optimal, so returns alone
   do not pin the split; funding and replacement requirements do.
 - `payout_shrinks_compute_allocation`: distributions crowd out the
   compute allocation one for one (Stage 1173

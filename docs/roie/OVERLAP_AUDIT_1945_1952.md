@@ -1,4 +1,4 @@
-# Overlap audit — Wave IX rebuild 1945–1952
+# Overlap audit: Wave IX rebuild 1945–1952
 
 Governing plan read full verbatim: `FULL_PLAN_1881_1960_RECOVERED.md`
 (830 lines; Wave IX table, constitutional principle, Theorem B, tests
