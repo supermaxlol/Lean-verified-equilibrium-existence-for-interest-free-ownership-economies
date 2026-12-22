@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 1895,
-  "audited_endpoints": 18666,
+  "module_count": 1896,
+  "audited_endpoints": 18695,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -40506,6 +40506,46 @@
         "CompleteLoopWorkers.shrink_income",
         "CompleteLoopWorkers.worker_witness",
         "CompleteLoopWorkers.patient_worker_saves_NEGATIVE"
+      ],
+      "lint_warnings": 0
+    },
+    "CompleteLoopHouseholds": {
+      "stage": "LOOP",
+      "title": "COMPLETE_LOOP_HOUSEHOLDS",
+      "source": "formal/CompleteLoopHouseholds.lean",
+      "source_sha256": "664a16e25d457f9ac100d855bd5bda7feeaa1e6a558ff6f65e451fdc1482e140",
+      "audit_log": "evidence/axioms/CompleteLoopHouseholds.txt",
+      "audit_log_sha256": "2ad70cf312967680e21d6a5c4cba008a41c667944292b42e4be4fc6f43cc5f83",
+      "audited_declarations": [
+        "CompleteLoopHouseholds.omega_pos",
+        "CompleteLoopHouseholds.den_pos",
+        "CompleteLoopHouseholds.omega_lt_den",
+        "CompleteLoopHouseholds.coef_pos",
+        "CompleteLoopHouseholds.S0_pos",
+        "CompleteLoopHouseholds.T0_pos",
+        "CompleteLoopHouseholds.humanWealth_fixed_point",
+        "CompleteLoopHouseholds.wealth_identity",
+        "CompleteLoopHouseholds.Kh_eq",
+        "CompleteLoopHouseholds.Kh_pos",
+        "CompleteLoopHouseholds.Kh_zero",
+        "CompleteLoopHouseholds.Kh_le",
+        "CompleteLoopHouseholds.claims_clear",
+        "CompleteLoopHouseholds.Fh_zero",
+        "CompleteLoopHouseholds.budget",
+        "CompleteLoopHouseholds.household_optimal",
+        "CompleteLoopHouseholds.patient_labour_no_borrowing",
+        "CompleteLoopHouseholds.households_close",
+        "CompleteLoopHouseholds.housePar_regular",
+        "CompleteLoopHouseholds.housePar_growth",
+        "CompleteLoopHouseholds.phi_canonical",
+        "CompleteLoopHouseholds.house_reg",
+        "CompleteLoopHouseholds.house_omega",
+        "CompleteLoopHouseholds.house_S0",
+        "CompleteLoopHouseholds.household_witness",
+        "CompleteLoopHouseholds.impPar_regular",
+        "CompleteLoopHouseholds.impPar_growth",
+        "CompleteLoopHouseholds.imp_reg",
+        "CompleteLoopHouseholds.fails_without_patient_labour"
       ],
       "lint_warnings": 0
     }
