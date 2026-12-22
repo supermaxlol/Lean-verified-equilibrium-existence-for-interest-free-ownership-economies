@@ -1,4 +1,4 @@
-# Stage 1927 — VerifiableInferenceProtocol1927
+# Stage 1927: VerifiableInferenceProtocol1927
 
 Module: `VerifiableInferenceProtocol1927.lean` (rebuild1921-1928, Wave VI). Label: **PARTIAL**
 (conditional; in-model legs proved, gaps in fields 5/8/12). Counts
@@ -12,7 +12,7 @@ Theorem C, tests table, failure mode 5): item confirmed against task steer.
 - Plan: Prove and independently verify inference execution.
 - Cross-cutting: four tests; one canonical model/input/semantics/output
   path across 1921-1928; honest PARTIAL conditional (small deterministic
-  model, identity commitment interface, recomputing verifier — not a
+  model, identity commitment interface, recomputing verifier, not a
   concrete ZK inference system); execution proof never presented as
   factual truth, source reliability or sound reasoning.
 - Built: proveInference/verifyInference = relation check; completeness and exact in-model soundness.
@@ -30,10 +30,10 @@ Theorem C, tests table, failure mode 5): item confirmed against task steer.
    exactly the objects/results above.
 2. Ontologies and relation: VerifiableAI Wave VI ontology joining
    Wave II proof foundations (1889-1896) by import of 1893 (hence
-   1890-1892), `UNVERSIONED — registry debt` (no registry identifier
+   1890-1892), `UNVERSIONED, registry debt` (no registry identifier
    invented). Relation: composition on one canonical path (field 11);
    ontologies bridged by named theorems, not identified.
-3. Context: none specified — abstract small model. No claim about any
+3. Context: none specified, abstract small model. No claim about any
    real AI system, provider or deployed proof system may be drawn.
 4. Definitions: load-bearing definitions in Built above;
    operational-in-model, stipulative as a model of real inference.
@@ -58,7 +58,7 @@ Theorem C, tests table, failure mode 5): item confirmed against task steer.
    Zero-knowledge (1894), succinctness, prover cost, concrete system under 1896 OPEN.
 9. Witness: witness_1927: honest accepted; substitution and wrong output rejected. Single canonical path by design (common-path
    requirement); heterogeneity not claimed.
-10. NEGATIVEs: (a) dropped-leg — protocol_check_privacy_drop_NEGATIVE: always-accept verifier accepts invalid; proof reveals input tokens (not ZK). No declared field silently
+10. NEGATIVEs: (a) dropped-leg, protocol_check_privacy_drop_NEGATIVE: always-accept verifier accepts invalid; proof reveals input tokens (not ZK). No declared field silently
     inert; every load-bearing field is shown or its residue stated.
 11. Composition and imports: 1925 checkInference_iff; concepts of 1892 Completeness/1893 Soundness, exact here because verifier recomputes. Method: manual proof-term reading
     plus scoped compile under shared lock, qualified `#print axioms`
@@ -84,7 +84,7 @@ Theorem C, tests table, failure mode 5): item confirmed against task steer.
     four tests re-run; decision record: Wave VI rebuild follows
     recovered governing plan; reversal criterion is governing-plan
     change by shehzad.
-16. Empirical claim made: none — no empirical claim made. FlashProve
+16. Empirical claim made: none, no empirical claim made. FlashProve
     figures in the plan are not reproduced or relied on.
 17. Representational-adequacy requirements: adequacy would require a
     concrete proof system's assumption registry, error bounds,
@@ -93,7 +93,7 @@ Theorem C, tests table, failure mode 5): item confirmed against task steer.
     revision trigger is evidence a stage distinction cannot represent
     a real inference-execution state. No falsifier invented for
     in-model results.
-18. Changed statements: programme-level restatement — Wave VI follows
+18. Changed statements: programme-level restatement. Wave VI follows
     the recovered-plan objectives; label PARTIAL, no upgrade.
     Baseline 2026-12-19.
 

@@ -1,4 +1,4 @@
-# Stage 1904 — PrivateEligibilityCapstone1904
+# Stage 1904: PrivateEligibilityCapstone1904
 
 Module: `PrivateEligibilityCapstone1904.lean` (rebuild1897-1904, Wave III). Label: **PARTIAL**
 (conditional crypto; in-model legs proved, gaps in fields 5/8/12). Counts
@@ -30,9 +30,9 @@ Wave III table + Theorem A + tests table): item confirmed against task steer.
    exactly the objects/results above.
 2. Ontologies and relation: PrivateEligibility Wave III ontology
    (credential, holder, issuer entry, predicate/range, context, status
-   snapshot), `UNVERSIONED — registry debt` (no registry identifier
+   snapshot), `UNVERSIONED, registry debt` (no registry identifier
    invented). Relation: composition within the wave (field 11); Waves I-II ontologies imported at 1897 (both capstones) and bridged by explicit bridge predicates (1897/1901/1902/1903, composed 1904), not identified; Phase A-B audited in the overlap audit.
-3. Context: none specified — abstract model. No claim about any real
+3. Context: none specified, abstract model. No claim about any real
    person, issuer, institution or deployed system may be drawn.
 4. Definitions: load-bearing definitions in Built above;
    operational-in-model, stipulative as a model of real credentials.
@@ -55,7 +55,7 @@ Wave III table + Theorem A + tests table): item confirmed against task steer.
    Concrete ZK system + discharged error bounds (1896 registry assumed/open); issuer observation truth; legitimacy of demanding proof (Wave IV/IX). Waves I-II bridging done 2026-12-19 and composed here.
 9. Witness: witness_1904: age>=18 accepted end-to-end, disclosed=[]. Single canonical credential family by design
    (common-path requirement); heterogeneity not claimed.
-10. NEGATIVEs: (a) dropped-hypothesis — eligibility_soundness_legs_NEGATIVE: wrong secret, unauthorised scope, age17, revoked id8, replay nonce, rule-version change each rejected inside the relation. No declared field
+10. NEGATIVEs: (a) dropped-hypothesis, eligibility_soundness_legs_NEGATIVE: wrong secret, unauthorised scope, age17, revoked id8, replay nonce, rule-version change each rejected inside the relation. No declared field
     silently inert; every context/scope/bound field is shown
     load-bearing or its residue stated.
 11. Composition and imports: Composes 1897 verifyPossession, 1898 disclose, 1899 predicateView, 1900 rangeView, 1901 verifySignature, 1902 verifyBound, 1903 checkStatus; Phase A/B gate objects (1818/1821/1822) not imported, gate connection is Wave IV; no superseded draft, 0 keep. Method: manual proof-term reading
@@ -77,12 +77,12 @@ Wave III table + Theorem A + tests table): item confirmed against task steer.
     four tests re-run; decision record: Wave III rebuild follows
     recovered governing plan over superseded index drafts (0 keep);
     reversal criterion is governing-plan change by shehzad.
-16. Empirical claim made: none — no empirical claim made.
+16. Empirical claim made: none, no empirical claim made.
 17. Representational-adequacy requirements: adequacy would require a
     concrete scheme's assumption registry, error bounds and measured
     prover/verifier costs showing the named distinctions; revision
     trigger is evidence a stage distinction cannot represent a real
     presentation state. No falsifier invented for in-model results.
-18. Changed statements: programme-level restatement — superseded
+18. Changed statements: programme-level restatement, superseded
     index-based stage 1904 topic replaced by recovered-plan Wave III
     objective; label PARTIAL retained, no upgrade. Wave III to Wave I/II rewire 2026-12-19: fields 2/4/11/13 updated. Baseline 2026-12-19.

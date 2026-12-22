@@ -1,4 +1,4 @@
-# Stage 1658 — ClaimConversionPowerJoint
+# Stage 1658: ClaimConversionPowerJoint
 
 # Claim conversion and power at joint equilibrium (Stage 1658)
 

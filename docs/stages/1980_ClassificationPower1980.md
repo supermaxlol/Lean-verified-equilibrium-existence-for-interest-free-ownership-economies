@@ -1,4 +1,4 @@
-# Stage 1980 — ClassificationPower1980
+# Stage 1980: ClassificationPower1980
 
 Module: `ClassificationPower1980.lean` (rebuild1977-1984, Wave III informational/epistemic
 power). Label: **PARTIAL** (conditional; in-model legs proved, gaps in
@@ -29,11 +29,11 @@ Item confirmed: 1980 Ability to define categories, eligibility classes and ranki
 2. Ontologies and relation: EpistemicPower Wave III ontology joining
    InstitutionalAccessControl (1813-1880), credential (1881-1888),
    privacy constitution (1945-1952) and VerifiableAI (1937-1944) objects
-   by import where used, `UNVERSIONED — registry debt` (no registry
+   by import where used, `UNVERSIONED, registry debt` (no registry
    identifier invented; seed entry needed: epistemic-power profile).
    Relation: composition on one canonical path (field 11); ontologies
    bridged by named theorems, not identified.
-3. Context: none specified — abstract model. No claim about any real
+3. Context: none specified, abstract model. No claim about any real
    person, institution, score, credential or deployed system may be drawn.
 4. Definitions: load-bearing definitions in Built above;
    operational-in-model, stipulative as a model of real institutions.
@@ -58,7 +58,7 @@ Item confirmed: 1980 Ability to define categories, eligibility classes and ranki
    Missing derivations: real gate wiring, transition magnitudes, criteria legitimacy OPEN; recursion transition stipulated.
 9. Witness: witness_1980: both classifications correct relative to own targets (1826), operative access differs. Single canonical path by design (common-path
    requirement, Part V); heterogeneity not claimed.
-10. NEGATIVEs: (a) dropped-hypothesis — operative_gate_drop_NEGATIVE: eligible classification admits nobody without operative gate. Inert legs proved where
+10. NEGATIVEs: (a) dropped-hypothesis, operative_gate_drop_NEGATIVE: eligible classification admits nobody without operative gate. Inert legs proved where
     claimed (non-operative classification, asset quantity); no declared
     field silently inert.
 11. Composition and imports: 1823 Classification/ActorData/bankClassify/employerClassify/farmerData/modular_classification_differs; 1826 CorrectRelativeTo/bankTarget/employerTarget. Method: manual proof-term reading
@@ -77,12 +77,12 @@ Item confirmed: 1980 Ability to define categories, eligibility classes and ranki
     change flips verdicts (1979/1982); unknown version yields review,
     not default. Appeal/correction routes are 1837-1844/1911 objects,
     not redefined here; in-model contestability of this stage's own
-    definitions: none — absence disclosed.
+    definitions: none, absence disclosed.
 15. Revision procedure (research): definitions revisable by programme
     owner under ROIE Sections 7.2/9.7/11 with downstream re-audit and
     four tests re-run; decision record: Wave III built from recovered
     governing plan; reversal criterion is governing-plan change by shehzad.
-16. Empirical claim made: none — no empirical claim made. Credit
+16. Empirical claim made: none, no empirical claim made. Credit
     recursion is a stipulated in-model transition, not a market claim.
 17. Representational-adequacy requirements: adequacy would require
     measured observation/access/classification wiring in a named
@@ -90,7 +90,7 @@ Item confirmed: 1980 Ability to define categories, eligibility classes and ranki
     showing the named distinctions; revision trigger is evidence a
     stage distinction cannot represent a real gate/credential state.
     No falsifier invented for in-model results.
-18. Changed statements: programme-level restatement — Wave III objective
+18. Changed statements: programme-level restatement. Wave III objective
     built from recovered governing plan; label PARTIAL retained, no
     upgrade. Prior capstones 1968/1976 sources exist in parallel
     rebuild dirs but were not-yet-built (0 oleans in rebuild1969-1976) at

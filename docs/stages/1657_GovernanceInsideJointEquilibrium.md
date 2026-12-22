@@ -1,4 +1,4 @@
-# Stage 1657 — GovernanceInsideJointEquilibrium
+# Stage 1657: GovernanceInsideJointEquilibrium
 
 # Governance inside joint equilibrium (Stage 1657)
 

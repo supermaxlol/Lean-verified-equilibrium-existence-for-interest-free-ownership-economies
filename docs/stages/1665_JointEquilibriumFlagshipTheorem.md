@@ -1,4 +1,4 @@
-# Stage 1665 — JointEquilibriumFlagshipTheorem
+# Stage 1665: JointEquilibriumFlagshipTheorem
 
 # Joint equilibrium flagship theorem (Stage 1665): restatement of Stage 1290 plus composition with the Stage 1656 capstone
 

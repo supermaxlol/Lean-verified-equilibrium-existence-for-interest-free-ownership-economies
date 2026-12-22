@@ -1,4 +1,4 @@
-# Stage 1661 — HeterogeneousJointEquilibrium
+# Stage 1661: HeterogeneousJointEquilibrium
 
 # Heterogeneous joint equilibrium (Stage 1661)
 
