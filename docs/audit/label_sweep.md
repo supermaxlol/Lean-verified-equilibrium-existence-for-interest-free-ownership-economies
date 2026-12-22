@@ -1,0 +1,712 @@
+# Label sweep
+
+Base main 7369974. Scope is every docs/stages page. Method uses the first Status, Label or Result line in the page. Method uses the first Status line in the linked Lean file. Labels are compared as written. PROVED ON PAPER and DRAFT stay distinct.
+
+Pages swept: 1785. Pages with both labels: 1118. Mismatches: 31. Pages with a docs label and no Lean Status label: 559. Pages with a Lean Status label and no docs label: 64. Pages with neither label: 44. Pages with no linked Lean file found: 8.
+
+## Mismatches
+
+- Stage 407. `docs/stages/407_CycleProduction.md:3` docs says PARTIAL. `formal/CycleProduction.lean:4` Lean says PROVED.
+- Stage 583. `docs/stages/583_IssuanceDeriv.md:3` docs says PARTIAL. `formal/IssuanceDeriv.lean:20` Lean says DRAFT.
+- Stage 584. `docs/stages/584_HorizonThree.md:5` docs says PROVED. `formal/HorizonThree.lean:21` Lean says DRAFT.
+- Stage 586. `docs/stages/586_GapBAllN.md:5` docs says PROVED. `formal/GapBAllN.lean:26` Lean says DRAFT.
+- Stage 595. `docs/stages/595_CorrelatedFailure.md:3` docs says PROVED. `formal/CorrelatedFailure.lean:21` Lean says PARTIAL.
+- Stage 596. `docs/stages/596_WealthSplit.md:3` docs says PROVED. `formal/WealthSplit.lean:15` Lean says PARTIAL.
+- Stage 597. `docs/stages/597_BeliefComplete.md:3` docs says PROVED. `formal/BeliefComplete.lean:22` Lean says PARTIAL.
+- Stage 598. `docs/stages/598_CorrelatedCRRA.md:3` docs says PROVED. `formal/CorrelatedCRRA.lean:22` Lean says PARTIAL.
+- Stage 599. `docs/stages/599_CRRASplit.md:3` docs says PROVED. `formal/CRRASplit.lean:14` Lean says PARTIAL.
+- Stage 600. `docs/stages/600_StorageCycle.md:3` docs says PROVED. `formal/StorageCycle.lean:27` Lean says PARTIAL.
+- Stage 601. `docs/stages/601_StorageSetup.md:3` docs says PROVED. `formal/StorageSetup.lean:22` Lean says PARTIAL.
+- Stage 602. `docs/stages/602_HeteroFailurePricing.md:3` docs says PROVED. `formal/HeteroFailurePricing.lean:26` Lean says PARTIAL.
+- Stage 610. `docs/stages/610_IntermittentContrib.md:3` docs says PROVED. `formal/IntermittentContrib.lean:20` Lean says PARTIAL.
+- Stage 611. `docs/stages/611_ShareForgetting.md:3` docs says PROVED. `formal/ShareForgetting.lean:21` Lean says PARTIAL.
+- Stage 635. `docs/stages/635_KnifeErgodic.md:3` docs says PARTIAL. `formal/KnifeErgodic.lean:12` Lean says PROVED ON PAPER.
+- Stage 636. `docs/stages/636_KnifeAtkinson.md:3` docs says PARTIAL. `formal/KnifeAtkinson.lean:20` Lean says PROVED ON PAPER.
+- Stage 638. `docs/stages/638_ErgodicShares.md:3` docs says PARTIAL. `formal/ErgodicShares.lean:22` Lean says PROVED ON PAPER.
+- Stage 696. `docs/stages/696_NonLogLoop.md:3` docs says PROVED ON PAPER. `formal/NonLogLoop.lean:25` Lean says PARTIAL.
+- Stage 713. `docs/stages/713_ReserveCover.md:3` docs says PROVED ON PAPER. `formal/ReserveCover.lean:19` Lean says PARTIAL.
+- Stage 742. `docs/stages/742_NegishiPrice.md:3` docs says PROVED. `formal/NegishiPrice.lean:19` Lean says PARTIAL.
+- Stage 747. `docs/stages/747_NegishiFace.md:3` docs says PROVED. `formal/NegishiFace.lean:18` Lean says PARTIAL.
+- Stage 750. `docs/stages/750_EffortLinear.md:3` docs says PROVED. `formal/EffortLinear.lean:18` Lean says PARTIAL.
+- Stage 754b. `docs/stages/754b_ReserveNetMaster.md:3` docs says PARTIAL. `formal/ReserveNetMaster.lean:20` Lean says PROVED.
+- Stage 765. `docs/stages/765_StepMultiple.md:3` docs says NEGATIVE. `formal/StepMultiple.lean:19` Lean says PROVED.
+- Stage 767. `docs/stages/767_KernelSplit.md:3` docs says NEGATIVE. `formal/KernelSplit.lean:18` Lean says PROVED.
+- Stage 773. `docs/stages/773_HalfWeightTie.md:3` docs says NEGATIVE. `formal/HalfWeightTie.lean:13` Lean says PROVED.
+- Stage 1015. `docs/stages/1015_IntegratedStationary.md:3` docs says PARTIAL. `formal/IntegratedStationary.lean:52` Lean says PROVED.
+- Stage 1018. `docs/stages/1018_DerivedOutput.md:3` docs says PARTIAL. `formal/DerivedOutput.lean:51` Lean says PROVED.
+- Stage 1020. `docs/stages/1020_HorizonLimit.md:3` docs says PARTIAL. `formal/HorizonLimit.lean:58` Lean says PROVED.
+- Stage 1027. `docs/stages/1027_DomainAtlas.md:3` docs says PARTIAL. `formal/DomainAtlas.lean:79` Lean says PROVED.
+- Stage 1167. `docs/stages/1167_ComputeAugmentedProduction.md:5` docs says PARTIAL. `formal/ComputeAugmentedProduction.lean:81` Lean says PROVED.
+
+## One side has no label
+
+- Stage 250. Docs says PARTIAL at `docs/stages/250_OwnershipDistribution.md:3`. Lean says NONE at `formal/OwnershipDistribution.lean`.
+- Stage 251. Docs says PROVED at `docs/stages/251_AutomationOwnership.md:3`. Lean says NONE at `formal/AutomationOwnership.lean`.
+- Stage 252. Docs says PROVED at `docs/stages/252_CobbDouglasDemand.md:3`. Lean says NONE at `formal/CobbDouglasDemand.lean`.
+- Stage 253. Docs says PROVED at `docs/stages/253_EquilibriumIssuance.md:3`. Lean says NONE at `formal/EquilibriumIssuance.lean`.
+- Stage 254. Docs says PARTIAL at `docs/stages/254_ConvexValuedProduction.md:3`. Lean says NONE at `formal/ConvexValuedProduction.lean`.
+- Stage 256. Docs says PARTIAL at `docs/stages/256_DebreuDecomposition.md:3`. Lean says NONE at `formal/DebreuDecomposition.lean`.
+- Stage 257. Docs says PROVED at `docs/stages/257_MaximumTheorem.md:3`. Lean says NONE at `formal/MaximumTheorem.lean`.
+- Stage 258. Docs says PARTIAL at `docs/stages/258_BellmanContraction.md:3`. Lean says NONE at `formal/BellmanContraction.lean`.
+- Stage 260. Docs says PARTIAL at `docs/stages/260_ArrowDebreuCapstone.md:3`. Lean says NONE at `formal/Witness260.lean`.
+- Stage 261. Docs says PROVED at `docs/stages/261_ArrowDebreuGeneral.md:3`. Lean says NONE at `formal/ArrowDebreuGeneral.lean`.
+- Stage 262. Docs says NEGATIVE at `docs/stages/262_MantelRationalizable.md:3`. Lean says NONE at `formal/MantelRationalizable.lean`.
+- Stage 263. Docs says PARTIAL at `docs/stages/263_InfiniteHorizonIssuance.md:3`. Lean says NONE at `formal/InfiniteHorizonIssuance.lean`.
+- Stage 264. Docs says PARTIAL at `docs/stages/264_SaverOptimality.md:3`. Lean says NONE at `formal/SaverOptimality.lean`.
+- Stage 265. Docs says PROVED at `docs/stages/265_EquilibriumCore.md:3`. Lean says NONE at `formal/EquilibriumCore.lean`.
+- Stage 266. Docs says PROVED at `docs/stages/266_EquityImplementsAD.md:3`. Lean says NONE at `formal/EquityImplementsAD.lean`.
+- Stage 267. Docs says PROVED at `docs/stages/267_FixedClaimCost.md:3`. Lean says NONE at `formal/FixedClaimCost.lean`.
+- Stage 268. Docs says PROVED at `docs/stages/268_HomotheticOwnership.md:3`. Lean says NONE at `formal/HomotheticOwnership.lean`.
+- Stage 269. Docs says PROVED at `docs/stages/269_OwnershipEfficiency.md:3`. Lean says NONE at `formal/OwnershipEfficiency.lean`.
+- Stage 270. Docs says PROVED at `docs/stages/270_HomotheticFixedClaim.md:3`. Lean says NONE at `formal/HomotheticFixedClaim.lean`.
+- Stage 271. Docs says PROVED at `docs/stages/271_EquityPremium.md:3`. Lean says NONE at `formal/EquityPremium.lean`.
+- Stage 272. Docs says PROVED at `docs/stages/272_SolvencyByConstruction.md:3`. Lean says NONE at `formal/SolvencyByConstruction.lean`.
+- Stage 273. Docs says PROVED at `docs/stages/273_OwnershipUnique.md:3`. Lean says NONE at `formal/OwnershipUnique.lean`.
+- Stage 274. Docs says PROVED at `docs/stages/274_PowerUtility.md:3`. Lean says NONE at `formal/PowerUtility.lean`.
+- Stage 275. Docs says PROVED at `docs/stages/275_EfficientIsOwnership.md:3`. Lean says NONE at `formal/EfficientIsOwnership.lean`.
+- Stage 276. Docs says PROVED at `docs/stages/276_PriceUniqueness.md:3`. Lean says NONE at `formal/PriceUniqueness.lean`.
+- Stage 277. Docs says PROVED at `docs/stages/277_SaverOptimalityAll.md:3`. Lean says NONE at `formal/SaverOptimalityAll.lean`.
+- Stage 278. Docs says PROVED at `docs/stages/278_ExactClearing.md:3`. Lean says NONE at `formal/ExactClearing.lean`.
+- Stage 279. Docs says PROVED at `docs/stages/279_GeneralCRRA.md:3`. Lean says NONE at `formal/GeneralCRRA.lean`.
+- Stage 280. Docs says PROVED at `docs/stages/280_EquilibriumIsOwnership.md:3`. Lean says NONE at `formal/EquilibriumIsOwnership.lean`.
+- Stage 281. Docs says PROVED at `docs/stages/281_CRRAUnique.md:3`. Lean says NONE at `formal/CRRAUnique.lean`.
+- Stage 282. Docs says PARTIAL at `docs/stages/282_HeterogeneousSharing.md:3`. Lean says NONE at `formal/HeterogeneousSharing.lean`.
+- Stage 283. Docs says PARTIAL at `docs/stages/283_CARASharing.md:3`. Lean says NONE at `formal/CARASharing.lean`.
+- Stage 284. Docs says PARTIAL at `docs/stages/284_BeliefSharing.md:3`. Lean says NONE at `formal/BeliefSharing.lean`.
+- Stage 285. Docs says PARTIAL at `docs/stages/285_EquityDebt.md:3`. Lean says NONE at `formal/EquityDebt.lean`.
+- Stage 286. Docs says PARTIAL at `docs/stages/286_LucasTree.md:3`. Lean says NONE at `formal/LucasTree.lean`.
+- Stage 287. Docs says PARTIAL at `docs/stages/287_MantelClassical.md:3`. Lean says NONE at `formal/MantelClassical.lean`.
+- Stage 288. Docs says PROVED at `docs/stages/288_BoundaryInterior.md:3`. Lean says NONE at `formal/BoundaryInterior.lean`.
+- Stage 289. Docs says PARTIAL at `docs/stages/289_LucasCRRA.md:3`. Lean says NONE at `formal/LucasCRRA.lean`.
+- Stage 290. Docs says PROVED at `docs/stages/290_WilsonConverse.md:3`. Lean says NONE at `formal/WilsonConverse.lean`.
+- Stage 291. Docs says PROVED at `docs/stages/291_BoundaryPower.md:3`. Lean says NONE at `formal/BoundaryPower.lean`.
+- Stage 292. Docs says NEGATIVE at `docs/stages/292_MantelDiscontinuous.md:3`. Lean says NONE at `formal/MantelDiscontinuous.lean`.
+- Stage 293. Docs says PARTIAL at `docs/stages/293_LucasAssets.md:3`. Lean says NONE at `formal/LucasAssets.lean`.
+- Stage 294. Docs says PROVED at `docs/stages/294_WilsonMany.md:3`. Lean says NONE at `formal/WilsonMany.lean`.
+- Stage 295. Docs says PARTIAL at `docs/stages/295_BoundaryExtended.md:3`. Lean says NONE at `formal/BoundaryExtended.lean`.
+- Stage 296. Docs says PROVED at `docs/stages/296_MantelFinite.md:3`. Lean says NONE at `formal/MantelFinite.lean`.
+- Stage 297. Docs says PROVED at `docs/stages/297_LucasTransversality.md:3`. Lean says NONE at `formal/LucasTransversality.lean`.
+- Stage 298. Docs says PROVED at `docs/stages/298_CRRAOptimum.md:3`. Lean says NONE at `formal/CRRAOptimum.lean`.
+- Stage 299. Docs says PARTIAL at `docs/stages/299_HeteroLucas.md:3`. Lean says NONE at `formal/HeteroLucas.lean`.
+- Stage 300. Docs says PROVED at `docs/stages/300_MantelStrict.md:3`. Lean says NONE at `formal/MantelStrict.lean`.
+- Stage 301. Docs says PROVED at `docs/stages/301_CostlyVerification.md:3`. Lean says NONE at `formal/CostlyVerification.lean`.
+- Stage 302. Docs says PARTIAL at `docs/stages/302_MantelFull.md:3`. Lean says NONE at `formal/MantelFull.lean`.
+- Stage 303. Docs says PROVED at `docs/stages/303_ProfitSharingCost.md:3`. Lean says NONE at `formal/ProfitSharingCost.lean`.
+- Stage 304. Docs says PROVED at `docs/stages/304_Pooling.md:3`. Lean says NONE at `formal/Pooling.lean`.
+- Stage 305. Docs says PROVED at `docs/stages/305_LolrHaircut.md:3`. Lean says NONE at `formal/LolrHaircut.lean`.
+- Stage 306. Docs says PARTIAL at `docs/stages/306_MantelUnique.md:3`. Lean says NONE at `formal/MantelUnique.lean`.
+- Stage 307. Docs says PARTIAL at `docs/stages/307_MantelTidy.md:3`. Lean says NONE at `formal/MantelTidy.lean`.
+- Stage 308. Docs says PARTIAL at `docs/stages/308_RandomAudit.md:3`. Lean says NONE at `formal/RandomAudit.lean`.
+- Stage 309. Docs says PARTIAL at `docs/stages/309_MoralHazard.md:3`. Lean says NONE at `formal/MoralHazard.lean`.
+- Stage 310. Docs says PROVED at `docs/stages/310_PoolingLimit.md:3`. Lean says NONE at `formal/PoolingLimit.lean`.
+- Stage 311. Docs says PARTIAL at `docs/stages/311_IntermediationStack.md:3`. Lean says NONE at `formal/IntermediationStack.lean`.
+- Stage 312. Docs says PROVED at `docs/stages/312_MantelEndow.md:3`. Lean says NONE at `formal/MantelEndow.lean`.
+- Stage 313. Docs says PROVED at `docs/stages/313_BoundedPenalty.md:3`. Lean says NONE at `formal/BoundedPenalty.lean`.
+- Stage 314. Docs says PROVED at `docs/stages/314_Screening.md:3`. Lean says NONE at `formal/Screening.lean`.
+- Stage 315. Docs says PROVED at `docs/stages/315_BorderSobel.md:3`. Lean says NONE at `formal/BorderSobel.lean`.
+- Stage 316. Docs says PROVED at `docs/stages/316_MantelUSC.md:3`. Lean says NONE at `formal/MantelUSC.lean`.
+- Stage 317. Docs says PROVED at `docs/stages/317_TailBound.md:3`. Lean says NONE at `formal/TailBound.lean`.
+- Stage 318. Docs says PROVED at `docs/stages/318_MeanSelection.md:3`. Lean says NONE at `formal/MeanSelection.lean`.
+- Stage 319. Docs says PARTIAL at `docs/stages/319_BorderSobelJoint.md:3`. Lean says NONE at `formal/BorderSobelJoint.lean`.
+- Stage 320. Docs says PARTIAL at `docs/stages/320_InterestFreeImplementation.md:3`. Lean says NONE at `formal/InterestFreeImplementation.lean`.
+- Stage 321. Docs says PARTIAL at `docs/stages/321_MoralHazardLL.md:3`. Lean says NONE at `formal/MoralHazardLL.lean`.
+- Stage 322. Docs says PROVED at `docs/stages/322_CorrelatedPooling.md:3`. Lean says NONE at `formal/CorrelatedPooling.lean`.
+- Stage 323. Docs says PARTIAL at `docs/stages/323_MantelAnyEndow.md:3`. Lean says NONE at `formal/MantelAnyEndow.lean`.
+- Stage 324. Docs says NEGATIVE at `docs/stages/324_MantelNotLSC.md:3`. Lean says NONE at `formal/MantelNotLSC.lean`.
+- Stage 325. Docs says NEGATIVE at `docs/stages/325_RescaleNecessary.md:3`. Lean says NONE at `formal/RescaleNecessary.lean`.
+- Stage 326. Docs says PROVED at `docs/stages/326_MantelFiniteUnique.md:3`. Lean says NONE at `formal/MantelFiniteUnique.lean`.
+- Stage 327. Docs says PROVED at `docs/stages/327_InnesDebt.md:3`. Lean says NONE at `formal/InnesDebt.lean`.
+- Stage 328. Docs says NEGATIVE at `docs/stages/328_MantelNotLSCAll.md:3`. Lean says NONE at `formal/MantelNotLSCAll.lean`.
+- Stage 329. Docs says PARTIAL at `docs/stages/329_MantelFiniteEndow.md:3`. Lean says NONE at `formal/MantelFiniteEndow.lean`.
+- Stage 330. Docs says PARTIAL at `docs/stages/330_ContinuumAfriat.md:3`. Lean says NONE at `formal/ContinuumAfriat.lean`.
+- Stage 331. Docs says PARTIAL at `docs/stages/331_ContinuumUnique.md:3`. Lean says NONE at `formal/ContinuumUnique.lean`.
+- Stage 332. Docs says PROVED at `docs/stages/332_MantelExplicitBound.md:3`. Lean says NONE at `formal/MantelExplicitBound.lean`.
+- Stage 334. Docs says PARTIAL at `docs/stages/334_PiecewiseWeights.md:3`. Lean says NONE at `formal/PiecewiseWeights.lean`.
+- Stage 335. Docs says PARTIAL at `docs/stages/335_VariableWeightUnique.md:3`. Lean says NONE at `formal/VariableWeightUnique.lean`.
+- Stage 336. Docs says PARTIAL at `docs/stages/336_WeightPkReduction.md:3`. Lean says NONE at `formal/WeightPkReduction.lean`.
+- Stage 337. Docs says PROVED at `docs/stages/337_MantelExactFloor.md:3`. Lean says NONE at `formal/MantelExactFloor.lean`.
+- Stage 338. Docs says PARTIAL at `docs/stages/338_SinglePriceExact.md:3`. Lean says NONE at `formal/SinglePriceExact.lean`.
+- Stage 339. Docs says PROVED at `docs/stages/339_WeightPkExplicit.md:3`. Lean says NONE at `formal/WeightPkExplicit.lean`.
+- Stage 340. Docs says NEGATIVE at `docs/stages/340_DecompositionOvershoot.md:3`. Lean says NONE at `formal/DecompositionOvershoot.lean`.
+- Stage 341. Docs says PARTIAL at `docs/stages/341_BoundaryUnique.md:3`. Lean says NONE at `formal/BoundaryUnique.lean`.
+- Stage 342. Docs says PARTIAL at `docs/stages/342_PerturbedWeight.md:3`. Lean says NONE at `formal/PerturbedWeight.lean`.
+- Stage 343. Docs says PARTIAL at `docs/stages/343_GridLimit.md:3`. Lean says NONE at `formal/GridLimit.lean`.
+- Stage 344. Docs says PROVED at `docs/stages/344_WeightPkGlued.md:3`. Lean says NONE at `formal/WeightPkGlued.lean`.
+- Stage 345. Docs says PARTIAL at `docs/stages/345_BoundaryResolved.md:3`. Lean says NONE at `formal/BoundaryResolved.lean`.
+- Stage 346. Docs says PROVED at `docs/stages/346_MarginLemma.md:3`. Lean says NONE at `formal/MarginLemma.lean`.
+- Stage 347. Docs says PARTIAL at `docs/stages/347_WeightPkUnique.md:3`. Lean says NONE at `formal/WeightPkUnique.lean`.
+- Stage 348. Docs says PROVED at `docs/stages/348_WeightPkClosedCap.md:3`. Lean says NONE at `formal/WeightPkClosedCap.lean`.
+- Stage 349. Docs says PARTIAL at `docs/stages/349_GridCompact.md:3`. Lean says NONE at `formal/GridCompact.lean`.
+- Stage 350. Docs says PARTIAL at `docs/stages/350_ShapeInterest.md:3`. Lean says NONE at `formal/ShapeInterest.lean`.
+- Stage 351. Docs says PARTIAL at `docs/stages/351_OwnershipStability.md:3`. Lean says NONE at `formal/OwnershipStability.lean`.
+- Stage 352. Docs says PROVED at `docs/stages/352_DerivedNeutrality.md:3`. Lean says NONE at `formal/DerivedNeutrality.lean`.
+- Stage 353. Docs says PARTIAL at `docs/stages/353_DebreuAssembly.md:3`. Lean says NONE at `formal/DebreuAssembly.lean`.
+- Stage 354. Docs says PARTIAL at `docs/stages/354_HeteroCRRADebt.md:3`. Lean says NONE at `formal/HeteroCRRADebt.lean`.
+- Stage 355. Docs says NEGATIVE at `docs/stages/355_LipschitzObstruction.md:3`. Lean says NONE at `formal/LipschitzObstruction.lean`.
+- Stage 356. Docs says PROVED at `docs/stages/356_HeterogeneousIssuance.md:3`. Lean says NONE at `formal/HeterogeneousIssuance.lean`.
+- Stage 357. Docs says PARTIAL at `docs/stages/357_LongRunOwnership.md:3`. Lean says NONE at `formal/LongRunOwnership.lean`.
+- Stage 358. Docs says PROVED at `docs/stages/358_RamseyOwnership.md:3`. Lean says NONE at `formal/RamseyOwnership.lean`.
+- Stage 359. Docs says PROVED at `docs/stages/359_ControlInheritance.md:3`. Lean says NONE at `formal/ControlInheritance.lean`.
+- Stage 360. Docs says PROVED at `docs/stages/360_CapacityDistribution.md:3`. Lean says NONE at `formal/CapacityDistribution.lean`.
+- Stage 361. Docs says PROVED at `docs/stages/361_ShockSharing.md:3`. Lean says NONE at `formal/ShockSharing.lean`.
+- Stage 362. Docs says PROVED at `docs/stages/362_DiminishingWelfare.md:3`. Lean says NONE at `formal/DiminishingWelfare.lean`.
+- Stage 363. Docs says PARTIAL at `docs/stages/363_OwnershipDynamics.md:3`. Lean says NONE at `formal/OwnershipDynamics.lean`.
+- Stage 364. Docs says PARTIAL at `docs/stages/364_FiniteHorizonPath.md:3`. Lean says NONE at `formal/FiniteHorizonPath.lean`.
+- Stage 365. Docs says PROVED at `docs/stages/365_EndogenousRest.md:3`. Lean says NONE at `formal/EndogenousRest.lean`.
+- Stage 366. Docs says PROVED at `docs/stages/366_IncompleteExistence.md:3`. Lean says NONE at `formal/IncompleteExistence.lean`.
+- Stage 367. Docs says PROVED at `docs/stages/367_RestConvergence.md:3`. Lean says NONE at `formal/RestConvergence.lean`.
+- Stage 368. Docs says PARTIAL at `docs/stages/368_ThresholdRest.md:3`. Lean says NONE at `formal/ThresholdRest.lean`.
+- Stage 369. Docs says PROVED at `docs/stages/369_OLGMoney.md:3`. Lean says NONE at `formal/OLGMoney.lean`.
+- Stage 370. Docs says PARTIAL at `docs/stages/370_PathUniqueness.md:3`. Lean says NONE at `formal/PathUniqueness.lean`.
+- Stage 371. Docs says PARTIAL at `docs/stages/371_MultiAssetGEI.md:3`. Lean says NONE at `formal/MultiAssetGEI.lean`.
+- Stage 373. Docs says PARTIAL at `docs/stages/373_PathUniquenessHetero.md:3`. Lean says NONE at `formal/PathUniquenessHetero.lean`.
+- Stage 374. Docs says PARTIAL at `docs/stages/374_ContinuousRationalisation.md:3`. Lean says NONE at `formal/ContinuousRationalisation.lean`.
+- Stage 375. Docs says PROVED at `docs/stages/375_MultiAssetHetero.md:3`. Lean says NONE at `formal/MultiAssetHetero.lean`.
+- Stage 376. Docs says PROVED at `docs/stages/376_WealthSavingContraction.md:3`. Lean says NONE at `formal/WealthSavingContraction.lean`.
+- Stage 377. Docs says PROVED at `docs/stages/377_EndogenousMoney.md:3`. Lean says NONE at `formal/EndogenousMoney.lean`.
+- Stage 378. Docs says PARTIAL at `docs/stages/378_PathUniquenessN.md:3`. Lean says NONE at `formal/PathUniquenessN.lean`.
+- Stage 379. Docs says PROVED at `docs/stages/379_ContinuousUtility.md:3`. Lean says NONE at `formal/ContinuousUtility.lean`.
+- Stage 380. Docs says PROVED at `docs/stages/380_IncompleteMultiAsset.md:3`. Lean says NONE at `formal/IncompleteMultiAsset.lean`.
+- Stage 381. Docs says PARTIAL at `docs/stages/381_MoneyTransition.md:3`. Lean says NONE at `formal/MoneyTransition.lean`.
+- Stage 382. Docs says PARTIAL at `docs/stages/382_IncompleteMarketsExistence.md:3`. Lean says NONE at `formal/IncompleteMarketsExistence.lean`.
+- Stage 383. Docs says PARTIAL at `docs/stages/383_PathUniquenessGS.md:3`. Lean says NONE at `formal/PathUniquenessGS.lean`.
+- Stage 384. Docs says PARTIAL at `docs/stages/384_MoneyDynamics.md:3`. Lean says NONE at `formal/MoneyDynamics.lean`.
+- Stage 385. Docs says PROVED at `docs/stages/385_MoneyCycles.md:3`. Lean says NONE at `formal/MoneyCycles.lean`.
+- Stage 386. Docs says PROVED at `docs/stages/386_IncompleteNegishi.md:3`. Lean says NONE at `formal/IncompleteNegishi.lean`.
+- Stage 387. Docs says PROVED at `docs/stages/387_PathUniquenessH2.md:3`. Lean says NONE at `formal/PathUniquenessH2.lean`.
+- Stage 388. Docs says PROVED at `docs/stages/388_TwoDateIncomplete.md:3`. Lean says NONE at `formal/TwoDateIncomplete.lean`.
+- Stage 389. Docs says PARTIAL at `docs/stages/389_PathUniquenessNoIssuance.md:3`. Lean says NONE at `formal/PathUniquenessNoIssuance.lean`.
+- Stage 390. Docs says PARTIAL at `docs/stages/390_ConsumptionFloor.md:3`. Lean says NONE at `formal/ConsumptionFloor.lean`.
+- Stage 391. Docs says PARTIAL at `docs/stages/391_StrictRationalisation.md:3`. Lean says NONE at `formal/StrictRationalisation.lean`.
+- Stage 392. Docs says PARTIAL at `docs/stages/392_PathUniquenessIssuanceCommon.md:3`. Lean says NONE at `formal/PathUniquenessIssuanceCommon.lean`.
+- Stage 393. Docs says PARTIAL at `docs/stages/393_PathUniquenessSpread.md:3`. Lean says NONE at `formal/PathUniquenessSpread.lean`.
+- Stage 394. Docs says PARTIAL at `docs/stages/394_PathUniquenessSharp.md:3`. Lean says NONE at `formal/PathUniquenessSharp.lean`.
+- Stage 395. Docs says PARTIAL at `docs/stages/395_StrictPotentials.md:3`. Lean says NONE at `formal/StrictPotentials.lean`.
+- Stage 396. Docs says PROVED at `docs/stages/396_PathUniquenessTwoClass.md:3`. Lean says NONE at `formal/PathUniquenessTwoClass.lean`.
+- Stage 397. Docs says PROVED at `docs/stages/397_PathUniquenessGeneral.md:3`. Lean says NONE at `formal/PathUniquenessGeneral.lean`.
+- Stage 397a. Docs says PROVED at `docs/stages/397a_Laguerre.md:3`. Lean says NONE at `formal/Laguerre.lean`.
+- Stage 398. Docs says PARTIAL at `docs/stages/398_LinearNondegenerate.md:3`. Lean says NONE at `formal/LinearNondegenerate.lean`.
+- Stage 399. Docs says PROVED at `docs/stages/399_CycleHandoff.md:5`. Lean says NONE at `formal/CycleHandoff.lean`.
+- Stage 400. Docs says PROVED at `docs/stages/400_CycleIterate.md:3`. Lean says NONE at `formal/CycleIterate.lean`.
+- Stage 401. Docs says PROVED at `docs/stages/401_CycleWaterfall.md:5`. Lean says NONE at `formal/CycleWaterfall.lean`.
+- Stage 402. Docs says PROVED at `docs/stages/402_CycleResolution.md:3`. Lean says NONE at `formal/CycleResolution.lean`.
+- Stage 403. Docs says PROVED at `docs/stages/403_CycleReinvest.md:3`. Lean says NONE at `formal/CycleReinvest.lean`.
+- Stage 405. Docs says PROVED at `docs/stages/405_IntegratedExample.md:3`. Lean says NONE at `formal/IntegratedExample.lean`.
+- Stage 406. Docs says PROVED at `docs/stages/406_CycleGovernance.md:3`. Lean says NONE at `formal/CycleGovernance.lean`.
+- Stage 408. Docs says PROVED at `docs/stages/408_JointProduction.md:3`. Lean says NONE at `formal/JointProduction.lean`.
+- Stage 409. Docs says PROVED at `docs/stages/409_CanonicalState.md:3`. Lean says NONE at `formal/CanonicalState.lean`.
+- Stage 410. Docs says PROVED at `docs/stages/410_ControlledProduction.md:3`. Lean says NONE at `formal/ControlledProduction.lean`.
+- Stage 411. Docs says PROVED at `docs/stages/411_ProtectionIncentives.md:3`. Lean says NONE at `formal/ProtectionIncentives.lean`.
+- Stage 412. Docs says PROVED at `docs/stages/412_WriteOffIncidence.md:3`. Lean says NONE at `formal/WriteOffIncidence.lean`.
+- Stage 413. Docs says PROVED at `docs/stages/413_DisputeAudit.md:3`. Lean says NONE at `formal/DisputeAudit.lean`.
+- Stage 414. Docs says PARTIAL at `docs/stages/414_MultiIssueEquilibrium.md:3`. Lean says NONE at `formal/MultiIssueEquilibrium.lean`.
+- Stage 415. Docs says PARTIAL at `docs/stages/415_SecondaryJoint.md:3`. Lean says NONE at `formal/SecondaryJoint.lean`.
+- Stage 416. Docs says PROVED at `docs/stages/416_CreditorPriority.md:3`. Lean says NONE at `formal/CreditorPriority.lean`.
+- Stage 417. Docs says PROVED at `docs/stages/417_RiskAverseProtection.md:3`. Lean says NONE at `formal/RiskAverseProtection.lean`.
+- Stage 418. Docs says PROVED at `docs/stages/418_ArbiterIncentives.md:3`. Lean says NONE at `formal/ArbiterIncentives.lean`.
+- Stage 419. Docs says PROVED at `docs/stages/419_PriorityWaterfall.md:3`. Lean says NONE at `formal/PriorityWaterfall.lean`.
+- Stage 420. Docs says PROVED at `docs/stages/420_CorrelatedPool.md:3`. Lean says NONE at `formal/CorrelatedPool.lean`.
+- Stage 421. Docs says PROVED at `docs/stages/421_LogUniqueness.md:3`. Lean says NONE at `formal/LogUniqueness.lean`.
+- Stage 422. Docs says PROVED at `docs/stages/422_CycleOwnershipDynamics.md:3`. Lean says NONE at `formal/CycleOwnershipDynamics.lean`.
+- Stage 423. Docs says PROVED at `docs/stages/423_MultiPeriodTrace.md:3`. Lean says NONE at `formal/MultiPeriodTrace.lean`.
+- Stage 424. Docs says PROVED at `docs/stages/424_AssetPriceDemand.md:3`. Lean says NONE at `formal/AssetPriceDemand.lean`.
+- Stage 425. Docs says PROVED at `docs/stages/425_BeyondLogUniqueness.md:3`. Lean says NONE at `formal/BeyondLogUniqueness.lean`.
+- Stage 426. Docs says PROVED at `docs/stages/426_CRRAMultiIssue.md:3`. Lean says NONE at `formal/CRRAMultiIssue.lean`.
+- Stage 427. Docs says PROVED at `docs/stages/427_UncertainRun.md:3`. Lean says NONE at `formal/UncertainRun.lean`.
+- Stage 428. Docs says PROVED at `docs/stages/428_EvidenceGate.md:5`. Lean says NONE at `formal/EvidenceGate.lean`.
+- Stage 429. Docs says PROVED at `docs/stages/429_CrossPriceUniqueness.md:3`. Lean says NONE at `formal/CrossPriceUniqueness.lean`.
+- Stage 430. Docs says PROVED at `docs/stages/430_EndToEndRun.md:3`. Lean says NONE at `formal/EndToEndRun.lean`.
+- Stage 431. Docs says PARTIAL at `docs/stages/431_CESExistence.md:3`. Lean says NONE at `formal/CESExistence.lean`.
+- Stage 432. Docs says PROVED at `docs/stages/432_GovernanceWelfare.md:3`. Lean says NONE at `formal/GovernanceWelfare.lean`.
+- Stage 433. Docs says PARTIAL at `docs/stages/433_IntegratedEconomy.md:3`. Lean says NONE at `formal/IntegratedEconomy.lean`.
+- Stage 434. Docs says PROVED at `docs/stages/434_UncertainExample.md:3`. Lean says NONE at `formal/UncertainExample.lean`.
+- Stage 435. Docs says PROVED at `docs/stages/435_ShareConvergence.md:3`. Lean says NONE at `formal/ShareConvergence.lean`.
+- Stage 436. Docs says PROVED at `docs/stages/436_StochasticOwnership.md:3`. Lean says NONE at `formal/StochasticOwnership.lean`.
+- Stage 437. Docs says PARTIAL at `docs/stages/437_OwnershipComposition.md:3`. Lean says NONE at `formal/OwnershipComposition.lean`.
+- Stage 438. Docs says PROVED at `docs/stages/438_ConcreteIntegrated.md:3`. Lean says NONE at `formal/ConcreteIntegrated.lean`.
+- Stage 439. Docs says PROVED at `docs/stages/439_GrowingState.md:3`. Lean says NONE at `formal/GrowingState.lean`.
+- Stage 440. Docs says PROVED at `docs/stages/440_FundedIssuance.md:3`. Lean says NONE at `formal/FundedIssuance.lean`.
+- Stage 441. Docs says PROVED at `docs/stages/441_TradeConvergence.md:3`. Lean says NONE at `formal/TradeConvergence.lean`.
+- Stage 442. Docs says PROVED at `docs/stages/442_EndogenousContribution.md:3`. Lean says NONE at `formal/EndogenousContribution.lean`.
+- Stage 443. Docs says PROVED at `docs/stages/443_StochasticGrowth.md:3`. Lean says NONE at `formal/StochasticGrowth.lean`.
+- Stage 444. Docs says PROVED at `docs/stages/444_GatedGrowth.md:5`. Lean says NONE at `formal/GatedGrowth.lean`.
+- Stage 445. Docs says PROVED at `docs/stages/445_ExpectedGrowth.md:3`. Lean says NONE at `formal/ExpectedGrowth.lean`.
+- Stage 446. Docs says PROVED at `docs/stages/446_CESComplements.md:3`. Lean says NONE at `formal/CESComplements.lean`.
+- Stage 447. Docs says PARTIAL at `docs/stages/447_DisputedGrowth.md:3`. Lean says NONE at `formal/DisputedGrowth.lean`.
+- Stage 449. Docs says PROVED at `docs/stages/449_MarkovGrowth.md:3`. Lean says NONE at `formal/MarkovGrowth.lean`.
+- Stage 450. Docs says PROVED at `docs/stages/450_ExpectedWelfare.md:3`. Lean says NONE at `formal/ExpectedWelfare.lean`.
+- Stage 451. Docs says PROVED at `docs/stages/451_DiscountedWelfare.md:3`. Lean says NONE at `formal/DiscountedWelfare.lean`.
+- Stage 452. Docs says PROVED at `docs/stages/452_ConvexContribution.md:3`. Lean says NONE at `formal/ConvexContribution.lean`.
+- Stage 453. Docs says PROVED at `docs/stages/453_StateContingentIssues.md:3`. Lean says NONE at `formal/StateContingentIssues.lean`.
+- Stage 454. Docs says PROVED at `docs/stages/454_RiskAverseContribution.md:3`. Lean says NONE at `formal/RiskAverseContribution.lean`.
+- Stage 455. Docs says PROVED at `docs/stages/455_DynamicContribution.md:3`. Lean says NONE at `formal/DynamicContribution.lean`.
+- Stage 456. Docs says PROVED at `docs/stages/456_ReinvestmentRules.md:3`. Lean says NONE at `formal/ReinvestmentRules.lean`.
+- Stage 457. Docs says PROVED at `docs/stages/457_ValidationSuite.md:3`. Lean says NONE at `formal/ValidationSuite.lean`.
+- Stage 458. Docs says PROVED at `docs/stages/458_HoldingsContribution.md:3`. Lean says NONE at `formal/HoldingsContribution.lean`.
+- Stage 459. Docs says PROVED at `docs/stages/459_PricedIssuance.md:3`. Lean says NONE at `formal/PricedIssuance.lean`.
+- Stage 460. Docs says PROVED at `docs/stages/460_RuleProductivity.md:3`. Lean says NONE at `formal/RuleProductivity.lean`.
+- Stage 461. Docs says PROVED at `docs/stages/461_RiskAdjustedProductivity.md:3`. Lean says NONE at `formal/RiskAdjustedProductivity.lean`.
+- Stage 462. Docs says PROVED at `docs/stages/462_HoldingsFeedback.md:3`. Lean says NONE at `formal/HoldingsFeedback.lean`.
+- Stage 463. Docs says PROVED at `docs/stages/463_MixedPayoutFeedback.md:3`. Lean says NONE at `formal/MixedPayoutFeedback.lean`.
+- Stage 464. Docs says PROVED at `docs/stages/464_MixedWelfarePath.md:3`. Lean says NONE at `formal/MixedWelfarePath.lean`.
+- Stage 465. Docs says PROVED at `docs/stages/465_IndividualWelfarePath.md:3`. Lean says NONE at `formal/IndividualWelfarePath.lean`.
+- Stage 466. Docs says PROVED at `docs/stages/466_PayoutPath.md:3`. Lean says NONE at `formal/PayoutPath.lean`.
+- Stage 467. Docs says PROVED at `docs/stages/467_RiskAverseFeedback.md:3`. Lean says NONE at `formal/RiskAverseFeedback.lean`.
+- Stage 468. Docs says PROVED at `docs/stages/468_PowerCostFeedback.md:3`. Lean says NONE at `formal/PowerCostFeedback.lean`.
+- Stage 469. Docs says PROVED at `docs/stages/469_DiscountedMixedWelfare.md:3`. Lean says NONE at `formal/DiscountedMixedWelfare.lean`.
+- Stage 470. Docs says PROVED at `docs/stages/470_NavPricedIssuance.md:3`. Lean says NONE at `formal/NavPricedIssuance.lean`.
+- Stage 471. Docs says PROVED at `docs/stages/471_CESComplementsUnique.md:3`. Lean says NONE at `formal/CESComplementsUnique.lean`.
+- Stage 472. Docs says PROVED at `docs/stages/472_TradeLimit.md:3`. Lean says NONE at `formal/TradeLimit.lean`.
+- Stage 473. Docs says PROVED at `docs/stages/473_RiskAverseLimit.md:3`. Lean says NONE at `formal/RiskAverseLimit.lean`.
+- Stage 474. Docs says PROVED at `docs/stages/474_PowerCostLimit.md:3`. Lean says NONE at `formal/PowerCostLimit.lean`.
+- Stage 475. Docs says PROVED at `docs/stages/475_MixedRate.md:3`. Lean says NONE at `formal/MixedRate.lean`.
+- Stage 476. Docs says PROVED at `docs/stages/476_MixedGeneralLimit.md:3`. Lean says NONE at `formal/MixedGeneralLimit.lean`.
+- Stage 477. Docs says PROVED at `docs/stages/477_StateContingentCRRA.md:3`. Lean says NONE at `formal/StateContingentCRRA.lean`.
+- Stage 478. Docs says PARTIAL at `docs/stages/478_HeterogeneousCRRA.md:3`. Lean says NONE at `formal/HeterogeneousCRRA.lean`.
+- Stage 479. Docs says PROVED at `docs/stages/479_BoundedMixedLimit.md:3`. Lean says NONE at `formal/BoundedMixedLimit.lean`.
+- Stage 480. Docs says PROVED at `docs/stages/480_OverlappingPayoffs.md:3`. Lean says NONE at `formal/OverlappingPayoffs.lean`.
+- Stage 481. Docs says PROVED at `docs/stages/481_PowerConcentration.md:3`. Lean says NONE at `formal/PowerConcentration.lean`.
+- Stage 482. Docs says PROVED at `docs/stages/482_ComplementUniqueness.md:3`. Lean says NONE at `formal/ComplementUniqueness.lean`.
+- Stage 483. Docs says PROVED at `docs/stages/483_OverlapUniqueness.md:3`. Lean says NONE at `formal/OverlapUniqueness.lean`.
+- Stage 484. Docs says PROVED at `docs/stages/484_HighRiskLimit.md:3`. Lean says NONE at `formal/HighRiskLimit.lean`.
+- Stage 485. Docs says NEGATIVE at `docs/stages/485_PowerTrap.md:3`. Lean says NONE at `formal/PowerTrap.lean`.
+- Stage 486. Docs says PROVED at `docs/stages/486_TradeFeedback.md:3`. Lean says NONE at `formal/TradeFeedback.lean`.
+- Stage 487. Docs says PROVED at `docs/stages/487_GammaRate.md:3`. Lean says NONE at `formal/GammaRate.lean`.
+- Stage 488. Docs says PROVED at `docs/stages/488_KellyExistence.md:3`. Lean says NONE at `formal/KellyExistence.lean`.
+- Stage 489. Docs says PROVED at `docs/stages/489_OverlapExistence.md:3`. Lean says NONE at `formal/OverlapExistence.lean`.
+- Stage 490. Docs says PROVED at `docs/stages/490_OverlapHeteroExistence.md:3`. Lean says NONE at `formal/OverlapHeteroExistence.lean`.
+- Stage 491. Docs says PROVED at `docs/stages/491_EndogenousCycle.md:3`. Lean says NONE at `formal/EndogenousCycle.lean`.
+- Stage 492. Docs says PROVED at `docs/stages/492_ProtectionFunding.md:3`. Lean says NONE at `formal/ProtectionFunding.lean`.
+- Stage 493. Docs says PROVED at `docs/stages/493_SavingChoice.md:3`. Lean says NONE at `formal/SavingChoice.lean`.
+- Stage 494. Docs says PROVED at `docs/stages/494_PoolVote.md:3`. Lean says NONE at `formal/PoolVote.lean`.
+- Stage 495. Docs says PROVED at `docs/stages/495_EffortContract.md:3`. Lean says NONE at `formal/EffortContract.lean`.
+- Stage 496. Docs says PROVED at `docs/stages/496_OwnerControl.md:3`. Lean says NONE at `formal/OwnerControl.lean`.
+- Stage 497. Docs says PROVED at `docs/stages/497_VotedCycle.md:3`. Lean says NONE at `formal/VotedCycle.lean`.
+- Stage 498. Docs says PROVED at `docs/stages/498_InvestmentGrowth.md:3`. Lean says NONE at `formal/InvestmentGrowth.lean`.
+- Stage 499. Docs says PROVED at `docs/stages/499_EffortCycle.md:3`. Lean says NONE at `formal/EffortCycle.lean`.
+- Stage 500. Docs says PROVED at `docs/stages/500_HonestPool.md:3`. Lean says NONE at `formal/HonestPool.lean`.
+- Stage 501. Docs says PROVED at `docs/stages/501_ControlCycle.md:3`. Lean says NONE at `formal/ControlCycle.lean`.
+- Stage 502. Docs says PROVED at `docs/stages/502_ClaimsCycle.md:3`. Lean says NONE at `formal/ClaimsCycle.lean`.
+- Stage 503. Docs says PARTIAL at `docs/stages/503_ForeseenPool.md:3`. Lean says NONE at `formal/ForeseenPool.lean`.
+- Stage 504. Docs says PROVED at `docs/stages/504_CrraOverlap.md:3`. Lean says NONE at `formal/CrraOverlap.lean`.
+- Stage 505. Docs says PROVED at `docs/stages/505_MultiGrowth.md:3`. Lean says NONE at `formal/MultiGrowth.lean`.
+- Stage 507. Docs says PROVED at `docs/stages/507_FullCycle.md:3`. Lean says NONE at `formal/FullCycle.lean`.
+- Stage 508. Docs says PROVED at `docs/stages/508_CrraCycle.md:3`. Lean says NONE at `formal/CrraCycle.lean`.
+- Stage 509. Docs says PROVED at `docs/stages/509_UnequalSaving.md:3`. Lean says NONE at `formal/UnequalSaving.lean`.
+- Stage 510. Docs says PROVED at `docs/stages/510_ForeseenCycle.md:3`. Lean says NONE at `formal/ForeseenCycle.lean`.
+- Stage 511. Docs says PROVED at `docs/stages/511_ExactGrowth.md:3`. Lean says NONE at `formal/ExactGrowth.lean`.
+- Stage 512. Docs says PROVED at `docs/stages/512_CrraLow.md:3`. Lean says NONE at `formal/CrraLow.lean`.
+- Stage 513. Docs says PROVED at `docs/stages/513_HonestClaims.md:3`. Lean says NONE at `formal/HonestClaims.lean`.
+- Stage 514. Docs says PROVED at `docs/stages/514_AnticipatedControl.md:3`. Lean says NONE at `formal/AnticipatedControl.lean`.
+- Stage 515. Docs says PROVED at `docs/stages/515_CostlyGrowth.md:3`. Lean says NONE at `formal/CostlyGrowth.lean`.
+- Stage 516. Docs says PROVED at `docs/stages/516_MixedCrra.md:3`. Lean says NONE at `formal/MixedCrra.lean`.
+- Stage 517. Docs says PROVED at `docs/stages/517_MixedCycle.md:3`. Lean says NONE at `formal/MixedCycle.lean`.
+- Stage 518. Docs says PARTIAL at `docs/stages/518_ExactClaims.md:3`. Lean says NONE at `formal/ExactClaims.lean`.
+- Stage 519. Docs says PROVED at `docs/stages/519_FalseLosses.md:3`. Lean says NONE at `formal/FalseLosses.lean`.
+- Stage 520. Docs says PROVED at `docs/stages/520_ForeseenVote.md:3`. Lean says NONE at `formal/ForeseenVote.lean`.
+- Stage 521. Docs says NEGATIVE at `docs/stages/521_DesignCycle.md:3`. Lean says NONE at `formal/DesignCycle.lean`.
+- Stage 522. Docs says PARTIAL at `docs/stages/522_UnequalGrowth.md:3`. Lean says NONE at `formal/UnequalGrowth.lean`.
+- Stage 523. Docs says PROVED at `docs/stages/523_ScaleLaw.md:3`. Lean says NONE at `formal/ScaleLaw.lean`.
+- Stage 524. Docs says PROVED at `docs/stages/524_CombinedCycle.md:3`. Lean says NONE at `formal/CombinedCycle.lean`.
+- Stage 525. Docs says PARTIAL at `docs/stages/525_ForeseenRate.md:3`. Lean says NONE at `formal/ForeseenRate.lean`.
+- Stage 526. Docs says PROVED at `docs/stages/526_DesignRule.md:3`. Lean says NONE at `formal/DesignRule.lean`.
+- Stage 527. Docs says PROVED at `docs/stages/527_CostlyScale.md:3`. Lean says NONE at `formal/CostlyScale.lean`.
+- Stage 528. Docs says PARTIAL at `docs/stages/528_BeliefGrowth.md:3`. Lean says NONE at `formal/BeliefGrowth.lean`.
+- Stage 529. Docs says PROVED at `docs/stages/529_Restructuring.md:3`. Lean says NONE at `formal/Restructuring.lean`.
+- Stage 530. Docs says PROVED at `docs/stages/530_Lifecycle.md:3`. Lean says NONE at `formal/Lifecycle.lean`.
+- Stage 531. Docs says PROVED at `docs/stages/531_ShareDynamics.md:3`. Lean says NONE at `formal/ShareDynamics.lean`.
+- Stage 532. Docs says PARTIAL at `docs/stages/532_EvidenceInterface.md:3`. Lean says NONE at `formal/EvidenceInterface.lean`.
+- Stage 533. Docs says PROVED at `docs/stages/533_ConcavePeak.md:3`. Lean says NONE at `formal/ConcavePeak.lean`.
+- Stage 533b. Docs says PROVED at `docs/stages/533b_CombinedGrid.md:3`. Lean says NONE at `formal/CombinedGrid.lean`.
+- Stage 535. Docs says PROVED at `docs/stages/535_MarketSelection.md:3`. Lean says NONE at `formal/MarketSelection.lean`.
+- Stage 540. Docs says PROVED at `docs/stages/540_ScaleVote.md:3`. Lean says NONE at `formal/ScaleVote.lean`.
+- Stage 564. Docs says PROVED at `docs/stages/564_SmallIssuance.md:3`. Lean says NONE at `formal/SmallIssuance.lean`.
+- Stage 567. Docs says NEGATIVE at `docs/stages/567_LowRiskAversion.md:3`. Lean says NONE at `formal/LowRiskAversion.lean`.
+- Stage 571. Docs says PROVED at `docs/stages/571_LogCapFloor.md:3`. Lean says NONE at `formal/LogCapFloor.lean`.
+- Stage 574. Docs says PROVED at `docs/stages/574_UtilFloor.md:3`. Lean says NONE at `formal/UtilFloor.lean`.
+- Stage 587. Docs says PROVED at `docs/stages/587_PairEqualisation.md:3`. Lean says NONE at `formal/PairEqualisation.lean`.
+- Stage 588. Docs says PROVED at `docs/stages/588_KnifeEdgeEqualisation.md:3`. Lean says NONE at `formal/KnifeEdgeEqualisation.lean`.
+- Stage 589. Docs says PROVED at `docs/stages/589_ManyEqualisation.md:3`. Lean says NONE at `formal/ManyEqualisation.lean`.
+- Stage 590. Docs says NEGATIVE at `docs/stages/590_ManyTrap.md:3`. Lean says NONE at `formal/ManyTrap.lean`.
+- Stage 591. Docs says NEGATIVE at `docs/stages/591_ManyThreshold.md:3`. Lean says NONE at `formal/ManyThreshold.lean`.
+- Stage 592. Docs says PROVED at `docs/stages/592_KnifeWander.md:3`. Lean says NONE at `formal/KnifeWander.lean`.
+- Stage 593. Docs says PROVED at `docs/stages/593_ManyExact.md:3`. Lean says NONE at `formal/ManyExact.lean`.
+- Stage 594. Docs says PROVED at `docs/stages/594_KnifeReturn.md:3`. Lean says NONE at `formal/KnifeReturn.lean`.
+- Stage 608. Docs says PARTIAL at `docs/stages/608_ContribContraction.md:3`. Lean says NONE at `formal/ContribContraction.lean`.
+- Stage 634. Docs says PARTIAL at `docs/stages/634_KnifeBirkhoff.md:3`. Lean says NONE at `formal/KnifeBirkhoff.lean`.
+- Stage 651. Docs says PARTIAL at `docs/stages/651_EquilibriumContinuity.md:3`. Lean says NONE at `formal/EquilibriumContinuity.lean`.
+- Stage 737. Docs says PARTIAL at `docs/stages/737_NegishiIncome.md:3`. Lean says NONE at `formal/NegishiIncome.lean`.
+- Stage 738. Docs says PROVED at `docs/stages/738_NegishiContinuity.md:3`. Lean says NONE at `formal/NegishiContinuity.lean`.
+- Stage 739. Docs says PARTIAL at `docs/stages/739_StochasticInfinite.md:3`. Lean says NONE at `formal/StochasticInfinite.lean`.
+- Stage 740. Docs says PROVED at `docs/stages/740_LogInfinite.md:3`. Lean says NONE at `formal/LogInfinite.lean`.
+- Stage 741. Docs says PARTIAL at `docs/stages/741_MarkovLimit.md:3`. Lean says NONE at `formal/MarkovLimit.lean`.
+- Stage 787. Docs says PROVED at `docs/stages/787_FundedCycle.md:3`. Lean says NONE at `formal/FundedCycle.lean`.
+- Stage 790. Docs says PROVED at `docs/stages/790_DisputedFund.md:3`. Lean says NONE at `formal/DisputedFund.lean`.
+- Stage 791. Docs says PROVED at `docs/stages/791_FormedCycle.md:3`. Lean says NONE at `formal/FormedCycle.lean`.
+- Stage 792. Docs says PROVED at `docs/stages/792_DividendFloor.md:3`. Lean says NONE at `formal/DividendFloor.lean`.
+- Stage 793. Docs says PROVED at `docs/stages/793_FormedDispute.md:3`. Lean says NONE at `formal/FormedDispute.lean`.
+- Stage 794. Docs says PROVED at `docs/stages/794_AnticipatedCycle.md:3`. Lean says NONE at `formal/AnticipatedCycle.lean`.
+- Stage 795. Docs says PARTIAL at `docs/stages/795_ForwardFormation.md:3`. Lean says NONE at `formal/ForwardFormation.lean`.
+- Stage 796. Docs says PROVED at `docs/stages/796_RecurrentFloor.md:3`. Lean says NONE at `formal/RecurrentFloor.lean`.
+- Stage 797. Docs says PROVED at `docs/stages/797_SeededClaim.md:3`. Lean says NONE at `formal/SeededClaim.lean`.
+- Stage 798. Docs says PROVED at `docs/stages/798_ExpectedFloor.md:3`. Lean says NONE at `formal/ExpectedFloor.lean`.
+- Stage 799. Docs says PARTIAL at `docs/stages/799_LaterClaims.md:3`. Lean says NONE at `formal/LaterClaims.lean`.
+- Stage 800. Docs says PROVED at `docs/stages/800_ReducedContinuity.md:3`. Lean says NONE at `formal/ReducedContinuity.lean`.
+- Stage 801. Docs says PARTIAL at `docs/stages/801_SustainablePayout.md:3`. Lean says NONE at `formal/SustainablePayout.lean`.
+- Stage 802. Docs says PROVED at `docs/stages/802_FairShares.md:3`. Lean says NONE at `formal/FairShares.lean`.
+- Stage 803. Docs says PROVED at `docs/stages/803_TrancheContract.md:3`. Lean says NONE at `formal/TrancheContract.lean`.
+- Stage 804. Docs says PROVED at `docs/stages/804_DerivedReliability.md:3`. Lean says NONE at `formal/DerivedReliability.lean`.
+- Stage 805. Docs says PROVED at `docs/stages/805_ClaimsIncentive.md:3`. Lean says NONE at `formal/ClaimsIncentive.lean`.
+- Stage 806. Docs says PROVED at `docs/stages/806_ConstitutionEquilibrium.md:3`. Lean says NONE at `formal/ConstitutionEquilibrium.lean`.
+- Stage 807. Docs says PROVED at `docs/stages/807_ShockIncidence.md:3`. Lean says NONE at `formal/ShockIncidence.lean`.
+- Stage 808. Docs says PROVED at `docs/stages/808_RiskTransfer.md:3`. Lean says NONE at `formal/RiskTransfer.lean`.
+- Stage 809. Docs says PROVED at `docs/stages/809_DebtCascade.md:3`. Lean says NONE at `formal/DebtCascade.lean`.
+- Stage 810. Docs says PROVED at `docs/stages/810_CurrencyMismatch.md:3`. Lean says NONE at `formal/CurrencyMismatch.lean`.
+- Stage 811. Docs says PROVED at `docs/stages/811_ObsolescenceGap.md:3`. Lean says NONE at `formal/ObsolescenceGap.lean`.
+- Stage 812. Docs says PROVED at `docs/stages/812_ObsolescenceReserve.md:3`. Lean says NONE at `formal/ObsolescenceReserve.lean`.
+- Stage 813. Docs says PROVED at `docs/stages/813_NetFX.md:3`. Lean says NONE at `formal/NetFX.lean`.
+- Stage 814. Docs says PROVED at `docs/stages/814_ImportedCapital.md:3`. Lean says NONE at `formal/ImportedCapital.lean`.
+- Stage 815. Docs says PROVED at `docs/stages/815_EnergyAllocation.md:3`. Lean says NONE at `formal/EnergyAllocation.lean`.
+- Stage 816. Docs says PROVED at `docs/stages/816_AllocationVote.md:3`. Lean says NONE at `formal/AllocationVote.lean`.
+- Stage 817. Docs says PROVED at `docs/stages/817_EnergyFundEquilibrium.md:3`. Lean says NONE at `formal/EnergyFundEquilibrium.lean`.
+- Stage 818. Docs says PROVED at `docs/stages/818_LossReserve.md:3`. Lean says NONE at `formal/LossReserve.lean`.
+- Stage 819. Docs says PROVED at `docs/stages/819_ChosenContributions.md:3`. Lean says NONE at `formal/ChosenContributions.lean`.
+- Stage 820. Docs says PROVED at `docs/stages/820_TrancheFromProduction.md:3`. Lean says NONE at `formal/TrancheFromProduction.lean`.
+- Stage 821. Docs says PROVED at `docs/stages/821_EvidenceMechanism.md:3`. Lean says NONE at `formal/EvidenceMechanism.lean`.
+- Stage 822. Docs says PROVED at `docs/stages/822_WelfareObjective.md:3`. Lean says NONE at `formal/WelfareObjective.lean`.
+- Stage 823. Docs says PROVED at `docs/stages/823_ProductiveConstitution.md:3`. Lean says NONE at `formal/ProductiveConstitution.lean`.
+- Stage 824. Docs says PROVED at `docs/stages/824_GeneralEvidence.md:3`. Lean says NONE at `formal/GeneralEvidence.lean`.
+- Stage 825. Docs says PROVED at `docs/stages/825_UnanimousTranche.md:3`. Lean says NONE at `formal/UnanimousTranche.lean`.
+- Stage 826. Docs says PROVED at `docs/stages/826_RepeatedShocks.md:3`. Lean says NONE at `formal/RepeatedShocks.lean`.
+- Stage 827. Docs says PROVED at `docs/stages/827_IncomeFixedPoint.md:3`. Lean says NONE at `formal/IncomeFixedPoint.lean`.
+- Stage 828. Docs says PROVED at `docs/stages/828_EnergyFundFeasible.md:3`. Lean says NONE at `formal/EnergyFundFeasible.lean`.
+- Stage 829. Docs says PROVED at `docs/stages/829_ReserveChoice.md:3`. Lean says NONE at `formal/ReserveChoice.lean`.
+- Stage 830. Docs says PROVED at `docs/stages/830_JointConstitution.md:3`. Lean says NONE at `formal/JointConstitution.lean`.
+- Stage 831. Docs says PROVED at `docs/stages/831_EnergyConstitution.md:3`. Lean says NONE at `formal/EnergyConstitution.lean`.
+- Stage 832. Docs says PROVED at `docs/stages/832_UnifiedConstitution.md:3`. Lean says NONE at `formal/UnifiedConstitution.lean`.
+- Stage 833. Docs says PROVED at `docs/stages/833_ConstitutionUnique.md:3`. Lean says NONE at `formal/ConstitutionUnique.lean`.
+- Stage 834. Docs says PROVED at `docs/stages/834_MultiFund.md:3`. Lean says NONE at `formal/MultiFund.lean`.
+- Stage 835. Docs says PROVED at `docs/stages/835_ConstitutionTransition.md:3`. Lean says NONE at `formal/ConstitutionTransition.lean`.
+- Stage 836. Docs says PROVED at `docs/stages/836_StepMultiState.md:3`. Lean says NONE at `formal/StepMultiState.lean`.
+- Stage 837. Docs says PROVED at `docs/stages/837_ForwardUnique.md:3`. Lean says NONE at `formal/ForwardUnique.lean`.
+- Stage 838. Docs says PROVED at `docs/stages/838_RegimeChange.md:3`. Lean says NONE at `formal/RegimeChange.lean`.
+- Stage 839. Docs says PROVED at `docs/stages/839_DynamicEconomy.md:3`. Lean says NONE at `formal/DynamicEconomy.lean`.
+- Stage 840. Docs says PROVED at `docs/stages/840_SequentialEconomy.md:3`. Lean says NONE at `formal/SequentialEconomy.lean`.
+- Stage 841. Docs says PARTIAL at `docs/stages/841_ProductiveOwnershipGE.md:3`. Lean says NONE at `formal/ProductiveOwnershipGE.lean`.
+- Stage 842. Docs says PARTIAL at `docs/stages/842_GrossSubstitutes.md:3`. Lean says NONE at `formal/GrossSubstitutes.lean`.
+- Stage 843. Docs says PROVED at `docs/stages/843_InfiniteSequential.md:3`. Lean says NONE at `formal/InfiniteSequential.lean`.
+- Stage 845. Docs says PROVED at `docs/stages/845_MultiFundUnique.md:3`. Lean says NONE at `formal/MultiFundUnique.lean`.
+- Stage 846. Docs says PROVED at `docs/stages/846_IntegratedOwnershipEconomy.md:3`. Lean says NONE at `formal/IntegratedOwnershipEconomy.lean`.
+- Stage 847. Docs says PROVED at `docs/stages/847_DynamicIntegratedEconomy.md:3`. Lean says NONE at `formal/DynamicIntegratedEconomy.lean`.
+- Stage 849. Docs says NEGATIVE at `docs/stages/849_ConcaveSMDImpossibility.md:3`. Lean says NONE at `formal/ConcaveSMDImpossibility.lean`.
+- Stage 850. Docs says PROVED at `docs/stages/850_LogShockUnboundedR.md:3`. Lean says NONE at `formal/LogShockUnboundedR.lean`.
+- Stage 851. Docs says PROVED at `docs/stages/851_UniquenessBoundaries.md:3`. Lean says NONE at `formal/UniquenessBoundaries.lean`.
+- Stage 853. Docs says PROVED at `docs/stages/853_RiskSharingContracts.md:3`. Lean says NONE at `formal/RiskSharingContracts.lean`.
+- Stage 854. Docs says PROVED at `docs/stages/854_EndogenousEntryScale.md:3`. Lean says NONE at `formal/EndogenousEntryScale.lean`.
+- Stage 855. Docs says PROVED at `docs/stages/855_AdversarialEvidenceGE.md:3`. Lean says NONE at `formal/AdversarialEvidenceGE.lean`.
+- Stage 858. Docs says PROVED at `docs/stages/858_RadiiPolynomialCertifiedGE.md:3`. Lean says NONE at `formal/RadiiPolynomialCertifiedGE.lean`.
+- Stage 859. Docs says PARTIAL at `docs/stages/859_MonotoneBoxConvergence.md:3`. Lean says NONE at `formal/MonotoneBoxConvergence.lean`.
+- Stage 860. Docs says PROVED at `docs/stages/860_SupermodularFundCompetition.md:3`. Lean says NONE at `formal/SupermodularFundCompetition.lean`.
+- Stage 861. Docs says PROVED at `docs/stages/861_AverageRewardReserveControl.md:3`. Lean says NONE at `formal/AverageRewardReserveControl.lean`.
+- Stage 862. Docs says PROVED at `docs/stages/862_ConvexOrderRiskSharing.md:3`. Lean says NONE at `formal/ConvexOrderRiskSharing.lean`.
+- Stage 863. Docs says PROVED at `docs/stages/863_OwnershipFundCore.md:3`. Lean says NONE at `formal/OwnershipFundCore.lean`.
+- Stage 864. Docs says PROVED at `docs/stages/864_StrategyProofAllocationVCG.md:3`. Lean says NONE at `formal/StrategyProofAllocationVCG.lean`.
+- Stage 865. Docs says PARTIAL at `docs/stages/865_AlphaFairOwnershipDistribution.md:3`. Lean says NONE at `formal/AlphaFairOwnershipDistribution.lean`.
+- Stage 866. Docs says PROVED at `docs/stages/866_OwnershipAMMAndConsensus.md:3`. Lean says NONE at `formal/OwnershipAMMAndConsensus.lean`.
+- Stage 867. Docs says PROVED at `docs/stages/867_SeveralFundSharpness.md:3`. Lean says NONE at `formal/SeveralFundSharpness.lean`.
+- Stage 868. Docs says NEGATIVE at `docs/stages/868_LogPlusOverlapBoundary.md:3`. Lean says NONE at `formal/LogPlusOverlapBoundary.lean`.
+- Stage 869. Docs says PROVED at `docs/stages/869_PerfectForesightOwnershipPath.md:3`. Lean says NONE at `formal/PerfectForesightOwnershipPath.lean`.
+- Stage 870. Docs says PROVED at `docs/stages/870_CESGrossSubstitutesBoundary.md:3`. Lean says NONE at `formal/CESGrossSubstitutesBoundary.lean`.
+- Stage 872. Docs says PROVED at `docs/stages/872_ProducedCapitalPath.md:3`. Lean says NONE at `formal/ProducedCapitalPath.lean`.
+- Stage 873. Docs says PROVED at `docs/stages/873_FundedProducedPath.md:3`. Lean says NONE at `formal/FundedProducedPath.lean`.
+- Stage 874. Docs says PROVED at `docs/stages/874_ClosedProducedPath.md:3`. Lean says NONE at `formal/ClosedProducedPath.lean`.
+- Stage 875. Docs says PROVED at `docs/stages/875_HawkinsSimon.md:3`. Lean says NONE at `formal/HawkinsSimon.lean`.
+- Stage 876. Docs says PROVED at `docs/stages/876_SelfReproduction.md:3`. Lean says NONE at `formal/SelfReproduction.lean`.
+- Stage 877. Docs says PARTIAL at `docs/stages/877_ReproducibleFundedEconomy.md:3`. Lean says NONE at `formal/ReproducibleFundedEconomy.lean`.
+- Stage 878. Docs says PARTIAL at `docs/stages/878_StationaryOwnershipEquilibrium.md:3`. Lean says NONE at `formal/StationaryOwnershipEquilibrium.lean`.
+- Stage 879. Docs says PROVED at `docs/stages/879_BalancedGrowth.md:3`. Lean says NONE at `formal/BalancedGrowth.lean`.
+- Stage 880. Docs says PARTIAL at `docs/stages/880_GrowingFundedEquilibrium.md:3`. Lean says NONE at `formal/GrowingFundedEquilibrium.lean`.
+- Stage 881. Docs says PROVED at `docs/stages/881_ReciprocalOwnership.md:3`. Lean says NONE at `formal/ReciprocalOwnership.lean`.
+- Stage 882. Docs says PROVED at `docs/stages/882_VotedOwnership.md:3`. Lean says NONE at `formal/VotedOwnership.lean`.
+- Stage 883. Docs says PROVED at `docs/stages/883_ForwardVoting.md:3`. Lean says NONE at `formal/ForwardVoting.lean`.
+- Stage 884. Docs says PARTIAL at `docs/stages/884_VotedPricedIssuance.md:3`. Lean says NONE at `formal/VotedPricedIssuance.lean`.
+- Stage 885. Docs says PARTIAL at `docs/stages/885_GrantSaving.md:3`. Lean says NONE at `formal/GrantSaving.lean`.
+- Stage 886. Docs says PARTIAL at `docs/stages/886_HorizonConvergence.md:3`. Lean says NONE at `formal/HorizonConvergence.lean`.
+- Stage 887. Docs says PROVED at `docs/stages/887_NoArbitrageIssue.md:3`. Lean says NONE at `formal/NoArbitrageIssue.lean`.
+- Stage 888. Docs says PROVED at `docs/stages/888_TwoHouseholdJoint.md:3`. Lean says NONE at `formal/TwoHouseholdJoint.lean`.
+- Stage 889. Docs says PARTIAL at `docs/stages/889_HorizonGap.md:3`. Lean says NONE at `formal/HorizonGap.lean`.
+- Stage 890. Docs says PROVED at `docs/stages/890_SincereVoting.md:3`. Lean says NONE at `formal/SincereVoting.lean`.
+- Stage 891. Docs says PROVED at `docs/stages/891_ShareWeightedVoting.md:3`. Lean says NONE at `formal/ShareWeightedVoting.lean`.
+- Stage 892. Docs says PROVED at `docs/stages/892_TwoHouseholdRate.md:3`. Lean says NONE at `formal/TwoHouseholdRate.lean`.
+- Stage 893. Docs says PROVED at `docs/stages/893_EqualPatienceN.md:3`. Lean says NONE at `formal/EqualPatienceN.lean`.
+- Stage 894. Docs says PARTIAL at `docs/stages/894_CashLimitedIssue.md:3`. Lean says NONE at `formal/CashLimitedIssue.lean`.
+- Stage 895. Docs says PROVED at `docs/stages/895_ZeroSumShortfall.md:3`. Lean says NONE at `formal/ZeroSumShortfall.lean`.
+- Stage 896. Docs says PARTIAL at `docs/stages/896_CashShareBidders.md:3`. Lean says NONE at `formal/CashShareBidders.lean`.
+- Stage 897. Docs says PROVED at `docs/stages/897_RankPreservation.md:3`. Lean says NONE at `formal/RankPreservation.lean`.
+- Stage 898. Docs says PROVED at `docs/stages/898_VaryingIssueConvergence.md:3`. Lean says NONE at `formal/VaryingIssueConvergence.lean`.
+- Stage 899. Docs says PARTIAL at `docs/stages/899_CashTransferFormula.md:3`. Lean says NONE at `formal/CashTransferFormula.lean`.
+- Stage 900. Docs says PARTIAL at `docs/stages/900_CreditClosesGap.md:3`. Lean says NONE at `formal/CreditClosesGap.lean`.
+- Stage 901. Docs says PROVED at `docs/stages/901_RankStrict.md:3`. Lean says NONE at `formal/RankStrict.lean`.
+- Stage 902. Docs says PARTIAL at `docs/stages/902_HorizonGapLimit.md:3`. Lean says NONE at `formal/HorizonGapLimit.lean`.
+- Stage 903. Docs says NEGATIVE at `docs/stages/903_NoGrantConcentration.md:3`. Lean says NONE at `formal/NoGrantConcentration.lean`.
+- Stage 904. Docs says PROVED at `docs/stages/904_GrantKeepsEveryone.md:3`. Lean says NONE at `formal/GrantKeepsEveryone.lean`.
+- Stage 905. Docs says PROVED at `docs/stages/905_VaryingJoint.md:3`. Lean says NONE at `formal/VaryingJoint.lean`.
+- Stage 906. Docs says PROVED at `docs/stages/906_RankVarying.md:3`. Lean says NONE at `formal/RankVarying.lean`.
+- Stage 907. Docs says PROVED at `docs/stages/907_ConstrainedEuler.md:3`. Lean says NONE at `formal/ConstrainedEuler.lean`.
+- Stage 908. Docs says PARTIAL at `docs/stages/908_StationaryHolder.md:3`. Lean says NONE at `formal/StationaryHolder.lean`.
+- Stage 909. Docs says PROVED at `docs/stages/909_ConstrainedShares.md:3`. Lean says NONE at `formal/ConstrainedShares.lean`.
+- Stage 910. Docs says PARTIAL at `docs/stages/910_ConstrainedJointState.md:3`. Lean says NONE at `formal/ConstrainedJointState.lean`.
+- Stage 911. Docs says PROVED at `docs/stages/911_StationaryUniqueN.md:3`. Lean says NONE at `formal/StationaryUniqueN.lean`.
+- Stage 912. Docs says PROVED at `docs/stages/912_RestingEquality.md:3`. Lean says NONE at `formal/RestingEquality.lean`.
+- Stage 913. Docs says PROVED at `docs/stages/913_GrowingGrantHandToMouth.md:3`. Lean says NONE at `formal/GrowingGrantHandToMouth.lean`.
+- Stage 914. Docs says PROVED at `docs/stages/914_ConstrainedWelfare.md:3`. Lean says NONE at `formal/ConstrainedWelfare.lean`.
+- Stage 915. Docs says PARTIAL at `docs/stages/915_SpendDownOne.md:3`. Lean says NONE at `formal/SpendDownOne.lean`.
+- Stage 916. Docs says PROVED at `docs/stages/916_ModifiedGoldenRule.md:3`. Lean says NONE at `formal/ModifiedGoldenRule.lean`.
+- Stage 917. Docs says PROVED at `docs/stages/917_ProductionHolder.md:3`. Lean says NONE at `formal/ProductionHolder.lean`.
+- Stage 918. Docs says PROVED at `docs/stages/918_ConstraintLowersShares.md:3`. Lean says NONE at `formal/ConstraintLowersShares.lean`.
+- Stage 919. Docs says NEGATIVE at `docs/stages/919_TopTieSplit.md:3`. Lean says NONE at `formal/TopTieSplit.lean`.
+- Stage 920. Docs says PARTIAL at `docs/stages/920_SpendDownGeometric.md:3`. Lean says NONE at `formal/SpendDownGeometric.lean`.
+- Stage 921. Docs says PROVED at `docs/stages/921_WageGrant.md:3`. Lean says NONE at `formal/WageGrant.lean`.
+- Stage 922. Docs says PROVED at `docs/stages/922_DepreciationGolden.md:3`. Lean says NONE at `formal/DepreciationGolden.lean`.
+- Stage 923. Docs says PROVED at `docs/stages/923_DepreciationWage.md:3`. Lean says NONE at `formal/DepreciationWage.lean`.
+- Stage 924. Docs says NEGATIVE at `docs/stages/924_OnlyTopHolds.md:3`. Lean says NONE at `formal/OnlyTopHolds.lean`.
+- Stage 925. Docs says PROVED at `docs/stages/925_UnequalLabour.md:3`. Lean says NONE at `formal/UnequalLabour.lean`.
+- Stage 926. Docs says PROVED at `docs/stages/926_SpendDownOneExists.md:3`. Lean says NONE at `formal/SpendDownOneExists.lean`.
+- Stage 927. Docs says PROVED at `docs/stages/927_ClosedLoop.md:3`. Lean says NONE at `formal/ClosedLoop.lean`.
+- Stage 928. Docs says PROVED at `docs/stages/928_FactorShares.md:3`. Lean says NONE at `formal/FactorShares.lean`.
+- Stage 929. Docs says PROVED at `docs/stages/929_LabourIssuance.md:3`. Lean says NONE at `formal/LabourIssuance.lean`.
+- Stage 930. Docs says NEGATIVE at `docs/stages/930_TieContinuum.md:3`. Lean says NONE at `formal/TieContinuum.lean`.
+- Stage 931. Docs says PROVED at `docs/stages/931_LargeEconomy.md:3`. Lean says NONE at `formal/LargeEconomy.lean`.
+- Stage 932. Docs says PROVED at `docs/stages/932_PatienceSpillover.md:3`. Lean says NONE at `formal/PatienceSpillover.lean`.
+- Stage 933. Docs says PROVED at `docs/stages/933_IssuanceLevers.md:3`. Lean says NONE at `formal/IssuanceLevers.lean`.
+- Stage 934. Docs says PROVED at `docs/stages/934_LabourAlignment.md:3`. Lean says NONE at `formal/LabourAlignment.lean`.
+- Stage 935. Docs says PROVED at `docs/stages/935_TFPSpillover.md:3`. Lean says NONE at `formal/TFPSpillover.lean`.
+- Stage 936. Docs says PROVED at `docs/stages/936_CapitalOutput.md:3`. Lean says NONE at `formal/CapitalOutput.lean`.
+- Stage 937. Docs says PROVED at `docs/stages/937_DynamicEfficiency.md:3`. Lean says NONE at `formal/DynamicEfficiency.lean`.
+- Stage 938. Docs says PROVED at `docs/stages/938_SavingRate.md:3`. Lean says NONE at `formal/SavingRate.lean`.
+- Stage 939. Docs says PROVED at `docs/stages/939_TieEqualStep.md:3`. Lean says NONE at `formal/TieEqualStep.lean`.
+- Stage 940. Docs says PROVED at `docs/stages/940_TieConvergence.md:3`. Lean says NONE at `formal/TieConvergence.lean`.
+- Stage 941. Docs says PROVED at `docs/stages/941_TieLimitShares.md:3`. Lean says NONE at `formal/TieLimitShares.lean`.
+- Stage 942. Docs says NEGATIVE at `docs/stages/942_TieNoMixing.md:3`. Lean says NONE at `formal/TieNoMixing.lean`.
+- Stage 943. Docs says PROVED at `docs/stages/943_PathResources.md:3`. Lean says NONE at `formal/PathResources.lean`.
+- Stage 944. Docs says PROVED at `docs/stages/944_ClosedLoopLabour.md:3`. Lean says NONE at `formal/ClosedLoopLabour.lean`.
+- Stage 945. Docs says PARTIAL at `docs/stages/945_TransitionPath.md:3`. Lean says NONE at `formal/TransitionPath.lean`.
+- Stage 946. Docs says PROVED at `docs/stages/946_TransitionEuler.md:3`. Lean says NONE at `formal/TransitionEuler.lean`.
+- Stage 947. Docs says PROVED at `docs/stages/947_TransitionOptimal.md:3`. Lean says NONE at `formal/TransitionOptimal.lean`.
+- Stage 948. Docs says PROVED at `docs/stages/948_TransitionValue.md:3`. Lean says NONE at `formal/TransitionValue.lean`.
+- Stage 949. Docs says PROVED at `docs/stages/949_TransitionWages.md:3`. Lean says NONE at `formal/TransitionWages.lean`.
+- Stage 950. Docs says NEGATIVE at `docs/stages/950_TransitionWorkersSave.md:3`. Lean says NONE at `formal/TransitionWorkersSave.lean`.
+- Stage 951. Docs says PROVED at `docs/stages/951_SolowStep.md:3`. Lean says NONE at `formal/SolowStep.lean`.
+- Stage 952. Docs says PROVED at `docs/stages/952_SolowConverge.md:3`. Lean says NONE at `formal/SolowConverge.lean`.
+- Stage 953. Docs says PROVED at `docs/stages/953_LabourChoice.md:3`. Lean says NONE at `formal/LabourChoice.lean`.
+- Stage 954. Docs says PROVED at `docs/stages/954_LabourIncomeEffect.md:3`. Lean says NONE at `formal/LabourIncomeEffect.lean`.
+- Stage 955. Docs says PROVED at `docs/stages/955_UnequalSaveClosed.md:3`. Lean says NONE at `formal/UnequalSaveClosed.lean`.
+- Stage 956. Docs says PROVED at `docs/stages/956_UnequalSaveTakeover.md:3`. Lean says NONE at `formal/UnequalSaveTakeover.lean`.
+- Stage 957. Docs says PROVED at `docs/stages/957_WorkersInelastic.md:3`. Lean says NONE at `formal/WorkersInelastic.lean`.
+- Stage 958. Docs says PROVED at `docs/stages/958_HolderLabour.md:3`. Lean says NONE at `formal/HolderLabour.lean`.
+- Stage 959. Docs says PROVED at `docs/stages/959_SolowBridge.md:3`. Lean says NONE at `formal/SolowBridge.lean`.
+- Stage 960. Docs says PROVED at `docs/stages/960_SolowGoldenSaving.md:3`. Lean says NONE at `formal/SolowGoldenSaving.lean`.
+- Stage 961. Docs says PROVED at `docs/stages/961_TwoSaverSplit.md:3`. Lean says NONE at `formal/TwoSaverSplit.lean`.
+- Stage 962. Docs says PROVED at `docs/stages/962_TwoSaverUnique.md:3`. Lean says NONE at `formal/TwoSaverUnique.lean`.
+- Stage 963. Docs says PROVED at `docs/stages/963_TwoSaverMonotone.md:3`. Lean says NONE at `formal/TwoSaverMonotone.lean`.
+- Stage 964. Docs says PROVED at `docs/stages/964_TwoSaverConverge.md:3`. Lean says NONE at `formal/TwoSaverConverge.lean`.
+- Stage 965. Docs says PROVED at `docs/stages/965_HolderFixedPoint.md:3`. Lean says NONE at `formal/HolderFixedPoint.lean`.
+- Stage 966. Docs says PROVED at `docs/stages/966_LabourCapitalCRS.md:3`. Lean says NONE at `formal/LabourCapitalCRS.lean`.
+- Stage 967. Docs says PROVED at `docs/stages/967_ManySaverReduce.md:3`. Lean says NONE at `formal/ManySaverReduce.lean`.
+- Stage 968. Docs says PROVED at `docs/stages/968_ManySaverExist.md:3`. Lean says NONE at `formal/ManySaverExist.lean`.
+- Stage 969. Docs says PROVED at `docs/stages/969_ManySaverUnique.md:3`. Lean says NONE at `formal/ManySaverUnique.lean`.
+- Stage 970. Docs says PROVED at `docs/stages/970_ManySaverOrder.md:3`. Lean says NONE at `formal/ManySaverOrder.lean`.
+- Stage 971. Docs says PROVED at `docs/stages/971_ManySaverUnequal.md:3`. Lean says NONE at `formal/ManySaverUnequal.lean`.
+- Stage 972. Docs says PROVED at `docs/stages/972_CommonSavingShock.md:3`. Lean says NONE at `formal/CommonSavingShock.lean`.
+- Stage 973. Docs says PROVED at `docs/stages/973_ManySaverBounds.md:3`. Lean says NONE at `formal/ManySaverBounds.lean`.
+- Stage 974. Docs says PROVED at `docs/stages/974_HolderHoursResponse.md:3`. Lean says NONE at `formal/HolderHoursResponse.lean`.
+- Stage 975. Docs says PROVED at `docs/stages/975_JointResources.md:3`. Lean says NONE at `formal/JointResources.lean`.
+- Stage 976. Docs says PROVED at `docs/stages/976_HolderIdleThreshold.md:3`. Lean says NONE at `formal/HolderIdleThreshold.lean`.
+- Stage 977. Docs says PROVED at `docs/stages/977_JointUnique.md:3`. Lean says NONE at `formal/JointUnique.lean`.
+- Stage 978. Docs says PROVED at `docs/stages/978_JointHolderHours.md:3`. Lean says NONE at `formal/JointHolderHours.lean`.
+- Stage 979. Docs says PROVED at `docs/stages/979_RamseyConcave.md:3`. Lean says NONE at `formal/RamseyConcave.lean`.
+- Stage 980. Docs says PROVED at `docs/stages/980_RamseySufficient.md:3`. Lean says NONE at `formal/RamseySufficient.lean`.
+- Stage 981. Docs says PROVED at `docs/stages/981_RamseyStationary.md:3`. Lean says NONE at `formal/RamseyStationary.lean`.
+- Stage 982. Docs says PROVED at `docs/stages/982_GoldenCompare.md:3`. Lean says NONE at `formal/GoldenCompare.lean`.
+- Stage 983. Docs says PROVED at `docs/stages/983_EulerDirection.md:3`. Lean says NONE at `formal/EulerDirection.lean`.
+- Stage 984. Docs says PROVED at `docs/stages/984_ManySaverMap.md:3`. Lean says NONE at `formal/ManySaverMap.lean`.
+- Stage 985. Docs says PROVED at `docs/stages/985_ManySaverInvariant.md:3`. Lean says NONE at `formal/ManySaverInvariant.lean`.
+- Stage 986. Docs says PROVED at `docs/stages/986_ManySaverRatio.md:3`. Lean says NONE at `formal/ManySaverRatio.lean`.
+- Stage 987. Docs says PROVED at `docs/stages/987_ManySaverStable.md:3`. Lean says NONE at `formal/ManySaverStable.lean`.
+- Stage 988. Docs says PROVED at `docs/stages/988_ManySaverConverge.md:3`. Lean says NONE at `formal/ManySaverConverge.lean`.
+- Stage 989. Docs says PROVED at `docs/stages/989_ManySaverBoundary.md:3`. Lean says NONE at `formal/ManySaverBoundary.lean`.
+- Stage 990. Docs says PROVED at `docs/stages/990_ManySaverRate.md:3`. Lean says NONE at `formal/ManySaverRate.lean`.
+- Stage 991. Docs says PROVED at `docs/stages/991_ManySaverForget.md:3`. Lean says NONE at `formal/ManySaverForget.lean`.
+- Stage 992. Docs says PROVED at `docs/stages/992_PatienceConverge.md:3`. Lean says NONE at `formal/PatienceConverge.lean`.
+- Stage 993. Docs says PROVED at `docs/stages/993_TiedSavers.md:3`. Lean says NONE at `formal/TiedSavers.lean`.
+- Stage 994. Docs says PROVED at `docs/stages/994_ReachableSplits.md:3`. Lean says NONE at `formal/ReachableSplits.lean`.
+- Stage 995. Docs says PROVED at `docs/stages/995_RamseyFinite.md:3`. Lean says NONE at `formal/RamseyFinite.lean`.
+- Stage 996. Docs says PROVED at `docs/stages/996_RamseyBounded.md:3`. Lean says NONE at `formal/RamseyBounded.lean`.
+- Stage 997. Docs says PROVED at `docs/stages/997_RamseyEuler.md:3`. Lean says NONE at `formal/RamseyEuler.lean`.
+- Stage 998. Docs says PROVED at `docs/stages/998_RamseyUnique.md:3`. Lean says NONE at `formal/RamseyUnique.lean`.
+- Stage 1000. Docs says PARTIAL at `docs/stages/1000_RamseySpeed.md:3`. Lean says NONE at `formal/RamseySpeed.lean`.
+- Stage 1003. Docs says PROVED at `docs/stages/1003_LabourAllTypes.md:3`. Lean says NONE at `formal/LabourAllTypes.lean`.
+- Stage 1004. Docs says PROVED at `docs/stages/1004_LabourAggregate.md:3`. Lean says NONE at `formal/LabourAggregate.lean`.
+- Stage 1005. Docs says PROVED at `docs/stages/1005_FactorPrices.md:3`. Lean says NONE at `formal/FactorPrices.lean`.
+- Stage 1006. Docs says PROVED at `docs/stages/1006_LabourEquilibrium.md:3`. Lean says NONE at `formal/LabourEquilibrium.lean`.
+- Stage 1037. Docs says NONE at `docs/stages/1037_FiatNoBubble.md`. Lean says NEGATIVE at `formal/FiatNoBubble.lean:57`.
+- Stage 1038. Docs says NONE at `docs/stages/1038_NonStationaryEquilibrium.md`. Lean says PROVED at `formal/NonStationaryEquilibrium.lean:45`.
+- Stage 1039. Docs says NONE at `docs/stages/1039_BoundaryAtlas.md`. Lean says PROVED at `formal/BoundaryAtlas.lean:43`.
+- Stage 1049. Docs says PROVED at `docs/stages/1049_StochasticBoundaries.md:15`. Lean says NONE at `formal/StochasticBoundaries.lean`.
+- Stage 1055. Docs says PARTIAL at `docs/stages/1055_CorrelatedAttesters.md:16`. Lean says NONE at `formal/CorrelatedAttesters.lean`.
+- Stage 1059. Docs says PARTIAL at `docs/stages/1059_EvidenceFinancing.md:16`. Lean says NONE at `formal/EvidenceFinancing.lean`.
+- Stage 1069. Docs says PROVED at `docs/stages/1069_EscTransition.md:18`. Lean says NONE at `formal/EscTransition.lean`.
+- Stage 1087. Docs says PROVED at `docs/stages/1087_TaxRedistribution.md:16`. Lean says NONE at `formal/TaxRedistribution.lean`.
+- Stage 1088. Docs says PROVED at `docs/stages/1088_GovernanceComparison.md:16`. Lean says NONE at `formal/GovernanceComparison.lean`.
+- Stage 1090. Docs says PROVED at `docs/stages/1090_CertifiedAlgorithms.md:14`. Lean says NONE at `formal/CertifiedAlgorithms.lean`.
+- Stage 1091. Docs says PROVED at `docs/stages/1091_ErrorBounds.md:14`. Lean says NONE at `formal/ErrorBounds.lean`.
+- Stage 1092. Docs says PROVED at `docs/stages/1092_IntervalParameters.md:13`. Lean says NONE at `formal/IntervalParameters.lean`.
+- Stage 1093. Docs says PROVED at `docs/stages/1093_ParameterRobustness.md:13`. Lean says NONE at `formal/ParameterRobustness.lean`.
+- Stage 1094. Docs says PROVED at `docs/stages/1094_ConstitutionComparison.md:13`. Lean says NONE at `formal/ConstitutionComparison.lean`.
+- Stage 1097. Docs says PROVED at `docs/stages/1097_SoftwareRefinement.md:15`. Lean says NONE at `formal/SoftwareRefinement.lean`.
+- Stage 1099. Docs says DOC at `docs/stages/1099_VerificationAtlas.md:3`. Lean says NONE at `formal/VerificationAtlas.lean`.
+- Stage 1100. Docs says PARTIAL at `docs/stages/1100_EventEconomy.md:5`. Lean says NONE at `formal/EventEconomy.lean`.
+- Stage 1101. Docs says PROVED at `docs/stages/1101_EventsToStates.md:5`. Lean says NONE at `formal/EventsToStates.lean`.
+- Stage 1102. Docs says PROVED at `docs/stages/1102_StatesToRights.md:5`. Lean says NONE at `formal/StatesToRights.lean`.
+- Stage 1103. Docs says PARTIAL at `docs/stages/1103_ContractsToProduction.md:5`. Lean says NONE at `formal/ContractsToProduction.lean`.
+- Stage 1104. Docs says PROVED at `docs/stages/1104_DynamicSettlement.md:5`. Lean says NONE at `formal/DynamicSettlement.lean`.
+- Stage 1106. Docs says PROVED at `docs/stages/1106_HouseholdSaving.md:5`. Lean says NONE at `formal/HouseholdSaving.lean`.
+- Stage 1110. Docs says PROVED at `docs/stages/1110_MarkovStationary.md:5`. Lean says NONE at `formal/MarkovStationary.lean`.
+- Stage 1111. Docs says PROVED at `docs/stages/1111_CRRAPrecaution.md:5`. Lean says NONE at `formal/CRRAPrecaution.lean`.
+- Stage 1112. Docs says PARTIAL at `docs/stages/1112_CRRATree.md:5`. Lean says NONE at `formal/CRRATree.lean`.
+- Stage 1113. Docs says PROVED at `docs/stages/1113_CRRADemandContinuity.md:5`. Lean says NONE at `formal/CRRADemandContinuity.lean`.
+- Stage 1262. Docs says PARTIAL at `docs/stages/1262_ConcentrationBounds.md:3`. Lean says NONE at `formal/ConcentrationBounds.lean`.
+- Stage 1265. Docs says PARTIAL at `docs/stages/1265_VotingRulesOnMenu.md:3`. Lean says NONE at `formal/VotingRulesOnMenu.lean`.
+- Stage 1266. Docs says PARTIAL at `docs/stages/1266_AmendmentBackwardInduction.md:3`. Lean says NONE at `formal/AmendmentBackwardInduction.lean`.
+- Stage 1267. Docs says PARTIAL at `docs/stages/1267_AmendmentCycles.md:3`. Lean says NONE at `formal/AmendmentCycles.lean`.
+- Stage 1277. Docs says PARTIAL at `docs/stages/1277_FixedPointToolkit.md:3`. Lean says NONE at `formal/MaximumTheorem.lean`.
+- Stage 1280. Docs says PARTIAL at `docs/stages/1280_StochasticCRRAInfinite.md:3`. Lean says NONE at `formal/StochasticInfinite.lean`.
+- Stage 1281. Docs says PARTIAL at `docs/stages/1281_ComputeCapitalInvariantLaw.md:3`. Lean says NONE at `formal/ComputeCapitalInvariantLaw.lean`.
+- Stage 1282. Docs says PARTIAL at `docs/stages/1282_StochasticOwnershipLimit.md:3`. Lean says NONE at `formal/StochasticOwnership.lean`.
+- Stage 1288. Docs says PARTIAL at `docs/stages/1288_InfiniteAmendmentCycles.md:3`. Lean says NONE at `formal/InfiniteAmendmentCycles.lean`.
+- Stage 1315. Docs says DOC at `docs/stages/1315_DataChecklist.md:3`. Lean says NONE, no linked Lean file found.
+- Stage 1364. Docs says PARTIAL at `docs/stages/1364_FullFormalVerificationFreeze.md:3`. Lean says NONE at `formal/CertifiedAlgorithms.lean`.
+- Stage 1463. Docs says PARTIAL at `docs/stages/1463_PostWageComparativeSimulation.md:55`. Lean says NONE, no linked Lean file found.
+- Stage 1464. Docs says PARTIAL at `docs/stages/1464_PostWageEmpiricalValidation.md:51`. Lean says NONE, no linked Lean file found.
+- Stage 1466. Docs says PARTIAL at `docs/stages/1466_PostWageProductiveOwnershipRelease.md:37`. Lean says NONE, no linked Lean file found.
+- Stage 1780. Docs says PARTIAL at `docs/stages/1780_ScopeProcessReaudit.md:3`. Lean says NONE at `formal/ScopeProcessReaudit.lean`.
+- Stage 1953. Docs says PARTIAL at `docs/stages/1953_AssetProvenanceCredential1953.md:3`. Lean says NONE at `formal/AssetProvenanceCredential1953.lean`.
+- Stage 1954. Docs says PARTIAL at `docs/stages/1954_PrivateOwnershipProof1954.md:3`. Lean says NONE at `formal/PrivateOwnershipProof1954.lean`.
+- Stage 1955. Docs says PARTIAL at `docs/stages/1955_CollateralEligibilityProof1955.md:3`. Lean says NONE at `formal/CollateralEligibilityProof1955.lean`.
+- Stage 1956. Docs says PARTIAL at `docs/stages/1956_IncomeAndCapacityProof1956.md:3`. Lean says NONE at `formal/IncomeAndCapacityProof1956.lean`.
+- Stage 1957. Docs says PARTIAL at `docs/stages/1957_VersionedContractComplianceProof1957.md:3`. Lean says NONE at `formal/VersionedContractComplianceProof1957.lean`.
+- Stage 1958. Docs says PARTIAL at `docs/stages/1958_MilestoneEvidenceAndPayment1958.md:3`. Lean says NONE at `formal/MilestoneEvidenceAndPayment1958.lean`.
+- Stage 1959. Docs says PARTIAL at `docs/stages/1959_ESCPrivacyPreservingTransaction1959.md:3`. Lean says NONE at `formal/ESCPrivacyPreservingTransaction1959.lean`.
+- Stage 1960. Docs says PARTIAL at `docs/stages/1960_PrivacyPreservingProductiveFinanceCapstone1960.md:3`. Lean says NONE at `formal/PrivacyPreservingProductiveFinanceCapstone1960.lean`.
+- Stage 1969. Docs says NONE at `docs/stages/1969_ProductivePower1969.md`. Lean says PARTIAL at `formal/ProductivePower1969.lean:56`.
+- Stage 1970. Docs says NONE at `docs/stages/1970_OwnershipPower1970.md`. Lean says PARTIAL at `formal/OwnershipPower1970.lean:34`.
+- Stage 1971. Docs says NONE at `docs/stages/1971_FinancialPower1971.md`. Lean says PARTIAL at `formal/FinancialPower1971.lean:33`.
+- Stage 1972. Docs says NONE at `docs/stages/1972_InfrastructuralPower1972.md`. Lean says PARTIAL at `formal/InfrastructuralPower1972.lean:29`.
+- Stage 1973. Docs says NONE at `docs/stages/1973_MaterialDependency1973.md`. Lean says PARTIAL at `formal/MaterialDependency1973.lean:31`.
+- Stage 1974. Docs says NONE at `docs/stages/1974_ControlRightsVsTitle1974.md`. Lean says PARTIAL at `formal/ControlRightsVsTitle1974.lean:31`.
+- Stage 1975. Docs says NONE at `docs/stages/1975_MaterialPowerConversion1975.md`. Lean says PARTIAL at `formal/MaterialPowerConversion1975.lean:33`.
+- Stage 1976. Docs says NONE at `docs/stages/1976_MaterialPowerCapstone1976.md`. Lean says PARTIAL at `formal/MaterialPowerCapstone1976.lean:57`.
+- Stage 1977. Docs says NONE at `docs/stages/1977_ObservationalPower1977.md`. Lean says PARTIAL at `formal/ObservationalPower1977.lean:34`.
+- Stage 1978. Docs says NONE at `docs/stages/1978_DataAccessAndSurveillance1978.md`. Lean says PARTIAL at `formal/DataAccessAndSurveillance1978.lean:27`.
+- Stage 1979. Docs says NONE at `docs/stages/1979_EpistemicAuthority1979.md`. Lean says PARTIAL at `formal/EpistemicAuthority1979.lean:28`.
+- Stage 1980. Docs says NONE at `docs/stages/1980_ClassificationPower1980.md`. Lean says PARTIAL at `formal/ClassificationPower1980.lean:47`.
+- Stage 1981. Docs says NONE at `docs/stages/1981_VerificationAndCredentialPower1981.md`. Lean says PARTIAL at `formal/VerificationAndCredentialPower1981.lean:29`.
+- Stage 1982. Docs says NONE at `docs/stages/1982_StandardsAndMeasurementPower1982.md`. Lean says PARTIAL at `formal/StandardsAndMeasurementPower1982.lean:29`.
+- Stage 1983. Docs says NONE at `docs/stages/1983_EpistemicDependencyAndOpacity1983.md`. Lean says PARTIAL at `formal/EpistemicDependencyAndOpacity1983.lean:35`.
+- Stage 1984. Docs says NONE at `docs/stages/1984_EpistemicPowerCapstone1984.md`. Lean says PARTIAL at `formal/EpistemicPowerCapstone1984.lean:37`.
+- Stage 1985. Docs says NONE at `docs/stages/1985_ContractualLegalPower1985.md`. Lean says PARTIAL at `formal/ContractualLegalPower1985.lean:41`.
+- Stage 1986. Docs says NONE at `docs/stages/1986_ConstitutionalRulemakingPower1986.md`. Lean says PARTIAL at `formal/ConstitutionalRulemakingPower1986.lean:32`.
+- Stage 1987. Docs says NONE at `docs/stages/1987_EnforcementCoercivePower1987.md`. Lean says PARTIAL at `formal/EnforcementCoercivePower1987.lean:28`.
+- Stage 1988. Docs says NONE at `docs/stages/1988_OrganisationalCoordinationPower1988.md`. Lean says PARTIAL at `formal/OrganisationalCoordinationPower1988.lean:31`.
+- Stage 1989. Docs says NONE at `docs/stages/1989_DelegatedAndJurisdictionalAuthority1989.md`. Lean says PARTIAL at `formal/DelegatedAndJurisdictionalAuthority1989.lean:29`.
+- Stage 1990. Docs says NONE at `docs/stages/1990_AuthoritySeparation1990.md`. Lean says PARTIAL at `formal/AuthoritySeparation1990.lean:40`.
+- Stage 1991. Docs says NONE at `docs/stages/1991_InstitutionalDependenceAndVeto1991.md`. Lean says PARTIAL at `formal/InstitutionalDependenceAndVeto1991.lean:30`.
+- Stage 1992. Docs says NONE at `docs/stages/1992_InstitutionalPowerCapstone1992.md`. Lean says PARTIAL at `formal/InstitutionalPowerCapstone1992.lean:39`.
+- Stage 1993. Docs says NONE at `docs/stages/1993_AgendaAttentionPower1993.md`. Lean says PARTIAL at `formal/AgendaAttentionPower1993.lean:41`.
+- Stage 1994. Docs says NONE at `docs/stages/1994_CulturalNormativePower1994.md`. Lean says PARTIAL at `formal/CulturalNormativePower1994.lean:33`.
+- Stage 1995. Docs says NONE at `docs/stages/1995_BiopoliticalPopulationPower1995.md`. Lean says PARTIAL at `formal/BiopoliticalPopulationPower1995.lean:37`.
+- Stage 1996. Docs says NONE at `docs/stages/1996_TemporalOptionSettingPower1996.md`. Lean says PARTIAL at `formal/TemporalOptionSettingPower1996.lean:32`.
+- Stage 1997. Docs says NONE at `docs/stages/1997_SocialReproductionMechanisms1997.md`. Lean says PARTIAL at `formal/SocialReproductionMechanisms1997.lean:33`.
+- Stage 1998. Docs says NONE at `docs/stages/1998_CollectiveActionAndCounterpower1998.md`. Lean says PARTIAL at `formal/CollectiveActionAndCounterpower1998.lean:40`.
+- Stage 1999. Docs says NONE at `docs/stages/1999_AgencyAndPreferenceFormation1999.md`. Lean says PARTIAL at `formal/AgencyAndPreferenceFormation1999.lean:35`.
+- Stage 2000. Docs says NONE at `docs/stages/2000_SocialTemporalPowerCapstone2000.md`. Lean says PARTIAL at `formal/SocialTemporalPowerCapstone2000.lean:70`.
+- Stage 2001. Docs says NONE at `docs/stages/2001_PowerConversionRelation2001.md`. Lean says PARTIAL at `formal/PowerConversionRelation2001.lean:58`.
+- Stage 2002. Docs says NONE at `docs/stages/2002_MaterialToFinancialPower2002.md`. Lean says PARTIAL at `formal/MaterialToFinancialPower2002.lean:31`.
+- Stage 2003. Docs says NONE at `docs/stages/2003_WealthToInstitutionalInfluence2003.md`. Lean says PARTIAL at `formal/WealthToInstitutionalInfluence2003.lean:36`.
+- Stage 2004. Docs says NONE at `docs/stages/2004_InformationToAccessPower2004.md`. Lean says PARTIAL at `formal/InformationToAccessPower2004.lean:32`.
+- Stage 2005. Docs says NONE at `docs/stages/2005_VerificationToRecognitionPower2005.md`. Lean says PARTIAL at `formal/VerificationToRecognitionPower2005.lean:33`.
+- Stage 2006. Docs says NONE at `docs/stages/2006_InstitutionalToEconomicPower2006.md`. Lean says PARTIAL at `formal/InstitutionalToEconomicPower2006.lean:32`.
+- Stage 2007. Docs says NONE at `docs/stages/2007_CrossDomainPowerFeedback2007.md`. Lean says PARTIAL at `formal/CrossDomainPowerFeedback2007.lean:59`.
+- Stage 2008. Docs says NONE at `docs/stages/2008_PowerConversionCapstone2008.md`. Lean says PARTIAL at `formal/PowerConversionCapstone2008.lean:47`.
+- Stage 2009. Docs says NONE at `docs/stages/2009_MultilayerPowerNetwork2009.md`. Lean says PARTIAL at `formal/MultilayerPowerNetwork2009.lean:70`.
+- Stage 2010. Docs says NONE at `docs/stages/2010_PowerDependencyAsymmetry2010.md`. Lean says PARTIAL at `formal/PowerDependencyAsymmetry2010.lean:34`.
+- Stage 2011. Docs says NONE at `docs/stages/2011_InfluenceCentralityVsControl2011.md`. Lean says PARTIAL at `formal/InfluenceCentralityVsControl2011.lean:43`.
+- Stage 2012. Docs says NONE at `docs/stages/2012_InstitutionalChokepointsAndCutSets2012.md`. Lean says PARTIAL at `formal/InstitutionalChokepointsAndCutSets2012.lean:32`.
+- Stage 2013. Docs says NONE at `docs/stages/2013_DomainSpecificPowerConcentration2013.md`. Lean says PARTIAL at `formal/DomainSpecificPowerConcentration2013.lean:34`.
+- Stage 2014. Docs says NONE at `docs/stages/2014_CrossDomainPowerConcentration2014.md`. Lean says PARTIAL at `formal/CrossDomainPowerConcentration2014.lean:40`.
+- Stage 2015. Docs says NONE at `docs/stages/2015_InstitutionalCaptureAndRentExtraction2015.md`. Lean says PARTIAL at `formal/InstitutionalCaptureAndRentExtraction2015.lean:38`.
+- Stage 2016. Docs says NONE at `docs/stages/2016_PowerNetworkCapstone2016.md`. Lean says PARTIAL at `formal/PowerNetworkCapstone2016.lean:47`.
+- Stage 2017. Docs says NONE at `docs/stages/2017_PowerDistributionAcrossActors2017.md`. Lean says PARTIAL at `formal/PowerDistributionAcrossActors2017.lean:62`.
+- Stage 2018. Docs says NONE at `docs/stages/2018_WithinGroupAndBetweenGroupPower2018.md`. Lean says PARTIAL at `formal/WithinGroupAndBetweenGroupPower2018.lean:20`.
+- Stage 2019. Docs says NONE at `docs/stages/2019_CapabilityVsFormalRights2019.md`. Lean says PARTIAL at `formal/CapabilityVsFormalRights2019.lean:21`.
+- Stage 2020. Docs says NONE at `docs/stages/2020_IndividualFeasibleOptionSet2020.md`. Lean says PARTIAL at `formal/IndividualFeasibleOptionSet2020.lean:29`.
+- Stage 2021. Docs says NONE at `docs/stages/2021_OptionExpansionAndForeclosure2021.md`. Lean says PARTIAL at `formal/OptionExpansionAndForeclosure2021.lean:21`.
+- Stage 2022. Docs says NONE at `docs/stages/2022_IntergenerationalPowerTransmission2022.md`. Lean says PARTIAL at `formal/IntergenerationalPowerTransmission2022.lean:31`.
+- Stage 2024. Docs says NONE at `docs/stages/2024_PowerDistributionViabilityCapstone2024.md`. Lean says PARTIAL at `formal/PowerDistributionViabilityCapstone2024.lean:35`.
+- Stage 2025. Docs says NONE at `docs/stages/2025_CollectiveBargainingAndWorkerPower2025.md`. Lean says PARTIAL at `formal/CollectiveBargainingAndWorkerPower2025.lean:58`.
+- Stage 2026. Docs says NONE at `docs/stages/2026_CompetitionAndInteroperabilityPower2026.md`. Lean says PARTIAL at `formal/CompetitionAndInteroperabilityPower2026.lean:30`.
+- Stage 2027. Docs says NONE at `docs/stages/2027_PublicInformationAndDataRights2027.md`. Lean says PARTIAL at `formal/PublicInformationAndDataRights2027.lean:29`.
+- Stage 2028. Docs says NONE at `docs/stages/2028_IndependentAuditAndVerificationCapacity2028.md`. Lean says PARTIAL at `formal/IndependentAuditAndVerificationCapacity2028.lean:30`.
+- Stage 2030. Docs says NONE at `docs/stages/2030_DemocraticAgendaAndParticipation2030.md`. Lean says PARTIAL at `formal/DemocraticAgendaAndParticipation2030.lean:32`.
+- Stage 2032. Docs says NONE at `docs/stages/2032_CountervailingPowerCapstone2032.md`. Lean says PARTIAL at `formal/CountervailingPowerCapstone2032.lean:36`.
+- Stage B1. Docs says PARTIAL at `docs/stages/B1_RecognisedReceipts.md:3`. Lean says NONE, no linked Lean file found.
+- Stage B2. Docs says PARTIAL at `docs/stages/B2_EscFinancedProject.md:3`. Lean says NONE, no linked Lean file found.
+- Stage B3. Docs says PARTIAL at `docs/stages/B3_EscReplacementAndDistribution.md:3`. Lean says NONE, no linked Lean file found.
+- Stage LOOP. Docs says PARTIAL at `docs/stages/LOOP_EndogenousLoopGaps.md:3`. Lean says NONE at `formal/EndogenousLoopGaps.lean`.
+
+## Neither side has a label
+
+- Stage 1040. `docs/stages/1040_StochasticEconomy.md` docs says NONE. `formal/StochasticEconomy.lean` Lean says NONE.
+- Stage 1041. `docs/stages/1041_MarkovShocks.md` docs says NONE. `formal/MarkovShocks.lean` Lean says NONE.
+- Stage 1042. `docs/stages/1042_UncertainChoice.md` docs says NONE. `formal/UncertainChoice.lean` Lean says NONE.
+- Stage 1043. `docs/stages/1043_BeliefPrices.md` docs says NONE. `formal/BeliefPrices.lean` Lean says NONE.
+- Stage 1044. `docs/stages/1044_DynamicIncomplete.md` docs says NONE. `formal/DynamicIncomplete.lean` Lean says NONE.
+- Stage 1045. `docs/stages/1045_ContingentOwnership.md` docs says NONE. `formal/ContingentOwnership.lean` Lean says NONE.
+- Stage 1046. `docs/stages/1046_StochasticExistence.md` docs says NONE. `formal/StochasticExistence.lean` Lean says NONE.
+- Stage 1047. `docs/stages/1047_InvariantLaws.md` docs says NONE. `formal/InvariantLaws.lean` Lean says NONE.
+- Stage 1048. `docs/stages/1048_RiskWelfare.md` docs says NONE. `formal/RiskWelfare.lean` Lean says NONE.
+- Stage 1050. `docs/stages/1050_EvidenceEconomy.md` docs says NONE. `formal/EvidenceEconomy.lean` Lean says NONE.
+- Stage 1051. `docs/stages/1051_EvidenceCost.md` docs says NONE. `formal/EvidenceCost.lean` Lean says NONE.
+- Stage 1052. `docs/stages/1052_TruthfulReporting.md` docs says NONE. `formal/TruthfulReporting.lean` Lean says NONE.
+- Stage 1053. `docs/stages/1053_OptimalAudit.md` docs says NONE. `formal/OptimalAudit.lean` Lean says NONE.
+- Stage 1054. `docs/stages/1054_CollusionWithholding.md` docs says NONE. `formal/CollusionWithholding.lean` Lean says NONE.
+- Stage 1056. `docs/stages/1056_AppealsCorrection.md` docs says NONE. `formal/AppealsCorrection.lean` Lean says NONE.
+- Stage 1057. `docs/stages/1057_EvidenceSafety.md` docs says NONE. `formal/EvidenceSafety.lean` Lean says NONE.
+- Stage 1058. `docs/stages/1058_ReputationAttestation.md` docs says NONE. `formal/ReputationAttestation.lean` Lean says NONE.
+- Stage 1060. `docs/stages/1060_EscPrimitives.md` docs says NONE. `formal/EscPrimitives.lean` Lean says NONE.
+- Stage 1061. `docs/stages/1061_EventHistory.md` docs says NONE. `formal/EventHistory.lean` Lean says NONE.
+- Stage 1062. `docs/stages/1062_EvidenceAdmission.md` docs says NONE. `formal/EvidenceAdmission.lean` Lean says NONE.
+- Stage 1063. `docs/stages/1063_RecognitionTransitions.md` docs says NONE. `formal/RecognitionTransitions.lean` Lean says NONE.
+- Stage 1064. `docs/stages/1064_RightsObligations.md` docs says NONE. `formal/RightsObligations.lean` Lean says NONE.
+- Stage 1065. `docs/stages/1065_ContractFormation.md` docs says NONE. `formal/ContractFormation.lean` Lean says NONE.
+- Stage 1066. `docs/stages/1066_ContractLifecycle.md` docs says NONE. `formal/ContractLifecycle.lean` Lean says NONE.
+- Stage 1067. `docs/stages/1067_FinancingClaims.md` docs says NONE. `formal/FinancingClaims.lean` Lean says NONE.
+- Stage 1068. `docs/stages/1068_DisputeFinality.md` docs says NONE. `formal/DisputeFinality.lean` Lean says NONE.
+- Stage 1070. `docs/stages/1070_ProductiveNetwork.md` docs says NONE. `formal/ProductiveNetwork.lean` Lean says NONE.
+- Stage 1071. `docs/stages/1071_ProductionChains.md` docs says NONE. `formal/ProductionChains.lean` Lean says NONE.
+- Stage 1072. `docs/stages/1072_IntermediateBottlenecks.md` docs says NONE. `formal/IntermediateBottlenecks.lean` Lean says NONE.
+- Stage 1073. `docs/stages/1073_CapacityReplacement.md` docs says NONE. `formal/CapacityReplacement.lean` Lean says NONE.
+- Stage 1074. `docs/stages/1074_SectorInvestment.md` docs says NONE. `formal/SectorInvestment.lean` Lean says NONE.
+- Stage 1075. `docs/stages/1075_EnterpriseOwnership.md` docs says NONE. `formal/EnterpriseOwnership.lean` Lean says NONE.
+- Stage 1076. `docs/stages/1076_SupplyChainRisk.md` docs says NONE. `formal/SupplyChainRisk.lean` Lean says NONE.
+- Stage 1077. `docs/stages/1077_FactorAllocation.md` docs says NONE. `formal/FactorAllocation.lean` Lean says NONE.
+- Stage 1078. `docs/stages/1078_NetworkResilience.md` docs says NONE. `formal/NetworkResilience.lean` Lean says NONE.
+- Stage 1080. `docs/stages/1080_ControlRights.md` docs says NONE. `formal/ControlRights.lean` Lean says NONE.
+- Stage 1081. `docs/stages/1081_VotingPower.md` docs says NONE. `formal/VotingPower.lean` Lean says NONE.
+- Stage 1082. `docs/stages/1082_CoalitionBargaining.md` docs says NONE. `formal/CoalitionBargaining.lean` Lean says NONE.
+- Stage 1083. `docs/stages/1083_CaptureConcentration.md` docs says NONE. `formal/CaptureConcentration.lean` Lean says NONE.
+- Stage 1084. `docs/stages/1084_UnilateralControl.md` docs says NONE. `formal/UnilateralControl.lean` Lean says NONE.
+- Stage 1085. `docs/stages/1085_AccessFinance.md` docs says NONE. `formal/AccessFinance.lean` Lean says NONE.
+- Stage 1086. `docs/stages/1086_Inheritance.md` docs says NONE. `formal/Inheritance.lean` Lean says NONE.
+- Stage 1263. `docs/stages/1263_OwnershipCapstone.md` docs says NONE. `formal/OwnershipCapstone.lean` Lean says NONE.
+- Stage LOOP. `docs/stages/LOOP_EndogenousLoop.md` docs says NONE. `no linked Lean file found` Lean says NONE.

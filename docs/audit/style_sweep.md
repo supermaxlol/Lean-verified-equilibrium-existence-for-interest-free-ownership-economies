@@ -1,0 +1,4419 @@
+# Style sweep
+
+Base main 7369974. Scope is README.md, every Markdown file under docs, and release notes. The three new report files are excluded. Items are listed only. Nothing is fixed here.
+
+Files swept: 1887. Lines with an em dash: 3957. Em dashes total: 4053. AI, Claude or generated mentions: 119. Stale count lines: 327.
+
+Stale count means a module or declaration count other than 1,890 or 18,558. It also means a through-stage count other than 2040. Historical release notes are listed too. A human must judge whether the old count is historical or stale in place.
+
+## Em dashes
+
+- `README.md:204`. Count 1.
+- `README.md:206`. Count 2.
+- `README.md:210`. Count 1.
+- `README.md:212`. Count 4.
+- `README.md:214`. Count 1.
+- `README.md:220`. Count 1.
+- `README.md:280`. Count 1.
+- `README.md:297`. Count 1.
+- `README.md:300`. Count 1.
+- `README.md:673`. Count 1.
+- `README.md:677`. Count 1.
+- `README.md:1071`. Count 1.
+- `README.md:1072`. Count 1.
+- `README.md:1264`. Count 1.
+- `README.md:1287`. Count 1.
+- `README.md:1288`. Count 1.
+- `README.md:1289`. Count 1.
+- `README.md:1290`. Count 1.
+- `README.md:1291`. Count 1.
+- `README.md:1336`. Count 1.
+- `README.md:1351`. Count 1.
+- `README.md:1354`. Count 1.
+- `README.md:1356`. Count 1.
+- `README.md:1360`. Count 1.
+- `README.md:1365`. Count 1.
+- `README.md:1368`. Count 1.
+- `README.md:1373`. Count 1.
+- `README.md:1376`. Count 1.
+- `README.md:1443`. Count 1.
+- `README.md:1444`. Count 1.
+- `README.md:1445`. Count 1.
+- `README.md:1447`. Count 1.
+- `README.md:1448`. Count 1.
+- `README.md:1449`. Count 1.
+- `README.md:1450`. Count 1.
+- `README.md:1452`. Count 1.
+- `README.md:1454`. Count 1.
+- `README.md:1459`. Count 1.
+- `docs/50-YEAR_PROBLEM_AND_LEAN4_v0.3_2026-11-06.md:2`. Count 1.
+- `docs/50-YEAR_PROBLEM_AND_LEAN4_v0.3_2026-11-06.md:6`. Count 1.
+- `docs/50-YEAR_PROBLEM_AND_LEAN4_v0.3_2026-11-06.md:7`. Count 1.
+- `docs/50-YEAR_PROBLEM_AND_LEAN4_v0.3_2026-11-06.md:13`. Count 2.
+- `docs/50-YEAR_PROBLEM_AND_LEAN4_v0.3_2026-11-06.md:16`. Count 2.
+- `docs/50-YEAR_PROBLEM_AND_LEAN4_v0.3_2026-11-06.md:18`. Count 1.
+- `docs/50-YEAR_PROBLEM_AND_LEAN4_v0.3_2026-11-06.md:23`. Count 1.
+- `docs/50-YEAR_PROBLEM_AND_LEAN4_v0.3_2026-11-06.md:27`. Count 1.
+- `docs/50-YEAR_PROBLEM_AND_LEAN4_v0.3_2026-11-06.md:28`. Count 1.
+- `docs/50-YEAR_PROBLEM_AND_LEAN4_v0.3_2026-11-06.md:29`. Count 1.
+- `docs/50-YEAR_PROBLEM_AND_LEAN4_v0.3_2026-11-06.md:30`. Count 1.
+- `docs/50-YEAR_PROBLEM_AND_LEAN4_v0.3_2026-11-06.md:31`. Count 1.
+- `docs/50-YEAR_PROBLEM_AND_LEAN4_v0.3_2026-11-06.md:33`. Count 2.
+- `docs/50-YEAR_PROBLEM_AND_LEAN4_v0.3_2026-11-06.md:37`. Count 1.
+- `docs/50-YEAR_PROBLEM_AND_LEAN4_v0.3_2026-11-06.md:38`. Count 1.
+- `docs/50-YEAR_PROBLEM_AND_LEAN4_v0.3_2026-11-06.md:39`. Count 1.
+- `docs/50-YEAR_PROBLEM_AND_LEAN4_v0.3_2026-11-06.md:40`. Count 1.
+- `docs/50-YEAR_PROBLEM_AND_LEAN4_v0.3_2026-11-06.md:42`. Count 1.
+- `docs/50-YEAR_PROBLEM_AND_LEAN4_v0.3_2026-11-06.md:48`. Count 2.
+- `docs/50-YEAR_PROBLEM_AND_LEAN4_v0.3_2026-11-06.md:50`. Count 1.
+- `docs/50-YEAR_PROBLEM_AND_LEAN4_v0.3_2026-11-06.md:51`. Count 2.
+- `docs/50-YEAR_PROBLEM_AND_LEAN4_v0.3_2026-11-06.md:56`. Count 2.
+- `docs/50-YEAR_PROBLEM_AND_LEAN4_v0.3_2026-11-06.md:63`. Count 1.
+- `docs/50-YEAR_PROBLEM_AND_LEAN4_v0.3_2026-11-06.md:66`. Count 1.
+- `docs/50-YEAR_PROBLEM_AND_LEAN4_v0.3_2026-11-06.md:73`. Count 1.
+- `docs/50-YEAR_PROBLEM_AND_LEAN4_v0.3_2026-11-06.md:75`. Count 1.
+- `docs/50-YEAR_PROBLEM_AND_LEAN4_v0.3_2026-11-06.md:84`. Count 1.
+- `docs/50-YEAR_PROBLEM_AND_LEAN4_v0.3_2026-11-06.md:85`. Count 1.
+- `docs/50-YEAR_PROBLEM_AND_LEAN4_v0.3_2026-11-06.md:87`. Count 2.
+- `docs/50-YEAR_PROBLEM_AND_LEAN4_v0.3_2026-11-06.md:96`. Count 1.
+- `docs/50-YEAR_PROBLEM_AND_LEAN4_v0.3_2026-11-06.md:100`. Count 1.
+- `docs/50-YEAR_PROBLEM_AND_LEAN4_v0.3_2026-11-06.md:101`. Count 1.
+- `docs/50-YEAR_PROBLEM_AND_LEAN4_v0.3_2026-11-06.md:102`. Count 1.
+- `docs/50-YEAR_PROBLEM_AND_LEAN4_v0.3_2026-11-06.md:103`. Count 1.
+- `docs/50-YEAR_PROBLEM_AND_LEAN4_v0.3_2026-11-06.md:136`. Count 1.
+- `docs/50-YEAR_PROBLEM_AND_LEAN4_v0.3_2026-11-06.md:142`. Count 1.
+- `docs/50-YEAR_PROBLEM_AND_LEAN4_v0.3_2026-11-06.md:147`. Count 1.
+- `docs/50-YEAR_PROBLEM_AND_LEAN4_v0.3_2026-11-06.md:151`. Count 1.
+- `docs/50-YEAR_PROBLEM_AND_LEAN4_v0.3_2026-11-06.md:156`. Count 1.
+- `docs/BIGGER_PICTURE_2026-11-06.md:3`. Count 1.
+- `docs/BIGGER_PICTURE_2026-11-06.md:27`. Count 2.
+- `docs/BIGGER_PICTURE_2026-11-06.md:89`. Count 1.
+- `docs/BIGGER_PICTURE_2026-11-06.md:93`. Count 1.
+- `docs/BIGGER_PICTURE_2026-11-06.md:98`. Count 1.
+- `docs/BIGGER_PICTURE_2026-11-06.md:102`. Count 1.
+- `docs/BIGGER_PICTURE_2026-11-06.md:138`. Count 1.
+- `docs/BIGGER_PICTURE_2026-11-06.md:139`. Count 1.
+- `docs/BIGGER_PICTURE_2026-11-06.md:140`. Count 1.
+- `docs/BIGGER_PICTURE_2026-11-06.md:146`. Count 1.
+- `docs/BIGGER_PICTURE_2026-11-06.md:154`. Count 1.
+- `docs/BIGGER_PICTURE_2026-11-06.md:158`. Count 1.
+- `docs/BIGGER_PICTURE_2026-11-06.md:174`. Count 1.
+- `docs/BIGGER_PICTURE_2026-11-06.md:187`. Count 2.
+- `docs/BIGGER_PICTURE_2026-11-06.md:195`. Count 1.
+- `docs/BIGGER_PICTURE_2026-11-06.md:196`. Count 1.
+- `docs/BIGGER_PICTURE_2026-11-06.md:197`. Count 1.
+- `docs/BIGGER_PICTURE_2026-11-06.md:198`. Count 1.
+- `docs/BIGGER_PICTURE_2026-11-06.md:209`. Count 1.
+- `docs/BIGGER_PICTURE_2026-11-06.md:217`. Count 2.
+- `docs/BIGGER_PICTURE_2026-11-06.md:223`. Count 1.
+- `docs/BIGGER_PICTURE_2026-11-06.md:224`. Count 1.
+- `docs/BIGGER_PICTURE_2026-11-06.md:232`. Count 1.
+- `docs/BIGGER_PICTURE_2026-11-06.md:239`. Count 1.
+- `docs/BIGGER_PICTURE_2026-11-06.md:241`. Count 2.
+- `docs/BIGGER_PICTURE_2026-11-06.md:245`. Count 2.
+- `docs/BIGGER_PICTURE_2026-11-06.md:247`. Count 1.
+- `docs/COLD_BUILD_2026-12-03.md:1`. Count 1.
+- `docs/COLD_BUILD_2026-12-03.md:12`. Count 1.
+- `docs/GE_FRONTIER_2026-11-06.md:1`. Count 1.
+- `docs/GE_FRONTIER_2026-11-06.md:15`. Count 1.
+- `docs/GE_FRONTIER_2026-11-06.md:18`. Count 1.
+- `docs/GE_FRONTIER_2026-11-06.md:25`. Count 1.
+- `docs/GE_FRONTIER_2026-11-06.md:27`. Count 1.
+- `docs/GE_FRONTIER_2026-11-06.md:35`. Count 1.
+- `docs/INTEGRATION_STATUS.md:155`. Count 1.
+- `docs/INTEGRATION_STATUS.md:310`. Count 1.
+- `docs/INTEGRATION_STATUS.md:535`. Count 2.
+- `docs/PROGRAMME_STATUS.md:154`. Count 1.
+- `docs/RELEASE_NOTES_2026-11-15.md:1`. Count 1.
+- `docs/RELEASE_NOTES_2026-11-19.md:1`. Count 1.
+- `docs/RELEASE_NOTES_2026-11-20.md:1`. Count 1.
+- `docs/RELEASE_NOTES_2026-11-22.md:1`. Count 1.
+- `docs/RELEASE_NOTES_2026-11-23.md:1`. Count 1.
+- `docs/RELEASE_NOTES_2026-11-23_v2.7.md:1`. Count 1.
+- `docs/RELEASE_NOTES_2026-12-02_v2.8.md:1`. Count 1.
+- `docs/RELEASE_NOTES_2026-12-02_v2.8.md:53`. Count 1.
+- `docs/RELEASE_NOTES_2026-12-04_v2.10.md:1`. Count 1.
+- `docs/RELEASE_NOTES_2026-12-04_v2.11.md:1`. Count 1.
+- `docs/RELEASE_NOTES_2026-12-04_v2.12.md:1`. Count 1.
+- `docs/RELEASE_NOTES_2026-12-04_v2.13.md:1`. Count 1.
+- `docs/RELEASE_NOTES_2026-12-04_v2.14.md:1`. Count 1.
+- `docs/RELEASE_NOTES_2026-12-04_v2.15.md:1`. Count 1.
+- `docs/RELEASE_NOTES_2026-12-04_v2.16.md:1`. Count 1.
+- `docs/RELEASE_NOTES_2026-12-04_v2.9.md:1`. Count 1.
+- `docs/RELEASE_NOTES_2026-12-05_v2.17.md:1`. Count 1.
+- `docs/RELEASE_NOTES_2026-12-06_v2.18.md:1`. Count 1.
+- `docs/RELEASE_NOTES_2026-12-08_v2.19.md:1`. Count 1.
+- `docs/RELEASE_NOTES_2026-12-08_v2.20.md:1`. Count 1.
+- `docs/RELEASE_NOTES_2026-12-08_v2.20.md:16`. Count 1.
+- `docs/RELEASE_NOTES_2026-12-08_v2.20.md:30`. Count 1.
+- `docs/RELEASE_NOTES_2026-12-10_v2.21.md:1`. Count 1.
+- `docs/RELEASE_NOTES_2026-12-11_v2.22.md:1`. Count 1.
+- `docs/RELEASE_NOTES_2026-12-11_v2.23.md:1`. Count 1.
+- `docs/RELEASE_NOTES_2026-12-11_v2.24.md:1`. Count 1.
+- `docs/RELEASE_NOTES_2026-12-16_v2.31.md:1`. Count 1.
+- `docs/RELEASE_NOTES_2026-12-16_v2.32.md:1`. Count 1.
+- `docs/RELEASE_NOTES_2026-12-16_v2.33.md:1`. Count 1.
+- `docs/ROADMAP.md:390`. Count 1.
+- `docs/ROADMAP.md:395`. Count 1.
+- `docs/ROADMAP.md:397`. Count 1.
+- `docs/ROADMAP.md:398`. Count 1.
+- `docs/ROADMAP.md:560`. Count 1.
+- `docs/TECHNICAL_FIT_2026-11-06.md:1`. Count 1.
+- `docs/TECHNICAL_FIT_2026-11-06.md:10`. Count 1.
+- `docs/TECHNICAL_FIT_2026-11-06.md:16`. Count 1.
+- `docs/TECHNICAL_FIT_2026-11-06.md:17`. Count 1.
+- `docs/TECHNICAL_FIT_2026-11-06.md:19`. Count 1.
+- `docs/TECHNICAL_FIT_2026-11-06.md:27`. Count 1.
+- `docs/TECHNICAL_FIT_2026-11-06.md:31`. Count 1.
+- `docs/TECHNICAL_FIT_2026-11-06.md:32`. Count 2.
+- `docs/TECHNICAL_FIT_2026-11-06.md:33`. Count 1.
+- `docs/TECHNICAL_FIT_2026-11-06.md:34`. Count 2.
+- `docs/TECHNICAL_FIT_2026-11-06.md:35`. Count 2.
+- `docs/TECHNICAL_FIT_2026-11-06.md:36`. Count 2.
+- `docs/TECHNICAL_FIT_2026-11-06.md:37`. Count 2.
+- `docs/TECHNICAL_FIT_2026-11-06.md:38`. Count 1.
+- `docs/TECHNICAL_FIT_2026-11-06.md:42`. Count 1.
+- `docs/TECHNICAL_FIT_2026-11-06.md:46`. Count 1.
+- `docs/TECHNICAL_FIT_2026-11-06.md:47`. Count 1.
+- `docs/TECHNICAL_FIT_2026-11-06.md:53`. Count 1.
+- `docs/TECHNICAL_FIT_2026-11-06.md:56`. Count 1.
+- `docs/TECHNICAL_FIT_2026-11-06.md:65`. Count 1.
+- `docs/TECHNICAL_FIT_2026-11-06.md:74`. Count 1.
+- `docs/TECHNICAL_FIT_2026-11-06.md:76`. Count 1.
+- `docs/TECHNICAL_FIT_2026-11-06.md:83`. Count 1.
+- `docs/TECHNICAL_FIT_2026-11-06.md:94`. Count 1.
+- `docs/TECHNICAL_FIT_2026-11-06.md:101`. Count 1.
+- `docs/TECHNICAL_FIT_2026-11-06.md:104`. Count 1.
+- `docs/TECHNICAL_FIT_2026-11-06.md:105`. Count 2.
+- `docs/TECHNICAL_FIT_2026-11-06.md:116`. Count 1.
+- `docs/TECHNICAL_FIT_2026-11-06.md:127`. Count 1.
+- `docs/TECHNICAL_FIT_2026-11-06.md:138`. Count 2.
+- `docs/TECHNICAL_FIT_2026-11-06.md:148`. Count 1.
+- `docs/TECHNICAL_FIT_2026-11-06.md:149`. Count 1.
+- `docs/TECHNICAL_FIT_2026-11-06.md:160`. Count 1.
+- `docs/TECHNICAL_FIT_2026-11-06.md:163`. Count 1.
+- `docs/TECHNICAL_FIT_2026-11-06.md:165`. Count 1.
+- `docs/TECHNICAL_FIT_2026-11-06.md:173`. Count 2.
+- `docs/TECHNICAL_FIT_2026-11-06.md:180`. Count 1.
+- `docs/TECHNICAL_FIT_2026-11-06.md:181`. Count 2.
+- `docs/TECHNICAL_FIT_2026-11-06.md:189`. Count 2.
+- `docs/TECHNICAL_FIT_2026-11-06.md:197`. Count 2.
+- `docs/TECHNICAL_FIT_2026-11-06.md:205`. Count 2.
+- `docs/TECHNICAL_FIT_2026-11-06.md:213`. Count 2.
+- `docs/TECHNICAL_FIT_2026-11-06.md:221`. Count 2.
+- `docs/TECHNICAL_FIT_2026-11-06.md:229`. Count 2.
+- `docs/TECHNICAL_FIT_2026-11-06.md:237`. Count 2.
+- `docs/TECHNICAL_FIT_2026-11-06.md:245`. Count 2.
+- `docs/TECHNICAL_FIT_2026-11-06.md:253`. Count 2.
+- `docs/TECHNICAL_FIT_2026-11-06.md:261`. Count 2.
+- `docs/TECHNICAL_FIT_2026-11-06.md:265`. Count 1.
+- `docs/TECHNICAL_FIT_2026-11-06.md:269`. Count 2.
+- `docs/TECHNICAL_FIT_2026-11-06.md:277`. Count 2.
+- `docs/TECHNICAL_FIT_2026-11-06.md:285`. Count 2.
+- `docs/TECHNICAL_FIT_2026-11-06.md:293`. Count 2.
+- `docs/TECHNICAL_FIT_2026-11-06.md:301`. Count 2.
+- `docs/TECHNICAL_FIT_2026-11-06.md:309`. Count 2.
+- `docs/TECHNICAL_FIT_2026-11-06.md:317`. Count 2.
+- `docs/TECHNICAL_FIT_2026-11-06.md:325`. Count 2.
+- `docs/TECHNICAL_FIT_2026-11-06.md:333`. Count 2.
+- `docs/TECHNICAL_FIT_2026-11-06.md:499`. Count 1.
+- `docs/TECHNICAL_FIT_2026-11-06.md:503`. Count 1.
+- `docs/TECHNICAL_FIT_2026-11-06.md:505`. Count 1.
+- `docs/TECHNICAL_FIT_2026-11-06.md:506`. Count 1.
+- `docs/TECHNICAL_FIT_2026-11-06.md:507`. Count 1.
+- `docs/TECHNICAL_FIT_2026-11-06.md:508`. Count 2.
+- `docs/TECHNICAL_FIT_2026-11-06.md:509`. Count 1.
+- `docs/TECHNICAL_FIT_2026-11-06.md:510`. Count 1.
+- `docs/TECHNICAL_FIT_2026-11-06.md:511`. Count 1.
+- `docs/TECHNICAL_FIT_2026-11-06.md:512`. Count 1.
+- `docs/TECHNICAL_FIT_2026-11-06.md:513`. Count 1.
+- `docs/TECHNICAL_FIT_2026-11-06.md:514`. Count 1.
+- `docs/TECHNICAL_FIT_2026-11-06.md:515`. Count 1.
+- `docs/TECHNICAL_FIT_2026-11-06.md:516`. Count 1.
+- `docs/TECHNICAL_FIT_2026-11-06.md:517`. Count 1.
+- `docs/TECHNICAL_FIT_2026-11-06.md:518`. Count 1.
+- `docs/TECHNICAL_FIT_2026-11-06.md:519`. Count 4.
+- `docs/TECHNICAL_FIT_2026-11-06.md:521`. Count 1.
+- `docs/TECHNICAL_FIT_2026-11-06.md:525`. Count 1.
+- `docs/connect-bridges/CAPSTONE_WITNESSES.md:9`. Count 1.
+- `docs/connect-bridges/CAPSTONE_WITNESSES.md:13`. Count 1.
+- `docs/connect-bridges/CAPSTONE_WITNESSES.md:31`. Count 2.
+- `docs/connect-bridges/CAPSTONE_WITNESSES.md:42`. Count 1.
+- `docs/connect-bridges/CAPSTONE_WITNESSES.md:45`. Count 2.
+- `docs/connect-bridges/CAPSTONE_WITNESSES.md:62`. Count 2.
+- `docs/connect-bridges/CAPSTONE_WITNESSES.md:79`. Count 2.
+- `docs/connect-bridges/CAPSTONE_WITNESSES.md:82`. Count 1.
+- `docs/connect-bridges/CAPSTONE_WITNESSES.md:105`. Count 1.
+- `docs/connect-bridges/CAPSTONE_WITNESSES.md:146`. Count 1.
+- `docs/connect-bridges/CAPSTONE_WITNESSES.md:150`. Count 1.
+- `docs/connect-bridges/CAPSTONE_WITNESSES.md:158`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1821_1828.md:1`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1829_1836.md:1`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1837_1844.md:1`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1845_1852.md:1`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1845_1852.md:9`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1845_1852.md:34`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1853_1860.md:1`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1853_1860.md:6`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1861_1864.md:1`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1861_1864.md:20`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1861_1864.md:28`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1865_1868.md:1`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1865_1868.md:4`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1865_1868.md:36`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1865_1868.md:39`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1865_1868.md:42`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1865_1868.md:45`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1869_1872.md:1`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1869_1872.md:90`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1873_1880.md:1`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1873_1880.md:4`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1873_1880.md:50`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1873_1880.md:53`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1873_1880.md:56`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1873_1880.md:60`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1881_1888.md:1`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1881_1888.md:4`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1881_1888.md:30`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1881_1888.md:57`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1881_1888.md:62`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1881_1888.md:73`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1881_1888.md:79`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1881_1888.md:82`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1881_1888.md:104`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1881_1888.md:106`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1889_1896.md:1`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1897_1904.md:1`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1905_1912.md:1`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1913_1920.md:1`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1921_1928.md:1`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1929_1936.md:1`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1937_1944.md:1`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1937_1944.md:15`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1937_1944.md:46`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1945_1952.md:1`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1953_1960.md:60`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1953_1960.md:62`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1953_1960.md:66`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1961_1968.md:1`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1961_1968.md:23`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1961_1968.md:29`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1961_1968.md:56`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1969_1976.md:1`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1977_1984.md:1`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1977_1984.md:25`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1977_1984.md:57`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1985_1992.md:7`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1985_1992.md:26`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_1993_2000.md:11`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_2001_2008.md:9`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_2001_2008.md:37`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_2009_2016.md:9`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_2017_2024.md:1`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_2017_2024.md:6`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_2017_2024.md:10`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_2017_2024.md:15`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_2025_2032.md:1`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_2025_2032.md:28`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_2025_2032.md:34`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_2025_2032.md:77`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_2033_2040.md:1`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_2033_2040.md:14`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_2033_2040.md:29`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_2033_2040.md:32`. Count 1.
+- `docs/roie/OVERLAP_AUDIT_2033_2040.md:71`. Count 1.
+- `docs/stages/1023_InfiniteBoundary.md:3`. Count 1.
+- `docs/stages/1024_ProductiveOwnershipEconomy.md:3`. Count 1.
+- `docs/stages/1055_CorrelatedAttesters.md:19`. Count 1.
+- `docs/stages/1147_ComputeCapitalTransition.md:5`. Count 2.
+- `docs/stages/1149_ComputeFirmBudgetPath.md:9`. Count 1.
+- `docs/stages/1150_ComputeReplacementPolicy.md:27`. Count 1.
+- `docs/stages/1151_ComputeCapacityUtilisation.md:10`. Count 2.
+- `docs/stages/1152_ComputeWorkloadScheduling.md:27`. Count 1.
+- `docs/stages/1153_HeterogeneousComputeOperators.md:1`. Count 1.
+- `docs/stages/1153_HeterogeneousComputeOperators.md:19`. Count 1.
+- `docs/stages/1153_HeterogeneousComputeOperators.md:21`. Count 1.
+- `docs/stages/1153_HeterogeneousComputeOperators.md:24`. Count 1.
+- `docs/stages/1153_HeterogeneousComputeOperators.md:26`. Count 1.
+- `docs/stages/1153_HeterogeneousComputeOperators.md:28`. Count 1.
+- `docs/stages/1153_HeterogeneousComputeOperators.md:30`. Count 1.
+- `docs/stages/1153_HeterogeneousComputeOperators.md:33`. Count 1.
+- `docs/stages/1153_HeterogeneousComputeOperators.md:35`. Count 1.
+- `docs/stages/1153_HeterogeneousComputeOperators.md:36`. Count 1.
+- `docs/stages/1153_HeterogeneousComputeOperators.md:38`. Count 1.
+- `docs/stages/1153_HeterogeneousComputeOperators.md:40`. Count 1.
+- `docs/stages/1153_HeterogeneousComputeOperators.md:43`. Count 1.
+- `docs/stages/1153_HeterogeneousComputeOperators.md:46`. Count 1.
+- `docs/stages/1154_CostBasedComputeDispatch.md:1`. Count 1.
+- `docs/stages/1157_ComputeOperatorEntryExit.md:1`. Count 1.
+- `docs/stages/1157_ComputeOperatorEntryExit.md:21`. Count 1.
+- `docs/stages/1157_ComputeOperatorEntryExit.md:25`. Count 1.
+- `docs/stages/1157_ComputeOperatorEntryExit.md:29`. Count 1.
+- `docs/stages/1157_ComputeOperatorEntryExit.md:32`. Count 1.
+- `docs/stages/1157_ComputeOperatorEntryExit.md:35`. Count 1.
+- `docs/stages/1157_ComputeOperatorEntryExit.md:38`. Count 1.
+- `docs/stages/1157_ComputeOperatorEntryExit.md:40`. Count 1.
+- `docs/stages/1157_ComputeOperatorEntryExit.md:42`. Count 1.
+- `docs/stages/1157_ComputeOperatorEntryExit.md:44`. Count 1.
+- `docs/stages/1157_ComputeOperatorEntryExit.md:46`. Count 1.
+- `docs/stages/1157_ComputeOperatorEntryExit.md:49`. Count 1.
+- `docs/stages/1158_StrategicComputeCompetition.md:1`. Count 1.
+- `docs/stages/1158_StrategicComputeCompetition.md:35`. Count 1.
+- `docs/stages/1158_StrategicComputeCompetition.md:37`. Count 1.
+- `docs/stages/1158_StrategicComputeCompetition.md:41`. Count 1.
+- `docs/stages/1158_StrategicComputeCompetition.md:44`. Count 1.
+- `docs/stages/1158_StrategicComputeCompetition.md:46`. Count 1.
+- `docs/stages/1158_StrategicComputeCompetition.md:49`. Count 1.
+- `docs/stages/1158_StrategicComputeCompetition.md:53`. Count 1.
+- `docs/stages/1158_StrategicComputeCompetition.md:56`. Count 1.
+- `docs/stages/1158_StrategicComputeCompetition.md:60`. Count 1.
+- `docs/stages/1158_StrategicComputeCompetition.md:62`. Count 1.
+- `docs/stages/1158_StrategicComputeCompetition.md:65`. Count 1.
+- `docs/stages/1158_StrategicComputeCompetition.md:68`. Count 1.
+- `docs/stages/1160_TiedBottleneckRentAllocation.md:1`. Count 1.
+- `docs/stages/1160_TiedBottleneckRentAllocation.md:21`. Count 1.
+- `docs/stages/1160_TiedBottleneckRentAllocation.md:25`. Count 1.
+- `docs/stages/1160_TiedBottleneckRentAllocation.md:27`. Count 1.
+- `docs/stages/1160_TiedBottleneckRentAllocation.md:31`. Count 1.
+- `docs/stages/1160_TiedBottleneckRentAllocation.md:34`. Count 1.
+- `docs/stages/1160_TiedBottleneckRentAllocation.md:37`. Count 1.
+- `docs/stages/1160_TiedBottleneckRentAllocation.md:41`. Count 1.
+- `docs/stages/1160_TiedBottleneckRentAllocation.md:43`. Count 1.
+- `docs/stages/1160_TiedBottleneckRentAllocation.md:49`. Count 1.
+- `docs/stages/1160_TiedBottleneckRentAllocation.md:52`. Count 1.
+- `docs/stages/1160_TiedBottleneckRentAllocation.md:68`. Count 1.
+- `docs/stages/1161_OperatorCapacityInvestment.md:1`. Count 1.
+- `docs/stages/1161_OperatorCapacityInvestment.md:17`. Count 1.
+- `docs/stages/1161_OperatorCapacityInvestment.md:21`. Count 1.
+- `docs/stages/1161_OperatorCapacityInvestment.md:25`. Count 1.
+- `docs/stages/1161_OperatorCapacityInvestment.md:29`. Count 1.
+- `docs/stages/1161_OperatorCapacityInvestment.md:33`. Count 1.
+- `docs/stages/1161_OperatorCapacityInvestment.md:37`. Count 1.
+- `docs/stages/1161_OperatorCapacityInvestment.md:39`. Count 1.
+- `docs/stages/1161_OperatorCapacityInvestment.md:44`. Count 1.
+- `docs/stages/1161_OperatorCapacityInvestment.md:48`. Count 1.
+- `docs/stages/1161_OperatorCapacityInvestment.md:53`. Count 1.
+- `docs/stages/1161_OperatorCapacityInvestment.md:55`. Count 1.
+- `docs/stages/1161_OperatorCapacityInvestment.md:69`. Count 1.
+- `docs/stages/1161_OperatorCapacityInvestment.md:74`. Count 1.
+- `docs/stages/1163_LongRunComputeIndustryEquilibrium.md:47`. Count 1.
+- `docs/stages/1163_LongRunComputeIndustryEquilibrium.md:50`. Count 1.
+- `docs/stages/1164_ComputeDemandGrowthCapacity.md:1`. Count 1.
+- `docs/stages/1164_ComputeDemandGrowthCapacity.md:17`. Count 1.
+- `docs/stages/1164_ComputeDemandGrowthCapacity.md:38`. Count 1.
+- `docs/stages/1164_ComputeDemandGrowthCapacity.md:45`. Count 1.
+- `docs/stages/1164_ComputeDemandGrowthCapacity.md:61`. Count 1.
+- `docs/stages/1164_ComputeDemandGrowthCapacity.md:64`. Count 1.
+- `docs/stages/1165_OperatorValueBounds.md:38`. Count 1.
+- `docs/stages/1165_OperatorValueBounds.md:57`. Count 1.
+- `docs/stages/1165_OperatorValueBounds.md:60`. Count 1.
+- `docs/stages/1165_OperatorValueBounds.md:69`. Count 1.
+- `docs/stages/1166_ComputeCompetitionWelfare.md:1`. Count 1.
+- `docs/stages/1166_ComputeCompetitionWelfare.md:62`. Count 1.
+- `docs/stages/1166_ComputeCompetitionWelfare.md:66`. Count 1.
+- `docs/stages/1167_ComputeAugmentedProduction.md:66`. Count 1.
+- `docs/stages/1167_ComputeAugmentedProduction.md:68`. Count 1.
+- `docs/stages/1168_NetOutputAfterComputeCosts.md:1`. Count 1.
+- `docs/stages/1168_NetOutputAfterComputeCosts.md:41`. Count 1.
+- `docs/stages/1168_NetOutputAfterComputeCosts.md:45`. Count 1.
+- `docs/stages/1168_NetOutputAfterComputeCosts.md:61`. Count 1.
+- `docs/stages/1168_NetOutputAfterComputeCosts.md:65`. Count 1.
+- `docs/stages/1169_FirmOptimalComputeDemand.md:39`. Count 1.
+- `docs/stages/1169_FirmOptimalComputeDemand.md:42`. Count 1.
+- `docs/stages/1170_ComputeFactorSubstitution.md:8`. Count 1.
+- `docs/stages/1173_FirmComputeInvestmentFunding.md:36`. Count 1.
+- `docs/stages/1176_ProductiveComputeEquilibrium.md:21`. Count 1.
+- `docs/stages/1177_PartialDepreciationHouseholdSaving.md:1`. Count 1.
+- `docs/stages/1179_TransitionDividendLabour.md:1`. Count 1.
+- `docs/stages/1179_TransitionDividendLabour.md:41`. Count 1.
+- `docs/stages/1179_TransitionDividendLabour.md:42`. Count 1.
+- `docs/stages/1179_TransitionDividendLabour.md:44`. Count 1.
+- `docs/stages/1179_TransitionDividendLabour.md:45`. Count 1.
+- `docs/stages/1182_HouseholdPortfolioComputeEquilibrium.md:1`. Count 1.
+- `docs/stages/1182_HouseholdPortfolioComputeEquilibrium.md:37`. Count 1.
+- `docs/stages/1185_ComputeTransitionStability.md:18`. Count 1.
+- `docs/stages/1187_ComputeDemandMarkovProcess.md:1`. Count 1.
+- `docs/stages/1187_ComputeDemandMarkovProcess.md:8`. Count 1.
+- `docs/stages/1187_ComputeDemandMarkovProcess.md:37`. Count 1.
+- `docs/stages/1187_ComputeDemandMarkovProcess.md:78`. Count 1.
+- `docs/stages/1187_ComputeDemandMarkovProcess.md:82`. Count 1.
+- `docs/stages/1187_ComputeDemandMarkovProcess.md:136`. Count 1.
+- `docs/stages/1189_CorrelatedComputeShockLaw.md:106`. Count 1.
+- `docs/stages/1190_StochasticComputeCapitalPolicy.md:1`. Count 1.
+- `docs/stages/1190_StochasticComputeCapitalPolicy.md:40`. Count 1.
+- `docs/stages/1191_StochasticComputeDispatch.md:1`. Count 1.
+- `docs/stages/1191_StochasticComputeDispatch.md:153`. Count 1.
+- `docs/stages/1192_StochasticComputeSolvency.md:1`. Count 1.
+- `docs/stages/1192_StochasticComputeSolvency.md:11`. Count 1.
+- `docs/stages/1192_StochasticComputeSolvency.md:13`. Count 1.
+- `docs/stages/1192_StochasticComputeSolvency.md:42`. Count 1.
+- `docs/stages/1192_StochasticComputeSolvency.md:60`. Count 1.
+- `docs/stages/1192_StochasticComputeSolvency.md:67`. Count 1.
+- `docs/stages/1192_StochasticComputeSolvency.md:89`. Count 1.
+- `docs/stages/1192_StochasticComputeSolvency.md:93`. Count 1.
+- `docs/stages/1192_StochasticComputeSolvency.md:130`. Count 1.
+- `docs/stages/1194_ComputeIncomeRiskSharing.md:9`. Count 1.
+- `docs/stages/1201_ComputeLossIncidence.md:4`. Count 1.
+- `docs/stages/1204_ComputeSystemViability.md:1`. Count 1.
+- `docs/stages/1204_ComputeSystemViability.md:11`. Count 1.
+- `docs/stages/1204_ComputeSystemViability.md:13`. Count 1.
+- `docs/stages/1204_ComputeSystemViability.md:45`. Count 1.
+- `docs/stages/1204_ComputeSystemViability.md:60`. Count 1.
+- `docs/stages/1204_ComputeSystemViability.md:70`. Count 1.
+- `docs/stages/1209_ComputeInvestmentFundingClearing.md:1`. Count 1.
+- `docs/stages/1209_ComputeInvestmentFundingClearing.md:44`. Count 1.
+- `docs/stages/1209_ComputeInvestmentFundingClearing.md:45`. Count 1.
+- `docs/stages/1214_ComputeSupplierOwnerLossPriority.md:1`. Count 1.
+- `docs/stages/1214_ComputeSupplierOwnerLossPriority.md:12`. Count 1.
+- `docs/stages/1214_ComputeSupplierOwnerLossPriority.md:27`. Count 1.
+- `docs/stages/1214_ComputeSupplierOwnerLossPriority.md:30`. Count 1.
+- `docs/stages/1214_ComputeSupplierOwnerLossPriority.md:43`. Count 1.
+- `docs/stages/1217_ComputeEventRevenueLedger.md:1`. Count 1.
+- `docs/stages/1217_ComputeEventRevenueLedger.md:25`. Count 1.
+- `docs/stages/1217_ComputeEventRevenueLedger.md:47`. Count 1.
+- `docs/stages/1221_ComputeCommonModeAttestationEquilibrium.md:1`. Count 1.
+- `docs/stages/1221_ComputeCommonModeAttestationEquilibrium.md:6`. Count 1.
+- `docs/stages/1221_ComputeCommonModeAttestationEquilibrium.md:31`. Count 1.
+- `docs/stages/1221_ComputeCommonModeAttestationEquilibrium.md:34`. Count 1.
+- `docs/stages/1226_ESCDerivedComputeFinanceEquilibrium.md:38`. Count 1.
+- `docs/stages/1226_ESCDerivedComputeFinanceEquilibrium.md:215`. Count 1.
+- `docs/stages/1228_UnequalPatienceComputeVoting.md:1`. Count 1.
+- `docs/stages/1228_UnequalPatienceComputeVoting.md:32`. Count 1.
+- `docs/stages/1228_UnequalPatienceComputeVoting.md:62`. Count 1.
+- `docs/stages/1229_ComputeGovernanceCoalitions.md:33`. Count 1.
+- `docs/stages/1230_ComputeConstitutionalAmendments.md:1`. Count 1.
+- `docs/stages/1230_ComputeConstitutionalAmendments.md:17`. Count 1.
+- `docs/stages/1230_ComputeConstitutionalAmendments.md:19`. Count 1.
+- `docs/stages/1230_ComputeConstitutionalAmendments.md:41`. Count 1.
+- `docs/stages/1230_ComputeConstitutionalAmendments.md:50`. Count 1.
+- `docs/stages/1230_ComputeConstitutionalAmendments.md:62`. Count 1.
+- `docs/stages/1230_ComputeConstitutionalAmendments.md:75`. Count 1.
+- `docs/stages/1230_ComputeConstitutionalAmendments.md:76`. Count 1.
+- `docs/stages/1230_ComputeConstitutionalAmendments.md:90`. Count 1.
+- `docs/stages/1230_ComputeConstitutionalAmendments.md:93`. Count 1.
+- `docs/stages/1230_ComputeConstitutionalAmendments.md:132`. Count 1.
+- `docs/stages/1230_ComputeConstitutionalAmendments.md:146`. Count 1.
+- `docs/stages/1230_ComputeConstitutionalAmendments.md:158`. Count 1.
+- `docs/stages/1231_DynamicOwnershipVoteCaps.md:67`. Count 1.
+- `docs/stages/1233_ComputeParticipationAccessGovernance.md:31`. Count 1.
+- `docs/stages/1234_ComputeGovernanceAppeals.md:23`. Count 1.
+- `docs/stages/1234_ComputeGovernanceAppeals.md:75`. Count 1.
+- `docs/stages/1234_ComputeGovernanceAppeals.md:112`. Count 1.
+- `docs/stages/1235_StateContingentComputeGovernance.md:1`. Count 1.
+- `docs/stages/1235_StateContingentComputeGovernance.md:8`. Count 1.
+- `docs/stages/1235_StateContingentComputeGovernance.md:27`. Count 1.
+- `docs/stages/1235_StateContingentComputeGovernance.md:35`. Count 1.
+- `docs/stages/1235_StateContingentComputeGovernance.md:36`. Count 1.
+- `docs/stages/1235_StateContingentComputeGovernance.md:53`. Count 1.
+- `docs/stages/1235_StateContingentComputeGovernance.md:59`. Count 1.
+- `docs/stages/1235_StateContingentComputeGovernance.md:65`. Count 1.
+- `docs/stages/1235_StateContingentComputeGovernance.md:74`. Count 1.
+- `docs/stages/1235_StateContingentComputeGovernance.md:83`. Count 1.
+- `docs/stages/1235_StateContingentComputeGovernance.md:109`. Count 1.
+- `docs/stages/1235_StateContingentComputeGovernance.md:134`. Count 1.
+- `docs/stages/1236_SeparationOfComputePowers.md:18`. Count 1.
+- `docs/stages/1237_DynamicComputeEquilibriumState.md:32`. Count 1.
+- `docs/stages/1237_DynamicComputeEquilibriumState.md:78`. Count 1.
+- `docs/stages/1238_ComputeFeasibleStateInvariant.md:17`. Count 1.
+- `docs/stages/1240_HouseholdBestResponseCorrespondence.md:51`. Count 1.
+- `docs/stages/1245_ComputeEquilibriumMultiplicityBoundaries.md:85`. Count 1.
+- `docs/stages/1247_SuppliedConsistencyAudit.md:1`. Count 1.
+- `docs/stages/1247_SuppliedConsistencyAudit.md:24`. Count 1.
+- `docs/stages/1247_SuppliedConsistencyAudit.md:26`. Count 1.
+- `docs/stages/1247_SuppliedConsistencyAudit.md:63`. Count 1.
+- `docs/stages/1247_SuppliedConsistencyAudit.md:71`. Count 1.
+- `docs/stages/1248_EndogenousLabourAndHours.md:1`. Count 1.
+- `docs/stages/1249_EndogenousIncomeExpenditureSaving.md:1`. Count 1.
+- `docs/stages/1250_OperatorSupplyAttainability.md:1`. Count 1.
+- `docs/stages/1250_OperatorSupplyAttainability.md:27`. Count 1.
+- `docs/stages/1250_OperatorSupplyAttainability.md:74`. Count 1.
+- `docs/stages/1251_FundingPortfolioAndGoodsClosure.md:1`. Count 1.
+- `docs/stages/1251_FundingPortfolioAndGoodsClosure.md:23`. Count 1.
+- `docs/stages/1251_FundingPortfolioAndGoodsClosure.md:34`. Count 1.
+- `docs/stages/1251_FundingPortfolioAndGoodsClosure.md:37`. Count 1.
+- `docs/stages/1251_FundingPortfolioAndGoodsClosure.md:41`. Count 1.
+- `docs/stages/1251_FundingPortfolioAndGoodsClosure.md:44`. Count 1.
+- `docs/stages/1251_FundingPortfolioAndGoodsClosure.md:47`. Count 1.
+- `docs/stages/1251_FundingPortfolioAndGoodsClosure.md:50`. Count 1.
+- `docs/stages/1251_FundingPortfolioAndGoodsClosure.md:53`. Count 1.
+- `docs/stages/1251_FundingPortfolioAndGoodsClosure.md:56`. Count 1.
+- `docs/stages/1252_ESCBookBudgetDynamics.md:1`. Count 1.
+- `docs/stages/1252_ESCBookBudgetDynamics.md:20`. Count 1.
+- `docs/stages/1252_ESCBookBudgetDynamics.md:72`. Count 1.
+- `docs/stages/1252_ESCBookBudgetDynamics.md:96`. Count 1.
+- `docs/stages/1253_GovernanceFeedbackAndAmendment.md:1`. Count 1.
+- `docs/stages/1253_GovernanceFeedbackAndAmendment.md:16`. Count 1.
+- `docs/stages/1253_GovernanceFeedbackAndAmendment.md:17`. Count 1.
+- `docs/stages/1253_GovernanceFeedbackAndAmendment.md:25`. Count 1.
+- `docs/stages/1253_GovernanceFeedbackAndAmendment.md:39`. Count 1.
+- `docs/stages/1253_GovernanceFeedbackAndAmendment.md:48`. Count 1.
+- `docs/stages/1253_GovernanceFeedbackAndAmendment.md:72`. Count 1.
+- `docs/stages/1254_InvariantDomainAndTruncation.md:1`. Count 1.
+- `docs/stages/1254_InvariantDomainAndTruncation.md:13`. Count 1.
+- `docs/stages/1254_InvariantDomainAndTruncation.md:33`. Count 1.
+- `docs/stages/1254_InvariantDomainAndTruncation.md:36`. Count 1.
+- `docs/stages/1254_InvariantDomainAndTruncation.md:44`. Count 1.
+- `docs/stages/1254_InvariantDomainAndTruncation.md:49`. Count 1.
+- `docs/stages/1254_InvariantDomainAndTruncation.md:53`. Count 1.
+- `docs/stages/1254_InvariantDomainAndTruncation.md:57`. Count 1.
+- `docs/stages/1254_InvariantDomainAndTruncation.md:60`. Count 1.
+- `docs/stages/1255_EndogenousDateConsistency.md:1`. Count 1.
+- `docs/stages/1255_EndogenousDateConsistency.md:33`. Count 1.
+- `docs/stages/1255_EndogenousDateConsistency.md:39`. Count 1.
+- `docs/stages/1255_EndogenousDateConsistency.md:48`. Count 1.
+- `docs/stages/1255_EndogenousDateConsistency.md:54`. Count 1.
+- `docs/stages/1255_EndogenousDateConsistency.md:57`. Count 1.
+- `docs/stages/1255_EndogenousDateConsistency.md:62`. Count 1.
+- `docs/stages/1255_EndogenousDateConsistency.md:66`. Count 1.
+- `docs/stages/1255_EndogenousDateConsistency.md:70`. Count 1.
+- `docs/stages/1255_EndogenousDateConsistency.md:74`. Count 1.
+- `docs/stages/1256_EndogenousFiniteHorizonExistence.md:1`. Count 1.
+- `docs/stages/1256_EndogenousFiniteHorizonExistence.md:27`. Count 1.
+- `docs/stages/1256_EndogenousFiniteHorizonExistence.md:57`. Count 1.
+- `docs/stages/1256_EndogenousFiniteHorizonExistence.md:63`. Count 1.
+- `docs/stages/1256_EndogenousFiniteHorizonExistence.md:68`. Count 1.
+- `docs/stages/1256_EndogenousFiniteHorizonExistence.md:72`. Count 1.
+- `docs/stages/1256_EndogenousFiniteHorizonExistence.md:78`. Count 1.
+- `docs/stages/1256_EndogenousFiniteHorizonExistence.md:91`. Count 1.
+- `docs/stages/1256_EndogenousFiniteHorizonExistence.md:94`. Count 1.
+- `docs/stages/1257_OwnershipShareMap.md:1`. Count 1.
+- `docs/stages/1257_OwnershipShareMap.md:12`. Count 1.
+- `docs/stages/1257_OwnershipShareMap.md:15`. Count 1.
+- `docs/stages/1257_OwnershipShareMap.md:35`. Count 1.
+- `docs/stages/1257_OwnershipShareMap.md:37`. Count 1.
+- `docs/stages/1257_OwnershipShareMap.md:42`. Count 1.
+- `docs/stages/1257_OwnershipShareMap.md:47`. Count 1.
+- `docs/stages/1257_OwnershipShareMap.md:50`. Count 1.
+- `docs/stages/1257_OwnershipShareMap.md:51`. Count 1.
+- `docs/stages/1257_OwnershipShareMap.md:54`. Count 1.
+- `docs/stages/1257_OwnershipShareMap.md:58`. Count 1.
+- `docs/stages/1257_OwnershipShareMap.md:62`. Count 1.
+- `docs/stages/1257_OwnershipShareMap.md:66`. Count 1.
+- `docs/stages/1257_OwnershipShareMap.md:72`. Count 1.
+- `docs/stages/1257_OwnershipShareMap.md:78`. Count 1.
+- `docs/stages/1257_OwnershipShareMap.md:82`. Count 1.
+- `docs/stages/1257_OwnershipShareMap.md:87`. Count 1.
+- `docs/stages/1257_OwnershipShareMap.md:97`. Count 1.
+- `docs/stages/1258_EqualPatienceFrozen.md:1`. Count 1.
+- `docs/stages/1258_EqualPatienceFrozen.md:58`. Count 1.
+- `docs/stages/1259_UnequalPatienceLimit.md:1`. Count 1.
+- `docs/stages/1259_UnequalPatienceLimit.md:10`. Count 1.
+- `docs/stages/1259_UnequalPatienceLimit.md:25`. Count 1.
+- `docs/stages/1259_UnequalPatienceLimit.md:29`. Count 1.
+- `docs/stages/1259_UnequalPatienceLimit.md:35`. Count 1.
+- `docs/stages/1259_UnequalPatienceLimit.md:48`. Count 1.
+- `docs/stages/1260_ZeroCapitalExit.md:1`. Count 1.
+- `docs/stages/1260_ZeroCapitalExit.md:11`. Count 1.
+- `docs/stages/1260_ZeroCapitalExit.md:17`. Count 1.
+- `docs/stages/1260_ZeroCapitalExit.md:18`. Count 1.
+- `docs/stages/1260_ZeroCapitalExit.md:21`. Count 1.
+- `docs/stages/1260_ZeroCapitalExit.md:23`. Count 1.
+- `docs/stages/1260_ZeroCapitalExit.md:26`. Count 1.
+- `docs/stages/1260_ZeroCapitalExit.md:29`. Count 1.
+- `docs/stages/1260_ZeroCapitalExit.md:33`. Count 1.
+- `docs/stages/1260_ZeroCapitalExit.md:37`. Count 1.
+- `docs/stages/1260_ZeroCapitalExit.md:44`. Count 1.
+- `docs/stages/1260_ZeroCapitalExit.md:48`. Count 1.
+- `docs/stages/1260_ZeroCapitalExit.md:50`. Count 1.
+- `docs/stages/1260_ZeroCapitalExit.md:51`. Count 1.
+- `docs/stages/1260_ZeroCapitalExit.md:54`. Count 1.
+- `docs/stages/1260_ZeroCapitalExit.md:66`. Count 1.
+- `docs/stages/1261_LeviesAndInheritance.md:1`. Count 1.
+- `docs/stages/1261_LeviesAndInheritance.md:107`. Count 1.
+- `docs/stages/1262_ConcentrationBounds.md:1`. Count 1.
+- `docs/stages/1262_ConcentrationBounds.md:14`. Count 1.
+- `docs/stages/1262_ConcentrationBounds.md:29`. Count 1.
+- `docs/stages/1263_OwnershipCapstone.md:1`. Count 1.
+- `docs/stages/1263_OwnershipCapstone.md:19`. Count 1.
+- `docs/stages/1263_OwnershipCapstone.md:25`. Count 1.
+- `docs/stages/1263_OwnershipCapstone.md:35`. Count 1.
+- `docs/stages/1263_OwnershipCapstone.md:37`. Count 1.
+- `docs/stages/1263_OwnershipCapstone.md:39`. Count 1.
+- `docs/stages/1263_OwnershipCapstone.md:41`. Count 1.
+- `docs/stages/1263_OwnershipCapstone.md:79`. Count 1.
+- `docs/stages/1263_OwnershipCapstone.md:89`. Count 1.
+- `docs/stages/1264_ConstitutionMenu.md:1`. Count 1.
+- `docs/stages/1264_ConstitutionMenu.md:13`. Count 2.
+- `docs/stages/1264_ConstitutionMenu.md:48`. Count 1.
+- `docs/stages/1264_ConstitutionMenu.md:69`. Count 1.
+- `docs/stages/1264_ConstitutionMenu.md:70`. Count 1.
+- `docs/stages/1264_ConstitutionMenu.md:75`. Count 1.
+- `docs/stages/1264_ConstitutionMenu.md:135`. Count 1.
+- `docs/stages/1264_ConstitutionMenu.md:205`. Count 1.
+- `docs/stages/1265_VotingRulesOnMenu.md:1`. Count 1.
+- `docs/stages/1265_VotingRulesOnMenu.md:69`. Count 1.
+- `docs/stages/1266_AmendmentBackwardInduction.md:1`. Count 1.
+- `docs/stages/1266_AmendmentBackwardInduction.md:19`. Count 1.
+- `docs/stages/1266_AmendmentBackwardInduction.md:36`. Count 1.
+- `docs/stages/1266_AmendmentBackwardInduction.md:55`. Count 1.
+- `docs/stages/1266_AmendmentBackwardInduction.md:82`. Count 1.
+- `docs/stages/1267_AmendmentCycles.md:1`. Count 1.
+- `docs/stages/1267_AmendmentCycles.md:19`. Count 1.
+- `docs/stages/1267_AmendmentCycles.md:39`. Count 1.
+- `docs/stages/1267_AmendmentCycles.md:47`. Count 1.
+- `docs/stages/1267_AmendmentCycles.md:54`. Count 1.
+- `docs/stages/1267_AmendmentCycles.md:64`. Count 1.
+- `docs/stages/1267_AmendmentCycles.md:113`. Count 1.
+- `docs/stages/1268_EndogenousAccess.md:1`. Count 1.
+- `docs/stages/1268_EndogenousAccess.md:38`. Count 1.
+- `docs/stages/1269_ConstitutionalSafeguards.md:1`. Count 1.
+- `docs/stages/1269_ConstitutionalSafeguards.md:7`. Count 1.
+- `docs/stages/1269_ConstitutionalSafeguards.md:18`. Count 1.
+- `docs/stages/1269_ConstitutionalSafeguards.md:26`. Count 1.
+- `docs/stages/1269_ConstitutionalSafeguards.md:38`. Count 1.
+- `docs/stages/1269_ConstitutionalSafeguards.md:67`. Count 1.
+- `docs/stages/1269_ConstitutionalSafeguards.md:108`. Count 1.
+- `docs/stages/1270_GovernedEconomyFinite.md:1`. Count 1.
+- `docs/stages/1270_GovernedEconomyFinite.md:39`. Count 1.
+- `docs/stages/1271_FiniteToInfinite.md:1`. Count 1.
+- `docs/stages/1271_FiniteToInfinite.md:10`. Count 1.
+- `docs/stages/1271_FiniteToInfinite.md:25`. Count 1.
+- `docs/stages/1271_FiniteToInfinite.md:28`. Count 1.
+- `docs/stages/1271_FiniteToInfinite.md:30`. Count 1.
+- `docs/stages/1271_FiniteToInfinite.md:33`. Count 1.
+- `docs/stages/1271_FiniteToInfinite.md:34`. Count 1.
+- `docs/stages/1271_FiniteToInfinite.md:37`. Count 1.
+- `docs/stages/1271_FiniteToInfinite.md:41`. Count 1.
+- `docs/stages/1271_FiniteToInfinite.md:45`. Count 1.
+- `docs/stages/1271_FiniteToInfinite.md:48`. Count 1.
+- `docs/stages/1271_FiniteToInfinite.md:51`. Count 1.
+- `docs/stages/1271_FiniteToInfinite.md:54`. Count 1.
+- `docs/stages/1271_FiniteToInfinite.md:105`. Count 1.
+- `docs/stages/1272_TransversalityNoBubble.md:1`. Count 1.
+- `docs/stages/1272_TransversalityNoBubble.md:11`. Count 1.
+- `docs/stages/1272_TransversalityNoBubble.md:14`. Count 2.
+- `docs/stages/1272_TransversalityNoBubble.md:15`. Count 1.
+- `docs/stages/1272_TransversalityNoBubble.md:17`. Count 1.
+- `docs/stages/1272_TransversalityNoBubble.md:18`. Count 1.
+- `docs/stages/1272_TransversalityNoBubble.md:22`. Count 1.
+- `docs/stages/1272_TransversalityNoBubble.md:25`. Count 1.
+- `docs/stages/1272_TransversalityNoBubble.md:30`. Count 1.
+- `docs/stages/1272_TransversalityNoBubble.md:34`. Count 1.
+- `docs/stages/1272_TransversalityNoBubble.md:37`. Count 1.
+- `docs/stages/1272_TransversalityNoBubble.md:39`. Count 1.
+- `docs/stages/1273_StationaryIntegratedPath.md:1`. Count 1.
+- `docs/stages/1274_IntegratedConvergence.md:1`. Count 1.
+- `docs/stages/1274_IntegratedConvergence.md:22`. Count 1.
+- `docs/stages/1274_IntegratedConvergence.md:23`. Count 1.
+- `docs/stages/1274_IntegratedConvergence.md:25`. Count 1.
+- `docs/stages/1274_IntegratedConvergence.md:32`. Count 1.
+- `docs/stages/1274_IntegratedConvergence.md:33`. Count 1.
+- `docs/stages/1274_IntegratedConvergence.md:37`. Count 1.
+- `docs/stages/1274_IntegratedConvergence.md:39`. Count 1.
+- `docs/stages/1274_IntegratedConvergence.md:41`. Count 1.
+- `docs/stages/1274_IntegratedConvergence.md:44`. Count 1.
+- `docs/stages/1274_IntegratedConvergence.md:46`. Count 1.
+- `docs/stages/1275_ViabilityForever.md:50`. Count 1.
+- `docs/stages/1275_ViabilityForever.md:56`. Count 1.
+- `docs/stages/1276_InfiniteCapstone.md:1`. Count 1.
+- `docs/stages/1276_InfiniteCapstone.md:34`. Count 1.
+- `docs/stages/1276_InfiniteCapstone.md:41`. Count 1.
+- `docs/stages/1276_InfiniteCapstone.md:44`. Count 1.
+- `docs/stages/1276_InfiniteCapstone.md:49`. Count 1.
+- `docs/stages/1276_InfiniteCapstone.md:58`. Count 1.
+- `docs/stages/1276_InfiniteCapstone.md:61`. Count 1.
+- `docs/stages/1276_InfiniteCapstone.md:66`. Count 1.
+- `docs/stages/1276_InfiniteCapstone.md:70`. Count 1.
+- `docs/stages/1276_InfiniteCapstone.md:90`. Count 1.
+- `docs/stages/1277_FixedPointToolkit.md:36`. Count 1.
+- `docs/stages/1277_FixedPointToolkit.md:81`. Count 1.
+- `docs/stages/1278_StochasticFiniteCRRA.md:1`. Count 1.
+- `docs/stages/1278_StochasticFiniteCRRA.md:13`. Count 1.
+- `docs/stages/1279_StochasticContextFromChoices.md:9`. Count 1.
+- `docs/stages/1279_StochasticContextFromChoices.md:11`. Count 1.
+- `docs/stages/1279_StochasticContextFromChoices.md:13`. Count 1.
+- `docs/stages/1279_StochasticContextFromChoices.md:15`. Count 1.
+- `docs/stages/1279_StochasticContextFromChoices.md:17`. Count 1.
+- `docs/stages/1279_StochasticContextFromChoices.md:20`. Count 1.
+- `docs/stages/1279_StochasticContextFromChoices.md:22`. Count 1.
+- `docs/stages/1279_StochasticContextFromChoices.md:26`. Count 1.
+- `docs/stages/1279_StochasticContextFromChoices.md:28`. Count 1.
+- `docs/stages/1279_StochasticContextFromChoices.md:31`. Count 1.
+- `docs/stages/1279_StochasticContextFromChoices.md:32`. Count 1.
+- `docs/stages/1279_StochasticContextFromChoices.md:39`. Count 1.
+- `docs/stages/1280_StochasticCRRAInfinite.md:18`. Count 1.
+- `docs/stages/1280_StochasticCRRAInfinite.md:21`. Count 1.
+- `docs/stages/1280_StochasticCRRAInfinite.md:24`. Count 1.
+- `docs/stages/1280_StochasticCRRAInfinite.md:28`. Count 1.
+- `docs/stages/1280_StochasticCRRAInfinite.md:30`. Count 1.
+- `docs/stages/1280_StochasticCRRAInfinite.md:32`. Count 1.
+- `docs/stages/1280_StochasticCRRAInfinite.md:34`. Count 1.
+- `docs/stages/1280_StochasticCRRAInfinite.md:39`. Count 1.
+- `docs/stages/1280_StochasticCRRAInfinite.md:41`. Count 1.
+- `docs/stages/1281_ComputeCapitalInvariantLaw.md:1`. Count 1.
+- `docs/stages/1281_ComputeCapitalInvariantLaw.md:22`. Count 1.
+- `docs/stages/1281_ComputeCapitalInvariantLaw.md:24`. Count 1.
+- `docs/stages/1281_ComputeCapitalInvariantLaw.md:27`. Count 1.
+- `docs/stages/1281_ComputeCapitalInvariantLaw.md:28`. Count 1.
+- `docs/stages/1281_ComputeCapitalInvariantLaw.md:29`. Count 1.
+- `docs/stages/1281_ComputeCapitalInvariantLaw.md:31`. Count 1.
+- `docs/stages/1281_ComputeCapitalInvariantLaw.md:35`. Count 1.
+- `docs/stages/1281_ComputeCapitalInvariantLaw.md:39`. Count 1.
+- `docs/stages/1281_ComputeCapitalInvariantLaw.md:44`. Count 1.
+- `docs/stages/1281_ComputeCapitalInvariantLaw.md:48`. Count 1.
+- `docs/stages/1281_ComputeCapitalInvariantLaw.md:52`. Count 1.
+- `docs/stages/1281_ComputeCapitalInvariantLaw.md:54`. Count 1.
+- `docs/stages/1281_ComputeCapitalInvariantLaw.md:56`. Count 1.
+- `docs/stages/1281_ComputeCapitalInvariantLaw.md:57`. Count 1.
+- `docs/stages/1281_ComputeCapitalInvariantLaw.md:97`. Count 1.
+- `docs/stages/1281_ComputeCapitalInvariantLaw.md:118`. Count 1.
+- `docs/stages/1282_StochasticOwnershipLimit.md:1`. Count 1.
+- `docs/stages/1282_StochasticOwnershipLimit.md:21`. Count 1.
+- `docs/stages/1282_StochasticOwnershipLimit.md:22`. Count 1.
+- `docs/stages/1282_StochasticOwnershipLimit.md:24`. Count 1.
+- `docs/stages/1282_StochasticOwnershipLimit.md:27`. Count 1.
+- `docs/stages/1282_StochasticOwnershipLimit.md:30`. Count 1.
+- `docs/stages/1282_StochasticOwnershipLimit.md:32`. Count 1.
+- `docs/stages/1282_StochasticOwnershipLimit.md:35`. Count 1.
+- `docs/stages/1282_StochasticOwnershipLimit.md:37`. Count 1.
+- `docs/stages/1283_CRRAMultiplicity.md:1`. Count 1.
+- `docs/stages/1284_StochasticCapstone.md:1`. Count 1.
+- `docs/stages/1284_StochasticCapstone.md:10`. Count 1.
+- `docs/stages/1284_StochasticCapstone.md:17`. Count 2.
+- `docs/stages/1284_StochasticCapstone.md:120`. Count 1.
+- `docs/stages/1285_IssuanceFloorFixedPoint.md:1`. Count 1.
+- `docs/stages/1285_IssuanceFloorFixedPoint.md:132`. Count 1.
+- `docs/stages/1286_FloorDesignCosts.md:1`. Count 1.
+- `docs/stages/1286_FloorDesignCosts.md:42`. Count 1.
+- `docs/stages/1286_FloorDesignCosts.md:113`. Count 1.
+- `docs/stages/1287_MarkovGovernance.md:1`. Count 1.
+- `docs/stages/1287_MarkovGovernance.md:32`. Count 1.
+- `docs/stages/1287_MarkovGovernance.md:41`. Count 1.
+- `docs/stages/1287_MarkovGovernance.md:75`. Count 1.
+- `docs/stages/1288_InfiniteAmendmentCycles.md:1`. Count 1.
+- `docs/stages/1288_InfiniteAmendmentCycles.md:43`. Count 1.
+- `docs/stages/1288_InfiniteAmendmentCycles.md:44`. Count 1.
+- `docs/stages/1288_InfiniteAmendmentCycles.md:97`. Count 1.
+- `docs/stages/1288_InfiniteAmendmentCycles.md:104`. Count 1.
+- `docs/stages/1288_InfiniteAmendmentCycles.md:107`. Count 1.
+- `docs/stages/1289_Entrenchment.md:1`. Count 1.
+- `docs/stages/1289_Entrenchment.md:20`. Count 1.
+- `docs/stages/1289_Entrenchment.md:24`. Count 1.
+- `docs/stages/1289_Entrenchment.md:25`. Count 1.
+- `docs/stages/1289_Entrenchment.md:28`. Count 1.
+- `docs/stages/1289_Entrenchment.md:31`. Count 1.
+- `docs/stages/1289_Entrenchment.md:35`. Count 1.
+- `docs/stages/1289_Entrenchment.md:38`. Count 1.
+- `docs/stages/1289_Entrenchment.md:43`. Count 1.
+- `docs/stages/1289_Entrenchment.md:47`. Count 1.
+- `docs/stages/1289_Entrenchment.md:51`. Count 1.
+- `docs/stages/1289_Entrenchment.md:55`. Count 1.
+- `docs/stages/1289_Entrenchment.md:58`. Count 1.
+- `docs/stages/1290_FinalCapstone.md:1`. Count 1.
+- `docs/stages/1290_FinalCapstone.md:24`. Count 1.
+- `docs/stages/1290_FinalCapstone.md:30`. Count 1.
+- `docs/stages/1290_FinalCapstone.md:41`. Count 1.
+- `docs/stages/1290_FinalCapstone.md:44`. Count 1.
+- `docs/stages/1290_FinalCapstone.md:50`. Count 1.
+- `docs/stages/1290_FinalCapstone.md:53`. Count 1.
+- `docs/stages/1290_FinalCapstone.md:56`. Count 1.
+- `docs/stages/1290_FinalCapstone.md:66`. Count 1.
+- `docs/stages/1290_FinalCapstone.md:100`. Count 1.
+- `docs/stages/1290_FinalCapstone.md:139`. Count 1.
+- `docs/stages/1290_FinalCapstone.md:170`. Count 1.
+- `docs/stages/1291_DebtContractPrimitive.md:1`. Count 1.
+- `docs/stages/1291_DebtContractPrimitive.md:18`. Count 1.
+- `docs/stages/1291_DebtContractPrimitive.md:24`. Count 1.
+- `docs/stages/1291_DebtContractPrimitive.md:26`. Count 1.
+- `docs/stages/1291_DebtContractPrimitive.md:29`. Count 1.
+- `docs/stages/1291_DebtContractPrimitive.md:31`. Count 1.
+- `docs/stages/1291_DebtContractPrimitive.md:33`. Count 1.
+- `docs/stages/1291_DebtContractPrimitive.md:35`. Count 1.
+- `docs/stages/1291_DebtContractPrimitive.md:37`. Count 1.
+- `docs/stages/1291_DebtContractPrimitive.md:49`. Count 1.
+- `docs/stages/1291_DebtContractPrimitive.md:54`. Count 1.
+- `docs/stages/1291_DebtContractPrimitive.md:58`. Count 1.
+- `docs/stages/1291_DebtContractPrimitive.md:62`. Count 1.
+- `docs/stages/1291_DebtContractPrimitive.md:72`. Count 1.
+- `docs/stages/1292_DebtRegimeEquilibrium.md:24`. Count 1.
+- `docs/stages/1292_DebtRegimeEquilibrium.md:49`. Count 1.
+- `docs/stages/1292_DebtRegimeEquilibrium.md:107`. Count 1.
+- `docs/stages/1293_RegimeComparisonFrame.md:72`. Count 1.
+- `docs/stages/1293_RegimeComparisonFrame.md:102`. Count 1.
+- `docs/stages/1294_InvestmentEquivalence.md:9`. Count 1.
+- `docs/stages/1295_CollateralConstraint.md:11`. Count 1.
+- `docs/stages/1295_CollateralConstraint.md:15`. Count 1.
+- `docs/stages/1295_CollateralConstraint.md:17`. Count 1.
+- `docs/stages/1295_CollateralConstraint.md:34`. Count 1.
+- `docs/stages/1296_LossIncidenceRegimes.md:27`. Count 1.
+- `docs/stages/1296_LossIncidenceRegimes.md:74`. Count 1.
+- `docs/stages/1298_DefaultFragility.md:1`. Count 1.
+- `docs/stages/1298_DefaultFragility.md:20`. Count 1.
+- `docs/stages/1298_DefaultFragility.md:27`. Count 1.
+- `docs/stages/1298_DefaultFragility.md:30`. Count 1.
+- `docs/stages/1298_DefaultFragility.md:32`. Count 1.
+- `docs/stages/1298_DefaultFragility.md:37`. Count 1.
+- `docs/stages/1298_DefaultFragility.md:42`. Count 1.
+- `docs/stages/1298_DefaultFragility.md:44`. Count 1.
+- `docs/stages/1298_DefaultFragility.md:47`. Count 1.
+- `docs/stages/1298_DefaultFragility.md:49`. Count 1.
+- `docs/stages/1298_DefaultFragility.md:54`. Count 1.
+- `docs/stages/1298_DefaultFragility.md:61`. Count 1.
+- `docs/stages/1298_DefaultFragility.md:105`. Count 1.
+- `docs/stages/1299_WelfareComparison.md:48`. Count 1.
+- `docs/stages/1300_R0DominanceConditions.md:49`. Count 1.
+- `docs/stages/1300_R0DominanceConditions.md:50`. Count 1.
+- `docs/stages/1301_EvidenceLayerLink.md:1`. Count 1.
+- `docs/stages/1302_OwnershipDebtCapstone.md:47`. Count 1.
+- `docs/stages/1303_ExitPrimitive.md:1`. Count 1.
+- `docs/stages/1303_ExitPrimitive.md:19`. Count 1.
+- `docs/stages/1303_ExitPrimitive.md:22`. Count 1.
+- `docs/stages/1303_ExitPrimitive.md:24`. Count 1.
+- `docs/stages/1303_ExitPrimitive.md:26`. Count 1.
+- `docs/stages/1303_ExitPrimitive.md:27`. Count 1.
+- `docs/stages/1303_ExitPrimitive.md:29`. Count 1.
+- `docs/stages/1303_ExitPrimitive.md:31`. Count 1.
+- `docs/stages/1303_ExitPrimitive.md:33`. Count 1.
+- `docs/stages/1303_ExitPrimitive.md:35`. Count 1.
+- `docs/stages/1303_ExitPrimitive.md:37`. Count 1.
+- `docs/stages/1303_ExitPrimitive.md:40`. Count 1.
+- `docs/stages/1303_ExitPrimitive.md:43`. Count 1.
+- `docs/stages/1304_IndividualLockIn.md:16`. Count 1.
+- `docs/stages/1304_IndividualLockIn.md:48`. Count 1.
+- `docs/stages/1305_CoordinationLockIn.md:15`. Count 1.
+- `docs/stages/1305_CoordinationLockIn.md:34`. Count 1.
+- `docs/stages/1306_BufferStarvation.md:1`. Count 1.
+- `docs/stages/1306_BufferStarvation.md:15`. Count 1.
+- `docs/stages/1306_BufferStarvation.md:20`. Count 1.
+- `docs/stages/1306_BufferStarvation.md:25`. Count 1.
+- `docs/stages/1306_BufferStarvation.md:28`. Count 1.
+- `docs/stages/1306_BufferStarvation.md:30`. Count 1.
+- `docs/stages/1306_BufferStarvation.md:34`. Count 1.
+- `docs/stages/1306_BufferStarvation.md:37`. Count 1.
+- `docs/stages/1306_BufferStarvation.md:41`. Count 1.
+- `docs/stages/1306_BufferStarvation.md:45`. Count 1.
+- `docs/stages/1306_BufferStarvation.md:49`. Count 1.
+- `docs/stages/1306_BufferStarvation.md:55`. Count 1.
+- `docs/stages/1306_BufferStarvation.md:61`. Count 1.
+- `docs/stages/1307_GovernanceExit.md:1`. Count 1.
+- `docs/stages/1307_GovernanceExit.md:19`. Count 1.
+- `docs/stages/1307_GovernanceExit.md:22`. Count 1.
+- `docs/stages/1307_GovernanceExit.md:28`. Count 1.
+- `docs/stages/1307_GovernanceExit.md:32`. Count 1.
+- `docs/stages/1307_GovernanceExit.md:42`. Count 1.
+- `docs/stages/1307_GovernanceExit.md:44`. Count 1.
+- `docs/stages/1307_GovernanceExit.md:48`. Count 1.
+- `docs/stages/1307_GovernanceExit.md:54`. Count 1.
+- `docs/stages/1307_GovernanceExit.md:58`. Count 1.
+- `docs/stages/1307_GovernanceExit.md:69`. Count 1.
+- `docs/stages/1307_GovernanceExit.md:108`. Count 1.
+- `docs/stages/1307_GovernanceExit.md:115`. Count 2.
+- `docs/stages/1308_LockInCapstone.md:10`. Count 1.
+- `docs/stages/1308_LockInCapstone.md:18`. Count 1.
+- `docs/stages/1308_LockInCapstone.md:36`. Count 1.
+- `docs/stages/1309_ObservableMap.md:1`. Count 1.
+- `docs/stages/1309_ObservableMap.md:17`. Count 1.
+- `docs/stages/1309_ObservableMap.md:19`. Count 1.
+- `docs/stages/1309_ObservableMap.md:33`. Count 1.
+- `docs/stages/1309_ObservableMap.md:34`. Count 1.
+- `docs/stages/1309_ObservableMap.md:39`. Count 1.
+- `docs/stages/1309_ObservableMap.md:42`. Count 1.
+- `docs/stages/1309_ObservableMap.md:44`. Count 1.
+- `docs/stages/1309_ObservableMap.md:45`. Count 1.
+- `docs/stages/1309_ObservableMap.md:48`. Count 1.
+- `docs/stages/1309_ObservableMap.md:50`. Count 1.
+- `docs/stages/1309_ObservableMap.md:53`. Count 1.
+- `docs/stages/1309_ObservableMap.md:56`. Count 1.
+- `docs/stages/1309_ObservableMap.md:58`. Count 1.
+- `docs/stages/1309_ObservableMap.md:64`. Count 1.
+- `docs/stages/1309_ObservableMap.md:68`. Count 1.
+- `docs/stages/1309_ObservableMap.md:85`. Count 1.
+- `docs/stages/1310_ComparativeStaticsCollateral.md:1`. Count 1.
+- `docs/stages/1310_ComparativeStaticsCollateral.md:47`. Count 1.
+- `docs/stages/1311_ComparativeStaticsConcentration.md:1`. Count 1.
+- `docs/stages/1311_ComparativeStaticsConcentration.md:13`. Count 1.
+- `docs/stages/1311_ComparativeStaticsConcentration.md:22`. Count 1.
+- `docs/stages/1312_ComparativeStaticsRevaluation.md:1`. Count 1.
+- `docs/stages/1312_ComparativeStaticsRevaluation.md:15`. Count 1.
+- `docs/stages/1312_ComparativeStaticsRevaluation.md:17`. Count 1.
+- `docs/stages/1312_ComparativeStaticsRevaluation.md:20`. Count 1.
+- `docs/stages/1312_ComparativeStaticsRevaluation.md:26`. Count 1.
+- `docs/stages/1312_ComparativeStaticsRevaluation.md:35`. Count 1.
+- `docs/stages/1313_IdentificationLimits.md:10`. Count 1.
+- `docs/stages/1313_IdentificationLimits.md:18`. Count 1.
+- `docs/stages/1313_IdentificationLimits.md:25`. Count 1.
+- `docs/stages/1315_DataChecklist.md:1`. Count 1.
+- `docs/stages/1315_DataChecklist.md:30`. Count 1.
+- `docs/stages/1315_DataChecklist.md:44`. Count 1.
+- `docs/stages/1315_DataChecklist.md:58`. Count 1.
+- `docs/stages/1315_DataChecklist.md:86`. Count 1.
+- `docs/stages/1315_DataChecklist.md:147`. Count 1.
+- `docs/stages/1315_DataChecklist.md:149`. Count 1.
+- `docs/stages/1315_DataChecklist.md:151`. Count 1.
+- `docs/stages/1315_DataChecklist.md:153`. Count 1.
+- `docs/stages/1315_DataChecklist.md:155`. Count 1.
+- `docs/stages/1315_DataChecklist.md:181`. Count 1.
+- `docs/stages/1316_BridgeCapstone.md:32`. Count 1.
+- `docs/stages/1316_BridgeCapstone.md:40`. Count 1.
+- `docs/stages/1317_CanonicalEconomicState.md:4`. Count 1.
+- `docs/stages/1317_CanonicalEconomicState.md:6`. Count 1.
+- `docs/stages/1317_CanonicalEconomicState.md:16`. Count 1.
+- `docs/stages/1317_CanonicalEconomicState.md:21`. Count 1.
+- `docs/stages/1317_CanonicalEconomicState.md:67`. Count 1.
+- `docs/stages/1317_CanonicalEconomicState.md:80`. Count 1.
+- `docs/stages/1317_CanonicalEconomicState.md:118`. Count 1.
+- `docs/stages/1317_CanonicalEconomicState.md:150`. Count 1.
+- `docs/stages/1318_HouseholdOptimalityBinding.md:1`. Count 1.
+- `docs/stages/1318_HouseholdOptimalityBinding.md:20`. Count 1.
+- `docs/stages/1318_HouseholdOptimalityBinding.md:26`. Count 1.
+- `docs/stages/1318_HouseholdOptimalityBinding.md:67`. Count 1.
+- `docs/stages/1318_HouseholdOptimalityBinding.md:81`. Count 1.
+- `docs/stages/1318_HouseholdOptimalityBinding.md:101`. Count 1.
+- `docs/stages/1318_HouseholdOptimalityBinding.md:175`. Count 1.
+- `docs/stages/1319_FirmOperatorJointOptimality.md:11`. Count 1.
+- `docs/stages/1319_FirmOperatorJointOptimality.md:16`. Count 1.
+- `docs/stages/1319_FirmOperatorJointOptimality.md:28`. Count 1.
+- `docs/stages/1319_FirmOperatorJointOptimality.md:40`. Count 1.
+- `docs/stages/1319_FirmOperatorJointOptimality.md:66`. Count 1.
+- `docs/stages/1319_FirmOperatorJointOptimality.md:80`. Count 1.
+- `docs/stages/1319_FirmOperatorJointOptimality.md:96`. Count 1.
+- `docs/stages/1319_FirmOperatorJointOptimality.md:102`. Count 1.
+- `docs/stages/1319_FirmOperatorJointOptimality.md:112`. Count 1.
+- `docs/stages/1319_FirmOperatorJointOptimality.md:118`. Count 1.
+- `docs/stages/1319_FirmOperatorJointOptimality.md:121`. Count 1.
+- `docs/stages/1319_FirmOperatorJointOptimality.md:138`. Count 1.
+- `docs/stages/1319_FirmOperatorJointOptimality.md:151`. Count 1.
+- `docs/stages/1319_FirmOperatorJointOptimality.md:175`. Count 1.
+- `docs/stages/1320_EndogenousFactorPriceClearing.md:1`. Count 1.
+- `docs/stages/1320_EndogenousFactorPriceClearing.md:34`. Count 1.
+- `docs/stages/1320_EndogenousFactorPriceClearing.md:53`. Count 1.
+- `docs/stages/1320_EndogenousFactorPriceClearing.md:59`. Count 1.
+- `docs/stages/1320_EndogenousFactorPriceClearing.md:60`. Count 1.
+- `docs/stages/1320_EndogenousFactorPriceClearing.md:78`. Count 1.
+- `docs/stages/1321_DeterministicEndogenousEquilibrium.md:1`. Count 1.
+- `docs/stages/1321_DeterministicEndogenousEquilibrium.md:29`. Count 1.
+- `docs/stages/1321_DeterministicEndogenousEquilibrium.md:101`. Count 1.
+- `docs/stages/1327_UniformFiniteHorizonBounds.md:1`. Count 1.
+- `docs/stages/1327_UniformFiniteHorizonBounds.md:22`. Count 1.
+- `docs/stages/1327_UniformFiniteHorizonBounds.md:28`. Count 1.
+- `docs/stages/1327_UniformFiniteHorizonBounds.md:29`. Count 1.
+- `docs/stages/1327_UniformFiniteHorizonBounds.md:30`. Count 1.
+- `docs/stages/1327_UniformFiniteHorizonBounds.md:35`. Count 1.
+- `docs/stages/1327_UniformFiniteHorizonBounds.md:38`. Count 1.
+- `docs/stages/1327_UniformFiniteHorizonBounds.md:43`. Count 1.
+- `docs/stages/1327_UniformFiniteHorizonBounds.md:45`. Count 1.
+- `docs/stages/1327_UniformFiniteHorizonBounds.md:47`. Count 1.
+- `docs/stages/1327_UniformFiniteHorizonBounds.md:49`. Count 1.
+- `docs/stages/1327_UniformFiniteHorizonBounds.md:51`. Count 1.
+- `docs/stages/1327_UniformFiniteHorizonBounds.md:53`. Count 1.
+- `docs/stages/1327_UniformFiniteHorizonBounds.md:54`. Count 1.
+- `docs/stages/1327_UniformFiniteHorizonBounds.md:55`. Count 1.
+- `docs/stages/1328_IntertemporalBudgetAndTVC.md:1`. Count 1.
+- `docs/stages/1328_IntertemporalBudgetAndTVC.md:25`. Count 1.
+- `docs/stages/1328_IntertemporalBudgetAndTVC.md:40`. Count 1.
+- `docs/stages/1328_IntertemporalBudgetAndTVC.md:46`. Count 1.
+- `docs/stages/1328_IntertemporalBudgetAndTVC.md:48`. Count 1.
+- `docs/stages/1328_IntertemporalBudgetAndTVC.md:50`. Count 1.
+- `docs/stages/1328_IntertemporalBudgetAndTVC.md:51`. Count 1.
+- `docs/stages/1328_IntertemporalBudgetAndTVC.md:52`. Count 1.
+- `docs/stages/1328_IntertemporalBudgetAndTVC.md:54`. Count 1.
+- `docs/stages/1328_IntertemporalBudgetAndTVC.md:56`. Count 1.
+- `docs/stages/1328_IntertemporalBudgetAndTVC.md:59`. Count 1.
+- `docs/stages/1328_IntertemporalBudgetAndTVC.md:61`. Count 1.
+- `docs/stages/1328_IntertemporalBudgetAndTVC.md:62`. Count 1.
+- `docs/stages/1328_IntertemporalBudgetAndTVC.md:65`. Count 1.
+- `docs/stages/1328_IntertemporalBudgetAndTVC.md:68`. Count 1.
+- `docs/stages/1328_IntertemporalBudgetAndTVC.md:74`. Count 1.
+- `docs/stages/1328_IntertemporalBudgetAndTVC.md:77`. Count 1.
+- `docs/stages/1329_FundamentalClaimValuation.md:1`. Count 1.
+- `docs/stages/1329_FundamentalClaimValuation.md:26`. Count 1.
+- `docs/stages/1329_FundamentalClaimValuation.md:33`. Count 1.
+- `docs/stages/1329_FundamentalClaimValuation.md:35`. Count 1.
+- `docs/stages/1329_FundamentalClaimValuation.md:37`. Count 1.
+- `docs/stages/1329_FundamentalClaimValuation.md:40`. Count 1.
+- `docs/stages/1329_FundamentalClaimValuation.md:42`. Count 1.
+- `docs/stages/1329_FundamentalClaimValuation.md:44`. Count 1.
+- `docs/stages/1329_FundamentalClaimValuation.md:47`. Count 1.
+- `docs/stages/1329_FundamentalClaimValuation.md:53`. Count 1.
+- `docs/stages/1329_FundamentalClaimValuation.md:57`. Count 1.
+- `docs/stages/1329_FundamentalClaimValuation.md:62`. Count 1.
+- `docs/stages/1329_FundamentalClaimValuation.md:63`. Count 1.
+- `docs/stages/1329_FundamentalClaimValuation.md:65`. Count 1.
+- `docs/stages/1329_FundamentalClaimValuation.md:72`. Count 1.
+- `docs/stages/1329_FundamentalClaimValuation.md:81`. Count 1.
+- `docs/stages/1329_FundamentalClaimValuation.md:92`. Count 1.
+- `docs/stages/1330_EndogenousStationaryConvergence.md:1`. Count 1.
+- `docs/stages/1330_EndogenousStationaryConvergence.md:4`. Count 1.
+- `docs/stages/1330_EndogenousStationaryConvergence.md:33`. Count 1.
+- `docs/stages/1330_EndogenousStationaryConvergence.md:34`. Count 1.
+- `docs/stages/1330_EndogenousStationaryConvergence.md:36`. Count 1.
+- `docs/stages/1330_EndogenousStationaryConvergence.md:38`. Count 1.
+- `docs/stages/1330_EndogenousStationaryConvergence.md:44`. Count 1.
+- `docs/stages/1330_EndogenousStationaryConvergence.md:47`. Count 1.
+- `docs/stages/1330_EndogenousStationaryConvergence.md:53`. Count 1.
+- `docs/stages/1330_EndogenousStationaryConvergence.md:57`. Count 1.
+- `docs/stages/1330_EndogenousStationaryConvergence.md:62`. Count 1.
+- `docs/stages/1330_EndogenousStationaryConvergence.md:65`. Count 1.
+- `docs/stages/1330_EndogenousStationaryConvergence.md:69`. Count 1.
+- `docs/stages/1330_EndogenousStationaryConvergence.md:89`. Count 1.
+- `docs/stages/1331_InfiniteReproducingEconomy.md:1`. Count 1.
+- `docs/stages/1331_InfiniteReproducingEconomy.md:5`. Count 1.
+- `docs/stages/1331_InfiniteReproducingEconomy.md:10`. Count 1.
+- `docs/stages/1331_InfiniteReproducingEconomy.md:40`. Count 1.
+- `docs/stages/1331_InfiniteReproducingEconomy.md:43`. Count 1.
+- `docs/stages/1331_InfiniteReproducingEconomy.md:44`. Count 1.
+- `docs/stages/1331_InfiniteReproducingEconomy.md:47`. Count 1.
+- `docs/stages/1331_InfiniteReproducingEconomy.md:53`. Count 1.
+- `docs/stages/1331_InfiniteReproducingEconomy.md:56`. Count 1.
+- `docs/stages/1331_InfiniteReproducingEconomy.md:59`. Count 1.
+- `docs/stages/1331_InfiniteReproducingEconomy.md:61`. Count 1.
+- `docs/stages/1331_InfiniteReproducingEconomy.md:64`. Count 1.
+- `docs/stages/1331_InfiniteReproducingEconomy.md:66`. Count 1.
+- `docs/stages/1331_InfiniteReproducingEconomy.md:72`. Count 1.
+- `docs/stages/1331_InfiniteReproducingEconomy.md:73`. Count 1.
+- `docs/stages/1331_InfiniteReproducingEconomy.md:78`. Count 1.
+- `docs/stages/1332_CompactStochasticCapitalState.md:3`. Count 1.
+- `docs/stages/1332_CompactStochasticCapitalState.md:36`. Count 1.
+- `docs/stages/1332_CompactStochasticCapitalState.md:75`. Count 1.
+- `docs/stages/1332_CompactStochasticCapitalState.md:99`. Count 1.
+- `docs/stages/1333_InvariantLawRefinementLimit.md:1`. Count 1.
+- `docs/stages/1333_InvariantLawRefinementLimit.md:3`. Count 1.
+- `docs/stages/1333_InvariantLawRefinementLimit.md:142`. Count 1.
+- `docs/stages/1334_PathwiseSolvencyAndRiskSharing.md:1`. Count 1.
+- `docs/stages/1334_PathwiseSolvencyAndRiskSharing.md:4`. Count 1.
+- `docs/stages/1334_PathwiseSolvencyAndRiskSharing.md:50`. Count 1.
+- `docs/stages/1334_PathwiseSolvencyAndRiskSharing.md:54`. Count 1.
+- `docs/stages/1334_PathwiseSolvencyAndRiskSharing.md:56`. Count 1.
+- `docs/stages/1334_PathwiseSolvencyAndRiskSharing.md:61`. Count 1.
+- `docs/stages/1334_PathwiseSolvencyAndRiskSharing.md:63`. Count 1.
+- `docs/stages/1334_PathwiseSolvencyAndRiskSharing.md:66`. Count 1.
+- `docs/stages/1334_PathwiseSolvencyAndRiskSharing.md:70`. Count 1.
+- `docs/stages/1334_PathwiseSolvencyAndRiskSharing.md:72`. Count 1.
+- `docs/stages/1334_PathwiseSolvencyAndRiskSharing.md:76`. Count 1.
+- `docs/stages/1334_PathwiseSolvencyAndRiskSharing.md:80`. Count 1.
+- `docs/stages/1334_PathwiseSolvencyAndRiskSharing.md:83`. Count 1.
+- `docs/stages/1334_PathwiseSolvencyAndRiskSharing.md:86`. Count 1.
+- `docs/stages/1335_StochasticHouseholdFirmOptimality.md:66`. Count 1.
+- `docs/stages/1335_StochasticHouseholdFirmOptimality.md:106`. Count 1.
+- `docs/stages/1335_StochasticHouseholdFirmOptimality.md:151`. Count 1.
+- `docs/stages/1336_StochasticEndogenousEquilibrium.md:43`. Count 1.
+- `docs/stages/1336_StochasticEndogenousEquilibrium.md:113`. Count 1.
+- `docs/stages/1336_StochasticEndogenousEquilibrium.md:114`. Count 1.
+- `docs/stages/1336_StochasticEndogenousEquilibrium.md:179`. Count 1.
+- `docs/stages/1337_MarkovPerfectGovernanceExistence.md:30`. Count 1.
+- `docs/stages/1337_MarkovPerfectGovernanceExistence.md:41`. Count 2.
+- `docs/stages/1337_MarkovPerfectGovernanceExistence.md:112`. Count 1.
+- `docs/stages/1337_MarkovPerfectGovernanceExistence.md:113`. Count 1.
+- `docs/stages/1338_EndogenousParticipationAndVoting.md:14`. Count 1.
+- `docs/stages/1338_EndogenousParticipationAndVoting.md:18`. Count 1.
+- `docs/stages/1338_EndogenousParticipationAndVoting.md:22`. Count 1.
+- `docs/stages/1338_EndogenousParticipationAndVoting.md:29`. Count 1.
+- `docs/stages/1338_EndogenousParticipationAndVoting.md:33`. Count 1.
+- `docs/stages/1338_EndogenousParticipationAndVoting.md:67`. Count 1.
+- `docs/stages/1338_EndogenousParticipationAndVoting.md:79`. Count 1.
+- `docs/stages/1338_EndogenousParticipationAndVoting.md:125`. Count 1.
+- `docs/stages/1338_EndogenousParticipationAndVoting.md:126`. Count 1.
+- `docs/stages/1339_GovernanceProductionFeedback.md:14`. Count 1.
+- `docs/stages/1339_GovernanceProductionFeedback.md:33`. Count 1.
+- `docs/stages/1339_GovernanceProductionFeedback.md:52`. Count 1.
+- `docs/stages/1339_GovernanceProductionFeedback.md:63`. Count 1.
+- `docs/stages/1339_GovernanceProductionFeedback.md:140`. Count 1.
+- `docs/stages/1341_StochasticGovernedEconomy.md:81`. Count 1.
+- `docs/stages/1341_StochasticGovernedEconomy.md:120`. Count 1.
+- `docs/stages/1343_AdversarialEvidenceAndTruth.md:12`. Count 1.
+- `docs/stages/1343_AdversarialEvidenceAndTruth.md:37`. Count 1.
+- `docs/stages/1343_AdversarialEvidenceAndTruth.md:64`. Count 1.
+- `docs/stages/1343_AdversarialEvidenceAndTruth.md:66`. Count 1.
+- `docs/stages/1343_AdversarialEvidenceAndTruth.md:68`. Count 1.
+- `docs/stages/1343_AdversarialEvidenceAndTruth.md:69`. Count 1.
+- `docs/stages/1343_AdversarialEvidenceAndTruth.md:71`. Count 1.
+- `docs/stages/1343_AdversarialEvidenceAndTruth.md:72`. Count 1.
+- `docs/stages/1343_AdversarialEvidenceAndTruth.md:74`. Count 1.
+- `docs/stages/1344_StateContingentContractFormation.md:93`. Count 1.
+- `docs/stages/1344_StateContingentContractFormation.md:166`. Count 1.
+- `docs/stages/1345_DisputeAppealAndResolution.md:8`. Count 1.
+- `docs/stages/1345_DisputeAppealAndResolution.md:34`. Count 1.
+- `docs/stages/1345_DisputeAppealAndResolution.md:56`. Count 1.
+- `docs/stages/1345_DisputeAppealAndResolution.md:59`. Count 1.
+- `docs/stages/1345_DisputeAppealAndResolution.md:61`. Count 1.
+- `docs/stages/1345_DisputeAppealAndResolution.md:63`. Count 1.
+- `docs/stages/1345_DisputeAppealAndResolution.md:65`. Count 1.
+- `docs/stages/1345_DisputeAppealAndResolution.md:67`. Count 1.
+- `docs/stages/1346_ESCIntegratedSettlementEquilibrium.md:13`. Count 1.
+- `docs/stages/1346_ESCIntegratedSettlementEquilibrium.md:15`. Count 1.
+- `docs/stages/1346_ESCIntegratedSettlementEquilibrium.md:32`. Count 1.
+- `docs/stages/1346_ESCIntegratedSettlementEquilibrium.md:95`. Count 1.
+- `docs/stages/1346_ESCIntegratedSettlementEquilibrium.md:97`. Count 1.
+- `docs/stages/1347_MultiSectorProductionNetwork.md:13`. Count 1.
+- `docs/stages/1347_MultiSectorProductionNetwork.md:81`. Count 1.
+- `docs/stages/1348_EndogenousFactorAndGoodsPrices.md:1`. Count 1.
+- `docs/stages/1348_EndogenousFactorAndGoodsPrices.md:56`. Count 1.
+- `docs/stages/1348_EndogenousFactorAndGoodsPrices.md:57`. Count 1.
+- `docs/stages/1349_FirmEntryExitAndCapacity.md:6`. Count 1.
+- `docs/stages/1349_FirmEntryExitAndCapacity.md:44`. Count 1.
+- `docs/stages/1349_FirmEntryExitAndCapacity.md:78`. Count 1.
+- `docs/stages/1350_NetworkClearingAndBottlenecks.md:4`. Count 1.
+- `docs/stages/1350_NetworkClearingAndBottlenecks.md:33`. Count 1.
+- `docs/stages/1350_NetworkClearingAndBottlenecks.md:41`. Count 1.
+- `docs/stages/1350_NetworkClearingAndBottlenecks.md:63`. Count 1.
+- `docs/stages/1351_ProductiveProjectPortfolioEquilibrium.md:4`. Count 1.
+- `docs/stages/1351_ProductiveProjectPortfolioEquilibrium.md:69`. Count 1.
+- `docs/stages/1351_ProductiveProjectPortfolioEquilibrium.md:100`. Count 1.
+- `docs/stages/1351_ProductiveProjectPortfolioEquilibrium.md:141`. Count 1.
+- `docs/stages/1352_EndogenousWealthDistribution.md:4`. Count 1.
+- `docs/stages/1352_EndogenousWealthDistribution.md:42`. Count 1.
+- `docs/stages/1352_EndogenousWealthDistribution.md:54`. Count 1.
+- `docs/stages/1352_EndogenousWealthDistribution.md:79`. Count 1.
+- `docs/stages/1352_EndogenousWealthDistribution.md:92`. Count 1.
+- `docs/stages/1352_EndogenousWealthDistribution.md:93`. Count 1.
+- `docs/stages/1353_HeterogeneousHouseholdWelfare.md:3`. Count 1.
+- `docs/stages/1353_HeterogeneousHouseholdWelfare.md:42`. Count 1.
+- `docs/stages/1353_HeterogeneousHouseholdWelfare.md:55`. Count 1.
+- `docs/stages/1354_SocialChoiceAndWelfareCriteria.md:3`. Count 1.
+- `docs/stages/1354_SocialChoiceAndWelfareCriteria.md:10`. Count 1.
+- `docs/stages/1354_SocialChoiceAndWelfareCriteria.md:12`. Count 1.
+- `docs/stages/1354_SocialChoiceAndWelfareCriteria.md:44`. Count 1.
+- `docs/stages/1354_SocialChoiceAndWelfareCriteria.md:45`. Count 1.
+- `docs/stages/1354_SocialChoiceAndWelfareCriteria.md:49`. Count 1.
+- `docs/stages/1354_SocialChoiceAndWelfareCriteria.md:61`. Count 1.
+- `docs/stages/1354_SocialChoiceAndWelfareCriteria.md:73`. Count 1.
+- `docs/stages/1354_SocialChoiceAndWelfareCriteria.md:83`. Count 1.
+- `docs/stages/1354_SocialChoiceAndWelfareCriteria.md:161`. Count 1.
+- `docs/stages/1355_AccessParticipationAndProtection.md:3`. Count 1.
+- `docs/stages/1355_AccessParticipationAndProtection.md:53`. Count 1.
+- `docs/stages/1355_AccessParticipationAndProtection.md:59`. Count 1.
+- `docs/stages/1355_AccessParticipationAndProtection.md:66`. Count 1.
+- `docs/stages/1355_AccessParticipationAndProtection.md:86`. Count 1.
+- `docs/stages/1355_AccessParticipationAndProtection.md:89`. Count 1.
+- `docs/stages/1355_AccessParticipationAndProtection.md:95`. Count 1.
+- `docs/stages/1355_AccessParticipationAndProtection.md:97`. Count 1.
+- `docs/stages/1355_AccessParticipationAndProtection.md:110`. Count 1.
+- `docs/stages/1355_AccessParticipationAndProtection.md:157`. Count 1.
+- `docs/stages/1356_DistributionalIncidenceAndLossAllocation.md:4`. Count 1.
+- `docs/stages/1356_DistributionalIncidenceAndLossAllocation.md:48`. Count 1.
+- `docs/stages/1356_DistributionalIncidenceAndLossAllocation.md:51`. Count 1.
+- `docs/stages/1356_DistributionalIncidenceAndLossAllocation.md:82`. Count 1.
+- `docs/stages/1356_DistributionalIncidenceAndLossAllocation.md:85`. Count 1.
+- `docs/stages/1356_DistributionalIncidenceAndLossAllocation.md:130`. Count 1.
+- `docs/stages/1356_DistributionalIncidenceAndLossAllocation.md:135`. Count 1.
+- `docs/stages/1357_UnifiedBoundaryAndFailureAtlas.md:3`. Count 1.
+- `docs/stages/1357_UnifiedBoundaryAndFailureAtlas.md:44`. Count 1.
+- `docs/stages/1357_UnifiedBoundaryAndFailureAtlas.md:52`. Count 1.
+- `docs/stages/1357_UnifiedBoundaryAndFailureAtlas.md:60`. Count 1.
+- `docs/stages/1357_UnifiedBoundaryAndFailureAtlas.md:89`. Count 1.
+- `docs/stages/1357_UnifiedBoundaryAndFailureAtlas.md:99`. Count 1.
+- `docs/stages/1357_UnifiedBoundaryAndFailureAtlas.md:132`. Count 1.
+- `docs/stages/1357_UnifiedBoundaryAndFailureAtlas.md:142`. Count 1.
+- `docs/stages/1359_BenchmarkEconomicModels.md:80`. Count 1.
+- `docs/stages/1359_BenchmarkEconomicModels.md:96`. Count 1.
+- `docs/stages/1359_BenchmarkEconomicModels.md:100`. Count 1.
+- `docs/stages/1359_BenchmarkEconomicModels.md:103`. Count 1.
+- `docs/stages/1360_EmpiricalIdentificationAndCalibration.md:15`. Count 1.
+- `docs/stages/1360_EmpiricalIdentificationAndCalibration.md:28`. Count 1.
+- `docs/stages/1360_EmpiricalIdentificationAndCalibration.md:38`. Count 1.
+- `docs/stages/1360_EmpiricalIdentificationAndCalibration.md:55`. Count 1.
+- `docs/stages/1360_EmpiricalIdentificationAndCalibration.md:57`. Count 1.
+- `docs/stages/1361_ReproducibleEconomicExperiments.md:21`. Count 1.
+- `docs/stages/1361_ReproducibleEconomicExperiments.md:81`. Count 1.
+- `docs/stages/1362_CanonicalModelArchitecture.md:35`. Count 1.
+- `docs/stages/1362_CanonicalModelArchitecture.md:60`. Count 1.
+- `docs/stages/1362_CanonicalModelArchitecture.md:69`. Count 2.
+- `docs/stages/1362_CanonicalModelArchitecture.md:106`. Count 1.
+- `docs/stages/1362_CanonicalModelArchitecture.md:108`. Count 1.
+- `docs/stages/1362_CanonicalModelArchitecture.md:141`. Count 1.
+- `docs/stages/1362_CanonicalModelArchitecture.md:181`. Count 1.
+- `docs/stages/1363_GlobalAssumptionAndDependencyAudit.md:78`. Count 1.
+- `docs/stages/1363_GlobalAssumptionAndDependencyAudit.md:105`. Count 2.
+- `docs/stages/1363_GlobalAssumptionAndDependencyAudit.md:106`. Count 2.
+- `docs/stages/1363_GlobalAssumptionAndDependencyAudit.md:107`. Count 2.
+- `docs/stages/1363_GlobalAssumptionAndDependencyAudit.md:108`. Count 1.
+- `docs/stages/1363_GlobalAssumptionAndDependencyAudit.md:109`. Count 1.
+- `docs/stages/1363_GlobalAssumptionAndDependencyAudit.md:110`. Count 1.
+- `docs/stages/1363_GlobalAssumptionAndDependencyAudit.md:111`. Count 1.
+- `docs/stages/1365_EndToEndEconomicCaseStudy.md:21`. Count 2.
+- `docs/stages/1365_EndToEndEconomicCaseStudy.md:79`. Count 1.
+- `docs/stages/1365_EndToEndEconomicCaseStudy.md:187`. Count 1.
+- `docs/stages/1366_EndogenousReproducingEconomyRelease.md:212`. Count 1.
+- `docs/stages/1367_GeneralProductionTechnology.md:119`. Count 1.
+- `docs/stages/1367_GeneralProductionTechnology.md:120`. Count 1.
+- `docs/stages/1367_GeneralProductionTechnology.md:177`. Count 1.
+- `docs/stages/1368_HeterogeneousFirmTechnology.md:12`. Count 1.
+- `docs/stages/1368_HeterogeneousFirmTechnology.md:33`. Count 1.
+- `docs/stages/1368_HeterogeneousFirmTechnology.md:50`. Count 1.
+- `docs/stages/1368_HeterogeneousFirmTechnology.md:143`. Count 1.
+- `docs/stages/1369_InputSubstitutionAndComplementarity.md:18`. Count 1.
+- `docs/stages/1369_InputSubstitutionAndComplementarity.md:28`. Count 1.
+- `docs/stages/1369_InputSubstitutionAndComplementarity.md:97`. Count 1.
+- `docs/stages/1369_InputSubstitutionAndComplementarity.md:135`. Count 1.
+- `docs/stages/1370_EndogenousInnovationAndRND.md:40`. Count 1.
+- `docs/stages/1370_EndogenousInnovationAndRND.md:148`. Count 1.
+- `docs/stages/1371_GeneralProductionEquilibrium.md:13`. Count 1.
+- `docs/stages/1371_GeneralProductionEquilibrium.md:22`. Count 1.
+- `docs/stages/1371_GeneralProductionEquilibrium.md:80`. Count 1.
+- `docs/stages/1371_GeneralProductionEquilibrium.md:144`. Count 1.
+- `docs/stages/1372_LifecycleHouseholdEconomy.md:6`. Count 1.
+- `docs/stages/1372_LifecycleHouseholdEconomy.md:10`. Count 1.
+- `docs/stages/1372_LifecycleHouseholdEconomy.md:41`. Count 1.
+- `docs/stages/1372_LifecycleHouseholdEconomy.md:76`. Count 1.
+- `docs/stages/1372_LifecycleHouseholdEconomy.md:149`. Count 1.
+- `docs/stages/1373_EndogenousHumanCapital.md:116`. Count 1.
+- `docs/stages/1373_EndogenousHumanCapital.md:163`. Count 1.
+- `docs/stages/1373_EndogenousHumanCapital.md:174`. Count 1.
+- `docs/stages/1373_EndogenousHumanCapital.md:199`. Count 1.
+- `docs/stages/1374_LabourSearchAndMatching.md:48`. Count 1.
+- `docs/stages/1374_LabourSearchAndMatching.md:84`. Count 1.
+- `docs/stages/1374_LabourSearchAndMatching.md:101`. Count 1.
+- `docs/stages/1374_LabourSearchAndMatching.md:153`. Count 1.
+- `docs/stages/1376_IntergenerationalOwnershipReproduction.md:6`. Count 1.
+- `docs/stages/1376_IntergenerationalOwnershipReproduction.md:32`. Count 1.
+- `docs/stages/1376_IntergenerationalOwnershipReproduction.md:68`. Count 1.
+- `docs/stages/1376_IntergenerationalOwnershipReproduction.md:73`. Count 1.
+- `docs/stages/1376_IntergenerationalOwnershipReproduction.md:78`. Count 1.
+- `docs/stages/1376_IntergenerationalOwnershipReproduction.md:113`. Count 1.
+- `docs/stages/1376_IntergenerationalOwnershipReproduction.md:121`. Count 1.
+- `docs/stages/1377_RealAndNominalEconomy.md:11`. Count 1.
+- `docs/stages/1377_RealAndNominalEconomy.md:68`. Count 1.
+- `docs/stages/1377_RealAndNominalEconomy.md:116`. Count 1.
+- `docs/stages/1378_EndogenousLiquidityDemand.md:60`. Count 1.
+- `docs/stages/1380_PriceLevelAndInflationDynamics.md:11`. Count 1.
+- `docs/stages/1381_DebtIndependentMonetaryEquilibrium.md:33`. Count 1.
+- `docs/stages/1382_StateContingentOwnershipContracts.md:12`. Count 1.
+- `docs/stages/1382_StateContingentOwnershipContracts.md:67`. Count 1.
+- `docs/stages/1382_StateContingentOwnershipContracts.md:77`. Count 1.
+- `docs/stages/1382_StateContingentOwnershipContracts.md:124`. Count 1.
+- `docs/stages/1383_FinancialScreeningAndMonitoring.md:13`. Count 1.
+- `docs/stages/1383_FinancialScreeningAndMonitoring.md:44`. Count 1.
+- `docs/stages/1383_FinancialScreeningAndMonitoring.md:76`. Count 1.
+- `docs/stages/1383_FinancialScreeningAndMonitoring.md:88`. Count 1.
+- `docs/stages/1383_FinancialScreeningAndMonitoring.md:140`. Count 1.
+- `docs/stages/1384_AgencyAndMoralHazardEquilibrium.md:18`. Count 1.
+- `docs/stages/1384_AgencyAndMoralHazardEquilibrium.md:66`. Count 1.
+- `docs/stages/1384_AgencyAndMoralHazardEquilibrium.md:80`. Count 1.
+- `docs/stages/1384_AgencyAndMoralHazardEquilibrium.md:143`. Count 1.
+- `docs/stages/1384_AgencyAndMoralHazardEquilibrium.md:148`. Count 1.
+- `docs/stages/1385_OwnershipBasedFinancialIntermediation.md:19`. Count 1.
+- `docs/stages/1385_OwnershipBasedFinancialIntermediation.md:166`. Count 1.
+- `docs/stages/1385_OwnershipBasedFinancialIntermediation.md:195`. Count 1.
+- `docs/stages/1386_CompetitiveOwnershipFinanceEquilibrium.md:6`. Count 1.
+- `docs/stages/1386_CompetitiveOwnershipFinanceEquilibrium.md:16`. Count 1.
+- `docs/stages/1386_CompetitiveOwnershipFinanceEquilibrium.md:82`. Count 1.
+- `docs/stages/1386_CompetitiveOwnershipFinanceEquilibrium.md:90`. Count 1.
+- `docs/stages/1386_CompetitiveOwnershipFinanceEquilibrium.md:146`. Count 1.
+- `docs/stages/1386_CompetitiveOwnershipFinanceEquilibrium.md:178`. Count 1.
+- `docs/stages/1387_DecentralisedEquilibriumImplementation.md:17`. Count 1.
+- `docs/stages/1387_DecentralisedEquilibriumImplementation.md:55`. Count 1.
+- `docs/stages/1387_DecentralisedEquilibriumImplementation.md:76`. Count 1.
+- `docs/stages/1387_DecentralisedEquilibriumImplementation.md:130`. Count 1.
+- `docs/stages/1387_DecentralisedEquilibriumImplementation.md:156`. Count 1.
+- `docs/stages/1387_DecentralisedEquilibriumImplementation.md:169`. Count 1.
+- `docs/stages/1388_EndogenousPriceDiscovery.md:9`. Count 1.
+- `docs/stages/1388_EndogenousPriceDiscovery.md:59`. Count 1.
+- `docs/stages/1388_EndogenousPriceDiscovery.md:154`. Count 1.
+- `docs/stages/1389_IncentiveCompatibleAllocation.md:14`. Count 1.
+- `docs/stages/1389_IncentiveCompatibleAllocation.md:64`. Count 1.
+- `docs/stages/1389_IncentiveCompatibleAllocation.md:67`. Count 1.
+- `docs/stages/1389_IncentiveCompatibleAllocation.md:111`. Count 1.
+- `docs/stages/1389_IncentiveCompatibleAllocation.md:127`. Count 1.
+- `docs/stages/1389_IncentiveCompatibleAllocation.md:157`. Count 1.
+- `docs/stages/1390_CoalitionStabilityAndMarketEntry.md:12`. Count 1.
+- `docs/stages/1390_CoalitionStabilityAndMarketEntry.md:25`. Count 1.
+- `docs/stages/1390_CoalitionStabilityAndMarketEntry.md:59`. Count 1.
+- `docs/stages/1390_CoalitionStabilityAndMarketEntry.md:72`. Count 1.
+- `docs/stages/1391_MarketPlannerEquivalenceAndLimits.md:10`. Count 1.
+- `docs/stages/1391_MarketPlannerEquivalenceAndLimits.md:22`. Count 1.
+- `docs/stages/1392_AggregateEconomicFluctuations.md:12`. Count 1.
+- `docs/stages/1392_AggregateEconomicFluctuations.md:21`. Count 1.
+- `docs/stages/1393_BusinessCycleRiskSharing.md:7`. Count 1.
+- `docs/stages/1393_BusinessCycleRiskSharing.md:11`. Count 1.
+- `docs/stages/1393_BusinessCycleRiskSharing.md:19`. Count 1.
+- `docs/stages/1393_BusinessCycleRiskSharing.md:41`. Count 1.
+- `docs/stages/1393_BusinessCycleRiskSharing.md:60`. Count 1.
+- `docs/stages/1393_BusinessCycleRiskSharing.md:127`. Count 1.
+- `docs/stages/1393_BusinessCycleRiskSharing.md:150`. Count 1.
+- `docs/stages/1394_SystemicCrisisAndContagion.md:14`. Count 1.
+- `docs/stages/1394_SystemicCrisisAndContagion.md:44`. Count 1.
+- `docs/stages/1394_SystemicCrisisAndContagion.md:137`. Count 1.
+- `docs/stages/1394_SystemicCrisisAndContagion.md:162`. Count 1.
+- `docs/stages/1395_DebtIndependentMacroeconomicStabilisation.md:44`. Count 1.
+- `docs/stages/1395_DebtIndependentMacroeconomicStabilisation.md:138`. Count 1.
+- `docs/stages/1395_DebtIndependentMacroeconomicStabilisation.md:162`. Count 1.
+- `docs/stages/1395_DebtIndependentMacroeconomicStabilisation.md:166`. Count 1.
+- `docs/stages/1396_MacroeconomicViabilityAndResilience.md:13`. Count 1.
+- `docs/stages/1396_MacroeconomicViabilityAndResilience.md:42`. Count 1.
+- `docs/stages/1396_MacroeconomicViabilityAndResilience.md:138`. Count 1.
+- `docs/stages/1396_MacroeconomicViabilityAndResilience.md:165`. Count 1.
+- `docs/stages/1396_MacroeconomicViabilityAndResilience.md:169`. Count 1.
+- `docs/stages/1397_PublicGoodsAndCollectiveInvestment.md:13`. Count 1.
+- `docs/stages/1397_PublicGoodsAndCollectiveInvestment.md:133`. Count 1.
+- `docs/stages/1397_PublicGoodsAndCollectiveInvestment.md:158`. Count 1.
+- `docs/stages/1397_PublicGoodsAndCollectiveInvestment.md:162`. Count 1.
+- `docs/stages/1398_EndogenousFiscalAndLevySystem.md:13`. Count 1.
+- `docs/stages/1398_EndogenousFiscalAndLevySystem.md:77`. Count 1.
+- `docs/stages/1398_EndogenousFiscalAndLevySystem.md:123`. Count 1.
+- `docs/stages/1398_EndogenousFiscalAndLevySystem.md:148`. Count 1.
+- `docs/stages/1398_EndogenousFiscalAndLevySystem.md:152`. Count 1.
+- `docs/stages/1399_ExternalitiesAndCommonResources.md:14`. Count 1.
+- `docs/stages/1399_ExternalitiesAndCommonResources.md:143`. Count 1.
+- `docs/stages/1399_ExternalitiesAndCommonResources.md:147`. Count 1.
+- `docs/stages/1400_NaturalCapitalAndClimateTransition.md:13`. Count 1.
+- `docs/stages/1401_IntergenerationalSocialWelfare.md:17`. Count 1.
+- `docs/stages/1401_IntergenerationalSocialWelfare.md:65`. Count 1.
+- `docs/stages/1401_IntergenerationalSocialWelfare.md:73`. Count 1.
+- `docs/stages/1401_IntergenerationalSocialWelfare.md:137`. Count 1.
+- `docs/stages/1402_InternationalTradeAndSpecialisation.md:16`. Count 1.
+- `docs/stages/1402_InternationalTradeAndSpecialisation.md:47`. Count 1.
+- `docs/stages/1402_InternationalTradeAndSpecialisation.md:81`. Count 2.
+- `docs/stages/1402_InternationalTradeAndSpecialisation.md:133`. Count 1.
+- `docs/stages/1403_ExchangeRateAndCurrencyEquilibrium.md:13`. Count 1.
+- `docs/stages/1403_ExchangeRateAndCurrencyEquilibrium.md:78`. Count 1.
+- `docs/stages/1403_ExchangeRateAndCurrencyEquilibrium.md:123`. Count 1.
+- `docs/stages/1404_CrossBorderOwnershipAndSettlement.md:14`. Count 1.
+- `docs/stages/1404_CrossBorderOwnershipAndSettlement.md:25`. Count 1.
+- `docs/stages/1404_CrossBorderOwnershipAndSettlement.md:133`. Count 1.
+- `docs/stages/1405_SovereignAndCurrencyRisk.md:13`. Count 1.
+- `docs/stages/1405_SovereignAndCurrencyRisk.md:25`. Count 1.
+- `docs/stages/1405_SovereignAndCurrencyRisk.md:139`. Count 1.
+- `docs/stages/1405_SovereignAndCurrencyRisk.md:169`. Count 1.
+- `docs/stages/1406_OpenEconomyProductiveEquilibrium.md:13`. Count 1.
+- `docs/stages/1406_OpenEconomyProductiveEquilibrium.md:72`. Count 1.
+- `docs/stages/1406_OpenEconomyProductiveEquilibrium.md:136`. Count 1.
+- `docs/stages/1407_ObservableImplicationsOfOwnershipEconomies.md:72`. Count 1.
+- `docs/stages/1407_ObservableImplicationsOfOwnershipEconomies.md:130`. Count 1.
+- `docs/stages/1408_StructuralIdentificationAndCalibration.md:11`. Count 1.
+- `docs/stages/1408_StructuralIdentificationAndCalibration.md:72`. Count 1.
+- `docs/stages/1408_StructuralIdentificationAndCalibration.md:129`. Count 1.
+- `docs/stages/1409_InstitutionalEconomicEvidenceDataset.md:80`. Count 1.
+- `docs/stages/1409_InstitutionalEconomicEvidenceDataset.md:144`. Count 1.
+- `docs/stages/1410_ComparativeFinancialArchitecture.md:75`. Count 1.
+- `docs/stages/1410_ComparativeFinancialArchitecture.md:140`. Count 1.
+- `docs/stages/1411_OutOfSampleEconomicValidation.md:16`. Count 1.
+- `docs/stages/1411_OutOfSampleEconomicValidation.md:80`. Count 1.
+- `docs/stages/1411_OutOfSampleEconomicValidation.md:149`. Count 1.
+- `docs/stages/1412_ComparativeConstitutionalEconomics.md:19`. Count 1.
+- `docs/stages/1412_ComparativeConstitutionalEconomics.md:83`. Count 1.
+- `docs/stages/1412_ComparativeConstitutionalEconomics.md:155`. Count 1.
+- `docs/stages/1413_LegalContractEnforceabilityFramework.md:18`. Count 1.
+- `docs/stages/1413_LegalContractEnforceabilityFramework.md:23`. Count 1.
+- `docs/stages/1413_LegalContractEnforceabilityFramework.md:79`. Count 1.
+- `docs/stages/1413_LegalContractEnforceabilityFramework.md:138`. Count 1.
+- `docs/stages/1413_LegalContractEnforceabilityFramework.md:149`. Count 1.
+- `docs/stages/1414_OperationalIntegrityAndAdversarialResilience.md:23`. Count 1.
+- `docs/stages/1414_OperationalIntegrityAndAdversarialResilience.md:80`. Count 1.
+- `docs/stages/1414_OperationalIntegrityAndAdversarialResilience.md:138`. Count 1.
+- `docs/stages/1414_OperationalIntegrityAndAdversarialResilience.md:150`. Count 1.
+- `docs/stages/1414_OperationalIntegrityAndAdversarialResilience.md:166`. Count 1.
+- `docs/stages/1415_ProductiveFinanceTransitionPilots.md:17`. Count 1.
+- `docs/stages/1415_ProductiveFinanceTransitionPilots.md:22`. Count 1.
+- `docs/stages/1415_ProductiveFinanceTransitionPilots.md:80`. Count 1.
+- `docs/stages/1415_ProductiveFinanceTransitionPilots.md:137`. Count 1.
+- `docs/stages/1416_GeneralProductiveOwnershipTheoryRelease.md:3`. Count 1.
+- `docs/stages/1416_GeneralProductiveOwnershipTheoryRelease.md:30`. Count 1.
+- `docs/stages/1416_GeneralProductiveOwnershipTheoryRelease.md:85`. Count 1.
+- `docs/stages/1416_GeneralProductiveOwnershipTheoryRelease.md:142`. Count 1.
+- `docs/stages/1417_AIProductiveCapital.md:1`. Count 1.
+- `docs/stages/1418_HumanMachineTaskSubstitution.md:1`. Count 1.
+- `docs/stages/1419_EndogenousAutomationChoice.md:1`. Count 1.
+- `docs/stages/1420_LabourShareTransition.md:1`. Count 1.
+- `docs/stages/1421_ZeroHumanLabourProduction.md:1`. Count 1.
+- `docs/stages/1422_AutonomousCapitalInvestment.md:1`. Count 1.
+- `docs/stages/1423_MachineMaintenanceAndDepreciation.md:1`. Count 1.
+- `docs/stages/1424_AutonomousEnergyAndComputeSupply.md:1`. Count 1.
+- `docs/stages/1425_AutonomousCapitalFinancing.md:1`. Count 1.
+- `docs/stages/1426_SelfReproducingAutonomousProduction.md:1`. Count 1.
+- `docs/stages/1427_HouseholdIncomeWithoutWages.md:1`. Count 1.
+- `docs/stages/1428_OwnershipDividendDistribution.md:1`. Count 1.
+- `docs/stages/1429_UniversalProductiveOwnership.md:1`. Count 1.
+- `docs/stages/1430_NonEmploymentHouseholdEquilibrium.md:1`. Count 1.
+- `docs/stages/1431_PostWageFiniteEquilibrium.md:1`. Count 1.
+- `docs/stages/1432_AutonomousCapitalOwnershipDynamics.md:1`. Count 1.
+- `docs/stages/1433_OwnershipConcentrationUnderAutomation.md:1`. Count 1.
+- `docs/stages/1434_EndogenousOwnershipExpansion.md:1`. Count 1.
+- `docs/stages/1435_IntergenerationalProductiveOwnership.md:1`. Count 1.
+- `docs/stages/1436_StableBroadBasedOwnership.md:1`. Count 1.
+- `docs/stages/1437_PostWageAggregateDemand.md:1`. Count 1.
+- `docs/stages/1438_OwnershipIncomeAndMarketClearing.md:1`. Count 1.
+- `docs/stages/1439_DistributionDemandStability.md:1`. Count 1.
+- `docs/stages/1440_LiquidityWithoutEmploymentIncome.md:1`. Count 1.
+- `docs/stages/1441_PostWageGeneralEquilibrium.md:1`. Count 1.
+- `docs/stages/1442_AutomationTransitionPath.md:1`. Count 1.
+- `docs/stages/1443_WageToOwnershipIncomeTransition.md:1`. Count 1.
+- `docs/stages/1444_PostWageCapitalAccumulation.md:1`. Count 1.
+- `docs/stages/1445_PostWageInfiniteReproduction.md:1`. Count 1.
+- `docs/stages/1446_PostWageDynamicEquilibriumCapstone.md:1`. Count 1.
+- `docs/stages/1447_ConcentratedPrivateOwnershipRegime.md:1`. Count 1.
+- `docs/stages/1448_UniversalOwnershipRegime.md:1`. Count 1.
+- `docs/stages/1449_PublicProductiveCapitalRegime.md:1`. Count 1.
+- `docs/stages/1450_MixedOwnershipRegime.md:1`. Count 1.
+- `docs/stages/1451_InstitutionalDistributionComparison.md:1`. Count 1.
+- `docs/stages/1452_AutonomousProductionEventRecognition.md:1`. Count 1.
+- `docs/stages/1453_MachineAssetOwnershipAndClaims.md:1`. Count 1.
+- `docs/stages/1454_AutonomousContractFormation.md:1`. Count 1.
+- `docs/stages/1455_AutonomousEvidenceAndAccountability.md:1`. Count 1.
+- `docs/stages/1456_PostWageESCSettlementEquilibrium.md:1`. Count 1.
+- `docs/stages/1457_PostWageOwnershipGovernance.md:1`. Count 1.
+- `docs/stages/1458_AutonomousProductionSystemicRisk.md:1`. Count 1.
+- `docs/stages/1459_PostWageDistributionalViability.md:1`. Count 1.
+- `docs/stages/1460_AutonomousEconomyCrisisRecovery.md:1`. Count 1.
+- `docs/stages/1461_PostWageConstitutionalEquilibrium.md:1`. Count 1.
+- `docs/stages/1462_PostWageEconomicIdentification.md:1`. Count 1.
+- `docs/stages/1465_PostWageFormalTheoryCapstone.md:1`. Count 1.
+- `docs/stages/1467_CanonicalFormulaState.md:1`. Count 1.
+- `docs/stages/1468_DerivedDecisionArchitecture.md:1`. Count 1.
+- `docs/stages/1469_AssembledTransition.md:1`. Count 1.
+- `docs/stages/1470_ViabilityKernelNonempty.md:1`. Count 1.
+- `docs/stages/1471_BufferDistance.md:1`. Count 1.
+- `docs/stages/1472_RegimeComparisonKernel.md:1`. Count 1.
+- `docs/stages/1473_ValuationDetachment.md:1`. Count 1.
+- `docs/stages/1474_ReconciliationDelay.md:1`. Count 1.
+- `docs/stages/1475_AuditReconciliation.md:1`. Count 1.
+- `docs/stages/1476_UpstreamRedesignKernel.md:1`. Count 1.
+- `docs/stages/1477_ContestabilityKernel.md:1`. Count 1.
+- `docs/stages/1478_SwitchableUpkeepKernel.md:1`. Count 1.
+- `docs/stages/1479_SparseOrganArchitecture.md:1`. Count 1.
+- `docs/stages/1480_SpotlightAllocation.md:1`. Count 1.
+- `docs/stages/1481_BrakeDelay.md:1`. Count 1.
+- `docs/stages/1482_SkinBoundary.md:1`. Count 1.
+- `docs/stages/1483_WatcherAudit.md:1`. Count 1.
+- `docs/stages/1484_NestedKernelGeometry.md:1`. Count 1.
+- `docs/stages/1485_OwnershipCommonShock.md:1`. Count 1.
+- `docs/stages/1486_ClaimConversionPower.md:1`. Count 1.
+- `docs/stages/1487_GatekeeperConversion.md:1`. Count 1.
+- `docs/stages/1488_InstitutionalPowerMeasure.md:1`. Count 1.
+- `docs/stages/1489_FormulaIdentification.md:1`. Count 1.
+- `docs/stages/1490_SimplerBaselineComparison.md:1`. Count 1.
+- `docs/stages/1491_PreregisteredFalsifier.md:1`. Count 1.
+- `docs/stages/1492_HoldoutDiscipline.md:1`. Count 1.
+- `docs/stages/1493_PersistencePrediction.md:1`. Count 1.
+- `docs/stages/1494_DetachmentPrediction.md:1`. Count 1.
+- `docs/stages/1495_KernelEnlargementPrediction.md:1`. Count 1.
+- `docs/stages/1496_OWRVFormulaBridge.md:1`. Count 1.
+- `docs/stages/1497_EconomicFormulaBridge.md:1`. Count 1.
+- `docs/stages/1498_PostWageFormulaBridge.md:1`. Count 1.
+- `docs/stages/1499_TEERFormulaBridge.md:1`. Count 1.
+- `docs/stages/1500_StochasticFormulaKernel.md:1`. Count 1.
+- `docs/stages/1501_GovernanceFormulaKernel.md:1`. Count 1.
+- `docs/stages/1502_ComputeFormulaState.md:1`. Count 1.
+- `docs/stages/1503_InfiniteFormulaSurvival.md:1`. Count 1.
+- `docs/stages/1504_BoundaryCrisisGap.md:1`. Count 1.
+- `docs/stages/1505_ReflexiveGamma.md:1`. Count 1.
+- `docs/stages/1506_EmergenceIteration.md:1`. Count 1.
+- `docs/stages/1507_MeaningValuation.md:1`. Count 1.
+- `docs/stages/1508_IntelligenceCompression.md:1`. Count 1.
+- `docs/stages/1509_AgencyUpstream.md:1`. Count 1.
+- `docs/stages/1510_LedgerContestability.md:1`. Count 1.
+- `docs/stages/1511_FormulaCapstoneFinite.md:1`. Count 1.
+- `docs/stages/1512_FormulaCapstoneInfinite.md:1`. Count 1.
+- `docs/stages/1513_FormulaNegativeAtlas.md:1`. Count 1.
+- `docs/stages/1514_FormulaEmpiricalGate.md:1`. Count 1.
+- `docs/stages/1515_FormulaReleaseGate.md:1`. Count 1.
+- `docs/stages/1516_FullFormulaCapstone.md:1`. Count 1.
+- `docs/stages/1617_JointEquilibriumTuple.md:1`. Count 1.
+- `docs/stages/1618_SuppliedPrimitiveAudit1028.md:1`. Count 1.
+- `docs/stages/1620_FirmBestResponseCorrespondence.md:1`. Count 1.
+- `docs/stages/1623_FinanceInstitutionConsistencyMap.md:1`. Count 1.
+- `docs/stages/1624_JointDomainCompactConvex.md:1`. Count 1.
+- `docs/stages/1626_SubsystemSolutionsNeedNotCompose.md:1`. Count 1.
+- `docs/stages/1628_EndogenousNonLabourIncome.md:1`. Count 1.
+- `docs/stages/1629_TransitionSavingRule1117Bridge.md:1`. Count 1.
+- `docs/stages/1630_DerivedHouseholdSavingFractions.md:1`. Count 1.
+- `docs/stages/1631_DerivedAggregateSavingShare.md:1`. Count 1.
+- `docs/stages/1632_JointConsumptionLabourPortfolio.md:1`. Count 1.
+- `docs/stages/1634_EulerSupergradientExistence.md:1`. Count 1.
+- `docs/stages/1635_HeterogeneousPatienceHouseholdClosure.md:1`. Count 1.
+- `docs/stages/1636_HouseholdClosureFixedPoint.md:1`. Count 1.
+- `docs/stages/1637_EndogenousInvestmentDemand.md:1`. Count 1.
+- `docs/stages/1638_IssuanceSupplyFromSaving.md:1`. Count 1.
+- `docs/stages/1641_DividendWageDerivationJoint.md:1`. Count 1.
+- `docs/stages/1643_EndogenousPriceClearingJoint.md:1`. Count 1.
+- `docs/stages/1644_StockFlowSolvencyJoint.md:1`. Count 1.
+- `docs/stages/1645_RetainedEarningsDistributionJoint.md:1`. Count 1.
+- `docs/stages/1646_FirmIssuanceOwnershipFixedPoint.md:1`. Count 1.
+- `docs/stages/1648_InfiniteHorizonJointLimit.md:1`. Count 1.
+- `docs/stages/1649_StationaryJointEndogenousEquilibrium.md:1`. Count 1.
+- `docs/stages/1650_TransitionJointEquilibriumPath.md:1`. Count 1.
+- `docs/stages/1651_JointEquilibriumUniquenessConditions.md:1`. Count 1.
+- `docs/stages/1652_JointEquilibriumMultiplicityNegative.md:1`. Count 1.
+- `docs/stages/1653_EquilibriumSelectionViabilityKernel.md:1`. Count 1.
+- `docs/stages/1654_JointEquilibriumStability.md:1`. Count 1.
+- `docs/stages/1656_JointEndogenousEquilibriumCapstone.md:1`. Count 1.
+- `docs/stages/1657_GovernanceInsideJointEquilibrium.md:1`. Count 1.
+- `docs/stages/1658_ClaimConversionPowerJoint.md:1`. Count 1.
+- `docs/stages/1659_ContestabilityEquilibriumBoundary.md:1`. Count 1.
+- `docs/stages/1660_MultiSectorJointEquilibrium.md:1`. Count 1.
+- `docs/stages/1661_HeterogeneousJointEquilibrium.md:1`. Count 1.
+- `docs/stages/1662_PostWageJointEquilibriumRegime.md:1`. Count 1.
+- `docs/stages/1664_JointEquilibriumIdentification.md:1`. Count 1.
+- `docs/stages/1665_JointEquilibriumFlagshipTheorem.md:1`. Count 1.
+- `docs/stages/1804_CanonicalBridge1804.md:5`. Count 2.
+- `docs/stages/1805_FirmEntryContestability1805.md:7`. Count 1.
+- `docs/stages/1805_FirmEntryContestability1805.md:8`. Count 2.
+- `docs/stages/1813_RealityObservationRecord1813.md:1`. Count 1.
+- `docs/stages/1813_RealityObservationRecord1813.md:26`. Count 1.
+- `docs/stages/1813_RealityObservationRecord1813.md:31`. Count 1.
+- `docs/stages/1813_RealityObservationRecord1813.md:50`. Count 1.
+- `docs/stages/1813_RealityObservationRecord1813.md:61`. Count 1.
+- `docs/stages/1813_RealityObservationRecord1813.md:62`. Count 1.
+- `docs/stages/1813_RealityObservationRecord1813.md:69`. Count 1.
+- `docs/stages/1813_RealityObservationRecord1813.md:75`. Count 1.
+- `docs/stages/1814_EvidenceProvenance1814.md:1`. Count 1.
+- `docs/stages/1814_EvidenceProvenance1814.md:26`. Count 1.
+- `docs/stages/1814_EvidenceProvenance1814.md:31`. Count 1.
+- `docs/stages/1814_EvidenceProvenance1814.md:43`. Count 1.
+- `docs/stages/1814_EvidenceProvenance1814.md:50`. Count 1.
+- `docs/stages/1814_EvidenceProvenance1814.md:61`. Count 1.
+- `docs/stages/1814_EvidenceProvenance1814.md:62`. Count 1.
+- `docs/stages/1814_EvidenceProvenance1814.md:69`. Count 1.
+- `docs/stages/1814_EvidenceProvenance1814.md:75`. Count 1.
+- `docs/stages/1815_EvidenceAdmissibility1815.md:1`. Count 1.
+- `docs/stages/1815_EvidenceAdmissibility1815.md:18`. Count 1.
+- `docs/stages/1815_EvidenceAdmissibility1815.md:26`. Count 1.
+- `docs/stages/1815_EvidenceAdmissibility1815.md:31`. Count 1.
+- `docs/stages/1815_EvidenceAdmissibility1815.md:50`. Count 1.
+- `docs/stages/1815_EvidenceAdmissibility1815.md:61`. Count 1.
+- `docs/stages/1815_EvidenceAdmissibility1815.md:62`. Count 1.
+- `docs/stages/1815_EvidenceAdmissibility1815.md:69`. Count 1.
+- `docs/stages/1815_EvidenceAdmissibility1815.md:75`. Count 1.
+- `docs/stages/1816_RecognitionStateMachine1816.md:1`. Count 1.
+- `docs/stages/1816_RecognitionStateMachine1816.md:26`. Count 1.
+- `docs/stages/1816_RecognitionStateMachine1816.md:31`. Count 1.
+- `docs/stages/1816_RecognitionStateMachine1816.md:50`. Count 1.
+- `docs/stages/1816_RecognitionStateMachine1816.md:61`. Count 1.
+- `docs/stages/1816_RecognitionStateMachine1816.md:62`. Count 1.
+- `docs/stages/1816_RecognitionStateMachine1816.md:69`. Count 1.
+- `docs/stages/1816_RecognitionStateMachine1816.md:75`. Count 1.
+- `docs/stages/1817_RecognizedClaimsRights1817.md:1`. Count 1.
+- `docs/stages/1817_RecognizedClaimsRights1817.md:26`. Count 1.
+- `docs/stages/1817_RecognizedClaimsRights1817.md:31`. Count 1.
+- `docs/stages/1817_RecognizedClaimsRights1817.md:50`. Count 1.
+- `docs/stages/1817_RecognizedClaimsRights1817.md:61`. Count 1.
+- `docs/stages/1817_RecognizedClaimsRights1817.md:62`. Count 1.
+- `docs/stages/1817_RecognizedClaimsRights1817.md:69`. Count 1.
+- `docs/stages/1817_RecognizedClaimsRights1817.md:75`. Count 1.
+- `docs/stages/1818_InstitutionalGateCore1818.md:1`. Count 1.
+- `docs/stages/1818_InstitutionalGateCore1818.md:26`. Count 1.
+- `docs/stages/1818_InstitutionalGateCore1818.md:31`. Count 1.
+- `docs/stages/1818_InstitutionalGateCore1818.md:50`. Count 1.
+- `docs/stages/1818_InstitutionalGateCore1818.md:61`. Count 1.
+- `docs/stages/1818_InstitutionalGateCore1818.md:62`. Count 1.
+- `docs/stages/1818_InstitutionalGateCore1818.md:69`. Count 1.
+- `docs/stages/1818_InstitutionalGateCore1818.md:75`. Count 1.
+- `docs/stages/1819_DecisionCorrectness1819.md:1`. Count 1.
+- `docs/stages/1819_DecisionCorrectness1819.md:26`. Count 1.
+- `docs/stages/1819_DecisionCorrectness1819.md:31`. Count 1.
+- `docs/stages/1819_DecisionCorrectness1819.md:50`. Count 1.
+- `docs/stages/1819_DecisionCorrectness1819.md:58`. Count 1.
+- `docs/stages/1819_DecisionCorrectness1819.md:61`. Count 1.
+- `docs/stages/1819_DecisionCorrectness1819.md:69`. Count 1.
+- `docs/stages/1819_DecisionCorrectness1819.md:75`. Count 1.
+- `docs/stages/1820_RecognitionGateFoundation1820.md:1`. Count 1.
+- `docs/stages/1820_RecognitionGateFoundation1820.md:17`. Count 1.
+- `docs/stages/1820_RecognitionGateFoundation1820.md:26`. Count 1.
+- `docs/stages/1820_RecognitionGateFoundation1820.md:31`. Count 1.
+- `docs/stages/1820_RecognitionGateFoundation1820.md:50`. Count 1.
+- `docs/stages/1820_RecognitionGateFoundation1820.md:55`. Count 1.
+- `docs/stages/1820_RecognitionGateFoundation1820.md:58`. Count 1.
+- `docs/stages/1820_RecognitionGateFoundation1820.md:62`. Count 1.
+- `docs/stages/1820_RecognitionGateFoundation1820.md:69`. Count 1.
+- `docs/stages/1820_RecognitionGateFoundation1820.md:75`. Count 1.
+- `docs/stages/1821_SingleGateSemantics1821.md:1`. Count 1.
+- `docs/stages/1821_SingleGateSemantics1821.md:24`. Count 1.
+- `docs/stages/1821_SingleGateSemantics1821.md:25`. Count 1.
+- `docs/stages/1821_SingleGateSemantics1821.md:32`. Count 1.
+- `docs/stages/1821_SingleGateSemantics1821.md:38`. Count 1.
+- `docs/stages/1821_SingleGateSemantics1821.md:40`. Count 1.
+- `docs/stages/1822_GateOutcomeSemantics1822.md:1`. Count 1.
+- `docs/stages/1822_GateOutcomeSemantics1822.md:24`. Count 1.
+- `docs/stages/1822_GateOutcomeSemantics1822.md:25`. Count 1.
+- `docs/stages/1822_GateOutcomeSemantics1822.md:32`. Count 1.
+- `docs/stages/1822_GateOutcomeSemantics1822.md:38`. Count 1.
+- `docs/stages/1822_GateOutcomeSemantics1822.md:40`. Count 1.
+- `docs/stages/1823_ModularClassification1823.md:1`. Count 1.
+- `docs/stages/1823_ModularClassification1823.md:24`. Count 1.
+- `docs/stages/1823_ModularClassification1823.md:25`. Count 1.
+- `docs/stages/1823_ModularClassification1823.md:32`. Count 1.
+- `docs/stages/1823_ModularClassification1823.md:38`. Count 1.
+- `docs/stages/1823_ModularClassification1823.md:40`. Count 1.
+- `docs/stages/1824_ContextualDataProjection1824.md:1`. Count 1.
+- `docs/stages/1824_ContextualDataProjection1824.md:24`. Count 1.
+- `docs/stages/1824_ContextualDataProjection1824.md:25`. Count 1.
+- `docs/stages/1824_ContextualDataProjection1824.md:32`. Count 1.
+- `docs/stages/1824_ContextualDataProjection1824.md:38`. Count 1.
+- `docs/stages/1824_ContextualDataProjection1824.md:40`. Count 1.
+- `docs/stages/1825_RuleVersionedThresholds1825.md:1`. Count 1.
+- `docs/stages/1825_RuleVersionedThresholds1825.md:24`. Count 1.
+- `docs/stages/1825_RuleVersionedThresholds1825.md:25`. Count 1.
+- `docs/stages/1825_RuleVersionedThresholds1825.md:32`. Count 1.
+- `docs/stages/1825_RuleVersionedThresholds1825.md:38`. Count 1.
+- `docs/stages/1825_RuleVersionedThresholds1825.md:40`. Count 1.
+- `docs/stages/1826_ClassificationCorrectness1826.md:1`. Count 1.
+- `docs/stages/1826_ClassificationCorrectness1826.md:24`. Count 1.
+- `docs/stages/1826_ClassificationCorrectness1826.md:25`. Count 1.
+- `docs/stages/1826_ClassificationCorrectness1826.md:32`. Count 1.
+- `docs/stages/1826_ClassificationCorrectness1826.md:38`. Count 1.
+- `docs/stages/1826_ClassificationCorrectness1826.md:40`. Count 1.
+- `docs/stages/1827_InstitutionalDataBoundary1827.md:1`. Count 1.
+- `docs/stages/1827_InstitutionalDataBoundary1827.md:24`. Count 1.
+- `docs/stages/1827_InstitutionalDataBoundary1827.md:25`. Count 1.
+- `docs/stages/1827_InstitutionalDataBoundary1827.md:32`. Count 1.
+- `docs/stages/1827_InstitutionalDataBoundary1827.md:38`. Count 1.
+- `docs/stages/1827_InstitutionalDataBoundary1827.md:40`. Count 1.
+- `docs/stages/1828_ModularGateComposition1828.md:1`. Count 1.
+- `docs/stages/1828_ModularGateComposition1828.md:24`. Count 1.
+- `docs/stages/1828_ModularGateComposition1828.md:25`. Count 1.
+- `docs/stages/1828_ModularGateComposition1828.md:32`. Count 1.
+- `docs/stages/1828_ModularGateComposition1828.md:38`. Count 1.
+- `docs/stages/1828_ModularGateComposition1828.md:40`. Count 1.
+- `docs/stages/1829_GateNetwork1829.md:1`. Count 1.
+- `docs/stages/1829_GateNetwork1829.md:27`. Count 1.
+- `docs/stages/1829_GateNetwork1829.md:31`. Count 1.
+- `docs/stages/1829_GateNetwork1829.md:40`. Count 1.
+- `docs/stages/1829_GateNetwork1829.md:56`. Count 1.
+- `docs/stages/1829_GateNetwork1829.md:73`. Count 1.
+- `docs/stages/1829_GateNetwork1829.md:80`. Count 1.
+- `docs/stages/1829_GateNetwork1829.md:87`. Count 1.
+- `docs/stages/1830_SequentialGateComposition1830.md:1`. Count 1.
+- `docs/stages/1830_SequentialGateComposition1830.md:27`. Count 1.
+- `docs/stages/1830_SequentialGateComposition1830.md:31`. Count 1.
+- `docs/stages/1830_SequentialGateComposition1830.md:40`. Count 1.
+- `docs/stages/1830_SequentialGateComposition1830.md:56`. Count 1.
+- `docs/stages/1830_SequentialGateComposition1830.md:73`. Count 1.
+- `docs/stages/1830_SequentialGateComposition1830.md:80`. Count 1.
+- `docs/stages/1830_SequentialGateComposition1830.md:87`. Count 1.
+- `docs/stages/1831_AlternativeGatePaths1831.md:1`. Count 1.
+- `docs/stages/1831_AlternativeGatePaths1831.md:27`. Count 1.
+- `docs/stages/1831_AlternativeGatePaths1831.md:31`. Count 1.
+- `docs/stages/1831_AlternativeGatePaths1831.md:40`. Count 1.
+- `docs/stages/1831_AlternativeGatePaths1831.md:56`. Count 1.
+- `docs/stages/1831_AlternativeGatePaths1831.md:73`. Count 1.
+- `docs/stages/1831_AlternativeGatePaths1831.md:80`. Count 1.
+- `docs/stages/1831_AlternativeGatePaths1831.md:87`. Count 1.
+- `docs/stages/1832_ConditionalGatePaths1832.md:1`. Count 1.
+- `docs/stages/1832_ConditionalGatePaths1832.md:27`. Count 1.
+- `docs/stages/1832_ConditionalGatePaths1832.md:31`. Count 1.
+- `docs/stages/1832_ConditionalGatePaths1832.md:40`. Count 1.
+- `docs/stages/1832_ConditionalGatePaths1832.md:56`. Count 1.
+- `docs/stages/1832_ConditionalGatePaths1832.md:73`. Count 1.
+- `docs/stages/1832_ConditionalGatePaths1832.md:80`. Count 1.
+- `docs/stages/1832_ConditionalGatePaths1832.md:87`. Count 1.
+- `docs/stages/1833_PathEligibility1833.md:1`. Count 1.
+- `docs/stages/1833_PathEligibility1833.md:27`. Count 1.
+- `docs/stages/1833_PathEligibility1833.md:31`. Count 1.
+- `docs/stages/1833_PathEligibility1833.md:40`. Count 1.
+- `docs/stages/1833_PathEligibility1833.md:56`. Count 1.
+- `docs/stages/1833_PathEligibility1833.md:73`. Count 1.
+- `docs/stages/1833_PathEligibility1833.md:80`. Count 1.
+- `docs/stages/1833_PathEligibility1833.md:87`. Count 1.
+- `docs/stages/1834_CriticalGateIdentification1834.md:1`. Count 1.
+- `docs/stages/1834_CriticalGateIdentification1834.md:27`. Count 1.
+- `docs/stages/1834_CriticalGateIdentification1834.md:31`. Count 1.
+- `docs/stages/1834_CriticalGateIdentification1834.md:40`. Count 1.
+- `docs/stages/1834_CriticalGateIdentification1834.md:56`. Count 1.
+- `docs/stages/1834_CriticalGateIdentification1834.md:73`. Count 1.
+- `docs/stages/1834_CriticalGateIdentification1834.md:80`. Count 1.
+- `docs/stages/1834_CriticalGateIdentification1834.md:87`. Count 1.
+- `docs/stages/1835_AlternativePathResilience1835.md:1`. Count 1.
+- `docs/stages/1835_AlternativePathResilience1835.md:27`. Count 1.
+- `docs/stages/1835_AlternativePathResilience1835.md:31`. Count 1.
+- `docs/stages/1835_AlternativePathResilience1835.md:40`. Count 1.
+- `docs/stages/1835_AlternativePathResilience1835.md:56`. Count 1.
+- `docs/stages/1835_AlternativePathResilience1835.md:73`. Count 1.
+- `docs/stages/1835_AlternativePathResilience1835.md:80`. Count 1.
+- `docs/stages/1835_AlternativePathResilience1835.md:87`. Count 1.
+- `docs/stages/1836_GateNetworkComposition1836.md:1`. Count 1.
+- `docs/stages/1836_GateNetworkComposition1836.md:27`. Count 1.
+- `docs/stages/1836_GateNetworkComposition1836.md:31`. Count 1.
+- `docs/stages/1836_GateNetworkComposition1836.md:40`. Count 1.
+- `docs/stages/1836_GateNetworkComposition1836.md:56`. Count 1.
+- `docs/stages/1836_GateNetworkComposition1836.md:73`. Count 1.
+- `docs/stages/1836_GateNetworkComposition1836.md:80`. Count 1.
+- `docs/stages/1836_GateNetworkComposition1836.md:87`. Count 1.
+- `docs/stages/1837_AppealObject1837.md:1`. Count 1.
+- `docs/stages/1837_AppealObject1837.md:32`. Count 1.
+- `docs/stages/1837_AppealObject1837.md:36`. Count 1.
+- `docs/stages/1837_AppealObject1837.md:63`. Count 1.
+- `docs/stages/1837_AppealObject1837.md:80`. Count 1.
+- `docs/stages/1837_AppealObject1837.md:86`. Count 1.
+- `docs/stages/1838_EvidenceCorrection1838.md:1`. Count 1.
+- `docs/stages/1838_EvidenceCorrection1838.md:32`. Count 1.
+- `docs/stages/1838_EvidenceCorrection1838.md:36`. Count 1.
+- `docs/stages/1838_EvidenceCorrection1838.md:63`. Count 1.
+- `docs/stages/1838_EvidenceCorrection1838.md:80`. Count 1.
+- `docs/stages/1838_EvidenceCorrection1838.md:86`. Count 1.
+- `docs/stages/1839_IndependentReview1839.md:1`. Count 1.
+- `docs/stages/1839_IndependentReview1839.md:32`. Count 1.
+- `docs/stages/1839_IndependentReview1839.md:36`. Count 1.
+- `docs/stages/1839_IndependentReview1839.md:63`. Count 1.
+- `docs/stages/1839_IndependentReview1839.md:80`. Count 1.
+- `docs/stages/1839_IndependentReview1839.md:86`. Count 1.
+- `docs/stages/1840_AppealOutcome1840.md:1`. Count 1.
+- `docs/stages/1840_AppealOutcome1840.md:32`. Count 1.
+- `docs/stages/1840_AppealOutcome1840.md:36`. Count 1.
+- `docs/stages/1840_AppealOutcome1840.md:63`. Count 1.
+- `docs/stages/1840_AppealOutcome1840.md:80`. Count 1.
+- `docs/stages/1840_AppealOutcome1840.md:86`. Count 1.
+- `docs/stages/1841_AppealTimeliness1841.md:1`. Count 1.
+- `docs/stages/1841_AppealTimeliness1841.md:32`. Count 1.
+- `docs/stages/1841_AppealTimeliness1841.md:36`. Count 1.
+- `docs/stages/1841_AppealTimeliness1841.md:63`. Count 1.
+- `docs/stages/1841_AppealTimeliness1841.md:80`. Count 1.
+- `docs/stages/1841_AppealTimeliness1841.md:86`. Count 1.
+- `docs/stages/1842_DecisionTraceDisclosure1842.md:1`. Count 1.
+- `docs/stages/1842_DecisionTraceDisclosure1842.md:32`. Count 1.
+- `docs/stages/1842_DecisionTraceDisclosure1842.md:36`. Count 1.
+- `docs/stages/1842_DecisionTraceDisclosure1842.md:63`. Count 1.
+- `docs/stages/1842_DecisionTraceDisclosure1842.md:80`. Count 1.
+- `docs/stages/1842_DecisionTraceDisclosure1842.md:86`. Count 1.
+- `docs/stages/1843_MeaningfulAppeal1843.md:1`. Count 1.
+- `docs/stages/1843_MeaningfulAppeal1843.md:32`. Count 1.
+- `docs/stages/1843_MeaningfulAppeal1843.md:36`. Count 1.
+- `docs/stages/1843_MeaningfulAppeal1843.md:63`. Count 1.
+- `docs/stages/1843_MeaningfulAppeal1843.md:80`. Count 1.
+- `docs/stages/1843_MeaningfulAppeal1843.md:86`. Count 1.
+- `docs/stages/1844_EndToEndAppealWitness1844.md:1`. Count 1.
+- `docs/stages/1844_EndToEndAppealWitness1844.md:32`. Count 1.
+- `docs/stages/1844_EndToEndAppealWitness1844.md:36`. Count 1.
+- `docs/stages/1844_EndToEndAppealWitness1844.md:63`. Count 1.
+- `docs/stages/1844_EndToEndAppealWitness1844.md:80`. Count 1.
+- `docs/stages/1844_EndToEndAppealWitness1844.md:86`. Count 1.
+- `docs/stages/1845_AuthorityCapabilityMatrix1845.md:1`. Count 1.
+- `docs/stages/1845_AuthorityCapabilityMatrix1845.md:18`. Count 1.
+- `docs/stages/1845_AuthorityCapabilityMatrix1845.md:24`. Count 1.
+- `docs/stages/1845_AuthorityCapabilityMatrix1845.md:25`. Count 1.
+- `docs/stages/1845_AuthorityCapabilityMatrix1845.md:32`. Count 1.
+- `docs/stages/1845_AuthorityCapabilityMatrix1845.md:38`. Count 1.
+- `docs/stages/1845_AuthorityCapabilityMatrix1845.md:40`. Count 1.
+- `docs/stages/1846_SeparationOfAuthority1846.md:1`. Count 1.
+- `docs/stages/1846_SeparationOfAuthority1846.md:18`. Count 1.
+- `docs/stages/1846_SeparationOfAuthority1846.md:24`. Count 1.
+- `docs/stages/1846_SeparationOfAuthority1846.md:25`. Count 1.
+- `docs/stages/1846_SeparationOfAuthority1846.md:32`. Count 1.
+- `docs/stages/1846_SeparationOfAuthority1846.md:38`. Count 1.
+- `docs/stages/1846_SeparationOfAuthority1846.md:40`. Count 1.
+- `docs/stages/1847_IndependentVerification1847.md:1`. Count 1.
+- `docs/stages/1847_IndependentVerification1847.md:18`. Count 1.
+- `docs/stages/1847_IndependentVerification1847.md:24`. Count 1.
+- `docs/stages/1847_IndependentVerification1847.md:25`. Count 1.
+- `docs/stages/1847_IndependentVerification1847.md:32`. Count 1.
+- `docs/stages/1847_IndependentVerification1847.md:38`. Count 1.
+- `docs/stages/1847_IndependentVerification1847.md:40`. Count 1.
+- `docs/stages/1848_ImmutableRuleVersion1848.md:1`. Count 1.
+- `docs/stages/1848_ImmutableRuleVersion1848.md:18`. Count 1.
+- `docs/stages/1848_ImmutableRuleVersion1848.md:24`. Count 1.
+- `docs/stages/1848_ImmutableRuleVersion1848.md:25`. Count 1.
+- `docs/stages/1848_ImmutableRuleVersion1848.md:32`. Count 1.
+- `docs/stages/1848_ImmutableRuleVersion1848.md:38`. Count 1.
+- `docs/stages/1848_ImmutableRuleVersion1848.md:40`. Count 1.
+- `docs/stages/1849_LegitimateRuleAmendment1849.md:1`. Count 1.
+- `docs/stages/1849_LegitimateRuleAmendment1849.md:18`. Count 1.
+- `docs/stages/1849_LegitimateRuleAmendment1849.md:24`. Count 1.
+- `docs/stages/1849_LegitimateRuleAmendment1849.md:25`. Count 1.
+- `docs/stages/1849_LegitimateRuleAmendment1849.md:32`. Count 1.
+- `docs/stages/1849_LegitimateRuleAmendment1849.md:38`. Count 1.
+- `docs/stages/1849_LegitimateRuleAmendment1849.md:40`. Count 1.
+- `docs/stages/1850_CommonStandardsInteroperability1850.md:1`. Count 1.
+- `docs/stages/1850_CommonStandardsInteroperability1850.md:18`. Count 1.
+- `docs/stages/1850_CommonStandardsInteroperability1850.md:24`. Count 1.
+- `docs/stages/1850_CommonStandardsInteroperability1850.md:25`. Count 1.
+- `docs/stages/1850_CommonStandardsInteroperability1850.md:32`. Count 1.
+- `docs/stages/1850_CommonStandardsInteroperability1850.md:38`. Count 1.
+- `docs/stages/1850_CommonStandardsInteroperability1850.md:40`. Count 1.
+- `docs/stages/1851_GatekeeperConcentration1851.md:1`. Count 1.
+- `docs/stages/1851_GatekeeperConcentration1851.md:18`. Count 1.
+- `docs/stages/1851_GatekeeperConcentration1851.md:24`. Count 1.
+- `docs/stages/1851_GatekeeperConcentration1851.md:25`. Count 1.
+- `docs/stages/1851_GatekeeperConcentration1851.md:32`. Count 1.
+- `docs/stages/1851_GatekeeperConcentration1851.md:38`. Count 1.
+- `docs/stages/1851_GatekeeperConcentration1851.md:40`. Count 1.
+- `docs/stages/1852_InstitutionalChecksAndBalances1852.md:1`. Count 1.
+- `docs/stages/1852_InstitutionalChecksAndBalances1852.md:18`. Count 1.
+- `docs/stages/1852_InstitutionalChecksAndBalances1852.md:24`. Count 1.
+- `docs/stages/1852_InstitutionalChecksAndBalances1852.md:25`. Count 1.
+- `docs/stages/1852_InstitutionalChecksAndBalances1852.md:32`. Count 1.
+- `docs/stages/1852_InstitutionalChecksAndBalances1852.md:38`. Count 1.
+- `docs/stages/1852_InstitutionalChecksAndBalances1852.md:40`. Count 1.
+- `docs/stages/1853_DynamicAccessState1853.md:1`. Count 1.
+- `docs/stages/1853_DynamicAccessState1853.md:28`. Count 1.
+- `docs/stages/1853_DynamicAccessState1853.md:29`. Count 1.
+- `docs/stages/1853_DynamicAccessState1853.md:36`. Count 1.
+- `docs/stages/1853_DynamicAccessState1853.md:42`. Count 1.
+- `docs/stages/1853_DynamicAccessState1853.md:44`. Count 1.
+- `docs/stages/1854_ClassificationFeedback1854.md:1`. Count 1.
+- `docs/stages/1854_ClassificationFeedback1854.md:28`. Count 1.
+- `docs/stages/1854_ClassificationFeedback1854.md:29`. Count 1.
+- `docs/stages/1854_ClassificationFeedback1854.md:36`. Count 1.
+- `docs/stages/1854_ClassificationFeedback1854.md:42`. Count 1.
+- `docs/stages/1854_ClassificationFeedback1854.md:44`. Count 1.
+- `docs/stages/1855_EndogenousClassificationLoop1855.md:1`. Count 1.
+- `docs/stages/1855_EndogenousClassificationLoop1855.md:28`. Count 1.
+- `docs/stages/1855_EndogenousClassificationLoop1855.md:29`. Count 1.
+- `docs/stages/1855_EndogenousClassificationLoop1855.md:36`. Count 1.
+- `docs/stages/1855_EndogenousClassificationLoop1855.md:42`. Count 1.
+- `docs/stages/1855_EndogenousClassificationLoop1855.md:44`. Count 1.
+- `docs/stages/1856_StateChangeVsClassification1856.md:1`. Count 1.
+- `docs/stages/1856_StateChangeVsClassification1856.md:28`. Count 1.
+- `docs/stages/1856_StateChangeVsClassification1856.md:29`. Count 1.
+- `docs/stages/1856_StateChangeVsClassification1856.md:36`. Count 1.
+- `docs/stages/1856_StateChangeVsClassification1856.md:42`. Count 1.
+- `docs/stages/1856_StateChangeVsClassification1856.md:44`. Count 1.
+- `docs/stages/1857_ClassifierDrift1857.md:1`. Count 1.
+- `docs/stages/1857_ClassifierDrift1857.md:28`. Count 1.
+- `docs/stages/1857_ClassifierDrift1857.md:29`. Count 1.
+- `docs/stages/1857_ClassifierDrift1857.md:36`. Count 1.
+- `docs/stages/1857_ClassifierDrift1857.md:42`. Count 1.
+- `docs/stages/1857_ClassifierDrift1857.md:44`. Count 1.
+- `docs/stages/1858_ThresholdRevision1858.md:1`. Count 1.
+- `docs/stages/1858_ThresholdRevision1858.md:28`. Count 1.
+- `docs/stages/1858_ThresholdRevision1858.md:29`. Count 1.
+- `docs/stages/1858_ThresholdRevision1858.md:36`. Count 1.
+- `docs/stages/1858_ThresholdRevision1858.md:42`. Count 1.
+- `docs/stages/1858_ThresholdRevision1858.md:44`. Count 1.
+- `docs/stages/1859_AntiSelfConfirmingControl1859.md:1`. Count 1.
+- `docs/stages/1859_AntiSelfConfirmingControl1859.md:28`. Count 1.
+- `docs/stages/1859_AntiSelfConfirmingControl1859.md:29`. Count 1.
+- `docs/stages/1859_AntiSelfConfirmingControl1859.md:36`. Count 1.
+- `docs/stages/1859_AntiSelfConfirmingControl1859.md:42`. Count 1.
+- `docs/stages/1859_AntiSelfConfirmingControl1859.md:44`. Count 1.
+- `docs/stages/1860_ModulationFeedbackProperties1860.md:1`. Count 1.
+- `docs/stages/1860_ModulationFeedbackProperties1860.md:28`. Count 1.
+- `docs/stages/1860_ModulationFeedbackProperties1860.md:29`. Count 1.
+- `docs/stages/1860_ModulationFeedbackProperties1860.md:36`. Count 1.
+- `docs/stages/1860_ModulationFeedbackProperties1860.md:42`. Count 1.
+- `docs/stages/1860_ModulationFeedbackProperties1860.md:44`. Count 1.
+- `docs/stages/1861_InstitutionalViabilitySet1861.md:1`. Count 1.
+- `docs/stages/1861_InstitutionalViabilitySet1861.md:28`. Count 1.
+- `docs/stages/1861_InstitutionalViabilitySet1861.md:33`. Count 1.
+- `docs/stages/1861_InstitutionalViabilitySet1861.md:60`. Count 1.
+- `docs/stages/1861_InstitutionalViabilitySet1861.md:89`. Count 1.
+- `docs/stages/1861_InstitutionalViabilitySet1861.md:97`. Count 1.
+- `docs/stages/1862_InstitutionalViabilityPreservation1862.md:1`. Count 1.
+- `docs/stages/1862_InstitutionalViabilityPreservation1862.md:28`. Count 1.
+- `docs/stages/1862_InstitutionalViabilityPreservation1862.md:33`. Count 1.
+- `docs/stages/1862_InstitutionalViabilityPreservation1862.md:60`. Count 1.
+- `docs/stages/1862_InstitutionalViabilityPreservation1862.md:89`. Count 1.
+- `docs/stages/1862_InstitutionalViabilityPreservation1862.md:97`. Count 1.
+- `docs/stages/1863_ContestabilityAccessPreservation1863.md:1`. Count 1.
+- `docs/stages/1863_ContestabilityAccessPreservation1863.md:28`. Count 1.
+- `docs/stages/1863_ContestabilityAccessPreservation1863.md:33`. Count 1.
+- `docs/stages/1863_ContestabilityAccessPreservation1863.md:60`. Count 1.
+- `docs/stages/1863_ContestabilityAccessPreservation1863.md:89`. Count 1.
+- `docs/stages/1863_ContestabilityAccessPreservation1863.md:97`. Count 1.
+- `docs/stages/1864_InstitutionalAccessCapstone1864.md:1`. Count 1.
+- `docs/stages/1864_InstitutionalAccessCapstone1864.md:28`. Count 1.
+- `docs/stages/1864_InstitutionalAccessCapstone1864.md:33`. Count 1.
+- `docs/stages/1864_InstitutionalAccessCapstone1864.md:60`. Count 1.
+- `docs/stages/1864_InstitutionalAccessCapstone1864.md:89`. Count 1.
+- `docs/stages/1864_InstitutionalAccessCapstone1864.md:97`. Count 1.
+- `docs/stages/1865_InstitutionalControlResources1865.md:1`. Count 1.
+- `docs/stages/1865_InstitutionalControlResources1865.md:19`. Count 1.
+- `docs/stages/1865_InstitutionalControlResources1865.md:25`. Count 1.
+- `docs/stages/1865_InstitutionalControlResources1865.md:26`. Count 1.
+- `docs/stages/1865_InstitutionalControlResources1865.md:33`. Count 1.
+- `docs/stages/1865_InstitutionalControlResources1865.md:39`. Count 1.
+- `docs/stages/1865_InstitutionalControlResources1865.md:41`. Count 1.
+- `docs/stages/1866_GateControlConcentration1866.md:1`. Count 1.
+- `docs/stages/1866_GateControlConcentration1866.md:19`. Count 1.
+- `docs/stages/1866_GateControlConcentration1866.md:25`. Count 1.
+- `docs/stages/1866_GateControlConcentration1866.md:26`. Count 1.
+- `docs/stages/1866_GateControlConcentration1866.md:33`. Count 1.
+- `docs/stages/1866_GateControlConcentration1866.md:39`. Count 1.
+- `docs/stages/1866_GateControlConcentration1866.md:41`. Count 1.
+- `docs/stages/1867_AccessRentMechanics1867.md:1`. Count 1.
+- `docs/stages/1867_AccessRentMechanics1867.md:19`. Count 1.
+- `docs/stages/1867_AccessRentMechanics1867.md:25`. Count 1.
+- `docs/stages/1867_AccessRentMechanics1867.md:26`. Count 1.
+- `docs/stages/1867_AccessRentMechanics1867.md:33`. Count 1.
+- `docs/stages/1867_AccessRentMechanics1867.md:39`. Count 1.
+- `docs/stages/1867_AccessRentMechanics1867.md:41`. Count 1.
+- `docs/stages/1868_InformationPowerAccumulation1868.md:1`. Count 1.
+- `docs/stages/1868_InformationPowerAccumulation1868.md:17`. Count 1.
+- `docs/stages/1868_InformationPowerAccumulation1868.md:19`. Count 1.
+- `docs/stages/1868_InformationPowerAccumulation1868.md:25`. Count 1.
+- `docs/stages/1868_InformationPowerAccumulation1868.md:26`. Count 1.
+- `docs/stages/1868_InformationPowerAccumulation1868.md:33`. Count 2.
+- `docs/stages/1868_InformationPowerAccumulation1868.md:39`. Count 1.
+- `docs/stages/1868_InformationPowerAccumulation1868.md:41`. Count 1.
+- `docs/stages/1869_RuleWritingInfluence1869.md:1`. Count 1.
+- `docs/stages/1869_RuleWritingInfluence1869.md:17`. Count 1.
+- `docs/stages/1869_RuleWritingInfluence1869.md:23`. Count 1.
+- `docs/stages/1869_RuleWritingInfluence1869.md:24`. Count 1.
+- `docs/stages/1869_RuleWritingInfluence1869.md:25`. Count 2.
+- `docs/stages/1869_RuleWritingInfluence1869.md:31`. Count 1.
+- `docs/stages/1869_RuleWritingInfluence1869.md:34`. Count 1.
+- `docs/stages/1869_RuleWritingInfluence1869.md:37`. Count 1.
+- `docs/stages/1869_RuleWritingInfluence1869.md:39`. Count 1.
+- `docs/stages/1870_L8InstitutionalInterventions1870.md:1`. Count 1.
+- `docs/stages/1870_L8InstitutionalInterventions1870.md:17`. Count 1.
+- `docs/stages/1870_L8InstitutionalInterventions1870.md:23`. Count 1.
+- `docs/stages/1870_L8InstitutionalInterventions1870.md:24`. Count 1.
+- `docs/stages/1870_L8InstitutionalInterventions1870.md:25`. Count 2.
+- `docs/stages/1870_L8InstitutionalInterventions1870.md:31`. Count 1.
+- `docs/stages/1870_L8InstitutionalInterventions1870.md:34`. Count 1.
+- `docs/stages/1870_L8InstitutionalInterventions1870.md:37`. Count 1.
+- `docs/stages/1870_L8InstitutionalInterventions1870.md:39`. Count 1.
+- `docs/stages/1871_CountervailingCapacity1871.md:1`. Count 1.
+- `docs/stages/1871_CountervailingCapacity1871.md:17`. Count 1.
+- `docs/stages/1871_CountervailingCapacity1871.md:23`. Count 1.
+- `docs/stages/1871_CountervailingCapacity1871.md:24`. Count 1.
+- `docs/stages/1871_CountervailingCapacity1871.md:25`. Count 2.
+- `docs/stages/1871_CountervailingCapacity1871.md:31`. Count 1.
+- `docs/stages/1871_CountervailingCapacity1871.md:34`. Count 1.
+- `docs/stages/1871_CountervailingCapacity1871.md:37`. Count 1.
+- `docs/stages/1871_CountervailingCapacity1871.md:39`. Count 1.
+- `docs/stages/1872_EndogenousRuleTransition1872.md:1`. Count 1.
+- `docs/stages/1872_EndogenousRuleTransition1872.md:17`. Count 1.
+- `docs/stages/1872_EndogenousRuleTransition1872.md:23`. Count 1.
+- `docs/stages/1872_EndogenousRuleTransition1872.md:24`. Count 1.
+- `docs/stages/1872_EndogenousRuleTransition1872.md:25`. Count 2.
+- `docs/stages/1872_EndogenousRuleTransition1872.md:31`. Count 1.
+- `docs/stages/1872_EndogenousRuleTransition1872.md:34`. Count 1.
+- `docs/stages/1872_EndogenousRuleTransition1872.md:37`. Count 1.
+- `docs/stages/1872_EndogenousRuleTransition1872.md:39`. Count 1.
+- `docs/stages/1873_GovernmentPolicyChoice1873.md:1`. Count 1.
+- `docs/stages/1873_GovernmentPolicyChoice1873.md:26`. Count 1.
+- `docs/stages/1873_GovernmentPolicyChoice1873.md:27`. Count 1.
+- `docs/stages/1873_GovernmentPolicyChoice1873.md:34`. Count 1.
+- `docs/stages/1873_GovernmentPolicyChoice1873.md:40`. Count 1.
+- `docs/stages/1873_GovernmentPolicyChoice1873.md:42`. Count 1.
+- `docs/stages/1874_ConstitutionalChoiceAggregation1874.md:1`. Count 1.
+- `docs/stages/1874_ConstitutionalChoiceAggregation1874.md:26`. Count 1.
+- `docs/stages/1874_ConstitutionalChoiceAggregation1874.md:27`. Count 1.
+- `docs/stages/1874_ConstitutionalChoiceAggregation1874.md:34`. Count 1.
+- `docs/stages/1874_ConstitutionalChoiceAggregation1874.md:40`. Count 1.
+- `docs/stages/1874_ConstitutionalChoiceAggregation1874.md:42`. Count 1.
+- `docs/stages/1875_PublicGovernanceCapacity1875.md:1`. Count 1.
+- `docs/stages/1875_PublicGovernanceCapacity1875.md:26`. Count 1.
+- `docs/stages/1875_PublicGovernanceCapacity1875.md:27`. Count 1.
+- `docs/stages/1875_PublicGovernanceCapacity1875.md:34`. Count 1.
+- `docs/stages/1875_PublicGovernanceCapacity1875.md:40`. Count 1.
+- `docs/stages/1875_PublicGovernanceCapacity1875.md:42`. Count 1.
+- `docs/stages/1876_GovernmentPrivateInstitutionInteraction1876.md:1`. Count 1.
+- `docs/stages/1876_GovernmentPrivateInstitutionInteraction1876.md:26`. Count 1.
+- `docs/stages/1876_GovernmentPrivateInstitutionInteraction1876.md:27`. Count 1.
+- `docs/stages/1876_GovernmentPrivateInstitutionInteraction1876.md:34`. Count 1.
+- `docs/stages/1876_GovernmentPrivateInstitutionInteraction1876.md:40`. Count 1.
+- `docs/stages/1876_GovernmentPrivateInstitutionInteraction1876.md:42`. Count 1.
+- `docs/stages/1877_InstitutionalConfigurationDynamics1877.md:1`. Count 1.
+- `docs/stages/1877_InstitutionalConfigurationDynamics1877.md:26`. Count 1.
+- `docs/stages/1877_InstitutionalConfigurationDynamics1877.md:27`. Count 1.
+- `docs/stages/1877_InstitutionalConfigurationDynamics1877.md:34`. Count 1.
+- `docs/stages/1877_InstitutionalConfigurationDynamics1877.md:40`. Count 1.
+- `docs/stages/1877_InstitutionalConfigurationDynamics1877.md:42`. Count 1.
+- `docs/stages/1878_PoliticalEconomicFixedPoint1878.md:1`. Count 1.
+- `docs/stages/1878_PoliticalEconomicFixedPoint1878.md:26`. Count 1.
+- `docs/stages/1878_PoliticalEconomicFixedPoint1878.md:27`. Count 1.
+- `docs/stages/1878_PoliticalEconomicFixedPoint1878.md:34`. Count 1.
+- `docs/stages/1878_PoliticalEconomicFixedPoint1878.md:40`. Count 1.
+- `docs/stages/1878_PoliticalEconomicFixedPoint1878.md:42`. Count 1.
+- `docs/stages/1879_InstitutionalStabilityAndBasins1879.md:1`. Count 1.
+- `docs/stages/1879_InstitutionalStabilityAndBasins1879.md:26`. Count 1.
+- `docs/stages/1879_InstitutionalStabilityAndBasins1879.md:27`. Count 1.
+- `docs/stages/1879_InstitutionalStabilityAndBasins1879.md:34`. Count 1.
+- `docs/stages/1879_InstitutionalStabilityAndBasins1879.md:40`. Count 1.
+- `docs/stages/1879_InstitutionalStabilityAndBasins1879.md:42`. Count 1.
+- `docs/stages/1880_RecursivePoliticalEconomyCapstone1880.md:1`. Count 1.
+- `docs/stages/1880_RecursivePoliticalEconomyCapstone1880.md:26`. Count 1.
+- `docs/stages/1880_RecursivePoliticalEconomyCapstone1880.md:27`. Count 1.
+- `docs/stages/1880_RecursivePoliticalEconomyCapstone1880.md:34`. Count 1.
+- `docs/stages/1880_RecursivePoliticalEconomyCapstone1880.md:40`. Count 1.
+- `docs/stages/1880_RecursivePoliticalEconomyCapstone1880.md:42`. Count 1.
+- `docs/stages/1881_VerifiableClaimSemantics1881.md:1`. Count 1.
+- `docs/stages/1881_VerifiableClaimSemantics1881.md:18`. Count 1.
+- `docs/stages/1881_VerifiableClaimSemantics1881.md:36`. Count 1.
+- `docs/stages/1881_VerifiableClaimSemantics1881.md:40`. Count 1.
+- `docs/stages/1881_VerifiableClaimSemantics1881.md:68`. Count 1.
+- `docs/stages/1881_VerifiableClaimSemantics1881.md:92`. Count 1.
+- `docs/stages/1881_VerifiableClaimSemantics1881.md:99`. Count 1.
+- `docs/stages/1882_CredentialSchemaVersioning1882.md:1`. Count 1.
+- `docs/stages/1882_CredentialSchemaVersioning1882.md:18`. Count 1.
+- `docs/stages/1882_CredentialSchemaVersioning1882.md:36`. Count 1.
+- `docs/stages/1882_CredentialSchemaVersioning1882.md:40`. Count 1.
+- `docs/stages/1882_CredentialSchemaVersioning1882.md:68`. Count 1.
+- `docs/stages/1882_CredentialSchemaVersioning1882.md:92`. Count 1.
+- `docs/stages/1882_CredentialSchemaVersioning1882.md:99`. Count 1.
+- `docs/stages/1883_IssuerAuthorityRegistry1883.md:1`. Count 1.
+- `docs/stages/1883_IssuerAuthorityRegistry1883.md:18`. Count 1.
+- `docs/stages/1883_IssuerAuthorityRegistry1883.md:36`. Count 1.
+- `docs/stages/1883_IssuerAuthorityRegistry1883.md:40`. Count 1.
+- `docs/stages/1883_IssuerAuthorityRegistry1883.md:68`. Count 1.
+- `docs/stages/1883_IssuerAuthorityRegistry1883.md:92`. Count 1.
+- `docs/stages/1883_IssuerAuthorityRegistry1883.md:99`. Count 1.
+- `docs/stages/1884_CredentialIssuance1884.md:1`. Count 1.
+- `docs/stages/1884_CredentialIssuance1884.md:18`. Count 1.
+- `docs/stages/1884_CredentialIssuance1884.md:36`. Count 1.
+- `docs/stages/1884_CredentialIssuance1884.md:40`. Count 1.
+- `docs/stages/1884_CredentialIssuance1884.md:68`. Count 1.
+- `docs/stages/1884_CredentialIssuance1884.md:92`. Count 1.
+- `docs/stages/1884_CredentialIssuance1884.md:99`. Count 1.
+- `docs/stages/1885_ClaimProvenanceBinding1885.md:1`. Count 1.
+- `docs/stages/1885_ClaimProvenanceBinding1885.md:18`. Count 1.
+- `docs/stages/1885_ClaimProvenanceBinding1885.md:36`. Count 1.
+- `docs/stages/1885_ClaimProvenanceBinding1885.md:40`. Count 1.
+- `docs/stages/1885_ClaimProvenanceBinding1885.md:68`. Count 1.
+- `docs/stages/1885_ClaimProvenanceBinding1885.md:92`. Count 1.
+- `docs/stages/1885_ClaimProvenanceBinding1885.md:99`. Count 1.
+- `docs/stages/1886_CredentialValidity1886.md:1`. Count 1.
+- `docs/stages/1886_CredentialValidity1886.md:18`. Count 1.
+- `docs/stages/1886_CredentialValidity1886.md:36`. Count 1.
+- `docs/stages/1886_CredentialValidity1886.md:40`. Count 1.
+- `docs/stages/1886_CredentialValidity1886.md:68`. Count 1.
+- `docs/stages/1886_CredentialValidity1886.md:92`. Count 1.
+- `docs/stages/1886_CredentialValidity1886.md:99`. Count 1.
+- `docs/stages/1887_IssuerTrustPolicy1887.md:1`. Count 1.
+- `docs/stages/1887_IssuerTrustPolicy1887.md:18`. Count 1.
+- `docs/stages/1887_IssuerTrustPolicy1887.md:36`. Count 1.
+- `docs/stages/1887_IssuerTrustPolicy1887.md:40`. Count 1.
+- `docs/stages/1887_IssuerTrustPolicy1887.md:68`. Count 1.
+- `docs/stages/1887_IssuerTrustPolicy1887.md:92`. Count 1.
+- `docs/stages/1887_IssuerTrustPolicy1887.md:99`. Count 1.
+- `docs/stages/1888_CredentialFoundationCapstone1888.md:1`. Count 1.
+- `docs/stages/1888_CredentialFoundationCapstone1888.md:18`. Count 1.
+- `docs/stages/1888_CredentialFoundationCapstone1888.md:36`. Count 1.
+- `docs/stages/1888_CredentialFoundationCapstone1888.md:40`. Count 1.
+- `docs/stages/1888_CredentialFoundationCapstone1888.md:68`. Count 1.
+- `docs/stages/1888_CredentialFoundationCapstone1888.md:92`. Count 1.
+- `docs/stages/1888_CredentialFoundationCapstone1888.md:99`. Count 1.
+- `docs/stages/1889_PublicPrivateStatementSplit1889.md:1`. Count 1.
+- `docs/stages/1889_PublicPrivateStatementSplit1889.md:33`. Count 1.
+- `docs/stages/1889_PublicPrivateStatementSplit1889.md:38`. Count 1.
+- `docs/stages/1889_PublicPrivateStatementSplit1889.md:66`. Count 1.
+- `docs/stages/1889_PublicPrivateStatementSplit1889.md:80`. Count 1.
+- `docs/stages/1889_PublicPrivateStatementSplit1889.md:88`. Count 1.
+- `docs/stages/1890_CommitmentSchemeAbstraction1890.md:1`. Count 1.
+- `docs/stages/1890_CommitmentSchemeAbstraction1890.md:33`. Count 1.
+- `docs/stages/1890_CommitmentSchemeAbstraction1890.md:38`. Count 1.
+- `docs/stages/1890_CommitmentSchemeAbstraction1890.md:66`. Count 1.
+- `docs/stages/1890_CommitmentSchemeAbstraction1890.md:80`. Count 1.
+- `docs/stages/1890_CommitmentSchemeAbstraction1890.md:88`. Count 1.
+- `docs/stages/1891_ProofRelation1891.md:1`. Count 1.
+- `docs/stages/1891_ProofRelation1891.md:33`. Count 1.
+- `docs/stages/1891_ProofRelation1891.md:38`. Count 1.
+- `docs/stages/1891_ProofRelation1891.md:66`. Count 1.
+- `docs/stages/1891_ProofRelation1891.md:80`. Count 1.
+- `docs/stages/1891_ProofRelation1891.md:88`. Count 1.
+- `docs/stages/1892_ProofCompleteness1892.md:1`. Count 1.
+- `docs/stages/1892_ProofCompleteness1892.md:33`. Count 1.
+- `docs/stages/1892_ProofCompleteness1892.md:38`. Count 1.
+- `docs/stages/1892_ProofCompleteness1892.md:66`. Count 1.
+- `docs/stages/1892_ProofCompleteness1892.md:80`. Count 1.
+- `docs/stages/1892_ProofCompleteness1892.md:88`. Count 1.
+- `docs/stages/1893_ProofSoundness1893.md:1`. Count 1.
+- `docs/stages/1893_ProofSoundness1893.md:33`. Count 1.
+- `docs/stages/1893_ProofSoundness1893.md:38`. Count 1.
+- `docs/stages/1893_ProofSoundness1893.md:66`. Count 1.
+- `docs/stages/1893_ProofSoundness1893.md:80`. Count 1.
+- `docs/stages/1893_ProofSoundness1893.md:88`. Count 1.
+- `docs/stages/1894_ZeroKnowledgeSimulation1894.md:1`. Count 1.
+- `docs/stages/1894_ZeroKnowledgeSimulation1894.md:33`. Count 1.
+- `docs/stages/1894_ZeroKnowledgeSimulation1894.md:38`. Count 1.
+- `docs/stages/1894_ZeroKnowledgeSimulation1894.md:66`. Count 1.
+- `docs/stages/1894_ZeroKnowledgeSimulation1894.md:80`. Count 1.
+- `docs/stages/1894_ZeroKnowledgeSimulation1894.md:88`. Count 1.
+- `docs/stages/1895_ProofCompositionAndDomainSeparation1895.md:1`. Count 1.
+- `docs/stages/1895_ProofCompositionAndDomainSeparation1895.md:33`. Count 1.
+- `docs/stages/1895_ProofCompositionAndDomainSeparation1895.md:38`. Count 1.
+- `docs/stages/1895_ProofCompositionAndDomainSeparation1895.md:66`. Count 1.
+- `docs/stages/1895_ProofCompositionAndDomainSeparation1895.md:80`. Count 1.
+- `docs/stages/1895_ProofCompositionAndDomainSeparation1895.md:88`. Count 1.
+- `docs/stages/1896_CryptographicAssumptionRegistry1896.md:1`. Count 1.
+- `docs/stages/1896_CryptographicAssumptionRegistry1896.md:33`. Count 1.
+- `docs/stages/1896_CryptographicAssumptionRegistry1896.md:38`. Count 1.
+- `docs/stages/1896_CryptographicAssumptionRegistry1896.md:66`. Count 1.
+- `docs/stages/1896_CryptographicAssumptionRegistry1896.md:80`. Count 1.
+- `docs/stages/1896_CryptographicAssumptionRegistry1896.md:88`. Count 1.
+- `docs/stages/1897_HolderProofOfPossession1897.md:1`. Count 1.
+- `docs/stages/1897_HolderProofOfPossession1897.md:33`. Count 1.
+- `docs/stages/1897_HolderProofOfPossession1897.md:35`. Count 1.
+- `docs/stages/1897_HolderProofOfPossession1897.md:58`. Count 1.
+- `docs/stages/1897_HolderProofOfPossession1897.md:80`. Count 1.
+- `docs/stages/1897_HolderProofOfPossession1897.md:86`. Count 1.
+- `docs/stages/1898_SelectiveDisclosure1898.md:1`. Count 1.
+- `docs/stages/1898_SelectiveDisclosure1898.md:33`. Count 1.
+- `docs/stages/1898_SelectiveDisclosure1898.md:37`. Count 1.
+- `docs/stages/1898_SelectiveDisclosure1898.md:62`. Count 1.
+- `docs/stages/1898_SelectiveDisclosure1898.md:83`. Count 1.
+- `docs/stages/1898_SelectiveDisclosure1898.md:89`. Count 1.
+- `docs/stages/1899_PredicateEligibilityProof1899.md:1`. Count 1.
+- `docs/stages/1899_PredicateEligibilityProof1899.md:33`. Count 1.
+- `docs/stages/1899_PredicateEligibilityProof1899.md:37`. Count 1.
+- `docs/stages/1899_PredicateEligibilityProof1899.md:62`. Count 1.
+- `docs/stages/1899_PredicateEligibilityProof1899.md:83`. Count 1.
+- `docs/stages/1899_PredicateEligibilityProof1899.md:89`. Count 1.
+- `docs/stages/1900_RangeAndThresholdProof1900.md:1`. Count 1.
+- `docs/stages/1900_RangeAndThresholdProof1900.md:33`. Count 1.
+- `docs/stages/1900_RangeAndThresholdProof1900.md:35`. Count 1.
+- `docs/stages/1900_RangeAndThresholdProof1900.md:58`. Count 1.
+- `docs/stages/1900_RangeAndThresholdProof1900.md:80`. Count 1.
+- `docs/stages/1900_RangeAndThresholdProof1900.md:86`. Count 1.
+- `docs/stages/1901_CredentialSignatureProof1901.md:1`. Count 1.
+- `docs/stages/1901_CredentialSignatureProof1901.md:33`. Count 1.
+- `docs/stages/1901_CredentialSignatureProof1901.md:35`. Count 1.
+- `docs/stages/1901_CredentialSignatureProof1901.md:58`. Count 1.
+- `docs/stages/1901_CredentialSignatureProof1901.md:80`. Count 1.
+- `docs/stages/1901_CredentialSignatureProof1901.md:86`. Count 1.
+- `docs/stages/1902_ContextBindingAndAntiReplay1902.md:1`. Count 1.
+- `docs/stages/1902_ContextBindingAndAntiReplay1902.md:33`. Count 1.
+- `docs/stages/1902_ContextBindingAndAntiReplay1902.md:35`. Count 1.
+- `docs/stages/1902_ContextBindingAndAntiReplay1902.md:58`. Count 1.
+- `docs/stages/1902_ContextBindingAndAntiReplay1902.md:80`. Count 1.
+- `docs/stages/1902_ContextBindingAndAntiReplay1902.md:86`. Count 1.
+- `docs/stages/1903_PrivacyPreservingRevocation1903.md:1`. Count 1.
+- `docs/stages/1903_PrivacyPreservingRevocation1903.md:33`. Count 1.
+- `docs/stages/1903_PrivacyPreservingRevocation1903.md:35`. Count 1.
+- `docs/stages/1903_PrivacyPreservingRevocation1903.md:58`. Count 1.
+- `docs/stages/1903_PrivacyPreservingRevocation1903.md:80`. Count 1.
+- `docs/stages/1903_PrivacyPreservingRevocation1903.md:86`. Count 1.
+- `docs/stages/1904_PrivateEligibilityCapstone1904.md:1`. Count 1.
+- `docs/stages/1904_PrivateEligibilityCapstone1904.md:33`. Count 1.
+- `docs/stages/1904_PrivateEligibilityCapstone1904.md:35`. Count 1.
+- `docs/stages/1904_PrivateEligibilityCapstone1904.md:58`. Count 1.
+- `docs/stages/1904_PrivateEligibilityCapstone1904.md:80`. Count 1.
+- `docs/stages/1904_PrivateEligibilityCapstone1904.md:86`. Count 1.
+- `docs/stages/1905_ProofRequestSemantics1905.md:1`. Count 1.
+- `docs/stages/1905_ProofRequestSemantics1905.md:36`. Count 1.
+- `docs/stages/1905_ProofRequestSemantics1905.md:39`. Count 1.
+- `docs/stages/1905_ProofRequestSemantics1905.md:67`. Count 1.
+- `docs/stages/1905_ProofRequestSemantics1905.md:88`. Count 1.
+- `docs/stages/1905_ProofRequestSemantics1905.md:95`. Count 1.
+- `docs/stages/1906_PurposeBoundProofRequest1906.md:1`. Count 1.
+- `docs/stages/1906_PurposeBoundProofRequest1906.md:36`. Count 1.
+- `docs/stages/1906_PurposeBoundProofRequest1906.md:39`. Count 1.
+- `docs/stages/1906_PurposeBoundProofRequest1906.md:67`. Count 1.
+- `docs/stages/1906_PurposeBoundProofRequest1906.md:88`. Count 1.
+- `docs/stages/1906_PurposeBoundProofRequest1906.md:95`. Count 1.
+- `docs/stages/1907_MinimumDisclosurePolicy1907.md:1`. Count 1.
+- `docs/stages/1907_MinimumDisclosurePolicy1907.md:36`. Count 1.
+- `docs/stages/1907_MinimumDisclosurePolicy1907.md:39`. Count 1.
+- `docs/stages/1907_MinimumDisclosurePolicy1907.md:67`. Count 1.
+- `docs/stages/1907_MinimumDisclosurePolicy1907.md:88`. Count 1.
+- `docs/stages/1907_MinimumDisclosurePolicy1907.md:95`. Count 1.
+- `docs/stages/1908_RuleVersionBoundVerification1908.md:1`. Count 1.
+- `docs/stages/1908_RuleVersionBoundVerification1908.md:36`. Count 1.
+- `docs/stages/1908_RuleVersionBoundVerification1908.md:39`. Count 1.
+- `docs/stages/1908_RuleVersionBoundVerification1908.md:67`. Count 1.
+- `docs/stages/1908_RuleVersionBoundVerification1908.md:88`. Count 1.
+- `docs/stages/1908_RuleVersionBoundVerification1908.md:95`. Count 1.
+- `docs/stages/1909_GateDecisionFromProof1909.md:1`. Count 1.
+- `docs/stages/1909_GateDecisionFromProof1909.md:36`. Count 1.
+- `docs/stages/1909_GateDecisionFromProof1909.md:39`. Count 1.
+- `docs/stages/1909_GateDecisionFromProof1909.md:67`. Count 1.
+- `docs/stages/1909_GateDecisionFromProof1909.md:88`. Count 1.
+- `docs/stages/1909_GateDecisionFromProof1909.md:95`. Count 1.
+- `docs/stages/1910_ReasonedDecisionReceipt1910.md:1`. Count 1.
+- `docs/stages/1910_ReasonedDecisionReceipt1910.md:36`. Count 1.
+- `docs/stages/1910_ReasonedDecisionReceipt1910.md:39`. Count 1.
+- `docs/stages/1910_ReasonedDecisionReceipt1910.md:67`. Count 1.
+- `docs/stages/1910_ReasonedDecisionReceipt1910.md:88`. Count 1.
+- `docs/stages/1910_ReasonedDecisionReceipt1910.md:95`. Count 1.
+- `docs/stages/1911_ProofDecisionAppeal1911.md:1`. Count 1.
+- `docs/stages/1911_ProofDecisionAppeal1911.md:36`. Count 1.
+- `docs/stages/1911_ProofDecisionAppeal1911.md:39`. Count 1.
+- `docs/stages/1911_ProofDecisionAppeal1911.md:67`. Count 1.
+- `docs/stages/1911_ProofDecisionAppeal1911.md:88`. Count 1.
+- `docs/stages/1911_ProofDecisionAppeal1911.md:95`. Count 1.
+- `docs/stages/1912_PrivacyPreservingGateCapstone1912.md:1`. Count 1.
+- `docs/stages/1912_PrivacyPreservingGateCapstone1912.md:36`. Count 1.
+- `docs/stages/1912_PrivacyPreservingGateCapstone1912.md:39`. Count 1.
+- `docs/stages/1912_PrivacyPreservingGateCapstone1912.md:67`. Count 1.
+- `docs/stages/1912_PrivacyPreservingGateCapstone1912.md:88`. Count 1.
+- `docs/stages/1912_PrivacyPreservingGateCapstone1912.md:95`. Count 1.
+- `docs/stages/1913_PairwisePseudonymousIdentifiers1913.md:1`. Count 1.
+- `docs/stages/1913_PairwisePseudonymousIdentifiers1913.md:37`. Count 1.
+- `docs/stages/1913_PairwisePseudonymousIdentifiers1913.md:40`. Count 1.
+- `docs/stages/1913_PairwisePseudonymousIdentifiers1913.md:65`. Count 1.
+- `docs/stages/1913_PairwisePseudonymousIdentifiers1913.md:86`. Count 1.
+- `docs/stages/1913_PairwisePseudonymousIdentifiers1913.md:93`. Count 1.
+- `docs/stages/1914_PresentationDomainSeparation1914.md:1`. Count 1.
+- `docs/stages/1914_PresentationDomainSeparation1914.md:37`. Count 1.
+- `docs/stages/1914_PresentationDomainSeparation1914.md:40`. Count 1.
+- `docs/stages/1914_PresentationDomainSeparation1914.md:65`. Count 1.
+- `docs/stages/1914_PresentationDomainSeparation1914.md:86`. Count 1.
+- `docs/stages/1914_PresentationDomainSeparation1914.md:93`. Count 1.
+- `docs/stages/1915_ScopedNullifiers1915.md:1`. Count 1.
+- `docs/stages/1915_ScopedNullifiers1915.md:37`. Count 1.
+- `docs/stages/1915_ScopedNullifiers1915.md:40`. Count 1.
+- `docs/stages/1915_ScopedNullifiers1915.md:65`. Count 1.
+- `docs/stages/1915_ScopedNullifiers1915.md:86`. Count 1.
+- `docs/stages/1915_ScopedNullifiers1915.md:93`. Count 1.
+- `docs/stages/1916_IssuerVerifierCollusionModel1916.md:1`. Count 1.
+- `docs/stages/1916_IssuerVerifierCollusionModel1916.md:37`. Count 1.
+- `docs/stages/1916_IssuerVerifierCollusionModel1916.md:40`. Count 1.
+- `docs/stages/1916_IssuerVerifierCollusionModel1916.md:65`. Count 1.
+- `docs/stages/1916_IssuerVerifierCollusionModel1916.md:86`. Count 1.
+- `docs/stages/1916_IssuerVerifierCollusionModel1916.md:93`. Count 1.
+- `docs/stages/1917_MetadataCorrelationResistance1917.md:1`. Count 1.
+- `docs/stages/1917_MetadataCorrelationResistance1917.md:37`. Count 1.
+- `docs/stages/1917_MetadataCorrelationResistance1917.md:40`. Count 1.
+- `docs/stages/1917_MetadataCorrelationResistance1917.md:65`. Count 1.
+- `docs/stages/1917_MetadataCorrelationResistance1917.md:86`. Count 1.
+- `docs/stages/1917_MetadataCorrelationResistance1917.md:93`. Count 1.
+- `docs/stages/1918_CredentialRecoveryAndKeyRotation1918.md:1`. Count 1.
+- `docs/stages/1918_CredentialRecoveryAndKeyRotation1918.md:37`. Count 1.
+- `docs/stages/1918_CredentialRecoveryAndKeyRotation1918.md:40`. Count 1.
+- `docs/stages/1918_CredentialRecoveryAndKeyRotation1918.md:65`. Count 1.
+- `docs/stages/1918_CredentialRecoveryAndKeyRotation1918.md:86`. Count 1.
+- `docs/stages/1918_CredentialRecoveryAndKeyRotation1918.md:93`. Count 1.
+- `docs/stages/1919_HolderWalletSecurity1919.md:1`. Count 1.
+- `docs/stages/1919_HolderWalletSecurity1919.md:37`. Count 1.
+- `docs/stages/1919_HolderWalletSecurity1919.md:40`. Count 1.
+- `docs/stages/1919_HolderWalletSecurity1919.md:65`. Count 1.
+- `docs/stages/1919_HolderWalletSecurity1919.md:86`. Count 1.
+- `docs/stages/1919_HolderWalletSecurity1919.md:93`. Count 1.
+- `docs/stages/1920_CrossInstitutionalPrivacyCapstone1920.md:1`. Count 1.
+- `docs/stages/1920_CrossInstitutionalPrivacyCapstone1920.md:37`. Count 1.
+- `docs/stages/1920_CrossInstitutionalPrivacyCapstone1920.md:40`. Count 1.
+- `docs/stages/1920_CrossInstitutionalPrivacyCapstone1920.md:65`. Count 1.
+- `docs/stages/1920_CrossInstitutionalPrivacyCapstone1920.md:86`. Count 1.
+- `docs/stages/1920_CrossInstitutionalPrivacyCapstone1920.md:93`. Count 1.
+- `docs/stages/1921_ModelManifestCommitment1921.md:1`. Count 1.
+- `docs/stages/1921_ModelManifestCommitment1921.md:15`. Count 1.
+- `docs/stages/1921_ModelManifestCommitment1921.md:33`. Count 1.
+- `docs/stages/1921_ModelManifestCommitment1921.md:36`. Count 1.
+- `docs/stages/1921_ModelManifestCommitment1921.md:61`. Count 1.
+- `docs/stages/1921_ModelManifestCommitment1921.md:87`. Count 1.
+- `docs/stages/1921_ModelManifestCommitment1921.md:96`. Count 1.
+- `docs/stages/1922_ModelIdentityAndVersion1922.md:1`. Count 1.
+- `docs/stages/1922_ModelIdentityAndVersion1922.md:15`. Count 1.
+- `docs/stages/1922_ModelIdentityAndVersion1922.md:33`. Count 1.
+- `docs/stages/1922_ModelIdentityAndVersion1922.md:36`. Count 1.
+- `docs/stages/1922_ModelIdentityAndVersion1922.md:61`. Count 1.
+- `docs/stages/1922_ModelIdentityAndVersion1922.md:87`. Count 1.
+- `docs/stages/1922_ModelIdentityAndVersion1922.md:96`. Count 1.
+- `docs/stages/1923_InputRequestCommitment1923.md:1`. Count 1.
+- `docs/stages/1923_InputRequestCommitment1923.md:15`. Count 1.
+- `docs/stages/1923_InputRequestCommitment1923.md:33`. Count 1.
+- `docs/stages/1923_InputRequestCommitment1923.md:36`. Count 1.
+- `docs/stages/1923_InputRequestCommitment1923.md:61`. Count 1.
+- `docs/stages/1923_InputRequestCommitment1923.md:87`. Count 1.
+- `docs/stages/1923_InputRequestCommitment1923.md:96`. Count 1.
+- `docs/stages/1924_InferenceArithmeticSemantics1924.md:1`. Count 1.
+- `docs/stages/1924_InferenceArithmeticSemantics1924.md:15`. Count 1.
+- `docs/stages/1924_InferenceArithmeticSemantics1924.md:33`. Count 1.
+- `docs/stages/1924_InferenceArithmeticSemantics1924.md:36`. Count 1.
+- `docs/stages/1924_InferenceArithmeticSemantics1924.md:61`. Count 1.
+- `docs/stages/1924_InferenceArithmeticSemantics1924.md:87`. Count 1.
+- `docs/stages/1924_InferenceArithmeticSemantics1924.md:96`. Count 1.
+- `docs/stages/1925_ModelInferenceRelation1925.md:1`. Count 1.
+- `docs/stages/1925_ModelInferenceRelation1925.md:15`. Count 1.
+- `docs/stages/1925_ModelInferenceRelation1925.md:33`. Count 1.
+- `docs/stages/1925_ModelInferenceRelation1925.md:36`. Count 1.
+- `docs/stages/1925_ModelInferenceRelation1925.md:61`. Count 1.
+- `docs/stages/1925_ModelInferenceRelation1925.md:87`. Count 1.
+- `docs/stages/1925_ModelInferenceRelation1925.md:96`. Count 1.
+- `docs/stages/1926_OutputTranscriptBinding1926.md:1`. Count 1.
+- `docs/stages/1926_OutputTranscriptBinding1926.md:15`. Count 1.
+- `docs/stages/1926_OutputTranscriptBinding1926.md:33`. Count 1.
+- `docs/stages/1926_OutputTranscriptBinding1926.md:36`. Count 1.
+- `docs/stages/1926_OutputTranscriptBinding1926.md:61`. Count 1.
+- `docs/stages/1926_OutputTranscriptBinding1926.md:87`. Count 1.
+- `docs/stages/1926_OutputTranscriptBinding1926.md:96`. Count 1.
+- `docs/stages/1927_VerifiableInferenceProtocol1927.md:1`. Count 1.
+- `docs/stages/1927_VerifiableInferenceProtocol1927.md:15`. Count 1.
+- `docs/stages/1927_VerifiableInferenceProtocol1927.md:33`. Count 1.
+- `docs/stages/1927_VerifiableInferenceProtocol1927.md:36`. Count 1.
+- `docs/stages/1927_VerifiableInferenceProtocol1927.md:61`. Count 1.
+- `docs/stages/1927_VerifiableInferenceProtocol1927.md:87`. Count 1.
+- `docs/stages/1927_VerifiableInferenceProtocol1927.md:96`. Count 1.
+- `docs/stages/1928_VerifiableInferenceCapstone1928.md:1`. Count 1.
+- `docs/stages/1928_VerifiableInferenceCapstone1928.md:15`. Count 1.
+- `docs/stages/1928_VerifiableInferenceCapstone1928.md:33`. Count 1.
+- `docs/stages/1928_VerifiableInferenceCapstone1928.md:36`. Count 1.
+- `docs/stages/1928_VerifiableInferenceCapstone1928.md:61`. Count 1.
+- `docs/stages/1928_VerifiableInferenceCapstone1928.md:87`. Count 1.
+- `docs/stages/1928_VerifiableInferenceCapstone1928.md:96`. Count 1.
+- `docs/stages/1929_AIDataSourceProvenance1929.md:1`. Count 1.
+- `docs/stages/1929_AIDataSourceProvenance1929.md:36`. Count 1.
+- `docs/stages/1929_AIDataSourceProvenance1929.md:39`. Count 1.
+- `docs/stages/1929_AIDataSourceProvenance1929.md:65`. Count 1.
+- `docs/stages/1929_AIDataSourceProvenance1929.md:88`. Count 1.
+- `docs/stages/1929_AIDataSourceProvenance1929.md:96`. Count 1.
+- `docs/stages/1930_DatasetAndCorpusSnapshot1930.md:1`. Count 1.
+- `docs/stages/1930_DatasetAndCorpusSnapshot1930.md:36`. Count 1.
+- `docs/stages/1930_DatasetAndCorpusSnapshot1930.md:39`. Count 1.
+- `docs/stages/1930_DatasetAndCorpusSnapshot1930.md:65`. Count 1.
+- `docs/stages/1930_DatasetAndCorpusSnapshot1930.md:88`. Count 1.
+- `docs/stages/1930_DatasetAndCorpusSnapshot1930.md:96`. Count 1.
+- `docs/stages/1931_RetrievalAndCitationTrace1931.md:1`. Count 1.
+- `docs/stages/1931_RetrievalAndCitationTrace1931.md:36`. Count 1.
+- `docs/stages/1931_RetrievalAndCitationTrace1931.md:39`. Count 1.
+- `docs/stages/1931_RetrievalAndCitationTrace1931.md:65`. Count 1.
+- `docs/stages/1931_RetrievalAndCitationTrace1931.md:88`. Count 1.
+- `docs/stages/1931_RetrievalAndCitationTrace1931.md:96`. Count 1.
+- `docs/stages/1932_ToolExecutionProvenance1932.md:1`. Count 1.
+- `docs/stages/1932_ToolExecutionProvenance1932.md:36`. Count 1.
+- `docs/stages/1932_ToolExecutionProvenance1932.md:39`. Count 1.
+- `docs/stages/1932_ToolExecutionProvenance1932.md:65`. Count 1.
+- `docs/stages/1932_ToolExecutionProvenance1932.md:88`. Count 1.
+- `docs/stages/1932_ToolExecutionProvenance1932.md:96`. Count 1.
+- `docs/stages/1933_ClaimEvidenceGraph1933.md:1`. Count 1.
+- `docs/stages/1933_ClaimEvidenceGraph1933.md:36`. Count 1.
+- `docs/stages/1933_ClaimEvidenceGraph1933.md:39`. Count 1.
+- `docs/stages/1933_ClaimEvidenceGraph1933.md:65`. Count 1.
+- `docs/stages/1933_ClaimEvidenceGraph1933.md:88`. Count 1.
+- `docs/stages/1933_ClaimEvidenceGraph1933.md:96`. Count 1.
+- `docs/stages/1934_CitationIntegrityVsSupport1934.md:1`. Count 1.
+- `docs/stages/1934_CitationIntegrityVsSupport1934.md:36`. Count 1.
+- `docs/stages/1934_CitationIntegrityVsSupport1934.md:39`. Count 1.
+- `docs/stages/1934_CitationIntegrityVsSupport1934.md:65`. Count 1.
+- `docs/stages/1934_CitationIntegrityVsSupport1934.md:88`. Count 1.
+- `docs/stages/1934_CitationIntegrityVsSupport1934.md:96`. Count 1.
+- `docs/stages/1935_ContradictionUncertaintyAndAbstention1935.md:1`. Count 1.
+- `docs/stages/1935_ContradictionUncertaintyAndAbstention1935.md:36`. Count 1.
+- `docs/stages/1935_ContradictionUncertaintyAndAbstention1935.md:39`. Count 1.
+- `docs/stages/1935_ContradictionUncertaintyAndAbstention1935.md:65`. Count 1.
+- `docs/stages/1935_ContradictionUncertaintyAndAbstention1935.md:88`. Count 1.
+- `docs/stages/1935_ContradictionUncertaintyAndAbstention1935.md:96`. Count 1.
+- `docs/stages/1936_EvidenceGroundedOutputCapstone1936.md:1`. Count 1.
+- `docs/stages/1936_EvidenceGroundedOutputCapstone1936.md:36`. Count 1.
+- `docs/stages/1936_EvidenceGroundedOutputCapstone1936.md:39`. Count 1.
+- `docs/stages/1936_EvidenceGroundedOutputCapstone1936.md:65`. Count 1.
+- `docs/stages/1936_EvidenceGroundedOutputCapstone1936.md:88`. Count 1.
+- `docs/stages/1936_EvidenceGroundedOutputCapstone1936.md:96`. Count 1.
+- `docs/stages/1937_TrainingDataLineage1937.md:1`. Count 1.
+- `docs/stages/1937_TrainingDataLineage1937.md:41`. Count 1.
+- `docs/stages/1937_TrainingDataLineage1937.md:45`. Count 1.
+- `docs/stages/1937_TrainingDataLineage1937.md:66`. Count 1.
+- `docs/stages/1937_TrainingDataLineage1937.md:88`. Count 1.
+- `docs/stages/1937_TrainingDataLineage1937.md:97`. Count 1.
+- `docs/stages/1938_TrainingProcessAttestation1938.md:1`. Count 1.
+- `docs/stages/1938_TrainingProcessAttestation1938.md:41`. Count 1.
+- `docs/stages/1938_TrainingProcessAttestation1938.md:45`. Count 1.
+- `docs/stages/1938_TrainingProcessAttestation1938.md:66`. Count 1.
+- `docs/stages/1938_TrainingProcessAttestation1938.md:88`. Count 1.
+- `docs/stages/1938_TrainingProcessAttestation1938.md:97`. Count 1.
+- `docs/stages/1939_EvaluationIntegrity1939.md:1`. Count 1.
+- `docs/stages/1939_EvaluationIntegrity1939.md:41`. Count 1.
+- `docs/stages/1939_EvaluationIntegrity1939.md:45`. Count 1.
+- `docs/stages/1939_EvaluationIntegrity1939.md:66`. Count 1.
+- `docs/stages/1939_EvaluationIntegrity1939.md:88`. Count 1.
+- `docs/stages/1939_EvaluationIntegrity1939.md:97`. Count 1.
+- `docs/stages/1940_ModelRoutingAndSelectionProof1940.md:1`. Count 1.
+- `docs/stages/1940_ModelRoutingAndSelectionProof1940.md:41`. Count 1.
+- `docs/stages/1940_ModelRoutingAndSelectionProof1940.md:45`. Count 1.
+- `docs/stages/1940_ModelRoutingAndSelectionProof1940.md:66`. Count 1.
+- `docs/stages/1940_ModelRoutingAndSelectionProof1940.md:88`. Count 1.
+- `docs/stages/1940_ModelRoutingAndSelectionProof1940.md:97`. Count 1.
+- `docs/stages/1941_StochasticExecutionSemantics1941.md:1`. Count 1.
+- `docs/stages/1941_StochasticExecutionSemantics1941.md:41`. Count 1.
+- `docs/stages/1941_StochasticExecutionSemantics1941.md:45`. Count 1.
+- `docs/stages/1941_StochasticExecutionSemantics1941.md:66`. Count 1.
+- `docs/stages/1941_StochasticExecutionSemantics1941.md:88`. Count 1.
+- `docs/stages/1941_StochasticExecutionSemantics1941.md:97`. Count 1.
+- `docs/stages/1942_RuntimeAndCompilerAssurance1942.md:1`. Count 1.
+- `docs/stages/1942_RuntimeAndCompilerAssurance1942.md:41`. Count 1.
+- `docs/stages/1942_RuntimeAndCompilerAssurance1942.md:45`. Count 1.
+- `docs/stages/1942_RuntimeAndCompilerAssurance1942.md:66`. Count 1.
+- `docs/stages/1942_RuntimeAndCompilerAssurance1942.md:88`. Count 1.
+- `docs/stages/1942_RuntimeAndCompilerAssurance1942.md:97`. Count 1.
+- `docs/stages/1943_PostHocAndOnlineProofSemantics1943.md:1`. Count 1.
+- `docs/stages/1943_PostHocAndOnlineProofSemantics1943.md:41`. Count 1.
+- `docs/stages/1943_PostHocAndOnlineProofSemantics1943.md:45`. Count 1.
+- `docs/stages/1943_PostHocAndOnlineProofSemantics1943.md:66`. Count 1.
+- `docs/stages/1943_PostHocAndOnlineProofSemantics1943.md:88`. Count 1.
+- `docs/stages/1943_PostHocAndOnlineProofSemantics1943.md:97`. Count 1.
+- `docs/stages/1944_AIExecutionCertificateCapstone1944.md:1`. Count 1.
+- `docs/stages/1944_AIExecutionCertificateCapstone1944.md:41`. Count 1.
+- `docs/stages/1944_AIExecutionCertificateCapstone1944.md:45`. Count 1.
+- `docs/stages/1944_AIExecutionCertificateCapstone1944.md:66`. Count 1.
+- `docs/stages/1944_AIExecutionCertificateCapstone1944.md:88`. Count 1.
+- `docs/stages/1944_AIExecutionCertificateCapstone1944.md:97`. Count 1.
+- `docs/stages/1945_PrivacyByDefault1945.md:1`. Count 1.
+- `docs/stages/1945_PrivacyByDefault1945.md:40`. Count 1.
+- `docs/stages/1945_PrivacyByDefault1945.md:43`. Count 1.
+- `docs/stages/1945_PrivacyByDefault1945.md:65`. Count 1.
+- `docs/stages/1945_PrivacyByDefault1945.md:84`. Count 1.
+- `docs/stages/1945_PrivacyByDefault1945.md:91`. Count 1.
+- `docs/stages/1946_PurposeLimitedProcessing1946.md:1`. Count 1.
+- `docs/stages/1946_PurposeLimitedProcessing1946.md:40`. Count 1.
+- `docs/stages/1946_PurposeLimitedProcessing1946.md:43`. Count 1.
+- `docs/stages/1946_PurposeLimitedProcessing1946.md:65`. Count 1.
+- `docs/stages/1946_PurposeLimitedProcessing1946.md:84`. Count 1.
+- `docs/stages/1946_PurposeLimitedProcessing1946.md:91`. Count 1.
+- `docs/stages/1947_NoUniversalPersonalProfile1947.md:1`. Count 1.
+- `docs/stages/1947_NoUniversalPersonalProfile1947.md:40`. Count 1.
+- `docs/stages/1947_NoUniversalPersonalProfile1947.md:43`. Count 1.
+- `docs/stages/1947_NoUniversalPersonalProfile1947.md:65`. Count 1.
+- `docs/stages/1947_NoUniversalPersonalProfile1947.md:84`. Count 1.
+- `docs/stages/1947_NoUniversalPersonalProfile1947.md:91`. Count 1.
+- `docs/stages/1948_AntiCoerciveDisclosure1948.md:1`. Count 1.
+- `docs/stages/1948_AntiCoerciveDisclosure1948.md:40`. Count 1.
+- `docs/stages/1948_AntiCoerciveDisclosure1948.md:43`. Count 1.
+- `docs/stages/1948_AntiCoerciveDisclosure1948.md:65`. Count 1.
+- `docs/stages/1948_AntiCoerciveDisclosure1948.md:84`. Count 1.
+- `docs/stages/1948_AntiCoerciveDisclosure1948.md:91`. Count 1.
+- `docs/stages/1949_HumanReviewForAdverseDecisions1949.md:1`. Count 1.
+- `docs/stages/1949_HumanReviewForAdverseDecisions1949.md:40`. Count 1.
+- `docs/stages/1949_HumanReviewForAdverseDecisions1949.md:43`. Count 1.
+- `docs/stages/1949_HumanReviewForAdverseDecisions1949.md:65`. Count 1.
+- `docs/stages/1949_HumanReviewForAdverseDecisions1949.md:84`. Count 1.
+- `docs/stages/1949_HumanReviewForAdverseDecisions1949.md:91`. Count 1.
+- `docs/stages/1950_IndependentVerificationAndAudit1950.md:1`. Count 1.
+- `docs/stages/1950_IndependentVerificationAndAudit1950.md:40`. Count 1.
+- `docs/stages/1950_IndependentVerificationAndAudit1950.md:43`. Count 1.
+- `docs/stages/1950_IndependentVerificationAndAudit1950.md:65`. Count 1.
+- `docs/stages/1950_IndependentVerificationAndAudit1950.md:84`. Count 1.
+- `docs/stages/1950_IndependentVerificationAndAudit1950.md:91`. Count 1.
+- `docs/stages/1951_InstitutionalPrivacyViability1951.md:1`. Count 1.
+- `docs/stages/1951_InstitutionalPrivacyViability1951.md:40`. Count 1.
+- `docs/stages/1951_InstitutionalPrivacyViability1951.md:43`. Count 1.
+- `docs/stages/1951_InstitutionalPrivacyViability1951.md:65`. Count 1.
+- `docs/stages/1951_InstitutionalPrivacyViability1951.md:84`. Count 1.
+- `docs/stages/1951_InstitutionalPrivacyViability1951.md:91`. Count 1.
+- `docs/stages/1952_PrivacyConstitutionCapstone1952.md:1`. Count 1.
+- `docs/stages/1952_PrivacyConstitutionCapstone1952.md:40`. Count 1.
+- `docs/stages/1952_PrivacyConstitutionCapstone1952.md:43`. Count 1.
+- `docs/stages/1952_PrivacyConstitutionCapstone1952.md:65`. Count 1.
+- `docs/stages/1952_PrivacyConstitutionCapstone1952.md:84`. Count 1.
+- `docs/stages/1952_PrivacyConstitutionCapstone1952.md:91`. Count 1.
+- `docs/stages/1953_AssetProvenanceCredential1953.md:1`. Count 1.
+- `docs/stages/1953_AssetProvenanceCredential1953.md:35`. Count 1.
+- `docs/stages/1953_AssetProvenanceCredential1953.md:36`. Count 1.
+- `docs/stages/1953_AssetProvenanceCredential1953.md:66`. Count 1.
+- `docs/stages/1953_AssetProvenanceCredential1953.md:71`. Count 1.
+- `docs/stages/1953_AssetProvenanceCredential1953.md:76`. Count 1.
+- `docs/stages/1954_PrivateOwnershipProof1954.md:1`. Count 1.
+- `docs/stages/1954_PrivateOwnershipProof1954.md:35`. Count 1.
+- `docs/stages/1954_PrivateOwnershipProof1954.md:36`. Count 1.
+- `docs/stages/1954_PrivateOwnershipProof1954.md:63`. Count 1.
+- `docs/stages/1954_PrivateOwnershipProof1954.md:68`. Count 1.
+- `docs/stages/1954_PrivateOwnershipProof1954.md:73`. Count 1.
+- `docs/stages/1955_CollateralEligibilityProof1955.md:1`. Count 1.
+- `docs/stages/1955_CollateralEligibilityProof1955.md:35`. Count 1.
+- `docs/stages/1955_CollateralEligibilityProof1955.md:36`. Count 1.
+- `docs/stages/1955_CollateralEligibilityProof1955.md:62`. Count 1.
+- `docs/stages/1955_CollateralEligibilityProof1955.md:67`. Count 1.
+- `docs/stages/1955_CollateralEligibilityProof1955.md:72`. Count 1.
+- `docs/stages/1956_IncomeAndCapacityProof1956.md:1`. Count 1.
+- `docs/stages/1956_IncomeAndCapacityProof1956.md:35`. Count 1.
+- `docs/stages/1956_IncomeAndCapacityProof1956.md:36`. Count 1.
+- `docs/stages/1956_IncomeAndCapacityProof1956.md:62`. Count 1.
+- `docs/stages/1956_IncomeAndCapacityProof1956.md:67`. Count 1.
+- `docs/stages/1956_IncomeAndCapacityProof1956.md:72`. Count 1.
+- `docs/stages/1957_VersionedContractComplianceProof1957.md:1`. Count 1.
+- `docs/stages/1957_VersionedContractComplianceProof1957.md:35`. Count 1.
+- `docs/stages/1957_VersionedContractComplianceProof1957.md:36`. Count 1.
+- `docs/stages/1957_VersionedContractComplianceProof1957.md:66`. Count 1.
+- `docs/stages/1957_VersionedContractComplianceProof1957.md:71`. Count 1.
+- `docs/stages/1957_VersionedContractComplianceProof1957.md:76`. Count 1.
+- `docs/stages/1958_MilestoneEvidenceAndPayment1958.md:1`. Count 1.
+- `docs/stages/1958_MilestoneEvidenceAndPayment1958.md:35`. Count 1.
+- `docs/stages/1958_MilestoneEvidenceAndPayment1958.md:36`. Count 1.
+- `docs/stages/1958_MilestoneEvidenceAndPayment1958.md:61`. Count 1.
+- `docs/stages/1958_MilestoneEvidenceAndPayment1958.md:66`. Count 1.
+- `docs/stages/1958_MilestoneEvidenceAndPayment1958.md:71`. Count 1.
+- `docs/stages/1959_ESCPrivacyPreservingTransaction1959.md:1`. Count 1.
+- `docs/stages/1959_ESCPrivacyPreservingTransaction1959.md:35`. Count 1.
+- `docs/stages/1959_ESCPrivacyPreservingTransaction1959.md:36`. Count 1.
+- `docs/stages/1959_ESCPrivacyPreservingTransaction1959.md:65`. Count 1.
+- `docs/stages/1959_ESCPrivacyPreservingTransaction1959.md:70`. Count 1.
+- `docs/stages/1959_ESCPrivacyPreservingTransaction1959.md:75`. Count 1.
+- `docs/stages/1960_PrivacyPreservingProductiveFinanceCapstone1960.md:1`. Count 1.
+- `docs/stages/1960_PrivacyPreservingProductiveFinanceCapstone1960.md:35`. Count 1.
+- `docs/stages/1960_PrivacyPreservingProductiveFinanceCapstone1960.md:36`. Count 1.
+- `docs/stages/1960_PrivacyPreservingProductiveFinanceCapstone1960.md:65`. Count 1.
+- `docs/stages/1960_PrivacyPreservingProductiveFinanceCapstone1960.md:70`. Count 1.
+- `docs/stages/1960_PrivacyPreservingProductiveFinanceCapstone1960.md:75`. Count 1.
+- `docs/stages/1961_PowerObjectOntology1961.md:1`. Count 1.
+- `docs/stages/1961_PowerObjectOntology1961.md:14`. Count 1.
+- `docs/stages/1961_PowerObjectOntology1961.md:29`. Count 1.
+- `docs/stages/1961_PowerObjectOntology1961.md:33`. Count 1.
+- `docs/stages/1961_PowerObjectOntology1961.md:38`. Count 1.
+- `docs/stages/1961_PowerObjectOntology1961.md:60`. Count 1.
+- `docs/stages/1961_PowerObjectOntology1961.md:73`. Count 1.
+- `docs/stages/1961_PowerObjectOntology1961.md:75`. Count 1.
+- `docs/stages/1961_PowerObjectOntology1961.md:84`. Count 1.
+- `docs/stages/1961_PowerObjectOntology1961.md:91`. Count 1.
+- `docs/stages/1962_ActorCollectiveAgency1962.md:1`. Count 1.
+- `docs/stages/1962_ActorCollectiveAgency1962.md:33`. Count 1.
+- `docs/stages/1962_ActorCollectiveAgency1962.md:38`. Count 1.
+- `docs/stages/1962_ActorCollectiveAgency1962.md:60`. Count 1.
+- `docs/stages/1962_ActorCollectiveAgency1962.md:73`. Count 1.
+- `docs/stages/1962_ActorCollectiveAgency1962.md:75`. Count 1.
+- `docs/stages/1962_ActorCollectiveAgency1962.md:84`. Count 1.
+- `docs/stages/1962_ActorCollectiveAgency1962.md:91`. Count 1.
+- `docs/stages/1963_PowerTargetAndDomain1963.md:1`. Count 1.
+- `docs/stages/1963_PowerTargetAndDomain1963.md:33`. Count 1.
+- `docs/stages/1963_PowerTargetAndDomain1963.md:38`. Count 1.
+- `docs/stages/1963_PowerTargetAndDomain1963.md:60`. Count 1.
+- `docs/stages/1963_PowerTargetAndDomain1963.md:73`. Count 1.
+- `docs/stages/1963_PowerTargetAndDomain1963.md:75`. Count 1.
+- `docs/stages/1963_PowerTargetAndDomain1963.md:84`. Count 1.
+- `docs/stages/1963_PowerTargetAndDomain1963.md:91`. Count 1.
+- `docs/stages/1964_PowerResourceAuthorityCapability1964.md:1`. Count 1.
+- `docs/stages/1964_PowerResourceAuthorityCapability1964.md:33`. Count 1.
+- `docs/stages/1964_PowerResourceAuthorityCapability1964.md:38`. Count 1.
+- `docs/stages/1964_PowerResourceAuthorityCapability1964.md:60`. Count 1.
+- `docs/stages/1964_PowerResourceAuthorityCapability1964.md:73`. Count 1.
+- `docs/stages/1964_PowerResourceAuthorityCapability1964.md:75`. Count 1.
+- `docs/stages/1964_PowerResourceAuthorityCapability1964.md:84`. Count 1.
+- `docs/stages/1964_PowerResourceAuthorityCapability1964.md:91`. Count 1.
+- `docs/stages/1965_LatentPowerAndExercise1965.md:1`. Count 1.
+- `docs/stages/1965_LatentPowerAndExercise1965.md:33`. Count 1.
+- `docs/stages/1965_LatentPowerAndExercise1965.md:38`. Count 1.
+- `docs/stages/1965_LatentPowerAndExercise1965.md:60`. Count 1.
+- `docs/stages/1965_LatentPowerAndExercise1965.md:73`. Count 1.
+- `docs/stages/1965_LatentPowerAndExercise1965.md:75`. Count 1.
+- `docs/stages/1965_LatentPowerAndExercise1965.md:84`. Count 1.
+- `docs/stages/1965_LatentPowerAndExercise1965.md:91`. Count 1.
+- `docs/stages/1966_PowerEffectCounterfactual1966.md:1`. Count 1.
+- `docs/stages/1966_PowerEffectCounterfactual1966.md:33`. Count 1.
+- `docs/stages/1966_PowerEffectCounterfactual1966.md:38`. Count 1.
+- `docs/stages/1966_PowerEffectCounterfactual1966.md:60`. Count 1.
+- `docs/stages/1966_PowerEffectCounterfactual1966.md:73`. Count 1.
+- `docs/stages/1966_PowerEffectCounterfactual1966.md:75`. Count 1.
+- `docs/stages/1966_PowerEffectCounterfactual1966.md:84`. Count 1.
+- `docs/stages/1966_PowerEffectCounterfactual1966.md:91`. Count 1.
+- `docs/stages/1967_PowerModeSemantics1967.md:1`. Count 1.
+- `docs/stages/1967_PowerModeSemantics1967.md:33`. Count 1.
+- `docs/stages/1967_PowerModeSemantics1967.md:38`. Count 1.
+- `docs/stages/1967_PowerModeSemantics1967.md:60`. Count 1.
+- `docs/stages/1967_PowerModeSemantics1967.md:73`. Count 1.
+- `docs/stages/1967_PowerModeSemantics1967.md:75`. Count 1.
+- `docs/stages/1967_PowerModeSemantics1967.md:84`. Count 1.
+- `docs/stages/1967_PowerModeSemantics1967.md:91`. Count 1.
+- `docs/stages/1968_PowerTaxonomyCapstone1968.md:1`. Count 1.
+- `docs/stages/1968_PowerTaxonomyCapstone1968.md:33`. Count 1.
+- `docs/stages/1968_PowerTaxonomyCapstone1968.md:38`. Count 1.
+- `docs/stages/1968_PowerTaxonomyCapstone1968.md:60`. Count 1.
+- `docs/stages/1968_PowerTaxonomyCapstone1968.md:73`. Count 1.
+- `docs/stages/1968_PowerTaxonomyCapstone1968.md:75`. Count 1.
+- `docs/stages/1968_PowerTaxonomyCapstone1968.md:84`. Count 1.
+- `docs/stages/1968_PowerTaxonomyCapstone1968.md:91`. Count 1.
+- `docs/stages/1969_ProductivePower1969.md:1`. Count 1.
+- `docs/stages/1969_ProductivePower1969.md:45`. Count 1.
+- `docs/stages/1969_ProductivePower1969.md:51`. Count 1.
+- `docs/stages/1969_ProductivePower1969.md:86`. Count 1.
+- `docs/stages/1969_ProductivePower1969.md:102`. Count 1.
+- `docs/stages/1969_ProductivePower1969.md:106`. Count 1.
+- `docs/stages/1969_ProductivePower1969.md:117`. Count 1.
+- `docs/stages/1969_ProductivePower1969.md:126`. Count 1.
+- `docs/stages/1970_OwnershipPower1970.md:1`. Count 1.
+- `docs/stages/1970_OwnershipPower1970.md:45`. Count 1.
+- `docs/stages/1970_OwnershipPower1970.md:51`. Count 1.
+- `docs/stages/1970_OwnershipPower1970.md:86`. Count 1.
+- `docs/stages/1970_OwnershipPower1970.md:102`. Count 1.
+- `docs/stages/1970_OwnershipPower1970.md:106`. Count 1.
+- `docs/stages/1970_OwnershipPower1970.md:117`. Count 1.
+- `docs/stages/1970_OwnershipPower1970.md:126`. Count 1.
+- `docs/stages/1971_FinancialPower1971.md:1`. Count 1.
+- `docs/stages/1971_FinancialPower1971.md:45`. Count 1.
+- `docs/stages/1971_FinancialPower1971.md:51`. Count 1.
+- `docs/stages/1971_FinancialPower1971.md:86`. Count 1.
+- `docs/stages/1971_FinancialPower1971.md:102`. Count 1.
+- `docs/stages/1971_FinancialPower1971.md:106`. Count 1.
+- `docs/stages/1971_FinancialPower1971.md:117`. Count 1.
+- `docs/stages/1971_FinancialPower1971.md:126`. Count 1.
+- `docs/stages/1972_InfrastructuralPower1972.md:1`. Count 1.
+- `docs/stages/1972_InfrastructuralPower1972.md:45`. Count 1.
+- `docs/stages/1972_InfrastructuralPower1972.md:51`. Count 1.
+- `docs/stages/1972_InfrastructuralPower1972.md:86`. Count 1.
+- `docs/stages/1972_InfrastructuralPower1972.md:102`. Count 1.
+- `docs/stages/1972_InfrastructuralPower1972.md:106`. Count 1.
+- `docs/stages/1972_InfrastructuralPower1972.md:117`. Count 1.
+- `docs/stages/1972_InfrastructuralPower1972.md:126`. Count 1.
+- `docs/stages/1973_MaterialDependency1973.md:1`. Count 1.
+- `docs/stages/1973_MaterialDependency1973.md:45`. Count 1.
+- `docs/stages/1973_MaterialDependency1973.md:51`. Count 1.
+- `docs/stages/1973_MaterialDependency1973.md:86`. Count 1.
+- `docs/stages/1973_MaterialDependency1973.md:102`. Count 1.
+- `docs/stages/1973_MaterialDependency1973.md:106`. Count 1.
+- `docs/stages/1973_MaterialDependency1973.md:117`. Count 1.
+- `docs/stages/1973_MaterialDependency1973.md:126`. Count 1.
+- `docs/stages/1974_ControlRightsVsTitle1974.md:1`. Count 1.
+- `docs/stages/1974_ControlRightsVsTitle1974.md:45`. Count 1.
+- `docs/stages/1974_ControlRightsVsTitle1974.md:51`. Count 1.
+- `docs/stages/1974_ControlRightsVsTitle1974.md:86`. Count 1.
+- `docs/stages/1974_ControlRightsVsTitle1974.md:102`. Count 1.
+- `docs/stages/1974_ControlRightsVsTitle1974.md:106`. Count 1.
+- `docs/stages/1974_ControlRightsVsTitle1974.md:117`. Count 1.
+- `docs/stages/1974_ControlRightsVsTitle1974.md:126`. Count 1.
+- `docs/stages/1975_MaterialPowerConversion1975.md:1`. Count 1.
+- `docs/stages/1975_MaterialPowerConversion1975.md:45`. Count 1.
+- `docs/stages/1975_MaterialPowerConversion1975.md:51`. Count 1.
+- `docs/stages/1975_MaterialPowerConversion1975.md:86`. Count 1.
+- `docs/stages/1975_MaterialPowerConversion1975.md:102`. Count 1.
+- `docs/stages/1975_MaterialPowerConversion1975.md:106`. Count 1.
+- `docs/stages/1975_MaterialPowerConversion1975.md:117`. Count 1.
+- `docs/stages/1975_MaterialPowerConversion1975.md:126`. Count 1.
+- `docs/stages/1976_MaterialPowerCapstone1976.md:1`. Count 1.
+- `docs/stages/1976_MaterialPowerCapstone1976.md:45`. Count 1.
+- `docs/stages/1976_MaterialPowerCapstone1976.md:51`. Count 1.
+- `docs/stages/1976_MaterialPowerCapstone1976.md:86`. Count 1.
+- `docs/stages/1976_MaterialPowerCapstone1976.md:102`. Count 1.
+- `docs/stages/1976_MaterialPowerCapstone1976.md:106`. Count 1.
+- `docs/stages/1976_MaterialPowerCapstone1976.md:117`. Count 1.
+- `docs/stages/1976_MaterialPowerCapstone1976.md:126`. Count 1.
+- `docs/stages/1977_ObservationalPower1977.md:1`. Count 1.
+- `docs/stages/1977_ObservationalPower1977.md:32`. Count 1.
+- `docs/stages/1977_ObservationalPower1977.md:36`. Count 1.
+- `docs/stages/1977_ObservationalPower1977.md:61`. Count 1.
+- `docs/stages/1977_ObservationalPower1977.md:80`. Count 1.
+- `docs/stages/1977_ObservationalPower1977.md:85`. Count 1.
+- `docs/stages/1977_ObservationalPower1977.md:93`. Count 1.
+- `docs/stages/1978_DataAccessAndSurveillance1978.md:1`. Count 1.
+- `docs/stages/1978_DataAccessAndSurveillance1978.md:32`. Count 1.
+- `docs/stages/1978_DataAccessAndSurveillance1978.md:36`. Count 1.
+- `docs/stages/1978_DataAccessAndSurveillance1978.md:61`. Count 1.
+- `docs/stages/1978_DataAccessAndSurveillance1978.md:80`. Count 1.
+- `docs/stages/1978_DataAccessAndSurveillance1978.md:85`. Count 1.
+- `docs/stages/1978_DataAccessAndSurveillance1978.md:93`. Count 1.
+- `docs/stages/1979_EpistemicAuthority1979.md:1`. Count 1.
+- `docs/stages/1979_EpistemicAuthority1979.md:32`. Count 1.
+- `docs/stages/1979_EpistemicAuthority1979.md:36`. Count 1.
+- `docs/stages/1979_EpistemicAuthority1979.md:61`. Count 1.
+- `docs/stages/1979_EpistemicAuthority1979.md:80`. Count 1.
+- `docs/stages/1979_EpistemicAuthority1979.md:85`. Count 1.
+- `docs/stages/1979_EpistemicAuthority1979.md:93`. Count 1.
+- `docs/stages/1980_ClassificationPower1980.md:1`. Count 1.
+- `docs/stages/1980_ClassificationPower1980.md:32`. Count 1.
+- `docs/stages/1980_ClassificationPower1980.md:36`. Count 1.
+- `docs/stages/1980_ClassificationPower1980.md:61`. Count 1.
+- `docs/stages/1980_ClassificationPower1980.md:80`. Count 1.
+- `docs/stages/1980_ClassificationPower1980.md:85`. Count 1.
+- `docs/stages/1980_ClassificationPower1980.md:93`. Count 1.
+- `docs/stages/1981_VerificationAndCredentialPower1981.md:1`. Count 1.
+- `docs/stages/1981_VerificationAndCredentialPower1981.md:32`. Count 1.
+- `docs/stages/1981_VerificationAndCredentialPower1981.md:36`. Count 1.
+- `docs/stages/1981_VerificationAndCredentialPower1981.md:61`. Count 1.
+- `docs/stages/1981_VerificationAndCredentialPower1981.md:80`. Count 1.
+- `docs/stages/1981_VerificationAndCredentialPower1981.md:85`. Count 1.
+- `docs/stages/1981_VerificationAndCredentialPower1981.md:93`. Count 1.
+- `docs/stages/1982_StandardsAndMeasurementPower1982.md:1`. Count 1.
+- `docs/stages/1982_StandardsAndMeasurementPower1982.md:32`. Count 1.
+- `docs/stages/1982_StandardsAndMeasurementPower1982.md:36`. Count 1.
+- `docs/stages/1982_StandardsAndMeasurementPower1982.md:61`. Count 1.
+- `docs/stages/1982_StandardsAndMeasurementPower1982.md:80`. Count 1.
+- `docs/stages/1982_StandardsAndMeasurementPower1982.md:85`. Count 1.
+- `docs/stages/1982_StandardsAndMeasurementPower1982.md:93`. Count 1.
+- `docs/stages/1983_EpistemicDependencyAndOpacity1983.md:1`. Count 1.
+- `docs/stages/1983_EpistemicDependencyAndOpacity1983.md:32`. Count 1.
+- `docs/stages/1983_EpistemicDependencyAndOpacity1983.md:36`. Count 1.
+- `docs/stages/1983_EpistemicDependencyAndOpacity1983.md:61`. Count 1.
+- `docs/stages/1983_EpistemicDependencyAndOpacity1983.md:80`. Count 1.
+- `docs/stages/1983_EpistemicDependencyAndOpacity1983.md:85`. Count 1.
+- `docs/stages/1983_EpistemicDependencyAndOpacity1983.md:93`. Count 1.
+- `docs/stages/1984_EpistemicPowerCapstone1984.md:1`. Count 1.
+- `docs/stages/1984_EpistemicPowerCapstone1984.md:32`. Count 1.
+- `docs/stages/1984_EpistemicPowerCapstone1984.md:36`. Count 1.
+- `docs/stages/1984_EpistemicPowerCapstone1984.md:61`. Count 1.
+- `docs/stages/1984_EpistemicPowerCapstone1984.md:80`. Count 1.
+- `docs/stages/1984_EpistemicPowerCapstone1984.md:85`. Count 1.
+- `docs/stages/1984_EpistemicPowerCapstone1984.md:93`. Count 1.
+- `docs/stages/1985_ContractualLegalPower1985.md:1`. Count 1.
+- `docs/stages/1985_ContractualLegalPower1985.md:5`. Count 1.
+- `docs/stages/1985_ContractualLegalPower1985.md:16`. Count 1.
+- `docs/stages/1985_ContractualLegalPower1985.md:17`. Count 1.
+- `docs/stages/1985_ContractualLegalPower1985.md:21`. Count 1.
+- `docs/stages/1985_ContractualLegalPower1985.md:67`. Count 1.
+- `docs/stages/1985_ContractualLegalPower1985.md:74`. Count 1.
+- `docs/stages/1985_ContractualLegalPower1985.md:79`. Count 1.
+- `docs/stages/1985_ContractualLegalPower1985.md:86`. Count 1.
+- `docs/stages/1985_ContractualLegalPower1985.md:91`. Count 1.
+- `docs/stages/1986_ConstitutionalRulemakingPower1986.md:1`. Count 1.
+- `docs/stages/1986_ConstitutionalRulemakingPower1986.md:5`. Count 1.
+- `docs/stages/1986_ConstitutionalRulemakingPower1986.md:16`. Count 1.
+- `docs/stages/1986_ConstitutionalRulemakingPower1986.md:17`. Count 1.
+- `docs/stages/1986_ConstitutionalRulemakingPower1986.md:21`. Count 1.
+- `docs/stages/1986_ConstitutionalRulemakingPower1986.md:67`. Count 1.
+- `docs/stages/1986_ConstitutionalRulemakingPower1986.md:74`. Count 1.
+- `docs/stages/1986_ConstitutionalRulemakingPower1986.md:79`. Count 1.
+- `docs/stages/1986_ConstitutionalRulemakingPower1986.md:86`. Count 1.
+- `docs/stages/1986_ConstitutionalRulemakingPower1986.md:91`. Count 1.
+- `docs/stages/1987_EnforcementCoercivePower1987.md:1`. Count 1.
+- `docs/stages/1987_EnforcementCoercivePower1987.md:5`. Count 1.
+- `docs/stages/1987_EnforcementCoercivePower1987.md:16`. Count 1.
+- `docs/stages/1987_EnforcementCoercivePower1987.md:17`. Count 1.
+- `docs/stages/1987_EnforcementCoercivePower1987.md:21`. Count 1.
+- `docs/stages/1987_EnforcementCoercivePower1987.md:67`. Count 1.
+- `docs/stages/1987_EnforcementCoercivePower1987.md:74`. Count 1.
+- `docs/stages/1987_EnforcementCoercivePower1987.md:79`. Count 1.
+- `docs/stages/1987_EnforcementCoercivePower1987.md:86`. Count 1.
+- `docs/stages/1987_EnforcementCoercivePower1987.md:91`. Count 1.
+- `docs/stages/1988_OrganisationalCoordinationPower1988.md:1`. Count 1.
+- `docs/stages/1988_OrganisationalCoordinationPower1988.md:5`. Count 1.
+- `docs/stages/1988_OrganisationalCoordinationPower1988.md:16`. Count 1.
+- `docs/stages/1988_OrganisationalCoordinationPower1988.md:17`. Count 1.
+- `docs/stages/1988_OrganisationalCoordinationPower1988.md:21`. Count 1.
+- `docs/stages/1988_OrganisationalCoordinationPower1988.md:67`. Count 1.
+- `docs/stages/1988_OrganisationalCoordinationPower1988.md:74`. Count 1.
+- `docs/stages/1988_OrganisationalCoordinationPower1988.md:79`. Count 1.
+- `docs/stages/1988_OrganisationalCoordinationPower1988.md:86`. Count 1.
+- `docs/stages/1988_OrganisationalCoordinationPower1988.md:91`. Count 1.
+- `docs/stages/1989_DelegatedAndJurisdictionalAuthority1989.md:1`. Count 1.
+- `docs/stages/1989_DelegatedAndJurisdictionalAuthority1989.md:5`. Count 1.
+- `docs/stages/1989_DelegatedAndJurisdictionalAuthority1989.md:16`. Count 1.
+- `docs/stages/1989_DelegatedAndJurisdictionalAuthority1989.md:17`. Count 1.
+- `docs/stages/1989_DelegatedAndJurisdictionalAuthority1989.md:21`. Count 1.
+- `docs/stages/1989_DelegatedAndJurisdictionalAuthority1989.md:67`. Count 1.
+- `docs/stages/1989_DelegatedAndJurisdictionalAuthority1989.md:74`. Count 1.
+- `docs/stages/1989_DelegatedAndJurisdictionalAuthority1989.md:79`. Count 1.
+- `docs/stages/1989_DelegatedAndJurisdictionalAuthority1989.md:86`. Count 1.
+- `docs/stages/1989_DelegatedAndJurisdictionalAuthority1989.md:91`. Count 1.
+- `docs/stages/1990_AuthoritySeparation1990.md:1`. Count 1.
+- `docs/stages/1990_AuthoritySeparation1990.md:5`. Count 1.
+- `docs/stages/1990_AuthoritySeparation1990.md:16`. Count 1.
+- `docs/stages/1990_AuthoritySeparation1990.md:17`. Count 1.
+- `docs/stages/1990_AuthoritySeparation1990.md:21`. Count 1.
+- `docs/stages/1990_AuthoritySeparation1990.md:67`. Count 1.
+- `docs/stages/1990_AuthoritySeparation1990.md:74`. Count 1.
+- `docs/stages/1990_AuthoritySeparation1990.md:79`. Count 1.
+- `docs/stages/1990_AuthoritySeparation1990.md:86`. Count 1.
+- `docs/stages/1990_AuthoritySeparation1990.md:91`. Count 1.
+- `docs/stages/1991_InstitutionalDependenceAndVeto1991.md:1`. Count 1.
+- `docs/stages/1991_InstitutionalDependenceAndVeto1991.md:5`. Count 1.
+- `docs/stages/1991_InstitutionalDependenceAndVeto1991.md:16`. Count 1.
+- `docs/stages/1991_InstitutionalDependenceAndVeto1991.md:17`. Count 1.
+- `docs/stages/1991_InstitutionalDependenceAndVeto1991.md:21`. Count 1.
+- `docs/stages/1991_InstitutionalDependenceAndVeto1991.md:67`. Count 1.
+- `docs/stages/1991_InstitutionalDependenceAndVeto1991.md:74`. Count 1.
+- `docs/stages/1991_InstitutionalDependenceAndVeto1991.md:79`. Count 1.
+- `docs/stages/1991_InstitutionalDependenceAndVeto1991.md:86`. Count 1.
+- `docs/stages/1991_InstitutionalDependenceAndVeto1991.md:91`. Count 1.
+- `docs/stages/1992_InstitutionalPowerCapstone1992.md:1`. Count 1.
+- `docs/stages/1992_InstitutionalPowerCapstone1992.md:5`. Count 1.
+- `docs/stages/1992_InstitutionalPowerCapstone1992.md:16`. Count 1.
+- `docs/stages/1992_InstitutionalPowerCapstone1992.md:17`. Count 1.
+- `docs/stages/1992_InstitutionalPowerCapstone1992.md:21`. Count 1.
+- `docs/stages/1992_InstitutionalPowerCapstone1992.md:67`. Count 1.
+- `docs/stages/1992_InstitutionalPowerCapstone1992.md:74`. Count 1.
+- `docs/stages/1992_InstitutionalPowerCapstone1992.md:79`. Count 1.
+- `docs/stages/1992_InstitutionalPowerCapstone1992.md:86`. Count 1.
+- `docs/stages/1992_InstitutionalPowerCapstone1992.md:91`. Count 1.
+- `docs/stages/1993_AgendaAttentionPower1993.md:1`. Count 1.
+- `docs/stages/1993_AgendaAttentionPower1993.md:5`. Count 1.
+- `docs/stages/1993_AgendaAttentionPower1993.md:23`. Count 1.
+- `docs/stages/1993_AgendaAttentionPower1993.md:24`. Count 1.
+- `docs/stages/1993_AgendaAttentionPower1993.md:28`. Count 1.
+- `docs/stages/1993_AgendaAttentionPower1993.md:79`. Count 1.
+- `docs/stages/1993_AgendaAttentionPower1993.md:88`. Count 1.
+- `docs/stages/1993_AgendaAttentionPower1993.md:93`. Count 1.
+- `docs/stages/1993_AgendaAttentionPower1993.md:103`. Count 1.
+- `docs/stages/1993_AgendaAttentionPower1993.md:108`. Count 1.
+- `docs/stages/1993_AgendaAttentionPower1993.md:122`. Count 1.
+- `docs/stages/1993_AgendaAttentionPower1993.md:123`. Count 1.
+- `docs/stages/1994_CulturalNormativePower1994.md:1`. Count 1.
+- `docs/stages/1994_CulturalNormativePower1994.md:5`. Count 1.
+- `docs/stages/1994_CulturalNormativePower1994.md:23`. Count 1.
+- `docs/stages/1994_CulturalNormativePower1994.md:24`. Count 1.
+- `docs/stages/1994_CulturalNormativePower1994.md:28`. Count 1.
+- `docs/stages/1994_CulturalNormativePower1994.md:79`. Count 1.
+- `docs/stages/1994_CulturalNormativePower1994.md:88`. Count 1.
+- `docs/stages/1994_CulturalNormativePower1994.md:93`. Count 1.
+- `docs/stages/1994_CulturalNormativePower1994.md:103`. Count 1.
+- `docs/stages/1994_CulturalNormativePower1994.md:108`. Count 1.
+- `docs/stages/1995_BiopoliticalPopulationPower1995.md:1`. Count 1.
+- `docs/stages/1995_BiopoliticalPopulationPower1995.md:5`. Count 1.
+- `docs/stages/1995_BiopoliticalPopulationPower1995.md:23`. Count 1.
+- `docs/stages/1995_BiopoliticalPopulationPower1995.md:24`. Count 1.
+- `docs/stages/1995_BiopoliticalPopulationPower1995.md:28`. Count 1.
+- `docs/stages/1995_BiopoliticalPopulationPower1995.md:79`. Count 1.
+- `docs/stages/1995_BiopoliticalPopulationPower1995.md:88`. Count 1.
+- `docs/stages/1995_BiopoliticalPopulationPower1995.md:93`. Count 1.
+- `docs/stages/1995_BiopoliticalPopulationPower1995.md:103`. Count 1.
+- `docs/stages/1995_BiopoliticalPopulationPower1995.md:108`. Count 1.
+- `docs/stages/1996_TemporalOptionSettingPower1996.md:1`. Count 1.
+- `docs/stages/1996_TemporalOptionSettingPower1996.md:5`. Count 1.
+- `docs/stages/1996_TemporalOptionSettingPower1996.md:23`. Count 1.
+- `docs/stages/1996_TemporalOptionSettingPower1996.md:24`. Count 1.
+- `docs/stages/1996_TemporalOptionSettingPower1996.md:28`. Count 1.
+- `docs/stages/1996_TemporalOptionSettingPower1996.md:79`. Count 1.
+- `docs/stages/1996_TemporalOptionSettingPower1996.md:88`. Count 1.
+- `docs/stages/1996_TemporalOptionSettingPower1996.md:93`. Count 1.
+- `docs/stages/1996_TemporalOptionSettingPower1996.md:103`. Count 1.
+- `docs/stages/1996_TemporalOptionSettingPower1996.md:108`. Count 1.
+- `docs/stages/1997_SocialReproductionMechanisms1997.md:1`. Count 1.
+- `docs/stages/1997_SocialReproductionMechanisms1997.md:5`. Count 1.
+- `docs/stages/1997_SocialReproductionMechanisms1997.md:23`. Count 1.
+- `docs/stages/1997_SocialReproductionMechanisms1997.md:24`. Count 1.
+- `docs/stages/1997_SocialReproductionMechanisms1997.md:28`. Count 1.
+- `docs/stages/1997_SocialReproductionMechanisms1997.md:79`. Count 1.
+- `docs/stages/1997_SocialReproductionMechanisms1997.md:88`. Count 1.
+- `docs/stages/1997_SocialReproductionMechanisms1997.md:93`. Count 1.
+- `docs/stages/1997_SocialReproductionMechanisms1997.md:103`. Count 1.
+- `docs/stages/1997_SocialReproductionMechanisms1997.md:108`. Count 1.
+- `docs/stages/1998_CollectiveActionAndCounterpower1998.md:1`. Count 1.
+- `docs/stages/1998_CollectiveActionAndCounterpower1998.md:5`. Count 1.
+- `docs/stages/1998_CollectiveActionAndCounterpower1998.md:23`. Count 1.
+- `docs/stages/1998_CollectiveActionAndCounterpower1998.md:24`. Count 1.
+- `docs/stages/1998_CollectiveActionAndCounterpower1998.md:28`. Count 1.
+- `docs/stages/1998_CollectiveActionAndCounterpower1998.md:79`. Count 1.
+- `docs/stages/1998_CollectiveActionAndCounterpower1998.md:88`. Count 1.
+- `docs/stages/1998_CollectiveActionAndCounterpower1998.md:93`. Count 1.
+- `docs/stages/1998_CollectiveActionAndCounterpower1998.md:103`. Count 1.
+- `docs/stages/1998_CollectiveActionAndCounterpower1998.md:108`. Count 1.
+- `docs/stages/1999_AgencyAndPreferenceFormation1999.md:1`. Count 1.
+- `docs/stages/1999_AgencyAndPreferenceFormation1999.md:5`. Count 1.
+- `docs/stages/1999_AgencyAndPreferenceFormation1999.md:23`. Count 1.
+- `docs/stages/1999_AgencyAndPreferenceFormation1999.md:24`. Count 1.
+- `docs/stages/1999_AgencyAndPreferenceFormation1999.md:28`. Count 1.
+- `docs/stages/1999_AgencyAndPreferenceFormation1999.md:79`. Count 1.
+- `docs/stages/1999_AgencyAndPreferenceFormation1999.md:88`. Count 1.
+- `docs/stages/1999_AgencyAndPreferenceFormation1999.md:93`. Count 1.
+- `docs/stages/1999_AgencyAndPreferenceFormation1999.md:103`. Count 1.
+- `docs/stages/1999_AgencyAndPreferenceFormation1999.md:108`. Count 1.
+- `docs/stages/2000_SocialTemporalPowerCapstone2000.md:1`. Count 1.
+- `docs/stages/2000_SocialTemporalPowerCapstone2000.md:5`. Count 1.
+- `docs/stages/2000_SocialTemporalPowerCapstone2000.md:23`. Count 1.
+- `docs/stages/2000_SocialTemporalPowerCapstone2000.md:24`. Count 1.
+- `docs/stages/2000_SocialTemporalPowerCapstone2000.md:28`. Count 1.
+- `docs/stages/2000_SocialTemporalPowerCapstone2000.md:79`. Count 1.
+- `docs/stages/2000_SocialTemporalPowerCapstone2000.md:88`. Count 1.
+- `docs/stages/2000_SocialTemporalPowerCapstone2000.md:93`. Count 1.
+- `docs/stages/2000_SocialTemporalPowerCapstone2000.md:103`. Count 1.
+- `docs/stages/2000_SocialTemporalPowerCapstone2000.md:108`. Count 1.
+- `docs/stages/2001_PowerConversionRelation2001.md:1`. Count 1.
+- `docs/stages/2001_PowerConversionRelation2001.md:8`. Count 2.
+- `docs/stages/2001_PowerConversionRelation2001.md:9`. Count 1.
+- `docs/stages/2001_PowerConversionRelation2001.md:19`. Count 1.
+- `docs/stages/2001_PowerConversionRelation2001.md:20`. Count 1.
+- `docs/stages/2001_PowerConversionRelation2001.md:22`. Count 1.
+- `docs/stages/2001_PowerConversionRelation2001.md:24`. Count 1.
+- `docs/stages/2001_PowerConversionRelation2001.md:26`. Count 1.
+- `docs/stages/2002_MaterialToFinancialPower2002.md:1`. Count 1.
+- `docs/stages/2002_MaterialToFinancialPower2002.md:8`. Count 2.
+- `docs/stages/2002_MaterialToFinancialPower2002.md:9`. Count 1.
+- `docs/stages/2002_MaterialToFinancialPower2002.md:19`. Count 1.
+- `docs/stages/2002_MaterialToFinancialPower2002.md:20`. Count 1.
+- `docs/stages/2002_MaterialToFinancialPower2002.md:22`. Count 1.
+- `docs/stages/2002_MaterialToFinancialPower2002.md:24`. Count 1.
+- `docs/stages/2002_MaterialToFinancialPower2002.md:26`. Count 1.
+- `docs/stages/2003_WealthToInstitutionalInfluence2003.md:1`. Count 1.
+- `docs/stages/2003_WealthToInstitutionalInfluence2003.md:8`. Count 2.
+- `docs/stages/2003_WealthToInstitutionalInfluence2003.md:9`. Count 1.
+- `docs/stages/2003_WealthToInstitutionalInfluence2003.md:19`. Count 1.
+- `docs/stages/2003_WealthToInstitutionalInfluence2003.md:20`. Count 1.
+- `docs/stages/2003_WealthToInstitutionalInfluence2003.md:22`. Count 1.
+- `docs/stages/2003_WealthToInstitutionalInfluence2003.md:24`. Count 1.
+- `docs/stages/2003_WealthToInstitutionalInfluence2003.md:26`. Count 1.
+- `docs/stages/2004_InformationToAccessPower2004.md:1`. Count 1.
+- `docs/stages/2004_InformationToAccessPower2004.md:8`. Count 2.
+- `docs/stages/2004_InformationToAccessPower2004.md:9`. Count 1.
+- `docs/stages/2004_InformationToAccessPower2004.md:19`. Count 1.
+- `docs/stages/2004_InformationToAccessPower2004.md:20`. Count 1.
+- `docs/stages/2004_InformationToAccessPower2004.md:22`. Count 1.
+- `docs/stages/2004_InformationToAccessPower2004.md:24`. Count 1.
+- `docs/stages/2004_InformationToAccessPower2004.md:26`. Count 1.
+- `docs/stages/2005_VerificationToRecognitionPower2005.md:1`. Count 1.
+- `docs/stages/2005_VerificationToRecognitionPower2005.md:8`. Count 2.
+- `docs/stages/2005_VerificationToRecognitionPower2005.md:9`. Count 1.
+- `docs/stages/2005_VerificationToRecognitionPower2005.md:19`. Count 1.
+- `docs/stages/2005_VerificationToRecognitionPower2005.md:20`. Count 1.
+- `docs/stages/2005_VerificationToRecognitionPower2005.md:22`. Count 1.
+- `docs/stages/2005_VerificationToRecognitionPower2005.md:24`. Count 1.
+- `docs/stages/2005_VerificationToRecognitionPower2005.md:26`. Count 1.
+- `docs/stages/2006_InstitutionalToEconomicPower2006.md:1`. Count 1.
+- `docs/stages/2006_InstitutionalToEconomicPower2006.md:8`. Count 2.
+- `docs/stages/2006_InstitutionalToEconomicPower2006.md:9`. Count 1.
+- `docs/stages/2006_InstitutionalToEconomicPower2006.md:19`. Count 1.
+- `docs/stages/2006_InstitutionalToEconomicPower2006.md:20`. Count 1.
+- `docs/stages/2006_InstitutionalToEconomicPower2006.md:22`. Count 1.
+- `docs/stages/2006_InstitutionalToEconomicPower2006.md:24`. Count 1.
+- `docs/stages/2006_InstitutionalToEconomicPower2006.md:26`. Count 1.
+- `docs/stages/2007_CrossDomainPowerFeedback2007.md:1`. Count 1.
+- `docs/stages/2007_CrossDomainPowerFeedback2007.md:8`. Count 2.
+- `docs/stages/2007_CrossDomainPowerFeedback2007.md:9`. Count 1.
+- `docs/stages/2007_CrossDomainPowerFeedback2007.md:19`. Count 1.
+- `docs/stages/2007_CrossDomainPowerFeedback2007.md:20`. Count 1.
+- `docs/stages/2007_CrossDomainPowerFeedback2007.md:22`. Count 1.
+- `docs/stages/2007_CrossDomainPowerFeedback2007.md:24`. Count 1.
+- `docs/stages/2007_CrossDomainPowerFeedback2007.md:26`. Count 1.
+- `docs/stages/2008_PowerConversionCapstone2008.md:1`. Count 1.
+- `docs/stages/2008_PowerConversionCapstone2008.md:8`. Count 2.
+- `docs/stages/2008_PowerConversionCapstone2008.md:9`. Count 1.
+- `docs/stages/2008_PowerConversionCapstone2008.md:19`. Count 1.
+- `docs/stages/2008_PowerConversionCapstone2008.md:20`. Count 1.
+- `docs/stages/2008_PowerConversionCapstone2008.md:22`. Count 1.
+- `docs/stages/2008_PowerConversionCapstone2008.md:24`. Count 1.
+- `docs/stages/2008_PowerConversionCapstone2008.md:26`. Count 1.
+- `docs/stages/2009_MultilayerPowerNetwork2009.md:1`. Count 1.
+- `docs/stages/2009_MultilayerPowerNetwork2009.md:5`. Count 1.
+- `docs/stages/2009_MultilayerPowerNetwork2009.md:13`. Count 1.
+- `docs/stages/2009_MultilayerPowerNetwork2009.md:15`. Count 1.
+- `docs/stages/2009_MultilayerPowerNetwork2009.md:21`. Count 1.
+- `docs/stages/2009_MultilayerPowerNetwork2009.md:63`. Count 1.
+- `docs/stages/2009_MultilayerPowerNetwork2009.md:80`. Count 1.
+- `docs/stages/2009_MultilayerPowerNetwork2009.md:84`. Count 1.
+- `docs/stages/2009_MultilayerPowerNetwork2009.md:91`. Count 1.
+- `docs/stages/2009_MultilayerPowerNetwork2009.md:97`. Count 1.
+- `docs/stages/2009_MultilayerPowerNetwork2009.md:107`. Count 1.
+- `docs/stages/2009_MultilayerPowerNetwork2009.md:112`. Count 1.
+- `docs/stages/2010_PowerDependencyAsymmetry2010.md:1`. Count 1.
+- `docs/stages/2010_PowerDependencyAsymmetry2010.md:5`. Count 1.
+- `docs/stages/2010_PowerDependencyAsymmetry2010.md:13`. Count 1.
+- `docs/stages/2010_PowerDependencyAsymmetry2010.md:15`. Count 1.
+- `docs/stages/2010_PowerDependencyAsymmetry2010.md:21`. Count 1.
+- `docs/stages/2010_PowerDependencyAsymmetry2010.md:63`. Count 1.
+- `docs/stages/2010_PowerDependencyAsymmetry2010.md:80`. Count 1.
+- `docs/stages/2010_PowerDependencyAsymmetry2010.md:84`. Count 1.
+- `docs/stages/2010_PowerDependencyAsymmetry2010.md:91`. Count 1.
+- `docs/stages/2010_PowerDependencyAsymmetry2010.md:97`. Count 1.
+- `docs/stages/2010_PowerDependencyAsymmetry2010.md:107`. Count 1.
+- `docs/stages/2010_PowerDependencyAsymmetry2010.md:112`. Count 1.
+- `docs/stages/2011_InfluenceCentralityVsControl2011.md:1`. Count 1.
+- `docs/stages/2011_InfluenceCentralityVsControl2011.md:5`. Count 1.
+- `docs/stages/2011_InfluenceCentralityVsControl2011.md:13`. Count 1.
+- `docs/stages/2011_InfluenceCentralityVsControl2011.md:15`. Count 1.
+- `docs/stages/2011_InfluenceCentralityVsControl2011.md:21`. Count 1.
+- `docs/stages/2011_InfluenceCentralityVsControl2011.md:63`. Count 1.
+- `docs/stages/2011_InfluenceCentralityVsControl2011.md:80`. Count 1.
+- `docs/stages/2011_InfluenceCentralityVsControl2011.md:84`. Count 1.
+- `docs/stages/2011_InfluenceCentralityVsControl2011.md:91`. Count 1.
+- `docs/stages/2011_InfluenceCentralityVsControl2011.md:97`. Count 1.
+- `docs/stages/2011_InfluenceCentralityVsControl2011.md:107`. Count 1.
+- `docs/stages/2011_InfluenceCentralityVsControl2011.md:112`. Count 1.
+- `docs/stages/2012_InstitutionalChokepointsAndCutSets2012.md:1`. Count 1.
+- `docs/stages/2012_InstitutionalChokepointsAndCutSets2012.md:5`. Count 1.
+- `docs/stages/2012_InstitutionalChokepointsAndCutSets2012.md:13`. Count 1.
+- `docs/stages/2012_InstitutionalChokepointsAndCutSets2012.md:15`. Count 1.
+- `docs/stages/2012_InstitutionalChokepointsAndCutSets2012.md:21`. Count 1.
+- `docs/stages/2012_InstitutionalChokepointsAndCutSets2012.md:63`. Count 1.
+- `docs/stages/2012_InstitutionalChokepointsAndCutSets2012.md:80`. Count 1.
+- `docs/stages/2012_InstitutionalChokepointsAndCutSets2012.md:84`. Count 1.
+- `docs/stages/2012_InstitutionalChokepointsAndCutSets2012.md:91`. Count 1.
+- `docs/stages/2012_InstitutionalChokepointsAndCutSets2012.md:97`. Count 1.
+- `docs/stages/2012_InstitutionalChokepointsAndCutSets2012.md:107`. Count 1.
+- `docs/stages/2012_InstitutionalChokepointsAndCutSets2012.md:112`. Count 1.
+- `docs/stages/2013_DomainSpecificPowerConcentration2013.md:1`. Count 1.
+- `docs/stages/2013_DomainSpecificPowerConcentration2013.md:5`. Count 1.
+- `docs/stages/2013_DomainSpecificPowerConcentration2013.md:13`. Count 1.
+- `docs/stages/2013_DomainSpecificPowerConcentration2013.md:15`. Count 1.
+- `docs/stages/2013_DomainSpecificPowerConcentration2013.md:21`. Count 1.
+- `docs/stages/2013_DomainSpecificPowerConcentration2013.md:63`. Count 1.
+- `docs/stages/2013_DomainSpecificPowerConcentration2013.md:80`. Count 1.
+- `docs/stages/2013_DomainSpecificPowerConcentration2013.md:84`. Count 1.
+- `docs/stages/2013_DomainSpecificPowerConcentration2013.md:91`. Count 1.
+- `docs/stages/2013_DomainSpecificPowerConcentration2013.md:97`. Count 1.
+- `docs/stages/2013_DomainSpecificPowerConcentration2013.md:107`. Count 1.
+- `docs/stages/2013_DomainSpecificPowerConcentration2013.md:112`. Count 1.
+- `docs/stages/2014_CrossDomainPowerConcentration2014.md:1`. Count 1.
+- `docs/stages/2014_CrossDomainPowerConcentration2014.md:5`. Count 1.
+- `docs/stages/2014_CrossDomainPowerConcentration2014.md:13`. Count 1.
+- `docs/stages/2014_CrossDomainPowerConcentration2014.md:15`. Count 1.
+- `docs/stages/2014_CrossDomainPowerConcentration2014.md:21`. Count 1.
+- `docs/stages/2014_CrossDomainPowerConcentration2014.md:63`. Count 1.
+- `docs/stages/2014_CrossDomainPowerConcentration2014.md:80`. Count 1.
+- `docs/stages/2014_CrossDomainPowerConcentration2014.md:84`. Count 1.
+- `docs/stages/2014_CrossDomainPowerConcentration2014.md:91`. Count 1.
+- `docs/stages/2014_CrossDomainPowerConcentration2014.md:97`. Count 1.
+- `docs/stages/2014_CrossDomainPowerConcentration2014.md:107`. Count 1.
+- `docs/stages/2014_CrossDomainPowerConcentration2014.md:112`. Count 1.
+- `docs/stages/2015_InstitutionalCaptureAndRentExtraction2015.md:1`. Count 1.
+- `docs/stages/2015_InstitutionalCaptureAndRentExtraction2015.md:5`. Count 1.
+- `docs/stages/2015_InstitutionalCaptureAndRentExtraction2015.md:13`. Count 1.
+- `docs/stages/2015_InstitutionalCaptureAndRentExtraction2015.md:15`. Count 1.
+- `docs/stages/2015_InstitutionalCaptureAndRentExtraction2015.md:21`. Count 1.
+- `docs/stages/2015_InstitutionalCaptureAndRentExtraction2015.md:63`. Count 1.
+- `docs/stages/2015_InstitutionalCaptureAndRentExtraction2015.md:80`. Count 1.
+- `docs/stages/2015_InstitutionalCaptureAndRentExtraction2015.md:84`. Count 1.
+- `docs/stages/2015_InstitutionalCaptureAndRentExtraction2015.md:91`. Count 1.
+- `docs/stages/2015_InstitutionalCaptureAndRentExtraction2015.md:97`. Count 1.
+- `docs/stages/2015_InstitutionalCaptureAndRentExtraction2015.md:107`. Count 1.
+- `docs/stages/2015_InstitutionalCaptureAndRentExtraction2015.md:112`. Count 1.
+- `docs/stages/2016_PowerNetworkCapstone2016.md:1`. Count 1.
+- `docs/stages/2016_PowerNetworkCapstone2016.md:5`. Count 1.
+- `docs/stages/2016_PowerNetworkCapstone2016.md:13`. Count 1.
+- `docs/stages/2016_PowerNetworkCapstone2016.md:15`. Count 1.
+- `docs/stages/2016_PowerNetworkCapstone2016.md:21`. Count 1.
+- `docs/stages/2016_PowerNetworkCapstone2016.md:63`. Count 1.
+- `docs/stages/2016_PowerNetworkCapstone2016.md:80`. Count 1.
+- `docs/stages/2016_PowerNetworkCapstone2016.md:84`. Count 1.
+- `docs/stages/2016_PowerNetworkCapstone2016.md:91`. Count 1.
+- `docs/stages/2016_PowerNetworkCapstone2016.md:97`. Count 1.
+- `docs/stages/2016_PowerNetworkCapstone2016.md:107`. Count 1.
+- `docs/stages/2016_PowerNetworkCapstone2016.md:112`. Count 1.
+- `docs/stages/2017_PowerDistributionAcrossActors2017.md:1`. Count 1.
+- `docs/stages/2017_PowerDistributionAcrossActors2017.md:5`. Count 1.
+- `docs/stages/2017_PowerDistributionAcrossActors2017.md:31`. Count 1.
+- `docs/stages/2017_PowerDistributionAcrossActors2017.md:33`. Count 1.
+- `docs/stages/2017_PowerDistributionAcrossActors2017.md:40`. Count 1.
+- `docs/stages/2017_PowerDistributionAcrossActors2017.md:96`. Count 1.
+- `docs/stages/2017_PowerDistributionAcrossActors2017.md:105`. Count 1.
+- `docs/stages/2017_PowerDistributionAcrossActors2017.md:110`. Count 1.
+- `docs/stages/2017_PowerDistributionAcrossActors2017.md:120`. Count 1.
+- `docs/stages/2017_PowerDistributionAcrossActors2017.md:125`. Count 1.
+- `docs/stages/2018_WithinGroupAndBetweenGroupPower2018.md:1`. Count 1.
+- `docs/stages/2018_WithinGroupAndBetweenGroupPower2018.md:5`. Count 1.
+- `docs/stages/2018_WithinGroupAndBetweenGroupPower2018.md:31`. Count 1.
+- `docs/stages/2018_WithinGroupAndBetweenGroupPower2018.md:33`. Count 1.
+- `docs/stages/2018_WithinGroupAndBetweenGroupPower2018.md:40`. Count 1.
+- `docs/stages/2018_WithinGroupAndBetweenGroupPower2018.md:96`. Count 1.
+- `docs/stages/2018_WithinGroupAndBetweenGroupPower2018.md:105`. Count 1.
+- `docs/stages/2018_WithinGroupAndBetweenGroupPower2018.md:110`. Count 1.
+- `docs/stages/2018_WithinGroupAndBetweenGroupPower2018.md:120`. Count 1.
+- `docs/stages/2018_WithinGroupAndBetweenGroupPower2018.md:125`. Count 1.
+- `docs/stages/2019_CapabilityVsFormalRights2019.md:1`. Count 1.
+- `docs/stages/2019_CapabilityVsFormalRights2019.md:5`. Count 1.
+- `docs/stages/2019_CapabilityVsFormalRights2019.md:31`. Count 1.
+- `docs/stages/2019_CapabilityVsFormalRights2019.md:33`. Count 1.
+- `docs/stages/2019_CapabilityVsFormalRights2019.md:40`. Count 1.
+- `docs/stages/2019_CapabilityVsFormalRights2019.md:96`. Count 1.
+- `docs/stages/2019_CapabilityVsFormalRights2019.md:105`. Count 1.
+- `docs/stages/2019_CapabilityVsFormalRights2019.md:110`. Count 1.
+- `docs/stages/2019_CapabilityVsFormalRights2019.md:120`. Count 1.
+- `docs/stages/2019_CapabilityVsFormalRights2019.md:125`. Count 1.
+- `docs/stages/2020_IndividualFeasibleOptionSet2020.md:1`. Count 1.
+- `docs/stages/2020_IndividualFeasibleOptionSet2020.md:5`. Count 1.
+- `docs/stages/2020_IndividualFeasibleOptionSet2020.md:31`. Count 1.
+- `docs/stages/2020_IndividualFeasibleOptionSet2020.md:33`. Count 1.
+- `docs/stages/2020_IndividualFeasibleOptionSet2020.md:40`. Count 1.
+- `docs/stages/2020_IndividualFeasibleOptionSet2020.md:96`. Count 1.
+- `docs/stages/2020_IndividualFeasibleOptionSet2020.md:105`. Count 1.
+- `docs/stages/2020_IndividualFeasibleOptionSet2020.md:110`. Count 1.
+- `docs/stages/2020_IndividualFeasibleOptionSet2020.md:120`. Count 1.
+- `docs/stages/2020_IndividualFeasibleOptionSet2020.md:125`. Count 1.
+- `docs/stages/2021_OptionExpansionAndForeclosure2021.md:1`. Count 1.
+- `docs/stages/2021_OptionExpansionAndForeclosure2021.md:5`. Count 1.
+- `docs/stages/2021_OptionExpansionAndForeclosure2021.md:31`. Count 1.
+- `docs/stages/2021_OptionExpansionAndForeclosure2021.md:33`. Count 1.
+- `docs/stages/2021_OptionExpansionAndForeclosure2021.md:40`. Count 1.
+- `docs/stages/2021_OptionExpansionAndForeclosure2021.md:96`. Count 1.
+- `docs/stages/2021_OptionExpansionAndForeclosure2021.md:105`. Count 1.
+- `docs/stages/2021_OptionExpansionAndForeclosure2021.md:110`. Count 1.
+- `docs/stages/2021_OptionExpansionAndForeclosure2021.md:120`. Count 1.
+- `docs/stages/2021_OptionExpansionAndForeclosure2021.md:125`. Count 1.
+- `docs/stages/2022_IntergenerationalPowerTransmission2022.md:1`. Count 1.
+- `docs/stages/2022_IntergenerationalPowerTransmission2022.md:5`. Count 1.
+- `docs/stages/2022_IntergenerationalPowerTransmission2022.md:31`. Count 1.
+- `docs/stages/2022_IntergenerationalPowerTransmission2022.md:33`. Count 1.
+- `docs/stages/2022_IntergenerationalPowerTransmission2022.md:40`. Count 1.
+- `docs/stages/2022_IntergenerationalPowerTransmission2022.md:96`. Count 1.
+- `docs/stages/2022_IntergenerationalPowerTransmission2022.md:105`. Count 1.
+- `docs/stages/2022_IntergenerationalPowerTransmission2022.md:110`. Count 1.
+- `docs/stages/2022_IntergenerationalPowerTransmission2022.md:120`. Count 1.
+- `docs/stages/2022_IntergenerationalPowerTransmission2022.md:125`. Count 1.
+- `docs/stages/2023_PopulationCohortPowerOutcomes2023.md:1`. Count 1.
+- `docs/stages/2023_PopulationCohortPowerOutcomes2023.md:5`. Count 1.
+- `docs/stages/2023_PopulationCohortPowerOutcomes2023.md:31`. Count 1.
+- `docs/stages/2023_PopulationCohortPowerOutcomes2023.md:33`. Count 1.
+- `docs/stages/2023_PopulationCohortPowerOutcomes2023.md:40`. Count 1.
+- `docs/stages/2023_PopulationCohortPowerOutcomes2023.md:96`. Count 1.
+- `docs/stages/2023_PopulationCohortPowerOutcomes2023.md:105`. Count 1.
+- `docs/stages/2023_PopulationCohortPowerOutcomes2023.md:110`. Count 1.
+- `docs/stages/2023_PopulationCohortPowerOutcomes2023.md:120`. Count 1.
+- `docs/stages/2023_PopulationCohortPowerOutcomes2023.md:125`. Count 1.
+- `docs/stages/2023_PopulationCohortPowerOutcomes2023.md:138`. Count 1.
+- `docs/stages/2023_PopulationCohortPowerOutcomes2023.md:141`. Count 1.
+- `docs/stages/2024_PowerDistributionViabilityCapstone2024.md:1`. Count 1.
+- `docs/stages/2024_PowerDistributionViabilityCapstone2024.md:5`. Count 1.
+- `docs/stages/2024_PowerDistributionViabilityCapstone2024.md:31`. Count 1.
+- `docs/stages/2024_PowerDistributionViabilityCapstone2024.md:33`. Count 1.
+- `docs/stages/2024_PowerDistributionViabilityCapstone2024.md:40`. Count 1.
+- `docs/stages/2024_PowerDistributionViabilityCapstone2024.md:96`. Count 1.
+- `docs/stages/2024_PowerDistributionViabilityCapstone2024.md:105`. Count 1.
+- `docs/stages/2024_PowerDistributionViabilityCapstone2024.md:110`. Count 1.
+- `docs/stages/2024_PowerDistributionViabilityCapstone2024.md:120`. Count 1.
+- `docs/stages/2024_PowerDistributionViabilityCapstone2024.md:125`. Count 1.
+- `docs/stages/2024_PowerDistributionViabilityCapstone2024.md:158`. Count 1.
+- `docs/stages/2025_CollectiveBargainingAndWorkerPower2025.md:1`. Count 1.
+- `docs/stages/2025_CollectiveBargainingAndWorkerPower2025.md:14`. Count 1.
+- `docs/stages/2025_CollectiveBargainingAndWorkerPower2025.md:15`. Count 1.
+- `docs/stages/2025_CollectiveBargainingAndWorkerPower2025.md:19`. Count 1.
+- `docs/stages/2025_CollectiveBargainingAndWorkerPower2025.md:68`. Count 1.
+- `docs/stages/2025_CollectiveBargainingAndWorkerPower2025.md:77`. Count 1.
+- `docs/stages/2025_CollectiveBargainingAndWorkerPower2025.md:81`. Count 1.
+- `docs/stages/2025_CollectiveBargainingAndWorkerPower2025.md:88`. Count 1.
+- `docs/stages/2025_CollectiveBargainingAndWorkerPower2025.md:93`. Count 1.
+- `docs/stages/2026_CompetitionAndInteroperabilityPower2026.md:1`. Count 1.
+- `docs/stages/2026_CompetitionAndInteroperabilityPower2026.md:14`. Count 1.
+- `docs/stages/2026_CompetitionAndInteroperabilityPower2026.md:15`. Count 1.
+- `docs/stages/2026_CompetitionAndInteroperabilityPower2026.md:19`. Count 1.
+- `docs/stages/2026_CompetitionAndInteroperabilityPower2026.md:68`. Count 1.
+- `docs/stages/2026_CompetitionAndInteroperabilityPower2026.md:77`. Count 1.
+- `docs/stages/2026_CompetitionAndInteroperabilityPower2026.md:81`. Count 1.
+- `docs/stages/2026_CompetitionAndInteroperabilityPower2026.md:88`. Count 1.
+- `docs/stages/2026_CompetitionAndInteroperabilityPower2026.md:93`. Count 1.
+- `docs/stages/2027_PublicInformationAndDataRights2027.md:1`. Count 1.
+- `docs/stages/2027_PublicInformationAndDataRights2027.md:14`. Count 1.
+- `docs/stages/2027_PublicInformationAndDataRights2027.md:15`. Count 1.
+- `docs/stages/2027_PublicInformationAndDataRights2027.md:19`. Count 1.
+- `docs/stages/2027_PublicInformationAndDataRights2027.md:68`. Count 1.
+- `docs/stages/2027_PublicInformationAndDataRights2027.md:77`. Count 1.
+- `docs/stages/2027_PublicInformationAndDataRights2027.md:81`. Count 1.
+- `docs/stages/2027_PublicInformationAndDataRights2027.md:88`. Count 1.
+- `docs/stages/2027_PublicInformationAndDataRights2027.md:93`. Count 1.
+- `docs/stages/2028_IndependentAuditAndVerificationCapacity2028.md:1`. Count 1.
+- `docs/stages/2028_IndependentAuditAndVerificationCapacity2028.md:14`. Count 1.
+- `docs/stages/2028_IndependentAuditAndVerificationCapacity2028.md:15`. Count 1.
+- `docs/stages/2028_IndependentAuditAndVerificationCapacity2028.md:19`. Count 1.
+- `docs/stages/2028_IndependentAuditAndVerificationCapacity2028.md:68`. Count 1.
+- `docs/stages/2028_IndependentAuditAndVerificationCapacity2028.md:77`. Count 1.
+- `docs/stages/2028_IndependentAuditAndVerificationCapacity2028.md:81`. Count 1.
+- `docs/stages/2028_IndependentAuditAndVerificationCapacity2028.md:88`. Count 1.
+- `docs/stages/2028_IndependentAuditAndVerificationCapacity2028.md:93`. Count 1.
+- `docs/stages/2029_ConstitutionalDivisionOfPower2029.md:1`. Count 1.
+- `docs/stages/2029_ConstitutionalDivisionOfPower2029.md:14`. Count 1.
+- `docs/stages/2029_ConstitutionalDivisionOfPower2029.md:15`. Count 1.
+- `docs/stages/2029_ConstitutionalDivisionOfPower2029.md:19`. Count 1.
+- `docs/stages/2029_ConstitutionalDivisionOfPower2029.md:68`. Count 1.
+- `docs/stages/2029_ConstitutionalDivisionOfPower2029.md:77`. Count 1.
+- `docs/stages/2029_ConstitutionalDivisionOfPower2029.md:81`. Count 1.
+- `docs/stages/2029_ConstitutionalDivisionOfPower2029.md:88`. Count 1.
+- `docs/stages/2029_ConstitutionalDivisionOfPower2029.md:93`. Count 1.
+- `docs/stages/2029_ConstitutionalDivisionOfPower2029.md:109`. Count 1.
+- `docs/stages/2029_ConstitutionalDivisionOfPower2029.md:112`. Count 1.
+- `docs/stages/2030_DemocraticAgendaAndParticipation2030.md:1`. Count 1.
+- `docs/stages/2030_DemocraticAgendaAndParticipation2030.md:14`. Count 1.
+- `docs/stages/2030_DemocraticAgendaAndParticipation2030.md:15`. Count 1.
+- `docs/stages/2030_DemocraticAgendaAndParticipation2030.md:19`. Count 1.
+- `docs/stages/2030_DemocraticAgendaAndParticipation2030.md:68`. Count 1.
+- `docs/stages/2030_DemocraticAgendaAndParticipation2030.md:77`. Count 1.
+- `docs/stages/2030_DemocraticAgendaAndParticipation2030.md:81`. Count 1.
+- `docs/stages/2030_DemocraticAgendaAndParticipation2030.md:88`. Count 1.
+- `docs/stages/2030_DemocraticAgendaAndParticipation2030.md:93`. Count 1.
+- `docs/stages/2031_AppealCorrectionAndRemedy2031.md:1`. Count 1.
+- `docs/stages/2031_AppealCorrectionAndRemedy2031.md:14`. Count 1.
+- `docs/stages/2031_AppealCorrectionAndRemedy2031.md:15`. Count 1.
+- `docs/stages/2031_AppealCorrectionAndRemedy2031.md:19`. Count 1.
+- `docs/stages/2031_AppealCorrectionAndRemedy2031.md:68`. Count 1.
+- `docs/stages/2031_AppealCorrectionAndRemedy2031.md:77`. Count 1.
+- `docs/stages/2031_AppealCorrectionAndRemedy2031.md:81`. Count 1.
+- `docs/stages/2031_AppealCorrectionAndRemedy2031.md:88`. Count 1.
+- `docs/stages/2031_AppealCorrectionAndRemedy2031.md:93`. Count 1.
+- `docs/stages/2031_AppealCorrectionAndRemedy2031.md:109`. Count 1.
+- `docs/stages/2031_AppealCorrectionAndRemedy2031.md:114`. Count 1.
+- `docs/stages/2032_CountervailingPowerCapstone2032.md:1`. Count 1.
+- `docs/stages/2032_CountervailingPowerCapstone2032.md:14`. Count 1.
+- `docs/stages/2032_CountervailingPowerCapstone2032.md:15`. Count 1.
+- `docs/stages/2032_CountervailingPowerCapstone2032.md:19`. Count 1.
+- `docs/stages/2032_CountervailingPowerCapstone2032.md:68`. Count 1.
+- `docs/stages/2032_CountervailingPowerCapstone2032.md:77`. Count 1.
+- `docs/stages/2032_CountervailingPowerCapstone2032.md:81`. Count 1.
+- `docs/stages/2032_CountervailingPowerCapstone2032.md:88`. Count 1.
+- `docs/stages/2032_CountervailingPowerCapstone2032.md:93`. Count 1.
+- `docs/stages/2032_CountervailingPowerCapstone2032.md:129`. Count 1.
+- `docs/stages/2032_CountervailingPowerCapstone2032.md:133`. Count 1.
+- `docs/stages/2032_CountervailingPowerCapstone2032.md:137`. Count 1.
+- `docs/stages/2032_CountervailingPowerCapstone2032.md:141`. Count 1.
+- `docs/stages/2032_CountervailingPowerCapstone2032.md:145`. Count 1.
+- `docs/stages/2033_PowerMeasurementOntology2033.md:1`. Count 1.
+- `docs/stages/2033_PowerMeasurementOntology2033.md:37`. Count 1.
+- `docs/stages/2033_PowerMeasurementOntology2033.md:41`. Count 1.
+- `docs/stages/2033_PowerMeasurementOntology2033.md:63`. Count 1.
+- `docs/stages/2033_PowerMeasurementOntology2033.md:77`. Count 1.
+- `docs/stages/2033_PowerMeasurementOntology2033.md:78`. Count 1.
+- `docs/stages/2033_PowerMeasurementOntology2033.md:86`. Count 1.
+- `docs/stages/2033_PowerMeasurementOntology2033.md:95`. Count 1.
+- `docs/stages/2034_PowerEvidenceAndDataProvenance2034.md:1`. Count 1.
+- `docs/stages/2034_PowerEvidenceAndDataProvenance2034.md:37`. Count 1.
+- `docs/stages/2034_PowerEvidenceAndDataProvenance2034.md:41`. Count 1.
+- `docs/stages/2034_PowerEvidenceAndDataProvenance2034.md:63`. Count 1.
+- `docs/stages/2034_PowerEvidenceAndDataProvenance2034.md:77`. Count 1.
+- `docs/stages/2034_PowerEvidenceAndDataProvenance2034.md:78`. Count 1.
+- `docs/stages/2034_PowerEvidenceAndDataProvenance2034.md:86`. Count 1.
+- `docs/stages/2034_PowerEvidenceAndDataProvenance2034.md:95`. Count 1.
+- `docs/stages/2035_PowerCausalIdentification2035.md:1`. Count 1.
+- `docs/stages/2035_PowerCausalIdentification2035.md:37`. Count 1.
+- `docs/stages/2035_PowerCausalIdentification2035.md:41`. Count 1.
+- `docs/stages/2035_PowerCausalIdentification2035.md:63`. Count 1.
+- `docs/stages/2035_PowerCausalIdentification2035.md:77`. Count 1.
+- `docs/stages/2035_PowerCausalIdentification2035.md:78`. Count 1.
+- `docs/stages/2035_PowerCausalIdentification2035.md:86`. Count 1.
+- `docs/stages/2035_PowerCausalIdentification2035.md:95`. Count 1.
+- `docs/stages/2036_FinancialGatePowerCaseStudy2036.md:1`. Count 1.
+- `docs/stages/2036_FinancialGatePowerCaseStudy2036.md:37`. Count 1.
+- `docs/stages/2036_FinancialGatePowerCaseStudy2036.md:41`. Count 1.
+- `docs/stages/2036_FinancialGatePowerCaseStudy2036.md:63`. Count 1.
+- `docs/stages/2036_FinancialGatePowerCaseStudy2036.md:77`. Count 1.
+- `docs/stages/2036_FinancialGatePowerCaseStudy2036.md:78`. Count 1.
+- `docs/stages/2036_FinancialGatePowerCaseStudy2036.md:86`. Count 1.
+- `docs/stages/2036_FinancialGatePowerCaseStudy2036.md:95`. Count 1.
+- `docs/stages/2037_AIPlatformAndVerificationPowerCaseStudy2037.md:1`. Count 1.
+- `docs/stages/2037_AIPlatformAndVerificationPowerCaseStudy2037.md:37`. Count 1.
+- `docs/stages/2037_AIPlatformAndVerificationPowerCaseStudy2037.md:41`. Count 1.
+- `docs/stages/2037_AIPlatformAndVerificationPowerCaseStudy2037.md:63`. Count 1.
+- `docs/stages/2037_AIPlatformAndVerificationPowerCaseStudy2037.md:77`. Count 1.
+- `docs/stages/2037_AIPlatformAndVerificationPowerCaseStudy2037.md:78`. Count 1.
+- `docs/stages/2037_AIPlatformAndVerificationPowerCaseStudy2037.md:86`. Count 1.
+- `docs/stages/2037_AIPlatformAndVerificationPowerCaseStudy2037.md:95`. Count 1.
+- `docs/stages/2038_ProductiveInfrastructurePowerCaseStudy2038.md:1`. Count 1.
+- `docs/stages/2038_ProductiveInfrastructurePowerCaseStudy2038.md:37`. Count 1.
+- `docs/stages/2038_ProductiveInfrastructurePowerCaseStudy2038.md:41`. Count 1.
+- `docs/stages/2038_ProductiveInfrastructurePowerCaseStudy2038.md:63`. Count 1.
+- `docs/stages/2038_ProductiveInfrastructurePowerCaseStudy2038.md:77`. Count 1.
+- `docs/stages/2038_ProductiveInfrastructurePowerCaseStudy2038.md:78`. Count 1.
+- `docs/stages/2038_ProductiveInfrastructurePowerCaseStudy2038.md:86`. Count 1.
+- `docs/stages/2038_ProductiveInfrastructurePowerCaseStudy2038.md:95`. Count 1.
+- `docs/stages/2039_IntergenerationalPowerOutcomes2039.md:1`. Count 1.
+- `docs/stages/2039_IntergenerationalPowerOutcomes2039.md:37`. Count 1.
+- `docs/stages/2039_IntergenerationalPowerOutcomes2039.md:41`. Count 1.
+- `docs/stages/2039_IntergenerationalPowerOutcomes2039.md:63`. Count 1.
+- `docs/stages/2039_IntergenerationalPowerOutcomes2039.md:77`. Count 1.
+- `docs/stages/2039_IntergenerationalPowerOutcomes2039.md:78`. Count 1.
+- `docs/stages/2039_IntergenerationalPowerOutcomes2039.md:86`. Count 1.
+- `docs/stages/2039_IntergenerationalPowerOutcomes2039.md:95`. Count 1.
+- `docs/stages/2040_RecursivePowerPoliticalEconomyCapstone2040.md:1`. Count 1.
+- `docs/stages/2040_RecursivePowerPoliticalEconomyCapstone2040.md:37`. Count 1.
+- `docs/stages/2040_RecursivePowerPoliticalEconomyCapstone2040.md:41`. Count 1.
+- `docs/stages/2040_RecursivePowerPoliticalEconomyCapstone2040.md:63`. Count 1.
+- `docs/stages/2040_RecursivePowerPoliticalEconomyCapstone2040.md:77`. Count 1.
+- `docs/stages/2040_RecursivePowerPoliticalEconomyCapstone2040.md:78`. Count 1.
+- `docs/stages/2040_RecursivePowerPoliticalEconomyCapstone2040.md:86`. Count 1.
+- `docs/stages/2040_RecursivePowerPoliticalEconomyCapstone2040.md:95`. Count 1.
+- `docs/stages/250_OwnershipDistribution.md:1`. Count 1.
+- `docs/stages/250_OwnershipDistribution.md:10`. Count 1.
+- `docs/stages/250_OwnershipDistribution.md:11`. Count 1.
+- `docs/stages/250_OwnershipDistribution.md:12`. Count 1.
+- `docs/stages/250_OwnershipDistribution.md:14`. Count 1.
+- `docs/stages/250_OwnershipDistribution.md:16`. Count 1.
+- `docs/stages/251_AutomationOwnership.md:1`. Count 1.
+- `docs/stages/251_AutomationOwnership.md:9`. Count 1.
+- `docs/stages/251_AutomationOwnership.md:10`. Count 1.
+- `docs/stages/251_AutomationOwnership.md:11`. Count 1.
+- `docs/stages/251_AutomationOwnership.md:12`. Count 1.
+- `docs/stages/251_AutomationOwnership.md:13`. Count 1.
+- `docs/stages/251_AutomationOwnership.md:14`. Count 1.
+- `docs/stages/252_CobbDouglasDemand.md:1`. Count 1.
+- `docs/stages/252_CobbDouglasDemand.md:10`. Count 1.
+- `docs/stages/252_CobbDouglasDemand.md:11`. Count 1.
+- `docs/stages/252_CobbDouglasDemand.md:12`. Count 1.
+- `docs/stages/252_CobbDouglasDemand.md:13`. Count 1.
+- `docs/stages/253_EquilibriumIssuance.md:1`. Count 1.
+- `docs/stages/253_EquilibriumIssuance.md:11`. Count 1.
+- `docs/stages/253_EquilibriumIssuance.md:12`. Count 1.
+- `docs/stages/253_EquilibriumIssuance.md:13`. Count 1.
+- `docs/stages/253_EquilibriumIssuance.md:15`. Count 1.
+- `docs/stages/253_EquilibriumIssuance.md:17`. Count 1.
+- `docs/stages/253_EquilibriumIssuance.md:18`. Count 1.
+- `docs/stages/254_ConvexValuedProduction.md:1`. Count 1.
+- `docs/stages/254_ConvexValuedProduction.md:8`. Count 1.
+- `docs/stages/254_ConvexValuedProduction.md:12`. Count 1.
+- `docs/stages/254_ConvexValuedProduction.md:13`. Count 1.
+- `docs/stages/254_ConvexValuedProduction.md:15`. Count 1.
+- `docs/stages/255_TatonnementStability.md:1`. Count 1.
+- `docs/stages/255_TatonnementStability.md:10`. Count 1.
+- `docs/stages/255_TatonnementStability.md:12`. Count 1.
+- `docs/stages/255_TatonnementStability.md:14`. Count 1.
+- `docs/stages/255_TatonnementStability.md:15`. Count 1.
+- `docs/stages/256_DebreuDecomposition.md:1`. Count 1.
+- `docs/stages/256_DebreuDecomposition.md:10`. Count 1.
+- `docs/stages/256_DebreuDecomposition.md:11`. Count 1.
+- `docs/stages/256_DebreuDecomposition.md:12`. Count 1.
+- `docs/stages/256_DebreuDecomposition.md:13`. Count 1.
+- `docs/stages/256_DebreuDecomposition.md:15`. Count 1.
+- `docs/stages/257_MaximumTheorem.md:1`. Count 1.
+- `docs/stages/257_MaximumTheorem.md:10`. Count 1.
+- `docs/stages/257_MaximumTheorem.md:12`. Count 1.
+- `docs/stages/257_MaximumTheorem.md:14`. Count 1.
+- `docs/stages/257_MaximumTheorem.md:16`. Count 1.
+- `docs/stages/257_MaximumTheorem.md:19`. Count 1.
+- `docs/stages/258_BellmanContraction.md:1`. Count 1.
+- `docs/stages/258_BellmanContraction.md:10`. Count 1.
+- `docs/stages/258_BellmanContraction.md:12`. Count 1.
+- `docs/stages/258_BellmanContraction.md:14`. Count 1.
+- `docs/stages/258_BellmanContraction.md:16`. Count 1.
+- `docs/stages/258_BellmanContraction.md:18`. Count 1.
+- `docs/stages/259_AsymptoticStability.md:1`. Count 1.
+- `docs/stages/259_AsymptoticStability.md:11`. Count 1.
+- `docs/stages/259_AsymptoticStability.md:12`. Count 1.
+- `docs/stages/259_AsymptoticStability.md:13`. Count 1.
+- `docs/stages/259_AsymptoticStability.md:17`. Count 1.
+- `docs/stages/260_ArrowDebreuCapstone.md:1`. Count 1.
+- `docs/stages/260_ArrowDebreuCapstone.md:8`. Count 1.
+- `docs/stages/260_ArrowDebreuCapstone.md:13`. Count 1.
+- `docs/stages/260_ArrowDebreuCapstone.md:14`. Count 1.
+- `docs/stages/260_ArrowDebreuCapstone.md:15`. Count 1.
+- `docs/stages/260_ArrowDebreuCapstone.md:17`. Count 1.
+- `docs/stages/260_ArrowDebreuCapstone.md:18`. Count 1.
+- `docs/stages/260_ArrowDebreuCapstone.md:20`. Count 1.
+- `docs/stages/261_ArrowDebreuGeneral.md:1`. Count 1.
+- `docs/stages/261_ArrowDebreuGeneral.md:9`. Count 1.
+- `docs/stages/261_ArrowDebreuGeneral.md:14`. Count 1.
+- `docs/stages/261_ArrowDebreuGeneral.md:16`. Count 1.
+- `docs/stages/261_ArrowDebreuGeneral.md:17`. Count 1.
+- `docs/stages/261_ArrowDebreuGeneral.md:18`. Count 1.
+- `docs/stages/261_ArrowDebreuGeneral.md:21`. Count 1.
+- `docs/stages/261_ArrowDebreuGeneral.md:23`. Count 1.
+- `docs/stages/261_ArrowDebreuGeneral.md:28`. Count 1.
+- `docs/stages/261_ArrowDebreuGeneral.md:30`. Count 1.
+- `docs/stages/261_ArrowDebreuGeneral.md:31`. Count 1.
+- `docs/stages/261_ArrowDebreuGeneral.md:33`. Count 1.
+- `docs/stages/262_MantelRationalizable.md:1`. Count 1.
+- `docs/stages/262_MantelRationalizable.md:13`. Count 1.
+- `docs/stages/262_MantelRationalizable.md:15`. Count 1.
+- `docs/stages/262_MantelRationalizable.md:17`. Count 1.
+- `docs/stages/262_MantelRationalizable.md:18`. Count 1.
+- `docs/stages/263_InfiniteHorizonIssuance.md:1`. Count 1.
+- `docs/stages/263_InfiniteHorizonIssuance.md:12`. Count 1.
+- `docs/stages/263_InfiniteHorizonIssuance.md:13`. Count 1.
+- `docs/stages/263_InfiniteHorizonIssuance.md:14`. Count 1.
+- `docs/stages/263_InfiniteHorizonIssuance.md:16`. Count 1.
+- `docs/stages/263_InfiniteHorizonIssuance.md:17`. Count 1.
+- `docs/stages/263_InfiniteHorizonIssuance.md:18`. Count 1.
+- `docs/stages/264_SaverOptimality.md:1`. Count 1.
+- `docs/stages/264_SaverOptimality.md:16`. Count 1.
+- `docs/stages/264_SaverOptimality.md:18`. Count 1.
+- `docs/stages/264_SaverOptimality.md:20`. Count 1.
+- `docs/stages/264_SaverOptimality.md:21`. Count 1.
+- `docs/stages/264_SaverOptimality.md:22`. Count 1.
+- `docs/stages/265_EquilibriumCore.md:1`. Count 1.
+- `docs/stages/265_EquilibriumCore.md:11`. Count 1.
+- `docs/stages/265_EquilibriumCore.md:12`. Count 1.
+- `docs/stages/265_EquilibriumCore.md:13`. Count 1.
+- `docs/stages/265_EquilibriumCore.md:15`. Count 1.
+- `docs/stages/266_EquityImplementsAD.md:1`. Count 1.
+- `docs/stages/266_EquityImplementsAD.md:13`. Count 1.
+- `docs/stages/266_EquityImplementsAD.md:14`. Count 1.
+- `docs/stages/266_EquityImplementsAD.md:16`. Count 1.
+- `docs/stages/266_EquityImplementsAD.md:17`. Count 1.
+- `docs/stages/267_FixedClaimCost.md:1`. Count 1.
+- `docs/stages/267_FixedClaimCost.md:7`. Count 1.
+- `docs/stages/267_FixedClaimCost.md:10`. Count 1.
+- `docs/stages/267_FixedClaimCost.md:12`. Count 1.
+- `docs/stages/267_FixedClaimCost.md:14`. Count 1.
+- `docs/stages/268_HomotheticOwnership.md:1`. Count 1.
+- `docs/stages/268_HomotheticOwnership.md:13`. Count 1.
+- `docs/stages/268_HomotheticOwnership.md:15`. Count 1.
+- `docs/stages/268_HomotheticOwnership.md:18`. Count 1.
+- `docs/stages/269_OwnershipEfficiency.md:1`. Count 1.
+- `docs/stages/269_OwnershipEfficiency.md:7`. Count 1.
+- `docs/stages/269_OwnershipEfficiency.md:11`. Count 1.
+- `docs/stages/269_OwnershipEfficiency.md:13`. Count 1.
+- `docs/stages/270_HomotheticFixedClaim.md:1`. Count 1.
+- `docs/stages/270_HomotheticFixedClaim.md:10`. Count 1.
+- `docs/stages/270_HomotheticFixedClaim.md:12`. Count 1.
+- `docs/stages/270_HomotheticFixedClaim.md:14`. Count 1.
+- `docs/stages/271_EquityPremium.md:1`. Count 1.
+- `docs/stages/271_EquityPremium.md:7`. Count 1.
+- `docs/stages/271_EquityPremium.md:11`. Count 1.
+- `docs/stages/271_EquityPremium.md:12`. Count 1.
+- `docs/stages/271_EquityPremium.md:13`. Count 1.
+- `docs/stages/271_EquityPremium.md:14`. Count 1.
+- `docs/stages/272_SolvencyByConstruction.md:1`. Count 1.
+- `docs/stages/272_SolvencyByConstruction.md:10`. Count 1.
+- `docs/stages/272_SolvencyByConstruction.md:11`. Count 1.
+- `docs/stages/272_SolvencyByConstruction.md:12`. Count 1.
+- `docs/stages/272_SolvencyByConstruction.md:13`. Count 1.
+- `docs/stages/272_SolvencyByConstruction.md:15`. Count 1.
+- `docs/stages/272_SolvencyByConstruction.md:16`. Count 1.
+- `docs/stages/273_OwnershipUnique.md:1`. Count 1.
+- `docs/stages/273_OwnershipUnique.md:8`. Count 1.
+- `docs/stages/274_PowerUtility.md:1`. Count 1.
+- `docs/stages/274_PowerUtility.md:11`. Count 1.
+- `docs/stages/274_PowerUtility.md:13`. Count 1.
+- `docs/stages/274_PowerUtility.md:15`. Count 1.
+- `docs/stages/275_EfficientIsOwnership.md:1`. Count 1.
+- `docs/stages/275_EfficientIsOwnership.md:12`. Count 1.
+- `docs/stages/276_PriceUniqueness.md:1`. Count 1.
+- `docs/stages/276_PriceUniqueness.md:10`. Count 1.
+- `docs/stages/276_PriceUniqueness.md:12`. Count 1.
+- `docs/stages/277_SaverOptimalityAll.md:1`. Count 1.
+- `docs/stages/277_SaverOptimalityAll.md:7`. Count 1.
+- `docs/stages/277_SaverOptimalityAll.md:10`. Count 1.
+- `docs/stages/277_SaverOptimalityAll.md:12`. Count 1.
+- `docs/stages/278_ExactClearing.md:1`. Count 1.
+- `docs/stages/278_ExactClearing.md:11`. Count 1.
+- `docs/stages/279_GeneralCRRA.md:1`. Count 1.
+- `docs/stages/279_GeneralCRRA.md:10`. Count 1.
+- `docs/stages/279_GeneralCRRA.md:12`. Count 1.
+- `docs/stages/279_GeneralCRRA.md:14`. Count 1.
+- `docs/stages/279_GeneralCRRA.md:15`. Count 1.
+- `docs/stages/279_GeneralCRRA.md:16`. Count 1.
+- `docs/stages/280_EquilibriumIsOwnership.md:1`. Count 1.
+- `docs/stages/280_EquilibriumIsOwnership.md:11`. Count 1.
+- `docs/stages/281_CRRAUnique.md:1`. Count 1.
+- `docs/stages/281_CRRAUnique.md:10`. Count 1.
+- `docs/stages/281_CRRAUnique.md:11`. Count 1.
+- `docs/stages/281_CRRAUnique.md:13`. Count 1.
+- `docs/stages/282_HeterogeneousSharing.md:1`. Count 1.
+- `docs/stages/283_CARASharing.md:1`. Count 1.
+- `docs/stages/284_BeliefSharing.md:1`. Count 1.
+- `docs/stages/285_EquityDebt.md:1`. Count 1.
+- `docs/stages/286_LucasTree.md:1`. Count 1.
+- `docs/stages/287_MantelClassical.md:1`. Count 1.
+- `docs/stages/288_BoundaryInterior.md:1`. Count 1.
+- `docs/stages/289_LucasCRRA.md:1`. Count 1.
+- `docs/stages/290_WilsonConverse.md:1`. Count 1.
+- `docs/stages/291_BoundaryPower.md:1`. Count 1.
+- `docs/stages/292_MantelDiscontinuous.md:1`. Count 1.
+- `docs/stages/325_RescaleNecessary.md:24`. Count 1.
+- `docs/stages/332_MantelExplicitBound.md:27`. Count 1.
+- `docs/stages/337_MantelExactFloor.md:22`. Count 1.
+- `docs/stages/338_SinglePriceExact.md:18`. Count 1.
+- `docs/stages/349_GridCompact.md:22`. Count 1.
+- `docs/stages/354_HeteroCRRADebt.md:1`. Count 1.
+- `docs/stages/362_DiminishingWelfare.md:1`. Count 1.
+- `docs/stages/363_OwnershipDynamics.md:46`. Count 1.
+- `docs/stages/364_FiniteHorizonPath.md:49`. Count 1.
+- `docs/stages/365_EndogenousRest.md:43`. Count 1.
+- `docs/stages/366_IncompleteExistence.md:41`. Count 1.
+- `docs/stages/367_RestConvergence.md:45`. Count 1.
+- `docs/stages/368_ThresholdRest.md:45`. Count 1.
+- `docs/stages/369_OLGMoney.md:39`. Count 1.
+- `docs/stages/370_PathUniqueness.md:39`. Count 1.
+- `docs/stages/371_MultiAssetGEI.md:47`. Count 1.
+- `docs/stages/373_PathUniquenessHetero.md:48`. Count 1.
+- `docs/stages/374_ContinuousRationalisation.md:54`. Count 1.
+- `docs/stages/375_MultiAssetHetero.md:52`. Count 1.
+- `docs/stages/376_WealthSavingContraction.md:53`. Count 1.
+- `docs/stages/377_EndogenousMoney.md:51`. Count 1.
+- `docs/stages/378_PathUniquenessN.md:50`. Count 1.
+- `docs/stages/379_ContinuousUtility.md:53`. Count 1.
+- `docs/stages/380_IncompleteMultiAsset.md:52`. Count 1.
+- `docs/stages/381_MoneyTransition.md:75`. Count 1.
+- `docs/stages/382_IncompleteMarketsExistence.md:54`. Count 1.
+- `docs/stages/383_PathUniquenessGS.md:39`. Count 1.
+- `docs/stages/384_MoneyDynamics.md:74`. Count 1.
+- `docs/stages/385_MoneyCycles.md:47`. Count 1.
+- `docs/stages/386_IncompleteNegishi.md:49`. Count 1.
+- `docs/stages/387_PathUniquenessH2.md:52`. Count 1.
+- `docs/stages/388_TwoDateIncomplete.md:36`. Count 1.
+- `docs/stages/389_PathUniquenessNoIssuance.md:38`. Count 1.
+- `docs/stages/390_ConsumptionFloor.md:40`. Count 1.
+- `docs/stages/391_StrictRationalisation.md:36`. Count 1.
+- `docs/stages/402_CycleResolution.md:13`. Count 2.
+- `docs/stages/452_ConvexContribution.md:26`. Count 1.
+- `docs/stages/455_DynamicContribution.md:27`. Count 1.
+- `docs/stages/457_ValidationSuite.md:33`. Count 2.
+- `docs/stages/488_KellyExistence.md:17`. Count 1.
+- `docs/stages/492_ProtectionFunding.md:33`. Count 1.
+- `docs/stages/494_PoolVote.md:32`. Count 1.
+- `docs/stages/495_EffortContract.md:32`. Count 1.
+- `docs/stages/496_OwnerControl.md:28`. Count 1.
+- `docs/stages/497_VotedCycle.md:33`. Count 1.
+- `docs/stages/514_AnticipatedControl.md:29`. Count 1.
+- `docs/stages/515_CostlyGrowth.md:24`. Count 1.
+- `docs/stages/516_MixedCrra.md:25`. Count 1.
+- `docs/stages/519_FalseLosses.md:31`. Count 1.
+- `docs/stages/521_DesignCycle.md:27`. Count 1.
+- `docs/stages/521_DesignCycle.md:28`. Count 1.
+- `docs/stages/522_UnequalGrowth.md:28`. Count 1.
+- `docs/stages/523_ScaleLaw.md:28`. Count 1.
+- `docs/stages/524_CombinedCycle.md:34`. Count 1.
+- `docs/stages/525_ForeseenRate.md:27`. Count 1.
+- `docs/stages/526_DesignRule.md:23`. Count 1.
+- `docs/stages/527_CostlyScale.md:29`. Count 1.
+- `docs/stages/528_BeliefGrowth.md:29`. Count 1.
+- `docs/stages/529_Restructuring.md:24`. Count 1.
+- `docs/stages/530_Lifecycle.md:27`. Count 1.
+- `docs/stages/531_ShareDynamics.md:23`. Count 1.
+- `docs/stages/532_EvidenceInterface.md:25`. Count 1.
+- `docs/stages/533_ConcavePeak.md:28`. Count 1.
+- `docs/stages/534_ForeseenMedian.md:28`. Count 1.
+- `docs/stages/535_MarketSelection.md:25`. Count 1.
+- `docs/stages/536_LogPortfolio.md:23`. Count 1.
+- `docs/stages/537_ChosenScale.md:25`. Count 1.
+- `docs/stages/538_CycleLifecycle.md:22`. Count 1.
+- `docs/stages/539_QuorumConsistency.md:24`. Count 1.
+- `docs/stages/540_ScaleVote.md:29`. Count 1.
+- `docs/stages/541_StakeSlash.md:27`. Count 1.
+- `docs/stages/544_SpannedPortfolio.md:24`. Count 1.
+- `docs/stages/547_PivotalAttester.md:21`. Count 1.
+- `docs/stages/548_PayoutVote.md:21`. Count 1.
+- `docs/stages/549_ChallengeRound.md:25`. Count 1.
+- `docs/stages/564_SmallIssuance.md:30`. Count 1.
+- `docs/stages/593_ManyExact.md:1`. Count 1.
+- `docs/stages/595_CorrelatedFailure.md:1`. Count 1.
+- `docs/stages/596_WealthSplit.md:1`. Count 1.
+- `docs/stages/597_BeliefComplete.md:1`. Count 1.
+- `docs/stages/598_CorrelatedCRRA.md:1`. Count 1.
+- `docs/stages/598_CorrelatedCRRA.md:40`. Count 1.
+- `docs/stages/599_CRRASplit.md:1`. Count 1.
+- `docs/stages/599_CRRASplit.md:39`. Count 1.
+- `docs/stages/600_StorageCycle.md:1`. Count 1.
+- `docs/stages/601_StorageSetup.md:1`. Count 1.
+- `docs/stages/602_HeteroFailurePricing.md:1`. Count 1.
+- `docs/stages/603_KnifePoint.md:1`. Count 1.
+- `docs/stages/604_KnifeLattice.md:1`. Count 1.
+- `docs/stages/605_RandomShares.md:1`. Count 1.
+- `docs/stages/609_KnifeLevy.md:1`. Count 1.
+- `docs/stages/610_IntermittentContrib.md:1`. Count 1.
+- `docs/stages/611_ShareForgetting.md:1`. Count 1.
+- `docs/stages/612_StationaryShares.md:1`. Count 1.
+- `docs/stages/613_StationaryLaw.md:1`. Count 1.
+- `docs/stages/614_StationaryUnique.md:1`. Count 1.
+- `docs/stages/615_ShareLawConvergence.md:1`. Count 1.
+- `docs/stages/616_IntermittentForgetting.md:1`. Count 1.
+- `docs/stages/617_KnifeWindow.md:1`. Count 1.
+- `docs/stages/617_KnifeWindow.md:21`. Count 1.
+- `docs/stages/618_LetacGeneral.md:1`. Count 1.
+- `docs/stages/618_LetacGeneral.md:3`. Count 1.
+- `docs/stages/618_LetacGeneral.md:19`. Count 2.
+- `docs/stages/619_WindowStationary.md:1`. Count 1.
+- `docs/stages/619_WindowStationary.md:3`. Count 1.
+- `docs/stages/619_WindowStationary.md:24`. Count 1.
+- `docs/stages/620_LetacAe.md:1`. Count 1.
+- `docs/stages/620_LetacAe.md:3`. Count 1.
+- `docs/stages/620_LetacAe.md:19`. Count 1.
+- `docs/stages/621_GapStationary.md:1`. Count 1.
+- `docs/stages/622_EnvStationary.md:1`. Count 1.
+- `docs/stages/623_PathwiseShares.md:1`. Count 1.
+- `docs/stages/624_BirkhoffBounded.md:1`. Count 1.
+- `docs/stages/625_BirkhoffNonErgodic.md:1`. Count 1.
+- `docs/stages/626_IntegrableGap.md:1`. Count 1.
+- `docs/stages/626_IntegrableGap.md:20`. Count 1.
+- `docs/stages/627_KnifeRecurrence.md:1`. Count 1.
+- `docs/stages/628_KnifeBounded.md:1`. Count 1.
+- `docs/stages/629_KnifeGeneral.md:1`. Count 1.
+- `docs/stages/630_KnifeDichotomy.md:1`. Count 1.
+- `docs/stages/631_KnifeSum.md:1`. Count 1.
+- `docs/stages/631_KnifeSum.md:3`. Count 1.
+- `docs/stages/631_KnifeSum.md:12`. Count 1.
+- `docs/stages/632_KnifeCount.md:1`. Count 1.
+- `docs/stages/632_KnifeCount.md:3`. Count 1.
+- `docs/stages/632_KnifeCount.md:11`. Count 1.
+- `docs/stages/633_KnifeChungFuchs.md:1`. Count 1.
+- `docs/stages/633_KnifeChungFuchs.md:3`. Count 1.
+- `docs/stages/634_KnifeBirkhoff.md:1`. Count 1.
+- `docs/stages/634_KnifeBirkhoff.md:3`. Count 1.
+- `docs/stages/634_KnifeBirkhoff.md:10`. Count 1.
+- `docs/stages/635_KnifeErgodic.md:1`. Count 1.
+- `docs/stages/635_KnifeErgodic.md:3`. Count 1.
+- `docs/stages/635_KnifeErgodic.md:7`. Count 1.
+- `docs/stages/636_KnifeAtkinson.md:1`. Count 1.
+- `docs/stages/636_KnifeAtkinson.md:3`. Count 1.
+- `docs/stages/637_ContinuousRevealed.md:1`. Count 1.
+- `docs/stages/637_ContinuousRevealed.md:3`. Count 1.
+- `docs/stages/638_ErgodicShares.md:1`. Count 1.
+- `docs/stages/638_ErgodicShares.md:3`. Count 1.
+- `docs/stages/639_UnboundedGaps.md:1`. Count 1.
+- `docs/stages/639_UnboundedGaps.md:3`. Count 1.
+- `docs/stages/639_UnboundedGaps.md:11`. Count 1.
+- `docs/stages/640_StationaryDependent.md:1`. Count 1.
+- `docs/stages/640_StationaryDependent.md:3`. Count 1.
+- `docs/stages/640_StationaryDependent.md:13`. Count 2.
+- `docs/stages/641_WindowDependent.md:1`. Count 1.
+- `docs/stages/642_RandomGrowthRate.md:1`. Count 1.
+- `docs/stages/642_RandomGrowthRate.md:3`. Count 1.
+- `docs/stages/643_IncompleteStatePrices.md:1`. Count 1.
+- `docs/stages/643_IncompleteStatePrices.md:3`. Count 1.
+- `docs/stages/643_IncompleteStatePrices.md:32`. Count 1.
+- `docs/stages/644_BeliefLink.md:1`. Count 1.
+- `docs/stages/645_BeliefVote.md:1`. Count 1.
+- `docs/stages/646_VoteContinuity.md:1`. Count 1.
+- `docs/stages/646_VoteContinuity.md:7`. Count 2.
+- `docs/stages/648_FlatExists.md:3`. Count 1.
+- `docs/stages/648_FlatExists.md:33`. Count 1.
+- `docs/stages/649_WindDownEmbed.md:27`. Count 1.
+- `docs/stages/650_WindDownFull.md:3`. Count 1.
+- `docs/stages/653_ForeseenUndefeated.md:3`. Count 1.
+- `docs/stages/654_ForeseenSurplus.md:28`. Count 2.
+- `docs/stages/663_FisherPrices.md:3`. Count 1.
+- `docs/stages/664_SavingPositive.md:3`. Count 1.
+- `docs/stages/665_StepUnique.md:3`. Count 1.
+- `docs/stages/666_PortfolioUnique.md:3`. Count 1.
+- `docs/stages/667_TieRule.md:3`. Count 1.
+- `docs/stages/668_InadaFisher.md:25`. Count 2.
+- `docs/stages/669_EISPlan.md:3`. Count 1.
+- `docs/stages/670_LogHorizon.md:3`. Count 1.
+- `docs/stages/680_PooledLoop.md:1`. Count 1.
+- `docs/stages/681_EffortLearning.md:1`. Count 1.
+- `docs/stages/682_EndogenousMenu.md:1`. Count 1.
+- `docs/stages/683_FailureLoop.md:1`. Count 1.
+- `docs/stages/684_ForeseenLoop.md:1`. Count 1.
+- `docs/stages/685_RobustLoop.md:1`. Count 1.
+- `docs/stages/686_ForwardLoop.md:1`. Count 1.
+- `docs/stages/687_SelfSustaining.md:1`. Count 1.
+- `docs/stages/688_IncomeFloor.md:1`. Count 1.
+- `docs/stages/689_Reserves.md:1`. Count 1.
+- `docs/stages/690_OperatingCost.md:1`. Count 1.
+- `docs/stages/691_InstalledVote.md:1`. Count 1.
+- `docs/stages/692_EZLimit.md:1`. Count 1.
+- `docs/stages/693_EZBest.md:1`. Count 1.
+- `docs/stages/694_EZPlan.md:1`. Count 1.
+- `docs/stages/694_EZPlan.md:25`. Count 1.
+- `docs/stages/695_ReactivePlan.md:1`. Count 1.
+- `docs/stages/695_ReactivePlan.md:16`. Count 1.
+- `docs/stages/695_ReactivePlan.md:17`. Count 1.
+- `docs/stages/696_NonLogLoop.md:1`. Count 1.
+- `docs/stages/696_NonLogLoop.md:16`. Count 1.
+- `docs/stages/696_NonLogLoop.md:17`. Count 1.
+- `docs/stages/696_NonLogLoop.md:26`. Count 1.
+- `docs/stages/697_ProfileUnique.md:1`. Count 1.
+- `docs/stages/697_ProfileUnique.md:10`. Count 1.
+- `docs/stages/698_JointFailure.md:1`. Count 1.
+- `docs/stages/698_JointFailure.md:15`. Count 1.
+- `docs/stages/699_LimitedLiability.md:1`. Count 1.
+- `docs/stages/700_OutsideClaims.md:1`. Count 1.
+- `docs/stages/701_ResaleMarket.md:1`. Count 1.
+- `docs/stages/701_ResaleMarket.md:11`. Count 1.
+- `docs/stages/702_CombinedLoop.md:1`. Count 1.
+- `docs/stages/703_MasterLoop.md:1`. Count 1.
+- `docs/stages/704_EffortFixedPoint.md:1`. Count 1.
+- `docs/stages/704_EffortFixedPoint.md:28`. Count 1.
+- `docs/stages/705_NetVote.md:1`. Count 1.
+- `docs/stages/706_NegRhoLoop.md:1`. Count 1.
+- `docs/stages/707_SelectProfile.md:1`. Count 1.
+- `docs/stages/708_LargeHousehold.md:1`. Count 1.
+- `docs/stages/708_LargeHousehold.md:27`. Count 1.
+- `docs/stages/709_CostFloor.md:1`. Count 1.
+- `docs/stages/710_ResaleFriction.md:1`. Count 1.
+- `docs/stages/711_NetMaster.md:1`. Count 1.
+- `docs/stages/712_RetentionVote.md:1`. Count 1.
+- `docs/stages/713_ReserveCover.md:1`. Count 1.
+- `docs/stages/713_ReserveCover.md:30`. Count 1.
+- `docs/stages/714_EffortSelect.md:1`. Count 1.
+- `docs/stages/715_ImpactBound.md:1`. Count 1.
+- `docs/stages/716_Lemons.md:1`. Count 1.
+- `docs/stages/717_ResalePrice.md:1`. Count 1.
+- `docs/stages/718_NegRhoMulti.md:1`. Count 1.
+- `docs/stages/718_NegRhoMulti.md:15`. Count 1.
+- `docs/stages/719_ValueCoeff.md:1`. Count 1.
+- `docs/stages/720_SupplierFee.md:1`. Count 1.
+- `docs/stages/721_GreatestProfile.md:1`. Count 1.
+- `docs/stages/722_KellyClosed.md:1`. Count 1.
+- `docs/stages/723_RetentionIdeal.md:1`. Count 1.
+- `docs/stages/724_EqFloors.md:1`. Count 1.
+- `docs/stages/725_ValueCoeffDated.md:1`. Count 1.
+- `docs/stages/726_FiniteHorizonOpt.md:1`. Count 1.
+- `docs/stages/727_ResaleDemand.md:1`. Count 1.
+- `docs/stages/728_IncomeMultiplier.md:1`. Count 1.
+- `docs/stages/729_EqContinuity.md:1`. Count 1.
+- `docs/stages/730_StochasticOpt.md:1`. Count 1.
+- `docs/stages/731_ResaleUnique.md:1`. Count 1.
+- `docs/stages/732_LogMarkov.md:1`. Count 1.
+- `docs/stages/738_NegishiContinuity.md:1`. Count 1.
+- `docs/stages/739_StochasticInfinite.md:1`. Count 1.
+- `docs/stages/740_LogInfinite.md:1`. Count 1.
+- `docs/stages/741_MarkovLimit.md:1`. Count 1.
+- `docs/stages/746_LogShock.md:1`. Count 1.
+- `docs/stages/747_NegishiFace.md:1`. Count 1.
+- `docs/stages/748_NegishiCommon.md:1`. Count 1.
+- `docs/stages/749_NegishiHetero.md:1`. Count 1.
+- `docs/stages/750_EffortLinear.md:1`. Count 1.
+- `docs/stages/751_ReserveLoop.md:1`. Count 1.
+- `docs/stages/752_SingleIssueUnique.md:1`. Count 1.
+- `docs/stages/752_SingleIssueUnique.md:37`. Count 1.
+- `docs/stages/753_MultiIssueUnique.md:60`. Count 1.
+- `docs/stages/754_ReserveMaster.md:1`. Count 1.
+- `docs/stages/754b_ReserveNetMaster.md:1`. Count 1.
+- `docs/stages/755_MedianStrategyProof.md:1`. Count 1.
+- `docs/stages/760_LemonsLoop.md:1`. Count 1.
+- `docs/stages/761_ProductivityResale.md:1`. Count 1.
+- `docs/stages/762_ShockRange.md:1`. Count 1.
+- `docs/stages/763_ConcaveRevealed.md:1`. Count 1.
+- `docs/stages/764_LemonsActive.md:1`. Count 1.
+- `docs/stages/765_StepMultiple.md:1`. Count 1.
+- `docs/stages/766_LogShockR.md:1`. Count 1.
+- `docs/stages/767_KernelSplit.md:1`. Count 1.
+- `docs/stages/768_CRRAValueIteration.md:1`. Count 1.
+- `docs/stages/769_CRRAVerification.md:1`. Count 1.
+- `docs/stages/770_CRRAContinuous.md:1`. Count 1.
+- `docs/stages/771_UndominatedRates.md:1`. Count 1.
+- `docs/stages/772_PowerMeanHom.md:1`. Count 1.
+- `docs/stages/773_HalfWeightTie.md:1`. Count 1.
+- `docs/stages/775_CrraZeroState.md:1`. Count 1.
+- `docs/stages/776_ClaimantHouseholds.md:1`. Count 1.
+- `docs/stages/777_ScrapIdle.md:1`. Count 1.
+- `docs/stages/778_HouseholdFloor.md:1`. Count 1.
+- `docs/stages/779_DisputeCost.md:1`. Count 1.
+- `docs/stages/780_LogPlusOverlap.md:1`. Count 1.
+- `docs/stages/781_ShareFloor.md:1`. Count 1.
+- `docs/stages/782_DelayedClaims.md:1`. Count 1.
+- `docs/stages/783_ConcaveApprox.md:1`. Count 1.
+- `docs/stages/784_CommonSpan.md:1`. Count 1.
+- `docs/stages/785_StepSlope.md:1`. Count 1.
+- `docs/stages/785_StepSlope.md:38`. Count 1.
+- `docs/stages/786_LogContinuous.md:1`. Count 1.
+- `docs/stages/787_FundedCycle.md:1`. Count 1.
+- `docs/stages/787_FundedCycle.md:61`. Count 1.
+- `docs/stages/788_FundedReturn.md:1`. Count 1.
+- `docs/stages/790_DisputedFund.md:1`. Count 1.
+- `docs/stages/790_DisputedFund.md:37`. Count 1.
+- `docs/stages/791_FormedCycle.md:1`. Count 1.
+- `docs/stages/791_FormedCycle.md:33`. Count 1.
+- `docs/stages/791_FormedCycle.md:38`. Count 1.
+- `docs/stages/792_DividendFloor.md:1`. Count 1.
+- `docs/stages/792_DividendFloor.md:38`. Count 1.
+- `docs/stages/793_FormedDispute.md:1`. Count 1.
+- `docs/stages/793_FormedDispute.md:36`. Count 1.
+- `docs/stages/794_AnticipatedCycle.md:1`. Count 1.
+- `docs/stages/794_AnticipatedCycle.md:44`. Count 1.
+- `docs/stages/795_ForwardFormation.md:1`. Count 1.
+- `docs/stages/795_ForwardFormation.md:69`. Count 1.
+- `docs/stages/796_RecurrentFloor.md:1`. Count 1.
+- `docs/stages/796_RecurrentFloor.md:59`. Count 1.
+- `docs/stages/797_SeededClaim.md:1`. Count 1.
+- `docs/stages/797_SeededClaim.md:44`. Count 1.
+- `docs/stages/798_ExpectedFloor.md:1`. Count 1.
+- `docs/stages/798_ExpectedFloor.md:42`. Count 1.
+- `docs/stages/799_LaterClaims.md:1`. Count 1.
+- `docs/stages/800_ReducedContinuity.md:1`. Count 1.
+- `docs/stages/800_ReducedContinuity.md:63`. Count 1.
+- `docs/stages/801_SustainablePayout.md:1`. Count 1.
+- `docs/stages/802_FairShares.md:1`. Count 1.
+- `docs/stages/802_FairShares.md:37`. Count 1.
+- `docs/stages/803_TrancheContract.md:1`. Count 1.
+- `docs/stages/803_TrancheContract.md:36`. Count 1.
+- `docs/stages/804_DerivedReliability.md:1`. Count 1.
+- `docs/stages/804_DerivedReliability.md:42`. Count 1.
+- `docs/stages/805_ClaimsIncentive.md:1`. Count 1.
+- `docs/stages/805_ClaimsIncentive.md:39`. Count 1.
+- `docs/stages/806_ConstitutionEquilibrium.md:1`. Count 1.
+- `docs/stages/806_ConstitutionEquilibrium.md:63`. Count 1.
+- `docs/stages/807_ShockIncidence.md:1`. Count 1.
+- `docs/stages/807_ShockIncidence.md:46`. Count 1.
+- `docs/stages/808_RiskTransfer.md:1`. Count 1.
+- `docs/stages/808_RiskTransfer.md:34`. Count 1.
+- `docs/stages/809_DebtCascade.md:1`. Count 1.
+- `docs/stages/809_DebtCascade.md:34`. Count 1.
+- `docs/stages/810_CurrencyMismatch.md:1`. Count 1.
+- `docs/stages/810_CurrencyMismatch.md:33`. Count 1.
+- `docs/stages/811_ObsolescenceGap.md:1`. Count 1.
+- `docs/stages/811_ObsolescenceGap.md:34`. Count 1.
+- `docs/stages/812_ObsolescenceReserve.md:1`. Count 1.
+- `docs/stages/812_ObsolescenceReserve.md:37`. Count 1.
+- `docs/stages/813_NetFX.md:1`. Count 1.
+- `docs/stages/813_NetFX.md:45`. Count 1.
+- `docs/stages/814_ImportedCapital.md:1`. Count 1.
+- `docs/stages/814_ImportedCapital.md:43`. Count 2.
+- `docs/stages/815_EnergyAllocation.md:1`. Count 1.
+- `docs/stages/815_EnergyAllocation.md:40`. Count 2.
+- `docs/stages/816_AllocationVote.md:1`. Count 1.
+- `docs/stages/816_AllocationVote.md:37`. Count 2.
+- `docs/stages/817_EnergyFundEquilibrium.md:1`. Count 1.
+- `docs/stages/817_EnergyFundEquilibrium.md:41`. Count 1.
+- `docs/stages/818_LossReserve.md:1`. Count 1.
+- `docs/stages/818_LossReserve.md:3`. Count 1.
+- `docs/stages/818_LossReserve.md:5`. Count 1.
+- `docs/stages/819_ChosenContributions.md:1`. Count 1.
+- `docs/stages/819_ChosenContributions.md:3`. Count 1.
+- `docs/stages/819_ChosenContributions.md:5`. Count 1.
+- `docs/stages/820_TrancheFromProduction.md:1`. Count 1.
+- `docs/stages/820_TrancheFromProduction.md:3`. Count 1.
+- `docs/stages/820_TrancheFromProduction.md:5`. Count 1.
+- `docs/stages/821_EvidenceMechanism.md:1`. Count 1.
+- `docs/stages/821_EvidenceMechanism.md:3`. Count 1.
+- `docs/stages/821_EvidenceMechanism.md:5`. Count 1.
+- `docs/stages/822_WelfareObjective.md:1`. Count 1.
+- `docs/stages/822_WelfareObjective.md:3`. Count 1.
+- `docs/stages/822_WelfareObjective.md:5`. Count 1.
+- `docs/stages/823_ProductiveConstitution.md:1`. Count 1.
+- `docs/stages/823_ProductiveConstitution.md:3`. Count 1.
+- `docs/stages/823_ProductiveConstitution.md:5`. Count 1.
+- `docs/stages/824_GeneralEvidence.md:1`. Count 1.
+- `docs/stages/824_GeneralEvidence.md:3`. Count 1.
+- `docs/stages/824_GeneralEvidence.md:5`. Count 1.
+- `docs/stages/825_UnanimousTranche.md:1`. Count 1.
+- `docs/stages/825_UnanimousTranche.md:3`. Count 1.
+- `docs/stages/825_UnanimousTranche.md:5`. Count 1.
+- `docs/stages/826_RepeatedShocks.md:1`. Count 1.
+- `docs/stages/826_RepeatedShocks.md:3`. Count 1.
+- `docs/stages/826_RepeatedShocks.md:5`. Count 1.
+- `docs/stages/827_IncomeFixedPoint.md:1`. Count 1.
+- `docs/stages/827_IncomeFixedPoint.md:3`. Count 1.
+- `docs/stages/827_IncomeFixedPoint.md:5`. Count 1.
+- `docs/stages/828_EnergyFundFeasible.md:1`. Count 1.
+- `docs/stages/828_EnergyFundFeasible.md:3`. Count 1.
+- `docs/stages/828_EnergyFundFeasible.md:5`. Count 1.
+- `docs/stages/829_ReserveChoice.md:1`. Count 1.
+- `docs/stages/829_ReserveChoice.md:3`. Count 1.
+- `docs/stages/829_ReserveChoice.md:5`. Count 1.
+- `docs/stages/830_JointConstitution.md:1`. Count 1.
+- `docs/stages/830_JointConstitution.md:3`. Count 1.
+- `docs/stages/830_JointConstitution.md:5`. Count 1.
+- `docs/stages/831_EnergyConstitution.md:1`. Count 1.
+- `docs/stages/831_EnergyConstitution.md:3`. Count 1.
+- `docs/stages/831_EnergyConstitution.md:5`. Count 1.
+- `docs/stages/832_UnifiedConstitution.md:1`. Count 1.
+- `docs/stages/832_UnifiedConstitution.md:3`. Count 1.
+- `docs/stages/832_UnifiedConstitution.md:5`. Count 1.
+- `docs/stages/833_ConstitutionUnique.md:1`. Count 1.
+- `docs/stages/833_ConstitutionUnique.md:3`. Count 1.
+- `docs/stages/833_ConstitutionUnique.md:5`. Count 1.
+- `docs/stages/834_MultiFund.md:1`. Count 1.
+- `docs/stages/834_MultiFund.md:3`. Count 1.
+- `docs/stages/834_MultiFund.md:5`. Count 1.
+- `docs/stages/835_ConstitutionTransition.md:1`. Count 1.
+- `docs/stages/835_ConstitutionTransition.md:3`. Count 1.
+- `docs/stages/835_ConstitutionTransition.md:5`. Count 1.
+- `docs/stages/836_StepMultiState.md:1`. Count 1.
+- `docs/stages/836_StepMultiState.md:3`. Count 1.
+- `docs/stages/836_StepMultiState.md:5`. Count 1.
+- `docs/stages/837_ForwardUnique.md:1`. Count 1.
+- `docs/stages/837_ForwardUnique.md:3`. Count 1.
+- `docs/stages/837_ForwardUnique.md:5`. Count 1.
+- `docs/stages/838_RegimeChange.md:1`. Count 1.
+- `docs/stages/838_RegimeChange.md:3`. Count 1.
+- `docs/stages/838_RegimeChange.md:5`. Count 1.
+- `docs/stages/839_DynamicEconomy.md:1`. Count 1.
+- `docs/stages/839_DynamicEconomy.md:3`. Count 1.
+- `docs/stages/839_DynamicEconomy.md:5`. Count 1.
+- `docs/stages/840_SequentialEconomy.md:1`. Count 1.
+- `docs/stages/840_SequentialEconomy.md:3`. Count 1.
+- `docs/stages/840_SequentialEconomy.md:5`. Count 1.
+- `docs/stages/841_ProductiveOwnershipGE.md:1`. Count 1.
+- `docs/stages/841_ProductiveOwnershipGE.md:3`. Count 1.
+- `docs/stages/841_ProductiveOwnershipGE.md:5`. Count 1.
+- `docs/stages/842_GrossSubstitutes.md:1`. Count 1.
+- `docs/stages/842_GrossSubstitutes.md:3`. Count 1.
+- `docs/stages/842_GrossSubstitutes.md:5`. Count 1.
+- `docs/stages/843_InfiniteSequential.md:1`. Count 1.
+- `docs/stages/843_InfiniteSequential.md:3`. Count 1.
+- `docs/stages/843_InfiniteSequential.md:5`. Count 1.
+- `docs/stages/844_MoneyFX.md:1`. Count 1.
+- `docs/stages/844_MoneyFX.md:5`. Count 1.
+- `docs/stages/845_MultiFundUnique.md:1`. Count 1.
+- `docs/stages/845_MultiFundUnique.md:3`. Count 1.
+- `docs/stages/845_MultiFundUnique.md:5`. Count 1.
+- `docs/stages/846_IntegratedOwnershipEconomy.md:1`. Count 1.
+- `docs/stages/846_IntegratedOwnershipEconomy.md:3`. Count 1.
+- `docs/stages/846_IntegratedOwnershipEconomy.md:5`. Count 1.
+- `docs/stages/847_DynamicIntegratedEconomy.md:1`. Count 1.
+- `docs/stages/847_DynamicIntegratedEconomy.md:3`. Count 1.
+- `docs/stages/847_DynamicIntegratedEconomy.md:5`. Count 1.
+- `docs/stages/847_DynamicIntegratedEconomy.md:26`. Count 1.
+- `docs/stages/848_IntegratedMonetaryFX.md:1`. Count 1.
+- `docs/stages/848_IntegratedMonetaryFX.md:5`. Count 1.
+- `docs/stages/849_ConcaveSMDImpossibility.md:1`. Count 1.
+- `docs/stages/849_ConcaveSMDImpossibility.md:3`. Count 1.
+- `docs/stages/849_ConcaveSMDImpossibility.md:5`. Count 1.
+- `docs/stages/849_ConcaveSMDImpossibility.md:42`. Count 2.
+- `docs/stages/850_LogShockUnboundedR.md:1`. Count 1.
+- `docs/stages/850_LogShockUnboundedR.md:3`. Count 1.
+- `docs/stages/850_LogShockUnboundedR.md:5`. Count 1.
+- `docs/stages/851_UniquenessBoundaries.md:1`. Count 1.
+- `docs/stages/851_UniquenessBoundaries.md:3`. Count 1.
+- `docs/stages/851_UniquenessBoundaries.md:5`. Count 1.
+- `docs/stages/852_OwnershipLiquidityEfficiency.md:1`. Count 1.
+- `docs/stages/852_OwnershipLiquidityEfficiency.md:5`. Count 1.
+- `docs/stages/852_OwnershipLiquidityEfficiency.md:13`. Count 1.
+- `docs/stages/852_OwnershipLiquidityEfficiency.md:35`. Count 1.
+- `docs/stages/852_OwnershipLiquidityEfficiency.md:44`. Count 1.
+- `docs/stages/852_OwnershipLiquidityEfficiency.md:46`. Count 1.
+- `docs/stages/853_RiskSharingContracts.md:1`. Count 1.
+- `docs/stages/853_RiskSharingContracts.md:3`. Count 1.
+- `docs/stages/853_RiskSharingContracts.md:5`. Count 1.
+- `docs/stages/854_EndogenousEntryScale.md:1`. Count 1.
+- `docs/stages/854_EndogenousEntryScale.md:3`. Count 1.
+- `docs/stages/854_EndogenousEntryScale.md:5`. Count 1.
+- `docs/stages/855_AdversarialEvidenceGE.md:1`. Count 1.
+- `docs/stages/855_AdversarialEvidenceGE.md:3`. Count 1.
+- `docs/stages/855_AdversarialEvidenceGE.md:5`. Count 1.
+- `docs/stages/856_PriceOfTimeAndRiba.md:1`. Count 1.
+- `docs/stages/856_PriceOfTimeAndRiba.md:5`. Count 1.
+- `docs/stages/856_PriceOfTimeAndRiba.md:9`. Count 2.
+- `docs/stages/856_PriceOfTimeAndRiba.md:15`. Count 1.
+- `docs/stages/856_PriceOfTimeAndRiba.md:21`. Count 1.
+- `docs/stages/856_PriceOfTimeAndRiba.md:23`. Count 1.
+- `docs/stages/856_PriceOfTimeAndRiba.md:27`. Count 1.
+- `docs/stages/856_PriceOfTimeAndRiba.md:33`. Count 2.
+- `docs/stages/857_DrezeScaleInvariance.md:1`. Count 1.
+- `docs/stages/857_DrezeScaleInvariance.md:5`. Count 1.
+- `docs/stages/857_DrezeScaleInvariance.md:9`. Count 1.
+- `docs/stages/857_DrezeScaleInvariance.md:24`. Count 1.
+- `docs/stages/858_RadiiPolynomialCertifiedGE.md:1`. Count 1.
+- `docs/stages/858_RadiiPolynomialCertifiedGE.md:8`. Count 1.
+- `docs/stages/859_MonotoneBoxConvergence.md:1`. Count 1.
+- `docs/stages/859_MonotoneBoxConvergence.md:5`. Count 1.
+- `docs/stages/860_SupermodularFundCompetition.md:1`. Count 1.
+- `docs/stages/860_SupermodularFundCompetition.md:5`. Count 1.
+- `docs/stages/861_AverageRewardReserveControl.md:1`. Count 1.
+- `docs/stages/861_AverageRewardReserveControl.md:5`. Count 1.
+- `docs/stages/862_ConvexOrderRiskSharing.md:1`. Count 1.
+- `docs/stages/862_ConvexOrderRiskSharing.md:5`. Count 1.
+- `docs/stages/863_OwnershipFundCore.md:1`. Count 1.
+- `docs/stages/863_OwnershipFundCore.md:5`. Count 1.
+- `docs/stages/864_StrategyProofAllocationVCG.md:1`. Count 1.
+- `docs/stages/864_StrategyProofAllocationVCG.md:5`. Count 1.
+- `docs/stages/865_AlphaFairOwnershipDistribution.md:1`. Count 1.
+- `docs/stages/865_AlphaFairOwnershipDistribution.md:5`. Count 1.
+- `docs/stages/866_OwnershipAMMAndConsensus.md:1`. Count 1.
+- `docs/stages/866_OwnershipAMMAndConsensus.md:5`. Count 1.
+- `docs/stages/867_SeveralFundSharpness.md:1`. Count 1.
+- `docs/stages/867_SeveralFundSharpness.md:5`. Count 1.
+- `docs/stages/867_SeveralFundSharpness.md:15`. Count 1.
+- `docs/stages/868_LogPlusOverlapBoundary.md:1`. Count 1.
+- `docs/stages/868_LogPlusOverlapBoundary.md:5`. Count 1.
+- `docs/stages/869_PerfectForesightOwnershipPath.md:1`. Count 1.
+- `docs/stages/869_PerfectForesightOwnershipPath.md:8`. Count 1.
+- `docs/stages/870_CESGrossSubstitutesBoundary.md:1`. Count 1.
+- `docs/stages/870_CESGrossSubstitutesBoundary.md:5`. Count 1.
+- `docs/stages/872_ProducedCapitalPath.md:1`. Count 1.
+- `docs/stages/872_ProducedCapitalPath.md:5`. Count 1.
+- `docs/stages/873_FundedProducedPath.md:1`. Count 1.
+- `docs/stages/873_FundedProducedPath.md:5`. Count 1.
+- `docs/stages/874_ClosedProducedPath.md:1`. Count 1.
+- `docs/stages/875_HawkinsSimon.md:1`. Count 1.
+- `docs/stages/876_SelfReproduction.md:1`. Count 1.
+- `docs/stages/877_ReproducibleFundedEconomy.md:1`. Count 1.
+- `docs/stages/878_StationaryOwnershipEquilibrium.md:1`. Count 1.
+- `docs/stages/879_BalancedGrowth.md:1`. Count 1.
+- `docs/stages/880_GrowingFundedEquilibrium.md:1`. Count 1.
+- `docs/stages/881_ReciprocalOwnership.md:1`. Count 1.
+- `docs/stages/882_VotedOwnership.md:1`. Count 1.
+- `docs/stages/883_ForwardVoting.md:1`. Count 1.
+- `docs/stages/884_VotedPricedIssuance.md:1`. Count 1.
+- `docs/stages/885_GrantSaving.md:1`. Count 1.
+- `docs/stages/886_HorizonConvergence.md:1`. Count 1.
+- `docs/stages/887_NoArbitrageIssue.md:1`. Count 1.
+- `docs/stages/888_TwoHouseholdJoint.md:1`. Count 1.
+- `docs/stages/889_HorizonGap.md:1`. Count 1.
+- `docs/stages/890_SincereVoting.md:1`. Count 1.
+- `docs/stages/891_ShareWeightedVoting.md:1`. Count 1.
+- `docs/stages/892_TwoHouseholdRate.md:1`. Count 1.
+- `docs/stages/893_EqualPatienceN.md:1`. Count 1.
+- `docs/stages/894_CashLimitedIssue.md:1`. Count 1.
+- `docs/stages/895_ZeroSumShortfall.md:1`. Count 1.
+- `docs/stages/896_CashShareBidders.md:1`. Count 1.
+- `docs/stages/897_RankPreservation.md:1`. Count 1.
+- `docs/stages/898_VaryingIssueConvergence.md:1`. Count 1.
+- `docs/stages/899_CashTransferFormula.md:1`. Count 1.
+- `docs/stages/900_CreditClosesGap.md:1`. Count 1.
+- `docs/stages/901_RankStrict.md:1`. Count 1.
+- `docs/stages/902_HorizonGapLimit.md:1`. Count 1.
+- `docs/stages/903_NoGrantConcentration.md:1`. Count 1.
+- `docs/stages/904_GrantKeepsEveryone.md:1`. Count 1.
+- `docs/stages/905_VaryingJoint.md:1`. Count 1.
+- `docs/stages/906_RankVarying.md:1`. Count 1.
+- `docs/stages/928_FactorShares.md:22`. Count 1.
+- `docs/stages/959_SolowBridge.md:27`. Count 1.
+- `docs/stages/A1_StationaryDividendEquilibrium.md:1`. Count 1.
+- `docs/stages/A1_StationaryDividendEquilibrium.md:20`. Count 1.
+- `docs/stages/A1_StationaryDividendEquilibrium.md:23`. Count 1.
+- `docs/stages/A1_StationaryDividendEquilibrium.md:28`. Count 1.
+- `docs/stages/A1_StationaryDividendEquilibrium.md:40`. Count 1.
+- `docs/stages/A1_StationaryDividendEquilibrium.md:45`. Count 1.
+- `docs/stages/A1_StationaryDividendEquilibrium.md:49`. Count 1.
+- `docs/stages/A1_StationaryDividendEquilibrium.md:83`. Count 1.
+- `docs/stages/A2_StationaryDividendBoundaries.md:1`. Count 1.
+- `docs/stages/A2_StationaryDividendBoundaries.md:7`. Count 1.
+- `docs/stages/B1_RecognisedReceipts.md:1`. Count 1.
+- `docs/stages/B1_RecognisedReceipts.md:12`. Count 1.
+- `docs/stages/B1_RecognisedReceipts.md:13`. Count 1.
+- `docs/stages/B2_EscFinancedProject.md:1`. Count 1.
+- `docs/stages/B2_EscFinancedProject.md:23`. Count 2.
+- `docs/stages/B3_EscReplacementAndDistribution.md:1`. Count 1.
+- `docs/stages/B3_EscReplacementAndDistribution.md:18`. Count 2.
+- `docs/stages/B3_EscReplacementAndDistribution.md:62`. Count 1.
+- `docs/stages/B3_EscReplacementAndDistribution.md:82`. Count 1.
+
+## AI, Claude and generated mentions
+
+- `README.md:974`. Term generated. generated by households with concave utilities (763). Merely continuous excess demand is, to any
+- `README.md:1021`. Term generated. equilibrium is generated by households with monotone, strictly quasi-concave utilities. The
+- `docs/50-YEAR_PROBLEM_AND_LEAN4_v0.3_2026-11-06.md:85`. Term AI. - **Autonomous agentic settlement failure** - AI-grade optimisers lose convexity when settlement cascades depend on a rigid date-payable loan system; today's decentralised finance cannot prove conservation in the presenc
+- `docs/RELEASE_NOTES_NEXT.md:1486`. Term AI. verifiable AI and 1961-2040 power architecture added as PARTIAL
+- `docs/TECHNICAL_FIT_2026-11-06.md:38`. Term AI. | "When AI does all work, who owns?" | $Y=f(K,L)$, if $L\to 0$ then wages $\to 0$; textbook breaks | **Directly (theory)** - overlapping-payoff + certificates + profit-share + clearing with zero labor input demonstrated 
+- `docs/TECHNICAL_FIT_2026-11-06.md:155`. Term AI. ## H. "When AI does all work, who owns?"
+- `docs/release-notes/v2.36-draft.md:15`. Term AI. Stages 1881 to 1960 cover private verification and verifiable AI. Stages 1961 to 2040 cover power architecture. Main has 160 modules in stages 1881 to 2040. Main has 818 audited declarations in those stages after backfil
+- `docs/roie/OVERLAP_AUDIT_1881_1888.md:71`. Term AI. cross-institution privacy 1887, verifiable AI 1888, AI provenance
+- `docs/roie/OVERLAP_AUDIT_1921_1928.md:38`. Term AI. is invented; `InferenceStatement/Witness` are new because no AI
+- `docs/roie/OVERLAP_AUDIT_1929_1936.md:6`. Term AI. multi-status AI verification receipt §8). Items confirmed:
+- `docs/roie/OVERLAP_AUDIT_1929_1936.md:23`. Term AI. ontology: `SourceItem` is the AI retrieved-item record, bridged to
+- `docs/roie/OVERLAP_AUDIT_1937_1944.md:5`. Term generated. Lean-vs-generated-code gap, §5 assurance chain
+- `docs/roie/OVERLAP_AUDIT_1937_1944.md:12`. Term AI. proof semantics; 1944 AI execution certificate capstone. Assurance
+- `docs/roie/OVERLAP_AUDIT_1977_1984.md:51`. Term AI. AI-certificate system. `CredibleEvidence` is a named bridge to
+- `docs/roie/OVERLAP_AUDIT_1993_2000.md:4`. Term AI. 1977-1983 + 1813-1960 gates/credentials/privacy/AI) and
+- `docs/roie/OVERLAP_AUDIT_2033_2040.md:59`. Term AI. source/unit/dates/limitation/missingness; distinct from 1929 AI source
+- `docs/roie/ROIE_SPECIFICATION.md:535`. Term AI. that a citation supports a claim, or that an AI output is factually
+- `docs/roie/ROIE_SPECIFICATION.md:1016`. Term AI. | Zero-knowledge / verifiable AI 1881-1960 | II, IV, VI | Verification without unnecessary disclosure; computation provenance | Input truth; claim support; policy justice |
+- `docs/roie/ROIE_SPECIFICATION.md:1049`. Term AI. with no AI mention in commits or repository files. Engineering completion
+- `docs/roie/ROIE_SPECIFICATION.md:1091`. Term AI. | Zero-knowledge / verifiable AI 1881-1960, planned | II; IV; VI secondary | Narrow epistemic validity: predicate/computation over committed inputs under soundness assumptions; credential status | Input truth; holder con
+- `docs/stages/1117_OwnerSavingPath.md:30`. Term generated. PARTIAL. Owner optimality is substantive along the generated return path. Non-labour incomes and the return path construction remain supplied or conditional. Joint feeding into issuance, investment, ownership and clearin
+- `docs/stages/1251_FundingPortfolioAndGoodsClosure.md:17`. Term generated. plus retained (budget interface, generated in 1252) gives funds;
+- `docs/stages/1252_ESCBookBudgetDynamics.md:4`. Term generated. updated from clearing quantities; receipts are generated through
+- `docs/stages/1252_ESCBookBudgetDynamics.md:121`. Term generated. generated as `ψ * p * C`, and solvency-by-induction replacing
+- `docs/stages/1253_GovernanceFeedbackAndAmendment.md:35`. Term generated. signed, gains sum to zero (1208). Issuance `γi` is generated by
+- `docs/stages/1255_EndogenousDateConsistency.md:26`. Term generated. sketch: `retained` is a selection field, generated by the Stage
+- `docs/stages/1277_FixedPointToolkit.md:8`. Term AI. Not claimed doc, no sorry/admit, no variable named λ, no AI/tool
+- `docs/stages/1279_StochasticContextFromChoices.md:4`. Term generated. generated state by state, joined with Stage 1278 general-CRRA
+- `docs/stages/1279_StochasticContextFromChoices.md:47`. Term generated. - Design's "generated at 1278 prices" is not literally true of the
+- `docs/stages/1287_MarkovGovernance.md:55`. Term generated. law as equilibrium or path settling; generated shares; `β = 1` or
+- `docs/stages/1337_MarkovPerfectGovernanceExistence.md:91`. Term generated. invariant law as equilibrium; paths settle; generated shares;
+- `docs/stages/1339_GovernanceProductionFeedback.md:101`. Term generated. generated without closure; governance equilibrium implying clearing
+- `docs/stages/1362_CanonicalModelArchitecture.md:153`. Term generated. generated registry checked against the actual import graph is
+- `docs/stages/1363_GlobalAssumptionAndDependencyAudit.md:105`. Term generated. | Ledger entries, ids, labels, flags | Yes - recorded data, checked not generated | - |
+- `docs/stages/1387_DecentralisedEquilibriumImplementation.md:6`. Term generated. planner optimum decentralised at generated prices, log
+- `docs/stages/1462_PostWageEconomicIdentification.md:17`. Term generated. same dividend is generated by a continuum of share-surplus pairs, so
+- `docs/stages/1621_IssuanceAndOwnershipCorrespondence.md:16`. Term generated. simplex/floor leg are the same term. Issuance supply generated by
+- `docs/stages/1621_IssuanceAndOwnershipCorrespondence.md:39`. Term generated. | Return `R > 0`, wealth vector `W` (positive by type), constitution `c` with `0 ≤ c.lo ≤ 1`, issuance rate `γi ≥ 0` | Supplied; `γi` is not yet generated by derived saving (Stage 1638) |
+- `docs/stages/1629_TransitionSavingRule1117Bridge.md:60`. Term generated. | Owner optimality along the generated return path `Rk`, and the moving share `α * β - (1 - β) * (1 - δ) * K / Y` | Derived (Stage 1117 `owner_plan_optimal_at_generated_returns`, `saving_share`) |
+- `docs/stages/1637_EndogenousInvestmentDemand.md:42`. Term generated. | Identification of `Kf`, the `K0` capital path and `cap`; derivation of `p, M, q`; saving generated by households; price clearing; common fixed point | Not claimed; Stages 1638, 1643, 1646, 1647 |
+- `docs/stages/1638_IssuanceSupplyFromSaving.md:9`. Term generated. generated by the derived household saving of Stage 1631, replacing
+- `docs/stages/1638_IssuanceSupplyFromSaving.md:60`. Term generated. | Equity issue `issue` (value `issue.V0`, size `issue.gi > 0`, sold fraction in `(0, 1]`), sufficient subscriber cash `hcash` | Supplied (Stage 1208 data; cash generated by derived saving is not identified here) |
+- `docs/stages/1638_IssuanceSupplyFromSaving.md:88`. Term generated. the five named base theorems. Issuance supply is generated by the
+- `docs/stages/1646_FirmIssuanceOwnershipFixedPoint.md:43`. Term generated. form: issuance generated by derived saving in the Stage 1024
+- `docs/stages/1656_JointEndogenousEquilibriumCapstone.md:57`. Term generated. | Issuance/ownership successor | Derived as the saving-then-issuance `stepK` step at the selection's issuance rate and used rule; issuance generated by derived saving in the Stage 1024 economy and the grant regime at sal
+- `docs/stages/1669_MFromDividendsOwnership.md:35`. Term generated. | Return path `ρ` itself generated | Not here; Stage 1672 |
+- `docs/stages/1671_TransitionLabourDividends.md:30`. Term generated. | Wage/return paths generated; ownership law for shares path | Not here; Stages 1672/1674 |
+- `docs/stages/1672_ReturnsGeneratedNotSupplied.md:3`. Term generated. # Returns generated, not supplied (Stage 1672)
+- `docs/stages/1672_ReturnsGeneratedNotSupplied.md:9`. Term generated. returns; Stage 1117 proved optimality along a generated return
+- `docs/stages/1672_ReturnsGeneratedNotSupplied.md:12`. Term generated. generated-return characterisation in one headline: the Stage 1130
+- `docs/stages/1672_ReturnsGeneratedNotSupplied.md:21`. Term generated. type's Euler equation holds at the generated gross return
+- `docs/stages/1672_ReturnsGeneratedNotSupplied.md:34`. Term generated. | Per-type Euler at generated gross return `1 - δ + rentC` | Derived (Stages 1181/1177) |
+- `docs/stages/1672_ReturnsGeneratedNotSupplied.md:35`. Term generated. | Generated returns fed into issuance/ownership/clearing at one tuple | Not here; Stages 1673--1675 |
+- `docs/stages/1672_ReturnsGeneratedNotSupplied.md:46`. Term generated. channel fed by generated returns is inhabited.
+- `docs/stages/1672_ReturnsGeneratedNotSupplied.md:48`. Term generated. **Status: PARTIAL (COMPOSE).** Returns are generated as marginal
+- `docs/stages/1676_ClosureGateObstruction.md:10`. Term generated. distribution (1670), transition labour (1671), generated returns
+- `docs/stages/1722_ESCCanonicalJoin.md:43`. Term generated. | Identification with Stage 1656 tuple accounts; `q`/`psi` generated by tuple clearing/gates; recognition/enforcement join | Not claimed; kill-criterion PARTIAL residual |
+- `docs/stages/1734_AIAutonomousAgents.md:3`. Term AI. # AI / autonomous agents (Stage 1734)
+- `docs/stages/1734_AIAutonomousAgents.md:12`. Term AI. **Headline.** Autonomous/AI productive capital enters through the ownership income floor: `(1 - lam) * m * R ≤ income wsh θ R lam h` (`ai_agent_income_floor`, composing `AutomationOwnership.income_floor` (the theorem Sta
+- `docs/stages/1734_AIAutonomousAgents.md:27`. Term AI. | AI agent objectives/alignment/strategic equilibrium; identification of `θ` with compute coordinates of the joint tuple | Not claimed; PARTIAL residual |
+- `docs/stages/1738_ScopeGateNegative.md:12`. Term AI. **Headline.** Gate verdict for scope block 1729--1737: each scope leg is a BRIDGE to an exact base theorem with a named PARTIAL residual (continuum equilibrium, banking intermediation, derived trade flows, endogenous fer
+- `docs/stages/1749_SuppliedDerivedZeroAudit.md:37`. Term AI. 11. Extension 1726--1728, scope 1729--1738 (continuum, money/banking, open economy, demographics, resources, AI agents, calibration, measurement, complexity) and generality 1739--1748 verdicts not in evidence at drafting
+- `docs/stages/1758_CompleteCapstone.md:44`. Term AI. 11. Extension 1726--1728, scope 1729--1738 (continuum, money/banking, open economy, demographics, resources, AI agents, calibration, measurement, complexity) and generality 1739--1748 verdicts not in evidence at drafting
+- `docs/stages/1765_AIAgentMisalignmentEquilibrium.md:3`. Term AI. # AI agent misalignment equilibrium (Stage 1765)
+- `docs/stages/1765_AIAgentMisalignmentEquilibrium.md:6`. Term AI. (`GAP_SWEEP2_1759_PLUS.md` §7): strategic AI agents with their own
+- `docs/stages/1765_AIAgentMisalignmentEquilibrium.md:15`. Term AI. concentration: at a supplied simplex distribution `x` of AI
+- `docs/stages/1765_AIAgentMisalignmentEquilibrium.md:27`. Term AI. **Kill criterion applied.** AI agent utilities/policies, the
+- `docs/stages/1765_AIAgentMisalignmentEquilibrium.md:31`. Term AI. and the stage stops there. No AI-agent equilibrium existence is
+- `docs/stages/1769_ScopeCapstone1759.md:39`. Term AI. 7. 1765 AI-agent misalignment equilibrium / alignment boundary (decisive, AI/post-wage framing).
+- `docs/stages/1769_ScopeCapstone1759.md:51`. Term AI. intergenerational reproduction (6), AI-era framing (7),
+- `docs/stages/1776_BallotRetainedContestability.md:27`. Term generated. `floor_maintained_by_successor`: along any path generated by the
+- `docs/stages/1776_BallotRetainedContestability.md:66`. Term generated. | Identification with the Stage 1770 canonical tuple; menu/payoff generated from tuple incomes | Not claimed; PARTIAL residual |
+- `docs/stages/1780_ScopeProcessReaudit.md:69`. Term AI. economy, demographics, climate, AI agents, calibration,
+- `docs/stages/1780_ScopeProcessReaudit.md:74`. Term AI. error, continuum limit, entrant dilution, AI misalignment,
+- `docs/stages/1780_ScopeProcessReaudit.md:78`. Term AI. continuum, open-economy, intergenerational, AI-era,
+- `docs/stages/1921_ModelManifestCommitment1921.md:37`. Term AI. real AI system, provider or deployed proof system may be drawn.
+- `docs/stages/1922_ModelIdentityAndVersion1922.md:37`. Term AI. real AI system, provider or deployed proof system may be drawn.
+- `docs/stages/1923_InputRequestCommitment1923.md:37`. Term AI. real AI system, provider or deployed proof system may be drawn.
+- `docs/stages/1924_InferenceArithmeticSemantics1924.md:37`. Term AI. real AI system, provider or deployed proof system may be drawn.
+- `docs/stages/1925_ModelInferenceRelation1925.md:37`. Term AI. real AI system, provider or deployed proof system may be drawn.
+- `docs/stages/1926_OutputTranscriptBinding1926.md:12`. Term generated. - Plan: Bind generated output to the model computation.
+- `docs/stages/1926_OutputTranscriptBinding1926.md:29`. Term generated. 1. Phenomenon: Bind generated output to the model computation. Title checked against content: module contains
+- `docs/stages/1926_OutputTranscriptBinding1926.md:37`. Term AI. real AI system, provider or deployed proof system may be drawn.
+- `docs/stages/1927_VerifiableInferenceProtocol1927.md:37`. Term AI. real AI system, provider or deployed proof system may be drawn.
+- `docs/stages/1928_VerifiableInferenceCapstone1928.md:37`. Term AI. real AI system, provider or deployed proof system may be drawn.
+- `docs/stages/1929_AIDataSourceProvenance1929.md:40`. Term AI. real AI system, corpus, tool or deployed proof system may be drawn.
+- `docs/stages/1930_DatasetAndCorpusSnapshot1930.md:40`. Term AI. real AI system, corpus, tool or deployed proof system may be drawn.
+- `docs/stages/1931_RetrievalAndCitationTrace1931.md:40`. Term AI. real AI system, corpus, tool or deployed proof system may be drawn.
+- `docs/stages/1932_ToolExecutionProvenance1932.md:40`. Term AI. real AI system, corpus, tool or deployed proof system may be drawn.
+- `docs/stages/1933_ClaimEvidenceGraph1933.md:40`. Term AI. real AI system, corpus, tool or deployed proof system may be drawn.
+- `docs/stages/1934_CitationIntegrityVsSupport1934.md:40`. Term AI. real AI system, corpus, tool or deployed proof system may be drawn.
+- `docs/stages/1935_ContradictionUncertaintyAndAbstention1935.md:40`. Term AI. real AI system, corpus, tool or deployed proof system may be drawn.
+- `docs/stages/1936_EvidenceGroundedOutputCapstone1936.md:40`. Term AI. real AI system, corpus, tool or deployed proof system may be drawn.
+- `docs/stages/1937_TrainingDataLineage1937.md:46`. Term AI. real AI system, training run, benchmark, router, sampler, compiler
+- `docs/stages/1937_TrainingDataLineage1937.md:49`. Term AI. operational-in-model, stipulative as a model of real AI assurance.
+- `docs/stages/1938_TrainingProcessAttestation1938.md:46`. Term AI. real AI system, training run, benchmark, router, sampler, compiler
+- `docs/stages/1938_TrainingProcessAttestation1938.md:49`. Term AI. operational-in-model, stipulative as a model of real AI assurance.
+- `docs/stages/1939_EvaluationIntegrity1939.md:46`. Term AI. real AI system, training run, benchmark, router, sampler, compiler
+- `docs/stages/1939_EvaluationIntegrity1939.md:49`. Term AI. operational-in-model, stipulative as a model of real AI assurance.
+- `docs/stages/1940_ModelRoutingAndSelectionProof1940.md:46`. Term AI. real AI system, training run, benchmark, router, sampler, compiler
+- `docs/stages/1940_ModelRoutingAndSelectionProof1940.md:49`. Term AI. operational-in-model, stipulative as a model of real AI assurance.
+- `docs/stages/1941_StochasticExecutionSemantics1941.md:46`. Term AI. real AI system, training run, benchmark, router, sampler, compiler
+- `docs/stages/1941_StochasticExecutionSemantics1941.md:49`. Term AI. operational-in-model, stipulative as a model of real AI assurance.
+- `docs/stages/1942_RuntimeAndCompilerAssurance1942.md:46`. Term AI. real AI system, training run, benchmark, router, sampler, compiler
+- `docs/stages/1942_RuntimeAndCompilerAssurance1942.md:49`. Term AI. operational-in-model, stipulative as a model of real AI assurance.
+- `docs/stages/1943_PostHocAndOnlineProofSemantics1943.md:46`. Term AI. real AI system, training run, benchmark, router, sampler, compiler
+- `docs/stages/1943_PostHocAndOnlineProofSemantics1943.md:49`. Term AI. operational-in-model, stipulative as a model of real AI assurance.
+- `docs/stages/1944_AIExecutionCertificateCapstone1944.md:46`. Term AI. real AI system, training run, benchmark, router, sampler, compiler
+- `docs/stages/1944_AIExecutionCertificateCapstone1944.md:49`. Term AI. operational-in-model, stipulative as a model of real AI assurance.
+- `docs/stages/1952_PrivacyConstitutionCapstone1952.md:108`. Term AI. invented: covering AI execution certificates would be a new
+- `docs/stages/1983_EpistemicDependencyAndOpacity1983.md:15`. Term AI. - Built: SoleProvider health/healthCare unique; AI certificate execution+evidence verify, assurance incomplete, truth not established; receipt empty
+- `docs/stages/2037_AIPlatformAndVerificationPowerCaseStudy2037.md:16`. Term AI. - Plan: AI platform/verification case: models, platforms, information infrastructure, verification authority.
+- `docs/stages/2037_AIPlatformAndVerificationPowerCaseStudy2037.md:32`. Term AI. 1. Phenomenon: AI platform/verification case: models, platforms, information infrastructure, verification authority. Title checked against content: the module contains
+- `docs/stages/437_OwnershipComposition.md:20`. Term generated. The share law is the reduced form from stage 435. It is not proved to be generated by the stage-409 `step` itself.
+- `docs/stages/437_OwnershipComposition.md:26`. Term generated. * Composition: OPEN. The share law is the stage-435 reduced form, not proved to be generated by the stage-409 step itself. Label unchanged: PARTIAL.
+- `docs/stages/441_TradeConvergence.md:22`. Term generated. * Witness: `stage441_witness_perturbed_bound` applies `perturbed_bound` with `γ = 1`, `lam = 1/2`, `n = 3`, `E = 1/10` and the constant share path `19/30` generated by a constant trade shift: the date-`2` distance from `
+- `docs/stages/629_KnifeGeneral.md:10`. Term generated. **Deterministic part.** V = support of the law. For v ∈ V, −v lies in the closure of the monoid generated by V
+- `docs/stages/629_KnifeGeneral.md:12`. Term generated. generated group G lies in that closure (`group_le`), and every y ∈ G is taken within any ε of 0 by a finite word (`reach`).
+- `docs/stages/815_EnergyAllocation.md:13`. Term AI. **(b) Allocation.** Energy `E ≥ 0` is split among finitely many uses, such as AI compute, mining, export or domestic
+
+## Stale counts
+
+- `README.md:8`. Count 1,618. Phrase: 1,618 Lean modules. The last tagged release is v2.35 (stages up to 1784, 1,618 Lean modules, 14,799 audited
+- `README.md:8`. Count 1784. Phrase: up to 1784. The last tagged release is v2.35 (stages up to 1784, 1,618 Lean modules, 14,799 audited
+- `README.md:90`. Count 1784. Phrase: through Stage 1784. production and issuance (1040–1105). Later stages run through Stage 1784 in v2.35,
+- `README.md:331`. Count 183. Phrase: 183 audited declarations. 27 modules (183 audited declarations) in 27 stages, on top of v2.30. Labels are the stage
+- `README.md:337`. Count 1,500. Phrase: 1,500 modules. 1291–1666 after them, are integrated and published in release v2.33 (1,500 modules,
+- `README.md:338`. Count 13,909. Phrase: 13,909 audited declarations. 13,909 audited declarations, Stages up to 1666); this section is retained as the
+- `README.md:338`. Count 1666. Phrase: up to 1666. 13,909 audited declarations, Stages up to 1666); this section is retained as the
+- `README.md:368`. Count 1666. Phrase: through Stage 1666. capstone, or any number about a real economy. Later stages, through Stage 1666 in
+- `README.md:374`. Count 465. Phrase: 465 audited declarations. 77 modules (465 audited declarations) in 77 stages; Stages 1095, 1096 and 1098 are data and simulation
+- `README.md:424`. Count 934. Phrase: 934 audited declarations. 58 modules (934 audited declarations) in 56 stages; Stages 1020 and 1021 each have a supplement module.
+- `README.md:552`. Count 174. Phrase: 174 audited declarations. 24 modules (174 audited declarations); no earlier module changed, and the library still builds with 0 warnings.
+- `README.md:954`. Count 190. Phrase: 190 audited declarations. 30 modules (190 audited declarations). Per-stage statements and limits are in
+- `README.md:1007`. Count 273. Phrase: 273 modules. 273 modules (1,070 audited declarations). Per-stage statements and limits are in
+- `README.md:1007`. Count 1,070. Phrase: 1,070 audited declarations. 273 modules (1,070 audited declarations). Per-stage statements and limits are in
+- `README.md:1045`. Count 602. Phrase: 602 modules. All 602 modules use only `propext`, `Classical.choice` and `Quot.sound`. The new modules compile
+- `README.md:1075`. Count 329. Phrase: 329 modules. All 329 modules use only `propext`, `Classical.choice` and `Quot.sound`. Still open in the
+- `README.md:1084`. Count 598. Phrase: 598 audited declarations. 91 modules (598 audited declarations). Per-stage statements and limits are in
+- `README.md:1114`. Count 326. Phrase: 326 modules. All 326 modules use only `propext`, `Classical.choice` and `Quot.sound`. Stages 399–486 also
+- `README.md:1428`. Count 644. Phrase: 644 modules. modules), the v2.10 tree (644 modules) and the v2.11 tree (650 modules, 0 warnings) were built from source in CI before release; see their release notes. Running it
+- `README.md:1428`. Count 650. Phrase: 650 modules. modules), the v2.10 tree (644 modules) and the v2.11 tree (650 modules, 0 warnings) were built from source in CI before release; see their release notes. Running it
+- `docs/COLD_BUILD_2026-12-03.md:12`. Count 602. Phrase: 602 modules. | Command | `lake build` - default targets `GEOverlap` + `ProductiveOwnership`, i.e. all 602 modules |
+- `docs/COLD_BUILD_2026-12-03.md:33`. Count 167. Phrase: 167 modules. | Linter warnings | 722 lines across 167 modules (none are errors) |
+- `docs/COLD_BUILD_2026-12-03.md:57`. Count 167. Phrase: 167 modules. The build reports 722 linter warnings across 167 modules; `lake build` treats
+- `docs/COLD_BUILD_2026-12-03.md:59`. Count 161. Phrase: 161 modules. across 161 modules. The 11-warning difference is confined to six modules from
+- `docs/INTEGRATION_STATUS.md:5`. Count 961. Phrase: 961 Lean modules. Release v2.30 (13 December 2026): 961 Lean modules, 6,918 audited declarations, Stages up to 1119, Stage 871 unused.
+- `docs/INTEGRATION_STATUS.md:5`. Count 6,918. Phrase: 6,918 audited declarations. Release v2.30 (13 December 2026): 961 Lean modules, 6,918 audited declarations, Stages up to 1119, Stage 871 unused.
+- `docs/INTEGRATION_STATUS.md:5`. Count 1119. Phrase: up to 1119. Release v2.30 (13 December 2026): 961 Lean modules, 6,918 audited declarations, Stages up to 1119, Stage 871 unused.
+- `docs/INTEGRATION_STATUS.md:62`. Count 602. Phrase: 602 modules. | Reproducibility across all stages | **checked** (448 `AllStages.lean`): all 49 modules 399–447 import together in one environment with 0 errors/warnings; every stage log has 0 errors, 0 warnings, 0 sorryAx, clean audit
+- `docs/PROGRAMME_STATUS.md:5`. Count 1,618. Phrase: 1,618 Lean modules. v2.35 (Stages up to 1784) has 1,618 Lean modules and 14,799 audited declarations.
+- `docs/PROGRAMME_STATUS.md:5`. Count 14,799. Phrase: 14,799 audited declarations. v2.35 (Stages up to 1784) has 1,618 Lean modules and 14,799 audited declarations.
+- `docs/PROGRAMME_STATUS.md:5`. Count 1784. Phrase: up to 1784. v2.35 (Stages up to 1784) has 1,618 Lean modules and 14,799 audited declarations.
+- `docs/PROGRAMME_STATUS.md:68`. Count 1784. Phrase: through Stage 1784. production and issuance (1040–1105). Later stages run through Stage 1784 in v2.35,
+- `docs/PROGRAMME_STATUS.md:78`. Count 1,618. Phrase: 1,618 Lean modules. - **Scale.** Release v2.35 has 1,618 Lean modules and 14,799 audited results, each resting
+- `docs/PROGRAMME_STATUS.md:78`. Count 14,799. Phrase: 14,799 audited results. - **Scale.** Release v2.35 has 1,618 Lean modules and 14,799 audited results, each resting
+- `docs/PROGRAMME_STATUS.md:104`. Count 983. Phrase: Through Stage 983. Every module listed is in `formal/`. Through Stage 983 each builds in a fresh CI `lake build` of the whole library
+- `docs/PROGRAMME_STATUS.md:107`. Count 1784. Phrase: stages through 1784. in `evidence/axioms/`. Stages 1120–1146 and all later stages through 1784 are
+- `docs/PROGRAMME_STATUS.md:159`. Count 1666. Phrase: stages through 1666. | Households choose saving (1128-1131) | Consuming the wage optimal under no borrowing in the stated case (1128); workers' saving becomes capital (1129); owners and workers saving in one production economy (1130); statio
+- `docs/PROGRAMME_STATUS.md:162`. Count 1666. Phrase: stages through 1666. | Compute capstone (1145-1146) | Governing the compute firm (1145, PARTIAL); one-period computational ownership equilibrium, log utility and full depreciation (1146, PARTIAL). | Dates linked by compute capital, partial d
+- `docs/RELEASE_NOTES_2026-11-15.md:3`. Count 918. Phrase: 918 audited declarations. Extends the sealed v2.1 release (90 modules, 918 audited declarations) with Stages 250–355.
+- `docs/RELEASE_NOTES_2026-11-15.md:9`. Count 195. Phrase: 195 modules. the logs, the audit order and the imports for all 195 modules.
+- `docs/RELEASE_NOTES_2026-11-15.md:19`. Count 249. Phrase: up to 249. - This is not a fresh cold `lake build` of the whole library. Stages up to 249 are the accepted
+- `docs/RELEASE_NOTES_2026-11-19.md:3`. Count 195. Phrase: 195 modules. Extends v2.2 (195 modules, 2,113 audited declarations) with Stage 356.
+- `docs/RELEASE_NOTES_2026-11-19.md:3`. Count 2,113. Phrase: 2,113 audited declarations. Extends v2.2 (195 modules, 2,113 audited declarations) with Stage 356.
+- `docs/RELEASE_NOTES_2026-11-19.md:16`. Count 196. Phrase: 196 modules. - `scripts/verify_release.py` passes for all 196 modules.
+- `docs/RELEASE_NOTES_2026-11-19.md:23`. Count 249. Phrase: up to 249. - This is not a fresh cold `lake build` of the whole library. Stages up to 249 are the accepted
+- `docs/RELEASE_NOTES_2026-11-20.md:3`. Count 196. Phrase: 196 modules. Extends v2.3 (196 modules, 2,138 audited declarations) with Stages 357–387.
+- `docs/RELEASE_NOTES_2026-11-20.md:3`. Count 2,138. Phrase: 2,138 audited declarations. Extends v2.3 (196 modules, 2,138 audited declarations) with Stages 357–387.
+- `docs/RELEASE_NOTES_2026-11-20.md:10`. Count 227. Phrase: 227 modules. - `scripts/verify_release.py` passes for all 227 modules.
+- `docs/RELEASE_NOTES_2026-11-20.md:73`. Count 249. Phrase: up to 249. - This is not a fresh cold `lake build` of the whole library. Stages up to 249 are the accepted sealed
+- `docs/RELEASE_NOTES_2026-11-22.md:3`. Count 227. Phrase: 227 modules. Extends v2.4 (227 modules, 2,484 audited declarations) with Stages 388–395.
+- `docs/RELEASE_NOTES_2026-11-22.md:3`. Count 2,484. Phrase: 2,484 audited declarations. Extends v2.4 (227 modules, 2,484 audited declarations) with Stages 388–395.
+- `docs/RELEASE_NOTES_2026-11-22.md:15`. Count 235. Phrase: 235 modules. - `scripts/verify_release.py` passes for all 235 modules.
+- `docs/RELEASE_NOTES_2026-11-23.md:3`. Count 235. Phrase: 235 modules. Extends v2.5 (235 modules, 2,589 audited declarations) with Stages 396–486.
+- `docs/RELEASE_NOTES_2026-11-23.md:3`. Count 2,589. Phrase: 2,589 audited declarations. Extends v2.5 (235 modules, 2,589 audited declarations) with Stages 396–486.
+- `docs/RELEASE_NOTES_2026-11-23.md:16`. Count 326. Phrase: 326 modules. - `scripts/verify_release.py` passes for all 326 modules.
+- `docs/RELEASE_NOTES_2026-11-23_v2.7.md:3`. Count 326. Phrase: 326 modules. Extends v2.6 (326 modules, 3,187 audited declarations) with Stages 487–489.
+- `docs/RELEASE_NOTES_2026-11-23_v2.7.md:3`. Count 3,187. Phrase: 3,187 audited declarations. Extends v2.6 (326 modules, 3,187 audited declarations) with Stages 487–489.
+- `docs/RELEASE_NOTES_2026-11-23_v2.7.md:12`. Count 329. Phrase: 329 modules. - `scripts/verify_release.py` passes for all 329 modules.
+- `docs/RELEASE_NOTES_2026-12-02_v2.8.md:3`. Count 329. Phrase: 329 modules. Extends v2.7 (329 modules, 3,198 audited declarations) with Stages 490–762.
+- `docs/RELEASE_NOTES_2026-12-02_v2.8.md:3`. Count 3,198. Phrase: 3,198 audited declarations. Extends v2.7 (329 modules, 3,198 audited declarations) with Stages 490–762.
+- `docs/RELEASE_NOTES_2026-12-02_v2.8.md:20`. Count 602. Phrase: 602 modules. - `scripts/verify_release.py` passes for all 602 modules.
+- `docs/RELEASE_NOTES_2026-12-02_v2.8.md:56`. Count 602. Phrase: 602 modules. (`d7f1ede`, toolchain `v4.35.0`): 602 of 602 modules compiled, 0 errors, no `sorryAx`,
+- `docs/RELEASE_NOTES_2026-12-02_v2.8.md:58`. Count 167. Phrase: 167 modules. The build reports 722 linter warnings across 167 modules; the manifest figures are 711
+- `docs/RELEASE_NOTES_2026-12-04_v2.10.md:3`. Count 632. Phrase: 632 modules. Extends v2.9 (632 modules, 4,458 audited declarations) with Stages 795–800.
+- `docs/RELEASE_NOTES_2026-12-04_v2.10.md:3`. Count 4,458. Phrase: 4,458 audited declarations. Extends v2.9 (632 modules, 4,458 audited declarations) with Stages 795–800.
+- `docs/RELEASE_NOTES_2026-12-04_v2.10.md:8`. Count 644. Phrase: 644 modules. - Fresh build: the whole library (644 modules) was built in CI before release: `Build completed successfully`,
+- `docs/RELEASE_NOTES_2026-12-04_v2.11.md:3`. Count 644. Phrase: 644 modules. Extends v2.10 (644 modules, 4,524 audited declarations) with Stages 801–806, and removes every linter warning.
+- `docs/RELEASE_NOTES_2026-12-04_v2.11.md:3`. Count 4,524. Phrase: 4,524 audited declarations. Extends v2.10 (644 modules, 4,524 audited declarations) with Stages 801–806, and removes every linter warning.
+- `docs/RELEASE_NOTES_2026-12-04_v2.11.md:6`. Count 650. Phrase: 650 modules. - Fresh build: the whole library (650 modules) was built in CI before release: `Build completed successfully`,
+- `docs/RELEASE_NOTES_2026-12-04_v2.12.md:3`. Count 650. Phrase: 650 modules. Extends v2.11 (650 modules, 4,559 audited declarations) with Stages 807–817. No earlier module is changed.
+- `docs/RELEASE_NOTES_2026-12-04_v2.12.md:3`. Count 4,559. Phrase: 4,559 audited declarations. Extends v2.11 (650 modules, 4,559 audited declarations) with Stages 807–817. No earlier module is changed.
+- `docs/RELEASE_NOTES_2026-12-04_v2.12.md:6`. Count 661. Phrase: 661 modules. - Fresh build: the whole library (661 modules) was built in CI before release: `Build completed successfully`,
+- `docs/RELEASE_NOTES_2026-12-04_v2.13.md:3`. Count 661. Phrase: 661 modules. Extends v2.12 (661 modules, 4,631 audited declarations) with Stages 818–828. No earlier module is changed.
+- `docs/RELEASE_NOTES_2026-12-04_v2.13.md:3`. Count 4,631. Phrase: 4,631 audited declarations. Extends v2.12 (661 modules, 4,631 audited declarations) with Stages 818–828. No earlier module is changed.
+- `docs/RELEASE_NOTES_2026-12-04_v2.13.md:6`. Count 672. Phrase: 672 modules. - Fresh build: the whole library (672 modules) was built in CI before release: `Build completed successfully`,
+- `docs/RELEASE_NOTES_2026-12-04_v2.14.md:3`. Count 672. Phrase: 672 modules. Extends v2.13 (672 modules, 4,693 audited declarations) with Stages 829–831. No earlier module is changed.
+- `docs/RELEASE_NOTES_2026-12-04_v2.14.md:3`. Count 4,693. Phrase: 4,693 audited declarations. Extends v2.13 (672 modules, 4,693 audited declarations) with Stages 829–831. No earlier module is changed.
+- `docs/RELEASE_NOTES_2026-12-04_v2.14.md:6`. Count 675. Phrase: 675 modules. - Fresh build: the whole library (675 modules) was built in CI before release: `Build completed successfully`,
+- `docs/RELEASE_NOTES_2026-12-04_v2.15.md:3`. Count 675. Phrase: 675 modules. Extends v2.14 (675 modules, 4,701 audited declarations) with Stage 832. No earlier module is changed.
+- `docs/RELEASE_NOTES_2026-12-04_v2.15.md:3`. Count 4,701. Phrase: 4,701 audited declarations. Extends v2.14 (675 modules, 4,701 audited declarations) with Stage 832. No earlier module is changed.
+- `docs/RELEASE_NOTES_2026-12-04_v2.15.md:6`. Count 676. Phrase: 676 modules. - Fresh build: the whole library (676 modules) was built in CI before release: `Build completed successfully`,
+- `docs/RELEASE_NOTES_2026-12-04_v2.16.md:3`. Count 676. Phrase: 676 modules. Extends v2.15 (676 modules, 4,702 audited declarations) with Stages 833–840. No earlier module is changed.
+- `docs/RELEASE_NOTES_2026-12-04_v2.16.md:3`. Count 4,702. Phrase: 4,702 audited declarations. Extends v2.15 (676 modules, 4,702 audited declarations) with Stages 833–840. No earlier module is changed.
+- `docs/RELEASE_NOTES_2026-12-04_v2.16.md:6`. Count 684. Phrase: 684 modules. - Fresh build: the whole library (684 modules) was built in CI before release: `Build completed successfully`,
+- `docs/RELEASE_NOTES_2026-12-04_v2.9.md:3`. Count 602. Phrase: 602 modules. Extends v2.8 (602 modules, 4,268 audited declarations) with Stages 763–794.
+- `docs/RELEASE_NOTES_2026-12-04_v2.9.md:3`. Count 4,268. Phrase: 4,268 audited declarations. Extends v2.8 (602 modules, 4,268 audited declarations) with Stages 763–794.
+- `docs/RELEASE_NOTES_2026-12-04_v2.9.md:8`. Count 632. Phrase: 632 modules. - Fresh build: the whole library (632 modules) was built from source in CI on 3 December 2026:
+- `docs/RELEASE_NOTES_2026-12-04_v2.9.md:9`. Count 4,458. Phrase: 4,458 audited declarations. `Build completed successfully`, 0 errors, no `sorryAx`, and all 4,458 audited declarations on
+- `docs/RELEASE_NOTES_2026-12-05_v2.17.md:3`. Count 684. Phrase: 684 modules. Extends v2.16 (684 modules, 4,769 audited declarations) with Stages 841–845. No earlier module is changed.
+- `docs/RELEASE_NOTES_2026-12-05_v2.17.md:3`. Count 4,769. Phrase: 4,769 audited declarations. Extends v2.16 (684 modules, 4,769 audited declarations) with Stages 841–845. No earlier module is changed.
+- `docs/RELEASE_NOTES_2026-12-05_v2.17.md:6`. Count 689. Phrase: 689 modules. - Fresh build: the whole library (689 modules) was built in CI before release: `Build completed successfully`,
+- `docs/RELEASE_NOTES_2026-12-06_v2.18.md:3`. Count 689. Phrase: 689 modules. Extends v2.17 (689 modules, 4,798 audited declarations) with Stages 846–851. No earlier module is changed.
+- `docs/RELEASE_NOTES_2026-12-06_v2.18.md:3`. Count 4,798. Phrase: 4,798 audited declarations. Extends v2.17 (689 modules, 4,798 audited declarations) with Stages 846–851. No earlier module is changed.
+- `docs/RELEASE_NOTES_2026-12-06_v2.18.md:6`. Count 695. Phrase: 695 modules. - Fresh build: the whole library (695 modules) was built in CI before release: `Build completed successfully`,
+- `docs/RELEASE_NOTES_2026-12-08_v2.19.md:3`. Count 695. Phrase: 695 modules. Extends v2.18 (695 modules, 4,841 audited declarations) with Stages 852–857. No earlier module is changed.
+- `docs/RELEASE_NOTES_2026-12-08_v2.19.md:3`. Count 4,841. Phrase: 4,841 audited declarations. Extends v2.18 (695 modules, 4,841 audited declarations) with Stages 852–857. No earlier module is changed.
+- `docs/RELEASE_NOTES_2026-12-08_v2.19.md:6`. Count 701. Phrase: 701 modules. - Fresh build: the whole library (701 modules) was built in CI before release: `Build completed successfully`,
+- `docs/RELEASE_NOTES_2026-12-08_v2.20.md:3`. Count 701. Phrase: 701 modules. Extends v2.19 (701 modules, 4,885 audited declarations) with Stages 858–870 (13 modules, 91 audited
+- `docs/RELEASE_NOTES_2026-12-08_v2.20.md:3`. Count 4,885. Phrase: 4,885 audited declarations. Extends v2.19 (701 modules, 4,885 audited declarations) with Stages 858–870 (13 modules, 91 audited
+- `docs/RELEASE_NOTES_2026-12-10_v2.21.md:3`. Count 714. Phrase: 714 modules. Extends v2.20 (714 modules, 4,976 audited declarations) with Stages 872–877 (6 modules, 28 audited
+- `docs/RELEASE_NOTES_2026-12-10_v2.21.md:3`. Count 4,976. Phrase: 4,976 audited declarations. Extends v2.20 (714 modules, 4,976 audited declarations) with Stages 872–877 (6 modules, 28 audited
+- `docs/RELEASE_NOTES_2026-12-11_v2.22.md:3`. Count 720. Phrase: 720 modules. Extends v2.21 (720 modules, 5,004 audited declarations) with Stages 878–881 (4 modules, 21 audited
+- `docs/RELEASE_NOTES_2026-12-11_v2.22.md:3`. Count 5,004. Phrase: 5,004 audited declarations. Extends v2.21 (720 modules, 5,004 audited declarations) with Stages 878–881 (4 modules, 21 audited
+- `docs/RELEASE_NOTES_2026-12-11_v2.23.md:3`. Count 724. Phrase: 724 modules. Extends v2.22 (724 modules, 5,025 audited declarations) with Stage 882 (1 module, 13 audited
+- `docs/RELEASE_NOTES_2026-12-11_v2.23.md:3`. Count 5,025. Phrase: 5,025 audited declarations. Extends v2.22 (724 modules, 5,025 audited declarations) with Stage 882 (1 module, 13 audited
+- `docs/RELEASE_NOTES_2026-12-11_v2.24.md:3`. Count 725. Phrase: 725 modules. Extends v2.23 (725 modules, 5,038 audited declarations) with Stages 883–906 (24 modules, 174 audited
+- `docs/RELEASE_NOTES_2026-12-11_v2.24.md:3`. Count 5,038. Phrase: 5,038 audited declarations. Extends v2.23 (725 modules, 5,038 audited declarations) with Stages 883–906 (24 modules, 174 audited
+- `docs/RELEASE_NOTES_2026-12-11_v2.25.md:3`. Count 749. Phrase: 749 modules. Extends v2.24 (749 modules, 5,212 audited declarations) with Stages 907–918 (12 modules, 63 audited
+- `docs/RELEASE_NOTES_2026-12-11_v2.25.md:3`. Count 5,212. Phrase: 5,212 audited declarations. Extends v2.24 (749 modules, 5,212 audited declarations) with Stages 907–918 (12 modules, 63 audited
+- `docs/RELEASE_NOTES_2026-12-11_v2.26.md:3`. Count 761. Phrase: 761 modules. Extends v2.25 (761 modules, 5,275 audited declarations) with Stages 919–942 (24 modules, 84
+- `docs/RELEASE_NOTES_2026-12-11_v2.26.md:3`. Count 5,275. Phrase: 5,275 audited declarations. Extends v2.25 (761 modules, 5,275 audited declarations) with Stages 919–942 (24 modules, 84
+- `docs/RELEASE_NOTES_2026-12-11_v2.27.md:3`. Count 785. Phrase: 785 modules. Extends v2.26 (785 modules, 5,359 audited declarations) with Stages 943–962 (20 modules, 77 audited
+- `docs/RELEASE_NOTES_2026-12-11_v2.27.md:3`. Count 5,359. Phrase: 5,359 audited declarations. Extends v2.26 (785 modules, 5,359 audited declarations) with Stages 943–962 (20 modules, 77 audited
+- `docs/RELEASE_NOTES_2026-12-11_v2.28.md:3`. Count 805. Phrase: 805 modules. Extends v2.27 (805 modules, 5,436 audited declarations) with Stages 963–983 (21 modules, 83 audited
+- `docs/RELEASE_NOTES_2026-12-11_v2.28.md:3`. Count 5,436. Phrase: 5,436 audited declarations. Extends v2.27 (805 modules, 5,436 audited declarations) with Stages 963–983 (21 modules, 83 audited
+- `docs/RELEASE_NOTES_2026-12-12_v2.29.md:3`. Count 826. Phrase: 826 modules. Extends v2.28 (826 modules, 5,519 audited declarations) with Stages 984–1039 (58 modules, 934 audited
+- `docs/RELEASE_NOTES_2026-12-12_v2.29.md:3`. Count 5,519. Phrase: 5,519 audited declarations. Extends v2.28 (826 modules, 5,519 audited declarations) with Stages 984–1039 (58 modules, 934 audited
+- `docs/RELEASE_NOTES_2026-12-12_v2.29.md:63`. Count 105. Phrase: 105 declarations. ### Part II. Ramsey with partial depreciation (995–1002, 8 modules, 105 declarations)
+- `docs/RELEASE_NOTES_2026-12-12_v2.29.md:88`. Count 100. Phrase: 100 declarations. ### Part III. Labour chosen along the transition (1003–1009, 7 modules, 100 declarations)
+- `docs/RELEASE_NOTES_2026-12-12_v2.29.md:108`. Count 152. Phrase: 152 declarations. ### Part IV. The integrated economy (1010–1017, 8 modules, 152 declarations)
+- `docs/RELEASE_NOTES_2026-12-12_v2.29.md:132`. Count 168. Phrase: 168 declarations. ### Part V. From finite to infinite horizon (1018–1023, 8 modules, 168 declarations)
+- `docs/RELEASE_NOTES_2026-12-12_v2.29.md:181`. Count 233. Phrase: 233 declarations. ### Part VII. Extensions (1029–1039, 11 modules, 233 declarations)
+- `docs/RELEASE_NOTES_2026-12-13_v2.30.md:3`. Count 884. Phrase: 884 modules. Extends v2.29 (884 modules, 6,453 audited declarations) with Stages 1040–1119 (77 modules, 465 audited
+- `docs/RELEASE_NOTES_2026-12-13_v2.30.md:3`. Count 6,453. Phrase: 6,453 audited declarations. Extends v2.29 (884 modules, 6,453 audited declarations) with Stages 1040–1119 (77 modules, 465 audited
+- `docs/RELEASE_NOTES_2026-12-16_v2.31.md:3`. Count 1,162. Phrase: 1,162 Lean modules. Stages up to 1316 integrated. 1,162 Lean modules, 9,323 audited
+- `docs/RELEASE_NOTES_2026-12-16_v2.31.md:3`. Count 1316. Phrase: up to 1316. Stages up to 1316 integrated. 1,162 Lean modules, 9,323 audited
+- `docs/RELEASE_NOTES_2026-12-16_v2.32.md:3`. Count 1,262. Phrase: 1,262 Lean modules. Stages up to 1416 integrated. 1,262 Lean modules, 12,561 audited
+- `docs/RELEASE_NOTES_2026-12-16_v2.32.md:3`. Count 1416. Phrase: up to 1416. Stages up to 1416 integrated. 1,262 Lean modules, 12,561 audited
+- `docs/RELEASE_NOTES_2026-12-16_v2.33.md:3`. Count 1,500. Phrase: 1,500 Lean modules. Stages up to 1666 integrated. 1,500 Lean modules, 13,909 audited
+- `docs/RELEASE_NOTES_2026-12-16_v2.33.md:3`. Count 1666. Phrase: up to 1666. Stages up to 1666 integrated. 1,500 Lean modules, 13,909 audited
+- `docs/RELEASE_NOTES_2026-12-17_v2.34.md:3`. Count 1,615. Phrase: 1,615 Lean modules. Stages up to 1781 integrated. 1,615 Lean modules, 14,782 audited
+- `docs/RELEASE_NOTES_2026-12-17_v2.34.md:3`. Count 1781. Phrase: up to 1781. Stages up to 1781 integrated. 1,615 Lean modules, 14,782 audited
+- `docs/RELEASE_NOTES_2026-12-17_v2.35.md:3`. Count 1,618. Phrase: 1,618 Lean modules. Stages up to 1784 integrated. 1,618 Lean modules, 14,799 audited
+- `docs/RELEASE_NOTES_2026-12-17_v2.35.md:3`. Count 1784. Phrase: up to 1784. Stages up to 1784 integrated. 1,618 Lean modules, 14,799 audited
+- `docs/RELEASE_NOTES_2026-12-17_v2.35.md:467`. Count 199. Phrase: 199 modules. Lean in the 199 modules: 1513 theorems and lemmas, 320 definitions and
+- `docs/RELEASE_NOTES_2026-12-17_v2.35.md:933`. Count 1615. Phrase: 1615 modules. Manifest harvested from that build: 1615 modules, 14782 audited
+- `docs/RELEASE_NOTES_2026-12-17_v2.35.md:934`. Count 1781. Phrase: latest stage 1781. declarations, latest stage 1781. verify_release PASS.
+- `docs/RELEASE_NOTES_2026-12-17_v2.35.md:953`. Count 1615. Phrase: 1615 modules. Counts earned by harvest: 1615 modules, 14782 audited declarations
+- `docs/RELEASE_NOTES_2026-12-17_v2.35.md:953`. Count 14782. Phrase: 14782 audited declarations. Counts earned by harvest: 1615 modules, 14782 audited declarations
+- `docs/RELEASE_NOTES_2026-12-17_v2.35.md:954`. Count 1781. Phrase: latest stage 1781. by the manifest regex, latest stage 1781. Full CI lake build run
+- `docs/RELEASE_NOTES_NEXT.md:5`. Count 18,531. Phrase: 18,531 audited declarations. Main through Stage 2040 has 1,890 modules and 18,531 audited declarations.
+- `docs/RELEASE_NOTES_NEXT.md:7`. Count 1784. Phrase: through Stage 1784. Latest published release remains v2.35 through Stage 1784.
+- `docs/RELEASE_NOTES_NEXT.md:8`. Count 1,618. Phrase: 1,618 modules. It has 1,618 modules and 14,799 audited declarations.
+- `docs/RELEASE_NOTES_NEXT.md:8`. Count 14,799. Phrase: 14,799 audited declarations. It has 1,618 modules and 14,799 audited declarations.
+- `docs/RELEASE_NOTES_NEXT.md:529`. Count 199. Phrase: 199 modules. Lean in the 199 modules: 1513 theorems and lemmas, 320 definitions and
+- `docs/RELEASE_NOTES_NEXT.md:995`. Count 1615. Phrase: 1615 modules. Manifest harvested from that build: 1615 modules, 14782 audited
+- `docs/RELEASE_NOTES_NEXT.md:996`. Count 1781. Phrase: latest stage 1781. declarations, latest stage 1781. verify_release PASS.
+- `docs/RELEASE_NOTES_NEXT.md:1015`. Count 1615. Phrase: 1615 modules. Counts earned by harvest: 1615 modules, 14782 audited declarations
+- `docs/RELEASE_NOTES_NEXT.md:1015`. Count 14782. Phrase: 14782 audited declarations. Counts earned by harvest: 1615 modules, 14782 audited declarations
+- `docs/RELEASE_NOTES_NEXT.md:1016`. Count 1781. Phrase: latest stage 1781. by the manifest regex, latest stage 1781. Full CI lake build run
+- `docs/RELEASE_NOTES_NEXT.md:1392`. Count 1,640. Phrase: 1,640 modules. - Evidence manifest harvested through Stage 1806: 1,640 modules, 14,940 audited declarations. Gate CI 133 at 5edd684 SUCCESS both jobs: retained evidence and fresh build 1,640 modules, 14,940 declarations, standard axiom
+- `docs/RELEASE_NOTES_NEXT.md:1392`. Count 14,940. Phrase: 14,940 audited declarations. - Evidence manifest harvested through Stage 1806: 1,640 modules, 14,940 audited declarations. Gate CI 133 at 5edd684 SUCCESS both jobs: retained evidence and fresh build 1,640 modules, 14,940 declarations, standard axiom
+- `docs/RELEASE_NOTES_NEXT.md:1392`. Count 1,640. Phrase: 1,640 modules. - Evidence manifest harvested through Stage 1806: 1,640 modules, 14,940 audited declarations. Gate CI 133 at 5edd684 SUCCESS both jobs: retained evidence and fresh build 1,640 modules, 14,940 declarations, standard axiom
+- `docs/RELEASE_NOTES_NEXT.md:1392`. Count 14,940. Phrase: 14,940 declarations. - Evidence manifest harvested through Stage 1806: 1,640 modules, 14,940 audited declarations. Gate CI 133 at 5edd684 SUCCESS both jobs: retained evidence and fresh build 1,640 modules, 14,940 declarations, standard axiom
+- `docs/RELEASE_NOTES_NEXT.md:1392`. Count 1806. Phrase: through Stage 1806. - Evidence manifest harvested through Stage 1806: 1,640 modules, 14,940 audited declarations. Gate CI 133 at 5edd684 SUCCESS both jobs: retained evidence and fresh build 1,640 modules, 14,940 declarations, standard axiom
+- `docs/RELEASE_NOTES_NEXT.md:1399`. Count 1,643. Phrase: 1,643 modules. - CI 134 at 9178d8e: fresh build and axiom audit SUCCESS (10,704 jobs); retained evidence failed only on the stale Stage 1806 manifest. Evidence harvested from the CI 134 build log through Stage 1809: 1,643 modules, 14,9
+- `docs/RELEASE_NOTES_NEXT.md:1399`. Count 14,964. Phrase: 14,964 audited declarations. - CI 134 at 9178d8e: fresh build and axiom audit SUCCESS (10,704 jobs); retained evidence failed only on the stale Stage 1806 manifest. Evidence harvested from the CI 134 build log through Stage 1809: 1,643 modules, 14,9
+- `docs/RELEASE_NOTES_NEXT.md:1399`. Count 1809. Phrase: through Stage 1809. - CI 134 at 9178d8e: fresh build and axiom audit SUCCESS (10,704 jobs); retained evidence failed only on the stale Stage 1806 manifest. Evidence harvested from the CI 134 build log through Stage 1809: 1,643 modules, 14,9
+- `docs/RELEASE_NOTES_NEXT.md:1408`. Count 1,646. Phrase: 1,646 modules. - Evidence harvested from CI 139 fresh build at the repair head: 1,646 modules, 14,982 audited declarations, latest stage 1812, verify_release and check_build_log PASS. Gate CI on the harvest head follows; no merge or pu
+- `docs/RELEASE_NOTES_NEXT.md:1408`. Count 14,982. Phrase: 14,982 audited declarations. - Evidence harvested from CI 139 fresh build at the repair head: 1,646 modules, 14,982 audited declarations, latest stage 1812, verify_release and check_build_log PASS. Gate CI on the harvest head follows; no merge or pu
+- `docs/RELEASE_NOTES_NEXT.md:1408`. Count 1812. Phrase: latest stage 1812. - Evidence harvested from CI 139 fresh build at the repair head: 1,646 modules, 14,982 audited declarations, latest stage 1812, verify_release and check_build_log PASS. Gate CI on the harvest head follows; no merge or pu
+- `docs/RELEASE_NOTES_NEXT.md:1415`. Count 1,655. Phrase: 1,655 modules. - Evidence harvested: 1,655 modules, 15,107 audited declarations, latest stage 1812, verify_release PASS. Bridges and deprecation modules compiled whole-module locally, 0 errors, 0 warnings, standard axioms only; gap-pat
+- `docs/RELEASE_NOTES_NEXT.md:1415`. Count 15,107. Phrase: 15,107 audited declarations. - Evidence harvested: 1,655 modules, 15,107 audited declarations, latest stage 1812, verify_release PASS. Bridges and deprecation modules compiled whole-module locally, 0 errors, 0 warnings, standard axioms only; gap-pat
+- `docs/RELEASE_NOTES_NEXT.md:1415`. Count 1812. Phrase: latest stage 1812. - Evidence harvested: 1,655 modules, 15,107 audited declarations, latest stage 1812, verify_release PASS. Bridges and deprecation modules compiled whole-module locally, 0 errors, 0 warnings, standard axioms only; gap-pat
+- `docs/RELEASE_NOTES_NEXT.md:1441`. Count 1,668. Phrase: 1,668 modules. manifest 1,668 modules / 15,179 audited declarations / latest stage 1820.
+- `docs/RELEASE_NOTES_NEXT.md:1441`. Count 15,179. Phrase: 15,179 audited declarations. manifest 1,668 modules / 15,179 audited declarations / latest stage 1820.
+- `docs/RELEASE_NOTES_NEXT.md:1441`. Count 1820. Phrase: latest stage 1820. manifest 1,668 modules / 15,179 audited declarations / latest stage 1820.
+- `docs/RELEASE_NOTES_NEXT.md:1479`. Count 1,728. Phrase: 1,728 modules. `closure-phases-b-j` in this round; manifest 1,728 modules /
+- `docs/RELEASE_NOTES_NEXT.md:1480`. Count 15,502. Phrase: 15,502 audited declarations. 15,502 audited declarations / latest stage 1880. Draft-check CI on
+- `docs/RELEASE_NOTES_NEXT.md:1480`. Count 1880. Phrase: latest stage 1880. 15,502 audited declarations / latest stage 1880. Draft-check CI on
+- `docs/RELEASE_NOTES_NEXT.md:1490`. Count 1,888. Phrase: 1,888 modules. Manifest 1,888 modules / 16,265 audited declarations / latest
+- `docs/RELEASE_NOTES_NEXT.md:1490`. Count 16,265. Phrase: 16,265 audited declarations. Manifest 1,888 modules / 16,265 audited declarations / latest
+- `docs/RELEASE_NOTES_NEXT.md:1503`. Count 1,888. Phrase: 1,888 modules. counts now state main at 1,888 modules and 16,265 audited
+- `docs/ROADMAP.md:7`. Count 961. Phrase: 961 Lean modules. Release v2.30: 961 Lean modules, 6,918 audited declarations, Stages up to 1119, Stage 871 unused.
+- `docs/ROADMAP.md:7`. Count 6,918. Phrase: 6,918 audited declarations. Release v2.30: 961 Lean modules, 6,918 audited declarations, Stages up to 1119, Stage 871 unused.
+- `docs/ROADMAP.md:7`. Count 1119. Phrase: up to 1119. Release v2.30: 961 Lean modules, 6,918 audited declarations, Stages up to 1119, Stage 871 unused.
+- `docs/ROADMAP.md:8`. Count 988. Phrase: 988 Lean modules. This branch (`closure-1060`) adds Stages 1120–1146, unreleased: 988 Lean modules and 7,101
+- `docs/WHAT_THE_MATHS_SHOWS.md:66`. Count 961. Phrase: 961 Lean modules. - **Scale (historical v2.30).** 961 Lean modules and 6,918 audited results, each resting only on the three standard
+- `docs/WHAT_THE_MATHS_SHOWS.md:66`. Count 6,918. Phrase: 6,918 audited results. - **Scale (historical v2.30).** 961 Lean modules and 6,918 audited results, each resting only on the three standard
+- `docs/WHAT_THE_MATHS_SHOWS.md:194`. Count 249. Phrase: up to 249. ## 9. Funding mechanism and money (Stages up to 249)
+- `docs/release-notes/v2.36-draft.md:9`. Count 18,531. Phrase: 18,531 audited declarations. Main has 1,890 modules. Main has 18,531 audited declarations. The latest stage on main is 2040.
+- `docs/release-notes/v2.36-draft.md:11`. Count 1,618. Phrase: 1,618 modules. Latest published release v2.35 has 1,618 modules. It has 14,799 audited declarations.
+- `docs/release-notes/v2.36-draft.md:11`. Count 14,799. Phrase: 14,799 audited declarations. Latest published release v2.35 has 1,618 modules. It has 14,799 audited declarations.
+- `docs/release-notes/v2.36-draft.md:15`. Count 160. Phrase: 160 modules. Stages 1881 to 1960 cover private verification and verifiable AI. Stages 1961 to 2040 cover power architecture. Main has 160 modules in stages 1881 to 2040. Main has 818 audited declarations in those stages after backfil
+- `docs/release-notes/v2.36-draft.md:15`. Count 818. Phrase: 818 audited declarations. Stages 1881 to 1960 cover private verification and verifiable AI. Stages 1961 to 2040 cover power architecture. Main has 160 modules in stages 1881 to 2040. Main has 818 audited declarations in those stages after backfil
+- `docs/release-notes/v2.36-draft.md:23`. Count 339. Phrase: 339 declarations. The main manifest names 339 declarations with PARTIAL in the name. It names 2,077 declarations with NEGATIVE in the name. It names 2,415 declarations with witness in the name. These are name counts. They are not label co
+- `docs/release-notes/v2.36-draft.md:23`. Count 2,077. Phrase: 2,077 declarations. The main manifest names 339 declarations with PARTIAL in the name. It names 2,077 declarations with NEGATIVE in the name. It names 2,415 declarations with witness in the name. These are name counts. They are not label co
+- `docs/release-notes/v2.36-draft.md:23`. Count 2,415. Phrase: 2,415 declarations. The main manifest names 339 declarations with PARTIAL in the name. It names 2,077 declarations with NEGATIVE in the name. It names 2,415 declarations with witness in the name. These are name counts. They are not label co
+- `docs/roie/MERGE_DECISION_BRIEF_1785_1812.md:3`. Count 1820. Phrase: through Stage 1820. > Status sync 2026-12-19: main is at `a707b8a` through Stage 1820
+- `docs/roie/MERGE_DECISION_BRIEF_1785_1812.md:4`. Count 1,668. Phrase: 1,668 modules. > (main CI run 50444603887 SUCCESS; manifest 1,668 modules / 15,179
+- `docs/roie/MERGE_DECISION_BRIEF_1785_1812.md:23`. Count 1,646. Phrase: 1,646 modules. SUCCESS both jobs; manifest 1,646 modules / 14,982 audited declarations /
+- `docs/roie/MERGE_DECISION_BRIEF_1785_1812.md:23`. Count 14,982. Phrase: 14,982 audited declarations. SUCCESS both jobs; manifest 1,646 modules / 14,982 audited declarations /
+- `docs/roie/MERGE_DECISION_BRIEF_1785_1812.md:63`. Count 1,646. Phrase: 1,646 modules. `verify_release` and `check_build_log` in agreement (1,646 modules, 14,982
+- `docs/roie/MERGE_DECISION_BRIEF_1785_1812.md:162`. Count 1784. Phrase: through stage 1784. main** through stage 1784 (ownership versions, viability notions, ESC
+- `docs/roie/MERGE_DECISION_BRIEF_1785_1812.md:228`. Count 1784. Phrase: through 1784. untranslated definitions sit unheld in main through 1784. That asymmetry
+- `docs/roie/MERGE_DECISION_BRIEF_1785_1812.md:464`. Count 1784. Phrase: through 1784. definitions already sit in main through 1784; holding only the stages
+- `docs/roie/ONTOLOGY_REGISTRY.md:3`. Count 1820. Phrase: through Stage 1820. > Status sync 2026-12-19: main is at `a707b8a` through Stage 1820
+- `docs/roie/ONTOLOGY_REGISTRY.md:4`. Count 1,668. Phrase: 1,668 modules. > (main CI run 50444603887 SUCCESS; manifest 1,668 modules / 15,179
+- `docs/roie/ONTOLOGY_REGISTRY.md:20`. Count 1,646. Phrase: 1,646 modules. both jobs, manifest 1,646 modules / 14,982 audited declarations /
+- `docs/roie/ONTOLOGY_REGISTRY.md:20`. Count 14,982. Phrase: 14,982 audited declarations. both jobs, manifest 1,646 modules / 14,982 audited declarations /
+- `docs/roie/ONTOLOGY_REGISTRY.md:22`. Count 1784. Phrase: through stage 1784. 10 PARTIAL. Main remains v2.35 through stage 1784. Green CI certifies the
+- `docs/roie/OVERLAP_AUDIT_1881_1888.md:110`. Count 1813. Phrase: through 1813. | Integration | One canonical path through 1813–1888 (1888 capstone) |
+- `docs/roie/OVERLAP_AUDIT_1889_1896.md:39`. Count 1889. Phrase: through 1889. through 1889's imports of the Phase B and Wave I capstones).
+- `docs/roie/OVERLAP_AUDIT_1905_1912.md:45`. Count 1909. Phrase: through 1909. re-run through 1909, composing Phase D theorems on the same gate and
+- `docs/roie/OVERLAP_AUDIT_1905_1912.md:78`. Count 1909. Phrase: through 1909. receipt with correction through 1909; Phase D `Appeal` is over an
+- `docs/roie/OVERLAP_AUDIT_1945_1952.md:51`. Count 1912. Phrase: through 1912. composed through 1912 hollow audit.
+- `docs/roie/OVERLAP_AUDIT_2025_2032.md:45`. Count 1990. Phrase: through 1990. matrix/separation through 1990; amendment legitimacy OPEN (1849).
+- `docs/roie/OVERLAP_AUDIT_2025_2032.md:91`. Count 2024. Phrase: through 2024. Supersedes every drafting-time statement above that a predecessor capstone was uncompiled, absent, undrafted or not imported, and every interface/rewire-owed statement for this wave. `CollectiveBargainingAndWorkerPower20
+- `docs/roie/OVERLAP_AUDIT_2025_2032.md:91`. Count 2024. Phrase: through 2024. Supersedes every drafting-time statement above that a predecessor capstone was uncompiled, absent, undrafted or not imported, and every interface/rewire-owed statement for this wave. `CollectiveBargainingAndWorkerPower20
+- `docs/roie/ROIE_SPECIFICATION.md:4`. Count 1820. Phrase: through Stage 1820. > Status sync 2026-12-19: main is at `a707b8a` through Stage 1820
+- `docs/roie/ROIE_SPECIFICATION.md:5`. Count 1,668. Phrase: 1,668 modules. > (main CI run 50444603887 SUCCESS; manifest 1,668 modules / 15,179
+- `docs/roie/ROIE_SPECIFICATION.md:37`. Count 1784. Phrase: through stage 1784. v2.35 through stage 1784, stages 1813/1814 remain frozen, and nothing is
+- `docs/roie/SEMANTIC_SPEC_PILOT_1810_1812.md:3`. Count 1820. Phrase: through Stage 1820. > Status sync 2026-12-19: main is at `a707b8a` through Stage 1820
+- `docs/roie/SEMANTIC_SPEC_PILOT_1810_1812.md:4`. Count 1,668. Phrase: 1,668 modules. > (main CI run 50444603887 SUCCESS; manifest 1,668 modules / 15,179
+- `docs/roie/SEMANTIC_SPEC_PILOT_1810_1812.md:31`. Count 1,646. Phrase: 1,646 modules. gate CI 140 SUCCESS both jobs, manifest 1,646 modules / 14,982 audited
+- `docs/roie/SEMANTIC_SPEC_PILOT_1810_1812.md:570`. Count 1810. Phrase: through 1810. 1803/1807/1808/1809 through 1810's import chain, so the import
+- `docs/roie/TRANSLATION_LOSS_LEDGER.md:3`. Count 1820. Phrase: through Stage 1820. > Status sync 2026-12-19: main is at `a707b8a` through Stage 1820
+- `docs/roie/TRANSLATION_LOSS_LEDGER.md:4`. Count 1,668. Phrase: 1,668 modules. > (main CI run 50444603887 SUCCESS; manifest 1,668 modules / 15,179
+- `docs/stages/1019_ReproductionBridge.md:59`. Count 874. Phrase: through Stage 874. equilibrium allocation on those stationary primitives (consumption, storage through Stage 874's
+- `docs/stages/1021_InfiniteOptimal.md:7`. Count 1020. Phrase: through Stage 1020. (`Topology/Berge.lean`, through Stage 1020's `HorizonOptimal`) and the pattern of propagating a
+- `docs/stages/1059_EvidenceFinancing.md:14`. Count 1054. Phrase: through Stage 1054. **Built on.** Stages 821, 824, and 855 through Stage 1054.
+- `docs/stages/1109_ReproductionEquilibrium.md:18`. Count 1019. Phrase: through Stage 1019. **Built on.** Stage 1015 (`exists_unique`, `sstar_intensity`), Stage 1019 (`stationary_reproduction`, `ownership_prices_apply`, `pi_nonneg_iff`, `pi_sstar`), Stage 1106 (`constant_plan_optimal`), Stage 1009 (`sstar`, `ss
+- `docs/stages/1118_StochasticOptimal.md:18`. Count 277. Phrase: through Stage 277. **Built on.** Stage 1108 (the setting), Stage 1040 (`Stochastic`, `expect`), Stage 258 (`blackwell_fixed_point`, through Stage 277's copy), Stage 1114 (the `val`, `tail`, `split` argument, here with production).
+- `docs/stages/1151_ComputeCapacityUtilisation.md:27`. Count 1133. Phrase: through Stage 1133. Output and input stocks supplied; prices only through Stage 1133's instantiation; no dispatch, scheduling or choice derived.
+- `docs/stages/1167_ComputeAugmentedProduction.md:14`. Count 1166. Phrase: Through Stage 1166. Through Stage 1166 compute is a consumption/spending good (Stage 1146's
+- `docs/stages/1173_FirmComputeInvestmentFunding.md:24`. Count 1149. Phrase: through Stage 1149. buffer fitting inside actual funds (`financeable_iff` through Stage 1149
+- `docs/stages/1189_CorrelatedComputeShockLaw.md:117`. Count 1150. Phrase: through Stage 1150. a threshold `D`) rather than through Stage 1150's dated
+- `docs/stages/1195_StationaryDistributionComputeGE.md:128`. Count 1190. Phrase: through Stage 1190. directly; both are transitive through Stage 1190 but are named
+- `docs/stages/1211_ComputeLiquidityCapitalCallEquilibrium.md:9`. Count 1210. Phrase: Through Stage 1210. Through Stage 1210 the compute enterprise can be subscribed (Stage
+- `docs/stages/1212_OptimalComputeRetentionPayout.md:11`. Count 1207. Phrase: Through Stage 1207. Through Stage 1207 subscriptions clear and retained cash enters the
+- `docs/stages/1213_ComputeSecondaryOwnershipMarket.md:88`. Count 1210. Phrase: through Stage 1210. through Stage 1210's fair issue price plus the abstract
+- `docs/stages/1214_ComputeSupplierOwnerLossPriority.md:72`. Count 1201. Phrase: through 1201. `SolvencyByConstruction` cited through 1201's imports. Named arguments on
+- `docs/stages/1230_ComputeConstitutionalAmendments.md:115`. Count 1228. Phrase: through 1228. are in `formal/`; 1227 is reached through 1228 (`votePath`,
+- `docs/stages/1230_ComputeConstitutionalAmendments.md:116`. Count 1229. Phrase: through 1229. `toRepeated`), 1181 through 1229/1228 (`sharePath`,
+- `docs/stages/1233_ComputeParticipationAccessGovernance.md:128`. Count 1062. Phrase: through 1062. restated; attest-margin legs run through 1062 recognition,
+- `docs/stages/1236_SeparationOfComputePowers.md:82`. Count 1228. Phrase: through Stage 1228. frozen voted rule (Stages 1127/1145 through Stage 1228
+- `docs/stages/1239_OperatorBestResponseCorrespondence.md:119`. Count 1153. Phrase: through Stage 1153. single-coordinate deviation rather than through Stage 1153
+- `docs/stages/1243_ComputeBudgetWalrasConsistency.md:35`. Count 1240. Phrase: through Stage 1240. household exhaustion (Stage 1172 through Stage 1240), firm
+- `docs/stages/1244_FiniteHorizonComputeEquilibriumExistence.md:78`. Count 1238. Phrase: through Stage 1238. clearing plus induction through Stage 1238
+- `docs/stages/1246_ComputeEquilibriumViability.md:64`. Count 1156. Phrase: through Stage 1156. Stage 1139 `sustainable_iff` through Stage 1156
+- `docs/stages/1246_ComputeEquilibriumViability.md:153`. Count 1156. Phrase: through Stage 1156. 1237 state type. Viability is stated through Stage 1156's
+- `docs/stages/1255_EndogenousDateConsistency.md:52`. Count 1252. Phrase: through 1252. coherence through 1252/1254, boundary equalities from
+- `docs/stages/1267_AmendmentCycles.md:12`. Count 1253. Phrase: through Stage 1253. The cyclic payoff is **not realisable through Stage 1253's channels**
+- `docs/stages/1278_StochasticFiniteCRRA.md:94`. Count 1277. Phrase: through Stage 1277. only: `SetValuedGND` + `MaximumTheorem` through Stage 1277 interface;
+- `docs/stages/1279_StochasticContextFromChoices.md:52`. Count 1255. Phrase: through 1255. 1256 enter through 1255's derivation and cited legs.
+- `docs/stages/1298_DefaultFragility.md:98`. Count 1275. Phrase: through 1275. | Imports | Cited by qualified name | Trimmed to `DebtContractPrimitive`, `DebtCascade`, `ComputeEnterpriseResolution`, `ViabilityForever`; Stages 1139 and 1246 enter through 1275 and are named in the header |
+- `docs/stages/1323_ViabilityAndDomainBounds.md:148`. Count 1156. Phrase: through Stage 1156. `shortfall`/`required` through Stage 1156 -- signatures
+- `docs/stages/1325_EquilibriumCorrespondenceRegularity.md:78`. Count 1239. Phrase: through Stage 1239. `MaximumTheorem` enters through Stage 1239's dispatch
+- `docs/stages/1332_CompactStochasticCapitalState.md:25`. Count 1281. Phrase: through Stage 1281. `InvariantLaws.Stationary`, reached through Stage 1281.
+- `docs/stages/1336_StochasticEndogenousEquilibrium.md:35`. Count 1284. Phrase: through 1284. `law_solvent_not_pathwise`); Stage 1196 retained through 1284
+- `docs/stages/1341_StochasticGovernedEconomy.md:129`. Count 1040. Phrase: 1040 declarations. on cited Stage 1235/1287/1040 declarations (section-implicit
+- `docs/stages/1354_SocialChoiceAndWelfareCriteria.md:142`. Count 1267. Phrase: through Stage 1267. through Stage 1267 imports), Stage 1267 (`AmendmentCycles`).
+- `docs/stages/1357_UnifiedBoundaryAndFailureAtlas.md:125`. Count 1039. Phrase: through Stage 1039. through Stage 1039 (`BoundaryAtlas`), Stage 1032
+- `docs/stages/1359_BenchmarkEconomicModels.md:138`. Count 959. Phrase: through Stage 959. `others_d`); Stage 951 `SolowStep.kss` (through Stage 959); Stage 959
+- `docs/stages/1362_CanonicalModelArchitecture.md:120`. Count 105. Phrase: 105 modules. | Audit counts (292 orphans, 196/23/73, 105 modules, 184 bodies) in prose | Acyclicity consequences, wiring acceptance |
+- `docs/stages/1363_GlobalAssumptionAndDependencyAudit.md:64`. Count 202. Phrase: through 202. direct assumptions all clean, resting two hops down (through 202) on
+- `docs/stages/1364_FullFormalVerificationFreeze.md:16`. Count 988. Phrase: 988 modules. records `latest_stage = 1146`, 988 modules and 7101 audited
+- `docs/stages/1364_FullFormalVerificationFreeze.md:98`. Count 988. Phrase: 988 modules. 988 modules, 7101 audited endpoints). Stages 1362/1363 are
+- `docs/stages/1364_FullFormalVerificationFreeze.md:107`. Count 988. Phrase: 988 modules. | Manifest position 1146, frontier 1290, 988 modules, 7101 endpoints (documentation state) | Stale record not freeze-ready; 144 missing stages; coverage the sole failing leg |
+- `docs/stages/1364_FullFormalVerificationFreeze.md:133`. Count 988. Phrase: 988 modules. frontier; that 988 modules or 7101 endpoints describe the
+- `docs/stages/1365_EndToEndEconomicCaseStudy.md:84`. Count 1186. Phrase: through Stage 1186. boundary through Stage 1186 `no_borrowing_boundary`, holder
+- `docs/stages/1369_InputSubstitutionAndComplementarity.md:97`. Count 1170. Phrase: through 1170. (`EnergyAllocation`), and through 1170 Stages 1167/1169/1136 -
+- `docs/stages/1648_InfiniteHorizonJointLimit.md:64`. Count 1331. Phrase: through Stage 1331. | Binding package at every infinite date; aggregate saving as mass-weighted derived type saving, non-negative | Derived here by transport from Stage 1318 at horizon `t + 1` through Stage 1331 finite restrictions |
+- `docs/stages/1697_DeterministicTupleDegenerateStochastic.md:5`. Count 1666. Phrase: through Stage 1666. Integrated in v2.34. Base is v2.33 through Stage 1666: Stage
+- `docs/stages/1698_Markov1118Joint.md:5`. Count 1666. Phrase: through Stage 1666. Integrated in v2.34. Base is v2.33 through Stage 1666: Stage
+- `docs/stages/1699_PartialDepreciationStochasticJoint.md:5`. Count 1666. Phrase: through Stage 1666. Integrated in v2.34. Base is v2.33 through Stage 1666: Stage
+- `docs/stages/1700_PathIdentification1650.md:5`. Count 1666. Phrase: through Stage 1666. Integrated in v2.34. Base is v2.33 through Stage 1666: Stage
+- `docs/stages/1701_RetainedEarningsDerivedRule.md:5`. Count 1666. Phrase: through Stage 1666. Integrated in v2.34. Base is v2.33 through Stage 1666: Stage
+- `docs/stages/1702_InstitutionalSelectionDerived.md:5`. Count 1666. Phrase: through Stage 1666. Integrated in v2.34. Base is v2.33 through Stage 1666: Stage
+- `docs/stages/1703_GovernanceP9Coordinates.md:5`. Count 1666. Phrase: through Stage 1666. Integrated in v2.34. Base is v2.33 through Stage 1666: Stage
+- `docs/stages/1704_ContestabilityInTuple.md:5`. Count 1666. Phrase: through Stage 1666. Integrated in v2.34. Base is v2.33 through Stage 1666: Stage
+- `docs/stages/1705_InfiniteViabilityStochastic.md:5`. Count 1666. Phrase: through Stage 1666. Integrated in v2.34. Base is v2.33 through Stage 1666: Stage
+- `docs/stages/1706_StochasticInstitutionsGate.md:5`. Count 1666. Phrase: through Stage 1666. Integrated in v2.34. Base is v2.33 through Stage 1666: Stage
+- `docs/stages/1707_CommonCorrespondence.md:5`. Count 1666. Phrase: through Stage 1666. Integrated in v2.34. Base is v2.33 through Stage 1666: Stage
+- `docs/stages/1708_JointExistenceKernel.md:5`. Count 1666. Phrase: through Stage 1666. Integrated in v2.34. Base is v2.33 through Stage 1666: Stage
+- `docs/stages/1709_UniquenessMultiplicity.md:5`. Count 1666. Phrase: through Stage 1666. Integrated in v2.34. Base is v2.33 through Stage 1666: Stage
+- `docs/stages/1710_Original1028Instantiation.md:5`. Count 1666. Phrase: through Stage 1666. Integrated in v2.34. Base is v2.33 through Stage 1666: Stage
+- `docs/stages/1711_Compute1656Strengthened.md:5`. Count 1666. Phrase: through Stage 1666. Integrated in v2.34. Base is v2.33 through Stage 1666: Stage
+- `docs/stages/1712_SuppliedDerivedFinalAudit.md:5`. Count 1666. Phrase: through Stage 1666. Integrated in v2.34. Base is v2.33 through Stage 1666: Stage
+- `docs/stages/1713_NegativeAtlas.md:5`. Count 1666. Phrase: through Stage 1666. Integrated in v2.34. Base is v2.33 through Stage 1666: Stage
+- `docs/stages/1714_WitnessPanel.md:5`. Count 1666. Phrase: through Stage 1666. Integrated in v2.34. Base is v2.33 through Stage 1666: Stage
+- `docs/stages/1715_ReleaseBridge1665.md:5`. Count 1666. Phrase: through Stage 1666. Integrated in v2.34. Base is v2.33 through Stage 1666: Stage
+- `docs/stages/1716_ClosureCapstone.md:5`. Count 1666. Phrase: through Stage 1666. Integrated in v2.34. Base is v2.33 through Stage 1666: Stage
+- `docs/stages/1717_UniquenessConditionsJoint.md:5`. Count 1666. Phrase: through Stage 1666. Integrated in v2.34. Base is v2.33 through Stage 1666.
+- `docs/stages/1718_HeterogeneousAgentsJoint.md:5`. Count 1666. Phrase: through Stage 1666. Integrated in v2.34. Base is v2.33 through Stage 1666.
+- `docs/stages/1719_EntryExitJoint.md:5`. Count 1666. Phrase: through Stage 1666. Integrated in v2.34. Base is v2.33 through Stage 1666.
+- `docs/stages/1720_StochasticPartialDepreciationGeneral.md:5`. Count 1666. Phrase: through Stage 1666. Integrated in v2.34. Base is v2.33 through Stage 1666:
+- `docs/stages/1721_GovernanceBallotEquilibrium.md:5`. Count 1666. Phrase: through Stage 1666. Integrated in v2.34. Base is v2.33 through Stage 1666
+- `docs/stages/1722_ESCCanonicalJoin.md:5`. Count 1666. Phrase: through Stage 1666. Integrated in v2.34. Base is v2.33 through Stage 1666
+- `docs/stages/1723_MultiSectorDerivedCoordinates.md:5`. Count 1666. Phrase: through Stage 1666. Integrated in v2.34. Base is v2.33 through Stage 1666
+- `docs/stages/1724_PostWageDerivedCoordinates.md:5`. Count 1666. Phrase: through Stage 1666. Integrated in v2.34. Base is v2.33 through Stage 1666
+- `docs/stages/1739_GeneralUtilityClass.md:5`. Count 1666. Phrase: through Stage 1666. Integrated in v2.34. Base is v2.33 through Stage 1666
+- `docs/stages/1740_GeneralProduction.md:5`. Count 1666. Phrase: through Stage 1666. Integrated in v2.34. Base is v2.33 through Stage 1666
+- `docs/stages/1741_GeneralDepreciation.md:5`. Count 1666. Phrase: through Stage 1666. Integrated in v2.34. Base is v2.33 through Stage 1666
+- `docs/stages/1742_GeneralShocks.md:5`. Count 1666. Phrase: through Stage 1666. Integrated in v2.34. Base is v2.33 through Stage 1666
+- `docs/stages/1743_GeneralGovernance.md:5`. Count 1666. Phrase: through Stage 1666. Integrated in v2.34. Base is v2.33 through Stage 1666
+- `docs/stages/1744_GeneralOwnershipRights.md:5`. Count 1666. Phrase: through Stage 1666. Integrated in v2.34. Base is v2.33 through Stage 1666
+- `docs/stages/1745_GeneralPriceSystem.md:5`. Count 1666. Phrase: through Stage 1666. Integrated in v2.34. Base is v2.33 through Stage 1666
+- `docs/stages/1746_GeneralViabilityKernel.md:5`. Count 1666. Phrase: through Stage 1666. Integrated in v2.34. Base is v2.33 through Stage 1666
+- `docs/stages/1747_RegimeComparisonAtlas.md:5`. Count 1666. Phrase: through Stage 1666. Integrated in v2.34. Base is v2.33 through Stage 1666
+- `docs/stages/1748_GeneralityGate.md:5`. Count 1666. Phrase: through Stage 1666. Integrated in v2.34. Base is v2.33 through Stage 1666
+- `docs/stages/1772_PathIdentificationCanonical.md:16`. Count 1771. Phrase: 1771 modules. the Stage 1770/1771 modules is an integration step, not claimed.
+- `docs/stages/1773_BindingPriceOwnershipPrice.md:55`. Count 1771. Phrase: 1771 modules. | Price path along a full equilibrium path; identification with Stage 1770/1771 modules | Not claimed; integration |
+- `docs/stages/1782_StrongSavingImpossibility.md:11`. Count 1771. Phrase: through 1771. (1771 dated existence, 1117 constant-share through 1771) and
+- `docs/stages/2025_CollectiveBargainingAndWorkerPower2025.md:101`. Count 2024. Phrase: through 2024. Supersedes every drafting-time statement above that a predecessor capstone was not-yet-built, absent, undrafted or not imported, and every interface/rewire-owed statement for this wave. `CollectiveBargainingAndWorkerPowe
+- `docs/stages/2025_CollectiveBargainingAndWorkerPower2025.md:101`. Count 2024. Phrase: through 2024. Supersedes every drafting-time statement above that a predecessor capstone was not-yet-built, absent, undrafted or not imported, and every interface/rewire-owed statement for this wave. `CollectiveBargainingAndWorkerPowe
+- `docs/stages/2026_CompetitionAndInteroperabilityPower2026.md:101`. Count 2024. Phrase: through 2024. Supersedes every drafting-time statement above that a predecessor capstone was not-yet-built, absent, undrafted or not imported, and every interface/rewire-owed statement for this wave. `CollectiveBargainingAndWorkerPowe
+- `docs/stages/2026_CompetitionAndInteroperabilityPower2026.md:101`. Count 2024. Phrase: through 2024. Supersedes every drafting-time statement above that a predecessor capstone was not-yet-built, absent, undrafted or not imported, and every interface/rewire-owed statement for this wave. `CollectiveBargainingAndWorkerPowe
+- `docs/stages/2027_PublicInformationAndDataRights2027.md:101`. Count 2024. Phrase: through 2024. Supersedes every drafting-time statement above that a predecessor capstone was not-yet-built, absent, undrafted or not imported, and every interface/rewire-owed statement for this wave. `CollectiveBargainingAndWorkerPowe
+- `docs/stages/2027_PublicInformationAndDataRights2027.md:101`. Count 2024. Phrase: through 2024. Supersedes every drafting-time statement above that a predecessor capstone was not-yet-built, absent, undrafted or not imported, and every interface/rewire-owed statement for this wave. `CollectiveBargainingAndWorkerPowe
+- `docs/stages/2028_IndependentAuditAndVerificationCapacity2028.md:101`. Count 2024. Phrase: through 2024. Supersedes every drafting-time statement above that a predecessor capstone was not-yet-built, absent, undrafted or not imported, and every interface/rewire-owed statement for this wave. `CollectiveBargainingAndWorkerPowe
+- `docs/stages/2028_IndependentAuditAndVerificationCapacity2028.md:101`. Count 2024. Phrase: through 2024. Supersedes every drafting-time statement above that a predecessor capstone was not-yet-built, absent, undrafted or not imported, and every interface/rewire-owed statement for this wave. `CollectiveBargainingAndWorkerPowe
+- `docs/stages/2029_ConstitutionalDivisionOfPower2029.md:101`. Count 2024. Phrase: through 2024. Supersedes every drafting-time statement above that a predecessor capstone was not-yet-built, absent, undrafted or not imported, and every interface/rewire-owed statement for this wave. `CollectiveBargainingAndWorkerPowe
+- `docs/stages/2029_ConstitutionalDivisionOfPower2029.md:101`. Count 2024. Phrase: through 2024. Supersedes every drafting-time statement above that a predecessor capstone was not-yet-built, absent, undrafted or not imported, and every interface/rewire-owed statement for this wave. `CollectiveBargainingAndWorkerPowe
+- `docs/stages/2030_DemocraticAgendaAndParticipation2030.md:101`. Count 2024. Phrase: through 2024. Supersedes every drafting-time statement above that a predecessor capstone was not-yet-built, absent, undrafted or not imported, and every interface/rewire-owed statement for this wave. `CollectiveBargainingAndWorkerPowe
+- `docs/stages/2030_DemocraticAgendaAndParticipation2030.md:101`. Count 2024. Phrase: through 2024. Supersedes every drafting-time statement above that a predecessor capstone was not-yet-built, absent, undrafted or not imported, and every interface/rewire-owed statement for this wave. `CollectiveBargainingAndWorkerPowe
+- `docs/stages/2031_AppealCorrectionAndRemedy2031.md:101`. Count 2024. Phrase: through 2024. Supersedes every drafting-time statement above that a predecessor capstone was not-yet-built, absent, undrafted or not imported, and every interface/rewire-owed statement for this wave. `CollectiveBargainingAndWorkerPowe
+- `docs/stages/2031_AppealCorrectionAndRemedy2031.md:101`. Count 2024. Phrase: through 2024. Supersedes every drafting-time statement above that a predecessor capstone was not-yet-built, absent, undrafted or not imported, and every interface/rewire-owed statement for this wave. `CollectiveBargainingAndWorkerPowe
+- `docs/stages/2032_CountervailingPowerCapstone2032.md:101`. Count 2024. Phrase: through 2024. Supersedes every drafting-time statement above that a predecessor capstone was not-yet-built, absent, undrafted or not imported, and every interface/rewire-owed statement for this wave. `CollectiveBargainingAndWorkerPowe
+- `docs/stages/2032_CountervailingPowerCapstone2032.md:101`. Count 2024. Phrase: through 2024. Supersedes every drafting-time statement above that a predecessor capstone was not-yet-built, absent, undrafted or not imported, and every interface/rewire-owed statement for this wave. `CollectiveBargainingAndWorkerPowe
+- `docs/stages/470_NavPricedIssuance.md:28`. Count 459. Phrase: through stage 459. Four tests: `nav_persist_witness` applies `nav_persist` at `q=2` and `nav_wash_out` at `q=1` to initial units `(3,1)`, contributions `(1,1)`, `V0=4`. `nav_persist_NEGATIVE` keeps that model and drops the named hypothesis
+- `docs/stages/600_StorageCycle.md:14`. Count 507. Phrase: through stage 507. Still OPEN: carrying storage through stage 507's claims and effort (`FullCycle.Setup`, whose hcov is on payoffs net of
+- `docs/stages/600_StorageCycle.md:15`. Count 524. Phrase: up to stage 524. claims) up to stage 524. Storage would carry no claims and no effort: a modelling choice, not a new argument.
+- `docs/stages/601_StorageSetup.md:7`. Count 507. Phrase: through stage 507. Carries stage 600's storage project through stage 507's effort and claims layer (`FullCycle.Setup`) so that stage 524's
+- `docs/stages/652_ForeseenPoolCRRA.md:12`. Count 645. Phrase: through 645. - **Strict concavity** of each household's value in its chosen rate, for every δ > −1: stage 585, used through 645's `holder_strict`. This needs the household's pre-pool income to differ from the mean in some state it th
+- `docs/stages/820_TrancheFromProduction.md:28`. Count 804. Phrase: through 804. - Equal bargaining power; a riskless dividend (risk enters through 804 and 821).
+- `docs/stages/B2_EscFinancedProject.md:26`. Count 1149. Phrase: through Stage 1149. recognised-and-settled activity (Stage 1140's criterion through Stage 1149's
