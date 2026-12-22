@@ -333,6 +333,7 @@ theorem th0_sum (hKv : Kv ∈ box T m M) : ∑ j, th0 E Kv j = 1 := by
   field_simp [show gT E Kv 0 ≠ 0 by linarith]
   ring
 
+omit [Nonempty I] in
 theorem pr_pos (hKv : Kv ∈ box T m M) (j : I) (t : ℕ) : 0 < pr E Kv j t :=
   Finset.prod_pos fun u _ => phi_pos H hKv j u
 
@@ -490,5 +491,303 @@ theorem fixed_point_exists {E : Econ I κ J} {m M ρlo k lbar : ℝ} (H : OHyp E
       ((Phi_contOn H).comp_continuous continuous_subtype_val fun v => v.2).subtype_mk _⟩
   obtain ⟨v, hv⟩ := FixedPointToolkit.brouwer_interface (box T m M) hcvx hcpt hne f
   exact ⟨v.1, v.2, congrArg Subtype.val hv⟩
+
+/-! ## Human wealth as a finite sum -/
+
+section Sum
+
+variable (E : Econ I κ J) {T : ℕ} (Kv : Fin T → ℝ)
+
+/-- Wages over capital income at date `t`. -/
+noncomputable def cK (t : ℕ) : ℝ := 1 / aR E t (kPath E.P Kv t) - 1
+
+/-- The capped saving rate over the capital-income share. -/
+noncomputable def qK (t : ℕ) : ℝ := sC E Kv t / aR E t (kPath E.P Kv t)
+
+omit [Nonempty I] in
+theorem gH_eq_sum : ∀ n t, gH E Kv n t
+    = 1 + ∑ k ∈ range (n + 1), cK E Kv (t + k) * ∏ u ∈ range k, qK E Kv (t + u)
+  | 0, t => by simp [gH, cK]
+  | n + 1, t => by
+      rw [Finset.sum_range_succ']
+      have e : ∀ k ∈ range (n + 1), cK E Kv (t + (k + 1)) * ∏ u ∈ range (k + 1), qK E Kv (t + u)
+          = qK E Kv t * (cK E Kv (t + 1 + k) * ∏ u ∈ range k, qK E Kv (t + 1 + u)) := by
+        intro k _
+        rw [Finset.prod_range_succ']
+        have h1 : t + (k + 1) = t + 1 + k := by omega
+        have h2 : ∏ u ∈ range k, qK E Kv (t + (u + 1)) = ∏ u ∈ range k, qK E Kv (t + 1 + u) :=
+          Finset.prod_congr rfl fun u _ => by congr 1; omega
+        rw [h1, h2]
+        simp only [add_zero]
+        ring
+      rw [Finset.sum_congr rfl e, ← Finset.mul_sum, ← sub_eq_iff_eq_add'.mpr (gH_eq_sum n (t + 1))]
+      show (1 + sC E Kv t * (gH E Kv n (t + 1) - 1)) / aR E t (kPath E.P Kv t) = _
+      unfold qK cK
+      simp only [add_zero, Finset.prod_range_zero, mul_one]
+      ring
+
+end Sum
+
+/-! ## The infinite-horizon objects -/
+
+section Inf
+
+variable (E : Econ I κ J) (L : ℕ → ℝ)
+
+/-- Resources along the path. -/
+noncomputable def fL (t : ℕ) : ℝ := fR E t (L t)
+
+/-- The capital-income share along the path. -/
+noncomputable def aL (t : ℕ) : ℝ := aR E t (L t)
+
+/-- The capped saving rate along the path. -/
+noncomputable def sS (t : ℕ) : ℝ := min (L (t + 1) / fL E L t) E.shi
+
+/-- Wages over capital income. -/
+noncomputable def cI (t : ℕ) : ℝ := 1 / aL E L t - 1
+
+/-- The rate over the share. -/
+noncomputable def qI (t : ℕ) : ℝ := sS E L t / aL E L t
+
+/-- **Human wealth over capital income**, the value of future wages. -/
+noncomputable def hI (t : ℕ) : ℝ := ∑' k, cI E L (t + k) * ∏ u ∈ range k, qI E L (t + u)
+
+/-- Household `j`'s infinite-horizon saved fraction. -/
+noncomputable def phiL (j : I) (t : ℕ) : ℝ := sL E.P (capI E) E.σ L j t
+
+/-- Starting wealth shares. -/
+noncomputable def th0L (j : I) : ℝ := (E.P.x0 j + E.ℓ j * hI E L 0) / (1 + hI E L 0)
+
+/-- Products of saved fractions. -/
+noncomputable def prL (j : I) (t : ℕ) : ℝ := ∏ u ∈ range t, phiL E L j u
+
+/-- The normaliser. -/
+noncomputable def MnL (t : ℕ) : ℝ := ∑ j, th0L E L j * prL E L j t
+
+/-- Wealth shares. -/
+noncomputable def thL (j : I) (t : ℕ) : ℝ := th0L E L j * prL E L j t / MnL E L t
+
+/-- The wealth-weighted saved fraction. -/
+noncomputable def BtL (t : ℕ) : ℝ := ∑ j, thL E L j t * phiL E L j t
+
+/-- **An infinite-horizon equilibrium capital path.** -/
+def IsOneEq (m M : ℝ) : Prop :=
+  L 0 = E.P.K0 ∧ (∀ t, L t ∈ Icc m M) ∧
+  ∀ t, L (t + 1) = BtL E L t / (1 + (1 - BtL E L t) * hI E L (t + 1)) * fL E L t
+
+end Inf
+
+/-! ## The limit -/
+
+section Limit
+
+variable {E : Econ I κ J} {m M ρlo k lbar : ℝ} (H : OHyp E m M ρlo k lbar)
+  {T : ℕ → ℕ} (hT : Tendsto T atTop atTop)
+  {Kv : ∀ n, Fin (T n) → ℝ} (hbox : ∀ n, Kv n ∈ box (T n) m M) {L : ℕ → ℝ}
+  (hL : ∀ t, Tendsto (fun n => kPath E.P (Kv n) t) atTop (𝓝 (L t)))
+include H hbox hL
+
+omit [Nonempty I] in
+theorem Lm (t : ℕ) : L t ∈ Icc m M := L_mem H.r hbox hL t
+
+omit [Nonempty I] in
+theorem Lpos (t : ℕ) : 0 < L t := lt_of_lt_of_le H.r.base.m_pos (Lm H hbox hL t).1
+
+omit [Nonempty I] in
+theorem tendsto_fR (t : ℕ) :
+    Tendsto (fun n => fR E t (kPath E.P (Kv n) t)) atTop (𝓝 (fL E L t)) :=
+  (((fR_contOn H t).continuousAt (Ioi_mem_nhds (Lpos H hbox hL t))).tendsto).comp (hL t)
+
+omit [Nonempty I] in
+theorem tendsto_aR (t : ℕ) :
+    Tendsto (fun n => aR E t (kPath E.P (Kv n) t)) atTop (𝓝 (aL E L t)) :=
+  (((aR_contOn H t).continuousAt (Ioi_mem_nhds (Lpos H hbox hL t))).tendsto).comp (hL t)
+
+omit [Nonempty I] in
+theorem tendsto_sC (t : ℕ) : Tendsto (fun n => sC E (Kv n) t) atTop (𝓝 (sS E L t)) :=
+  ((hL (t + 1)).div (tendsto_fR H hbox hL t) (fR_pos H t (Lpos H hbox hL t)).ne').min
+    tendsto_const_nhds
+
+omit [Nonempty I] in
+theorem tendsto_cK (t : ℕ) : Tendsto (fun n => cK E (Kv n) t) atTop (𝓝 (cI E L t)) :=
+  (tendsto_const_nhds.div (tendsto_aR H hbox hL t) (aR_pos H t (Lpos H hbox hL t)).ne').sub
+    tendsto_const_nhds
+
+omit [Nonempty I] in
+theorem tendsto_qK (t : ℕ) : Tendsto (fun n => qK E (Kv n) t) atTop (𝓝 (qI E L t)) :=
+  (tendsto_sC H hbox hL t).div (tendsto_aR H hbox hL t) (aR_pos H t (Lpos H hbox hL t)).ne'
+
+omit [Nonempty I] hL in
+theorem cK_bounds (n t : ℕ) : 0 ≤ cK E (Kv n) t ∧ cK E (Kv n) t ≤ 1 / amin E - 1 := by
+  have hK := kP_pos H (hbox n) t
+  have ha := aR_pos H t hK
+  have ha1 := aR_lt_one H t hK
+  have hge := aR_ge H t hK
+  unfold cK
+  refine ⟨by rw [sub_nonneg, le_div_iff₀ ha]; linarith, ?_⟩
+  have := one_div_le_one_div_of_le (amin_pos H) hge
+  linarith
+
+omit hL in
+theorem qK_bounds (n t : ℕ) : 0 ≤ qK E (Kv n) t ∧ qK E (Kv n) t ≤ E.shi / amin E := by
+  have hK := kP_pos H (hbox n) t
+  have ha := aR_pos H t hK
+  have hge := aR_ge H t hK
+  have hs0 := sC_nonneg H (hbox n) t
+  have hs1 := sC_le (E := E) (Kv := Kv n) t
+  unfold qK
+  refine ⟨div_nonneg hs0 ha.le, ?_⟩
+  calc sC E (Kv n) t / aR E t (kPath E.P (Kv n) t) ≤ E.shi / aR E t (kPath E.P (Kv n) t) :=
+        div_le_div_of_nonneg_right hs1 ha.le
+    _ ≤ E.shi / amin E := div_le_div_of_nonneg_left (shi_pos H).le (amin_pos H) hge
+
+include hT in
+/-- **Human wealth converges (Tannery).** -/
+theorem tendsto_gT (t : ℕ) :
+    Tendsto (fun n => gT E (Kv n) t) atTop (𝓝 (1 + hI E L t)) := by
+  set cmax := 1 / amin E - 1
+  set qmax := E.shi / amin E
+  have hq0 : 0 ≤ qmax := div_nonneg (shi_pos H).le (amin_pos H).le
+  have hq1 : qmax < 1 := by rw [div_lt_one (amin_pos H)]; exact H.shi_lt
+  let f : ℕ → ℕ → ℝ := fun n k =>
+    if k < T n - t + 1 then cK E (Kv n) (t + k) * ∏ u ∈ range k, qK E (Kv n) (t + u) else 0
+  have hf : ∀ n, gT E (Kv n) t = 1 + ∑' k, f n k := by
+    intro n
+    unfold gT
+    rw [gH_eq_sum, tsum_eq_sum (s := range (T n - t + 1))]
+    · congr 1
+      refine Finset.sum_congr rfl fun k hk => ?_
+      simp only [f]
+      split_ifs with h
+      · rfl
+      · exact absurd (Finset.mem_range.mp hk) h
+    · intro k hk
+      simp only [f]
+      split_ifs with h
+      · exact absurd (Finset.mem_range.mpr h) hk
+      · rfl
+  simp only [hf]
+  refine tendsto_const_nhds.add (tendsto_tsum_of_dominated_convergence
+    (bound := fun k => cmax * qmax ^ k)
+    ((summable_geometric_of_lt_one hq0 hq1).mul_left _) (fun k => ?_)
+    (Eventually.of_forall fun n k => ?_))
+  · refine ((tendsto_cK H hbox hL (t + k)).mul
+      (tendsto_finsetProd _ fun u _ => tendsto_qK H hbox hL (t + u))).congr' ?_
+    filter_upwards [hT.eventually_ge_atTop (k + t + 1)] with n hn
+    simp only [f]
+    split_ifs with h
+    · rfl
+    · exact absurd (by omega : k < T n - t + 1) h
+  · simp only [f]
+    split_ifs
+    · have hc := cK_bounds H hbox n (t + k)
+      have hp0 : 0 ≤ ∏ u ∈ range k, qK E (Kv n) (t + u) :=
+        Finset.prod_nonneg fun u _ => (qK_bounds H hbox n (t + u)).1
+      have hp : ∏ u ∈ range k, qK E (Kv n) (t + u) ≤ qmax ^ k := by
+        calc ∏ u ∈ range k, qK E (Kv n) (t + u) ≤ ∏ _u ∈ range k, qmax :=
+              Finset.prod_le_prod₀ (fun u _ => (qK_bounds H hbox n (t + u)).1)
+                (fun u _ => (qK_bounds H hbox n (t + u)).2)
+          _ = qmax ^ k := by rw [Finset.prod_const, Finset.card_range]
+      rw [Real.norm_of_nonneg (mul_nonneg hc.1 hp0)]
+      exact mul_le_mul hc.2 hp hp0 (le_trans hc.1 hc.2)
+    · simp only [norm_zero]
+      exact mul_nonneg (le_trans (cK_bounds H hbox 0 0).1 (cK_bounds H hbox 0 0).2)
+        (pow_nonneg hq0 _)
+
+include hT in
+theorem hI_bounds (t : ℕ) : 0 ≤ hI E L t ∧ 1 + hI E L t ≤ gmax E := by
+  have h1 := tendsto_gT H hT hbox hL t
+  have hlo : 1 ≤ 1 + hI E L t :=
+    ge_of_tendsto h1 (Eventually.of_forall fun n => (gT_bounds H (hbox n) t).1)
+  have hhi : 1 + hI E L t ≤ gmax E :=
+    le_of_tendsto h1 (Eventually.of_forall fun n => (gT_bounds H (hbox n) t).2)
+  exact ⟨by linarith, hhi⟩
+
+include hT in
+omit [Nonempty I] in
+theorem tendsto_phi (j : I) (t : ℕ) :
+    Tendsto (fun n => phi E (Kv n) j t) atTop (𝓝 (phiL E L j t)) :=
+  tendsto_sF H.r hT hbox hL j t
+
+omit [Nonempty I] in
+theorem phiL_pos (j : I) (t : ℕ) : 0 < phiL E L j t := sL_pos H.r hbox hL j t
+
+include hT in
+theorem tendsto_th0 (j : I) : Tendsto (fun n => th0 E (Kv n) j) atTop (𝓝 (th0L E L j)) := by
+  have hg := tendsto_gT H hT hbox hL 0
+  have hpos : 0 < 1 + hI E L 0 := by linarith [(hI_bounds H hT hbox hL 0).1]
+  have h := (tendsto_const_nhds (x := E.P.x0 j)).add
+    ((tendsto_const_nhds (x := E.ℓ j)).mul (hg.sub (tendsto_const_nhds (x := (1 : ℝ)))))
+  have := h.div hg hpos.ne'
+  rw [add_sub_cancel_left] at this
+  exact this
+
+omit [Nonempty I] hbox hL in
+theorem th0L_pos (hh : 0 ≤ hI E L 0) (j : I) : 0 < th0L E L j := by
+  unfold th0L
+  have := mul_nonneg (H.ℓ_nonneg j) hh
+  exact div_pos (by linarith [H.r.base.reg.x0_pos j]) (by linarith)
+
+include hT in
+omit [Nonempty I] in
+theorem tendsto_pr (j : I) (t : ℕ) : Tendsto (fun n => pr E (Kv n) j t) atTop (𝓝 (prL E L j t)) :=
+  tendsto_finsetProd _ fun u _ => tendsto_phi H hT hbox hL j u
+
+omit [Nonempty I] in
+theorem prL_pos (j : I) (t : ℕ) : 0 < prL E L j t :=
+  Finset.prod_pos fun u _ => phiL_pos H hbox hL j u
+
+include hT in
+theorem MnL_pos (t : ℕ) : 0 < MnL E L t :=
+  Finset.sum_pos (fun j _ => mul_pos (th0L_pos H (hI_bounds H hT hbox hL 0).1 j)
+    (prL_pos H hbox hL j t)) Finset.univ_nonempty
+
+include hT in
+theorem tendsto_Mn (t : ℕ) : Tendsto (fun n => Mn E (Kv n) t) atTop (𝓝 (MnL E L t)) :=
+  tendsto_finsetSum _ fun j _ => (tendsto_th0 H hT hbox hL j).mul (tendsto_pr H hT hbox hL j t)
+
+include hT in
+theorem tendsto_th (j : I) (t : ℕ) : Tendsto (fun n => th E (Kv n) j t) atTop (𝓝 (thL E L j t)) :=
+  ((tendsto_th0 H hT hbox hL j).mul (tendsto_pr H hT hbox hL j t)).div (tendsto_Mn H hT hbox hL t)
+    (MnL_pos H hT hbox hL t).ne'
+
+include hT in
+theorem tendsto_Bt (t : ℕ) : Tendsto (fun n => Bt E (Kv n) t) atTop (𝓝 (BtL E L t)) :=
+  tendsto_finsetSum _ fun j _ => (tendsto_th H hT hbox hL j t).mul (tendsto_phi H hT hbox hL j t)
+
+include hT in
+theorem BtL_bounds (t : ℕ) : ρlo / (1 + ρlo) ≤ BtL E L t ∧ BtL E L t ≤ E.shi :=
+  ⟨ge_of_tendsto (tendsto_Bt H hT hbox hL t) (Eventually.of_forall fun n =>
+      (Bt_bounds H (hbox n) t).1),
+    le_of_tendsto (tendsto_Bt H hT hbox hL t) (Eventually.of_forall fun n =>
+      (Bt_bounds H (hbox n) t).2)⟩
+
+include hT in
+/-- **The limit of fixed points is an equilibrium (PROVED).** -/
+theorem limit_is_eq (hfix : ∀ n, Phi E (Kv n) = Kv n) : IsOneEq E L m M := by
+  refine ⟨?_, Lm H hbox hL, fun t => ?_⟩
+  · have h0 : ∀ n, kPath E.P (Kv n) 0 = E.P.K0 := fun n => by simp [kPath]
+    exact tendsto_nhds_unique (hL 0) (by simp only [h0]; exact tendsto_const_nhds)
+  · obtain ⟨hB0, hB1⟩ := BtL_bounds H hT hbox hL t
+    have hh := (hI_bounds H hT hbox hL (t + 1)).1
+    have hshi1 : E.shi < 1 := lt_trans H.shi_lt (amin_lt_one H)
+    have hden : 0 < 1 + (1 - BtL E L t) * hI E L (t + 1) := by nlinarith
+    have hg := tendsto_gT H hT hbox hL (t + 1)
+    have hrhs : Tendsto (fun n => Bt E (Kv n) t / (1 + (1 - Bt E (Kv n) t) * (gT E (Kv n) (t + 1) - 1))
+        * fR E t (kPath E.P (Kv n) t)) atTop
+        (𝓝 (BtL E L t / (1 + (1 - BtL E L t) * (1 + hI E L (t + 1) - 1)) * fL E L t)) := by
+      refine ((tendsto_Bt H hT hbox hL t).div (tendsto_const_nhds.add
+        ((tendsto_const_nhds.sub (tendsto_Bt H hT hbox hL t)).mul
+          (hg.sub tendsto_const_nhds))) ?_).mul (tendsto_fR H hbox hL t)
+      simpa using hden.ne'
+    simp only [add_sub_cancel_left] at hrhs
+    refine tendsto_nhds_unique (hL (t + 1)) (hrhs.congr' ?_)
+    filter_upwards [hT.eventually_ge_atTop (t + 1)] with n hn
+    have e : kPath E.P (Kv n) (t + 1) = Kv n ⟨t, by omega⟩ := by
+      simp [kPath, show t + 1 ≤ T n by omega]
+    rw [e, ← congrFun (hfix n) ⟨t, by omega⟩]
+    rfl
+
+end Limit
 
 end CompleteLoopOneChain
