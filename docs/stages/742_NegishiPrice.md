@@ -1,6 +1,6 @@
 # 742 NegishiPrice (D1: price step and assembled A3 equilibrium)
 
-Status: PROVED
+Status: PARTIAL ((iii) is conditional on the uniform floor, a named gap not proved in this stage; later stages reach the A3 equilibrium by another route)
 
 File: [`formal/NegishiPrice.lean`](../../formal/NegishiPrice.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx; 1 linter warning, not errors).
 
@@ -30,7 +30,7 @@ The OPEN items above are kept as originally written. Later stages settled them a
 
 ## Witness / NEGATIVE backfill (check-first)
 
-Label aligned to the file header: PROVED (this note previously said PARTIAL; mismatch flagged).
+Label aligned to the file header: PARTIAL (21 Dec relabel).
 `price_step_witness` applies `price_step` by name to one household/state/asset (all `Unit`), `θ = 1`, `K = 1`, `c = -10`, `π = 1`, `R = 1`, `y = 1`, weight `w = 1` and holdings `u = 1` (a planner maximiser, since the objective `log (max (v + 1) (1/2)) + 10v - v^2/2` is increasing on `[0, 1]`): supporting prices exist with reservation prices at most `q`, equality on the held issue, supply clearing, and `q () = 1/2`.
 `price_step_without_payoff_NEGATIVE` drops the named hypothesis `hpay : ∀ j, ∃ s, 0 < R s j` in the same model with `R = 0` (`hθ`, `hK`, `hπ`, `hR`, `hy` and the planner maximiser `u = 1` retained); the reservation price is `0`, so no price `q () > 0` can equal it on the held issue.
 Added this round; not compiled yet and no axiom-audit output for these new declarations is in evidence yet (the qualified `#print axioms` audits for both are in the file, their output is not yet in evidence).

@@ -2,7 +2,7 @@
 
 Status: PARTIAL
 
-Scope check: Label line says proved, but the headline result rests on an open nondegeneracy hypothesis. The claims below are limited to what the Lean states.
+Scope check: the Lean header now says PARTIAL (21 Dec relabel): the headline result rests on an open nondegeneracy hypothesis. The claims below are limited to what the Lean states.
 
 
 File: [`formal/IssuanceContinuation.lean`](../../formal/IssuanceContinuation.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx).

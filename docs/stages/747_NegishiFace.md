@@ -1,6 +1,6 @@
 # Stage 747 — NegishiFace: D1 with a top-face condition
 
-Status: PROVED (face condition OPEN in this stage; derived from primitives in 748/749)
+Status: PARTIAL ((iii) is conditional on the face condition, a named gap in this stage; derived from primitives in 748/749)
 
 File: [`formal/NegishiFace.lean`](../../formal/NegishiFace.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 2 clean audits, no sorryAx).
 
@@ -36,4 +36,4 @@ The OPEN items above are kept as originally written. Later stages settled them a
 
 ## Witness / NEGATIVE backfill
 
-Label mismatch flagged and fixed: this note said PARTIAL while the formal header says PROVED (face condition OPEN in this stage, derived in 748/749); the note label now matches the header. `weights_face_witness` applies `weights_face` and `floor_face` by name in the one-household model (`S = 1`, `wb = 2`, `Φ = 1/2`). `weights_without_face_NEGATIVE` drops the named hypothesis `hface` in the same model with `Φ = 0` (continuity and `Φ ≤ 1` retained): no weight profile satisfies `w * Φ = S`. Qualified `#print axioms` lines for both are in the formal file. This backfill was not compiled in this round (no local compile run) and the axiom-audit output is not in evidence here; the compiled status above refers to the pre-existing stage content.
+Label aligned to the file header: PARTIAL (21 Dec relabel); the face condition is OPEN in this stage and derived in 748/749. `weights_face_witness` applies `weights_face` and `floor_face` by name in the one-household model (`S = 1`, `wb = 2`, `Φ = 1/2`). `weights_without_face_NEGATIVE` drops the named hypothesis `hface` in the same model with `Φ = 0` (continuity and `Φ ≤ 1` retained): no weight profile satisfies `w * Φ = S`. Qualified `#print axioms` lines for both are in the formal file. This backfill was not compiled in this round (no local compile run) and the axiom-audit output is not in evidence here; the compiled status above refers to the pre-existing stage content.
