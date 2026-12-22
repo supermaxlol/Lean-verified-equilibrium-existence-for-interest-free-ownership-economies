@@ -23,6 +23,11 @@ household one vote are both cases), there is a path on which
 - rent invested is the voted share of the most useful investment,
 - at every date no split and no investment share beats the one in force.
 
+**Named limits.** Voters take the coming returns, wages and votes as
+given. On investment they look one date ahead: added capacity counts
+through the next date's income only. The two questions are voted on one
+at a time. Utility is logarithmic and capital depreciates fully.
+
 **How.** On a finite horizon each vote is replaced by a smoothed majority
 step, and Brouwer (`FixedPointToolkit.brouwer_interface`) gives a fixed
 point. As the horizon grows and the smoothing sharpens, the paths have a
@@ -356,7 +361,10 @@ theorem finite_fixed_point (hw : ∀ j, Continuous fun x => E.rule.weights x j) 
 
 /-! ## The limit -/
 
-/-- **Votes in equilibrium (PROVED).** -/
+/-- **Votes in equilibrium (PROVED).** Households plan over the whole
+horizon with the voted path in view. As voters they take the coming
+returns, wages and votes as given, count added capacity through the next
+date's income only, and decide the two questions one at a time. -/
 theorem vote_equilibrium_exists (hw : ∀ j, Continuous fun x => E.rule.weights x j) :
     ∃ z, IsVoteEq E alo ahi z := by
   choose zN hbox hfix using finite_fixed_point h hw

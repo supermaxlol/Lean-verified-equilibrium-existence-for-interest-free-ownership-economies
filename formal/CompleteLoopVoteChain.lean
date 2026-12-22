@@ -83,7 +83,9 @@ def VoteChain (E : VoteEcon I κ J) (u : ℝ) (x0 : InstitutionalState) (d : ℕ
   ((∑ j, cV E z j t) + KV E z (t + 1) + IV E z t + E.lam t * YV E z t
     + uc E.P * min (computeAt E.P (KV E z t)) (CV E z t) = YV E z t)
 
-/-- **The milestone chain with votes that matter (PROVED).** -/
+/-- **The milestone chain with votes that matter (PROVED).** Voters take
+coming returns, wages and votes as given, and look one date ahead on
+investment. -/
 theorem vote_chain_closes [Nonempty I] {E : VoteEcon I κ J} {alo ahi blo bhi : ℝ}
     (h : VHyp E alo ahi blo bhi) {u : ℝ} {x0 : InstitutionalState} {d : ℕ → Disturbance}
     (hlam : E.lam = lamI u x0 d) (hx0 : InstitutionalViability x0) {z : Path}
@@ -260,27 +262,33 @@ noncomputable def slackE : VoteEcon (Fin 3) (Fin 1) (Fin 1) :=
 theorem slack_hyp : VHyp slackE (3 / 5) (6 / 7) (1 / 8) (1 / 8) :=
   { share_hyp with
     reg := { wP_regular with
-      cap_nonneg := fun _ => by norm_num
-      cap_pos := by norm_num } }
+      cap_nonneg := fun _ => by norm_num [slackE]
+      cap_pos := by norm_num [slackE] } }
 
 /-- **NEGATIVE (no scarcity).** Capacity 64 against a demand of 1: the
-economy has an equilibrium, and in every equilibrium, whatever was
-voted, nothing is invested at date 0 and capacity falls. -/
+economy has an equilibrium, and in every equilibrium the rent at date 0
+is zero, every household is indifferent between all investment shares,
+nothing is invested whatever was voted, and capacity falls by its loss
+rate. -/
 theorem slack_NEGATIVE : (∃ z, IsVoteEq slackE (3 / 5) (6 / 7) z) ∧
     ∀ z, IsVoteEq slackE (3 / 5) (6 / 7) z →
-      rnV slackE z 0 = 0 ∧ IV slackE z 0 = 0 ∧ CV slackE z 1 = 304 / 5 := by
+      rnV slackE z 0 = 0 ∧ (∀ θ j, payI slackE z 0 θ j = payI slackE z 0 (z 0 2) j) ∧
+      IV slackE z 0 = 0 ∧ CV slackE z 1 = 304 / 5 := by
   refine ⟨vote_equilibrium_exists slack_hyp fun j => continuous_apply j, fun z hz => ?_⟩
   have hc := hz.toConsistent
   have hC : CV slackE z 0 = 64 := by
-    show capTot { wP with cap := fun _ => 64 } = 64
-    unfold capTot; simp
+    show ∑ _j : Fin 1, (64 : ℝ) = 64
+    simp
   have hD : computeAt slackE.P (KV slackE z 0) ≤ CV slackE z 0 := by
     rw [hC]
     show computeAt wP 1 ≤ 64
     rw [wP_compute one_pos, Real.one_rpow]; norm_num
   obtain ⟨h1, h2⟩ := slack_no_investment slack_hyp hc 0 hD
-  refine ⟨rentC_slack slack_hyp.reg slack_hyp.αγ (CV_pos slack_hyp hc 0) (KV_pos slack_hyp hc 0) hD,
-    h1, ?_⟩
+  have hr : rnV slackE z 0 = 0 :=
+    rentC_slack slack_hyp.reg slack_hyp.αγ (CV_pos slack_hyp hc 0) (KV_pos slack_hyp hc 0) hD
+  have hu : useful slackE z 0 = 0 :=
+    le_antisymm (hr ▸ min_le_left _ _) (useful_nonneg slack_hyp hc 0)
+  refine ⟨hr, fun θ j => payI_flat 0 hu θ j, h1, ?_⟩
   rw [h2, hC]
   show (1 - 1 / 20 : ℝ) * 64 = 304 / 5
   norm_num

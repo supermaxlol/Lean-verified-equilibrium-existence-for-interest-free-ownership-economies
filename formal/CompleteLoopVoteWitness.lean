@@ -49,17 +49,21 @@ variable {I κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J] [
   (hz : Consistent E alo ahi z) {b : ℝ} (hb : ∀ j, E.P.β j = b)
 include h hz hb
 
+omit [DecidableEq J] in
 theorem BA_common (t : ℕ) : BA E.P E.ℓ (aP z) t = b := by
   unfold BA; simp_rw [hb]; rw [← sum_mul, sh_sum (ahyp h hz.box), one_mul]
 
+omit [DecidableEq J] in
 theorem ratio_common (t : ℕ) :
     ratio E.P E.ℓ (aP z) t = (1 - b) + b * yT E.P E.ℓ (aP z) (t + 1) := by
   rw [ratio_rec (ahyp h hz.box), BA_common h hz hb]; unfold yT; ring
 
+omit [DecidableEq J] in
 theorem capital_common (t : ℕ) : KV E z (t + 1) * ((1 - b) + b * yT E.P E.ℓ (aP z) (t + 1))
     = b * yT E.P E.ℓ (aP z) (t + 1) * fV E z t := by
   rw [← ratio_common h hz hb, KV_succ h hz, BA_common h hz hb, fV_eq h hz]; ring
 
+omit [DecidableEq J] in
 /-- Under common patience the gap between claims and labour moves only with
 capital income over wealth. -/
 theorem claims_common (j : I) (t : ℕ) :
@@ -220,20 +224,20 @@ theorem two_thirds_le {K r : ℝ} (hK : 0 < K) (hr : 0 < r) (h : K ^ 2 ≤ r ^ 3
     K ^ (2 / 3 : ℝ) ≤ r := by
   have h1 : (K ^ (2 / 3 : ℝ)) ^ (3 : ℕ) = K ^ (2 : ℕ) := by
     rw [← Real.rpow_natCast, ← Real.rpow_mul hK.le, ← Real.rpow_natCast]; norm_num
-  exact le_of_pow_le_pow_left₀ (by norm_num) hr.le (by rw [h1]; exact h)
+  exact le_of_pow_le_pow_left₀ (n := 3) (by norm_num) hr.le (by rw [h1]; exact h)
 
 theorem le_two_thirds {K r : ℝ} (hK : 0 < K) (h : r ^ 3 ≤ K ^ 2) : r ≤ K ^ (2 / 3 : ℝ) := by
   have h1 : (K ^ (2 / 3 : ℝ)) ^ (3 : ℕ) = K ^ (2 : ℕ) := by
     rw [← Real.rpow_natCast, ← Real.rpow_mul hK.le, ← Real.rpow_natCast]; norm_num
-  exact le_of_pow_le_pow_left₀ (by norm_num) (Real.rpow_nonneg hK.le _) (by rw [h1]; exact h)
+  exact le_of_pow_le_pow_left₀ (n := 3) (by norm_num) (Real.rpow_nonneg hK.le _) (by rw [h1]; exact h)
 
-theorem le_sqrt' {K r : ℝ} (hK : 0 < K) (h : r ^ 2 ≤ K) : r ≤ K ^ (1 / 2 : ℝ) := by
+theorem le_sqrt' {K r : ℝ} (h : r ^ 2 ≤ K) : r ≤ K ^ (1 / 2 : ℝ) := by
   rw [← Real.sqrt_eq_rpow]; exact Real.le_sqrt_of_sq_le h
 
 theorem le_quarter {C r : ℝ} (hC : 0 < C) (h : r ^ 4 ≤ C) : r ≤ C ^ (1 / 4 : ℝ) := by
   have h1 : (C ^ (1 / 4 : ℝ)) ^ (4 : ℕ) = C := by
     rw [← Real.rpow_natCast, ← Real.rpow_mul hC.le]; norm_num
-  exact le_of_pow_le_pow_left₀ (by norm_num) (Real.rpow_nonneg hC.le _) (by rw [h1]; exact h)
+  exact le_of_pow_le_pow_left₀ (n := 4) (by norm_num) (Real.rpow_nonneg hC.le _) (by rw [h1]; exact h)
 
 section Dates
 
@@ -279,6 +283,7 @@ theorem y_eq (t : ℕ) : yT (wE r).P (wE r).ℓ (aP z) t
   have := ratio_common (wE_hyp hq) hz (b := 1 / 8) (fun _ => rfl) t
   rw [← show (1 : ℝ) - 1 / 8 = 7 / 8 by norm_num, ← this]; rfl
 
+omit hq hz in
 theorem f_zero : fV (wE r) z 0 = 165 / 16 + (15 / 4 - 4 * (15 / 16) ^ 4) - IV (wE r) z 0 := by
   show (1 - 1 / 4 - wLam 0) * YV (wE r) z 0 + (rnV (wE r) z 0 - IV (wE r) z 0) = _
   rw [Y_zero, rn_zero, wLam_zero]; ring
@@ -295,7 +300,7 @@ theorem date_one_rough : IV (wE r) z 0 ≤ 3 / 250 ∧ 41 / 50 ≤ KV (wE r) z 1
   have h := wE_hyp hq
   obtain ⟨y1, y2⟩ := y_bounds hq hz 1
   have hK := K_one hq hz
-  have hf := f_zero hq hz
+  have hf := f_zero (r := r) (z := z)
   have hI := IV_bounds h hz 0
   have hKp := KV_pos h hz 1
   set y := yT (wE r).P (wE r).ℓ (aP z) 1
@@ -396,6 +401,7 @@ theorem owner_decisive {z : Path} (hz : Consistent shareE (3 / 5) (6 / 7) z) (t 
   show 1 / 2 * ∑ k, xV shareE z t k < ∑ k ∈ {0}, xV shareE z t k
   rw [h1, sum_singleton]; linarith
 
+set_option maxHeartbeats 800000 in
 theorem share_date {z : Path} (hz : IsVoteEq shareE (3 / 5) (6 / 7) z) :
     z 0 1 = 0 ∧ z 1 1 = 0 ∧ wV shareE z 0 = 45 / 16 ∧ 53 / 50 < KV shareE z 1 ∧
     CV shareE z 1 < computeAt shareE.P (KV shareE z 1) ∧ 0 < rnV shareE z 1 ∧
@@ -416,7 +422,7 @@ theorem share_date {z : Path} (hz : IsVoteEq shareE (3 / 5) (6 / 7) z) :
   have e1 := y_eq hq hc 1
   obtain ⟨hI, k1, k2⟩ := date_one_rough hq hc
   have hIn := (IV_bounds h hc 0).1
-  have hf0 := f_zero hq hc
+  have hf0 := f_zero (r := VotingRulesOnMenu.majorityRule) (z := z)
   have hf0p := fV_pos h hc 0
   -- the capital income share at date 0
   have s0 := hc.share 0
@@ -463,7 +469,7 @@ theorem share_date {z : Path} (hz : IsVoteEq shareE (3 / 5) (6 / 7) z) :
     change KV shareE z 1 * (7 / 8 + 1 / 8 * Y1) = 1 / 8 * Y1 * fV shareE z 0 at hK
     nlinarith
   obtain ⟨hJ, -, -⟩ := useful_zero hq hc
-  obtain ⟨hsc, hrn⟩ := owners_keep_scarce h hz 0 hJ hd0 fun j hj => by rw [mem_singleton.mp hj]
+  obtain ⟨hsc, hrn⟩ := owners_keep_scarce h hz 0 hJ hd0 fun j hj => by rw [mem_singleton.mp hj]; exact hl0
   have hKp := KV_pos h hc 1
   have hCp := CV_pos h hc 1
   refine ⟨t0, t1, ?_, hK1, hsc, hrn, ?_, ?_⟩
@@ -478,9 +484,10 @@ theorem share_date {z : Path} (hz : IsVoteEq shareE (3 / 5) (6 / 7) z) :
     have e : YV shareE z 1 = bse wP (KV shareE z 1) * CV shareE z 1 ^ (1 / 4 : ℝ) :=
       outC_binding wP_regular hCp hKp hsc.le
     rw [e, wP_bse hKp]
-    have q1 : 1029 / 1000 ≤ KV shareE z 1 ^ (1 / 2 : ℝ) := le_sqrt' hKp (by norm_num; linarith)
+    have q1 : 1029 / 1000 ≤ KV shareE z 1 ^ (1 / 2 : ℝ) := le_sqrt' (by norm_num; linarith)
     have q2 := le_quarter hCp hC1
-    nlinarith
+    calc (15 : ℝ) < 16 * (1029 / 1000) * (12 / 13) := by norm_num
+      _ ≤ _ := by gcongr
   · by_contra hcon
     push Not at hcon
     have h1 : 2 / 3 * Y1 ≤ xV shareE z 1 0 * Y1 := mul_le_mul_of_nonneg_right hcon (by linarith)
@@ -497,6 +504,7 @@ theorem workers_decisive (z : Path) (t : ℕ) :
   rw [sum_const, sum_const, show ({1, 2} : Finset (Fin 3)).card = 2 by decide]
   norm_num
 
+set_option maxHeartbeats 800000 in
 theorem head_date {z : Path} (hz : IsVoteEq headE (3 / 5) (6 / 7) z) :
     z 0 1 = 1 ∧ z 1 1 = 1 ∧ wV headE z 0 = 15 / 4 ∧ KV headE z 1 < 43 / 50 ∧
     CV headE z 1 = computeAt headE.P (KV headE z 1) ∧ rnV headE z 1 = 0 ∧
@@ -525,7 +533,7 @@ theorem head_date {z : Path} (hz : IsVoteEq headE (3 / 5) (6 / 7) z) :
       nlinarith
   obtain ⟨hI, k1, k2⟩ := date_one_rough hq hc
   have hIn := (IV_bounds h hc 0).1
-  have hf0 := f_zero hq hc
+  have hf0 := f_zero (r := headRule (Fin 3)) (z := z)
   have s0 := hc.share 0
   have c0 : capV headE z 0 = 105 / 16 + (15 / 4 - 4 * (15 / 16) ^ 4) - IV headE z 0 := by
     show (1 / 2 - z 0 1 * headE.lam 0) * YV headE z 0 + (rnV headE z 0 - IV headE z 0) = _
@@ -610,7 +618,9 @@ theorem head_date {z : Path} (hz : IsVoteEq headE (3 / 5) (6 / 7) z) :
 /-- **The ballot changes the economy (PROVED).** Same primitives, same
 upkeep, same shocks. An equilibrium exists under each ballot, and every
 equilibrium of one differs from every equilibrium of the other in who
-pays, in capital, in compute, in output and in ownership. -/
+pays, in capital, in compute, in output and in ownership. Voters take
+coming returns, wages and votes as given, and look one date ahead on
+investment. -/
 theorem votes_change_economy :
     (∃ z, IsVoteEq shareE (3 / 5) (6 / 7) z) ∧ (∃ z, IsVoteEq headE (3 / 5) (6 / 7) z) ∧
     ∀ zs, IsVoteEq shareE (3 / 5) (6 / 7) zs → ∀ zh, IsVoteEq headE (3 / 5) (6 / 7) zh →
