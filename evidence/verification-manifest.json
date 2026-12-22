@@ -17,7 +17,7 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
   "module_count": 1910,
-  "audited_endpoints": 19170,
+  "audited_endpoints": 19180,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -41034,9 +41034,9 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_ONE_CHAIN",
       "source": "formal/CompleteLoopOneChain.lean",
-      "source_sha256": "df9fa970218e9f3fe37383198774147d3510c70b4277026e1d5744b56fb9b409",
+      "source_sha256": "3e2eca142b11d2ab7b6deafaf7901017fd84579beb4eda6241908bf50a38499a",
       "audit_log": "evidence/axioms/CompleteLoopOneChain.txt",
-      "audit_log_sha256": "4fa441ea16b5493743f020e2fdb87e616e8c7451d2326d34b4d60e5479fdb0d2",
+      "audit_log_sha256": "80b9c36008a22dde1eeada7a65928190b196731b1d33fb8439ef59255e7e6aed",
       "audited_declarations": [
         "CompleteLoopOneChain.one_sub_delta",
         "CompleteLoopOneChain.lbar_nonneg",
@@ -41174,7 +41174,17 @@
         "CompleteLoopOneChain.witE_capI",
         "CompleteLoopOneChain.witW_outR_mono",
         "CompleteLoopOneChain.witE_ohyp",
-        "CompleteLoopOneChain.one_chain_witness"
+        "CompleteLoopOneChain.one_chain_witness",
+        "CompleteLoopOneChain.witP_regular",
+        "CompleteLoopOneChain.witP_outRM",
+        "CompleteLoopOneChain.witP_outRm",
+        "CompleteLoopOneChain.witQ_capI",
+        "CompleteLoopOneChain.witP_outR_mono",
+        "CompleteLoopOneChain.witQ_amin",
+        "CompleteLoopOneChain.witQ_retM",
+        "CompleteLoopOneChain.witQ_ohyp",
+        "CompleteLoopOneChain.witQ_beyond_capital_share",
+        "CompleteLoopOneChain.patient_witness"
       ],
       "lint_warnings": 0
     }

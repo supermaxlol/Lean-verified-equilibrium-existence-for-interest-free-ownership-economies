@@ -20,3 +20,43 @@ Each date's market for existing claims is read as an instance of E1
 Why the exact case is proved directly: E1 requires positive next-date income outside the claims. The
 complete core's owners have none, and there book value is set by the issuer
 (`CompleteLoopJoins.b2_claim_price`), not by exchange of a fixed supply.
+
+## Assumptions
+
+### `date_market_exists`
+
+#### Primitives
+
+- The household index type is given [H].
+- There are finitely many H indices [Fintype H].
+- There is at least one H index [Nonempty H].
+- Patience and wealth are given for each household [β W].
+- Claim payoff and next date income floor are real numbers [g ι].
+- Every household patience is positive [hβ].
+- Every household patience is below one [hβ1].
+- Every household wealth is positive [hW].
+- Claim payoff is positive [hg].
+- Next date income floor is positive [hι].
+
+### `price_tendsto_book_value`
+
+#### Primitives
+
+- Patience, claim growth and wealth are real numbers [β g W].
+- Patience is positive [hβ].
+- Claim payoff is positive [hg].
+- Wealth is positive [hW].
+
+### `book_value_exact`
+
+#### Primitives
+
+- The household index type is given [H].
+- There are finitely many H indices [Fintype H].
+- There is at least one H index [Nonempty H].
+- Patience and wealth are given for each household [β W].
+- Claim payoff is a real number [g].
+- Every household patience is positive [hβ].
+- Every household patience is below one [hβ1].
+- Every household wealth is positive [hW].
+- Claim payoff is positive [hg].

@@ -25,3 +25,134 @@ linear equation with one root.
 
 Not built: depreciation below one, and the mixed case where impatient workers sit at the
 no-borrowing limit while others save.
+
+## Assumptions
+
+### `log_plan_optimal`
+
+#### Primitives
+
+- Patience is a real number [β].
+- Patience is positive [hβ].
+- Patience is below one [hβ1].
+- The horizon is a natural number [T].
+
+#### Supplied, not derived
+
+- The return on claims at every date is supplied to the theorem [R].
+- Income at every date is supplied to the theorem [y].
+- The return on claims is positive at every date [hR].
+
+#### Defines the plan being compared
+
+- The household plan has total wealth at every date, and its consumption is `(1 - β) * Om t` [Om].
+- The household plan claims at every date are given [Fs].
+- Total wealth is positive at every date [hOm].
+- Total wealth next date equals patience times next return times total wealth [hgrow].
+- Consumption `(1 - β) * Om t` plus next claims equals return on claims plus income [hbs].
+- Return on claims never exceeds total wealth [hcap].
+- Compared consumption at every date is given [c].
+- Compared claims at every date are given [F].
+- Compared claims start at the log plan starting claims [hF0].
+- Compared claims are never negative, so the plan does not borrow [hFn].
+- Compared consumption is positive before the horizon [hc].
+- Before the horizon, compared consumption plus next claims equals return on claims plus income [hb].
+
+### `humanWealth_fixed_point`
+
+#### Primitives
+
+- Economy primitives are given, including patience, technology, shares, starting capital and starting ownership [P].
+- Labour shares are given for each household [ℓ].
+- The human wealth value being tested is a real number [v].
+
+#### Supplied, not derived
+
+- The levy share at every date is supplied as one path [lam].
+
+#### Bundle, see its fields below
+
+- The saving worker regularity, depreciation, labour and levy conditions hold [h].
+
+### `saving_workers_close`
+
+#### Primitives
+
+- Economy primitives are given, including patience, technology, shares, starting capital and starting ownership [P].
+- Labour shares are given for each household [ℓ].
+
+#### Supplied, not derived
+
+- The levy share at every date is supplied as one path [lam].
+
+#### Bundle, see its fields below
+
+- The saving worker regularity, depreciation, labour and levy conditions hold [h].
+
+### `saving_chain_closes`
+
+#### Primitives
+
+- Economy primitives are given, including patience, technology, shares, starting capital and starting ownership [P].
+- Labour shares are given for each household [ℓ].
+- The starting institutional state is given [x0].
+- The levy budget unit share is nonnegative [hu].
+- The starting institution is viable [hx0].
+
+#### Supplied, not derived
+
+- The levy budget unit share is a real number [u].
+- The disturbance at every date is supplied as one path [d].
+- Labour sits only with most patient households [hPL].
+
+#### Bundle, see its fields below
+
+- The saving worker regularity, depreciation, labour and levy conditions hold [h].
+
+### Bundled fields
+
+#### `PatientLabour`
+
+##### Supplied, not derived
+
+- Every household with labour is most patient, `∀ j, 0 < ℓ j → ∀ k, P.β k ≤ P.β j` [PatientLabour P ℓ].
+
+#### `SHyp`
+
+##### Primitives
+
+- Regular primitives hold, expanded under Regular [SHyp.reg].
+- Every patience is below one [SHyp.β_lt_one].
+- Labour shares are nonnegative [SHyp.ℓ_nonneg].
+- Labour shares sum to one [SHyp.ℓ_sum].
+
+##### Conditions on size
+
+- Levy share is nonnegative at every date [SHyp.lam_nonneg].
+- Capital, compute and levy shares sum below one at every date [SHyp.lam_lt].
+
+##### Supplied, not derived
+
+- Depreciation is full [SHyp.δ_one].
+
+#### `Regular`
+
+##### Primitives
+
+- Every patience is positive [Regular.β_pos].
+- Productivity is positive [Regular.A_pos].
+- Capital share is positive [Regular.α_pos].
+- Capital share is below one [Regular.α_lt_one].
+- Depreciation is at most one [Regular.δ_le_one].
+- Starting capital is positive [Regular.K0_pos].
+- Starting ownership shares are positive [Regular.x0_pos].
+- Starting ownership shares sum to one [Regular.x0_sum].
+- Labour supply is positive [Regular.Lbar_pos].
+- Compute share is positive [Regular.γ_pos].
+- Compute share is below one [Regular.γ_lt_one].
+- Unit compute cost is positive [Regular.unitCost_pos].
+- Compute capacities are nonnegative [Regular.cap_nonneg].
+
+##### Conditions on size
+
+- Total compute capacity is positive [Regular.cap_pos].
