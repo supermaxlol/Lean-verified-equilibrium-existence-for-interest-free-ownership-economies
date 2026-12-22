@@ -15,8 +15,9 @@ useful compute investment is made out of rent.
 A household ranks the options by its own lifetime wealth at the coming
 returns and wages. That ranking is its utility ranking: the utility of
 its log plan rises exactly with its wealth (`planU_lt_iff`,
-**PROVED**), and at the option in force the plan is the household's plan
-in the economy (`planU_path`).
+**PROVED**), among options that leave it positive wealth, and at the
+option in force the plan is the household's plan in the economy
+(`planU_path`). `CompleteLoopVoteChain` states this for each vote.
 
 - `payT`: lifetime wealth as a function of the split. The date's output
   is already fixed by capital and capacity, so the split only moves who

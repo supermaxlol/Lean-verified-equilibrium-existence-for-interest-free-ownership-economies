@@ -179,7 +179,6 @@ theorem wE_hyp {r : VotingRulesOnMenu.VotingRule (Fin 3)} (hq : 1 / 2 ≤ r.quot
     VHyp (wE r) (3 / 5) (6 / 7) (1 / 8) (1 / 8) where
   reg := wP_regular
   δ_one := rfl
-  αγ := by norm_num [wE, wP]
   ℓ_nonneg := fun j => by fin_cases j <;> norm_num [wE]
   ℓ_sum := by simp [wE, Fin.sum_univ_three]; norm_num
   lam_nonneg := fun t => by
@@ -199,9 +198,6 @@ theorem wE_hyp {r : VotingRulesOnMenu.VotingRule (Fin 3)} (hq : 1 / 2 ≤ r.quot
     rcases wLam_cases t with e | e <;> rw [e] <;> norm_num
   share_hi := fun t => by
     show 1 / 2 - 0 * wLam t + 1 / 4 ≤ 6 / 7 * (1 - wLam t)
-    rcases wLam_cases t with e | e <;> rw [e] <;> norm_num
-  wage_ok := fun t => by
-    show (1 - 0) * wLam t < 1 - 1 / 2 - 1 / 4
     rcases wLam_cases t with e | e <;> rw [e] <;> norm_num
   blo_nonneg := by norm_num
   β_lo := fun _ => le_rfl

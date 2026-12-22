@@ -30,14 +30,15 @@ is supplied.
 | Result | Content |
 | --- | --- |
 | `consistent` results in `CompleteLoopVoteEconomy` | On every consistent path claims start at `x0_j K0` and clear, budgets hold, wealth grows at patience times the return, plans are optimal at every horizon, claims are never negative, capacity follows its law, goods balance. |
-| `planU_lt_iff`, `split_vote_is_utility_vote` | Ranking options by lifetime wealth is ranking them by the utility of the household's best plan. |
+| `split_vote_is_utility_vote` | A household ranks the splits by lifetime wealth, and that is the ranking by the utility of its best plan. |
+| `invest_vote_is_utility_vote` | A household prefers another investment share to the one in force exactly when that share leaves it positive wealth and gives its best plan more utility. |
 | `payT_sub`, `payI_le` | Who gains from each option. The levy moves to capital income in the interest of those whose labour share exceeds their claim share. |
 | `vote_equilibrium_exists` | An infinite-horizon equilibrium exists in which, at every date, no split and no investment share beats the one in force. No capital range is assumed. |
 | `split_bottom`, `split_top` | The split goes to the end of the menu that the decisive side prefers. |
 | `owners_keep_scarce` | When households that live from claims alone decide, investment never brings capacity up to next date's demand. The rent stays positive. |
 | `workers_build_full` | When households whose wage gain outweighs their rent loss decide, all useful investment is made. |
 | `levy_moves_to_capital` | One working household, strictly the most patient: votes by claims move the levy to capital income in finite time and keep it there. In the issuance model of Stages 882 and 891 a share-weighted vote never changes its rule. Here it does. |
-| `vote_chain_closes` | The whole milestone chain on the voted path. Governance now feeds back into household income and next date's capacity. |
+| `vote_chain_closes` | The whole milestone chain on the voted path. Each household owes its claim share of capital income's part of the levy and its labour share of the wage part; these are nonnegative, add to the upkeep, and appear in its budget. Governance now feeds back into household income and next date's capacity. |
 
 ## Witness: one economy, two ballots
 
@@ -64,9 +65,10 @@ This is a comparison in one economy. It says nothing about which ballot is bette
 - `slack_NEGATIVE`: capacity 64 against a demand of 1. The rent at date 0 is zero, every household is
   indifferent between all investment shares, nothing is invested whatever was voted, and capacity
   falls to `304/5`.
-- `unpayable_split_NEGATIVE`: drop `wage_ok` (upkeep `3/10` of output, wages `1/4`). The owner's vote
-  decides and strictly prefers the whole levy on wages to every other split, but net wages there are
-  negative. An institution that is not maintained leaves its viable set (Stage 1862).
+- `unpayable_split_NEGATIVE`: drop `share_hi` and keep every other condition (upkeep `3/10` of
+  output, wages `1/4`). The owner's vote decides and strictly prefers the whole levy on wages to every
+  other split, but net wages there are negative. Its last part, that an idle institution leaves its
+  viable set, is a separate fact from Stage 1862. Nothing links it to the unpaid levy on the path.
 
 ## Reused
 
@@ -86,7 +88,8 @@ here payoffs depend on the path that the votes shape, so the votes are solved wi
 - The two questions are voted on **one at a time**. A vote on both at once is OPEN.
 - Labour sits with the most patient households, and they start with enough claims
   (`start_claims`), so no household borrows and vote weights are never negative.
-- The menu of splits holds only splits that both sides can pay (`wage_ok`, `share_lo`). An
+- The menu of splits holds only splits that both sides can pay. `share_lo` and
+  `share_hi` give this; `VHyp.wage_ok` proves the wage side from them. An
   institution that fails and stops recognising claims after an unpaid levy is not modelled on the
   path. The NEGATIVE shows the case outside the menu.
 - Uniqueness is not claimed.

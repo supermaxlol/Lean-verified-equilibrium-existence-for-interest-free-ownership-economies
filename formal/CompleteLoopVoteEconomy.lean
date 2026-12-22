@@ -209,13 +209,11 @@ noncomputable def useful (t : ℕ) : ℝ :=
 
 end Defs
 
-/-- **The standing conditions.** `share_lo` and `share_hi` bound the
-capital income share from primitives; `wage_ok` says that wages can pay
-their largest part of the levy. -/
-structure VHyp (E : VoteEcon I κ J) (alo ahi blo bhi : ℝ) : Prop where
+/-- The standing conditions but one. `share_lo` bounds the capital income
+share from below when capital income pays its largest part of the levy. -/
+structure VBase (E : VoteEcon I κ J) (alo ahi blo bhi : ℝ) : Prop where
   reg : Regular E.P
   δ_one : E.P.δ = 1
-  αγ : E.P.α + E.P.γ < 1
   ℓ_nonneg : ∀ j, 0 ≤ E.ℓ j
   ℓ_sum : ∑ j, E.ℓ j = 1
   lam_nonneg : ∀ t, 0 ≤ E.lam t
@@ -229,8 +227,6 @@ structure VHyp (E : VoteEcon I κ J) (alo ahi blo bhi : ℝ) : Prop where
   alo_le : alo ≤ ahi
   ahi_lt_one : ahi < 1
   share_lo : ∀ t, alo * (1 - E.P.γ - E.lam t) ≤ E.P.α - E.thi * E.lam t
-  share_hi : ∀ t, E.P.α - E.tlo * E.lam t + E.P.γ ≤ ahi * (1 - E.lam t)
-  wage_ok : ∀ t, (1 - E.tlo) * E.lam t < 1 - E.P.α - E.P.γ
   blo_nonneg : 0 ≤ blo
   β_lo : ∀ j, blo ≤ E.P.β j
   β_hi : ∀ j, E.P.β j ≤ bhi
@@ -238,6 +234,45 @@ structure VHyp (E : VoteEcon I κ J) (alo ahi blo bhi : ℝ) : Prop where
   patient_labour : CompleteLoopHouseholds.PatientLabour E.P E.ℓ
   start_claims : ∀ j, E.ℓ j * (yLo ahi blo - yLo alo bhi) ≤ E.P.x0 j * yLo ahi blo
   quota : 1 / 2 ≤ E.rule.quota
+
+/-- **The standing conditions.** `share_hi` keeps something for wages: with
+the whole compute bill paid out as rent and capital income paying its
+least part of the levy, capital income stays below the share `ahi < 1`
+of what is left after upkeep. It implies that wages can pay their largest
+part of the levy (`VHyp.wage_ok`). -/
+structure VHyp (E : VoteEcon I κ J) (alo ahi blo bhi : ℝ) : Prop
+    extends VBase E alo ahi blo bhi where
+  share_hi : ∀ t, E.P.α - E.tlo * E.lam t + E.P.γ ≤ ahi * (1 - E.lam t)
+
+section Derived
+
+variable {E : VoteEcon I κ J} {alo ahi blo bhi : ℝ} (h : VHyp E alo ahi blo bhi)
+include h
+
+/-- Upkeep takes less than all output. -/
+theorem lam_lt_one (t : ℕ) : E.lam t < 1 := by
+  by_contra hc
+  push Not at hc
+  have h1 := h.share_lo t
+  have h2 := h.share_hi t
+  have h3 := mul_le_mul_of_nonneg_right h.tlo_le (h.lam_nonneg t)
+  have hγ := h.reg.γ_pos
+  have h4 := mul_le_mul_of_nonneg_right h.alo_le (show 0 ≤ E.lam t + E.P.γ - 1 by linarith)
+  have h5 := mul_lt_mul_of_pos_right h.ahi_lt_one hγ
+  linarith
+
+/-- **Wages can pay their largest part of the levy (PROVED).** -/
+theorem VHyp.wage_ok (t : ℕ) : (1 - E.tlo) * E.lam t < 1 - E.P.α - E.P.γ := by
+  have h1 := h.share_hi t
+  have h2 := mul_lt_mul_of_pos_right h.ahi_lt_one (sub_pos.mpr (lam_lt_one h t))
+  linarith
+
+theorem VHyp.αγ : E.P.α + E.P.γ < 1 := by
+  have h1 := h.wage_ok 0
+  have h2 := mul_nonneg (show 0 ≤ 1 - E.tlo by linarith [h.tlo_le, h.thi_le_one]) (h.lam_nonneg 0)
+  linarith
+
+end Derived
 
 /-- The box of paths. -/
 def Box (E : VoteEcon I κ J) (alo ahi : ℝ) : Set Path :=
