@@ -8129,7 +8129,7 @@
       "stage": 534,
       "title": "FORESEEN_MEDIAN",
       "source": "formal/ForeseenMedian.lean",
-      "source_sha256": "ddbf00dd9733385fae69367a297c15c8c7ec501816e26b7fadc3f6b5a81c3dda",
+      "source_sha256": "91d5771be207630f73d43b81e9705b36870b4ec472ec582fac33844533b0ec44",
       "audit_log": "evidence/axioms/ForeseenMedian.txt",
       "audit_log_sha256": "7396dc0ffeccb9337ddbf272a618e92dfd1f851a2456a5b4ed2a38d1a5459532",
       "audited_declarations": [
@@ -8905,7 +8905,7 @@
       "stage": 580,
       "title": "ISSUANCE_CONTINUATION",
       "source": "formal/IssuanceContinuation.lean",
-      "source_sha256": "5d09a861395f8c9d8d023c6fe70dd9ef752e6bdb92206969f3ada79837fe86cd",
+      "source_sha256": "bc998adb159a8f086a2eebad808b0deb6e7d0a9913f2113ca3e5be64f1882a89",
       "audit_log": "evidence/axioms/IssuanceContinuation.txt",
       "audit_log_sha256": "8d9781b1ce8b7a174befb5377a6ffaed3077eced00daf613b3998a1f9993306a",
       "audited_declarations": [
@@ -9394,7 +9394,7 @@
       "stage": 604,
       "title": "KNIFE_LATTICE",
       "source": "formal/KnifeLattice.lean",
-      "source_sha256": "292626d2dcf369830ee128522d3db8989b356d38cd746ad9da125c30e7a951f3",
+      "source_sha256": "cf9fb344c63910249565db5a545a4c1303a00693bf35da384390b0d3b49b5690",
       "audit_log": "evidence/axioms/KnifeLattice.txt",
       "audit_log_sha256": "705053fa906254d80b56d84b0e55607dda7299a75f8b8b3f0ae1d3dce94a97dc",
       "audited_declarations": [
@@ -9535,7 +9535,7 @@
       "stage": 612,
       "title": "STATIONARY_SHARES",
       "source": "formal/StationaryShares.lean",
-      "source_sha256": "68cd92896cb7fba75b0cb5ac04d40f3782b873101bd428276ccacbb9e36d9077",
+      "source_sha256": "8cfe4841cac13832a4e299f1e6960f07526c7a3c9c33bf5e0041cb0e516d10f8",
       "audit_log": "evidence/axioms/StationaryShares.txt",
       "audit_log_sha256": "c48e8cf7e2551ff85ada2fa68a35f46ec06d4ad67b68c88ae4a5a8fa8e305246",
       "audited_declarations": [
@@ -10976,7 +10976,7 @@
       "stage": 696,
       "title": "NON_LOG_LOOP",
       "source": "formal/NonLogLoop.lean",
-      "source_sha256": "304faf15e79a6e7540690423da679ce6737dded8bacf1f4ab86e9623ce237e33",
+      "source_sha256": "323234b410e15e2abfa01716cda9842206a2944195378d663b683f4552c281a1",
       "audit_log": "evidence/axioms/NonLogLoop.txt",
       "audit_log_sha256": "d2d1b14ce458e4f814de4dae77f33ba1f3eef3b5f8fb14d25ebcf4e6a4a867aa",
       "audited_declarations": [
@@ -11252,7 +11252,7 @@
       "stage": 713,
       "title": "RESERVE_COVER",
       "source": "formal/ReserveCover.lean",
-      "source_sha256": "3843b0f81e70da9bd88e059939f2c140491bc2631a305556e74f7da4f09dbd68",
+      "source_sha256": "e5046fe3cf93236e8502506760e2efc1ea92d00aae36b16ccc22ab7cd8588e32",
       "audit_log": "evidence/axioms/ReserveCover.txt",
       "audit_log_sha256": "61bcf1e56b969de542663f7213a25ce8db6c3a5bed0caa4af5215e1c4344d811",
       "audited_declarations": [
@@ -11720,7 +11720,7 @@
       "stage": 742,
       "title": "NEGISHI_PRICE",
       "source": "formal/NegishiPrice.lean",
-      "source_sha256": "269acb3746983add57642d3213b606cfa1402c604bfd2e619a26421e3adfb4c8",
+      "source_sha256": "57555eced1010063b06ef2ae43af0aa74cafa028e028d72093aeaeed9ac172b8",
       "audit_log": "evidence/axioms/NegishiPrice.txt",
       "audit_log_sha256": "289f64f29c922444007162f29e4248f09a59fd3fa1ca5d18f7e58dfa8f93137c",
       "audited_declarations": [
@@ -11801,7 +11801,7 @@
       "stage": 747,
       "title": "NEGISHI_FACE",
       "source": "formal/NegishiFace.lean",
-      "source_sha256": "893b9286076df0e0b41bdb6b435945bdd0bd7c781695fbcbc7586e673812d449",
+      "source_sha256": "be15f75c1b3f0d9c909f201e8bdd7dd834e7451347c4b3001d2b7c3b3554684f",
       "audit_log": "evidence/axioms/NegishiFace.txt",
       "audit_log_sha256": "ff824aae07b4567b1f544ff60ab325c4b4223befa4f99945ecc325d6b4af2979",
       "audited_declarations": [
@@ -11847,9 +11847,9 @@
       "stage": 750,
       "title": "EFFORT_LINEAR",
       "source": "formal/EffortLinear.lean",
-      "source_sha256": "0d4f8e8a0566a5ed651deed52b609f241cab5150f602a1b3fb1842eb76873fef",
+      "source_sha256": "46a7f576b589a74ca84114efc3bd5f1a4bdd99cece1cf5ebad62c4a18e43cf66",
       "audit_log": "evidence/axioms/EffortLinear.txt",
-      "audit_log_sha256": "4f5c3365fdfdf2d6064d6463ffd5d89ae8b5e026bd09c22d4c1e4bd20fef54fd",
+      "audit_log_sha256": "61563dabd23924942e520c52d65630e12d206aa257fb19cafc969a3b631fc591",
       "audited_declarations": [
         "EffortLinear.knife_edge_witness_composition",
         "EffortLinear.nonzero_value_not_fixed_off_knife_edge_NEGATIVE",
