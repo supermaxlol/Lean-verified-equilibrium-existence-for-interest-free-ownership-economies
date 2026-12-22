@@ -579,4 +579,448 @@ theorem best_unique {S : Nd → ℝ} (hS : S ∈ CBox M) (j : I) {s1 s2 : Nd →
 
 end Props
 
+
+/-! ## Continuity of the best plan's claims -/
+
+/-- **Berge, when only a function of the maximiser is unique.** If every
+maximiser gives the same value of a continuous `h`, then `h` at any
+chosen maximiser is continuous in the parameter. -/
+theorem argmax_value_continuousAt {P X Y : Type*} [TopologicalSpace P] [TopologicalSpace X]
+    [TopologicalSpace Y] (K : Set X) (hK : IsCompact K) (f : P × X → ℝ) (hf : Continuous f)
+    (h : P × X → Y) (hh : Continuous h) (g : P → X) (hgK : ∀ p, g p ∈ K)
+    (hg : ∀ p, ∀ x ∈ K, f (p, x) ≤ f (p, g p))
+    (huniq : ∀ p, ∀ x ∈ K, (∀ y ∈ K, f (p, y) ≤ f (p, x)) → h (p, x) = h (p, g p)) (p0 : P) :
+    ContinuousAt (fun p => h (p, g p)) p0 := by
+  intro U hU
+  by_contra hne
+  rw [Filter.mem_map] at hne
+  have hfreq : ∃ᶠ p in 𝓝 p0, h (p, g p) ∉ U := by
+    refine fun hev => hne ?_
+    filter_upwards [hev] with p hp
+    simpa using hp
+  set F := 𝓝 p0 ⊓ 𝓟 {p | h (p, g p) ∉ U}
+  have : F.NeBot := Filter.frequently_iff_neBot.mp hfreq
+  have hFK : Filter.map g F ≤ 𝓟 K := by
+    rw [Filter.le_principal_iff, Filter.mem_map]
+    exact Filter.Eventually.of_forall fun p => hgK p
+  obtain ⟨x, hxK, hcl⟩ := hK.exists_clusterPt hFK
+  have hcl' : MapClusterPt x F g := hcl
+  have hFle : F ≤ 𝓝 p0 := inf_le_left
+  -- `x` is a maximiser at `p0`
+  have hmax : ∀ y ∈ K, f (p0, y) ≤ f (p0, x) := by
+    intro y hy
+    by_contra hlt
+    rw [not_le] at hlt
+    have hc : Continuous fun q : P × X => f q - f (q.1, y) :=
+      hf.sub (hf.comp (by fun_prop))
+    have hev : ∀ᶠ q in 𝓝 (p0, x), f q - f (q.1, y) < 0 :=
+      hc.continuousAt.eventually (gt_mem_nhds (show f (p0, x) - f (p0, y) < 0 by linarith))
+    rw [nhds_prod_eq] at hev
+    obtain ⟨pa, hpa, pb, hpb, hprod⟩ := Filter.eventually_prod_iff.1 hev
+    have hpaF : ∀ᶠ p in F, pa p := hFle hpa
+    obtain ⟨p, hpb', hpa'⟩ := ((hcl'.frequently hpb).and_eventually hpaF).exists
+    have h1 := hprod hpa' hpb'
+    have h2 := hg p y hy
+    simp only at h1
+    linarith
+  have hx := huniq p0 x hxK hmax
+  -- so `h` at nearby maximisers is near `h (p0, x) ∈ U`
+  have hU' : h (p0, x) ∈ U := hx ▸ mem_of_mem_nhds hU
+  have hev : ∀ᶠ q in 𝓝 (p0, x), h q ∈ U := hh.continuousAt (hx ▸ hU)
+  rw [nhds_prod_eq] at hev
+  obtain ⟨pa, hpa, pb, hpb, hprod⟩ := Filter.eventually_prod_iff.1 hev
+  have hnot : ∀ᶠ p in F, h (p, g p) ∉ U := Filter.mem_inf_of_right (Filter.mem_principal_self _)
+  have hpaF : ∀ᶠ p in F, pa p := hFle hpa
+  obtain ⟨p, hpb', hpa', hn⟩ :=
+    ((hcl'.frequently hpb).and_eventually (hpaF.and hnot)).exists
+  exact hn (hprod hpa' hpb')
+
+section Fix
+
+variable [Fintype Nd] [Fintype I] {E : TreeEcon Nd I} {M δ Λ ybar Rb Yb : ℝ}
+  (H : THyp E M δ Λ ybar Rb Yb)
+include H
+
+/-- A chosen best plan at each capital profile. -/
+noncomputable def best (S : Nd → ℝ) (j : I) : Nd → ℝ := Classical.choose (exists_best H S j)
+
+theorem best_mem (S : Nd → ℝ) (j : I) : best H S j ∈ Frac :=
+  (Classical.choose_spec (exists_best H S j)).1
+
+theorem best_max (S : Nd → ℝ) (j : I) : ∀ s' ∈ Frac, val E S j s' ≤ val E S j (best H S j) :=
+  (Classical.choose_spec (exists_best H S j)).2
+
+/-- **The best plan's claims move continuously with capital.** -/
+theorem best_acl_cont (j : I) (n : Nd) :
+    Continuous fun S : CBox (Nd := Nd) M => acl E S.1 j (best H S.1 j) n := by
+  refine continuous_iff_continuousAt.mpr fun S0 => ?_
+  have hf : Continuous fun q : CBox (Nd := Nd) M × (Nd → ℝ) => val E q.1.1 j q.2 :=
+    (val_cont E H.R_cont H.y_cont H.u_cont j).comp
+      ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
+  have hh : Continuous fun q : CBox (Nd := Nd) M × (Nd → ℝ) => acl E q.1.1 j q.2 n :=
+    (acl_cont E H.R_cont H.y_cont j n).comp
+      ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
+  exact argmax_value_continuousAt (P := CBox (Nd := Nd) M) Frac Frac_compact
+    (fun q => val E q.1.1 j q.2) hf (fun q => acl E q.1.1 j q.2 n) hh (fun S => best H S.1 j)
+    (fun S => best_mem H S.1 j) (fun S x hx => best_max H S.1 j x hx)
+    (fun S x hx hmx => congrFun (best_unique H S.2 j hx (best_mem H S.1 j) hmx
+      (best_max H S.1 j)) n) S0
+
+/-- **Total wealth stays within the bound.** -/
+theorem tot_bound {S : Nd → ℝ} (hS : S ∈ CBox M) {a : I → Nd → ℝ}
+    (ha : ∀ j, Feasible E S j (a j)) (n : Nd) :
+    ∑ j, VA E S j (a j) n ≤ Btop Rb Yb E.K0 (E.tr.rank n) := by
+  refine Tree.induction E.tr (fun n => ∑ j, VA E S j (a j) n ≤ Btop Rb Yb E.K0 (E.tr.rank n))
+    (fun n hn => ?_) (fun n m hnm ih => ?_) n
+  · have hK := Kof_mem H hS n
+    rw [E.tr.rank_root n hn]
+    unfold VA Vof ain
+    simp only [hn]
+    rw [Finset.sum_add_distrib, ← Finset.mul_sum, H.F0_sum]
+    have hKn : Kof E S n = E.K0 := by unfold Kof; rw [hn]
+    have hR := H.R_le n _ hK.1 hK.2
+    have hR0 := H.R_nonneg n _ hK.1 hK.2
+    have hy := H.y_le n _ hK.1 hK.2
+    show _ ≤ Rb * E.K0 + Yb
+    nlinarith [H.K0_nonneg]
+  · have hK := Kof_mem H hS n
+    rw [E.tr.rank_par n m hnm]
+    unfold VA Vof ain
+    simp only [hnm]
+    rw [Finset.sum_add_distrib, ← Finset.mul_sum]
+    have hR := H.R_le n _ hK.1 hK.2
+    have hR0 := H.R_nonneg n _ hK.1 hK.2
+    have hy := H.y_le n _ hK.1 hK.2
+    have hle : ∑ j, a j m ≤ ∑ j, VA E S j (a j) m := Finset.sum_le_sum fun j _ => by
+      have := (ha j m).2
+      unfold capA capOf at this
+      exact le_trans this (min_le_right _ _)
+    have h0 : 0 ≤ ∑ j, a j m := Finset.sum_nonneg fun j _ => (ha j m).1
+    show _ ≤ Rb * Btop Rb Yb E.K0 (E.tr.rank m) + Yb
+    nlinarith [mul_le_mul_of_nonneg_left (le_trans hle ih) hR0]
+
+theorem acl_sum_le {S : Nd → ℝ} (hS : S ∈ CBox M) (n : Nd) :
+    ∑ j, acl E S j (best H S j) n ≤ M := by
+  have hf : ∀ j, Feasible E S j (acl E S j (best H S j)) :=
+    fun j => feasible_acl H hS j (best_mem H S j)
+  refine le_trans (Finset.sum_le_sum fun j _ => ?_) (le_trans (tot_bound H hS hf n)
+    (H.top _ (E.tr.rank_lt n)))
+  have := (hf j n).2
+  unfold capA capOf at this
+  exact le_trans this (min_le_right _ _)
+
+/-- **An equilibrium on the tree (PROVED).** There is a capital profile in
+`[0, M]` and, for every household, a plan whose claims are the unique best
+among all feasible plans (no borrowing, and the closed-financing limit),
+such that capital at every node equals the claims carried into it, and
+goods balance at every node: consumption plus claims carried out equal
+the return on capital plus income. Every household consumes at least `δ`
+everywhere. -/
+theorem tree_equilibrium : ∃ S ∈ CBox M, ∃ s : I → Nd → ℝ,
+    (∀ j, s j ∈ Frac ∧ (∀ a, Feasible E S j a → valA E S j a ≤ val E S j (s j)) ∧
+      (∀ a, Feasible E S j a → valA E S j a = val E S j (s j) → a = acl E S j (s j)) ∧
+      ∀ n, δ ≤ cns E S j (s j) n) ∧
+    (∀ n, S n = ∑ j, acl E S j (s j) n) ∧
+    ∀ n, ∑ j, (cns E S j (s j) n + acl E S j (s j) n)
+      = E.R n (Kof E S n) * Kof E S n + ∑ j, E.y j n (Kof E S n) := by
+  have hM := M_nonneg H
+  set B := CBox (Nd := Nd) M
+  have hcvx : Convex ℝ B := convex_pi fun _ _ => convex_Icc 0 M
+  have hcpt : IsCompact B := isCompact_univ_pi fun _ => isCompact_Icc
+  have hne : B.Nonempty := ⟨fun _ => 0, fun _ _ => ⟨le_rfl, hM⟩⟩
+  have hmem : ∀ S : B, (fun n => min M (∑ j, acl E S.1 j (best H S.1 j) n)) ∈ B :=
+    fun S n _ => ⟨le_min hM (Finset.sum_nonneg fun j _ =>
+      acl_nonneg H S.2 j (best_mem H S.1 j) n), min_le_left _ _⟩
+  let G : C(B, B) := ⟨fun S => ⟨_, hmem S⟩, by
+    apply Continuous.subtype_mk
+    refine continuous_pi fun n => continuous_const.min ?_
+    exact continuous_finsetSum _ fun j _ => best_acl_cont H j n⟩
+  obtain ⟨S, hS⟩ := FixedPointToolkit.brouwer_interface B hcvx hcpt hne G
+  have hfix : ∀ n, S.1 n = ∑ j, acl E S.1 j (best H S.1 j) n := fun n => by
+    have h := congrArg (fun T : B => T.1 n) hS
+    simp only [G, ContinuousMap.coe_mk] at h
+    rw [← h, min_eq_right (acl_sum_le H S.2 n)]
+  refine ⟨S.1, S.2, fun j => best H S.1 j, fun j => ⟨best_mem H S.1 j, fun a ha => ?_,
+    fun a ha hv => ?_, fun n => best_floor H S.2 j (best_mem H S.1 j) (best_max H S.1 j) n⟩,
+    hfix, fun n => ?_⟩
+  · rw [valA_sOf j ha]; exact best_max H S.1 j _ (sOf_mem j ha)
+  · have hmx : ∀ s' ∈ Frac, val E S.1 j s' ≤ val E S.1 j (sOf E S.1 j a) := fun s' hs' => by
+      rw [← valA_sOf j ha, hv]; exact best_max H S.1 j s' hs'
+    have := best_unique H S.2 j (sOf_mem j ha) (best_mem H S.1 j) hmx (best_max H S.1 j)
+    rw [acl_sOf j ha] at this
+    exact this
+  · simp only [cns, cnsA, sub_add_cancel]
+    unfold VA Vof
+    rw [Finset.sum_add_distrib, ← Finset.mul_sum]
+    congr 2
+    unfold ain Kof
+    rcases hp : E.tr.par n with _ | m
+    · simp only; exact H.F0_sum
+    · simp only; exact (hfix m).symm
+
+end Fix
+
+
+/-! ## Witness: a worker the model keeps at zero claims -/
+
+section Witness
+
+/-- The root of the two-shock tree of length one. -/
+def wRoot : Hist (Fin 2) 1 := ⟨0, Fin.elim0⟩
+
+/-- The child after shock `i`. -/
+def wCh (i : Fin 2) : Hist (Fin 2) 1 := ⟨1, fun _ => i⟩
+
+theorem w_sum (f : Hist (Fin 2) 1 → ℝ) : ∑ n, f n = f wRoot + (f (wCh 0) + f (wCh 1)) := by
+  rw [Fintype.sum_sigma, Fin.sum_univ_two]
+  congr 1
+  · haveI : IsEmpty (Fin ((0 : Fin 2) : ℕ)) := (inferInstance : IsEmpty (Fin 0))
+    haveI : Unique (Fin ((0 : Fin 2) : ℕ) → Fin 2) := Pi.uniqueOfIsEmpty _
+    rw [Fintype.sum_unique]
+    exact congrArg f (Sigma.ext rfl (heq_of_eq (Subsingleton.elim _ _)))
+  · haveI : Unique (Fin ((1 : Fin 2) : ℕ)) := (inferInstance : Unique (Fin 1))
+    rw [Fintype.sum_equiv (Equiv.funUnique (Fin ((1 : Fin 2) : ℕ)) (Fin 2)) (fun y => f ⟨1, y⟩)
+      (fun i => f (wCh i)) (fun h => ?_), Fin.sum_univ_two]
+    exact congrArg f (Sigma.ext rfl (heq_of_eq (funext fun x => by
+      rw [Subsingleton.elim x default]; rfl)))
+
+theorem w_par_root : histPar wRoot = none := by simp [histPar, wRoot]
+
+theorem w_par_ch (i : Fin 2) : histPar (wCh i) = some wRoot := by
+  simp only [histPar, wCh, wRoot]
+  simp only [Fin.val_one, one_ne_zero, ↓reduceDIte, Option.some.injEq]
+  exact Sigma.ext rfl (heq_of_eq (funext fun x => absurd x.2 (by simp)))
+
+theorem w_rank_root : wRoot.1.val = 0 := rfl
+theorem w_rank_ch (i : Fin 2) : (wCh i).1.val = 1 := rfl
+
+/-- Flattened CRRA utility with curvature 2: `1 - 1/max c (1/40)`. It equals
+`crraUtility 2 c` for `c ≥ 1/40`. -/
+noncomputable def uW (c : ℝ) : ℝ := 1 - (max c (1 / 40))⁻¹
+
+theorem uW_eq_crra {c : ℝ} (hc : 1 / 40 ≤ c) : uW c = CrraGeneralSigma.crraUtility 2 c := by
+  unfold uW CrraGeneralSigma.crraUtility
+  rw [max_eq_left hc, show (1 : ℝ) - 2 = -1 by norm_num, Real.rpow_neg_one]
+  ring
+
+theorem uW_cont : Continuous uW :=
+  continuous_const.sub ((continuous_id.max continuous_const).inv₀ fun c =>
+    (lt_of_lt_of_le (by norm_num) (le_max_right c (1 / 40))).ne')
+
+theorem uW_mono : Monotone uW := fun x y hxy => by
+  unfold uW
+  have h1 : (0 : ℝ) < max x (1 / 40) := lt_of_lt_of_le (by norm_num) (le_max_right _ _)
+  have := inv_anti₀ h1 (max_le_max hxy le_rfl)
+  linarith
+
+theorem uW_le_one (c : ℝ) : uW c ≤ 1 := by
+  unfold uW
+  have : (0 : ℝ) < (max c (1 / 40))⁻¹ := inv_pos.mpr (lt_of_lt_of_le (by norm_num) (le_max_right _ _))
+  linarith
+
+theorem uW_sconc : StrictConcaveOn ℝ (Set.Ici (1 / 40)) uW := by
+  refine ⟨convex_Ici _, fun x hx y hy hxy a b ha hb hab => ?_⟩
+  have hx' : (1 / 40 : ℝ) ≤ x := hx
+  have hy' : (1 / 40 : ℝ) ≤ y := hy
+  have hz : (1 / 40 : ℝ) ≤ a * x + b * y := by nlinarith
+  have hc := (strictConvexOn_zpow (m := -1) (by norm_num) (by norm_num)).2
+    (show x ∈ Set.Ioi (0 : ℝ) from lt_of_lt_of_le (by norm_num) hx')
+    (show y ∈ Set.Ioi (0 : ℝ) from lt_of_lt_of_le (by norm_num) hy') hxy ha hb hab
+  simp only [smul_eq_mul, zpow_neg_one] at hc
+  simp only [smul_eq_mul]
+  unfold uW
+  rw [max_eq_left hx', max_eq_left hy', max_eq_left hz]
+  nlinarith
+
+/-- Patience: the worker `1/4`, the owner `1/2`. -/
+noncomputable def βW : Fin 2 → ℝ := ![1 / 4, 1 / 2]
+
+/-- Probability of a node: `1` at the root, `1/2` for each shock. -/
+noncomputable def pW (n : Hist (Fin 2) 1) : ℝ := if n.1.val = 0 then 1 else 1 / 2
+
+/-- Income: the worker earns `1/2` now and `1` after either shock; the
+owner earns `1/2` everywhere. -/
+noncomputable def yW (j : Fin 2) (n : Hist (Fin 2) 1) (_K : ℝ) : ℝ :=
+  if j = 0 then (if n.1.val = 0 then 1 / 2 else 1) else 1 / 2
+
+/-- **The witness tree economy.** Return one on claims, financing open
+everywhere, the worker starting with no claims and the owner with all of
+them. -/
+noncomputable def wE : TreeEcon (Hist (Fin 2) 1) (Fin 2) where
+  tr := histTree (Fin 2) 1
+  K0 := 1
+  R := fun _ _ => 1
+  y := yW
+  F0 := ![0, 1]
+  π := fun j n => βW j ^ n.1.val * pW n
+  u := fun _ => uW
+  κ := fun _ => 1
+  dep := 0
+
+theorem wE_weights : ProbWeights wE βW pW where
+  β_pos := fun j => by fin_cases j <;> norm_num [βW]
+  p_pos := fun n => by unfold pW; split_ifs <;> norm_num
+  p_root := fun n hn => by
+    have := (histTree (Fin 2) 1).rank_root n hn
+    simp only [histTree] at this
+    simp [pW, this]
+  p_children := fun m ⟨n, hn⟩ => by
+    have hr := (histTree (Fin 2) 1).rank_par n m hn
+    simp only [histTree] at hr
+    have hm0 : m.1.val = 0 := by have := n.1.isLt; omega
+    have hm : m = wRoot := Sigma.ext (Fin.ext hm0) (by
+      rw [Fin.heq_fun_iff (by rw [hm0]; rfl)]; intro i; exact absurd i.isLt (by simp [hm0]))
+    subst hm
+    rw [Finset.sum_filter, w_sum]
+    simp only [wE, histTree, w_par_root, w_par_ch, reduceCtorEq, ite_false, ite_true, pW,
+      w_rank_root, w_rank_ch]
+    norm_num
+  π_eq := fun j n => rfl
+
+theorem wE_sumπ (j : Fin 2) : ∑ m, wE.π j m = 1 + βW j := by
+  rw [w_sum]; simp only [wE, pW, w_rank_root, w_rank_ch]; norm_num; ring
+
+theorem wE_hyp : THyp wE 4 (1 / 40) 1 (1 / 2) 1 (3 / 2) where
+  π_pos := fun j n => wE_weights.π_pos j n
+  R_cont := fun _ => continuous_const
+  y_cont := fun _ _ => continuous_const
+  u_cont := fun _ => uW_cont
+  u_mono := fun _ => uW_mono
+  u_sconc := fun _ => uW_sconc
+  δ_nonneg := by norm_num
+  δ_le := by norm_num
+  ybar_pos := by norm_num
+  floor := Or.inr ⟨fun _ c => uW_le_one c, fun j n => by
+    rw [wE_sumπ]
+    have hu1 : uW (1 / 40) = -39 := by unfold uW; norm_num
+    have hu2 : uW (1 / 2) = -1 := by unfold uW; norm_num
+    show wE.π j n * uW (1 / 40) + (1 + βW j - wE.π j n) * 1 < (1 + βW j) * uW (1 / 2)
+    rw [hu1, hu2]
+    simp only [wE, pW]
+    have hn := n.1.isLt
+    fin_cases j <;> (rcases Nat.lt_succ_iff_lt_or_eq.mp hn with h | h <;>
+      simp_all [βW] <;> norm_num)⟩
+  K0_nonneg := by norm_num [wE]
+  K0_le := by norm_num [wE]
+  R_nonneg := fun _ _ _ _ => by norm_num [wE]
+  R_le := fun _ _ _ _ => by norm_num [wE]
+  y_ge := fun j n _ _ _ => by
+    fin_cases j <;> simp only [wE, yW] <;> split_ifs <;> simp_all <;> norm_num
+  y_le := fun n _ _ _ => by
+    simp only [wE, yW, Fin.sum_univ_two, Fin.isValue, one_ne_zero, ite_false, ite_true]
+    split_ifs <;> norm_num
+  F0_nonneg := fun j => by fin_cases j <;> norm_num [wE]
+  F0_sum := by simp [wE, Fin.sum_univ_two]
+  κ_nonneg := fun _ => by norm_num [wE]
+  κ_le := fun _ => by norm_num [wE]
+  dep_nonneg := by norm_num [wE]
+  dep_le := by norm_num [wE]
+  top := fun k hk => by
+    simp only [wE, histTree] at hk
+    interval_cases k <;> norm_num [Btop, wE]
+
+/-- The worker's consumption under a plan in claims. -/
+theorem w_cns (S : Hist (Fin 2) 1 → ℝ) (a : Hist (Fin 2) 1 → ℝ) :
+    cnsA wE S 0 a wRoot = 1 / 2 - a wRoot ∧
+      ∀ i, cnsA wE S 0 a (wCh i) = a wRoot + 1 - a (wCh i) := by
+  refine ⟨?_, fun i => ?_⟩
+  · simp only [cnsA, VA, Vof, ain, wE, histTree, w_par_root]
+    simp [yW, wRoot]
+  · simp only [cnsA, VA, Vof, ain, wE, histTree, w_par_ch]
+    simp [yW, wCh]
+
+theorem uW_low {x : ℝ} (hx0 : 0 ≤ x) (hx : x ≤ 1 / 2) : uW (1 / 2 - x) ≤ -1 - 4 * x := by
+  unfold uW
+  rcases le_total (1 / 40) (1 / 2 - x) with h | h
+  · rw [max_eq_left h]
+    have hp : 0 < 1 / 2 - x := lt_of_lt_of_le (by norm_num) h
+    have : 2 + 4 * x ≤ (1 / 2 - x)⁻¹ := by
+      rw [le_inv_comm₀ (by linarith) hp]
+      rw [inv_eq_one_div, le_div_iff₀ (by linarith)]
+      nlinarith
+    linarith
+  · rw [max_eq_right h]; norm_num; linarith
+
+theorem uW_high {x : ℝ} (hx0 : 0 ≤ x) : uW (1 + x) ≤ x := by
+  unfold uW
+  rw [max_eq_left (by linarith)]
+  have : 1 - x ≤ (1 + x)⁻¹ := by
+    rw [inv_eq_one_div, le_div_iff₀ (by linarith)]; nlinarith
+  linarith
+
+/-- **The worker's best plan carries no claims.** Against every feasible
+plan, holding no claims is at least as good. -/
+theorem worker_zero_best (S : Hist (Fin 2) 1 → ℝ) (a : Hist (Fin 2) 1 → ℝ)
+    (ha : Feasible wE S 0 a) : valA wE S 0 a ≤ valA wE S 0 0 := by
+  obtain ⟨hr, hc⟩ := w_cns S a
+  obtain ⟨hr0, hc0⟩ := w_cns S 0
+  have har := (ha wRoot).1
+  have har2 : a wRoot ≤ 1 / 2 := by
+    have := cnsA_nonneg (E := wE) 0 ha wRoot; rw [hr] at this; linarith
+  unfold valA
+  rw [w_sum, w_sum]
+  simp only [hr, hc, hr0, hc0, Pi.zero_apply, sub_zero, add_zero]
+  simp only [wE, pW, w_rank_root, w_rank_ch, βW]
+  have h1 := uW_low har har2
+  have h2 : ∀ i, uW (a wRoot + 1 - a (wCh i)) ≤ a wRoot := fun i => by
+    have := uW_mono (show a wRoot + 1 - a (wCh i) ≤ 1 + a wRoot by linarith [(ha (wCh i)).1])
+    linarith [uW_high har]
+  have e1 : uW (1 / 2) = -1 := by unfold uW; norm_num
+  have e2 : uW (0 + 1) = 0 := by unfold uW; norm_num
+  rw [e1, e2]
+  norm_num
+  nlinarith [h2 0, h2 1]
+
+/-- **Witness (PROVED).** On the two-shock tree, a worker with patience
+`1/4`, income `1/2` now and `1` after either shock, and no starting claims,
+next to an owner with patience `1/2`: `tree_equilibrium` applies, and in
+every such equilibrium the model keeps the worker at zero claims at every
+node. -/
+theorem tree_witness :
+    ProbWeights wE βW pW ∧
+    ∃ S ∈ CBox 4, ∃ s : Fin 2 → Hist (Fin 2) 1 → ℝ,
+      (∀ j, s j ∈ Frac ∧ (∀ a, Feasible wE S j a → valA wE S j a ≤ val wE S j (s j)) ∧
+        (∀ a, Feasible wE S j a → valA wE S j a = val wE S j (s j) → a = acl wE S j (s j)) ∧
+        ∀ n, 1 / 40 ≤ cns wE S j (s j) n) ∧
+      (∀ n, S n = ∑ j, acl wE S j (s j) n) ∧
+      (∀ n, ∑ j, (cns wE S j (s j) n + acl wE S j (s j) n)
+        = wE.R n (Kof wE S n) * Kof wE S n + ∑ j, wE.y j n (Kof wE S n)) ∧
+      acl wE S 0 (s 0) = 0 := by
+  obtain ⟨S, hS, s, hj, hfix, hgoods⟩ := tree_equilibrium wE_hyp
+  refine ⟨wE_weights, S, hS, s, hj, hfix, hgoods, ?_⟩
+  obtain ⟨hs, hopt, huniq, -⟩ := hj 0
+  have hf0 : Feasible wE S 0 0 := fun n => by
+    refine ⟨le_rfl, ?_⟩
+    have := capOf_nonneg wE_hyp hS 0 n (ain_nonneg wE_hyp 0 (fun _ => le_rfl) n)
+    exact this
+  have hle := hopt 0 hf0
+  have hge : val wE S 0 (s 0) ≤ valA wE S 0 0 :=
+    worker_zero_best S _ (feasible_acl wE_hyp hS 0 hs)
+  exact (huniq 0 hf0 (le_antisymm hle hge)).symm
+
+/-- **NEGATIVE: drop no borrowing.** The same worker, allowed to borrow a
+quarter at the root and repay it after the shock, does strictly better
+than every plan without borrowing. So the limit binds: unconstrained, the
+worker borrows. -/
+theorem worker_would_borrow_NEGATIVE (S : Hist (Fin 2) 1 → ℝ) :
+    ∃ b : Hist (Fin 2) 1 → ℝ, b wRoot < 0 ∧
+      ∀ a, Feasible wE S 0 a → valA wE S 0 a < valA wE S 0 b := by
+  refine ⟨fun n => if n.1.val = 0 then -1 / 4 else 0, by simp [wRoot]; norm_num, fun a ha => ?_⟩
+  refine lt_of_le_of_lt (worker_zero_best S a ha) ?_
+  obtain ⟨hr0, hc0⟩ := w_cns S 0
+  obtain ⟨hr, hc⟩ := w_cns S (fun n => if n.1.val = 0 then -1 / 4 else 0)
+  unfold valA
+  rw [w_sum, w_sum]
+  simp only [hr, hc, hr0, hc0, Pi.zero_apply, sub_zero, add_zero, w_rank_root, w_rank_ch,
+    ite_true, one_ne_zero, ite_false]
+  simp only [wE, pW, w_rank_root, w_rank_ch, βW]
+  have e1 : uW (1 / 2) = -1 := by unfold uW; norm_num
+  have e2 : uW (0 + 1) = 0 := by unfold uW; norm_num
+  have e3 : uW (1 / 2 - -1 / 4) = -1 / 3 := by unfold uW; norm_num
+  have e4 : uW (-1 / 4 + 1) = -1 / 3 := by unfold uW; norm_num
+  rw [e1, e2, e3, e4]
+  norm_num
+
+end Witness
+
 end CompleteLoopTree
