@@ -353,17 +353,9 @@ theorem pinned_price_fails_in_band_NEGATIVE :
 
 /-! ## The milestone chain on rationed output -/
 
-/-- **The milestone chain with CRRA owners on rationed output (PROVED).**
-One path: the infinite-horizon CRRA equilibrium on rationed output, the
-institution under disturbances that respect the levy bound, evidence,
-recognition, escrow by share, levy financing, workers' net wage,
-compute clearing at the market price with the rent paying upkeep, and
-goods balance with compute paid at the market price. -/
-theorem rationed_chain_closes {P : CanonicalPrimitives I κ J} {σ : I → ℝ} {m M ρlo k : ℝ}
-    (H : CompleteLoopCRRAGeneric.IHyp P (resR P) σ m M ρlo k) (hαγ : P.α + P.γ < 1)
-    (u : ℝ) (x0 : InstitutionalState) (hx0 : InstitutionalViability x0) (d : ℕ → Disturbance)
-    (hLevy : ∀ t, u * ((maintenanceAction (instPath x0 d t)).funding : ℝ) ≤ 1 - P.α - P.γ) :
-    ∃ L : ℕ → ℝ, CompleteLoopCRRAGeneric.IsInfEq P (resR P) σ m M L ∧ ∀ t,
+/-- The milestone chain with CRRA owners on rationed output at date `t` on the capital path `L`. -/
+def RationedChainAt (P : CanonicalPrimitives I κ J) (σ : I → ℝ) (u : ℝ) (x0 : InstitutionalState)
+    (d : ℕ → Disturbance) (L : ℕ → ℝ) (t : ℕ) : Prop :=
       -- Events, Evidence, Recognition
       instPath x0 d (t + 1) = successorState (instPath x0 d t)
         (maintenanceAction (instPath x0 d t)) (d t) ∧
@@ -394,9 +386,23 @@ theorem rationed_chain_closes {P : CanonicalPrimitives I κ J} {σ : I → ℝ} 
         (∑ i, (1 - CompleteLoopCRRAGeneric.sL P (resR P) σ L i t)
             * (CompleteLoopCRRAGeneric.xL P (resR P) σ L t i * resR P (L t))) + L (t + 1)
           + (1 - P.α - P.γ) * outR P (L t) + (clearPC P (L t)).1 * (clearPC P (L t)).2
-          = (1 - P.δ) * L t + outR P (L t)) := by
+          = (1 - P.δ) * L t + outR P (L t))
+
+/-- **The milestone chain with CRRA owners on rationed output (PROVED).**
+One path: the infinite-horizon CRRA equilibrium on rationed output, the
+institution under disturbances that respect the levy bound, evidence,
+recognition, escrow by share, levy financing, workers' net wage,
+compute clearing at the market price with the rent paying upkeep, and
+goods balance with compute paid at the market price. -/
+theorem rationed_chain_closes {P : CanonicalPrimitives I κ J} {σ : I → ℝ} {m M ρlo k : ℝ}
+    (H : CompleteLoopCRRAGeneric.IHyp P (resR P) σ m M ρlo k) (hαγ : P.α + P.γ < 1)
+    (u : ℝ) (x0 : InstitutionalState) (hx0 : InstitutionalViability x0) (d : ℕ → Disturbance)
+    (hLevy : ∀ t, u * ((maintenanceAction (instPath x0 d t)).funding : ℝ) ≤ 1 - P.α - P.γ) :
+    ∃ L : ℕ → ℝ, CompleteLoopCRRAGeneric.IsInfEq P (resR P) σ m M L ∧ ∀ t,
+      RationedChainAt P σ u x0 d L t := by
   obtain ⟨L, hL, hx, -, hmk⟩ := rationed_equilibrium H hαγ
   refine ⟨L, hL, fun t => ?_⟩
+  unfold RationedChainAt
   have hpos : 0 < L t := lt_of_lt_of_le H.base.m_pos (hL.2.1 t).1
   obtain ⟨hc, -, hshare, hnn, hrent, -⟩ := hmk t
   have hviab := instPath_viable x0 hx0 d t
@@ -426,8 +432,9 @@ theorem rationed_chain_closes {P : CanonicalPrimitives I κ J} {σ : I → ℝ} 
 levy rate `1/2000`, the canonical institution and any disturbance path
 without cost surges. -/
 theorem rationed_chain_witness {d : ℕ → Disturbance} (hd : ∀ t, d t ≠ Disturbance.costSurge) :
-    ∃ L, CompleteLoopCRRAGeneric.IsInfEq witY (resR witY) (fun _ => 2) (1 / 64) 256 L := by
-  obtain ⟨L, hL, -⟩ := rationed_chain_closes (J := Fin 1) wit_ihyp (by norm_num [witY]) (1 / 2000)
+    ∃ L, CompleteLoopCRRAGeneric.IsInfEq witY (resR witY) (fun _ => 2) (1 / 64) 256 L ∧
+      ∀ t, RationedChainAt witY (fun _ => 2) (1 / 2000) canonicalInstitutionalState d L t := by
+  obtain ⟨L, hL, hc⟩ := rationed_chain_closes (J := Fin 1) wit_ihyp (by norm_num [witY]) (1 / 2000)
     canonicalInstitutionalState canonical_institutional_viability d fun t => by
       have h : ((maintenanceAction (instPath canonicalInstitutionalState d t)).funding : ℝ)
           = 400 := by
@@ -435,7 +442,7 @@ theorem rationed_chain_witness {d : ℕ → Disturbance} (hd : ∀ t, d t ≠ Di
         rw [CompleteLoopChain.adminCost_instPath_of_no_surge _ hd]
         norm_num [adminCost, canonicalInstitutionalState]
       rw [h]; norm_num [witY]
-  exact ⟨L, hL⟩
+  exact ⟨L, hL, hc⟩
 
 end CompleteLoopRationed
 

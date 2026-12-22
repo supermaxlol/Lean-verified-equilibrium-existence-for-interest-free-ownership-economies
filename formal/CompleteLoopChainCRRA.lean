@@ -54,12 +54,9 @@ noncomputable def levy (P : CanonicalPrimitives I κ J) (u : ℝ) (L : ℕ → �
     (x0 : InstitutionalState) (d : ℕ → Disturbance) (t : ℕ) : ℝ :=
   u * outY P (L t) * ((maintenanceAction (instPath x0 d t)).funding : ℝ)
 
-/-- **The milestone chain with CRRA owners (PROVED).** -/
-theorem crra_chain_closes {P : CanonicalPrimitives I κ J} {σ : I → ℝ} {m M ρlo k : ℝ}
-    (H : IHyp P σ m M ρlo k) (hD : DemandAtBand P M) (u : ℝ) (x0 : InstitutionalState)
-    (hx0 : InstitutionalViability x0) (d : ℕ → Disturbance)
-    (hLevy : ∀ t, u * ((maintenanceAction (instPath x0 d t)).funding : ℝ) ≤ 1 - P.α - P.γ) :
-    ∃ L : ℕ → ℝ, IsInfEq P σ m M L ∧ ∀ t,
+/-- The milestone chain with CRRA owners at date `t` on the capital path `L`. -/
+def CRRAChainAt (P : CanonicalPrimitives I κ J) (σ : I → ℝ) (u : ℝ) (x0 : InstitutionalState)
+    (d : ℕ → Disturbance) (L : ℕ → ℝ) (t : ℕ) : Prop :=
       -- Events
       instPath x0 d (t + 1) = successorState (instPath x0 d t)
         (maintenanceAction (instPath x0 d t)) (d t) ∧
@@ -98,9 +95,18 @@ theorem crra_chain_closes {P : CanonicalPrimitives I κ J} {σ : I → ℝ} {m M
       (L (t + 1) = ∑ i, sL P σ L i t * wealth P σ L t i ∧
         (∑ i, (1 - sL P σ L i t) * wealth P σ L t i) + L (t + 1)
           + ((1 - P.α - P.γ) * outY P (L t) - levy P u L x0 d t) + levy P u L x0 d t
-          + uc P * computeAt P (L t) = (1 - P.δ) * L t + outY P (L t)) := by
+          + uc P * computeAt P (L t) = (1 - P.δ) * L t + outY P (L t))
+
+/-- **The milestone chain with CRRA owners (PROVED).** -/
+theorem crra_chain_closes {P : CanonicalPrimitives I κ J} {σ : I → ℝ} {m M ρlo k : ℝ}
+    (H : IHyp P σ m M ρlo k) (hD : DemandAtBand P M) (u : ℝ) (x0 : InstitutionalState)
+    (hx0 : InstitutionalViability x0) (d : ℕ → Disturbance)
+    (hLevy : ∀ t, u * ((maintenanceAction (instPath x0 d t)).funding : ℝ) ≤ 1 - P.α - P.γ) :
+    ∃ L : ℕ → ℝ, IsInfEq P σ m M L ∧ ∀ t,
+      CRRAChainAt P σ u x0 d L t := by
   obtain ⟨L, hL, hx, hopt, -⟩ := crra_infinite_equilibrium H
   refine ⟨L, hL, fun t => ?_⟩
+  unfold CRRAChainAt
   have hpos : 0 < L t := lt_of_lt_of_le H.base.m_pos (hL.2.1 t).1
   have hfp := factor_payments H.base.reg hpos
   have hslack := crra_slack H hD hL t
@@ -129,9 +135,10 @@ theorem crra_chain_closes {P : CanonicalPrimitives I κ J} {σ : I → ℝ} {m M
 levy rate `1/2000`, the canonical institution and any disturbance path
 without cost surges. -/
 theorem crra_chain_witness {d : ℕ → Disturbance} (hd : ∀ t, d t ≠ Disturbance.costSurge) :
-    ∃ L : ℕ → ℝ, IsInfEq witY64 (fun _ => 2) (1 / 64) 512 L := by
+    ∃ L : ℕ → ℝ, IsInfEq witY64 (fun _ => 2) (1 / 64) 512 L ∧
+      ∀ t, CRRAChainAt witY64 (fun _ => 2) (1 / 2000) canonicalInstitutionalState d L t := by
   obtain ⟨H, hD, -⟩ := crra_slack_witness
-  obtain ⟨L, hL, -⟩ := crra_chain_closes H hD (1 / 2000) canonicalInstitutionalState
+  obtain ⟨L, hL, hc⟩ := crra_chain_closes H hD (1 / 2000) canonicalInstitutionalState
     canonical_institutional_viability d fun t => by
       have h : ((maintenanceAction (instPath canonicalInstitutionalState d t)).funding : ℝ)
           = 400 := by
@@ -139,7 +146,7 @@ theorem crra_chain_witness {d : ℕ → Disturbance} (hd : ∀ t, d t ≠ Distur
         rw [adminCost_instPath_of_no_surge _ hd]
         norm_num [adminCost, canonicalInstitutionalState]
       rw [h]; norm_num [witY64, witY]
-  exact ⟨L, hL⟩
+  exact ⟨L, hL, hc⟩
 
 /-- **NEGATIVE (a cost surge every date).** For every levy rate `u > 0`
 the levy bound of `crra_chain_closes` fails at some date on the
