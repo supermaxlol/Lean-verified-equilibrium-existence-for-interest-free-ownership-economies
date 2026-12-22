@@ -1326,13 +1326,11 @@ def OneChainAt [DecidableEq J] (E : Econ I κ J) (u : ℝ) (x0 : InstitutionalSt
       + (clearPC E.P (L t)).1 * (clearPC E.P (L t)).2
     = outR E.P (L t) + (1 - E.P.δ) * L t)
 
-/-- **The milestone chain with CRRA owners and saving workers (PROVED).** -/
-theorem one_chain_milestone [DecidableEq J] {E : Econ I κ J} {m M ρlo k lbar : ℝ}
+/-- The chain follows from the economy's properties on any equilibrium path. -/
+theorem chain_of_props [DecidableEq J] {E : Econ I κ J} {m M ρlo k lbar : ℝ}
     (H : OHyp E m M ρlo k lbar) {u : ℝ} {x0 : InstitutionalState} {d : ℕ → Disturbance}
-    (hY : E.Y = outR E.P) (hlam : E.lam = lamI u x0 d) (hx0 : InstitutionalViability x0) :
-    ∃ L : ℕ → ℝ, IsOneEq E L m M ∧ OneProps E L ∧ ∀ t, OneChainAt E u x0 d L t := by
-  obtain ⟨L, hEq, hP⟩ := one_chain_closes H
-  refine ⟨L, hEq, hP, fun t => ?_⟩
+    (hY : E.Y = outR E.P) (hlam : E.lam = lamI u x0 d) (hx0 : InstitutionalViability x0)
+    {L : ℕ → ℝ} (hP : OneProps E L) (t : ℕ) : OneChainAt E u x0 d L t := by
   obtain ⟨-, hall⟩ := hP
   obtain ⟨hK, hclear, -, -, -, hgoods, -, -⟩ := hall t
   have hαγ : E.P.α + E.P.γ < 1 := by linarith [H.levy, lbar_nonneg H]
@@ -1354,5 +1352,201 @@ theorem one_chain_milestone [DecidableEq J] {E : Econ I κ J} {m M ρlo k lbar :
     unfold fL fR
     rw [hY, hlam]
     ring
+
+/-- **The milestone chain with CRRA owners and saving workers (PROVED).** -/
+theorem one_chain_milestone [DecidableEq J] {E : Econ I κ J} {m M ρlo k lbar : ℝ}
+    (H : OHyp E m M ρlo k lbar) {u : ℝ} {x0 : InstitutionalState} {d : ℕ → Disturbance}
+    (hY : E.Y = outR E.P) (hlam : E.lam = lamI u x0 d) (hx0 : InstitutionalViability x0) :
+    ∃ L : ℕ → ℝ, IsOneEq E L m M ∧ OneProps E L ∧ ∀ t, OneChainAt E u x0 d L t := by
+  obtain ⟨L, hEq, hP⟩ := one_chain_closes H
+  exact ⟨L, hEq, hP, chain_of_props H hY hlam hx0 hP⟩
+
+/-! ## Strictly positive claims -/
+
+/-- A household with labour that starts with claims above `ℓ_j (1 - 1/gmax)`
+holds strictly positive claims at every date. -/
+theorem claims_pos {E : Econ I κ J} {m M ρlo k lbar : ℝ} (H : OHyp E m M ρlo k lbar)
+    {L : ℕ → ℝ} (hEq : IsOneEq E L m M) (hh : ∀ t, 0 ≤ hI E L t ∧ 1 + hI E L t ≤ gmax E)
+    (hσ : ∀ i j, E.σ i = E.σ j) (hPL : CompleteLoopHouseholds.PatientLabour E.P E.ℓ)
+    (j : I) (hpos : 0 < E.ℓ j) (hst : E.ℓ j * (1 - 1 / gmax E) < E.P.x0 j) (t : ℕ) :
+    0 < FjL E L j t := by
+  have hphi : ∀ t i, phiL E L i t ≤ phiL E L j t := fun t i => by
+    have Hi := pathHyp_of H.r hEq.2.1 i
+    have Hj := pathHyp_of H.r hEq.2.1 j
+    unfold phiL sL
+    rw [hσ i j] at Hi ⊢
+    exact sOpt_mono Hi Hj (hPL j hpos i) t
+  have hmono := thL_mono H hEq hh j hphi t
+  have hsum : ∑ i, th0L E L i = 1 := by
+    have := (hh 0).1
+    unfold th0L
+    rw [← Finset.sum_div, Finset.sum_add_distrib, ← Finset.sum_mul, H.r.base.reg.x0_sum, H.ℓ_sum]
+    field_simp [show 1 + hI E L 0 ≠ 0 by linarith]
+  have h0 : thL E L j 0 = th0L E L j := by simp [thL, prL, MnL, hsum]
+  obtain ⟨hh0, hhg⟩ := hh t
+  have hg1 : 1 ≤ gmax E := le_trans (by linarith) hhg
+  have hgpos : 0 < gmax E := by linarith
+  set c0 := E.ℓ j * (1 - 1 / gmax E) with hc0d
+  have h1g : 0 ≤ 1 - 1 / gmax E := by rw [sub_nonneg, div_le_one hgpos]; exact hg1
+  have h1g' : 1 - 1 / gmax E ≤ 1 := by
+    have : 0 ≤ 1 / gmax E := by positivity
+    linarith
+  have hc0 : c0 < th0L E L j := by
+    have hz := (hh 0).1
+    unfold th0L
+    rw [lt_div_iff₀ (by linarith)]
+    nlinarith [mul_le_mul_of_nonneg_left h1g' (mul_nonneg hpos.le hz)]
+  have hstep : E.ℓ j * hI E L t ≤ c0 * (1 + hI E L t) := by
+    have : hI E L t ≤ (1 - 1 / gmax E) * (1 + hI E L t) := by
+      rw [sub_mul, one_mul, div_mul_eq_mul_div, one_mul]
+      have : (1 + hI E L t) / gmax E ≤ 1 := by rw [div_le_one hgpos]; exact hhg
+      linarith
+    rw [hc0d]; nlinarith [mul_le_mul_of_nonneg_left this hpos.le]
+  have hlt : c0 * (1 + hI E L t) < thL E L j t * (1 + hI E L t) :=
+    mul_lt_mul_of_pos_right (lt_of_lt_of_le hc0 (h0 ▸ hmono)) (by linarith)
+  unfold FjL OmL HhL
+  refine div_pos ?_ (RL1_pos H hEq t)
+  have haf := mul_pos (aL_pos H hEq t) (fL_pos H hEq t)
+  nlinarith [mul_lt_mul_of_pos_left (lt_of_le_of_lt hstep hlt) haf]
+
+/-! ## Witness -/
+
+/-- The witness economy's primitives: `witY` with patience `1/8, 1/4`
+and starting claims `1/4, 3/4`. -/
+noncomputable def witW : CanonicalPrimitives (Fin 2) (Fin 1) (Fin 1) :=
+  { witY with β := ![1 / 8, 1 / 4], x0 := ![1 / 4, 3 / 4] }
+
+theorem witW_regular : Regular witW :=
+  { witY_regular with
+    β_pos := fun i => by fin_cases i <;> norm_num [witW]
+    x0_pos := fun i => by fin_cases i <;> norm_num [witW]
+    x0_sum := by norm_num [witW, Fin.sum_univ_two] }
+
+/-- **The witness economy**: curvature 2 for both households, all labour
+with the patient household, rationed output, and the levy of the
+canonical institution at rate `1/3200` along the disturbance path `d`. -/
+noncomputable def witE (d : ℕ → Disturbance) : Econ (Fin 2) (Fin 1) (Fin 1) where
+  P := witW
+  σ := fun _ => 2
+  ℓ := ![0, 1]
+  Y := outR witW
+  lam := lamI uW canonicalInstitutionalState d
+  shi := 1 / 2
+
+theorem witW_outR256 : outR witW 256 = 512 := by
+  have h : resR witY 256 = (1 - witY.δ) * 256 + witY.α * outR witY 256 := rfl
+  rw [witY_resR256, show witY.δ = 1 from rfl, show witY.α = 1 / 2 from rfl] at h
+  show outR witY 256 = 512
+  linarith
+
+theorem witW_outRm : outR witW (1 / 262144) = 1 / 256 := by
+  show outR witY (1 / 262144) = 1 / 256
+  unfold outR capY
+  rw [witY_out (by norm_num), witY_bse (by norm_num), witY_capTot,
+    show (1 / 262144 : ℝ) ^ (2 / 3 : ℝ) = 1 / 4096 by
+      rw [show (1 / 262144 : ℝ) = (1 / 64) ^ (3 : ℕ) by norm_num,
+        CompleteLoopProduction.cube_rpow (by norm_num)]; norm_num,
+    show (1 / 262144 : ℝ) ^ (1 / 2 : ℝ) = 1 / 512 by
+      rw [show (1 / 262144 : ℝ) = (1 / 512) ^ (2 : ℕ) by norm_num,
+        CompleteLoopProduction.cube_rpow (by norm_num)]; norm_num,
+    min_eq_left (by norm_num)]
+  norm_num
+
+theorem witE_capI (d : ℕ → Disturbance) : capI (witE d) = resR witW :=
+  funext fun K => by unfold capI resR; simp only [witE]; ring
+
+theorem witW_outR_mono {K K' : ℝ} (hK : 0 < K) (hKK : K ≤ K') : outR witW K ≤ outR witW K' := by
+  unfold outR
+  refine min_le_min (outY_mono witW_regular hK hKK) ?_
+  unfold capY
+  exact mul_le_mul_of_nonneg_right (bse_mono witW_regular hK hKK)
+    (Real.rpow_nonneg (capTot_pos witW_regular).le _)
+
+theorem witE_ohyp {d : ℕ → Disturbance} (hd : ∀ t, d t ≠ Disturbance.costSurge) :
+    OHyp (witE d) (1 / 262144) 256 (1 / 64) (1 / 4) (1 / 8) := by
+  have hl : (witE d).lam = fun _ => 1 / 8 := witY_lamI hd
+  have hP := witW_regular
+  have hαγ : witW.α + witW.γ < 1 := by norm_num [witW, witY]
+  obtain ⟨hpos, hmono, hcont, hanti⟩ := resR_props hP hαγ
+  have hM : retG (resR witW) 256 = 1 := by
+    unfold retG; rw [show resR witW 256 = resR witY 256 from rfl, witY_resR256]; norm_num
+  have hm : retG (resR witW) (1 / 262144) = 512 := by
+    unfold retG resR; rw [witW_outRm]; norm_num [witW, witY]
+  have hβ : ∀ i : Fin 2, 1 / 8 ≤ witW.β i ∧ witW.β i ≤ 1 / 4 := fun i => by
+    fin_cases i <;> norm_num [witW]
+  have hamin : amin (witE d) = 2 / 3 := by norm_num [amin, witE, witW, witY]
+  have hgmax : gmax (witE d) = 3 := by rw [gmax, hamin]; norm_num [witE]
+  have hR : RHyp (witE d).P (capI (witE d)) (witE d).σ (1 / 262144) 256 (1 / 64) (1 / 4) := by
+    rw [witE_capI]
+    refine ⟨⟨hP, hpos, hmono, hcont, hanti, fun _ => by norm_num [witE],
+      fun _ => by norm_num [witE], by norm_num, by norm_num [witE, witW, witY],
+      by norm_num [witE, witW, witY], by norm_num, fun i R h1 _ => ?_, fun i R h1 h2 => ?_⟩,
+      by norm_num, fun i R h1 _ => ?_⟩
+    · rw [hM] at h1
+      show witW.β i * R ^ (1 - (2 : ℝ)) < 1
+      rw [show (1 : ℝ) - 2 = -1 by norm_num, Real.rpow_neg_one, ← div_eq_mul_inv,
+        div_lt_one (by linarith)]
+      linarith [(hβ i).2]
+    · rw [hM] at h1
+      rw [hm] at h2
+      have hRp : 0 < R := by linarith
+      unfold rhoR
+      show (1 / 64 : ℝ) ≤ (witW.β i * R ^ (1 - (2 : ℝ))) ^ (1 / (2 : ℝ))
+      rw [show (1 : ℝ) - 2 = -1 by norm_num, Real.rpow_neg_one]
+      have h3 : (1 / 4096 : ℝ) ≤ witW.β i * R⁻¹ := by
+        rw [← div_eq_mul_inv, le_div_iff₀ hRp]; nlinarith [(hβ i).1]
+      calc (1 / 64 : ℝ) = (1 / 4096) ^ (1 / (2 : ℝ)) := by
+            rw [show (1 / 4096 : ℝ) = (1 / 64) ^ (2 : ℝ) by norm_num, ← Real.rpow_mul (by norm_num)]
+            norm_num
+        _ ≤ _ := Real.rpow_le_rpow (by norm_num) h3 (by norm_num)
+    · rw [hM] at h1
+      show witW.β i * R ^ (1 - (2 : ℝ)) ≤ 1 / 4
+      rw [show (1 : ℝ) - 2 = -1 by norm_num, Real.rpow_neg_one, ← div_eq_mul_inv,
+        div_le_iff₀ (by linarith)]
+      nlinarith [(hβ i).2]
+  refine ⟨hR, fun hK => outR_pos hP hK, fun hK hKK => witW_outR_mono hK hKK,
+    (outY_contOn hP).inf capY_contOn, by norm_num [witE, witW, witY],
+    fun j => by fin_cases j <;> norm_num [witE], by simp [witE, Fin.sum_univ_two],
+    fun t => by rw [hl]; norm_num, fun t => by rw [hl], by norm_num [witE, witW, witY],
+    fun i => ?_, ?_, ?_, ?_⟩
+  · show (1 / 4 : ℝ) ^ (1 / (2 : ℝ)) ≤ 1 / 2
+    rw [show (1 / 4 : ℝ) = (1 / 2) ^ (2 : ℝ) by norm_num, ← Real.rpow_mul (by norm_num)]
+    norm_num
+  · rw [hamin]; norm_num [witE]
+  · show (1 / 2 : ℝ) * ((1 - witW.γ) * outR witW 256 + (1 - witW.δ) * 256) ≤ 256
+    rw [witW_outR256]; norm_num [witW, witY]
+  · rw [hgmax]
+    show (1 / 262144 : ℝ) ≤ 1 / 64 / (1 + 1 / 64) / 3 * ((1 - witW.γ - 1 / 8) * outR witW (1 / 262144)
+      + (1 - witW.δ) * (1 / 262144))
+    rw [witW_outRm]; norm_num [witW, witY]
+
+/-- **Witness.** On `witE` with any disturbance path without a cost surge:
+an infinite-horizon equilibrium where every property and the whole
+milestone chain hold at every date, households share curvature 2,
+labour sits with the patient household, and that worker holds strictly
+positive claims at every date. -/
+theorem one_chain_witness {d : ℕ → Disturbance} (hd : ∀ t, d t ≠ Disturbance.costSurge) :
+    ∃ L : ℕ → ℝ, IsOneEq (witE d) L (1 / 262144) 256 ∧ OneProps (witE d) L ∧
+      (∀ t, OneChainAt (witE d) uW canonicalInstitutionalState d L t) ∧
+      ∀ t, 0 < FjL (witE d) L 1 t := by
+  have H := witE_ohyp hd
+  obtain ⟨L, hEq, hh, hB⟩ := one_chain_exists H
+  have hP : OneProps (witE d) L := by
+    refine ⟨fun j => FjL_zero H hEq hh j, fun t => ⟨Lp H hEq t, claimsL H hEq hh t,
+      fun j => budgetL H hEq hh hB j t, fun j => Omj_succ H hEq hh hB j t,
+      ⟨HhL_succ H hEq hh hB t, HhL_nonneg H hEq hh t⟩, goodsL H hEq hh hB t, fun j W hW => ?_,
+      fun hσ hPL hst j => no_borrowing H hEq hh hσ hPL hst j t⟩⟩
+    obtain ⟨hG, -, -, hval⟩ := dated_crra_bellman (pathHyp_of H.r hEq.2.1 j) t hW
+    exact ⟨hG, hval⟩
+  have hPL : CompleteLoopHouseholds.PatientLabour (witE d).P (witE d).ℓ := by
+    intro j hj i
+    fin_cases j
+    · simp [witE] at hj
+    · fin_cases i <;> norm_num [witE, witW]
+  have hgmax : gmax (witE d) = 3 := by
+    rw [gmax, show amin (witE d) = 2 / 3 by norm_num [amin, witE, witW, witY]]; norm_num [witE]
+  refine ⟨L, hEq, hP, chain_of_props H rfl rfl canonical_institutional_viability hP, fun t => ?_⟩
+  refine claims_pos H hEq hh (fun _ _ => rfl) hPL 1 (by norm_num [witE]) ?_ t
+  rw [hgmax]; norm_num [witE, witW]
 
 end CompleteLoopOneChain
