@@ -1,4 +1,4 @@
-# Stage 800 — ReducedContinuity and LaterClose (continuity of the reduced date equilibrium, and later-date claims priced forward)
+# Stage 800: ReducedContinuity and LaterClose (continuity of the reduced date equilibrium, and later-date claims priced forward)
 
 Status: PROVED
 
@@ -60,7 +60,7 @@ and the menu case is settled by reduction to the fixed menu.
   dropping `slack_iff`'s named hypothesis `hu` (`0 ≤ u`); the implication holds
   vacuously while `(-1) * (1 - 0) ≠ 0`, so the equivalence fails.
 - Qualified `#print axioms` lines for both declarations were added.
-- Label alignment: **mismatch flagged** — this note says PROVED for Stage 800 as a whole
+- Label alignment: **mismatch flagged**, this note says PROVED for Stage 800 as a whole
   across seven files (parts 1–7), but the `ReducedContinuity.lean` header itself says
   "(draft, part 1)" and "Not yet: closedness of the graph, and the continuity theorem
   itself", and carries no Status label. The note label is retained for the seven-file

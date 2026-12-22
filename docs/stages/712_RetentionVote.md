@@ -1,4 +1,4 @@
-# Stage 712 — RetentionVote
+# Stage 712: RetentionVote
 
 Status: **PARTIAL**. Ideal retention rates, weights and single peaked preferences are supplied. Deriving ideal points from household optimisation is OPEN. Later stages partly close it.
 

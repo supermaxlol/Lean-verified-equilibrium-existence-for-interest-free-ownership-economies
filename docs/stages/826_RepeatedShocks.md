@@ -1,8 +1,8 @@
-# Stage 826 — RepeatedShocks (the reserve under repeated shocks, path by path)
+# Stage 826: RepeatedShocks (the reserve under repeated shocks, path by path)
 
-Status: PROVED (the formal header carries no explicit status label — mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim)
+Status: PROVED (the formal header carries no explicit status label, mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim)
 
-File: [`formal/RepeatedShocks.lean`](../../formal/RepeatedShocks.lean) (8 theorems; imports LossReserve). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for all declarations including the two new ones, but their audit output is not in evidence.
+File: [`formal/RepeatedShocks.lean`](../../formal/RepeatedShocks.lean) (8 theorems; imports LossReserve). Status: **not compiled in this backfill round**, no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for all declarations including the two new ones, but their audit output is not in evidence.
 
 ## Setting
 

@@ -1,4 +1,4 @@
-# Stage 748 — NegishiCommon: the A3 equilibrium with reserve income exists (common beliefs)
+# Stage 748: NegishiCommon: the A3 equilibrium with reserve income exists (common beliefs)
 
 Status: PROVED
 

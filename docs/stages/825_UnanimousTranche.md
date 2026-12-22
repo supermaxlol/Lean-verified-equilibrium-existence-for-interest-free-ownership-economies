@@ -1,8 +1,8 @@
-# Stage 825 — UnanimousTranche (the fund's valuation from its members, without a representative patience)
+# Stage 825: UnanimousTranche (the fund's valuation from its members, without a representative patience)
 
-Status: PROVED (the formal header carries no explicit status label — mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim)
+Status: PROVED (the formal header carries no explicit status label, mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim)
 
-File: [`formal/UnanimousTranche.lean`](../../formal/UnanimousTranche.lean) (8 theorems; imports TrancheFromProduction). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for all declarations including the two new ones, but their audit output is not in evidence.
+File: [`formal/UnanimousTranche.lean`](../../formal/UnanimousTranche.lean) (8 theorems; imports TrancheFromProduction). Status: **not compiled in this backfill round**, no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for all declarations including the two new ones, but their audit output is not in evidence.
 
 ## Setting
 

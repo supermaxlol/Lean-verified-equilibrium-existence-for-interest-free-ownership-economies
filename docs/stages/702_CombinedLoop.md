@@ -1,4 +1,4 @@
-# Stage 702 — CombinedLoop
+# Stage 702: CombinedLoop
 
 Status: PARTIAL
 

@@ -1,4 +1,4 @@
-# Stage 697 — ProfileUnique
+# Stage 697: ProfileUnique
 
 Status: PARTIAL
 
@@ -7,7 +7,7 @@ File: [`formal/ProfileUnique.lean`](../../formal/ProfileUnique.lean). Axiom audi
 Is 684's anticipated vote profile unique? (684 open item)
 
 ## Results
-1. `not_unique`: NO in general — a self-fulfilling favourite (fav τ = τ) makes every profile foreseen.
+1. `not_unique`: NO in general, a self-fulfilling favourite (fav τ = τ) makes every profile foreseen.
 2. `med_lip`: under generic weights a weighted median moves no more than the favourites.
 3. `profile_unique`: YES when weights are fixed and generic and favourites are L-Lipschitz with L < 1 (sup norm); then 684's path is unique outright.
 

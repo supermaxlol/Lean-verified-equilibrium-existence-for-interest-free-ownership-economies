@@ -1,4 +1,4 @@
-# 741 MarkovLimit — persistent-Markov value coefficient for ρ ≠ 0 (733's open item)
+# 741 MarkovLimit: persistent-Markov value coefficient for ρ ≠ 0 (733's open item)
 
 Status: PARTIAL
 

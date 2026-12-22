@@ -1,6 +1,6 @@
-# Stage 638 — ErgodicShares
+# Stage 638: ErgodicShares
 
-Status: PARTIAL (aligned to the `formal/ErgodicShares.lean` file header, which says PROVED ON PAPER given 634/635 with the Lean draft compiled; this note previously said PROVED — label mismatch flagged)
+Status: PARTIAL (aligned to the `formal/ErgodicShares.lean` file header, which says PROVED ON PAPER given 634/635 with the Lean draft compiled; this note previously said PROVED, label mismatch flagged)
 
 Scope check: Contributions e are a fixed sequence not depending on the return path, narrower than any contributions. The claims below are limited to what the Lean states.
 

@@ -1,4 +1,4 @@
-# Stage 749 — NegishiHetero: the A3 equilibrium with reserve income exists (heterogeneous beliefs)
+# Stage 749: NegishiHetero: the A3 equilibrium with reserve income exists (heterogeneous beliefs)
 
 Status: PROVED
 

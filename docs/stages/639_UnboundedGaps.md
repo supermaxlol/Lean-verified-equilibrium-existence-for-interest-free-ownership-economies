@@ -1,6 +1,6 @@
-# Stage 639 — UnboundedGaps
+# Stage 639: UnboundedGaps
 
-Status: PARTIAL (aligned to the `formal/UnboundedGaps.lean` file header; this note previously said PROVED — label mismatch flagged)
+Status: PARTIAL (aligned to the `formal/UnboundedGaps.lean` file header; this note previously said PROVED, label mismatch flagged)
 
 File: [`formal/UnboundedGaps.lean`](../../formal/UnboundedGaps.lean). Axiom audits: 6 qualified `#print axioms` (`UnboundedGaps.gap_floor`, `UnboundedGaps.gap_decay`, `UnboundedGaps.no_uniform_floor`, `UnboundedGaps.restore`, `UnboundedGaps.gap_floor_witness`, `UnboundedGaps.gap_floor_hs_drop_NEGATIVE`); `evidence/axioms/UnboundedGaps.txt` records only `propext`, `Classical.choice`, `Quot.sound` for the first 4, no `sorryAx`. The two witness/NEGATIVE audits are not yet recorded there: no compile was run in the backfill round.
 
@@ -8,7 +8,7 @@ File: [`formal/UnboundedGaps.lean`](../../formal/UnboundedGaps.lean). Axiom audi
 (ii) Sharpness: two households, g = 1, the other contributes 1 each period. An idle period halves the intermittent share (`halve`), G idle periods leave ≤ 2^(−G) (`gap_decay`), and unbounded idle stretches push the share below every δ > 0 (`no_uniform_floor`), while each contribution of ε restores ≥ ε/(2+ε) (`restore`).
 **Result.** With 610: a uniform floor needs bounded gaps; with unbounded gaps the exact floor is the gap-dependent one in (i). Unbounded-gap item CLOSED.
 
-Limits (actual): `gap_floor` assumes nonnegative shares summing to one (`hx`, `hx1`), nonnegative contributions (`he`), returns bounded below by `gmin > 0` (`hgmin`, `hg`), the per-period total bound `∑ g + ∑ e ≤ D` (`hD`) with `gmin ≤ D` (`hgD`), `ε > 0` (`hε`), the share dynamics (`hnext`) and a contribution of at least `ε` at time `s` (`hs`). The floor decays geometrically in the time since that contribution; no uniform floor over unbounded gaps is claimed — `no_uniform_floor` shows none exists in the two-household example.
+Limits (actual): `gap_floor` assumes nonnegative shares summing to one (`hx`, `hx1`), nonnegative contributions (`he`), returns bounded below by `gmin > 0` (`hgmin`, `hg`), the per-period total bound `∑ g + ∑ e ≤ D` (`hD`) with `gmin ≤ D` (`hgD`), `ε > 0` (`hε`), the share dynamics (`hnext`) and a contribution of at least `ε` at time `s` (`hs`). The floor decays geometrically in the time since that contribution; no uniform floor over unbounded gaps is claimed, `no_uniform_floor` shows none exists in the two-household example.
 
 ## Witness and NEGATIVE
 

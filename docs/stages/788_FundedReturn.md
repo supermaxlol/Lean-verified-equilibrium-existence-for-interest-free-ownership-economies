@@ -1,4 +1,4 @@
-# Stage 788 — FundedReturn (the fund owns a share of production)
+# Stage 788: FundedReturn (the fund owns a share of production)
 
 Status: **PROVED**. The floor is conditional on a supplied dividend lower bound at every equilibrium. No primitive condition for a positive bound is proved. Joint failure gives zero. Kappa is a rule parameter. Its level is not pinned. Kappa level is OPEN.
 

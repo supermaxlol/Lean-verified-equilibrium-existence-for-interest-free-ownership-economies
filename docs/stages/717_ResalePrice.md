@@ -1,4 +1,4 @@
-# Stage 717 — ResalePrice
+# Stage 717: ResalePrice
 
 Status: PARTIAL
 

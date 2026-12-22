@@ -1,4 +1,4 @@
-# Stage 811 — ObsolescenceGap (hardware obsolescence against a debt schedule)
+# Stage 811: ObsolescenceGap (hardware obsolescence against a debt schedule)
 
 Status: PROVED
 
@@ -31,4 +31,4 @@ period: `D t = D0 (1 − m)^t`. A collateral gap is a date with `V t < D t`.
 
 gap_witness_composition ties the numerical example to gap_opens, gap_persists and gap_never. gap_without_rate_order_NEGATIVE drops the rate order in the same debt model.
 
-Check-first in this round: witness and NEGATIVE already present with qualified `#print axioms` lines, so the formal file was not edited. Those declarations were not compiled in this round and audit output is not in evidence. Label check: the formal header carries no explicit PROVED/PARTIAL label, so the note's Status: PROVED has no header label to align to — mismatch flagged, label retained for the proved headlines.
+Check-first in this round: witness and NEGATIVE already present with qualified `#print axioms` lines, so the formal file was not edited. Those declarations were not compiled in this round and audit output is not in evidence. Label check: the formal header carries no explicit PROVED/PARTIAL label, so the note's Status: PROVED has no header label to align to, mismatch flagged, label retained for the proved headlines.

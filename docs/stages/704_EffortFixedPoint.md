@@ -1,4 +1,4 @@
-# Stage 704 — EffortFixedPoint
+# Stage 704: EffortFixedPoint
 
 Status: PARTIAL
 
@@ -25,7 +25,7 @@ The OPEN items above are kept as originally written. Later stages settled them a
 - Partly closed by 714: effort selection (least/greatest consistent value).
 - 714 assumes the valuation is monotone in m; 750 proves that only when control is fixed. The vote-reactive case stays OPEN.
 
-Limits (actual): `effort_fixed` assumes `hlh : lo ≤ hi`, continuity `hc : ContinuousOn Φ (Icc lo hi)` and the box mapping into itself `hmap`; the box and valuation `Φ` are supplied. `effort_equilibrium` additionally assumes a closed equilibrium graph `hE`, unique outcomes `hU`, compact range `hK`/`hxK` and a continuous valuation rule `hV` — the instance check for every 507 setup is on paper only. `effort_unique` assumes the contraction bound `hL : L < 1` with `hlip`; uniqueness without it is not claimed. The file header label is PARTIAL and this note already said PARTIAL; no label correction was needed.
+Limits (actual): `effort_fixed` assumes `hlh : lo ≤ hi`, continuity `hc : ContinuousOn Φ (Icc lo hi)` and the box mapping into itself `hmap`; the box and valuation `Φ` are supplied. `effort_equilibrium` additionally assumes a closed equilibrium graph `hE`, unique outcomes `hU`, compact range `hK`/`hxK` and a continuous valuation rule `hV`, the instance check for every 507 setup is on paper only. `effort_unique` assumes the contraction bound `hL : L < 1` with `hlip`; uniqueness without it is not claimed. The file header label is PARTIAL and this note already said PARTIAL; no label correction was needed.
 
 ## Witness and NEGATIVE
 

@@ -1,4 +1,4 @@
-# Stage 755 — MedianStrategyProof: the median retention vote is strategy-proof
+# Stage 755: MedianStrategyProof: the median retention vote is strategy-proof
 
 Status: PROVED
 

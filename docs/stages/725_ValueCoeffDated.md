@@ -1,4 +1,4 @@
-# Stage 725 — ValueCoeffDated
+# Stage 725: ValueCoeffDated
 
 Status: PARTIAL
 

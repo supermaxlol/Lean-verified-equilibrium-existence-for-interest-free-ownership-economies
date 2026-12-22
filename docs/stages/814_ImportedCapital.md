@@ -1,4 +1,4 @@
-# Stage 814 — ImportedCapital (imported hardware replaced as it becomes obsolete, and the foreign-exchange balance)
+# Stage 814: ImportedCapital (imported hardware replaced as it becomes obsolete, and the foreign-exchange balance)
 
 Status: PROVED
 
@@ -40,4 +40,4 @@ site_witness_composition ties the site example to share_star, share_least, home_
 
 ## Backfill
 
-Check-first: the witness/NEGATIVE pair (`site_witness_composition`, `no_repaying_share_without_surplus_NEGATIVE`, described under Batch H above) was already present in the source, so this round changed the note only — theorem count 7 to 9. Qualified `#print axioms` lines for both are in the source; they were not compiled in this round and audit output is not in evidence. Label check: the formal header carries no explicit PROVED/PARTIAL label, so the note's Status: PROVED has no header label to align to — mismatch flagged, label retained for the proved headlines.
+Check-first: the witness/NEGATIVE pair (`site_witness_composition`, `no_repaying_share_without_surplus_NEGATIVE`, described under Batch H above) was already present in the source, so this round changed the note only, theorem count 7 to 9. Qualified `#print axioms` lines for both are in the source; they were not compiled in this round and audit output is not in evidence. Label check: the formal header carries no explicit PROVED/PARTIAL label, so the note's Status: PROVED has no header label to align to, mismatch flagged, label retained for the proved headlines.

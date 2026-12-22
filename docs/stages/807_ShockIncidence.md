@@ -1,4 +1,4 @@
-# Stage 807 — ShockIncidence (debt and ownership under the same physical shock)
+# Stage 807: ShockIncidence (debt and ownership under the same physical shock)
 
 Status: PROVED
 
@@ -43,7 +43,7 @@ shock (for example a fuel shortfall, idle hardware or failed demand). The enterp
   `hα1` (`α ≤ 1`) in the same model (claim `2 * 10` against revenue `10` has
   shortfall `10`, not `0`). Qualified `#print axioms` lines for both were already
   present; this round only pinned binder and vector-literal types in them.
-- Label alignment: **mismatch flagged** — this note says PROVED, but the formal header
+- Label alignment: **mismatch flagged**, this note says PROVED, but the formal header
   carries no Status label to align it to, so the note label is retained only as flagged,
   not as header-confirmed.
 - Verification honesty: the type-pinning edits in this round are **not compiled**

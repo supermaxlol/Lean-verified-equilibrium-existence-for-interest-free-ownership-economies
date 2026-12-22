@@ -1,8 +1,8 @@
-# Stage 868 — LogPlusOverlapBoundary (sharp RRA = 1 uniqueness boundary and 3-equilibrium multiplicity for RRA > 1)
+# Stage 868: LogPlusOverlapBoundary (sharp RRA = 1 uniqueness boundary and 3-equilibrium multiplicity for RRA > 1)
 
 Status: NEGATIVE
 
-File: [`formal/LogPlusOverlapBoundary.lean`](../../formal/LogPlusOverlapBoundary.lean) (7 audited declarations; imports UniquenessBoundaries). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
+File: [`formal/LogPlusOverlapBoundary.lean`](../../formal/LogPlusOverlapBoundary.lean) (7 audited declarations; imports UniquenessBoundaries). Status: **not compiled in this backfill round**, no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
 
 ## Why this stage
 

@@ -1,8 +1,8 @@
-# Stage 836 — StepMultiState (uniqueness of the foreseen-surplus step with several states and increasing returns)
+# Stage 836: StepMultiState (uniqueness of the foreseen-surplus step with several states and increasing returns)
 
-Status: PROVED (the formal header carries no explicit status label — mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded)
+Status: PROVED (the formal header carries no explicit status label, mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded)
 
-File: [`formal/StepMultiState.lean`](../../formal/StepMultiState.lean) (10 theorems; imports ForeseenSurplus, StepSlope). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for all declarations, but their audit output is not in evidence.
+File: [`formal/StepMultiState.lean`](../../formal/StepMultiState.lean) (10 theorems; imports ForeseenSurplus, StepSlope). Status: **not compiled in this backfill round**, no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for all declarations, but their audit output is not in evidence.
 
 ## Setting
 

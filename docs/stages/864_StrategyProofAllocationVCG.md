@@ -1,8 +1,8 @@
-# Stage 864 — StrategyProofAllocationVCG (strategy-proof VCG / Clarke project allocation and Gale–Shapley stable matching)
+# Stage 864: StrategyProofAllocationVCG (strategy-proof VCG / Clarke project allocation and Gale–Shapley stable matching)
 
 Status: PROVED
 
-File: [`formal/StrategyProofAllocationVCG.lean`](../../formal/StrategyProofAllocationVCG.lean) (10 audited declarations; imports Mathlib; ported and adapted from `PaperLib.Optimization.VickreyClarkeGroves`, `PaperLib.GameTheory.QuasilinearVCG`, and `PaperLib.GameTheory.StableMatching`, The PaperLib contributors, Apache 2.0 license, with ownership allocation and matching bridges). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
+File: [`formal/StrategyProofAllocationVCG.lean`](../../formal/StrategyProofAllocationVCG.lean) (10 audited declarations; imports Mathlib; ported and adapted from `PaperLib.Optimization.VickreyClarkeGroves`, `PaperLib.GameTheory.QuasilinearVCG`, and `PaperLib.GameTheory.StableMatching`, The PaperLib contributors, Apache 2.0 license, with ownership allocation and matching bridges). Status: **not compiled in this backfill round**, no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
 
 ## Why this stage
 

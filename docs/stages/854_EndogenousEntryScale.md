@@ -1,8 +1,8 @@
-# Stage 854 — EndogenousEntryScale (endogenous enterprise entry, exit, scale, and the non-convex fixed-cost boundary)
+# Stage 854: EndogenousEntryScale (endogenous enterprise entry, exit, scale, and the non-convex fixed-cost boundary)
 
-Status: PROVED (the formal header carries no explicit status label — mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded)
+Status: PROVED (the formal header carries no explicit status label, mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded)
 
-File: [`formal/EndogenousEntryScale.lean`](../../formal/EndogenousEntryScale.lean) (10 audited declarations; imports DynamicIntegratedEconomy). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
+File: [`formal/EndogenousEntryScale.lean`](../../formal/EndogenousEntryScale.lean) (10 audited declarations; imports DynamicIntegratedEconomy). Status: **not compiled in this backfill round**, no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
 
 ## Why this stage
 

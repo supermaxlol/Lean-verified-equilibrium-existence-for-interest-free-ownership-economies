@@ -1,8 +1,8 @@
-# Stage 851 — UniquenessBoundaries (sharp multi-state step bound, multi-state antitone forward fixed points, and non-CRRA overlap uniqueness)
+# Stage 851: UniquenessBoundaries (sharp multi-state step bound, multi-state antitone forward fixed points, and non-CRRA overlap uniqueness)
 
-Status: PROVED (the formal header carries no explicit status label — mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded)
+Status: PROVED (the formal header carries no explicit status label, mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded)
 
-File: [`formal/UniquenessBoundaries.lean`](../../formal/UniquenessBoundaries.lean) (8 audited declarations; imports StepMultiState, ForwardUnique, LogPlusOverlap). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
+File: [`formal/UniquenessBoundaries.lean`](../../formal/UniquenessBoundaries.lean) (8 audited declarations; imports StepMultiState, ForwardUnique, LogPlusOverlap). Status: **not compiled in this backfill round**, no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
 
 ## Why this stage
 

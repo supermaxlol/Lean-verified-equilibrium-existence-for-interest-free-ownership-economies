@@ -1,8 +1,8 @@
-# Stage 859 — MonotoneBoxConvergence (Boyd–Wong nonlinear contractions and positive orthant box convergence)
+# Stage 859: MonotoneBoxConvergence (Boyd–Wong nonlinear contractions and positive orthant box convergence)
 
 Status: PARTIAL
 
-File: [`formal/MonotoneBoxConvergence.lean`](../../formal/MonotoneBoxConvergence.lean) (8 audited declarations; imports Mathlib; ported and adapted from `PaperLib.Analysis.FixedPoint.BoydWong` and `PaperLib.Analysis.FixedPoint.OrthantOrder`, The PaperLib contributors, Apache 2.0 license, with original forward-ownership bridges). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
+File: [`formal/MonotoneBoxConvergence.lean`](../../formal/MonotoneBoxConvergence.lean) (8 audited declarations; imports Mathlib; ported and adapted from `PaperLib.Analysis.FixedPoint.BoydWong` and `PaperLib.Analysis.FixedPoint.OrthantOrder`, The PaperLib contributors, Apache 2.0 license, with original forward-ownership bridges). Status: **not compiled in this backfill round**, no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
 
 ## Why this stage
 

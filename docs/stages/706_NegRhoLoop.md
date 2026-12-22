@@ -1,4 +1,4 @@
-# Stage 706 — NegRhoLoop
+# Stage 706: NegRhoLoop
 
 Status: PARTIAL
 

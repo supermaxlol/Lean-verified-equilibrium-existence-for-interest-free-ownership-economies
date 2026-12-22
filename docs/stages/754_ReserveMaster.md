@@ -1,4 +1,4 @@
-# Stage 754 — ReserveMaster: the master loop with reserve income instead of a storage asset
+# Stage 754: ReserveMaster: the master loop with reserve income instead of a storage asset
 
 Status: PROVED
 

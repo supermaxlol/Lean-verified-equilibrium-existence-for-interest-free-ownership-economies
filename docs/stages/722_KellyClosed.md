@@ -1,4 +1,4 @@
-# Stage 722 — KellyClosed
+# Stage 722: KellyClosed
 
 Status: PARTIAL
 

@@ -1,4 +1,4 @@
-# 738 NegishiContinuity — continuity of the spending shares in the Negishi weights (D1, 737's hypothesis)
+# 738 NegishiContinuity: continuity of the spending shares in the Negishi weights (D1, 737's hypothesis)
 
 Status: PROVED
 

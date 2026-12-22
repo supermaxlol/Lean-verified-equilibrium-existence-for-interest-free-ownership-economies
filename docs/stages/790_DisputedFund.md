@@ -1,4 +1,4 @@
-# Stage 790 — DisputedFund (claims through the dispute process, inside the funded cycle)
+# Stage 790: DisputedFund (claims through the dispute process, inside the funded cycle)
 
 Status: PROVED
 
@@ -34,7 +34,7 @@ side is 788.
 - `negative_790_drop_payment_le_admitted`: same claim paid `3`, dropping `no_overpay1`'s named
   hypothesis `hπ : π ≤ adm1 c dis` (`adm1 = 2`); the conclusion would be `3 ≤ 2`.
 - Qualified `#print axioms` lines for both declarations were added.
-- Label alignment: **mismatch flagged** — this note says PROVED, but the formal header carries
+- Label alignment: **mismatch flagged**, this note says PROVED, but the formal header carries
   no Status label to align it to, so the note label is retained only as flagged, not as
   header-confirmed.
 - Verification honesty: these backfill additions are **not compiled** (no local build run for

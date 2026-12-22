@@ -22,7 +22,7 @@ File: [`formal/InadaFisher.lean`](../../formal/InadaFisher.lean). Axiom audits: 
 
 **CRRA instance (on paper):** P_k is holdings with positive wealth in every state of positive belief. Concavity comes from 660 `M_concave`. At zero wealth in a believed state s, any issue paying in s is unheld, and M(z + t·e_j) − M(z) ≥ c·t^(1−γ). So the slope is at least c·t^(−γ), which tends to infinity.
 
-Limits (actual): `equilibrium` assumes the abstract `CEI` package — continuity, homogeneity and concavity of `M k`, supergradient and directional derivatives only on `P k`, and the Inada property outside `P k` — plus positive budgets (`hB`) and valuedness (`hvalued`, some household has positive gradient for each issue at every feasible allocation in `P`). The CRRA instance of `CEI`, including its Inada property, is paper only, so the stage remains PARTIAL.
+Limits (actual): `equilibrium` assumes the abstract `CEI` package, continuity, homogeneity and concavity of `M k`, supergradient and directional derivatives only on `P k`, and the Inada property outside `P k`, plus positive budgets (`hB`) and valuedness (`hvalued`, some household has positive gradient for each issue at every feasible allocation in `P`). The CRRA instance of `CEI`, including its Inada property, is paper only, so the stage remains PARTIAL.
 
 ## Witness and NEGATIVE
 

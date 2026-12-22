@@ -1,4 +1,4 @@
-# Stage 751 — ReserveLoop: a dynamic path of A3 equilibria with reserve income and no storage
+# Stage 751: ReserveLoop: a dynamic path of A3 equilibria with reserve income and no storage
 
 Status: PROVED
 

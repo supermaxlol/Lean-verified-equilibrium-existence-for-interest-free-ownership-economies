@@ -1,4 +1,4 @@
-# Stage 794 — AnticipatedCycle (formation and the cycle solved together, correct expectations at the handoff)
+# Stage 794: AnticipatedCycle (formation and the cycle solved together, correct expectations at the handoff)
 
 Status: PROVED
 
@@ -41,7 +41,7 @@ A joint equilibrium (`Joint`) has three parts:
   `seed_ok'`'s named hypothesis `hτ0 : 0 < τ0`; buffer exhausted, seeded fund `0`, seed not
   admissible.
 - Qualified `#print axioms` lines for both declarations were added.
-- Label alignment: **mismatch flagged** — this note says PROVED, but the formal header carries
+- Label alignment: **mismatch flagged**, this note says PROVED, but the formal header carries
   no Status label to align it to, so the note label is retained only as flagged, not as
   header-confirmed.
 - Verification honesty: these backfill additions are **not compiled** (no local build run for

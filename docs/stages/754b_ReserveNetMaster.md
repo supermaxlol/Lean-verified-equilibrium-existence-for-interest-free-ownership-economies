@@ -1,4 +1,4 @@
-# Stage 754b — ReserveNetMaster: 711's retention rule and net-income rules on the reserve loop
+# Stage 754b: ReserveNetMaster: 711's retention rule and net-income rules on the reserve loop
 
 Status: PROVED (aligned to the Lean file header; this note previously said PARTIAL)
 

@@ -1,4 +1,4 @@
-# Stage 787 — FundedCycle: the funded, evidence-gated productive cycle
+# Stage 787: FundedCycle: the funded, evidence-gated productive cycle
 
 Status: PROVED
 
@@ -58,7 +58,7 @@ only when its evidence certifies it (`cert`); otherwise the state is held, and e
 - `negative_787_drop_fund_pos`: same model with fund `-2`, dropping `fund_lower`'s named
   hypothesis `hB : 0 < p.2`; the conclusion would be `-1/2 ≤ -1`.
 - Qualified `#print axioms` lines for both declarations were added.
-- Label alignment: **mismatch flagged** — this note says PROVED, but the formal header carries
+- Label alignment: **mismatch flagged**, this note says PROVED, but the formal header carries
   no Status label to align it to, so the note label is retained only as flagged, not as
   header-confirmed.
 - Verification honesty: these backfill additions are **not compiled** (no local build run for

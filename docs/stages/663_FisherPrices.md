@@ -1,6 +1,6 @@
 # Stage 663: unique equilibrium prices in the mixed market (closes 662's open item)
 
-Status: PROVED ON PAPER (aligned to the `formal/FisherPrices.lean` file header, which says "PROVED ON PAPER, Lean draft compiled in the library"; this note previously said PROVED — label mismatch flagged)
+Status: PROVED ON PAPER (aligned to the `formal/FisherPrices.lean` file header, which says "PROVED ON PAPER, Lean draft compiled in the library"; this note previously said PROVED, label mismatch flagged)
 
 File: [`formal/FisherPrices.lean`](../../formal/FisherPrices.lean). Axiom audits: 4 qualified `#print axioms` (`FisherPrices.swap`, `FisherPrices.prices_unique`, `FisherPrices.prices_unique_witness`, `FisherPrices.prices_unique_hM_drop_NEGATIVE`); `evidence/axioms/FisherPrices.txt` records only `propext`, `Classical.choice`, `Quot.sound` for the first 2, no `sorryAx`. The two witness/NEGATIVE audits are not yet recorded there: no compile was run in the backfill round.
 

@@ -1,4 +1,4 @@
-# Stage 713 — ReserveCover
+# Stage 713: ReserveCover
 
 Status: PARTIAL (household level proved in Lean; the period equilibrium with reserve income is not proved in this stage)
 
@@ -27,4 +27,4 @@ The OPEN items above are kept as originally written. Later stages settled them a
 
 ## Witness and NEGATIVE
 
-`opt_exists_witness`: one state/project (`Fin 1`) under joint failure, `R = 0`, reserve income `y = 1`, price `q = 1`, savings `S = 1`, weights `π = 1`; `opt_exists` applied by name, and `wealth` at the unit portfolio equals `1`, hence positive. `wealth_pos_hy_drop_NEGATIVE`: same zero payoffs and unit portfolio with `y = 0`; `hR`, `hu` retained, named `hy : 0 < y` of `wealth_pos` dropped, wealth is `0` so positivity (i) fails. This does not falsify `opt_exists` in this model — at `y = 0` the objective is identically `0` (Lean's `Real.log 0 = 0`), so an optimum still exists; `hy` is what makes wealth and the log objective genuinely positive rather than a junk value.
+`opt_exists_witness`: one state/project (`Fin 1`) under joint failure, `R = 0`, reserve income `y = 1`, price `q = 1`, savings `S = 1`, weights `π = 1`; `opt_exists` applied by name, and `wealth` at the unit portfolio equals `1`, hence positive. `wealth_pos_hy_drop_NEGATIVE`: same zero payoffs and unit portfolio with `y = 0`; `hR`, `hu` retained, named `hy : 0 < y` of `wealth_pos` dropped, wealth is `0` so positivity (i) fails. This does not falsify `opt_exists` in this model, at `y = 0` the objective is identically `0` (Lean's `Real.log 0 = 0`), so an optimum still exists; `hy` is what makes wealth and the log objective genuinely positive rather than a junk value.

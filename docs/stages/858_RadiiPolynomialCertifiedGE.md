@@ -1,11 +1,11 @@
-# Stage 858 — RadiiPolynomialCertifiedGE (Banach-space radii-polynomial certified equilibrium computation)
+# Stage 858: RadiiPolynomialCertifiedGE (Banach-space radii-polynomial certified equilibrium computation)
 
 Status: PROVED
 
 Scope check: The concrete witness certifies a root of q squared plus q minus 3; its link to an ownership market is not in the Lean. The claims below are limited to what the Lean states.
 
 
-File: [`formal/RadiiPolynomialCertifiedGE.lean`](../../formal/RadiiPolynomialCertifiedGE.lean) (8 audited declarations; imports Mathlib; ported and adapted from `PaperLib.Analysis.FixedPoint.RadiiPolynomial`, The PaperLib contributors, Apache 2.0 license, with original ownership-GE bridges). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
+File: [`formal/RadiiPolynomialCertifiedGE.lean`](../../formal/RadiiPolynomialCertifiedGE.lean) (8 audited declarations; imports Mathlib; ported and adapted from `PaperLib.Analysis.FixedPoint.RadiiPolynomial`, The PaperLib contributors, Apache 2.0 license, with original ownership-GE bridges). Status: **not compiled in this backfill round**, no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
 
 ## Why this stage
 

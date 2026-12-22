@@ -1,8 +1,8 @@
-# Stage 848 — IntegratedMonetaryFX (foreign investor receipt, nominal FX, and gross substitutes inside the integrated economy)
+# Stage 848: IntegratedMonetaryFX (foreign investor receipt, nominal FX, and gross substitutes inside the integrated economy)
 
 Status: **PARTIAL**. Foreign receipt and exchange results are algebra at revenues of an assumed Stage 846 equilibrium. Money stocks and price equations are supplied. Uniqueness and stability use a supplied excess demand and path properties.
 
-File: [`formal/IntegratedMonetaryFX.lean`](../../formal/IntegratedMonetaryFX.lean) (10 audited declarations; imports IntegratedOwnershipEconomy, NetFX, MoneyFX, GrossSubstitutes). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
+File: [`formal/IntegratedMonetaryFX.lean`](../../formal/IntegratedMonetaryFX.lean) (10 audited declarations; imports IntegratedOwnershipEconomy, NetFX, MoneyFX, GrossSubstitutes). Status: **not compiled in this backfill round**, no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
 
 ## Why this stage
 

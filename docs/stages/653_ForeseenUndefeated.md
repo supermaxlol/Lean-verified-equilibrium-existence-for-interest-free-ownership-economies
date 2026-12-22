@@ -1,6 +1,6 @@
 # Stage 653: ForeseenUndefeated
 
-Status: PARTIAL (aligned to the `formal/ForeseenUndefeated.lean` file header; this note previously said PROVED — label mismatch flagged)
+Status: PARTIAL (aligned to the `formal/ForeseenUndefeated.lean` file header; this note previously said PROVED, label mismatch flagged)
 
 File: [`formal/ForeseenUndefeated.lean`](../../formal/ForeseenUndefeated.lean). Axiom audits: 5 qualified `#print axioms` (`ForeseenUndefeated.concave_between`, `ForeseenUndefeated.median_undefeated`, `ForeseenUndefeated.foreseen_cundef`, `ForeseenUndefeated.foreseen_cundef_witness`, `ForeseenUndefeated.foreseen_cundef_hpk_drop_NEGATIVE`); `evidence/axioms/ForeseenUndefeated.txt` records only `propext`, `Classical.choice`, `Quot.sound` for `median_undefeated` and `foreseen_cundef`, no `sorryAx`. The `concave_between`, witness and NEGATIVE audits are not yet recorded there: no compile was run in the backfill round.
 
