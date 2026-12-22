@@ -1,4 +1,4 @@
-# Stage 878 — StationaryOwnershipEquilibrium (the stationary equilibrium is the reproduction path)
+# Stage 878: StationaryOwnershipEquilibrium (the stationary equilibrium is the reproduction path)
 
 Status: **PARTIAL** (relabelled from PROVED: the headline leans on a supplied input listed in this line). Fixed basket, fixed labour and linear technology. Wage is given. The return is tied to patience by an assumed equation. It is not derived from a market for the advance.
 

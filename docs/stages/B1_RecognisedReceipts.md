@@ -1,4 +1,4 @@
-# Stage B1: RecognisedReceipts — dated settlement of the compute book
+# Stage B1: RecognisedReceipts: dated settlement of the compute book
 
 **Status: PARTIAL.** Settlement is derived and dated; metering histories, admission and
 dispute outcomes, contract price/penalty and buyer solvency are supplied. The buyer is assumed
@@ -9,8 +9,8 @@ to pay what settles.
 Stage 1142 priced recognition for one undated history. This stage dates the book: a
 `DatedBook` carries the metering history recorded by each date and the dispute record
 (recognised, final, reversed, paid) at each date's opening. Receipts at date `t` are the
-increment in settled amounts during `t` — settled job payments minus settled outage
-penalties — cast once from `ℕ` through `ℤ` to `ℝ`. Receipts may be negative; they are not
+increment in settled amounts during `t`, settled job payments minus settled outage
+penalties, cast once from `ℕ` through `ℤ` to `ℝ`. Receipts may be negative; they are not
 clamped.
 
 - `settledDone_eq`, `settledOutage_eq`: cumulative settled amounts are price/penalty times

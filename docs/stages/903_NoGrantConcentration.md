@@ -1,4 +1,4 @@
-# Stage 903 — NoGrantConcentration (without the grant, the less patient vanish)
+# Stage 903: NoGrantConcentration (without the grant, the less patient vanish)
 
 Status: NEGATIVE
 

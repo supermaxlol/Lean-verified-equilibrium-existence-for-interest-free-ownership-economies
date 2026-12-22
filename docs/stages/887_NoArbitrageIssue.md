@@ -1,4 +1,4 @@
-# Stage 887 — NoArbitrageIssue (the no-arbitrage issue price)
+# Stage 887: NoArbitrageIssue (the no-arbitrage issue price)
 
 Status: PROVED
 

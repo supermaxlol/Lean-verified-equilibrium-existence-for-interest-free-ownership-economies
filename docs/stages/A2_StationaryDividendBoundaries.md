@@ -1,10 +1,10 @@
-# Milestone A2 — StationaryDividendBoundaries
+# Milestone A2: StationaryDividendBoundaries
 
 File: `formal/StationaryDividendBoundaries.lean` (4 audited declarations;
 imports `StationaryDividendEquilibrium`, `EndogenousStationaryGE`,
 `OwnerWeights`).
 
-Status: **PARTIAL** — boundaries of the milestone A1 equilibrium proved; one
+Status: **PARTIAL**, boundaries of the milestone A1 equilibrium proved; one
 item is a cited exclusion plus an explicitly open question. Draft not yet
 compiled; CI/integration build is the first check.
 

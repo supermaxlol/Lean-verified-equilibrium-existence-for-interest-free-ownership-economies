@@ -1,4 +1,4 @@
-# Stage 905 — VaryingJoint (saving plus a changing issuance rule)
+# Stage 905: VaryingJoint (saving plus a changing issuance rule)
 
 Status: PROVED
 

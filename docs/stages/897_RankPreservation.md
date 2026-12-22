@@ -1,4 +1,4 @@
-# Stage 897 — RankPreservation (the joint path keeps rank order)
+# Stage 897: RankPreservation (the joint path keeps rank order)
 
 Status: PROVED
 
