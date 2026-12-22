@@ -6,7 +6,80 @@ Author: Shehzad Ahmed
 import CompleteLoopCRRASummable
 
 /-!
-HEADER
+# The capital range derived from technology and patience
+
+`CompleteLoopOneChain` joins CRRA owners and saving workers on one
+capital path, but assumes the capital range (`OHyp.top`, `OHyp.bot` and
+the fields of `RHyp`: the box `[m, M]`, the lower factor `ρlo` and a
+bound `k < 1` on `β_j R^{1-σ_j}` at every return in the box). This file
+proves the same conclusions with none of those hypotheses.
+
+## Conditions
+
+`Prim`: regular primitives, output positive, increasing and continuous
+with output per unit of capital falling, positive curvatures other than
+one, patience below one, depreciation in `[0, 1]`, labour shares, and a
+levy share in `[0, lbar]` with `α + γ + lbar < 1`. Then depreciation above
+zero, and output per unit of capital unbounded near zero capital and
+vanishing at large capital. For rationed output (`outR`) the last two are
+theorems, so `Plain` asks for none of them.
+
+## The argument
+
+- **Upper edge.** Goods alone give `K' ≤ f(K)`, and `f(M) ≤ M` for large
+  `M` because output per unit of capital vanishes and capital wears out
+  (`Psi_mem`, `edges_exist`).
+- **Lower edge.** The map cuts wanted claims off below at `m`. At the last
+  date where the cut binds, capital falls to `m`, and the return there is
+  so high that every household would want faster consumption growth than
+  the goods at `m` allow. So the cut never binds (`cut_never_binds`).
+  This holds for every curvature and uses no saving bound.
+- **Consumption floor.** Aggregate consumption stays above one `ε > 0` at
+  every date and every horizon (`consumption_floor`). If it did not,
+  capital would climb past the level `Kg` where the most patient household
+  wants flat consumption, and consumption would stay near zero to the
+  end. But at the last date the households consume all resources.
+- **Discounting.** The floor bounds products of returns below by a
+  multiple of `b^{-n}`, `b` the largest patience (`return_floor`). With
+  curvature above one this makes the products of discounted factors
+  summable, with one bound for every horizon. With curvature below one
+  the same bound comes from the household's own consumption, which its
+  budget keeps away from zero (`start_floor`, `discount_bound`). This
+  replaces `k`. Single dates may have `β R^{1-σ} ≥ 1`.
+- **Limit.** The finite equilibria converge along a subsequence, human
+  wealth and the value coefficients by Tannery's theorem (`lim_eq`).
+
+## Results
+
+- `one_chain_from_edges` (**PROVED**): the single chain from `Edges`, three
+  conditions at single capital levels.
+- `edges_exist` (**PROVED**): technology and patience give the edges.
+- `one_chain_from_primitives` (**PROVED**): both together. The path stays
+  in `[m, M]` and every clause of `CompleteLoopOneChain.OneProps` holds on it.
+- `milestone_from_primitives` (**PROVED**): with rationed output, the
+  milestone chain at every date on that path.
+- `ordinary_witness` (**PROVED**, non-vacuity): yearly numbers, capital
+  share `0.33`, depreciation `0.08`, curvature two, patience `0.96` and
+  `0.94`.
+
+## NEGATIVE
+
+- `assumed_range_empty_NEGATIVE`: on that same economy no `m`, `M`, `ρlo`,
+  `k` and cap meet `CompleteLoopOneChain.OHyp`.
+- `no_upper_edge_NEGATIVE`: with output `31 K`, which meets `Prim`, no path
+  of the single chain stays in any range. Drops output per unit of capital
+  vanishing at large capital.
+- `no_lower_edge_NEGATIVE`: with output `K` the same holds from below.
+  Drops high returns at low capital.
+
+## Limits
+
+The range is proved to exist and is not computed. The no-borrowing clause
+of `OneProps` keeps its own conditions, one curvature, labour with the
+most patient and a start condition written with `gmax`. The cap `s0`
+behind `gmax` is also only proved to exist. Zero depreciation is not
+covered. Curvature one is excluded, as in the base. The path found is
+one equilibrium, and uniqueness is not claimed.
 -/
 
 namespace CompleteLoopCapitalRange
@@ -1166,13 +1239,13 @@ theorem tendsto_HT (t : ℕ) : Tendsto (fun n => HT E (Kv n) t) atTop (𝓝 (HI 
     refine Eventually.of_forall fun n => ?_
     unfold HT
     rw [HU_eq_sum, tsum_eq_sum (s := range (T n - t + 1))]
-    · exact Finset.sum_congr rfl fun k hk => if_pos (Finset.mem_range.mp hk)
-    · exact fun k hk => if_neg fun h => hk (Finset.mem_range.mpr h)
+    · exact Finset.sum_congr rfl fun k hk => ite_eq_left (Finset.mem_range.mp hk)
+    · exact fun k hk => ite_eq_right fun h => hk (Finset.mem_range.mpr h)
   refine Tendsto.congr' hf (tendsto_tsum_of_dominated_convergence (bound := fun k => Z * x ^ k)
     ((summable_geometric_of_lt_one hx0 hx1).mul_left Z) (fun k => ?_) ?_)
   · refine (tendsto_wterm p e hF hL t k).congr' ?_
     filter_upwards [hT.eventually_ge_atTop (t + k)] with n hn
-    exact (if_pos (by omega)).symm
+    exact (ite_eq_left (by omega)).symm
   · filter_upwards [hT.eventually_ge_atTop t] with n hn k
     simp only [f]
     split_ifs with h
@@ -1192,13 +1265,13 @@ theorem tendsto_zU (j : I) (t : ℕ) :
   have hf : ∀ᶠ n in atTop, (∑' k, f n k) = zR E.P (capI E) E.σ (Kv n) j (T n - t) t := by
     refine Eventually.of_forall fun n => ?_
     rw [zR_eq_sum, tsum_eq_sum (s := range (T n - t + 1))]
-    · exact Finset.sum_congr rfl fun k hk => if_pos (Finset.mem_range.mp hk)
-    · exact fun k hk => if_neg fun h => hk (Finset.mem_range.mpr h)
+    · exact Finset.sum_congr rfl fun k hk => ite_eq_left (Finset.mem_range.mp hk)
+    · exact fun k hk => ite_eq_right fun h => hk (Finset.mem_range.mpr h)
   refine Tendsto.congr' hf (tendsto_tsum_of_dominated_convergence (bound := fun k => Z * x ^ k)
     ((summable_geometric_of_lt_one hx0 hx1).mul_left Z) (fun k => ?_) ?_)
   · refine (tendsto_disc p e hF hL j t k).congr' ?_
     filter_upwards [hT.eventually_ge_atTop (t + k)] with n hn
-    exact (if_pos (by omega)).symm
+    exact (ite_eq_left (by omega)).symm
   · filter_upwards [hT.eventually_ge_atTop t] with n hn k
     simp only [f]
     split_ifs with h

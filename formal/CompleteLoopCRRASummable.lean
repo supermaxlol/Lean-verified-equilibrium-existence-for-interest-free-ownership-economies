@@ -336,7 +336,7 @@ theorem summable_without_bound :
         have h1 : prodRho 2 (1 / 4) dipR (t + 1) n = (1 / 2) ^ n := by
           unfold prodRho
           rw [prod_congr rfl fun j _ => by
-            rw [hr (t + 1 + j), if_neg (by omega)], prod_const, card_range]
+            rw [hr (t + 1 + j), ite_eq_right (by omega)], prod_const, card_range]
         have h2 : rho 2 (1 / 4) dipR t ≤ 1 := by rw [hr]; split_ifs <;> norm_num
         rw [h1, pow_succ]
         have : (0 : ℝ) < (1 / 2) ^ n := by positivity
