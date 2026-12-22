@@ -1,8 +1,8 @@
 # Stage 713 — ReserveCover
 
-Status: PROVED ON PAPER (household level)
+Status: PARTIAL (household level proved in Lean; the period equilibrium with reserve income is not proved in this stage)
 
-File: [`formal/ReserveCover.lean`](../../formal/ReserveCover.lean). Axiom audits: 3 qualified `#print axioms` (`ReserveCover.opt_exists`, `ReserveCover.opt_exists_witness`, `ReserveCover.wealth_pos_hy_drop_NEGATIVE`); `evidence/axioms/ReserveCover.txt` records only `propext`, `Classical.choice`, `Quot.sound` for the first, no `sorryAx`. The two witness/NEGATIVE audits are not yet recorded there: no compile was run in the backfill round. (This note previously said PARTIAL; the file header label is "PROVED ON PAPER (household level)", and the note now matches it. The label is household-level only: the period equilibrium with reserve income is not proved in this file, see below.)
+File: [`formal/ReserveCover.lean`](../../formal/ReserveCover.lean). Axiom audits: 3 qualified `#print axioms` (`ReserveCover.opt_exists`, `ReserveCover.opt_exists_witness`, `ReserveCover.wealth_pos_hy_drop_NEGATIVE`); `evidence/axioms/ReserveCover.txt` records only `propext`, `Classical.choice`, `Quot.sound` for the first, no `sorryAx`. The two witness/NEGATIVE audits are not yet recorded there: no compile was run in the backfill round. (The file header label is now PARTIAL (21 Dec relabel), and this note matches it. The household-level results are proved; the period equilibrium with reserve income is not proved in this file, see below.)
 
 Attempt at A3: can a carried reserve, paid out in every state, replace 698's storage asset under joint failure?
 

@@ -1,6 +1,6 @@
 # Stage 598 — CorrelatedCRRA
 
-Status: PROVED
+Status: PARTIAL (aligned to the Lean file header; this note previously said PROVED)
 
 File: [`formal/CorrelatedCRRA.lean`](../../formal/CorrelatedCRRA.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 7 clean audits, no sorryAx; 3 linter warnings, not errors).
 

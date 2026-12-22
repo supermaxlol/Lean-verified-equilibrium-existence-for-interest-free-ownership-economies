@@ -1,6 +1,6 @@
 # Stage 754b — ReserveNetMaster: 711's retention rule and net-income rules on the reserve loop
 
-Status: PARTIAL
+Status: PROVED (aligned to the Lean file header; this note previously said PARTIAL)
 
 File: [`formal/ReserveNetMaster.lean`](../../formal/ReserveNetMaster.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx; 2 linter warnings, not errors).
 
