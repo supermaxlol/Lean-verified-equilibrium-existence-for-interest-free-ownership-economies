@@ -77,6 +77,23 @@ noncomputable def Phi (P : CanonicalPrimitives I κ J) (F : ℝ → ℝ) (σ : I
 /-- The capital box. -/
 def box (T : ℕ) (m M : ℝ) : Set (Fin T → ℝ) := Set.pi univ fun _ => Icc m M
 
+/-- The conditions on primitives used for returns, saving fractions and
+continuity (no band). -/
+structure GBase (P : CanonicalPrimitives I κ J) (F : ℝ → ℝ) (σ : I → ℝ) (m M ρlo : ℝ) : Prop where
+  reg : Regular P
+  F_pos : ∀ {K}, 0 < K → 0 < F K
+  F_mono : ∀ {K K'}, 0 < K → K ≤ K' → F K ≤ F K'
+  F_cont : ContinuousOn F (Ioi 0)
+  ret_anti : ∀ {K K'}, 0 < K → K ≤ K' → retG F K' ≤ retG F K
+  σ_pos : ∀ i, 0 < σ i
+  σ_ne_one : ∀ i, σ i ≠ 1
+  m_pos : 0 < m
+  m_le : m ≤ P.K0
+  le_M : P.K0 ≤ M
+  ρlo_pos : 0 < ρlo
+  hk : ∀ i R, retG F M ≤ R → R ≤ retG F m → P.β i * R ^ (1 - σ i) < 1
+  hρ : ∀ i R, retG F M ≤ R → R ≤ retG F m → ρlo ≤ rhoR P σ i R
+
 /-- **The conditions on primitives** (all but the lower band). -/
 structure CBase (P : CanonicalPrimitives I κ J) (F : ℝ → ℝ) (σ : I → ℝ) (m M ρlo : ℝ) : Prop where
   reg : Regular P
@@ -94,15 +111,20 @@ structure CBase (P : CanonicalPrimitives I κ J) (F : ℝ → ℝ) (σ : I → �
   hk : ∀ i R, retG F M ≤ R → R ≤ retG F m → P.β i * R ^ (1 - σ i) < 1
   hρ : ∀ i R, retG F M ≤ R → R ≤ retG F m → ρlo ≤ rhoR P σ i R
 
+theorem CBase.toG {P : CanonicalPrimitives I κ J} {F : ℝ → ℝ} {σ : I → ℝ} {m M ρlo : ℝ}
+    (H : CBase P F σ m M ρlo) : GBase P F σ m M ρlo :=
+  ⟨H.reg, H.F_pos, H.F_mono, H.F_cont, H.ret_anti, H.σ_pos, H.σ_ne_one, H.m_pos, H.m_le, H.le_M,
+    H.ρlo_pos, H.hk, H.hρ⟩
+
 /-- The lower band: the least saving out of resources at `m` stays above `m`. -/
 def Bot (F : ℝ → ℝ) (m ρlo : ℝ) : Prop := m ≤ ρlo / (1 + ρlo) * F m
 
 
 theorem retG_pos {P : CanonicalPrimitives I κ J} {F : ℝ → ℝ} {σ : I → ℝ} {m M ρlo : ℝ}
-    (H : CBase P F σ m M ρlo) {K : ℝ} (hK : 0 < K) : 0 < retG F K := div_pos (H.F_pos hK) hK
+    (H : GBase P F σ m M ρlo) {K : ℝ} (hK : 0 < K) : 0 < retG F K := div_pos (H.F_pos hK) hK
 
 theorem retG_contOn {P : CanonicalPrimitives I κ J} {F : ℝ → ℝ} {σ : I → ℝ} {m M ρlo : ℝ}
-    (H : CBase P F σ m M ρlo) : ContinuousOn (retG F) (Ioi 0) :=
+    (H : GBase P F σ m M ρlo) : ContinuousOn (retG F) (Ioi 0) :=
   H.F_cont.div continuousOn_id fun _ hx => ne_of_gt hx
 
 theorem rhoR_pos {P : CanonicalPrimitives I κ J} (hP : Regular P) (σ : I → ℝ) (i : I) {R : ℝ}
@@ -115,26 +137,26 @@ section Bounds
 
 variable {P : CanonicalPrimitives I κ J} {F : ℝ → ℝ} {σ : I → ℝ} {m M ρlo : ℝ} {T : ℕ} {Kv : Fin T → ℝ}
 
-theorem kPath_mem (H : CBase P F σ m M ρlo) (hKv : Kv ∈ box T m M) (t : ℕ) :
+theorem kPath_mem (H : GBase P F σ m M ρlo) (hKv : Kv ∈ box T m M) (t : ℕ) :
     kPath P Kv t ∈ Icc m M := by
   unfold kPath
   split_ifs with h
   · exact hKv _ (mem_univ _)
   · exact ⟨H.m_le, H.le_M⟩
 
-theorem kPath_pos (H : CBase P F σ m M ρlo) (hKv : Kv ∈ box T m M) (t : ℕ) :
+theorem kPath_pos (H : GBase P F σ m M ρlo) (hKv : Kv ∈ box T m M) (t : ℕ) :
     0 < kPath P Kv t := lt_of_lt_of_le H.m_pos (kPath_mem H hKv t).1
 
-theorem ret_range (H : CBase P F σ m M ρlo) (hKv : Kv ∈ box T m M) (t : ℕ) :
+theorem ret_range (H : GBase P F σ m M ρlo) (hKv : Kv ∈ box T m M) (t : ℕ) :
     retG F M ≤ retG F (kPath P Kv t) ∧ retG F (kPath P Kv t) ≤ retG F m :=
   ⟨H.ret_anti (kPath_pos H hKv t) (kPath_mem H hKv t).2,
     H.ret_anti H.m_pos (kPath_mem H hKv t).1⟩
 
-theorem rho_ge (H : CBase P F σ m M ρlo) (hKv : Kv ∈ box T m M) (i : I) (t : ℕ) :
+theorem rho_ge (H : GBase P F σ m M ρlo) (hKv : Kv ∈ box T m M) (i : I) (t : ℕ) :
     ρlo ≤ rhoR P σ i (retG F (kPath P Kv t)) :=
   H.hρ i _ (ret_range H hKv t).1 (ret_range H hKv t).2
 
-theorem zR_ge_one (H : CBase P F σ m M ρlo) (hKv : Kv ∈ box T m M) (i : I) :
+theorem zR_ge_one (H : GBase P F σ m M ρlo) (hKv : Kv ∈ box T m M) (i : I) :
     ∀ n t, 1 ≤ zR P F σ Kv i n t
   | 0, _ => le_rfl
   | n + 1, t => by
@@ -143,7 +165,7 @@ theorem zR_ge_one (H : CBase P F σ m M ρlo) (hKv : Kv ∈ box T m M) (i : I) :
       show 1 ≤ 1 + _ * _
       nlinarith
 
-theorem sF_bounds (H : CBase P F σ m M ρlo) (hKv : Kv ∈ box T m M) (i : I) (t : ℕ) :
+theorem sF_bounds (H : GBase P F σ m M ρlo) (hKv : Kv ∈ box T m M) (i : I) (t : ℕ) :
     ρlo / (1 + ρlo) ≤ sF P F σ Kv i t ∧ sF P F σ Kv i t < 1 := by
   set a := rhoR P σ i (retG F (kPath P Kv (t + 1))) * zR P F σ Kv i (T - (t + 1)) (t + 1)
   have ha : ρlo ≤ a := by
@@ -157,7 +179,7 @@ theorem sF_bounds (H : CBase P F σ m M ρlo) (hKv : Kv ∈ box T m M) (i : I) (
   · rw [div_le_div_iff₀ (by linarith [H.ρlo_pos]) (by linarith)]; nlinarith
   · rw [div_lt_one (by linarith)]; linarith
 
-theorem xF_spec [Nonempty I] (H : CBase P F σ m M ρlo) (hKv : Kv ∈ box T m M) :
+theorem xF_spec [Nonempty I] (H : GBase P F σ m M ρlo) (hKv : Kv ∈ box T m M) :
     ∀ t, (∀ i, 0 < xF P F σ Kv t i) ∧ ∑ i, xF P F σ Kv t i = 1
   | 0 => ⟨H.reg.x0_pos, H.reg.x0_sum⟩
   | t + 1 => by
@@ -170,7 +192,7 @@ theorem xF_spec [Nonempty I] (H : CBase P F σ m M ρlo) (hKv : Kv ∈ box T m M
       show ∑ i, sF P F σ Kv i t * xF P F σ Kv t i / ∑ j, sF P F σ Kv j t * xF P F σ Kv t j = 1
       rw [← sum_div, div_self hS.ne']
 
-theorem SF_bounds [Nonempty I] (H : CBase P F σ m M ρlo) (hKv : Kv ∈ box T m M) (t : ℕ) :
+theorem SF_bounds [Nonempty I] (H : GBase P F σ m M ρlo) (hKv : Kv ∈ box T m M) (t : ℕ) :
     ρlo / (1 + ρlo) ≤ SF P F σ Kv t ∧ SF P F σ Kv t ≤ 1 := by
   obtain ⟨hpos, hsum⟩ := xF_spec H hKv t
   unfold SF
@@ -185,9 +207,9 @@ theorem SF_bounds [Nonempty I] (H : CBase P F σ m M ρlo) (hKv : Kv ∈ box T m
 theorem Phi_mem [Nonempty I] (H : CBase P F σ m M ρlo) (hbot : Bot F m ρlo) (hKv : Kv ∈ box T m M) :
     Phi P F σ Kv ∈ box T m M := by
   intro t _
-  have hk := kPath_mem H hKv t
-  have hkpos := kPath_pos H hKv t
-  obtain ⟨hlo, hhi⟩ := SF_bounds H hKv t
+  have hk := kPath_mem H.toG hKv t
+  have hkpos := kPath_pos H.toG hKv t
+  obtain ⟨hlo, hhi⟩ := SF_bounds H.toG hKv t
   have hres := H.F_pos hkpos
   have hrm : F m ≤ F (kPath P Kv t) := H.F_mono H.m_pos hk.1
   have hrM : F (kPath P Kv t) ≤ F M := H.F_mono hkpos hk.2
@@ -225,21 +247,21 @@ theorem kPath_cont (t : ℕ) : Continuous fun Kv : Fin T → ℝ => kPath P Kv t
       funext fun Kv => by simp [kPath, h]
     rw [e]; exact continuous_const
 
-theorem comp_kPath (H : CBase P F σ m M ρlo) {f : ℝ → ℝ} (hf : ContinuousOn f (Ioi 0)) (t : ℕ) :
+theorem comp_kPath (H : GBase P F σ m M ρlo) {f : ℝ → ℝ} (hf : ContinuousOn f (Ioi 0)) (t : ℕ) :
     ContinuousOn (fun Kv : Fin T → ℝ => f (kPath P Kv t)) (box T m M) :=
   hf.comp (kPath_cont t).continuousOn fun _ hKv => mem_Ioi.mpr (kPath_pos H hKv t)
 
-theorem rho_contOn (H : CBase P F σ m M ρlo) (i : I) (t : ℕ) :
+theorem rho_contOn (H : GBase P F σ m M ρlo) (i : I) (t : ℕ) :
     ContinuousOn (fun Kv : Fin T → ℝ => rhoR P σ i (retG F (kPath P Kv t))) (box T m M) :=
   (rhoR_contOn H.reg σ i).comp (comp_kPath H (retG_contOn H) t)
     fun _ hKv => mem_Ioi.mpr (retG_pos H (kPath_pos H hKv t))
 
-theorem zR_contOn (H : CBase P F σ m M ρlo) (i : I) :
+theorem zR_contOn (H : GBase P F σ m M ρlo) (i : I) :
     ∀ n t, ContinuousOn (fun Kv : Fin T → ℝ => zR P F σ Kv i n t) (box T m M)
   | 0, _ => continuousOn_const
   | n + 1, t => continuousOn_const.add ((rho_contOn H i (t + 1)).mul (zR_contOn H i n (t + 1)))
 
-theorem sF_contOn (H : CBase P F σ m M ρlo) (i : I) (t : ℕ) :
+theorem sF_contOn (H : GBase P F σ m M ρlo) (i : I) (t : ℕ) :
     ContinuousOn (fun Kv : Fin T → ℝ => sF P F σ Kv i t) (box T m M) := by
   have h := (rho_contOn (T := T) H i (t + 1)).mul (zR_contOn (T := T) H i (T - (t + 1)) (t + 1))
   refine h.div (continuousOn_const.add h) fun Kv hKv => ?_
@@ -249,7 +271,7 @@ theorem sF_contOn (H : CBase P F σ m M ρlo) (i : I) (t : ℕ) :
 
 variable [Nonempty I]
 
-theorem xF_contOn (H : CBase P F σ m M ρlo) :
+theorem xF_contOn (H : GBase P F σ m M ρlo) :
     ∀ t i, ContinuousOn (fun Kv : Fin T → ℝ => xF P F σ Kv t i) (box T m M)
   | 0, _ => continuousOn_const
   | t + 1, i => by
@@ -261,7 +283,7 @@ theorem xF_contOn (H : CBase P F σ m M ρlo) :
       have := div_pos H.ρlo_pos (by linarith [H.ρlo_pos] : (0 : ℝ) < 1 + ρlo)
       exact (lt_of_lt_of_le this (SF_bounds H hKv t).1).ne'
 
-theorem Phi_contOn (H : CBase P F σ m M ρlo) :
+theorem Phi_contOn (H : GBase P F σ m M ρlo) :
     ContinuousOn (Phi P F σ (T := T)) (box T m M) := by
   refine continuousOn_pi.mpr fun t => ?_
   exact (continuousOn_finsetSum _ fun j _ => (sF_contOn H j t).mul (xF_contOn H t j)).mul
@@ -284,7 +306,7 @@ theorem fixed_point_exists {P : CanonicalPrimitives I κ J} {F : ℝ → ℝ} {�
   have hne : (box T m M).Nonempty := ⟨fun _ => m, fun _ _ => ⟨le_rfl, hmM⟩⟩
   let f : C(box T m M, box T m M) :=
     ⟨fun v => ⟨Phi P F σ v.1, Phi_mem H hbot v.2⟩,
-      ((Phi_contOn H).comp_continuous continuous_subtype_val fun v => v.2).subtype_mk _⟩
+      ((Phi_contOn H.toG).comp_continuous continuous_subtype_val fun v => v.2).subtype_mk _⟩
   obtain ⟨v, hv⟩ := FixedPointToolkit.brouwer_interface (box T m M) hcvx hcpt hne f
   exact ⟨v.1, v.2, congrArg Subtype.val hv⟩
 
@@ -310,7 +332,7 @@ theorem crra_production_equilibrium {P : CanonicalPrimitives I κ J} {F : ℝ �
       -- terminal: consume all wealth at the horizon
       (∀ i, zR P F σ Kv i (T - T) T = 1) := by
   obtain ⟨Kv, hKv, hfix⟩ := fixed_point_exists H hbot T
-  refine ⟨Kv, kPath_mem H hKv, fun t ht => ?_, xF_spec H hKv, fun i t ht W hW => ?_,
+  refine ⟨Kv, kPath_mem H.toG hKv, fun t ht => ?_, xF_spec H.toG hKv, fun i t ht W hW => ?_,
     fun i => by simp [zR]⟩
   · have e : kPath P Kv (t + 1) = Kv ⟨t, ht⟩ := by
       simp [kPath, show t + 1 ≤ T by omega]
@@ -319,10 +341,10 @@ theorem crra_production_equilibrium {P : CanonicalPrimitives I κ J} {F : ℝ �
     unfold SF
     rw [sum_mul]
     exact sum_congr rfl fun i _ => by ring
-  · have hR := retG_pos H (kPath_pos H hKv (t + 1))
-    have hrng := ret_range H hKv (t + 1)
+  · have hR := retG_pos H.toG (kPath_pos H.toG hKv (t + 1))
+    have hrng := ret_range H.toG hKv (t + 1)
     have hk := H.hk i _ hrng.1 hrng.2
-    have hz1 := lt_of_lt_of_le one_pos (zR_ge_one H hKv i (T - (t + 1)) (t + 1))
+    have hz1 := lt_of_lt_of_le one_pos (zR_ge_one H.toG hKv i (T - (t + 1)) (t + 1))
     obtain ⟨hG, -, -, hval⟩ := step_bellman (H.σ_pos i) (H.σ_ne_one i) (H.reg.β_pos i) hR hk hz1 hW
     have hz : zR P F σ Kv i (T - t) t
         = 1 + rhoR P σ i (retG F (kPath P Kv (t + 1))) * zR P F σ Kv i (T - (t + 1)) (t + 1) := by
@@ -361,17 +383,26 @@ structure IHyp (P : CanonicalPrimitives I κ J) (F : ℝ → ℝ) (σ : I → �
   k_lt_one : k < 1
   hk : ∀ i R, retG F M ≤ R → R ≤ retG F m → P.β i * R ^ (1 - σ i) ≤ k
 
+/-- The conditions the infinite-horizon limit uses: no band. -/
+structure RHyp (P : CanonicalPrimitives I κ J) (F : ℝ → ℝ) (σ : I → ℝ) (m M ρlo k : ℝ) : Prop where
+  base : GBase P F σ m M ρlo
+  k_lt_one : k < 1
+  hk : ∀ i R, retG F M ≤ R → R ≤ retG F m → P.β i * R ^ (1 - σ i) ≤ k
+
+theorem IHyp.toR {P : CanonicalPrimitives I κ J} {F : ℝ → ℝ} {σ : I → ℝ} {m M ρlo k : ℝ}
+    (H : IHyp P F σ m M ρlo k) : RHyp P F σ m M ρlo k := ⟨H.base.toG, H.k_lt_one, H.hk⟩
+
 section Hyp
 
 variable {P : CanonicalPrimitives I κ J} {F : ℝ → ℝ} {σ : I → ℝ} {m M ρlo k : ℝ}
 
-theorem ret_range_band (H : CBase P F σ m M ρlo) {K : ℝ} (hK : K ∈ Icc m M) :
+theorem ret_range_band (H : GBase P F σ m M ρlo) {K : ℝ} (hK : K ∈ Icc m M) :
     retG F M ≤ retG F K ∧ retG F K ≤ retG F m :=
   ⟨H.ret_anti (lt_of_lt_of_le H.m_pos hK.1) hK.2, H.ret_anti H.m_pos hK.1⟩
 
 /-- Every capital path in the band gives each owner a return path meeting
 `CompleteLoopCRRADated.PathHyp`. -/
-theorem pathHyp_of (H : IHyp P F σ m M ρlo k) {Kp : ℕ → ℝ} (hK : ∀ t, Kp t ∈ Icc m M) (i : I) :
+theorem pathHyp_of (H : RHyp P F σ m M ρlo k) {Kp : ℕ → ℝ} (hK : ∀ t, Kp t ∈ Icc m M) (i : I) :
     PathHyp (σ i) (P.β i) (fun t => retG F (Kp t)) k where
   σ_pos := H.base.σ_pos i
   σ_ne_one := H.base.σ_ne_one i
@@ -405,7 +436,7 @@ section Limit
 
 variable {P : CanonicalPrimitives I κ J} {F : ℝ → ℝ} {σ : I → ℝ} {m M ρlo k : ℝ}
 
-theorem capital_law_of_fix [Nonempty I] (_H : CBase P F σ m M ρlo) {T : ℕ} {Kv : Fin T → ℝ}
+theorem capital_law_of_fix [Nonempty I] (_H : GBase P F σ m M ρlo) {T : ℕ} {Kv : Fin T → ℝ}
     (hfix : Phi P F σ Kv = Kv) {t : ℕ} (ht : t < T) :
     kPath P Kv (t + 1) = ∑ i, sF P F σ Kv i t * (xF P F σ Kv t i * F (kPath P Kv t)) := by
   have e : kPath P Kv (t + 1) = Kv ⟨t, ht⟩ := by simp [kPath, show t + 1 ≤ T by omega]
@@ -415,7 +446,7 @@ theorem capital_law_of_fix [Nonempty I] (_H : CBase P F σ m M ρlo) {T : ℕ} {
   rw [sum_mul]
   exact sum_congr rfl fun i _ => by ring
 
-variable [Nonempty I] (H : IHyp P F σ m M ρlo k) {T : ℕ → ℕ} (hT : Tendsto T atTop atTop)
+variable [Nonempty I] (H : RHyp P F σ m M ρlo k) {T : ℕ → ℕ} (hT : Tendsto T atTop atTop)
   {Kv : ∀ n, Fin (T n) → ℝ} (hbox : ∀ n, Kv n ∈ box (T n) m M) {L : ℕ → ℝ}
   (hL : ∀ t, Tendsto (fun n => kPath P (Kv n) t) atTop (𝓝 (L t)))
 include H hbox hL
@@ -576,15 +607,15 @@ theorem crra_infinite_equilibrium {P : CanonicalPrimitives I κ J} {F : ℝ → 
   choose Kv hbox hfix using hex
   have hMpos : 0 < M := lt_of_lt_of_le H.base.m_pos (le_trans H.base.m_le H.base.le_M)
   have hbd : ∀ T t, |kPath P (Kv T) t| ≤ M := fun T t => by
-    have := kPath_mem H.base (hbox T) t
+    have := kPath_mem H.base.toG (hbox T) t
     rw [abs_le]; constructor <;> linarith [H.base.m_pos, this.1, this.2]
   obtain ⟨φ, L, hφ, hL⟩ := StochasticCRRAInfinite.diagonal_subsequence hbd
   have hT : Tendsto φ atTop atTop := hφ.tendsto_atTop
   have hboxφ : ∀ n, Kv (φ n) ∈ box (φ n) m M := fun n => hbox (φ n)
   have hfixφ : ∀ n, Phi P F σ (Kv (φ n)) = Kv (φ n) := fun n => hfix (φ n)
-  have hEq := limit_is_equilibrium (Kv := fun n => Kv (φ n)) H hT hboxφ hL hfixφ
-  refine ⟨L, hEq, xL_spec H hboxφ hL, fun i t W hW => ?_⟩
-  obtain ⟨hG, -, -, hval⟩ := dated_crra_bellman (pathHyp_of H (L_mem H hboxφ hL) i) t hW
+  have hEq := limit_is_equilibrium (Kv := fun n => Kv (φ n)) H.toR hT hboxφ hL hfixφ
+  refine ⟨L, hEq, xL_spec H.toR hboxφ hL, fun i t W hW => ?_⟩
+  obtain ⟨hG, -, -, hval⟩ := dated_crra_bellman (pathHyp_of H.toR (L_mem H.toR hboxφ hL) i) t hW
   exact ⟨hG, hval⟩
 
 
