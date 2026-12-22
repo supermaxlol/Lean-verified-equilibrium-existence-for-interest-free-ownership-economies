@@ -16,8 +16,9 @@ sits at zero claims is decided by the model.
 
 ## Objects
 
-- `Tree`: a finite set of nodes, each with at most one parent, and a rank
-  (the date) that rises by one from parent to child and stays below `T`.
+- `Tree`: nodes, each with at most one parent, and a rank (the date) that
+  rises by one from parent to child. The same definitions serve finite
+  trees (sums need `Fintype`) and the infinite tree of all histories.
 - `Hist S T`: histories of shocks from a set `S`, of length at most `T`,
   with the parent obtained by dropping the last shock (`histTree`).
 - `TreeEcon`: the economy on a tree. Capital at a node is the saving
@@ -98,12 +99,11 @@ namespace CompleteLoopTree
 
 open Finset Filter Topology
 
-/-- **A finite event tree.** -/
+/-- **An event tree**, finite or not: each node has at most one parent and
+a rank (the date) that rises by one from parent to child. -/
 structure Tree (Nd : Type*) where
   par : Nd → Option Nd
   rank : Nd → ℕ
-  T : ℕ
-  rank_lt : ∀ n, rank n < T
   rank_par : ∀ n m, par n = some m → rank n = rank m + 1
   rank_root : ∀ n, par n = none → rank n = 0
 
@@ -119,8 +119,6 @@ def histPar {S : Type*} {T : ℕ} (n : Hist S T) : Option (Hist S T) :=
 def histTree (S : Type*) (T : ℕ) : Tree (Hist S T) where
   par := histPar
   rank := fun n => n.1.val
-  T := T + 1
-  rank_lt := fun n => n.1.isLt
   rank_par := fun n m h => by
     unfold histPar at h
     split_ifs at h with h0
@@ -204,7 +202,8 @@ noncomputable def aF (S : Nd → ℝ) (j : I) (s : Nd → ℝ) : ℕ → Nd → 
         | some m => aF S j s k m)
 
 /-- Claims carried out under saved fractions `s` of the limit. -/
-noncomputable def acl (S : Nd → ℝ) (j : I) (s : Nd → ℝ) (n : Nd) : ℝ := aF E S j s E.tr.T n
+noncomputable def acl (S : Nd → ℝ) (j : I) (s : Nd → ℝ) (n : Nd) : ℝ :=
+  aF E S j s (E.tr.rank n + 1) n
 
 /-- Consumption under saved fractions. -/
 noncomputable def cns (S : Nd → ℝ) (j : I) (s : Nd → ℝ) (n : Nd) : ℝ :=
@@ -263,15 +262,12 @@ theorem aF_stable (n : Nd) : ∀ k k', E.tr.rank n < k → E.tr.rank n < k' →
 
 /-- **Claims under fractions** are the saved fraction of the limit. -/
 theorem acl_eq (n : Nd) : acl E S j s n = s n * capA E S j (acl E S j s) n := by
-  have hT := E.tr.rank_lt n
   unfold acl capA ain
-  obtain ⟨T0, hT0⟩ : ∃ T0, E.tr.T = T0 + 1 := ⟨E.tr.T - 1, by omega⟩
-  rw [hT0]
   rcases hp : E.tr.par n with _ | m
   · simp only [aF, hp]
   · have hr := E.tr.rank_par n m hp
     simp only
-    rw [aF_stable E S j s m (T0 + 1) T0 (by omega) (by omega)]
+    rw [aF_stable E S j s m (E.tr.rank m + 1) (E.tr.rank n) (by omega) (by omega)]
     simp only [aF, hp]
 
 end Wealth
@@ -390,7 +386,7 @@ structure THyp [Fintype Nd] [Fintype I] (E : TreeEcon Nd I) (M δ Λ ybar Rb Yb 
   κ_le : ∀ n, E.κ n ≤ 1
   dep_nonneg : 0 ≤ E.dep
   dep_le : E.dep ≤ 1
-  top : ∀ k, k < E.tr.T → Btop Rb Yb E.K0 k ≤ M
+  top : ∀ n, Btop Rb Yb E.K0 (E.tr.rank n) ≤ M
 
 section Props
 
@@ -757,7 +753,7 @@ theorem acl_sum_le {S : Nd → ℝ} (hS : S ∈ CBox M) (n : Nd) :
   have hf : ∀ j, Feasible E S j (acl E S j (best H S j)) :=
     fun j => feasible_acl H hS j (best_mem H S j)
   refine le_trans (Finset.sum_le_sum fun j _ => ?_) (le_trans (tot_bound H hS hf n)
-    (H.top _ (E.tr.rank_lt n)))
+    (H.top n))
   have := (hf j n).2
   unfold capA capOf at this
   exact le_trans this (min_le_right _ _)
@@ -968,9 +964,10 @@ theorem wE_hyp : THyp wE 4 (1 / 40) 1 (1 / 2) 1 (3 / 2) where
   κ_le := fun _ => by norm_num [wE]
   dep_nonneg := by norm_num [wE]
   dep_le := by norm_num [wE]
-  top := fun k hk => by
-    simp only [wE, histTree] at hk
-    interval_cases k <;> norm_num [Btop, wE]
+  top := fun n => by
+    simp only [wE, histTree]
+    have := n.1.isLt
+    interval_cases h : n.1.val <;> norm_num [Btop]
 
 /-- The worker's consumption under a plan in claims. -/
 theorem w_cns (S : Hist (Fin 2) 1 → ℝ) (a : Hist (Fin 2) 1 → ℝ) :
