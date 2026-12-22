@@ -1,4 +1,4 @@
-# Stage 1291 — Debt contract primitive
+# Stage 1291: Debt contract primitive
 
 Label: **PARTIAL** (payoff-shape lemmas proved as stated).
 33 declarations, each with `#print axioms` (qualified names).
@@ -15,26 +15,26 @@ before any regime equilibrium (1292) or comparison frame
 
 ## Results
 
-- `DebtContract` — borrower, lender, principal `P`, gross
+- `DebtContract`, borrower, lender, principal `P`, gross
   rate `Rd`, maturity date, seniority leg (`Fin 4`: suppliers,
   replacement, debt, owners). `face = Rd * P`,
   `premium = face - P` (Stage 350 shape/premium separation).
 - `debtPayoff F R = min F R`, `residual F R = max (R - F) 0`,
   `DebtDefault F R := R < F`.
-- `debt_split_agree` — payoff plus residual exhaust receipts
+- `debt_split_agree`, payoff plus residual exhaust receipts
   (Stage 807 `debt_split`, same form, no sixth copy).
-- `default_iff` — default iff residual zero and Stage 807
+- `default_iff`, default iff residual zero and Stage 807
   shortfall positive; `default_iff_payoff_lt`,
   `payoff_eq_face_iff_not_default`.
-- `premium_pos` — face = principal + premium; premium
+- `premium_pos`, face = principal + premium; premium
   positive iff `Rd > 1` at positive principal.
-- `premium_gain_le_loss` — Stage 350 `lender_gain_le_loss`
+- `premium_gain_le_loss`. Stage 350 `lender_gain_le_loss`
   transported: lender gain from a premium ≤ borrower loss.
-- `debt_equal_value_equity` — Stage 807 `equal_value` at this
+- `debt_equal_value_equity`. Stage 807 `equal_value` at this
   face: equal-expected-value ownership share exists.
-- `default_states_agree` — default states are Stage 807
+- `default_states_agree`, default states are Stage 807
   `defaults`; shortfall form stated.
-- `fixed_claim_incidence_leg` — Stage 1201
+- `fixed_claim_incidence_leg`. Stage 1201
   `fixed_claim_incidence_concentrated` lender leg is exactly
   the Stage 807 shortfall at this face.
 - Stage 856 gap closed explicitly: `fixed_payout_is_riba`
@@ -46,20 +46,20 @@ before any regime equilibrium (1292) or comparison frame
   as such.
 - ESC link: `ContractR` / `ObligationR` / `settleR`
   ℝ-amount extension beside Stage 1060 (whose amounts are
-  `ℕ` — gap stated, nothing silently coerced);
+  `ℕ`, gap stated, nothing silently coerced);
   `contractR_agrees`, `settleR_agrees` agreement lemmas at
   natural amounts; `debtObligation` / `debt_obligation`
   (borrower pays lender `debtPayoff (face c) R`, sourced at
   maturity).
-- `payDebt`, `payOwnerAfterDebt`, `waterfall_debt_exhausts` —
+- `payDebt`, `payOwnerAfterDebt`, `waterfall_debt_exhausts`,
   debt as fourth due in the Stage 1214 waterfall (after
   suppliers and replacement, before owners); extended
   waterfall exhausts receipts up to total dues.
-- NEGATIVE `lender_bears_no_production_risk` — `Rd > 1`, no
+- NEGATIVE `lender_bears_no_production_risk`, `Rd > 1`, no
   default in any state ⇒ lender payoff is the constant face,
   independent of receipts; all receipts variation lands on
   the residual; premium positive.
-- NEGATIVE `premium_without_risk` — premium positive while
+- NEGATIVE `premium_without_risk`, premium positive while
   lender state-contingency is zero across no-default states,
   contrasted with the Stage 807 equal-value equity share.
 
@@ -69,7 +69,7 @@ before any regime equilibrium (1292) or comparison frame
 premium `1 / 2`, maturity `1`, debt leg. Receipts `1`:
 default, payoff `1`, residual `0`. Receipts `2`: no default,
 payoff `3 / 2`, residual `1 / 2`. No-default receipts
-`![2, 3]`: payoff constant at face in both states — the
+`![2, 3]`: payoff constant at face in both states, the
 NEGATIVE's hypotheses and conclusion at computed numbers
 (`debt_contract_witness`).
 

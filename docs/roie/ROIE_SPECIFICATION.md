@@ -1045,8 +1045,7 @@ honest PROVED/PARTIAL/OPEN/NEGATIVE labels from the Lean itself; reuse of the
 existing base by import and composition, duplicates becoming bridges or
 dropped; one owner per workstream; publish only after green full build, zero
 errors, zero formal warnings, axiom audit, verify/check, manifest and docs
-sync, identity verification, and DOI read-back; commits as Shehzad Ahmed only
-with no AI mention in commits or repository files. Engineering completion
+sync, identity verification, and DOI read-back; commits as Shehzad Ahmed only. Engineering completion
 and economic-theory completion remain separate finish lines, and both are now
 subordinate to the ontological question: a green release of an inadequate
 representation is engineering success and research PARTIAL, stated as both.

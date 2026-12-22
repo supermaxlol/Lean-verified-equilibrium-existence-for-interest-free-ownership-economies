@@ -29,7 +29,7 @@ is a visible edit to `bridgeTable`, never a reinterpretation.
 - `bridge_predictions`: each row restated as its stage's bundled
   statement (sign, region, observable), Stage 1314 sign regions
   beside the three legs plus the elasticity region, and the
-  Stage 1313 caveat attached to the whole table — the observable
+  Stage 1313 caveat attached to the whole table, the observable
   vector alone does not identify the regime, so no row is
   testable without a separator series.
 - `acceptance_tests_m10`: the three bundles applied at witness
@@ -37,7 +37,7 @@ is a visible edit to `bridgeTable`, never a reinterpretation.
   equal shares, return 3/2; revaluation share 1/2, sought 1/2,
   output 2), identification pair, region witness legs.
 - `bridge_witness`: table shape beside every stage's numeric
-  witness — observables (1/2, 1/2, 3/4, 5/8, 1/4), investment
+  witness, observables (1/2, 1/2, 3/4, 5/8, 1/4), investment
   1/2, 1, 1 across the kink, top shares 1/2, 4/7, 5/8 across
   the gap, binding response 1/4 and non-binding 0, identical
   cross-regime observable vectors, regions inside/boundary/

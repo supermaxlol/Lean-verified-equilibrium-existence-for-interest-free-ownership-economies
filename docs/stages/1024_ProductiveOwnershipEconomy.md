@@ -1,6 +1,6 @@
 # Stage 1024: ProductiveOwnershipEconomy (the canonical productive-ownership economy)
 
-File: [`formal/ProductiveOwnershipEconomy.lean`](../../formal/ProductiveOwnershipEconomy.lean) (25 audited declarations; imports Mathlib, `BalancedGrowthPath`, `DerivedOutput`). Status: **PROVED** (definitions and projections), aligned to the formal header — flagging a mismatch: this note previously said PARTIAL while the formal header said PROVED; the label now follows the header and is not upgraded beyond it. This batch's witness/NEGATIVE additions are not compiled and no CI verdict is in evidence here.
+File: [`formal/ProductiveOwnershipEconomy.lean`](../../formal/ProductiveOwnershipEconomy.lean) (25 audited declarations; imports Mathlib, `BalancedGrowthPath`, `DerivedOutput`). Status: **PROVED** (definitions and projections), aligned to the formal header, flagging a mismatch: this note previously said PARTIAL while the formal header said PROVED; the label now follows the header and is not upgraded beyond it. This batch's witness/NEGATIVE additions are not compiled and no CI verdict is in evidence here.
 
 Stages 984-1023 state their results with long lists of primitives and hypotheses. This stage
 bundles them into one object, so that every earlier theorem applies to one economy.

@@ -1,4 +1,4 @@
-# Stage 1192 — Stochastic compute solvency
+# Stage 1192: Stochastic compute solvency
 
 Module: `formal/StochasticComputeSolvency.lean`
 Namespace: `StochasticComputeSolvency`
@@ -8,9 +8,9 @@ Wave 5 (stochastic ownership economy, milestone C). Stages 1187–1190
 made demand, technology, the joint shock law and the replacement
 policy state-contingent; this stage is the solvency leg, and its point
 is quantifier discipline. "The project is solvent" has three meanings
-under shocks — *pathwise* (every history, every date),
+under shocks, *pathwise* (every history, every date),
 *stationary-law* (on the support of a Stage 1110 law `μ`, equivalently
-zero insolvent mass), *in expectation* (expected cash non-negative) —
+zero insolvent mass), *in expectation* (expected cash non-negative),
 and this stage proves they are different, with the implication chain
 one way and explicit counterexamples the other way. No almost-sure
 claim is made anywhere: Wave 5 has no measure on histories, and
@@ -39,7 +39,7 @@ separating counterexamples, degenerate regression.
   Stage 1040 `expect` non-negative.
 - `reserve_sizing_worst_run`: pathwise solvency to `T` iff opening
   cash covers the largest cumulative prefix deficit over all
-  histories (Stage 1149 `solvent_iff_cumulative` history by history) —
+  histories (Stage 1149 `solvent_iff_cumulative` history by history),
   reserve sized from the worst run, not the mean. The Stage 826
   refill reserve (`RepeatedShocks.least_dynamic_reserve`, largest
   window deficit `d`) is characterised separately and implies plain
@@ -57,14 +57,14 @@ separating counterexamples, degenerate regression.
   first failing date and binding constraint on that history.
   Pathwise over histories; no almost-sure ruin claim.
 - `negative_expectation_positive_mass`: negative expected cash forces
-  strictly positive insolvent mass — the finite-horizon, law-level
+  strictly positive insolvent mass, the finite-horizon, law-level
   form of ruin. Converse false, next NEGATIVE.
 - `distributions_state_contingent`: distributions bounded state by
   state (Stage 1149 `distributions_bounded`); a constant rule set at
   expected free cash overdraws by the signed amount `c - F s₀` in
   every below-mean state.
 - `distributions_reserve_first_statewise`: Stage B3
-  `distributions_only_free` read state by state — owners paid after
+  `distributions_only_free` read state by state, owners paid after
   replacement in every state, not on average.
 - `ownership_no_default_stochastic`: ownership share `α ≤ 1` of
   realised revenue has zero shortfall at every realisation and empty
@@ -86,11 +86,11 @@ separating counterexamples, degenerate regression.
   certifies law solvency, expected solvency and zero insolvent mass,
   while the zero-mass bad state is reachable and insolvent.
 - `persistent_shortfall_any_quantifier` (retained NEGATIVE): Stage
-  1150 `reserve_cannot_fund_persistent_shortfall` on every history —
+  1150 `reserve_cannot_fund_persistent_shortfall` on every history,
   no finite reserve funds a permanently negative net cash flow, in
   any quantifier.
 - `degenerate_recovers`: constant cash collapses all three
-  quantifiers to `0 ≤ c`, insolvent mass `1` iff `c < 0` — the
+  quantifiers to `0 ≤ c`, insolvent mass `1` iff `c < 0`, the
   stochastic layer contains deterministic solvency.
 - `headline_witness` (backfill witness, not compiled in this round,
   no CI verdict in evidence): `implication_chain` applied by name at
@@ -127,7 +127,7 @@ PARTIAL: quantifier separation, reserve sizing and default-mass
 equivalence for finite shock states and supplied flows. Almost-sure
 ruin is explicitly open (needs a measure on histories; Wave 5 does
 not construct one). The law `μ` and state-contingent flows are
-supplied, not derived from the Stage 1186 economy — that assembly is
+supplied, not derived from the Stage 1186 economy, that assembly is
 Stages 1193–1196. Expected solvency, and solvency under one stationary
 law, do not imply survival on any particular history; both gaps are
 proved, not just noted. Dividends and reserves are not insurance. No

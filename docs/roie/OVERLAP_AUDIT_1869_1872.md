@@ -1,4 +1,4 @@
-# Overlap audit — Phase I rebuild 1869–1872
+# Overlap audit: Phase I rebuild 1869–1872
 
 Author: Shehzad Ahmed. Date: 2026-12-19.
 Governing plan read full verbatim:
@@ -87,7 +87,7 @@ Searched `repo/formal/*.lean` 2026-12-19. Dispositions:
 - Shares/weights: `OwnershipPowerAndInfluence.headline`,
   `InstitutionalPowerMeasure.institutionalPowerMeasure`,
   `PowerConcentration.ratio_step_eq`, `InstitutionalCaptureAndEntrenchment.headline`
-  — ownership-share and supplied-weight dynamics. Bridge only; Phase I
+  : ownership-share and supplied-weight dynamics. Bridge only; Phase I
   weights are sums of named institutional stocks on the common path.
 - Governance/rule evolution: `EndogenousInstitutionalRuleEvolution.headline`
   (menu membership), `GovernanceFeedbackAndAmendment.menu_successor_valid`

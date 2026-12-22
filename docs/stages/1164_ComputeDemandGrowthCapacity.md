@@ -1,4 +1,4 @@
-# Stage 1164 — Compute demand growth and capacity response
+# Stage 1164: Compute demand growth and capacity response
 
 Module: `formal/ComputeDemandGrowthCapacity.lean`
 Namespace: `ComputeDemandGrowthCapacity`
@@ -14,7 +14,7 @@ demand growth and whether capacity tracks it.
 ## Question
 
 Stage 1155 clears each date, Stage 1156 gives viability, Stage 1163 gives
-the stationary long run. What happens when demand grows persistently —
+the stationary long run. What happens when demand grows persistently,
 does capacity track it, lag it, or fall behind, and at what price?
 
 ## Model
@@ -35,14 +35,14 @@ price regime, required investment under growth, finance bound.
 - `demand_explicit`, `demand_pos`, `ratio_step`, `ratio_explicit`: ratio
   path in closed form,
   `K t / D t = ι / (δ + g) + ((1 - δ) / (1 + g))^t * (K 0 / D 0 - ι / (δ + g))`.
-- `capacity_tracks`: ratio converges to `ι / (δ + g)` — replacement and
+- `capacity_tracks`: ratio converges to `ι / (δ + g)`, replacement and
   growth enter symmetrically. `utilisation_limit`: utilisation converges
   to `(δ + g) / ι`.
 - `eventual_slack_of_intensity_gt` / `eventual_shortage_of_intensity_lt`:
   intensity above `δ + g` eventually leaves slack; below, demand
   eventually goes unserved. Threshold is exactly replacement plus growth.
 - `slack_price_of_demand_lt_capacity` / `full_price_and_rent`: dated price
-  response from Stage 1155 `price_regimes` — slack prices at marginal
+  response from Stage 1155 `price_regimes`, slack prices at marginal
   cost; full dispatch prices at spending over capacity, at least marginal
   cost, aggregate rent is spending minus dispatch cost.
 - `growth_raises_replacement`: growing the stock at rate `g` requires
@@ -58,10 +58,10 @@ price regime, required investment under growth, finance bound.
   so Stage 1152 persistent-overload backlog divergence applies to the
   shifted schedule.
 
-- `witness1164_capacity_tracks` — concrete witness (`δ = g = 1/2`,
+- `witness1164_capacity_tracks`, concrete witness (`δ = g = 1/2`,
   `ι = 2`, demand `(3/2)^t`, capacity `2*(3/2)^t`) applying
   `capacity_tracks` by name.
-- `negative1164_dropping_hI` (NEGATIVE) — dropping named hypothesis
+- `negative1164_dropping_hI` (NEGATIVE), dropping named hypothesis
   `hI` (`∀ t, I t = ι * D t`): investment `0`, capacity `(1/2)^t`,
   ratio tends to `0`, not `2/(δ+g)`.
 

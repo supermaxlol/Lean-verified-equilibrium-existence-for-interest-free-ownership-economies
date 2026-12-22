@@ -57,13 +57,13 @@ in every `#print axioms`. `witnessCred` also exists in Wave III
 
 ## Stale text corrected
 
-Original NOTES.md/header debt — "no 1881–1952 files on disk at
+Original NOTES.md/header debt, "no 1881–1952 files on disk at
 drafting", "composition by plan-named objects", "integration must
-re-point imports" — is now false for these copies: fields 5/11/13/18 of
+re-point imports", is now false for these copies: fields 5/11/13/18 of
 every header and stage note record the actual imports and bridges.
 `NOTES.md` is retained as the historical drafting record; README and
 this audit state the current position. Registry field remains
-UNVERSIONED — registry debt, no tag invented.
+UNVERSIONED, registry debt, no tag invented.
 
 ## Honest limits
 

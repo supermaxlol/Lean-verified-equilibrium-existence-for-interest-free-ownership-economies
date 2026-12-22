@@ -1,4 +1,4 @@
-# Stage 1217: ComputeEventRevenueLedger — many contracts, one dated ledger
+# Stage 1217: ComputeEventRevenueLedger: many contracts, one dated ledger
 
 **Status: PARTIAL.** Accounting given supplied contract list, dated
 histories and dispute states. Integrated in v2.31, compiled in the library; CI compiles the integrated library. This stage opens Wave 8 (ESC events to financeable cash flows)
@@ -22,7 +22,7 @@ not a new primitive.
   contracts of per-contract triggered totals; payee fibres and payer
   fibres of the recognised book both exhaust the owed total
   (`RightsObligations.total_fiber`, `duty_eq_right`). Aggregate
-  recognised revenue equals aggregate recognised duty — the ledger
+  recognised revenue equals aggregate recognised duty, the ledger
   creates no net claim.
 - `ledger_telescope`: cumulative receipts over a horizon equal the
   change in the settled stock; at every date the owed increment splits
@@ -44,7 +44,7 @@ not a new primitive.
   (`RightsObligations.book_source`, `EventHistory.id_determines`);
   appended events are dated no earlier than existing ones
   (`wf_time_mono`); appending unpaid-identifier events leaves the
-  settled stock unchanged — append-only in its settled stock.
+  settled stock unchanged, append-only in its settled stock.
 - `recognition_monotone_ledger`: enlarging the recognised set weakly
   raises owed in aggregate (`EventEconomy.payable_mono`) and contract
   by contract; reversal before payment (erasing one identifier from

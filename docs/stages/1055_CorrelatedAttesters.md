@@ -16,7 +16,7 @@ Attesters on a finite probability space.
 Status: **PARTIAL** for the attester/quorum claim, retained as this note's
 conservative label; the formal header itself states no PROVED/PARTIAL label (a
 model of how errors are correlated not claimed; only the two extremes are
-treated), so the PARTIAL label has no counterpart in the header — mismatch
+treated), so the PARTIAL label has no counterpart in the header, mismatch
 flagged, and no label is upgraded. No attester or quorum model is proved in this
 module. Witness and NEGATIVE were already in-file
 (`common_error_quorum_composition_witness`,

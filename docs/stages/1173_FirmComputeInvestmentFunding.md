@@ -33,7 +33,7 @@ external-funds term and no debt instrument anywhere in the identity.
 - `distribution_crowds_out`: distributions up by `Δ` at fixed receipts,
   operating lines and saving lower retained cash and funded compute
   investment by exactly `Δ` each.
-- `derived_investment_terms`: the identity at Stage 1130/1147 values —
+- `derived_investment_terms`: the identity at Stage 1130/1147 values,
   goods investment is `Kp (t+1)`, holdings sum to it (`capital_clears`),
   incomes exhaust output (`incomes_exhaust`), and `q * I_t` plus resource
   cost is derived spending `M_t` (`spending_split`).

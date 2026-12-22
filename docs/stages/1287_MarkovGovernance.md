@@ -1,4 +1,4 @@
-# Stage 1287 — MarkovGovernance
+# Stage 1287: MarkovGovernance
 
 **Label: PARTIAL.** Stationary voting equilibrium over a finite menu on an
 infinite horizon, in the landed adoption form (Stages 1253/1265/1268), not
@@ -29,7 +29,7 @@ no ballot/aggregation primitive, no mixed-Nash machinery in the base).
   (Stage 1110 `exists_stationary` cited). Derived leg only.
 - `pure_equilibrium_of_prop_id`: status-quo agenda ⇒ pure `p = 0`.
   Pure existence in general OPEN, named; non-existence not claimed.
-- NEGATIVE `beta_one_no_value`: `β = 1`, unit payoff, `V = 1 + V` — no value.
+- NEGATIVE `beta_one_no_value`: `β = 1`, unit payoff, `V = 1 + V`, no value.
 - NEGATIVE `equilibrium_not_unique`: constant payoff, swapping agenda,
   `p = 0` and `p = 1` both equilibria.
 - NEGATIVE `invariant_law_not_equilibrium`: identity kernel, uniform law
@@ -38,7 +38,7 @@ no ballot/aggregation primitive, no mixed-Nash machinery in the base).
 ## Non-vacuity witness
 
 `markov_governance_witness`: Stage 1267's three-cycle abstracted to
-`Fin 3`, `β = 1/2`, quotas 1/2, weights 1/3, payoff bound `B = 2` — every
+`Fin 3`, `β = 1/2`, quotas 1/2, weights 1/3, payoff bound `B = 2`, every
 headline hypothesis discharged numerically. Cyclic pure equilibrium
 `p ≡ 1`, values computed (`V A 0 = 18/7`), adoption coalitions verified
 state by state; status-quo rule shown beaten at its own value `2·pay`.
@@ -72,7 +72,7 @@ Pure existence in general stays OPEN. Uniqueness is not claimed.
 
 ## Backfill NEGATIVE
 
-Check-first: the witness was already present —
+Check-first: the witness was already present,
 `markov_governance_witness` applies
 `mixed_stationary_equilibrium_exists` by name at the Fin 3
 cycle numbers. The landed NEGATIVEs drop hypotheses of the

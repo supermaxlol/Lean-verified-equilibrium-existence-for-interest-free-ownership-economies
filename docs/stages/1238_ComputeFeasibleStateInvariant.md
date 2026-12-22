@@ -14,7 +14,7 @@ solution is Stage 1244's.
   silent convention. Who supplies the truncation is a modelling
   power, named as such.
 - `shareSet I`: the share simplex as a set. `shareSet_eq_priceSimplex`
-  identifies it with Stage 242's `GEOverlap.priceSimplex` by `rfl` —
+  identifies it with Stage 242's `GEOverlap.priceSimplex` by `rfl`,
   one simplex object for the wave, stated once here.
 - `PriceBox tr = Set.Icc tr.pmin tr.pmax`: the truncated price
   domain for Stages 1239/1240.

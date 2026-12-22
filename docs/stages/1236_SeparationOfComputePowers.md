@@ -15,7 +15,7 @@ Stages 1227–1235 endogenised rule-setting across dates. Each stage
 priced one gate; this stage separates the gatekeepers. Role
 distinctness previously existed only constructively, and
 `PrimaryEscrow.Terms` allows full coincidence of issuer, custodian,
-verifier and resolver. `Powers` makes the assignment an object —
+verifier and resolver. `Powers` makes the assignment an object,
 evidence as an attester set, payment, audit and appeal as single
 holders, amendment as a coalition: and `Separated` is the
 conjunction that the payment, audit and appeal holders sit outside

@@ -1,4 +1,4 @@
-# Overlap audit — Wave V rebuild 1913–1920
+# Overlap audit: Wave V rebuild 1913–1920
 
 Governing plan read full verbatim: `FULL_PLAN_1881_1960_RECOVERED.md`
 (Wave V table, Theorem B, tests table incl. correlation/collusion,

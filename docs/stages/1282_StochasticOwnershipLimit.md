@@ -1,4 +1,4 @@
-# Stage 1282 — StochasticOwnershipLimit: luck concentrates at equal patience
+# Stage 1282: StochasticOwnershipLimit: luck concentrates at equal patience
 
 **Label: PARTIAL** (join stage). Milestone 6.
 
@@ -18,23 +18,23 @@ deterministic shares. This stage adds state-dependent realised returns
 differing by type. The stochastic share map is return-weighted
 renormalisation `x i ↦ x i * R i / ∑ j, x j * R j`.
 
-- `share_map_stochastic_simplex` — positive returns preserve the simplex.
-- `equal_returns_frozen` — equal realised returns give the identity:
+- `share_map_stochastic_simplex`, positive returns preserve the simplex.
+- `equal_returns_frozen`, equal realised returns give the identity:
   stochasticity alone does not concentrate; return dispersion does.
-- `luck_concentrates` (**headline NEGATIVE**) — two types, two states,
+- `luck_concentrates` (**headline NEGATIVE**), two types, two states,
   identical ex-ante shares `(1/2, 1/2)`, returns `(2,1)` / `(1,2)`. In each of the two states, after one step, top share `2/3`, Herfindahl (`CaptureConcentration.herf`,
   single lineage) `1/2 → 5/9`. Deterministic counterpart frozen.
-- `expected_share_frozen` — expected share vector is exactly the initial
+- `expected_share_frozen`, expected share vector is exactly the initial
   split, expected concentration `5/9 > 1/2`. Expectation frozen, pathwise
   concentrated (Stage 1192 quantifier discipline).
-- `concentration_probability_positive` — probability concentration exceeds
+- `concentration_probability_positive`, probability concentration exceeds
   initial by `1/36` is exactly `1`, not a tail event.
-- `floor_blocks_luck` (**boundary NEGATIVE**) — any floor `> 1/3` is
+- `floor_blocks_luck` (**boundary NEGATIVE**), any floor `> 1/3` is
   violated by the luck step in every state; a binding floor must change
   the map. Floor existence is Stage 1285, not claimed.
-- `deterministic_regression` — equal returns identity, Stage 436 pro-rata
+- `deterministic_regression`, equal returns identity, Stage 436 pro-rata
   freeze, Stage 1258 witness path constant.
-- `luck_witness` — **non-vacuity**: equal patience `(2/3, 2/3)` and
+- `luck_witness`, **non-vacuity**: equal patience `(2/3, 2/3)` and
   validity at Stage 1258 witness parameters, Stage 1279 stochastic
   context witness (returns arise in a clearing economy), simplex,
   positivity, and all exhibit numbers checked.

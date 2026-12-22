@@ -1,4 +1,4 @@
-# Stage 1255 — EndogenousDateConsistency
+# Stage 1255: EndogenousDateConsistency
 
 **Label: PARTIAL.** 22 declarations, `#print axioms` on each.
 Integrated in v2.31, compiled in the library; CI compiles the integrated library. Manifest,
@@ -30,13 +30,13 @@ meet `θ * expenditure = γ * Y` through the distribution margin.
 - `computeQty`, `goodsReturn`, `computeReturnOf`, `outputAt`,
   `expenditureAt`, `savingsAt`: derived quantities at the slack
   price in the stated order of determination.
-- `ctxOf par s sel : ClearingContext J κ`: every field defined —
+- `ctxOf par s sel : ClearingContext J κ`: every field defined,
   Stage 1250 capacity split, identical-technology costs and
   requirements, exact input use, selection labour/distribution,
   Stage 1249 expenditure/saving, allocation as goods investment,
   funds as saving plus retained.
 - `DerivedRegime par b s sel`: per-date conditions, each tracing
-  to a clause-map row false for arbitrary feasible states —
+  to a clause-map row false for arbitrary feasible states,
   positive masses summing to one, interior taste, positive unit
   cost, labour consistency (`hLeq` + `hfix`), spending equation,
   required allocation portfolio-optimal within fundable bounds,
@@ -45,33 +45,33 @@ meet `θ * expenditure = γ * Y` through the distribution margin.
 
 ## Theorems
 
-1. `ctxOf_consistency` — literal `DateConsistency` at
+1. `ctxOf_consistency`, literal `DateConsistency` at
    `truncationOf` on the domain under the regime, clause by
    clause: labour (1248 form), expenditure/saving (1249),
    capacity/supply (1250), funding/goods (1251), retained and
    coherence through 1252/1254, boundary equalities from
    `demand_derived`, attainable at unit cost.
-2. `derived_clearing` — zero in the Stage 1242 excess-demand
+2. `derived_clearing`, zero in the Stage 1242 excess-demand
    correspondence at unit cost, tuple supplied by the attainable
    clause.
-3. `derived_clearing_identification` — Stage 1174 `JointClearing`
+3. `derived_clearing_identification`. Stage 1174 `JointClearing`
    + Stage 1155 `ClearsAt` + Stage 1173 `Funding` in the Stage
    1242 conclusion form, with price/cost/dispatch hypotheses
    discharged in the slack regime (dispatch via Stage 1250 fill;
    the fill need not equal the selection's at a tie).
-4. `derived_selection_exists` — per-date selection constructed in
+4. `derived_selection_exists`, per-date selection constructed in
    order: labour at stored-hours aggregate, distribution from the
    Stage 1249 absorber interval, required allocation, Stage 1250
    supply fill; bundles regime + consistency + clearing.
-5. `domain_conditions_necessary` (NEGATIVE) — adequacy (1250),
+5. `domain_conditions_necessary` (NEGATIVE), adequacy (1250),
    `θ ≥ γ` (1251), distribution bound (1249), non-idle labour
    (1248), degenerate box (1247): each condition necessary in
    exhibited form.
-6. `consistency_regressions` — Stage 1244 per-date lemma with
+6. `consistency_regressions`. Stage 1244 per-date lemma with
    consistency as conclusion (fixed-rule successor; menu
    succession is 1253/1256 content), Stage 1175 stationary
    uniqueness, absorbing-distribution uniqueness.
-7. `consistency_witness` — non-vacuity: explicit instance (one
+7. `consistency_witness`, non-vacuity: explicit instance (one
    type/input/operator, `A = 8`, `α = γ = θ = 1/4`, `L = 1/4`,
    `C = 1`, `Y = 4`, `D = 1`, `alloc = 0`, `Rg = Rc = 3/2`,
    retained `1`) satisfying parameter validity, domain

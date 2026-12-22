@@ -7,7 +7,7 @@
 
 - `Regime` (R0 debt banned / R1 debt allowed) and `RegimeEconomy`:
   regime tag, Stage 1309 `ModelQuantities`, and the separator
-  quantities the Stage 1309 observable list omits — audit rate,
+  quantities the Stage 1309 observable list omits, audit rate,
   audit/verification expenditure, interest payments, contractual
   default events, collateral composition of loans, revaluation
   response. Fields each on their own line with their own type.
@@ -15,14 +15,14 @@
   has no contractual default events; R1's collateral constraint
   binds exactly (`debt = chi * landValue`).
 - `binding_share_one`: binding collateral forces the
-  land-collateral-share observable to `1` — visible in one
+  land-collateral-share observable to `1`, visible in one
   coordinate, still not regime-identifying.
 - `regime_not_identified_from_observables` (NEGATIVE, headline):
   explicit valid pair, R0 with audit rate `1/10` and R1 with
   binding collateral, identical observable vector
   `(1, 1/2, 3/4, 5/8, 1/4)`, each in the other's Stage 1245
   identified set, neither parameter-identified from the list.
-- `separators_differ`: separating data computed for both —
+- `separators_differ`: separating data computed for both,
   audit expenditure `1/10` vs `0`, interest payments `0` vs the
   Stage 1291 witness premium `1/2`, contractual default events
   `0` vs `1`, collateral composition `0` vs `1`, revaluation

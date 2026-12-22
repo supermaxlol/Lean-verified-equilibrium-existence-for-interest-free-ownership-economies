@@ -8,7 +8,7 @@ viability/wealth/influence/government, incl. 1871
 countervailing capacity). Prior power capstone 1992
 unavailable (rebuild1985-1992 oleans: 1985 only; 1986
 decidability failure cascades; 1961-1968 oleans 1961-1962,
-1969-1976 oleans 1969-1972) — interface + rewire in 2000,
+1969-1976 oleans 1969-1972), interface + rewire in 2000,
 no import of uncompiled modules.
 
 - 1993 bridges 1817 RecognizedClaim/witness_1817, 1984

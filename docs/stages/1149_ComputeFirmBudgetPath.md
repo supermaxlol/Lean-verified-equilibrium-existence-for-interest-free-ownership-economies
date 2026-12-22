@@ -6,7 +6,7 @@ The dated money account for the compute firm. Each date cash moves by receipts, 
 
 **Results.**
 
-* budget_identity, horizon_accounting: the dated identity, telescoping over any horizon — closing cash plus cumulative outflows equals opening cash plus cumulative inflows.
+* budget_identity, horizon_accounting: the dated identity, telescoping over any horizon, closing cash plus cumulative outflows equals opening cash plus cumulative inflows.
 * reserve_step, reserve_accounting, reserve_integrity: the reserve reconciles, and under validity plus earmarking no faster than net cash arrives, 0 <= reserve t <= cash t at every date.
 * solvent_iff_cumulative, cashSafe_range', cashSafe_bridge, financeable_budget: solvency is opening cash covering the maximum cumulative deficit; Stage 1140's opaque net-cash list is now constructed from named budget lines, so its financeability criterion (subscriptions covering construction, outside option and buffer) applies to the itemised firm.
 * distributions_bounded: solvency through the next date bounds the distribution; the total splits to owners by supplied shares (Stage 1126).

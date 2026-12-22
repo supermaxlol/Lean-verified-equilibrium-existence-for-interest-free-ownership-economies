@@ -1,4 +1,4 @@
-# Stage 1262 — ConcentrationBounds
+# Stage 1262: ConcentrationBounds
 
 **Label: PARTIAL.** Bounds on top share and Herfindahl index along the
 joined share path (Stages 1257/1259) from a share floor, patience gaps
@@ -11,7 +11,7 @@ Stage 422 `hhi` and Stage 881 `herf` bridged, not redefined.
 - `floor_bounds_top`: floor `f` for all holders ⇒ every share and
   `herf` at most `1 - (card I - 1) * f`; `herf ≥ 1 / card I`
   (Stage 1083 cited). Floor is a named hypothesis (grant Stages
-  1259/1260, levy Stage 1261 — not yet drafted at writing, so no
+  1259/1260, levy Stage 1261, not yet drafted at writing, so no
   import; deviation from design's exact-import list recorded).
 - `patience_gap_rate`: ratio bound from Stage 1259
   `ratio_step_joined`, plus explicit lower bound on a positive
@@ -26,7 +26,7 @@ Stage 422 `hhi` and Stage 881 `herf` bridged, not redefined.
   cap/quota inequality ⇒ no decisive singleton at capped weights
   any date; no decisive singleton at raw shares ⇒ `herf ≤ q`
   (Stage 1229).
-- `cap_breaks_joined`: converse — full pro rata unique maximum,
+- `cap_breaks_joined`: converse, full pro rata unique maximum,
   eventually decisive and `herf > q` for any `q < 1`.
 - `no_exact_herf_recursion` (NEGATIVE): Stage 881 `macro_not_exact`
   in `herf` vocabulary; bounds only, no exact index recursion.

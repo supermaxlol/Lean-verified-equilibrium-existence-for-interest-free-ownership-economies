@@ -1,4 +1,4 @@
-# Release notes — 8 December 2026 (v2.20)
+# Release notes: 8 December 2026 (v2.20)
 
 Extends v2.19 (701 modules, 4,885 audited declarations) with Stages 858–870 (13 modules, 91 audited
 declarations). No earlier module is changed.
@@ -13,7 +13,7 @@ declarations). No earlier module is changed.
 
 ## What is new
 
-### Part A — Mathematical & Game-Theoretic Extensions with Ownership-GE Bridges (Stages 858–866)
+### Part A: Mathematical & Game-Theoretic Extensions with Ownership-GE Bridges (Stages 858–866)
 
 | Capability added | Main proved theorems | Stage |
 |---|---|---|
@@ -27,7 +27,7 @@ declarations). No earlier module is changed.
 | `α`-fair social welfare & indivisible share-lot EF1 / MMS fair division | `isMaxOn_alphaFairnessObj_iff_pos_and_forall_sum_le`, `equal_ownership_unique_alpha_fair_opt`, `indivisible_share_ef1_mms_separation` | 865 |
 | Interest-free CFMM / CPMM secondary-share liquidity & Aumann attester consensus | `buyRateAt_succ_eq_sellRateAt`, `buyRate_cpmmPriceGrid`, `aumann_agreement`, `interest_free_cfmm_liquidity_duality`, `attester_common_knowledge_consensus_and_limit` | 866 |
 
-### Part B — Four Remaining Pure-Math `ROADMAP.md` Open Items Closed (Stages 867–870)
+### Part B: Four Remaining Pure-Math `ROADMAP.md` Open Items Closed (Stages 867–870)
 
 | Open item from `docs/ROADMAP.md` | Resolution in v2.20 | Stage |
 |---|---|---|

@@ -103,7 +103,7 @@ evidence.
 
 ## Design corrections
 
-- A marginal *kernel* is not determined by a joint kernel alone —
+- A marginal *kernel* is not determined by a joint kernel alone,
   it needs conditional weights for the other coordinate. The
   design's `marginalL (P : S × T → S × T → ℝ) : S → S → ℝ` is
   therefore `marginalL (ν : T → ℝ) (P : …)` with a supplied

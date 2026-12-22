@@ -1,4 +1,4 @@
-# Stage 1270 — GovernedEconomyFinite
+# Stage 1270: GovernedEconomyFinite
 
 **Label: PARTIAL.** 16 declarations (6 definitions/structures,
 10 theorems), each with `#print axioms`. Integrated in v2.31, compiled in the library;
@@ -36,7 +36,7 @@ is not derived here and remains open.
 - `governed_identification`: per-date `JointClearing` / `ClearsAt`
   / `Funding` (1256), spending equation, unit-cost price, Stage
   1254 viability floor, subgame perfection.
-- `govSuccessor_witness`: adoption computation at full ownership —
+- `govSuccessor_witness`: adoption computation at full ownership,
   challenger adopted against status quo, kept thereafter, access
   unchanged (distribution channel reads constitution version).
 - `governed_clearing_can_fail` (legacy name, not a clearing-failure

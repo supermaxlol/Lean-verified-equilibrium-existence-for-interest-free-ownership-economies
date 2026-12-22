@@ -1,4 +1,4 @@
-# Overlap audit — Wave IV rebuild 1905–1912
+# Overlap audit: Wave IV rebuild 1905–1912
 
 Governing plan read full verbatim: `FULL_PLAN_1881_1960_RECOVERED.md`
 (830 lines; Wave IV table, five-outcome requirement, Theorem B, tests

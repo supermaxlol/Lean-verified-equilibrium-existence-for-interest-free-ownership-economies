@@ -1,4 +1,4 @@
-# Stage 1307 — Governance exit
+# Stage 1307: Governance exit
 
 Label: **PARTIAL**, principal NEGATIVE.
 16 declarations, each with qualified `#print axioms`.
@@ -16,20 +16,20 @@ incumbent. Stability is not quality.
 
 ## Results
 
-- `BothChannelsClosed` — challenger does not beat incumbent at
+- `BothChannelsClosed`, challenger does not beat incumbent at
   the supermajority rule, and every holder stays against exit to
   the challenger arrangement (Stage 1303 `Stays`).
-- `both_channels_closed` — shares sum to one, floor `f`, quota
+- `both_channels_closed`, shares sum to one, floor `f`, quota
   in `[1 - f, 1)` (Stage 1289 `floor_quota_lock`), a named
   blocker who does not strictly prefer the challenger, gains at
   most exit costs ⇒ both channels closed, non-paralysing, no
   coalition missing one holder decisive. Blocker is essential:
   a unanimous challenger amends at any quota below one.
-- `safeguarded_choice_stays` — Stage 1269
+- `safeguarded_choice_stays`. Stage 1269
   `safeguards_stable_choice` plus universal staying from every
   safeguarded constitution (stated for all menu members, since
   the stable choice is existential).
-- NEGATIVE `safeguard_protects_incumbent` — Fin 3 equal shares,
+- NEGATIVE `safeguard_protects_incumbent`. Fin 3 equal shares,
   quota `3/4`, incumbent `![10, 12, 10]`, challenger
   `![11, 11, 11]`, exit cost `2`: strict majority prefers the
   challenger, aggregate higher (`33 > 32`), majority coalition
@@ -39,23 +39,23 @@ incumbent. Stability is not quality.
   decisive. Load-bearing exhibits: quota `1/2` ⇒ same coalition
   beats incumbent; exit cost `1/2` ⇒ same majority leaves.
   Stage 1267 `supermajority_stable_choice` applies on the same
-  menu — the cycle-stopping quota is the incumbent-protecting
+  menu, the cycle-stopping quota is the incumbent-protecting
   quota.
-- `exit_threat_disciplines` — decisive coalition, each gain
+- `exit_threat_disciplines`, decisive coalition, each gain
   above exit cost ⇒ challenger beats incumbent and each member
   leaves. Exact complement condition, not a general claim.
 - `illiquidityExitCost`, `illiquidity_exit_cost_pos`,
-  `illiquidity_locks_in` — endogenous cost from Stage 1033
+  `illiquidity_locks_in`, endogenous cost from Stage 1033
   fire-sale shortfall (`run_incentive`, via Stage 1233
   `exit_rights_form`): gap `(1 - ℓ) - fireStay ρ ℓ e φ`,
   positive in the shortfall regime, computed `7/40` at
   `ρ = 1/10, ℓ = 1/20, e = 1/5, φ = 1/2`, locking in a gain of
   `1/10` with no supplied switching cost.
-- `cycle_bias_with_exit_cost` — Stage 1267
+- `cycle_bias_with_exit_cost`. Stage 1267
   `stability_is_status_quo_bias` transported and quantified:
   holders `0, 2` gain `1` each from A over B, locked in at B at
   exit cost `2`.
-- `governance_exit_witness` — all hypotheses of
+- `governance_exit_witness`, all hypotheses of
   `both_channels_closed` discharged at exhibit numbers, gains
   `1, -1, 1` computed.
 
@@ -66,7 +66,7 @@ The design witness (incumbent 10, challenger 11, cost 2, quota
 the challenger: unanimity is decisive at any quota below one,
 so amendment would pass. The exhibit keeps 10/11/2/3/4 for the
 majority holders `0, 2` and gives holder `1` incumbent payoff
-`12` against challenger `11` — the blocker the general theorem
+`12` against challenger `11`, the blocker the general theorem
 names. Majority and aggregate both still rank the incumbent
 below the challenger.
 
@@ -105,14 +105,14 @@ leg) the exit cost are supplied primitives.
 | `illiquidityExitCost` gap `(1 - ℓ) - fireStay ρ ℓ e φ`, its positivity in the shortfall regime, value `7/40` at the exhibit parameters, lock-in of a gain of `1/10` | Derived | Defined and proved/computed here; this leg's exit cost is endogenous, with no supplied switching cost |
 | Exhibit numbers: `Fin 3` equal shares, quota `3/4`, incumbent `![10, 12, 10]`, challenger `![11, 11, 11]`, exit cost `2` (load-bearing variants quota `1/2`, exit cost `1/2`) | Supplied (exhibit) | Chosen numbers, blocker included as stated above; majority/aggregate preference, amendment failure and exit failure at those numbers are derived in `safeguard_protects_incumbent` and `governance_exit_witness` |
 | Cycle-stopping quota and status-quo bias facts transported in `cycle_bias_with_exit_cost` | Derived (cited) | Stage 1267 `supermajority_stable_choice` / `stability_is_status_quo_bias`; transported and quantified with exit cost here, not re-derived |
-| Join to Stage 1268 `EndogenousAccess` (`accessSuccessor` / `accessPath`) | Remainder — not done | Stage 1268 is not imported or cited in this stage; see the explicit statement below |
+| Join to Stage 1268 `EndogenousAccess` (`accessSuccessor` / `accessPath`) | Remainder, not done | Stage 1268 is not imported or cited in this stage; see the explicit statement below |
 | Right quota or exit cost, general welfare sign of safeguards, discipline outside the stated coalition condition, population dynamics / entry-exit of types | Remainder | Not derived here; population dynamics remain open as Stage 1260 states, and capstone 1308 composes the channels without merging them |
 
 Explicit statement on Stage 1268: the join between this stage's
 governance-exit channel and Stage 1268's `EndogenousAccess`
 preference-based access recursion (`accessSuccessor` / `accessPath`)
 has **not** been done. The two channels are kept separate in this
-stage — no import, citation or identification lemma connects them —
+stage, no import, citation or identification lemma connects them,
 and joining or identifying them is a named remainder, not a result
 of this stage. Nothing here asserts that the amendment/exit lock
 above is the same object as the access recursion, or that either

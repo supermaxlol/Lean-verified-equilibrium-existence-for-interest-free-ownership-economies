@@ -21,7 +21,7 @@ market rate is named open, not claimed.
   `debt_funding_nonneg`): goods plus compute investment equals saving
   plus retained-after-interest plus net borrowing, from Stage 1173
   `Funding`. `banned_unfolding`: the banned arm is definitionally the
-  landed identity at Stage 1251 `fundsOf` — the form Stage 1293 turns
+  landed identity at Stage 1251 `fundsOf`, the form Stage 1293 turns
   into the restriction theorem.
 - Strengthened solvency (cash non-negative and debt within cap)
   preserved through the Stage 1252 stock update
@@ -46,7 +46,7 @@ market rate is named open, not claimed.
 ## NEGATIVE results
 
 - `debt_without_cap_unbounded`: quoted rate below the goods return
-  with no cap admits no finite optimal borrowing — existence fails,
+  with no cap admits no finite optimal borrowing, existence fails,
   not just welfare.
 - `rate_above_return_no_debt`: gain-optimal R1 borrowing at a rate
   above the goods return is zero at every date; allowing debt changes
@@ -104,7 +104,7 @@ Deriving those objects at one tuple, or proving the sharp form where a margin fo
 ## Backfill audit (witness / NEGATIVE pair)
 
 Check-first: the witness side was already present in strict
-form — `debt_regime_witness` applies
+form, `debt_regime_witness` applies
 `debt_equilibrium_from_supplied_parts` by name at the
 witness path. The existing NEGATIVEs
 (`debt_without_cap_unbounded`, `rate_above_return_no_debt`)

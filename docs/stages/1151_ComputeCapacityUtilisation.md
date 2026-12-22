@@ -7,7 +7,7 @@ Stage 1148's register records installed, serviceable and dispatched hardware per
 **Results.**
 
 * available_bounds, feasible_iff_le_available: output within serviceable stock and feasible in Stage 1136's sense exactly when within available capacity.
-* idle_decomposition, idle_decomposition_aggregate: total idle — Stage 1148's idle when output is the dispatched stock — equals bottleneck idle plus demand idle, both non-negative, per operator and in aggregate.
+* idle_decomposition, idle_decomposition_aggregate: total idle, Stage 1148's idle when output is the dispatched stock, equals bottleneck idle plus demand idle, both non-negative, per operator and in aggregate.
 * utilisation_bounds: utilisation in [0, 1], one exactly at full dispatch, one minus total idle over serviceable stock; aggregate utilisation against Kreg likewise.
 * demand_bound_idle: aggregate available capacity B, spending M < v B leaves demand idle B - M / v > 0 (Stage 1133 short_run_idle).
 * full_spending_no_demand_idle: v B <= M leaves demand idle zero; remaining idle is bottleneck idle alone (Stage 1133 short_run_full).

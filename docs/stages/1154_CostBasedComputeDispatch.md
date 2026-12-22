@@ -1,4 +1,4 @@
-# Stage 1154 — CostBasedComputeDispatch
+# Stage 1154: CostBasedComputeDispatch
 
 **Status: PARTIAL.** Merit-order dispatch across heterogeneous operators: cheapest
 first up to capacity, marginal cost sets the price, infra-marginal operators earn

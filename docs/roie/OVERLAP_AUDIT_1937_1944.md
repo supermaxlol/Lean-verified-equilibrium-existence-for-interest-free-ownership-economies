@@ -1,4 +1,4 @@
-# Overlap audit — Wave VIII rebuild 1937–1944
+# Overlap audit: Wave VIII rebuild 1937–1944
 
 Governing plan read full verbatim: `FULL_PLAN_1881_1960_RECOVERED.md`
 (Wave VIII table, assurance-boundary paragraph incl. the FlashProve
@@ -12,7 +12,7 @@ milestone F). Items confirmed: 1937 training-data lineage;
 proof semantics; 1944 AI execution certificate capstone. Assurance
 chain kept separate: five distinct levels/legs at 1942, chain
 incomplete on the canonical path, carried as its own false leg in
-the 1944 certificate — never equated with abstract protocol,
+the 1944 certificate, never equated with abstract protocol,
 circuit, compiler, executable or deployment.
 
 ## Exact reuse (imported, not redefined)
@@ -43,7 +43,7 @@ circuit, compiler, executable or deployment.
 - 1940 `RoutingRecord`: first selection record; reuses 1922 identity
   legs and 1923 nonce rather than a new model/request type.
 - 1941 `SamplingSemantics`/`sampledExecute`: seed leg added beside
-  1924 `ArithSemantics`, not folded into it — greedy relation (1925)
+  1924 `ArithSemantics`, not folded into it, greedy relation (1925)
   explicitly shown unable to certify sampled output.
 - 1942 `AssuranceLevel`/`AssuranceChain`: plan §5 chain as five
   separate legs; no prior assurance type exists in Waves I–VII.

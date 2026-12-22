@@ -1,4 +1,4 @@
-# Stage 1281 — ComputeCapitalInvariantLaw
+# Stage 1281: ComputeCapitalInvariantLaw
 
 **Label: PARTIAL** (finite grid; continuum capital invariant law on `ℝ`
 stays OPEN, as named in Stage 1195).
@@ -19,42 +19,42 @@ here is pathwise or an expectation over a realised history.
 
 ## Declarations (17, each with `#print axioms`)
 
-- `CapitalGrid` — grid points, projection rule, non-negative points.
+- `CapitalGrid`, grid points, projection rule, non-negative points.
   Structure fields each on their own line with own type.
-- `gridKernel` — induced kernel on (shock, grid point) pairs: shock
+- `gridKernel`, induced kernel on (shock, grid point) pairs: shock
   component moves by the Stage 1188 kernel, capital successor is the
   projected Stage 1190 policy step.
-- `roundingError` — signed `point (project (step)) - step`.
-- `gridMean` — stationary-law mean of grid capital.
-- `gridKernel_stochastic` — induced kernel is stochastic (Stage 1040
+- `roundingError`, signed `point (project (step)) - step`.
+- `gridMean`, stationary-law mean of grid capital.
+- `gridKernel_stochastic`, induced kernel is stochastic (Stage 1040
   sense); rows sum to one after projection.
-- `grid_stationary_exists` (main) — invariant law on the finite grid
+- `grid_stationary_exists` (main), invariant law on the finite grid
   exists via Stage 1110 `MarkovStationary.exists_stationary` (the
   route Stage 1195 used; no second fixed-point argument), with
   stationary-law mean capital bounded by any bound on grid points.
-- `grid_law_moments` — under an invariant law, mean projected
+- `grid_law_moments`, under an invariant law, mean projected
   successor capital equals mean capital, and mean policy investment
   equals mean depreciation requirement minus mean rounding error.
   Mean reproduction holds only up to the rounding term.
-- `refinement_boundary` (NEGATIVE) — stationary grid laws alone give
+- `refinement_boundary` (NEGATIVE), stationary grid laws alone give
   no refinement limit: singleton grids with escaping points carry
   stationary laws whose mean capital `n` has no finite limit.
   Tightness/Feller control is named as the missing ingredient, not
   supplied or claimed.
-- `grid_stationary_not_unique_not_convergent` (NEGATIVE) — two
+- `grid_stationary_not_unique_not_convergent` (NEGATIVE), two
   absorbing grid points carry invariant laws with mean capital `0`
   and `1`; not an ergodic regime (Stage 1195 boundary transported to
   capital states).
-- `grid_mean_reproduction_not_solvency` (NEGATIVE) — mean investment
+- `grid_mean_reproduction_not_solvency` (NEGATIVE), mean investment
   equals mean requirement under the uniform law while the bad state
   falls short; Stage 1192/1195 solvency legs transport (expected
   solvency, insolvent mass `1 / 2`, law and pathwise solvency fail).
-- `witnessTech`, `witnessPolicy`, `witnessGrid`, `witnessLaw` —
+- `witnessTech`, `witnessPolicy`, `witnessGrid`, `witnessLaw`,
   explicit witness instance (below).
-- `witnessLaw_law`, `witnessLaw_stationary` — witness law is a law
+- `witnessLaw_law`, `witnessLaw_stationary`, witness law is a law
   and is invariant for the induced grid kernel.
-- `two_state_grid_witness` (non-vacuity witness) — see below.
-- `grid_law_not_capital_law` (NEGATIVE) — witness grid law is
+- `two_state_grid_witness` (non-vacuity witness), see below.
+- `grid_law_not_capital_law` (NEGATIVE), witness grid law is
   grid-invariant but its continuum pushforward is not invariant under
   the unprojected transition (test function `1_{0}`: mean `1 / 2`
   before, `0` after one unprojected step). Discretisation is a
@@ -94,7 +94,7 @@ re-proved). Named arguments supplied on section-implicit citations
 (`exists_stationary (P := …)`, `two_state_law (p := …) (q := …)`).
 
 Duplication check: Stage 1195 already has stationary aggregates over
-shock states — not repeated. New content is the capital-state grid,
+shock states, not repeated. New content is the capital-state grid,
 the kernel induced from policy and shocks, rounding-error accounting,
 and the grid boundaries. No second probability language: Stage 1040
 `Stochastic` and Stage 1047 `Stationary` throughout.
@@ -115,7 +115,7 @@ vanishing rounding error.
   "capital restricted to a finite grid, transition induced by policy
   + shocks" is otherwise followed.
 - Existence route named: Stage 1110 finite-kernel machinery (as
-  Stage 1195), not Brouwer via the 1277 interface — one route, as
+  Stage 1195), not Brouwer via the 1277 interface, one route, as
   designed.
 - `refinement_boundary` is proved as an escaping-means exhibit
   (stationarity alone does not imply a refinement limit) rather than

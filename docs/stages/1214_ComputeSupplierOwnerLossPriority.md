@@ -1,4 +1,4 @@
-# Stage 1214: ComputeSupplierOwnerLossPriority — who is not paid
+# Stage 1214: ComputeSupplierOwnerLossPriority: who is not paid
 
 **Status: PARTIAL.** Priority consequences given the rule: one enterprise,
 one date (statewise where stated), three legs. The priority order, dues
@@ -9,7 +9,7 @@ enforcement/appeals Wave 8, resolution of the failed enterprise Stage
 ## What is proved
 
 When receipts fall short of dues, a waterfall decides who is not paid in
-full: operating claimants (suppliers, workers, maintenance — Stage 1149's
+full: operating claimants (suppliers, workers, maintenance. Stage 1149's
 `inputCost + wages + maintenance`), the replacement reserve (Stage 1150's
 required replacement in money terms), or owners. This stage states the
 waterfall accounting and derives each ordering's consequences. Fixed/
@@ -24,10 +24,10 @@ debt instrument or interest payment is introduced as a financing leg.
   conserved.
 - `absolute_priority_form`: a junior leg paid anything implies every
   senior leg paid in full (`CreditorPriority.absolute_priority`); below
-  supplier dues, replacement and owners get nothing — owner residual is
+  supplier dues, replacement and owners get nothing, owner residual is
   first-loss under supplier seniority.
 - `supplier_seniority_continuity`: receipts covering supplier dues but
-  not dues plus the owner claim — supplier seniority pays operating
+  not dues plus the owner claim, supplier seniority pays operating
   claimants in full, owner-first leaves a positive operating shortfall
   (inputs starved on the 1149 budget lines). Price: owner concentration.
 - `replacement_priority_tradeoff`: replacement seniority funds required
@@ -40,7 +40,7 @@ debt instrument or interest payment is introduced as a financing leg.
   is the spectrum between 1201's polar structures.
 - `optimal_priority_boundary`: under stated concavity/homogeneity/budget
   conditions the optimal share/fixed mix is uniquely zero fixed claim
-  (`EquityDebt.debt_zero_unique`, `equity_debt_optimal`) — interest-free
+  (`EquityDebt.debt_zero_unique`, `equity_debt_optimal`), interest-free
   as optimum of the stated problem, failure modes named (participation,
   continuity).
 - `senior_fixed_claim_reintroduces_default` (NEGATIVE): senior fixed due

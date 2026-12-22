@@ -45,7 +45,7 @@ transports.
   identical (1296), so ranking turns on what binds: collateral,
   participation, assignment.
 - `ranking_needs_criterion`: boundary transports in their own
-  economies/criteria — Stage 285 `debt_zero_unique` and Stage
+  economies/criteria. Stage 285 `debt_zero_unique` and Stage
   270 `fixed_claim_strictly_worse` (common homothetic: debt
   costly), Stage 354 `hetero_crra_debt_traded` (heterogeneous
   CRRA: bond traded), Stage 327 `debt_optimal` (MLRP: debt

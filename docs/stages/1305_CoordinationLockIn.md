@@ -12,7 +12,7 @@ is supplied (network/thickness externality; no such object exists
 in the base, and no monotonicity is assumed).
 
 - `all_stay_equilibrium_iff`: all-stay is an equilibrium iff a lone
-  switcher does not gain, `vB 1 - exitCost ≤ vA` — exactly Stage
+  switcher does not gain, `vB 1 - exitCost ≤ vA`, exactly Stage
   1303 `Stays` at the lone-switcher value.
 - `all_leave_equilibrium_iff`: all-leave is an equilibrium iff
   `vA ≤ vB n - exitCost`.
@@ -31,7 +31,7 @@ in the base, and no monotonicity is assumed).
   1303 band is empty, yet `vB 1 ≤ vA < vB n` still gives both
   equilibria with all-leave strictly better. Coordination and cost
   are distinct mechanisms, kept separate for the 1308 capstone.
-- `stable_not_better`: Stage 1267 transport — majority beats
+- `stable_not_better`: Stage 1267 transport, majority beats
   `cycleB`, `cycleB` unbeaten at quota 3/4, Stage 1229 blocking
   minority vetoes without being decisive. Stability ≠ quality.
 

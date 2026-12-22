@@ -1,4 +1,4 @@
-# Stage 1312: Comparative statics — revaluation
+# Stage 1312: Comparative statics: revaluation
 
 **Label: PARTIAL** (dichotomy proved as stated; one operator, one
 date, share, own funds, amount sought and output held fixed).
@@ -12,18 +12,18 @@ date, share, own funds, amount sought and output held fixed).
   region, of investment. The prediction is about investment.
 - `investment_mono_revaluation`: investment weakly rises with
   land value (Stage 1295 `investment_r1_mono_land` cited).
-- `binding_response`: both land values binding — response
+- `binding_response`: both land values binding, response
   exactly `χ * (land' - land)`, strictly positive.
-- `crossing_response`: binding before, covered after — response
+- `crossing_response`: binding before, covered after, response
   exactly the shortfall `sought - (own + χ * land)`.
 - `nonbinding_zero_response`: bound already covers the amount
-  sought — response exactly zero. Flat leg proved, not
+  sought, response exactly zero. Flat leg proved, not
   approximated.
 - `observable_rate_response`: same dichotomy for the Stage 1309
   investment-rate observable, output fixed.
 - `revaluation_prediction`: sign + regions + observable bundled,
   the form Stages 1314/1315 consume.
-- `null_consistent_with_nonbinding`: satisfiability statement —
+- `null_consistent_with_nonbinding`: satisfiability statement,
   parameters with positive share and amount sought, investment
   at the full amount sought, land doubling, exact zero response
   because pledgeability does not bind. This is all "consistent
@@ -32,7 +32,7 @@ date, share, own funds, amount sought and output held fixed).
 
 ## NEGATIVE
 
-`null_not_confirmation`: exact zero response four ways —
+`null_not_confirmation`: exact zero response four ways,
 (1) R1 non-binding (land 2 to 4, bound 1 to 2 unused,
 investment 1/2 throughout); (2) R0, no debt market, land does
 not enter the formula; (3) R1 zero amount sought; (4) R1 with

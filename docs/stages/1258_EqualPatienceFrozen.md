@@ -1,4 +1,4 @@
-# Stage 1258 — EqualPatienceFrozen
+# Stage 1258: EqualPatienceFrozen
 
 **Label: PARTIAL** (assembly). 21 declarations, `#print axioms` on each. Milestone 2, who owns what.
 Module: `formal/EqualPatienceFrozen.lean` (integrated). Manifest, lakefile and
@@ -55,7 +55,7 @@ Two types, patience `(2/3, 2/3)`, masses `(1/2, 1/2)`, unequal
 split `(3/4, 1/4)`, constitution low rule `1`, cap `1`,
 issuance rate `1/4`. Proved: parameter validity field by
 field, equal patience, simplex, computed used rule `1`,
-successor and whole path equal to the split — frozen does not
+successor and whole path equal to the split, frozen does not
 mean uniform. Grant companion at constant rule `lam = 0`:
 date-one joint shares `(7/10, 3/10)`, deviation formula
 evaluated at date one, movement exhibited. Every hypothesis
