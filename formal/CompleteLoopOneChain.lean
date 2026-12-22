@@ -790,4 +790,193 @@ theorem limit_is_eq (hfix : ∀ n, Phi E (Kv n) = Kv n) : IsOneEq E L m M := by
 
 end Limit
 
+/-! ## Existence -/
+
+/-- **An infinite-horizon equilibrium exists (PROVED).** -/
+theorem one_chain_exists {E : Econ I κ J} {m M ρlo k lbar : ℝ} (H : OHyp E m M ρlo k lbar) :
+    ∃ L : ℕ → ℝ, IsOneEq E L m M ∧ (∀ t, 0 ≤ hI E L t ∧ 1 + hI E L t ≤ gmax E) ∧
+      ∀ t, ρlo / (1 + ρlo) ≤ BtL E L t ∧ BtL E L t ≤ E.shi := by
+  have hex := fun T => fixed_point_exists H T
+  choose Kv hbox hfix using hex
+  have hMpos : 0 < M := lt_of_lt_of_le H.r.base.m_pos (le_trans H.r.base.m_le H.r.base.le_M)
+  have hbd : ∀ T t, |kPath E.P (Kv T) t| ≤ M := fun T t => by
+    have := kP_mem H (hbox T) t
+    rw [abs_le]; constructor <;> linarith [H.r.base.m_pos, this.1, this.2]
+  obtain ⟨φ, L, hφ, hL⟩ := StochasticCRRAInfinite.diagonal_subsequence hbd
+  have hT : Tendsto φ atTop atTop := hφ.tendsto_atTop
+  have hboxφ : ∀ n, Kv (φ n) ∈ box (φ n) m M := fun n => hbox (φ n)
+  have hfixφ : ∀ n, Phi E (Kv (φ n)) = Kv (φ n) := fun n => hfix (φ n)
+  exact ⟨L, limit_is_eq (Kv := fun n => Kv (φ n)) H hT hboxφ hL hfixφ,
+    fun t => hI_bounds (Kv := fun n => Kv (φ n)) H hT hboxφ hL t,
+    fun t => BtL_bounds (Kv := fun n => Kv (φ n)) H hT hboxφ hL t⟩
+
+/-! ## The households on an equilibrium path -/
+
+section House
+
+variable (E : Econ I κ J) (L : ℕ → ℝ)
+
+/-- The gross return on claims. -/
+noncomputable def RL1 (t : ℕ) : ℝ := retG (capI E) (L t)
+
+/-- Total wealth: capital income plus human wealth. -/
+noncomputable def OmL (t : ℕ) : ℝ := aL E L t * fL E L t * (1 + hI E L t)
+
+/-- Aggregate human wealth. -/
+noncomputable def HhL (t : ℕ) : ℝ := aL E L t * fL E L t * hI E L t
+
+/-- Aggregate net wages. -/
+noncomputable def WwL (t : ℕ) : ℝ := fL E L t - capI E (L t)
+
+/-- Household `j`'s claims entering date `t`. -/
+noncomputable def FjL (j : I) (t : ℕ) : ℝ := (thL E L j t * OmL E L t - E.ℓ j * HhL E L t) / RL1 E L t
+
+/-- Household `j`'s consumption. -/
+noncomputable def cjL (j : I) (t : ℕ) : ℝ := (1 - phiL E L j t) * (thL E L j t * OmL E L t)
+
+end House
+
+section HouseProps
+
+variable {E : Econ I κ J} {m M ρlo k lbar : ℝ} (H : OHyp E m M ρlo k lbar) {L : ℕ → ℝ}
+  (hEq : IsOneEq E L m M) (hh : ∀ t, 0 ≤ hI E L t ∧ 1 + hI E L t ≤ gmax E)
+  (hB : ∀ t, ρlo / (1 + ρlo) ≤ BtL E L t ∧ BtL E L t ≤ E.shi)
+include H hEq
+
+omit [Nonempty I] in
+theorem Lp (t : ℕ) : 0 < L t := lt_of_lt_of_le H.r.base.m_pos (hEq.2.1 t).1
+
+omit [Nonempty I] in
+theorem fL_pos (t : ℕ) : 0 < fL E L t := fR_pos H t (Lp H hEq t)
+
+omit [Nonempty I] in
+theorem aL_pos (t : ℕ) : 0 < aL E L t := aR_pos H t (Lp H hEq t)
+
+omit [Nonempty I] in
+theorem RL1_pos (t : ℕ) : 0 < RL1 E L t := retG_pos H.r.base (Lp H hEq t)
+
+omit [Nonempty I] in
+theorem capI_eq (t : ℕ) : capI E (L t) = aL E L t * fL E L t := by
+  unfold aL fL aR; field_simp [(fR_pos H t (Lp H hEq t)).ne']
+
+omit [Nonempty I] in
+theorem RL1_mul (t : ℕ) : RL1 E L t * L t = capI E (L t) := by
+  unfold RL1 retG; field_simp [(Lp H hEq t).ne']
+
+omit [Nonempty I] in
+theorem phiL_pos' (j : I) (t : ℕ) : 0 < phiL E L j t :=
+  (dated_crra_bellman (pathHyp_of H.r hEq.2.1 j) t one_pos).2.1
+
+omit [Nonempty I] in
+theorem phiL_lt (j : I) (t : ℕ) : phiL E L j t < 1 :=
+  (dated_crra_bellman (pathHyp_of H.r hEq.2.1 j) t one_pos).2.2.1
+
+include hh
+
+omit [Nonempty I] in
+omit hh in
+theorem cI_bounds (t : ℕ) : 0 ≤ cI E L t ∧ cI E L t ≤ 1 / amin E - 1 := by
+  have hK := Lp H hEq t
+  have ha := aR_pos H t hK
+  have ha1 := aR_lt_one H t hK
+  have hge := aR_ge H t hK
+  unfold cI aL
+  refine ⟨by rw [sub_nonneg, le_div_iff₀ ha]; linarith, ?_⟩
+  have := one_div_le_one_div_of_le (amin_pos H) hge
+  linarith
+
+omit [Nonempty I] in
+omit hh in
+theorem rate_eq (t : ℕ) :
+    L (t + 1) / fL E L t = BtL E L t / (1 + (1 - BtL E L t) * hI E L (t + 1)) := by
+  rw [hEq.2.2 t]; field_simp [(fL_pos H hEq t).ne']
+
+include hB in
+/-- At an equilibrium the cap on the saving rate never binds. -/
+theorem sS_eq (t : ℕ) : sS E L t = L (t + 1) / fL E L t := by
+  unfold sS
+  apply min_eq_left
+  rw [rate_eq H hEq t]
+  obtain ⟨hB0, hB1⟩ := hB t
+  have hh1 := (hh (t + 1)).1
+  have hshi1 : E.shi < 1 := lt_trans H.shi_lt (amin_lt_one H)
+  have hd : 1 ≤ 1 + (1 - BtL E L t) * hI E L (t + 1) := by nlinarith
+  have hBpos : 0 ≤ BtL E L t :=
+    le_trans (div_pos H.r.base.ρlo_pos (by linarith [H.r.base.ρlo_pos])).le hB0
+  calc BtL E L t / (1 + (1 - BtL E L t) * hI E L (t + 1)) ≤ BtL E L t / 1 :=
+        div_le_div_of_nonneg_left hBpos one_pos hd
+    _ ≤ E.shi := by rw [div_one]; exact hB1
+
+include hB in
+theorem qI_bounds (t : ℕ) : 0 ≤ qI E L t ∧ qI E L t ≤ E.shi / amin E := by
+  have hK := Lp H hEq t
+  have ha := aR_pos H t hK
+  have hge := aR_ge H t hK
+  have hs0 : 0 ≤ sS E L t := by
+    rw [sS_eq H hEq hh hB]; exact div_nonneg (Lp H hEq (t + 1)).le (fL_pos H hEq t).le
+  have hs1 : sS E L t ≤ E.shi := min_le_right _ _
+  unfold qI aL
+  refine ⟨div_nonneg hs0 ha.le, ?_⟩
+  calc sS E L t / aR E t (L t) ≤ E.shi / aR E t (L t) := div_le_div_of_nonneg_right hs1 ha.le
+    _ ≤ E.shi / amin E := div_le_div_of_nonneg_left (shi_pos H).le (amin_pos H) hge
+
+include hB in
+theorem hI_summable (t : ℕ) :
+    Summable fun k => cI E L (t + k) * ∏ u ∈ range k, qI E L (t + u) := by
+  have hq0 : 0 ≤ E.shi / amin E := div_nonneg (shi_pos H).le (amin_pos H).le
+  have hq1 : E.shi / amin E < 1 := by rw [div_lt_one (amin_pos H)]; exact H.shi_lt
+  refine Summable.of_nonneg_of_le (fun k => mul_nonneg (cI_bounds H hEq (t + k)).1
+    (Finset.prod_nonneg fun u _ => (qI_bounds H hEq hh hB (t + u)).1)) (fun k => ?_)
+    ((summable_geometric_of_lt_one hq0 hq1).mul_left (1 / amin E - 1))
+  have hc := cI_bounds H hEq (t + k)
+  have hp0 : 0 ≤ ∏ u ∈ range k, qI E L (t + u) :=
+    Finset.prod_nonneg fun u _ => (qI_bounds H hEq hh hB (t + u)).1
+  have hp : ∏ u ∈ range k, qI E L (t + u) ≤ (E.shi / amin E) ^ k := by
+    calc ∏ u ∈ range k, qI E L (t + u) ≤ ∏ _u ∈ range k, E.shi / amin E :=
+          Finset.prod_le_prod₀ (fun u _ => (qI_bounds H hEq hh hB (t + u)).1)
+            (fun u _ => (qI_bounds H hEq hh hB (t + u)).2)
+      _ = (E.shi / amin E) ^ k := by rw [Finset.prod_const, Finset.card_range]
+  exact mul_le_mul hc.2 hp hp0 (le_trans hc.1 hc.2)
+
+include hB in
+/-- **Human wealth is the value of future wages:** `h_t = c_t + q_t h_{t+1}`. -/
+theorem hI_rec (t : ℕ) : hI E L t = cI E L t + qI E L t * hI E L (t + 1) := by
+  unfold hI
+  rw [(hI_summable H hEq hh hB t).tsum_eq_zero_add]
+  simp only [add_zero, Finset.prod_range_zero, mul_one]
+  congr 1
+  rw [← tsum_mul_left]
+  refine tsum_congr fun k => ?_
+  rw [Finset.prod_range_succ']
+  have h1 : t + (k + 1) = t + 1 + k := by omega
+  have h2 : ∏ u ∈ range k, qI E L (t + (u + 1)) = ∏ u ∈ range k, qI E L (t + 1 + u) :=
+    Finset.prod_congr rfl fun u _ => by congr 1; omega
+  rw [h1, h2]
+  simp only [add_zero]
+  ring
+
+include hB in
+/-- The ratio of total wealth to capital income: `g_t = (1 + s_t h_{t+1})/a_t`. -/
+theorem g_rec (t : ℕ) :
+    aL E L t * (1 + hI E L t) = 1 + L (t + 1) / fL E L t * hI E L (t + 1) := by
+  rw [hI_rec H hEq hh hB t]
+  unfold cI qI
+  rw [sS_eq H hEq hh hB]
+  field_simp [(aL_pos H hEq t).ne']
+  ring
+
+include hB in
+theorem settle (t : ℕ) :
+    L (t + 1) * (1 + hI E L (t + 1))
+      = BtL E L t * (fL E L t + L (t + 1) * hI E L (t + 1)) := by
+  have hr := rate_eq H hEq t
+  have hf := fL_pos H hEq t
+  obtain ⟨hh0, -⟩ := hh (t + 1)
+  have hshi1 : E.shi < 1 := lt_trans H.shi_lt (amin_lt_one H)
+  have hd : 0 < 1 + (1 - BtL E L t) * hI E L (t + 1) := by nlinarith [(hB t).2]
+  rw [div_eq_div_iff hf.ne' hd.ne'] at hr
+  nlinarith [hr]
+
+end HouseProps
+
 end CompleteLoopOneChain
