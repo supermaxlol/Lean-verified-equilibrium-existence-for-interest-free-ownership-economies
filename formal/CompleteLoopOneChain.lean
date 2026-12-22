@@ -873,8 +873,7 @@ theorem phiL_lt (j : I) (t : ℕ) : phiL E L j t < 1 :=
 
 include hh
 
-omit [Nonempty I] in
-omit hh in
+omit [Nonempty I] hh in
 theorem cI_bounds (t : ℕ) : 0 ≤ cI E L t ∧ cI E L t ≤ 1 / amin E - 1 := by
   have hK := Lp H hEq t
   have ha := aR_pos H t hK
@@ -885,13 +884,13 @@ theorem cI_bounds (t : ℕ) : 0 ≤ cI E L t ∧ cI E L t ≤ 1 / amin E - 1 := 
   have := one_div_le_one_div_of_le (amin_pos H) hge
   linarith
 
-omit [Nonempty I] in
-omit hh in
+omit [Nonempty I] hh in
 theorem rate_eq (t : ℕ) :
     L (t + 1) / fL E L t = BtL E L t / (1 + (1 - BtL E L t) * hI E L (t + 1)) := by
   rw [hEq.2.2 t]; field_simp [(fL_pos H hEq t).ne']
 
 include hB in
+omit [Nonempty I] in
 /-- At an equilibrium the cap on the saving rate never binds. -/
 theorem sS_eq (t : ℕ) : sS E L t = L (t + 1) / fL E L t := by
   unfold sS
@@ -966,6 +965,7 @@ theorem g_rec (t : ℕ) :
   ring
 
 include hB in
+omit [Nonempty I] in
 theorem settle (t : ℕ) :
     L (t + 1) * (1 + hI E L (t + 1))
       = BtL E L t * (fL E L t + L (t + 1) * hI E L (t + 1)) := by
@@ -976,6 +976,150 @@ theorem settle (t : ℕ) :
   have hd : 0 < 1 + (1 - BtL E L t) * hI E L (t + 1) := by nlinarith [(hB t).2]
   rw [div_eq_div_iff hf.ne' hd.ne'] at hr
   nlinarith [hr]
+
+include hh in
+omit [Nonempty I] hEq in
+theorem th0L_pos' (j : I) : 0 < th0L E L j := th0L_pos H (hh 0).1 j
+
+omit [Nonempty I] hh in
+theorem prL_pos' (j : I) (t : ℕ) : 0 < prL E L j t :=
+  Finset.prod_pos fun u _ => phiL_pos' H hEq j u
+
+include hh in
+theorem MnL_pos' (t : ℕ) : 0 < MnL E L t :=
+  Finset.sum_pos (fun j _ => mul_pos (th0L_pos' H hEq hh j) (prL_pos' H hEq hh j t)) Finset.univ_nonempty
+
+include hh in
+theorem thL_pos (j : I) (t : ℕ) : 0 < thL E L j t :=
+  div_pos (mul_pos (th0L_pos' H hEq hh j) (prL_pos' H hEq hh j t)) (MnL_pos' H hEq hh t)
+
+include hh in
+theorem thL_sum (t : ℕ) : ∑ j, thL E L j t = 1 := by
+  unfold thL; rw [← Finset.sum_div]; exact div_self (MnL_pos' H hEq hh t).ne'
+
+include hh in
+theorem thL_succ (j : I) (t : ℕ) :
+    thL E L j (t + 1) * BtL E L t = thL E L j t * phiL E L j t := by
+  have hB : BtL E L t = MnL E L (t + 1) / MnL E L t := by
+    unfold BtL thL MnL prL
+    rw [Finset.sum_div]
+    exact Finset.sum_congr rfl fun j _ => by rw [Finset.prod_range_succ]; ring
+  rw [hB]
+  unfold thL prL
+  have h1 := (MnL_pos' H hEq hh t).ne'
+  have h2 := (MnL_pos' H hEq hh (t + 1)).ne'
+  rw [Finset.prod_range_succ]
+  field_simp
+
+include hh hB in
+theorem OmL_eq (t : ℕ) : OmL E L t = fL E L t + L (t + 1) * hI E L (t + 1) := by
+  have hg := g_rec H hEq hh hB t
+  have hf := (fL_pos H hEq t).ne'
+  unfold OmL
+  calc aL E L t * fL E L t * (1 + hI E L t) = (aL E L t * (1 + hI E L t)) * fL E L t := by ring
+    _ = _ := by rw [hg]; field_simp
+
+include hh hB in
+/-- **Total wealth grows at the return times the wealth-weighted saved fraction.** -/
+theorem OmL_succ (t : ℕ) : OmL E L (t + 1) = RL1 E L (t + 1) * BtL E L t * OmL E L t := by
+  have e : OmL E L (t + 1) = capI E (L (t + 1)) * (1 + hI E L (t + 1)) := by
+    unfold OmL; rw [capI_eq H hEq]
+  rw [e, ← RL1_mul H hEq (t + 1), OmL_eq H hEq hh hB t]
+  have := settle H hEq hh hB t
+  calc RL1 E L (t + 1) * L (t + 1) * (1 + hI E L (t + 1))
+      = RL1 E L (t + 1) * (L (t + 1) * (1 + hI E L (t + 1))) := by ring
+    _ = _ := by rw [this]; ring
+
+include hh hB in
+/-- **Each household's wealth grows at `φ_{j,t} R_{t+1}`.** -/
+theorem Omj_succ (j : I) (t : ℕ) :
+    thL E L j (t + 1) * OmL E L (t + 1)
+      = phiL E L j t * RL1 E L (t + 1) * (thL E L j t * OmL E L t) := by
+  rw [OmL_succ H hEq hh hB t]
+  calc thL E L j (t + 1) * (RL1 E L (t + 1) * BtL E L t * OmL E L t)
+      = RL1 E L (t + 1) * (thL E L j (t + 1) * BtL E L t) * OmL E L t := by ring
+    _ = _ := by rw [thL_succ H hEq hh j t]; ring
+
+include hh hB in
+/-- **Human wealth is the value of net wages.** -/
+theorem HhL_succ (t : ℕ) : HhL E L (t + 1) = RL1 E L (t + 1) * (HhL E L t - WwL E L t) := by
+  have e : HhL E L (t + 1) = capI E (L (t + 1)) * hI E L (t + 1) := by
+    unfold HhL; rw [capI_eq H hEq]
+  have e2 : HhL E L t - WwL E L t = OmL E L t - fL E L t := by
+    unfold HhL WwL OmL; rw [capI_eq H hEq]; ring
+  rw [e, e2, OmL_eq H hEq hh hB t, ← RL1_mul H hEq (t + 1)]
+  ring
+
+include hh in
+omit [Nonempty I] in
+theorem HhL_nonneg (t : ℕ) : 0 ≤ HhL E L t :=
+  mul_nonneg (mul_pos (aL_pos H hEq t) (fL_pos H hEq t)).le (hh t).1
+
+omit [Nonempty I] hh in
+theorem RFjL (j : I) (t : ℕ) :
+    RL1 E L t * FjL E L j t = thL E L j t * OmL E L t - E.ℓ j * HhL E L t := by
+  unfold FjL; field_simp [(RL1_pos H hEq t).ne']
+
+include hh hB in
+/-- **The budget:** `c_{j,t} + F_{j,t+1} = R_t F_{j,t} + ℓ_j W_t`. -/
+theorem budgetL (j : I) (t : ℕ) :
+    cjL E L j t + FjL E L j (t + 1) = RL1 E L t * FjL E L j t + E.ℓ j * WwL E L t := by
+  have hF : FjL E L j (t + 1)
+      = phiL E L j t * (thL E L j t * OmL E L t) - E.ℓ j * (HhL E L t - WwL E L t) := by
+    unfold FjL
+    rw [Omj_succ H hEq hh hB, HhL_succ H hEq hh hB]
+    field_simp [(RL1_pos H hEq (t + 1)).ne']
+  rw [hF, RFjL H hEq hh]
+  unfold cjL
+  ring
+
+include hh in
+/-- **Claims clear.** -/
+theorem claimsL (t : ℕ) : ∑ j, FjL E L j t = L t := by
+  unfold FjL
+  rw [← Finset.sum_div, Finset.sum_sub_distrib, ← Finset.sum_mul, ← Finset.sum_mul,
+    thL_sum H hEq hh, H.ℓ_sum, div_eq_iff (RL1_pos H hEq t).ne', mul_comm (L t), RL1_mul H hEq,
+    capI_eq H hEq]
+  unfold OmL HhL
+  ring
+
+include hh in
+omit [Nonempty I] in
+/-- **Claims start at `x0_j K0`.** -/
+theorem FjL_zero (j : I) : FjL E L j 0 = E.P.x0 j * E.P.K0 := by
+  have hsum : ∑ i, th0L E L i = 1 := by
+    have hh0 := (hh 0).1
+    unfold th0L
+    rw [← Finset.sum_div, Finset.sum_add_distrib, ← Finset.sum_mul, H.r.base.reg.x0_sum, H.ℓ_sum]
+    field_simp [show 1 + hI E L 0 ≠ 0 by linarith]
+  have hth : thL E L j 0 = th0L E L j := by simp [thL, prL, MnL, hsum]
+  have hR := RL1_mul H hEq 0
+  rw [capI_eq H hEq 0] at hR
+  have hh0 := (hh 0).1
+  unfold FjL
+  rw [hth, div_eq_iff (RL1_pos H hEq 0).ne']
+  unfold th0L OmL HhL
+  rw [← hEq.1]
+  have key : (E.P.x0 j + E.ℓ j * hI E L 0) / (1 + hI E L 0)
+      * (aL E L 0 * fL E L 0 * (1 + hI E L 0))
+      = (E.P.x0 j + E.ℓ j * hI E L 0) * (aL E L 0 * fL E L 0) := by
+    field_simp [show 1 + hI E L 0 ≠ 0 by linarith]
+  rw [key]
+  linear_combination (-E.P.x0 j) * hR
+
+include hh hB in
+/-- **Consumption and new capital use up the resources.** -/
+theorem goodsL (t : ℕ) : (∑ j, cjL E L j t) + L (t + 1) = fL E L t := by
+  have hsum : ∑ j, cjL E L j t = (1 - BtL E L t) * OmL E L t := by
+    unfold cjL BtL
+    rw [show (1 - ∑ j, thL E L j t * phiL E L j t) = ∑ j, thL E L j t - ∑ j, thL E L j t * phiL E L j t
+      by rw [thL_sum H hEq hh], ← Finset.sum_sub_distrib, Finset.sum_mul]
+    exact Finset.sum_congr rfl fun j _ => by ring
+  rw [hsum]
+  have hO := OmL_eq H hEq hh hB t
+  have hs := settle H hEq hh hB t
+  rw [hO]
+  nlinarith [hs]
 
 end HouseProps
 
