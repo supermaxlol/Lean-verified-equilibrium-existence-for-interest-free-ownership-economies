@@ -1,5 +1,7 @@
 # Stage 1992: InstitutionalPowerCapstone (Wave IV, PARTIAL)
 
+**Status: PARTIAL (conditional).** Integration proved in-model; material magnitude, normative legitimacy (including amendment legitimacy, OPEN since 1849) and empirical adequacy are OPEN. Counts 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL unchanged. Merged to main; not a tagged release.
+
 Plan confirmation (FULL_PLAN_1961_2040_RECOVERED.md, Wave IV
 1985-1992, read verbatim entire with ROIE_SPECIFICATION.md):
 1992 `InstitutionalPowerCapstone`, integrate legal, constitutional, organisational and coercive power. Wave objective: how power becomes

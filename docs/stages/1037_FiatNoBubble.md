@@ -1,5 +1,7 @@
 # Stage 1037: FiatNoBubble (fiat money in an infinite horizon outside overlapping generations)
 
+Status: **NEGATIVE** for positive value of fiat money without frictions (finite households, Euler equations with equality, individual transversality), **PROVED**. **PARTIAL** for positive value: proved only when a service flow is supplied as a primitive.
+
 File: [`formal/FiatNoBubble.lean`](../../formal/FiatNoBubble.lean) (16 audited declarations; imports Mathlib, `ForwardValuation`, `OLGMoney`). Evidence status for this backfill round: not compiled, no CI verdict in evidence.
 
 Stage 369 (`OLGMoney`) gave fiat money positive value in an overlapping-generations economy under

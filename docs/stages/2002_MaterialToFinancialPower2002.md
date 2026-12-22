@@ -1,5 +1,7 @@
 # Stage 2002: MaterialToFinancialPower (Wave VI, PARTIAL)
 
+**Status: PARTIAL (conditional).** Financing influence proved in-model over stipulated terms and channel; collateral valuation, credit assessment in the world and legitimacy of the terms are OPEN. Counts 0/2/10 unchanged. Merged to main; not a tagged release.
+
 Plan confirmation (FULL_PLAN_1961_2040_RECOVERED.md Wave VI 2001-2008 + Parts I-X, and ROIE_SPECIFICATION.md v1.1, both read verbatim entire first): 2001 conversion relation, 2002 material->financial, 2003 wealth->institutional composing 1869-1872 L8, 2004 information->access, 2005 verification->recognition, 2006 institutional->economic, 2007 cross-domain feedback P_{t+1}=Phi(P,X,R,U,eps) over a multidimensional profile, no total score, partial order only, 2008 capstone. Wave objective: how one form of power converts into another; conversion is not automatic, blocked-channel counterexamples are required. Part V: shared 1813-1992 objects only, no second identity/gate/contract/credential/authority system. Part VII: witness/NEGATIVE/composition/hollow per stage. Prior capstone 2000 not-yet-built (rebuild1993-2000 oleans: none), interface+rewire in 2008; compiled 1976/1984/1985/1986/1872 imported instead.
 This stage: productive-asset control becoming financing influence.
 

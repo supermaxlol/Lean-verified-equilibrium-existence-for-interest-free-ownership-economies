@@ -1,5 +1,7 @@
 # Stage 1982: StandardsAndMeasurementPower1982
 
+**Status: PARTIAL (conditional).** Standard-dependence proved in-model; who may adopt a standard, transition legitimacy and Goodhart effects on measured behaviour are OPEN (ROIE §10.2). Counts 0/2/10 unchanged. Merged to main; not a tagged release.
+
 Module: `StandardsAndMeasurementPower1982.lean` (rebuild1977-1984, Wave III informational/epistemic
 power). Label: **PARTIAL** (conditional; in-model legs proved, gaps in
 fields 5/8/12). Counts 0 closed-conditional / 2 NEGATIVE-bounded /

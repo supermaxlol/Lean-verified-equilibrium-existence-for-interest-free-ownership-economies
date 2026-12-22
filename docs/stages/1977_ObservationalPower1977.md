@@ -1,5 +1,7 @@
 # Stage 1977: ObservationalPower1977
 
+**Status: PARTIAL (conditional).** Observation coverage is proved in-model over supplied observation lists; who funds, mandates or can compel observation, sensor truth and measurement error are OPEN. Counts 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL unchanged. Merged to main; not a tagged release.
+
 Module: `ObservationalPower1977.lean` (rebuild1977-1984, Wave III informational/epistemic
 power). Label: **PARTIAL** (conditional; in-model legs proved, gaps in
 fields 5/8/12). Counts 0 closed-conditional / 2 NEGATIVE-bounded /

@@ -1,5 +1,7 @@
 # Stage 2017: PowerDistributionAcrossActors (Wave VIII, PARTIAL)
 
+**Status: PARTIAL (conditional).** Distribution arithmetic proved in-model over supplied determinant indices; how the indices are measured, derived from the economy, or aggregated across the 16 domains is OPEN. No total-power scalar is defined (plan Part III.5). Counts 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL unchanged. Merged to main; not a tagged release.
+
 Plan confirmation (FULL_PLAN_1961_2040_RECOVERED.md, Wave VIII
 2017-2024, read verbatim entire with ROIE_SPECIFICATION.md):
 2017 `PowerDistributionAcrossActors`, distribution across actors. Wave objective: determine how power

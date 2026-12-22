@@ -1,5 +1,7 @@
 # Stage 1976: MaterialPowerCapstone1976
 
+**Status: PARTIAL (conditional).** The integration is proved in-model on stipulated terms; empirical material power, legitimacy of the arrangement, cross-domain conversion (Wave VI), concentration (Wave VII) and countervailing design (Wave IX) are OPEN. Counts 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL unchanged. Merged to main; not a tagged release.
+
 Module: `MaterialPowerCapstone1976.lean` (rebuild1969-1976, Wave II material and
 economic power). Label: **PARTIAL** (conditional; in-model legs
 proved, gaps in fields 5/8/12). Counts 0 closed-conditional /

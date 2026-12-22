@@ -1,5 +1,7 @@
 # Stage 1999: AgencyAndPreferenceFormation (Wave V, PARTIAL)
 
+**Status: PARTIAL (conditional).** Ranking and feasible-set logic proved in-model over a supplied ranking; how preferences form, adapt or are manipulated is OPEN -- this stage separates the concepts, it does not explain formation. Counts 0/2/10 unchanged. Merged to main; not a tagged release.
+
 Plan confirmation (FULL_PLAN_1961_2040_RECOVERED.md, Wave V
 1993-2000, read verbatim entire with ROIE_SPECIFICATION.md):
 1999 `AgencyAndPreferenceFormation`, distinguish imposed options from preferences and voluntary decisions (power within vs power over). Wave objective: formalise how power

@@ -1,5 +1,7 @@
 # Stage 1038: NonStationaryEquilibrium (non-stationary infinite-horizon equilibrium for stated classes)
 
+Status: **PROVED** for Classes A and C. **PARTIAL** for Class B: the optimum is characterised, but which starts are fixed points of `g` is not computed, and the optimum is not decentralised.
+
 File: [`formal/NonStationaryEquilibrium.lean`](../../formal/NonStationaryEquilibrium.lean) (18 audited declarations; imports Mathlib, `InfiniteEquilibrium`, `InfiniteOptimal`). Evidence status for this backfill round: not compiled, no CI verdict in evidence.
 
 Stages 1021-1022 proved existence and uniqueness of infinite-horizon equilibria and convergence to

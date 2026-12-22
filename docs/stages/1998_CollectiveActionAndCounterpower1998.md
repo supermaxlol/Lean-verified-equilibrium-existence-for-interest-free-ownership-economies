@@ -1,5 +1,7 @@
 # Stage 1998: CollectiveActionAndCounterpower (Wave V, PARTIAL)
 
+**Status: PARTIAL (conditional).** Threshold arithmetic and the Stage 1871 composition proved in-model over supplied membership and threshold; real organising costs, free-riding and bargaining outcomes are OPEN. Counts 0/2/10 unchanged. Merged to main; not a tagged release.
+
 Plan confirmation (FULL_PLAN_1961_2040_RECOVERED.md, Wave V
 1993-2000, read verbatim entire with ROIE_SPECIFICATION.md):
 1998 `CollectiveActionAndCounterpower`, collective organisation, bargaining and resistance (power with). Wave objective: formalise how power
