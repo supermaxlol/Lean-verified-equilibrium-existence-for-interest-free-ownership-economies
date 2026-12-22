@@ -60,12 +60,23 @@ theorems, so `Plain` asks for none of them.
   milestone chain at every date on that path.
 - `ordinary_witness` (**PROVED**, non-vacuity): yearly numbers, capital
   share `0.33`, depreciation `0.08`, curvature two, patience `0.96` and
-  `0.94`.
+  `0.94`, with up to four cost surges at any dates, each of which doubles
+  the levy for good. `surge_witness` states a path that has four.
+- `no_debt_witness` (**PROVED**, non-vacuity): the same with patience `0.96`
+  for both and labour split as the starting claims are. Both households own
+  a positive amount at every date (`no_borrowing_of_start`).
+- `less_patient_worker_borrows` (**PROVED**): with one curvature, a
+  household with labour that is less patient than another owns negative
+  claims at every date from some date on.
 
 ## NEGATIVE
 
 - `assumed_range_empty_NEGATIVE`: on that same economy no `m`, `M`, `ρlo`,
   `k` and cap meet `CompleteLoopOneChain.OHyp`.
+- `ordinary_worker_borrows_NEGATIVE`: in the ordinary economy both work and
+  the less patient one ends in debt. The model lets it borrow against
+  future wages, while the rival plans it is compared with may not.
+- `fifth_surge_NEGATIVE`: a fifth cost surge makes net wages negative.
 - `no_upper_edge_NEGATIVE`: with output `31 K`, which meets `Prim`, no path
   of the single chain stays in any range. Drops output per unit of capital
   vanishing at large capital.
@@ -79,7 +90,10 @@ of `OneProps` keeps its own conditions, one curvature, labour with the
 most patient and a start condition written with `gmax`. The cap `s0`
 behind `gmax` is also only proved to exist, and near one it asks a
 household with labour to start with about its labour share of the claims,
-which is strong. Zero depreciation is not covered. Curvature one is
+which is strong. `no_borrowing_of_start` replaces that start condition by
+`ℓ_j ≤ x0_j`. With several patience levels it still covers only the most
+patient. A borrowing limit that binds is not on this path. In
+`no_debt_witness` the households differ in size only. Zero depreciation is not covered. Curvature one is
 excluded, as in the base. The path found is one equilibrium, and
 uniqueness is not claimed.
 -/
@@ -1808,6 +1822,167 @@ theorem no_borrowing_of_bound (hσ : ∀ i j, E.σ i = E.σ j)
     calc E.ℓ j * hI E L t ≤ c * (1 + hI E L t) := hle hh (hhb t)
       _ ≤ _ := mul_le_mul_of_nonneg_right (le_trans hc0 (h0 ▸ hmono)) (by linarith)
 
+/-- **No borrowing from a plain start (PROVED).** With one curvature, a
+household at least as patient as every other, whose share of the starting
+claims covers its share of labour, always owns a positive amount. No bound
+on human wealth is used. -/
+theorem no_borrowing_of_start (hσ : ∀ i j, E.σ i = E.σ j) (j : I)
+    (hβ : ∀ i, E.P.β i ≤ E.P.β j) (hst : E.ℓ j ≤ E.P.x0 j) (t : ℕ) : 0 < FjL E L j t := by
+  have hth := thL_pos G j t
+  have hh := G.hh t
+  have h00 := G.hh 0
+  have h0 : thL E L j 0 = th0L E L j := by simp [thL, prL, MnL, th0L_sum G]
+  have h1 : E.ℓ j ≤ thL E L j 0 := by
+    rw [h0]
+    unfold th0L
+    rw [le_div_iff₀ (by linarith)]
+    linarith
+  have h2 := le_trans h1 (thL_mono G j (fun t i => phiL_le_of_patient G hσ i j (hβ i) t) t)
+  have h3 := mul_le_mul_of_nonneg_right h2 hh
+  unfold FjL OmL HhL
+  refine div_pos ?_ (RL1_pos G t)
+  have haf := mul_pos (aL_pos G t) (fL_pos G t)
+  nlinarith [mul_pos (show 0 < thL E L j t * (1 + hI E L t) - E.ℓ j * hI E L t by linarith) haf]
+
+/-! ### Who ends in debt -/
+
+/-- With one curvature, the wealth of a less patient household relative to a
+more patient one falls at least as fast as `(β_i/β_j)^{t/σ}`. -/
+theorem ratio_le (hσ : ∀ i j, E.σ i = E.σ j) {i j : I} (hβ : E.P.β i ≤ E.P.β j) :
+    ∃ c, 0 < c ∧ ∀ t, thL E L i t ≤ c * ((E.P.β i / E.P.β j) ^ (1 / E.σ j)) ^ t := by
+  have Hi := G.disc i
+  have Hj := G.disc j
+  rw [hσ i j] at Hi
+  set q := (E.P.β i / E.P.β j) ^ (1 / E.σ j) with hq
+  set zi := z (E.σ j) (E.P.β i) (RL (capI E) L) with hzi
+  set zj := z (E.σ j) (E.P.β j) (RL (capI E) L) with hzj
+  have hzi0 : ∀ t, 0 < zi t := Hi.z_pos
+  have hzj0 : ∀ t, 0 < zj t := Hj.z_pos
+  have hle : ∀ t, zi t ≤ zj t := fun t => by
+    have h1 := sOpt_mono_sum Hi Hj hβ t
+    rw [Hi.sOpt_eq, Hj.sOpt_eq] at h1
+    exact (one_div_le_one_div (hzj0 t) (hzi0 t)).mp (by linarith)
+  have hrho : ∀ t, rho (E.σ j) (E.P.β i) (RL (capI E) L) t
+      = q * rho (E.σ j) (E.P.β j) (RL (capI E) L) t := by
+    intro t
+    have hR := Real.rpow_pos_of_pos (Hj.R_pos (t + 1)) (1 - E.σ j)
+    unfold rho
+    rw [kapT_eq, kapT_eq, hq, ← Real.mul_rpow (div_pos Hi.β_pos Hj.β_pos).le
+      (mul_pos Hj.β_pos hR).le]
+    congr 1
+    have := Hj.β_pos
+    field_simp
+  -- the ratio of wealth shares, weighted by the value coefficients, falls by `q` each date
+  have hstep : ∀ t, thL E L i (t + 1) * zj (t + 1) * (thL E L j t * zi t)
+      = q * (thL E L i t * zj t) * (thL E L j (t + 1) * zi (t + 1)) := by
+    intro t
+    have hB := (BtL_mem G t).1
+    have e1 := thL_succ G i t
+    have e2 := thL_succ G j t
+    have f1 : phiL E L i t = q * rho (E.σ j) (E.P.β j) (RL (capI E) L) t * zi (t + 1) / zi t := by
+      unfold phiL sL sOpt
+      rw [hσ i j, hrho t]
+    have f2 : phiL E L j t = rho (E.σ j) (E.P.β j) (RL (capI E) L) t * zj (t + 1) / zj t := rfl
+    have hi0 := (hzi0 t).ne'
+    have hj0 := (hzj0 t).ne'
+    rw [f1] at e1
+    rw [f2] at e2
+    field_simp at e1 e2
+    refine mul_right_cancel₀ hB.ne' ?_
+    linear_combination zj (t + 1) * thL E L j t * e1 - q * thL E L i t * zi (t + 1) * e2
+  have hind : ∀ t, thL E L i t * zj t * (thL E L j 0 * zi 0)
+      = q ^ t * (thL E L i 0 * zj 0) * (thL E L j t * zi t) := by
+    intro t
+    induction t with
+    | zero => ring
+    | succ t ih =>
+      have hne := (mul_pos (thL_pos G j t) (hzi0 t)).ne'
+      refine mul_right_cancel₀ hne ?_
+      rw [pow_succ]
+      linear_combination (thL E L j 0 * zi 0) * hstep t
+        + q * (thL E L j (t + 1) * zi (t + 1)) * ih
+  have hq0 : 0 ≤ q := Real.rpow_nonneg (div_pos Hi.β_pos Hj.β_pos).le _
+  have hD := mul_pos (thL_pos G j 0) (hzi0 0)
+  have hN := mul_pos (thL_pos G i 0) (hzj0 0)
+  refine ⟨thL E L i 0 * zj 0 / (thL E L j 0 * zi 0), div_pos hN hD, fun t => ?_⟩
+  have hj1 : thL E L j t ≤ 1 := by
+    rw [← thL_sum G t]
+    exact Finset.single_le_sum (f := fun j => thL E L j t) (fun j _ => (thL_pos G j t).le)
+      (Finset.mem_univ j)
+  have hz : thL E L j t * zi t ≤ zj t := by
+    nlinarith [hle t, mul_le_mul_of_nonneg_right hj1 (hzi0 t).le]
+  rw [div_mul_eq_mul_div, le_div_iff₀ hD]
+  refine le_of_mul_le_mul_right ?_ (hzj0 t)
+  calc thL E L i t * (thL E L j 0 * zi 0) * zj t
+      = q ^ t * (thL E L i 0 * zj 0) * (thL E L j t * zi t) := by rw [← hind t]; ring
+    _ ≤ q ^ t * (thL E L i 0 * zj 0) * zj t :=
+        mul_le_mul_of_nonneg_left hz (mul_nonneg (pow_nonneg hq0 t) hN.le)
+    _ = thL E L i 0 * zj 0 * q ^ t * zj t := by ring
+
+/-- **The less patient lose their share (PROVED).** With one curvature, the
+wealth share of a household less patient than another tends to zero. -/
+theorem thL_tendsto_zero (hσ : ∀ i j, E.σ i = E.σ j) {i j : I} (hβ : E.P.β i < E.P.β j) :
+    Tendsto (thL E L i) atTop (𝓝 0) := by
+  obtain ⟨c, -, hc⟩ := ratio_le G hσ hβ.le
+  have h0 := div_pos (G.p.reg.β_pos i) (G.p.reg.β_pos j)
+  have h1 : (E.P.β i / E.P.β j) ^ (1 / E.σ j) < 1 :=
+    Real.rpow_lt_one h0.le ((div_lt_one (G.p.reg.β_pos j)).mpr hβ) (one_div_pos.mpr (G.p.σ_pos j))
+  have h2 := (tendsto_pow_atTop_nhds_zero_of_lt_one (Real.rpow_nonneg h0.le _) h1).const_mul c
+  rw [mul_zero] at h2
+  exact squeeze_zero (fun t => (thL_pos G i t).le) hc h2
+
+omit [Nonempty I] in
+/-- In a fixed range, human wealth stays above a positive multiple of capital income. -/
+theorem hI_floor {m M : ℝ} (hm : 0 < m) (hmem : ∀ t, L t ∈ Icc m M) :
+    ∃ c, 0 < c ∧ ∀ t, c ≤ hI E L t := by
+  have hM : 0 < M := lt_of_lt_of_le hm (le_trans (hmem 0).1 (hmem 0).2)
+  have hlv := G.p.levy
+  refine ⟨(1 - E.P.γ - lbar - E.P.α) * E.Y m / capI E M,
+    div_pos (mul_pos (by linarith) (G.p.Y_pos hm)) (G.p.capI_pos hM), fun t => ?_⟩
+  have hc := G.p.capI_pos (G.pos t)
+  have hcM : capI E (L t) ≤ capI E M := by
+    unfold capI
+    have h1 := mul_le_mul_of_nonneg_left (G.p.Y_mono (G.pos t) (hmem t).2) G.p.reg.α_pos.le
+    have h2 := mul_le_mul_of_nonneg_left (hmem t).2 G.p.one_sub_delta
+    linarith
+  have hY := G.p.Y_mono hm (hmem t).1
+  have hw : (1 - E.P.γ - lbar - E.P.α) * E.Y m ≤ wg E t (L t) := by
+    rw [Prim.wg_eq (E := E)]
+    exact mul_le_mul (by linarith [G.p.lam_le t]) hY (G.p.Y_pos hm).le
+      (by linarith [G.p.lam_le t])
+  have e : cI E L t = wg E t (L t) / capI E (L t) := by
+    have := G.p.fR_pos t (G.pos t)
+    unfold cI aL aR wg
+    field_simp
+  have hrest : 0 ≤ L (t + 1) / capI E (L t) * hI E L (t + 1) :=
+    mul_nonneg (div_pos (G.pos _) hc).le (G.hh _)
+  calc _ ≤ wg E t (L t) / capI E (L t) :=
+        div_le_div₀ (G.p.wg_pos t (G.pos t)).le hw hc hcM
+    _ = cI E L t := e.symm
+    _ ≤ hI E L t := by rw [G.hrec t]; linarith
+
+/-- **The less patient worker ends in debt (PROVED).** One curvature, a range
+for capital, and a household with labour that is less patient than another:
+from some date on its claims are negative at every date. -/
+theorem less_patient_worker_borrows {m M : ℝ} (hm : 0 < m) (hmem : ∀ t, L t ∈ Icc m M)
+    (hσ : ∀ i j, E.σ i = E.σ j) {i j : I} (hβ : E.P.β i < E.P.β j) (hℓ : 0 < E.ℓ i) :
+    ∃ T, ∀ t, T ≤ t → FjL E L i t < 0 := by
+  obtain ⟨c, hc, hcl⟩ := hI_floor G hm hmem
+  have hpos : 0 < E.ℓ i * (c / (1 + c)) := by positivity
+  obtain ⟨T, hT⟩ := eventually_atTop.mp ((thL_tendsto_zero G hσ hβ).eventually_lt_const hpos)
+  refine ⟨T, fun t ht => ?_⟩
+  by_contra hF
+  have h1 := (FjL_nonneg_iff G i t).mp (not_lt.mp hF)
+  have h2 := hT t ht
+  have hh := hcl t
+  have h3 : E.ℓ i * (c / (1 + c)) * (1 + hI E L t) ≤ E.ℓ i * hI E L t := by
+    rw [mul_assoc]
+    refine mul_le_mul_of_nonneg_left ?_ hℓ.le
+    rw [div_mul_eq_mul_div, div_le_iff₀ (by linarith)]
+    nlinarith
+  have h4 := mul_lt_mul_of_pos_right h2 (show 0 < 1 + hI E L t by linarith)
+  linarith
+
 /-! ### Whole plans -/
 
 omit [Nonempty I] in
@@ -1886,11 +2061,13 @@ theorem LimEq.withCap {E : Econ I κ J} {m M : ℝ} {L : ℕ → ℝ} (h : LimEq
     LimEq (withCap E s) m M L :=
   ⟨h.zero, h.mem, h.disc, h.hsum, h.law, h.hbd⟩
 
-/-- **The conclusion.** The path `L` stays in `[m, M]` and, for every cap `s`
-in `[s0, 1)`, is an equilibrium of the single chain with all its
-properties, with total wealth at most `gmax` times capital income. -/
+/-- **The conclusion.** The path `L` stays in `[m, M]`, solves the laws of the
+infinite horizon with summable discounting and summable human wealth
+(`LimEq`) and, for every cap `s` in `[s0, 1)`, is an equilibrium of the
+single chain with all its properties, with total wealth at most `gmax`
+times capital income. -/
 def RangeClosed (E : Econ I κ J) (m M s0 : ℝ) (L : ℕ → ℝ) : Prop :=
-  ∀ s, s0 ≤ s → s < 1 →
+  LimEq E m M L ∧ ∀ s, s0 ≤ s → s < 1 →
     IsOneEq (withCap E s) L m M ∧ OneProps (withCap E s) L ∧
     ∀ t, 0 ≤ hI (withCap E s) L t ∧ 1 + hI (withCap E s) L t ≤ gmax (withCap E s)
 
@@ -1901,7 +2078,7 @@ theorem one_chain_from_edges [Nonempty I] {E : Econ I κ J} {lbar m M Kg : ℝ} 
   obtain ⟨hb, hb0, hbd⟩ := h.hbd
   have ha : 0 < amin E := div_pos p.reg.α_pos (by linarith [p.reg.γ_lt_one])
   have hba : 0 < (1 + hb) * amin E := by positivity
-  refine ⟨1 - 1 / ((1 + hb) * amin E), by linarith [one_div_pos.mpr hba], L, fun s hs hs1 => ?_⟩
+  refine ⟨1 - 1 / ((1 + hb) * amin E), by linarith [one_div_pos.mpr hba], L, h, fun s hs hs1 => ?_⟩
   have h' := h.withCap s
   have p' := p.withCap s
   have G := good_of_lim p' h' e.m_pos
@@ -2147,7 +2324,7 @@ theorem milestone_from_primitives [DecidableEq J] [Nonempty I] {E : Econ I κ J}
   refine ⟨m, M, s0, L, h1, h2, h3, h4, hR, fun s hs hs1 t => ?_⟩
   have h' : Plain (withCap E s) lbar := ⟨h.reg, h.out, h.δ_pos, h.β_lt_one, h.σ_pos, h.σ_ne_one,
     h.ℓ_nonneg, h.ℓ_sum, h.lam_nonneg, h.lam_le, h.levy⟩
-  exact chain_of_plain h' hlam hx0 (hR s hs hs1).2.1 t
+  exact chain_of_plain h' hlam hx0 (hR.2 s hs hs1).2.1 t
 
 end Rationed
 
@@ -2178,13 +2355,74 @@ theorem ordP_regular : Regular ordP :=
 /-- The levy unit that makes the canonical institution's levy `1/50` of output. -/
 noncomputable def uO : ℝ := 1 / 20000
 
-theorem ord_lamI {d : ℕ → Disturbance} (hd : ∀ t, d t ≠ Disturbance.costSurge) :
-    lamI uO canonicalInstitutionalState d = fun _ => 1 / 50 := by
-  funext t
-  have h := congrFun (witY_lamI hd) t
-  unfold lamI uW at h
+/-- The number of cost surges before date `t`. -/
+def surges (d : ℕ → Disturbance) (t : ℕ) : ℕ :=
+  ((range t).filter fun s => d s = Disturbance.costSurge).card
+
+/-- Each cost surge doubles administrative cost for good. -/
+theorem adminCost_surges (x0 : InstitutionalState) (d : ℕ → Disturbance) (t : ℕ) :
+    adminCost (instPath x0 d t) = 2 ^ surges d t * adminCost x0 := by
+  induction t with
+  | zero => show adminCost x0 = 2 ^ 0 * adminCost x0; simp
+  | succ t ih =>
+    have e : adminCost (instPath x0 d (t + 1))
+        = (if d t = Disturbance.costSurge then 2 else 1) * adminCost (instPath x0 d t) := by
+      show adminCost (successorState (instPath x0 d t) (maintenanceAction (instPath x0 d t)) (d t))
+        = _
+      by_cases h : d t = Disturbance.costSurge
+      · rw [h]
+        simp only [successorState, applyGovernanceAction, disturbedState, adminCost, ite_true]
+        ring
+      · rw [ite_eq_right h, one_mul]
+        cases h' : d t <;> first | rfl | exact absurd h' h
+    have hc : surges d (t + 1)
+        = surges d t + if d t = Disturbance.costSurge then 1 else 0 := by
+      unfold surges
+      rw [Finset.range_add_one, Finset.filter_insert]
+      split_ifs with h
+      · rw [Finset.card_insert_of_notMem (by simp)]
+      · rfl
+    rw [e, hc, ih]
+    split_ifs
+    · rw [pow_succ]; ring
+    · simp
+
+/-- The canonical institution's levy share: `1/50` of output, doubled by each surge so far. -/
+theorem ord_lamI (d : ℕ → Disturbance) (t : ℕ) :
+    lamI uO canonicalInstitutionalState d t = 1 / 50 * 2 ^ surges d t := by
   unfold lamI uO
-  linarith
+  show (1 / 20000 : ℝ) * ((4 * adminCost (instPath canonicalInstitutionalState d t) : ℕ) : ℝ) = _
+  rw [adminCost_surges]
+  norm_num [adminCost, canonicalInstitutionalState]
+  ring
+
+/-- At most four cost surges in all, at any dates. -/
+def FewSurges (d : ℕ → Disturbance) : Prop := ∀ t, surges d t ≤ 4
+
+theorem ord_lam_mem {d : ℕ → Disturbance} (hd : FewSurges d) (t : ℕ) :
+    0 ≤ lamI uO canonicalInstitutionalState d t ∧
+      lamI uO canonicalInstitutionalState d t ≤ 8 / 25 := by
+  rw [ord_lamI]
+  have : (2 : ℝ) ^ surges d t ≤ 2 ^ 4 := pow_le_pow_right₀ (by norm_num) (hd t)
+  constructor
+  · positivity
+  · linarith
+
+/-- A path with surges at dates one, two, five and nine and no other disturbance. -/
+def surgeD (t : ℕ) : Disturbance :=
+  if t ∈ ({1, 2, 5, 9} : Finset ℕ) then Disturbance.costSurge else Disturbance.none
+
+/-- The path meets the condition and reaches the largest number allowed. -/
+theorem surgeD_few : FewSurges surgeD ∧ surges surgeD 10 = 4 := by
+  refine ⟨fun t => ?_, by decide⟩
+  have : ((range t).filter fun s => surgeD s = Disturbance.costSurge) ⊆ {1, 2, 5, 9} := by
+    intro s hs
+    have h := (Finset.mem_filter.mp hs).2
+    by_contra hc
+    unfold surgeD at h
+    rw [ite_eq_right hc] at h
+    exact absurd h (by decide)
+  exact le_trans (Finset.card_le_card this) (by decide)
 
 /-- **The ordinary economy**: curvature two, labour split evenly, rationed
 output, and the canonical institution's levy. -/
@@ -2196,8 +2434,7 @@ noncomputable def ordE (d : ℕ → Disturbance) : Econ (Fin 2) (Fin 1) (Fin 1) 
   lam := lamI uO canonicalInstitutionalState d
   shi := 0
 
-theorem ordE_plain {d : ℕ → Disturbance} (hd : ∀ t, d t ≠ Disturbance.costSurge) :
-    Plain (ordE d) (1 / 50) where
+theorem ordE_plain {d : ℕ → Disturbance} (hd : FewSurges d) : Plain (ordE d) (8 / 25) where
   reg := ordP_regular
   out := rfl
   δ_pos := by norm_num [ordE, ordP]
@@ -2206,13 +2443,29 @@ theorem ordE_plain {d : ℕ → Disturbance} (hd : ∀ t, d t ≠ Disturbance.co
   σ_ne_one := fun _ => by norm_num [ordE]
   ℓ_nonneg := fun _ => by norm_num [ordE]
   ℓ_sum := by simp [ordE]
-  lam_nonneg := fun t => by
-    show 0 ≤ lamI uO canonicalInstitutionalState d t
-    rw [ord_lamI hd]; norm_num
-  lam_le := fun t => by
-    show lamI uO canonicalInstitutionalState d t ≤ 1 / 50
-    rw [ord_lamI hd]
+  lam_nonneg := fun t => (ord_lam_mem hd t).1
+  lam_le := fun t => (ord_lam_mem hd t).2
   levy := by norm_num [ordE, ordP]
+
+/-- **NEGATIVE (a fifth surge).** After five cost surges the levy leaves less
+than nothing for wages: net wages are negative at every capital level. So
+the bound of four in `FewSurges` cannot be raised at this levy unit. -/
+theorem fifth_surge_NEGATIVE {d : ℕ → Disturbance} {t : ℕ} (hd : 5 ≤ surges d t) {K : ℝ}
+    (hK : 0 < K) : wg (ordE d) t K < 0 ∧ ¬ ∃ lbar, Plain (ordE d) lbar := by
+  have h1 : (32 : ℝ) ≤ 2 ^ surges d t := by
+    have := pow_le_pow_right₀ (by norm_num : (1 : ℝ) ≤ 2) hd
+    norm_num at this ⊢
+    exact this
+  have hl : (ordE d).lam t = 1 / 50 * 2 ^ surges d t := ord_lamI d t
+  have hY : 0 < (ordE d).Y K := outR_pos ordP_regular hK
+  refine ⟨?_, fun ⟨lbar, h⟩ => ?_⟩
+  · rw [Prim.wg_eq, hl]
+    show (1 - 1 / 20 - 1 / 50 * 2 ^ surges d t - 33 / 100) * _ < (0 : ℝ)
+    exact mul_neg_of_neg_of_pos (by linarith) hY
+  · have h2 := h.lam_le t
+    have h3 : (33 / 100 : ℝ) + 1 / 20 + lbar < 1 := h.levy
+    rw [hl] at h2
+    linarith
 
 /-- **NEGATIVE for the assumed range.** On the ordinary economy no choice of
 range, saving bound, return bound `k` or cap meets
@@ -2270,18 +2523,101 @@ theorem assumed_range_empty_NEGATIVE (d : ℕ → Disturbance) (s m M ρlo k lba
   rw [hRd] at h5 hRk
   nlinarith
 
+/-- **NEGATIVE (the impatient worker of the ordinary economy ends in debt).**
+On every equilibrium path of the ordinary economy inside a range, the
+household with patience `0.94` owns negative claims at every date from some
+date on. So the path is an equilibrium only because the model lets
+households borrow against future wages. That household's plan is compared
+with rival plans whose claims are never negative, a rule it breaks itself.
+The no-borrowing clause of `OneProps` does not reach this economy, because
+labour is not all with the most patient. -/
+theorem ordinary_worker_borrows_NEGATIVE {d : ℕ → Disturbance} (hd : FewSurges d) {m M : ℝ}
+    (hm : 0 < m) {L : ℕ → ℝ} (h : LimEq (ordE d) m M L) :
+    (∃ T, ∀ t, T ≤ t → FjL (ordE d) L 1 t < 0) ∧
+      ¬ CompleteLoopHouseholds.PatientLabour (ordE d).P (ordE d).ℓ := by
+  have G := good_of_lim (ordE_plain hd).toPrim h hm
+  have hβ : (ordE d).P.β 1 < (ordE d).P.β 0 := by
+    show (47 / 50 : ℝ) < 24 / 25; norm_num
+  refine ⟨less_patient_worker_borrows G hm h.mem (fun _ _ => rfl) hβ
+    (by show (0 : ℝ) < 1 / 2; norm_num), fun hPL => ?_⟩
+  exact absurd (hPL 1 (by show (0 : ℝ) < 1 / 2; norm_num) 0) (not_le.mpr hβ)
+
 /-- **Witness (PROVED).** On the ordinary economy, along any disturbance path
-without a cost surge, the headline applies: a range, an equilibrium path
-inside it with every property of the single chain, and the milestone
-chain at every date. The assumed conditions of `one_chain_milestone`
-cannot be met there by any range. -/
-theorem ordinary_witness {d : ℕ → Disturbance} (hd : ∀ t, d t ≠ Disturbance.costSurge) :
+with at most four cost surges, the headline applies: a range, an
+equilibrium path inside it with every property of the single chain, and
+the milestone chain at every date. The assumed conditions of
+`one_chain_milestone` cannot be met there by any range. The less patient
+household ends in debt on that path. -/
+theorem ordinary_witness {d : ℕ → Disturbance} (hd : FewSurges d) :
     (∃ m M s0 L, 0 < m ∧ m ≤ 64 ∧ 64 ≤ M ∧ s0 < 1 ∧ RangeClosed (ordE d) m M s0 L ∧
-      ∀ s, s0 ≤ s → s < 1 → ∀ t,
+      (∀ s, s0 ≤ s → s < 1 → ∀ t,
         OneChainAt (withCap (ordE d) s) uO canonicalInstitutionalState d L t) ∧
-    ∀ s m M ρlo k lbar, ¬ OHyp (withCap (ordE d) s) m M ρlo k lbar :=
-  ⟨milestone_from_primitives (ordE_plain hd) rfl canonical_institutional_viability,
-    assumed_range_empty_NEGATIVE d⟩
+      ∃ T, ∀ t, T ≤ t → FjL (ordE d) L 1 t < 0) ∧
+    ∀ s m M ρlo k lbar, ¬ OHyp (withCap (ordE d) s) m M ρlo k lbar := by
+  obtain ⟨m, M, s0, L, h1, h2, h3, h4, hR, hC⟩ :=
+    milestone_from_primitives (ordE_plain hd) rfl canonical_institutional_viability
+  exact ⟨⟨m, M, s0, L, h1, h2, h3, h4, hR, hC,
+    (ordinary_worker_borrows_NEGATIVE hd h1 hR.1).1⟩, assumed_range_empty_NEGATIVE d⟩
+
+/-! ### A yearly economy where nobody borrows -/
+
+/-- `ordP` with patience `0.96` for both. -/
+noncomputable def evenP : CanonicalPrimitives (Fin 2) (Fin 1) (Fin 1) :=
+  { ordP with β := fun _ => 24 / 25 }
+
+theorem evenP_regular : Regular evenP :=
+  { ordP_regular with β_pos := fun _ => by norm_num [evenP] }
+
+/-- **The even economy**: the ordinary one with equal patience, and labour
+split as the starting claims are, three to one. -/
+noncomputable def evenE (d : ℕ → Disturbance) : Econ (Fin 2) (Fin 1) (Fin 1) where
+  P := evenP
+  σ := fun _ => 2
+  ℓ := ![3 / 4, 1 / 4]
+  Y := outR evenP
+  lam := lamI uO canonicalInstitutionalState d
+  shi := 0
+
+theorem evenE_plain {d : ℕ → Disturbance} (hd : FewSurges d) : Plain (evenE d) (8 / 25) where
+  reg := evenP_regular
+  out := rfl
+  δ_pos := by norm_num [evenE, evenP, ordP]
+  β_lt_one := fun _ => by norm_num [evenE, evenP]
+  σ_pos := fun _ => by norm_num [evenE]
+  σ_ne_one := fun _ => by norm_num [evenE]
+  ℓ_nonneg := fun j => by fin_cases j <;> norm_num [evenE]
+  ℓ_sum := by norm_num [evenE, Fin.sum_univ_two]
+  lam_nonneg := fun t => (ord_lam_mem hd t).1
+  lam_le := fun t => (ord_lam_mem hd t).2
+  levy := by norm_num [evenE, evenP, ordP]
+
+/-- **Witness with no debt (PROVED).** On the even economy the headline
+applies along any disturbance path with at most four cost surges, and both
+households own a positive amount at every date. They differ in size only:
+with one patience, `ℓ_j ≤ x0_j` for both forces `ℓ = x0`. -/
+theorem no_debt_witness {d : ℕ → Disturbance} (hd : FewSurges d) :
+    ∃ m M s0 L, 0 < m ∧ m ≤ 64 ∧ 64 ≤ M ∧ s0 < 1 ∧ RangeClosed (evenE d) m M s0 L ∧
+      (∀ s, s0 ≤ s → s < 1 → ∀ t,
+        OneChainAt (withCap (evenE d) s) uO canonicalInstitutionalState d L t) ∧
+      ∀ j t, 0 < FjL (evenE d) L j t := by
+  obtain ⟨m, M, s0, L, h1, h2, h3, h4, hR, hC⟩ :=
+    milestone_from_primitives (evenE_plain hd) rfl canonical_institutional_viability
+  exact ⟨m, M, s0, L, h1, h2, h3, h4, hR, hC, fun j t =>
+    no_borrowing_of_start (good_of_lim (evenE_plain hd).toPrim hR.1 h1) (fun _ _ => rfl) j
+      (fun _ => le_rfl) (le_refl _) t⟩
+
+/-- Both witnesses on a path that has four surges. -/
+theorem surge_witness :
+    FewSurges surgeD ∧ surges surgeD 10 = 4 ∧ (ordE surgeD).lam 10 = 8 / 25 ∧
+    (∃ m M s0 L, 0 < m ∧ s0 < 1 ∧ RangeClosed (ordE surgeD) m M s0 L) ∧
+    ∃ m M s0 L, 0 < m ∧ s0 < 1 ∧ RangeClosed (evenE surgeD) m M s0 L ∧
+      ∀ j t, 0 < FjL (evenE surgeD) L j t := by
+  obtain ⟨h1, h2⟩ := surgeD_few
+  obtain ⟨⟨m, M, s0, L, a1, -, -, a4, a5, -⟩, -⟩ := ordinary_witness h1
+  obtain ⟨m', M', s0', L', b1, -, -, b4, b5, -, b7⟩ := no_debt_witness h1
+  refine ⟨h1, h2, ?_, ⟨m, M, s0, L, a1, a4, a5⟩, m', M', s0', L', b1, b4, b5, b7⟩
+  show lamI uO canonicalInstitutionalState surgeD 10 = _
+  rw [ord_lamI, h2]; norm_num
 
 end Witness
 
@@ -2610,6 +2946,11 @@ end CompleteLoopCapitalRange
 #print axioms CompleteLoopCapitalRange.FjL_nonneg_iff
 #print axioms CompleteLoopCapitalRange.phiL_le_of_patient
 #print axioms CompleteLoopCapitalRange.no_borrowing_of_bound
+#print axioms CompleteLoopCapitalRange.no_borrowing_of_start
+#print axioms CompleteLoopCapitalRange.ratio_le
+#print axioms CompleteLoopCapitalRange.thL_tendsto_zero
+#print axioms CompleteLoopCapitalRange.hI_floor
+#print axioms CompleteLoopCapitalRange.less_patient_worker_borrows
 #print axioms CompleteLoopCapitalRange.cjL_eq
 #print axioms CompleteLoopCapitalRange.OmjL_pos
 #print axioms CompleteLoopCapitalRange.household_plan_optimal
@@ -2632,10 +2973,19 @@ end CompleteLoopCapitalRange
 #print axioms CompleteLoopCapitalRange.chain_of_plain
 #print axioms CompleteLoopCapitalRange.milestone_from_primitives
 #print axioms CompleteLoopCapitalRange.ordP_regular
+#print axioms CompleteLoopCapitalRange.adminCost_surges
 #print axioms CompleteLoopCapitalRange.ord_lamI
+#print axioms CompleteLoopCapitalRange.ord_lam_mem
+#print axioms CompleteLoopCapitalRange.surgeD_few
 #print axioms CompleteLoopCapitalRange.ordE_plain
+#print axioms CompleteLoopCapitalRange.fifth_surge_NEGATIVE
 #print axioms CompleteLoopCapitalRange.assumed_range_empty_NEGATIVE
+#print axioms CompleteLoopCapitalRange.ordinary_worker_borrows_NEGATIVE
 #print axioms CompleteLoopCapitalRange.ordinary_witness
+#print axioms CompleteLoopCapitalRange.evenP_regular
+#print axioms CompleteLoopCapitalRange.evenE_plain
+#print axioms CompleteLoopCapitalRange.no_debt_witness
+#print axioms CompleteLoopCapitalRange.surge_witness
 #print axioms CompleteLoopCapitalRange.linE_prim
 #print axioms CompleteLoopCapitalRange.linE_ret
 #print axioms CompleteLoopCapitalRange.linE_phi
