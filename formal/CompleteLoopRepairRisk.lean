@@ -5,6 +5,7 @@ Author: Shehzad Ahmed
 -/
 import CompleteLoopOneChain
 import CompleteLoopDisturbanceLaw
+import CompleteLoopTree
 import StochasticComputeSolvency
 
 /-!
@@ -771,26 +772,31 @@ variable {S : Type*} (e : S → Disturbance) (x0 : InstitutionalState) (f : Levy
 
 open Classical in
 /-- Capital on histories. While financing is open the next capital is what
-the plan `pol` chooses. While it is closed no new claims are issued, so only
-the undepreciated capital carries over. -/
+the plan `pol` chooses. While it is closed no new claims are issued, so it
+is at most the undepreciated capital. -/
 noncomputable def capOn (δ K0 : ℝ) (pol : List S → ℝ → ℝ) : List S → ℝ
   | [] => K0
   | _ :: h => if FinancingOpen (stateAt e x0 f h) then pol h (capOn δ K0 pol h)
-      else (1 - δ) * capOn δ K0 pol h
+      else min (pol h (capOn δ K0 pol h)) ((1 - δ) * capOn δ K0 pol h)
 
 variable {e x0 f}
 
 /-- **Capital only wears out while financing is closed (PROVED).** -/
-theorem cap_closed (δ K0 : ℝ) (pol : List S → ℝ → ℝ) (ω : ℕ → S) (t : ℕ) :
+theorem cap_closed {δ : ℝ} (hδ : δ ≤ 1) (K0 : ℝ) (pol : List S → ℝ → ℝ) (ω : ℕ → S) (t : ℕ) :
     ∀ n, (∀ k < n, ¬ FinancingOpen (stateAt e x0 f (prefixList (t + k) ω))) →
       capOn e x0 f δ K0 pol (prefixList (t + n) ω)
-        = (1 - δ) ^ n * capOn e x0 f δ K0 pol (prefixList t ω)
+        ≤ (1 - δ) ^ n * capOn e x0 f δ K0 pol (prefixList t ω)
   | 0, _ => by simp
   | n + 1, hcl => by
-      show (if FinancingOpen (stateAt e x0 f (prefixList (t + n) ω)) then _ else _) = _
-      rw [if_neg (hcl n (Nat.lt_succ_self n)),
-        cap_closed δ K0 pol ω t n fun k hk => hcl k (Nat.lt_succ_of_lt hk)]
-      ring
+      have ih := cap_closed hδ K0 pol ω t n fun k hk => hcl k (Nat.lt_succ_of_lt hk)
+      show (if FinancingOpen (stateAt e x0 f (prefixList (t + n) ω)) then _ else min _ _) ≤ _
+      rw [if_neg (hcl n (Nat.lt_succ_self n))]
+      refine (min_le_right _ _).trans ?_
+      rw [pow_succ']
+      calc (1 - δ) * capOn e x0 f δ K0 pol (prefixList (t + n) ω)
+          ≤ (1 - δ) * ((1 - δ) ^ n * capOn e x0 f δ K0 pol (prefixList t ω)) :=
+            mul_le_mul_of_nonneg_left ih (by linarith)
+        _ = _ := by ring
 
 theorem unbroken_open (hx0 : InstitutionalViability x0) :
     ∀ h : List S, Unbroken e x0 f h → FinancingOpen (stateAt e x0 f h)
@@ -809,15 +815,178 @@ theorem cap_unbroken (hx0 : InstitutionalViability x0) (δ : ℝ) (L : ℕ → �
       rfl
 
 /-- **The first failure takes capital off the path (PROVED).** After it the
-next capital is the undepreciated part of `L`, whatever shock comes next. -/
+next capital is at most the undepreciated part of `L`, whatever shock comes
+next. So wherever `L` needs new claims, capital falls below it. -/
 theorem cap_first_failure (hx0 : InstitutionalViability x0) (δ : ℝ) (L : ℕ → ℝ) {h : List S}
     (hU : Unbroken e x0 f h) {s : S} (hs : ¬ Covered e x0 f h s) (a : S) :
     capOn e x0 f δ (L 0) (fun h _ => L (h.length + 1)) (a :: s :: h)
-      = (1 - δ) * L (h.length + 1) := by
-  show (if FinancingOpen (stateAt e x0 f (s :: h)) then _ else _ * (if _ then _ else _)) = _
-  rw [if_neg fun ho => hs ((viable_cons_iff hx0 h s).2.1 ho), if_pos (unbroken_open hx0 h hU)]
+        ≤ (1 - δ) * L (h.length + 1) ∧
+      ((1 - δ) * L (h.length + 1) < L (h.length + 2) →
+        capOn e x0 f δ (L 0) (fun h _ => L (h.length + 1)) (a :: s :: h) < L (h.length + 2)) := by
+  have hle : capOn e x0 f δ (L 0) (fun h _ => L (h.length + 1)) (a :: s :: h)
+      ≤ (1 - δ) * L (h.length + 1) := by
+    show (if FinancingOpen (stateAt e x0 f (s :: h)) then _ else min _
+      (_ * (if FinancingOpen (stateAt e x0 f h) then _ else _))) ≤ _
+    rw [if_neg fun ho => hs ((viable_cons_iff hx0 h s).2.1 ho), if_pos (unbroken_open hx0 h hU)]
+    exact min_le_right _ _
+  exact ⟨hle, fun hlt => lt_of_le_of_lt hle hlt⟩
 
 end Capital
+
+/-! ## On the households' event tree -/
+
+section TreeJoin
+
+open CompleteLoopTree
+
+variable {S : Type*}
+
+/-- The chance of a history: the product of its shocks' chances. -/
+def histProb (P : List S → S → ℝ) : List S → ℝ
+  | [] => 1
+  | s :: h => P h s * histProb P h
+
+theorem histProb_nonneg {P : List S → S → ℝ} (hP0 : ∀ h s, 0 ≤ P h s) :
+    ∀ h, 0 ≤ histProb P h
+  | [] => zero_le_one
+  | s :: h => mul_nonneg (hP0 h s) (histProb_nonneg hP0 h)
+
+theorem histProb_pos_iff {P : List S → S → ℝ} (hP0 : ∀ h s, 0 ≤ P h s) :
+    ∀ h, 0 < histProb P h ↔ Reach P h
+  | [] => iff_of_true zero_lt_one trivial
+  | s :: h => by
+      show 0 < P h s * histProb P h ↔ 0 < P h s ∧ Reach P h
+      rw [← histProb_pos_iff hP0 h]
+      exact ⟨fun hh => ⟨pos_of_mul_pos_left hh (histProb_nonneg hP0 h),
+        pos_of_mul_pos_right hh (hP0 h s)⟩, fun hh => mul_pos hh.1 hh.2⟩
+
+/-- **The chances add up over the next shock (PROVED).** -/
+theorem histProb_sum [Fintype S] {P : List S → S → ℝ} (hP1 : ∀ h, ∑ s, P h s = 1) (h : List S) :
+    ∑ s, histProb P (s :: h) = histProb P h := by
+  show ∑ s, P h s * histProb P h = _
+  rw [← sum_mul, hP1, one_mul]
+
+theorem evalHist_smul [Fintype S] (P : List S → S → ℝ) (c : ℝ) (F : List S → ℝ) :
+    ∀ n h, evalHist P (fun h => c * F h) n h = c * evalHist P F n h
+  | 0, _ => rfl
+  | n + 1, h => by
+      simp only [evalHist, evalHist_smul P c F n, mul_sum]
+      exact sum_congr rfl fun s _ => by ring
+
+theorem evalHist_point [Fintype S] [DecidableEq S] (P : List S → S → ℝ) :
+    ∀ h, evalHist P (fun h' => if h' = h then 1 else 0) h.length [] = histProb P h
+  | [] => by simp [evalHist, histProb]
+  | s :: h => by
+      show evalHist P _ (h.length + 1) [] = P h s * histProb P h
+      rw [← evalHist_step, ← evalHist_point P h, ← evalHist_smul]
+      congr 1
+      funext h'
+      by_cases hh : h' = h
+      · subst hh; simp
+      · simp [hh]
+
+/-- **The chance of a history is its probability on OWRV's measure (PROVED).** -/
+theorem histProb_traj [Fintype S] [MeasurableSpace S] [MeasurableSingletonClass S]
+    {P : List S → S → ℝ} (hP0 : ∀ h s, 0 ≤ P h s) (hP1 : ∀ h, ∑ s, P h s = 1) (h : List S) :
+    (trajLaw P hP0 hP1 {ω | prefixList h.length ω = h}).toReal = histProb P h := by
+  classical
+  rw [← evalHist_point P h]
+  exact trajLaw_prefix_set hP0 hP1 h.length fun h' => h' = h
+
+variable {T : ℕ}
+
+/-- A node of the tree of shock histories as a list, newest shock first. -/
+def nodeList (n : Hist S T) : List S := (List.ofFn n.2).reverse
+
+/-- The child of a node after shock `s`. -/
+def child (n : Hist S T) (hn : n.1.val < T) (s : S) : Hist S T :=
+  ⟨⟨n.1.val + 1, by omega⟩, Fin.snoc (α := fun _ => S) n.2 s⟩
+
+theorem nodeList_length (n : Hist S T) : (nodeList n).length = n.1.val := by
+  simp [nodeList]
+
+theorem nodeList_child (n : Hist S T) (hn : n.1.val < T) (s : S) :
+    nodeList (child n hn s) = s :: nodeList n := by
+  unfold nodeList child
+  simp only
+  rw [List.ofFn_succ_last]
+  simp
+
+theorem par_child (n : Hist S T) (hn : n.1.val < T) (s : S) :
+    (histTree S T).par (child n hn s) = some n := by
+  show histPar _ = _
+  unfold histPar child
+  rw [dif_neg (Nat.succ_ne_zero _)]
+  congr 1
+
+/-- Every node with a parent is that parent's child after its last shock. -/
+theorem nodeList_par {n m : Hist S T} (h : (histTree S T).par n = some m) :
+    ∃ s, nodeList n = s :: nodeList m := by
+  obtain ⟨⟨t, ht⟩, v⟩ := n
+  cases t with
+  | zero => simp [histTree, histPar] at h
+  | succ t =>
+    simp only [histTree, histPar, Nat.succ_ne_zero, dif_neg, not_false_eq_true,
+      Option.some.injEq] at h
+    subst h
+    refine ⟨v (Fin.last t), ?_⟩
+    unfold nodeList
+    simp only
+    rw [List.ofFn_succ_last]
+    simp only [List.reverse_append, List.reverse_cons, List.reverse_nil, List.nil_append,
+      List.singleton_append]
+    rfl
+
+/-- **The chance of a node.** Household `j`'s weight at a node is
+`β_j ^ rank n * nodeProb P n`. -/
+def nodeProb (P : List S → S → ℝ) (n : Hist S T) : ℝ := histProb P (nodeList n)
+
+/-- **Node chances add up over the next shock (PROVED)**, and the root has
+chance one. -/
+theorem nodeProb_sum [Fintype S] {P : List S → S → ℝ} (hP1 : ∀ h, ∑ s, P h s = 1)
+    (n : Hist S T) (hn : n.1.val < T) : ∑ s, nodeProb P (child n hn s) = nodeProb P n := by
+  simp only [nodeProb, nodeList_child]
+  exact histProb_sum hP1 _
+
+theorem nodeProb_root (P : List S → S → ℝ) (v : Fin 0 → S) :
+    nodeProb P (⟨⟨0, Nat.succ_pos T⟩, v⟩ : Hist S T) = 1 := by
+  simp [nodeProb, nodeList, histProb]
+
+variable (e : S → Disturbance) (x0 : InstitutionalState) (f : LevyRule S)
+
+/-- Financing is open at a node. -/
+def NodeOpen (n : Hist S T) : Prop := FinancingOpen (stateAt e x0 f (nodeList n))
+
+/-- The levy set at a node, before the next shock. -/
+def nodeLevy (n : Hist S T) : ℕ := f (nodeList n) (stateAt e x0 f (nodeList n))
+
+/-- **What a failure does to a household.** At a node where financing is
+closed the registration gate admits no new claims, so a household can carry
+out at most the undepreciated part of the claims it brought in. Returns and
+income at the node do not change: the capital is already in place. -/
+def ClaimLimit (δ : ℝ) (ain a : Hist S T → ℝ) : Prop :=
+  ∀ n, ¬ NodeOpen e x0 f n → a n ≤ (1 - δ) * ain n
+
+variable {e x0 f}
+
+/-- **On the tree (PROVED):** financing is open after shock `s` exactly when
+the levy set at the parent covers the cost of `s`. -/
+theorem nodeOpen_child (hx0 : InstitutionalViability x0) (n : Hist S T) (hn : n.1.val < T) (s : S) :
+    NodeOpen e x0 f (child n hn s) ↔
+      repairCost (stateAt e x0 f (nodeList n)) (e s) ≤ nodeLevy e x0 f n := by
+  unfold NodeOpen
+  rw [nodeList_child]
+  exact (viable_cons_iff hx0 _ s).2
+
+/-- When every household keeps the limit, total claims at a closed node only
+wear out, which is the rule of `capOn`. -/
+theorem claimLimit_total {I : Type*} [Fintype I] {δ : ℝ} {ain a : I → Hist S T → ℝ}
+    (hl : ∀ j, ClaimLimit e x0 f δ (ain j) (a j)) {n : Hist S T} (hn : ¬ NodeOpen e x0 f n) :
+    ∑ j, a j n ≤ (1 - δ) * ∑ j, ain j n := by
+  rw [mul_sum]
+  exact sum_le_sum fun j _ => hl j n hn
+
+end TreeJoin
 
 /-! ## The milestone chain under risk -/
 

@@ -33,9 +33,12 @@ shares `θ_{j,t+1} = φ_{j,t} θ_{j,t}/B_t`, `B_t = ∑_j θ_{j,t} φ_{j,t}`,
 starting from `θ_{j,0} = (x0_j + ℓ_j (g_0 - 1))/g_0`. Claims clear
 exactly when `s_t = B_t/(1 + (1 - B_t)(g_{t+1} - 1))`, so the map sends
 `K_{t+1}` to that rate times `f_t`. The rate never exceeds `B_t`, so
-human wealth stays bounded by `gmax` with no tail argument. In the
-recursion for `g` the rate is capped at `shi`, which never binds at a
-fixed point.
+human wealth stays bounded by `gmax = 1/((1-shi) amin)`. In the
+recursion for `g` the product `s_t h_{t+1}` is capped at `shi/(1-shi)`,
+which never binds at a fixed point (`gT_fix`). In the limit the bounded
+solution of `h_t = c_t + q_t h_{t+1}` is the value of the wage series
+(`hasSum_of_rec`), because wages over capital income stay above a positive
+constant on the capital range.
 
 ## Results
 
@@ -51,13 +54,20 @@ fixed point.
   balance. Each household's saved fraction is its CRRA one-step optimum
   (`dated_crra_bellman`), and its whole plan beats every plan with the same
   starting claims, claims never negative and the same budget, over any
-  horizon, up to a tail that tends to zero (`household_plan_optimal`,
+  horizon, up to a tail that tends to zero. The rival plans cannot borrow,
+  so a household's own plan, if it borrows, is compared only with plans
+  that do not (`household_plan_optimal`,
   `tailJ_tendsto`, from the generic `crra_plan_optimal` and
   `crra_tail_le`, which reuse `CrraGeneralSigma.crra_supergradient_general`).
 - `no_borrowing` (**PROVED**): no household borrows when all share one
   curvature, labour sits with the most patient, and each household with
   labour starts with claims of at least `ℓ_j (1 - 1/gmax)`.
-  `FjL_nonneg_iff` gives the exact condition in general.
+  `FjL_nonneg_iff` gives the exact condition in general. At ordinary
+  patience this start condition is weak: with `shi = 0.95` and
+  `amin = 1/3`, `gmax = 60`, so a household with labour must start with
+  claims of about 98% of its labour share. That is a loose bound, not an
+  economic need; the exact condition uses the actual ratio of wealth to
+  capital income at each date.
 - `one_chain_milestone` (**PROVED**): with output `outR` (capacity-bound
   compute at its market price) and the institution's levy path `lamI`, the
   milestone chain holds at every date on the same path: events, evidence,
@@ -69,6 +79,11 @@ fixed point.
   second holding all the labour and starting with `3/4` of the claims. It
   applies `one_chain_milestone`, and gives a path where that worker holds
   strictly positive claims at every date.
+- `patient_witness` (**PROVED**, non-vacuity of the wider conditions):
+  patience `1/2` and `3/5`, the cap `shi = 9/10` above capital's share
+  `2/3`. The conditions hold, no cap below capital's share can hold for
+  this economy (`witQ_beyond_capital_share`), and `one_chain_milestone`
+  applies.
 
 ## NEGATIVE
 
@@ -85,7 +100,8 @@ fixed point.
 Output `Y` positive, increasing and continuous; depreciation in `[0,1]`;
 labour shares nonnegative and summing to one; the levy share `λ_t` in
 `[0, lbar]` with `α + γ + lbar < 1`; the cap `shi` above every
-`k^{1/σ_j}` and below `amin = α/(1-γ)`; curvatures positive and not one.
+`k^{1/σ_j}` and below one; curvatures positive and not one. Saved
+fractions may exceed capital's share `amin = α/(1-γ)`.
 Any levy path whose share stays at most `lbar` is allowed. In the witness
 `lamI` is `1/8` at every date on every disturbance path without a cost
 surge, and `lbar = 1/8`.
@@ -133,18 +149,21 @@ noncomputable def aR (t : ℕ) (K : ℝ) : ℝ := capI E K / fR E t K
 noncomputable def amin : ℝ := E.P.α / (1 - E.P.γ)
 
 /-- The bound on the ratio of total wealth to capital income. -/
-noncomputable def gmax : ℝ := (1 - E.shi) / (amin E - E.shi)
+noncomputable def gmax : ℝ := 1 / ((1 - E.shi) * amin E)
+
+/-- The cap on the saving rate times human wealth, `shi/(1-shi)`. It never
+binds at a fixed point. -/
+noncomputable def capP : ℝ := E.shi / (1 - E.shi)
 
 variable {T : ℕ} (Kv : Fin T → ℝ)
 
-/-- The saving rate out of resources, capped at `shi`. -/
-noncomputable def sC (t : ℕ) : ℝ :=
-  min (kPath E.P Kv (t + 1) / fR E t (kPath E.P Kv t)) E.shi
+/-- The saving rate out of resources. -/
+noncomputable def sC (t : ℕ) : ℝ := kPath E.P Kv (t + 1) / fR E t (kPath E.P Kv t)
 
 /-- The ratio of total wealth to capital income with `n` dates to go. -/
 noncomputable def gH : ℕ → ℕ → ℝ
   | 0, t => 1 / aR E t (kPath E.P Kv t)
-  | n + 1, t => (1 + sC E Kv t * (gH n (t + 1) - 1)) / aR E t (kPath E.P Kv t)
+  | n + 1, t => (1 + min (sC E Kv t * (gH n (t + 1) - 1)) (capP E)) / aR E t (kPath E.P Kv t)
 
 /-- The ratio at date `t` at horizon `T`. -/
 noncomputable def gT (t : ℕ) : ℝ := gH E Kv (T - t) t
@@ -186,7 +205,7 @@ structure OHyp (E : Econ I κ J) (m M ρlo k lbar : ℝ) : Prop where
   lam_le : ∀ t, E.lam t ≤ lbar
   levy : E.P.α + E.P.γ + lbar < 1
   shi_ge : ∀ i, k ^ (1 / E.σ i) ≤ E.shi
-  shi_lt : E.shi < amin E
+  shi_lt : E.shi < 1
   top : E.shi * ((1 - E.P.γ) * E.Y M + (1 - E.P.δ) * M) ≤ M
   bot : m ≤ ρlo / (1 + ρlo) / gmax E * ((1 - E.P.γ - lbar) * E.Y m + (1 - E.P.δ) * m)
 
@@ -271,19 +290,11 @@ theorem shi_pos : 0 < E.shi := by
 
 theorem gmax_ge : 1 / amin E ≤ gmax E := by
   have ha := amin_pos H
-  have ha1 := amin_lt_one H
   have hs := shi_pos H
   have hsl := H.shi_lt
   unfold gmax
-  rw [div_le_div_iff₀ ha (by linarith)]
+  apply one_div_le_one_div_of_le (mul_pos (by linarith) ha)
   nlinarith
-
-omit [Nonempty I] in
-theorem gmax_eq : amin E * gmax E = 1 + E.shi * (gmax E - 1) := by
-  have hsl := H.shi_lt
-  unfold gmax
-  field_simp [show amin E - E.shi ≠ 0 by linarith]
-  ring
 
 theorem gmax_ge_one : 1 ≤ gmax E := by
   have ha := amin_pos H
@@ -291,6 +302,17 @@ theorem gmax_ge_one : 1 ≤ gmax E := by
   have := gmax_ge H
   have : 1 ≤ 1 / amin E := by rw [le_div_iff₀ ha]; linarith
   linarith
+
+theorem capP_nonneg : 0 ≤ capP E := div_nonneg (shi_pos H).le (by linarith [H.shi_lt])
+
+omit [Nonempty I] in
+/-- `(1 + capP)/amin = gmax`. -/
+theorem capP_gmax : (1 + capP E) / amin E = gmax E := by
+  have hsl := H.shi_lt
+  have ha := amin_pos H
+  unfold capP gmax
+  field_simp [show 1 - E.shi ≠ 0 by linarith]
+  ring
 
 variable {T : ℕ} {Kv : Fin T → ℝ}
 
@@ -302,11 +324,9 @@ omit [Nonempty I] in
 theorem kP_pos (hKv : Kv ∈ box T m M) (t : ℕ) : 0 < kPath E.P Kv t :=
   kPath_pos H.r.base hKv t
 
+omit [Nonempty I] in
 theorem sC_nonneg (hKv : Kv ∈ box T m M) (t : ℕ) : 0 ≤ sC E Kv t :=
-  le_min (div_pos (kP_pos H hKv (t + 1)) (fR_pos H t (kP_pos H hKv t))).le (shi_pos H).le
-
-omit H [Nonempty I] in
-theorem sC_le (t : ℕ) : sC E Kv t ≤ E.shi := min_le_right _ _
+  (div_pos (kP_pos H hKv (t + 1)) (fR_pos H t (kP_pos H hKv t))).le
 
 theorem gH_bounds (hKv : Kv ∈ box T m M) : ∀ n t, 1 ≤ gH E Kv n t ∧ gH E Kv n t ≤ gmax E
   | 0, t => by
@@ -318,26 +338,24 @@ theorem gH_bounds (hKv : Kv ∈ box T m M) : ∀ n t, 1 ≤ gH E Kv n t ∧ gH E
       refine ⟨by rw [le_div_iff₀ ha]; linarith, le_trans ?_ (gmax_ge H)⟩
       exact one_div_le_one_div_of_le hamin hge
   | n + 1, t => by
-      obtain ⟨h1, h2⟩ := gH_bounds hKv n (t + 1)
+      obtain ⟨h1, -⟩ := gH_bounds hKv n (t + 1)
       have ha := aR_pos H t (kP_pos H hKv t)
       have ha1 := aR_lt_one H t (kP_pos H hKv t)
       have hge := aR_ge H t (kP_pos H hKv t)
       have hs0 := sC_nonneg H hKv t
-      have hs1 := sC_le (E := E) (Kv := Kv) t
       have hamin := amin_pos H
-      have hg := gmax_eq H
-      show 1 ≤ (1 + sC E Kv t * (gH E Kv n (t + 1) - 1)) / aR E t (kPath E.P Kv t) ∧
-        (1 + sC E Kv t * (gH E Kv n (t + 1) - 1)) / aR E t (kPath E.P Kv t) ≤ gmax E
-      have hnum : 1 ≤ 1 + sC E Kv t * (gH E Kv n (t + 1) - 1) := by nlinarith
-      have hnum2 : 1 + sC E Kv t * (gH E Kv n (t + 1) - 1) ≤ 1 + E.shi * (gmax E - 1) := by
-        have := mul_le_mul hs1 (by linarith : gH E Kv n (t + 1) - 1 ≤ gmax E - 1)
-          (by linarith) (shi_pos H).le
-        linarith
+      have hc0 := capP_nonneg H
+      show 1 ≤ (1 + min (sC E Kv t * (gH E Kv n (t + 1) - 1)) (capP E)) / aR E t (kPath E.P Kv t) ∧
+        (1 + min (sC E Kv t * (gH E Kv n (t + 1) - 1)) (capP E)) / aR E t (kPath E.P Kv t)
+          ≤ gmax E
+      have hm0 : 0 ≤ min (sC E Kv t * (gH E Kv n (t + 1) - 1)) (capP E) :=
+        le_min (mul_nonneg hs0 (by linarith)) hc0
+      have hm1 : min (sC E Kv t * (gH E Kv n (t + 1) - 1)) (capP E) ≤ capP E := min_le_right _ _
       refine ⟨by rw [le_div_iff₀ ha]; linarith, ?_⟩
-      rw [div_le_iff₀ ha]
-      have : amin E * gmax E ≤ aR E t (kPath E.P Kv t) * gmax E :=
-        mul_le_mul_of_nonneg_right hge (by linarith [gmax_ge_one H])
-      linarith
+      rw [← capP_gmax H]
+      calc (1 + min (sC E Kv t * (gH E Kv n (t + 1) - 1)) (capP E)) / aR E t (kPath E.P Kv t)
+          ≤ (1 + capP E) / aR E t (kPath E.P Kv t) := div_le_div_of_nonneg_right (by linarith) ha.le
+        _ ≤ (1 + capP E) / amin E := div_le_div_of_nonneg_left (by linarith) hamin hge
 
 /-- The saved fraction never exceeds `shi`. -/
 theorem phi_le (hKv : Kv ∈ box T m M) (j : I) (t : ℕ) : phi E Kv j t ≤ E.shi := by
@@ -425,7 +443,7 @@ theorem rate_bounds (hKv : Kv ∈ box T m M) (t : ℕ) :
   obtain ⟨hB0, hB1⟩ := Bt_bounds H hKv t
   obtain ⟨hg1, hg2⟩ := gT_bounds H hKv (t + 1)
   have hφ0 : 0 < ρlo / (1 + ρlo) := div_pos H.r.base.ρlo_pos (by linarith [H.r.base.ρlo_pos])
-  have hshi1 : E.shi < 1 := lt_trans H.shi_lt (amin_lt_one H)
+  have hshi1 : E.shi < 1 := H.shi_lt
   have hd1 : 1 ≤ 1 + (1 - Bt E Kv t) * (gT E Kv (t + 1) - 1) := by nlinarith
   have hd2 : 1 + (1 - Bt E Kv t) * (gT E Kv (t + 1) - 1) ≤ gmax E := by nlinarith
   constructor
@@ -482,16 +500,17 @@ theorem aR_contOn (t : ℕ) : ContinuousOn (aR E t) (Ioi 0) :=
 
 theorem sC_contOn (t : ℕ) : ContinuousOn (fun Kv : Fin T → ℝ => sC E Kv t) (box T m M) :=
   (((kPath_cont (t + 1)).continuousOn).div (comp_kPath H.r.base (fR_contOn H t) t)
-    fun _ hKv => (fR_pos H t (kP_pos H hKv t)).ne').inf continuousOn_const
+    fun _ hKv => (fR_pos H t (kP_pos H hKv t)).ne')
 
 theorem gH_contOn : ∀ n t, ContinuousOn (fun Kv : Fin T → ℝ => gH E Kv n t) (box T m M)
   | 0, t => continuousOn_const.div (comp_kPath H.r.base (aR_contOn H t) t)
       fun _ hKv => (aR_pos H t (kP_pos H hKv t)).ne'
   | n + 1, t => by
       show ContinuousOn (fun Kv : Fin T → ℝ =>
-        (1 + sC E Kv t * (gH E Kv n (t + 1) - 1)) / aR E t (kPath E.P Kv t)) (box T m M)
-      exact (continuousOn_const.add ((sC_contOn H t).mul ((gH_contOn n (t + 1)).sub
-        continuousOn_const))).div (comp_kPath H.r.base (aR_contOn H t) t)
+        (1 + min (sC E Kv t * (gH E Kv n (t + 1) - 1)) (capP E)) / aR E t (kPath E.P Kv t))
+        (box T m M)
+      exact (continuousOn_const.add (((sC_contOn H t).mul ((gH_contOn n (t + 1)).sub
+        continuousOn_const)).inf continuousOn_const)).div (comp_kPath H.r.base (aR_contOn H t) t)
         fun _ hKv => (aR_pos H t (kP_pos H hKv t)).ne'
 
 theorem gT_contOn (t : ℕ) : ContinuousOn (fun Kv : Fin T → ℝ => gT E Kv t) (box T m M) :=
@@ -525,7 +544,7 @@ theorem Phi_contOn : ContinuousOn (Phi E (T := T)) (box T m M) := by
     (comp_kPath H.r.base (fR_contOn H t) t)
   obtain ⟨hB0, hB1⟩ := Bt_bounds H hKv t
   obtain ⟨hg1, -⟩ := gT_bounds H hKv (t + 1)
-  have hshi1 : E.shi < 1 := lt_trans H.shi_lt (amin_lt_one H)
+  have hshi1 : E.shi < 1 := H.shi_lt
   have : 0 < 1 + (1 - Bt E Kv t) * (gT E Kv (t + 1) - 1) := by nlinarith
   exact this.ne'
 
@@ -548,41 +567,95 @@ theorem fixed_point_exists {E : Econ I κ J} {m M ρlo k lbar : ℝ} (H : OHyp E
   obtain ⟨v, hv⟩ := FixedPointToolkit.brouwer_interface (box T m M) hcvx hcpt hne f
   exact ⟨v.1, v.2, congrArg Subtype.val hv⟩
 
-/-! ## Human wealth as a finite sum -/
-
-section Sum
-
-variable (E : Econ I κ J) {T : ℕ} (Kv : Fin T → ℝ)
-
-/-- Wages over capital income at date `t`. -/
-noncomputable def cK (t : ℕ) : ℝ := 1 / aR E t (kPath E.P Kv t) - 1
-
-/-- The capped saving rate over the capital-income share. -/
-noncomputable def qK (t : ℕ) : ℝ := sC E Kv t / aR E t (kPath E.P Kv t)
+/-! ## The cap never binds at a fixed point -/
 
 omit [Nonempty I] in
-theorem gH_eq_sum : ∀ n t, gH E Kv n t
-    = 1 + ∑ k ∈ range (n + 1), cK E Kv (t + k) * ∏ u ∈ range k, qK E Kv (t + u)
-  | 0, t => by simp [gH, cK]
-  | n + 1, t => by
-      rw [Finset.sum_range_succ']
-      have e : ∀ k ∈ range (n + 1), cK E Kv (t + (k + 1)) * ∏ u ∈ range (k + 1), qK E Kv (t + u)
-          = qK E Kv t * (cK E Kv (t + 1 + k) * ∏ u ∈ range k, qK E Kv (t + 1 + u)) := by
-        intro k _
-        rw [Finset.prod_range_succ']
-        have h1 : t + (k + 1) = t + 1 + k := by omega
-        have h2 : ∏ u ∈ range k, qK E Kv (t + (u + 1)) = ∏ u ∈ range k, qK E Kv (t + 1 + u) :=
-          Finset.prod_congr rfl fun u _ => by congr 1; omega
-        rw [h1, h2]
-        simp only [add_zero]
-        ring
-      rw [Finset.sum_congr rfl e, ← Finset.mul_sum, ← sub_eq_iff_eq_add'.mpr (gH_eq_sum n (t + 1))]
-      show (1 + sC E Kv t * (gH E Kv n (t + 1) - 1)) / aR E t (kPath E.P Kv t) = _
-      unfold qK cK
-      simp only [add_zero, Finset.prod_range_zero, mul_one]
-      ring
+/-- With `0 ≤ B ≤ shi < 1` and `x ≥ 0`, `B x/(1 + (1-B) x) ≤ shi/(1-shi)`. -/
+theorem rate_mul_le {B shi x : ℝ} (hB0 : 0 ≤ B) (hB : B ≤ shi) (hs : shi < 1) (hx : 0 ≤ x) :
+    B / (1 + (1 - B) * x) * x ≤ shi / (1 - shi) := by
+  have hd : 0 < 1 + (1 - B) * x := by nlinarith
+  rw [div_mul_eq_mul_div, div_le_div_iff₀ hd (by linarith)]
+  have h1 : B * (1 - shi) ≤ shi * (1 - B) := by nlinarith
+  nlinarith [mul_le_mul_of_nonneg_right h1 hx]
 
-end Sum
+/-- **At a fixed point the recursion for `g` holds without the cap.** -/
+theorem gT_fix {E : Econ I κ J} {m M ρlo k lbar : ℝ} (H : OHyp E m M ρlo k lbar) {T : ℕ}
+    {Kv : Fin T → ℝ} (hKv : Kv ∈ box T m M) (hfix : Phi E Kv = Kv) {t : ℕ} (ht : t < T) :
+    gT E Kv t = (1 + sC E Kv t * (gT E Kv (t + 1) - 1)) / aR E t (kPath E.P Kv t) := by
+  have hT : T - t = (T - (t + 1)) + 1 := by omega
+  unfold gT
+  rw [hT]
+  show (1 + min (sC E Kv t * (gH E Kv (T - (t + 1)) (t + 1) - 1)) (capP E))
+      / aR E t (kPath E.P Kv t) = _
+  congr 2
+  apply min_eq_left
+  have hs : sC E Kv t = Bt E Kv t / (1 + (1 - Bt E Kv t) * (gT E Kv (t + 1) - 1)) := by
+    have e : kPath E.P Kv (t + 1) = Kv ⟨t, ht⟩ := by simp [kPath, show t + 1 ≤ T by omega]
+    unfold sC
+    rw [e, ← congrFun hfix ⟨t, ht⟩]
+    show Phi E Kv ⟨t, ht⟩ / _ = _
+    unfold Phi
+    field_simp [(fR_pos H t (kP_pos H hKv t)).ne']
+  rw [hs]
+  have hB := Bt_bounds H hKv t
+  have hg := (gT_bounds H hKv (t + 1)).1
+  show _ * (gT E Kv (t + 1) - 1) ≤ capP E
+  exact rate_mul_le (le_trans (div_pos H.r.base.ρlo_pos (by linarith [H.r.base.ρlo_pos])).le hB.1)
+    hB.2 H.shi_lt (by linarith)
+
+/-- **A bounded solution of `h_t = c_t + q_t h_{t+1}` is the value of the
+series**, when `c` is bounded below by a positive constant. -/
+theorem hasSum_of_rec {c q h : ℕ → ℝ} {c0 Hb : ℝ} (hc0 : 0 < c0) (hc : ∀ t, c0 ≤ c t)
+    (hq : ∀ t, 0 ≤ q t) (hh0 : ∀ t, 0 ≤ h t) (hhb : ∀ t, h t ≤ Hb)
+    (hrec : ∀ t, h t = c t + q t * h (t + 1)) (t : ℕ) :
+    HasSum (fun k => c (t + k) * ∏ u ∈ range k, q (t + u)) (h t) := by
+  set P : ℕ → ℝ := fun k => ∏ u ∈ range k, q (t + u) with hP
+  have hP0 : ∀ k, 0 ≤ P k := fun k => Finset.prod_nonneg fun u _ => hq _
+  have hPs : ∀ k, P (k + 1) = P k * q (t + k) := fun k => by simp [hP, Finset.prod_range_succ]
+  have hsplit : ∀ N, h t = (∑ k ∈ range N, c (t + k) * P k) + P N * h (t + N) := by
+    intro N
+    induction N with
+    | zero => simp [hP]
+    | succ N ih =>
+      rw [Finset.sum_range_succ, hPs, ih, hrec (t + N)]
+      rw [show t + (N + 1) = t + N + 1 by omega]
+      ring
+  have hge : ∀ s, c s ≤ h s := fun s => by
+    have := mul_nonneg (hq s) (hh0 (s + 1)); rw [hrec s]; linarith
+  have hHb : c0 ≤ Hb := le_trans (hc 0) (le_trans (hge 0) (hhb 0))
+  have hHbp : 0 < Hb := lt_of_lt_of_le hc0 hHb
+  set ρ := 1 - c0 / Hb with hρ
+  have hρ0 : 0 ≤ ρ := by rw [hρ, sub_nonneg, div_le_one hHbp]; exact hHb
+  have hρ1 : ρ < 1 := by rw [hρ]; have := div_pos hc0 hHbp; linarith
+  have hstep : ∀ s, q s * h (s + 1) ≤ ρ * h s := fun s => by
+    have e := hrec s
+    have h1 : c0 / Hb * h s ≤ c0 := by
+      rw [div_mul_eq_mul_div, div_le_iff₀ hHbp]
+      exact mul_le_mul_of_nonneg_left (hhb s) hc0.le
+    have := hc s
+    rw [hρ]; nlinarith
+  have htail : ∀ N, P N * h (t + N) ≤ ρ ^ N * h t := by
+    intro N
+    induction N with
+    | zero => simp [hP]
+    | succ N ih =>
+      rw [hPs, show t + (N + 1) = t + N + 1 by omega, mul_assoc]
+      calc P N * (q (t + N) * h (t + N + 1)) ≤ P N * (ρ * h (t + N)) :=
+            mul_le_mul_of_nonneg_left (hstep _) (hP0 N)
+        _ = ρ * (P N * h (t + N)) := by ring
+        _ ≤ ρ * (ρ ^ N * h t) := mul_le_mul_of_nonneg_left ih hρ0
+        _ = ρ ^ (N + 1) * h t := by ring
+  rw [hasSum_iff_tendsto_nat_of_nonneg (fun k => mul_nonneg (le_trans hc0.le (hc _)) (hP0 k))]
+  have hlim : Tendsto (fun N => P N * h (t + N)) atTop (𝓝 0) := by
+    refine squeeze_zero (fun N => mul_nonneg (hP0 N) (hh0 _)) htail ?_
+    simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one hρ0 hρ1).mul_const (h t)
+  have : Tendsto (fun N => h t - P N * h (t + N)) atTop (𝓝 (h t - 0)) :=
+    tendsto_const_nhds.sub hlim
+  rw [sub_zero] at this
+  refine this.congr fun N => ?_
+  have := hsplit N
+  simp only [hP] at this ⊢
+  linarith
 
 /-! ## The infinite-horizon objects -/
 
@@ -596,8 +669,8 @@ noncomputable def fL (t : ℕ) : ℝ := fR E t (L t)
 /-- The capital-income share along the path. -/
 noncomputable def aL (t : ℕ) : ℝ := aR E t (L t)
 
-/-- The capped saving rate along the path. -/
-noncomputable def sS (t : ℕ) : ℝ := min (L (t + 1) / fL E L t) E.shi
+/-- The saving rate along the path. -/
+noncomputable def sS (t : ℕ) : ℝ := L (t + 1) / fL E L t
 
 /-- Wages over capital income. -/
 noncomputable def cI (t : ℕ) : ℝ := 1 / aL E L t - 1
@@ -629,7 +702,9 @@ noncomputable def BtL (t : ℕ) : ℝ := ∑ j, thL E L j t * phiL E L j t
 /-- **An infinite-horizon equilibrium capital path.** -/
 def IsOneEq (m M : ℝ) : Prop :=
   L 0 = E.P.K0 ∧ (∀ t, L t ∈ Icc m M) ∧
-  ∀ t, L (t + 1) = BtL E L t / (1 + (1 - BtL E L t) * hI E L (t + 1)) * fL E L t
+  (∀ t, L (t + 1) = BtL E L t / (1 + (1 - BtL E L t) * hI E L (t + 1)) * fL E L t) ∧
+  -- human wealth is a convergent value
+  ∀ t, Summable fun k => cI E L (t + k) * ∏ u ∈ range k, qI E L (t + u)
 
 end Inf
 
@@ -661,179 +736,189 @@ theorem tendsto_aR (t : ℕ) :
 
 omit [Nonempty I] in
 theorem tendsto_sC (t : ℕ) : Tendsto (fun n => sC E (Kv n) t) atTop (𝓝 (sS E L t)) :=
-  ((hL (t + 1)).div (tendsto_fR H hbox hL t) (fR_pos H t (Lpos H hbox hL t)).ne').min
-    tendsto_const_nhds
+  (hL (t + 1)).div (tendsto_fR H hbox hL t) (fR_pos H t (Lpos H hbox hL t)).ne'
 
-omit [Nonempty I] in
-theorem tendsto_cK (t : ℕ) : Tendsto (fun n => cK E (Kv n) t) atTop (𝓝 (cI E L t)) :=
-  (tendsto_const_nhds.div (tendsto_aR H hbox hL t) (aR_pos H t (Lpos H hbox hL t)).ne').sub
-    tendsto_const_nhds
+omit [Nonempty I] hbox hL in
+/-- Wages over capital income are bounded below on the capital range. -/
+theorem cI_lower (L' : ℕ → ℝ) (hL' : ∀ t, L' t ∈ Icc m M) (t : ℕ) :
+    (1 - E.P.γ - lbar - E.P.α) * E.Y m / capI E M ≤ cI E L' t := by
+  have hm := H.r.base.m_pos
+  have hK := lt_of_lt_of_le hm (hL' t).1
+  have hMpos : 0 < M := lt_of_lt_of_le hK (hL' t).2
+  have hcap : 0 < capI E (L' t) := by
+    unfold capI
+    have := mul_pos H.r.base.reg.α_pos (H.Y_pos hK)
+    have := mul_nonneg (one_sub_delta H) hK.le
+    linarith
+  have hcapM : capI E (L' t) ≤ capI E M := by
+    unfold capI
+    have := H.Y_mono hK (hL' t).2
+    have := mul_le_mul_of_nonneg_left (hL' t).2 (one_sub_delta H)
+    nlinarith [H.r.base.reg.α_pos]
+  have hYm : E.Y m ≤ E.Y (L' t) := H.Y_mono hm (hL' t).1
+  have hgap : 0 ≤ 1 - E.P.γ - lbar - E.P.α := by linarith [H.levy]
+  have e : cI E L' t = (1 - E.P.γ - E.lam t - E.P.α) * E.Y (L' t) / capI E (L' t) := by
+    unfold cI aL aR
+    rw [one_div_div, div_sub_one hcap.ne']
+    congr 1
+    unfold fR capI; ring
+  rw [e]
+  have hlam := H.lam_le t
+  have h1 : (1 - E.P.γ - lbar - E.P.α) * E.Y m ≤ (1 - E.P.γ - E.lam t - E.P.α) * E.Y (L' t) :=
+    mul_le_mul (by linarith) hYm (le_of_lt (H.Y_pos hm)) (by linarith [gap_pos H t])
+  calc (1 - E.P.γ - lbar - E.P.α) * E.Y m / capI E M
+      ≤ (1 - E.P.γ - lbar - E.P.α) * E.Y m / capI E (L' t) :=
+        div_le_div_of_nonneg_left (mul_nonneg hgap (H.Y_pos hm).le) hcap hcapM
+    _ ≤ _ := div_le_div_of_nonneg_right h1 hcap.le
 
-omit [Nonempty I] in
-theorem tendsto_qK (t : ℕ) : Tendsto (fun n => qK E (Kv n) t) atTop (𝓝 (qI E L t)) :=
-  (tendsto_sC H hbox hL t).div (tendsto_aR H hbox hL t) (aR_pos H t (Lpos H hbox hL t)).ne'
-
-omit [Nonempty I] hL in
-theorem cK_bounds (n t : ℕ) : 0 ≤ cK E (Kv n) t ∧ cK E (Kv n) t ≤ 1 / amin E - 1 := by
-  have hK := kP_pos H (hbox n) t
-  have ha := aR_pos H t hK
-  have ha1 := aR_lt_one H t hK
-  have hge := aR_ge H t hK
-  unfold cK
-  refine ⟨by rw [sub_nonneg, le_div_iff₀ ha]; linarith, ?_⟩
-  have := one_div_le_one_div_of_le (amin_pos H) hge
+omit [Nonempty I] hbox hL in
+theorem cI_lower_pos : 0 < (1 - E.P.γ - lbar - E.P.α) * E.Y m / capI E M := by
+  have hm := H.r.base.m_pos
+  have hMpos : 0 < M := lt_of_lt_of_le hm (le_trans H.r.base.m_le H.r.base.le_M)
+  refine div_pos (mul_pos (by linarith [H.levy]) (H.Y_pos hm)) ?_
+  unfold capI
+  have := mul_pos H.r.base.reg.α_pos (H.Y_pos hMpos)
+  have := mul_nonneg (one_sub_delta H) hMpos.le
   linarith
 
-omit hL in
-theorem qK_bounds (n t : ℕ) : 0 ≤ qK E (Kv n) t ∧ qK E (Kv n) t ≤ E.shi / amin E := by
-  have hK := kP_pos H (hbox n) t
-  have ha := aR_pos H t hK
-  have hge := aR_ge H t hK
-  have hs0 := sC_nonneg H (hbox n) t
-  have hs1 := sC_le (E := E) (Kv := Kv n) t
-  unfold qK
-  refine ⟨div_nonneg hs0 ha.le, ?_⟩
-  calc sC E (Kv n) t / aR E t (kPath E.P (Kv n) t) ≤ E.shi / aR E t (kPath E.P (Kv n) t) :=
-        div_le_div_of_nonneg_right hs1 ha.le
-    _ ≤ E.shi / amin E := div_le_div_of_nonneg_left (shi_pos H).le (amin_pos H) hge
+variable (hfix : ∀ n, Phi E (Kv n) = Kv n) {G : ℕ → ℝ}
+  (hG : ∀ t, Tendsto (fun n => gT E (Kv n) t) atTop (𝓝 (G t)))
+include hfix hG
+
+omit hfix hL in
+theorem G_bounds (t : ℕ) : 1 ≤ G t ∧ G t ≤ gmax E :=
+  ⟨ge_of_tendsto (hG t) (Eventually.of_forall fun n => (gT_bounds H (hbox n) t).1),
+    le_of_tendsto (hG t) (Eventually.of_forall fun n => (gT_bounds H (hbox n) t).2)⟩
 
 include hT in
-/-- **Human wealth converges (Tannery).** -/
+theorem G_rec (t : ℕ) :
+    G t = (1 + sS E L t * (G (t + 1) - 1)) / aL E L t := by
+  have hlim : Tendsto (fun n => (1 + sC E (Kv n) t * (gT E (Kv n) (t + 1) - 1))
+      / aR E t (kPath E.P (Kv n) t)) atTop (𝓝 ((1 + sS E L t * (G (t + 1) - 1)) / aL E L t)) :=
+    (tendsto_const_nhds.add ((tendsto_sC H hbox hL t).mul ((hG (t + 1)).sub tendsto_const_nhds))).div
+      (tendsto_aR H hbox hL t) (aR_pos H t (Lpos H hbox hL t)).ne'
+  refine tendsto_nhds_unique (hG t) (hlim.congr' ?_)
+  filter_upwards [hT.eventually_ge_atTop (t + 1)] with n hn
+  exact (gT_fix H (hbox n) (hfix n) (t := t) (by omega)).symm
+
+
+include hT in
+/-- **Human wealth is the limit of the horizon ratios, and the value of the
+wage series.** -/
+theorem hI_hasSum (t : ℕ) :
+    HasSum (fun k => cI E L (t + k) * ∏ u ∈ range k, qI E L (t + u)) (G t - 1) := by
+  refine hasSum_of_rec (c := cI E L) (q := qI E L) (h := fun t => G t - 1)
+    (cI_lower_pos H) (cI_lower H L (Lm H hbox hL)) (fun t => ?_)
+    (fun t => by linarith [(G_bounds H hbox hG t).1]) (fun t => sub_le_sub_right (G_bounds H hbox hG t).2 1)
+    (fun t => ?_) t
+  · exact div_nonneg (div_nonneg (Lpos H hbox hL (t + 1)).le (fR_pos H t (Lpos H hbox hL t)).le)
+      (aR_pos H t (Lpos H hbox hL t)).le
+  · have hr := G_rec H hT hbox hL hfix hG t
+    have ha := aR_pos H t (Lpos H hbox hL t)
+    unfold cI qI
+    show G t - 1 = 1 / aL E L t - 1 + sS E L t / aL E L t * (G (t + 1) - 1)
+    rw [hr]
+    unfold aL at ha ⊢
+    field_simp
+    ring
+
+include hT in
+/-- **Human wealth converges.** -/
 theorem tendsto_gT (t : ℕ) :
     Tendsto (fun n => gT E (Kv n) t) atTop (𝓝 (1 + hI E L t)) := by
-  set cmax := 1 / amin E - 1
-  set qmax := E.shi / amin E
-  have hq0 : 0 ≤ qmax := div_nonneg (shi_pos H).le (amin_pos H).le
-  have hq1 : qmax < 1 := by rw [div_lt_one (amin_pos H)]; exact H.shi_lt
-  let f : ℕ → ℕ → ℝ := fun n k =>
-    if k < T n - t + 1 then cK E (Kv n) (t + k) * ∏ u ∈ range k, qK E (Kv n) (t + u) else 0
-  have hf : ∀ n, gT E (Kv n) t = 1 + ∑' k, f n k := by
-    intro n
-    unfold gT
-    rw [gH_eq_sum, tsum_eq_sum (s := range (T n - t + 1))]
-    · congr 1
-      refine Finset.sum_congr rfl fun k hk => ?_
-      simp only [f]
-      split_ifs with h
-      · rfl
-      · exact absurd (Finset.mem_range.mp hk) h
-    · intro k hk
-      simp only [f]
-      split_ifs with h
-      · exact absurd (Finset.mem_range.mpr h) hk
-      · rfl
-  simp only [hf]
-  refine tendsto_const_nhds.add (tendsto_tsum_of_dominated_convergence
-    (bound := fun k => cmax * qmax ^ k)
-    ((summable_geometric_of_lt_one hq0 hq1).mul_left _) (fun k => ?_)
-    (Eventually.of_forall fun n k => ?_))
-  · refine ((tendsto_cK H hbox hL (t + k)).mul
-      (tendsto_finsetProd _ fun u _ => tendsto_qK H hbox hL (t + u))).congr' ?_
-    filter_upwards [hT.eventually_ge_atTop (k + t + 1)] with n hn
-    simp only [f]
-    split_ifs with h
-    · rfl
-    · exact absurd (by omega : k < T n - t + 1) h
-  · simp only [f]
-    split_ifs
-    · have hc := cK_bounds H hbox n (t + k)
-      have hp0 : 0 ≤ ∏ u ∈ range k, qK E (Kv n) (t + u) :=
-        Finset.prod_nonneg fun u _ => (qK_bounds H hbox n (t + u)).1
-      have hp : ∏ u ∈ range k, qK E (Kv n) (t + u) ≤ qmax ^ k := by
-        calc ∏ u ∈ range k, qK E (Kv n) (t + u) ≤ ∏ _u ∈ range k, qmax :=
-              Finset.prod_le_prod₀ (fun u _ => (qK_bounds H hbox n (t + u)).1)
-                (fun u _ => (qK_bounds H hbox n (t + u)).2)
-          _ = qmax ^ k := by rw [Finset.prod_const, Finset.card_range]
-      rw [Real.norm_of_nonneg (mul_nonneg hc.1 hp0)]
-      exact mul_le_mul hc.2 hp hp0 (le_trans hc.1 hc.2)
-    · simp only [norm_zero]
-      exact mul_nonneg (le_trans (cK_bounds H hbox 0 0).1 (cK_bounds H hbox 0 0).2)
-        (pow_nonneg hq0 _)
+  have e : hI E L t = G t - 1 := (hI_hasSum H hT hbox hL hfix hG t).tsum_eq
+  rw [e, add_sub_cancel]
+  exact hG t
 
 include hT in
 theorem hI_bounds (t : ℕ) : 0 ≤ hI E L t ∧ 1 + hI E L t ≤ gmax E := by
-  have h1 := tendsto_gT H hT hbox hL t
+  have h1 := tendsto_gT H hT hbox hL hfix hG t
   have hlo : 1 ≤ 1 + hI E L t :=
     ge_of_tendsto h1 (Eventually.of_forall fun n => (gT_bounds H (hbox n) t).1)
   have hhi : 1 + hI E L t ≤ gmax E :=
     le_of_tendsto h1 (Eventually.of_forall fun n => (gT_bounds H (hbox n) t).2)
   exact ⟨by linarith, hhi⟩
 
+omit hfix hG in
 include hT in
 omit [Nonempty I] in
 theorem tendsto_phi (j : I) (t : ℕ) :
     Tendsto (fun n => phi E (Kv n) j t) atTop (𝓝 (phiL E L j t)) :=
   tendsto_sF H.r hT hbox hL j t
 
+omit hfix hG in
 omit [Nonempty I] in
 theorem phiL_pos (j : I) (t : ℕ) : 0 < phiL E L j t := sL_pos H.r hbox hL j t
 
 include hT in
 theorem tendsto_th0 (j : I) : Tendsto (fun n => th0 E (Kv n) j) atTop (𝓝 (th0L E L j)) := by
-  have hg := tendsto_gT H hT hbox hL 0
-  have hpos : 0 < 1 + hI E L 0 := by linarith [(hI_bounds H hT hbox hL 0).1]
+  have hg := tendsto_gT H hT hbox hL hfix hG 0
+  have hpos : 0 < 1 + hI E L 0 := by linarith [(hI_bounds H hT hbox hL hfix hG 0).1]
   have h := (tendsto_const_nhds (x := E.P.x0 j)).add
     ((tendsto_const_nhds (x := E.ℓ j)).mul (hg.sub (tendsto_const_nhds (x := (1 : ℝ)))))
   have := h.div hg hpos.ne'
   rw [add_sub_cancel_left] at this
   exact this
 
+omit hfix hG in
 omit [Nonempty I] hbox hL in
 theorem th0L_pos (hh : 0 ≤ hI E L 0) (j : I) : 0 < th0L E L j := by
   unfold th0L
   have := mul_nonneg (H.ℓ_nonneg j) hh
   exact div_pos (by linarith [H.r.base.reg.x0_pos j]) (by linarith)
 
+omit hfix hG in
 include hT in
 omit [Nonempty I] in
 theorem tendsto_pr (j : I) (t : ℕ) : Tendsto (fun n => pr E (Kv n) j t) atTop (𝓝 (prL E L j t)) :=
   tendsto_finsetProd _ fun u _ => tendsto_phi H hT hbox hL j u
 
+omit hfix hG in
 omit [Nonempty I] in
 theorem prL_pos (j : I) (t : ℕ) : 0 < prL E L j t :=
   Finset.prod_pos fun u _ => phiL_pos H hbox hL j u
 
 include hT in
 theorem MnL_pos (t : ℕ) : 0 < MnL E L t :=
-  Finset.sum_pos (fun j _ => mul_pos (th0L_pos H (hI_bounds H hT hbox hL 0).1 j)
+  Finset.sum_pos (fun j _ => mul_pos (th0L_pos H (hI_bounds H hT hbox hL hfix hG 0).1 j)
     (prL_pos H hbox hL j t)) Finset.univ_nonempty
 
 include hT in
 theorem tendsto_Mn (t : ℕ) : Tendsto (fun n => Mn E (Kv n) t) atTop (𝓝 (MnL E L t)) :=
-  tendsto_finsetSum _ fun j _ => (tendsto_th0 H hT hbox hL j).mul (tendsto_pr H hT hbox hL j t)
+  tendsto_finsetSum _ fun j _ => (tendsto_th0 H hT hbox hL hfix hG j).mul (tendsto_pr H hT hbox hL j t)
 
 include hT in
 theorem tendsto_th (j : I) (t : ℕ) : Tendsto (fun n => th E (Kv n) j t) atTop (𝓝 (thL E L j t)) :=
-  ((tendsto_th0 H hT hbox hL j).mul (tendsto_pr H hT hbox hL j t)).div (tendsto_Mn H hT hbox hL t)
-    (MnL_pos H hT hbox hL t).ne'
+  ((tendsto_th0 H hT hbox hL hfix hG j).mul (tendsto_pr H hT hbox hL j t)).div (tendsto_Mn H hT hbox hL hfix hG t)
+    (MnL_pos H hT hbox hL hfix hG t).ne'
 
 include hT in
 theorem tendsto_Bt (t : ℕ) : Tendsto (fun n => Bt E (Kv n) t) atTop (𝓝 (BtL E L t)) :=
-  tendsto_finsetSum _ fun j _ => (tendsto_th H hT hbox hL j t).mul (tendsto_phi H hT hbox hL j t)
+  tendsto_finsetSum _ fun j _ => (tendsto_th H hT hbox hL hfix hG j t).mul (tendsto_phi H hT hbox hL j t)
 
 include hT in
 theorem BtL_bounds (t : ℕ) : ρlo / (1 + ρlo) ≤ BtL E L t ∧ BtL E L t ≤ E.shi :=
-  ⟨ge_of_tendsto (tendsto_Bt H hT hbox hL t) (Eventually.of_forall fun n =>
+  ⟨ge_of_tendsto (tendsto_Bt H hT hbox hL hfix hG t) (Eventually.of_forall fun n =>
       (Bt_bounds H (hbox n) t).1),
-    le_of_tendsto (tendsto_Bt H hT hbox hL t) (Eventually.of_forall fun n =>
+    le_of_tendsto (tendsto_Bt H hT hbox hL hfix hG t) (Eventually.of_forall fun n =>
       (Bt_bounds H (hbox n) t).2)⟩
 
 include hT in
 /-- **The limit of fixed points is an equilibrium (PROVED).** -/
-theorem limit_is_eq (hfix : ∀ n, Phi E (Kv n) = Kv n) : IsOneEq E L m M := by
-  refine ⟨?_, Lm H hbox hL, fun t => ?_⟩
+theorem limit_is_eq : IsOneEq E L m M := by
+  refine ⟨?_, Lm H hbox hL, fun t => ?_, fun t => (hI_hasSum H hT hbox hL hfix hG t).summable⟩
   · have h0 : ∀ n, kPath E.P (Kv n) 0 = E.P.K0 := fun n => by simp [kPath]
     exact tendsto_nhds_unique (hL 0) (by simp only [h0]; exact tendsto_const_nhds)
-  · obtain ⟨hB0, hB1⟩ := BtL_bounds H hT hbox hL t
-    have hh := (hI_bounds H hT hbox hL (t + 1)).1
-    have hshi1 : E.shi < 1 := lt_trans H.shi_lt (amin_lt_one H)
+  · obtain ⟨hB0, hB1⟩ := BtL_bounds H hT hbox hL hfix hG t
+    have hh := (hI_bounds H hT hbox hL hfix hG (t + 1)).1
+    have hshi1 : E.shi < 1 := H.shi_lt
     have hden : 0 < 1 + (1 - BtL E L t) * hI E L (t + 1) := by nlinarith
-    have hg := tendsto_gT H hT hbox hL (t + 1)
+    have hg := tendsto_gT H hT hbox hL hfix hG (t + 1)
     have hrhs : Tendsto (fun n => Bt E (Kv n) t / (1 + (1 - Bt E (Kv n) t) * (gT E (Kv n) (t + 1) - 1))
         * fR E t (kPath E.P (Kv n) t)) atTop
         (𝓝 (BtL E L t / (1 + (1 - BtL E L t) * (1 + hI E L (t + 1) - 1)) * fL E L t)) := by
-      refine ((tendsto_Bt H hT hbox hL t).div (tendsto_const_nhds.add
-        ((tendsto_const_nhds.sub (tendsto_Bt H hT hbox hL t)).mul
+      refine ((tendsto_Bt H hT hbox hL hfix hG t).div (tendsto_const_nhds.add
+        ((tendsto_const_nhds.sub (tendsto_Bt H hT hbox hL hfix hG t)).mul
           (hg.sub tendsto_const_nhds))) ?_).mul (tendsto_fR H hbox hL t)
       simpa using hden.ne'
     simp only [add_sub_cancel_left] at hrhs
@@ -854,17 +939,32 @@ theorem one_chain_exists {E : Econ I κ J} {m M ρlo k lbar : ℝ} (H : OHyp E m
       ∀ t, ρlo / (1 + ρlo) ≤ BtL E L t ∧ BtL E L t ≤ E.shi := by
   have hex := fun T => fixed_point_exists H T
   choose Kv hbox hfix using hex
-  have hMpos : 0 < M := lt_of_lt_of_le H.r.base.m_pos (le_trans H.r.base.m_le H.r.base.le_M)
-  have hbd : ∀ T t, |kPath E.P (Kv T) t| ≤ M := fun T t => by
-    have := kP_mem H (hbox T) t
-    rw [abs_le]; constructor <;> linarith [H.r.base.m_pos, this.1, this.2]
-  obtain ⟨φ, L, hφ, hL⟩ := StochasticCRRAInfinite.diagonal_subsequence hbd
+  set B := max M (gmax E) with hB
+  -- capital at even indices, the horizon ratio at odd ones
+  set a : ℕ → ℕ → ℝ := fun T t =>
+    if t % 2 = 0 then kPath E.P (Kv T) (t / 2) else gT E (Kv T) (t / 2) with ha
+  have hbd : ∀ T t, |a T t| ≤ B := fun T t => by
+    simp only [ha]
+    split_ifs
+    · have := kP_mem H (hbox T) (t / 2)
+      rw [abs_le]; constructor <;> linarith [H.r.base.m_pos, this.1, this.2, le_max_left M (gmax E)]
+    · have := gT_bounds H (hbox T) (t / 2)
+      rw [abs_le]; constructor <;> linarith [this.1, this.2, le_max_right M (gmax E)]
+  obtain ⟨φ, Z, hφ, hZ⟩ := StochasticCRRAInfinite.diagonal_subsequence hbd
+  have hL : ∀ t, Tendsto (fun n => kPath E.P (Kv (φ n)) t) atTop (𝓝 (Z (2 * t))) := fun t => by
+    have := hZ (2 * t)
+    simpa [ha, Nat.mul_mod_right, Nat.mul_div_cancel_left t two_pos] using this
+  have hG : ∀ t, Tendsto (fun n => gT E (Kv (φ n)) t) atTop (𝓝 (Z (2 * t + 1))) := fun t => by
+    have := hZ (2 * t + 1)
+    have e1 : (2 * t + 1) % 2 = 1 := by omega
+    have e2 : (2 * t + 1) / 2 = t := by omega
+    simpa [ha, e1, e2] using this
   have hT : Tendsto φ atTop atTop := hφ.tendsto_atTop
   have hboxφ : ∀ n, Kv (φ n) ∈ box (φ n) m M := fun n => hbox (φ n)
   have hfixφ : ∀ n, Phi E (Kv (φ n)) = Kv (φ n) := fun n => hfix (φ n)
-  exact ⟨L, limit_is_eq (Kv := fun n => Kv (φ n)) H hT hboxφ hL hfixφ,
-    fun t => hI_bounds (Kv := fun n => Kv (φ n)) H hT hboxφ hL t,
-    fun t => BtL_bounds (Kv := fun n => Kv (φ n)) H hT hboxφ hL t⟩
+  exact ⟨fun t => Z (2 * t), limit_is_eq (Kv := fun n => Kv (φ n)) H hT hboxφ hL hfixφ hG,
+    fun t => hI_bounds (Kv := fun n => Kv (φ n)) H hT hboxφ hL hfixφ hG t,
+    fun t => BtL_bounds (Kv := fun n => Kv (φ n)) H hT hboxφ hL hfixφ hG t⟩
 
 /-! ## The households on an equilibrium path -/
 
@@ -943,61 +1043,13 @@ theorem cI_bounds (t : ℕ) : 0 ≤ cI E L t ∧ cI E L t ≤ 1 / amin E - 1 := 
 omit [Nonempty I] hh in
 theorem rate_eq (t : ℕ) :
     L (t + 1) / fL E L t = BtL E L t / (1 + (1 - BtL E L t) * hI E L (t + 1)) := by
-  rw [hEq.2.2 t]; field_simp [(fL_pos H hEq t).ne']
+  rw [hEq.2.2.1 t]; field_simp [(fL_pos H hEq t).ne']
 
-include hB in
-omit [Nonempty I] in
-/-- At an equilibrium the cap on the saving rate never binds. -/
-theorem sS_eq (t : ℕ) : sS E L t = L (t + 1) / fL E L t := by
-  unfold sS
-  apply min_eq_left
-  rw [rate_eq H hEq t]
-  obtain ⟨hB0, hB1⟩ := hB t
-  have hh1 := (hh (t + 1)).1
-  have hshi1 : E.shi < 1 := lt_trans H.shi_lt (amin_lt_one H)
-  have hd : 1 ≤ 1 + (1 - BtL E L t) * hI E L (t + 1) := by nlinarith
-  have hBpos : 0 ≤ BtL E L t :=
-    le_trans (div_pos H.r.base.ρlo_pos (by linarith [H.r.base.ρlo_pos])).le hB0
-  calc BtL E L t / (1 + (1 - BtL E L t) * hI E L (t + 1)) ≤ BtL E L t / 1 :=
-        div_le_div_of_nonneg_left hBpos one_pos hd
-    _ ≤ E.shi := by rw [div_one]; exact hB1
-
-include hB in
-theorem qI_bounds (t : ℕ) : 0 ≤ qI E L t ∧ qI E L t ≤ E.shi / amin E := by
-  have hK := Lp H hEq t
-  have ha := aR_pos H t hK
-  have hge := aR_ge H t hK
-  have hs0 : 0 ≤ sS E L t := by
-    rw [sS_eq H hEq hh hB]; exact div_nonneg (Lp H hEq (t + 1)).le (fL_pos H hEq t).le
-  have hs1 : sS E L t ≤ E.shi := min_le_right _ _
-  unfold qI aL
-  refine ⟨div_nonneg hs0 ha.le, ?_⟩
-  calc sS E L t / aR E t (L t) ≤ E.shi / aR E t (L t) := div_le_div_of_nonneg_right hs1 ha.le
-    _ ≤ E.shi / amin E := div_le_div_of_nonneg_left (shi_pos H).le (amin_pos H) hge
-
-include hB in
-theorem hI_summable (t : ℕ) :
-    Summable fun k => cI E L (t + k) * ∏ u ∈ range k, qI E L (t + u) := by
-  have hq0 : 0 ≤ E.shi / amin E := div_nonneg (shi_pos H).le (amin_pos H).le
-  have hq1 : E.shi / amin E < 1 := by rw [div_lt_one (amin_pos H)]; exact H.shi_lt
-  refine Summable.of_nonneg_of_le (fun k => mul_nonneg (cI_bounds H hEq (t + k)).1
-    (Finset.prod_nonneg fun u _ => (qI_bounds H hEq hh hB (t + u)).1)) (fun k => ?_)
-    ((summable_geometric_of_lt_one hq0 hq1).mul_left (1 / amin E - 1))
-  have hc := cI_bounds H hEq (t + k)
-  have hp0 : 0 ≤ ∏ u ∈ range k, qI E L (t + u) :=
-    Finset.prod_nonneg fun u _ => (qI_bounds H hEq hh hB (t + u)).1
-  have hp : ∏ u ∈ range k, qI E L (t + u) ≤ (E.shi / amin E) ^ k := by
-    calc ∏ u ∈ range k, qI E L (t + u) ≤ ∏ _u ∈ range k, E.shi / amin E :=
-          Finset.prod_le_prod₀ (fun u _ => (qI_bounds H hEq hh hB (t + u)).1)
-            (fun u _ => (qI_bounds H hEq hh hB (t + u)).2)
-      _ = (E.shi / amin E) ^ k := by rw [Finset.prod_const, Finset.card_range]
-  exact mul_le_mul hc.2 hp hp0 (le_trans hc.1 hc.2)
-
-include hB in
+omit [Nonempty I] H hh in
 /-- **Human wealth is the value of future wages:** `h_t = c_t + q_t h_{t+1}`. -/
 theorem hI_rec (t : ℕ) : hI E L t = cI E L t + qI E L t * hI E L (t + 1) := by
   unfold hI
-  rw [(hI_summable H hEq hh hB t).tsum_eq_zero_add]
+  rw [(hEq.2.2.2 t).tsum_eq_zero_add]
   simp only [add_zero, Finset.prod_range_zero, mul_one]
   congr 1
   rw [← tsum_mul_left]
@@ -1010,13 +1062,12 @@ theorem hI_rec (t : ℕ) : hI E L t = cI E L t + qI E L t * hI E L (t + 1) := by
   simp only [add_zero]
   ring
 
-include hB in
+omit [Nonempty I] hh in
 /-- The ratio of total wealth to capital income: `g_t = (1 + s_t h_{t+1})/a_t`. -/
 theorem g_rec (t : ℕ) :
     aL E L t * (1 + hI E L t) = 1 + L (t + 1) / fL E L t * hI E L (t + 1) := by
-  rw [hI_rec H hEq hh hB t]
-  unfold cI qI
-  rw [sS_eq H hEq hh hB]
+  rw [hI_rec hEq t]
+  unfold cI qI sS
   field_simp [(aL_pos H hEq t).ne']
   ring
 
@@ -1028,7 +1079,7 @@ theorem settle (t : ℕ) :
   have hr := rate_eq H hEq t
   have hf := fL_pos H hEq t
   obtain ⟨hh0, -⟩ := hh (t + 1)
-  have hshi1 : E.shi < 1 := lt_trans H.shi_lt (amin_lt_one H)
+  have hshi1 : E.shi < 1 := H.shi_lt
   have hd : 0 < 1 + (1 - BtL E L t) * hI E L (t + 1) := by nlinarith [(hB t).2]
   rw [div_eq_div_iff hf.ne' hd.ne'] at hr
   nlinarith [hr]
@@ -1067,20 +1118,21 @@ theorem thL_succ (j : I) (t : ℕ) :
   rw [Finset.prod_range_succ]
   field_simp
 
-include hh hB in
+omit [Nonempty I] hh in
 theorem OmL_eq (t : ℕ) : OmL E L t = fL E L t + L (t + 1) * hI E L (t + 1) := by
-  have hg := g_rec H hEq hh hB t
+  have hg := g_rec H hEq t
   have hf := (fL_pos H hEq t).ne'
   unfold OmL
   calc aL E L t * fL E L t * (1 + hI E L t) = (aL E L t * (1 + hI E L t)) * fL E L t := by ring
     _ = _ := by rw [hg]; field_simp
 
 include hh hB in
+omit [Nonempty I] in
 /-- **Total wealth grows at the return times the wealth-weighted saved fraction.** -/
 theorem OmL_succ (t : ℕ) : OmL E L (t + 1) = RL1 E L (t + 1) * BtL E L t * OmL E L t := by
   have e : OmL E L (t + 1) = capI E (L (t + 1)) * (1 + hI E L (t + 1)) := by
     unfold OmL; rw [capI_eq H hEq]
-  rw [e, ← RL1_mul H hEq (t + 1), OmL_eq H hEq hh hB t]
+  rw [e, ← RL1_mul H hEq (t + 1), OmL_eq H hEq t]
   have := settle H hEq hh hB t
   calc RL1 E L (t + 1) * L (t + 1) * (1 + hI E L (t + 1))
       = RL1 E L (t + 1) * (L (t + 1) * (1 + hI E L (t + 1))) := by ring
@@ -1097,13 +1149,14 @@ theorem Omj_succ (j : I) (t : ℕ) :
     _ = _ := by rw [thL_succ H hEq hh j t]; ring
 
 include hh hB in
+omit [Nonempty I] hh hB in
 /-- **Human wealth is the value of net wages.** -/
 theorem HhL_succ (t : ℕ) : HhL E L (t + 1) = RL1 E L (t + 1) * (HhL E L t - WwL E L t) := by
   have e : HhL E L (t + 1) = capI E (L (t + 1)) * hI E L (t + 1) := by
     unfold HhL; rw [capI_eq H hEq]
   have e2 : HhL E L t - WwL E L t = OmL E L t - fL E L t := by
     unfold HhL WwL OmL; rw [capI_eq H hEq]; ring
-  rw [e, e2, OmL_eq H hEq hh hB t, ← RL1_mul H hEq (t + 1)]
+  rw [e, e2, OmL_eq H hEq t, ← RL1_mul H hEq (t + 1)]
   ring
 
 include hh in
@@ -1123,7 +1176,7 @@ theorem budgetL (j : I) (t : ℕ) :
   have hF : FjL E L j (t + 1)
       = phiL E L j t * (thL E L j t * OmL E L t) - E.ℓ j * (HhL E L t - WwL E L t) := by
     unfold FjL
-    rw [Omj_succ H hEq hh hB, HhL_succ H hEq hh hB]
+    rw [Omj_succ H hEq hh hB, HhL_succ H hEq]
     field_simp [(RL1_pos H hEq (t + 1)).ne']
   rw [hF, RFjL H hEq]
   unfold cjL
@@ -1172,7 +1225,7 @@ theorem goodsL (t : ℕ) : (∑ j, cjL E L j t) + L (t + 1) = fL E L t := by
       by rw [thL_sum H hEq hh], ← Finset.sum_sub_distrib, Finset.sum_mul]
     exact Finset.sum_congr rfl fun j _ => by ring
   rw [hsum]
-  have hO := OmL_eq H hEq hh hB t
+  have hO := OmL_eq H hEq t
   have hs := settle H hEq hh hB t
   rw [hO]
   nlinarith [hs]
@@ -1621,7 +1674,7 @@ theorem oneProps_of {E : Econ I κ J} {m M ρlo k lbar : ℝ} (H : OHyp E m M ρ
       household_plan_optimal H hEq hh hB j T c F hF0 hFn hc hb⟩,
     fun t => ⟨Lp H hEq t, claimsL H hEq hh t,
     fun j => budgetL H hEq hh hB j t, fun j => Omj_succ H hEq hh hB j t,
-    ⟨HhL_succ H hEq hh hB t, HhL_nonneg H hEq hh t⟩, goodsL H hEq hh hB t, fun j W hW => ?_,
+    ⟨HhL_succ H hEq t, HhL_nonneg H hEq hh t⟩, goodsL H hEq hh hB t, fun j W hW => ?_,
     fun hσ hPL hst j => no_borrowing H hEq hh hσ hPL hst j t⟩⟩
   obtain ⟨hG, -, -, hval⟩ := dated_crra_bellman (pathHyp_of H.r hEq.2.1 j) t hW
   exact ⟨hG, hval⟩
@@ -1857,7 +1910,7 @@ theorem witE_ohyp {d : ℕ → Disturbance} (hd : ∀ t, d t ≠ Disturbance.cos
       _ = 1 / 2 := by
           rw [show (1 / 4 : ℝ) = (1 / 2) ^ (2 : ℝ) by norm_num, ← Real.rpow_mul (by norm_num)]
           norm_num
-  · rw [hamin]; norm_num [witE]
+  · norm_num [witE]
   · show (1 / 2 : ℝ) * ((1 - witW.γ) * outR witW 256 + (1 - witW.δ) * 256) ≤ 256
     rw [witW_outR256]; norm_num [witW, witY]
   · rw [hgmax]
@@ -1899,6 +1952,148 @@ theorem one_chain_witness {d : ℕ → Disturbance} (hd : ∀ t, d t ≠ Disturb
     L, hEq, hP, chain_of_props H rfl rfl canonical_institutional_viability hP, fun t => ?_⟩
   exact claims_pos H hEq hh (fun _ _ => rfl) hPL 1 (by norm_num [witE]) hst t
 
+/-! ## A witness with saved fractions above capital's share -/
+
+/-- More patient households: patience `1/2` and `3/5`. -/
+noncomputable def witP : CanonicalPrimitives (Fin 2) (Fin 1) (Fin 1) :=
+  { witY with β := ![1 / 2, 3 / 5], x0 := ![1 / 4, 3 / 4], δ := 1 / 2 }
+
+theorem witP_regular : Regular witP :=
+  { witY_regular with
+    β_pos := fun i => by fin_cases i <;> norm_num [witP]
+    x0_pos := fun i => by fin_cases i <;> norm_num [witP]
+    x0_sum := by norm_num [witP, Fin.sum_univ_two]
+    δ_le_one := by norm_num [witP] }
+
+/-- The patient witness economy, with the cap `shi = 9/10`. -/
+noncomputable def witQ (d : ℕ → Disturbance) : Econ (Fin 2) (Fin 1) (Fin 1) where
+  P := witP
+  σ := fun _ => 2
+  ℓ := ![0, 1]
+  Y := outR witP
+  lam := lamI uW canonicalInstitutionalState d
+  shi := 9 / 10
+
+theorem witP_outRM : outR witP 4096 = 2048 := by
+  show outR witY 4096 = 2048
+  unfold outR capY
+  rw [witY_out (by norm_num), witY_bse (by norm_num), witY_capTot,
+    show (4096 : ℝ) ^ (2 / 3 : ℝ) = 256 by
+      rw [show (4096 : ℝ) = 16 ^ (3 : ℕ) by norm_num,
+        CompleteLoopProduction.cube_rpow (by norm_num)]; norm_num,
+    show (4096 : ℝ) ^ (1 / 2 : ℝ) = 64 by
+      rw [show (4096 : ℝ) = 64 ^ (2 : ℕ) by norm_num,
+        CompleteLoopProduction.cube_rpow (by norm_num)]; norm_num,
+    min_eq_right (by norm_num)]
+  norm_num
+
+theorem witP_outRm : outR witP (1 / 262144) = 1 / 256 := witW_outRm
+
+theorem witQ_capI (d : ℕ → Disturbance) : capI (witQ d) = resR witP :=
+  funext fun K => by unfold capI resR; simp only [witQ]; ring
+
+theorem witP_outR_mono {K K' : ℝ} (hK : 0 < K) (hKK : K ≤ K') : outR witP K ≤ outR witP K' := by
+  unfold outR
+  refine min_le_min (outY_mono witP_regular hK hKK) ?_
+  unfold capY
+  exact mul_le_mul_of_nonneg_right (bse_mono witP_regular hK hKK)
+    (Real.rpow_nonneg (capTot_pos witP_regular).le _)
+
+theorem witQ_amin (d : ℕ → Disturbance) : amin (witQ d) = 2 / 3 := by
+  norm_num [amin, witQ, witP, witY]
+
+theorem witQ_retM : retG (resR witP) 4096 = 3 / 4 := by
+  unfold retG resR; rw [witP_outRM]; norm_num [witP, witY]
+
+theorem witQ_ohyp {d : ℕ → Disturbance} (hd : ∀ t, d t ≠ Disturbance.costSurge) :
+    OHyp (witQ d) (1 / 262144) 4096 (1 / 33) (4 / 5) (1 / 8) := by
+  have hl : (witQ d).lam = fun _ => 1 / 8 := witY_lamI hd
+  have hP := witP_regular
+  have hαγ : witP.α + witP.γ < 1 := by norm_num [witP, witY]
+  obtain ⟨hpos, hmono, hcont, hanti⟩ := resR_props hP hαγ
+  have hM := witQ_retM
+  have hm : retG (resR witP) (1 / 262144) = 1025 / 2 := by
+    unfold retG resR; rw [witP_outRm]; norm_num [witP, witY]
+  have hβ : ∀ i : Fin 2, 1 / 2 ≤ witP.β i ∧ witP.β i ≤ 3 / 5 := fun i => by
+    fin_cases i <;> norm_num [witP]
+  have hgmax : gmax (witQ d) = 15 := by rw [gmax, witQ_amin]; norm_num [witQ]
+  have hR : RHyp (witQ d).P (capI (witQ d)) (witQ d).σ (1 / 262144) 4096 (1 / 33) (4 / 5) := by
+    rw [witQ_capI]
+    refine ⟨⟨hP, hpos, hmono, hcont, hanti, fun _ => by norm_num [witQ],
+      fun _ => by norm_num [witQ], by norm_num, by norm_num [witQ, witP, witY],
+      by norm_num [witQ, witP, witY], by norm_num, fun i R h1 _ => ?_, fun i R h1 h2 => ?_⟩,
+      by norm_num, fun i R h1 _ => ?_⟩
+    · rw [hM] at h1
+      show witP.β i * R ^ (1 - (2 : ℝ)) < 1
+      rw [show (1 : ℝ) - 2 = -1 by norm_num, Real.rpow_neg_one, ← div_eq_mul_inv,
+        div_lt_one (by linarith)]
+      linarith [(hβ i).2]
+    · rw [hM] at h1
+      rw [hm] at h2
+      have hRp : 0 < R := by linarith
+      unfold rhoR
+      show (1 / 33 : ℝ) ≤ (witP.β i * R ^ (1 - (2 : ℝ))) ^ (1 / (2 : ℝ))
+      rw [show (1 : ℝ) - 2 = -1 by norm_num, Real.rpow_neg_one]
+      have h3 : (1 / 1089 : ℝ) ≤ witP.β i * R⁻¹ := by
+        rw [← div_eq_mul_inv, le_div_iff₀ hRp]; nlinarith [(hβ i).1]
+      calc (1 / 33 : ℝ) = (1 / 1089) ^ (1 / (2 : ℝ)) := by
+            rw [show (1 / 1089 : ℝ) = (1 / 33) ^ (2 : ℝ) by norm_num, ← Real.rpow_mul (by norm_num)]
+            norm_num
+        _ ≤ _ := Real.rpow_le_rpow (by norm_num) h3 (by norm_num)
+    · rw [hM] at h1
+      show witP.β i * R ^ (1 - (2 : ℝ)) ≤ 4 / 5
+      rw [show (1 : ℝ) - 2 = -1 by norm_num, Real.rpow_neg_one, ← div_eq_mul_inv,
+        div_le_iff₀ (by linarith)]
+      nlinarith [(hβ i).2]
+  refine ⟨hR, fun hK => outR_pos hP hK, fun hK hKK => witP_outR_mono hK hKK,
+    (outY_contOn hP).inf capY_contOn, by norm_num [witQ, witP, witY],
+    fun j => by fin_cases j <;> norm_num [witQ], by simp [witQ, Fin.sum_univ_two],
+    fun t => by rw [hl]; norm_num, fun t => by rw [hl], by norm_num [witQ, witP, witY],
+    fun i => ?_, ?_, ?_, ?_⟩
+  · show (4 / 5 : ℝ) ^ (1 / (2 : ℝ)) ≤ 9 / 10
+    calc (4 / 5 : ℝ) ^ (1 / (2 : ℝ)) ≤ (81 / 100) ^ (1 / (2 : ℝ)) :=
+          Real.rpow_le_rpow (by norm_num) (by norm_num) (by norm_num)
+      _ = 9 / 10 := by
+          rw [show (81 / 100 : ℝ) = (9 / 10) ^ (2 : ℝ) by norm_num, ← Real.rpow_mul (by norm_num)]
+          norm_num
+  · norm_num [witQ]
+  · show (9 / 10 : ℝ) * ((1 - witP.γ) * outR witP 4096 + (1 - witP.δ) * 4096) ≤ 4096
+    rw [witP_outRM]; norm_num [witP, witY]
+  · rw [hgmax]
+    show (1 / 262144 : ℝ) ≤ 1 / 33 / (1 + 1 / 33) / 15 * ((1 - witP.γ - 1 / 8) * outR witP (1 / 262144)
+      + (1 - witP.δ) * (1 / 262144))
+    rw [witP_outRm]; norm_num [witP, witY]
+
+/-- **The old cap below capital's share is impossible here.** Any bound
+`k'` on `β R^{1-σ}` at the top of the capital range has `k'^{1/2}` above
+capital's share `2/3`, so no `shi` with `k'^{1/σ} ≤ shi < amin` exists. -/
+theorem witQ_beyond_capital_share (d : ℕ → Disturbance) (k' : ℝ)
+    (hk : witP.β 1 * retG (capI (witQ d)) 4096 ^ (1 - (2 : ℝ)) ≤ k') :
+    amin (witQ d) < k' ^ (1 / (2 : ℝ)) := by
+  rw [witQ_capI, witQ_retM, show (1 : ℝ) - 2 = -1 by norm_num, Real.rpow_neg_one] at hk
+  have hk' : (4 / 5 : ℝ) ≤ k' := by norm_num [witP] at hk; linarith
+  rw [witQ_amin]
+  calc (2 / 3 : ℝ) < (4 / 5) ^ (1 / (2 : ℝ)) := by
+        rw [show (2 / 3 : ℝ) = (4 / 9) ^ (1 / (2 : ℝ)) by
+          rw [show (4 / 9 : ℝ) = (2 / 3) ^ (2 : ℝ) by norm_num, ← Real.rpow_mul (by norm_num)]
+          norm_num]
+        exact Real.rpow_lt_rpow (by norm_num) (by norm_num) (by norm_num)
+    _ ≤ _ := Real.rpow_le_rpow (by norm_num) hk' (by norm_num)
+
+/-- **Witness with patience above capital's share (PROVED).** Patience
+`1/2` and `3/5`, curvature 2, depreciation `1/2`, the cap `shi = 9/10`
+above capital's share `2/3`, all labour with the more patient household,
+and no cost surge. The conditions hold, the old cap below capital's share
+cannot, and `one_chain_milestone` applies. -/
+theorem patient_witness {d : ℕ → Disturbance} (hd : ∀ t, d t ≠ Disturbance.costSurge) :
+    amin (witQ d) < (witQ d).shi ∧
+    (∀ k', witP.β 1 * retG (capI (witQ d)) 4096 ^ (1 - (2 : ℝ)) ≤ k' →
+      amin (witQ d) < k' ^ (1 / (2 : ℝ))) ∧
+    ∃ L : ℕ → ℝ, IsOneEq (witQ d) L (1 / 262144) 4096 ∧ OneProps (witQ d) L ∧
+      ∀ t, OneChainAt (witQ d) uW canonicalInstitutionalState d L t := by
+  refine ⟨by rw [witQ_amin]; norm_num [witQ], witQ_beyond_capital_share d,
+    one_chain_milestone (witQ_ohyp hd) rfl rfl canonical_institutional_viability⟩
+
 end CompleteLoopOneChain
 
 #print axioms CompleteLoopOneChain.one_sub_delta
@@ -1917,12 +2112,12 @@ end CompleteLoopOneChain
 #print axioms CompleteLoopOneChain.k_pos'
 #print axioms CompleteLoopOneChain.shi_pos
 #print axioms CompleteLoopOneChain.gmax_ge
-#print axioms CompleteLoopOneChain.gmax_eq
 #print axioms CompleteLoopOneChain.gmax_ge_one
+#print axioms CompleteLoopOneChain.capP_nonneg
+#print axioms CompleteLoopOneChain.capP_gmax
 #print axioms CompleteLoopOneChain.kP_mem
 #print axioms CompleteLoopOneChain.kP_pos
 #print axioms CompleteLoopOneChain.sC_nonneg
-#print axioms CompleteLoopOneChain.sC_le
 #print axioms CompleteLoopOneChain.gH_bounds
 #print axioms CompleteLoopOneChain.phi_le
 #print axioms CompleteLoopOneChain.phi_ge
@@ -1950,16 +2145,19 @@ end CompleteLoopOneChain
 #print axioms CompleteLoopOneChain.Bt_contOn
 #print axioms CompleteLoopOneChain.Phi_contOn
 #print axioms CompleteLoopOneChain.fixed_point_exists
-#print axioms CompleteLoopOneChain.gH_eq_sum
+#print axioms CompleteLoopOneChain.rate_mul_le
+#print axioms CompleteLoopOneChain.gT_fix
+#print axioms CompleteLoopOneChain.hasSum_of_rec
 #print axioms CompleteLoopOneChain.Lm
 #print axioms CompleteLoopOneChain.Lpos
 #print axioms CompleteLoopOneChain.tendsto_fR
 #print axioms CompleteLoopOneChain.tendsto_aR
 #print axioms CompleteLoopOneChain.tendsto_sC
-#print axioms CompleteLoopOneChain.tendsto_cK
-#print axioms CompleteLoopOneChain.tendsto_qK
-#print axioms CompleteLoopOneChain.cK_bounds
-#print axioms CompleteLoopOneChain.qK_bounds
+#print axioms CompleteLoopOneChain.cI_lower
+#print axioms CompleteLoopOneChain.cI_lower_pos
+#print axioms CompleteLoopOneChain.G_bounds
+#print axioms CompleteLoopOneChain.G_rec
+#print axioms CompleteLoopOneChain.hI_hasSum
 #print axioms CompleteLoopOneChain.tendsto_gT
 #print axioms CompleteLoopOneChain.hI_bounds
 #print axioms CompleteLoopOneChain.tendsto_phi
@@ -1985,9 +2183,6 @@ end CompleteLoopOneChain
 #print axioms CompleteLoopOneChain.phiL_lt
 #print axioms CompleteLoopOneChain.cI_bounds
 #print axioms CompleteLoopOneChain.rate_eq
-#print axioms CompleteLoopOneChain.sS_eq
-#print axioms CompleteLoopOneChain.qI_bounds
-#print axioms CompleteLoopOneChain.hI_summable
 #print axioms CompleteLoopOneChain.hI_rec
 #print axioms CompleteLoopOneChain.g_rec
 #print axioms CompleteLoopOneChain.settle
@@ -2038,3 +2233,13 @@ end CompleteLoopOneChain
 #print axioms CompleteLoopOneChain.witW_outR_mono
 #print axioms CompleteLoopOneChain.witE_ohyp
 #print axioms CompleteLoopOneChain.one_chain_witness
+#print axioms CompleteLoopOneChain.witP_regular
+#print axioms CompleteLoopOneChain.witP_outRM
+#print axioms CompleteLoopOneChain.witP_outRm
+#print axioms CompleteLoopOneChain.witQ_capI
+#print axioms CompleteLoopOneChain.witP_outR_mono
+#print axioms CompleteLoopOneChain.witQ_amin
+#print axioms CompleteLoopOneChain.witQ_retM
+#print axioms CompleteLoopOneChain.witQ_ohyp
+#print axioms CompleteLoopOneChain.witQ_beyond_capital_share
+#print axioms CompleteLoopOneChain.patient_witness

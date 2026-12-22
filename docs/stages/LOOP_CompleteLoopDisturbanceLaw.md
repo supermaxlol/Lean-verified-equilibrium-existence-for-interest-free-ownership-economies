@@ -17,3 +17,27 @@ OWRV's general survival theorem needs a hidden changing regime, candidate post-c
 prior floor and Chernoff separation `β < 1`. ESC's disturbances have no hidden regime, and the
 maintenance action survives every disturbance without detection, so those hypotheses are not
 used.
+
+## Assumptions
+
+### `institution_survives_forever`
+
+#### Primitives
+
+- The history dependent disturbance law gives a probability for each disturbance after each history [P].
+- After every history, the law gives nonnegative probability to every disturbance [hP0].
+- After every history, the law probabilities sum to one [hP1].
+- The starting institutional state is given [x0].
+- The starting institution is viable [hx0].
+
+### `chain_survives_forever`
+
+#### Primitives
+
+- The history dependent disturbance law gives a probability for each disturbance after each history [P].
+- After every history, the law gives nonnegative probability to every disturbance [hP0].
+- After every history, the law probabilities sum to one [hP1].
+
+#### Supplied, not derived
+
+- At every history, the law gives cost surge probability zero, `∀ h, P h Disturbance.costSurge = 0` [hc].
