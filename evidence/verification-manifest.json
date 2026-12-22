@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 1908,
-  "audited_endpoints": 19003,
+  "module_count": 1909,
+  "audited_endpoints": 19031,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -40790,7 +40790,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_CHAIN_C_R_R_A",
       "source": "formal/CompleteLoopChainCRRA.lean",
-      "source_sha256": "50dbd33630345058ca38591f3955b7f9046c5059504947a1dab1c2168820dc51",
+      "source_sha256": "b85cdafa5ba9b2a113c7d679befd6a8bf48b758876e8454d1d8c15eaf0958ff9",
       "audit_log": "evidence/axioms/CompleteLoopChainCRRA.txt",
       "audit_log_sha256": "fa5e8768052b877b3ebab91743ef975a24c6498aea6aeebeafc889025731ce5e",
       "audited_declarations": [
@@ -40853,7 +40853,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_RATIONED",
       "source": "formal/CompleteLoopRationed.lean",
-      "source_sha256": "951eeef142c8c96ee6eb1aeee57fa167aeb7f4d290e0ecfa4d5a99c178c7d634",
+      "source_sha256": "869498ecae9f040fedf765e0cc06890b31df94c253587e12f30dad87b9b8643b",
       "audit_log": "evidence/axioms/CompleteLoopRationed.txt",
       "audit_log_sha256": "e436264bddcf1b7b75f422cd4d988d0d56eaf0ef80fd67dfe381a01d5d2ac836",
       "audited_declarations": [
@@ -40986,6 +40986,45 @@
         "CompleteLoopSavingWorkers.saving_witness",
         "CompleteLoopSavingWorkers.ellI_v0",
         "CompleteLoopSavingWorkers.impatient_worker_borrows_NEGATIVE"
+      ],
+      "lint_warnings": 0
+    },
+    "CompleteLoopWitnesses": {
+      "stage": "LOOP",
+      "title": "COMPLETE_LOOP_WITNESSES",
+      "source": "formal/CompleteLoopWitnesses.lean",
+      "source_sha256": "36e870a649d0a52072b49106fe2b0f9fdf11c3771b678cf6f02afd1d9412fa6f",
+      "audit_log": "evidence/axioms/CompleteLoopWitnesses.txt",
+      "audit_log_sha256": "5cec9b027d0a855499c913bed437e2a1a55ef142b764cd0c033408d16b00b6cf",
+      "audited_declarations": [
+        "CompleteLoopWitnesses.witY_funding",
+        "CompleteLoopWitnesses.witY_income",
+        "CompleteLoopWitnesses.witY_rpow_bounds",
+        "CompleteLoopWitnesses.witY_Rt_le",
+        "CompleteLoopWitnesses.witY_Rt_pos",
+        "CompleteLoopWitnesses.production_worker_witness",
+        "CompleteLoopWitnesses.production_worker_saves_NEGATIVE",
+        "CompleteLoopWitnesses.witB5_regular",
+        "CompleteLoopWitnesses.b5_witness",
+        "CompleteLoopWitnesses.house_gb",
+        "CompleteLoopWitnesses.house_cap",
+        "CompleteLoopWitnesses.households_witness",
+        "CompleteLoopWitnesses.household_optimal_witness",
+        "CompleteLoopWitnesses.humanWealth_witness",
+        "CompleteLoopWitnesses.complete_start_witness",
+        "CompleteLoopWitnesses.start_outside_kernel_NEGATIVE",
+        "CompleteLoopWitnesses.altLaw_nonneg",
+        "CompleteLoopWitnesses.altLaw_sum",
+        "CompleteLoopWitnesses.altLaw_no_surge",
+        "CompleteLoopWitnesses.survival_witness",
+        "CompleteLoopWitnesses.nonviable_start_NEGATIVE",
+        "CompleteLoopWitnesses.dated_crra_bellman_instance",
+        "CompleteLoopWitnesses.step_bellman_instance",
+        "CompleteLoopWitnesses.book_value_exact_instance",
+        "CompleteLoopWitnesses.price_tendsto_book_value_instance",
+        "CompleteLoopWitnesses.crra_owner_choice_instance",
+        "CompleteLoopWitnesses.owner_bellman_instance",
+        "CompleteLoopWitnesses.infinitePi_instance"
       ],
       "lint_warnings": 0
     }
