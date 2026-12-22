@@ -579,4 +579,343 @@ theorem YH_ratio_anti {K K' : ℝ} (hK : 0 < K) (hKK : K ≤ K') : YH E K' / K' 
 
 end Ratio
 
+/-! ## The chain's economy at chosen hours -/
+
+section Chain
+
+variable (E : HEcon I κ J)
+
+/-- The share of output that covers the cost of work. -/
+noncomputable def workShare : ℝ := nu E * (E.ψ / (1 + E.ψ))
+
+/-- **The single chain's economy whose output is output at chosen hours**,
+and whose levy adds the cost of work to the institution's levy. -/
+noncomputable def toEcon : Econ I κ J where
+  P := E.P
+  σ := E.σ
+  ℓ := ell E
+  Y := YH E
+  lam := fun t => E.lam t + workShare E
+  shi := E.shi
+
+/-- **The conditions that stay assumed**: tastes over time, the levy's
+bound, and the capital range. Nothing here speaks of the labour market. -/
+structure HRange (m M ρlo k lbar : ℝ) : Prop where
+  σ_pos : ∀ i, 0 < E.σ i
+  σ_ne_one : ∀ i, E.σ i ≠ 1
+  m_pos : 0 < m
+  m_le : m ≤ E.P.K0
+  le_M : E.P.K0 ≤ M
+  ρlo_pos : 0 < ρlo
+  k_lt_one : k < 1
+  hk : ∀ i R, retG (capI (toEcon E)) M ≤ R → R ≤ retG (capI (toEcon E)) m →
+    E.P.β i * R ^ (1 - E.σ i) ≤ k
+  hρ : ∀ i R, retG (capI (toEcon E)) M ≤ R → R ≤ retG (capI (toEcon E)) m →
+    ρlo ≤ rhoR E.P E.σ i R
+  lam_nonneg : ∀ t, 0 ≤ E.lam t
+  lam_le : ∀ t, E.lam t ≤ lbar
+  levy : lbar - E.τ < nu E / (1 + E.ψ)
+  shi_ge : ∀ i, k ^ (1 / E.σ i) ≤ E.shi
+  shi_lt : E.shi < amin (toEcon E)
+  top : E.shi * ((1 - E.P.γ) * YH E M + (1 - E.P.δ) * M) ≤ M
+  bot : m ≤ ρlo / (1 + ρlo) / gmax (toEcon E)
+    * ((1 - E.P.γ - (lbar + workShare E)) * YH E m + (1 - E.P.δ) * m)
+
+end Chain
+
+section Main
+
+variable {E : HEcon I κ J} (H : HReg E)
+include H
+
+theorem one_add_psi : 0 < 1 + E.ψ := by linarith [H.ψ_pos]
+
+/-- Net wages less the cost of work, as a share of output. -/
+theorem workShare_eq : nu E - workShare E = nu E / (1 + E.ψ) := by
+  have := (one_add_psi H).ne'
+  unfold workShare; field_simp; ring
+
+theorem workShare_nonneg : 0 ≤ workShare E :=
+  mul_nonneg (nu_pos H).le (div_nonneg H.ψ_pos.le (one_add_psi H).le)
+
+/-- **The reduction (PROVED).** The economy with chosen hours meets every
+condition of the single chain once the range conditions hold. The output
+conditions (positive, increasing, continuous, falling return) are derived. -/
+theorem toEcon_ohyp {m M ρlo k lbar : ℝ} (G : HRange E m M ρlo k lbar) :
+    OHyp (toEcon E) m M ρlo k (lbar + workShare E) := by
+  have hδ : 0 ≤ 1 - E.P.δ := by linarith [H.reg.δ_le_one]
+  have hα := H.reg.α_pos
+  have hws := workShare_nonneg H
+  have hwe := workShare_eq H
+  have hF : capI (toEcon E) = fun K => E.P.α * YH E K + (1 - E.P.δ) * K := rfl
+  refine ⟨⟨⟨H.reg, fun {K} hK => ?_, fun {K K'} hK h => ?_, ?_, fun {K K'} hK h => ?_, G.σ_pos,
+    G.σ_ne_one, G.m_pos, G.m_le, G.le_M, G.ρlo_pos,
+    fun i R h1 h2 => lt_of_le_of_lt (G.hk i R h1 h2) G.k_lt_one, G.hρ⟩, G.k_lt_one, G.hk⟩,
+    fun hK => YH_pos H hK, fun hK h => YH_mono H hK h, YH_contOn H, H.δ_nonneg, ell_nonneg H,
+    ell_sum H, fun t => add_nonneg (G.lam_nonneg t) hws,
+    fun t => add_le_add (G.lam_le t) le_rfl, ?_, G.shi_ge, G.shi_lt, G.top, G.bot⟩
+  · rw [hF]
+    have := mul_pos hα (YH_pos H hK)
+    have := mul_nonneg hδ hK.le
+    show 0 < E.P.α * YH E K + (1 - E.P.δ) * K
+    linarith
+  · rw [hF]
+    exact add_le_add (mul_le_mul_of_nonneg_left (YH_mono H hK h) hα.le)
+      (mul_le_mul_of_nonneg_left h hδ)
+  · rw [hF]
+    exact (continuousOn_const.mul (YH_contOn H)).add (continuousOn_const.mul continuousOn_id)
+  · have e : ∀ {x : ℝ}, 0 < x → retG (capI (toEcon E)) x
+        = E.P.α * (YH E x / x) + (1 - E.P.δ) := by
+      intro x hx
+      rw [hF]; unfold retG; field_simp
+    rw [e hK, e (lt_of_lt_of_le hK h)]
+    have := mul_le_mul_of_nonneg_left (YH_ratio_anti H hK h) hα.le
+    linarith
+  · show E.P.α + E.P.γ + (lbar + workShare E) < 1
+    have := G.levy
+    rw [← hwe] at this
+    unfold nu at this
+    linarith
+
+/-- Household `j`'s claim on the chain's net wages is its net pay, less the
+cost of work, less its share of the rest of the levy. -/
+theorem wage_reading (L : ℕ → ℝ) (t : ℕ) (hK : 0 < L t) (j : I) :
+    (toEcon E).ℓ j * WwL (toEcon E) L t
+      = wK E (L t) * E.e j * nK E j (L t) - cost E.ψ (E.χ j) (nK E j (L t))
+        - ell E j * ((E.lam t - E.τ) * YH E (L t)) := by
+  have h1 := (one_add_psi H).ne'
+  rw [cost_share H hK, net_pay H hK]
+  show ell E j * (((1 - E.P.γ - (E.lam t + workShare E)) * YH E (L t) + (1 - E.P.δ) * L t)
+    - (E.P.α * YH E (L t) + (1 - E.P.δ) * L t)) = _
+  unfold workShare
+  have e : 1 - E.P.γ = nu E + E.P.α + E.τ := by unfold nu; ring
+  rw [e]
+  field_simp
+  ring
+
+end Main
+
+/-! ## Households choose consumption and hours together -/
+
+/-- CRRA utility rises with its argument. -/
+theorem crra_mono {σ x c : ℝ} (hσ : 0 < σ) (hσ1 : σ ≠ 1) (hx : 0 < x) (h : x ≤ c) :
+    CrraGeneralSigma.crraUtility σ x ≤ CrraGeneralSigma.crraUtility σ c := by
+  have hc : 0 < c := lt_of_lt_of_le hx h
+  obtain ⟨hp, hg⟩ := CrraGeneralSigma.crra_supergradient_general hσ hσ1 hc
+  have := hg x hx
+  nlinarith
+
+section Path
+
+variable (E : HEcon I κ J) (L : ℕ → ℝ)
+
+/-- Household `j`'s hours at date `t`. -/
+noncomputable def hoursP (j : I) (t : ℕ) : ℝ := nK E j (L t)
+
+/-- Household `j`'s consumption: the chain's consumption plus the cost of work. -/
+noncomputable def consP (j : I) (t : ℕ) : ℝ :=
+  cjL (toEcon E) L j t + cost E.ψ (E.χ j) (hoursP E L j t)
+
+/-- The part of the levy charged by labour share, for household `j`. -/
+noncomputable def headP (j : I) (t : ℕ) : ℝ := ell E j * ((E.lam t - E.τ) * YH E (L t))
+
+/-- Discounted CRRA utility of consumption net of the cost of work. -/
+noncomputable def utilH (j : I) (c n : ℕ → ℝ) (T : ℕ) : ℝ :=
+  utilC (E.σ j) (E.P.β j) (fun t => c t - cost E.ψ (E.χ j) (n t)) T
+
+end Path
+
+/-- **A plan** of consumption, hours and claims is feasible for household `j`
+up to `T`: it starts with the household's claims, never borrows, hours are
+never negative, consumption exceeds the cost of work, and each budget holds
+at the return and the net wage of the date. -/
+structure Feasible (E : HEcon I κ J) (L : ℕ → ℝ) (j : I) (T : ℕ) (c n F : ℕ → ℝ) : Prop where
+  start : F 0 = E.P.x0 j * E.P.K0
+  claims : ∀ t, 0 ≤ F t
+  hours : ∀ t, t < T → 0 ≤ n t
+  above : ∀ t, t < T → cost E.ψ (E.χ j) (n t) < c t
+  budget : ∀ t, t < T → c t + F (t + 1)
+    = RL1 (toEcon E) L t * F t + wK E (L t) * E.e j * n t - headP E L j t
+
+/-- **Consumption and hours are chosen together (PROVED).** On an
+equilibrium path, no feasible plan of consumption, hours and claims gives
+household `j` more discounted utility over the first `T` dates, up to the
+chain's tail, which tends to zero. -/
+theorem hours_plan_optimal {E : HEcon I κ J} (H : HReg E) (hσ : ∀ i, 0 < E.σ i)
+    (hσ1 : ∀ i, E.σ i ≠ 1) {L : ℕ → ℝ} (hP : OneProps (toEcon E) L) (j : I) (T : ℕ)
+    {c n F : ℕ → ℝ} (hF : Feasible E L j T c n F) :
+    utilH E j c n T ≤ utilH E j (consP E L j) (hoursP E L j) T + tailJ (toEcon E) L j T := by
+  obtain ⟨hstart, hplan, hall⟩ := hP
+  have hL : ∀ t, 0 < L t := fun t => (hall t).1
+  set v : ℝ → ℝ := cost E.ψ (E.χ j) with hv
+  set y : ℕ → ℝ := fun t => wK E (L t) * E.e j with hy
+  -- what the household gains by moving to its best hours
+  set sl : ℕ → ℝ := fun t =>
+    (y t * hoursP E L j t - v (hoursP E L j t)) - (y t * n t - v (n t)) with hsl
+  have hsl0 : ∀ t, t < T → 0 ≤ sl t := fun t ht => by
+    have := (hrs_best H.ψ_pos (H.χ_pos j) (mul_nonneg (wK_pos H (hL t)).le (H.e_nonneg j))
+      (hF.hours t ht)).1
+    exact sub_nonneg.mpr this
+  have hopt := (hplan j).2 T (fun t => c t - v (n t) + sl t) F
+    (by rw [hF.start, hstart j]; rfl) hF.claims
+    (fun t ht => by have := hF.above t ht; have := hsl0 t ht; simp only [hv]; linarith)
+    (fun t ht => by
+      have hb := hF.budget t ht
+      have hw := wage_reading H L t (hL t) j
+      rw [hw]
+      simp only [hsl, hy, hv, hoursP]
+      unfold headP at hb
+      linarith)
+  have h1 : utilH E j c n T ≤ utilC (E.σ j) (E.P.β j) (fun t => c t - v (n t) + sl t) T := by
+    unfold utilH utilC
+    refine Finset.sum_le_sum fun t ht => mul_le_mul_of_nonneg_left ?_
+      (pow_nonneg (H.reg.β_pos j).le t)
+    have ht' := Finset.mem_range.mp ht
+    exact crra_mono (hσ j) (hσ1 j) (sub_pos.mpr (hF.above t ht'))
+      (le_add_of_nonneg_right (hsl0 t ht'))
+  have h2 : utilH E j (consP E L j) (hoursP E L j) T
+      = utilC (E.σ j) (E.P.β j) (cjL (toEcon E) L j) T := by
+    unfold utilH consP
+    simp only [add_sub_cancel_right]
+  rw [h2]
+  exact h1.trans hopt
+
+/-! ## What the economy delivers -/
+
+/-- Everything the economy delivers on an equilibrium path when households
+choose their hours. -/
+def HoursProps [DecidableEq J] (E : HEcon I κ J) (L : ℕ → ℝ) : Prop :=
+  (∀ j, FjL (toEcon E) L j 0 = E.P.x0 j * E.P.K0) ∧
+  -- the plan over consumption and hours beats every feasible plan, up to a vanishing tail
+  (∀ j, Tendsto (tailJ (toEcon E) L j) atTop (𝓝 0) ∧ ∀ T (c n F : ℕ → ℝ), Feasible E L j T c n F →
+    utilH E j c n T ≤ utilH E j (consP E L j) (hoursP E L j) T + tailJ (toEcon E) L j T) ∧
+  ∀ t,
+    0 < L t ∧
+    -- each household's hours are its one best choice at its net wage
+    (∀ j n, 0 ≤ n →
+      wK E (L t) * E.e j * n - cost E.ψ (E.χ j) n
+        ≤ wK E (L t) * E.e j * hoursP E L j t - cost E.ψ (E.χ j) (hoursP E L j t) ∧
+      (wK E (L t) * E.e j * n - cost E.ψ (E.χ j) n
+        = wK E (L t) * E.e j * hoursP E L j t - cost E.ψ (E.χ j) (hoursP E L j t) →
+        n = hoursP E L j t)) ∧
+    -- the labour market clears, at one level of labour only
+    (0 < LN E (L t) ∧ ∑ j, E.e j * hoursP E L j t = LN E (L t) ∧
+      ∀ N, 0 < N → supply E (netW E (L t) N) = N → N = LN E (L t)) ∧
+    -- output uses that labour, the wage is labour's marginal product, and pay is net of the levy
+    (YH E (L t) = outR (atL E.P (LN E (L t))) (L t) ∧
+      grossW E (L t) (LN E (L t)) = ComputeAugmentedProduction.wageC E.P.A E.P.α E.P.γ (L t)
+        (LN E (L t)) (clearPC (atL E.P (LN E (L t))) (L t)).2 ∧
+      wK E (L t) = (1 - E.τ / (1 - E.P.α - E.P.γ)) * grossW E (L t) (LN E (L t)) ∧
+      0 < wK E (L t)) ∧
+    -- capital is paid its share of output
+    RL1 (toEcon E) L t * L t = E.P.α * YH E (L t) + (1 - E.P.δ) * L t ∧
+    -- claims clear
+    ∑ j, FjL (toEcon E) L j t = L t ∧
+    -- every budget, in consumption, hours and claims
+    (∀ j, consP E L j t + FjL (toEcon E) L j (t + 1)
+      = RL1 (toEcon E) L t * FjL (toEcon E) L j t + wK E (L t) * E.e j * hoursP E L j t
+        - headP E L j t) ∧
+    -- hours are not negative and consumption exceeds the cost of work
+    (∀ j, 0 ≤ hoursP E L j t ∧ cost E.ψ (E.χ j) (hoursP E L j t) < consP E L j t ∧
+      0 < consP E L j t) ∧
+    -- human wealth is the value of net pay less the cost of work
+    (HhL (toEcon E) L (t + 1) = RL1 (toEcon E) L (t + 1) * (HhL (toEcon E) L t
+        - ∑ j, (wK E (L t) * E.e j * hoursP E L j t - cost E.ψ (E.χ j) (hoursP E L j t)
+          - headP E L j t)) ∧
+      0 ≤ HhL (toEcon E) L t) ∧
+    -- the two parts of the levy raise the levy
+    (∑ j, (E.τ / (1 - E.P.α - E.P.γ) * grossW E (L t) (LN E (L t)) * E.e j * hoursP E L j t
+        + headP E L j t) = E.lam t * YH E (L t)) ∧
+    -- goods balance
+    ((∑ j, consP E L j t) + L (t + 1) + E.lam t * YH E (L t) + E.P.γ * YH E (L t)
+      = YH E (L t) + (1 - E.P.δ) * L t) ∧
+    -- no borrowing with one curvature, labour with the most patient, and the start condition
+    ((∀ i j, E.σ i = E.σ j) → CompleteLoopHouseholds.PatientLabour E.P (ell E) →
+      (∀ j, 0 < ell E j → ell E j * (1 - 1 / gmax (toEcon E)) ≤ E.P.x0 j) →
+      ∀ j, 0 ≤ FjL (toEcon E) L j t)
+
+/-- The wage is labour's marginal product at the market's compute. -/
+theorem grossW_marginal [DecidableEq J] {P : CanonicalPrimitives I κ J} (hP : Regular P)
+    {K N : ℝ} (hK : 0 < K) (hN : 0 < N) :
+    (1 - P.α - P.γ) * outR (atL P N) K / N
+      = ComputeAugmentedProduction.wageC P.A P.α P.γ K N (clearPC (atL P N) K).2 := by
+  rw [outR_market (atL_regular hP hN) hK]
+  show (1 - P.α - P.γ) * (P.A * K ^ P.α * N ^ (1 - P.α - P.γ) * _ ^ P.γ) / N = _
+  unfold ComputeAugmentedProduction.wageC
+  rw [show (1 - P.α - P.γ) = (-P.α - P.γ) + 1 by ring, Real.rpow_add_one hN.ne']
+  field_simp
+
+/-- **The chain's properties, read with chosen hours (PROVED).** -/
+theorem hoursProps_of [DecidableEq J] [Nonempty I] {E : HEcon I κ J} (H : HReg E)
+    {m M ρlo k lbar : ℝ} (G : HRange E m M ρlo k lbar) {L : ℕ → ℝ}
+    (hEq : IsOneEq (toEcon E) L m M) (hP : OneProps (toEcon E) L)
+    (hc : ∀ j t, 0 < cjL (toEcon E) L j t) : HoursProps E L := by
+  have hP' := hP
+  obtain ⟨hstart, hplan, hall⟩ := hP
+  refine ⟨hstart, fun j => ⟨(hplan j).1, fun T c n F hF =>
+    hours_plan_optimal H G.σ_pos G.σ_ne_one hP' j T hF⟩, fun t => ?_⟩
+  obtain ⟨hK, hclear, hbud, -, ⟨hhum, hhn⟩, hgoods, -, hnb⟩ := hall t
+  have hN := LN_pos H hK
+  have hw := wK_pos H hK
+  have hag := one_sub_ag_pos H
+  have hread := wage_reading H L t hK
+  have hsumW : WwL (toEcon E) L t = ∑ j, (wK E (L t) * E.e j * hoursP E L j t
+      - cost E.ψ (E.χ j) (hoursP E L j t) - headP E L j t) := by
+    have : ∑ j, (toEcon E).ℓ j * WwL (toEcon E) L t = WwL (toEcon E) L t := by
+      rw [← Finset.sum_mul, show ∑ j, (toEcon E).ℓ j = 1 from ell_sum H, one_mul]
+    rw [← this]
+    exact Finset.sum_congr rfl fun j _ => hread j
+  have hhead : ∑ j, headP E L j t = (E.lam t - E.τ) * YH E (L t) := by
+    unfold headP; rw [← Finset.sum_mul, ell_sum H, one_mul]
+  have hcost : ∑ j, cost E.ψ (E.χ j) (hoursP E L j t) = workShare E * YH E (L t) := by
+    have : ∀ j, cost E.ψ (E.χ j) (hoursP E L j t) = ell E j * (workShare E * YH E (L t)) :=
+      fun j => by unfold hoursP; rw [cost_share H hK]; unfold workShare; ring
+    simp only [this]
+    rw [← Finset.sum_mul, ell_sum H, one_mul]
+  refine ⟨hK, fun j n hn => hrs_best H.ψ_pos (H.χ_pos j)
+      (mul_nonneg hw.le (H.e_nonneg j)) hn,
+    ⟨hN, labour_clears H hK, fun N hN' h => (labour_clears_iff H hK hN').mp h⟩,
+    ⟨rfl, grossW_marginal H.reg hK hN, ?_, hw⟩, ?_, hclear, fun j => ?_, fun j => ?_,
+    ⟨by rw [← hsumW]; exact hhum, hhn⟩, ?_, ?_, hnb⟩
+  · unfold wK netW grossW nu
+    field_simp
+  · unfold RL1 retG
+    show (E.P.α * YH E (L t) + (1 - E.P.δ) * L t) / L t * L t = _
+    field_simp
+  · have h1 := hbud j
+    rw [hread j] at h1
+    unfold consP headP hoursP
+    linarith
+  · have h1 := cost_nK_nonneg H hK j
+    have h2 := hc j t
+    refine ⟨nK_nonneg H hK j, ?_, ?_⟩ <;> unfold consP hoursP <;> linarith
+  · rw [Finset.sum_add_distrib, hhead]
+    have : ∀ j, E.τ / (1 - E.P.α - E.P.γ) * grossW E (L t) (LN E (L t)) * E.e j * hoursP E L j t
+        = ell E j * (E.τ * YH E (L t)) := fun j => by
+      rw [mul_assoc]
+      unfold hoursP
+      rw [ehours_share H hK]
+      unfold grossW YH
+      field_simp
+    simp only [this]
+    rw [← Finset.sum_mul, ell_sum H]
+    ring
+  · have e : ∑ j, consP E L j t
+        = (∑ j, cjL (toEcon E) L j t) + workShare E * YH E (L t) := by
+      unfold consP; rw [Finset.sum_add_distrib, hcost]
+    have hf : fL (toEcon E) L t
+        = (1 - E.P.γ - (E.lam t + workShare E)) * YH E (L t) + (1 - E.P.δ) * L t := rfl
+    rw [e]
+    rw [hf] at hgoods
+    linarith
+
+/-- **The single chain with chosen hours (PROVED).** -/
+theorem hours_chain_closes [DecidableEq J] [Nonempty I] {E : HEcon I κ J} (H : HReg E)
+    {m M ρlo k lbar : ℝ} (G : HRange E m M ρlo k lbar) :
+    ∃ L : ℕ → ℝ, IsOneEq (toEcon E) L m M ∧ HoursProps E L := by
+  have HO := toEcon_ohyp H G
+  obtain ⟨L, hEq, hh, hB⟩ := one_chain_exists HO
+  refine ⟨L, hEq, hoursProps_of H G hEq (oneProps_of HO hEq hh hB) fun j t => ?_⟩
+  exact mul_pos (sub_pos.mpr (phiL_lt HO hEq j t)) (OmjL_pos HO hEq hh j t)
+
 end CompleteLoopHours
