@@ -1,4 +1,4 @@
-# Stage B2: EscFinancedProject — receipts enter the firm budget
+# Stage B2: EscFinancedProject: receipts enter the firm budget
 
 **Status: PARTIAL.** Financeability is derived from recognised-and-settled activity,
 but prices, costs and construction subscriptions are supplied, the buyer is assumed
@@ -20,7 +20,7 @@ satisfy `Budget.Valid`; no theorem assumes it.
   resale and finance-in less all cost lines. Owed-but-unsettled amounts do not
   appear; there is no other inflow.
 - `financeable_from_activity` (headline): with opening cash `S - (K + R)` and no
-  finance-in after construction — subscriptions fund construction only — solvency
+  finance-in after construction, subscriptions fund construction only, solvency
   over any horizon holds iff `K + R + bufferNeeded (net path) ≤ S`, the net path
   built from settled receipts. The buffer is the maximum cumulative deficit of
   recognised-and-settled activity (Stage 1140's criterion through Stage 1149's

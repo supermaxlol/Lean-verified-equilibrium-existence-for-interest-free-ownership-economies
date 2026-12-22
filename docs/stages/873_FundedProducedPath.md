@@ -1,8 +1,8 @@
-# Stage 873 — FundedProducedPath (a constitutional fund inside the produced-capital path)
+# Stage 873: FundedProducedPath (a constitutional fund inside the produced-capital path)
 
 Status: PROVED
 
-File: [`formal/FundedProducedPath.lean`](../../formal/FundedProducedPath.lean) (5 audited declarations; imports ProducedCapitalPath). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
+File: [`formal/FundedProducedPath.lean`](../../formal/FundedProducedPath.lean) (5 audited declarations; imports ProducedCapitalPath). Status: **not compiled in this backfill round**, no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
 
 ## Why this stage
 

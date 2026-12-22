@@ -1,4 +1,4 @@
-# Stage 880 — GrowingFundedEquilibrium (a growing equilibrium with a fund that owns enterprises)
+# Stage 880: GrowingFundedEquilibrium (a growing equilibrium with a fund that owns enterprises)
 
 Status: **PARTIAL** (relabelled from PROVED: the headline leans on a supplied input listed in this line). Fixed basket and linear technology. Labour growth is given. The return is tied to patience and growth by an assumed equation. Convergence from finite horizon equilibrium is not proved.
 

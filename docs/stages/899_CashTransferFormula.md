@@ -1,4 +1,4 @@
-# Stage 899 — CashTransferFormula (the size of the cash-shortfall transfer)
+# Stage 899: CashTransferFormula (the size of the cash-shortfall transfer)
 
 Status: **PARTIAL** (relabelled from PROVED: the headline leans on a supplied input listed in this line). Exact transfer formula at supplied cash. The source of cash is not modelled.
 

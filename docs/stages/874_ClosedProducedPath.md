@@ -1,4 +1,4 @@
-# Stage 874 — ClosedProducedPath (equilibrium with zero outside endowments)
+# Stage 874: ClosedProducedPath (equilibrium with zero outside endowments)
 
 Status: PROVED
 

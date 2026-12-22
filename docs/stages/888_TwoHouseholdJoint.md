@@ -1,4 +1,4 @@
-# Stage 888 — TwoHouseholdJoint (two households: one resting point, reached from every start)
+# Stage 888: TwoHouseholdJoint (two households: one resting point, reached from every start)
 
 Status: PROVED
 

@@ -1,4 +1,4 @@
-# Stage 886 — HorizonConvergence (finite horizons converge to the stationary plan)
+# Stage 886: HorizonConvergence (finite horizons converge to the stationary plan)
 
 Status: PARTIAL
 

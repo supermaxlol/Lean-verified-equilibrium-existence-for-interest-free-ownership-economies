@@ -24,7 +24,7 @@ That a fixed share is optimal when `δ < 1`. It is not, in general.
 Witness: `path_eq_witness` applies `path_eq` by name at `α = β = 1 / 2`,
 `A = 2`, `K0 = 1`, for every date. NEGATIVE: `path_eq_NEGATIVE` drops the
 named condition `δ = 1` (full depreciation, built into `path_eq` rather
-than a hypothesis binder — `path_eq` has no hypothesis binders) at the
+than a hypothesis binder, `path_eq` has no hypothesis binders) at the
 same capital share, productivity, patience, share `αβ` and starting
 stock, with depreciation one half; the paths already differ after one
 step (one versus one half). Label: the formal header carries no explicit

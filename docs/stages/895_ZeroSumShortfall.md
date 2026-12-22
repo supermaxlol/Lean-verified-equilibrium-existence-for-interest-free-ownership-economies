@@ -1,4 +1,4 @@
-# Stage 895 — ZeroSumShortfall (a cash shortfall is a pure transfer)
+# Stage 895: ZeroSumShortfall (a cash shortfall is a pure transfer)
 
 Status: PROVED
 

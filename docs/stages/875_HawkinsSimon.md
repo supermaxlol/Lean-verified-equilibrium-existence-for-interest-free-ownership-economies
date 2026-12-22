@@ -1,4 +1,4 @@
-# Stage 875 — HawkinsSimon (productive input-output matrices)
+# Stage 875: HawkinsSimon (productive input-output matrices)
 
 Status: PROVED
 

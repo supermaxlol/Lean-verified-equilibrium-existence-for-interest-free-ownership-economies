@@ -19,7 +19,7 @@ So the gap between the holder and the others is set by the technology `α` and t
 households `n`. Patience decides who holds the capital. It does not change the size of the gap
 in the stationary state.
 
-Backfill (not yet compiled): `witness_holder_share` applies `holder_share` at `α = 1 / 2`, `A = 1`, `b = 1 / 2`, `n = 2`; `other_share_NEGATIVE` drops the named hypothesis `hα1` (`α < 1`, assumed in `holder_ratio`) at `α = 2`, where `other_share` gives the other households' share `-1 / 2` — the identities hold without `hα1`, their positivity as shares does not.
+Backfill (not yet compiled): `witness_holder_share` applies `holder_share` at `α = 1 / 2`, `A = 1`, `b = 1 / 2`, `n = 2`; `other_share_NEGATIVE` drops the named hypothesis `hα1` (`α < 1`, assumed in `holder_ratio`) at `α = 2`, where `other_share` gives the other households' share `-1 / 2`, the identities hold without `hα1`, their positivity as shares does not.
 
 ## Not claimed
 

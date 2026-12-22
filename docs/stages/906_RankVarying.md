@@ -1,4 +1,4 @@
-# Stage 906 — RankVarying (rank order under a changing issuance rule)
+# Stage 906: RankVarying (rank order under a changing issuance rule)
 
 Status: PROVED
 

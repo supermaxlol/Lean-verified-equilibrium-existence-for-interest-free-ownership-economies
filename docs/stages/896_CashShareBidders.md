@@ -1,4 +1,4 @@
-# Stage 896 — CashShareBidders (bidders who differ in cash)
+# Stage 896: CashShareBidders (bidders who differ in cash)
 
 Status: **PARTIAL** (relabelled from PROVED: the headline leans on a supplied input listed in this line). Bidders spend all cash below the threshold price and take price as given. No heterogeneous valuations or strategic bidding.
 

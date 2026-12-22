@@ -1,4 +1,4 @@
-# Stage 877 — ReproducibleFundedEconomy (joining the funded closed equilibrium and reproduction)
+# Stage 877: ReproducibleFundedEconomy (joining the funded closed equilibrium and reproduction)
 
 Status: PARTIAL
 
