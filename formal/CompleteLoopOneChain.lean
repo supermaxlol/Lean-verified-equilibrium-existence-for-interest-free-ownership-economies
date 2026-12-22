@@ -1411,16 +1411,17 @@ theorem claims_pos {E : Econ I κ J} {m M ρlo k lbar : ℝ} (H : OHyp E m M ρl
 
 /-! ## Witness -/
 
-/-- The witness economy's primitives: `witY` with patience `1/8, 1/4`
-and starting claims `1/4, 3/4`. -/
+/-- The witness economy's primitives: `witY` with patience `1/8, 1/4`,
+starting claims `1/4, 3/4` and depreciation `1/2`. -/
 noncomputable def witW : CanonicalPrimitives (Fin 2) (Fin 1) (Fin 1) :=
-  { witY with β := ![1 / 8, 1 / 4], x0 := ![1 / 4, 3 / 4] }
+  { witY with β := ![1 / 8, 1 / 4], x0 := ![1 / 4, 3 / 4], δ := 1 / 2 }
 
 theorem witW_regular : Regular witW :=
   { witY_regular with
     β_pos := fun i => by fin_cases i <;> norm_num [witW]
     x0_pos := fun i => by fin_cases i <;> norm_num [witW]
-    x0_sum := by norm_num [witW, Fin.sum_univ_two] }
+    x0_sum := by norm_num [witW, Fin.sum_univ_two]
+    δ_le_one := by norm_num [witW] }
 
 /-- **The witness economy**: curvature 2 for both households, all labour
 with the patient household, rationed output, and the levy of the
@@ -1463,20 +1464,20 @@ theorem witW_outR_mono {K K' : ℝ} (hK : 0 < K) (hKK : K ≤ K') : outR witW K 
     (Real.rpow_nonneg (capTot_pos witW_regular).le _)
 
 theorem witE_ohyp {d : ℕ → Disturbance} (hd : ∀ t, d t ≠ Disturbance.costSurge) :
-    OHyp (witE d) (1 / 262144) 256 (1 / 64) (1 / 4) (1 / 8) := by
+    OHyp (witE d) (1 / 262144) 256 (1 / 65) (1 / 6) (1 / 8) := by
   have hl : (witE d).lam = fun _ => 1 / 8 := witY_lamI hd
   have hP := witW_regular
   have hαγ : witW.α + witW.γ < 1 := by norm_num [witW, witY]
   obtain ⟨hpos, hmono, hcont, hanti⟩ := resR_props hP hαγ
-  have hM : retG (resR witW) 256 = 1 := by
-    unfold retG; rw [show resR witW 256 = resR witY 256 from rfl, witY_resR256]; norm_num
-  have hm : retG (resR witW) (1 / 262144) = 512 := by
+  have hM : retG (resR witW) 256 = 3 / 2 := by
+    unfold retG resR; rw [witW_outR256]; norm_num [witW, witY]
+  have hm : retG (resR witW) (1 / 262144) = 1025 / 2 := by
     unfold retG resR; rw [witW_outRm]; norm_num [witW, witY]
   have hβ : ∀ i : Fin 2, 1 / 8 ≤ witW.β i ∧ witW.β i ≤ 1 / 4 := fun i => by
     fin_cases i <;> norm_num [witW]
   have hamin : amin (witE d) = 2 / 3 := by norm_num [amin, witE, witW, witY]
   have hgmax : gmax (witE d) = 3 := by rw [gmax, hamin]; norm_num [witE]
-  have hR : RHyp (witE d).P (capI (witE d)) (witE d).σ (1 / 262144) 256 (1 / 64) (1 / 4) := by
+  have hR : RHyp (witE d).P (capI (witE d)) (witE d).σ (1 / 262144) 256 (1 / 65) (1 / 6) := by
     rw [witE_capI]
     refine ⟨⟨hP, hpos, hmono, hcont, hanti, fun _ => by norm_num [witE],
       fun _ => by norm_num [witE], by norm_num, by norm_num [witE, witW, witY],
@@ -1491,16 +1492,16 @@ theorem witE_ohyp {d : ℕ → Disturbance} (hd : ∀ t, d t ≠ Disturbance.cos
       rw [hm] at h2
       have hRp : 0 < R := by linarith
       unfold rhoR
-      show (1 / 64 : ℝ) ≤ (witW.β i * R ^ (1 - (2 : ℝ))) ^ (1 / (2 : ℝ))
+      show (1 / 65 : ℝ) ≤ (witW.β i * R ^ (1 - (2 : ℝ))) ^ (1 / (2 : ℝ))
       rw [show (1 : ℝ) - 2 = -1 by norm_num, Real.rpow_neg_one]
-      have h3 : (1 / 4096 : ℝ) ≤ witW.β i * R⁻¹ := by
+      have h3 : (1 / 4225 : ℝ) ≤ witW.β i * R⁻¹ := by
         rw [← div_eq_mul_inv, le_div_iff₀ hRp]; nlinarith [(hβ i).1]
-      calc (1 / 64 : ℝ) = (1 / 4096) ^ (1 / (2 : ℝ)) := by
-            rw [show (1 / 4096 : ℝ) = (1 / 64) ^ (2 : ℝ) by norm_num, ← Real.rpow_mul (by norm_num)]
+      calc (1 / 65 : ℝ) = (1 / 4225) ^ (1 / (2 : ℝ)) := by
+            rw [show (1 / 4225 : ℝ) = (1 / 65) ^ (2 : ℝ) by norm_num, ← Real.rpow_mul (by norm_num)]
             norm_num
         _ ≤ _ := Real.rpow_le_rpow (by norm_num) h3 (by norm_num)
     · rw [hM] at h1
-      show witW.β i * R ^ (1 - (2 : ℝ)) ≤ 1 / 4
+      show witW.β i * R ^ (1 - (2 : ℝ)) ≤ 1 / 6
       rw [show (1 : ℝ) - 2 = -1 by norm_num, Real.rpow_neg_one, ← div_eq_mul_inv,
         div_le_iff₀ (by linarith)]
       nlinarith [(hβ i).2]
@@ -1509,14 +1510,17 @@ theorem witE_ohyp {d : ℕ → Disturbance} (hd : ∀ t, d t ≠ Disturbance.cos
     fun j => by fin_cases j <;> norm_num [witE], by simp [witE, Fin.sum_univ_two],
     fun t => by rw [hl]; norm_num, fun t => by rw [hl], by norm_num [witE, witW, witY],
     fun i => ?_, ?_, ?_, ?_⟩
-  · show (1 / 4 : ℝ) ^ (1 / (2 : ℝ)) ≤ 1 / 2
-    rw [show (1 / 4 : ℝ) = (1 / 2) ^ (2 : ℝ) by norm_num, ← Real.rpow_mul (by norm_num)]
-    norm_num
+  · show (1 / 6 : ℝ) ^ (1 / (2 : ℝ)) ≤ 1 / 2
+    calc (1 / 6 : ℝ) ^ (1 / (2 : ℝ)) ≤ (1 / 4) ^ (1 / (2 : ℝ)) :=
+          Real.rpow_le_rpow (by norm_num) (by norm_num) (by norm_num)
+      _ = 1 / 2 := by
+          rw [show (1 / 4 : ℝ) = (1 / 2) ^ (2 : ℝ) by norm_num, ← Real.rpow_mul (by norm_num)]
+          norm_num
   · rw [hamin]; norm_num [witE]
   · show (1 / 2 : ℝ) * ((1 - witW.γ) * outR witW 256 + (1 - witW.δ) * 256) ≤ 256
     rw [witW_outR256]; norm_num [witW, witY]
   · rw [hgmax]
-    show (1 / 262144 : ℝ) ≤ 1 / 64 / (1 + 1 / 64) / 3 * ((1 - witW.γ - 1 / 8) * outR witW (1 / 262144)
+    show (1 / 262144 : ℝ) ≤ 1 / 65 / (1 + 1 / 65) / 3 * ((1 - witW.γ - 1 / 8) * outR witW (1 / 262144)
       + (1 - witW.δ) * (1 / 262144))
     rw [witW_outRm]; norm_num [witW, witY]
 
@@ -1526,6 +1530,14 @@ milestone chain hold at every date, households share curvature 2,
 labour sits with the patient household, and that worker holds strictly
 positive claims at every date. -/
 theorem one_chain_witness {d : ℕ → Disturbance} (hd : ∀ t, d t ≠ Disturbance.costSurge) :
+    -- the levy share stays at `1/8`, within the bound, at every date
+    (∀ t, lamI uW canonicalInstitutionalState d t = 1 / 8) ∧
+    -- the household with all the labour meets the start condition
+    (witE d).ℓ 1 * (1 - 1 / gmax (witE d)) < (witE d).P.x0 1 ∧
+    -- `one_chain_milestone` at this economy
+    (∃ L : ℕ → ℝ, IsOneEq (witE d) L (1 / 262144) 256 ∧ OneProps (witE d) L ∧
+      ∀ t, OneChainAt (witE d) uW canonicalInstitutionalState d L t) ∧
+    -- and an equilibrium where that worker holds strictly positive claims at every date
     ∃ L : ℕ → ℝ, IsOneEq (witE d) L (1 / 262144) 256 ∧ OneProps (witE d) L ∧
       (∀ t, OneChainAt (witE d) uW canonicalInstitutionalState d L t) ∧
       ∀ t, 0 < FjL (witE d) L 1 t := by
@@ -1545,8 +1557,11 @@ theorem one_chain_witness {d : ℕ → Disturbance} (hd : ∀ t, d t ≠ Disturb
     · fin_cases i <;> norm_num [witE, witW]
   have hgmax : gmax (witE d) = 3 := by
     rw [gmax, show amin (witE d) = 2 / 3 by norm_num [amin, witE, witW, witY]]; norm_num [witE]
-  refine ⟨L, hEq, hP, chain_of_props H rfl rfl canonical_institutional_viability hP, fun t => ?_⟩
-  refine claims_pos H hEq hh (fun _ _ => rfl) hPL 1 (by norm_num [witE]) ?_ t
-  rw [hgmax]; norm_num [witE, witW]
+  have hst : (witE d).ℓ 1 * (1 - 1 / gmax (witE d)) < (witE d).P.x0 1 := by
+    rw [hgmax]; norm_num [witE, witW]
+  refine ⟨fun t => congrFun (witY_lamI hd) t, hst,
+    one_chain_milestone H rfl rfl canonical_institutional_viability,
+    L, hEq, hP, chain_of_props H rfl rfl canonical_institutional_viability hP, fun t => ?_⟩
+  exact claims_pos H hEq hh (fun _ _ => rfl) hPL 1 (by norm_num [witE]) hst t
 
 end CompleteLoopOneChain
