@@ -63,13 +63,15 @@ financing is closed until a later levy covers the cost again.
   financing is closed no new claims are issued, so capital only wears out.
   Until the first failure capital follows the equilibrium path. The first
   failure takes it off that path.
-- `nodeProb_weights`, `histProb_traj`, `nodeOpen_child`, `closed_claims`
+- `reach_weights`, `histProb_traj`, `nodeOpen_child`, `closed_claims`
   (**PROVED**): the same objects on the households' tree of shock histories
   (`CompleteLoopTree.Hist`). Node chances add up over the next shock and are
   OWRV probabilities. A node is open exactly when the levy set at its parent
   covers the cost of its last shock. At a closed node a household carries out
   at most the undepreciated part of the claims it brought in. Both plug into
   `TreeEcon`: the chances as `ProbWeights`, the closure as its switch `κ`.
+  The nodes are the histories the law can produce (`reachTree`), so the
+  possible shocks may change with the history.
 - `risk_chain` (**PROVED**): from conditions on technology, patience and the
   levy alone (`CompleteLoopCapitalRange.Plain`, no assumed capital range), and
   with a levy plan fixed by date, one equilibrium
@@ -82,6 +84,8 @@ financing is closed until a later levy covers the cost again.
   failure in the long run. A levy of 200 costs 2% and gives the whole chain
   forever with probability one. Safety costs half a percent of output. After a
   cut the levy of 150 reopens financing at the next quiet date.
+- `reach_witness`: the law that cuts the budget, on the tree of its own
+  histories, where the possible shocks change with the last one.
 - `tree_witness`: a two-shock tree where the law gives the weights, the node
   after a cut is closed, and its limit binds.
 
@@ -110,9 +114,10 @@ financing is closed until a later levy covers the cost again.
   the limit on the total.
 - **The limit needs `δ < 1` to be of use.** With full depreciation a closed node
   carries nothing out, so its children have no capital and no income.
-- `nodeProb_weights` needs every shock to have a positive chance at every
-  history. `restrictLaw_spec` drops shocks that are never drawn. A law whose
-  possible shocks change with the history, like `cutLaw`, still does not fit.
+- **Debt in the witnesses.** In `witR` both households work half the time and
+  one is less patient. No statement here says that claims stay nonnegative.
+  A check on paper says that the less patient household ends in debt. The
+  tree economy rules debt out in each household's own choice.
 - The levy rule is given. Votes are to set it.
 - In `risk_chain` the levy plan depends on the date only. A levy that reacts
   to past shocks moves net wages with them, and so needs the event tree too.
@@ -1032,6 +1037,14 @@ theorem nodeKappa_child (hx0 : InstitutionalViability x0) (n : Hist S T) (hn : n
   · rw [ite_eq_left ((nodeOpen_child hx0 n hn s).2 hc), ite_eq_left hc]
   · rw [ite_eq_right fun ho => hc ((nodeOpen_child hx0 n hn s).1 ho), ite_eq_right hc]
 
+/-- On any tree, a node with switch zero lets out at most the undepreciated
+part of the claims brought in. -/
+theorem claims_of_closed {Nd I : Type*} {E : TreeEcon Nd I} {K : Nd → ℝ} {j : I} {a : Nd → ℝ}
+    (ha : Feasible E K j a) {n : Nd} (h0 : E.κ n = 0) : a n ≤ (1 - E.dep) * ain E j a n := by
+  have h := ((ha n).2).trans (min_le_left _ _)
+  rw [h0] at h
+  simpa using h
+
 /-- **What a failure does to a household (PROVED).** With the switch
 `nodeKappa` in the tree economy, a feasible plan carries out of a closed node
 at most the undepreciated part of the claims it brought in. The registration
@@ -1039,11 +1052,8 @@ gate admits no new claims. The return and income at the node do not change,
 since the capital is already in place. -/
 theorem closed_claims {I : Type*} {E : TreeEcon (Hist S T) I} (hκ : E.κ = nodeKappa e x0 f)
     {K : Hist S T → ℝ} {j : I} {a : Hist S T → ℝ} (ha : Feasible E K j a) {n : Hist S T}
-    (hn : ¬ NodeOpen e x0 f n) : a n ≤ (1 - E.dep) * ain E j a n := by
-  have h := ((ha n).2).trans (min_le_left _ _)
-  have h0 : E.κ n = 0 := by rw [hκ]; exact ite_eq_right hn
-  rw [h0] at h
-  simpa using h
+    (hn : ¬ NodeOpen e x0 f n) : a n ≤ (1 - E.dep) * ain E j a n :=
+  claims_of_closed ha (by rw [hκ]; exact ite_eq_right hn)
 
 /-- When every household's plan is feasible, total claims carried out of a
 closed node are at most the undepreciated part of those brought in, which is
@@ -1054,28 +1064,6 @@ theorem closed_total {I : Type*} [Fintype I] {E : TreeEcon (Hist S T) I}
     ∑ j, a j n ≤ (1 - E.dep) * ∑ j, ain E j (a j) n := by
   rw [mul_sum]
   exact sum_le_sum fun j _ => closed_claims hκ (ha j) hn
-
-/-- The law on the shocks in `A`, for a law that draws only those. -/
-def restrictLaw (P : List S → S → ℝ) (A : Finset S) (h : List A) (s : A) : ℝ :=
-  P (h.map Subtype.val) s
-
-/-- **Shocks that are never drawn can be dropped (PROVED).** If the law gives
-positive chance to the shocks in `A` and none to the others, its restriction
-to `A` is positive everywhere and sums to one, as `nodeProb_weights` asks. -/
-theorem restrictLaw_spec [Fintype S] {P : List S → S → ℝ} (hP1 : ∀ h, ∑ s, P h s = 1)
-    {A : Finset S} (hin : ∀ h, ∀ s ∈ A, 0 < P h s) (hout : ∀ h, ∀ s ∉ A, P h s = 0) :
-    (∀ h s, 0 < restrictLaw P A h s) ∧ ∀ h, ∑ s, restrictLaw P A h s = 1 := by
-  refine ⟨fun h s => hin _ _ s.2, fun h => ?_⟩
-  rw [← hP1 (h.map Subtype.val), ← sum_subset (subset_univ A) fun s _ hs => hout _ s hs]
-  exact sum_coe_sort A fun s => P (h.map Subtype.val) s
-
-/-- The institution's state does not notice the restriction. -/
-theorem stateAt_restrict (A : Finset S) (h : List A) :
-    stateAt (fun s : A => e s) x0 (fun h x => f (h.map Subtype.val) x) h
-      = stateAt e x0 f (h.map Subtype.val) := by
-  induction h with
-  | nil => rfl
-  | cons s h ih => simp only [stateAt, List.map_cons, ih]
 
 /-- **NEGATIVE: full depreciation.** With `dep = 1` a closed node carries
 nothing out, so its children start with no claims. -/
@@ -1123,6 +1111,85 @@ theorem nodeProb_weights [Fintype S] [DecidableEq S] {I : Type*} {P : List S →
     · obtain ⟨s, hs⟩ := nodeList_par (mem_filter.1 hn).2
       refine ⟨s, mem_univ _, nodeList_injective ?_⟩
       rw [nodeList_child, hs]
+  · rw [hπ, htr]; rfl
+
+/-! ### The tree of histories the law can produce -/
+
+/-- **The nodes are the histories the law can produce.** The possible shocks
+may change with the history. -/
+abbrev RHist (P : List S → S → ℝ) (T : ℕ) := {n : Hist S T // Reach P (nodeList n)}
+
+theorem reach_par {P : List S → S → ℝ} {n m : Hist S T} (h : histPar n = some m)
+    (hn : Reach P (nodeList n)) : Reach P (nodeList m) := by
+  obtain ⟨s, hs⟩ := nodeList_par (T := T) h
+  rw [hs] at hn
+  exact hn.2
+
+/-- The tree of reachable histories, with the parent of `histTree`. -/
+def reachTree (P : List S → S → ℝ) (T : ℕ) : CompleteLoopTree.Tree (RHist P T) where
+  par := fun n => (histPar n.1).pmap Subtype.mk fun _ hm => reach_par hm n.2
+  rank := fun n => n.1.1.val
+  T := T + 1
+  rank_lt := fun n => n.1.1.isLt
+  rank_par := fun n m h => by
+    obtain ⟨a, _, ha, rfl⟩ := Option.pmap_eq_some_iff.1 h
+    exact (histTree S T).rank_par n.1 a ha
+  rank_root := fun n h => (histTree S T).rank_root n.1 (Option.pmap_eq_none_iff.1 h)
+
+theorem reachTree_par {P : List S → S → ℝ} {n m : RHist P T} :
+    (reachTree P T).par n = some m ↔ (histTree S T).par n.1 = some m.1 := by
+  show (histPar n.1).pmap Subtype.mk _ = some m ↔ histPar n.1 = some m.1
+  rw [Option.pmap_eq_some_iff]
+  constructor
+  · rintro ⟨a, _, ha, rfl⟩; exact ha
+  · exact fun h => ⟨m.1, m.2, h, rfl⟩
+
+/-- **Any law of shocks gives the weights on its own tree (PROVED).** Every
+reachable node has a positive chance, and the chances add up over the
+reachable children, whatever shocks are possible after each history. -/
+theorem reach_weights [Fintype S] {I : Type*} {P : List S → S → ℝ}
+    (hP0 : ∀ h s, 0 ≤ P h s) (hP1 : ∀ h, ∑ s, P h s = 1)
+    [Fintype (RHist P T)] [DecidableEq (RHist P T)] {E : TreeEcon (RHist P T) I}
+    (htr : E.tr = reachTree P T) {β : I → ℝ} (hβ : ∀ j, 0 < β j)
+    (hπ : ∀ j n, E.π j n = β j ^ n.1.1.val * nodeProb P n.1) :
+    ProbWeights E β fun n => nodeProb P n.1 := by
+  classical
+  refine ⟨hβ, fun n => (histProb_pos_iff hP0 _).2 n.2, fun n hn => ?_, fun m hm => ?_,
+    fun j n => ?_⟩
+  · rw [htr] at hn
+    have h0 := (reachTree P T).rank_root n hn
+    obtain ⟨⟨⟨t, ht⟩, v⟩, hr⟩ := n
+    obtain rfl : t = 0 := h0
+    exact nodeProb_root P v
+  · rw [htr] at hm ⊢
+    obtain ⟨n, hn⟩ := hm
+    have hmT : m.1.1.val < T := by
+      have h1 := (reachTree P T).rank_par n m hn
+      have h2 : n.1.1.val < T + 1 := n.1.1.isLt
+      have h3 : n.1.1.val = m.1.1.val + 1 := h1
+      omega
+    show _ = nodeProb P m.1
+    rw [← nodeProb_sum hP1 m.1 hmT,
+      ← sum_subset (subset_univ (univ.filter fun s => 0 < P (nodeList m.1) s)) fun s _ hs => ?_]
+    · symm
+      refine sum_bij (fun s hs => ⟨child m.1 hmT s, by
+        rw [nodeList_child]; exact ⟨(mem_filter.1 hs).2, m.2⟩⟩) (fun s hs => ?_)
+        (fun s _ s' _ h => ?_) (fun n hn => ?_) fun s _ => rfl
+      · exact mem_filter.2 ⟨mem_univ _, reachTree_par.2 (par_child m.1 hmT s)⟩
+      · have := congrArg (fun n : RHist P T => nodeList n.1) h
+        simp only [nodeList_child] at this
+        exact (List.cons.inj this).1
+      · obtain ⟨s, hs⟩ := nodeList_par (reachTree_par.1 (mem_filter.1 hn).2)
+        have hr := n.2
+        rw [hs] at hr
+        refine ⟨s, mem_filter.2 ⟨mem_univ _, hr.1⟩, Subtype.ext (nodeList_injective ?_)⟩
+        rw [nodeList_child, hs]
+    · have h0 : P (nodeList m.1) s = 0 :=
+        le_antisymm (not_lt.1 fun h => hs (mem_filter.2 ⟨mem_univ _, h⟩)) (hP0 _ _)
+      show histProb P (nodeList (child m.1 hmT s)) = 0
+      rw [nodeList_child]
+      show P (nodeList m.1) s * _ = 0
+      rw [h0, zero_mul]
   · rw [hπ, htr]; rfl
 
 end TreeJoin
@@ -1261,7 +1328,7 @@ theorem risk_chain [Nonempty I] [Fintype S] [MeasurableSpace S] [MeasurableSingl
   have hE : ∀ t, EconLinks E u (g t) L t := fun t => by
     have H' : Plain (withCap E s0) lbar := ⟨H.reg, H.out, H.δ_pos, H.β_lt_one, H.σ_pos,
       H.σ_ne_one, H.ℓ_nonneg, H.ℓ_sum, H.lam_nonneg, H.lam_le, H.levy⟩
-    exact econLinks_of H' (hR s0 le_rfl h4).2.1 (congrFun hlam t)
+    exact econLinks_of H' (hR.2 s0 le_rfl h4).2.1 (congrFun hlam t)
   have hiff : ∀ (ω : ℕ → S) t, RiskChainAt e x0 (fun h _ => g h.length) E u ω L t ↔
       InstitutionalViability (stateAt e x0 (fun h _ => g h.length) (prefixList t ω)) := by
     intro ω t
@@ -1609,6 +1676,28 @@ theorem tree_witness :
     norm_num [treeW] at h ⊢
     linarith
 
+open CompleteLoopTree in
+/-- **Witness: a law whose possible shocks change with the history.** `cutLaw`
+draws the cut or a mild shock that depends on the last one. On the tree of its
+own histories, at any length `T`, it gives the weights of `ProbWeights` for
+every tree economy with those weights. On the tree of all histories of the
+eight disturbances it does not, since a cost surge has chance zero. -/
+theorem reach_witness (T : ℕ) {I : Type*} [Nonempty I] {β : I → ℝ} (hβ : ∀ j, 0 < β j)
+    [Fintype (RHist (cutLaw (1 / 4)) (T + 1))] [DecidableEq (RHist (cutLaw (1 / 4)) (T + 1))]
+    {E : TreeEcon (RHist (cutLaw (1 / 4)) (T + 1)) I} (htr : E.tr = reachTree _ _)
+    (hπ : ∀ j n, E.π j n = β j ^ n.1.1.val * nodeProb (cutLaw (1 / 4)) n.1) :
+    ProbWeights E β (fun n => nodeProb (cutLaw (1 / 4)) n.1) ∧
+    (∀ n : RHist (cutLaw (1 / 4)) (T + 1), 0 < nodeProb (cutLaw (1 / 4)) n.1) ∧
+    ∃ n : Hist Disturbance (T + 1), nodeProb (cutLaw (1 / 4)) n = 0 := by
+  have hw := reach_weights (cutLaw_nonneg quarter0 quarter1) (cutLaw_sum (1 / 4)) htr hβ hπ
+  refine ⟨hw, hw.p_pos, child ⟨⟨0, by omega⟩, Fin.elim0⟩ (Nat.succ_pos T) Disturbance.costSurge, ?_⟩
+  unfold nodeProb
+  rw [nodeList_child]
+  show cutLaw (1 / 4) _ Disturbance.costSurge * _ = 0
+  rw [show cutLaw (1 / 4) (nodeList _) Disturbance.costSurge = 0 from ?_, zero_mul]
+  unfold cutLaw
+  rw [ite_eq_right (by decide), ite_eq_right (mild_ne_surge _).symm]
+
 /-- The levy equal to the expected cost, rounded up: the cut costs 200, the
 mild shock what the budget leaves uncovered, each with chance `1/2`. -/
 noncomputable def meanRule : LevyRule Disturbance := fun h x =>
@@ -1728,12 +1817,14 @@ end CompleteLoopRepairRisk
 #print axioms CompleteLoopRepairRisk.nodeProb_root
 #print axioms CompleteLoopRepairRisk.nodeOpen_child
 #print axioms CompleteLoopRepairRisk.nodeKappa_child
+#print axioms CompleteLoopRepairRisk.claims_of_closed
 #print axioms CompleteLoopRepairRisk.closed_claims
 #print axioms CompleteLoopRepairRisk.closed_total
-#print axioms CompleteLoopRepairRisk.restrictLaw_spec
-#print axioms CompleteLoopRepairRisk.stateAt_restrict
 #print axioms CompleteLoopRepairRisk.full_depreciation_NEGATIVE
 #print axioms CompleteLoopRepairRisk.nodeProb_weights
+#print axioms CompleteLoopRepairRisk.reach_par
+#print axioms CompleteLoopRepairRisk.reachTree_par
+#print axioms CompleteLoopRepairRisk.reach_weights
 #print axioms CompleteLoopRepairRisk.instLinks_iff
 #print axioms CompleteLoopRepairRisk.econLinks_of
 #print axioms CompleteLoopRepairRisk.riskChain_maintenance
@@ -1758,4 +1849,5 @@ end CompleteLoopRepairRisk
 #print axioms CompleteLoopRepairRisk.certain_witness
 #print axioms CompleteLoopRepairRisk.reopen_witness
 #print axioms CompleteLoopRepairRisk.tree_witness
+#print axioms CompleteLoopRepairRisk.reach_witness
 #print axioms CompleteLoopRepairRisk.mean_levy_NEGATIVE
