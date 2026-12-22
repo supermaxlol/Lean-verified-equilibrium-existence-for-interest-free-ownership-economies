@@ -151,7 +151,7 @@ Pages listed: 559.
 - Stage 397a. `docs/stages/397a_Laguerre.md`. Docs label: PROVED. Lean file: `formal/Laguerre.lean`.
 - Stage 398. `docs/stages/398_LinearNondegenerate.md`. Docs label: PARTIAL. Lean file: `formal/LinearNondegenerate.lean`.
 - Stage 399. `docs/stages/399_CycleHandoff.md`. Docs label: PROVED. Lean file: `formal/CycleHandoff.lean`.
-- Stage 400. `docs/stages/400_CycleIterate.md`. Docs label: PROVED. Lean file: `formal/CycleIterate.lean`.
+- Stage 400. `docs/stages/400_CycleIterate.md`. Docs label: PARTIAL. Lean file: `formal/CycleIterate.lean`.
 - Stage 401. `docs/stages/401_CycleWaterfall.md`. Docs label: PROVED. Lean file: `formal/CycleWaterfall.lean`.
 - Stage 402. `docs/stages/402_CycleResolution.md`. Docs label: PROVED. Lean file: `formal/CycleResolution.lean`.
 - Stage 403. `docs/stages/403_CycleReinvest.md`. Docs label: PROVED. Lean file: `formal/CycleReinvest.lean`.
@@ -234,7 +234,7 @@ Pages listed: 559.
 - Stage 483. `docs/stages/483_OverlapUniqueness.md`. Docs label: PROVED. Lean file: `formal/OverlapUniqueness.lean`.
 - Stage 484. `docs/stages/484_HighRiskLimit.md`. Docs label: PROVED. Lean file: `formal/HighRiskLimit.lean`.
 - Stage 485. `docs/stages/485_PowerTrap.md`. Docs label: NEGATIVE. Lean file: `formal/PowerTrap.lean`.
-- Stage 486. `docs/stages/486_TradeFeedback.md`. Docs label: PROVED. Lean file: `formal/TradeFeedback.lean`.
+- Stage 486. `docs/stages/486_TradeFeedback.md`. Docs label: PARTIAL. Lean file: `formal/TradeFeedback.lean`.
 - Stage 487. `docs/stages/487_GammaRate.md`. Docs label: PROVED. Lean file: `formal/GammaRate.lean`.
 - Stage 488. `docs/stages/488_KellyExistence.md`. Docs label: PROVED. Lean file: `formal/KellyExistence.lean`.
 - Stage 489. `docs/stages/489_OverlapExistence.md`. Docs label: PROVED. Lean file: `formal/OverlapExistence.lean`.
@@ -246,7 +246,7 @@ Pages listed: 559.
 - Stage 495. `docs/stages/495_EffortContract.md`. Docs label: PROVED. Lean file: `formal/EffortContract.lean`.
 - Stage 496. `docs/stages/496_OwnerControl.md`. Docs label: PROVED. Lean file: `formal/OwnerControl.lean`.
 - Stage 497. `docs/stages/497_VotedCycle.md`. Docs label: PROVED. Lean file: `formal/VotedCycle.lean`.
-- Stage 498. `docs/stages/498_InvestmentGrowth.md`. Docs label: PROVED. Lean file: `formal/InvestmentGrowth.lean`.
+- Stage 498. `docs/stages/498_InvestmentGrowth.md`. Docs label: PARTIAL. Lean file: `formal/InvestmentGrowth.lean`.
 - Stage 499. `docs/stages/499_EffortCycle.md`. Docs label: PROVED. Lean file: `formal/EffortCycle.lean`.
 - Stage 500. `docs/stages/500_HonestPool.md`. Docs label: PROVED. Lean file: `formal/HonestPool.lean`.
 - Stage 501. `docs/stages/501_ControlCycle.md`. Docs label: PROVED. Lean file: `formal/ControlCycle.lean`.
@@ -258,7 +258,7 @@ Pages listed: 559.
 - Stage 508. `docs/stages/508_CrraCycle.md`. Docs label: PROVED. Lean file: `formal/CrraCycle.lean`.
 - Stage 509. `docs/stages/509_UnequalSaving.md`. Docs label: PROVED. Lean file: `formal/UnequalSaving.lean`.
 - Stage 510. `docs/stages/510_ForeseenCycle.md`. Docs label: PROVED. Lean file: `formal/ForeseenCycle.lean`.
-- Stage 511. `docs/stages/511_ExactGrowth.md`. Docs label: PROVED. Lean file: `formal/ExactGrowth.lean`.
+- Stage 511. `docs/stages/511_ExactGrowth.md`. Docs label: PARTIAL. Lean file: `formal/ExactGrowth.lean`.
 - Stage 512. `docs/stages/512_CrraLow.md`. Docs label: PROVED. Lean file: `formal/CrraLow.lean`.
 - Stage 513. `docs/stages/513_HonestClaims.md`. Docs label: PROVED. Lean file: `formal/HonestClaims.lean`.
 - Stage 514. `docs/stages/514_AnticipatedControl.md`. Docs label: PROVED. Lean file: `formal/AnticipatedControl.lean`.
@@ -278,7 +278,7 @@ Pages listed: 559.
 - Stage 528. `docs/stages/528_BeliefGrowth.md`. Docs label: PARTIAL. Lean file: `formal/BeliefGrowth.lean`.
 - Stage 529. `docs/stages/529_Restructuring.md`. Docs label: PROVED. Lean file: `formal/Restructuring.lean`.
 - Stage 530. `docs/stages/530_Lifecycle.md`. Docs label: PROVED. Lean file: `formal/Lifecycle.lean`.
-- Stage 531. `docs/stages/531_ShareDynamics.md`. Docs label: PROVED. Lean file: `formal/ShareDynamics.lean`.
+- Stage 531. `docs/stages/531_ShareDynamics.md`. Docs label: PARTIAL. Lean file: `formal/ShareDynamics.lean`.
 - Stage 532. `docs/stages/532_EvidenceInterface.md`. Docs label: PARTIAL. Lean file: `formal/EvidenceInterface.lean`.
 - Stage 533. `docs/stages/533_ConcavePeak.md`. Docs label: PROVED. Lean file: `formal/ConcavePeak.lean`.
 - Stage 533b. `docs/stages/533b_CombinedGrid.md`. Docs label: PROVED. Lean file: `formal/CombinedGrid.lean`.
@@ -311,9 +311,9 @@ Pages listed: 559.
 - Stage 793. `docs/stages/793_FormedDispute.md`. Docs label: PROVED. Lean file: `formal/FormedDispute.lean`.
 - Stage 794. `docs/stages/794_AnticipatedCycle.md`. Docs label: PROVED. Lean file: `formal/AnticipatedCycle.lean`.
 - Stage 795. `docs/stages/795_ForwardFormation.md`. Docs label: PARTIAL. Lean file: `formal/ForwardFormation.lean`.
-- Stage 796. `docs/stages/796_RecurrentFloor.md`. Docs label: PROVED. Lean file: `formal/RecurrentFloor.lean`.
+- Stage 796. `docs/stages/796_RecurrentFloor.md`. Docs label: PARTIAL. Lean file: `formal/RecurrentFloor.lean`.
 - Stage 797. `docs/stages/797_SeededClaim.md`. Docs label: PROVED. Lean file: `formal/SeededClaim.lean`.
-- Stage 798. `docs/stages/798_ExpectedFloor.md`. Docs label: PROVED. Lean file: `formal/ExpectedFloor.lean`.
+- Stage 798. `docs/stages/798_ExpectedFloor.md`. Docs label: PARTIAL. Lean file: `formal/ExpectedFloor.lean`.
 - Stage 799. `docs/stages/799_LaterClaims.md`. Docs label: PARTIAL. Lean file: `formal/LaterClaims.lean`.
 - Stage 800. `docs/stages/800_ReducedContinuity.md`. Docs label: PROVED. Lean file: `formal/ReducedContinuity.lean`.
 - Stage 801. `docs/stages/801_SustainablePayout.md`. Docs label: PARTIAL. Lean file: `formal/SustainablePayout.lean`.

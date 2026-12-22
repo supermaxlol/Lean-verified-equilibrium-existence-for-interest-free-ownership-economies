@@ -1,10 +1,10 @@
 # Stage 511: ExactGrowth
 
-Status: PROVED
+Status: PARTIAL. Gap: scale following savings is assumed.
 
 File: [`formal/ExactGrowth.lean`](../../formal/ExactGrowth.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 12 clean audits, no sorryAx).
 
-Label: **proved**, under the assumptions below.
+Label: **partial**. Gap: scale following savings is assumed.
 
 The exact long-run growth rate.
 

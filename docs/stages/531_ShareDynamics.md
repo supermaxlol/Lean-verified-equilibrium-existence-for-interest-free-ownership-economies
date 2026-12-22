@@ -1,10 +1,10 @@
 # Stage 531: ShareDynamics
 
-Status: PROVED
+Status: PARTIAL. Gap: returns are given.
 
 File: [`formal/ShareDynamics.lean`](../../formal/ShareDynamics.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 6 clean audits, no sorryAx).
 
-Label: **proved**, under the assumptions below.
+Label: **partial**. Gap: returns are given.
 
 Ownership shares over many periods.
 

@@ -1,8 +1,8 @@
 # Stage 486: secondary trade that responds to holdings
 
-Status: PROVED
+Status: PARTIAL. Gap: the trade rule is assumed.
 
-File: [`formal/TradeFeedback.lean`](../../formal/TradeFeedback.lean). Status: **proved** (full compile: 0 errors, 0 warnings, 8 clean audits, no sorryAx).
+File: [`formal/TradeFeedback.lean`](../../formal/TradeFeedback.lean). Status: **partial** (full compile: 0 errors, 0 warnings, 8 clean audits, no sorryAx).
 
 ## Setup
 This is the stage 435/439 issuance law with secondary trade, as in stage 472: `y_{t+1} = step(γ, lam, n, y_t + e_t)`. Stage 472 took the trade `e_t` as a given sequence. Here trade depends on the household's own distance from the equal share, `d_t = y_t − 1/n`. Then `d_{t+1} = ρ(d_t + e_t)` with `ρ = (1 + γ lam)/(1 + γ)` (`dev_step`).
