@@ -28,6 +28,11 @@ and the capital law pass to the limit.
   CRRA optimum at the equilibrium returns (`dated_crra_bellman` at every
   date); shares positive and summing to one; the compute market clears
   at every date (B1).
+- `crra_slack` (**PROVED**): when demand at unit cost fits capacity at the
+  band's top, the compute market clears at unit cost with the quantity the
+  output formula uses. Without that condition the price can rise above
+  unit cost and output would have to use rationed compute, which is not
+  built. `crra_slack_witness`: capacity 64.
 - `crra_infinite_witness`: `witY` with `σ = 2`, band `[1/64, 512]`.
 - `crra_infinite_fails_without_bot_NEGATIVE`: patience `1/16` for both
   owners, band `[64, 512]`. Every condition but the lower band holds,
@@ -419,6 +424,64 @@ theorem crra_infinite_fails_without_bot_NEGATIVE :
     have := (hLm 1).1
     linarith
 
+/-! ## The compute leg agrees with output when capacity has room -/
+
+omit [Nonempty I] in
+/-- **Slack compute along the equilibrium (PROVED).** If demand at unit
+cost fits capacity at the band's top, then at every date the compute
+market clears at unit cost with quantity `computeAt`, the compute the
+production core's output uses. Without this condition the clearing
+price can exceed unit cost and output would have to use rationed compute
+(not built here). -/
+theorem crra_slack [DecidableEq J] {P : CanonicalPrimitives I κ J} {σ : I → ℝ}
+    {m M ρlo k : ℝ} (H : IHyp P σ m M ρlo k) (hD : DemandAtBand P M) {L : ℕ → ℝ}
+    (hL : IsInfEq P σ m M L) (t : ℕ) :
+    (clearPC P (L t)).1 = uc P ∧ (clearPC P (L t)).2 = computeAt P (L t) := by
+  have hpos : 0 < L t := lt_of_lt_of_le H.base.m_pos (hL.2.1 t).1
+  have hfit : FirmOptimalComputeDemand.Cstar P.A P.α P.γ (L t) P.Lbar (uc P) ≤ ∑ j, P.cap j :=
+    le_trans (cstar_mono_K H.base.reg.A_pos.le H.base.reg.α_pos.le H.base.reg.γ_pos.le
+      H.base.reg.γ_lt_one H.base.reg.Lbar_pos.le H.base.reg.unitCost_pos hpos.le (hL.2.1 t).2) hD
+  obtain ⟨hc, -, hiff, -, -⟩ := clearing_at H.base.reg hpos
+  have hp : (clearPC P (L t)).1 = uc P := hiff.mpr hfit
+  refine ⟨hp, ?_⟩
+  obtain ⟨w, r, cons, invG, Mh, x, h⟩ := hc
+  rw [h.firm_optimal, hp]
+  rfl
+
+/-- The production witness with capacity `64`, enough for the band's top. -/
+noncomputable def witY64 : CanonicalPrimitives (Fin 2) (Fin 1) (Fin 1) :=
+  { witY with cap := fun _ => 64 }
+
+theorem witY64_regular : Regular witY64 :=
+  { witY_regular with
+    cap_nonneg := fun _ => by norm_num [witY64]
+    cap_pos := by norm_num [witY64] }
+
+/-- **Witness with slack compute.** With capacity `64` every condition
+holds, demand at unit cost fits capacity at the top of the band
+`[1/64, 512]`, and an infinite-horizon equilibrium exists on which the
+compute market clears at unit cost at every date. -/
+theorem crra_slack_witness :
+    IHyp witY64 (fun _ => 2) (1 / 64) 512 (1 / 16) (1 / 2) ∧ DemandAtBand witY64 512 ∧
+    ∃ L, IsInfEq witY64 (fun _ => 2) (1 / 64) 512 L ∧
+      ∀ t, (clearPC witY64 (L t)).1 = uc witY64 ∧
+        (clearPC witY64 (L t)).2 = computeAt witY64 (L t) := by
+  have hW := crra_infinite_witness.1
+  have H : IHyp witY64 (fun _ => 2) (1 / 64) 512 (1 / 16) (1 / 2) :=
+    { base := { hW.base with reg := witY64_regular }
+      bot := hW.bot
+      k_lt_one := hW.k_lt_one
+      hk := hW.hk }
+  have hD : DemandAtBand witY64 512 := by
+    have h := witY_compute (K := 512) (by norm_num)
+    rw [rpow_two_thirds_512] at h
+    unfold DemandAtBand
+    show computeAt witY 512 ≤ _
+    rw [h]
+    norm_num [witY64]
+  obtain ⟨L, hL, -⟩ := crra_infinite_equilibrium (J := Fin 1) H
+  exact ⟨H, hD, L, hL, crra_slack H hD hL⟩
+
 end CompleteLoopCRRAInfinite
 
 #print axioms CompleteLoopCRRAInfinite.ret_range_band
@@ -444,3 +507,6 @@ end CompleteLoopCRRAInfinite
 #print axioms CompleteLoopCRRAInfinite.witB_rho
 #print axioms CompleteLoopCRRAInfinite.witB_base
 #print axioms CompleteLoopCRRAInfinite.crra_infinite_fails_without_bot_NEGATIVE
+#print axioms CompleteLoopCRRAInfinite.crra_slack
+#print axioms CompleteLoopCRRAInfinite.witY64_regular
+#print axioms CompleteLoopCRRAInfinite.crra_slack_witness

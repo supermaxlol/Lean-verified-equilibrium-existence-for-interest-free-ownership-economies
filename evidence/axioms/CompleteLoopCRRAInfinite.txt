@@ -21,3 +21,6 @@
 'CompleteLoopCRRAInfinite.witB_rho' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopCRRAInfinite.witB_base' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopCRRAInfinite.crra_infinite_fails_without_bot_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopCRRAInfinite.crra_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopCRRAInfinite.witY64_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopCRRAInfinite.crra_slack_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

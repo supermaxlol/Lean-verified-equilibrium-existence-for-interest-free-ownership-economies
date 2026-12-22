@@ -29,6 +29,9 @@ owners' saving, bought at book value.
   investment), share dynamics, every owner's saving fraction optimal at
   every date at the equilibrium returns with terminal value
   `W^{1-σ}/(1-σ)`, and the compute market clearing at every date (B1).
+  The output formula uses compute bought at unit cost, which is the
+  market's quantity only when capacity has room
+  (`CompleteLoopCRRAInfinite.crra_slack`).
 - `crra_production_witness`: the production witness `witY` with `σ = 2`
   for both owners, band `[1/64, 512]`.
 - `crra_production_fails_without_bot_NEGATIVE`: the same economy with
