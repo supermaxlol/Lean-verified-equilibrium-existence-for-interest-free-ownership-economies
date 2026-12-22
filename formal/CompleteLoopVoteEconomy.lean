@@ -509,3 +509,54 @@ theorem useful_cap (t : ℕ) (hJ : 0 < useful E z t) {θ : ℝ} (h1 : θ ≤ 1) 
 end Props
 
 end CompleteLoopVoteEconomy
+
+#print axioms CompleteLoopVoteEconomy.capTot_atCap
+#print axioms CompleteLoopVoteEconomy.atCap_regular
+#print axioms CompleteLoopVoteEconomy.outC_eq
+#print axioms CompleteLoopVoteEconomy.outC_pos
+#print axioms CompleteLoopVoteEconomy.rentC_eq
+#print axioms CompleteLoopVoteEconomy.rentC_nonneg
+#print axioms CompleteLoopVoteEconomy.rentC_pos_iff
+#print axioms CompleteLoopVoteEconomy.rentC_le
+#print axioms CompleteLoopVoteEconomy.rentC_slack
+#print axioms CompleteLoopVoteEconomy.outC_binding
+#print axioms CompleteLoopVoteEconomy.ahyp
+#print axioms CompleteLoopVoteEconomy.cap_net_pos
+#print axioms CompleteLoopVoteEconomy.wage_net_pos
+#print axioms CompleteLoopVoteEconomy.res_coef_pos
+#print axioms CompleteLoopVoteEconomy.inv_bounds
+#print axioms CompleteLoopVoteEconomy.res_pos
+#print axioms CompleteLoopVoteEconomy.st_pos
+#print axioms CompleteLoopVoteEconomy.KV_pos
+#print axioms CompleteLoopVoteEconomy.CV_pos
+#print axioms CompleteLoopVoteEconomy.YV_pos
+#print axioms CompleteLoopVoteEconomy.fV_pos
+#print axioms CompleteLoopVoteEconomy.rnV_nonneg
+#print axioms CompleteLoopVoteEconomy.IV_bounds
+#print axioms CompleteLoopVoteEconomy.capV_pos
+#print axioms CompleteLoopVoteEconomy.wV_pos
+#print axioms CompleteLoopVoteEconomy.cap_add_wage
+#print axioms CompleteLoopVoteEconomy.RV_pos
+#print axioms CompleteLoopVoteEconomy.RK
+#print axioms CompleteLoopVoteEconomy.OmV_pos
+#print axioms CompleteLoopVoteEconomy.fV_eq
+#print axioms CompleteLoopVoteEconomy.capV_eq
+#print axioms CompleteLoopVoteEconomy.KV_succ
+#print axioms CompleteLoopVoteEconomy.OmV_succ
+#print axioms CompleteLoopVoteEconomy.wealth_succ
+#print axioms CompleteLoopVoteEconomy.HV_eq
+#print axioms CompleteLoopVoteEconomy.HV_nonneg
+#print axioms CompleteLoopVoteEconomy.wealth_split
+#print axioms CompleteLoopVoteEconomy.HV_succ
+#print axioms CompleteLoopVoteEconomy.budget
+#print axioms CompleteLoopVoteEconomy.claims_clear
+#print axioms CompleteLoopVoteEconomy.FV_zero
+#print axioms CompleteLoopVoteEconomy.shares_nonneg
+#print axioms CompleteLoopVoteEconomy.wealth_pos
+#print axioms CompleteLoopVoteEconomy.household_optimal
+#print axioms CompleteLoopVoteEconomy.sum_cV
+#print axioms CompleteLoopVoteEconomy.goods
+#print axioms CompleteLoopVoteEconomy.capacity_law
+#print axioms CompleteLoopVoteEconomy.useful_nonneg
+#print axioms CompleteLoopVoteEconomy.slack_no_investment
+#print axioms CompleteLoopVoteEconomy.useful_cap

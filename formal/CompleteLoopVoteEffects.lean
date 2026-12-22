@@ -361,3 +361,12 @@ theorem levy_moves_to_capital (hrule : E.rule = VotingRulesOnMenu.majorityRule) 
 end Props
 
 end CompleteLoopVoteEffects
+
+#print axioms CompleteLoopVoteEffects.marginal_eq
+#print axioms CompleteLoopVoteEffects.split_top
+#print axioms CompleteLoopVoteEffects.split_bottom
+#print axioms CompleteLoopVoteEffects.incNext_eq
+#print axioms CompleteLoopVoteEffects.owners_keep_scarce
+#print axioms CompleteLoopVoteEffects.workers_build_full
+#print axioms CompleteLoopVoteEffects.full_meets_demand
+#print axioms CompleteLoopVoteEffects.levy_moves_to_capital

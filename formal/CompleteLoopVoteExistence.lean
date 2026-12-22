@@ -426,3 +426,38 @@ theorem vote_equilibrium_exists (hw : ∀ j, Continuous fun x => E.rule.weights 
 end Continuity
 
 end CompleteLoopVoteExistence
+
+#print axioms CompleteLoopVoteExistence.mem_box_iff
+#print axioms CompleteLoopVoteExistence.box_compact
+#print axioms CompleteLoopVoteExistence.coord_cont
+#print axioms CompleteLoopVoteExistence.qA_contOn
+#print axioms CompleteLoopVoteExistence.v0A_den_ne
+#print axioms CompleteLoopVoteExistence.v0A_contOn
+#print axioms CompleteLoopVoteExistence.sh0_contOn
+#print axioms CompleteLoopVoteExistence.sh_contOn
+#print axioms CompleteLoopVoteExistence.BA_contOn
+#print axioms CompleteLoopVoteExistence.ratio_contOn
+#print axioms CompleteLoopVoteExistence.saveR_contOn
+#print axioms CompleteLoopVoteExistence.yT_contOn
+#print axioms CompleteLoopVoteExistence.xV_contOn
+#print axioms CompleteLoopVoteExistence.comp_pos
+#print axioms CompleteLoopVoteExistence.bse_contOn
+#print axioms CompleteLoopVoteExistence.computeAt_contOn
+#print axioms CompleteLoopVoteExistence.outC_comp
+#print axioms CompleteLoopVoteExistence.rentC_comp
+#print axioms CompleteLoopVoteExistence.st_contOn
+#print axioms CompleteLoopVoteExistence.KV_contOn
+#print axioms CompleteLoopVoteExistence.CV_contOn
+#print axioms CompleteLoopVoteExistence.YV_contOn
+#print axioms CompleteLoopVoteExistence.rnV_contOn
+#print axioms CompleteLoopVoteExistence.IV_contOn
+#print axioms CompleteLoopVoteExistence.fV_contOn
+#print axioms CompleteLoopVoteExistence.capV_contOn
+#print axioms CompleteLoopVoteExistence.useful_contOn
+#print axioms CompleteLoopVoteExistence.box_facts
+#print axioms CompleteLoopVoteExistence.dI_contOn
+#print axioms CompleteLoopVoteExistence.G_mem
+#print axioms CompleteLoopVoteExistence.weights_contOn
+#print axioms CompleteLoopVoteExistence.G_contOn
+#print axioms CompleteLoopVoteExistence.finite_fixed_point
+#print axioms CompleteLoopVoteExistence.vote_equilibrium_exists

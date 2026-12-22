@@ -334,3 +334,13 @@ theorem unpayable_split_NEGATIVE :
     rw [h0, hY]; norm_num
 
 end CompleteLoopVoteChain
+
+#print axioms CompleteLoopVoteChain.vote_chain_closes
+#print axioms CompleteLoopVoteChain.vote_chain_witness
+#print axioms CompleteLoopVoteChain.split_vote_is_utility_vote
+#print axioms CompleteLoopVoteChain.fP_regular
+#print axioms CompleteLoopVoteChain.fE_hyp
+#print axioms CompleteLoopVoteChain.levy_moves_witness
+#print axioms CompleteLoopVoteChain.slack_hyp
+#print axioms CompleteLoopVoteChain.slack_NEGATIVE
+#print axioms CompleteLoopVoteChain.unpayable_split_NEGATIVE

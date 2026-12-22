@@ -401,3 +401,39 @@ theorem claimShare_nonneg (hPL : CompleteLoopHouseholds.PatientLabour P ℓ) {bl
 end Bounds
 
 end CompleteLoopVoteShares
+
+#print axioms CompleteLoopVoteShares.a_pos
+#print axioms CompleteLoopVoteShares.a_lt_one
+#print axioms CompleteLoopVoteShares.surrogate_aS
+#print axioms CompleteLoopVoteShares.surrogate_shyp
+#print axioms CompleteLoopVoteShares.qA_eq
+#print axioms CompleteLoopVoteShares.v0A_eq
+#print axioms CompleteLoopVoteShares.sh0_eq
+#print axioms CompleteLoopVoteShares.MA_eq
+#print axioms CompleteLoopVoteShares.sh_eq
+#print axioms CompleteLoopVoteShares.BA_eq
+#print axioms CompleteLoopVoteShares.ratio_eq
+#print axioms CompleteLoopVoteShares.sh_pos
+#print axioms CompleteLoopVoteShares.sh_sum
+#print axioms CompleteLoopVoteShares.MA_pos
+#print axioms CompleteLoopVoteShares.BA_pos
+#print axioms CompleteLoopVoteShares.BA_lt_one
+#print axioms CompleteLoopVoteShares.sh_succ
+#print axioms CompleteLoopVoteShares.ratio_rec
+#print axioms CompleteLoopVoteShares.ratio_pos
+#print axioms CompleteLoopVoteShares.yT_pos
+#print axioms CompleteLoopVoteShares.yT_le_one
+#print axioms CompleteLoopVoteShares.saveR_pos
+#print axioms CompleteLoopVoteShares.saveR_ratio
+#print axioms CompleteLoopVoteShares.sh_zero
+#print axioms CompleteLoopVoteShares.ratio_zero
+#print axioms CompleteLoopVoteShares.claimShare_sum
+#print axioms CompleteLoopVoteShares.claimShare_zero
+#print axioms CompleteLoopVoteShares.claimShare_sub
+#print axioms CompleteLoopVoteShares.sh_of_claimShare
+#print axioms CompleteLoopVoteShares.summable_qA
+#print axioms CompleteLoopVoteShares.qA_ge
+#print axioms CompleteLoopVoteShares.qA_le
+#print axioms CompleteLoopVoteShares.yT_bounds
+#print axioms CompleteLoopVoteShares.sh_ge_start
+#print axioms CompleteLoopVoteShares.claimShare_nonneg

@@ -417,3 +417,23 @@ structure IsVoteEq (E : VoteEcon I κ J) (alo ahi : ℝ) (z : Path) : Prop
     ¬ Carries E.rule (xV E z t) (payI E z t) θ (z t 2)
 
 end CompleteLoopVoteBallot
+
+#print axioms CompleteLoopVoteBallot.planU_lt_iff
+#print axioms CompleteLoopVoteBallot.rpow_tangent
+#print axioms CompleteLoopVoteBallot.payT_path
+#print axioms CompleteLoopVoteBallot.payI_path
+#print axioms CompleteLoopVoteBallot.capNext_path
+#print axioms CompleteLoopVoteBallot.planU_path
+#print axioms CompleteLoopVoteBallot.payT_sub
+#print axioms CompleteLoopVoteBallot.capNext_pos
+#print axioms CompleteLoopVoteBallot.payI_flat
+#print axioms CompleteLoopVoteBallot.payI_le
+#print axioms CompleteLoopVoteBallot.sg_cont
+#print axioms CompleteLoopVoteBallot.sg_abs_le
+#print axioms CompleteLoopVoteBallot.sg_neg
+#print axioms CompleteLoopVoteBallot.sg_tendsto
+#print axioms CompleteLoopVoteBallot.clamp_mem
+#print axioms CompleteLoopVoteBallot.clamp_fix_up
+#print axioms CompleteLoopVoteBallot.clamp_fix_down
+#print axioms CompleteLoopVoteBallot.half_weight
+#print axioms CompleteLoopVoteBallot.ballot_limit

@@ -231,7 +231,7 @@ theorem le_two_thirds {K r : ℝ} (hK : 0 < K) (h : r ^ 3 ≤ K ^ 2) : r ≤ K ^
     rw [← Real.rpow_natCast, ← Real.rpow_mul hK.le, ← Real.rpow_natCast]; norm_num
   exact le_of_pow_le_pow_left₀ (n := 3) (by norm_num) (Real.rpow_nonneg hK.le _) (by rw [h1]; exact h)
 
-theorem le_sqrt' {K r : ℝ} (h : r ^ 2 ≤ K) : r ≤ K ^ (1 / 2 : ℝ) := by
+theorem le_half_pow {K r : ℝ} (h : r ^ 2 ≤ K) : r ≤ K ^ (1 / 2 : ℝ) := by
   rw [← Real.sqrt_eq_rpow]; exact Real.le_sqrt_of_sq_le h
 
 theorem le_quarter {C r : ℝ} (hC : 0 < C) (h : r ^ 4 ≤ C) : r ≤ C ^ (1 / 4 : ℝ) := by
@@ -484,7 +484,7 @@ theorem share_date {z : Path} (hz : IsVoteEq shareE (3 / 5) (6 / 7) z) :
     have e : YV shareE z 1 = bse wP (KV shareE z 1) * CV shareE z 1 ^ (1 / 4 : ℝ) :=
       outC_binding wP_regular hCp hKp hsc.le
     rw [e, wP_bse hKp]
-    have q1 : 1029 / 1000 ≤ KV shareE z 1 ^ (1 / 2 : ℝ) := le_sqrt' (by norm_num; linarith)
+    have q1 : 1029 / 1000 ≤ KV shareE z 1 ^ (1 / 2 : ℝ) := le_half_pow (by norm_num; linarith)
     have q2 := le_quarter hCp hC1
     calc (15 : ℝ) < 16 * (1029 / 1000) * (12 / 13) := by norm_num
       _ ≤ _ := by gcongr
@@ -645,3 +645,41 @@ theorem votes_change_economy :
     ⟨claimShare_zero (ahyp share_hyp hs.box) 0, claimShare_zero (ahyp head_hyp hh.box) 0⟩, ⟨a8, b8⟩⟩
 
 end CompleteLoopVoteWitness
+
+#print axioms CompleteLoopVoteWitness.BA_common
+#print axioms CompleteLoopVoteWitness.ratio_common
+#print axioms CompleteLoopVoteWitness.capital_common
+#print axioms CompleteLoopVoteWitness.claims_common
+#print axioms CompleteLoopVoteWitness.wAdmin
+#print axioms CompleteLoopVoteWitness.wLam_zero
+#print axioms CompleteLoopVoteWitness.wLam_succ
+#print axioms CompleteLoopVoteWitness.wLam_cases
+#print axioms CompleteLoopVoteWitness.wP_regular
+#print axioms CompleteLoopVoteWitness.wE_hyp
+#print axioms CompleteLoopVoteWitness.wP_compute
+#print axioms CompleteLoopVoteWitness.wP_out
+#print axioms CompleteLoopVoteWitness.wP_bse
+#print axioms CompleteLoopVoteWitness.wP_uc
+#print axioms CompleteLoopVoteWitness.two_thirds_le
+#print axioms CompleteLoopVoteWitness.le_two_thirds
+#print axioms CompleteLoopVoteWitness.le_half_pow
+#print axioms CompleteLoopVoteWitness.le_quarter
+#print axioms CompleteLoopVoteWitness.K_zero
+#print axioms CompleteLoopVoteWitness.C_zero
+#print axioms CompleteLoopVoteWitness.Y_zero
+#print axioms CompleteLoopVoteWitness.rn_zero
+#print axioms CompleteLoopVoteWitness.y_bounds
+#print axioms CompleteLoopVoteWitness.y_eq
+#print axioms CompleteLoopVoteWitness.f_zero
+#print axioms CompleteLoopVoteWitness.K_one
+#print axioms CompleteLoopVoteWitness.date_one_rough
+#print axioms CompleteLoopVoteWitness.useful_zero
+#print axioms CompleteLoopVoteWitness.owner_moves
+#print axioms CompleteLoopVoteWitness.worker_moves
+#print axioms CompleteLoopVoteWitness.share_hyp
+#print axioms CompleteLoopVoteWitness.head_hyp
+#print axioms CompleteLoopVoteWitness.owner_decisive
+#print axioms CompleteLoopVoteWitness.share_date
+#print axioms CompleteLoopVoteWitness.workers_decisive
+#print axioms CompleteLoopVoteWitness.head_date
+#print axioms CompleteLoopVoteWitness.votes_change_economy
