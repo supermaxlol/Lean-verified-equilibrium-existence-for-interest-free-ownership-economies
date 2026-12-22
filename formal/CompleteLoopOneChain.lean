@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Author: Shehzad Ahmed
 -/
 import CompleteLoopSavingWorkers
+import CrraGeneralSigma
 
 /-!
 # One economy: CRRA households who work, save and own, at any depreciation
@@ -1251,11 +1252,285 @@ theorem no_borrowing {E : Econ I κ J} {m M ρlo k lbar : ℝ} (H : OHyp E m M �
     linarith
 
 
+/-! ## Patience alone does not order saving -/
+
+/-- At a constant return the saved fraction is `ρ`. -/
+theorem sOpt_const {σ β k : ℝ} (H : PathHyp σ β (fun _ => (9 : ℝ)) k) :
+    sOpt σ β (fun _ => 9) 0 = (β * 9 ^ (1 - σ)) ^ (1 / σ) := by
+  have hz : z σ β (fun _ => (9 : ℝ)) 1 = z σ β (fun _ => 9) 0 := by
+    simp [z, prodRho, rho, kapT_eq]
+  unfold sOpt
+  rw [hz, mul_div_assoc, div_self (z_pos H 0).ne', mul_one]
+  simp [rho, kapT_eq]
+
+/-- **NEGATIVE: drop the shared curvature in `no_borrowing`.** With
+different curvatures a more patient household can save a smaller fraction.
+At the constant return `9`, a household with `σ = 1/2`, `β = 1/4` saves
+`9/16` of total wealth, while one with `σ = 2` and the larger `β = 1/2`
+saves `(1/18)^{1/2} < 9/16`. So `sOpt_mono`, and with it the step of
+`no_borrowing` that puts labour with the highest savers, needs one
+curvature. -/
+theorem patience_without_curvature_NEGATIVE :
+    ∃ σ β σ' β' : ℝ, PathHyp σ β (fun _ => 9) (3 / 4) ∧ PathHyp σ' β' (fun _ => 9) (1 / 18) ∧
+      β < β' ∧ sOpt σ' β' (fun _ => 9) 0 < sOpt σ β (fun _ => 9) 0 := by
+  have h9 : (9 : ℝ) ^ (1 - 1 / 2 : ℝ) = 3 := by
+    rw [show (1 - 1 / 2 : ℝ) = 1 / 2 by norm_num, ← Real.sqrt_eq_rpow,
+      show (9 : ℝ) = 3 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
+  have h9' : (9 : ℝ) ^ (1 - 2 : ℝ) = 1 / 9 := by
+    rw [show (1 - 2 : ℝ) = -1 by norm_num, Real.rpow_neg_one]; norm_num
+  have H : PathHyp (1 / 2) (1 / 4) (fun _ => (9 : ℝ)) (3 / 4) :=
+    ⟨by norm_num, by norm_num, by norm_num, fun _ => by norm_num, by norm_num,
+      fun _ => by rw [h9]; norm_num⟩
+  have H' : PathHyp 2 (1 / 2) (fun _ => (9 : ℝ)) (1 / 18) :=
+    ⟨by norm_num, by norm_num, by norm_num, fun _ => by norm_num, by norm_num,
+      fun _ => by rw [h9']; norm_num⟩
+  refine ⟨1 / 2, 1 / 4, 2, 1 / 2, H, H', by norm_num, ?_⟩
+  rw [sOpt_const H, sOpt_const H', h9, h9']
+  rw [show (1 : ℝ) / (1 / 2) = 2 by norm_num, Real.rpow_two,
+    show (1 / 2 * (1 / 9) : ℝ) = 1 / 18 by norm_num, ← Real.sqrt_eq_rpow]
+  rw [Real.sqrt_lt' (by norm_num)]
+  norm_num
+
+/-! ## Whole-plan CRRA optimality -/
+
+/-- The closed-form saved fraction is `1 - 1/z_t`. -/
+theorem sOpt_eq {σ β k : ℝ} {R : ℕ → ℝ} (H : PathHyp σ β R k) (t : ℕ) :
+    sOpt σ β R t = 1 - 1 / z σ β R t := by
+  unfold sOpt
+  have hz1 := z_pos H t
+  have hr := z_rec H t
+  field_simp
+  linarith
+
+/-- The saved fraction is at most `r = k^{1/σ}`. -/
+theorem sOpt_le_r {σ β k : ℝ} {R : ℕ → ℝ} (H : PathHyp σ β R k) (t : ℕ) :
+    sOpt σ β R t ≤ k ^ (1 / σ) := by
+  rw [sOpt_eq H]
+  have hr := r_lt_one H
+  have hz := z_bounds H t
+  have hzp := z_pos H t
+  have : 1 - k ^ (1 / σ) ≤ 1 / z σ β R t := by
+    rw [le_div_iff₀ hzp]
+    have := (le_div_iff₀ (by linarith : (0:ℝ) < 1 - k ^ (1 / σ))).mp hz.2
+    linarith
+  linarith
+
+/-- Discounted CRRA utility of a plan over its first `T` dates. -/
+noncomputable def utilC (σ β : ℝ) (c : ℕ → ℝ) (T : ℕ) : ℝ :=
+  ∑ t ∈ Finset.range T, β ^ t * CrraGeneralSigma.crraUtility σ (c t)
+
+/-- **The CRRA Euler equation along the closed-form plan.** Consumption
+`c_t = Ω_t / z_t` with `Ω_{t+1} = s_t R_{t+1} Ω_t` satisfies
+`R_{t+1} β c_{t+1}^{-σ} = c_t^{-σ}`. -/
+theorem crra_euler {σ β k : ℝ} {R Om : ℕ → ℝ} (H : PathHyp σ β R k) (hOm : ∀ t, 0 < Om t)
+    (hgrow : ∀ t, Om (t + 1) = sOpt σ β R t * R (t + 1) * Om t) (t : ℕ) :
+    R (t + 1) * β * (Om (t + 1) / z σ β R (t + 1)) ^ (-σ) = (Om t / z σ β R t) ^ (-σ) := by
+  have hR := H.R_pos (t + 1)
+  have hz := z_pos H t
+  have hz1 := z_pos H (t + 1)
+  have hκ := kapT_pos H t
+  have hρ := rho_pos H t
+  have hx := div_pos (hOm t) hz
+  have hσ := H.σ_pos
+  have e1 : Om (t + 1) / z σ β R (t + 1) = R (t + 1) * rho σ β R t * (Om t / z σ β R t) := by
+    rw [hgrow t]; unfold sOpt; field_simp
+  have e2 : rho σ β R t ^ (-σ) = (kapT σ β R t)⁻¹ := by
+    unfold rho
+    rw [← Real.rpow_mul hκ.le, show 1 / σ * -σ = -1 by field_simp, Real.rpow_neg_one]
+  have e3 : R (t + 1) ^ (1 - σ) = R (t + 1) * R (t + 1) ^ (-σ) := by
+    rw [sub_eq_add_neg, Real.rpow_add hR, Real.rpow_one]
+  rw [e1, Real.mul_rpow (mul_pos hR hρ).le hx.le, Real.mul_rpow hR.le hρ.le, e2, kapT_eq, e3]
+  have hRs := Real.rpow_pos_of_pos hR (-σ)
+  have hβ := H.β_pos
+  field_simp
+
+/-- **Whole-plan CRRA optimality (PROVED).** Along the closed-form plan,
+consumption `Ω_t/z_t` out of total wealth `Ω_t`, claims `Fs` and income
+`y`, no plan with the same starting claims, claims never negative, and
+the same budget gives more discounted CRRA utility over the first `T`
+dates, up to the tail `β^T c_T^{-σ} Ω_T` (`crra_tail_tendsto`). -/
+theorem crra_plan_optimal {σ β k : ℝ} {R Om y Fs c F : ℕ → ℝ} (H : PathHyp σ β R k)
+    (hOm : ∀ t, 0 < Om t)
+    (hgrow : ∀ t, Om (t + 1) = sOpt σ β R t * R (t + 1) * Om t)
+    (hbs : ∀ t, Om t / z σ β R t + Fs (t + 1) = R t * Fs t + y t)
+    (hcap : ∀ t, R t * Fs t ≤ Om t)
+    (T : ℕ) (hF0 : F 0 = Fs 0) (hFn : ∀ t, 0 ≤ F t) (hc : ∀ t, t < T → 0 < c t)
+    (hb : ∀ t, t < T → c t + F (t + 1) = R t * F t + y t) :
+    utilC σ β c T ≤ utilC σ β (fun t => Om t / z σ β R t) T
+      + β ^ T * (Om T / z σ β R T) ^ (-σ) * Om T := by
+  set cs : ℕ → ℝ := fun t => Om t / z σ β R t with hcs
+  have hcsp : ∀ t, 0 < cs t := fun t => div_pos (hOm t) (z_pos H t)
+  set lam : ℕ → ℝ := fun t => β ^ t * cs t ^ (-σ) with hlam
+  have hlam_pos : ∀ t, 0 ≤ lam t := fun t =>
+    (mul_pos (pow_pos H.β_pos t) (Real.rpow_pos_of_pos (hcsp t) _)).le
+  have hlam_succ : ∀ t, R (t + 1) * lam (t + 1) = lam t := by
+    intro t
+    have he := crra_euler H hOm hgrow t
+    simp only [hlam, hcs]
+    rw [← he, pow_succ]; ring
+  set D : ℕ → ℝ := fun t => F t - Fs t with hD
+  have htel : ∀ n, n ≤ T →
+      (∑ t ∈ Finset.range n, lam t * (c t - cs t)) = -(R n * lam n * D n) := by
+    intro n
+    induction n with
+    | zero => intro _; simp [hD, hF0]
+    | succ n ih =>
+      intro hn
+      rw [Finset.sum_range_succ, ih (by omega)]
+      have hbn := hb n (by omega)
+      have hbs' := hbs n
+      have e : c n - cs n = R n * D n - D (n + 1) := by
+        simp only [hD, hcs]; linarith
+      rw [e]
+      have e2 : R (n + 1) * lam (n + 1) * D (n + 1) = lam n * D (n + 1) := by
+        rw [hlam_succ n]
+      rw [e2]
+      ring
+  have hgap := htel T le_rfl
+  have hu : ∀ t ∈ Finset.range T, β ^ t * CrraGeneralSigma.crraUtility σ (c t)
+      ≤ β ^ t * CrraGeneralSigma.crraUtility σ (cs t) + lam t * (c t - cs t) := by
+    intro t ht
+    have h := (CrraGeneralSigma.crra_supergradient_general H.σ_pos H.σ_ne_one (hcsp t)).2 (c t)
+      (hc t (Finset.mem_range.mp ht))
+    have hbt := pow_pos H.β_pos t
+    have := mul_le_mul_of_nonneg_left h hbt.le
+    simp only [hlam]
+    nlinarith
+  have hsum := Finset.sum_le_sum hu
+  rw [Finset.sum_add_distrib, hgap] at hsum
+  have htail : -(R T * lam T * D T) ≤ lam T * Om T := by
+    simp only [hD]
+    have hFT := hFn T
+    have h1 : -(R T * lam T * (F T - Fs T)) ≤ lam T * (R T * Fs T) := by
+      have := mul_nonneg (mul_nonneg (H.R_pos T).le (hlam_pos T)) hFT
+      nlinarith
+    have h2 : lam T * (R T * Fs T) ≤ lam T * Om T :=
+      mul_le_mul_of_nonneg_left (hcap T) (hlam_pos T)
+    linarith
+  unfold utilC
+  simp only [hlam, hcs] at hsum htail ⊢
+  linarith
+
+/-- The tail shrinks by the saved fraction each date. -/
+theorem crra_tail_succ {σ β k : ℝ} {R Om : ℕ → ℝ} (H : PathHyp σ β R k) (hOm : ∀ t, 0 < Om t)
+    (hgrow : ∀ t, Om (t + 1) = sOpt σ β R t * R (t + 1) * Om t) (t : ℕ) :
+    β ^ (t + 1) * (Om (t + 1) / z σ β R (t + 1)) ^ (-σ) * Om (t + 1)
+      = sOpt σ β R t * (β ^ t * (Om t / z σ β R t) ^ (-σ) * Om t) := by
+  have he := crra_euler H hOm hgrow t
+  have hg := hgrow t
+  rw [pow_succ]
+  linear_combination (β ^ t * β * (Om (t + 1) / z σ β R (t + 1)) ^ (-σ)) * hg
+    + (sOpt σ β R t * β ^ t * Om t) * he
+
+/-- **The tail term vanishes (PROVED):** it is at most its date-0 value
+times `r^T`, with `r = k^{1/σ} < 1`. -/
+theorem crra_tail_le {σ β k : ℝ} {R Om : ℕ → ℝ} (H : PathHyp σ β R k) (hOm : ∀ t, 0 < Om t)
+    (hgrow : ∀ t, Om (t + 1) = sOpt σ β R t * R (t + 1) * Om t) (T : ℕ) :
+    β ^ T * (Om T / z σ β R T) ^ (-σ) * Om T
+      ≤ (Om 0 / z σ β R 0) ^ (-σ) * Om 0 * (k ^ (1 / σ)) ^ T := by
+  induction T with
+  | zero => simp
+  | succ n ih =>
+    rw [crra_tail_succ H hOm hgrow n, pow_succ]
+    have hτ : 0 ≤ β ^ n * (Om n / z σ β R n) ^ (-σ) * Om n :=
+      (mul_pos (mul_pos (pow_pos H.β_pos n)
+        (Real.rpow_pos_of_pos (div_pos (hOm n) (z_pos H n)) _)) (hOm n)).le
+    have hs0 : 0 ≤ sOpt σ β R n := by
+      unfold sOpt
+      exact div_nonneg (mul_nonneg (rho_pos H n).le (z_pos H _).le) (z_pos H n).le
+    have hs := sOpt_le_r H n
+    have hr0 : 0 ≤ k ^ (1 / σ) := Real.rpow_nonneg (k_pos H).le _
+    calc sOpt σ β R n * (β ^ n * (Om n / z σ β R n) ^ (-σ) * Om n)
+        ≤ k ^ (1 / σ) * (β ^ n * (Om n / z σ β R n) ^ (-σ) * Om n) :=
+          mul_le_mul_of_nonneg_right hs hτ
+      _ ≤ k ^ (1 / σ) * ((Om 0 / z σ β R 0) ^ (-σ) * Om 0 * (k ^ (1 / σ)) ^ n) :=
+          mul_le_mul_of_nonneg_left ih hr0
+      _ = _ := by ring
+
+theorem crra_tail_tendsto {σ β k : ℝ} {R Om : ℕ → ℝ} (H : PathHyp σ β R k)
+    (hOm : ∀ t, 0 < Om t) (hgrow : ∀ t, Om (t + 1) = sOpt σ β R t * R (t + 1) * Om t) :
+    Tendsto (fun T => β ^ T * (Om T / z σ β R T) ^ (-σ) * Om T) atTop (𝓝 0) := by
+  have hr0 : 0 ≤ k ^ (1 / σ) := Real.rpow_nonneg (k_pos H).le _
+  have hlim : Tendsto (fun T => (Om 0 / z σ β R 0) ^ (-σ) * Om 0 * (k ^ (1 / σ)) ^ T)
+      atTop (𝓝 0) := by
+    simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one hr0 (r_lt_one H)).const_mul
+      ((Om 0 / z σ β R 0) ^ (-σ) * Om 0)
+  refine squeeze_zero (fun T => ?_) (fun T => crra_tail_le H hOm hgrow T) hlim
+  exact (mul_pos (mul_pos (pow_pos H.β_pos T)
+    (Real.rpow_pos_of_pos (div_pos (hOm T) (z_pos H T)) _)) (hOm T)).le
+
+/-! ## Whole-plan optimality for each household on the path -/
+
+/-- Household `j`'s tail term. -/
+noncomputable def tailJ (E : Econ I κ J) (L : ℕ → ℝ) (j : I) (T : ℕ) : ℝ :=
+  E.P.β j ^ T * cjL E L j T ^ (-E.σ j) * (thL E L j T * OmL E L T)
+
+section PlanProps
+
+variable {E : Econ I κ J} {m M ρlo k lbar : ℝ} (H : OHyp E m M ρlo k lbar) {L : ℕ → ℝ}
+  (hEq : IsOneEq E L m M) (hh : ∀ t, 0 ≤ hI E L t ∧ 1 + hI E L t ≤ gmax E)
+  (hB : ∀ t, ρlo / (1 + ρlo) ≤ BtL E L t ∧ BtL E L t ≤ E.shi)
+include H hEq hh
+
+theorem cjL_eq (j : I) (t : ℕ) :
+    cjL E L j t = thL E L j t * OmL E L t / z (E.σ j) (E.P.β j) (RL (capI E) L) t := by
+  have Hj : PathHyp (E.σ j) (E.P.β j) (RL (capI E) L) k := pathHyp_of H.r hEq.2.1 j
+  unfold cjL phiL sL
+  rw [sOpt_eq Hj]
+  ring
+
+theorem OmjL_pos (j : I) (t : ℕ) : 0 < thL E L j t * OmL E L t := by
+  refine mul_pos (thL_pos H hEq hh j t) ?_
+  unfold OmL
+  exact mul_pos (mul_pos (aL_pos H hEq t) (fL_pos H hEq t)) (by linarith [(hh t).1])
+
+include hB in
+/-- **Every household's plan beats every feasible plan (PROVED)**, over
+any horizon `T`, up to the tail `tailJ`, which tends to zero. -/
+theorem household_plan_optimal (j : I) (T : ℕ) (c F : ℕ → ℝ) (hF0 : F 0 = FjL E L j 0)
+    (hFn : ∀ t, 0 ≤ F t) (hc : ∀ t, t < T → 0 < c t)
+    (hb : ∀ t, t < T → c t + F (t + 1) = RL1 E L t * F t + E.ℓ j * WwL E L t) :
+    utilC (E.σ j) (E.P.β j) c T ≤ utilC (E.σ j) (E.P.β j) (cjL E L j) T + tailJ E L j T := by
+  have Hj : PathHyp (E.σ j) (E.P.β j) (RL (capI E) L) k := pathHyp_of H.r hEq.2.1 j
+  have hce : cjL E L j = fun t => thL E L j t * OmL E L t / z (E.σ j) (E.P.β j) (RL (capI E) L) t :=
+    funext fun t => cjL_eq H hEq hh j t
+  have hgrow : ∀ t, thL E L j (t + 1) * OmL E L (t + 1)
+      = sOpt (E.σ j) (E.P.β j) (RL (capI E) L) t * RL (capI E) L (t + 1)
+        * (thL E L j t * OmL E L t) := fun t => Omj_succ H hEq hh hB j t
+  have hbs : ∀ t, thL E L j t * OmL E L t / z (E.σ j) (E.P.β j) (RL (capI E) L) t
+      + FjL E L j (t + 1) = RL (capI E) L t * FjL E L j t + E.ℓ j * WwL E L t := fun t => by
+    rw [← cjL_eq H hEq hh j t]; exact budgetL H hEq hh hB j t
+  have hcap : ∀ t, RL (capI E) L t * FjL E L j t ≤ thL E L j t * OmL E L t := fun t => by
+    have := RFjL H hEq j t
+    have := mul_nonneg (H.ℓ_nonneg j) (HhL_nonneg H hEq hh t)
+    show RL1 E L t * FjL E L j t ≤ _
+    linarith
+  have := crra_plan_optimal Hj (OmjL_pos H hEq hh j) hgrow hbs hcap T hF0 hFn hc hb
+  rw [hce]
+  unfold tailJ
+  rw [cjL_eq H hEq hh j T]
+  exact this
+
+include hB in
+theorem tailJ_tendsto (j : I) : Tendsto (tailJ E L j) atTop (𝓝 0) := by
+  have Hj : PathHyp (E.σ j) (E.P.β j) (RL (capI E) L) k := pathHyp_of H.r hEq.2.1 j
+  have h := crra_tail_tendsto Hj (OmjL_pos H hEq hh j) (fun t => Omj_succ H hEq hh hB j t)
+  refine h.congr fun T => ?_
+  unfold tailJ
+  rw [cjL_eq H hEq hh j T]
+
+end PlanProps
+
 /-! ## The headline -/
 
 /-- Everything the economy delivers on an equilibrium path. -/
 def OneProps (E : Econ I κ J) (L : ℕ → ℝ) : Prop :=
   (∀ j, FjL E L j 0 = E.P.x0 j * E.P.K0) ∧
+  -- every household's whole plan beats every feasible plan, up to a tail that vanishes
+  (∀ j, Tendsto (tailJ E L j) atTop (𝓝 0) ∧
+    ∀ T (c F : ℕ → ℝ), F 0 = FjL E L j 0 → (∀ t, 0 ≤ F t) → (∀ t, t < T → 0 < c t) →
+      (∀ t, t < T → c t + F (t + 1) = RL1 E L t * F t + E.ℓ j * WwL E L t) →
+      utilC (E.σ j) (E.P.β j) c T ≤ utilC (E.σ j) (E.P.β j) (cjL E L j) T + tailJ E L j T) ∧
   ∀ t,
     0 < L t ∧
     -- claims clear
@@ -1281,16 +1556,25 @@ def OneProps (E : Econ I κ J) (L : ℕ → ℝ) : Prop :=
     ((∀ i j, E.σ i = E.σ j) → CompleteLoopHouseholds.PatientLabour E.P E.ℓ →
       (∀ j, 0 < E.ℓ j → E.ℓ j * (1 - 1 / gmax E) ≤ E.P.x0 j) → ∀ j, 0 ≤ FjL E L j t)
 
-/-- **CRRA owners and saving workers on one path (PROVED).** -/
-theorem one_chain_closes {E : Econ I κ J} {m M ρlo k lbar : ℝ} (H : OHyp E m M ρlo k lbar) :
-    ∃ L : ℕ → ℝ, IsOneEq E L m M ∧ OneProps E L := by
-  obtain ⟨L, hEq, hh, hB⟩ := one_chain_exists H
-  refine ⟨L, hEq, fun j => FjL_zero H hEq hh j, fun t => ⟨Lp H hEq t, claimsL H hEq hh t,
+/-- The properties hold on every equilibrium path with the bounds `one_chain_exists` gives. -/
+theorem oneProps_of {E : Econ I κ J} {m M ρlo k lbar : ℝ} (H : OHyp E m M ρlo k lbar)
+    {L : ℕ → ℝ} (hEq : IsOneEq E L m M) (hh : ∀ t, 0 ≤ hI E L t ∧ 1 + hI E L t ≤ gmax E)
+    (hB : ∀ t, ρlo / (1 + ρlo) ≤ BtL E L t ∧ BtL E L t ≤ E.shi) : OneProps E L := by
+  refine ⟨fun j => FjL_zero H hEq hh j,
+    fun j => ⟨tailJ_tendsto H hEq hh hB j, fun T c F hF0 hFn hc hb =>
+      household_plan_optimal H hEq hh hB j T c F hF0 hFn hc hb⟩,
+    fun t => ⟨Lp H hEq t, claimsL H hEq hh t,
     fun j => budgetL H hEq hh hB j t, fun j => Omj_succ H hEq hh hB j t,
     ⟨HhL_succ H hEq hh hB t, HhL_nonneg H hEq hh t⟩, goodsL H hEq hh hB t, fun j W hW => ?_,
     fun hσ hPL hst j => no_borrowing H hEq hh hσ hPL hst j t⟩⟩
   obtain ⟨hG, -, -, hval⟩ := dated_crra_bellman (pathHyp_of H.r hEq.2.1 j) t hW
   exact ⟨hG, hval⟩
+
+/-- **CRRA owners and saving workers on one path (PROVED).** -/
+theorem one_chain_closes {E : Econ I κ J} {m M ρlo k lbar : ℝ} (H : OHyp E m M ρlo k lbar) :
+    ∃ L : ℕ → ℝ, IsOneEq E L m M ∧ OneProps E L := by
+  obtain ⟨L, hEq, hh, hB⟩ := one_chain_exists H
+  exact ⟨L, hEq, oneProps_of H hEq hh hB⟩
 
 /-! ## The milestone chain on rationed output -/
 
@@ -1331,7 +1615,7 @@ theorem chain_of_props [DecidableEq J] {E : Econ I κ J} {m M ρlo k lbar : ℝ}
     (H : OHyp E m M ρlo k lbar) {u : ℝ} {x0 : InstitutionalState} {d : ℕ → Disturbance}
     (hY : E.Y = outR E.P) (hlam : E.lam = lamI u x0 d) (hx0 : InstitutionalViability x0)
     {L : ℕ → ℝ} (hP : OneProps E L) (t : ℕ) : OneChainAt E u x0 d L t := by
-  obtain ⟨-, hall⟩ := hP
+  obtain ⟨-, -, hall⟩ := hP
   obtain ⟨hK, hclear, -, -, -, hgoods, -, -⟩ := hall t
   have hαγ : E.P.α + E.P.γ < 1 := by linarith [H.levy, lbar_nonneg H]
   obtain ⟨hc, -, -, hnn, hrent⟩ := clearing_at H.r.base.reg hK
@@ -1543,13 +1827,7 @@ theorem one_chain_witness {d : ℕ → Disturbance} (hd : ∀ t, d t ≠ Disturb
       ∀ t, 0 < FjL (witE d) L 1 t := by
   have H := witE_ohyp hd
   obtain ⟨L, hEq, hh, hB⟩ := one_chain_exists H
-  have hP : OneProps (witE d) L := by
-    refine ⟨fun j => FjL_zero H hEq hh j, fun t => ⟨Lp H hEq t, claimsL H hEq hh t,
-      fun j => budgetL H hEq hh hB j t, fun j => Omj_succ H hEq hh hB j t,
-      ⟨HhL_succ H hEq hh hB t, HhL_nonneg H hEq hh t⟩, goodsL H hEq hh hB t, fun j W hW => ?_,
-      fun hσ hPL hst j => no_borrowing H hEq hh hσ hPL hst j t⟩⟩
-    obtain ⟨hG, -, -, hval⟩ := dated_crra_bellman (pathHyp_of H.r hEq.2.1 j) t hW
-    exact ⟨hG, hval⟩
+  have hP : OneProps (witE d) L := oneProps_of H hEq hh hB
   have hPL : CompleteLoopHouseholds.PatientLabour (witE d).P (witE d).ℓ := by
     intro j hj i
     fin_cases j
