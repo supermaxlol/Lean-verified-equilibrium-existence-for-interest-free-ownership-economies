@@ -237,6 +237,36 @@ def CompleteProperties (P : CanonicalPrimitives I κ J) (u : ℝ) (x0 : Institut
     Tendsto (fun t => (path t).econ.x i) atTop (𝓝 1) ∧
     ∀ j, j ≠ i → Tendsto (fun t => (path t).econ.x j) atTop (𝓝 0))
 
+/-- **Everything the complete loop delivers on one path except the
+compute price.** These conclusions need no capacity assumption. -/
+def CompleteQuantities (P : CanonicalPrimitives I κ J) (u : ℝ) (x0 : InstitutionalState)
+    (d : ℕ → Disturbance) (path : ℕ → LoopState I κ J) : Prop :=
+  (path 0).econ.K = P.K0 ∧ (path 0).econ.x = P.x0 ∧ (path 0).inst = x0 ∧
+  (∀ t, CompleteLinks P u (d t) (path t) (path (t + 1))) ∧
+  (∀ t, InstitutionalViability (path t).inst ∧
+    (path t).inst ∈ OWRV.RecursiveViability.Kern institutionalSys) ∧
+  (∀ t, settledSaving (path t).econ = investment P (path t).econ) ∧
+  (∀ t, (∑ i, ownerCons (path t).econ i) + workerNet P (path t).econ
+      + investment P (path t).econ + (path t).econ.retained = P.A * (path t).econ.K) ∧
+  (∀ t, 0 ≤ workerNet P (path t).econ) ∧
+  (∀ t i, ownerCons (path t).econ i = (1 - P.β i) * ownerWealth P (path t).econ i) ∧
+  (∀ t i, Real.log ((1 - P.β i) * ownerWealth P (path t).econ i)
+      + P.β i * BellmanContraction.saverValue (P.β i) (growth P)
+          (growth P * (P.β i * ownerWealth P (path t).econ i))
+    = BellmanContraction.saverValue (P.β i) (growth P) (ownerWealth P (path t).econ i)) ∧
+  (∀ t i c, 0 < c → c < ownerWealth P (path t).econ i →
+    Real.log c + P.β i * BellmanContraction.saverValue (P.β i) (growth P)
+        (growth P * (ownerWealth P (path t).econ i - c))
+      ≤ BellmanContraction.saverValue (P.β i) (growth P) (ownerWealth P (path t).econ i)) ∧
+  (∀ t i, ownerWealth P (path (t + 1)).econ i
+    = growth P * (P.β i * ownerWealth P (path t).econ i)) ∧
+  (∀ t, (path (t + 1)).econ.x = CanonicalJointTuple.postIssuanceShares
+    ((1 - P.δ) * (path t).econ.K) 1
+    (fun i => (path t).econ.kappa i * (path t).econ.m i) (path t).econ.x) ∧
+  (∀ i, (∀ j, j ≠ i → P.β j < P.β i) →
+    Tendsto (fun t => (path t).econ.x i) atTop (𝓝 1) ∧
+    ∀ j, j ≠ i → Tendsto (fun t => (path t).econ.x j) atTop (𝓝 0))
+
 /-- The complete loop closes: some path has every property. -/
 def CompleteConclusion (P : CanonicalPrimitives I κ J) (u : ℝ) (x0 : InstitutionalState)
     (d : ℕ → Disturbance) : Prop :=
@@ -301,12 +331,14 @@ theorem issuance_at_book_value (P : CanonicalPrimitives I κ J) (hP : Regular P)
 
 /-! ## The headline -/
 
-/-- **The complete loop closes (PROVED).** -/
-theorem loop_closes_complete (P : CanonicalPrimitives I κ J) (hP : Regular P)
+/-- **The complete loop's quantities close with no capacity assumption
+(PROVED).** Every conclusion of `loop_closes_complete` except the
+compute price holds for any regular economy. -/
+theorem loop_closes_quantities (P : CanonicalPrimitives I κ J) (hP : Regular P)
     (hβ1 : ∀ i, P.β i < 1) (u : ℝ) (x0 : InstitutionalState)
-    (hx0 : InstitutionalViability x0) (d : ℕ → Disturbance) (hCap : PriceCapacity P)
+    (hx0 : InstitutionalViability x0) (d : ℕ → Disturbance)
     (hLevy : ∀ t, u * ((maintenanceAction (instPath x0 d t)).funding : ℝ) ≤ 1 - P.α) :
-    CompleteProperties P u x0 d (compPath P u x0 d) := by
+    CompleteQuantities P u x0 d (compPath P u x0 d) := by
   obtain ⟨hxpos, hxsum, hxstep⟩ := compX_spec P hP
   have hKpos := compK_pos P hP
   have hg := growth_pos hP
@@ -330,7 +362,7 @@ theorem loop_closes_complete (P : CanonicalPrimitives I κ J) (hP : Regular P)
     intro t
     exact (settlement_exact_iff_pinned P hP (pinnedKappa P)).mpr rfl (compK P t) (compX P t)
       (hKpos t) (hxpos t) (hxsum t)
-  refine ⟨rfl, rfl, rfl, fun t => ?_, fun t => ?_, fun t => ?_, hsettle, fun t => ?_,
+  refine ⟨rfl, rfl, rfl, fun t => ?_, fun t => ?_, hsettle, fun t => ?_,
     fun t => ?_, hcons, fun t i => ?_, fun t i c hc hcW => ?_, fun t i => ?_, fun t => ?_,
     fun i hmax => ?_⟩
   · -- links
@@ -340,13 +372,6 @@ theorem loop_closes_complete (P : CanonicalPrimitives I κ J) (hP : Regular P)
       exact capital_link P hP (hKpos t) _
     · exact hxstep t
   · exact ⟨instPath_viable x0 hx0 d t, viable_subset_kernel (instPath_viable x0 hx0 d t)⟩
-  · -- price
-    have hfit : FirmOptimalComputeDemand.Cstar P.A P.α P.γ (compK P t) P.Lbar
-        (JointComputeFactorChoice.unitCost P.q P.a) ≤ ∑ j, P.cap j := by
-      refine le_trans (cstar_mono_K hP.A_pos.le hP.α_pos.le hP.γ_pos.le hP.γ_lt_one
-        hP.Lbar_pos.le hP.unitCost_pos (hKpos t).le (compK_le_K0 P hP hCap.1 t)) hCap.2
-    obtain ⟨w, r, C, cons, invG, Mh, alloc, h⟩ := (unitCost_clears_iff P hP (hKpos t)).mpr hfit
-    exact ⟨w, r, _, C, cons, invG, Mh, alloc, h, fun k => rfl⟩
   · -- goods balance
     have hs := hsettle t
     unfold settledSaving at hs
@@ -400,6 +425,30 @@ theorem loop_closes_complete (P : CanonicalPrimitives I κ J) (hP : Regular P)
     obtain ⟨-, hvan, hone⟩ := UnequalPatienceComputeGE.patient_concentration
       (γ := 0) (β := P.β) (x0 := P.x0) (i := i) le_rfl hP.β_pos hsimp (hP.x0_pos i) hmax
     exact ⟨hone, hvan⟩
+
+/-- Under `PriceCapacity`, the complete core's compute price clears at
+unit cost at every date. -/
+theorem compPath_price (P : CanonicalPrimitives I κ J) (hP : Regular P) (u : ℝ)
+    (x0 : InstitutionalState) (d : ℕ → Disturbance) (hCap : PriceCapacity P) (t : ℕ) :
+    DatedPriceClears P (compPath P u x0 d t).econ := by
+  have hKpos := compK_pos P hP
+  have hfit : FirmOptimalComputeDemand.Cstar P.A P.α P.γ (compK P t) P.Lbar
+      (JointComputeFactorChoice.unitCost P.q P.a) ≤ ∑ j, P.cap j := by
+    refine le_trans (cstar_mono_K hP.A_pos.le hP.α_pos.le hP.γ_pos.le hP.γ_lt_one
+      hP.Lbar_pos.le hP.unitCost_pos (hKpos t).le (compK_le_K0 P hP hCap.1 t)) hCap.2
+  obtain ⟨w, r, C, cons, invG, Mh, alloc, h⟩ := (unitCost_clears_iff P hP (hKpos t)).mpr hfit
+  exact ⟨w, r, _, C, cons, invG, Mh, alloc, h, fun k => rfl⟩
+
+/-- **The complete loop closes (PROVED).** -/
+theorem loop_closes_complete (P : CanonicalPrimitives I κ J) (hP : Regular P)
+    (hβ1 : ∀ i, P.β i < 1) (u : ℝ) (x0 : InstitutionalState)
+    (hx0 : InstitutionalViability x0) (d : ℕ → Disturbance) (hCap : PriceCapacity P)
+    (hLevy : ∀ t, u * ((maintenanceAction (instPath x0 d t)).funding : ℝ) ≤ 1 - P.α) :
+    CompleteProperties P u x0 d (compPath P u x0 d) := by
+  obtain ⟨h1, h2, h3, h4, h5, h7, h8, h9, h10, h11, h12, h13, h14, h15⟩ :=
+    loop_closes_quantities P hP hβ1 u x0 hx0 d hLevy
+  exact ⟨h1, h2, h3, h4, h5, compPath_price P hP u x0 d hCap, h7, h8, h9, h10, h11, h12, h13,
+    h14, h15⟩
 
 /-- The headline in existential form. -/
 theorem complete_conclusion (P : CanonicalPrimitives I κ J) (hP : Regular P)
@@ -650,6 +699,8 @@ end CompleteLoopCore
 #print axioms CompleteLoopCore.pinned_mul
 #print axioms CompleteLoopCore.capital_link
 #print axioms CompleteLoopCore.issuance_at_book_value
+#print axioms CompleteLoopCore.loop_closes_quantities
+#print axioms CompleteLoopCore.compPath_price
 #print axioms CompleteLoopCore.loop_closes_complete
 #print axioms CompleteLoopCore.complete_conclusion
 #print axioms CompleteLoopCore.compPath_fixed

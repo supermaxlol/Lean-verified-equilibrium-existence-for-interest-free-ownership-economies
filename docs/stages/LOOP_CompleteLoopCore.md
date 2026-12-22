@@ -31,6 +31,9 @@ price, ballot, saving rate `κ*`, levy equal to real funding.
   attains the log saver's value and moves to `g β_i W_i`; the share update is issuance at book
   value (`issuance_at_book_value`); ownership concentrates on a uniquely most patient type.
   No knife edge.
+- `loop_closes_quantities` (PROVED): every conclusion above except the price holds with no
+  `PriceCapacity`; `loop_closes_complete` is this plus `compPath_price`. Dated prices when
+  capacity binds are in `CompleteLoopJoins` (B1).
 - `joint_fixed_point` (PROVED, Gate D on this core): the joint map has exactly one fixed point,
   and it satisfies the whole conclusion. No kernel selection, no supplied outcome field.
 

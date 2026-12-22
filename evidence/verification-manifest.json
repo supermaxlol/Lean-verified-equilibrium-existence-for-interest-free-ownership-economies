@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 1896,
-  "audited_endpoints": 18695,
+  "module_count": 1897,
+  "audited_endpoints": 18720,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -40392,9 +40392,9 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_CORE",
       "source": "formal/CompleteLoopCore.lean",
-      "source_sha256": "fddfb263fe7fe7406400a2bc4a1ce6838bc3c7957df2b6b4d55cb9d4d6681206",
+      "source_sha256": "ec43fe8ee8d59c81bbd454477bea41eb2b4b74abf76607fd0cd1b0fc9ca5e2c5",
       "audit_log": "evidence/axioms/CompleteLoopCore.txt",
-      "audit_log_sha256": "a9ba09f74a42949390a9093add0de9510cbaecf75f45948085a2005d9a4095ca",
+      "audit_log_sha256": "8b6bf837b925feb11eb97b9dec9ebaa25ad817997658ded396096305594c93b4",
       "audited_declarations": [
         "CompleteLoopCore.compX_spec",
         "CompleteLoopCore.compK_pos",
@@ -40402,6 +40402,8 @@
         "CompleteLoopCore.pinned_mul",
         "CompleteLoopCore.capital_link",
         "CompleteLoopCore.issuance_at_book_value",
+        "CompleteLoopCore.loop_closes_quantities",
+        "CompleteLoopCore.compPath_price",
         "CompleteLoopCore.loop_closes_complete",
         "CompleteLoopCore.complete_conclusion",
         "CompleteLoopCore.compPath_fixed",
@@ -40546,6 +40548,40 @@
         "CompleteLoopHouseholds.impPar_growth",
         "CompleteLoopHouseholds.imp_reg",
         "CompleteLoopHouseholds.fails_without_patient_labour"
+      ],
+      "lint_warnings": 0
+    },
+    "CompleteLoopJoins": {
+      "stage": "LOOP",
+      "title": "COMPLETE_LOOP_JOINS",
+      "source": "formal/CompleteLoopJoins.lean",
+      "source_sha256": "909336878bb7606ba56784dd6bdf3e0cba2231149e9ae2e328057014532e179b",
+      "audit_log": "evidence/axioms/CompleteLoopJoins.txt",
+      "audit_log_sha256": "6168a393f29497711b477a8c3f31f47a1a92131cb309256ce35b3aa6e40b3965",
+      "audited_declarations": [
+        "CompleteLoopJoins.kern_eq_successorKernel",
+        "CompleteLoopJoins.kernel_recursive",
+        "CompleteLoopJoins.w3_witness",
+        "CompleteLoopJoins.w3_NEGATIVE",
+        "CompleteLoopJoins.complete_start_in_kernel",
+        "CompleteLoopJoins.outY_power",
+        "CompleteLoopJoins.Atil_pos",
+        "CompleteLoopJoins.theta_pos",
+        "CompleteLoopJoins.kp_step",
+        "CompleteLoopJoins.b5_same_path",
+        "CompleteLoopJoins.b5_converges",
+        "CompleteLoopJoins.b5_unequal_patience_NEGATIVE",
+        "CompleteLoopJoins.b2_claim_price",
+        "CompleteLoopJoins.b2_NEGATIVE",
+        "CompleteLoopJoins.clearPC_spec",
+        "CompleteLoopJoins.clearing_at",
+        "CompleteLoopJoins.b1_loop_closes",
+        "CompleteLoopJoins.halfCap_binds",
+        "CompleteLoopJoins.b1_witness",
+        "CompleteLoopJoins.b1_pinned_price_NEGATIVE",
+        "CompleteLoopJoins.w4_rent_upkeep",
+        "CompleteLoopJoins.w4_witness",
+        "CompleteLoopJoins.w4_slack_NEGATIVE"
       ],
       "lint_warnings": 0
     }

@@ -4,6 +4,8 @@
 'CompleteLoopCore.pinned_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopCore.capital_link' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopCore.issuance_at_book_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopCore.loop_closes_quantities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopCore.compPath_price' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopCore.loop_closes_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopCore.complete_conclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopCore.compPath_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
