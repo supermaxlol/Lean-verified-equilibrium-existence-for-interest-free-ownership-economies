@@ -44,7 +44,7 @@ named hypothesis `hflip : Nn γ e1 ms < -Dd γ G e2 ms` on the
 log-utility economy `γ = β = G = e2 = 1`, `μ = 0`, `e1 = 2`,
 `ms = 1 / 2`; every other hypothesis holds, but the two forward-map
 equations force the two cycle values to be equal, so no two-cycle
-exists. Composition: OPEN across stages — the file is Mathlib-only and
+exists. Composition: OPEN across stages, the file is Mathlib-only and
 restates the stage 384 definitions rather than importing them; inside
 the file the witness composes `example_stat`, `example_flip` and the
 headline. Hollow: the cycle values and path are derived by the

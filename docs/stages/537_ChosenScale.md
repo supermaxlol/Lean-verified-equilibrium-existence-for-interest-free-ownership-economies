@@ -22,6 +22,6 @@ maximising `σ` may differ.
 Witness/NEGATIVE (fix pass): `best_exists_witness` applies `best_exists` by name to this stage's own sides
 `A 4`, `B 0 4` on `[0, 1/2]` (`A_anti`, `B_mono`, `AB_cont` supply the hypotheses);
 `best_exists_hσm_drop_NEGATIVE` drops `hσm` at `σm = -1/2` for the same sides, retaining antitonicity,
-monotonicity and continuity — `Icc 0 (-1/2)` is empty, so no maximiser in it exists. Axiom audits for both added
+monotonicity and continuity, `Icc 0 (-1/2)` is empty, so no maximiser in it exists. Axiom audits for both added
 (3 → 5). Limit: the witness is the existence leg (ii) only; `chosen_grow` and its growth conclusion are not
 instantiated concretely here; label unchanged.

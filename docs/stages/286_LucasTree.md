@@ -1,4 +1,4 @@
-# Stage 286 — Dynamic ownership equilibrium: a Lucas tree with log utility
+# Stage 286: Dynamic ownership equilibrium: a Lucas tree with log utility
 
 Status: PARTIAL
 

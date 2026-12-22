@@ -1,6 +1,6 @@
-# Stage 611 — ShareForgetting
+# Stage 611: ShareForgetting
 
-Status: PROVED
+Status: PARTIAL. The stationary law step for i.i.d. returns is not in Lean, and no stationary law is claimed for dependent returns.
 
 File: [`formal/ShareForgetting.lean`](../../formal/ShareForgetting.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 4 clean audits, no sorryAx; 3 linter warnings, not errors). Witness/NEGATIVE backfill below adds 2 further `#print axioms` lines (6 in source); those two audits and any new linter warnings are pending CI verification, not yet clean.
 

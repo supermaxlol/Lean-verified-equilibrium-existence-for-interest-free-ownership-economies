@@ -1,6 +1,6 @@
-# Stage 618 — LetacGeneral
+# Stage 618: LetacGeneral
 
-Status: PARTIAL (aligned to the `formal/LetacGeneral.lean` file header; this note previously said PROVED — label mismatch flagged)
+Status: PARTIAL (aligned to the `formal/LetacGeneral.lean` file header; this note previously said PROVED, label mismatch flagged)
 
 File: [`formal/LetacGeneral.lean`](../../formal/LetacGeneral.lean). Axiom audits: 6 qualified `#print axioms` (`LetacGeneral.Zlim_fixed`, `LetacGeneral.stationary`, `LetacGeneral.unique`, `LetacGeneral.converge`, `LetacGeneral.converge_witness`, `LetacGeneral.converge_close_drop_NEGATIVE`); `evidence/axioms/LetacGeneral.txt` records only `propext`, `Classical.choice`, `Quot.sound` for the first four, no `sorryAx`. The two witness/NEGATIVE audits are not yet recorded there: no compile was run in the backfill round.
 
@@ -16,7 +16,7 @@ Results:
 
 Stages 613–615 are the special case `T a x = next x (g a) (e a)`. Stage 619 uses the general form.
 
-Limits (actual): everything is conditional on `Contracting T K C κ` — `K` closed and invariant, each `T a` continuous on `K`, and the uniform geometric merging bound `close` on every path with `κ < 1` — plus joint measurability `Measurable (Ψ T)` and i.i.d. states of law `ν`. `unique` is uniqueness only among stationary laws carried by `K`; `converge` is convergence in law from starts in `K`, tested against bounded continuous nonnegative functions (`f : Y →ᵇ ℝ≥0`) via Lebesgue integrals, with no rate. Whether a given economic map satisfies `Contracting` is not discharged in this stage (stage 619 does it for the bounded-gaps window map).
+Limits (actual): everything is conditional on `Contracting T K C κ`, `K` closed and invariant, each `T a` continuous on `K`, and the uniform geometric merging bound `close` on every path with `κ < 1`, plus joint measurability `Measurable (Ψ T)` and i.i.d. states of law `ν`. `unique` is uniqueness only among stationary laws carried by `K`; `converge` is convergence in law from starts in `K`, tested against bounded continuous nonnegative functions (`f : Y →ᵇ ℝ≥0`) via Lebesgue integrals, with no rate. Whether a given economic map satisfies `Contracting` is not discharged in this stage (stage 619 does it for the bounded-gaps window map).
 
 ## Witness and NEGATIVE
 

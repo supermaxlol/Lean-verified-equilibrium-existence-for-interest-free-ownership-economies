@@ -1,4 +1,4 @@
-# Stage 262 — Sonnenschein–Mantel–Debreu in revealed-preference form
+# Stage 262: Sonnenschein–Mantel–Debreu in revealed-preference form
 
 Status: NEGATIVE
 
@@ -10,12 +10,12 @@ fixed utility `util i w = - sSup (level i '' afford w)` on net trades, where
 `level i q = q i ^ 2 / ∑ s, q s ^ 2` and `afford w` is the set of strictly positive prices
 at which `w` costs at most zero.
 
-- `rp_level`, `exists_higher` — the two revealed-preference inequalities behind the
+- `rp_level`, `exists_higher`, the two revealed-preference inequalities behind the
   construction.
-- `util_demand`, `util_le`, `util_lt` — the agent's own net trade attains the maximum
+- `util_demand`, `util_le`, `util_lt`, the agent's own net trade attains the maximum
   of `util i` on the budget set, and anything costing strictly less is strictly worse.
-- `decompose_rational` — one price at a time.
-- `mantel_rationalizable` — for ANY function `z` with `p · z p = 0` on strictly positive
+- `decompose_rational`, one price at a time.
+- `mantel_rationalizable`, for ANY function `z` with `p · z p = 0` on strictly positive
   prices there are net-trade functions `f i` with `∑ i, f i p = z p`, each on the budget
   hyperplane, each maximising the fixed `util i` over `{w | p · w ≤ 0}`, and each strictly
   preferred to every net trade costing strictly less.

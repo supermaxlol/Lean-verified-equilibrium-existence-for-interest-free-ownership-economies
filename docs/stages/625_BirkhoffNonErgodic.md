@@ -1,4 +1,4 @@
-# Stage 625 — BirkhoffNonErgodic
+# Stage 625: BirkhoffNonErgodic
 
 Status: PARTIAL
 

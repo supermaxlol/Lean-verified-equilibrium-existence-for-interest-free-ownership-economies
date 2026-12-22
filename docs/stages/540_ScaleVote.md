@@ -26,6 +26,6 @@ for growth (stage 527), not the growth rate itself.
 Witness/NEGATIVE (fix pass): `scale_vote_witness` (one owner, `c = ![4]`, `dep = ![0]`, `κ = ![1]`,
 `σm = 1/2`, `h k = id`, `w = ![1]`) applies `scale_vote` by name with `hc`, `hκ`, `hσm0`, `hσm`, `hh`, `hw` all
 checked; `scale_vote_hσm0_drop_NEGATIVE` drops `hσm0` at `σm = -1/2` for the same owner (other hypotheses
-retained) — `Icc 0 (-1/2)` is empty, so no median share in it exists. Axiom audits for both added (4 → 6).
+retained), `Icc 0 (-1/2)` is empty, so no median share in it exists. Axiom audits for both added (4 → 6).
 Limit: a single owner makes the median step degenerate and does not test disagreement between owners; label
 unchanged.

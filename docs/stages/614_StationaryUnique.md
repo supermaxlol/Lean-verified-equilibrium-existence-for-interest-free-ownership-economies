@@ -1,4 +1,4 @@
-# Stage 614 — StationaryUnique
+# Stage 614: StationaryUnique
 
 Status: PARTIAL (aligned to the `formal/StationaryUnique.lean` file header; this note previously said PROVED)
 

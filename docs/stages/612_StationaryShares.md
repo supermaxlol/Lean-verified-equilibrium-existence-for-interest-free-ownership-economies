@@ -1,4 +1,4 @@
-# Stage 612 — StationaryShares
+# Stage 612: StationaryShares
 
 Status: PARTIAL
 

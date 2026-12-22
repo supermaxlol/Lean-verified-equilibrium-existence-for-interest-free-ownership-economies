@@ -1,4 +1,4 @@
-# Stage 278 — Exact market clearing in the general Arrow–Debreu economy
+# Stage 278: Exact market clearing in the general Arrow–Debreu economy
 
 Status: PROVED
 
@@ -8,7 +8,7 @@ Setting: the stage-261 private-ownership economy (several firms, compact convex
 production sets containing zero, strictly positive endowments, continuous quasi-concave
 utilities, unbounded consumption sets), with at least one household.
 
-- `exact_equilibrium` — if utilities are strictly monotone (and satisfy the stage-261
+- `exact_equilibrium`, if utilities are strictly monotone (and satisfy the stage-261
   strict-convexity condition), there are prices in the simplex with EVERY price strictly
   positive, profit-maximising production plans and utility-maximising consumption plans
   such that supply equals demand in every market.

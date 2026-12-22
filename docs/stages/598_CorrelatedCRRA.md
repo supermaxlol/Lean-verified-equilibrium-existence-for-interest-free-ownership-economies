@@ -1,6 +1,6 @@
-# Stage 598 — CorrelatedCRRA
+# Stage 598: CorrelatedCRRA
 
-Status: PROVED
+Status: PARTIAL. Different beliefs with incomplete markets and different γ across households remain OPEN.
 
 File: [`formal/CorrelatedCRRA.lean`](../../formal/CorrelatedCRRA.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 7 clean audits, no sorryAx; 3 linter warnings, not errors).
 
@@ -37,6 +37,6 @@ The clearing function is `(m + 10/19) * (m + 2)^(-2) > 0` on
 `(0, 28/19)`, so no clearing cash level exists there.
 
 Limits: one project and two states in both. Label unchanged:
-PROVED for the stated results, PARTIAL as programme scope —
+PROVED for the stated results, PARTIAL as programme scope,
 different beliefs with incomplete markets and different γ across
 households remain OPEN as above.

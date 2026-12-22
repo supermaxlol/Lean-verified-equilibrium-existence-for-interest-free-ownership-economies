@@ -33,7 +33,7 @@ bundles `![![2, 1], ![1, 2]]`, whose slack is `0` on the diagonal and
 `![1, 2]`; every other hypothesis holds (the strict slack is
 vacuous), but the budget constraint is then vacuous, so unique
 maximality at `![1, 2]` contradicts strict monotonicity at `![2, 3]`.
-Composition: OPEN across stages — the file is Mathlib-only; the
+Composition: OPEN across stages, the file is Mathlib-only; the
 Debreu potentials are constructed in stage 395, not imported here.
 Hollow: the curvature function and the utility properties are derived
 by the headline, not supplied.

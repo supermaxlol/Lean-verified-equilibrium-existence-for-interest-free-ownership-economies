@@ -1,4 +1,4 @@
-# Stage 282 — Heterogeneous risk attitudes: shifted linear sharing
+# Stage 282: Heterogeneous risk attitudes: shifted linear sharing
 
 Status: PARTIAL
 

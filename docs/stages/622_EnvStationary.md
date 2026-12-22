@@ -1,4 +1,4 @@
-# Stage 622 — EnvStationary
+# Stage 622: EnvStationary
 
 Status: PARTIAL
 

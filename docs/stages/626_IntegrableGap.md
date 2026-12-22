@@ -1,4 +1,4 @@
-# Stage 626 — IntegrableGap
+# Stage 626: IntegrableGap
 
 Status: PARTIAL
 
@@ -17,7 +17,7 @@ to −∞, which follows from Garsia's maximal lemma for integrable functions.
 Supersedes the boundedness assumption of 624 (iv) and 625 (iv) for the share results; 624–625 still give the
 two-sided convergence of averages, which needs bounded φ as drafted.
 
-Limits (actual): `drift` assumes a finite measure, measure-preserving `T`, measurable integrable `φ`, and `hneg` — negative integral on every invariant measurable event of positive measure; `shares_drift`/`shares_ergodic_int` additionally assume `G > 0`, measurability and integrability of the log-return gap, nonnegative contributions with `k` contributing `0`, and a positive start (the ergodic form replaces `hneg` by ergodicity plus a negative overall gap integral). The conclusion is the a.s. drift/ratio-to-`0` only; no rate, no two-sided average convergence, and no conclusion when the gap integral is nonnegative.
+Limits (actual): `drift` assumes a finite measure, measure-preserving `T`, measurable integrable `φ`, and `hneg`, negative integral on every invariant measurable event of positive measure; `shares_drift`/`shares_ergodic_int` additionally assume `G > 0`, measurability and integrability of the log-return gap, nonnegative contributions with `k` contributing `0`, and a positive start (the ergodic form replaces `hneg` by ergodicity plus a negative overall gap integral). The conclusion is the a.s. drift/ratio-to-`0` only; no rate, no two-sided average convergence, and no conclusion when the gap integral is nonnegative.
 
 ## Witness and NEGATIVE
 

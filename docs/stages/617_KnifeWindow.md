@@ -1,4 +1,4 @@
-# Stage 617 — KnifeWindow
+# Stage 617: KnifeWindow
 
 Status: PARTIAL
 
@@ -18,7 +18,7 @@ Moves may take values in any measurable type with measurable singletons; only tw
 
 **Scope:** knife edges with finitely many moves are now settled: exact return (lattice) or arbitrarily close return (incommensurate), infinitely often, a.s. 594's window recurrence enters as hypothesis `hio`. The general Chung–Fuchs theorem (any move law with mean zero) is NOT claimed.
 
-Limits (actual): `window_return`/`ae_all_windows` assume i.i.d. moves (`iIndepFun`, identical distribution), two letters `a`, `b` with `f a > 0 > f b` each of positive probability, incommensurability `hinc`, and stage 594's window recurrence as the hypothesis `hio` (returns to `[-c, c]` infinitely often, a.s.) — that recurrence is not proved in this stage. The conclusion is `|S_n| < δ` infinitely often a.s. for each/all `δ > 0`; exact return and the general Chung–Fuchs theorem are not claimed.
+Limits (actual): `window_return`/`ae_all_windows` assume i.i.d. moves (`iIndepFun`, identical distribution), two letters `a`, `b` with `f a > 0 > f b` each of positive probability, incommensurability `hinc`, and stage 594's window recurrence as the hypothesis `hio` (returns to `[-c, c]` infinitely often, a.s.), that recurrence is not proved in this stage. The conclusion is `|S_n| < δ` infinitely often a.s. for each/all `δ > 0`; exact return and the general Chung–Fuchs theorem are not claimed.
 
 ## Witness and NEGATIVE
 

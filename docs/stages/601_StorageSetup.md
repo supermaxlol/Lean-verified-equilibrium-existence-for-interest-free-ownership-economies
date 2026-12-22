@@ -1,6 +1,6 @@
-# Stage 601 — StorageSetup
+# Stage 601: StorageSetup
 
-Status: PROVED
+Status: PARTIAL. Payoff columns including storage are assumed independent (`hinj`), not derived.
 
 File: [`formal/StorageSetup.lean`](../../formal/StorageSetup.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 6 clean audits, no sorryAx; 4 linter warnings, not errors).
 

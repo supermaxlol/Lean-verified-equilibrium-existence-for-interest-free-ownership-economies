@@ -1,6 +1,6 @@
-# Stage 632 — KnifeCount
+# Stage 632: KnifeCount
 
-Status: PARTIAL (aligned to the `formal/KnifeCount.lean` file header; this note previously said PROVED — label mismatch flagged)
+Status: PARTIAL (aligned to the `formal/KnifeCount.lean` file header; this note previously said PROVED, label mismatch flagged)
 
 File: [`formal/KnifeCount.lean`](../../formal/KnifeCount.lean). Axiom audits: 4 qualified `#print axioms` (`KnifeCount.cell`, `KnifeCount.count`, `KnifeCount.count_witness`, `KnifeCount.count_hid_drop_NEGATIVE`); `evidence/axioms/KnifeCount.txt` records only `propext`, `Classical.choice`, `Quot.sound` for the first two, no `sorryAx`. The two witness/NEGATIVE audits are not yet recorded there: no compile was run in the backfill round.
 
@@ -8,7 +8,7 @@ File: [`formal/KnifeCount.lean`](../../formal/KnifeCount.lean). Axiom audits: 4 
 **Proof.** Per cell [a, a+ε): decompose by first entry time j (past at j), later visits have |S_n − S_j| < ε (independent, law of S_{n−j});
 Tonelli in ℝ≥0∞ and disjointness of first-entry events. 2k cells cover (−kε, kε).
 
-Limits (actual): `count` assumes i.i.d. moves (`hXm`, `hX : iIndepFun`, `hid` identical distribution) on a probability space, `hε : 0 < ε` and `k : ℕ`; it is an inequality of expected visit counts in `ℝ≥0∞` only — no almost-sure recurrence conclusion is drawn in this stage (that is 631/633), and nothing is claimed for non-identically-distributed or dependent moves.
+Limits (actual): `count` assumes i.i.d. moves (`hXm`, `hX : iIndepFun`, `hid` identical distribution) on a probability space, `hε : 0 < ε` and `k : ℕ`; it is an inequality of expected visit counts in `ℝ≥0∞` only, no almost-sure recurrence conclusion is drawn in this stage (that is 631/633), and nothing is claimed for non-identically-distributed or dependent moves.
 
 ## Witness and NEGATIVE
 

@@ -1,4 +1,4 @@
-# Stage 289 — Lucas tree with general CRRA: price derived, optimality against all plans
+# Stage 289: Lucas tree with general CRRA: price derived, optimality against all plans
 
 Status: PARTIAL
 

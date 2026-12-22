@@ -1,8 +1,8 @@
-# Stage 2018 — WithinGroupAndBetweenGroupPower (Wave VIII, PARTIAL)
+# Stage 2018: WithinGroupAndBetweenGroupPower (Wave VIII, PARTIAL)
 
 Plan confirmation (FULL_PLAN_1961_2040_RECOVERED.md, Wave VIII
 2017-2024, read verbatim entire with ROIE_SPECIFICATION.md):
-2018 `WithinGroupAndBetweenGroupPower` — within-group and between-group power. Wave objective: determine how power
+2018 `WithinGroupAndBetweenGroupPower`, within-group and between-group power. Wave objective: determine how power
 distribution affects the feasible futures of individuals, groups
 and populations. Item-by-item: 2017 distribution across actors,
 2018 within-group and between-group power, 2019 capability
@@ -28,16 +28,16 @@ own survival while population viability falls.
 2. Ontologies and relation: institutional-access ontology of
    Stages 1813-1880, Wave V temporal ontology (1996), Stages
    1861-1864 viability ontology, and Wave VIII distribution
-   ontology (`UNVERSIONED — registry debt`; seed entry: Wave
+   ontology (`UNVERSIONED, registry debt`; seed entry: Wave
    VIII power distribution and feasible options over the
-   canonical path) — relation `composition` (earlier theorems
+   canonical path), relation `composition` (earlier theorems
    applied inside this stage on the same path). No second
    identity/gate/contract/authority ontology (plan Part V).
    Stage 1968 `PowerArchitecture.Dominates` (16-domain profiles)
    is not identified with `DeterminantDominates` (six option
    determinants); name collision disclosed, bridge is subject
    only.
-3. Context: none specified — abstract model. Consequence: no
+3. Context: none specified, abstract model. Consequence: no
    institutional validity beyond the model's own rules; no claim
    about any real jurisdiction, population or period.
 4. Definitions: load-bearing definitions in the module
@@ -93,7 +93,7 @@ own survival while population viability falls.
     informal power, price formation or measurement error;
     excluded parties bear no modelled cost. Omega size is not
     welfare (plan Wave VIII).
-13. Translation and loss audit: no translation — untranslated
+13. Translation and loss audit: no translation, untranslated
     coexistence, debt, for the not-yet-built 2001-2016 power waves;
     bridges to 1996/1864/1992 predicates are definitional
     composition on the same path, preserved, loss: aggregation
@@ -102,12 +102,12 @@ own survival while population viability falls.
     preservation: preserved.
 14. Revision procedure (in-model): appeal route is Stage
     1837-1844 meaningful appeal where composed through the
-    import cone; otherwise none — absence disclosed for parties
+    import cone; otherwise none, absence disclosed for parties
     outside that route.
 15. Revision procedure (research): revise only with the full
     plan text and ROIE spec, re-audit overlap and four tests,
     recompile the wave chain; no ontology decision recorded.
-16. Empirical claim made: none — no empirical claim made.
+16. Empirical claim made: none, no empirical claim made.
     Transmission and cohort pathways are empirical requirements,
     not claims; no inequality-to-biology claim exists.
 17. Representational-adequacy requirements: evidence would be
@@ -117,12 +117,12 @@ own survival while population viability falls.
     trigger: a case where the modelled legs hold but the
     distributional effect reverses. No falsifier invented for
     in-model theorems.
-18. Changed statements: none — first specification, baseline
+18. Changed statements: none, first specification, baseline
     2026-12-19. Additions outside earlier headlines recorded in
     OVERLAP_AUDIT_2017_2024.md.
 
 Four tests: witness (A), dropped-hypothesis NEGATIVE (B),
-composition (C, named above), hollow audit (D) — all in the
+composition (C, named above), hollow audit (D), all in the
 module. Counts 0 closed-conditional / 2 NEGATIVE-bounded /
 10 PARTIAL unchanged. Merged to main; not a tagged release.
 

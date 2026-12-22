@@ -1,4 +1,4 @@
-# Stage 628 — KnifeBounded (any bounded move law)
+# Stage 628: KnifeBounded (any bounded move law)
 
 Status: PARTIAL
 

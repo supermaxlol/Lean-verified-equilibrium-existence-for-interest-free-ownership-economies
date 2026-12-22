@@ -47,7 +47,7 @@ against an arbitrary second equilibrium with positive returns. NEGATIVE:
 `(37611 / 3584, -10745 / 1536)`; returns `(1, 1)` and `(2048, 1)` are then
 both equilibria with the same distribution path, so uniqueness of returns
 fails even inside the band. Uniqueness outside the band remains OPEN as
-stated in the limits. Composition: OPEN across stages — the file is
+stated in the limits. Composition: OPEN across stages, the file is
 Mathlib-only and restates the stage 364 definitions rather than importing
 them; inside the file the headline is proved from `unique_N`. Hollow: the
 second equilibrium is arbitrary and its equality with the explicit one is
