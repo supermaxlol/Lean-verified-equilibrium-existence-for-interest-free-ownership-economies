@@ -7,6 +7,93 @@ import CompleteLoopOneChain
 import CompleteLoopDisturbanceLaw
 import StochasticComputeSolvency
 
+/-!
+# Repair that can fail: the institution under real uncertainty
+
+The core's institution (`CompleteLoopOneChain`) is given its disturbance
+path, and its repair always works. Here the shocks are drawn, the levy is
+set before each draw, and a levy that is too small makes the repair fail.
+
+## What is random, what is chosen, what is given
+
+- **Random.** The shocks. `P h s` is the chance of shock `s` after history
+  `h` (a list, newest shock first, as in OWRV). The set of shocks is finite,
+  and `e` reads each shock as one of Stage 1862's eight disturbances. Chances
+  may depend on the whole history.
+- **Chosen before the draw.** The levy. A levy rule sees the history and the
+  institution's state there, never the next shock.
+- **Derived.** The realised cost of repair (`repairCost`): twice the
+  administrative cost after the disturbance, less the budget left. It pays
+  this date's administration and leaves the next date's in reserve. Whether
+  the repair works, whether the institution is viable, and whether financing
+  is open all follow from the cost and the levy.
+- **Given.** The chances, the costs of the starting institution and how each
+  disturbance changes them (Stage 1862), the levy rule until votes set it,
+  and what an unfunded repair does: the money is spent, nothing is restored
+  and the facility the financing gate needs is not staffed (`failedStep`).
+
+A failure is not forever. The institution is outside its viable set and
+financing is closed until a later levy covers the cost again.
+
+## Results
+
+- `repair_iff` (**PROVED**): from any state with the starting charter, the
+  next state is viable, and financing is open, exactly when the levy covers
+  the realised cost. The closure uses Stage 1834: without its facility the
+  financing gate blocks every route to the market.
+- `state_law`, `survival_chance`, `survival_forever`, `open_chance`
+  (**PROVED**): the law of the state on OWRV's trajectory measure, the chance
+  of no failure up to each date as a recursion (`surv`), survival forever as
+  its limit, and the chance that financing is open at a date when earlier
+  failures may have been repaired.
+- `certain_iff` (**PROVED**): survival forever has probability one exactly
+  when, at every reachable history, the levy covers the largest cost with
+  positive chance. `surv_eq_one_iff` is the version up to a date.
+- `surv_le`, `surv_ge`, `fails_eventually` (**PROVED**): a chance of failure
+  of at least (at most) `p` at each date gives survival of at most (at least)
+  `(1 - p)^n`. With `p > 0` the institution fails at some date for sure.
+- `surv_mono_levy` (**PROVED**): a higher levy plan never lowers the chance
+  of survival.
+- `maintenance_eq_instPath`, `riskChain_maintenance` (**PROVED**): under the
+  Stage 1862 levy no repair fails, the state is exactly `instPath`, and the
+  chain here holds together with the core's `OneChainAt`. The old model is
+  the special case where the levy always covers the cost.
+- `cap_closed`, `cap_unbroken`, `cap_first_failure` (**PROVED**): while
+  financing is closed no new claims are issued, so capital only wears out.
+  Until the first failure capital follows the equilibrium path. The first
+  failure takes it off that path.
+- `risk_chain` (**PROVED**): with a levy plan fixed by date, one equilibrium
+  capital path serves every shock path. The economy's links hold on it at
+  every date, and the whole milestone chain holds up to date `n` with exactly
+  the survival chance.
+- `risk_witness`, `certain_witness`, `reopen_witness`: the one-chain witness
+  economy under a history-dependent law that cuts the budget with chance
+  `1/4`. A levy of 150 gives survival `(3/4)^n` and failure in the long run.
+  A levy of 200 gives the whole chain forever with probability one. After a
+  cut the levy of 150 reopens financing at the next quiet date.
+
+## NEGATIVE
+
+- `mean_levy_NEGATIVE`: a levy equal to the expected cost, rounded up,
+  survives with chance only `(1/2)^n`.
+- `recurring_cost_NEGATIVE`: if budget cuts keep a chance of at least `p > 0`,
+  any levy that stays below twice the starting administrative cost fails at
+  some date with probability one.
+
+## Remaining gaps
+
+- **Households do not see the risk yet.** In `risk_chain` they plan as if
+  financing stays open. So the path is an equilibrium only on histories
+  without a failure. Saving under the risk of closure needs the households'
+  event tree, which is written elsewhere. `stateAt` and `capOn` live on the
+  same kind of tree so that the two can join. `capOn` takes the households'
+  choice on open dates as given.
+- The levy rule is given. Votes are to set it.
+- In `risk_chain` the levy plan depends on the date only. A levy that reacts
+  to past shocks moves net wages with them, and so needs the event tree too.
+- The capital range of `OHyp` is still assumed, as in the one chain.
+-/
+
 namespace CompleteLoopRepairRisk
 
 open MeasureTheory Finset OWRV.InfiniteSurvival
@@ -1011,7 +1098,7 @@ theorem wit_failChance {c : ℝ} (f : LevyRule Disturbance) {h} (hr : Reach (cut
   rw [← h1]
   exact sum_congr rfl fun d _ => by split_ifs <;> simp
 
-/-- The witness economy with the flat levy plan of `n`. -/
+/-- The witness economy: `witE` with a levy share of `1/8` at every date. -/
 noncomputable def witR : Econ (Fin 2) (Fin 1) (Fin 1) := witE fun _ => Disturbance.none
 
 theorem witR_ohyp : OHyp witR (1 / 262144) 256 (1 / 65) (1 / 6) (1 / 8) :=
