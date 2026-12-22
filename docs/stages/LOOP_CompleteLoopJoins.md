@@ -136,11 +136,14 @@ consistent). Old version's NEGATIVE: `CompleteLoopCore.complete_fails_without_ca
 
 - Economy primitives are given, including patience, technology, shares, starting capital and starting ownership [P].
 - Economy primitives meet the regularity conditions listed under Regular [hP].
+- The date is a natural number [t].
+- There is at least one I index [Nonempty I].
+
+#### Supplied, not derived
+
 - Depreciation is full, so old capital does not carry over [hδ].
 - Common patience is a real number [b].
 - Every owner patience equals the common patience [hβ].
-- The date is a natural number [t].
-- There is at least one I index [Nonempty I].
 
 ### `b5_converges`
 
@@ -148,14 +151,17 @@ consistent). Old version's NEGATIVE: `CompleteLoopCore.complete_fails_without_ca
 
 - Economy primitives are given, including patience, technology, shares, starting capital and starting ownership [P].
 - Economy primitives meet the regularity conditions listed under Regular [hP].
-- Depreciation is full, so old capital does not carry over [hδ].
-- Common patience is a real number [b].
-- Every owner patience equals the common patience [hβ].
 - There is at least one I index [Nonempty I].
 
 #### Conditions on size
 
 - Capital and compute shares sum below one, leaving a positive wage share [hαγ].
+
+#### Supplied, not derived
+
+- Depreciation is full, so old capital does not carry over [hδ].
+- Common patience is a real number [b].
+- Every owner patience equals the common patience [hβ].
 
 ### `b2_claim_price`
 

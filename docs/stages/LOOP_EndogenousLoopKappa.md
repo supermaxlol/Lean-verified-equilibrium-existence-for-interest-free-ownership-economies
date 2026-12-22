@@ -93,8 +93,6 @@ Workers hold no claims on this core; Stage 1131's NEGATIVE stands.
 - Economy primitives are given, including patience, technology, shares, starting capital and starting ownership [P].
 - Economy primitives meet the regularity conditions listed under Regular [hP].
 - The owner being tested is one owner in the index type [i].
-- The retention share at every date is given [r].
-- The funding multiple at every date is given [f].
 - Starting retained stock is a real number [R0].
 
 #### Conditions on size
@@ -107,6 +105,8 @@ Workers hold no claims on this core; Stage 1131's NEGATIVE stands.
 
 #### Supplied, not derived
 
+- The retention share at every date is given [r].
+- The funding multiple at every date is given [f].
 - Policy stock is never negative [hstock].
 ### `loop_closes_fixed_capacity_indexed`
 
@@ -120,7 +120,6 @@ Workers hold no claims on this core; Stage 1131's NEGATIVE stands.
 - Starting retained stock fits its capacity bound [hR0B].
 - The starting institutional state is given [x0].
 - The starting institution is viable [hx0].
-- The indexed funding share is a real number [φ].
 
 #### Conditions on size
 
@@ -131,6 +130,7 @@ Workers hold no claims on this core; Stage 1131's NEGATIVE stands.
 
 #### Supplied, not derived
 
+- The indexed funding share is a real number [φ].
 - The disturbance at every date is supplied as one path [d].
 - Funding at every date is at most the indexed share times the dividend pool [hidx].
 

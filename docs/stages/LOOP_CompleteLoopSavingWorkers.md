@@ -33,21 +33,24 @@ no-borrowing limit while others save.
 #### Primitives
 
 - Patience is a real number [β].
-- Return, total wealth, income and log claims paths are given [R Om y Fs].
 - Patience is positive [hβ].
 - Patience is below one [hβ1].
-- The return on claims is positive at every date [hR].
-- Total wealth is positive at every date [hOm].
 - The horizon is a natural number [T].
 
 #### Supplied, not derived
 
-- Total wealth next date equals patience times next return times total wealth [hgrow].
-- Log consumption plus next log claims equals return on log claims plus income [hbs].
-- Return on log claims never exceeds total wealth [hcap].
+- The return on claims at every date is supplied to the theorem [R].
+- Income at every date is supplied to the theorem [y].
+- The return on claims is positive at every date [hR].
 
 #### Defines the plan being compared
 
+- The household plan has total wealth at every date, and its consumption is `(1 - β) * Om t` [Om].
+- The household plan claims at every date are given [Fs].
+- Total wealth is positive at every date [hOm].
+- Total wealth next date equals patience times next return times total wealth [hgrow].
+- Consumption `(1 - β) * Om t` plus next claims equals return on claims plus income [hbs].
+- Return on claims never exceeds total wealth [hcap].
 - Compared consumption at every date is given [c].
 - Compared claims at every date are given [F].
 - Compared claims start at the log plan starting claims [hF0].
