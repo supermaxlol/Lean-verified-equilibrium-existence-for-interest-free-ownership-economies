@@ -2,7 +2,7 @@
 
 Base main 8065d37. Source list docs/audit/missing_lean_status.md. Report only. No Lean file edited.
 
-Rows: 559. Flags: 88. No linked Lean file: 7. Gap not stated: 86.
+Rows: 559. Repaired heading or Status gaps: 245. No gap stated: 2. Proposed gaps needing review: 17. Supplied input reviews: 62 (stay 20, drop to PARTIAL 42).
 
 - Stage 250. `formal/OwnershipDistribution.lean:15`. Proposed `Status: PARTIAL. Gap: demand form is taken as given here, Stage 252 derives it, and no cross-stage import composition is claimed.`.
 - Stage 251. `formal/AutomationOwnership.lean:17`. Proposed `Status: PROVED. Gap: Limits: accounting model with exogenous `R`, `g`, `σ`; no saving choice, no trading of units, no prices.`.
@@ -45,10 +45,10 @@ Rows: 559. Flags: 88. No linked Lean file: 7. Gap not stated: 86.
 - Stage 290. `formal/WilsonConverse.lean:18`. Proposed `Status: PROVED. Gap: Limits: two households (the n-household case follows pairwise but is not stated); differentiability of marginal utility and risk tolerance is assumed; the forward direction for general HARA is stage 282's shift class.`.
 - Stage 291. `formal/BoundaryPower.lean:14`. Proposed `Status: PROVED. Gap: Limits: the `p ≤ 0` and log cases rest on the extended-value convention and are not formalised (Lean assigns junk finite values at zero).`.
 - Stage 292. `formal/MantelDiscontinuous.lean:18`. Proposed `Status: NEGATIVE. Gap: Limits: the discontinuity is shown at the zero trade; the classical continuous version remains open in this program.`.
-- Stage 293. `formal/LucasAssets.lean:10`. Proposed `Status: PARTIAL. Gap: named gap not stated on the docs page`. FLAG: docs page names no gap.
+- Stage 293. `formal/LucasAssets.lean:10`. Proposed `Status: PARTIAL. Gap: Optimality holds only up to the transversality term, and prices are the representative household Euler prices.`. Proposed, needs review. Lean source `formal/LucasAssets.lean:8`.
 - Stage 294. `formal/WilsonMany.lean:18`. Proposed `Status: PROVED. Gap: Scope check: Reading says linear sharing implies HARA, but Lean gives only a common cautiousness function; HARA is assumed in wilson_hara_all.`.
-- Stage 295. `formal/BoundaryExtended.lean:16`. Proposed `Status: PARTIAL. Gap: named gap not stated on the docs page`. FLAG: docs page names no gap.
-- Stage 296. `formal/MantelFinite.lean:17`. Proposed `Status: PROVED. Gap: The full continuous-function Mantel theorem (Mantel 1974, Debreu 1974) for a whole excess demand function is NOT proved. - Afriat preferences are concave but not strictly concave, so demand need not be unique; `x i k` is an optimum, not the only one. - Consumers have zero endowment value in net-trade form (budget `p · y ≤ 0`).`.
+- Stage 295. `formal/BoundaryExtended.lean:16`. Proposed `Status: PARTIAL. Gap: Boundary handling covers log and CRRA with p below zero through extended utility, not a general felicity.`. Proposed, needs review. Lean source `formal/BoundaryExtended.lean:6`.
+- Stage 296. `formal/MantelFinite.lean:17`. Proposed `Status: PROVED. Gap: The full continuous-function Mantel theorem (Mantel 1974, Debreu 1974) for a whole excess demand function is NOT proved.`.
 - Stage 297. `formal/LucasTransversality.lean:11`. Proposed `Status: PROVED. Gap: They are not the general no-Ponzi condition (e.g. debt growing slower than `β^{-n}`), which is not proved here. - Finite state space, finitely many assets.`.
 - Stage 298. `formal/CRRAOptimum.lean:11`. Proposed `Status: PROVED. Gap: no named gap stated on the docs page`.
 - Stage 299. `formal/HeteroLucas.lean:10`. Proposed `Status: PARTIAL. Gap: Uniqueness of equilibrium is not proved.`.
@@ -61,9 +61,9 @@ Rows: 559. Flags: 88. No linked Lean file: 7. Gap not stated: 86.
 - Stage 306. `formal/MantelUnique.lean:21`. Proposed `Status: PARTIAL. Gap: Continuity of `Z` → continuity of `x_k` in the `p·q` form is assumed as stated, not derived.`.
 - Stage 307. `formal/MantelTidy.lean:24`. Proposed `Status: PARTIAL. Gap: Debreu's theorem asks for continuous preferences, so that part of the classical statement stays open.`.
 - Stage 308. `formal/RandomAudit.lean:21`. Proposed `Status: PARTIAL. Gap: The maximal penalty (losing everything when caught) is assumed.`.
-- Stage 309. `formal/MoralHazard.lean:19`. Proposed `Status: PARTIAL. Gap: named gap not stated on the docs page`. FLAG: docs page names no gap.
+- Stage 309. `formal/MoralHazard.lean:19`. Proposed `Status: PARTIAL. Gap: Effort is binary and the output distributions and effort cost are given, with no general contract optimisation.`. Proposed, needs review. Lean source `formal/MoralHazard.lean:5`.
 - Stage 310. `formal/PoolingLimit.lean:16`. Proposed `Status: PROVED. Gap: Honest limits: equicorrelated losses; Chebyshev only.`.
-- Stage 311. `formal/IntermediationStack.lean:32`. Proposed `Status: PARTIAL. Gap: named gap not stated on the docs page`. FLAG: docs page names no gap.
+- Stage 311. `formal/IntermediationStack.lean:32`. Proposed `Status: PARTIAL. Gap: Buffer components are given numbers, their financing is not modelled, and shortfall X is exogenous.`. Proposed, needs review. Lean source `formal/IntermediationStack.lean:30`.
 - Stage 312. `formal/MantelEndow.lean:25`. Proposed `Status: PROVED. Gap: Honest limits: - Endowments must be large enough (≥ M), not arbitrary. - Continuity of utility is not proved. - Preferences depend on the price domain P (constructed, as in Mantel).`.
 - Stage 313. `formal/BoundedPenalty.lean:24`. Proposed `Status: PROVED. Gap: Honest limits: - The fine is assumed collectable. - Commitment to audit is assumed. - Uniform rules, not the optimal report-dependent rule.`.
 - Stage 314. `formal/Screening.lean:27`. Proposed `Status: PROVED. Gap: Honest limits: - Selection on risk only, with equal means. - Profit sharing does select on the mean (high-mean types prefer debt). - It needs verification (301/308/313).`.
@@ -72,16 +72,16 @@ Rows: 559. Flags: 88. No linked Lean file: 7. Gap not stated: 86.
 - Stage 317. `formal/TailBound.lean:21`. Proposed `Status: PROVED. Gap: no named gap stated on the docs page`.
 - Stage 318. `formal/MeanSelection.lean:24`. Proposed `Status: PROVED. Gap: The borrower's capacity to contribute is assumed.`.
 - Stage 319. `formal/BorderSobelJoint.lean:22`. Proposed `Status: PARTIAL. Gap: Maximal penalty and audit commitment are assumed.`.
-- Stage 320. `formal/InterestFreeImplementation.lean:32`. Proposed `Status: PARTIAL. Gap: named gap not stated on the docs page`. FLAG: docs page names no gap.
-- Stage 321. `formal/MoralHazardLL.lean:23`. Proposed `Status: PARTIAL. Gap: named gap not stated on the docs page`. FLAG: docs page names no gap.
-- Stage 322. `formal/CorrelatedPooling.lean:21`. Proposed `Status: PROVED. Gap: ## Honest limits Equicorrelation is assumed.`.
-- Stage 323. `formal/MantelAnyEndow.lean:29`. Proposed `Status: PARTIAL. Gap: named gap not stated on the docs page`. FLAG: docs page names no gap.
+- Stage 320. `formal/InterestFreeImplementation.lean:32`. Proposed `Status: PARTIAL. Gap: One period with complete spanning and no transaction or verification costs, and the existence link is statement level only.`. Proposed, needs review. Lean source `formal/InterestFreeImplementation.lean:26`.
+- Stage 321. `formal/MoralHazardLL.lean:23`. Proposed `Status: PARTIAL. Gap: One effort choice with risk neutrality, and the optimal general finite outcome contract is not derived.`. Proposed, needs review. Lean source `formal/MoralHazardLL.lean:22`.
+- Stage 322. `formal/CorrelatedPooling.lean:21`. Proposed `Status: PROVED. Gap: Equicorrelation is assumed. The bounds are Chebyshev bounds; the independent case has exponential bounds (stage 317). The floor here is on variance and on this bound. The common-factor tail floor itself is stage 310's.`.
+- Stage 323. `formal/MantelAnyEndow.lean:29`. Proposed `Status: PARTIAL. Gap: Realised excess demand is lambda Z, not Z itself, and endowments are bounded away from zero.`. Proposed, needs review. Lean source `formal/MantelAnyEndow.lean:6`.
 - Stage 324. `formal/MantelNotLSC.lean:31`. Proposed `Status: NEGATIVE. Gap: no named boundary stated on the docs page`.
 - Stage 325. `formal/RescaleNecessary.lean:13`. Proposed `Status: NEGATIVE. Gap: no named boundary stated on the docs page`.
 - Stage 326. `formal/MantelFiniteUnique.lean:25`. Proposed `Status: PROVED. Gap: no named gap stated on the docs page`.
 - Stage 327. `formal/InnesDebt.lean:20`. Proposed `Status: PROVED. Gap: Strictness is not claimed.`.
 - Stage 328. `formal/MantelNotLSCAll.lean:36`. Proposed `Status: NEGATIVE. Gap: no named boundary stated on the docs page`.
-- Stage 329. `formal/MantelFiniteEndow.lean:30`. Proposed `Status: PARTIAL. Gap: named gap not stated on the docs page`. FLAG: docs page names no gap.
+- Stage 329. `formal/MantelFiniteEndow.lean:30`. Proposed `Status: PARTIAL. Gap: Endowments are bounded below and aggregate excess demand is lambda Z, not Z itself.`. Proposed, needs review. Lean source `formal/MantelFiniteEndow.lean:4`.
 - Stage 330. `formal/ContinuumAfriat.lean:23`. Proposed `Status: PARTIAL. Gap: Continuous Mantel/Debreu on a continuum remains open in this programme. - The utility is concave but not strictly concave, so demand is optimal but not shown to be unique.`.
 - Stage 331. `formal/ContinuumUnique.lean:43`. Proposed `Status: PARTIAL. Gap: That stage shows unique demand fails wherever pieces with different weights touch. - Continuous Mantel/Debreu on `S_ε` (a sum of such consumers whose weights vary continuously with `p`) is not proved here.`.
 - Stage 332. `formal/MantelExplicitBound.lean:43`. Proposed `Status: PROVED. Gap: Endowments between the two are not classified. - `Mbd` is a crude bound and not claimed to be sharp. - Finitely many prices only.`.
@@ -89,11 +89,11 @@ Rows: 559. Flags: 88. No linked Lean file: 7. Gap not stated: 86.
 - Stage 335. `formal/VariableWeightUnique.lean:45`. Proposed `Status: PARTIAL. Gap: Debreu's weights `α_k = Z_k + A p_k` are not of this kind. - Continuous Mantel/Debreu on `S_ε` is not proved.`.
 - Stage 336. `formal/WeightPkReduction.lean:46`. Proposed `Status: PARTIAL. Gap: So the weight `q_k` is reduced, not settled. - Uniqueness is not addressed. - General Debreu weights `α_k = Z_k + A p_k` are not covered, and continuous Mantel/Debreu on `S_ε` remains open here.`.
 - Stage 337. `formal/MantelExactFloor.lean:63`. Proposed `Status: PROVED. Gap: no named gap stated on the docs page`.
-- Stage 338. `formal/SinglePriceExact.lean:19`. Proposed `Status: PARTIAL. Gap: named gap not stated on the docs page`. FLAG: docs page names no gap.
+- Stage 338. `formal/SinglePriceExact.lean:19`. Proposed `Status: PARTIAL. Gap: One price only, and the several price gap in stage 337 remains open.`. Proposed, needs review. Lean source `formal/SinglePriceExact.lean:17`.
 - Stage 339. `formal/WeightPkExplicit.lean:25`. Proposed `Status: PROVED. Gap: no named gap stated on the docs page`.
 - Stage 340. `formal/DecompositionOvershoot.lean:19`. Proposed `Status: NEGATIVE. Gap: no named boundary stated on the docs page`.
-- Stage 341. `formal/BoundaryUnique.lean:45`. Proposed `Status: PARTIAL. Gap: named gap not stated on the docs page`. FLAG: docs page names no gap.
-- Stage 342. `formal/PerturbedWeight.lean:20`. Proposed `Status: PARTIAL. Gap: ## Limits - **The margin is not proved.** Stage 339 proves the inequality with margin `≥ 0` only.`.
+- Stage 341. `formal/BoundaryUnique.lean:45`. Proposed `Status: PARTIAL. Gap: Uniqueness needs small relative Lipschitz weights and a rich price set, and boundary prices are not covered.`. Proposed, needs review. Lean source `formal/BoundaryUnique.lean:19`.
+- Stage 342. `formal/PerturbedWeight.lean:20`. Proposed `Status: PARTIAL. Gap: The margin is not proved. Stage 339 proves the inequality with margin `≥ 0` only.`.
 - Stage 343. `formal/GridLimit.lean:22`. Proposed `Status: PARTIAL. Gap: Not proved; the finite bounds of stages 323-333 are not shown to be uniform in the grid. 2.`.
 - Stage 344. `formal/WeightPkGlued.lean:46`. Proposed `Status: PROVED. Gap: The module is Mathlib-only and repeats stages 336 and 339 internally, so composition with earlier stages as separate modules is not claimed.`.
 - Stage 345. `formal/BoundaryResolved.lean:25`. Proposed `Status: PARTIAL. Gap: The module is Mathlib-only and repeats stage 335 internally, so composition with earlier stages as separate modules is not claimed.`.
@@ -101,8 +101,8 @@ Rows: 559. Flags: 88. No linked Lean file: 7. Gap not stated: 86.
 - Stage 347. `formal/WeightPkUnique.lean:26`. Proposed `Status: PARTIAL. Gap: Uniqueness for Debreu's weight `A p_k + Z_k` (stage 346) is **not** assembled. - The hypothesis `hσa` is assumed, as in stage 339.`.
 - Stage 348. `formal/WeightPkClosedCap.lean:32`. Proposed `Status: PROVED. Gap: The module is Mathlib-only and repeats stage 347 internally, so composition with earlier stages as separate modules is not claimed.`.
 - Stage 349. `formal/GridCompact.lean:23`. Proposed `Status: PARTIAL. Gap: Stage 343 (`GridLimit`) took grid economies and **assumed** that the grid utilities converge.`.
-- Stage 350. `formal/ShapeInterest.lean:21`. Proposed `Status: PARTIAL. Gap: The stage does not call that excess interest, and it does not compute `D0`. - The existence of a break-even face `D0` is a hypothesis, not proved here. - First-order stochastic dominance is assumed (as an inequality on monotone payoffs), not derived from MLRP. - The optimality of the debt shape itself is stage 327 (Innes) and is not re-proved here. - The lender's outside option is fixed at zero return.`.
-- Stage 351. `formal/OwnershipStability.lean:25`. Proposed `Status: PARTIAL. Gap: With heterogeneous weights aggregate demand falls under Sonnenschein-Mantel-Debreu, where uniqueness and stability can fail. - The price path is assumed to exist for all time and to stay above some `δ > 0`; existence of solutions and the floor are not proved. - Pure exchange with the aggregate endowment fixed; production and dynamics are not included.`.
+- Stage 350. `formal/ShapeInterest.lean:21`. Proposed `Status: PARTIAL. Gap: The stage does not call that excess interest, and it does not compute `D0`. - The existence of a break-even face `D0` is a hypothesis, not proved here.`.
+- Stage 351. `formal/OwnershipStability.lean:25`. Proposed `Status: PARTIAL. Gap: With heterogeneous weights aggregate demand falls under Sonnenschein-Mantel-Debreu, where uniqueness and stability can fail.`.
 - Stage 352. `formal/DerivedNeutrality.lean:18`. Proposed `Status: PROVED. Gap: The module is Mathlib-only and the stage-250 definitions and stage-252 lemmas are inlined, so composition with earlier stages as separate modules is not claimed.`.
 - Stage 353. `formal/DebreuAssembly.lean:30`. Proposed `Status: PARTIAL. Gap: Uniqueness for this weight is not proved here. - Utilities are defined on all of `ℝⁿ` (trades), are concave and strictly monotone; endowments are implicit (the trade is the excess demand).`.
 - Stage 354. `formal/HeteroCRRADebt.lean:29`. Proposed `Status: PARTIAL. Gap: Which type issues (the less risk-averse, intuitively) is not proved. - Marginal utility exactly `c^(−γ_i)` (log and power utility, up to the scale of the felicity's derivative); other HARA families are not covered.`.
@@ -142,59 +142,59 @@ Rows: 559. Flags: 88. No linked Lean file: 7. Gap not stated: 86.
 - Stage 389. `formal/PathUniquenessNoIssuance.lean:49`. Proposed `Status: PARTIAL. Gap: Positive returns are assumed of both equilibria.`.
 - Stage 390. `formal/ConsumptionFloor.lean:78`. Proposed `Status: PARTIAL. Gap: `theta_bound`: holdings bounded without a portfolio limit; `exists_demand`: truncated demand constructed (existence, uniqueness, continuity), not assumed.`.
 - Stage 391. `formal/StrictRationalisation.lean:42`. Proposed `Status: PARTIAL. Gap: Stage 395 supplies them for bounded Lipschitz excess demand; for merely continuous excess demand this stays open.`.
-- Stage 392. `formal/PathUniquenessIssuanceCommon.lean:39`. Proposed `Status: PARTIAL. Gap: named gap not stated on the docs page`. FLAG: docs page names no gap.
-- Stage 393. `formal/PathUniquenessSpread.lean:41`. Proposed `Status: PARTIAL. Gap: named gap not stated on the docs page`. FLAG: docs page names no gap.
-- Stage 394. `formal/PathUniquenessSharp.lean:32`. Proposed `Status: PARTIAL. Gap: named gap not stated on the docs page`. FLAG: docs page names no gap.
+- Stage 392. `formal/PathUniquenessIssuanceCommon.lean:39`. Proposed `Status: PARTIAL. Gap: Common patience only, and heterogeneous patience with issuance stays open.`. Proposed, needs review. Lean source `formal/PathUniquenessIssuanceCommon.lean:31`.
+- Stage 393. `formal/PathUniquenessSpread.lean:41`. Proposed `Status: PARTIAL. Gap: No issuance only, and issuance with heterogeneous patience remains open.`. Proposed, needs review. Lean source `formal/PathUniquenessSpread.lean:34`.
+- Stage 394. `formal/PathUniquenessSharp.lean:32`. Proposed `Status: PARTIAL. Gap: No issuance only, and the condition is sufficient only, not every gamma.`. Proposed, needs review. Lean source `formal/PathUniquenessSharp.lean:27`.
 - Stage 395. `formal/StrictPotentials.lean:26`. Proposed `Status: PARTIAL. Gap: Debreu (1974) needs only continuity; strict SMD for merely continuous excess demand remains open.`.
 - Stage 396. `formal/PathUniquenessTwoClass.lean:21`. Proposed `Status: PROVED. Gap: Positive returns are assumed of both equilibria.`.
 - Stage 397. `formal/PathUniquenessGeneral.lean:25`. Proposed `Status: PROVED. Gap: With issuance and different patience, uniqueness remains open (numerical searches found no second equilibrium; evidence, not proof).`.
 - Stage 397a. `formal/Laguerre.lean:16`. Proposed `Status: PROVED. Gap: no named gap stated on the docs page`.
 - Stage 398. `formal/LinearNondegenerate.lean:21`. Proposed `Status: PARTIAL. Gap: Uniqueness with positive issuance and different patience therefore remains open in Lean.`.
 - Stage 399. `formal/CycleHandoff.lean:26`. Proposed `Status: PROVED. Gap: Restriction: formation equilibrium and realised state are supplied.`.
-- Stage 400. `formal/CycleIterate.lean:19`. Proposed `Status: PROVED. Gap: Prices are not claimed to converge.`. FLAG: Lean header names supplied or underived input.
-- Stage 401. `formal/CycleWaterfall.lean:25`. Proposed `Status: PROVED. Gap: Restriction: pool resources are supplied.`. FLAG: Lean header names supplied or underived input.
+- Stage 400. `formal/CycleIterate.lean:19`. Proposed `Status: PROVED. Gap: Prices are not claimed to converge.`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/CycleIterate.lean:16`: "Not proved: that preferences, income or payoffs evolve endogenously (they are supplied" Proposal: label should drop to PARTIAL.
+- Stage 401. `formal/CycleWaterfall.lean:25`. Proposed `Status: PROVED. Gap: Restriction: pool resources are supplied.`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/CycleWaterfall.lean:12`: "after reserves, `max (L j - B j) 0`; pool resources `R` are supplied. Payment is in" Proposal: label should drop to PARTIAL.
 - Stage 402. `formal/CycleResolution.lean:22`. Proposed `Status: PROVED. Gap: no named gap stated on the docs page`.
-- Stage 403. `formal/CycleReinvest.lean:20`. Proposed `Status: PROVED. Gap: `cycle_reinvests`: at any cycle date whose resources dominate such a profile, the new enterprise forms by voluntary optimisation. ## Limits Resources are not claimed to grow.`. FLAG: Lean header names supplied or underived input.
+- Stage 403. `formal/CycleReinvest.lean:20`. Proposed `Status: PROVED. Gap: `cycle_reinvests`: at any cycle date whose resources dominate such a profile, the new enterprise forms by voluntary optimisation.`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/CycleReinvest.lean:7`: "supplied. Proved:" Proposal: label should drop to PARTIAL.
 - Stage 405. `formal/IntegratedExample.lean:17`. Proposed `Status: PROVED. Gap: no named gap stated on the docs page`.
 - Stage 406. `formal/CycleGovernance.lean:18`. Proposed `Status: PROVED. Gap: no named gap stated on the docs page`.
 - Stage 408. `formal/JointProduction.lean:26`. Proposed `Status: PROVED. Gap: no named gap stated on the docs page`.
-- Stage 409. `formal/CanonicalState.lean:26`. Proposed `Status: PROVED. Gap: `ofFormation` and `formation_run` start the same state type from an accepted voluntary formation. ## Limits `Inputs` are not proved true in the world.`. FLAG: Lean header names supplied or underived input.
-- Stage 410. `formal/ControlledProduction.lean:31`. Proposed `Status: PROVED. Gap: Here `s i` is its ownership share and `b i k` is a supplied private benefit of control.`. FLAG: Lean header names supplied or underived input.
+- Stage 409. `formal/CanonicalState.lean:26`. Proposed `Status: PROVED. Gap: `ofFormation` and `formation_run` start the same state type from an accepted voluntary formation.`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/CanonicalState.lean:25`: "Not proved: anything about `Inputs` (they are supplied), uniqueness of the selected" Proposal: label should drop to PARTIAL.
+- Stage 410. `formal/ControlledProduction.lean:31`. Proposed `Status: PROVED. Gap: Here `s i` is its ownership share and `b i k` is a supplied private benefit of control.`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/ControlledProduction.lean:9`: "related-party contract, local employment it cares about; supplied data, possibly zero)." Proposal: label should drop to PARTIAL.
 - Stage 411. `formal/ProtectionIncentives.lean:30`. Proposed `Status: PROVED. Gap: no named gap stated on the docs page`.
 - Stage 412. `formal/WriteOffIncidence.lean:26`. Proposed `Status: PROVED. Gap: no named gap stated on the docs page`.
-- Stage 413. `formal/DisputeAudit.lean:26`. Proposed `Status: PROVED. Gap: no named gap stated on the docs page`. FLAG: Lean header names supplied or underived input.
+- Stage 413. `formal/DisputeAudit.lean:26`. Proposed `Status: PROVED. Gap: no named gap stated on the docs page`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/DisputeAudit.lean:9`: "Two external facts enter only as predicates supplied from outside the software:" Proposal: label should drop to PARTIAL.
 - Stage 414. `formal/MultiIssueEquilibrium.lean:32`. Proposed `Status: PARTIAL. Gap: Continuity in the asset prices themselves, which this stage assumes, stays OPEN when markets are incomplete.`.
-- Stage 415. `formal/SecondaryJoint.lean:32`. Proposed `Status: PARTIAL. Gap: ## Not proved - That fixed spending shares are each household's optimum.`.
-- Stage 416. `formal/CreditorPriority.lean:30`. Proposed `Status: PROVED. Gap: ## Not proved - Legal enforceability of priority. - More than two classes, or pro-rata sharing within a class. - Risk-averse creditors, strategic default, renegotiation. - Debt-like trade credit is modelled here, not ruled out.`.
-- Stage 417. `formal/RiskAverseProtection.lean:26`. Proposed `Status: PROVED. Gap: ## Not proved - General (non mean-variance) concave utility. - Correlated losses across members. - That the loading equals the pool's actual cost.`.
-- Stage 418. `formal/ArbiterIncentives.lean:25`. Proposed `Status: PROVED. Gap: ## Not proved - That audits detect wrong rulings. - Collusion between the arbiter and the auditor. - Risk-averse arbiters. - That such stakes can be posted in practice.`.
-- Stage 419. `formal/PriorityWaterfall.lean:23`. Proposed `Status: PROVED. Gap: ## Not claimed - Which rule is fair or lawful. - Pricing effects beyond the two classes of stage 416. - Strategic behaviour by classes.`.
-- Stage 420. `formal/CorrelatedPool.lean:23`. Proposed `Status: PROVED. Gap: ## Not claimed - This is variance only, not ruin probabilities. - Correlated risk needs reserves or capital beyond pooling.`.
-- Stage 421. `formal/LogUniqueness.lean:17`. Proposed `Status: PROVED. Gap: ## Not claimed - Uniqueness for general (non-log) demand.`.
-- Stage 422. `formal/CycleOwnershipDynamics.lean:33`. Proposed `Status: PROVED. Gap: ## Not claimed - That any real economy follows the turnover rule, or what the profile e is. - A welfare ranking beyond these bounds; convergence with random returns.`.
-- Stage 423. `formal/MultiPeriodTrace.lean:25`. Proposed `Status: PROVED. Gap: ## Not claimed - The numbers are a fixture, not data about any real enterprise.`.
-- Stage 424. `formal/AssetPriceDemand.lean:30`. Proposed `Status: PROVED. Gap: ## Not claimed - The other two stage-414 hypotheses for CRRA households: - the budget bound q_j · D_j ≤ W with nonnegative demand; - excess demand at the lowest price of each issue. - Existence of a CRRA multi-issue equilibrium with production. - The fixed point over prices that stage 382 leaves open.`.
-- Stage 425. `formal/BeyondLogUniqueness.lean:30`. Proposed `Status: PROVED. Gap: ## Not claimed - Uniqueness when demand for one issue responds to the prices of other issues (cross-price substitution).`.
-- Stage 426. `formal/CRRAMultiIssue.lean:27`. Proposed `Status: PROVED. Gap: ## Not claimed - Cross-price substitution between issues: budgets are segmented per issue, as in 425. - Corner plans (zero consumption or zero holding). - Multi-state payoffs inside 414.`.
-- Stage 427. `formal/UncertainRun.lean:27`. Proposed `Status: PROVED. Gap: ## Not claimed - Which governance rule is best (welfare). - The shock distribution. - That reported inputs are true.`.
+- Stage 415. `formal/SecondaryJoint.lean:32`. Proposed `Status: PARTIAL. Gap: That fixed spending shares are each household's optimum. That is log/Cobb-Douglas demand, which this stage assumes rather than re-derives.`.
+- Stage 416. `formal/CreditorPriority.lean:30`. Proposed `Status: PROVED. Gap: Legal enforceability of priority.`.
+- Stage 417. `formal/RiskAverseProtection.lean:26`. Proposed `Status: PROVED. Gap: General (non mean-variance) concave utility.`.
+- Stage 418. `formal/ArbiterIncentives.lean:25`. Proposed `Status: PROVED. Gap: That audits detect wrong rulings.`.
+- Stage 419. `formal/PriorityWaterfall.lean:23`. Proposed `Status: PROVED. Gap: Which rule is fair or lawful.`.
+- Stage 420. `formal/CorrelatedPool.lean:23`. Proposed `Status: PROVED. Gap: This is variance only, not ruin probabilities.`.
+- Stage 421. `formal/LogUniqueness.lean:17`. Proposed `Status: PROVED. Gap: Uniqueness for general (non-log) demand.`.
+- Stage 422. `formal/CycleOwnershipDynamics.lean:33`. Proposed `Status: PROVED. Gap: That any real economy follows the turnover rule, or what the profile e is.`.
+- Stage 423. `formal/MultiPeriodTrace.lean:25`. Proposed `Status: PROVED. Gap: The numbers are a fixture, not data about any real enterprise.`.
+- Stage 424. `formal/AssetPriceDemand.lean:30`. Proposed `Status: PROVED. Gap: The other two stage-414 hypotheses for CRRA households:.`.
+- Stage 425. `formal/BeyondLogUniqueness.lean:30`. Proposed `Status: PROVED. Gap: Uniqueness when demand for one issue responds to the prices of other issues (cross-price substitution). Separability means segmented, per-issue budgets.`.
+- Stage 426. `formal/CRRAMultiIssue.lean:27`. Proposed `Status: PROVED. Gap: Cross-price substitution between issues: budgets are segmented per issue, as in 425.`.
+- Stage 427. `formal/UncertainRun.lean:27`. Proposed `Status: PROVED. Gap: Which governance rule is best (welfare).`.
 - Stage 428. `formal/EvidenceGate.lean:32`. Proposed `Status: PROVED. Gap: Truth of certified figures is not proved here.`.
-- Stage 429. `formal/CrossPriceUniqueness.lean:29`. Proposed `Status: PROVED. Gap: ## Limits - Existence for CES is not proved here. - Gross complements (`σ < 1`) are not covered. - Without the scale condition uniqueness fails (425 `flat_demand_two_equilibria`).`.
-- Stage 430. `formal/EndToEndRun.lean:32`. Proposed `Status: PROVED. Gap: ## Not proved - Which governance rule is better for welfare. - The probability law of the shocks. - That the evidence reflects the world, beyond the 428 honest-quorum condition.`.
-- Stage 431. `formal/CESExistence.lean:22`. Proposed `Status: PARTIAL. Gap: Status: PARTIAL (relabelled from PROVED: the CES demand rule is supplied, not derived from household choice)`.
-- Stage 432. `formal/GovernanceWelfare.lean:26`. Proposed `Status: PROVED. Gap: ## Not proved - Which social welfare function to use.`.
-- Stage 433. `formal/IntegratedEconomy.lean:59`. Proposed `Status: PARTIAL. Gap: ## Supplied, not proved - The governance rule, the shock path and the evidence. - That certified figures are true.`.
+- Stage 429. `formal/CrossPriceUniqueness.lean:29`. Proposed `Status: PROVED. Gap: Existence for CES is not proved here.`.
+- Stage 430. `formal/EndToEndRun.lean:32`. Proposed `Status: PROVED. Gap: Which governance rule is better for welfare.`.
+- Stage 431. `formal/CESExistence.lean:22`. Proposed `Status: PARTIAL. Gap: One CES wealth `W` across issues.`.
+- Stage 432. `formal/GovernanceWelfare.lean:26`. Proposed `Status: PROVED. Gap: Which social welfare function to use. That is a normative choice.`.
+- Stage 433. `formal/IntegratedEconomy.lean:59`. Proposed `Status: PARTIAL. Gap: The governance rule, the shock path and the evidence.`.
 - Stage 434. `formal/UncertainExample.lean:27`. Proposed `Status: PROVED. Gap: no named gap stated on the docs page`.
-- Stage 435. `formal/ShareConvergence.lean:25`. Proposed `Status: PROVED. Gap: ## Not proved - How households change their contributions in response to `lam`. - That this reduced-form share law is composed formally with the `State` of stage 409.`.
+- Stage 435. `formal/ShareConvergence.lean:25`. Proposed `Status: PROVED. Gap: How households change their contributions in response to `lam`.`.
 - Stage 436. `formal/StochasticOwnership.lean:21`. Proposed `Status: PROVED. Gap: no named gap stated on the docs page`.
 - Stage 437. `formal/OwnershipComposition.lean:19`. Proposed `Status: PARTIAL. Gap: It is not proved to be generated by the stage-409 `step` itself.`.
 - Stage 438. `formal/ConcreteIntegrated.lean:24`. Proposed `Status: PROVED. Gap: no named gap stated on the docs page`.
-- Stage 439. `formal/GrowingState.lean:28`. Proposed `Status: PROVED. Gap: ## Not proved - Convergence when secondary trade changes holdings each date. - The cash cost of reinvestment inside the issuance transition.`.
+- Stage 439. `formal/GrowingState.lean:28`. Proposed `Status: PROVED. Gap: Convergence when secondary trade changes holdings each date.`.
 - Stage 440. `formal/FundedIssuance.lean:22`. Proposed `Status: PROVED. Gap: no named gap stated on the docs page`.
-- Stage 441. `formal/TradeConvergence.lean:17`. Proposed `Status: PROVED. Gap: ## Not proved - That trade in any real market is bounded by a given `E`. - Exact convergence to `1/n` when trade does not die out.`.
-- Stage 442. `formal/EndogenousContribution.lean:26`. Proposed `Status: PROVED. Gap: ## Not proved - Nonlinear costs or risk aversion. - Contributions that feed into later-period ownership.`.
-- Stage 443. `formal/StochasticGrowth.lean:35`. Proposed `Status: PROVED. Gap: ## Not proved - A probability law over paths.`.
-- Stage 444. `formal/GatedGrowth.lean:25`. Proposed `Status: PROVED. Gap: The witness does not compose invariants/replay with `g_truth`, so truth of the loss figures used at a certified date is not proved in the same statement.`. FLAG: Lean header names supplied or underived input.
-- Stage 445. `formal/ExpectedGrowth.lean:22`. Proposed `Status: PROVED. Gap: ## Not proved - Shocks correlated over time. - Expected household welfare.`.
+- Stage 441. `formal/TradeConvergence.lean:17`. Proposed `Status: PROVED. Gap: That trade in any real market is bounded by a given `E`.`.
+- Stage 442. `formal/EndogenousContribution.lean:26`. Proposed `Status: PROVED. Gap: Nonlinear costs or risk aversion.`.
+- Stage 443. `formal/StochasticGrowth.lean:35`. Proposed `Status: PROVED. Gap: A probability law over paths. Results hold path by path, which says nothing about expected values.`.
+- Stage 444. `formal/GatedGrowth.lean:25`. Proposed `Status: PROVED. Gap: The witness does not compose invariants/replay with `g_truth`, so truth of the loss figures used at a certified date is not proved in the same statement.`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/GatedGrowth.lean:11`: "Authorization, signatures and settlement are external facts supplied by an adapter." Proposal: label should drop to PARTIAL.
+- Stage 445. `formal/ExpectedGrowth.lean:22`. Proposed `Status: PROVED. Gap: Shocks correlated over time.`.
 - Stage 446. `formal/CESComplements.lean:17`. Proposed `Status: PROVED. Gap: Uniqueness for `σ < 1` remains open, and the witness does not compose existence with any uniqueness or household-optimality statement.`.
 - Stage 447. `formal/DisputedGrowth.lean:27`. Proposed `Status: PARTIAL. Gap: The model requires them; it does not make them true. - The claims record must be supplied for each date.`.
 - Stage 449. `formal/MarkovGrowth.lean:24`. Proposed `Status: PROVED. Gap: no named gap stated on the docs page`.
@@ -219,7 +219,7 @@ Rows: 559. Flags: 88. No linked Lean file: 7. Gap not stated: 86.
 - Stage 468. `formal/PowerCostFeedback.lean:18`. Proposed `Status: PROVED. Gap: no named gap stated on the docs page`.
 - Stage 469. `formal/DiscountedMixedWelfare.lean:23`. Proposed `Status: PROVED. Gap: no named gap stated on the docs page`.
 - Stage 470. `formal/NavPricedIssuance.lean:26`. Proposed `Status: PROVED. Gap: no named gap stated on the docs page`.
-- Stage 471. `formal/CESComplementsUnique.lean:23`. Proposed `Status: PROVED. Gap: ## Open - Nothing remains open for this CES model. - Other non-CES demand systems with complements are not covered.`.
+- Stage 471. `formal/CESComplementsUnique.lean:23`. Proposed `Status: PROVED. Gap: Nothing remains open for this CES model.`.
 - Stage 472. `formal/TradeLimit.lean:22`. Proposed `Status: PROVED. Gap: no named gap stated on the docs page`.
 - Stage 473. `formal/RiskAverseLimit.lean:25`. Proposed `Status: PROVED. Gap: no named gap stated on the docs page`.
 - Stage 474. `formal/PowerCostLimit.lean:21`. Proposed `Status: PROVED. Gap: no named gap stated on the docs page`.
@@ -228,13 +228,13 @@ Rows: 559. Flags: 88. No linked Lean file: 7. Gap not stated: 86.
 - Stage 477. `formal/StateContingentCRRA.lean:26`. Proposed `Status: PROVED. Gap: no named gap stated on the docs page`.
 - Stage 478. `formal/HeterogeneousCRRA.lean:19`. Proposed `Status: PARTIAL. Gap: Label remains PARTIAL: uniqueness for differing `γ_h > 1` is not proved in this stage (closed later in stage 482, not relabelled here).`.
 - Stage 479. `formal/BoundedMixedLimit.lean:27`. Proposed `Status: PROVED. Gap: The `lam (lam^(−r) − 1) ≥ 1` power region remains OPEN in this stage (stage 485 gives a trap example).`.
-- Stage 480. `formal/OverlappingPayoffs.lean:25`. Proposed `Status: PROVED. Gap: ## Setup Stage 453 assumed each issue pays only in its own outcome state.`.
+- Stage 480. `formal/OverlappingPayoffs.lean:25`. Proposed `Status: PROVED. Gap: Existence of a Kelly portfolio in general (interior solution).`.
 - Stage 481. `formal/PowerConcentration.lean:26`. Proposed `Status: PROVED. Gap: Stage 474 proved equalisation for `r < 1`; the limit for `r > 1` was open.`.
 - Stage 482. `formal/ComplementUniqueness.lean:25`. Proposed `Status: PROVED. Gap: no named gap stated on the docs page`.
 - Stage 483. `formal/OverlapUniqueness.lean:23`. Proposed `Status: PROVED. Gap: Existence with overlapping payoffs remains OPEN as above.`.
 - Stage 484. `formal/HighRiskLimit.lean:26`. Proposed `Status: PROVED. Gap: no named gap stated on the docs page`.
 - Stage 485. `formal/PowerTrap.lean:22`. Proposed `Status: NEGATIVE. Gap: Exact equalisation boundary remains OPEN as above.`.
-- Stage 486. `formal/TradeFeedback.lean:24`. Proposed `Status: PROVED. Gap: ## Open - The trade rule is assumed, not derived from household optimisation. - Feasibility of the trades (shares staying in `[0, 1]`) is not checked. - Nonlinear and market-wide trade rules (trade that depends on other households' holdings).`. FLAG: Lean header names supplied or underived input.
+- Stage 486. `formal/TradeFeedback.lean:24`. Proposed `Status: PROVED. Gap: The trade rule is assumed, not derived from household optimisation.`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/TradeFeedback.lean:22`: "above the threshold `γ(1 − lam)/(1 + γ lam)`. The trade rule here is assumed, not derived" Proposal: label should drop to PARTIAL.
 - Stage 487. `formal/GammaRate.lean:19`. Proposed `Status: PROVED. Gap: no named gap stated on the docs page`.
 - Stage 488. `formal/KellyExistence.lean:25`. Proposed `Status: PROVED. Gap: Joint equilibrium existence is stage 489/490; non-log utility remains OPEN.`.
 - Stage 489. `formal/OverlapExistence.lean:26`. Proposed `Status: PROVED. Gap: Heterogeneous beliefs are stage 490; non-log utility remains OPEN.`.
@@ -246,21 +246,21 @@ Rows: 559. Flags: 88. No linked Lean file: 7. Gap not stated: 86.
 - Stage 495. `formal/EffortContract.lean:22`. Proposed `Status: PROVED. Gap: Limits: effort multiplies every state's payoff, so it does not change risk; the manager is risk neutral and outside the household sector, and its pay is outside the household accounts; one manager per unit, no team production or monitoring.`.
 - Stage 496. `formal/OwnerControl.lean:18`. Proposed `Status: PROVED. Gap: Limits: the decision is taken after issue, and issue prices here do not anticipate it; payoffs are affine in the decision; no managers, side payments or vote trading.`.
 - Stage 497. `formal/VotedCycle.lean:25`. Proposed `Status: PROVED. Gap: Limits: households do not foresee the pool or the surplus when choosing portfolios and saving, and do not foresee future votes.`.
-- Stage 498. `formal/InvestmentGrowth.lean:20`. Proposed `Status: PROVED. Gap: Here productive scale follows investment: in a period with total savings `A = Σ S`, project `j` has `θ_j = A θ⁰_j` and capacity `A K⁰_j` (learning or crowding-in from aggregate investment, assumed, not derived).`. FLAG: Lean header names supplied or underived input.
-- Stage 499. `formal/EffortCycle.lean:17`. Proposed `Status: PROVED. Gap: Limits: managers consume their pay outside the household sector; otherwise as in stages 495 and 497. ## Witness/NEGATIVE backfill - `effort_cycle_witness`: stage-491 `EndogenousCycle.witnessEconomy` (two states/issues, one household), `κ = m = 1`, `z = 1/2`, `γ = 1`, initial savings `4`, constant realised state `0`; all hypotheses checked and `effort_cycle` applied. - `effort_cycle_NEGATIVE`: same model with named hypothesis `hS0` dropped at initial savings `-4`; the conclusion's positivity clause already fails at `t = 0`. - Composition: `effort_cycle` composes stage-497 `vpath_exists_unique` on the `withEffort` owners' payoffs from stage 495.`.
+- Stage 498. `formal/InvestmentGrowth.lean:20`. Proposed `Status: PROVED. Gap: Here productive scale follows investment: in a period with total savings `A = Σ S`, project `j` has `θ_j = A θ⁰_j` and capacity `A K⁰_j` (learning or crowding-in from aggregate investment, assumed, not derived).`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/InvestmentGrowth.lean:7`: "capacity `A K⁰_j` (learning or crowding-in from aggregate investment, assumed, not derived)." Proposal: label should drop to PARTIAL.
+- Stage 499. `formal/EffortCycle.lean:17`. Proposed `Status: PROVED. Gap: Limits: managers consume their pay outside the household sector; otherwise as in stages 495 and 497.`.
 - Stage 500. `formal/HonestPool.lean:18`. Proposed `Status: PROVED. Gap: Stage 494 assumed incomes are observed.`.
 - Stage 501. `formal/ControlCycle.lean:21`. Proposed `Status: PROVED. Gap: no named gap stated on the docs page`.
 - Stage 502. `formal/ClaimsCycle.lean:29`. Proposed `Status: PROVED. Gap: Limits: `D`, the adjudication outcomes `φ` and `d`, the shares `ρ` and the rate `τ < 1` are given functions of the state; filing, evidence, delay and cost of disputes are not modelled.`.
-- Stage 503. `formal/ForeseenPool.lean:28`. Proposed `Status: PARTIAL. Gap: named gap not stated on the docs page`. FLAG: docs page names no gap.
+- Stage 503. `formal/ForeseenPool.lean:28`. Proposed `Status: PARTIAL. Gap: Common beliefs, and with unequal incomes an interior saving profile and existence are not shown.`. Proposed, needs review. Lean source `formal/ForeseenPool.lean:24`.
 - Stage 504. `formal/CrraOverlap.lean:22`. Proposed `Status: PROVED. Gap: Relative risk aversion below one and cycle use remain not proved as above.`.
 - Stage 505. `formal/MultiGrowth.lean:18`. Proposed `Status: PROVED. Gap: Setting of stage 498 (scale follows total savings, assumed) with any number of projects, no start-up cost and `√θ_j ≤ K_j`.`.
 - Stage 507. `formal/FullCycle.lean:32`. Proposed `Status: PROVED. Gap: Limits: a project under a partial tilt is treated as two divisions with separate liability, each owing the claims of its own design up to its own payoff; effort does not change with the design; each control vote takes the other projects at their issued designs.`.
 - Stage 508. `formal/CrraCycle.lean:20`. Proposed `Status: PROVED. Gap: Limits: the elasticity of substitution between consumption and wealth is one, which is what makes the saving rate constant; with a different elasticity it would depend on prices and is not treated.`.
 - Stage 509. `formal/UnequalSaving.lean:17`. Proposed `Status: PROVED. Gap: Limits: those of stage 503 except equal incomes: common beliefs, only portfolio payoffs pooled, and the rate taken as independent of the household's plan.`.
 - Stage 510. `formal/ForeseenCycle.lean:21`. Proposed `Status: PROVED. Gap: Limits: common beliefs; next period's surplus share is not foreseen; utility looks one period ahead; the rate is given, not voted, and taken as independent of own plans.`.
-- Stage 511. `formal/ExactGrowth.lean:18`. Proposed `Status: PROVED. Gap: Limits: with different beliefs or saving rates the factor depends on the distribution and no exact rate is claimed.`. FLAG: Lean header names supplied or underived input.
+- Stage 511. `formal/ExactGrowth.lean:18`. Proposed `Status: PROVED. Gap: Limits: with different beliefs or saving rates the factor depends on the distribution and no exact rate is claimed.`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/ExactGrowth.lean:18`: "claimed. Scale following savings is an assumption. State frequencies are given, not derived. -/" Proposal: label should drop to PARTIAL.
 - Stage 512. `formal/CrraLow.lean:17`. Proposed `Status: PROVED. Gap: Limits: one period.`.
-- Stage 513. `formal/HonestClaims.lean:17`. Proposed `Status: PROVED. Gap: Limits: the fund is taken as given; income reports are stage 500.`. FLAG: Lean header names supplied or underived input.
+- Stage 513. `formal/HonestClaims.lean:17`. Proposed `Status: PROVED. Gap: Limits: the fund is taken as given; income reports are stage 500.`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/HonestClaims.lean:16`: "Limits: the fund is taken as given; income reports are stage 500. `1 ≤ a F` is sufficient, not necessary. Fines" Proposal: label should drop to PARTIAL.
 - Stage 514. `formal/AnticipatedControl.lean:23`. Proposed `Status: PROVED. Gap: Limits: common beliefs and proportional owners.`.
 - Stage 515. `formal/CostlyGrowth.lean:18`. Proposed `Status: PROVED. Gap: Limits: bounds only, and wide ones; the lower factor ignores the surplus.`.
 - Stage 516. `formal/MixedCrra.lean:19`. Proposed `Status: PROVED. Gap: Limits: one period.`.
@@ -278,7 +278,7 @@ Rows: 559. Flags: 88. No linked Lean file: 7. Gap not stated: 86.
 - Stage 528. `formal/BeliefGrowth.lean:18`. Proposed `Status: PARTIAL. Gap: Limits: the log-utility portfolio rule is taken as the model here, not derived from stage 522's economy, and linking the two is open.`.
 - Stage 529. `formal/Restructuring.lean:16`. Proposed `Status: PROVED. Gap: Limits: priority among claims, renegotiation and the timing of recovery are not modelled.`.
 - Stage 530. `formal/Lifecycle.lean:19`. Proposed `Status: PROVED. Gap: Limits: one project, one escrow, a yes/no condition; the condition's truth comes from outside (see stage 532).`.
-- Stage 531. `formal/ShareDynamics.lean:15`. Proposed `Status: PROVED. Gap: Limits: returns are given, not derived from an equilibrium; convergence of shares under random returns is open.`. FLAG: Lean header names supplied or underived input.
+- Stage 531. `formal/ShareDynamics.lean:15`. Proposed `Status: PROVED. Gap: Limits: returns are given, not derived from an equilibrium; convergence of shares under random returns is open.`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/ShareDynamics.lean:15`: "Limits: returns are given, not derived from an equilibrium; convergence of shares under random returns is open. -/" Proposal: label should drop to PARTIAL.
 - Stage 532. `formal/EvidenceInterface.lean:17`. Proposed `Status: PARTIAL. Gap: Limits: honesty of attesters is an assumption about people and institutions, not something proved.`.
 - Stage 533. `formal/ConcavePeak.lean:20`. Proposed `Status: PROVED. Gap: Limits: this stage compares grid rates only.`.
 - Stage 533b. `formal/CombinedGrid.lean:9`. Proposed `Status: PROVED. Gap: Limits: as in 533, only grid rates are compared here; the continuum version is `CombinedCycle.cundef_exists`.`.
@@ -290,263 +290,263 @@ Rows: 559. Flags: 88. No linked Lean file: 7. Gap not stated: 86.
 - Stage 574. `formal/UtilFloor.lean:27`. Proposed `Status: PROVED. Gap: Limits: the witness uses only `logCap 2` with consumption equal to endowment at node `0`; the `crra` instance and the tangent/combination/`uh`/`exists_eps` block are not witnessed here.`. FLAG: Lean header names an OPEN item.
 - Stage 587. `formal/PairEqualisation.lean:32`. Proposed `Status: PROVED. Gap: Limits: the knife-edge `r (1 - lam) = 1 + lam` is not covered here (stage 588), and the `n ≥ 3` boundary above stays OPEN in closed form.`.
 - Stage 588. `formal/KnifeEdgeEqualisation.lean:26`. Proposed `Status: PROVED. Gap: Limits: the witness is exactly on the knife-edge at one parameter point and gives no convergence rate; the NEGATIVE jumps to `r = 4`, well above the edge, and its failing start is the one supplied by stage 587 rather than a closed-form start.`.
-- Stage 589. `formal/ManyEqualisation.lean:26`. Proposed `Status: PROVED. Gap: Limits: the witness checks one household at one parameter point on the line, not the strict interior or other household counts; the NEGATIVE is the degenerate `b = 0` boundary and does not show that `hcond` is sharp for three households (that is stages 590-593).`. FLAG: Lean header names supplied or underived input.
+- Stage 589. `formal/ManyEqualisation.lean:26`. Proposed `Status: PROVED. Gap: Limits: the witness checks one household at one parameter point on the line, not the strict interior or other household counts; the NEGATIVE is the degenerate `b = 0` boundary and does not show that `hcond` is sharp for three households (that is stages 590-593).`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/ManyEqualisation.lean:25`: "Not claimed: the exact boundary for `n ≥ 3`. Equalisation from every start fails above the" Proposal: label should stay.
 - Stage 590. `formal/ManyTrap.lean:26`. Proposed `Status: NEGATIVE. Gap: Limits: the witness is well above the local value and its failing start is supplied by the headline, not written in closed form; the NEGATIVE sits on the two-household line, far below the local value, so neither declaration locates the exact boundary inside the bracket.`.
 - Stage 591. `formal/ManyThreshold.lean:23`. Proposed `Status: NEGATIVE. Gap: Limits: the witness exercises the below-local-value region at one parameter point, with the failing start supplied by the headline; the NEGATIVE is at `r = 0`, far below `rstar`, so it does not show sharpness of the threshold or locate the exact boundary.`.
-- Stage 592. `formal/KnifeWander.lean:23`. Proposed `Status: PROVED. Gap: Limits: `f = ![0, 1]` is one-sided, so the witness says nothing about which side is visited or about recurrence; the NEGATIVE is the extreme of perfect correlation, not a weakly dependent case.`. FLAG: Lean header names supplied or underived input.
+- Stage 592. `formal/KnifeWander.lean:23`. Proposed `Status: PROVED. Gap: Limits: `f = ![0, 1]` is one-sided, so the witness says nothing about which side is visited or about recurrence; the NEGATIVE is the extreme of perfect correlation, not a weakly dependent case.`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/KnifeWander.lean:20`: "almost surely it is not confined to any bounded range of log ratios. Not claimed: recurrence (that the" Proposal: label should stay.
 - Stage 593. `formal/ManyExact.lean:30`. Proposed `Status: PROVED. Gap: Limits: the witness sits at `r = 1`, well below the `n = 3`, `lam = 1 / 2` boundary, so it does not probe the boundary itself; the NEGATIVE is the degenerate zero-payout case, not a small positive `b`.`.
-- Stage 594. `formal/KnifeReturn.lean:24`. Proposed `Status: PROVED. Gap: Limits: `f = ![-1, 1]` is the symmetric two-point case and the return window is the full step bound `c = 1`, not a small window; the NEGATIVE is the extreme of perfect correlation, not a weakly dependent case.`. FLAG: Lean header names supplied or underived input.
+- Stage 594. `formal/KnifeReturn.lean:24`. Proposed `Status: PROVED. Gap: Limits: `f = ![-1, 1]` is the symmetric two-point case and the return window is the full step bound `c = 1`, not a small window; the NEGATIVE is the extreme of perfect correlation, not a weakly dependent case.`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/KnifeReturn.lean:23`: "Not claimed: return to the exact starting ratio (point recurrence) or to an arbitrarily small window;" Proposal: label should stay.
 - Stage 608. `formal/ContribContraction.lean:27`. Proposed `Status: PARTIAL. Gap: Limits: the witness is one step of `contract` only.`.
-- Stage 634. `formal/KnifeBirkhoff.lean:16`. Proposed `Status: PARTIAL. Gap: named gap not stated on the docs page`. FLAG: docs page names no gap.
+- Stage 634. `formal/KnifeBirkhoff.lean:16`. Proposed `Status: PARTIAL. Gap: Upstream port of Birkhoff theorem for measure preserving maps and integrable functions, with no economic application proved here.`. Proposed, needs review. Lean source `formal/KnifeBirkhoff.lean:6`.
 - Stage 651. `formal/EquilibriumContinuity.lean:22`. Proposed `Status: PARTIAL. Gap: Not claimed:** a Lean proof of the 516 closed-graph and compact-range conditions.`.
 - Stage 737. `formal/NegishiIncome.lean:27`. Proposed `Status: PARTIAL. Gap: Hypothesis still taken as given (PROVED ON PAPER, not in Lean): each spending share `Φ_h` is continuous in the weight profile (maximum theorem plus uniqueness of the planner's wealth profile; 729's `cont_of_unique` route) and lies in `[phimin, 1]` with `phimin > 0`.`.
-- Stage 738. `formal/NegishiContinuity.lean:26`. Proposed `Status: PROVED. Gap: 737 proved Negishi weights exist (Brouwer, harfe/fixed-point-theorems-lean4) given that each spending share Φ_h(w) at the weighted planner optimum is continuous in the weights. 738 derives that continuity from theorems already in the program; nothing new is assumed:`. FLAG: Lean header names supplied or underived input.
+- Stage 738. `formal/NegishiContinuity.lean:26`. Proposed `Status: PROVED. Gap: 737 proved Negishi weights exist (Brouwer, harfe/fixed-point-theorems-lean4) given that each spending share Φ_h(w) at the weighted planner optimum is continuous in the weights.`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/NegishiContinuity.lean:9`: "optimum is continuous in the weight profile. Here that hypothesis is derived, from theorems already in the program:" Proposal: label should stay.
 - Stage 739. `formal/StochasticInfinite.lean:19`. Proposed `Status: PARTIAL. Gap: Not claimed: history-dependent policies, infinitely many shocks, unbounded rewards (for 708's log rewards see 740).`.
 - Stage 740. `formal/LogInfinite.lean:24`. Proposed `Status: PROVED. Gap: Not claimed: general unbounded rewards; β = 0 (optimum κ = 1 not attained in (0,1)); random shocks with log (739 + 740 combined is OPEN).`.
 - Stage 741. `formal/MarkovLimit.lean:21`. Proposed `Status: PARTIAL. Gap: Closed by 743: Blackwell-failure case. - Nothing in this note stays OPEN.`.
-- Stage 787. `formal/FundedCycle.lean:42`. Proposed `Status: PROVED. Gap: ## Not claimed`. FLAG: Lean header names supplied or underived input.
-- Stage 790. `formal/DisputedFund.lean:27`. Proposed `Status: PROVED. Gap: Proved.** - `cstep_exists`, `cstep_pos`, `cstep_unique`: one date of the whole system is well defined, keeps every invariant (788's, plus amounts ≥ 0, plus every claim past `filed` was attested) and is unique. - `paid_due_process`: a paid claim was attested and, at that date, undisputed or upheld. - `disputed_unpaid`: a claim under open dispute is not paid. - `no_overpay`: payment at the date plus the remaining amount is at most the previous outstanding amount, so a claim is never paid more than its filed amount. - `cpath_exists_unique`: exactly one gated path of the whole system. - `rejected_stays`, `rejected_never_paid`: once rejected, a claim stays rejected and is never paid.`. FLAG: Lean header names supplied or underived input.
-- Stage 791. `formal/FormedCycle.lean:25`. Proposed `Status: PROVED. Gap: Not claimed.** - That formation preferences are the cycle's preferences; the setup family is supplied. - Joint simultaneous equilibrium of formation and the cycle. - Optimal `τ₀`.`. FLAG: Lean header names supplied or underived input.
+- Stage 787. `formal/FundedCycle.lean:42`. Proposed `Status: PROVED. Gap: The fund holds interest-free cash and does not invest in the projects. Reserve income is a drawdown of real capital that contributions replenish, not a return on that capital.`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/FundedCycle.lean:24`: "is assumed about payoffs: every project may pay zero (joint failure)." Proposal: label should stay.
+- Stage 790. `formal/DisputedFund.lean:27`. Proposed `Status: PROVED. Gap: Proved.** - `cstep_exists`, `cstep_pos`, `cstep_unique`: one date of the whole system is well defined, keeps every invariant (788's, plus amounts ≥ 0, plus every claim past `filed` was attested) and is unique.`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/DisputedFund.lean:5`: "In 787/788 the admitted claims were a rule `adm` given from outside. Here they are produced by a claims register" Proposal: label should stay.
+- Stage 791. `formal/FormedCycle.lean:25`. Proposed `Status: PROVED. Gap: Not claimed.** - That formation preferences are the cycle's preferences; the setup family is supplied. - Joint simultaneous equilibrium of formation and the cycle. - Optimal `τ₀`.`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/FormedCycle.lean:24`: "Not claimed: that the buyers' period-1 preferences are the cycle's preferences (the setup family is supplied);" Proposal: label should drop to PARTIAL.
 - Stage 792. `formal/DividendFloor.lean:23`. Proposed `Status: PROVED. Gap: Not claimed.** A matching reserve-income floor is not stated as a separate theorem.`.
-- Stage 793. `formal/FormedDispute.lean:20`. Proposed `Status: PROVED. Gap: Not claimed.** - That the evidence is true in the world (532). - Joint simultaneous equilibrium of formation and the cycle (see 794).`. FLAG: Lean header names supplied or underived input.
-- Stage 794. `formal/AnticipatedCycle.lean:31`. Proposed `Status: PROVED. Gap: The formation objective is 399's two-period CRRA, so the contribution to the fund, and later reserve income and dividends, are not priced at formation. - A fully forward-looking formation valuation of the whole cycle (an infinite-horizon fixed point) remains OPEN. - `L(s)` and `τ₀` are given, not chosen.`. FLAG: Lean header names an OPEN item; Lean header names supplied or underived input.
-- Stage 795. `formal/ForwardFormation.lean:34`. Proposed `Status: PARTIAL. Gap: ## Not claimed here`.
-- Stage 796. `formal/RecurrentFloor.lean:31`. Proposed `Status: PROVED. Gap: ## Not claimed / open`. FLAG: Lean header names supplied or underived input.
-- Stage 797. `formal/SeededClaim.lean:30`. Proposed `Status: PROVED. Gap: ## Not claimed here`. FLAG: Lean header names an OPEN item; Lean header names supplied or underived input.
-- Stage 798. `formal/ExpectedFloor.lean:21`. Proposed `Status: PROVED. Gap: ## Not claimed / open`. FLAG: Lean header names supplied or underived input.
-- Stage 799. `formal/LaterClaims.lean:32`. Proposed `Status: PARTIAL. Gap: named gap not stated on the docs page`. FLAG: docs page names no gap.
+- Stage 793. `formal/FormedDispute.lean:20`. Proposed `Status: PROVED. Gap: Not claimed.** - That the evidence is true in the world (532). - Joint simultaneous equilibrium of formation and the cycle (see 794).`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/FormedDispute.lean:9`: "productive date of 788, with admitted claims supplied by the register, and every claim updated through filing," Proposal: label should drop to PARTIAL.
+- Stage 794. `formal/AnticipatedCycle.lean:31`. Proposed `Status: PROVED. Gap: The formation objective is 399's two-period CRRA, so the contribution to the fund, and later reserve income and dividends, are not priced at formation.`. FLAG: Lean header names an OPEN item; Lean header names supplied or underived input. Review: Lean `formal/AnticipatedCycle.lean:30`: "looking formation valuation of the whole cycle (an infinite-horizon fixed point) remains OPEN. The loss rule `L(s)`" Proposal: label should drop to PARTIAL.
+- Stage 795. `formal/ForwardFormation.lean:34`. Proposed `Status: PARTIAL. Gap: Here the map `C`, or the stream `d`, is a supplied primitive with stated properties.`.
+- Stage 796. `formal/RecurrentFloor.lean:31`. Proposed `Status: PROVED. Gap: Recurrence of executed productive dates is assumed, as a property of the realised path or of the shock law. It is not derived. With no executed productive date after some point, only 787's geometric floor remains.`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/RecurrentFloor.lean:29`: "not derived. Held (uncertified) dates earn nothing, so the recurrence counts executed productive dates. Not claimed:" Proposal: label should drop to PARTIAL.
+- Stage 797. `formal/SeededClaim.lean:30`. Proposed `Status: PROVED. Gap: Claims from date 2 on are not covered here. They are priced in 799-800: the multi-issue date equilibrium is continuous in incomes and primitives (800), and with a state-independent certificate the whole stream is priced by 795 (iii).`. FLAG: Lean header names an OPEN item; Lean header names supplied or underived input. Review: Lean `formal/SeededClaim.lean:6`: "795 takes the continuation map `C : holdings → value` as a supplied primitive. Here its first-date part is derived" Proposal: label should drop to PARTIAL.
+- Stage 798. `formal/ExpectedFloor.lean:21`. Proposed `Status: PROVED. Gap: A path-by-path or almost-sure floor. That is false under i.i.d. joint failure (see 796).`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/ExpectedFloor.lean:21`: "measurability and integrability of the fund along random paths are assumed, not derived from the gating rule. -/" Proposal: label should drop to PARTIAL.
+- Stage 799. `formal/LaterClaims.lean:32`. Proposed `Status: PARTIAL. Gap: Continuity of the stage 788 date map on admissible states remains open.`. Proposed, needs review. Lean source `formal/LaterClaims.lean:26`.
 - Stage 800. `formal/ReducedContinuity.lean:19`. Proposed `Status: PROVED. Gap: no named gap stated on the docs page`.
-- Stage 801. `formal/SustainablePayout.lean:26`. Proposed `Status: PARTIAL. Gap: Status: PARTIAL as a fund result (the payout-share mathematics below is PROVED for supplied κ, I, T)`.
-- Stage 802. `formal/FairShares.lean:20`. Proposed `Status: PROVED. Gap: ## Not claimed / still OPEN`. FLAG: Lean header names supplied or underived input.
-- Stage 803. `formal/TrancheContract.lean:23`. Proposed `Status: PROVED. Gap: ## Not claimed / still OPEN`. FLAG: Lean header names supplied or underived input.
-- Stage 804. `formal/DerivedReliability.lean:23`. Proposed `Status: PROVED. Gap: ## Not claimed / still OPEN`. FLAG: Lean header names supplied or underived input.
-- Stage 805. `formal/ClaimsIncentive.lean:22`. Proposed `Status: PROVED. Gap: ## Not claimed / still OPEN`.
-- Stage 806. `formal/ConstitutionEquilibrium.lean:29`. Proposed `Status: PROVED. Gap: ## Not claimed / still OPEN`. FLAG: Lean header names supplied or underived input.
-- Stage 807. `formal/ShockIncidence.lean:25`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 808. `formal/RiskTransfer.lean:20`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 809. `formal/DebtCascade.lean:22`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 810. `formal/CurrencyMismatch.lean:20`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 811. `formal/ObsolescenceGap.lean:18`. Proposed `Status: PROVED. Gap: (i) `gap_never`.** If repayment keeps pace with obsolescence, `δ ≤ m`, there is never a gap. - **(ii) `gap_opens`.** If obsolescence outpaces repayment, `m < δ`, a gap opens at some date, however small the debt `D0 > 0` is. - **(iii) `gap_persists`.** Once a gap is open, it stays open at every later date. - **(iv) `own_no_gap`.** An ownership claim on a share `β ∈ [0, 1]` of the hardware is worth `β V t ≤ V t`.`.
-- Stage 812. `formal/ObsolescenceReserve.lean:25`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 813. `formal/NetFX.lean:26`. Proposed `Status: PROVED. Gap: ## Not claimed`. FLAG: Lean header names supplied or underived input.
-- Stage 814. `formal/ImportedCapital.lean:22`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 815. `formal/EnergyAllocation.lean:22`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 816. `formal/AllocationVote.lean:17`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 817. `formal/EnergyFundEquilibrium.lean:26`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 818. `formal/LossReserve.lean:23`. Proposed `Status: PROVED. Gap: Status: PROVED (the formal header carries no explicit status label, mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim)`. FLAG: Lean header names supplied or underived input.
-- Stage 819. `formal/ChosenContributions.lean:23`. Proposed `Status: PROVED. Gap: Status: PROVED (the formal header carries no explicit status label, mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim)`. FLAG: Lean header names supplied or underived input.
-- Stage 820. `formal/TrancheFromProduction.lean:23`. Proposed `Status: PROVED. Gap: Status: PROVED (the formal header carries no explicit status label, mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim)`. FLAG: Lean header names supplied or underived input.
-- Stage 821. `formal/EvidenceMechanism.lean:26`. Proposed `Status: PROVED. Gap: Status: PROVED (the formal header carries no explicit status label, mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim)`. FLAG: Lean header names supplied or underived input.
-- Stage 822. `formal/WelfareObjective.lean:21`. Proposed `Status: PROVED. Gap: Status: PROVED (the formal header carries no explicit status label, mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim)`. FLAG: Lean header names supplied or underived input.
-- Stage 823. `formal/ProductiveConstitution.lean:31`. Proposed `Status: PROVED. Gap: Status: PROVED (the formal header carries no explicit status label, mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim)`. FLAG: Lean header names supplied or underived input.
-- Stage 824. `formal/GeneralEvidence.lean:17`. Proposed `Status: PROVED. Gap: Status: PROVED (the formal header carries no explicit status label, mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim)`. FLAG: Lean header names supplied or underived input.
-- Stage 825. `formal/UnanimousTranche.lean:15`. Proposed `Status: PROVED. Gap: Status: PROVED (the formal header carries no explicit status label, mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim)`. FLAG: Lean header names supplied or underived input.
-- Stage 826. `formal/RepeatedShocks.lean:20`. Proposed `Status: PROVED. Gap: Status: PROVED (the formal header carries no explicit status label, mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim)`. FLAG: Lean header names supplied or underived input.
-- Stage 827. `formal/IncomeFixedPoint.lean:17`. Proposed `Status: PROVED. Gap: Status: PROVED (the formal header carries no explicit status label, mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim)`. FLAG: Lean header names supplied or underived input.
-- Stage 828. `formal/EnergyFundFeasible.lean:19`. Proposed `Status: PROVED. Gap: Status: PROVED (the formal header carries no explicit status label, mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded)`. FLAG: Lean header names supplied or underived input.
-- Stage 829. `formal/ReserveChoice.lean:19`. Proposed `Status: PROVED. Gap: Status: PROVED (the formal header carries no explicit status label, mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded)`.
-- Stage 830. `formal/JointConstitution.lean:29`. Proposed `Status: PROVED. Gap: Status: PROVED (the formal header carries no explicit status label, mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded)`. FLAG: Lean header names supplied or underived input.
-- Stage 831. `formal/EnergyConstitution.lean:24`. Proposed `Status: PROVED. Gap: Status: PROVED (the formal header carries no explicit status label, mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded)`. FLAG: Lean header names supplied or underived input.
-- Stage 832. `formal/UnifiedConstitution.lean:27`. Proposed `Status: PROVED. Gap: Status: PROVED (the formal header carries no explicit status label, mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded.`. FLAG: Lean header names supplied or underived input.
-- Stage 833. `formal/ConstitutionUnique.lean:19`. Proposed `Status: PROVED. Gap: Status: PROVED (the formal header carries no explicit status label, mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded)`.
-- Stage 834. `formal/MultiFund.lean:26`. Proposed `Status: PROVED. Gap: Status: PROVED (the formal header carries no explicit status label, mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded)`. FLAG: Lean header names supplied or underived input.
-- Stage 835. `formal/ConstitutionTransition.lean:23`. Proposed `Status: PROVED. Gap: Status: PROVED (the formal header carries no explicit status label, mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded)`. FLAG: Lean header names supplied or underived input.
-- Stage 836. `formal/StepMultiState.lean:20`. Proposed `Status: PROVED. Gap: Status: PROVED (the formal header carries no explicit status label, mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded)`. FLAG: Lean header names supplied or underived input.
-- Stage 837. `formal/ForwardUnique.lean:20`. Proposed `Status: PROVED. Gap: Status: PROVED (the formal header carries no explicit status label, mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded).`. FLAG: Lean header names supplied or underived input.
-- Stage 838. `formal/RegimeChange.lean:25`. Proposed `Status: PROVED. Gap: ## Not claimed`. FLAG: Lean header names supplied or underived input.
-- Stage 839. `formal/DynamicEconomy.lean:39`. Proposed `Status: PROVED. Gap: ## Not claimed`. FLAG: Lean header names supplied or underived input.
-- Stage 840. `formal/SequentialEconomy.lean:38`. Proposed `Status: PROVED. Gap: ## Not claimed`. FLAG: Lean header names supplied or underived input.
-- Stage 841. `formal/ProductiveOwnershipGE.lean:38`. Proposed `Status: PARTIAL. Gap: The 832 guarantee that the investor receives exactly `Q` does not follow: the investor receives `β n_j`, which depends on prices and can be zero. - The evidence inflow and the claims reserve (824/829) are not in the economy. - Efficiency of the sequential equilibrium is not claimed.`.
+- Stage 801. `formal/SustainablePayout.lean:26`. Proposed `Status: PARTIAL. Gap: `T` is supplied. It is the claims coverage the members require, and it is not derived from a loss distribution.`.
+- Stage 802. `formal/FairShares.lean:20`. Proposed `Status: PROVED. Gap: Only the steady state is covered. The transition is 801 (ii).`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/FairShares.lean:19`: "Sharp: steady state only (the transition is 801 (ii)); `θ` is an expected claim share, taken as given here (how" Proposal: label should drop to PARTIAL.
+- Stage 803. `formal/TrancheContract.lean:23`. Proposed `Status: PROVED. Gap: `d` and `v_s` are primitives. 804 relates `d` to production risk.`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/TrancheContract.lean:21`: "Sharp: `d` is the tranche's dividend per date in the steady state, taken as given (its dependence on production" Proposal: label should drop to PARTIAL.
+- Stage 804. `formal/DerivedReliability.lean:23`. Proposed `Status: PROVED. Gap: The bounds hold in expectation only. A path-by-path floor fails under joint failure (796).`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/DerivedReliability.lean:6`: "primitives: the production process (date `t` is productive, event `Prod_t`, with probability at least `π`) and the" Proposal: label should stay.
+- Stage 805. `formal/ClaimsIncentive.lean:22`. Proposed `Status: PROVED. Gap: Verification and the penalty are primitives. There is no model of the court; disputes are 790 and 793.`.
+- Stage 806. `formal/ConstitutionEquilibrium.lean:29`. Proposed `Status: PROVED. Gap: The constitution is NOT unique. Any steady fund `B̂ > I` with `B̂ ≥ T` gives another one with the same payout.`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/ConstitutionEquilibrium.lean:8`: "primitives are the inflow `I = S + D > 0` (contributions plus dividend), the expected honest claims `E ∈ (0, I)`" Proposal: label should drop to PARTIAL.
+- Stage 807. `formal/ShockIncidence.lean:25`. Proposed `Status: PROVED. Gap: Revenue is assumed verifiable. With hidden effort and the monotone likelihood ratio property, debt can be the optimal contract (Stage 327, Innes).`.
+- Stage 808. `formal/RiskTransfer.lean:20`. Proposed `Status: PROVED. Gap: The investor's attitude to risk is not modelled. Investors may require a higher expected share to accept ownership.`.
+- Stage 809. `formal/DebtCascade.lean:22`. Proposed `Status: PROVED. Gap: The model has a single chain with no cycles of claims. Cyclic clearing (Eisenberg-Noe) is not proved here.`.
+- Stage 810. `formal/CurrencyMismatch.lean:20`. Proposed `Status: PROVED. Gap: The exchange rate is exogenous. Its feedback from defaults is not modelled. Net foreign-exchange flows are treated in 813-814.`.
+- Stage 811. `formal/ObsolescenceGap.lean:18`. Proposed `Status: PROVED. Gap: (i) `gap_never`.** If repayment keeps pace with obsolescence, `δ ≤ m`, there is never a gap.`.
+- Stage 812. `formal/ObsolescenceReserve.lean:25`. Proposed `Status: PROVED. Gap: Yield per unit of value is taken as constant. If compute prices fall, `y` falls and `r*` rises with it.`.
+- Stage 813. `formal/NetFX.lean:26`. Proposed `Status: PROVED. Gap: The exchange rate and foreign prices are given. Stage 810 also takes `e` as exogenous.`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/NetFX.lean:25`: "Sharp: the exchange rate and foreign prices are given (810 takes `e` as exogenous too); `FXO` must be measured" Proposal: label should drop to PARTIAL.
+- Stage 814. `formal/ImportedCapital.lean:22`. Proposed `Status: PROVED. Gap: Prices are constant over the cycle.`.
+- Stage 815. `formal/EnergyAllocation.lean:22`. Proposed `Status: PROVED. Gap: Returns are linear in energy within each use.`.
+- Stage 816. `formal/AllocationVote.lean:17`. Proposed `Status: PROVED. Gap: (i)-(ii) treat members as risk-neutral over the fund's value. For members who dislike risk, agreement is proved only when one allocation is better in every state (iii).`.
+- Stage 817. `formal/EnergyFundEquilibrium.lean:26`. Proposed `Status: PROVED. Gap: This theorem puts together results already proved. It adds no market-clearing argument across many funds.`.
+- Stage 818. `formal/LossReserve.lean:23`. Proposed `Status: PROVED. Gap: One date's shock to a steady fund; repeated shocks are Stage 826.`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/LossReserve.lean:5`: "806 takes the expected honest claims `E` and the reserve target `T` as primitives. Here a date's honest claims are a" Proposal: label should stay.
+- Stage 819. `formal/ChosenContributions.lean:23`. Proposed `Status: PROVED. Gap: Log utility and price-taking members.`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/ChosenContributions.lean:5`: "802 takes the contributions `τ_h` as given. Here household `h` has endowment `w_h > 0` and patience `δ_h > 0`, and" Proposal: label should drop to PARTIAL.
+- Stage 820. `formal/TrancheFromProduction.lean:23`. Proposed `Status: PROVED. Gap: Equal bargaining power; a riskless dividend (risk enters through 804 and 821).`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/TrancheFromProduction.lean:5`: "803 takes the tranche dividend `d` and the seller's valuation `v_s` as given, and shows that the acceptable prices" Proposal: label should drop to PARTIAL.
+- Stage 821. `formal/EvidenceMechanism.lean:26`. Proposed `Status: PROVED. Gap: A linear test family; Stage 824 covers any continuous family.`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/EvidenceMechanism.lean:8`: "everything. The evidence technology (a primitive) is the linear family `α(σ) = a (1 − σ)` (false accept) and" Proposal: label should drop to PARTIAL.
+- Stage 822. `formal/WelfareObjective.lean:21`. Proposed `Status: PROVED. Gap: The objective is stated, not derived; one that weighs the seller or outsiders may choose differently.`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/WelfareObjective.lean:19`: "The objective is stated, not derived: a different social objective (for example one that weighs the seller or" Proposal: label should drop to PARTIAL.
+- Stage 823. `formal/ProductiveConstitution.lean:31`. Proposed `Status: PROVED. Gap: `C` and `T` are derived as a set (`T ≥ T*`, `mean' < C < I`), not as one point. Under fair shares they do not change steady receipts, so the choice within the set is about tail risk (818 (iv)).`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/ProductiveConstitution.lean:5`: "/-! Stage 823 : one productive-finance constitution, derived from primitives in one theorem." Proposal: label should stay.
+- Stage 824. `formal/GeneralEvidence.lean:17`. Proposed `Status: PROVED. Gap: Uniqueness of `σ*` or a formula for it (821 gives one for the linear family).`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/GeneralEvidence.lean:17`: "Not claimed: uniqueness of `σ*`; a formula for it (821 gives one for the linear family). -/" Proposal: label should stay.
+- Stage 825. `formal/UnanimousTranche.lean:15`. Proposed `Status: PROVED. Gap: A majority rule (it would value at the median member and leave a minority worse off).`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/UnanimousTranche.lean:11`: "patient member. So the fund's valuation is that of its least patient member: derived, not supplied." Proposal: label should stay.
+- Stage 826. `formal/RepeatedShocks.lean:20`. Proposed `Status: PROVED. Gap: A probability statement over an infinite horizon (for a negative-drift random walk the largest run total is finite almost surely, but that is not proved here).`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/RepeatedShocks.lean:17`: "reserve for a given claims path is `max_{t ≤ N} d t`, the largest run total: derived from the path." Proposal: label should stay.
+- Stage 827. `formal/IncomeFixedPoint.lean:17`. Proposed `Status: PROVED. Gap: Uniqueness of `R*`; how `R` is learned over time.`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/IncomeFixedPoint.lean:14`: "the return members expect, given which they choose `τ_h(R*)`, is the return the fund pays under fair shares" Proposal: label should stay.
+- Stage 828. `formal/EnergyFundFeasible.lean:19`. Proposed `Status: PROVED. Gap: 817 is unchanged; this stage restates it with the feasibility conditions explicit.`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/EnergyFundFeasible.lean:18`: "Not claimed: this does not connect the energy project to the 818–823 fund constitution (contributions, claims," Proposal: label should drop to PARTIAL.
+- Stage 829. `formal/ReserveChoice.lean:19`. Proposed `Status: PROVED. Gap: Under the every-path criterion the capacity is derived and the reserve has no role.`.
+- Stage 830. `formal/JointConstitution.lean:29`. Proposed `Status: PROVED. Gap: `σ*` is shown to maximise the net inflow `n`, not member welfare: with other income `R*` need not be unique, so welfare is not shown to rise with `n` (822's welfare result is for the case without other income).`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/JointConstitution.lean:29`: "fund (807–817) is not part of this theorem. The every-path criterion is stated, not derived (829). -/" Proposal: label should drop to PARTIAL.
+- Stage 831. `formal/EnergyConstitution.lean:24`. Proposed `Status: PROVED. Gap: The cash yield `y` is a primitive here: 815-816 choose how energy is used, but the yield of that use is not derived from it in this theorem.`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/EnergyConstitution.lean:23`: "derived from it in this theorem); the investor share `β` is taken as given in `[0, 1]` (813 derives the least share" Proposal: label should drop to PARTIAL.
+- Stage 832. `formal/UnifiedConstitution.lean:27`. Proposed `Status: PROVED. Gap: Uniqueness of `x`, `σ*` or `R*`; welfare optimality of `σ*` when members have other income (830).`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/UnifiedConstitution.lean:21`: "Primitives (stated, not derived): endowments, patiences and other income of households; production `g, A, c` and the" Proposal: label should drop to PARTIAL.
+- Stage 833. `formal/ConstitutionUnique.lean:19`. Proposed `Status: PROVED. Gap: Uniqueness of `x` or `σ` themselves (shown false in general).`.
+- Stage 834. `formal/MultiFund.lean:26`. Proposed `Status: PROVED. Gap: Uniqueness of `R*` (with one fund it holds, 833; with several the cross effects can go either way).`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/MultiFund.lean:19`: "(iii) `multi_fund`: given each fund's net productive inflow `n_f ≥ 0`, there are returns `R*` with" Proposal: label should drop to PARTIAL.
+- Stage 835. `formal/ConstitutionTransition.lean:23`. Proposed `Status: PROVED. Gap: Which phase-in length is best (it depends on the members' discounting).`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/ConstitutionTransition.lean:22`: "Not claimed: a welfare comparison of phase-in lengths (it depends on the members' discounting, a primitive); paths of" Proposal: label should drop to PARTIAL.
+- Stage 836. `formal/StepMultiState.lean:20`. Proposed `Status: PROVED. Gap: That `Σ_h k_h < 1` is the weakest condition for a given distribution of states. With one state the weaker `Σ_h k_h/(1+γ_h) < 1` suffices (785), and at equality uniqueness fails (785 `continuum`).`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/StepMultiState.lean:19`: "Not claimed: that `Σ_h k_h < 1` is the weakest condition for a given distribution of states (with one state the" Proposal: label should stay.
+- Stage 837. `formal/ForwardUnique.lean:20`. Proposed `Status: PROVED. Gap: That the 788 cycle's `Φ` has either property in general. Without one of these conditions or 795's contraction, uniqueness is not proved.`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/ForwardUnique.lean:19`: "Not claimed: that the 788 cycle's `Φ` has either property in general; without one of these conditions or 795's" Proposal: label should stay.
+- Stage 838. `formal/RegimeChange.lean:25`. Proposed `Status: PROVED. Gap: The best phase-in length.`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/RegimeChange.lean:24`: "Not claimed: that the new primitives satisfy 832's hypotheses (they are stated); the best phase-in length; a path of" Proposal: label should drop to PARTIAL.
+- Stage 839. `formal/DynamicEconomy.lean:39`. Proposed `Status: PROVED. Gap: Uniqueness or stability of the equilibrium. Neither is proved. Stages 233 and 353 show that these assumptions restrict aggregate excess demand only through continuity and Walras' law, so neither can be expected in general.`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/DynamicEconomy.lean:26`: "energy in that use, supplied in stages 795–832, is `a · p o`, and the shadow price of energy is `p e`; both are" Proposal: label should drop to PARTIAL.
+- Stage 840. `formal/SequentialEconomy.lean:38`. Proposed `Status: PROVED. Gap: Pareto efficiency. With no trade across dates the equilibrium need not be efficient.`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/SequentialEconomy.lean:34`: "value dates differently, the enterprise objective is a choice and is not derived." Proposal: label should drop to PARTIAL.
+- Stage 841. `formal/ProductiveOwnershipGE.lean:38`. Proposed `Status: PARTIAL. Gap: The 832 guarantee that the investor receives exactly `Q` does not follow: the investor receives `β n_j`, which depends on prices and can be zero.`.
 - Stage 842. `formal/GrossSubstitutes.lean:22`. Proposed `Status: PARTIAL. Gap: The label stays PARTIAL: the conditions on `z` are supplied, not derived.`.
-- Stage 843. `formal/InfiniteSequential.lean:19`. Proposed `Status: PROVED. Gap: Status: PROVED (the formal header carries no explicit status label, mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded).`. FLAG: Lean header names supplied or underived input.
-- Stage 845. `formal/MultiFundUnique.lean:19`. Proposed `Status: PROVED. Gap: Status: PROVED (the formal header carries no explicit status label, mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded).`.
-- Stage 846. `formal/IntegratedOwnershipEconomy.lean:65`. Proposed `Status: PROVED. Gap: Status: PROVED (the formal header carries no explicit status label, mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded).`. FLAG: Lean header names supplied or underived input.
-- Stage 847. `formal/DynamicIntegratedEconomy.lean:54`. Proposed `Status: PROVED. Gap: Status: PROVED (the formal header carries no explicit status label, mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded).`. FLAG: Lean header names supplied or underived input.
-- Stage 849. `formal/ConcaveSMDImpossibility.lean:49`. Proposed `Status: NEGATIVE. Gap: Status: NEGATIVE (the formal header carries no explicit status label, mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded)`.
-- Stage 850. `formal/LogShockUnboundedR.lean:38`. Proposed `Status: PROVED. Gap: Status: PROVED (the formal header carries no explicit status label, mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded)`.
-- Stage 851. `formal/UniquenessBoundaries.lean:42`. Proposed `Status: PROVED. Gap: Status: PROVED (the formal header carries no explicit status label, mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded)`. FLAG: Lean header names supplied or underived input.
-- Stage 853. `formal/RiskSharingContracts.lean:41`. Proposed `Status: PROVED. Gap: Status: PROVED (the formal header carries no explicit status label, mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded)`. FLAG: Lean header names supplied or underived input.
-- Stage 854. `formal/EndogenousEntryScale.lean:41`. Proposed `Status: PROVED. Gap: Status: PROVED (the formal header carries no explicit status label, mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded)`. FLAG: Lean header names supplied or underived input.
-- Stage 855. `formal/AdversarialEvidenceGE.lean:49`. Proposed `Status: PROVED. Gap: Status: PROVED (the formal header carries no explicit status label, mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded)`. FLAG: Lean header names supplied or underived input.
-- Stage 858. `formal/RadiiPolynomialCertifiedGE.lean:27`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 859. `formal/MonotoneBoxConvergence.lean:26`. Proposed `Status: PARTIAL. Gap: ## Not claimed`.
-- Stage 860. `formal/SupermodularFundCompetition.lean:27`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 861. `formal/AverageRewardReserveControl.lean:24`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 862. `formal/ConvexOrderRiskSharing.lean:26`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 863. `formal/OwnershipFundCore.lean:23`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 864. `formal/StrategyProofAllocationVCG.lean:26`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 865. `formal/AlphaFairOwnershipDistribution.lean:24`. Proposed `Status: PARTIAL. Gap: ## Not claimed`.
-- Stage 866. `formal/OwnershipAMMAndConsensus.lean:23`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 867. `formal/SeveralFundSharpness.lean:35`. Proposed `Status: PROVED. Gap: Resolves the open necessity question in `docs/ROADMAP.md` for Stage 845 (`MultiFundUnique`): Stage 834 (`MultiFund`) proved existence of simultaneous equilibrium returns `R ≥ 1` solving `(R_f - 1) * S_f(R) = n_f`, and Stage 845 proved uniqueness under the contraction bound `n_f * L_f < m_f²`, leaving open whether that small-inflow condition is necessary.`. FLAG: Lean header names supplied or underived input.
-- Stage 868. `formal/LogPlusOverlapBoundary.lean:39`. Proposed `Status: NEGATIVE. Gap: ## Not claimed`.
-- Stage 869. `formal/PerfectForesightOwnershipPath.lean:54`. Proposed `Status: PROVED. Gap: ## Not claimed`. FLAG: Lean header names supplied or underived input.
-- Stage 870. `formal/CESGrossSubstitutesBoundary.lean:39`. Proposed `Status: PROVED. Gap: ## Not claimed`. FLAG: Lean header names supplied or underived input.
-- Stage 872. `formal/ProducedCapitalPath.lean:31`. Proposed `Status: PROVED. Gap: ## Not claimed`. FLAG: Lean header names supplied or underived input.
-- Stage 873. `formal/FundedProducedPath.lean:27`. Proposed `Status: PROVED. Gap: ## Not claimed`. FLAG: Lean header names an OPEN item.
-- Stage 874. `formal/ClosedProducedPath.lean:30`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 875. `formal/HawkinsSimon.lean:27`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 876. `formal/SelfReproduction.lean:36`. Proposed `Status: PROVED. Gap: Balanced growth at a positive rate stays OPEN.`. FLAG: Lean header names supplied or underived input.
+- Stage 843. `formal/InfiniteSequential.lean:19`. Proposed `Status: PROVED. Gap: Production or storage linking one period to the next.`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/InfiniteSequential.lean:17`: "Not claimed: production or storage that links one period to the next (a plan cannot carry goods across periods);" Proposal: label should drop to PARTIAL.
+- Stage 845. `formal/MultiFundUnique.lean:19`. Proposed `Status: PROVED. Gap: The condition is sufficient; it is not shown to be necessary.`.
+- Stage 846. `formal/IntegratedOwnershipEconomy.lean:65`. Proposed `Status: PROVED. Gap: no gap stated.`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/IntegratedOwnershipEconomy.lean:60`: "Supplied primitives (not derived): household preferences `U`, endowments `ω`, initial founding" Proposal: label should drop to PARTIAL.
+- Stage 847. `formal/DynamicIntegratedEconomy.lean:54`. Proposed `Status: PROVED. Gap: Cross-period perfect foresight of future period prices in `integrated_dynamic_path` (each period `t` clears a full sequential integrated equilibrium given the carried state `(ω t, θ t)`).`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/DynamicIntegratedEconomy.lean:51`: "Not claimed: perfect foresight of future period prices across periods `t` in `integrated_dynamic_path`;" Proposal: label should drop to PARTIAL.
+- Stage 849. `formal/ConcaveSMDImpossibility.lean:49`. Proposed `Status: NEGATIVE. Gap: Together with Stages 763 (exact for Lipschitz) and 783 (uniform approximation for continuous) and Stages 647-648 (exact for continuous with strictly quasi-concave utilities), this completely closes the concave SMD problem: exact finite concave rationalisation of merely continuous Walrasian excess demand is false in general.`.
+- Stage 850. `formal/LogShockUnboundedR.lean:38`. Proposed `Status: PROVED. Gap: Rates with `(1 − κ) W ≥ 2` remain ill-posed (`g ≤ 0`, Stage 762 proved limit).`.
+- Stage 851. `formal/UniquenessBoundaries.lean:42`. Proposed `Status: PROVED. Gap: Uniqueness of `LogPlusOverlap` when `w ↦ w · g_h'(w)` decreases (`RRA > 1`).`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/UniquenessBoundaries.lean:40`: "Not claimed: uniqueness of `LogPlusOverlap` when `w ↦ w * g_h'(w)` decreases (`RRA > 1`); or" Proposal: label should stay.
+- Stage 853. `formal/RiskSharingContracts.lean:41`. Proposed `Status: PROVED. Gap: That nonlinear ownership removes aggregate physical revenue risk (it reallocates risk optimally within `[0, X d]`, respecting the exact physical ceiling `no_unbacked_safe_payoff_above_min`).`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/RiskSharingContracts.lean:38`: "Not claimed: that nonlinear ownership removes aggregate physical revenue risk (it reallocates risk" Proposal: label should drop to PARTIAL.
+- Stage 854. `formal/EndogenousEntryScale.lean:41`. Proposed `Status: PROVED. Gap: Existence of a pure price-taking competitive equilibrium under non-convex indivisible fixed setup costs (disproved directly by `fixed_cost_nonexistence`).`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/EndogenousEntryScale.lean:39`: "Not claimed: existence of a pure price-taking competitive equilibrium under non-convex fixed costs" Proposal: label should drop to PARTIAL.
+- Stage 855. `formal/AdversarialEvidenceGE.lean:49`. Proposed `Status: PROVED. Gap: That physical ground truth `θ` is observed without an independent or trusted check mechanism: the verified challenge round's access to `θ` remains an explicit institutional boundary outside mathematics.`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/AdversarialEvidenceGE.lean:8`: "(`ClaimsIncentive.gain ≤ 0`) and evidence-determined payouts under supplied error curves `(αe, βe)`," Proposal: label should drop to PARTIAL.
+- Stage 858. `formal/RadiiPolynomialCertifiedGE.lean:27`. Proposed `Status: PROVED. Gap: Global uniqueness outside the certified ball `closedBall pBar r`, or dynamic convergence from arbitrary initial prices.`.
+- Stage 859. `formal/MonotoneBoxConvergence.lean:26`. Proposed `Status: PARTIAL. Gap: Convergence for non-monotone or anti-cooperative dynamics without a contraction gauge.`.
+- Stage 860. `formal/SupermodularFundCompetition.lean:27`. Proposed `Status: PROVED. Gap: Uniqueness of Nash equilibrium under strategic complementarities in general (multiple equilibria form a complete lattice bounded by `xLeast ≤ xGreatest`).`.
+- Stage 861. `formal/AverageRewardReserveControl.lean:24`. Proposed `Status: PROVED. Gap: Average-reward optimality without uniform Doeblin minorization or ergodicity.`.
+- Stage 862. `formal/ConvexOrderRiskSharing.lean:26`. Proposed `Status: PROVED. Gap: Leverage, margin borrowing, or short-selling (excluded by `IsProbDist`).`.
+- Stage 863. `formal/OwnershipFundCore.lean:23`. Proposed `Status: PROVED. Gap: Nonempty Core for arbitrary non-supermodular or majority-voting surplus rules.`.
+- Stage 864. `formal/StrategyProofAllocationVCG.lean:26`. Proposed `Status: PROVED. Gap: Budget balance of Clarke-pivot transfers or uniqueness of stable matchings (user-optimal and arm-optimal matchings can differ).`.
+- Stage 865. `formal/AlphaFairOwnershipDistribution.lean:24`. Proposed `Status: PARTIAL. Gap: Universal coexistence of EF1 and MMS across arbitrary additive valuations. Correction (fix brief): the equal-ownership uniqueness bridge is proved only for two households on `budgetSimplexTwo` (the general α-fair maximiser-uniqueness theorem is for arbitrary finite index sets); this is a standalone port importing only Mathlib, not joined to the ownership economy.`.
+- Stage 866. `formal/OwnershipAMMAndConsensus.lean:23`. Proposed `Status: PROVED. Gap: Consensus without a common prior or without common knowledge of posteriors, or zero slippage on finite trades.`.
+- Stage 867. `formal/SeveralFundSharpness.lean:35`. Proposed `Status: PROVED. Gap: Resolves the open necessity question in `docs/ROADMAP.md` for Stage 845 (`MultiFundUnique`): Stage 834 (`MultiFund`) proved existence of simultaneous equilibrium returns `R ≥ 1` solving `(R_f - 1) * S_f(R) = n_f`, and Stage 845 proved uniqueness under the contraction bound `n_f * L_f < m_f²`, leaving open whether that small-inflow condition is necessary.`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/SeveralFundSharpness.lean:33`: "Not claimed: corner solutions where some household contributes zero to a fund (Stage 834's" Proposal: label should stay.
+- Stage 868. `formal/LogPlusOverlapBoundary.lean:39`. Proposed `Status: NEGATIVE. Gap: Multiplicity for homothetic CRRA utilities with `RRA > 1` (already proved unique in Stage 504).`.
+- Stage 869. `formal/PerfectForesightOwnershipPath.lean:54`. Proposed `Status: PROVED. Gap: Global uniqueness of multi-period equilibria, or non-stationary infinite-horizon existence for arbitrary non-additive preferences.`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/PerfectForesightOwnershipPath.lean:51`: "Not claimed: uniqueness of the general finite-horizon perfect-foresight equilibrium (multiple" Proposal: label should stay.
+- Stage 870. `formal/CESGrossSubstitutesBoundary.lean:39`. Proposed `Status: PROVED. Gap: Deriving gross substitutes outside `σ ≥ 1` (proved impossible here for every `σ < 1`).`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/CESGrossSubstitutesBoundary.lean:7`: "(`IntegratedMonetaryFX`) in `docs/ROADMAP.md`: Stages 842 and 848 assumed `GrossSubstitutes.GrossSub`" Proposal: label should stay.
+- Stage 872. `formal/ProducedCapitalPath.lean:31`. Proposed `Status: PROVED. Gap: Removing outside endowments of produced goods (Stage 874), uniqueness, stability, efficiency, or an infinite horizon.`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/ProducedCapitalPath.lean:27`: "**Still given here:** strictly positive endowments of every good at every date. Removing the" Proposal: label should stay.
+- Stage 873. `formal/FundedProducedPath.lean:27`. Proposed `Status: PROVED. Gap: A fund that keeps reserves across dates, or contribution rates that vary by date.`. FLAG: Lean header names an OPEN item.
+- Stage 874. `formal/ClosedProducedPath.lean:30`. Proposed `Status: PROVED. Gap: The economy does not start from nothing: enterprise capacity `Y` is a primitive. The horizon is finite. Uniqueness is not claimed.`.
+- Stage 875. `formal/HawkinsSimon.lean:27`. Proposed `Status: PROVED. Gap: The other items of the cited equivalence list (spectral radius, leading principal minors).`.
+- Stage 876. `formal/SelfReproduction.lean:36`. Proposed `Status: PROVED. Gap: Balanced growth at a positive rate stays OPEN.`. FLAG: Lean header names supplied or underived input. Review: Lean `formal/SelfReproduction.lean:10`: "date `t` and `l j` units of labour. The only things given are the technology `(A, l)`, labour in" Proposal: label should drop to PARTIAL.
 - Stage 877. `formal/ReproducibleFundedEconomy.lean:26`. Proposed `Status: PARTIAL. Gap: The joined conclusion is false, since its reproduction component at unit net demand would need `x 0 = x 0 + 1`. - Label: PARTIAL, aligned with the formal header, which keeps the equilibrium-path/reproduction-path identity and the infinite horizon OPEN.`.
-- Stage 878. `formal/StationaryOwnershipEquilibrium.lean:5`. Proposed `Status: PARTIAL. Gap: Status: **PARTIAL** (relabelled from PROVED: the headline leans on a supplied input listed in this line).`.
-- Stage 879. `formal/BalancedGrowth.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 880. `formal/GrowingFundedEquilibrium.lean:5`. Proposed `Status: PARTIAL. Gap: Status: **PARTIAL** (relabelled from PROVED: the headline leans on a supplied input listed in this line).`.
-- Stage 881. `formal/ReciprocalOwnership.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 882. `formal/VotedOwnership.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 883. `formal/ForwardVoting.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 884. `formal/VotedPricedIssuance.lean:5`. Proposed `Status: PARTIAL. Gap: Status: **PARTIAL** (relabelled from PROVED: the headline leans on a supplied input listed in this line).`.
-- Stage 885. `formal/GrantSaving.lean:5`. Proposed `Status: PARTIAL. Gap: The joint step sends every share to `1 / 4`, so a fixed distribution would sum to `1 / 2`, not one. - Label mismatch flagged: the formal header states no PROVED/PARTIAL label, while this note keeps PARTIAL (Part C uses the unconstrained patience step; uniqueness and convergence are not claimed).`.
-- Stage 886. `formal/HorizonConvergence.lean:5`. Proposed `Status: PARTIAL. Gap: Positivity and both budgets still hold, only `haN` fails, and the utility gap is `log 10 - log (1 / 10) > 0` since the horizon plan consumes `1 / 10`. - Label mismatch flagged: the formal header states no PROVED/PARTIAL label, while this note keeps PARTIAL (prices are held at their stationary values; convergence of Stage 874 equilibrium prices is not claimed).`.
-- Stage 887. `formal/NoArbitrageIssue.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 888. `formal/TwoHouseholdJoint.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 889. `formal/HorizonGap.lean:5`. Proposed `Status: PARTIAL. Gap: ## Not claimed`.
-- Stage 890. `formal/SincereVoting.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 891. `formal/ShareWeightedVoting.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 892. `formal/TwoHouseholdRate.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 893. `formal/EqualPatienceN.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 894. `formal/CashLimitedIssue.lean:5`. Proposed `Status: PARTIAL. Gap: Status: **PARTIAL** (relabelled from PROVED: the headline leans on a supplied input listed in this line).`.
-- Stage 895. `formal/ZeroSumShortfall.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 896. `formal/CashShareBidders.lean:5`. Proposed `Status: PARTIAL. Gap: Status: **PARTIAL** (relabelled from PROVED: the headline leans on a supplied input listed in this line).`.
-- Stage 897. `formal/RankPreservation.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 898. `formal/VaryingIssueConvergence.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 899. `formal/CashTransferFormula.lean:5`. Proposed `Status: PARTIAL. Gap: Status: **PARTIAL** (relabelled from PROVED: the headline leans on a supplied input listed in this line).`.
-- Stage 900. `formal/CreditClosesGap.lean:5`. Proposed `Status: PARTIAL. Gap: Status: **PARTIAL** (relabelled from PROVED: the headline leans on a supplied input listed in this line).`.
-- Stage 901. `formal/RankStrict.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 902. `formal/HorizonGapLimit.lean:5`. Proposed `Status: PARTIAL. Gap: ## Not claimed`.
-- Stage 903. `formal/NoGrantConcentration.lean:5`. Proposed `Status: NEGATIVE. Gap: ## Not claimed`.
-- Stage 904. `formal/GrantKeepsEveryone.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 905. `formal/VaryingJoint.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 906. `formal/RankVarying.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 907. `formal/ConstrainedEuler.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 908. `formal/StationaryHolder.lean:5`. Proposed `Status: PARTIAL. Gap: ## Not claimed`.
-- Stage 909. `formal/ConstrainedShares.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 910. `formal/ConstrainedJointState.lean:5`. Proposed `Status: PARTIAL. Gap: ## Not claimed`.
-- Stage 911. `formal/StationaryUniqueN.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 912. `formal/RestingEquality.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 913. `formal/GrowingGrantHandToMouth.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 914. `formal/ConstrainedWelfare.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 915. `formal/SpendDownOne.lean:5`. Proposed `Status: PARTIAL. Gap: ## Not claimed`.
-- Stage 916. `formal/ModifiedGoldenRule.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 917. `formal/ProductionHolder.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 918. `formal/ConstraintLowersShares.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 919. `formal/TopTieSplit.lean:5`. Proposed `Status: NEGATIVE. Gap: ## Not claimed`.
-- Stage 920. `formal/SpendDownGeometric.lean:5`. Proposed `Status: PARTIAL. Gap: ## Not claimed`.
-- Stage 921. `formal/WageGrant.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 922. `formal/DepreciationGolden.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 923. `formal/DepreciationWage.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 924. `formal/OnlyTopHolds.lean:5`. Proposed `Status: NEGATIVE. Gap: ## Not claimed`.
-- Stage 925. `formal/UnequalLabour.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 926. `formal/SpendDownOneExists.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 927. `formal/ClosedLoop.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 928. `formal/FactorShares.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 929. `formal/LabourIssuance.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 930. `formal/TieContinuum.lean:5`. Proposed `Status: NEGATIVE. Gap: ## Not claimed`.
-- Stage 931. `formal/LargeEconomy.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 932. `formal/PatienceSpillover.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 933. `formal/IssuanceLevers.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 934. `formal/LabourAlignment.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 935. `formal/TFPSpillover.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 936. `formal/CapitalOutput.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 937. `formal/DynamicEfficiency.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 938. `formal/SavingRate.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 939. `formal/TieEqualStep.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 940. `formal/TieConvergence.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 941. `formal/TieLimitShares.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 942. `formal/TieNoMixing.lean:5`. Proposed `Status: NEGATIVE. Gap: ## Not claimed`.
-- Stage 943. `formal/PathResources.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 944. `formal/ClosedLoopLabour.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 945. `formal/TransitionPath.lean:5`. Proposed `Status: PARTIAL. Gap: ## Not claimed`.
-- Stage 946. `formal/TransitionEuler.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 947. `formal/TransitionOptimal.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 948. `formal/TransitionValue.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 949. `formal/TransitionWages.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 950. `formal/TransitionWorkersSave.lean:5`. Proposed `Status: NEGATIVE. Gap: ## Not claimed`.
+- Stage 878. `formal/StationaryOwnershipEquilibrium.lean:5`. Proposed `Status: PARTIAL. Gap: Tastes are a fixed basket and labour supply is fixed.`.
+- Stage 879. `formal/BalancedGrowth.lean:5`. Proposed `Status: PROVED. Gap: The largest growth rate (the Perron-Frobenius root of `A`) is not computed.`.
+- Stage 880. `formal/GrowingFundedEquilibrium.lean:5`. Proposed `Status: PARTIAL. Gap: The labour growth rate is given, not chosen.`.
+- Stage 881. `formal/ReciprocalOwnership.lean:5`. Proposed `Status: PROVED. Gap: The rule is one threshold rule. It is not chosen by a modelled vote.`.
+- Stage 882. `formal/VotedOwnership.lean:5`. Proposed `Status: PROVED. Gap: Voters are myopic: they compare next-date shares only.`.
+- Stage 883. `formal/ForwardVoting.lean:5`. Proposed `Status: PROVED. Gap: Voters who expect their own vote to change future votes strategically, and voting weights that change in ways the voter can exploit.`.
+- Stage 884. `formal/VotedPricedIssuance.lean:5`. Proposed `Status: PARTIAL. Gap: Bids chosen optimally given the price (here bids are a fixed rule of patience and shares), and a price that also clears a secondary market in existing units.`.
+- Stage 885. `formal/GrantSaving.lean:5`. Proposed `Status: PARTIAL. Gap: The joint step sends every share to `1 / 4`, so a fixed distribution would sum to `1 / 2`, not one.`.
+- Stage 886. `formal/HorizonConvergence.lean:5`. Proposed `Status: PARTIAL. Gap: Positivity and both budgets still hold, only `haN` fails, and the utility gap is `log 10 - log (1 / 10) > 0` since the horizon plan consumes `1 / 10`.`.
+- Stage 887. `formal/NoArbitrageIssue.lean:5`. Proposed `Status: PROVED. Gap: Bidders with market power, borrowing limits on bidders, and uncertainty about the firm's value.`.
+- Stage 888. `formal/TwoHouseholdJoint.lean:5`. Proposed `Status: PROVED. Gap: Three or more households; the speed of convergence.`.
+- Stage 889. `formal/HorizonGap.lean:5`. Proposed `Status: PARTIAL. Gap: A price sequence that clears the stock at every finite horizon, and its limit.`.
+- Stage 890. `formal/SincereVoting.lean:5`. Proposed `Status: PROVED. Gap: Weights that change with shares (Stage 882's general `wt`); coalitions that transfer shares outside the issuance step.`.
+- Stage 891. `formal/ShareWeightedVoting.lean:5`. Proposed `Status: PROVED. Gap: Other share-dependent weights, for example concave or capped votes. Update (Stage 1127): inside the Stage 1024 economy with equal patience, the date-0 share-weighted vote stays the rule in force at every date (`GovernedEconomy.governed_vote_constant`).`.
+- Stage 892. `formal/TwoHouseholdRate.lean:5`. Proposed `Status: PROVED. Gap: A sharp rate; rates for three or more households with unequal patience.`.
+- Stage 893. `formal/EqualPatienceN.lean:5`. Proposed `Status: PROVED. Gap: Unequal patience with three or more households.`.
+- Stage 894. `formal/CashLimitedIssue.lean:5`. Proposed `Status: PARTIAL. Gap: Borrowing to bid; bidders who differ in cash or in value estimates.`.
+- Stage 895. `formal/ZeroSumShortfall.lean:5`. Proposed `Status: PROVED. Gap: Any welfare ranking of transfers. The model has no output, so a transfer is all a price can do here.`.
+- Stage 896. `formal/CashShareBidders.lean:5`. Proposed `Status: PARTIAL. Gap: Bidders who differ in value estimates; strategic bidding (bidders here take the price as given).`.
+- Stage 897. `formal/RankPreservation.lean:5`. Proposed `Status: PROVED. Gap: Any statement when the richer household is less patient; uniqueness of the resting point with unequal patience.`.
+- Stage 898. `formal/VaryingIssueConvergence.lean:5`. Proposed `Status: PROVED. Gap: Convergence when `λ_k → 1`; the path then may or may not converge, depending on how fast.`.
+- Stage 899. `formal/CashTransferFormula.lean:5`. Proposed `Status: PARTIAL. Gap: Any account of where the cash comes from.`.
+- Stage 900. `formal/CreditClosesGap.lean:5`. Proposed `Status: PARTIAL. Gap: Credit that charges interest; who supplies the credit and at what risk.`.
+- Stage 901. `formal/RankStrict.lean:5`. Proposed `Status: PROVED. Gap: Anything when the richer household is less patient.`.
+- Stage 902. `formal/HorizonGapLimit.lean:5`. Proposed `Status: PARTIAL. Gap: A finite-horizon clearing price sequence.`.
+- Stage 903. `formal/NoGrantConcentration.lean:5`. Proposed `Status: NEGATIVE. Gap: That patience differences are fair or unfair; the model only shows the mechanics.`.
+- Stage 904. `formal/GrantKeepsEveryone.lean:5`. Proposed `Status: PROVED. Gap: Where the shares settle with unequal patience and three or more households.`.
+- Stage 905. `formal/VaryingJoint.lean:5`. Proposed `Status: PROVED. Gap: Convergence with unequal patience.`.
+- Stage 906. `formal/RankVarying.lean:5`. Proposed `Status: PROVED. Gap: Anything when the richer household is less patient.`.
+- Stage 907. `formal/ConstrainedEuler.lean:5`. Proposed `Status: PROVED. Gap: Existence of an optimum in general; the case `β R > 1` with growing wealth.`.
+- Stage 908. `formal/StationaryHolder.lean:5`. Proposed `Status: PARTIAL. Gap: Ties at top patience; convergence from other starting wealth; `R` and the grants are given here (Stage 917 sets `R` from production).`.
+- Stage 909. `formal/ConstrainedShares.lean:5`. Proposed `Status: PROVED. Gap: Several savers with different saving fractions.`.
+- Stage 910. `formal/ConstrainedJointState.lean:5`. Proposed `Status: PARTIAL. Gap: Convergence from other starting wealth; ties at top patience; `R` and grants given.`.
+- Stage 911. `formal/StationaryUniqueN.lean:5`. Proposed `Status: PROVED. Gap: Convergence to the resting distribution with unequal patience and three or more households.`.
+- Stage 912. `formal/RestingEquality.lean:5`. Proposed `Status: PROVED. Gap: Convergence under unequal patience; the no-borrowing version with several savers.`.
+- Stage 913. `formal/GrowingGrantHandToMouth.lean:5`. Proposed `Status: PROVED. Gap: That grants grow at exactly `γ` in the issuance economy; the case `β R > 1 + γ`.`.
+- Stage 914. `formal/ConstrainedWelfare.lean:5`. Proposed `Status: PROVED. Gap: Comparisons across different discount factors; welfare along the transition.`.
+- Stage 915. `formal/SpendDownOne.lean:5`. Proposed `Status: PARTIAL. Gap: Plans that save for two or more dates (larger starting wealth).`.
+- Stage 916. `formal/ModifiedGoldenRule.lean:5`. Proposed `Status: PROVED. Gap: Depreciation; wages from production as grants.`.
+- Stage 917. `formal/ProductionHolder.lean:5`. Proposed `Status: PROVED. Gap: Grants equal to wages from production; ties at top patience; convergence.`.
+- Stage 918. `formal/ConstraintLowersShares.lean:5`. Proposed `Status: PROVED. Gap: The size of the gap in closed form; the many-saver constrained case.`.
+- Stage 919. `formal/TopTieSplit.lean:5`. Proposed `Status: NEGATIVE. Gap: Which split is reached from given starting wealth.`.
+- Stage 920. `formal/SpendDownGeometric.lean:5`. Proposed `Status: PARTIAL. Gap: That a plan with nonnegative savings exists for every starting wealth (it is assumed through the hypotheses on `b`), and the choice of `n` itself.`.
+- Stage 921. `formal/WageGrant.lean:5`. Proposed `Status: PROVED. Gap: Depreciation (Stage 922), unequal labour endowments, and the path to this state from other starting wealth.`.
+- Stage 922. `formal/DepreciationGolden.lean:5`. Proposed `Status: PROVED. Gap: Wages and resource clearing with depreciation (Stage 921 has `δ = 0`), and the path to the stationary state.`.
+- Stage 923. `formal/DepreciationWage.lean:5`. Proposed `Status: PROVED. Gap: Paths away from the stationary state.`.
+- Stage 924. `formal/OnlyTopHolds.lean:5`. Proposed `Status: NEGATIVE. Gap: States that are not stationary, and convergence to a stationary state.`.
+- Stage 925. `formal/UnequalLabour.lean:5`. Proposed `Status: PROVED. Gap: Labour supply chosen by households, and paths away from the stationary state.`.
+- Stage 926. `formal/SpendDownOneExists.lean:5`. Proposed `Status: PROVED. Gap: That the intervals for all lengths `n` cover every starting wealth.`.
+- Stage 927. `formal/ClosedLoop.lean:5`. Proposed `Status: PROVED. Gap: Resource accounting and convergence on paths that start away from this state, ties at the top patience (Stage 919 and Stage 930), and labour supply chosen by households.`.
+- Stage 928. `formal/FactorShares.lean:5`. Proposed `Status: PROVED. Gap: Welfare comparisons across households with different patience.`.
+- Stage 929. `formal/LabourIssuance.lean:5`. Proposed `Status: PROVED. Gap: Which weights an economy should choose, and labour supply chosen by households.`.
+- Stage 930. `formal/TieContinuum.lean:5`. Proposed `Status: NEGATIVE. Gap: That a given split of the capital in Stage 919 produces a given `θ`; which rest point a path reaches.`.
+- Stage 931. `formal/LargeEconomy.lean:5`. Proposed `Status: PROVED. Gap: Anything about economies with infinitely many households.`.
+- Stage 932. `formal/PatienceSpillover.lean:5`. Proposed `Status: PROVED. Gap: A welfare ranking across economies for the holder itself, or for households with different patience.`.
+- Stage 933. `formal/IssuanceLevers.lean:5`. Proposed `Status: PROVED. Gap: Which `(λ, γ)` an economy should choose, or how voting picks it (Stage 882).`.
+- Stage 934. `formal/LabourAlignment.lean:5`. Proposed `Status: PROVED. Gap: Labour supply chosen by households.`.
+- Stage 935. `formal/TFPSpillover.lean:5`. Proposed `Status: PROVED. Gap: The path from one technology to the other.`.
+- Stage 936. `formal/CapitalOutput.lean:5`. Proposed `Status: PROVED. Gap: Paths away from the stationary state.`.
+- Stage 937. `formal/DynamicEfficiency.lean:5`. Proposed `Status: PROVED. Gap: That consumption rises along every path toward `K_gold`, and anything off the stationary state.`.
+- Stage 938. `formal/SavingRate.lean:5`. Proposed `Status: PROVED. Gap: Saving rates along paths away from the stationary state.`.
+- Stage 939. `formal/TieEqualStep.lean:5`. Proposed `Status: PROVED. Gap: That equal saving fractions follow from the tied households' optimal plans; Stage 919 shows any split of the capital is optimal, so this is one case among many.`.
+- Stage 940. `formal/TieConvergence.lean:5`. Proposed `Status: PROVED. Gap: Unequal saving fractions among the tied savers; that equal fractions are what the tied households choose.`.
+- Stage 941. `formal/TieLimitShares.lean:5`. Proposed `Status: PROVED. Gap: The limit when the tied savers save unequal fractions.`.
+- Stage 942. `formal/TieNoMixing.lean:5`. Proposed `Status: NEGATIVE. Gap: Anything about unequal saving fractions.`.
+- Stage 943. `formal/PathResources.lean:5`. Proposed `Status: PROVED. Gap: That the choices are optimal, or that consumption stays non-negative. Those are the household problem, not the accounting.`.
+- Stage 944. `formal/ClosedLoopLabour.lean:5`. Proposed `Status: PROVED. Gap: Labour is still given, not chosen. The statement is at the stationary state; the date-by-date accounting off it is Stage 943.`.
+- Stage 945. `formal/TransitionPath.lean:5`. Proposed `Status: PARTIAL. Gap: Optimality of the policy is Stage 946 (Euler equation and transversality; sufficiency among all feasible paths is not proved). Depreciation below one and several households with unequal patience are not covered.`.
+- Stage 946. `formal/TransitionEuler.lean:5`. Proposed `Status: PROVED. Gap: That these conditions make the path optimal among all feasible paths (sufficiency) is not proved in this stage. Several households, depreciation below one, and wages are not covered.`.
+- Stage 947. `formal/TransitionOptimal.lean:5`. Proposed `Status: PROVED. Gap: The limit statement is Stage 948.`.
+- Stage 948. `formal/TransitionValue.lean:5`. Proposed `Status: PROVED. Gap: Depreciation below one, several households, and paths whose utility sums do not converge.`.
+- Stage 949. `formal/TransitionWages.lean:5`. Proposed `Status: PROVED. Gap: That the other households are right not to save along the path. Stage 950 shows this fails when capital starts low.`.
+- Stage 950. `formal/TransitionWorkersSave.lean:5`. Proposed `Status: NEGATIVE. Gap: The equilibrium transition with several saving households. That is open.`.
 - Stage 951. `formal/SolowStep.lean:5`. Proposed `Status: PROVED. Gap: Label unchanged: PROVED for the supplied saving share.`.
-- Stage 952. `formal/SolowConverge.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 953. `formal/LabourChoice.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 954. `formal/LabourIncomeEffect.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 955. `formal/UnequalSaveClosed.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 956. `formal/UnequalSaveTakeover.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 957. `formal/WorkersInelastic.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 958. `formal/HolderLabour.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 959. `formal/SolowBridge.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 960. `formal/SolowGoldenSaving.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 961. `formal/TwoSaverSplit.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 962. `formal/TwoSaverUnique.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 963. `formal/TwoSaverMonotone.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 964. `formal/TwoSaverConverge.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 965. `formal/HolderFixedPoint.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 966. `formal/LabourCapitalCRS.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 967. `formal/ManySaverReduce.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 968. `formal/ManySaverExist.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 969. `formal/ManySaverUnique.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 970. `formal/ManySaverOrder.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 971. `formal/ManySaverUnequal.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 972. `formal/CommonSavingShock.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 973. `formal/ManySaverBounds.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 974. `formal/HolderHoursResponse.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 975. `formal/JointResources.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 976. `formal/HolderIdleThreshold.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 977. `formal/JointUnique.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 978. `formal/JointHolderHours.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 979. `formal/RamseyConcave.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 980. `formal/RamseySufficient.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 981. `formal/RamseyStationary.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 982. `formal/GoldenCompare.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 983. `formal/EulerDirection.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 984. `formal/ManySaverMap.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 985. `formal/ManySaverInvariant.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 986. `formal/ManySaverRatio.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 987. `formal/ManySaverStable.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 988. `formal/ManySaverConverge.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 989. `formal/ManySaverBoundary.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 990. `formal/ManySaverRate.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 991. `formal/ManySaverForget.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 992. `formal/PatienceConverge.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 993. `formal/TiedSavers.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 994. `formal/ReachableSplits.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 995. `formal/RamseyFinite.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 996. `formal/RamseyBounded.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 997. `formal/RamseyEuler.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 998. `formal/RamseyUnique.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
+- Stage 952. `formal/SolowConverge.lean:5`. Proposed `Status: PROVED. Gap: That the fixed share `s` is optimal. With `δ < 1` the optimal policy has no closed form; its convergence is open. With `s = α β` and `δ = 1` this is the optimal path of Stages 945 to 948.`.
+- Stage 953. `formal/LabourChoice.lean:5`. Proposed `Status: PROVED. Gap: Labour supply inside the full economy, where `w` and `m` depend on the capital stock. Stage 954 gives the corner case and how labour responds to non-labour income.`.
+- Stage 954. `formal/LabourIncomeEffect.lean:5`. Proposed `Status: PROVED. Gap: The joint fixed point of labour choice, wages, saving and ownership. That is open.`.
+- Stage 955. `formal/UnequalSaveClosed.lean:5`. Proposed `Status: PROVED. Gap: Issuance with an equal part (`λ < 1`) and unequal fractions. That is open.`.
+- Stage 956. `formal/UnequalSaveTakeover.lean:5`. Proposed `Status: PROVED. Gap: Unequal fractions with an equal part of issuance (`λ < 1`). The issuance floor of Stage 909 still applies there, so no one is driven to zero, but the limit is open.`.
+- Stage 957. `formal/WorkersInelastic.lean:5`. Proposed `Status: PROVED. Gap: Households with capital income choose differently (Stages 954 and 958), so for them the weights are not wage-free.`.
+- Stage 958. `formal/HolderLabour.lean:5`. Proposed `Status: PROVED. Gap: The joint fixed point in which the holder's hours feed back into output, wages and the stationary stock. That is open.`.
+- Stage 959. `formal/SolowBridge.lean:5`. Proposed `Status: PROVED. Gap: That a fixed share is optimal when `δ < 1`. It is not, in general.`.
+- Stage 960. `formal/SolowGoldenSaving.lean:5`. Proposed `Status: PROVED. Gap: Anything about welfare along the path to the rest stock.`.
+- Stage 961. `formal/TwoSaverSplit.lean:5`. Proposed `Status: PROVED. Gap: Uniqueness of the split (Stage 962) and convergence to it from any start.`.
+- Stage 962. `formal/TwoSaverUnique.lean:5`. Proposed `Status: PROVED. Gap: Convergence of the share path to this split from any start. That is open.`.
+- Stage 963. `formal/TwoSaverMonotone.lean:5`. Proposed `Status: PROVED. Gap: The limit. That is Stage 964.`.
+- Stage 964. `formal/TwoSaverConverge.lean:5`. Proposed `Status: PROVED. Gap: A rate of convergence, and the case of three or more savers.`.
+- Stage 965. `formal/HolderFixedPoint.lean:5`. Proposed `Status: PROVED. Gap: That the wage and `ρ` are themselves set by the same equilibrium. Stage 966 does this at the stationary state only.`.
+- Stage 966. `formal/LabourCapitalCRS.lean:5`. Proposed `Status: PROVED. Gap: The same loop off the stationary state, along a transition path.`.
+- Stage 967. `formal/ManySaverReduce.lean:5`. Proposed `Status: PROVED. Gap: That a solution exists (Stage 968) or is unique (Stage 969).`.
+- Stage 968. `formal/ManySaverExist.lean:5`. Proposed `Status: PROVED. Gap: Uniqueness is Stage 969. Convergence of the `n`-saver path from any start is not proved for `n > 2`.`.
+- Stage 969. `formal/ManySaverUnique.lean:5`. Proposed `Status: PROVED. Gap: That paths converge to it from every start (proved only for two savers, Stage 964).`.
+- Stage 970. `formal/ManySaverOrder.lean:5`. Proposed `Status: PROVED. Gap: A formula for the split in terms of the `κ_i` alone.`.
+- Stage 971. `formal/ManySaverUnequal.lean:5`. Proposed `Status: PROVED. Gap: How large the gap is as a function of the `κ_i`.`.
+- Stage 972. `formal/CommonSavingShock.lean:5`. Proposed `Status: PROVED. Gap: Anything about shocks that hit households in different proportions.`.
+- Stage 973. `formal/ManySaverBounds.lean:5`. Proposed `Status: PROVED. Gap: That the ceiling is reached.`.
+- Stage 974. `formal/HolderHoursResponse.lean:5`. Proposed `Status: PROVED. Gap: Responses of the wage or of `ρ` themselves (they are taken as given).`.
+- Stage 975. `formal/JointResources.lean:5`. Proposed `Status: PROVED. Gap: That consumption equals income out of steady state.`.
+- Stage 976. `formal/HolderIdleThreshold.lean:5`. Proposed `Status: PROVED. Gap: Any statement away from the stationary state.`.
+- Stage 977. `formal/JointUnique.lean:5`. Proposed `Status: PROVED. Gap: That the economy reaches this state from any start (the transition with chosen labour is open).`.
+- Stage 978. `formal/JointHolderHours.lean:5`. Proposed `Status: PROVED. Gap: The corner case is not re-solved here: when the condition fails, the formula gives negative hours, and the true choice is zero hours (Stage 965, `idle_if`).`.
+- Stage 979. `formal/RamseyConcave.lean:5`. Proposed `Status: PROVED. Gap: Existence of an optimal path from an arbitrary start.`.
+- Stage 980. `formal/RamseySufficient.lean:5`. Proposed `Status: PROVED. Gap: That an Euler path with transversality exists from every `K_0`.`.
+- Stage 981. `formal/RamseyStationary.lean:5`. Proposed `Status: PROVED. Gap: The optimal path from `K_0 ≠ k*` when `δ < 1` (no closed form is known to us, and existence is not proved here).`.
+- Stage 982. `formal/GoldenCompare.lean:5`. Proposed `Status: PROVED. Gap: Anything about paths away from the stationary state.`.
+- Stage 983. `formal/EulerDirection.lean:5`. Proposed `Status: PROVED. Gap: That an Euler path from a given `K_0` converges to `K*_δ` (the saddle path is not constructed here).`.
+- Stage 984. `formal/ManySaverMap.lean:5`. Proposed `Status: PROVED. Gap: Invariance of the simplex and the bridge to Stages 967 to 969 (Stage 985). Convergence (Stages 986 to 990).`.
+- Stage 985. `formal/ManySaverInvariant.lean:5`. Proposed `Status: PROVED. Gap: That the path reaches the stationary split. That is Stages 986 to 988.`.
+- Stage 986. `formal/ManySaverRatio.lean:5`. Proposed `Status: PROVED. Gap: The limit of the path (Stages 987 and 988).`.
+- Stage 987. `formal/ManySaverStable.lean:5`. Proposed `Status: PROVED. Gap: Convergence from starts on the boundary of the simplex (Stage 988).`.
+- Stage 988. `formal/ManySaverConverge.lean:5`. Proposed `Status: PROVED. Gap: Convergence when saving fractions change over time (Stage 991), when some household saves nothing, or when `γ = 0` or `λ = 1` (Stage 989 shows what fails there).`.
+- Stage 989. `formal/ManySaverBoundary.lean:5`. Proposed `Status: PROVED. Gap: Behaviour when some household saves nothing (`κ_i = 0`), and paths with changing saving fractions.`.
+- Stage 990. `formal/ManySaverRate.lean:5`. Proposed `Status: PROVED. Gap: The exact asymptotic rate (the second eigenvalue of the matrix of Stage 984) when saving is unequal.`.
+- Stage 991. `formal/ManySaverForget.lean:5`. Proposed `Status: PROVED. Gap: Convergence of each path to a limit when the fractions do not settle down. Fractions that tend to zero or grow without bound. Saving fractions chosen by households (Stage 992).`.
+- Stage 992. `formal/PatienceConverge.lean:5`. Proposed `Status: PROVED. Gap: Stage 885 also showed that this rule can require borrowing against future grants. The path with the no-borrowing limit binding is Stage 993. Utility other than log, where the saving fraction depends on returns, is not covered.`.
+- Stage 993. `formal/TiedSavers.lean:5`. Proposed `Status: PROVED. Gap: That the tied households save at the same rate along a transition. The saving fractions are taken as given, not derived from one price path. Unequal fractions among the tied set.`.
+- Stage 994. `formal/ReachableSplits.lean:5`. Proposed `Status: PROVED. Gap: Which possible split is best by any welfare criterion. Saving fractions derived from one price path for all starting splits.`.
+- Stage 995. `formal/RamseyFinite.lean:5`. Proposed `Status: PROVED. Gap: Existence for log utility, which needs a separate argument that optimal consumption stays positive. Any Euler equation for the finite-horizon optimum. Any link between the finite-horizon optimum and the infinite-horizon optimum of Stage 980.`.
+- Stage 996. `formal/RamseyBounded.lean:5`. Proposed `Status: PROVED. Gap: Existence for unbounded utility, such as log or CRRA utility; the bound `B` on `u` is used in the continuity step.`.
+- Stage 997. `formal/RamseyEuler.lean:5`. Proposed `Status: PROVED. Gap: Any condition at a corner, where `k_{s+1} = 0`, `k_{s+1} = f(k_s)` or `k_{s+2} = f(k_{s+1})`.`.
+- Stage 998. `formal/RamseyUnique.lean:5`. Proposed `Status: PROVED. Gap: Uniqueness when `u` is only concave, or when `β = 0`. Uniqueness for log utility, which Stage 995 does not cover. Any uniqueness result for the infinite-horizon problem.`.
 - Stage 1000. `formal/RamseySpeed.lean:5`. Proposed `Status: PARTIAL. Gap: Label: PARTIAL, retained as the summary of the formal header's mixed PROVED / NEGATIVE / OPEN status (no single header label), not upgraded.`.
-- Stage 1003. `formal/LabourAllTypes.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 1004. `formal/LabourAggregate.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 1005. `formal/FactorPrices.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
+- Stage 1003. `formal/LabourAllTypes.lean:5`. Proposed `Status: PROVED. Gap: Uniqueness of the maximiser, and labour supply inside the full economy, where `w` and `m` depend on the capital stock.`.
+- Stage 1004. `formal/LabourAggregate.lean:5`. Proposed `Status: PROVED. Gap: Any property of the wage itself. Here the wage is a given positive number. Stage 1006 sets it from production.`.
+- Stage 1005. `formal/FactorPrices.lean:5`. Proposed `Status: PROVED. Gap: Any choice of `K` or `L`. Both are given. Stage 1006 sets `L` by the labour market for a given `K`.`.
 - Stage 1006. `formal/LabourEquilibrium.lean:5`. Proposed `Status: PROVED. Gap: Also not claimed: that incomes `m i` or capital `K` are set in the same equilibrium, or anything about the path of `K` over time.`.
-- Stage 1049. `formal/StochasticBoundaries.lean:5`. Proposed `Status: PROVED. Gap: Status: **PROVED for the statements; they mark where stability needs contributions, ergodicity and a non-flipping chain** (aligned with the formal header, which states PROVED for the statements above; general dynamic stochastic economies with production remain OPEN/not claimed).`.
-- Stage 1055. `formal/CorrelatedAttesters.lean:5`. Proposed `Status: PARTIAL. Gap: Status: **PARTIAL** for the attester/quorum claim, retained as this note's conservative label; the formal header itself states no PROVED/PARTIAL label (a model of how errors are correlated not claimed; only the two extremes are treated), so the PARTIAL label has no counterpart in the header, mismatch flagged, and no label is upgraded.`.
+- Stage 1049. `formal/StochasticBoundaries.lean:5`. Proposed `Status: PROVED. Gap: Stability of the general dynamic stochastic economy. Global stability is not assumed.`.
+- Stage 1055. `formal/CorrelatedAttesters.lean:5`. Proposed `Status: PARTIAL. Gap: A model of partial correlation.`.
 - Stage 1059. `formal/EvidenceFinancing.lean:5`. Proposed `Status: PARTIAL. Gap: Label unchanged: PARTIAL, joint equilibrium OPEN.`.
-- Stage 1069. `formal/EscTransition.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 1087. `formal/TaxRedistribution.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 1088. `formal/GovernanceComparison.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 1090. `formal/CertifiedAlgorithms.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 1091. `formal/ErrorBounds.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 1092. `formal/IntervalParameters.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 1093. `formal/ParameterRobustness.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 1094. `formal/ConstitutionComparison.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 1097. `formal/SoftwareRefinement.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 1099. `formal/VerificationAtlas.lean:5`. Proposed `Status: DOC. Gap: ## Not claimed`.
-- Stage 1100. `formal/EventEconomy.lean:8`. Proposed `Status: PARTIAL. Gap: ## Not claimed`.
-- Stage 1101. `formal/EventsToStates.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 1102. `formal/StatesToRights.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 1103. `formal/ContractsToProduction.lean:9`. Proposed `Status: PARTIAL. Gap: ## Not claimed`.
+- Stage 1069. `formal/EscTransition.lean:5`. Proposed `Status: PROVED. Gap: That recognised events are true. No false event is modelled. No dishonest attester is modelled. The link to Stage 1024's prices and quantities stays PARTIAL and OPEN here.`.
+- Stage 1087. `formal/TaxRedistribution.lean:5`. Proposed `Status: PROVED. Gap: Effects of the levy on effort or saving; no optimal levy.`.
+- Stage 1088. `formal/GovernanceComparison.lean:5`. Proposed `Status: PROVED. Gap: Which mixture is best.`.
+- Stage 1090. `formal/CertifiedAlgorithms.lean:5`. Proposed `Status: PROVED. Gap: That any particular program computes these vectors. The certificates are checked properties, not code.`.
+- Stage 1091. `formal/ErrorBounds.lean:5`. Proposed `Status: PROVED. Gap: Floating-point rounding. The bounds are over the reals.`.
+- Stage 1092. `formal/IntervalParameters.lean:5`. Proposed `Status: PROVED. Gap: Tight bounds. The enclosures are sound, not optimal.`.
+- Stage 1093. `formal/ParameterRobustness.lean:5`. Proposed `Status: PROVED. Gap: Robustness to error in the input coefficients `A`. Robustness of prices or of the stochastic results. Only the network output under a change of final demand is covered.`.
+- Stage 1094. `formal/ConstitutionComparison.lean:5`. Proposed `Status: PROVED. Gap: A welfare ranking of whole constitutions. The three constitutions of the research brief belong to Programmes 2 and 5.`.
+- Stage 1097. `formal/SoftwareRefinement.lean:5`. Proposed `Status: PROVED. Gap: That the runtime worker or the SQLite adapter refines the specification. They are tested, not proved.`.
+- Stage 1099. `formal/VerificationAtlas.lean:5`. Proposed `Status: DOC. Gap: New substantive theorems. Apart from the backfill witness and NEGATIVE above, the atlas only indexes and re-exports.`.
+- Stage 1100. `formal/EventEconomy.lean:8`. Proposed `Status: PARTIAL. Gap: That payments set the demand or prices of the productive layer. Stages 1103 and 1105 make that link under stated assumptions.`.
+- Stage 1101. `formal/EventsToStates.lean:5`. Proposed `Status: PROVED. Gap: That reporters are honest. Stages 1051-1058 give incentive conditions for it.`.
+- Stage 1102. `formal/StatesToRights.lean:5`. Proposed `Status: PROVED. Gap: That obligations are met in money. Settlement is Stage 1104.`.
+- Stage 1103. `formal/ContractsToProduction.lean:9`. Proposed `Status: PARTIAL. Gap: That `F`, the bundle `b` or the margin `π` are chosen in equilibrium. They are given.`.
 - Stage 1104. `formal/DynamicSettlement.lean:5`. Proposed `Status: PROVED. Gap: Dispute termination is not claimed.`.
 - Stage 1106. `formal/HouseholdSaving.lean:5`. Proposed `Status: PROVED. Gap: Workers' saving along the transition stays OPEN.`.
 - Stage 1110. `formal/MarkovStationary.lean:5`. Proposed `Status: PROVED. Gap: Uniqueness and convergence are not claimed.`.
-- Stage 1111. `formal/CRRAPrecaution.lean:5`. Proposed `Status: PROVED. Gap: ## Not claimed`.
-- Stage 1112. `formal/CRRATree.lean:5`. Proposed `Status: PARTIAL. Gap: ## Not claimed`.
+- Stage 1111. `formal/CRRAPrecaution.lean:5`. Proposed `Status: PROVED. Gap: Labour that reacts to future risk. Risk to labour income (only the return is risky). Strict inequalities. The comparison for shock distributions with infinitely many values.`.
+- Stage 1112. `formal/CRRATree.lean:5`. Proposed `Status: PARTIAL. Gap: Optimality of holding the share against every plan for `γ ≠ 1`: only the Euler equation is shown (Stage 286 has the Bellman inequality for log).`.
 - Stage 1113. `formal/CRRADemandContinuity.lean:5`. Proposed `Status: PROVED. Gap: Equilibrium existence for Stages 375, 380 and 414 stays OPEN.`.
-- Stage 1262. `formal/ConcentrationBounds.lean:5`. Proposed `Status: PARTIAL. Gap: ## Not claimed`.
+- Stage 1262. `formal/ConcentrationBounds.lean:5`. Proposed `Status: PARTIAL. Gap: Cap decentralises control; exact concentration recursion; verified identities; welfare ranking. Draft, not compiled; CI compiles the integrated library. Manifest/lakefile/axiom-log entries follow CI confirmation.`.
 - Stage 1265. `formal/VotingRulesOnMenu.lean:5`. Proposed `Status: PARTIAL. Gap: Label: PARTIAL** (rule, payoff function and shares supplied; beat relation and its rule-dependence derived). 18 declarations (11 definitions including 4 witness definitions, 7 theorems), `#print axioms` on each.`.
-- Stage 1266. `formal/AmendmentBackwardInduction.lean:5`. Proposed `Status: PARTIAL. Gap: Status: PARTIAL.** Menu, agenda, voting rule, share path, discount, horizon and payoff channels are supplied; continuation values, successor, path and subgame perfection are derived.`.
+- Stage 1266. `formal/AmendmentBackwardInduction.lean:5`. Proposed `Status: PARTIAL. Gap: Agenda/rule/channels are right; uniqueness, stability or unbeaten-ness of subgame-perfect play; governance equilibrium implies market clearing; infinite horizons.`.
 - Stage 1267. `formal/AmendmentCycles.lean:5`. Proposed `Status: PARTIAL. Gap: Label: PARTIAL with NEGATIVE principal** (menu, payoffs and shares supplied; cycle, stability condition and bias price derived; stability leg proved for the stated rule family). 13 declarations (5 exhibit definitions, 8 theorems), `#print axioms` on each.`.
 - Stage 1277. `formal/MaximumTheorem.lean:18`. Proposed `Status: PARTIAL. Gap: Not claimed: Schauder/infinite-dimensional fixed points, any `closedGraph`↔hemicontinuity bridge beyond the NEGATIVE, uniqueness, approximate clearing, anything about the stochastic CRRA economy itself (Stage 1278).`.
 - Stage 1280. `formal/StochasticInfinite.lean:19`. Proposed `Status: PARTIAL. Gap: Not claimed: intertemporal budget linkage across dated economies (1279 derives one date's context; joining dates by budgets is not modelled), uniqueness, stationarity or invariant law, welfare.`.
 - Stage 1281. `formal/ComputeCapitalInvariantLaw.lean:5`. Proposed `Status: PARTIAL. Gap: Label: PARTIAL** (finite grid; continuum capital invariant law on `ℝ` stays OPEN, as named in Stage 1195).`.
-- Stage 1282. `formal/StochasticOwnership.lean:21`. Proposed `Status: PARTIAL. Gap: Floor existence is Stage 1285, not claimed. - `deterministic_regression`, equal returns identity, Stage 436 pro-rata freeze, Stage 1258 witness path constant. - `luck_witness`, **non-vacuity**: equal patience `(2/3, 2/3)` and validity at Stage 1258 witness parameters, Stage 1279 stochastic context witness (returns arise in a clearing economy), simplex, positivity, and all exhibit numbers checked.`.
-- Stage 1288. `formal/InfiniteAmendmentCycles.lean:5`. Proposed `Status: PARTIAL. Gap: ## Supplied vs derived`.
-- Stage 1315. `docs/stages/1315_DataChecklist.md:1`. Proposed `Status: DOC. Gap: named gap not stated on the docs page`. FLAG: no linked Lean file.
-- Stage 1364. `formal/CertifiedAlgorithms.lean:5`. Proposed `Status: PARTIAL. Gap: ## Not claimed`.
+- Stage 1282. `formal/StochasticOwnership.lean:21`. Proposed `Status: PARTIAL. Gap: Floor existence is Stage 1285, not claimed. - `deterministic_regression`, equal returns identity, Stage 436 pro-rata freeze, Stage 1258 witness path constant.`.
+- Stage 1288. `formal/InfiniteAmendmentCycles.lean:5`. Proposed `Status: PARTIAL. Gap: no gap stated.`. FLAG: docs page gives no gap.
+- Stage 1315. `docs/stages/1315_DataChecklist.md:1`. Proposed `Status: DOC. Gap: Documentation only, with no formal module or theorem and no empirical number counted as proved.`. Proposed, needs review. Docs source `docs/stages/1315_DataChecklist.md:3`.
+- Stage 1364. `formal/CertifiedAlgorithms.lean:5`. Proposed `Status: PARTIAL. Gap: That any build is green; that the manifest covers the current frontier; that 988 modules or 7101 endpoints describe the present library; that satisfying `FreezeReady` certifies a real build; empirical validity of anything.`.
 - Stage 1463. `docs/stages/1463_PostWageComparativeSimulation.md:1`. Proposed `Status: PARTIAL. Gap: Not claimed.** No simulation result, no forecast, no number about a real economy, and no validation of the theory.`. FLAG: no linked Lean file.
 - Stage 1464. `docs/stages/1464_PostWageEmpiricalValidation.md:1`. Proposed `Status: PARTIAL. Gap: Not claimed.** No empirical support for the theory, no estimate for any real economy, and no validation.`. FLAG: no linked Lean file.
 - Stage 1466. `docs/stages/1466_PostWageProductiveOwnershipRelease.md:1`. Proposed `Status: PARTIAL. Gap: Stages 1447--1462 and 1465 are integrated in v2.33. - Simulation and empirical validation remain separate gates. - Independent replication and peer review are not claimed.`. FLAG: no linked Lean file.
@@ -559,7 +559,7 @@ Rows: 559. Flags: 88. No linked Lean file: 7. Gap not stated: 86.
 - Stage 1958. `formal/MilestoneEvidenceAndPayment1958.lean:5`. Proposed `Status: PARTIAL. Gap: All PARTIAL as a stage; NEGATIVE entries labelled NEGATIVE; cryptographic soundness/zero-knowledge OPEN.`.
 - Stage 1959. `formal/ESCPrivacyPreservingTransaction1959.lean:5`. Proposed `Status: PARTIAL. Gap: All PARTIAL as a stage; NEGATIVE entries labelled NEGATIVE; cryptographic soundness/zero-knowledge OPEN.`.
 - Stage 1960. `formal/PrivacyPreservingProductiveFinanceCapstone1960.lean:5`. Proposed `Status: PARTIAL. Gap: All PARTIAL as a stage; NEGATIVE entries labelled NEGATIVE; cryptographic soundness/zero-knowledge OPEN.`.
-- Stage B1. `docs/stages/B1_RecognisedReceipts.md:1`. Proposed `Status: PARTIAL. Gap: Status: PARTIAL.** Settlement is derived and dated; metering histories, admission and dispute outcomes, contract price/penalty and buyer solvency are supplied.`. FLAG: no linked Lean file.
-- Stage B2. `docs/stages/B2_EscFinancedProject.md:1`. Proposed `Status: PARTIAL. Gap: Status: PARTIAL.** Financeability is derived from recognised-and-settled activity, but prices, costs and construction subscriptions are supplied, the buyer is assumed to pay what settles, and settlement is not truth (a certified false job funds the project identically to a real one, Stage B1 `false_job_funds`; joining financeability to truth needs the Stage 1143 audit deterrence condition).`. FLAG: no linked Lean file.
-- Stage B3. `docs/stages/B3_EscReplacementAndDistribution.md:1`. Proposed `Status: PARTIAL. Gap: Status: PARTIAL.** The milestone theorem is closed under its stated hypotheses, but prices, metering, admission, the reserve policy shape and ownership shares are supplied, the buyer is assumed to pay what settles, and settlement is not truth without the Stage 1143 audit condition.`. FLAG: no linked Lean file.
+- Stage B1. `docs/stages/B1_RecognisedReceipts.md:1`. Proposed `Status: PARTIAL. Gap: That histories are complete or truthful; that recognition tracks work done without the Stage 1143 audit condition; buyer solvency or the buyer-side budget; price formation; the purchasing power of the settlement unit; any number about a real economy.`. FLAG: no linked Lean file.
+- Stage B2. `docs/stages/B2_EscFinancedProject.md:1`. Proposed `Status: PARTIAL. Gap: Price formation, the buyer-side budget, that subscriptions are chosen by households, governance of price or penalty, replacement-reserve and distribution policy (Stage B3), or any number about a real economy.`. FLAG: no linked Lean file.
+- Stage B3. `docs/stages/B3_EscReplacementAndDistribution.md:1`. Proposed `Status: PARTIAL. Gap: Governance choice of price, penalty or fee (Stage 1145), optimising the reserve policy, unequal-patience dynamics, stochastic receipts, multi-buyer books, or any number about a real economy.`. FLAG: no linked Lean file.
 - Stage LOOP. `formal/EndogenousLoopGaps.lean:5`. Proposed `Status: PARTIAL. Gap: Saving out of payouts would change the share law and is not claimed.`.
