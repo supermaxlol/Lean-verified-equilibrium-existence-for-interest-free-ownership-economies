@@ -1121,6 +1121,134 @@ theorem goodsL (t : ℕ) : (∑ j, cjL E L j t) + L (t + 1) = fL E L t := by
   rw [hO]
   nlinarith [hs]
 
+include hh in
+theorem BtL_le_phi (j : I) (t : ℕ) (hj : ∀ i, phiL E L i t ≤ phiL E L j t) :
+    BtL E L t ≤ phiL E L j t := by
+  unfold BtL
+  calc ∑ i, thL E L i t * phiL E L i t ≤ ∑ i, thL E L i t * phiL E L j t :=
+        Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_left (hj i) (thL_pos H hEq hh i t).le
+    _ = phiL E L j t := by rw [← Finset.sum_mul, thL_sum H hEq hh, one_mul]
+
+theorem BtL_pos (t : ℕ) : 0 < BtL E L t :=
+  Finset.sum_pos (fun j _ => mul_pos (thL_pos H hEq hh j t) (phiL_pos' H hEq j t))
+    Finset.univ_nonempty
+
+/-- The most patient household's wealth share never falls. -/
+theorem thL_mono (j : I) (hj : ∀ t i, phiL E L i t ≤ phiL E L j t) :
+    ∀ t, thL E L j 0 ≤ thL E L j t
+  | 0 => le_rfl
+  | t + 1 => by
+      have ih := thL_mono j hj t
+      have hs := thL_succ H hEq hh j t
+      have hBp := BtL_pos H hEq hh t
+      have hBle := BtL_le_phi H hEq hh j t (hj t)
+      have hth := thL_pos H hEq hh j t
+      have : thL E L j t ≤ thL E L j (t + 1) := by
+        by_contra hc
+        push Not at hc
+        have := mul_lt_mul_of_pos_right hc hBp
+        nlinarith [mul_le_mul_of_nonneg_left hBle hth.le]
+      linarith
+
+omit [Nonempty I] hh in
+/-- Claims are never negative exactly when the wealth share covers the
+labour share of human wealth. -/
+theorem FjL_nonneg_iff (j : I) (t : ℕ) :
+    0 ≤ FjL E L j t ↔ E.ℓ j * hI E L t ≤ thL E L j t * (1 + hI E L t) := by
+  unfold FjL OmL HhL
+  rw [div_nonneg_iff]
+  have hR := RL1_pos H hEq t
+  have haf := mul_pos (aL_pos H hEq t) (fL_pos H hEq t)
+  constructor
+  · rintro (⟨h1, -⟩ | ⟨-, h2⟩)
+    · nlinarith
+    · linarith
+  · intro h
+    left
+    refine ⟨?_, hR.le⟩
+    nlinarith
+
 end HouseProps
+
+/-! ## Patience orders saved fractions -/
+
+/-- With the same curvature, a more patient household saves a larger
+fraction of total wealth at every date, on every return path. -/
+theorem sOpt_mono {σ β β' k : ℝ} {R : ℕ → ℝ} (H : PathHyp σ β R k) (H' : PathHyp σ β' R k)
+    (hb : β ≤ β') (t : ℕ) : sOpt σ β R t ≤ sOpt σ β' R t := by
+  have hz : z σ β R t ≤ z σ β' R t := by
+    unfold z
+    refine (summable_prodRho H t).tsum_le_tsum (fun n => ?_) (summable_prodRho H' t)
+    unfold prodRho
+    refine Finset.prod_le_prod₀ (fun s _ => (rho_pos H _).le) fun s _ => ?_
+    unfold rho
+    rw [kapT_eq, kapT_eq]
+    exact Real.rpow_le_rpow (mul_pos H.β_pos (Real.rpow_pos_of_pos (H.R_pos _) _)).le
+      (mul_le_mul_of_nonneg_right hb (Real.rpow_pos_of_pos (H.R_pos _) _).le)
+      (one_div_pos.mpr H.σ_pos).le
+  have e : ∀ {b : ℝ} (Hb : PathHyp σ b R k), sOpt σ b R t = 1 - 1 / z σ b R t := by
+    intro b Hb
+    unfold sOpt
+    have hz1 := z_pos Hb t
+    have hr := z_rec Hb t
+    field_simp
+    linarith
+  rw [e H, e H']
+  have := z_pos H t
+  have : 1 / z σ β' R t ≤ 1 / z σ β R t := one_div_le_one_div_of_le this hz
+  linarith
+
+/-! ## No borrowing -/
+
+/-- **No household borrows (PROVED)**, when all share one curvature, labour
+sits with the most patient households, and each household with labour
+starts with claims of at least `ℓ_j (1 - 1/gmax)`. -/
+theorem no_borrowing {E : Econ I κ J} {m M ρlo k lbar : ℝ} (H : OHyp E m M ρlo k lbar)
+    {L : ℕ → ℝ} (hEq : IsOneEq E L m M) (hh : ∀ t, 0 ≤ hI E L t ∧ 1 + hI E L t ≤ gmax E)
+    (hσ : ∀ i j, E.σ i = E.σ j) (hPL : CompleteLoopHouseholds.PatientLabour E.P E.ℓ)
+    (hstart : ∀ j, 0 < E.ℓ j → E.ℓ j * (1 - 1 / gmax E) ≤ E.P.x0 j) (j : I) (t : ℕ) :
+    0 ≤ FjL E L j t := by
+  rw [FjL_nonneg_iff H hEq]
+  have hth := thL_pos H hEq hh j t
+  obtain ⟨hh0, hhg⟩ := hh t
+  rcases (H.ℓ_nonneg j).eq_or_lt with h0 | hpos
+  · rw [← h0, zero_mul]; nlinarith
+  · have hphi : ∀ t i, phiL E L i t ≤ phiL E L j t := fun t i => by
+      have Hi := pathHyp_of H.r hEq.2.1 i
+      have Hj := pathHyp_of H.r hEq.2.1 j
+      unfold phiL sL
+      rw [hσ i j] at Hi ⊢
+      exact sOpt_mono Hi Hj (hPL j hpos i) t
+    have hmono := thL_mono H hEq hh j hphi t
+    have hsum : ∑ i, th0L E L i = 1 := by
+      have := (hh 0).1
+      unfold th0L
+      rw [← Finset.sum_div, Finset.sum_add_distrib, ← Finset.sum_mul, H.r.base.reg.x0_sum, H.ℓ_sum]
+      field_simp [show 1 + hI E L 0 ≠ 0 by linarith]
+    have h0 : thL E L j 0 = th0L E L j := by simp [thL, prL, MnL, hsum]
+    have hg1 : 1 ≤ gmax E := le_trans (by linarith) hhg
+    have hc0 : E.ℓ j * (1 - 1 / gmax E) ≤ th0L E L j := by
+      have hx := hstart j hpos
+      have hz := (hh 0).1
+      unfold th0L
+      rw [le_div_iff₀ (by linarith)]
+      have h1g : 0 ≤ 1 - 1 / gmax E := by
+        rw [sub_nonneg, div_le_one (by linarith)]; exact hg1
+      have h1g' : 1 - 1 / gmax E ≤ 1 := by
+        have : 0 ≤ 1 / gmax E := by positivity
+        linarith
+      nlinarith [mul_le_mul_of_nonneg_left h1g' (mul_nonneg hpos.le hz)]
+    -- ℓ h ≤ ℓ (1 - 1/gmax)(1 + h) ≤ θ (1 + h)
+    have hstep : E.ℓ j * hI E L t ≤ E.ℓ j * (1 - 1 / gmax E) * (1 + hI E L t) := by
+      have hgpos : 0 < gmax E := by linarith
+      have : hI E L t ≤ (1 - 1 / gmax E) * (1 + hI E L t) := by
+        rw [sub_mul, one_mul, div_mul_eq_mul_div, one_mul]
+        have : (1 + hI E L t) / gmax E ≤ 1 := by rw [div_le_one hgpos]; exact hhg
+        linarith
+      nlinarith [mul_le_mul_of_nonneg_left this hpos.le]
+    have : E.ℓ j * (1 - 1 / gmax E) * (1 + hI E L t) ≤ thL E L j t * (1 + hI E L t) :=
+      mul_le_mul_of_nonneg_right (le_trans hc0 (h0 ▸ hmono)) (by linarith)
+    linarith
+
 
 end CompleteLoopOneChain
