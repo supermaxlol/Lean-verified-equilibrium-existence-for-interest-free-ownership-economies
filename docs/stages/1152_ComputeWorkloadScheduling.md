@@ -24,7 +24,7 @@ No earlier compute stage has a queue: Stage 1133 clears one date, Stage 1142 cou
 
 Status: **PARTIAL**.
 
-Backfill evidence: `backlog_accounting_witness` and `backlog_accounting_NEGATIVE_dropping_carry_forward` added in this round; not compiled and no CI verdict in this evidence. Label aligned to the formal header (**PARTIAL**); the note header previously said "integrated, compiled in the library" while the status line already said PARTIAL — mismatch flagged, no upgrade.
+Backfill evidence: `backlog_accounting_witness` and `backlog_accounting_NEGATIVE_dropping_carry_forward` added in this round; not compiled and no CI verdict in this evidence. Label aligned to the formal header (**PARTIAL**); the note header previously said "integrated, compiled in the library" while the status line already said PARTIAL, mismatch flagged, no upgrade.
 
 ## Not claimed
 

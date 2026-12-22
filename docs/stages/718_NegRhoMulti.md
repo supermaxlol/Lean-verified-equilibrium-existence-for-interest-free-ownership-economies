@@ -1,4 +1,4 @@
-# Stage 718 — NegRhoMulti
+# Stage 718: NegRhoMulti
 
 Status: PARTIAL
 
@@ -12,7 +12,7 @@ C4: saving uniqueness for ρ < 0 with return elasticity below −1 (706's open i
 
 ## Witness / NEGATIVE backfill (check-first)
 
-Label aligned to the file header: PARTIAL (this note previously said NEGATIVE; mismatch flagged, no label upgrade — `two_fix` remains the NEGATIVE uniqueness counterexample inside a PARTIAL stage).
+Label aligned to the file header: PARTIAL (this note previously said NEGATIVE; mismatch flagged, no label upgrade, `two_fix` remains the NEGATIVE uniqueness counterexample inside a PARTIAL stage).
 `least_greatest_witness` applies `least_saving` and `greatest_saving` by name to the `two_fix` example (`ρ = -1`, one household, `γ = 1`, `W = 2`, return `mE`).
 `agg_not_mono_without_falling_return_NEGATIVE` drops the named hypothesis `hanti` (return falls with saving) in `agg_mono`, same model with rising return `m S = ((3 - S) ^ (2 : ℝ))⁻¹`: aggregate saving falls from `3 / 2` at `S = 0` to `1` at `S = 2`.
 Added this round and not yet compiled; the qualified `#print axioms` audits for both new declarations are in the file but their output is not yet in evidence.

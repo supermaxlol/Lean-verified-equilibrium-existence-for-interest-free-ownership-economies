@@ -1,9 +1,9 @@
 # Stage 1317: Canonical economic state
 
 **Status: PARTIAL.** Milestone 1 of the closure programme opens.
-The base had the pieces as separate states — Stage 1237
+The base had the pieces as separate states. Stage 1237
 `DynamicState`, Stage 1252 `EndogenousState` with dated stocks,
-Stage 1148 `Register`, Stage 1254 `InvariantStates` — with the
+Stage 1148 `Register`, Stage 1254 `InvariantStates`, with the
 register and claims outside any state and coherence a relation
 between separate objects. This stage defines the one type all
 subsystems share and proves its projections round-trip. Not
@@ -13,12 +13,12 @@ to record.
 ## The state
 
 `CanonicalEconomicState.State (I P J)` extends Stage 1252
-`ESCBookBudgetDynamics.EndogenousState I P J` — hence Stage 1237
+`ESCBookBudgetDynamics.EndogenousState I P J`, hence Stage 1237
 `DynamicState` by inheritance: goods capital `K`, compute capital
 `Kc`, ownership shares `x`, hours, dated budget, constitution,
 access regime, dated book, plus dated stocks (cash, reserve,
 receivables, escrow, serviceable slice, event history, dispute
-record) — and adds exactly the three fields the base kept
+record), and adds exactly the three fields the base kept
 outside, each own line, own type:
 
 - `register : ComputeAssetRegister.Register J` (Stage 1148),
@@ -64,7 +64,7 @@ not subsystem-local copies. Two limits, named honestly:
   exactly register, claims and date.
 - `coherent_implies_dynamic_coherent` and
   `coherent_register_book`: Stage 1237
-  `register_budget_book_coherence` cited at the projection —
+  `register_budget_book_coherence` cited at the projection,
   simplex, claims reconcile to the compute stock, dated cash
   identity on settled book receipts. Nothing re-derived.
 - `claims_total`: ownership-weighted totals conserve at a
@@ -77,7 +77,7 @@ not subsystem-local copies. Two limits, named honestly:
 - `CanonicalStep`: Stage 1237 `StepWith` on dynamic projections,
   Stage 1252 `stepStocks` on dated stocks, date + 1;
   `canonicalStep_projects` gives each subsystem its landed
-  transition unchanged. Register/claims successors unpinned — no
+  transition unchanged. Register/claims successors unpinned, no
   landed stage derives them jointly with the economic step.
 
 ## Witness
@@ -115,7 +115,7 @@ Built on Stage 1237 (`DynamicState`, `StepWith`, `Step`,
 (`EndogenousState`, `DatedStocks`, `stepStocks`,
 `ClearingQuantities`), Stage 1254 (`DomainBounds`,
 `InvariantStates`), Stage 1148 (`Register`, `Register.Valid`,
-`Register.Kreg`), `ComputeClaims.claims_conserve` — all
+`Register.Kreg`), `ComputeClaims.claims_conserve`, all
 grep-verified against source, cited with named arguments where
 section-implicit parameters apply.
 
@@ -147,7 +147,7 @@ Witness/NEGATIVE pair already present, so no formal addition.
 Headline applied by name: `claims_total`, in
 `claims_total_witness` at `witnessState` and total `4`.
 NEGATIVE: `coherence_not_from_projection` (dropping coherence
-of the lift — the projection alone does not supply it) and
+of the lift, the projection alone does not supply it) and
 `claims_not_determined_by_ownership`, both on the witness model.
 Count: 33 declarations, each with a qualified `#print axioms`.
 Header/note flag: the formal header's Results list names

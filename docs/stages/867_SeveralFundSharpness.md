@@ -1,8 +1,8 @@
-# Stage 867 — SeveralFundSharpness (unconditional uniqueness and monotone comparative statics for several-fund returns)
+# Stage 867: SeveralFundSharpness (unconditional uniqueness and monotone comparative statics for several-fund returns)
 
 Status: PROVED
 
-File: [`formal/SeveralFundSharpness.lean`](../../formal/SeveralFundSharpness.lean) (7 audited declarations; imports MultiFundUnique). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
+File: [`formal/SeveralFundSharpness.lean`](../../formal/SeveralFundSharpness.lean) (7 audited declarations; imports MultiFundUnique). Status: **not compiled in this backfill round**, no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
 
 ## Why this stage
 
@@ -12,7 +12,7 @@ Resolves the open necessity question in `docs/ROADMAP.md` for Stage 845 (`MultiF
 
 - **Strict excess-set contribution monotonicity (`tau_sum_sub_pos`)**: whenever `P = {f | R'_f < R_f}` is nonempty, every household's aggregate contribution to the higher-return funds in `P` strictly rises (`0 < ∑ f ∈ P, (τ_f(R) - τ_f(R'))`).
 - **Monotone comparative statics (`returns_monotone_in_inflow`)**: if `n ≤ n'` coordinatewise, equilibrium returns rise weakly in every fund (`R ≤ R'`) with zero upper bound on inflows.
-- **Unconditional global uniqueness (`returns_unique_unconditional`, `multi_fund_unconditionally_unique`)**: removes Stage 845's condition `n_f * L_f < m_f²` completely — Stage 834's interior several-fund equilibrium return vector is unconditionally unique for EVERY `n ≥ 0`.
+- **Unconditional global uniqueness (`returns_unique_unconditional`, `multi_fund_unconditionally_unique`)**: removes Stage 845's condition `n_f * L_f < m_f²` completely. Stage 834's interior several-fund equilibrium return vector is unconditionally unique for EVERY `n ≥ 0`.
 - **Explicit non-necessity witness (`stage845_bound_not_necessary_witness`)**: 1-household, 2-fund economy (`δ = 1, y = 1, w = 10, n = 100`) where Stage 845's condition fails strictly (`49/9 < 500/3`), yet the equilibrium exists and is strictly unique.
 
 ## Not claimed

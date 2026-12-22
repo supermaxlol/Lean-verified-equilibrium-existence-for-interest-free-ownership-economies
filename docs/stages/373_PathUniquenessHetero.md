@@ -45,7 +45,7 @@ an arbitrary second equilibrium with positive returns. NEGATIVE:
 `(81 / 8, -161 / 24)`; returns `(1, 1)` and `(32, 1)` are then both
 equilibria with the same distribution path, so uniqueness of returns
 fails. This does not settle uniqueness outside the band, which remains
-OPEN as stated in the limits. Composition: OPEN across stages — the file
+OPEN as stated in the limits. Composition: OPEN across stages, the file
 is Mathlib-only and restates the stage 364 definitions rather than
 importing them; inside the file the headline is proved from
 `unique_two_period` and `band`. Hollow: the second equilibrium is

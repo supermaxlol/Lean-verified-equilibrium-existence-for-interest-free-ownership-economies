@@ -1,4 +1,4 @@
-# Stage 891 — ShareWeightedVoting (one share, one vote: the voted rule still never changes)
+# Stage 891: ShareWeightedVoting (one share, one vote: the voted rule still never changes)
 
 Status: PROVED
 

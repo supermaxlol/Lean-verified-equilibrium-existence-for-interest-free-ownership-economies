@@ -1,4 +1,4 @@
-# Stage 1493 — PersistencePrediction
+# Stage 1493: PersistencePrediction
 
 # Buffer to persistence prediction (Stage 1493)
 

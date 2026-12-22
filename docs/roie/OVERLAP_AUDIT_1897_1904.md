@@ -1,4 +1,4 @@
-# Overlap audit — Wave III rebuild 1897–1904
+# Overlap audit: Wave III rebuild 1897–1904
 
 Governing plan read full verbatim: `FULL_PLAN_1881_1960_RECOVERED.md`
 (Wave III table, age≥18 demonstration, Theorem A, tests table, status

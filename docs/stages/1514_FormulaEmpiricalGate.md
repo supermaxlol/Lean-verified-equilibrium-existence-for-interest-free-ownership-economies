@@ -1,4 +1,4 @@
-# Stage 1514 — FormulaEmpiricalGate
+# Stage 1514: FormulaEmpiricalGate
 
 # Empirical gate (Stage 1514)
 

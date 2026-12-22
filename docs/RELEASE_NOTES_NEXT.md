@@ -2,7 +2,7 @@
 
 ## Main count sync, 21 December 2026
 
-Main through Stage 2040 has 1,890 modules and 18,531 audited declarations.
+Main through Stage 2040 has 1,890 modules and 18,558 audited declarations.
 The backfill is merged. Both loop theorem forms are merged.
 Latest published release remains v2.35 through Stage 1784.
 It has 1,618 modules and 14,799 audited declarations.

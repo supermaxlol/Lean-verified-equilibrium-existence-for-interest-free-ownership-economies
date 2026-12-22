@@ -6,7 +6,7 @@ general Modigliani–Miller theorem.
 
 ## What is proved
 
-- `ArmFunds` / `armFunds`: one arm's funds arithmetic —
+- `ArmFunds` / `armFunds`: one arm's funds arithmetic,
   saving + retained + equity + net borrowing − interest.
   `armFunds_r0` recovers Stage 1251 `fundsOf` at zero external
   legs.

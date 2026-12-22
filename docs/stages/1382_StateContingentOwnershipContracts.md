@@ -9,7 +9,7 @@ against a pool (`FinancingClaims.par_trilemma`,
 `FinancingClaims.nav_total`), and bounds default-free
 revenue contracts state by state
 (`RiskSharingContracts.no_unbacked_safe_payoff_above_min`,
-`RiskSharingContracts.reserve_floor_capacity_boundary`) —
+`RiskSharingContracts.reserve_floor_capacity_boundary`),
 all grep-verified in `formal/`, cited whole with named
 arguments in `cited_contract_legs_beside_headline`. No landed stage states
 the family as one object; this stage builds it. Separate
@@ -64,7 +64,7 @@ floored min(max(σx,F),x+R), capped min(σx,cap), blended
 - `guaranteed_return_NEGATIVE`: payoff ≤ revenue cannot
   guarantee F > X_L; low-state shortfall > 0.
 - `fixed_claim_NEGATIVE`: below F pays x not F, shortfall
-  > 0; above F pays identically at every revenue —
+  > 0; above F pays identically at every revenue,
   investor takes no upside, entrepreneur bears all
   marginal revenue. Fixed claim is state-contingent anyway.
 - `ownership_no_principal_guarantee_NEGATIVE`: expected
@@ -74,7 +74,7 @@ floored min(max(σx,F),x+R), capped min(σx,cap), blended
 - `overissuance_and_labels_NEGATIVE`: σ>1 pays > revenue,
   residual < 0; shares summing >1 claim > revenue; profit
   share pays 0 at positive revenue ≤ cost while revenue
-  share pays > 0 — base, not label, decides payoff.
+  share pays > 0, base, not label, decides payoff.
 
 ## Witness (concrete)
 
@@ -121,7 +121,7 @@ build + axiom harvest are first full compiler check. A
 local Mathlib-only stripped-copy check (landed imports
 have no local oleans, cited theorem removed for that
 check only) timed out at 600s in Mathlib loading with no
-verdict and no errors emitted — no compile claim. Main
+verdict and no errors emitted, no compile claim. Main
 risks: `norm_num` over min/max in `witness_concrete`;
 `nlinarith` in the principal-guarantee NEGATIVE and
 expected-revenue bounds; `simp` endpoints in

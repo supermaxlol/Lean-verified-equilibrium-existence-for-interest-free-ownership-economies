@@ -1,6 +1,6 @@
-# Stage 620 — LetacAe
+# Stage 620: LetacAe
 
-Status: PARTIAL (aligned to the `formal/LetacAe.lean` file header; this note previously said PROVED — label mismatch flagged)
+Status: PARTIAL (aligned to the `formal/LetacAe.lean` file header; this note previously said PROVED, label mismatch flagged)
 
 File: [`formal/LetacAe.lean`](../../formal/LetacAe.lean). Axiom audits: 6 qualified `#print axioms` (`LetacAe.Zl_fixed`, `LetacAe.stationary`, `LetacAe.unique`, `LetacAe.converge`, `LetacAe.converge_witness`, `LetacAe.converge_merge_drop_NEGATIVE`); `evidence/axioms/LetacAe.txt` records only `propext`, `Classical.choice`, `Quot.sound` for the first four, no `sorryAx`. The two witness/NEGATIVE audits are not yet recorded there: no compile was run in the backfill round.
 
@@ -16,4 +16,4 @@ Limits (actual): everything is conditional on `AeContracting T K Ω₀` plus `Me
 
 ## Witness and NEGATIVE
 
-`converge_witness`: the stage 618 model with `Ω₀ = Set.univ` — one state (`Fin 1`, Dirac law), `Y = ℝ`, `K = Set.Icc 0 1`, halving map `LetacGeneral.witnessMap` (`witnessMap_aeContracting`); `converge` applied by name from start `1`, reference start `0`. `converge_merge_drop_NEGATIVE`: same `K`, `Ω₀`, law and starts, but identity map `LetacGeneral.negativeMap`; `closed`, `maps`, `cont`, `shiftΩ`, `cauchy`, measurability/full measure of `Ω₀`, joint measurability and start memberships retained, the `merge` field dropped (starts `0`, `1` stay at distance `1`), and convergence in law fails for `LetacGeneral.witnessF` (integral stays `1`, backward-limit law gives `0`).
+`converge_witness`: the stage 618 model with `Ω₀ = Set.univ`, one state (`Fin 1`, Dirac law), `Y = ℝ`, `K = Set.Icc 0 1`, halving map `LetacGeneral.witnessMap` (`witnessMap_aeContracting`); `converge` applied by name from start `1`, reference start `0`. `converge_merge_drop_NEGATIVE`: same `K`, `Ω₀`, law and starts, but identity map `LetacGeneral.negativeMap`; `closed`, `maps`, `cont`, `shiftΩ`, `cauchy`, measurability/full measure of `Ω₀`, joint measurability and start memberships retained, the `merge` field dropped (starts `0`, `1` stay at distance `1`), and convergence in law fails for `LetacGeneral.witnessF` (integral stays `1`, backward-limit law gives `0`).

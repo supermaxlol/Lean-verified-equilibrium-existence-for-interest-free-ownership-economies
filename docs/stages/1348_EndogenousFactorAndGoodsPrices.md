@@ -1,4 +1,4 @@
-# Stage 1348: EndogenousFactorAndGoodsPrices — the input price vector derived
+# Stage 1348: EndogenousFactorAndGoodsPrices: the input price vector derived
 
 **Status: PARTIAL.** Milestone 7 price leg, vector half. The
 input price vector `q` that Stage 1174 and the Stage 1320 draft
@@ -53,8 +53,8 @@ CRRA curvature or issuance parameter appears.
   `α * Y`, positive output and non-negative split.
 - `derived_vector_prices` (headline) and
   `DerivedPricePackage` / `derived_package_exists`: from
-  primitives — `Anet, l, d, β`, compute primitives,
-  requirements `a` — a unique `(wnet, q)` and wage, rent,
+  primitives, `Anet, l, d, β`, compute primitives,
+  requirements `a`, a unique `(wnet, q)` and wage, rent,
   compute price, quantity, split and spending exist clearing
   all three markets at the derived vector, `π = 1 / β - 1`,
   compute price = derived unit cost (slack leg), joined at one

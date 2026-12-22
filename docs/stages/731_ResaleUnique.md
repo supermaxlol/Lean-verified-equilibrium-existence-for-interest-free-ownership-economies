@@ -1,4 +1,4 @@
-# Stage 731 — ResaleUnique
+# Stage 731: ResaleUnique
 
 Status: PARTIAL
 

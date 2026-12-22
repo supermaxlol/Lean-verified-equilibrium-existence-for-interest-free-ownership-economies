@@ -1,6 +1,6 @@
 # Stage 1332: CompactStochasticCapitalState
 
-**Status: PARTIAL.** Not compiled in this backfill pass; no compile verdict is claimed here — CI on the integrated library is the verdict.
+**Status: PARTIAL.** Not compiled in this backfill pass; no compile verdict is claimed here. CI on the integrated library is the verdict.
 Declarations: 29, each with a qualified `#print axioms`.
 
 Milestone 4 (stochastic closure), first target. Stage 1278 put state
@@ -33,7 +33,7 @@ not.
 - Geometry: capital interval compact/convex/nonempty; state space
   compact/nonempty (no convexity across discrete shock states); joint
   capital/price domain compact/convex/nonempty via Stage 1278.
-- `stateDomain_sequential`: sequential compactness — every state
+- `stateDomain_sequential`: sequential compactness, every state
   sequence has a subsequence converging inside the domain. This is the
   tightness a fixed cap buys.
 - `stateDomain_attains_max` / `stateDomain_attains_min`: continuous
@@ -72,7 +72,7 @@ subsequential convergence of grid means; the boundaries below.
   capital. Compactness ≠ invariance; the investment cap is
   load-bearing.
 - `negative_cap_choice_matters`: at outflow `1/2`, investment `3/2`,
-  one step from unit capital lands at `2` — inside at cap `2`, outside
+  one step from unit capital lands at `2`, inside at cap `2`, outside
   at cap `1`. No canonical cap.
 - `escaping_grids_boundary`: Stage 1281 `refinement_boundary`
   transported verbatim. Compactness domain-by-domain gives no
@@ -96,7 +96,7 @@ domains.
 No cap is derived from economic or institutional constraints (the
 Stage 1322/1323 domain gap in stochastic form); whether optimal or
 equilibrium investment respects the investment cap is unproved; there
-is still no invariant law on the continuum domain — existence is the
+is still no invariant law on the continuum domain, existence is the
 Stage 1281 finite-grid law, and the grid-to-continuum passage is
 Stage 1333's tightness/Feller problem, of which fixed-cap tightness
 for means is only the weakest piece.

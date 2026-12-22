@@ -1,4 +1,4 @@
-# Stage 1441 — PostWageGeneralEquilibrium
+# Stage 1441: PostWageGeneralEquilibrium
 
 # Post-wage general equilibrium (Stage 1441) -- bridge/interface
 

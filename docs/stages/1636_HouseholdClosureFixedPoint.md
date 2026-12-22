@@ -1,4 +1,4 @@
-# Stage 1636 — HouseholdClosureFixedPoint
+# Stage 1636: HouseholdClosureFixedPoint
 
 # Household closure fixed point (Stage 1636, Gate B capstone)
 

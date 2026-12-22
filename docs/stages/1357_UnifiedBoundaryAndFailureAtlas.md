@@ -1,6 +1,6 @@
 # Stage 1357: Unified boundary and failure atlas
 
-**Status: PARTIAL.** Milestone 9 (closure map row: partial —
+**Status: PARTIAL.** Milestone 9 (closure map row: partial,
 NEGATIVEs throughout, boundary legs per capstone; gap: one
 catalogue keyed to canonical economy). This stage keys nine
 landed failure results to one common four-leg frame and proves
@@ -41,7 +41,7 @@ parameters (`S`, `P`, `b`, `lines`, `I`, `ρ`/`eb`/`ℓb`).
 ## Results
 
 - `catalogue_length`, `leg_coverage`: nine modes; every leg
-  carries at least one. Leg coverage only — not exhaustiveness.
+  carries at least one. Leg coverage only, not exhaustiveness.
 - Frame logic: `allHold_iff`, `someFail_iff_not_allHold`,
   `weakest_le_margin`, `weakest_nonneg_iff_allHold`,
   `deficit_eq_zero_iff_allHold`, `deficit_pos_iff_someFail`.
@@ -49,7 +49,7 @@ parameters (`S`, `P`, `b`, `lines`, `I`, `ρ`/`eb`/`ℓb`).
   margin is nonnegative iff the deficit `max (-weakest) 0` is
   zero; some leg fails iff the deficit is positive.
 - Composition: `allHold_mono`, `failure_antitone`,
-  `allHold_add` — weakly larger margins preserve all-hold and
+  `allHold_add`, weakly larger margins preserve all-hold and
   cannot repair a failure; buffers add leg by leg.
 - `boundary_sharp`: margin `0` holds, margin `-ε` fails for
   every `ε > 0`. No slack at the boundary.
@@ -57,7 +57,7 @@ parameters (`S`, `P`, `b`, `lines`, `I`, `ρ`/`eb`/`ℓb`).
   the unique failing leg while the other three hold, mirroring
   Stage 1156 independence in margin coordinates.
 - `weakest_is_certificate`: `0 ≤ weakest` is equivalent to all
-  legs holding — a scalar certificate exists, but only as
+  legs holding, a scalar certificate exists, but only as
   weakest-leg monitoring.
 - `atlas_package` (headline): leg coverage, separability, the
   certificate NEGATIVEs, the weakest-leg certificate, the
@@ -86,7 +86,7 @@ parameters (`S`, `P`, `b`, `lines`, `I`, `ρ`/`eb`/`ℓb`).
   legs together and matches no single catalogue entry. Joint
   failures need joint entries, not supplied here.
 - `modeLeg_not_injective_NEGATIVE`: the leg does not determine
-  the mode — reserve runs and funding gaps share the financial
+  the mode, reserve runs and funding gaps share the financial
   leg. Leg-level diagnosis is coarser than mode-level.
 
 ## Witness
@@ -96,7 +96,7 @@ weakest margins `1` and `-1`, deficits `0` and `1`; catalogue
 counted at nine, two modes on the financial leg, governance
 cycle on coordination; `boundary_sharp` at `ε = 1/10` (margin
 `0` holds, margin `-(1/10)` fails); and
-`aggregate_unbounded_despite_failure_NEGATIVE` at bound `100` —
+`aggregate_unbounded_despite_failure_NEGATIVE` at bound `100`,
 a state clearing aggregate `100` with the physical leg failing
 and the other three holding. All headline hypotheses are
 discharged at these concrete numbers.
@@ -129,7 +129,7 @@ Stage 1262 (`ConcentrationBounds`), Stage 1285
 Stage 1267 (`AmendmentCycles`). Cited statements are used as
 proved there, not re-derived. No draft module is imported.
 
-Not claimed: that the atlas is exhaustive — modes outside the
+Not claimed: that the atlas is exhaustive, modes outside the
 nine entries, joint modes beyond the one simultaneous-failure
 NEGATIVE, and boundaries stated only in stage notes are not
 catalogued, and no completeness theorem is stated or implied.
@@ -139,7 +139,7 @@ canonical economy take any stated value. Any empirical claim.
 
 ## Gaps and CI risks
 
-Gaps: PARTIAL as above — canonical-economy keying of the
+Gaps: PARTIAL as above, canonical-economy keying of the
 margins pending Stage 1317 integration; catalogue not
 exhaustive and not a census of the 236 NEGATIVE notes; joint
 failure modes uncatalogued beyond the one NEGATIVE; no

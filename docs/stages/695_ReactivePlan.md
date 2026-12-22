@@ -1,4 +1,4 @@
-# Stage 695 — ReactivePlan
+# Stage 695: ReactivePlan
 
 Status: PARTIAL
 
@@ -13,8 +13,8 @@ Environments that react to the household's own plan (677 open item; conceptual b
 4. The atomistic case (environment unaffected by the household) is 694.
 
 ## Not claimed / OPEN
-- Reactions that depend on wealth size (a large household moving prices) — OPEN.
-- A closed form for the value coefficient C(n, e) — OPEN.
+- Reactions that depend on wealth size (a large household moving prices). OPEN.
+- A closed form for the value coefficient C(n, e). OPEN.
 
 ## Update 2026-12-02
 No closed form is expected for the value coefficient under general or persistent reaction. It solves a nonlinear

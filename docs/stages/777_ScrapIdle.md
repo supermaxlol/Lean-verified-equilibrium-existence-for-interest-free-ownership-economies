@@ -1,4 +1,4 @@
-# Stage 777 — ScrapIdle: scrapping idle units
+# Stage 777: ScrapIdle: scrapping idle units
 
 Status: PROVED
 

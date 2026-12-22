@@ -37,7 +37,7 @@ revenue.
 - `private_underinvestment`: with spillover in `(0, 1)`,
   privately optimal research is exactly the fraction
   `1 - spillover` of the socially optimal intensity, hence
-  strictly below it — the underinvestment wedge, quantified.
+  strictly below it, the underinvestment wedge, quantified.
 - `adoption_threshold_iff`: adoption weakly profitable iff
   `step ≥ 1 + adoptionCost / productivity`; threshold rises
   with adoption cost. Invention and adoption are separate
@@ -145,4 +145,4 @@ optimal-research and balanced-rate identities,
 witness `norm_num` computations over the unfolded
 definitions.
 
-Fix note. `headline_witness` applies `research_optimum` and `private_underinvestment` at the witness economy. `headline_NEGATIVE` drops positive research cost. Status stays PARTIAL. OPEN: research labour under a resource constraint. Pair already present on re-check (2026-12-21 backfill): no formal change this round, note only. Corrected count: 3 NEGATIVE theorems in total (2 stage NEGATIVEs above plus `headline_NEGATIVE`); 30 declarations, each with a qualified `#print axioms`. Not compiled locally this round; no compile claim — CI verdict is the parent's to obtain. Label remains PARTIAL, not upgraded.
+Fix note. `headline_witness` applies `research_optimum` and `private_underinvestment` at the witness economy. `headline_NEGATIVE` drops positive research cost. Status stays PARTIAL. OPEN: research labour under a resource constraint. Pair already present on re-check (2026-12-21 backfill): no formal change this round, note only. Corrected count: 3 NEGATIVE theorems in total (2 stage NEGATIVEs above plus `headline_NEGATIVE`); 30 declarations, each with a qualified `#print axioms`. Not compiled locally this round; no compile claim. CI verdict is the parent's to obtain. Label remains PARTIAL, not upgraded.

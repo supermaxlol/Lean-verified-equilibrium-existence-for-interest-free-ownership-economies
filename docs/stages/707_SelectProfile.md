@@ -1,4 +1,4 @@
-# Stage 707 — SelectProfile
+# Stage 707: SelectProfile
 
 Status: PROVED
 

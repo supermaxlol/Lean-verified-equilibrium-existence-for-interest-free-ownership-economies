@@ -28,7 +28,7 @@ ownership.
 - `admission_decision_form` (attest): decision form and
   versioning; unauthorised reports ignored before and after the
   change (`unauthorised_ignored` at both sets); an on-time
-  authorised quorum recognises any event (`false_recognised` —
+  authorised quorum recognises any event (`false_recognised`,
   admitting a dishonest attester re-opens the channel), an honest
   quorum certifies only truth (`honest_quorum_true`); joint
   attestation error stays at or above the common-mode floor at

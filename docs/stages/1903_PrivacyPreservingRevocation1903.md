@@ -1,4 +1,4 @@
-# Stage 1903 — PrivacyPreservingRevocation1903
+# Stage 1903: PrivacyPreservingRevocation1903
 
 Module: `PrivacyPreservingRevocation1903.lean` (rebuild1897-1904, Wave III). Label: **PARTIAL**
 (conditional crypto; in-model legs proved, gaps in fields 5/8/12). Counts
@@ -30,9 +30,9 @@ Wave III table + Theorem A + tests table): item confirmed against task steer.
    exactly the objects/results above.
 2. Ontologies and relation: PrivateEligibility Wave III ontology
    (credential, holder, issuer entry, predicate/range, context, status
-   snapshot), `UNVERSIONED — registry debt` (no registry identifier
+   snapshot), `UNVERSIONED, registry debt` (no registry identifier
    invented). Relation: composition within the wave (field 11); Waves I-II ontologies imported at 1897 (both capstones) and bridged by explicit bridge predicates (1897/1901/1902/1903, composed 1904), not identified; Phase A-B audited in the overlap audit.
-3. Context: none specified — abstract model. No claim about any real
+3. Context: none specified, abstract model. No claim about any real
    person, issuer, institution or deployed system may be drawn.
 4. Definitions: load-bearing definitions in Built above;
    operational-in-model, stipulative as a model of real credentials.
@@ -55,7 +55,7 @@ Wave III table + Theorem A + tests table): item confirmed against task steer.
    Snapshot distribution/authentication, fetching metadata correlation (Wave V), accumulator construction.
 9. Witness: witness_1903: epoch10 snapshot revoking 8,9; witnessCred live, view (10,true,424242). Single canonical credential family by design
    (common-path requirement); heterogeneity not claimed.
-10. NEGATIVEs: (a) dropped-hypothesis — revocation_drop_NEGATIVE: revoked id 8/9 reject; stale epoch 11 rejects live credential. No declared field
+10. NEGATIVEs: (a) dropped-hypothesis, revocation_drop_NEGATIVE: revoked id 8/9 reject; stale epoch 11 rejects live credential. No declared field
     silently inert; every context/scope/bound field is shown
     load-bearing or its residue stated.
 11. Composition and imports: 1902 ProofContext composed for context-independence; Phase A 1816/1815 audited; 1886 bridge done: status/validity bridge StatusValidityBridge1903: StatusSnapshot/checkStatus to 1886 ValidityWindow/CredentialValidAt (preserved checked time and credential identity via 1897 bridge; lost accumulator/other revoked ids and exact issuance/expiry/suspension times; neither leg implies the other); no superseded draft, 0 keep. Method: manual proof-term reading
@@ -77,12 +77,12 @@ Wave III table + Theorem A + tests table): item confirmed against task steer.
     four tests re-run; decision record: Wave III rebuild follows
     recovered governing plan over superseded index drafts (0 keep);
     reversal criterion is governing-plan change by shehzad.
-16. Empirical claim made: none — no empirical claim made.
+16. Empirical claim made: none, no empirical claim made.
 17. Representational-adequacy requirements: adequacy would require a
     concrete scheme's assumption registry, error bounds and measured
     prover/verifier costs showing the named distinctions; revision
     trigger is evidence a stage distinction cannot represent a real
     presentation state. No falsifier invented for in-model results.
-18. Changed statements: programme-level restatement — superseded
+18. Changed statements: programme-level restatement, superseded
     index-based stage 1903 topic replaced by recovered-plan Wave III
     objective; label PARTIAL retained, no upgrade. Wave III to Wave I/II rewire 2026-12-19: fields 2/4/11/13 updated. Baseline 2026-12-19.

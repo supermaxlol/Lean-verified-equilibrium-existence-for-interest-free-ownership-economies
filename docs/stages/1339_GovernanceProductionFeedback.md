@@ -11,7 +11,7 @@ obstructions showing it cannot be derived from the menu alone.
 
 ## Results
 
-- `FeedbackClosure`: one-step condition — from any good state
+- `FeedbackClosure`: one-step condition, from any good state
   carrying prescribed shares, a derived step (`DerivedRegime`,
   `Step'`) lands back in the good set with constitution/access
   exactly the Stage 1266 `govSuccessor` and next prescribed shares.
@@ -30,7 +30,7 @@ obstructions showing it cannot be derived from the menu alone.
   `θ * expenditure = γ * output` at positive output, unit-cost
   price, viability floors along the governed path.
 - `compatibility_necessary_conditions`: any compatible path, every
-  date — successor constitution status quo or decisive amendment,
+  date, successor constitution status quo or decisive amendment,
   successor access status quo or `AdmitsVote` application, shares
   by `ConstrainedShares.stepK`, issuance rule `par.lam` or ballot
   at `par.lo`.
@@ -49,7 +49,7 @@ obstructions showing it cannot be derived from the menu alone.
   access successor = preference-based `accessSuccessor`; closed
   regime persists against incumbents (1268 `closed_no_reopening`).
 - Witnesses: `feedback_closure_witness` (1256 stationary economy,
-  singleton menu, agenda outside menu — degenerate, labelled;
+  singleton menu, agenda outside menu, degenerate, labelled;
   compatibility derived by principal theorem);
   `governed_feedback_witness` (1270 witness, challenger adopted,
   governance moves, median NEGATIVE attached).
@@ -60,7 +60,7 @@ obstructions showing it cannot be derived from the menu alone.
 |---|---|
 | Menu, agenda, voting rule, payoff channels, discount (inside `GovernanceGame`) | Supplied (1253/1266) |
 | Prescribed share path `game.shares` | Supplied; production generating it is part of closure |
-| `FeedbackClosure` (one-step realisation of governance successor) | Supplied — the localised remainder; not derivable from menu alone (version obstruction, median refusal) |
+| `FeedbackClosure` (one-step realisation of governance successor) | Supplied, the localised remainder; not derivable from menu alone (version obstruction, median refusal) |
 | Good set inside invariant domain, initial state/shares | Supplied hypotheses |
 | `GovernedCompatibility` (whole path) | **Derived** from closure + share prescription |
 | Governed equilibrium, subgame perfection, value-sum | Derived (via 1270 principal) |
@@ -137,7 +137,7 @@ already in `formal/GovernanceProductionFeedback.lean`
 stationary `Fin 1` economy, singleton game and good set `{s0}` with
 derived `FeedbackClosure`; principal NEGATIVE
 `negative_version_mismatch_blocks` drops the successor-version
-condition — a successor constitution with version neither current
+condition, a successor constitution with version neither current
 nor current `+ 1` is unreachable by any derived step, so menu-only
 derivation without closure is false. Three NEGATIVEs and three
 witnesses (`feedback_closure_witness`,

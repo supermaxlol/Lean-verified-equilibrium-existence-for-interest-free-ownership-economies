@@ -3,7 +3,7 @@
 File: `formal/FirmEntryExitAndCapacity.lean` (930 lines; 27 declarations including the
 `FirmCapacityEq` structure, 27 qualified `#print axioms` lines; imports
 `ComputeOperatorEntryExit`, `OperatorCapacityInvestment`, `LongRunComputeIndustryEquilibrium`,
-`ComputeReplacementPolicy`, `HardwareObsolescenceShocks`, `Mathlib.Tactic` — all landed
+`ComputeReplacementPolicy`, `HardwareObsolescenceShocks`, `Mathlib.Tactic`, all landed
 modules, no draft imports). Status: **PARTIAL**, draft, integrated in v2.32.
 
 Closure-map target (Milestone 7, firms/production/markets): base Stage 1157 entry/exit
@@ -41,7 +41,7 @@ is the named open interface.
 * `hysteresis_band_in_firm_eq_NEGATIVE` (NEGATIVE): salvage below entry cost gives a nonempty
   band of rents triggering neither entry nor exit, of width exactly `(F j - S j) / T`. Rent
   does not pin activity; history does. `band_collapses_at_equal_salvage`: width zero at `S j =
-  F j`, strictly increasing in the wedge — sunkness alone measures the history dependence.
+  F j`, strictly increasing in the wedge, sunkness alone measures the history dependence.
 * `zero_charge_active_forces_nonpos_salvage`: active firm, positive capacity, zero reproduction
   charge ⇒ `p = c j` and `S j ≤ 0` (`zero_profit_boundary` cited); positive salvage at
   marginal-cost pricing is unstable to exit.
@@ -75,7 +75,7 @@ is the named open interface.
 * `split_not_pinned_NEGATIVE` (NEGATIVE): splits `![1, 0]` and `![0, 1]` on two identical firms
   are both joined equilibria at the same price and total, different capacity vectors.
   Aggregates pinned, holder not. `entry_active_set_not_pinned_NEGATIVE` (NEGATIVE): Stage 1157
-  `active_set_not_pinned` restated — costless entry also leaves who is active unpinned.
+  `active_set_not_pinned` restated, costless entry also leaves who is active unpinned.
 * `firm_entry_exit_capacity_headline`: accounts, active price and salvage cover, inactive
   bounds and the hysteresis band at one tuple.
 * `witness_1349`, `witness_1349_accounts`: explicit two-firm instance, one active (unit

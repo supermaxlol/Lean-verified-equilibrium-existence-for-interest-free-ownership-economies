@@ -1,4 +1,4 @@
-# Stage 2036 — FinancialGatePowerCaseStudy2036
+# Stage 2036: FinancialGatePowerCaseStudy2036
 
 Module: `FinancialGatePowerCaseStudy2036.lean` (rebuild2033-2040, Wave X power). Label: **PARTIAL**
 (conditional; in-model legs proved, gaps in fields 5/8/12). Counts
@@ -34,11 +34,11 @@ and every canonical value is a stipulated placeholder.
    real dataset, institution or population.
 2. Ontologies and relation: PowerEmpirical Wave X ontology over imported
    PowerArchitecture/EpistemicPower/InstitutionalAccessControl and case
-   machinery, `UNVERSIONED — registry debt` (no registry identifier
+   machinery, `UNVERSIONED, registry debt` (no registry identifier
    invented). Relation: composition on one canonical path (field 11);
    bridged types are not identified. Name collisions recorded in
    OVERLAP_AUDIT_2033_2040.md.
-3. Context: none specified — abstract model. No claim about any real
+3. Context: none specified, abstract model. No claim about any real
    person, bank, platform, institution, jurisdiction or period may be drawn.
 4. Definitions: load-bearing definitions in Built above; stipulative
    in-model, operational only as a proposed study specification, descriptive
@@ -60,7 +60,7 @@ and every canonical value is a stipulated placeholder.
 9. Witness: witness_2036 on the single canonical path, applying the headline;
    heterogeneity beyond canonical actors/cohorts not claimed, and the
    aggregate-ontology clause is noted where aggregation is the NEGATIVE.
-10. NEGATIVEs: (a) dropped-hypothesis — financial_gate_leg_drop_NEGATIVE, named leg dropped in the
+10. NEGATIVEs: (a) dropped-hypothesis, financial_gate_leg_drop_NEGATIVE, named leg dropped in the
     same model; translation-loss/definitional-absence legs where stated in
     the module. No declared field silently inert; each leg shown to matter.
 11. Composition and imports: 2004 informationToAccessPower2004_PARTIAL (operative gate, accessUnits, recognition without access) and 2005 verificationToRecognitionPower2005_PARTIAL composed in headline; 2035/2034 design/record legs composed. Method: manual proof-term reading
@@ -74,8 +74,8 @@ and every canonical value is a stipulated placeholder.
 13. Translation and loss audit: ids and model units have no exchange rate
     to real wealth, authority, health or options; aggregate restatements
     lose distributional state (exhibited at 2039). No ledger entry claimed;
-    `no translation — untranslated coexistence, debt` for real-world readings.
-14. Revision procedure (in-model): none — absence disclosed, except
+    `no translation, untranslated coexistence, debt` for real-world readings.
+14. Revision procedure (in-model): none, absence disclosed, except
     inherited appeal/amendment routes composed in case legs; contestability
     of classifications inside this model is not established.
 15. Revision procedure (research): definitions revisable by programme
@@ -83,7 +83,7 @@ and every canonical value is a stipulated placeholder.
     four tests re-run; decision record: Wave X follows the recovered
     governing plan; reversal criterion is governing-plan change by
     shehzad or a counterexample to a separation claim.
-16. Empirical claim made: none — no empirical claim made. The module
+16. Empirical claim made: none, no empirical claim made. The module
     states formal requirements a study must satisfy and conditional
     implications of a specified model, stated so a real study could fail them.
 17. Representational-adequacy requirements: adequacy would require
@@ -92,7 +92,7 @@ and every canonical value is a stipulated placeholder.
     revision trigger is field evidence that eligibility/collateral rules do not bind as specified, or that appeal routes reverse at rates the model excludes.
     No falsifier invented for in-model results; simulation numbers, if any
     are later produced, are exploration, never proved facts.
-18. Changed statements: programme-level restatement — Wave X built from
+18. Changed statements: programme-level restatement. Wave X built from
     the recovered governing plan as formal empirical requirements, not as
     empirical findings; label PARTIAL retained, no upgrade. Baseline 2026-12-19.
 

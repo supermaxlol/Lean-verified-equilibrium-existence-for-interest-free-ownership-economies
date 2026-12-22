@@ -1,4 +1,4 @@
-# Stage 1617 — JointEquilibriumTuple
+# Stage 1617: JointEquilibriumTuple
 
 # Joint equilibrium tuple (Stage 1617)
 

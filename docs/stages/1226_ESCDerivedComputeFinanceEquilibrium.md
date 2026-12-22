@@ -35,7 +35,7 @@ receipts plus primary proceeds), replacement inside settled
 receipts, distribution non-negative. Recognised claims, secondary
 trade and right prices never appear on the funding side.
 
-- `esc_equilibrium_exists_restricted`: under the stage conditions —
+- `esc_equilibrium_exists_restricted`: under the stage conditions,
   optimal evidence quality exists (Stage 1218
   `optimal_quality_exists`, net-value form), the deterrence budget is
   financed (Stage 1220 `deterrence_budget_exact`), the subscription
@@ -212,7 +212,7 @@ Imports: `ComputeEventRevenueLedger`,
 `EscrowSnapshot`, `DisputeFinality`, `EventEconomy`, `ShockIncidence`,
 `PrimaryEscrow`, `AdversarialEvidenceGE`, `ChallengeRound`,
 `CoalitionChallenge`, `ComputeReplacementPolicy`, `NoArbitrageIssue`
-— each used by name in the module. 14 declarations (1 structure, 5
+: each used by name in the module. 14 declarations (1 structure, 5
 definitions, 8 theorems) after the backfill pair; 10 before it
 (1 structure, 3 definitions, 6 theorems), `#print axioms` on each. Manifest, lakefile
 and axiom-log entries follow CI confirmation at the wave boundary.

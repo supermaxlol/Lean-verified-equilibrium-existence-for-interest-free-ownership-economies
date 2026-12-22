@@ -1,4 +1,4 @@
-# Release v2.31 — 2026-12-16
+# Release v2.31: 2026-12-16
 
 Stages up to 1316 integrated. 1,162 Lean modules, 9,323 audited
 declarations. Fresh CI build of the whole library: 0 errors,

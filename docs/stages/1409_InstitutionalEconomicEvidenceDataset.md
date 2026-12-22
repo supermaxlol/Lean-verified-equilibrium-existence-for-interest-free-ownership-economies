@@ -77,7 +77,7 @@ tolerance. Nothing collected, sampled, cleaned or linked.
   completeness, reproduction rates unchanged; coverage ·
   eligible = included.
 - `institutional_economic_evidence_dataset` (headline):
-  under accounting/reproduction/tolerance conditions —
+  under accounting/reproduction/tolerance conditions,
   eligible and included splits each stated way, version
   change accounts for included, reproduction returns it,
   coverage residual in tolerance, missing cells = expected
@@ -141,7 +141,7 @@ deduplication, missingness mechanisms, measurement error,
 disclosure control; join to landed GE; no real numbers.
 
 CI risk: stage integrated, integrated in v2.32; no local Lean
-toolchain claim — first full check is integration build +
+toolchain claim, first full check is integration build +
 axiom harvest. Main risks: `EvidenceInterface` citations
 with implicit `{A}`/`[Fintype A]` and `@`-explicit instance
 arguments; `OwnershipDistribution` citations with implicit

@@ -1,4 +1,4 @@
-# Stage 1254 — InvariantDomainAndTruncation
+# Stage 1254: InvariantDomainAndTruncation
 
 **Label: PARTIAL.** 27 declarations, `#print axioms` on each. Draft,
 compiled in the library; CI compiles the integrated library. Manifest, lakefile and
@@ -10,7 +10,7 @@ The domain on which Stages 1248–1253 generate the consistency
 conditions: invariant under the joined successor construction, with
 truncation caps derived from domain bounds and the terminal floor as
 domain membership. Repairs Stage 1247's vacuity finding
-constructively — consistency is derived on `InvariantStates`, not
+constructively, consistency is derived on `InvariantStates`, not
 quantified over all feasible states.
 
 ## Definitions
@@ -30,10 +30,10 @@ quantified over all feasible states.
 
 ## Theorems
 
-1. `domain_nonempty_witness` — explicit instance (two types, unit
+1. `domain_nonempty_witness`, explicit instance (two types, unit
    stocks, `Cstar = 1/4 ≤ 1`, singleton menu, bounds all unit/zero)
    in the domain. General-parameter nonemptiness not claimed.
-2. `successor_preserves_domain` — joined successor (`StepWith` +
+2. `successor_preserves_domain`, joined successor (`StepWith` +
    Stage 1252 `stepStocks` + Stage 1253 `ruleSuccessor`) preserves
    every clause at: investment intervals
    `invG ∈ [δ·Kmin, δ·Kmax]`, `invC ∈ [outflow·Kcmin, outflow·Kcmax]`
@@ -41,23 +41,23 @@ quantified over all feasible states.
    lower bound), Stage 1252 solvency conditions plus floor
    conditions, menu-range hypothesis. Shares via many-saver
    `step_simplex` at either rule (`votedRule` bounds cited).
-3. `truncationOf` / `truncation_derived` — caps from bounds, price
+3. `truncationOf` / `truncation_derived`, caps from bounds, price
    box degenerate at unit cost (Stage 1247 degeneracy + Stage 1250
    price identification), domain states Stage 1238 feasible at the
    derived truncation, fundable-interval equivalence at domain caps
    (Stage 1251 `fundable_interval`).
-4. `terminal_floor` — capacity/cash/reserve floors, non-negative
+4. `terminal_floor`, capacity/cash/reserve floors, non-negative
    Stage 1246 `viabilitySlack` under the budget/stocks
    identification, Stage 1156 `viable_iff_cumulative` in quantified
    form.
-5. `domain_not_attracting` (NEGATIVE) — Stage 1238
+5. `domain_not_attracting` (NEGATIVE). Stage 1238
    `feasible_not_viable` transported: feasible stepping paths fall
    below any positive `Kcmin`; Stage 1185 `clearing_not_stability`
    two-cycle non-convergence. Basin question open.
-6. `return_regime_not_in_domain` (NEGATIVE) — Stage 1251
+6. `return_regime_not_in_domain` (NEGATIVE). Stage 1251
    `equalisation_not_persistent` restated: no return clause enters
    the domain.
-7. `domain_regressions` — Stage 1175 `stationary_unique` (stationary
+7. `domain_regressions`. Stage 1175 `stationary_unique` (stationary
    stocks in domain pinned by parameters); Stage 1190
    `band_invariant_compute` as compute bound pair in path form.
 

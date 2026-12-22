@@ -1,8 +1,8 @@
-# Stage 829 — ReserveChoice (which capacity and reserve pay every claim on every path)
+# Stage 829: ReserveChoice (which capacity and reserve pay every claim on every path)
 
-Status: PROVED (the formal header carries no explicit status label — mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded)
+Status: PROVED (the formal header carries no explicit status label, mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded)
 
-File: [`formal/ReserveChoice.lean`](../../formal/ReserveChoice.lean) (8 theorems and 1 definition; imports RepeatedShocks). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for all declarations, but their audit output is not in evidence.
+File: [`formal/ReserveChoice.lean`](../../formal/ReserveChoice.lean) (8 theorems and 1 definition; imports RepeatedShocks). Status: **not compiled in this backfill round**, no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for all declarations, but their audit output is not in evidence.
 
 ## Setting
 

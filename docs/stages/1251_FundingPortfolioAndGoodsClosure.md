@@ -1,4 +1,4 @@
-# Stage 1251 — Funding, portfolio and goods closure
+# Stage 1251: Funding, portfolio and goods closure
 
 **Label: PARTIAL.** Integrated in v2.31, compiled in the library; CI compiles the integrated library. Manifest, lakefile and axiom-log entries follow CI
 confirmation.
@@ -20,7 +20,7 @@ investment is `alloc`, compute cash the residual. The goods
 identity pins the required split; attainability is then an exact
 corner-or-equalisation condition. If it fails, the absorber must
 move (distribution, retained, price regime, expenditure target)
-— stated, not solved by fiat.
+: stated, not solved by fiat.
 
 ## Declarations (14)
 
@@ -31,29 +31,29 @@ slack-price hypothesis `resource = γ * Y`).
 
 Theorems:
 
-- `funding_by_construction` — Stage 1173 `Funding` assembled,
+- `funding_by_construction`. Stage 1173 `Funding` assembled,
   `ph * invCOf = funds - alloc`, non-negativity, no external
   funds cited.
-- `goods_identity_iff_alloc_required` — goods identity iff
+- `goods_identity_iff_alloc_required`, goods identity iff
   `alloc = allocRequired`; at slack price required split is
   `(1 - γ / θ) * Y`; pure goods gap Walras value is itself
   (Stage 1243 `walrasValue`).
-- `theta_lt_gamma_no_closure` (NEGATIVE) — `θ < γ`, `Y > 0`
+- `theta_lt_gamma_no_closure` (NEGATIVE), `θ < γ`, `Y > 0`
   forces required split negative; no portfolio selection closes
   goods at slack price. Sign condition `γ ≤ θ` named.
-- `alloc_attainable_iff` — required split optimal iff feasible
+- `alloc_attainable_iff`, required split optimal iff feasible
   and corner matches return direction or returns equalise;
   interior forces `Rg = Rc`, corners force the inequalities.
-- `fundable_interval` — successor bounds (goods cap, compute
+- `fundable_interval`, successor bounds (goods cap, compute
   cash cap, replacement floor) feasible for some split iff an
   explicit interval is non-empty; condition for Stage 1254.
-- `retained_distribution_split` — distribution meeting spending
+- `retained_distribution_split`, distribution meeting spending
   plus retained meeting fundable minimum fit surplus after
   reserve top-up iff one surplus bound holds.
-- `equalisation_not_persistent` (NEGATIVE) — exhibited returns:
+- `equalisation_not_persistent` (NEGATIVE), exhibited returns:
   interior split optimal under equalisation, suboptimal under
   either strict gap.
-- `closure_regressions` — Stage 1182 `stationary_portfolio` and
+- `closure_regressions`. Stage 1182 `stationary_portfolio` and
   Stage 1209 `funding_split_of_supplied_funds` as special cases.
 
 ## Corrections to the design sketch

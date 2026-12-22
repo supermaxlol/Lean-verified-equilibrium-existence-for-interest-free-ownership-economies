@@ -1,4 +1,4 @@
-# Stage 1660 — MultiSectorJointEquilibrium
+# Stage 1660: MultiSectorJointEquilibrium
 
 # Multi-sector joint equilibrium (Stage 1660)
 

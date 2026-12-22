@@ -1,4 +1,4 @@
-# Stage 779 — DisputeCost: the cost of disputes in the claims pool
+# Stage 779: DisputeCost: the cost of disputes in the claims pool
 
 Status: PROVED
 

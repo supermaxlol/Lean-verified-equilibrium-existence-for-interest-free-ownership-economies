@@ -1,4 +1,4 @@
-# Overlap audit — Wave IX countervailing power (2025–2032)
+# Overlap audit: Wave IX countervailing power (2025–2032)
 
 Plan read verbatim entire: `FULL_PLAN_1961_2040_RECOVERED.md`
 (Wave IX + Parts I–X) with `ROIE_SPECIFICATION.md` v1.1.
@@ -25,13 +25,13 @@ captured negative; Parts V/VII.
   unshared_standard_NEGATIVE`. New: `ProviderAccess/
   EffectiveCompetition`. Bridge only: 1831 alternative gate
   paths, 1834 critical gates, 1835 resilience, 1851 gamma
-  concentration — network/measure forms, not re-derived.
+  concentration, network/measure forms, not re-derived.
 - 2027: 1978 `visibleFields/surveillanceReach/
   dataAccessAndSurveillance1978_PARTIAL`; 1827 `CanAccess/
   data_boundary_no_cross_purpose`; 1870 `recordedSpend/
   disclosure_no_weight_effect/l8InstitutionalInterventions1870_PARTIAL`.
   New: `DataRight/DataRightRespected`. Bridge only: 1824
-  projection, 1945/1946 privacy, 1950 audit — credential form.
+  projection, 1945/1946 privacy, 1950 audit, credential form.
 - 2028: 1990 `SubstantivelyIndependent/selfDependence/
   commonDependence/sharedFunderDependence/FormallySeparated/
   authoritySeparation1990_PARTIAL/formal_not_substantive_NEGATIVE/
@@ -74,7 +74,7 @@ Compiled prior capstones imported directly: 1968, 1992, 2000.
 Wave VIII 2024, Wave VII 2016, Wave VI 2008 not compiled at
 drafting (rebuild2001-2008 oleans 2001–2004 only,
 rebuild2009-2016 oleans empty, no rebuild2017-2024 oleans for
-2022–2024 at drafting) — not imported.
+2022–2024 at drafting), not imported.
 `PowerDistributionViabilityCapstone2024Headline` (2025) states composed legs;
 rewire: import 2024 in 2025 when compiled, replace interface
 with its headline, restate 2032 interface leg only.

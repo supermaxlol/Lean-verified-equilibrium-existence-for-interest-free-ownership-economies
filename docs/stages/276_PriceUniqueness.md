@@ -1,4 +1,4 @@
-# Stage 276 — The ownership state prices are the only supporting prices
+# Stage 276: The ownership state prices are the only supporting prices
 
 Status: PROVED
 
@@ -7,9 +7,9 @@ Lean 4.35 / Mathlib, 4 audited declarations, all `[propext, Classical.choice, Qu
 Setting: states `S`, weights `π`, a felicity `u` differentiable on the positive reals
 with derivative `m`, strictly positive prices `p`.
 
-- `foc` — if a strictly positive bundle `x` is optimal among strictly positive bundles
+- `foc`, if a strictly positive bundle `x` is optimal among strictly positive bundles
   costing no more than itself, then `π s * m (x s) / p s` is the same in every state.
-- `price_proportional` — if the optimal bundle is a share `w * Y s` of output and
+- `price_proportional`, if the optimal bundle is a share `w * Y s` of output and
   `m (w * y) = h w * m y` with `h w ≠ 0`, then
   `p s * (π t * m (Y t)) = p t * (π s * m (Y s))` for all states `s`, `t`.
 

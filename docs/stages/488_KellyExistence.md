@@ -14,7 +14,7 @@ state is covered (`∀ s, ∃ j, R s j > 0`), prices `q j > 0` and savings `S > 
 - `wealth_le`: every affordable portfolio has state wealth at most `M = Σ_s Σ_j R s j S/q_j + 1`.
 - `wealth_floor`: an affordable portfolio with positive wealth and expected log utility at least that
   of the equal-spending portfolio `u⁰` has wealth at least `exp((EU(u⁰) − log M)/π_s)` in state `s`.
-- `kelly_exists`: there is a portfolio satisfying `Kelly π R S q u` — nonnegative, full budget,
+- `kelly_exists`: there is a portfolio satisfying `Kelly π R S q u`, nonnegative, full budget,
   positive wealth, `resv_j ≤ q_j` for all `j`, with equality where `u_j > 0`.
 - `kelly_exists_optimal`: the same portfolio maximises expected log utility over all affordable
   portfolios with positive wealth (stage 483, `kelly_kkt_optimal`).

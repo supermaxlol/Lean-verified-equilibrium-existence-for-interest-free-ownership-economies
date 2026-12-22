@@ -1,4 +1,4 @@
-# Stage 2026 — CompetitionAndInteroperabilityPower (Wave IX, PARTIAL)
+# Stage 2026: CompetitionAndInteroperabilityPower (Wave IX, PARTIAL)
 
 Plan confirmation (FULL_PLAN_1961_2040_RECOVERED.md read verbatim
 entire with ROIE_SPECIFICATION.md): 2025 collective bargaining, 2026 competition/interoperability, 2027 public info/data rights, 2028 independent audit (substantive independence 1990), 2029 constitutional division, 2030 democratic agenda/participation, 2031 appeal/correction/remedy (1837-44), 2032 capstone; L8 seven questions per intervention, conditional theorem reduce cross-domain concentration preserving coordination, countervailing can be captured negative, Parts V/VII. This stage:
@@ -11,12 +11,12 @@ assumed to work.
    this mechanism in-model, no real institution/population result.
 2. Ontologies and relation: institutional-access ontology of
    Stages 1813-1880 plus Wave IX countervailing-power ontology
-   (`UNVERSIONED — registry debt`; seed entry: Wave IX
-   countervailing power over the canonical path) — relation
+   (`UNVERSIONED, registry debt`; seed entry: Wave IX
+   countervailing power over the canonical path), relation
    `composition` (earlier theorems applied inside this stage on
    the same path). No second identity/gate/contract/authority
    ontology (plan Part V).
-3. Context: none specified — abstract model. Consequence: no
+3. Context: none specified, abstract model. Consequence: no
    institutional validity beyond the model's own rules; no claim
    about any real jurisdiction, institution or period.
 4. Definitions: load-bearing definitions in the module docstring;
@@ -65,7 +65,7 @@ assumed to work.
 12. Representational limitations: stipulated lists, indices and
     thresholds; no strategic behaviour, informal power, or
     measurement error; excluded parties bear no modelled cost.
-13. Translation and loss audit: no translation — untranslated
+13. Translation and loss audit: no translation, untranslated
     coexistence, debt, for not-yet-built Waves VI-VIII capstones
     (2008/2016/2024; interface+rewire in Stage 2025); bridges to
     earlier predicates are definitional composition on the same
@@ -74,23 +74,23 @@ assumed to work.
     preservation: preserved.
 14. Revision procedure (in-model): appeal route is Stage
     1837-1844 meaningful appeal, composed in 2031; otherwise
-    none — absence disclosed for parties outside that route.
+    none, absence disclosed for parties outside that route.
 15. Revision procedure (research): revise only with the full
     plan text and ROIE spec, re-audit overlap and four tests,
     recompile the wave chain; no ontology decision recorded.
-16. Empirical claim made: none — no empirical claim made.
+16. Empirical claim made: none, no empirical claim made.
 17. Representational-adequacy requirements: evidence would be
     measured membership, providers, access, dependence channels,
     assent, participation and appeal outcomes in a named
     institution set; revision trigger: a case where the modelled
     legs hold but concentration/coordination move oppositely.
     No falsifier invented for in-model theorems.
-18. Changed statements: none — first specification, baseline
+18. Changed statements: none, first specification, baseline
     2026-12-19. Additions outside earlier headlines recorded in
     OVERLAP_AUDIT_2025_2032.md.
 
 Four tests: witness (A), dropped-hypothesis NEGATIVE (B),
-composition (C, named above), hollow audit (D) — all in the
+composition (C, named above), hollow audit (D), all in the
 module. L8 seven questions answered per intervention in the
 module's InterventionAudit instance. Counts 0 closed-conditional
 / 2 NEGATIVE-bounded / 10 PARTIAL unchanged. Merged to main;

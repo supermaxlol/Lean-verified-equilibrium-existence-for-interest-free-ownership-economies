@@ -1,4 +1,4 @@
-# Stage 710 — ResaleFriction
+# Stage 710: ResaleFriction
 
 Status: PROVED
 

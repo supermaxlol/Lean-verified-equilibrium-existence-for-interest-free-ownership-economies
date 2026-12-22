@@ -1,4 +1,4 @@
-# Stage 703 — MasterLoop
+# Stage 703: MasterLoop
 
 Status: PARTIAL
 

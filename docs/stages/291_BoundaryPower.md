@@ -1,4 +1,4 @@
-# Stage 291 — Boundary allocations: every power utility, and a corner without Inada
+# Stage 291: Boundary allocations: every power utility, and a corner without Inada
 
 Status: PROVED
 

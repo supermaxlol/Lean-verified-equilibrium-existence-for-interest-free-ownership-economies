@@ -1,4 +1,4 @@
-# Stage 275 — Every efficient interior allocation is a division of ownership
+# Stage 275: Every efficient interior allocation is a division of ownership
 
 Status: PROVED
 
@@ -9,7 +9,7 @@ Setting: states `S`, probabilities `π s > 0`, output `Y s > 0`, a common felici
 positive marginal utility `m`, the strict supergradient inequality
 `u a < u b + m b * (a - b)` for `a ≠ b`, and homogeneity `m (w * y) = h w * m y`.
 
-- `efficient_is_ownership` — if a strictly positive allocation `x` uses exactly output
+- `efficient_is_ownership`, if a strictly positive allocation `x` uses exactly output
   and no strictly positive feasible allocation makes everyone at least as well off and
   someone strictly better off, then there are shares `w i > 0` summing to one with
   `x i s = w i * Y s` in every state.

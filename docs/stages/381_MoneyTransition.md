@@ -72,7 +72,7 @@ hypothesis is checked and `path_exists` is applied. NEGATIVE:
 `path_exists_NEGATIVE` drops the named hypothesis `h1 : m0 ≤ ms` with
 initial balances `m0 = 1` above the stationary point; every other
 hypothesis holds, but by `no_path_above` no equilibrium path starts there
-at all. Composition: OPEN across stages — the file is Mathlib-only and
+at all. Composition: OPEN across stages, the file is Mathlib-only and
 restates the stage 377 economy rather than importing it; inside the file
 `path_exists` is proved from `sign_below` and `next_exists`. Hollow: the
 path, its starting value and antitonicity are derived by the headline,

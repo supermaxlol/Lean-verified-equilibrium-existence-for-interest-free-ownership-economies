@@ -9,7 +9,7 @@ only (1153, 1154, 1157, grep-verified in `lean-work/formal/`).
 ## Model
 
 `FirmPopulation J`: per firm productivity `θ j`, fixed cost, capacity,
-entry cost, salvage value — dispersion in all five at once. At output
+entry cost, salvage value, dispersion in all five at once. At output
 price `p` and common input price `w`, unit variable cost is `w / θ j`
 (Stage 1153's proportional-productivity slice), operating surplus at
 capacity is `(p - w / θ j) * capacity j - fixedCost j`, and a firm is
@@ -30,7 +30,7 @@ productivity.
   capacity, selection is upward closed in productivity.
 - `entry_threshold_heterogeneity`: at equal productivity and
   capacity, strictly lower fixed cost is strictly separated by some
-  price — low-fixed-cost firm active, high-fixed-cost firm inactive.
+  price, low-fixed-cost firm active, high-fixed-cost firm inactive.
   Productivity alone does not determine who is in.
 - `entry_exit_thresholds_differ`: Stage 1157 amortised thresholds
   `entryCost j / T`, `salvage j / T` differ across firms whenever
@@ -47,7 +47,7 @@ productivity.
   strictly more productive firm `j` preserves total shares and raises
   aggregate productivity by exactly `δ * (θ j - θ i)`.
 - `cited_heterogeneous_base_beside_headline`: landed legs cited whole with named
-  arguments — 1153 `proportional_productivity`, 1154
+  arguments. 1153 `proportional_productivity`, 1154
   `dispatch_cost_is_input_bill`, 1157 `hysteresis_band`.
 
 ## NEGATIVE
@@ -140,4 +140,4 @@ counterexamples at the same two-firm numbers. No separate
 declarations, 20 qualified `#print axioms` lines. Label
 remains PARTIAL, composition of the cited base into the
 headline OPEN as flagged above; not upgraded. Not compiled in
-this round — note-only alignment; CI is the verdict.
+this round, note-only alignment; CI is the verdict.

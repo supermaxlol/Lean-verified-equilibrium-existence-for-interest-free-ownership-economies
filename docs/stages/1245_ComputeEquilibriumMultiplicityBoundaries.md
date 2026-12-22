@@ -82,7 +82,7 @@ goods-capital, compute-capital and price paths, a supplied list),
   ergodicity is supplied, never derived.
 - `multiplicity_not_identification_failure` (NEGATIVE): the
   tied-rent endpoints are distinct equilibria with identical
-  aggregate observables, distinguished by split-level observables —
+  aggregate observables, distinguished by split-level observables,
   at the identity map, and at aggregates-plus-split, each
   identified set is a singleton. Multiplicity with rich
   observables is not an identification problem.

@@ -28,5 +28,5 @@ is not identified or punished; bribes to auditors are not covered.
 
 ## Witness/NEGATIVE backfill
 - `damage_never_witness`: `P = m = 10`, `O = 0`, `N = 2`, `l = x = 1`, `cov = τ = 1/2`, so `cov + τ = 1`; every hypothesis checked and `damage_never` applied.
-- `damage_never_NEGATIVE`: same data, named hypothesis `h` (`cov + τ ≤ 1`) dropped at `cov = 2`; all other hypotheses hold and the conclusion fails — the fund covers all claims on both sides and damage leaves `63/4 > 31/2` resources (`res_solvent`).
+- `damage_never_NEGATIVE`: same data, named hypothesis `h` (`cov + τ ≤ 1`) dropped at `cov = 2`; all other hypotheses hold and the conclusion fails, the fund covers all claims on both sides and damage leaves `63/4 > 31/2` resources (`res_solvent`).
 - Composition: `damage_never` composes stage 513's `exaggerate_le` with `res_fund_mono`; `coalition_truthful`/`no_side_deal` compose stage 513's `truthful`. One known state, coalition audited as a whole, as above.

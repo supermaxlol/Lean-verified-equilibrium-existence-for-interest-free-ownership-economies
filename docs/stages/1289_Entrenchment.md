@@ -1,4 +1,4 @@
-# Stage 1289 — Entrenchment
+# Stage 1289: Entrenchment
 
 Label: **PARTIAL**. 13 declarations, each with `#print axioms`.
 Module: `Entrenchment.lean` (integrated; CI compiles the library).
@@ -17,45 +17,45 @@ invariance and viability are separate legs.
 
 ## Results
 
-- `potential_eventually_constant` — finite menu, every adoption
+- `potential_eventually_constant`, finite menu, every adoption
   strictly increases a potential ⇒ path eventually constant.
   Stated here as its single home (design sequencing choice);
   Stage 1288's channel-acyclicity leg should cite it.
-- `Absorbing`, `NonParalysing` — named stability senses.
-- `stabilising_iff_quota` — on the simplex, no coalition missing
+- `Absorbing`, `NonParalysing`, named stability senses.
+- `stabilising_iff_quota`, on the simplex, no coalition missing
   one holder decisive at `q` iff `1 - x i ≤ q` ∀i (strict
   decisiveness, so equality stabilises).
-- `floor_quota_lock` — share floor `f` + quota in `[1 - f, 1)`
+- `floor_quota_lock`, share floor `f` + quota in `[1 - f, 1)`
   ⇒ stabilising and non-paralysing. The interval is the lock;
   price is status-quo bias (1267).
-- `supermajority_absorption` — stabilising quota, decisive
+- `supermajority_absorption`, stabilising quota, decisive
   adopting coalition ⇒ eventually constant, any agenda
   (payoff-sum potential; path form of 1267
   `supermajority_stable_choice`).
-- `entrenchment_headline` — maintained floor (named hypothesis,
+- `entrenchment_headline`, maintained floor (named hypothesis,
   1285/1286 interface) + fixed quota in `[1 - f, 1)` ⇒
   absorption, non-paralysis every date, stabilising every date.
-- NEGATIVE `no_floor_fixed_quota_fails` — every `q ∈ [0, 1)`
+- NEGATIVE `no_floor_fixed_quota_fails`, every `q ∈ [0, 1)`
   admits simplex shares (Fin 2) with a singleton already
   decisive and the other holder below `(1 - q)/2`. Dynamic form
   is Stage 1230 `amendment_under_concentration` (cited in doc;
   not restated).
-- NEGATIVE `floor_not_stability` — Stage 1267 cycle constitutions
+- NEGATIVE `floor_not_stability`. Stage 1267 cycle constitutions
   all safeguarded at amendment floor `1/2` (empty entry floor),
   majority cycle intact. Safeguarded menu = invariance, not
   absorption.
-- NEGATIVE `self_entrenchment_impossible` (principal) — decisive
+- NEGATIVE `self_entrenchment_impossible` (principal), decisive
   coalition lowers `amendQuota` itself to any value in one valid
   entrenched step (1269 `safeguards_amendable` transported).
   Menu removal is the supplied primitive.
-- NEGATIVE `stable_not_viable` — cumulative governance cost above
+- NEGATIVE `stable_not_viable`, cumulative governance cost above
   viability slack ⇒ governed budget not viable forever
   (contrapositive of 1275 `governance_cost_preserves_forever`,
   named arguments supplied for its section implicits).
-- `entrenchment_regressions` — quota-one paralysis (1267), appeal
+- `entrenchment_regressions`, quota-one paralysis (1267), appeal
   standing failure (1234 `appeal_theatre`), vote-cap veto player
   (1231 `cap_not_decentralisation`).
-- `entrenchment_witness` — non-vacuity, below.
+- `entrenchment_witness`, non-vacuity, below.
 
 ## Non-vacuity witness
 

@@ -1,18 +1,18 @@
-# Overlap audit — Stages 2017-2024 (Wave VIII)
+# Overlap audit: Stages 2017-2024 (Wave VIII)
 
 Exact reuse (import/compose, never rederived):
 - Stage 1996 `TemporalHousehold`, `CanWait`, `MustSellNow`,
   `FeasibleOptions`, `reserveHousehold`, `pressedHousehold`,
-  `temporalOptionSettingPower1996_PARTIAL` — temporal leg;
+  `temporalOptionSettingPower1996_PARTIAL`, temporal leg;
   bridged to Omega in Stage 2020 (`temporalDeterminants`,
   `omega_wait_iff_canWait`), not redefined or identified.
 - Stages 1861-1864 `InstitutionalViability`,
-  `canonicalInstitutionalState`, `witness_1864` — institutional
+  `canonicalInstitutionalState`, `witness_1864`, institutional
   viability leg in Stages 2017/2024; population option
   viability (2024) is a distinct, named predicate, and the
   capstone proves the two do not collapse.
 - Compiled Stage 1992 `InstitutionalPowerCapstone1992` cone and
-  Stage 1817 `RecognizedClaim`/`witness_1817` — canonical path
+  Stage 1817 `RecognizedClaim`/`witness_1817`, canonical path
   (same `Actor`, `farmer`, herd claim, rulebook).
 - Within the wave: 2017 determinants/dominance/`totalWealth`
   reused by 2018-2024; 2020 `omega_mono` reused by 2021/2022;

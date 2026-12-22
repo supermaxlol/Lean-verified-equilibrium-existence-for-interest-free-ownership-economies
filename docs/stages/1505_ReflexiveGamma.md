@@ -1,4 +1,4 @@
-# Stage 1505 — ReflexiveGamma
+# Stage 1505: ReflexiveGamma
 
 # Reflexive decision architecture (Stage 1505)
 

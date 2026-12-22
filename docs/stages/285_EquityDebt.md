@@ -1,4 +1,4 @@
-# Stage 285 — Incomplete markets with only equity and debt
+# Stage 285: Incomplete markets with only equity and debt
 
 Status: PARTIAL
 

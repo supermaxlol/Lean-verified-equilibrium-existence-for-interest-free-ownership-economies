@@ -1,4 +1,4 @@
-# Stage 890 — SincereVoting (strategic voters gain nothing from voting strategically)
+# Stage 890: SincereVoting (strategic voters gain nothing from voting strategically)
 
 Status: PROVED
 

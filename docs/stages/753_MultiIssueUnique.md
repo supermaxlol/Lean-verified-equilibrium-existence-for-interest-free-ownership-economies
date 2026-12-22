@@ -57,7 +57,7 @@ equilibrium from 749 `a3_hetero`, conclusion by `multi_unique` applied by
 name) and `MultiIssueUnique.multi_unique_without_positive_savings_NEGATIVE`
 (same model with `S = ![0,1]`, dropping the named hypothesis
 `hS : ∀ h, 0 < S h`; household 0 holds/spends nothing so its weight is
-unpinned — weights `![1,3]` and `![2,3]` both give equilibria), each with
+unpinned, weights `![1,3]` and `![2,3]` both give equilibria), each with
 a qualified `#print axioms`. Note label PROVED aligns with the module
 header (Status: PROVED); no mismatch. Honest status of this round: the
 additions are **not compiled** (no local compile run) and the new axiom

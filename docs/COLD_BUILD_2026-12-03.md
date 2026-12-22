@@ -1,4 +1,4 @@
-# Cold build of v2.8 — 3 December 2026
+# Cold build of v2.8: 3 December 2026
 
 A from-scratch compilation of the published tree, closing the gap recorded in
 `docs/INTEGRATION_STATUS.md` ("not done: a fresh cold `lake build`").
@@ -9,7 +9,7 @@ A from-scratch compilation of the published tree, closing the gap recorded in
 |---|---|
 | Commit | `d7f1ede73285fe501e6e1f81073ff399042ac2ee` (`main`, release v2.8) |
 | Toolchain | `leanprover/lean4:v4.35.0` (`lean-toolchain`) |
-| Command | `lake build` — default targets `GEOverlap` + `ProductiveOwnership`, i.e. all 602 modules |
+| Command | `lake build`, default targets `GEOverlap` + `ProductiveOwnership`, i.e. all 602 modules |
 | Build directory | `repo/.lake/build`, empty at the start |
 | Machine | MacBook Air (M1), 8 logical cores, 8 GB RAM, macOS, AC power |
 | Started | 2026-12-03 02:08:56 +06 |

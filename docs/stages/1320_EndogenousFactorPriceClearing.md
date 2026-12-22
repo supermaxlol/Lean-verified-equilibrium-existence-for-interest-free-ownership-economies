@@ -1,4 +1,4 @@
-# Stage 1320: EndogenousFactorPriceClearing — prices formed by supply, demand and resources
+# Stage 1320: EndogenousFactorPriceClearing: prices formed by supply, demand and resources
 
 File: [`formal/EndogenousFactorPriceClearing.lean`](../../formal/EndogenousFactorPriceClearing.lean) (15 audited declarations, matching 15 `#print axioms` lines; imports `JointGoodsLabourComputeClearing`, `OperatorBestResponseCorrespondence`, `IntegratedNetwork`). Label: **PARTIAL**, aligned with the formal header; not upgraded. The witness/NEGATIVE pair was already present, so no formal change was made in this backfill round; not compiled in this round and no CI verdict in evidence.
 
@@ -31,7 +31,7 @@ does, and subsumes the consolidation item "endogenous prices for
   response at identical technology (1239 `supplyBR`) aggregating
   to the quantity. No price-floor, regime or spending clause is
   a field; each field own line, own type.
-- `clearing_price_floor`: price below unit cost is impossible —
+- `clearing_price_floor`: price below unit cost is impossible,
   supply shuts down (1239 characterisation) against positive firm
   demand. The floor is a theorem.
 - `clearing_regimes`: every clearing is slack (price = unit
@@ -50,14 +50,14 @@ does, and subsumes the consolidation item "endogenous prices for
   strict antitonicity, IVT).
 - `clearing_of_price`: at a named price at/above unit cost with
   an aggregating supply best response, factor prices, split and
-  spending are constructed (split divides net output evenly —
+  spending are constructed (split divides net output evenly,
   constructed, not household-chosen, named in the status).
 - `slack_clearing_joint`: slack clearing is 1174 `JointClearing`
   field by field; 1174 `joint_clearing_consistent` cited for its
   identities.
 - `endogenous_clearing_exists` (headline): from primitives alone
-  — `A, α, γ, K, L`, input prices/requirements with positive unit
-  cost, non-negative capacities of positive total — wage, rent,
+  : `A, α, γ, K, L`, input prices/requirements with positive unit
+  cost, non-negative capacities of positive total, wage, rent,
   price, quantity, split, spending and supply selection exist
   clearing goods, labour and compute, in whichever regime the
   primitives dictate (proportional fill in slack, full capacity
@@ -75,7 +75,7 @@ does, and subsumes the consolidation item "endogenous prices for
   determination, not an assumption: a supplied spending level
   other than `γ * Y` at the clearing quantity allows no clearing.
   Exact clearing pins price (at unit cost in slack, at the
-  scarcity price in binding) — stated plainly, not dressed as a
+  scarcity price in binding), stated plainly, not dressed as a
   wide-box argument.
 - `network_price_not_pinned_by_technology` (1079): network prices
   double when the supplied wage doubles, technology unchanged.

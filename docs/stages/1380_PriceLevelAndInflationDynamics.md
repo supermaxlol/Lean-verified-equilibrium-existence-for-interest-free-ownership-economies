@@ -8,7 +8,7 @@ stationary price level clearing the money market
 taxing balances through the price path
 (`EndogenousMoney.price_return`, `young_balances`),
 inflation along equilibrium balance paths
-(`MoneyDynamics.infl_path`, `infl_limit_gt`) — all
+(`MoneyDynamics.infl_path`, `infl_limit_gt`), all
 grep-verified in `formal/`. No landed stage states the
 scalar dictionary: formation from money/velocity/output,
 exact inflation decomposition, what each nominal anchor

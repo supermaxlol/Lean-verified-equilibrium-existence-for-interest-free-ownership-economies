@@ -1,4 +1,4 @@
-# Stage 1285 — IssuanceFloorFixedPoint
+# Stage 1285: IssuanceFloorFixedPoint
 
 **Label: PARTIAL.**
 
@@ -129,7 +129,7 @@ model, same `γ` and `lo`, patience equalised to
 `![1/2, 1/2, 1/2]`, grant split `![1/3, 1/3, 1/3]`; `hγ`,
 `hlo0`, `hlo1`, `hβ`, `hss`, `hfix` and `huniq` all hold and
 are exported, only `huneq : ∃ i j, β i ≠ β j` fails, and the
-headline conclusion fails with it — `above = below = 0` yet
+headline conclusion fails with it, `above = below = 0` yet
 the uniform split is an interior endogenous-rule steady
 state, so the iff is false there. Unequal patience is
 essential to the characterisation, not a proof artefact.

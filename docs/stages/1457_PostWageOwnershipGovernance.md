@@ -1,4 +1,4 @@
-# Stage 1457 — PostWageOwnershipGovernance
+# Stage 1457: PostWageOwnershipGovernance
 
 # Post-wage ownership governance (Stage 1457) -- bridge/interface
 

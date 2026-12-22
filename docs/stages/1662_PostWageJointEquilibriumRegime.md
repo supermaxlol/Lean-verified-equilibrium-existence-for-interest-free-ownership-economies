@@ -1,4 +1,4 @@
-# Stage 1662 — PostWageJointEquilibriumRegime
+# Stage 1662: PostWageJointEquilibriumRegime
 
 # Post-wage joint-equilibrium regime (Stage 1662)
 

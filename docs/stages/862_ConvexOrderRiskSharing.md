@@ -1,8 +1,8 @@
-# Stage 862 — ConvexOrderRiskSharing (Rothschild–Stiglitz convex stochastic order and Kelly equity portfolios without debt)
+# Stage 862: ConvexOrderRiskSharing (Rothschild–Stiglitz convex stochastic order and Kelly equity portfolios without debt)
 
 Status: PROVED
 
-File: [`formal/ConvexOrderRiskSharing.lean`](../../formal/ConvexOrderRiskSharing.lean) (10 audited declarations; imports Mathlib; ported and adapted from `PaperLib.Probability.ConvexOrder.Basic` and `PaperLib.Probability.Finance.KellyPortfolio.{Optimality,Supermartingale}`, The PaperLib contributors, Apache 2.0 license, with risk-sharing and zero-debt equity bridges). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
+File: [`formal/ConvexOrderRiskSharing.lean`](../../formal/ConvexOrderRiskSharing.lean) (10 audited declarations; imports Mathlib; ported and adapted from `PaperLib.Probability.ConvexOrder.Basic` and `PaperLib.Probability.Finance.KellyPortfolio.{Optimality,Supermartingale}`, The PaperLib contributors, Apache 2.0 license, with risk-sharing and zero-debt equity bridges). Status: **not compiled in this backfill round**, no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
 
 ## Why this stage
 

@@ -1,4 +1,4 @@
-# Stage 894 — CashLimitedIssue (bidders with limited cash)
+# Stage 894: CashLimitedIssue (bidders with limited cash)
 
 Status: **PARTIAL** (relabelled from PROVED: the headline leans on a supplied input listed in this line). Bidders are one cash pool and bid all cash below the threshold price. No borrowing. No heterogeneous cash or valuations.
 

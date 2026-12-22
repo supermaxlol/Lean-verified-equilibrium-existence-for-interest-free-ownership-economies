@@ -5,7 +5,7 @@
 
 ## Target
 
-Closure map: 1345 DisputeAppealAndResolution, partial — base 1219 appeals,
+Closure map: 1345 DisputeAppealAndResolution, partial, base 1219 appeals,
 1223 escrow waterfall, 1214 priority, 1215 resolution, 1234 governance
 appeals. Gap: one dispute-to-resolution path in the canonical economy. This
 draft states that path at one package over the landed subsystem records.
@@ -31,7 +31,7 @@ than restating their proofs.
 `Resolution`, read at one weight/threshold/liquid profile, filing date,
 error value, disputed amount, escrow held and recovery), with the appeal
 filed inside its gates, receipts short of dues, dues above assets and escrow
-held equal to the disputed amount — the appeal can be filed, residual error
+held equal to the disputed amount, the appeal can be filed, residual error
 is antitone in rounds and at the allowed count at most the initial error,
 total appeal cost splits into residual error loss plus delay cost, the
 waterfall pays out exactly receipts with the shortfall assigned whole and
@@ -53,18 +53,18 @@ allocates the loss; it does not remove it.
 
 ## NEGATIVE
 
-- `negative_uncorrecting_rounds_and_delay` — survival factor one leaves
+- `negative_uncorrecting_rounds_and_delay`, survival factor one leaves
   residual error at its initial value at every round count; delay raises the
   required buffer past fixed subscriptions (1219).
-- `negative_window_and_bond_bar` — late filing or an unpostable bond bars
+- `negative_window_and_bond_bar`, late filing or an unpostable bond bars
   appeal at every date; appeal-theatre regime exhibited (1234).
-- `negative_priority_not_elimination_at_package` — no ordering pays every
+- `negative_priority_not_elimination_at_package`, no ordering pays every
   leg in full from short receipts; total shortfall unchanged (1214).
-- `negative_resolution_not_restoration_at_package` — every outcome leaves a
+- `negative_resolution_not_restoration_at_package`, every outcome leaves a
   positive write-off when dues exceed assets (1215).
-- `negative_escrow_not_reserve_at_package` — before release operating cash
+- `negative_escrow_not_reserve_at_package`, before release operating cash
   and the seeded reserve are zero however large the locked escrow (1223).
-- `negative_bailout_is_transfer_at_package` — making claimants whole costs
+- `negative_bailout_is_transfer_at_package`, making claimants whole costs
   exactly the shortfall and still does not pay every leg from receipts.
 
 ## Witness

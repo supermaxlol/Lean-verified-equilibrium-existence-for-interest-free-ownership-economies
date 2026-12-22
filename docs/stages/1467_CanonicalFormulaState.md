@@ -1,4 +1,4 @@
-# Stage 1467 — CanonicalFormulaState
+# Stage 1467: CanonicalFormulaState
 
 # Canonical formula state (Stage 1467)
 

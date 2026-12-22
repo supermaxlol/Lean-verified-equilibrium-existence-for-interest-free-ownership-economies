@@ -57,7 +57,7 @@ empirical claim).
   and balances (substitutes); fee rise raises spending
   proportionally; doubling efficiency halves transactions
   need, cuts demand by half the old transactions need and
-  minimised cost by `r·transactionsNeed/2` — adoption
+  minimised cost by `r·transactionsNeed/2`, adoption
   worthwhile iff adoption cost below that saving.
 - `precautionary_coverage`: `pX < X` for p<1; coverage =
   demand/X; full coverage iff `N − r/k ≥ X`.

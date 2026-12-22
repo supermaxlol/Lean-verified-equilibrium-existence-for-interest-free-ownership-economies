@@ -2,7 +2,7 @@
 
 File: [`formal/ComputeCapitalTransition.lean`](../../formal/ComputeCapitalTransition.lean) (14 audited declarations; imports `ComputationalOwnershipEquilibrium`, `ComputeInvestment`, `CapacityReplacement`, `HardwareObsolescenceShocks`, `EndogenousStationaryGE`). The witness/NEGATIVE backfill below is not compiled in this round and has no CI verdict in evidence.
 
-Dates are now linked by a compute capital stock. A share lambda of derived compute spending M_t = theta (1 - alpha beta) Y_t (Stage 1146) buys hardware at unit price q, so investment I_t = lambda M_t / q is endogenous; the rest, (1 - lambda) M_t, is carried explicitly as resource cost. Capital leaves through three distinct channels — physical depreciation (wear), retirement and technological obsolescence — at time-varying rates summing to delta_c t: Kc (t+1) = (1 - delta_c t) Kc t + I_t. Supplied: lambda, q, the three outflow-rate paths, Kc0, theta. Derived: M_t, I_t, resource cost, the whole path.
+Dates are now linked by a compute capital stock. A share lambda of derived compute spending M_t = theta (1 - alpha beta) Y_t (Stage 1146) buys hardware at unit price q, so investment I_t = lambda M_t / q is endogenous; the rest, (1 - lambda) M_t, is carried explicitly as resource cost. Capital leaves through three distinct channels, physical depreciation (wear), retirement and technological obsolescence, at time-varying rates summing to delta_c t: Kc (t+1) = (1 - delta_c t) Kc t + I_t. Supplied: lambda, q, the three outflow-rate paths, Kc0, theta. Derived: M_t, I_t, resource cost, the whole path.
 
 **Results.**
 

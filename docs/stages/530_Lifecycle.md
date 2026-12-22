@@ -24,4 +24,4 @@ workers). Steps:
 
 Limits: one project, one escrow, a yes/no condition; the condition's truth comes from outside (see stage 532).
 
-Four tests: `cycle_total_witness` constructs two households with cash `3, 4`, firm cash `6`, deposits `1, 1`, spending `2`, revenue `5` and equal shares, then applies `cycle_total`. `cycle_total_NEGATIVE` drops the named hypothesis `hσ` (shares sum to one): with both shares `1` the period total is `30 ≠ 19`. Composition: OPEN — this module imports only Mathlib, so no earlier stage theorem is used. Hollow: the total is tracked through the four account steps, not supplied.
+Four tests: `cycle_total_witness` constructs two households with cash `3, 4`, firm cash `6`, deposits `1, 1`, spending `2`, revenue `5` and equal shares, then applies `cycle_total`. `cycle_total_NEGATIVE` drops the named hypothesis `hσ` (shares sum to one): with both shares `1` the period total is `30 ≠ 19`. Composition: OPEN, this module imports only Mathlib, so no earlier stage theorem is used. Hollow: the total is tracked through the four account steps, not supplied.

@@ -1,4 +1,4 @@
-# Stage 816 — AllocationVote (fund members agree on the energy allocation; a levered owner may not)
+# Stage 816: AllocationVote (fund members agree on the energy allocation; a levered owner may not)
 
 Status: PROVED
 
@@ -34,4 +34,4 @@ unanimous_witness_composition applies unanimous_opt in a one-use Stage 815 alloc
 
 ## Backfill
 
-Check-first: the witness/NEGATIVE pair (`unanimous_witness_composition`, `zero_weight_ranking_NEGATIVE`, described under Batch H above) was already present in the source, so this round changed the note only — theorem count 4 to 6. Qualified `#print axioms` lines for both are in the source; they were not compiled in this round and audit output is not in evidence. Label check: the formal header carries no explicit PROVED/PARTIAL label, so the note's Status: PROVED has no header label to align to — mismatch flagged, label retained for the proved headlines.
+Check-first: the witness/NEGATIVE pair (`unanimous_witness_composition`, `zero_weight_ranking_NEGATIVE`, described under Batch H above) was already present in the source, so this round changed the note only, theorem count 4 to 6. Qualified `#print axioms` lines for both are in the source; they were not compiled in this round and audit output is not in evidence. Label check: the formal header carries no explicit PROVED/PARTIAL label, so the note's Status: PROVED has no header label to align to, mismatch flagged, label retained for the proved headlines.

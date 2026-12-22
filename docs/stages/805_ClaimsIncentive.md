@@ -1,4 +1,4 @@
-# Stage 805 — ClaimsIncentive (an incentive-compatible claims rule, and the cap that pays it)
+# Stage 805: ClaimsIncentive (an incentive-compatible claims rule, and the cap that pays it)
 
 Status: PROVED
 
@@ -36,7 +36,7 @@ File: [`formal/ClaimsIncentive.lean`](../../formal/ClaimsIncentive.lean) (7; imp
   named hypothesis `hEI` (`E < I`); the threshold side holds (`−2 ≤ 1/2`) while the
   cap pays only `10/3 < 20`, so the covering equivalence fails.
 - Qualified `#print axioms` lines for both declarations were added.
-- Label alignment: **mismatch flagged** — this note says PROVED, but the formal header
+- Label alignment: **mismatch flagged**, this note says PROVED, but the formal header
   carries no Status label to align it to, so the note label is retained only as flagged,
   not as header-confirmed.
 - Verification honesty: these backfill additions are **not compiled** (no local build run

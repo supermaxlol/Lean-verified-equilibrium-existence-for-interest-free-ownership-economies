@@ -1,4 +1,4 @@
-# Stage 1898 — SelectiveDisclosure1898
+# Stage 1898: SelectiveDisclosure1898
 
 Module: `SelectiveDisclosure1898.lean` (rebuild1897-1904, Wave III). Label: **PARTIAL**
 (conditional crypto; in-model legs proved, gaps in fields 5/8/12). Counts
@@ -30,11 +30,11 @@ Wave III table + Theorem A + tests table): item confirmed against task steer.
    exactly the objects/results above.
 2. Ontologies and relation: PrivateEligibility Wave III ontology
    (credential, holder, issuer entry, predicate/range, context, status
-   snapshot), `UNVERSIONED — registry debt` (no registry identifier
+   snapshot), `UNVERSIONED, registry debt` (no registry identifier
    invented). Relation: composition within the wave (field 11); Waves
    I-II and Phase A-B ontologies bridged in the overlap audit, not
    identified.
-3. Context: none specified — abstract model. No claim about any real
+3. Context: none specified, abstract model. No claim about any real
    person, issuer, institution or deployed system may be drawn.
 4. Definitions: load-bearing definitions in Built above;
    operational-in-model, stipulative as a model of real credentials.
@@ -59,7 +59,7 @@ Wave III table + Theorem A + tests table): item confirmed against task steer.
    Cryptographic hiding of undisclosed attributes in a real presentation; Wave IV minimum-disclosure policy on requests.
 9. Witness: witness_1898: disclose [age] = [(age,20)]; disclose [] = []. Single canonical credential family by design
    (common-path requirement); heterogeneity not claimed.
-10. NEGATIVEs: (a) dropped-hypothesis — disclosure_permission_drop_NEGATIVE: permitting govId discloses it; protection is the permitted list. No declared field
+10. NEGATIVEs: (a) dropped-hypothesis, disclosure_permission_drop_NEGATIVE: permitting govId discloses it; protection is the permitted list. No declared field
     silently inert; every context/scope/bound field is shown
     load-bearing or its residue stated.
 11. Composition and imports: 1897 Credential/witnessCred composed; Phase B 1824 project/allowedFields and 1827 CanAccess audited (institutional data, not credential presentation); superseded ThresholdEligibility1898 0 keep. Method: manual proof-term reading
@@ -80,12 +80,12 @@ Wave III table + Theorem A + tests table): item confirmed against task steer.
     four tests re-run; decision record: Wave III rebuild follows
     recovered governing plan over superseded index drafts (0 keep);
     reversal criterion is governing-plan change by shehzad.
-16. Empirical claim made: none — no empirical claim made.
+16. Empirical claim made: none, no empirical claim made.
 17. Representational-adequacy requirements: adequacy would require a
     concrete scheme's assumption registry, error bounds and measured
     prover/verifier costs showing the named distinctions; revision
     trigger is evidence a stage distinction cannot represent a real
     presentation state. No falsifier invented for in-model results.
-18. Changed statements: programme-level restatement — superseded
+18. Changed statements: programme-level restatement, superseded
     index-based stage 1898 topic replaced by recovered-plan Wave III
     objective; label PARTIAL retained, no upgrade. Baseline 2026-12-19.

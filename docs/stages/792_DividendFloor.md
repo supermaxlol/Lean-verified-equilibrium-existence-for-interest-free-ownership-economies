@@ -1,4 +1,4 @@
-# Stage 792 — DividendFloor (a dividend floor from primitives)
+# Stage 792: DividendFloor (a dividend floor from primitives)
 
 Status: PROVED
 
@@ -35,7 +35,7 @@ date's dividend is at least `d`, but takes `d` as an input. Here `d` is derived 
 - `negative_792_drop_yield_pos`: same primitive numbers with `r₀ = 0`, dropping
   `primitive_d_pos`'s named hypothesis `hr0 : 0 < r0`; the derived floor is `0`, not positive.
 - Qualified `#print axioms` lines for both declarations were added.
-- Label alignment: **mismatch flagged** — this note says PROVED, but the formal header carries
+- Label alignment: **mismatch flagged**, this note says PROVED, but the formal header carries
   no Status label to align it to, so the note label is retained only as flagged, not as
   header-confirmed.
 - Verification honesty: these backfill additions are **not compiled** (no local build run for

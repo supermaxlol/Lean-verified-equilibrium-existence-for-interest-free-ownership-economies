@@ -5,8 +5,7 @@
 `closedGraph_prod`, `closedGraph_sum`, `argmax_package`, `escapeCorr`,
 NEGATIVE `closedGraph_not_hemicontinuity`, `toolkit_witness`.
 `#print axioms` on each. Shehzad header, Results / Built on / Status /
-Not claimed doc, no sorry/admit, no variable named λ, no AI/tool
-mentions. Not compiled -- CI compiles the integrated library; per design this
+Not claimed doc, no sorry/admit, no variable named λ. Not compiled -- CI compiles the integrated library; per design this
 stage should be pushed alone first to verify dependency imports in a
 fresh file before Stage 1278 is drafted against it.
 
@@ -33,7 +32,7 @@ the thin interface: single citation point for Stages 1278 and 1285.
 - `closedGraph_prod`: product of closed-graph correspondences has
   closed graph, by preimage under the two projection maps.
 - `closedGraph_sum`: sum correspondence has closed graph **given
-  compact containment of one summand's values** — a real hypothesis,
+  compact containment of one summand's values**, a real hypothesis,
   stated as such; without it summands escape in opposite directions.
   Sequential proof via `IsCompact.tendsto_subseq`. This compactness
   condition is a strengthening relative to the design sketch, which
@@ -78,7 +77,7 @@ economy itself (Stage 1278).
   and dot-notation `hΦ.mem_of_tendsto` rely on defeq unfolding to
   `IsClosed {z | z.2 ∈ f z.1}` (landed `SetValuedGND` does the same
   `show`, so precedent exists).
-- `IsClosed.preimage` argument order (continuity first) — patched to
+- `IsClosed.preimage` argument order (continuity first), patched to
   explicit form after checking Mathlib source.
 - `IsCompact.tendsto_subseq` component order and
   `hφmono.tendsto_atTop`; `hxlim.prodMk_nhds` naming.

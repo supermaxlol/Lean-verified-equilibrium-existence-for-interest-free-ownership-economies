@@ -1,6 +1,6 @@
 # Stage 669: consumption and saving with any elasticity of intertemporal substitution (517's EIS = 1 limit, household level)
 
-Status: PARTIAL (aligned to the `formal/EISPlan.lean` file header, which says PARTIAL; this note previously said PROVED — label mismatch flagged)
+Status: PARTIAL (aligned to the `formal/EISPlan.lean` file header, which says PARTIAL; this note previously said PROVED, label mismatch flagged)
 
 File: [`formal/EISPlan.lean`](../../formal/EISPlan.lean). Axiom audits: 5 qualified `#print axioms` (`EISPlan.plan_optimal`, `EISPlan.consumption_unique`, `EISPlan.foc_solution`, `EISPlan.plan_optimal_witness`, `EISPlan.plan_optimal_hfoc_drop_NEGATIVE`); `evidence/axioms/EISPlan.txt` records only `propext`, `Classical.choice`, `Quot.sound` for the first 3, no `sorryAx`. The two witness/NEGATIVE audits are not yet recorded there: no compile verdict was obtained in the backfill round.
 

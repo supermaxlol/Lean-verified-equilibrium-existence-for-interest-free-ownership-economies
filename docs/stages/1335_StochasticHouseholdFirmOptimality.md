@@ -63,7 +63,7 @@ Stage 1278 (`Economy`, `Valid`, `demandOf`,
   positive somewhere; on the simplex it forces the uniform price
   `1 / card S` with scale `1 / (card S * u)`.
 - `JointPackage`, `joint_stochastic_optimality` (headline): one
-  supplied package through all legs — optimal clearing household
+  supplied package through all legs, optimal clearing household
   plans at derived state prices, derived context consistent and
   clearing at unit cost in every state, firm stock in band with
   trichotomy on every history, Walras inequality, and the
@@ -103,7 +103,7 @@ state and type index sets. Derived: everything in Results.
   unproved. Identification is up to scale and only under
   constancy.
 - `negative_no_statewise_joint_optimum`: flipped compute return
-  ranking across two states — no single allocation optimal in
+  ranking across two states, no single allocation optimal in
   both (Stage 1190). Joint optimality across states survives
   only in expectation.
 - `negative_splits_not_pinned`: optimal clearing type splits
@@ -148,7 +148,7 @@ already in `formal/StochasticHouseholdFirmOptimality.lean`
 explicit `JointPackage (Fin 2) (Fin 1) (Fin 1) (Fin 1) Unit`
 (outflow `1 / 4`, constant policy `1`, band bounds `1`, `1 / 4`);
 principal NEGATIVE `negative_no_literal_unit_cost_identification`
-drops constancy at the unit value — a simplex price on at least two
+drops constancy at the unit value, a simplex price on at least two
 states is not `1` in every state, identification is up to scale only
 (uniform `1 / 2` at scale `1 / 2` in the witness). Five NEGATIVEs in
 total, as listed above. Label remains PARTIAL, not upgraded. This

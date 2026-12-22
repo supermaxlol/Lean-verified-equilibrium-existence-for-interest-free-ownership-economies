@@ -1,4 +1,4 @@
-# Stage 613 — StationaryLaw
+# Stage 613: StationaryLaw
 
 Status: PARTIAL (aligned to the `formal/StationaryLaw.lean` file header; this note previously said PROVED)
 

@@ -1,4 +1,4 @@
-# Stage 900 — CreditClosesGap (interest-free credit closes the gap)
+# Stage 900: CreditClosesGap (interest-free credit closes the gap)
 
 Status: **PARTIAL** (relabelled from PROVED: the headline leans on a supplied input listed in this line). Credit enters only as added cash. Repayment at face value is assumed. Supplier, risk and interest bearing credit are not modelled.
 

@@ -1,6 +1,6 @@
 # Stage 1416: General productive ownership theory release
 
-**Status: PARTIAL — Milestone 20 / programme capstone, not
+**Status: PARTIAL. Milestone 20 / programme capstone, not
 release-ready on current evidence.** Roadmap 1367–1416,
 Milestone 20 (1412–1416), Stage 1416: publish the integrated
 theory, verified mathematical core, empirical results,
@@ -27,7 +27,7 @@ integrated. Neighbours 1407–1415
 prose-cited only, not imported. **Release readiness, empirical
 validity, legal enforceability, Shariah compliance,
 operational safety and independent replication are not
-certified by Lean** — they need independent real-world
+certified by Lean**, they need independent real-world
 empirical/legal/operational/replication validation. The
 headline is conditional and does not assert its conditions
 hold; the witness record itself fails readiness at its stated
@@ -82,7 +82,7 @@ supplied illustrative counts, not programme counts.
   approvals/reviewers scales net readiness; per-unit × base
   returns amount.
 - `general_productive_ownership_theory_release` (headline):
-  under stated completeness conditions — module/criteria/
+  under stated completeness conditions, module/criteria/
   replication/empirical/defect gaps zero, result/pilot gap
   forms. Conditional only; conditions not asserted.
 
@@ -139,7 +139,7 @@ Built on `SelfReproduction`, `FinancingClaims` (1067),
 `OwnershipDistribution` (250), cited as proved there. Not
 claimed / gaps: **no release made; theory not declared
 complete, empirically validated, legally enforceable, Shariah
-compliant, operationally safe or independently replicated —
+compliant, operationally safe or independently replicated,
 none certifiable by Lean; independent real-world validation
 required**; **current evidence not release-ready** (PARTIAL
 drafts, neighbours unintegrated/unvalidated); **no DOI

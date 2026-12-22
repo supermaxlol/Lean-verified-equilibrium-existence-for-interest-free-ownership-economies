@@ -15,7 +15,7 @@ lines are present, but their audit output is not in evidence.
 - `transition_unique`: any goods path obeying Stage 1131's saving law and
   any compute path obeying Stage 1147's stock-flow recursion, from the same
   initial stocks, are `Kp` and `Kc` at every date.
-- `transition_well_defined`: the aggregate path exists with dated accounts —
+- `transition_well_defined`: the aggregate path exists with dated accounts,
   both recursions, Stage 1147 `stock_flow`, shares on the simplex every date
   (Stage 1181 `share_dynamics`), labour aggregate the mass-weighted sum of
   chosen hours in `[0, ∑ μ]` (Stage 1179 `hours_path`).

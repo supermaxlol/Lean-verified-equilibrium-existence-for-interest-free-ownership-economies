@@ -1,4 +1,4 @@
-# Stage 716 — Lemons
+# Stage 716: Lemons
 
 Status: PARTIAL
 

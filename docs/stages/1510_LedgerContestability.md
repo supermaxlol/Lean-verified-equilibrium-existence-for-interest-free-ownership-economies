@@ -1,4 +1,4 @@
-# Stage 1510 — LedgerContestability
+# Stage 1510: LedgerContestability
 
 # Five doors plus contestability (Stage 1510)
 

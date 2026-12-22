@@ -1,4 +1,4 @@
-# Stage 1654 — JointEquilibriumStability
+# Stage 1654: JointEquilibriumStability
 
 # Joint equilibrium stability (Stage 1654)
 

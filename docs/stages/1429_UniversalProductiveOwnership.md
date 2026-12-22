@@ -1,4 +1,4 @@
-# Stage 1429 — UniversalProductiveOwnership
+# Stage 1429: UniversalProductiveOwnership
 
 # Universal productive ownership (Stage 1429)
 

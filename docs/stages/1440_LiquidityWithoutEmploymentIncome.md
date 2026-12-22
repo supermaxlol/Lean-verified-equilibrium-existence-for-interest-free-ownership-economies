@@ -1,4 +1,4 @@
-# Stage 1440 — LiquidityWithoutEmploymentIncome
+# Stage 1440: LiquidityWithoutEmploymentIncome
 
 # Liquidity without employment income (Stage 1440)
 

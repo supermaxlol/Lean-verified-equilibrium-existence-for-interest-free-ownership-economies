@@ -1,4 +1,4 @@
-# Overlap audit — Wave III power rebuild 1977–1984
+# Overlap audit: Wave III power rebuild 1977–1984
 
 Governing plan read full verbatim:
 `FULL_PLAN_1961_2040_RECOVERED.md` (987 lines incl. extracted index;
@@ -22,7 +22,7 @@ Prior power capstones: `PowerTaxonomyCapstone1968.lean` and
 `MaterialPowerCapstone1976.lean` sources exist in parallel
 rebuild1961-1968 / rebuild1969-1976 directories, but at drafting
 rebuild1969-1976 had 0 oleans and rebuild1961-1968 only
-PowerObjectOntology1961.olean — neither capstone importable.
+PowerObjectOntology1961.olean, neither capstone importable.
 This wave therefore bridges to the compiled 1813–1960 base
 directly. **Rewire note:** when 1968/1976 compile, import
 `MaterialPowerCapstone1976` in 1984 (and taxonomy types in 1977),
@@ -54,7 +54,7 @@ types, re-run four tests + axiom audit; labels stay PARTIAL.
 ## New objects, and why they are not duplicates
 
 - 1977 `ObservesEvent`/`observationCoverage`: institution-indexed
-  projection of 1813's unindexed `ObservedIn` — asymmetry was not
+  projection of 1813's unindexed `ObservedIn`, asymmetry was not
   statable before.
 - 1978 `visibleFields`/`surveillanceReach`: enumerated per-purpose
   view from 1827 policy; 1827 is propositional only.

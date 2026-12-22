@@ -1,4 +1,4 @@
-# Stage 782 — DelayedClaims: delayed payment and strategic filing in the claims pool (685's remaining items)
+# Stage 782: DelayedClaims: delayed payment and strategic filing in the claims pool (685's remaining items)
 
 Status: PARTIAL
 

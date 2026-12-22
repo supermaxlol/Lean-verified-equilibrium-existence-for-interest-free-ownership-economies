@@ -1,6 +1,6 @@
-# Stage 642 — RandomGrowthRate
+# Stage 642: RandomGrowthRate
 
-Status: PARTIAL (aligned to the `formal/RandomGrowthRate.lean` file header, which says PARTIAL; this note previously said PROVED — label mismatch flagged)
+Status: PARTIAL (aligned to the `formal/RandomGrowthRate.lean` file header, which says PARTIAL; this note previously said PROVED, label mismatch flagged)
 
 File: [`formal/RandomGrowthRate.lean`](../../formal/RandomGrowthRate.lean). Axiom audits: 6 qualified `#print axioms` (`RandomGrowthRate.rate_gap`, `RandomGrowthRate.average_ae`, `RandomGrowthRate.growth_rate`, `RandomGrowthRate.link522`, `RandomGrowthRate.rate_gap_witness`, `RandomGrowthRate.rate_gap_hstep_drop_NEGATIVE`); `evidence/axioms/RandomGrowthRate.txt` records only `propext`, `Classical.choice`, `Quot.sound` for the first four, no `sorryAx`. The two witness/NEGATIVE audits are not yet recorded there: no compile was run in the backfill round.
 

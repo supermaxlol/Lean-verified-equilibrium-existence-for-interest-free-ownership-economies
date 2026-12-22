@@ -1,8 +1,8 @@
-# Stage 835 — ConstitutionTransition (time-varying primitives and the transition between steady states)
+# Stage 835: ConstitutionTransition (time-varying primitives and the transition between steady states)
 
-Status: PROVED (the formal header carries no explicit status label — mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded)
+Status: PROVED (the formal header carries no explicit status label, mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded)
 
-File: [`formal/ConstitutionTransition.lean`](../../formal/ConstitutionTransition.lean) (9 theorems; imports ReserveChoice, ConstitutionEquilibrium). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for all declarations, but their audit output is not in evidence.
+File: [`formal/ConstitutionTransition.lean`](../../formal/ConstitutionTransition.lean) (9 theorems; imports ReserveChoice, ConstitutionEquilibrium). Status: **not compiled in this backfill round**, no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for all declarations, but their audit output is not in evidence.
 
 ## Setting
 

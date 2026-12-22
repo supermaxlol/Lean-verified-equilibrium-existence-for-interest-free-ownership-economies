@@ -1,4 +1,4 @@
-# Stage 1461 — PostWageConstitutionalEquilibrium
+# Stage 1461: PostWageConstitutionalEquilibrium
 
 # Post-wage constitutional equilibrium (Stage 1461) -- bridge/interface
 

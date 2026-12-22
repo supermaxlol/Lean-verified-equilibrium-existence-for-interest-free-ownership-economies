@@ -30,7 +30,7 @@ stages prose-cited only, not imported.
 `fixedClaim` (comparison object only). Clearing price
 P* = M/L; real balances M/P; velocity PT/M; capacity
 A·(M/P); fair share θ = (1+ρ)I/Π. `IsEquilibrium`:
-price clears, share fair, I ≤ S, T ≤ A·L, θ < 1 — each
+price clears, share fair, I ≤ S, T ≤ A·L, θ < 1, each
 condition own line, no debt claim in any of them.
 
 ## Results

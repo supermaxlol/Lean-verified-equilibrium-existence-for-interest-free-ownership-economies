@@ -1,4 +1,4 @@
-# Stage 1272 — TransversalityNoBubble
+# Stage 1272: TransversalityNoBubble
 
 **Label: PARTIAL.** Integrated in v2.31, compiled in the library; CI compiles the integrated library.
 Manifest, lakefile and axiom-log entries follow CI confirmation.
@@ -8,35 +8,35 @@ imports its interface (`InfiniteEndogenousEquilibrium`,
 
 ## Results
 
-- `sdfOf par i t = (par.βi i)^t` — household discount factor along a
+- `sdfOf par i t = (par.βi i)^t`, household discount factor along a
   stationary consumption path. Non-stationary rescaling by the curvature
   term is named, not proved.
-- `claimPrice` — constant issuance price `par.ph`. `dividendOf` — the
-  date's distribution (shares sum to one, so per-unit). `HouseholdTVC` —
+- `claimPrice`, constant issuance price `par.ph`. `dividendOf`, the
+  date's distribution (shares sum to one, so per-unit). `HouseholdTVC`,
   discounted terminal holding value vanishes.
-- `holding_bounded` — domain simplex bounds holdings in `[0, 1]`.
-- `tvc_derived` (headline) — every type satisfies `HouseholdTVC` on any
+- `holding_bounded`, domain simplex bounds holdings in `[0, 1]`.
+- `tvc_derived` (headline), every type satisfies `HouseholdTVC` on any
   Stage 1271 infinite equilibrium, terminal term at most
   `(par.βi i)^t * par.ph`; Stage 1037 `FiatNoBubble.TVC` for the claim.
   Derived from bounded positions, not assumed.
-- `corner_and_interior_rates` — Stage 1249 marginal saving rate is zero
+- `corner_and_interior_rates`. Stage 1249 marginal saving rate is zero
   exactly at the no-borrowing corner `β * R ≤ 1`, in `(0, 1)` interior.
   Transversality needs neither; Euler equality not claimed at corner.
-- `claim_price_fundamental` — under the named pricing regime
+- `claim_price_fundamental`, under the named pricing regime
   (`FiatNoBubble.Prices`, Stage 1251 equalisation-or-matching-corner in
   pricing form) and non-negative distributions, discounted claim price
   is the discounted dividend sum; bubble term zero. First connection of
   Stage 1037 to an equilibrium path.
-- `bubble_without_tvc` (NEGATIVE) — without bounded positions, positive
+- `bubble_without_tvc` (NEGATIVE), without bounded positions, positive
   zero-dividend Euler path `p0 * β⁻¹^t` clears per-date conditions and
   violates transversality; bubble terms solve the Stage 1036 recursion;
   with transversality the zero-dividend claim is worth zero.
-- `tvc_sufficiency_joined` — bounded assets + consumption floor discharge
+- `tvc_sufficiency_joined`, bounded assets + consumption floor discharge
   the transversality hypothesis of `HouseholdPlan.optimal`; Euler plus
   derived transversality gives optimality in that class.
-- `stationary_regression` — constant dividend price
+- `stationary_regression`, constant dividend price
   `β * d / (1 - β) = d / (R - 1)`, `R = 1 / β`.
-- `transversality_witness` — Stage 1271 witness equilibrium satisfies
+- `transversality_witness`. Stage 1271 witness equilibrium satisfies
   all hypotheses, transversality holds; numeric interior (`β=1/2, R=3`,
   rate `1/9`) and corner (`β=1/4, R=3`, rate `0`) instances with
   terminal bounds at dates 0, 1, 2.

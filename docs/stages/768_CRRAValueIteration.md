@@ -1,4 +1,4 @@
-# Stage 768 — CRRAValueIteration: Value iteration for CRRA `γ ≠ 1` on a continuum
+# Stage 768: CRRAValueIteration: Value iteration for CRRA `γ ≠ 1` on a continuum
 
 Status: PROVED
 

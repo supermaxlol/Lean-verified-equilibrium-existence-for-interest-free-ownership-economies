@@ -1,9 +1,9 @@
-# Stage 1221: ComputeCommonModeAttestationEquilibrium — attestation safety under correlation
+# Stage 1221: ComputeCommonModeAttestationEquilibrium: attestation safety under correlation
 
 **Status: PARTIAL.** Floor, quorum boundary, equilibrium multiplicity,
 bribery bound, reputation threshold and buffer consequence proved for a
 supplied attestation regime. Integrated in v2.31, compiled in the library; CI compiles the integrated library. Wave 8 (ESC events to financeable cash flows); no release gate
-follows this stage — the next gate is v2.35 after Stage 1236.
+follows this stage, the next gate is v2.35 after Stage 1236.
 
 ## What is proved
 
@@ -28,10 +28,10 @@ what price). Who sets quorum, reward and slash is Wave 9 governance.
   and an admitted event happened (`EvidenceAdmission.honest_quorum_true`);
   contradictory quorums are impossible only above half
   (`QuorumConsistency.no_contradiction`) and exist whenever `2k ≤ card`
-  (`contradiction_possible`) — a hard combinatorial boundary.
+  (`contradiction_possible`), a hard combinatorial boundary.
 - `attester_equilibrium`: truthful and collusive reporting are both
   equilibria (`StakeSlash.truthful_equilibrium`,
-  `collusive_equilibrium`) — multiplicity stated, selection supplied.
+  `collusive_equilibrium`), multiplicity stated, selection supplied.
   A pivotal attester's payoff difference is exactly the private gain
   (`PivotalAttester.pivotal_diff`); negative gain breaks truth at
   unanimity (`truth_fails`). Challenge rounds restore strict truth

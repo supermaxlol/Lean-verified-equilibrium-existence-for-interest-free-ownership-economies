@@ -1,4 +1,4 @@
-# Stage 1265 — VotingRulesOnMenu
+# Stage 1265: VotingRulesOnMenu
 
 **Label: PARTIAL** (rule, payoff function and shares supplied; beat
 relation and its rule-dependence derived). 18 declarations
@@ -66,7 +66,7 @@ beat (`1/4 ≤ 13/40`), status quo beats through `{1,2}`
    not decisive; unanimous preference beats at quota 3/4 through
    the whole electorate; capped small holders beat in reverse).
    Witness redesigned as above; capped verdict is reverse-beats,
-   not neither — three rules, three verdicts.
+   not neither, three rules, three verdicts.
 3. `beats_irrefl` requires `0 ≤ rule.quota`: at negative quota the
    empty coalition is decisive and vacuously prefers.
 4. Declaration count 18 vs design 11–13: four witness definitions

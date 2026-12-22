@@ -1,4 +1,4 @@
-# Stage 1883 — IssuerAuthorityRegistry1883
+# Stage 1883: IssuerAuthorityRegistry1883
 
 Module: `IssuerAuthorityRegistry1883.lean` (rebuild1881-1888, Wave I). Label: **PARTIAL**
 (in-model legs proved; PROVED-CONDITIONAL on supplied objects named in
@@ -15,7 +15,7 @@ Plan read full verbatim (FULL_PLAN_1881_1960_RECOVERED.md, Wave I
   separate throughout Wave I; one common farmer/herd/evidence/gate
   path composed from the exact 1813-1880 rebuild (1881 imports the
   1880 capstone); four tests; plan test table (Section 6) mapped in
-  the overlap audit — replay/privacy/correlation/collusion/resource
+  the overlap audit, replay/privacy/correlation/collusion/resource
   rows are OPEN/N-A for Wave I, not claimed.
 - Built: IssuerEntry, IssuerRegistry, localRegistrar, canonicalIssuerRegistry (registry ownership, bank financingCapacity, delegated registrar), AuthorisedIssuer (entry+scope+window), DelegationSound
 - Headline: issuerAuthorityRegistry1883_PARTIAL
@@ -33,11 +33,11 @@ Plan read full verbatim (FULL_PLAN_1881_1960_RECOVERED.md, Wave I
 2. Ontologies and relation: InstitutionalAccessControl 1813-1880
    ontology (Actor/Institution/Asset/Event/Claim/EvidenceRecord/
    RuleVersion/Purpose/AuthorityMatrix) plus Wave I claim/schema/
-   registry/credential objects, `UNVERSIONED — registry debt` (no
+   registry/credential objects, `UNVERSIONED, registry debt` (no
    registry identifier invented). Relation: composition (earlier
    theorems applied, named in field 11); bridges stated, not
    identifications.
-3. Context: none specified — abstract model. No claim about any real
+3. Context: none specified, abstract model. No claim about any real
    person, issuer, jurisdiction or period may be drawn.
 4. Definitions: load-bearing definitions in Built above;
    operational-in-model, stipulative as a model of real credentials.
@@ -65,7 +65,7 @@ Plan read full verbatim (FULL_PLAN_1881_1960_RECOVERED.md, Wave I
    stage stays PARTIAL. Missing derivations: Registry write authority, assignment legitimacy, revocation of authority OPEN
 9. Witness: witness_1883: registry authorised for canonicalSchema.requiredScope + Controls recognition/not verification + verifier issues nothing. Single canonical actor/asset/event family by
    design (common-path requirement); heterogeneity not claimed.
-10. NEGATIVEs: (a) dropped-hypothesis — authority_scope_leak_NEGATIVE (scope leg dropped: bank passes as ownership issuer; plan scope-leak negative). No declared field
+10. NEGATIVEs: (a) dropped-hypothesis, authority_scope_leak_NEGATIVE (scope leg dropped: bank passes as ownership issuer; plan scope-leak negative). No declared field
     silently inert; `signatureValid` is an explicit supplied leg
     whose non-derivation is disclosed, not hidden.
 11. Composition and imports: 1882 schema scope; 1845 canonicalMatrix/Controls/witness_1845/canonical_matrix_coverage composed, not identified. Method: manual proof-term
@@ -89,13 +89,13 @@ Plan read full verbatim (FULL_PLAN_1881_1960_RECOVERED.md, Wave I
     re-audit and four tests re-run; decision record: Wave I rebuild
     follows recovered governing plan over superseded index drafts
     (0 keep); reversal criterion is governing-plan change by shehzad.
-16. Empirical claim made: none — no empirical claim made.
+16. Empirical claim made: none, no empirical claim made.
 17. Representational-adequacy requirements: adequacy would require
     an adopting system's actual issuers, schemas, registries,
     policies and source histories showing the named distinctions;
     revision trigger is evidence a stage distinction cannot
     represent a real credential mechanism state. No falsifier
     invented for in-model results.
-18. Changed statements: programme-level restatement — superseded
+18. Changed statements: programme-level restatement, superseded
     index-based stage 1883 topic replaced by recovered-plan Wave I
     objective; label PARTIAL retained, no upgrade. Baseline 2026-12-19.

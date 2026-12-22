@@ -29,7 +29,7 @@ they are per-date correspondence variables, and storing them would
 prejudge clearing. `Step` is a relation over selections (labour,
 both investments, issuance rate and rule), with budget/book path
 objects persisting and constitution/access fixed or changed by a
-decisive coalition. The issuance rule is a named disjunction —
+decisive coalition. The issuance rule is a named disjunction,
 supplied `par.lam` or retaken vote: never conflated.
 
 - `state_projection_1024`: a `Step` path with goods-only selections
@@ -75,7 +75,7 @@ supplied `par.lam` or retaken vote: never conflated.
   Stage 1244 will use); every `Step` successor's governance fields
   satisfy the two disjunctions. No third channel.
 - `state_not_equilibrium` (NEGATIVE): unit stocks, simplex shares,
-  reconciling register, zero settled receipts on an empty book —
+  reconciling register, zero settled receipts on an empty book,
   coherent and `Step`-admissible: at price `2` against unit input
   cost `1`, where no joint-clearing selection exists at that price.
   State, feasibility and admissibility are not equilibrium.

@@ -1,4 +1,4 @@
-# Stage 694 — EZPlan
+# Stage 694: EZPlan
 
 Status: PARTIAL
 
@@ -22,7 +22,7 @@ The OPEN items above are kept as originally written. Later stages settled them a
 - Closed by 695, 708: reacting environments.
 - Nothing in this note stays OPEN.
 
-Limits (actual): `plan_bound` assumes `hρ1 : ρ < 1`, `hρ0 : ρ ≠ 0`, `hβ : 0 < β`, monotonicity `hGmono` and positivity `hGpos` of each `G h`, nonnegative payoffs, positive best values `hm`, and the best-value bound `hbound` at every history — `hbound` is supplied here, not derived in this file (693 supplies existence of best portfolios, but no theorem in this file assembles them into `hbound`/`hMs` for an arbitrary environment). `plan_attained`/`explicit_feasible` likewise take the best portfolios `zs` and their properties (`hzs`, `hq`, `hMs`, `hzpay`) as hypotheses. Environments reacting to the household's own plan are 695, not this file. The file header label is PARTIAL; this note previously said PROVED and is corrected to PARTIAL to match.
+Limits (actual): `plan_bound` assumes `hρ1 : ρ < 1`, `hρ0 : ρ ≠ 0`, `hβ : 0 < β`, monotonicity `hGmono` and positivity `hGpos` of each `G h`, nonnegative payoffs, positive best values `hm`, and the best-value bound `hbound` at every history, `hbound` is supplied here, not derived in this file (693 supplies existence of best portfolios, but no theorem in this file assembles them into `hbound`/`hMs` for an arbitrary environment). `plan_attained`/`explicit_feasible` likewise take the best portfolios `zs` and their properties (`hzs`, `hq`, `hMs`, `hzpay`) as hypotheses. Environments reacting to the household's own plan are 695, not this file. The file header label is PARTIAL; this note previously said PROVED and is corrected to PARTIAL to match.
 
 ## Witness and NEGATIVE
 

@@ -1,4 +1,4 @@
-# Stage 1177 — Household saving under partial depreciation
+# Stage 1177: Household saving under partial depreciation
 
 Module: `formal/PartialDepreciationHouseholdSaving.lean`
 Namespace: `PartialDepreciationHouseholdSaving`

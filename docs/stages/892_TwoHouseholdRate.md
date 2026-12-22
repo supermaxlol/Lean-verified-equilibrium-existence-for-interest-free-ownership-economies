@@ -1,4 +1,4 @@
-# Stage 892 — TwoHouseholdRate (how fast the two-household joint path converges)
+# Stage 892: TwoHouseholdRate (how fast the two-household joint path converges)
 
 Status: PROVED
 

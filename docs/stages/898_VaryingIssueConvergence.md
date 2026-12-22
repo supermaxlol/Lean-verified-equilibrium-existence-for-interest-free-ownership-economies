@@ -1,4 +1,4 @@
-# Stage 898 — VaryingIssueConvergence (issuance rules that change over time)
+# Stage 898: VaryingIssueConvergence (issuance rules that change over time)
 
 Status: PROVED
 

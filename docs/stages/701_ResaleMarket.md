@@ -1,4 +1,4 @@
-# Stage 701 — ResaleMarket
+# Stage 701: ResaleMarket
 
 Status: PARTIAL
 
@@ -8,7 +8,7 @@ A resale market for installed units (678 open item).
 
 ## Results
 1. `resv_same`, `held_le`, `resale_price`: perfect substitutes have equal reservation prices.
-2. `resale_eq`: no-arbitrage — if installed and new units are each held by someone, the resale price equals the new-unit price.
+2. `resale_eq`: no-arbitrage, if installed and new units are each held by someone, the resale price equals the new-unit price.
 3. `seller_neutral`: at that price, swapping installed for new units changes no household's wealth or budget, so the no-resale loops give the same paths.
 
 ## Not claimed / OPEN

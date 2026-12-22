@@ -1,8 +1,8 @@
-# Stage 865 — AlphaFairOwnershipDistribution (α-fair social welfare and indivisible share-lot fair division)
+# Stage 865: AlphaFairOwnershipDistribution (α-fair social welfare and indivisible share-lot fair division)
 
 Status: PARTIAL as an ownership-economy result (standalone α-fairness / fair-division mathematics PROVED)
 
-File: [`formal/AlphaFairOwnershipDistribution.lean`](../../formal/AlphaFairOwnershipDistribution.lean) (9 audited declarations; imports Mathlib; ported and adapted from `PaperLib.Optimization.AlphaFairness` and `PaperLib.GameTheory.FairDivision`, The PaperLib contributors, Apache 2.0 license, with ownership distribution fairness bridges). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
+File: [`formal/AlphaFairOwnershipDistribution.lean`](../../formal/AlphaFairOwnershipDistribution.lean) (9 audited declarations; imports Mathlib; ported and adapted from `PaperLib.Optimization.AlphaFairness` and `PaperLib.GameTheory.FairDivision`, The PaperLib contributors, Apache 2.0 license, with ownership distribution fairness bridges). Status: **not compiled in this backfill round**, no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
 
 ## Why this stage
 

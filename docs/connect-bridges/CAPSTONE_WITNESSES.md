@@ -6,11 +6,11 @@ modules `formal/Witness260.lean`, `formal/Witness703_711_754.lean`,
 `formal/Witness832.lean`, `formal/Witness1028.lean`. Honest limits below are
 part of the record and are not discharged by these witnesses.
 
-# Lane — Capstone witnesses (260, 832, 1028, 703, 711, 754) + deprecation prep (items 3–5)
+# Lane: Capstone witnesses (260, 832, 1028, 703, 711, 754) + deprecation prep (items 3–5)
 
 Date: 2026-12-18 (Asia/Dhaka). Draft only: no repo files edited, no
 commit/push/merge/publish. Residual counts unchanged: **0 closed-conditional /
-2 NEGATIVE-bounded / 10 PARTIAL**. No label upgraded — a witness+NEGATIVE pair
+2 NEGATIVE-bounded / 10 PARTIAL**. No label upgraded: a witness+NEGATIVE pair
 shows a headline is non-vacuous and hypothesis-sensitive in one concrete
 model; it does not discharge supplied parameters in general.
 
@@ -28,7 +28,7 @@ module source compilation / CI remains the integrating lane's verdict.
 
 ## Per-stage verdicts
 
-### Stage 1028 — EndToEnd.productive_ownership — WITNESSED (`Witness1028.lean`, PASS)
+### Stage 1028: EndToEnd.productive_ownership: WITNESSED (`Witness1028.lean`, PASS)
 - Witness: two-type economy `μ=![1,1], φ=![1,2], m=![0,1], κ=![1,2], i0=0,
   A=2, α=1/2, δ=1/4, s=1/2, lam=1/2, g=0, K0=1, x0=![1/2,1/2]`. Every one
   of the 19 `Valid` fields proved by computation; `lam<1`; non-degeneracy
@@ -39,10 +39,10 @@ module source compilation / CI remains the integrating lane's verdict.
   `lam<1` retained (transported from the witness `Valid` proof);
   `UniqueEquilibrium` is false because `InfEq.K_pos` forbids an equilibrium
   starting at `K 0 = 0`.
-- Honest limit: this does not endogenise `s`, `κ`, `m` — Stage 1028's own
+- Honest limit: this does not endogenise `s`, `κ`, `m`. Stage 1028's own
   PARTIAL scope is untouched.
 
-### Stage 832 — UnifiedConstitution.unified_constitution — WITNESSED (`Witness832.lean`, PASS)
+### Stage 832: UnifiedConstitution.unified_constitution: WITNESSED (`Witness832.lean`, PASS)
 - Witness: `H=Fin 2, δ=![1/2,3/4], wv=![4,4], yo=![1/4,1/4], al=σ/4, be=σ/2,
   πp=1/2, wf=B=k=1, g=1, A=2, c=1, δs=1/4, ι=Fin 2, cp=![1,1], v=![3,2],
   Eg=1, z=![1,0], δb=1, K0=2, Q=2, δt≡1/2, Lmax=T=1`. All ~25 hypotheses
@@ -59,7 +59,7 @@ module source compilation / CI remains the integrating lane's verdict.
   1, values `![3,2]`), so `M=(y-1)·2 ≤ 4`, but `β∈[0,1]`, `β·M=100`
   forces `M ≥ 100`.
 
-### Stage 260 — ArrowDebreu.Economy.equilibrium_exists — WITNESSED (`Witness260.lean`, PASS)
+### Stage 260: ArrowDebreu.Economy.equilibrium_exists: WITNESSED (`Witness260.lean`, PASS)
 - Witness: two households, two goods; distinct linear tastes
   `U i x = x 0 + (i+1)·x 1` (continuity by `continuity`; quasiconcavity =
   convex upper level sets, proved from linearity), endowments
@@ -76,10 +76,10 @@ module source compilation / CI remains the integrating lane's verdict.
 - Honest limit: consumption box `[0,M]^S` retained, as in the stage doc;
   witness does not remove it.
 
-### Stages 703 / 711 / 754 — master-loop path headlines — WITNESSED (`Witness703_711_754.lean`, PASS)
+### Stages 703 / 711 / 754: master-loop path headlines: WITNESSED (`Witness703_711_754.lean`, PASS)
 - Shared data: two states, two households (beliefs `π h s = 2/3` if `h=s`
   else `1/3`, saving rates `β=![1,2]`), singleton project menu (`J=Fin 1`,
-  `Av=univ` — stated honestly; states/households/payoffs are not
+  `Av=univ`, stated honestly; states/households/payoffs are not
   degenerate), payoff `R s j = s+1`, failure in state 1, `dS=lr=1/2`,
   pooling `lam=Lam=1/2`, alternating realised states, admissible `p0`
   (savings `h+1`, holdings 1, reserve 1, values 2).
@@ -102,7 +102,7 @@ module source compilation / CI remains the integrating lane's verdict.
   content of 703/711/754 is not exercised by this witness (the headlines'
   `Av` is constant `univ`); a two-project witness would need the
   `↥(Av X)`-subtype injectivity argument in 2×2 form. The supplied-setup
-  family `P` is constant in `(X, ξ, m)` — the headlines allow dependence,
+  family `P` is constant in `(X, ξ, m)`; the headlines allow dependence,
   the witness does not exhibit it.
 
 ## Compile evidence
@@ -143,11 +143,11 @@ plan with re-scanned direct/transitive cones and candidate use sites
 first; `FiniteHorizonEndogenousExistence.ViableForever → KernelViableForever`
 (11/11, 3 files); `ForwardFormation.Admits → FormationAdmits` (3/8);
 `Claim`×4/`settle`×6 qualify-don't-rename (341–520 cones); recognition
-instantiation is additive-only (no concrete `adm` call site exists — only
+instantiation is additive-only (no concrete `adm` call site exists; only
 universally quantified `adm` in `ComputeSettlementReplayConsistency` and an
 alias in `EvidenceSafety`); `Settlement := Obligation` abbrev is 1-file
 source-compatible (0 `Settlement.(mk|payer|…)` hits corpus-wide), bundle
-with next EscPrimitives-cone (16/527) re-harvest. Plan only — integration
+with next EscPrimitives-cone (16/527) re-harvest. Plan only; integration
 lane owns repo edits, authorisation and gates as usual.
 
 Sanity-check on relaunch (2026-12-18, vs `connect-duplicates` §4 items 3–5):
@@ -155,7 +155,7 @@ plan covers every item-3 rename (V2/V3/R2/S4 `Claim`+`claimOf`, plus `settle`×6
 item 4 (no concrete `adm` call site exists; additive bridge + forward rule) and
 item 5 (`Settlement` abbrev, 0 `Settlement.(mk|payer|…)` hits re-verified).
 Caveat: candidate use sites were counted only among *direct* importers, but Lean
-names are usable via transitive imports — re-grep found extra qualified use
+names are usable via transitive imports; re-grep found extra qualified use
 sites the patch file-counts miss: `ForwardFormation.Admits` in `LaterAssembly`,
 `LaterClose`, `LaterJoint` (not ≤2 files), and
 `ComputeEquilibriumViability.viabilitySlack` in `Entrenchment` (3b list). Any

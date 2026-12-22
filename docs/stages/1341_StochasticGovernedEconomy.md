@@ -78,7 +78,7 @@ quota, only at positive-probability successors.
 ## NEGATIVEs
 
 - `negative_incompatible_successor_positive_prob`: two shocks, two
-  governance states, swapping agenda, certain adoption — an
+  governance states, swapping agenda, certain adoption, an
   incompatible joint successor carries probability 1/2.
   Compatibility does not follow from stochasticity alone.
 - `negative_no_universal_compatibility`: quantified form; the
@@ -117,7 +117,7 @@ empirical claim.
 
 No local oleans; nothing here has been compiled. Risks, in order:
 (1) `Finset.sum_congr` rewrites with explicit `g :=` in
-`joint_expect_econ`/`joint_expect_gov` — motive inference on
+`joint_expect_econ`/`joint_expect_gov`, motive inference on
 rewriting a sum by a congruence proof; (2) `dsimp only` projection
 reduction after `Fintype.sum_prod_type` and in the NEGATIVE
 exhibit; (3) `simp` closing the adoption-kernel row sum in

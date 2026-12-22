@@ -1,4 +1,4 @@
-# Stage 1256 — EndogenousFiniteHorizonExistence
+# Stage 1256: EndogenousFiniteHorizonExistence
 
 **Label: PARTIAL.** 13 declarations, `#print axioms` on each.
 Integrated in v2.31, compiled in the library; CI compiles the integrated library. Manifest,
@@ -24,7 +24,7 @@ and return-regime persistence (Stage 1251
 principal theorem therefore takes a named set `Good`, contained
 in the invariant domain, closed under one derived step
 (`GoodStates`). This is the invariant-domain idea one level up,
-stated as a hypothesis — not quantified over all feasible
+stated as a hypothesis, not quantified over all feasible
 states, which was Stage 1244's vacuity defect (Stage 1247).
 Proving the whole domain is good is the wave's largest named
 remnant. Satisfiability is exhibited by the stationary
@@ -54,28 +54,28 @@ named, checkable hypothesis with a witness.
 
 ## Theorems
 
-1. `endogenous_equilibrium_exists` — principal: validity,
+1. `endogenous_equilibrium_exists`, principal: validity,
    positive floors, closed good set, initial good state give an
    equilibrium at every horizon and an infinite path with
    per-date domain, regime, literal `DateConsistency` for
    `ctxOf`, clearing at unit cost and steps. Recursion /
    dependent choice on closure; no compactness claimed.
-2. `endogenous_identification` — per date, Stage 1174
+2. `endogenous_identification`, per date, Stage 1174
    `JointClearing`, Stage 1155 `ClearsAt`, Stage 1173 `Funding`
    (Stage 1255 identification, hypotheses discharged), derived
    spending equation `θ * expenditure = γ * Y` at positive
    output, price at unit cost.
-3. `viability_joined` — capacity/cash/reserve/escrow floors at
+3. `viability_joined`, capacity/cash/reserve/escrow floors at
    every date including terminal; non-negative Stage 1246
    viability slack under budget-identification hypotheses
    (Stage 1254 `terminal_floor`).
-4. `acceptance_tests_wave11` — quantified headline legs:
+4. `acceptance_tests_wave11`, quantified headline legs:
    1247 vacuity audit, 1248 labour fixed point existence and
    uniqueness, 1249 distribution absorber iff, 1250 slack
    supply attainability, 1251 funding by construction, 1252
    receipts/haircut identities, 1253 menu successor validity,
    1255 consistency and clearing as conclusions.
-5. `boundaries_wave11` (NEGATIVE) — bundled retained opens,
+5. `boundaries_wave11` (NEGATIVE), bundled retained opens,
    including the Stage 1247 audit (`SuppliedConsistencyAudit`:
    supplied consistency contradictory, boundary signs degenerate),
    in
@@ -88,10 +88,10 @@ named, checkable hypothesis with a witness.
    and general CRRA existence, invariant law, LP shadow prices,
    uniqueness, domain basin and whole-domain goodness remain
    open in prose.
-6. `existence_regressions` — restriction to shorter horizons;
+6. `existence_regressions`, restriction to shorter horizons;
    `DateConsistency` discharge corollary along any equilibrium;
    Stage 1244 per-date lemma with hypothesis as conclusion.
-7. `equilibrium_witness` — non-vacuity, extending Stage 1255:
+7. `equilibrium_witness`, non-vacuity, extending Stage 1255:
    witness economy with `θ = 2/7` (required allocation `1/2`
    exactly replaces depreciated goods capital), distribution
    `1/2`, expenditure `7/2`, retained `1`, residual compute

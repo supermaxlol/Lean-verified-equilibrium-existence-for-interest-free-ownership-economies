@@ -1,4 +1,4 @@
-# Stage 1303 — Exit primitive
+# Stage 1303: Exit primitive
 
 Label: **PARTIAL** (definitions + band characterisation proved as
 stated; exit cost and arrangement values supplied primitives).
@@ -16,31 +16,31 @@ supplies the primitive; 1304–1307 build on it.
 
 ## Results
 
-- `gain`, `Stays`, `Leaves`, `LockedIn` — gain `vB i - vA i`;
+- `gain`, `Stays`, `Leaves`, `LockedIn`, gain `vB i - vA i`;
   stays iff `vB i - exitCost i ≤ vA i` (ties stay); locked in iff
   better gross and stays.
-- `stays_iff_gain_le`, `leaves_iff_gain_gt` — band characterisation:
+- `stays_iff_gain_le`, `leaves_iff_gain_gt`, band characterisation:
   stay iff gain ≤ exit cost; leave iff gain > exit cost.
-- `lockedIn_iff` — locked in iff gain in `(0, exitCost i]`, right
+- `lockedIn_iff`, locked in iff gain in `(0, exitCost i]`, right
   endpoint included.
-- `band_nonempty_iff` — some values lock in iff exit cost positive.
-- `hysteresis_both_stay` — both incumbents stable iff gain in
+- `band_nonempty_iff`, some values lock in iff exit cost positive.
+- `hysteresis_both_stay`, both incumbents stable iff gain in
   `[-exitCost i, exitCost i]`; history selects.
-- `costless_limit` — zero cost recovers free switching by gain sign;
+- `costless_limit`, zero cost recovers free switching by gain sign;
   nobody locked in.
-- `stays_participates_form` — Stage 1198 `Participates` form,
+- `stays_participates_form`. Stage 1198 `Participates` form,
   outside option net of exit cost.
-- `menu_values_stay_iff` — at Stage 1264 fixed-rule equilibria,
+- `menu_values_stay_iff`, at Stage 1264 fixed-rule equilibria,
   staying is equilibrium-value gain ≤ exit cost; selection named.
-- `band_of_operator_hysteresis` — Stage 1157 `hysteresis_band`
+- `band_of_operator_hysteresis`. Stage 1157 `hysteresis_band`
   transported: rent in the wedge is a locked-in exit problem.
-- NEGATIVE `value_not_choice` — values 10 vs 11 stay at cost 2,
+- NEGATIVE `value_not_choice`, values 10 vs 11 stay at cost 2,
   leave at cost 1/2; value ranking alone does not determine the
   arrangement (1264 selection-dependence is a second failure).
-- NEGATIVE `exit_cost_not_transfer` — destroyed vs transferred cost:
+- NEGATIVE `exit_cost_not_transfer`, destroyed vs transferred cost:
   agent equally well off, totals differ by exactly the cost
   (9 vs 11 at `vB = 11`, cost 2); incidence differs.
-- `exit_primitive_witness` — gain 1; locked in at cost 2, stays at
+- `exit_primitive_witness`, gain 1; locked in at cost 2, stays at
   endpoint cost 1, leaves at 1/2 and at 0; both-direction hysteresis
   at cost 2. All hypotheses discharged with numbers.
 - Backfill pair: `band_backfill_witness` applies the headline

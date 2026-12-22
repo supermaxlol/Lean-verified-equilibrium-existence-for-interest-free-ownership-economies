@@ -1,4 +1,4 @@
-# Stage 1835 — alternative path resilience preserving participation
+# Stage 1835: alternative path resilience preserving participation
 
 Module: `AlternativePathResilience1835.lean` (`formal/`, Phase C). Label: **PARTIAL**
 (in-model legs proved; stage PARTIAL for reasons in field 5/8).
@@ -24,11 +24,11 @@ as-is). Governing plan read verbatim:
 1. Phenomenon: alternative path resilience preserving participation. Title checked against content: module contains
    exactly the objects/results named above, no downstream phase material.
 2. Ontologies and relation: InstitutionalAccessControl Phase A/C ontology,
-   `UNVERSIONED — registry debt` (seed entry needed: institutional
+   `UNVERSIONED, registry debt` (seed entry needed: institutional
    recognition/evidence/gate/network ontology; no registry identifier
    invented). Relation: composition (Phase A and earlier Phase C theorems
    applied inside this stage, named in field 11); bridge loss in field 13.
-3. Context: none specified — abstract model. No institutional validity
+3. Context: none specified, abstract model. No institutional validity
    beyond the model's own rules; no claim about any real jurisdiction,
    institution or period may be drawn.
 4. Definitions: network/access definitions are operational-in-model and
@@ -37,7 +37,7 @@ as-is). Governing plan read verbatim:
    are Phase A `GateOutcome` from Stage 1818 `evaluate`, not a new type,
    so Phase B semantics compose by supplying the assignment. Name
    collisions: `NetReach` here vs Stage 1816 pipeline `Reach` and Stage
-   1063 list-state reachability — distinct relations, no identification.
+   1063 list-state reachability, distinct relations, no identification.
 5. Results inventory: headline and four-test theorems listed above,
    PROVED-in-model; stage label PARTIAL. Single-gate removal; correlated failure/common ownership/feedback open (Phases E-F).
 6. Validity domain: Institutional: route/eligibility semantics in-model.
@@ -53,7 +53,7 @@ as-is). Governing plan read verbatim:
 9. Witness: witness_1835 composing Stage 1831 alternative access. Canonical path is a single actor/asset/claim/
    evidence family by design (common-path requirement, plan Part VI.3);
    heterogeneity across households/sectors is not claimed.
-10. NEGATIVEs: (a) dropped-hypothesis — pathway_resilience_not_participation_NEGATIVE (route redundancy without approving alternative is not resilience). Kinds (d)
+10. NEGATIVEs: (a) dropped-hypothesis, pathway_resilience_not_participation_NEGATIVE (route redundancy without approving alternative is not resilience). Kinds (d)
     inert-parameter and (e) translation-loss recorded in fields 12/13
     where they apply; no declared field is silently inert.
 11. Composition and imports: Stage 1831 alternative_survives_failure; Stage 1833 PathEligible/approvedReach_preserves; Stage 1834 verifier_not_critical contrast. Superseded RedundantRoutes1834 substance renamed-in, rebuilt as eligibility preservation; scalar leg dropped. Method: manual proof-term reading
@@ -70,21 +70,21 @@ as-is). Governing plan read verbatim:
     are different ontologies, not imported; no identification claimed.
 14. Revision procedure (in-model): appeal route is typed in the network
     and present in decision traces; whether review can reverse is
-    Phase D — presence here does not establish meaningful appeal.
+    Phase D, presence here does not establish meaningful appeal.
 15. Revision procedure (research): module definitions may be revised by
     the programme owner under ROIE Sections 7.2/9.7/11 with downstream
     re-audit of importing stages and the four tests re-run; decision
     record: Phase C rebuild follows the recovered governing plan over
     the superseded index-based drafts (remap 0 keep), reversal criterion
     is a governing-plan change by shehzad.
-16. Empirical claim made: none — no empirical claim made.
+16. Empirical claim made: none, no empirical claim made.
 17. Representational-adequacy requirements: adequacy would require an
     adopting institution's actual gate topology, decision traces and
     route/eligibility records showing the named separations; revision
     trigger is evidence that a stage distinction cannot represent a real
     pathway state. No falsifier/competitor is invented for
     definitionally-true in-model results.
-18. Changed statements: programme-level restatement — superseded
+18. Changed statements: programme-level restatement, superseded
     index-based stage 1835 topic replaced by recovered-plan Phase C
     objective for stage 1835 (governing plan + REMAP_1829_1836.md);
     label PARTIAL retained, no label upgrade. Baseline 2026-12-19.

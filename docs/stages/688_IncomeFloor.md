@@ -1,4 +1,4 @@
-# Stage 688 — IncomeFloor
+# Stage 688: IncomeFloor
 
 Status: PARTIAL
 

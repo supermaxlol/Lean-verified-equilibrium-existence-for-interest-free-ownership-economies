@@ -1,4 +1,4 @@
-# Stage 1494 — DetachmentPrediction
+# Stage 1494: DetachmentPrediction
 
 # Reconciliation delay to detachment prediction (Stage 1494)
 

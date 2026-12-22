@@ -15,7 +15,7 @@ capital, energy, compute, intermediates are values of `ι`;
 elasticity of substitution `sigmaSub`, fixed cost budget,
 Leontief unit requirements and stocks. Factor demand is the
 landed Stage 870 CES demand formula read as conditional factor
-demand at fixed cost budget — supplied, not derived from CES
+demand at fixed cost budget, supplied, not derived from CES
 cost minimisation. Notation kept distinct: `sigmaSub` is the
 elasticity, `gammaCompute` is the compute exponent in the
 landed Cobb-Douglas output function, and `1 - sigmaSub` is the
@@ -25,7 +25,7 @@ denominator exponent whose sign is the regime distinction.
 
 - `regime_trichotomy`: complement (`sigmaSub < 1`), unit
   (`= 1`), or substitute (`> 1`), exactly one.
-- Denominator sign: one price rises, others fixed — CES
+- Denominator sign: one price rises, others fixed. CES
   denominator rises in the complement regime, falls in the
   substitute regime, unchanged at unit elasticity.
 - `cross_demand_response` (headline): demand for input `k`
@@ -94,7 +94,7 @@ requirements `1,2,1,2,1`, stocks `10,8,6,6,9`, caps
 
 Built on Stage 1170 (`ComputeFactorSubstitution`), Stage 870
 (`CESGrossSubstitutesBoundary`), Stage 815
-(`EnergyAllocation`), and through 1170 Stages 1167/1169/1136 —
+(`EnergyAllocation`), and through 1170 Stages 1167/1169/1136,
 all grep-verified in `lean-work/formal/`, cited with named
 arguments. Not claimed: derivation of the demand formula from
 CES cost minimisation; own-price response in the substitute
@@ -132,5 +132,5 @@ hypothesis `1 < sigmaSub` in the same `boolSystem` model (at
 `Witness1369` module. Count checked against formal: 30
 declarations, 30 qualified `#print axioms` lines. Label
 remains PARTIAL (CES demand derivation from cost minimisation
-OPEN); not upgraded. Not compiled in this round — note-only
+OPEN); not upgraded. Not compiled in this round, note-only
 alignment; CI is the verdict.

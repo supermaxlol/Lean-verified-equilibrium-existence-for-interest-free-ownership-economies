@@ -6,7 +6,7 @@ Status: **PARTIAL**
 
 Wave 5 (stochastic ownership economy, milestone C). The retained
 NEGATIVE line of the wave is that ownership shares do not insure wage
-risk. This stage proves what would share compute-economy income risk —
+risk. This stage proves what would share compute-economy income risk,
 state-contingent transfers and nonlinear default-free contracts: and
 where the boundary lies. Contract statements are *statewise*, welfare
 comparisons are *in expectation* under a supplied law, and no

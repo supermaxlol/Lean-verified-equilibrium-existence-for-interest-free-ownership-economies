@@ -1,4 +1,4 @@
-# Stage 715 — ImpactBound
+# Stage 715: ImpactBound
 
 Status: PARTIAL
 

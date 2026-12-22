@@ -1,8 +1,8 @@
-# Stage 2011 — InfluenceCentralityVsControl (Wave VII, PARTIAL)
+# Stage 2011: InfluenceCentralityVsControl (Wave VII, PARTIAL)
 
 Plan confirmation (FULL_PLAN_1961_2040_RECOVERED.md, Wave VII
 2009-2016, read verbatim entire with ROIE_SPECIFICATION.md):
-2011 `InfluenceCentralityVsControl` — distinguish network centrality, influence and actual control; central position does not automatically give control (Part VII). Item-by-item: 2009 multilayer network typed edges, 2010 dependency asymmetry/outside options, 2011 centrality is not control, 2012 chokepoints/cut sets composing 1830-1836, 2013 domain concentration, 2014 cross-domain concentration profile with no total score, 2015 capture/rent composing 1867 and 1873-1880, 2016 capstone. Wave objective: model power as a network of relationships rather than simply a property of individual actors. Part V: shared 1813-1960 objects only, no second identity/gate/contract/authority system. Part VII: witness/NEGATIVE/composition/hollow per stage, causal discipline (position/separation/shares are not causal control), empirical boundary. Prior capstone 2008 not compiled (rebuild2001-2008 empty): interface + rewire in 2016, compiled 1968/1836/1880 capstones imported in 2009.
+2011 `InfluenceCentralityVsControl`, distinguish network centrality, influence and actual control; central position does not automatically give control (Part VII). Item-by-item: 2009 multilayer network typed edges, 2010 dependency asymmetry/outside options, 2011 centrality is not control, 2012 chokepoints/cut sets composing 1830-1836, 2013 domain concentration, 2014 cross-domain concentration profile with no total score, 2015 capture/rent composing 1867 and 1873-1880, 2016 capstone. Wave objective: model power as a network of relationships rather than simply a property of individual actors. Part V: shared 1813-1960 objects only, no second identity/gate/contract/authority system. Part VII: witness/NEGATIVE/composition/hollow per stage, causal discipline (position/separation/shares are not causal control), empirical boundary. Prior capstone 2008 not compiled (rebuild2001-2008 empty): interface + rewire in 2016, compiled 1968/1836/1880 capstones imported in 2009.
 
 ## Semantic specification (per ROIE Section 12, 18 fields)
 1. Phenomenon: verifier centrality 4 > bank 3, bank holds sole authorisation edge and critical gate, verifier B not critical. Title checked against content: the
@@ -10,15 +10,15 @@ Plan confirmation (FULL_PLAN_1961_2040_RECOVERED.md, Wave VII
    network, institution, concentration or capture result.
 2. Ontologies and relation: institutional-access ontology of
    Stages 1813-1880, Wave I power ontology 1961-1968, and
-   Wave VII power-network ontology (`UNVERSIONED — registry
+   Wave VII power-network ontology (`UNVERSIONED, registry
    debt`; seed entry: Wave VII multilayer power network over
-   the canonical path) — relation `composition` (earlier
+   the canonical path), relation `composition` (earlier
    theorems applied inside this stage on the same path);
    gate-route to power-relation bridge in 2009 is a
    `partial translation` (map stated, loss in field 13).
    No second identity/gate/contract/authority ontology
    (plan Part V).
-3. Context: none specified — abstract model. Consequence: no
+3. Context: none specified, abstract model. Consequence: no
    institutional validity beyond the model's own rules; no
    claim about any real jurisdiction, network or period.
 4. Definitions: load-bearing definitions in the module
@@ -60,7 +60,7 @@ Plan confirmation (FULL_PLAN_1961_2040_RECOVERED.md, Wave VII
    verifier and rule authority profiles/positions differ
    where the claim is comparative; aggregate-ontology
    clause otherwise, no sectors in this leg.
-10. NEGATIVEs: (a) dropped-hypothesis — bypass destroys bank control at unchanged centrality; most central node has no control, same model;
+10. NEGATIVEs: (a) dropped-hypothesis, bypass destroys bank control at unchanged centrality; most central node has no control, same model;
     (e) translation-loss where aggregation/bridge applies
     (2013 aggregate share, 2009 gate-route bridge). Part VII
     negatives: central position without control (2011),
@@ -77,24 +77,24 @@ Plan confirmation (FULL_PLAN_1961_2040_RECOVERED.md, Wave VII
     qualitative-authority coordinates; excluded parties
     bear no modelled cost.
 13. Translation and loss audit: 2009 `relKindOfGateEdge`
-    partial translation — preserved: appeal/dependency
+    partial translation, preserved: appeal/dependency
     reading of gate routes; lost: route order, outcome
     semantics, eligibility; invented: relationship-kind
     labels for routes; theorem needed to upgrade: none
-    claimed, bridge only. Otherwise no translation —
+    claimed, bridge only. Otherwise no translation,
     untranslated coexistence, debt, for the not-yet-built
     2001-2008 wave; other bridges are definitional
     composition on the same path, preserved, loss: none
     in-model. Theorem preservation: preserved.
 14. Revision procedure (in-model): appeal route is Stage
     1837-1844 meaningful appeal where composed through the
-    import cone and the 2009 appeals edge; otherwise none —
+    import cone and the 2009 appeals edge; otherwise none,
     absence disclosed for parties outside that route.
 15. Revision procedure (research): revise only with the full
     plan text and ROIE spec, re-audit overlap and four
     tests, recompile the wave chain; no ontology decision
     recorded. Rewire on 2008 compilation per 2016 note.
-16. Empirical claim made: none — no empirical claim made.
+16. Empirical claim made: none, no empirical claim made.
     Network/concentration/capture magnitudes in any real
     system are empirical requirements, not claims.
 17. Representational-adequacy requirements: evidence would
@@ -104,12 +104,12 @@ Plan confirmation (FULL_PLAN_1961_2040_RECOVERED.md, Wave VII
     revision trigger: a case where the modelled legs hold
     but control/concentration/capture reverses. No falsifier
     invented for in-model theorems.
-18. Changed statements: none — first specification, baseline
+18. Changed statements: none, first specification, baseline
     2026-12-19. Additions outside earlier headlines recorded
     in OVERLAP_AUDIT_2009_2016.md.
 
 Four tests: witness (A), dropped-hypothesis NEGATIVE (B),
-composition (C, named above), hollow audit (D) — all in the
+composition (C, named above), hollow audit (D), all in the
 module. Counts 0 closed-conditional / 2 NEGATIVE-bounded /
 10 PARTIAL unchanged. Merged to main; not a tagged release.
 

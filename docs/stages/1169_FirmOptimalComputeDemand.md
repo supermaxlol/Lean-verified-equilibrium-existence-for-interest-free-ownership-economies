@@ -36,10 +36,10 @@ enter only as a positive constant.
   arbitrarily expensive compute.
 - `demand_unbounded_low_price` (NEGATIVE): `p → 0⁺` gives `Cstar → ∞`.
   The firm side alone does not pin the price; supply must.
-- `witness1169_profit_max` — concrete witness
+- `witness1169_profit_max`, concrete witness
   (`A = K = L = p = rent = wage = 1`, `α = 1/4`, `γ = 1/2`)
   applying `profit_max` by name.
-- `negative1169_dropping_hγ1` (NEGATIVE) — dropping named hypothesis
+- `negative1169_dropping_hγ1` (NEGATIVE), dropping named hypothesis
   `hγ1` (`γ < 1`): `γ = 2` with `0 < γ` retained, profit at
   `C = 10` exceeds profit at `Cstar`, so `Cstar` is not the global
   maximiser.

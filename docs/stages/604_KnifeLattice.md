@@ -1,4 +1,4 @@
-# Stage 604 — KnifeLattice
+# Stage 604: KnifeLattice
 
 Status: PARTIAL
 

@@ -26,4 +26,4 @@ share beliefs `π`, total savings are `A`, and supply has start-up and convex co
 Limits: common beliefs and proportional owners. Founders' surplus and private losses are excluded. With different
 beliefs owners disagree, and prices that anticipate a majority vote remain open.
 
-Witness/NEGATIVE (fix pass): `exists_eq_witness` (one state/project/design, payoff `2`, `A = 1`); `exists_eq_hcov_drop_NEGATIVE` drops `hcov` with `hpay` retained — uncovered state wealth is `0`, so no `AEq` exists. Axiom audits for both added.
+Witness/NEGATIVE (fix pass): `exists_eq_witness` (one state/project/design, payoff `2`, `A = 1`); `exists_eq_hcov_drop_NEGATIVE` drops `hcov` with `hpay` retained, uncovered state wealth is `0`, so no `AEq` exists. Axiom audits for both added.

@@ -1,4 +1,4 @@
-# Stage 1882 — CredentialSchemaVersioning1882
+# Stage 1882: CredentialSchemaVersioning1882
 
 Module: `CredentialSchemaVersioning1882.lean` (rebuild1881-1888, Wave I). Label: **PARTIAL**
 (in-model legs proved; PROVED-CONDITIONAL on supplied objects named in
@@ -15,7 +15,7 @@ Plan read full verbatim (FULL_PLAN_1881_1960_RECOVERED.md, Wave I
   separate throughout Wave I; one common farmer/herd/evidence/gate
   path composed from the exact 1813-1880 rebuild (1881 imports the
   1880 capstone); four tests; plan test table (Section 6) mapped in
-  the overlap audit — replay/privacy/correlation/collusion/resource
+  the overlap audit, replay/privacy/correlation/collusion/resource
   rows are OPEN/N-A for Wave I, not claimed.
 - Built: ClaimValueType, ClaimUnit, CredentialSchema (id/version/predicate/type/unit/EvidenceScope), canonicalSchema/V2/wrongUnitSchema, WellTypedSchema, SchemaAccepts, VersionPinned
 - Headline: credentialSchemaVersioning1882_PARTIAL
@@ -33,11 +33,11 @@ Plan read full verbatim (FULL_PLAN_1881_1960_RECOVERED.md, Wave I
 2. Ontologies and relation: InstitutionalAccessControl 1813-1880
    ontology (Actor/Institution/Asset/Event/Claim/EvidenceRecord/
    RuleVersion/Purpose/AuthorityMatrix) plus Wave I claim/schema/
-   registry/credential objects, `UNVERSIONED — registry debt` (no
+   registry/credential objects, `UNVERSIONED, registry debt` (no
    registry identifier invented). Relation: composition (earlier
    theorems applied, named in field 11); bridges stated, not
    identifications.
-3. Context: none specified — abstract model. No claim about any real
+3. Context: none specified, abstract model. No claim about any real
    person, issuer, jurisdiction or period may be drawn.
 4. Definitions: load-bearing definitions in Built above;
    operational-in-model, stipulative as a model of real credentials.
@@ -65,7 +65,7 @@ Plan read full verbatim (FULL_PLAN_1881_1960_RECOVERED.md, Wave I
    stage stays PARTIAL. Missing derivations: Schema adoption/migration legitimacy, richer attribute types, unit conversion OPEN
 9. Witness: witness_1882: schema acceptance + Admissible V1/not V2 + scope agreement with rulebookV1. Single canonical actor/asset/event family by
    design (common-path requirement); heterogeneity not claimed.
-10. NEGATIVEs: (a) dropped-hypothesis — unit_leg_drop_NEGATIVE (type/unit leg dropped: wrong-unit schema accepts; overstated accepted yet false). No declared field
+10. NEGATIVEs: (a) dropped-hypothesis, unit_leg_drop_NEGATIVE (type/unit leg dropped: wrong-unit schema accepts; overstated accepted yet false). No declared field
     silently inert; `signatureValid` is an explicit supplied leg
     whose non-derivation is disclosed, not hidden.
 11. Composition and imports: 1881 claims; 1814 EvidenceScope reused as requiredScope; 1815 admissibility_rule_dependent applied. Method: manual proof-term
@@ -89,13 +89,13 @@ Plan read full verbatim (FULL_PLAN_1881_1960_RECOVERED.md, Wave I
     re-audit and four tests re-run; decision record: Wave I rebuild
     follows recovered governing plan over superseded index drafts
     (0 keep); reversal criterion is governing-plan change by shehzad.
-16. Empirical claim made: none — no empirical claim made.
+16. Empirical claim made: none, no empirical claim made.
 17. Representational-adequacy requirements: adequacy would require
     an adopting system's actual issuers, schemas, registries,
     policies and source histories showing the named distinctions;
     revision trigger is evidence a stage distinction cannot
     represent a real credential mechanism state. No falsifier
     invented for in-model results.
-18. Changed statements: programme-level restatement — superseded
+18. Changed statements: programme-level restatement, superseded
     index-based stage 1882 topic replaced by recovered-plan Wave I
     objective; label PARTIAL retained, no upgrade. Baseline 2026-12-19.

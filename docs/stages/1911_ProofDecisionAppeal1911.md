@@ -1,4 +1,4 @@
-# Stage 1911 — ProofDecisionAppeal1911
+# Stage 1911: ProofDecisionAppeal1911
 
 Module: `ProofDecisionAppeal1911.lean` (rebuild1905-1912, Wave IV). Label: **PARTIAL**
 (conditional; in-model legs proved, gaps in fields 5/8/12). Counts
@@ -33,10 +33,10 @@ against task steer.
    exactly the objects/results above.
 2. Ontologies and relation: PrivacyGate Wave IV ontology joining
    PrivateEligibility (1897-1904) and InstitutionalAccessControl
-   (1813-1880) objects by import, `UNVERSIONED — registry debt` (no
+   (1813-1880) objects by import, `UNVERSIONED, registry debt` (no
    registry identifier invented). Relation: composition on one canonical
    path (field 11); ontologies bridged by named theorems, not identified.
-3. Context: none specified — abstract model. No claim about any real
+3. Context: none specified, abstract model. No claim about any real
    person, issuer, institution or deployed system may be drawn.
 4. Definitions: load-bearing definitions in Built above;
    operational-in-model, stipulative as a model of real gates/proofs.
@@ -64,7 +64,7 @@ against task steer.
    PARTIAL. Missing derivations: timeliness windows, reviewer capacity, remedy enforcement supplied/OPEN; appeal against the rule itself Wave IX.
 9. Witness: witness_1911: canonical appeal valid; same reviewer ValidReview of canonical evidence appeal (1839); correction_reverses_proof_decision: age17 denial reverses to approval on corrected credential. Single canonical path by design
    (common-path requirement); heterogeneity not claimed.
-10. NEGATIVEs: (a) dropped-hypothesis — appeal_independence_drop_NEGATIVE: self-review invalid; captured governance defeats independence despite nominal separation; no grounds / late filing invalid. No declared field
+10. NEGATIVEs: (a) dropped-hypothesis, appeal_independence_drop_NEGATIVE: self-review invalid; captured governance defeats independence despite nominal separation; no grounds / late filing invalid. No declared field
     silently inert; every request/context/policy/receipt field is shown
     load-bearing or its residue stated.
 11. Composition and imports: 1910 canonicalReceipt; 1909 gateDecisionFromProof/proofValidFor; 1839 canonical_valid_review/nominal_not_independent_NEGATIVE/self_review_NEGATIVE; 1840 reversal_changes_incorrect_denial; 1844 end_to_end_positive. Method: manual proof-term reading
@@ -85,13 +85,13 @@ against task steer.
     four tests re-run; decision record: Wave IV rebuild follows
     recovered governing plan over superseded index drafts (0 keep);
     reversal criterion is governing-plan change by shehzad.
-16. Empirical claim made: none — no empirical claim made.
+16. Empirical claim made: none, no empirical claim made.
 17. Representational-adequacy requirements: adequacy would require a
     concrete scheme's assumption registry, error bounds, measured
     prover/verifier costs and cross-institution correlation tests
     showing the named distinctions; revision trigger is evidence a
     stage distinction cannot represent a real gate/proof state. No
     falsifier invented for in-model results.
-18. Changed statements: programme-level restatement — superseded
+18. Changed statements: programme-level restatement, superseded
     index-based stage 1911 topic replaced by recovered-plan Wave IV
     objective; label PARTIAL retained, no upgrade. Baseline 2026-12-19.

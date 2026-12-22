@@ -1,4 +1,4 @@
-# Stage 1446 — PostWageDynamicEquilibriumCapstone
+# Stage 1446: PostWageDynamicEquilibriumCapstone
 
 # Post-wage dynamic equilibrium capstone (Stage 1446) -- bridge/interface
 

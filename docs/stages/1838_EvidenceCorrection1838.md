@@ -1,4 +1,4 @@
-# Stage 1838 — Evidence correction: correct inaccurate records, resubmit
+# Stage 1838: Evidence correction: correct inaccurate records, resubmit
 
 Module: `EvidenceCorrection1838.lean` (`formal/`, Phase D). Label: **PARTIAL**
 (in-model legs proved; stage PARTIAL for reasons in field 5/8).
@@ -29,11 +29,11 @@ parallel, not yet available; no B/C types used.
 1. Phenomenon: Record/evidence correction and gate resubmission after factual error. Title checked against content: module contains
    exactly the objects/results named above, no downstream phase material.
 2. Ontologies and relation: InstitutionalAccessControl Phase A/D ontology,
-   `UNVERSIONED — registry debt` (seed entry needed: institutional
+   `UNVERSIONED, registry debt` (seed entry needed: institutional
    recognition/evidence/gate/appeal ontology; no registry identifier
    invented). Relation: composition (earlier Phase A/D theorems applied
    inside this stage, named in field 11); any bridge loss in field 13.
-3. Context: none specified — abstract model. No institutional validity
+3. Context: none specified, abstract model. No institutional validity
    beyond the model's own rules; no claim about any real jurisdiction,
    institution or period may be drawn.
 4. Definitions: operational-in-model definitions, constitutive inside the
@@ -60,7 +60,7 @@ parallel, not yet available; no B/C types used.
    applies the composition theorems in field 11. Canonical path is a
    single actor/asset/event family by design (common-path requirement);
    heterogeneity across households/sectors is not claimed.
-10. NEGATIVEs: (a) dropped-hypothesis — uncorrected_resubmission_NEGATIVE (uncorrected and still-short correction denied) and inadmissible_correction_NEGATIVE (V2 window), same model. Kinds (d)
+10. NEGATIVEs: (a) dropped-hypothesis, uncorrected_resubmission_NEGATIVE (uncorrected and still-short correction denied) and inadmissible_correction_NEGATIVE (V2 window), same model. Kinds (d)
     inert-parameter and (e) translation-loss recorded in fields 12/13
     where they apply; no declared field is silently inert.
 11. Composition and imports: Stage 1820 erroneousEvidence/incorrect_rejection_record_error_case/insufficient_evidence_case; Stage 1813 FaithfulRecord/witness_1813; Stage 1815 admissibility_rule_dependent; Stage 1818 witness_1818. Superseded scalar residual-error draft dropped (Stage 1056 territory, no record/correction/resubmission). Method: manual proof-term reading
@@ -77,13 +77,13 @@ parallel, not yet available; no B/C types used.
     decision record: Phase D rebuild follows the recovered governing
     plan over the superseded index-based drafts (remap verdict 0 keep),
     reversal criterion is a governing-plan change by shehzad.
-16. Empirical claim made: none — no empirical claim made.
+16. Empirical claim made: none, no empirical claim made.
 17. Representational-adequacy requirements: adequacy would require an
     adopting institution's actual appeal records showing the named
     separations; revision trigger is evidence that a stage distinction
     cannot represent a real appeal state. No falsifier/competitor is
     invented for definitionally-true in-model results.
-18. Changed statements: programme-level restatement — superseded
+18. Changed statements: programme-level restatement, superseded
     index-based stage 1838 topic replaced by recovered-plan Phase D
     objective for stage 1838 (governing plan + REMAP_1837_1852.md);
     label PARTIAL retained, no label upgrade. Baseline 2026-12-19.

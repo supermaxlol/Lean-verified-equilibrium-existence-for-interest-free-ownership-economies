@@ -47,13 +47,13 @@ Theorems:
   above and `prefixDeficit f ≤ R`. Reserve exactness.
 - `bufferNeeded_append_singleton`, `reserve_criterion_buffer`:
   `bufferNeeded` on the first `T` flows never exceeds `R` for any
-  `T` iff the forever cash criterion holds — closing the
+  `T` iff the forever cash criterion holds, closing the
   finite-list-only gap in the 1140/1204 financeable form.
 - `deficit_boundary_cases`: summable deficits `-(1/2)^t` covered
   by reserve exactly `2` (`prefixDeficit = 2` proved); harmonic
   deficits `-1/(t+1)` tend to zero yet defeat every finite reserve
   (dyadic block bound `∑_{s<2^n} 1/(s+1) ≥ 1 + n/2`).
-- `rent_covers_upkeep_dated`: dated 1139 — cumulative rent less
+- `rent_covers_upkeep_dated`: dated 1139, cumulative rent less
   upkeep never below opening cash, plus replacement feasibility,
   clearing, reserve integrity, gives forever-viability. Cumulative
   form is exact; no average iff claimed.

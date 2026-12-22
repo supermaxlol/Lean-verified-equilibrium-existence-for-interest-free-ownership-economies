@@ -1,4 +1,4 @@
-# Stage 1462 — PostWageEconomicIdentification
+# Stage 1462: PostWageEconomicIdentification
 
 # Post-wage economic identification (Stage 1462)
 

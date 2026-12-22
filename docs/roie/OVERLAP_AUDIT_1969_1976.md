@@ -1,4 +1,4 @@
-# Overlap audit — Wave II rebuild 1969–1976
+# Overlap audit: Wave II rebuild 1969–1976
 
 Governing plan read full verbatim:
 `FULL_PLAN_1961_2040_RECOVERED.md` (987 lines; Part I taxonomy and

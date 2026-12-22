@@ -1,4 +1,4 @@
-# Stage 1648 — InfiniteHorizonJointLimit
+# Stage 1648: InfiniteHorizonJointLimit
 
 # Infinite-horizon joint limit (Stage 1648)
 

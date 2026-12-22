@@ -25,7 +25,7 @@ The OPEN items above are kept as originally written. Later stages settled them a
 - Partly closed by 655, 656: positivity (655); uniqueness under monotone ratio (656).
 - Whatever the list does not cover stays OPEN.
 
-Limits (actual): `opt_exists`/`opt_unique` assume `hγ`, `hπ`, `ha`, `hc` and `hy`; `cycle_fixed` assumes each household's optimal saving `σ h` is continuous in the anticipated aggregate (`hσ`), nonnegative (`hσ0`) and aggregates to at most `Y` (`hσY`, with `hY`). Continuity of `σ` in `A` — in particular continuity of next period's surplus in `A` — is a hypothesis here, not derived from `opt_unique` plus stage 651 in Lean; uniqueness of the step and positivity of `A` are not claimed in this stage.
+Limits (actual): `opt_exists`/`opt_unique` assume `hγ`, `hπ`, `ha`, `hc` and `hy`; `cycle_fixed` assumes each household's optimal saving `σ h` is continuous in the anticipated aggregate (`hσ`), nonnegative (`hσ0`) and aggregates to at most `Y` (`hσY`, with `hY`). Continuity of `σ` in `A`, in particular continuity of next period's surplus in `A`, is a hypothesis here, not derived from `opt_unique` plus stage 651 in Lean; uniqueness of the step and positivity of `A` are not claimed in this stage.
 
 ## Witness and NEGATIVE
 

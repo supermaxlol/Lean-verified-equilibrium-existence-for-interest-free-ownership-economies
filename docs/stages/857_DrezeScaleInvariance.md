@@ -1,12 +1,12 @@
-# Stage 857 — DrezeScaleInvariance (cross-date price rescaling, the Drèze 1974 shareholder objective, and Fisher unanimity)
+# Stage 857: DrezeScaleInvariance (cross-date price rescaling, the Drèze 1974 shareholder objective, and Fisher unanimity)
 
 Status: **PARTIAL**. Existence and scale invariance use a supplied continuous scale covariant MRS field. That field is not derived from household optimisation. Fisher unanimity assumes shareholders already agree on it.
 
-File: [`formal/DrezeScaleInvariance.lean`](../../formal/DrezeScaleInvariance.lean) (9 audited declarations; imports OwnershipLiquidityEfficiency). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
+File: [`formal/DrezeScaleInvariance.lean`](../../formal/DrezeScaleInvariance.lean) (9 audited declarations; imports OwnershipLiquidityEfficiency). Status: **not compiled in this backfill round**, no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
 
 ## Why this stage
 
-In incomplete-market sequential economies (`SequentialEconomy`, Stage 840; `IntegratedOwnershipEconomy`, Stage 846), each operating date `d` is normalised independently on the unit simplex (`∑ g, p (d, g) = 1`). Because household date-`d` budgets are homogeneous of degree zero in date-`d` prices, rescaling `p (d, ·) ↦ c d • p (d, ·)` (`c d > 0`) leaves every household's budget set identically unchanged. However, summing cross-date values at unit normalisation weights (`val p y = ∑ d, vd p d y` and `fundObj`) makes firm and fund objectives depend on the date-by-date price normalisation — the classical firm-objective problem in incomplete markets (Drèze 1974; Grossman–Hart 1979).
+In incomplete-market sequential economies (`SequentialEconomy`, Stage 840; `IntegratedOwnershipEconomy`, Stage 846), each operating date `d` is normalised independently on the unit simplex (`∑ g, p (d, g) = 1`). Because household date-`d` budgets are homogeneous of degree zero in date-`d` prices, rescaling `p (d, ·) ↦ c d • p (d, ·)` (`c d > 0`) leaves every household's budget set identically unchanged. However, summing cross-date values at unit normalisation weights (`val p y = ∑ d, vd p d y` and `fundObj`) makes firm and fund objectives depend on the date-by-date price normalisation, the classical firm-objective problem in incomplete markets (Drèze 1974; Grossman–Hart 1979).
 
 Stage 857 proves both the exact negative diagnostic for Stage 846's fixed-weight objective and the complete scale-invariant Drèze (1974) resolution.
 
@@ -21,7 +21,7 @@ Stage 857 proves both the exact negative diagnostic for Stage 846's fixed-weight
 - **Exact equilibrium scale-invariance and general multi-agent existence (`dreze_equilibrium_rescale_invariant`, `dreze_sequential_equilibrium_exists`)**:
   Proves via Kakutani / `joint_gnd` that for any finite `SeqEconomy` (`I, J, D, G`) with semistrictly quasi-concave utilities and any continuous scale-covariant consumption-dependent shareholder MRS field `Λ i (x i) p d`:
   1. a full Drèze sequential equilibrium `(p, x, y)` exists in which households optimise over unbounded date-by-date budgets, enterprises maximise their endogenous shareholder-weighted Drèze objective evaluated at equilibrium consumption `x`, all owners remain strictly solvent at every date, and all goods markets clear; and
-  2. for EVERY strictly positive per-date rescaling `c : D → ℝ` (`∀ d, 0 < c d`), `IsDrezeSeqEq E Λ (rescaleP c p) x y` holds identically — eliminating all dependence on cross-date price normalisation conventions.
+  2. for EVERY strictly positive per-date rescaling `c : D → ℝ` (`∀ d, 0 < c d`), `IsDrezeSeqEq E Λ (rescaleP c p) x y` holds identically, eliminating all dependence on cross-date price normalisation conventions.
 - **Fisher separation / shareholder unanimity (`dreze_fisher_unanimity`)**:
   When all shareholders share a common market-implied discount factor `Λ i p d = lw d` (as in Stage 852's spanning interior liquid ownership equilibrium), `drezeVal` collapses to `∑ d, lw d * vd p d y` independently of ownership weights `θ`, and every shareholder agrees unanimously on enterprise production choices.
 - **Concrete heterogeneous-MRS Drèze witness (`dreze_heterogeneous_mrs_witness`)**:

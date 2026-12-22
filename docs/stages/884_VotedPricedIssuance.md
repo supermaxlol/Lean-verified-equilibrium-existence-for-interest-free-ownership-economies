@@ -1,4 +1,4 @@
-# Stage 884 — VotedPricedIssuance (a price inside the issuance step)
+# Stage 884: VotedPricedIssuance (a price inside the issuance step)
 
 Status: **PARTIAL** (relabelled from PROVED: the headline leans on a supplied input listed in this line). Bids follow a supplied rule. They are not chosen optimally at the price. No secondary market clearing is shown.
 

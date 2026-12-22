@@ -1,4 +1,4 @@
-# Stage 1638 — IssuanceSupplyFromSaving
+# Stage 1638: IssuanceSupplyFromSaving
 
 # Issuance supply from saving (Stage 1638)
 

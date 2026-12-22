@@ -1,4 +1,4 @@
-# Stage 1482 — SkinBoundary
+# Stage 1482: SkinBoundary
 
 # Skin boundary (Stage 1482)
 

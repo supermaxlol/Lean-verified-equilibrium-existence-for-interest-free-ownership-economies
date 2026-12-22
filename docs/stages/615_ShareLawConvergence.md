@@ -1,4 +1,4 @@
-# Stage 615 — ShareLawConvergence
+# Stage 615: ShareLawConvergence
 
 Status: PARTIAL (aligned to the `formal/ShareLawConvergence.lean` file header; this note previously said PROVED)
 

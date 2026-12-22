@@ -15,12 +15,12 @@ and pro-rata same total, worked examples
 (`PriorityWaterfall.total_priority`, `pay_le`, `same_total`,
 `example_priority`, `example_prorata`, 419); paid item
 admissible/final/unreversed, reversed unpaid
-(`DisputeFinality.paid_final`, `reversed_unpaid`, 1068) —
+(`DisputeFinality.paid_final`, `reversed_unpaid`, 1068),
 grep-verified in `formal/`. stage integrated in v2.32 only; not
 integrated. Neighbours 1410–1412,
 1414–1416 prose-cited only, not imported. **No legal system in
 hand and none claimed; legal enforceability and Shariah
-compliance are not validated by Lean** — they need independent
+compliance are not validated by Lean**, they need independent
 real-world legal validation in a stated jurisdiction.
 Parameters/outcomes are supplied numbers for one stated claim
 on one stated route.
@@ -76,7 +76,7 @@ time.
   ratio unchanged (`mul_div_mul_left`); scaling collected/cost
   scales net; per-unit × base returns amount.
 - `legal_contract_enforceability_framework` (headline): under
-  cover/window conditions — collateral + reserve surpluses
+  cover/window conditions, collateral + reserve surpluses
   ≥ 0, both windows open, recognition gap, shortfall, net
   recovery, settlement gap forms.
 
@@ -135,7 +135,7 @@ cited as proved there. Not claimed / gaps: **legal
 enforceability, contract validity, recognition of rights,
 perfection of security, priority as law, limitation/appeal/
 execution as procedure, insolvency ranking, Shariah
-compliance — none validated here, none certifiable by Lean;
+compliance, none validated here, none certifiable by Lean;
 independent real-world legal validation required**; supplied
 numbers ≠ any real contract/claim/case/registry/jurisdiction;
 positive net ≠ enforcement will succeed or be lawful;
@@ -146,7 +146,7 @@ landed GE; no real numbers.
 
 CI risk: stage integrated, integrated in v2.32; no local Lean
 compile verdict (attempted Mathlib-only stripped copy, killed
-under CPU starvation before verdict) — first full check is
+under CPU starvation before verdict), first full check is
 integration build + axiom harvest. Main risks:
 `ContractFormation` citations with implicit `{P}`/`{K}` and
 `[DecidableEq P]`; `RightsObligations.duty_eq_right` instance

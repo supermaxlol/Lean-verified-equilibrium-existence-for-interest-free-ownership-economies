@@ -1,4 +1,4 @@
-# Stage 1298 — Default and fragility
+# Stage 1298: Default and fragility
 
 Label: **PARTIAL**, principal NEGATIVE.
 29 declarations (15 theorems), each with `#print axioms`
@@ -17,48 +17,48 @@ chain, not a property claimed for that economy.
 
 ## Results
 
-- `DebtChain` — supplied faces `faces k` owed by enterprise
+- `DebtChain`, supplied faces `faces k` owed by enterprise
   `k` to `k + 1` and own receipts `receipts k` (fields each
   on their own line with their own type). `payment` is
   Stage 809's `DebtCascade.pD`, reused, not redefined.
   `defaultsAt`, `shortfall`, `slack` defined on the overlay;
   default is Stage 1291's `DebtDefault` at the chain face.
 - `shockThreshold c = receipts 0 - faces 0`;
-  `shock_default_iff` — a shock at link `0` defaults it
+  `shock_default_iff`, a shock at link `0` defaults it
   exactly when the shock exceeds the threshold; at the
   threshold receipts meet face and there is no default.
-  `shock_lowers_payments` — a non-negative shock weakly
+  `shock_lowers_payments`, a non-negative shock weakly
   lowers every downstream payment (Stage 809 `debt_mono`).
-- `cascade_step_iff` — default passes from link `k` to
+- `cascade_step_iff`, default passes from link `k` to
   `k + 1` exactly when downstream slack is below the
   upstream shortfall floored at zero (Stage 809
   `contagion_iff` transported). `default_passes_overlay`
   (Stage 809 `default_passes`),
-  `cascade_next_of_no_slack`, `defaults_all_from` — with no
+  `cascade_next_of_no_slack`, `defaults_all_from`, with no
   slack from `k` on, default at `k` is default at every
   later link.
 - Settlement propagation: `contractAt` puts link `k` in
   Stage 1291 contract form (gross rate `3 / 2`, face
-  `faces k`); `settlement_amount_eq_payment_succ` — the
+  `faces k`); `settlement_amount_eq_payment_succ`, the
   amount settled on link `k` is exactly the payment into
-  link `k + 1`; `defaultsAt_iff_settlement_short` — default
+  link `k + 1`; `defaultsAt_iff_settlement_short`, default
   exactly when the settled amount falls below face, an
   obligation shortfall in the settlement layer.
-- R0: `r0_no_default` — ownership payments never exceed
+- R0: `r0_no_default`, ownership payments never exceed
   receipts at any link (Stage 809 `own_never_defaults`);
-  `r0_loss_travels` — losses still travel as smaller
+  `r0_loss_travels`, losses still travel as smaller
   receipts (Stage 809 `own_mono`).
 
 ## NEGATIVE results
 
-- `no_default_not_no_failure` (principal) — R0 has no
+- `no_default_not_no_failure` (principal). R0 has no
   default state and still fails: the Stage 1275 shocked
   budget (rent collapsing below upkeep) is not viable at
   some finite date, and the Stage 1139 upkeep kernel is
   empty after the shock (Stage 1275 `shock_kernel_empty`,
   named arguments `q B δh X c' u r`). Neither regime is
   safe; the failure modes differ.
-- `cascade_needs_links` — default at a link does not by
+- `cascade_needs_links`, default at a link does not by
   itself imply downstream default: link `0` defaults
   (receipts `1`, face `3 / 2`) and link `1` with receipts
   `2` pays in full. The cascade is a property of the
@@ -102,7 +102,7 @@ discharged on these numbers.
 That the Stage 1256/1270 economy cascades, that R0 is
 safer overall (failure modes are exhibited, not ranked),
 that default is costless beyond the shortfall, or that the
-threshold is a market quantity — faces and receipts are
+threshold is a market quantity, faces and receipts are
 supplied until the regime stages price them.
 
 ## Risks

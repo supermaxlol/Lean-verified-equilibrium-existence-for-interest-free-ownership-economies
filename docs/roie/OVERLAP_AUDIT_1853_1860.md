@@ -1,9 +1,9 @@
-# Overlap audit — Phase F rebuild 1853–1860
+# Overlap audit: Phase F rebuild 1853–1860
 
 Author: Shehzad Ahmed. Date: 2026-12-19. Method: manual proof-term
 reading at build time + compile. Duplicate = bridge/drop: no Phase
 A/B/D definition redefined; superseded batch1853-1860 code kept
-as-is: none (0 keep, per REMAP_PAUSED_1853_1880.md — those drafts
+as-is: none (0 keep, per REMAP_PAUSED_1853_1880.md, those drafts
 were index-constructed: RecognitionFeedback/AccessAccumulation/
 ExclusionPersistence/FeedbackCorrection/FeedbackDelay/
 FeedbackSaturation/FeedbackAudit/FeedbackCapstone, none matching

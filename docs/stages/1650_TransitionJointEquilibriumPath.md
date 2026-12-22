@@ -1,4 +1,4 @@
-# Stage 1650 — TransitionJointEquilibriumPath
+# Stage 1650: TransitionJointEquilibriumPath
 
 # Transition joint equilibrium path (Stage 1650)
 

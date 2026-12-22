@@ -1,4 +1,4 @@
-# Overlap audit — Wave VII rebuild 1929–1936
+# Overlap audit: Wave VII rebuild 1929–1936
 
 Governing plan read full verbatim: `FULL_PLAN_1881_1960_RECOVERED.md`
 (Wave VII table, critical decomposition table, Theorem D, tests

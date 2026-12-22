@@ -1,4 +1,4 @@
-# Stage 1474 — ReconciliationDelay
+# Stage 1474: ReconciliationDelay
 
 # Reconciliation delay (Stage 1474)
 

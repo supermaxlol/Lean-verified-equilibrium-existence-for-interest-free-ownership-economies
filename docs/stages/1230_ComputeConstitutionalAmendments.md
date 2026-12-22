@@ -1,4 +1,4 @@
-# Stage 1230: ComputeConstitutionalAmendments — the constitution as a state
+# Stage 1230: ComputeConstitutionalAmendments: the constitution as a state
 
 **Status: PARTIAL.** The constitution is a versioned state amended by
 decisive coalitions at dated weights, with entrenchment, delay and
@@ -14,9 +14,9 @@ needed. Integrated in v2.31, compiled in the library; CI compiles the integrated
 Stages 1227/1228 retook the issuance vote and showed where unequal
 patience drives it; the rest of the rule tuple (quota, vote cap,
 audit budget, attestation quorum/window) was still supplied. This
-stage makes that tuple a state — `Constitution` with fields `lo`
+stage makes that tuple a state, `Constitution` with fields `lo`
 (1227 ballot), `quota`, `amendQuota`, `voteCap` (1231 parameter),
-`auditBudget` (1220), `attestK`/`attestWindow` (1221), `version` —
+`auditBudget` (1220), `attestK`/`attestWindow` (1221), `version`,
 amended by `Amends`: decisiveness at `amendQuota` if the amendment
 is entrenched, at `quota` otherwise. This is
 `ContractLifecycle.amend` (both-party consent, version + 1)
@@ -38,7 +38,7 @@ generalised, consent predicate replaced by `Decisive`.
   minority at `amendQuota` (weight at least `1 - amendQuota` of
   total, 1229 `blocking_characterisation`) vetoes its complement's
   entrenched amendments, at this constitution and at any later one
-  with the same amendment quota — entrenching the amendment rule
+  with the same amendment quota, entrenching the amendment rule
   itself makes the veto permanent against that coalition, at
   unchanged weights; decisiveness at the higher quota implies
   decisiveness at the lower. Exhibited at weights `![2, 2, 3]`,
@@ -47,7 +47,7 @@ generalised, consent predicate replaced by `Decisive`.
   the most patient type eventually amends alone at any quota below
   one, entrenched or not (`coalition_dynamics` capture leg);
   entrenchment delays capture, it does not prevent it. At
-  `amendQuota = 1` no coalition amends at any date — decisiveness
+  `amendQuota = 1` no coalition amends at any date, decisiveness
   is strict and shares sum to one. Under the equal-grant floor no
   singleton amends at or above the floor bound
   `1 - (n - 1) * ((1 - lam) * γ / n / (1 + γ))` after the first
@@ -59,7 +59,7 @@ generalised, consent predicate replaced by `Decisive`.
   share dynamics, not of the parchment.
 - `amendment_cost_incidence`: amending `auditBudget` below the
   Stage 1220 threshold `unitCost * (∑ i, gain i) / penalty`
-  re-opens false-job profit — some job below its deterring rate,
+  re-opens false-job profit, some job below its deterring rate,
   positive scalable gain (`short_budget_someone_cheats` at the
   amended budget); the threshold iff is exact
   (`deterrence_budget_exact`). Amending `attestK` down weakly
@@ -72,8 +72,8 @@ generalised, consent predicate replaced by `Decisive`.
 - `delay_protects_minority`: delay does not enter validity at
   passage (same coalition, same amendment, any delay), so an
   amendment passed at weights `![3 / 5, 1 / 5, 1 / 5]`, quota
-  `1 / 2`, delay 1, takes effect — version increments, field
-  changes — under weights `![1 / 5, 2 / 5, 2 / 5]` that would not
+  `1 / 2`, delay 1, takes effect, version increments, field
+  changes, under weights `![1 / 5, 2 / 5, 2 / 5]` that would not
   pass it. A re-vote requirement at the effect date restores
   contemporaneous consent and the exhibited amendment lapses:
   consistency against liveness. Priced phase-in precedent: Stage
@@ -87,10 +87,10 @@ generalised, consent predicate replaced by `Decisive`.
   fund and pay identities exact); equal weights at quota `1 / 2`
   decisive exactly above half the head count; grant-mix identity
   1088 `mix_tradeoff`.
-- `amendment_capture` (NEGATIVE): exhibited path — every amendment
+- `amendment_capture` (NEGATIVE): exhibited path, every amendment
   entrenched, passing by supermajority `2 / 3` at current weights
   `![(n + 3) / (n + 4), 1 / (n + 4)]`, version incrementing
-  validly — halves the audit budget each date from 1 to a limit of
+  validly, halves the audit budget each date from 1 to a limit of
   zero, the concentrating holder's preferred tuple, version to
   infinity. Procedural validity does not imply constitutional
   stability.
@@ -129,7 +129,7 @@ market; `attestation_floor` with `(A := A) (Ω := Fin 1)` and
 
 Supplied: constitution fields and amendment menu (target
 function, delay, entrenchment mark), quotas, entrenchment
-assignment, dated weights, agenda — who proposes is named as a
+assignment, dated weights, agenda, who proposes is named as a
 supplied power, not modelled. Derived: validity/versioning,
 entrenchment arithmetic, capture under concentration, amendment
 cost incidence, delay effects.
@@ -143,7 +143,7 @@ cost incidence, delay effects.
   "amendment changes only field X" is a hypothesis per theorem,
   stated field by field in `amendment_validity`. The
   arbitrary-function preservation leg needs the added
-  version-invariance hypothesis — without it the leg is false,
+  version-invariance hypothesis, without it the leg is false,
   since application overrides the version.
 - `ConstitutionUnique.numbers_unique` is not restated: its
   signature carries the full unified-constitution hypothesis
@@ -155,7 +155,7 @@ cost incidence, delay effects.
   form); `median_undefeated` itself needs neither.
 - Attestation incidence is stated exactly: lowering `attestK`
   weakly raises `jointError`; the common-mode floor itself does
-  not move with the quorum — that is the 1221 point, not a
+  not move with the quorum, that is the 1221 point, not a
   weakening.
 - Not claimed: any quota/entrenchment/delay is right, blocking is
   illegitimate, a decisive coalition forms or proposes, identity

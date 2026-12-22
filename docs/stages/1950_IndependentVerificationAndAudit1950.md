@@ -1,4 +1,4 @@
-# Stage 1950 — IndependentVerificationAndAudit1950
+# Stage 1950: IndependentVerificationAndAudit1950
 
 Module: `IndependentVerificationAndAudit1950.lean` (rebuild1945-1952, Wave IX). Label: **PARTIAL**
 (conditional; in-model legs proved, gaps in fields 5/8/12). Counts
@@ -37,10 +37,10 @@ capstone).
 2. Ontologies and relation: PrivacyConstitution Wave IX ontology joining
    PrivacyGate (1905-1912), PrivateEligibility (1897-1904) and
    InstitutionalAccessControl (1813-1880) objects by import,
-   `UNVERSIONED — registry debt` (no registry identifier invented).
+   `UNVERSIONED, registry debt` (no registry identifier invented).
    Relation: composition on one canonical path (field 11); ontologies
    bridged by named theorems, not identified.
-3. Context: none specified — abstract model. No claim about any real
+3. Context: none specified, abstract model. No claim about any real
    person, issuer, institution or deployed system may be drawn.
 4. Definitions: load-bearing definitions in Built above;
    operational-in-model, stipulative as a model of real gates/proofs.
@@ -62,7 +62,7 @@ capstone).
    PARTIAL. Missing derivations: auditor appointment, funding and capture resistance in practice OPEN.
 9. Witness: witness_1950: verifier audits registry, evidence independently verified, registry holds no verification power. Single canonical path by design (common-path
    requirement); heterogeneity not claimed.
-10. NEGATIVEs: (a) dropped-hypothesis — self_audit_NEGATIVE: self-audit unseparated, captured audit and self-verification fail. No declared field silently
+10. NEGATIVEs: (a) dropped-hypothesis, self_audit_NEGATIVE: self-audit unseparated, captured audit and self-verification fail. No declared field silently
     inert; every load-bearing field is shown to matter or its residue stated.
 11. Composition and imports: 1847 IndependentVerification/canonical_independent_verification/nominal_verification_not_independent_NEGATIVE/independent_verification_not_self; 1839 IndependentOf/canonical_reviewer_independent; 1949 review route. Method: manual proof-term reading
     plus scoped compile under shared lock (queue; verdict in compile logs),
@@ -81,13 +81,13 @@ capstone).
     owner under ROIE Sections 7.2/9.7/11 with downstream re-audit and four
     tests re-run; decision record: Wave IX rebuild follows recovered
     governing plan; reversal criterion is governing-plan change by shehzad.
-16. Empirical claim made: none — no empirical claim made.
+16. Empirical claim made: none, no empirical claim made.
 17. Representational-adequacy requirements: adequacy would require a
     concrete scheme's assumption registry, error bounds, measured
     prover/verifier costs and cross-institution correlation tests showing
     the named distinctions; revision trigger is evidence a stage
     distinction cannot represent a real gate/proof state. No falsifier
     invented for in-model results.
-18. Changed statements: programme-level restatement — Wave IX objective
+18. Changed statements: programme-level restatement. Wave IX objective
     built from recovered governing plan; label PARTIAL retained, no
     upgrade. Baseline 2026-12-19.

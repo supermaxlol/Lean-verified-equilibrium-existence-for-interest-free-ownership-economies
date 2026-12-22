@@ -1,4 +1,4 @@
-# Stage 1465 — PostWageFormalTheoryCapstone
+# Stage 1465: PostWageFormalTheoryCapstone
 
 # Post-wage formal theory capstone (Stage 1465) -- bridge/interface
 

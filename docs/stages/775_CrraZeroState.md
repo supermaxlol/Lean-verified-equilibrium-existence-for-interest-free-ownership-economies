@@ -1,4 +1,4 @@
-# Stage 775 — CrraZeroState: zero-payoff states when relative risk aversion is below one
+# Stage 775: CrraZeroState: zero-payoff states when relative risk aversion is below one
 
 Status: PROVED
 

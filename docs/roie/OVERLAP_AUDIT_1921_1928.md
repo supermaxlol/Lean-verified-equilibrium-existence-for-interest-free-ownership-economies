@@ -1,4 +1,4 @@
-# Overlap audit — Wave VI rebuild 1921–1928
+# Overlap audit: Wave VI rebuild 1921–1928
 
 Governing plan read full verbatim: `FULL_PLAN_1881_1960_RECOVERED.md`
 (Wave VI table, R_AI relation, Theorem C, tests table, failure

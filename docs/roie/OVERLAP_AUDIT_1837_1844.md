@@ -1,4 +1,4 @@
-# Overlap audit — Phase D rebuild 1837–1844
+# Overlap audit: Phase D rebuild 1837–1844
 
 Author: Shehzad Ahmed
 Status: PARTIAL, integrated on the feature branch only. Counts unchanged

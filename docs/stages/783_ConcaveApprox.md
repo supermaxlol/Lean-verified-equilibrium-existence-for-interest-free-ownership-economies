@@ -1,4 +1,4 @@
-# Stage 783 — ConcaveApprox: concave utilities for continuous excess demand, to any precision (Gap D, concave variant)
+# Stage 783: ConcaveApprox: concave utilities for continuous excess demand, to any precision (Gap D, concave variant)
 
 Status: PROVED
 

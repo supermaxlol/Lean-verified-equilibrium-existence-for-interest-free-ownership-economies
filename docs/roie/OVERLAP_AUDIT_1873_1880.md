@@ -1,7 +1,7 @@
-# Overlap audit — Phase J rebuild 1873–1880
+# Overlap audit: Phase J rebuild 1873–1880
 
 Governing plan read full verbatim: `FULL_PLAN_1813_1880_RECOVERED.md`
-Phase J (lines 620–640) confirmed item by item — 1873 explicit
+Phase J (lines 620–640) confirmed item by item. 1873 explicit
 government decision mechanism (representation, voting, constitutional
 limits, vetoes, administrative capacity, capture), not a welfare
 maximizer declared optimal; 1874 competing preferences + institutional
@@ -47,17 +47,17 @@ merged to main, no tag/release/publish/Zenodo.
   proposal/mechanism ontology is not the policy ontology, and
   supplied policy ≠ derived policy is proved at 1873/1880.
 - 1874 Borda aggregation vs repo allocation-vote / belief-aggregation
-  modules: **bridge by subject, drop for this phase** — supplied
+  modules: **bridge by subject, drop for this phase**, supplied
   allocations/beliefs, not constitutional choice over proposals.
 - 1875 Nat capacity units vs 1812 real reserves / 1861 budget:
-  **bridge, not identified** — no exchange rate claimed; shape of
+  **bridge, not identified**, no exchange rate claimed; shape of
   inequality reused via composed 1861 witness.
 - 1878 configuration fixed point vs repo price-ownership equilibrium
-  existence: **bridge by subject** — governance-configuration fixed
+  existence: **bridge by subject**, governance-configuration fixed
   point under named assumptions, not joint equilibrium existence;
   no unconditional joint fixed point claimed.
 - 1879 derived margin threshold vs earlier C≈0.45/Q≈0.50 phase
-  boundaries: **drop constants** — boundary is score margin 5−2=3,
+  boundaries: **drop constants**, boundary is score margin 5−2=3,
   proved sharp, moves with seats/ballots.
 - 1877 configuration vs 1851 gamma concentration: **distinct**
   (proved same gamma, opposite dynamics).

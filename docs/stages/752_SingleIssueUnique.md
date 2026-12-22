@@ -1,4 +1,4 @@
-# Stage 752 — SingleIssueUnique: uniqueness of the A3 equilibrium and of the reserve path, one issue
+# Stage 752: SingleIssueUnique: uniqueness of the A3 equilibrium and of the reserve path, one issue
 
 Status: PROVED
 
@@ -34,7 +34,7 @@ name) and `SingleIssueUnique.eq_unique_without_unique_issue_NEGATIVE`
 `[Unique J]`; diagonal vs swapped holdings at weights `![3,3]`, prices
 `![2,2]` are distinct equilibria), each with a qualified `#print axioms`.
 Note label PROVED aligns with the module header (Status: PROVED; two or
-more issues OPEN there is the uniqueness scope, settled by 753 — the
+more issues OPEN there is the uniqueness scope, settled by 753, the
 NEGATIVE records exactly that holdings uniqueness fails with two issues);
 no mismatch. Honest status of this round: the additions are **not
 compiled** (no local compile run) and the new axiom audits are **not in

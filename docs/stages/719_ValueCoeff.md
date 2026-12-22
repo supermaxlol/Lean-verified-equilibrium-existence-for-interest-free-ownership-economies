@@ -1,4 +1,4 @@
-# Stage 719 — ValueCoeff
+# Stage 719: ValueCoeff
 
 Status: PARTIAL
 

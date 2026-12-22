@@ -1,4 +1,4 @@
-# Stage 1506 — EmergenceIteration
+# Stage 1506: EmergenceIteration
 
 # Iterated transition and emergence (Stage 1506)
 

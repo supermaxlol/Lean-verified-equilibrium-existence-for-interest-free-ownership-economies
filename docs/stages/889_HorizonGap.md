@@ -1,4 +1,4 @@
-# Stage 889 — HorizonGap (the finite-horizon gap, exactly, and how fast it closes)
+# Stage 889: HorizonGap (the finite-horizon gap, exactly, and how fast it closes)
 
 Status: PARTIAL
 

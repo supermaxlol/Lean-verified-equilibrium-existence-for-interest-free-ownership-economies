@@ -11,7 +11,7 @@ reaching every downstream enterprise
 (`SupplyChainRisk.debt_cut_off`, `own_reaches`,
 Stage 1076); fixed claims above output not all payable
 (`SolvencyByConstruction`, Stage 272, prose-cited in
-header; cited legs use 809/1076/272) — grep-verified in
+header; cited legs use 809/1076/272), grep-verified in
 `formal/`. stage integrated in v2.32 only; integrated in v2.32, no repo
 edits or commits. Neighbouring stages 1392, 1393,
 1395–1396 prose-cited only, not imported.
@@ -41,7 +41,7 @@ where containment needs it.
   distress positive iff transmitted loss exceeds its
   buffer; uncapped exposures ⇒ distress2 =
   shortfall (buffer1+buffer2) loss, distress3 =
-  shortfall (buffer1+buffer2+buffer3) loss — buffers
+  shortfall (buffer1+buffer2+buffer3) loss, buffers
   in series add.
 - `exposure_cap_containment`: exposure12 ≤ buffer2 ⇒
   cascade stops at node 2 at any loss size;
@@ -134,7 +134,7 @@ backstops/stabilisation (1395); recovery (1396); join
 to landed GE; no real-institution numbers.
 
 CI risk: stage integrated, integrated in v2.32; no local Lean
-toolchain on this host, so no compile claim — first
+toolchain on this host, so no compile claim, first
 full check is integration build + axiom harvest. Main
 risks: definitional unfolding of distress/transmitted
 in `exact` against shortfall lemmas; `norm_num`
@@ -159,7 +159,7 @@ Composition OPEN: `cited_contagion_legs_beside_headline` states imported legs be
 
 Backfill (1390–1394 round): `headline_witness` already
 present (applies `systemic_crisis_and_contagion` by
-name); `headline_NEGATIVE` added — drops `hb1`
+name); `headline_NEGATIVE` added, drops `hb1`
 (`0 ≤ buffer1`) in the same witness system with
 `buffer1 := -10`, where node one is distressed even
 at zero initial loss. Qualified `#print axioms`

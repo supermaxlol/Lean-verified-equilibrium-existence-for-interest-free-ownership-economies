@@ -32,7 +32,7 @@ landed files, so the remaining re-routing is named as the gap.
 - `ModuleRecord`: module id, stage, imports, defined fully qualified
   names, declared orphan sort (`OrphanSort`: intended leaf /
   superseded / should-import), each field own line, own type. The sort
-  is declared, not derived — deciding it is audit judgement.
+  is declared, not derived, deciding it is audit judgement.
 - `IsOrphan` / `Wired` / `orphan_iff_not_wired`; `orphanCheck`,
   `orphans`, `countSort`; `orphan_sort_partition`: the three sorts
   partition the orphans, so 196/23/73-style accounting is exhaustive
@@ -57,7 +57,7 @@ landed files, so the remaining re-routing is named as the gap.
   the original. `copies_eq`: two copies of one canonical object agree.
 - `non_survivor_of_witness`: one point satisfying the copy's predicate
   and not the canonical one proves copy results do not all survive
-  re-routing — the test each re-routed family must pass or be listed.
+  re-routing, the test each re-routed family must pass or be listed.
 
 ## Toolkit family: copy-equalities and re-routed theorems
 
@@ -66,7 +66,7 @@ Stage 257 `MaximumTheorem` defines `argmax`, `val`, `supply`,
 (inlined in Stage 261) and root `GEOverlap.priceSimplex` /
 `GEOverlap.auctioneer` define the same simplex and maximising-price
 correspondence under other names. Stage 261 `ArrowDebreuGeneral`
-already imports Stage 257 — the re-routed member — but inlines
+already imports Stage 257, the re-routed member, but inlines
 Stage 242 and adds `ArrowDebreu.budgetW` (wealth form) and
 `ArrowDebreu.budgetU` (unboxed form). Stages 260 and 278 inline the
 toolkit under the same fully qualified names (`MaximumTheorem.demand`
@@ -103,9 +103,9 @@ before citation; section-implicit `S` supplied by name throughout.
 ## Witness
 
 `witness_1362` discharges the headline hypotheses at concrete model
-records — toolkit 257, consumer 261 importing it, audit 1247
+records, toolkit 257, consumer 261 importing it, audit 1247
 should-import, capstone 1290 importing 261 in the model, rank = module
-id — wires 1247 into 1290 through `architecture_acceptance`, and
+id, wires 1247 into 1290 through `architecture_acceptance`, and
 evaluates the toolkit at two goods: price `(1, 0)` in the canonical
 simplex, value of `(2, 1)` there `2`, bundle `(1, 1)` in the canonical
 budget at box `2`, `(1, 0)` price-adjusting for excess demand `(2, 1)`,
@@ -138,7 +138,7 @@ not imported (name collision with 257, itself a finding above).
 
 - Remaining Stages 250–355 copies: 104 self-contained modules still
   redefine core objects locally. Re-routing them means editing landed
-  files to import canonical modules — outside a draft, and the main
+  files to import canonical modules, outside a draft, and the main
   open item of this stage. Only the toolkit family is identified here;
   the other identical-body sets are unaudited, and some will be
   drifted like `budgetU`, not equal.
@@ -178,7 +178,7 @@ absence of placeholder proofs.
 
 ## Not claimed
 
-Not every duplicated definition equals its canonical form — the
+Not every duplicated definition equals its canonical form, the
 unboxed budget is proved not to. No claim that wiring preserves build
 time, axiom cleanliness or truth of the wired module's statements, and
 no economic claim beyond the toolkit identifications stated.

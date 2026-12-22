@@ -1,4 +1,4 @@
-# Stage 1301: The evidence layer — profit-sharing needs verified output
+# Stage 1301: The evidence layer: profit-sharing needs verified output
 
 **Status: PARTIAL.** Audit technology (audit rate `a`, fine `F`, unit
 cost) is supplied; the deterrence bound, budget form and leakage are

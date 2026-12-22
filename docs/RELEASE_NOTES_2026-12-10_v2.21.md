@@ -1,4 +1,4 @@
-# Release notes — 10 December 2026 (v2.21)
+# Release notes: 10 December 2026 (v2.21)
 
 Extends v2.20 (714 modules, 4,976 audited declarations) with Stages 872–877 (6 modules, 28 audited
 declarations). No earlier module is changed. Stage 871 is not used in this release.

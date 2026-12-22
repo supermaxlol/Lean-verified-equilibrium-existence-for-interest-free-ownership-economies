@@ -1,8 +1,8 @@
-# Stage 850 — LogShockUnboundedR (unbounded log rewards on the infinite horizon for every shock bound R ≥ 1)
+# Stage 850: LogShockUnboundedR (unbounded log rewards on the infinite horizon for every shock bound R ≥ 1)
 
-Status: PROVED (the formal header carries no explicit status label — mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded)
+Status: PROVED (the formal header carries no explicit status label, mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded)
 
-File: [`formal/LogShockUnboundedR.lean`](../../formal/LogShockUnboundedR.lean) (10 audited declarations; imports LogShock, UndominatedRates). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
+File: [`formal/LogShockUnboundedR.lean`](../../formal/LogShockUnboundedR.lean) (10 audited declarations; imports LogShock, UndominatedRates). Status: **not compiled in this backfill round**, no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
 
 ## Why this stage
 

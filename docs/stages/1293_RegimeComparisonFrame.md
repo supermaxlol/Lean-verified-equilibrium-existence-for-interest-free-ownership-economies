@@ -69,7 +69,7 @@ in drafts).
 | Item | Supplied/Derived | Source/notes |
 |---|---|---|
 | Shared parameters, menu, domain bounds, horizon (`par`, `menu`, `b`, `T`) | Supplied | Shared arguments of `SameEconomy` and the comparison theorems, identical by construction |
-| The two arms' terms (`terms0`, `terms1`) and their equalities | Supplied | `SameEconomy` fields: `allowed` differs by regime flag; quoted rate, cap and collateral share equal — hypotheses, not derived |
+| The two arms' terms (`terms0`, `terms1`) and their equalities | Supplied | `SameEconomy` fields: `allowed` differs by regime flag; quoted rate, cap and collateral share equal, hypotheses, not derived |
 | Banned-arm (governed) debt equilibrium, with `terms.allowed = false` | Supplied | Hypothesis `eq` / `hbanned` of `restriction_recovers_r0` and `restriction_governed_recovers_r0` |
 | Base Stage 1256 equilibrium, banned terms, non-negative cap | Supplied | Hypotheses `base` / `hbanned` / `hcap` of `r0_lifts_to_banned` |
 | State weights, receipts, face (`π`, `R`, `D`) and their sign/positivity conditions | Supplied | Hypotheses of `replacement_preserves_value` (`hπ`, `hR`, `hD`, `hE`) |
@@ -99,7 +99,7 @@ matrix-entry `norm_num` in the witness share computation;
 `norm_num [witnessDebt]` simplification shape for the successor
 equation in the NEGATIVE and witness; unqualified
 `ComputeEquilibriumParams` via `open DynamicComputeEquilibriumState`
-(1292 relies on transitive opens — check there too); unused-import
+(1292 relies on transitive opens, check there too); unused-import
 lint (all five imports cited by qualified name).
 
 ## Backfill audit (witness / NEGATIVE pair)

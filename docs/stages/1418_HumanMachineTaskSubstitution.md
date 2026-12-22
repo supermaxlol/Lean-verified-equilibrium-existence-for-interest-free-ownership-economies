@@ -1,4 +1,4 @@
-# Stage 1418 — HumanMachineTaskSubstitution
+# Stage 1418: HumanMachineTaskSubstitution
 
 # Human--machine task substitution (Stage 1418)
 

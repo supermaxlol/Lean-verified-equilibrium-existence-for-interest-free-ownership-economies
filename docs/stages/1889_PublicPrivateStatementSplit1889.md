@@ -1,4 +1,4 @@
-# Stage 1889 — PublicPrivateStatementSplit1889
+# Stage 1889: PublicPrivateStatementSplit1889
 
 Module: `PublicPrivateStatementSplit1889.lean` (rebuild1889-1896, Wave II). Label: **PARTIAL**
 (in-model/interface legs proved; concrete cryptography OPEN, conditional
@@ -30,12 +30,12 @@ Merged to main; not a tagged release. No hollow security predicate defined.
 1. Phenomenon: Separate public statements from private witnesses. Title checked against content: module contains
    exactly the objects/results above, no downstream wave material.
 2. Ontologies and relation: InstitutionalAccessControl Phase A/B ontology
-   plus Wave II proof-foundation ontology, `UNVERSIONED — registry debt`
+   plus Wave II proof-foundation ontology, `UNVERSIONED, registry debt`
    (seed entry needed: public statement/private witness/proof relation/
    assumption registry; no registry identifier invented). Relation:
    composition (earlier theorems applied inside this stage, field 11).
    Wave I credential ontology imported at 1889 via CredentialFoundationCapstone1888 and bridged (StatementMatchesVerifiableClaim via 1881 MatchesPhaseAClaim), not identified; this stage inherits that bridge through the linear chain.
-3. Context: none specified — abstract model. No institutional validity
+3. Context: none specified, abstract model. No institutional validity
    beyond the model's own rules; no claim about any real jurisdiction,
    institution, deployment or cryptographic implementation.
 4. Definitions: load-bearing definitions in Built above; stipulative
@@ -63,7 +63,7 @@ Merged to main; not a tagged release. No hollow security predicate defined.
 9. Witness: witness_1889: public view invariant under witness quantity/randomness change; Phase B capstone legs on same path. Statement exhibits listed legs; proof term applies
    composition theorems in field 11. Single canonical actor/asset path
    by design; household/sector heterogeneity not claimed.
-10. NEGATIVEs: (a) dropped-hypothesis — split_drop_NEGATIVE (split dropped: leakyView distinguishes quantity 12 vs 20, publicView does not). Inert fields and
+10. NEGATIVEs: (a) dropped-hypothesis, split_drop_NEGATIVE (split dropped: leakyView distinguishes quantity 12 vs 20, publicView does not). Inert fields and
     translation loss in fields 12/13 where they apply; no declared
     field silently inert (hollow audit Test D).
 11. Composition and imports: 1828 witness_1828; 1827 witness_1827/data_boundary_no_cross_purpose; 1813 canonical_claim_grounded via herdClaim. Wave I rewiring done 2026-12-19: 1889 imports CredentialFoundationCapstone1888; StatementMatchesVerifiableClaim bridges PublicStatement/canonicalStatement to VerifiableClaim/canonicalVerifiableClaim via 1881 MatchesPhaseAClaim, composing credentialFoundationCapstone1888_PARTIAL (statement_verifiableClaim_bridge_1889, witness_1889_waveI_bridge, statement_bridge_drop_NEGATIVE, statement_bridge_not_supplied_hollow). Method: manual proof-term reading
@@ -77,7 +77,7 @@ Merged to main; not a tagged release. No hollow security predicate defined.
     preserved subject/quantity/predicate/kind/threshold, lost claim
     id/asserted-at and verifier/purpose/rule-version/nonce/as-of.
     Bridge, not identification. No ledger entry claimed.
-14. Revision procedure (in-model): none — absence disclosed for proof
+14. Revision procedure (in-model): none, absence disclosed for proof
     contexts; appeal/review of gate decisions is Phase D / Wave IV,
     not established here. Contestability inside this module: no.
 15. Revision procedure (research): definitions revisable by programme
@@ -85,7 +85,7 @@ Merged to main; not a tagged release. No hollow security predicate defined.
     four tests re-run; decision record: Wave II rebuild follows
     recovered governing plan; reversal criterion is governing-plan
     change by shehzad.
-16. Empirical claim made: none — no empirical claim made.
+16. Empirical claim made: none, no empirical claim made.
 17. Representational-adequacy requirements: adequacy would require a
     concrete scheme with registered assumptions, implementation and
     deployment evidence showing the named separations; revision trigger

@@ -1,4 +1,4 @@
-# Stage 290 — Wilson's converse: linear sharing forces common cautiousness
+# Stage 290: Wilson's converse: linear sharing forces common cautiousness
 
 Status: PROVED
 

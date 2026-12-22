@@ -1,13 +1,13 @@
-# Stage 1331 — InfiniteReproducingEconomy
+# Stage 1331: InfiniteReproducingEconomy
 
 **Label: PARTIAL.** Milestone 3 primary release target. One
 economy joining finite restrictions, the infinite path and the
-Stage 1273 stationary limit at the same tuple. Not compiled in this backfill pass; no compile verdict is claimed here — CI on the integrated library is the verdict.
+Stage 1273 stationary limit at the same tuple. Not compiled in this backfill pass; no compile verdict is claimed here. CI on the integrated library is the verdict.
 Manifest, lakefile and axiom-log entries follow CI confirmation.
 
 ## What was partial, what this closes
 
-Map verdict: partial — Stage 1273 stationary integrated path and
+Map verdict: partial. Stage 1273 stationary integrated path and
 Stage 1276 infinite capstone existed as separate packages, with
 witness limits. Gap: one economy, finite restrictions equal the
 infinite limit, same tuple, production / investment / household
@@ -37,45 +37,45 @@ OPEN. No free Prop field carries them. No headline concludes them.
 
 ## Declarations (13)
 
-- `InfiniteReproducingEconomy` — one economy: assumptions,
+- `InfiniteReproducingEconomy`, one economy: assumptions,
   infinite object on basin paths, finite objects on infinite
   paths, three interface hypotheses. Each field own line.
-- `ofAssumptions` — construction from assumptions + interfaces.
-- `finite_restriction_eq_infinite` — finite state/selection/
+- `ofAssumptions`, construction from assumptions + interfaces.
+- `finite_restriction_eq_infinite`, finite state/selection/
   price/projection = infinite at every horizon and date;
   horizons agree everywhere; infinite paths are basin paths.
-- `same_tuple_legs` — per date, one tuple: domain, derived
+- `same_tuple_legs`, per date, one tuple: domain, derived
   regime, literal `DateConsistency`, clearing at unit cost,
   production + spending share, household portfolio BR +
   required allocation, labour aggregation + fixed point, both
   accumulations, share step + simplex, operator fill = firm
   demand in supply BR.
-- `limit_is_stationary_tuple` — componentwise convergence to
+- `limit_is_stationary_tuple`, componentwise convergence to
   the Stage 1273 tuple; exact replacement both stocks, fixed
   shares, spending share at the tuple.
-- `ownership_grant_limit` — grant regime only (constant
+- `ownership_grant_limit`, grant regime only (constant
   `γ > 0`, `lam < 1`, `par.κ = weightsOf par`): interior
   stationary split = stationary shares, explicit floor.
-- `viability_criterion` — Stage 1275 criteria quantified over
+- `viability_criterion`. Stage 1275 criteria quantified over
   budgets; budget-to-dated-stocks joining not asserted.
-- `supplied_infinite_economy_projection_bundle` — headline assembly incl.
+- `supplied_infinite_economy_projection_bundle`, headline assembly incl.
   derived TVC, fundamental claim value under pricing
   hypothesis, interfaces passed through.
-- `composition_1317_1321_1330` — composition with Stages 1317,
+- `composition_1317_1321_1330`, composition with Stages 1317,
   1321 and 1330 at this economy (see Priority 4 update below).
-- `boundaries_negative` — NEGATIVE: unit-cost price pin;
+- `boundaries_negative`. NEGATIVE: unit-cost price pin;
   accumulation ≠ exact replacement (exhibited numbers);
   Stage 1276 `boundaries_m5` legs retained (non-uniformity,
   clearing ≠ convergence two-cycle, full-pro-rata
   concentration). Bubble / shock / viability≠welfare / vote-cap
   legs remain in `boundaries_m5` itself, cited in header.
-- `acceptance_tests` — acceptance table in theorem form.
-- `infinite_reproducing_witness` — Stage 1256/1273 witness
+- `acceptance_tests`, acceptance table in theorem form.
+- `infinite_reproducing_witness`. Stage 1256/1273 witness
   economy, unit stocks, labour `1/4`, compute quantity `1`,
   output `4`, constant basin, concrete interfaces, headline
   applies. Ownership regime hypotheses not instantiated
   (zero issuance), as in Stage 1276.
-- `infinite_reproducing_economy_witness` — headline witness:
+- `infinite_reproducing_economy_witness`, headline witness:
   applies `supplied_infinite_economy_projection_bundle` by name
   at the concrete economy; multi-agent witness OPEN.
 

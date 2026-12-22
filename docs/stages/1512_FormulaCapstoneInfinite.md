@@ -1,4 +1,4 @@
-# Stage 1512 — FormulaCapstoneInfinite
+# Stage 1512: FormulaCapstoneInfinite
 
 # Infinite formula capstone (Stage 1512)
 

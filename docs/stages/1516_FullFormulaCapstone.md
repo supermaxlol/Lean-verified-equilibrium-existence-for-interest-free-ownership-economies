@@ -1,4 +1,4 @@
-# Stage 1516 — FullFormulaCapstone
+# Stage 1516: FullFormulaCapstone
 
 # Full formula capstone (Stage 1516)
 

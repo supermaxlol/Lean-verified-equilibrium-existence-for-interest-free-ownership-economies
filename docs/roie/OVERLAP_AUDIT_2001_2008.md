@@ -6,7 +6,7 @@ EpistemicPowerCapstone1984 (cone 1977-1983 + 1813-1960),
 ContractualLegalPower1985, ConstitutionalRulemakingPower1986,
 EndogenousRuleTransition1872 (cone 1869-1871 L8 + 1813-1868).
 Prior capstone 2000 uncompiled (rebuild1993-2000 oleans: none;
-1992, 1967-1968 likewise) — interface + rewire in 2008, no
+1992, 1967-1968 likewise), interface + rewire in 2008, no
 import of uncompiled modules.
 
 - 2001 reuses 1963 PowerDomain/PowerMechanism/Institution;
@@ -34,7 +34,7 @@ import of uncompiled modules.
   RulemakingAuthority, 1872 transition; accessUnderRule new.
 - 2007 coordinates are 1963 domains in plan order;
   PowerProfile16/ProfileLe/ProfileDominates/Phi new (1968
-  DomainProfile/Dominates uncompiled — rewire target, bridge
+  DomainProfile/Dominates uncompiled, rewire target, bridge
   with loss audit when compiled, do not identify).
   coordinateSumForLossAudit exists only for the
   translation-loss NEGATIVE; no total-power score is defined

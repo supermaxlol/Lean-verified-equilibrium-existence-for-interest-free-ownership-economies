@@ -1,4 +1,4 @@
-# Stage 1271 — FiniteToInfinite
+# Stage 1271: FiniteToInfinite
 
 **Label: PARTIAL.** Integrated in v2.31, compiled in the library; CI compiles the integrated library.
 Manifest, lakefile and axiom-log entries follow CI confirmation.
@@ -7,7 +7,7 @@ Manifest, lakefile and axiom-log entries follow CI confirmation.
 
 The family of finite endogenous equilibria (Stage 1256) is coherent and
 converges, in product topology on a named projection, to an
-infinite-horizon derived-clearing path — under a named selection rule,
+infinite-horizon derived-clearing path, under a named selection rule,
 with the failure without one exhibited.
 
 ## Interface difference from design, recorded
@@ -22,36 +22,36 @@ governance remains Milestone 7.
 
 ## Declarations (15)
 
-- `StateProjection`, `projState` — (K, Kc, x, ℓ, constitution, access,
+- `StateProjection`, `projState`, (K, Kc, x, ℓ, constitution, access,
   serviceable, cash, reserve). Excluded and claimed nowhere: path-valued
   budget/book, append-only history, receivables, escrow, dispute record.
-- `SelectionRule`, `selection_rule_exists` — rule as data; existence by
+- `SelectionRule`, `selection_rule_exists`, rule as data; existence by
   dependent choice on good-set closure; uniqueness not claimed.
-- `canonicalState`, `canonical_path` — iterated path stays good/in
+- `canonicalState`, `canonical_path`, iterated path stays good/in
   domain with regime, literal `DateConsistency`, clearing at unit cost,
   derived steps.
-- `InfiniteEndogenousEquilibrium` — no terminal field, no context field.
-- `finite_family_coherent` (headline) — canonical finite equilibria agree
+- `InfiniteEndogenousEquilibrium`, no terminal field, no context field.
+- `finite_family_coherent` (headline), canonical finite equilibria agree
   on state, selection and projection up to `min T T'` (in fact everywhere:
   horizon never enters the construction; mechanism stated).
-- `finite_to_infinite_limit` — componentwise fixed-date convergence
+- `finite_to_infinite_limit`, componentwise fixed-date convergence
   (K, Kc, cash, reserve, x, ℓ, serviceable; function components in product
   topology) to the infinite equilibrium; finite members restrict it on
   the projection (`iff_finite` form).
-- `infinite_restricts_finite`, `limit_identification` — restriction to
+- `infinite_restricts_finite`, `limit_identification`, restriction to
   every horizon; price constant at unit cost (slack regime, stated);
   per-date consistency and clearing; 1174/1155/1173 tuple inherited via
   Stage 1256 `endogenous_identification`, multiplicity retained (1245).
-- `selection_dependence` (NEGATIVE) — two good successors with different
+- `selection_dependence` (NEGATIVE), two good successors with different
   projections give two horizon-one equilibria from one initial state
   differing at date one. Coherence is conditional, not automatic.
-- `zero_filling_not_uniform` (NEGATIVE) — pointwise convergence without
+- `zero_filling_not_uniform` (NEGATIVE), pointwise convergence without
   uniform convergence (Stage 1020 `HorizonLimit.not_uniform` phenomenon,
   elementary form).
-- `infinite_existence_uniqueness_scope` — existence from every good
+- `infinite_existence_uniqueness_scope`, existence from every good
   initial state; uniqueness only within one rule, contrast Stage 1021
   `InfiniteEquilibrium.unique` (function recursion there, relation here).
-- `finite_to_infinite_witness` — non-vacuity, below.
+- `finite_to_infinite_witness`, non-vacuity, below.
 
 ## Non-vacuity witness
 
@@ -102,7 +102,7 @@ convergence; price discovery away from unit cost; welfare optimality.
   domain/regime/step fields at t = 0, 1.
 - `equilibrium_witness` destructuring component count (13 legs).
 - Unused-import lint: `HorizonLimit` cited in prose/NEGATIVE form only,
-  no qualified-name use — may need removal if lint fires.
+  no qualified-name use, may need removal if lint fires.
 
 ## Stricter audit fix
 

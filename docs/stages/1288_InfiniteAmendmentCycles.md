@@ -1,4 +1,4 @@
-# Stage 1288 — InfiniteAmendmentCycles
+# Stage 1288: InfiniteAmendmentCycles
 
 Label: **PARTIAL**, principal theorem **NEGATIVE**. 17 declarations
 (2 definitions, 15 theorems), each with `#print axioms`. Not compiled
@@ -40,8 +40,8 @@ locally (no oleans for the import chain); CI compiles the integrated library.
   strictly rises at every adoption; no infinite strictly-beating
   channel path exists (median potential, finite values). Infinite
   cycles need payoff variation beyond the landed channels.
-- `cycle_or_capture` (NEGATIVE): equal weights — cycle equilibrium at
-  every patience; moving shares, unique most patient type — eventual
+- `cycle_or_capture` (NEGATIVE): equal weights, cycle equilibrium at
+  every patience; moving shares, unique most patient type, eventual
   singleton amendment along the full-sale path (Stage 1230
   `amendment_under_concentration`, named argument `ι := Fin 3`).
   Cycle breaks by capture, not stability.
@@ -94,17 +94,17 @@ weighted median and channel acyclicity.
 
 ## Backfill NEGATIVE
 
-Check-first: the witness was already present —
+Check-first: the witness was already present,
 `infinite_cycles_witness` applies the principal NEGATIVE
 `cycle_is_stationary_equilibrium` by name at `β = 1/2`. No
 landed NEGATIVE dropped one named hypothesis of that theorem
 in the same model, so added
 `cycle_equilibrium_beta_one_NEGATIVE`: same Fin 3 cycle data,
 dropping only `hβ1 : β < 1` at `β = 1` with `hβ` still
-holding. The equilibrium leg fails outright there — no mixed
+holding. The equilibrium leg fails outright there, no mixed
 stationary voting equilibrium exists on this data at `β = 1`
 (Stage 1287 `mixed_stationary_equilibrium_beta_one_NEGATIVE`,
-applied by name) — while `cyclePath` still never settles.
+applied by name), while `cyclePath` still never settles.
 Corrected count: 18 declarations (2 definitions, 16
 theorems), superseding the 17 recorded above. Label remains
 PARTIAL with principal theorem NEGATIVE; no upgrade. Not
