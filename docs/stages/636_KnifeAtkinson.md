@@ -1,6 +1,6 @@
-# Stage 636 — KnifeAtkinson
+# Stage 636: KnifeAtkinson
 
-Status: PARTIAL (aligned to the `formal/KnifeAtkinson.lean` file header, which says PROVED ON PAPER given 634/635 with the Lean draft compiled; this note previously said PROVED — label mismatch flagged)
+Status: PARTIAL (aligned to the `formal/KnifeAtkinson.lean` file header, which says PROVED ON PAPER given 634/635 with the Lean draft compiled; this note previously said PROVED, label mismatch flagged)
 
 File: [`formal/KnifeAtkinson.lean`](../../formal/KnifeAtkinson.lean). Axiom audits: 5 qualified `#print axioms` (`KnifeAtkinson.null_A`, `KnifeAtkinson.recurrent`, `KnifeAtkinson.path_dichotomy`, `KnifeAtkinson.recurrent_witness`, `KnifeAtkinson.recurrent_h0_drop_NEGATIVE`); `evidence/axioms/KnifeAtkinson.txt` records only `propext`, `Classical.choice`, `Quot.sound` for the first 3, no `sorryAx`. The two witness/NEGATIVE audits are not yet recorded there: no compile was run in the backfill round.
 

@@ -49,7 +49,7 @@ positive returns. NEGATIVE: `unique_h2_NEGATIVE` drops the named
 hypothesis `hx0 : ∀ h, 0 ≤ x0 h` with signed starting holdings
 `![81 / 8, -161 / 24]`; returns `(1, 1)` and `(32, 1)` are then both
 equilibria with the same distribution path, so uniqueness fails.
-Composition: OPEN across stages — the file is Mathlib-only and
+Composition: OPEN across stages, the file is Mathlib-only and
 restates the stage 364 definitions rather than importing them.
 Hollow: the second equilibrium is arbitrary and its equality with the
 explicit one is derived, not supplied.

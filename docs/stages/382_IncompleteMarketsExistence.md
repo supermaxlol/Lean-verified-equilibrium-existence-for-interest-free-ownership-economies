@@ -51,7 +51,7 @@ optimal payoff exists because doubling any marketed payoff is still
 affordable and strictly better, so demand is discontinuous there along
 prices `(1 / 2) ^ n`. This is a minimal one-state model; existence of a
 clearing price in the general setting remains NOT proved here, as stated
-above. Composition: OPEN across stages — the file is Mathlib-only and
+above. Composition: OPEN across stages, the file is Mathlib-only and
 copies the stage 380 definitions rather than importing them; inside the
 file the headline is proved from `dem_spec`, `opt_floor`, `opt_le` and
 `opt_unique`. Hollow: continuity of demand is derived by the headline,

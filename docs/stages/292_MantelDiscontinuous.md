@@ -1,4 +1,4 @@
-# Stage 292 — The Mantel utilities of stage 262 are not continuous
+# Stage 292: The Mantel utilities of stage 262 are not continuous
 
 Status: NEGATIVE
 

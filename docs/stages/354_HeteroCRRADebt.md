@@ -1,4 +1,4 @@
-# Stage 354: equity and debt with heterogeneous CRRA — the fixed claim is traded
+# Stage 354: equity and debt with heterogeneous CRRA: the fixed claim is traded
 
 Status: PARTIAL
 

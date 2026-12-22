@@ -1,4 +1,4 @@
-# Stage 603 — KnifePoint
+# Stage 603: KnifePoint
 
 Status: PARTIAL
 

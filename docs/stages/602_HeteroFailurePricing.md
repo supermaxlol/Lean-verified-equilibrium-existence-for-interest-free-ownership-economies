@@ -1,6 +1,6 @@
-# Stage 602 — HeteroFailurePricing
+# Stage 602: HeteroFailurePricing
 
-Status: PARTIAL (aligned to the Lean file header; this note previously said PROVED)
+Status: PARTIAL. No common kernel across households and no common overweighting are claimed.
 
 File: [`formal/HeteroFailurePricing.lean`](../../formal/HeteroFailurePricing.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 6 clean audits, no sorryAx; 1 linter warning, not errors).
 

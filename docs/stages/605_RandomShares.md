@@ -1,4 +1,4 @@
-# Stage 605 — RandomShares
+# Stage 605: RandomShares
 
 Status: PARTIAL
 

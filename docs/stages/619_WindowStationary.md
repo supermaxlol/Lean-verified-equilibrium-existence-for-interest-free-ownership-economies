@@ -1,6 +1,6 @@
-# Stage 619 — WindowStationary
+# Stage 619: WindowStationary
 
-Status: PARTIAL (aligned to the `formal/WindowStationary.lean` file header; this note previously said PROVED — label mismatch flagged)
+Status: PARTIAL (aligned to the `formal/WindowStationary.lean` file header; this note previously said PROVED, label mismatch flagged)
 
 File: [`formal/WindowStationary.lean`](../../formal/WindowStationary.lean). Axiom audits: 7 qualified `#print axioms` (`WindowStationary.window_contract`, `WindowStationary.contracting`, `WindowStationary.stationary`, `WindowStationary.unique`, `WindowStationary.converge`, `WindowStationary.converge_witness`, `WindowStationary.converge_hwin_drop_NEGATIVE`); `evidence/axioms/WindowStationary.txt` records only `propext`, `Classical.choice`, `Quot.sound` for the first five, no `sorryAx`. The two witness/NEGATIVE audits are not yet recorded there: no compile was run in the backfill round.
 
@@ -21,7 +21,7 @@ Results:
 
 This closes the bounded-gaps case for intermittent contributions, under the hypotheses below. **Unbounded gaps remain OPEN.**
 
-Limits (actual): `stationary`/`unique`/`converge` assume `WBounds gW eW D gmin G ε Dt` (in particular every household contributes at least `ε > 0` in some period of every `D`-window, `hwin`; returns `gmin ≤ g ≤ G`, `∑g + ∑e ≤ Dt`), `Nonempty B`, i.i.d. windows of law `ν`, and joint measurability `hΦ` of the one-period map in `(window, shares)`. Starts and reference start must lie in `K = Kset (φK gmin ε Dt D)`; `unique` is uniqueness among stationary laws carried by `K`; `converge` tests bounded continuous nonnegative functions only, with no rate. Windows are i.i.d. as units — dependence inside a window is allowed, dependence across windows is not covered. Unbounded contribution gaps remain OPEN.
+Limits (actual): `stationary`/`unique`/`converge` assume `WBounds gW eW D gmin G ε Dt` (in particular every household contributes at least `ε > 0` in some period of every `D`-window, `hwin`; returns `gmin ≤ g ≤ G`, `∑g + ∑e ≤ Dt`), `Nonempty B`, i.i.d. windows of law `ν`, and joint measurability `hΦ` of the one-period map in `(window, shares)`. Starts and reference start must lie in `K = Kset (φK gmin ε Dt D)`; `unique` is uniqueness among stationary laws carried by `K`; `converge` tests bounded continuous nonnegative functions only, with no rate. Windows are i.i.d. as units, dependence inside a window is allowed, dependence across windows is not covered. Unbounded contribution gaps remain OPEN.
 
 ## Witness and NEGATIVE
 

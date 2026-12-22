@@ -46,7 +46,7 @@ hypothesis `he : ∀ i s, 0 < pay d (e i) s` with zero endowment
 portfolios; every other hypothesis holds, but a portfolio paying a
 positive amount in every state costs a positive amount at positive
 state prices (by `cost_qp`) while the zero endowment costs `0`, so no
-equilibrium exists. Composition: OPEN across stages — apart from the
+equilibrium exists. Composition: OPEN across stages, apart from the
 Brouwer fixed-point import the file restates the earlier incomplete-
 markets economy rather than importing it; inside the file the
 NEGATIVE uses `cost_qp`. Hollow: state prices, portfolios, clearing,

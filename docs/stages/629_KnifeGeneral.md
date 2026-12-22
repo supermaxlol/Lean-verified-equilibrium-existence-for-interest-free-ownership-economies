@@ -1,4 +1,4 @@
-# Stage 629 — KnifeGeneral
+# Stage 629: KnifeGeneral
 
 Status: PARTIAL
 

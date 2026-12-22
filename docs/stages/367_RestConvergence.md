@@ -42,7 +42,7 @@ written out). NEGATIVE: `common_patience_converges_NEGATIVE` drops the
 named hypothesis `hσ0 : 0 < σ` on the same economy with `σ = 0`; the
 retention factor is then `1`, and the step is the identity on the simplex,
 with `(1 / 4, 3 / 4)` a second rest point besides the equal distribution.
-Composition: OPEN across stages — the file is Mathlib-only and restates
+Composition: OPEN across stages, the file is Mathlib-only and restates
 the stage 365 step rather than importing it; inside the file the headline
 is proved from `contraction_rest`, `step_common` and `affR_maps`. Hollow:
 uniqueness, the rate and convergence are derived by the headline, not

@@ -1,4 +1,4 @@
-# Stage 627 — KnifeRecurrence (finite-state Chung–Fuchs)
+# Stage 627: KnifeRecurrence (finite-state Chung–Fuchs)
 
 Status: PARTIAL
 

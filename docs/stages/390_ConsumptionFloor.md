@@ -37,7 +37,7 @@ form. NEGATIVE: `equilibrium_exists_NEGATIVE` drops the named
 hypothesis `he : ∀ i n, 0 < e i n` with zero endowments; every other
 hypothesis holds, but positive consumption for both households at the
 root cannot clear against zero aggregate endowment, so no equilibrium
-exists. Composition: OPEN across stages — apart from the Brouwer
+exists. Composition: OPEN across stages, apart from the Brouwer
 fixed-point import the file does not import the earlier sequential-
 market stages; inside the file the witness reuses `exPar`, `exRank`,
 `exD`, `exTr` and their hypothesis proofs. Hollow: prices, portfolios,

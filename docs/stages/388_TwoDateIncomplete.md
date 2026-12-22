@@ -33,7 +33,7 @@ NEGATIVE: `exists_equilibrium_two_date_NEGATIVE` drops the named
 hypothesis `he0 : ∀ i, 0 < e0 i` with date-`0` endowments `![0, 0]`;
 every other hypothesis holds, but positive date-`0` consumption for
 both households cannot clear against zero aggregate endowment, so no
-equilibrium exists. Composition: OPEN across stages — apart from the
+equilibrium exists. Composition: OPEN across stages, apart from the
 Brouwer fixed-point import the file restates the stage 386 economy
 rather than importing it; inside the file the headline is proved from
 the augmented one-period theorem. Hollow: state prices, consumption,

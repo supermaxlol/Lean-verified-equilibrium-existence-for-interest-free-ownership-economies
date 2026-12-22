@@ -29,5 +29,5 @@ manager per unit, no team production or monitoring.
 
 ## Witness/NEGATIVE backfill
 - `effort_equilibrium_witness`: one state/project/household, `θ = K = κ = m = ![1]`, `c = ![0]`, `r = ![![1]]`, savings `![1]`, beliefs `![1]`; all hypotheses checked and `effort_equilibrium` applied.
-- `effort_equilibrium_NEGATIVE`: same model, named hypothesis `hm` (`0 < m j`) dropped at `m = ![-1]` (all other hypotheses retained); owners' payoff at the half share is `m/(4κ) * r = -1/4`, so nonnegative holdings give state wealth `W ≤ 0`, contradicting the `Kelly` requirement `0 < W` in any `SelEq` — no such equilibrium exists.
+- `effort_equilibrium_NEGATIVE`: same model, named hypothesis `hm` (`0 < m j`) dropped at `m = ![-1]` (all other hypotheses retained); owners' payoff at the half share is `m/(4κ) * r = -1/4`, so nonnegative holdings give state wealth `W ≤ 0`, contradicting the `Kelly` requirement `0 < W` in any `SelEq`, no such equilibrium exists.
 - Composition: `effort_equilibrium` itself composes `pay_half` with stage-490 `sel_exists`/`sel_unique`. Team production/monitoring and risk-changing effort remain outside the stage, as above.

@@ -1,4 +1,4 @@
-# Stage 623 — PathwiseShares
+# Stage 623: PathwiseShares
 
 Status: PARTIAL
 

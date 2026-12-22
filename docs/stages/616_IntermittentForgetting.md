@@ -1,4 +1,4 @@
-# Stage 616 — IntermittentForgetting
+# Stage 616: IntermittentForgetting
 
 Status: PARTIAL
 

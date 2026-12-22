@@ -1,4 +1,4 @@
-# Stage 2032 — CountervailingPowerCapstone (Wave IX, PARTIAL)
+# Stage 2032: CountervailingPowerCapstone (Wave IX, PARTIAL)
 
 Plan confirmation (FULL_PLAN_1961_2040_RECOVERED.md read verbatim
 entire with ROIE_SPECIFICATION.md): 2025 collective bargaining, 2026 competition/interoperability, 2027 public info/data rights, 2028 independent audit (substantive independence 1990), 2029 constitutional division, 2030 democratic agenda/participation, 2031 appeal/correction/remedy (1837-44), 2032 capstone; L8 seven questions per intervention, conditional theorem reduce cross-domain concentration preserving coordination, countervailing can be captured negative, Parts V/VII. This stage:
@@ -11,12 +11,12 @@ assumed to work.
    this mechanism in-model, no real institution/population result.
 2. Ontologies and relation: institutional-access ontology of
    Stages 1813-1880 plus Wave IX countervailing-power ontology
-   (`UNVERSIONED — registry debt`; seed entry: Wave IX
-   countervailing power over the canonical path) — relation
+   (`UNVERSIONED, registry debt`; seed entry: Wave IX
+   countervailing power over the canonical path), relation
    `composition` (earlier theorems applied inside this stage on
    the same path). No second identity/gate/contract/authority
    ontology (plan Part V).
-3. Context: none specified — abstract model. Consequence: no
+3. Context: none specified, abstract model. Consequence: no
    institutional validity beyond the model's own rules; no claim
    about any real jurisdiction, institution or period.
 4. Definitions: load-bearing definitions in the module docstring;
@@ -65,7 +65,7 @@ assumed to work.
 12. Representational limitations: stipulated lists, indices and
     thresholds; no strategic behaviour, informal power, or
     measurement error; excluded parties bear no modelled cost.
-13. Translation and loss audit: no translation — untranslated
+13. Translation and loss audit: no translation, untranslated
     coexistence, debt, for not-yet-built Waves VI-VIII capstones
     (2008/2016/2024; interface+rewire in Stage 2025); bridges to
     earlier predicates are definitional composition on the same
@@ -74,23 +74,23 @@ assumed to work.
     preservation: preserved.
 14. Revision procedure (in-model): appeal route is Stage
     1837-1844 meaningful appeal, composed in 2031; otherwise
-    none — absence disclosed for parties outside that route.
+    none, absence disclosed for parties outside that route.
 15. Revision procedure (research): revise only with the full
     plan text and ROIE spec, re-audit overlap and four tests,
     recompile the wave chain; no ontology decision recorded.
-16. Empirical claim made: none — no empirical claim made.
+16. Empirical claim made: none, no empirical claim made.
 17. Representational-adequacy requirements: evidence would be
     measured membership, providers, access, dependence channels,
     assent, participation and appeal outcomes in a named
     institution set; revision trigger: a case where the modelled
     legs hold but concentration/coordination move oppositely.
     No falsifier invented for in-model theorems.
-18. Changed statements: none — first specification, baseline
+18. Changed statements: none, first specification, baseline
     2026-12-19. Additions outside earlier headlines recorded in
     OVERLAP_AUDIT_2025_2032.md.
 
 Four tests: witness (A), dropped-hypothesis NEGATIVE (B),
-composition (C, named above), hollow audit (D) — all in the
+composition (C, named above), hollow audit (D), all in the
 module. L8 seven questions answered per intervention in the
 module's InterventionAudit instance. Counts 0 closed-conditional
 / 2 NEGATIVE-bounded / 10 PARTIAL unchanged. Merged to main;
@@ -126,23 +126,23 @@ check; and the final Stage 2024 headline conjunct via
 Remaining canonical callers, with reasons (no exact general
 instance exists, so canonical is kept rather than weakening
 the leg): 2025 `EffectiveBargaining canonicalBargaining`
-(capstone coordination leg and `witness_2032`) — the general
+(capstone coordination leg and `witness_2032`), the general
 2025 conclusion adds a member to an already threshold-meeting
 coalition, so its members length exceeds its threshold, while
 the canonical coalition has length equal to threshold 3; 2026
-`EffectiveCompetition canonicalProviders` (same two sites) —
+`EffectiveCompetition canonicalProviders` (same two sites),
 the general 2026 headline requires at least two providers and
 adds one, giving at least three, while the canonical providers
 number two; 2029 `DivisionOfPower canonicalGovernance
-canonicalMatrix selfDependence [auditorInst, ruleAuthority]` —
+canonicalMatrix selfDependence [auditorInst, ruleAuthority]`,
 the general 2029 headline requires the veto decision to pass
 on the assent list before adding the extra assenter, so the
 exact two-assenter canonical list has no such predecessor; 2030
-`DemocraticAgenda canonicalParticipation` — the general 2030
+`DemocraticAgenda canonicalParticipation`, the general 2030
 conclusion adds a participant to an already quorum-meeting
 participation, while the canonical participants number exactly
 the quorum 3; 2031 `RemedyEffective canonicalGovernance`
-(capstone coordination leg, `witness_2032`, hollow audit) —
+(capstone coordination leg, `witness_2032`, hollow audit),
 the general 2031 conclusion carries meaningful-appeal and
 reversal legs, with no `RemedyEffective` conjunct. Stage 1985
 `contractualLegalPower1985_PARTIAL.1`, the L8 audit `decide`

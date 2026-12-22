@@ -1,6 +1,6 @@
-# Stage 596 — WealthSplit
+# Stage 596: WealthSplit
 
-Status: PARTIAL (aligned to the Lean file header; this note previously said PROVED)
+Status: PARTIAL. Different beliefs across households with correlated projects (incomplete markets) and CRRA remain OPEN.
 
 File: [`formal/WealthSplit.lean`](../../formal/WealthSplit.lean). Status: previously **compiled** (full compile against the repository imports: 0 errors, no sorryAx; 7 linter warnings, not errors); with the witness and NEGATIVE below there are now 5 `#print axioms` audits, pending a compile verdict for the two new declarations in this round.
 

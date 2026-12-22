@@ -1,4 +1,4 @@
-# Stage 280 — Every interior equilibrium is a division of ownership
+# Stage 280: Every interior equilibrium is a division of ownership
 
 Status: PROVED
 
@@ -8,7 +8,7 @@ inlined.
 Setting: stage 275 (common felicity with positive homogeneous marginal utility and the
 strict supergradient inequality), with ANY strictly positive prices `p`.
 
-- `equilibrium_is_ownership` — if a strictly positive allocation `x` uses exactly
+- `equilibrium_is_ownership`, if a strictly positive allocation `x` uses exactly
   output and each `x i` is optimal among strictly positive bundles costing no more than
   itself at `p`, then there are shares `w i > 0` summing to one with
   `x i s = w i * Y s`.

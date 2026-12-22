@@ -1,4 +1,4 @@
-# Stage 362: diminishing marginal utility — why the distribution of ownership matters
+# Stage 362: diminishing marginal utility: why the distribution of ownership matters
 
 Status: PROVED
 
