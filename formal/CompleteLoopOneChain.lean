@@ -313,6 +313,7 @@ omit [Nonempty I] in
 theorem phi_ge (hKv : Kv ∈ box T m M) (j : I) (t : ℕ) : ρlo / (1 + ρlo) ≤ phi E Kv j t :=
   (sF_bounds H.r.base hKv j t).1
 
+omit [Nonempty I] in
 theorem phi_pos (hKv : Kv ∈ box T m M) (j : I) (t : ℕ) : 0 < phi E Kv j t :=
   lt_of_lt_of_le (div_pos H.r.base.ρlo_pos (by linarith [H.r.base.ρlo_pos])) (phi_ge H hKv j t)
 
@@ -408,5 +409,86 @@ theorem Phi_mem (hKv : Kv ∈ box T m M) : Phi E Kv ∈ box T m M := by
       _ ≤ M := H.top
 
 end Bounds
+
+/-! ## Continuity -/
+
+section Continuity
+
+variable {E : Econ I κ J} {m M ρlo k lbar : ℝ} (H : OHyp E m M ρlo k lbar) {T : ℕ}
+include H
+
+theorem fR_contOn (t : ℕ) : ContinuousOn (fR E t) (Ioi 0) :=
+  (continuousOn_const.mul H.Y_cont).add (continuousOn_const.mul continuousOn_id)
+
+theorem aR_contOn (t : ℕ) : ContinuousOn (aR E t) (Ioi 0) :=
+  H.r.base.F_cont.div (fR_contOn H t) fun _ hK => (fR_pos H t hK).ne'
+
+theorem sC_contOn (t : ℕ) : ContinuousOn (fun Kv : Fin T → ℝ => sC E Kv t) (box T m M) :=
+  (((kPath_cont (t + 1)).continuousOn).div (comp_kPath H.r.base (fR_contOn H t) t)
+    fun _ hKv => (fR_pos H t (kP_pos H hKv t)).ne').inf continuousOn_const
+
+theorem gH_contOn : ∀ n t, ContinuousOn (fun Kv : Fin T → ℝ => gH E Kv n t) (box T m M)
+  | 0, t => continuousOn_const.div (comp_kPath H.r.base (aR_contOn H t) t)
+      fun _ hKv => (aR_pos H t (kP_pos H hKv t)).ne'
+  | n + 1, t => by
+      show ContinuousOn (fun Kv : Fin T → ℝ =>
+        (1 + sC E Kv t * (gH E Kv n (t + 1) - 1)) / aR E t (kPath E.P Kv t)) (box T m M)
+      exact (continuousOn_const.add ((sC_contOn H t).mul ((gH_contOn n (t + 1)).sub
+        continuousOn_const))).div (comp_kPath H.r.base (aR_contOn H t) t)
+        fun _ hKv => (aR_pos H t (kP_pos H hKv t)).ne'
+
+theorem gT_contOn (t : ℕ) : ContinuousOn (fun Kv : Fin T → ℝ => gT E Kv t) (box T m M) :=
+  gH_contOn H _ t
+
+theorem phi_contOn (j : I) (t : ℕ) : ContinuousOn (fun Kv : Fin T → ℝ => phi E Kv j t) (box T m M) :=
+  sF_contOn H.r.base j t
+
+theorem pr_contOn (j : I) (t : ℕ) : ContinuousOn (fun Kv : Fin T → ℝ => pr E Kv j t) (box T m M) :=
+  continuousOn_finsetProd _ fun u _ => phi_contOn H j u
+
+variable [Nonempty I]
+
+theorem th0_contOn (j : I) : ContinuousOn (fun Kv : Fin T → ℝ => th0 E Kv j) (box T m M) :=
+  (continuousOn_const.add (continuousOn_const.mul ((gT_contOn H 0).sub continuousOn_const))).div
+    (gT_contOn H 0) fun _ hKv => by linarith [(gT_bounds H hKv 0).1]
+
+theorem Mn_contOn (t : ℕ) : ContinuousOn (fun Kv : Fin T → ℝ => Mn E Kv t) (box T m M) :=
+  continuousOn_finsetSum _ fun j _ => (th0_contOn H j).mul (pr_contOn H j t)
+
+theorem th_contOn (j : I) (t : ℕ) : ContinuousOn (fun Kv : Fin T → ℝ => th E Kv j t) (box T m M) :=
+  ((th0_contOn H j).mul (pr_contOn H j t)).div (Mn_contOn H t) fun _ hKv => (Mn_pos H hKv t).ne'
+
+theorem Bt_contOn (t : ℕ) : ContinuousOn (fun Kv : Fin T → ℝ => Bt E Kv t) (box T m M) :=
+  continuousOn_finsetSum _ fun j _ => (th_contOn H j t).mul (phi_contOn H j t)
+
+theorem Phi_contOn : ContinuousOn (Phi E (T := T)) (box T m M) := by
+  refine continuousOn_pi.mpr fun t => ?_
+  refine ((Bt_contOn H t).div (continuousOn_const.add ((continuousOn_const.sub (Bt_contOn H t)).mul
+    ((gT_contOn H (t + 1)).sub continuousOn_const))) fun Kv hKv => ?_).mul
+    (comp_kPath H.r.base (fR_contOn H t) t)
+  obtain ⟨hB0, hB1⟩ := Bt_bounds H hKv t
+  obtain ⟨hg1, -⟩ := gT_bounds H hKv (t + 1)
+  have hshi1 : E.shi < 1 := lt_trans H.shi_lt (amin_lt_one H)
+  have : 0 < 1 + (1 - Bt E Kv t) * (gT E Kv (t + 1) - 1) := by nlinarith
+  exact this.ne'
+
+end Continuity
+
+/-! ## The fixed point -/
+
+variable [Nonempty I]
+
+/-- **A fixed point at every horizon (PROVED).** -/
+theorem fixed_point_exists {E : Econ I κ J} {m M ρlo k lbar : ℝ} (H : OHyp E m M ρlo k lbar)
+    (T : ℕ) : ∃ Kv ∈ box T m M, Phi E Kv = Kv := by
+  have hmM : m ≤ M := le_trans H.r.base.m_le H.r.base.le_M
+  have hcvx : Convex ℝ (box T m M) := convex_pi fun _ _ => convex_Icc m M
+  have hcpt : IsCompact (box T m M) := isCompact_univ_pi fun _ => isCompact_Icc
+  have hne : (box T m M).Nonempty := ⟨fun _ => m, fun _ _ => ⟨le_rfl, hmM⟩⟩
+  let f : C(box T m M, box T m M) :=
+    ⟨fun v => ⟨Phi E v.1, Phi_mem H v.2⟩,
+      ((Phi_contOn H).comp_continuous continuous_subtype_val fun v => v.2).subtype_mk _⟩
+  obtain ⟨v, hv⟩ := FixedPointToolkit.brouwer_interface (box T m M) hcvx hcpt hne f
+  exact ⟨v.1, v.2, congrArg Subtype.val hv⟩
 
 end CompleteLoopOneChain
