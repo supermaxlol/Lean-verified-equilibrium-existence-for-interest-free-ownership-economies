@@ -676,4 +676,463 @@ theorem maintenance_eq_instPath (ω : ℕ → S) (t : ℕ) :
 
 end Levy
 
+/-! ## New claims while financing is closed -/
+
+section Capital
+
+variable {S : Type*} (e : S → Disturbance) (x0 : InstitutionalState) (f : LevyRule S)
+
+open Classical in
+/-- Capital on histories. While financing is open the next capital is what
+the plan `pol` chooses. While it is closed no new claims are issued, so only
+the undepreciated capital carries over. -/
+noncomputable def capOn (δ K0 : ℝ) (pol : List S → ℝ → ℝ) : List S → ℝ
+  | [] => K0
+  | _ :: h => if FinancingOpen (stateAt e x0 f h) then pol h (capOn δ K0 pol h)
+      else (1 - δ) * capOn δ K0 pol h
+
+variable {e x0 f}
+
+/-- **Capital only wears out while financing is closed (PROVED).** -/
+theorem cap_closed (δ K0 : ℝ) (pol : List S → ℝ → ℝ) (ω : ℕ → S) (t : ℕ) :
+    ∀ n, (∀ k < n, ¬ FinancingOpen (stateAt e x0 f (prefixList (t + k) ω))) →
+      capOn e x0 f δ K0 pol (prefixList (t + n) ω)
+        = (1 - δ) ^ n * capOn e x0 f δ K0 pol (prefixList t ω)
+  | 0, _ => by simp
+  | n + 1, hcl => by
+      show (if FinancingOpen (stateAt e x0 f (prefixList (t + n) ω)) then _ else _) = _
+      rw [if_neg (hcl n (Nat.lt_succ_self n)),
+        cap_closed δ K0 pol ω t n fun k hk => hcl k (Nat.lt_succ_of_lt hk)]
+      ring
+
+theorem unbroken_open (hx0 : InstitutionalViability x0) :
+    ∀ h : List S, Unbroken e x0 f h → FinancingOpen (stateAt e x0 f h)
+  | [], _ => viable_open hx0
+  | s :: h, hU => (viable_cons_iff hx0 h s).2.2 hU.1
+
+/-- With the plan of a path `L`, capital follows `L` on every unbroken
+history. -/
+theorem cap_unbroken (hx0 : InstitutionalViability x0) (δ : ℝ) (L : ℕ → ℝ) :
+    ∀ h : List S, Unbroken e x0 f h →
+      capOn e x0 f δ (L 0) (fun h _ => L (h.length + 1)) h = L h.length
+  | [], _ => rfl
+  | s :: h, hU => by
+      show (if FinancingOpen (stateAt e x0 f h) then _ else _) = _
+      rw [if_pos (unbroken_open hx0 h hU.2)]
+      rfl
+
+/-- **The first failure takes capital off the path (PROVED).** After it the
+next capital is the undepreciated part of `L`, whatever shock comes next. -/
+theorem cap_first_failure (hx0 : InstitutionalViability x0) (δ : ℝ) (L : ℕ → ℝ) {h : List S}
+    (hU : Unbroken e x0 f h) {s : S} (hs : ¬ Covered e x0 f h s) (a : S) :
+    capOn e x0 f δ (L 0) (fun h _ => L (h.length + 1)) (a :: s :: h)
+      = (1 - δ) * L (h.length + 1) := by
+  show (if FinancingOpen (stateAt e x0 f (s :: h)) then _ else _ * (if _ then _ else _)) = _
+  rw [if_neg fun ho => hs ((viable_cons_iff hx0 h s).2.1 ho), if_pos (unbroken_open hx0 h hU)]
+
+end Capital
+
+/-! ## The milestone chain under risk -/
+
+section Chain
+
+open CompleteLoopOneChain CompleteLoopRationed CompleteLoopJoins CompleteLoopSavingWorkers
+  EndogenousLoopGaps
+
+variable {I κ J : Type*} [Fintype I] [Fintype κ] [Fintype J] [DecidableEq J]
+  {S : Type*} (e : S → Disturbance) (x0 : InstitutionalState) (f : LevyRule S)
+
+/-- The levy set at date `t` on the shock path `ω`, before shock `ω t`. -/
+def levyOn (ω : ℕ → S) (t : ℕ) : ℕ :=
+  f (prefixList t ω) (stateAt e x0 f (prefixList t ω))
+
+/-- The links on the economy's side at date `t`: the levy escrowed by
+ownership share, the levy as a share `u` of output per unit of funding,
+compute at its market price, positive net wages and goods balance. -/
+def EconLinks (E : Econ I κ J) (u : ℝ) (lev : ℕ) (L : ℕ → ℝ) (t : ℕ) : Prop :=
+  (∑ j, FjL E L j t / L t * (u * lev * outR E.P (L t)) = u * lev * outR E.P (L t)) ∧
+  E.lam t = u * lev ∧
+  (ClearsAt E.P (L t) (clearPC E.P (L t)).1 (clearPC E.P (L t)).2 ∧
+    (clearPC E.P (L t)).1 * (clearPC E.P (L t)).2 = E.P.γ * outR E.P (L t) ∧
+    0 ≤ rent E.P (L t) ∧ (0 < rent E.P (L t) ↔ ¬ computeAt E.P (L t) ≤ capTot E.P)) ∧
+  0 < WwL E L t ∧
+  ((∑ j, cjL E L j t) + L (t + 1) + u * lev * outR E.P (L t)
+      + (clearPC E.P (L t)).1 * (clearPC E.P (L t)).2
+    = outR E.P (L t) + (1 - E.P.δ) * L t)
+
+/-- The links on the institution's side at date `t` of the shock path `ω`:
+the event and the repair, evidence, recognition, open financing, and the
+institution in its viable set and in the OWRV kernel. -/
+def InstLinks (ω : ℕ → S) (t : ℕ) : Prop :=
+  stateAt e x0 f (prefixList (t + 1) ω)
+    = riskStep x0 (stateAt e x0 f (prefixList t ω)) (levyOn e x0 f ω t) (e (ω t)) ∧
+  KEvidence (stateAt e x0 f (prefixList t ω)) ∧
+  ((stateAt e x0 f (prefixList t ω)).spec = x0.spec ∧
+    InteroperableUnder (stateAt e x0 f (prefixList t ω)).standard
+      (stateAt e x0 f (prefixList t ω)).spec (stateAt e x0 f (prefixList t ω)).financingSpec) ∧
+  FinancingOpen (stateAt e x0 f (prefixList t ω)) ∧
+  (InstitutionalViability (stateAt e x0 f (prefixList t ω)) ∧
+    stateAt e x0 f (prefixList t ω) ∈ OWRV.RecursiveViability.Kern institutionalSys)
+
+/-- The milestone chain at date `t` of the shock path `ω`. -/
+def RiskChainAt (E : Econ I κ J) (u : ℝ) (ω : ℕ → S) (L : ℕ → ℝ) (t : ℕ) : Prop :=
+  EconLinks E u (levyOn e x0 f ω t) L t ∧ InstLinks e x0 f ω t
+
+variable {e x0 f}
+
+theorem instLinks_iff (ω : ℕ → S) (t : ℕ) :
+    InstLinks e x0 f ω t ↔ InstitutionalViability (stateAt e x0 f (prefixList t ω)) := by
+  refine ⟨fun h => h.2.2.2.2.1, fun h => ⟨rfl, h.1, ⟨?_, h.2.1.2.2.2.2.1⟩, viable_open h, h,
+    viable_subset_kernel h⟩⟩
+  obtain ⟨t', g, i, v, o, sa, st, F, b, cv, ca, cp, cm, hx⟩ :=
+    stateAt_charter (e := e) (x0 := x0) (f := f) (prefixList t ω)
+  rw [hx]
+
+/-- The economy's links hold at every date when its levy share is the levy
+that was set, whatever happens to the institution. -/
+theorem econLinks_of {E : Econ I κ J} {m M ρlo k lbar : ℝ} (H : OHyp E m M ρlo k lbar)
+    (hY : E.Y = outR E.P) {L : ℕ → ℝ} (hP : OneProps E L) {u : ℝ} {lev t : ℕ}
+    (hlam : E.lam t = u * lev) : EconLinks E u lev L t := by
+  obtain ⟨-, -, hall⟩ := hP
+  obtain ⟨hK, hclear, -, -, -, hgoods, -, -⟩ := hall t
+  have hαγ : E.P.α + E.P.γ < 1 := by linarith [H.levy, lbar_nonneg H]
+  obtain ⟨hc, -, -, hnn, hrent⟩ := clearing_at H.r.base.reg hK
+  refine ⟨?_, hlam, ⟨hc, compute_share H.r.base.reg hαγ hK, hnn, hrent⟩, ?_, ?_⟩
+  · rw [← Finset.sum_mul, ← Finset.sum_div, hclear, div_self hK.ne', one_mul]
+  · unfold WwL fL fR capI
+    rw [hY]
+    have := mul_pos (by linarith [gap_pos H t] : 0 < 1 - E.P.γ - E.lam t - E.P.α)
+      (outR_pos H.r.base.reg hK)
+    nlinarith
+  · rw [compute_share H.r.base.reg hαγ hK, hgoods]
+    unfold fL fR
+    rw [hY, hlam]
+    ring
+
+/-- **The old chain is the special case (PROVED).** Under the Stage 1862
+levy, the chain under risk on a shock path is the core's `OneChainAt` on
+that path's disturbances. -/
+theorem riskChain_maintenance {E : Econ I κ J} {m M ρlo k lbar : ℝ} (H : OHyp E m M ρlo k lbar)
+    (hY : E.Y = outR E.P) {u : ℝ} (ω : ℕ → S) (hlam : E.lam = lamI u x0 fun k => e (ω k))
+    (hx0 : InstitutionalViability x0) {L : ℕ → ℝ} (hP : OneProps E L) (t : ℕ) :
+    RiskChainAt e x0 maintenanceRule E u ω L t ∧ OneChainAt E u x0 (fun k => e (ω k)) L t := by
+  have hs := (maintenance_eq_instPath (e := e) (x0 := x0) ω t).2
+  refine ⟨⟨econLinks_of H hY hP ?_, (instLinks_iff ω t).2 ?_⟩,
+    chain_of_props H hY hlam hx0 hP t⟩
+  · rw [hlam]
+    unfold lamI levyOn
+    rw [hs]
+    rfl
+  · rw [hs]
+    exact instPath_viable x0 hx0 _ t
+
+/-- **The milestone chain under risk (PROVED).** The levy plan `g` fixes
+each date's levy before any shock. Then one equilibrium capital path serves
+every shock path. The economy's links hold on it at every date. The whole
+chain holds up to date `n` exactly when no repair has failed, which has the
+survival chance, and it holds forever for sure exactly when the levy covers
+the largest cost with positive chance at every reachable history. Households
+plan here as if financing stays open. -/
+theorem risk_chain [Nonempty I] [Fintype S] [MeasurableSpace S] [MeasurableSingletonClass S]
+    {E : Econ I κ J} {m M ρlo k lbar : ℝ}
+    (H : OHyp E m M ρlo k lbar) (hY : E.Y = outR E.P) {u : ℝ} (g : ℕ → ℕ)
+    (hlam : E.lam = fun t => u * g t) (hx0 : InstitutionalViability x0)
+    {P : List S → S → ℝ} (hP0 : ∀ h s, 0 ≤ P h s) (hP1 : ∀ h, ∑ s, P h s = 1) :
+    ∃ L : ℕ → ℝ, IsOneEq E L m M ∧ OneProps E L ∧
+      (∀ t, EconLinks E u (g t) L t) ∧
+      (∀ (ω : ℕ → S) n, (∀ t ≤ n, RiskChainAt e x0 (fun h _ => g h.length) E u ω L t) ↔
+        Unbroken e x0 (fun h _ => g h.length) (prefixList n ω)) ∧
+      (∀ n, (trajLaw P hP0 hP1 {ω | ∀ t ≤ n,
+          RiskChainAt e x0 (fun h _ => g h.length) E u ω L t}).toReal
+        = surv e x0 (fun h _ => g h.length) P n []) ∧
+      (trajLaw P hP0 hP1 {ω | ∀ t, RiskChainAt e x0 (fun h _ => g h.length) E u ω L t} = 1 ↔
+        ∀ h, Reach P h → worstCost e x0 (fun h _ => g h.length) P h ≤ g h.length) := by
+  obtain ⟨L, hEq, hP⟩ := one_chain_closes H
+  have hE : ∀ t, EconLinks E u (g t) L t := fun t =>
+    econLinks_of H hY hP (congrFun hlam t)
+  have hiff : ∀ (ω : ℕ → S) t, RiskChainAt e x0 (fun h _ => g h.length) E u ω L t ↔
+      InstitutionalViability (stateAt e x0 (fun h _ => g h.length) (prefixList t ω)) := by
+    intro ω t
+    unfold RiskChainAt levyOn
+    rw [instLinks_iff, prefixList_length]
+    exact and_iff_right (hE t)
+  refine ⟨L, hEq, hP, hE, fun ω n => ?_, fun n => ?_, ?_⟩
+  · simp only [hiff]; exact (unbroken_iff hx0 ω n).symm
+  · simp only [hiff]; exact survival_chance hP0 hP1 hx0 n
+  · simp only [hiff]; exact certain_iff hP0 hP1 hx0
+
+end Chain
+
+/-! ## NEGATIVE: what does not protect the institution -/
+
+section Negatives
+
+variable {S : Type*} [Fintype S] {e : S → Disturbance} {x0 : InstitutionalState}
+
+/-- **NEGATIVE: a cost that keeps coming.** If budget cuts come with chance
+at least `p > 0` at every reachable history, a levy that stays below twice
+the starting administrative cost fails at some date with probability one. -/
+theorem recurring_cost_NEGATIVE [MeasurableSpace S] [MeasurableSingletonClass S]
+    (hx0 : InstitutionalViability x0) {P : List S → S → ℝ}
+    (hP0 : ∀ h s, 0 ≤ P h s) (hP1 : ∀ h, ∑ s, P h s = 1) {p : ℝ} (hp0 : 0 < p)
+    (hcut : ∀ h, Reach P h → p ≤ ∑ s, if e s = Disturbance.budgetCut then P h s else 0)
+    (f : LevyRule S) (hf : ∀ h, f h (stateAt e x0 f h) < 2 * adminCost x0) :
+    trajLaw P hP0 hP1 {ω | ∀ t, InstitutionalViability (stateAt e x0 f (prefixList t ω))} = 0 := by
+  have hle : ∀ h, (∑ s, if e s = Disturbance.budgetCut then P h s else 0)
+      ≤ failChance e x0 f P h := by
+    intro h
+    rw [failChance_eq]
+    refine sum_le_sum fun s _ => ?_
+    by_cases hs : e s = Disturbance.budgetCut
+    · have hc : ¬ Covered e x0 f h s := by
+        have h1 := hf h
+        have h2 := adminCost_ge (e := e) (x0 := x0) f h
+        unfold Covered repairCost
+        rw [adminCost_disturbed, hs]
+        simp only [disturbedState, reduceCtorEq, if_false]
+        omega
+      rw [if_pos hs, if_neg hc]
+    · rw [if_neg hs]; split_ifs; exacts [le_rfl, hP0 h s]
+  have hp1 : p ≤ 1 := by
+    refine (hcut [] trivial).trans ?_
+    rw [← hP1 []]
+    exact sum_le_sum fun s _ => by split_ifs; exacts [le_rfl, hP0 [] s]
+  exact fails_eventually hP0 hP1 hx0 hp0 hp1 fun h hr _ => (hcut h hr).trans (hle h)
+
+/-- **A levy below the expected cost can fail (PROVED)**, from Stage 1192's
+`negative_expectation_positive_mass`. -/
+theorem below_mean_can_fail {P : List S → S → ℝ} (hP0 : ∀ h s, 0 ≤ P h s)
+    (hP1 : ∀ h, ∑ s, P h s = 1) (f : LevyRule S) (h : List S)
+    (hlt : (f h (stateAt e x0 f h) : ℝ) < meanCost e x0 f P h) : 0 < failChance e x0 f P h := by
+  refine StochasticComputeSolvency.negative_expectation_positive_mass _ _ ⟨hP0 h, hP1 h⟩ ?_
+  simp only [mul_sub, sum_sub_distrib, ← sum_mul, hP1 h, one_mul]
+  unfold meanCost at hlt
+  linarith
+
+end Negatives
+
+/-! ## Witness -/
+
+section Witness
+
+open CompleteLoopOneChain CompleteLoopRationed CompleteLoopSavingWorkers
+
+/-- The shock without a cost after a history: drift of the common standard,
+unless the last shock was one. -/
+def mild (h : List Disturbance) : Disturbance :=
+  if h.head? = some Disturbance.standardDrift then Disturbance.none else Disturbance.standardDrift
+
+theorem mild_ne (h : List Disturbance) : mild h ≠ Disturbance.budgetCut := by
+  unfold mild; split_ifs <;> decide
+
+/-- **The witness law.** A budget cut with chance `c`, otherwise the mild
+shock, which depends on the history. -/
+noncomputable def cutLaw (c : ℝ) (h : List Disturbance) (d : Disturbance) : ℝ :=
+  if d = Disturbance.budgetCut then c else if d = mild h then 1 - c else 0
+
+theorem cutLaw_nonneg {c : ℝ} (hc0 : 0 ≤ c) (hc1 : c ≤ 1) (h d) : 0 ≤ cutLaw c h d := by
+  unfold cutLaw; split_ifs <;> linarith
+
+theorem sum_cutLaw (c : ℝ) (h : List Disturbance) (F : Disturbance → ℝ) :
+    ∑ d, cutLaw c h d * F d = c * F Disturbance.budgetCut + (1 - c) * F (mild h) := by
+  have e1 : ∀ d, cutLaw c h d * F d = (if d = Disturbance.budgetCut then c * F d else 0)
+      + (if d = mild h then (1 - c) * F d else 0) := by
+    intro d
+    unfold cutLaw
+    by_cases h1 : d = Disturbance.budgetCut
+    · subst h1; rw [if_pos rfl, if_pos rfl, if_neg (mild_ne h).symm, add_zero]
+    · rw [if_neg h1, if_neg h1]; split_ifs <;> simp
+  rw [sum_congr rfl fun d _ => e1 d, sum_add_distrib, sum_ite_eq' univ, sum_ite_eq' univ]
+  simp
+
+theorem cutLaw_sum (c : ℝ) (h) : ∑ d, cutLaw c h d = 1 := by
+  have := sum_cutLaw c h fun _ => 1
+  simp only [mul_one] at this
+  rw [this]; ring
+
+/-- Under the witness law only cuts and mild shocks are drawn. -/
+theorem cutLaw_support {c : ℝ} {h : List Disturbance} {d : Disturbance} (hd : 0 < cutLaw c h d) :
+    d = Disturbance.budgetCut ∨ d = mild h := by
+  by_contra hn
+  push Not at hn
+  unfold cutLaw at hd
+  rw [if_neg hn.1, if_neg hn.2] at hd
+  exact lt_irrefl _ hd
+
+theorem mild_disturbed (h : List Disturbance) (x : InstitutionalState) :
+    repairCost x (mild h) = 2 * adminCost x - x.budget := by
+  unfold mild; split_ifs <;> rfl
+
+theorem mild_ne_surge (h : List Disturbance) : mild h ≠ Disturbance.costSurge := by
+  unfold mild; split_ifs <;> decide
+
+/-- On reachable histories of the witness law the administrative cost is 100. -/
+theorem wit_cost {c : ℝ} (f : LevyRule Disturbance) : ∀ h, Reach (cutLaw c) h →
+    adminCost (stateAt id canonicalInstitutionalState f h) = 100
+  | [], _ => rfl
+  | d :: h, hr => by
+      show adminCost (riskStep _ _ _ _) = 100
+      rw [adminCost_riskStep, adminCost_disturbed, wit_cost f h hr.2, if_neg]
+      rcases cutLaw_support hr.1 with h1 | h1
+      · rw [h1]; decide
+      · rw [h1]; exact mild_ne_surge h
+
+/-- The realised cost of a cut is 200. -/
+theorem wit_cut {c : ℝ} (f : LevyRule Disturbance) {h} (hr : Reach (cutLaw c) h) :
+    repairCost (stateAt id canonicalInstitutionalState f h) Disturbance.budgetCut = 200 := by
+  show 2 * adminCost (stateAt id canonicalInstitutionalState f h) - 0 = 200
+  rw [wit_cost f h hr]
+
+/-- The realised cost of a mild shock is at most 100 at a viable state. -/
+theorem wit_mild {c : ℝ} (f : LevyRule Disturbance) {h} (hr : Reach (cutLaw c) h)
+    (hU : Unbroken id canonicalInstitutionalState f h) :
+    repairCost (stateAt id canonicalInstitutionalState f h) (mild h) ≤ 100 := by
+  have hv : InstitutionalViability (stateAt id canonicalInstitutionalState f h) := by
+    cases h with
+    | nil => exact canonical_institutional_viability
+    | cons s h => exact (viable_cons_iff canonical_institutional_viability h s).1.2 hU.1
+  have hb : adminCost (stateAt id canonicalInstitutionalState f h) ≤ _ := hv.2.1.2.2.2.2.2.2
+  rw [mild_disturbed, wit_cost f h hr] at *
+  omega
+
+/-- When the levy covers a mild shock and not a cut, the next repair fails
+with the chance of a cut. -/
+theorem wit_failChance {c : ℝ} (f : LevyRule Disturbance) {h} (hr : Reach (cutLaw c) h)
+    (hlo : repairCost (stateAt id canonicalInstitutionalState f h) (mild h)
+      ≤ f h (stateAt id canonicalInstitutionalState f h))
+    (hhi : f h (stateAt id canonicalInstitutionalState f h) < 200) :
+    failChance id canonicalInstitutionalState f (cutLaw c) h = c := by
+  have h1 := sum_cutLaw c h fun d => if Covered id canonicalInstitutionalState f h d then 0 else 1
+  rw [failChance_eq]
+  rw [if_neg (show ¬ Covered id canonicalInstitutionalState f h Disturbance.budgetCut by
+      unfold Covered; rw [id, wit_cut f hr]; omega),
+    if_pos (show Covered id canonicalInstitutionalState f h (mild h) from hlo)] at h1
+  rw [mul_one, mul_zero, add_zero] at h1
+  rw [← h1]
+  exact sum_congr rfl fun d _ => by split_ifs <;> simp
+
+/-- The witness economy with the flat levy plan of `n`. -/
+noncomputable def witR : Econ (Fin 2) (Fin 1) (Fin 1) := witE fun _ => Disturbance.none
+
+theorem witR_ohyp : OHyp witR (1 / 262144) 256 (1 / 65) (1 / 6) (1 / 8) :=
+  witE_ohyp fun _ => by decide
+
+theorem witR_lam : witR.lam = fun _ => 1 / 8 := witY_lamI fun _ => by decide
+
+theorem quarter0 : (0 : ℝ) ≤ 1 / 4 := by norm_num
+theorem quarter1 : (1 : ℝ) / 4 ≤ 1 := by norm_num
+
+/-- **Witness with a chance of failure.** A history-dependent law that cuts
+the budget with chance `1/4`, and a levy of 150, an eighth of output. The
+mild shock costs at most 100 and the cut 200. One equilibrium path of the
+one-chain economy serves every shock path, the chain holds up to date `n`
+with chance `(3/4)^n`, and it holds forever with probability zero. -/
+theorem risk_witness :
+    ∃ L : ℕ → ℝ, IsOneEq witR L (1 / 262144) 256 ∧ OneProps witR L ∧
+      (∀ t, EconLinks witR (1 / 1200) 150 L t) ∧
+      (∀ n, (trajLaw (cutLaw (1 / 4)) (cutLaw_nonneg quarter0 quarter1) (cutLaw_sum _)
+        {ω | ∀ t ≤ n, RiskChainAt id canonicalInstitutionalState (fun _ _ => 150)
+          witR (1 / 1200) ω L t}).toReal = (3 / 4) ^ n) ∧
+      trajLaw (cutLaw (1 / 4)) (cutLaw_nonneg quarter0 quarter1) (cutLaw_sum _)
+        {ω | ∀ t, InstitutionalViability
+          (stateAt id canonicalInstitutionalState (fun _ _ => 150) (prefixList t ω))} = 0 := by
+  have hv := canonical_institutional_viability
+  have hfc : ∀ h, Reach (cutLaw (1 / 4)) h →
+      Unbroken id canonicalInstitutionalState (fun _ _ => 150) h →
+      failChance id canonicalInstitutionalState (fun _ _ => 150) (cutLaw (1 / 4)) h = 1 / 4 :=
+    fun h hr hU => wit_failChance _ hr ((wit_mild _ hr hU).trans (by norm_num)) (by norm_num)
+  obtain ⟨L, h1, h2, h3, -, h5, -⟩ := risk_chain (e := id) (x0 := canonicalInstitutionalState)
+    (u := 1 / 1200) witR_ohyp rfl (fun _ => 150) (by rw [witR_lam]; norm_num) hv
+    (cutLaw_nonneg quarter0 quarter1) (cutLaw_sum (1 / 4))
+  refine ⟨L, h1, h2, h3, fun n => ?_, ?_⟩
+  · rw [h5 n]
+    have hle := surv_le (cutLaw_nonneg quarter0 quarter1) (cutLaw_sum (1 / 4)) quarter1
+      (fun h hr hU => (hfc h hr hU).ge) n [] trivial trivial
+    have hge := surv_ge (cutLaw_nonneg quarter0 quarter1) (cutLaw_sum (1 / 4)) quarter1
+      (fun h hr hU => (hfc h hr hU).le) n [] trivial trivial
+    rw [show (3 : ℝ) / 4 = 1 - 1 / 4 by norm_num]
+    exact le_antisymm hle hge
+  · exact fails_eventually _ _ hv (by norm_num) quarter1 fun h hr hU => (hfc h hr hU).ge
+
+/-- **Witness of certain survival.** With the same shocks, the levy 200
+covers the largest cost. The whole chain holds forever with probability one. -/
+theorem certain_witness :
+    ∃ L : ℕ → ℝ, IsOneEq witR L (1 / 262144) 256 ∧ OneProps witR L ∧
+      trajLaw (cutLaw (1 / 4)) (cutLaw_nonneg quarter0 quarter1) (cutLaw_sum _)
+        {ω | ∀ t, RiskChainAt id canonicalInstitutionalState (fun _ _ => 200)
+          witR (1 / 1600) ω L t} = 1 := by
+  obtain ⟨L, h1, h2, -, -, -, h6⟩ := risk_chain (e := id) (x0 := canonicalInstitutionalState)
+    (u := 1 / 1600) witR_ohyp rfl (fun _ => 200) (by rw [witR_lam]; norm_num)
+    canonical_institutional_viability (cutLaw_nonneg quarter0 quarter1) (cutLaw_sum (1 / 4))
+  refine ⟨L, h1, h2, h6.2 fun h hr => (worst_le_iff (f := fun _ _ => 200) h).2 fun s hs => ?_⟩
+  show repairCost (stateAt id canonicalInstitutionalState (fun _ _ => 200) h) s ≤ 200
+  rcases cutLaw_support hs with rfl | rfl
+  · rw [wit_cut _ hr]
+  · rw [mild_disturbed, wit_cost _ h hr]; omega
+
+/-- **Witness of reopening.** With the levy 150, a cut at the first date
+closes financing, and the same levy reopens it at the next date if nothing
+else happens. -/
+theorem reopen_witness :
+    ¬ FinancingOpen (stateAt id canonicalInstitutionalState (fun _ _ => 150)
+        [Disturbance.budgetCut]) ∧
+      InstitutionalViability (stateAt id canonicalInstitutionalState (fun _ _ => 150)
+        [Disturbance.none, Disturbance.budgetCut]) := by
+  have hv := canonical_institutional_viability
+  exact ⟨fun h => absurd ((viable_cons_iff hv [] Disturbance.budgetCut).2.1 h) (by decide),
+    (viable_cons_iff hv [Disturbance.budgetCut] Disturbance.none).1.2 (by decide)⟩
+
+/-- The levy equal to the expected cost, rounded up: the cut costs 200, the
+mild shock what the budget leaves uncovered, each with chance `1/2`. -/
+noncomputable def meanRule : LevyRule Disturbance := fun h x =>
+  ⌈∑ d, cutLaw (1 / 2) h d * (repairCost x d : ℝ)⌉₊
+
+/-- **NEGATIVE: a levy equal to the expected cost is not enough.** It covers
+the mean at every history and still survives to date `n` with chance only
+`(1/2)^n`, and forever with probability zero. -/
+theorem mean_levy_NEGATIVE :
+    (∀ h, meanCost id canonicalInstitutionalState meanRule (cutLaw (1 / 2)) h
+      ≤ meanRule h (stateAt id canonicalInstitutionalState meanRule h)) ∧
+    (∀ n, surv id canonicalInstitutionalState meanRule (cutLaw (1 / 2)) n [] = (1 / 2) ^ n) ∧
+    trajLaw (cutLaw (1 / 2)) (cutLaw_nonneg (by norm_num) (by norm_num)) (cutLaw_sum _)
+      {ω | ∀ t, InstitutionalViability
+        (stateAt id canonicalInstitutionalState meanRule (prefixList t ω))} = 0 := by
+  have hv := canonical_institutional_viability
+  have hfc : ∀ h, Reach (cutLaw (1 / 2)) h → Unbroken id canonicalInstitutionalState meanRule h →
+      failChance id canonicalInstitutionalState meanRule (cutLaw (1 / 2)) h = 1 / 2 := by
+    intro h hr hU
+    have hm := wit_mild _ hr hU
+    have hval : meanRule h (stateAt id canonicalInstitutionalState meanRule h)
+        = ⌈(1 / 2 : ℝ) * ((200 : ℕ) : ℝ) + (1 - 1 / 2) * ((repairCost
+          (stateAt id canonicalInstitutionalState meanRule h) (mild h) : ℕ) : ℝ)⌉₊ := by
+      unfold meanRule
+      rw [sum_cutLaw]
+      have := wit_cut meanRule hr
+      unfold meanRule at this
+      rw [this]
+    have hm' : ((repairCost (stateAt id canonicalInstitutionalState meanRule h) (mild h) : ℕ) : ℝ)
+        ≤ 100 := by exact_mod_cast hm
+    refine wit_failChance _ hr ?_ ?_ <;> rw [hval]
+    · have := Nat.le_ceil ((1 / 2 : ℝ) * ((200 : ℕ) : ℝ) + (1 - 1 / 2) * ((repairCost
+          (stateAt id canonicalInstitutionalState meanRule h) (mild h) : ℕ) : ℝ))
+      have h2 : ((repairCost (stateAt id canonicalInstitutionalState meanRule h) (mild h) : ℕ) : ℝ)
+          ≤ (1 / 2 : ℝ) * ((200 : ℕ) : ℝ) + (1 - 1 / 2) * ((repairCost
+          (stateAt id canonicalInstitutionalState meanRule h) (mild h) : ℕ) : ℝ) := by
+        push_cast; linarith
+      exact_mod_cast h2.trans this
+    · refine lt_of_le_of_lt (Nat.ceil_le (n := 150).2 ?_) (by norm_num)
+      push_cast; linarith
+  have h0 : ∀ h d, 0 ≤ cutLaw (1 / 2) h d := cutLaw_nonneg (by norm_num) (by norm_num)
+  refine ⟨fun h => Nat.le_ceil _, fun n => le_antisymm ?_ ?_,
+    fails_eventually _ _ hv (p := 1 / 2) (by norm_num) (by norm_num)
+      fun h hr hU => (hfc h hr hU).ge⟩
+  · have := surv_le h0 (cutLaw_sum _) (p := 1 / 2) (by norm_num)
+      (fun h hr hU => (hfc h hr hU).ge) n [] trivial trivial
+    rwa [show (1 : ℝ) - 1 / 2 = 1 / 2 by norm_num] at this
+  · have := surv_ge h0 (cutLaw_sum _) (p := 1 / 2) (by norm_num)
+      (fun h hr hU => (hfc h hr hU).le) n [] trivial trivial
+    rwa [show (1 : ℝ) - 1 / 2 = 1 / 2 by norm_num] at this
+
+end Witness
+
 end CompleteLoopRepairRisk
