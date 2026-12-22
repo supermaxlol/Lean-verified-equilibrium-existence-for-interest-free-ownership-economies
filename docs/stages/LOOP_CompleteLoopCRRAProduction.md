@@ -21,3 +21,72 @@ date their saving fraction is Stage 768's one-step optimum (`CompleteLoopCRRADat
 Conditions (`CBase` plus `Bot`): regular primitives, `α + γ < 1`, `σ_i > 0`, `σ_i ≠ 1`,
 `m ≤ K0 ≤ M`, `res(M) ≤ M`, and on returns between `res(M)/M` and `res(m)/m`:
 `β_i R^{1-σ_i} < 1` and `ρ_i ≥ ρlo > 0`; lower band `m ≤ ρlo/(1+ρlo) res(m)`.
+
+## Assumptions
+
+### `crra_production_equilibrium`
+
+#### Primitives
+
+- Equality of J indices can be decided [DecidableEq J].
+- Economy primitives are given, including patience, technology, shares, starting capital and starting ownership [P].
+- Owner curvature is given for each owner [σ].
+- Lower capital edge, upper capital edge and lower saving factor bound are real numbers [m M ρlo].
+- The horizon is a natural number [T].
+
+#### Conditions on size
+
+- Least saving from resources at the lower edge stays above the lower edge [hbot].
+
+#### Bundle, see its fields below
+
+- The finite horizon resource and band conditions hold [H].
+
+### Bundled fields
+
+#### `Bot`
+
+##### Conditions on size
+
+- Least saving from production resources at lower edge stays above lower edge [Bot].
+
+#### `CBase`
+
+##### Primitives
+
+- Regular primitives hold, expanded under Regular [CBase.reg].
+- Every owner curvature is positive [CBase.σ_pos].
+- No owner curvature equals one [CBase.σ_ne_one].
+
+##### Conditions on size
+
+- Capital and compute shares sum below one, leaving a positive wage share [CBase.αγ].
+- Lower capital edge is positive [CBase.m_pos].
+- Lower edge is at most starting capital [CBase.m_le].
+- Starting capital is at most upper edge [CBase.le_M].
+- Resources at upper edge do not exceed upper edge [CBase.top].
+- Lower saving factor bound is positive [CBase.ρlo_pos].
+- Every discounted return factor in the band is below one [CBase.hk].
+- Every saving factor in the band is at least the lower bound [CBase.hρ].
+
+#### `Regular`
+
+##### Primitives
+
+- Every patience is positive [Regular.β_pos].
+- Productivity is positive [Regular.A_pos].
+- Capital share is positive [Regular.α_pos].
+- Capital share is below one [Regular.α_lt_one].
+- Depreciation is at most one [Regular.δ_le_one].
+- Starting capital is positive [Regular.K0_pos].
+- Starting ownership shares are positive [Regular.x0_pos].
+- Starting ownership shares sum to one [Regular.x0_sum].
+- Labour supply is positive [Regular.Lbar_pos].
+- Compute share is positive [Regular.γ_pos].
+- Compute share is below one [Regular.γ_lt_one].
+- Unit compute cost is positive [Regular.unitCost_pos].
+- Compute capacities are nonnegative [Regular.cap_nonneg].
+
+##### Conditions on size
+
+- Total compute capacity is positive [Regular.cap_pos].

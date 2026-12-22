@@ -555,6 +555,9 @@ end CompleteLoopVoteEconomy
 #print axioms CompleteLoopVoteEconomy.rentC_le
 #print axioms CompleteLoopVoteEconomy.rentC_slack
 #print axioms CompleteLoopVoteEconomy.outC_binding
+#print axioms CompleteLoopVoteEconomy.lam_lt_one
+#print axioms CompleteLoopVoteEconomy.VHyp.wage_ok
+#print axioms CompleteLoopVoteEconomy.VHyp.αγ
 #print axioms CompleteLoopVoteEconomy.ahyp
 #print axioms CompleteLoopVoteEconomy.cap_net_pos
 #print axioms CompleteLoopVoteEconomy.wage_net_pos
