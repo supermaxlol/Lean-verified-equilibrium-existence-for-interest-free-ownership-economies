@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 1902,
-  "audited_endpoints": 18820,
+  "module_count": 1904,
+  "audited_endpoints": 18841,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -40737,6 +40737,49 @@
         "CompleteLoopCRRAInfinite.witB_rho",
         "CompleteLoopCRRAInfinite.witB_base",
         "CompleteLoopCRRAInfinite.crra_infinite_fails_without_bot_NEGATIVE"
+      ],
+      "lint_warnings": 0
+    },
+    "CompleteLoopTrajLaw": {
+      "stage": "LOOP",
+      "title": "COMPLETE_LOOP_TRAJ_LAW",
+      "source": "formal/CompleteLoopTrajLaw.lean",
+      "source_sha256": "ef148c70947136347ff39a371a83255d7e294c942cffcb71bdb73b78ecbc5413",
+      "audit_log": "evidence/axioms/CompleteLoopTrajLaw.txt",
+      "audit_log_sha256": "5c032ff1edb8ad4dfb438aed3f8b0a07cee177ed0deb21127ef3083e716b2be0",
+      "audited_declarations": [
+        "CompleteLoopTrajLaw.idx_cons_lt",
+        "CompleteLoopTrajLaw.idx_cons_len",
+        "CompleteLoopTrajLaw.evalHist_const_prod",
+        "CompleteLoopTrajLaw.evalHist_const_prod_nil",
+        "CompleteLoopTrajLaw.idx_prefixList",
+        "CompleteLoopTrajLaw.measurableSet_fin",
+        "CompleteLoopTrajLaw.stepMeas_apply_real",
+        "CompleteLoopTrajLaw.trajLaw_const_eq_infinitePi",
+        "CompleteLoopTrajLaw.pm_sum",
+        "CompleteLoopTrajLaw.infinitePi_eq_trajLaw",
+        "CompleteLoopTrajLaw.b4_witness",
+        "CompleteLoopTrajLaw.persist_nonneg",
+        "CompleteLoopTrajLaw.persist_sum",
+        "CompleteLoopTrajLaw.persistent_shocks_NEGATIVE"
+      ],
+      "lint_warnings": 0
+    },
+    "CompleteLoopDisturbanceLaw": {
+      "stage": "LOOP",
+      "title": "COMPLETE_LOOP_DISTURBANCE_LAW",
+      "source": "formal/CompleteLoopDisturbanceLaw.lean",
+      "source_sha256": "1135bd371f7e16e0ca3ff8365f79a6cd5b1752ddff10ba958f88a4e0c78572ae",
+      "audit_log": "evidence/axioms/CompleteLoopDisturbanceLaw.txt",
+      "audit_log_sha256": "df10ce2438c1f4670c14f4d284ba5ec12ce356eea548f5647c1925625ed77eab",
+      "audited_declarations": [
+        "CompleteLoopDisturbanceLaw.institution_survives_forever",
+        "CompleteLoopDisturbanceLaw.evalHist_head_zero",
+        "CompleteLoopDisturbanceLaw.never_drawn",
+        "CompleteLoopDisturbanceLaw.chain_survives_forever",
+        "CompleteLoopDisturbanceLaw.alwaysSurge_nonneg",
+        "CompleteLoopDisturbanceLaw.alwaysSurge_sum",
+        "CompleteLoopDisturbanceLaw.always_surge_NEGATIVE"
       ],
       "lint_warnings": 0
     }

@@ -1,0 +1,7 @@
+'CompleteLoopDisturbanceLaw.institution_survives_forever' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopDisturbanceLaw.evalHist_head_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopDisturbanceLaw.never_drawn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopDisturbanceLaw.chain_survives_forever' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopDisturbanceLaw.alwaysSurge_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopDisturbanceLaw.alwaysSurge_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopDisturbanceLaw.always_surge_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
