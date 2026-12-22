@@ -7,10 +7,100 @@ import CompleteLoopOneChain
 import LabourAllTypes
 
 /-!
-# Hours chosen by households on the single chain (work in progress)
+# One economy where households choose their hours
 
-Nothing here is PROVED until the file compiles. Limit already known: a wage
-levy that itself changes by date is not covered.
+`CompleteLoopOneChain` fixes labour. Here each household picks its hours
+from the wage it is paid, and output uses those hours. Everything else in
+the single chain is kept: CRRA households who work, save and own, any
+depreciation, capacity-bound compute, the institution and its levy.
+
+## Preferences
+
+Household `j` has CRRA utility over `X = c - v_j(n)`, consumption net of
+the cost of work, with `v_j(n) = χ_j n^(1+1/ψ)/(1+1/ψ)`. It has efficiency
+`e_j` and is paid the net wage `w` per efficiency hour. Its best hours are
+`n = (w e_j/χ_j)^ψ`, whatever its wealth.
+
+## Labour market
+
+At capital `K`, labour `N` clears when the efficiency hours supplied at the
+net wage `netW K N` add up to `N`. That is `N^(1+1/ψ) = gK · Y(K, N)`. Output
+is the smaller of two powers of `N`, so there is one solution, `LN K`, also
+when compute capacity binds. Output at chosen hours is `YH K`.
+
+## The levy
+
+The levy share is `lam t`. A constant part `τ` is a proportional levy on
+wages, which hours respond to. The rest, `lam t - τ`, is charged by labour
+share whatever hours are worked, and is a rebate if negative. With
+`lam t = τ` at every date the whole levy is on wages.
+
+## The reduction
+
+At the chosen hours the cost of work is `ψ/(1+ψ)` of net pay. So the
+resources left for `X` and new capital are those of the single chain with
+output `YH` and levy `lam t + ν ψ/(1+ψ)`, `ν = 1 - α - γ - τ` (`toEcon`).
+`toEcon_ohyp` proves that `toEcon` meets the single chain's conditions, so
+its fixed point is reused, not rebuilt.
+
+## Results
+
+- `hrs_best` (**PROVED**): the chosen hours are the one best choice.
+- `labour_clears_iff` (**PROVED**): the labour market clears at `LN K` and at
+  no other positive level, for every `K > 0`.
+- `YH_pos`, `YH_mono`, `YH_contOn`, `YH_ratio_anti` (**PROVED**): output at
+  chosen hours is positive, increasing and continuous, and output per unit
+  of capital falls with capital. The single chain assumes these of output.
+- `hours_plan_optimal` (**PROVED**): no plan of consumption, hours and
+  claims with the same start, no borrowing and the same prices beats the
+  household's plan over any horizon, up to a tail that tends to zero.
+- `hours_chain_closes` (**PROVED**): an equilibrium path with `HoursProps`:
+  best hours, labour clearing, the wage as labour's marginal product, claims
+  clearing, budgets, human wealth, whole-plan optimality, the levy raised in
+  full, goods balance with actual consumption, positive consumption, and no
+  borrowing under the single chain's conditions.
+- `hours_chain_milestone` (**PROVED**): the milestone chain at every date on
+  the same path, with the institution's levy `lamI`.
+- `hours_le_top` (**PROVED**): hours never exceed hours at the top of the
+  capital range, so a daily limit above that level never binds.
+- `wage_levy_lowers` (**PROVED**): a higher wage levy lowers labour, output
+  and every worker's hours at every capital level.
+- `fixed_hours_limit` (**PROVED**): as `ψ` goes to zero, hours go to one and
+  the cost of work goes to zero as a share of output, as with fixed labour.
+  This is a statement about hours and shares at given pay. The convergence
+  of whole equilibrium paths is not claimed.
+- `hours_chain_witness` (**PROVED**, non-vacuity): three households, two of
+  them workers with different efficiency, on any disturbance path without a
+  cost surge.
+
+## NEGATIVE
+
+- `full_wage_levy_NEGATIVE`: drop `wage_room`. A wage levy that takes all of
+  labour's share leaves no positive labour that clears the market.
+- `wealth_moves_hours_NEGATIVE`: drop this preference. With log utility of
+  consumption and leisure (Stage 1003), other income lowers hours.
+
+## Assumptions
+
+`HReg`: regular primitives, `ψ > 0`, efficiencies nonnegative and one
+positive, positive cost weights, and `0 ≤ τ < 1 - α - γ`. `HRange`: positive
+curvatures that are not one, the levy's bound, and the capital range.
+
+## Limits
+
+- **Capital range.** `HRange` assumes the range `[m, M]`, `ρlo`, `k`, `shi`,
+  `top` and `bot`, as the single chain does. They are not derived here.
+- **Wealth does not change hours.** The preference rules it out. A version
+  with wealth effects would need a new fixed point.
+- **A wage levy that changes by date is not covered.** The part of the levy
+  that hours respond to, `τ`, is one constant, because the single chain's
+  output function has no date. Only the part charged by labour share may
+  change by date.
+- The response `ψ` is common to all households, so labour shares are fixed
+  numbers. Efficiencies and cost weights are given.
+- Hours have no upper limit in the household's choice. `hours_le_top` says
+  when a limit would not bind.
+- The witness has no cost surge, and capacity does not bind in it.
 -/
 
 namespace CompleteLoopHours
@@ -616,7 +706,7 @@ structure HRange (m M ρlo k lbar : ℝ) : Prop where
   lam_le : ∀ t, E.lam t ≤ lbar
   levy : lbar - E.τ < nu E / (1 + E.ψ)
   shi_ge : ∀ i, k ^ (1 / E.σ i) ≤ E.shi
-  shi_lt : E.shi < amin (toEcon E)
+  shi_lt : E.shi < 1
   top : E.shi * ((1 - E.P.γ) * YH E M + (1 - E.P.δ) * M) ≤ M
   bot : m ≤ ρlo / (1 + ρlo) / gmax (toEcon E)
     * ((1 - E.P.γ - (lbar + workShare E)) * YH E m + (1 - E.P.δ) * m)
@@ -1229,7 +1319,7 @@ theorem witH_range {d : ℕ → Disturbance} (hd : ∀ t, d t ≠ Disturbance.co
   have hβ : ∀ i : Fin 3, 1 / 16 ≤ witP.β i ∧ witP.β i ≤ 1 / 8 := fun i => by
     fin_cases i <;> norm_num [witP]
   have hamin : amin (toEcon (witH d)) = 1 / 2 := by norm_num [amin, toEcon, witH, witP]
-  have hgmax : gmax (toEcon (witH d)) = 3 := by
+  have hgmax : gmax (toEcon (witH d)) = 8 / 3 := by
     rw [gmax, hamin]; norm_num [toEcon, witH]
   have hnu : nu (witH d) = 1 / 8 := by norm_num [nu, witH, witP]
   have hws : workShare (witH d) = 1 / 16 := by
@@ -1259,7 +1349,7 @@ theorem witH_range {d : ℕ → Disturbance} (hd : ∀ t, d t ≠ Disturbance.co
   · show (1 / 16 : ℝ) ^ (1 / (2 : ℝ)) ≤ 1 / 4
     rw [show (1 / 16 : ℝ) = (1 / 4) ^ (2 : ℝ) by norm_num, ← Real.rpow_mul (by norm_num)]
     norm_num
-  · rw [hamin]; norm_num [witH]
+  · norm_num [witH]
   · rw [hYM]; norm_num [witH, witP]
   · rw [hgmax, hws, hYm]; norm_num [witH, witP]
 
@@ -1290,7 +1380,7 @@ theorem hours_chain_witness {d : ℕ → Disturbance} (hd : ∀ t, d t ≠ Distu
     · simp at hj
     · fin_cases i <;> norm_num [toEcon, witH, witP]
     · fin_cases i <;> norm_num [toEcon, witH, witP]
-  have hgmax : gmax (toEcon (witH d)) = 3 := by
+  have hgmax : gmax (toEcon (witH d)) = 8 / 3 := by
     rw [gmax, show amin (toEcon (witH d)) = 1 / 2 by norm_num [amin, toEcon, witH, witP]]
     norm_num [toEcon, witH]
   refine ⟨L, hEq, hP, hours_chain_of_props H G rfl canonical_institutional_viability hP,
