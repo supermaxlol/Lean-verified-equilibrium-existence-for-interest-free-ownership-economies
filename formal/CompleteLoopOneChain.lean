@@ -987,11 +987,11 @@ theorem prL_pos' (j : I) (t : ℕ) : 0 < prL E L j t :=
 
 include hh in
 theorem MnL_pos' (t : ℕ) : 0 < MnL E L t :=
-  Finset.sum_pos (fun j _ => mul_pos (th0L_pos' H hEq hh j) (prL_pos' H hEq hh j t)) Finset.univ_nonempty
+  Finset.sum_pos (fun j _ => mul_pos (th0L_pos' H hh j) (prL_pos' H hEq j t)) Finset.univ_nonempty
 
 include hh in
 theorem thL_pos (j : I) (t : ℕ) : 0 < thL E L j t :=
-  div_pos (mul_pos (th0L_pos' H hEq hh j) (prL_pos' H hEq hh j t)) (MnL_pos' H hEq hh t)
+  div_pos (mul_pos (th0L_pos' H hh j) (prL_pos' H hEq j t)) (MnL_pos' H hEq hh t)
 
 include hh in
 theorem thL_sum (t : ℕ) : ∑ j, thL E L j t = 1 := by
@@ -1069,7 +1069,7 @@ theorem budgetL (j : I) (t : ℕ) :
     unfold FjL
     rw [Omj_succ H hEq hh hB, HhL_succ H hEq hh hB]
     field_simp [(RL1_pos H hEq (t + 1)).ne']
-  rw [hF, RFjL H hEq hh]
+  rw [hF, RFjL H hEq]
   unfold cjL
   ring
 
