@@ -10,7 +10,7 @@ part of the record and are not discharged by these witnesses.
 
 Date: 2026-12-18 (Asia/Dhaka). Draft only: no repo files edited, no
 commit/push/merge/publish. Residual counts unchanged: **0 closed-conditional /
-2 NEGATIVE-bounded / 10 PARTIAL**. No label upgraded, a witness+NEGATIVE pair
+2 NEGATIVE-bounded / 10 PARTIAL**. No label upgraded: a witness+NEGATIVE pair
 shows a headline is non-vacuous and hypothesis-sensitive in one concrete
 model; it does not discharge supplied parameters in general.
 
@@ -102,7 +102,7 @@ module source compilation / CI remains the integrating lane's verdict.
   content of 703/711/754 is not exercised by this witness (the headlines'
   `Av` is constant `univ`); a two-project witness would need the
   `↥(Av X)`-subtype injectivity argument in 2×2 form. The supplied-setup
-  family `P` is constant in `(X, ξ, m)`, the headlines allow dependence,
+  family `P` is constant in `(X, ξ, m)`; the headlines allow dependence,
   the witness does not exhibit it.
 
 ## Compile evidence
@@ -143,11 +143,11 @@ plan with re-scanned direct/transitive cones and candidate use sites
 first; `FiniteHorizonEndogenousExistence.ViableForever → KernelViableForever`
 (11/11, 3 files); `ForwardFormation.Admits → FormationAdmits` (3/8);
 `Claim`×4/`settle`×6 qualify-don't-rename (341–520 cones); recognition
-instantiation is additive-only (no concrete `adm` call site exists, only
+instantiation is additive-only (no concrete `adm` call site exists; only
 universally quantified `adm` in `ComputeSettlementReplayConsistency` and an
 alias in `EvidenceSafety`); `Settlement := Obligation` abbrev is 1-file
 source-compatible (0 `Settlement.(mk|payer|…)` hits corpus-wide), bundle
-with next EscPrimitives-cone (16/527) re-harvest. Plan only, integration
+with next EscPrimitives-cone (16/527) re-harvest. Plan only; integration
 lane owns repo edits, authorisation and gates as usual.
 
 Sanity-check on relaunch (2026-12-18, vs `connect-duplicates` §4 items 3–5):
@@ -155,7 +155,7 @@ plan covers every item-3 rename (V2/V3/R2/S4 `Claim`+`claimOf`, plus `settle`×6
 item 4 (no concrete `adm` call site exists; additive bridge + forward rule) and
 item 5 (`Settlement` abbrev, 0 `Settlement.(mk|payer|…)` hits re-verified).
 Caveat: candidate use sites were counted only among *direct* importers, but Lean
-names are usable via transitive imports, re-grep found extra qualified use
+names are usable via transitive imports; re-grep found extra qualified use
 sites the patch file-counts miss: `ForwardFormation.Admits` in `LaterAssembly`,
 `LaterClose`, `LaterJoint` (not ≤2 files), and
 `ComputeEquilibriumViability.viabilitySlack` in `Entrenchment` (3b list). Any

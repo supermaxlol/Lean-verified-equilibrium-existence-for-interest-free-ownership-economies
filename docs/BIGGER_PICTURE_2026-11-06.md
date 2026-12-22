@@ -1,6 +1,6 @@
 # One Maths for the Last 50 and the Next 50
 
-**A bigger-picture synthesis, what the Lean ownership-economy work means for interest-free finance and for the post-wage economy**
+**A bigger-picture synthesis: what the Lean ownership-economy work means for interest-free finance and for the post-wage economy**
 
 Author: Shehzad Ahmed
 Date: 2026-11-06
@@ -24,7 +24,7 @@ The textbook production function says yes.
 Y = f(K, L)   K = capital, L = labor
 ```
 
-If $L \to 0$, then $Y \to 0$. That doxa, human labor always required for output, was never a theorem. It was an assumption so basic nobody questioned it.
+If $L \to 0$, then $Y \to 0$. That doxa (human labor always required for output) was never a theorem. It was an assumption so basic nobody questioned it.
 
 The same doxa haunted Islamic finance from the other side.
 
@@ -86,11 +86,11 @@ None. Every one of them is still a person providing value to another person.
 
 The real candidate for a fourth sector is not a job at all:
 
-**Autonomous capital transformation**, output produced by machines with negligible marginal human input. Energy + compute + code replace labor as the marginal input. That is not a fifth slice of blue. It is a new slice on the pie.
+**Autonomous capital transformation**: output produced by machines with negligible marginal human input. Energy + compute + code replace labor as the marginal input. That is not a fifth slice of blue. It is a new slice on the pie.
 
 **Check your understanding** (answers under §3 in your own head):
 1. Sorting: whose moment in the loaf is transformation vs extraction?
-2. If yellow's jobs explode but its *value* share does not, which pie moved, jobs or value?
+2. If yellow's jobs explode but its *value* share does not, which pie moved: jobs or value?
 3. Can autonomous transformation be "just services with robots"? What one word in the definition would break in that claim?
 
 ---
@@ -99,7 +99,7 @@ The real candidate for a fourth sector is not a job at all:
 
 **Formally, the question is:** does a competitive equilibrium exist when there is no benchmark rate to anchor time-value?
 
-**Conventionally assumed answer:** No, indeterminate pricing, collapse, negative prices, hyperinflation.
+**Conventionally assumed answer:** No: indeterminate pricing, collapse, negative prices, hyperinflation.
 
 **What the literature says:**
 
@@ -135,9 +135,9 @@ That closes the mechanism gap the 50-year conversation always lacked, while leav
 
 | Item | Status |
 |---|---|
-| Industry-wide benchmark adoption | Out of scope, market coordination + regulation; proof does not self-adopt |
-| Sharia-board jurisprudential approval | Out of scope, correctness of computation, not fiqh judgement |
-| Banks actually stopping LIBOR/SOFR proxies | Out of scope, liquidity, hedging, contracts shift for institutional, not formal reasons |
+| Industry-wide benchmark adoption | Out of scope: market coordination + regulation; proof does not self-adopt |
+| Sharia-board jurisprudential approval | Out of scope: correctness of computation, not fiqh judgement |
+| Banks actually stopping LIBOR/SOFR proxies | Out of scope: liquidity, hedging, contracts shift for institutional, not formal reasons |
 
 **Claim.** The mechanism is machine-checked. **Not claim.** The problem is solved in the world.
 
@@ -151,11 +151,11 @@ Households have no way to buy what machines produce.
 Demand collapses even as supply rises.
 Capital owners accumulate the surplus.
 
-"what do I own?" not "what is my wage?", is the only coherent re-framing, and the model formalizes it:
+"What do I own?" rather than "what is my wage?" is the only coherent re-framing, and the model formalizes it:
 
 - **Income is state-contingent claims** on production output, held as certificates.
 - **Demand is funded by those claims**, not by forwarded wages.
-- **Prices still clear** because scarcity is retained, finite goods, finite states, competing desires. Infinite resources would imply zero prices; that has not changed.
+- **Prices still clear** because scarcity is retained: finite goods, finite states, competing desires. Infinite resources would imply zero prices; that has not changed.
 - **Distribution is a conservation-preserving integer rule**, not a policy slogan: ordered cumulative-quota payout, zero payment to zero ownership, fee + owners = intake to the minor unit.
 
 Bhutan is the clearest prototype. Monsoon surplus exceeds domestic use. The state books it as compute, then as a reserve.
@@ -184,7 +184,7 @@ It proves the allocation primitive they would need if they wanted to be auditabl
 | Welfare | First (core) + second (separating hyperplane + wrapper) welfare theorems |
 | Engines | Set-valued GND (242), general Berge (243), price separation (244), ProductionEconomy (245), AggregateSets (240), Walras-from-LNS (241) |
 
-**Remaining open, stated in your docs, not hidden:** full Mantel surjectivity (arbitrary continuous Walras $z$ as aggregate of rational households, needs integrability/Slutsky ray construction), genuinely sequential incomplete GEI, continuous firm supply over production set is closed, expenditure minimization is closed. Mechanism is finite-goods/states; it is not a general theory of all economies. SQLite adapter is **tested**, not kernel-proved. Legal title, custody, Shariah approval, adoption are not formal.
+**Remaining open, stated in your docs, not hidden:** full Mantel surjectivity (arbitrary continuous Walras $z$ as aggregate of rational households; needs integrability/Slutsky ray construction), genuinely sequential incomplete GEI, continuous firm supply over production set is closed, expenditure minimization is closed. Mechanism is finite-goods/states; it is not a general theory of all economies. SQLite adapter is **tested**, not kernel-proved. Legal title, custody, Shariah approval, adoption are not formal.
 
 ---
 
@@ -192,10 +192,10 @@ It proves the allocation primitive they would need if they wanted to be auditabl
 
 Not as an L1 sovereign utopia. As a ladder whose first rung is testnet-sized:
 
-1. **One jurist-reviewed instrument**, expressed as certificate + ordered-quota distribution + escrow dispute rule; put on a permissioned testnet, not mainnet.
-2. **One sovereign sleeve**, energy/compute surplus (hydro, stranded gas) booked as a reserve; citizens receive proportional certificates; audit trail published.
-3. **One citizen-dividended stream**, certificate payout as equal-claim on productive heat; stress-reserve line for drought/cut scenarios.
-4. **One public post-mortem**, missed, late, disputed payouts disclosed against the invariance the model actually guarantees.
+1. **One jurist-reviewed instrument**: expressed as certificate + ordered-quota distribution + escrow dispute rule; put on a permissioned testnet, not mainnet.
+2. **One sovereign sleeve**: energy/compute surplus (hydro, stranded gas) booked as a reserve; citizens receive proportional certificates; audit trail published.
+3. **One citizen-dividended stream**: certificate payout as equal-claim on productive heat; stress-reserve line for drought/cut scenarios.
+4. **One public post-mortem**: missed, late, disputed payouts disclosed against the invariance the model actually guarantees.
 
 Each step moves the question from essay to artifact. The math cannot force step 2 or 3 to succeed; it can make them *fail legibly* if they do.
 
@@ -206,7 +206,7 @@ Each step moves the question from essay to artifact. The math cannot force step 
 - A state transition violating conservation, binding budgets, or zero-to-zero payout.
 - A formation path with insufficient reserve failing the prefix-loss bound.
 - A benchmark variable entering clearing constraints.
-- Mantel surjectivity, if marketed as closed before the ray construction exists, the work overclaims on that one line.
+- Mantel surjectivity: if marketed as closed before the ray construction exists, the work overclaims on that one line.
 
 If none of these occur in the admitted ruleset, the mechanism claim stands.
 
@@ -214,13 +214,13 @@ If none of these occur in the admitted ruleset, the mechanism claim stands.
 
 ## 8. One paragraph to close
 
-For a century we assumed an economy must be funded by wages and priced by an imported interest rate. Islamic-finance critiques showed the social cost; automorphism forecasts are now showing the labor-cost. The Lean formalization does not repeal scarcity. It proves that if you insist on the two traditional scaffolds to be replaceable, wages as income, benchmark rate as time, an ownership-economy allocation **can still clear, conserve, and distribute**. Choosing to build it remains, as it should, people's work.
+For a century we assumed an economy must be funded by wages and priced by an imported interest rate. Islamic-finance critiques showed the social cost; automorphism forecasts are now showing the labor-cost. The Lean formalization does not repeal scarcity. It proves that if you insist on the two traditional scaffolds to be replaceable (wages as income, benchmark rate as time), an ownership-economy allocation **can still clear, conserve, and distribute**. Choosing to build it remains, as it should, people's work.
 
 ---
 
 **References (reading list, verify before citing)**
 
-- Ayub, M. (2005) *Understanding Islamic Finance*, first articulation surfaced in secondary literature as "fifty-year problem" shorthand.
+- Ayub, M. (2005) *Understanding Islamic Finance*; first articulation surfaced in secondary literature as "fifty-year problem" shorthand.
 - Chapra, M. U. (2007/2008), "The Case Against Interest"; Islamic Economics perspectives (IRTI).
 - Kahf, M. (2006) "Islamic Finance: Business as Usual" (CIBA WP).
 - Bank Negara Malaysia (2022) MYOR-i definition + governance.
@@ -238,10 +238,10 @@ For a century we assumed an economy must be funded by wages and priced by an imp
 
 ## Appendix: Where the mechanism fits in the real world
 
-The thesis above is the *why*. The uptake is the *where*. Memos 1–69 (`A–H` in the thesis pack; 17–69 in the appendix roll) map the same certified primitive, binding budgets, minor-unit conservation, ordered-cumulative-quota payout, escrow formation, stress-prefix reserve, onto Bhutan/Iran/Norway/Afghanistan/Web4, payment rails, cross-border settlement, and the global arrears family.
+The thesis above is the *why*. The uptake is the *where*. Memos 1–69 (`A–H` in the thesis pack; 17–69 in the appendix roll) map the same certified primitive (binding budgets, minor-unit conservation, ordered-cumulative-quota payout, escrow formation, stress-prefix reserve) onto Bhutan/Iran/Norway/Afghanistan/Web4, payment rails, cross-border settlement, and the global arrears family.
 
 **Section Z** of that map rows every memo against **timing / oracle trust / capital source / governance trigger** and ends with the invariant that sustains them all: *if the oracle is compromised, the invariant holds for bad data.*
 
-Where it plugs in, `docs/TECHNICAL_FIT_2026-11-06.md` in the repo. That file is the argument that the bigger picture isn't romance, it is a settlement/conservation primitive with a named failure mode per case.
+Where it plugs in: `docs/TECHNICAL_FIT_2026-11-06.md` in the repo. That file is the argument that the bigger picture isn't romance. It is a settlement/conservation primitive with a named failure mode per case.
 
-Second layer, load on demand: the 69 memos beneath the tables are the dossier that answers audit questions. Read them to see the failure modes, not the success stories.
+Second layer (load on demand): the 69 memos beneath the tables are the dossier that answers audit questions. Read them to see the failure modes, not the success stories.

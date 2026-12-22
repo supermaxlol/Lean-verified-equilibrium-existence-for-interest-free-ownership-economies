@@ -201,17 +201,17 @@ Start with [the detailed status table](docs/PROGRAMME_STATUS.md),
 | **Stochastic control, ergodic recurrence & uniqueness boundaries (636, 850–851)** | [`formal/KnifeAtkinson.lean`](formal/KnifeAtkinson.lean), [`formal/LogShockUnboundedR.lean`](formal/LogShockUnboundedR.lean), [`formal/UniquenessBoundaries.lean`](formal/UniquenessBoundaries.lean): `KnifeAtkinson.path_dichotomy`, `LogShockUnboundedR.optimal_stationary_policy_unbounded_R`, `UniquenessBoundaries.multi_state_bound_sharp`, `UniquenessBoundaries.logplus_overlap_unique` | Any stationary ergodic integrable process (636); every finite shock bound `R ≥ 1` and `0 < β < 1` (850); every `γ > 0, k > 1` (sharp multi-state slope bound) and every finite `LogPlusOverlap` economy with `RRA ≤ 1` (851). | `LogShock` excludes ill-posed `(1 − κ) W ≥ 2` (Stage 762); `LogPlusOverlap` uniqueness does not cover `RRA > 1`. |
 | **Exact integer settlement & voluntary formation (213, 226)** | [`formal/PrimaryCRRAFormation.lean`](formal/PrimaryCRRAFormation.lean), [`formal/ConnectedPayoutPrice.lean`](formal/ConnectedPayoutPrice.lean): `PrimaryCRRAFormation.voluntary_formation_exists`, `IntegerPayouts.complete_certificate` | Arbitrary finite CRRA buyers (`γ_i > 0`) and exact integer minor-unit payouts after basis-point fees: fee plus owners conserved exactly, zero ownership pays zero, error `< 1` minor unit. | Declared ordered cumulative-quota rule; SQLite runtime persistence is tested, not kernel-proved. |
 
-**Where the mechanism fits in the real world, [technical-fit memos](docs/TECHNICAL_FIT_2026-11-06.md)** (69 memos, §Z failure matrix) and its companion synthesis, **[bigger picture](docs/BIGGER_PICTURE_2026-11-06.md)** (one maths for the last 50 and the next 50).
+**Where the mechanism fits in the real world: [technical-fit memos](docs/TECHNICAL_FIT_2026-11-06.md)** (69 memos, §Z failure matrix) and its companion synthesis, **[bigger picture](docs/BIGGER_PICTURE_2026-11-06.md)** (one maths for the last 50 and the next 50).
 
-Reading it in two layers: this page + §Z is the aha (deployable in 2 minutes: two questions, two answers, five rows of what doesn't follow); the 69 memos below it are the evidence layer, load on demand, not "Appendix" burial, read them to see the failure modes, not the success stories.
+Reading it in two layers: this page + §Z is the aha (deployable in 2 minutes: two questions, two answers, five rows of what doesn't follow); the 69 memos below it are the evidence layer (load on demand, not "Appendix" burial). Read them to see the failure modes, not the success stories.
 
 # One maths for the last 50 and the next 50.
 
 ## Solved the 50-year-old Islamic finance maths problem, and the maths problem we will face in the next 50 years
 
-As automation lets capital produce more of the output and labor less of it, the economic question shifts from "what is my wage?" to "what do I own?" Economists have seen this coming, the problem is often posed as whoever owns the machines ends up owning the output, but the ownership answer has always carried an unproven hole: no one had shown that an economy in which people are sustained by ownership of production instead of wages can actually clear, positive prices, budgets that balance, markets that settle, and do so with no interest-rate benchmark anchoring it.
+As automation lets capital produce more of the output and labor less of it, the economic question shifts from "what is my wage?" to "what do I own?" Economists have seen this coming (the problem is often posed as whoever owns the machines ends up owning the output). But the ownership answer has always carried an unproven hole. No one had shown that an economy in which people are sustained by ownership of production instead of wages can actually clear (positive prices, budgets that balance, markets that settle) and do so with no interest-rate benchmark anchoring it.
 
-That coherence result is the piece that was missing, and it is what this work supplies, machine-checked: for a defined economy built on state-contingent ownership claims, a competitive equilibrium exists, with binding budgets, exact clearing, and no risk-free lending rate. It does not forecast automation or claim any policy is just or achievable, it proves that the economy such a world would require is mathematically coherent rather than wishful. Interest-free finance is one instance; the result is secular and general.
+That coherence result is the piece that was missing, and it is what this work supplies, machine-checked: for a defined economy built on state-contingent ownership claims, a competitive equilibrium exists, with binding budgets, exact clearing, and no risk-free lending rate. It does not forecast automation or claim any policy is just or achievable. It proves that the economy such a world would require is mathematically coherent rather than wishful. Interest-free finance is one instance; the result is secular and general.
 
 **What the results reveal, in plain language: [What the maths shows](docs/WHAT_THE_MATHS_SHOWS.md).**
 
@@ -1068,8 +1068,8 @@ is [`docs/INTEGRATION_STATUS.md`](docs/INTEGRATION_STATUS.md), and the release n
   the first-order conditions stays affordable without any support condition.
 - **Existence with overlapping payoffs (489).** Under common beliefs the joint issue equilibrium
   with overlapping payoffs exists. The proof reduces equilibrium to a fixed point of a continuous
-  self-map of a price box, supply at `q`, the state prices that supply implies, the issue prices
-  those state prices imply, and applies Brouwer. With stage 483 this closes existence and
+  self-map of a price box (supply at `q`, the state prices that supply implies, the issue prices
+  those state prices imply) and applies Brouwer. With stage 483 this closes existence and
   uniqueness for that case.
 
 All 329 modules use only `propext`, `Classical.choice` and `Quot.sound`. Still open in the
@@ -1284,11 +1284,11 @@ They are the market facts the repo is positioned against.
 
 | Missing from the 50-year problem | Status |
 |---|---|
-| A price-formation rule independent of risk-free rates | **Solved, machine-checked**, prices come from what is produced and who owns it; no outside rate is imported |
-| Executable, conservation-preserving settlement for equity/profit-share | **Solved, machine-checked**, every payout step is checked, to the last cent, in a fixed order |
-| A widely accepted benchmark rate for the industry | **Outside mathematics**, a coordination step for markets and regulators, who can now build on a proved price-formation rule |
-| Jurisprudential acceptance by sharia councils | **Outside mathematics**, a ruling for scholars; the proof gives them an exact object to rule on |
-| Banks actually stopping LIBOR/SOFR proxies | **Outside mathematics**, an institutional transition, no longer blocked by a missing theory |
+| A price-formation rule independent of risk-free rates | **Solved, machine-checked**: prices come from what is produced and who owns it; no outside rate is imported |
+| Executable, conservation-preserving settlement for equity/profit-share | **Solved, machine-checked**: every payout step is checked, to the last cent, in a fixed order |
+| A widely accepted benchmark rate for the industry | **Outside mathematics**: a coordination step for markets and regulators, who can now build on a proved price-formation rule |
+| Jurisprudential acceptance by sharia councils | **Outside mathematics**: a ruling for scholars; the proof gives them an exact object to rule on |
+| Banks actually stopping LIBOR/SOFR proxies | **Outside mathematics**: an institutional transition, no longer blocked by a missing theory |
 
 **Claim.** *The mathematical core of the 50-year problem is solved: a
 machine-checked proof that an ownership economy can price, clear, conserve and
@@ -1333,7 +1333,7 @@ verified chain, to executable settlement rules.
 
 ## Stage-1 fixed-point core and warm-up module (`GEOverlap.lean`)
 
-The original `GEOverlap.lean` is the Stage-1 fixed-point core and warm-up file, retaining its 25 headline theorem audits unchanged for historical seal continuity (several of its economic illustration theorems are one-consumer or one-asset proof-of-concept checks; the multi-household, multi-firm, incomplete-market, dynamic, and integrated theorems live in `formal/`, see [Flagship theorems](#flagship-theorems-where-to-look-first) above). The other modules in `formal/` build the full economic library on top of it.
+The original `GEOverlap.lean` is the Stage-1 fixed-point core and warm-up file, retaining its 25 headline theorem audits unchanged for historical seal continuity (several of its economic illustration theorems are one-consumer or one-asset proof-of-concept checks; the multi-household, multi-firm, incomplete-market, dynamic, and integrated theorems live in `formal/`; see [Flagship theorems](#flagship-theorems-where-to-look-first) above). The other modules in `formal/` build the full economic library on top of it.
 
 **The machinery**
 - **Kakutani** fixed-point theorem for correspondences; **Brouwer** fixed-point theorem.
@@ -1351,21 +1351,21 @@ The original `GEOverlap.lean` is the Stage-1 fixed-point core and warm-up file, 
   continuous strictly-concave utility, not just the quadratic case.
 - **Interest-free asset market** (`interest_free_asset_market_equilibrium`): a
   competitive equilibrium for an overlapping-payoff asset market with **no risk-free
-  asset**, state-contingent (equity/partnership-like) claims, not fixed-interest debt.
+  asset**: state-contingent (equity/partnership-like) claims, not fixed-interest debt.
 - **Incomplete markets / Radner** (`incomplete_markets_equilibrium_exists`): existence
-  witnessed with strictly incomplete asset span (one asset, two states), the payoff
+  witnessed with strictly incomplete asset span (one asset, two states); the payoff
   needs full *column* rank, never spanning.
 - **Multi-period / intertemporal** (`intertemporal_equilibrium_exists`): an
   Arrow–Debreu date-event equilibrium exists over a finite horizon. The equilibrium
-  **date-event prices are the discount factors**, time value of money arises as an
+  **date-event prices are the discount factors**: time value of money arises as an
   *endogenous shadow price*, with no interest rate, bond, or risk-free asset in the
   primitives.
 - **Positive time value from impatience** (`positive_time_value_from_impatience`):
   a one-agent, two-date log-utility economy whose unique competitive equilibrium has
-  **discount factor exactly `β ∈ (0,1)`**, future consumption strictly discounted,
-  the discount factor being the equilibrium price ratio `p₁/p₀ = β`, with no interest rate.
+  **discount factor exactly `β ∈ (0,1)`**: future consumption is strictly discounted,
+  and the discount factor is the equilibrium price ratio `p₁/p₀ = β`, with no interest rate.
 - **Non-uniqueness** (`equilibrium_not_unique`): an explicit continuous excess demand
-  satisfying Walras' law exactly that clears at **two distinct prices**, the
+  satisfying Walras' law exactly that clears at **two distinct prices**: the
   economically-relevant content of Sonnenschein–Mantel–Debreu, witnessed with a
   non-degenerate (non-autarky) excess demand.
 - **Sequential (Radner) trading** (`radner_implements_arrow_debreu`): with Arrow
@@ -1373,7 +1373,7 @@ The original `GEOverlap.lean` is the Stage-1 fixed-point core and warm-up file, 
   date-event budget set, so the intertemporal equilibrium is implementable by
   one-period asset trading, with no complete date-0 contingent market.
 - **Production** (`production_equilibrium_exists`): adding constant-returns
-  (zero-profit) firms, a clearing price still exists, consumer excess demand is met
+  (zero-profit) firms, a clearing price still exists and consumer excess demand is met
   by production in every market.
 
 The construction uses **no numeraire interest rate**. The classical objection
@@ -1440,18 +1440,18 @@ must appear with only `propext`, `Classical.choice` and `Quot.sound`, with no er
 and no `sorryAx`. A cold build can run longer than one job's six-hour limit; the job
 saves its progress, and re-running it continues where it stopped.
 
-- `GEOverlap.lean`. Stage-1 fixed-point core and warm-up module (historical seal preserved unchanged).
-- `AXIOM_AUDIT.txt`, the GEOverlap axiom audit (its theorems: `[propext, Classical.choice, Quot.sound]`).
-- `SEAL_GND.json`, historical foundations snapshot, not the latest gap ledger.
-- `formal/` -- accepted productive-ownership extension sources (Stages 183–249, 250–870 and 872–1784 published, 1785–1806 unreleased).
-- `docs/stages/`, statement and limits of each stage from 250 on.
-- `evidence/verification-manifest.json`, portable module/stage/hash inventory.
-- `evidence/axioms/`, clean retained extension compiler/axiom logs.
-- `tests/primary_escrow_controls.py`, independent exact specification controls,
+- `GEOverlap.lean`: Stage-1 fixed-point core and warm-up module (historical seal preserved unchanged).
+- `AXIOM_AUDIT.txt`: the GEOverlap axiom audit (its theorems: `[propext, Classical.choice, Quot.sound]`).
+- `SEAL_GND.json`: historical foundations snapshot, not the latest gap ledger.
+- `formal/`: accepted productive-ownership extension sources (Stages 183–249, 250–870 and 872–1784 published, 1785–1806 unreleased).
+- `docs/stages/`: statement and limits of each stage from 250 on.
+- `evidence/verification-manifest.json`: portable module/stage/hash inventory.
+- `evidence/axioms/`: clean retained extension compiler/axiom logs.
+- `tests/primary_escrow_controls.py`: independent exact specification controls,
   not a proof of implementation refinement or observed economic performance.
-- `runtime/`, original-byte SQLite adapter, Lean transport and backend controls;
+- `runtime/`: original-byte SQLite adapter, Lean transport and backend controls;
   portable launch helpers are separate from the kernel-checked proof core.
-- `evidence/controls/connected_witness.json`, exact complete economic-example
+- `evidence/controls/connected_witness.json`: exact complete economic-example
   initial/final records and requests, with retained execution receipts.
 
 ## Author

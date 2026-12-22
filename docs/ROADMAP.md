@@ -394,8 +394,8 @@ Next block, planned and not yet claimed:
   not in Stage 1146.
 - **Stage 1148, dynamic ownership emergence.** Start from a given ownership split and
   follow it: household saving, worker income, issuance, dividends, fees and losses move the
-  shares date by date. Prove where the split ends up, convergence to a stated limit, a
-  floor that survives, or concentration, or prove that it stays stuck where it started.
+  shares date by date. Prove where the split ends up (convergence to a stated limit, a
+  floor that survives, or concentration), or prove that it stays stuck where it started.
   This turns Stage 1131's NEGATIVE result (the stationary equilibrium does not determine
   the split) into a dynamics result: equilibrium alone does not choose the owners, but the
   path from a given split might.

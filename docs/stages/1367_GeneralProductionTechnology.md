@@ -116,8 +116,8 @@ with verified hypotheses.
 | CRS (`degree = 1`) + a cost minimiser for target `q` | Scaled minimiser for `c * q`, cost scales by `c` |
 | CES weights `a ≥ 0`, exponent `ρ ≠ 0` | CES nonnegativity and degree-one homogeneity |
 | Landed Cobb--Douglas definitions/results (1005, 1167) | Constant factor shares `(1 - α, α)`; cited Euler/prices/essentiality |
-|, | Degree bound `degree ≤ 1` from concavity + positive output; ray returns bounds |
-|, | Both NEGATIVEs; essentiality undecided by axioms |
+| none | Degree bound `degree ≤ 1` from concavity + positive output; ray returns bounds |
+| none | Both NEGATIVEs; essentiality undecided by axioms |
 
 ## Built on / not claimed
 

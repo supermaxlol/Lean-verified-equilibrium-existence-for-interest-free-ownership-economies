@@ -98,7 +98,7 @@ signatures were guessed. Named interfaces instead:
 | Non-vacuity witness | explicit, 1256 economy | `deterministic_witness` |
 | NEGATIVE boundaries | bundled + cited | `boundaries_negative`, regressions |
 | Uniqueness (path/splits/dispatch) | not claimed | 1245 multiplicity retained |
-| Welfare optimality | not claimed |, |
+| Welfare optimality | not claimed | n/a |
 
 ## Not claimed
 
