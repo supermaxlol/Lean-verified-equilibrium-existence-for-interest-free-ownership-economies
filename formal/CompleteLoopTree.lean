@@ -10,7 +10,9 @@ import FixedPointToolkit
 /-!
 # Saving with no borrowing on a finite event tree
 
-Work in progress.
+Households choose how much to save at every node of a finite event tree,
+with no borrowing inside each household's own choice. Who saves and who
+sits at zero claims is decided by the model.
 
 ## Objects
 
@@ -39,6 +41,51 @@ Work in progress.
 The existence argument works with saved fractions `s n ∈ [0, 1]` of the
 limit `capA n`, a fixed compact set. Where the limit is zero the fraction
 is not pinned down, but the claims are, which is all the fixed point uses.
+
+## Results
+
+- `exists_best`, `best_floor`, `best_unique` (**PROVED**): a household's
+  best plan exists, never consumes below the floor `δ`, and its claims are
+  unique.
+- `argmax_value_continuousAt` (**PROVED**): Berge's theorem when only a
+  continuous function of the maximiser (here, the claims) is unique.
+  `best_acl_cont`: the best plan's claims move continuously with capital.
+- `tree_equilibrium` (**PROVED**): a capital profile in `[0, M]` and, for
+  every household, a plan whose claims are the unique best among all
+  feasible plans, with capital at every node equal to the claims carried
+  into it and goods balanced at every node.
+- `tree_witness` (**PROVED**, non-vacuity): on the two-shock tree a worker
+  with patience `1/4`, income `1/2` now and `1` after either shock and no
+  starting claims, beside an owner with patience `1/2`. The weights are
+  patience times the shock probability (`ProbWeights`). In every
+  equilibrium the worker holds zero claims at every node: the limit binds.
+
+## NEGATIVE
+
+- `worker_would_borrow_NEGATIVE`: drop no borrowing, and the same worker
+  does strictly better by borrowing a quarter at the root than with any
+  feasible plan.
+
+## Assumptions (`THyp`) and gaps
+
+- Utility is continuous, increasing and strictly concave on `[δ, ∞)`, and
+  either `δ = 0` or utility is bounded above and low enough at `δ`. CRRA
+  with curvature above one is covered in flattened form `crraUtility σ
+  (max c δ)` (`uW_eq_crra`); below one with `δ = 0`. Log is not covered.
+- Income is at least `ybar > 0` at every node and capital level in the
+  range. The return and income are continuous in capital.
+- The capital range is assumed: returns and incomes are bounded on
+  `[0, M]` and total wealth stays within `M` (`top`). It is not derived on
+  the tree. The single chain's derivation (`CompleteLoopCapitalRange`) uses
+  the Euler equation with equality for every household; on the tree a
+  household at its limit has only an inequality.
+- At a closed node with full depreciation (`dep = 1`) no claims are carried
+  out, so with production capital, wages and consumption at its children
+  would be zero. The theorem assumes positive income everywhere, so for a
+  production economy with closing nodes the depreciation must be below
+  one.
+- The witness has a constant return and incomes that do not depend on
+  capital. A production instance on the tree is not built.
 -/
 
 namespace CompleteLoopTree
@@ -774,11 +821,11 @@ def wCh (i : Fin 2) : Hist (Fin 2) 1 := ⟨1, fun _ => i⟩
 theorem w_sum (f : Hist (Fin 2) 1 → ℝ) : ∑ n, f n = f wRoot + (f (wCh 0) + f (wCh 1)) := by
   rw [Fintype.sum_sigma, Fin.sum_univ_two]
   congr 1
-  · haveI : IsEmpty (Fin ((0 : Fin 2) : ℕ)) := (inferInstance : IsEmpty (Fin 0))
-    haveI : Unique (Fin ((0 : Fin 2) : ℕ) → Fin 2) := Pi.uniqueOfIsEmpty _
+  · have : IsEmpty (Fin ((0 : Fin 2) : ℕ)) := (inferInstance : IsEmpty (Fin 0))
+    have : Unique (Fin ((0 : Fin 2) : ℕ) → Fin 2) := Pi.uniqueOfIsEmpty _
     rw [Fintype.sum_unique]
     exact congrArg f (Sigma.ext rfl (heq_of_eq (Subsingleton.elim _ _)))
-  · haveI : Unique (Fin ((1 : Fin 2) : ℕ)) := (inferInstance : Unique (Fin 1))
+  · have : Unique (Fin ((1 : Fin 2) : ℕ)) := (inferInstance : Unique (Fin 1))
     rw [Fintype.sum_equiv (Equiv.funUnique (Fin ((1 : Fin 2) : ℕ)) (Fin 2)) (fun y => f ⟨1, y⟩)
       (fun i => f (wCh i)) (fun h => ?_), Fin.sum_univ_two]
     exact congrArg f (Sigma.ext rfl (heq_of_eq (funext fun x => by
@@ -905,7 +952,7 @@ theorem wE_hyp : THyp wE 4 (1 / 40) 1 (1 / 2) 1 (3 / 2) where
   R_nonneg := fun _ _ _ _ => by norm_num [wE]
   R_le := fun _ _ _ _ => by norm_num [wE]
   y_ge := fun j n _ _ _ => by
-    fin_cases j <;> simp only [wE, yW] <;> split_ifs <;> simp_all <;> norm_num
+    fin_cases j <;> simp only [wE, yW] <;> split_ifs <;> norm_num
   y_le := fun n _ _ _ => by
     simp only [wE, yW, Fin.sum_univ_two, Fin.isValue, one_ne_zero, ite_false, ite_true]
     split_ifs <;> norm_num
@@ -959,7 +1006,7 @@ theorem worker_zero_best (S : Hist (Fin 2) 1 → ℝ) (a : Hist (Fin 2) 1 → �
     have := cnsA_nonneg (E := wE) 0 ha wRoot; rw [hr] at this; linarith
   unfold valA
   rw [w_sum, w_sum]
-  simp only [hr, hc, hr0, hc0, Pi.zero_apply, sub_zero, add_zero]
+  simp only [hr, hc, hr0, hc0, Pi.zero_apply, sub_zero]
   simp only [wE, pW, w_rank_root, w_rank_ch, βW]
   have h1 := uW_low har har2
   have h2 : ∀ i, uW (a wRoot + 1 - a (wCh i)) ≤ a wRoot := fun i => by
@@ -1011,7 +1058,7 @@ theorem worker_would_borrow_NEGATIVE (S : Hist (Fin 2) 1 → ℝ) :
   obtain ⟨hr, hc⟩ := w_cns S (fun n => if n.1.val = 0 then -1 / 4 else 0)
   unfold valA
   rw [w_sum, w_sum]
-  simp only [hr, hc, hr0, hc0, Pi.zero_apply, sub_zero, add_zero, w_rank_root, w_rank_ch,
+  simp only [hr, hc, hr0, hc0, Pi.zero_apply, sub_zero, w_rank_root, w_rank_ch,
     ite_true, one_ne_zero, ite_false]
   simp only [wE, pW, w_rank_root, w_rank_ch, βW]
   have e1 : uW (1 / 2) = -1 := by unfold uW; norm_num
@@ -1024,3 +1071,62 @@ theorem worker_would_borrow_NEGATIVE (S : Hist (Fin 2) 1 → ℝ) :
 end Witness
 
 end CompleteLoopTree
+
+#print axioms CompleteLoopTree.Tree.induction
+#print axioms CompleteLoopTree.aF_stable
+#print axioms CompleteLoopTree.acl_eq
+#print axioms CompleteLoopTree.Kof_cont
+#print axioms CompleteLoopTree.Vof_cont
+#print axioms CompleteLoopTree.capOf_cont
+#print axioms CompleteLoopTree.aF_cont
+#print axioms CompleteLoopTree.acl_cont
+#print axioms CompleteLoopTree.ain_acl_cont
+#print axioms CompleteLoopTree.cns_cont
+#print axioms CompleteLoopTree.val_cont
+#print axioms CompleteLoopTree.ProbWeights.π_pos
+#print axioms CompleteLoopTree.M_nonneg
+#print axioms CompleteLoopTree.Kof_mem
+#print axioms CompleteLoopTree.Vof_ge
+#print axioms CompleteLoopTree.capOf_nonneg
+#print axioms CompleteLoopTree.acl_nonneg
+#print axioms CompleteLoopTree.ain_nonneg
+#print axioms CompleteLoopTree.feasible_acl
+#print axioms CompleteLoopTree.sOf_mem
+#print axioms CompleteLoopTree.acl_sOf
+#print axioms CompleteLoopTree.valA_sOf
+#print axioms CompleteLoopTree.cnsA_nonneg
+#print axioms CompleteLoopTree.Frac_compact
+#print axioms CompleteLoopTree.zero_mem_Frac
+#print axioms CompleteLoopTree.exists_best
+#print axioms CompleteLoopTree.best_floor
+#print axioms CompleteLoopTree.ain_avg
+#print axioms CompleteLoopTree.Vof_avg
+#print axioms CompleteLoopTree.cnsA_avg
+#print axioms CompleteLoopTree.feasible_avg
+#print axioms CompleteLoopTree.best_unique
+#print axioms CompleteLoopTree.argmax_value_continuousAt
+#print axioms CompleteLoopTree.best_mem
+#print axioms CompleteLoopTree.best_max
+#print axioms CompleteLoopTree.best_acl_cont
+#print axioms CompleteLoopTree.tot_bound
+#print axioms CompleteLoopTree.acl_sum_le
+#print axioms CompleteLoopTree.tree_equilibrium
+#print axioms CompleteLoopTree.w_sum
+#print axioms CompleteLoopTree.w_par_root
+#print axioms CompleteLoopTree.w_par_ch
+#print axioms CompleteLoopTree.w_rank_root
+#print axioms CompleteLoopTree.w_rank_ch
+#print axioms CompleteLoopTree.uW_eq_crra
+#print axioms CompleteLoopTree.uW_cont
+#print axioms CompleteLoopTree.uW_mono
+#print axioms CompleteLoopTree.uW_le_one
+#print axioms CompleteLoopTree.uW_sconc
+#print axioms CompleteLoopTree.wE_weights
+#print axioms CompleteLoopTree.wE_sumπ
+#print axioms CompleteLoopTree.wE_hyp
+#print axioms CompleteLoopTree.w_cns
+#print axioms CompleteLoopTree.uW_low
+#print axioms CompleteLoopTree.uW_high
+#print axioms CompleteLoopTree.worker_zero_best
+#print axioms CompleteLoopTree.tree_witness
+#print axioms CompleteLoopTree.worker_would_borrow_NEGATIVE
