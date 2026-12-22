@@ -1,4 +1,4 @@
-# Stage 1491 — PreregisteredFalsifier
+# Stage 1491: PreregisteredFalsifier
 
 # Preregistered falsifier (Stage 1491)
 

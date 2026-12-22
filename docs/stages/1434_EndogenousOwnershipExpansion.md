@@ -1,4 +1,4 @@
-# Stage 1434 — EndogenousOwnershipExpansion
+# Stage 1434: EndogenousOwnershipExpansion
 
 # Endogenous ownership expansion (Stage 1434) -- bridge/interface
 

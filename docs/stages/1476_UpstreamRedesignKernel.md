@@ -1,4 +1,4 @@
-# Stage 1476 — UpstreamRedesignKernel
+# Stage 1476: UpstreamRedesignKernel
 
 # Upstream redesign kernel (Stage 1476)
 

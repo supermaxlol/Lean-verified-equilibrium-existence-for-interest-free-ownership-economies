@@ -1,4 +1,4 @@
-# Stage 1490 — SimplerBaselineComparison
+# Stage 1490: SimplerBaselineComparison
 
 # Simpler baseline comparison (Stage 1490)
 

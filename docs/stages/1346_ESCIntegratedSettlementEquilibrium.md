@@ -10,9 +10,9 @@ CI compiles the integrated library.
 The closure gap was recognition → contracts → finance → ownership
 → settlement in one transition, with 1226 (ESC equilibrium), 1252
 (book/budget dynamics) and 1290 (separate packages) as base. The
-module builds one `SettlementPackage` carrying all five legs —
+module builds one `SettlementPackage` carrying all five legs,
 1217 contract ledger, 1252 gates, clearing quantities and dated
-stocks, 1226 equilibrium bundle — plus ownership shares and the
+stocks, 1226 equilibrium bundle, plus ownership shares and the
 successor serviceable stock, derives the successor stocks
 (`successorOf`) and budget lines (`linesOf`), and proves the
 joined accounting at one date under one supplied hypothesis
@@ -29,7 +29,7 @@ successor history/serviceable coherence, and the par boundary
 
 Stages 1342–1345 are stages integrated in v2.32 being deepened in parallel
 and are **not** composed or imported here; only landed modules
-are cited. Stage 1290 is not imported either — its packages stay
+are cited. Stage 1290 is not imported either, its packages stay
 separate assemblies, which is part of the honest boundary.
 
 ## Built on
@@ -92,9 +92,9 @@ sum to `1`, claims to `4`, receipts strictly below sales.
 
 ## Open gaps (named, not hidden)
 
-- The interface equalities are supplied. Deriving them — above
+- The interface equalities are supplied. Deriving them, above
   all ledger receipts from gate receipts, the interface 1342
-  leaves open — is the main remainder.
+  leaves open, is the main remainder.
 - Contract formation from recognised states (1344) and dispute
   resolution into the paid set inside the transition (1345) are
   not composed; the paid set moves by supplied record path.

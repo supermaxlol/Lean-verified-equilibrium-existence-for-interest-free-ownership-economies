@@ -1,4 +1,4 @@
-# Stage 1644 — StockFlowSolvencyJoint
+# Stage 1644: StockFlowSolvencyJoint
 
 # Stock-flow solvency, joint (Stage 1644)
 

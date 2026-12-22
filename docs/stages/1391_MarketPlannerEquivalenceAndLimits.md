@@ -7,7 +7,7 @@ when institutional constraints prevent that. Landed base:
 supporting prices from separation of a convex open
 aggregate better set (`SecondWelfare`, Stage 237),
 efficient allocations as ownership divisions under
-homothetic utility (`EfficientIsOwnership`, Stage 268) —
+homothetic utility (`EfficientIsOwnership`, Stage 268),
 both grep-verified in `formal/`, cited whole in
 `cited_welfare_legs`. stage integrated in v2.32 only; integrated in v2.32,
 Neighbouring stages 1387–1390
@@ -19,7 +19,7 @@ General layer: finite households ι, finite goods S,
 utilities u, feasible set F, planner weights w; prices p,
 endowments ω, allocation x, `value p z = ∑ s, p s * z s`;
 Pareto domination/efficiency defined directly. Restricted
-layer: `PlannerMarket` — benefit intercept a, cost
+layer: `PlannerMarket`, benefit intercept a, cost
 intercept c, externality e, wedge τ, price cap, total
 output, incomes, planner consumption, transfer cap.
 Planner quantity (a−c−e)/2, market quantity (a−c−τ)/2,

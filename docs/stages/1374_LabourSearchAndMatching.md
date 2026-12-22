@@ -45,7 +45,7 @@ q(θ) = A/(1+θ), f = θq.
   u falls with θ and A, rises with s.
 - `beveridge_relation`: steady v = θu satisfies
   s(1−u) = A·u·v/(u+v); along the locus higher θ gives
-  strictly lower u and strictly higher v — downward
+  strictly lower u and strictly higher v, downward
   Beveridge locus derived from flow balance.
 - `unemployment_dynamics`: u′ = u + s(1−u) − f·u contracts
   the gap to steady state by exactly 1−s−f per period;
@@ -81,7 +81,7 @@ q(θ) = A/(1+θ), f = θq.
 ## NEGATIVE
 
 - `matching_efficiency_NEGATIVE`: better matching does
-  not eliminate unemployment — u > 0 for every finite A
+  not eliminate unemployment, u > 0 for every finite A
   and θ when s > 0; doubling A lowers u, still > 0.
 - `bargaining_power_NEGATIVE`: at fixed θ, higher β
   raises wage, lowers firm surplus one-for-one in the
@@ -98,7 +98,7 @@ q(θ) = A/(1+θ), f = θq.
 ## Witness (concrete)
 
 A=1/2, s=1/20, β=1/2, y=10, b=2, c=8/5, r=9/20, k=1,
-σ=1/4, θ=1 — free entry holds exactly. f=q=1/4, u=1/6,
+σ=1/4, θ=1, free entry holds exactly. f=q=1/4, u=1/6,
 employment 5/6, v=1/6, matches=separations=1/24, wage
 34/5, worker surplus 24/5, firm surplus 16/5, J=32/5,
 vacancy value 0, worker-owner income 38/5, u′ from 1/2 is
@@ -150,5 +150,5 @@ restatements matching sources exactly (especially
 and `LabourChoice` section implicits); witness `norm_num`
 over structure updates.
 
-Fix note. New `matching_headline` joins matching, steady unemployment and Nash wage legs. `headline_witness` applies it. `headline_NEGATIVE` drops positive separation. Status stays PARTIAL. OPEN: tightness from free entry. Pair already present on re-check (2026-12-21 backfill): no formal change this round, note only. Corrected count: 4 NEGATIVE theorems in total (3 stage NEGATIVEs above plus `headline_NEGATIVE`); 35 declarations, each with a qualified `#print axioms`. Not compiled locally this round; no compile claim — CI verdict is the parent's to obtain. Label remains PARTIAL, not upgraded.
+Fix note. New `matching_headline` joins matching, steady unemployment and Nash wage legs. `headline_witness` applies it. `headline_NEGATIVE` drops positive separation. Status stays PARTIAL. OPEN: tightness from free entry. Pair already present on re-check (2026-12-21 backfill): no formal change this round, note only. Corrected count: 4 NEGATIVE theorems in total (3 stage NEGATIVEs above plus `headline_NEGATIVE`); 35 declarations, each with a qualified `#print axioms`. Not compiled locally this round; no compile claim. CI verdict is the parent's to obtain. Label remains PARTIAL, not upgraded.
 Composition OPEN: `cited_labour_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.

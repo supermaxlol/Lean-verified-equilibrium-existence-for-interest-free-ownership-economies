@@ -1,4 +1,4 @@
-# Stage 1618 — SuppliedPrimitiveAudit1028
+# Stage 1618: SuppliedPrimitiveAudit1028
 
 # Supplied-primitive audit of Stage 1028 (Stage 1618)
 

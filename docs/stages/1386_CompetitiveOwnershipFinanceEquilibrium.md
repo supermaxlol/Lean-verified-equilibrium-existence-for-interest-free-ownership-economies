@@ -3,7 +3,7 @@
 **Status: PARTIAL.** Roadmap 1367–1416, Milestone 14
 (1382–1386), capstone: competition among intermediaries
 and financing instruments for real savings and productive
-opportunities — when ownership-based financing is viable,
+opportunities, when ownership-based financing is viable,
 competitive, efficient or inferior, with no assumption
 one contract is optimal everywhere. Landed base: entry
 lowering price and possibly causing exit
@@ -13,7 +13,7 @@ subscriptions bounded by backing saving
 (`EndogenousComputeSubscriptions.subscriptions_cannot_exceed_saving`,
 Stage 1207), corner portfolio allocation
 (`HouseholdPortfolioComputeEquilibrium.corner_characterisation`)
-— all grep-verified in `formal/`, cited whole with named
+: all grep-verified in `formal/`, cited whole with named
 arguments in `cited_competition_legs_beside_headline`. Stages 1158–1163,
 1208–1216, 1166 and the 1351 draft prose-cited only.
 stage integrated in v2.32 only; integrated in v2.32. Neighbouring stages 1382–1385 prose-cited only,
@@ -79,7 +79,7 @@ fee unitCost+nF/S; zero-profit count (f−unitCost)S/F.
 ## NEGATIVE
 
 - `no_general_ranking_NEGATIVE`: neither ∀-market ranking
-  holds — inferior market refutes ownership ≥ fixed,
+  holds, inferior market refutes ownership ≥ fixed,
   witness refutes ownership ≤ fixed. Ranking is a
   parameter region, not a label theorem.
 - `competition_dissipates_reserve_NEGATIVE`: at zero-profit
@@ -87,7 +87,7 @@ fee unitCost+nF/S; zero-profit count (f−unitCost)S/F.
   requirement is unfunded by its whole amount unless
   priced into the fee above the boundary.
 - `entry_destroys_incumbent_NEGATIVE`: excess positive
-  below, negative above zero-profit count — entry past
+  below, negative above zero-profit count, entry past
   the boundary destroys incumbent viability (1157 form);
   tied net returns ⇒ every α saver-optimal, mix unpinned
   (tie market: both nets 11/100, portfolio 11/100 at
@@ -143,7 +143,7 @@ landed imports. A local Mathlib-only stripped-copy check
 (landed imports have no local oleans for these modules,
 cited theorem removed for that check only) timed out at
 570s in Mathlib loading with no verdict and no errors
-emitted — no compile claim for the module as written. Main risks: `field_simp` division
+emitted, no compile claim for the module as written. Main risks: `field_simp` division
 identities (zero-profit fee/count, reserve fee, project
 differences); `nlinarith` corner/tie contradictions;
 `linear_combination` welfare-corner equalities;
@@ -175,5 +175,5 @@ declarations, 40 qualified `#print axioms` lines, names
 matching in order (stale audit count 1098/38/38 corrected
 above). Label remains PARTIAL in formal and note (entry with
 endogenous project supply and the cited-legs composition OPEN,
-as above); not upgraded. Not compiled in this round —
+as above); not upgraded. Not compiled in this round,
 note-only alignment; CI is the verdict.

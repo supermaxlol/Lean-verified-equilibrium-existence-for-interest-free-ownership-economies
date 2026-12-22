@@ -1,4 +1,4 @@
-# Stage 1456 — PostWageESCSettlementEquilibrium
+# Stage 1456: PostWageESCSettlementEquilibrium
 
 # Post-wage ESC settlement equilibrium (Stage 1456) -- bridge/interface
 

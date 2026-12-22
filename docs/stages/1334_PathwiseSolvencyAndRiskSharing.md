@@ -1,7 +1,7 @@
-# Stage 1334 — PathwiseSolvencyAndRiskSharing
+# Stage 1334: PathwiseSolvencyAndRiskSharing
 
 **Label: PARTIAL.** Milestone 4 (stochastic closure), target
-1334. Not compiled in this backfill pass; no compile verdict is claimed here — CI on the integrated library is the verdict.
+1334. Not compiled in this backfill pass; no compile verdict is claimed here. CI on the integrated library is the verdict.
 Manifest, lakefile and axiom-log entries follow CI
 confirmation. No local Lean compile is claimed.
 
@@ -47,43 +47,43 @@ Stage 1331 pattern.
 
 ## Declarations (19)
 
-- `SolvencyRiskSharingPackage` — supplied binding data: law,
+- `SolvencyRiskSharingPackage`, supplied binding data: law,
   cash path and state-cash link, income, balanced transfer,
   loss, exhausting incidence, Stage 1317 interface `Prop`
   field. Each field own line and type.
-- `package_solvency_chain`, `supplied_package_accounting_bundle` — chain and
+- `package_solvency_chain`, `supplied_package_accounting_bundle`, chain and
   accounting at one package.
-- `supplied_package_solvency_and_accounting_bundle` (headline) — pathwise
+- `supplied_package_solvency_and_accounting_bundle` (headline), pathwise
   solvency implies law/expected solvency, zero insolvent mass,
   aggregate conservation with some-household form, statewise
   and expected incidence exhaustion, interface passed through.
 - `reserve_sizing_binding`, `floor_capacity_binding`,
-  `wage_risk_binding` — 1192/1194 cited at the common state
+  `wage_risk_binding`. 1192/1194 cited at the common state
   type; wage leg adds solvency of constant consumption.
-- `sharing_floor_solvency` (new glue) — statewise post-transfer
+- `sharing_floor_solvency` (new glue), statewise post-transfer
   floor gives law/expected solvency, zero insolvent mass, per
   household.
-- `floor_shortfall_positive_mass` (new glue) — floor shortfall
+- `floor_shortfall_positive_mass` (new glue), floor shortfall
   in a positive-mass state gives positive insolvent mass and
   failure of law solvency for payout-minus-floor cash.
 - `incidence_capacity_covers`, `expected_loss_bound` (new
-  glue) — bearer capacities covering exhausting incidence cover
+  glue), bearer capacities covering exhausting incidence cover
   the loss; statewise loss bound bounds expected loss.
-- `ownership_vs_fixed_claim`, `equity_incidence_binding` —
+- `ownership_vs_fixed_claim`, `equity_incidence_binding`,
   1192 ownership legs with 1201 concentration legs at same
   revenue/face; proportional incidence with expected
   exhaustion.
-- `boundaries_negative` (NEGATIVE bundle, retained) — expected
+- `boundaries_negative` (NEGATIVE bundle, retained), expected
   ≠ law/pathwise, law ≠ pathwise, refill reserve strict,
   linear equity not insurance, equal expected incidence not
   equal risk, 1284 tag leg.
-- `balanced_transfer_not_solvency` (NEGATIVE, new) — balanced
+- `balanced_transfer_not_solvency` (NEGATIVE, new), balanced
   `+2/-2` transfers, unit income, household consumes `-1`:
   balance is not solvency; floor hypothesis cannot be dropped.
-- `degenerate_regression` — constant cash/income recover
+- `degenerate_regression`, constant cash/income recover
   deterministic statements.
 - `witnessPackage`, `witness_pathwise`,
-  `pathwise_risk_sharing_witness` (non-vacuity) — two states,
+  `pathwise_risk_sharing_witness` (non-vacuity), two states,
   households, bearers; law `1/2` each; cash `3, 1`; income
   `2, 4`; balanced transfer `±1` against the state; loss
   `2, 4` split evenly; interface instantiated by concrete

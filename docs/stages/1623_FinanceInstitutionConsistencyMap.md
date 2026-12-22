@@ -1,4 +1,4 @@
-# Stage 1623 — FinanceInstitutionConsistencyMap
+# Stage 1623: FinanceInstitutionConsistencyMap
 
 # Finance and institution consistency map (Stage 1623)
 

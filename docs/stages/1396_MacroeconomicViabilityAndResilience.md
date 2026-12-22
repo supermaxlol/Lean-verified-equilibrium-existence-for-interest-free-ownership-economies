@@ -10,7 +10,7 @@ non-negative demand and reproduces at that stock
 stock and failure boundary (`one_good_stock`,
 `no_reproduction_one_good`); demand fall keeps output
 non-negative and never rising, unproductive technology
-serves no demand (`NetworkResilience`, Stage 1078) —
+serves no demand (`NetworkResilience`, Stage 1078),
 grep-verified in `formal/`. `ViabilityForever` (1275)
 prose-cited only. stage integrated in v2.32 only; integrated in v2.32,
 Neighbours 1392–1395
@@ -39,7 +39,7 @@ upkeep, output coefficient, replenishment.
 - `sustainable_reproduction_budget`: consumption +
   upkeep + need ≤ output iff need ≤ surplus; allocation
   identity; investment within surplus leaves
-  non-negative residual — no outside inflow needed.
+  non-negative residual, no outside inflow needed.
 - `crisis_absorption`: unabsorbed zero iff shock ≤
   buffer, positive iff not; reserve after ≥ 0 iff
   shock ≤ reserve; reserve + surplus absorbs up to
@@ -135,7 +135,7 @@ join of margin criterion to 1275 all-horizons kernel;
 join to landed GE; no real numbers.
 
 CI risk: stage integrated, integrated in v2.32; no local Lean
-toolchain on this host, so no compile claim — first
+toolchain on this host, so no compile claim, first
 full check is integration build + axiom harvest. Main
 risks: `norm_num` unfolding witness projections,
 min/max and `ViableAt`; tuple indices in headline;
@@ -162,8 +162,8 @@ audit (no sorry/admit, no lambda, no tool mentions).
 Composition OPEN: `cited_resilience_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.
 
 Backfill check (2026-12-21): witness/NEGATIVE pair already present
-in formal — `headline_witness` applies the headline theorem by
+in formal, `headline_witness` applies the headline theorem by
 name at `witnessSystem`, with `hysteresis_NEGATIVE`, `repeated_shocks_NEGATIVE`, `zero_margin_viability_NEGATIVE` (3 NEGATIVEs).
 No formal edit made in this round. Label PARTIAL aligns formal
 and note; not upgraded. Not compiled locally in this round;
-no compile claim — CI/lane verdict remains the check.
+no compile claim. CI/lane verdict remains the check.

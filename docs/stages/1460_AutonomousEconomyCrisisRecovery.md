@@ -1,4 +1,4 @@
-# Stage 1460 — AutonomousEconomyCrisisRecovery
+# Stage 1460: AutonomousEconomyCrisisRecovery
 
 # Autonomous economy crisis recovery (Stage 1460) -- bridge/interface
 

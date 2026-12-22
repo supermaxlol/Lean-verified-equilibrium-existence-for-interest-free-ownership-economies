@@ -1,4 +1,4 @@
-# Stage 1651 — JointEquilibriumUniquenessConditions
+# Stage 1651: JointEquilibriumUniquenessConditions
 
 # Joint equilibrium uniqueness conditions (Stage 1651)
 

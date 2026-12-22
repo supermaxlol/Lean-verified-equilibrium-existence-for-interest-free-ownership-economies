@@ -1,4 +1,4 @@
-# Stage 1631 — DerivedAggregateSavingShare
+# Stage 1631: DerivedAggregateSavingShare
 
 # Derived aggregate saving share (Stage 1631)
 

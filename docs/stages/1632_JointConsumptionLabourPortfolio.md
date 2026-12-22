@@ -1,4 +1,4 @@
-# Stage 1632 — JointConsumptionLabourPortfolio
+# Stage 1632: JointConsumptionLabourPortfolio
 
 # Joint consumption, labour and portfolio choice (Stage 1632)
 

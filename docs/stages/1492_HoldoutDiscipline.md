@@ -1,4 +1,4 @@
-# Stage 1492 — HoldoutDiscipline
+# Stage 1492: HoldoutDiscipline
 
 # Holdout discipline and multiplicity control (Stage 1492)
 

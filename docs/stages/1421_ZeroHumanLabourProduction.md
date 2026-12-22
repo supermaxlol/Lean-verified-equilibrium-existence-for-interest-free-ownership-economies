@@ -1,4 +1,4 @@
-# Stage 1421 — ZeroHumanLabourProduction
+# Stage 1421: ZeroHumanLabourProduction
 
 # Zero human labour production (Stage 1421)
 

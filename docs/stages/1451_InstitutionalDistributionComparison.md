@@ -1,4 +1,4 @@
-# Stage 1451 — InstitutionalDistributionComparison
+# Stage 1451: InstitutionalDistributionComparison
 
 # Institutional distribution comparison (Stage 1451)
 

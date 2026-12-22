@@ -11,26 +11,26 @@ module must pass the integration build before any PROVED label.
 ## Built on
 
 - Stage 1227 `RepeatedComputeIssuanceVoting`: `RepeatedVote`,
-  `votePath`, `lamAt`, `vote_path_simplex`, `retaken_vote_step` —
+  `votePath`, `lamAt`, `vote_path_simplex`, `retaken_vote_step`,
   the retaken vote on dated shares.
 - Stage 1228 `UnequalPatienceComputeVoting`: `PatienceVote`,
   `patience_path`, `eventual_rule_capture`,
-  `no_interior_governance_steady_state` — patience-weighted votes
+  `no_interior_governance_steady_state`, patience-weighted votes
   and capture, specialised through the Stage 1265 patience rule.
 - Stage 1229 `ComputeGovernanceCoalitions`: `Blocking`,
   `MinimalWinning`, `blocking_characterisation`,
-  `minimal_winning_exists`, `blocking_minority_veto` — applied at
+  `minimal_winning_exists`, `blocking_minority_veto`, applied at
   effective (participation) weights, with named section-implicit
   arguments `(ι := I) (w := effectiveWeights e) (q := e.rule.quota)
   (S := S)`.
 - Stage 1265 `VotingRulesOnMenu`: `VotingRule`, `majorityRule`,
   `supermajorityRule`, `cappedRule`, `patienceRule`, `Beats`,
   `Unbeaten`, `beats_irrefl`, `supermajority_monotone`,
-  `rule_choice_not_chosen` — the rule interface the effective rule
+  `rule_choice_not_chosen`, the rule interface the effective rule
   instantiates; `Beats` is the carrying relation.
 - Stage 1285 `IssuanceFloorFixedPoint`: `floorOf`,
   `governance_fixed_point_iff`, `smoothed_vote_fixed_point`,
-  `governance_witness_fin3`, `pure_fixed_point_may_not_exist` —
+  `governance_witness_fin3`, `pure_fixed_point_may_not_exist`,
   the endogenous-rule fixed point, smoothed leg and failure
   witness, applied with named `(I := I)`.
 - Stage 1081 `VotingPower`: `weight`, `Decisive`, `quota_proper`.
@@ -64,7 +64,7 @@ The endogenous-rule steady state characterisation at this interface
 | Turnout over time | Dated gain and cost paths | Participant-set monotonicity under improving terms |
 | Coalition structure | Quota | Blocking iff and minimal winning cores at effective weights |
 | Endogenous rule | Patience, issue size, ballot low rule, grant split and uniqueness, any smoothing | Fixed-point existence iff grant split votes grant; uniqueness of steady state |
-| Canonical path binding | Gain/cost paths as supplied interface (Stage 1317 state not imported) | Nothing — named open gap |
+| Canonical path binding | Gain/cost paths as supplied interface (Stage 1317 state not imported) | Nothing, named open gap |
 
 ## NEGATIVE
 
@@ -76,7 +76,7 @@ The endogenous-rule steady state characterisation at this interface
 - `share_alone_not_participation`: same share, rule and payoffs,
   cost `0` participates and cost `2` abstains against gain `1`.
 - `pure_fixed_point_may_fail`: Stage 1285 two-holder witness
-  restated — the exact-ballot endogenous-rule fixed point need not
+  restated, the exact-ballot endogenous-rule fixed point need not
   exist with the grant leg active.
 
 ## Non-vacuity witness
@@ -122,8 +122,8 @@ gain `1` at cost `0`) and reaches the headline characterisation
 `carries_iff` by name through `witness_carries`
 (`rw [carries_iff]`); principal NEGATIVE
 `share_alone_not_participation` drops the cost-below-gain condition
-on the same share/rule/payoffs — cost `0` participates, cost `2`
-against gain `1` abstains — with
+on the same share/rule/payoffs, cost `0` participates, cost `2`
+against gain `1` abstains, with
 `abstention_amplifies_decisiveness` dropping full participation.
 Three NEGATIVEs in total, as listed above. Label remains PARTIAL,
 not upgraded. This recheck was note-only and not compiled locally;

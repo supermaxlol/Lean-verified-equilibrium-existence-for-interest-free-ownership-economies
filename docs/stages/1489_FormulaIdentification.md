@@ -1,4 +1,4 @@
-# Stage 1489 — FormulaIdentification
+# Stage 1489: FormulaIdentification
 
 # Formula identification (Stage 1489)
 

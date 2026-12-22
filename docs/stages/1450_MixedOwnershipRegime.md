@@ -1,4 +1,4 @@
-# Stage 1450 — MixedOwnershipRegime
+# Stage 1450: MixedOwnershipRegime
 
 # Mixed ownership regime (Stage 1450)
 

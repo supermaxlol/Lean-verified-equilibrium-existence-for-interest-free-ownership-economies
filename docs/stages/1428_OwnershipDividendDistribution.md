@@ -1,4 +1,4 @@
-# Stage 1428 — OwnershipDividendDistribution
+# Stage 1428: OwnershipDividendDistribution
 
 # Ownership dividend distribution (Stage 1428) -- bridge/interface
 

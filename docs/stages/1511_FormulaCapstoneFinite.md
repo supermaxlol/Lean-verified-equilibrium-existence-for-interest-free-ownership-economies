@@ -1,4 +1,4 @@
-# Stage 1511 — FormulaCapstoneFinite
+# Stage 1511: FormulaCapstoneFinite
 
 # Finite formula capstone (Stage 1511)
 

@@ -1,4 +1,4 @@
-# Stage 1453 — MachineAssetOwnershipAndClaims
+# Stage 1453: MachineAssetOwnershipAndClaims
 
 # Machine asset ownership and claims (Stage 1453) -- bridge/interface
 

@@ -1,4 +1,4 @@
-# Stage 1478 — SwitchableUpkeepKernel
+# Stage 1478: SwitchableUpkeepKernel
 
 # Switchable upkeep kernel (Stage 1478)
 

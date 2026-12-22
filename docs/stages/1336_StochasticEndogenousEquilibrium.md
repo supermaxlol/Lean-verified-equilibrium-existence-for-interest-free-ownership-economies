@@ -40,7 +40,7 @@ parameters supplied as named arguments at every citation.
 
 ## Results
 
-- `JoinedEconomy`: one package — Stage 1284 `Assumptions`
+- `JoinedEconomy`: one package. Stage 1284 `Assumptions`
   (dated CRRA economies, kernels, validity, uniform bound,
   canonical parameters, menu, domain bounds, per-state derived
   selection and regimes, grid data) beside a reserve law,
@@ -110,8 +110,8 @@ parameters supplied as named arguments at every citation.
 | Ownership returns by state, initial shares, positivity, denominator positivity | Supplied (package fields) |
 | Blend weight `lam`, reserve floor | Supplied |
 | Price-floor adequacy | Supplied as implication antecedent, never assumed |
-| Coupling of reserve cash to dated-economy budgets | **Not derived** — shared index types only |
-| Coupling of ownership returns to clearing prices/dividends | **Not derived** — shared index types only |
+| Coupling of reserve cash to dated-economy budgets | **Not derived**, shared index types only |
+| Coupling of ownership returns to clearing prices/dividends | **Not derived**, shared index types only |
 | Identification of reserve law with grid law or kernel row | **Not derived** |
 | Shocks/validity readback, clearing, pathwise consistency, derived selections | Derived (1284 legs, extracted) |
 | Infinite-horizon equilibrium bounds, invariant grid law and mean bound | Derived (1284 legs, extracted) |
@@ -176,7 +176,7 @@ to the explicit `JoinedEconomy (Fin 2) (Fin 1) (Fin 1) (Fin 1) Unit
 (Fin 2) (Fin 2)` (`B = 5`, `qmin = 1 / 4`, `M = 5`, `σ = 2`,
 `θ = 1 / 4`, reserve law `1 / 2`, cash `1`, returns `2`, share `1`,
 `lam = 1 / 2`, reserve floor `1`); principal NEGATIVE
-`negative_zeros_not_equilibria` drops the clearing/Walras condition —
+`negative_zeros_not_equilibria` drops the clearing/Walras condition,
 the two scalar zeros at `σ = 2` leave goods excess `p / 2 > 0`, so
 they are not equilibria and GE multiplicity at `σ > 1` stays OPEN.
 Five NEGATIVEs in total, as listed above. Label remains PARTIAL,

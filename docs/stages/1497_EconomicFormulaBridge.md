@@ -1,4 +1,4 @@
-# Stage 1497 — EconomicFormulaBridge
+# Stage 1497: EconomicFormulaBridge
 
 # Economic instantiation bridge (Stage 1497)
 

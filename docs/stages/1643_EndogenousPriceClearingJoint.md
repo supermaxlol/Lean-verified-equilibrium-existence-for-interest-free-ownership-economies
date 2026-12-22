@@ -1,4 +1,4 @@
-# Stage 1643 — EndogenousPriceClearingJoint
+# Stage 1643: EndogenousPriceClearingJoint
 
 # Endogenous price clearing, joint (Stage 1643)
 

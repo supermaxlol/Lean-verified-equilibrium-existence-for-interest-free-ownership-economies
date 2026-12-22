@@ -13,7 +13,7 @@ technology serves non-negative demand, one-good steady
 stock (`SelfReproduction.leontief_solution`,
 `one_good_stock`, 872–877); bottleneck ≤ each input,
 non-binding input useless (`EnergyAllocation.q_le`,
-`more_energy_useless`, 815) — grep-verified in
+`more_energy_useless`, 815), grep-verified in
 `formal/`. stage integrated in v2.32 only; integrated in v2.32, no repo
 edits or commits. Neighbours 1401 and 1403–1406
 prose-cited only, not imported.
@@ -44,7 +44,7 @@ reserve absorbs deficit.
 - `foreign_gains_and_mutual`: foreign consumption =
   imports X, output − exports Y; mutual gain = four
   bounds; world consumption of each good = world
-  specialised output — trade creates no goods.
+  specialised output, trade creates no goods.
 - `terms_of_trade`: export value = import value iff
   price ratio = imports/exports; per-unit gain bounds
   for each side stated exactly.
@@ -78,7 +78,7 @@ reserve absorbs deficit.
 ## NEGATIVE
 
 - `absolute_advantage_misread_NEGATIVE`: home units 1, 2
-  vs foreign 4, 3 — lower in both — yet opportunity
+  vs foreign 4, 3, lower in both, yet opportunity
   costs 1/2 vs 4/3 and 3/4 vs 2 split comparative
   advantage. Absolute advantage does not pick the pattern.
 - `transport_erases_gains_NEGATIVE`: exports 40 at price
@@ -130,7 +130,7 @@ economy distribution, intergenerational incidence
 
 CI risk: stage integrated, integrated in v2.32; local toolchain
 exists but Mathlib import / dependency build timed out on
-this host (280s), so no compile claim — first full check
+this host (280s), so no compile claim, first full check
 is integration build + axiom harvest. Main risks:
 `div_lt_div_iff₀` cross-product forms in comparative
 advantage/terms of trade; `nlinarith` monomial equalities

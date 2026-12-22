@@ -1,4 +1,4 @@
-# Stage 1432 — AutonomousCapitalOwnershipDynamics
+# Stage 1432: AutonomousCapitalOwnershipDynamics
 
 # Autonomous capital ownership dynamics (Stage 1432) -- bridge/interface
 

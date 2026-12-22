@@ -1,4 +1,4 @@
-# Stage 1507 — MeaningValuation
+# Stage 1507: MeaningValuation
 
 # Meaning as information, receiver and valuation (Stage 1507)
 

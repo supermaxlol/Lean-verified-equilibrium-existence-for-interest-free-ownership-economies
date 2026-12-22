@@ -1,4 +1,4 @@
-# Stage 1452 — AutonomousProductionEventRecognition
+# Stage 1452: AutonomousProductionEventRecognition
 
 # Autonomous production event recognition (Stage 1452) -- bridge/interface
 

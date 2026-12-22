@@ -1,4 +1,4 @@
-# Stage 1481 — BrakeDelay
+# Stage 1481: BrakeDelay
 
 # Brake delay (Stage 1481)
 

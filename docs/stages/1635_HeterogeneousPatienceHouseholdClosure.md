@@ -1,4 +1,4 @@
-# Stage 1635 — HeterogeneousPatienceHouseholdClosure
+# Stage 1635: HeterogeneousPatienceHouseholdClosure
 
 # Heterogeneous-patience household closure (Stage 1635)
 

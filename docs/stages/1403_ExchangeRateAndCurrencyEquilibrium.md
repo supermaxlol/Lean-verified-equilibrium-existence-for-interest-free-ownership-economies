@@ -10,7 +10,7 @@ surplus, net foreign-exchange condition
 `home_retained`, `nfx_pos_iff`, 814); money's price return
 and real wealth identity (`EndogenousMoney.price_return`,
 `cons_id`); reserve cover exactly at capacity reaching the
-largest claim (`ReserveChoice.covers_iff`) — grep-verified
+largest claim (`ReserveChoice.covers_iff`), grep-verified
 in `formal/`. stage integrated in v2.32 only; integrated in v2.32, no repo
 edits or commits. Neighbours 1402 and 1404–1406
 prose-cited only, not imported.
@@ -75,7 +75,7 @@ Peg and band are stated rates, not outcomes.
   price, not a balance or free gain.
 - `depreciation_deficit_NEGATIVE`: imports 40 cost 120 home
   at rate 3, 200 at rate 5; exports 50 converted at rate 3
-  give 150 — home shortfall 50 despite foreign surplus 10.
+  give 150, home shortfall 50 despite foreign surplus 10.
   Conversion timing decides the home outcome.
 - `band_breach_NEGATIVE`: band 14/5–16/5, peg 3, market
   7/2 outside; breach 3/10, deviation from peg 1/2.
@@ -120,7 +120,7 @@ responding to real rate (1402), join to landed GE; no real
 numbers.
 
 CI risk: stage integrated, integrated in v2.32; no local Lean
-toolchain claim — first full check is integration build +
+toolchain claim, first full check is integration build +
 axiom harvest. Main risks: `div_eq_iff`/`eq_div_iff`/
 `lt_div_iff₀`/`div_lt_iff₀` forms in parity and cross rate;
 `nlinarith` closing the parity product equalities;

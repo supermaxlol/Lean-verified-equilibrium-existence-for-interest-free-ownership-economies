@@ -1,4 +1,4 @@
-# Stage 1624 — JointDomainCompactConvex
+# Stage 1624: JointDomainCompactConvex
 
 # Joint domain compact convex (Stage 1624)
 

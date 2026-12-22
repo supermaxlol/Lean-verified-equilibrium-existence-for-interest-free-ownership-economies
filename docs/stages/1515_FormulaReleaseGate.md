@@ -1,4 +1,4 @@
-# Stage 1515 — FormulaReleaseGate
+# Stage 1515: FormulaReleaseGate
 
 # Release gate (Stage 1515)
 

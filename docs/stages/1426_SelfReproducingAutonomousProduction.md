@@ -1,4 +1,4 @@
-# Stage 1426 — SelfReproducingAutonomousProduction
+# Stage 1426: SelfReproducingAutonomousProduction
 
 # Self-reproducing autonomous production (Stage 1426)
 

@@ -1,4 +1,4 @@
-# Stage 1479 — SparseOrganArchitecture
+# Stage 1479: SparseOrganArchitecture
 
 # Sparse organ architecture (Stage 1479)
 

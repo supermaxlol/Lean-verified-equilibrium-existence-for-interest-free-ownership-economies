@@ -41,7 +41,7 @@ mutual pool/claim, multiplier, replenishment.
   residual.
 - `levy_financed_stabilisation`: proceeds non-negative,
   monotone in rate and base; levy alone covers gap iff
-  rate ≥ gap/base (base > 0) — required rate derived.
+  rate ≥ gap/base (base > 0), required rate derived.
 - `reserve_draw_and_replenishment`: draw + reserve
   after = stock; after ≥ 0 iff draw ≤ stock;
   replenishment restores stock iff ≥ draw; two draws
@@ -135,7 +135,7 @@ beyond depletion bound; join to landed GE; no real
 numbers.
 
 CI risk: stage integrated, integrated in v2.32; no local Lean
-toolchain on this host, so no compile claim — first
+toolchain on this host, so no compile claim, first
 full check is integration build + axiom harvest. Main
 risks: `norm_num` unfolding witness projections and
 min/max; tuple indices in headline; `le_min`-style
@@ -159,8 +159,8 @@ audit (no sorry/admit, no lambda, no tool mentions).
 Composition OPEN: `cited_stabilisation_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.
 
 Backfill check (2026-12-21): witness/NEGATIVE pair already present
-in formal — `headline_witness` applies the headline theorem by
+in formal, `headline_witness` applies the headline theorem by
 name at `witnessSystem`, with `insufficient_capacity_NEGATIVE`, `procyclical_levy_base_NEGATIVE`, `reserve_depletion_NEGATIVE` (3 NEGATIVEs).
 No formal edit made in this round. Label PARTIAL aligns formal
 and note; not upgraded. Not compiled locally in this round;
-no compile claim — CI/lane verdict remains the check.
+no compile claim. CI/lane verdict remains the check.

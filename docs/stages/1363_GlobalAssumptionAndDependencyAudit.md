@@ -75,7 +75,7 @@ describes the programme.
 
 ## Non-vacuity witness
 
-`audit_witness`: three-theorem ledger at concrete numbers — supplied
+`audit_witness`: three-theorem ledger at concrete numbers, supplied
 assumption 1 discharged, derived assumption 2 naming theorem 101,
 NEGATIVE boundary 3, recorded open gap 4; proved lemma 101, NEGATIVE
 theorem 102 depending on it, partial capstone 103 depending on both
@@ -102,13 +102,13 @@ supplied-versus-derived labelling discipline govern the entry format
 
 | Item | Supplied | Derived in this stage |
 |---|---|---|
-| Ledger entries, ids, labels, flags | Yes — recorded data, checked not generated | — |
-| Axiom allowlist (three standard axioms) | Yes — programme standard, stated as a check | — |
-| Fuel bound for closure | Yes — witness fuel 10 exhibited; production fuel must bound ledger size | — |
-| Reachability composition, ranking acyclicity, no-cycle | — | Proved abstractly |
-| Cleanliness as closure property | — | Proved abstractly |
-| Impact propagation | — | Proved abstractly; computed form on ledger |
-| Proved label ⇒ clean listed closure; pass ⇒ manifest sync, flags | — | Proved from check definitions |
+| Ledger entries, ids, labels, flags | Yes, recorded data, checked not generated |, |
+| Axiom allowlist (three standard axioms) | Yes, programme standard, stated as a check |, |
+| Fuel bound for closure | Yes, witness fuel 10 exhibited; production fuel must bound ledger size |, |
+| Reachability composition, ranking acyclicity, no-cycle |, | Proved abstractly |
+| Cleanliness as closure property |, | Proved abstractly |
+| Impact propagation |, | Proved abstractly; computed form on ledger |
+| Proved label ⇒ clean listed closure; pass ⇒ manifest sync, flags |, | Proved from check definitions |
 | Hidden-assumption, failure-mode, cycle, vacuity NEGATIVEs | Concrete ledgers supplied | Check outcomes proved by `decide` |
 | Stage 1244 vacuity | Cited from Stage 1247 | Not re-derived |
 | Witness ledger pass, counts, orphans, impact sets | Concrete ledger supplied | Proved by `decide`, semantics mirrored outside Lean |

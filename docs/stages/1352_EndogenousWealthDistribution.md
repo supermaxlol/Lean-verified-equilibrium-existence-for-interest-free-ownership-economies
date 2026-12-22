@@ -1,7 +1,7 @@
 # Stage 1352: Endogenous wealth distribution
 
 **Status: PARTIAL.** Milestone 8 (distribution and welfare),
-first stage. Map row: partial — 1257–1263 ownership milestone,
+first stage. Map row: partial. 1257–1263 ownership milestone,
 1181 drift, 1282 stochastic ownership, draft 1297; gap is
 distribution dynamics on the canonical path including
 inheritance/levies joined. This stage joins the pieces on the
@@ -39,7 +39,7 @@ derived log weights and the capped voted rule.
   (1181 `no_interior_stationary_unequal`,
   `stationary_distribution`).
 - `concentration_limit_joined`: unique patience maximum at
-  full pro rata — top share monotone to one, others to zero at
+  full pro rata, top share monotone to one, others to zero at
   exact ratio rate `(β j / β i) ^ t`, index to one, every cap
   below one eventually exceeded (1259
   `limit_no_grant_unique_max`, 1262 `herf_tendsto_one`, 1181
@@ -51,7 +51,7 @@ derived log weights and the capped voted rule.
   freezes the joined path; successor is bare issuance (1258
   `frozen_lo_one`, `successor_eq_issue`).
 - `grant_interior_limit_joined`: positive issuance, rule below
-  full pro rata — unique interior stationary distribution,
+  full pro rata, unique interior stationary distribution,
   global convergence, patience order, issuance floor, and the
   1262 floor bound on top share and index (1259
   `limit_grant_interior` composed with 1262 `floor_bounds_top`).
@@ -76,7 +76,7 @@ derived log weights and the capped voted rule.
   split is frozen; floor above `1/3` blocks the exhibit (1282
   composed).
 - `long_run_distribution_characterisation`: four regimes in
-  one statement — vertex limit, grant interior limit, floored
+  one statement, vertex limit, grant interior limit, floored
   levy stationary distribution (unique with convergence above
   the contraction threshold), equal-patience freeze.
 
@@ -89,8 +89,8 @@ derived log weights and the capped voted rule.
   patience (1181 `patient_concentration` at the exhibit,
   non-limit by uniqueness of limits).
 - `small_levy_does_not_prevent_concentration_NEGATIVE`: levy
-  `1/20` — exactly the 1261 threshold
-  `(1 - 3/4) * (5/6 - 1/2) / (5/6)` for bound `3/4` — at
+  `1/20`, exactly the 1261 threshold
+  `(1 - 3/4) * (5/6 - 1/2) / (5/6)` for bound `3/4`, at
   weights `(1/2, 5/6)`, full pro rata: a stationary
   distribution exists, everyone is floored at `1/40`, and the
   top share is at least `3/4`. Interiority and a three-quarter

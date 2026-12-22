@@ -11,7 +11,7 @@ each pay total, pro-rata rewards larger stake
 (`GovernanceWelfare.proRata_sum`, `equalRule_sum`,
 `pro_rata_incentive`, 432); bottleneck quantity ≤ each
 input, more of non-binding input leaves it unchanged
-(`EnergyAllocation.q_le`, `more_energy_useless`, 815) —
+(`EnergyAllocation.q_le`, `more_energy_useless`, 815),
 grep-verified in `formal/`. stage integrated in v2.32 only; not
 integrated. Neighbours 1397,
 1398, 1400, 1401 prose-cited only, not imported.
@@ -140,8 +140,8 @@ Audit: 967 lines, 40 declarations, 40 qualified
 Composition OPEN: `cited_externality_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.
 
 Backfill check (2026-12-21): witness/NEGATIVE pair already present
-in formal — `headline_witness` applies the headline theorem by
+in formal, `headline_witness` applies the headline theorem by
 name at `witnessSystem`, with `zero_levy_NEGATIVE`, `overharvest_NEGATIVE`, `congestion_NEGATIVE`, `weak_enforcement_NEGATIVE` (4 NEGATIVEs).
 No formal edit made in this round. Label PARTIAL aligns formal
 and note; not upgraded. Not compiled locally in this round;
-no compile claim — CI/lane verdict remains the check.
+no compile claim. CI/lane verdict remains the check.

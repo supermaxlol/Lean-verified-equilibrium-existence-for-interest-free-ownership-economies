@@ -1,4 +1,4 @@
-# Stage 1419 — EndogenousAutomationChoice
+# Stage 1419: EndogenousAutomationChoice
 
 # Endogenous automation choice (Stage 1419)
 

@@ -1,4 +1,4 @@
-# Stage 1455 — AutonomousEvidenceAndAccountability
+# Stage 1455: AutonomousEvidenceAndAccountability
 
 # Autonomous evidence and accountability (Stage 1455) -- bridge/interface
 

@@ -90,7 +90,7 @@ remains open (below).
   owed increment is all receivables growth.
 - `negative_recognition_does_not_pin_share_or_price`
   (derived): same book/dates/gates/transition, different
-  share, different claim wherever payoff is nonzero — share,
+  share, different claim wherever payoff is nonzero, share,
   holder and state prices are formation inputs.
 - `negative_unspanned_price_not_unique` (1197): outside the
   span, price `1/2` versus `1/4`, unpinned.
@@ -163,7 +163,7 @@ any number about a real economy.
   (its section variables do not occur in its statement).
 - Imports: `ContingentComputePaymentRights`,
   `ComputeEventRevenueLedger`, `ESCBookBudgetDynamics`,
-  `EscFinancedProject`, `EscReplacementAndDistribution` —
+  `EscFinancedProject`, `EscReplacementAndDistribution`,
   large transitive cone; build time, not correctness, is
   the risk there.
 
