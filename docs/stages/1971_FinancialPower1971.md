@@ -1,5 +1,7 @@
 # Stage 1971: FinancialPower1971
 
+**Status: PARTIAL (conditional).** Terms are stipulated; credit assessment, interest-free contract structure, default and real capital allocation are OPEN. Counts 0/2/10 unchanged. Merged to main; not a tagged release.
+
 Module: `FinancialPower1971.lean` (rebuild1969-1976, Wave II material and
 economic power). Label: **PARTIAL** (conditional; in-model legs
 proved, gaps in fields 5/8/12). Counts 0 closed-conditional /

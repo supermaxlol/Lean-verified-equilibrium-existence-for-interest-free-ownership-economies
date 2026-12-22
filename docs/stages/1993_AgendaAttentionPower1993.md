@@ -1,5 +1,7 @@
 # Stage 1993: AgendaAttentionPower (Wave V, PARTIAL)
 
+**Status: PARTIAL (conditional).** Agenda membership proved in-model over a supplied agenda and slot bound; who sets real agendas, attention magnitude and normative legitimacy of the selection are OPEN. Counts 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL unchanged. Merged to main; not a tagged release.
+
 Plan confirmation (FULL_PLAN_1961_2040_RECOVERED.md, Wave V
 1993-2000, read verbatim entire with ROIE_SPECIFICATION.md):
 1993 `AgendaAttentionPower`, control over which problems, issues and decisions receive attention. Wave objective: formalise how power

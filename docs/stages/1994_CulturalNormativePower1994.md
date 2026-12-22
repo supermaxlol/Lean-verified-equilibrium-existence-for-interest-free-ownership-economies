@@ -1,5 +1,7 @@
 # Stage 1994: CulturalNormativePower (Wave V, PARTIAL)
 
+**Status: PARTIAL (conditional).** Norm membership proved in-model over a supplied profile; how norms form, whose values they are, and whether they are legitimate are OPEN (normative validity established by no programme, ROIE Section 13). Counts 0/2/10 unchanged. Merged to main; not a tagged release.
+
 Plan confirmation (FULL_PLAN_1961_2040_RECOVERED.md, Wave V
 1993-2000, read verbatim entire with ROIE_SPECIFICATION.md):
 1994 `CulturalNormativePower`, influence over social norms, values, legitimacy and accepted conduct. Wave objective: formalise how power

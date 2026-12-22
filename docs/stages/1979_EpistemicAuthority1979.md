@@ -1,5 +1,7 @@
 # Stage 1979: EpistemicAuthority1979
 
+**Status: PARTIAL (conditional).** Rule-dependence is proved in-model; which rulebooks are legitimate, who may issue them and appeal against exclusion are OPEN (contestability 1837–1844). Counts 0/2/10 unchanged. Merged to main; not a tagged release.
+
 Module: `EpistemicAuthority1979.lean` (rebuild1977-1984, Wave III informational/epistemic
 power). Label: **PARTIAL** (conditional; in-model legs proved, gaps in
 fields 5/8/12). Counts 0 closed-conditional / 2 NEGATIVE-bounded /

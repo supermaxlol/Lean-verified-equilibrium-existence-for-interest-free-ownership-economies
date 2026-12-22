@@ -1,5 +1,7 @@
 # Stage 1983: EpistemicDependencyAndOpacity1983
 
+**Status: PARTIAL (conditional).** Sole-provider and opacity statuses proved in-model; real substitutability, provider switching costs and process inspectability in deployed systems are OPEN. Counts 0/2/10 unchanged. Merged to main; not a tagged release.
+
 Module: `EpistemicDependencyAndOpacity1983.lean` (rebuild1977-1984, Wave III informational/epistemic
 power). Label: **PARTIAL** (conditional; in-model legs proved, gaps in
 fields 5/8/12). Counts 0 closed-conditional / 2 NEGATIVE-bounded /

@@ -1,5 +1,7 @@
 # Stage 1969: ProductivePower1969
 
+**Status: PARTIAL (conditional).** Capacities are stipulated Nat stocks on the canonical path; how labour, technology and energy are produced, priced or maintained, and any real firm's capacity, are OPEN. Counts 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL unchanged. Merged to main; not a tagged release.
+
 Module: `ProductivePower1969.lean` (rebuild1969-1976, Wave II material and
 economic power). Label: **PARTIAL** (conditional; in-model legs
 proved, gaps in fields 5/8/12). Counts 0 closed-conditional /

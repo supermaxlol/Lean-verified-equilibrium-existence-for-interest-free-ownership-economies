@@ -1,5 +1,7 @@
 # Stage 2024: PowerDistributionViabilityCapstone (Wave VIII, PARTIAL)
 
+**Status: PARTIAL (conditional).** The core theorem is proved in-model over stipulated determinant indices and a stipulated output proxy (wealth component); deriving output from production, determinants from the economy, and any normative viability threshold are OPEN. No unconditional joint equilibrium and no legitimacy claim. Counts 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL unchanged. Merged to main; not a tagged release.
+
 Plan confirmation (FULL_PLAN_1961_2040_RECOVERED.md, Wave VIII
 2017-2024, read verbatim entire with ROIE_SPECIFICATION.md):
 2024 `PowerDistributionViabilityCapstone`, distribution and viability capstone; core theorem. Wave objective: determine how power

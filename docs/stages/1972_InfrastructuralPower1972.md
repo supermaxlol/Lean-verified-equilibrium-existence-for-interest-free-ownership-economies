@@ -1,5 +1,7 @@
 # Stage 1972: InfrastructuralPower1972
 
+**Status: PARTIAL (conditional).** Access lists are stipulated; how access is priced, contested or made interoperable is OPEN (Waves VII and IX). Counts 0/2/10 unchanged. Merged to main; not a tagged release.
+
 Module: `InfrastructuralPower1972.lean` (rebuild1969-1976, Wave II material and
 economic power). Label: **PARTIAL** (conditional; in-model legs
 proved, gaps in fields 5/8/12). Counts 0 closed-conditional /

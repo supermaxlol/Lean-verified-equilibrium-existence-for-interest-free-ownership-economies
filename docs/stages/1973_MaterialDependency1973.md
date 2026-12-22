@@ -1,5 +1,7 @@
 # Stage 1973: MaterialDependency1973
 
+**Status: PARTIAL (conditional).** Needs and alternative counts are stipulated; how alternatives are created, priced or made interoperable is OPEN. Counts 0/2/10 unchanged. Merged to main; not a tagged release.
+
 Module: `MaterialDependency1973.lean` (rebuild1969-1976, Wave II material and
 economic power). Label: **PARTIAL** (conditional; in-model legs
 proved, gaps in fields 5/8/12). Counts 0 closed-conditional /

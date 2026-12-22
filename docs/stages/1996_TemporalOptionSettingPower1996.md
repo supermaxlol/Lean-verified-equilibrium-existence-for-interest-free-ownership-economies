@@ -1,5 +1,7 @@
 # Stage 1996: TemporalOptionSettingPower (Wave V, PARTIAL)
 
+**Status: PARTIAL (conditional).** Waiting arithmetic proved in-model over supplied reserves, expenses and price; price formation, uncertainty and bargaining outcomes are OPEN. Counts 0/2/10 unchanged. Merged to main; not a tagged release.
+
 Plan confirmation (FULL_PLAN_1961_2040_RECOVERED.md, Wave V
 1993-2000, read verbatim entire with ROIE_SPECIFICATION.md):
 1996 `TemporalOptionSettingPower`, control over time, waiting capacity, uncertainty and available future options; reserves/wait vs forced sale at the same price. Wave objective: formalise how power

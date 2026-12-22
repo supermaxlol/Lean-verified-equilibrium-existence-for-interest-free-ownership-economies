@@ -1,5 +1,7 @@
 # Stage 1984: EpistemicPowerCapstone1984
 
+**Status: PARTIAL (conditional).** Integration proved in-model; material magnitude, normative legitimacy and empirical adequacy are OPEN. Counts 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL unchanged. Merged to main; not a tagged release.
+
 Module: `EpistemicPowerCapstone1984.lean` (rebuild1977-1984, Wave III informational/epistemic
 power). Label: **PARTIAL** (conditional; in-model legs proved, gaps in
 fields 5/8/12). Counts 0 closed-conditional / 2 NEGATIVE-bounded /

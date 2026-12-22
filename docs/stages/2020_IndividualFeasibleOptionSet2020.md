@@ -1,5 +1,7 @@
 # Stage 2020: IndividualFeasibleOptionSet (Wave VIII, PARTIAL)
 
+**Status: PARTIAL (conditional).** Option thresholds are stipulated indices; deriving them from prices, contracts, health and institutions, and any welfare reading of Omega size, are OPEN. Counts 0/2/10 unchanged. Merged to main; not a tagged release.
+
 Plan confirmation (FULL_PLAN_1961_2040_RECOVERED.md, Wave VIII
 2017-2024, read verbatim entire with ROIE_SPECIFICATION.md):
 2020 `IndividualFeasibleOptionSet`, individual feasible option set Omega = f(W, R, C, A, H, T). Wave objective: determine how power
