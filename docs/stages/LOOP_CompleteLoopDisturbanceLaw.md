@@ -17,3 +17,27 @@ OWRV's general survival theorem needs a hidden changing regime, candidate post-c
 prior floor and Chernoff separation `β < 1`. ESC's disturbances have no hidden regime, and the
 maintenance action survives every disturbance without detection, so those hypotheses are not
 used.
+
+## Assumptions
+
+### `institution_survives_forever`
+
+#### Primitives
+
+- The disturbance path is given [P].
+- The condition `for every history and disturbance, 0 ≤ P h ω` holds [hP0].
+- The condition `for every history, ∑ ω, P h ω = 1` holds [hP1].
+- The starting institutional state is given [x0].
+- The starting institution is viable [hx0].
+
+### `chain_survives_forever`
+
+#### Primitives
+
+- The disturbance path is given [P].
+- The condition `for every history and disturbance, 0 ≤ P h ω` holds [hP0].
+- The condition `for every history, ∑ ω, P h ω = 1` holds [hP1].
+
+#### Supplied, not derived
+
+- The disturbance path is given [hc].

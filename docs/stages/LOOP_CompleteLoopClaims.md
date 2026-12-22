@@ -20,3 +20,43 @@ Each date's market for existing claims is read as an instance of E1
 Why the exact case is proved directly: E1 requires positive next-date income outside the claims. The
 complete core's owners have none, and there book value is set by the issuer
 (`CompleteLoopJoins.b2_claim_price`), not by exchange of a fixed supply.
+
+## Assumptions
+
+### `date_market_exists`
+
+#### Primitives
+
+- The value `H` is given [H].
+- The index set has the stated finite or nonempty structure [[Fintype H]].
+- The index set has the stated finite or nonempty structure [[Nonempty H]].
+- The value `β W` is given [β W].
+- The value `g ι` is given [g ι].
+- The condition `for every owner, 0 < β i` holds [hβ].
+- The condition `for every owner, β i < 1` holds [hβ1].
+- The condition `for every owner, 0 < W i` holds [hW].
+- The condition `0 < g` holds [hg].
+- The condition `0 < ι` holds [hι].
+
+### `price_tendsto_book_value`
+
+#### Primitives
+
+- The value `β g W` is given [β g W].
+- The condition `0 < β` holds [hβ].
+- The condition `0 < g` holds [hg].
+- The condition `0 < W` holds [hW].
+
+### `book_value_exact`
+
+#### Primitives
+
+- The value `H` is given [H].
+- The index set has the stated finite or nonempty structure [[Fintype H]].
+- The index set has the stated finite or nonempty structure [[Nonempty H]].
+- The value `β W` is given [β W].
+- The value `g` is given [g].
+- The condition `for every owner, 0 < β i` holds [hβ].
+- The condition `for every owner, β i < 1` holds [hβ1].
+- The condition `for every owner, 0 < W i` holds [hW].
+- The condition `0 < g` holds [hg].

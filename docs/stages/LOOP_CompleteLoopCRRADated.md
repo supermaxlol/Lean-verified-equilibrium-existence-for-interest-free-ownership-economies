@@ -14,3 +14,56 @@ Reuses Stage 768 (`CRRAValueIteration.T_hom`, `attain`, `obj_hom`) one date at a
 | `step_bellman` | One date of the problem for any return and continuation `z₁^σ`: value `(1+ρz₁)^σ`, saving fraction `ρz₁/(1+ρz₁)`. Reused by the finite-horizon equilibrium. |
 | `sOpt_const` | At a constant return the dated rule is Stage 1178's `savingShare`. |
 | `constant_rule_fails_NEGATIVE` | `σ = 2`, `β = 1/4`, return 4 then 1: optimal fraction `1/3`, constant-return rule `1/4`, strictly lower value. |
+
+## Assumptions
+
+### `dated_crra_bellman`
+
+#### Primitives
+
+- The value `t` is given [t].
+- The value `W` is given [W].
+- The condition `0 < W` holds [hW].
+
+#### group unsure
+
+- The return path discount conditions hold [H].
+
+### `step_bellman`
+
+#### Primitives
+
+- The condition `0 < σ` holds [hσ].
+- The condition `σ ≠ 1` holds [hσ1].
+- The condition `0 < β` holds [hβ].
+- The condition `0 < R` holds [hR].
+- The value `W` is given [W].
+- The condition `0 < W` holds [hW].
+
+#### Conditions on size
+
+- The condition `β * R ^ (1 - σ) < 1` holds [hk].
+
+#### Supplied, not derived
+
+- The value `σ β R z1` is given [σ β R z1].
+- The condition `0 < z1` holds [hz1].
+
+### Bundled fields
+
+#### `PathHyp`
+
+##### Primitives
+
+- Curvature is positive [PathHyp.σ_pos].
+- Curvature is not one [PathHyp.σ_ne_one].
+- Patience is positive [PathHyp.β_pos].
+
+##### Conditions on size
+
+- Uniform discount bound is below one [PathHyp.k_lt_one].
+- Every discounted return factor is at most the bound [PathHyp.bound].
+
+##### Supplied, not derived
+
+- Every return is positive [PathHyp.R_pos].

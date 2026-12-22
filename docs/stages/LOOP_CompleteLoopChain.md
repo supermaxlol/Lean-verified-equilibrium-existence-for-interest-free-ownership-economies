@@ -24,3 +24,64 @@ CRRA owners in `CompleteLoopChainCRRA` (`crra_chain_closes`), binding compute ca
 changing return and varying funding in `CompleteLoopSavingWorkers` (`saving_chain_closes`, full
 depreciation). The three are separate chains: one path with CRRA owners and saving workers together
 is not built.
+
+## Assumptions
+
+### `chain_closes`
+
+#### Primitives
+
+- The economy primitives are given [P].
+- The primitives are regular [hP].
+- The condition `for every owner, P.β i < 1` holds [hβ1].
+- The value `m M` is given [m M].
+- The value `u` is given [u].
+- The starting institutional state is given [x0].
+- The starting institution is viable [hx0].
+- The disturbance path is given [d].
+
+#### Conditions on size
+
+- Capital starts in the band and the band is preserved [hB].
+- Compute demand at unit cost fits capacity at the band top [hD].
+- The levy share fits inside the wage share [hLevy].
+
+### Bundled fields
+
+#### `Band`
+
+##### Conditions on size
+
+- Lower capital edge is positive [Band.m_pos].
+- Lower edge is at most starting capital [Band.m_le].
+- Starting capital is at most upper edge [Band.le_M].
+- Saving from resources at upper edge stays below upper edge [Band.top].
+- Saving from resources at lower edge stays above lower edge [Band.bot].
+
+#### `DemandAtBand`
+
+##### Conditions on size
+
+- Compute demand at unit cost at the band top fits total capacity [DemandAtBand.demand_fits].
+
+#### `Regular`
+
+##### Primitives
+
+- Every patience is positive [Regular.β_pos].
+- Productivity is positive [Regular.A_pos].
+- Capital share is positive [Regular.α_pos].
+- Capital share is below one [Regular.α_lt_one].
+- Depreciation is at most one [Regular.δ_le_one].
+- Starting capital is positive [Regular.K0_pos].
+- Starting ownership shares are positive [Regular.x0_pos].
+- Starting ownership shares sum to one [Regular.x0_sum].
+- Labour supply is positive [Regular.Lbar_pos].
+- Compute share is positive [Regular.γ_pos].
+- Compute share is below one [Regular.γ_lt_one].
+- Unit compute cost is positive [Regular.unitCost_pos].
+- Compute capacities are nonnegative [Regular.cap_nonneg].
+
+##### Conditions on size
+
+- Total compute capacity is positive [Regular.cap_pos].

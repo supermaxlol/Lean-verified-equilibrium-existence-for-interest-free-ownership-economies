@@ -47,3 +47,86 @@ price, ballot, saving rate `κ*`, levy equal to real funding.
 - `complete_fails_without_capacity` (drops `PriceCapacity`): capacity `1/2`; the price fails at
   date zero.
 - `free_map_not_unique_NEGATIVE` (drops the anchor at the primitives): two distinct fixed points.
+
+## Assumptions
+
+### `loop_closes_quantities`
+
+#### Primitives
+
+- The economy primitives are given [P].
+- The primitives are regular [hP].
+- The condition `for every owner, P.β i < 1` holds [hβ1].
+- The value `u` is given [u].
+- The starting institutional state is given [x0].
+- The starting institution is viable [hx0].
+- The disturbance path is given [d].
+
+#### Conditions on size
+
+- The levy share fits inside the wage share [hLevy].
+
+### `loop_closes_complete`
+
+#### Primitives
+
+- The economy primitives are given [P].
+- The primitives are regular [hP].
+- The condition `for every owner, P.β i < 1` holds [hβ1].
+- The value `u` is given [u].
+- The starting institutional state is given [x0].
+- The starting institution is viable [hx0].
+- The disturbance path is given [d].
+
+#### Conditions on size
+
+- Demand at unit cost fits capacity and discounted growth is at most one [hCap].
+- The levy share fits inside the wage share [hLevy].
+
+### `joint_fixed_point`
+
+#### Primitives
+
+- The economy primitives are given [P].
+- The primitives are regular [hP].
+- The condition `for every owner, P.β i < 1` holds [hβ1].
+- The value `u` is given [u].
+- The starting institutional state is given [x0].
+- The starting institution is viable [hx0].
+- The disturbance path is given [d].
+
+#### Conditions on size
+
+- Demand at unit cost fits capacity and discounted growth is at most one [hCap].
+- The levy share fits inside the wage share [hLevy].
+
+### Bundled fields
+
+#### `PriceCapacity`
+
+##### Conditions on size
+
+- Every discounted growth factor is at most one [PriceCapacity.growth_bound].
+- Compute demand at unit cost at starting capital fits total capacity [PriceCapacity.demand_fits].
+
+#### `Regular`
+
+##### Primitives
+
+- Every patience is positive [Regular.β_pos].
+- Productivity is positive [Regular.A_pos].
+- Capital share is positive [Regular.α_pos].
+- Capital share is below one [Regular.α_lt_one].
+- Depreciation is at most one [Regular.δ_le_one].
+- Starting capital is positive [Regular.K0_pos].
+- Starting ownership shares are positive [Regular.x0_pos].
+- Starting ownership shares sum to one [Regular.x0_sum].
+- Labour supply is positive [Regular.Lbar_pos].
+- Compute share is positive [Regular.γ_pos].
+- Compute share is below one [Regular.γ_lt_one].
+- Unit compute cost is positive [Regular.unitCost_pos].
+- Compute capacities are nonnegative [Regular.cap_nonneg].
+
+##### Conditions on size
+
+- Total compute capacity is positive [Regular.cap_pos].

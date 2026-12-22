@@ -2,7 +2,7 @@
 
 Module: `CompleteLoopJoins.lean`. Label: **PROVED** for W3, W4, B1, B5 and the claim-price part
 of B2. Reading each date's claim market as an instance of the two-date existence results is
-OPEN. Author: Shehzad Ahmed.
+PROVED in `CompleteLoopClaims.date_market_exists`. Author: Shehzad Ahmed.
 
 The interface map (19 Dec) lists five joins that no stage delivered. Each is built here on the
 complete cores, with a witness and a NEGATIVE.
@@ -28,3 +28,141 @@ complete cores, with a witness and a NEGATIVE.
 
 Reversed choice: the compute price pinned at unit cost (with `PriceCapacity` to keep it
 consistent). Old version's NEGATIVE: `CompleteLoopCore.complete_fails_without_capacity`.
+
+## Assumptions
+
+### `kern_eq_successorKernel`
+
+#### Supplied, not derived
+
+- The equilibrium parameters are given [par].
+- The governance menu is given [menu].
+- The domain bounds are given [b].
+
+### `kernel_recursive`
+
+#### Primitives
+
+- The condition `ESCBookBudgetDynamics.EndogenousState I P J` holds [s].
+
+#### Supplied, not derived
+
+- The equilibrium parameters are given [par].
+- The governance menu is given [menu].
+- The domain bounds are given [b].
+- The condition `s ∈ SuccessorViabilityKernel (P := P) par menu b` holds [hs].
+
+### `complete_start_in_kernel`
+
+#### Primitives
+
+- The economy primitives are given [P].
+- The primitives are regular [hP].
+- The starting institutional state is given [x0].
+- The starting institution is viable [hx0].
+
+#### Conditions on size
+
+- Demand at unit cost fits capacity and discounted growth is at most one [hCap].
+
+### `clearing_at`
+
+#### Primitives
+
+- The economy primitives are given [P].
+- The primitives are regular [hP].
+- The value `K` is given [K].
+- The condition `0 < K` holds [hK].
+
+### `b1_loop_closes`
+
+#### Primitives
+
+- The economy primitives are given [P].
+- The primitives are regular [hP].
+- The condition `for every owner, P.β i < 1` holds [hβ1].
+- The value `u` is given [u].
+- The starting institutional state is given [x0].
+- The starting institution is viable [hx0].
+- The disturbance path is given [d].
+
+#### Conditions on size
+
+- The levy share fits inside the wage share [hLevy].
+
+### `w4_rent_upkeep`
+
+#### Primitives
+
+- The economy primitives are given [P].
+- The primitives are regular [hP].
+- The value `t` is given [t].
+- The value `q δB r X` is given [q δB r X].
+- The condition `0 < q` holds [hq].
+- The condition `0 ≤ δB` holds [hd].
+- The condition `0 ≤ X` holds [hX].
+- The condition `0 ≤ r` holds [hr].
+
+### `b5_same_path`
+
+#### Primitives
+
+- The economy primitives are given [P].
+- The primitives are regular [hP].
+- The condition `P.δ = 1` holds [hδ].
+- The value `b` is given [b].
+- The condition `for every owner, P.β i = b` holds [hβ].
+- The value `t` is given [t].
+
+### `b5_converges`
+
+#### Primitives
+
+- The economy primitives are given [P].
+- The primitives are regular [hP].
+- The condition `P.δ = 1` holds [hδ].
+- The value `b` is given [b].
+- The condition `for every owner, P.β i = b` holds [hβ].
+
+#### Conditions on size
+
+- The condition `P.α + P.γ < 1` holds [hαγ].
+
+### `b2_claim_price`
+
+#### Primitives
+
+- The value `I κ J` is given [I κ J].
+- The economy primitives are given [P].
+- The value `q` is given [q].
+
+### Bundled fields
+
+#### `PriceCapacity`
+
+##### Conditions on size
+
+- Every discounted growth factor is at most one [PriceCapacity.growth_bound].
+- Compute demand at unit cost at starting capital fits total capacity [PriceCapacity.demand_fits].
+
+#### `Regular`
+
+##### Primitives
+
+- Every patience is positive [Regular.β_pos].
+- Productivity is positive [Regular.A_pos].
+- Capital share is positive [Regular.α_pos].
+- Capital share is below one [Regular.α_lt_one].
+- Depreciation is at most one [Regular.δ_le_one].
+- Starting capital is positive [Regular.K0_pos].
+- Starting ownership shares are positive [Regular.x0_pos].
+- Starting ownership shares sum to one [Regular.x0_sum].
+- Labour supply is positive [Regular.Lbar_pos].
+- Compute share is positive [Regular.γ_pos].
+- Compute share is below one [Regular.γ_lt_one].
+- Unit compute cost is positive [Regular.unitCost_pos].
+- Compute capacities are nonnegative [Regular.cap_nonneg].
+
+##### Conditions on size
+
+- Total compute capacity is positive [Regular.cap_pos].

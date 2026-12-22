@@ -40,3 +40,123 @@ On the Stage 1862 institution funding is `4 * adminCost`, a fixed amount. With p
 the indexed condition holds only where capital stays bounded below, which with fixed capacity is
 the knife edge. Indexing costs to output is a model change, made in `CompleteLoopCore`.
 Workers hold no claims on this core; Stage 1131's NEGATIVE stands.
+
+## Assumptions
+
+### `settlement_exact_iff_pinned`
+
+#### Primitives
+
+- The index set has the stated finite or nonempty structure [[Nonempty I]].
+- The economy primitives are given [P].
+- The primitives are regular [hP].
+- The value `k` is given [k].
+
+### `capital_law_sums_optimal_saving`
+
+#### Primitives
+
+- The index set has the stated finite or nonempty structure [[Nonempty I]].
+- The economy primitives are given [P].
+- The primitives are regular [hP].
+- The value `t` is given [t].
+
+### `owner_bellman`
+
+#### Primitives
+
+- The index set has the stated finite or nonempty structure [[Nonempty I]].
+- The economy primitives are given [P].
+- The primitives are regular [hP].
+- The condition `for every owner, P.β i < 1` holds [hβ1].
+- The value `t` is given [t].
+- The condition `I` holds [i].
+
+### `successor_optimal_iff_equal_patience`
+
+#### Primitives
+
+- The index set has the stated finite or nonempty structure [[Nonempty I]].
+- The economy primitives are given [P].
+- The primitives are regular [hP].
+- The value `K` is given [K].
+- The condition `0 < K` holds [hK].
+- The value `x` is given [x].
+- The condition `for every owner, 0 < x i` holds [hx].
+- The condition `(∑ i, x i) = 1` holds [hxsum].
+
+### `knife_edge_forced_any_policy`
+
+#### Primitives
+
+- The index set has the stated finite or nonempty structure [[Nonempty I]].
+- The economy primitives are given [P].
+- The primitives are regular [hP].
+- The condition `I` holds [i].
+- The value `r` is given [r].
+- The value `f` is given [f].
+- The value `R0` is given [R0].
+- The condition `at every date, 0 ≤ policyStock P R0 r f t` holds [hstock].
+
+#### Conditions on size
+
+- The condition `for every household, j ≠ i → P.β j < P.β i` holds [hmax].
+- The condition `at every date, r t ≤ 1` holds [hr].
+- The condition `at every date, 1 ≤ f t` holds [hfloor].
+- The dated price has slack capacity [hPrice].
+
+### `loop_closes_fixed_capacity_indexed`
+
+#### Primitives
+
+- The index set has the stated finite or nonempty structure [[Nonempty I]].
+- The economy primitives are given [P].
+- The primitives are regular [hP].
+- The value `R0 B` is given [R0 B].
+- The condition `0 ≤ R0` holds [hR0].
+- The condition `R0 ≤ B` holds [hR0B].
+- The starting institutional state is given [x0].
+- The starting institution is viable [hx0].
+- The disturbance path is given [d].
+- The value `φ` is given [φ].
+
+#### Conditions on size
+
+- Demand at unit cost fits capacity and discounted growth is at most one [hCap].
+- Saving stays within investment [hD].
+
+#### Supplied, not derived
+
+- Retention covers the indexed funding share [hcov].
+- Institutional funding is indexed to output [hidx].
+
+### Bundled fields
+
+#### `PriceCapacity`
+
+##### Conditions on size
+
+- Every discounted growth factor is at most one [PriceCapacity.growth_bound].
+- Compute demand at unit cost at starting capital fits total capacity [PriceCapacity.demand_fits].
+
+#### `Regular`
+
+##### Primitives
+
+- Every patience is positive [Regular.β_pos].
+- Productivity is positive [Regular.A_pos].
+- Capital share is positive [Regular.α_pos].
+- Capital share is below one [Regular.α_lt_one].
+- Depreciation is at most one [Regular.δ_le_one].
+- Starting capital is positive [Regular.K0_pos].
+- Starting ownership shares are positive [Regular.x0_pos].
+- Starting ownership shares sum to one [Regular.x0_sum].
+- Labour supply is positive [Regular.Lbar_pos].
+- Compute share is positive [Regular.γ_pos].
+- Compute share is below one [Regular.γ_lt_one].
+- Unit compute cost is positive [Regular.unitCost_pos].
+- Compute capacities are nonnegative [Regular.cap_nonneg].
+
+##### Conditions on size
+
+- Total compute capacity is positive [Regular.cap_pos].

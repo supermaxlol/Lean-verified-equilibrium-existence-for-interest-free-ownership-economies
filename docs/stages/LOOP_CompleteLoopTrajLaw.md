@@ -10,3 +10,20 @@ Module: `CompleteLoopTrajLaw.lean`. Label: **PROVED** for finite i.i.d. shocks, 
 | `infinitePi_eq_trajLaw` | Every i.i.d. law on a finite alphabet, the form ESC's share laws (Stages 613-615) use, is OWRV's trajectory measure of its point masses. |
 | `b4_witness` | Two equally likely shocks. |
 | `persistent_shocks_NEGATIVE` | First shock uniform, later shocks repeat it: the cylinder `{ω 0 = 0, ω 1 = 1}` has probability 0 under `trajLaw`, 1/4 under the product of the first-step law. ESC's 613-615 laws do not apply to OWRV's reactive environments. |
+
+## Assumptions
+
+### `trajLaw_const_eq_infinitePi`
+
+#### Primitives
+
+- The value `p` is given [p].
+- The condition `∀ ω, 0 ≤ p ω` holds [hp0].
+- The condition `∑ ω, p ω = 1` holds [hp1].
+
+### `infinitePi_eq_trajLaw`
+
+#### Primitives
+
+- The value `ν` is given [ν].
+- The shock law is a probability measure [[IsProbabilityMeasure ν]].

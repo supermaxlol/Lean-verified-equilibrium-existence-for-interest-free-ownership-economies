@@ -25,3 +25,92 @@ linear equation with one root.
 
 Not built: depreciation below one, and the mixed case where impatient workers sit at the
 no-borrowing limit while others save.
+
+## Assumptions
+
+### `log_plan_optimal`
+
+#### Primitives
+
+- The value `β` is given [β].
+- The value `R Om y Fs c F` is given [R Om y Fs c F].
+- The condition `0 < β` holds [hβ].
+- The condition `β < 1` holds [hβ1].
+- The condition `at every date, 0 < R t` holds [hR].
+- The condition `at every date, 0 < Om t` holds [hOm].
+- The value `T` is given [T].
+
+#### Supplied, not derived
+
+- The condition `at every date, Om (t + 1) = β * R (t + 1) * Om t` holds [hgrow].
+- The condition `at every date, (1 - β) * Om t + Fs (t + 1) = R t * Fs t + y t` holds [hbs].
+- The condition `at every date, R t * Fs t ≤ Om t` holds [hcap].
+- The condition `F 0 = Fs 0` holds [hF0].
+- The condition `at every date, 0 ≤ F t` holds [hFn].
+- The condition `at every date, t < T → 0 < c t` holds [hc].
+- The condition `at every date, t < T → c t + F (t + 1) = R t * F t + y t` holds [hb].
+
+### `humanWealth_fixed_point`
+
+#### Primitives
+
+- The economy primitives are given [P].
+- The value `ℓ` is given [ℓ].
+- The value `v` is given [v].
+
+#### Conditions on size
+
+- The value `lam` is given [lam].
+- The saving worker regularity, depreciation, labour and levy conditions hold [h].
+
+### `saving_workers_close`
+
+#### Primitives
+
+- The economy primitives are given [P].
+- The value `ℓ` is given [ℓ].
+
+#### Conditions on size
+
+- The value `lam` is given [lam].
+- The saving worker regularity, depreciation, labour and levy conditions hold [h].
+
+### `saving_chain_closes`
+
+#### Primitives
+
+- The economy primitives are given [P].
+- The value `ℓ` is given [ℓ].
+- The value `u` is given [u].
+- The starting institutional state is given [x0].
+- The disturbance path is given [d].
+- The condition `0 ≤ u` holds [hu].
+- The starting institution is viable [hx0].
+- Labour sits only with most patient households [hPL].
+
+#### Conditions on size
+
+- The saving worker regularity, depreciation, labour and levy conditions hold [h].
+
+### Bundled fields
+
+#### `PatientLabour`
+
+##### Primitives
+
+- Every household with labour is most patient [PatientLabour.patient_labour].
+
+#### `SHyp`
+
+##### Primitives
+
+- Regular primitives hold, expanded under Regular [SHyp.reg].
+- Depreciation is full [SHyp.δ_one].
+- Every patience is below one [SHyp.β_lt_one].
+- Labour shares are nonnegative [SHyp.ℓ_nonneg].
+- Labour shares sum to one [SHyp.ℓ_sum].
+
+##### Conditions on size
+
+- Levy share is nonnegative at every date [SHyp.lam_nonneg].
+- Capital, compute and levy shares sum below one at every date [SHyp.lam_lt].
