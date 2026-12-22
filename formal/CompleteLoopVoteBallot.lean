@@ -297,18 +297,19 @@ theorem sg_neg (n : ℕ) (r : ℝ) : sg n (-r) = -sg n r := by
   unfold sg; rw [mul_neg, abs_neg, neg_div]
 
 /-- A household that gains votes in full in the limit. -/
-theorem sg_tendsto {d : ℕ → ℝ} {d0 : ℝ} (hd : Tendsto d atTop (𝓝 d0)) (h0 : 0 < d0) :
-    Tendsto (fun n => sg n (d n)) atTop (𝓝 1) := by
-  have h1 : Tendsto (fun n : ℕ => (n : ℝ) * d n) atTop atTop :=
-    tendsto_natCast_atTop_atTop.atTop_mul_pos h0 hd
-  have h2 : Tendsto (fun n : ℕ => 1 - (1 + (n : ℝ) * d n)⁻¹) atTop (𝓝 (1 - 0)) :=
+theorem sg_tendsto {N : ℕ → ℕ} (hN : Tendsto N atTop atTop) {d : ℕ → ℝ} {d0 : ℝ}
+    (hd : Tendsto d atTop (𝓝 d0)) (h0 : 0 < d0) :
+    Tendsto (fun n => sg (N n) (d n)) atTop (𝓝 1) := by
+  have h1 : Tendsto (fun n : ℕ => (N n : ℝ) * d n) atTop atTop :=
+    (tendsto_natCast_atTop_atTop.comp hN).atTop_mul_pos h0 hd
+  have h2 : Tendsto (fun n : ℕ => 1 - (1 + (N n : ℝ) * d n)⁻¹) atTop (𝓝 (1 - 0)) :=
     tendsto_const_nhds.sub (tendsto_inv_atTop_zero.comp (tendsto_atTop_add_const_left _ _ h1))
   rw [sub_zero] at h2
   refine h2.congr' ?_
   filter_upwards [h1.eventually_ge_atTop 0] with n hn
   unfold sg
   rw [abs_of_nonneg hn]
-  have : 1 + (n : ℝ) * d n ≠ 0 := by positivity
+  have : 1 + (N n : ℝ) * d n ≠ 0 := by positivity
   field_simp
   ring
 
@@ -333,26 +334,26 @@ theorem clamp_fix_down {lo hi o v : ℝ} (hf : o = clamp lo hi (o + v)) (ho : lo
 omit [DecidableEq I] in
 /-- One side of the ballot: if the smoothed majority does not push further
 in the limit, those who gain hold at most half of the weight. -/
-theorem half_weight {w : ℕ → I → ℝ} {w0 : I → ℝ} {d : ℕ → I → ℝ} {d0 : I → ℝ}
+theorem half_weight {N : ℕ → ℕ} (hN : Tendsto N atTop atTop) {w : ℕ → I → ℝ} {w0 : I → ℝ} {d : ℕ → I → ℝ} {d0 : I → ℝ}
     (hw : ∀ j, Tendsto (fun n => w n j) atTop (𝓝 (w0 j))) (hwn : ∀ n j, 0 ≤ w n j)
     (hd : ∀ j, Tendsto (fun n => d n j) atTop (𝓝 (d0 j)))
-    (hle : ∀ᶠ n in atTop, ∑ j, w n j * sg n (d n j) ≤ 0)
+    (hle : ∀ᶠ n in atTop, ∑ j, w n j * sg (N n) (d n j) ≤ 0)
     (S : Finset I) (hS : ∀ j ∈ S, 0 < d0 j) : 2 * ∑ j ∈ S, w0 j ≤ ∑ j, w0 j := by
   classical
   have hsplit : ∀ f : I → ℝ, ∑ j, f j = ∑ j ∈ S, f j + ∑ j ∈ Sᶜ, f j := fun f =>
     (sum_add_sum_compl S f).symm
-  have hlim : Tendsto (fun n => ∑ j ∈ S, w n j * sg n (d n j) - ∑ j ∈ Sᶜ, w n j) atTop
+  have hlim : Tendsto (fun n => ∑ j ∈ S, w n j * sg (N n) (d n j) - ∑ j ∈ Sᶜ, w n j) atTop
       (𝓝 (∑ j ∈ S, w0 j * 1 - ∑ j ∈ Sᶜ, w0 j)) :=
-    (tendsto_finsetSum _ fun j hj => (hw j).mul (sg_tendsto (hd j) (hS j hj))).sub
+    (tendsto_finsetSum _ fun j hj => (hw j).mul (sg_tendsto hN (hd j) (hS j hj))).sub
       (tendsto_finsetSum _ fun j _ => hw j)
   have hle0 : ∑ j ∈ S, w0 j * 1 - ∑ j ∈ Sᶜ, w0 j ≤ 0 := by
     refine le_of_tendsto hlim ?_
     filter_upwards [hle] with n hn
     rw [hsplit] at hn
-    have : -∑ j ∈ Sᶜ, w n j ≤ ∑ j ∈ Sᶜ, w n j * sg n (d n j) := by
+    have : -∑ j ∈ Sᶜ, w n j ≤ ∑ j ∈ Sᶜ, w n j * sg (N n) (d n j) := by
       rw [← sum_neg_distrib]
       refine sum_le_sum fun j _ => ?_
-      have := (abs_le.mp (sg_abs_le n (d n j))).1
+      have := (abs_le.mp (sg_abs_le (N n) (d n j))).1
       nlinarith [hwn n j]
     linarith
   simp only [mul_one] at hle0
@@ -360,12 +361,12 @@ theorem half_weight {w : ℕ → I → ℝ} {w0 : I → ℝ} {d : ℕ → I → 
   linarith
 
 /-- **The limit of smoothed majority steps is unbeaten (PROVED).** -/
-theorem ballot_limit (rule : VotingRulesOnMenu.VotingRule I) (hq : 1 / 2 ≤ rule.quota)
+theorem ballot_limit {N : ℕ → ℕ} (hN : Tendsto N atTop atTop) (rule : VotingRulesOnMenu.VotingRule I) (hq : 1 / 2 ≤ rule.quota)
     {lo hi : ℝ} {o : ℕ → ℝ} {o0 : ℝ} (ho : Tendsto o atTop (𝓝 o0))
     {x : ℕ → I → ℝ} {x0 : I → ℝ} (hxn : ∀ n j, 0 ≤ x n j) (hx0 : ∀ j, 0 ≤ x0 j)
     (hw : ∀ j, Tendsto (fun n => rule.weights (x n) j) atTop (𝓝 (rule.weights x0 j)))
     {d : ℕ → I → ℝ} {d0 : I → ℝ} (hd : ∀ j, Tendsto (fun n => d n j) atTop (𝓝 (d0 j)))
-    (hfix : ∀ᶠ n in atTop, o n = clamp lo hi (o n + ∑ j, rule.weights (x n) j * sg n (d n j)))
+    (hfix : ∀ᶠ n in atTop, o n = clamp lo hi (o n + ∑ j, rule.weights (x n) j * sg (N n) (d n j)))
     {pay : ℝ → I → ℝ} {o' c : ℝ} (hc : 0 ≤ c) (ho' : o' ∈ Set.Icc lo hi)
     (hpay : ∀ j, pay o' j - pay o0 j ≤ (o' - o0) * (c * d0 j)) :
     ¬ Carries rule x0 pay o' o0 := by
@@ -376,7 +377,7 @@ theorem ballot_limit (rule : VotingRulesOnMenu.VotingRule I) (hq : 1 / 2 ≤ rul
     linarith [hpay j, hpref j hj]
   have hbad : 2 * ∑ j ∈ S, rule.weights x0 j ≤ ∑ j, rule.weights x0 j := by
     rcases lt_trichotomy o' o0 with hlt | heq | hgt
-    · refine half_weight (d := fun n j => -d n j) (d0 := fun j => -d0 j) hw hwn
+    · refine half_weight hN (d := fun n j => -d n j) (d0 := fun j => -d0 j) hw hwn
         (fun j => (hd j).neg) ?_ S fun j hj => ?_
       · filter_upwards [hfix, ho.eventually (lt_mem_nhds (lt_of_le_of_lt ho'.1 hlt))] with n hn hn2
         have := clamp_fix_down hn hn2
@@ -392,7 +393,7 @@ theorem ballot_limit (rule : VotingRulesOnMenu.VotingRule I) (hq : 1 / 2 ≤ rul
         rw [eq_empty_iff_forall_notMem]; intro j hj
         have := hgain j hj; rw [heq] at this; simp at this
       rw [this]; simpa using hw0
-    · refine half_weight hw hwn hd ?_ S fun j hj => ?_
+    · refine half_weight hN hw hwn hd ?_ S fun j hj => ?_
       · filter_upwards [hfix, ho.eventually (gt_mem_nhds (lt_of_lt_of_le hgt ho'.2))] with n hn hn2
         exact clamp_fix_up hn hn2
       · have h1 := hgain j hj
