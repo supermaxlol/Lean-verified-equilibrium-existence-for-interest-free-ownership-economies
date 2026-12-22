@@ -89,8 +89,8 @@ theorem one_chain_witness {d : ℕ → Disturbance} (hd : ∀ t, d t ≠ Disturb
 
 ## Group counts
 
-- Primitives: 53.
-- Conditions on size: 25.
+- Primitives: 54.
+- Conditions on size: 24.
 - Supplied, not derived: 16.
 - Defines the plan being compared: 20.
 - The object the theorem is about: 7.
@@ -151,7 +151,7 @@ theorem one_chain_witness {d : ℕ → Disturbance} (hd : ∀ t, d t ≠ Disturb
 | Primitives | Compute share is below one | Regular.γ_lt_one | stays: preferences, technology or starting state | one_chain_closes; no_borrowing; one_chain_milestone; household_plan_optimal |
 | Primitives | Unit compute cost is positive | Regular.unitCost_pos | stays: preferences, technology or starting state | one_chain_closes; no_borrowing; one_chain_milestone; household_plan_optimal |
 | Primitives | Compute capacities are nonnegative | Regular.cap_nonneg | stays: preferences, technology or starting state | one_chain_closes; no_borrowing; one_chain_milestone; household_plan_optimal |
-| Conditions on size | Total compute capacity is positive | Regular.cap_pos | capital range | one_chain_closes; no_borrowing; one_chain_milestone; household_plan_optimal |
+| Primitives | Total compute capacity is positive | Regular.cap_pos | stays: technology | one_chain_closes; no_borrowing; one_chain_milestone; household_plan_optimal |
 | Primitives | Capital income is positive at positive capital | GBase.F_pos | stays: technology or preferences | one_chain_closes; no_borrowing; one_chain_milestone; household_plan_optimal |
 | Primitives | Capital income does not fall when capital rises | GBase.F_mono | stays: technology or preferences | one_chain_closes; no_borrowing; one_chain_milestone; household_plan_optimal |
 | Primitives | Capital income is continuous at positive capital | GBase.F_cont | stays: technology or preferences | one_chain_closes; no_borrowing; one_chain_milestone; household_plan_optimal |
@@ -182,7 +182,7 @@ theorem one_chain_witness {d : ℕ → Disturbance} (hd : ∀ t, d t ≠ Disturb
 | The object the theorem is about | Capital path starts at starting capital | hEq.1 | stays: equilibrium path definition | no_borrowing; household_plan_optimal |
 | The object the theorem is about | Capital path stays in the capital band at every date | hEq.2.1 | stays: equilibrium path definition | no_borrowing; household_plan_optimal |
 | The object the theorem is about | Next capital equals the one chain saving rate times resources at every date | hEq.2.2 | stays: equilibrium path definition | no_borrowing; household_plan_optimal |
-| Supplied, not derived | Human wealth over capital income is nonnegative and one plus it is at most the bound at every date | hh | single chain | no_borrowing; household_plan_optimal |
+| Supplied, not derived | Human wealth over capital income is nonnegative and one plus it is at most the bound at every date | hh | stays: proved, not assumed. one_chain_exists gives it and one_chain_closes applies it | no_borrowing; household_plan_optimal |
 | Supplied, not derived | All households share one curvature | hσ | no-borrowing | no_borrowing |
 | Supplied, not derived | Every household with labour is most patient | hPL with PatientLabour | no-borrowing | no_borrowing |
 | Conditions on size | Each household with labour starts with enough claims | hstart | no-borrowing | no_borrowing |
@@ -194,7 +194,7 @@ theorem one_chain_witness {d : ℕ → Disturbance} (hd : ∀ t, d t ≠ Disturb
 | Supplied, not derived | Output function equals rationed output | hY | single chain | one_chain_milestone |
 | Supplied, not derived | Levy share path equals the institutional levy path | hlam | votes and levy | one_chain_milestone |
 | Primitives | Starting institution is viable, with evidence, authority, appeal, revision and access | hx0 | stays: starting state | one_chain_milestone |
-| Conditions on size | Wealth weighted saved fraction stays between the lower saving bound and the saved fraction cap at every date | hB | unsure | household_plan_optimal |
+| Conditions on size | Wealth weighted saved fraction stays between the lower saving bound and the saved fraction cap at every date | hB | stays: proved, not assumed. one_chain_exists gives it and one_chain_closes applies it | household_plan_optimal |
 | The object the theorem is about | Household whose plan is tested is given | j (household_plan_optimal) | stays: object the theorem is about | household_plan_optimal |
 | Defines the plan being compared | Horizon for the rival plan is given | T (household_plan_optimal) | stays: defines the plan being compared | household_plan_optimal |
 | Defines the plan being compared | Rival consumption at every date is given | c (household_plan_optimal) | stays: defines the plan being compared | household_plan_optimal |
