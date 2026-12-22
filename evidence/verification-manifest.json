@@ -41182,7 +41182,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_HOURS",
       "source": "formal/CompleteLoopHours.lean",
-      "source_sha256": "5e87e06ebb3a1a8239ce0865d04dfb12b43c3eccff418784b280c9f68a465a74",
+      "source_sha256": "03672539fa8d305db22e3604b693647f2df3f1a52cddbf5b457dbe6b66a21eee",
       "audit_log": "evidence/axioms/CompleteLoopHours.txt",
       "audit_log_sha256": "ba81ea3e8e2e3060a31fcedd8d27296c1f4c4108b50c9085f75f49fc3f08c452",
       "audited_declarations": [

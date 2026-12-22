@@ -20,7 +20,7 @@ hours and levy `λ_t + ν ψ/(1+ψ)`, `ν = 1 - α - γ - τ`.
 | `hours_plan_optimal` | No plan of consumption, hours and claims with the same start, no borrowing and the same prices beats the household's plan over any horizon, up to a tail that tends to zero. |
 | `hours_chain_closes` | An infinite-horizon path with `HoursProps`: best hours; labour clears; the wage is labour's marginal product, less the wage levy; claims clear; budgets; human wealth is the value of net pay less the cost of work; whole-plan optimality; the levy is raised in full; goods balance with actual consumption; consumption exceeds the cost of work; no borrowing under the single chain's conditions. |
 | `chosen_feasible` | A household that never borrows has a feasible plan of its own, so its plan is a best feasible plan. |
-| `hours_chain_milestone` | The milestone chain at every date on the same path, with compute cleared at chosen labour. |
+| `hours_chain_milestone` | The milestone chain at every date on the same path, with compute cleared at chosen labour. The Contracts link is what each household owes, adding up to the levy. Dues are nonnegative when the levy is at least the part on wages. |
 | `hours_le_top` | Hours never exceed hours at the top of the capital range. |
 | `wage_levy_lowers` | A higher wage levy lowers labour, output and every worker's hours at every capital level. |
 | `fixed_hours_limit` | As `ψ` goes to zero, hours at given pay go to one and the cost of work vanishes as a share of output. |

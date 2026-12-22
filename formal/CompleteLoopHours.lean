@@ -60,7 +60,9 @@ its fixed point is reused, not rebuilt.
   full, goods balance with actual consumption, positive consumption, and no
   borrowing under the single chain's conditions.
 - `hours_chain_milestone` (**PROVED**): the milestone chain at every date on
-  the same path, with the institution's levy `lamI`.
+  the same path, with the institution's levy `lamI`. The Contracts link is
+  what each household owes, adding up to the levy. Dues are nonnegative
+  when the levy is at least the part on wages.
 - `hours_le_top` (**PROVED**): hours never exceed hours at the top of the
   capital range, so a daily limit above that level never binds.
 - `wage_levy_lowers` (**PROVED**): a higher wage levy lowers labour, output
@@ -814,6 +816,10 @@ noncomputable def consP (j : I) (t : ℕ) : ℝ :=
 /-- The part of the levy charged by labour share, for household `j`. -/
 noncomputable def headP (j : I) (t : ℕ) : ℝ := ell E j * ((E.lam t - E.τ) * YH E (L t))
 
+/-- What household `j` owes: the levy on its wages plus its head charge. -/
+noncomputable def duesP (j : I) (t : ℕ) : ℝ :=
+  E.τ / (1 - E.P.α - E.P.γ) * grossW E (L t) (LN E (L t)) * E.e j * hoursP E L j t + headP E L j t
+
 /-- Discounted CRRA utility of consumption net of the cost of work. -/
 noncomputable def utilH (j : I) (c n : ℕ → ℝ) (T : ℕ) : ℝ :=
   utilC (E.σ j) (E.P.β j) (fun t => c t - cost E.ψ (E.χ j) (n t)) T
@@ -919,8 +925,7 @@ def HoursProps [DecidableEq J] (E : HEcon I κ J) (L : ℕ → ℝ) : Prop :=
           - headP E L j t)) ∧
       0 ≤ HhL (toEcon E) L t) ∧
     -- the two parts of the levy raise the levy
-    (∑ j, (E.τ / (1 - E.P.α - E.P.γ) * grossW E (L t) (LN E (L t)) * E.e j * hoursP E L j t
-        + headP E L j t) = E.lam t * YH E (L t)) ∧
+    (∑ j, duesP E L j t = E.lam t * YH E (L t)) ∧
     -- goods balance
     ((∑ j, consP E L j t) + L (t + 1) + E.lam t * YH E (L t) + E.P.γ * YH E (L t)
       = YH E (L t) + (1 - E.P.δ) * L t) ∧
@@ -984,7 +989,8 @@ theorem hoursProps_of [DecidableEq J] [Nonempty I] {E : HEcon I κ J} (H : HReg 
   · have h1 := cost_nK_nonneg H hK j
     have h2 := hc j t
     refine ⟨nK_nonneg H hK j, ?_, ?_⟩ <;> unfold consP hoursP <;> linarith
-  · rw [Finset.sum_add_distrib, hhead]
+  · unfold duesP
+    rw [Finset.sum_add_distrib, hhead]
     have : ∀ j, E.τ / (1 - E.P.α - E.P.γ) * grossW E (L t) (LN E (L t)) * E.e j * hoursP E L j t
         = ell E j * (E.τ * YH E (L t)) := fun j => by
       rw [mul_assoc]
@@ -1061,9 +1067,10 @@ def HoursChainAt [DecidableEq J] (E : HEcon I κ J) (u : ℝ) (x0 : Institutiona
   ((instPath x0 d t).spec = x0.spec ∧
     InteroperableUnder (instPath x0 d t).standard (instPath x0 d t).spec
       (instPath x0 d t).financingSpec) ∧
-  -- Contracts: the levy escrowed by ownership share
-  (∑ j, FjL (toEcon E) L j t / L t * (lamI u x0 d t * YH E (L t))
-    = lamI u x0 d t * YH E (L t)) ∧
+  -- Contracts: what each household owes adds up to the levy, and nobody is owed
+  -- anything when the levy is at least the part on wages
+  (∑ j, duesP E L j t = lamI u x0 d t * YH E (L t) ∧
+    (E.τ ≤ lamI u x0 d t → ∀ j, 0 ≤ duesP E L j t)) ∧
   -- Financing
   (lamI u x0 d t * YH E (L t)
     = u * YH E (L t) * ((4 * adminCost (instPath x0 d t) : ℕ) : ℝ)) ∧
@@ -1091,7 +1098,7 @@ theorem hours_chain_of_props [DecidableEq J] {E : HEcon I κ J} (H : HReg E)
     {d : ℕ → Disturbance} (hlam : E.lam = lamI u x0 d) (hx0 : InstitutionalViability x0)
     {L : ℕ → ℝ} (hP : HoursProps E L) (t : ℕ) : HoursChainAt E u x0 d L t := by
   obtain ⟨-, -, hall⟩ := hP
-  obtain ⟨hK, -, ⟨hN, -, -⟩, -, -, hclear, -, -, -, -, hgoods, -⟩ := hall t
+  obtain ⟨hK, -, ⟨hN, -, -⟩, -, -, -, -, -, -, hdues, hgoods, -⟩ := hall t
   have hαγ : E.P.α + E.P.γ < 1 := by linarith [one_sub_ag_pos H]
   have hPt := atL_regular H.reg hN
   obtain ⟨hc, -, -, hnn, hrent⟩ := clearing_at hPt hK
@@ -1099,9 +1106,16 @@ theorem hours_chain_of_props [DecidableEq J] {E : HEcon I κ J} (H : HReg E)
       * (clearPC (atL E.P (LN E (L t))) (L t)).2 = E.P.γ * YH E (L t) :=
     compute_share hPt hαγ hK
   have hviab := instPath_viable x0 hx0 d t
-  refine ⟨rfl, hviab.1, ⟨CompleteLoopChain.spec_instPath x0 d t, hviab.2.1.2.2.2.2.1⟩, ?_, ?_,
+  refine ⟨rfl, hviab.1, ⟨CompleteLoopChain.spec_instPath x0 d t, hviab.2.1.2.2.2.2.1⟩,
+    ⟨by rw [← hlam]; exact hdues, fun hτ j => ?_⟩, ?_,
     ⟨hc, hshare, hnn, hrent⟩, ?_, ⟨hviab, viable_subset_kernel hviab⟩, ?_⟩
-  · rw [← Finset.sum_mul, ← Finset.sum_div, hclear, div_self hK.ne', one_mul]
+  · rw [← hlam] at hτ
+    have hag := one_sub_ag_pos H
+    have hw : 0 < grossW E (L t) (LN E (L t)) :=
+      div_pos (mul_pos hag (outN_pos H hK hN)) hN
+    exact add_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (div_nonneg H.τ_nonneg hag.le) hw.le)
+      (H.e_nonneg j)) (nK_nonneg H hK j)) (mul_nonneg (ell_nonneg H j)
+      (mul_nonneg (sub_nonneg.mpr hτ) (YH_pos H hK).le))
   · unfold lamI
     show u * ((4 * adminCost (instPath x0 d t) : ℕ) : ℝ) * _ = _
     ring
