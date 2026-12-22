@@ -63,6 +63,12 @@ financing is closed until a later levy covers the cost again.
   financing is closed no new claims are issued, so capital only wears out.
   Until the first failure capital follows the equilibrium path. The first
   failure takes it off that path.
+- `nodeProb_sum`, `histProb_traj`, `nodeOpen_child`, `claimLimit_total`
+  (**PROVED**): the same objects on the households' tree of shock histories
+  (`CompleteLoopTree.Hist`). Node chances add up over the next shock and are
+  OWRV probabilities. A node is open exactly when the levy set at its parent
+  covers the cost of its last shock. At a closed node a household carries out
+  at most the undepreciated part of the claims it brought in (`ClaimLimit`).
 - `risk_chain` (**PROVED**): with a levy plan fixed by date, one equilibrium
   capital path serves every shock path. The economy's links hold on it at
   every date, and the whole milestone chain holds up to date `n` with exactly
@@ -88,7 +94,13 @@ financing is closed until a later levy covers the cost again.
   without a failure. Saving under the risk of closure needs the households'
   event tree, which is written elsewhere. `stateAt` and `capOn` live on the
   same kind of tree so that the two can join. `capOn` takes the households'
-  choice on open dates as given.
+  choice as given.
+- `ClaimLimit` is a rule for each household. The institution's rule only
+  blocks new claims, so existing claims could still change hands. That trade
+  is left out here, and `claimLimit_total` shows that the rule implies
+  the limit on the total.
+- The limit needs `δ < 1` to be of use. With full depreciation a closed node
+  carries nothing out, so its children have no capital and no income.
 - The levy rule is given. Votes are to set it.
 - In `risk_chain` the levy plan depends on the date only. A levy that reacts
   to past shocks moves net wages with them, and so needs the event tree too.
@@ -184,7 +196,9 @@ theorem renewed_viable {x0 : InstitutionalState} (hx0 : InstitutionalViability x
     ⟨hcov, hno, hsep, independentVerification_renew hverif _, interoperable_realign hinter,
       hgamma, hb⟩, happ, ⟨⟨[x0.amendment.newRulebook], rfl⟩, ?_, ?_⟩,
     canonical_path_eligible_verifiedA, alternativePathResilience1835_PARTIAL.1,
-    ⟨2, by simp, by decide⟩, witness_1836.2.1⟩
+    ⟨2, by simp,
+      (by decide : canonicalOutcomeVerifiedA [canonicalFacility] 2 = GateOutcome.approved)⟩,
+    witness_1836.2.1⟩
   · show ValidAmendmentProcedure _ _ _ (x0.archive ++ [x0.amendment.newRulebook]) _
     rw [← harchiveEq]; exact hvalid
   · obtain ⟨rb, hrb, hversion⟩ := hrev.2.2
@@ -390,10 +404,10 @@ theorem failChance_eq (h : List S) :
   refine sum_congr rfl fun s _ => ?_
   by_cases hc : Covered e x0 f h s
   · have : (repairCost (stateAt e x0 f h) (e s) : ℝ) ≤ f h (stateAt e x0 f h) := by exact_mod_cast hc
-    rw [if_pos hc, if_neg (by linarith)]
+    rw [ite_eq_left hc, ite_eq_right (by linarith)]
   · have : (f h (stateAt e x0 f h) : ℝ) < repairCost (stateAt e x0 f h) (e s) := by
       exact_mod_cast not_le.mp hc
-    rw [if_neg hc, if_pos (by linarith)]
+    rw [ite_eq_right hc, ite_eq_left (by linarith)]
 
 theorem covered_mass (hP1 : ∀ h, ∑ s, P h s = 1) (h : List S) :
     ∑ s, (if Covered e x0 f h s then P h s else 0) = 1 - failChance e x0 f P h := by
@@ -408,13 +422,13 @@ theorem evalHist_unbroken : ∀ n h,
   | n + 1, h => by
       simp only [evalHist, surv, evalHist_unbroken n]
       by_cases hU : Unbroken e x0 f h
-      · rw [if_pos hU]
+      · rw [ite_eq_left hU]
         refine sum_congr rfl fun s _ => ?_
         by_cases hc : Covered e x0 f h s
-        · rw [if_pos hc, if_pos ⟨hc, hU⟩]
-        · rw [if_neg hc, if_neg fun hh => hc hh.1, mul_zero]
-      · rw [if_neg hU]
-        exact sum_eq_zero fun s _ => by rw [if_neg fun hh => hU hh.2, mul_zero]
+        · rw [ite_eq_left hc, ite_eq_left ⟨hc, hU⟩]
+        · rw [ite_eq_right hc, ite_eq_right fun hh => hc hh.1, mul_zero]
+      · rw [ite_eq_right hU]
+        exact sum_eq_zero fun s _ => by rw [ite_eq_right fun hh => hU hh.2, mul_zero]
 
 variable (hP0 : ∀ h s, 0 ≤ P h s) (hP1 : ∀ h, ∑ s, P h s = 1)
 
@@ -499,10 +513,11 @@ theorem one_sub_surv (n : ℕ) :
     | succ n ih =>
       intro h
       simp only [evalHist]
-      rw [← sum_add_distrib, ← hP1 h]
-      exact sum_congr rfl fun s _ => by rw [← mul_add, ih, mul_one]
+      rw [← sum_add_distrib]
+      refine Eq.trans (sum_congr rfl fun s _ => ?_) (hP1 h)
+      rw [← mul_add, ih, mul_one]
   have := h1 n []
-  rw [evalHist_unbroken, if_pos (show Unbroken e x0 f [] from trivial)] at this
+  rw [evalHist_unbroken, ite_eq_left (show Unbroken e x0 f [] from trivial)] at this
   linarith
 
 theorem worst_le_iff (h : List S) :
@@ -526,7 +541,7 @@ theorem surv_eq_one_iff (n : ℕ) :
     by_contra hc
     have hpos := evalHist_pos hP0 (s :: h)
       (F := fun h => if Unbroken e x0 f h then 0 else 1)
-      (fun h => by split_ifs <;> norm_num) ⟨hs, hr⟩ (by rw [if_neg fun hh => hc hh.1]; norm_num)
+      (fun h => by split_ifs <;> norm_num) ⟨hs, hr⟩ (by rw [ite_eq_right fun hh => hc hh.1]; norm_num)
     rw [one_sub_surv hP0 hP1] at hpos
     have hle : surv e x0 f P n [] ≤ surv e x0 f P (s :: h).length [] :=
       surv_antitone hP0 hP1 [] (by simpa using hn)
@@ -541,7 +556,7 @@ theorem surv_eq_one_iff (n : ℕ) :
         have hn' : h.length < n := by simpa using hn
         exact ⟨(worst_le_iff h).1 (hcov h hr.2 hn') s hr.1, ih hr.2 hn'.le⟩
     have := evalHist_zero hP0 n (F := fun h => if Unbroken e x0 f h then 0 else 1)
-      fun h hr hn => if_pos (hU h hr hn.le)
+      fun h hr hn => ite_eq_left (hU h hr hn.le)
     rw [one_sub_surv hP0 hP1] at this
     linarith
 
@@ -577,8 +592,8 @@ theorem open_chance (hx0 : InstitutionalViability x0) (n : ℕ) :
   rw [← covered_mass hP1]
   refine sum_congr rfl fun s _ => ?_
   by_cases hc : Covered e x0 f h s
-  · rw [if_pos ((viable_cons_iff hx0 h s).2.2 hc), if_pos hc, mul_one]
-  · rw [if_neg fun ho => hc ((viable_cons_iff hx0 h s).2.1 ho), if_neg hc, mul_zero]
+  · rw [ite_eq_left ((viable_cons_iff hx0 h s).2.2 hc), ite_eq_left hc, mul_one]
+  · rw [ite_eq_right fun ho => hc ((viable_cons_iff hx0 h s).2.1 ho), ite_eq_right hc, mul_zero]
 
 /-- **The chance of survival to date `n` (PROVED).** -/
 theorem survival_chance (hx0 : InstitutionalViability x0) (n : ℕ) :
@@ -586,7 +601,7 @@ theorem survival_chance (hx0 : InstitutionalViability x0) (n : ℕ) :
       InstitutionalViability (stateAt e x0 f (prefixList t ω))}).toReal = surv e x0 f P n [] := by
   simp only [← unbroken_iff hx0]
   rw [trajLaw_prefix_set hP0 hP1 n (Unbroken e x0 f), evalHist_unbroken,
-    if_pos (show Unbroken e x0 f [] from trivial)]
+    ite_eq_left (show Unbroken e x0 f [] from trivial)]
 
 /-- **Survival forever is the limit of survival to each date (PROVED).** -/
 theorem survival_forever (hx0 : InstitutionalViability x0) :
@@ -659,7 +674,7 @@ variable {S : Type*} {e : S → Disturbance} {x0 : InstitutionalState}
 theorem adminCost_disturbed (x : InstitutionalState) (d : Disturbance) :
     adminCost (disturbedState x d) = if d = Disturbance.costSurge then 2 * adminCost x
       else adminCost x := by
-  cases d <;> simp [disturbedState, adminCost] <;> ring
+  cases d <;> simp [disturbedState, adminCost]; ring
 
 theorem adminCost_riskStep (x0 x : InstitutionalState) (f : ℕ) (d : Disturbance) :
     adminCost (riskStep x0 x f d) = adminCost (disturbedState x d) := by
@@ -699,7 +714,7 @@ theorem unbroken_mono {g g' : List S → ℕ} (hg : ∀ h, g h ≤ g' h) (h : Li
         adminCost_disturbed, adminCost_disturbed, h1]
       refine ⟨rfl, ?_⟩
       have := hg h
-      cases e s <;> simp only [disturbedState, reduceCtorEq, if_false, if_true] <;> omega
+      cases e s <;> simp only [disturbedState, reduceCtorEq, ite_false, ite_true] <;> omega
   induction h with
   | nil => trivial
   | cons s h ih =>
@@ -711,19 +726,19 @@ theorem unbroken_mono {g g' : List S → ℕ} (hg : ∀ h, g h ≤ g' h) (h : Li
     rw [adminCost_disturbed] at hc ⊢
     rw [h1] at hc
     revert hc
-    cases e s <;> simp only [disturbedState, reduceCtorEq, if_false, if_true] <;> omega
+    cases e s <;> simp only [disturbedState, reduceCtorEq, ite_false, ite_true] <;> omega
 
 theorem surv_mono_levy [Fintype S] {P : List S → S → ℝ} (hP0 : ∀ h s, 0 ≤ P h s)
     {g g' : List S → ℕ} (hg : ∀ h, g h ≤ g' h) (n : ℕ) :
     surv e x0 (fun h _ => g h) P n [] ≤ surv e x0 (fun h _ => g' h) P n [] := by
   have h1 := evalHist_unbroken (e := e) (x0 := x0) (f := fun h _ => g h) (P := P) n []
   have h2 := evalHist_unbroken (e := e) (x0 := x0) (f := fun h _ => g' h) (P := P) n []
-  rw [if_pos (show Unbroken e x0 _ [] from trivial)] at h1 h2
+  rw [ite_eq_left (show Unbroken e x0 _ [] from trivial)] at h1 h2
   rw [← h1, ← h2]
   refine evalHist_mono hP0 (fun h => ?_) n []
   by_cases hU : Unbroken e x0 (fun h _ => g h) h
-  · rw [if_pos hU, if_pos (unbroken_mono hg h hU)]
-  · rw [if_neg hU]; split_ifs <;> norm_num
+  · rw [ite_eq_left hU, ite_eq_left (unbroken_mono hg h hU)]
+  · rw [ite_eq_right hU]; split_ifs <;> norm_num
 
 /-! ### The always repaired model as a special case -/
 
@@ -755,7 +770,7 @@ theorem maintenance_eq_instPath (ω : ℕ → S) (t : ℕ) :
     show riskStep x0 (stateAt e x0 maintenanceRule (prefixList t ω)) _ (e (ω t)) = _
     rw [hs]
     unfold riskStep
-    rw [if_pos (cost_le_maintenance _ _)]
+    rw [ite_eq_left (cost_le_maintenance _ _)]
     show successorState _ (fullRepair x0 _ (4 * adminCost _)) _
       = successorState _ (maintenanceAction _) _
     congr 1
@@ -790,7 +805,7 @@ theorem cap_closed {δ : ℝ} (hδ : δ ≤ 1) (K0 : ℝ) (pol : List S → ℝ 
   | n + 1, hcl => by
       have ih := cap_closed hδ K0 pol ω t n fun k hk => hcl k (Nat.lt_succ_of_lt hk)
       show (if FinancingOpen (stateAt e x0 f (prefixList (t + n) ω)) then _ else min _ _) ≤ _
-      rw [if_neg (hcl n (Nat.lt_succ_self n))]
+      rw [ite_eq_right (hcl n (Nat.lt_succ_self n))]
       refine (min_le_right _ _).trans ?_
       rw [pow_succ']
       calc (1 - δ) * capOn e x0 f δ K0 pol (prefixList (t + n) ω)
@@ -811,7 +826,7 @@ theorem cap_unbroken (hx0 : InstitutionalViability x0) (δ : ℝ) (L : ℕ → �
   | [], _ => rfl
   | s :: h, hU => by
       show (if FinancingOpen (stateAt e x0 f h) then _ else _) = _
-      rw [if_pos (unbroken_open hx0 h hU.2)]
+      rw [ite_eq_left (unbroken_open hx0 h hU.2)]
       rfl
 
 /-- **The first failure takes capital off the path (PROVED).** After it the
@@ -827,7 +842,7 @@ theorem cap_first_failure (hx0 : InstitutionalViability x0) (δ : ℝ) (L : ℕ 
       ≤ (1 - δ) * L (h.length + 1) := by
     show (if FinancingOpen (stateAt e x0 f (s :: h)) then _ else min _
       (_ * (if FinancingOpen (stateAt e x0 f h) then _ else _))) ≤ _
-    rw [if_neg fun ho => hs ((viable_cons_iff hx0 h s).2.1 ho), if_pos (unbroken_open hx0 h hU)]
+    rw [ite_eq_right fun ho => hs ((viable_cons_iff hx0 h s).2.1 ho), ite_eq_left (unbroken_open hx0 h hU)]
     exact min_le_right _ _
   exact ⟨hle, fun hlt => lt_of_le_of_lt hle hlt⟩
 
@@ -1145,10 +1160,10 @@ theorem recurring_cost_NEGATIVE [MeasurableSpace S] [MeasurableSingletonClass S]
         have h2 := adminCost_ge (e := e) (x0 := x0) f h
         unfold Covered repairCost
         rw [adminCost_disturbed, hs]
-        simp only [disturbedState, reduceCtorEq, if_false]
+        simp only [disturbedState, reduceCtorEq, ite_false]
         omega
-      rw [if_pos hs, if_neg hc]
-    · rw [if_neg hs]; split_ifs; exacts [le_rfl, hP0 h s]
+      rw [ite_eq_left hs, ite_eq_right hc]
+    · rw [ite_eq_right hs]; split_ifs; exacts [le_rfl, hP0 h s]
   have hp1 : p ≤ 1 := by
     refine (hcut [] trivial).trans ?_
     rw [← hP1 []]
@@ -1196,8 +1211,8 @@ theorem sum_cutLaw (c : ℝ) (h : List Disturbance) (F : Disturbance → ℝ) :
     intro d
     unfold cutLaw
     by_cases h1 : d = Disturbance.budgetCut
-    · subst h1; rw [if_pos rfl, if_pos rfl, if_neg (mild_ne h).symm, add_zero]
-    · rw [if_neg h1, if_neg h1]; split_ifs <;> simp
+    · subst h1; rw [ite_eq_left rfl, ite_eq_left rfl, ite_eq_right (mild_ne h).symm, add_zero]
+    · rw [ite_eq_right h1, ite_eq_right h1]; split_ifs <;> simp
   rw [sum_congr rfl fun d _ => e1 d, sum_add_distrib, sum_ite_eq' univ, sum_ite_eq' univ]
   simp
 
@@ -1212,7 +1227,7 @@ theorem cutLaw_support {c : ℝ} {h : List Disturbance} {d : Disturbance} (hd : 
   by_contra hn
   push Not at hn
   unfold cutLaw at hd
-  rw [if_neg hn.1, if_neg hn.2] at hd
+  rw [ite_eq_right hn.1, ite_eq_right hn.2] at hd
   exact lt_irrefl _ hd
 
 theorem mild_disturbed (h : List Disturbance) (x : InstitutionalState) :
@@ -1228,7 +1243,7 @@ theorem wit_cost {c : ℝ} (f : LevyRule Disturbance) : ∀ h, Reach (cutLaw c) 
   | [], _ => rfl
   | d :: h, hr => by
       show adminCost (riskStep _ _ _ _) = 100
-      rw [adminCost_riskStep, adminCost_disturbed, wit_cost f h hr.2, if_neg]
+      rw [adminCost_riskStep, adminCost_disturbed, wit_cost f h hr.2, ite_eq_right]
       rcases cutLaw_support hr.1 with h1 | h1
       · rw [h1]; decide
       · rw [h1]; exact mild_ne_surge h
@@ -1260,9 +1275,9 @@ theorem wit_failChance {c : ℝ} (f : LevyRule Disturbance) {h} (hr : Reach (cut
     failChance id canonicalInstitutionalState f (cutLaw c) h = c := by
   have h1 := sum_cutLaw c h fun d => if Covered id canonicalInstitutionalState f h d then 0 else 1
   rw [failChance_eq]
-  rw [if_neg (show ¬ Covered id canonicalInstitutionalState f h Disturbance.budgetCut by
+  rw [ite_eq_right (show ¬ Covered id canonicalInstitutionalState f h Disturbance.budgetCut by
       unfold Covered; rw [id, wit_cut f hr]; omega),
-    if_pos (show Covered id canonicalInstitutionalState f h (mild h) from hlo)] at h1
+    ite_eq_left (show Covered id canonicalInstitutionalState f h (mild h) from hlo)] at h1
   rw [mul_one, mul_zero, add_zero] at h1
   rw [← h1]
   exact sum_congr rfl fun d _ => by split_ifs <;> simp
