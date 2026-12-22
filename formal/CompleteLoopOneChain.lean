@@ -37,11 +37,66 @@ human wealth stays bounded by `gmax` with no tail argument. In the
 recursion for `g` the rate is capped at `shi`, which never binds at a
 fixed point.
 
-## Results in this part
+## Results
 
-- `Phi_mem`, `Phi_contOn`: the map sends the capital box into itself and
-  is continuous on it.
-- `fixed_point_exists` (**PROVED**): a fixed point at every horizon.
+- `fixed_point_exists` (**PROVED**): a fixed point of the map at every
+  horizon (Brouwer).
+- `one_chain_exists` (**PROVED**): a diagonal limit gives an
+  infinite-horizon equilibrium path `L` (`IsOneEq`), with human wealth in
+  `[0, gmax - 1]` and the wealth-weighted saved fraction in
+  `[ρlo/(1+ρlo), shi]`.
+- `one_chain_closes` (**PROVED**): on that path claims clear, every
+  household meets its budget, its total wealth grows at its saved fraction
+  times the return, human wealth is the value of net wages, and goods
+  balance. Each household's saved fraction is its CRRA one-step optimum
+  (`dated_crra_bellman`), and its whole plan beats every plan with the same
+  starting claims, claims never negative and the same budget, over any
+  horizon, up to a tail that tends to zero (`household_plan_optimal`,
+  `tailJ_tendsto`, from the generic `crra_plan_optimal` and
+  `crra_tail_le`, which reuse `CrraGeneralSigma.crra_supergradient_general`).
+- `no_borrowing` (**PROVED**): no household borrows when all share one
+  curvature, labour sits with the most patient, and each household with
+  labour starts with claims of at least `ℓ_j (1 - 1/gmax)`.
+  `FjL_nonneg_iff` gives the exact condition in general.
+- `one_chain_milestone` (**PROVED**): with output `outR` (capacity-bound
+  compute at its market price) and the institution's levy path `lamI`, the
+  milestone chain holds at every date on the same path: events, evidence,
+  recognition, the levy escrowed by ownership share, financing, compute
+  clearing and its rent, positive net wages, the viable institution, and
+  goods balance with the levy and compute.
+- `one_chain_witness` (**PROVED**, non-vacuity): two households with
+  curvature `2`, depreciation `1/2`, patience `1/8` and `1/4`, and the
+  second holding all the labour and starting with `3/4` of the claims. It
+  applies `one_chain_milestone`, and gives a path where that worker holds
+  strictly positive claims at every date.
+
+## NEGATIVE
+
+- `patience_without_curvature_NEGATIVE`: drop the shared curvature and a
+  more patient household can save a smaller fraction, so the
+  `no_borrowing` argument fails.
+- The log case `CompleteLoopSavingWorkers.impatient_worker_borrows_NEGATIVE`
+  shows that labour held by an impatient household leads to borrowing. A
+  CRRA instance of that failure is not built here; `FjL_nonneg_iff` states
+  the exact condition.
+
+## Assumptions (`OHyp`)
+
+Output `Y` positive, increasing and continuous; depreciation in `[0,1]`;
+labour shares nonnegative and summing to one; the levy share `λ_t` in
+`[0, lbar]` with `α + γ + lbar < 1`; the cap `shi` above every
+`k^{1/σ_j}` and below `amin = α/(1-γ)`; curvatures positive and not one.
+Any levy path whose share stays at most `lbar` is allowed. In the witness
+`lamI` is `1/8` at every date on every disturbance path without a cost
+surge, and `lbar = 1/8`.
+
+## Remaining gap: the capital range
+
+The capital range is assumed, not derived. `OHyp.top`, `OHyp.bot` and the
+fields of `RHyp` (the box `[m, M]`, the lower factor `ρlo` and the bound
+`k` on `β_j R^{1-σ_j}` over the box) say that capital starting in `[m, M]`
+stays there. Deriving them from technology and patience is the next step.
+An instance where the capacity bound binds is not built here.
 -/
 
 namespace CompleteLoopOneChain
@@ -1472,6 +1527,7 @@ variable {E : Econ I κ J} {m M ρlo k lbar : ℝ} (H : OHyp E m M ρlo k lbar) 
   (hB : ∀ t, ρlo / (1 + ρlo) ≤ BtL E L t ∧ BtL E L t ≤ E.shi)
 include H hEq hh
 
+omit [Nonempty I] hh in
 theorem cjL_eq (j : I) (t : ℕ) :
     cjL E L j t = thL E L j t * OmL E L t / z (E.σ j) (E.P.β j) (RL (capI E) L) t := by
   have Hj : PathHyp (E.σ j) (E.P.β j) (RL (capI E) L) k := pathHyp_of H.r hEq.2.1 j
@@ -1493,13 +1549,13 @@ theorem household_plan_optimal (j : I) (T : ℕ) (c F : ℕ → ℝ) (hF0 : F 0 
     utilC (E.σ j) (E.P.β j) c T ≤ utilC (E.σ j) (E.P.β j) (cjL E L j) T + tailJ E L j T := by
   have Hj : PathHyp (E.σ j) (E.P.β j) (RL (capI E) L) k := pathHyp_of H.r hEq.2.1 j
   have hce : cjL E L j = fun t => thL E L j t * OmL E L t / z (E.σ j) (E.P.β j) (RL (capI E) L) t :=
-    funext fun t => cjL_eq H hEq hh j t
+    funext fun t => cjL_eq H hEq j t
   have hgrow : ∀ t, thL E L j (t + 1) * OmL E L (t + 1)
       = sOpt (E.σ j) (E.P.β j) (RL (capI E) L) t * RL (capI E) L (t + 1)
         * (thL E L j t * OmL E L t) := fun t => Omj_succ H hEq hh hB j t
   have hbs : ∀ t, thL E L j t * OmL E L t / z (E.σ j) (E.P.β j) (RL (capI E) L) t
       + FjL E L j (t + 1) = RL (capI E) L t * FjL E L j t + E.ℓ j * WwL E L t := fun t => by
-    rw [← cjL_eq H hEq hh j t]; exact budgetL H hEq hh hB j t
+    rw [← cjL_eq H hEq j t]; exact budgetL H hEq hh hB j t
   have hcap : ∀ t, RL (capI E) L t * FjL E L j t ≤ thL E L j t * OmL E L t := fun t => by
     have := RFjL H hEq j t
     have := mul_nonneg (H.ℓ_nonneg j) (HhL_nonneg H hEq hh t)
@@ -1508,7 +1564,7 @@ theorem household_plan_optimal (j : I) (T : ℕ) (c F : ℕ → ℝ) (hF0 : F 0 
   have := crra_plan_optimal Hj (OmjL_pos H hEq hh j) hgrow hbs hcap T hF0 hFn hc hb
   rw [hce]
   unfold tailJ
-  rw [cjL_eq H hEq hh j T]
+  rw [cjL_eq H hEq j T]
   exact this
 
 include hB in
@@ -1517,7 +1573,7 @@ theorem tailJ_tendsto (j : I) : Tendsto (tailJ E L j) atTop (𝓝 0) := by
   have h := crra_tail_tendsto Hj (OmjL_pos H hEq hh j) (fun t => Omj_succ H hEq hh hB j t)
   refine h.congr fun T => ?_
   unfold tailJ
-  rw [cjL_eq H hEq hh j T]
+  rw [cjL_eq H hEq j T]
 
 end PlanProps
 
@@ -1610,6 +1666,7 @@ def OneChainAt [DecidableEq J] (E : Econ I κ J) (u : ℝ) (x0 : InstitutionalSt
       + (clearPC E.P (L t)).1 * (clearPC E.P (L t)).2
     = outR E.P (L t) + (1 - E.P.δ) * L t)
 
+omit [Nonempty I] in
 /-- The chain follows from the economy's properties on any equilibrium path. -/
 theorem chain_of_props [DecidableEq J] {E : Econ I κ J} {m M ρlo k lbar : ℝ}
     (H : OHyp E m M ρlo k lbar) {u : ℝ} {x0 : InstitutionalState} {d : ℕ → Disturbance}
@@ -1843,3 +1900,141 @@ theorem one_chain_witness {d : ℕ → Disturbance} (hd : ∀ t, d t ≠ Disturb
   exact claims_pos H hEq hh (fun _ _ => rfl) hPL 1 (by norm_num [witE]) hst t
 
 end CompleteLoopOneChain
+
+#print axioms CompleteLoopOneChain.one_sub_delta
+#print axioms CompleteLoopOneChain.lbar_nonneg
+#print axioms CompleteLoopOneChain.gap_pos
+#print axioms CompleteLoopOneChain.fR_pos
+#print axioms CompleteLoopOneChain.fR_mono
+#print axioms CompleteLoopOneChain.fR_le
+#print axioms CompleteLoopOneChain.fR_ge
+#print axioms CompleteLoopOneChain.one_sub_gamma_pos
+#print axioms CompleteLoopOneChain.amin_pos
+#print axioms CompleteLoopOneChain.amin_lt_one
+#print axioms CompleteLoopOneChain.aR_ge
+#print axioms CompleteLoopOneChain.aR_pos
+#print axioms CompleteLoopOneChain.aR_lt_one
+#print axioms CompleteLoopOneChain.k_pos'
+#print axioms CompleteLoopOneChain.shi_pos
+#print axioms CompleteLoopOneChain.gmax_ge
+#print axioms CompleteLoopOneChain.gmax_eq
+#print axioms CompleteLoopOneChain.gmax_ge_one
+#print axioms CompleteLoopOneChain.kP_mem
+#print axioms CompleteLoopOneChain.kP_pos
+#print axioms CompleteLoopOneChain.sC_nonneg
+#print axioms CompleteLoopOneChain.sC_le
+#print axioms CompleteLoopOneChain.gH_bounds
+#print axioms CompleteLoopOneChain.phi_le
+#print axioms CompleteLoopOneChain.phi_ge
+#print axioms CompleteLoopOneChain.phi_pos
+#print axioms CompleteLoopOneChain.gT_bounds
+#print axioms CompleteLoopOneChain.th0_pos
+#print axioms CompleteLoopOneChain.th0_sum
+#print axioms CompleteLoopOneChain.pr_pos
+#print axioms CompleteLoopOneChain.Mn_pos
+#print axioms CompleteLoopOneChain.th_pos
+#print axioms CompleteLoopOneChain.th_sum
+#print axioms CompleteLoopOneChain.Bt_bounds
+#print axioms CompleteLoopOneChain.rate_bounds
+#print axioms CompleteLoopOneChain.Phi_mem
+#print axioms CompleteLoopOneChain.fR_contOn
+#print axioms CompleteLoopOneChain.aR_contOn
+#print axioms CompleteLoopOneChain.sC_contOn
+#print axioms CompleteLoopOneChain.gH_contOn
+#print axioms CompleteLoopOneChain.gT_contOn
+#print axioms CompleteLoopOneChain.phi_contOn
+#print axioms CompleteLoopOneChain.pr_contOn
+#print axioms CompleteLoopOneChain.th0_contOn
+#print axioms CompleteLoopOneChain.Mn_contOn
+#print axioms CompleteLoopOneChain.th_contOn
+#print axioms CompleteLoopOneChain.Bt_contOn
+#print axioms CompleteLoopOneChain.Phi_contOn
+#print axioms CompleteLoopOneChain.fixed_point_exists
+#print axioms CompleteLoopOneChain.gH_eq_sum
+#print axioms CompleteLoopOneChain.Lm
+#print axioms CompleteLoopOneChain.Lpos
+#print axioms CompleteLoopOneChain.tendsto_fR
+#print axioms CompleteLoopOneChain.tendsto_aR
+#print axioms CompleteLoopOneChain.tendsto_sC
+#print axioms CompleteLoopOneChain.tendsto_cK
+#print axioms CompleteLoopOneChain.tendsto_qK
+#print axioms CompleteLoopOneChain.cK_bounds
+#print axioms CompleteLoopOneChain.qK_bounds
+#print axioms CompleteLoopOneChain.tendsto_gT
+#print axioms CompleteLoopOneChain.hI_bounds
+#print axioms CompleteLoopOneChain.tendsto_phi
+#print axioms CompleteLoopOneChain.phiL_pos
+#print axioms CompleteLoopOneChain.tendsto_th0
+#print axioms CompleteLoopOneChain.th0L_pos
+#print axioms CompleteLoopOneChain.tendsto_pr
+#print axioms CompleteLoopOneChain.prL_pos
+#print axioms CompleteLoopOneChain.MnL_pos
+#print axioms CompleteLoopOneChain.tendsto_Mn
+#print axioms CompleteLoopOneChain.tendsto_th
+#print axioms CompleteLoopOneChain.tendsto_Bt
+#print axioms CompleteLoopOneChain.BtL_bounds
+#print axioms CompleteLoopOneChain.limit_is_eq
+#print axioms CompleteLoopOneChain.one_chain_exists
+#print axioms CompleteLoopOneChain.Lp
+#print axioms CompleteLoopOneChain.fL_pos
+#print axioms CompleteLoopOneChain.aL_pos
+#print axioms CompleteLoopOneChain.RL1_pos
+#print axioms CompleteLoopOneChain.capI_eq
+#print axioms CompleteLoopOneChain.RL1_mul
+#print axioms CompleteLoopOneChain.phiL_pos'
+#print axioms CompleteLoopOneChain.phiL_lt
+#print axioms CompleteLoopOneChain.cI_bounds
+#print axioms CompleteLoopOneChain.rate_eq
+#print axioms CompleteLoopOneChain.sS_eq
+#print axioms CompleteLoopOneChain.qI_bounds
+#print axioms CompleteLoopOneChain.hI_summable
+#print axioms CompleteLoopOneChain.hI_rec
+#print axioms CompleteLoopOneChain.g_rec
+#print axioms CompleteLoopOneChain.settle
+#print axioms CompleteLoopOneChain.th0L_pos'
+#print axioms CompleteLoopOneChain.prL_pos'
+#print axioms CompleteLoopOneChain.MnL_pos'
+#print axioms CompleteLoopOneChain.thL_pos
+#print axioms CompleteLoopOneChain.thL_sum
+#print axioms CompleteLoopOneChain.thL_succ
+#print axioms CompleteLoopOneChain.OmL_eq
+#print axioms CompleteLoopOneChain.OmL_succ
+#print axioms CompleteLoopOneChain.Omj_succ
+#print axioms CompleteLoopOneChain.HhL_succ
+#print axioms CompleteLoopOneChain.HhL_nonneg
+#print axioms CompleteLoopOneChain.RFjL
+#print axioms CompleteLoopOneChain.budgetL
+#print axioms CompleteLoopOneChain.claimsL
+#print axioms CompleteLoopOneChain.FjL_zero
+#print axioms CompleteLoopOneChain.goodsL
+#print axioms CompleteLoopOneChain.BtL_le_phi
+#print axioms CompleteLoopOneChain.BtL_pos
+#print axioms CompleteLoopOneChain.thL_mono
+#print axioms CompleteLoopOneChain.FjL_nonneg_iff
+#print axioms CompleteLoopOneChain.sOpt_mono
+#print axioms CompleteLoopOneChain.no_borrowing
+#print axioms CompleteLoopOneChain.sOpt_const
+#print axioms CompleteLoopOneChain.patience_without_curvature_NEGATIVE
+#print axioms CompleteLoopOneChain.sOpt_eq
+#print axioms CompleteLoopOneChain.sOpt_le_r
+#print axioms CompleteLoopOneChain.crra_euler
+#print axioms CompleteLoopOneChain.crra_plan_optimal
+#print axioms CompleteLoopOneChain.crra_tail_succ
+#print axioms CompleteLoopOneChain.crra_tail_le
+#print axioms CompleteLoopOneChain.crra_tail_tendsto
+#print axioms CompleteLoopOneChain.cjL_eq
+#print axioms CompleteLoopOneChain.OmjL_pos
+#print axioms CompleteLoopOneChain.household_plan_optimal
+#print axioms CompleteLoopOneChain.tailJ_tendsto
+#print axioms CompleteLoopOneChain.oneProps_of
+#print axioms CompleteLoopOneChain.one_chain_closes
+#print axioms CompleteLoopOneChain.chain_of_props
+#print axioms CompleteLoopOneChain.one_chain_milestone
+#print axioms CompleteLoopOneChain.claims_pos
+#print axioms CompleteLoopOneChain.witW_regular
+#print axioms CompleteLoopOneChain.witW_outR256
+#print axioms CompleteLoopOneChain.witW_outRm
+#print axioms CompleteLoopOneChain.witE_capI
+#print axioms CompleteLoopOneChain.witW_outR_mono
+#print axioms CompleteLoopOneChain.witE_ohyp
+#print axioms CompleteLoopOneChain.one_chain_witness

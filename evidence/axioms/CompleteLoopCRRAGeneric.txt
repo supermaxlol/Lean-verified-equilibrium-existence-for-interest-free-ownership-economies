@@ -1,3 +1,4 @@
+'CompleteLoopCRRAGeneric.CBase.toG' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopCRRAGeneric.retG_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopCRRAGeneric.retG_contOn' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopCRRAGeneric.rhoR_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -20,6 +21,7 @@
 'CompleteLoopCRRAGeneric.Phi_contOn' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopCRRAGeneric.fixed_point_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopCRRAGeneric.crra_production_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopCRRAGeneric.IHyp.toR' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopCRRAGeneric.ret_range_band' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopCRRAGeneric.pathHyp_of' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopCRRAGeneric.rho_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

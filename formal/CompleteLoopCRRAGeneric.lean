@@ -621,6 +621,7 @@ theorem crra_infinite_equilibrium {P : CanonicalPrimitives I κ J} {F : ℝ → 
 
 end CompleteLoopCRRAGeneric
 
+#print axioms CompleteLoopCRRAGeneric.CBase.toG
 #print axioms CompleteLoopCRRAGeneric.retG_pos
 #print axioms CompleteLoopCRRAGeneric.retG_contOn
 #print axioms CompleteLoopCRRAGeneric.rhoR_pos
@@ -643,6 +644,7 @@ end CompleteLoopCRRAGeneric
 #print axioms CompleteLoopCRRAGeneric.Phi_contOn
 #print axioms CompleteLoopCRRAGeneric.fixed_point_exists
 #print axioms CompleteLoopCRRAGeneric.crra_production_equilibrium
+#print axioms CompleteLoopCRRAGeneric.IHyp.toR
 #print axioms CompleteLoopCRRAGeneric.ret_range_band
 #print axioms CompleteLoopCRRAGeneric.pathHyp_of
 #print axioms CompleteLoopCRRAGeneric.rho_eq
