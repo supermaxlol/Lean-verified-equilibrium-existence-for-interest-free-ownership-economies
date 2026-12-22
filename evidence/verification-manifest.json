@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 1900,
-  "audited_endpoints": 18788,
+  "module_count": 1901,
+  "audited_endpoints": 18795,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -40683,6 +40683,24 @@
         "CompleteLoopCRRAProduction.wit_base",
         "CompleteLoopCRRAProduction.crra_production_witness",
         "CompleteLoopCRRAProduction.crra_production_fails_without_bot_NEGATIVE"
+      ],
+      "lint_warnings": 0
+    },
+    "CompleteLoopChain": {
+      "stage": "LOOP",
+      "title": "COMPLETE_LOOP_CHAIN",
+      "source": "formal/CompleteLoopChain.lean",
+      "source_sha256": "841e5b5dafdedc371bd3dc785e8bb3afb80f9cc9b4d1cd8e0f9c1ca74d700238",
+      "audit_log": "evidence/axioms/CompleteLoopChain.txt",
+      "audit_log_sha256": "5a4c9dc37e18e32bd6be6d294b3a725d833a0a1f4b8b1d16030b126c3c56bc20",
+      "audited_declarations": [
+        "CompleteLoopChain.spec_instPath",
+        "CompleteLoopChain.chain_closes",
+        "CompleteLoopChain.adminCost_instPath_of_no_surge",
+        "CompleteLoopChain.chain_witness",
+        "CompleteLoopChain.adminCost_surge",
+        "CompleteLoopChain.inst_eq_of_links",
+        "CompleteLoopChain.cost_surge_NEGATIVE"
       ],
       "lint_warnings": 0
     }

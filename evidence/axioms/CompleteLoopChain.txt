@@ -1,0 +1,7 @@
+'CompleteLoopChain.spec_instPath' does not depend on any axioms
+'CompleteLoopChain.chain_closes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopChain.adminCost_instPath_of_no_surge' does not depend on any axioms
+'CompleteLoopChain.chain_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopChain.adminCost_surge' depends on axioms: [propext]
+'CompleteLoopChain.inst_eq_of_links' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopChain.cost_surge_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
