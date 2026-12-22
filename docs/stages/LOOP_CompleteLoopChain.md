@@ -18,6 +18,9 @@ log owners, slack compute capacity and disturbances that respect the levy bound.
 - `cost_surge_NEGATIVE`: a cost surge every date doubles funding every date; for every `u > 0`
   the levy bound fails and no path has the production properties.
 
-Not on this path: CRRA owners (proved forever in `CompleteLoopCRRAInfinite`, without the institution and levy); saving
-workers (AK core, constant funding, `CompleteLoopHouseholds`); binding compute capacity (the
-production core's output uses compute demanded at unit cost).
+The Lean docstring lists three pieces as not on this path. Each now has its own chain:
+CRRA owners in `CompleteLoopChainCRRA` (`crra_chain_closes`), binding compute capacity in
+`CompleteLoopRationed` (`rationed_chain_closes`), and saving workers on rationed output with a
+changing return and varying funding in `CompleteLoopSavingWorkers` (`saving_chain_closes`, full
+depreciation). The three are separate chains: one path with CRRA owners and saving workers together
+is not built.
