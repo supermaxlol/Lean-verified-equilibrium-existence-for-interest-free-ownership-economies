@@ -45,6 +45,7 @@ theorem cost_nonneg {n : ℝ} (hn : 0 ≤ n) : 0 ≤ cost ψ χ n := by
   have := exp_gt_one hψ
   exact div_nonneg (mul_nonneg hχ.le (Real.rpow_nonneg hn _)) (by linarith)
 
+omit hχ in
 theorem hrs_zero : hrs ψ χ 0 = 0 := by simp [hrs, hψ.ne']
 
 /-- At the chosen hours the marginal cost of an hour is its net pay. -/
@@ -57,7 +58,7 @@ theorem hrs_foc (hy : 0 ≤ y) : χ * hrs ψ χ y ^ (1 / ψ) = y := by
 theorem cost_hrs (hy : 0 ≤ y) : cost ψ χ (hrs ψ χ y) = ψ / (1 + ψ) * (y * hrs ψ χ y) := by
   have hf := hrs_foc hψ hχ hy
   rcases hy.eq_or_lt with h0 | hpos
-  · rw [← h0, hrs_zero hψ hχ]
+  · rw [← h0, hrs_zero hψ]
     have := exp_gt_one hψ
     simp [cost, Real.zero_rpow (show 1 + ψ⁻¹ ≠ 0 by rw [← one_div]; linarith)]
   · have hh : 0 < hrs ψ χ y := Real.rpow_pos_of_pos (div_pos hpos hχ) _
@@ -65,7 +66,7 @@ theorem cost_hrs (hy : 0 ≤ y) : cost ψ χ (hrs ψ χ y) = ψ / (1 + ψ) * (y 
     rw [Real.rpow_add hh, Real.rpow_one]
     calc χ * (hrs ψ χ y * hrs ψ χ y ^ (1 / ψ)) / (1 + 1 / ψ)
         = (χ * hrs ψ χ y ^ (1 / ψ)) * hrs ψ χ y / (1 + 1 / ψ) := by ring
-      _ = _ := by rw [hf]; field_simp
+      _ = _ := by rw [hf]; field_simp; ring
 
 /-- Net pay less the cost of work, at the chosen hours. -/
 theorem net_hrs (hy : 0 ≤ y) :
@@ -85,7 +86,7 @@ theorem hrs_best (hy : 0 ≤ y) {n : ℝ} (hn : 0 ≤ n) :
     · exact (h he).le
   intro hne
   rcases hy.eq_or_lt with h0 | hpos
-  · rw [← h0, hrs_zero hψ hχ] at hne ⊢
+  · rw [← h0, hrs_zero hψ] at hne ⊢
     have hn' : 0 < n := lt_of_le_of_ne hn (Ne.symm hne)
     have h1 : 0 < cost ψ χ n := div_pos (mul_pos hχ (Real.rpow_pos_of_pos hn' _)) hq0
     have h2 : cost ψ χ 0 = 0 := by
@@ -107,7 +108,7 @@ theorem hrs_best (hy : 0 ≤ y) {n : ℝ} (hn : 0 ≤ n) :
       calc _ = (χ * n0 ^ (1 / ψ)) * n0 * (n / n0) ^ (1 + 1 / ψ) / (1 + 1 / ψ) := by ring
         _ = _ := by rw [hf]
     have e2 : cost ψ χ n0 = y * n0 / (1 + 1 / ψ) := by
-      rw [cost_hrs hψ hχ hy]; field_simp
+      rw [cost_hrs hψ hχ hy, ← hn0]; field_simp; ring
     have e3 : y * n = y * n0 * (n / n0) := by field_simp
     rw [e1, e2, e3]
     have hyn : 0 < y * n0 := mul_pos hpos hh
@@ -257,5 +258,325 @@ theorem outR_atL {K N : ℝ} (hK : 0 < K) (hN : 0 < N) :
     ring
 
 end Output
+
+
+/-! ## The economy with chosen hours -/
+
+/-- **The economy's data.** Household `j` has efficiency `e j`, a cost of
+work with weight `χ j`, and one response `ψ` of hours to pay. The levy
+`lam t` is a share of output. The part `τ` is a proportional levy on wages,
+and the rest is charged by labour share, whatever hours are worked. -/
+structure HEcon (I κ J : Type*) [Fintype I] [Fintype κ] [Fintype J] where
+  P : CanonicalPrimitives I κ J
+  σ : I → ℝ
+  e : I → ℝ
+  χ : I → ℝ
+  ψ : ℝ
+  τ : ℝ
+  lam : ℕ → ℝ
+  shi : ℝ
+
+section Defs
+
+variable (E : HEcon I κ J)
+
+/-- Efficiency hours supplied by household `j` at net wage one. -/
+noncomputable def eff (j : I) : ℝ := E.e j * (E.e j / E.χ j) ^ E.ψ
+
+/-- Total efficiency hours at net wage one. -/
+noncomputable def Th : ℝ := ∑ j, eff E j
+
+/-- Household `j`'s share of labour. -/
+noncomputable def ell (j : I) : ℝ := eff E j / Th E
+
+/-- Wages net of the wage levy, as a share of output. -/
+noncomputable def nu : ℝ := 1 - E.P.α - E.P.γ - E.τ
+
+/-- The exponent of the cost of work. -/
+noncomputable def qx : ℝ := 1 + 1 / E.ψ
+
+/-- The constant of the clearing equation `N^q = gK · Y(K, N)`. -/
+noncomputable def gK : ℝ := Th E ^ (1 / E.ψ) * nu E
+
+/-- Labour that clears the market when compute fits capacity. -/
+noncomputable def N1 (K : ℝ) : ℝ :=
+  (gK E * D1 E.P * K ^ theta E.P) ^ (1 / (qx E - r1 E.P))
+
+/-- Labour that clears the market when capacity binds. -/
+noncomputable def N2 (K : ℝ) : ℝ :=
+  (gK E * D2 E.P * K ^ E.P.α) ^ (1 / (qx E - r2 E.P))
+
+/-- **Labour at capital `K`**, in efficiency hours. -/
+noncomputable def LN (K : ℝ) : ℝ := min (N1 E K) (N2 E K)
+
+/-- **Output at capital `K` and the hours households choose.** -/
+noncomputable def YH (K : ℝ) : ℝ := outR (atL E.P (LN E K)) K
+
+/-- The wage per efficiency hour at capital `K` and labour `N`. -/
+noncomputable def grossW (K N : ℝ) : ℝ := (1 - E.P.α - E.P.γ) * outR (atL E.P N) K / N
+
+/-- The wage net of the wage levy. -/
+noncomputable def netW (K N : ℝ) : ℝ := nu E * outR (atL E.P N) K / N
+
+/-- Household `j`'s hours at the net wage `w`. -/
+noncomputable def hoursAt (w : ℝ) (j : I) : ℝ := hrs E.ψ (E.χ j) (w * E.e j)
+
+/-- Efficiency hours supplied at the net wage `w`. -/
+noncomputable def supply (w : ℝ) : ℝ := ∑ j, E.e j * hoursAt E w j
+
+/-- The net wage at capital `K` when the labour market clears. -/
+noncomputable def wK (K : ℝ) : ℝ := netW E K (LN E K)
+
+/-- Household `j`'s hours at capital `K`. -/
+noncomputable def nK (j : I) (K : ℝ) : ℝ := hoursAt E (wK E K) j
+
+end Defs
+
+/-- **The conditions on tastes, abilities and the levy rate.** -/
+structure HReg (E : HEcon I κ J) : Prop where
+  reg : Regular E.P
+  δ_nonneg : 0 ≤ E.P.δ
+  ψ_pos : 0 < E.ψ
+  e_nonneg : ∀ j, 0 ≤ E.e j
+  works : ∃ j, 0 < E.e j
+  χ_pos : ∀ j, 0 < E.χ j
+  τ_nonneg : 0 ≤ E.τ
+  wage_room : E.τ < 1 - E.P.α - E.P.γ
+
+section Market
+
+variable {E : HEcon I κ J} (H : HReg E)
+include H
+
+theorem nu_pos : 0 < nu E := by unfold nu; linarith [H.wage_room]
+
+theorem one_sub_ag_pos : 0 < 1 - E.P.α - E.P.γ := by linarith [H.wage_room, H.τ_nonneg]
+
+theorem eff_nonneg (j : I) : 0 ≤ eff E j :=
+  mul_nonneg (H.e_nonneg j) (Real.rpow_nonneg (div_nonneg (H.e_nonneg j) (H.χ_pos j).le) _)
+
+theorem eff_pos {j : I} (hj : 0 < E.e j) : 0 < eff E j :=
+  mul_pos hj (Real.rpow_pos_of_pos (div_pos hj (H.χ_pos j)) _)
+
+theorem Th_pos : 0 < Th E := by
+  obtain ⟨j, hj⟩ := H.works
+  exact Finset.sum_pos' (fun i _ => eff_nonneg H i) ⟨j, Finset.mem_univ j, eff_pos H hj⟩
+
+theorem ell_nonneg (j : I) : 0 ≤ ell E j := div_nonneg (eff_nonneg H j) (Th_pos H).le
+
+theorem ell_sum : ∑ j, ell E j = 1 := by
+  unfold ell; rw [← Finset.sum_div]; exact div_self (Th_pos H).ne'
+
+theorem qx_gt : 1 < qx E := exp_gt_one H.ψ_pos
+
+theorem gK_pos : 0 < gK E := mul_pos (Real.rpow_pos_of_pos (Th_pos H) _) (nu_pos H)
+
+theorem theta_mem : 0 < theta E.P ∧ theta E.P < 1 := by
+  have h1 : 0 < 1 - E.P.γ := by linarith [H.reg.γ_lt_one]
+  unfold theta
+  exact ⟨div_pos H.reg.α_pos h1, by rw [div_lt_one h1]; linarith [one_sub_ag_pos H]⟩
+
+theorem r1_eq : r1 E.P = 1 - theta E.P := by
+  have h1 : 1 - E.P.γ ≠ 0 := by linarith [H.reg.γ_lt_one]
+  unfold r1 theta; field_simp; ring
+
+theorem r1_lt : r1 E.P < qx E := by
+  rw [r1_eq H]; linarith [(theta_mem H).1, qx_gt H]
+
+theorem r2_lt : r2 E.P < qx E := by
+  unfold r2; linarith [H.reg.α_pos, H.reg.γ_pos, qx_gt H]
+
+theorem c1_pos {K : ℝ} (hK : 0 < K) : 0 < gK E * D1 E.P * K ^ theta E.P :=
+  mul_pos (mul_pos (gK_pos H) (D1_pos H.reg)) (Real.rpow_pos_of_pos hK _)
+
+theorem c2_pos {K : ℝ} (hK : 0 < K) : 0 < gK E * D2 E.P * K ^ E.P.α :=
+  mul_pos (mul_pos (gK_pos H) (D2_pos H.reg)) (Real.rpow_pos_of_pos hK _)
+
+theorem N1_pos {K : ℝ} (hK : 0 < K) : 0 < N1 E K := Real.rpow_pos_of_pos (c1_pos H hK) _
+
+theorem N2_pos {K : ℝ} (hK : 0 < K) : 0 < N2 E K := Real.rpow_pos_of_pos (c2_pos H hK) _
+
+theorem LN_pos {K : ℝ} (hK : 0 < K) : 0 < LN E K := lt_min (N1_pos H hK) (N2_pos H hK)
+
+theorem outN_pos {K N : ℝ} (hK : 0 < K) (hN : 0 < N) : 0 < outR (atL E.P N) K :=
+  outR_pos (atL_regular H.reg hN) hK
+
+/-- The clearing equation has exactly one positive solution, `LN K`. -/
+theorem clear_iff {K N : ℝ} (hK : 0 < K) (hN : 0 < N) :
+    N ^ qx E = gK E * outR (atL E.P N) K ↔ N = LN E K := by
+  rw [outR_atL H.reg hK hN, mul_min_of_nonneg _ _ (gK_pos H).le,
+    show gK E * (D1 E.P * K ^ theta E.P * N ^ r1 E.P)
+      = gK E * D1 E.P * K ^ theta E.P * N ^ r1 E.P by ring,
+    show gK E * (D2 E.P * K ^ E.P.α * N ^ r2 E.P)
+      = gK E * D2 E.P * K ^ E.P.α * N ^ r2 E.P by ring]
+  exact branch_min (r1_lt H) (r2_lt H) (c1_pos H hK) (c2_pos H hK) hN
+
+theorem LN_pow {K : ℝ} (hK : 0 < K) : LN E K ^ qx E = gK E * YH E K :=
+  (clear_iff H hK (LN_pos H hK)).mpr rfl
+
+theorem YH_eq {K : ℝ} (hK : 0 < K) : YH E K = LN E K ^ qx E / gK E := by
+  rw [LN_pow H hK]; field_simp [(gK_pos H).ne']
+
+theorem YH_pos {K : ℝ} (hK : 0 < K) : 0 < YH E K := outN_pos H hK (LN_pos H hK)
+
+theorem netW_pos {K N : ℝ} (hK : 0 < K) (hN : 0 < N) : 0 < netW E K N :=
+  div_pos (mul_pos (nu_pos H) (outN_pos H hK hN)) hN
+
+theorem wK_pos {K : ℝ} (hK : 0 < K) : 0 < wK E K := netW_pos H hK (LN_pos H hK)
+
+theorem ehours {w : ℝ} (hw : 0 ≤ w) (j : I) : E.e j * hoursAt E w j = w ^ E.ψ * eff E j := by
+  unfold hoursAt hrs eff
+  rw [mul_div_assoc, Real.mul_rpow hw (div_nonneg (H.e_nonneg j) (H.χ_pos j).le)]
+  ring
+
+theorem supply_eq {w : ℝ} (hw : 0 ≤ w) : supply E w = w ^ E.ψ * Th E := by
+  unfold supply Th
+  rw [Finset.mul_sum]
+  exact Finset.sum_congr rfl fun j _ => ehours H hw j
+
+/-- **The labour market clears at `LN K` and nowhere else (PROVED).** -/
+theorem labour_clears_iff {K N : ℝ} (hK : 0 < K) (hN : 0 < N) :
+    supply E (netW E K N) = N ↔ N = LN E K := by
+  have hw := netW_pos H hK hN
+  have hψ := H.ψ_pos
+  have hT := Th_pos H
+  rw [← clear_iff H hK hN, supply_eq H hw.le]
+  have h1 : 0 ≤ netW E K N ^ E.ψ * Th E := (mul_pos (Real.rpow_pos_of_pos hw _) hT).le
+  rw [← Real.rpow_left_inj h1 hN.le (one_div_pos.mpr hψ).ne',
+    Real.mul_rpow (Real.rpow_nonneg hw.le _) hT.le, ← Real.rpow_mul hw.le,
+    mul_one_div_cancel hψ.ne', Real.rpow_one]
+  unfold qx netW gK
+  rw [Real.rpow_add hN, Real.rpow_one]
+  constructor
+  · intro h
+    rw [← h]; field_simp
+  · intro h
+    have : N ^ (1 / E.ψ) = Th E ^ (1 / E.ψ) * nu E * outR (atL E.P N) K / N := by
+      rw [← h]; field_simp
+    rw [this]; ring
+
+theorem labour_clears {K : ℝ} (hK : 0 < K) : ∑ j, E.e j * nK E j K = LN E K :=
+  (labour_clears_iff H hK (LN_pos H hK)).mpr rfl
+
+/-- Household `j` supplies its share of labour. -/
+theorem ehours_share {K : ℝ} (hK : 0 < K) (j : I) : E.e j * nK E j K = ell E j * LN E K := by
+  have hw := (wK_pos H hK).le
+  have hs : wK E K ^ E.ψ * Th E = LN E K := by
+    rw [← supply_eq H hw]; exact labour_clears H hK
+  unfold nK ell
+  rw [ehours H hw, ← hs]
+  field_simp [(Th_pos H).ne']
+
+/-- Net pay is household `j`'s labour share of net wages. -/
+theorem net_pay {K : ℝ} (hK : 0 < K) (j : I) :
+    wK E K * E.e j * nK E j K = ell E j * (nu E * YH E K) := by
+  rw [mul_assoc, ehours_share H hK]
+  unfold wK netW
+  have := (LN_pos H hK).ne'
+  show nu E * YH E K / LN E K * (ell E j * LN E K) = _
+  field_simp
+
+theorem cost_share {K : ℝ} (hK : 0 < K) (j : I) :
+    cost E.ψ (E.χ j) (nK E j K) = E.ψ / (1 + E.ψ) * (ell E j * (nu E * YH E K)) := by
+  rw [← net_pay H hK j]
+  exact cost_hrs H.ψ_pos (H.χ_pos j) (mul_nonneg (wK_pos H hK).le (H.e_nonneg j))
+
+theorem nK_nonneg {K : ℝ} (hK : 0 < K) (j : I) : 0 ≤ nK E j K :=
+  hrs_nonneg (H.χ_pos j) (mul_nonneg (wK_pos H hK).le (H.e_nonneg j))
+
+theorem cost_nK_nonneg {K : ℝ} (hK : 0 < K) (j : I) : 0 ≤ cost E.ψ (E.χ j) (nK E j K) :=
+  cost_nonneg H.ψ_pos (H.χ_pos j) (nK_nonneg H hK j)
+
+/-! ### Output at chosen hours keeps the properties the chain uses -/
+
+theorem N1_mono {K K' : ℝ} (hK : 0 < K) (h : K ≤ K') : N1 E K ≤ N1 E K' := by
+  refine Real.rpow_le_rpow (c1_pos H hK).le ?_ (one_div_pos.mpr (sub_pos.mpr (r1_lt H))).le
+  exact mul_le_mul_of_nonneg_left (Real.rpow_le_rpow hK.le h (theta_mem H).1.le)
+    (mul_pos (gK_pos H) (D1_pos H.reg)).le
+
+theorem N2_mono {K K' : ℝ} (hK : 0 < K) (h : K ≤ K') : N2 E K ≤ N2 E K' := by
+  refine Real.rpow_le_rpow (c2_pos H hK).le ?_ (one_div_pos.mpr (sub_pos.mpr (r2_lt H))).le
+  exact mul_le_mul_of_nonneg_left (Real.rpow_le_rpow hK.le h H.reg.α_pos.le)
+    (mul_pos (gK_pos H) (D2_pos H.reg)).le
+
+/-- **Labour never falls as capital rises.** -/
+theorem LN_mono {K K' : ℝ} (hK : 0 < K) (h : K ≤ K') : LN E K ≤ LN E K' :=
+  min_le_min (N1_mono H hK h) (N2_mono H hK h)
+
+theorem YH_mono {K K' : ℝ} (hK : 0 < K) (h : K ≤ K') : YH E K ≤ YH E K' := by
+  rw [YH_eq H hK, YH_eq H (lt_of_lt_of_le hK h)]
+  exact div_le_div_of_nonneg_right
+    (Real.rpow_le_rpow (LN_pos H hK).le (LN_mono H hK h) (by linarith [qx_gt H])) (gK_pos H).le
+
+theorem LN_contOn : ContinuousOn (LN E) (Ioi 0) := by
+  have h1 : ContinuousOn (N1 E) (Ioi 0) := by
+    refine ContinuousOn.rpow_const (continuousOn_const.mul
+      (continuousOn_id.rpow_const fun x hx => Or.inl (ne_of_gt hx))) fun x hx => Or.inl ?_
+    exact (c1_pos H hx).ne'
+  have h2 : ContinuousOn (N2 E) (Ioi 0) := by
+    refine ContinuousOn.rpow_const (continuousOn_const.mul
+      (continuousOn_id.rpow_const fun x hx => Or.inl (ne_of_gt hx))) fun x hx => Or.inl ?_
+    exact (c2_pos H hx).ne'
+  exact h1.inf h2
+
+theorem YH_contOn : ContinuousOn (YH E) (Ioi 0) := by
+  refine ContinuousOn.congr (f := fun K => LN E K ^ qx E / gK E)
+    (((LN_contOn H).rpow_const fun x hx => Or.inl (LN_pos H hx).ne').div_const _)
+    fun K hK => YH_eq H hK
+
+end Market
+
+/-- A branch's output per unit of capital falls with capital when its
+exponent is at most one. -/
+theorem branch_ratio {c a q r K K' : ℝ} (hc : 0 < c) (hqr : r < q)
+    (h : a * q ≤ q - r) (hK : 0 < K) (hKK : K ≤ K') :
+    ((c * K' ^ a) ^ (1 / (q - r))) ^ q / K' ≤ ((c * K ^ a) ^ (1 / (q - r))) ^ q / K := by
+  have hd : 0 < q - r := by linarith
+  have e : ∀ {x : ℝ}, 0 < x → ((c * x ^ a) ^ (1 / (q - r))) ^ q / x
+      = c ^ (1 / (q - r) * q) * x ^ (a * (1 / (q - r) * q) - 1) := by
+    intro x hx
+    have hxa := (Real.rpow_pos_of_pos hx a).le
+    rw [← Real.rpow_mul (mul_nonneg hc.le hxa), Real.mul_rpow hc.le hxa, ← Real.rpow_mul hx.le,
+      Real.rpow_sub_one hx.ne']
+    ring
+  rw [e hK, e (lt_of_lt_of_le hK hKK)]
+  refine mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_nonpos hK hKK ?_)
+    (Real.rpow_nonneg hc.le _)
+  have : a * (1 / (q - r) * q) = a * q / (q - r) := by ring
+  rw [this, sub_nonpos, div_le_one hd]
+  exact h
+
+theorem min_rpow {a b q : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hq : 0 ≤ q) :
+    min a b ^ q = min (a ^ q) (b ^ q) := by
+  rcases le_total a b with h | h
+  · rw [min_eq_left h, min_eq_left (Real.rpow_le_rpow ha h hq)]
+  · rw [min_eq_right h, min_eq_right (Real.rpow_le_rpow hb h hq)]
+
+section Ratio
+
+variable {E : HEcon I κ J} (H : HReg E)
+include H
+
+/-- **Output per unit of capital falls with capital, at chosen hours too.** -/
+theorem YH_ratio_anti {K K' : ℝ} (hK : 0 < K) (hKK : K ≤ K') : YH E K' / K' ≤ YH E K / K := by
+  have hK' : 0 < K' := lt_of_lt_of_le hK hKK
+  have hq := qx_gt H
+  obtain ⟨hθ0, hθ1⟩ := theta_mem H
+  have e : ∀ {x : ℝ}, 0 < x →
+      YH E x / x = min (N1 E x ^ qx E / x) (N2 E x ^ qx E / x) / gK E := by
+    intro x hx
+    rw [YH_eq H hx, min_div_div_right hx.le]
+    unfold LN
+    rw [min_rpow (N1_pos H hx).le (N2_pos H hx).le (by linarith)]
+    ring
+  rw [e hK, e hK']
+  refine div_le_div_of_nonneg_right (min_le_min ?_ ?_) (gK_pos H).le
+  · refine branch_ratio (mul_pos (gK_pos H) (D1_pos H.reg)) (r1_lt H) ?_ hK hKK
+    rw [r1_eq H]; nlinarith
+  · refine branch_ratio (mul_pos (gK_pos H) (D2_pos H.reg)) (r2_lt H) ?_ hK hKK
+    unfold r2
+    nlinarith [H.reg.α_lt_one, H.reg.γ_pos]
+
+end Ratio
 
 end CompleteLoopHours
