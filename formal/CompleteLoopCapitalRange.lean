@@ -79,8 +79,9 @@ of `OneProps` keeps its own conditions, one curvature, labour with the
 most patient and a start condition written with `gmax`. The cap `s0`
 behind `gmax` is also only proved to exist, and near one it asks a
 household with labour to start with about its labour share of the claims,
-which is strong. Zero depreciation is not covered. Curvature one is excluded, as in the base. The path found is
-one equilibrium, and uniqueness is not claimed.
+which is strong. Zero depreciation is not covered. Curvature one is
+excluded, as in the base. The path found is one equilibrium, and
+uniqueness is not claimed.
 -/
 
 namespace CompleteLoopCapitalRange
@@ -1650,6 +1651,7 @@ theorem Omj_succ (j : I) (t : ℕ) :
       = RL1 E L (t + 1) * (thL E L j (t + 1) * BtL E L t) * OmL E L t := by ring
     _ = _ := by rw [thL_succ G j t]; ring
 
+omit [Nonempty I] in
 /-- **Human wealth is the value of net wages.** -/
 theorem HhL_succ (t : ℕ) : HhL E L (t + 1) = RL1 E L (t + 1) * (HhL E L t - WwL E L t) := by
   have e : HhL E L (t + 1) = capI E (L (t + 1)) * hI E L (t + 1) := by
@@ -2477,3 +2479,166 @@ theorem no_lower_edge_NEGATIVE :
 end Linear
 
 end CompleteLoopCapitalRange
+
+#print axioms CompleteLoopCapitalRange.Prim.one_sub_delta
+#print axioms CompleteLoopCapitalRange.Prim.lbar_nonneg
+#print axioms CompleteLoopCapitalRange.Prim.gap_pos
+#print axioms CompleteLoopCapitalRange.Prim.fR_pos
+#print axioms CompleteLoopCapitalRange.Prim.capI_pos
+#print axioms CompleteLoopCapitalRange.Prim.wg_eq
+#print axioms CompleteLoopCapitalRange.Prim.wg_pos
+#print axioms CompleteLoopCapitalRange.Prim.capI_lt
+#print axioms CompleteLoopCapitalRange.Prim.aR_pos
+#print axioms CompleteLoopCapitalRange.Prim.aR_lt_one
+#print axioms CompleteLoopCapitalRange.Prim.ret_pos
+#print axioms CompleteLoopCapitalRange.Prim.ret_mul
+#print axioms CompleteLoopCapitalRange.Prim.ret_eq
+#print axioms CompleteLoopCapitalRange.Prim.ret_anti
+#print axioms CompleteLoopCapitalRange.Prim.flo_mono
+#print axioms CompleteLoopCapitalRange.Prim.fhi_mono
+#print axioms CompleteLoopCapitalRange.Prim.fR_le
+#print axioms CompleteLoopCapitalRange.Prim.fR_ge
+#print axioms CompleteLoopCapitalRange.Prim.fhi_pos
+#print axioms CompleteLoopCapitalRange.Prim.capI_cont
+#print axioms CompleteLoopCapitalRange.Prim.fR_cont
+#print axioms CompleteLoopCapitalRange.Prim.wg_cont
+#print axioms CompleteLoopCapitalRange.Prim.ret_cont
+#print axioms CompleteLoopCapitalRange.Prim.PR_pos
+#print axioms CompleteLoopCapitalRange.Prim.HU_pos
+#print axioms CompleteLoopCapitalRange.PR_succ'
+#print axioms CompleteLoopCapitalRange.HU_eq_sum
+#print axioms CompleteLoopCapitalRange.ret_mul_rho
+#print axioms CompleteLoopCapitalRange.kP_mem'
+#print axioms CompleteLoopCapitalRange.zR_one_le
+#print axioms CompleteLoopCapitalRange.phiU_mem
+#print axioms CompleteLoopCapitalRange.phiU_eq
+#print axioms CompleteLoopCapitalRange.HT_pos
+#print axioms CompleteLoopCapitalRange.OmU_pos
+#print axioms CompleteLoopCapitalRange.u0_pos
+#print axioms CompleteLoopCapitalRange.u0_sum
+#print axioms CompleteLoopCapitalRange.prU_pos
+#print axioms CompleteLoopCapitalRange.MU_pos
+#print axioms CompleteLoopCapitalRange.thU_pos
+#print axioms CompleteLoopCapitalRange.thU_sum
+#print axioms CompleteLoopCapitalRange.BU_mem
+#print axioms CompleteLoopCapitalRange.thU_succ
+#print axioms CompleteLoopCapitalRange.OmU_eq
+#print axioms CompleteLoopCapitalRange.cU_pos
+#print axioms CompleteLoopCapitalRange.cU_sum
+#print axioms CompleteLoopCapitalRange.cU_last
+#print axioms CompleteLoopCapitalRange.cU_step
+#print axioms CompleteLoopCapitalRange.cU_zero
+#print axioms CompleteLoopCapitalRange.raw_lt
+#print axioms CompleteLoopCapitalRange.kpos
+#print axioms CompleteLoopCapitalRange.comp_k
+#print axioms CompleteLoopCapitalRange.rho_cont
+#print axioms CompleteLoopCapitalRange.zR_cont
+#print axioms CompleteLoopCapitalRange.phi_cont
+#print axioms CompleteLoopCapitalRange.HU_cont
+#print axioms CompleteLoopCapitalRange.u0_cont
+#print axioms CompleteLoopCapitalRange.pr_cont
+#print axioms CompleteLoopCapitalRange.thU_cont
+#print axioms CompleteLoopCapitalRange.Psi_cont
+#print axioms CompleteLoopCapitalRange.Psi_mem
+#print axioms CompleteLoopCapitalRange.Psi_fixed
+#print axioms CompleteLoopCapitalRange.fix_eq
+#print axioms CompleteLoopCapitalRange.cut_never_binds
+#print axioms CompleteLoopCapitalRange.finEq_of_fixed
+#print axioms CompleteLoopCapitalRange.FinEq.K_pos
+#print axioms CompleteLoopCapitalRange.FinEq.sum_le
+#print axioms CompleteLoopCapitalRange.FinEq.c_le
+#print axioms CompleteLoopCapitalRange.FinEq.c_add
+#print axioms CompleteLoopCapitalRange.flo_gain
+#print axioms CompleteLoopCapitalRange.consumption_floor
+#print axioms CompleteLoopCapitalRange.return_floor
+#print axioms CompleteLoopCapitalRange.prodRho_eq
+#print axioms CompleteLoopCapitalRange.prodRho_le_of
+#print axioms CompleteLoopCapitalRange.start_floor
+#print axioms CompleteLoopCapitalRange.discount_bound
+#print axioms CompleteLoopCapitalRange.wage_bound
+#print axioms CompleteLoopCapitalRange.lim_mem
+#print axioms CompleteLoopCapitalRange.lim_pos
+#print axioms CompleteLoopCapitalRange.tendsto_comp
+#print axioms CompleteLoopCapitalRange.tendsto_PR
+#print axioms CompleteLoopCapitalRange.tendsto_disc
+#print axioms CompleteLoopCapitalRange.tendsto_wterm
+#print axioms CompleteLoopCapitalRange.lim_sumHyp
+#print axioms CompleteLoopCapitalRange.lim_hsum
+#print axioms CompleteLoopCapitalRange.tendsto_HT
+#print axioms CompleteLoopCapitalRange.tendsto_zU
+#print axioms CompleteLoopCapitalRange.tendsto_phiU
+#print axioms CompleteLoopCapitalRange.HI_pos
+#print axioms CompleteLoopCapitalRange.lim_u0_pos
+#print axioms CompleteLoopCapitalRange.tendsto_u0
+#print axioms CompleteLoopCapitalRange.lim_prL_pos
+#print axioms CompleteLoopCapitalRange.tendsto_thU
+#print axioms CompleteLoopCapitalRange.lim_eq
+#print axioms CompleteLoopCapitalRange.limEq_exists
+#print axioms CompleteLoopCapitalRange.hI_term
+#print axioms CompleteLoopCapitalRange.hI_eq
+#print axioms CompleteLoopCapitalRange.HI_rec
+#print axioms CompleteLoopCapitalRange.good_of_lim
+#print axioms CompleteLoopCapitalRange.fL_pos
+#print axioms CompleteLoopCapitalRange.aL_pos
+#print axioms CompleteLoopCapitalRange.RL1_pos
+#print axioms CompleteLoopCapitalRange.phiL_pos'
+#print axioms CompleteLoopCapitalRange.phiL_lt
+#print axioms CompleteLoopCapitalRange.capI_eq
+#print axioms CompleteLoopCapitalRange.RL1_mul
+#print axioms CompleteLoopCapitalRange.g_rec
+#print axioms CompleteLoopCapitalRange.th0L_pos'
+#print axioms CompleteLoopCapitalRange.th0L_sum
+#print axioms CompleteLoopCapitalRange.prL_pos'
+#print axioms CompleteLoopCapitalRange.MnL_pos'
+#print axioms CompleteLoopCapitalRange.thL_pos
+#print axioms CompleteLoopCapitalRange.thL_sum
+#print axioms CompleteLoopCapitalRange.thL_succ
+#print axioms CompleteLoopCapitalRange.BtL_mem
+#print axioms CompleteLoopCapitalRange.settle
+#print axioms CompleteLoopCapitalRange.OmL_eq
+#print axioms CompleteLoopCapitalRange.OmL_succ
+#print axioms CompleteLoopCapitalRange.Omj_succ
+#print axioms CompleteLoopCapitalRange.HhL_succ
+#print axioms CompleteLoopCapitalRange.HhL_nonneg
+#print axioms CompleteLoopCapitalRange.RFjL
+#print axioms CompleteLoopCapitalRange.budgetL
+#print axioms CompleteLoopCapitalRange.claimsL
+#print axioms CompleteLoopCapitalRange.FjL_zero
+#print axioms CompleteLoopCapitalRange.goodsL
+#print axioms CompleteLoopCapitalRange.BtL_le_phi
+#print axioms CompleteLoopCapitalRange.thL_mono
+#print axioms CompleteLoopCapitalRange.FjL_nonneg_iff
+#print axioms CompleteLoopCapitalRange.phiL_le_of_patient
+#print axioms CompleteLoopCapitalRange.no_borrowing_of_bound
+#print axioms CompleteLoopCapitalRange.cjL_eq
+#print axioms CompleteLoopCapitalRange.OmjL_pos
+#print axioms CompleteLoopCapitalRange.household_plan_optimal
+#print axioms CompleteLoopCapitalRange.tailJ_tendsto
+#print axioms CompleteLoopCapitalRange.oneProps_good
+#print axioms CompleteLoopCapitalRange.Prim.withCap
+#print axioms CompleteLoopCapitalRange.LimEq.withCap
+#print axioms CompleteLoopCapitalRange.one_chain_from_edges
+#print axioms CompleteLoopCapitalRange.edges_exist
+#print axioms CompleteLoopCapitalRange.one_chain_from_primitives
+#print axioms CompleteLoopCapitalRange.outR_div
+#print axioms CompleteLoopCapitalRange.theta_lt_one
+#print axioms CompleteLoopCapitalRange.capCoef_pos
+#print axioms CompleteLoopCapitalRange.outR_ratio_zero
+#print axioms CompleteLoopCapitalRange.outR_ratio_inf
+#print axioms CompleteLoopCapitalRange.outR_ratio_anti
+#print axioms CompleteLoopCapitalRange.outR_mono'
+#print axioms CompleteLoopCapitalRange.Plain.shares
+#print axioms CompleteLoopCapitalRange.Plain.toPrim
+#print axioms CompleteLoopCapitalRange.chain_of_plain
+#print axioms CompleteLoopCapitalRange.milestone_from_primitives
+#print axioms CompleteLoopCapitalRange.ordP_regular
+#print axioms CompleteLoopCapitalRange.ord_lamI
+#print axioms CompleteLoopCapitalRange.ordE_plain
+#print axioms CompleteLoopCapitalRange.assumed_range_empty_NEGATIVE
+#print axioms CompleteLoopCapitalRange.ordinary_witness
+#print axioms CompleteLoopCapitalRange.linE_prim
+#print axioms CompleteLoopCapitalRange.linE_ret
+#print axioms CompleteLoopCapitalRange.linE_phi
+#print axioms CompleteLoopCapitalRange.linE_wealth_pos
+#print axioms CompleteLoopCapitalRange.no_upper_edge_NEGATIVE
+#print axioms CompleteLoopCapitalRange.no_lower_edge_NEGATIVE

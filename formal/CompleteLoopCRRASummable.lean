@@ -346,3 +346,24 @@ theorem summable_without_bound :
     exact prod_nonneg fun j _ => by rw [hr]; split_ifs <;> norm_num
 
 end CompleteLoopCRRASummable
+
+#print axioms CompleteLoopCRRADated.PathHyp.toSum
+#print axioms CompleteLoopCRRASummable.obj_scale
+#print axioms CompleteLoopCRRASummable.step_bellman_any
+#print axioms CompleteLoopCRRASummable.SumHyp.kapT_pos
+#print axioms CompleteLoopCRRASummable.SumHyp.rho_pos
+#print axioms CompleteLoopCRRASummable.SumHyp.prodRho_nonneg
+#print axioms CompleteLoopCRRASummable.SumHyp.z_rec
+#print axioms CompleteLoopCRRASummable.SumHyp.one_le_z
+#print axioms CompleteLoopCRRASummable.SumHyp.z_pos
+#print axioms CompleteLoopCRRASummable.SumHyp.sOpt_eq
+#print axioms CompleteLoopCRRASummable.SumHyp.sOpt_pos
+#print axioms CompleteLoopCRRASummable.SumHyp.sOpt_lt_one
+#print axioms CompleteLoopCRRASummable.SumHyp.bellman
+#print axioms CompleteLoopCRRASummable.euler_sum
+#print axioms CompleteLoopCRRASummable.plan_optimal_sum
+#print axioms CompleteLoopCRRASummable.tail_succ_sum
+#print axioms CompleteLoopCRRASummable.tail_eq_sum
+#print axioms CompleteLoopCRRASummable.tail_tendsto_sum
+#print axioms CompleteLoopCRRASummable.sOpt_mono_sum
+#print axioms CompleteLoopCRRASummable.summable_without_bound
