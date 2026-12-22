@@ -5,8 +5,6 @@
 'CompleteLoopVoteCRRAExistence.payIC_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopVoteCRRAExistence.co' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopVoteCRRAExistence.comp_pos5' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CompleteLoopVoteCRRAExistence.bseC_contOn' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CompleteLoopVoteCRRAExistence.demand_contOn' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopVoteCRRAExistence.YC_contOn' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopVoteCRRAExistence.rnC_contOn' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopVoteCRRAExistence.IC_contOn' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,7 +1,8 @@
 # Votes in an economy with CRRA households and any depreciation
 
-Modules: `CompleteLoopVoteCRRA.lean`, `CompleteLoopVoteCRRAExistence.lean`,
-`CompleteLoopVoteCRRAChain.lean`, `CompleteLoopVoteCRRAWitness.lean`. Label: **PROVED** under an
+Modules: `CompleteLoopVoteMarket.lean`, `CompleteLoopVoteCRRA.lean`,
+`CompleteLoopVoteCRRAExistence.lean`, `CompleteLoopVoteCRRAChain.lean`,
+`CompleteLoopVoteCRRAWitness.lean`. Label: **PROVED** under an
 assumed capital range (named gaps below). Author: Shehzad Ahmed.
 
 The first votes piece (`LOOP_CompleteLoopVote.md`) covers log utility and full depreciation. This one
@@ -17,6 +18,13 @@ is not a bound assumed of the equilibrium. It is a rule: the first call on the r
 small floor `cl`, and households vote on the rest. One inequality on primitives, `floor_rent`, makes
 the rent enough for it (`base_le_rent`). Goods balance with that spending included.
 
+## Output, rent and wages are inputs
+
+The economy carries a production side (`Mkt`): output, compute rent and demand for compute at given
+capital and capacity, and the shares of capital, compute and labour. `MktReg` lists what the votes ask of
+it. `fixedL_reg` proves all of it for the core's production, with labour fixed and compute rationed.
+Chosen hours can join as another production side, with labour paid net of the cost of work.
+
 ## Results
 
 | Result | Content |
@@ -27,6 +35,7 @@ the rent enough for it (`base_le_rent`). Goods balance with that spending includ
 | `split_vote_is_utility_vote5`, `invest_vote_is_utility_vote5` | A household prefers an option exactly when it gives more CRRA lifetime utility at the coming returns. |
 | `split_top5`, `split_bottom5` | The levy goes to capital income when a decisive coalition holds more labour than claims, and to wages when it holds more claims than labour. |
 | `owners_keep_scarce5`, `workers_build_full5`, `full_meets_demand5` | Decisive owners leave compute short and keep a rent. Decisive workers build all that is useful, and the rent is then gone if it can pay for it. |
+| `fixedL_reg`, `fixed_labour_clears` | The core's production meets `MktReg`, and with it the compute market of `CompleteLoopRationed` clears at every date. |
 | `votes_change_crra_economy` | The witness below. |
 | `low_quota_NEGATIVE` | Drop only the quota of one half. With a quota of one quarter there is no vote equilibrium. |
 
@@ -68,4 +77,6 @@ and the compute market of the log votes; `CompleteLoopOneChain` (`sOpt_mono`, `u
   unpaid levy is not modelled on the path.
 - This is a chain of its own, not a corollary of `one_chain_milestone`, where output depends on capital
   alone and capacity is fixed. The household side is the shared part (`one_chain_is_block`).
-- Labour is fixed. Curvature one is the log version. Uniqueness is not claimed.
+- Labour's part of the levy is charged by labour share, as a head charge, so the split does not change
+  output. A levy on hours is not covered.
+- The only production side built so far has fixed labour. Curvature one is the log version. Uniqueness is not claimed.

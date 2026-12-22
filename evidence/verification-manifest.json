@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 1922,
-  "audited_endpoints": 19578,
+  "module_count": 1923,
+  "audited_endpoints": 19584,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -41544,14 +41544,10 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_VOTE_CRRA",
       "source": "formal/CompleteLoopVoteCRRA.lean",
-      "source_sha256": "be778fa3d038a21eed971e71e2d952b47c7c9b3a694cb4e4de57c6b9ae485774",
+      "source_sha256": "0fc3d2afee9eb29bc77af38ad91beed365b794c1f25433409e89bf82f695a08d",
       "audit_log": "evidence/axioms/CompleteLoopVoteCRRA.txt",
-      "audit_log_sha256": "a286b347ed5ffdf7d59479c12a71131cb171ef8af15b142d86b66a9af104eee1",
+      "audit_log_sha256": "d8c0aa574ff7742613edd87ff5ebf12e0a81995e68588769d2c6ac59cc657975",
       "audited_declarations": [
-        "CompleteLoopVoteCRRA.outC_mono",
-        "CompleteLoopVoteCRRA.outC_div_anti",
-        "CompleteLoopVoteCRRA.outY_div_anti",
-        "CompleteLoopVoteCRRA.computeAt_mono",
         "CompleteLoopVoteCRRA.\u03b1\u03b3",
         "CompleteLoopVoteCRRA.ulo_pos",
         "CompleteLoopVoteCRRA.K_pos",
@@ -41588,9 +41584,9 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_VOTE_CRRA_EXISTENCE",
       "source": "formal/CompleteLoopVoteCRRAExistence.lean",
-      "source_sha256": "55703fff3382b51913e743dedd5bb65f93ce682dc2d365f230b1e2247304122a",
+      "source_sha256": "d3b944f2ff0ed4f8c59d991b505f731ccf51b2b0d1d6fc86bd1ed4ddb85e61c6",
       "audit_log": "evidence/axioms/CompleteLoopVoteCRRAExistence.txt",
-      "audit_log_sha256": "fa12956e1f403b5c21e0ba704609fde2d4ee393bfcd51e1a4a5b0b03431296d6",
+      "audit_log_sha256": "d601b7eadda0a5cc9625bfef0811e2b98341c955a7f1a3c1a39f0f9a74913263",
       "audited_declarations": [
         "CompleteLoopVoteCRRAExistence.pbox_compact",
         "CompleteLoopVoteCRRAExistence.path_fixed_limit",
@@ -41599,8 +41595,6 @@
         "CompleteLoopVoteCRRAExistence.payIC_le",
         "CompleteLoopVoteCRRAExistence.co",
         "CompleteLoopVoteCRRAExistence.comp_pos5",
-        "CompleteLoopVoteCRRAExistence.bseC_contOn",
-        "CompleteLoopVoteCRRAExistence.demand_contOn",
         "CompleteLoopVoteCRRAExistence.YC_contOn",
         "CompleteLoopVoteCRRAExistence.rnC_contOn",
         "CompleteLoopVoteCRRAExistence.IC_contOn",
@@ -41635,9 +41629,9 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_VOTE_CRRA_CHAIN",
       "source": "formal/CompleteLoopVoteCRRAChain.lean",
-      "source_sha256": "3691b25a482f4d1b79c7201c39fcf0d59782b9501547a489248aadf0fb072511",
+      "source_sha256": "e07026b8f274a64e880de3a098bce53ed66a717ab7464d0d0b6abed88315c3d5",
       "audit_log": "evidence/axioms/CompleteLoopVoteCRRAChain.txt",
-      "audit_log_sha256": "88d3ce3a00906f7a731709ffad26a15e8b50fae97c5b9136f7ec430b42da6911",
+      "audit_log_sha256": "4790d251a94b2bc8254c45f8f6cd1032fbb7ad2d129b0211a0613a756505e17e",
       "audited_declarations": [
         "CompleteLoopVoteCRRAChain.block_eq",
         "CompleteLoopVoteCRRAChain.Kp_eq",
@@ -41659,6 +41653,7 @@
         "CompleteLoopVoteCRRAChain.split_vote_is_utility_vote5",
         "CompleteLoopVoteCRRAChain.invest_vote_is_utility_vote5",
         "CompleteLoopVoteCRRAChain.vote_chain5_closes",
+        "CompleteLoopVoteCRRAChain.fixed_labour_clears",
         "CompleteLoopVoteCRRAChain.vote_chain5_exists",
         "CompleteLoopVoteCRRAChain.split_top5",
         "CompleteLoopVoteCRRAChain.split_bottom5",
@@ -41673,7 +41668,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_VOTE_CRRA_WITNESS",
       "source": "formal/CompleteLoopVoteCRRAWitness.lean",
-      "source_sha256": "230bca0a85fcffd696a6a311143a205af4c0e3cb9543ea66f5b6e33ba09f28d6",
+      "source_sha256": "b8fcc603bcc8dd754fa13161135fd6a2bb244f90737426aa2068602f4310d6e4",
       "audit_log": "evidence/axioms/CompleteLoopVoteCRRAWitness.txt",
       "audit_log_sha256": "bd41efe5025eea8ad8e4fa383446eae8a10a08350897534c3c0c88fbacc14e99",
       "audited_declarations": [
@@ -41715,6 +41710,28 @@
         "CompleteLoopVoteCRRAWitness.head_date5",
         "CompleteLoopVoteCRRAWitness.votes_change_crra_economy",
         "CompleteLoopVoteCRRAWitness.low_quota_NEGATIVE"
+      ],
+      "lint_warnings": 0
+    },
+    "CompleteLoopVoteMarket": {
+      "stage": "LOOP",
+      "title": "COMPLETE_LOOP_VOTE_MARKET",
+      "source": "formal/CompleteLoopVoteMarket.lean",
+      "source_sha256": "b0aad23e79d67dd5ae18c01f22232cef2f32e559cb53d551f52089d4b97e8480",
+      "audit_log": "evidence/axioms/CompleteLoopVoteMarket.txt",
+      "audit_log_sha256": "ef2c24f8dcc07f440e14860d1ad9568a3963a978f2c329f6468499c80482a6d3",
+      "audited_declarations": [
+        "CompleteLoopVoteMarket.\u03b1\u03b3_lt_one",
+        "CompleteLoopVoteMarket.rn_le",
+        "CompleteLoopVoteMarket.rn_cont",
+        "CompleteLoopVoteMarket.uc_le_marginal",
+        "CompleteLoopVoteMarket.outC_mono",
+        "CompleteLoopVoteMarket.outC_div_anti",
+        "CompleteLoopVoteMarket.outY_div_anti",
+        "CompleteLoopVoteMarket.computeAt_mono",
+        "CompleteLoopVoteMarket.bse_contOn",
+        "CompleteLoopVoteMarket.demand_contOn",
+        "CompleteLoopVoteMarket.fixedL_reg"
       ],
       "lint_warnings": 0
     }

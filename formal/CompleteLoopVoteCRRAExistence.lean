@@ -33,7 +33,7 @@ namespace CompleteLoopVoteCRRAExistence
 open Finset Filter Topology
 open DatedJointExistence EndogenousLoopClosure CompleteLoopProduction CompleteLoopRationed
   CompleteLoopJoins CompleteLoopCRRADated CompleteLoopVoteEconomy CompleteLoopVoteHouseholds
-  CompleteLoopVoteBallot CompleteLoopVoteCRRA
+  CompleteLoopVoteBallot CompleteLoopVoteMarket CompleteLoopVoteCRRA
 
 /-! ## A limit of finite-horizon fixed points, for any map on paths -/
 
@@ -119,9 +119,9 @@ noncomputable def wealthC (t : ℕ) (j : I) : ℝ :=
 /-- Household `j`'s lifetime wealth when the split at date `t` is `τ`. Labour
 also holds the value of later wages, total wealth less resources. -/
 noncomputable def payTC (t : ℕ) (τ : ℝ) (j : I) : ℝ :=
-  xC E x t j * ((E.P.α - τ * E.lam t) * YC E x t + (rnC E x t - IC E x t)
+  xC E x t j * ((E.prod.α - τ * E.lam t) * YC E x t + (rnC E x t - IC E x t)
       + (1 - E.P.δ) * x t 0)
-    + E.ℓ j * ((1 - E.P.α - E.P.γ - (1 - τ) * E.lam t) * YC E x t
+    + E.ℓ j * ((E.prod.ω - (1 - τ) * E.lam t) * YC E x t
       + (capC E x t / x t 4 - fC E x t))
 
 /-- Next date's capacity when the investment share at date `t` is `θ`. -/
@@ -131,11 +131,11 @@ noncomputable def capNextC (t : ℕ) (θ : ℝ) : ℝ :=
 /-- Household `j`'s income at the next date, from the compute market that
 clears there at the capacity `capNextC t θ`. -/
 noncomputable def incNextC (t : ℕ) (θ : ℝ) (j : I) : ℝ :=
-  xC E x (t + 1) j * ((E.P.α - x (t + 1) 2 * E.lam (t + 1))
-      * outC E.P (capNextC E x t θ) (x (t + 1) 0)
-      + (rentC E.P (capNextC E x t θ) (x (t + 1) 0) - IC E x (t + 1)))
-    + E.ℓ j * ((1 - E.P.α - E.P.γ - (1 - x (t + 1) 2) * E.lam (t + 1))
-      * outC E.P (capNextC E x t θ) (x (t + 1) 0))
+  xC E x (t + 1) j * ((E.prod.α - x (t + 1) 2 * E.lam (t + 1))
+      * E.prod.Y (capNextC E x t θ) (x (t + 1) 0)
+      + (E.prod.rn (capNextC E x t θ) (x (t + 1) 0) - IC E x (t + 1)))
+    + E.ℓ j * ((E.prod.ω - (1 - x (t + 1) 2) * E.lam (t + 1))
+      * E.prod.Y (capNextC E x t θ) (x (t + 1) 0))
 
 /-- Household `j`'s lifetime wealth when the investment share at date `t` is `θ`. -/
 noncomputable def payIC (t : ℕ) (θ : ℝ) (j : I) : ℝ :=
@@ -144,16 +144,16 @@ noncomputable def payIC (t : ℕ) (θ : ℝ) (j : I) : ℝ :=
 
 /-- The marginal product of capacity at the next date. -/
 noncomputable def mpcC (t : ℕ) : ℝ :=
-  E.P.γ * (bse E.P (x (t + 1) 0) * x (t + 1) 1 ^ (E.P.γ - 1))
+  E.prod.g * (E.prod.bs (x (t + 1) 0) * x (t + 1) 1 ^ (E.prod.g - 1))
 
 /-- Household `j`'s marginal gain from moving the levy to capital income. -/
 noncomputable def dTC (t : ℕ) (j : I) : ℝ := E.ℓ j - xC E x t j
 
 /-- Household `j`'s marginal gain from investment, per unit invested. -/
 noncomputable def dIC (t : ℕ) (j : I) : ℝ :=
-  -xC E x t j + (xC E x (t + 1) j * ((E.P.α - x (t + 1) 2 * E.lam (t + 1)) * mpcC E x t
-      + (E.P.γ * mpcC E x t - uc E.P))
-    + E.ℓ j * ((1 - E.P.α - E.P.γ - (1 - x (t + 1) 2) * E.lam (t + 1)) * mpcC E x t))
+  -xC E x t j + (xC E x (t + 1) j * ((E.prod.α - x (t + 1) 2 * E.lam (t + 1)) * mpcC E x t
+      + (E.prod.γ * mpcC E x t - E.prod.uc))
+    + E.ℓ j * ((E.prod.ω - (1 - x (t + 1) 2) * E.lam (t + 1)) * mpcC E x t))
       / (E.bc * (blk E x).R (t + 1))
 
 /-- One step of the map at sharpness `n`. -/
@@ -190,24 +190,24 @@ theorem payTC_sub (E : CEcon I κ J) (x : Path5) (t : ℕ) (τ τ' : ℝ) (j : I
 
 section Gains
 
-variable [DecidableEq J] [Nonempty I] {E : CEcon I κ J} {b : Bds} (h : CHyp E b) {x : Path5}
+variable [Nonempty I] {E : CEcon I κ J} {b : Bds} (h : CHyp E b) {x : Path5}
   (hx : x ∈ Box5 E b)
 include h hx
 
-omit [Nonempty I] [DecidableEq J] in
+omit [Nonempty I] in
 /-- More investment never passes next date's demand. -/
 theorem capNext_dem (t : ℕ) (hJ : 0 < topC E x t - baseC E x t) {θ : ℝ}
     (hθ : θ ∈ Set.Icc (0 : ℝ) 1) :
-    0 < capNextC E x t θ ∧ capNextC E x t θ ≤ computeAt E.P (x (t + 1) 0) := by
+    0 < capNextC E x t θ ∧ capNextC E x t θ ≤ E.prod.D (x (t + 1) 0) := by
   have hb := h.bc_pos
   have hbase := base_nonneg h x t
   have h1 := mul_nonneg hθ.1 hJ.le
   have h2 := mul_le_mul_of_nonneg_right hθ.2 hJ.le
   have hsp0 : 0 ≤ spend E x t θ := by unfold spend; linarith
   have hsp1 : spend E x t θ ≤ topC E x t := by unfold spend; linarith
-  have h3 : topC E x t ≤ E.bc * max 0 (computeAt E.P (x (t + 1) 0) - (1 - E.dc) * x t 1) :=
+  have h3 : topC E x t ≤ E.bc * max 0 (E.prod.D (x (t + 1) 0) - (1 - E.dc) * x t 1) :=
     min_le_right _ _
-  have hpos : 0 < computeAt E.P (x (t + 1) 0) - (1 - E.dc) * x t 1 := by
+  have hpos : 0 < E.prod.D (x (t + 1) 0) - (1 - E.dc) * x t 1 := by
     by_contra hn
     rw [max_eq_left (not_lt.mp hn), mul_zero] at h3
     linarith
@@ -215,7 +215,7 @@ theorem capNext_dem (t : ℕ) (hJ : 0 < topC E x t - baseC E x t) {θ : ℝ}
   constructor
   · exact add_pos_of_pos_of_nonneg (mul_pos (by linarith [h.dc_lt_one]) (C_pos h hx t))
       (div_nonneg hsp0 hb.le)
-  · have : spend E x t θ / E.bc ≤ computeAt E.P (x (t + 1) 0) - (1 - E.dc) * x t 1 := by
+  · have : spend E x t θ / E.bc ≤ E.prod.D (x (t + 1) 0) - (1 - E.dc) * x t 1 := by
       rw [div_le_iff₀ hb]; linarith
     unfold capNextC; linarith
 
@@ -231,7 +231,7 @@ theorem payIC_le (hcap : ∀ t, x (t + 1) 1 = nextC E x (t + 1)) (t : ℕ) {θ :
     have h1 : payIC E x t θ j = payIC E x t (x t 3) j := by
       unfold payIC incNextC capNextC; rw [hs, hs]
     rw [h1, ← hJ]; simp
-  · have hP := h.reg
+  · have hP := h.mreg
     have hθ3 := (hx t).2.2.2.1
     have hK := K_pos h hx (t + 1)
     have hR : 0 < (blk E x).R (t + 1) := h.Rlo_pos.trans_le (ret_mem h hx (t + 1)).1
@@ -239,49 +239,49 @@ theorem payIC_le (hcap : ∀ t, x (t + 1) 1 = nextC E x (t + 1)) (t : ℕ) {θ :
     have hCz := C_pos h hx (t + 1)
     obtain ⟨hC, hD⟩ := capNext_dem h hx t hJ hθ
     obtain ⟨hC2, hDz⟩ := capNext_dem h hx t hJ hθ3
-    have hbse := bse_pos hP hK
-    have o1 := outC_binding hP hC hK hD
-    have o2 := outC_binding hP hC2 hK hDz
-    have r1 : rentC E.P (capNextC E x t θ) (x (t + 1) 0)
-        = E.P.γ * outC E.P (capNextC E x t θ) (x (t + 1) 0) - uc E.P * capNextC E x t θ := by
-      unfold rentC; rw [min_eq_right hD]
-    have r2 : rentC E.P (capNextC E x t (x t 3)) (x (t + 1) 0)
-        = E.P.γ * outC E.P (capNextC E x t (x t 3)) (x (t + 1) 0)
-          - uc E.P * capNextC E x t (x t 3) := by
-      unfold rentC; rw [min_eq_right hDz]
-    set Y1 := outC E.P (capNextC E x t θ) (x (t + 1) 0) with hY1
-    set Y2 := outC E.P (capNextC E x t (x t 3)) (x (t + 1) 0) with hY2
+    have hbse := hP.bs_pos hK
+    have o1 := hP.Y_binding hC hK hD
+    have o2 := hP.Y_binding hC2 hK hDz
+    have r1 : E.prod.rn (capNextC E x t θ) (x (t + 1) 0)
+        = E.prod.γ * E.prod.Y (capNextC E x t θ) (x (t + 1) 0) - E.prod.uc * capNextC E x t θ := by
+      rw [hP.rn_eq hC hK, min_eq_right hD]
+    have r2 : E.prod.rn (capNextC E x t (x t 3)) (x (t + 1) 0)
+        = E.prod.γ * E.prod.Y (capNextC E x t (x t 3)) (x (t + 1) 0)
+          - E.prod.uc * capNextC E x t (x t 3) := by
+      rw [hP.rn_eq hC2 hK, min_eq_right hDz]
+    set Y1 := E.prod.Y (capNextC E x t θ) (x (t + 1) 0) with hY1
+    set Y2 := E.prod.Y (capNextC E x t (x t 3)) (x (t + 1) 0) with hY2
     set dC := capNextC E x t θ - capNextC E x t (x t 3) with hdC
     have hdC' : dC = (θ - x t 3) * (topC E x t - baseC E x t) / E.bc := by
       rw [hdC]; unfold capNextC spend; ring
     have hY : Y1 - Y2 ≤ mpcC E x t * dC := by
-      have ht := rpow_tangent hP.γ_pos hP.γ_lt_one hC2 hC
+      have ht := rpow_tangent (hP.γ_pos.trans_le hP.γ_le_g) hP.g_lt_one hC2 hC
       have := mul_le_mul_of_nonneg_left ht hbse.le
       rw [o1, o2]
       unfold mpcC
       rw [← hC0]
-      calc _ ≤ bse E.P (x (t + 1) 0) * (capNextC E x t (x t 3) ^ E.P.γ
-            + E.P.γ * capNextC E x t (x t 3) ^ (E.P.γ - 1)
+      calc _ ≤ E.prod.bs (x (t + 1) 0) * (capNextC E x t (x t 3) ^ E.prod.g
+            + E.prod.g * capNextC E x t (x t 3) ^ (E.prod.g - 1)
               * (capNextC E x t θ - capNextC E x t (x t 3)))
-            - bse E.P (x (t + 1) 0) * capNextC E x t (x t 3) ^ E.P.γ := by linarith
+            - E.prod.bs (x (t + 1) 0) * capNextC E x t (x t 3) ^ E.prod.g := by linarith
         _ = _ := by rw [hdC]; ring
     have hx' : 0 ≤ xC E x (t + 1) j := claims_nonneg h hx j (t + 1)
     obtain ⟨hc1, hc2⟩ := split_pos h hx (t + 1)
-    set A := E.P.α - x (t + 1) 2 * E.lam (t + 1)
-    set W := 1 - E.P.α - E.P.γ - (1 - x (t + 1) 2) * E.lam (t + 1)
+    set A := E.prod.α - x (t + 1) 2 * E.lam (t + 1)
+    set W := E.prod.ω - (1 - x (t + 1) 2) * E.lam (t + 1)
     have hinc : incNextC E x t θ j - incNextC E x t (x t 3) j
-        ≤ (xC E x (t + 1) j * (A * mpcC E x t + (E.P.γ * mpcC E x t - uc E.P))
+        ≤ (xC E x (t + 1) j * (A * mpcC E x t + (E.prod.γ * mpcC E x t - E.prod.uc))
           + E.ℓ j * (W * mpcC E x t)) * dC := by
       have e : incNextC E x t θ j - incNextC E x t (x t 3) j
-          = (xC E x (t + 1) j * (A + E.P.γ) + E.ℓ j * W) * (Y1 - Y2)
-            - xC E x (t + 1) j * uc E.P * dC := by
+          = (xC E x (t + 1) j * (A + E.prod.γ) + E.ℓ j * W) * (Y1 - Y2)
+            - xC E x (t + 1) j * E.prod.uc * dC := by
         unfold incNextC; rw [r1, r2, hdC]; ring
       rw [e]
-      have hcoef : 0 ≤ xC E x (t + 1) j * (A + E.P.γ) + E.ℓ j * W :=
+      have hcoef : 0 ≤ xC E x (t + 1) j * (A + E.prod.γ) + E.ℓ j * W :=
         add_nonneg (mul_nonneg hx' (by linarith [hP.γ_pos])) (mul_nonneg (h.ℓ_nonneg j) hc2.le)
       have := mul_le_mul_of_nonneg_left hY hcoef
-      calc _ ≤ (xC E x (t + 1) j * (A + E.P.γ) + E.ℓ j * W) * (mpcC E x t * dC)
-            - xC E x (t + 1) j * uc E.P * dC := by linarith
+      calc _ ≤ (xC E x (t + 1) j * (A + E.prod.γ) + E.ℓ j * W) * (mpcC E x t * dC)
+            - xC E x (t + 1) j * E.prod.uc * dC := by linarith
         _ = _ := by ring
     have hdiv := div_le_div_of_nonneg_right hinc hR.le
     have hsp : IC E x t - spend E x t θ = -((θ - x t 3) * (topC E x t - baseC E x t)) := by
@@ -291,7 +291,7 @@ theorem payIC_le (hcap : ∀ t, x (t + 1) 1 = nextC E x (t + 1)) (t : ℕ) {θ :
     rw [sub_self, zero_div, hsp, hsp0]
     unfold dIC
     calc _ ≤ xC E x t j * -((θ - x t 3) * (topC E x t - baseC E x t))
-          + (xC E x (t + 1) j * (A * mpcC E x t + (E.P.γ * mpcC E x t - uc E.P))
+          + (xC E x (t + 1) j * (A * mpcC E x t + (E.prod.γ * mpcC E x t - E.prod.uc))
             + E.ℓ j * (W * mpcC E x t)) * dC / (blk E x).R (t + 1) := by linarith
       _ = _ := by rw [hdC']; field_simp; ring
 
@@ -301,7 +301,7 @@ end Gains
 
 section Continuity
 
-variable [DecidableEq J] {E : CEcon I κ J} {b : Bds}
+variable {E : CEcon I κ J} {b : Bds}
 
 theorem co (t : ℕ) (i : Fin 5) {S : Set Path5} : ContinuousOn (fun x : Path5 => x t i) S :=
   ((continuous_apply i).comp (continuous_apply t)).continuousOn
@@ -313,53 +313,30 @@ theorem comp_pos5 {S : Set Path5} {f : ℝ → ℝ} (hf : ContinuousOn f (Set.Io
 variable (h : CHyp E b)
 include h
 
-omit [DecidableEq J] h in
-theorem bseC_contOn : ContinuousOn (bse E.P) (Set.Ioi 0) := by
-  unfold bse FirmOptimalComputeDemand.base
-  exact (continuousOn_const.mul (continuousOn_id.rpow_const fun _ hx => Or.inl (ne_of_gt hx))).mul
-    continuousOn_const
-
-omit [DecidableEq J] in
-theorem demand_contOn : ContinuousOn (computeAt E.P) (Set.Ioi 0) := by
-  unfold computeAt FirmOptimalComputeDemand.Cstar
-  refine ContinuousOn.rpow_const ?_ fun x hx => Or.inl ?_
-  · exact (continuousOn_const.mul (bseC_contOn)).div continuousOn_const
-      fun _ _ => h.reg.unitCost_pos.ne'
-  · exact (div_pos (mul_pos h.reg.γ_pos (bse_pos h.reg hx)) h.reg.unitCost_pos).ne'
-
-omit [DecidableEq J] in
 theorem YC_contOn (t : ℕ) : ContinuousOn (fun x => YC E x t) (Box5 E b) :=
-  (comp_pos5 (outY_contOn h.reg) (co t 0) fun _ hx => K_pos h hx t).inf
-    ((comp_pos5 (bseC_contOn) (co t 0) fun _ hx => K_pos h hx t).mul
-      ((co t 1).rpow_const fun _ hx => Or.inl (C_pos h hx t).ne'))
+  h.mreg.Y_cont.comp ((co t 1).prodMk (co t 0)) fun _ hx => ⟨C_pos h hx t, K_pos h hx t⟩
 
-omit [DecidableEq J] in
 theorem rnC_contOn (t : ℕ) : ContinuousOn (fun x => rnC E x t) (Box5 E b) :=
-  (continuousOn_const.mul (YC_contOn h t)).sub (continuousOn_const.mul
-    ((comp_pos5 (demand_contOn h) (co t 0) fun _ hx => K_pos h hx t).inf (co t 1)))
+  (rn_cont h.mreg).comp ((co t 1).prodMk (co t 0)) fun _ hx => ⟨C_pos h hx t, K_pos h hx t⟩
 
-omit [DecidableEq J] in
 theorem IC_contOn (t : ℕ) : ContinuousOn (fun x => IC E x t) (Box5 E b) := by
   have hb : ContinuousOn (fun x => baseC E x t) (Box5 E b) :=
     continuousOn_const.mul (continuousOn_const.sup
       (continuousOn_const.sub (continuousOn_const.mul (co t 1))))
   have ht : ContinuousOn (fun x => topC E x t) (Box5 E b) :=
     (rnC_contOn h t).inf (continuousOn_const.mul (continuousOn_const.sup
-      ((comp_pos5 (demand_contOn h) (co (t + 1) 0) fun _ hx => K_pos h hx (t + 1)).sub
+      ((comp_pos5 h.mreg.D_cont (co (t + 1) 0) fun _ hx => K_pos h hx (t + 1)).sub
         (continuousOn_const.mul (co t 1)))))
   exact hb.add ((co t 3).mul (ht.sub hb))
 
-omit [DecidableEq J] in
 theorem capC_contOn (t : ℕ) : ContinuousOn (fun x => capC E x t) (Box5 E b) :=
   (((continuousOn_const.sub ((co t 2).mul continuousOn_const)).mul (YC_contOn h t)).add
     ((rnC_contOn h t).sub (IC_contOn h t))).add (continuousOn_const.mul (co t 0))
 
-omit [DecidableEq J] in
 theorem fC_contOn (t : ℕ) : ContinuousOn (fun x => fC E x t) (Box5 E b) :=
   (capC_contOn h t).add ((continuousOn_const.sub
     ((continuousOn_const.sub (co t 2)).mul continuousOn_const)).mul (YC_contOn h t))
 
-omit [DecidableEq J] in
 theorem R_contOn (t : ℕ) : ContinuousOn (fun x => (blk E x).R t) (Box5 E b) :=
   (capC_contOn h t).div (co t 0) fun _ hx => (K_pos h hx t).ne'
 
@@ -418,7 +395,7 @@ theorem xC_contOn (t : ℕ) (j : I) : ContinuousOn (fun x => xC E x t j) (Box5 E
 
 theorem dIC_contOn (t : ℕ) (j : I) : ContinuousOn (fun x => dIC E x t j) (Box5 E b) := by
   have hm : ContinuousOn (fun x => mpcC E x t) (Box5 E b) :=
-    continuousOn_const.mul ((comp_pos5 (bseC_contOn) (co (t + 1) 0)
+    continuousOn_const.mul ((comp_pos5 h.mreg.bs_cont (co (t + 1) 0)
       fun _ hx => K_pos h hx (t + 1)).mul
         ((co (t + 1) 1).rpow_const fun _ hx => Or.inl (C_pos h hx (t + 1)).ne'))
   refine (xC_contOn h t j).neg.add (ContinuousOn.div ?_ (continuousOn_const.mul
@@ -466,10 +443,10 @@ end Continuity
 
 section Exists
 
-variable [DecidableEq J] [Nonempty I] {E : CEcon I κ J} {b : Bds} (h : CHyp E b)
+variable [Nonempty I] {E : CEcon I κ J} {b : Bds} (h : CHyp E b)
 include h
 
-omit [DecidableEq J] [Nonempty I] h in
+omit [Nonempty I] h in
 theorem box5_eq (E : CEcon I κ J) (b : Bds) : Box5 E b = PBox ![b.m, E.cl, E.tlo, 0, b.ulo] ![b.M, b.ch, E.thi, 1, 1] := by
   ext x
   simp [Box5, PBox, Fin.forall_fin_succ]
@@ -479,32 +456,30 @@ theorem G5_mem {x : Path5} (hx : x ∈ Box5 E b) (n : ℕ) : G5 E x n ∈ Box5 E
   ⟨nextK_mem h hx t, nextC_mem h hx t, clamp_mem h.tlo_le _, clamp_mem zero_le_one _,
     nextU_mem h hx t⟩
 
-omit [Nonempty I] [DecidableEq J] in
+omit [Nonempty I] in
 /-- The return range is not empty. -/
 theorem Rlo_le_Rhi : b.Rlo ≤ b.Rhi := by
   have hc := h.ret_hi
   have hd := h.ret_lo 0
   have hM : 0 < b.M := h.reg.K0_pos.trans_le h.le_M
-  have h2 := (outC_div_anti h.reg (αγ h) h.cl_pos h.m_pos (h.m_le.trans h.le_M)).trans
-    (div_le_div_of_nonneg_right (min_le_left _ _) h.m_pos.le)
-  have h3 := div_pos (outC_pos h.reg h.cl_pos hM) hM
+  have h2 := (h.mreg.Y_div_anti h.cl_pos h.m_pos (h.m_le.trans h.le_M)).trans
+    (div_le_div_of_nonneg_right (h.mreg.Y_le_top h.cl_pos h.m_pos) h.m_pos.le)
+  have h3 := div_pos (h.mreg.Y_pos h.cl_pos hM) hM
   have h4 := mul_nonneg (h.tlo_nonneg.trans h.tlo_le) (h.lam_nonneg 0)
-  have h5 := h.reg.α_pos
-  have h6 := h.reg.γ_pos
-  have h7 : (E.P.α - E.thi * E.lam 0) * (outC E.P E.cl b.M / b.M)
-      ≤ (E.P.α + E.P.γ) * (outC E.P E.cl b.M / b.M) :=
+  have h5 := h.mreg.α_pos
+  have h6 := h.mreg.γ_pos
+  have h7 : (E.prod.α - E.thi * E.lam 0) * (E.prod.Y E.cl b.M / b.M)
+      ≤ (E.prod.α + E.prod.γ) * (E.prod.Y E.cl b.M / b.M) :=
     mul_le_mul_of_nonneg_right (by linarith) h3.le
   have h8 := mul_le_mul_of_nonneg_left h2 (add_pos h5 h6).le
   linarith
 
-omit [DecidableEq J] in
 theorem r_nonneg : 0 ≤ b.r := by
   let j := Classical.arbitrary I
   have hk : 0 < b.k := (mul_pos (h.reg.β_pos j) (Real.rpow_pos_of_pos h.Rlo_pos _)).trans_le
     (h.hk j b.Rlo le_rfl (Rlo_le_Rhi h))
   exact (Real.rpow_nonneg hk.le _).trans (h.hr j)
 
-omit [DecidableEq J] in
 theorem corners (i : Fin 5) : (![b.m, E.cl, E.tlo, 0, b.ulo] : Fin 5 → ℝ) i
     ≤ (![b.M, b.ch, E.thi, 1, 1] : Fin 5 → ℝ) i := by
   have hu : b.ulo ≤ 1 := by
@@ -533,21 +508,21 @@ theorem limit_path (hw : ∀ j, Continuous fun y => E.rule.weights y j) :
   exact ⟨w, x, hx, φ, hφ, fun n => by rw [hB]; exact hbox n, hlim, fun t =>
     (hev t).mono fun n hn i => congrFun hn i⟩
 
-omit h [DecidableEq J] [Nonempty I] in
+omit h [Nonempty I] in
 theorem G5_split (x : Path5) (n t : ℕ) : G5 E x n t 2
     = clamp E.tlo E.thi (x t 2 + ∑ j, E.rule.weights (xC E x t) j * sg n (dTC E x t j)) := rfl
 
-omit h [DecidableEq J] [Nonempty I] in
+omit h [Nonempty I] in
 theorem G5_inv (x : Path5) (n t : ℕ) : G5 E x n t 3
     = clamp 0 1 (x t 3 + ∑ j, E.rule.weights (xC E x t) j * sg n (dIC E x t j)) := rfl
 
-omit h [DecidableEq J] [Nonempty I] in
+omit h [Nonempty I] in
 theorem G5_K (x : Path5) (n t : ℕ) : G5 E x n t 0 = nextK E x t := rfl
 
-omit h [DecidableEq J] [Nonempty I] in
+omit h [Nonempty I] in
 theorem G5_C (x : Path5) (n t : ℕ) : G5 E x n t 1 = nextC E x t := rfl
 
-omit h [DecidableEq J] [Nonempty I] in
+omit h [Nonempty I] in
 theorem G5_u (x : Path5) (n t : ℕ) : G5 E x n t 4
     = (blk E x).a t * (1 - BC E x t + BC E x t * x (t + 1) 4) := rfl
 
@@ -601,8 +576,6 @@ end CompleteLoopVoteCRRAExistence
 #print axioms CompleteLoopVoteCRRAExistence.payIC_le
 #print axioms CompleteLoopVoteCRRAExistence.co
 #print axioms CompleteLoopVoteCRRAExistence.comp_pos5
-#print axioms CompleteLoopVoteCRRAExistence.bseC_contOn
-#print axioms CompleteLoopVoteCRRAExistence.demand_contOn
 #print axioms CompleteLoopVoteCRRAExistence.YC_contOn
 #print axioms CompleteLoopVoteCRRAExistence.rnC_contOn
 #print axioms CompleteLoopVoteCRRAExistence.IC_contOn

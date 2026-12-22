@@ -34,7 +34,7 @@ open Finset Filter Topology
 open DatedJointExistence InstitutionalAccessControl EndogenousLoopClosure EndogenousLoopGaps
   CompleteLoopCore CompleteLoopRationed CompleteLoopJoins CompleteLoopCRRADated
   CompleteLoopVoteEconomy CompleteLoopVoteHouseholds CompleteLoopVoteBallot
-  CompleteLoopVoteCRRA CompleteLoopVoteCRRAExistence CompleteLoopVoteCRRAChain
+  CompleteLoopVoteMarket CompleteLoopVoteCRRA CompleteLoopVoteCRRAExistence CompleteLoopVoteCRRAChain
 
 open CompleteLoopSavingWorkers hiding Om Fj Hw
 open CompleteLoopProduction hiding res
@@ -78,6 +78,7 @@ noncomputable def cE (r : VotingRulesOnMenu.VotingRule (Fin 3)) : CEcon (Fin 3) 
   rule := r
   σ := fun _ => 2
   cl := (7 / 16) ^ 4
+  prod := fixedL vP
 
 /-- The bounds: capital between `1/64` and `46656`. -/
 noncomputable def vb : Bds where
@@ -182,6 +183,7 @@ theorem neg_one_pow (R : ℝ) : R ^ (1 - 2 : ℝ) = R⁻¹ := by
 /-- **The conditions hold whatever the voting rule.** -/
 theorem cE_base (r : VotingRulesOnMenu.VotingRule (Fin 3)) : CBase (cE r) vb where
   reg := vP_regular
+  mreg := fixedL_reg vP_regular (by norm_num [vP])
   σ_pos := fun _ => by norm_num [cE]
   σ_ne_one := fun _ => by norm_num [cE]
   ℓ_nonneg := fun j => by fin_cases j <;> norm_num [cE]
@@ -198,7 +200,7 @@ theorem cE_base (r : VotingRulesOnMenu.VotingRule (Fin 3)) : CBase (cE r) vb whe
   alo_pos := by norm_num [vb]
   alo_le_one := by norm_num [vb]
   share_lo := fun t => by
-    show 7 / 11 * (1 - 1 / 4 - vLam t) ≤ 1 / 2 - 1 * vLam t; rw [vLam_eq]; norm_num
+    show 7 / 11 * (1 / 2 + (1 - 1 / 2 - 1 / 4) - vLam t) ≤ 1 / 2 - 1 * vLam t; rw [vLam_eq]; norm_num
   m_pos := by norm_num [vb]
   m_le := by norm_num [vb, cE, vP]
   le_M := by norm_num [vb, cE, vP]
@@ -206,7 +208,7 @@ theorem cE_base (r : VotingRulesOnMenu.VotingRule (Fin 3)) : CBase (cE r) vb whe
     show 1 / 9 * (outY vP 46656 + (1 - 1 / 2) * 46656) ≤ 46656
     rw [vP_out (by norm_num), M_two_thirds]; norm_num
   bot := fun t => by
-    show 1 / 64 ≤ vb.slo * ((1 - 1 / 4 - vLam t) * outC vP ((7 / 16) ^ 4) (1 / 64)
+    show 1 / 64 ≤ vb.slo * ((1 / 2 + (1 - 1 / 2 - 1 / 4) - vLam t) * outC vP ((7 / 16) ^ 4) (1 / 64)
       + (1 - 1 / 2) * (1 / 64))
     rw [vLam_eq, out_m, Bds.slo, vb_ulo]
     norm_num [vb]
@@ -272,6 +274,7 @@ theorem phi_common (i j : I) (t : ℕ) : phi (blk E x) i t = phi (blk E x) j t :
   show sOpt (E.σ i) (E.P.β i) _ t = sOpt (E.σ j) (E.P.β j) _ t
   rw [h.one_curvature i j, hb i j]
 
+omit [DecidableEq J] in
 theorem BC_common (j : I) (t : ℕ) : BC E x t = phi (blk E x) j t := by
   have H := blk_hyp h hx
   have hv := u0_in h hx
@@ -280,6 +283,7 @@ theorem BC_common (j : I) (t : ℕ) : BC E x t = phi (blk E x) j t := by
   simp_rw [fun i => phi_common (x := x) h hb i j t]
   rw [← sum_mul, th_sum H hv, one_mul]
 
+omit [DecidableEq J] in
 theorem th_common (j : I) (t : ℕ) :
     th (blk E x) (x 0 4) j t = E.P.x0 j * x 0 4 + E.ℓ j * (1 - x 0 4) := by
   have H := blk_hyp h hx
@@ -293,6 +297,7 @@ theorem th_common (j : I) (t : ℕ) :
     rw [h2] at h1
     exact mul_right_cancel₀ (phi_pos H j t).ne' h1
 
+omit [DecidableEq J] in
 /-- Under common patience the gap between claims and labour moves only with
 capital income over total wealth. -/
 theorem claims_common5 (j : I) (t : ℕ) :
@@ -332,8 +337,9 @@ theorem Y_zero : YC (cE r) x 0 = 240 := by
 omit hq in
 theorem rn_zero : rnC (cE r) x 0 = 60 - 64 * (15 / 16) ^ 4 := by
   have hY := Y_zero hc
-  unfold YC at hY
-  unfold rnC rentC
+  change outC vP (x 0 1) (x 0 0) = 240 at hY
+  show rentC vP (x 0 1) (x 0 0) = _
+  unfold rentC
   rw [hY, K_zero hc, C_zero hc]
   show (1 / 4 : ℝ) * 240 - uc vP * min (computeAt vP 1) ((15 / 16) ^ 4) = _
   rw [vP_uc, vP_compute one_pos, Real.one_rpow, min_eq_right (by norm_num)]
@@ -400,7 +406,7 @@ theorem gap_one : 3 / 4 * (15 / 16) ^ 4 < x 1 0 ^ (2 / 3 : ℝ) := by
     have h1 := (I_bounds h hx 0).2.2.2
     have h2 := hc.box
     rw [f_eq, K_zero hc]
-    show 165 ≤ (1 - 1 / 4 - vLam 0) * YC (cE r) x 0 + (rnC (cE r) x 0 - IC (cE r) x 0)
+    show 165 ≤ (1 / 2 + (1 - 1 / 2 - 1 / 4) - vLam 0) * YC (cE r) x 0 + (rnC (cE r) x 0 - IC (cE r) x 0)
       + (1 - 1 / 2) * 1
     rw [Y_zero hc, vLam_eq]; linarith
   have hKs : K = BC (cE r) x 0 * x 1 4 / (1 - BC (cE r) x 0 + BC (cE r) x 0 * x 1 4)
@@ -431,28 +437,28 @@ theorem gap_one : 3 / 4 * (15 / 16) ^ 4 < x 1 0 ^ (2 / 3 : ℝ) := by
 
 /-- There is something useful to build at date 0, and the rent can pay for it. -/
 theorem useful_zero5 : 0 < topC (cE r) x 0 - baseC (cE r) x 0 ∧
-    (1 - (cE r).dc) * x 0 1 ≤ computeAt (cE r).P (x 1 0) ∧
-    (cE r).bc * (computeAt (cE r).P (x 1 0) - (1 - (cE r).dc) * x 0 1) ≤ rnC (cE r) x 0 := by
+    (1 - (cE r).dc) * x 0 1 ≤ (cE r).prod.D (x 1 0) ∧
+    (cE r).bc * ((cE r).prod.D (x 1 0) - (1 - (cE r).dc) * x 0 1) ≤ rnC (cE r) x 0 := by
   have h := cE_hyp hq
   have hx := hc.box
   have hg := gap_one hq hc
   have hK := K_pos h hx 1
   have hr := rn_zero hc
-  have hD : computeAt (cE r).P (x 1 0) = x 1 0 ^ (2 / 3 : ℝ) := vP_compute hK
+  have hD : (cE r).prod.D (x 1 0) = x 1 0 ^ (2 / 3 : ℝ) := vP_compute hK
   have hC : (1 - (cE r).dc) * x 0 1 = 3 / 4 * (15 / 16) ^ 4 := by
     rw [C_zero hc]; show (1 - 1 / 4 : ℝ) * _ = _; norm_num
-  have hD1 : computeAt (cE r).P (x 1 0) ≤ 1296 :=
-    (computeAt_mono h.reg hK (hx 1).1.2).trans h.demand_ch
+  have hD1 : (cE r).prod.D (x 1 0) ≤ 1296 :=
+    (h.mreg.D_mono hK (hx 1).1.2).trans h.demand_ch
   have hb0 : baseC (cE r) x 0 = 0 := by
     unfold baseC
     rw [hC, max_eq_left (by norm_num [cE]), mul_zero]
-  have hgap : (1 - (cE r).dc) * x 0 1 < computeAt (cE r).P (x 1 0) := by rw [hC, hD]; exact hg
+  have hgap : (1 - (cE r).dc) * x 0 1 < (cE r).prod.D (x 1 0) := by rw [hC, hD]; exact hg
   refine ⟨?_, hgap.le, ?_⟩
   · rw [hb0, sub_zero]
     exact lt_min (by rw [hr]; norm_num)
       (mul_pos h.bc_pos (lt_max_of_lt_right (sub_pos.mpr hgap)))
   · rw [hr, hC]
-    show 1 / 500 * (computeAt (cE r).P (x 1 0) - _) ≤ _
+    show 1 / 500 * ((cE r).prod.D (x 1 0) - _) ≤ _
     norm_num
     linarith
 
@@ -502,7 +508,7 @@ theorem headcE_hyp : CHyp headcE vb :=
 /-- What votes by claims give. -/
 theorem claim_date {x : Path5} (hz : IsVoteEq5 claimE vb x) :
     x 0 2 = 0 ∧ wgC claimE x 0 = 45 ∧ owes5 claimE x 0 0 = 0 ∧
-      x 1 1 < computeAt claimE.P (x 1 0) ∧ 0 < rnC claimE x 1 := by
+      x 1 1 < claimE.prod.D (x 1 0) ∧ 0 < rnC claimE x 1 := by
   have hq : (1 : ℝ) / 2 ≤ (VotingRulesOnMenu.majorityRule (I := Fin 3)).quota := le_rfl
   have h := claimE_hyp
   have hc := hz.toConsistent5
@@ -516,7 +522,8 @@ theorem claim_date {x : Path5} (hz : IsVoteEq5 claimE vb x) :
     rw [h1, sum_singleton, hx0]; norm_num
   have t0 : x 0 2 = 0 := split_bottom5 h hz 0 (by rw [hlam]; norm_num) hd fun j hj => by
     rw [mem_singleton.mp hj, hl0, hx0]; norm_num
-  have hs := owners_keep_scarce5 h hz 0 (useful_zero5 hq hc).1 hd fun j hj => by
+  have hs := owners_keep_scarce5 h hz 0 (useful_zero5 hq hc).1 hd
+    (by show (1 / 2 + 1 / 4 : ℝ) * (1 / 4) < 1 / 4; norm_num) fun j hj => by
     rw [mem_singleton.mp hj, hl0]
   refine ⟨t0, ?_, ?_, hs⟩
   · show (1 - 1 / 2 - 1 / 4 - (1 - x 0 2) * vLam 0) * YC claimE x 0 = 45
@@ -526,7 +533,7 @@ theorem claim_date {x : Path5} (hz : IsVoteEq5 claimE vb x) :
 /-- What one household one vote gives. -/
 theorem head_date5 {x : Path5} (hz : IsVoteEq5 headcE vb x) :
     x 0 2 = 1 ∧ wgC headcE x 0 = 60 ∧ owes5 headcE x 0 0 = 25 / 3 ∧
-      x 1 1 = computeAt headcE.P (x 1 0) ∧ rnC headcE x 1 = 0 := by
+      x 1 1 = headcE.prod.D (x 1 0) ∧ rnC headcE x 1 = 0 := by
   have hq : (1 : ℝ) / 2 ≤ (CompleteLoopVoteWitness.headRule (Fin 3)).quota := le_rfl
   have h := headcE_hyp
   have hc := hz.toConsistent5
@@ -582,9 +589,9 @@ theorem votes_change_crra_economy :
     (∃ x, IsVoteEq5 headcE vb x ∧
       ∀ t, VoteChain5 headcE (1 / 6400) canonicalInstitutionalState quiet x t) ∧
     (∀ x, IsVoteEq5 claimE vb x → x 0 2 = 0 ∧ wgC claimE x 0 = 45 ∧ owes5 claimE x 0 0 = 0 ∧
-      x 1 1 < computeAt claimE.P (x 1 0) ∧ 0 < rnC claimE x 1) ∧
+      x 1 1 < claimE.prod.D (x 1 0) ∧ 0 < rnC claimE x 1) ∧
     (∀ x, IsVoteEq5 headcE vb x → x 0 2 = 1 ∧ wgC headcE x 0 = 60 ∧ owes5 headcE x 0 0 = 25 / 3 ∧
-      x 1 1 = computeAt headcE.P (x 1 0) ∧ rnC headcE x 1 = 0) :=
+      x 1 1 = headcE.prod.D (x 1 0) ∧ rnC headcE x 1 = 0) :=
   ⟨vote_chain5_exists claimE_hyp (fun j => continuous_apply j) rfl canonical_institutional_viability,
     vote_chain5_exists headcE_hyp (fun _ => continuous_const) rfl canonical_institutional_viability,
     fun _ hz => claim_date hz, fun _ hz => head_date5 hz⟩

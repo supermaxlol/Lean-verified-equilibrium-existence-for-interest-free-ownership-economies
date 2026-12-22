@@ -5,6 +5,7 @@ Author: Shehzad Ahmed
 -/
 import CompleteLoopVoteHouseholds
 import CompleteLoopVoteBallot
+import CompleteLoopVoteMarket
 
 /-!
 # Votes in an economy with CRRA households and any depreciation
@@ -12,8 +13,12 @@ import CompleteLoopVoteBallot
 The log votes (`CompleteLoopVoteEconomy`) need full depreciation. Here the
 same two votes, who pays the levy and how much rent is invested in
 compute, sit on the CRRA household side of `CompleteLoopVoteHouseholds`,
-at any depreciation rate. Output, the compute market and capacity are
-those of the log version (`outC`, `rentC`).
+at any depreciation rate.
+
+**Output, rent and wages are inputs.** The economy carries a production side
+`prod` (`CompleteLoopVoteMarket.Mkt`), functions of capital and capacity.
+With labour fixed it is the core's (`fixedL`). Chosen hours can join as
+another one, with labour paid net of the cost of work.
 
 A path (`Path5`) holds capital, capacity, the levy split, the voted
 investment share, and capital income over total wealth.
@@ -30,6 +35,10 @@ range (`base_le_rent`).
 - `claims_nonneg` (**PROVED**): claim shares, the vote weights' input, are
   never negative anywhere in the box.
 
+**Named limit.** Labour's part of the levy is charged by labour share, as a
+head charge, so the split does not change output. A levy on hours would
+move output with the split, and that case is not covered.
+
 **Named assumptions** (`CBase`). The capital range (`top`, `bot`), the return
 range (`ret_lo`, `ret_hi`) and the bounds on discounted factors (`hk`,
 `hρ`, `hr`) are assumed, as in `CompleteLoopOneChain`. Labour sits with the
@@ -42,6 +51,7 @@ namespace CompleteLoopVoteCRRA
 open Finset Filter Topology
 open DatedJointExistence EndogenousLoopClosure CompleteLoopProduction CompleteLoopRationed
   CompleteLoopJoins CompleteLoopCRRADated CompleteLoopVoteEconomy CompleteLoopVoteHouseholds
+  CompleteLoopVoteMarket
 
 variable {I κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J]
 
@@ -51,6 +61,7 @@ structure CEcon (I κ J : Type*) [Fintype I] [DecidableEq I] [Fintype κ] [Finty
     extends VoteEcon I κ J where
   σ : I → ℝ
   cl : ℝ
+  prod : Mkt
 
 /-- A path: capital, compute capacity, levy split, voted investment share,
 and capital income over total wealth. -/
@@ -61,15 +72,15 @@ section Defs
 variable (E : CEcon I κ J) (x : Path5)
 
 /-- Output. -/
-noncomputable def YC (t : ℕ) : ℝ := outC E.P (x t 1) (x t 0)
+noncomputable def YC (t : ℕ) : ℝ := E.prod.Y (x t 1) (x t 0)
 /-- Compute rent. -/
-noncomputable def rnC (t : ℕ) : ℝ := rentC E.P (x t 1) (x t 0)
+noncomputable def rnC (t : ℕ) : ℝ := E.prod.rn (x t 1) (x t 0)
 /-- **The first call on the rent:** what keeps capacity at the floor. -/
 noncomputable def baseC (t : ℕ) : ℝ := E.bc * max 0 (E.cl - (1 - E.dc) * x t 1)
 /-- **The most useful investment**: at most the rent, and never beyond next
 date's demand for compute at unit cost. -/
 noncomputable def topC (t : ℕ) : ℝ :=
-  min (rnC E x t) (E.bc * max 0 (computeAt E.P (x (t + 1) 0) - (1 - E.dc) * x t 1))
+  min (rnC E x t) (E.bc * max 0 (E.prod.D (x (t + 1) 0) - (1 - E.dc) * x t 1))
 /-- Investment when the voted share is `θ`. -/
 noncomputable def spend (t : ℕ) (θ : ℝ) : ℝ := baseC E x t + θ * (topC E x t - baseC E x t)
 /-- Investment in capacity. -/
@@ -77,10 +88,10 @@ noncomputable def IC (t : ℕ) : ℝ := spend E x t (x t 3)
 /-- Capital income after its part of the levy, with the rent paid out and
 undepreciated capital. -/
 noncomputable def capC (t : ℕ) : ℝ :=
-  (E.P.α - x t 2 * E.lam t) * YC E x t + (rnC E x t - IC E x t) + (1 - E.P.δ) * x t 0
+  (E.prod.α - x t 2 * E.lam t) * YC E x t + (rnC E x t - IC E x t) + (1 - E.P.δ) * x t 0
 /-- Wages after their part of the levy. -/
 noncomputable def wgC (t : ℕ) : ℝ :=
-  (1 - E.P.α - E.P.γ - (1 - x t 2) * E.lam t) * YC E x t
+  (E.prod.ω - (1 - x t 2) * E.lam t) * YC E x t
 /-- Resources left to households. -/
 noncomputable def fC (t : ℕ) : ℝ := capC E x t + wgC E x t
 
@@ -131,6 +142,7 @@ noncomputable def Bds.slo (b : Bds) : ℝ := b.ρlo / (1 + b.ρlo) * b.ulo
 /-- The standing conditions but one. -/
 structure CBase (E : CEcon I κ J) (b : Bds) : Prop where
   reg : Regular E.P
+  mreg : MktReg E.prod
   σ_pos : ∀ j, 0 < E.σ j
   σ_ne_one : ∀ j, E.σ j ≠ 1
   ℓ_nonneg : ∀ j, 0 ≤ E.ℓ j
@@ -143,28 +155,28 @@ structure CBase (E : CEcon I κ J) (b : Bds) : Prop where
   tlo_le : E.tlo ≤ E.thi
   thi_le_one : E.thi ≤ 1
   -- both sides can pay every split on the menu
-  cap_ok : ∀ t, E.thi * E.lam t < E.P.α
-  wage_ok : ∀ t, (1 - E.tlo) * E.lam t < 1 - E.P.α - E.P.γ
+  cap_ok : ∀ t, E.thi * E.lam t < E.prod.α
+  wage_ok : ∀ t, (1 - E.tlo) * E.lam t < E.prod.ω
   alo_pos : 0 < b.alo
   alo_le_one : b.alo ≤ 1
-  share_lo : ∀ t, b.alo * (1 - E.P.γ - E.lam t) ≤ E.P.α - E.thi * E.lam t
+  share_lo : ∀ t, b.alo * (E.prod.α + E.prod.ω - E.lam t) ≤ E.prod.α - E.thi * E.lam t
   -- the capital range
   m_pos : 0 < b.m
   m_le : b.m ≤ E.P.K0
   le_M : E.P.K0 ≤ b.M
-  top : b.r * (outY E.P b.M + (1 - E.P.δ) * b.M) ≤ b.M
-  bot : ∀ t, b.m ≤ b.slo * ((1 - E.P.γ - E.lam t) * outC E.P E.cl b.m + (1 - E.P.δ) * b.m)
+  top : b.r * (E.prod.top b.M + (1 - E.P.δ) * b.M) ≤ b.M
+  bot : ∀ t, b.m ≤ b.slo * ((E.prod.α + E.prod.ω - E.lam t) * E.prod.Y E.cl b.m + (1 - E.P.δ) * b.m)
   -- the capacity floor, and the rent that keeps it
   cl_pos : 0 < E.cl
   cl_le : E.cl ≤ capTot E.P
   le_ch : capTot E.P ≤ b.ch
-  demand_ch : computeAt E.P b.M ≤ b.ch
-  cl_demand : E.cl ≤ (1 - E.dc) * computeAt E.P b.m
-  floor_rent : (uc E.P / (1 - E.dc) + E.bc * E.dc) * E.cl ≤ E.P.γ * (bse E.P b.m * E.cl ^ E.P.γ)
+  demand_ch : E.prod.D b.M ≤ b.ch
+  cl_demand : E.cl ≤ (1 - E.dc) * E.prod.D b.m
+  floor_rent : (E.prod.uc / (1 - E.dc) + E.bc * E.dc) * E.cl ≤ E.prod.γ * (E.prod.bs b.m * E.cl ^ E.prod.g)
   -- the return range and the discounted factors on it
   Rlo_pos : 0 < b.Rlo
-  ret_lo : ∀ t, b.Rlo ≤ (E.P.α - E.thi * E.lam t) * (outC E.P E.cl b.M / b.M) + (1 - E.P.δ)
-  ret_hi : (E.P.α + E.P.γ) * (outY E.P b.m / b.m) + (1 - E.P.δ) ≤ b.Rhi
+  ret_lo : ∀ t, b.Rlo ≤ (E.prod.α - E.thi * E.lam t) * (E.prod.Y E.cl b.M / b.M) + (1 - E.P.δ)
+  ret_hi : (E.prod.α + E.prod.γ) * (E.prod.top b.m / b.m) + (1 - E.P.δ) ≤ b.Rhi
   k_lt_one : b.k < 1
   hk : ∀ j R, b.Rlo ≤ R → R ≤ b.Rhi → E.P.β j * R ^ (1 - E.σ j) ≤ b.k
   ρlo_pos : 0 < b.ρlo
@@ -186,92 +198,28 @@ def Box5 (E : CEcon I κ J) (b : Bds) : Set Path5 :=
   {x | ∀ t, x t 0 ∈ Set.Icc b.m b.M ∧ x t 1 ∈ Set.Icc E.cl b.ch ∧ x t 2 ∈ Set.Icc E.tlo E.thi ∧
     x t 3 ∈ Set.Icc (0 : ℝ) 1 ∧ x t 4 ∈ Set.Icc b.ulo 1}
 
-/-! ## Output over the box -/
-
-section Market
-
-variable {P : CanonicalPrimitives I κ J} (hP : Regular P)
-include hP
-
-omit [DecidableEq I] in
-theorem outC_mono {C C' K K' : ℝ} (hC : 0 < C) (hCC : C ≤ C') (hK : 0 < K) (hKK : K ≤ K') :
-    outC P C K ≤ outC P C' K' :=
-  min_le_min (outY_mono hP hK hKK) (mul_le_mul (bse_mono hP hK hKK)
-    (Real.rpow_le_rpow hC.le hCC hP.γ_pos.le) (Real.rpow_nonneg hC.le _)
-    (bse_pos hP (hK.trans_le hKK)).le)
-
-omit [DecidableEq I] in
-/-- Output over capital falls in capital. -/
-theorem outC_div_anti (hαγ : P.α + P.γ < 1) {C K K' : ℝ} (hC : 0 < C) (hK : 0 < K) (hKK : K ≤ K') :
-    outC P C K' / K' ≤ outC P C K / K := by
-  have h := resR_ratio_anti (atCap_regular hP hC) hαγ hK hKK
-  have hK' := hK.trans_le hKK
-  have e : ∀ {y : ℝ}, 0 < y → resR (atCap P C) y / y = (1 - P.δ) + P.α * (outC P C y / y) := by
-    intro y hy
-    unfold resR
-    rw [← outC_eq hP]
-    show ((1 - P.δ) * y + P.α * outC P C y) / y = _
-    field_simp
-  rw [e hK, e hK'] at h
-  exact le_of_mul_le_mul_left (by linarith) hP.α_pos
-
-omit [DecidableEq I] in
-theorem outY_div_anti (hαγ : P.α + P.γ < 1) {K K' : ℝ} (hK : 0 < K) (hKK : K ≤ K') :
-    outY P K' / K' ≤ outY P K / K := by
-  have hθ : theta P - 1 ≤ 0 := by
-    have : theta P < 1 := by
-      unfold theta; rw [div_lt_one (by linarith [hP.γ_lt_one])]; linarith
-    linarith
-  rw [outY_div hP hK, outY_div hP (hK.trans_le hKK)]
-  exact mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_nonpos hK hKK hθ) (Atil_pos hP).le
-
-omit [DecidableEq I] in
-/-- Demand for compute rises with capital. -/
-theorem computeAt_mono {K K' : ℝ} (hK : 0 < K) (hKK : K ≤ K') : computeAt P K ≤ computeAt P K' := by
-  unfold computeAt FirmOptimalComputeDemand.Cstar
-  have hb : FirmOptimalComputeDemand.base P.A P.α P.γ K P.Lbar
-      ≤ FirmOptimalComputeDemand.base P.A P.α P.γ K' P.Lbar := bse_mono hP hK hKK
-  have hb0 : 0 < FirmOptimalComputeDemand.base P.A P.α P.γ K P.Lbar := bse_pos hP hK
-  have hu := hP.unitCost_pos
-  have hg := hP.γ_pos
-  have hq : 0 ≤ P.γ * FirmOptimalComputeDemand.base P.A P.α P.γ K P.Lbar
-      / JointComputeFactorChoice.unitCost P.q P.a := (div_pos (mul_pos hg hb0) hu).le
-  have hg1 : 0 ≤ 1 / (1 - P.γ) := (one_div_pos.mpr (by linarith [hP.γ_lt_one])).le
-  refine Real.rpow_le_rpow hq ?_ hg1
-  exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hb hg.le) hu.le
-
-end Market
-
 /-! ## Facts on the box -/
 
 section Facts
 
-variable [DecidableEq J] {E : CEcon I κ J} {b : Bds} (h : CHyp E b)
+variable {E : CEcon I κ J} {b : Bds} (h : CHyp E b)
 include h
 
-omit [DecidableEq J] in
-theorem αγ : E.P.α + E.P.γ < 1 := by
-  have h1 := mul_nonneg (sub_nonneg.mpr (h.tlo_le.trans h.thi_le_one)) (h.lam_nonneg 0)
-  linarith [h.wage_ok 0]
+theorem αγ : E.prod.α + E.prod.γ < 1 :=
+   αγ_lt_one h.mreg
 
-omit [DecidableEq J] in
 theorem ulo_pos : 0 < b.ulo := mul_pos h.alo_pos (by linarith [h.r_lt_one])
 
 variable {x : Path5} (hx : x ∈ Box5 E b)
 include hx
 
-omit [DecidableEq J] in
 theorem K_pos (t : ℕ) : 0 < x t 0 := h.m_pos.trans_le (hx t).1.1
-omit [DecidableEq J] in
 theorem C_pos (t : ℕ) : 0 < x t 1 := h.cl_pos.trans_le (hx t).2.1.1
-omit [DecidableEq J] in
 theorem u_pos (t : ℕ) : 0 < x t 4 := (ulo_pos h).trans_le (hx t).2.2.2.2.1
-omit [DecidableEq J] in
-theorem Y_pos (t : ℕ) : 0 < YC E x t := outC_pos h.reg (C_pos h hx t) (K_pos h hx t)
+theorem Y_pos (t : ℕ) : 0 < YC E x t := h.mreg.Y_pos (C_pos h hx t) (K_pos h hx t)
 
-omit [DecidableEq J] in
-theorem split_pos (t : ℕ) : 0 < E.P.α - x t 2 * E.lam t ∧
-    0 < 1 - E.P.α - E.P.γ - (1 - x t 2) * E.lam t := by
+theorem split_pos (t : ℕ) : 0 < E.prod.α - x t 2 * E.lam t ∧
+    0 < E.prod.ω - (1 - x t 2) * E.lam t := by
   have hτ := (hx t).2.2.1
   have hl := h.lam_nonneg t
   constructor
@@ -279,11 +227,11 @@ theorem split_pos (t : ℕ) : 0 < E.P.α - x t 2 * E.lam t ∧
   · have := mul_le_mul_of_nonneg_right hτ.1 hl
     nlinarith [h.wage_ok t]
 
-theorem rn_bounds (t : ℕ) : 0 ≤ rnC E x t ∧ rnC E x t ≤ E.P.γ * YC E x t :=
-  ⟨rentC_nonneg h.reg (αγ h) (C_pos h hx t) (K_pos h hx t),
-    rentC_le h.reg (C_pos h hx t) (K_pos h hx t)⟩
+theorem rn_bounds (t : ℕ) : 0 ≤ rnC E x t ∧ rnC E x t ≤ E.prod.γ * YC E x t :=
+  ⟨h.mreg.rn_nonneg (C_pos h hx t) (K_pos h hx t),
+    rn_le h.mreg (C_pos h hx t) (K_pos h hx t)⟩
 
-omit [DecidableEq J] hx in
+omit hx in
 theorem base_nonneg (x : Path5) (t : ℕ) : 0 ≤ baseC E x t :=
   mul_nonneg h.bc_pos.le (le_max_left _ _)
 
@@ -297,20 +245,20 @@ theorem base_le_rent (t : ℕ) : baseC E x t ≤ rnC E x t := by
   · rw [max_eq_left hs, mul_zero]; exact (rn_bounds h hx t).1
   · rw [max_eq_right hs]
     have hCle : x t 1 ≤ E.cl / (1 - E.dc) := by rw [le_div_iff₀ hd]; linarith
-    have hdem : x t 1 ≤ computeAt E.P (x t 0) := by
-      refine hCle.trans (le_trans ?_ (computeAt_mono h.reg h.m_pos (hx t).1.1))
+    have hdem : x t 1 ≤ E.prod.D (x t 0) := by
+      refine hCle.trans (le_trans ?_ (h.mreg.D_mono h.m_pos (hx t).1.1))
       rw [div_le_iff₀ hd]; linarith [h.cl_demand]
-    have e : rnC E x t = E.P.γ * (bse E.P (x t 0) * x t 1 ^ E.P.γ) - uc E.P * x t 1 := by
-      unfold rnC rentC
-      rw [outC_binding h.reg hC hK hdem, min_eq_right hdem]
-    have h1 : bse E.P b.m * E.cl ^ E.P.γ ≤ bse E.P (x t 0) * x t 1 ^ E.P.γ :=
-      mul_le_mul (bse_mono h.reg h.m_pos (hx t).1.1)
-        (Real.rpow_le_rpow h.cl_pos.le (hx t).2.1.1 h.reg.γ_pos.le)
-        (Real.rpow_nonneg h.cl_pos.le _) (bse_pos h.reg hK).le
-    have h2 := mul_le_mul_of_nonneg_left h1 h.reg.γ_pos.le
-    have hu : 0 < uc E.P := h.reg.unitCost_pos
+    have e : rnC E x t = E.prod.γ * (E.prod.bs (x t 0) * x t 1 ^ E.prod.g) - E.prod.uc * x t 1 := by
+      unfold rnC
+      rw [h.mreg.rn_eq hC hK, h.mreg.Y_binding hC hK hdem, min_eq_right hdem]
+    have h1 : E.prod.bs b.m * E.cl ^ E.prod.g ≤ E.prod.bs (x t 0) * x t 1 ^ E.prod.g :=
+      mul_le_mul (h.mreg.bs_mono h.m_pos (hx t).1.1)
+        (Real.rpow_le_rpow h.cl_pos.le (hx t).2.1.1 (h.mreg.γ_pos.le.trans h.mreg.γ_le_g))
+        (Real.rpow_nonneg h.cl_pos.le _) (h.mreg.bs_pos hK).le
+    have h2 := mul_le_mul_of_nonneg_left h1 h.mreg.γ_pos.le
+    have hu : 0 < E.prod.uc := h.mreg.uc_pos
     have h3 := mul_le_mul_of_nonneg_left hCle hu.le
-    have h4 : uc E.P * (E.cl / (1 - E.dc)) = uc E.P / (1 - E.dc) * E.cl := by ring
+    have h4 : E.prod.uc * (E.cl / (1 - E.dc)) = E.prod.uc / (1 - E.dc) * E.cl := by ring
     have h5 : E.bc * (E.cl - (1 - E.dc) * x t 1) ≤ E.bc * E.dc * E.cl := by
       have := mul_le_mul_of_nonneg_left (hx t).2.1.1 hd.le
       have := mul_le_mul_of_nonneg_left (show E.cl - (1 - E.dc) * x t 1 ≤ E.dc * E.cl by linarith)
@@ -322,8 +270,8 @@ theorem base_le_rent (t : ℕ) : baseC E x t ≤ rnC E x t := by
 theorem base_le_top (t : ℕ) : baseC E x t ≤ topC E x t := by
   refine le_min (base_le_rent h hx t) (mul_le_mul_of_nonneg_left ?_ h.bc_pos.le)
   refine max_le_max le_rfl (sub_le_sub_right ?_ _)
-  refine le_trans ?_ (computeAt_mono h.reg h.m_pos (hx (t + 1)).1.1)
-  have h1 := (computeAt_pos h.reg h.m_pos).le
+  refine le_trans ?_ (h.mreg.D_mono h.m_pos (hx (t + 1)).1.1)
+  have h1 := (h.mreg.D_pos h.m_pos).le
   nlinarith [h.cl_demand, mul_nonneg h.dc_nonneg h1]
 
 theorem I_bounds (t : ℕ) : baseC E x t ≤ IC E x t ∧ IC E x t ≤ topC E x t ∧
@@ -343,13 +291,12 @@ theorem cap_pos (t : ℕ) : 0 < capC E x t := by
   have h3 := mul_nonneg (sub_nonneg.mpr h.reg.δ_le_one) (K_pos h hx t).le
   unfold capC; linarith
 
-omit [DecidableEq J] in
 theorem wg_pos (t : ℕ) : 0 < wgC E x t := mul_pos (split_pos h hx t).2 (Y_pos h hx t)
 
 theorem f_pos (t : ℕ) : 0 < fC E x t := add_pos (cap_pos h hx t) (wg_pos h hx t)
 
-omit [DecidableEq J] h hx in
-theorem f_eq (t : ℕ) : fC E x t = (1 - E.P.γ - E.lam t) * YC E x t + (rnC E x t - IC E x t)
+omit h hx in
+theorem f_eq (t : ℕ) : fC E x t = (E.prod.α + E.prod.ω - E.lam t) * YC E x t + (rnC E x t - IC E x t)
     + (1 - E.P.δ) * x t 0 := by unfold fC capC wgC; ring
 
 /-- The return stays in its range. -/
@@ -360,32 +307,32 @@ theorem ret_mem (t : ℕ) : b.Rlo ≤ (blk E x).R t ∧ (blk E x).R t ≤ b.Rhi 
   have hI := I_bounds h hx t
   have hrn := rn_bounds h hx t
   have hs := split_pos h hx t
-  have hα := h.reg.α_pos
-  have hγ := h.reg.γ_pos
+  have hα := h.mreg.α_pos
+  have hγ := h.mreg.γ_pos
   have hl := h.lam_nonneg t
   have hτ := (hx t).2.2.1
-  have e : (blk E x).R t = (E.P.α - x t 2 * E.lam t) * (YC E x t / x t 0)
+  have e : (blk E x).R t = (E.prod.α - x t 2 * E.lam t) * (YC E x t / x t 0)
       + (rnC E x t - IC E x t) / x t 0 + (1 - E.P.δ) := by
     show capC E x t / x t 0 = _
     unfold capC; field_simp
   have hYK : 0 < YC E x t / x t 0 := div_pos (Y_pos h hx t) hK
   rw [e]
   constructor
-  · have h1 : outC E.P E.cl b.M / b.M ≤ YC E x t / x t 0 :=
-      (outC_div_anti h.reg (αγ h) h.cl_pos hK (hx t).1.2).trans
-        (div_le_div_of_nonneg_right (outC_mono h.reg h.cl_pos (hx t).2.1.1 hK le_rfl) hK.le)
+  · have h1 : E.prod.Y E.cl b.M / b.M ≤ YC E x t / x t 0 :=
+      (h.mreg.Y_div_anti h.cl_pos hK (hx t).1.2).trans
+        (div_le_div_of_nonneg_right (h.mreg.Y_mono h.cl_pos (hx t).2.1.1 hK le_rfl) hK.le)
     have h2 : 0 ≤ (rnC E x t - IC E x t) / x t 0 := div_nonneg (by linarith [hI.2.2.2]) hK.le
-    have h3 : (E.P.α - E.thi * E.lam t) * (outC E.P E.cl b.M / b.M)
-        ≤ (E.P.α - x t 2 * E.lam t) * (YC E x t / x t 0) :=
+    have h3 : (E.prod.α - E.thi * E.lam t) * (E.prod.Y E.cl b.M / b.M)
+        ≤ (E.prod.α - x t 2 * E.lam t) * (YC E x t / x t 0) :=
       mul_le_mul (by linarith [mul_le_mul_of_nonneg_right hτ.2 hl]) h1
-        (div_pos (outC_pos h.reg h.cl_pos hM) hM).le hs.1.le
+        (div_pos (h.mreg.Y_pos h.cl_pos hM) hM).le hs.1.le
     linarith [h.ret_lo t]
-  · have h1 : YC E x t / x t 0 ≤ outY E.P b.m / b.m :=
-      (div_le_div_of_nonneg_right (min_le_left _ _) hK.le).trans
-        (outY_div_anti h.reg (αγ h) h.m_pos (hx t).1.1)
-    have h2 : (rnC E x t - IC E x t) / x t 0 ≤ E.P.γ * (YC E x t / x t 0) := by
+  · have h1 : YC E x t / x t 0 ≤ E.prod.top b.m / b.m :=
+      (div_le_div_of_nonneg_right (h.mreg.Y_le_top hC hK) hK.le).trans
+        (h.mreg.top_div_anti h.m_pos (hx t).1.1)
+    have h2 : (rnC E x t - IC E x t) / x t 0 ≤ E.prod.γ * (YC E x t / x t 0) := by
       rw [mul_div_assoc']; exact div_le_div_of_nonneg_right (by linarith [hI.2.2.1]) hK.le
-    have h3 : (E.P.α - x t 2 * E.lam t) * (YC E x t / x t 0) ≤ E.P.α * (YC E x t / x t 0) :=
+    have h3 : (E.prod.α - x t 2 * E.lam t) * (YC E x t / x t 0) ≤ E.prod.α * (YC E x t / x t 0) :=
       mul_le_mul_of_nonneg_right
         (by linarith [mul_nonneg (h.tlo_nonneg.trans hτ.1) hl]) hYK.le
     have h4 := mul_le_mul_of_nonneg_left h1 (add_pos hα hγ).le
@@ -426,7 +373,6 @@ theorem phi_ge (j : I) (t : ℕ) : b.ρlo / (1 + b.ρlo) ≤ phi (blk E x) j t :
   rw [div_le_div_iff₀ (by linarith) hzp, hz]
   nlinarith
 
-omit [DecidableEq J] in
 theorem u0_in : x 0 4 ∈ Set.Icc (0 : ℝ) 1 := ⟨(u_pos h hx 0).le, (hx 0).2.2.2.2.2⟩
 
 theorem B_bounds (t : ℕ) : b.ρlo / (1 + b.ρlo) ≤ BC E x t ∧ 0 < BC E x t ∧ BC E x t ≤ b.r ∧
@@ -466,7 +412,7 @@ theorem s_bounds (t : ℕ) : b.slo ≤ sC E x t ∧ sC E x t ≤ b.r := by
     have := mul_le_mul_of_nonneg_left hu1.2 (sub_pos.mpr h3).le
     nlinarith
 
-omit [DecidableEq J] hx in
+omit hx in
 theorem slo_pos : 0 < b.slo :=
   mul_pos (div_pos h.ρlo_pos (by linarith [h.ρlo_pos])) (ulo_pos h)
 
@@ -485,21 +431,23 @@ theorem nextK_mem (t : ℕ) : nextK E x t ∈ Set.Icc b.m b.M := by
     have hY := Y_pos h hx t
     have hl := h.lam_nonneg t
     have hδ := sub_nonneg.mpr h.reg.δ_le_one
-    have hX : 0 < 1 - E.P.γ - E.lam t := by
+    have hX : 0 < E.prod.α + E.prod.ω - E.lam t := by
       have := split_pos h hx t; linarith
     constructor
-    · have h1 := outC_mono h.reg h.cl_pos (hx t).2.1.1 h.m_pos (hx t).1.1
+    · have h1 := h.mreg.Y_mono h.cl_pos (hx t).2.1.1 h.m_pos (hx t).1.1
       have h2 := mul_le_mul_of_nonneg_left h1 hX.le
       have h3 := mul_le_mul_of_nonneg_left (hx t).1.1 hδ
-      have h4 : (1 - E.P.γ - E.lam t) * outC E.P E.cl b.m + (1 - E.P.δ) * b.m ≤ fC E x t := by
+      have h4 : (E.prod.α + E.prod.ω - E.lam t) * E.prod.Y E.cl b.m + (1 - E.P.δ) * b.m ≤ fC E x t := by
         rw [f_eq]; unfold YC; linarith [hI.2.2.2]
-      have h5 : 0 ≤ (1 - E.P.γ - E.lam t) * outC E.P E.cl b.m + (1 - E.P.δ) * b.m :=
-        add_nonneg (mul_pos hX (outC_pos h.reg h.cl_pos h.m_pos)).le (mul_nonneg hδ h.m_pos.le)
+      have h5 : 0 ≤ (E.prod.α + E.prod.ω - E.lam t) * E.prod.Y E.cl b.m + (1 - E.P.δ) * b.m :=
+        add_nonneg (mul_pos hX (h.mreg.Y_pos h.cl_pos h.m_pos)).le (mul_nonneg hδ h.m_pos.le)
       exact (h.bot t).trans (mul_le_mul s0 h4 h5 (hsp.le.trans s0))
-    · have h1 : YC E x t ≤ outY E.P b.M := (min_le_left _ _).trans (outY_mono h.reg hK (hx t).1.2)
+    · have h1 : YC E x t ≤ E.prod.top b.M := (h.mreg.Y_le_top (C_pos h hx t) hK).trans
+        (h.mreg.top_mono hK (hx t).1.2)
       have h3 := mul_le_mul_of_nonneg_left (hx t).1.2 hδ
-      have h4 : fC E x t ≤ outY E.P b.M + (1 - E.P.δ) * b.M := by
+      have h4 : fC E x t ≤ E.prod.top b.M + (1 - E.P.δ) * b.M := by
         rw [f_eq]
+        have h6 := mul_le_mul_of_nonneg_right h.mreg.shares hY.le
         nlinarith [mul_nonneg hl hY.le, hI.2.2.1]
       exact (mul_le_mul s1 h4 hf.le ((hsp.le.trans s0).trans s1)).trans h.top
 
@@ -516,13 +464,13 @@ theorem nextC_mem (t : ℕ) : nextC E x t ∈ Set.Icc E.cl b.ch := by
     · have h1 : max 0 (E.cl - (1 - E.dc) * x t 1) ≤ IC E x t / E.bc := by
         rw [le_div_iff₀ hb, mul_comm]; exact hI.1
       linarith [le_max_right 0 (E.cl - (1 - E.dc) * x t 1)]
-    · have h1 : IC E x t / E.bc ≤ max 0 (computeAt E.P (x (t + 1) 0) - (1 - E.dc) * x t 1) := by
+    · have h1 : IC E x t / E.bc ≤ max 0 (E.prod.D (x (t + 1) 0) - (1 - E.dc) * x t 1) := by
         rw [div_le_iff₀ hb, mul_comm]; exact hI.2.1.trans (min_le_right _ _)
-      have h2 := computeAt_mono h.reg (K_pos h hx (t + 1)) (hx (t + 1)).1.2
+      have h2 := h.mreg.D_mono (K_pos h hx (t + 1)) (hx (t + 1)).1.2
       have h3 := h.demand_ch
       have h4 : (1 - E.dc) * x t 1 ≤ b.ch := by
         nlinarith [(hx t).2.1.2, mul_nonneg h.dc_nonneg hC.le]
-      rcases le_total (computeAt E.P (x (t + 1) 0) - (1 - E.dc) * x t 1) 0 with hs | hs
+      rcases le_total (E.prod.D (x (t + 1) 0) - (1 - E.dc) * x t 1) 0 with hs | hs
       · rw [max_eq_left hs] at h1; linarith
       · rw [max_eq_right hs] at h1; linarith
 
@@ -542,7 +490,7 @@ theorem nextU_mem (t : ℕ) : (blk E x).a t * (1 - BC E x t + BC E x t * x (t + 
     have hY := (Y_pos h hx t).le
     have hτ := mul_le_mul_of_nonneg_right (hx t).2.2.1.2 (h.lam_nonneg t)
     have h5 := mul_le_mul_of_nonneg_right ((h.share_lo t).trans
-      (by linarith : E.P.α - E.thi * E.lam t ≤ E.P.α - x t 2 * E.lam t)) hY
+      (by linarith : E.prod.α - E.thi * E.lam t ≤ E.prod.α - x t 2 * E.lam t)) hY
     have h6 := mul_nonneg (sub_nonneg.mpr h.reg.δ_le_one) (K_pos h hx t).le
     have h7 := mul_nonneg (sub_nonneg.mpr h.alo_le_one)
       (add_nonneg (sub_nonneg.mpr hI) h6)
@@ -597,10 +545,6 @@ end Facts
 
 end CompleteLoopVoteCRRA
 
-#print axioms CompleteLoopVoteCRRA.outC_mono
-#print axioms CompleteLoopVoteCRRA.outC_div_anti
-#print axioms CompleteLoopVoteCRRA.outY_div_anti
-#print axioms CompleteLoopVoteCRRA.computeAt_mono
 #print axioms CompleteLoopVoteCRRA.αγ
 #print axioms CompleteLoopVoteCRRA.ulo_pos
 #print axioms CompleteLoopVoteCRRA.K_pos

@@ -1,7 +1,3 @@
-'CompleteLoopVoteCRRA.outC_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CompleteLoopVoteCRRA.outC_div_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CompleteLoopVoteCRRA.outY_div_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CompleteLoopVoteCRRA.computeAt_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopVoteCRRA.αγ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopVoteCRRA.ulo_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopVoteCRRA.K_pos' depends on axioms: [propext, Classical.choice, Quot.sound]

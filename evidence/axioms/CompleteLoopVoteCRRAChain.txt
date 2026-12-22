@@ -18,6 +18,7 @@
 'CompleteLoopVoteCRRAChain.split_vote_is_utility_vote5' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopVoteCRRAChain.invest_vote_is_utility_vote5' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopVoteCRRAChain.vote_chain5_closes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopVoteCRRAChain.fixed_labour_clears' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopVoteCRRAChain.vote_chain5_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopVoteCRRAChain.split_top5' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopVoteCRRAChain.split_bottom5' depends on axioms: [propext, Classical.choice, Quot.sound]

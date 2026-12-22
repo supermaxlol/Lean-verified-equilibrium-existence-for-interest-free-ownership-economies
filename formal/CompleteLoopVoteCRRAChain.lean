@@ -18,6 +18,8 @@ import CompleteLoopVoteChain
   evidence, recognition, what each household owes, financing, the compute
   market, incomes, budgets, optimal plans, ownership, governance, the
   institution, and goods balance.
+- `fixed_labour_clears` (**PROVED**): with labour fixed, output is the core's
+  rationed output and the compute market clears at the rent.
 - `split_vote_is_utility_vote5`, `invest_vote_is_utility_vote5` (**PROVED**): a
   household prefers an option exactly when it gives more CRRA lifetime
   utility at the coming returns.
@@ -27,6 +29,10 @@ import CompleteLoopVoteChain
 - `owners_keep_scarce5`, `workers_build_full5`, `full_meets_demand5`
   (**PROVED**): decisive owners leave compute short and keep a rent;
   decisive workers build until it is gone, if the rent can pay.
+
+`owners_keep_scarce5` asks that owners gain less than a unit of compute costs
+once demand is met, `(α + γ) g < γ`. With labour fixed `g = γ`, and this is
+`α + γ < 1`.
 
 This is a chain of its own, not a corollary of `one_chain_milestone`: there
 output depends on capital alone and capacity is fixed.
@@ -38,12 +44,13 @@ open Finset Filter Topology
 open DatedJointExistence InstitutionalAccessControl EndogenousLoopClosure EndogenousLoopGaps
   CompleteLoopCore CompleteLoopChain CompleteLoopRationed CompleteLoopJoins CompleteLoopCRRADated
   CompleteLoopVoteEconomy CompleteLoopVoteHouseholds CompleteLoopVoteBallot
-  CompleteLoopVoteEffects CompleteLoopVoteCRRA CompleteLoopVoteCRRAExistence
+  CompleteLoopVoteEffects CompleteLoopVoteMarket CompleteLoopVoteCRRA
+  CompleteLoopVoteCRRAExistence
 
 open CompleteLoopSavingWorkers hiding Om Fj Hw
 open CompleteLoopProduction hiding res
 
-variable {I κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J] [DecidableEq J]
+variable {I κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J]
 
 /-! ## The household side on a consistent path -/
 
@@ -125,12 +132,12 @@ theorem wealth_eq5 (j : I) (t : ℕ) :
     th (blk E x) (uP x 0) j t * Om (blk E x) (uP x) t = wealthC E x t j := by
   rw [Om_eq5 h hc]; rfl
 
-omit [DecidableEq J] h in
+omit h in
 /-- The capacity law. -/
 theorem capacity_law5 (t : ℕ) : x (t + 1) 1 = (1 - E.dc) * x t 1 + IC E x t / E.bc :=
   hc.capacity (t + 1)
 
-omit [DecidableEq J] h in
+omit h in
 theorem capNext_path5 (t : ℕ) : capNextC E x t (x t 3) = x (t + 1) 1 :=
   (capacity_law5 hc t).symm
 
@@ -150,7 +157,6 @@ theorem xC_zero [Nonempty I] (j : I) : xC E x 0 j = E.P.x0 j := by
   rw [h2] at h3
   exact mul_right_cancel₀ h.reg.K0_pos.ne' h3
 
-omit [DecidableEq J] in
 /-- At the option in force, the payoff is the household's wealth. -/
 theorem payTC_path (t : ℕ) (j : I) : payTC E x t (x t 2) j = wealthC E x t j := by
   have h3 := (u_pos h hc.box t).ne'
@@ -162,19 +168,21 @@ theorem payTC_path (t : ℕ) (j : I) : payTC E x t (x t 2) j = wealthC E x t j :
   field_simp
   ring
 
-omit h hc [DecidableEq J] in
+omit h hc in
 theorem payIC_path (t : ℕ) (j : I) : payIC E x t (x t 3) j = wealthC E x t j := by
   unfold payIC IC; simp
 
 /-- **Goods balance (PROVED):** consumption, new capital, compute investment,
-upkeep and the running cost of compute use up output and undepreciated
-capital. -/
+upkeep, the running cost of compute and the cost of work use up output and
+undepreciated capital. With labour fixed the cost of work is zero. -/
 theorem goods5 [Nonempty I] (t : ℕ) :
     (∑ j, cj (blk E x) (uP x) j t) + x (t + 1) 0 + IC E x t + E.lam t * YC E x t
-      + uc E.P * min (computeAt E.P (x t 0)) (x t 1) = YC E x t + (1 - E.P.δ) * x t 0 := by
+      + E.prod.uc * min (E.prod.D (x t 0)) (x t 1)
+      + (1 - E.prod.α - E.prod.γ - E.prod.ω) * YC E x t = YC E x t + (1 - E.P.δ) * x t 0 := by
   have h1 := goods (blk_hyp h hc.box) (block_eq h hc) t
   rw [Kp_eq h hc, res_eq5 h hc, f_eq] at h1
-  have h2 : rnC E x t = E.P.γ * YC E x t - uc E.P * min (computeAt E.P (x t 0)) (x t 1) := rfl
+  have h2 : rnC E x t = E.prod.γ * YC E x t - E.prod.uc * min (E.prod.D (x t 0)) (x t 1) :=
+    h.mreg.rn_eq (C_pos h hc.box t) (K_pos h hc.box t)
   rw [h2] at h1
   linarith
 
@@ -218,9 +226,9 @@ theorem payTC_pos [Nonempty I] (hc : Consistent5 E b x) (t : ℕ) (j : I) {τ : 
   have hl := h.lam_nonneg t
   have hI := (I_bounds h hx t).2.2.2
   have hδ := mul_nonneg (sub_nonneg.mpr h.reg.δ_le_one) (K_pos h hx t).le
-  have h1 : 0 < (E.P.α - τ * E.lam t) * YC E x t := mul_pos
+  have h1 : 0 < (E.prod.α - τ * E.lam t) * YC E x t := mul_pos
     (by linarith [mul_le_mul_of_nonneg_right hτ.2 hl, h.cap_ok t]) hY
-  have h2 : 0 < (1 - E.P.α - E.P.γ - (1 - τ) * E.lam t) * YC E x t := mul_pos
+  have h2 : 0 < (E.prod.ω - (1 - τ) * E.lam t) * YC E x t := mul_pos
     (by nlinarith [h.wage_ok t, mul_le_mul_of_nonneg_right hτ.1 hl]) hY
   have h3 : 0 ≤ capC E x t / x t 4 - fC E x t := by
     have hr := res_eq (blk_hyp h hx) (block_eq h hc) t
@@ -231,9 +239,9 @@ theorem payTC_pos [Nonempty I] (hc : Consistent5 E b x) (t : ℕ) (j : I) {τ : 
     have : (1 - Bt (blk E x) (uP x 0) t + Bt (blk E x) (uP x 0) t * uP x (t + 1)) ≤ 1 := this
     nlinarith
   have hx0 := claims_nonneg h hx j t
-  have hg1 : 0 < (E.P.α - τ * E.lam t) * YC E x t + (rnC E x t - IC E x t)
+  have hg1 : 0 < (E.prod.α - τ * E.lam t) * YC E x t + (rnC E x t - IC E x t)
     + (1 - E.P.δ) * x t 0 := by linarith
-  have hg2 : 0 < (1 - E.P.α - E.P.γ - (1 - τ) * E.lam t) * YC E x t
+  have hg2 : 0 < (E.prod.ω - (1 - τ) * E.lam t) * YC E x t
     + (capC E x t / x t 4 - fC E x t) := by linarith
   unfold payTC
   rcases (h.ℓ_nonneg j).eq_or_lt with h0 | h0
@@ -292,20 +300,18 @@ def VoteChain5 (E : CEcon I κ J) (u : ℝ) (x0 : InstitutionalState) (d : ℕ �
   -- Financing: the two voted parts add to the upkeep the institution needs
   (x t 2 * E.lam t * YC E x t + (1 - x t 2) * E.lam t * YC E x t
     = u * YC E x t * ((4 * adminCost (instPath x0 d t) : ℕ) : ℝ)) ∧
-  -- Production: compute clears on the date's capacity and is paid its share
-  (ClearsAt (atCap E.P (x t 1)) (x t 0) (clearPC (atCap E.P (x t 1)) (x t 0)).1
-      (clearPC (atCap E.P (x t 1)) (x t 0)).2 ∧
-    YC E x t = outR (atCap E.P (x t 1)) (x t 0) ∧
-    rnC E x t = rent (atCap E.P (x t 1)) (x t 0) ∧
-    (0 < rnC E x t ↔ x t 1 < computeAt E.P (x t 0))) ∧
+  -- Production: compute in use is what fits capacity, it is paid its share,
+  -- and the rent is positive exactly when capacity binds
+  (rnC E x t = E.prod.γ * YC E x t - E.prod.uc * min (E.prod.D (x t 0)) (x t 1) ∧ 0 ≤ rnC E x t ∧
+    (0 < rnC E x t ↔ x t 1 < E.prod.D (x t 0))) ∧
   -- Household income: both sides are left with something after their part
   (0 < capC E x t ∧ 0 < wgC E x t) ∧
   -- Saving: every budget holds with the levy owed taken out, and every whole
   -- plan is best, up to a tail that vanishes
   (∀ j, 0 < cj (blk E x) (uP x) j t ∧
     cj (blk E x) (uP x) j t + xC E x (t + 1) j * x (t + 1) 0
-      = xC E x t j * (E.P.α * YC E x t + (rnC E x t - IC E x t) + (1 - E.P.δ) * x t 0)
-        + E.ℓ j * ((1 - E.P.α - E.P.γ) * YC E x t) - owes5 E x j t) ∧
+      = xC E x t j * (E.prod.α * YC E x t + (rnC E x t - IC E x t) + (1 - E.P.δ) * x t 0)
+        + E.ℓ j * (E.prod.ω * YC E x t) - owes5 E x j t) ∧
   (∀ j, Tendsto (tail (blk E x) (uP x) j) atTop (𝓝 0) ∧
     ∀ T (c F : ℕ → ℝ), F 0 = E.P.x0 j * E.P.K0 → (∀ s, 0 ≤ F s) → (∀ s, s < T → 0 < c s) →
       (∀ s, s < T → c s + F (s + 1) = capC E x s / x s 0 * F s + E.ℓ j * wgC E x s) →
@@ -327,7 +333,8 @@ def VoteChain5 (E : CEcon I κ J) (u : ℝ) (x0 : InstitutionalState) (d : ℕ �
     instPath x0 d t ∈ OWRV.RecursiveViability.Kern institutionalSys) ∧
   -- Settlement: goods balance
   ((∑ j, cj (blk E x) (uP x) j t) + x (t + 1) 0 + IC E x t + E.lam t * YC E x t
-    + uc E.P * min (computeAt E.P (x t 0)) (x t 1) = YC E x t + (1 - E.P.δ) * x t 0)
+    + E.prod.uc * min (E.prod.D (x t 0)) (x t 1)
+      + (1 - E.prod.α - E.prod.γ - E.prod.ω) * YC E x t = YC E x t + (1 - E.P.δ) * x t 0)
 
 /-- **The chain closes at every date on every vote equilibrium (PROVED).** -/
 theorem vote_chain5_closes [Nonempty I] {E : CEcon I κ J} {b : Bds} (h : CHyp E b) {u : ℝ}
@@ -343,8 +350,8 @@ theorem vote_chain5_closes [Nonempty I] {E : CEcon I κ J} {b : Bds} (h : CHyp E
   have hviab := instPath_viable x0 hx0 d t
   have hxn : ∀ j, 0 ≤ xC E x t j := fun j => claims_nonneg h hx j t
   refine ⟨rfl, hviab.1, ⟨CompleteLoopChain.spec_instPath x0 d t, hviab.2.1.2.2.2.2.1⟩, ?_, ?_,
-    ⟨(clearing_at (atCap_regular h.reg hC) hK).1, outC_eq h.reg _ _, rentC_eq h.reg (αγ h) hC hK,
-      rentC_pos_iff h.reg (αγ h) hC hK⟩, ⟨cap_pos h hx t, wg_pos h hx t⟩,
+    ⟨h.mreg.rn_eq hC hK, h.mreg.rn_nonneg hC hK, h.mreg.rn_pos_iff hC hK⟩,
+    ⟨cap_pos h hx t, wg_pos h hx t⟩,
     fun j => ⟨cj_pos H hu j t, ?_⟩, fun j => ⟨tail_tendsto H hu j, fun T c F h0 h1 h2 h3 => ?_⟩,
     ⟨by rw [← sum_mul, xC_sum h hc, one_mul], fun j => mul_nonneg (hxn j) hK.le⟩,
     ⟨hz.split_unbeaten t, hz.invest_unbeaten t⟩,
@@ -378,6 +385,21 @@ theorem vote_chain5_closes [Nonempty I] {E : CEcon I κ J} {b : Bds} (h : CHyp E
     rw [wage_eq h hc]
     exact h3 s hs
 
+/-- **With labour fixed, the compute market clears (PROVED):** output is the
+core's rationed output and the rent is the rent of the cleared market. -/
+theorem fixed_labour_clears [DecidableEq J] {E : CEcon I κ J} {b : Bds} (h : CHyp E b) (hm : E.prod = fixedL E.P)
+    {x : Path5} (hx : x ∈ Box5 E b) (t : ℕ) :
+    ClearsAt (atCap E.P (x t 1)) (x t 0) (clearPC (atCap E.P (x t 1)) (x t 0)).1
+      (clearPC (atCap E.P (x t 1)) (x t 0)).2 ∧
+    YC E x t = outR (atCap E.P (x t 1)) (x t 0) ∧
+    rnC E x t = rent (atCap E.P (x t 1)) (x t 0) := by
+  have hK := K_pos h hx t
+  have hC := C_pos h hx t
+  have hαγ : E.P.α + E.P.γ < 1 := by have := αγ h; rwa [hm] at this
+  refine ⟨(clearing_at (atCap_regular h.reg hC) hK).1, ?_, ?_⟩
+  · unfold YC; rw [hm]; exact outC_eq h.reg _ _
+  · unfold rnC; rw [hm]; exact rentC_eq h.reg hαγ hC hK
+
 /-- **Votes, one chain (PROVED).** An equilibrium exists and the chain closes
 at every date on it. -/
 theorem vote_chain5_exists [Nonempty I] {E : CEcon I κ J} {b : Bds} (h : CHyp E b)
@@ -395,7 +417,7 @@ variable [Nonempty I] {E : CEcon I κ J} {b : Bds} (h : CHyp E b) {x : Path5}
   (hz : IsVoteEq5 E b x)
 include h hz
 
-omit [DecidableEq J] [Nonempty I] in
+omit [Nonempty I] in
 /-- **The levy goes to capital income (PROVED)** when a decisive coalition
 holds a larger share of labour than of claims. -/
 theorem split_top5 (t : ℕ) (hlm : 0 < E.lam t) {S : Finset I}
@@ -410,7 +432,7 @@ theorem split_top5 (t : ℕ) (hlm : 0 < E.lam t) {S : Finset I}
     mul_pos (by linarith) (mul_pos (mul_pos hlm (Y_pos h hz.box t)) (sub_pos.mpr (hg j hj)))
   linarith
 
-omit [DecidableEq J] [Nonempty I] in
+omit [Nonempty I] in
 /-- **The levy goes to wages (PROVED)** when a decisive coalition holds a
 larger share of claims than of labour. -/
 theorem split_bottom5 (t : ℕ) (hlm : 0 < E.lam t) {S : Finset I}
@@ -426,17 +448,17 @@ theorem split_bottom5 (t : ℕ) (hlm : 0 < E.lam t) {S : Finset I}
       (by unfold dTC; linarith [hg j hj]))
   linarith
 
-omit [DecidableEq J] [Nonempty I] h hz in
+omit [Nonempty I] h hz in
 /-- Income at the next date below demand. -/
-theorem incNextC_eq (hP : Regular E.P) (t : ℕ) {θ : ℝ} (hK : 0 < x (t + 1) 0)
-    (hC : 0 < capNextC E x t θ) (hD : capNextC E x t θ ≤ computeAt E.P (x (t + 1) 0)) (j : I) :
+theorem incNextC_eq (hP : MktReg E.prod) (t : ℕ) {θ : ℝ} (hK : 0 < x (t + 1) 0)
+    (hC : 0 < capNextC E x t θ) (hD : capNextC E x t θ ≤ E.prod.D (x (t + 1) 0)) (j : I) :
     incNextC E x t θ j
-      = (xC E x (t + 1) j * (E.P.α - x (t + 1) 2 * E.lam (t + 1) + E.P.γ)
-          + E.ℓ j * (1 - E.P.α - E.P.γ - (1 - x (t + 1) 2) * E.lam (t + 1)))
-          * (bse E.P (x (t + 1) 0) * capNextC E x t θ ^ E.P.γ)
-        - xC E x (t + 1) j * (uc E.P * capNextC E x t θ + IC E x (t + 1)) := by
-  unfold incNextC rentC
-  rw [min_eq_right hD, outC_binding hP hC hK hD]
+      = (xC E x (t + 1) j * (E.prod.α - x (t + 1) 2 * E.lam (t + 1) + E.prod.γ)
+          + E.ℓ j * (E.prod.ω - (1 - x (t + 1) 2) * E.lam (t + 1)))
+          * (E.prod.bs (x (t + 1) 0) * capNextC E x t θ ^ E.prod.g)
+        - xC E x (t + 1) j * (E.prod.uc * capNextC E x t θ + IC E x (t + 1)) := by
+  unfold incNextC
+  rw [hP.rn_eq hC hK, min_eq_right hD, hP.Y_binding hC hK hD]
   ring
 
 /-- **Owners keep compute scarce (PROVED).** When there is something useful
@@ -444,24 +466,25 @@ to build and those who live on claims alone are decisive, next date's
 capacity stays below demand and its rent is positive. -/
 theorem owners_keep_scarce5 (t : ℕ) (hJ : 0 < topC E x t - baseC E x t) {S : Finset I}
     (hS : VotingPower.Decisive (E.rule.weights (xC E x t)) E.rule.quota S)
+    (hown : (E.prod.α + E.prod.γ) * E.prod.g < E.prod.γ)
     (hg : ∀ j ∈ S, E.ℓ j = 0) :
-    x (t + 1) 1 < computeAt E.P (x (t + 1) 0) ∧ 0 < rnC E x (t + 1) := by
+    x (t + 1) 1 < E.prod.D (x (t + 1) 0) ∧ 0 < rnC E x (t + 1) := by
   have hc := hz.toConsistent5
   have hx := hc.box
-  have hP := h.reg
+  have hP := h.mreg
   have hK := K_pos h hx (t + 1)
   have hCz := C_pos h hx (t + 1)
-  suffices hlt : x (t + 1) 1 < computeAt E.P (x (t + 1) 0) from
-    ⟨hlt, (rentC_pos_iff hP (αγ h) hCz hK).mpr hlt⟩
+  suffices hlt : x (t + 1) 1 < E.prod.D (x (t + 1) 0) from
+    ⟨hlt, (hP.rn_pos_iff hCz hK).mpr hlt⟩
   by_contra hge
   push Not at hge
   have hθ := (hx t).2.2.2.1
   have hcap := capNext_path5 hc t
   have hle := (capNext_dem h hx t hJ hθ).2
-  have hCD : capNextC E x t (x t 3) = computeAt E.P (x (t + 1) 0) :=
+  have hCD : capNextC E x t (x t 3) = E.prod.D (x (t + 1) 0) :=
     le_antisymm hle (hcap ▸ hge)
   have hb := h.bc_pos
-  have hD := computeAt_pos hP hK
+  have hD := hP.D_pos hK
   have hdCgen : ∀ θ, capNextC E x t (x t 3) - capNextC E x t θ
       = (x t 3 - θ) * (topC E x t - baseC E x t) / E.bc := fun θ => by
     unfold capNextC spend; ring
@@ -476,23 +499,30 @@ theorem owners_keep_scarce5 (t : ℕ) (hJ : 0 < topC E x t - baseC E x t) {S : F
         div_neg_of_neg_of_pos (by linarith) hb
       linarith
     · exact h0
-  have hu : 0 < uc E.P := hP.unitCost_pos
-  set A := E.P.α - x (t + 1) 2 * E.lam (t + 1) with hA
+  have hu : 0 < E.prod.uc := hP.uc_pos
+  set A := E.prod.α - x (t + 1) 2 * E.lam (t + 1) with hA
   have hA0 : 0 < A := (split_pos h hx (t + 1)).1
-  have hA1 : A + E.P.γ < 1 := by
+  have hg0 : 0 < E.prod.g := hP.γ_pos.trans_le hP.γ_le_g
+  have hA1 : (A + E.prod.γ) * E.prod.g < E.prod.γ := by
     have : 0 ≤ x (t + 1) 2 * E.lam (t + 1) :=
       mul_nonneg (h.tlo_nonneg.trans (hx (t + 1)).2.2.1.1) (h.lam_nonneg _)
-    linarith [αγ h]
+    nlinarith [mul_nonneg this hg0.le]
   -- the marginal product near demand is close to unit cost
-  have hcont : ContinuousAt (fun θ => (A + E.P.γ)
-      * (E.P.γ * (bse E.P (x (t + 1) 0) * capNextC E x t θ ^ (E.P.γ - 1)))) (x t 3) := by
+  have hcont : ContinuousAt (fun θ => (A + E.prod.γ)
+      * (E.prod.g * (E.prod.bs (x (t + 1) 0) * capNextC E x t θ ^ (E.prod.g - 1)))) (x t 3) := by
     have h1 : Continuous fun θ => capNextC E x t θ := by unfold capNextC spend; fun_prop
     exact continuousAt_const.mul (continuousAt_const.mul (continuousAt_const.mul
       (h1.continuousAt.rpow_const (Or.inl (by rw [hCD]; exact hD.ne')))))
-  have hval : (A + E.P.γ) * (E.P.γ * (bse E.P (x (t + 1) 0)
-      * capNextC E x t (x t 3) ^ (E.P.γ - 1))) < uc E.P := by
-    rw [marginal_eq hP hK (by rw [hCD]; exact hD), hCD, div_self hD.ne', Real.one_rpow, mul_one]
-    nlinarith
+  have hval : (A + E.prod.γ) * (E.prod.g * (E.prod.bs (x (t + 1) 0)
+      * capNextC E x t (x t 3) ^ (E.prod.g - 1))) < E.prod.uc := by
+    rw [hCD]
+    have h1 := hP.at_demand hK
+    have h2 : 0 < E.prod.bs (x (t + 1) 0) * E.prod.D (x (t + 1) 0) ^ (E.prod.g - 1) :=
+      mul_pos (hP.bs_pos hK) (Real.rpow_pos_of_pos hD _)
+    rw [← h1]
+    calc _ = (A + E.prod.γ) * E.prod.g
+          * (E.prod.bs (x (t + 1) 0) * E.prod.D (x (t + 1) 0) ^ (E.prod.g - 1)) := by ring
+      _ < _ := mul_lt_mul_of_pos_right hA1 h2
   have hev := (hcont.eventually_lt continuousAt_const hval).filter_mono
     (nhdsWithin_le_nhds (s := Set.Iio (x t 3)))
   have hev2 : ∀ᶠ θ in 𝓝[<] (x t 3), 0 < θ :=
@@ -514,22 +544,22 @@ theorem owners_keep_scarce5 (t : ℕ) (hJ : 0 < topC E x t - baseC E x t) {S : F
   have i1 := incNextC_eq (E := E) (x := x) hP t hK hC' hD' j
   have i2 := incNextC_eq (E := E) (x := x) hP t hK (by rw [hCD]; exact hD) hle j
   rw [hℓ, zero_mul, add_zero] at i1 i2
-  have ht := rpow_tangent hP.γ_pos hP.γ_lt_one hC' (by rw [hCD]; exact hD :
+  have ht := rpow_tangent (hP.γ_pos.trans_le hP.γ_le_g) hP.g_lt_one hC' (by rw [hCD]; exact hD :
     0 < capNextC E x t (x t 3))
-  have hbse := bse_pos hP hK
+  have hbse := hP.bs_pos hK
   set c1 := capNextC E x t θ
   set c2 := capNextC E x t (x t 3)
-  have hY : bse E.P (x (t + 1) 0) * c2 ^ E.P.γ - bse E.P (x (t + 1) 0) * c1 ^ E.P.γ
-      ≤ E.P.γ * (bse E.P (x (t + 1) 0) * c1 ^ (E.P.γ - 1)) * (c2 - c1) := by
+  have hY : E.prod.bs (x (t + 1) 0) * c2 ^ E.prod.g - E.prod.bs (x (t + 1) 0) * c1 ^ E.prod.g
+      ≤ E.prod.g * (E.prod.bs (x (t + 1) 0) * c1 ^ (E.prod.g - 1)) * (c2 - c1) := by
     have := mul_le_mul_of_nonneg_left ht hbse.le
     linarith
   have hgain : 0 < incNextC E x t θ j - incNextC E x t (x t 3) j := by
     rw [i1, i2]
-    have h1 := mul_le_mul_of_nonneg_left hY (show 0 ≤ A + E.P.γ by linarith [hP.γ_pos])
+    have h1 := mul_le_mul_of_nonneg_left hY (show 0 ≤ A + E.prod.γ by linarith [hP.γ_pos])
     have h2 := mul_lt_mul_of_pos_right hθ1 hdCp
-    have h3 : 0 < uc E.P * (c2 - c1)
-      - (A + E.P.γ) * (bse E.P (x (t + 1) 0) * c2 ^ E.P.γ
-        - bse E.P (x (t + 1) 0) * c1 ^ E.P.γ) := by linarith
+    have h3 : 0 < E.prod.uc * (c2 - c1)
+      - (A + E.prod.γ) * (E.prod.bs (x (t + 1) 0) * c2 ^ E.prod.g
+        - E.prod.bs (x (t + 1) 0) * c1 ^ E.prod.g) := by linarith
     have h4 := mul_pos hx' h3
     linarith
   have h5 := div_pos hgain hR
@@ -547,13 +577,13 @@ gains more from later wages than it gives up in claims income. -/
 theorem workers_build_full5 (t : ℕ) (hJ : 0 < topC E x t - baseC E x t) {S : Finset I}
     (hS : VotingPower.Decisive (E.rule.weights (xC E x t)) E.rule.quota S)
     (hg : ∀ j ∈ S, xC E x t j * (E.bc * (blk E x).R (t + 1))
-      < uc E.P * (E.ℓ j * (1 - E.P.α - E.P.γ - (1 - x (t + 1) 2) * E.lam (t + 1))
-        - xC E x (t + 1) j * (1 - E.P.α - E.P.γ + x (t + 1) 2 * E.lam (t + 1)))) :
+      < E.prod.uc * (E.ℓ j * (E.prod.ω - (1 - x (t + 1) 2) * E.lam (t + 1))
+        - xC E x (t + 1) j * (1 - E.prod.α - E.prod.γ + x (t + 1) 2 * E.lam (t + 1)))) :
     x t 3 = 1 := by
   by_contra hne
   have hc := hz.toConsistent5
   have hx := hc.box
-  have hP := h.reg
+  have hP := h.mreg
   have hθ := (hx t).2.2.2.1
   have hlt : x t 3 < 1 := lt_of_le_of_ne hθ.2 hne
   have hK := K_pos h hx (t + 1)
@@ -561,8 +591,8 @@ theorem workers_build_full5 (t : ℕ) (hJ : 0 < topC E x t - baseC E x t) {S : F
   obtain ⟨hC1, hD1⟩ := capNext_dem h hx t hJ (θ := 1) ⟨zero_le_one, le_rfl⟩
   obtain ⟨hC2, hD2⟩ := capNext_dem h hx t hJ hθ
   have hR : 0 < (blk E x).R (t + 1) := h.Rlo_pos.trans_le (ret_mem h hx (t + 1)).1
-  have hu : 0 < uc E.P := hP.unitCost_pos
-  have hbse := bse_pos hP hK
+  have hu : 0 < E.prod.uc := hP.uc_pos
+  have hbse := hP.bs_pos hK
   have hdC : capNextC E x t 1 - capNextC E x t (x t 3)
       = (1 - x t 3) * (topC E x t - baseC E x t) / E.bc := by
     unfold capNextC spend; ring
@@ -573,34 +603,31 @@ theorem workers_build_full5 (t : ℕ) (hJ : 0 < topC E x t - baseC E x t) {S : F
   have hx' : 0 ≤ xC E x (t + 1) j := claims_nonneg h hx j (t + 1)
   have i1 := incNextC_eq (E := E) (x := x) hP t hK hC1 hD1 j
   have i2 := incNextC_eq (E := E) (x := x) hP t hK hC2 hD2 j
-  have ht := rpow_tangent hP.γ_pos hP.γ_lt_one hC1 hC2
-  have hm : uc E.P ≤ E.P.γ * (bse E.P (x (t + 1) 0) * capNextC E x t 1 ^ (E.P.γ - 1)) := by
-    rw [marginal_eq hP hK hC1]
-    have : (1 : ℝ) ≤ (computeAt E.P (x (t + 1) 0) / capNextC E x t 1) ^ (1 - E.P.γ) :=
-      Real.one_le_rpow ((one_le_div hC1).mpr hD1) (by linarith [hP.γ_lt_one])
-    nlinarith
+  have ht := rpow_tangent (hP.γ_pos.trans_le hP.γ_le_g) hP.g_lt_one hC1 hC2
+  have hm : E.prod.uc ≤ E.prod.g * (E.prod.bs (x (t + 1) 0) * capNextC E x t 1 ^ (E.prod.g - 1)) :=
+    uc_le_marginal hP hC1 hK hD1
   obtain ⟨hA0, hW0⟩ := split_pos h hx (t + 1)
   have hgj := hg j hj
-  set A := E.P.α - x (t + 1) 2 * E.lam (t + 1) with hA
-  set W := 1 - E.P.α - E.P.γ - (1 - x (t + 1) 2) * E.lam (t + 1)
+  set A := E.prod.α - x (t + 1) 2 * E.lam (t + 1) with hA
+  set W := E.prod.ω - (1 - x (t + 1) 2) * E.lam (t + 1)
   set c1 := capNextC E x t 1
   set c2 := capNextC E x t (x t 3)
-  set B := bse E.P (x (t + 1) 0)
-  have hY : uc E.P * (c1 - c2) ≤ B * c1 ^ E.P.γ - B * c2 ^ E.P.γ := by
+  set B := E.prod.bs (x (t + 1) 0)
+  have hY : E.prod.uc * (c1 - c2) ≤ B * c1 ^ E.prod.g - B * c2 ^ E.prod.g := by
     have h1 := mul_le_mul_of_nonneg_left ht hbse.le
     have h2 := mul_le_mul_of_nonneg_right hm hdCp.le
     linarith
-  have hcoef : 0 ≤ xC E x (t + 1) j * (A + E.P.γ) + E.ℓ j * W :=
+  have hcoef : 0 ≤ xC E x (t + 1) j * (A + E.prod.γ) + E.ℓ j * W :=
     add_nonneg (mul_nonneg hx' (by linarith [hP.γ_pos])) (mul_nonneg (h.ℓ_nonneg j) hW0.le)
   have hinc : xC E x t j * (E.bc * (blk E x).R (t + 1)) * (c1 - c2)
       < incNextC E x t 1 j - incNextC E x t (x t 3) j := by
     rw [i1, i2]
     have h1 := mul_le_mul_of_nonneg_left hY hcoef
     have h2 := mul_lt_mul_of_pos_right hgj hdCp
-    have h3 : uc E.P * (E.ℓ j * W - xC E x (t + 1) j
-        * (1 - E.P.α - E.P.γ + x (t + 1) 2 * E.lam (t + 1))) * (c1 - c2)
-        = (xC E x (t + 1) j * (A + E.P.γ) + E.ℓ j * W) * (uc E.P * (c1 - c2))
-          - xC E x (t + 1) j * (uc E.P * (c1 - c2)) := by rw [hA]; ring
+    have h3 : E.prod.uc * (E.ℓ j * W - xC E x (t + 1) j
+        * (1 - E.prod.α - E.prod.γ + x (t + 1) 2 * E.lam (t + 1))) * (c1 - c2)
+        = (xC E x (t + 1) j * (A + E.prod.γ) + E.ℓ j * W) * (E.prod.uc * (c1 - c2))
+          - xC E x (t + 1) j * (E.prod.uc * (c1 - c2)) := by rw [hA]; ring
     rw [h3] at h2
     linarith
   have hdiv := div_lt_div_of_pos_right hinc hR
@@ -619,18 +646,20 @@ omit [Nonempty I] in
 /-- When all useful investment is made and the rent can pay for it, capacity
 meets next date's demand and the rent there is zero. -/
 theorem full_meets_demand5 (t : ℕ) (hfull : x t 3 = 1)
-    (hgap : (1 - E.dc) * x t 1 ≤ computeAt E.P (x (t + 1) 0))
-    (hpay : E.bc * (computeAt E.P (x (t + 1) 0) - (1 - E.dc) * x t 1) ≤ rnC E x t) :
-    x (t + 1) 1 = computeAt E.P (x (t + 1) 0) ∧ rnC E x (t + 1) = 0 := by
+    (hgap : (1 - E.dc) * x t 1 ≤ E.prod.D (x (t + 1) 0))
+    (hpay : E.bc * (E.prod.D (x (t + 1) 0) - (1 - E.dc) * x t 1) ≤ rnC E x t) :
+    x (t + 1) 1 = E.prod.D (x (t + 1) 0) ∧ rnC E x (t + 1) = 0 := by
   have hc := hz.toConsistent5
-  have hu : topC E x t = E.bc * (computeAt E.P (x (t + 1) 0) - (1 - E.dc) * x t 1) := by
+  have hu : topC E x t = E.bc * (E.prod.D (x (t + 1) 0) - (1 - E.dc) * x t 1) := by
     unfold topC; rw [max_eq_right (by linarith), min_eq_right hpay]
   have hI : IC E x t = topC E x t := by unfold IC spend; rw [hfull]; ring
-  have hC : x (t + 1) 1 = computeAt E.P (x (t + 1) 0) := by
+  have hC : x (t + 1) 1 = E.prod.D (x (t + 1) 0) := by
     rw [capacity_law5 hc, hI, hu]
     field_simp [h.bc_pos.ne']
     ring
-  exact ⟨hC, rentC_slack h.reg (αγ h) (C_pos h hc.box _) (K_pos h hc.box _) hC.ge⟩
+  exact ⟨hC, le_antisymm (not_lt.mp fun hr => absurd
+    ((h.mreg.rn_pos_iff (C_pos h hc.box _) (K_pos h hc.box _)).mp hr) (not_lt.mpr hC.ge))
+    (h.mreg.rn_nonneg (C_pos h hc.box _) (K_pos h hc.box _))⟩
 
 end Effects
 
@@ -656,6 +685,7 @@ end CompleteLoopVoteCRRAChain
 #print axioms CompleteLoopVoteCRRAChain.split_vote_is_utility_vote5
 #print axioms CompleteLoopVoteCRRAChain.invest_vote_is_utility_vote5
 #print axioms CompleteLoopVoteCRRAChain.vote_chain5_closes
+#print axioms CompleteLoopVoteCRRAChain.fixed_labour_clears
 #print axioms CompleteLoopVoteCRRAChain.vote_chain5_exists
 #print axioms CompleteLoopVoteCRRAChain.split_top5
 #print axioms CompleteLoopVoteCRRAChain.split_bottom5
