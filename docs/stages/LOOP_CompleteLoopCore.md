@@ -13,7 +13,8 @@ Built beside the 1771 core; `EndogenousLoopClosure`, `EndogenousLoopGaps` and
 | 3 | Institution funded by a retained rate on owners' dividends | Levy on wages set each date to the maintenance funding | A dividend levy lowers the owners' return, so the capital law is not the after-levy optimum | `dividend_levy_capital_law_NEGATIVE` |
 | 4 | One budget unit read as one unit of output (fixed amounts) | One budget unit is the share `u` of current output | With fixed capacity and a positive funding floor the knife edge was forced | `knife_edge_forced_any_policy`, `loop_fails_without_indexed_funding`, `gaps_force_knife_edge` |
 
-Kept: log utility, reduced-form output `A K`, workers hold no claims (Stage 1131).
+Further reversals in their own modules: 5 workers may own claims (`CompleteLoopWorkers`),
+6 CRRA owners (`CompleteLoopCRRA`), 7 output from the price leg's production (`CompleteLoopProduction`).
 
 ## The core
 
