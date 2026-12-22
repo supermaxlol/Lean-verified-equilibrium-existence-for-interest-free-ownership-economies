@@ -1,6 +1,6 @@
 # What has been constructed, proved and tested
 
-As of 21 December 2026. Main through Stage 2040 has 1,910 Lean modules and
+As of 21 December 2026. Main through Stage 2040 has 1,911 Lean modules and
 19,180 audited declarations in the retained manifest. Latest published release
 v2.35 (Stages up to 1784) has 1,618 Lean modules and 14,799 audited declarations.
 Main after v2.35 is not a tagged release. Capstones

@@ -16,7 +16,7 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 1910,
+  "module_count": 1911,
   "audited_endpoints": 19180,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
@@ -41186,6 +41186,16 @@
         "CompleteLoopOneChain.witQ_beyond_capital_share",
         "CompleteLoopOneChain.patient_witness"
       ],
+      "lint_warnings": 0
+    },
+    "CompleteLoopTree": {
+      "stage": "LOOP",
+      "title": "COMPLETE_LOOP_TREE",
+      "source": "formal/CompleteLoopTree.lean",
+      "source_sha256": "6f6d5dd1e808f430ec09686a835671a75021871fe35ec5f6ff145069515ca9ff",
+      "audit_log": "evidence/axioms/CompleteLoopTree.txt",
+      "audit_log_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "audited_declarations": [],
       "lint_warnings": 0
     }
   },
