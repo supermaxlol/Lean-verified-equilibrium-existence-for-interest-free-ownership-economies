@@ -15,6 +15,7 @@
 'CompleteLoopCRRADated.root_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopCRRADated.hyp_at' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopCRRADated.dated_crra_bellman' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopCRRADated.step_bellman' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopCRRADated.sOpt_const' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopCRRADated.negHyp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopCRRADated.neg_rho' depends on axioms: [propext, Classical.choice, Quot.sound]

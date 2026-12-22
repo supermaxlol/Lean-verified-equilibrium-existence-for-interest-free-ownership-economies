@@ -201,6 +201,42 @@ theorem dated_crra_bellman (H : PathHyp σ β R k) (t : ℕ) {W : ℝ} (hW : 0 <
   unfold hom Acoef
   ring
 
+/-- **One date of the CRRA owner's problem (PROVED).** For any return
+`R` with `β R^{1-σ} < 1` and continuation coefficient `z₁^σ`, the value
+coefficient `(1 + ρ z₁)^σ`, `ρ = (β R^{1-σ})^{1/σ}`, is the greatest value
+of Stage 768's one-step problem, attained at the saving fraction
+`ρ z₁/(1 + ρ z₁)`. The dated and finite-horizon owners are this step
+applied date by date. -/
+theorem step_bellman {σ β R z1 : ℝ} (hσ : 0 < σ) (hσ1 : σ ≠ 1) (hβ : 0 < β) (hR : 0 < R)
+    (hk : β * R ^ (1 - σ) < 1) (hz1 : 0 < z1) {W : ℝ} (hW : 0 < W) :
+    IsGreatest (obj σ β R one1 one1 (hom σ (z1 ^ σ)) W '' Set.Ioo 0 1)
+        (hom σ ((1 + (β * R ^ (1 - σ)) ^ (1 / σ) * z1) ^ σ) W) ∧
+      0 < (β * R ^ (1 - σ)) ^ (1 / σ) * z1 / (1 + (β * R ^ (1 - σ)) ^ (1 / σ) * z1) ∧
+      (β * R ^ (1 - σ)) ^ (1 / σ) * z1 / (1 + (β * R ^ (1 - σ)) ^ (1 / σ) * z1) < 1 ∧
+      obj σ β R one1 one1 (hom σ (z1 ^ σ)) W
+          ((β * R ^ (1 - σ)) ^ (1 / σ) * z1 / (1 + (β * R ^ (1 - σ)) ^ (1 / σ) * z1))
+        = hom σ ((1 + (β * R ^ (1 - σ)) ^ (1 / σ) * z1) ^ σ) W := by
+  have hkap : kap σ β R one1 one1 = β * R ^ (1 - σ) := by simp [kap]
+  have hkpos : 0 < β * R ^ (1 - σ) := mul_pos hβ (Real.rpow_pos_of_pos hR _)
+  have H : Hyp σ β R one1 one1 :=
+    ⟨hσ, hσ1, hβ, hR, fun _ => zero_le_one, by simp, fun _ => one_pos, by rw [hkap]; exact hk⟩
+  have hA := Real.rpow_pos_of_pos hz1 σ
+  have hroot : (β * R ^ (1 - σ) * z1 ^ σ) ^ (1 / σ) = (β * R ^ (1 - σ)) ^ (1 / σ) * z1 := by
+    rw [Real.mul_rpow hkpos.le hA.le, ← Real.rpow_mul hz1.le, mul_one_div_cancel hσ.ne',
+      Real.rpow_one]
+  have hnext : next σ (kap σ β R one1 one1) (z1 ^ σ)
+      = (1 + (β * R ^ (1 - σ)) ^ (1 / σ) * z1) ^ σ := by
+    unfold next; rw [hkap, hroot]
+  have hG := T_hom H hA hW
+  rw [hnext] at hG
+  have hK : 0 < β * R ^ (1 - σ) * z1 ^ σ := mul_pos hkpos hA
+  obtain ⟨h0, h1, heq⟩ := attain hσ hK
+  rw [hroot] at h0 h1 heq
+  refine ⟨hG, h0, h1, ?_⟩
+  rw [obj_hom H _ hW h0 h1, hkap, heq]
+  unfold hom
+  ring
+
 /-- **At a constant return the dated rule is Stage 1178's rule.** -/
 theorem sOpt_const (H : PathHyp σ β R k) {R0 : ℝ} (hR : ∀ t, R (t + 1) = R0) (t : ℕ) :
     sOpt σ β R t = CRRAComputeHouseholds.savingShare σ β R0 := by
@@ -328,6 +364,7 @@ end CompleteLoopCRRADated
 #print axioms CompleteLoopCRRADated.root_eq
 #print axioms CompleteLoopCRRADated.hyp_at
 #print axioms CompleteLoopCRRADated.dated_crra_bellman
+#print axioms CompleteLoopCRRADated.step_bellman
 #print axioms CompleteLoopCRRADated.sOpt_const
 #print axioms CompleteLoopCRRADated.negHyp
 #print axioms CompleteLoopCRRADated.neg_rho
