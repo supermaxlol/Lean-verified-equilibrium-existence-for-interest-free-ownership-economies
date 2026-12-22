@@ -73,11 +73,13 @@ The joint fixed point when patient workers save is built in `CompleteLoopHouseho
 - The starting institutional state is given [x0].
 - Worker patience is a real number [βw].
 - Worker patience is positive [hβw].
-- Production income is positive at every date [hpos].
-- The production return is positive at every date [hR].
 - The horizon is a natural number [T].
 
 #### Supplied, not derived
+
+- The production return is positive at every date [hR].
+
+- Production income is positive at every date [hpos].
 
 - The levy budget unit share is a real number [u].
 - The disturbance at every date is supplied as one path [d].
@@ -112,3 +114,12 @@ The joint fixed point when patient workers save is built in `CompleteLoopHouseho
 ##### Conditions on size
 
 - Total compute capacity is positive [Regular.cap_pos].
+
+#### `Feasible`
+
+##### Defines the plan being compared
+
+- Compared claims start at zero [Feasible.start].
+- Compared claims are never negative [Feasible.nonneg].
+- Compared consumption is positive before the horizon [Feasible.cons_pos].
+- Compared consumption plus next claims equals income plus return on claims before the horizon [Feasible.budget].

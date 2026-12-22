@@ -31,12 +31,12 @@ complete core's owners have none, and there book value is set by the issuer
 - There are finitely many H indices [Fintype H].
 - There is at least one H index [Nonempty H].
 - Patience and wealth are given for each household [β W].
-- Claim growth and the issuance share are real numbers [g ι].
+- Claim payoff and next date income floor are real numbers [g ι].
 - Every household patience is positive [hβ].
 - Every household patience is below one [hβ1].
 - Every household wealth is positive [hW].
-- Claim growth is positive [hg].
-- The issuance share is positive [hι].
+- Claim payoff is positive [hg].
+- Next date income floor is positive [hι].
 
 ### `price_tendsto_book_value`
 
@@ -44,7 +44,7 @@ complete core's owners have none, and there book value is set by the issuer
 
 - Patience, claim growth and wealth are real numbers [β g W].
 - Patience is positive [hβ].
-- Claim growth is positive [hg].
+- Claim payoff is positive [hg].
 - Wealth is positive [hW].
 
 ### `book_value_exact`
@@ -55,8 +55,8 @@ complete core's owners have none, and there book value is set by the issuer
 - There are finitely many H indices [Fintype H].
 - There is at least one H index [Nonempty H].
 - Patience and wealth are given for each household [β W].
-- Claim growth is a real number [g].
+- Claim payoff is a real number [g].
 - Every household patience is positive [hβ].
 - Every household patience is below one [hβ1].
 - Every household wealth is positive [hW].
-- Claim growth is positive [hg].
+- Claim payoff is positive [hg].

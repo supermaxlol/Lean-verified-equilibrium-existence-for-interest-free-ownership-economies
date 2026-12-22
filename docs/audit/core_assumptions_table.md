@@ -5,18 +5,19 @@ Bundles are merged with their fields. Plan and object groups are counted here, n
 
 ## Group counts in the notes
 
-- Primitives: 517.
-- Conditions on size: 135.
-- Supplied, not derived: 49.
-- Defines the plan being compared: 21.
-- The object the theorem is about: 2.
+- Primitives: 513.
+- Conditions on size: 139.
+- Supplied, not derived: 52.
+- Defines the plan being compared: 25.
+- The object the theorem is about: 3.
 - Bundle, see its fields below: 19.
-- Table rows: 51.
+- Table rows: 56.
 
 | Group | Assumption | Lean name | Removed by | Theorems that use it |
 | --- | --- | --- | --- | --- |
 | Conditions on size | At every date, levy funding fits inside the share left after capital, `u * funding ≤ 1 - P.α` | `hLevy` | votes and levy | b1_loop_closes (formal/CompleteLoopJoins.lean); crra_loop_closes (formal/CompleteLoopCRRA.lean); joint_fixed_point (formal/CompleteLoopCore.lean); loop_closes_complete (formal/CompleteLoopCore.lean); loop_closes_quantities (formal/CompleteLoopCore.lean) |
 | Conditions on size | At every date, levy funding fits inside the wage share, `u * funding ≤ 1 - P.α - P.γ` | `hLevy` | votes and levy | chain_closes (formal/CompleteLoopChain.lean); crra_chain_closes (formal/CompleteLoopChainCRRA.lean); loop_closes_production (formal/CompleteLoopProduction.lean); prod_joint_fixed_point (formal/CompleteLoopProduction.lean); rationed_chain_closes (formal/CompleteLoopRationed.lean) |
+| Conditions on size | Capital and compute shares sum below one, leaving a positive wage share | `CBase.αγ` | capital range | crra_chain_closes (formal/CompleteLoopChainCRRA.lean); crra_infinite_equilibrium (formal/CompleteLoopCRRAInfinite.lean); crra_production_equilibrium (formal/CompleteLoopCRRAProduction.lean); crra_slack (formal/CompleteLoopCRRAInfinite.lean) |
 | Conditions on size | Capital and compute shares sum below one, leaving a positive wage share | `hαγ` | capital range | b5_converges (formal/CompleteLoopJoins.lean); compute_share (formal/CompleteLoopRationed.lean); rationed_chain_closes (formal/CompleteLoopRationed.lean); rationed_equilibrium (formal/CompleteLoopRationed.lean); resR_props (formal/CompleteLoopRationed.lean) |
 | Conditions on size | Capital band condition holds, with fields listed under Band. Fields: lower edge positive, lower edge at most starting capital, starting capital at most upper edge, every owner patience times resources at upper edge at or below upper edge, every owner patience times resources at lower edge at or above lower edge | `hB with Band fields` | capital range | chain_closes (formal/CompleteLoopChain.lean); loop_closes_production (formal/CompleteLoopProduction.lean); prod_joint_fixed_point (formal/CompleteLoopProduction.lean) |
 | Conditions on size | Capital, compute and levy shares sum below one at every date | `SHyp.lam_lt` | votes and levy | humanWealth_fixed_point (formal/CompleteLoopSavingWorkers.lean); saving_chain_closes (formal/CompleteLoopSavingWorkers.lean); saving_workers_close (formal/CompleteLoopSavingWorkers.lean) |
@@ -39,6 +40,7 @@ Bundles are merged with their fields. Plan and object groups are counted here, n
 | Conditions on size | Lower saving factor bound is positive | `CBase.ρlo_pos` | capital range | crra_chain_closes (formal/CompleteLoopChainCRRA.lean); crra_infinite_equilibrium (formal/CompleteLoopCRRAGeneric.lean); crra_infinite_equilibrium (formal/CompleteLoopCRRAInfinite.lean); crra_production_equilibrium (formal/CompleteLoopCRRAGeneric.lean); crra_production_equilibrium (formal/CompleteLoopCRRAProduction.lean); crra_slack (formal/CompleteLoopCRRAInfinite.lean); rationed_chain_closes (formal/CompleteLoopRationed.lean); rationed_equilibrium (formal/CompleteLoopRationed.lean) |
 | Conditions on size | Rationed resources at upper edge do not exceed upper edge | `CBase.top` | capital range | rationed_chain_closes (formal/CompleteLoopRationed.lean); rationed_equilibrium (formal/CompleteLoopRationed.lean) |
 | Conditions on size | Resources at upper edge do not exceed upper edge | `CBase.top` | capital range | crra_chain_closes (formal/CompleteLoopChainCRRA.lean); crra_infinite_equilibrium (formal/CompleteLoopCRRAGeneric.lean); crra_infinite_equilibrium (formal/CompleteLoopCRRAInfinite.lean); crra_production_equilibrium (formal/CompleteLoopCRRAGeneric.lean); crra_production_equilibrium (formal/CompleteLoopCRRAProduction.lean); crra_slack (formal/CompleteLoopCRRAInfinite.lean) |
+| Conditions on size | Retention covers each draw plus the indexed share per dividend unit | `hcov` | votes and levy | loop_closes_fixed_capacity_indexed (formal/EndogenousLoopKappa.lean) |
 | Conditions on size | Retention never exceeds one | `hr` | unsure | knife_edge_forced_any_policy (formal/EndogenousLoopKappa.lean) |
 | Conditions on size | Saving stays within investment | `hD` | unsure | loop_closes_fixed_capacity_indexed (formal/EndogenousLoopKappa.lean) |
 | Conditions on size | Starting capital is at most upper edge | `CBase.le_M` | capital range | crra_chain_closes (formal/CompleteLoopChainCRRA.lean); crra_infinite_equilibrium (formal/CompleteLoopCRRAGeneric.lean); crra_infinite_equilibrium (formal/CompleteLoopCRRAInfinite.lean); crra_production_equilibrium (formal/CompleteLoopCRRAGeneric.lean); crra_production_equilibrium (formal/CompleteLoopCRRAProduction.lean); crra_slack (formal/CompleteLoopCRRAInfinite.lean); rationed_chain_closes (formal/CompleteLoopRationed.lean); rationed_equilibrium (formal/CompleteLoopRationed.lean) |
@@ -53,16 +55,19 @@ Bundles are merged with their fields. Plan and object groups are counted here, n
 | Supplied, not derived | Compute equilibrium parameters are given | `par` | stays: kernel parameters define the statement being tested | kern_eq_successorKernel (formal/CompleteLoopJoins.lean); kernel_recursive (formal/CompleteLoopJoins.lean) |
 | Supplied, not derived | Depreciation is full | `SHyp.δ_one` | stays: full depreciation is the stated regime, not a derived outcome | humanWealth_fixed_point (formal/CompleteLoopSavingWorkers.lean); saving_chain_closes (formal/CompleteLoopSavingWorkers.lean); saving_workers_close (formal/CompleteLoopSavingWorkers.lean) |
 | Supplied, not derived | Domain bounds for the state are given | `b` | stays: kernel parameters define the statement being tested | kern_eq_successorKernel (formal/CompleteLoopJoins.lean); kernel_recursive (formal/CompleteLoopJoins.lean) |
-| Supplied, not derived | Every return is positive | `PathHyp.R_pos` | single chain | dated_crra_bellman (formal/CompleteLoopCRRADated.lean) |
-| Supplied, not derived | Institutional funding is indexed to output | `hidx` | votes and levy | loop_closes_fixed_capacity_indexed (formal/EndogenousLoopKappa.lean) |
+| Supplied, not derived | Funding at every date is at most the indexed share times the dividend pool | `hidx` | votes and levy | loop_closes_fixed_capacity_indexed (formal/EndogenousLoopKappa.lean) |
 | Supplied, not derived | Labour sits only with most patient households. Every household with labour is most patient | `hPL with PatientLabour` | hours | saving_chain_closes (formal/CompleteLoopSavingWorkers.lean) |
 | Supplied, not derived | Log consumption plus next log claims equals return on log claims plus income | `hbs` | single chain | log_plan_optimal (formal/CompleteLoopSavingWorkers.lean) |
 | Supplied, not derived | Next income is at least patience times next return times current income | `hgrow` | single chain | hand_to_mouth_optimal (formal/CompleteLoopWorkers.lean) |
 | Supplied, not derived | Next production income is at least worker patience times next return times current production income | `hgrow` | single chain | workers_choose_no_claims_production (formal/CompleteLoopWorkers.lean) |
-| Supplied, not derived | Retention covers the indexed funding share | `hcov` | votes and levy | loop_closes_fixed_capacity_indexed (formal/EndogenousLoopKappa.lean) |
+| Supplied, not derived | Policy stock is never negative | `hstock` | unsure | knife_edge_forced_any_policy (formal/EndogenousLoopKappa.lean) |
+| Supplied, not derived | Production income is positive at every date | `hpos` | unsure | workers_choose_no_claims_production (formal/CompleteLoopWorkers.lean) |
 | Supplied, not derived | Return on log claims never exceeds total wealth | `hcap` | single chain | log_plan_optimal (formal/CompleteLoopSavingWorkers.lean) |
 | Supplied, not derived | The disturbance at every date is supplied as one path | `d` | uncertainty | b1_loop_closes (formal/CompleteLoopJoins.lean); chain_closes (formal/CompleteLoopChain.lean); crra_chain_closes (formal/CompleteLoopChainCRRA.lean); crra_loop_closes (formal/CompleteLoopCRRA.lean); joint_fixed_point (formal/CompleteLoopCore.lean); loop_closes_complete (formal/CompleteLoopCore.lean); loop_closes_fixed_capacity_indexed (formal/EndogenousLoopKappa.lean); loop_closes_production (formal/CompleteLoopProduction.lean); loop_closes_quantities (formal/CompleteLoopCore.lean); prod_joint_fixed_point (formal/CompleteLoopProduction.lean); rationed_chain_closes (formal/CompleteLoopRationed.lean); saving_chain_closes (formal/CompleteLoopSavingWorkers.lean); workers_choose_no_claims_production (formal/CompleteLoopWorkers.lean) |
 | Supplied, not derived | The governance menu is given | `menu` | stays: kernel parameters define the statement being tested | kern_eq_successorKernel (formal/CompleteLoopJoins.lean); kernel_recursive (formal/CompleteLoopJoins.lean) |
 | Supplied, not derived | The levy budget unit share is a real number | `u` | votes and levy | b1_loop_closes (formal/CompleteLoopJoins.lean); chain_closes (formal/CompleteLoopChain.lean); crra_chain_closes (formal/CompleteLoopChainCRRA.lean); crra_loop_closes (formal/CompleteLoopCRRA.lean); household_optimal (formal/CompleteLoopHouseholds.lean); households_close (formal/CompleteLoopHouseholds.lean); humanWealth_fixed_point (formal/CompleteLoopHouseholds.lean); joint_fixed_point (formal/CompleteLoopCore.lean); loop_closes_complete (formal/CompleteLoopCore.lean); loop_closes_production (formal/CompleteLoopProduction.lean); loop_closes_quantities (formal/CompleteLoopCore.lean); prod_joint_fixed_point (formal/CompleteLoopProduction.lean); rationed_chain_closes (formal/CompleteLoopRationed.lean); saving_chain_closes (formal/CompleteLoopSavingWorkers.lean); workers_choose_no_claims (formal/CompleteLoopWorkers.lean); workers_choose_no_claims_production (formal/CompleteLoopWorkers.lean) |
 | Supplied, not derived | The levy share at every date is supplied as one path | `lam` | votes and levy | humanWealth_fixed_point (formal/CompleteLoopSavingWorkers.lean); saving_workers_close (formal/CompleteLoopSavingWorkers.lean) |
+| Supplied, not derived | The production return is positive at every date | `hR` | unsure | workers_choose_no_claims_production (formal/CompleteLoopWorkers.lean) |
+| Supplied, not derived | The supplied continuation coefficient is a real number | `z1` | unsure | step_bellman (formal/CompleteLoopCRRADated.lean) |
+| Supplied, not derived | The supplied continuation coefficient is positive | `hz1` | unsure | step_bellman (formal/CompleteLoopCRRADated.lean) |
 | Supplied, not derived | Total wealth next date equals patience times next return times total wealth | `hgrow` | single chain | log_plan_optimal (formal/CompleteLoopSavingWorkers.lean) |

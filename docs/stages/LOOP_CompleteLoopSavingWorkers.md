@@ -112,7 +112,7 @@ no-borrowing limit while others save.
 
 ##### Supplied, not derived
 
-- Every household with labour is most patient [PatientLabour.patient_labour].
+- Every household with labour is most patient, `∀ j, 0 < ℓ j → ∀ k, P.β k ≤ P.β j` [PatientLabour P ℓ].
 
 #### `SHyp`
 

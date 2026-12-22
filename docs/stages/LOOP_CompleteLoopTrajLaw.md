@@ -17,6 +17,7 @@ Module: `CompleteLoopTrajLaw.lean`. Label: **PROVED** for finite i.i.d. shocks, 
 
 #### Primitives
 
+- Shock index type is finite, nonempty and measurable [Ω].
 - The disturbance probability for each shock is given [p].
 - Every shock probability is nonnegative [hp0].
 - Shock probabilities sum to one [hp1].
@@ -25,5 +26,6 @@ Module: `CompleteLoopTrajLaw.lean`. Label: **PROVED** for finite i.i.d. shocks, 
 
 #### Primitives
 
+- Shock index type is finite, nonempty and measurable [Ω].
 - The shock law measure is given [ν].
 - The shock law is a probability measure [[IsProbabilityMeasure ν]].

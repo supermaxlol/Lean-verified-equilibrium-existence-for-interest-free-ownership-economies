@@ -55,12 +55,12 @@ Conditions (`CBase` plus `Bot`): regular primitives, `α + γ < 1`, `σ_i > 0`, 
 ##### Primitives
 
 - Regular primitives hold, expanded under Regular [CBase.reg].
-- Capital and compute shares sum below one, leaving a positive wage share [CBase.αγ].
 - Every owner curvature is positive [CBase.σ_pos].
 - No owner curvature equals one [CBase.σ_ne_one].
 
 ##### Conditions on size
 
+- Capital and compute shares sum below one, leaving a positive wage share [CBase.αγ].
 - Lower capital edge is positive [CBase.m_pos].
 - Lower edge is at most starting capital [CBase.m_le].
 - Starting capital is at most upper edge [CBase.le_M].

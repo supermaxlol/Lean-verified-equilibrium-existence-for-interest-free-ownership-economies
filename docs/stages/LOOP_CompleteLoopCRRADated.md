@@ -21,6 +21,8 @@ Reuses Stage 768 (`CRRAValueIteration.T_hom`, `attain`, `obj_hom`) one date at a
 
 #### Primitives
 
+- Curvature, patience, return path and uniform bound are given [σ β R k].
+
 - The date is a natural number [t].
 - Wealth is a real number [W].
 - Wealth is positive [hW].
@@ -39,12 +41,16 @@ Reuses Stage 768 (`CRRAValueIteration.T_hom`, `attain`, `obj_hom`) one date at a
 - The return on claims is positive [hR].
 - Wealth is a real number [W].
 - Wealth is positive [hW].
-- Curvature, patience, return and the next value factor are real numbers [σ β R z1].
-- The next value factor is positive [hz1].
+- Curvature, patience and return are real numbers [σ β R].
 
 #### Conditions on size
 
 - Discounted return growth is below one, so distant wealth shrinks in value [hk].
+
+#### Supplied, not derived
+
+- The supplied continuation coefficient is a real number [z1].
+- The supplied continuation coefficient is positive [hz1].
 
 ### Bundled fields
 
@@ -61,6 +67,7 @@ Reuses Stage 768 (`CRRAValueIteration.T_hom`, `attain`, `obj_hom`) one date at a
 - Uniform discount bound is below one [PathHyp.k_lt_one].
 - Every discounted return factor is at most the bound [PathHyp.bound].
 
-##### Supplied, not derived
+##### Primitives
 
 - Every return is positive [PathHyp.R_pos].
+

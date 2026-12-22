@@ -45,7 +45,6 @@ Conditions (`IHyp`): those of `CompleteLoopCRRAProduction` plus a uniform bound
 - Economy primitives are given, including patience, technology, shares, starting capital and starting ownership [P].
 - Owner curvature is given for each owner [σ].
 - Lower capital edge, upper capital edge, lower saving factor bound and uniform discount bound are real numbers [m M ρlo k].
-- The capital path at every date is given [L].
 - The date is a natural number [t].
 
 #### Conditions on size
@@ -53,6 +52,8 @@ Conditions (`IHyp`): those of `CompleteLoopCRRAProduction` plus a uniform bound
 - Compute demand at unit cost at the band top fits total capacity [hD].
 
 #### The object the theorem is about
+
+- The capital path being tested is given at every date [L].
 
 - The capital path is an infinite horizon equilibrium path [hL].
 
@@ -85,12 +86,12 @@ Conditions (`IHyp`): those of `CompleteLoopCRRAProduction` plus a uniform bound
 ##### Primitives
 
 - Regular primitives hold, expanded under Regular [CBase.reg].
-- Capital and compute shares sum below one, leaving a positive wage share [CBase.αγ].
 - Every owner curvature is positive [CBase.σ_pos].
 - No owner curvature equals one [CBase.σ_ne_one].
 
 ##### Conditions on size
 
+- Capital and compute shares sum below one, leaving a positive wage share [CBase.αγ].
 - Lower capital edge is positive [CBase.m_pos].
 - Lower edge is at most starting capital [CBase.m_le].
 - Starting capital is at most upper edge [CBase.le_M].

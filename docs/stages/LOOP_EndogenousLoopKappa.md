@@ -50,7 +50,7 @@ Workers hold no claims on this core; Stage 1131's NEGATIVE stands.
 - There is at least one I index [Nonempty I].
 - Economy primitives are given, including patience, technology, shares, starting capital and starting ownership [P].
 - Economy primitives meet the regularity conditions listed under Regular [hP].
-- The settlement factor being tested is a real number [k].
+- Saving rate out of dividends is given for each owner [k].
 
 ### `capital_law_sums_optimal_saving`
 
@@ -96,7 +96,6 @@ Workers hold no claims on this core; Stage 1131's NEGATIVE stands.
 - The retention share at every date is given [r].
 - The funding multiple at every date is given [f].
 - Starting retained stock is a real number [R0].
-- Policy stock is never negative [hstock].
 
 #### Conditions on size
 
@@ -105,6 +104,10 @@ Workers hold no claims on this core; Stage 1131's NEGATIVE stands.
 - The funding multiple is at least one at every date [hfloor].
 - The dated price has slack capacity [hPrice].
 
+
+#### Supplied, not derived
+
+- Policy stock is never negative [hstock].
 ### `loop_closes_fixed_capacity_indexed`
 
 #### Primitives
@@ -121,14 +124,15 @@ Workers hold no claims on this core; Stage 1131's NEGATIVE stands.
 
 #### Conditions on size
 
+- Retention covers each draw plus the indexed share per dividend unit [hcov].
+
 - Compute demand and discounted growth conditions hold, with fields listed under PriceCapacity [hCap].
 - Saving stays within investment [hD].
 
 #### Supplied, not derived
 
 - The disturbance at every date is supplied as one path [d].
-- Retention covers the indexed funding share [hcov].
-- Institutional funding is indexed to output [hidx].
+- Funding at every date is at most the indexed share times the dividend pool [hidx].
 
 ### Bundled fields
 
