@@ -579,4 +579,185 @@ theorem best_unique {S : Nd → ℝ} (hS : S ∈ CBox M) (j : I) {s1 s2 : Nd →
 
 end Props
 
+
+/-! ## Continuity of the best plan's claims -/
+
+/-- **Berge, when only a function of the maximiser is unique.** If every
+maximiser gives the same value of a continuous `h`, then `h` at any
+chosen maximiser is continuous in the parameter. -/
+theorem argmax_value_continuousAt {P X Y : Type*} [TopologicalSpace P] [TopologicalSpace X]
+    [TopologicalSpace Y] (K : Set X) (hK : IsCompact K) (f : P × X → ℝ) (hf : Continuous f)
+    (h : P × X → Y) (hh : Continuous h) (g : P → X) (hgK : ∀ p, g p ∈ K)
+    (hg : ∀ p, ∀ x ∈ K, f (p, x) ≤ f (p, g p))
+    (huniq : ∀ p, ∀ x ∈ K, (∀ y ∈ K, f (p, y) ≤ f (p, x)) → h (p, x) = h (p, g p)) (p0 : P) :
+    ContinuousAt (fun p => h (p, g p)) p0 := by
+  intro U hU
+  by_contra hne
+  rw [Filter.mem_map] at hne
+  have hfreq : ∃ᶠ p in 𝓝 p0, h (p, g p) ∉ U := by
+    refine fun hev => hne ?_
+    filter_upwards [hev] with p hp
+    simpa using hp
+  set F := 𝓝 p0 ⊓ 𝓟 {p | h (p, g p) ∉ U}
+  have : F.NeBot := Filter.frequently_iff_neBot.mp hfreq
+  have hFK : Filter.map g F ≤ 𝓟 K := by
+    rw [Filter.le_principal_iff, Filter.mem_map]
+    exact Filter.Eventually.of_forall fun p => hgK p
+  obtain ⟨x, hxK, hcl⟩ := hK.exists_clusterPt hFK
+  have hcl' : MapClusterPt x F g := hcl
+  have hFle : F ≤ 𝓝 p0 := inf_le_left
+  -- `x` is a maximiser at `p0`
+  have hmax : ∀ y ∈ K, f (p0, y) ≤ f (p0, x) := by
+    intro y hy
+    by_contra hlt
+    rw [not_le] at hlt
+    have hc : Continuous fun q : P × X => f q - f (q.1, y) :=
+      hf.sub (hf.comp (by fun_prop))
+    have hev : ∀ᶠ q in 𝓝 (p0, x), f q - f (q.1, y) < 0 :=
+      hc.continuousAt.eventually (gt_mem_nhds (show f (p0, x) - f (p0, y) < 0 by linarith))
+    rw [nhds_prod_eq] at hev
+    obtain ⟨pa, hpa, pb, hpb, hprod⟩ := Filter.eventually_prod_iff.1 hev
+    have hpaF : ∀ᶠ p in F, pa p := hFle hpa
+    obtain ⟨p, hpb', hpa'⟩ := ((hcl'.frequently hpb).and_eventually hpaF).exists
+    have h1 := hprod hpa' hpb'
+    have h2 := hg p y hy
+    simp only at h1
+    linarith
+  have hx := huniq p0 x hxK hmax
+  -- so `h` at nearby maximisers is near `h (p0, x) ∈ U`
+  have hU' : h (p0, x) ∈ U := hx ▸ mem_of_mem_nhds hU
+  have hev : ∀ᶠ q in 𝓝 (p0, x), h q ∈ U := hh.continuousAt (hx ▸ hU)
+  rw [nhds_prod_eq] at hev
+  obtain ⟨pa, hpa, pb, hpb, hprod⟩ := Filter.eventually_prod_iff.1 hev
+  have hnot : ∀ᶠ p in F, h (p, g p) ∉ U := Filter.mem_inf_of_right (Filter.mem_principal_self _)
+  have hpaF : ∀ᶠ p in F, pa p := hFle hpa
+  obtain ⟨p, hpb', hpa', hn⟩ :=
+    ((hcl'.frequently hpb).and_eventually (hpaF.and hnot)).exists
+  exact hn (hprod hpa' hpb')
+
+section Fix
+
+variable [Fintype Nd] [Fintype I] {E : TreeEcon Nd I} {M δ Λ ybar Rb Yb : ℝ}
+  (H : THyp E M δ Λ ybar Rb Yb)
+include H
+
+/-- A chosen best plan at each capital profile. -/
+noncomputable def best (S : Nd → ℝ) (j : I) : Nd → ℝ := Classical.choose (exists_best H S j)
+
+theorem best_mem (S : Nd → ℝ) (j : I) : best H S j ∈ Frac :=
+  (Classical.choose_spec (exists_best H S j)).1
+
+theorem best_max (S : Nd → ℝ) (j : I) : ∀ s' ∈ Frac, val E S j s' ≤ val E S j (best H S j) :=
+  (Classical.choose_spec (exists_best H S j)).2
+
+/-- **The best plan's claims move continuously with capital.** -/
+theorem best_acl_cont (j : I) (n : Nd) :
+    Continuous fun S : CBox (Nd := Nd) M => acl E S.1 j (best H S.1 j) n := by
+  refine continuous_iff_continuousAt.mpr fun S0 => ?_
+  have hf : Continuous fun q : CBox (Nd := Nd) M × (Nd → ℝ) => val E q.1.1 j q.2 :=
+    (val_cont E H.R_cont H.y_cont H.u_cont j).comp
+      ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
+  have hh : Continuous fun q : CBox (Nd := Nd) M × (Nd → ℝ) => acl E q.1.1 j q.2 n :=
+    (acl_cont E H.R_cont H.y_cont j n).comp
+      ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
+  exact argmax_value_continuousAt (P := CBox (Nd := Nd) M) Frac Frac_compact
+    (fun q => val E q.1.1 j q.2) hf (fun q => acl E q.1.1 j q.2 n) hh (fun S => best H S.1 j)
+    (fun S => best_mem H S.1 j) (fun S x hx => best_max H S.1 j x hx)
+    (fun S x hx hmx => congrFun (best_unique H S.2 j hx (best_mem H S.1 j) hmx
+      (best_max H S.1 j)) n) S0
+
+/-- **Total wealth stays within the bound.** -/
+theorem tot_bound {S : Nd → ℝ} (hS : S ∈ CBox M) {a : I → Nd → ℝ}
+    (ha : ∀ j, Feasible E S j (a j)) (n : Nd) :
+    ∑ j, VA E S j (a j) n ≤ Btop Rb Yb E.K0 (E.tr.rank n) := by
+  refine Tree.induction E.tr (fun n => ∑ j, VA E S j (a j) n ≤ Btop Rb Yb E.K0 (E.tr.rank n))
+    (fun n hn => ?_) (fun n m hnm ih => ?_) n
+  · have hK := Kof_mem H hS n
+    rw [E.tr.rank_root n hn]
+    unfold VA Vof ain
+    simp only [hn]
+    rw [Finset.sum_add_distrib, ← Finset.mul_sum, H.F0_sum]
+    have hKn : Kof E S n = E.K0 := by unfold Kof; rw [hn]
+    have hR := H.R_le n _ hK.1 hK.2
+    have hR0 := H.R_nonneg n _ hK.1 hK.2
+    have hy := H.y_le n _ hK.1 hK.2
+    show _ ≤ Rb * E.K0 + Yb
+    nlinarith [H.K0_nonneg]
+  · have hK := Kof_mem H hS n
+    rw [E.tr.rank_par n m hnm]
+    unfold VA Vof ain
+    simp only [hnm]
+    rw [Finset.sum_add_distrib, ← Finset.mul_sum]
+    have hR := H.R_le n _ hK.1 hK.2
+    have hR0 := H.R_nonneg n _ hK.1 hK.2
+    have hy := H.y_le n _ hK.1 hK.2
+    have hle : ∑ j, a j m ≤ ∑ j, VA E S j (a j) m := Finset.sum_le_sum fun j _ => by
+      have := (ha j m).2
+      unfold capA capOf at this
+      exact le_trans this (min_le_right _ _)
+    have h0 : 0 ≤ ∑ j, a j m := Finset.sum_nonneg fun j _ => (ha j m).1
+    show _ ≤ Rb * Btop Rb Yb E.K0 (E.tr.rank m) + Yb
+    nlinarith [mul_le_mul_of_nonneg_left (le_trans hle ih) hR0]
+
+theorem acl_sum_le {S : Nd → ℝ} (hS : S ∈ CBox M) (n : Nd) :
+    ∑ j, acl E S j (best H S j) n ≤ M := by
+  have hf : ∀ j, Feasible E S j (acl E S j (best H S j)) :=
+    fun j => feasible_acl H hS j (best_mem H S j)
+  refine le_trans (Finset.sum_le_sum fun j _ => ?_) (le_trans (tot_bound H hS hf n)
+    (H.top _ (E.tr.rank_lt n)))
+  have := (hf j n).2
+  unfold capA capOf at this
+  exact le_trans this (min_le_right _ _)
+
+/-- **An equilibrium on the tree (PROVED).** There is a capital profile in
+`[0, M]` and, for every household, a plan whose claims are the unique best
+among all feasible plans (no borrowing, and the closed-financing limit),
+such that capital at every node equals the claims carried into it, and
+goods balance at every node: consumption plus claims carried out equal
+the return on capital plus income. Every household consumes at least `δ`
+everywhere. -/
+theorem tree_equilibrium : ∃ S ∈ CBox M, ∃ s : I → Nd → ℝ,
+    (∀ j, s j ∈ Frac ∧ (∀ a, Feasible E S j a → valA E S j a ≤ val E S j (s j)) ∧
+      (∀ a, Feasible E S j a → valA E S j a = val E S j (s j) → a = acl E S j (s j)) ∧
+      ∀ n, δ ≤ cns E S j (s j) n) ∧
+    (∀ n, S n = ∑ j, acl E S j (s j) n) ∧
+    ∀ n, ∑ j, (cns E S j (s j) n + acl E S j (s j) n)
+      = E.R n (Kof E S n) * Kof E S n + ∑ j, E.y j n (Kof E S n) := by
+  have hM := M_nonneg H
+  set B := CBox (Nd := Nd) M
+  have hcvx : Convex ℝ B := convex_pi fun _ _ => convex_Icc 0 M
+  have hcpt : IsCompact B := isCompact_univ_pi fun _ => isCompact_Icc
+  have hne : B.Nonempty := ⟨fun _ => 0, fun _ _ => ⟨le_rfl, hM⟩⟩
+  have hmem : ∀ S : B, (fun n => min M (∑ j, acl E S.1 j (best H S.1 j) n)) ∈ B :=
+    fun S n _ => ⟨le_min hM (Finset.sum_nonneg fun j _ =>
+      acl_nonneg H S.2 j (best_mem H S.1 j) n), min_le_left _ _⟩
+  let G : C(B, B) := ⟨fun S => ⟨_, hmem S⟩, by
+    apply Continuous.subtype_mk
+    refine continuous_pi fun n => continuous_const.min ?_
+    exact continuous_finsetSum _ fun j _ => best_acl_cont H j n⟩
+  obtain ⟨S, hS⟩ := FixedPointToolkit.brouwer_interface B hcvx hcpt hne G
+  have hfix : ∀ n, S.1 n = ∑ j, acl E S.1 j (best H S.1 j) n := fun n => by
+    have h := congrArg (fun T : B => T.1 n) hS
+    simp only [G, ContinuousMap.coe_mk] at h
+    rw [← h, min_eq_right (acl_sum_le H S.2 n)]
+  refine ⟨S.1, S.2, fun j => best H S.1 j, fun j => ⟨best_mem H S.1 j, fun a ha => ?_,
+    fun a ha hv => ?_, fun n => best_floor H S.2 j (best_mem H S.1 j) (best_max H S.1 j) n⟩,
+    hfix, fun n => ?_⟩
+  · rw [valA_sOf j ha]; exact best_max H S.1 j _ (sOf_mem j ha)
+  · have hmx : ∀ s' ∈ Frac, val E S.1 j s' ≤ val E S.1 j (sOf E S.1 j a) := fun s' hs' => by
+      rw [← valA_sOf j ha, hv]; exact best_max H S.1 j s' hs'
+    have := best_unique H S.2 j (sOf_mem j ha) (best_mem H S.1 j) hmx (best_max H S.1 j)
+    rw [acl_sOf j ha] at this
+    exact this
+  · simp only [cns, cnsA, sub_add_cancel]
+    unfold VA Vof
+    rw [Finset.sum_add_distrib, ← Finset.mul_sum]
+    congr 2
+    unfold ain Kof
+    rcases hp : E.tr.par n with _ | m
+    · simp only; exact H.F0_sum
+    · simp only; exact (hfix m).symm
+
+end Fix
+
 end CompleteLoopTree
