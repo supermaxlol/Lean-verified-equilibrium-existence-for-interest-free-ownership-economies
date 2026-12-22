@@ -1,4 +1,4 @@
-# Stage 746 — LogShock: log rewards on the infinite horizon with random shocks
+# Stage 746: LogShock: log rewards on the infinite horizon with random shocks
 
 Status: PROVED
 

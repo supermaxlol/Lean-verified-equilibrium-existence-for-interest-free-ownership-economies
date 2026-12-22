@@ -1,4 +1,4 @@
-# Stage 771 — UndominatedRates: Shocks up to R ≥ 2 by removing dominated rates
+# Stage 771: UndominatedRates: Shocks up to R ≥ 2 by removing dominated rates
 
 Status: PARTIAL
 

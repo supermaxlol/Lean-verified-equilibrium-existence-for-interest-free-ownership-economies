@@ -1,4 +1,4 @@
-# Stage 645 — BeliefVote
+# Stage 645: BeliefVote
 
 Status: PARTIAL
 

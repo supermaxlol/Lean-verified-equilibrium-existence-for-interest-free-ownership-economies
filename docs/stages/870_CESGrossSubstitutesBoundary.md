@@ -1,8 +1,8 @@
-# Stage 870 — CESGrossSubstitutesBoundary (endogenous gross substitutes from CES preferences and the sharp σ = 1 boundary)
+# Stage 870: CESGrossSubstitutesBoundary (endogenous gross substitutes from CES preferences and the sharp σ = 1 boundary)
 
 Status: PROVED
 
-File: [`formal/CESGrossSubstitutesBoundary.lean`](../../formal/CESGrossSubstitutesBoundary.lean) (9 audited declarations; imports IntegratedMonetaryFX). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
+File: [`formal/CESGrossSubstitutesBoundary.lean`](../../formal/CESGrossSubstitutesBoundary.lean) (9 audited declarations; imports IntegratedMonetaryFX). Status: **not compiled in this backfill round**, no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
 
 ## Why this stage
 

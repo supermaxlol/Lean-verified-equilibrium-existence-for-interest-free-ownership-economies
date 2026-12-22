@@ -24,7 +24,7 @@ A failed project has per-unit salvage `a` and per-unit outside claims `c`. Its o
 
 **Overlap:** Stage 552 (FailureBranch) is accounting only, with shares read off the outcome. Stage 556 prices failure for one project only. Stage 649 adds the equilibrium-pricing link, for many projects with salvage net of claims. It does not duplicate either stage.
 
-Limits (actual): `branch_delivers` assumes positive total holdings (`hv`) and, on failure, that the firm account holds salvage times capacity (`hf`); `failure_step_exists`/`failure_path` additionally assume `ρ ≥ 0` (`hρ`), some project paying in every state (`hcov`, excluding joint failure of every project in a state — stages 595–600 cover that with cash) and each project paying somewhere (`hpay`). Stage 524's tilt and pool layers are re-checked in stage 650, not here.
+Limits (actual): `branch_delivers` assumes positive total holdings (`hv`) and, on failure, that the firm account holds salvage times capacity (`hf`); `failure_step_exists`/`failure_path` additionally assume `ρ ≥ 0` (`hρ`), some project paying in every state (`hcov`, excluding joint failure of every project in a state, stages 595–600 cover that with cash) and each project paying somewhere (`hpay`). Stage 524's tilt and pool layers are re-checked in stage 650, not here.
 
 ## Witness and NEGATIVE
 

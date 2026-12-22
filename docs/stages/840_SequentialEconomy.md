@@ -1,8 +1,8 @@
-# Stage 840 — SequentialEconomy (a sequential economy with a budget at every date)
+# Stage 840: SequentialEconomy (a sequential economy with a budget at every date)
 
-Status: PROVED (the formal header carries no explicit status label — mismatch flagged; the label is retained as the header makes no stronger claim, and no label is upgraded).
+Status: PROVED (the formal header carries no explicit status label, mismatch flagged; the label is retained as the header makes no stronger claim, and no label is upgraded).
 
-File: [`formal/SequentialEconomy.lean`](../../formal/SequentialEconomy.lean) (18 audited declarations; imports ArrowDebreuGeneral). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for all declarations, but their audit output is not in evidence.
+File: [`formal/SequentialEconomy.lean`](../../formal/SequentialEconomy.lean) (18 audited declarations; imports ArrowDebreuGeneral). Status: **not compiled in this backfill round**, no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for all declarations, but their audit output is not in evidence.
 
 ## Why this stage
 

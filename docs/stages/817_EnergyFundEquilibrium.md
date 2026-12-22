@@ -1,4 +1,4 @@
-# Stage 817 — EnergyFundEquilibrium (capstone: an energy-to-compute fund financed by ownership)
+# Stage 817: EnergyFundEquilibrium (capstone: an energy-to-compute fund financed by ownership)
 
 Status: PROVED
 
@@ -38,4 +38,4 @@ out at a finite date (812).
 
 ## Backfill
 
-`energy_fund_witness` applies `fund_equilibrium` by name in the `Unit` model (one use, one member) at `y = 2`, `r = 1 / 2`, `δb = 1`, `K0 = 10`, `Q = 2`, `M = 8`, `ρ = 1 / 2`, `E = 1`, and `debt_contrast` by name in the same parameters with debt service `D = 11`. `fund_equilibrium_without_feasible_share_NEGATIVE` drops the named hypothesis `hQM : Q ≤ M` of `fund_equilibrium` in the same model (`Q = 16`, `M = 8`): the share `Q / M = 2` is infeasible and part (b) fails. Qualified `#print axioms` lines for both are in the source; they were not compiled in this round and audit output is not in evidence. Label check: the formal header carries no explicit PROVED/PARTIAL label, so the note's Status: PROVED has no header label to align to — mismatch flagged, label retained for the proved headlines.
+`energy_fund_witness` applies `fund_equilibrium` by name in the `Unit` model (one use, one member) at `y = 2`, `r = 1 / 2`, `δb = 1`, `K0 = 10`, `Q = 2`, `M = 8`, `ρ = 1 / 2`, `E = 1`, and `debt_contrast` by name in the same parameters with debt service `D = 11`. `fund_equilibrium_without_feasible_share_NEGATIVE` drops the named hypothesis `hQM : Q ≤ M` of `fund_equilibrium` in the same model (`Q = 16`, `M = 8`): the share `Q / M = 2` is infeasible and part (b) fails. Qualified `#print axioms` lines for both are in the source; they were not compiled in this round and audit output is not in evidence. Label check: the formal header carries no explicit PROVED/PARTIAL label, so the note's Status: PROVED has no header label to align to, mismatch flagged, label retained for the proved headlines.

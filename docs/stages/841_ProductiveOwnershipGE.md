@@ -1,8 +1,8 @@
-# Stage 841 — ProductiveOwnershipGE (the constitution as an equilibrium of the sequential economy)
+# Stage 841: ProductiveOwnershipGE (the constitution as an equilibrium of the sequential economy)
 
-Status: PARTIAL (the formal header carries no explicit status label — mismatch flagged; the label is retained as the header makes no stronger claim, and no label is upgraded).
+Status: PARTIAL (the formal header carries no explicit status label, mismatch flagged; the label is retained as the header makes no stronger claim, and no label is upgraded).
 
-File: [`formal/ProductiveOwnershipGE.lean`](../../formal/ProductiveOwnershipGE.lean) (12 audited declarations; imports SequentialEconomy, DynamicEconomy, EnergyAllocation). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for all declarations, but their audit output is not in evidence.
+File: [`formal/ProductiveOwnershipGE.lean`](../../formal/ProductiveOwnershipGE.lean) (12 audited declarations; imports SequentialEconomy, DynamicEconomy, EnergyAllocation). Status: **not compiled in this backfill round**, no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for all declarations, but their audit output is not in evidence.
 
 ## Why this stage
 

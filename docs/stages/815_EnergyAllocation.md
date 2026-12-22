@@ -1,4 +1,4 @@
-# Stage 815 — EnergyAllocation (allocating scarce energy between competing uses)
+# Stage 815: EnergyAllocation (allocating scarce energy between competing uses)
 
 Status: PROVED
 
@@ -37,4 +37,4 @@ every use and `∑ x ≤ E`.
 
 ## Backfill
 
-Check-first: the witness/NEGATIVE pair was already present in the source, so this round changed the note only — theorem count 6 to 8. `witness_more_H_useless` applies `more_H_useless` by name at `(H, Eg, e, C, N, Dm) = (10, 4, 2, 3, 5, 6)`, where output is `2` and doubling hardware to `20` changes nothing. `more_H_useless_NEGATIVE` drops the named hypothesis `hb` (output strictly below hardware) in the same model: at `H = 1` hardware binds and raising it to `10` raises output from `1` to `2`. Qualified `#print axioms` lines for both are in the source; they were not compiled in this round and audit output is not in evidence. Label check: the formal header carries no explicit PROVED/PARTIAL label, so the note's Status: PROVED has no header label to align to — mismatch flagged, label retained for the proved headlines.
+Check-first: the witness/NEGATIVE pair was already present in the source, so this round changed the note only, theorem count 6 to 8. `witness_more_H_useless` applies `more_H_useless` by name at `(H, Eg, e, C, N, Dm) = (10, 4, 2, 3, 5, 6)`, where output is `2` and doubling hardware to `20` changes nothing. `more_H_useless_NEGATIVE` drops the named hypothesis `hb` (output strictly below hardware) in the same model: at `H = 1` hardware binds and raising it to `10` raises output from `1` to `2`. Qualified `#print axioms` lines for both are in the source; they were not compiled in this round and audit output is not in evidence. Label check: the formal header carries no explicit PROVED/PARTIAL label, so the note's Status: PROVED has no header label to align to, mismatch flagged, label retained for the proved headlines.

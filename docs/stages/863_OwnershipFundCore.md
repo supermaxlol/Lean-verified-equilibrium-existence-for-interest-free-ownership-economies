@@ -1,8 +1,8 @@
-# Stage 863 — OwnershipFundCore (cooperative Core stability, Shapley value, and Contribution-Based Allocation)
+# Stage 863: OwnershipFundCore (cooperative Core stability, Shapley value, and Contribution-Based Allocation)
 
 Status: PROVED
 
-File: [`formal/OwnershipFundCore.lean`](../../formal/OwnershipFundCore.lean) (9 audited declarations; imports Mathlib; ported and adapted from `PaperLib.GameTheory.{CooperativeCore,ShapleyValue,EquitableAllocation}`, The PaperLib contributors, Apache 2.0 license, with mutual-fund Core bridges). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
+File: [`formal/OwnershipFundCore.lean`](../../formal/OwnershipFundCore.lean) (9 audited declarations; imports Mathlib; ported and adapted from `PaperLib.GameTheory.{CooperativeCore,ShapleyValue,EquitableAllocation}`, The PaperLib contributors, Apache 2.0 license, with mutual-fund Core bridges). Status: **not compiled in this backfill round**, no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
 
 ## Why this stage
 

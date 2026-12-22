@@ -1,4 +1,4 @@
-# Stage 705 — NetVote
+# Stage 705: NetVote
 
 Status: PARTIAL
 

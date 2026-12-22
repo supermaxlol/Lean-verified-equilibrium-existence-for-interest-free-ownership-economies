@@ -1,4 +1,4 @@
-# Stage 778 — HouseholdFloor: a savings floor for each household under pooling
+# Stage 778: HouseholdFloor: a savings floor for each household under pooling
 
 Status: PARTIAL
 

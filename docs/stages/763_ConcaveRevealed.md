@@ -1,4 +1,4 @@
-# Stage 763 — ConcaveRevealed: Concave utilities for equilibrium data (Gap D, concave variant)
+# Stage 763: ConcaveRevealed: Concave utilities for equilibrium data (Gap D, concave variant)
 
 Status: PROVED
 

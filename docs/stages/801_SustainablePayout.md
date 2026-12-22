@@ -1,4 +1,4 @@
-# Stage 801 — SustainablePayout (the payout share chosen by the members)
+# Stage 801: SustainablePayout (the payout share chosen by the members)
 
 Status: PARTIAL as a fund result (the payout-share mathematics below is PROVED for supplied κ, I, T)
 

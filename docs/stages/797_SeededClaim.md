@@ -1,4 +1,4 @@
-# Stage 797 — SeededClaim (the first-date continuation claim, derived from the seeding mechanism)
+# Stage 797: SeededClaim (the first-date continuation claim, derived from the seeding mechanism)
 
 Status: PROVED
 
@@ -41,7 +41,7 @@ so for date 1 nothing is assumed about the claim.
   `claim_nonneg`'s named hypothesis `hL` (791's loss bound); per-unit loss `99/10` exceeds
   output `1`, so the derived claim at `supply` is negative.
 - Qualified `#print axioms` lines for both declarations were added.
-- Label alignment: **mismatch flagged** — this note says PROVED, but the formal header carries
+- Label alignment: **mismatch flagged**, this note says PROVED, but the formal header carries
   no Status label to align it to, so the note label is retained only as flagged, not as
   header-confirmed.
 - Verification honesty: these backfill additions are **not compiled** (no local build run for

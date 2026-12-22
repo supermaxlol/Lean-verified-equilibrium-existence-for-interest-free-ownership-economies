@@ -1,4 +1,4 @@
-# Stage 726 — FiniteHorizonOpt
+# Stage 726: FiniteHorizonOpt
 
 Status: PARTIAL
 

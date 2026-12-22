@@ -1,4 +1,4 @@
-# Stage 747 — NegishiFace: D1 with a top-face condition
+# Stage 747: NegishiFace: D1 with a top-face condition
 
 Status: PROVED (face condition OPEN in this stage; derived from primitives in 748/749)
 

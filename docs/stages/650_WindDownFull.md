@@ -1,6 +1,6 @@
 # Stage 650: WindDownFull
 
-Status: PARTIAL (aligned to the `formal/WindDownFull.lean` file header; this note previously said PROVED — label mismatch flagged)
+Status: PARTIAL (aligned to the `formal/WindDownFull.lean` file header; this note previously said PROVED, label mismatch flagged)
 
 File: [`formal/WindDownFull.lean`](../../formal/WindDownFull.lean). Axiom audits: 7 qualified `#print axioms` (`WindDownFull.net_rest`, `WindDownFull.paid_pay`, `WindDownFull.division_delivers`, `WindDownFull.claimants_receive`, `WindDownFull.failure_xpath`, `WindDownFull.division_delivers_witness`, `WindDownFull.division_delivers_hw_drop_NEGATIVE`); `evidence/axioms/WindDownFull.txt` records only `propext`, `Classical.choice`, `Quot.sound` for the first 5, no `sorryAx`. The two witness/NEGATIVE audits are not yet recorded there: no compile was run in the backfill round.
 

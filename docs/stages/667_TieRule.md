@@ -1,6 +1,6 @@
 # Stage 667: the exact-half tie in 524's pool vote, with a fixed tie rule (closes 658's knife-edge item)
 
-Status: PARTIAL (aligned to the `formal/TieRule.lean` file header, which says PARTIAL; this note previously said PROVED — label mismatch flagged)
+Status: PARTIAL (aligned to the `formal/TieRule.lean` file header, which says PARTIAL; this note previously said PROVED, label mismatch flagged)
 
 File: [`formal/TieRule.lean`](../../formal/TieRule.lean). Axiom audits: 5 qualified `#print axioms` (`TieRule.lowest_undefeated`, `TieRule.cselLow_eq`, `TieRule.foreseen_low`, `TieRule.foreseen_low_witness`, `TieRule.foreseen_low_hf_drop_NEGATIVE`); `evidence/axioms/TieRule.txt` records only `propext`, `Classical.choice`, `Quot.sound` for the first 3, no `sorryAx`. The two witness/NEGATIVE audits are not yet recorded there: no compile verdict was obtained in the backfill round.
 

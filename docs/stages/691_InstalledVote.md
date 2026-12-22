@@ -1,4 +1,4 @@
-# Stage 691 — InstalledVote
+# Stage 691: InstalledVote
 
 Status: PARTIAL
 

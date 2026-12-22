@@ -1,10 +1,10 @@
-# Stage 646 — VoteContinuity
+# Stage 646: VoteContinuity
 
 Status: PARTIAL
 
 File: [`formal/VoteContinuity.lean`](../../formal/VoteContinuity.lean). Axiom audits: 7 qualified `#print axioms` (`VoteContinuity.budget`, `VoteContinuity.optimal`, `VoteContinuity.clears`, `VoteContinuity.v_cont`, `VoteContinuity.foreseen_equilibrium`, `VoteContinuity.foreseen_equilibrium_witness`, `VoteContinuity.foreseen_equilibrium_hvpos_drop_NEGATIVE`); `evidence/axioms/VoteContinuity.txt` records only `propext`, `Classical.choice`, `Quot.sound` for the first 5, no `sorryAx`. The two witness/NEGATIVE audits are not yet recorded there: no compile was run in the backfill round.
 
-**Settles:** the hypothesis stage 645 left open — a family of price equilibria indexed by the anticipated design, continuous in it — for log holders under spanning. With 645 this closes 514's different-beliefs case in that setting.
+**Settles:** the hypothesis stage 645 left open, a family of price equilibria indexed by the anticipated design, continuous in it, for log holders under spanning. With 645 this closes 514's different-beliefs case in that setting.
 
 ## Setting
 

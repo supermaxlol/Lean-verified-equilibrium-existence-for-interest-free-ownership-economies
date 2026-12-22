@@ -1,6 +1,6 @@
-# Stage 640 — StationaryDependent
+# Stage 640: StationaryDependent
 
-Status: PARTIAL (aligned to the `formal/StationaryDependent.lean` file header; this note previously said PROVED — label mismatch flagged)
+Status: PARTIAL (aligned to the `formal/StationaryDependent.lean` file header; this note previously said PROVED, label mismatch flagged)
 
 File: [`formal/StationaryDependent.lean`](../../formal/StationaryDependent.lean). Axiom audits: 6 qualified `#print axioms` (`StationaryDependent.X_step`, `StationaryDependent.forward_tendsto`, `StationaryDependent.unique`, `StationaryDependent.law_shift`, `StationaryDependent.unique_witness`, `StationaryDependent.unique_hYφ_drop_NEGATIVE`); `evidence/axioms/StationaryDependent.txt` records only `propext`, `Classical.choice`, `Quot.sound` for the first 4, no `sorryAx`. The two witness/NEGATIVE audits are not yet recorded there: no compile was run in the backfill round.
 
@@ -10,7 +10,7 @@ File: [`formal/StationaryDependent.lean`](../../formal/StationaryDependent.lean)
 
 **Note:** stage 622 `EnvStationary` already gives the a.s./in-law version via windows; this stage is the pathwise special case with contributions in every period.
 
-Limits (actual): the stage assumes `Bounds g e G ε D` — every household contributes at least `ε > 0` in every state, returns in `[0, G]`, per-state totals at most `D` — and starts/solutions above the floor `ε/D` summing to one (`hxφ`, `hx1`, `hYφ`, `hY1`, `hYs`). `law_shift` additionally takes measurability of the shift and of `X` and shift-invariance of the state law as hypotheses (`hT`, `hXm`, `hinv`); no explicit formula for the stationary law is claimed.
+Limits (actual): the stage assumes `Bounds g e G ε D`, every household contributes at least `ε > 0` in every state, returns in `[0, G]`, per-state totals at most `D`, and starts/solutions above the floor `ε/D` summing to one (`hxφ`, `hx1`, `hYφ`, `hY1`, `hYs`). `law_shift` additionally takes measurability of the shift and of `X` and shift-invariance of the state law as hypotheses (`hT`, `hXm`, `hinv`); no explicit formula for the stationary law is claimed.
 
 ## Witness and NEGATIVE
 

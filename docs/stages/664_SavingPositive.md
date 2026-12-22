@@ -1,6 +1,6 @@
 # Stage 664: positive saving with the surplus foreseen (sharpens stage 655)
 
-Status: PARTIAL (aligned to the `formal/SavingPositive.lean` file header, which says PARTIAL; this note previously said PROVED — label mismatch flagged)
+Status: PARTIAL (aligned to the `formal/SavingPositive.lean` file header, which says PARTIAL; this note previously said PROVED, label mismatch flagged)
 
 File: [`formal/SavingPositive.lean`](../../formal/SavingPositive.lean). Axiom audits: 5 qualified `#print axioms` (`SavingPositive.saving_zero_unique`, `SavingPositive.saving_pos`, `SavingPositive.agg_pos_of_D`, `SavingPositive.saving_pos_witness`, `SavingPositive.saving_pos_hD_drop_NEGATIVE`); `evidence/axioms/SavingPositive.txt` records only `propext`, `Classical.choice`, `Quot.sound` for the first 3, no `sorryAx`. The two witness/NEGATIVE audits are not yet recorded there: no compile was run in the backfill round.
 

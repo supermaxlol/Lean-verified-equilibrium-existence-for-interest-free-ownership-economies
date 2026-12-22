@@ -1,4 +1,4 @@
-# Stage 750 — EffortLinear: the 507 valuation is monotone with fixed control, and consistency is degenerate
+# Stage 750: EffortLinear: the 507 valuation is monotone with fixed control, and consistency is degenerate
 
 Status: PROVED (vote-reactive case OPEN in this stage; covered later by 758)
 

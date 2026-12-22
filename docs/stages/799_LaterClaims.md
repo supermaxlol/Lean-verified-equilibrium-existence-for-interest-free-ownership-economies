@@ -1,4 +1,4 @@
-# Stage 799 — LaterClaims (later-date claims, part 1 (path, bounds, assembly))
+# Stage 799: LaterClaims (later-date claims, part 1 (path, bounds, assembly))
 
 Status: PARTIAL
 

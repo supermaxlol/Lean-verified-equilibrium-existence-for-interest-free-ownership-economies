@@ -1,8 +1,8 @@
-# Stage 839 — DynamicEconomy (a general dynamic economy with every price derived)
+# Stage 839: DynamicEconomy (a general dynamic economy with every price derived)
 
-Status: PROVED (the formal header carries no explicit status label — mismatch flagged; the label is retained as the header makes no stronger claim, and no label is upgraded).
+Status: PROVED (the formal header carries no explicit status label, mismatch flagged; the label is retained as the header makes no stronger claim, and no label is upgraded).
 
-File: [`formal/DynamicEconomy.lean`](../../formal/DynamicEconomy.lean) (17 theorems, 17 audited declarations; imports ArrowDebreuGeneral). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for all declarations, but their audit output is not in evidence.
+File: [`formal/DynamicEconomy.lean`](../../formal/DynamicEconomy.lean) (17 theorems, 17 audited declarations; imports ArrowDebreuGeneral). Status: **not compiled in this backfill round**, no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for all declarations, but their audit output is not in evidence.
 
 ## Setting
 

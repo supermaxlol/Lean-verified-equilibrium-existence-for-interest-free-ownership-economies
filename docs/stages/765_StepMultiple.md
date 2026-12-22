@@ -1,4 +1,4 @@
-# Stage 765 — StepMultiple: Without the monotone ratio, the step need not be unique (NEGATIVE)
+# Stage 765: StepMultiple: Without the monotone ratio, the step need not be unique (NEGATIVE)
 
 Status: NEGATIVE
 

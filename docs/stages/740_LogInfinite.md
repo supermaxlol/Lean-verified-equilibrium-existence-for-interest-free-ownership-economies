@@ -1,4 +1,4 @@
-# 740 LogInfinite — 708 with UNBOUNDED log rewards on the infinite horizon (D4/D5 combined, 736's open item)
+# 740 LogInfinite: 708 with UNBOUNDED log rewards on the infinite horizon (D4/D5 combined, 736's open item)
 
 Status: PROVED
 

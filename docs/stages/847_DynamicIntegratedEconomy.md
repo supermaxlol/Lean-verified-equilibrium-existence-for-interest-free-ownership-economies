@@ -1,8 +1,8 @@
-# Stage 847 — DynamicIntegratedEconomy (ownership vs. debt, storage and ownership dynamics, and efficiency)
+# Stage 847: DynamicIntegratedEconomy (ownership vs. debt, storage and ownership dynamics, and efficiency)
 
-Status: PROVED (the formal header carries no explicit status label — mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded).
+Status: PROVED (the formal header carries no explicit status label, mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded).
 
-File: [`formal/DynamicIntegratedEconomy.lean`](../../formal/DynamicIntegratedEconomy.lean) (9 audited declarations; imports IntegratedOwnershipEconomy). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
+File: [`formal/DynamicIntegratedEconomy.lean`](../../formal/DynamicIntegratedEconomy.lean) (9 audited declarations; imports IntegratedOwnershipEconomy). Status: **not compiled in this backfill round**, no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
 
 ## Why this stage
 
@@ -23,7 +23,7 @@ establishing the exact Pareto-efficiency boundary of date-by-date budgets.
   2. debt falls short strictly iff `X d < F₀`, and strictly defaults in at least one state whenever the worst-state
      revenue lies below `β` times mean revenue;
   3. every risk-averse operator (concave utility) weakly prefers ownership, while every risk-averse investor weakly
-     prefers debt — ownership eliminates default by transferring revenue risk from operator to investor.
+     prefers debt, ownership eliminates default by transferring revenue risk from operator to investor.
 - **Infinite-horizon integrated path (`integrated_dynamic_path`)**: an infinite sequence `t = 0, 1, 2, ...` of
   full Stage 846 integrated equilibria in which both physical goods carry forward from period `t`'s chosen
   consumption into period `t + 1`'s endowments via any non-negative storage map `Λ` (`storeCarry`), and founding

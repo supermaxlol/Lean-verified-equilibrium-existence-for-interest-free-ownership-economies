@@ -1,4 +1,4 @@
-# Stage 754b — ReserveNetMaster: 711's retention rule and net-income rules on the reserve loop
+# Stage 754b: ReserveNetMaster: 711's retention rule and net-income rules on the reserve loop
 
 Status: PARTIAL
 

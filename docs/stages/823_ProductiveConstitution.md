@@ -1,8 +1,8 @@
-# Stage 823 — ProductiveConstitution (one productive-finance constitution derived from stated primitives)
+# Stage 823: ProductiveConstitution (one productive-finance constitution derived from stated primitives)
 
-Status: PROVED (the formal header carries no explicit status label — mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim)
+Status: PROVED (the formal header carries no explicit status label, mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim)
 
-File: [`formal/ProductiveConstitution.lean`](../../formal/ProductiveConstitution.lean) (4 theorems; imports LossReserve, TrancheFromProduction, WelfareObjective). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for all declarations including the two new ones, but their audit output is not in evidence.
+File: [`formal/ProductiveConstitution.lean`](../../formal/ProductiveConstitution.lean) (4 theorems; imports LossReserve, TrancheFromProduction, WelfareObjective). Status: **not compiled in this backfill round**, no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for all declarations including the two new ones, but their audit output is not in evidence.
 
 ## Setting
 

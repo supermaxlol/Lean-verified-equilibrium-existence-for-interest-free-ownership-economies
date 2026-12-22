@@ -1,8 +1,8 @@
-# Stage 838 — RegimeChange (the constitution across a change of primitives)
+# Stage 838: RegimeChange (the constitution across a change of primitives)
 
-Status: PROVED (the formal header carries no explicit status label — mismatch flagged; the label is retained as the header makes no stronger claim, and no label is upgraded).
+Status: PROVED (the formal header carries no explicit status label, mismatch flagged; the label is retained as the header makes no stronger claim, and no label is upgraded).
 
-File: [`formal/RegimeChange.lean`](../../formal/RegimeChange.lean) (6 theorems, 6 audited declarations; imports UnifiedConstitution, ConstitutionTransition, Witness832). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for all declarations, but their audit output is not in evidence. The witness/NEGATIVE pair was already in-file, so the formal file is unchanged in this round.
+File: [`formal/RegimeChange.lean`](../../formal/RegimeChange.lean) (6 theorems, 6 audited declarations; imports UnifiedConstitution, ConstitutionTransition, Witness832). Status: **not compiled in this backfill round**, no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for all declarations, but their audit output is not in evidence. The witness/NEGATIVE pair was already in-file, so the formal file is unchanged in this round.
 
 ## Setting
 

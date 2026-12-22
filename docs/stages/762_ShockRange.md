@@ -1,4 +1,4 @@
-# Stage 762 — ShockRange
+# Stage 762: ShockRange
 
 Status: PROVED
 

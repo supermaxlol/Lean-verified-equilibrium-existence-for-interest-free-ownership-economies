@@ -1,4 +1,4 @@
-# Stage 781 — ShareFloor: household savings floor with no bound on the voted pooling rate (688, unconditional case)
+# Stage 781: ShareFloor: household savings floor with no bound on the voted pooling rate (688, unconditional case)
 
 Status: PARTIAL
 

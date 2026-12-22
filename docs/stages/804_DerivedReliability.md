@@ -1,4 +1,4 @@
-# Stage 804 — DerivedReliability (the productive probability derived from production and evidence)
+# Stage 804: DerivedReliability (the productive probability derived from production and evidence)
 
 Status: PROVED
 
@@ -39,7 +39,7 @@ File: [`formal/DerivedReliability.lean`](../../formal/DerivedReliability.lean) (
   but the balance decays as `B t = 8 * (1/2)^t`, dropping `derived_floor`'s named
   hypothesis `hstep`; at `t = 4` the expected balance `1/2` is below the floor `1`.
 - Qualified `#print axioms` lines for both declarations were added.
-- Label alignment: **mismatch flagged** — this note says PROVED, but the formal header
+- Label alignment: **mismatch flagged**, this note says PROVED, but the formal header
   carries no Status label to align it to, so the note label is retained only as flagged,
   not as header-confirmed.
 - Verification honesty: these backfill additions are **not compiled** (no local build run

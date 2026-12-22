@@ -1,4 +1,4 @@
-# Stage 724 — EqFloors
+# Stage 724: EqFloors
 
 Status: PARTIAL
 

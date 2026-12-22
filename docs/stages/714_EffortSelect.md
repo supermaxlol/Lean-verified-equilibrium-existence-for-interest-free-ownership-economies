@@ -1,4 +1,4 @@
-# Stage 714 — EffortSelect
+# Stage 714: EffortSelect
 
 Status: PARTIAL
 

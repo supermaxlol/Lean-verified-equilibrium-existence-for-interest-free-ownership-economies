@@ -1,4 +1,4 @@
-# Stage 696 — NonLogLoop
+# Stage 696: NonLogLoop
 
 Status: PROVED ON PAPER (reduced form)
 
@@ -13,8 +13,8 @@ Non-log households inside the loop (686 open item), reduced form.
 4. `loop_unique`: unique when 0<ρ<1 and m is antitone in aggregate saving.
 
 ## Not claimed / OPEN
-- Uniqueness for ρ < 0 — OPEN.
-- Wiring the reduced form into the 680 loop in Lean — not done.
+- Uniqueness for ρ < 0. OPEN.
+- Wiring the reduced form into the 680 loop in Lean, not done.
 
 ## Update 2026-12-02
 
@@ -23,7 +23,7 @@ The OPEN items above are kept as originally written. Later stages settled them a
 - Closed by 706, 718: uniqueness for EIS below one; wiring.
 - Nothing in this note stays OPEN.
 
-Limits (actual): `loop_exists` assumes `hγ : ∀ h, 0 < γ h`, `hW : ∀ h, 0 ≤ W h`, continuity `hm` of the reduced-form return `m` on `Icc 0 (∑ h, W h)` and positivity `hpos` there; `loop_unique` additionally assumes `0 < ρ < 1` and `hanti` (the return does not rise with aggregate saving). The return map `m` is supplied, not derived from the loop's prices, and uniqueness for `ρ < 0` and wiring into the full loop stay OPEN as above. The file header label is PROVED ON PAPER (reduced form); this note previously said PARTIAL and is aligned to the header, with the OPEN items above kept explicit — it is not an unconditional PROVED.
+Limits (actual): `loop_exists` assumes `hγ : ∀ h, 0 < γ h`, `hW : ∀ h, 0 ≤ W h`, continuity `hm` of the reduced-form return `m` on `Icc 0 (∑ h, W h)` and positivity `hpos` there; `loop_unique` additionally assumes `0 < ρ < 1` and `hanti` (the return does not rise with aggregate saving). The return map `m` is supplied, not derived from the loop's prices, and uniqueness for `ρ < 0` and wiring into the full loop stay OPEN as above. The file header label is PROVED ON PAPER (reduced form); this note previously said PARTIAL and is aligned to the header, with the OPEN items above kept explicit, it is not an unconditional PROVED.
 
 ## Witness and NEGATIVE
 

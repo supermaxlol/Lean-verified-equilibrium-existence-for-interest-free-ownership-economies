@@ -1,4 +1,4 @@
-# Stage 766 — LogShockR: The 746 theorem on `(0, R]` for `1 ≤ R < 2`
+# Stage 766: LogShockR: The 746 theorem on `(0, R]` for `1 ≤ R < 2`
 
 Status: PROVED
 

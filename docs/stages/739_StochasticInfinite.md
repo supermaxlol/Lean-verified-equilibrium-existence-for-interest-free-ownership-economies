@@ -1,4 +1,4 @@
-# 739 StochasticInfinite — infinite horizon with finitely many random shocks (D5 extension, 736's open item)
+# 739 StochasticInfinite: infinite horizon with finitely many random shocks (D5 extension, 736's open item)
 
 Status: PARTIAL
 

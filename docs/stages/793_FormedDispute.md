@@ -1,4 +1,4 @@
-# Stage 793 — FormedDispute (formation, the funded cycle and the dispute register in one theorem)
+# Stage 793: FormedDispute (formation, the funded cycle and the dispute register in one theorem)
 
 Status: PROVED
 
@@ -33,7 +33,7 @@ through filing, attestation, dispute and ruling.
   `formed_dispute`'s named hypothesis `hτ0 : 0 < τ0`; buffer exhausted, seeded fund `0`, formed
   start not admissible.
 - Qualified `#print axioms` lines for both declarations were added.
-- Label alignment: **mismatch flagged** — this note says PROVED, but the formal header carries
+- Label alignment: **mismatch flagged**, this note says PROVED, but the formal header carries
   no Status label to align it to, so the note label is retained only as flagged, not as
   header-confirmed.
 - Verification honesty: these backfill additions are **not compiled** (no local build run for

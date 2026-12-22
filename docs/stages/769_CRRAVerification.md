@@ -1,4 +1,4 @@
-# Stage 769 — CRRAVerification: Verification theorem for the CRRA saver
+# Stage 769: CRRAVerification: Verification theorem for the CRRA saver
 
 Status: PROVED
 
