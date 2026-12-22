@@ -69,9 +69,14 @@ its fixed point is reused, not rebuilt.
   the cost of work goes to zero as a share of output, as with fixed labour.
   This is a statement about hours and shares at given pay. The convergence
   of whole equilibrium paths is not claimed.
+- `chosen_feasible` (**PROVED**): a household that never borrows has a
+  feasible plan of its own, so its plan is a best feasible plan.
 - `hours_chain_witness` (**PROVED**, non-vacuity): three households, two of
   them workers with different efficiency, on any disturbance path without a
-  cost surge.
+  cost surge. The levy is constant and all on wages.
+- `surge_witness` (**PROVED**, non-vacuity): the same households with one
+  cost surge at any date. The levy doubles after it, and the wage levy
+  stays the same.
 
 ## NEGATIVE
 
@@ -100,7 +105,7 @@ curvatures that are not one, the levy's bound, and the capital range.
   numbers. Efficiencies and cost weights are given.
 - Hours have no upper limit in the household's choice. `hours_le_top` says
   when a limit would not bind.
-- The witness has no cost surge, and capacity does not bind in it.
+- Capacity does not bind in the witnesses.
 -/
 
 namespace CompleteLoopHours
@@ -1008,6 +1013,20 @@ theorem hours_chain_closes [DecidableEq J] [Nonempty I] {E : HEcon I κ J} (H : 
   refine ⟨L, hEq, hoursProps_of H G (oneProps_of HO hEq hh hB) fun j t => ?_⟩
   exact mul_pos (sub_pos.mpr (phiL_lt HO hEq j t)) (OmjL_pos HO hEq hh j t)
 
+/-- **The chosen plan is itself feasible** when the household never borrows,
+so it is a best feasible plan. -/
+theorem chosen_feasible [DecidableEq J] {E : HEcon I κ J} {L : ℕ → ℝ} (hP : HoursProps E L)
+    (j : I) (hnn : ∀ t, 0 ≤ FjL (toEcon E) L j t) (T : ℕ) :
+    Feasible E L j T (consP E L j) (hoursP E L j) (FjL (toEcon E) L j) := by
+  obtain ⟨hstart, -, hall⟩ := hP
+  refine ⟨hstart j, hnn, fun t _ => ?_, fun t _ => ?_, fun t _ => ?_⟩
+  · obtain ⟨-, -, -, -, -, -, -, h, -⟩ := hall t
+    exact (h j).1
+  · obtain ⟨-, -, -, -, -, -, -, h, -⟩ := hall t
+    exact (h j).2.1
+  · obtain ⟨-, -, -, -, -, -, h, -⟩ := hall t
+    exact h j
+
 /-! ## Hours stay below their level at the top of the range -/
 
 /-- Hours never fall as capital rises, for every household. -/
@@ -1226,19 +1245,19 @@ theorem witP_regular : Regular witP where
 
 /-- **The witness economy.** An impatient owner who cannot work, and two
 patient workers with efficiency `1` and `2`. Curvature is `2`, hours respond
-one for one to pay, and the levy is the canonical institution's at rate
-`1/3200`, all of it on wages while no cost surge arrives. -/
-noncomputable def witH (d : ℕ → Disturbance) : HEcon (Fin 3) (Fin 1) (Fin 1) where
+one for one to pay, the wage levy is `1/8` of output, and the institution's
+levy is the canonical institution's at rate `u`. -/
+noncomputable def witH (u : ℝ) (d : ℕ → Disturbance) : HEcon (Fin 3) (Fin 1) (Fin 1) where
   P := witP
   σ := fun _ => 2
   e := ![0, 1, 2]
   χ := fun _ => 15 / 2
   ψ := 1
   τ := 1 / 8
-  lam := lamI uW canonicalInstitutionalState d
+  lam := lamI u canonicalInstitutionalState d
   shi := 1 / 4
 
-theorem witH_reg (d : ℕ → Disturbance) : HReg (witH d) where
+theorem witH_reg (u : ℝ) (d : ℕ → Disturbance) : HReg (witH u d) where
   reg := witP_regular
   δ_nonneg := by norm_num [witH, witP]
   ψ_pos := by norm_num [witH]
@@ -1248,24 +1267,24 @@ theorem witH_reg (d : ℕ → Disturbance) : HReg (witH d) where
   τ_nonneg := by norm_num [witH]
   wage_room := by norm_num [witH, witP]
 
-theorem witH_Th (d : ℕ → Disturbance) : Th (witH d) = 2 / 3 := by
+theorem witH_Th (u : ℝ) (d : ℕ → Disturbance) : Th (witH u d) = 2 / 3 := by
   norm_num [Th, eff, witH, Fin.sum_univ_three]
 
-theorem witH_ell (d : ℕ → Disturbance) : ell (witH d) = ![0, 1 / 5, 4 / 5] := by
+theorem witH_ell (u : ℝ) (d : ℕ → Disturbance) : ell (witH u d) = ![0, 1 / 5, 4 / 5] := by
   funext j
   unfold ell
   rw [witH_Th]
   fin_cases j <;> norm_num [eff, witH]
 
-theorem witH_gK (d : ℕ → Disturbance) : gK (witH d) = 1 / 12 := by
+theorem witH_gK (u : ℝ) (d : ℕ → Disturbance) : gK (witH u d) = 1 / 12 := by
   unfold gK nu
   rw [witH_Th]
   norm_num [witH, witP]
 
 /-- At capital `b³`, with `b ≤ 4`, labour is `b` and output is `12 b²`. -/
-theorem witH_cube (d : ℕ → Disturbance) {b : ℝ} (hb : 0 < b) (hb4 : b ≤ 4) :
-    LN (witH d) (b ^ 3) = b ∧ YH (witH d) (b ^ 3) = 12 * b ^ 2 := by
-  have H := witH_reg d
+theorem witH_cube (u : ℝ) (d : ℕ → Disturbance) {b : ℝ} (hb : 0 < b) (hb4 : b ≤ 4) :
+    LN (witH u d) (b ^ 3) = b ∧ YH (witH u d) (b ^ 3) = 12 * b ^ 2 := by
+  have H := witH_reg u d
   have hK : (0 : ℝ) < b ^ 3 := by positivity
   have h4 : (0 : ℝ) < b ^ 4 := by positivity
   have hD1 : D1 witP = 12 := by
@@ -1292,42 +1311,43 @@ theorem witH_cube (d : ℕ → Disturbance) {b : ℝ} (hb : 0 < b) (hb4 : b ≤ 
       show r2 witP = 1 / 4 by norm_num [r2, witP], show witP.α = 1 / 4 from rfl,
       mul_assoc, hhalf, mul_assoc, hquart]
     exact min_eq_left (by nlinarith)
-  have hLN : b = LN (witH d) (b ^ 3) := by
+  have hLN : b = LN (witH u d) (b ^ 3) := by
     refine (clear_iff H hK hb).mp ?_
-    show b ^ qx (witH d) = gK (witH d) * outR (atL witP b) (b ^ 3)
-    rw [witH_gK, hout, show qx (witH d) = (2 : ℕ) by norm_num [qx, witH], Real.rpow_natCast]
+    show b ^ qx (witH u d) = gK (witH u d) * outR (atL witP b) (b ^ 3)
+    rw [witH_gK, hout, show qx (witH u d) = (2 : ℕ) by norm_num [qx, witH], Real.rpow_natCast]
     ring
   refine ⟨hLN.symm, ?_⟩
   unfold YH
   rw [← hLN]
   exact hout
 
-theorem witH_range {d : ℕ → Disturbance} (hd : ∀ t, d t ≠ Disturbance.costSurge) :
-    HRange (witH d) (1 / 262144) 8 (1 / 56) (1 / 16) (1 / 8) := by
-  have hl : (witH d).lam = fun _ => 1 / 8 := witY_lamI hd
-  have hYM : YH (witH d) 8 = 48 := by
-    have := (witH_cube d (b := 2) (by norm_num) (by norm_num)).2
+theorem witH_range {u : ℝ} {d : ℕ → Disturbance}
+    (hl : ∀ t, 0 ≤ lamI u canonicalInstitutionalState d t ∧
+      lamI u canonicalInstitutionalState d t ≤ 1 / 8) :
+    HRange (witH u d) (1 / 262144) 8 (1 / 56) (1 / 16) (1 / 8) := by
+  have hYM : YH (witH u d) 8 = 48 := by
+    have := (witH_cube u d (b := 2) (by norm_num) (by norm_num)).2
     norm_num at this; exact this
-  have hYm : YH (witH d) (1 / 262144) = 12 / 4096 := by
-    have := (witH_cube d (b := 1 / 64) (by norm_num) (by norm_num)).2
+  have hYm : YH (witH u d) (1 / 262144) = 12 / 4096 := by
+    have := (witH_cube u d (b := 1 / 64) (by norm_num) (by norm_num)).2
     norm_num at this ⊢; exact this
-  have hret : ∀ K, retG (capI (toEcon (witH d))) K
-      = (1 / 4 * YH (witH d) K + (1 - 1 / 2) * K) / K := fun K => rfl
-  have hM : retG (capI (toEcon (witH d))) 8 = 2 := by rw [hret, hYM]; norm_num
-  have hm : retG (capI (toEcon (witH d))) (1 / 262144) = 385 / 2 := by
+  have hret : ∀ K, retG (capI (toEcon (witH u d))) K
+      = (1 / 4 * YH (witH u d) K + (1 - 1 / 2) * K) / K := fun K => rfl
+  have hM : retG (capI (toEcon (witH u d))) 8 = 2 := by rw [hret, hYM]; norm_num
+  have hm : retG (capI (toEcon (witH u d))) (1 / 262144) = 385 / 2 := by
     rw [hret, hYm]; norm_num
   have hβ : ∀ i : Fin 3, 1 / 16 ≤ witP.β i ∧ witP.β i ≤ 1 / 8 := fun i => by
     fin_cases i <;> norm_num [witP]
-  have hamin : amin (toEcon (witH d)) = 1 / 2 := by norm_num [amin, toEcon, witH, witP]
-  have hgmax : gmax (toEcon (witH d)) = 8 / 3 := by
+  have hamin : amin (toEcon (witH u d)) = 1 / 2 := by norm_num [amin, toEcon, witH, witP]
+  have hgmax : gmax (toEcon (witH u d)) = 8 / 3 := by
     rw [gmax, hamin]; norm_num [toEcon, witH]
-  have hnu : nu (witH d) = 1 / 8 := by norm_num [nu, witH, witP]
-  have hws : workShare (witH d) = 1 / 16 := by
+  have hnu : nu (witH u d) = 1 / 8 := by norm_num [nu, witH, witP]
+  have hws : workShare (witH u d) = 1 / 16 := by
     unfold workShare; rw [hnu]; norm_num [witH]
   refine ⟨fun _ => by norm_num [witH], fun _ => by norm_num [witH], by norm_num,
     by norm_num [witH, witP], by norm_num [witH, witP], by norm_num, by norm_num,
-    fun i R h1 _ => ?_, fun i R h1 h2 => ?_, fun t => by rw [hl]; norm_num,
-    fun t => by rw [hl], ?_, fun i => ?_, ?_, ?_, ?_⟩
+    fun i R h1 _ => ?_, fun i R h1 h2 => ?_, fun t => (hl t).1,
+    fun t => (hl t).2, ?_, fun i => ?_, ?_, ?_, ?_⟩
   · rw [hM] at h1
     show witP.β i * R ^ (1 - (2 : ℝ)) ≤ 1 / 16
     rw [show (1 : ℝ) - 2 = -1 by norm_num, Real.rpow_neg_one, ← div_eq_mul_inv,
@@ -1353,61 +1373,128 @@ theorem witH_range {d : ℕ → Disturbance} (hd : ∀ t, d t ≠ Disturbance.co
   · rw [hYM]; norm_num [witH, witP]
   · rw [hgmax, hws, hYm]; norm_num [witH, witP]
 
-/-- **Witness (PROVED, non-vacuity).** On `witH`, along any disturbance path
-without a cost surge: an equilibrium path on which every property and the
-whole milestone chain hold at every date, the second worker always works
-twice the hours of the first, both work a positive amount, the owner who
-cannot work never does, and both workers always hold strictly positive
-claims. -/
-theorem hours_chain_witness {d : ℕ → Disturbance} (hd : ∀ t, d t ≠ Disturbance.costSurge) :
-    ∃ L : ℕ → ℝ, IsOneEq (toEcon (witH d)) L (1 / 262144) 8 ∧ HoursProps (witH d) L ∧
-      (∀ t, HoursChainAt (witH d) uW canonicalInstitutionalState d L t) ∧
-      (∀ t, hoursP (witH d) L 0 t = 0 ∧ 0 < hoursP (witH d) L 1 t ∧
-        hoursP (witH d) L 2 t = 2 * hoursP (witH d) L 1 t) ∧
-      ∀ t, 0 < FjL (toEcon (witH d)) L 1 t ∧ 0 < FjL (toEcon (witH d)) L 2 t := by
-  have H := witH_reg d
-  have G := witH_range hd
+/-- What the witness economy delivers on a path `L`: every property and the
+milestone chain at every date; the owner who cannot work never does, both
+workers work, and the second works twice the hours of the first; claims are
+never negative, and the workers' are strictly positive; and every household's
+own plan is feasible, so it is a best feasible plan. -/
+def WitProps (u : ℝ) (d : ℕ → Disturbance) (L : ℕ → ℝ) : Prop :=
+  IsOneEq (toEcon (witH u d)) L (1 / 262144) 8 ∧ HoursProps (witH u d) L ∧
+  (∀ t, HoursChainAt (witH u d) u canonicalInstitutionalState d L t) ∧
+  (∀ t, hoursP (witH u d) L 0 t = 0 ∧ 0 < hoursP (witH u d) L 1 t ∧
+    hoursP (witH u d) L 2 t = 2 * hoursP (witH u d) L 1 t) ∧
+  (∀ t, 0 ≤ FjL (toEcon (witH u d)) L 0 t ∧ 0 < FjL (toEcon (witH u d)) L 1 t ∧
+    0 < FjL (toEcon (witH u d)) L 2 t) ∧
+  ∀ j T, Feasible (witH u d) L j T (consP (witH u d) L j) (hoursP (witH u d) L j)
+    (FjL (toEcon (witH u d)) L j)
+
+theorem witH_props {u : ℝ} {d : ℕ → Disturbance}
+    (hl : ∀ t, 0 ≤ lamI u canonicalInstitutionalState d t ∧
+      lamI u canonicalInstitutionalState d t ≤ 1 / 8) : ∃ L : ℕ → ℝ, WitProps u d L := by
+  have H := witH_reg u d
+  have G := witH_range hl
   have HO := toEcon_ohyp H G
   obtain ⟨L, hEq, hh, hB⟩ := one_chain_exists HO
-  have hO : OneProps (toEcon (witH d)) L := oneProps_of HO hEq hh hB
-  have hP : HoursProps (witH d) L := hoursProps_of H G hO fun j t =>
+  have hO : OneProps (toEcon (witH u d)) L := oneProps_of HO hEq hh hB
+  have hP : HoursProps (witH u d) L := hoursProps_of H G hO fun j t =>
     mul_pos (sub_pos.mpr (phiL_lt HO hEq j t)) (OmjL_pos HO hEq hh j t)
-  have hell : (toEcon (witH d)).ℓ = ![0, 1 / 5, 4 / 5] := witH_ell d
-  have hPL : CompleteLoopHouseholds.PatientLabour (toEcon (witH d)).P (toEcon (witH d)).ℓ := by
+  have hell : (toEcon (witH u d)).ℓ = ![0, 1 / 5, 4 / 5] := witH_ell u d
+  have hPL : CompleteLoopHouseholds.PatientLabour (toEcon (witH u d)).P (toEcon (witH u d)).ℓ := by
     rw [hell]
     intro j hj i
     fin_cases j
     · simp at hj
     · fin_cases i <;> norm_num [toEcon, witH, witP]
     · fin_cases i <;> norm_num [toEcon, witH, witP]
-  have hgmax : gmax (toEcon (witH d)) = 8 / 3 := by
-    rw [gmax, show amin (toEcon (witH d)) = 1 / 2 by norm_num [amin, toEcon, witH, witP]]
+  have hgmax : gmax (toEcon (witH u d)) = 8 / 3 := by
+    rw [gmax, show amin (toEcon (witH u d)) = 1 / 2 by norm_num [amin, toEcon, witH, witP]]
     norm_num [toEcon, witH]
+  have hst : ∀ j, 0 < (toEcon (witH u d)).ℓ j → (toEcon (witH u d)).ℓ j
+      * (1 - 1 / gmax (toEcon (witH u d))) < (toEcon (witH u d)).P.x0 j := by
+    rw [hell, hgmax]
+    intro j _
+    fin_cases j <;> norm_num [toEcon, witH, witP]
+  have hnn : ∀ j t, 0 ≤ FjL (toEcon (witH u d)) L j t := fun j t =>
+    no_borrowing HO hEq hh (fun _ _ => rfl) hPL (fun i hi => (hst i hi).le) j t
   refine ⟨L, hEq, hP, hours_chain_of_props H G rfl canonical_institutional_viability hP,
-    fun t => ?_, fun t => ⟨?_, ?_⟩⟩
+    fun t => ?_, fun t => ⟨hnn 0 t, ?_, ?_⟩, fun j T => chosen_feasible hP j (hnn j) T⟩
   · have hK : 0 < L t := (hP.2.2 t).1
     have hN := LN_pos H hK
     have h1 := ehours_share H hK 1
     have h2 := ehours_share H hK 2
     rw [witH_ell] at h1 h2
-    have e1 : (witH d).e 1 = 1 := rfl
-    have e2 : (witH d).e 2 = 2 := rfl
+    have e1 : (witH u d).e 1 = 1 := rfl
+    have e2 : (witH u d).e 2 = 2 := rfl
     rw [e1] at h1
     rw [e2] at h2
     simp at h1 h2
     refine ⟨?_, ?_, ?_⟩
-    · show hrs 1 (15 / 2) (wK (witH d) (L t) * 0) = 0
+    · show hrs 1 (15 / 2) (wK (witH u d) (L t) * 0) = 0
       rw [mul_zero]; exact hrs_zero one_pos
-    · show 0 < nK (witH d) 1 (L t)
+    · show 0 < nK (witH u d) 1 (L t)
       linarith
-    · show nK (witH d) 2 (L t) = 2 * nK (witH d) 1 (L t)
+    · show nK (witH u d) 2 (L t) = 2 * nK (witH u d) 1 (L t)
       linarith
-  · refine claims_pos HO hEq hh (fun _ _ => rfl) hPL 1 ?_ ?_ t
-    · rw [hell]; norm_num
-    · rw [hell, hgmax]; norm_num [toEcon, witH, witP]
-  · refine claims_pos HO hEq hh (fun _ _ => rfl) hPL 2 ?_ ?_ t
-    · rw [hell]; norm_num
-    · rw [hell, hgmax]; norm_num [toEcon, witH, witP]
+  · have hj : 0 < (toEcon (witH u d)).ℓ 1 := by rw [hell]; norm_num
+    exact claims_pos HO hEq hh (fun _ _ => rfl) hPL 1 hj (hst 1 hj) t
+  · have hj : 0 < (toEcon (witH u d)).ℓ 2 := by rw [hell]; norm_num
+    exact claims_pos HO hEq hh (fun _ _ => rfl) hPL 2 hj (hst 2 hj) t
+
+/-- **Witness (PROVED, non-vacuity).** Along any disturbance path without a
+cost surge the levy is `1/8` at every date, all of it on wages, and the
+economy has a path with everything in `WitProps`. -/
+theorem hours_chain_witness {d : ℕ → Disturbance} (hd : ∀ t, d t ≠ Disturbance.costSurge) :
+    (∀ t, lamI uW canonicalInstitutionalState d t = 1 / 8) ∧ ∃ L : ℕ → ℝ, WitProps uW d L := by
+  have hl : ∀ t, lamI uW canonicalInstitutionalState d t = 1 / 8 := congrFun (witY_lamI hd)
+  exact ⟨hl, witH_props fun t => by rw [hl]; norm_num⟩
+
+/-- With one cost surge, at date `s`, the institution's cost doubles after `s`. -/
+theorem adminCost_one_surge {d : ℕ → Disturbance} {s : ℕ}
+    (hs : ∀ t, d t = Disturbance.costSurge ↔ t = s) (x0 : InstitutionalState) (t : ℕ) :
+    adminCost (instPath x0 d t) = if t ≤ s then adminCost x0 else 2 * adminCost x0 := by
+  induction t with
+  | zero => simp [instPath]
+  | succ t ih =>
+    have e : instPath x0 d (t + 1) = successorState (instPath x0 d t)
+      (maintenanceAction (instPath x0 d t)) (d t) := rfl
+    by_cases h : t = s
+    · have hd := (hs t).mpr h
+      have : adminCost (instPath x0 d (t + 1)) = 2 * adminCost (instPath x0 d t) := by
+        rw [e, hd]
+        simp only [successorState, applyGovernanceAction, disturbedState, adminCost]
+        omega
+      rw [this, ih, ite_eq_left h.le, ite_eq_right (by omega)]
+    · have hd : d t ≠ Disturbance.costSurge := fun hc => h ((hs t).mp hc)
+      have : adminCost (instPath x0 d (t + 1)) = adminCost (instPath x0 d t) := by
+        rw [e]
+        revert hd
+        cases d t <;> intro hd <;>
+          first
+          | exact absurd rfl hd
+          | simp only [successorState, applyGovernanceAction, disturbedState, adminCost]
+      rw [this, ih]
+      by_cases h' : t ≤ s
+      · rw [ite_eq_left h', ite_eq_left (by omega)]
+      · rw [ite_eq_right h', ite_eq_right (by omega)]
+
+/-- **Witness with a levy that changes (PROVED).** One cost surge arrives at
+any date `s`, and rate `1/6400` funds the institution. The levy is `1/16` of
+output up to `s` and `1/8` after it. The wage levy is `1/8` throughout, and
+what the institution does not need before the surge goes back to households
+by labour share. The economy has a path with everything in `WitProps`. -/
+theorem surge_witness {d : ℕ → Disturbance} {s : ℕ}
+    (hs : ∀ t, d t = Disturbance.costSurge ↔ t = s) :
+    (∀ t, lamI (1 / 6400) canonicalInstitutionalState d t = if t ≤ s then 1 / 16 else 1 / 8) ∧
+      ∃ L : ℕ → ℝ, WitProps (1 / 6400) d L := by
+  have hl : ∀ t, lamI (1 / 6400) canonicalInstitutionalState d t
+      = if t ≤ s then 1 / 16 else 1 / 8 := fun t => by
+    unfold lamI
+    show (1 / 6400 : ℝ) * ((4 * adminCost (instPath canonicalInstitutionalState d t) : ℕ) : ℝ) = _
+    rw [adminCost_one_surge hs]
+    split_ifs <;> norm_num [adminCost, canonicalInstitutionalState]
+  refine ⟨hl, witH_props fun t => ?_⟩
+  rw [hl]
+  split_ifs <;> norm_num
 
 /-! ## NEGATIVE: a levy that takes the whole wage -/
 
@@ -1415,24 +1502,115 @@ theorem hours_chain_witness {d : ℕ → Disturbance} (hd : ∀ t, d t ≠ Distu
 wage levy to labour's whole share of output, `1/4`. Every other condition of
 `HReg` holds, but nobody works at any wage the levy leaves, so no positive
 level of labour clears the market at any capital level. -/
-theorem full_wage_levy_NEGATIVE (d : ℕ → Disturbance) :
-    let E := withTau (witH d) (1 / 4)
+theorem full_wage_levy_NEGATIVE (u : ℝ) (d : ℕ → Disturbance) :
+    let E := withTau (witH u d) (1 / 4)
     (Regular E.P ∧ 0 ≤ E.P.δ ∧ 0 < E.ψ ∧ (∀ j, 0 ≤ E.e j) ∧ (∃ j, 0 < E.e j) ∧
       (∀ j, 0 < E.χ j) ∧ 0 ≤ E.τ) ∧
     ¬ E.τ < 1 - E.P.α - E.P.γ ∧
     ∀ K N : ℝ, 0 < N → supply E (netW E K N) ≠ N := by
-  have H := witH_reg d
+  have H := witH_reg u d
   refine ⟨⟨H.reg, H.δ_nonneg, H.ψ_pos, H.e_nonneg, H.works, H.χ_pos, ?_⟩, ?_, ?_⟩
   · norm_num [withTau]
   · norm_num [withTau, witH, witP]
   · intro K N hN
-    have hnu : nu (withTau (witH d) (1 / 4)) = 0 := by norm_num [nu, withTau, witH, witP]
-    have hw : netW (withTau (witH d) (1 / 4)) K N = 0 := by unfold netW; rw [hnu]; simp
-    have hs : supply (withTau (witH d) (1 / 4)) 0 = 0 := by
+    have hnu : nu (withTau (witH u d) (1 / 4)) = 0 := by norm_num [nu, withTau, witH, witP]
+    have hw : netW (withTau (witH u d) (1 / 4)) K N = 0 := by unfold netW; rw [hnu]; simp
+    have hs : supply (withTau (witH u d) (1 / 4)) 0 = 0 := by
       unfold supply hoursAt
       refine Finset.sum_eq_zero fun j _ => ?_
-      rw [zero_mul, hrs_zero (show 0 < (withTau (witH d) (1 / 4)).ψ from H.ψ_pos), mul_zero]
+      rw [zero_mul, hrs_zero (show 0 < (withTau (witH u d) (1 / 4)).ψ from H.ψ_pos), mul_zero]
     rw [hw, hs]
     exact hN.ne
 
 end CompleteLoopHours
+
+#print axioms CompleteLoopHours.hrs_nonneg
+#print axioms CompleteLoopHours.exp_gt_one
+#print axioms CompleteLoopHours.cost_nonneg
+#print axioms CompleteLoopHours.hrs_zero
+#print axioms CompleteLoopHours.hrs_foc
+#print axioms CompleteLoopHours.cost_hrs
+#print axioms CompleteLoopHours.net_hrs
+#print axioms CompleteLoopHours.hrs_best
+#print axioms CompleteLoopHours.hrs_mono
+#print axioms CompleteLoopHours.branch_le
+#print axioms CompleteLoopHours.branch_eq
+#print axioms CompleteLoopHours.branch_min
+#print axioms CompleteLoopHours.atL_regular
+#print axioms CompleteLoopHours.D1_pos
+#print axioms CompleteLoopHours.D2_pos
+#print axioms CompleteLoopHours.outR_atL
+#print axioms CompleteLoopHours.nu_pos
+#print axioms CompleteLoopHours.one_sub_ag_pos
+#print axioms CompleteLoopHours.eff_nonneg
+#print axioms CompleteLoopHours.eff_pos
+#print axioms CompleteLoopHours.Th_pos
+#print axioms CompleteLoopHours.ell_nonneg
+#print axioms CompleteLoopHours.ell_sum
+#print axioms CompleteLoopHours.qx_gt
+#print axioms CompleteLoopHours.gK_pos
+#print axioms CompleteLoopHours.theta_mem
+#print axioms CompleteLoopHours.r1_eq
+#print axioms CompleteLoopHours.r1_lt
+#print axioms CompleteLoopHours.r2_lt
+#print axioms CompleteLoopHours.c1_pos
+#print axioms CompleteLoopHours.c2_pos
+#print axioms CompleteLoopHours.N1_pos
+#print axioms CompleteLoopHours.N2_pos
+#print axioms CompleteLoopHours.LN_pos
+#print axioms CompleteLoopHours.outN_pos
+#print axioms CompleteLoopHours.clear_iff
+#print axioms CompleteLoopHours.LN_pow
+#print axioms CompleteLoopHours.YH_eq
+#print axioms CompleteLoopHours.YH_pos
+#print axioms CompleteLoopHours.netW_pos
+#print axioms CompleteLoopHours.wK_pos
+#print axioms CompleteLoopHours.ehours
+#print axioms CompleteLoopHours.supply_eq
+#print axioms CompleteLoopHours.labour_clears_iff
+#print axioms CompleteLoopHours.labour_clears
+#print axioms CompleteLoopHours.ehours_share
+#print axioms CompleteLoopHours.net_pay
+#print axioms CompleteLoopHours.cost_share
+#print axioms CompleteLoopHours.nK_nonneg
+#print axioms CompleteLoopHours.cost_nK_nonneg
+#print axioms CompleteLoopHours.N1_mono
+#print axioms CompleteLoopHours.N2_mono
+#print axioms CompleteLoopHours.LN_mono
+#print axioms CompleteLoopHours.YH_mono
+#print axioms CompleteLoopHours.LN_contOn
+#print axioms CompleteLoopHours.YH_contOn
+#print axioms CompleteLoopHours.branch_ratio
+#print axioms CompleteLoopHours.min_rpow
+#print axioms CompleteLoopHours.YH_ratio_anti
+#print axioms CompleteLoopHours.one_add_psi
+#print axioms CompleteLoopHours.workShare_eq
+#print axioms CompleteLoopHours.workShare_nonneg
+#print axioms CompleteLoopHours.toEcon_ohyp
+#print axioms CompleteLoopHours.wage_reading
+#print axioms CompleteLoopHours.crra_mono
+#print axioms CompleteLoopHours.hours_plan_optimal
+#print axioms CompleteLoopHours.grossW_marginal
+#print axioms CompleteLoopHours.hoursProps_of
+#print axioms CompleteLoopHours.hours_chain_closes
+#print axioms CompleteLoopHours.chosen_feasible
+#print axioms CompleteLoopHours.nK_mono
+#print axioms CompleteLoopHours.hours_le_top
+#print axioms CompleteLoopHours.hours_chain_of_props
+#print axioms CompleteLoopHours.hours_chain_milestone
+#print axioms CompleteLoopHours.withTau_reg
+#print axioms CompleteLoopHours.wage_levy_lowers
+#print axioms CompleteLoopHours.fixed_hours_limit
+#print axioms CompleteLoopHours.wealth_moves_hours_NEGATIVE
+#print axioms CompleteLoopHours.witP_regular
+#print axioms CompleteLoopHours.witH_reg
+#print axioms CompleteLoopHours.witH_Th
+#print axioms CompleteLoopHours.witH_ell
+#print axioms CompleteLoopHours.witH_gK
+#print axioms CompleteLoopHours.witH_cube
+#print axioms CompleteLoopHours.witH_range
+#print axioms CompleteLoopHours.witH_props
+#print axioms CompleteLoopHours.hours_chain_witness
+#print axioms CompleteLoopHours.adminCost_one_surge
+#print axioms CompleteLoopHours.surge_witness
+#print axioms CompleteLoopHours.full_wage_levy_NEGATIVE

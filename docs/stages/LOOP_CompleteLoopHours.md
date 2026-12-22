@@ -19,11 +19,13 @@ hours and levy `λ_t + ν ψ/(1+ψ)`, `ν = 1 - α - γ - τ`.
 | `toEcon_ohyp` | The reduction: the economy meets every condition of the single chain once the range conditions hold. |
 | `hours_plan_optimal` | No plan of consumption, hours and claims with the same start, no borrowing and the same prices beats the household's plan over any horizon, up to a tail that tends to zero. |
 | `hours_chain_closes` | An infinite-horizon path with `HoursProps`: best hours; labour clears; the wage is labour's marginal product, less the wage levy; claims clear; budgets; human wealth is the value of net pay less the cost of work; whole-plan optimality; the levy is raised in full; goods balance with actual consumption; consumption exceeds the cost of work; no borrowing under the single chain's conditions. |
+| `chosen_feasible` | A household that never borrows has a feasible plan of its own, so its plan is a best feasible plan. |
 | `hours_chain_milestone` | The milestone chain at every date on the same path, with compute cleared at chosen labour. |
 | `hours_le_top` | Hours never exceed hours at the top of the capital range. |
 | `wage_levy_lowers` | A higher wage levy lowers labour, output and every worker's hours at every capital level. |
 | `fixed_hours_limit` | As `ψ` goes to zero, hours at given pay go to one and the cost of work vanishes as a share of output. |
-| `hours_chain_witness` | An impatient owner who cannot work and two patient workers with efficiency 1 and 2. Curvature 2, `ψ = 1`, depreciation `1/2`, levy `1/8` on wages, no cost surge. Both workers always work and always hold positive claims, and the second works twice the hours of the first. |
+| `hours_chain_witness` | An impatient owner who cannot work and two patient workers with efficiency 1 and 2. Curvature 2, `ψ = 1`, depreciation `1/2`, levy `1/8` on wages, no cost surge. Both workers always work and always hold positive claims, the second works twice the hours of the first, and every household's own plan is feasible. |
+| `surge_witness` | The same households with one cost surge at any date `s`. The levy is `1/16` of output up to `s` and `1/8` after it, and the wage levy is `1/8` throughout. The same conclusions hold. |
 | `full_wage_levy_NEGATIVE` | Drop `wage_room`: a wage levy that takes all of labour's share leaves no positive labour that clears the market. |
 | `wealth_moves_hours_NEGATIVE` | Drop this preference: with log utility of consumption and leisure (Stage 1003), other income lowers hours. |
 
@@ -38,7 +40,7 @@ Limits:
   has no date.
 - `ψ` is common to all households. Efficiencies and cost weights are given.
 - Hours have no upper limit in the household's choice.
-- The witness has no cost surge, and capacity does not bind in it.
+- Capacity does not bind in the witnesses.
 
 Base used: `CompleteLoopOneChain`, `CompleteLoopRationed`, `CompleteLoopJoins`,
 `ComputeAugmentedProduction` (the wage), `LabourAllTypes` (Stage 1003, for the NEGATIVE). Stages 1004 to
