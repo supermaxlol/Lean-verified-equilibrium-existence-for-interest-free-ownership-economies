@@ -33,108 +33,137 @@ consistent). Old version's NEGATIVE: `CompleteLoopCore.complete_fails_without_ca
 
 ### `kern_eq_successorKernel`
 
+#### Primitives
+
+- Owner, sector, compute and state component index types are given [I κ J P].
+- There are finitely many I indices [Fintype I].
+- Equality of I indices can be decided [DecidableEq I].
+- There are finitely many κ indices [Fintype κ].
+- There are finitely many J indices [Fintype J].
+- There is at least one J index [Nonempty J].
+
 #### Supplied, not derived
 
-- The equilibrium parameters are given [par].
+- Compute equilibrium parameters are given [par].
 - The governance menu is given [menu].
-- The domain bounds are given [b].
+- Domain bounds for the state are given [b].
 
 ### `kernel_recursive`
 
 #### Primitives
 
-- The condition `ESCBookBudgetDynamics.EndogenousState I P J` holds [s].
+- The state being tested is an endogenous state [s].
+- Owner, sector, compute and state component index types are given [I κ J P].
+- There are finitely many I indices [Fintype I].
+- Equality of I indices can be decided [DecidableEq I].
+- There are finitely many κ indices [Fintype κ].
+- There are finitely many J indices [Fintype J].
+- There is at least one J index [Nonempty J].
 
 #### Supplied, not derived
 
-- The equilibrium parameters are given [par].
+- Compute equilibrium parameters are given [par].
 - The governance menu is given [menu].
-- The domain bounds are given [b].
-- The condition `s ∈ SuccessorViabilityKernel (P := P) par menu b` holds [hs].
+- Domain bounds for the state are given [b].
+
+#### The object the theorem is about
+
+- The state lies in the successor viability kernel [hs].
 
 ### `complete_start_in_kernel`
 
 #### Primitives
 
-- The economy primitives are given [P].
-- The primitives are regular [hP].
+- Economy primitives are given, including patience, technology, shares, starting capital and starting ownership [P].
+- Economy primitives meet the regularity conditions listed under Regular [hP].
 - The starting institutional state is given [x0].
 - The starting institution is viable [hx0].
+- There is at least one I index [Nonempty I].
 
 #### Conditions on size
 
-- Demand at unit cost fits capacity and discounted growth is at most one [hCap].
+- Compute demand and discounted growth conditions hold, with fields listed under PriceCapacity [hCap].
 
 ### `clearing_at`
 
 #### Primitives
 
-- The economy primitives are given [P].
-- The primitives are regular [hP].
-- The value `K` is given [K].
-- The condition `0 < K` holds [hK].
+- Economy primitives are given, including patience, technology, shares, starting capital and starting ownership [P].
+- Economy primitives meet the regularity conditions listed under Regular [hP].
+- Capital is a real number [K].
+- Capital is positive [hK].
+- Equality of J indices can be decided [DecidableEq J].
 
 ### `b1_loop_closes`
 
 #### Primitives
 
-- The economy primitives are given [P].
-- The primitives are regular [hP].
-- The condition `for every owner, P.β i < 1` holds [hβ1].
-- The value `u` is given [u].
+- Economy primitives are given, including patience, technology, shares, starting capital and starting ownership [P].
+- Economy primitives meet the regularity conditions listed under Regular [hP].
+- Every owner patience is below one [hβ1].
 - The starting institutional state is given [x0].
 - The starting institution is viable [hx0].
-- The disturbance path is given [d].
+- There is at least one I index [Nonempty I].
+- Equality of J indices can be decided [DecidableEq J].
 
 #### Conditions on size
 
-- The levy share fits inside the wage share [hLevy].
+- At every date, levy funding fits inside the share left after capital, `u * funding ≤ 1 - P.α` [hLevy].
+
+#### Supplied, not derived
+
+- The levy budget unit share is a real number [u].
+- The disturbance at every date is supplied as one path [d].
 
 ### `w4_rent_upkeep`
 
 #### Primitives
 
-- The economy primitives are given [P].
-- The primitives are regular [hP].
-- The value `t` is given [t].
-- The value `q δB r X` is given [q δB r X].
-- The condition `0 < q` holds [hq].
-- The condition `0 ≤ δB` holds [hd].
-- The condition `0 ≤ X` holds [hX].
-- The condition `0 ≤ r` holds [hr].
+- Economy primitives are given, including patience, technology, shares, starting capital and starting ownership [P].
+- Economy primitives meet the regularity conditions listed under Regular [hP].
+- The date is a natural number [t].
+- Replacement cost, upkeep, repair rate and band are real numbers [q δB r X].
+- Replacement cost is positive [hq].
+- Upkeep is nonnegative [hd].
+- The band is nonnegative [hX].
+- The repair rate is nonnegative [hr].
+- There is at least one I index [Nonempty I].
+- Equality of J indices can be decided [DecidableEq J].
 
 ### `b5_same_path`
 
 #### Primitives
 
-- The economy primitives are given [P].
-- The primitives are regular [hP].
-- The condition `P.δ = 1` holds [hδ].
-- The value `b` is given [b].
-- The condition `for every owner, P.β i = b` holds [hβ].
-- The value `t` is given [t].
+- Economy primitives are given, including patience, technology, shares, starting capital and starting ownership [P].
+- Economy primitives meet the regularity conditions listed under Regular [hP].
+- Depreciation is full, so old capital does not carry over [hδ].
+- Common patience is a real number [b].
+- Every owner patience equals the common patience [hβ].
+- The date is a natural number [t].
+- There is at least one I index [Nonempty I].
 
 ### `b5_converges`
 
 #### Primitives
 
-- The economy primitives are given [P].
-- The primitives are regular [hP].
-- The condition `P.δ = 1` holds [hδ].
-- The value `b` is given [b].
-- The condition `for every owner, P.β i = b` holds [hβ].
+- Economy primitives are given, including patience, technology, shares, starting capital and starting ownership [P].
+- Economy primitives meet the regularity conditions listed under Regular [hP].
+- Depreciation is full, so old capital does not carry over [hδ].
+- Common patience is a real number [b].
+- Every owner patience equals the common patience [hβ].
+- There is at least one I index [Nonempty I].
 
 #### Conditions on size
 
-- The condition `P.α + P.γ < 1` holds [hαγ].
+- Capital and compute shares sum below one, leaving a positive wage share [hαγ].
 
 ### `b2_claim_price`
 
 #### Primitives
 
-- The value `I κ J` is given [I κ J].
-- The economy primitives are given [P].
-- The value `q` is given [q].
+- Owner, sector and compute index types are given [I κ J].
+- Economy primitives are given, including patience, technology, shares, starting capital and starting ownership [P].
+- The claim price is a real number [q].
 
 ### Bundled fields
 

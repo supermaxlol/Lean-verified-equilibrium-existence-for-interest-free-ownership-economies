@@ -22,9 +22,16 @@ which depends on everyone's saving: a joint fixed point.
 
 #### Primitives
 
-- The index set has the stated finite or nonempty structure [[Nonempty H]].
+- There is at least one H index [Nonempty H].
+- Economy primitives are given, including patience, technology, shares, starting capital and starting ownership [P].
+- Labour shares are given for each household [ℓ].
+- The starting institutional state is given [s0].
 
-#### group unsure
+#### Supplied, not derived
+
+- The levy budget unit share is a real number [u].
+
+#### Bundle, see its fields below
 
 - The household regularity and levy conditions hold [h].
 
@@ -32,19 +39,27 @@ which depends on everyone's saving: a joint fixed point.
 
 #### Primitives
 
-- The index set has the stated finite or nonempty structure [[Nonempty H]].
-- The condition `H` holds [j].
-- The value `T` is given [T].
-- The value `c F` is given [c F].
+- There is at least one H index [Nonempty H].
+- The household being compared is one household in the index type [j].
+- The horizon is a natural number [T].
+- Economy primitives are given, including patience, technology, shares, starting capital and starting ownership [P].
+- Labour shares are given for each household [ℓ].
+- The starting institutional state is given [s0].
 
 #### Supplied, not derived
 
-- The condition `F 0 = Fh P ℓ u s0 j 0` holds [hF0].
-- The condition `at every date, 0 ≤ F t` holds [hFn].
-- The condition `at every date, t < T → 0 < c t` holds [hc].
-- The condition `at every date, t < T → c t + F (t + 1) = growth P * F t + ℓ j * (omega P u s0 * Kh P ℓ u s0 t)` holds [hb].
+- The levy budget unit share is a real number [u].
 
-#### group unsure
+#### Defines the plan being compared
+
+- Compared consumption at every date is given [c].
+- Compared claims at every date are given [F].
+- Compared claims start at household starting claims [hF0].
+- Compared claims are never negative, so the plan does not borrow [hFn].
+- Compared consumption is positive before the horizon [hc].
+- Before the horizon, compared consumption plus next claims equals grown claims plus household net wage [hb].
+
+#### Bundle, see its fields below
 
 - The household regularity and levy conditions hold [h].
 
@@ -52,15 +67,22 @@ which depends on everyone's saving: a joint fixed point.
 
 #### Primitives
 
-- The index set has the stated finite or nonempty structure [[Nonempty H]].
+- There is at least one H index [Nonempty H].
 - The starting institution is viable [hs0].
+- Economy primitives are given, including patience, technology, shares, starting capital and starting ownership [P].
+- Labour shares are given for each household [ℓ].
+- The starting institutional state is given [s0].
 
 #### Conditions on size
 
-- The condition `for every household, growth P * P.β j ≤ 1` holds [hgb].
-- The condition `FirmOptimalComputeDemand.Cstar P.A P.α P.γ P.K0 P.Lbar (JointComputeFactorChoice.unitCost P.q P.a) ≤ ∑ j, P.cap j` holds [hCap].
+- Every household discounted growth factor is at most one [hgb].
+- Compute demand at unit cost at starting capital fits total compute capacity [hCap].
 
-#### group unsure
+#### Supplied, not derived
+
+- The levy budget unit share is a real number [u].
+
+#### Bundle, see its fields below
 
 - The household regularity and levy conditions hold [h].
 
@@ -77,4 +99,26 @@ which depends on everyone's saving: a joint fixed point.
 
 ##### Conditions on size
 
-- Levy share fits below wage share [HReg.levy].
+- Levy funding at the starting institution fits below the wage share, `u * phi s0 < 1 - P.α` [HReg.levy].
+
+#### `Regular`
+
+##### Primitives
+
+- Every patience is positive [Regular.β_pos].
+- Productivity is positive [Regular.A_pos].
+- Capital share is positive [Regular.α_pos].
+- Capital share is below one [Regular.α_lt_one].
+- Depreciation is at most one [Regular.δ_le_one].
+- Starting capital is positive [Regular.K0_pos].
+- Starting ownership shares are positive [Regular.x0_pos].
+- Starting ownership shares sum to one [Regular.x0_sum].
+- Labour supply is positive [Regular.Lbar_pos].
+- Compute share is positive [Regular.γ_pos].
+- Compute share is below one [Regular.γ_lt_one].
+- Unit compute cost is positive [Regular.unitCost_pos].
+- Compute capacities are nonnegative [Regular.cap_nonneg].
+
+##### Conditions on size
+
+- Total compute capacity is positive [Regular.cap_pos].

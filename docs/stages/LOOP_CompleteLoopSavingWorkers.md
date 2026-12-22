@@ -32,63 +32,77 @@ no-borrowing limit while others save.
 
 #### Primitives
 
-- The value `β` is given [β].
-- The value `R Om y Fs c F` is given [R Om y Fs c F].
-- The condition `0 < β` holds [hβ].
-- The condition `β < 1` holds [hβ1].
-- The condition `at every date, 0 < R t` holds [hR].
-- The condition `at every date, 0 < Om t` holds [hOm].
-- The value `T` is given [T].
+- Patience is a real number [β].
+- Return, total wealth, income and log claims paths are given [R Om y Fs].
+- Patience is positive [hβ].
+- Patience is below one [hβ1].
+- The return on claims is positive at every date [hR].
+- Total wealth is positive at every date [hOm].
+- The horizon is a natural number [T].
 
 #### Supplied, not derived
 
-- The condition `at every date, Om (t + 1) = β * R (t + 1) * Om t` holds [hgrow].
-- The condition `at every date, (1 - β) * Om t + Fs (t + 1) = R t * Fs t + y t` holds [hbs].
-- The condition `at every date, R t * Fs t ≤ Om t` holds [hcap].
-- The condition `F 0 = Fs 0` holds [hF0].
-- The condition `at every date, 0 ≤ F t` holds [hFn].
-- The condition `at every date, t < T → 0 < c t` holds [hc].
-- The condition `at every date, t < T → c t + F (t + 1) = R t * F t + y t` holds [hb].
+- Total wealth next date equals patience times next return times total wealth [hgrow].
+- Log consumption plus next log claims equals return on log claims plus income [hbs].
+- Return on log claims never exceeds total wealth [hcap].
+
+#### Defines the plan being compared
+
+- Compared consumption at every date is given [c].
+- Compared claims at every date are given [F].
+- Compared claims start at the log plan starting claims [hF0].
+- Compared claims are never negative, so the plan does not borrow [hFn].
+- Compared consumption is positive before the horizon [hc].
+- Before the horizon, compared consumption plus next claims equals return on claims plus income [hb].
 
 ### `humanWealth_fixed_point`
 
 #### Primitives
 
-- The economy primitives are given [P].
-- The value `ℓ` is given [ℓ].
-- The value `v` is given [v].
+- Economy primitives are given, including patience, technology, shares, starting capital and starting ownership [P].
+- Labour shares are given for each household [ℓ].
+- The human wealth value being tested is a real number [v].
 
-#### Conditions on size
+#### Supplied, not derived
 
-- The value `lam` is given [lam].
+- The levy share at every date is supplied as one path [lam].
+
+#### Bundle, see its fields below
+
 - The saving worker regularity, depreciation, labour and levy conditions hold [h].
 
 ### `saving_workers_close`
 
 #### Primitives
 
-- The economy primitives are given [P].
-- The value `ℓ` is given [ℓ].
+- Economy primitives are given, including patience, technology, shares, starting capital and starting ownership [P].
+- Labour shares are given for each household [ℓ].
 
-#### Conditions on size
+#### Supplied, not derived
 
-- The value `lam` is given [lam].
+- The levy share at every date is supplied as one path [lam].
+
+#### Bundle, see its fields below
+
 - The saving worker regularity, depreciation, labour and levy conditions hold [h].
 
 ### `saving_chain_closes`
 
 #### Primitives
 
-- The economy primitives are given [P].
-- The value `ℓ` is given [ℓ].
-- The value `u` is given [u].
+- Economy primitives are given, including patience, technology, shares, starting capital and starting ownership [P].
+- Labour shares are given for each household [ℓ].
 - The starting institutional state is given [x0].
-- The disturbance path is given [d].
-- The condition `0 ≤ u` holds [hu].
+- The levy budget unit share is nonnegative [hu].
 - The starting institution is viable [hx0].
+
+#### Supplied, not derived
+
+- The levy budget unit share is a real number [u].
+- The disturbance at every date is supplied as one path [d].
 - Labour sits only with most patient households [hPL].
 
-#### Conditions on size
+#### Bundle, see its fields below
 
 - The saving worker regularity, depreciation, labour and levy conditions hold [h].
 
@@ -96,7 +110,7 @@ no-borrowing limit while others save.
 
 #### `PatientLabour`
 
-##### Primitives
+##### Supplied, not derived
 
 - Every household with labour is most patient [PatientLabour.patient_labour].
 
@@ -105,7 +119,6 @@ no-borrowing limit while others save.
 ##### Primitives
 
 - Regular primitives hold, expanded under Regular [SHyp.reg].
-- Depreciation is full [SHyp.δ_one].
 - Every patience is below one [SHyp.β_lt_one].
 - Labour shares are nonnegative [SHyp.ℓ_nonneg].
 - Labour shares sum to one [SHyp.ℓ_sum].
@@ -114,3 +127,29 @@ no-borrowing limit while others save.
 
 - Levy share is nonnegative at every date [SHyp.lam_nonneg].
 - Capital, compute and levy shares sum below one at every date [SHyp.lam_lt].
+
+##### Supplied, not derived
+
+- Depreciation is full [SHyp.δ_one].
+
+#### `Regular`
+
+##### Primitives
+
+- Every patience is positive [Regular.β_pos].
+- Productivity is positive [Regular.A_pos].
+- Capital share is positive [Regular.α_pos].
+- Capital share is below one [Regular.α_lt_one].
+- Depreciation is at most one [Regular.δ_le_one].
+- Starting capital is positive [Regular.K0_pos].
+- Starting ownership shares are positive [Regular.x0_pos].
+- Starting ownership shares sum to one [Regular.x0_sum].
+- Labour supply is positive [Regular.Lbar_pos].
+- Compute share is positive [Regular.γ_pos].
+- Compute share is below one [Regular.γ_lt_one].
+- Unit compute cost is positive [Regular.unitCost_pos].
+- Compute capacities are nonnegative [Regular.cap_nonneg].
+
+##### Conditions on size
+
+- Total compute capacity is positive [Regular.cap_pos].

@@ -21,53 +21,62 @@ capacity above it. Resources `resR K = (1 - δ) K + α outR K`.
 
 #### Primitives
 
-- The primitives are regular [hP].
-- The value `K` is given [K].
-- The condition `0 < K` holds [hK].
+- Economy primitives meet the regularity conditions listed under Regular [hP].
+- Capital is a real number [K].
+- Capital is positive [hK].
+- Economy primitives are given, including patience, technology, shares, starting capital and starting ownership [P].
+- Equality of J indices can be decided [DecidableEq J].
 
 ### `outR_market`
 
 #### Primitives
 
-- The primitives are regular [hP].
-- The value `K` is given [K].
-- The condition `0 < K` holds [hK].
+- Economy primitives meet the regularity conditions listed under Regular [hP].
+- Capital is a real number [K].
+- Capital is positive [hK].
+- Economy primitives are given, including patience, technology, shares, starting capital and starting ownership [P].
+- Equality of J indices can be decided [DecidableEq J].
 
 ### `compute_share`
 
 #### Primitives
 
-- The primitives are regular [hP].
-- The value `K` is given [K].
-- The condition `0 < K` holds [hK].
+- Economy primitives meet the regularity conditions listed under Regular [hP].
+- Capital is a real number [K].
+- Capital is positive [hK].
+- Economy primitives are given, including patience, technology, shares, starting capital and starting ownership [P].
+- Equality of J indices can be decided [DecidableEq J].
 
 #### Conditions on size
 
-- The condition `P.α + P.γ < 1` holds [hαγ].
+- Capital and compute shares sum below one, leaving a positive wage share [hαγ].
 
 ### `resR_props`
 
 #### Primitives
 
-- The primitives are regular [hP].
+- Economy primitives meet the regularity conditions listed under Regular [hP].
+- Economy primitives are given, including patience, technology, shares, starting capital and starting ownership [P].
 
 #### Conditions on size
 
-- The condition `P.α + P.γ < 1` holds [hαγ].
+- Capital and compute shares sum below one, leaving a positive wage share [hαγ].
 
 ### `rationed_equilibrium`
 
 #### Primitives
 
-- The economy primitives are given [P].
-- The value `σ` is given [σ].
-- The value `m M ρlo k` is given [m M ρlo k].
+- Economy primitives are given, including patience, technology, shares, starting capital and starting ownership [P].
+- Owner curvature is given for each owner [σ].
+- Lower capital edge, upper capital edge, lower saving factor bound and uniform discount bound are real numbers [m M ρlo k].
+- Equality of J indices can be decided [DecidableEq J].
+- There is at least one I index [Nonempty I].
 
 #### Conditions on size
 
-- The condition `P.α + P.γ < 1` holds [hαγ].
+- Capital and compute shares sum below one, leaving a positive wage share [hαγ].
 
-#### group unsure
+#### Bundle, see its fields below
 
 - The infinite horizon resource, band and uniform discount conditions hold [H].
 
@@ -75,20 +84,25 @@ capacity above it. Resources `resR K = (1 - δ) K + α outR K`.
 
 #### Primitives
 
-- The economy primitives are given [P].
-- The value `σ` is given [σ].
-- The value `m M ρlo k` is given [m M ρlo k].
-- The value `u` is given [u].
+- Economy primitives are given, including patience, technology, shares, starting capital and starting ownership [P].
+- Owner curvature is given for each owner [σ].
+- Lower capital edge, upper capital edge, lower saving factor bound and uniform discount bound are real numbers [m M ρlo k].
 - The starting institutional state is given [x0].
 - The starting institution is viable [hx0].
-- The disturbance path is given [d].
+- Equality of J indices can be decided [DecidableEq J].
+- There is at least one I index [Nonempty I].
 
 #### Conditions on size
 
-- The condition `P.α + P.γ < 1` holds [hαγ].
-- The levy share fits inside the wage share [hLevy].
+- Capital and compute shares sum below one, leaving a positive wage share [hαγ].
+- At every date, levy funding fits inside the wage share, `u * funding ≤ 1 - P.α - P.γ` [hLevy].
 
-#### group unsure
+#### Supplied, not derived
+
+- The levy budget unit share is a real number [u].
+- The disturbance at every date is supplied as one path [d].
+
+#### Bundle, see its fields below
 
 - The infinite horizon resource, band and uniform discount conditions hold [H].
 
@@ -102,7 +116,7 @@ capacity above it. Resources `resR K = (1 - δ) K + α outR K`.
 - Uniform discount bound is below one [IHyp.k_lt_one].
 - Every discounted return factor in band is at most uniform bound [IHyp.hk].
 
-##### group unsure
+##### Bundle, see its fields below
 
 - Finite horizon conditions hold, expanded under CBase [IHyp.base].
 
@@ -127,3 +141,31 @@ capacity above it. Resources `resR K = (1 - δ) K + α outR K`.
 ##### Conditions on size
 
 - Total compute capacity is positive [Regular.cap_pos].
+
+#### `CBase`
+
+##### Primitives
+
+- Regular primitives hold, expanded under Regular [CBase.reg].
+- Rationed resources are positive at positive capital [CBase.F_pos].
+- Rationed resources do not fall when capital rises [CBase.F_mono].
+- Rationed resources are continuous at positive capital [CBase.F_cont].
+- Return per unit rationed capital does not rise when capital rises [CBase.ret_anti].
+- Every owner curvature is positive [CBase.σ_pos].
+- No owner curvature equals one [CBase.σ_ne_one].
+
+##### Conditions on size
+
+- Lower capital edge is positive [CBase.m_pos].
+- Lower edge is at most starting capital [CBase.m_le].
+- Starting capital is at most upper edge [CBase.le_M].
+- Rationed resources at upper edge do not exceed upper edge [CBase.top].
+- Lower saving factor bound is positive [CBase.ρlo_pos].
+- Every discounted return factor in the band is below one [CBase.hk].
+- Every saving factor in the band is at least the lower bound [CBase.hρ].
+
+#### `Bot`
+
+##### Conditions on size
+
+- Least saving from rationed resources at lower edge stays above lower edge [Bot].

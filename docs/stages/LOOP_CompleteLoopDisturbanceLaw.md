@@ -24,9 +24,9 @@ used.
 
 #### Primitives
 
-- The disturbance path is given [P].
-- The condition `for every history and disturbance, 0 ≤ P h ω` holds [hP0].
-- The condition `for every history, ∑ ω, P h ω = 1` holds [hP1].
+- The history dependent disturbance law gives a probability for each disturbance after each history [P].
+- After every history, the law gives nonnegative probability to every disturbance [hP0].
+- After every history, the law probabilities sum to one [hP1].
 - The starting institutional state is given [x0].
 - The starting institution is viable [hx0].
 
@@ -34,10 +34,10 @@ used.
 
 #### Primitives
 
-- The disturbance path is given [P].
-- The condition `for every history and disturbance, 0 ≤ P h ω` holds [hP0].
-- The condition `for every history, ∑ ω, P h ω = 1` holds [hP1].
+- The history dependent disturbance law gives a probability for each disturbance after each history [P].
+- After every history, the law gives nonnegative probability to every disturbance [hP0].
+- After every history, the law probabilities sum to one [hP1].
 
 #### Supplied, not derived
 
-- The disturbance path is given [hc].
+- At every history, the law gives cost surge probability zero, `∀ h, P h Disturbance.costSurge = 0` [hc].

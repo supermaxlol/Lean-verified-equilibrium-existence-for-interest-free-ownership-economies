@@ -21,11 +21,11 @@ Reuses Stage 768 (`CRRAValueIteration.T_hom`, `attain`, `obj_hom`) one date at a
 
 #### Primitives
 
-- The value `t` is given [t].
-- The value `W` is given [W].
-- The condition `0 < W` holds [hW].
+- The date is a natural number [t].
+- Wealth is a real number [W].
+- Wealth is positive [hW].
 
-#### group unsure
+#### Bundle, see its fields below
 
 - The return path discount conditions hold [H].
 
@@ -33,21 +33,18 @@ Reuses Stage 768 (`CRRAValueIteration.T_hom`, `attain`, `obj_hom`) one date at a
 
 #### Primitives
 
-- The condition `0 < σ` holds [hσ].
-- The condition `σ ≠ 1` holds [hσ1].
-- The condition `0 < β` holds [hβ].
-- The condition `0 < R` holds [hR].
-- The value `W` is given [W].
-- The condition `0 < W` holds [hW].
+- Curvature is positive [hσ].
+- Curvature is not one, so the CRRA formula does not divide by zero [hσ1].
+- Patience is positive [hβ].
+- The return on claims is positive [hR].
+- Wealth is a real number [W].
+- Wealth is positive [hW].
+- Curvature, patience, return and the next value factor are real numbers [σ β R z1].
+- The next value factor is positive [hz1].
 
 #### Conditions on size
 
-- The condition `β * R ^ (1 - σ) < 1` holds [hk].
-
-#### Supplied, not derived
-
-- The value `σ β R z1` is given [σ β R z1].
-- The condition `0 < z1` holds [hz1].
+- Discounted return growth is below one, so distant wealth shrinks in value [hk].
 
 ### Bundled fields
 

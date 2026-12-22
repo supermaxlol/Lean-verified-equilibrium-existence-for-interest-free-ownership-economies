@@ -47,86 +47,86 @@ Workers hold no claims on this core; Stage 1131's NEGATIVE stands.
 
 #### Primitives
 
-- The index set has the stated finite or nonempty structure [[Nonempty I]].
-- The economy primitives are given [P].
-- The primitives are regular [hP].
-- The value `k` is given [k].
+- There is at least one I index [Nonempty I].
+- Economy primitives are given, including patience, technology, shares, starting capital and starting ownership [P].
+- Economy primitives meet the regularity conditions listed under Regular [hP].
+- The settlement factor being tested is a real number [k].
 
 ### `capital_law_sums_optimal_saving`
 
 #### Primitives
 
-- The index set has the stated finite or nonempty structure [[Nonempty I]].
-- The economy primitives are given [P].
-- The primitives are regular [hP].
-- The value `t` is given [t].
+- There is at least one I index [Nonempty I].
+- Economy primitives are given, including patience, technology, shares, starting capital and starting ownership [P].
+- Economy primitives meet the regularity conditions listed under Regular [hP].
+- The date is a natural number [t].
 
 ### `owner_bellman`
 
 #### Primitives
 
-- The index set has the stated finite or nonempty structure [[Nonempty I]].
-- The economy primitives are given [P].
-- The primitives are regular [hP].
-- The condition `for every owner, P.β i < 1` holds [hβ1].
-- The value `t` is given [t].
-- The condition `I` holds [i].
+- There is at least one I index [Nonempty I].
+- Economy primitives are given, including patience, technology, shares, starting capital and starting ownership [P].
+- Economy primitives meet the regularity conditions listed under Regular [hP].
+- Every owner patience is below one [hβ1].
+- The date is a natural number [t].
+- The owner being tested is one owner in the index type [i].
 
 ### `successor_optimal_iff_equal_patience`
 
 #### Primitives
 
-- The index set has the stated finite or nonempty structure [[Nonempty I]].
-- The economy primitives are given [P].
-- The primitives are regular [hP].
-- The value `K` is given [K].
-- The condition `0 < K` holds [hK].
-- The value `x` is given [x].
-- The condition `for every owner, 0 < x i` holds [hx].
-- The condition `(∑ i, x i) = 1` holds [hxsum].
+- There is at least one I index [Nonempty I].
+- Economy primitives are given, including patience, technology, shares, starting capital and starting ownership [P].
+- Economy primitives meet the regularity conditions listed under Regular [hP].
+- Capital is a real number [K].
+- Capital is positive [hK].
+- Ownership shares are given for each owner [x].
+- Every ownership share is positive [hx].
+- Ownership shares sum to one [hxsum].
 
 ### `knife_edge_forced_any_policy`
 
 #### Primitives
 
-- The index set has the stated finite or nonempty structure [[Nonempty I]].
-- The economy primitives are given [P].
-- The primitives are regular [hP].
-- The condition `I` holds [i].
-- The value `r` is given [r].
-- The value `f` is given [f].
-- The value `R0` is given [R0].
-- The condition `at every date, 0 ≤ policyStock P R0 r f t` holds [hstock].
+- There is at least one I index [Nonempty I].
+- Economy primitives are given, including patience, technology, shares, starting capital and starting ownership [P].
+- Economy primitives meet the regularity conditions listed under Regular [hP].
+- The owner being tested is one owner in the index type [i].
+- The retention share at every date is given [r].
+- The funding multiple at every date is given [f].
+- Starting retained stock is a real number [R0].
+- Policy stock is never negative [hstock].
 
 #### Conditions on size
 
-- The condition `for every household, j ≠ i → P.β j < P.β i` holds [hmax].
-- The condition `at every date, r t ≤ 1` holds [hr].
-- The condition `at every date, 1 ≤ f t` holds [hfloor].
+- Every other household is less patient than the tested owner [hmax].
+- Retention never exceeds one [hr].
+- The funding multiple is at least one at every date [hfloor].
 - The dated price has slack capacity [hPrice].
 
 ### `loop_closes_fixed_capacity_indexed`
 
 #### Primitives
 
-- The index set has the stated finite or nonempty structure [[Nonempty I]].
-- The economy primitives are given [P].
-- The primitives are regular [hP].
-- The value `R0 B` is given [R0 B].
-- The condition `0 ≤ R0` holds [hR0].
-- The condition `R0 ≤ B` holds [hR0B].
+- There is at least one I index [Nonempty I].
+- Economy primitives are given, including patience, technology, shares, starting capital and starting ownership [P].
+- Economy primitives meet the regularity conditions listed under Regular [hP].
+- Starting retained stock and its capacity bound are real numbers [R0 B].
+- Starting retained stock is nonnegative [hR0].
+- Starting retained stock fits its capacity bound [hR0B].
 - The starting institutional state is given [x0].
 - The starting institution is viable [hx0].
-- The disturbance path is given [d].
-- The value `φ` is given [φ].
+- The indexed funding share is a real number [φ].
 
 #### Conditions on size
 
-- Demand at unit cost fits capacity and discounted growth is at most one [hCap].
+- Compute demand and discounted growth conditions hold, with fields listed under PriceCapacity [hCap].
 - Saving stays within investment [hD].
 
 #### Supplied, not derived
 
+- The disturbance at every date is supplied as one path [d].
 - Retention covers the indexed funding share [hcov].
 - Institutional funding is indexed to output [hidx].
 

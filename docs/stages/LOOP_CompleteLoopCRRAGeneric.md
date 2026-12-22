@@ -14,17 +14,17 @@ core's `res P`; rationed output `CompleteLoopRationed.resR P`.
 
 #### Primitives
 
-- The economy primitives are given [P].
-- The value `F` is given [F].
-- The value `σ` is given [σ].
-- The value `m M ρlo` is given [m M ρlo].
-- The value `T` is given [T].
+- Economy primitives are given, including patience, technology, shares, starting capital and starting ownership [P].
+- The resource function from capital to next resources is given [F].
+- Owner curvature is given for each owner [σ].
+- Lower capital edge, upper capital edge and lower saving factor bound are real numbers [m M ρlo].
+- The horizon is a natural number [T].
 
 #### Conditions on size
 
-- The lower band condition holds [hbot].
+- Least saving from resources at the lower edge stays above the lower edge [hbot].
 
-#### group unsure
+#### Bundle, see its fields below
 
 - The finite horizon resource and band conditions hold [H].
 
@@ -32,12 +32,12 @@ core's `res P`; rationed output `CompleteLoopRationed.resR P`.
 
 #### Primitives
 
-- The economy primitives are given [P].
-- The value `F` is given [F].
-- The value `σ` is given [σ].
-- The value `m M ρlo k` is given [m M ρlo k].
+- Economy primitives are given, including patience, technology, shares, starting capital and starting ownership [P].
+- The resource function from capital to next resources is given [F].
+- Owner curvature is given for each owner [σ].
+- Lower capital edge, upper capital edge, lower saving factor bound and uniform discount bound are real numbers [m M ρlo k].
 
-#### group unsure
+#### Bundle, see its fields below
 
 - The infinite horizon resource, band and uniform discount conditions hold [H].
 
@@ -47,19 +47,19 @@ core's `res P`; rationed output `CompleteLoopRationed.resR P`.
 
 ##### Conditions on size
 
-- Least saving from resources at lower edge stays above lower edge [Bot.bot].
+- Least saving from resources at lower edge stays above lower edge [Bot].
 
 #### `CBase`
 
 ##### Primitives
 
 - Regular primitives hold, expanded under Regular [CBase.reg].
-- Resources are positive, or capital and compute shares sum below one in production form [CBase.F_pos or αγ].
-- Resources do not fall with capital, generic form [CBase.F_mono].
-- Resources are continuous for positive capital, generic form [CBase.F_cont].
-- Return per unit falls with capital, generic form [CBase.ret_anti].
-- Every curvature is positive [CBase.σ_pos].
-- No curvature equals one [CBase.σ_ne_one].
+- Resources are positive at positive capital [CBase.F_pos].
+- Resources do not fall when capital rises [CBase.F_mono].
+- Resources are continuous at positive capital [CBase.F_cont].
+- Return per unit capital does not rise when capital rises [CBase.ret_anti].
+- Every owner curvature is positive [CBase.σ_pos].
+- No owner curvature equals one [CBase.σ_ne_one].
 
 ##### Conditions on size
 
@@ -68,8 +68,8 @@ core's `res P`; rationed output `CompleteLoopRationed.resR P`.
 - Starting capital is at most upper edge [CBase.le_M].
 - Resources at upper edge do not exceed upper edge [CBase.top].
 - Lower saving factor bound is positive [CBase.ρlo_pos].
-- Every discounted return factor in band is below one [CBase.hk].
-- Every saving factor in band is at least lower bound [CBase.hρ].
+- Every discounted return factor in the band is below one [CBase.hk].
+- Every saving factor in the band is at least the lower bound [CBase.hρ].
 
 #### `IHyp`
 
@@ -79,6 +79,28 @@ core's `res P`; rationed output `CompleteLoopRationed.resR P`.
 - Uniform discount bound is below one [IHyp.k_lt_one].
 - Every discounted return factor in band is at most uniform bound [IHyp.hk].
 
-##### group unsure
+##### Bundle, see its fields below
 
 - Finite horizon conditions hold, expanded under CBase [IHyp.base].
+
+#### `Regular`
+
+##### Primitives
+
+- Every patience is positive [Regular.β_pos].
+- Productivity is positive [Regular.A_pos].
+- Capital share is positive [Regular.α_pos].
+- Capital share is below one [Regular.α_lt_one].
+- Depreciation is at most one [Regular.δ_le_one].
+- Starting capital is positive [Regular.K0_pos].
+- Starting ownership shares are positive [Regular.x0_pos].
+- Starting ownership shares sum to one [Regular.x0_sum].
+- Labour supply is positive [Regular.Lbar_pos].
+- Compute share is positive [Regular.γ_pos].
+- Compute share is below one [Regular.γ_lt_one].
+- Unit compute cost is positive [Regular.unitCost_pos].
+- Compute capacities are nonnegative [Regular.cap_nonneg].
+
+##### Conditions on size
+
+- Total compute capacity is positive [Regular.cap_pos].

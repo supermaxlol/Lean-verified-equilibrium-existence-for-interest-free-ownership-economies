@@ -22,59 +22,72 @@ The joint fixed point when patient workers save is built in `CompleteLoopHouseho
 
 #### Primitives
 
-- The value `β` is given [β].
-- The value `y R c F` is given [y R c F].
-- The condition `0 < β` holds [hβ].
-- The condition `at every date, 0 < y t` holds [hy].
-- The condition `at every date, 0 < R t` holds [hR].
-- The value `T` is given [T].
+- Patience is a real number [β].
+- Income and return paths are given [y R].
+- Patience is positive [hβ].
+- Income is positive at every date [hy].
+- The return on claims is positive at every date [hR].
+- The horizon is a natural number [T].
 
 #### Supplied, not derived
 
-- The condition `at every date, β * R (t + 1) * y t ≤ y (t + 1)` holds [hgrow].
-- The supplied consumption and claims plan is feasible [hF].
+- Next income is at least patience times next return times current income [hgrow].
+
+#### Defines the plan being compared
+
+- Compared consumption at every date is given [c].
+- Compared claims at every date are given [F].
+- Compared consumption and claims meet starting claims, no borrowing, positive consumption and the budget [hF].
 
 ### `workers_choose_no_claims`
 
 #### Primitives
 
-- The economy primitives are given [P].
-- The primitives are regular [hP].
-- The value `u` is given [u].
+- Economy primitives are given, including patience, technology, shares, starting capital and starting ownership [P].
+- Economy primitives meet the regularity conditions listed under Regular [hP].
 - The starting institutional state is given [x0].
-- The value `βw` is given [βw].
-- The condition `0 < βw` holds [hβw].
-- The value `T` is given [T].
-- The value `c F` is given [c F].
+- Worker patience is a real number [βw].
+- Worker patience is positive [hβw].
+- The horizon is a natural number [T].
 
 #### Conditions on size
 
-- The levy share fits inside the wage share [hLevy].
-- The condition `for every owner, βw ≤ P.β i` holds [hle].
+- Starting levy funding fits below the share left after capital, `u * (4 * adminCost x0) < 1 - P.α` [hLevy].
+- Worker patience is at most every owner patience [hle].
 
 #### Supplied, not derived
 
-- The supplied consumption and claims plan is feasible [hF].
+- The levy budget unit share is a real number [u].
+
+#### Defines the plan being compared
+
+- Compared consumption at every date is given [c].
+- Compared claims at every date are given [F].
+- Compared consumption and claims meet starting claims, no borrowing, positive consumption and the budget [hF].
 
 ### `workers_choose_no_claims_production`
 
 #### Primitives
 
-- The economy primitives are given [P].
-- The value `u` is given [u].
+- Economy primitives are given, including patience, technology, shares, starting capital and starting ownership [P].
 - The starting institutional state is given [x0].
-- The disturbance path is given [d].
-- The value `βw` is given [βw].
-- The condition `0 < βw` holds [hβw].
-- The condition `at every date, 0 < prodIncome P u x0 d t` holds [hpos].
-- The condition `at every date, 0 < Rt P t` holds [hR].
-- The value `T` is given [T].
-- The value `c F` is given [c F].
+- Worker patience is a real number [βw].
+- Worker patience is positive [hβw].
+- Production income is positive at every date [hpos].
+- The production return is positive at every date [hR].
+- The horizon is a natural number [T].
 
 #### Supplied, not derived
 
-- The condition `at every date, βw * Rt P (t + 1) * prodIncome P u x0 d t ≤ prodIncome P u x0 d (t + 1)` holds [hgrow].
-- The supplied consumption and claims plan is feasible [hF].
+- The levy budget unit share is a real number [u].
+- The disturbance at every date is supplied as one path [d].
+- Next production income is at least worker patience times next return times current production income [hgrow].
+
+#### Defines the plan being compared
+
+- Compared consumption at every date is given [c].
+- Compared claims at every date are given [F].
+- Compared consumption and claims meet starting claims, no borrowing, positive consumption and the budget [hF].
 
 ### Bundled fields
 

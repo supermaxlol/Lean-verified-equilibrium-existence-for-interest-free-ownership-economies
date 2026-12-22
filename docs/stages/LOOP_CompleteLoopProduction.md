@@ -24,39 +24,47 @@ Reversed choice: output as the reduced form `A K`. Output is now the price leg's
 
 #### Primitives
 
-- The economy primitives are given [P].
-- The primitives are regular [hP].
-- The condition `for every owner, P.β i < 1` holds [hβ1].
-- The value `m M` is given [m M].
-- The value `u` is given [u].
+- Economy primitives are given, including patience, technology, shares, starting capital and starting ownership [P].
+- Economy primitives meet the regularity conditions listed under Regular [hP].
+- Every owner patience is below one [hβ1].
+- Lower and upper capital band edges are real numbers [m M].
 - The starting institutional state is given [x0].
 - The starting institution is viable [hx0].
-- The disturbance path is given [d].
+- There is at least one I index [Nonempty I].
 
 #### Conditions on size
 
-- Capital starts in the band and the band is preserved [hB].
-- Compute demand at unit cost fits capacity at the band top [hD].
-- The levy share fits inside the wage share [hLevy].
+- Capital band condition holds, with fields listed under Band [hB].
+- Compute demand at unit cost at the band top fits total capacity [hD].
+- At every date, levy funding fits inside the wage share, `u * funding ≤ 1 - P.α - P.γ` [hLevy].
+
+#### Supplied, not derived
+
+- The levy budget unit share is a real number [u].
+- The disturbance at every date is supplied as one path [d].
 
 ### `prod_joint_fixed_point`
 
 #### Primitives
 
-- The economy primitives are given [P].
-- The primitives are regular [hP].
-- The condition `for every owner, P.β i < 1` holds [hβ1].
-- The value `m M` is given [m M].
-- The value `u` is given [u].
+- Economy primitives are given, including patience, technology, shares, starting capital and starting ownership [P].
+- Economy primitives meet the regularity conditions listed under Regular [hP].
+- Every owner patience is below one [hβ1].
+- Lower and upper capital band edges are real numbers [m M].
 - The starting institutional state is given [x0].
 - The starting institution is viable [hx0].
-- The disturbance path is given [d].
+- There is at least one I index [Nonempty I].
 
 #### Conditions on size
 
-- Capital starts in the band and the band is preserved [hB].
-- Compute demand at unit cost fits capacity at the band top [hD].
-- The levy share fits inside the wage share [hLevy].
+- Capital band condition holds, with fields listed under Band [hB].
+- Compute demand at unit cost at the band top fits total capacity [hD].
+- At every date, levy funding fits inside the wage share, `u * funding ≤ 1 - P.α - P.γ` [hLevy].
+
+#### Supplied, not derived
+
+- The levy budget unit share is a real number [u].
+- The disturbance at every date is supplied as one path [d].
 
 ### Bundled fields
 
@@ -67,14 +75,14 @@ Reversed choice: output as the reduced form `A K`. Output is now the price leg's
 - Lower capital edge is positive [Band.m_pos].
 - Lower edge is at most starting capital [Band.m_le].
 - Starting capital is at most upper edge [Band.le_M].
-- Saving from resources at upper edge stays below upper edge [Band.top].
-- Saving from resources at lower edge stays above lower edge [Band.bot].
+- For every owner, patience times resources at upper edge stays at or below upper edge [Band.top].
+- For every owner, patience times resources at lower edge stays at or above lower edge [Band.bot].
 
 #### `DemandAtBand`
 
 ##### Conditions on size
 
-- Compute demand at unit cost at the band top fits total capacity [DemandAtBand.demand_fits].
+- Compute demand at unit cost at the band top fits total capacity. This is the whole definition, not a field [DemandAtBand P M].
 
 #### `Regular`
 

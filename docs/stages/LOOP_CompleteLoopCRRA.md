@@ -22,35 +22,38 @@ CRRA with a changing return is built in `CompleteLoopCRRAProduction.crra_product
 
 #### Primitives
 
-- The value `σ β R W` is given [σ β R W].
-- The condition `0 < σ` holds [hσ].
-- The condition `σ ≠ 1` holds [hσ1].
-- The condition `0 < β` holds [hβ].
-- The condition `0 < R` holds [hR].
-- The condition `0 < W` holds [hW].
+- Curvature, patience, return and wealth are real numbers [σ β R W].
+- Curvature is positive [hσ].
+- Curvature is not one, so the CRRA formula does not divide by zero [hσ1].
+- Patience is positive [hβ].
+- The return on claims is positive [hR].
+- Wealth is positive [hW].
 
 #### Conditions on size
 
-- The condition `β * R ^ (1 - σ) < 1` holds [hk].
+- Discounted return growth is below one, so distant wealth shrinks in value [hk].
 
 ### `crra_loop_closes`
 
 #### Primitives
 
-- The economy primitives are given [P].
-- The primitives are regular [hP].
-- The value `σ` is given [σ].
-- The condition `for every owner, 0 < σ i` holds [hσ].
-- The value `u` is given [u].
+- Economy primitives are given, including patience, technology, shares, starting capital and starting ownership [P].
+- Economy primitives meet the regularity conditions listed under Regular [hP].
+- Owner curvature is given for each owner [σ].
+- Every owner curvature is positive [hσ].
 - The starting institutional state is given [x0].
 - The starting institution is viable [hx0].
-- The disturbance path is given [d].
 
 #### Conditions on size
 
-- The condition `for every owner, P.β i * growth P ^ (1 - σ i) < 1` holds [hk].
-- Demand at unit cost fits capacity and discounted growth is at most one [hCap].
-- The levy share fits inside the wage share [hLevy].
+- For every owner, patience times discounted growth is below one [hk].
+- Compute demand and discounted growth conditions hold, with fields listed under PriceCapacity [hCap].
+- At every date, levy funding fits inside the share left after capital, `u * funding ≤ 1 - P.α` [hLevy].
+
+#### Supplied, not derived
+
+- The levy budget unit share is a real number [u].
+- The disturbance at every date is supplied as one path [d].
 
 ### Bundled fields
 

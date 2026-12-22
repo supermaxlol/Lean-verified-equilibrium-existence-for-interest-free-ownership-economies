@@ -54,51 +54,60 @@ price, ballot, saving rate `κ*`, levy equal to real funding.
 
 #### Primitives
 
-- The economy primitives are given [P].
-- The primitives are regular [hP].
-- The condition `for every owner, P.β i < 1` holds [hβ1].
-- The value `u` is given [u].
+- Economy primitives are given, including patience, technology, shares, starting capital and starting ownership [P].
+- Economy primitives meet the regularity conditions listed under Regular [hP].
+- Every owner patience is below one [hβ1].
 - The starting institutional state is given [x0].
 - The starting institution is viable [hx0].
-- The disturbance path is given [d].
 
 #### Conditions on size
 
-- The levy share fits inside the wage share [hLevy].
+- At every date, levy funding fits inside the share left after capital, `u * funding ≤ 1 - P.α` [hLevy].
+
+#### Supplied, not derived
+
+- The levy budget unit share is a real number [u].
+- The disturbance at every date is supplied as one path [d].
 
 ### `loop_closes_complete`
 
 #### Primitives
 
-- The economy primitives are given [P].
-- The primitives are regular [hP].
-- The condition `for every owner, P.β i < 1` holds [hβ1].
-- The value `u` is given [u].
+- Economy primitives are given, including patience, technology, shares, starting capital and starting ownership [P].
+- Economy primitives meet the regularity conditions listed under Regular [hP].
+- Every owner patience is below one [hβ1].
 - The starting institutional state is given [x0].
 - The starting institution is viable [hx0].
-- The disturbance path is given [d].
 
 #### Conditions on size
 
-- Demand at unit cost fits capacity and discounted growth is at most one [hCap].
-- The levy share fits inside the wage share [hLevy].
+- Compute demand and discounted growth conditions hold, with fields listed under PriceCapacity [hCap].
+- At every date, levy funding fits inside the share left after capital, `u * funding ≤ 1 - P.α` [hLevy].
+
+#### Supplied, not derived
+
+- The levy budget unit share is a real number [u].
+- The disturbance at every date is supplied as one path [d].
 
 ### `joint_fixed_point`
 
 #### Primitives
 
-- The economy primitives are given [P].
-- The primitives are regular [hP].
-- The condition `for every owner, P.β i < 1` holds [hβ1].
-- The value `u` is given [u].
+- Economy primitives are given, including patience, technology, shares, starting capital and starting ownership [P].
+- Economy primitives meet the regularity conditions listed under Regular [hP].
+- Every owner patience is below one [hβ1].
 - The starting institutional state is given [x0].
 - The starting institution is viable [hx0].
-- The disturbance path is given [d].
 
 #### Conditions on size
 
-- Demand at unit cost fits capacity and discounted growth is at most one [hCap].
-- The levy share fits inside the wage share [hLevy].
+- Compute demand and discounted growth conditions hold, with fields listed under PriceCapacity [hCap].
+- At every date, levy funding fits inside the share left after capital, `u * funding ≤ 1 - P.α` [hLevy].
+
+#### Supplied, not derived
+
+- The levy budget unit share is a real number [u].
+- The disturbance at every date is supplied as one path [d].
 
 ### Bundled fields
 

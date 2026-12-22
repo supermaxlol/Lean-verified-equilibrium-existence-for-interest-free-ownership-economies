@@ -17,13 +17,13 @@ Module: `CompleteLoopTrajLaw.lean`. Label: **PROVED** for finite i.i.d. shocks, 
 
 #### Primitives
 
-- The value `p` is given [p].
-- The condition `∀ ω, 0 ≤ p ω` holds [hp0].
-- The condition `∑ ω, p ω = 1` holds [hp1].
+- The disturbance probability for each shock is given [p].
+- Every shock probability is nonnegative [hp0].
+- Shock probabilities sum to one [hp1].
 
 ### `infinitePi_eq_trajLaw`
 
 #### Primitives
 
-- The value `ν` is given [ν].
+- The shock law measure is given [ν].
 - The shock law is a probability measure [[IsProbabilityMeasure ν]].
