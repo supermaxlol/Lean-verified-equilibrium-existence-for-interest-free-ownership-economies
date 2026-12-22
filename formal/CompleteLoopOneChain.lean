@@ -1251,4 +1251,108 @@ theorem no_borrowing {E : Econ I κ J} {m M ρlo k lbar : ℝ} (H : OHyp E m M �
     linarith
 
 
+/-! ## The headline -/
+
+/-- Everything the economy delivers on an equilibrium path. -/
+def OneProps (E : Econ I κ J) (L : ℕ → ℝ) : Prop :=
+  (∀ j, FjL E L j 0 = E.P.x0 j * E.P.K0) ∧
+  ∀ t,
+    0 < L t ∧
+    -- claims clear
+    ∑ j, FjL E L j t = L t ∧
+    -- every budget
+    (∀ j, cjL E L j t + FjL E L j (t + 1) = RL1 E L t * FjL E L j t + E.ℓ j * WwL E L t) ∧
+    -- each household's wealth grows at its saved fraction times the return
+    (∀ j, thL E L j (t + 1) * OmL E L (t + 1)
+      = phiL E L j t * RL1 E L (t + 1) * (thL E L j t * OmL E L t)) ∧
+    -- human wealth is the value of net wages, and is nonnegative
+    (HhL E L (t + 1) = RL1 E L (t + 1) * (HhL E L t - WwL E L t) ∧ 0 ≤ HhL E L t) ∧
+    -- consumption and new capital use up the resources left to households
+    ((∑ j, cjL E L j t) + L (t + 1) = fL E L t) ∧
+    -- every household's saved fraction is its CRRA optimum at every date
+    (∀ j W, 0 < W →
+      IsGreatest (obj (E.σ j) (E.P.β j) (RL (capI E) L (t + 1)) one1 one1
+          (hom (E.σ j) (Acoef (E.σ j) (E.P.β j) (RL (capI E) L) (t + 1))) W '' Ioo 0 1)
+        (hom (E.σ j) (Acoef (E.σ j) (E.P.β j) (RL (capI E) L) t) W) ∧
+      obj (E.σ j) (E.P.β j) (RL (capI E) L (t + 1)) one1 one1
+          (hom (E.σ j) (Acoef (E.σ j) (E.P.β j) (RL (capI E) L) (t + 1))) W (phiL E L j t)
+        = hom (E.σ j) (Acoef (E.σ j) (E.P.β j) (RL (capI E) L) t) W) ∧
+    -- no borrowing with one curvature, labour with the most patient, and the start condition
+    ((∀ i j, E.σ i = E.σ j) → CompleteLoopHouseholds.PatientLabour E.P E.ℓ →
+      (∀ j, 0 < E.ℓ j → E.ℓ j * (1 - 1 / gmax E) ≤ E.P.x0 j) → ∀ j, 0 ≤ FjL E L j t)
+
+/-- **CRRA owners and saving workers on one path (PROVED).** -/
+theorem one_chain_closes {E : Econ I κ J} {m M ρlo k lbar : ℝ} (H : OHyp E m M ρlo k lbar) :
+    ∃ L : ℕ → ℝ, IsOneEq E L m M ∧ OneProps E L := by
+  obtain ⟨L, hEq, hh, hB⟩ := one_chain_exists H
+  refine ⟨L, hEq, fun j => FjL_zero H hEq hh j, fun t => ⟨Lp H hEq t, claimsL H hEq hh t,
+    fun j => budgetL H hEq hh hB j t, fun j => Omj_succ H hEq hh hB j t,
+    ⟨HhL_succ H hEq hh hB t, HhL_nonneg H hEq hh t⟩, goodsL H hEq hh hB t, fun j W hW => ?_,
+    fun hσ hPL hst j => no_borrowing H hEq hh hσ hPL hst j t⟩⟩
+  obtain ⟨hG, -, -, hval⟩ := dated_crra_bellman (pathHyp_of H.r hEq.2.1 j) t hW
+  exact ⟨hG, hval⟩
+
+/-! ## The milestone chain on rationed output -/
+
+open InstitutionalAccessControl EndogenousLoopGaps EndogenousLoopKappa CompleteLoopCore
+  CompleteLoopRationed CompleteLoopJoins CompleteLoopSavingWorkers
+
+/-- The milestone chain at date `t` on the path `L`. -/
+def OneChainAt [DecidableEq J] (E : Econ I κ J) (u : ℝ) (x0 : InstitutionalState)
+    (d : ℕ → Disturbance) (L : ℕ → ℝ) (t : ℕ) : Prop :=
+  -- Events, Evidence, Recognition
+  instPath x0 d (t + 1) = successorState (instPath x0 d t)
+    (maintenanceAction (instPath x0 d t)) (d t) ∧
+  KEvidence (instPath x0 d t) ∧
+  ((instPath x0 d t).spec = x0.spec ∧
+    InteroperableUnder (instPath x0 d t).standard (instPath x0 d t).spec
+      (instPath x0 d t).financingSpec) ∧
+  -- Contracts: the levy escrowed by ownership share
+  (∑ j, FjL E L j t / L t * (lamI u x0 d t * outR E.P (L t)) = lamI u x0 d t * outR E.P (L t)) ∧
+  -- Financing
+  (lamI u x0 d t * outR E.P (L t)
+    = u * outR E.P (L t) * ((4 * adminCost (instPath x0 d t) : ℕ) : ℝ)) ∧
+  -- Production: compute clears at the market price, is paid its share, and earns its rent
+  (ClearsAt E.P (L t) (clearPC E.P (L t)).1 (clearPC E.P (L t)).2 ∧
+    (clearPC E.P (L t)).1 * (clearPC E.P (L t)).2 = E.P.γ * outR E.P (L t) ∧
+    0 ≤ rent E.P (L t) ∧ (0 < rent E.P (L t) ↔ ¬ computeAt E.P (L t) ≤ capTot E.P)) ∧
+  -- Household income: positive net wages
+  0 < WwL E L t ∧
+  -- the institution
+  (InstitutionalViability (instPath x0 d t) ∧
+    instPath x0 d t ∈ OWRV.RecursiveViability.Kern institutionalSys) ∧
+  -- Settlement: goods balance with the levy and compute at the market price
+  ((∑ j, cjL E L j t) + L (t + 1) + lamI u x0 d t * outR E.P (L t)
+      + (clearPC E.P (L t)).1 * (clearPC E.P (L t)).2
+    = outR E.P (L t) + (1 - E.P.δ) * L t)
+
+/-- **The milestone chain with CRRA owners and saving workers (PROVED).** -/
+theorem one_chain_milestone [DecidableEq J] {E : Econ I κ J} {m M ρlo k lbar : ℝ}
+    (H : OHyp E m M ρlo k lbar) {u : ℝ} {x0 : InstitutionalState} {d : ℕ → Disturbance}
+    (hY : E.Y = outR E.P) (hlam : E.lam = lamI u x0 d) (hx0 : InstitutionalViability x0) :
+    ∃ L : ℕ → ℝ, IsOneEq E L m M ∧ OneProps E L ∧ ∀ t, OneChainAt E u x0 d L t := by
+  obtain ⟨L, hEq, hP⟩ := one_chain_closes H
+  refine ⟨L, hEq, hP, fun t => ?_⟩
+  obtain ⟨-, hall⟩ := hP
+  obtain ⟨hK, hclear, -, -, -, hgoods, -, -⟩ := hall t
+  have hαγ : E.P.α + E.P.γ < 1 := by linarith [H.levy, lbar_nonneg H]
+  obtain ⟨hc, -, -, hnn, hrent⟩ := clearing_at H.r.base.reg hK
+  have hviab := instPath_viable x0 hx0 d t
+  refine ⟨rfl, hviab.1, ⟨CompleteLoopChain.spec_instPath x0 d t, hviab.2.1.2.2.2.2.1⟩, ?_, ?_,
+    ⟨hc, compute_share H.r.base.reg hαγ hK, hnn, hrent⟩, ?_,
+    ⟨hviab, viable_subset_kernel hviab⟩, ?_⟩
+  · rw [← Finset.sum_mul, ← Finset.sum_div, hclear, div_self hK.ne', one_mul]
+  · unfold lamI
+    show u * ((4 * adminCost (instPath x0 d t) : ℕ) : ℝ) * _ = _
+    ring
+  · unfold WwL fL fR capI
+    rw [hY]
+    have := mul_pos (by linarith [gap_pos H t] : 0 < 1 - E.P.γ - E.lam t - E.P.α)
+      (outR_pos H.r.base.reg hK)
+    nlinarith
+  · rw [compute_share H.r.base.reg hαγ hK, hgoods]
+    unfold fL fR
+    rw [hY, hlam]
+    ring
+
 end CompleteLoopOneChain
