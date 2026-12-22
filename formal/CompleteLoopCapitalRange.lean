@@ -77,8 +77,9 @@ theorems, so `Plain` asks for none of them.
 The range is proved to exist and is not computed. The no-borrowing clause
 of `OneProps` keeps its own conditions, one curvature, labour with the
 most patient and a start condition written with `gmax`. The cap `s0`
-behind `gmax` is also only proved to exist. Zero depreciation is not
-covered. Curvature one is excluded, as in the base. The path found is
+behind `gmax` is also only proved to exist, and near one it asks a
+household with labour to start with about its labour share of the claims,
+which is strong. Zero depreciation is not covered. Curvature one is excluded, as in the base. The path found is
 one equilibrium, and uniqueness is not claimed.
 -/
 
@@ -177,11 +178,12 @@ theorem capI_pos {K : ℝ} (hK : 0 < K) : 0 < capI E K := by
   have := mul_nonneg p.one_sub_delta hK.le
   linarith
 
+omit p in
 theorem wg_eq (t : ℕ) (K : ℝ) : wg E t K = (1 - E.P.γ - E.lam t - E.P.α) * E.Y K := by
   unfold wg fR capI; ring
 
 theorem wg_pos (t : ℕ) {K : ℝ} (hK : 0 < K) : 0 < wg E t K := by
-  rw [p.wg_eq]; exact mul_pos (by linarith [p.gap_pos t]) (p.Y_pos hK)
+  rw [wg_eq]; exact mul_pos (by linarith [p.gap_pos t]) (p.Y_pos hK)
 
 theorem capI_lt (t : ℕ) {K : ℝ} (hK : 0 < K) : capI E K < fR E t K := by
   have := p.wg_pos t hK
@@ -198,14 +200,16 @@ theorem aR_lt_one (t : ℕ) {K : ℝ} (hK : 0 < K) : aR E t K < 1 := by
 
 theorem ret_pos {K : ℝ} (hK : 0 < K) : 0 < Rk E K := div_pos (p.capI_pos hK) hK
 
+omit p in
 theorem ret_mul {K : ℝ} (hK : 0 < K) : Rk E K * K = capI E K := by
   unfold Rk retG; field_simp
 
+omit p in
 theorem ret_eq {K : ℝ} (hK : 0 < K) : Rk E K = E.P.α * (E.Y K / K) + (1 - E.P.δ) := by
   unfold Rk retG capI; field_simp
 
 theorem ret_anti {K K' : ℝ} (hK : 0 < K) (hKK : K ≤ K') : Rk E K' ≤ Rk E K := by
-  rw [p.ret_eq hK, p.ret_eq (lt_of_lt_of_le hK hKK)]
+  rw [ret_eq hK, ret_eq (lt_of_lt_of_le hK hKK)]
   have := mul_le_mul_of_nonneg_left (p.Y_anti hK hKK) p.reg.α_pos.le
   linarith
 
@@ -335,7 +339,7 @@ section MapProps
 variable {E : Econ I κ J} {lbar : ℝ} (p : Prim E lbar) {T : ℕ} {Kv : Fin T → ℝ}
 include p
 
-omit [Fintype I] [Fintype κ] [Fintype J] p in
+omit p in
 theorem kP_mem' {m M : ℝ} (hm : m ≤ E.P.K0) (hM : E.P.K0 ≤ M) (hKv : Kv ∈ box T m M) (t : ℕ) :
     kPath E.P Kv t ∈ Icc m M := by
   unfold kPath
@@ -363,7 +367,8 @@ theorem phiU_mem (j : I) (t : ℕ) : 0 < phi E Kv j t ∧ phi E Kv j t < 1 := by
   unfold phi sF
   exact ⟨div_pos ha (by linarith), (div_lt_one (by linarith)).mpr (by linarith)⟩
 
-/-- For dates before the horizon, consumption is one over the coefficient. -/
+omit p hK in
+/-- The saved fraction and the coefficient before the horizon. -/
 theorem phiU_eq (j : I) {t : ℕ} (ht : t < T) :
     phi E Kv j t = rhoR E.P E.σ j (Rk E (kPath E.P Kv (t + 1)))
         * zR E.P (capI E) E.σ Kv j (T - (t + 1)) (t + 1) / zR E.P (capI E) E.σ Kv j (T - t) t ∧
@@ -444,12 +449,14 @@ theorem cU_sum {t : ℕ} (ht : t < T) :
     ∑ j, cU E Kv j t = fR E t (kPath E.P Kv t) - rawU E Kv t := by
   have hterm : ∀ j, cU E Kv j t = (thU E Kv j t - thU E Kv j t * phi E Kv j t) * OmU E Kv t := by
     intro j
-    obtain ⟨h1, h2⟩ := phiU_eq p hK j ht
+    obtain ⟨h1, h2⟩ := phiU_eq (E := E) (Kv := Kv) j ht
     have hz := lt_of_lt_of_le one_pos (zR_one_le p hK j (T - t) t)
+    have h3 : 1 - phi E Kv j t = 1 / zR E.P (capI E) E.σ Kv j (T - t) t := by
+      rw [h1, eq_div_iff hz.ne', sub_mul, div_mul_cancel₀ _ hz.ne']
+      linarith
     unfold cU
-    rw [h1]
-    field_simp
-    linarith
+    rw [div_eq_mul_one_div, ← h3]
+    ring
   rw [Finset.sum_congr rfl fun j _ => hterm j, ← Finset.sum_mul, Finset.sum_sub_distrib,
     thU_sum p hK t, OmU_eq ht]
   unfold rawU BU
@@ -470,7 +477,7 @@ theorem cU_last : ∑ j, cU E Kv j T = fR E T (kPath E.P Kv T) := by
 theorem cU_step (j : I) {t : ℕ} (ht : t < T) :
     cU E Kv j (t + 1) = (E.P.β j * Rk E (kPath E.P Kv (t + 1))) ^ (1 / E.σ j) * cU E Kv j t
       * (1 + (kPath E.P Kv (t + 1) - rawU E Kv t) / (BU E Kv t * OmU E Kv t)) := by
-  obtain ⟨h1, h2⟩ := phiU_eq p hK j ht
+  obtain ⟨h1, h2⟩ := phiU_eq (E := E) (Kv := Kv) j ht
   set R' := Rk E (kPath E.P Kv (t + 1)) with hR'
   have hR : 0 < R' := p.ret_pos (hK (t + 1))
   have hz := lt_of_lt_of_le one_pos (zR_one_le p hK j (T - t) t)
@@ -481,7 +488,7 @@ theorem cU_step (j : I) {t : ℕ} (ht : t < T) :
   have hOm' : OmU E Kv (t + 1) = R' * (kPath E.P Kv (t + 1) - rawU E Kv t + BU E Kv t * OmU E Kv t) := by
     have e1 : OmU E Kv (t + 1) = R' * (kPath E.P Kv (t + 1) + HT E Kv (t + 1) / R') := by
       unfold OmU
-      rw [← p.ret_mul (hK (t + 1)), ← hR']
+      rw [← Prim.ret_mul (hK (t + 1)), ← hR']
       field_simp
     rw [e1, OmU_eq ht, ← hR']
     unfold rawU
@@ -494,7 +501,9 @@ theorem cU_step (j : I) {t : ℕ} (ht : t < T) :
   unfold cU
   rw [← hρ, hOm', hth', h1]
   field_simp
+  ring
 
+omit [Nonempty I] in
 /-- The budget at date 0 bounds consumption times the coefficient below by the value of claims. -/
 theorem cU_zero (j : I) :
     E.P.x0 j * capI E E.P.K0 ≤ cU E Kv j 0 * zR E.P (capI E) E.σ Kv j T 0 := by
@@ -530,18 +539,20 @@ section Cont
 variable {E : Econ I κ J} {lbar m M Kg : ℝ} (p : Prim E lbar) (e : Edges E lbar m M Kg) {T : ℕ}
 include p e
 
+omit p in
 theorem kpos {Kv : Fin T → ℝ} (hKv : Kv ∈ box T m M) (t : ℕ) : 0 < kPath E.P Kv t :=
   lt_of_lt_of_le e.m_pos (kP_mem' e.m_le e.le_M hKv t).1
 
+omit p in
 theorem comp_k {f : ℝ → ℝ} (hf : ContinuousOn f (Ioi 0)) (t : ℕ) :
     ContinuousOn (fun Kv : Fin T → ℝ => f (kPath E.P Kv t)) (box T m M) :=
-  hf.comp (kPath_cont t).continuousOn fun _ hKv => mem_Ioi.mpr (kpos p e hKv t)
+  hf.comp (kPath_cont t).continuousOn fun _ hKv => mem_Ioi.mpr (kpos e hKv t)
 
 theorem rho_cont (j : I) (t : ℕ) :
     ContinuousOn (fun Kv : Fin T → ℝ => rhoR E.P E.σ j (retG (capI E) (kPath E.P Kv t)))
       (box T m M) :=
-  (rhoR_contOn p.reg E.σ j).comp (comp_k p e p.ret_cont t)
-    fun _ hKv => mem_Ioi.mpr (p.ret_pos (kpos p e hKv t))
+  (rhoR_contOn p.reg E.σ j).comp (comp_k e p.ret_cont t)
+    fun _ hKv => mem_Ioi.mpr (p.ret_pos (kpos e hKv t))
 
 theorem zR_cont (j : I) :
     ∀ n t, ContinuousOn (fun Kv : Fin T → ℝ => zR E.P (capI E) E.σ Kv j n t) (box T m M)
@@ -552,21 +563,21 @@ theorem phi_cont (j : I) (t : ℕ) :
     ContinuousOn (fun Kv : Fin T → ℝ => phi E Kv j t) (box T m M) := by
   have h := (rho_cont (T := T) p e j (t + 1)).mul (zR_cont (T := T) p e j (T - (t + 1)) (t + 1))
   refine h.div (continuousOn_const.add h) fun Kv hKv => ?_
-  have h1 := zR_one_le p (kpos p e hKv) j (T - (t + 1)) (t + 1)
+  have h1 := zR_one_le p (kpos e hKv) j (T - (t + 1)) (t + 1)
   have h2 : 0 < rhoR E.P E.σ j (retG (capI E) (kPath E.P Kv (t + 1))) :=
-    rhoR_pos p.reg E.σ j (p.ret_pos (kpos p e hKv (t + 1)))
+    rhoR_pos p.reg E.σ j (p.ret_pos (kpos e hKv (t + 1)))
   positivity
 
 theorem HU_cont : ∀ n t, ContinuousOn (fun Kv : Fin T → ℝ => HU E (kPath E.P Kv) n t) (box T m M)
-  | 0, t => comp_k p e (p.wg_cont t) t
-  | n + 1, t => (comp_k p e (p.wg_cont t) t).add ((HU_cont n (t + 1)).div
-      (comp_k p e p.ret_cont (t + 1)) fun _ hKv => (p.ret_pos (kpos p e hKv (t + 1))).ne')
+  | 0, t => comp_k e (p.wg_cont t) t
+  | n + 1, t => (comp_k e (p.wg_cont t) t).add ((HU_cont n (t + 1)).div
+      (comp_k e p.ret_cont (t + 1)) fun _ hKv => (p.ret_pos (kpos e hKv (t + 1))).ne')
 
 theorem u0_cont (j : I) : ContinuousOn (fun Kv : Fin T → ℝ => u0 E Kv j) (box T m M) :=
-  ((continuousOn_const.mul (comp_k p e p.capI_cont 0)).add
+  ((continuousOn_const.mul (comp_k e p.capI_cont 0)).add
     (continuousOn_const.mul (HU_cont p e _ 0))).div
-    ((comp_k p e p.capI_cont 0).add (HU_cont p e _ 0))
-    fun _ hKv => (OmU_pos p (kpos p e hKv) 0).ne'
+    ((comp_k e p.capI_cont 0).add (HU_cont p e _ 0))
+    fun _ hKv => (OmU_pos p (kpos e hKv) 0).ne'
 
 theorem pr_cont (j : I) (t : ℕ) : ContinuousOn (fun Kv : Fin T → ℝ => pr E Kv j t) (box T m M) :=
   continuousOn_finsetProd _ fun u _ => phi_cont p e j u
@@ -577,21 +588,21 @@ theorem thU_cont (j : I) (t : ℕ) :
     ContinuousOn (fun Kv : Fin T → ℝ => thU E Kv j t) (box T m M) :=
   ((u0_cont p e j).mul (pr_cont p e j t)).div
     (continuousOn_finsetSum _ fun i _ => (u0_cont p e i).mul (pr_cont p e i t))
-    fun _ hKv => (MU_pos p (kpos p e hKv) t).ne'
+    fun _ hKv => (MU_pos p (kpos e hKv) t).ne'
 
 theorem Psi_cont : ContinuousOn (fun Kv : Fin T → ℝ => Psi E Kv m) (box T m M) := by
   refine continuousOn_pi.mpr fun t => ?_
   have hB : ContinuousOn (fun Kv : Fin T → ℝ => BU E Kv t) (box T m M) :=
     continuousOn_finsetSum _ fun j _ => (thU_cont p e j t).mul (phi_cont p e j t)
-  exact continuousOn_const.sup ((hB.mul (comp_k p e (p.fR_cont t) t)).sub
+  exact continuousOn_const.sup ((hB.mul (comp_k e (p.fR_cont t) t)).sub
     ((continuousOn_const.sub hB).mul ((HU_cont p e _ (t + 1)).div
-      (comp_k p e p.ret_cont (t + 1)) fun _ hKv => (p.ret_pos (kpos p e hKv (t + 1))).ne')))
+      (comp_k e p.ret_cont (t + 1)) fun _ hKv => (p.ret_pos (kpos e hKv (t + 1))).ne')))
 
 /-- **Upper edge (PROVED):** goods alone keep capital below `M`. -/
 theorem Psi_mem {Kv : Fin T → ℝ} (hKv : Kv ∈ box T m M) : Psi E Kv m ∈ box T m M := by
   intro t _
   have hk := kP_mem' (E := E) e.m_le e.le_M hKv t
-  have hpos := kpos p e hKv
+  have hpos := kpos e hKv
   refine ⟨le_max_left _ _, max_le (le_trans e.m_le e.le_M) ?_⟩
   calc rawU E Kv t ≤ fR E t (kPath E.P Kv t) := (raw_lt p hpos t).le
     _ ≤ fhi E (kPath E.P Kv t) := p.fR_le t (hpos t)
@@ -644,7 +655,7 @@ where it did, capital falls to `m`, consumption today is at least
 `flo m - m`, consumption tomorrow at most `fhi m`, and the return at `m`
 makes every household want faster growth than that. -/
 theorem cut_never_binds : ∀ n t, t + n + 1 = T → m ≤ rawU E Kv t := by
-  have hpos := kpos p e hKv
+  have hpos := kpos e hKv
   intro n
   induction n with
   | zero => ?_
@@ -697,7 +708,7 @@ theorem cut_never_binds : ∀ n t, t + n + 1 = T → m ≤ rawU E Kv t := by
 
 /-- **The fixed point is an equilibrium of the finite economy (PROVED).** -/
 theorem finEq_of_fixed : FinEq E m M T (kPath E.P Kv) (cU E Kv) := by
-  have hpos := kpos p e hKv
+  have hpos := kpos e hKv
   have hraw : ∀ t, t < T → kPath E.P Kv (t + 1) = rawU E Kv t := fun t ht => by
     rw [fix_eq hfix ht, max_eq_right (cut_never_binds p e hKv hfix (T - t - 1) t (by omega))]
   refine ⟨by simp [kPath], kP_mem' e.m_le e.le_M hKv, cU_pos p hpos, fun j t ht => ?_,
@@ -788,6 +799,7 @@ theorem flo_gain (p : Prim E lbar) (e : Edges E lbar m M Kg) :
 
 variable [Nonempty I]
 
+omit [Nonempty I] in
 /-- **Consumption never gets close to zero, whatever the horizon (PROVED).**
 If it did, capital would climb past `Kg`. There no household wants
 growing consumption, so consumption would stay near zero to the end. But
@@ -857,7 +869,6 @@ theorem consumption_floor (p : Prim E lbar) (e : Edges E lbar m M Kg) :
               (mul_le_mul_of_nonneg_left (p.ret_anti e.m_pos (h.K_mem _).1) (p.reg.β_pos j).le)
               (one_div_pos.mpr (p.σ_pos j)).le
           have h2 := Finset.single_le_sum (fun i _ => hterm i) (Finset.mem_univ j)
-          simp only at h2
           linarith
         have h1 : ∑ j, c j (s + 1) ≤ G * ∑ j, c j s := by
           rw [Finset.mul_sum]
@@ -892,6 +903,7 @@ theorem consumption_floor (p : Prim E lbar) (e : Edges E lbar m M Kg) :
       (neg_nonpos.mpr (div_nonneg (le_max_left _ _) hD.le))
   nlinarith
 
+omit [Nonempty I] in
 /-- **Products of returns have a floor that grows like `b^{-n}` (PROVED)**, for
 any `b` above every patience. -/
 theorem return_floor (p : Prim E lbar) (e : Edges E lbar m M Kg) {b : ℝ} (hb0 : 0 < b)
@@ -1293,8 +1305,9 @@ theorem tendsto_phiU (j : I) (t : ℕ) :
   refine (tendsto_const_nhds.sub (tendsto_const_nhds.div hz (H.z_pos t).ne')).congr' ?_
   filter_upwards [hT.eventually_gt_atTop t] with n hn
   have hp := (hF n).K_pos e.m_pos
-  obtain ⟨h1, h2⟩ := phiU_eq p hp j hn
+  obtain ⟨h1, h2⟩ := phiU_eq (E := E) (Kv := Kv n) j hn
   have hz0 := lt_of_lt_of_le one_pos (zR_one_le p hp j (T n - t) t)
+  show 1 - 1 / zR E.P (capI E) E.σ (Kv n) j (T n - t) t = _
   rw [h1, eq_div_iff hz0.ne', sub_mul, one_mul, one_div, inv_mul_cancel₀ hz0.ne']
   linarith
 
@@ -1426,7 +1439,7 @@ theorem hI_term (p : Prim E lbar) (hp : ∀ t, 0 < L t) (t k : ℕ) :
       have hc := p.capI_pos (hp (t + k))
       have hc' := p.capI_pos (hp (t + (k + 1)))
       have hR := p.ret_pos (hp (t + (k + 1)))
-      have hm' := p.ret_mul (hp (t + (k + 1)))
+      have hm' := Prim.ret_mul (E := E) (hp (t + (k + 1)))
       rw [prod_range_succ, hq, show PR E L t (k + 1) = PR E L t k * Rk E (L (t + (k + 1))) by
         unfold PR; rw [prod_range_succ, show t + 1 + k = t + (k + 1) by omega]]
       calc (∏ u ∈ range k, qI E L (t + u)) * (L (t + k + 1) / capI E (L (t + k)))
@@ -1473,7 +1486,7 @@ theorem good_of_lim (p : Prim E lbar) (h : LimEq E m M L) (hm : 0 < m) :
   have he := hI_eq p hp
   have hq : ∀ t, HI E L (t + 1) / Rk E (L (t + 1)) = L (t + 1) * hI E L (t + 1) := by
     intro t
-    rw [he (t + 1), ← p.ret_mul (hp (t + 1))]
+    rw [he (t + 1), ← Prim.ret_mul (hp (t + 1))]
     have := p.ret_pos (hp (t + 1))
     have := hp (t + 1)
     field_simp
@@ -1610,6 +1623,7 @@ theorem settle (t : ℕ) :
   rw [div_mul_eq_mul_div, eq_div_iff hd.ne'] at h
   linarith
 
+omit [Nonempty I] in
 theorem OmL_eq (t : ℕ) : OmL E L t = fL E L t + L (t + 1) * hI E L (t + 1) := by
   have hg := g_rec G t
   have hf := (fL_pos G t).ne'
@@ -1749,6 +1763,7 @@ theorem FjL_nonneg_iff (j : I) (t : ℕ) :
     refine ⟨?_, hR.le⟩
     nlinarith
 
+omit [Nonempty I] in
 /-- With one curvature, a more patient household saves a larger fraction at every date. -/
 theorem phiL_le_of_patient (hσ : ∀ i j, E.σ i = E.σ j) (i j : I) (hβ : E.P.β i ≤ E.P.β j) (t : ℕ) :
     phiL E L i t ≤ phiL E L j t := by
@@ -1920,7 +1935,7 @@ theorem edges_exist [Nonempty I] {E : Econ I κ J} {lbar : ℝ} (p : Prim E lbar
   have hret0 : Tendsto (Rk E) (𝓝[>] 0) atTop := by
     refine (tendsto_atTop_add_const_right _ (1 - E.P.δ) (h0.const_mul_atTop hα)).congr' ?_
     filter_upwards [self_mem_nhdsWithin] with K hK
-    exact (p.ret_eq hK).symm
+    exact (Prim.ret_eq hK).symm
   -- upper edge
   obtain ⟨M, hM0, hMY⟩ : ∃ M, E.P.K0 ≤ M ∧ E.Y M / M < E.P.δ / (1 - E.P.γ) :=
     ((eventually_ge_atTop E.P.K0).and (hinf.eventually_lt_const (div_pos hδ hγ))).exists
@@ -1941,14 +1956,14 @@ theorem edges_exist [Nonempty I] {E : Econ I κ J} {lbar : ℝ} (p : Prim E lbar
     obtain ⟨y, h1, h2⟩ := ((eventually_ge_atTop x).and
       (hinf.eventually_lt_const (div_pos hδ hα))).exists
     refine ⟨y, h1, ?_⟩
-    rw [p.ret_eq (lt_of_lt_of_le hx h1)]
+    rw [Prim.ret_eq (lt_of_lt_of_le hx h1)]
     have := (lt_div_iff₀ hα).mp h2
     linarith
   obtain ⟨Kg, hKg, hKgR⟩ := intermediate_value_Icc' hxy
     (p.ret_cont.mono fun u hu => lt_of_lt_of_le hx hu.1) ⟨hyR.le, hxR.le⟩
   have hKg0 : 0 < Kg := lt_of_lt_of_le hx hKg.1
   have hgold : Kg < flo E lbar Kg := by
-    have h1 := p.ret_mul hKg0
+    have h1 := Prim.ret_mul (E := E) hKg0
     rw [hKgR] at h1
     unfold capI at h1
     have h2 := p.Y_pos hKg0
@@ -2003,7 +2018,6 @@ section Rationed
 open InstitutionalAccessControl EndogenousLoopGaps EndogenousLoopKappa CompleteLoopCore
   CompleteLoopRationed CompleteLoopJoins CompleteLoopSavingWorkers
 
-omit [Fintype I] [Fintype κ] in
 theorem outR_div {P : CanonicalPrimitives I κ J} (hP : Regular P) {K : ℝ} (hK : 0 < K) :
     outR P K / K = min (Atil P * K ^ (theta P - 1))
       (P.A * P.Lbar ^ (1 - P.α - P.γ) * capTot P ^ P.γ * K ^ (P.α - 1)) := by
