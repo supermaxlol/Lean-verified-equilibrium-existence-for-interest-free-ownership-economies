@@ -54,17 +54,17 @@ noncomputable def outC (P : CanonicalPrimitives I κ J) (C K : ℝ) : ℝ :=
 noncomputable def rentC (P : CanonicalPrimitives I κ J) (C K : ℝ) : ℝ :=
   P.γ * outC P C K - uc P * min (computeAt P K) C
 
+omit [Fintype I] [Fintype κ] in
+theorem capTot_atCap {P : CanonicalPrimitives I κ J} (hc : 0 < capTot P) (C : ℝ) :
+    capTot (atCap P C) = C := by
+  have h : capTot (atCap P C) = capTot P * (C / capTot P) := (sum_mul _ _ _).symm
+  rw [h]
+  field_simp
+
 section Market
 
 variable {P : CanonicalPrimitives I κ J} (hP : Regular P)
 include hP
-
-omit [Fintype I] [Fintype κ] in
-theorem capTot_atCap (hc : 0 < capTot P) (C : ℝ) : capTot (atCap P C) = C := by
-  unfold capTot atCap at *
-  simp only
-  rw [← sum_mul]
-  field_simp
 
 theorem atCap_regular {C : ℝ} (hC : 0 < C) : Regular (atCap P C) :=
   { hP with
@@ -79,6 +79,9 @@ theorem outC_eq (C K : ℝ) : outC P C K = outR (atCap P C) K := by
   rw [capTot_atCap (capTot_pos hP)]
   rfl
 
+theorem outC_pos {C K : ℝ} (hC : 0 < C) (hK : 0 < K) : 0 < outC P C K := by
+  rw [outC_eq hP]; exact outR_pos (atCap_regular hP hC) hK
+
 variable [DecidableEq J]
 
 theorem rentC_eq (hαγ : P.α + P.γ < 1) {C K : ℝ} (hC : 0 < C) (hK : 0 < K) :
@@ -92,9 +95,6 @@ theorem rentC_eq (hαγ : P.α + P.γ < 1) {C K : ℝ} (hC : 0 < C) (hK : 0 < K)
   have e : ∀ p u q : ℝ, (p - u) * q = p * q - u * q := fun p u q => by ring
   rw [e, h1, h2]
   rfl
-
-theorem outC_pos {C K : ℝ} (hC : 0 < C) (hK : 0 < K) : 0 < outC P C K := by
-  rw [outC_eq hP]; exact outR_pos (atCap_regular hP hC) hK
 
 theorem rentC_nonneg (hαγ : P.α + P.γ < 1) {C K : ℝ} (hC : 0 < C) (hK : 0 < K) :
     0 ≤ rentC P C K := by
@@ -269,22 +269,10 @@ theorem cap_net_pos (t : ℕ) {τ : ℝ} (hτ : τ ∈ Set.Icc E.tlo E.thi) : 0 
   have h5 : 0 < 1 - E.P.γ - E.lam t := by
     by_contra hc
     push Not at hc
-    have h6 := h.share_hi t
-    have h7 : E.lam t ≤ 1 := by
-      by_contra h8
-      push Not at h8
-      have : ahi * (1 - E.lam t) ≤ 0 := by nlinarith [h.alo_le, h.alo_pos]
-      have ht0 : (1 - E.tlo) * E.lam t < 1 - E.P.α - E.P.γ := h2
-      nlinarith
-    have h8 : ahi * (1 - E.lam t) ≤ 1 - E.lam t := by nlinarith [h.ahi_lt_one]
-    have ht0 : (1 - E.tlo) * E.lam t < 1 - E.P.α - E.P.γ := h2
-    have : E.P.α - E.tlo * E.lam t + E.P.γ ≤ 1 - E.lam t := by linarith
-    -- α - tlo λ + γ ≤ 1 - λ and 1-γ-λ ≤ 0 give α ≤ tlo λ; with `share_hi` strict
-    have h9 : E.P.α ≤ E.tlo * E.lam t := by linarith
-    have h10 : E.P.γ ≤ ahi * (1 - E.lam t) := by
-      have := h.share_lo t
-      nlinarith [h.reg.γ_pos, h.reg.α_pos]
-    nlinarith [h.reg.γ_pos, h.reg.α_pos, h.ahi_lt_one, h.alo_le, h.alo_pos]
+    have h6 := mul_le_mul_of_nonneg_right h.tlo_le h3
+    have h7 := lt_of_le_of_lt h.alo_le h.ahi_lt_one
+    have h8 : 1 - E.P.γ - E.lam t ≤ alo * (1 - E.P.γ - E.lam t) := by nlinarith
+    linarith
   nlinarith [mul_pos h4 h5]
 
 theorem wage_net_pos (t : ℕ) {τ : ℝ} (hτ : τ ∈ Set.Icc E.tlo E.thi) :
@@ -373,12 +361,15 @@ theorem RK (t : ℕ) : RV E z t * KV E z t = capV E z t := by
 
 theorem OmV_pos (t : ℕ) : 0 < OmV E z t := div_pos (fV_pos h hz t) (ratio_pos (ahyp h hz.box) t)
 
+omit [DecidableEq J] in
 theorem fV_eq (t : ℕ) : fV E z t = ratio E.P E.ℓ (aP z) t * OmV E z t := by
   unfold OmV; field_simp [(ratio_pos (ahyp h hz.box) t).ne']
 
+omit [DecidableEq J] in
 theorem capV_eq (t : ℕ) : capV E z t = yT E.P E.ℓ (aP z) t * OmV E z t := by
   rw [← hz.share, fV_eq h hz]; unfold yT aP; ring
 
+omit [DecidableEq J] in
 theorem KV_succ (t : ℕ) : KV E z (t + 1)
     = BA E.P E.ℓ (aP z) t * yT E.P E.ℓ (aP z) (t + 1) * OmV E z t := by
   show saveR E.P E.ℓ (aP z) t * fV E z t = _
@@ -401,6 +392,7 @@ theorem wealth_succ (j : I) (t : ℕ) :
   rw [OmV_succ h hz]
   linear_combination RV E z (t + 1) * OmV E z t * sh_succ (ahyp h hz.box) j t
 
+omit [DecidableEq J] in
 theorem HV_eq (t : ℕ) : HV E z t = (1 - yT E.P E.ℓ (aP z) t) * OmV E z t := by
   unfold HV; rw [capV_eq h hz]; ring
 
@@ -423,7 +415,7 @@ theorem HV_succ (t : ℕ) : HV E z (t + 1) = RV E z (t + 1) * (HV E z t - wV E z
   rw [HV_eq h hz (t + 1), OmV_succ h hz, HV_eq h hz t, hw, fV_eq h hz, capV_eq h hz]
   have hr := ratio_rec (ahyp h hz.box) t
   unfold yT at *
-  linear_combination -(RV E z (t + 1) * OmV E z t) * hr
+  linear_combination (RV E z (t + 1) * OmV E z t) * hr
 
 /-- **The budget.** -/
 theorem budget (j : I) (t : ℕ) : cV E z j t + FV E z j (t + 1)
@@ -438,12 +430,15 @@ theorem budget (j : I) (t : ℕ) : cV E z j t + FV E z j (t + 1)
   unfold cV
   linear_combination h1
 
+omit [DecidableEq J] in
 theorem claims_clear (t : ℕ) : ∑ j, FV E z j t = KV E z t := by
   unfold FV; rw [← sum_mul, claimShare_sum (ahyp h hz.box), one_mul]
 
+omit [DecidableEq J] in
 theorem FV_zero (j : I) : FV E z j 0 = E.P.x0 j * E.P.K0 := by
   unfold FV; rw [claimShare_zero (ahyp h hz.box)]; rfl
 
+omit [DecidableEq J] in
 theorem shares_nonneg (j : I) (t : ℕ) : 0 ≤ claimShare E.P E.ℓ (aP z) j t :=
   claimShare_nonneg (ahyp h hz.box) h.patient_labour h.blo_nonneg h.β_lo h.β_hi h.bhi_lt_one
     h.start_claims j t
@@ -495,6 +490,7 @@ theorem slack_no_investment (t : ℕ) (hs : computeAt E.P (KV E z t) ≤ CV E z 
   have h2 : IV E z t = 0 := le_antisymm (h0 ▸ h1.2) h1.1
   exact ⟨h2, by rw [capacity_law, h2]; ring⟩
 
+omit [DecidableEq J] [Nonempty I] hz in
 /-- Useful investment never carries capacity past next date's demand. -/
 theorem useful_cap (t : ℕ) (hJ : 0 < useful E z t) {θ : ℝ} (h1 : θ ≤ 1) :
     (1 - E.dc) * CV E z t + θ * useful E z t / E.bc ≤ computeAt E.P (KV E z (t + 1)) := by

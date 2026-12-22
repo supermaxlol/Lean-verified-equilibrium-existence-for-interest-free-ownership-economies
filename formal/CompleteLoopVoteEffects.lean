@@ -112,7 +112,7 @@ theorem owners_keep_scarce (t : ℕ) (hJ : 0 < useful E z t) {S : Finset I}
   push Not at hge
   have hθ := (hc.box t).2.2.1
   have hcap := capNext_path hc.invest t
-  have hle := useful_cap h hc t hJ hθ.2
+  have hle := useful_cap h t hJ hθ.2
   change capNext E z t (z t 2) ≤ _ at hle
   have hCD : capNext E z t (z t 2) = computeAt E.P (KV E z (t + 1)) :=
     le_antisymm hle (hcap ▸ hge)
@@ -215,8 +215,8 @@ theorem workers_build_full (t : ℕ) (hJ : 0 < useful E z t) {S : Finset I}
   have hb := h.bc_pos
   have hC1 := capNext_pos h hc t (zero_le_one)
   have hC2 := capNext_pos h hc t hθ.1
-  have hD1 := useful_cap h hc t hJ (le_refl (1 : ℝ))
-  have hD2 := useful_cap h hc t hJ hθ.2
+  have hD1 := useful_cap h t hJ (le_refl (1 : ℝ))
+  have hD2 := useful_cap h t hJ hθ.2
   change capNext E z t 1 ≤ _ at hD1
   change capNext E z t (z t 2) ≤ _ at hD2
   have hR := RV_pos h hc (t + 1)

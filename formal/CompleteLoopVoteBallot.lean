@@ -68,6 +68,7 @@ theorem planU_lt_iff {β : ℝ} (hβ : 0 < β) (hβ1 : β < 1) {R : ℕ → ℝ}
     unfold planU util
     rw [sum_mul, ← sum_add_distrib]
     refine sum_congr rfl fun s _ => ?_
+    simp only
     have hp : 0 < ∏ r ∈ range s, β * R r := prod_pos fun r _ => mul_pos hβ (hR r)
     have h1 : 0 < (1 - β) * ∏ r ∈ range s, β * R r := mul_pos (by linarith) hp
     rw [show (1 - β) * (X * ∏ r ∈ range s, β * R r) = X * ((1 - β) * ∏ r ∈ range s, β * R r) by ring,
@@ -130,7 +131,7 @@ end Defs
 /-- The tangent bound for a concave power. -/
 theorem rpow_tangent {g x y : ℝ} (hg : 0 < g) (hg1 : g < 1) (hx : 0 < x) (hy : 0 < y) :
     y ^ g ≤ x ^ g + g * x ^ (g - 1) * (y - x) := by
-  have h1 := Real.rpow_one_add_le_one_add_mul_self (s := y / x - 1)
+  have h1 := _root_.rpow_one_add_le_one_add_mul_self (s := y / x - 1)
     (by have := div_pos hy hx; linarith) hg.le hg1.le
   rw [show 1 + (y / x - 1) = y / x by ring, Real.div_rpow hy.le hx.le] at h1
   have hxg := Real.rpow_pos_of_pos hx g
@@ -192,6 +193,7 @@ theorem capNext_pos (t : ℕ) {θ : ℝ} (hθ : 0 ≤ θ) : 0 < capNext E z t θ
   have h2 := div_nonneg (mul_nonneg hθ (useful_nonneg h hz t)) h.bc_pos.le
   unfold capNext; linarith
 
+omit h hz [DecidableEq J] [Nonempty I] in
 /-- With nothing useful to build, everyone is indifferent. -/
 theorem payI_flat (t : ℕ) (hJ : useful E z t = 0) (θ : ℝ) (j : I) :
     payI E z t θ j = payI E z t (z t 2) j := by
@@ -201,7 +203,7 @@ theorem payI_flat (t : ℕ) (hJ : useful E z t = 0) (θ : ℝ) (j : I) :
 theorem payI_le (t : ℕ) {θ : ℝ} (hθ : θ ∈ Set.Icc (0 : ℝ) 1) (j : I) :
     payI E z t θ j - payI E z t (z t 2) j ≤ (θ - z t 2) * (useful E z t * dI E z t j) := by
   rcases (useful_nonneg h hz t).eq_or_lt with hJ | hJ
-  · rw [payI_flat h hz t hJ.symm, ← hJ]; simp
+  · rw [payI_flat t hJ.symm, ← hJ]; simp
   · have hP := h.reg
     have hz2 := (hz.box t).2.2.1
     have hK := KV_pos h hz (t + 1)
@@ -210,8 +212,8 @@ theorem payI_le (t : ℕ) {θ : ℝ} (hθ : θ ∈ Set.Icc (0 : ℝ) 1) (j : I) 
     have hC0 := capNext_path hz.invest t
     have hC := capNext_pos h hz t hθ.1
     have hCz := CV_pos h hz (t + 1)
-    have hD := useful_cap h hz t hJ hθ.2
-    have hDz := useful_cap h hz t hJ hz2.2
+    have hD := useful_cap h t hJ hθ.2
+    have hDz := useful_cap h t hJ hz2.2
     change capNext E z t θ ≤ _ at hD
     change capNext E z t (z t 2) ≤ _ at hDz
     have hbse := bse_pos hP hK
