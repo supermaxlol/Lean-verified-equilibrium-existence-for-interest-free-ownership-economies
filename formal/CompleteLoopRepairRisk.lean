@@ -3,7 +3,7 @@ Copyright (c) 2026 Shehzad Ahmed. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Author: Shehzad Ahmed
 -/
-import CompleteLoopOneChain
+import CompleteLoopCapitalRange
 import CompleteLoopDisturbanceLaw
 import CompleteLoopTree
 import StochasticComputeSolvency
@@ -70,14 +70,17 @@ financing is closed until a later levy covers the cost again.
   covers the cost of its last shock. At a closed node a household carries out
   at most the undepreciated part of the claims it brought in. Both plug into
   `TreeEcon`: the chances as `ProbWeights`, the closure as its switch `κ`.
-- `risk_chain` (**PROVED**): with a levy plan fixed by date, one equilibrium
+- `risk_chain` (**PROVED**): from conditions on technology, patience and the
+  levy alone (`CompleteLoopCapitalRange.Plain`, no assumed capital range), and
+  with a levy plan fixed by date, one equilibrium
   capital path serves every shock path. The economy's links hold on it at
   every date, and the whole milestone chain holds up to date `n` with exactly
   the survival chance.
-- `risk_witness`, `certain_witness`, `reopen_witness`: the one-chain witness
-  economy under a history-dependent law that cuts the budget with chance
-  `1/4`. A levy of 150 gives survival `(3/4)^n` and failure in the long run.
-  A levy of 200 gives the whole chain forever with probability one. After a
+- `risk_witness`, `certain_witness`, `reopen_witness`: an economy with yearly
+  numbers under a history-dependent law that cuts the budget with chance
+  `1/4`. A levy of 150 costs 1.5% of output and gives survival `(3/4)^n` and
+  failure in the long run. A levy of 200 costs 2% and gives the whole chain
+  forever with probability one. Safety costs half a percent of output. After a
   cut the levy of 150 reopens financing at the next quiet date.
 - `tree_witness`: a two-shock tree where the law gives the weights, the node
   after a cut is closed, and its limit binds.
@@ -108,12 +111,13 @@ financing is closed until a later levy covers the cost again.
 - **The limit needs `δ < 1` to be of use.** With full depreciation a closed node
   carries nothing out, so its children have no capital and no income.
 - `nodeProb_weights` needs every shock to have a positive chance at every
-  history. `tree_witness` has two shocks and fits. The laws on all eight
-  disturbances in the other witnesses give some shocks chance zero and do not.
+  history. `restrictLaw_spec` drops shocks that are never drawn. A law whose
+  possible shocks change with the history, like `cutLaw`, still does not fit.
 - The levy rule is given. Votes are to set it.
 - In `risk_chain` the levy plan depends on the date only. A levy that reacts
   to past shocks moves net wages with them, and so needs the event tree too.
-- The capital range of `OHyp` is still assumed, as in the one chain.
+- The limits of `CompleteLoopCapitalRange` carry over: the range is proved to
+  exist and not computed, and curvature one and zero depreciation are left out.
 -/
 
 namespace CompleteLoopRepairRisk
@@ -1051,6 +1055,28 @@ theorem closed_total {I : Type*} [Fintype I] {E : TreeEcon (Hist S T) I}
   rw [mul_sum]
   exact sum_le_sum fun j _ => closed_claims hκ (ha j) hn
 
+/-- The law on the shocks in `A`, for a law that draws only those. -/
+def restrictLaw (P : List S → S → ℝ) (A : Finset S) (h : List A) (s : A) : ℝ :=
+  P (h.map Subtype.val) s
+
+/-- **Shocks that are never drawn can be dropped (PROVED).** If the law gives
+positive chance to the shocks in `A` and none to the others, its restriction
+to `A` is positive everywhere and sums to one, as `nodeProb_weights` asks. -/
+theorem restrictLaw_spec [Fintype S] {P : List S → S → ℝ} (hP1 : ∀ h, ∑ s, P h s = 1)
+    {A : Finset S} (hin : ∀ h, ∀ s ∈ A, 0 < P h s) (hout : ∀ h, ∀ s ∉ A, P h s = 0) :
+    (∀ h s, 0 < restrictLaw P A h s) ∧ ∀ h, ∑ s, restrictLaw P A h s = 1 := by
+  refine ⟨fun h s => hin _ _ s.2, fun h => ?_⟩
+  rw [← hP1 (h.map Subtype.val), ← sum_subset (subset_univ A) fun s _ hs => hout _ s hs]
+  exact sum_coe_sort A fun s => P (h.map Subtype.val) s
+
+/-- The institution's state does not notice the restriction. -/
+theorem stateAt_restrict (A : Finset S) (h : List A) :
+    stateAt (fun s : A => e s) x0 (fun h x => f (h.map Subtype.val) x) h
+      = stateAt e x0 f (h.map Subtype.val) := by
+  induction h with
+  | nil => rfl
+  | cons s h ih => simp only [stateAt, List.map_cons, ih]
+
 /-- **NEGATIVE: full depreciation.** With `dep = 1` a closed node carries
 nothing out, so its children start with no claims. -/
 theorem full_depreciation_NEGATIVE {I : Type*} {E : TreeEcon (Hist S T) I}
@@ -1106,7 +1132,7 @@ end TreeJoin
 section Chain
 
 open CompleteLoopOneChain CompleteLoopRationed CompleteLoopJoins CompleteLoopSavingWorkers
-  CompleteLoopProduction
+  CompleteLoopProduction CompleteLoopCapitalRange
   EndogenousLoopGaps
 
 variable {I κ J : Type*} [Fintype I] [Fintype κ] [Fintype J] [DecidableEq J]
@@ -1116,11 +1142,19 @@ variable {I κ J : Type*} [Fintype I] [Fintype κ] [Fintype J] [DecidableEq J]
 def levyOn (ω : ℕ → S) (t : ℕ) : ℕ :=
   f (prefixList t ω) (stateAt e x0 f (prefixList t ω))
 
-/-- The links on the economy's side at date `t`: the levy escrowed by
-ownership share, the levy as a share `u` of output per unit of funding,
+/-- What household `j` owes under the single chain's wage levy: its labour
+share of the levy. -/
+noncomputable def owedL (E : Econ I κ J) (u : ℝ) (lev : ℕ) (L : ℕ → ℝ) (j : I) (t : ℕ) : ℝ :=
+  E.ℓ j * (u * lev * outR E.P (L t))
+
+/-- The links on the economy's side at date `t`: what each household owes,
+never negative, adding up to the levy, and taken out of its gross wages to
+give its net wages; the levy as a share `u` of output per unit of funding,
 compute at its market price, positive net wages and goods balance. -/
 def EconLinks (E : Econ I κ J) (u : ℝ) (lev : ℕ) (L : ℕ → ℝ) (t : ℕ) : Prop :=
-  (∑ j, FjL E L j t / L t * (u * lev * outR E.P (L t)) = u * lev * outR E.P (L t)) ∧
+  ((∀ j, 0 ≤ owedL E u lev L j t) ∧ ∑ j, owedL E u lev L j t = u * lev * outR E.P (L t) ∧
+    ∀ j, E.ℓ j * WwL E L t
+      = E.ℓ j * ((1 - E.P.α - E.P.γ) * outR E.P (L t)) - owedL E u lev L j t) ∧
   E.lam t = u * lev ∧
   (ClearsAt E.P (L t) (clearPC E.P (L t)).1 (clearPC E.P (L t)).2 ∧
     (clearPC E.P (L t)).1 * (clearPC E.P (L t)).2 = E.P.γ * outR E.P (L t) ∧
@@ -1160,35 +1194,38 @@ theorem instLinks_iff (ω : ℕ → S) (t : ℕ) :
 
 /-- The economy's links hold at every date when its levy share is the levy
 that was set, whatever happens to the institution. -/
-theorem econLinks_of {E : Econ I κ J} {m M ρlo k lbar : ℝ} (H : OHyp E m M ρlo k lbar)
-    (hY : E.Y = outR E.P) {L : ℕ → ℝ} (hP : OneProps E L) {u : ℝ} {lev t : ℕ}
-    (hlam : E.lam t = u * lev) : EconLinks E u lev L t := by
+theorem econLinks_of {E : Econ I κ J} {lbar : ℝ} (H : Plain E lbar) {L : ℕ → ℝ}
+    (hP : OneProps E L) {u : ℝ} {lev t : ℕ} (hlam : E.lam t = u * lev) :
+    EconLinks E u lev L t := by
   obtain ⟨-, -, hall⟩ := hP
-  obtain ⟨hK, hclear, -, -, -, hgoods, -, -⟩ := hall t
-  have hαγ : E.P.α + E.P.γ < 1 := by linarith [H.levy, lbar_nonneg H]
-  obtain ⟨hc, -, -, hnn, hrent⟩ := clearing_at H.r.base.reg hK
-  refine ⟨?_, hlam, ⟨hc, compute_share H.r.base.reg hαγ hK, hnn, hrent⟩, ?_, ?_⟩
-  · rw [← Finset.sum_mul, ← Finset.sum_div, hclear, div_self hK.ne', one_mul]
-  · unfold WwL fL fR capI
-    rw [hY]
-    have := mul_pos (by linarith [gap_pos H t] : 0 < 1 - E.P.γ - E.lam t - E.P.α)
-      (outR_pos H.r.base.reg hK)
-    nlinarith
-  · rw [compute_share H.r.base.reg hαγ hK, hgoods]
+  obtain ⟨hK, -, -, -, -, hgoods, -, -⟩ := hall t
+  have hY := H.out
+  have hout := outR_pos H.reg hK
+  obtain ⟨hc, -, -, hnn, hrent⟩ := clearing_at H.reg hK
+  refine ⟨⟨fun j => ?_, ?_, fun j => ?_⟩, hlam,
+    ⟨hc, compute_share H.reg H.shares hK, hnn, hrent⟩, H.toPrim.wg_pos t hK, ?_⟩
+  · unfold owedL
+    rw [← hlam]
+    exact mul_nonneg (H.ℓ_nonneg j) (mul_nonneg (H.lam_nonneg t) hout.le)
+  · unfold owedL
+    rw [← Finset.sum_mul, H.ℓ_sum, one_mul]
+  · unfold owedL WwL fL fR capI
+    rw [hY, hlam]
+    ring
+  · rw [compute_share H.reg H.shares hK, hgoods]
     unfold fL fR
     rw [hY, hlam]
     ring
 
 /-- **The old chain is the special case (PROVED).** Under the Stage 1862
-levy, the chain under risk on a shock path is the core's `OneChainAt` on
-that path's disturbances. -/
-theorem riskChain_maintenance {E : Econ I κ J} {m M ρlo k lbar : ℝ} (H : OHyp E m M ρlo k lbar)
-    (hY : E.Y = outR E.P) {u : ℝ} (ω : ℕ → S) (hlam : E.lam = lamI u x0 fun k => e (ω k))
+levy, the chain under risk on a shock path holds together with the core's
+`OneChainAt` on that path's disturbances. -/
+theorem riskChain_maintenance {E : Econ I κ J} {lbar : ℝ} (H : Plain E lbar)
+    {u : ℝ} (ω : ℕ → S) (hlam : E.lam = lamI u x0 fun k => e (ω k))
     (hx0 : InstitutionalViability x0) {L : ℕ → ℝ} (hP : OneProps E L) (t : ℕ) :
     RiskChainAt e x0 maintenanceRule E u ω L t ∧ OneChainAt E u x0 (fun k => e (ω k)) L t := by
   have hs := (maintenance_eq_instPath (e := e) (x0 := x0) ω t).2
-  refine ⟨⟨econLinks_of H hY hP ?_, (instLinks_iff ω t).2 ?_⟩,
-    chain_of_props H hY hlam hx0 hP t⟩
+  refine ⟨⟨econLinks_of H hP ?_, (instLinks_iff ω t).2 ?_⟩, chain_of_plain H hlam hx0 hP t⟩
   · rw [hlam]
     unfold lamI levyOn
     rw [hs]
@@ -1196,19 +1233,20 @@ theorem riskChain_maintenance {E : Econ I κ J} {m M ρlo k lbar : ℝ} (H : OHy
   · rw [hs]
     exact instPath_viable x0 hx0 _ t
 
-/-- **The milestone chain under risk (PROVED).** The levy plan `g` fixes
-each date's levy before any shock. Then one equilibrium capital path serves
-every shock path. The economy's links hold on it at every date. The whole
-chain holds up to date `n` exactly when no repair has failed, which has the
-survival chance, and it holds forever for sure exactly when the levy covers
-the largest cost with positive chance at every reachable history. Households
-plan here as if financing stays open. -/
+/-- **The milestone chain under risk (PROVED).** The conditions are on
+technology, patience and the levy alone (`Plain`); the capital range comes
+out of the proof. The levy plan `g` fixes each date's levy before any shock.
+Then one equilibrium capital path serves every shock path. The economy's
+links hold on it at every date. The whole chain holds up to date `n` exactly
+when no repair has failed, which has the survival chance, and it holds
+forever for sure exactly when the levy covers the largest cost with positive
+chance at every reachable history. Households plan here as if financing
+stays open. -/
 theorem risk_chain [Nonempty I] [Fintype S] [MeasurableSpace S] [MeasurableSingletonClass S]
-    {E : Econ I κ J} {m M ρlo k lbar : ℝ}
-    (H : OHyp E m M ρlo k lbar) (hY : E.Y = outR E.P) {u : ℝ} (g : ℕ → ℕ)
+    {E : Econ I κ J} {lbar : ℝ} (H : Plain E lbar) {u : ℝ} (g : ℕ → ℕ)
     (hlam : E.lam = fun t => u * g t) (hx0 : InstitutionalViability x0)
     {P : List S → S → ℝ} (hP0 : ∀ h s, 0 ≤ P h s) (hP1 : ∀ h, ∑ s, P h s = 1) :
-    ∃ L : ℕ → ℝ, IsOneEq E L m M ∧ OneProps E L ∧
+    ∃ m M s0 L, 0 < m ∧ m ≤ E.P.K0 ∧ E.P.K0 ≤ M ∧ s0 < 1 ∧ RangeClosed E m M s0 L ∧
       (∀ t, EconLinks E u (g t) L t) ∧
       (∀ (ω : ℕ → S) n, (∀ t ≤ n, RiskChainAt e x0 (fun h _ => g h.length) E u ω L t) ↔
         Unbroken e x0 (fun h _ => g h.length) (prefixList n ω)) ∧
@@ -1217,9 +1255,13 @@ theorem risk_chain [Nonempty I] [Fintype S] [MeasurableSpace S] [MeasurableSingl
         = surv e x0 (fun h _ => g h.length) P n []) ∧
       (trajLaw P hP0 hP1 {ω | ∀ t, RiskChainAt e x0 (fun h _ => g h.length) E u ω L t} = 1 ↔
         ∀ h, Reach P h → worstCost e x0 (fun h _ => g h.length) P h ≤ g h.length) := by
-  obtain ⟨L, hEq, hP⟩ := one_chain_closes H
-  have hE : ∀ t, EconLinks E u (g t) L t := fun t =>
-    econLinks_of H hY hP (congrFun hlam t)
+  obtain ⟨m, M, s0, L, h1, h2, h3, h4, hR⟩ := one_chain_from_primitives H.toPrim H.δ_pos
+    (by rw [H.out]; exact outR_ratio_zero H.reg H.shares)
+    (by rw [H.out]; exact outR_ratio_inf H.reg H.shares)
+  have hE : ∀ t, EconLinks E u (g t) L t := fun t => by
+    have H' : Plain (withCap E s0) lbar := ⟨H.reg, H.out, H.δ_pos, H.β_lt_one, H.σ_pos,
+      H.σ_ne_one, H.ℓ_nonneg, H.ℓ_sum, H.lam_nonneg, H.lam_le, H.levy⟩
+    exact econLinks_of H' (hR s0 le_rfl h4).2.1 (congrFun hlam t)
   have hiff : ∀ (ω : ℕ → S) t, RiskChainAt e x0 (fun h _ => g h.length) E u ω L t ↔
       InstitutionalViability (stateAt e x0 (fun h _ => g h.length) (prefixList t ω)) := by
     intro ω t
@@ -1228,7 +1270,7 @@ theorem risk_chain [Nonempty I] [Fintype S] [MeasurableSpace S] [MeasurableSingl
     show EconLinks E u (g (prefixList t ω).length) L t ∧ _ ↔ _
     rw [prefixList_length]
     exact and_iff_right (hE t)
-  refine ⟨L, hEq, hP, hE, fun ω n => ?_, fun n => ?_, ?_⟩
+  refine ⟨m, M, s0, L, h1, h2, h3, h4, hR, hE, fun ω n => ?_, fun n => ?_, ?_⟩
   · simp only [hiff]; exact (unbroken_iff hx0 ω n).symm
   · simp only [hiff]; exact survival_chance hP0 hP1 hx0 n
   · simp only [hiff]; exact certain_iff hP0 hP1 hx0
@@ -1287,7 +1329,7 @@ end Negatives
 
 section Witness
 
-open CompleteLoopOneChain CompleteLoopRationed CompleteLoopSavingWorkers
+open CompleteLoopOneChain CompleteLoopRationed CompleteLoopCapitalRange
 
 /-- The shock without a cost after a history: drift of the common standard,
 unless the last shock was one. -/
@@ -1382,40 +1424,61 @@ theorem wit_failChance {c : ℝ} (f : LevyRule Disturbance) {h} (hr : Reach (cut
   rw [mul_one, mul_zero, add_zero] at h1
   exact Eq.trans (sum_congr rfl fun d _ => by split_ifs <;> simp) h1
 
-/-- The witness economy: `witE` with a levy share of `1/8` at every date. -/
-noncomputable def witR : Econ (Fin 2) (Fin 1) (Fin 1) := witE fun _ => Disturbance.none
+/-- **The witness economy**: the capital range file's yearly numbers
+(`CompleteLoopCapitalRange.ordP`), with a flat levy of `n`. One unit of
+funding costs `1/10000` of output, whatever `n` is, so economies with
+different `n` differ in the levy alone. -/
+noncomputable def witR (n : ℕ) : Econ (Fin 2) (Fin 1) (Fin 1) where
+  P := ordP
+  σ := fun _ => 2
+  ℓ := fun _ => 1 / 2
+  Y := outR ordP
+  lam := fun _ => 1 / 10000 * n
+  shi := 0
 
-theorem witR_ohyp : OHyp witR (1 / 262144) 256 (1 / 65) (1 / 6) (1 / 8) :=
-  witE_ohyp fun _ => by decide
-
-theorem witR_lam : witR.lam = fun _ => 1 / 8 := witY_lamI fun _ => by decide
+theorem witR_plain {n : ℕ} (hn : n ≤ 200) : Plain (witR n) (1 / 50) where
+  reg := ordP_regular
+  out := rfl
+  δ_pos := by norm_num [witR, ordP]
+  β_lt_one := fun j => by fin_cases j <;> norm_num [witR, ordP]
+  σ_pos := fun _ => by norm_num [witR]
+  σ_ne_one := fun _ => by norm_num [witR]
+  ℓ_nonneg := fun _ => by norm_num [witR]
+  ℓ_sum := by simp [witR]
+  lam_nonneg := fun _ => by show (0 : ℝ) ≤ 1 / 10000 * n; positivity
+  lam_le := fun _ => by
+    have h : (n : ℝ) ≤ 200 := by exact_mod_cast hn
+    show (1 / 10000 : ℝ) * n ≤ 1 / 50
+    linarith
+  levy := by norm_num [witR, ordP]
 
 theorem quarter0 : (0 : ℝ) ≤ 1 / 4 := by norm_num
 theorem quarter1 : (1 : ℝ) / 4 ≤ 1 := by norm_num
 
 /-- **Witness with a chance of failure.** A history-dependent law that cuts
-the budget with chance `1/4`, and a levy of 150, an eighth of output. The
-mild shock costs at most 100 and the cut 200. One equilibrium path of the
-one-chain economy serves every shock path, the chain holds up to date `n`
-with chance `(3/4)^n`, and it holds forever with probability zero. -/
+the budget with chance `1/4`, and a levy of 150, which costs 1.5% of output.
+The mild shock costs at most 100 and the cut 200. One equilibrium path of the
+yearly economy serves every shock path, the chain holds up to date `n` with
+chance `(3/4)^n`, and it holds forever with probability zero. -/
 theorem risk_witness :
-    ∃ L : ℕ → ℝ, IsOneEq witR L (1 / 262144) 256 ∧ OneProps witR L ∧
-      (∀ t, EconLinks witR (1 / 1200) 150 L t) ∧
+    ∃ m M s0 L, 0 < m ∧ m ≤ 64 ∧ 64 ≤ M ∧ s0 < 1 ∧ RangeClosed (witR 150) m M s0 L ∧
+      (∀ t, EconLinks (witR 150) (1 / 10000) 150 L t) ∧
       (∀ n, (trajLaw (cutLaw (1 / 4)) (cutLaw_nonneg quarter0 quarter1) (cutLaw_sum _)
         {ω | ∀ t ≤ n, RiskChainAt id canonicalInstitutionalState (fun _ _ => 150)
-          witR (1 / 1200) ω L t}).toReal = (3 / 4) ^ n) ∧
+          (witR 150) (1 / 10000) ω L t}).toReal = (3 / 4) ^ n) ∧
       trajLaw (cutLaw (1 / 4)) (cutLaw_nonneg quarter0 quarter1) (cutLaw_sum _)
         {ω | ∀ t, RiskChainAt id canonicalInstitutionalState (fun _ _ => 150)
-          witR (1 / 1200) ω L t} = 0 := by
+          (witR 150) (1 / 10000) ω L t} = 0 := by
   have hv := canonical_institutional_viability
   have hfc : ∀ h, Reach (cutLaw (1 / 4)) h →
       Unbroken id canonicalInstitutionalState (fun _ _ => 150) h →
       failChance id canonicalInstitutionalState (fun _ _ => 150) (cutLaw (1 / 4)) h = 1 / 4 :=
     fun h hr hU => wit_failChance _ hr ((wit_mild _ hr hU).trans (by norm_num)) (by norm_num)
-  obtain ⟨L, h1, h2, h3, -, h5, -⟩ := risk_chain (e := id) (x0 := canonicalInstitutionalState)
-    (u := 1 / 1200) witR_ohyp rfl (fun _ => 150) (by rw [witR_lam]; norm_num) hv
+  obtain ⟨m, M, s0, L, a1, a2, a3, a4, h2, h3, -, h5, -⟩ := risk_chain (e := id)
+    (x0 := canonicalInstitutionalState) (u := 1 / 10000) (witR_plain (n := 150) (by norm_num))
+    (fun _ => 150) rfl hv
     (cutLaw_nonneg quarter0 quarter1) (cutLaw_sum (1 / 4))
-  refine ⟨L, h1, h2, h3, fun n => ?_, ?_⟩
+  refine ⟨m, M, s0, L, a1, a2, a3, a4, h2, h3, fun n => ?_, ?_⟩
   · rw [h5 n]
     have hle := surv_le (cutLaw_nonneg quarter0 quarter1) (cutLaw_sum (1 / 4)) quarter1
       (fun h hr hU => (hfc h hr hU).ge) n [] trivial trivial
@@ -1427,22 +1490,37 @@ theorem risk_witness :
       (cutLaw_nonneg quarter0 quarter1) (cutLaw_sum (1 / 4)) hv
       (by norm_num : (0 : ℝ) < 1 / 4) quarter1 fun h hr hU => (hfc h hr hU).ge
     have hsub : {ω : ℕ → Disturbance | ∀ t, RiskChainAt id canonicalInstitutionalState
-        (fun _ _ => 150) witR (1 / 1200) ω L t} ⊆ {ω | ∀ t, InstitutionalViability
+        (fun _ _ => 150) (witR 150) (1 / 10000) ω L t} ⊆ {ω | ∀ t, InstitutionalViability
           (stateAt id canonicalInstitutionalState (fun _ _ => 150) (prefixList t ω))} :=
       fun ω hω t => (instLinks_iff ω t).1 (hω t).2
     exact measure_mono_null hsub h0
 
-/-- **Witness of certain survival.** With the same shocks, the levy 200
-covers the largest cost. The whole chain holds forever with probability one. -/
+/-- **Witness of certain survival, and its price.** The same economy and the
+same shocks with a levy of 200, which costs 2% of output. It covers the
+largest cost, so the whole chain holds forever with probability one. The
+price is half a percent of output: at any capital, the first date's
+included, households are left with `1/200` of output less than under the
+levy of 150. -/
 theorem certain_witness :
-    ∃ L : ℕ → ℝ, IsOneEq witR L (1 / 262144) 256 ∧ OneProps witR L ∧
+    (∃ m M s0 L, 0 < m ∧ m ≤ 64 ∧ 64 ≤ M ∧ s0 < 1 ∧ RangeClosed (witR 200) m M s0 L ∧
       trajLaw (cutLaw (1 / 4)) (cutLaw_nonneg quarter0 quarter1) (cutLaw_sum _)
         {ω | ∀ t, RiskChainAt id canonicalInstitutionalState (fun _ _ => 200)
-          witR (1 / 1600) ω L t} = 1 := by
-  obtain ⟨L, h1, h2, -, -, -, h6⟩ := risk_chain (e := id) (x0 := canonicalInstitutionalState)
-    (u := 1 / 1600) witR_ohyp rfl (fun _ => 200) (by rw [witR_lam]; norm_num)
-    canonical_institutional_viability (cutLaw_nonneg quarter0 quarter1) (cutLaw_sum (1 / 4))
-  refine ⟨L, h1, h2, h6.2 fun h hr => (worst_le_iff (f := fun _ _ => 200) h).2 fun s hs => ?_⟩
+          (witR 200) (1 / 10000) ω L t} = 1) ∧
+    ∀ t K, 0 < K → fR (witR 200) t K = fR (witR 150) t K - outR ordP K / 200 ∧
+      fR (witR 200) t K < fR (witR 150) t K := by
+  constructor
+  swap
+  · intro t K hK
+    have hpos := outR_pos ordP_regular hK
+    have he : fR (witR 200) t K = fR (witR 150) t K - outR ordP K / 200 := by
+      simp only [fR, witR]; push_cast; ring
+    exact ⟨he, by rw [he]; linarith⟩
+  obtain ⟨m, M, s0, L, a1, a2, a3, a4, h2, -, -, -, h6⟩ := risk_chain (e := id)
+    (x0 := canonicalInstitutionalState) (u := 1 / 10000) (witR_plain (n := 200) le_rfl)
+    (fun _ => 200) rfl canonical_institutional_viability
+    (cutLaw_nonneg quarter0 quarter1) (cutLaw_sum (1 / 4))
+  refine ⟨m, M, s0, L, a1, a2, a3, a4, h2,
+    h6.2 fun h hr => (worst_le_iff (f := fun _ _ => 200) h).2 fun s hs => ?_⟩
   show repairCost (stateAt id canonicalInstitutionalState (fun _ _ => 200) h) s ≤ 200
   rcases cutLaw_support hs with rfl | rfl
   · rw [wit_cut _ hr]
@@ -1652,6 +1730,8 @@ end CompleteLoopRepairRisk
 #print axioms CompleteLoopRepairRisk.nodeKappa_child
 #print axioms CompleteLoopRepairRisk.closed_claims
 #print axioms CompleteLoopRepairRisk.closed_total
+#print axioms CompleteLoopRepairRisk.restrictLaw_spec
+#print axioms CompleteLoopRepairRisk.stateAt_restrict
 #print axioms CompleteLoopRepairRisk.full_depreciation_NEGATIVE
 #print axioms CompleteLoopRepairRisk.nodeProb_weights
 #print axioms CompleteLoopRepairRisk.instLinks_iff
@@ -1671,8 +1751,7 @@ end CompleteLoopRepairRisk
 #print axioms CompleteLoopRepairRisk.wit_cut
 #print axioms CompleteLoopRepairRisk.wit_mild
 #print axioms CompleteLoopRepairRisk.wit_failChance
-#print axioms CompleteLoopRepairRisk.witR_ohyp
-#print axioms CompleteLoopRepairRisk.witR_lam
+#print axioms CompleteLoopRepairRisk.witR_plain
 #print axioms CompleteLoopRepairRisk.quarter0
 #print axioms CompleteLoopRepairRisk.quarter1
 #print axioms CompleteLoopRepairRisk.risk_witness

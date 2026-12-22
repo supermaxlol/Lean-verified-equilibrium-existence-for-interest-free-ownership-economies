@@ -33,10 +33,10 @@ A failure closes financing until a later levy covers the cost again.
 | `maintenance_eq_instPath`, `riskChain_maintenance` | The old always-repaired model is the special case where the levy always covers the cost. The state is exactly `instPath`. |
 | `cap_closed`, `cap_unbroken`, `cap_first_failure` | While financing is closed no new claims are issued and capital only wears out. Capital follows the equilibrium path until the first failure, which takes it off that path. |
 | `nodeProb_weights`, `histProb_traj`, `nodeOpen_child`, `nodeKappa_child`, `closed_claims`, `closed_total` | The same objects on the households' tree of shock histories (`CompleteLoopTree.Hist`). Node chances add up over the next shock. A node is open exactly when the levy set at its parent covers the cost of its last shock. At a closed node a household carries out at most the undepreciated part of the claims it brought in. Both plug into `TreeEcon`, as `ProbWeights` and the switch `κ`. |
-| `risk_chain` | With a levy plan fixed by date, one equilibrium capital path serves every shock path. The economy's links hold on it at every date. The whole milestone chain holds up to date `n` with exactly the survival chance. |
+| `risk_chain` | From conditions on technology, patience and the levy alone (`Plain`), with no assumed capital range. With a levy plan fixed by date, one equilibrium capital path serves every shock path. The economy's links hold on it at every date, with each household owing its labour share of the levy out of its wages. The whole milestone chain holds up to date `n` with exactly the survival chance. |
 | `below_mean_can_fail` | A levy below the expected cost fails with positive chance (Stage 1192). |
-| `risk_witness` | The one-chain witness economy, a law that depends on the history and cuts the budget with chance `1/4`, and a levy of 150. The chain survives to date `n` with chance `(3/4)^n` and fails in the long run with probability one. |
-| `certain_witness` | The same shocks with a levy of 200. The whole chain holds forever with probability one. |
+| `risk_witness` | An economy with yearly numbers, a law that depends on the history and cuts the budget with chance `1/4`, and a levy of 150, or 1.5% of output. The chain survives to date `n` with chance `(3/4)^n` and fails in the long run with probability one. |
+| `certain_witness` | The same economy and shocks with a levy of 200, or 2% of output. The whole chain holds forever with probability one. At any capital households are left with half a percent of output less. |
 | `reopen_witness` | A cut under the levy 150 closes financing. The same levy reopens it at the next quiet date. |
 | `tree_witness` | A tree with two shocks and the levy 150. The law gives `ProbWeights`, the node after a cut is closed, and its limit binds: half a unit can leave it, a full unit can leave the open node. |
 | `full_depreciation_NEGATIVE` | With full depreciation a closed node carries nothing out. |
@@ -51,12 +51,13 @@ A failure closes financing until a later levy covers the cost again.
 - The limit at a closed node is a rule for each household. The institution only blocks new claims, so
   trade in existing claims is left out here. The limit needs depreciation below one: with full
   depreciation a closed node carries nothing out, and its children have no capital and no income.
-- `nodeProb_weights` needs every shock to have a positive chance at every history. `tree_witness`
-  has two shocks and fits. The laws on all eight disturbances give some shocks chance zero and do not.
+- `nodeProb_weights` needs every shock to have a positive chance at every history. `restrictLaw_spec`
+  drops shocks that are never drawn. A law whose possible shocks change with the history still does not fit.
 - The levy rule is given until votes set it.
 - In `risk_chain` the levy plan depends on the date only. A levy that reacts to past shocks moves net
   wages, so it needs the event tree too.
-- The capital range is still assumed, as in the one chain.
+- The limits of `CompleteLoopCapitalRange` carry over: the range is proved to exist and not computed,
+  and curvature one and zero depreciation are left out.
 
 Builds on: Stages 1192, 1834, 1861 and 1862, `EndogenousLoopClosure`, `CompleteLoopDisturbanceLaw`,
-`CompleteLoopOneChain`, and OWRV's `InfiniteSurvival`.
+`CompleteLoopOneChain`, `CompleteLoopCapitalRange`, `CompleteLoopTree`, and OWRV's `InfiniteSurvival`.

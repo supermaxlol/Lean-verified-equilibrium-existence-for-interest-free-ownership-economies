@@ -17,7 +17,7 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
   "module_count": 1914,
-  "audited_endpoints": 19456,
+  "audited_endpoints": 19457,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -41202,9 +41202,9 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_REPAIR_RISK",
       "source": "formal/CompleteLoopRepairRisk.lean",
-      "source_sha256": "deb16c895120694a06b367abb14816f9476165192be657b1550bfe4becb267dd",
+      "source_sha256": "4dc979a5c889cfb1680dba0eeba244d0df34b1d94ac732bc79181a8dbe564ad9",
       "audit_log": "evidence/axioms/CompleteLoopRepairRisk.txt",
-      "audit_log_sha256": "222334b3e0fe989208b9f7c8e548e54ea2cddb6b0064df8d035ce0eb0771142a",
+      "audit_log_sha256": "90213a31b0c60649e152075ba717dd2919f52c6d52e8e760eb798455103dd787",
       "audited_declarations": [
         "CompleteLoopRepairRisk.sameCharter_refl",
         "CompleteLoopRepairRisk.sameCharter_disturbed",
@@ -41272,6 +41272,8 @@
         "CompleteLoopRepairRisk.nodeKappa_child",
         "CompleteLoopRepairRisk.closed_claims",
         "CompleteLoopRepairRisk.closed_total",
+        "CompleteLoopRepairRisk.restrictLaw_spec",
+        "CompleteLoopRepairRisk.stateAt_restrict",
         "CompleteLoopRepairRisk.full_depreciation_NEGATIVE",
         "CompleteLoopRepairRisk.nodeProb_weights",
         "CompleteLoopRepairRisk.instLinks_iff",
@@ -41291,8 +41293,7 @@
         "CompleteLoopRepairRisk.wit_cut",
         "CompleteLoopRepairRisk.wit_mild",
         "CompleteLoopRepairRisk.wit_failChance",
-        "CompleteLoopRepairRisk.witR_ohyp",
-        "CompleteLoopRepairRisk.witR_lam",
+        "CompleteLoopRepairRisk.witR_plain",
         "CompleteLoopRepairRisk.quarter0",
         "CompleteLoopRepairRisk.quarter1",
         "CompleteLoopRepairRisk.risk_witness",
