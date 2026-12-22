@@ -1,0 +1,5 @@
+'CompleteLoopClaims.date_market_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopClaims.one_owner_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopClaims.price_tendsto_book_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopClaims.exchange_not_book_value_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopClaims.claims_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

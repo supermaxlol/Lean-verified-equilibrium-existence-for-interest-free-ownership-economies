@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 1897,
-  "audited_endpoints": 18720,
+  "module_count": 1899,
+  "audited_endpoints": 18751,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -40582,6 +40582,59 @@
         "CompleteLoopJoins.w4_rent_upkeep",
         "CompleteLoopJoins.w4_witness",
         "CompleteLoopJoins.w4_slack_NEGATIVE"
+      ],
+      "lint_warnings": 0
+    },
+    "CompleteLoopCRRADated": {
+      "stage": "LOOP",
+      "title": "COMPLETE_LOOP_C_R_R_A_DATED",
+      "source": "formal/CompleteLoopCRRADated.lean",
+      "source_sha256": "fa42d671577d6bf30e797f3b180d7dd421ec5e70835354a6474b2404f8face1e",
+      "audit_log": "evidence/axioms/CompleteLoopCRRADated.txt",
+      "audit_log_sha256": "33c4568fcc59fceaec84a51ac2f42b59660018a07d005c547bdd38af498e9e65",
+      "audited_declarations": [
+        "CompleteLoopCRRADated.kapT_eq",
+        "CompleteLoopCRRADated.kapT_pos",
+        "CompleteLoopCRRADated.rho_pos",
+        "CompleteLoopCRRADated.k_pos",
+        "CompleteLoopCRRADated.rho_le",
+        "CompleteLoopCRRADated.r_lt_one",
+        "CompleteLoopCRRADated.prodRho_nonneg",
+        "CompleteLoopCRRADated.prodRho_le",
+        "CompleteLoopCRRADated.summable_prodRho",
+        "CompleteLoopCRRADated.prodRho_succ",
+        "CompleteLoopCRRADated.z_rec",
+        "CompleteLoopCRRADated.z_bounds",
+        "CompleteLoopCRRADated.z_pos",
+        "CompleteLoopCRRADated.Acoef_pos",
+        "CompleteLoopCRRADated.root_eq",
+        "CompleteLoopCRRADated.hyp_at",
+        "CompleteLoopCRRADated.dated_crra_bellman",
+        "CompleteLoopCRRADated.sOpt_const",
+        "CompleteLoopCRRADated.negHyp",
+        "CompleteLoopCRRADated.neg_rho",
+        "CompleteLoopCRRADated.neg_rho0",
+        "CompleteLoopCRRADated.neg_rho_succ",
+        "CompleteLoopCRRADated.negR_one",
+        "CompleteLoopCRRADated.neg_z_succ",
+        "CompleteLoopCRRADated.neg_z0",
+        "CompleteLoopCRRADated.constant_rule_fails_NEGATIVE"
+      ],
+      "lint_warnings": 0
+    },
+    "CompleteLoopClaims": {
+      "stage": "LOOP",
+      "title": "COMPLETE_LOOP_CLAIMS",
+      "source": "formal/CompleteLoopClaims.lean",
+      "source_sha256": "3e34d24a3aa555ce8d3fbb66e0f6c640a7c5aaf8110389bc1a03af742a8758fa",
+      "audit_log": "evidence/axioms/CompleteLoopClaims.txt",
+      "audit_log_sha256": "e3bf9a149189d9b06b9a63763f8a69cff33c9052bb77f3fad23a71b1a21b91df",
+      "audited_declarations": [
+        "CompleteLoopClaims.date_market_exists",
+        "CompleteLoopClaims.one_owner_price",
+        "CompleteLoopClaims.price_tendsto_book_value",
+        "CompleteLoopClaims.exchange_not_book_value_NEGATIVE",
+        "CompleteLoopClaims.claims_witness"
       ],
       "lint_warnings": 0
     }
