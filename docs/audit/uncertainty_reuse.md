@@ -8,7 +8,7 @@ This page lists existing theorems only. It makes no claim about use in the compl
 
 ### `ratio_exists`
 
-File: `formal/CRRATree.lean`. Label: No Status line in file header.
+File: `formal/CRRATree.lean`. Label: PARTIAL, from `docs/stages/1112_CRRATree.md`.
 
 Exact Lean statement:
 
@@ -51,7 +51,7 @@ Assumptions: `H : Hyp A r f p β Rb`; `n : ℕ`.
 
 ### `markov_expected_units`
 
-File: `formal/MarkovGrowth.lean`. Label: No Status line in file header.
+File: `formal/MarkovGrowth.lean`. Label: PROVED, from `docs/stages/449_MarkovGrowth.md`.
 
 Exact Lean statement:
 
@@ -107,7 +107,7 @@ Assumptions: `E : Economy S I`; `hV : Valid E`.
 
 ### `crra_exists_unique`
 
-File: `formal/StateContingentCRRA.lean`. Label: No Status line in file header.
+File: `formal/StateContingentCRRA.lean`. Label: PROVED, from `docs/stages/477_StateContingentCRRA.md`.
 
 Exact Lean statement:
 
@@ -211,7 +211,7 @@ Assumptions: `a : MaintenanceLedger`; `freeCash obligation reserve : ℝ`; `hlin
 
 ### `low_states`
 
-File: `formal/RiskTransfer.lean`. Label: No Status line in file header.
+File: `formal/RiskTransfer.lean`. Label: PROVED, from `docs/stages/808_RiskTransfer.md`.
 
 Exact Lean statement:
 
@@ -224,7 +224,7 @@ Assumptions: `hα : 0 < α`; `hα1 : α ≤ 1`; `hr : 0 ≤ r`; `ht : r ≤ D / 
 
 ### `pool_funds_floor_iff`
 
-File: `formal/VoluntaryComputeRiskPool.lean`. Label: No Status line in file header.
+File: `formal/VoluntaryComputeRiskPool.lean`. Label: PARTIAL, from `docs/stages/1198_VoluntaryComputeRiskPool.md`.
 
 Exact Lean statement:
 
@@ -265,7 +265,7 @@ Assumptions: `R w a c : ℕ → ℝ`; `hβ : 0 < β`; `hR : ∀ t, 0 < R t`; `hw
 
 ### `hetero_crra_debt_traded`
 
-File: `formal/HeteroCRRADebt.lean`. Label: No Status line in file header.
+File: `formal/HeteroCRRADebt.lean`. Label: PARTIAL, from `docs/stages/354_HeteroCRRADebt.md`.
 
 Exact Lean statement:
 
