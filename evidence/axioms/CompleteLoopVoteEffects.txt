@@ -1,0 +1,8 @@
+'CompleteLoopVoteEffects.marginal_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopVoteEffects.split_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopVoteEffects.split_bottom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopVoteEffects.incNext_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopVoteEffects.owners_keep_scarce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopVoteEffects.workers_build_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopVoteEffects.full_meets_demand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopVoteEffects.levy_moves_to_capital' depends on axioms: [propext, Classical.choice, Quot.sound]

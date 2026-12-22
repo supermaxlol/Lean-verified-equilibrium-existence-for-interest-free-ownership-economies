@@ -1,6 +1,6 @@
 # Witnesses for the complete core
 
-Module: `CompleteLoopWitnesses.lean`. Author: Shehzad Ahmed.
+Module: `CompleteLoopWitnesses.lean`. Label: **PROVED** for witnesses and **NEGATIVE** for dropped-hypothesis results, copied from the per-result labels below. Author: Shehzad Ahmed.
 
 Concrete economies for the main theorems that the witness census found without one, and NEGATIVEs
 that drop one hypothesis each. Where a conclusion is long the witness is stated as the theorem's own
@@ -23,3 +23,7 @@ conclusion at the concrete economy (`type_of%`), so every hypothesis is discharg
 
 Not built: a witness for `knife_edge_forced_any_policy`, which needs the 1771 policy stock along a
 knife-edge path at every date. Not built either: a NEGATIVE for `crra_slack` without `DemandAtBand`.
+
+## Assumptions
+
+No headline theorem is stated in this file. It supplies witnesses and NEGATIVEs for headlines in other files.

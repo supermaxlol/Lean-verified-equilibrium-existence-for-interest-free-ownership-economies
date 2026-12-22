@@ -25,7 +25,14 @@ bounded human-wealth recursion is summed by `hasSum_of_rec`.
 | `no_borrowing` | No household borrows when all share one curvature, labour sits with the most patient, and each household with labour starts with claims of at least `ℓ_j (1 - 1/gmax)`. `FjL_nonneg_iff` gives the exact condition in general. |
 | `one_chain_milestone` | With rationed output and the institution's levy path, the milestone chain holds at every date on the same path: events, evidence, recognition, escrow by ownership share, levy financing, compute clearing and its rent, positive net wages, the viable institution, goods balance with the levy and compute. |
 | `one_chain_witness` | Two households with curvature 2, depreciation `1/2`, patience `1/8` and `1/4`, the second holding all the labour and `3/4` of the claims; no cost surge, so the levy share is `1/8` at every date. Applies `one_chain_milestone`, and gives a path where the worker holds strictly positive claims at every date. |
+| `patient_witness` | Patience `1/2` and `3/5`, curvature 2, depreciation `1/2`, the cap `shi = 9/10` above capital's share `2/3`, capital up to 4096. The conditions hold, no cap below capital's share can hold for this economy (`witQ_beyond_capital_share`), and `one_chain_milestone` applies. |
 | `patience_without_curvature_NEGATIVE` | Drop the shared curvature: at return 9, `σ = 1/2, β = 1/4` saves `9/16`, while `σ = 2, β = 1/2` saves `(1/18)^{1/2}`, less. The `no_borrowing` argument needs one curvature. |
+
+Existence and optimality now cover ordinary patience, but the no-borrowing result is weak there: its
+start condition uses the bound `gmax = 1/((1-shi) amin)`, which is 60 at `shi = 0.95`, `amin = 1/3`, so
+a household with labour must start with claims of about 98% of its labour share. The exact condition
+(`FjL_nonneg_iff`) uses the actual ratio at each date. The event tree, with no borrowing inside each
+household's choice, is the proper answer.
 
 Allowed levy paths: any path whose share stays at most `lbar`, with `α + γ + lbar < 1`.
 

@@ -62,7 +62,12 @@ constant on the capital range.
 - `no_borrowing` (**PROVED**): no household borrows when all share one
   curvature, labour sits with the most patient, and each household with
   labour starts with claims of at least `ℓ_j (1 - 1/gmax)`.
-  `FjL_nonneg_iff` gives the exact condition in general.
+  `FjL_nonneg_iff` gives the exact condition in general. At ordinary
+  patience this start condition is weak: with `shi = 0.95` and
+  `amin = 1/3`, `gmax = 60`, so a household with labour must start with
+  claims of about 98% of its labour share. That is a loose bound, not an
+  economic need; the exact condition uses the actual ratio of wealth to
+  capital income at each date.
 - `one_chain_milestone` (**PROVED**): with output `outR` (capacity-bound
   compute at its market price) and the institution's levy path `lamI`, the
   milestone chain holds at every date on the same path: events, evidence,
@@ -74,6 +79,11 @@ constant on the capital range.
   second holding all the labour and starting with `3/4` of the claims. It
   applies `one_chain_milestone`, and gives a path where that worker holds
   strictly positive claims at every date.
+- `patient_witness` (**PROVED**, non-vacuity of the wider conditions):
+  patience `1/2` and `3/5`, the cap `shi = 9/10` above capital's share
+  `2/3`. The conditions hold, no cap below capital's share can hold for
+  this economy (`witQ_beyond_capital_share`), and `one_chain_milestone`
+  applies.
 
 ## NEGATIVE
 
@@ -1942,6 +1952,148 @@ theorem one_chain_witness {d : ℕ → Disturbance} (hd : ∀ t, d t ≠ Disturb
     L, hEq, hP, chain_of_props H rfl rfl canonical_institutional_viability hP, fun t => ?_⟩
   exact claims_pos H hEq hh (fun _ _ => rfl) hPL 1 (by norm_num [witE]) hst t
 
+/-! ## A witness with saved fractions above capital's share -/
+
+/-- More patient households: patience `1/2` and `3/5`. -/
+noncomputable def witP : CanonicalPrimitives (Fin 2) (Fin 1) (Fin 1) :=
+  { witY with β := ![1 / 2, 3 / 5], x0 := ![1 / 4, 3 / 4], δ := 1 / 2 }
+
+theorem witP_regular : Regular witP :=
+  { witY_regular with
+    β_pos := fun i => by fin_cases i <;> norm_num [witP]
+    x0_pos := fun i => by fin_cases i <;> norm_num [witP]
+    x0_sum := by norm_num [witP, Fin.sum_univ_two]
+    δ_le_one := by norm_num [witP] }
+
+/-- The patient witness economy, with the cap `shi = 9/10`. -/
+noncomputable def witQ (d : ℕ → Disturbance) : Econ (Fin 2) (Fin 1) (Fin 1) where
+  P := witP
+  σ := fun _ => 2
+  ℓ := ![0, 1]
+  Y := outR witP
+  lam := lamI uW canonicalInstitutionalState d
+  shi := 9 / 10
+
+theorem witP_outRM : outR witP 4096 = 2048 := by
+  show outR witY 4096 = 2048
+  unfold outR capY
+  rw [witY_out (by norm_num), witY_bse (by norm_num), witY_capTot,
+    show (4096 : ℝ) ^ (2 / 3 : ℝ) = 256 by
+      rw [show (4096 : ℝ) = 16 ^ (3 : ℕ) by norm_num,
+        CompleteLoopProduction.cube_rpow (by norm_num)]; norm_num,
+    show (4096 : ℝ) ^ (1 / 2 : ℝ) = 64 by
+      rw [show (4096 : ℝ) = 64 ^ (2 : ℕ) by norm_num,
+        CompleteLoopProduction.cube_rpow (by norm_num)]; norm_num,
+    min_eq_right (by norm_num)]
+  norm_num
+
+theorem witP_outRm : outR witP (1 / 262144) = 1 / 256 := witW_outRm
+
+theorem witQ_capI (d : ℕ → Disturbance) : capI (witQ d) = resR witP :=
+  funext fun K => by unfold capI resR; simp only [witQ]; ring
+
+theorem witP_outR_mono {K K' : ℝ} (hK : 0 < K) (hKK : K ≤ K') : outR witP K ≤ outR witP K' := by
+  unfold outR
+  refine min_le_min (outY_mono witP_regular hK hKK) ?_
+  unfold capY
+  exact mul_le_mul_of_nonneg_right (bse_mono witP_regular hK hKK)
+    (Real.rpow_nonneg (capTot_pos witP_regular).le _)
+
+theorem witQ_amin (d : ℕ → Disturbance) : amin (witQ d) = 2 / 3 := by
+  norm_num [amin, witQ, witP, witY]
+
+theorem witQ_retM : retG (resR witP) 4096 = 3 / 4 := by
+  unfold retG resR; rw [witP_outRM]; norm_num [witP, witY]
+
+theorem witQ_ohyp {d : ℕ → Disturbance} (hd : ∀ t, d t ≠ Disturbance.costSurge) :
+    OHyp (witQ d) (1 / 262144) 4096 (1 / 33) (4 / 5) (1 / 8) := by
+  have hl : (witQ d).lam = fun _ => 1 / 8 := witY_lamI hd
+  have hP := witP_regular
+  have hαγ : witP.α + witP.γ < 1 := by norm_num [witP, witY]
+  obtain ⟨hpos, hmono, hcont, hanti⟩ := resR_props hP hαγ
+  have hM := witQ_retM
+  have hm : retG (resR witP) (1 / 262144) = 1025 / 2 := by
+    unfold retG resR; rw [witP_outRm]; norm_num [witP, witY]
+  have hβ : ∀ i : Fin 2, 1 / 2 ≤ witP.β i ∧ witP.β i ≤ 3 / 5 := fun i => by
+    fin_cases i <;> norm_num [witP]
+  have hgmax : gmax (witQ d) = 15 := by rw [gmax, witQ_amin]; norm_num [witQ]
+  have hR : RHyp (witQ d).P (capI (witQ d)) (witQ d).σ (1 / 262144) 4096 (1 / 33) (4 / 5) := by
+    rw [witQ_capI]
+    refine ⟨⟨hP, hpos, hmono, hcont, hanti, fun _ => by norm_num [witQ],
+      fun _ => by norm_num [witQ], by norm_num, by norm_num [witQ, witP, witY],
+      by norm_num [witQ, witP, witY], by norm_num, fun i R h1 _ => ?_, fun i R h1 h2 => ?_⟩,
+      by norm_num, fun i R h1 _ => ?_⟩
+    · rw [hM] at h1
+      show witP.β i * R ^ (1 - (2 : ℝ)) < 1
+      rw [show (1 : ℝ) - 2 = -1 by norm_num, Real.rpow_neg_one, ← div_eq_mul_inv,
+        div_lt_one (by linarith)]
+      linarith [(hβ i).2]
+    · rw [hM] at h1
+      rw [hm] at h2
+      have hRp : 0 < R := by linarith
+      unfold rhoR
+      show (1 / 33 : ℝ) ≤ (witP.β i * R ^ (1 - (2 : ℝ))) ^ (1 / (2 : ℝ))
+      rw [show (1 : ℝ) - 2 = -1 by norm_num, Real.rpow_neg_one]
+      have h3 : (1 / 1089 : ℝ) ≤ witP.β i * R⁻¹ := by
+        rw [← div_eq_mul_inv, le_div_iff₀ hRp]; nlinarith [(hβ i).1]
+      calc (1 / 33 : ℝ) = (1 / 1089) ^ (1 / (2 : ℝ)) := by
+            rw [show (1 / 1089 : ℝ) = (1 / 33) ^ (2 : ℝ) by norm_num, ← Real.rpow_mul (by norm_num)]
+            norm_num
+        _ ≤ _ := Real.rpow_le_rpow (by norm_num) h3 (by norm_num)
+    · rw [hM] at h1
+      show witP.β i * R ^ (1 - (2 : ℝ)) ≤ 4 / 5
+      rw [show (1 : ℝ) - 2 = -1 by norm_num, Real.rpow_neg_one, ← div_eq_mul_inv,
+        div_le_iff₀ (by linarith)]
+      nlinarith [(hβ i).2]
+  refine ⟨hR, fun hK => outR_pos hP hK, fun hK hKK => witP_outR_mono hK hKK,
+    (outY_contOn hP).inf capY_contOn, by norm_num [witQ, witP, witY],
+    fun j => by fin_cases j <;> norm_num [witQ], by simp [witQ, Fin.sum_univ_two],
+    fun t => by rw [hl]; norm_num, fun t => by rw [hl], by norm_num [witQ, witP, witY],
+    fun i => ?_, ?_, ?_, ?_⟩
+  · show (4 / 5 : ℝ) ^ (1 / (2 : ℝ)) ≤ 9 / 10
+    calc (4 / 5 : ℝ) ^ (1 / (2 : ℝ)) ≤ (81 / 100) ^ (1 / (2 : ℝ)) :=
+          Real.rpow_le_rpow (by norm_num) (by norm_num) (by norm_num)
+      _ = 9 / 10 := by
+          rw [show (81 / 100 : ℝ) = (9 / 10) ^ (2 : ℝ) by norm_num, ← Real.rpow_mul (by norm_num)]
+          norm_num
+  · norm_num [witQ]
+  · show (9 / 10 : ℝ) * ((1 - witP.γ) * outR witP 4096 + (1 - witP.δ) * 4096) ≤ 4096
+    rw [witP_outRM]; norm_num [witP, witY]
+  · rw [hgmax]
+    show (1 / 262144 : ℝ) ≤ 1 / 33 / (1 + 1 / 33) / 15 * ((1 - witP.γ - 1 / 8) * outR witP (1 / 262144)
+      + (1 - witP.δ) * (1 / 262144))
+    rw [witP_outRm]; norm_num [witP, witY]
+
+/-- **The old cap below capital's share is impossible here.** Any bound
+`k'` on `β R^{1-σ}` at the top of the capital range has `k'^{1/2}` above
+capital's share `2/3`, so no `shi` with `k'^{1/σ} ≤ shi < amin` exists. -/
+theorem witQ_beyond_capital_share (d : ℕ → Disturbance) (k' : ℝ)
+    (hk : witP.β 1 * retG (capI (witQ d)) 4096 ^ (1 - (2 : ℝ)) ≤ k') :
+    amin (witQ d) < k' ^ (1 / (2 : ℝ)) := by
+  rw [witQ_capI, witQ_retM, show (1 : ℝ) - 2 = -1 by norm_num, Real.rpow_neg_one] at hk
+  have hk' : (4 / 5 : ℝ) ≤ k' := by norm_num [witP] at hk; linarith
+  rw [witQ_amin]
+  calc (2 / 3 : ℝ) < (4 / 5) ^ (1 / (2 : ℝ)) := by
+        rw [show (2 / 3 : ℝ) = (4 / 9) ^ (1 / (2 : ℝ)) by
+          rw [show (4 / 9 : ℝ) = (2 / 3) ^ (2 : ℝ) by norm_num, ← Real.rpow_mul (by norm_num)]
+          norm_num]
+        exact Real.rpow_lt_rpow (by norm_num) (by norm_num) (by norm_num)
+    _ ≤ _ := Real.rpow_le_rpow (by norm_num) hk' (by norm_num)
+
+/-- **Witness with patience above capital's share (PROVED).** Patience
+`1/2` and `3/5`, curvature 2, depreciation `1/2`, the cap `shi = 9/10`
+above capital's share `2/3`, all labour with the more patient household,
+and no cost surge. The conditions hold, the old cap below capital's share
+cannot, and `one_chain_milestone` applies. -/
+theorem patient_witness {d : ℕ → Disturbance} (hd : ∀ t, d t ≠ Disturbance.costSurge) :
+    amin (witQ d) < (witQ d).shi ∧
+    (∀ k', witP.β 1 * retG (capI (witQ d)) 4096 ^ (1 - (2 : ℝ)) ≤ k' →
+      amin (witQ d) < k' ^ (1 / (2 : ℝ))) ∧
+    ∃ L : ℕ → ℝ, IsOneEq (witQ d) L (1 / 262144) 4096 ∧ OneProps (witQ d) L ∧
+      ∀ t, OneChainAt (witQ d) uW canonicalInstitutionalState d L t := by
+  refine ⟨by rw [witQ_amin]; norm_num [witQ], witQ_beyond_capital_share d,
+    one_chain_milestone (witQ_ohyp hd) rfl rfl canonical_institutional_viability⟩
+
 end CompleteLoopOneChain
 
 #print axioms CompleteLoopOneChain.one_sub_delta
@@ -2081,3 +2233,13 @@ end CompleteLoopOneChain
 #print axioms CompleteLoopOneChain.witW_outR_mono
 #print axioms CompleteLoopOneChain.witE_ohyp
 #print axioms CompleteLoopOneChain.one_chain_witness
+#print axioms CompleteLoopOneChain.witP_regular
+#print axioms CompleteLoopOneChain.witP_outRM
+#print axioms CompleteLoopOneChain.witP_outRm
+#print axioms CompleteLoopOneChain.witQ_capI
+#print axioms CompleteLoopOneChain.witP_outR_mono
+#print axioms CompleteLoopOneChain.witQ_amin
+#print axioms CompleteLoopOneChain.witQ_retM
+#print axioms CompleteLoopOneChain.witQ_ohyp
+#print axioms CompleteLoopOneChain.witQ_beyond_capital_share
+#print axioms CompleteLoopOneChain.patient_witness

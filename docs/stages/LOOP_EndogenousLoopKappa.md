@@ -40,3 +40,127 @@ On the Stage 1862 institution funding is `4 * adminCost`, a fixed amount. With p
 the indexed condition holds only where capital stays bounded below, which with fixed capacity is
 the knife edge. Indexing costs to output is a model change, made in `CompleteLoopCore`.
 Workers hold no claims on this core; Stage 1131's NEGATIVE stands.
+
+## Assumptions
+
+### `settlement_exact_iff_pinned`
+
+#### Primitives
+
+- There is at least one I index [Nonempty I].
+- Economy primitives are given, including patience, technology, shares, starting capital and starting ownership [P].
+- Economy primitives meet the regularity conditions listed under Regular [hP].
+- Saving rate out of dividends is given for each owner [k].
+
+### `capital_law_sums_optimal_saving`
+
+#### Primitives
+
+- There is at least one I index [Nonempty I].
+- Economy primitives are given, including patience, technology, shares, starting capital and starting ownership [P].
+- Economy primitives meet the regularity conditions listed under Regular [hP].
+- The date is a natural number [t].
+
+### `owner_bellman`
+
+#### Primitives
+
+- There is at least one I index [Nonempty I].
+- Economy primitives are given, including patience, technology, shares, starting capital and starting ownership [P].
+- Economy primitives meet the regularity conditions listed under Regular [hP].
+- Every owner patience is below one [hβ1].
+- The date is a natural number [t].
+- The owner being tested is one owner in the index type [i].
+
+### `successor_optimal_iff_equal_patience`
+
+#### Primitives
+
+- There is at least one I index [Nonempty I].
+- Economy primitives are given, including patience, technology, shares, starting capital and starting ownership [P].
+- Economy primitives meet the regularity conditions listed under Regular [hP].
+- Capital is a real number [K].
+- Capital is positive [hK].
+- Ownership shares are given for each owner [x].
+- Every ownership share is positive [hx].
+- Ownership shares sum to one [hxsum].
+
+### `knife_edge_forced_any_policy`
+
+#### Primitives
+
+- There is at least one I index [Nonempty I].
+- Economy primitives are given, including patience, technology, shares, starting capital and starting ownership [P].
+- Economy primitives meet the regularity conditions listed under Regular [hP].
+- The owner being tested is one owner in the index type [i].
+- Starting retained stock is a real number [R0].
+
+#### Conditions on size
+
+- Every other household is less patient than the tested owner [hmax].
+- Retention never exceeds one [hr].
+- The funding multiple is at least one at every date [hfloor].
+- The dated price has slack capacity [hPrice].
+
+
+#### Supplied, not derived
+
+- The retention share at every date is given [r].
+- The funding multiple at every date is given [f].
+- Policy stock is never negative [hstock].
+### `loop_closes_fixed_capacity_indexed`
+
+#### Primitives
+
+- There is at least one I index [Nonempty I].
+- Economy primitives are given, including patience, technology, shares, starting capital and starting ownership [P].
+- Economy primitives meet the regularity conditions listed under Regular [hP].
+- Starting retained stock and its capacity bound are real numbers [R0 B].
+- Starting retained stock is nonnegative [hR0].
+- Starting retained stock fits its capacity bound [hR0B].
+- The starting institutional state is given [x0].
+- The starting institution is viable [hx0].
+
+#### Conditions on size
+
+- Retention covers each draw plus the indexed share per dividend unit [hcov].
+
+- Compute demand and discounted growth conditions hold, with fields listed under PriceCapacity [hCap].
+- Saving stays within investment [hD].
+
+#### Supplied, not derived
+
+- The indexed funding share is a real number [φ].
+- The disturbance at every date is supplied as one path [d].
+- Funding at every date is at most the indexed share times the dividend pool [hidx].
+
+### Bundled fields
+
+#### `PriceCapacity`
+
+##### Conditions on size
+
+- Every discounted growth factor is at most one [PriceCapacity.growth_bound].
+- Compute demand at unit cost at starting capital fits total capacity [PriceCapacity.demand_fits].
+
+#### `Regular`
+
+##### Primitives
+
+- Every patience is positive [Regular.β_pos].
+- Productivity is positive [Regular.A_pos].
+- Capital share is positive [Regular.α_pos].
+- Capital share is below one [Regular.α_lt_one].
+- Depreciation is at most one [Regular.δ_le_one].
+- Starting capital is positive [Regular.K0_pos].
+- Starting ownership shares are positive [Regular.x0_pos].
+- Starting ownership shares sum to one [Regular.x0_sum].
+- Labour supply is positive [Regular.Lbar_pos].
+- Compute share is positive [Regular.γ_pos].
+- Compute share is below one [Regular.γ_lt_one].
+- Unit compute cost is positive [Regular.unitCost_pos].
+- Compute capacities are nonnegative [Regular.cap_nonneg].
+
+##### Conditions on size
+
+- Total compute capacity is positive [Regular.cap_pos].
