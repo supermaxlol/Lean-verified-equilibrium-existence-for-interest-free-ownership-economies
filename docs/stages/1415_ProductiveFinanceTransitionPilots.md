@@ -14,12 +14,12 @@ wealth at shares summing to one
 (`OwnershipDistribution.capital_income_share`, `total_wealth`,
 250); settled-total distribution returns the total, settlement
 waterfall bound (`DynamicSettlement.distribution_total`,
-`waterfall_total`, 1104) — grep-verified in `formal/`.
+`waterfall_total`, 1104), grep-verified in `formal/`.
 stage integrated in v2.32 only; integrated in v2.32.
 Neighbours 1410–1414, 1416 prose-cited only, not imported.
 **No pilot in hand and none claimed; pilot feasibility,
 participant welfare, legal enforceability, Shariah compliance
-and settlement safety are not validated by Lean** — they need
+and settlement safety are not validated by Lean**, they need
 independent real-world institutional, legal and operational
 validation of an identified pilot. Parameters/outcomes are
 supplied numbers for one stated pilot design.
@@ -77,7 +77,7 @@ cost ≠ finance can be raised.
   scaling pilot/baseline scales gain; per-unit × base returns
   amount.
 - `productive_finance_transition_pilots` (headline): under
-  stated conditions — viability margin + output gain positive,
+  stated conditions, viability margin + output gain positive,
   funding + budget surpluses ≥ 0, distribution gap ≥ 0,
   enrolment/completion/distribution gap forms.
 
@@ -134,7 +134,7 @@ Built on `FinancingClaims` (1067), `OwnershipDistribution`
 (250), `DynamicSettlement` (1104), cited as proved there. Not
 claimed / gaps: **pilot feasibility, participant welfare,
 asset performance, shared-ownership effectiveness, settlement
-safety, legal enforceability, Shariah compliance — none
+safety, legal enforceability, Shariah compliance, none
 validated here, none certifiable by Lean; independent
 real-world institutional/legal/operational validation
 required**; supplied numbers ≠ any real pilot/participant/

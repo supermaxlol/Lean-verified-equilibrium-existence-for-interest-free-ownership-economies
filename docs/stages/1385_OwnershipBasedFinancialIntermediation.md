@@ -16,7 +16,7 @@ classes by priority or pro rata for the same total
 reserve honouring losses plus exits at NAV with the run
 when short (`ReserveExit.honoured_iff`,
 `ReserveExit.guarantee`, `ReserveExit.sharp`,
-`ReserveExit.run_incentive`, `ReserveExit.full_run_fails`) —
+`ReserveExit.run_incentive`, `ReserveExit.full_run_fails`),
 all grep-verified in `formal/`, cited whole with named
 arguments in `cited_intermediation_legs_beside_headline`. No landed stage
 states the intermediary as one object; this stage builds
@@ -163,7 +163,7 @@ against landed imports (no local oleans for them).
 A Mathlib-only stripped-copy check (landed imports and
 `cited_intermediation_legs_beside_headline` removed for that check only)
 timed out at 280s in Mathlib loading with no verdict and
-no errors emitted — no compile claim. Main risks: cited signatures
+no errors emitted, no compile claim. Main risks: cited signatures
 matching sources exactly (section implicits in `Pooling`,
 Greek named arguments in `ReserveExit`), `norm_num` over
 min/max in `witness_concrete`, `ring` over division in
@@ -192,5 +192,5 @@ formal: 1123 lines, 59 declarations, 59 qualified
 count 1072/57/57 corrected above). Label remains PARTIAL in
 formal and note (fund size/fees under competition and the
 cited-legs composition OPEN, as above); not upgraded. Not
-compiled in this round — note-only alignment; CI is the
+compiled in this round, note-only alignment; CI is the
 verdict.

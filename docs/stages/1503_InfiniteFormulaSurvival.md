@@ -1,4 +1,4 @@
-# Stage 1503 — InfiniteFormulaSurvival
+# Stage 1503: InfiniteFormulaSurvival
 
 # Infinite-horizon survival (Stage 1503)
 

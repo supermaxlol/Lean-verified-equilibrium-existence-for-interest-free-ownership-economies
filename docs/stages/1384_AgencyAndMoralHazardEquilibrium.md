@@ -15,7 +15,7 @@ effort under a share (`EffortContract.effort_optimal`,
 `EffortContract.first_best_gap`) and audit deterrence
 (`ArbiterIncentives.honest_iff`,
 `ArbiterIncentives.minAudit_deters`,
-`ArbiterIncentives.stake_audit_tradeoff`) — all
+`ArbiterIncentives.stake_audit_tradeoff`), all
 grep-verified in `formal/`, cited whole with named
 arguments for section-implicit parameters in
 `cited_agency_legs_beside_headline`. No landed stage states the
@@ -63,7 +63,7 @@ Restricted contract class: linear share + success bonus
 - `optimal_share_restricted`: σ ≥ threshold ⟹ IC,
   σ < threshold ⟹ not IC, principal profit falls in σ,
   so the threshold share is the principal's best
-  IC share in the restricted class — least share that
+  IC share in the restricted class, least share that
   buys effort.
 - `monitoring_substitutes_share`: IC ⟺ q ≥ min audit
   (κ − σΔE − (p_H − p_L)B)/S ⟺ B ≥ min bonus
@@ -77,7 +77,7 @@ Restricted contract class: linear share + success bonus
 - `limited_liability_and_rent`: w, σ ≥ 0 ⟹ state
   payoff ≥ 0. Bonus-only under LL: B ≥ κ/(p_H − p_L)
   and agent utility ≥ κ·p_L/(p_H − p_L), strictly
-  positive when κ, p_L > 0 — the rent LL forces.
+  positive when κ, p_L > 0, the rent LL forces.
 - `equilibrium_existence_restricted`: ΔE > 0 and
   threshold ≤ 1 ⟹ ∃ σ ∈ [0, 1], w ≥ 0 with IC, PC and
   budget balance (σ = threshold clipped at 0, w least
@@ -140,12 +140,12 @@ Built on `MoralHazard`, `MoralHazardLL`,
 `EffortContract`, `ArbiterIncentives` (landed,
 grep-verified), cited as proved there. Not claimed /
 gaps: threshold share optimal only in the restricted
-class with w, B, audit fixed — no global contract
+class with w, B, audit fixed, no global contract
 optimality, fairness or preference; existence is
 restricted-class, not market equilibrium with competing
 principals; audit detection at probability q assumed,
 nothing on audit accuracy in practice; binary effort
-and two outputs only — continuous effort lives in
+and two outputs only, continuous effort lives in
 landed `EffortContract`, not joined into this object;
 no risk aversion / insurance–incentive tradeoff, many
 agents / team production, repeated interaction /

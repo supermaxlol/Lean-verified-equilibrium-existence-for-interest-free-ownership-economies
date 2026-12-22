@@ -1,4 +1,4 @@
-# Stage 1430 — NonEmploymentHouseholdEquilibrium
+# Stage 1430: NonEmploymentHouseholdEquilibrium
 
 # Non-employment household equilibrium (Stage 1430)
 

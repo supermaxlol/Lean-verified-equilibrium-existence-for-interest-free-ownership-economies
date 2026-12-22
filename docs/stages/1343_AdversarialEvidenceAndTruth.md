@@ -9,7 +9,7 @@ library build) is the compile verdict.
 ## Target
 
 Closure map (Milestone 6, ESC finance): 1343 AdversarialEvidenceAndTruth,
-partial — base 1143 adversarial evidence, 1218–1221 quality/appeals/audit/
+partial, base 1143 adversarial evidence, 1218–1221 quality/appeals/audit/
 attestation, draft 1301 audit bound. Gap: metering truth boundary stated in
 the canonical economy; audit-bound proof (paper track P3). This draft states
 the boundary at one package over the landed subsystem records and proves the
@@ -34,7 +34,7 @@ compose the landed theorems rather than restating their proofs.
 
 `truth_boundary_one_package`: at one `TruthPackage` tuple (1218
 `EvidenceChoice`, 1219 `AppealProcess`, 1220 `AuditMarket`, 1221
-`AttestationRegime`, read at one quality/benefit/penalty/allocation/counts) —
+`AttestationRegime`, read at one quality/benefit/penalty/allocation/counts),
 accepted claims and false-accept exposure fall as quality rises, false-claim
 gain at the chosen quality is nonpositive, an optimal quality exists, residual
 appeal error is antitone and vanishes in rounds, deterrence spend is exact,
@@ -61,17 +61,17 @@ job by job, leakage form, exact budget threshold).
 
 ## NEGATIVE
 
-- `quality_not_truth_at_package` — false-accept rate positive below the
+- `quality_not_truth_at_package`, false-accept rate positive below the
   corner; certification without an honest quorum is not truth.
-- `perfect_evidence_not_free_at_package` — zero false accepts and zero false
+- `perfect_evidence_not_free_at_package`, zero false accepts and zero false
   rejects cannot hold together; corner net value strictly lower.
-- `more_attesters_not_truth` — error mass converges to a positive limit.
-- `short_budget_cheats_at_package` — profitable cheating at unbounded scale
+- `more_attesters_not_truth`, error mass converges to a positive limit.
+- `short_budget_cheats_at_package`, profitable cheating at unbounded scale
   under a short budget, spend still incurred.
-- `audit_not_self_financing_at_package` — spend positive, nothing collected.
-- `recognition_not_truth_at_package` — colluding quorum gets an undone job
+- `audit_not_self_financing_at_package`, spend positive, nothing collected.
+- `recognition_not_truth_at_package`, colluding quorum gets an undone job
   recognised and paid.
-- `appeals_delay_and_uncorrecting_rounds` — delay breaks financeability at
+- `appeals_delay_and_uncorrecting_rounds`, delay breaks financeability at
   fixed subscriptions; uncorrecting rounds leave residual error unchanged.
 
 ## Witness

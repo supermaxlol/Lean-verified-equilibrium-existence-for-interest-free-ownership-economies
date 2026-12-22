@@ -1,4 +1,4 @@
-# Stage 1500 — StochasticFormulaKernel
+# Stage 1500: StochasticFormulaKernel
 
 # Stochastic viability kernel (Stage 1500)
 

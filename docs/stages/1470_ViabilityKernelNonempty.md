@@ -1,4 +1,4 @@
-# Stage 1470 — ViabilityKernelNonempty
+# Stage 1470: ViabilityKernelNonempty
 
 # Viability kernel nonempty (Stage 1470)
 

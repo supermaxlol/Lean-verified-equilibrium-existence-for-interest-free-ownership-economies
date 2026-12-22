@@ -1,4 +1,4 @@
-# Stage 1442 — AutomationTransitionPath
+# Stage 1442: AutomationTransitionPath
 
 # Automation transition path (Stage 1442) -- bridge/interface
 

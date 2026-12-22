@@ -1,4 +1,4 @@
-# Stage 1484 — NestedKernelGeometry
+# Stage 1484: NestedKernelGeometry
 
 # Nested kernel geometry (Stage 1484)
 

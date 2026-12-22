@@ -1,4 +1,4 @@
-# Stage 1629 — TransitionSavingRule1117Bridge
+# Stage 1629: TransitionSavingRule1117Bridge
 
 # Transition saving rule bridge (Stage 1629)
 

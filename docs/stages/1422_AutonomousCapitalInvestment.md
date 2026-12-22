@@ -1,4 +1,4 @@
-# Stage 1422 — AutonomousCapitalInvestment
+# Stage 1422: AutonomousCapitalInvestment
 
 # Autonomous capital investment (Stage 1422)
 

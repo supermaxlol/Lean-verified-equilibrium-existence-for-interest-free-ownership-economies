@@ -1,4 +1,4 @@
-# Stage 1630 — DerivedHouseholdSavingFractions
+# Stage 1630: DerivedHouseholdSavingFractions
 
 # Derived household saving fractions (Stage 1630)
 

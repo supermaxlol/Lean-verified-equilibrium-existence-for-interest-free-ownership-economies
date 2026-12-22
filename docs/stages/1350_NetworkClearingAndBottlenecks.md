@@ -1,7 +1,7 @@
 # Stage 1350: Network clearing and bottlenecks
 
 **Status: PARTIAL.** Milestone 7 (general productive economy).
-Map row: partial — 1159 rationing, 1160 tied rents, 1203
+Map row: partial. 1159 rationing, 1160 tied rents, 1203
 propagation; gap is supply-chain clearing with rent allocation
 in a general network. This stage proves the join for a serial
 Leontief chain and cites the general-network propagation leg
@@ -30,7 +30,7 @@ capacity binds.
   the one thing clearing leaves free.
 - `clearing_total_rent`: total node rent is exactly spending,
   each node's rent payment `rent j * capacity j` in
-  `[0, spending]` — chain form of 1160
+  `[0, spending]`, chain form of 1160
   `tied_rent_total_pinned`.
 - `clearing_shortfall`: total shortfall is total demand minus
   output floored at zero, concentrated below the first short
@@ -38,7 +38,7 @@ capacity binds.
   the size of the shortfall; priority only distributes it.
 - `clearing_exists_of_binding`: positive feasible maximal
   output binding at a positive-requirement node clears by
-  formula — price spending/output, rent concentrated on the
+  formula, price spending/output, rent concentrated on the
   binding node, water-filling allocation. No compactness, no
   duality.
 - `capacity_drop_propagates`: capacity loss at a binding node
@@ -60,7 +60,7 @@ combination of rent vectors also clearing. Clearing determines
 total bottleneck rent, nothing about its division between tied
 owners; the split is an institutional assignment, not an
 equilibrium implication. Companion boundary cited from 1203:
-node-by-node solvency does not imply zero system shortfall —
+node-by-node solvency does not imply zero system shortfall,
 local clearing is not network clearing.
 
 ## Witness (two tied nodes)

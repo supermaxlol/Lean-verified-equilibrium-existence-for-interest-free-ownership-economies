@@ -1,4 +1,4 @@
-# Stage 1423 — MachineMaintenanceAndDepreciation
+# Stage 1423: MachineMaintenanceAndDepreciation
 
 # Machine maintenance and depreciation (Stage 1423)
 

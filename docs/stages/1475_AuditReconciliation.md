@@ -1,4 +1,4 @@
-# Stage 1475 — AuditReconciliation
+# Stage 1475: AuditReconciliation
 
 # Audit reconciliation (Stage 1475)
 

@@ -1,7 +1,7 @@
 # Stage 1351: Productive project portfolio equilibrium
 
 **Status: PARTIAL.** Milestone 7 (general productive economy).
-Map row: partial — 1216 multi-project portfolio, 1207–1209
+Map row: partial. 1216 multi-project portfolio, 1207–1209
 subscription/issue/funding clearing; gap is projects competing
 for savings in the canonical economy. This stage formalises
 projects competing for a supplied savings pool, with exhaustion,
@@ -66,7 +66,7 @@ capital.
   adding-up, because Stage 1207 states its bound for one
   project at a time.
 - `multi_project_clearing_full_funding`: Stage 1216 clearing
-  is the full-funding boundary — household allocations form an
+  is the full-funding boundary, household allocations form an
   equilibrium allocation of aggregate saving against net
   sought, gross sought sums to saving plus retained, aggregate
   investment obeys Stage 1216 `aggregate_funding_identity`,
@@ -97,7 +97,7 @@ capital.
 ## Witness (two competing projects)
 
 Pool `2`; gross sought `3, 2`; retained `1, 0`, so net sought
-`2, 2` — each individually fits the pool, jointly they exceed
+`2, 2`, each individually fits the pool, jointly they exceed
 it; gross returns `2, 3` less risk premia `1, 1`, risk-adjusted
 returns `1, 2`. Pro-rata allocates `1, 1`, total shortfall `2`,
 payoff `4`. Priority to project 0 allocates `2, 0`, payoff
@@ -138,7 +138,7 @@ arguments where section-implicit parameters exist.
 Gaps and open joins: the canonical-economy join (pool derived
 from canonical saving with goods/labour clearing) remains open,
 as the map states; no endogenous project entry, exit or
-formation; no equilibrium price of pool funds — rationing
+formation; no equilibrium price of pool funds, rationing
 clears quantity at stated terms, as in Stage 1207; risk premia
 supplied, Stage 1216 covariance pricing not merged; no
 fairness floor for non-priority projects.

@@ -1,4 +1,4 @@
-# Stage 1433 — OwnershipConcentrationUnderAutomation
+# Stage 1433: OwnershipConcentrationUnderAutomation
 
 # Ownership concentration under automation (Stage 1433)
 

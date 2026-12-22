@@ -1,4 +1,4 @@
-# Stage 1499 — TEERFormulaBridge
+# Stage 1499: TEERFormulaBridge
 
 # TEER regime bridge (Stage 1499)
 

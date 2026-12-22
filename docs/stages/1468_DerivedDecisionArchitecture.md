@@ -1,4 +1,4 @@
-# Stage 1468 — DerivedDecisionArchitecture
+# Stage 1468: DerivedDecisionArchitecture
 
 # Derived decision architecture (Stage 1468)
 

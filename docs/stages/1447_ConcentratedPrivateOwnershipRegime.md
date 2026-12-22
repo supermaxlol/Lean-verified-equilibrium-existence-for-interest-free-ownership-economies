@@ -1,4 +1,4 @@
-# Stage 1447 — ConcentratedPrivateOwnershipRegime
+# Stage 1447: ConcentratedPrivateOwnershipRegime
 
 # Concentrated private ownership regime (Stage 1447)
 

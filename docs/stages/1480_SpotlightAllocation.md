@@ -1,4 +1,4 @@
-# Stage 1480 — SpotlightAllocation
+# Stage 1480: SpotlightAllocation
 
 # Spotlight allocation (Stage 1480)
 

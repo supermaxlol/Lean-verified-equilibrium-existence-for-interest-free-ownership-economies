@@ -10,7 +10,7 @@ condition (`ImportedCapital.share_star`, `home_retained`,
 identity (`EndogenousMoney.price_return`, `cons_id`); units
 at stated value recover amount raised, par claims above
 assets leave a holder short (`FinancingClaims.units_value`,
-`par_trilemma`) — grep-verified in `formal/`. Separate
+`par_trilemma`), grep-verified in `formal/`. Separate
 draft only; integrated in v2.32.
 Neighbours 1402–1405 prose-cited only, not imported.
 
@@ -69,7 +69,7 @@ numbers, not solved for.
   rate · balance, sign preserved at positive rate;
   converting back returns foreign amount.
 - `open_economy_productive_equilibrium` (headline): under
-  clearing, mirror, parity conditions — both goods markets
+  clearing, mirror, parity conditions, both goods markets
   clear, trade and overall balances mirror, real rate 1,
   retained = domestic share, combined reserve unchanged,
   home overall surplus = foreign overall deficit; plus
@@ -133,7 +133,7 @@ dynamics; empirical magnitudes; join to landed GE; no real
 numbers.
 
 CI risk: stage integrated, integrated in v2.32; no local Lean
-toolchain claim — first full check is integration build +
+toolchain claim, first full check is integration build +
 axiom harvest. Main risks: `div_eq_iff`/`eq_div_iff`/
 `lt_div_iff₀`/`div_lt_iff₀` parity forms with `nlinarith`
 (as in 1403 draft); `mul_div_mul_left` and

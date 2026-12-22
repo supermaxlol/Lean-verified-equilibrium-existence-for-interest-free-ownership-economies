@@ -10,7 +10,7 @@ deterring audit rate is gain over penalty
 (`EvidenceCost.least_audit`), short audit budget leaves
 some claim under-checked (`OptimalAudit.budget_short`),
 lender net receipts rise with payments and smaller
-verification set (`CostlyVerification.lnet_mono`) — all
+verification set (`CostlyVerification.lnet_mono`), all
 grep-verified in `formal/` with signatures checked, cited
 whole with named arguments for section-implicit parameters
 in `cited_screening_legs_beside_headline`. No landed stage states the
@@ -41,7 +41,7 @@ monitoring gain, optimal monitoring, deterrence threshold.
 - `posterior_order`: fail posterior ≤ p ≤ pass posterior,
   both strict for q>1/2. Pass is good news, fail bad news.
 - `posterior_monotonicity`: pass posterior rises, fail
-  posterior falls in q — beliefs separate with precision.
+  posterior falls in q, beliefs separate with precision.
 - `pooling_and_separating`: q=1/2 pooling (posteriors = p,
   screened gross = unscreened); q=1 separating (posteriors
   1/0, screened gross = perfect-information value).
@@ -73,7 +73,7 @@ monitoring gain, optimal monitoring, deterrence threshold.
 ## NEGATIVE
 
 - `below_threshold_NEGATIVE`: q<τ ⇒ pass group value
-  contribution and conditional value strictly negative —
+  contribution and conditional value strictly negative,
   accepting on a pass loses in expectation.
 - `screening_errors_NEGATIVE`: q<1 ⇒ good rejected and
   bad accepted with strictly positive probability, total
@@ -85,7 +85,7 @@ monitoring gain, optimal monitoring, deterrence threshold.
 - `monitoring_limits_NEGATIVE`: a<1 ⇒ expected undetected
   loss >0; zero loss iff a=1, where cost c/2>0; G>F ⇒ no
   feasible a≤1 deters (penalty cap binds).
-- `exclusion_NEGATIVE`: witness numbers — screening raises
+- `exclusion_NEGATIVE`: witness numbers, screening raises
   value 4→6 but funds only half the pool, rejecting good
   projects w.p. 1/8, where pooling funds everyone.
   Precision buys value with access (funded share, not a
@@ -137,7 +137,7 @@ diversion (1384), intermediation (1385), join to landed
 GE; no real-economy numbers.
 
 CI risk: stage integrated, integrated in v2.32; no local oleans
-for landed imports, so nothing here was compiled —
+for landed imports, so nothing here was compiled,
 integration build + axiom harvest are the integrated library build
 check, and no compile claim is made. Main risks:
 `field_simp` steps in `pooling_and_separating`,

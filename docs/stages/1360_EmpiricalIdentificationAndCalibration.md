@@ -12,7 +12,7 @@ discipline retained.
 No series is confirmed in hand (Stage 1315 checklist: every
 candidate series to-confirm, binding-status and separator data
 missing), Stage 1316's bridge table stands at `untested` on all
-three rows, and no target vector in this module is data — every
+three rows, and no target vector in this module is data, every
 target is a supplied hypothetical. No dataset, estimate, standard
 error, or country value is stated anywhere in the stage.
 
@@ -25,7 +25,7 @@ error, or country value is stated anywhere in the stage.
   line) / `approxFibre`: tolerance version on the Stage 1309
   observables. `exact_fibre_subset_approx`: exact ⊆ approximate at
   any nonnegative tolerance. `approx_fibre_mono`: widening
-  tolerance only widens the fibre — tolerance cannot manufacture
+  tolerance only widens the fibre, tolerance cannot manufacture
   identification.
 - `calibration_bounds`: a valid economy approximately consistent
   at tolerance `ε` forces every target coordinate into
@@ -35,7 +35,7 @@ error, or country value is stated anywhere in the stage.
   target rejects validity/measurement, no parameter repairs it.
 - `chi_calibration_bounds`: share in `[sLo, sHi]` with positive
   land value and debt ⇒ `chi` in
-  `[sLo * debt / landValue, sHi * debt / landValue]` — an
+  `[sLo * debt / landValue, sHi * debt / landValue]`, an
   interval whose width scales with the share interval, not a
   point.
 - `ConsistentWith` / `ConfirmsRegime` /
@@ -52,9 +52,9 @@ error, or country value is stated anywhere in the stage.
   regime for both, more of the same data does not help.
   Separators break this fibre (`separators_differ`); whether
   separator series exist is to-confirm (Stage 1315).
-- `nothing_in_hand_status`: Stage 1316 table cited — rows
+- `nothing_in_hand_status`: Stage 1316 table cited, rows
   1310/1311/1312, all `untested`.
-- `calibration_witness`: non-vacuity — pair valid, both in exact
+- `calibration_witness`: non-vacuity, pair valid, both in exact
   fibre and `ε = 1/10` approximate fibre over the witness target,
   separators `(1/10,0,0,0,0)` vs `(0,1/2,1,1,1/2)`, neither
   regime confirmed.

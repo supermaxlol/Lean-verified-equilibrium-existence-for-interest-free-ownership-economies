@@ -1,6 +1,6 @@
 # Stage 1355: Access, participation and protection
 
-**Status: PARTIAL.** Milestone 8 (closure map row: partial —
+**Status: PARTIAL.** Milestone 8 (closure map row: partial,
 1198 risk pool and adverse selection, 1233 access, 1260/1261
 floors and levies, draft 1306 buffer starvation; gap: minimum
 participation derived, not supplied floor only). This stage
@@ -50,20 +50,20 @@ cost. Derived quantities named once:
   reaching `(b - a) / V`; some rate in `[0, 1]` closes it if
   and only if `b - a ≤ V`.
 - `participation_premium_bound_cited` /
-  `pool_floor_statewise_cited`: Stage 1198 cited —
+  `pool_floor_statewise_cited`: Stage 1198 cited,
   full-insurance participation is exactly the premium bound
   `E u(y) ≤ u(F - prem)`, fair-premium participation for
   concave utility, statewise floor funding exactly when
   premiums plus reserve cover every state's shortfall.
 - `grant_floor_access` / `levy_floor_and_revenue` /
-  `levy_vs_grant_equivalence_cited`: Stages 1260/1261 cited —
+  `levy_vs_grant_equivalence_cited`: Stages 1260/1261 cited,
   grant floor `(1 - lam) * γi / card I / (1 + γi)` for shares
   and holdings; levy floor `τ / card I`, revenue exactly the
   grant pool, signed incidence `τ * (1 / card I - x i)`; levy
   equals grant at every simplex vector if and only if
   `τ = (1 - lam) * γi / (1 + γi)`.
 - `fractional_and_pooled_access` /
-  `access_boundary_control_cited`: Stages 1085/1233 cited —
+  `access_boundary_control_cited`: Stages 1085/1233 cited,
   whole-unit exclusion, fractional holding spending exactly
   itself, pooled shares summing to one; decisive coalition
   `{0, 1}` excluding holder `2` from attester and subscriber
@@ -83,18 +83,18 @@ cost. Derived quantities named once:
 - `premium_above_all_values_NEGATIVE`: premium above every
   value empties the voluntary pool.
 - `no_uniform_premium_below_gap_NEGATIVE` (headline): external
-  funding below `b - a` — every uniform premium either exceeds
+  funding below `b - a`, every uniform premium either exceeds
   the low type's value or fails to fund `a + b`.
 - `levy_cap_insufficient_NEGATIVE`: gap above claims value
-  `V` — every rate `τ ≤ 1` raises less than `b - a`.
+  `V`, every rate `τ ≤ 1` raises less than `b - a`.
 - `adverse_selection_unravels_NEGATIVE`: Stage 1198 pooled
   premium `(a + b) / 2` excludes the low-risk type; derived:
   after exit, acceptable premiums leave the remaining member
   unfunded when external funding is below `(b - a) / 2`.
 - `protection_without_funding_NEGATIVE`: shortfall in one
-  positive-mass state — statewise funding fails, insolvent
+  positive-mass state, statewise funding fails, insolvent
   mass at least that state's mass, strictly positive.
-- `zero_without_grant_NEGATIVE`: Stage 1260 — at `lam = 1` a
+- `zero_without_grant_NEGATIVE`: Stage 1260, at `lam = 1` a
   zero share and its holdings stay zero at every date.
 
 ## Witness
@@ -107,7 +107,7 @@ cost `4`, external `2`, premium `1` exactly `2`. Scheme
 premium `1`, external `2`, cost `4`, values `![1, 3]`
 voluntary and funded. Levy step `![0, 1] ↦ ![1 / 8, 7 / 8]`;
 grant step lifts the zero holder to `1 / 10`, holdings `1` at
-capital `10` — below whole-unit price `2` (zero units),
+capital `10`, below whole-unit price `2` (zero units),
 fractional holding `1 / 2`. Pooled premium `2`: low type out,
 high type in. Headline applied at these numbers, all
 hypotheses discharged.
@@ -154,7 +154,7 @@ rate; a canonical-economy join; any real-economy number.
 
 ## Gaps and CI risks
 
-Gaps: PARTIAL as above — uniform premium, aggregate external
+Gaps: PARTIAL as above, uniform premium, aggregate external
 funding, risk-neutral two-type values; concave-utility
 participation only through the cited Stage 1198 legs;
 liquidity (draft 1306), dynamics, and boundary governance

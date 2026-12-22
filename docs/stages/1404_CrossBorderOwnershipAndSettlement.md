@@ -11,7 +11,7 @@ above assets leave a holder short
 (`FinancingClaims.units_value`, `par_trilemma`); least
 foreign share, home-retained surplus, net foreign-exchange
 condition (`ImportedCapital.share_star`, `home_retained`,
-`nfx_pos_iff`, 814) — grep-verified in `formal/`. Separate
+`nfx_pos_iff`, 814), grep-verified in `formal/`. Separate
 draft only; integrated in v2.32.
 Neighbours 1402, 1403, 1405–1406 prose-cited only, not
 imported.
@@ -22,7 +22,7 @@ One home asset partly owned abroad, one foreign asset
 partly owned at home, one period of flows. Home asset and
 profit in home currency, foreign asset and flows in foreign
 currency, nominal rate converts. Ownership = share of value
-and of distributable profit; no interest-bearing claim —
+and of distributable profit; no interest-bearing claim,
 shares, entitlements, withholding levy, settlement,
 reserves.
 
@@ -130,7 +130,7 @@ open-economy equilibrium (1406), stock dynamics as flows
 accumulate, join to landed GE; no real numbers.
 
 CI risk: stage integrated, integrated in v2.32; no local Lean
-toolchain claim — first full check is integration build +
+toolchain claim, first full check is integration build +
 axiom harvest. Main risks: `nlinarith` on entitlement/
 retained and withholding bounds; `div_le_iff₀`/
 `lt_div_iff₀` forms in transfer limit; `field_simp` with

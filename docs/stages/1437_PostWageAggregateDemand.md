@@ -1,4 +1,4 @@
-# Stage 1437 — PostWageAggregateDemand
+# Stage 1437: PostWageAggregateDemand
 
 # Post-wage aggregate demand (Stage 1437)
 

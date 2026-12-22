@@ -1,4 +1,4 @@
-# Stage 1459 — PostWageDistributionalViability
+# Stage 1459: PostWageDistributionalViability
 
 # Post-wage distributional viability (Stage 1459) -- bridge/interface
 

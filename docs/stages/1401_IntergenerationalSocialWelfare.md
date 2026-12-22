@@ -14,7 +14,7 @@ levy share funds infrastructure exactly
 `infrastructure_budget`, 1087); pro-rata/equal payout
 totals, concave welfare bound and equalising attainment
 (`GovernanceWelfare.proRata_sum`, `equalRule_sum`,
-`utilitarian_bound`, `equalizing_attains`, 432) —
+`utilitarian_bound`, `equalizing_attains`, 432),
 grep-verified in `formal/`. stage integrated in v2.32 only; not
 integrated. Neighbours
 1397–1400 and 1402 prose-cited only, not imported.
@@ -62,7 +62,7 @@ generation; populations give per-capita amounts.
 - `intergenerational_pareto`: neither generation worse
   off ⇒ weighted welfare ≥ baseline (strict if present
   strictly better); present gain covering discounted
-  future loss keeps weighted welfare from falling —
+  future loss keeps weighted welfare from falling,
   compensation arithmetic, payment not claimed.
 - `discount_sensitivity`: factor increase raises
   weighted welfare by increase · future welfare; equal
@@ -70,7 +70,7 @@ generation; populations give per-capita amounts.
   bounds weighted welfare between present and plain sum.
 - `sustainability_bundle`: three stocks non-declining
   iff three covering conditions; combined movement =
-  three net additions; plus floor = four conditions —
+  three net additions; plus floor = four conditions,
   no stock condition substitutes for the floor.
 - `intergenerational_social_welfare` (headline): unit
   factor sum, floor closure, savings residual, both
@@ -134,7 +134,7 @@ no real numbers.
 
 CI risk: stage integrated, integrated in v2.32; local toolchain
 exists but Mathlib import / dependency build timed out on
-this host (280s), so no compile claim — first full check
+this host (280s), so no compile claim, first full check
 is integration build + axiom harvest. Main risks:
 `norm_num` unfolding witness projections and min/max in
 smaller welfare/floor gap; `le_div_iff₀` form in

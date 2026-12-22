@@ -10,7 +10,7 @@ importing them would break standalone compilation. The landed
 base already proves multi-good production equilibrium
 existence (`ProductionEconomy`, `CorrProductionEconomy`,
 `ArrowDebreu.Economy`); this stage characterises the
-equilibrium class by class in one scalar market — what pins
+equilibrium class by class in one scalar market, what pins
 the price, who earns rent, how equilibrium moves with the
 class and with productivity. stage integrated in v2.32 only; not
 integrated, not compiled locally (no local oleans for the
@@ -19,7 +19,7 @@ landed modules).
 ## Model
 
 `EquilibriumEconomy`: linear demand `a - b * p`, plus one
-parameter per class — constant `unitCost` (CRS, Stage 1367),
+parameter per class, constant `unitCost` (CRS, Stage 1367),
 quadratic-cost `curvature` (decreasing returns, supply
 `p / curvature`), essential-input `capacity` (Leontief cap,
 Stage 1369), `wage` with firm productivities
@@ -77,7 +77,7 @@ unit cost (Stage 1370).
 ## NEGATIVE
 
 - `discontinuous_supply_no_equilibrium_NEGATIVE`: step supply
-  (0 below price 2, 10 at/above) vs demand `6 - p` — no
+  (0 below price 2, 10 at/above) vs demand `6 - p`, no
   clearing price, no complementary equilibrium. Existence
   fails without regularity/convexity.
 - `flat_demand_not_unique_NEGATIVE`: zero demand slope ⇒
@@ -141,5 +141,5 @@ in the Leontief price-case helpers, structure-update
 projection reductions stated as `rfl` haves, and the witness
 `norm_num` over `max`/`min` in the Leontief definitions.
 
-Fix note. `headline_witness` applies `equilibrium_package` at the witness economy. `headline_NEGATIVE` drops the productivity gap. Status stays PARTIAL. OPEN: equilibrium selection across technology classes. Pair already present on re-check (2026-12-21 backfill): no formal change this round, note only. Corrected count: 4 NEGATIVE theorems in total (3 stage NEGATIVEs above plus `headline_NEGATIVE`); 29 declarations, each with a qualified `#print axioms`. Not compiled locally this round; no compile claim — CI verdict is the parent's to obtain. Label remains PARTIAL, not upgraded.
+Fix note. `headline_witness` applies `equilibrium_package` at the witness economy. `headline_NEGATIVE` drops the productivity gap. Status stays PARTIAL. OPEN: equilibrium selection across technology classes. Pair already present on re-check (2026-12-21 backfill): no formal change this round, note only. Corrected count: 4 NEGATIVE theorems in total (3 stage NEGATIVEs above plus `headline_NEGATIVE`); 29 declarations, each with a qualified `#print axioms`. Not compiled locally this round; no compile claim. CI verdict is the parent's to obtain. Label remains PARTIAL, not upgraded.
 Composition OPEN: `cited_existence_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.

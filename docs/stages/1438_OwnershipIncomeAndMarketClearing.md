@@ -1,4 +1,4 @@
-# Stage 1438 — OwnershipIncomeAndMarketClearing
+# Stage 1438: OwnershipIncomeAndMarketClearing
 
 # Ownership income and market clearing (Stage 1438)
 

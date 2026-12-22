@@ -1,4 +1,4 @@
-# Stage 1436 — StableBroadBasedOwnership
+# Stage 1436: StableBroadBasedOwnership
 
 # Stable broad-based ownership (Stage 1436)
 

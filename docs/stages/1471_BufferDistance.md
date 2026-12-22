@@ -1,4 +1,4 @@
-# Stage 1471 — BufferDistance
+# Stage 1471: BufferDistance
 
 # Buffer distance (Stage 1471)
 

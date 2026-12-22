@@ -1,4 +1,4 @@
-# Stage 1620 — FirmBestResponseCorrespondence
+# Stage 1620: FirmBestResponseCorrespondence
 
 # Firm best-response correspondence (Stage 1620)
 

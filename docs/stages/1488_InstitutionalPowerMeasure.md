@@ -1,4 +1,4 @@
-# Stage 1488 — InstitutionalPowerMeasure
+# Stage 1488: InstitutionalPowerMeasure
 
 # Institutional power measure (Stage 1488)
 

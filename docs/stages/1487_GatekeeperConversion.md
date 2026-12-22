@@ -1,4 +1,4 @@
-# Stage 1487 — GatekeeperConversion
+# Stage 1487: GatekeeperConversion
 
 # Gatekeeper conversion (Stage 1487)
 

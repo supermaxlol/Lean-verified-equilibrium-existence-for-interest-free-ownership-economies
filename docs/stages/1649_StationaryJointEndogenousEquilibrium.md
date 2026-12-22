@@ -1,4 +1,4 @@
-# Stage 1649 — StationaryJointEndogenousEquilibrium
+# Stage 1649: StationaryJointEndogenousEquilibrium
 
 # Stationary joint endogenous equilibrium (Stage 1649)
 

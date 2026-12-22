@@ -1,4 +1,4 @@
-# Stage 1502 — ComputeFormulaState
+# Stage 1502: ComputeFormulaState
 
 # Compute ownership inside the state (Stage 1502)
 

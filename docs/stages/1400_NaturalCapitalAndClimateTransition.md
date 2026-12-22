@@ -10,7 +10,7 @@ Stages 872–877); bottleneck quantity ≤ each input, more
 of non-binding input leaves it unchanged
 (`EnergyAllocation.q_le`, `more_energy_useless`, 815);
 levy share funds infrastructure exactly
-(`TaxRedistribution.infrastructure_budget`, 1087) —
+(`TaxRedistribution.infrastructure_budget`, 1087),
 grep-verified in `formal/`. stage integrated in v2.32 only; not
 integrated. Neighbours
 1397–1399, 1401 prose-cited only, not imported.

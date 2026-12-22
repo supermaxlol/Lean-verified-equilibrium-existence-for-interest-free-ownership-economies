@@ -10,7 +10,7 @@ exactly (`TaxRedistribution.post_total`, `post_gap`,
 levy moves shares toward equal share at exact geometric
 rate, total one, zero levy persists (`Inheritance`, 1086);
 mixed pro-rata/equal payout pays total with floor
-(`GovernanceComparison.mix_total`, `mix_floor`, 1088) —
+(`GovernanceComparison.mix_total`, `mix_floor`, 1088),
 grep-verified in `formal/`. stage integrated in v2.32 only; not
 integrated. Neighbours 1397,
 1399–1401 prose-cited only, not imported.
@@ -74,7 +74,7 @@ transfer commitment.
   180, deficit 60; reserve 40 falls to −20.
 - `base_erosion_NEGATIVE`: rate 1/10 on base 2000 raises
   200; rate 3/20 on eroded base 1000 raises 150. Higher
-  rate, less revenue — arithmetic, no behavioural claim.
+  rate, less revenue, arithmetic, no behavioural claim.
 - `unfunded_transfer_NEGATIVE`: commitment 260 vs net 162
   + reserve 90 = 252, exceeds by 8; paying it drives
   reserve to −8.
@@ -120,7 +120,7 @@ incidence (1401), collective investment funded (1397);
 join to landed GE; no real numbers.
 
 CI risk: stage integrated, integrated in v2.32; no local Lean
-toolchain on this host, so no compile claim — first full
+toolchain on this host, so no compile claim, first full
 check is integration build + axiom harvest. Main risks:
 `norm_num` unfolding witness projections and max in levy
 due; `div_le_iff₀`/`div_mul_cancel₀`/`div_eq_zero_iff`
@@ -145,8 +145,8 @@ Audit: 951 lines, 36 declarations, 36 qualified
 Composition OPEN: `cited_fiscal_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.
 
 Backfill check (2026-12-21): witness/NEGATIVE pair already present
-in formal — `headline_witness` applies the headline theorem by
+in formal, `headline_witness` applies the headline theorem by
 name at `witnessSystem`, with `deficit_beyond_reserve_NEGATIVE`, `base_erosion_NEGATIVE`, `unfunded_transfer_NEGATIVE`, `zero_base_NEGATIVE` (4 NEGATIVEs).
 No formal edit made in this round. Label PARTIAL aligns formal
 and note; not upgraded. Not compiled locally in this round;
-no compile claim — CI/lane verdict remains the check.
+no compile claim. CI/lane verdict remains the check.

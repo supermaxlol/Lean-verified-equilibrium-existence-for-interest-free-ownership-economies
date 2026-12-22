@@ -1,4 +1,4 @@
-# Stage 1420 — LabourShareTransition
+# Stage 1420: LabourShareTransition
 
 # Labour share transition (Stage 1420)
 

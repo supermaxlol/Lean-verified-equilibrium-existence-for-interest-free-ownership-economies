@@ -1,4 +1,4 @@
-# Stage 1443 — WageToOwnershipIncomeTransition
+# Stage 1443: WageToOwnershipIncomeTransition
 
 # Wage to ownership income transition (Stage 1443)
 

@@ -27,7 +27,7 @@ Stage 1288, finite-horizon backward induction bound from Stage 1266.
 
 | Item | Supplied | Derived here / cited |
 |---|---|---|
-| State space, agenda proposal, weights, quotas, payoff, discount | yes, `GovernanceData` fields | — |
+| State space, agenda proposal, weights, quotas, payoff, discount | yes, `GovernanceData` fields |, |
 | Payoff bound `B`, admissibility hypotheses | yes, `AdmissibleData` fields | discharged numerically on `cycleData` |
 | Mixed adoption equilibrium `(p, V)` | no | cited, Stage 1287 headline via `admissible_equilibrium_exists` |
 | Invariant law of equilibrium kernel | no | cited, Stage 1287 / Stage 1110 |
@@ -38,7 +38,7 @@ Stage 1288, finite-horizon backward induction bound from Stage 1266.
 | Pure equilibrium, status-quo agenda | agenda supplied as `id` | cited, Stage 1287 |
 | Pure cyclic equilibrium, all discounts; no constant equilibrium; path never settles | cycle data from Stages 1267/1287 | cited, Stage 1288 |
 | Finite-horizon subgame-perfect path and payoff sum | `GovernanceGame`, initial in-menu pair | cited, Stage 1266 `backward_induction_exists` |
-| Ballot game, aggregation successor, ballot payoff | yes, `BallotGame` fields — no aggregation primitive in base | — |
+| Ballot game, aggregation successor, ballot payoff | yes, `BallotGame` fields, no aggregation primitive in base |, |
 | Pure ballot Markov-perfect equilibrium | stated as `PureBallotMarkovPerfect` | existence OPEN; refuted in general by matching pennies |
 | Ballot realisation of an adoption equilibrium | ballots and aggregation supplied, `BallotRealisation` | conditional consistency derived, `ballot_realisation_follows_equilibrium` |
 
@@ -109,8 +109,8 @@ already in `formal/MarkovPerfectGovernanceExistence.lean`
 (`Fin 3`, weights `1 / 3`, quotas `1 / 2`, discount `1 / 2`, payoff
 bound `2`, `V 0 0 = 18 / 7`); principal NEGATIVE
 `negative_quota_below_half_both_beat` drops the quota-at-least-half
-hypothesis (`quotas_ge_half`) — at quota `1 / 4` both sides beat at
-once — and `negative_no_pure_ballot_equilibrium` refutes pure ballot
+hypothesis (`quotas_ge_half`), at quota `1 / 4` both sides beat at
+once, and `negative_no_pure_ballot_equilibrium` refutes pure ballot
 existence on `matchingPenniesGame`. Eight NEGATIVEs in total, as
 listed above. Label remains PARTIAL, not upgraded; ballot
 Markov-perfect existence remains OPEN. This recheck was note-only

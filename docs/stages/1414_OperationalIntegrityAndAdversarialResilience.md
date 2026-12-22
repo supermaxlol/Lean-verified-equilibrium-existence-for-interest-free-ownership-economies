@@ -20,7 +20,7 @@ only; integrated in v2.32. Neighbours
 1410–1413, 1415–1416 prose-cited only, not imported. **No
 system in hand and none claimed; operational integrity, fraud
 resistance, identity assurance, cyber security and Shariah
-compliance are not validated by Lean** — they need independent
+compliance are not validated by Lean**, they need independent
 real-world security/operational validation of an identified
 system. Parameters/outcomes are supplied numbers for one
 stated operation under one stated adversarial load.
@@ -77,7 +77,7 @@ occur; surviving copies ≠ backups restorable.
   scaling prevented/monitoring scales net benefit; per-unit ×
   base returns amount.
 - `operational_integrity_and_adversarial_resilience`
-  (headline): under stated conditions — quorum margin +
+  (headline): under stated conditions, quorum margin +
   deterrence gap positive, audit + reserve surpluses ≥ 0,
   surviving copies positive, unchecked/uncovered/net forms.
 
@@ -135,7 +135,7 @@ Built on `EvidenceAdmission` (1062), `CorrelatedAttesters`
 proved there. Not claimed / gaps: **operational integrity,
 fraud resistance, identity assurance, cyber security, evidence
 authenticity, audit effectiveness, recovery capability, Shariah
-compliance — none validated here, none certifiable by Lean;
+compliance, none validated here, none certifiable by Lean;
 independent real-world security/operational validation
 required**; supplied numbers ≠ any real system/attester set/
 audit/incident/attacker; legal enforceability (1413); pilots
@@ -147,7 +147,7 @@ no real numbers.
 
 CI risk: stage integrated, integrated in v2.32; no local Lean
 compile verdict (attempted Mathlib-only stripped copy, killed
-under CPU starvation before verdict) — first full check is
+under CPU starvation before verdict), first full check is
 integration build + axiom harvest. Main risks:
 `EvidenceAdmission.honest_quorum_true` implicit
 `{happened}`/`[Decidable happened]`/`[DecidablePred honest]`
@@ -163,7 +163,7 @@ uptime forms; tuple indices in joint/headline projections;
 import weight of `EvidenceAdmission`/`HonestClaims`. Audit:
 1039 lines, 33 declarations, 33 qualified `#print axioms` in
 declaration order, fields one per line, clean token audit (no
-sorry/admit as words — `admits_quorum` is the landed name, no
+sorry/admit as words, `admits_quorum` is the landed name, no
 lambda, no tool mentions).
 
 ## Headline witness fix

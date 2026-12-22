@@ -1,4 +1,4 @@
-# Stage 1483 — WatcherAudit
+# Stage 1483: WatcherAudit
 
 # Watcher audit (Stage 1483)
 
