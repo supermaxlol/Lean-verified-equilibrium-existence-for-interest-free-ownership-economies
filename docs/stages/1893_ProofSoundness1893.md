@@ -1,4 +1,4 @@
-# Stage 1893 — ProofSoundness1893
+# Stage 1893: ProofSoundness1893
 
 Module: `ProofSoundness1893.lean` (rebuild1889-1896, Wave II). Label: **PARTIAL**
 (in-model/interface legs proved; concrete cryptography OPEN, conditional
@@ -30,12 +30,12 @@ Merged to main; not a tagged release. No hollow security predicate defined.
 1. Phenomenon: An adversary cannot make an invalid statement accepted beyond the specified soundness error. Title checked against content: module contains
    exactly the objects/results above, no downstream wave material.
 2. Ontologies and relation: InstitutionalAccessControl Phase A/B ontology
-   plus Wave II proof-foundation ontology, `UNVERSIONED — registry debt`
+   plus Wave II proof-foundation ontology, `UNVERSIONED, registry debt`
    (seed entry needed: public statement/private witness/proof relation/
    assumption registry; no registry identifier invented). Relation:
    composition (earlier theorems applied inside this stage, field 11).
    Wave I credential ontology imported at 1889 via CredentialFoundationCapstone1888 and bridged (StatementMatchesVerifiableClaim via 1881 MatchesPhaseAClaim), not identified; this stage inherits that bridge through the linear chain.
-3. Context: none specified — abstract model. No institutional validity
+3. Context: none specified, abstract model. No institutional validity
    beyond the model's own rules; no claim about any real jurisdiction,
    institution, deployment or cryptographic implementation.
 4. Definitions: load-bearing definitions in Built above; stipulative
@@ -63,7 +63,7 @@ Merged to main; not a tagged release. No hollow security predicate defined.
 9. Witness: witness_1893: forging adversary rejected on invalid health-purpose statement via headline. Statement exhibits listed legs; proof term applies
    composition theorems in field 11. Single canonical actor/asset path
    by design; household/sector heterogeneity not claimed.
-10. NEGATIVEs: (a) dropped-hypothesis — soundness_drop_NEGATIVE (verifier check dropped: always-accept acceptance 1, soundness fails eps=1/2; assumption leg dropped: false predicate makes conditional soundness vacuous while acceptance stays 1). Inert fields and
+10. NEGATIVEs: (a) dropped-hypothesis, soundness_drop_NEGATIVE (verifier check dropped: always-accept acceptance 1, soundness fails eps=1/2; assumption leg dropped: false predicate makes conditional soundness vacuous while acceptance stays 1). Inert fields and
     translation loss in fields 12/13 where they apply; no declared
     field silently inert (hollow audit Test D).
 11. Composition and imports: 1892 ProofSystem/witnessRevealingSystem; 1891 ValidStatement/checkRelation_iff; 1889 probEvent_eq_zero_of_none. Method: manual proof-term reading
@@ -77,7 +77,7 @@ Merged to main; not a tagged release. No hollow security predicate defined.
     preserved subject/quantity/predicate/kind/threshold, lost claim
     id/asserted-at and verifier/purpose/rule-version/nonce/as-of.
     Bridge, not identification. No ledger entry claimed.
-14. Revision procedure (in-model): none — absence disclosed for proof
+14. Revision procedure (in-model): none, absence disclosed for proof
     contexts; appeal/review of gate decisions is Phase D / Wave IV,
     not established here. Contestability inside this module: no.
 15. Revision procedure (research): definitions revisable by programme
@@ -85,7 +85,7 @@ Merged to main; not a tagged release. No hollow security predicate defined.
     four tests re-run; decision record: Wave II rebuild follows
     recovered governing plan; reversal criterion is governing-plan
     change by shehzad.
-16. Empirical claim made: none — no empirical claim made.
+16. Empirical claim made: none, no empirical claim made.
 17. Representational-adequacy requirements: adequacy would require a
     concrete scheme with registered assumptions, implementation and
     deployment evidence showing the named separations; revision trigger

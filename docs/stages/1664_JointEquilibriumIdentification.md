@@ -1,4 +1,4 @@
-# Stage 1664 — JointEquilibriumIdentification
+# Stage 1664: JointEquilibriumIdentification
 
 # Joint equilibrium identification (Stage 1664)
 

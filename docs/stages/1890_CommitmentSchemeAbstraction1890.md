@@ -1,4 +1,4 @@
-# Stage 1890 — CommitmentSchemeAbstraction1890
+# Stage 1890: CommitmentSchemeAbstraction1890
 
 Module: `CommitmentSchemeAbstraction1890.lean` (rebuild1889-1896, Wave II). Label: **PARTIAL**
 (in-model/interface legs proved; concrete cryptography OPEN, conditional
@@ -30,12 +30,12 @@ Merged to main; not a tagged release. No hollow security predicate defined.
 1. Phenomenon: Define commitment, binding and hiding interfaces. Title checked against content: module contains
    exactly the objects/results above, no downstream wave material.
 2. Ontologies and relation: InstitutionalAccessControl Phase A/B ontology
-   plus Wave II proof-foundation ontology, `UNVERSIONED — registry debt`
+   plus Wave II proof-foundation ontology, `UNVERSIONED, registry debt`
    (seed entry needed: public statement/private witness/proof relation/
    assumption registry; no registry identifier invented). Relation:
    composition (earlier theorems applied inside this stage, field 11).
    Wave I credential ontology imported at 1889 via CredentialFoundationCapstone1888 and bridged (StatementMatchesVerifiableClaim via 1881 MatchesPhaseAClaim), not identified; this stage inherits that bridge through the linear chain.
-3. Context: none specified — abstract model. No institutional validity
+3. Context: none specified, abstract model. No institutional validity
    beyond the model's own rules; no claim about any real jurisdiction,
    institution, deployment or cryptographic implementation.
 4. Definitions: load-bearing definitions in Built above; stipulative
@@ -63,7 +63,7 @@ Merged to main; not a tagged release. No hollow security predicate defined.
 9. Witness: witness_1890: identity commitment to canonical quantity 12 opens only to 12; constant commitment to 12 equals commitment to 20. Statement exhibits listed legs; proof term applies
    composition theorems in field 11. Single canonical actor/asset path
    by design; household/sector heterogeneity not claimed.
-10. NEGATIVEs: (a) dropped-hypothesis — binding_hiding_drop_NEGATIVE (each leg dropped: identity hiding advantage 1; constant binding success probability 1). Inert fields and
+10. NEGATIVEs: (a) dropped-hypothesis, binding_hiding_drop_NEGATIVE (each leg dropped: identity hiding advantage 1; constant binding success probability 1). Inert fields and
     translation loss in fields 12/13 where they apply; no declared
     field silently inert (hollow audit Test D).
 11. Composition and imports: 1889 probEvent/probEvent_eq_zero_of_none/canonicalWitness; 1827 data boundary via 1889. Method: manual proof-term reading
@@ -77,7 +77,7 @@ Merged to main; not a tagged release. No hollow security predicate defined.
     preserved subject/quantity/predicate/kind/threshold, lost claim
     id/asserted-at and verifier/purpose/rule-version/nonce/as-of.
     Bridge, not identification. No ledger entry claimed.
-14. Revision procedure (in-model): none — absence disclosed for proof
+14. Revision procedure (in-model): none, absence disclosed for proof
     contexts; appeal/review of gate decisions is Phase D / Wave IV,
     not established here. Contestability inside this module: no.
 15. Revision procedure (research): definitions revisable by programme
@@ -85,7 +85,7 @@ Merged to main; not a tagged release. No hollow security predicate defined.
     four tests re-run; decision record: Wave II rebuild follows
     recovered governing plan; reversal criterion is governing-plan
     change by shehzad.
-16. Empirical claim made: none — no empirical claim made.
+16. Empirical claim made: none, no empirical claim made.
 17. Representational-adequacy requirements: adequacy would require a
     concrete scheme with registered assumptions, implementation and
     deployment evidence showing the named separations; revision trigger

@@ -1,4 +1,4 @@
-# Stage 1924 — InferenceArithmeticSemantics1924
+# Stage 1924: InferenceArithmeticSemantics1924
 
 Module: `InferenceArithmeticSemantics1924.lean` (rebuild1921-1928, Wave VI). Label: **PARTIAL**
 (conditional; in-model legs proved, gaps in fields 5/8/12). Counts
@@ -12,7 +12,7 @@ Theorem C, tests table, failure mode 5): item confirmed against task steer.
 - Plan: Define quantisation, rounding, numerical and decoding semantics.
 - Cross-cutting: four tests; one canonical model/input/semantics/output
   path across 1921-1928; honest PARTIAL conditional (small deterministic
-  model, identity commitment interface, recomputing verifier — not a
+  model, identity commitment interface, recomputing verifier, not a
   concrete ZK inference system); execution proof never presented as
   factual truth, source reliability or sound reasoning.
 - Built: ArithSemantics scale+rounding, greedy decoding; execute = quantise(dot(weights,tokens)); 57 -> 5 floor, 6 nearest.
@@ -30,10 +30,10 @@ Theorem C, tests table, failure mode 5): item confirmed against task steer.
    exactly the objects/results above.
 2. Ontologies and relation: VerifiableAI Wave VI ontology joining
    Wave II proof foundations (1889-1896) by import of 1893 (hence
-   1890-1892), `UNVERSIONED — registry debt` (no registry identifier
+   1890-1892), `UNVERSIONED, registry debt` (no registry identifier
    invented). Relation: composition on one canonical path (field 11);
    ontologies bridged by named theorems, not identified.
-3. Context: none specified — abstract small model. No claim about any
+3. Context: none specified, abstract small model. No claim about any
    real AI system, provider or deployed proof system may be drawn.
 4. Definitions: load-bearing definitions in Built above;
    operational-in-model, stipulative as a model of real inference.
@@ -58,7 +58,7 @@ Theorem C, tests table, failure mode 5): item confirmed against task steer.
    Floating-point, stochastic sampling (1941), transformer arithmetic OPEN.
 9. Witness: witness_1924: nearest gives 6, scale 5 gives 11. Single canonical path by design (common-path
    requirement); heterogeneity not claimed.
-10. NEGATIVEs: (a) dropped-leg — semantics_leg_drop_NEGATIVE: same model/input, different semantics, different output. No declared field silently
+10. NEGATIVEs: (a) dropped-leg, semantics_leg_drop_NEGATIVE: same model/input, different semantics, different output. No declared field silently
     inert; every load-bearing field is shown or its residue stated.
 11. Composition and imports: 1921 weights, 1923 tokens (canonical path). Method: manual proof-term reading
     plus scoped compile under shared lock, qualified `#print axioms`
@@ -84,7 +84,7 @@ Theorem C, tests table, failure mode 5): item confirmed against task steer.
     four tests re-run; decision record: Wave VI rebuild follows
     recovered governing plan; reversal criterion is governing-plan
     change by shehzad.
-16. Empirical claim made: none — no empirical claim made. FlashProve
+16. Empirical claim made: none, no empirical claim made. FlashProve
     figures in the plan are not reproduced or relied on.
 17. Representational-adequacy requirements: adequacy would require a
     concrete proof system's assumption registry, error bounds,
@@ -93,7 +93,7 @@ Theorem C, tests table, failure mode 5): item confirmed against task steer.
     revision trigger is evidence a stage distinction cannot represent
     a real inference-execution state. No falsifier invented for
     in-model results.
-18. Changed statements: programme-level restatement — Wave VI follows
+18. Changed statements: programme-level restatement. Wave VI follows
     the recovered-plan objectives; label PARTIAL, no upgrade.
     Baseline 2026-12-19.
 

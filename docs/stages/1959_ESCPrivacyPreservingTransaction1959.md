@@ -1,4 +1,4 @@
-# Stage 1959 — ESCPrivacyPreservingTransaction1959
+# Stage 1959: ESCPrivacyPreservingTransaction1959
 
 Module: `ESCPrivacyPreservingTransaction1959.lean` (rebuild1953-1960, Wave X rewire). Label: **PARTIAL**.
 Counts 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL unchanged.
@@ -32,8 +32,8 @@ normalised to `Author: Shehzad Ahmed`.
 1. Phenomenon: event, evidence, recognised state, rights, proof and contract execution integrated on one transaction
 2. Ontologies and relation: ESC Stage 1060 ontology composed with Stages 1953-1958; recognised state is `Finset ℕ` as in `EscPrimitives`; relation `composition` where a prior
    theorem is applied in a proof term, otherwise `single`. Registry:
-   UNVERSIONED — registry debt (no invented tag).
-3. Context: none specified — abstract model; no claim about any real
+   UNVERSIONED, registry debt (no invented tag).
+3. Context: none specified, abstract model; no claim about any real
    jurisdiction, institution, issuer, contract or period.
 4. Definitions: `Transaction`, `Executed`. Stipulative as code; constitutive only inside the
    modelled rule system, never for a real institution.
@@ -62,17 +62,17 @@ normalised to `Author: Shehzad Ahmed`.
    request, exact version, proof validity and policy into one
    `GateOutcome`; it does not translate recognised state, milestone
    evidence or ESC settlement, which stay on the 1958/1959 side.
-14. Revision procedure (in-model): none — absence disclosed;
+14. Revision procedure (in-model): none, absence disclosed;
     contestability inside the model is not established.
 15. Revision procedure (research): revise only with re-audit of every
     downstream stage 1953-1960 and label re-check; no ontology decision
     recorded beyond composition over juxtaposition.
-16. Empirical claim made: none — no empirical claim made.
+16. Empirical claim made: none, no empirical claim made.
 17. Representational-adequacy requirements: a concrete credential/proof
     implementation with measured soundness and leakage would be required
     before any adequacy claim; revision trigger is such an implementation
     disagreeing with these relations.
-18. Changed statements: rewire 2026-12-19 — module renamed with stage
+18. Changed statements: rewire 2026-12-19, module renamed with stage
    suffix, moved to rebuild1953-1960, imports repointed to Waves I-IX/main
    and bridge theorems added (fields 5/11/13); original headline,
    witness and NEGATIVE statements unchanged. Baseline 2026-12-19.

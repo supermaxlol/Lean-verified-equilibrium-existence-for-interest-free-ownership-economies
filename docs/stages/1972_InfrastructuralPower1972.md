@@ -1,4 +1,4 @@
-# Stage 1972 — InfrastructuralPower1972
+# Stage 1972: InfrastructuralPower1972
 
 Module: `InfrastructuralPower1972.lean` (rebuild1969-1976, Wave II material and
 economic power). Label: **PARTIAL** (conditional; in-model legs
@@ -42,13 +42,13 @@ against plan and task steer in README item-by-item table.
    financing/control, verifier compute, rule-authority energy).
 2. Ontologies and relation: MaterialPower Wave II ontology joining
    InstitutionalAccessControl (1813-1880 holders/resources/gates)
-   and ProductionSavingDecision1811 by import, `UNVERSIONED —
+   and ProductionSavingDecision1811 by import, `UNVERSIONED,
    registry debt` (no registry identifier invented; ownership
    registry seed OWN-1 noted as debt, not claimed as versioning).
    Relation: composition on one canonical path (field 11);
    Nat capacity units bridged to 1811 real-valued witness by
    stipulated matching values, not identified (field 13).
-3. Context: none specified — abstract model. No claim about any
+3. Context: none specified, abstract model. No claim about any
    real firm, bank, platform, jurisdiction or period may be drawn.
 4. Definitions: load-bearing definitions in Built above;
    stipulative inside the model, descriptive only as a claim about
@@ -83,7 +83,7 @@ against plan and task steer in README item-by-item table.
    same-assets/agents/contracts requirement); heterogeneity across
    holders is in the rights/dependency distribution, not claimed
    as population heterogeneity.
-10. NEGATIVEs: (a) dropped-hypothesis — access_removed_NEGATIVE: registry removed from compute list, majority-owned machinery operates at 0. No declared field
+10. NEGATIVEs: (a) dropped-hypothesis, access_removed_NEGATIVE: registry removed from compute list, majority-owned machinery operates at 0. No declared field
     silently inert: every load-bearing field is shown to matter
     in the NEGATIVE or hollow audit, or its residue stated.
 11. Composition and imports: 1865 canonicalResources infra stocks; 1866 gateConcentration/gate_concentration_canonical (2/7); 1969 maxFeasibleOutput. Method: manual proof-term
@@ -99,11 +99,11 @@ against plan and task steer in README item-by-item table.
 13. Translation and loss audit: Nat per-mille shares and capacity
     units have no exchange rate to real incomes/output; 1811
     Cobb-Douglas output 2 at labour 16 is matched by stipulation,
-    not identified — factor prices, substitution and successor
+    not identified, factor prices, substitution and successor
     coordinates are lost. No ledger entry claimed; untranslated
     coexistence with ESC contract ontology is debt until
     1953-1960 land.
-14. Revision procedure (in-model): none — absence disclosed.
+14. Revision procedure (in-model): none, absence disclosed.
     No appeal or contestation route exists inside this model;
     contestability of title, terms and access is not established,
     whatever the module titles suggest (Waves IV/IX).
@@ -114,7 +114,7 @@ against plan and task steer in README item-by-item table.
     chosen because Wave I was not-yet-built at drafting; reversal
     criterion is governing-plan change by shehzad or Wave I/ESC
     landing, triggering the recorded rewires.
-16. Empirical claim made: none — no empirical claim made.
+16. Empirical claim made: none, no empirical claim made.
 17. Representational-adequacy requirements: adequacy would require
     measured capacities, rights bundles, financing terms, access
     decisions and dependency alternatives for a concrete
@@ -123,7 +123,7 @@ against plan and task steer in README item-by-item table.
     revision trigger is evidence a stage distinction cannot
     represent a real arrangement. No falsifier invented for
     in-model results.
-18. Changed statements: programme-level restatement — Wave II
+18. Changed statements: programme-level restatement. Wave II
     objective built from recovered governing plan; label PARTIAL
     retained, no upgrade. Baseline 2026-12-19.
 

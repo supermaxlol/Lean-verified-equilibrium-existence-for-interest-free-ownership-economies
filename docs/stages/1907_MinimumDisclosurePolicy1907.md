@@ -1,4 +1,4 @@
-# Stage 1907 — MinimumDisclosurePolicy1907
+# Stage 1907: MinimumDisclosurePolicy1907
 
 Module: `MinimumDisclosurePolicy1907.lean` (rebuild1905-1912, Wave IV). Label: **PARTIAL**
 (conditional; in-model legs proved, gaps in fields 5/8/12). Counts
@@ -33,10 +33,10 @@ against task steer.
    exactly the objects/results above.
 2. Ontologies and relation: PrivacyGate Wave IV ontology joining
    PrivateEligibility (1897-1904) and InstitutionalAccessControl
-   (1813-1880) objects by import, `UNVERSIONED — registry debt` (no
+   (1813-1880) objects by import, `UNVERSIONED, registry debt` (no
    registry identifier invented). Relation: composition on one canonical
    path (field 11); ontologies bridged by named theorems, not identified.
-3. Context: none specified — abstract model. No claim about any real
+3. Context: none specified, abstract model. No claim about any real
    person, issuer, institution or deployed system may be drawn.
 4. Definitions: load-bearing definitions in Built above;
    operational-in-model, stipulative as a model of real gates/proofs.
@@ -64,7 +64,7 @@ against task steer.
    PARTIAL. Missing derivations: which real decisions need exact values and coercive-demand remedies Wave IX.
 9. Witness: witness_1907: canonical predicate-only request accepted, disclosure empty, health outside lending allowedFields/CanAccess. Single canonical path by design
    (common-path requirement); heterogeneity not claimed.
-10. NEGATIVEs: (a) dropped-hypothesis — unnecessary_disclosure_NEGATIVE: exact age/income/qualification/govId demands each rejected although predicate decides. No declared field
+10. NEGATIVEs: (a) dropped-hypothesis, unnecessary_disclosure_NEGATIVE: exact age/income/qualification/govId demands each rejected although predicate decides. No declared field
     silently inert; every request/context/policy/receipt field is shown
     load-bearing or its residue stated.
 11. Composition and imports: 1905 WellFormedProofRequest/lawfulRequestShape; 1898 disclose/disclose_excludes_unpermitted/disclosure_permission_drop_NEGATIVE; 1899 predicateView; 1824 allowedFields; 1827 data_boundary_no_cross_purpose. Method: manual proof-term reading
@@ -85,13 +85,13 @@ against task steer.
     four tests re-run; decision record: Wave IV rebuild follows
     recovered governing plan over superseded index drafts (0 keep);
     reversal criterion is governing-plan change by shehzad.
-16. Empirical claim made: none — no empirical claim made.
+16. Empirical claim made: none, no empirical claim made.
 17. Representational-adequacy requirements: adequacy would require a
     concrete scheme's assumption registry, error bounds, measured
     prover/verifier costs and cross-institution correlation tests
     showing the named distinctions; revision trigger is evidence a
     stage distinction cannot represent a real gate/proof state. No
     falsifier invented for in-model results.
-18. Changed statements: programme-level restatement — superseded
+18. Changed statements: programme-level restatement, superseded
     index-based stage 1907 topic replaced by recovered-plan Wave IV
     objective; label PARTIAL retained, no upgrade. Baseline 2026-12-19.

@@ -1,4 +1,4 @@
-# Stage 1901 — CredentialSignatureProof1901
+# Stage 1901: CredentialSignatureProof1901
 
 Module: `CredentialSignatureProof1901.lean` (rebuild1897-1904, Wave III). Label: **PARTIAL**
 (conditional crypto; in-model legs proved, gaps in fields 5/8/12). Counts
@@ -30,9 +30,9 @@ Wave III table + Theorem A + tests table): item confirmed against task steer.
    exactly the objects/results above.
 2. Ontologies and relation: PrivateEligibility Wave III ontology
    (credential, holder, issuer entry, predicate/range, context, status
-   snapshot), `UNVERSIONED — registry debt` (no registry identifier
+   snapshot), `UNVERSIONED, registry debt` (no registry identifier
    invented). Relation: composition within the wave (field 11); Waves I-II ontologies imported at 1897 (both capstones) and bridged by explicit bridge predicates (1897/1901/1902/1903, composed 1904), not identified; Phase A-B audited in the overlap audit.
-3. Context: none specified — abstract model. No claim about any real
+3. Context: none specified, abstract model. No claim about any real
    person, issuer, institution or deployed system may be drawn.
 4. Definitions: load-bearing definitions in Built above;
    operational-in-model, stipulative as a model of real credentials.
@@ -55,7 +55,7 @@ Wave III table + Theorem A + tests table): item confirmed against task steer.
    Real signature scheme; issuer qualification and observation accuracy separate (provenance layer).
 9. Witness: witness_1901: witnessIssuerEntry (issuer3, scope age) verifies witnessCred. Single canonical credential family by design
    (common-path requirement); heterogeneity not claimed.
-10. NEGATIVEs: (a) dropped-hypothesis — signature_authority_drop_NEGATIVE: other issuer, age-authority used for income, forged tag all rejected (Wave I negatives in-relation). No declared field
+10. NEGATIVEs: (a) dropped-hypothesis, signature_authority_drop_NEGATIVE: other issuer, age-authority used for income, forged tag all rejected (Wave I negatives in-relation). No declared field
     silently inert; every context/scope/bound field is shown
     load-bearing or its residue stated.
 11. Composition and imports: 1900 composed; Phase A 1814 ProvenanceSound/verified_intact_not_truth and 1815 Admissible audited, not-truth restated for credentials; 1883/1887 bridge done: issuer-entry bridge IssuerEntryBridge1901 to 1883 InstitutionalAccessControl.IssuerEntry plus 1887 trust policy (preserved issuer and asset/income/balance scope mapping; age/qualification/govId/address/birthDate unmapped; lost key and window/delegation/multi-scope); witnessIssuerEntry does not bridge, bridgeIssuerEntry1901 does; no superseded draft, 0 keep. Method: manual proof-term reading
@@ -77,12 +77,12 @@ Wave III table + Theorem A + tests table): item confirmed against task steer.
     four tests re-run; decision record: Wave III rebuild follows
     recovered governing plan over superseded index drafts (0 keep);
     reversal criterion is governing-plan change by shehzad.
-16. Empirical claim made: none — no empirical claim made.
+16. Empirical claim made: none, no empirical claim made.
 17. Representational-adequacy requirements: adequacy would require a
     concrete scheme's assumption registry, error bounds and measured
     prover/verifier costs showing the named distinctions; revision
     trigger is evidence a stage distinction cannot represent a real
     presentation state. No falsifier invented for in-model results.
-18. Changed statements: programme-level restatement — superseded
+18. Changed statements: programme-level restatement, superseded
     index-based stage 1901 topic replaced by recovered-plan Wave III
     objective; label PARTIAL retained, no upgrade. Wave III to Wave I/II rewire 2026-12-19: fields 2/4/11/13 updated. Baseline 2026-12-19.

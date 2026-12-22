@@ -1,4 +1,4 @@
-# Stage 1908 — RuleVersionBoundVerification1908
+# Stage 1908: RuleVersionBoundVerification1908
 
 Module: `RuleVersionBoundVerification1908.lean` (rebuild1905-1912, Wave IV). Label: **PARTIAL**
 (conditional; in-model legs proved, gaps in fields 5/8/12). Counts
@@ -33,10 +33,10 @@ against task steer.
    exactly the objects/results above.
 2. Ontologies and relation: PrivacyGate Wave IV ontology joining
    PrivateEligibility (1897-1904) and InstitutionalAccessControl
-   (1813-1880) objects by import, `UNVERSIONED — registry debt` (no
+   (1813-1880) objects by import, `UNVERSIONED, registry debt` (no
    registry identifier invented). Relation: composition on one canonical
    path (field 11); ontologies bridged by named theorems, not identified.
-3. Context: none specified — abstract model. No claim about any real
+3. Context: none specified, abstract model. No claim about any real
    person, issuer, institution or deployed system may be drawn.
 4. Definitions: load-bearing definitions in Built above;
    operational-in-model, stipulative as a model of real gates/proofs.
@@ -64,7 +64,7 @@ against task steer.
    PARTIAL. Missing derivations: which version is legitimately applicable and transition-policy adoption are governance questions (Phase E/J).
 9. Witness: witness_1908: canonical verifies at exact version 1; decision provenance resolves in archiveV2 (1848). Single canonical path by design
    (common-path requirement); heterogeneity not claimed.
-10. NEGATIVEs: (a) dropped-hypothesis — rule_version_mismatch_NEGATIVE: valid version-3 Wave III proof rejected at version-1 gate; version-2 request/context rejected; classification differs by version (1825). No declared field
+10. NEGATIVEs: (a) dropped-hypothesis, rule_version_mismatch_NEGATIVE: valid version-3 Wave III proof rejected at version-1 gate; version-2 request/context rejected; classification differs by version (1825). No declared field
     silently inert; every request/context/policy/receipt field is shown
     load-bearing or its residue stated.
 11. Composition and imports: 1906 canonicalGateContext; 1904 witness_1904; 1848 canonical_archive_preservation/DecisionProvenanceResolves; 1825 versioned_classification_differs/classifyVersioned; 1815 rulebookV1/rulebookV2. Method: manual proof-term reading
@@ -85,13 +85,13 @@ against task steer.
     four tests re-run; decision record: Wave IV rebuild follows
     recovered governing plan over superseded index drafts (0 keep);
     reversal criterion is governing-plan change by shehzad.
-16. Empirical claim made: none — no empirical claim made.
+16. Empirical claim made: none, no empirical claim made.
 17. Representational-adequacy requirements: adequacy would require a
     concrete scheme's assumption registry, error bounds, measured
     prover/verifier costs and cross-institution correlation tests
     showing the named distinctions; revision trigger is evidence a
     stage distinction cannot represent a real gate/proof state. No
     falsifier invented for in-model results.
-18. Changed statements: programme-level restatement — superseded
+18. Changed statements: programme-level restatement, superseded
     index-based stage 1908 topic replaced by recovered-plan Wave IV
     objective; label PARTIAL retained, no upgrade. Baseline 2026-12-19.

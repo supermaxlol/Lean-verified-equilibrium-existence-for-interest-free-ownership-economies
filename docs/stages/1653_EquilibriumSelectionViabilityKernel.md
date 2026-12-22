@@ -1,4 +1,4 @@
-# Stage 1653 — EquilibriumSelectionViabilityKernel
+# Stage 1653: EquilibriumSelectionViabilityKernel
 
 # Equilibrium selection by the viability kernel (Stage 1653)
 

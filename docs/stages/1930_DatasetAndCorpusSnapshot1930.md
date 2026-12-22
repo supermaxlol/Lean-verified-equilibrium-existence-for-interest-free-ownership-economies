@@ -1,4 +1,4 @@
-# Stage 1930 — DatasetAndCorpusSnapshot1930
+# Stage 1930: DatasetAndCorpusSnapshot1930
 
 Module: `DatasetAndCorpusSnapshot1930.lean` (rebuild1929-1936, Wave VII). Label: **PARTIAL**
 (conditional; in-model legs proved, gaps in fields 5/8/12). Counts
@@ -33,10 +33,10 @@ graph/citation support/contradiction abstention/capstone Theorem D).
    exactly the objects/results above.
 2. Ontologies and relation: VerifiableAI Wave VII ontology joining
    Wave VI execution (1921-1928) and Wave I provenance (1885) by import,
-   `UNVERSIONED — registry debt` (no registry identifier invented).
+   `UNVERSIONED, registry debt` (no registry identifier invented).
    Relation: composition on one canonical path (field 11); ontologies
    bridged by named theorems, not identified.
-3. Context: none specified — abstract small model. No claim about any
+3. Context: none specified, abstract small model. No claim about any
    real AI system, corpus, tool or deployed proof system may be drawn.
 4. Definitions: load-bearing definitions in Built above;
    operational-in-model, stipulative as a model of real evidence
@@ -62,7 +62,7 @@ graph/citation support/contradiction abstention/capstone Theorem D).
    PARTIAL. Missing derivations: curation, completeness, succinct inclusion proofs OPEN.
 9. Witness: witness_1930: membership + recorded provenance both members. Single canonical path by design (common-path
    requirement); heterogeneity not claimed.
-10. NEGATIVEs: (a) dropped-leg — snapshot_inclusion_not_authentication_NEGATIVE: unauthenticated item is member with verifying opening, provenance not recorded; inclusion != authentication/truth. No declared field silently
+10. NEGATIVEs: (a) dropped-leg, snapshot_inclusion_not_authentication_NEGATIVE: unauthenticated item is member with verifying opening, provenance not recorded; inclusion != authentication/truth. No declared field silently
     inert; every load-bearing field is shown or its residue stated.
 11. Composition and imports: 1929 provenanceRecorded, encodeSource; 1890 identityCommitment via 1929 chain. Method: manual proof-term reading
     plus scoped compile under shared lock queued behind Wave VI,
@@ -85,7 +85,7 @@ graph/citation support/contradiction abstention/capstone Theorem D).
     four tests re-run; decision record: Wave VII rebuild follows
     recovered governing plan; reversal criterion is governing-plan
     change by shehzad.
-16. Empirical claim made: none — no empirical claim made. No
+16. Empirical claim made: none, no empirical claim made. No
     hallucination rate, retrieval quality or source reliability measured.
 17. Representational-adequacy requirements: adequacy would require
     authenticated real corpora, semantic-support evaluation against
@@ -93,6 +93,6 @@ graph/citation support/contradiction abstention/capstone Theorem D).
     fabricated-citation tests showing the named distinctions; revision
     trigger is evidence a stage distinction cannot represent a real
     evidence-grounding state. No falsifier invented for in-model results.
-18. Changed statements: programme-level restatement — Wave VII follows
+18. Changed statements: programme-level restatement. Wave VII follows
     the recovered-plan objectives; label PARTIAL, no upgrade.
     Baseline 2026-12-19.
