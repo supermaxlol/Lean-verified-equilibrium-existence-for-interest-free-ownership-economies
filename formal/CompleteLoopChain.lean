@@ -44,8 +44,9 @@ the funding doubles every date, and for every levy rate `u > 0` no path
 has the production properties; workers' net wage turns negative.
 
 Not on this path, with what blocks each:
-- CRRA owners: equilibrium proved at finite horizons only
-  (`CompleteLoopCRRAProduction`); the infinite-horizon limit is OPEN.
+- CRRA owners: equilibrium proved separately, at every horizon and in the
+  infinite-horizon limit (`CompleteLoopCRRAInfinite`), without the
+  institution and levy; joining them on this path is not built.
 - Saving workers: proved on the AK core with constant funding
   (`CompleteLoopHouseholds`); varying funding and production are not built.
 - Binding compute capacity: the production core's output uses compute

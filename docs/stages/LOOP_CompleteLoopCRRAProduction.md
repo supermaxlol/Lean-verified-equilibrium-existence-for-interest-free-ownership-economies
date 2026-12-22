@@ -1,7 +1,7 @@
 # CRRA owners in equilibrium on the production core
 
 Module: `CompleteLoopCRRAProduction.lean`. Label: **PROVED** at every finite horizon; the
-infinite-horizon limit is OPEN. Author: Shehzad Ahmed.
+infinite-horizon limit is `CompleteLoopCRRAInfinite`. Author: Shehzad Ahmed.
 
 On the production core the return `R_t = res(K_t)/K_t` changes with capital. CRRA owners'
 saving fractions depend on future returns, and the returns depend on the capital their saving

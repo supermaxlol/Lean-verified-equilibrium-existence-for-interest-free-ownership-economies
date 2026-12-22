@@ -18,6 +18,6 @@ log owners, slack compute capacity and disturbances that respect the levy bound.
 - `cost_surge_NEGATIVE`: a cost surge every date doubles funding every date; for every `u > 0`
   the levy bound fails and no path has the production properties.
 
-Not on this path: CRRA owners (finite horizons only, `CompleteLoopCRRAProduction`); saving
+Not on this path: CRRA owners (proved forever in `CompleteLoopCRRAInfinite`, without the institution and levy); saving
 workers (AK core, constant funding, `CompleteLoopHouseholds`); binding compute capacity (the
 production core's output uses compute demanded at unit cost).

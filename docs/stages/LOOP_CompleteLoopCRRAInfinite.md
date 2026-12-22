@@ -1,0 +1,22 @@
+# CRRA owners in equilibrium forever on the production core
+
+Module: `CompleteLoopCRRAInfinite.lean`. Label: **PROVED**. Author: Shehzad Ahmed.
+
+The limit of the finite-horizon equilibria of `CompleteLoopCRRAProduction`. Capital paths lie in
+`[m, M]`; the base's diagonal subsequence (`StochasticCRRAInfinite.diagonal_subsequence`) gives
+convergence at every date. Each owner's value coefficient is a sum of products of discount
+factors, bounded by a geometric series (`CompleteLoopCRRADated.prodRho_le`), so it converges by
+Tannery's theorem (Mathlib `tendsto_tsum_of_dominated_convergence`). Saving fractions, shares and
+the capital law pass to the limit.
+
+| Result | Content |
+| --- | --- |
+| `zR_eq_sum` | A finite-horizon coefficient is a finite sum of products of discount factors. |
+| `tendsto_z`, `tendsto_sF`, `tendsto_xF` | Coefficients, saving fractions and shares converge along the subsequence. |
+| `limit_is_equilibrium` | Any date-wise limit of finite-horizon equilibria with horizons going to infinity is an infinite-horizon equilibrium. |
+| `crra_infinite_equilibrium` | Existence: capital in `[m, M]` from `K0`; capital law with every owner saving the infinite-horizon CRRA optimum `sOpt` (`dated_crra_bellman` at every date); shares positive, summing to one; compute market clears at every date. |
+| `crra_infinite_witness` | `witY`, `σ = 2`, band `[1/64, 512]`, `k = 1/2`. |
+| `crra_infinite_fails_without_bot_NEGATIVE` | Patience `1/16`, band `[64, 512]`: every other condition holds, the lower band fails, and no infinite-horizon equilibrium stays in the band (date-one capital at most 32). |
+
+Conditions (`IHyp`): those of `CompleteLoopCRRAProduction` plus a uniform bound
+`β_i R^{1-σ_i} ≤ k < 1` over the band's returns.

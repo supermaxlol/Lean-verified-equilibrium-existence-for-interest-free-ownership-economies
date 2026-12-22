@@ -35,7 +35,7 @@ owners' saving, bought at book value.
   `m = 64`. Every other condition holds, and at horizon one no
   equilibrium path stays in `[64, 512]`.
 
-The infinite-horizon limit is not taken here.
+The infinite-horizon limit is taken in `CompleteLoopCRRAInfinite`.
 -/
 
 namespace CompleteLoopCRRAProduction

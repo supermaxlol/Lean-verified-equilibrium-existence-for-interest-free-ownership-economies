@@ -29,11 +29,17 @@ their own continuation value, `β/(1-β)`, and the claim pays `g`.
   blocks it is E1's positive next-date income. The complete core's owner
   has no income at the next date beyond the claims, and there book
   value is set by the issuer (`b2_claim_price`), not by exchange.
+- `book_value_exact` (**PROVED**): the exact case, at the boundary that
+  E1 excludes. With no outside income each owner's two-date optimum is
+  `(1-β)Y` now and `βY/q` claims (`owner_optimum`, from Stage 258's
+  `log_split`). The date market, each owner holding the complete core's
+  allocation, clears at book value and at no other price, and there every
+  owner's optimum is the complete core's own plan.
 -/
 
 namespace CompleteLoopClaims
 
-open Filter Topology OwnershipCRRA OwnershipPositive OwnershipMarginal
+open Filter Topology Finset OwnershipCRRA OwnershipPositive OwnershipMarginal
 
 /-- The two-date data for an owner with patience `β`, claim payoff `g`
 and next-date income floor `ι`. -/
@@ -144,6 +150,78 @@ theorem claims_witness :
   rw [one_owner_price (by norm_num) (by norm_num) one_pos one_pos (by norm_num) hE']
   norm_num
 
+/-! ## The exact case: no outside income -/
+
+/-- An owner's two-date value: log consumption now plus the log value of
+next-date receipts `g a` at the continuation weight `β/(1-β)`, with no
+outside income. -/
+noncomputable def twoValue (β g c a : ℝ) : ℝ := Real.log c + β / (1 - β) * Real.log (g * a)
+
+/-- **The owner's two-date optimum (PROVED).** At claim price `q > 0` and
+budget `Y`, consuming `(1-β) Y` and holding `β Y/q` claims beats every
+affordable plan. -/
+theorem owner_optimum {β g q Y : ℝ} (hβ : 0 < β) (hβ1 : β < 1) (hg : 0 < g) (hq : 0 < q)
+    (hY : 0 < Y) {c a : ℝ} (hc : 0 < c) (ha : 0 < a) (hbud : c + q * a ≤ Y) :
+    twoValue β g c a ≤ twoValue β g ((1 - β) * Y) (β * Y / q) := by
+  have hB : 0 < β / (1 - β) := div_pos hβ (by linarith)
+  have hcY : c < Y := by nlinarith
+  have haY : a ≤ (Y - c) / q := by rw [le_div_iff₀ hq]; linarith
+  have hYc : 0 < Y - c := by linarith
+  have hlog : Real.log (g * a) ≤ Real.log (g * ((Y - c) / q)) :=
+    Real.log_le_log (mul_pos hg ha) (mul_le_mul_of_nonneg_left haY hg.le)
+  have hsplit := BellmanContraction.log_split β c Y hβ hβ1 hc hcY
+  have e1 : Real.log (g * ((Y - c) / q)) = Real.log (Y - c) + Real.log (g / q) := by
+    rw [show g * ((Y - c) / q) = (Y - c) * (g / q) by ring,
+      Real.log_mul hYc.ne' (div_pos hg hq).ne']
+  have e2 : Real.log (g * (β * Y / q)) = Real.log (β * Y) + Real.log (g / q) := by
+    rw [show g * (β * Y / q) = (β * Y) * (g / q) by ring,
+      Real.log_mul (mul_pos hβ hY).ne' (div_pos hg hq).ne']
+  unfold twoValue
+  rw [e2]
+  calc Real.log c + β / (1 - β) * Real.log (g * a)
+      ≤ Real.log c + β / (1 - β) * Real.log (g * ((Y - c) / q)) := by nlinarith
+    _ = (Real.log c + β / (1 - β) * Real.log (Y - c)) + β / (1 - β) * Real.log (g / q) := by
+        rw [e1]; ring
+    _ ≤ (Real.log ((1 - β) * Y) + β / (1 - β) * Real.log (β * Y))
+          + β / (1 - β) * Real.log (g / q) := by linarith
+    _ = _ := by ring
+
+/-- Owner `i`'s claim demand at price `q`, holding the complete core's
+allocation: consumption goods `(1-β_i) W_i` and claims `β_i W_i`. -/
+noncomputable def demand {H : Type*} (β W : H → ℝ) (q : ℝ) (i : H) : ℝ :=
+  β i * ((1 - β i) * W i + q * (β i * W i)) / q
+
+/-- **B2 exact (PROVED).** With no outside income, the date market for
+claims, where each owner holds the complete core's allocation, clears
+exactly at book value and at no other price; at book value every owner's
+optimal plan is the complete core's own (consume `(1-β_i) W_i`, hold
+`β_i W_i`). -/
+theorem book_value_exact {H : Type*} [Fintype H] [Nonempty H] (β W : H → ℝ) (g : ℝ)
+    (hβ : ∀ i, 0 < β i) (hβ1 : ∀ i, β i < 1) (hW : ∀ i, 0 < W i) (hg : 0 < g) :
+    (∀ q, 0 < q → ((∑ i, demand β W q i = ∑ i, β i * W i) ↔ q = 1)) ∧
+    (∀ i, demand β W 1 i = β i * W i) ∧
+    (∀ i c a, 0 < c → 0 < a → c + 1 * a ≤ (1 - β i) * W i + 1 * (β i * W i) →
+      twoValue (β i) g c a ≤ twoValue (β i) g ((1 - β i) * W i) (β i * W i)) := by
+  have hdem1 : ∀ i, demand β W 1 i = β i * W i := fun i => by unfold demand; ring
+  refine ⟨fun q hq => ⟨fun hsum => ?_, fun h => by subst h; simp [hdem1]⟩, hdem1,
+    fun i c a hc ha hbud => ?_⟩
+  · have hgap : ∀ i, demand β W q i - β i * W i = β i * (1 - β i) * W i * (1 / q - 1) := by
+      intro i; unfold demand; field_simp; ring
+    have hsum0 : ∑ i, β i * (1 - β i) * W i * (1 / q - 1) = 0 := by
+      rw [← sum_congr rfl fun i _ => hgap i, sum_sub_distrib, hsum, sub_self]
+    rw [← sum_mul] at hsum0
+    have hpos : 0 < ∑ i, β i * (1 - β i) * W i :=
+      sum_pos (fun i _ => mul_pos (mul_pos (hβ i) (by linarith [hβ1 i])) (hW i)) univ_nonempty
+    have : 1 / q - 1 = 0 := (mul_eq_zero.mp hsum0).resolve_left hpos.ne'
+    have : 1 / q = 1 := by linarith
+    rw [one_div, inv_eq_one] at this
+    exact this
+  · have hY : 0 < (1 - β i) * W i + 1 * (β i * W i) := by nlinarith [hβ i, hβ1 i, hW i]
+    have h := owner_optimum (hβ i) (hβ1 i) hg one_pos hY hc ha hbud
+    have e1 : (1 - β i) * ((1 - β i) * W i + 1 * (β i * W i)) = (1 - β i) * W i := by ring
+    have e2 : β i * ((1 - β i) * W i + 1 * (β i * W i)) / 1 = β i * W i := by ring
+    rwa [e1, e2] at h
+
 end CompleteLoopClaims
 
 #print axioms CompleteLoopClaims.date_market_exists
@@ -151,3 +229,5 @@ end CompleteLoopClaims
 #print axioms CompleteLoopClaims.price_tendsto_book_value
 #print axioms CompleteLoopClaims.exchange_not_book_value_NEGATIVE
 #print axioms CompleteLoopClaims.claims_witness
+#print axioms CompleteLoopClaims.owner_optimum
+#print axioms CompleteLoopClaims.book_value_exact
