@@ -10,8 +10,7 @@ import FixedPointToolkit
 /-!
 # Saving with no borrowing on a finite event tree
 
-Work in progress. This part fixes the objects, so that other files can
-build on the same types.
+Work in progress.
 
 ## Objects
 
@@ -23,15 +22,28 @@ build on the same types.
   chosen at its parent (`Kof`). The gross return on claims `R n K` and
   household income `y j n K` are functions of the node and the capital
   there, so a levy split or an investment rule can be plugged in.
-- A household's plan is a saved fraction `s n ∈ [0, 1]` of its wealth at
-  every node. Wealth is `W n = R n (K n) * (claims entering n) + y n (K n)`,
-  claims carried out are `s n * W n ≥ 0` (no borrowing) and consumption is
-  `(1 - s n) * W n ≥ 0`.
+- A household's plan is its claims `a n ≥ 0` carried out of each node. Its
+  wealth is `VA n = R n (K n) * (claims brought in) + y n (K n)` and it
+  consumes `VA n - a n`. Claims carried out are at most `capA n`, the
+  smaller of wealth and `κ n * VA n + (1 - κ n) * (1 - dep) * (claims
+  brought in)`. Where financing is open `κ n = 1` and the only limit is
+  no borrowing. Where a failed repair has closed financing `κ n = 0`: a
+  household can carry out at most its undepreciated claims, so no new
+  claims are registered. This limit is on each household, so it also stops
+  one household selling claims to another at a closed node; the
+  institution's rule blocks only new claims, a limit on the total.
+- `ProbWeights`: weights `β_j ^ rank n * p n` with one probability `p`
+  that adds up over the children of each node (on histories, the law of
+  shocks).
+
+The existence argument works with saved fractions `s n ∈ [0, 1]` of the
+limit `capA n`, a fixed compact set. Where the limit is zero the fraction
+is not pinned down, but the claims are, which is all the fixed point uses.
 -/
 
 namespace CompleteLoopTree
 
-open Finset
+open Finset Filter Topology
 
 /-- **A finite event tree.** -/
 structure Tree (Nd : Type*) where
@@ -40,6 +52,7 @@ structure Tree (Nd : Type*) where
   T : ℕ
   rank_lt : ∀ n, rank n < T
   rank_par : ∀ n m, par n = some m → rank n = rank m + 1
+  rank_root : ∀ n, par n = none → rank n = 0
 
 /-- Histories of shocks of length at most `T`. -/
 abbrev Hist (S : Type*) (T : ℕ) := Σ t : Fin (T + 1), Fin t.val → S
@@ -61,6 +74,10 @@ def histTree (S : Type*) (T : ℕ) : Tree (Hist S T) where
     cases h
     simp only
     omega
+  rank_root := fun n h => by
+    unfold histPar at h
+    split_ifs at h with h0
+    exact h0
 
 /-- **The economy on a tree.** -/
 structure TreeEcon (Nd I : Type*) where
@@ -76,6 +93,10 @@ structure TreeEcon (Nd I : Type*) where
   π : I → Nd → ℝ
   /-- Period utility. -/
   u : I → ℝ → ℝ
+  /-- `1` where financing is open, `0` where it is closed. -/
+  κ : Nd → ℝ
+  /-- Depreciation of claims at a closed node. -/
+  dep : ℝ
 
 variable {Nd I : Type*}
 
@@ -89,54 +110,473 @@ def Kof (S : Nd → ℝ) (n : Nd) : ℝ :=
   | none => E.K0
   | some m => S m
 
-/-- Wealth with `k` steps of history computed. -/
-noncomputable def Wf (S : Nd → ℝ) (j : I) (s : Nd → ℝ) : ℕ → Nd → ℝ
-  | 0, _ => 0
-  | k + 1, n => E.R n (Kof E S n) *
-      (match E.tr.par n with
-        | none => E.F0 j
-        | some m => s m * Wf S j s k m) + E.y j n (Kof E S n)
-
-/-- Household `j`'s wealth at a node under saved fractions `s`. -/
-noncomputable def W (S : Nd → ℝ) (j : I) (s : Nd → ℝ) (n : Nd) : ℝ := Wf E S j s E.tr.T n
-
-/-- Claims carried out of a node. -/
-noncomputable def acl (S : Nd → ℝ) (j : I) (s : Nd → ℝ) (n : Nd) : ℝ := s n * W E S j s n
-
-/-- Consumption at a node. -/
-noncomputable def cns (S : Nd → ℝ) (j : I) (s : Nd → ℝ) (n : Nd) : ℝ := (1 - s n) * W E S j s n
-
-/-- Discounted expected utility of a plan. -/
-noncomputable def val [Fintype Nd] (S : Nd → ℝ) (j : I) (s : Nd → ℝ) : ℝ :=
-  ∑ n, E.π j n * E.u j (cns E S j s n)
-
-/-- Saved fractions in `[0, 1]` at every node. -/
-def Frac : Set (Nd → ℝ) := Set.pi Set.univ fun _ => Set.Icc 0 1
-
-/-- Claims entering a node under a plan in claims `a`. -/
+/-- Claims brought into a node under a plan in claims `a`. -/
 def ain (j : I) (a : Nd → ℝ) (n : Nd) : ℝ :=
   match E.tr.par n with
   | none => E.F0 j
   | some m => a m
 
-/-- Consumption under a plan in claims `a`. -/
-noncomputable def cnsA (S : Nd → ℝ) (j : I) (a : Nd → ℝ) (n : Nd) : ℝ :=
-  E.R n (Kof E S n) * ain E j a n + E.y j n (Kof E S n) - a n
+/-- Wealth at a node from incoming claims `x`. -/
+noncomputable def Vof (S : Nd → ℝ) (j : I) (n : Nd) (x : ℝ) : ℝ :=
+  E.R n (Kof E S n) * x + E.y j n (Kof E S n)
 
-/-- **A no-borrowing plan in claims**: claims carried out and consumption
-are never negative. -/
+/-- The most a household can carry out of a node, from incoming claims `x`. -/
+noncomputable def capOf (S : Nd → ℝ) (j : I) (n : Nd) (x : ℝ) : ℝ :=
+  min (E.κ n * Vof E S j n x + (1 - E.κ n) * (1 - E.dep) * x) (Vof E S j n x)
+
+/-- Wealth under a plan in claims. -/
+noncomputable def VA (S : Nd → ℝ) (j : I) (a : Nd → ℝ) (n : Nd) : ℝ := Vof E S j n (ain E j a n)
+
+/-- The limit on claims carried out under a plan in claims. -/
+noncomputable def capA (S : Nd → ℝ) (j : I) (a : Nd → ℝ) (n : Nd) : ℝ :=
+  capOf E S j n (ain E j a n)
+
+/-- Consumption under a plan in claims. -/
+noncomputable def cnsA (S : Nd → ℝ) (j : I) (a : Nd → ℝ) (n : Nd) : ℝ := VA E S j a n - a n
+
+/-- **A feasible plan in claims**: no borrowing, and at most the limit. -/
 def Feasible (S : Nd → ℝ) (j : I) (a : Nd → ℝ) : Prop :=
-  ∀ n, 0 ≤ a n ∧ 0 ≤ cnsA E S j a n
+  ∀ n, 0 ≤ a n ∧ a n ≤ capA E S j a n
 
 /-- Discounted expected utility of a plan in claims. -/
 noncomputable def valA [Fintype Nd] (S : Nd → ℝ) (j : I) (a : Nd → ℝ) : ℝ :=
   ∑ n, E.π j n * E.u j (cnsA E S j a n)
+
+/-- Claims under saved fractions `s`, with `k` steps of history computed. -/
+noncomputable def aF (S : Nd → ℝ) (j : I) (s : Nd → ℝ) : ℕ → Nd → ℝ
+  | 0, _ => 0
+  | k + 1, n => s n * capOf E S j n
+      (match E.tr.par n with
+        | none => E.F0 j
+        | some m => aF S j s k m)
+
+/-- Claims carried out under saved fractions `s` of the limit. -/
+noncomputable def acl (S : Nd → ℝ) (j : I) (s : Nd → ℝ) (n : Nd) : ℝ := aF E S j s E.tr.T n
+
+/-- Consumption under saved fractions. -/
+noncomputable def cns (S : Nd → ℝ) (j : I) (s : Nd → ℝ) (n : Nd) : ℝ :=
+  cnsA E S j (acl E S j s) n
+
+/-- Value under saved fractions. -/
+noncomputable def val [Fintype Nd] (S : Nd → ℝ) (j : I) (s : Nd → ℝ) : ℝ :=
+  valA E S j (acl E S j s)
+
+/-- Saved fractions in `[0, 1]` at every node. -/
+def Frac : Set (Nd → ℝ) := Set.pi Set.univ fun _ => Set.Icc 0 1
 
 /-- Capital is in `[0, M]` at every node. -/
 def CBox (M : ℝ) : Set (Nd → ℝ) := Set.pi Set.univ fun _ => Set.Icc 0 M
 
 end Defs
 
+/-! ## Induction down the tree -/
+
+/-- Induction from the root: a property of the root that passes from a
+parent to its children holds at every node. -/
+theorem Tree.induction (tr : Tree Nd) (P : Nd → Prop) (hroot : ∀ n, tr.par n = none → P n)
+    (hstep : ∀ n m, tr.par n = some m → P m → P n) (n : Nd) : P n := by
+  suffices h : ∀ r, ∀ n, tr.rank n = r → P n from h _ n rfl
+  intro r
+  induction r with
+  | zero =>
+    intro n hn
+    rcases hp : tr.par n with _ | m
+    · exact hroot n hp
+    · have := tr.rank_par n m hp; omega
+  | succ r ih =>
+    intro n hn
+    rcases hp : tr.par n with _ | m
+    · exact hroot n hp
+    · have := tr.rank_par n m hp
+      exact hstep n m hp (ih m (by omega))
+
+section Wealth
+
+variable (E : TreeEcon Nd I) (S : Nd → ℝ) (j : I) (s : Nd → ℝ)
+
+theorem aF_stable (n : Nd) : ∀ k k', E.tr.rank n < k → E.tr.rank n < k' →
+    aF E S j s k n = aF E S j s k' n := by
+  refine Tree.induction E.tr (fun n => ∀ k k', E.tr.rank n < k → E.tr.rank n < k' →
+    aF E S j s k n = aF E S j s k' n) (fun n hn k k' hk hk' => ?_)
+    (fun n m hnm ih k k' hk hk' => ?_) n
+  · obtain ⟨k, rfl⟩ : ∃ k0, k = k0 + 1 := ⟨k - 1, by omega⟩
+    obtain ⟨k', rfl⟩ : ∃ k0, k' = k0 + 1 := ⟨k' - 1, by omega⟩
+    simp only [aF, hn]
+  · have hr := E.tr.rank_par n m hnm
+    obtain ⟨k, rfl⟩ : ∃ k0, k = k0 + 1 := ⟨k - 1, by omega⟩
+    obtain ⟨k', rfl⟩ : ∃ k0, k' = k0 + 1 := ⟨k' - 1, by omega⟩
+    simp only [aF, hnm]
+    rw [ih k k' (by omega) (by omega)]
+
+/-- **Claims under fractions** are the saved fraction of the limit. -/
+theorem acl_eq (n : Nd) : acl E S j s n = s n * capA E S j (acl E S j s) n := by
+  have hT := E.tr.rank_lt n
+  unfold acl capA ain
+  obtain ⟨T0, hT0⟩ : ∃ T0, E.tr.T = T0 + 1 := ⟨E.tr.T - 1, by omega⟩
+  rw [hT0]
+  rcases hp : E.tr.par n with _ | m
+  · simp only [aF, hp]
+  · have hr := E.tr.rank_par n m hp
+    simp only
+    rw [aF_stable E S j s m (T0 + 1) T0 (by omega) (by omega)]
+    simp only [aF, hp]
+
+end Wealth
+
+/-! ## Continuity -/
+
+section Cont
+
+variable (E : TreeEcon Nd I)
+
+theorem Kof_cont (n : Nd) : Continuous fun S : Nd → ℝ => Kof E S n := by
+  unfold Kof
+  rcases E.tr.par n with _ | m
+  · exact continuous_const
+  · exact continuous_apply m
+
+theorem Vof_cont (hR : ∀ n, Continuous (E.R n)) (hy : ∀ j n, Continuous (E.y j n)) (j : I)
+    (n : Nd) {X : Type*} [TopologicalSpace X] {g : X → (Nd → ℝ)} {x : X → ℝ} (hg : Continuous g)
+    (hx : Continuous x) : Continuous fun q => Vof E (g q) j n (x q) := by
+  have hK : Continuous fun q => Kof E (g q) n := (Kof_cont E n).comp hg
+  exact ((hR n).comp hK).mul hx |>.add ((hy j n).comp hK)
+
+theorem capOf_cont (hR : ∀ n, Continuous (E.R n)) (hy : ∀ j n, Continuous (E.y j n)) (j : I)
+    (n : Nd) {X : Type*} [TopologicalSpace X] {g : X → (Nd → ℝ)} {x : X → ℝ} (hg : Continuous g)
+    (hx : Continuous x) : Continuous fun q => capOf E (g q) j n (x q) := by
+  have hV := Vof_cont E hR hy j n hg hx
+  exact ((continuous_const.mul hV).add (continuous_const.mul hx)).min hV
+
+theorem aF_cont (hR : ∀ n, Continuous (E.R n)) (hy : ∀ j n, Continuous (E.y j n)) (j : I) :
+    ∀ k n, Continuous fun p : (Nd → ℝ) × (Nd → ℝ) => aF E p.1 j p.2 k n
+  | 0, n => continuous_const
+  | k + 1, n => by
+      simp only [aF]
+      refine ((continuous_apply n).comp continuous_snd).mul
+        (capOf_cont E hR hy j n continuous_fst ?_)
+      rcases E.tr.par n with _ | m
+      · exact continuous_const
+      · exact aF_cont hR hy j k m
+
+theorem acl_cont (hR : ∀ n, Continuous (E.R n)) (hy : ∀ j n, Continuous (E.y j n)) (j : I)
+    (n : Nd) : Continuous fun p : (Nd → ℝ) × (Nd → ℝ) => acl E p.1 j p.2 n :=
+  aF_cont E hR hy j _ n
+
+theorem ain_acl_cont (hR : ∀ n, Continuous (E.R n)) (hy : ∀ j n, Continuous (E.y j n)) (j : I)
+    (n : Nd) : Continuous fun p : (Nd → ℝ) × (Nd → ℝ) => ain E j (acl E p.1 j p.2) n := by
+  unfold ain
+  rcases E.tr.par n with _ | m
+  · exact continuous_const
+  · exact acl_cont E hR hy j m
+
+theorem cns_cont (hR : ∀ n, Continuous (E.R n)) (hy : ∀ j n, Continuous (E.y j n)) (j : I)
+    (n : Nd) : Continuous fun p : (Nd → ℝ) × (Nd → ℝ) => cns E p.1 j p.2 n :=
+  (Vof_cont E hR hy j n continuous_fst (ain_acl_cont E hR hy j n)).sub (acl_cont E hR hy j n)
+
+theorem val_cont [Fintype Nd] (hR : ∀ n, Continuous (E.R n)) (hy : ∀ j n, Continuous (E.y j n))
+    (hu : ∀ j, Continuous (E.u j)) (j : I) :
+    Continuous fun p : (Nd → ℝ) × (Nd → ℝ) => val E p.1 j p.2 :=
+  continuous_finsetSum _ fun n _ => continuous_const.mul ((hu j).comp (cns_cont E hR hy j n))
+
+end Cont
+
+/-! ## Weights from patience and one probability -/
+
+/-- **Weights from patience and a common probability.** `π j n` is
+`β_j ^ rank n` times the probability `p n` of reaching node `n`, with
+`p` the same for every household, one at the root, and adding up over
+the children of each node. On histories `p` is meant to be the law of
+shocks. -/
+structure ProbWeights [Fintype Nd] [DecidableEq Nd] (E : TreeEcon Nd I) (β : I → ℝ)
+    (p : Nd → ℝ) : Prop where
+  β_pos : ∀ j, 0 < β j
+  p_pos : ∀ n, 0 < p n
+  p_root : ∀ n, E.tr.par n = none → p n = 1
+  p_children : ∀ m, (∃ n, E.tr.par n = some m) →
+    ∑ n ∈ Finset.univ.filter (fun n => E.tr.par n = some m), p n = p m
+  π_eq : ∀ j n, E.π j n = β j ^ E.tr.rank n * p n
+
+theorem ProbWeights.π_pos [Fintype Nd] [DecidableEq Nd] {E : TreeEcon Nd I} {β : I → ℝ}
+    {p : Nd → ℝ} (H : ProbWeights E β p) (j : I) (n : Nd) : 0 < E.π j n := by
+  rw [H.π_eq]; exact mul_pos (pow_pos (H.β_pos j) _) (H.p_pos n)
+
+/-- The bound on total wealth `k` dates down the tree. -/
+def Btop (Rb Yb K0 : ℝ) : ℕ → ℝ
+  | 0 => Rb * K0 + Yb
+  | k + 1 => Rb * Btop Rb Yb K0 k + Yb
+
+/-- **The conditions on the tree economy.** Utility need only be strictly
+concave on `[δ, ∞)`; below `δ` it may be flattened, as in
+`crraUtility σ (max c δ)`. Either `δ = 0`, or utility is bounded above by
+`Λ` and so low at `δ` that a plan consuming less than `δ` anywhere does
+worse than saving nothing (`floor`). This covers CRRA with curvature above
+one (with `δ > 0`) and below one (with `δ = 0`). Log utility is not
+covered, since it is not bounded above. Income is at least `ybar > 0` at
+every node and capital level in the range. -/
+structure THyp [Fintype Nd] [Fintype I] (E : TreeEcon Nd I) (M δ Λ ybar Rb Yb : ℝ) : Prop where
+  π_pos : ∀ j n, 0 < E.π j n
+  R_cont : ∀ n, Continuous (E.R n)
+  y_cont : ∀ j n, Continuous (E.y j n)
+  u_cont : ∀ j, Continuous (E.u j)
+  u_mono : ∀ j, Monotone (E.u j)
+  u_sconc : ∀ j, StrictConcaveOn ℝ (Set.Ici δ) (E.u j)
+  δ_nonneg : 0 ≤ δ
+  δ_le : δ ≤ ybar
+  ybar_pos : 0 < ybar
+  floor : δ = 0 ∨ ((∀ j c, E.u j c ≤ Λ) ∧
+    ∀ j n, E.π j n * E.u j δ + ((∑ m, E.π j m) - E.π j n) * Λ < (∑ m, E.π j m) * E.u j ybar)
+  K0_nonneg : 0 ≤ E.K0
+  K0_le : E.K0 ≤ M
+  R_nonneg : ∀ n K, 0 ≤ K → K ≤ M → 0 ≤ E.R n K
+  R_le : ∀ n K, 0 ≤ K → K ≤ M → E.R n K ≤ Rb
+  y_ge : ∀ j n K, 0 ≤ K → K ≤ M → ybar ≤ E.y j n K
+  y_le : ∀ n K, 0 ≤ K → K ≤ M → ∑ j, E.y j n K ≤ Yb
+  F0_nonneg : ∀ j, 0 ≤ E.F0 j
+  F0_sum : ∑ j, E.F0 j = E.K0
+  κ_nonneg : ∀ n, 0 ≤ E.κ n
+  κ_le : ∀ n, E.κ n ≤ 1
+  dep_nonneg : 0 ≤ E.dep
+  dep_le : E.dep ≤ 1
+  top : ∀ k, k < E.tr.T → Btop Rb Yb E.K0 k ≤ M
+
+section Props
+
+variable [Fintype Nd] [Fintype I] {E : TreeEcon Nd I} {M δ Λ ybar Rb Yb : ℝ}
+  (H : THyp E M δ Λ ybar Rb Yb)
+include H
+
+theorem M_nonneg : 0 ≤ M := le_trans H.K0_nonneg H.K0_le
+
+theorem Kof_mem {S : Nd → ℝ} (hS : S ∈ CBox M) (n : Nd) : 0 ≤ Kof E S n ∧ Kof E S n ≤ M := by
+  unfold Kof
+  rcases E.tr.par n with _ | m
+  · exact ⟨H.K0_nonneg, H.K0_le⟩
+  · exact hS m (Set.mem_univ m)
+
+theorem Vof_ge {S : Nd → ℝ} (hS : S ∈ CBox M) (j : I) (n : Nd) {x : ℝ} (hx : 0 ≤ x) :
+    ybar ≤ Vof E S j n x := by
+  have hK := Kof_mem H hS n
+  unfold Vof
+  have := mul_nonneg (H.R_nonneg n _ hK.1 hK.2) hx
+  linarith [H.y_ge j n _ hK.1 hK.2]
+
+theorem capOf_nonneg {S : Nd → ℝ} (hS : S ∈ CBox M) (j : I) (n : Nd) {x : ℝ} (hx : 0 ≤ x) :
+    0 ≤ capOf E S j n x := by
+  have hV := le_trans H.ybar_pos.le (Vof_ge H hS j n hx)
+  unfold capOf
+  refine le_min ?_ hV
+  have h1 := mul_nonneg (H.κ_nonneg n) hV
+  have h2 := mul_nonneg (mul_nonneg (by linarith [H.κ_le n] : 0 ≤ 1 - E.κ n)
+    (by linarith [H.dep_le] : 0 ≤ 1 - E.dep)) hx
+  linarith
+
+theorem acl_nonneg {S : Nd → ℝ} (hS : S ∈ CBox M) (j : I) {s : Nd → ℝ} (hs : s ∈ Frac)
+    (n : Nd) : 0 ≤ acl E S j s n := by
+  refine Tree.induction E.tr (fun n => 0 ≤ acl E S j s n) (fun n hn => ?_)
+    (fun n m hnm ih => ?_) n
+  · rw [acl_eq]
+    refine mul_nonneg (hs n (Set.mem_univ n)).1 (capOf_nonneg H hS j n ?_)
+    unfold ain; rw [hn]; exact H.F0_nonneg j
+  · rw [acl_eq]
+    refine mul_nonneg (hs n (Set.mem_univ n)).1 (capOf_nonneg H hS j n ?_)
+    unfold ain; simp only [hnm]; exact ih
+
+theorem ain_nonneg (j : I) {a : Nd → ℝ} (ha : ∀ n, 0 ≤ a n) (n : Nd) :
+    0 ≤ ain E j a n := by
+  unfold ain
+  rcases E.tr.par n with _ | m
+  · exact H.F0_nonneg j
+  · exact ha m
+
+/-- Fractions give a feasible plan in claims. -/
+theorem feasible_acl {S : Nd → ℝ} (hS : S ∈ CBox M) (j : I) {s : Nd → ℝ} (hs : s ∈ Frac) :
+    Feasible E S j (acl E S j s) := fun n => by
+  refine ⟨acl_nonneg H hS j hs n, ?_⟩
+  have hc := capOf_nonneg H hS j n (ain_nonneg H j (acl_nonneg H hS j hs) n)
+  rw [acl_eq]
+  unfold capA at hc ⊢
+  calc s n * capOf E S j n (ain E j (acl E S j s) n) ≤ 1 * capOf E S j n (ain E j (acl E S j s) n) :=
+        mul_le_mul_of_nonneg_right (hs n (Set.mem_univ n)).2 hc
+    _ = _ := one_mul _
+
+/-- The fractions a feasible plan in claims carries. -/
+noncomputable def sOf (E : TreeEcon Nd I) (S : Nd → ℝ) (j : I) (a : Nd → ℝ) (n : Nd) : ℝ :=
+  if capA E S j a n = 0 then 0 else a n / capA E S j a n
+
+omit H [Fintype Nd] [Fintype I] in
+theorem sOf_mem {S : Nd → ℝ} (j : I) {a : Nd → ℝ} (ha : Feasible E S j a) :
+    sOf E S j a ∈ Frac := fun n _ => by
+  unfold sOf
+  split_ifs with h0
+  · exact ⟨le_rfl, zero_le_one⟩
+  · have hc : 0 < capA E S j a n := lt_of_le_of_ne (le_trans (ha n).1 (ha n).2) (Ne.symm h0)
+    exact ⟨div_nonneg (ha n).1 hc.le, by rw [div_le_one hc]; exact (ha n).2⟩
+
+omit H [Fintype Nd] [Fintype I] in
+/-- The fractions of a feasible plan give the plan back. -/
+theorem acl_sOf {S : Nd → ℝ} (j : I) {a : Nd → ℝ} (ha : Feasible E S j a) :
+    acl E S j (sOf E S j a) = a := by
+  funext n
+  refine Tree.induction E.tr (fun n => acl E S j (sOf E S j a) n = a n) (fun n hn => ?_)
+    (fun n m hnm ih => ?_) n
+  · rw [acl_eq]
+    have e : capA E S j (acl E S j (sOf E S j a)) n = capA E S j a n := by
+      unfold capA ain; rw [hn]
+    rw [e]
+    unfold sOf
+    split_ifs with h0
+    · have := (ha n).2; rw [h0] at this; linarith [(ha n).1]
+    · exact div_mul_cancel₀ _ h0
+  · rw [acl_eq]
+    have e : capA E S j (acl E S j (sOf E S j a)) n = capA E S j a n := by
+      unfold capA ain; simp only [hnm]; rw [ih]
+    rw [e]
+    unfold sOf
+    split_ifs with h0
+    · have := (ha n).2; rw [h0] at this; linarith [(ha n).1]
+    · exact div_mul_cancel₀ _ h0
+
+omit H [Fintype I] in
+theorem valA_sOf {S : Nd → ℝ} (j : I) {a : Nd → ℝ} (ha : Feasible E S j a) :
+    valA E S j a = val E S j (sOf E S j a) := by
+  unfold val; rw [acl_sOf j ha]
+
+omit H [Fintype Nd] [Fintype I] in
+theorem cnsA_nonneg {S : Nd → ℝ} (j : I) {a : Nd → ℝ} (ha : Feasible E S j a) (n : Nd) :
+    0 ≤ cnsA E S j a n := by
+  have h := (ha n).2
+  unfold capA capOf at h
+  unfold cnsA VA
+  linarith [min_le_right (E.κ n * Vof E S j n (ain E j a n) + (1 - E.κ n) * (1 - E.dep) * ain E j a n)
+    (Vof E S j n (ain E j a n))]
+
+/-! ## The household's best plan -/
+
+omit H [Fintype Nd] [Fintype I] in
+theorem Frac_compact : IsCompact (Frac : Set (Nd → ℝ)) := isCompact_univ_pi fun _ => isCompact_Icc
+
+omit H [Fintype Nd] [Fintype I] in
+theorem zero_mem_Frac : (0 : Nd → ℝ) ∈ Frac := fun _ _ => ⟨le_rfl, zero_le_one⟩
+
+/-- A best plan exists at every capital profile. -/
+theorem exists_best (S : Nd → ℝ) (j : I) :
+    ∃ s ∈ Frac, ∀ s' ∈ Frac, val E S j s' ≤ val E S j s := by
+  have hc : Continuous fun s : Nd → ℝ => val E S j s :=
+    (val_cont E H.R_cont H.y_cont H.u_cont j).comp (Continuous.prodMk continuous_const continuous_id)
+  obtain ⟨s, hs, hmax⟩ := (Frac_compact (Nd := Nd)).exists_isMaxOn ⟨0, zero_mem_Frac⟩ hc.continuousOn
+  exact ⟨s, hs, fun s' hs' => hmax hs'⟩
+
+/-- **A best plan never consumes below `δ`.** -/
+theorem best_floor {S : Nd → ℝ} (hS : S ∈ CBox M) (j : I) {s : Nd → ℝ} (hs : s ∈ Frac)
+    (hmax : ∀ s' ∈ Frac, val E S j s' ≤ val E S j s) (n : Nd) : δ ≤ cns E S j s n := by
+  classical
+  rcases H.floor with h0 | ⟨hΛ, hfl⟩
+  · rw [h0]; exact cnsA_nonneg j (feasible_acl H hS j hs) n
+  by_contra hlt
+  push Not at hlt
+  have h0 := hmax 0 zero_mem_Frac
+  have hacl0 : acl E S j 0 = 0 := funext fun m => by rw [acl_eq]; simp
+  have hv0 : (∑ m, E.π j m) * E.u j ybar ≤ val E S j 0 := by
+    unfold val valA
+    rw [Finset.sum_mul]
+    refine Finset.sum_le_sum fun m _ => mul_le_mul_of_nonneg_left (H.u_mono j ?_) (H.π_pos j m).le
+    rw [hacl0]
+    unfold cnsA VA
+    simp only [Pi.zero_apply, sub_zero]
+    exact Vof_ge H hS j m (ain_nonneg H j (fun _ => le_rfl) m)
+  have hvs : val E S j s ≤ E.π j n * E.u j δ + ((∑ m, E.π j m) - E.π j n) * Λ := by
+    unfold val valA
+    rw [← Finset.add_sum_erase _ _ (Finset.mem_univ n), ← Finset.add_sum_erase _ _ (Finset.mem_univ n),
+      add_sub_cancel_left]
+    refine add_le_add (mul_le_mul_of_nonneg_left (H.u_mono j hlt.le) (H.π_pos j n).le) ?_
+    rw [Finset.sum_mul]
+    exact Finset.sum_le_sum fun m _ => mul_le_mul_of_nonneg_left (hΛ j _) (H.π_pos j m).le
+  linarith [hfl j n]
+
+omit [Fintype Nd] [Fintype I] H in
+theorem ain_avg (j : I) (a1 a2 : Nd → ℝ) (n : Nd) :
+    ain E j (fun m => (a1 m + a2 m) / 2) n = (ain E j a1 n + ain E j a2 n) / 2 := by
+  unfold ain; rcases E.tr.par n with _ | m <;> simp
+
+omit [Fintype Nd] [Fintype I] H in
+theorem Vof_avg (S : Nd → ℝ) (j : I) (n : Nd) (x1 x2 : ℝ) :
+    Vof E S j n ((x1 + x2) / 2) = (Vof E S j n x1 + Vof E S j n x2) / 2 := by
+  unfold Vof; ring
+
+omit [Fintype Nd] [Fintype I] H in
+theorem cnsA_avg (S : Nd → ℝ) (j : I) (a1 a2 : Nd → ℝ) (n : Nd) :
+    cnsA E S j (fun m => (a1 m + a2 m) / 2) n = (cnsA E S j a1 n + cnsA E S j a2 n) / 2 := by
+  unfold cnsA VA; rw [ain_avg, Vof_avg]; ring
+
+omit [Fintype Nd] [Fintype I] H in
+theorem feasible_avg {S : Nd → ℝ} (j : I) {a1 a2 : Nd → ℝ} (h1 : Feasible E S j a1)
+    (h2 : Feasible E S j a2) : Feasible E S j (fun m => (a1 m + a2 m) / 2) := fun n => by
+  refine ⟨by linarith [(h1 n).1, (h2 n).1], ?_⟩
+  have g1 := (h1 n).2
+  have g2 := (h2 n).2
+  unfold capA capOf at g1 g2 ⊢
+  rw [ain_avg, Vof_avg]
+  refine le_min ?_ ?_
+  · have := le_trans g1 (min_le_left _ _)
+    have := le_trans g2 (min_le_left _ _)
+    linarith
+  · have := le_trans g1 (min_le_right _ _)
+    have := le_trans g2 (min_le_right _ _)
+    linarith
+
+/-- **The best plan's claims are unique.** -/
+theorem best_unique {S : Nd → ℝ} (hS : S ∈ CBox M) (j : I) {s1 s2 : Nd → ℝ}
+    (hs1 : s1 ∈ Frac) (hs2 : s2 ∈ Frac)
+    (hm1 : ∀ s' ∈ Frac, val E S j s' ≤ val E S j s1)
+    (hm2 : ∀ s' ∈ Frac, val E S j s' ≤ val E S j s2) : acl E S j s1 = acl E S j s2 := by
+  set a1 := acl E S j s1
+  set a2 := acl E S j s2
+  have hf1 := feasible_acl H hS j hs1
+  have hf2 := feasible_acl H hS j hs2
+  set a : Nd → ℝ := fun m => (a1 m + a2 m) / 2 with ha
+  have hf := feasible_avg j hf1 hf2
+  have hv12 : val E S j s1 = val E S j s2 := le_antisymm (hm2 s1 hs1) (hm1 s2 hs2)
+  have hc1 : ∀ n, δ ≤ cnsA E S j a1 n := fun n => best_floor H hS j hs1 hm1 n
+  have hc2 : ∀ n, δ ≤ cnsA E S j a2 n := fun n => best_floor H hS j hs2 hm2 n
+  have hle : valA E S j a ≤ val E S j s1 := by
+    rw [valA_sOf j hf]; exact hm1 _ (sOf_mem j hf)
+  have hceq : ∀ n, cnsA E S j a1 n = cnsA E S j a2 n := by
+    by_contra hne
+    push Not at hne
+    obtain ⟨n0, hn0⟩ := hne
+    have hpt : ∀ n, E.π j n * ((E.u j (cnsA E S j a1 n) + E.u j (cnsA E S j a2 n)) / 2)
+        ≤ E.π j n * E.u j (cnsA E S j a n) := fun n => by
+      refine mul_le_mul_of_nonneg_left ?_ (H.π_pos j n).le
+      rw [ha, cnsA_avg]
+      have := (H.u_sconc j).concaveOn.2 (Set.mem_Ici.mpr (hc1 n)) (Set.mem_Ici.mpr (hc2 n))
+        (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num)
+      simp only [smul_eq_mul] at this
+      convert this using 2 <;> ring
+    have hstrict : E.π j n0 * ((E.u j (cnsA E S j a1 n0) + E.u j (cnsA E S j a2 n0)) / 2)
+        < E.π j n0 * E.u j (cnsA E S j a n0) := by
+      refine mul_lt_mul_of_pos_left ?_ (H.π_pos j n0)
+      rw [ha, cnsA_avg]
+      have := (H.u_sconc j).2 (Set.mem_Ici.mpr (hc1 n0)) (Set.mem_Ici.mpr (hc2 n0)) hn0
+        (by norm_num : (0 : ℝ) < 1 / 2) (by norm_num : (0 : ℝ) < 1 / 2) (by norm_num)
+      simp only [smul_eq_mul] at this
+      convert this using 2 <;> ring
+    have hsum := Finset.sum_lt_sum (fun n _ => hpt n) ⟨n0, Finset.mem_univ n0, hstrict⟩
+    have e : ∑ n, E.π j n * ((E.u j (cnsA E S j a1 n) + E.u j (cnsA E S j a2 n)) / 2)
+        = (valA E S j a1 + valA E S j a2) / 2 := by
+      unfold valA; rw [← Finset.sum_add_distrib, Finset.sum_div]
+      exact Finset.sum_congr rfl fun n _ => by ring
+    rw [e] at hsum
+    have h1 : valA E S j a1 = val E S j s1 := rfl
+    have h2 : valA E S j a2 = val E S j s2 := rfl
+    unfold valA at hle
+    linarith
+  funext n
+  refine Tree.induction E.tr (fun n => a1 n = a2 n) (fun n hn => ?_) (fun n m hnm ih => ?_) n
+  · have h := hceq n
+    unfold cnsA VA ain at h; rw [hn] at h; linarith
+  · have h := hceq n
+    unfold cnsA VA ain at h; simp only [hnm] at h; rw [ih] at h; linarith
+
+end Props
+
 end CompleteLoopTree
-
-
