@@ -41192,7 +41192,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_TREE",
       "source": "formal/CompleteLoopTree.lean",
-      "source_sha256": "811b6fae26a6cb941343f5ff9d6e19535667ed90b862238fe4f27a7df857e3ec",
+      "source_sha256": "e60301f6018b9777c2789f24debc5c6a1cfeb8eac8c21af7f332798e9ef6810c",
       "audit_log": "evidence/axioms/CompleteLoopTree.txt",
       "audit_log_sha256": "c4683864a02afa912eb6aa1e0768a93025472a8ebd5e31efb9cf73c24d85a543",
       "audited_declarations": [

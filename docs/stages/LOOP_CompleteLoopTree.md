@@ -24,6 +24,8 @@ low enough at `δ`. CRRA with curvature above one enters in flattened form `crra
 below one with `δ = 0`. Log is not covered.
 
 Gaps. The capital range is assumed (`top`, bounds on returns and incomes on `[0, M]`), not derived on
-the tree. Income is assumed positive at every node; for a production economy with closing nodes this
-needs depreciation below one. The witness has a constant return and incomes that do not depend on
+the tree. Every household's income is at least `ybar > 0` and the return is bounded on `[0, M]`; this
+excludes ordinary production (with `A K^α` the return is unbounded and wages vanish near zero capital)
+and a pure owner with no labour income. For a production economy with closing nodes depreciation must
+also be below one. The tree is finite, so there is a last date. The witness has a constant return and incomes that do not depend on
 capital; a production instance on the tree is not built.

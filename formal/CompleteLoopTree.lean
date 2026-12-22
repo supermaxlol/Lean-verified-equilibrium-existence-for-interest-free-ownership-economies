@@ -72,13 +72,19 @@ is not pinned down, but the claims are, which is all the fixed point uses.
   either `δ = 0` or utility is bounded above and low enough at `δ`. CRRA
   with curvature above one is covered in flattened form `crraUtility σ
   (max c δ)` (`uW_eq_crra`); below one with `δ = 0`. Log is not covered.
-- Income is at least `ybar > 0` at every node and capital level in the
-  range. The return and income are continuous in capital.
-- The capital range is assumed: returns and incomes are bounded on
-  `[0, M]` and total wealth stays within `M` (`top`). It is not derived on
-  the tree. The single chain's derivation (`CompleteLoopCapitalRange`) uses
-  the Euler equation with equality for every household; on the tree a
-  household at its limit has only an inequality.
+- Income is at least `ybar > 0` at every node and capital level in
+  `[0, M]`, for every household, and the return is bounded there. This
+  excludes ordinary production: with output `A K^α` the return grows
+  without limit and wages go to zero as capital falls to zero. It also
+  excludes a pure owner with no labour income. The return and income are
+  continuous in capital.
+- The capital range is assumed (`top`), not derived on the tree. The lower
+  edge argument of `CompleteLoopCapitalRange` (`cut_never_binds`) should
+  carry over: a household at the no-borrowing limit has
+  `u'(c) ≥ β E[R u'(c')]`, the direction that argument uses. A production
+  instance with its range is left to that file's line of work.
+- The tree is finite, so there is a last date; the single chain is
+  infinite.
 - At a closed node with full depreciation (`dep = 1`) no claims are carried
   out, so with production capital, wages and consumption at its children
   would be zero. The theorem assumes positive income everywhere, so for a
