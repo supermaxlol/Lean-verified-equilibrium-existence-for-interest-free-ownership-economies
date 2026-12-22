@@ -49,14 +49,13 @@ noncomputable def hiV (E : VoteEcon I κ J) (ahi : ℝ) : Fin 4 → ℝ := ![ahi
 theorem mem_box_iff {E : VoteEcon I κ J} {alo ahi : ℝ} {z : Path} :
     z ∈ Box E alo ahi ↔ ∀ t, z t ∈ Set.pi Set.univ fun i => Set.Icc (loV E alo i) (hiV E ahi i) := by
   unfold Box loV hiV
-  simp only [Set.mem_ofPred_eq, Set.mem_pi, Set.mem_univ, true_imp_iff, Fin.forall_fin_succ,
-    Fin.forall_fin_zero_pi]
+  simp only [Set.mem_ofPred_eq, Set.mem_pi, Set.mem_univ, true_imp_iff, Fin.forall_fin_succ]
   simp
 
 theorem box_compact (E : VoteEcon I κ J) (alo ahi : ℝ) : IsCompact (Box E alo ahi) := by
   have : Box E alo ahi = Set.pi Set.univ fun _ : ℕ =>
       Set.pi Set.univ fun i => Set.Icc (loV E alo i) (hiV E ahi i) := by
-    ext z; rw [mem_box_iff]; simp [Set.mem_pi]
+    ext z; rw [mem_box_iff]; exact ⟨fun h t _ => h t, fun h t => h t trivial⟩
   rw [this]
   exact isCompact_univ_pi fun _ => isCompact_univ_pi fun _ => isCompact_Icc
 
@@ -143,7 +142,7 @@ theorem comp_pos {S : Set Path} {f : ℝ → ℝ} (hf : ContinuousOn f (Set.Ioi 
     (hg : ContinuousOn g S) (hpos : ∀ z ∈ S, 0 < g z) : ContinuousOn (fun z => f (g z)) S :=
   hf.comp hg fun z hz => hpos z hz
 
-omit [Nonempty I] in
+omit [Nonempty I] h in
 theorem bse_contOn : ContinuousOn (bse E.P) (Set.Ioi 0) := by
   unfold bse FirmOptimalComputeDemand.base
   exact (continuousOn_const.mul (continuousOn_id.rpow_const fun _ hx => Or.inl (ne_of_gt hx))).mul
@@ -152,7 +151,7 @@ theorem bse_contOn : ContinuousOn (bse E.P) (Set.Ioi 0) := by
 omit [Nonempty I] in
 theorem computeAt_contOn : ContinuousOn (computeAt E.P) (Set.Ioi 0) := by
   unfold computeAt FirmOptimalComputeDemand.Cstar
-  have hb := bse_contOn h
+  have hb := bse_contOn (E := E)
   refine ContinuousOn.rpow_const ?_ fun x hx => Or.inl ?_
   · exact (continuousOn_const.mul hb).div continuousOn_const fun _ _ => h.reg.unitCost_pos.ne'
   · exact (div_pos (mul_pos h.reg.γ_pos (bse_pos h.reg hx)) h.reg.unitCost_pos).ne'
@@ -162,7 +161,7 @@ theorem outC_comp {S : Set Path} {k c : Path → ℝ} (hk : ContinuousOn k S) (h
     (hkp : ∀ z ∈ S, 0 < k z) (hcp : ∀ z ∈ S, 0 < c z) :
     ContinuousOn (fun z => outC E.P (c z) (k z)) S :=
   (comp_pos (outY_contOn h.reg) hk hkp).inf
-    ((comp_pos (bse_contOn h) hk hkp).mul (hc.rpow_const fun z hz => Or.inl (hcp z hz).ne'))
+    ((comp_pos bse_contOn hk hkp).mul (hc.rpow_const fun z hz => Or.inl (hcp z hz).ne'))
 
 omit [Nonempty I] in
 theorem rentC_comp {S : Set Path} {k c : Path → ℝ} (hk : ContinuousOn k S) (hc : ContinuousOn c S)
@@ -233,7 +232,7 @@ theorem box_facts {z : Path} (hz : z ∈ Box E alo ahi) (t : ℕ) :
 
 theorem dI_contOn (t : ℕ) (j : I) : ContinuousOn (fun z : Path => dI E z t j) (Box E alo ahi) := by
   have hm : ContinuousOn (fun z : Path => mpc E z t) (Box E alo ahi) :=
-    continuousOn_const.mul ((comp_pos (bse_contOn h) (KV_contOn h (t + 1))
+    continuousOn_const.mul ((comp_pos bse_contOn (KV_contOn h (t + 1))
       fun _ hz => (st_pos h hz (t + 1)).1).mul
         ((CV_contOn h (t + 1)).rpow_const fun _ hz => Or.inl (st_pos h hz (t + 1)).2.ne'))
   have hR : ContinuousOn (fun z : Path => RV E z (t + 1)) (Box E alo ahi) :=
@@ -260,7 +259,7 @@ noncomputable def G (E : VoteEcon I κ J) (n : ℕ) (z : Path) : Path := fun t =
 theorem G_mem {z : Path} (hz : z ∈ Box E alo ahi) (n : ℕ) : G E n z ∈ Box E alo ahi := by
   intro t
   obtain ⟨hK, hC, hY, hf, hcap, hI0, hI1, hr⟩ := box_facts h hz t
-  have hλ := h.lam_nonneg t
+  have hlm := h.lam_nonneg t
   have hτ := (hz t).2.1
   have hah := h.ahi_lt_one
   have hal := h.alo_pos
@@ -272,14 +271,14 @@ theorem G_mem {z : Path} (hz : z ∈ Box E alo ahi) (n : ℕ) : G E n z ∈ Box 
     rw [le_div_iff₀ hf, hfe, hce]
     have h1 := h.share_lo t
     have h2 : E.P.α - E.thi * E.lam t ≤ E.P.α - z t 1 * E.lam t := by
-      nlinarith [mul_le_mul_of_nonneg_right hτ.2 hλ]
+      nlinarith [mul_le_mul_of_nonneg_right hτ.2 hlm]
     have h3 := mul_le_mul_of_nonneg_right (le_trans h1 h2) hY.le
     nlinarith
   · show capV E z t / fV E z t ≤ ahi
     rw [div_le_iff₀ hf, hfe, hce]
     have h1 := h.share_hi t
     have h2 : E.P.α - z t 1 * E.lam t ≤ E.P.α - E.tlo * E.lam t := by
-      nlinarith [mul_le_mul_of_nonneg_right hτ.1 hλ]
+      nlinarith [mul_le_mul_of_nonneg_right hτ.1 hlm]
     have h3 := mul_le_mul_of_nonneg_right (show E.P.α - z t 1 * E.lam t + E.P.γ
       ≤ ahi * (1 - E.lam t) by linarith) hY.le
     nlinarith [mul_nonneg (sub_nonneg.mpr hah.le)
@@ -397,7 +396,7 @@ theorem vote_equilibrium_exists (hw : ∀ j, Continuous fun x => E.rule.weights 
   have hx : ∀ {y : Path}, y ∈ Box E alo ahi → ∀ t j, 0 ≤ xV E y t j := fun {y} hy t j =>
     claimShare_nonneg (ahyp h hy) h.patient_labour h.blo_nonneg h.β_lo h.β_hi h.bhi_lt_one
       h.start_claims j t
-  refine ⟨hcons, fun t τ hτ => ?_, fun t θ hθ => ?_⟩
+  refine ⟨z, hcons, fun t τ hτ => ?_, fun t θ hθ => ?_⟩
   · refine ballot_limit (N := φ) hφ.tendsto_atTop E.rule h.quota (lim (coord_cont t 1).continuousOn)
       (x := fun n => xV E (zN (φ n)) t) (fun n j => hx (hbox _) t j) (hx hz t)
       (fun j => lim (weights_contOn h hw t j)) (d := fun n j => dT E (zN (φ n)) t j)

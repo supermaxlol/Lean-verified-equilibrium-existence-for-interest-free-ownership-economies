@@ -38,6 +38,7 @@ open DatedJointExistence EndogenousLoopClosure CompleteLoopSavingWorkers Complet
 
 variable {I κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J]
 
+omit [DecidableEq I] in
 /-- The marginal product of capacity, from demand: `γ B C^{γ-1} = u (D/C)^{1-γ}`. -/
 theorem marginal_eq {P : CanonicalPrimitives I κ J} (hP : Regular P) {K C : ℝ} (hK : 0 < K)
     (hC : 0 < C) : P.γ * (bse P K * C ^ (P.γ - 1)) = uc P * (computeAt P K / C) ^ (1 - P.γ) := by
@@ -57,7 +58,7 @@ variable [DecidableEq J] [Nonempty I] {E : VoteEcon I κ J} {alo ahi blo bhi : �
 include h hz
 
 /-- **The levy goes to capital income (PROVED).** -/
-theorem split_top (t : ℕ) (hλ : 0 < E.lam t) {S : Finset I}
+theorem split_top (t : ℕ) (hlm : 0 < E.lam t) {S : Finset I}
     (hS : VotingPower.Decisive (E.rule.weights (xV E z t)) E.rule.quota S)
     (hg : ∀ j ∈ S, xV E z t j < E.ℓ j) : z t 1 = E.thi := by
   by_contra hne
@@ -66,12 +67,12 @@ theorem split_top (t : ℕ) (hλ : 0 < E.lam t) {S : Finset I}
   refine hz.split_unbeaten t E.thi ⟨h.tlo_le, le_rfl⟩ ⟨S, hS, fun j hj => ?_⟩
   have h1 := payT_sub (E := E) (z := z) t (z t 1) E.thi j
   have h2 : 0 < (E.thi - z t 1) * (E.lam t * YV E z t * dT E z t j) :=
-    mul_pos (by linarith) (mul_pos (mul_pos hλ (YV_pos h hz.toConsistent t))
+    mul_pos (by linarith) (mul_pos (mul_pos hlm (YV_pos h hz.toConsistent t))
       (sub_pos.mpr (hg j hj)))
   linarith
 
 /-- **The levy goes to wages (PROVED).** -/
-theorem split_bottom (t : ℕ) (hλ : 0 < E.lam t) {S : Finset I}
+theorem split_bottom (t : ℕ) (hlm : 0 < E.lam t) {S : Finset I}
     (hS : VotingPower.Decisive (E.rule.weights (xV E z t)) E.rule.quota S)
     (hg : ∀ j ∈ S, E.ℓ j < xV E z t j) : z t 1 = E.tlo := by
   by_contra hne
@@ -80,7 +81,7 @@ theorem split_bottom (t : ℕ) (hλ : 0 < E.lam t) {S : Finset I}
   refine hz.split_unbeaten t E.tlo ⟨le_rfl, h.tlo_le⟩ ⟨S, hS, fun j hj => ?_⟩
   have h1 := payT_sub (E := E) (z := z) t (z t 1) E.tlo j
   have h2 : 0 < (z t 1 - E.tlo) * (E.lam t * YV E z t * -dT E z t j) :=
-    mul_pos (by linarith) (mul_pos (mul_pos hλ (YV_pos h hz.toConsistent t))
+    mul_pos (by linarith) (mul_pos (mul_pos hlm (YV_pos h hz.toConsistent t))
       (by unfold dT; linarith [hg j hj]))
   linarith
 
@@ -182,22 +183,22 @@ theorem owners_keep_scarce (t : ℕ) (hJ : 0 < useful E z t) {S : Finset I}
   have hY : bse E.P (KV E z (t + 1)) * c2 ^ E.P.γ - bse E.P (KV E z (t + 1)) * c1 ^ E.P.γ
       ≤ E.P.γ * (bse E.P (KV E z (t + 1)) * c1 ^ (E.P.γ - 1)) * (c2 - c1) := by
     have := mul_le_mul_of_nonneg_left ht hbse.le
-    nlinarith
+    linarith
   have hgain : 0 < incNext E z t θ j - incNext E z t (z t 2) j := by
     rw [i1, i2]
     have h1 := mul_le_mul_of_nonneg_left hY (show 0 ≤ A + E.P.γ by linarith [hP.γ_pos])
     have h2 := mul_lt_mul_of_pos_right hθ1 hdCp
     have h3 : 0 < uc E.P * (c2 - c1)
       - (A + E.P.γ) * (bse E.P (KV E z (t + 1)) * c2 ^ E.P.γ
-        - bse E.P (KV E z (t + 1)) * c1 ^ E.P.γ) := by nlinarith
+        - bse E.P (KV E z (t + 1)) * c1 ^ E.P.γ) := by linarith
     have h4 := mul_pos hx' h3
-    nlinarith
+    linarith
   unfold payI
   rw [sub_self, zero_div, hc.invest t]
   have h5 := div_pos hgain hR
   have h6 : 0 ≤ xV E z t j * ((z t 2 - θ) * useful E z t) :=
     mul_nonneg hx (mul_nonneg (by linarith) hJ.le)
-  nlinarith
+  linarith
 
 /-- **Workers build all that is useful (PROVED).** -/
 theorem workers_build_full (t : ℕ) (hJ : 0 < useful E z t) {S : Finset I}
@@ -248,7 +249,7 @@ theorem workers_build_full (t : ℕ) (hJ : 0 < useful E z t) {S : Finset I}
   have hY : uc E.P * (c1 - c2) ≤ B * c1 ^ E.P.γ - B * c2 ^ E.P.γ := by
     have h1 := mul_le_mul_of_nonneg_left ht hbse.le
     have h2 := mul_le_mul_of_nonneg_right hm hdCp.le
-    nlinarith
+    linarith
   have hcoef : 0 ≤ xV E z (t + 1) j * (A + E.P.γ) + E.ℓ j * W :=
     add_nonneg (mul_nonneg hx' (by linarith [hP.γ_pos])) (mul_nonneg (h.ℓ_nonneg j) hW0.le)
   have hinc : xV E z t j * (E.bc * RV E z (t + 1)) * (c1 - c2)
@@ -261,7 +262,7 @@ theorem workers_build_full (t : ℕ) (hJ : 0 < useful E z t) {S : Finset I}
         = (xV E z (t + 1) j * (A + E.P.γ) + E.ℓ j * W) * (uc E.P * (c1 - c2))
           - xV E z (t + 1) j * (uc E.P * (c1 - c2)) := by rw [hA]; ring
     rw [h3] at h2
-    nlinarith
+    linarith
   have hdiv := div_lt_div_of_pos_right hinc hR
   have e : xV E z t j * (E.bc * RV E z (t + 1)) * (c1 - c2) / RV E z (t + 1)
       = xV E z t j * ((1 - z t 2) * useful E z t) := by
@@ -269,7 +270,7 @@ theorem workers_build_full (t : ℕ) (hJ : 0 < useful E z t) {S : Finset I}
   rw [e] at hdiv
   unfold payI
   rw [sub_self, zero_div, hc.invest t]
-  nlinarith
+  linarith
 
 omit [Nonempty I] h in
 /-- When all useful investment is made and the rent can pay for it,
@@ -292,7 +293,7 @@ One household `w` holds all labour and is strictly the most patient. Its
 claims grow until it holds the majority; from then on the levy falls on
 capital income as far as the menu allows. -/
 theorem levy_moves_to_capital (hrule : E.rule = VotingRulesOnMenu.majorityRule) {w : I}
-    (hw : E.ℓ w = 1) (hβ : ∀ k, k ≠ w → E.P.β k < E.P.β w) (hone : ∃ k, k ≠ w) (hλ : ∀ t, 0 < E.lam t) :
+    (hw : E.ℓ w = 1) (hβ : ∀ k, k ≠ w → E.P.β k < E.P.β w) (hone : ∃ k, k ≠ w) (hlm : ∀ t, 0 < E.lam t) :
     ∃ T, ∀ t ≥ T, z t 1 = E.thi := by
   have hc := hz.toConsistent
   have ha := ahyp h hc.box
@@ -350,7 +351,7 @@ theorem levy_moves_to_capital (hrule : E.rule = VotingRulesOnMenu.majorityRule) 
     have e : xV E z t j = sh E.P E.ℓ (aP z) j t / yT E.P E.ℓ (aP z) t := by
       unfold xV claimShare; rw [hℓ0 j (ne_of_mem_erase hj)]; ring
     rw [e]; exact div_pos (sh_pos ha j t) (yT_pos ha t)
-  refine split_top h hz t (hλ t) (S := {w}) ?_ fun j hj => ?_
+  refine split_top h hz t (hlm t) (S := {w}) ?_ fun j hj => ?_
   · rw [hrule]
     unfold VotingPower.Decisive VotingPower.weight VotingRulesOnMenu.majorityRule
     simp only [id, sum_singleton]
