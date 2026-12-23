@@ -45,8 +45,8 @@ whole economies: going on as now, or going on after the levy has ended for good.
 
 ## Limits
 
-- Only the lower limit is guarded here. That the levy must stay below a largest
-  size is still assumed.
+- Only the lower limit is guarded here. The upper one is in
+  `CompleteLoopAmendGuard`.
 - Voters compare standing economies. The motion is to end the levy for good.
   Ending it for a while, or a weaker rule that leaves financing shut now and
   then, is not covered.
@@ -222,8 +222,9 @@ theorem goingOn_eq (W : VInf S I κ J) (j : I) (c : IHist S → ℝ) (n : IHist 
   · rw [hu]; ring
   · simp
 
+omit [Fintype S] in
 theorem shut_capital {W : VInf S I κ J} {n : IHist S} {X : ℝ} {K : IHist S → ℝ}
-    {C : I → IHist S → ℝ} (h : Shut W.toVData n X K C) (hδ : W.P.δ ≤ 1) (hX : 0 ≤ X) {k : IHist S}
+    {C : I → IHist S → ℝ} (h : Shut W.toVData n X K C) (hδ : W.P.δ ≤ 1) {k : IHist S}
     (hb : Below (itree S) n k) (hk : k ≠ n) : K k ≤ (1 - W.P.δ) ^ (k.1 - (n.1 + 1)) * X := by
   induction hb with
   | refl => exact absurd rfl hk
@@ -271,7 +272,7 @@ theorem shut_loss {W : VInf S I κ J} {lbar : ℝ} (b : VoteBase W.toVData lbar)
   · exact mul_nonneg (mul_nonneg (pow_nonneg hβ0.le _) (H.p_pos k).le) (Real.rpow_nonneg hC0.le _)
   obtain ⟨d, hd⟩ := Nat.exists_eq_add_of_le (Nat.succ_le_of_lt hnk)
   have h3 : K k ≤ (1 - W.P.δ) ^ d * X := by
-    have := shut_capital h b.δ_lt_one.le hX.le hb (fun e => by rw [e] at hnk; omega)
+    have := shut_capital h b.δ_lt_one.le hb (fun e => by rw [e] at hnk; omega)
     rwa [show k.1 - (n.1 + 1) = d by omega] at this
   have h4 : K k ^ θ ≤ ρ ^ d * X ^ θ := by
     refine (Real.rpow_le_rpow hK.le h3 hB.θ_pos.le).trans (le_of_eq ?_)
@@ -825,6 +826,7 @@ open CompleteLoopRepairInfinite (ihl)
 open CompleteLoopVoteTight CompleteLoopRepairLedger CompleteLoopTreeRangeWitness
   CompleteLoopAmendValue CompleteLoopRepairEquilibrium CompleteLoopJoins CompleteLoopCapitalRange
 
+omit [Fintype S] in
 /-- What the shut economy can pay for is never empty: let capital wear out and
 eat as much as is left. -/
 theorem shut_exists {D : VData I κ J} {lbar : ℝ} (b : VoteBase D lbar) (n : IHist S) :

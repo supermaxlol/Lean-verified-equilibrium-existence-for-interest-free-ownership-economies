@@ -122,7 +122,7 @@ and the share `l` of net wages `W0` today and `W1` tomorrow. If `W1 < g W0`
 each share moves toward the household's share of labour. -/
 theorem shares_toward_labour {x l a : I → ℝ} {Q W0 W1 R g K : ℝ} (hx : ∀ j, 0 ≤ x j)
     (hl : ∀ j, 0 < l j) (hx1 : ∑ j, x j = 1) (hl1 : ∑ j, l j = 1) (ha : ∀ j, 0 ≤ a j)
-    (hK : ∑ j, a j = K) (hQ : 0 ≤ Q) (hg : 0 < g) (hR : 0 ≤ R)
+    (hK : ∑ j, a j = K) (hQ : 0 ≤ Q) (hg : 0 < g)
     (h1 : ∀ j, g * (x j * Q + l j * W0 - a j) ≤ R * a j + l j * W1)
     (h2 : ∀ j, 0 < a j → R * a j + l j * W1 = g * (x j * Q + l j * W0 - a j))
     (hD : W1 < g * W0) (j : I) :
@@ -177,7 +177,7 @@ theorem share_sign {x l a : I → ℝ} {Q W0 W1 R g K : ℝ} (hx : ∀ j, 0 ≤ 
     (hxj : 0 < x j) (hj : x j < l j) :
     (g * W0 < W1 → a j < x j * K) ∧ (W1 < g * W0 → x j * K < a j) := by
   refine ⟨fun hD => small_owner_falls hx1 hl1 ha hK hK0 hg hR h1 h2 hD hxj hj, fun hD => ?_⟩
-  have h3 := shares_toward_labour hx hl hx1 hl1 ha hK hQ hg hR h1 h2 hD j
+  have h3 := shares_toward_labour hx hl hx1 hl1 ha hK hQ hg h1 h2 hD j
   have h4 : 0 < (g * W0 - W1) * (l j - x j) := mul_pos (sub_pos.2 hD) (sub_pos.2 hj)
   rw [← h3] at h4
   linarith [(mul_pos_iff_of_pos_right (by linarith : 0 < R + g)).1 h4]
@@ -437,7 +437,7 @@ theorem slow_euler (hv : VoteEq (slowV r c) plain z a) (j : Fin 2) : a j 1 = 0 �
 fifths and a half of the first, consumption hardly grows, and so the levy
 decides whether wages today outrun wages tomorrow. -/
 theorem slow_numbers {Y0 Y1 r0 i0 r1 K g R QW : ℝ} (hY0p : 0 < Y0) (hY4 : Y0 ≤ 4) (hY1p : 0 < Y1)
-    (i1 : 0 ≤ i0) (i2 : i0 ≤ r0) (r0le : r0 ≤ 1 / 20 * Y0) (r1p : 0 ≤ r1) (r1le : r1 ≤ 1 / 20 * Y1)
+    (i1 : 0 ≤ i0) (i2 : i0 ≤ r0) (r0le : r0 ≤ 1 / 20 * Y0) (r1le : r1 ≤ 1 / 20 * Y1)
     (hKpos : 0 < K) (hg : 0 < g) (hg2 : g ^ 2 = 24 / 25 * R) (hR1 : 23 / 25 ≤ R)
     (hRK : R * K = 33 / 100 * Y1 + r1 + 23 / 25 * K)
     (hQW : QW = 7 / 10 * Y0 + (r0 - i0) + 23 / 25 * 64) (hup : K * (R + g) ≤ g * QW)
@@ -607,7 +607,7 @@ theorem slow_sign (hq : 1 / 2 ≤ r.quota) (hcont : ∀ j, Continuous fun x => r
     rw [← mul_sum, sum_sub_distrib, sum_add_distrib, sum_add_distrib, ← sum_mul, ← sum_mul,
       ← mul_sum, ← sum_mul, hsum, hx1, hl1] at h3
     linarith
-  have hsign := slow_numbers hY0p hY4 hY1p i1 i2 r0le r1p r1le hKpos hg hg2 hR1 hRK hQW hup
+  have hsign := slow_numbers hY0p hY4 hY1p i1 i2 r0le r1le hKpos hg hg2 hR1 hRK hQW hup
     (by rw [← w1]; exact hlow) (slow_Y_high hCpos hC2 hKpos) (slow_Y_low hC1)
   have hs := share_sign (fun j => b.x0_nonneg j) (fun j => b.ℓ_pos j) hx1 hl1 ha hsum hKpos hQp
     hg (le_trans (by norm_num) hR1) e1 e2 (j := 1) (show (0 : ℝ) < 1 / 4 by norm_num)

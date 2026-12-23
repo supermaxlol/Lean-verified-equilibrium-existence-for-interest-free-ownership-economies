@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 1967,
-  "audited_endpoints": 20958,
+  "module_count": 1969,
+  "audited_endpoints": 20968,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -43501,7 +43501,7 @@
       "stage": "LOOP",
       "title": "The voters guard the limit when there is no last date",
       "source": "formal/CompleteLoopAmendForever.lean",
-      "source_sha256": "2932e6ad1fcbea675d841ed42d3c17f93704845d7156bf2441f05a0ef2347db1",
+      "source_sha256": "b1bd5ec0addcf1dd37fb170d1ff452493c542de54becfc93760e2e8e7501ba73",
       "audit_log": "evidence/axioms/CompleteLoopAmendForever.txt",
       "audit_log_sha256": "7568518852e6e43268e141c0ec77cd0136c50a3ffe00d23f792c44c39a1f2418",
       "audited_declarations": [
@@ -43535,13 +43535,13 @@
         "CompleteLoopAmendForever.shut_exists",
         "CompleteLoopAmendForever.guard_witness"
       ],
-      "lint_warnings": 3
+      "lint_warnings": 0
     },
     "CompleteLoopAmendSize": {
       "stage": "LOOP",
       "title": "The exact size of the levy on the ballot",
       "source": "formal/CompleteLoopAmendSize.lean",
-      "source_sha256": "9598fe0519d5ed025e288c3024a6348fa1621d7db85b2123a1c7fedaf0ad62ef",
+      "source_sha256": "973bdb6676a6066aefbb0942a36bcbe1c33fa7583d51ac90510804e1041e13db",
       "audit_log": "evidence/axioms/CompleteLoopAmendSize.txt",
       "audit_log_sha256": "e5105e43a096514dec996f2929218cb1c9f1e0e3c5da2388d7ae3fe0adcd14ae",
       "audited_declarations": [
@@ -43559,7 +43559,7 @@
       "stage": "LOOP",
       "title": "When the smallest owner's share grows",
       "source": "formal/CompleteLoopAmendShare.lean",
-      "source_sha256": "361b3df3ab0b9aa9550beae981f058c548df301e4a3246fbb86c2c00670e1fa6",
+      "source_sha256": "3aaed69a6d0e909401c0b129857d264a954212e470c3cf45498182bc57766251",
       "audit_log": "evidence/axioms/CompleteLoopAmendShare.txt",
       "audit_log_sha256": "ae5b0500b7b6e3f0674e82d484472159a64be019cc8b8158635d41324b9d6fba",
       "audited_declarations": [
@@ -43591,7 +43591,39 @@
         "CompleteLoopAmendShare.vote_decides_share",
         "CompleteLoopAmendShare.wages_alone_NEGATIVE"
       ],
-      "lint_warnings": 2
+      "lint_warnings": 0
+    },
+    "CompleteLoopAmendSizeExact": {
+      "stage": "LOOP",
+      "title": "The size of the levy with a derived least size",
+      "source": "formal/CompleteLoopAmendSizeExact.lean",
+      "source_sha256": "2e786502b1b0b78b2b9fc9565b24b3a1264782fac102e2fd321b496e00b14300",
+      "audit_log": "evidence/axioms/CompleteLoopAmendSizeExact.txt",
+      "audit_log_sha256": "50ba073df063f3d7212566b3c7ad03b20bae175b40e0b75ad4254beb09c80a52",
+      "audited_declarations": [
+        "CompleteLoopAmendSizeExact.openMenu_iff",
+        "CompleteLoopAmendSizeExact.least_openMenu",
+        "CompleteLoopAmendSizeExact.ySize_sub",
+        "CompleteLoopAmendSizeExact.size_exact_equilibrium",
+        "CompleteLoopAmendSizeExact.unrestricted_menu_NEGATIVE",
+        "CompleteLoopAmendSizeExact.size_exact_witness"
+      ],
+      "lint_warnings": 0
+    },
+    "CompleteLoopAmendGuard": {
+      "stage": "LOOP",
+      "title": "Who guards the upper limit on the levy",
+      "source": "formal/CompleteLoopAmendGuard.lean",
+      "source_sha256": "1ffe864d7dc1952b8f148a9364cbc49e289ab44f12b2aa986e1ba1694493413d",
+      "audit_log": "evidence/axioms/CompleteLoopAmendGuard.txt",
+      "audit_log_sha256": "d0c648eecc9a4b10cfdca2adf02b6a6e9e58f747b037d452a6813f0cb8911951",
+      "audited_declarations": [
+        "CompleteLoopAmendGuard.breaks_iff",
+        "CompleteLoopAmendGuard.raise_never_gains",
+        "CompleteLoopAmendGuard.raise_never_carries",
+        "CompleteLoopAmendGuard.over_limit_witness"
+      ],
+      "lint_warnings": 0
     }
   },
   "controls": {

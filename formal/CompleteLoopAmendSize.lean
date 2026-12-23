@@ -33,8 +33,9 @@ the economy has no last date. Voters look at their own dues.
 
 ## Limits
 
-- **The lower end of the menu is given.** It holds the sizes that keep financing
-  open after a quiet date.
+- The menu holds the sizes that keep financing open after a quiet date.
+  `CompleteLoopAmendSizeExact` defines it by that outcome and derives its
+  lower end.
 - Voters take the gates as given, and also output, returns and the split. A
   levy above the tight one could also cover a cut. These voters do not count
   that in its favour.

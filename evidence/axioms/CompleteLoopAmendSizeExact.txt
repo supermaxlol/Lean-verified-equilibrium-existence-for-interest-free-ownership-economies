@@ -1,0 +1,6 @@
+'CompleteLoopAmendSizeExact.openMenu_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopAmendSizeExact.least_openMenu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopAmendSizeExact.ySize_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopAmendSizeExact.size_exact_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopAmendSizeExact.unrestricted_menu_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopAmendSizeExact.size_exact_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
