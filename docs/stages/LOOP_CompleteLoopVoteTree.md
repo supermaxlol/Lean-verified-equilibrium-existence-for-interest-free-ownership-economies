@@ -1,7 +1,7 @@
 # Votes on the event tree
 
 Files: `CompleteLoopVoteTreeHouse`, `CompleteLoopVoteTree`, `CompleteLoopVoteTreeChain`, `CompleteLoopVoteTreeRange`,
-`CompleteLoopVoteTreeWitness`, `CompleteLoopVoteTreeHours`, all in `formal/`.
+`CompleteLoopVoteTreeWitness`, `CompleteLoopVoteTreeHours`, `CompleteLoopVoteTreeBounds`, all in `formal/`.
 
 ## What holds
 
@@ -20,6 +20,8 @@ conditions are on technology, patience, labour, the levy and the voting rule. No
 | `hours_votes_chain` | PROVED | The same chain when households choose their hours. No plan of consumption, hours and claims does better. |
 | `votes_tree_witness` | PROVED | Yearly numbers, fixed hours, scarce compute. Capacity falls from the first date to the next. |
 | `hours_votes_witness` | PROVED | Yearly numbers with chosen hours. |
+| `votes_consumption_floor` | PROVED | Bounds on capital, capacity, returns, incomes, consumption and claims at every node that do not use the length of the tree. |
+| `year_bounds_witness` | PROVED | The same bounds at yearly numbers, for trees of every length. |
 | `lost_share_NEGATIVE` | NEGATIVE | With fixed hours, shares that do not add up to one lose goods at every node. |
 | `least_output_needed_NEGATIVE` | NEGATIVE | Drops the least output that the capacity floor gives. In `CompleteLoopNodeRange`. |
 | `wealth_ranking_NEGATIVE` | NEGATIVE | Values a change in income at the return on claims in place of the household's own marginal utility. |
