@@ -34,11 +34,27 @@ owners of capital, and that the cut economies stay in the band.
 The witness at yearly numbers and the NEGATIVE are in
 `CompleteLoopTreeRangeInfiniteWitness`.
 
+## What `ClosureRare` asks, in words
+
+Each closure in a run lowers the floor on capital by the share `δ`, and so
+lowers wages at the floor. Utility at the floor then gets worse by the factor
+`G`. An open node undoes one closure. So the condition has two parts.
+
+- After every history the chance that the next node is closed is at most
+  `q`. This is part of `IChance`. It is a bound after each history and not
+  only on average, so a law under which closures get more and more likely
+  after bad luck needs the largest such chance.
+- A household's patience must outweigh how fast bad luck compounds: patience
+  times the mean growth of `G ^ run` stays below one.
+
+If closures never happen, `q = 0` and the condition holds for every patience below
+one. If they always happen, it asks `β_j (1-δ)^{1-σ_j} < 1`.
+
 ## Assumptions and gaps
 
 - This file gives the conditions and the finite equilibria. The equilibrium
-  with no last date is the limit in `CompleteLoopTreeInfinite`, which is not
-  finished.
+  with no last date is the limit theorem of `CompleteLoopTreeInfinite`. The two
+  are composed in a file of their own, not here.
 - `ClosureRare` is a sufficient condition. It uses that output falls at most
   in proportion to capital. With output like `K^α` wages fall more slowly, so
   the condition could be weaker.
@@ -515,9 +531,6 @@ theorem prod_ihyp (pr : Prim E lbar) (r : RentHyp E rn) (hδ1 : E.P.δ < 1)
       linarith
     ybar_pos := fun j n => mul_pos (hℓ j) (mul_pos hw (pr.Y_pos (hlo n)))
     F0_nonneg := fun j => mul_nonneg (pr.reg.x0_pos j).le hK0'
-    F0_sum := by
-      show ∑ j, E.P.x0 j * E.P.K0 = E.P.K0
-      rw [← sum_mul, pr.reg.x0_sum, one_mul]
     κ_nonneg := hL.kap_nonneg
     κ_le := hL.kap_le
     dep_nonneg := pr.δ_nonneg
