@@ -282,4 +282,218 @@ theorem infinite_bounded [Nonempty I] {E : Econ I κ J} {lbar : ℝ} (H : Plain 
   rw [pow_zero, mul_one] at h4
   exact h4.trans (hK n).1
 
+/-- **A levy that reacts to a failure needs no condition on the odds
+(PROVED).** When the levy after a failure covers the next shock, whatever it
+is, no two closures come in a row. So the chain holds with no last date for
+every law that gives each shock a positive chance, however likely a failure
+is, and capital never falls below `m (1 - δ)`. -/
+theorem infinite_react [Nonempty I] {E : Econ I κ J} {lbar : ℝ} (H : Plain E lbar)
+    (hδ1 : E.P.δ < 1) (hℓ : ∀ j, 0 < E.ℓ j) (hσ : ∀ j, 1 < E.σ j) {u : ℝ} (hu : 0 ≤ u) :
+    ∃ m M, 0 < m ∧ m ≤ E.P.K0 ∧ E.P.K0 ≤ M ∧
+      ∀ (St : Type w') [Fintype St] [DecidableEq St] [Nonempty St] (e : St → Disturbance)
+        (x0 : InstitutionalState) (P : List St → St → ℝ) (lo hi : ℕ),
+        InstitutionalViability x0 → (∀ h s, 0 < P h s) → (∀ h, ∑ s, P h s = 1) →
+        lo * u ≤ lbar → hi * u ≤ lbar →
+        (∀ h s, ¬ FinancingOpen (stateAt e x0 (raiseRule lo hi) h) →
+          repairCost (stateAt e x0 (raiseRule lo hi) h) (e s) ≤ hi) →
+        ∃ S a, InfiniteEquilibrium e x0 (raiseRule lo hi) P E (shareCost E u)
+          (fun _ => m * (1 - E.P.δ)) M S a := by
+  obtain ⟨m, M, h1, h2, h3, h⟩ := infinite_bounded.{w'} H hδ1 hℓ hσ hu
+  refine ⟨m, M, h1, h2, h3, fun St _ _ _ e x0 P lo hi hx0 hP hP1 hlo hhi hcost => ?_⟩
+  have hr := h St e x0 (raiseRule lo hi) P 1 hx0 hP hP1 (fun h => by
+      unfold levyAt raiseRule; split_ifs <;> assumption)
+    (raise_runBefore_on (infinite_follows hP) hx0 fun h s _ => hcost h s)
+  simpa only [pow_one] using hr
+
+/-- **Any levy rule, when closures are rare (PROVED).** Here closures may
+pile up. It is enough that a repair fails with chance at most `q` after every
+history, with `q` small enough for `ClosureRare`. The equilibrium is that of
+`production_infinite`. -/
+theorem infinite_rare [Nonempty I] {St : Type*} [Fintype St] [DecidableEq St] [Nonempty St]
+    {E : Econ I κ J} {lbar : ℝ} (H : Plain E lbar) (hδ1 : E.P.δ < 1) (hℓ : ∀ j, 0 < E.ℓ j)
+    (hσ : ∀ j, 1 < E.σ j) {u : ℝ} (hu : 0 ≤ u) :
+    ∃ m M, 0 < m ∧ m ≤ E.P.K0 ∧ E.P.K0 ≤ M ∧
+      ∀ (e : St → Disturbance) (x0 : InstitutionalState) (f : LevyRule St)
+        (P : List St → St → ℝ) (q : ℝ), InstitutionalViability x0 → (∀ h s, 0 < P h s) →
+        (∀ h, ∑ s, P h s = 1) → (∀ h, levyAt e x0 f h * u ≤ lbar) →
+        (∀ h, failChance e x0 f P h ≤ q) → 0 ≤ q → q ≤ 1 → ClosureRare E q →
+        ∃ S a, InfiniteEquilibrium e x0 f P E (shareCost E u)
+          (lowK E (itree St) (fun n => switchAt e x0 f (ihl n)) m) M S a := by
+  obtain ⟨m, M, h1, h2, h3, h⟩ := production_infinite (S := St) H hδ1 hℓ hσ
+  refine ⟨m, M, h1, h2, h3, fun e x0 f P q hx0 hP hP1 hlev hq hq0 hq1 hrare => ?_⟩
+  obtain ⟨a, hK, hF, hpos, hC, hV, -⟩ := h _ _ _ q (inst_chance hx0 hP hP1 hq)
+    (inst_ilevy (e := e) (x0 := x0) (f := f) H hu hlev) hq0 hq1 hrare
+  refine ⟨Xstar a, a, infinite_of H hx0 hP hu hlev (lowK_pos H.toPrim hδ1 h1) ⟨hF, fun _ => rfl⟩
+    hpos (fun j b hb hbpos ε hε => ?_) (fun j => ?_) hK⟩
+  · filter_upwards [hC j b hb hbpos ε hε] with N hN
+    rwa [← valN_eq_valC hbpos, ← valN_eq_valC (hpos j)] at hN
+  · obtain ⟨v, hv⟩ := hV j
+    exact ⟨v, hv.congr fun N => (valN_eq_valC (hpos j) N).symm⟩
+
+/-! ## A fixed cost in goods -/
+
+/-- The history on which shock `s` comes `k` times. -/
+def again {St : Type*} (s : St) : ℕ → IHist St
+  | 0 => ⟨0, Fin.elim0⟩
+  | k + 1 => ich (again s k) s
+
+theorem ihl_again {St : Type*} (s : St) : ∀ k, ihl (again s k) = List.replicate k s
+  | 0 => rfl
+  | k + 1 => by
+      show ihl (ich (again s k) s) = _
+      rw [ihl_ich, ihl_again s k]; rfl
+
+/-- **NEGATIVE: a fixed cost and a levy that never covers the worst shock.**
+Suppose a unit of funding costs `c > 0` goods, some levy is always set, and
+one shock is never covered when it keeps coming. Then on the infinite tree
+there are not even feasible plans that clear the market, whatever the chances
+and the utilities, and however small `c` is. Drops the cost as a share of
+output. -/
+theorem fixed_cost_infinite_NEGATIVE {St : Type*} {e : St → Disturbance}
+    {x0 : InstitutionalState} {f : LevyRule St} {P : List St → St → ℝ} {E : Econ I κ J}
+    (H : Tech E) (hδ : 0 < E.P.δ) (hx0 : InstitutionalViability x0) {c : ℝ} (hc : 0 < c) {s : St}
+    (hlev : ∀ k, 1 ≤ levyAt e x0 f (List.replicate k s))
+    (hfail : ∀ k, ¬ Covered e x0 f (List.replicate k s) s) (ut : I → ℝ → ℝ) (S : IHist St → ℝ)
+    (a : I → IHist St → ℝ) :
+    ¬ Plans (instOn (itree St) ihl e x0 f P E (goodsCost c) ut) S a := by
+  intro h
+  have hrun : ∀ k, ClosedRun (itree St) (fun n => switchAt e x0 f (ihl n)) (again s 1) k
+      (again s (k + 1)) := by
+    intro k
+    induction k with
+    | zero => exact .start
+    | succ k ih =>
+      refine ih.step (ite_eq_right ?_) (ipar_ich _ s)
+      rw [ihl_again]
+      exact fun ho => hfail k ((viable_cons_iff hx0 _ s).2.1 ho)
+  set Kb := Kof (instOn (itree St) ihl e x0 f P E (goodsCost c) ut) S (again s 1) with hKb
+  have hKb0 : 0 ≤ Kb := Kof_nonneg (T := instOn (itree St) ihl e x0 f P E (goodsCost c) ut)
+    H.reg.K0_pos.le h _
+  refine fixed_cost_NEGATIVE H hδ (rent_share H) hc (by linarith : 0 < Kb + 1) le_rfl
+    (hrun _) (by linarith : Kb ≤ Kb + 1) (fun K => ?_) h
+  have h1 : (1 : ℝ) ≤ levyAt e x0 f (ihl (again s (runBound E c (Kb + 1) + 1))) := by
+    rw [ihl_again]; exact_mod_cast hlev _
+  show c ≤ levyAt e x0 f _ * c
+  nlinarith
+
+/-! ## Witnesses -/
+
+section Witness
+
+open CompleteLoopTreeRangeWitness CompleteLoopTreeRangeInfiniteWitness
+
+/-- After any history of cuts and quiet dates the administrative cost is 100. -/
+theorem bool_cost (f : LevyRule Bool) :
+    ∀ h, adminCost (stateAt shock canonicalInstitutionalState f h) = 100
+  | [] => rfl
+  | s :: h => by
+      show adminCost (riskStep _ _ _ _) = 100
+      rw [adminCost_riskStep, adminCost_disturbed, bool_cost f h, ite_eq_right]
+      cases s <;> decide
+
+/-- A cut costs 200, whatever came before. -/
+theorem bool_cut (f : LevyRule Bool) (h : List Bool) :
+    repairCost (stateAt shock canonicalInstitutionalState f h) (shock true) = 200 := by
+  show 2 * adminCost (stateAt shock canonicalInstitutionalState f h) - 0 = 200
+  rw [bool_cost]
+
+/-- Every shock costs at most 200. -/
+theorem bool_le (f : LevyRule Bool) (h : List Bool) (s : Bool) :
+    repairCost (stateAt shock canonicalInstitutionalState f h) (shock s) ≤ 200 := by
+  cases s
+  · show 2 * adminCost (stateAt shock canonicalInstitutionalState f h) - _ ≤ 200
+    rw [bool_cost]; omega
+  · rw [bool_cut]
+
+/-- Cuts three dates out of four. -/
+noncomputable def oftenP (_ : List Bool) (b : Bool) : ℝ := if b then 3 / 4 else 1 / 4
+
+theorem steep_plain : Plain steepE (1 / 50) :=
+  { yearE_plain with
+    σ_pos := fun _ => by norm_num [steepE]
+    σ_ne_one := fun _ => by norm_num [steepE] }
+
+/-- The condition on the odds fails when cuts come three dates out of four
+and curvature is four. -/
+theorem often_not_rare : ¬ ClosureRare steepE (3 / 4) := fun h => by
+  have h0 := h 0
+  have e : (1 - steepE.P.δ) ^ (1 - steepE.σ 0) = (25 / 23) ^ 3 := by
+    show (1 - 2 / 25 : ℝ) ^ (1 - (4 : ℝ)) = _
+    rw [show (1 : ℝ) - 4 = -((3 : ℕ) : ℝ) by norm_num, Real.rpow_neg (by norm_num),
+      Real.rpow_natCast]
+    norm_num
+  rw [e] at h0
+  norm_num [steepE, yearE, scarceP, ordP] at h0
+
+/-- **Witness: frequent failures, no last date (PROVED).** Yearly numbers,
+curvature four, and a cut three dates out of four. The levy is 1.5% of
+output, and 2% after a failed repair. A cut on an open date always closes
+financing, and the date after a closure is always open. The condition on the
+odds fails here (`often_not_rare`). The equilibrium with no last date exists
+all the same, with the chain at every node and one floor of capital. -/
+theorem often_witness :
+    ¬ ClosureRare steepE (3 / 4) ∧
+    (∀ h, FinancingOpen (stateAt shock canonicalInstitutionalState (raiseRule 150 200) h) →
+      ¬ FinancingOpen (stateAt shock canonicalInstitutionalState (raiseRule 150 200) (true :: h)) ∧
+      ∀ s, FinancingOpen
+        (stateAt shock canonicalInstitutionalState (raiseRule 150 200) (s :: true :: h))) ∧
+    ∃ m M, 0 < m ∧ m ≤ 64 ∧ 64 ≤ M ∧ ∃ S a,
+      InfiniteEquilibrium shock canonicalInstitutionalState (raiseRule 150 200) oftenP steepE
+        (shareCost steepE (1 / 10000)) (fun _ => m * (1 - steepE.P.δ)) M S a := by
+  have hv := canonical_institutional_viability
+  refine ⟨often_not_rare, fun h ho => ?_, ?_⟩
+  · have hc : ¬ FinancingOpen
+        (stateAt shock canonicalInstitutionalState (raiseRule 150 200) (true :: h)) := fun hx => by
+      have h1 : repairCost (stateAt shock canonicalInstitutionalState (raiseRule 150 200) h)
+          (shock true) ≤ raiseRule 150 200 h _ := (viable_cons_iff hv h true).2.1 hx
+      rw [bool_cut, (raise_levy hv 150 200 h).1 ho] at h1
+      omega
+    refine ⟨hc, fun s => (viable_cons_iff hv _ s).2.2 ?_⟩
+    unfold Covered
+    rw [(raise_levy hv 150 200 _).2 hc]
+    exact bool_le _ _ s
+  · obtain ⟨m, M, h1, h2, h3, h⟩ := infinite_react steep_plain
+      (by norm_num [steepE, yearE, scarceP, ordP]) (fun _ => by norm_num [steepE, yearE])
+      (fun _ => by norm_num [steepE]) (u := 1 / 10000) (by norm_num)
+    exact ⟨m, M, h1, h2, h3, h Bool shock canonicalInstitutionalState oftenP 150 200 hv
+      (fun _ b => by cases b <;> norm_num [oftenP]) (fun _ => by norm_num [oftenP])
+      (by norm_num) (by norm_num) fun h s _ => bool_le _ h s⟩
+
+/-- **Witness: a flat levy, when cuts are rare (PROVED).** Curvature two, a cut
+with chance `1/4`, and a flat levy of 1.5% of output. Failures can come in
+runs of any length. They are rare enough, so the equilibrium with no last
+date exists. -/
+theorem flat_infinite_witness : ∃ lo M S a,
+    InfiniteEquilibrium shock canonicalInstitutionalState flatLevy cutP yearE
+      (shareCost yearE (1 / 10000)) lo M S a := by
+  have hv := canonical_institutional_viability
+  obtain ⟨m, M, h1, h2, h3, h⟩ := infinite_rare (St := Bool) yearE_plain
+    (by norm_num [yearE, scarceP, ordP]) (fun _ => by norm_num [yearE])
+    (fun _ => by norm_num [yearE]) (u := 1 / 10000) (by norm_num)
+  have hq : ∀ h, Covered shock canonicalInstitutionalState flatLevy h false := fun h => by
+    show 2 * adminCost (stI h) - (stI h).budget ≤ 150
+    obtain ⟨h4, h5⟩ := stI_inv h
+    omega
+  exact ⟨_, M, h shock canonicalInstitutionalState flatLevy cutP (1 / 4) hv
+    (fun _ b => by cases b <;> norm_num [cutP]) (fun _ => by norm_num [cutP])
+    (fun h => by show ((150 : ℕ) : ℝ) * _ ≤ _; norm_num) (fun h => by
+      rw [failChance_eq, Fintype.sum_bool, ite_eq_left (hq h)]
+      split_ifs <;> norm_num [cutP]) (by norm_num) (by norm_num) year_rare⟩
+
+/-- **NEGATIVE: the flat levy at a fixed cost.** The economy of
+`flat_infinite_witness` with one change: a unit of funding costs `c > 0`
+goods, not a share of output. No feasible plans clear the market. -/
+theorem flat_goods_NEGATIVE {c : ℝ} (hc : 0 < c) (ut : Fin 2 → ℝ → ℝ) (S : IHist Bool → ℝ)
+    (a : Fin 2 → IHist Bool → ℝ) :
+    ¬ Plans (instOn (itree Bool) ihl shock canonicalInstitutionalState flatLevy cutP yearE
+      (goodsCost c) ut) S a :=
+  fixed_cost_infinite_NEGATIVE year_tech yearE_plain.δ_pos canonical_institutional_viability hc
+    (s := true) (fun _ => by show 1 ≤ 150; norm_num) (fun k hk => by
+      have h1 : repairCost (stateAt shock canonicalInstitutionalState flatLevy
+        (List.replicate k true)) (shock true) ≤ 150 := hk
+      rw [bool_cut] at h1
+      omega) ut S a
+
+end Witness
+
 end CompleteLoopRepairInfinite
