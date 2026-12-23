@@ -142,7 +142,7 @@ theorem nodeRes_mono_of_x_le [DecidableEq J] (hK : 0 < K) (hC : 0 < C)
     mul_nonneg hcoef (sub_nonneg.mpr hY.le)
   have h3 : 0 ≤ x * (rentAt G K C lam s' - rentAt G K C lam s) :=
     mul_nonneg hx (sub_nonneg.mpr hr)
-  have hsub := nodeRes_sub H hK hC h0 hroom h0' hroom'
+  have hsub := nodeRes_sub (x := x) (ell := ell) (invest := invest) H hK hC h0 hroom h0' hroom'
   linarith
 
 end NodeMono
@@ -189,6 +189,9 @@ theorem gainsS_pos (h : SHypS V lbar) (hpr : ∀ n, 0 < V.pr n)
     (hbest j) hbl hbc
   refine lt_of_lt_of_le (sub_pos.mpr hlt)
     (h1.trans (le_of_eq (Finset.sum_congr rfl fun k _ => ?_)))
+  have hπ : (frameS V fun j => crraUtility (V.G.σ j)).π j k
+      = V.G.P.β j ^ V.tr.rank k * V.pr k := rfl
+  rw [hπ]
   unfold muS
   ring
 
