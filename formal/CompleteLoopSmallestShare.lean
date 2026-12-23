@@ -66,14 +66,15 @@ variable {P : CanonicalPrimitives I κ J} {ℓ : I → ℝ} {alo ahi : ℝ}
 theorem minShare_le (j : I) (t : ℕ) : minShare P ℓ a t ≤ sh P ℓ a j t :=
   inf'_le _ (mem_univ j)
 
-theorem le_minShare {c : ℝ} {t : ℕ} (hc : ∀ j, c ≤ sh P ℓ a j t) :
-    c ≤ minShare P ℓ a t :=
-  le_inf' _ _ (fun j _ => hc j)
-
 theorem exists_minShare (t : ℕ) : ∃ j, minShare P ℓ a t = sh P ℓ a j t := by
-  obtain ⟨j, -, hj⟩ := exists_mem_eq_inf' univ
-    ⟨Classical.arbitrary I, mem_univ _⟩ (fun j => sh P ℓ a j t)
+  obtain ⟨j, -, hj⟩ := exists_mem_eq_inf' univ_nonempty
+    (fun j => sh P ℓ a j t)
   exact ⟨j, hj⟩
+
+theorem le_minShare {c : ℝ} {t : ℕ} (hc : ∀ j, c ≤ sh P ℓ a j t) :
+    c ≤ minShare P ℓ a t := by
+  obtain ⟨k, hk⟩ := exists_minShare (P := P) (ℓ := ℓ) (a := a) t
+  rw [hk]; exact hc k
 
 theorem minShare_pos (t : ℕ) : 0 < minShare P ℓ a t := by
   obtain ⟨j, hj⟩ := exists_minShare (P := P) (ℓ := ℓ) (a := a) t
@@ -330,7 +331,7 @@ theorem wit_minShare_zero {b0 b1 : ℝ} (hb0 : 0 < b0) (hb0' : b0 < 1)
       (a := fun _ => (1 / 2 : ℝ)) 0 0
     rw [wit_sh_zero hb0 hb0' hb1 hb1' 0] at h1
     simpa [witL] using h1
-  · apply le_minShare (wit_hyp hb0 hb0' hb1 hb1')
+  · apply le_minShare
     intro j
     rw [wit_sh_zero hb0 hb0' hb1 hb1' j]
     fin_cases j <;> norm_num [witL]
