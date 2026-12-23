@@ -66,3 +66,9 @@ A failure closes financing until a later levy covers the cost again.
 
 Builds on: Stages 1192, 1834, 1861 and 1862, `EndogenousLoopClosure`, `CompleteLoopDisturbanceLaw`,
 `CompleteLoopOneChain`, `CompleteLoopCapitalRange`, `CompleteLoopTree`, and OWRV's `InfiniteSurvival`.
+
+Two gaps that hold here too:
+
+- The whole levy is booked as used up. `CompleteLoopRepairLedger` splits it by use, and gives the rule
+  under which nothing piles up.
+- Compute capacity is free. It is the same at every node, costs nothing and never wears out.

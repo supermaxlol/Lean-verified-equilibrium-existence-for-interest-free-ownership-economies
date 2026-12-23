@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 1938,
-  "audited_endpoints": 20286,
+  "module_count": 1940,
+  "audited_endpoints": 20322,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -41261,7 +41261,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_REPAIR_RISK",
       "source": "formal/CompleteLoopRepairRisk.lean",
-      "source_sha256": "1007ca3a3a2af1c39ec737ab503234e6df53b589caa7a81c47ef8ad4e64a4825",
+      "source_sha256": "ccdc8f02b87ec77786e5660bbd70b2fc30cd2aa77de42bea030ab884de07145e",
       "audit_log": "evidence/axioms/CompleteLoopRepairRisk.txt",
       "audit_log_sha256": "5bc05ed4d2b7bc3a6ec0620d01414967d065528596159c85557dbebd46fe40e9",
       "audited_declarations": [
@@ -41588,7 +41588,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_TREE_ECONOMY",
       "source": "formal/CompleteLoopTreeEconomy.lean",
-      "source_sha256": "1e21533c68467fd5039d70eb19dbfda8dac0a3a59b5a71fe0a9095461fb7d992",
+      "source_sha256": "edd9f3f5a8a28c71e5054c6824dcdf22c91cf96b005b73b0a608f90979bb639d",
       "audit_log": "evidence/axioms/CompleteLoopTreeEconomy.txt",
       "audit_log_sha256": "75933f11ee75e094421d6c3fddb5bcb538b12ff420043b4e594a0fcc8e603390",
       "audited_declarations": [
@@ -41611,7 +41611,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_REPAIR_TREE",
       "source": "formal/CompleteLoopRepairTree.lean",
-      "source_sha256": "98ccde9ed9416f993ff10d73f44a8bb778c6562c13ed913f910314d63ed8b1ae",
+      "source_sha256": "5e201fad37626c93ddd0c70ccd0770c491115c4c9b1f674685a8807ff59a957f",
       "audit_log": "evidence/axioms/CompleteLoopRepairTree.txt",
       "audit_log_sha256": "1839cd5c71a9a641d5cd6ebc3af57414a7ba66dc2ccb704b5d957e973839e7a4",
       "audited_declarations": [
@@ -41860,7 +41860,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_REPAIR_EQUILIBRIUM",
       "source": "formal/CompleteLoopRepairEquilibrium.lean",
-      "source_sha256": "37da2ec48d78de2fff09f2668eadf91931bb729b97faaba289bc7a427b1f6e55",
+      "source_sha256": "86aa14cfbe7c67d65f7dae15f04390bdb91ab322e10750d486eb7aa861245474",
       "audit_log": "evidence/axioms/CompleteLoopRepairEquilibrium.txt",
       "audit_log_sha256": "25b8cc238a51d4f41c422150541346e8619d8e046598c30b67a006a9b4cfae6c",
       "audited_declarations": [
@@ -41967,9 +41967,9 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_REPAIR_INFINITE",
       "source": "formal/CompleteLoopRepairInfinite.lean",
-      "source_sha256": "d65c0b689a460a2138752c226d5162190a8344f276c94dd6117a0d6490aa618c",
+      "source_sha256": "07f3ce802db3bf426809d27a12758c0e981c2a35be516759888637116e6deef1",
       "audit_log": "evidence/axioms/CompleteLoopRepairInfinite.txt",
-      "audit_log_sha256": "22bda557c6eaa2c1eeb294d56b68628f1da45dd95777603eb8ff8456a544d6ca",
+      "audit_log_sha256": "aeaa863109f471a75444a80829a2b9745b45c957eff674ef6c707267f33a97ee",
       "audited_declarations": [
         "CompleteLoopRepairInfinite.ihl_ich",
         "CompleteLoopRepairInfinite.reach_all",
@@ -41980,8 +41980,11 @@
         "CompleteLoopRepairInfinite.flat_floor",
         "CompleteLoopRepairInfinite.runBefore_open",
         "CompleteLoopRepairInfinite.infinite_of",
+        "CompleteLoopRepairInfinite.few_closures",
+        "CompleteLoopRepairInfinite.fail_le_one",
         "CompleteLoopRepairInfinite.infinite_bounded",
         "CompleteLoopRepairInfinite.infinite_react",
+        "CompleteLoopRepairInfinite.infinite_tight",
         "CompleteLoopRepairInfinite.infinite_rare",
         "CompleteLoopRepairInfinite.ihl_again",
         "CompleteLoopRepairInfinite.fixed_cost_infinite_NEGATIVE",
@@ -42599,6 +42602,61 @@
         "CompleteLoopHoursInfinite.yearH_rare",
         "CompleteLoopHoursInfinite.yearly_hours_infinite",
         "CompleteLoopHoursInfinite.levy_too_large_inf_NEGATIVE"
+      ],
+      "lint_warnings": 0
+    },
+    "CompleteLoopRepairLedger": {
+      "stage": "LOOP",
+      "title": "COMPLETE_LOOP_REPAIR_LEDGER",
+      "source": "formal/CompleteLoopRepairLedger.lean",
+      "source_sha256": "7909bc23519bc989b6dae359a406a5763a93d858b3a958671cfa20f5e4f7d92c",
+      "audit_log": "evidence/axioms/CompleteLoopRepairLedger.txt",
+      "audit_log_sha256": "aba56a618ce6470f6c1edea1c741afaf664bcfa2ef2fd745000649609394a8b1",
+      "audited_declarations": [
+        "CompleteLoopRepairLedger.cutLoss_eq",
+        "CompleteLoopRepairLedger.budget_disturbed",
+        "CompleteLoopRepairLedger.step_ledger",
+        "CompleteLoopRepairLedger.paid_of_covered",
+        "CompleteLoopRepairLedger.step_reserve",
+        "CompleteLoopRepairLedger.cut_to_tight",
+        "CompleteLoopRepairLedger.surplus_grows_NEGATIVE",
+        "CompleteLoopRepairLedger.tight_stock",
+        "CompleteLoopRepairLedger.tight_only",
+        "CompleteLoopRepairLedger.flat_NEGATIVE",
+        "CompleteLoopRepairLedger.levy_split",
+        "CompleteLoopRepairLedger.split_goods_on",
+        "CompleteLoopRepairLedger.levy_150_NEGATIVE",
+        "CompleteLoopRepairLedger.canonical_tight"
+      ],
+      "lint_warnings": 0
+    },
+    "CompleteLoopRepairHours": {
+      "stage": "LOOP",
+      "title": "COMPLETE_LOOP_REPAIR_HOURS",
+      "source": "formal/CompleteLoopRepairHours.lean",
+      "source_sha256": "08f631dc1ec73b602c6a3c4efaf8d3ca1394c63c1b1673e90d928d4fbbfe71ec",
+      "audit_log": "evidence/axioms/CompleteLoopRepairHours.txt",
+      "audit_log_sha256": "01742652fa5020644dc809e9c99643b21a51fbc96b18f97e6ef897dbd0b147c6",
+      "audited_declarations": [
+        "CompleteLoopRepairHours.cns_eq",
+        "CompleteLoopRepairHours.work_total",
+        "CompleteLoopRepairHours.due_ell",
+        "CompleteLoopRepairHours.goods_hours",
+        "CompleteLoopRepairHours.chain_hours_on",
+        "CompleteLoopRepairHours.split_hours_on",
+        "CompleteLoopRepairHours.joint_of_claims",
+        "CompleteLoopRepairHours.inst_ilevyH",
+        "CompleteLoopRepairHours.hours_bounded",
+        "CompleteLoopRepairHours.hours_react",
+        "CompleteLoopRepairHours.HoursEquilibrium.plans",
+        "CompleteLoopRepairHours.hours_tight",
+        "CompleteLoopRepairHours.hours_rare",
+        "CompleteLoopRepairHours.hours_levy_NEGATIVE",
+        "CompleteLoopRepairHours.planned_levy_NEGATIVE",
+        "CompleteLoopRepairHours.often_hours_not_rare",
+        "CompleteLoopRepairHours.often_hours_witness",
+        "CompleteLoopRepairHours.flat_hours_witness",
+        "CompleteLoopRepairHours.planned_year_NEGATIVE"
       ],
       "lint_warnings": 0
     }
