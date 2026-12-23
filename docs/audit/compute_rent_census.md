@@ -318,19 +318,81 @@ CompleteLoopVoteEffects.lean	90	CompleteLoopVoteEffects.incNext_eq	xV E z (t + 1
 CompleteLoopVoteCRRAChain.lean	453	CompleteLoopVoteCRRAChain.incNextC_eq	xC E x (t + 1) j * (E.prod.α - x (t + 1) 2 * E.lam (t + 1) + E.prod.γ) … - xC E x (t + 1) j * (E.prod.uc * capNextC E x t θ + IC E x (t + 1))	full share, rent paid to a named receiver: household j
 ```
 
+## Definitions and structure fields
+
+Scope: a goods or resource balance written in a `def` or a structure field.
+Main base: `054b102`.
+CompleteLoop base: `56bbc4d0`.
+Predicate-only references are excluded.
+Component definitions with no balance equation are excluded.
+One row is one distinct compute term in one balance.
+Header column: yes means the file header already says the rent goes to nobody.
+No means a full-share or unsure term and the header does not say that.
+Not needed means running cost only or a named receiver.
+
+### Main at 054b102
+
+Rows: 11.
+Running cost only: 6.
+Full share: 0.
+Full share, rent paid to a named receiver: 2.
+Unsure: 3.
+Header yes: 0. Header no: 3. Header not needed: 8.
+
+```tsv
+source	file	line	definition or field	exact compute term	label	header says rent goes to nobody
+main	CanonicalJointTuple.lean	319	DateEquilibrium.goods_clearing	z.invC	unsure	no
+main	ComputeMarketClearingMap.lean	192	excessDemand	GoodsComputeResourceConstraint.resourceCostOf par.q par.a C	running cost only	not needed
+main	EndogenousDateConsistency.lean	287	DerivedRegime.hspend	par.γ * outputAt par s sel / par.θ	full share, rent paid to a named receiver: expenditureAt par s sel	not needed
+main	EndogenousDateConsistency.lean	291	DerivedRegime.hallocReq	GoodsComputeResourceConstraint.resourceCostOf par.q par.a (computeQty par s sel.L)	running cost only	not needed
+main	EndogenousFactorAndGoodsPrices.lean	722	DerivedPricePackage.euler	p * C	running cost only	not needed
+main	EndogenousFactorAndGoodsPrices.lean	725	DerivedPricePackage.spending_share	γ * ComputeAugmentedProduction.Y A α γ K L C	full share, rent paid to a named receiver: Mh	not needed
+main	FiniteHorizonComputeEquilibriumExistence.lean	257	DateConsistency.attainable	GoodsComputeResourceConstraint.resourceCostOf par.q par.a (FirmOptimalComputeDemand.Cstar par.A par.α par.γ s.K ctx.labour p)	running cost only	not needed
+main	FundingPortfolioAndGoodsClosure.lean	137	allocRequired	resource	unsure	no
+main	GoodsComputeResourceConstraint.lean	117	ResourceFeasible.exhausts	resourceCostOf q a C	running cost only	not needed
+main	HouseholdOptimalityBinding.lean	216	Binding.demand_bound	JointComputeFactorChoice.unitCost par.q par.a * HouseholdComputeDemand.computeDemand par.θ (JointComputeFactorChoice.unitCost par.q par.a) (expenditureAt par s sel)	running cost only	not needed
+main	JointConsumptionLabourPortfolio.lean	141	Feasible	p * x.compute	unsure	no
+```
+
+### CompleteLoop at 56bbc4d0
+
+Files checked: 37.
+Rows: 13.
+Running cost only: 6.
+Full share: 7.
+Full share, rent paid to a named receiver: 0.
+Unsure: 0.
+Header yes: 0. Header no: 7. Header not needed: 6.
+
+```tsv
+source	file	line	definition or field	exact compute term	label	header says rent goes to nobody
+complete-loop	CompleteLoopChainCRRA.lean	98	CRRAChainAt	uc P * computeAt P (L t)	running cost only	not needed
+complete-loop	CompleteLoopHours.lean	930	HoursProps	E.P.γ * YH E (L t)	full share	no
+complete-loop	CompleteLoopHours.lean	1093	HoursChainAt	(clearPC (atL E.P (LN E (L t))) (L t)).1 * (clearPC (atL E.P (LN E (L t))) (L t)).2	full share	no
+complete-loop	CompleteLoopHoursMarket.lean	185	MarketProps	uc E.P * min (computeAt (atL E.P (NM E K C τ)) K) C	running cost only	not needed
+complete-loop	CompleteLoopHoursMarket.lean	185	MarketProps	rentM E K C τ	full share	no
+complete-loop	CompleteLoopOneChain.lean	1719	OneChainAt	(clearPC E.P (L t)).1 * (clearPC E.P (L t)).2	full share	no
+complete-loop	CompleteLoopProduction.lean	419	ProdProperties	uc P * computeAt P (path t).econ.K	running cost only	not needed
+complete-loop	CompleteLoopRationed.lean	388	RationedChainAt	(clearPC P (L t)).1 * (clearPC P (L t)).2	full share	no
+complete-loop	CompleteLoopSavingWorkers.lean	787	SavingProps	(clearPC P (Kw P ℓ lam t)).1 * (clearPC P (Kw P ℓ lam t)).2	full share	no
+complete-loop	CompleteLoopSavingWorkers.lean	875	SavingChain	(clearPC P (Kw P ℓ (lamI u x0 d) t)).1 * (clearPC P (Kw P ℓ (lamI u x0 d) t)).2	full share	no
+complete-loop	CompleteLoopVoteChain.lean	97	VoteChain	uc E.P * min (computeAt E.P (KV E z t)) (CV E z t)	running cost only	not needed
+complete-loop	CompleteLoopVoteCRRAChain.lean	336	VoteChain5	E.prod.uc * min (E.prod.D (x t 0)) (x t 1)	running cost only	not needed
+complete-loop	CompleteLoopVoteHours.lean	490	HoursDate	E.prod.uc * min (E.prod.D (x t 0)) (x t 1)	running cost only	not needed
+```
+
 ## CI
 
 `gh` was not logged in locally.
 The authenticated GitHub helper was used for the same run data.
-All six heads passed.
-No first failing module exists.
+All five heads were in progress when checked.
+No first failing module exists yet.
 
 ```tsv
 head	run	result
-75742f2	51113829585	success
-dec943d	51113996975	success
-7c159c3	51169432380	success
-0caadce	51169016050	success
-96eec65	51167758580	success
-b77bf3d	51165017198	success
+c4cfb61	51223076973	in progress
+ae1878f	51222086873	in progress
+9478565	51222527089	in progress
+c6e9597	51223233115	in progress
+56bbc4d	51223157370	in progress
 ```
