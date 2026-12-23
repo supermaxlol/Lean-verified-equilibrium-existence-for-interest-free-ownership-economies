@@ -268,4 +268,206 @@ theorem gain_bound {E : TreeEcon (IHist S) I} {X : IHist S → ℝ} {j : I} {a g
 
 end Gain
 
+
+/-! ## Witness and NEGATIVE: a closure limit that grows with income -/
+
+section Example
+
+/-- The root and the node after it, on the line tree. -/
+def r0 : IHist Unit := ⟨0, default⟩
+def n1 : IHist Unit := ⟨1, default⟩
+
+theorem ipar_r0 : ipar r0 = none := by unfold ipar r0; simp
+
+theorem ipar_one (n : IHist Unit) (h : n.1 = 1) : ipar n = some r0 := by
+  unfold ipar r0
+  simp only [h, one_ne_zero, ↓reduceIte, Option.some.injEq]
+  refine Sigma.ext (by simp [h]) ?_
+  apply Function.hfunext (by simp [h])
+  intro _ _ _; exact heq_of_eq (Subsingleton.elim _ _)
+
+theorem ipar_ge_one (n : IHist Unit) (h : 2 ≤ n.1) : ∃ m, ipar n = some m ∧ 1 ≤ m.1 := by
+  refine ⟨⟨n.1 - 1, fun i => n.2 (Fin.castLE (Nat.sub_le _ _) i)⟩, ?_, by simp only; omega⟩
+  unfold ipar
+  rw [if_neg (by omega)]
+
+theorem dsum_two (f : IHist Unit → ℝ) : dsum 2 f = f r0 + f n1 := by
+  unfold dsum r0 n1
+  simp [Finset.sum_range_succ]
+
+theorem dsum_one (f : IHist Unit → ℝ) : dsum 1 f = f r0 := by
+  unfold dsum r0
+  simp
+
+/-- The example: return one; income one, except zero at the node after the
+root; weight eight there and one elsewhere; half of wealth can be carried at
+the root and all of it after; claims close fully. Utility `-max (1/c) 1`. -/
+noncomputable def gE : TreeEcon (IHist Unit) Unit where
+  tr := itree Unit
+  K0 := 0
+  R := fun _ _ => 1
+  y := fun _ n _ => if n.1 = 1 then 0 else 1
+  F0 := fun _ => 0
+  π := fun _ n => if n.1 = 1 then 8 else 1
+  u := fun _ c => -max c⁻¹ 1
+  κ := fun n => if n.1 = 0 then 1 / 2 else 1
+  dep := 1
+
+/-- The supergradient of `-max (1/c) 1`. -/
+noncomputable def gdu (c : ℝ) : ℝ := if c < 1 then (c ^ 2)⁻¹ else 0
+
+theorem g_sg (c : ℝ) (hc : 0 < c) (x : ℝ) (hx : 0 < x) :
+    -max x⁻¹ 1 ≤ -max c⁻¹ 1 + gdu c * (x - c) := by
+  unfold gdu
+  split_ifs with hc1
+  · rw [max_eq_left ((one_le_inv₀ hc).2 hc1.le)]
+    rcases lt_or_ge x 1 with hx1 | hx1
+    · rw [max_eq_left ((one_le_inv₀ hx).2 hx1.le)]
+      have e : -x⁻¹ - (-c⁻¹ + (c ^ 2)⁻¹ * (x - c)) = -((x - c) ^ 2 / (x * c ^ 2)) := by
+        field_simp; ring
+      have : 0 ≤ (x - c) ^ 2 / (x * c ^ 2) := by positivity
+      linarith
+    · rw [max_eq_right (inv_le_one_of_one_le₀ hx1)]
+      have h1 : (c ^ 2)⁻¹ * (1 - c) ≤ (c ^ 2)⁻¹ * (x - c) :=
+        mul_le_mul_of_nonneg_left (by linarith) (by positivity)
+      have e : -c⁻¹ + (c ^ 2)⁻¹ * (1 - c) - (-1) = (1 - c) ^ 2 / c ^ 2 := by
+        field_simp; ring
+      have : 0 ≤ (1 - c) ^ 2 / c ^ 2 := by positivity
+      linarith
+  · rw [max_eq_right (inv_le_one_of_one_le₀ (not_lt.1 hc1)), zero_mul, add_zero]
+    linarith [le_max_right x⁻¹ 1]
+
+theorem gdu_cont : ContinuousAt gdu (1 / 2) := by
+  have h : ContinuousAt (fun c : ℝ => (c ^ 2)⁻¹) (1 / 2) :=
+    (continuousAt_id.pow 2).inv₀ (by norm_num)
+  refine h.congr ?_
+  filter_upwards [Iio_mem_nhds (by norm_num : (1 / 2 : ℝ) < 1)] with c hc
+  unfold gdu; rw [if_pos (show c < 1 from hc)]
+
+theorem g_cns (X p : IHist Unit → ℝ) (n : IHist Unit) :
+    cnsA gE X () p n = ain gE () p n + (if n.1 = 1 then 0 else 1) - p n := by
+  show 1 * ain gE () p n + (if n.1 = 1 then 0 else 1) - p n = _
+  ring
+
+theorem g_cap (X p : IHist Unit → ℝ) (n : IHist Unit) :
+    capA gE X () p n = min ((if n.1 = 0 then 1 / 2 else 1) * (1 * ain gE () p n
+      + (if n.1 = 1 then 0 else 1)) + (1 - (if n.1 = 0 then 1 / 2 else 1)) * (1 - 1)
+        * ain gE () p n) (1 * ain gE () p n + (if n.1 = 1 then 0 else 1)) := rfl
+
+theorem g_ain_r0 (p : IHist Unit → ℝ) : ain gE () p r0 = 0 := by
+  unfold ain
+  rw [show gE.tr.par r0 = ipar r0 from rfl, ipar_r0]
+  rfl
+
+theorem g_ain_one (p : IHist Unit → ℝ) (n : IHist Unit) (h : n.1 = 1) :
+    ain gE () p n = p r0 := by
+  unfold ain
+  rw [show gE.tr.par n = ipar n from rfl, ipar_one n h]
+
+/-- The plan: carry half at the root, nothing after. -/
+noncomputable def ga (n : IHist Unit) : ℝ := if n.1 = 0 then 1 / 2 else 0
+
+theorem g_ain_nonneg {p : IHist Unit → ℝ} (hp : ∀ n, 0 ≤ p n) (n : IHist Unit) :
+    0 ≤ ain gE () p n := by
+  unfold ain
+  rcases gE.tr.par n with _ | m
+  · exact le_rfl
+  · exact hp m
+
+theorem ga_cns (X : IHist Unit → ℝ) (n : IHist Unit) :
+    cnsA gE X () ga n = if n.1 ≤ 1 then 1 / 2 else 1 := by
+  rw [g_cns]
+  rcases Nat.lt_or_ge n.1 2 with h | h
+  · rcases Nat.lt_succ_iff.1 h |>.lt_or_eq with h0 | h1
+    · have h0' : n.1 = 0 := by omega
+      have : n = r0 := Sigma.ext h0' (by apply Function.hfunext (by simp [h0', r0]); intro _ _ _; exact heq_of_eq (Subsingleton.elim _ _))
+      subst this
+      rw [g_ain_r0]; unfold ga r0; norm_num
+    · rw [g_ain_one _ n h1]; unfold ga r0; simp [h1]
+  · obtain ⟨m, hm, hm1⟩ := ipar_ge_one n h
+    have e : ain gE () ga n = ga m := by
+      unfold ain
+      rw [show gE.tr.par n = ipar n from rfl, hm]
+    rw [e]; unfold ga
+    simp only [show ¬ m.1 = 0 by omega, show ¬ n.1 = 1 by omega, show ¬ n.1 = 0 by omega,
+      show ¬ n.1 ≤ 1 by omega, ↓reduceIte]
+    norm_num
+
+theorem ga_feasible (X : IHist Unit → ℝ) : Feasible gE X () ga := fun n => by
+  have hg0 : ∀ q, 0 ≤ ga q := fun q => by unfold ga; split_ifs <;> norm_num
+  refine ⟨hg0 n, ?_⟩
+  rw [g_cap]
+  have hx := g_ain_nonneg hg0 n
+  by_cases h0 : n.1 = 0
+  · have : n = r0 := Sigma.ext h0 (by apply Function.hfunext (by simp [h0, r0]); intro _ _ _; exact heq_of_eq (Subsingleton.elim _ _))
+    subst this
+    rw [g_ain_r0]; unfold ga r0; norm_num
+  · have hz : ga n = 0 := by unfold ga; simp only [h0, ↓reduceIte]
+    rw [hz]
+    simp only [h0, ↓reduceIte]
+    split_ifs <;> refine le_min ?_ ?_ <;> nlinarith
+
+theorem ga_pos (X : IHist Unit → ℝ) (n : IHist Unit) : 0 < cnsA gE X () ga n := by
+  rw [ga_cns]; split_ifs <;> norm_num
+
+theorem g_u_at (c : ℝ) (hc : 1 ≤ c) : -max c⁻¹ 1 = -1 := by
+  rw [max_eq_right (inv_le_one_of_one_le₀ hc)]
+
+/-- The two-node bound: with at most half carried out of the root and
+positive consumption after it, the first two dates are worth at most `-18`. -/
+theorem two_bound {s c1 : ℝ} (hs : s ≤ 1 / 2) (hc1 : 0 < c1) (hcs : c1 ≤ s) :
+    -max (1 - s)⁻¹ 1 + 8 * -max c1⁻¹ 1 ≤ -18 := by
+  have hs0 : 0 < s := hc1.trans_le hcs
+  have h1 : -max (1 - s)⁻¹ 1 ≤ -(1 - s)⁻¹ := by linarith [le_max_left (1 - s)⁻¹ 1]
+  have h2 : -max c1⁻¹ 1 ≤ -s⁻¹ := by
+    have := inv_anti₀ hc1 hcs
+    linarith [le_max_left c1⁻¹ 1]
+  have e : (1 - s)⁻¹ + 8 * s⁻¹ - 18 = (2 * s - 1) * (9 * s - 8) / (s * (1 - s)) := by
+    have : 1 - s ≠ 0 := by linarith
+    field_simp; ring
+  have hk : 0 ≤ (2 * s - 1) * (9 * s - 8) / (s * (1 - s)) :=
+    div_nonneg (mul_nonneg_of_nonpos_of_nonpos (by linarith) (by linarith))
+      (mul_pos hs0 (by linarith)).le
+  linarith
+
+/-- **The plan `ga` catches up with every feasible plan with positive
+consumption** (from the second date on it is worth at least as much). -/
+theorem ga_best (X : IHist Unit → ℝ) (b : IHist Unit → ℝ) (hb : Feasible gE X () b)
+    (hbpos : ∀ n, 0 < cnsA gE X () b n) (N : ℕ) (hN : 2 ≤ N) :
+    valN gE X () b N ≤ valN gE X () ga N := by
+  unfold valN
+  rw [dsum_split hN, dsum_split hN, dsum_two, dsum_two]
+  have hdeep : dIco 2 N (fun n => gE.π () n * gE.u () (cnsA gE X () b n))
+      ≤ dIco 2 N (fun n => gE.π () n * gE.u () (cnsA gE X () ga n)) :=
+    dIco_mono_on fun n hn _ => by
+      rw [ga_cns, if_neg (by omega)]
+      have hp : (0 : ℝ) < gE.π () n := by show (0 : ℝ) < if n.1 = 1 then 8 else 1; split_ifs <;> norm_num
+      show gE.π () n * -max _ 1 ≤ gE.π () n * -max (1 : ℝ)⁻¹ 1
+      rw [g_u_at 1 le_rfl]
+      have := le_max_right (cnsA gE X () b n)⁻¹ 1
+      nlinarith
+  have hr0 : cnsA gE X () b r0 = 1 - b r0 := by rw [g_cns, g_ain_r0]; simp [r0]
+  have hn1 : cnsA gE X () b n1 = b r0 - b n1 := by rw [g_cns, g_ain_one _ n1 rfl]; simp [n1]
+  have hcap : b r0 ≤ 1 / 2 := by
+    have := (hb r0).2
+    rw [g_cap, g_ain_r0] at this
+    have e : (if r0.1 = 0 then (1 / 2 : ℝ) else 1) = 1 / 2 := by simp [r0]
+    have e2 : (if r0.1 = 1 then (0 : ℝ) else 1) = 1 := by simp [r0]
+    rw [e, e2] at this
+    norm_num at this
+    exact this
+  have hb1 := (hb n1).1
+  have hc1 := hbpos n1
+  rw [hn1] at hc1
+  have key := two_bound hcap (by linarith) (by linarith : b r0 - b n1 ≤ b r0)
+  have ha0 : cnsA gE X () ga r0 = 1 / 2 := by rw [ga_cns]; simp [r0]
+  have ha1 : cnsA gE X () ga n1 = 1 / 2 := by rw [ga_cns]; simp [n1]
+  show 1 * -max (cnsA gE X () b r0)⁻¹ 1 + 8 * -max (cnsA gE X () b n1)⁻¹ 1 + _
+    ≤ 1 * -max (cnsA gE X () ga r0)⁻¹ 1 + 8 * -max (cnsA gE X () ga n1)⁻¹ 1 + _
+  rw [hr0, hn1, ha0, ha1]
+  norm_num
+  linarith
+
+end Example
+
 end CompleteLoopTreeGain
