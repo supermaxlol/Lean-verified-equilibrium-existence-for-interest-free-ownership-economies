@@ -1,0 +1,500 @@
+import CompleteLoopRepairRisk
+import CompleteLoopTreeEconomy
+
+namespace CompleteLoopRepairTree
+
+open Finset Filter Topology
+open DatedJointExistence InstitutionalAccessControl EndogenousLoopClosure
+  CompleteLoopProduction CompleteLoopRationed CompleteLoopJoins CompleteLoopOneChain
+  CompleteLoopCapitalRange CompleteLoopTree CompleteLoopTreeEconomy CompleteLoopRepairRisk
+
+variable {I κ J : Type*} [Fintype I] [Fintype κ] [Fintype J]
+
+/-- **Conditions on the data that the chain uses.** All are about technology
+and labour shares. None is about prices, capital or an equilibrium. -/
+structure Tech (E : Econ I κ J) : Prop where
+  reg : Regular E.P
+  out : E.Y = outR E.P
+  shares : E.P.α + E.P.γ < 1
+  ℓ_nonneg : ∀ j, 0 ≤ E.ℓ j
+  ℓ_sum : ∑ j, E.ℓ j = 1
+
+theorem Tech.of_plain {E : Econ I κ J} {lbar : ℝ} (H : Plain E lbar) : Tech E :=
+  ⟨H.reg, H.out, H.shares, H.ℓ_nonneg, H.ℓ_sum⟩
+
+/-! ## What a unit of funding costs, and when wages cover the levy -/
+
+/-- Wages cover a levy of `lev` units at capital `K`, when a unit costs
+`w K` in goods. -/
+def Covers (E : Econ I κ J) (w : ℝ → ℝ) (lev : ℕ) (K : ℝ) : Prop :=
+  lev * w K < (1 - E.P.α - E.P.γ) * E.Y K
+
+/-- The core's reading: a unit of funding costs the share `u` of output. -/
+noncomputable def shareCost (E : Econ I κ J) (u : ℝ) (K : ℝ) : ℝ := u * E.Y K
+
+/-- The variant: a unit of funding costs `c` goods whatever output is. -/
+def goodsCost (c : ℝ) (_ : ℝ) : ℝ := c
+
+/-- A unit cost that is never negative and never grows faster than output. -/
+structure UnitCost (E : Econ I κ J) (w : ℝ → ℝ) : Prop where
+  nonneg : ∀ {K}, 0 < K → 0 ≤ w K
+  slow : ∀ {K K'}, 0 < K → K ≤ K' → w K' * E.Y K ≤ w K * E.Y K'
+
+section Cost
+
+variable {E : Econ I κ J} (H : Tech E)
+include H
+
+theorem Y_pos {K : ℝ} (hK : 0 < K) : 0 < E.Y K := by rw [H.out]; exact outR_pos H.reg hK
+
+theorem shareCost_ok {u : ℝ} (hu : 0 ≤ u) : UnitCost E (shareCost E u) :=
+  ⟨fun hK => mul_nonneg hu (Y_pos H hK).le, fun _ _ => by unfold shareCost; exact le_of_eq (by ring)⟩
+
+theorem goodsCost_ok {c : ℝ} (hc : 0 ≤ c) : UnitCost E (goodsCost c) :=
+  ⟨fun _ => hc, fun hK hKK => by
+    unfold goodsCost
+    rw [H.out]
+    exact mul_le_mul_of_nonneg_left (outR_mono' H.reg hK hKK) hc⟩
+
+/-- **If wages cover the levy at the floor, they cover it at any capital
+above it (PROVED).** So the condition needs checking at `m n` alone. -/
+theorem covers_up {w : ℝ → ℝ} (hw : UnitCost E w) {lev : ℕ} {m K : ℝ} (hm : 0 < m)
+    (hmK : m ≤ K) (h : Covers E w lev m) : Covers E w lev K := by
+  unfold Covers at h ⊢
+  have hYm := Y_pos H hm
+  have hYK := Y_pos H (hm.trans_le hmK)
+  have h1 := mul_le_mul_of_nonneg_left (hw.slow hm hmK) (Nat.cast_nonneg (α := ℝ) lev)
+  have h2 := mul_lt_mul_of_pos_right h hYK
+  refine lt_of_mul_lt_mul_right (a := E.Y m) ?_ hYm.le
+  calc lev * w K * E.Y m = lev * (w K * E.Y m) := by ring
+    _ ≤ lev * (w m * E.Y K) := h1
+    _ = lev * w m * E.Y K := by ring
+    _ < (1 - E.P.α - E.P.γ) * E.Y m * E.Y K := h2
+    _ = _ := by ring
+
+/-- **A levy that is a share of output (PROVED).** Wages cover it at some
+capital exactly when they cover it at every capital: the levy's share has to
+be below labour's. Failures lower capital, so they never make this levy
+unaffordable. -/
+theorem share_covers_iff {u : ℝ} {lev : ℕ} {K : ℝ} (hK : 0 < K) :
+    Covers E (shareCost E u) lev K ↔ lev * u < 1 - E.P.α - E.P.γ := by
+  unfold Covers shareCost
+  rw [← mul_assoc]
+  exact mul_lt_mul_iff_left₀ (Y_pos H hK)
+
+/-- Output at a fraction `q` of capital is at least the fraction `q` of output. -/
+theorem Y_scale {q K : ℝ} (hq : 0 < q) (hq1 : q ≤ 1) (hK : 0 < K) : q * E.Y K ≤ E.Y (q * K) := by
+  have hqK : 0 < q * K := mul_pos hq hK
+  have h := outR_ratio_anti H.reg H.shares hqK (by nlinarith : q * K ≤ K)
+  rw [← H.out, div_le_div_iff₀ hK hqK] at h
+  refine le_of_mul_le_mul_right (a := K) ?_ hK
+  linarith
+
+/-- **How many failures in a row a fixed cost survives (PROVED).** When each
+failure leaves at least the fraction `q` of capital, wages cover `lev` units
+at `c` goods each after `k` failures in a row, if they cover
+`lev * c < q ^ k * (labour's share of output at the start)`. -/
+theorem goods_survives {c q K0 K : ℝ} {lev k : ℕ} (hc : 0 ≤ c) (hq : 0 < q) (hq1 : q ≤ 1)
+    (hK0 : 0 < K0) (hK : q ^ k * K0 ≤ K)
+    (h : lev * c < q ^ k * ((1 - E.P.α - E.P.γ) * E.Y K0)) : Covers E (goodsCost c) lev K := by
+  have hqk := pow_pos hq k
+  refine covers_up H (goodsCost_ok H hc) (mul_pos hqk hK0) hK ?_
+  unfold Covers goodsCost
+  have h1 := mul_le_mul_of_nonneg_left (Y_scale H hqk (pow_le_one₀ hq.le hq1) hK0)
+    (by linarith [H.shares] : 0 ≤ 1 - E.P.α - E.P.γ)
+  linarith
+
+end Cost
+
+/-! ## No equilibrium when failures run too long at a fixed cost -/
+
+/-- The scale of output with compute at total capacity. -/
+noncomputable def capScale (P : CanonicalPrimitives I κ J) : ℝ :=
+  P.A * P.Lbar ^ (1 - P.α - P.γ) * capTot P ^ P.γ
+
+/-- Output is at most a power of capital. -/
+theorem Y_le {E : Econ I κ J} (H : Tech E) (K : ℝ) : E.Y K ≤ capScale E.P * K ^ E.P.α := by
+  rw [H.out]
+  refine (min_le_right _ _).trans (le_of_eq ?_)
+  unfold capY bse FirmOptimalComputeDemand.base capScale
+  ring
+
+/-- What a node with capital `K` can pay at most: output, and the
+undepreciated capital. -/
+noncomputable def resTop (E : Econ I κ J) (K : ℝ) : ℝ :=
+  capScale E.P * K ^ E.P.α + (1 - E.P.δ) * K
+
+theorem resTop_mono {E : Econ I κ J} (H : Tech E) {K K' : ℝ} (hK : 0 ≤ K) (hKK : K ≤ K') :
+    resTop E K ≤ resTop E K' := by
+  have hs : 0 ≤ capScale E.P := (capCoef_pos H.reg).le
+  have h1 := Real.rpow_le_rpow hK hKK H.reg.α_pos.le
+  have hδ : 0 ≤ 1 - E.P.δ := by linarith [H.reg.δ_le_one]
+  exact add_le_add (mul_le_mul_of_nonneg_left h1 hs)
+    (mul_le_mul_of_nonneg_left hKK hδ)
+
+/-- Capital this small cannot pay `c0` goods. -/
+noncomputable def smallCap (E : Econ I κ J) (c0 : ℝ) : ℝ :=
+  min 1 ((c0 / (capScale E.P + 1)) ^ (1 / E.P.α))
+
+/-- **The number of failures in a row** after which capital that started at
+`Kbar` cannot pay `c0` goods, from technology alone. -/
+noncomputable def runBound (E : Econ I κ J) (c0 Kbar : ℝ) : ℕ :=
+  ⌊Real.log (Kbar / smallCap E c0) / E.P.δ⌋₊ + 1
+
+theorem resTop_small {E : Econ I κ J} (H : Tech E) (hδ : 0 < E.P.δ) {c0 Kbar : ℝ} (hc : 0 < c0)
+    (hKb : 0 < Kbar) {k : ℕ} (hk : runBound E c0 Kbar ≤ k) :
+    resTop E ((1 - E.P.δ) ^ k * Kbar) < c0 := by
+  have hs : 0 < capScale E.P := capCoef_pos H.reg
+  have hα := H.reg.α_pos
+  have hq : 0 < c0 / (capScale E.P + 1) := div_pos hc (by linarith)
+  have hz : 0 < smallCap E c0 := lt_min one_pos (Real.rpow_pos_of_pos hq _)
+  have hδ0 : 0 ≤ 1 - E.P.δ := by linarith [H.reg.δ_le_one]
+  set x := (1 - E.P.δ) ^ k * Kbar with hx
+  have hx0 : 0 ≤ x := mul_nonneg (pow_nonneg hδ0 k) hKb.le
+  have hxz : x < smallCap E c0 := by
+    have h1 : Real.log (Kbar / smallCap E c0) / E.P.δ < k := by
+      refine (Nat.lt_floor_add_one _).trans_le ?_
+      exact_mod_cast hk
+    rw [div_lt_iff₀ hδ, Real.log_lt_iff_lt_exp (div_pos hKb hz), div_lt_iff₀ hz] at h1
+    have h2 : (1 - E.P.δ) ^ k ≤ Real.exp (-(k * E.P.δ)) := by
+      have := pow_le_pow_left₀ hδ0 (Real.one_sub_le_exp_neg E.P.δ) k
+      rwa [← Real.exp_nat_mul, mul_neg] at this
+    calc x ≤ Real.exp (-(k * E.P.δ)) * Kbar := mul_le_mul_of_nonneg_right h2 hKb.le
+      _ < Real.exp (-(k * E.P.δ)) * (Real.exp (k * E.P.δ) * smallCap E c0) :=
+          mul_lt_mul_of_pos_left h1 (Real.exp_pos _)
+      _ = smallCap E c0 := by rw [← mul_assoc, ← Real.exp_add, neg_add_cancel, Real.exp_zero, one_mul]
+  have hx1 : x ≤ 1 := hxz.le.trans (min_le_left _ _)
+  have h3 : x ≤ x ^ E.P.α := by
+    rcases hx0.eq_or_lt with h | h
+    · rw [← h, Real.zero_rpow hα.ne']
+    · simpa using Real.rpow_le_rpow_of_exponent_ge h hx1 H.reg.α_lt_one.le
+  have h4 : x ^ E.P.α < c0 / (capScale E.P + 1) := by
+    have := Real.rpow_lt_rpow hx0 (hxz.trans_le (min_le_right _ _)) hα
+    rwa [← Real.rpow_mul hq.le, one_div_mul_cancel hα.ne', Real.rpow_one] at this
+  rw [lt_div_iff₀ (by linarith)] at h4
+  have h5 : (1 - E.P.δ) * x ≤ x := by nlinarith
+  unfold resTop
+  linarith
+
+/-- A run of closed nodes: `n` comes `k` dates after `r`, and every node from
+`r` up to the parent of `n` is closed. -/
+inductive ClosedRun {Nd : Type*} (tr : CompleteLoopTree.Tree Nd) (kap : Nd → ℝ) (r : Nd) :
+    ℕ → Nd → Prop
+  | start : ClosedRun tr kap r 0 r
+  | step {k : ℕ} {m n : Nd} : ClosedRun tr kap r k m → kap m = 0 → tr.par n = some m →
+      ClosedRun tr kap r (k + 1) n
+
+section Run
+
+variable {Nd : Type*} [Fintype Nd] {E : Econ I κ J} {rn : ℝ → ℝ} {tr : CompleteLoopTree.Tree Nd}
+  {tx : Nd → ℝ → ℝ} {kap p : Nd → ℝ} {ut : I → ℝ → ℝ} {S : Nd → ℝ} {a : I → Nd → ℝ}
+
+omit [Fintype I] [Fintype Nd] in
+theorem Kof_some {T : TreeEcon Nd I} {m n : Nd} (h : T.tr.par n = some m) : Kof T S n = S m := by
+  unfold Kof; rw [h]
+
+theorem S_nonneg {T : TreeEcon Nd I} (h : TreeEq T S a) (n : Nd) : 0 ≤ S n := by
+  rw [h.clear n]; exact sum_nonneg fun j _ => (h.feas j n).1
+
+theorem Kof_nonneg {T : TreeEcon Nd I} (h0 : 0 ≤ T.K0) (h : TreeEq T S a) (n : Nd) :
+    0 ≤ Kof T S n := by
+  unfold Kof
+  rcases T.tr.par n with _ | m
+  · exact h0
+  · exact S_nonneg h m
+
+/-- **The levy is paid out of what is there (PROVED).** In any equilibrium
+on a tree the levy at a node is at most what the node can pay. This holds at
+zero capital too. The rent is at most compute's share. -/
+theorem levy_le (H : Tech E) (hrn : ∀ {K}, 0 < K → rn K ≤ E.P.γ * E.Y K) (h : TreeEq (prodTree E rn tr tx kap p ut) S a) (n : Nd) :
+    tx n (Kof (prodTree E rn tr tx kap p ut) S n)
+      ≤ resTop E (Kof (prodTree E rn tr tx kap p ut) S n) := by
+  have hin := ain_total H.reg.x0_sum h n
+  have hK := Kof_nonneg (T := prodTree E rn tr tx kap p ut) H.reg.K0_pos.le h n
+  set K := Kof (prodTree E rn tr tx kap p ut) S n with hKd
+  have hV : 0 ≤ ∑ j, VA (prodTree E rn tr tx kap p ut) S j (a j) n :=
+    sum_nonneg fun j _ => (h.feas j n).1.trans ((h.feas j n).2.trans (min_le_right _ _))
+  have hV' : ∑ j, VA (prodTree E rn tr tx kap p ut) S j (a j) n
+      = retN E rn K * K + ((1 - E.P.α - E.P.γ) * E.Y K - tx n K) := by
+    show ∑ j, (retN E rn K * ain (prodTree E rn tr tx kap p ut) j (a j) n
+      + E.ℓ j * ((1 - E.P.α - E.P.γ) * E.Y K - tx n K)) = _
+    rw [sum_add_distrib, ← mul_sum, hin, ← sum_mul, H.ℓ_sum, one_mul]
+  rw [hV'] at hV
+  have hY := Y_le H K
+  unfold resTop
+  rcases hK.eq_or_lt with h0 | hpos
+  · rw [← h0] at hV ⊢
+    have hY0 : E.Y 0 ≤ 0 := by
+      have := Y_le H 0
+      rwa [Real.zero_rpow H.reg.α_pos.ne', mul_zero] at this
+    rw [Real.zero_rpow H.reg.α_pos.ne'] at *
+    have hs : 0 ≤ 1 - E.P.α - E.P.γ := by linarith [H.shares]
+    nlinarith
+  · have hret : retN E rn K * K = E.P.α * E.Y K + (1 - E.P.δ) * K + rn K := by
+      unfold retN capI
+      field_simp
+    rw [hret] at hV
+    linarith [hrn hpos]
+
+/-- **Along a run of failures capital wears out (PROVED).** -/
+theorem run_capital (H : Tech E) (h : TreeEq (prodTree E rn tr tx kap p ut) S a) {r n : Nd} {k : ℕ}
+    (hr : ClosedRun tr kap r k n) :
+    Kof (prodTree E rn tr tx kap p ut) S n
+      ≤ (1 - E.P.δ) ^ k * Kof (prodTree E rn tr tx kap p ut) S r := by
+  induction hr with
+  | start => simp
+  | @step k m n _ hm hn ih =>
+    rw [Kof_some (T := prodTree E rn tr tx kap p ut) hn]
+    have h1 := closed_capital H.reg.x0_sum h hm
+    have h2 := mul_le_mul_of_nonneg_left ih (by linarith [H.reg.δ_le_one] : 0 ≤ 1 - E.P.δ)
+    rw [pow_succ', mul_assoc]
+    exact h1.trans h2
+
+omit [Fintype I] [Fintype Nd] in
+/-- The other side: when every closed node keeps the fraction `q` of its
+capital, a run of `k` failures leaves at least `q ^ k` of it. -/
+theorem run_floor {T : TreeEcon Nd I} {q : ℝ} (hq : 0 ≤ q) {r n : Nd} {k : ℕ}
+    (hkeep : ∀ m, T.κ m = 0 → q * Kof T S m ≤ S m)
+    (hr : ClosedRun T.tr T.κ r k n) : q ^ k * Kof T S r ≤ Kof T S n := by
+  induction hr with
+  | start => simp
+  | @step k m n _ hm hn ih =>
+    rw [Kof_some hn, pow_succ', mul_assoc]
+    exact (mul_le_mul_of_nonneg_left ih hq).trans (hkeep m hm)
+
+/-- **NEGATIVE: the longest run of failures a fixed cost allows.** With
+depreciation, and a levy of at least `c0 > 0` goods, no equilibrium on any
+tree has a run of `runBound E c0 Kbar` closed nodes or more that starts with
+capital at most `Kbar`. This holds whatever the chances, the utilities and
+the rent, as long as the rent is at most compute's share. Capital cannot be
+rebuilt while financing is closed, so in the end the levy is more than all
+there is. -/
+theorem fixed_cost_NEGATIVE (H : Tech E) (hδ : 0 < E.P.δ)
+    (hrn : ∀ {K}, 0 < K → rn K ≤ E.P.γ * E.Y K) {c0 Kbar : ℝ} (hc : 0 < c0) (hKb : 0 < Kbar)
+    {k : ℕ} (hk : runBound E c0 Kbar ≤ k) {r n : Nd} (hr : ClosedRun tr kap r k n)
+    (hKr : Kof (prodTree E rn tr tx kap p ut) S r ≤ Kbar) (htx : ∀ K, c0 ≤ tx n K) :
+    ¬ TreeEq (prodTree E rn tr tx kap p ut) S a := by
+  intro h
+  have hδ0 : 0 ≤ 1 - E.P.δ := by linarith [H.reg.δ_le_one]
+  have h3 := (run_capital H h hr).trans (mul_le_mul_of_nonneg_left hKr (pow_nonneg hδ0 k))
+  have h4 := resTop_mono H (Kof_nonneg (T := prodTree E rn tr tx kap p ut) H.reg.K0_pos.le h n) h3
+  linarith [levy_le H hrn h n, htx (Kof (prodTree E rn tr tx kap p ut) S n),
+    resTop_small H hδ hc hKb hk]
+
+/-- Capital carried out of a node is at most what the node can pay. -/
+theorem S_le (H : Tech E) (hrn : ∀ {K}, 0 < K → rn K ≤ E.P.γ * E.Y K)
+    (htx : ∀ n K, 0 ≤ tx n K) (h : TreeEq (prodTree E rn tr tx kap p ut) S a) (n : Nd)
+    (hK : 0 < Kof (prodTree E rn tr tx kap p ut) S n) :
+    S n ≤ resTop E (Kof (prodTree E rn tr tx kap p ut) S n) := by
+  have hg := goods_node H.reg.x0_sum H.ℓ_sum h n hK
+  have hc : 0 ≤ ∑ j, cnsA (prodTree E rn tr tx kap p ut) S j (a j) n :=
+    sum_nonneg fun j _ => sub_nonneg.2 ((h.feas j n).2.trans (min_le_right _ _))
+  have hY := Y_le H (Kof (prodTree E rn tr tx kap p ut) S n)
+  unfold resTop
+  linarith [hrn hK, htx n (Kof (prodTree E rn tr tx kap p ut) S n)]
+
+end Run
+
+/-! ## The institution on the production tree -/
+
+section Tree
+
+variable [DecidableEq J] {St : Type*} (e : St → Disturbance) (x0 : InstitutionalState)
+  (f : LevyRule St) (P : List St → St → ℝ) (T : ℕ)
+
+/-- **The economy with the institution in it.** Its nodes are the histories
+the law can produce. The levy at a node is the one the rule sets there, from
+the history and the institution's state. A unit costs `w K` goods. Financing
+is open or closed as the last repair worked or failed. Compute's rent goes to
+the owners. -/
+noncomputable def instTree (E : Econ I κ J) (w : ℝ → ℝ) (ut : I → ℝ → ℝ) :
+    TreeEcon (RHist P T) I :=
+  prodTree E (rent E.P) (reachTree P T) (fun n K => nodeLevy e x0 f n.1 * w K)
+    (fun n => nodeKappa e x0 f n.1) (fun n => nodeProb P n.1) ut
+
+/-- What household `j` owes: its labour share of the levy. -/
+noncomputable def due (E : Econ I κ J) (w : ℝ → ℝ) (lev : ℕ) (K : ℝ) (j : I) : ℝ :=
+  E.ℓ j * (lev * w K)
+
+omit [DecidableEq J] in
+/-- At the core's unit cost the dues are the single chain's. -/
+theorem due_share {E : Econ I κ J} (hY : E.Y = outR E.P) (u : ℝ) (lev : ℕ) (L : ℕ → ℝ) (j : I)
+    (t : ℕ) : due E (shareCost E u) lev (L t) j = owedL E u lev L j t := by
+  unfold due shareCost owedL; rw [hY]; ring
+
+/-- **The economy's links at a node.** -/
+structure EconAt (E : Econ I κ J) (w : ℝ → ℝ) (ut : I → ℝ → ℝ) (S : RHist P T → ℝ)
+    (a : I → RHist P T → ℝ) (n : RHist P T) : Prop where
+  /-- Capital is owned: the claims brought in add up to it. -/
+  owned : 0 < Kof (instTree e x0 f P T E w ut) S n ∧
+    ∑ j, ain (instTree e x0 f P T E w ut) j (a j) n = Kof (instTree e x0 f P T E w ut) S n
+  /-- Contracts: what each owes, adding up to the levy, out of gross wages. -/
+  dues : (∀ j, 0 ≤ due E w (nodeLevy e x0 f n.1) (Kof (instTree e x0 f P T E w ut) S n) j) ∧
+    ∑ j, due E w (nodeLevy e x0 f n.1) (Kof (instTree e x0 f P T E w ut) S n) j
+      = nodeLevy e x0 f n.1 * w (Kof (instTree e x0 f P T E w ut) S n) ∧
+    ∀ j, (instTree e x0 f P T E w ut).y j n (Kof (instTree e x0 f P T E w ut) S n)
+      = E.ℓ j * ((1 - E.P.α - E.P.γ) * outR E.P (Kof (instTree e x0 f P T E w ut) S n))
+        - due E w (nodeLevy e x0 f n.1) (Kof (instTree e x0 f P T E w ut) S n) j
+  /-- Wages cover the levy. -/
+  covers : Covers E w (nodeLevy e x0 f n.1) (Kof (instTree e x0 f P T E w ut) S n)
+  /-- Production: compute clears, is paid its share, and earns a rent exactly
+  when capacity is short. -/
+  compute : ClearsAt E.P (Kof (instTree e x0 f P T E w ut) S n)
+      (clearPC E.P (Kof (instTree e x0 f P T E w ut) S n)).1
+      (clearPC E.P (Kof (instTree e x0 f P T E w ut) S n)).2 ∧
+    (clearPC E.P (Kof (instTree e x0 f P T E w ut) S n)).1
+        * (clearPC E.P (Kof (instTree e x0 f P T E w ut) S n)).2
+      = E.P.γ * outR E.P (Kof (instTree e x0 f P T E w ut) S n) ∧
+    0 ≤ rent E.P (Kof (instTree e x0 f P T E w ut) S n) ∧
+    (0 < rent E.P (Kof (instTree e x0 f P T E w ut) S n) ↔
+      ¬ computeAt E.P (Kof (instTree e x0 f P T E w ut) S n) ≤ capTot E.P)
+  /-- Income: claims earn capital income and the rent, all of it. -/
+  income : ∑ j, (instTree e x0 f P T E w ut).R n (Kof (instTree e x0 f P T E w ut) S n)
+        * ain (instTree e x0 f P T E w ut) j (a j) n
+      = capI E (Kof (instTree e x0 f P T E w ut) S n)
+        + rent E.P (Kof (instTree e x0 f P T E w ut) S n)
+  /-- Saving: no debt, and consumption is never negative. -/
+  saving : ∀ j, 0 ≤ a j n ∧ 0 ≤ cnsA (instTree e x0 f P T E w ut) S j (a j) n
+  /-- Ownership passes on: capital carried out is the claims carried out. -/
+  carried : S n = ∑ j, a j n
+  /-- Settlement: goods balance, with compute using up its running cost. -/
+  goods : ∑ j, cnsA (instTree e x0 f P T E w ut) S j (a j) n + S n
+      + nodeLevy e x0 f n.1 * w (Kof (instTree e x0 f P T E w ut) S n)
+      + uc E.P * (clearPC E.P (Kof (instTree e x0 f P T E w ut) S n)).2
+    = outR E.P (Kof (instTree e x0 f P T E w ut) S n)
+      + (1 - E.P.δ) * Kof (instTree e x0 f P T E w ut) S n
+
+/-- **The event at a node.** The root has the starting institution. Any other
+node comes from its parent by one shock with positive chance and one try at
+repair with the parent's levy. Financing is open exactly when that levy
+covered the cost. -/
+def EventAt (n : RHist P T) : Prop :=
+  ((reachTree P T).par n = none → stateAt e x0 f (nodeList n.1) = x0) ∧
+  ∀ m, (reachTree P T).par n = some m → ∃ s, nodeList n.1 = s :: nodeList m.1 ∧
+    0 < P (nodeList m.1) s ∧ nodeProb P n.1 = P (nodeList m.1) s * nodeProb P m.1 ∧
+    stateAt e x0 f (nodeList n.1)
+      = riskStep x0 (stateAt e x0 f (nodeList m.1)) (nodeLevy e x0 f m.1) (e s) ∧
+    (NodeOpen e x0 f n.1 ↔
+      repairCost (stateAt e x0 f (nodeList m.1)) (e s) ≤ nodeLevy e x0 f m.1)
+
+/-- **The institution's links in a state**: evidence, recognition, open
+financing, and governance inside the viable set and the OWRV kernel. -/
+def InstAt (x : InstitutionalState) : Prop :=
+  KEvidence x ∧ (x.spec = x0.spec ∧ InteroperableUnder x.standard x.spec x.financingSpec) ∧
+  FinancingOpen x ∧
+  (InstitutionalViability x ∧ x ∈ OWRV.RecursiveViability.Kern institutionalSys)
+
+/-- **What a failed repair leaves.** The institution is outside its viable
+set. No household carries out more than the worn part of what it brought in,
+and capital wears out. -/
+def ClosedAt (E : Econ I κ J) (w : ℝ → ℝ) (ut : I → ℝ → ℝ) (S : RHist P T → ℝ)
+    (a : I → RHist P T → ℝ) (n : RHist P T) : Prop :=
+  ¬ InstitutionalViability (stateAt e x0 f (nodeList n.1)) ∧
+  (∀ j, a j n ≤ (1 - E.P.δ) * ain (instTree e x0 f P T E w ut) j (a j) n) ∧
+  S n ≤ (1 - E.P.δ) * Kof (instTree e x0 f P T E w ut) S n
+
+variable {e x0 f P T}
+
+theorem viable_iff_open (hx0 : InstitutionalViability x0) (h : List St) :
+    InstitutionalViability (stateAt e x0 f h) ↔ FinancingOpen (stateAt e x0 f h) := by
+  cases h with
+  | nil => exact iff_of_true hx0 (viable_open hx0)
+  | cons s h => rw [(viable_cons_iff hx0 h s).1, (viable_cons_iff hx0 h s).2]
+
+theorem instAt_iff (hx0 : InstitutionalViability x0) (h : List St) :
+    InstAt x0 (stateAt e x0 f h) ↔ FinancingOpen (stateAt e x0 f h) := by
+  refine ⟨fun hi => hi.2.2.1, fun ho => ?_⟩
+  have hv := (viable_iff_open hx0 h).2 ho
+  refine ⟨hv.1, ⟨?_, hv.2.1.2.2.2.2.1⟩, ho, hv, viable_subset_kernel hv⟩
+  obtain ⟨t', g, i, v, o, sa, st, F, b, cv, ca, cp, cm, hx⟩ :=
+    stateAt_charter (e := e) (x0 := x0) (f := f) h
+  rw [hx]
+
+theorem event_at (hx0 : InstitutionalViability x0) (n : RHist P T) : EventAt e x0 f P T n := by
+  constructor
+  · intro hn
+    have h0 := (reachTree P T).rank_root n hn
+    have hl : nodeList n.1 = [] := List.length_eq_zero_iff.1 ((nodeList_length n.1).trans h0)
+    rw [hl]; rfl
+  · intro m hm
+    obtain ⟨s, hs⟩ := nodeList_par (reachTree_par.1 hm)
+    have hr := n.2
+    rw [hs] at hr
+    refine ⟨s, hs, hr.1, by unfold nodeProb; rw [hs]; rfl, by rw [hs]; rfl, ?_⟩
+    unfold NodeOpen
+    rw [hs]
+    exact (viable_cons_iff hx0 _ s).2
+
+/-- Compute's rent is at most its share of output. -/
+theorem rent_le {E : Econ I κ J} (H : Tech E) {K : ℝ} (hK : 0 < K) :
+    rent E.P K ≤ E.P.γ * E.Y K := by
+  have h := running_cost H.reg H.shares hK
+  have hc : 0 ≤ uc E.P * (clearPC E.P K).2 := by
+    rw [clearQ H.reg hK]
+    exact mul_nonneg H.reg.unitCost_pos.le
+      (le_min (computeAt_pos H.reg hK).le (capTot_pos H.reg).le)
+  rw [H.out]
+  linarith
+
+/-- **The milestone chain at every node (PARTIAL).** Take any equilibrium of
+the production economy on the tree of shocks, with capital at each node at
+least `m n > 0`. If wages cover the levy at `m n`, then:
+
+- households do best against the chances of failure, with the law's weights;
+- the economy's links hold at every node, open or closed;
+- the shock, the levy and the repair link every node to its parent;
+- where financing is open, the institution's links hold too;
+- where it is closed, claims fall and capital wears out.
+
+An equilibrium and the floors `m n` are assumed. That is what keeps this
+result partial. -/
+theorem tree_chain [Fintype St] [Fintype (RHist P T)] [DecidableEq (RHist P T)]
+    {E : Econ I κ J} (H : Tech E) (hx0 : InstitutionalViability x0)
+    (hP0 : ∀ h s, 0 ≤ P h s) (hP1 : ∀ h, ∑ s, P h s = 1)
+    {w : ℝ → ℝ} (hw : UnitCost E w) {ut : I → ℝ → ℝ} {S : RHist P T → ℝ} {a : I → RHist P T → ℝ}
+    (h : TreeEq (instTree e x0 f P T E w ut) S a) {m : RHist P T → ℝ} (hm : ∀ n, 0 < m n)
+    (hmS : ∀ n, m n ≤ Kof (instTree e x0 f P T E w ut) S n)
+    (hcov : ∀ n, Covers E w (nodeLevy e x0 f n.1) (m n)) :
+    ProbWeights (instTree e x0 f P T E w ut) E.P.β (fun n => nodeProb P n.1) ∧
+    (∀ j b, Feasible (instTree e x0 f P T E w ut) S j b →
+      valA (instTree e x0 f P T E w ut) S j b ≤ valA (instTree e x0 f P T E w ut) S j (a j)) ∧
+    ∀ n, EconAt e x0 f P T E w ut S a n ∧ EventAt e x0 f P T n ∧
+      (NodeOpen e x0 f n.1 ↔ InstAt x0 (stateAt e x0 f (nodeList n.1))) ∧
+      (¬ NodeOpen e x0 f n.1 → ClosedAt e x0 f P T E w ut S a n) := by
+  refine ⟨reach_weights hP0 hP1 rfl H.reg.β_pos fun j n => rfl, h.best, fun n => ?_⟩
+  have hK := (hm n).trans_le (hmS n)
+  have hin := ain_total H.reg.x0_sum h n
+  obtain ⟨hc, -, -, hnn, hrent⟩ := clearing_at H.reg hK
+  refine ⟨⟨⟨hK, hin⟩, ⟨fun j => ?_, ?_, fun j => ?_⟩, covers_up H hw (hm n) (hmS n) (hcov n),
+    ⟨hc, compute_share H.reg H.shares hK, hnn, hrent⟩, ?_, fun j => ⟨(h.feas j n).1,
+      sub_nonneg.2 ((h.feas j n).2.trans (min_le_right _ _))⟩, h.clear n,
+    goods_core H.reg H.shares H.out H.ℓ_sum h n hK⟩, event_at hx0 n, (instAt_iff hx0 _).symm,
+    fun hn => ⟨fun hv => hn ((viable_iff_open hx0 _).1 hv), fun j => ?_, ?_⟩⟩
+  · exact mul_nonneg (H.ℓ_nonneg j) (mul_nonneg (Nat.cast_nonneg _) (hw.nonneg hK))
+  · unfold due; rw [← sum_mul, H.ℓ_sum, one_mul]
+  · show E.ℓ j * ((1 - E.P.α - E.P.γ) * E.Y _ - _) = _
+    rw [H.out]; unfold due; ring
+  · rw [← mul_sum, show ∑ j, ain (instTree e x0 f P T E w ut) j (a j) n = _ from hin]
+    show retN E (rent E.P) _ * _ = _
+    unfold retN
+    exact div_mul_cancel₀ _ hK.ne'
+  · exact claims_of_closed (h.feas j) (ite_eq_right hn)
+  · exact closed_capital H.reg.x0_sum h (ite_eq_right hn)
+
+/-- **The full chain holds at a node exactly when financing is open there
+(PROVED, under the same assumptions).** -/
+theorem full_chain_iff [Fintype St] [Fintype (RHist P T)] [DecidableEq (RHist P T)]
+    {E : Econ I κ J} (H : Tech E) (hx0 : InstitutionalViability x0)
+    (hP0 : ∀ h s, 0 ≤ P h s) (hP1 : ∀ h, ∑ s, P h s = 1)
+    {w : ℝ → ℝ} (hw : UnitCost E w) {ut : I → ℝ → ℝ} {S : RHist P T → ℝ} {a : I → RHist P T → ℝ}
+    (h : TreeEq (instTree e x0 f P T E w ut) S a) {m : RHist P T → ℝ} (hm : ∀ n, 0 < m n)
+    (hmS : ∀ n, m n ≤ Kof (instTree e x0 f P T E w ut) S n)
+    (hcov : ∀ n, Covers E w (nodeLevy e x0 f n.1) (m n)) (n : RHist P T) :
+    (EconAt e x0 f P T E w ut S a n ∧ EventAt e x0 f P T n ∧
+      InstAt x0 (stateAt e x0 f (nodeList n.1))) ↔ NodeOpen e x0 f n.1 := by
+  have hc := (tree_chain H hx0 hP0 hP1 hw h hm hmS hcov).2.2 n
+  exact ⟨fun hx => hc.2.2.1.2 hx.2.2, fun ho => ⟨hc.1, hc.2.1, hc.2.2.1.1 ho⟩⟩
+
+end Tree
+
+end CompleteLoopRepairTree
