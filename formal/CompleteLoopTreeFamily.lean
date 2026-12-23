@@ -27,7 +27,7 @@ structure VEcon (S I V : Type*) where
   yv : I → IHist S → V → ℝ → ℝ
 
 /-- The economy at votes `w`. -/
-def VEcon.at (F : VEcon S I V) (w : IHist S → V) : TreeEcon (IHist S) I :=
+abbrev VEcon.at (F : VEcon S I V) (w : IHist S → V) : TreeEcon (IHist S) I :=
   { F.base with R := fun n => F.Rv n (w n), y := fun j n => F.yv j n (w n) }
 
 /-- **The conditions for the family.** As `IHyp`, with the votes at node `n`
@@ -298,6 +298,193 @@ theorem astar_feasibleF (j : I) : Feasible (F.at vstar) (Xstar astar) j (astar j
   rw [show ext (φ k) (a (φ k) j) n = a (φ k) j (nodeT (φ k) n hk) from
     ext_emb (φ k) (a (φ k) j) (nodeT (φ k) n hk)]
   exact this
+
+theorem catch_boundF (j : I) (b : IHist S → ℝ) (hb : Feasible (F.at vstar) (Xstar astar) j b)
+    (hbpos : ∀ n, 0 < cnsA (F.at vstar) (Xstar astar) j b n) (N : ℕ) :
+    valN (F.at vstar) (Xstar astar) j b N ≤ valN (F.at vstar) (Xstar astar) j (astar j) N
+      + (Λ * (Pw (H.ihyp hvs) j - dsum N (F.base.π j))
+        + (Qw (H.ihyp hvs) j - dsum N fun n => F.base.π j n * |F.base.u j (ybar j n)|)) := by
+  classical
+  set s := sOf (F.at vstar) (Xstar astar) j b with hs_def
+  set s' : IHist S → ℝ := fun n => if n.1 < N then s n else 0 with hs'_def
+  have hs : s ∈ Frac := sOf_mem (E := F.at vstar) j hb
+  have hs' : s' ∈ Frac := fun n _ => by
+    simp only [hs'_def]
+    split_ifs
+    · exact hs n (Set.mem_univ n)
+    · exact ⟨le_rfl, zero_le_one⟩
+  have hb_eq : ∀ n : IHist S, n.1 < N → acl (F.at vstar) (Xstar astar) j s' n = b n := fun n hn => by
+    have := acl_agree (F.at vstar) (Xstar astar) j (s := s) (s' := s') N (fun q hq => by
+      rw [H.tr vstar] at hq
+      simp only [hs'_def]
+      simp only [show q.1 < N from hq, ↓reduceIte]) n (by rw [H.tr vstar]; exact hn)
+    rw [← this]
+    exact congrFun (acl_sOf (E := F.at vstar) j hb) n
+  -- the heads converge
+  have hGb : ∀ n : IHist S, n.1 < N → Tendsto (fun k => F.base.π j n * F.base.u j
+      (max (cnsA (F.at (v (φ k))) (ext (φ k) (Sp (φ k))) j (acl (F.at (v (φ k))) (ext (φ k) (Sp (φ k))) j s') n) (δ (φ k))))
+      atTop (𝓝 (F.base.π j n * F.base.u j (cnsA (F.at vstar) (Xstar astar) j b n))) := fun n hn => by
+    have hc := cnsA_tendF H hv hδ hδ0 hEq hK hφ hvs hlim hvlim j
+      (pk := fun k => acl (F.at (v (φ k))) (ext (φ k) (Sp (φ k))) j s') (p := acl (F.at vstar) (Xstar astar) j s')
+      (fun q => acl_tendF H hv hδ hδ0 hEq hK hφ hvs hlim hvlim j s' q) n
+    rw [cnsA_congr _ (H.tr _) _ j n (fun q hq => hb_eq q (by omega))] at hc
+    exact tendsto_const_nhds.mul (uflat_tendF H hv hδ hδ0 hEq hK hφ hvs hlim hvlim j hc (hbpos n))
+  have hGa : ∀ n : IHist S, n.1 < N → Tendsto (fun k => F.base.π j n * F.base.u j
+      (max (cnsA (F.at (v (φ k))) (ext (φ k) (Sp (φ k))) j (ext (φ k) (a (φ k) j)) n) (δ (φ k))))
+      atTop (𝓝 (F.base.π j n * F.base.u j (cnsA (F.at vstar) (Xstar astar) j (astar j) n))) := fun n _ => by
+    have hc := cnsA_tendF H hv hδ hδ0 hEq hK hφ hvs hlim hvlim j (pk := fun k => ext (φ k) (a (φ k) j))
+      (fun q => hlim j q) n
+    exact tendsto_const_nhds.mul
+      (uflat_tendF H hv hδ hδ0 hEq hK hφ hvs hlim hvlim j hc (astar_posF H hv hδ hδ0 hEq hK hφ hvs hlim hvlim j n))
+  -- the bound at each large date
+  have hev : ∀ᶠ k in atTop,
+      dsum N (fun n => F.base.π j n * F.base.u j (max (cnsA (F.at (v (φ k))) (ext (φ k) (Sp (φ k))) j
+        (acl (F.at (v (φ k))) (ext (φ k) (Sp (φ k))) j s') n) (δ (φ k))))
+        - (Qw (H.ihyp hvs) j - dsum N fun n => F.base.π j n * |F.base.u j (ybar j n)|)
+      ≤ dsum N (fun n => F.base.π j n * F.base.u j (max (cnsA (F.at (v (φ k))) (ext (φ k) (Sp (φ k))) j
+          (ext (φ k) (a (φ k) j)) n) (δ (φ k))))
+        + Λ * (Pw (H.ihyp hvs) j - dsum N (F.base.π j)) := by
+    filter_upwards [hφ.tendsto_atTop.eventually_ge_atTop N] with k hk
+    set T := φ k with hT
+    set sT : Hist S T → ℝ := fun ν => s' (emb T ν) with hsT_def
+    have hsT : sT ∈ Frac := fun ν _ => hs' _ (Set.mem_univ _)
+    have hext : ext T sT = s' := funext fun n => by
+      unfold ext
+      split_ifs with h
+      · rfl
+      · simp only [hs'_def, show ¬ n.1 < N by omega, ↓reduceIte]
+    set pT := acl (trunc (F.at (v T)) T (δ T)) (Sp T) j sT with hpT_def
+    have hpF : Feasible (trunc (F.at (v T)) T (δ T)) (Sp T) j pT :=
+      feasible_acl_gen _ _ j hsT (H.F0_nonneg j) fun ν x hx => trunc_capOf_nonneg (H.ihyp (hv T)) (hK T) j ν hx
+    have hopt := (hEq T).opt j pT hpF
+    rw [valA_trunc_eq (F.at (v T)) (H.tr _), valA_trunc_eq (F.at (v T)) (H.tr _), dsum_split (show N ≤ T + 1 by omega),
+      dsum_split (show N ≤ T + 1 by omega)] at hopt
+    have hpe : ∀ q : IHist S, q.1 ≤ T → ext T pT q = acl (F.at (v T)) (ext T (Sp T)) j s' q := fun q hq => by
+      have := acl_trunc (F.at (v T)) (H.tr _) T (δ T) (Sp T) j sT (nodeT T q hq)
+      rw [hext] at this
+      exact (ext_emb T pT (nodeT T q hq)).trans this
+    have hhead : dsum N (fun n => F.base.π j n * F.base.u j (max (cnsA (F.at (v T)) (ext T (Sp T)) j (ext T pT) n) (δ T)))
+        = dsum N (fun n => F.base.π j n * F.base.u j (max (cnsA (F.at (v T)) (ext T (Sp T)) j
+          (acl (F.at (v T)) (ext T (Sp T)) j s') n) (δ T))) :=
+      dsum_congr fun n hn => by
+        rw [cnsA_congr _ (H.tr _) _ j n (fun q hq => hpe q (by omega))]
+    -- the tail of the rival plan
+    have hpnn : ∀ q, 0 ≤ ext T pT q := fun q => by
+      unfold ext; split_ifs
+      · exact (hpF _).1
+      · exact le_rfl
+    have h1 : dIco N (T + 1) (fun n => -(F.base.π j n * |F.base.u j (ybar j n)|))
+        ≤ dIco N (T + 1) (fun n => F.base.π j n * F.base.u j
+          (max (cnsA (F.at (v T)) (ext T (Sp T)) j (ext T pT) n) (δ T))) := dIco_mono_on fun n hn1 hn2 => by
+      have hz : ext T pT n = 0 := by
+        rw [hpe n (by omega), acl_eq]
+        simp only [hs'_def, show ¬ n.1 < N by omega, ↓reduceIte]
+        ring
+      have hc : ybar j n ≤ cnsA (F.at (v T)) (ext T (Sp T)) j (ext T pT) n := by
+        unfold cnsA VA Vof
+        rw [hz]
+        have hKm : Kof (F.at (v T)) (ext T (Sp T)) n ∈ Set.Icc (m n) (Mb n) :=
+          Kof_memF H hK T n (by omega)
+        have hx : 0 ≤ ain (F.at (v T)) j (ext T pT) n :=
+          ain_nonneg_gen _ j (H.F0_nonneg j) hpnn n
+        have := mul_nonneg (H.R_nonneg n (v T n) _ (hv T n) hKm) hx
+        have := H.y_ge j n (v T n) _ (hv T n) hKm
+        linarith
+      have hu := uflat_ge (H.ihyp (hv T)) j (hδ T) (H.ybar_pos j n) hc
+      have hp := H.π_pos j n
+      nlinarith [neg_abs_le (F.base.u j (ybar j n))]
+    rw [dIco_neg] at h1
+    have h2 := dIco_le (fun n => mul_nonneg (H.π_pos j n).le (abs_nonneg (F.base.u j (ybar j n))))
+      (Qw_spec (H.ihyp hvs) j) (show N ≤ T + 1 by omega)
+    -- the tail of the equilibrium plan
+    have h3 : dIco N (T + 1) (fun n => F.base.π j n * F.base.u j
+          (max (cnsA (F.at (v T)) (ext T (Sp T)) j (ext T (a T j)) n) (δ T)))
+        ≤ dIco N (T + 1) (fun n => Λ * F.base.π j n) := dIco_mono_on fun n _ _ => by
+      have := H.u_le j (max (cnsA (F.at (v T)) (ext T (Sp T)) j (ext T (a T j)) n) (δ T))
+      have := H.π_pos j n
+      nlinarith
+    rw [dIco_cmul] at h3
+    have h4 := mul_le_mul_of_nonneg_left
+      (dIco_le (fun n => (H.π_pos j n).le) (Pw_spec (H.ihyp hvs) j) (show N ≤ T + 1 by omega)) H.Λ_nonneg
+    linarith
+  have hlimb := le_of_tendsto_of_tendsto ((dsum_tend hGb).sub_const _)
+    ((dsum_tend hGa).add_const _) hev
+  unfold valN
+  linarith
+
+/-- The zero plan is feasible in the limit economy. -/
+theorem zero_feasible_starF (j : I) : Feasible (F.at vstar) (Xstar astar) j 0 := fun n => by
+  refine ⟨le_rfl, ?_⟩
+  have hs := Kof_starF H hv hδ hδ0 hEq hK hφ hvs hlim hvlim n
+  unfold capA
+  exact capOf_nonneg_gen (F.at vstar) _ j n (ain_nonneg_gen F.base j (H.F0_nonneg j) (fun _ => le_rfl) n)
+    (H.R_nonneg _ (vstar n) _ (hvs n) hs) (le_trans (H.ybar_pos j n).le (H.y_ge j n (vstar n) _ (hvs n) hs)) (H.κ_nonneg _)
+    (H.κ_le _) H.dep_le
+
+theorem zero_cns_starF (j : I) (n : IHist S) : ybar j n ≤ cnsA (F.at vstar) (Xstar astar) j 0 n := by
+  have hs : Kof (F.at vstar) (Xstar astar) n ∈ Set.Icc (m n) (Mb n) :=
+    Kof_starF H hv hδ hδ0 hEq hK hφ hvs hlim hvlim n
+  unfold cnsA VA Vof
+  have hx : 0 ≤ ain (F.at vstar) j 0 n := ain_nonneg_gen F.base j (H.F0_nonneg j) (fun _ => le_rfl) n
+  have := mul_nonneg (H.R_nonneg _ (vstar n) _ (hvs n) hs) hx
+  have := H.y_ge j n (vstar n) _ (hvs n) hs
+  simp only [Pi.zero_apply, sub_zero]
+  linarith
+
+/-- **The limit plan's value is a convergent sum.** -/
+theorem value_convergesF (j : I) :
+    ∃ v, Tendsto (fun N => valN (F.at vstar) (Xstar astar) j (astar j) N) atTop (𝓝 v) := by
+  set q : ℕ → ℝ := fun N => dsum N fun n => F.base.π j n * |F.base.u j (ybar j n)| with hq
+  set p : ℕ → ℝ := fun N => dsum N (F.base.π j) with hp
+  -- the zero plan's value is at least `-q N`
+  have hz : ∀ N, -q N ≤ valN (F.at vstar) (Xstar astar) j 0 N := fun N => by
+    simp only [hq]
+    rw [← dsum_neg]
+    unfold valN
+    refine dsum_mono' (fun n => ?_) N
+    have hc := zero_cns_starF H hv hδ hδ0 hEq hK hφ hvs hlim hvlim j n
+    have hu := H.u_mono j (H.ybar_pos j n) (lt_of_lt_of_le (H.ybar_pos j n) hc) hc
+    have := H.π_pos j n
+    nlinarith [neg_abs_le (F.base.u j (ybar j n))]
+  have hzpos : ∀ n, 0 < cnsA (F.at vstar) (Xstar astar) j 0 n := fun n =>
+    lt_of_lt_of_le (H.ybar_pos j n) (zero_cns_starF H hv hδ hδ0 hEq hK hφ hvs hlim hvlim j n)
+  set D : ℕ → ℝ := fun N => dsum N fun n => F.base.π j n * (Λ - F.base.u j (cnsA (F.at vstar) (Xstar astar) j (astar j) n))
+    with hD
+  have hDeq : ∀ N, D N = Λ * p N - valN (F.at vstar) (Xstar astar) j (astar j) N := fun N => by
+    simp only [hD, hp]
+    unfold valN
+    rw [← dsum_cmul, ← dsum_sub]
+    exact dsum_congr fun n _ => by ring
+  have hDmono : Monotone D := dsum_mono fun n =>
+    mul_nonneg (H.π_pos j n).le (by linarith [H.u_le j (cnsA (F.at vstar) (Xstar astar) j (astar j) n)])
+  have hDbdd : ∀ N, D N ≤ Qw (H.ihyp hvs) j + Λ * Pw (H.ihyp hvs) j := fun N => by
+    have hcb := catch_boundF H hv hδ hδ0 hEq hK hφ hvs hlim hvlim j 0 (zero_feasible_starF H hv hδ hδ0 hEq hK hφ hvs hlim hvlim j)
+      hzpos N
+    have := hz N
+    rw [hDeq]
+    simp only [hq, hp] at this ⊢
+    linarith
+  have hDt := tendsto_atTop_ciSup hDmono ⟨_, Set.forall_mem_range.2 hDbdd⟩
+  refine ⟨Λ * Pw (H.ihyp hvs) j - ⨆ N, D N, ?_⟩
+  have := ((Pw_spec (H.ihyp hvs) j).const_mul Λ).sub hDt
+  refine this.congr fun N => ?_
+  rw [hDeq]
+  simp only [hp]
+  ring
+
+/-- **Catching up.** For every feasible plan with positive consumption and
+every `ε > 0`, from some depth on it is worth at most the limit plan plus `ε`. -/
+theorem catching_upF (j : I) (b : IHist S → ℝ) (hb : Feasible (F.at vstar) (Xstar astar) j b)
+    (hbpos : ∀ n, 0 < cnsA (F.at vstar) (Xstar astar) j b n) (ε : ℝ) (hε : 0 < ε) :
+    ∀ᶠ N in atTop, valN (F.at vstar) (Xstar astar) j b N ≤ valN (F.at vstar) (Xstar astar) j (astar j) N + ε := by
+  have hr : Tendsto (fun N => Λ * (Pw (H.ihyp hvs) j - dsum N (F.base.π j))
+      + (Qw (H.ihyp hvs) j - dsum N fun n => F.base.π j n * |F.base.u j (ybar j n)|)) atTop (𝓝 0) := by
+    have := (((Pw_spec (H.ihyp hvs) j).const_sub (Pw (H.ihyp hvs) j)).const_mul Λ).add
+      ((Qw_spec (H.ihyp hvs) j).const_sub (Qw (H.ihyp hvs) j))
+    simpa using this
+  filter_upwards [hr.eventually (gt_mem_nhds hε)] with N hN
+  have := catch_boundF H hv hδ hδ0 hEq hK hφ hvs hlim hvlim j b hb hbpos N
+  linarith
 
 end LimitPlan
 
