@@ -394,12 +394,12 @@ noncomputable def xS (n : Nd) (j : I) : ℝ :=
     | none => V.x0 j * V.G.P.K0
     | some m => a j m) / kS V z n
 
+open Classical in
 /-- **Incomes when the split at node `n` becomes `s`, recomputed.**
 Output, rent, hours and work cost at `n` are those of the labour market
 at wage levy rate `tau (lam n) s`. Household resources there are
 `nodeRes` at the new split; the income change is the exact finite
 difference `nodeRes_sub`, including output and rent corrections. -/
-open Classical in
 noncomputable def ySplitS (n : Nd) (s : ℝ) (j : I) (k : Nd) : ℝ :=
   (numsS V z).2 j k
     + if k = n then
@@ -614,7 +614,7 @@ theorem nodeRes_mono_of_slope [DecidableEq J] (hK : 0 < K) (hC : 0 < C)
   obtain ⟨-, hY, -, hr⟩ := split_market_moves H hK hC hlam hs hs' hroom
   have hout : 0 < out G K C lam s' :=
     YH_pos (mkt_reg H hC h0' hroom') hK
-  have hdiff := nodeRes_sub H hK hC h0 hroom h0' hroom'
+  have hdiff := nodeRes_sub (x := x) (ell := ell) (invest := invest) H hK hC h0 hroom h0' hroom'
   have h1 : 0 < (s' - s) * lam * (ell / (1 + G.ψ) - x) * out G K C lam s' :=
     mul_pos (mul_pos (mul_pos (sub_pos.mpr hs) hlam) (sub_pos.mpr hell)) hout
   have h2 : 0 ≤ (x * G.P.α + ell * (1 - G.P.α - G.P.γ) / (1 + G.ψ)
