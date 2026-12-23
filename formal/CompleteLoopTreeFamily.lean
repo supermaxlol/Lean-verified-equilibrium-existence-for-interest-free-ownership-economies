@@ -675,7 +675,7 @@ theorem family_witness :
 
 /-- **NEGATIVE: drop compactness of the box.** With votes in `[0, ∞)` and the
 vote `T` at date `T`, no subsequence of dates has votes that converge at any
-node, so there is no limit economy. -/
+node. -/
 theorem unbounded_votes_NEGATIVE (n : IHist Unit) :
     ¬ ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ w : ℝ,
       Tendsto (fun k => ((fun (T : ℕ) (_ : IHist Unit) => (T : ℝ)) (φ k) n)) atTop (𝓝 w) := by
