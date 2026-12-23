@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Author: Shehzad Ahmed
 -/
 import CompleteLoopTreeEconomy
+import CompleteLoopComputeRent
+
 
 /-!
 # Production on the event tree, with the capital range derived
@@ -515,16 +517,16 @@ theorem floorAt_le (e : TEdges E lbar m M) (f : NodeFloor E tr kap m ψ) (n : Nd
   · exact e.le_M
   · exact le_trans (f.le k) (le_trans e.m_le e.le_M)
 
-theorem ret_split (K : ℝ) : (capI E K + rn K) / K = Rk E K + rn K / K := by
-  unfold Rk CompleteLoopCRRAGeneric.retG; ring
+theorem ret_split (K : ℝ) : retN E rn K = Rk E K + rn K / K := by
+  unfold retN Rk CompleteLoopCRRAGeneric.retG; ring
 
-theorem Rk_le_ret (r : RentHyp E rn) {K : ℝ} (hK : 0 < K) : Rk E K ≤ (capI E K + rn K) / K := by
+theorem Rk_le_ret (r : RentHyp E rn) {K : ℝ} (hK : 0 < K) : Rk E K ≤ retN E rn K := by
   rw [ret_split]; linarith [div_nonneg (r.nonneg hK) hK.le]
 
 /-- The return with rent is at most the rent-free return plus compute's
 share per unit of capital, which falls with capital. -/
 theorem ret_le_of (p : Prim E lbar) (r : RentHyp E rn) {K K' : ℝ} (hK : 0 < K) (hKK : K ≤ K') :
-    (capI E K' + rn K') / K' ≤ Rk E K + E.P.γ * (E.Y K / K) := by
+    retN E rn K' ≤ Rk E K + E.P.γ * (E.Y K / K) := by
   have hK' := lt_of_lt_of_le hK hKK
   rw [ret_split]
   have h1 := p.ret_anti hK hKK
@@ -691,16 +693,16 @@ theorem band_step {d : ℝ} (p : Prim E lbar) (r : RentHyp E rn) (hd : 0 < d) (h
     · exact (hfe j i).1
   -- wealth at a node whose capital reads as `x`
   have hV : ∀ j k x, max (floorAt E tr ψ k) (min (Kof P S k) M) = x →
-      VA T S j (a j) k = (capI E x + rn x) / x * ain T j (a j) k
+      VA T S j (a j) k = retN E rn x * ain T j (a j) k
         + E.ℓ j * ((1 - E.P.α - E.P.γ) * E.Y x - tx k x) := fun j k x hx => by
     subst hx; rfl
   have hVs : ∀ k x, max (floorAt E tr ψ k) (min (Kof P S k) M) = x →
-      ∑ j, VA T S j (a j) k = (capI E x + rn x) / x * Kof P S k
+      ∑ j, VA T S j (a j) k = retN E rn x * Kof P S k
         + ((1 - E.P.α - E.P.γ) * E.Y x - tx k x) := fun k x hx => by
     rw [sum_congr rfl fun j _ => hV j k x hx, sum_add_distrib, ← mul_sum, hin, ← sum_mul,
       p.ℓ_sum, one_mul]
   have hKn := clamp_id hlo hhi
-  have hret : (capI E K + rn K) / K * K = E.P.α * E.Y K + (1 - E.P.δ) * K + rn K :=
+  have hret : retN E rn K * K = E.P.α * E.Y K + (1 - E.P.δ) * K + rn K :=
     div_mul_cancel₀ _ hK0.ne'
   have hrn0 := r.nonneg hK0
   have hrn1 := r.le hK0
@@ -753,7 +755,7 @@ theorem band_step {d : ℝ} (p : Prim E lbar) (r : RentHyp E rn) (hd : 0 < d) (h
       exact le_trans (single_le_sum (f := fun i => cnsA T S i (a i) c)
         (fun i _ => (hc0 i c).le) (mem_univ j)) (sum_le_sum fun i _ => h3 i)
     have h4 := h.tx_nonneg c k (hpc c hcp).1.le hkM
-    have h5 : (capI E k + rn k) / k * k = E.P.α * E.Y k + (1 - E.P.δ) * k + rn k :=
+    have h5 : retN E rn k * k = E.P.α * E.Y k + (1 - E.P.δ) * k + rn k :=
       div_mul_cancel₀ _ hk0.ne'
     have h7 := r.le hk0
     have h6 := mul_le_mul_of_nonneg_left hlt.le hRk.le
@@ -768,14 +770,12 @@ theorem band_step {d : ℝ} (p : Prim E lbar) (r : RentHyp E rn) (hd : 0 < d) (h
       (fun i => mul_pos (pow_pos (p.reg.β_pos j) _) (h.p_pos i)) h.kap_nonneg h.kap_le
       p.reg.δ_le_one hR0 (hfe j) (hEq.best j) (hc j) hja
     have he' : ∑ c ∈ univ.filter (fun c => tr.par c = some n),
-        E.P.β j ^ tr.rank c * pr c * (cnsA T S j (a j) c ^ (-E.σ j) * ((capI E k + rn k) / k))
+        E.P.β j ^ tr.rank c * pr c * (cnsA T S j (a j) c ^ (-E.σ j) * retN E rn k)
         ≤ E.P.β j ^ tr.rank n * pr n * cnsA T S j (a j) n ^ (-E.σ j) := by
       refine le_trans (le_of_eq (sum_congr rfl fun c hcf => ?_)) he
       have hcp := (mem_filter.mp hcf).2
       show _ = E.P.β j ^ tr.rank c * pr c * (cnsA T S j (a j) c ^ (-E.σ j)
-        * ((capI E (max (floorAt E tr ψ c) (min (Kof P S c) M))
-          + rn (max (floorAt E tr ψ c) (min (Kof P S c) M)))
-          / max (floorAt E tr ψ c) (min (Kof P S c) M)))
+        * retN E rn (max (floorAt E tr ψ c) (min (Kof P S c) M)))
       rw [hrd c hcp]
     obtain ⟨c, hcp, hcg⟩ := child_growth (p.σ_pos j) (p.reg.β_pos j) hRk h.p_pos (hc0 j) hch
       (h.p_sum n hch) he'
@@ -812,7 +812,7 @@ theorem band_step {d : ℝ} (p : Prim E lbar) (r : RentHyp E rn) (hd : 0 < d) (h
       linarith
     have hx := hin0 j n
     have hY1 : 0 ≤ (1 - E.P.α - E.P.γ) * E.Y K - tx n K := by nlinarith
-    have hR1 : 1 - E.P.δ ≤ (capI E K + rn K) / K := by
+    have hR1 : 1 - E.P.δ ≤ retN E rn K := by
       refine le_trans ?_ (Rk_le_ret r hK0)
       rw [Prim.ret_eq hK0]
       have := mul_pos hα (div_pos hYK hK0)
@@ -841,22 +841,29 @@ theorem band_step {d : ℝ} (p : Prim E lbar) (r : RentHyp E rn) (hd : 0 < d) (h
 
 end Step
 
+/-- **The conclusion on a tree.** A capital profile `S` and plans `a` that are
+an equilibrium of the production economy, with capital at every node between
+`lo n` and `M`. Utility is flattened below a level `d > 0` that no plan
+reaches, so consumption is positive everywhere, and every plan is best for
+true CRRA utility among the feasible plans with positive consumption. -/
+def TreeSolved [Fintype Nd] (E : Econ I κ J) (rn : ℝ → ℝ) (tr : CompleteLoopTree.Tree Nd)
+    (tx : Nd → ℝ → ℝ) (kap pr lo : Nd → ℝ) (M : ℝ) : Prop :=
+  ∃ d, 0 < d ∧ ∃ S a,
+    TreeEq (prodTree E rn tr tx kap pr (fun j => flat (E.σ j) d)) S a ∧
+    (∀ n, lo n ≤ Kof (prodTree E rn tr tx kap pr (fun j => flat (E.σ j) d)) S n ∧
+      Kof (prodTree E rn tr tx kap pr (fun j => flat (E.σ j) d)) S n ≤ M) ∧
+    (∀ j n, d ≤ cnsA (prodTree E rn tr tx kap pr (fun j => flat (E.σ j) d)) S j (a j) n) ∧
+    ∀ j b, Feasible (prodTree E rn tr tx kap pr (fun j => crraUtility (E.σ j))) S j b →
+      (∀ n, 0 < cnsA (prodTree E rn tr tx kap pr (fun j => crraUtility (E.σ j))) S j b n) →
+      valA (prodTree E rn tr tx kap pr (fun j => crraUtility (E.σ j))) S j b
+        ≤ valA (prodTree E rn tr tx kap pr (fun j => crraUtility (E.σ j))) S j (a j)
+
 /-- **Equilibrium with production on the event tree (PROVED).** The capital
-range is derived: capital at every node is between the node's floor and `M`,
-and neither `m` nor `M` depends on the tree. Every plan is best for true
-CRRA utility among the feasible plans with positive consumption. -/
-theorem tree_range [Fintype Nd] [DecidableEq Nd] (p : Prim E lbar) (r : RentHyp E rn) (hδ1 : E.P.δ < 1)
-    (hℓ : ∀ j, 0 < E.ℓ j) (hσ : ∀ j, 1 < E.σ j) (e : TEdges E lbar m M)
+range is derived: capital at every node is between the node's floor and `M`. -/
+theorem tree_range [Fintype Nd] [DecidableEq Nd] (p : Prim E lbar) (r : RentHyp E rn)
+    (hδ1 : E.P.δ < 1) (hℓ : ∀ j, 0 < E.ℓ j) (hσ : ∀ j, 1 < E.σ j) (e : TEdges E lbar m M)
     (f : NodeFloor E tr kap m ψ) (h : NodeHyp E lbar M tr tx kap pr ψ) :
-    ∃ d, 0 < d ∧ ∃ S a,
-      TreeEq (prodTree E rn tr tx kap pr (fun j => flat (E.σ j) d)) S a ∧
-      (∀ n, floorAt E tr ψ n ≤ Kof (prodTree E rn tr tx kap pr (fun j => flat (E.σ j) d)) S n ∧
-        Kof (prodTree E rn tr tx kap pr (fun j => flat (E.σ j) d)) S n ≤ M) ∧
-      (∀ j n, d ≤ cnsA (prodTree E rn tr tx kap pr (fun j => flat (E.σ j) d)) S j (a j) n) ∧
-      ∀ j b, Feasible (prodTree E rn tr tx kap pr (fun j => crraUtility (E.σ j))) S j b →
-        (∀ n, 0 < cnsA (prodTree E rn tr tx kap pr (fun j => crraUtility (E.σ j))) S j b n) →
-        valA (prodTree E rn tr tx kap pr (fun j => crraUtility (E.σ j))) S j b
-          ≤ valA (prodTree E rn tr tx kap pr (fun j => crraUtility (E.σ j))) S j (a j) := by
+    TreeSolved E rn tr tx kap pr (floorAt E tr ψ) M := by
   obtain ⟨d, hd, M', Λ, ybar, Rb, Yb, H⟩ := clamp_hyp p r hℓ hσ e f h
   obtain ⟨S, hS, s, hs, hclear, -⟩ := tree_equilibrium H
   set T := clampE (prodTree E rn tr tx kap pr (fun j => flat (E.σ j) d)) (floorAt E tr ψ) M with hT
@@ -898,6 +905,127 @@ theorem tree_range [Fintype Nd] [DecidableEq Nd] (p : Prim E lbar) (r : RentHyp 
       = valA (prodTree E rn tr tx kap pr (fun j => crraUtility (E.σ j))) S j (acl T S j (s j)) :=
     sum_congr rfl fun n _ => congrArg _ (flat_eq (hc' j n))
   linarith
+
+/-! ## Floors that count closures -/
+
+/-- The run of closures behind a node, with `k` steps of history read: one
+more after a node that is not open, one less after an open one. -/
+noncomputable def runF (tr : CompleteLoopTree.Tree Nd) (kap : Nd → ℝ) : ℕ → Nd → ℕ
+  | 0, _ => 0
+  | k + 1, n =>
+    let b := match tr.par n with
+      | none => 0
+      | some i => runF tr kap k i
+    open Classical in if kap n = 1 then b - 1 else b + 1
+
+/-- The run of closures up to and including node `n`. -/
+noncomputable def run (tr : CompleteLoopTree.Tree Nd) (kap : Nd → ℝ) (n : Nd) : ℕ :=
+  runF tr kap (tr.rank n + 1) n
+
+/-- The run of closures before node `n`. -/
+noncomputable def runBefore (tr : CompleteLoopTree.Tree Nd) (kap : Nd → ℝ) (n : Nd) : ℕ :=
+  match tr.par n with
+  | none => 0
+  | some i => run tr kap i
+
+open Classical in
+theorem run_eq (tr : CompleteLoopTree.Tree Nd) (kap : Nd → ℝ) (n : Nd) :
+    run tr kap n = if kap n = 1 then runBefore tr kap n - 1 else runBefore tr kap n + 1 := by
+  unfold run runBefore
+  rcases hp : tr.par n with _ | i
+  · simp only [runF, hp]
+  · simp only [runF, hp]
+    rw [tr.rank_par n i hp]
+    rfl
+
+/-- **The floor of a node**: `m` cut by the factor `1 - δ` for each closure in
+the run before it, and `K0` at the root. -/
+noncomputable def lowK (E : Econ I κ J) (tr : CompleteLoopTree.Tree Nd) (kap : Nd → ℝ) (m : ℝ) :
+    Nd → ℝ :=
+  floorAt E tr fun n => m * (1 - E.P.δ) ^ run tr kap n
+
+/-- The floors that count closures meet the conditions, on every tree. -/
+theorem run_floor (p : Prim E lbar) (hδ1 : E.P.δ < 1) (hm : 0 < m) (hmK : m ≤ E.P.K0) :
+    NodeFloor E tr kap m fun n => m * (1 - E.P.δ) ^ run tr kap n := by
+  classical
+  have hq0 : 0 < 1 - E.P.δ := by linarith
+  have hq1 : 1 - E.P.δ ≤ 1 := by linarith [p.δ_nonneg]
+  have hb : ∀ n, m * (1 - E.P.δ) ^ runBefore tr kap n
+      ≤ floorAt E tr (fun n => m * (1 - E.P.δ) ^ run tr kap n) n := fun n => by
+    unfold floorAt runBefore
+    rcases tr.par n with _ | i
+    · simpa using hmK
+    · exact le_rfl
+  refine ⟨fun n => by positivity, fun n => ?_, fun n hn => le_trans ?_ (hb n), fun n hn => ?_⟩
+  · have := pow_le_one₀ (n := run tr kap n) hq0.le hq1
+    nlinarith
+  · rw [run_eq, ite_eq_left hn]
+    have h1 := pow_le_pow_of_le_one hq0.le hq1
+      (show runBefore tr kap n ≤ runBefore tr kap n - 1 + 1 by omega)
+    rw [pow_succ] at h1
+    nlinarith [mul_le_mul_of_nonneg_left h1 hm.le]
+  · rw [run_eq, ite_eq_right hn, pow_succ]
+    have := mul_le_mul_of_nonneg_left (hb n) hq0.le
+    linarith
+
+/-! ## The headline -/
+
+/-- Conditions on a tree with a levy that is at most the share `lbar` of
+output at every capital level: nothing here mentions a floor or a range. -/
+structure NodeData [Fintype Nd] [DecidableEq Nd] (E : Econ I κ J) (lbar : ℝ)
+    (tr : CompleteLoopTree.Tree Nd) (tx : Nd → ℝ → ℝ) (kap p : Nd → ℝ) : Prop where
+  p_pos : ∀ n, 0 < p n
+  p_sum : ∀ m, (∃ n, tr.par n = some m) →
+    ∑ n ∈ univ.filter (fun n => tr.par n = some m), p n = p m
+  kap_nonneg : ∀ n, 0 ≤ kap n
+  kap_le : ∀ n, kap n ≤ 1
+  tx_cont : ∀ n, ContinuousOn (tx n) (Set.Ioi 0)
+  tx_nonneg : ∀ n K, 0 < K → 0 ≤ tx n K
+  tx_le : ∀ n K, 0 < K → tx n K ≤ lbar * E.Y K
+
+/-- **Production on every event tree, from technology and patience (PROVED).**
+One lower level `m` and one upper level `M` serve every finite tree, whatever
+its length, its chances, its levies and its closures. Capital at a node is at
+least `m` cut by `1 - δ` for each closure in the run before it. -/
+theorem tree_from_primitives.{w} [Nonempty I] (p : Prim E lbar) (r : RentHyp E rn)
+    (hδ : 0 < E.P.δ) (hδ1 : E.P.δ < 1) (hℓ : ∀ j, 0 < E.ℓ j) (hσ : ∀ j, 1 < E.σ j)
+    (h0 : Tendsto (fun K => E.Y K / K) (𝓝[>] 0) atTop)
+    (hinf : Tendsto (fun K => E.Y K / K) atTop (𝓝 0)) :
+    ∃ m M, 0 < m ∧ m ≤ E.P.K0 ∧ E.P.K0 ≤ M ∧
+      ∀ (Nd : Type w) [Fintype Nd] [DecidableEq Nd] (tr : CompleteLoopTree.Tree Nd)
+        (tx : Nd → ℝ → ℝ) (kap pr : Nd → ℝ), NodeData E lbar tr tx kap pr →
+        TreeSolved E rn tr tx kap pr (lowK E tr kap m) M := by
+  obtain ⟨m, M, e⟩ := tree_edges_exist p hδ hδ1 hℓ h0 hinf
+  refine ⟨m, M, e.m_pos, e.m_le, e.le_M, fun Nd _ _ tr tx kap pr h => ?_⟩
+  have f := run_floor (tr := tr) (kap := kap) p hδ1 e.m_pos e.m_le
+  have hpos := floorAt_pos p f
+  exact tree_range p r hδ1 hℓ hσ e f
+    { p_pos := h.p_pos
+      p_sum := h.p_sum
+      kap_nonneg := h.kap_nonneg
+      kap_le := h.kap_le
+      tx_cont := h.tx_cont
+      tx_nonneg := fun n K hK _ => h.tx_nonneg n K (lt_of_lt_of_le (hpos n) hK)
+      tx_le := fun n K hK _ => h.tx_le n K (lt_of_lt_of_le (hpos n) hK) }
+
+open CompleteLoopJoins CompleteLoopRationed CompleteLoopComputeRent in
+/-- The core's compute rent meets the conditions on rent. -/
+theorem rent_hyp [DecidableEq J] (h : Plain E lbar) : RentHyp E (rent E.P) where
+  nonneg := fun hK => rent_nonneg h.reg h.shares hK
+  le := fun hK => by rw [h.out]; exact rent_le h.reg h.shares hK
+  cont := rent_cont h.reg h.shares
+
+/-- **The rationed economy on every event tree (PROVED)**, with compute rent
+paid to claims. Output per unit of capital is a theorem here. -/
+theorem tree_from_plain.{w} [DecidableEq J] [Nonempty I] (h : Plain E lbar) (hδ1 : E.P.δ < 1)
+    (hℓ : ∀ j, 0 < E.ℓ j) (hσ : ∀ j, 1 < E.σ j) :
+    ∃ m M, 0 < m ∧ m ≤ E.P.K0 ∧ E.P.K0 ≤ M ∧
+      ∀ (Nd : Type w) [Fintype Nd] [DecidableEq Nd] (tr : CompleteLoopTree.Tree Nd)
+        (tx : Nd → ℝ → ℝ) (kap pr : Nd → ℝ), NodeData E lbar tr tx kap pr →
+        TreeSolved E (CompleteLoopJoins.rent E.P) tr tx kap pr (lowK E tr kap m) M :=
+  tree_from_primitives h.toPrim (rent_hyp h) h.δ_pos hδ1 hℓ hσ
+    (by rw [h.out]; exact outR_ratio_zero h.reg h.shares)
+    (by rw [h.out]; exact outR_ratio_inf h.reg h.shares)
 
 end Main
 

@@ -29,7 +29,9 @@ Labour is fixed here.
 
 namespace CompleteLoopComputeRent
 
-open DatedJointExistence CompleteLoopProduction CompleteLoopJoins CompleteLoopRationed Set
+open Set
+open DatedJointExistence EndogenousLoopClosure CompleteLoopProduction CompleteLoopJoins
+  CompleteLoopRationed
 
 variable {I κ J : Type*} [Fintype I] [Fintype κ] [Fintype J]
 
@@ -77,8 +79,8 @@ theorem slack_share {K : ℝ} (hK : 0 < K) (h : computeAt P K ≤ capTot P) :
   have h1 := Real.rpow_le_rpow (computeAt_pos hP hK).le h (by linarith [hP.γ_lt_one] : 0 ≤ 1 - P.γ)
   have h2 := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right h1
     (Real.rpow_nonneg (capTot_pos hP).le P.γ)) hu.le
+  rw [← cap_split hP] at h2
   rw [share_cap hP hK]
-  nth_rewrite 3 [cap_split hP]
   linarith
 
 theorem bind_share {K : ℝ} (hK : 0 < K) (h : capTot P ≤ computeAt P K) :
@@ -87,8 +89,8 @@ theorem bind_share {K : ℝ} (hK : 0 < K) (h : capTot P ≤ computeAt P K) :
   have h1 := Real.rpow_le_rpow (capTot_pos hP).le h (by linarith [hP.γ_lt_one] : 0 ≤ 1 - P.γ)
   have h2 := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right h1
     (Real.rpow_nonneg (capTot_pos hP).le P.γ)) hu.le
+  rw [← cap_split hP] at h2
   rw [share_cap hP hK]
-  nth_rewrite 3 [cap_split hP]
   linarith
 
 omit hP in
@@ -96,6 +98,7 @@ theorem computeAt_cont (hP : Regular P) : ContinuousOn (computeAt P) (Ioi 0) := 
   have hu : 0 < uc P := hP.unitCost_pos
   refine ContinuousOn.congr (f := fun K => P.γ * outY P K / uc P)
     ((continuousOn_const.mul (outY_contOn hP)).div_const _) fun K hK => ?_
+  show _ = P.γ * outY P K / uc P
   rw [share_demand hP hK]; field_simp
 
 section Market
@@ -180,7 +183,7 @@ theorem ratio_bind (hαγ : P.α + P.γ < 1) {K K' : ℝ} (hK : 0 < K) (hKK : K 
     rw [hKt, Real.mul_rpow (by linarith) hK.le]; ring
   have hcY := capY_pos hP hK
   have hB : t ^ P.α ≤ 1 + P.α * (t - 1) := by
-    have := Real.rpow_one_add_le_one_add_mul_self (s := t - 1) (by linarith) hα.le
+    have := rpow_one_add_le_one_add_mul_self (s := t - 1) (by linarith) hα.le
       hP.α_lt_one.le
     rwa [show 1 + (t - 1) = t by ring] at this
   rw [div_le_div_iff₀ hK' hK, hY, hKt]
