@@ -48,7 +48,7 @@ brings the stock back to one more administration and a reserve of `R`. With
 
 - **The bound on surges is needed, and it cannot hold on the tree with no last
   date.** There every shock has a chance after every history. Surges that pass
-  are the case for that tree. They are not in this file.
+  are the case for that tree. They are in `CompleteLoopRepairReserve`.
 - **A surge always closes financing for one date** when there is no reserve.
 - **The levy's size is a rule, not a vote**, and so is the reserve.
 - The other limits are those of `CompleteLoopVoteTight`.

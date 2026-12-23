@@ -22,6 +22,6 @@ financing open, even one that may take all of output.
 **Remaining gaps.**
 
 - The bound on surges cannot hold on the tree with no last date. Surges that pass are the case for that
-  tree. They are not in this file.
+  tree. They are in `CompleteLoopRepairReserve`.
 - Without a reserve a surge always closes financing for one date.
 - The levy's size and the reserve are a rule, not a vote.

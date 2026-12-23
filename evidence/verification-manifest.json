@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 1958,
-  "audited_endpoints": 20738,
+  "module_count": 1959,
+  "audited_endpoints": 20765,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -43230,9 +43230,9 @@
       "stage": "LOOP",
       "title": "The voted accounts at a node, on any tree",
       "source": "formal/CompleteLoopVoteNode.lean",
-      "source_sha256": "3581371fbd46deab4158847751353c0ee7b543977fa8e6c6b570c14051d89c5a",
+      "source_sha256": "1ff12d4dc0e4cea7416b75e759dbca27e413df07fc9d458a841d2a2fcb3aa95b",
       "audit_log": "evidence/axioms/CompleteLoopVoteNode.txt",
-      "audit_log_sha256": "00e90787bd9e55967e39f891cfa10c0510b6c0916c5e2cb1d31aa4703a6708f2",
+      "audit_log_sha256": "e8a6df3c16e9edeb7f79a7891663ef260543e787f52f4a5e1b5cc5aa9941a0b7",
       "audited_declarations": [
         "CompleteLoopVoteNode.kept_of_vote",
         "CompleteLoopVoteNode.voteAt_iff",
@@ -43244,6 +43244,7 @@
         "CompleteLoopVoteNode.node_chain",
         "CompleteLoopVoteNode.infinite_accounts",
         "CompleteLoopVoteNode.infinite_hours",
+        "CompleteLoopVoteNode.wear_kept",
         "CompleteLoopVoteNode.wear_witness"
       ],
       "lint_warnings": 0
@@ -43252,7 +43253,7 @@
       "stage": "LOOP",
       "title": "Surges in the cost of administration that last",
       "source": "formal/CompleteLoopRepairSurge.lean",
-      "source_sha256": "0e4c00075fcb4847d1c276e08183019c0d359eb9534c033b4f3ef97395df71d1",
+      "source_sha256": "ff09e50821f59eb2449c968f6ae14a124ee7a4dfcc71c2a1bb3d7f463fd2436e",
       "audit_log": "evidence/axioms/CompleteLoopRepairSurge.txt",
       "audit_log_sha256": "ff7a91dec227e5f33e79794d0b51e57faafdcbdf593d3e2be8347024d3a96356",
       "audited_declarations": [
@@ -43271,6 +43272,43 @@
         "CompleteLoopRepairSurge.onceP_once",
         "CompleteLoopRepairSurge.three_steps",
         "CompleteLoopRepairSurge.surge_witness"
+      ],
+      "lint_warnings": 0
+    },
+    "CompleteLoopRepairReserve": {
+      "stage": "LOOP",
+      "title": "Surges that pass, and what a reserve buys",
+      "source": "formal/CompleteLoopRepairReserve.lean",
+      "source_sha256": "62db5932f2b470ff4750d426f954c37aeacc54c4b8b519bbe32158edaf1d3f76",
+      "audit_log": "evidence/axioms/CompleteLoopRepairReserve.txt",
+      "audit_log_sha256": "6919fb574ffdb8505b7d11f16fcf28cf3efc6be152e5295f3433d3178ac7eece",
+      "audited_declarations": [
+        "CompleteLoopRepairReserve.billStep_zero",
+        "CompleteLoopRepairReserve.sameCharter_bill",
+        "CompleteLoopRepairReserve.bill_ledger",
+        "CompleteLoopRepairReserve.cost_bill",
+        "CompleteLoopRepairReserve.budget_bill",
+        "CompleteLoopRepairReserve.billAt_zero",
+        "CompleteLoopRepairReserve.billAt_charter",
+        "CompleteLoopRepairReserve.bill_open_iff",
+        "CompleteLoopRepairReserve.bill_cost",
+        "CompleteLoopRepairReserve.reserve_step",
+        "CompleteLoopRepairReserve.reserve_ceiling",
+        "CompleteLoopRepairReserve.reserve_buys",
+        "CompleteLoopRepairReserve.reserve_costs",
+        "CompleteLoopRepairReserve.reserve_covers",
+        "CompleteLoopRepairReserve.small_reserve_NEGATIVE",
+        "CompleteLoopRepairReserve.bill_chain",
+        "CompleteLoopRepairReserve.bill_lastFree",
+        "CompleteLoopRepairReserve.billLevy_lastFree",
+        "CompleteLoopRepairReserve.billLevy_last",
+        "CompleteLoopRepairReserve.votes_reserve",
+        "CompleteLoopRepairReserve.infinite_reserve",
+        "CompleteLoopRepairReserve.pP_law",
+        "CompleteLoopRepairReserve.eP_passing",
+        "CompleteLoopRepairReserve.reserve_choice",
+        "CompleteLoopRepairReserve.reserve_witness",
+        "CompleteLoopRepairReserve.infinite_reserve_witness"
       ],
       "lint_warnings": 0
     }

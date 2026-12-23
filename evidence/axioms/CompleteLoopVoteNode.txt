@@ -8,4 +8,5 @@
 'CompleteLoopVoteNode.node_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopVoteNode.infinite_accounts' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopVoteNode.infinite_hours' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopVoteNode.wear_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopVoteNode.wear_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -16,7 +16,7 @@ split and the share are on the ballot.
 | `node_chain` | The milestone chain less the ballots, and settlement with every use of the levy named. |
 | `infinite_accounts` | The tight levy with no last date. The stock never exceeds one administration. |
 | `infinite_hours` | The same with chosen hours. |
-| `wear_witness` | Plans on the infinite tree that keep the accounts, at yearly numbers with a cut that closes financing. |
+| `wear_kept`, `wear_witness` | Plans on the infinite tree that keep the accounts, at yearly numbers. In the second a cut closes financing. |
 
 **NEGATIVE.** `unowned_NEGATIVE`: drop the condition that claims add up, and goods do not balance
 wherever it fails.

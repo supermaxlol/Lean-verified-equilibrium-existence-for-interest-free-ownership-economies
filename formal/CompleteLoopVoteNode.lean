@@ -37,8 +37,8 @@ the ballot. No plan has to be best and no ballot has to be unbeaten.
 
 ## Witness and NEGATIVE
 
-- `wear_witness`: plans on the infinite tree that keep the accounts, at yearly
-  numbers with a cut that closes financing.
+- `wear_kept`, `wear_witness`: plans on the infinite tree that keep the accounts,
+  at yearly numbers. In the second a cut closes financing.
 - `unowned_NEGATIVE`: drop the condition that claims add up, and goods do not
   balance wherever it fails. `goods_gap` gives the exact amount.
 
@@ -398,35 +398,38 @@ section Witness
 open CompleteLoopTreeRangeWitness CompleteLoopTreeRangeInfiniteWitness CompleteLoopVoteTreeWitness
 
 /-- Capital and capacity that only wear out, with the levy on labour. -/
-noncomputable def wearZ : Plan (IHist Bool) := fun n =>
+noncomputable def wearZ {St : Type*} : Plan (IHist St) := fun n =>
   ![(1 - yearD.P.δ) ^ (n.1 + 1) * yearD.P.K0, (1 - yearD.dc) ^ (n.1 + 1) * capTot yearD.P, 0, 0]
 
 /-- The first household holds all claims and carries out what does not wear out. -/
-noncomputable def wearA : Fin 2 → IHist Bool → ℝ := fun j n =>
+noncomputable def wearA {St : Type*} : Fin 2 → IHist St → ℝ := fun j n =>
   (1 - yearD.P.δ) ^ (n.1 + 1) * (yearD.x0 j * yearD.P.K0)
 
 /-- The least capacity to carry out: what does not wear out. -/
-noncomputable def wearC : IHist Bool → ℝ := fun n => (1 - yearD.dc) ^ (n.1 + 1) * capTot yearD.P
+noncomputable def wearC {St : Type*} : IHist St → ℝ := fun n => (1 - yearD.dc) ^ (n.1 + 1) * capTot yearD.P
 
-/-- **Witness: such plans exist (PROVED).** Yearly numbers, a cut with chance
-`1/4` after every history, votes on the ballot's limits, and no last date. The
-first household holds all claims. Nobody saves beyond what does not wear out,
-and nothing is invested in capacity. All accounts hold at every node, and a cut
-closes financing. This is not an equilibrium. It shows only that the conditions
-of `infinite_accounts` can be met. -/
-theorem wear_witness :
-    InfAccounts shock canonicalInstitutionalState cutP yearD (1 / 10000) wearC wearZ wearA ∧
-      ∃ n, ¬ FinancingOpen (stateAt shock canonicalInstitutionalState
-        (tightRule canonicalInstitutionalState) (ihl n)) := by
-  have hv := canonical_institutional_viability
+/-- Yearly numbers on the tree with no last date, with any levies, closures and
+chances, and that least capacity. -/
+noncomputable def wearV {St : Type*} (lam kap pr : IHist St → ℝ) :
+    VTree (IHist St) (Fin 2) (Fin 1) (Fin 1) :=
+  { yearD with tr := itree St, lam := lam, kap := kap, pr := pr, cl := wearC }
+
+/-- **Plans that keep the accounts exist (PROVED)**, for any shocks and any
+levies up to 2% of output. The first household holds all claims. Nobody saves
+beyond what does not wear out, and nothing is invested in capacity. -/
+theorem wear_kept {St : Type*} [Nonempty St] {lam kap pr : IHist St → ℝ}
+    (hlam : ∀ n, lam n ≤ 1 / 50) :
+    Kept (wearV lam kap pr) wearZ wearA ∧ (∀ n, 0 < kN (wearV lam kap pr) plain wearZ n) ∧
+      (∀ n, 0 < cap (wearV lam kap pr) wearZ n) ∧
+      ∀ n, baseN (wearV lam kap pr) wearZ n ≤ topN (wearV lam kap pr) plain wearZ n := by
   have b := yearD_base
   have hd : 0 < 1 - yearD.P.δ := by linarith [b.δ_lt_one]
   have hc : 0 < 1 - yearD.dc := by linarith [b.dc_lt_one]
   have hK0 := b.reg.K0_pos
   have hC0 := capTot_pos b.reg
-  set V := tightInf shock canonicalInstitutionalState cutP yearD (1 / 10000) wearC with hV
-  have hpar : ∀ n : IHist Bool, (V.tr.par n = none ∧ n.1 = 0) ∨
-      ∃ m : IHist Bool, V.tr.par n = some m ∧ n.1 = m.1 + 1 := fun n => by
+  set V := wearV lam kap pr with hV
+  have hpar : ∀ n : IHist St, (V.tr.par n = none ∧ n.1 = 0) ∨
+      ∃ m : IHist St, V.tr.par n = some m ∧ n.1 = m.1 + 1 := fun n => by
     rcases hp : V.tr.par n with _ | m
     · exact .inl ⟨rfl, V.tr.rank_root n hp⟩
     · obtain ⟨s, rfl⟩ := CompleteLoopTreeRangeInfinite.ich_of_par hp
@@ -458,23 +461,14 @@ theorem wear_witness :
       rw [hC]; show (1 - yearD.dc) ^ (n.1 + 1) * _ - (1 - yearD.dc) * _ = 0; ring
     unfold baseN; rw [this, max_self, mul_zero]
   have hin : ∀ n, CompleteLoopVoteTree.Inner V n := fun n =>
-    ⟨CompleteLoopTreeRangeInfinite.ich n true, CompleteLoopTreeRangeInfinite.ipar_ich n true⟩
+    ⟨CompleteLoopTreeRangeInfinite.ich n (Classical.arbitrary St),
+      CompleteLoopTreeRangeInfinite.ipar_ich n _⟩
   have hi : ∀ n, iN V plain wearZ n = 0 := fun n => by
     have e : iN V plain wearZ n = baseN V wearZ n + wearZ n 3
       * (topN V plain wearZ n - baseN V wearZ n) := ite_eq_left (hin n)
     rw [e, hb0]
     show 0 + (0 : ℝ) * _ = 0
     ring
-  have hlam : ∀ n, 0 ≤ V.lam n ∧ V.lam n ≤ 1 / 50 := fun n => by
-    refine ⟨mul_nonneg (Nat.cast_nonneg _) (by norm_num), ?_⟩
-    have h1 : levyAt shock canonicalInstitutionalState (tightRule canonicalInstitutionalState)
-        (ihl n) ≤ 200 := by
-      show (if _ then 2 * 100 else 100) ≤ 200
-      split_ifs <;> norm_num
-    have h2 : (levyAt shock canonicalInstitutionalState (tightRule canonicalInstitutionalState)
-        (ihl n) : ℝ) ≤ 200 := by exact_mod_cast h1
-    show _ * (1 / 10000 : ℝ) ≤ _
-    linarith
   have hY : ∀ n, 0 < yN V plain wearZ n := fun n => b.mreg.Y_pos (hCp n) (hKp n)
   have hr : ∀ n, 0 ≤ rnN V plain wearZ n := fun n => b.mreg.rn_nonneg (hCp n) (hKp n)
   have ha0 : ∀ j n, 0 ≤ ain (frame V fun j => crraUtility (V.σ j)) j (wearA j) n := fun j n => by
@@ -501,7 +495,8 @@ theorem wear_witness :
           have := b.wage_ok
           have h5 : yearD.tlo = 0 := rfl
           rw [h5] at this
-          linarith [(hlam n).2]
+          have h6 : V.lam n ≤ 1 / 50 := hlam n
+          linarith
         have h4 := mul_le_mul_of_nonneg_right h1 (ha0 j n)
         show 0 < capI V plain wearZ n / kN V plain wearZ n * _ + V.ℓ j * wgN V plain wearZ n - wearA j n
         rw [hstep j n]; linarith
@@ -517,15 +512,41 @@ theorem wear_witness :
         ring
       split_mem := fun n => ⟨le_rfl, zero_le_one⟩
       share_mem := fun n => ⟨le_rfl, zero_le_one⟩ }
-  refine ⟨infinite_accounts b (by norm_num) hv canonical_tight.1 (fun s => by cases s <;> decide)
-    (fun h s => by cases s <;> norm_num [cutP]) (by rw [canonical_tight.2]; norm_num) hk hKp hCp
-    fun n => ?_, ⟨CompleteLoopTreeRangeInfinite.ich ⟨0, Fin.elim0⟩ true, ?_⟩⟩
-  · rw [hb0]
-    exact le_min (hr n) (mul_nonneg b.bc_pos.le (le_max_left _ _))
-  · have h1 := first_cut (T := 1) le_rfl
-    rw [state_lastFree (T := 1) [true] le_rfl] at h1
-    rw [ihl_ich]
-    exact h1
+  exact ⟨hk, hKp, hCp, fun n => by
+    rw [hb0]; exact le_min (hr n) (mul_nonneg b.bc_pos.le (le_max_left _ _))⟩
+
+/-- **Witness: such plans exist (PROVED).** Yearly numbers, a cut with chance
+`1/4` after every history, votes on the ballot's limits, and no last date. The
+first household holds all claims. Nobody saves beyond what does not wear out,
+and nothing is invested in capacity. All accounts hold at every node, and a cut
+closes financing. This is not an equilibrium. It shows only that the conditions
+of `infinite_accounts` can be met. -/
+theorem wear_witness :
+    InfAccounts shock canonicalInstitutionalState cutP yearD (1 / 10000) wearC wearZ wearA ∧
+      ∃ n, ¬ FinancingOpen (stateAt shock canonicalInstitutionalState
+        (tightRule canonicalInstitutionalState) (ihl n)) := by
+  have hv := canonical_institutional_viability
+  obtain ⟨h1, h2, h3, h4⟩ := wear_kept (St := Bool)
+    (lam := fun n => levyAt shock canonicalInstitutionalState
+      (tightRule canonicalInstitutionalState) (ihl n) * (1 / 10000))
+    (kap := fun n => switchAt shock canonicalInstitutionalState
+      (tightRule canonicalInstitutionalState) (ihl n))
+    (pr := fun n => histProb cutP (ihl n)) fun n => by
+      have h1 : levyAt shock canonicalInstitutionalState (tightRule canonicalInstitutionalState)
+          (ihl n) ≤ 200 := by
+        show (if _ then 2 * 100 else 100) ≤ 200
+        split_ifs <;> norm_num
+      have h2 : (levyAt shock canonicalInstitutionalState (tightRule canonicalInstitutionalState)
+          (ihl n) : ℝ) ≤ 200 := by exact_mod_cast h1
+      linarith
+  refine ⟨infinite_accounts yearD_base (by norm_num) hv canonical_tight.1
+    (fun s => by cases s <;> decide) (fun h s => by cases s <;> norm_num [cutP])
+    (by rw [canonical_tight.2]; norm_num) h1 h2 h3 h4,
+    ⟨CompleteLoopTreeRangeInfinite.ich ⟨0, Fin.elim0⟩ true, ?_⟩⟩
+  have h1 := first_cut (T := 1) le_rfl
+  rw [state_lastFree (T := 1) [true] le_rfl] at h1
+  rw [ihl_ich]
+  exact h1
 
 end Witness
 
@@ -541,4 +562,5 @@ end CompleteLoopVoteNode
 #print axioms CompleteLoopVoteNode.node_chain
 #print axioms CompleteLoopVoteNode.infinite_accounts
 #print axioms CompleteLoopVoteNode.infinite_hours
+#print axioms CompleteLoopVoteNode.wear_kept
 #print axioms CompleteLoopVoteNode.wear_witness
