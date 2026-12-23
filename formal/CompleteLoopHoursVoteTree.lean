@@ -18,6 +18,15 @@ open DatedJointExistence EndogenousLoopClosure CompleteLoopProduction CompleteLo
   CompleteLoopVoteBallot CompleteLoopRationed CrraGeneralSigma
 open CompleteLoopTreeRange (flat flat_cont flat_mono flat_sconc flat_eq flat_le exists_low
   exists_pos_le Btop_nonneg)
+open CompleteLoopVoteTreeRange (Base full full_prim least_output demand_top read_eq TreeOK)
+open CompleteLoopNodeRange (FamOn FamNums readK row family_range euler_numbers)
+open CompleteLoopCapitalRange (Prim)
+open CompleteLoopTreeRange (child_growth)
+open CompleteLoopHours CompleteLoopHoursMarket
+open CompleteLoopHoursLasts (Ls low phi eD Wears claims_hold)
+open CompleteLoopHoursScarce (pw demS)
+
+universe w
 
 variable {Nd I κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J]
 
@@ -1013,5 +1022,215 @@ theorem heldT_exists [Nonempty Nd] (h : VHypT V lbar M ch ψ) (g : Moves V p om)
   exact ⟨MM, z, a z, hz, voteEqT_of_slopes h g hℓ hz (hbest z hz) e0 e1 hs⟩
 
 end Exists
+
+/-! ## The range of capital -/
+
+section Range
+
+/-- The economy with full output, at the lightest levy on wages. -/
+noncomputable def fullT (D : VData I κ J) (c : ℝ) : CompleteLoopOneChain.Econ I κ J :=
+  { full D with Y := fun K => c * D.prod.top K }
+
+theorem fullT_prim {D : VData I κ J} {lbar c : ℝ} (b : Base D lbar) (hc : 0 < c) :
+    Prim (fullT D c) 0 :=
+  { full_prim b with
+    Y_pos := fun hK => mul_pos hc ((full_prim b).Y_pos hK)
+    Y_mono := fun hK hKK => mul_le_mul_of_nonneg_left ((full_prim b).Y_mono hK hKK) hc.le
+    Y_cont := continuousOn_const.mul (full_prim b).Y_cont
+    Y_anti := fun {K K'} hK hKK => by
+      show c * D.prod.top K' / K' ≤ c * D.prod.top K / K
+      rw [mul_div_assoc, mul_div_assoc]
+      exact mul_le_mul_of_nonneg_left ((full_prim b).Y_anti hK hKK) hc.le }
+
+/-- **The capital range when the split moves hours (PROVED).** -/
+theorem rangeT [Nonempty I] {D : VData I κ J} {lbar q p om : ℝ} (b : Base D lbar)
+    (hsh : D.prod.α + D.prod.γ + D.prod.ω = 1) (hp : 0 < p) (hom : 0 < om) (hom1 : om ≤ 1)
+    (hq : 0 < q) (hq1 : q ≤ 1) (k : ℕ) :
+    ∃ m1 M, 0 < m1 ∧ m1 ≤ D.P.K0 ∧ D.P.K0 ≤ M ∧ ∀ m, 0 < m → m ≤ m1 →
+      ∀ (Nd : Type w) [Fintype Nd] [DecidableEq Nd] (V : VTree Nd I κ J) (ch MM : ℝ) (z : Plan Nd)
+        (a : I → Nd → ℝ),
+        V.toVData = D → VHypT V lbar M ch (fun _ => m * (1 - D.P.δ) ^ k) →
+        (∀ n, row V.tr V.kap n ≤ k) →
+        (∀ n, (∃ c, V.tr.par c = some n) →
+          ∑ c ∈ univ.filter (fun c => V.tr.par c = some n), V.pr c = V.pr n) →
+        q * D.prod.D (m * (1 - D.P.δ) ^ k) ≤ capTot D.P →
+        (∀ n, q * D.prod.D (m * (1 - D.P.δ) ^ k) ≤ V.cl n) → z ∈ ZBox V MM ch →
+        VoteEqT (simV V p lbar) om V (hold (fun _ => m * (1 - D.P.δ) ^ k) M) z a →
+        ∀ n, Inner V n → m * (1 - D.P.δ) ^ k ≤ z n 0 ∧ z n 0 ≤ M := by
+  have hd : 0 < 1 - D.P.δ := by linarith [b.δ_lt_one]
+  have hd1 : 1 - D.P.δ ≤ 1 := by linarith [b.δ_pos]
+  have hs := pow_pos hd k
+  have hs1 : (1 - D.P.δ) ^ k ≤ 1 := pow_le_one₀ hd.le hd1
+  have htb : 0 ≤ (1 - D.tlo) * lbar :=
+    mul_nonneg (sub_nonneg.mpr (b.tlo_le.trans b.thi_le_one)) b.lbar_nonneg
+  have hg0 : 0 < D.prod.ω - (1 - D.tlo) * lbar := by linarith [b.wage_ok]
+  set F := ph p D.prod.ω ((1 - D.tlo) * lbar) 0 with hF
+  have hF1 : 1 ≤ F := Real.one_le_rpow (by rw [le_div_iff₀ hg0]; linarith) hp.le
+  have hF0 : 0 < F := one_pos.trans_le hF1
+  have ha : 0 < D.prod.α - D.thi * lbar := by linarith [b.cap_ok]
+  have hw : 0 < om * (D.prod.ω - (1 - D.tlo) * lbar) := mul_pos hom hg0
+  have haw : D.prod.α - D.thi * lbar + om * (D.prod.ω - (1 - D.tlo) * lbar) < 1 := by
+    have h1 := mul_nonneg (b.tlo_nonneg.trans b.tlo_le) b.lbar_nonneg
+    have h2 := mul_le_of_le_one_left hg0.le hom1
+    linarith [b.mreg.γ_pos]
+  have hqs := mul_pos hq hs
+  have hη0 := Real.rpow_pos_of_pos hqs D.prod.g
+  have hη1 : (q * (1 - D.P.δ) ^ k) ^ D.prod.g ≤ 1 :=
+    Real.rpow_le_one hqs.le ((mul_le_of_le_one_left hs.le hq1).trans hs1)
+      (b.mreg.γ_pos.le.trans b.mreg.γ_le_g)
+  have hη := div_pos hη0 hF0
+  have hη2 : (q * (1 - D.P.δ) ^ k) ^ D.prod.g / F ≤ 1 := by
+    rw [div_le_one hF0]; exact hη1.trans hF1
+  have hdiv : ∀ K, F * D.prod.top K / K = F * (D.prod.top K / K) := fun K => mul_div_assoc _ _ _
+  have hz0 : Tendsto (fun K => F * D.prod.top K / K) (𝓝[>] 0) atTop :=
+    (b.top.zero.const_mul_atTop hF0).congr fun K => (hdiv K).symm
+  have hzi : Tendsto (fun K => F * D.prod.top K / K) atTop (𝓝 0) := by
+    have := b.top.inf.const_mul F
+    rw [mul_zero] at this
+    exact this.congr fun K => (hdiv K).symm
+  obtain ⟨m1, M, h1, h2, h3, hall⟩ := family_range (fullT_prim b hF0) ha hw haw hη hη2 b.δ_pos
+    b.δ_lt_one hz0 hzi k
+  refine ⟨m1, M, h1, h2, h3, fun m hm hmm Nd _ _ V ch MM z a hV h hrow hsum hroot hcl hz hv n hn => ?_⟩
+  subst hV
+  have g : Moves V p om := ⟨hsh, hp, hom, hom1⟩
+  have hread := read_eq h hv.clear
+  have hψ : ∀ n, m * (1 - V.P.δ) ^ k ≤ m * (1 - V.P.δ) ^ row V.tr V.kap n := fun n =>
+    mul_le_mul_of_nonneg_left (pow_le_pow_of_le_one hd.le hd1 (hrow n)) hm.le
+  have hcapq : ∀ n, q * V.prod.D ((1 - V.P.δ) ^ k * m) ≤ cap V z n := fun n => by
+    rw [mul_comm _ m]
+    unfold cap
+    rcases V.tr.par n with _ | i
+    · exact hroot
+    · exact (hcl i).trans (hz i).2.1.1
+  set ρ := hold (fun _ : Nd => m * (1 - V.P.δ) ^ k) M with hρ
+  have hread' : ∀ n, readK (fullT V.toVData F) V.tr (fun _ => m * (1 - V.P.δ) ^ k) M
+      (fun n => ∑ j, a j n) n = kN V ρ z n := hread
+  have hA : FamOn (fullT V.toVData F) V.x0 V.tr V.kap V.pr (V.prod.α - V.thi * lbar)
+      (om * (V.prod.ω - (1 - V.tlo) * lbar)) ((q * (1 - V.P.δ) ^ k) ^ V.prod.g / F) m M
+      (fun _ => m * (1 - V.P.δ) ^ k) (fun n => m * (1 - V.P.δ) ^ row V.tr V.kap n)
+      (yT (simV V p lbar) V ρ z) (numsT (simV V p lbar) om V ρ z).1
+      (numsT (simV V p lbar) om V ρ z).2 a :=
+    { x0_nonneg := h.x0_nonneg
+      x0_sum := h.x0_sum
+      θ_pos := fun _ => mul_pos hm hs
+      θ_le := hψ
+      open_or := h.kap_open
+      p_pos := h.pr_pos
+      p_sum := hsum
+      best := hv.best
+      nums :=
+        { out := fun n x hx _ hxK hxm => by
+            rw [hread'] at hxK
+            show _ / F * (F * V.prod.top x) ≤ _
+            rw [show (q * (1 - V.P.δ) ^ k) ^ V.prod.g / F * (F * V.prod.top x)
+              = (q * (1 - V.P.δ) ^ k) ^ V.prod.g * V.prod.top x by field_simp]
+            exact (least_output b.mreg b.top hx hxK hxm hq hq1 hs hs1 (hcapq n)).trans
+              (yT_low h g hz n).1
+          ret := fun n => by
+            rw [hread']
+            have hK := kN_pos h z n
+            show _ + (1 - V.P.δ) ≤ capT (simV V p lbar) V _ z n / kN V _ z n
+            rw [le_div_iff₀ hK, add_mul, div_mul_cancel₀ _ hK.ne']
+            exact (incomes_low h g hz n).1
+          wage := fun j n => mul_le_mul_of_nonneg_left (by
+            have := (incomes_low h g hz n).2.1
+            rw [mul_assoc]; exact this) (h.ℓ_nonneg j)
+          pay := fun j n => by
+            rw [hread']
+            have hK := kN_pos h z n
+            obtain ⟨i1, -, i3, -, -⟩ := incomes_low h g hz n
+            obtain ⟨-, hY, hY2⟩ := yT_low h g hz n
+            have h5 : 0 ≤ (V.prod.α - V.thi * lbar) * yT (simV V p lbar) V ρ z n :=
+              mul_nonneg ha.le hY.le
+            have h6 := mul_nonneg hd.le hK.le
+            refine mul_le_mul_of_nonneg_left ?_ (h.ℓ_nonneg j)
+            show wgT (simV V p lbar) om V ρ z n
+              ≤ F * V.prod.top (kN V ρ z n) + (1 - V.P.δ) * kN V ρ z n
+            have hY3 : yT (simV V p lbar) V ρ z n ≤ F * V.prod.top (kN V ρ z n) := hY2
+            linarith
+          goods := fun n => by
+            rw [hread']
+            have hK := kN_pos h z n
+            obtain ⟨-, -, i3, -, -⟩ := incomes_low h g hz n
+            have hY3 : yT (simV V p lbar) V ρ z n ≤ F * V.prod.top (kN V ρ z n) :=
+              (yT_low h g hz n).2.2
+            show capT (simV V p lbar) V ρ z n / kN V ρ z n * kN V ρ z n
+              + ∑ j, V.ℓ j * wgT (simV V p lbar) om V ρ z n
+              ≤ F * V.prod.top (kN V ρ z n) + (1 - V.P.δ) * kN V ρ z n
+            rw [div_mul_cancel₀ _ hK.ne', ← sum_mul, h.ℓ_sum, one_mul]
+            linarith } }
+  have h4 := hall m hm hmm Nd V.tr V.x0 V.kap V.pr _ _ _ _ a hrow hA n hn
+  rw [hv.clear n]
+  exact ⟨(hψ n).trans h4.1, h4.2⟩
+
+end Range
+
+/-! ## The same equilibrium under another reading and technology -/
+
+/-- **An equilibrium only sees the values it uses (PROVED).** Two readings and
+two technologies that agree at the capital in force, at every split of the
+ballot and at every capacity the ballot on investment can reach, have the
+same vote equilibria. -/
+theorem voteEqT_congr [Fintype Nd] {V : VTree Nd I κ J} {T T' : Tech} {om : ℝ} {ρ ρ' : Nd → ℝ → ℝ}
+    {z : Plan Nd} {a : I → Nd → ℝ} (hk : kN V ρ z = kN V ρ' z)
+    (hD : ∀ n, Inner V n → ρ n (z n 0) = ρ' n (z n 0))
+    (hY : ∀ n, ∀ s ∈ Set.Icc V.tlo V.thi,
+      T.Y ((1 - s) * V.lam n) (cap V z n) (kN V ρ' z n)
+          = T'.Y ((1 - s) * V.lam n) (cap V z n) (kN V ρ' z n) ∧
+        T.rn ((1 - s) * V.lam n) (cap V z n) (kN V ρ' z n)
+          = T'.rn ((1 - s) * V.lam n) (cap V z n) (kN V ρ' z n))
+    (hI : ∀ n k, V.tr.par k = some n → ∀ θ ∈ Set.Icc (0 : ℝ) 1,
+      T.Y ((1 - z k 2) * V.lam k) (capThT T V ρ z n θ) (kN V ρ' z k)
+          = T'.Y ((1 - z k 2) * V.lam k) (capThT T V ρ z n θ) (kN V ρ' z k) ∧
+        T.rn ((1 - z k 2) * V.lam k) (capThT T V ρ z n θ) (kN V ρ' z k)
+          = T'.rn ((1 - z k 2) * V.lam k) (capThT T V ρ z n θ) (kN V ρ' z k))
+    (hv : VoteEqT T om V ρ z a) : VoteEqT T' om V ρ' z a := by
+  have hy : yT T V ρ z = yT T' V ρ' z := by
+    funext n; unfold yT; rw [hk]; exact (hY n _ (hv.split_mem n)).1
+  have hr : rT T V ρ z = rT T' V ρ' z := by
+    funext n; unfold rT; rw [hk]; exact (hY n _ (hv.split_mem n)).2
+  have hs : spT T V ρ z = spT T' V ρ' z := by
+    funext n θ
+    unfold spT
+    by_cases hi : Inner V n
+    · simp only [ite_eq_left hi]
+      unfold topT; rw [hr, hD n hi]
+    · simp only [ite_eq_right hi]
+  have hi : iT T V ρ z = iT T' V ρ' z := by funext n; unfold iT; rw [hs]
+  have hc : capT T V ρ z = capT T' V ρ' z := by funext n; unfold capT; rw [hk, hi, hy, hr]
+  have hw : wgT T om V ρ z = wgT T' om V ρ' z := by funext n; unfold wgT; rw [hy]
+  have hn : numsT T om V ρ z = numsT T' om V ρ' z := by unfold numsT; rw [hk, hc, hw]
+  have hx : xN V ρ z a = xN V ρ' z a := by funext n j; unfold xN; rw [hk]
+  have ho : capOutT T V ρ z = capOutT T' V ρ' z := by funext n; unfold capOutT; rw [hi]
+  have ht : capThT T V ρ z = capThT T' V ρ' z := by funext n θ; unfold capThT; rw [hs]
+  have h1 : ∀ n, ∀ s ∈ Set.Icc V.tlo V.thi, ySplitT T om V ρ z a n s = ySplitT T' om V ρ' z a n s :=
+      fun n s hs' => by
+    have e : ∀ j, ∀ t ∈ Set.Icc V.tlo V.thi, incT T om V ρ z a j n t (cap V z n)
+        = incT T' om V ρ' z a j n t (cap V z n) := fun j t ht' => by
+      unfold incT; rw [hk, hx, (hY n t ht').1, (hY n t ht').2]
+    funext j k
+    unfold ySplitT
+    rw [hn, e j s hs', e j _ (hv.split_mem n)]
+  have h2 : ∀ n, ∀ θ ∈ Set.Icc (0 : ℝ) 1, yInvT T om V ρ z a n θ = yInvT T' om V ρ' z a n θ :=
+      fun n θ hθ => by
+    have e : ∀ j k, V.tr.par k = some n → ∀ t ∈ Set.Icc (0 : ℝ) 1,
+        incT T om V ρ z a j k (z k 2) (capThT T V ρ z n t)
+          = incT T' om V ρ' z a j k (z k 2) (capThT T' V ρ' z n t) := fun j k hkn t ht' => by
+      rw [← ht]
+      unfold incT; rw [hk, hx, (hI n k hkn t ht').1, (hI n k hkn t ht').2]
+    funext j k
+    unfold yInvT
+    rw [hn, hx, hi, hs]
+    by_cases hkn : V.tr.par k = some n
+    · rw [ite_eq_left hkn, ite_eq_left hkn, e j k hkn θ hθ, e j k hkn _ (hv.share_mem n)]
+    · rw [ite_eq_right hkn, ite_eq_right hkn]
+  have hm : ∀ n y', MovesT T om V ρ z a n y' → MovesT T' om V ρ' z a n y' := fun n y' hh => by
+    unfold MovesT at hh ⊢; rwa [← hx, ← hn]
+  have hm' : ∀ n y', MovesT T' om V ρ' z a n y' → MovesT T om V ρ z a n y' := fun n y' hh => by
+    unfold MovesT at hh ⊢; rwa [hx, hn]
+  refine ⟨fun j => hn ▸ hv.best j, hv.clear, fun n => ho ▸ hv.build n, hv.split_mem, hv.share_mem,
+    fun n s hs' hh => hv.split_unbeaten n s hs' ?_, fun n θ hθ hh => hv.invest_unbeaten n θ hθ ?_⟩
+  · rw [h1 n s hs']; exact hm' n _ hh
+  · rw [h2 n θ hθ]; exact hm' n _ hh
 
 end CompleteLoopHoursVoteTree
