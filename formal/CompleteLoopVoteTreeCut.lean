@@ -474,7 +474,7 @@ the economy cut at `T` the votes read by `vOf` give an economy of the family
 whose finite-date equilibrium is the vote equilibrium's plans, with utility
 flattened below some `δ ≤ 1/(T+1)`. -/
 theorem cuts_finEq [DecidableEq S] [Nonempty I] {W : VInf S I κ J} {lbar : ℝ}
-    {k : ℕ} (hb : VoteBase W.toVData lbar) (h : InfOK W lbar k) :
+    {k : ℕ} (hb : VoteBase W.toVData lbar) (h : InfOK W lbar k) (hℓ : ∀ j, 0 < W.ℓ j) :
     ∃ m0 M c cT ch, 0 < m0 ∧ m0 ≤ W.P.K0 ∧ W.P.K0 ≤ M ∧ 0 < c ∧ c ≤ cT ∧
       (∀ j, 0 < yLow W.toVData lbar m0 c j) ∧
       ∀ T : ℕ, ∃ (z : Plan (Hist S T)) (a : I → Hist S T → ℝ) (δ : ℝ), 0 < δ ∧ δ ≤ 1 / (T + 1) ∧
@@ -483,7 +483,7 @@ theorem cuts_finEq [DecidableEq S] [Nonempty I] {W : VInf S I κ J} {lbar : ℝ}
         FinEq ((W.fam cT).at (W.vOf T cT (W.rTop m0 M) (W.yTop M) (yLow W.toVData lbar m0 c)
           (W.zlo m0 cT) (W.zhi M ch) z)) T δ (fun n => z n 0) a := by
   obtain ⟨m0, M, c, cT, ch, h1, h2, h3, h4, h5, h6, hV⟩ := votes_consumption_floor.{u} hb k
-  refine ⟨m0, M, c, cT, ch, h1, h2, h3, h4, h5, h6, fun T => ?_⟩
+  refine ⟨m0, M, c, cT, ch, h1, h2, h3, h4, h5, fun j => h6 j (hℓ j), fun T => ?_⟩
   obtain ⟨hyp, ⟨z, a, hv, hs, hr⟩, hnb⟩ :=
     hV (Hist S T) (W.cut T cT) rfl rfl (cut_ok h T cT) (root_sum h T cT)
   have hn := hnb z a hv hr
@@ -790,7 +790,8 @@ theorem full_hyp [Fintype S] (h : InfOK W lbar k) {cT M ch m0 : ℝ}
     work_nonneg := h0.work_nonneg
     work_sum := h0.work_sum
     σ_gt_one := h0.σ_gt_one
-    ℓ_pos := h0.ℓ_pos
+    ℓ_nonneg := h0.ℓ_nonneg
+    able := h0.able
     ℓ_sum := h0.ℓ_sum
     δ_nonneg := h0.δ_nonneg
     lam_nonneg := h.lam_nonneg
@@ -855,7 +856,7 @@ node by node; the limit keeps the band, every household's limits, positive
 consumption and catching up, the claims adding up to capital, the build law
 and the ranges. -/
 theorem limit_core [DecidableEq S] [Nonempty S] [Nonempty I] (hb : VoteBase W.toVData lbar)
-    (h : InfOK W lbar k) :
+    (h : InfOK W lbar k) (hℓ : ∀ j, 0 < W.ℓ j) :
     ∃ (m0 M c cT ch : ℝ) (zT : ∀ T, Plan (Hist S T)) (aT : ∀ T, I → Hist S T → ℝ) (φ : ℕ → ℕ)
       (z : Plan (IHist S)) (a : I → IHist S → ℝ),
       0 < m0 ∧ m0 ≤ M ∧ 0 < c ∧ c ≤ cT ∧ StrictMono φ ∧
@@ -869,7 +870,7 @@ theorem limit_core [DecidableEq S] [Nonempty S] [Nonempty I] (hb : VoteBase W.to
       (∀ i, W.zlo m0 cT i ≤ W.zhi M ch i) ∧ z ∈ ZBox (W.full cT) M ch ∧
       VHypT (W.full cT) lbar M ch (fun _ => m0) ∧
       (∀ n i, z n i ∈ Set.Icc (W.zlo m0 cT i) (W.zhi M ch i)) := by
-  obtain ⟨m0, M, c, cT, ch, h1, h2, h3, h4, h5, h6, hT⟩ := cuts_finEq hb h
+  obtain ⟨m0, M, c, cT, ch, h1, h2, h3, h4, h5, h6, hT⟩ := cuts_finEq hb h hℓ
   choose zT aT δT hδ hδle hyp hv hs hnb hfe using hT
   set yl := yLow W.toVData lbar m0 c
   set rT := W.rTop m0 M
@@ -1588,7 +1589,7 @@ theorem inc_le' (hcap : ∀ n, z n 1 = capOut V (hold ψ M) z n) {n k : Nd}
   rw [e]
   have hcoef : 0 ≤ xN V (hold ψ M) z a k j * ((V.prod.α - z k 2 * V.lam k) + V.prod.γ)
       + V.ℓ j * (V.prod.ω - (1 - z k 2) * V.lam k) :=
-    add_nonneg (mul_nonneg hx (by linarith [hP.γ_pos])) (mul_nonneg (h.ℓ_pos j).le hc2.le)
+    add_nonneg (mul_nonneg hx (by linarith [hP.γ_pos])) (mul_nonneg (h.ℓ_nonneg j) hc2.le)
   have h1 := mul_le_mul_of_nonneg_left hY hcoef
   refine (sub_le_sub_right h1 _).trans (le_of_eq ?_)
   unfold mInc; ring
@@ -1722,11 +1723,12 @@ the build law; the split and the share are in their ranges; and no decisive
 coalition gains from another split or another investment share at any node.
 Capital stays in one band `[m0, M]` and capacity carried out in `[cT, ch]`. -/
 theorem vote_equilibrium_no_last_date [Fintype S] [DecidableEq S] [Nonempty S] [Nonempty I]
-    {W : VInf S I κ J} {lbar : ℝ} {k : ℕ} (hb : VoteBase W.toVData lbar) (h : InfOK W lbar k) :
+    {W : VInf S I κ J} {lbar : ℝ} {k : ℕ} (hb : VoteBase W.toVData lbar) (h : InfOK W lbar k)
+    (hℓ : ∀ j, 0 < W.ℓ j) :
     ∃ (m0 M cT ch : ℝ) (z : Plan (IHist S)) (a : I → IHist S → ℝ), 0 < m0 ∧ 0 < cT ∧
       W.VoteEq cT z a ∧ (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧ (∀ n, cT ≤ z n 1 ∧ z n 1 ≤ ch) := by
   obtain ⟨m0, M, c, cT, ch, zT, aT, φ, z, a, h1, -, h4, h5, hφ, hT, hzl, hal, hA, hband, hmem,
-    hlohi, hzB, hfull, hzbox⟩ := limit_core hb h
+    hlohi, hzB, hfull, hzbox⟩ := limit_core hb h hℓ
   have hS := slopes_of_limit h1 hφ hT hzl hal hA hband hmem hlohi hzB hfull hzbox
   exact ⟨m0, M, cT, ch, z, a, h1, h4.trans_le h5,
     { toAlloc := hA
@@ -1759,7 +1761,7 @@ dates has a vote equilibrium with no last date. -/
 theorem no_last_date_witness : ∃ (m0 M cT ch : ℝ) (z : Plan (IHist Unit))
     (a : Fin 2 → IHist Unit → ℝ), 0 < m0 ∧ 0 < cT ∧ wW.VoteEq cT z a ∧
       (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧ (∀ n, cT ≤ z n 1 ∧ z n 1 ≤ ch) :=
-  vote_equilibrium_no_last_date (W := wW) yearD_base wW_ok
+  vote_equilibrium_no_last_date (W := wW) yearD_base wW_ok fun _ => by show (0 : ℝ) < 1 / 2; norm_num
 
 end Witness
 
