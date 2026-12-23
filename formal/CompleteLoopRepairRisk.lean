@@ -118,6 +118,12 @@ financing is closed until a later levy covers the cost again.
   one is less patient. No statement here says that claims stay nonnegative.
   A check on paper says that the less patient household ends in debt. The
   tree economy rules debt out in each household's own choice.
+- **Compute's rent goes to nobody in `risk_chain`.** When compute capacity is
+  short, its price is above its running cost. The single chain counts the
+  whole price as goods used up, so the rent leaves the economy. Goods balance
+  as written holds, but goods are lost exactly when compute is scarce.
+  `CompleteLoopTreeEconomy.goods_core` closes this on the event tree by paying
+  the rent to the owners.
 - The levy rule is given. Votes are to set it.
 - In `risk_chain` the levy plan depends on the date only. A levy that reacts
   to past shocks moves net wages with them, and so needs the event tree too.
