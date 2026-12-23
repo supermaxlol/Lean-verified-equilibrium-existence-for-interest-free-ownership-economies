@@ -152,12 +152,12 @@ closure limit not depend on income (`κ n` is `0` or `1`). Then every
 feasible plan `b` with positive consumption in the new economy gains, in
 the catching-up sense, at most the change in income valued at `j`'s own
 marginal utility under `a`: `Σ π(n) u'(c_a(n)) g(n)`. Utility needs only a
-supergradient `du`, continuous at positive consumption. -/
+supergradient `du`, continuous at `a`'s consumption where income changes. -/
 theorem gain_bound {E : TreeEcon (IHist S) I} {X : IHist S → ℝ} {j : I} {a g : IHist S → ℝ}
     {N0 : ℕ} {du : ℝ → ℝ}
     (hπ : ∀ n, 0 < E.π j n) (hκ0 : ∀ n, 0 ≤ E.κ n)
     (hsg : ∀ c, 0 < c → ∀ x, 0 < x → E.u j x ≤ E.u j c + du c * (x - c))
-    (hdu : ∀ c, 0 < c → ContinuousAt du c)
+    (hdu : ∀ n : IHist S, n.1 < N0 → ContinuousAt du (cnsA E X j a n))
     (hg0 : ∀ n : IHist S, N0 ≤ n.1 → g n = 0)
     (hgk : ∀ n, 0 < g n → E.κ n = 0 ∨ E.κ n = 1)
     (ha : Feasible E X j a) (hapos : ∀ n, 0 < cnsA E X j a n)
@@ -178,8 +178,8 @@ theorem gain_bound {E : TreeEcon (IHist S) I} {X : IHist S → ℝ} {j : I} {a g
     exact this.mono_left nhdsWithin_le_nhds
   have hErrt : Tendsto Err (𝓝[>] 0)
       (𝓝 (dsum N0 (fun n => E.π j n * (du (cnsA E X j a n) * g n)))) :=
-    dsum_tend fun n _ => tendsto_const_nhds.mul
-      (((hdu _ (hapos n)).tendsto.comp (hcz0 n)).mul tendsto_const_nhds)
+    dsum_tend fun n hn => tendsto_const_nhds.mul
+      (((hdu n hn).tendsto.comp (hcz0 n)).mul tendsto_const_nhds)
   have hposev : ∀ᶠ t in 𝓝[>] 0, ∀ n : IHist S, n.1 < N0 → 0 < cz t n :=
     eventually_all_depth fun n _ => (hcz0 n).eventually (lt_mem_nhds (hapos n))
   have hlt1 : ∀ᶠ t in 𝓝[>] (0 : ℝ), t < 1 :=
@@ -263,8 +263,7 @@ theorem gain_bound {E : TreeEcon (IHist S) I} {X : IHist S → ℝ} {j : I} {a g
     nlinarith
   have : valN (incomeUp E j g) X j b N - valN E X j a N - ε / 2 - Err t ≤ 0 := by
     by_contra hc
-    push_neg at hc
-    nlinarith [mul_pos ht0' hc]
+    nlinarith [mul_pos ht0' (lt_of_not_ge hc)]
   linarith
 
 end Gain
