@@ -65,8 +65,8 @@ theorem retN_zero (E : Econ I κ J) : retN E (fun _ => 0) = Rk E := by
   funext K; unfold retN Rk CompleteLoopCRRAGeneric.retG; rw [add_zero]
 
 /-- **The production economy on a tree.** -/
-noncomputable def prodTree (E : Econ I κ J) (rn : ℝ → ℝ) (tr : CompleteLoopTree.Tree Nd) (tx : Nd → ℝ → ℝ)
-    (kap p : Nd → ℝ) (ut : I → ℝ → ℝ) : TreeEcon Nd I where
+noncomputable def prodTree (E : Econ I κ J) (rn : ℝ → ℝ) (tr : CompleteLoopTree.Tree Nd)
+    (tx : Nd → ℝ → ℝ) (kap p : Nd → ℝ) (ut : I → ℝ → ℝ) : TreeEcon Nd I where
   tr := tr
   K0 := E.P.K0
   R := fun _ K => retN E rn K
@@ -92,11 +92,13 @@ theorem treeEq_of_hyp [Fintype Nd] {T : TreeEcon Nd I} {M d Λ ybar Rb Yb : ℝ}
 
 section Accounts
 
-variable {E : Econ I κ J} {rn : ℝ → ℝ} {tr : CompleteLoopTree.Tree Nd} {tx : Nd → ℝ → ℝ} {kap p : Nd → ℝ}
+variable {E : Econ I κ J} {rn : ℝ → ℝ} {tr : CompleteLoopTree.Tree Nd}
+  {tx : Nd → ℝ → ℝ} {kap p : Nd → ℝ}
   {ut : I → ℝ → ℝ} [Fintype Nd] {S : Nd → ℝ} {a : I → Nd → ℝ}
 
 /-- **Claims brought into a node add up to its capital (PROVED).** -/
-theorem ain_total (hx : ∑ j, E.P.x0 j = 1) (h : TreeEq (prodTree E rn tr tx kap p ut) S a) (n : Nd) :
+theorem ain_total (hx : ∑ j, E.P.x0 j = 1) (h : TreeEq (prodTree E rn tr tx kap p ut) S a)
+    (n : Nd) :
     ∑ j, ain (prodTree E rn tr tx kap p ut) j (a j) n = Kof (prodTree E rn tr tx kap p ut) S n := by
   show ∑ j, (match tr.par n with
       | none => E.P.x0 j * E.P.K0
@@ -148,7 +150,8 @@ undepreciated capital go to consumption, capital carried out, the levy and
 the running cost of the compute in use. Nothing else leaves the economy,
 whether compute is scarce or not. -/
 theorem goods_core [DecidableEq J] (hP : Regular E.P) (hαγ : E.P.α + E.P.γ < 1)
-    (hY : E.Y = outR E.P) (hℓ : ∑ j, E.ℓ j = 1) (h : TreeEq (prodTree E (rent E.P) tr tx kap p ut) S a) (n : Nd)
+    (hY : E.Y = outR E.P) (hℓ : ∑ j, E.ℓ j = 1)
+    (h : TreeEq (prodTree E (rent E.P) tr tx kap p ut) S a) (n : Nd)
     (hK : 0 < Kof (prodTree E (rent E.P) tr tx kap p ut) S n) :
     ∑ j, cnsA (prodTree E (rent E.P) tr tx kap p ut) S j (a j) n + S n
         + tx n (Kof (prodTree E (rent E.P) tr tx kap p ut) S n)
@@ -173,3 +176,11 @@ theorem closed_capital (hx : ∑ j, E.P.x0 j = 1)
 end Accounts
 
 end CompleteLoopTreeEconomy
+
+#print axioms CompleteLoopTreeEconomy.retN_zero
+#print axioms CompleteLoopTreeEconomy.treeEq_of_hyp
+#print axioms CompleteLoopTreeEconomy.ain_total
+#print axioms CompleteLoopTreeEconomy.goods_node
+#print axioms CompleteLoopTreeEconomy.running_cost
+#print axioms CompleteLoopTreeEconomy.goods_core
+#print axioms CompleteLoopTreeEconomy.closed_capital

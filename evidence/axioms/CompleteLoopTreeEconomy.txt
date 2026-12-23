@@ -1,0 +1,7 @@
+'CompleteLoopTreeEconomy.retN_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopTreeEconomy.treeEq_of_hyp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopTreeEconomy.ain_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopTreeEconomy.goods_node' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopTreeEconomy.running_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopTreeEconomy.goods_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopTreeEconomy.closed_capital' depends on axioms: [propext, Classical.choice, Quot.sound]

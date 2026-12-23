@@ -1,5 +1,87 @@
+/-
+Copyright (c) 2026 Shehzad Ahmed. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Author: Shehzad Ahmed
+-/
 import CompleteLoopRepairRisk
 import CompleteLoopTreeEconomy
+
+/-!
+# Repair that can fail, in an economy where households see the risk
+
+`CompleteLoopRepairRisk` has the institution on the tree of shock histories.
+`CompleteLoopTreeEconomy` has production and the households' own choice on a
+tree. This file puts the two together (`instTree`). Households choose claims
+at every history, knowing the chances of each shock, the levy that will be
+set there and whether a failed repair will have closed financing. They cannot
+borrow. The rent of scarce compute goes to the owners.
+
+The levy at a node is what the levy rule sets there, so it can react to past
+shocks. A unit of funding costs `w K` goods. In the core it costs a share of
+output (`shareCost`). A fixed amount of goods (`goodsCost`) is a variant.
+
+## Results
+
+- `tree_chain` (**PARTIAL**): take any equilibrium on the tree with capital
+  above a positive floor at each node, and a levy that wages cover at the
+  floor. Then every plan is best against the risk, the economy's links hold
+  at every node, every node follows from its parent by one shock and one try
+  at repair, the institution's links hold where financing is open, and claims
+  fall and capital wears out where it is closed. The equilibrium and the
+  floors are assumed here.
+- `full_chain_iff` (**PARTIAL**, same assumptions): the full milestone chain
+  holds at a node exactly when financing is open there.
+- `covers_up` (**PROVED**): wages that cover the levy at the floor cover it
+  above the floor, for both unit costs.
+- `raise_reopens`, `raise_run` (**PROVED**): a rule that raises the levy
+  after a failure, to an amount that covers the next shock, never has two
+  failures in a row.
+
+## How many failures in a row a levy survives
+
+- **A share of output** (`share_covers_iff`, **PROVED**): any number. Wages
+  cover the levy at one capital exactly when they cover it at every capital.
+  Failures lower capital and output, and the levy falls with them.
+- **A fixed amount of goods** (`goods_survives`, `tree_survives`, **PROVED**):
+  `k` failures, if `lev * c < q ^ k * (labour's share of output at the start)`,
+  where `q` is the part of capital that households keep at a closed node.
+- **A fixed amount of goods, too many failures** (`fixed_cost_NEGATIVE`):
+  while financing is closed capital cannot be rebuilt. So after `runBound`
+  failures in a row a levy of at least `c0` goods is more than all there is,
+  and no equilibrium exists. `runBound` is a formula in technology, `c0` and
+  the capital at the start. `fixed_levy_NEGATIVE`: if one shock is always
+  possible and never covered, a tree with more dates than that has no
+  equilibrium at all.
+
+## Witnesses
+
+- `react_witness`: the yearly economy on any tree of two dates of shocks or
+  more. The levy is 150, and 200 after a failure. A cut closes financing, and
+  every node after it is open again, a second cut included. A flat levy of
+  150 stays closed there. An equilibrium with production exists and
+  `tree_chain` applies to it.
+- `share_witness`, `goods_witness`, `fixed_witness_NEGATIVE`: with the flat
+  levy of 150 at a share of output an equilibrium exists on a tree of any
+  length. At a fixed cost, for each length there is a small enough cost with
+  an equilibrium, and for each cost there is a length without one.
+
+## Remaining gaps
+
+- **Existence is assumed in `tree_chain`.** The witnesses have an equilibrium
+  from primitives (`wear_eq`), but their households have a consumption
+  target (`targetU`): more is better up to the target and of no use above it.
+  Existence with production for the core's own utility, and the floors that
+  come with it, are being proved elsewhere.
+- **The horizon is finite.** After the last date nothing follows. Households
+  need not save there, and the levy set there buys no repair.
+- **The levy rule and the unit cost are given.** Votes are to set the levy.
+- **`q` in `tree_survives` is assumed.** It is the households' choice, and is
+  at most `1 - δ`.
+- **No trade in old claims at a closed node.** The limit is on each
+  household, as in `CompleteLoopRepairRisk`.
+- **Depreciation below one.** With full depreciation a closed node leaves no
+  capital, so the floors cannot hold after it.
+-/
 
 namespace CompleteLoopRepairTree
 
@@ -48,7 +130,8 @@ include H
 theorem Y_pos {K : ℝ} (hK : 0 < K) : 0 < E.Y K := by rw [H.out]; exact outR_pos H.reg hK
 
 theorem shareCost_ok {u : ℝ} (hu : 0 ≤ u) : UnitCost E (shareCost E u) :=
-  ⟨fun hK => mul_nonneg hu (Y_pos H hK).le, fun _ _ => by unfold shareCost; exact le_of_eq (by ring)⟩
+  ⟨fun hK => mul_nonneg hu (Y_pos H hK).le,
+    fun _ _ => by unfold shareCost; exact le_of_eq (by ring)⟩
 
 theorem goodsCost_ok {c : ℝ} (hc : 0 ≤ c) : UnitCost E (goodsCost c) :=
   ⟨fun _ => hc, fun hK hKK => by
@@ -162,7 +245,8 @@ theorem resTop_small {E : Econ I κ J} (H : Tech E) (hδ : 0 < E.P.δ) {c0 Kbar 
     calc x ≤ Real.exp (-(k * E.P.δ)) * Kbar := mul_le_mul_of_nonneg_right h2 hKb.le
       _ < Real.exp (-(k * E.P.δ)) * (Real.exp (k * E.P.δ) * smallCap E c0) :=
           mul_lt_mul_of_pos_left h1 (Real.exp_pos _)
-      _ = smallCap E c0 := by rw [← mul_assoc, ← Real.exp_add, neg_add_cancel, Real.exp_zero, one_mul]
+      _ = smallCap E c0 := by
+          rw [← mul_assoc, ← Real.exp_add, neg_add_cancel, Real.exp_zero, one_mul]
   have hx1 : x ≤ 1 := hxz.le.trans (min_le_left _ _)
   have h3 : x ≤ x ^ E.P.α := by
     rcases hx0.eq_or_lt with h | h
@@ -186,8 +270,9 @@ inductive ClosedRun {Nd : Type*} (tr : CompleteLoopTree.Tree Nd) (kap : Nd → �
 
 section Run
 
-variable {Nd : Type*} [Fintype Nd] {E : Econ I κ J} {rn : ℝ → ℝ} {tr : CompleteLoopTree.Tree Nd}
-  {tx : Nd → ℝ → ℝ} {kap p : Nd → ℝ} {ut : I → ℝ → ℝ} {S : Nd → ℝ} {a : I → Nd → ℝ}
+variable {Nd : Type*} [Fintype Nd] {E : Econ I κ J} {rn : ℝ → ℝ}
+  {tr : CompleteLoopTree.Tree Nd} {tx : Nd → ℝ → ℝ} {kap p : Nd → ℝ} {ut : I → ℝ → ℝ}
+  {S : Nd → ℝ} {a : I → Nd → ℝ}
 
 omit [Fintype I] [Fintype Nd] in
 theorem Kof_some {T : TreeEcon Nd I} {m n : Nd} (h : T.tr.par n = some m) : Kof T S n = S m := by
@@ -206,7 +291,8 @@ theorem Kof_nonneg {T : TreeEcon Nd I} (h0 : 0 ≤ T.K0) (h : TreeEq T S a) (n :
 /-- **The levy is paid out of what is there (PROVED).** In any equilibrium
 on a tree the levy at a node is at most what the node can pay. This holds at
 zero capital too. The rent is at most compute's share. -/
-theorem levy_le (H : Tech E) (hrn : ∀ {K}, 0 < K → rn K ≤ E.P.γ * E.Y K) (h : TreeEq (prodTree E rn tr tx kap p ut) S a) (n : Nd) :
+theorem levy_le (H : Tech E) (hrn : ∀ {K}, 0 < K → rn K ≤ E.P.γ * E.Y K)
+    (h : TreeEq (prodTree E rn tr tx kap p ut) S a) (n : Nd) :
     tx n (Kof (prodTree E rn tr tx kap p ut) S n)
       ≤ resTop E (Kof (prodTree E rn tr tx kap p ut) S n) := by
   have hin := ain_total H.reg.x0_sum h n
@@ -495,6 +581,558 @@ theorem full_chain_iff [Fintype St] [Fintype (RHist P T)] [DecidableEq (RHist P 
   have hc := (tree_chain H hx0 hP0 hP1 hw h hm hmS hcov).2.2 n
   exact ⟨fun hx => hc.2.2.1.2 hx.2.2, fun ho => ⟨hc.1, hc.2.1, hc.2.2.1.1 ho⟩⟩
 
+/-! ## Failures in a row, on the institution's tree -/
+
+/-- Every reachable history of at most `T` shocks is a node. -/
+theorem node_exists : ∀ (h : List St), Reach P h → h.length ≤ T → ∃ n : RHist P T, nodeList n.1 = h
+  | [], _, _ => ⟨⟨⟨⟨0, Nat.succ_pos T⟩, Fin.elim0⟩, trivial⟩, rfl⟩
+  | s :: h, hr, hl => by
+      obtain ⟨n, hn⟩ := node_exists h hr.2 ((Nat.le_succ _).trans hl)
+      have hlen := nodeList_length n.1
+      rw [hn] at hlen
+      have hT : n.1.1.val < T := by rw [← hlen]; exact hl
+      have hc : nodeList (child n.1 hT s) = s :: h := by rw [nodeList_child, hn]
+      exact ⟨⟨child n.1 hT s, by rw [hc]; exact hr⟩, hc⟩
+
+theorem par_of_cons {n m : RHist P T} {s : St} (h : nodeList n.1 = s :: nodeList m.1) :
+    (reachTree P T).par n = some m := by
+  rcases hp : (reachTree P T).par n with _ | m'
+  · have h0 := (reachTree P T).rank_root n hp
+    have hl := (nodeList_length n.1).trans h0
+    rw [h] at hl
+    simp at hl
+  · obtain ⟨s', hs'⟩ := nodeList_par (reachTree_par.1 hp)
+    rw [h] at hs'
+    exact congrArg some (Subtype.ext (nodeList_injective (List.cons.inj hs').2)).symm
+
+/-- When shock `s` is never covered after itself, repeating it gives a run of
+closed nodes. -/
+theorem repeat_run (hx0 : InstitutionalViability x0) {s : St}
+    (hs : ∀ k, 0 < P (List.replicate k s) s)
+    (hfail : ∀ k, ¬ Covered e x0 f (List.replicate k s) s) {r : RHist P T}
+    (hr : nodeList r.1 = [s]) :
+    ∀ k, k + 1 ≤ T → ∃ n : RHist P T, nodeList n.1 = List.replicate (k + 1) s ∧
+      ClosedRun (reachTree P T) (fun n => nodeKappa e x0 f n.1) r k n
+  | 0, _ => ⟨r, hr, .start⟩
+  | k + 1, hk => by
+      obtain ⟨m, hm, hrun⟩ := repeat_run hx0 hs hfail hr k ((Nat.le_succ _).trans hk)
+      have hreach : ∀ i, Reach P (List.replicate i s) := by
+        intro i
+        induction i with
+        | zero => trivial
+        | succ i ih => exact ⟨hs i, ih⟩
+      obtain ⟨n, hn⟩ := node_exists (P := P) (T := T) _ (hreach (k + 2))
+        (by rw [List.length_replicate]; exact hk)
+      refine ⟨n, hn, hrun.step (ite_eq_right ?_) (par_of_cons (s := s) (by rw [hn, hm]; rfl))⟩
+      unfold NodeOpen
+      rw [hm]
+      exact fun ho => hfail k ((viable_cons_iff hx0 _ s).2.1 ho)
+
+/-- **NEGATIVE: a fixed cost, and a levy that never covers the worst shock.**
+Suppose a unit of funding costs `c > 0` goods, some levy is always set, and
+one shock that is always possible is never covered. Then on a tree with more
+dates than `runBound` there is no equilibrium at all, whatever the
+utilities. The history on which that shock keeps coming has positive chance,
+and on it the levy is in the end more than all there is. The number of dates
+comes from technology, the first capital and `c`. -/
+theorem fixed_levy_NEGATIVE [Fintype (RHist P T)] {E : Econ I κ J} (H : Tech E) (hδ : 0 < E.P.δ)
+    (hx0 : InstitutionalViability x0) {c : ℝ} (hc : 0 < c) {s : St}
+    (hs : ∀ k, 0 < P (List.replicate k s) s)
+    (hlev : ∀ k, 1 ≤ f (List.replicate k s) (stateAt e x0 f (List.replicate k s)))
+    (hfail : ∀ k, ¬ Covered e x0 f (List.replicate k s) s)
+    (hT : runBound E c (resTop E E.P.K0) < T) (ut : I → ℝ → ℝ) (S : RHist P T → ℝ)
+    (a : I → RHist P T → ℝ) : ¬ TreeEq (instTree e x0 f P T E (goodsCost c) ut) S a := by
+  intro h
+  obtain ⟨o, ho⟩ := node_exists (P := P) (T := T) [] trivial (Nat.zero_le _)
+  obtain ⟨r, hr⟩ := node_exists (P := P) (T := T) [s] ⟨hs 0, trivial⟩
+    (by simpa using Nat.one_le_of_lt hT)
+  obtain ⟨n, hn, hrun⟩ := repeat_run hx0 hs hfail hr _ (Nat.succ_le_of_lt hT)
+  have hpr : (instTree e x0 f P T E (goodsCost c) ut).tr.par r = some o :=
+    par_of_cons (s := s) (by rw [hr, ho])
+  have hpo : (reachTree P T).par o = none := by
+    rcases hp : (reachTree P T).par o with _ | m
+    · rfl
+    · obtain ⟨s', hs'⟩ := nodeList_par (reachTree_par.1 hp)
+      rw [ho] at hs'
+      exact absurd hs' (by simp)
+  have hKo : Kof (instTree e x0 f P T E (goodsCost c) ut) S o = E.P.K0 := by
+    unfold Kof
+    rw [show (instTree e x0 f P T E (goodsCost c) ut).tr.par o = none from hpo]
+    rfl
+  have hKr : Kof (instTree e x0 f P T E (goodsCost c) ut) S r ≤ resTop E E.P.K0 := by
+    rw [Kof_some hpr, ← hKo]
+    exact S_le H (rent_le H) (fun n K => mul_nonneg (Nat.cast_nonneg _) hc.le) h o
+      (by show 0 < Kof (instTree e x0 f P T E (goodsCost c) ut) S o
+          rw [hKo]; exact H.reg.K0_pos)
+  have hbar : 0 < resTop E E.P.K0 := by
+    have h1 := mul_pos (capCoef_pos H.reg) (Real.rpow_pos_of_pos H.reg.K0_pos E.P.α)
+    have h2 := mul_nonneg (by linarith [H.reg.δ_le_one] : 0 ≤ 1 - E.P.δ) H.reg.K0_pos.le
+    exact add_pos_of_pos_of_nonneg h1 h2
+  refine fixed_cost_NEGATIVE H hδ (rent_le H) hc hbar le_rfl hrun hKr (fun K => ?_) h
+  have h1 : (1 : ℝ) ≤ nodeLevy e x0 f n.1 := by
+    unfold nodeLevy
+    rw [hn]
+    exact_mod_cast hlev _
+  show c ≤ nodeLevy e x0 f n.1 * c
+  nlinarith
+
+omit [DecidableEq J] in
+/-- **How many failures in a row a levy at a fixed cost survives, on the tree
+(PROVED).** Suppose households keep at least the fraction `q` of capital at
+every closed node. After `k` failures in a row, wages cover the levy if
+`lev * c < q ^ k * (labour's share of output at the start)`. -/
+theorem tree_survives [Fintype (RHist P T)] {E : Econ I κ J} (H : Tech E) {c q : ℝ} (hc : 0 ≤ c)
+    (hq : 0 < q) (hq1 : q ≤ 1) {ut : I → ℝ → ℝ} {S : RHist P T → ℝ}
+    (hkeep : ∀ m : RHist P T, nodeKappa e x0 f m.1 = 0 →
+      q * Kof (instTree e x0 f P T E (goodsCost c) ut) S m ≤ S m) {r n : RHist P T} {k : ℕ}
+    (hrun : ClosedRun (reachTree P T) (fun n => nodeKappa e x0 f n.1) r k n)
+    (hr : 0 < Kof (instTree e x0 f P T E (goodsCost c) ut) S r)
+    (h : nodeLevy e x0 f n.1 * c < q ^ k * ((1 - E.P.α - E.P.γ)
+      * E.Y (Kof (instTree e x0 f P T E (goodsCost c) ut) S r))) :
+    Covers E (goodsCost c) (nodeLevy e x0 f n.1)
+      (Kof (instTree e x0 f P T E (goodsCost c) ut) S n) :=
+  goods_survives H hc hq hq1 hr
+    (run_floor (T := instTree e x0 f P T E (goodsCost c) ut) hq.le hkeep hrun) h
+
 end Tree
 
+/-! ## A levy that reacts to a failure -/
+
+/-- The levy `lo` while the last repair worked, and `hi` after one that
+failed. The rule reads the failure off the institution's own books: too
+little budget for the next date's administration. -/
+def raiseRule {St : Type*} (lo hi : ℕ) : LevyRule St :=
+  fun _ x => if x.budget < adminCost x then hi else lo
+
+section Raise
+
+variable {St : Type*} {e : St → Disturbance} {x0 : InstitutionalState}
+
+/-- The books show a failure exactly when financing is closed. -/
+theorem short_iff (hx0 : InstitutionalViability x0) {f : LevyRule St} (h : List St) :
+    (stateAt e x0 f h).budget < adminCost (stateAt e x0 f h) ↔
+      ¬ FinancingOpen (stateAt e x0 f h) := by
+  constructor
+  · intro hs ho
+    have hb : adminCost (stateAt e x0 f h) ≤ (stateAt e x0 f h).budget :=
+      ((viable_iff_open hx0 h).2 ho).2.1.2.2.2.2.2.2
+    omega
+  · intro hc
+    cases h with
+    | nil => exact absurd (viable_open hx0) hc
+    | cons s h =>
+      have hf : ¬ repairCost (stateAt e x0 f h) (e s) ≤ f h (stateAt e x0 f h) :=
+        fun hcov => hc ((viable_cons_iff hx0 h s).2.2 hcov)
+      have hst : stateAt e x0 f (s :: h)
+          = failedStep (stateAt e x0 f h) (f h (stateAt e x0 f h)) (e s) := ite_eq_right hf
+      rw [hst]
+      exact failed_budget hf
+
+/-- What the reacting rule sets at a history. -/
+theorem raise_levy (hx0 : InstitutionalViability x0) (lo hi : ℕ) (h : List St) :
+    (FinancingOpen (stateAt e x0 (raiseRule lo hi) h) →
+      raiseRule lo hi h (stateAt e x0 (raiseRule lo hi) h) = lo) ∧
+    (¬ FinancingOpen (stateAt e x0 (raiseRule lo hi) h) →
+      raiseRule lo hi h (stateAt e x0 (raiseRule lo hi) h) = hi) :=
+  ⟨fun ho => ite_eq_right fun hs => (short_iff hx0 h).1 hs ho,
+    fun hc => ite_eq_left ((short_iff hx0 h).2 hc)⟩
+
+/-- **A higher levy after a failure reopens financing (PROVED).** When `hi`
+covers every shock that can come after a failure, no two failures come in a
+row, whatever the law: each child of a closed node is open. -/
+theorem raise_reopens (hx0 : InstitutionalViability x0) {P : List St → St → ℝ} {T lo hi : ℕ}
+    (hcost : ∀ h s, Reach P (s :: h) → ¬ FinancingOpen (stateAt e x0 (raiseRule lo hi) h) →
+      repairCost (stateAt e x0 (raiseRule lo hi) h) (e s) ≤ hi)
+    {m n : RHist P T} (hp : (reachTree P T).par n = some m)
+    (hm : ¬ NodeOpen e x0 (raiseRule lo hi) m.1) : NodeOpen e x0 (raiseRule lo hi) n.1 := by
+  obtain ⟨s, hs⟩ := nodeList_par (reachTree_par.1 hp)
+  have hr := n.2
+  rw [hs] at hr
+  unfold NodeOpen
+  rw [hs]
+  refine (viable_cons_iff hx0 _ s).2.2 ?_
+  unfold Covered
+  rw [(raise_levy hx0 lo hi _).2 hm]
+  exact hcost _ s hr hm
+
+/-- So a run of closed nodes under that rule has at most one step. -/
+theorem raise_run (hx0 : InstitutionalViability x0) {P : List St → St → ℝ} {T lo hi : ℕ}
+    (hcost : ∀ h s, Reach P (s :: h) → ¬ FinancingOpen (stateAt e x0 (raiseRule lo hi) h) →
+      repairCost (stateAt e x0 (raiseRule lo hi) h) (e s) ≤ hi) {r n : RHist P T} {k : ℕ}
+    (hrun : ClosedRun (reachTree P T) (fun n => nodeKappa e x0 (raiseRule lo hi) n.1) r k n) :
+    k ≤ 1 := by
+  have hz : ∀ m : RHist P T, nodeKappa e x0 (raiseRule lo hi) m.1 = 0 →
+      ¬ NodeOpen e x0 (raiseRule lo hi) m.1 := fun m h0 ho => by
+    unfold nodeKappa at h0
+    rw [ite_eq_left ho] at h0
+    exact one_ne_zero h0
+  cases hrun with
+  | start => exact Nat.zero_le _
+  | step h1 h0 hp =>
+    cases h1 with
+    | start => exact le_rfl
+    | step h1' h0' hp' => exact absurd (raise_reopens hx0 hcost hp' (hz _ h0')) (hz _ h0)
+
+end Raise
+
+/-! ## Witnesses -/
+
+/-- Utility with a target: more is better up to `cbar`, and no use above it. -/
+def targetU (cbar : ℝ) (c : ℝ) : ℝ := min c cbar
+
+section Wear
+
+variable {Nd : Type*} [Fintype Nd] {E : Econ I κ J} {rn : ℝ → ℝ} {tr : CompleteLoopTree.Tree Nd}
+  {tx : Nd → ℝ → ℝ} {kap p : Nd → ℝ}
+
+/-- **An equilibrium with production, from primitives (PROVED).** Households
+have a consumption target `cbar`. When capital income at the worn-out capital
+reaches it at every node, keeping exactly the worn part of the claims is
+best, and it clears the market whether financing is open or closed. Capital
+is `(1 - δ) ^ t * K0` at date `t`. The target makes this simple. It is here to
+show that the assumptions of `tree_chain` can hold together. -/
+theorem wear_eq (H : Tech E) (hδ1 : E.P.δ < 1) (hrn : ∀ {K}, 0 < K → 0 ≤ rn K)
+    (hp0 : ∀ n, 0 ≤ p n) (hκ0 : ∀ n, 0 ≤ kap n)
+    (hcov : ∀ n, tx n ((1 - E.P.δ) ^ tr.rank n * E.P.K0)
+      ≤ (1 - E.P.α - E.P.γ) * E.Y ((1 - E.P.δ) ^ tr.rank n * E.P.K0))
+    {cbar : ℝ} (hbar : ∀ j n, cbar ≤
+      E.P.x0 j * (E.P.α * E.Y ((1 - E.P.δ) ^ tr.rank n * E.P.K0))) :
+    TreeEq (prodTree E rn tr tx kap p fun _ => targetU cbar)
+        (fun n => (1 - E.P.δ) ^ (tr.rank n + 1) * E.P.K0)
+        (fun j n => E.P.x0 j * ((1 - E.P.δ) ^ (tr.rank n + 1) * E.P.K0)) ∧
+      ∀ n, Kof (prodTree E rn tr tx kap p fun _ => targetU cbar)
+        (fun n => (1 - E.P.δ) ^ (tr.rank n + 1) * E.P.K0) n = (1 - E.P.δ) ^ tr.rank n * E.P.K0 := by
+  set T := prodTree E rn tr tx kap p fun _ => targetU cbar with hT
+  set S : Nd → ℝ := fun n => (1 - E.P.δ) ^ (tr.rank n + 1) * E.P.K0 with hS
+  have hd : 0 < 1 - E.P.δ := by linarith
+  have hK : ∀ n, Kof T S n = (1 - E.P.δ) ^ tr.rank n * E.P.K0 := by
+    intro n
+    unfold Kof
+    show (match tr.par n with | none => E.P.K0 | some m => S m) = _
+    rcases hp : tr.par n with _ | m
+    · show E.P.K0 = _
+      rw [tr.rank_root n hp, pow_zero, one_mul]
+    · show S m = _
+      rw [tr.rank_par n m hp]
+  have hin : ∀ j n, ain T j (fun n => E.P.x0 j * S n) n
+      = E.P.x0 j * ((1 - E.P.δ) ^ tr.rank n * E.P.K0) := by
+    intro j n
+    unfold ain
+    show (match tr.par n with | none => E.P.x0 j * E.P.K0 | some m => E.P.x0 j * S m) = _
+    rcases hp : tr.par n with _ | m
+    · show E.P.x0 j * E.P.K0 = _
+      rw [tr.rank_root n hp, pow_zero, one_mul]
+    · show E.P.x0 j * S m = _
+      rw [tr.rank_par n m hp]
+  have hKp : ∀ n, 0 < (1 - E.P.δ) ^ tr.rank n * E.P.K0 := fun n =>
+    mul_pos (pow_pos hd _) H.reg.K0_pos
+  have hx : ∀ j, 0 < E.P.x0 j := H.reg.x0_pos
+  have hV : ∀ j n, VA T S j (fun n => E.P.x0 j * S n) n = E.P.x0 j * S n
+      + E.P.x0 j * (E.P.α * E.Y ((1 - E.P.δ) ^ tr.rank n * E.P.K0)
+        + rn ((1 - E.P.δ) ^ tr.rank n * E.P.K0))
+      + E.ℓ j * ((1 - E.P.α - E.P.γ) * E.Y ((1 - E.P.δ) ^ tr.rank n * E.P.K0)
+        - tx n ((1 - E.P.δ) ^ tr.rank n * E.P.K0)) := by
+    intro j n
+    unfold VA Vof
+    rw [hK n, hin j n]
+    show retN E rn _ * _ + _ = _
+    have hne := (hKp n).ne'
+    set K := (1 - E.P.δ) ^ tr.rank n * E.P.K0 with hKd
+    have hSK : S n = (1 - E.P.δ) * K := by rw [hS, hKd]; ring
+    have hret : retN E rn K * K = E.P.α * E.Y K + (1 - E.P.δ) * K + rn K := by
+      unfold retN capI; field_simp
+    have h1 : retN E rn K * (E.P.x0 j * K) = E.P.x0 j * (retN E rn K * K) := by ring
+    rw [h1, hret, hSK]
+    show _ + E.ℓ j * _ = _
+    ring
+  have hcns : ∀ j n, cbar ≤ cnsA T S j (fun n => E.P.x0 j * S n) n := by
+    intro j n
+    unfold cnsA
+    rw [hV j n]
+    have h1 := hbar j n
+    have h2 := mul_nonneg (hx j).le (hrn (hKp n))
+    have h3 := mul_nonneg (H.ℓ_nonneg j) (sub_nonneg.2 (hcov n))
+    have h4 := mul_add (E.P.x0 j) (E.P.α * E.Y ((1 - E.P.δ) ^ tr.rank n * E.P.K0))
+      (rn ((1 - E.P.δ) ^ tr.rank n * E.P.K0))
+    linarith
+  refine ⟨⟨fun j n => ⟨mul_nonneg (hx j).le (mul_nonneg (pow_nonneg hd.le _) H.reg.K0_pos.le), ?_⟩,
+    fun j b _ => ?_, fun n => ?_⟩, hK⟩
+  · have hVge : E.P.x0 j * S n ≤ VA T S j (fun n => E.P.x0 j * S n) n := by
+      rw [hV j n]
+      have h1 := mul_nonneg (hx j).le (add_nonneg (mul_nonneg H.reg.α_pos.le (Y_pos H (hKp n)).le)
+        (hrn (hKp n)))
+      have h3 := mul_nonneg (H.ℓ_nonneg j) (sub_nonneg.2 (hcov n))
+      linarith
+    refine le_min ?_ hVge
+    have h1 : (1 - T.dep) * ain T j (fun n => E.P.x0 j * S n) n = E.P.x0 j * S n := by
+      rw [hin j n, hS]
+      show (1 - E.P.δ) * _ = _
+      ring
+    have h2 : T.κ n = kap n := rfl
+    rw [mul_assoc (1 - T.κ n), h1, h2]
+    have h3 := mul_le_mul_of_nonneg_left hVge (hκ0 n)
+    show _ ≤ kap n * VA T S j (fun n => E.P.x0 j * S n) n + _
+    linarith
+  · refine sum_le_sum fun n _ => ?_
+    refine mul_le_mul_of_nonneg_left ?_ (mul_nonneg (pow_nonneg (H.reg.β_pos j).le _) (hp0 n))
+    show min _ cbar ≤ min _ cbar
+    rw [min_eq_right (hcns j n)]
+    exact min_le_right _ _
+  · show S n = ∑ j, E.P.x0 j * S n
+    rw [← sum_mul, H.reg.x0_sum, one_mul]
+
+end Wear
+
+/-- The same, with the institution in the economy. The target is what the
+smallest starting owner earns on capital after `T` dates of wear. -/
+theorem inst_wear [DecidableEq J] {St : Type*} {e : St → Disturbance} {x0 : InstitutionalState}
+    {f : LevyRule St} {P : List St → St → ℝ} {T : ℕ} [Fintype (RHist P T)]
+    (hP0 : ∀ h s, 0 ≤ P h s) {E : Econ I κ J} (H : Tech E) (hδ0 : 0 ≤ E.P.δ) (hδ1 : E.P.δ < 1)
+    {w : ℝ → ℝ} {xlo : ℝ} (hx : ∀ j, xlo ≤ E.P.x0 j)
+    (hcov : ∀ n : RHist P T,
+      Covers E w (nodeLevy e x0 f n.1) ((1 - E.P.δ) ^ n.1.1.val * E.P.K0)) :
+    ∃ S a, TreeEq (instTree e x0 f P T E w fun _ =>
+        targetU (xlo * (E.P.α * E.Y ((1 - E.P.δ) ^ T * E.P.K0)))) S a ∧
+      ∀ n, Kof (instTree e x0 f P T E w fun _ =>
+        targetU (xlo * (E.P.α * E.Y ((1 - E.P.δ) ^ T * E.P.K0)))) S n
+          = (1 - E.P.δ) ^ n.1.1.val * E.P.K0 := by
+  have hd : 0 < 1 - E.P.δ := by linarith
+  refine ⟨_, _, wear_eq (tr := reachTree P T) (p := fun n => nodeProb P n.1) H hδ1 (fun hK => ?_)
+    (fun n => histProb_nonneg hP0 _) (fun n => ?_) (fun n => (hcov n).le) fun j n => ?_⟩
+  · exact (clearing_at H.reg hK).2.2.2.1
+  · unfold nodeKappa; split_ifs <;> norm_num
+  · have hT := mul_pos (pow_pos hd T) H.reg.K0_pos
+    have hle : (1 - E.P.δ) ^ T * E.P.K0 ≤ (1 - E.P.δ) ^ n.1.1.val * E.P.K0 :=
+      mul_le_mul_of_nonneg_right (pow_le_pow_of_le_one hd.le (by linarith)
+        (Nat.lt_succ_iff.1 n.1.1.isLt)) H.reg.K0_pos.le
+    have hY : E.Y ((1 - E.P.δ) ^ T * E.P.K0) ≤ E.Y ((1 - E.P.δ) ^ n.1.1.val * E.P.K0) := by
+      rw [H.out]; exact outR_mono' H.reg hT hle
+    exact mul_le_mul (hx j) (mul_le_mul_of_nonneg_left hY H.reg.α_pos.le)
+      (mul_nonneg H.reg.α_pos.le (Y_pos H hT).le) (H.reg.x0_pos j).le
+
+section Yearly
+
+/-- The yearly economy of `CompleteLoopRepairRisk` meets the conditions. -/
+theorem wit_tech : Tech (witR 200) := .of_plain (witR_plain le_rfl)
+
+theorem wit_x0 : ∀ j, (1 / 4 : ℝ) ≤ (witR 200).P.x0 j := fun j => by
+  fin_cases j <;> norm_num [witR, ordP]
+
+/-- The households' target in the witnesses. -/
+noncomputable def goal (T : ℕ) : ℝ :=
+  1 / 4 * ((witR 200).P.α * (witR 200).Y ((1 - (witR 200).P.δ) ^ T * (witR 200).P.K0))
+
+theorem goal_pos (T : ℕ) : 0 < goal T := by
+  have hd : 0 < 1 - (witR 200).P.δ := by norm_num [witR, ordP]
+  exact mul_pos (by norm_num) (mul_pos wit_tech.reg.α_pos
+    (Y_pos wit_tech (mul_pos (pow_pos hd T) wit_tech.reg.K0_pos)))
+
+theorem wit_reach_cut : ∀ k, Reach (cutLaw (1 / 4)) (List.replicate k Disturbance.budgetCut)
+  | 0 => trivial
+  | k + 1 => ⟨by rw [cutLaw, ite_eq_left rfl]; norm_num, wit_reach_cut k⟩
+
+/-- A cut costs 200, so a smaller levy does not cover it. -/
+theorem cut_fails {f : LevyRule Disturbance} {h : List Disturbance} (hr : Reach (cutLaw (1 / 4)) h)
+    (hf : f h (stateAt id canonicalInstitutionalState f h) < 200) :
+    ¬ Covered id canonicalInstitutionalState f h Disturbance.budgetCut := fun hc => by
+  have h1 : repairCost (stateAt id canonicalInstitutionalState f h) Disturbance.budgetCut
+      ≤ f h (stateAt id canonicalInstitutionalState f h) := hc
+  rw [wit_cut f hr] at h1
+  omega
+
+/-- Every shock costs at most 200, whatever the levy rule and the past. -/
+theorem wit_le (f : LevyRule Disturbance) {h : List Disturbance} {s : Disturbance}
+    (hr : Reach (cutLaw (1 / 4)) (s :: h)) :
+    repairCost (stateAt id canonicalInstitutionalState f h) s ≤ 200 := by
+  rcases cutLaw_support hr.1 with rfl | rfl
+  · rw [wit_cut f hr.2]
+  · rw [mild_disturbed, wit_cost f h hr.2]; omega
+
+theorem wit_covers {lev : ℕ} (hl : lev ≤ 200) {K : ℝ} (hK : 0 < K) :
+    Covers (witR 200) (shareCost (witR 200) (1 / 10000)) lev K := by
+  rw [share_covers_iff wit_tech hK]
+  have h : (lev : ℝ) ≤ 200 := by exact_mod_cast hl
+  have h2 : (1 : ℝ) - (witR 200).P.α - (witR 200).P.γ = 62 / 100 := by norm_num [witR, ordP]
+  rw [h2]
+  linarith
+
+theorem raise_le (h : List Disturbance) (x : InstitutionalState) :
+    raiseRule 150 200 h x ≤ 200 := by
+  unfold raiseRule; split_ifs <;> norm_num
+
+/-- **Witness: the levy goes up after a failure and financing reopens.** The
+yearly economy, a law that cuts the budget with chance `1/4`, and any tree of
+two dates of shocks or more. The levy is 1.5% of output, and 2% after a
+failed repair. An equilibrium with production exists, with capital above a
+positive floor at every node, and `tree_chain` holds on it. The first cut
+costs more than the levy of 150, so it closes financing and capital wears
+out. The levy set at that node is 200, so financing is open at every node
+that follows, a second cut included, and the full chain is back. Under a flat
+levy of 150 the second cut keeps financing closed. -/
+theorem react_witness {T : ℕ} (hT : 2 ≤ T) [Fintype (RHist (cutLaw (1 / 4)) T)]
+    [DecidableEq (RHist (cutLaw (1 / 4)) T)] :
+    ∃ S a, TreeEq (instTree id canonicalInstitutionalState (raiseRule 150 200) (cutLaw (1 / 4)) T
+        (witR 200) (shareCost (witR 200) (1 / 10000)) fun _ => targetU (goal T)) S a ∧
+      (∀ n, EconAt id canonicalInstitutionalState (raiseRule 150 200) (cutLaw (1 / 4)) T
+          (witR 200) (shareCost (witR 200) (1 / 10000)) (fun _ => targetU (goal T)) S a n ∧
+        (NodeOpen id canonicalInstitutionalState (raiseRule 150 200) n.1 →
+          InstAt canonicalInstitutionalState
+            (stateAt id canonicalInstitutionalState (raiseRule 150 200) (nodeList n.1))) ∧
+        (¬ NodeOpen id canonicalInstitutionalState (raiseRule 150 200) n.1 →
+          ClosedAt id canonicalInstitutionalState (raiseRule 150 200) (cutLaw (1 / 4)) T
+            (witR 200) (shareCost (witR 200) (1 / 10000)) (fun _ => targetU (goal T)) S a n)) ∧
+      ∃ o c d : RHist (cutLaw (1 / 4)) T, nodeList o.1 = [] ∧
+        nodeList c.1 = [Disturbance.budgetCut] ∧
+        nodeList d.1 = [Disturbance.budgetCut, Disturbance.budgetCut] ∧
+        nodeLevy id canonicalInstitutionalState (raiseRule 150 200) o.1 = 150 ∧
+        ¬ NodeOpen id canonicalInstitutionalState (raiseRule 150 200) c.1 ∧
+        nodeLevy id canonicalInstitutionalState (raiseRule 150 200) c.1 = 200 ∧
+        (∀ n, (reachTree (cutLaw (1 / 4)) T).par n = some c →
+          NodeOpen id canonicalInstitutionalState (raiseRule 150 200) n.1) ∧
+        (reachTree (cutLaw (1 / 4)) T).par d = some c ∧
+        ¬ NodeOpen id canonicalInstitutionalState (fun _ _ => 150) d.1 := by
+  have hv := canonical_institutional_viability
+  have hP0 := cutLaw_nonneg quarter0 quarter1
+  have hd : 0 < 1 - (witR 200).P.δ := by norm_num [witR, ordP]
+  have hfl : ∀ n : RHist (cutLaw (1 / 4)) T,
+      0 < (1 - (witR 200).P.δ) ^ n.1.1.val * (witR 200).P.K0 :=
+    fun n => mul_pos (pow_pos hd _) wit_tech.reg.K0_pos
+  have hcov := fun n : RHist (cutLaw (1 / 4)) T => wit_covers (raise_le (nodeList n.1)
+    (stateAt id canonicalInstitutionalState (raiseRule 150 200) (nodeList n.1))) (hfl n)
+  obtain ⟨S, a, hS, hK⟩ := inst_wear (e := id) (x0 := canonicalInstitutionalState)
+    (f := raiseRule 150 200) hP0 wit_tech (by norm_num [witR, ordP]) (by linarith) wit_x0 hcov
+  have hch := (tree_chain wit_tech hv hP0 (cutLaw_sum _)
+    (shareCost_ok wit_tech (by norm_num)) hS hfl (fun n => (hK n).ge) hcov).2.2
+  refine ⟨S, a, hS, fun n => ⟨(hch n).1, (hch n).2.2.1.1, (hch n).2.2.2⟩, ?_⟩
+  obtain ⟨o, ho⟩ := node_exists (P := cutLaw (1 / 4)) (T := T) _ (wit_reach_cut 0) (Nat.zero_le _)
+  obtain ⟨c, hc⟩ := node_exists (P := cutLaw (1 / 4)) (T := T) _ (wit_reach_cut 1)
+    ((by simp : (List.replicate 1 Disturbance.budgetCut).length ≤ 2).trans hT)
+  obtain ⟨d, hd2⟩ := node_exists (P := cutLaw (1 / 4)) (T := T) _ (wit_reach_cut 2)
+    (by simpa using hT)
+  have hlo : nodeLevy id canonicalInstitutionalState (raiseRule 150 200) o.1 = 150 := by
+    unfold nodeLevy; rw [ho]; exact (raise_levy hv 150 200 []).1 (viable_open hv)
+  have hcl : ¬ NodeOpen id canonicalInstitutionalState (raiseRule 150 200) c.1 := by
+    unfold NodeOpen; rw [hc]
+    intro h
+    have h1 := (viable_cons_iff hv [] Disturbance.budgetCut).2.1 h
+    exact cut_fails (wit_reach_cut 0)
+      (((raise_levy hv 150 200 []).1 (viable_open hv)).trans_lt (by norm_num)) h1
+  refine ⟨o, c, d, ho, hc, hd2, hlo, hcl, ?_, fun n hn => ?_, par_of_cons (s := .budgetCut)
+    (by rw [hd2, hc]; rfl), ?_⟩
+  · exact (raise_levy hv 150 200 _).2 hcl
+  · exact raise_reopens hv (fun h s hr _ => wit_le _ hr) hn hcl
+  · unfold NodeOpen; rw [hd2]
+    intro h
+    have h1 := (viable_cons_iff hv [Disturbance.budgetCut] Disturbance.budgetCut).2.1 h
+    exact cut_fails (f := fun _ _ => 150) (wit_reach_cut 1) (by norm_num) h1
+
+/-- **Witness: a share of output can always be paid.** With the flat levy of
+150 at 1.5% of output, the same economy has an equilibrium on a tree of any
+length, with the history where the cut comes every year in it. -/
+theorem share_witness (T : ℕ) [Fintype (RHist (cutLaw (1 / 4)) T)] :
+    ∃ S a, TreeEq (instTree id canonicalInstitutionalState (fun _ _ => 150) (cutLaw (1 / 4)) T
+      (witR 200) (shareCost (witR 200) (1 / 10000)) fun _ => targetU (goal T)) S a := by
+  have hd : 0 < 1 - (witR 200).P.δ := by norm_num [witR, ordP]
+  obtain ⟨S, a, hS, -⟩ := inst_wear (T := T) (e := id) (x0 := canonicalInstitutionalState)
+    (f := fun _ _ => 150) (cutLaw_nonneg quarter0 quarter1) wit_tech (by norm_num [witR, ordP])
+    (by linarith) wit_x0 (w := shareCost (witR 200) (1 / 10000)) fun n =>
+      wit_covers (by norm_num [nodeLevy]) (mul_pos (pow_pos hd _) wit_tech.reg.K0_pos)
+  exact ⟨S, a, hS⟩
+
+/-- **Witness: a fixed cost, on a tree of a given length.** For every number
+of dates there is a cost per unit small enough for an equilibrium. -/
+theorem goods_witness (T : ℕ) [Fintype (RHist (cutLaw (1 / 4)) T)] :
+    ∃ c, 0 < c ∧ ∃ S a, TreeEq (instTree id canonicalInstitutionalState (fun _ _ => 150)
+      (cutLaw (1 / 4)) T (witR 200) (goodsCost c) fun _ => targetU (goal T)) S a := by
+  have hd : 0 < 1 - (witR 200).P.δ := by norm_num [witR, ordP]
+  have hd1 : 1 - (witR 200).P.δ ≤ 1 := by norm_num [witR, ordP]
+  have hK := wit_tech.reg.K0_pos
+  have hL : 0 < (1 - (witR 200).P.α - (witR 200).P.γ) * (witR 200).Y (witR 200).P.K0 :=
+    mul_pos (by linarith [wit_tech.shares]) (Y_pos wit_tech hK)
+  set L := (1 - (witR 200).P.α - (witR 200).P.γ) * (witR 200).Y (witR 200).P.K0 with hLd
+  have hc : 0 < (1 - (witR 200).P.δ) ^ T * L / 300 := by have := pow_pos hd T; positivity
+  have hcov : ∀ n : RHist (cutLaw (1 / 4)) T, Covers (witR 200)
+      (goodsCost ((1 - (witR 200).P.δ) ^ T * L / 300)) 150
+      ((1 - (witR 200).P.δ) ^ n.1.1.val * (witR 200).P.K0) := fun n => by
+    refine goods_survives wit_tech hc.le hd hd1 hK le_rfl ?_
+    have h1 : (1 - (witR 200).P.δ) ^ T * L ≤ (1 - (witR 200).P.δ) ^ n.1.1.val * L :=
+      mul_le_mul_of_nonneg_right (pow_le_pow_of_le_one hd.le hd1
+        (Nat.lt_succ_iff.1 n.1.1.isLt)) hL.le
+    have h2 := mul_pos (pow_pos hd T) hL
+    show ((150 : ℕ) : ℝ) * _ < _
+    push_cast
+    linarith
+  obtain ⟨S, a, hS, -⟩ := inst_wear (T := T) (e := id) (x0 := canonicalInstitutionalState)
+    (f := fun _ _ => 150) (cutLaw_nonneg quarter0 quarter1) wit_tech (by norm_num [witR, ordP])
+    (by linarith) wit_x0 hcov
+  exact ⟨_, hc, S, a, hS⟩
+
+/-- **NEGATIVE: the same levy at a fixed cost, on a long tree.** However
+small the cost `c > 0` of a unit is, the flat levy of 150 leaves the yearly
+economy without an equilibrium on every tree longer than `runBound`,
+whatever the utilities. `share_witness` differs in one thing: there the unit
+costs a share of output. `goods_witness` has the order the other way round:
+first the length, then the cost. -/
+theorem fixed_witness_NEGATIVE {c : ℝ} (hc : 0 < c) {T : ℕ}
+    (hT : runBound (witR 200) c (resTop (witR 200) (witR 200).P.K0) < T)
+    [Fintype (RHist (cutLaw (1 / 4)) T)] (ut : Fin 2 → ℝ → ℝ)
+    (S : RHist (cutLaw (1 / 4)) T → ℝ) (a : Fin 2 → RHist (cutLaw (1 / 4)) T → ℝ) :
+    ¬ TreeEq (instTree id canonicalInstitutionalState (fun _ _ => 150) (cutLaw (1 / 4)) T
+      (witR 200) (goodsCost c) ut) S a :=
+  fixed_levy_NEGATIVE wit_tech (by norm_num [witR, ordP]) canonical_institutional_viability hc
+    (s := Disturbance.budgetCut) (fun k => (wit_reach_cut (k + 1)).1) (fun _ => by norm_num)
+    (fun k => cut_fails (f := fun _ _ => 150) (wit_reach_cut k) (by norm_num)) hT ut S a
+
+end Yearly
+
 end CompleteLoopRepairTree
+
+#print axioms CompleteLoopRepairTree.Tech.of_plain
+#print axioms CompleteLoopRepairTree.Y_pos
+#print axioms CompleteLoopRepairTree.shareCost_ok
+#print axioms CompleteLoopRepairTree.goodsCost_ok
+#print axioms CompleteLoopRepairTree.covers_up
+#print axioms CompleteLoopRepairTree.share_covers_iff
+#print axioms CompleteLoopRepairTree.Y_scale
+#print axioms CompleteLoopRepairTree.goods_survives
+#print axioms CompleteLoopRepairTree.Y_le
+#print axioms CompleteLoopRepairTree.resTop_mono
+#print axioms CompleteLoopRepairTree.resTop_small
+#print axioms CompleteLoopRepairTree.Kof_some
+#print axioms CompleteLoopRepairTree.S_nonneg
+#print axioms CompleteLoopRepairTree.Kof_nonneg
+#print axioms CompleteLoopRepairTree.levy_le
+#print axioms CompleteLoopRepairTree.run_capital
+#print axioms CompleteLoopRepairTree.run_floor
+#print axioms CompleteLoopRepairTree.fixed_cost_NEGATIVE
+#print axioms CompleteLoopRepairTree.S_le
+#print axioms CompleteLoopRepairTree.due_share
+#print axioms CompleteLoopRepairTree.viable_iff_open
+#print axioms CompleteLoopRepairTree.instAt_iff
+#print axioms CompleteLoopRepairTree.event_at
+#print axioms CompleteLoopRepairTree.rent_le
+#print axioms CompleteLoopRepairTree.tree_chain
+#print axioms CompleteLoopRepairTree.full_chain_iff
+#print axioms CompleteLoopRepairTree.node_exists
+#print axioms CompleteLoopRepairTree.par_of_cons
+#print axioms CompleteLoopRepairTree.repeat_run
+#print axioms CompleteLoopRepairTree.fixed_levy_NEGATIVE
+#print axioms CompleteLoopRepairTree.tree_survives
+#print axioms CompleteLoopRepairTree.short_iff
+#print axioms CompleteLoopRepairTree.raise_levy
+#print axioms CompleteLoopRepairTree.raise_reopens
+#print axioms CompleteLoopRepairTree.raise_run
+#print axioms CompleteLoopRepairTree.wear_eq
+#print axioms CompleteLoopRepairTree.inst_wear
+#print axioms CompleteLoopRepairTree.wit_tech
+#print axioms CompleteLoopRepairTree.wit_x0
+#print axioms CompleteLoopRepairTree.goal_pos
+#print axioms CompleteLoopRepairTree.wit_reach_cut
+#print axioms CompleteLoopRepairTree.cut_fails
+#print axioms CompleteLoopRepairTree.wit_le
+#print axioms CompleteLoopRepairTree.wit_covers
+#print axioms CompleteLoopRepairTree.raise_le
+#print axioms CompleteLoopRepairTree.react_witness
+#print axioms CompleteLoopRepairTree.share_witness
+#print axioms CompleteLoopRepairTree.goods_witness
+#print axioms CompleteLoopRepairTree.fixed_witness_NEGATIVE
