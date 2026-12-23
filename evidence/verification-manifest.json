@@ -41352,7 +41352,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_TREE_PRODUCTION_INFINITE",
       "source": "formal/CompleteLoopTreeProductionInfinite.lean",
-      "source_sha256": "82876d7d4ef962fa167c77aa57ec6840d6cc3ed9a190541ba0aec64b7c8b826a",
+      "source_sha256": "e165f5a8c2d29e675ae624752798d4f451bebf2aa86ba0a5361197d181ef4d9d",
       "audit_log": "evidence/axioms/CompleteLoopTreeProductionInfinite.txt",
       "audit_log_sha256": "964bcd83782f6a2b5c485b2ac44262d60e42c5bb9a2521b96eda67bba77b6d79",
       "audited_declarations": [
@@ -42471,7 +42471,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_HOURS_INFINITE",
       "source": "formal/CompleteLoopHoursInfinite.lean",
-      "source_sha256": "085025829e189dda6bb4e79daefd232185973d0751201d7b67ed6f66a2e2c36e",
+      "source_sha256": "374010966d27c8475e4c03e68b120e910a5370fa6f982cffe4a28e6ee769c4a2",
       "audit_log": "evidence/axioms/CompleteLoopHoursInfinite.txt",
       "audit_log_sha256": "db125c5b7ffbe115333e5928f2f52d5ea5599aff007f6c40ecad867f3a99b207",
       "audited_declarations": [
