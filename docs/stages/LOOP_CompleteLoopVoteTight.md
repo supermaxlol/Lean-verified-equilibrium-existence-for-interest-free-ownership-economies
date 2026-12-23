@@ -32,6 +32,10 @@ what it costs, and a part of output that is paid to nobody.
 - `CompleteLoopVoteTreeOwners.no_means_NEGATIVE`: a household with neither labour nor claims leaves no equilibrium.
 - `CompleteLoopNodeRange.least_output_needed_NEGATIVE`: without a least output nobody carries any claims.
 
+**The institution's stock is no leak.** It is held in units of administration. Goods balance at every node with no
+price on the stock (`VoteAt.goods`), since the levy is output turned into units at that date's cost. Units balance as
+whole numbers (`step_ledger`). `vote_split` joins the two lines at one price, so valuing the stock anew changes no goods.
+
 **Limits, in full.** The header of the module has the same list with more detail.
 
 - The tree is finite. At the last date the institution's stock and the capacity are still there.
@@ -40,7 +44,6 @@ what it costs, and a part of output that is paid to nobody.
   for before the vote.
 - The first capital, claims, capacity and stock are given.
 - A surge in costs is left out. Every other shock and every law of the shocks is covered.
-- The institution's stock is held in units of administration. Each node values the units at its own price.
 - What a cut destroys is a real loss with its own term.
 - Hours do not respond to the levy, to its split or to wealth.
 - A voter counts its own incomes at the node and at the next nodes, and takes what others carry as given.

@@ -43400,7 +43400,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_VOTE_TIGHT",
       "source": "formal/CompleteLoopVoteTight.lean",
-      "source_sha256": "dd5f9aafcb5a4526bab89be2a7ebbd37f3c997fbfb043dabbb11ddcb6a06d300",
+      "source_sha256": "6929d80992e759c698ef38879d7d4622c23e6ddc052f4dc6214ec0503c22020b",
       "audit_log": "evidence/axioms/CompleteLoopVoteTight.txt",
       "audit_log_sha256": "6494a9e2984920982d6b949ea99ab61798055751091a48197ca7c66200249e86",
       "audited_declarations": [
