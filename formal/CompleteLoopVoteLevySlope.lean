@@ -130,7 +130,8 @@ theorem nodeRes_mono_of_ell_ge [DecidableEq J] (H : HReg G)
   have htau0 : 0 ≤ tau lam s := htau'.trans htau.le
   obtain ⟨-, hY, -, hr⟩ := split_market_moves H hK hC hlam hs hs' hroom
   have hY' : 0 ≤ out G K C lam s' := (YM_pos H hK hC htau' hroom').le
-  have hdiff := nodeRes_sub H hK hC htau0 hroom htau' hroom'
+  have hdiff := nodeRes_sub (x := x) (ell := ell) (invest := invest)
+      H hK hC htau0 hroom htau' hroom'
   have t1 : 0 ≤ (s' - s) * lam * (ell / (1 + G.ψ) - x)
       * out G K C lam s' :=
     mul_nonneg (mul_nonneg (mul_nonneg (sub_nonneg.mpr hs.le) hlam.le)
@@ -177,11 +178,13 @@ theorem wit_node {s b y : ℝ} (hb : 0 < b)
     rw [h]; exact hτ
   obtain ⟨hn, hy'⟩ := witM_point (C := 16) (τ := (1 - s) / 5) (b := b)
     (y := y) (by norm_num) hb hτ0 hτ hy hc
-  have hu : uc witP = 6 := by
-    norm_num [uc, JointComputeFactorChoice.unitCost, witP]
+  have hu : CompleteLoopProduction.uc witP = 6 := by
+    norm_num [CompleteLoopProduction.uc,
+      JointComputeFactorChoice.unitCost, witP]
   have hrent : rentM witM 1 16 ((1 - s) / 5)
       = 1 / 2 * YM witM 1 16 ((1 - s) / 5)
-        - 6 * min (computeAt (atL witP (NM witM 1 16 ((1 - s) / 5))) 1)
+        - 6 * min (CompleteLoopProduction.computeAt
+            (atL witP (NM witM 1 16 ((1 - s) / 5))) 1)
           16 := by
     rw [YM_eq_outC witM_reg one_pos (by norm_num) hτ0 hroom, ← hu]
     rfl
@@ -191,7 +194,7 @@ theorem wit_node {s b y : ℝ} (hb : 0 < b)
     rw [this]; exact hy'
   · show rentM witM 1 16 (tau (1 / 5) s) = _
     have : tau (1 / 5) s = (1 - s) / 5 := by unfold tau; ring
-    rw [this, hrent, hn, hy', witM_compute hb, min_eq_left hsqrt]
+    rw [this, hrent, hn, hy', witM_compute hb, min_eq_left hsqrt] <;> ring
 
 /-- A square root of a rational square, in `rpow` form. -/
 theorem rpow_half_sq {a : ℝ} (ha : 0 ≤ a) : (a ^ 2) ^ (1 / 2 : ℝ) = a := by
@@ -214,10 +217,10 @@ theorem wit_point_lo :
       ∧ rentAt witM 1 16 (1 / 5) (7 / 100) = 0 := by
   have h16 : (16 : ℝ) ^ (1 / 2 : ℝ) = 4 := by
     have := rpow_half_sq (a := (4 : ℝ)) (by norm_num)
-    norm_num at this ⊢; exact this
+    norm_num at this ⊢
   have hsqrt : ((16 / 25 : ℝ)) ^ (1 / 2 : ℝ) = 4 / 5 := by
     have := rpow_half_sq (a := (4 / 5 : ℝ)) (by norm_num)
-    norm_num at this ⊢; exact this
+    norm_num at this ⊢
   have hquarter : (1 / 5 : ℝ) ≤ ((16 / 25 : ℝ)) ^ (1 / 4 : ℝ) :=
     le_rpow_quarter (by norm_num) (by norm_num)
   obtain ⟨hout, hrent⟩ := wit_node (s := 7 / 100) (b := 16 / 25)
@@ -234,10 +237,10 @@ theorem wit_point_mid :
       ∧ rentAt witM 1 16 (1 / 5) (193 / 1728) = 0 := by
   have h16 : (16 : ℝ) ^ (1 / 2 : ℝ) = 4 := by
     have := rpow_half_sq (a := (4 : ℝ)) (by norm_num)
-    norm_num at this ⊢; exact this
+    norm_num at this ⊢
   have hsqrt : ((25 / 36 : ℝ)) ^ (1 / 2 : ℝ) = 5 / 6 := by
     have := rpow_half_sq (a := (5 / 6 : ℝ)) (by norm_num)
-    norm_num at this ⊢; exact this
+    norm_num at this ⊢
   have hquarter : (5 / 24 : ℝ) ≤ ((25 / 36 : ℝ)) ^ (1 / 4 : ℝ) :=
     le_rpow_quarter (by norm_num) (by norm_num)
   obtain ⟨hout, hrent⟩ := wit_node (s := 193 / 1728) (b := 25 / 36)
@@ -357,15 +360,15 @@ theorem slopeTree_hyp : SHypS slopeTree (1 / 5) where
 theorem slopeTree_kS : kS slopeTree slopePlan 0 = 1 := rfl
 
 theorem slopeTree_capS : capS slopeTree slopePlan 0 = 16 := by
-  show capTot witP = 16
-  unfold capTot
+  show CompleteLoopRationed.capTot witP = 16
+  unfold CompleteLoopRationed.capTot
   norm_num [witP, Fin.sum_univ_one]
 
 theorem slopeTree_xS (a : Fin 3 → Fin 1 → ℝ) :
     xS slopeTree slopePlan a 0 0 = 1 := by
   unfold xS
   rw [slopeTree_kS]
-  norm_num [slopeTree]
+  norm_num [slopeTree, witM, witH, witP]
 
 theorem slopeTree_ell : ell witM 0 = 0 := by
   have h := congrFun (witH_ell 0
@@ -380,8 +383,11 @@ theorem slopeTree_secSlope (a : Fin 3 → Fin 1 → ℝ) (s' : ℝ) :
           - nodeRes witM 1 16 (1 / 5) (7 / 100) 1 0 0)
         / (s' - 7 / 100) := by
   unfold secSlope
-  rw [slopeTree_kS, slopeTree_capS, slopeTree_xS, slopeTree_ell]
-  norm_num [slopeTree, slopePlan, investS]
+  have hell : ell slopeTree.G 0 = 0 := slopeTree_ell
+  have hinv : investS slopeTree slopePlan 0 = 0 := by
+    simp [investS, slopePlan]
+  rw [slopeTree_kS, slopeTree_capS, slopeTree_xS, hell, hinv]
+  norm_num [slopeTree, slopePlan]
 
 /-- **NEGATIVE: `DiagGap` is false under the standing conditions.**
 For `slopeTree`, which satisfies `SHypS`, no diagonal slope `d`
@@ -394,9 +400,9 @@ theorem diagGap_slopeTree_NEGATIVE
   intro hgap
   obtain ⟨hpos, hneg⟩ := wit_secants_opposite
   have h1 := (hgap slopePlan (fun _ _ => 0) 0 0 (193 / 1728)
-    (by norm_num [slopeTree]) (by norm_num)).1
+    (by norm_num [slopeTree]) (by norm_num [slopePlan])).1
   have h2 := (hgap slopePlan (fun _ _ => 0) 0 0 (3 / 8)
-    (by norm_num [slopeTree]) (by norm_num)).2
+    (by norm_num [slopeTree]) (by norm_num [slopePlan])).2
   rw [slopeTree_secSlope] at h1 h2
   have hd1 : 0 < d slopePlan (fun _ _ => 0) 0 0 := h1 hpos
   have hd2 : d slopePlan (fun _ _ => 0) 0 0 < 0 := h2 hneg
