@@ -12,7 +12,44 @@ import CompleteLoopTreeRangeWitness
 /-!
 # The complete loop with no last date, for any levy rule
 
-Work in progress.
+The vote equilibrium with no last date of `CompleteLoopVoteTreeCut`, joined to
+the institution and the accounts of `CompleteLoopVoteNode`. No new economics:
+the voting economy under a levy rule `f` on the tree of all shock histories is
+`onTree`, and its whole tree is `voteOn (itree St) ihl` (`onTree_full`, by
+`rfl`).
+
+## Results
+
+- PROVED `complete_no_last_date`: for **any** levy rule whose levies cost at
+  most `lbar` of output and whose closures come at most `k` in a row, with
+  chances positive at every history that add up, there is a vote equilibrium
+  with no last date (`VInf.VoteEq`) in which the chain holds at every node
+  (with the goods balance and every use of output named, `NodeChain`) and the
+  settlement holds between each node and the next (`VoteSplit`). Capital stays
+  in `[m0, M]` and capacity carried out in `[cT, ch]`.
+- PROVED `complete_hours`: with chosen hours the labour market clears at every
+  node and each household's hours are its best choice.
+- Instances, each a few lines:
+  - `tight_no_last_date`: the tight rule (closures at most once in a row,
+    `raise_row_inf`), with the institution's stock one administration while
+    open and zero after a failure;
+  - `refill_no_last_date`: the rule that refills to a ceiling, when at most
+    `N` surges in costs come along any history;
+  - `amended_no_last_date`: any procedure of amendment whose rules keep the
+    two limits (`Keeps`), closures at most once in a row (`amended_row_inf`).
+- PROVED `risk_witness`: the yearly economy with chosen hours, votes by
+  claims, the tight rule and a cut with chance `1/4` after every history; the
+  history that starts with a cut is a closed node.
+- NEGATIVE `no_means_inf_NEGATIVE`: a household with neither labour nor claims
+  leaves no vote equilibrium with no last date.
+
+## Limits
+
+- Every household has some labour (`hℓ`). Owners who never work are covered
+  for finite lengths only; `no_means_inf_NEGATIVE` refutes only the case with
+  no means at all.
+- The rule that refills needs a bound on surges along every history.
+- A shock nobody forecast and plans made anew are not joined here.
 -/
 
 namespace CompleteLoopVoteTreeJoin
@@ -310,4 +347,42 @@ theorem risk_witness : ∃ (m0 M cT ch : ℝ) (z : Plan (IHist Bool)) (a : Fin 2
 
 end Witness
 
+/-! ## NEGATIVE -/
+
+/-- **NEGATIVE: a household with neither labour nor claims (PROVED).** If some
+household has no labour and starts with no claims, the voting economy with no
+last date has no vote equilibrium, under any levies, closures, chances and
+least capacity: at the first node it has nothing to consume. This refutes the
+headline with the condition on means dropped altogether. It does not refute it
+for owners who never work but hold claims; that case is open with no last date
+and proved for finite lengths in `CompleteLoopVoteTreeOwners`. -/
+theorem no_means_inf_NEGATIVE [Fintype St] {W : VInf St I κ J} {j : I} (hℓ : W.ℓ j = 0)
+    (hx : W.x0 j = 0) : ¬ ∃ c z a, W.VoteEq c z a := by
+  rintro ⟨c, z, a, hv⟩
+  set r0 : IHist St := ⟨0, Fin.elim0⟩
+  have h1 := hv.pos j r0
+  have h2 := (hv.limits j r0).1
+  have h3 : ain (W.house c) j (a j) r0 = 0 := by
+    show W.x0 j * W.P.K0 = 0
+    rw [hx, zero_mul]
+  have h4 : W.y c z j r0 = 0 := by
+    show W.ℓ j * wgN (W.full c) plain z r0 = 0
+    rw [hℓ, zero_mul]
+  unfold cN at h1
+  rw [show ain (W.house c) j (a j) r0 = 0 from h3, h4] at h1
+  linarith
+
 end CompleteLoopVoteTreeJoin
+
+#print axioms CompleteLoopVoteTreeJoin.onTree_full
+#print axioms CompleteLoopVoteTreeJoin.onTree_ok
+#print axioms CompleteLoopVoteTreeJoin.complete_no_last_date
+#print axioms CompleteLoopVoteTreeJoin.complete_hours
+#print axioms CompleteLoopVoteTreeJoin.raise_row_inf
+#print axioms CompleteLoopVoteTreeJoin.tight_no_last_date
+#print axioms CompleteLoopVoteTreeJoin.refill_no_last_date
+#print axioms CompleteLoopVoteTreeJoin.amended_row_inf
+#print axioms CompleteLoopVoteTreeJoin.amended_no_last_date
+#print axioms CompleteLoopVoteTreeJoin.first_cut_inf
+#print axioms CompleteLoopVoteTreeJoin.risk_witness
+#print axioms CompleteLoopVoteTreeJoin.no_means_inf_NEGATIVE

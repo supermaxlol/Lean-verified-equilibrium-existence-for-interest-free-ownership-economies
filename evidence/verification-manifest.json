@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 1970,
-  "audited_endpoints": 20988,
+  "module_count": 1971,
+  "audited_endpoints": 21000,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -43653,6 +43653,29 @@
         "CompleteLoopReplan.replan",
         "CompleteLoopReplan.too_big_NEGATIVE",
         "CompleteLoopReplan.replan_witness"
+      ],
+      "lint_warnings": 0
+    },
+    "CompleteLoopVoteTreeJoin": {
+      "stage": "LOOP",
+      "title": "COMPLETE_LOOP_VOTE_TREE_JOIN",
+      "source": "formal/CompleteLoopVoteTreeJoin.lean",
+      "source_sha256": "b43d37b2d13e5963b59b9f9ae21dd0a1d133b04bdf3b43f6a3ca396f9c44c879",
+      "audit_log": "evidence/axioms/CompleteLoopVoteTreeJoin.txt",
+      "audit_log_sha256": "9ff1f8a4d26f1b7762d60e7b94c67d468ddb91ad97e584630592b78d96e3c109",
+      "audited_declarations": [
+        "CompleteLoopVoteTreeJoin.onTree_full",
+        "CompleteLoopVoteTreeJoin.onTree_ok",
+        "CompleteLoopVoteTreeJoin.complete_no_last_date",
+        "CompleteLoopVoteTreeJoin.complete_hours",
+        "CompleteLoopVoteTreeJoin.raise_row_inf",
+        "CompleteLoopVoteTreeJoin.tight_no_last_date",
+        "CompleteLoopVoteTreeJoin.refill_no_last_date",
+        "CompleteLoopVoteTreeJoin.amended_row_inf",
+        "CompleteLoopVoteTreeJoin.amended_no_last_date",
+        "CompleteLoopVoteTreeJoin.first_cut_inf",
+        "CompleteLoopVoteTreeJoin.risk_witness",
+        "CompleteLoopVoteTreeJoin.no_means_inf_NEGATIVE"
       ],
       "lint_warnings": 0
     }
