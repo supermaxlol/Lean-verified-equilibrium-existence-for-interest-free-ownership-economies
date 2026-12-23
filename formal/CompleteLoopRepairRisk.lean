@@ -1129,8 +1129,6 @@ theorem reach_par {P : List S → S → ℝ} {n m : Hist S T} (h : histPar n = s
 def reachTree (P : List S → S → ℝ) (T : ℕ) : CompleteLoopTree.Tree (RHist P T) where
   par := fun n => (histPar n.1).pmap Subtype.mk fun _ hm => reach_par hm n.2
   rank := fun n => n.1.1.val
-  T := T + 1
-  rank_lt := fun n => n.1.1.isLt
   rank_par := fun n m h => by
     obtain ⟨a, _, ha, rfl⟩ := Option.pmap_eq_some_iff.1 h
     exact (histTree S T).rank_par n.1 a ha

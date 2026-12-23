@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 1914,
-  "audited_endpoints": 19529,
+  "module_count": 1915,
+  "audited_endpoints": 19541,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -41410,7 +41410,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_TREE",
       "source": "formal/CompleteLoopTree.lean",
-      "source_sha256": "e60301f6018b9777c2789f24debc5c6a1cfeb8eac8c21af7f332798e9ef6810c",
+      "source_sha256": "417815a54f83a903e80cbebf07bdd1edd753f63cf7812672433dbba30b4afee7",
       "audit_log": "evidence/axioms/CompleteLoopTree.txt",
       "audit_log_sha256": "c4683864a02afa912eb6aa1e0768a93025472a8ebd5e31efb9cf73c24d85a543",
       "audited_declarations": [
@@ -41578,6 +41578,29 @@
         "CompleteLoopRepairRisk.reopen_witness",
         "CompleteLoopRepairRisk.tree_witness",
         "CompleteLoopRepairRisk.mean_levy_NEGATIVE"
+      ],
+      "lint_warnings": 0
+    },
+    "CompleteLoopTreeInfinite": {
+      "stage": "LOOP",
+      "title": "COMPLETE_LOOP_TREE_INFINITE",
+      "source": "formal/CompleteLoopTreeInfinite.lean",
+      "source_sha256": "b44e171a434f5c011f89d04400a6f25af0fb4d88e5458b09286f21cb9a75e8f3",
+      "audit_log": "evidence/axioms/CompleteLoopTreeInfinite.txt",
+      "audit_log_sha256": "8877b9956c0019de05cb548a3629ec3db98067c71092e492428a5726cc45417b",
+      "audited_declarations": [
+        "CompleteLoopTreeInf.ext_emb",
+        "CompleteLoopTreeInf.emb_par",
+        "CompleteLoopTreeInf.trunc_par",
+        "CompleteLoopTreeInf.Epar",
+        "CompleteLoopTreeInf.Kof_trunc",
+        "CompleteLoopTreeInf.ain_trunc",
+        "CompleteLoopTreeInf.Vof_trunc",
+        "CompleteLoopTreeInf.capOf_trunc",
+        "CompleteLoopTreeInf.cnsA_trunc",
+        "CompleteLoopTreeInf.capA_trunc",
+        "CompleteLoopTreeInf.acl_trunc",
+        "CompleteLoopTreeInf.sum_trunc"
       ],
       "lint_warnings": 0
     }
