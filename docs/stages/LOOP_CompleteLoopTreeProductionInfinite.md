@@ -19,3 +19,7 @@ Gaps. Curvature above one for every household; below one the consumption floor i
 Optimality is catching up among rival plans with positive consumption at every node, and rival plans
 cannot borrow. The levy rule, the law of shocks and when financing closes are inputs (`ILevy`,
 `IChance`, `ClosureRare`); votes on the levy and hours are not joined here. Depreciation below one.
+
+Leaks, named. Compute capacity is fixed forever, with no wear and no cost; in the final theorem it must wear out
+and be paid for from the rent, as the votes do. The levy is counted as used up in goods balance, but the institution
+uses only its administration cost; the rest has no receiver here.

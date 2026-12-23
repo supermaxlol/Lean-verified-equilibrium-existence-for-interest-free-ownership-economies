@@ -44,6 +44,11 @@ turns such finite equilibria into an equilibrium on the tree with no last date.
   here (`ILevy`, `IChance`, `ClosureRare`). Votes on the levy and hours are
   other workers' pieces, not joined here.
 - Production needs depreciation below one (`hδ1`).
+- Leaks, named. Compute capacity is fixed forever, with no wear and no
+  cost; in the final theorem it must wear out and be paid for from the
+  rent, as the votes do. The levy is counted as used up in goods balance,
+  but the institution uses only its administration cost; the rest has no
+  receiver here.
 -/
 
 namespace CompleteLoopTreeProductionInfinite
