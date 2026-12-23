@@ -113,6 +113,12 @@ fields of `RHyp` (the box `[m, M]`, the lower factor `ρlo` and the bound
 `k` on `β_j R^{1-σ_j}` over the box) say that capital starting in `[m, M]`
 stays there. Deriving them from technology and patience is the next step.
 An instance where the capacity bound binds is not built here.
+
+## Remaining gap: compute's rent
+
+When capacity binds, compute's rent is paid at the market price but no
+household receives it, so goods balance counts it as a use. When capacity
+does not bind, the rent is zero and nothing is lost.
 -/
 
 namespace CompleteLoopOneChain
