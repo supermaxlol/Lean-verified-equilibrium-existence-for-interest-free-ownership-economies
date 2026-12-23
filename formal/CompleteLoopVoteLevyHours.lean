@@ -123,7 +123,6 @@ theorem nodeRes_sub {G : HEcon I κ J} (H : HReg G)
 section Continuity
 
 variable {G : HEcon I κ J} (H : HReg G) {K C lam lo hi : ℝ}
-include H
 
 private theorem mapsTo_dom (hK : 0 < K) (hC : 0 < C) (hlam : 0 ≤ lam)
     (hhi : hi ≤ 1) (hroom : tau lam lo < 1 - G.P.α - G.P.γ) :
@@ -143,8 +142,9 @@ theorem continuousOn_out (hK : 0 < K) (hC : 0 < C) (hlam : 0 ≤ lam)
   have hg : Continuous fun s : ℝ => (K, C, tau lam s) := by
     unfold tau
     fun_prop
-  exact (YM_contOn H).comp hg.continuousOn
-    (mapsTo_dom H hK hC hlam hhi hroom)
+  have hcomp : ContinuousOn (fun s => YM G K C (tau lam s)) (Icc lo hi) :=
+    (YM_contOn H).comp hg.continuousOn (mapsTo_dom hK hC hlam hhi hroom)
+  exact hcomp
 
 /-- **Rent is continuous in the split (PROVED)** on the same interval. -/
 theorem continuousOn_rent (hK : 0 < K) (hC : 0 < C) (hlam : 0 ≤ lam)
@@ -153,8 +153,9 @@ theorem continuousOn_rent (hK : 0 < K) (hC : 0 < C) (hlam : 0 ≤ lam)
   have hg : Continuous fun s : ℝ => (K, C, tau lam s) := by
     unfold tau
     fun_prop
-  exact (rentM_contOn H).comp hg.continuousOn
-    (mapsTo_dom H hK hC hlam hhi hroom)
+  have hcomp : ContinuousOn (fun s => rentM G K C (tau lam s)) (Icc lo hi) :=
+    (rentM_contOn H).comp hg.continuousOn (mapsTo_dom hK hC hlam hhi hroom)
+  exact hcomp
 
 /-- **Node resources are continuous in the split (PROVED)** on the same
 interval, for fixed claim share, labour share and investment. -/
@@ -164,8 +165,11 @@ theorem continuousOn_nodeRes (hK : 0 < K) (hC : 0 < C) (hlam : 0 ≤ lam)
     ContinuousOn (fun s => nodeRes G K C lam s x ell invest) (Icc lo hi) := by
   have hY := continuousOn_out H hK hC hlam hhi hroom
   have hr := continuousOn_rent H hK hC hlam hhi hroom
-  refine ContinuousOn.congr ?_ (fun s hs => ?_)
-  · apply ContinuousOn.add
+  have hcont : ContinuousOn (fun s => x * ((G.P.α - s * lam) * out G K C lam s
+        + rentAt G K C lam s - invest + (1 - G.P.δ) * K)
+      + ell * ((1 - G.P.α - G.P.γ - tau lam s) * out G K C lam s
+        / (1 + G.ψ))) (Icc lo hi) := by
+    apply ContinuousOn.add
     · apply ContinuousOn.mul continuousOn_const
       apply ContinuousOn.add
       · apply ContinuousOn.sub
@@ -180,7 +184,7 @@ theorem continuousOn_nodeRes (hK : 0 < K) (hC : 0 < C) (hlam : 0 ≤ lam)
       apply ContinuousOn.mul _ hY
       exact continuousOn_const.sub
         ((continuousOn_const.sub continuousOn_id).mul continuousOn_const)
-  · exact (nodeRes_eq H hK hC
+  exact hcont.congr fun s hs => (nodeRes_eq H hK hC
       (mul_nonneg (by linarith [hs.2]) hlam)
       (lt_of_le_of_lt
         (mul_le_mul_of_nonneg_right (by linarith [hs.1]) hlam) hroom)).symm
@@ -202,23 +206,25 @@ theorem split_witness :
       hoursAt witM 1 16 (1 / 4) (1 / 2) 2 = 2 / 5 := by
   obtain ⟨⟨-, hn1, hy1, -⟩, ⟨-, -, -, -⟩, ⟨-, hn3, hy3⟩, hh1, hh2, hh3, hh4⟩ :=
     market_witness
+  have e1 : tau (1 / 4 : ℝ) (1 / 16) = 15 / 64 := by unfold tau; norm_num
+  have e2 : tau (1 / 4 : ℝ) (1 / 2) = 1 / 8 := by unfold tau; norm_num
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · show YM witM 1 16 (15 / 64) = 6
-    exact hy3
-  · show YM witM 1 16 (1 / 8) = 12
-    exact hy1
-  · show NM witM 1 16 (15 / 64) = 1 / 4
-    exact hn3
-  · show NM witM 1 16 (1 / 8) = 1
-    exact hn1
-  · show hM witM 1 16 (15 / 64) 1 = 1 / 20
-    exact hh3
-  · show hM witM 1 16 (1 / 8) 1 = 1 / 5
-    exact hh1
-  · show hM witM 1 16 (15 / 64) 2 = 1 / 10
-    exact hh4
-  · show hM witM 1 16 (1 / 8) 2 = 2 / 5
-    exact hh2
+  · show YM witM 1 16 (tau (1 / 4) (1 / 16)) = 6
+    rw [e1]; exact hy3
+  · show YM witM 1 16 (tau (1 / 4) (1 / 2)) = 12
+    rw [e2]; exact hy1
+  · show NM witM 1 16 (tau (1 / 4) (1 / 16)) = 1 / 4
+    rw [e1]; exact hn3
+  · show NM witM 1 16 (tau (1 / 4) (1 / 2)) = 1
+    rw [e2]; exact hn1
+  · show hM witM 1 16 (tau (1 / 4) (1 / 16)) 1 = 1 / 20
+    rw [e1]; exact hh3
+  · show hM witM 1 16 (tau (1 / 4) (1 / 2)) 1 = 1 / 5
+    rw [e2]; exact hh1
+  · show hM witM 1 16 (tau (1 / 4) (1 / 16)) 2 = 1 / 10
+    rw [e1]; exact hh4
+  · show hM witM 1 16 (tau (1 / 4) (1 / 2)) 2 = 2 / 5
+    rw [e2]; exact hh2
 
 /-- **NEGATIVE: drop the positive levy.** With no levy, changing the split
 does not change output, so the strict response in `split_market_moves`
