@@ -1478,4 +1478,192 @@ theorem split_unbeaten_inf {lbar M ch m0 : ℝ} (hA : W.Alloc c z a) (hs : W.Slo
 
 end NoGain
 
+/-! ## The investment ballot with no last date -/
+
+section IncLe
+
+variable {Nd : Type*} {V : VTree Nd I κ J} {lbar M ch MM : ℝ} {ψ : Nd → ℝ}
+  (h : VHypT V lbar M ch ψ) {z : Plan Nd} (hz : z ∈ ZBox V MM ch) {a : I → Nd → ℝ}
+include h hz
+
+/-- **More capacity at a next node adds at most its marginal income there
+(PROVED).** The argument of `CompleteLoopVoteTree.inc_le`, with the claims'
+share at the next node above zero given directly, so that it holds on a tree
+with no last date. -/
+theorem inc_le' (hcap : ∀ n, z n 1 = capOut V (hold ψ M) z n) {n k : Nd}
+    (hk : V.tr.par k = some n) (hJ : 0 < topN V (hold ψ M) z n - baseN V z n) {θ : ℝ}
+    (hθ : θ ∈ Set.Icc (0 : ℝ) 1) (j : I) (hx : 0 ≤ xN V (hold ψ M) z a k j) :
+    incN V (hold ψ M) z a j k (capTh V (hold ψ M) z n θ)
+        - incN V (hold ψ M) z a j k (capTh V (hold ψ M) z n (z n 3))
+      ≤ mInc V (hold ψ M) z a k j
+        * ((θ - z n 3) * (topN V (hold ψ M) z n - baseN V z n) / V.bc) := by
+  have hi : Inner V n := ⟨k, hk⟩
+  have hP := h.mreg
+  have hK := kN_pos h z k
+  have hKe : kN V (hold ψ M) z k = hold ψ M n (z n 0) := by unfold kN; rw [hk]
+  have hCe : cap V z k = capTh V (hold ψ M) z n (z n 3) := by
+    have e1 : cap V z k = z n 1 := by unfold cap; rw [hk]
+    have e2 : capOut V (hold ψ M) z n = capTh V (hold ψ M) z n (z n 3) := by
+      unfold capOut; exact ite_eq_left hi
+    rw [e1, hcap n, e2]
+  obtain ⟨hC, hD⟩ := capTh_dem h hz hi hJ hθ
+  obtain ⟨hC2, hD2⟩ := capTh_dem h hz hi hJ (hz n).2.2.2
+  rw [← hKe] at hD hD2
+  have hsp : ∀ t, spN V (hold ψ M) z n t
+      = baseN V z n + t * (topN V (hold ψ M) z n - baseN V z n) := fun t => by
+    unfold spN; exact ite_eq_left hi
+  set dC := capTh V (hold ψ M) z n θ - capTh V (hold ψ M) z n (z n 3) with hdC
+  have hdC' : dC = (θ - z n 3) * (topN V (hold ψ M) z n - baseN V z n) / V.bc := by
+    rw [hdC]; unfold capTh; rw [hsp, hsp]; ring
+  have hbse := hP.bs_pos hK
+  have o1 := hP.Y_binding hC hK hD
+  have o2 := hP.Y_binding hC2 hK hD2
+  have r1 := hP.rn_eq hC hK
+  have r2 := hP.rn_eq hC2 hK
+  rw [min_eq_right hD] at r1
+  rw [min_eq_right hD2] at r2
+  have hY : V.prod.Y (capTh V (hold ψ M) z n θ) (kN V (hold ψ M) z k)
+      - V.prod.Y (capTh V (hold ψ M) z n (z n 3)) (kN V (hold ψ M) z k)
+      ≤ mpc V (hold ψ M) z k * dC := by
+    have ht := CompleteLoopVoteBallot.rpow_tangent (hP.γ_pos.trans_le hP.γ_le_g) hP.g_lt_one hC2 hC
+    have := mul_le_mul_of_nonneg_left ht hbse.le
+    rw [o1, o2]
+    unfold mpc
+    rw [hCe, hdC]
+    linarith
+  set Y1 := V.prod.Y (capTh V (hold ψ M) z n θ) (kN V (hold ψ M) z k)
+  set Y2 := V.prod.Y (capTh V (hold ψ M) z n (z n 3)) (kN V (hold ψ M) z k)
+  obtain ⟨-, -, hc1, hc2⟩ := split_pos h hz k
+  rw [← hdC']
+  have e : incN V (hold ψ M) z a j k (capTh V (hold ψ M) z n θ)
+        - incN V (hold ψ M) z a j k (capTh V (hold ψ M) z n (z n 3))
+      = (xN V (hold ψ M) z a k j * ((V.prod.α - z k 2 * V.lam k) + V.prod.γ)
+          + V.ℓ j * (V.prod.ω - (1 - z k 2) * V.lam k)) * (Y1 - Y2)
+        - xN V (hold ψ M) z a k j * V.prod.uc * dC := by
+    unfold incN; rw [r1, r2, hdC]; ring
+  rw [e]
+  have hcoef : 0 ≤ xN V (hold ψ M) z a k j * ((V.prod.α - z k 2 * V.lam k) + V.prod.γ)
+      + V.ℓ j * (V.prod.ω - (1 - z k 2) * V.lam k) :=
+    add_nonneg (mul_nonneg hx (by linarith [hP.γ_pos])) (mul_nonneg (h.ℓ_pos j).le hc2.le)
+  have h1 := mul_le_mul_of_nonneg_left hY hcoef
+  refine (sub_le_sub_right h1 _).trans (le_of_eq ?_)
+  unfold mInc; ring
+
+end IncLe
+
+section Invest
+
+variable [Fintype S] {W : VInf S I κ J} {c : ℝ} {z : Plan (IHist S)} {a : I → IHist S → ℝ}
+
+/-- **No investment share beats the one in force, with no last date
+(PROVED).** Incomes move at the node and at its next nodes; the gain bound
+values the change at marginal utility, more capacity adds at most its
+marginal income, and the slope on investment puts the share at the end that a
+decisive coalition prefers. -/
+theorem invest_unbeaten_inf [Nonempty S] {lbar M ch m0 : ℝ} (hA : W.Alloc c z a)
+    (hs : W.Slopes c z a) (hfull : VHypT (W.full c) lbar M ch (fun _ => m0))
+    (hzB : z ∈ ZBox (W.full c) M ch) (hband : ∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) :
+    ∀ n, ∀ θ ∈ Set.Icc (0 : ℝ) 1, ¬ W.Moves c z a n (yInv (W.full c) plain z a n θ) := by
+  classical
+  rintro n θ hθ ⟨G, hG, hgain⟩
+  set ρ : IHist S → ℝ → ℝ := hold (fun _ => m0) M
+  have hr' : ∀ n, Inner (W.full c) n → m0 ≤ z n 0 ∧ z n 0 ≤ M := fun n _ => hband n
+  have hk := kN_plain (V := W.full c) hr'
+  have hsp := spN_plain (V := W.full c) hr'
+  obtain ⟨hxe, -, -, -⟩ := marg_hold_plain (W := W) (c := c) (a := a) hband
+  have hcpe := (nums_hold_plain (V := W.full c) hr').2
+  have hie : iN (W.full c) ρ z = iN (W.full c) plain z := by funext m; unfold iN; rw [hsp]
+  have hcte : capTh (W.full c) ρ z = capTh (W.full c) plain z := by
+    funext m t; unfold capTh; rw [hsp]
+  have hince : incN (W.full c) ρ z a = incN (W.full c) plain z a := by
+    funext j k C; unfold incN; rw [hxe, hk]
+  have hmpe : mpc (W.full c) ρ z = mpc (W.full c) plain z := by funext k; unfold mpc; rw [hk]
+  have hmie : mInc (W.full c) ρ z a = mInc (W.full c) plain z a := by
+    funext k j; unfold mInc; rw [hxe, hmpe]
+  have hin : ∀ m, Inner (W.full c) m := fun m => inner_full m
+  have hte : topN (W.full c) ρ z n = topN (W.full c) plain z n := topN_plain hr' (hin n)
+  have hKp : ∀ m, 0 < kN (W.full c) plain z m := fun m => by rw [← hk]; exact kN_pos hfull z m
+  have hx : ∀ m j, 0 ≤ xN (W.full c) plain z a m j := fun m j => by
+    refine div_nonneg ?_ (hKp m).le
+    unfold ain
+    rcases (frame (W.full c) fun j => crraUtility ((W.full c).σ j)).tr.par m with _ | p
+    · exact mul_nonneg (hfull.x0_nonneg j) hfull.reg.K0_pos.le
+    · exact (hA.limits j p).1
+  have hJ0 : 0 ≤ topN (W.full c) plain z n - baseN (W.full c) z n := by
+    rw [← hte]; exact sub_nonneg.mpr (base_le_top hfull hzB n)
+  have hcap : ∀ m, z m 1 = capOut (W.full c) ρ z m := fun m => by rw [hcpe]; exact hA.build m
+  have hspn : ∀ t, spN (W.full c) plain z n t
+      = baseN (W.full c) z n + t * (topN (W.full c) plain z n - baseN (W.full c) z n) := fun t => by
+    unfold spN; exact ite_eq_left (hin n)
+  refine ballot_of_slopes (decisive_nonempty hfull.quota (hx n) hG) hθ
+    (le_max_left 0 (topN (W.full c) plain z n - baseN (W.full c) z n)) (hs.invest_up n G hG) (hs.invest_down n G hG) fun i hi => ?_
+  set g : IHist S → ℝ := fun k => yInv (W.full c) plain z a n θ i k - W.y c z i k with hgdef
+  have hpar : ∀ k : IHist S, ipar k = some n → k.1 = n.1 + 1 := fun k e => (itree S).rank_par k n e
+  have hzero : ∀ k, k ≠ n → ipar k ≠ some n → g k = 0 := fun k h1 h2 => by
+    simp only [hgdef]
+    unfold yInv VInf.y
+    rw [ite_eq_right h1, ite_eq_right (show ¬ (W.full c).tr.par k = some n from h2)]
+    ring
+  have h1 := gain_pos_inf (N0 := n.1 + 2) hA hfull.σ_gt_one
+    (fun j k => mul_pos (pow_pos (hfull.reg.β_pos j) _) (hfull.pr_pos k)) hfull.kap_open
+    (fun (k : IHist S) (hk' : n.1 + 2 ≤ k.1) => hzero k (fun e => by rw [e] at hk'; omega)
+      fun e => by have := hpar k e; omega)
+    (hgain i hi)
+  rw [dsum_two (n := n) (by omega) _ fun k h1 h2 => by
+    show _ * g k = 0
+    rw [hzero k h1 h2, mul_zero]] at h1
+  change 0 < mu (W.full c) plain z a i n * g n
+    + ∑ s, mu (W.full c) plain z a i (ich n s) * g (ich n s) at h1
+  have hgn : g n = xN (W.full c) plain z a n i
+      * (iN (W.full c) plain z n - spN (W.full c) plain z n θ) := by
+    simp only [hgdef]
+    unfold yInv VInf.y
+    rw [ite_eq_left rfl, ite_eq_right (show ¬ (W.full c).tr.par n = some n from fun e => by
+      have := hpar n e; omega)]
+    ring
+  have hgc : ∀ s, g (ich n s) = incN (W.full c) plain z a i (ich n s) (capTh (W.full c) plain z n θ)
+      - incN (W.full c) plain z a i (ich n s) (capTh (W.full c) plain z n (z n 3)) := fun s => by
+    simp only [hgdef]
+    unfold yInv VInf.y
+    rw [ite_eq_right (show ich n s ≠ n from fun e => by
+        have := congrArg Sigma.fst e; simp [ich] at this),
+      ite_eq_left (show (W.full c).tr.par (ich n s) = some n from ipar_ich n s)]
+    ring
+  have hmu : ∀ m, 0 < mu (W.full c) plain z a i m := fun m =>
+    mul_pos (mul_pos (pow_pos (hfull.reg.β_pos i) _) (hfull.pr_pos m))
+      (Real.rpow_pos_of_pos (hA.pos i m) _)
+  set Jn := topN (W.full c) plain z n - baseN (W.full c) z n with hJn
+  have hiN : iN (W.full c) plain z n - spN (W.full c) plain z n θ = (z n 3 - θ) * Jn := by
+    unfold iN; rw [hspn, hspn]; ring
+  rcases hJ0.eq_or_lt with hJ | hJ
+  · exfalso
+    have hct : capTh (W.full c) plain z n θ = capTh (W.full c) plain z n (z n 3) := by
+      unfold capTh; rw [hspn, hspn, ← hJ]; ring
+    rw [hgn, hiN, ← hJ] at h1
+    simp only [hgc, hct, sub_self, mul_zero, sum_const_zero, add_zero] at h1
+    exact lt_irrefl _ h1
+  · rw [max_eq_right hJ.le]
+    have hle : ∀ s, mu (W.full c) plain z a i (ich n s) * g (ich n s)
+        ≤ mu (W.full c) plain z a i (ich n s)
+          * (mInc (W.full c) plain z a (ich n s) i * ((θ - z n 3) * Jn / W.bc)) := fun s => by
+      refine mul_le_mul_of_nonneg_left ?_ (hmu _).le
+      have := inc_le' hfull hzB hcap
+        (show (W.full c).tr.par (ich n s) = some n from ipar_ich n s) (by rw [hte]; exact hJ) hθ i
+        (by rw [hxe]; exact hx _ i)
+      rw [hcte, hince, hmie, hte] at this
+      rw [hgc]; exact this
+    have h2 := h1.trans_le (add_le_add le_rfl (sum_le_sum fun s _ => hle s))
+    rw [hgn, hiN] at h2
+    refine h2.trans_le (le_of_eq ?_)
+    unfold VInf.dInv
+    rw [mul_add, mul_add, mul_sum, mul_sum]
+    congr 1
+    · ring
+    · refine sum_congr rfl fun s _ => ?_
+      show _ = _ * (Jn * (mu (W.full c) plain z a i (ich n s)
+        * mInc (W.full c) plain z a (ich n s) i / W.bc))
+      ring
+
+end Invest
+
 end CompleteLoopVoteTreeCut
