@@ -46,6 +46,23 @@ the voting economy under a levy rule `f` on the tree of all shock histories is
 - NEGATIVE `no_means_inf_NEGATIVE`: a household with neither labour nor claims
   leaves no vote equilibrium with no last date.
 
+## What the one theorem says, and what it does not
+
+It says: for any levy rule within the two limits (levies at most `lbar` of
+output, closures at most `k` in a row), with every shock possible after every
+history, households choose plans against the risk, claims add up, no ballot on
+the split or on investment is beaten, the chain and the settlement hold at
+every node with every use of output named, and capital and capacity stay in
+bands. With chosen hours the labour market clears too.
+
+It does not say: that the levy rule itself is chosen by vote (that is
+`CompleteLoopAmendForever.voters_guard_the_limit` and
+`CompleteLoopAmendSize.levy_size_equilibrium`, which keep labour in every
+household as a hypothesis; `conditions_clash` shows the guard cannot cover
+owners who never work); that the equilibrium is unique; anything about a
+shock nobody forecast (that is `CompleteLoopSurpriseInfinite`, from a start
+held in the band).
+
 ## Limits
 
 - Every household has some labour (`hℓ`). Owners who never work are covered
