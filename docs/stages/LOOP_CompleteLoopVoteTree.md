@@ -1,7 +1,8 @@
 # Votes on the event tree
 
 Files: `CompleteLoopVoteTreeHouse`, `CompleteLoopVoteTree`, `CompleteLoopVoteTreeChain`, `CompleteLoopVoteTreeRange`,
-`CompleteLoopVoteTreeWitness`, `CompleteLoopVoteTreeHours`, `CompleteLoopVoteTreeBounds`, all in `formal/`.
+`CompleteLoopVoteTreeWitness`, `CompleteLoopVoteTreeHours`, `CompleteLoopVoteTreeBounds`,
+`CompleteLoopVoteTreeOwners`, all in `formal/`.
 
 ## What holds
 
@@ -22,6 +23,9 @@ conditions are on technology, patience, labour, the levy and the voting rule. No
 | `hours_votes_witness` | PROVED | Yearly numbers with chosen hours. |
 | `votes_consumption_floor` | PROVED | Bounds on capital, capacity, returns, incomes, consumption and claims at every node that do not use the length of the tree. |
 | `year_bounds_witness` | PROVED | The same bounds at yearly numbers, for trees of every length. |
+| `owners_witness` | PROVED | Yearly numbers with chosen hours. One household owns all claims at the start and never works, the other works and starts with nothing. |
+| `owners_floor` | PROVED | An owner's floor of consumption that does not use the length of the tree, under a condition on patience, wear and curvature. `owners_floor_witness` applies it at yearly numbers. |
+| `no_means_NEGATIVE` | NEGATIVE | A household with neither labour nor claims. No vote equilibrium exists. |
 | `lost_share_NEGATIVE` | NEGATIVE | With fixed hours, shares that do not add up to one lose goods at every node. |
 | `least_output_needed_NEGATIVE` | NEGATIVE | Drops the least output that the capacity floor gives. In `CompleteLoopNodeRange`. |
 | `wealth_ranking_NEGATIVE` | NEGATIVE | Values a change in income at the return on claims in place of the household's own marginal utility. |
@@ -40,5 +44,7 @@ is open, so any further use has to prove what its cost of work is.
   Labour's part of the levy is a head charge here.
 - **No last date (OPEN).** The floors do not depend on the length of the tree, but the limit is not taken here.
 - **Votes do not set the levy (OPEN).** They split a given levy and choose investment.
-- Every household has some labour. It may start with no claims.
+- **An owner's consumption with no last date (PARTIAL).** `owners_floor` asks that `β (1 - δ)^(1 - σ)` is below one. The
+  owner in the yearly example meets it at curvature `3/2`. At curvature two these yearly numbers do not.
+- Every household has some labour or starts with some claims.
 - Curvature is above one. Uniqueness is not claimed.

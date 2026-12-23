@@ -83,7 +83,7 @@ theorem yearD_base : VoteBase yearD (1 / 50) where
   top := fixedL_top scarceP_regular (by norm_num [scarceP, ordP])
   β_lt_one := yearE_plain.β_lt_one
   σ_gt_one := fun _ => by norm_num [yearD]
-  ℓ_pos := fun _ => by norm_num [yearD]
+  ℓ_nonneg := fun _ => by norm_num [yearD]
   ℓ_sum := by simp [yearD]
   δ_pos := yearE_plain.δ_pos
   δ_lt_one := by show yearE.P.δ < 1; rw [year_num.1]; norm_num
@@ -95,6 +95,7 @@ theorem yearD_base : VoteBase yearD (1 / 50) where
   wage_ok := by norm_num [yearD, fixedL, scarceP, ordP]
   x0_nonneg := fun j => by fin_cases j <;> norm_num [yearD]
   x0_sum := by simp [yearD]
+  able := fun _ => Or.inl (by norm_num [yearD])
   work_nonneg := fun _ _ _ _ _ => le_rfl
   work_sum := fun C K _ _ => by
     show ∑ _j : Fin 2, (0 : ℝ) = (1 - scarceP.α - scarceP.γ - (1 - scarceP.α - scarceP.γ)) * _

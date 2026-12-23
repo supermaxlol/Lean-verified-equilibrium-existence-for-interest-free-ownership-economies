@@ -32,8 +32,9 @@ row, and not on how many dates the tree has.
 ## Limits
 
 - Curvature is above one and patience below one.
-- The floor of consumption uses income from work, so every household has some
-  labour. It falls with the date and with the chance of the node.
+- The floor of consumption uses income from work. It is zero for a household with
+  no labour, and `CompleteLoopVoteTreeOwners` gives such a household its own
+  floor. The floor falls with the date and with the chance of the node.
 -/
 
 namespace CompleteLoopVoteTreeBounds
@@ -112,62 +113,28 @@ theorem best_consumption_floor {Nd I : Type*} [Fintype Nd] [DecidableEq Nd] {T :
     (hF : 0 ≤ T.F0 j) (hdep : T.dep ≤ 1) (hr : ∀ n, 0 ≤ r n) (hy0 : 0 < ymin)
     (hy : ∀ n, ymin ≤ y j n) (h : BestN T σ r y j a) (n : Nd) :
     cLow σ β ymin (T.tr.rank n) (pr n) ≤ cN T r y j a n := by
-  have hs : 0 < σ - 1 := by linarith
-  have h1β : 0 < 1 - β := by linarith
   have hx : ∀ n, 0 ≤ ain T j (fun _ => (0 : ℝ)) n := fun n => by
     unfold ain
     rcases T.tr.par n with _ | m
     · exact hF
     · exact le_rfl
-  have hz : ∀ n, ymin ≤ cN T r y j (fun _ => 0) n := fun n => by
-    unfold cN
-    linarith [hy n, mul_nonneg (hr n) (hx n)]
-  have hbest := h.2.2 (fun _ => 0) (fun n => ⟨le_rfl, fun _ => mul_nonneg (by linarith) (hx n)⟩)
-    fun n => hy0.trans_le (hz n)
-  -- utility, up to a constant, is minus a negative power
-  have hu : ∀ c, crraUtility σ c = 1 / (σ - 1) - c ^ (1 - σ) / (σ - 1) := fun c => by
-    unfold crraUtility
-    rw [← neg_div_neg_eq, neg_sub, neg_sub, ← sub_div]
-  have hπ0 : ∀ n, 0 < T.π j n := fun n => by
-    rw [hπ]; exact mul_pos (pow_pos hβ _) (hp n)
-  have h2 : ∑ k, T.π j k * cN T r y j a k ^ (1 - σ)
-      ≤ ∑ k, T.π j k * cN T r y j (fun _ => 0) k ^ (1 - σ) := by
-    unfold uN at hbest
-    simp only [hu, mul_sub, sum_sub_distrib, mul_div_assoc', ← sum_div] at hbest
-    have := (div_le_div_iff_of_pos_right hs).mp
-      (show (∑ k, T.π j k * cN T r y j a k ^ (1 - σ)) / (σ - 1)
-        ≤ (∑ k, T.π j k * cN T r y j (fun _ => 0) k ^ (1 - σ)) / (σ - 1) by linarith)
-    exact this
-  have h3 : ∑ k, T.π j k * cN T r y j (fun _ => 0) k ^ (1 - σ)
-      ≤ ymin ^ (1 - σ) / (1 - β) := by
-    calc _ ≤ ∑ k, T.π j k * ymin ^ (1 - σ) := sum_le_sum fun k _ =>
-          mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_nonpos hy0 (hz k) (by linarith)) (hπ0 k).le
-      _ = (∑ k, β ^ T.tr.rank k * pr k) * ymin ^ (1 - σ) := by
-          rw [← sum_mul]; simp only [hπ]
-      _ ≤ 1 / (1 - β) * ymin ^ (1 - σ) := mul_le_mul_of_nonneg_right
-          (weights_le hβ hβ1 hp hsum hroot) (Real.rpow_nonneg hy0.le _)
-      _ = _ := by ring
-  have hc := h.2.1 n
-  have h4 : T.π j n * cN T r y j a n ^ (1 - σ) ≤ ymin ^ (1 - σ) / (1 - β) :=
-    (single_le_sum (f := fun k => T.π j k * cN T r y j a k ^ (1 - σ))
-      (fun k _ => mul_nonneg (hπ0 k).le (Real.rpow_nonneg (h.2.1 k).le _)) (mem_univ n)).trans
-      (h2.trans h3)
-  set q := (1 - β) * T.π j n with hq
-  have hq0 : 0 < q := mul_pos h1β (hπ0 n)
-  have e : cLow σ β ymin (T.tr.rank n) (pr n) = ymin * q ^ (1 / (σ - 1)) := by
-    unfold cLow; rw [hq, hπ]
-  have hl : 0 < ymin * q ^ (1 / (σ - 1)) := mul_pos hy0 (Real.rpow_pos_of_pos hq0 _)
-  rw [e]
-  by_contra hlt
-  push Not at hlt
-  have h5 := Real.rpow_lt_rpow_of_neg hc hlt (by linarith : 1 - σ < 0)
-  have h6 : (ymin * q ^ (1 / (σ - 1))) ^ (1 - σ) = ymin ^ (1 - σ) / q := by
-    rw [Real.mul_rpow hy0.le (Real.rpow_nonneg hq0.le _), ← Real.rpow_mul hq0.le,
-      show 1 / (σ - 1) * (1 - σ) = -1 by field_simp; ring, Real.rpow_neg_one, div_eq_mul_inv]
-  rw [h6, div_lt_iff₀ hq0] at h5
-  rw [le_div_iff₀ h1β] at h4
-  rw [hq] at h5
-  linarith
+  have hq := mul_pos (pow_pos hβ (T.tr.rank n)) (hp n)
+  have h1 := best_low (b := fun _ => 0) (low := fun _ => ymin) (B := ymin ^ (1 - σ) / (1 - β)) hσ
+    (fun n => by rw [hπ]; exact mul_pos (pow_pos hβ _) (hp n)) h
+    (fun n => ⟨le_rfl, fun _ => mul_nonneg (by linarith) (hx n)⟩) (fun _ => hy0)
+    (fun n => by unfold cN; linarith [hy n, mul_nonneg (hr n) (hx n)]) (by
+      rw [← sum_mul]
+      simp only [hπ]
+      have := mul_le_mul_of_nonneg_right (weights_le hβ hβ1 hp hsum hroot)
+        (Real.rpow_nonneg hy0.le (1 - σ))
+      rwa [one_div_mul_eq_div] at this) n
+  refine le_trans (le_of_eq ?_) h1
+  unfold cLow
+  have hs : σ - 1 ≠ 0 := by linarith
+  rw [hπ, div_div_eq_mul_div, div_eq_mul_inv _ (ymin ^ (1 - σ)), ← Real.rpow_neg hy0.le,
+    Real.mul_rpow (mul_pos hq (by linarith)).le (Real.rpow_nonneg hy0.le _), ← Real.rpow_mul hy0.le,
+    show -(1 - σ) * (1 / (σ - 1)) = 1 by field_simp; ring, Real.rpow_one, mul_comm ymin,
+    mul_comm (1 - β)]
 
 /-! ## The bounds of a vote equilibrium -/
 
@@ -201,6 +168,21 @@ section Bounds
 variable {Nd : Type*} [Fintype Nd] [DecidableEq Nd] {V : VTree Nd I κ J} {lbar M ch m0 c : ℝ}
   {ψ : Nd → ℝ}
 
+omit [Fintype Nd] [DecidableEq Nd] in
+/-- In the band the reading does not change returns and incomes. -/
+theorem nums_plain {z : Plan Nd}
+    (hr : ∀ n, CompleteLoopVoteTree.Inner V n → ψ n ≤ z n 0 ∧ z n 0 ≤ M) :
+    nums V (hold ψ M) z = nums V plain z := by
+  have ek := kN_plain (V := V) hr
+  have es := spN_plain (V := V) hr
+  have hi : iN V (hold ψ M) z = iN V plain z := by funext n; unfold iN; rw [es]
+  have hy : yN V (hold ψ M) z = yN V plain z := by funext n; unfold yN; rw [ek]
+  have hrn : rnN V (hold ψ M) z = rnN V plain z := by funext n; unfold rnN; rw [ek]
+  have hc : capI V (hold ψ M) z = capI V plain z := by
+    funext n; unfold capI; rw [ek, hi, hy, hrn]
+  have hw : wgN V (hold ψ M) z = wgN V plain z := by funext n; unfold wgN; rw [hy]
+  unfold nums; rw [ek, hc, hw]
+
 /-- **Every vote equilibrium in the band has these bounds (PROVED).** -/
 theorem node_bounds (h : VHypT V lbar M ch ψ) (hm : 0 < m0) (hmK : m0 ≤ V.P.K0)
     (hψ : ∀ n, m0 ≤ ψ n) (hc : 0 < c) (hcT : c ≤ capTot V.P) (hcl : ∀ n, c ≤ V.cl n)
@@ -224,27 +206,20 @@ theorem node_bounds (h : VHypT V lbar M ch ψ) (hm : 0 < m0) (hmK : m0 ≤ V.P.K
     rcases V.tr.par n with _ | i
     · exact hcT
     · exact hcl i
-  have hn : nums V (hold ψ M) z = nums V plain z := by
-    have hi : iN V (hold ψ M) z = iN V plain z := by funext n; unfold iN; rw [es]
-    have hy : yN V (hold ψ M) z = yN V plain z := by funext n; unfold yN; rw [ek]
-    have hrn : rnN V (hold ψ M) z = rnN V plain z := by funext n; unfold rnN; rw [ek]
-    have hc : capI V (hold ψ M) z = capI V plain z := by
-      funext n; unfold capI; rw [ek, hi, hy, hrn]
-    have hw : wgN V (hold ψ M) z = wgN V plain z := by funext n; unfold wgN; rw [hy]
-    unfold nums; rw [ek, hc, hw]
+  have hn := nums_plain hr
   have hw0 : 0 < V.prod.ω - (1 - V.tlo) * lbar := sub_pos.mpr h.wage_ok
   have hY0 := h.mreg.Y_pos hc hm
-  have hylow : ∀ j, 0 < yLow V.toVData lbar m0 c j := fun j =>
-    mul_pos (h.ℓ_pos j) (mul_pos hw0 hY0)
+  have hylow : ∀ j, 0 ≤ yLow V.toVData lbar m0 c j := fun j =>
+    mul_nonneg (h.ℓ_nonneg j) (mul_pos hw0 hY0).le
   have hinc : ∀ j n, yLow V.toVData lbar m0 c j ≤ (nums V plain z).2 j n := fun j n => by
     have h1 := (split_pos h hz n).2.1
     have h2 : V.prod.Y c m0 ≤ yN V (hold ψ M) z n :=
       h.mreg.Y_mono hc ((hcf n).trans (cap_mem h hz n).1) hm ((hk n).trans (kN_mem h z n).1)
     rw [← hn]
-    exact mul_le_mul_of_nonneg_left (mul_le_mul h1 h2 hY0.le (split_pos h hz n).2.2.2.le) (h.ℓ_pos j).le
+    exact mul_le_mul_of_nonneg_left (mul_le_mul h1 h2 hY0.le (split_pos h hz n).2.2.2.le) (h.ℓ_nonneg j)
   have hnum : ∀ n, (0 ≤ (nums V plain z).1 n ∧ (nums V plain z).1 n ≤ RbV V m0 M) ∧
       ∑ j, (nums V plain z).2 j n ≤ YbV V M := fun n => by
-    have h1 := nums_mem (ybar := 0) h hm hk (fun j n => mul_nonneg (h.ℓ_pos j).le (mul_nonneg hw0.le
+    have h1 := nums_mem (ybar := 0) h hm hk (fun j n => mul_nonneg (h.ℓ_nonneg j) (mul_nonneg hw0.le
       (h.mreg.Y_pos (cFl_pos h n) (kFl_pos h n)).le)) hz
     rw [hn] at h1
     exact ⟨h1.1 n, h1.2.2 n⟩
@@ -274,10 +249,12 @@ theorem node_bounds (h : VHypT V lbar M ch ψ) (hm : 0 < m0) (hmK : m0 ≤ V.P.K
   refine ⟨⟨(hk n).trans hK.1, hK.2⟩, ⟨(hcf n).trans (cap_mem h hz n).1, (cap_mem h hz n).2⟩,
     (hnum n).1, fun j => ⟨hinc j n, ?_⟩, fun j => ⟨?_, ?_⟩, fun j => ⟨hclaim j n, ?_⟩⟩
   · exact (single_le_sum (f := fun j => (nums V plain z).2 j n)
-      (fun i _ => (hylow i).le.trans (hinc i n)) (mem_univ j)).trans (hnum n).2
-  · exact best_consumption_floor (T := frame V fun j => crraUtility (V.σ j)) (h.σ_gt_one j)
+      (fun i _ => (hylow i).trans (hinc i n)) (mem_univ j)).trans (hnum n).2
+  · rcases (hylow j).eq_or_lt with h0 | h0
+    · unfold cLow; rw [← h0, zero_mul]; exact (hcons j n).le
+    exact best_consumption_floor (T := frame V fun j => crraUtility (V.σ j)) (h.σ_gt_one j)
       (h.reg.β_pos j) (hβ1 j) (fun _ => rfl) h.pr_pos hsum hroot
-      (mul_nonneg (h.x0_nonneg j) h.reg.K0_pos.le) h.reg.δ_le_one (fun n => (hnum n).1.1) (hylow j)
+      (mul_nonneg (h.x0_nonneg j) h.reg.K0_pos.le) h.reg.δ_le_one (fun n => (hnum n).1.1) h0
       (hinc j) (hv.best j) n
   · linarith [single_le_sum (f := fun j => cons V z a j n) (fun i _ => (hcons i n).le) (mem_univ j)]
   · linarith [single_le_sum (f := fun j => a j n) (fun i _ => hclaim i n) (mem_univ j)]
@@ -287,12 +264,12 @@ end Bounds
 /-- **Votes on every finite tree, with bounds that do not use its length
 (PROVED).** The levels are those of `votes_on_every_tree`. Every vote
 equilibrium in the band, on every tree, has the bounds of `NodeBounds` at
-every node. The floor of consumption is above zero and depends only on the
-date and the chance of the node. -/
+every node. The floor of consumption depends only on the date and the chance
+of the node, and it is above zero for a household with some labour. -/
 theorem votes_consumption_floor [Nonempty I] {D : VData I κ J} {lbar : ℝ} (b : VoteBase D lbar)
     (k : ℕ) :
     ∃ m0 M c cT ch, 0 < m0 ∧ m0 ≤ D.P.K0 ∧ D.P.K0 ≤ M ∧ 0 < c ∧ c ≤ cT ∧
-      (∀ j, 0 < yLow D lbar m0 c j) ∧
+      (∀ j, 0 < D.ℓ j → 0 < yLow D lbar m0 c j) ∧
       ∀ (Nd : Type w) [Fintype Nd] [DecidableEq Nd] (V : VTree Nd I κ J), V.toVData = D →
         V.cl = (fun _ => cT) → TreeOK V.tr V.lam V.kap V.pr lbar k →
         ∑ n ∈ univ.filter (fun n => V.tr.par n = none), V.pr n ≤ 1 →
@@ -304,8 +281,8 @@ theorem votes_consumption_floor [Nonempty I] {D : VData I κ J} {lbar : ℝ} (b 
           ∀ n, NodeBounds V lbar m0 M c ch z a n := by
   obtain ⟨m0, M, cT, ch, h1, h2, h3, h4, h⟩ := votes_on_every_tree.{w} b k
   have hc : 0 < min cT (capTot D.P) := lt_min h4 (capTot_pos b.reg)
-  refine ⟨m0, M, min cT (capTot D.P), cT, ch, h1, h2, h3, hc, min_le_left _ _, fun j =>
-    mul_pos (b.ℓ_pos j) (mul_pos (sub_pos.mpr b.wage_ok) (b.mreg.Y_pos hc h1)),
+  refine ⟨m0, M, min cT (capTot D.P), cT, ch, h1, h2, h3, hc, min_le_left _ _, fun j hj =>
+    mul_pos hj (mul_pos (sub_pos.mpr b.wage_ok) (b.mreg.Y_pos hc h1)),
     fun Nd _ _ V hV hcl t hroot => ?_⟩
   obtain ⟨hyp, hex⟩ := h Nd V hV hcl t
   refine ⟨hyp, hex, fun z a hv hr n => ?_⟩
@@ -339,6 +316,35 @@ theorem reach_root {St : Type*} {P : List St → St → ℝ} {T : ℕ} [Fintype 
     exact congrArg (Sigma.mk _) (funext fun i => i.elim0)
   exact_mod_cast h2
 
+/-- The yearly tree of budget cuts, with the levy that reacts, meets every
+condition on a tree, with at most one closure in a row. -/
+theorem year_ok (T : ℕ) [Fintype (RHist (cutLaw (1 / 4)) T)]
+    [DecidableEq (RHist (cutLaw (1 / 4)) T)] : TreeOK (reachTree (cutLaw (1 / 4)) T)
+      (fun n => levyAt id canonicalInstitutionalState (raiseRule 150 200) (nodeList n.1)
+        * (1 / 10000 : ℝ))
+      (fun n => switchAt id canonicalInstitutionalState (raiseRule 150 200) (nodeList n.1))
+      (fun n => histProb (cutLaw (1 / 4)) (nodeList n.1)) (1 / 50) 1 := by
+  have hv := canonical_institutional_viability
+  have hw := reach_weights (T := T) (cutLaw_nonneg quarter0 quarter1) (cutLaw_sum _)
+    (E := houses (full yearD) yearD.x0 (reachTree (cutLaw (1 / 4)) T) (fun _ => 1)
+      fun n => nodeProb (cutLaw (1 / 4)) n.1) rfl yearD_base.reg.β_pos fun j n => rfl
+  exact
+    { lam_nonneg := fun n => mul_nonneg (Nat.cast_nonneg _) (by norm_num)
+      lam_le := fun n => by
+        have hl : (levyAt id canonicalInstitutionalState (raiseRule 150 200) (nodeList n.1) : ℝ)
+            ≤ 200 := by
+          exact_mod_cast raise_le _ _
+        show (levyAt id canonicalInstitutionalState (raiseRule 150 200) (nodeList n.1) : ℝ)
+          * (1 / 10000) ≤ 1 / 50
+        linarith
+      open_or := fun n => by
+        show switchAt id canonicalInstitutionalState (raiseRule 150 200) _ = 0 ∨
+          switchAt id canonicalInstitutionalState (raiseRule 150 200) _ = 1
+        unfold switchAt; split_ifs <;> simp
+      rows := raise_row hv fun h s hr _ => wit_le _ hr
+      pr_pos := hw.p_pos
+      pr_sum := hw.p_children }
+
 /-- **Witness (PROVED).** One set of bounds, with a floor of consumption above
 zero at every node, for the yearly economy with votes on trees of every length. -/
 theorem year_bounds_witness :
@@ -354,6 +360,7 @@ theorem year_bounds_witness :
             ((reachTree (cutLaw (1 / 4)) T).rank n) (histProb (cutLaw (1 / 4)) (nodeList n.1)) := by
   have hv := canonical_institutional_viability
   obtain ⟨m0, M, c, cT, ch, h1, -, -, h4, -, h6, h⟩ := votes_consumption_floor yearD_base 1
+  have h6 : ∀ j, 0 < yLow yearD (1 / 50) m0 c j := fun j => h6 j (by norm_num [yearD])
   refine ⟨m0, M, c, cT, ch, h1, h4, h6, fun T _ _ => ?_⟩
   have hP0 := cutLaw_nonneg quarter0 quarter1
   have hw := reach_weights (T := T) hP0 (cutLaw_sum _) (E := houses (full yearD) yearD.x0
@@ -362,21 +369,7 @@ theorem year_bounds_witness :
   obtain ⟨-, ⟨z, a, e1, -, e3⟩, e4⟩ := h _ (voteOn (reachTree (cutLaw (1 / 4)) T)
     (fun n => nodeList n.1) id canonicalInstitutionalState (raiseRule 150 200) (cutLaw (1 / 4))
     yearD (1 / 10000) fun _ => cT) rfl rfl
-    { lam_nonneg := fun n => mul_nonneg (Nat.cast_nonneg _) (by norm_num)
-      lam_le := fun n => by
-        have hl : (levyAt id canonicalInstitutionalState (raiseRule 150 200) (nodeList n.1) : ℝ)
-            ≤ 200 := by
-          exact_mod_cast raise_le _ _
-        show (levyAt id canonicalInstitutionalState (raiseRule 150 200) (nodeList n.1) : ℝ)
-          * (1 / 10000) ≤ 1 / 50
-        linarith
-      open_or := fun n => by
-        show switchAt id canonicalInstitutionalState (raiseRule 150 200) _ = 0 ∨
-          switchAt id canonicalInstitutionalState (raiseRule 150 200) _ = 1
-        unfold switchAt; split_ifs <;> simp
-      rows := raise_row hv fun h s hr _ => wit_le _ hr
-      pr_pos := hw.p_pos
-      pr_sum := hw.p_children } reach_root
+    (year_ok T) reach_root
   exact ⟨z, a, e1, fun n => ⟨e4 z a e1 e3 n, fun j =>
     cLow_pos (yearD_base.reg.β_pos j) (yearD_base.β_lt_one j) (h6 j) (hw.p_pos n) _⟩⟩
 
@@ -387,7 +380,9 @@ end CompleteLoopVoteTreeBounds
 #print axioms CompleteLoopVoteTreeBounds.weights_le
 #print axioms CompleteLoopVoteTreeBounds.cLow_pos
 #print axioms CompleteLoopVoteTreeBounds.best_consumption_floor
+#print axioms CompleteLoopVoteTreeBounds.nums_plain
 #print axioms CompleteLoopVoteTreeBounds.node_bounds
 #print axioms CompleteLoopVoteTreeBounds.votes_consumption_floor
 #print axioms CompleteLoopVoteTreeBounds.reach_root
+#print axioms CompleteLoopVoteTreeBounds.year_ok
 #print axioms CompleteLoopVoteTreeBounds.year_bounds_witness
