@@ -328,7 +328,7 @@ theorem hours_best_at_split (hK : 0 < K) (hC : 0 < C)
         = wageAt G K C lam s * G.e j * hoursAt G K C lam s j
           - cost G.ψ (G.χ j) (hoursAt G K C lam s j)
         → n = hoursAt G K C lam s j) := by
-  unfold wageAt hoursAt
+  unfold wageAt CompleteLoopVoteLevyHours.hoursAt
   exact (market_clears H hK hC h0 hroom).1 j n hn
 
 /-- **Any other hours are strictly worse at the split wage (PROVED).** -/
@@ -379,7 +379,7 @@ theorem slope_witness :
       norm_num [witP]
     rw [hshare]
     norm_num [tau]
-  have hbest := hours_best_at_split witM_reg (by norm_num) (by norm_num)
+  have hbest := hours_best_at_split (K := 1) (C := 16) (lam := 1 / 4) (s := 1 / 2) witM_reg (by norm_num) (by norm_num)
     h0 hroom' 1 hn
   rwa [hh1] at hbest
 
