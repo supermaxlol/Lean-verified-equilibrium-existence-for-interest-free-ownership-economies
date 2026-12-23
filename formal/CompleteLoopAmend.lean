@@ -18,7 +18,7 @@ open DatedJointExistence InstitutionalAccessControl EndogenousLoopClosure Comple
   CompleteLoopRationed CompleteLoopTree CompleteLoopRepairRisk CompleteLoopRepairTree
   CompleteLoopRepairLedger CompleteLoopNodeRange CompleteLoopVoteTreeHouse CompleteLoopVoteMarket
   CompleteLoopVoteTree CompleteLoopVoteTreeChain CompleteLoopVoteTreeRange
-  CompleteLoopVoteTreeWitness CrraGeneralSigma
+  CompleteLoopVoteTreeWitness CompleteLoopRepairEquilibrium CrraGeneralSigma
 
 universe w'
 
@@ -77,37 +77,42 @@ end Process
 /-! ## What no amendment may break -/
 
 /-- **The two limits.** A levy rule keeps them when it never raises more than
-`hi` units, and raises at least two administrations when a failed repair has
-closed financing. `c` is what one administration costs. -/
+`hi` units, and raises at least two administrations when the institution's
+books show a failed repair, which is a stock below one administration
+(`short_iff`). `c` is what one administration costs. -/
 def Keeps {St : Type*} (c hi : ℕ) : Set (LevyRule St) :=
-  {g | ∀ h x, g h x ≤ hi ∧ (¬ FinancingOpen x → 2 * c ≤ g h x)}
+  {g | ∀ h x, g h x ≤ hi ∧ (x.budget < adminCost x → 2 * c ≤ g h x)}
 
 section Safe
 
 variable {St : Type*} {e : St → Disturbance} {x0 : InstitutionalState} {A : Procedure St}
   {f0 : LevyRule St} {hi : ℕ}
 
-/-- Administration costs the same after any history without a surge. -/
-theorem admin_same (hs : ∀ s, e s ≠ Disturbance.costSurge) (f : LevyRule St) :
-    ∀ h, adminCost (stateAt e x0 f h) = adminCost x0
-  | [] => rfl
-  | s :: h => by
+/-- Administration costs the same after any history that can happen, when a
+surge cannot. -/
+theorem admin_same {P : List St → St → ℝ}
+    (hs : ∀ h s, Reach P (s :: h) → e s ≠ Disturbance.costSurge) (f : LevyRule St) :
+    ∀ h, Reach P h → adminCost (stateAt e x0 f h) = adminCost x0
+  | [], _ => rfl
+  | s :: h, hr => by
       show adminCost (riskStep x0 (stateAt e x0 f h) _ (e s)) = _
-      rw [adminCost_riskStep, adminCost_disturbed, ite_eq_right (hs s), admin_same hs f h]
+      rw [adminCost_riskStep, adminCost_disturbed, ite_eq_right (hs h s hr), admin_same hs f h hr.2]
 
 /-- Repair never costs more than two administrations. -/
-theorem repair_le (hs : ∀ s, e s ≠ Disturbance.costSurge) (f : LevyRule St) (h : List St) (s : St) :
+theorem repair_le {P : List St → St → ℝ}
+    (hs : ∀ h s, Reach P (s :: h) → e s ≠ Disturbance.costSurge) (f : LevyRule St) {h : List St}
+    {s : St} (hr : Reach P (s :: h)) :
     repairCost (stateAt e x0 f h) (e s) ≤ 2 * adminCost x0 := by
   unfold repairCost
-  rw [adminCost_disturbed, ite_eq_right (hs s), admin_same hs f h]
+  rw [adminCost_disturbed, ite_eq_right (hs h s hr), admin_same hs f h hr.2]
   omega
 
 /-- **Under rules that keep the limits no two repairs fail in a row (PROVED)**,
 however often and by whatever procedure the rule is rewritten. -/
-theorem amended_row (hx0 : InstitutionalViability x0) (hs : ∀ s, e s ≠ Disturbance.costSurge)
-    (h0 : f0 ∈ Keeps (adminCost x0) hi)
+theorem amended_row (hx0 : InstitutionalViability x0) {P : List St → St → ℝ}
+    (hs : ∀ h s, Reach P (s :: h) → e s ≠ Disturbance.costSurge) (h0 : f0 ∈ Keeps (adminCost x0) hi)
     (hA : ∀ h x, ∀ g ∈ Keeps (adminCost x0) hi, A h x g ∈ Keeps (adminCost x0) hi)
-    {P : List St → St → ℝ} {T : ℕ} (n : RHist P T) :
+    {T : ℕ} (n : RHist P T) :
     row (reachTree P T) (fun n => switchAt e x0 (amended e x0 A f0) (nodeList n.1)) n ≤ 1 := by
   classical
   set f := amended e x0 A f0 with hf
@@ -115,9 +120,11 @@ theorem amended_row (hx0 : InstitutionalViability x0) (hs : ∀ s, e s ≠ Distu
       ¬ FinancingOpen (stateAt e x0 f (nodeList i.1)) →
       FinancingOpen (stateAt e x0 f (nodeList n.1)) := fun i n hp hc => by
     obtain ⟨s, hs'⟩ := reach_follows.step n i hp
-    rw [hs']
-    refine (viable_cons_iff hx0 _ s).2.2 ((repair_le hs f _ s).trans ?_)
-    have h1 := (law_mem (e := e) (x0 := x0) h0 hA (nodeList i.1) (nodeList i.1) (stateAt e x0 f (nodeList i.1))).2 hc
+    have hr := reach_follows.reach n
+    rw [hs'] at hr ⊢
+    refine (viable_cons_iff hx0 _ s).2.2 ((repair_le hs f hr).trans ?_)
+    have h1 := (law_mem (e := e) (x0 := x0) h0 hA (nodeList i.1) (nodeList i.1) (stateAt e x0 f (nodeList i.1))).2
+      ((short_iff hx0 _).2 hc)
     exact h1.trans (amended_levy e x0 A f0 _).ge
   rw [row_eq]
   split_ifs with hn
@@ -176,7 +183,7 @@ theorem amended_loop_keeps [Nonempty I] {D : VData I κ J} {lbar u : ℝ} (b : V
       ∀ (St : Type w') [Fintype St] (e : St → Disturbance) (x0 : InstitutionalState) (hi : ℕ)
         (A : Procedure St) (f0 : LevyRule St) (P : List St → St → ℝ) (T : ℕ)
         [Fintype (RHist P T)] [DecidableEq (RHist P T)], InstitutionalViability x0 →
-        (∀ s, e s ≠ Disturbance.costSurge) → (∀ h s, 0 ≤ P h s) → (∀ h, ∑ s, P h s = 1) →
+        (∀ h s, Reach P (s :: h) → e s ≠ Disturbance.costSurge) → (∀ h s, 0 ≤ P h s) → (∀ h, ∑ s, P h s = 1) →
         (hi : ℝ) * u ≤ lbar → f0 ∈ Keeps (adminCost x0) hi →
         (∀ h x, ∀ g ∈ Keeps (adminCost x0) hi, A h x g ∈ Keeps (adminCost x0) hi) →
         ∃ z a, VoteEq (voteOn (reachTree P T) (fun n => nodeList n.1) e x0 (amended e x0 A f0) P D u
@@ -278,6 +285,224 @@ theorem noLevy_closes (hx0 : InstitutionalViability x0)
       · exact (step h hs' (ih hs') s).2
   exact fun h hs => ⟨key h hs, fun s => (step h hs (key h hs) s).1⟩
 
+/-- From a node that can be reached, histories of every length go on. -/
+theorem reach_on {P : List St → St → ℝ} [Fintype St] (hP1 : ∀ h, ∑ s, P h s = 1)
+    (hr : Reach P h0) : ∀ i : ℕ, ∃ t : List St, t.length = i ∧ Reach P (t ++ h0)
+  | 0 => ⟨[], rfl, hr⟩
+  | i + 1 => by
+      obtain ⟨t, h1, h2⟩ := reach_on hP1 hr i
+      obtain ⟨s, -, hs⟩ : ∃ s ∈ univ, 0 < P (t ++ h0) s :=
+        exists_lt_of_sum_lt (by rw [sum_const_zero, hP1]; exact one_pos)
+      exact ⟨s :: t, by rw [List.length_cons, h1], hs, h2⟩
+
+section Tree
+
+variable {I κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J] {D : VData I κ J}
+  {u : ℝ} {P : List St → St → ℝ} {T : ℕ} [Fintype (RHist P T)] {cl : RHist P T → ℝ}
+  {z : Plan (RHist P T)} {a : I → RHist P T → ℝ}
+
+/-- **Capital wears out once the levy has ended (PROVED).** After the first
+date without it, capital at a node is at most the factor `(1 - δ)` a date of
+what was carried out at the node where the levy ended. -/
+theorem noLevy_capital (hx0 : InstitutionalViability x0) (hx : ∑ j, D.x0 j = 1)
+    (hδ : D.P.δ ≤ 1)
+    (hB : (stateAt e x0 f h0).budget < 2 * adminCost (stateAt e x0 f h0))
+    (hv : VoteEq (voteOn (reachTree P T) (fun n => nodeList n.1) e x0 (amend f noLevy h0) P D u cl)
+      plain z a) {m : RHist P T} (hm : nodeList m.1 = h0) :
+    ∀ (t : List St) (s : St) (n : RHist P T), nodeList n.1 = s :: (t ++ h0) →
+      kN (voteOn (reachTree P T) (fun n => nodeList n.1) e x0 (amend f noLevy h0) P D u cl) plain z n
+        ≤ (1 - D.P.δ) ^ t.length * z m 0 := by
+  have par : ∀ {n : RHist P T} {s : St} {h : List St}, nodeList n.1 = s :: h →
+      ∃ i, (reachTree P T).par n = some i ∧ nodeList i.1 = h := fun {n s h} hn => by
+    rcases hp : (reachTree P T).par n with _ | i
+    · have := reach_follows.root n hp
+      rw [this] at hn
+      exact absurd hn (by simp)
+    · obtain ⟨s', hs'⟩ := reach_follows.step n i hp
+      rw [hs'] at hn
+      exact ⟨i, rfl, (List.cons.inj hn).2⟩
+  have hk : ∀ {n i : RHist P T}, (reachTree P T).par n = some i →
+      kN (voteOn (reachTree P T) (fun n => nodeList n.1) e x0 (amend f noLevy h0) P D u cl) plain z n
+        = z i 0 := fun {n i} hp => by
+    unfold kN
+    rw [show (voteOn (reachTree P T) (fun n => nodeList n.1) e x0 (amend f noLevy h0) P D u
+      cl).tr.par n = some i from hp]
+    rfl
+  intro t
+  induction t with
+  | nil =>
+    intro s n hn
+    obtain ⟨i, hi, hl⟩ := par hn
+    obtain rfl : i = m := Subtype.ext (nodeList_injective (hl.trans hm.symm))
+    rw [hk hi, List.length_nil, pow_zero, one_mul]
+  | cons s' t ih =>
+    intro s n hn
+    obtain ⟨i, hi, hl⟩ := par hn
+    rw [hk hi]
+    have h1 := ih s' i hl
+    have h2 : (voteOn (reachTree P T) (fun n => nodeList n.1) e x0 (amend f noLevy h0) P D u
+        cl).kap i = 0 := by
+      refine ite_eq_right ?_
+      show ¬ FinancingOpen (stateAt e x0 (amend f noLevy h0) (nodeList i.1))
+      rw [hl]
+      exact (noLevy_closes hx0 hB _ (List.suffix_append t h0)).2 s'
+    refine ((closed_wears hx hv h2).2).trans ?_
+    rw [List.length_cons, pow_succ', mul_assoc]
+    exact mul_le_mul_of_nonneg_left h1 (sub_nonneg.2 hδ)
+
+end Tree
+
+/-- **NEGATIVE: an amendment that breaks the limit on closures.** End the levy
+for good at a history that can happen, with a stock below two administrations.
+Then for every floor `m0 > 0` and every top `M` there is a length from which
+on no vote equilibrium keeps capital between them. So the one floor of
+`amended_loop` that serves every length is lost. The other conditions of that
+theorem may all hold. -/
+theorem end_levy_NEGATIVE {I κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J]
+    [Fintype St] {D : VData I κ J} (hx0 : InstitutionalViability x0) (hx : ∑ j, D.x0 j = 1)
+    (hδ0 : 0 < D.P.δ) (hδ : D.P.δ ≤ 1)
+    (hB : (stateAt e x0 f h0).budget < 2 * adminCost (stateAt e x0 f h0)) {P : List St → St → ℝ}
+    (hP1 : ∀ h, ∑ s, P h s = 1) (hr : Reach P h0) (u : ℝ) {m0 : ℝ} (hm0 : 0 < m0) (M : ℝ) :
+    ∃ N, ∀ (T : ℕ) [Fintype (RHist P T)], N ≤ T → ∀ (cl : RHist P T → ℝ) (z : Plan (RHist P T))
+      (a : I → RHist P T → ℝ),
+      VoteEq (voteOn (reachTree P T) (fun n => nodeList n.1) e x0 (amend f noLevy h0) P D u cl)
+        plain z a →
+      ¬ ∀ n, (∃ c, (reachTree P T).par c = some n) → m0 ≤ z n 0 ∧ z n 0 ≤ M := by
+  have hq0 : 0 ≤ 1 - D.P.δ := sub_nonneg.2 hδ
+  have ht : Tendsto (fun i : ℕ => (1 - D.P.δ) ^ i * M) atTop (𝓝 (0 * M)) :=
+    (tendsto_pow_atTop_nhds_zero_of_lt_one hq0 (by linarith)).mul_const M
+  rw [zero_mul] at ht
+  obtain ⟨i, hi⟩ := (ht.eventually_lt_const hm0).exists
+  obtain ⟨t, hl, hrt⟩ := reach_on hP1 hr (i + 2)
+  refine ⟨(t ++ h0).length, fun T _ hT cl z a hv hall => ?_⟩
+  obtain ⟨s2, t2, rfl⟩ : ∃ s t', t = s :: t' := List.exists_cons_of_length_eq_add_one hl
+  obtain ⟨s1, t1, rfl⟩ : ∃ s t', t2 = s :: t' :=
+    List.exists_cons_of_length_eq_add_one (n := i) (by simpa using hl)
+  have hl1 : t1.length = i := by simpa using hl
+  obtain ⟨n2, hn2⟩ := node_exists (P := P) (T := T) _ hrt hT
+  obtain ⟨n1, hn1⟩ := node_exists (P := P) (T := T) _ hrt.2 ((Nat.le_succ _).trans hT)
+  have hr0 : Reach P h0 := hr
+  obtain ⟨m, hm⟩ := node_exists (P := P) (T := T) h0 hr0
+    (le_trans (by simp [List.length_append]; omega) hT)
+  obtain ⟨n0, hn0⟩ : ∃ n : RHist P T, ∃ s, (reachTree P T).par n = some m ∧ s = s := by
+    obtain ⟨t', h1, h2⟩ := reach_on hP1 hr 1
+    obtain ⟨s, rfl⟩ := List.length_eq_one_iff.1 h1
+    obtain ⟨n, hn⟩ := node_exists (P := P) (T := T) _ h2
+      (le_trans (by simp [List.length_append]; omega) hT)
+    exact ⟨n, s, par_of_cons (hn.trans (by rw [hm]; rfl)), rfl⟩
+  have h3 := noLevy_capital hx0 hx hδ hB hv hm t1 s1 n1 hn1
+  have h4 := (hall m ⟨n0, hn0.choose_spec.1⟩).2
+  have h5 := hall n1 ⟨n2, par_of_cons (hn2.trans (by rw [hn1]; rfl))⟩
+  have h6 : (voteOn (reachTree P T) (fun n => nodeList n.1) e x0 (amend f noLevy h0) P D u
+      cl).kap n1 = 0 := by
+    refine ite_eq_right ?_
+    show ¬ FinancingOpen (stateAt e x0 (amend f noLevy h0) (nodeList n1.1))
+    rw [hn1]
+    exact (noLevy_closes hx0 hB _ (List.suffix_append t1 h0)).2 s1
+  have h7 := (closed_wears hx hv h6).2
+  rw [hl1] at h3
+  have h8 := mul_le_mul_of_nonneg_left h4 (pow_nonneg hq0 i)
+  have h9 : 0 ≤ kN (voteOn (reachTree P T) (fun n => nodeList n.1) e x0 (amend f noLevy h0) P D u
+      cl) plain z n1 := by
+    obtain ⟨i', hi', -⟩ : ∃ i', (reachTree P T).par n1 = some i' ∧ True := by
+      rcases hq : (reachTree P T).par n1 with _ | i'
+      · have := reach_follows.root n1 hq
+        rw [this] at hn1
+        exact absurd hn1 (by simp)
+      · exact ⟨i', rfl, trivial⟩
+    have e1 : kN (voteOn (reachTree P T) (fun n => nodeList n.1) e x0 (amend f noLevy h0) P D u cl)
+        plain z n1 = z i' 0 := by
+      unfold kN
+      rw [show (voteOn (reachTree P T) (fun n => nodeList n.1) e x0 (amend f noLevy h0) P D u
+        cl).tr.par n1 = some i' from hi']
+      rfl
+    rw [e1, hv.clear i']
+    exact sum_nonneg fun j _ => ((hv.best j).1 i').1
+  have h10 := mul_le_mul_of_nonneg_right (sub_le_self 1 hδ0.le) h9
+  have h11 := h5.1
+  have h12 := h7.trans h10
+  linarith
+
 end Motion
+
+/-! ## Witness -/
+
+/-- **A procedure that learns.** It keeps the rule while the books are in order.
+After a failed repair it adopts the rule that leaves nothing over. -/
+def cutBack : Procedure Disturbance := fun _ x g =>
+  if x.budget < adminCost x then raiseRule 100 200 else g
+
+/-- Both rules keep the two limits, and so does the procedure. -/
+theorem cutBack_keeps : (raiseRule 150 200 : LevyRule Disturbance) ∈
+      Keeps (adminCost canonicalInstitutionalState) 200 ∧
+    ∀ h x, ∀ g ∈ Keeps (adminCost canonicalInstitutionalState) 200,
+      cutBack h x g ∈ Keeps (adminCost canonicalInstitutionalState) 200 := by
+  have hc : adminCost canonicalInstitutionalState = 100 := by decide
+  have key : ∀ lo ≤ 200, (raiseRule lo 200 : LevyRule Disturbance) ∈
+      Keeps (adminCost canonicalInstitutionalState) 200 := fun lo hlo h x => by
+    rw [hc]
+    unfold raiseRule
+    split_ifs with hx
+    · exact ⟨le_rfl, fun _ => le_rfl⟩
+    · exact ⟨hlo, fun h1 => absurd h1 hx⟩
+  refine ⟨key 150 (by norm_num), fun h x g hg => ?_⟩
+  unfold cutBack
+  split_ifs
+  · exact key 100 (by norm_num)
+  · exact hg
+
+/-- **Witness: a rule rewritten in the middle of the game.** The yearly economy
+of `CompleteLoopVoteTreeWitness`. The levy starts at 150, a cut closes
+financing, and the procedure then adopts the rule that leaves nothing over.
+On every tree of two dates or more there is an equilibrium with votes, and the
+chain holds at every node. The levies are 150 at the start and 200 after the
+cut. After a second cut, which is covered, the levy is 100, where the first
+rule would still ask 150. -/
+theorem rewrite_witness :
+    ∃ m0 M c, 0 < m0 ∧ m0 ≤ 64 ∧ 64 ≤ M ∧ 0 < c ∧ ∀ (T : ℕ), 2 ≤ T →
+      ∀ [Fintype (RHist (cutLaw (1 / 4)) T)] [DecidableEq (RHist (cutLaw (1 / 4)) T)],
+      (∃ z a, VoteEq (voteOn (reachTree (cutLaw (1 / 4)) T) (fun n => nodeList n.1) id
+          canonicalInstitutionalState (amended id canonicalInstitutionalState cutBack
+            (raiseRule 150 200)) (cutLaw (1 / 4)) yearD (1 / 10000) fun _ => c) plain z a ∧
+        (∀ n, (∃ k, (reachTree (cutLaw (1 / 4)) T).par k = some n) → m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧
+        ∀ n, FullChainAt (reachTree (cutLaw (1 / 4)) T) (fun n => nodeList n.1) id
+          canonicalInstitutionalState (amended id canonicalInstitutionalState cutBack
+            (raiseRule 150 200)) (cutLaw (1 / 4))
+          (voteOn (reachTree (cutLaw (1 / 4)) T) (fun n => nodeList n.1) id
+            canonicalInstitutionalState (amended id canonicalInstitutionalState cutBack
+              (raiseRule 150 200)) (cutLaw (1 / 4)) yearD (1 / 10000) fun _ => c) z a n) ∧
+      ∃ o d1 d2 : RHist (cutLaw (1 / 4)) T, nodeList o.1 = [] ∧
+        nodeList d1.1 = [Disturbance.budgetCut] ∧
+        nodeList d2.1 = [Disturbance.budgetCut, Disturbance.budgetCut] ∧
+        levyAt id canonicalInstitutionalState (amended id canonicalInstitutionalState cutBack
+          (raiseRule 150 200)) (nodeList o.1) = 150 ∧
+        levyAt id canonicalInstitutionalState (amended id canonicalInstitutionalState cutBack
+          (raiseRule 150 200)) (nodeList d1.1) = 200 ∧
+        levyAt id canonicalInstitutionalState (amended id canonicalInstitutionalState cutBack
+          (raiseRule 150 200)) (nodeList d2.1) = 100 ∧
+        levyAt id canonicalInstitutionalState (raiseRule 150 200) (nodeList d2.1) = 150 := by
+  have hv := canonical_institutional_viability
+  obtain ⟨m0, M, c, h1, h2, h3, h4, h⟩ := amended_loop_keeps yearD_base (u := 1 / 10000)
+    (by norm_num)
+  have hK : (yearD.P).K0 = 64 := year_num.2
+  rw [hK] at h2 h3
+  refine ⟨m0, M, c, h1, h2, h3, h4, fun T hT _ _ => ⟨?_, ?_⟩⟩
+  · refine h Disturbance id canonicalInstitutionalState 200 cutBack (raiseRule 150 200)
+      (cutLaw (1 / 4)) T hv (fun h s hr => ?_) (cutLaw_nonneg quarter0 quarter1) (cutLaw_sum _)
+      (by norm_num) cutBack_keeps.1 cutBack_keeps.2
+    rcases cutLaw_support hr.1 with rfl | rfl
+    · decide
+    · exact mild_ne_surge h
+  · obtain ⟨o, ho⟩ := node_exists (P := cutLaw (1 / 4)) (T := T) _ (wit_reach_cut 0)
+      (Nat.zero_le _)
+    obtain ⟨c, hc⟩ := node_exists (P := cutLaw (1 / 4)) (T := T) _ (wit_reach_cut 1)
+      ((by simp : (List.replicate 1 Disturbance.budgetCut).length ≤ 2).trans hT)
+    obtain ⟨d, hd⟩ := node_exists (P := cutLaw (1 / 4)) (T := T) _ (wit_reach_cut 2)
+      (by simpa using hT)
+    refine ⟨o, c, d, ho, hc, hd, ?_, ?_, ?_, ?_⟩
+    · rw [ho]; decide
+    · rw [hc]; decide
+    · rw [hd]; decide
+    · rw [hd]; decide
 
 end CompleteLoopAmend
