@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 1930,
-  "audited_endpoints": 20060,
+  "module_count": 1931,
+  "audited_endpoints": 20083,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -42285,6 +42285,40 @@
         "CompleteLoopHoursBlock.neg_R",
         "CompleteLoopHoursBlock.neg_hyp",
         "CompleteLoopHoursBlock.capital_not_held_NEGATIVE"
+      ],
+      "lint_warnings": 0
+    },
+    "CompleteLoopHoursTree": {
+      "stage": "LOOP",
+      "title": "COMPLETE_LOOP_HOURS_TREE",
+      "source": "formal/CompleteLoopHoursTree.lean",
+      "source_sha256": "fff7c2b8dd16b4799c4489d0a98d511133737154a6da3efd13bf5bb54b90700f",
+      "audit_log": "evidence/axioms/CompleteLoopHoursTree.txt",
+      "audit_log_sha256": "87cd113ad1b5287f9e6155fc02d7844c3e849f17b6d79c5c1611f558d6945f2e",
+      "audited_declarations": [
+        "CompleteLoopHoursTree.branch_form",
+        "CompleteLoopHoursTree.branch_exp",
+        "CompleteLoopHoursTree.YH_ratio_form",
+        "CompleteLoopHoursTree.YH_ratio_zero",
+        "CompleteLoopHoursTree.YH_ratio_inf",
+        "CompleteLoopHoursTree.treeE_prim",
+        "CompleteLoopHoursTree.rentH_hyp",
+        "CompleteLoopHoursTree.NM_chain",
+        "CompleteLoopHoursTree.rentH_eq",
+        "CompleteLoopHoursTree.income_eq",
+        "CompleteLoopHoursTree.VA_eq",
+        "CompleteLoopHoursTree.resN_le",
+        "CompleteLoopHoursTree.feas_iff",
+        "CompleteLoopHoursTree.solved_of_tree",
+        "CompleteLoopHoursTree.hours_tree",
+        "CompleteLoopHoursTree.year\u03c7_pos",
+        "CompleteLoopHoursTree.yearH_reg",
+        "CompleteLoopHoursTree.yearH_nu",
+        "CompleteLoopHoursTree.yearH_Th",
+        "CompleteLoopHoursTree.yearH_LN",
+        "CompleteLoopHoursTree.yearH_rent",
+        "CompleteLoopHoursTree.hours_tree_witness",
+        "CompleteLoopHoursTree.levy_too_large_NEGATIVE"
       ],
       "lint_warnings": 0
     }
