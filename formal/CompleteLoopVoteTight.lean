@@ -66,6 +66,24 @@ output that is paid to nobody. Here all three are closed in one economy.
 - `CompleteLoopNodeRange.least_output_needed_NEGATIVE`: drop the least output that
   the floor of capacity gives. Nobody carries any claims.
 
+## Why the institution's stock is no leak
+
+The institution holds units of administration, not goods. Two lines balance,
+each on its own, and neither puts a price on the stock.
+
+- **Goods**, `CompleteLoopVoteTreeChain.VoteAt.goods` (**PROVED** at every node by
+  `vote_at`): what households use, capital carried out, investment, the levy and
+  compute's running cost are all of output and the capital that is left. The
+  levy is the output that is turned into units there, at that date's cost.
+- **Units**, `CompleteLoopRepairLedger.step_ledger` (**PROVED** at every step):
+  the stock and the levy are administration paid, the stock carried on and what
+  a cut destroyed, as whole numbers.
+
+`VoteSplit` only writes the two lines as one. It multiplies the units by the
+cost of a unit at its own node, on both sides, so any price would do. When
+output moves that price moves, and the stock is worth more or less in goods,
+but no goods appear or disappear.
+
 ## Limits, in full
 
 What is given and not explained here:
@@ -84,9 +102,6 @@ What is left out:
 
 - **A surge in costs**, as in `CompleteLoopRepairLedger`. Every other shock and
   every law of the shocks is covered.
-- **The stock is held in units, not in goods.** When output moves, a unit's price
-  moves with it. `VoteSplit` values the units at the price of its own node, so
-  the stock that a node brings in is valued anew there.
 - **What a cut destroys is a real loss.** It has its own term.
 - **Hours do not respond to the levy or its split.** Labour's part is a head
   charge by labour share. Wealth does not change hours either.
