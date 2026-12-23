@@ -280,4 +280,573 @@ theorem child_growth [Fintype Nd] {σ β R : ℝ} {p c : Nd → ℝ} {tr : Compl
 
 end Euler
 
+/-! ## The edges for a tree -/
+
+section Edges
+
+variable {I κ J : Type*} [Fintype I] [Fintype κ] [Fintype J]
+
+/-- The most household `j` would consume at a node whose children hold
+capital `k`: all resources at `k`, discounted by the growth the return at
+`k` asks for. -/
+noncomputable def gj (E : Econ I κ J) (j : I) (k : ℝ) : ℝ :=
+  fhi E k / (E.P.β j * Rk E k) ^ (1 / E.σ j)
+
+/-- **The edges for a tree**, conditions on technology and patience alone.
+Nothing here mentions the tree, its length or its chances. -/
+structure TEdges (E : Econ I κ J) (lbar m M : ℝ) : Prop where
+  m_pos : 0 < m
+  m_le : m ≤ E.P.K0
+  le_M : E.P.K0 ≤ M
+  /-- goods alone cannot push capital above `M` -/
+  top : fhi E M ≤ M
+  /-- at low capital, goods left after wanted consumption make capital grow -/
+  drift : ∀ k, 0 < k → k ≤ m → k + ∑ j, gj E j k ≤ flo E lbar ((1 - E.P.δ) * k)
+  /-- at low capital, wanted consumption is below each household's net wage -/
+  hold : ∀ j k, 0 < k → k ≤ m → gj E j k ≤ E.ℓ j * ((1 - E.P.α - E.P.γ - lbar) * E.Y k)
+
+/-- A finite family of positive numbers has a positive lower bound. -/
+theorem exists_pos_le {X : Type*} [Finite X] (f : X → ℝ) (h : ∀ x, 0 < f x) :
+    ∃ e, 0 < e ∧ ∀ x, e ≤ f x := by
+  rcases isEmpty_or_nonempty X with hX | hX
+  · exact ⟨1, one_pos, fun x => (hX.false x).elim⟩
+  · obtain ⟨x0, hx0⟩ := Finite.exists_min f
+    exact ⟨f x0, h x0, hx0⟩
+
+/-- **The edges for a tree exist (PROVED)**, when output per unit of capital is
+unbounded near zero capital and vanishes at large capital, depreciation is
+strictly between zero and one, and every household has some labour. -/
+theorem tree_edges_exist [Nonempty I] {E : Econ I κ J} {lbar : ℝ} (p : Prim E lbar)
+    (hδ : 0 < E.P.δ) (hδ1 : E.P.δ < 1) (hℓ : ∀ j, 0 < E.ℓ j)
+    (h0 : Tendsto (fun K => E.Y K / K) (𝓝[>] 0) atTop)
+    (hinf : Tendsto (fun K => E.Y K / K) atTop (𝓝 0)) :
+    ∃ m M, TEdges E lbar m M := by
+  obtain ⟨_, M, _, e⟩ := edges_exist p hδ h0 hinf
+  have hα := p.reg.α_pos
+  have hl := p.lbar_nonneg
+  have hlv := p.levy
+  have hw : 0 < 1 - E.P.α - E.P.γ - lbar := by linarith
+  have hD : 0 < (1 - E.P.γ - lbar) * (1 - E.P.δ) := mul_pos (by linarith) (by linarith)
+  have hret0 : Tendsto (Rk E) (𝓝[>] 0) atTop := by
+    refine (tendsto_atTop_add_const_right _ (1 - E.P.δ) (h0.const_mul_atTop hα)).congr' ?_
+    filter_upwards [self_mem_nhdsWithin] with K hK
+    exact (Prim.ret_eq hK).symm
+  obtain ⟨c, hc, hcℓ⟩ := exists_pos_le (fun j => E.ℓ j * (1 - E.P.α - E.P.γ - lbar))
+    fun j => mul_pos (hℓ j) hw
+  have hN : 0 < (Fintype.card I : ℝ) := by exact_mod_cast Fintype.card_pos
+  set B := max (2 / c) (4 * Fintype.card I / ((1 - E.P.γ - lbar) * (1 - E.P.δ))) with hB
+  have hB0 : 0 < B := lt_of_lt_of_le (by positivity) (le_max_left _ _)
+  have hB1 : 2 / B ≤ c := by
+    rw [div_le_iff₀ hB0]
+    have := (div_le_iff₀ hc).mp (le_max_left (2 / c)
+      (4 * Fintype.card I / ((1 - E.P.γ - lbar) * (1 - E.P.δ))))
+    linarith
+  have hB2 : Fintype.card I * (2 / B) ≤ (1 - E.P.γ - lbar) * (1 - E.P.δ) / 2 := by
+    rw [mul_div_assoc', div_le_iff₀ hB0]
+    have := (div_le_iff₀ hD).mp (le_max_right (2 / c)
+      (4 * Fintype.card I / ((1 - E.P.γ - lbar) * (1 - E.P.δ))))
+    linarith
+  have hpow : ∀ j, ∀ᶠ K in 𝓝[>] (0 : ℝ), B ≤ (E.P.β j * Rk E K) ^ (1 / E.σ j) := fun j =>
+    ((tendsto_rpow_atTop (one_div_pos.mpr (p.σ_pos j))).comp
+      (hret0.const_mul_atTop (p.reg.β_pos j))).eventually_ge_atTop _
+  obtain ⟨m, hm0, hmK, hmY, hmp⟩ : ∃ m, 0 < m ∧ m ≤ E.P.K0 ∧
+      max 1 (2 / ((1 - E.P.γ - lbar) * (1 - E.P.δ))) ≤ E.Y m / m ∧
+      ∀ j, B ≤ (E.P.β j * Rk E m) ^ (1 / E.σ j) :=
+    ((eventually_mem_nhdsWithin (a := (0 : ℝ)) (s := Set.Ioi 0)).and
+      (((eventually_le_nhds p.reg.K0_pos).filter_mono nhdsWithin_le_nhds).and
+        ((h0.eventually_ge_atTop _).and (eventually_all.mpr hpow)))).exists
+  have hg : ∀ j k, 0 < k → k ≤ m → gj E j k ≤ 2 / B * E.Y k := by
+    intro j k hk hkm
+    have hYk := p.Y_pos hk
+    have h1 : 1 ≤ E.Y k / k := le_trans (le_trans (le_max_left _ _) hmY) (p.Y_anti hk hkm)
+    rw [le_div_iff₀ hk, one_mul] at h1
+    have h2 : fhi E k ≤ 2 * E.Y k := by
+      unfold fhi
+      nlinarith [p.reg.γ_pos]
+    have h3 : B ≤ (E.P.β j * Rk E k) ^ (1 / E.σ j) :=
+      le_trans (hmp j) (Real.rpow_le_rpow
+        (mul_pos (p.reg.β_pos j) (p.ret_pos hm0)).le
+        (mul_le_mul_of_nonneg_left (p.ret_anti hk hkm) (p.reg.β_pos j).le)
+        (one_div_pos.mpr (p.σ_pos j)).le)
+    calc gj E j k ≤ 2 * E.Y k / B := div_le_div₀ (by linarith) h2 hB0 h3
+      _ = 2 / B * E.Y k := by ring
+  refine ⟨m, M, hm0, hmK, e.le_M, e.top, fun k hk hkm => ?_, fun j k hk hkm => ?_⟩
+  · have hYk := p.Y_pos hk
+    have hk' : 0 < (1 - E.P.δ) * k := mul_pos (by linarith) hk
+    have h1 : 2 / ((1 - E.P.γ - lbar) * (1 - E.P.δ)) ≤ E.Y k / k :=
+      le_trans (le_trans (le_max_right _ _) hmY) (p.Y_anti hk hkm)
+    rw [div_le_div_iff₀ hD hk] at h1
+    have h2 : (1 - E.P.δ) * E.Y k ≤ E.Y ((1 - E.P.δ) * k) := by
+      have := p.Y_anti hk' (show (1 - E.P.δ) * k ≤ k by nlinarith)
+      rw [div_le_div_iff₀ hk hk'] at this
+      refine le_of_mul_le_mul_right ?_ hk
+      linarith
+    have h3 : ∑ j, gj E j k ≤ (1 - E.P.γ - lbar) * (1 - E.P.δ) / 2 * E.Y k := by
+      calc ∑ j, gj E j k ≤ ∑ _j : I, 2 / B * E.Y k := sum_le_sum fun j _ => hg j k hk hkm
+        _ = Fintype.card I * (2 / B) * E.Y k := by
+            rw [sum_const, card_univ, nsmul_eq_mul]; ring
+        _ ≤ _ := mul_le_mul_of_nonneg_right hB2 hYk.le
+    have h4 := mul_le_mul_of_nonneg_left h2 (by linarith : 0 ≤ 1 - E.P.γ - lbar)
+    have h5 : 0 ≤ (1 - E.P.δ) * ((1 - E.P.δ) * k) := mul_nonneg (by linarith) hk'.le
+    unfold flo
+    linarith
+  · have hYk := p.Y_pos hk
+    calc gj E j k ≤ 2 / B * E.Y k := hg j k hk hkm
+      _ ≤ E.ℓ j * (1 - E.P.α - E.P.γ - lbar) * E.Y k :=
+          mul_le_mul_of_nonneg_right (le_trans hB1 (hcℓ j)) hYk.le
+      _ = _ := by ring
+
+end Edges
+
+/-! ## The economy with capital held in a band -/
+
+section Clamp
+
+variable {Nd I : Type*}
+
+/-- Returns and incomes read at capital held between `lo n` and `hi`. -/
+noncomputable def clampE (T : TreeEcon Nd I) (lo : Nd → ℝ) (hi : ℝ) : TreeEcon Nd I :=
+  { T with
+    R := fun n K => T.R n (max (lo n) (min K hi))
+    y := fun j n K => T.y j n (max (lo n) (min K hi)) }
+
+theorem clamp_id {l K h : ℝ} (h1 : l ≤ K) (h2 : K ≤ h) : max l (min K h) = K := by
+  rw [min_eq_left h2, max_eq_right h1]
+
+variable {T : TreeEcon Nd I} {lo : Nd → ℝ} {hi : ℝ} {S : Nd → ℝ}
+  (hb : ∀ n, lo n ≤ Kof T S n ∧ Kof T S n ≤ hi)
+include hb
+
+theorem Vof_clamp (j : I) (n : Nd) (x : ℝ) : Vof (clampE T lo hi) S j n x = Vof T S j n x := by
+  show T.R n (max (lo n) (min (Kof T S n) hi)) * x + T.y j n (max (lo n) (min (Kof T S n) hi)) = _
+  rw [clamp_id (hb n).1 (hb n).2]
+  rfl
+
+theorem cnsA_clamp (j : I) (a : Nd → ℝ) (n : Nd) :
+    cnsA (clampE T lo hi) S j a n = cnsA T S j a n := by
+  unfold cnsA VA; rw [Vof_clamp hb]; rfl
+
+theorem feasible_clamp (j : I) (a : Nd → ℝ) :
+    Feasible (clampE T lo hi) S j a ↔ Feasible T S j a := by
+  unfold Feasible capA capOf
+  simp only [Vof_clamp hb]
+  rfl
+
+/-- **An equilibrium that stays in the band is one of the true economy (PROVED).** -/
+theorem treeEq_of_clamp [Fintype Nd] [Fintype I] {a : I → Nd → ℝ}
+    (h : TreeEq (clampE T lo hi) S a) : TreeEq T S a := by
+  have hv : ∀ j b, valA (clampE T lo hi) S j b = valA T S j b := fun j b => by
+    unfold valA
+    exact sum_congr rfl fun n _ => by rw [cnsA_clamp hb]; rfl
+  exact ⟨fun j => (feasible_clamp hb j _).mp (h.feas j),
+    fun j b hf => by
+      have := h.best j b ((feasible_clamp hb j b).mpr hf)
+      rwa [hv, hv] at this, h.clear⟩
+
+end Clamp
+
+/-! ## The conditions on a tree -/
+
+section Main
+
+variable {Nd I κ J : Type*} [Fintype I] [Fintype κ] [Fintype J]
+
+/-- A floor for the capital brought into a node: `ψ` at its parent, `K0` at the root. -/
+def floorAt (E : Econ I κ J) (tr : CompleteLoopTree.Tree Nd) (ψ : Nd → ℝ) (n : Nd) : ℝ :=
+  match tr.par n with
+  | none => E.P.K0
+  | some m => ψ m
+
+/-- **A profile of floors** for the capital carried out of each node, at most
+`m`. After an open node the floor may rise by the factor `1/(1-δ)`. After
+any other it falls by the factor `1-δ`. -/
+structure NodeFloor (E : Econ I κ J) (tr : CompleteLoopTree.Tree Nd) (kap : Nd → ℝ) (m : ℝ)
+    (ψ : Nd → ℝ) : Prop where
+  pos : ∀ n, 0 < ψ n
+  le : ∀ n, ψ n ≤ m
+  opn : ∀ n, kap n = 1 → (1 - E.P.δ) * ψ n ≤ floorAt E tr ψ n
+  cls : ∀ n, kap n ≠ 1 → ψ n ≤ (1 - E.P.δ) * floorAt E tr ψ n
+
+/-- **Conditions on the tree**: positive chances that add up over the
+children of a node, a switch in `[0, 1]`, and a levy in goods, continuous in
+capital and between zero and the share `lbar` of output whenever capital is
+between the node's floor and `M`. -/
+structure NodeHyp [Fintype Nd] [DecidableEq Nd] (E : Econ I κ J) (lbar M : ℝ)
+    (tr : CompleteLoopTree.Tree Nd) (tx : Nd → ℝ → ℝ) (kap p ψ : Nd → ℝ) : Prop where
+  p_pos : ∀ n, 0 < p n
+  p_sum : ∀ m, (∃ n, tr.par n = some m) →
+    ∑ n ∈ univ.filter (fun n => tr.par n = some m), p n = p m
+  kap_nonneg : ∀ n, 0 ≤ kap n
+  kap_le : ∀ n, kap n ≤ 1
+  tx_cont : ∀ n, ContinuousOn (tx n) (Set.Ioi 0)
+  tx_nonneg : ∀ n K, floorAt E tr ψ n ≤ K → K ≤ M → 0 ≤ tx n K
+  tx_le : ∀ n K, floorAt E tr ψ n ≤ K → K ≤ M → tx n K ≤ lbar * E.Y K
+
+variable {E : Econ I κ J} {lbar m M : ℝ} {tr : CompleteLoopTree.Tree Nd} {tx : Nd → ℝ → ℝ}
+  {kap pr ψ : Nd → ℝ}
+
+theorem floorAt_pos (p : Prim E lbar) (f : NodeFloor E tr kap m ψ) (n : Nd) :
+    0 < floorAt E tr ψ n := by
+  unfold floorAt
+  rcases tr.par n with _ | k
+  · exact p.reg.K0_pos
+  · exact f.pos k
+
+theorem floorAt_le (e : TEdges E lbar m M) (f : NodeFloor E tr kap m ψ) (n : Nd) :
+    floorAt E tr ψ n ≤ M := by
+  unfold floorAt
+  rcases tr.par n with _ | k
+  · exact e.le_M
+  · exact le_trans (f.le k) (le_trans e.m_le e.le_M)
+
+theorem Btop_nonneg {Rb Yb K0 : ℝ} (hR : 0 ≤ Rb) (hY : 0 ≤ Yb) (hK : 0 ≤ K0) :
+    ∀ k, 0 ≤ Btop Rb Yb K0 k
+  | 0 => add_nonneg (mul_nonneg hR hK) hY
+  | k + 1 => add_nonneg (mul_nonneg hR (Btop_nonneg hR hY hK k)) hY
+
+/-- A level `d` low enough that consuming `d` at one node is worse than
+consuming `ybar` at every node. -/
+theorem exists_low [Fintype Nd] {σ : I → ℝ} (hσ : ∀ j, 1 < σ j) {π : I → Nd → ℝ}
+    (hπ : ∀ j n, 0 < π j n) {ybar : ℝ} (hy : 0 < ybar) (Λ : ℝ) :
+    ∃ d, 0 < d ∧ d ≤ ybar ∧ ∀ j n, π j n * crraUtility (σ j) d
+      + ((∑ k, π j k) - π j n) * Λ < (∑ k, π j k) * crraUtility (σ j) ybar := by
+  have h : ∀ j n, ∀ᶠ d in 𝓝[>] (0 : ℝ), π j n * crraUtility (σ j) d
+      + ((∑ k, π j k) - π j n) * Λ < (∑ k, π j k) * crraUtility (σ j) ybar := fun j n =>
+    (tendsto_atBot_add_const_right _ _
+      ((crra_bot (hσ j)).const_mul_atBot (hπ j n))).eventually_lt_atBot _
+  obtain ⟨d, h1, h2, h3⟩ := ((eventually_mem_nhdsWithin (a := (0 : ℝ)) (s := Set.Ioi 0)).and
+    (((eventually_le_nhds hy).filter_mono nhdsWithin_le_nhds).and
+      (eventually_all.mpr fun j => eventually_all.mpr (h j)))).exists
+  exact ⟨d, h1, h2, h3⟩
+
+/-- The clamped economy meets the conditions of the tree equilibrium. -/
+theorem clamp_hyp [Fintype Nd] [DecidableEq Nd] (p : Prim E lbar) (hℓ : ∀ j, 0 < E.ℓ j)
+    (hσ : ∀ j, 1 < E.σ j) (e : TEdges E lbar m M) (f : NodeFloor E tr kap m ψ)
+    (h : NodeHyp E lbar M tr tx kap pr ψ) :
+    ∃ d, 0 < d ∧ ∃ M' Λ ybar Rb Yb, THyp (clampE (prodTree E tr tx kap pr
+      (fun j => flat (E.σ j) d)) (floorAt E tr ψ) M) M' d Λ ybar Rb Yb := by
+  have hlo := floorAt_pos (Nd := Nd) p f
+  have hloM := floorAt_le (Nd := Nd) e f
+  have hα := p.reg.α_pos
+  have hw : 0 < 1 - E.P.α - E.P.γ - lbar := by linarith [p.levy]
+  have hl := p.lbar_nonneg
+  -- capital read by the clamped economy
+  have hc1 : ∀ n K, floorAt E tr ψ n ≤ max (floorAt E tr ψ n) (min K M) := fun _ _ => le_max_left _ _
+  have hc2 : ∀ n K, max (floorAt E tr ψ n) (min K M) ≤ M := fun n _ =>
+    max_le (hloM n) (min_le_right _ _)
+  have hc0 : ∀ n K, 0 < max (floorAt E tr ψ n) (min K M) := fun n K => lt_of_lt_of_le (hlo n) (hc1 n K)
+  have hcc : ∀ n, Continuous fun K => max (floorAt E tr ψ n) (min K M) := fun n => by fun_prop
+  have hM0 : 0 < M := lt_of_lt_of_le p.reg.K0_pos e.le_M
+  have hYM := p.Y_pos hM0
+  obtain ⟨ybar, hy0, hy⟩ := exists_pos_le
+    (fun q : I × Nd => E.ℓ q.1 * ((1 - E.P.α - E.P.γ - lbar) * E.Y (floorAt E tr ψ q.2)))
+    fun q => mul_pos (hℓ q.1) (mul_pos hw (p.Y_pos (hlo q.2)))
+  have hπ : ∀ j n, 0 < E.P.β j ^ tr.rank n * pr n := fun j n =>
+    mul_pos (pow_pos (p.reg.β_pos j) _) (h.p_pos n)
+  set Λ := ∑ j, 1 / (E.σ j - 1) with hΛ
+  have hΛj : ∀ j, 1 / (E.σ j - 1) ≤ Λ := fun j =>
+    single_le_sum (f := fun j => 1 / (E.σ j - 1))
+      (fun i _ => (one_div_pos.mpr (by linarith [hσ i])).le) (mem_univ j)
+  obtain ⟨d, hd0, hdy, hd⟩ := exists_low (Nd := Nd) hσ hπ hy0 Λ
+  set Rb := ∑ n, Rk E (floorAt E tr ψ n) with hRb
+  set Yb := (1 - E.P.α - E.P.γ) * E.Y M with hYb
+  have hRb0 : 0 ≤ Rb := sum_nonneg fun n _ => (p.ret_pos (hlo n)).le
+  have hYb0 : 0 ≤ Yb := mul_nonneg (by linarith) hYM.le
+  have hK0 := p.reg.K0_pos.le
+  have hB := Btop_nonneg hRb0 hYb0 hK0
+  refine ⟨d, hd0, E.P.K0 + ∑ n, Btop Rb Yb E.P.K0 (tr.rank n), Λ, ybar, Rb, Yb, ?_⟩
+  exact
+  { π_pos := hπ
+    R_cont := fun n => p.ret_cont.comp_continuous (hcc n) (hc0 n)
+    y_cont := fun j n => continuous_const.mul
+      ((continuous_const.mul (p.Y_cont.comp_continuous (hcc n) (hc0 n))).sub
+        ((h.tx_cont n).comp_continuous (hcc n) (hc0 n)))
+    u_cont := fun j => flat_cont hd0
+    u_mono := fun j => flat_mono (p.σ_pos j) (p.σ_ne_one j) hd0
+    u_sconc := fun j => flat_sconc (p.σ_pos j) (p.σ_ne_one j) hd0
+    δ_nonneg := hd0.le
+    δ_le := hdy
+    ybar_pos := hy0
+    floor := Or.inr ⟨fun j c => le_trans (flat_le (hσ j) hd0 c) (hΛj j), fun j n => by
+      show _ * flat (E.σ j) d d + _ < _ * flat (E.σ j) d ybar
+      rw [flat_eq le_rfl, flat_eq hdy]
+      exact hd j n⟩
+    K0_nonneg := hK0
+    K0_le := le_add_of_nonneg_right (sum_nonneg fun n _ => hB _)
+    R_nonneg := fun n K _ _ => (p.ret_pos (hc0 n K)).le
+    R_le := fun n K _ _ => le_trans (p.ret_anti (hlo n) (hc1 n K))
+      (single_le_sum (f := fun n => Rk E (floorAt E tr ψ n))
+        (fun i _ => (p.ret_pos (hlo i)).le) (mem_univ n))
+    y_ge := fun j n K _ _ => by
+      refine le_trans (hy (j, n)) (mul_le_mul_of_nonneg_left ?_ (hℓ j).le)
+      have h1 := h.tx_le n _ (hc1 n K) (hc2 n K)
+      have h2 := mul_le_mul_of_nonneg_left (p.Y_mono (hlo n) (hc1 n K)) hw.le
+      show _ ≤ (1 - E.P.α - E.P.γ) * E.Y (max (floorAt E tr ψ n) (min K M))
+        - tx n (max (floorAt E tr ψ n) (min K M))
+      linarith
+    y_le := fun n K _ _ => by
+      show ∑ j, E.ℓ j * ((1 - E.P.α - E.P.γ) * E.Y (max (floorAt E tr ψ n) (min K M))
+        - tx n (max (floorAt E tr ψ n) (min K M))) ≤ _
+      rw [← sum_mul, p.ℓ_sum, one_mul]
+      have h1 := h.tx_nonneg n _ (hc1 n K) (hc2 n K)
+      have h2 := mul_le_mul_of_nonneg_left (p.Y_mono (hc0 n K) (hc2 n K))
+        (by linarith : 0 ≤ 1 - E.P.α - E.P.γ)
+      linarith
+    F0_nonneg := fun j => mul_nonneg (p.reg.x0_pos j).le hK0
+    F0_sum := by
+      show ∑ j, E.P.x0 j * E.P.K0 = E.P.K0
+      rw [← sum_mul, p.reg.x0_sum, one_mul]
+    κ_nonneg := h.kap_nonneg
+    κ_le := h.kap_le
+    dep_nonneg := p.δ_nonneg
+    dep_le := p.reg.δ_le_one
+    top := fun n => by
+      have := single_le_sum (f := fun n => Btop Rb Yb E.P.K0 (tr.rank n))
+        (fun i _ => hB (tr.rank i)) (mem_univ n)
+      show Btop Rb Yb E.P.K0 (tr.rank n) ≤ _
+      linarith }
+
+section Step
+
+variable [Fintype Nd] [DecidableEq Nd] {ut : I → ℝ → ℝ} {S : Nd → ℝ} {a : I → Nd → ℝ}
+
+/-- **The step down the tree (PROVED).** In an equilibrium of the clamped
+economy, if capital at a node with a child is in its band, so is the capital
+carried out. -/
+theorem band_step {d : ℝ} (p : Prim E lbar) (hd : 0 < d) (hδ1 : E.P.δ < 1)
+    (e : TEdges E lbar m M) (f : NodeFloor E tr kap m ψ) (h : NodeHyp E lbar M tr tx kap pr ψ)
+    (hEq : TreeEq (clampE (prodTree E tr tx kap pr (fun j => flat (E.σ j) d))
+      (floorAt E tr ψ) M) S a)
+    (hc : ∀ j n, d ≤ cnsA (clampE (prodTree E tr tx kap pr (fun j => flat (E.σ j) d))
+      (floorAt E tr ψ) M) S j (a j) n)
+    {n : Nd} (hch : ∃ k, tr.par k = some n)
+    (hlo : floorAt E tr ψ n ≤ Kof (prodTree E tr tx kap pr (fun j => flat (E.σ j) d)) S n)
+    (hhi : Kof (prodTree E tr tx kap pr (fun j => flat (E.σ j) d)) S n ≤ M) :
+    ψ n ≤ S n ∧ S n ≤ M := by
+  set P := prodTree E tr tx kap pr (fun j => flat (E.σ j) d) with hP
+  set T := clampE P (floorAt E tr ψ) M with hT
+  set K := Kof P S n with hK
+  have hα := p.reg.α_pos
+  have hl := p.lbar_nonneg
+  have hw : 0 < 1 - E.P.α - E.P.γ - lbar := by linarith [p.levy]
+  have hK0 : 0 < K := lt_of_lt_of_le (floorAt_pos p f n) hlo
+  have hYK := p.Y_pos hK0
+  have hfe := hEq.feas
+  have hcl := hEq.clear
+  -- claims brought in add up to capital, at every node
+  have hin : ∀ k, ∑ j, ain T j (a j) k = Kof P S k := fun k => by
+    show ∑ j, (match tr.par k with
+        | none => E.P.x0 j * E.P.K0
+        | some i => a j i) = match tr.par k with
+        | none => E.P.K0
+        | some i => S i
+    rcases tr.par k with _ | i
+    · show ∑ j, E.P.x0 j * E.P.K0 = E.P.K0
+      rw [← sum_mul, p.reg.x0_sum, one_mul]
+    · exact (hcl i).symm
+  have hin0 : ∀ j k, 0 ≤ ain T j (a j) k := fun j k => by
+    show 0 ≤ (match tr.par k with
+        | none => E.P.x0 j * E.P.K0
+        | some i => a j i)
+    rcases tr.par k with _ | i
+    · exact mul_nonneg (p.reg.x0_pos j).le p.reg.K0_pos.le
+    · exact (hfe j i).1
+  -- wealth at a node whose capital reads as `x`
+  have hV : ∀ j k x, max (floorAt E tr ψ k) (min (Kof P S k) M) = x →
+      VA T S j (a j) k = Rk E x * ain T j (a j) k
+        + E.ℓ j * ((1 - E.P.α - E.P.γ) * E.Y x - tx k x) := fun j k x hx => by
+    subst hx; rfl
+  have hVs : ∀ k x, max (floorAt E tr ψ k) (min (Kof P S k) M) = x →
+      ∑ j, VA T S j (a j) k = Rk E x * Kof P S k
+        + ((1 - E.P.α - E.P.γ) * E.Y x - tx k x) := fun k x hx => by
+    rw [sum_congr rfl fun j _ => hV j k x hx, sum_add_distrib, ← mul_sum, hin, ← sum_mul,
+      p.ℓ_sum, one_mul]
+  have hKn := clamp_id hlo hhi
+  have hret : Rk E K * K = E.P.α * E.Y K + (1 - E.P.δ) * K := Prim.ret_mul hK0
+  have htx0 := h.tx_nonneg n K hlo hhi
+  have htx1 := h.tx_le n K hlo hhi
+  have hsum := hVs n K hKn
+  have hcns : ∀ j k, VA T S j (a j) k = cnsA T S j (a j) k + a j k := fun j k => by
+    unfold cnsA; ring
+  have hc0 : ∀ j k, 0 < cnsA T S j (a j) k := fun j k => lt_of_lt_of_le hd (hc j k)
+  have hgoods : ∑ j, cnsA T S j (a j) n + S n
+      = E.P.α * E.Y K + (1 - E.P.δ) * K + ((1 - E.P.α - E.P.γ) * E.Y K - tx n K) := by
+    rw [hcl n, ← sum_add_distrib, ← hret, ← hsum]
+    exact sum_congr rfl fun j _ => (hcns j n).symm
+  refine ⟨?_, ?_⟩
+  swap
+  · -- upper edge
+    have h1 : 0 ≤ ∑ j, cnsA T S j (a j) n := sum_nonneg fun j _ => (hc0 j n).le
+    have h2 := p.fhi_mono hK0 hhi
+    have h3 := e.top
+    unfold fhi at h2 h3
+    linarith
+  -- lower edge
+  by_contra hlt
+  push Not at hlt
+  set k := ψ n with hk
+  have hk0 : 0 < k := f.pos n
+  have hkm : k ≤ m := f.le n
+  have hkM : k ≤ M := le_trans hkm (le_trans e.m_le e.le_M)
+  have hRk := p.ret_pos hk0
+  have hYk := p.Y_pos hk0
+  -- at every child capital reads as `k`, and resources are at most `fhi E k`
+  have hpc : ∀ c, tr.par c = some n → floorAt E tr ψ c = k ∧ Kof P S c = S n := fun c hcp => by
+    constructor
+    · unfold floorAt; rw [hcp]
+    · show (match tr.par c with
+        | none => E.P.K0
+        | some i => S i) = S n
+      rw [hcp]
+  have hrd : ∀ c, tr.par c = some n → max (floorAt E tr ψ c) (min (Kof P S c) M) = k :=
+    fun c hcp => by
+      rw [(hpc c hcp).1, (hpc c hcp).2]
+      exact max_eq_left (le_trans (min_le_left _ _) hlt.le)
+  have hch_le : ∀ j c, tr.par c = some n → cnsA T S j (a j) c ≤ fhi E k := fun j c hcp => by
+    have h1 := hVs c k (hrd c hcp)
+    rw [(hpc c hcp).2] at h1
+    have h2 : cnsA T S j (a j) c ≤ ∑ i, VA T S i (a i) c := by
+      have h3 : ∀ i, cnsA T S i (a i) c ≤ VA T S i (a i) c := fun i => by
+        rw [hcns]; linarith [(hfe i c).1]
+      exact le_trans (single_le_sum (f := fun i => cnsA T S i (a i) c)
+        (fun i _ => (hc0 i c).le) (mem_univ j)) (sum_le_sum fun i _ => h3 i)
+    have h4 := h.tx_nonneg c k (hpc c hcp).1.le hkM
+    have h5 : Rk E k * k = E.P.α * E.Y k + (1 - E.P.δ) * k := Prim.ret_mul hk0
+    have h6 := mul_le_mul_of_nonneg_left hlt.le hRk.le
+    unfold fhi
+    linarith
+  -- a household below its limit consumes at most `gj`
+  have hlow : ∀ j, a j n < capA T S j (a j) n → cnsA T S j (a j) n ≤ gj E j k := fun j hja => by
+    have hR0 : ∀ i, 0 ≤ T.R i (Kof T S i) := fun i =>
+      (p.ret_pos (lt_of_lt_of_le (floorAt_pos p f i) (le_max_left _ _))).le
+    have he := euler_ge (T := T) (S := S) (j := j) (a := a j) (p.σ_pos j) (p.σ_ne_one j) hd rfl
+      (fun i => mul_pos (pow_pos (p.reg.β_pos j) _) (h.p_pos i)) h.kap_nonneg h.kap_le
+      p.reg.δ_le_one hR0 (hfe j) (hEq.best j) (hc j) hja
+    have he' : ∑ c ∈ univ.filter (fun c => tr.par c = some n),
+        E.P.β j ^ tr.rank c * pr c * (cnsA T S j (a j) c ^ (-E.σ j) * Rk E k)
+        ≤ E.P.β j ^ tr.rank n * pr n * cnsA T S j (a j) n ^ (-E.σ j) := by
+      refine le_trans (le_of_eq (sum_congr rfl fun c hcf => ?_)) he
+      have hcp := (mem_filter.mp hcf).2
+      show _ = E.P.β j ^ tr.rank c * pr c * (cnsA T S j (a j) c ^ (-E.σ j)
+        * Rk E (max (floorAt E tr ψ c) (min (Kof P S c) M)))
+      rw [hrd c hcp]
+    obtain ⟨c, hcp, hcg⟩ := child_growth (p.σ_pos j) (p.reg.β_pos j) hRk h.p_pos (hc0 j) hch
+      (h.p_sum n hch) he'
+    have hq := Real.rpow_pos_of_pos (mul_pos (p.reg.β_pos j) hRk) (1 / E.σ j)
+    unfold gj
+    rw [le_div_iff₀ hq, mul_comm]
+    exact le_trans hcg (hch_le j c hcp)
+  by_cases hopen : kap n = 1
+  · -- open: every household is below its limit
+    have hall : ∀ j, cnsA T S j (a j) n ≤ gj E j k := fun j => by
+      refine hlow j ?_
+      have hκ : T.κ n = 1 := hopen
+      unfold capA capOf
+      rw [hκ, one_mul, sub_self, zero_mul, zero_mul, add_zero, min_self]
+      show a j n < VA T S j (a j) n
+      rw [hcns]; linarith [hc0 j n]
+    have h1 := sum_le_sum fun j (_ : j ∈ univ) => hall j
+    have h2 := e.drift k hk0 hkm
+    have h3 := p.flo_mono (mul_pos (by linarith : 0 < 1 - E.P.δ) hk0) (le_trans (f.opn n hopen) hlo)
+    unfold flo at h2 h3
+    linarith
+  · -- not open: some household carries out less than its undepreciated claims
+    have h1 := f.cls n hopen
+    have h2 : (1 - E.P.δ) * floorAt E tr ψ n ≤ (1 - E.P.δ) * K :=
+      mul_le_mul_of_nonneg_left hlo (by linarith)
+    have hkK : k ≤ K := by nlinarith [p.δ_nonneg]
+    obtain ⟨j, -, hj⟩ : ∃ j ∈ univ, a j n < (1 - E.P.δ) * ain T j (a j) n := by
+      refine exists_lt_of_sum_lt ?_
+      rw [← mul_sum, hin, ← hcl n]
+      linarith
+    have hx := hin0 j n
+    have hY1 : 0 ≤ (1 - E.P.α - E.P.γ) * E.Y K - tx n K := by nlinarith
+    have hR1 : 1 - E.P.δ ≤ Rk E K := by
+      rw [Prim.ret_eq hK0]
+      have := mul_pos hα (div_pos hYK hK0)
+      linarith
+    have hVj := hV j n K hKn
+    have hVx : (1 - E.P.δ) * ain T j (a j) n + E.ℓ j * ((1 - E.P.α - E.P.γ) * E.Y K - tx n K)
+        ≤ VA T S j (a j) n := by
+      rw [hVj]; linarith [mul_le_mul_of_nonneg_right hR1 hx]
+    have hy0 := mul_nonneg (p.ℓ_nonneg j) hY1
+    have hcap : a j n < capA T S j (a j) n := by
+      refine lt_of_lt_of_le hj ?_
+      show _ ≤ min (kap n * VA T S j (a j) n + (1 - kap n) * (1 - E.P.δ) * ain T j (a j) n)
+        (VA T S j (a j) n)
+      refine le_min ?_ (by linarith)
+      have := mul_le_mul_of_nonneg_left (show (1 - E.P.δ) * ain T j (a j) n ≤ VA T S j (a j) n by
+        linarith) (h.kap_nonneg n)
+      linarith
+    have h3 := le_trans (hlow j hcap) (e.hold j k hk0 hkm)
+    have h4 : E.ℓ j * ((1 - E.P.α - E.P.γ - lbar) * E.Y k)
+        ≤ E.ℓ j * ((1 - E.P.α - E.P.γ) * E.Y K - tx n K) := by
+      refine mul_le_mul_of_nonneg_left ?_ (p.ℓ_nonneg j)
+      have := mul_le_mul_of_nonneg_left (p.Y_mono hk0 hkK) hw.le
+      linarith
+    have h5 := hcns j n
+    linarith
+
+end Step
+
+/-- **Equilibrium with production on the event tree (PROVED).** The capital
+range is derived: capital at every node is between the node's floor and `M`,
+and neither `m` nor `M` depends on the tree. Every plan is best for true
+CRRA utility among the feasible plans with positive consumption. -/
+theorem tree_range [Fintype Nd] [DecidableEq Nd] (p : Prim E lbar) (hδ1 : E.P.δ < 1)
+    (hℓ : ∀ j, 0 < E.ℓ j) (hσ : ∀ j, 1 < E.σ j) (e : TEdges E lbar m M)
+    (f : NodeFloor E tr kap m ψ) (h : NodeHyp E lbar M tr tx kap pr ψ) :
+    ∃ d, 0 < d ∧ ∃ S a,
+      TreeEq (prodTree E tr tx kap pr (fun j => flat (E.σ j) d)) S a ∧
+      (∀ n, floorAt E tr ψ n ≤ Kof (prodTree E tr tx kap pr (fun j => flat (E.σ j) d)) S n ∧
+        Kof (prodTree E tr tx kap pr (fun j => flat (E.σ j) d)) S n ≤ M) ∧
+      (∀ j n, d ≤ cnsA (prodTree E tr tx kap pr (fun j => flat (E.σ j) d)) S j (a j) n) ∧
+      ∀ j b, Feasible (prodTree E tr tx kap pr (fun j => crraUtility (E.σ j))) S j b →
+        (∀ n, 0 < cnsA (prodTree E tr tx kap pr (fun j => crraUtility (E.σ j))) S j b n) →
+        valA (prodTree E tr tx kap pr (fun j => crraUtility (E.σ j))) S j b
+          ≤ valA (prodTree E tr tx kap pr (fun j => crraUtility (E.σ j))) S j (a j) := by
+  obtain ⟨d, hd, M', Λ, ybar, Rb, Yb, H⟩ := clamp_hyp p hℓ hσ e f h
+  obtain ⟨S, hS, s, hs, hclear, -⟩ := tree_equilibrium H
+  set T := clampE (prodTree E tr tx kap pr (fun j => flat (E.σ j) d)) (floorAt E tr ψ) M with hT
+  have hEq : TreeEq T S fun j => acl T S j (s j) :=
+    ⟨fun j => feasible_acl H hS j (hs j).1, fun j b hb => (hs j).2.1 b hb, hclear⟩
+  have hc : ∀ j n, d ≤ cnsA T S j (acl T S j (s j)) n := fun j n => (hs j).2.2.2 n
+  have hband : ∀ n, floorAt E tr ψ n
+        ≤ Kof (prodTree E tr tx kap pr (fun j => flat (E.σ j) d)) S n ∧
+      Kof (prodTree E tr tx kap pr (fun j => flat (E.σ j) d)) S n ≤ M := by
+    refine Tree.induction tr _ (fun n hn => ?_) (fun n i hni ih => ?_)
+    · have h1 : floorAt E tr ψ n = E.P.K0 := by unfold floorAt; rw [hn]
+      have h2 : Kof (prodTree E tr tx kap pr (fun j => flat (E.σ j) d)) S n = E.P.K0 := by
+        show (match tr.par n with
+          | none => E.P.K0
+          | some i => S i) = _
+        rw [hn]
+      rw [h1, h2]
+      exact ⟨le_rfl, e.le_M⟩
+    · have h1 : floorAt E tr ψ n = ψ i := by unfold floorAt; rw [hni]
+      have h2 : Kof (prodTree E tr tx kap pr (fun j => flat (E.σ j) d)) S n = S i := by
+        show (match tr.par n with
+          | none => E.P.K0
+          | some i => S i) = _
+        rw [hni]
+      rw [h1, h2]
+      exact band_step p hd hδ1 e f h hEq hc ⟨n, hni⟩ ih.1 ih.2
+  have hc' : ∀ j n, d ≤ cnsA (prodTree E tr tx kap pr (fun j => flat (E.σ j) d)) S j
+      (acl T S j (s j)) n := fun j n => by
+    rw [← cnsA_clamp hband]; exact hc j n
+  have hE := treeEq_of_clamp hband hEq
+  refine ⟨d, hd, S, _, hE, hband, hc', fun j b hb hb0 => ?_⟩
+  have h1 := hE.best j b hb
+  have h2 : valA (prodTree E tr tx kap pr (fun j => crraUtility (E.σ j))) S j b
+      ≤ valA (prodTree E tr tx kap pr (fun j => flat (E.σ j) d)) S j b :=
+    sum_le_sum fun n _ => mul_le_mul_of_nonneg_left
+      (crra_le_flat (p.σ_pos j) (p.σ_ne_one j) d (hb0 n))
+      (mul_pos (pow_pos (p.reg.β_pos j) _) (h.p_pos n)).le
+  have h3 : valA (prodTree E tr tx kap pr (fun j => flat (E.σ j) d)) S j (acl T S j (s j))
+      = valA (prodTree E tr tx kap pr (fun j => crraUtility (E.σ j))) S j (acl T S j (s j)) :=
+    sum_congr rfl fun n _ => congrArg _ (flat_eq (hc' j n))
+  linarith
+
+end Main
+
 end CompleteLoopTreeRange
