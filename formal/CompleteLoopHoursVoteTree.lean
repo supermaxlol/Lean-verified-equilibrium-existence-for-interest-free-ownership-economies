@@ -1,0 +1,1017 @@
+/-
+Copyright (c) 2026 Shehzad Ahmed. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Author: Shehzad Ahmed
+-/
+import CompleteLoopHoursLasts
+import CompleteLoopVoteTreeOwners
+
+/-!
+HEADER
+-/
+
+namespace CompleteLoopHoursVoteTree
+
+open Finset Filter Topology
+open DatedJointExistence EndogenousLoopClosure CompleteLoopProduction CompleteLoopTree
+  CompleteLoopVoteTreeHouse CompleteLoopVoteMarket CompleteLoopVoteEconomy CompleteLoopVoteTree
+  CompleteLoopVoteBallot CompleteLoopRationed CrraGeneralSigma
+open CompleteLoopTreeRange (flat flat_cont flat_mono flat_sconc flat_eq flat_le exists_low
+  exists_pos_le Btop_nonneg)
+
+variable {Nd I κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J]
+
+/-! ## The economy when the split moves output -/
+
+/-- **Production of one date when wages bear a levy.** `Y τ C K` is output and
+`rn τ C K` compute rent, at the levy `τ` on wages, capacity `C` and capital `K`. -/
+structure Tech where
+  Y : ℝ → ℝ → ℝ → ℝ
+  rn : ℝ → ℝ → ℝ → ℝ
+
+section Defs
+
+variable (T : Tech) (om : ℝ) (V : VTree Nd I κ J) (ρ : Nd → ℝ → ℝ) (z : Plan Nd)
+
+/-- The levy on wages at a node, as a share of output. -/
+def tauN (n : Nd) : ℝ := (1 - z n 2) * V.lam n
+/-- Output at a node. -/
+noncomputable def yT (n : Nd) : ℝ := T.Y (tauN V z n) (cap V z n) (kN V ρ z n)
+/-- Compute rent at a node. -/
+noncomputable def rT (n : Nd) : ℝ := T.rn (tauN V z n) (cap V z n) (kN V ρ z n)
+/-- The most useful investment: at most the rent, and never beyond the demand
+`D` of the next nodes under the heaviest levy on wages. -/
+noncomputable def topT (n : Nd) : ℝ :=
+  min (rT T V ρ z n) (V.bc * max 0 (V.prod.D (ρ n (z n 0)) - (1 - V.dc) * cap V z n))
+open Classical in
+/-- Investment at a node when the voted share is `θ`. -/
+noncomputable def spT (n : Nd) (θ : ℝ) : ℝ :=
+  if Inner V n then baseN V z n + θ * (topT T V ρ z n - baseN V z n) else 0
+/-- Investment at a node. -/
+noncomputable def iT (n : Nd) : ℝ := spT T V ρ z n (z n 3)
+/-- Capital income: capital's share less its part of the levy, the rent that
+is paid out, and undepreciated capital. -/
+noncomputable def capT (n : Nd) : ℝ :=
+  (V.prod.α - z n 2 * V.lam n) * yT T V ρ z n + (rT T V ρ z n - iT T V ρ z n)
+    + (1 - V.P.δ) * kN V ρ z n
+/-- Net wages less the cost of work. Labour's share is `V.prod.ω`, and work
+costs all but the part `om` of net wages. -/
+noncomputable def wgT (n : Nd) : ℝ := om * ((V.prod.ω - tauN V z n) * yT T V ρ z n)
+/-- **The returns and incomes** the households face. -/
+noncomputable def numsT : (Nd → ℝ) × (I → Nd → ℝ) :=
+  (fun n => capT T V ρ z n / kN V ρ z n, fun j n => V.ℓ j * wgT T om V ρ z n)
+open Classical in
+/-- Capacity that a node carries out. -/
+noncomputable def capOutT (n : Nd) : ℝ :=
+  if Inner V n then (1 - V.dc) * cap V z n + iT T V ρ z n / V.bc else V.cl n
+/-- Capacity carried out of `n` when the investment share there is `θ`. -/
+noncomputable def capThT (n : Nd) (θ : ℝ) : ℝ := (1 - V.dc) * cap V z n + spT T V ρ z n θ / V.bc
+
+variable (a : I → Nd → ℝ)
+
+/-- **Household `j`'s income at node `k`**, from claims brought in and from
+work net of its cost, if the split there were `s` and capacity `C`. Output
+and hours follow the split. -/
+noncomputable def incT (j : I) (k : Nd) (s C : ℝ) : ℝ :=
+  xN V ρ z a k j * ((V.prod.α - s * V.lam k) * T.Y ((1 - s) * V.lam k) C (kN V ρ z k)
+      + T.rn ((1 - s) * V.lam k) C (kN V ρ z k))
+    + V.ℓ j * (om * ((V.prod.ω - (1 - s) * V.lam k) * T.Y ((1 - s) * V.lam k) C (kN V ρ z k)))
+
+open Classical in
+/-- Incomes when the split at node `n` becomes `s`. Investment there is taken
+as it is. -/
+noncomputable def ySplitT (n : Nd) (s : ℝ) (j : I) (k : Nd) : ℝ :=
+  (numsT T om V ρ z).2 j k
+    + if k = n then incT T om V ρ z a j n s (cap V z n) - incT T om V ρ z a j n (z n 2) (cap V z n)
+      else 0
+
+open Classical in
+/-- Incomes when the investment share at node `n` becomes `θ`: the owners of
+claims pay for it there, and incomes at the next nodes move with capacity. -/
+noncomputable def yInvT (n : Nd) (θ : ℝ) (j : I) (k : Nd) : ℝ :=
+  (numsT T om V ρ z).2 j k
+    + ((if k = n then xN V ρ z a n j * (iT T V ρ z n - spT T V ρ z n θ) else 0)
+      + if V.tr.par k = some n then
+          incT T om V ρ z a j k (z k 2) (capThT T V ρ z n θ)
+            - incT T om V ρ z a j k (z k 2) (capThT T V ρ z n (z n 3)) else 0)
+
+variable [Fintype Nd]
+
+/-- **A coalition carries a change** when it is decisive under the rule and
+every member gains. -/
+def MovesT (n : Nd) (y' : I → Nd → ℝ) : Prop :=
+  ∃ G : Finset I, VotingPower.Decisive (V.rule.weights (xN V ρ z a n)) V.rule.quota G ∧
+    ∀ i ∈ G, Gains V a i n (numsT T om V ρ z).1 (numsT T om V ρ z).2 y'
+
+/-- **A vote equilibrium on the tree when the split moves hours.** -/
+structure VoteEqT : Prop where
+  /-- each plan is best against the risk, among plans that never borrow -/
+  best : ∀ j, BestN (frame V fun j => crraUtility (V.σ j)) (V.σ j) (numsT T om V ρ z).1
+    (numsT T om V ρ z).2 j (a j)
+  /-- capital carried out is the claims carried out -/
+  clear : ∀ n, z n 0 = ∑ j, a j n
+  /-- capacity is what the floor rule and the voted investment build -/
+  build : ∀ n, z n 1 = capOutT T V ρ z n
+  split_mem : ∀ n, z n 2 ∈ Set.Icc V.tlo V.thi
+  share_mem : ∀ n, z n 3 ∈ Set.Icc (0 : ℝ) 1
+  /-- no split beats the one in force -/
+  split_unbeaten : ∀ n, ∀ s ∈ Set.Icc V.tlo V.thi, ¬ MovesT T om V ρ z a n (ySplitT T om V ρ z a n s)
+  /-- no investment share beats the one in force -/
+  invest_unbeaten : ∀ n, ∀ θ ∈ Set.Icc (0 : ℝ) 1, ¬ MovesT T om V ρ z a n (yInvT T om V ρ z a n θ)
+
+end Defs
+
+/-! ## Output as a multiple of output under the heaviest levy -/
+
+/-- Output at the levy `τ` over output at the levy `τb`. -/
+noncomputable def ph (p L τb τ : ℝ) : ℝ := ((L - τ) / (L - τb)) ^ p
+
+/-- **The technology of the proof**: production `m` under the heaviest levy
+`τb`, times `ph`. It is the economy's own while compute is scarce. -/
+noncomputable def sim (m : Mkt) (p τb : ℝ) : Tech where
+  Y := fun τ C K => ph p m.ω τb τ * m.Y C K
+  rn := fun τ C K => m.γ * (ph p m.ω τb τ * m.Y C K) - m.uc * min (m.D K) C
+
+/-- The heaviest levy on wages. -/
+def tb (V : VTree Nd I κ J) (lbar : ℝ) : ℝ := (1 - V.tlo) * lbar
+
+/-- **What the split needs**: the shares of capital, compute and labour add up
+to one, the power `p` is positive, and work costs less than it earns. -/
+structure Moves (V : VTree Nd I κ J) (p om : ℝ) : Prop where
+  shares : V.prod.α + V.prod.γ + V.prod.ω = 1
+  p_pos : 0 < p
+  om_pos : 0 < om
+  om_le : om ≤ 1
+
+section Facts
+
+variable [Fintype Nd] {V : VTree Nd I κ J} {lbar M ch MM p om : ℝ} {ψ : Nd → ℝ}
+  (h : VHypT V lbar M ch ψ) (g : Moves V p om)
+
+/-- The proof's technology at this economy. -/
+noncomputable abbrev simV (V : VTree Nd I κ J) (p lbar : ℝ) : Tech := sim V.prod p (tb V lbar)
+
+include h g
+
+omit [Fintype Nd] in
+theorem ph_facts {τ : ℝ} (h0 : 0 ≤ τ) (h1 : τ ≤ tb V lbar) :
+    1 ≤ ph p V.prod.ω (tb V lbar) τ ∧
+      ph p V.prod.ω (tb V lbar) τ ≤ ph p V.prod.ω (tb V lbar) 0 := by
+  have hg : 0 < V.prod.ω - tb V lbar := sub_pos.mpr h.wage_ok
+  have h2 : 1 ≤ (V.prod.ω - τ) / (V.prod.ω - tb V lbar) := by rw [le_div_iff₀ hg]; linarith
+  exact ⟨Real.one_le_rpow h2 g.p_pos.le, Real.rpow_le_rpow (by linarith)
+    (div_le_div_of_nonneg_right (by linarith) hg.le) g.p_pos.le⟩
+
+variable {z : Plan Nd} (hz : z ∈ ZBox V MM ch)
+include hz
+
+omit [Fintype Nd] g in
+theorem tau_mem (n : Nd) : 0 ≤ tauN V z n ∧ tauN V z n ≤ tb V lbar := by
+  have hs := (hz n).2.2.1
+  have hl := h.lam_nonneg n
+  exact ⟨mul_nonneg (sub_nonneg.mpr (hs.2.trans h.thi_le_one)) hl,
+    mul_le_mul (by linarith [hs.1]) (h.lam_le n) hl (by linarith [h.tlo_le, h.thi_le_one])⟩
+
+omit [Fintype Nd] in
+theorem phN (n : Nd) : 1 ≤ ph p V.prod.ω (tb V lbar) (tauN V z n) ∧
+    ph p V.prod.ω (tb V lbar) (tauN V z n) ≤ ph p V.prod.ω (tb V lbar) 0 :=
+  ph_facts h g (tau_mem h hz n).1 (tau_mem h hz n).2
+
+omit [Fintype Nd] in
+theorem yT_low (n : Nd) : yN V (hold ψ M) z n ≤ yT (simV V p lbar) V (hold ψ M) z n ∧
+    0 < yT (simV V p lbar) V (hold ψ M) z n ∧
+    yT (simV V p lbar) V (hold ψ M) z n
+      ≤ ph p V.prod.ω (tb V lbar) 0 * V.prod.top (kN V (hold ψ M) z n) := by
+  have h1 := yN_pos h hz n
+  obtain ⟨h2, h3⟩ := phN h g hz n
+  have h4 : yN V (hold ψ M) z n ≤ yT (simV V p lbar) V (hold ψ M) z n := le_mul_of_one_le_left h1.le h2
+  refine ⟨h4, h1.trans_le h4, mul_le_mul h3 (h.mreg.Y_le_top (cap_pos h hz n) (kN_pos h z n)) h1.le
+    (by linarith)⟩
+
+omit [Fintype Nd] in
+theorem rT_bounds (n : Nd) : rnN V (hold ψ M) z n ≤ rT (simV V p lbar) V (hold ψ M) z n ∧
+    0 ≤ rT (simV V p lbar) V (hold ψ M) z n ∧
+    rT (simV V p lbar) V (hold ψ M) z n ≤ V.prod.γ * yT (simV V p lbar) V (hold ψ M) z n := by
+  have hC := cap_pos h hz n
+  have hK := kN_pos h z n
+  have h1 := mul_le_mul_of_nonneg_left (yT_low h g hz n).1 h.mreg.γ_pos.le
+  have h2 : rnN V (hold ψ M) z n = _ := h.mreg.rn_eq hC hK
+  have h3 : rT (simV V p lbar) V (hold ψ M) z n = V.prod.γ * yT (simV V p lbar) V (hold ψ M) z n
+    - V.prod.uc * min (V.prod.D (kN V (hold ψ M) z n)) (cap V z n) := rfl
+  have h4 := mul_pos h.mreg.uc_pos (lt_min (h.mreg.D_pos hK) hC)
+  have h5 := (rnN_bounds h hz n).1
+  have h6 : V.prod.γ * V.prod.Y (cap V z n) (kN V (hold ψ M) z n)
+    ≤ V.prod.γ * yT (simV V p lbar) V (hold ψ M) z n := h1
+  refine ⟨?_, ?_, ?_⟩ <;> linarith
+
+omit [Fintype Nd] in
+theorem base_le_topT (n : Nd) : baseN V z n ≤ topT (simV V p lbar) V (hold ψ M) z n := by
+  refine le_min ((base_le_rent h hz n).trans (rT_bounds h g hz n).1)
+    (mul_le_mul_of_nonneg_left ?_ h.bc_pos.le)
+  exact max_le_max le_rfl (sub_le_sub_right
+    ((h.cl_demand n).trans (h.mreg.D_mono (h.ψ_pos n) (hold_mem h n _).1)) _)
+
+omit [Fintype Nd] in
+theorem spT_bounds (n : Nd) {θ : ℝ} (hθ : θ ∈ Set.Icc (0 : ℝ) 1) :
+    0 ≤ spT (simV V p lbar) V (hold ψ M) z n θ ∧
+      spT (simV V p lbar) V (hold ψ M) z n θ ≤ rT (simV V p lbar) V (hold ψ M) z n ∧
+      (Inner V n → baseN V z n ≤ spT (simV V p lbar) V (hold ψ M) z n θ ∧
+        spT (simV V p lbar) V (hold ψ M) z n θ ≤ topT (simV V p lbar) V (hold ψ M) z n) := by
+  have h1 := base_le_topT h g hz n
+  have h2 := baseN_nonneg h z n
+  have h3 : topT (simV V p lbar) V (hold ψ M) z n ≤ rT (simV V p lbar) V (hold ψ M) z n :=
+    min_le_left _ _
+  have h4 := mul_nonneg hθ.1 (sub_nonneg.mpr h1)
+  have h5 := mul_le_mul_of_nonneg_right hθ.2 (sub_nonneg.mpr h1)
+  by_cases hi : Inner V n
+  · have e : spT (simV V p lbar) V (hold ψ M) z n θ
+        = baseN V z n + θ * (topT (simV V p lbar) V (hold ψ M) z n - baseN V z n) := by
+      unfold spT; exact ite_eq_left hi
+    rw [e]
+    exact ⟨by linarith, by linarith, fun _ => ⟨by linarith, by linarith⟩⟩
+  · have e : spT (simV V p lbar) V (hold ψ M) z n θ = 0 := by unfold spT; exact ite_eq_right hi
+    rw [e]
+    exact ⟨le_rfl, (rT_bounds h g hz n).2.1, fun hh => absurd hh hi⟩
+
+omit [Fintype Nd] in
+/-- Investment takes capacity to next date's demand at most. -/
+theorem capThT_le {n : Nd} (hi : Inner V n) {θ : ℝ} (hθ : θ ∈ Set.Icc (0 : ℝ) 1) :
+    capThT (simV V p lbar) V (hold ψ M) z n θ
+      ≤ max (V.prod.D (hold ψ M n (z n 0))) ((1 - V.dc) * cap V z n) := by
+  have hb := h.bc_pos
+  have h1 := ((spT_bounds h g hz n hθ).2.2 hi).2
+  have h2 : topT (simV V p lbar) V (hold ψ M) z n
+    ≤ V.bc * max 0 (V.prod.D (hold ψ M n (z n 0)) - (1 - V.dc) * cap V z n) := min_le_right _ _
+  have h3 : spT (simV V p lbar) V (hold ψ M) z n θ / V.bc
+      ≤ max 0 (V.prod.D (hold ψ M n (z n 0)) - (1 - V.dc) * cap V z n) := by
+    rw [div_le_iff₀ hb]; linarith
+  unfold capThT
+  rcases le_total (V.prod.D (hold ψ M n (z n 0))) ((1 - V.dc) * cap V z n) with h4 | h4
+  · rw [max_eq_left (by linarith : V.prod.D (hold ψ M n (z n 0)) - (1 - V.dc) * cap V z n ≤ 0)] at h3
+    rw [max_eq_right h4]; linarith
+  · rw [max_eq_right (by linarith : 0 ≤ V.prod.D (hold ψ M n (z n 0)) - (1 - V.dc) * cap V z n)] at h3
+    rw [max_eq_left h4]; linarith
+
+omit [Fintype Nd] in
+theorem capThT_pos {n : Nd} {θ : ℝ} (hθ : θ ∈ Set.Icc (0 : ℝ) 1) :
+    0 < capThT (simV V p lbar) V (hold ψ M) z n θ :=
+  add_pos_of_pos_of_nonneg (mul_pos (by linarith [h.dc_lt_one]) (cap_pos h hz n))
+    (div_nonneg (spT_bounds h g hz n hθ).1 h.bc_pos.le)
+
+omit [Fintype Nd] in
+/-- Capacity carried out stays in its range. -/
+theorem capOutT_mem (n : Nd) : V.cl n ≤ capOutT (simV V p lbar) V (hold ψ M) z n ∧
+    capOutT (simV V p lbar) V (hold ψ M) z n ≤ ch := by
+  have hb := h.bc_pos
+  by_cases hi : Inner V n
+  · have e : capOutT (simV V p lbar) V (hold ψ M) z n
+        = capThT (simV V p lbar) V (hold ψ M) z n (z n 3) := by
+      unfold capOutT; exact ite_eq_left hi
+    rw [e]
+    constructor
+    · have h3 := ((spT_bounds h g hz n (hz n).2.2.2).2.2 hi).1
+      have h5 : V.cl n - (1 - V.dc) * cap V z n
+          ≤ spT (simV V p lbar) V (hold ψ M) z n (z n 3) / V.bc := by
+        rw [le_div_iff₀ hb]
+        refine le_trans ?_ h3
+        unfold baseN
+        have := mul_le_mul_of_nonneg_left (le_max_right 0 (V.cl n - (1 - V.dc) * cap V z n)) hb.le
+        linarith
+      unfold capThT; linarith
+    · refine (capThT_le h g hz hi (hz n).2.2.2).trans (max_le
+        ((h.mreg.D_mono (hold_pos h n _) (hold_mem h n _).2).trans h.demand_ch) ?_)
+      have := mul_nonneg h.dc_nonneg (cap_pos h hz n).le
+      linarith [(cap_mem h hz n).2]
+  · have e : capOutT (simV V p lbar) V (hold ψ M) z n = V.cl n := by
+      unfold capOutT; exact ite_eq_right hi
+    rw [e]; exact ⟨le_rfl, h.cl_le n⟩
+
+omit [Fintype Nd] in
+/-- Less capacity than the next nodes want, if there is anything useful to
+build. -/
+theorem capThT_dem {n : Nd} (hi : Inner V n)
+    (hJ : 0 < topT (simV V p lbar) V (hold ψ M) z n - baseN V z n) {θ : ℝ}
+    (hθ : θ ∈ Set.Icc (0 : ℝ) 1) :
+    capThT (simV V p lbar) V (hold ψ M) z n θ ≤ V.prod.D (hold ψ M n (z n 0)) := by
+  refine (capThT_le h g hz hi hθ).trans (max_le le_rfl ?_)
+  by_contra hn
+  push Not at hn
+  have h3 : topT (simV V p lbar) V (hold ψ M) z n
+    ≤ V.bc * max 0 (V.prod.D (hold ψ M n (z n 0)) - (1 - V.dc) * cap V z n) := min_le_right _ _
+  rw [max_eq_left (by linarith), mul_zero] at h3
+  linarith [baseN_nonneg h z n]
+
+omit [Fintype Nd] in
+/-- What capital and labour keep at a node. -/
+theorem incomes_low (n : Nd) :
+    (V.prod.α - V.thi * lbar) * yT (simV V p lbar) V (hold ψ M) z n
+        + (1 - V.P.δ) * kN V (hold ψ M) z n ≤ capT (simV V p lbar) V (hold ψ M) z n ∧
+      om * ((V.prod.ω - tb V lbar) * yT (simV V p lbar) V (hold ψ M) z n)
+        ≤ wgT (simV V p lbar) om V (hold ψ M) z n ∧
+      capT (simV V p lbar) V (hold ψ M) z n + wgT (simV V p lbar) om V (hold ψ M) z n
+        ≤ yT (simV V p lbar) V (hold ψ M) z n + (1 - V.P.δ) * kN V (hold ψ M) z n ∧
+      capT (simV V p lbar) V (hold ψ M) z n
+        ≤ (V.prod.α + V.prod.γ) * yT (simV V p lbar) V (hold ψ M) z n
+          + (1 - V.P.δ) * kN V (hold ψ M) z n ∧
+      wgT (simV V p lbar) om V (hold ψ M) z n
+        ≤ om * (V.prod.ω * yT (simV V p lbar) V (hold ψ M) z n) := by
+  obtain ⟨s1, s2, s3, s4⟩ := split_pos h hz n
+  have hY := (yT_low h g hz n).2.1
+  obtain ⟨-, r1, r2⟩ := rT_bounds h g hz n
+  obtain ⟨i1, i2, -⟩ := spT_bounds h g hz n (hz n).2.2.2
+  obtain ⟨t1, t2⟩ := tau_mem h hz n
+  have hs := g.shares
+  have hzl := mul_nonneg (h.tlo_nonneg.trans (hz n).2.2.1.1) (h.lam_nonneg n)
+  have e1 := mul_le_mul_of_nonneg_right s1 hY.le
+  have e2 : (V.prod.ω - tauN V z n) * yT (simV V p lbar) V (hold ψ M) z n
+      ≤ V.prod.ω * yT (simV V p lbar) V (hold ψ M) z n :=
+    mul_le_mul_of_nonneg_right (by linarith) hY.le
+  have e3 : (V.prod.ω - tb V lbar) * yT (simV V p lbar) V (hold ψ M) z n
+      ≤ (V.prod.ω - tauN V z n) * yT (simV V p lbar) V (hold ψ M) z n :=
+    mul_le_mul_of_nonneg_right (by linarith) hY.le
+  have e4 := mul_nonneg hzl hY.le
+  have e0 : 0 ≤ (V.prod.ω - tauN V z n) * yT (simV V p lbar) V (hold ψ M) z n :=
+    mul_nonneg s4.le hY.le
+  have e5 := mul_le_mul_of_nonneg_left e2 g.om_pos.le
+  have e6 := mul_le_mul_of_nonneg_left e3 g.om_pos.le
+  have e7 := mul_le_of_le_one_left e0 g.om_le
+  have e8 : (V.prod.α + V.prod.γ + V.prod.ω) * yT (simV V p lbar) V (hold ψ M) z n
+    = yT (simV V p lbar) V (hold ψ M) z n := by rw [hs, one_mul]
+  unfold capT wgT iT
+  refine ⟨by linarith, e6, ?_, by linarith, e5⟩
+  linarith
+
+end Facts
+
+/-! ## The numbers the households face -/
+
+section Numbers
+
+variable [Fintype Nd] {V : VTree Nd I κ J} {lbar M ch MM p om : ℝ} {ψ : Nd → ℝ}
+
+/-- A bound on returns. -/
+noncomputable def RbT (V : VTree Nd I κ J) (p lbar mm M : ℝ) : ℝ :=
+  (V.prod.α + V.prod.γ) * (ph p V.prod.ω (tb V lbar) 0 * V.prod.top M) / mm + 1
+/-- A bound on all incomes from work together. -/
+noncomputable def YbT (V : VTree Nd I κ J) (p om lbar M : ℝ) : ℝ :=
+  om * (V.prod.ω * (ph p V.prod.ω (tb V lbar) 0 * V.prod.top M))
+
+variable (h : VHypT V lbar M ch ψ) (g : Moves V p om)
+include h g
+
+omit [Fintype Nd] in
+theorem full_pos [Nonempty Nd] : 0 < ph p V.prod.ω (tb V lbar) 0 * V.prod.top M := by
+  have h0 : 0 ≤ tb V lbar :=
+    mul_nonneg (by linarith [h.tlo_le, h.thi_le_one]) (lbar_nonneg h)
+  exact mul_pos (one_pos.trans_le (ph_facts h g le_rfl h0).1) (top_pos h)
+
+omit [Fintype Nd] in
+/-- **The numbers stay in one range (PROVED).** -/
+theorem numsT_mem [Nonempty Nd] {mm ybar : ℝ} (hmm : 0 < mm) (hm : ∀ n, mm ≤ kFl V ψ n)
+    (hy : ∀ j n, ybar ≤ V.ℓ j * (om * ((V.prod.ω - tb V lbar) * V.prod.Y (cFl V n) (kFl V ψ n))))
+    {z : Plan Nd} (hz : z ∈ ZBox V MM ch) :
+    numsT (simV V p lbar) om V (hold ψ M) z
+      ∈ Num Nd I ybar (RbT V p lbar mm M) (YbT V p om lbar M) := by
+  have hF := full_pos h g
+  have hαγ : 0 < V.prod.α + V.prod.γ := add_pos h.mreg.α_pos h.mreg.γ_pos
+  have htop : ∀ n, yT (simV V p lbar) V (hold ψ M) z n
+      ≤ ph p V.prod.ω (tb V lbar) 0 * V.prod.top M := fun n =>
+    (yT_low h g hz n).2.2.trans (mul_le_mul_of_nonneg_left
+      (h.mreg.top_mono (kN_pos h z n) (kN_mem h z n).2)
+      ((zero_le_one.trans (phN h g hz n).1).trans (phN h g hz n).2))
+  refine ⟨fun n => ?_, fun j n => ?_, fun n => ?_⟩
+  · have hK := kN_pos h z n
+    have hKm := (hm n).trans (kN_mem h z n).1
+    obtain ⟨i1, -, -, i4, -⟩ := incomes_low h g hz n
+    have hY := (yT_low h g hz n).2.1
+    refine ⟨div_nonneg (le_trans ?_ i1) hK.le, ?_⟩
+    · exact add_nonneg (mul_nonneg (sub_nonneg.mpr h.cap_ok.le) hY.le)
+        (mul_nonneg (sub_nonneg.mpr h.reg.δ_le_one) hK.le)
+    show capT (simV V p lbar) V (hold ψ M) z n / kN V (hold ψ M) z n ≤ _
+    rw [div_le_iff₀ hK]
+    have h4 := mul_nonneg h.δ_nonneg hK.le
+    have h6 := mul_le_mul_of_nonneg_left (htop n) hαγ.le
+    unfold RbT
+    rw [add_mul (_ / mm), one_mul]
+    refine i4.trans (add_le_add (h6.trans ?_) (by linarith))
+    rw [div_mul_eq_mul_div, le_div_iff₀ hmm]
+    exact mul_le_mul_of_nonneg_left hKm (mul_pos hαγ hF).le
+  · refine (hy j n).trans (mul_le_mul_of_nonneg_left (le_trans (mul_le_mul_of_nonneg_left
+      (mul_le_mul_of_nonneg_left ?_ (sub_nonneg.mpr h.wage_ok.le)) g.om_pos.le)
+      (incomes_low h g hz n).2.1) (h.ℓ_nonneg j))
+    exact (h.mreg.Y_mono (cFl_pos h n) (cap_mem h hz n).1 (kFl_pos h n) (kN_mem h z n).1).trans
+      (yT_low h g hz n).1
+  · show ∑ j, V.ℓ j * wgT (simV V p lbar) om V (hold ψ M) z n ≤ _
+    rw [← sum_mul, h.ℓ_sum, one_mul]
+    exact (incomes_low h g hz n).2.2.2.2.trans (mul_le_mul_of_nonneg_left
+      (mul_le_mul_of_nonneg_left (htop n) h.mreg.ω_pos.le) g.om_pos.le)
+
+/-- **The households' problem is well posed.** -/
+theorem houseT (hℓ : ∀ j, 0 < V.ℓ j) : ∃ δ Λ ybar : ℝ, 0 < δ ∧
+    (∀ j n, ybar ≤ V.ℓ j * (om * ((V.prod.ω - tb V lbar) * V.prod.Y (cFl V n) (kFl V ψ n)))) ∧
+    NHyp (frame V fun j => flat (V.σ j) δ) δ Λ ybar := by
+  have hσ0 : ∀ j, 0 < V.σ j := fun j => one_pos.trans (h.σ_gt_one j)
+  obtain ⟨ybar, hy0, hy⟩ := exists_pos_le
+    (fun q : I × Nd => V.ℓ q.1 * (om * ((V.prod.ω - tb V lbar)
+      * V.prod.Y (cFl V q.2) (kFl V ψ q.2)))) fun q =>
+      mul_pos (hℓ q.1) (mul_pos g.om_pos (mul_pos (sub_pos.mpr h.wage_ok)
+        (h.mreg.Y_pos (cFl_pos h q.2) (kFl_pos h q.2))))
+  have hπ : ∀ (j : I) (n : Nd), 0 < V.P.β j ^ V.tr.rank n * V.pr n := fun j n =>
+    mul_pos (pow_pos (h.reg.β_pos j) _) (h.pr_pos n)
+  set Λ := ∑ j, 1 / (V.σ j - 1)
+  have hΛ : ∀ j, 1 / (V.σ j - 1) ≤ Λ := fun j =>
+    single_le_sum (f := fun j => 1 / (V.σ j - 1))
+      (fun i _ => (one_div_pos.mpr (sub_pos.mpr (h.σ_gt_one i))).le) (mem_univ j)
+  obtain ⟨d, hd0, hdy, -, hd⟩ := exists_low h.σ_gt_one hπ hy0 Λ hy0
+  refine ⟨d, Λ, ybar, hd0, fun j n => hy (j, n), ?_⟩
+  exact
+    { π_pos := hπ
+      u_cont := fun j => flat_cont hd0
+      u_mono := fun j => flat_mono (hσ0 j) (h.σ_gt_one j).ne' hd0
+      u_sconc := fun j => flat_sconc (hσ0 j) (h.σ_gt_one j).ne' hd0
+      δ_nonneg := hd0.le
+      δ_le := hdy
+      ybar_pos := hy0
+      floor := Or.inr ⟨fun j c => (flat_le (h.σ_gt_one j) hd0 c).trans (hΛ j), fun j n => by
+        show _ * flat (V.σ j) d d + _ < _ * flat (V.σ j) d ybar
+        rw [flat_eq le_rfl, flat_eq hdy]; exact hd j n⟩
+      K0_nonneg := h.reg.K0_pos.le
+      F0_nonneg := fun j => mul_nonneg (h.x0_nonneg j) h.reg.K0_pos.le
+      F0_sum := by
+        show ∑ j, V.x0 j * V.P.K0 = V.P.K0
+        rw [← sum_mul, h.x0_sum, one_mul]
+      κ_nonneg := fun n => by
+        show 0 ≤ V.kap n
+        rcases h.kap_open n with e | e <;> rw [e]
+        exact zero_le_one
+      κ_le := fun n => by
+        show V.kap n ≤ 1
+        rcases h.kap_open n with e | e <;> rw [e]
+        exact zero_le_one
+      dep_nonneg := h.δ_nonneg
+      dep_le := h.reg.δ_le_one }
+
+end Numbers
+
+/-! ## Marginal gains from a vote -/
+
+section Marginal
+
+variable (T : Tech) (p om : ℝ) (V : VTree Nd I κ J) (ρ : Nd → ℝ → ℝ) (z : Plan Nd)
+  (a : I → Nd → ℝ)
+
+/-- What one more unit of income at a node is worth to a household. -/
+noncomputable def muT (j : I) (n : Nd) : ℝ :=
+  V.P.β j ^ V.tr.rank n * V.pr n * cN (frame V fun j => crraUtility (V.σ j))
+    (numsT T om V ρ z).1 (numsT T om V ρ z).2 j (a j) n ^ (-V.σ j)
+
+/-- **What capital's bearing a little more of the levy is worth**, up to a
+positive factor, when hours and output follow the split. -/
+noncomputable def dSplitT (n : Nd) (j : I) : ℝ :=
+  muT T om V ρ z a j n * (p * (xN V ρ z a n j * (1 - V.lam n))
+    - (1 + p) * ((xN V ρ z a n j - V.ℓ j * om) * (V.prod.ω - tauN V z n)))
+
+/-- Output from one more unit of capacity, at the split in force. -/
+noncomputable def mpcT (lbar : ℝ) (k : Nd) : ℝ :=
+  ph p V.prod.ω (tb V lbar) (tauN V z k) * mpc V ρ z k
+
+/-- Household `j`'s income at `k` from one more unit of capacity there. -/
+noncomputable def mIncT (lbar : ℝ) (k : Nd) (j : I) : ℝ :=
+  xN V ρ z a k j * ((V.prod.α - z k 2 * V.lam k) * mpcT p V ρ z lbar k
+      + (V.prod.γ * mpcT p V ρ z lbar k - V.prod.uc))
+    + V.ℓ j * (om * ((V.prod.ω - tauN V z k) * mpcT p V ρ z lbar k))
+
+variable [Fintype Nd]
+
+open Classical in
+/-- What one more unit of investment at `n` is worth. -/
+noncomputable def dInvT (lbar : ℝ) (n : Nd) (j : I) : ℝ :=
+  -(muT T om V ρ z a j n * xN V ρ z a n j)
+    + ∑ k, if V.tr.par k = some n then
+        muT T om V ρ z a j k * mIncT p om V ρ z a lbar k j / V.bc else 0
+
+end Marginal
+
+section Gains
+
+variable [Fintype Nd] {V : VTree Nd I κ J} {lbar M ch MM p om : ℝ} {ψ : Nd → ℝ}
+  (h : VHypT V lbar M ch ψ) (g : Moves V p om) {z : Plan Nd} {a : I → Nd → ℝ}
+
+/-- **A household that gains has a positive income gain at its own marginal
+utility (PROVED)**, at any returns and incomes. -/
+theorem gainsT_pos (h : VHypT V lbar M ch ψ) {r : Nd → ℝ} {y y' : I → Nd → ℝ} {j : I} {n : Nd}
+    (hb : BestN (frame V fun j => crraUtility (V.σ j)) (V.σ j) r y j (a j))
+    (hg : Gains V a j n r y y') :
+    0 < ∑ k, V.P.β j ^ V.tr.rank k * V.pr k * cN (frame V fun j => crraUtility (V.σ j)) r y j (a j) k
+      ^ (-V.σ j) * (y' j k - y j k) := by
+  obtain ⟨b, hbl, -, hbc, hlt⟩ := hg
+  have hσ0 := one_pos.trans (h.σ_gt_one j)
+  have h1 := gain_le hσ0 (h.σ_gt_one j).ne'
+    (fun k => mul_pos (pow_pos (h.reg.β_pos j) _) (h.pr_pos k)) hb hbl hbc
+  refine lt_of_lt_of_le (sub_pos.mpr hlt) (h1.trans (le_of_eq (sum_congr rfl fun k _ => ?_)))
+  show V.P.β j ^ V.tr.rank k * V.pr k * _ = _
+  ring
+
+theorem xN_nonneg' {r : Nd → ℝ} {y : I → Nd → ℝ} (h : VHypT V lbar M ch ψ)
+    (hb : ∀ j, BestN (frame V fun j => crraUtility (V.σ j)) (V.σ j) r y j (a j)) (n : Nd) (j : I) :
+    0 ≤ xN V (hold ψ M) z a n j := by
+  refine div_nonneg ?_ (kN_pos h z n).le
+  unfold ain
+  show 0 ≤ (match V.tr.par n with
+    | none => V.x0 j * V.P.K0
+    | some m => a j m)
+  rcases V.tr.par n with _ | m
+  · exact mul_nonneg (h.x0_nonneg j) h.reg.K0_pos.le
+  · exact ((hb j).1 m).1
+
+variable (hz : z ∈ ZBox V MM ch)
+  (hb : ∀ j, BestN (frame V fun j => crraUtility (V.σ j)) (V.σ j)
+    (numsT (simV V p lbar) om V (hold ψ M) z).1 (numsT (simV V p lbar) om V (hold ψ M) z).2 j (a j))
+include h hb
+
+theorem muT_pos (j : I) (n : Nd) : 0 < muT (simV V p lbar) om V (hold ψ M) z a j n :=
+  mul_pos (mul_pos (pow_pos (h.reg.β_pos j) _) (h.pr_pos n))
+    (Real.rpow_pos_of_pos ((hb j).2.1 n) _)
+
+include g hz
+
+/-- **Who gains from another split when hours follow it (PROVED).** A gain
+means that the slope points that way, for every mix of claims and labour. -/
+theorem splitT_gain (hℓ : ∀ j, 0 < V.ℓ j) {j : I} {n : Nd} {s : ℝ} (hs : s ∈ Set.Icc V.tlo V.thi)
+    (hg : Gains V a j n (numsT (simV V p lbar) om V (hold ψ M) z).1
+      (numsT (simV V p lbar) om V (hold ψ M) z).2 (ySplitT (simV V p lbar) om V (hold ψ M) z a n s)) :
+    0 < (s - z n 2) * (V.lam n * dSplitT (simV V p lbar) p om V (hold ψ M) z a n j) := by
+  classical
+  have h1 := gainsT_pos h (hb j) hg
+  set S := simV V p lbar with hS
+  set x := xN V (hold ψ M) z a n j with hx
+  have hm := muT_pos h hb j n
+  have e : ∑ k, muT S om V (hold ψ M) z a j k
+        * (ySplitT S om V (hold ψ M) z a n s j k - (numsT S om V (hold ψ M) z).2 j k)
+      = muT S om V (hold ψ M) z a j n * (incT S om V (hold ψ M) z a j n s (cap V z n)
+          - incT S om V (hold ψ M) z a j n (z n 2) (cap V z n)) := by
+    rw [sum_eq_single n]
+    · unfold ySplitT; rw [ite_eq_left rfl]; ring
+    · intro k _ hk; unfold ySplitT; rw [ite_eq_right hk]; ring
+    · intro hn; exact absurd (mem_univ n) hn
+  have h2 : 0 < ∑ k, muT S om V (hold ψ M) z a j k
+      * (ySplitT S om V (hold ψ M) z a n s j k - (numsT S om V (hold ψ M) z).2 j k) := h1
+  rw [e] at h2
+  have h3 := sub_pos.mp (pos_of_mul_pos_right h2 hm.le)
+  -- the part of income that the split moves
+  have hY := yN_pos h hz n
+  have hg0 : 0 < V.prod.ω - tb V lbar := sub_pos.mpr h.wage_ok
+  have hq := Real.rpow_pos_of_pos hg0 p
+  have hl0 := h.lam_nonneg n
+  have hν : ∀ {t : ℝ}, t ∈ Set.Icc V.tlo V.thi → 0 < V.prod.ω - (1 - t) * V.lam n := fun {t} ht => by
+    have : (1 - t) * V.lam n ≤ tb V lbar := mul_le_mul (by linarith [ht.1]) (h.lam_le n) hl0
+      (by linarith [h.tlo_le, h.thi_le_one])
+    linarith
+  set c := yN V (hold ψ M) z n / (V.prod.ω - tb V lbar) ^ p with hc
+  have hc0 : 0 < c := div_pos hY hq
+  have hinc : ∀ {t : ℝ}, t ∈ Set.Icc V.tlo V.thi → incT S om V (hold ψ M) z a j n t (cap V z n)
+      = c * ((V.prod.ω - (1 - t) * V.lam n) ^ p * (x * (1 - V.lam n)
+        - (x - V.ℓ j * om) * (V.prod.ω - (1 - t) * V.lam n)))
+        - x * (V.prod.uc * min (V.prod.D (kN V (hold ψ M) z n)) (cap V z n)) := fun {t} ht => by
+    have e1 : S.Y ((1 - t) * V.lam n) (cap V z n) (kN V (hold ψ M) z n)
+        = c * (V.prod.ω - (1 - t) * V.lam n) ^ p := by
+      show ((V.prod.ω - (1 - t) * V.lam n) / (V.prod.ω - tb V lbar)) ^ p
+        * yN V (hold ψ M) z n = _
+      rw [Real.div_rpow (hν ht).le hg0.le, hc]; ring
+    have e2 : S.rn ((1 - t) * V.lam n) (cap V z n) (kN V (hold ψ M) z n)
+        = V.prod.γ * S.Y ((1 - t) * V.lam n) (cap V z n) (kN V (hold ψ M) z n)
+          - V.prod.uc * min (V.prod.D (kN V (hold ψ M) z n)) (cap V z n) := rfl
+    unfold incT
+    rw [e2, e1, ← hx]
+    have : V.prod.α + V.prod.γ = 1 - V.prod.ω := by linarith [g.shares]
+    linear_combination (c * (V.prod.ω - (1 - t) * V.lam n) ^ p * x) * this
+  have hz2 := (hz n).2.2.1
+  rw [hinc hz2, hinc hs] at h3
+  have h4 := lt_of_mul_lt_mul_left (sub_lt_sub_iff_right _ |>.mp h3) hc0.le
+  have hx0 : 0 ≤ x := xN_nonneg' h hb n j
+  have hpos : 0 < x * (1 - V.lam n)
+      - (x - V.ℓ j * om) * (V.prod.ω - (1 - z n 2) * V.lam n) := by
+    have e3 : x * (1 - V.lam n) - (x - V.ℓ j * om) * (V.prod.ω - (1 - z n 2) * V.lam n)
+        = x * (V.prod.α - z n 2 * V.lam n + V.prod.γ)
+          + V.ℓ j * om * (V.prod.ω - (1 - z n 2) * V.lam n) := by
+      have : V.prod.ω = 1 - V.prod.α - V.prod.γ := by linarith [g.shares]
+      rw [this]; ring
+    rw [e3]
+    exact add_pos_of_nonneg_of_pos (mul_nonneg hx0 (by
+      linarith [(split_pos h hz n).2.2.1, h.mreg.γ_pos])) (mul_pos (mul_pos (hℓ j) g.om_pos) (hν hz2))
+  have h5 : 0 < (V.prod.ω - (1 - s) * V.lam n - (V.prod.ω - (1 - z n 2) * V.lam n))
+      * (p * (x * (1 - V.lam n))
+        - (1 + p) * (x - V.ℓ j * om) * (V.prod.ω - (1 - z n 2) * V.lam n)) := by
+    by_contra hn
+    refine lt_asymm h4 (CompleteLoopHoursScarce.hump g.p_pos (hν hz2) (hν hs) (fun he => ?_) hpos
+      (not_lt.mp hn))
+    rw [he] at h4; exact lt_irrefl _ h4
+  have h6 := mul_pos h5 hm
+  refine h6.trans_le (le_of_eq ?_)
+  unfold dSplitT tauN
+  ring
+
+/-- More capacity at a next node adds at most its marginal income there. -/
+theorem incT_le (hcap : ∀ n, z n 1 = capOutT (simV V p lbar) V (hold ψ M) z n) {n k : Nd}
+    (hk : V.tr.par k = some n)
+    (hJ : 0 < topT (simV V p lbar) V (hold ψ M) z n - baseN V z n) {θ : ℝ}
+    (hθ : θ ∈ Set.Icc (0 : ℝ) 1) (j : I) :
+    incT (simV V p lbar) om V (hold ψ M) z a j k (z k 2) (capThT (simV V p lbar) V (hold ψ M) z n θ)
+        - incT (simV V p lbar) om V (hold ψ M) z a j k (z k 2)
+          (capThT (simV V p lbar) V (hold ψ M) z n (z n 3))
+      ≤ mIncT p om V (hold ψ M) z a lbar k j
+        * ((θ - z n 3) * (topT (simV V p lbar) V (hold ψ M) z n - baseN V z n) / V.bc) := by
+  have hi : Inner V n := ⟨k, hk⟩
+  have hP := h.mreg
+  have hK := kN_pos h z k
+  set S := simV V p lbar with hS
+  have hKe : kN V (hold ψ M) z k = hold ψ M n (z n 0) := by unfold kN; rw [hk]
+  have hCe : cap V z k = capThT S V (hold ψ M) z n (z n 3) := by
+    have e1 : cap V z k = z n 1 := by unfold cap; rw [hk]
+    have e2 : capOutT S V (hold ψ M) z n = capThT S V (hold ψ M) z n (z n 3) := by
+      unfold capOutT; exact ite_eq_left hi
+    rw [e1, hcap n, e2]
+  have hC := capThT_pos h g hz (n := n) hθ
+  have hD := capThT_dem h g hz hi hJ hθ
+  have hC2 := capThT_pos h g hz (n := n) (hz n).2.2.2
+  have hD2 := capThT_dem h g hz hi hJ (hz n).2.2.2
+  rw [← hKe] at hD hD2
+  rw [← hS] at hC hD hC2 hD2
+  have hsp : ∀ t, spT S V (hold ψ M) z n t
+      = baseN V z n + t * (topT S V (hold ψ M) z n - baseN V z n) := fun t => by
+    unfold spT; exact ite_eq_left hi
+  set dC := capThT S V (hold ψ M) z n θ - capThT S V (hold ψ M) z n (z n 3) with hdC
+  have hdC' : dC = (θ - z n 3) * (topT S V (hold ψ M) z n - baseN V z n) / V.bc := by
+    rw [hdC]; unfold capThT; rw [hsp, hsp]; ring
+  have hbse := hP.bs_pos hK
+  have o1 := hP.Y_binding hC hK hD
+  have o2 := hP.Y_binding hC2 hK hD2
+  have hph := (zero_lt_one.trans_le (phN h g hz k).1)
+  set f := ph p V.prod.ω (tb V lbar) (tauN V z k) with hf
+  have hY : f * V.prod.Y (capThT S V (hold ψ M) z n θ) (kN V (hold ψ M) z k)
+      - f * V.prod.Y (capThT S V (hold ψ M) z n (z n 3)) (kN V (hold ψ M) z k)
+      ≤ mpcT p V (hold ψ M) z lbar k * dC := by
+    have ht := rpow_tangent (hP.γ_pos.trans_le hP.γ_le_g) hP.g_lt_one hC2 hC
+    have := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left ht hbse.le) hph.le
+    rw [o1, o2]
+    unfold mpcT CompleteLoopVoteTree.mpc
+    rw [hCe, hdC]
+    linarith
+  set Y1 := f * V.prod.Y (capThT S V (hold ψ M) z n θ) (kN V (hold ψ M) z k) with hY1
+  set Y2 := f * V.prod.Y (capThT S V (hold ψ M) z n (z n 3)) (kN V (hold ψ M) z k) with hY2
+  have hx := xN_nonneg' (z := z) h hb k j
+  obtain ⟨-, -, hc1, hc2⟩ := split_pos h hz k
+  rw [← hdC']
+  have e : incT S om V (hold ψ M) z a j k (z k 2) (capThT S V (hold ψ M) z n θ)
+        - incT S om V (hold ψ M) z a j k (z k 2) (capThT S V (hold ψ M) z n (z n 3))
+      = (xN V (hold ψ M) z a k j * ((V.prod.α - z k 2 * V.lam k) + V.prod.γ)
+          + V.ℓ j * (om * (V.prod.ω - tauN V z k))) * (Y1 - Y2)
+        - xN V (hold ψ M) z a k j * V.prod.uc * dC := by
+    unfold incT
+    show _ * (_ * Y1 + (V.prod.γ * Y1 - V.prod.uc * min (V.prod.D (kN V (hold ψ M) z k)) _))
+        + _ * (_ * (_ * Y1))
+      - (_ * (_ * Y2 + (V.prod.γ * Y2 - V.prod.uc * min (V.prod.D (kN V (hold ψ M) z k)) _))
+        + _ * (_ * (_ * Y2))) = _
+    rw [min_eq_right hD, min_eq_right hD2, hdC]
+    unfold tauN; ring
+  rw [e]
+  have hcoef : 0 ≤ xN V (hold ψ M) z a k j * ((V.prod.α - z k 2 * V.lam k) + V.prod.γ)
+      + V.ℓ j * (om * (V.prod.ω - tauN V z k)) :=
+    add_nonneg (mul_nonneg hx (by linarith [hP.γ_pos]))
+      (mul_nonneg (h.ℓ_nonneg j) (mul_nonneg g.om_pos.le hc2.le))
+  have h1 := mul_le_mul_of_nonneg_left hY hcoef
+  refine (sub_le_sub_right h1 _).trans (le_of_eq ?_)
+  unfold mIncT; ring
+
+/-- **Who gains from another investment share (PROVED).** -/
+theorem investT_gain (hcap : ∀ n, z n 1 = capOutT (simV V p lbar) V (hold ψ M) z n) {j : I} {n : Nd}
+    {θ : ℝ} (hθ : θ ∈ Set.Icc (0 : ℝ) 1)
+    (hg : Gains V a j n (numsT (simV V p lbar) om V (hold ψ M) z).1
+      (numsT (simV V p lbar) om V (hold ψ M) z).2 (yInvT (simV V p lbar) om V (hold ψ M) z a n θ)) :
+    0 < (θ - z n 3) * (max 0 (topT (simV V p lbar) V (hold ψ M) z n - baseN V z n)
+      * dInvT (simV V p lbar) p om V (hold ψ M) z a lbar n j) := by
+  classical
+  have h1 := gainsT_pos h (hb j) hg
+  set S := simV V p lbar with hS
+  replace h1 : 0 < ∑ k, muT S om V (hold ψ M) z a j k
+    * (yInvT S om V (hold ψ M) z a n θ j k - (numsT S om V (hold ψ M) z).2 j k) := h1
+  have hgap := sub_nonneg.mpr (base_le_topT h g hz n)
+  rw [max_eq_right hgap]
+  by_cases hi : Inner V n
+  · have hsp : ∀ t, spT S V (hold ψ M) z n t
+        = baseN V z n + t * (topT S V (hold ψ M) z n - baseN V z n) := fun t => by
+      unfold spT; exact ite_eq_left hi
+    rcases hgap.eq_or_lt with hJ | hJ
+    · exfalso
+      have hs : ∀ t, spT S V (hold ψ M) z n t = spT S V (hold ψ M) z n (z n 3) := fun t => by
+        rw [hsp, hsp, ← hJ]; ring
+      refine absurd h1 (not_lt.mpr (le_of_eq (sum_eq_zero fun k _ => ?_)))
+      have e : yInvT S om V (hold ψ M) z a n θ j k = (numsT S om V (hold ψ M) z).2 j k := by
+        unfold yInvT capThT iT; rw [hs θ]; simp
+      rw [e, sub_self, mul_zero]
+    · set Jn := topT S V (hold ψ M) z n - baseN V z n with hJn
+      have h2 : ∀ k, muT S om V (hold ψ M) z a j k
+            * (yInvT S om V (hold ψ M) z a n θ j k - (numsT S om V (hold ψ M) z).2 j k)
+          ≤ (if k = n then -((θ - z n 3) * Jn * (muT S om V (hold ψ M) z a j n
+              * xN V (hold ψ M) z a n j)) else 0)
+            + (θ - z n 3) * Jn * (if V.tr.par k = some n then
+              muT S om V (hold ψ M) z a j k * mIncT p om V (hold ψ M) z a lbar k j / V.bc else 0) :=
+          fun k => by
+        have hm := (muT_pos h hb j k).le
+        have e : yInvT S om V (hold ψ M) z a n θ j k - (numsT S om V (hold ψ M) z).2 j k
+            = (if k = n then xN V (hold ψ M) z a n j
+                * (iT S V (hold ψ M) z n - spT S V (hold ψ M) z n θ) else 0)
+              + if V.tr.par k = some n then
+                incT S om V (hold ψ M) z a j k (z k 2) (capThT S V (hold ψ M) z n θ)
+                  - incT S om V (hold ψ M) z a j k (z k 2) (capThT S V (hold ψ M) z n (z n 3))
+                else 0 := by
+          unfold yInvT; ring
+        rw [e, mul_add]
+        refine add_le_add (le_of_eq ?_) ?_
+        · by_cases hkn : k = n
+          · rw [ite_eq_left hkn, ite_eq_left hkn, hkn]; unfold iT; rw [hsp, hsp]; ring
+          · rw [ite_eq_right hkn, ite_eq_right hkn, mul_zero]
+        · by_cases hkn : V.tr.par k = some n
+          · rw [ite_eq_left hkn, ite_eq_left hkn]
+            refine (mul_le_mul_of_nonneg_left (incT_le h g hz hb hcap hkn hJ hθ j) hm).trans
+              (le_of_eq ?_)
+            ring
+          · rw [ite_eq_right hkn, ite_eq_right hkn, mul_zero, mul_zero]
+      have h3 := h1.trans_le (sum_le_sum fun k (_ : k ∈ univ) => h2 k)
+      rw [sum_add_distrib, sum_ite_eq' univ n, ite_eq_left (mem_univ n), ← mul_sum] at h3
+      refine h3.trans_le (le_of_eq ?_)
+      unfold dInvT; ring
+  · exfalso
+    have hs : ∀ t, spT S V (hold ψ M) z n t = 0 := fun t => by unfold spT; exact ite_eq_right hi
+    refine absurd h1 (not_lt.mpr (le_of_eq (sum_eq_zero fun k _ => ?_)))
+    have e : yInvT S om V (hold ψ M) z a n θ j k = (numsT S om V (hold ψ M) z).2 j k := by
+      unfold yInvT iT
+      rw [hs, hs, ite_eq_right (fun hk => hi ⟨k, hk⟩)]; simp
+    rw [e, sub_self, mul_zero]
+
+end Gains
+
+/-! ## From slopes to ballots -/
+
+/-- **The ballots through their slopes**, as in `CompleteLoopVoteTree.Slopes`. -/
+structure SlopesT [Fintype Nd] (T : Tech) (p om lbar : ℝ) (V : VTree Nd I κ J) (ρ : Nd → ℝ → ℝ)
+    (z : Plan Nd) (a : I → Nd → ℝ) : Prop where
+  split_up : ∀ n G, VotingPower.Decisive (V.rule.weights (xN V ρ z a n)) V.rule.quota G →
+    (∀ i ∈ G, 0 < dSplitT T p om V ρ z a n i) → z n 2 = V.thi
+  split_down : ∀ n G, VotingPower.Decisive (V.rule.weights (xN V ρ z a n)) V.rule.quota G →
+    (∀ i ∈ G, dSplitT T p om V ρ z a n i < 0) → z n 2 = V.tlo
+  invest_up : ∀ n G, VotingPower.Decisive (V.rule.weights (xN V ρ z a n)) V.rule.quota G →
+    (∀ i ∈ G, 0 < dInvT T p om V ρ z a lbar n i) → z n 3 = 1
+  invest_down : ∀ n G, VotingPower.Decisive (V.rule.weights (xN V ρ z a n)) V.rule.quota G →
+    (∀ i ∈ G, dInvT T p om V ρ z a lbar n i < 0) → z n 3 = 0
+
+theorem voteEqT_of_slopes [Fintype Nd] {V : VTree Nd I κ J} {lbar M ch MM p om : ℝ} {ψ : Nd → ℝ}
+    (h : VHypT V lbar M ch ψ) (g : Moves V p om) (hℓ : ∀ j, 0 < V.ℓ j) {z : Plan Nd}
+    (hz : z ∈ ZBox V MM ch) {a : I → Nd → ℝ}
+    (hb : ∀ j, BestN (frame V fun j => crraUtility (V.σ j)) (V.σ j)
+      (numsT (simV V p lbar) om V (hold ψ M) z).1 (numsT (simV V p lbar) om V (hold ψ M) z).2 j (a j))
+    (hc : ∀ n, z n 0 = ∑ j, a j n) (hcap : ∀ n, z n 1 = capOutT (simV V p lbar) V (hold ψ M) z n)
+    (hs : SlopesT (simV V p lbar) p om lbar V (hold ψ M) z a) :
+    VoteEqT (simV V p lbar) om V (hold ψ M) z a := by
+  refine ⟨hb, hc, hcap, fun n => (hz n).2.2.1, fun n => (hz n).2.2.2, fun n τ hτ => ?_,
+    fun n θ hθ => ?_⟩
+  · rintro ⟨G, hG, hg⟩
+    exact ballot_of_slopes (decisive_nonempty h.quota (xN_nonneg' h hb n) hG) hτ
+      (h.lam_nonneg n) (hs.split_up n G hG) (hs.split_down n G hG)
+      fun i hi => splitT_gain h g hz hb hℓ hτ (hg i hi)
+  · rintro ⟨G, hG, hg⟩
+    exact ballot_of_slopes (decisive_nonempty h.quota (xN_nonneg' h hb n) hG) hθ
+      (le_max_left _ _) (hs.invest_up n G hG) (hs.invest_down n G hG)
+      fun i hi => investT_gain h g hz hb hcap hθ (hg i hi)
+
+/-! ## Continuity on the box -/
+
+section Cont
+
+variable [Fintype Nd] {V : VTree Nd I κ J} {lbar M ch MM p om : ℝ} {ψ : Nd → ℝ}
+
+omit [Fintype Nd] in
+theorem tauN_cont (n : Nd) {S : Set (Plan Nd)} : ContinuousOn (fun z => tauN V z n) S :=
+  (continuousOn_const.sub (zc n 2)).mul continuousOn_const
+
+variable (h : VHypT V lbar M ch ψ) (g : Moves V p om)
+include h g
+
+omit [Fintype Nd] h in
+theorem ph_cont (n : Nd) {S : Set (Plan Nd)} :
+    ContinuousOn (fun z => ph p V.prod.ω (tb V lbar) (tauN V z n)) S :=
+  ((continuousOn_const.sub (tauN_cont n)).div_const _).rpow_const fun _ _ => Or.inr g.p_pos.le
+
+omit [Fintype Nd] in
+theorem yT_cont (n : Nd) :
+    ContinuousOn (fun z => yT (simV V p lbar) V (hold ψ M) z n) (ZBox V MM ch) :=
+  (ph_cont g n).mul (yN_cont h n)
+
+omit [Fintype Nd] in
+theorem rT_cont (n : Nd) :
+    ContinuousOn (fun z => rT (simV V p lbar) V (hold ψ M) z n) (ZBox V MM ch) :=
+  (continuousOn_const.mul (yT_cont h g n)).sub (continuousOn_const.mul
+    ((h.mreg.D_cont.comp (kN_cont n) fun z _ => kN_pos h z n).inf (cap_cont n)))
+
+omit [Fintype Nd] in
+theorem topT_cont (n : Nd) :
+    ContinuousOn (fun z => topT (simV V p lbar) V (hold ψ M) z n) (ZBox V MM ch) :=
+  (rT_cont h g n).inf (continuousOn_const.mul (continuousOn_const.sup
+    ((h.mreg.D_cont.comp (hold_cont n 0) fun _ _ => hold_pos h n _).sub
+      (continuousOn_const.mul (cap_cont n)))))
+
+omit [Fintype Nd] in
+theorem iT_cont (n : Nd) :
+    ContinuousOn (fun z => iT (simV V p lbar) V (hold ψ M) z n) (ZBox V MM ch) := by
+  unfold iT spT
+  by_cases hi : Inner V n
+  · simp only [ite_eq_left hi]
+    exact (baseN_cont n).add ((zc n 3).mul ((topT_cont h g n).sub (baseN_cont n)))
+  · simp only [ite_eq_right hi]
+    exact continuousOn_const
+
+omit [Fintype Nd] in
+theorem capOutT_cont (n : Nd) :
+    ContinuousOn (fun z => capOutT (simV V p lbar) V (hold ψ M) z n) (ZBox V MM ch) := by
+  unfold capOutT
+  by_cases hi : Inner V n
+  · simp only [ite_eq_left hi]
+    exact (continuousOn_const.mul (cap_cont n)).add ((iT_cont h g n).div_const _)
+  · simp only [ite_eq_right hi]
+    exact continuousOn_const
+
+omit [Fintype Nd] in
+theorem numsT_cont :
+    ContinuousOn (fun z => numsT (simV V p lbar) om V (hold ψ M) z) (ZBox V MM ch) := by
+  refine (continuousOn_pi.mpr fun n => ContinuousOn.div ?_ (kN_cont n) fun z _ =>
+    (kN_pos h z n).ne').prodMk (continuousOn_pi.mpr fun _ => continuousOn_pi.mpr fun n =>
+      continuousOn_const.mul (continuousOn_const.mul ((continuousOn_const.sub (tauN_cont n)).mul
+        (yT_cont h g n))))
+  exact (((continuousOn_const.sub ((zc n 2).mul continuousOn_const)).mul (yT_cont h g n)).add
+    ((rT_cont h g n).sub (iT_cont h g n))).add (continuousOn_const.mul (kN_cont n))
+
+variable {a : Plan Nd → I → Nd → ℝ}
+  (ha : ∀ j n, ContinuousOn (fun z => a z j n) (ZBox V MM ch))
+include ha
+
+omit [Fintype Nd] in
+theorem mIncT_cont (k : Nd) (j : I) :
+    ContinuousOn (fun z => mIncT p om V (hold ψ M) z (a z) lbar k j) (ZBox V MM ch) := by
+  have hm : ContinuousOn (fun z => mpcT p V (hold ψ M) z lbar k) (ZBox V MM ch) :=
+    (ph_cont g k).mul (mpc_cont (MM := MM) h k)
+  exact ((xN_cont h ha k j).mul (((continuousOn_const.sub ((zc k 2).mul continuousOn_const)).mul
+    hm).add ((continuousOn_const.mul hm).sub continuousOn_const))).add
+      (continuousOn_const.mul (continuousOn_const.mul ((continuousOn_const.sub (tauN_cont k)).mul hm)))
+
+variable (hpos : ∀ z ∈ ZBox V MM ch, ∀ j n, 0 < cN (frame V fun j => crraUtility (V.σ j))
+  (numsT (simV V p lbar) om V (hold ψ M) z).1 (numsT (simV V p lbar) om V (hold ψ M) z).2 j (a z j) n)
+include hpos
+
+omit [Fintype Nd] in
+theorem muT_cont (j : I) (n : Nd) :
+    ContinuousOn (fun z => muT (simV V p lbar) om V (hold ψ M) z (a z) j n) (ZBox V MM ch) := by
+  have h1 : ContinuousOn (fun z => (numsT (simV V p lbar) om V (hold ψ M) z).1 n) (ZBox V MM ch) :=
+    continuousOn_pi.mp (numsT_cont h g).fst n
+  have h2 : ContinuousOn (fun z => (numsT (simV V p lbar) om V (hold ψ M) z).2 j n)
+      (ZBox V MM ch) := continuousOn_pi.mp (continuousOn_pi.mp (numsT_cont h g).snd j) n
+  exact continuousOn_const.mul ((((h1.mul (ain_cont ha j n)).add h2).sub (ha j n)).rpow_const
+    fun z hz => Or.inl (hpos z hz j n).ne')
+
+omit [Fintype Nd] in
+theorem dSplitT_cont (n : Nd) (j : I) :
+    ContinuousOn (fun z => dSplitT (simV V p lbar) p om V (hold ψ M) z (a z) n j)
+      (ZBox V MM ch) := by
+  have hx := xN_cont h ha n j
+  exact (muT_cont h g ha hpos j n).mul ((continuousOn_const.mul (hx.mul continuousOn_const)).sub
+    (continuousOn_const.mul ((hx.sub continuousOn_const).mul (continuousOn_const.sub (tauN_cont n)))))
+
+theorem dInvT_cont (n : Nd) (j : I) :
+    ContinuousOn (fun z => dInvT (simV V p lbar) p om V (hold ψ M) z (a z) lbar n j)
+      (ZBox V MM ch) := by
+  classical
+  unfold dInvT
+  refine ((muT_cont h g ha hpos j n).mul (xN_cont h ha n j)).neg.add
+    (continuousOn_finsetSum _ fun k _ => ?_)
+  by_cases hk : V.tr.par k = some n
+  · simp only [ite_eq_left hk]
+    exact ((muT_cont h g ha hpos j k).mul (mIncT_cont h g ha k j)).div_const _
+  · simp only [ite_eq_right hk]
+    exact continuousOn_const
+
+end Cont
+
+/-! ## Existence under the reading -/
+
+section Exists
+
+variable [Fintype Nd] {V : VTree Nd I κ J} {lbar M ch p om : ℝ} {ψ : Nd → ℝ}
+
+/-- One step: households choose claims, capacity is built, and each ballot
+moves toward the side with more votes. -/
+noncomputable def stepT (T : Tech) (p om lbar : ℝ) (V : VTree Nd I κ J) (ρ : Nd → ℝ → ℝ)
+    (a : Plan Nd → I → Nd → ℝ) (N : ℕ) (z : Plan Nd) : Plan Nd := fun n =>
+  ![∑ j, a z j n, capOutT T V ρ z n,
+    clamp V.tlo V.thi (z n 2 + ∑ j, V.rule.weights (xN V ρ z (a z) n) j
+      * sg N (dSplitT T p om V ρ z (a z) n j)),
+    clamp 0 1 (z n 3 + ∑ j, V.rule.weights (xN V ρ z (a z) n) j
+      * sg N (dInvT T p om V ρ z (a z) lbar n j))]
+
+/-- **A vote equilibrium when the split moves hours, under the reading
+(PROVED).** -/
+theorem heldT_exists [Nonempty Nd] (h : VHypT V lbar M ch ψ) (g : Moves V p om)
+    (hℓ : ∀ j, 0 < V.ℓ j) :
+    ∃ MM z a, z ∈ ZBox V MM ch ∧ VoteEqT (simV V p lbar) om V (hold ψ M) z a := by
+  classical
+  obtain ⟨mm, hmm, hm⟩ := exists_pos_le (kFl V ψ) (kFl_pos h)
+  obtain ⟨δ, Λ, ybar, hδ, hy, H⟩ := houseT h g hℓ
+  have hF := full_pos h g
+  have hαγ : 0 < V.prod.α + V.prod.γ := add_pos h.mreg.α_pos h.mreg.γ_pos
+  have hRb : 0 ≤ RbT V p lbar mm M :=
+    add_nonneg (div_nonneg (mul_nonneg hαγ.le hF.le) hmm.le) zero_le_one
+  have hYb : 0 ≤ YbT V p om lbar M :=
+    mul_nonneg g.om_pos.le (mul_nonneg h.mreg.ω_pos.le hF.le)
+  set S := simV V p lbar with hS
+  set E := frame V fun j => flat (V.σ j) δ with hE
+  set MM := topM E (RbT V p lbar mm M) (YbT V p om lbar M) with hMM
+  have hnum : ∀ {z}, z ∈ ZBox V MM ch → numsT S om V (hold ψ M) z ∈ Num Nd I ybar _ _ := fun hz =>
+    numsT_mem h g hmm hm hy hz
+  set a : Plan Nd → I → Nd → ℝ := fun z j => clm H.u_cont (numsT S om V (hold ψ M) z) j with hadef
+  have ha : ∀ j n, ContinuousOn (fun z => a z j n) (ZBox V MM ch) := fun j n =>
+    (clm_cont H hRb hYb j n).comp (numsT_cont h g) fun z hz => hnum hz
+  have hbest : ∀ z ∈ ZBox V MM ch, ∀ j, BestN (frame V fun j => crraUtility (V.σ j)) (V.σ j)
+      (numsT S om V (hold ψ M) z).1 (numsT S om V (hold ψ M) z).2 j (a z j) := fun z hz j =>
+    clm_bestN H hδ h.kap_open (fun j => one_pos.trans (h.σ_gt_one j))
+      (fun j => (h.σ_gt_one j).ne') (fun _ => rfl) (hnum hz) hRb hYb j
+  have hpos : ∀ z ∈ ZBox V MM ch, ∀ j n, 0 < cN (frame V fun j => crraUtility (V.σ j))
+      (numsT S om V (hold ψ M) z).1 (numsT S om V (hold ψ M) z).2 j (a z j) n := fun z hz j =>
+    (hbest z hz j).2.1
+  have hx : ∀ z ∈ ZBox V MM ch, ∀ n j, 0 ≤ xN V (hold ψ M) z (a z) n j := fun z hz n j =>
+    xN_nonneg' h (hbest z hz) n j
+  have hwc : ∀ n j, ContinuousOn (fun z => V.rule.weights (xN V (hold ψ M) z (a z) n) j)
+      (ZBox V MM ch) := fun n j =>
+    (h.weights_cont j).comp_continuousOn (continuousOn_pi.mpr fun i => xN_cont h ha n i)
+  have hcl : ∀ lo hi : ℝ, Continuous (clamp lo hi) := fun lo hi =>
+    continuous_const.max (continuous_const.min continuous_id)
+  have hstep : ∀ N n i, ContinuousOn (fun z => stepT S p om lbar V (hold ψ M) a N z n i)
+      (ZBox V MM ch) := by
+    intro N n i
+    fin_cases i
+    · exact continuousOn_finsetSum _ fun j _ => ha j n
+    · exact capOutT_cont h g n
+    · exact (hcl _ _).comp_continuousOn ((zc n 2).add (continuousOn_finsetSum _ fun j _ =>
+        (hwc n j).mul ((sg_cont N).comp_continuousOn (dSplitT_cont h g ha hpos n j))))
+    · exact (hcl _ _).comp_continuousOn ((zc n 3).add (continuousOn_finsetSum _ fun j _ =>
+        (hwc n j).mul ((sg_cont N).comp_continuousOn (dInvT_cont h g ha hpos n j))))
+  have hmaps : ∀ N, ∀ z ∈ ZBox V MM ch, stepT S p om lbar V (hold ψ M) a N z ∈ ZBox V MM ch := by
+    intro N z hz n
+    exact ⟨⟨sum_nonneg fun j _ => clm_nonneg H (hnum hz) hRb hYb j n,
+      clm_sum_le H (hnum hz) hRb hYb n⟩, capOutT_mem h g hz n, clamp_mem h.tlo_le _,
+      clamp_mem zero_le_one _⟩
+  have hcomp : IsCompact (ZBox V MM ch) := by
+    rw [zbox_eq]; exact isCompact_univ_pi fun _ => isCompact_univ_pi fun _ => isCompact_Icc
+  have hconv : Convex ℝ (ZBox V MM ch) := by
+    rw [zbox_eq]; exact convex_pi fun _ _ => convex_pi fun _ _ => convex_Icc _ _
+  have hMM0 : 0 ≤ MM := add_nonneg H.K0_nonneg
+    (sum_nonneg fun n _ => Btop_nonneg hRb hYb H.K0_nonneg _)
+  have hne : (ZBox V MM ch).Nonempty := ⟨fun n => ![0, V.cl n, V.tlo, 0], fun n =>
+    ⟨⟨le_rfl, hMM0⟩, ⟨le_rfl, h.cl_le n⟩, ⟨le_rfl, h.tlo_le⟩, le_rfl, zero_le_one⟩⟩
+  have hfix : ∀ N, ∃ z ∈ ZBox V MM ch, stepT S p om lbar V (hold ψ M) a N z = z := by
+    intro N
+    obtain ⟨x, hx⟩ := FixedPointToolkit.brouwer_interface (ZBox V MM ch) hconv hcomp hne
+      ⟨fun z => ⟨stepT S p om lbar V (hold ψ M) a N z, hmaps N z z.2⟩,
+        ((continuousOn_iff_continuous_domRestrict.mp
+          (continuousOn_pi.mpr fun n => continuousOn_pi.mpr fun i => hstep N n i))).subtype_mk _⟩
+    exact ⟨x, x.2, congrArg Subtype.val hx⟩
+  choose w hw hwf using hfix
+  obtain ⟨z, hz, φ, hφ, hlim⟩ := hcomp.tendsto_subseq hw
+  have lim : ∀ {f : Plan Nd → ℝ}, ContinuousOn f (ZBox V MM ch) →
+      Tendsto (fun n => f (w (φ n))) atTop (𝓝 (f z)) := fun hf =>
+    (hf z hz).tendsto.comp (tendsto_nhdsWithin_iff.mpr ⟨hlim, Eventually.of_forall fun n => hw _⟩)
+  have pass : ∀ (n : Nd) (i : Fin 4) {f : Plan Nd → ℝ}, ContinuousOn f (ZBox V MM ch) →
+      (∀ N, w N n i = f (w N)) → z n i = f z := fun n i f hf he =>
+    tendsto_nhds_unique (lim (zc n i)) ((lim hf).congr fun N => (he (φ N)).symm)
+  have e0 : ∀ n, z n 0 = ∑ j, a z j n := fun n =>
+    pass n 0 (continuousOn_finsetSum _ fun j _ => ha j n) fun N =>
+      (congrFun (congrFun (hwf N) n) 0).symm
+  have e1 : ∀ n, z n 1 = capOutT S V (hold ψ M) z n := fun n =>
+    pass n 1 (capOutT_cont h g n) fun N => (congrFun (congrFun (hwf N) n) 1).symm
+  have hsp := fun n G => slopes_limit (N := φ) hφ.tendsto_atTop V.rule h.quota h.tlo_le
+      (lim (zc n 2)) (hz n).2.2.1 (x := fun N => xN V (hold ψ M) (w (φ N)) (a (w (φ N))) n)
+      (fun N j => hx _ (hw _) n j) (hx z hz n) (fun j => lim (hwc n j))
+      (d := fun N j => dSplitT S p om V (hold ψ M) (w (φ N)) (a (w (φ N))) n j)
+      (d0 := dSplitT S p om V (hold ψ M) z (a z) n) (fun j => lim (dSplitT_cont h g ha hpos n j))
+      (Eventually.of_forall fun N => (congrFun (congrFun (hwf (φ N)) n) 2).symm) (G := G)
+  have hin := fun n G => slopes_limit (N := φ) hφ.tendsto_atTop V.rule h.quota zero_le_one
+      (lim (zc n 3)) (hz n).2.2.2 (x := fun N => xN V (hold ψ M) (w (φ N)) (a (w (φ N))) n)
+      (fun N j => hx _ (hw _) n j) (hx z hz n) (fun j => lim (hwc n j))
+      (d := fun N j => dInvT S p om V (hold ψ M) (w (φ N)) (a (w (φ N))) lbar n j)
+      (d0 := dInvT S p om V (hold ψ M) z (a z) lbar n) (fun j => lim (dInvT_cont h g ha hpos n j))
+      (Eventually.of_forall fun N => (congrFun (congrFun (hwf (φ N)) n) 3).symm) (G := G)
+  have hs : SlopesT S p om lbar V (hold ψ M) z (a z) :=
+    ⟨fun n G hG => (hsp n G hG).1, fun n G hG => (hsp n G hG).2,
+      fun n G hG => (hin n G hG).1, fun n G hG => (hin n G hG).2⟩
+  exact ⟨MM, z, a z, hz, voteEqT_of_slopes h g hℓ hz (hbest z hz) e0 e1 hs⟩
+
+end Exists
+
+end CompleteLoopHoursVoteTree
