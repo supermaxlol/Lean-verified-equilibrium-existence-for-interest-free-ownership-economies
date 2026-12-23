@@ -3,7 +3,8 @@ Copyright (c) 2026 Shehzad Ahmed. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Author: Shehzad Ahmed
 -/
-import CompleteLoopVoteTree
+import CompleteLoopVoteTreeChain
+import CompleteLoopVoteHours
 import CompleteLoopNodeRange
 
 /-!
@@ -178,57 +179,6 @@ section Range
 
 variable {Nd : Type*} {V : VTree Nd I κ J} {lbar M ch : ℝ} {ψ : Nd → ℝ}
 
-/-- In a vote equilibrium capacity stays above its floor. -/
-theorem cap_ge [Fintype Nd] (h : VHypT V lbar M ch ψ) {z : Plan Nd}
-    {a : I → Nd → ℝ} (hv : VoteEq V (hold ψ M) z a) :
-    ∃ MM, z ∈ ZBox V MM ch := by
-  classical
-  have h0 : ∀ n, 0 ≤ z n 0 := fun n => by
-    rw [hv.clear n]; exact sum_nonneg fun j _ => ((hv.best j).1 n).1
-  have hMM : ∀ n, z n 0 ≤ ∑ n, z n 0 := fun n =>
-    single_le_sum (f := fun n => z n 0) (fun i _ => h0 i) (mem_univ n)
-  set MM := ∑ n, z n 0
-  -- hold capacity at its floor except at one node, the parent
-  have key : ∀ n, (∀ i, V.tr.par n = some i → V.cl i ≤ z i 1 ∧ z i 1 ≤ ch) →
-      V.cl n ≤ z n 1 ∧ z n 1 ≤ ch := by
-    intro n hpar
-    set z' : Plan Nd := fun k => if V.tr.par n = some k then z k else ![z k 0, V.cl k, z k 2, z k 3]
-      with hz'
-    have e0 : ∀ k, z' k 0 = z k 0 := fun k => by rw [hz']; dsimp only; split_ifs <;> rfl
-    have e2 : ∀ k, z' k 2 = z k 2 := fun k => by rw [hz']; dsimp only; split_ifs <;> rfl
-    have e3 : ∀ k, z' k 3 = z k 3 := fun k => by rw [hz']; dsimp only; split_ifs <;> rfl
-    have hbox : z' ∈ ZBox V MM ch := fun k => by
-      refine ⟨by rw [e0]; exact ⟨h0 k, hMM k⟩, ?_, by rw [e2]; exact hv.split_mem k,
-        by rw [e3]; exact hv.share_mem k⟩
-      by_cases hk : V.tr.par n = some k
-      · have : z' k 1 = z k 1 := by rw [hz']; dsimp only; rw [ite_eq_left hk]
-        rw [this]; exact hpar k hk
-      · have : z' k 1 = V.cl k := by rw [hz']; dsimp only; rw [ite_eq_right hk]; rfl
-        rw [this]; exact ⟨le_rfl, h.cl_le k⟩
-    have hcap : cap V z' n = cap V z n := by
-      unfold cap
-      rcases hp : V.tr.par n with _ | i
-      · rfl
-      · show z' i 1 = z i 1
-        rw [hz']; dsimp only; rw [ite_eq_left hp]
-    have hk : kN V (hold ψ M) z' n = kN V (hold ψ M) z n := by
-      unfold kN
-      rcases hp : V.tr.par n with _ | i
-      · rfl
-      · show hold ψ M i (z' i 0) = _
-        rw [e0]
-    have hout : capOut V (hold ψ M) z' n = capOut V (hold ψ M) z n := by
-      unfold capOut iN spN topN baseN rnN
-      rw [hcap, hk, e0, e3]
-    have := capOut_mem h hbox n
-    rw [hout, ← hv.build n] at this
-    exact this
-  refine ⟨MM, fun n => ⟨⟨h0 n, hMM n⟩, ?_, hv.split_mem n, hv.share_mem n⟩⟩
-  refine Tree.induction V.tr (fun n => z n 1 ∈ Set.Icc (V.cl n) ch) (fun n hn => ?_)
-    (fun n i hn ih => ?_) n
-  · exact key n fun i hi => by rw [hn] at hi; cases hi
-  · exact key n fun i' hi => by rw [hn] at hi; cases hi; exact ih
-
 /-- The capital that the votes read is the capital of the general result. -/
 theorem read_eq (h : VHypT V lbar M ch ψ) {z : Plan Nd} {a : I → Nd → ℝ}
     (hc : ∀ n, z n 0 = ∑ j, a j n) (n : Nd) :
@@ -279,7 +229,7 @@ theorem votes_range [Nonempty I] {D : VData I κ J} {lbar q : ℝ} (b : Base D l
     b.ℓ_pos b.top.zero b.top.inf k
   refine ⟨m1, M, h1, h2, h3, fun m hm hmm Nd _ _ V ch hV h hrow hsum hroot hcl z a hv n hn => ?_⟩
   subst hV
-  obtain ⟨MM, hz⟩ := cap_ge h hv
+  obtain ⟨MM, hz⟩ := CompleteLoopVoteTreeChain.in_box h hv
   have hread := read_eq h hv.clear
   have hψ : ∀ n, m * (1 - V.P.δ) ^ k ≤ m * (1 - V.P.δ) ^ row V.tr V.kap n := fun n =>
     mul_le_mul_of_nonneg_left (pow_le_pow_of_le_one hd.le hd1 (hrow n)) hm.le

@@ -37,6 +37,9 @@ structure VData (I κ J : Type*) [Fintype I] [DecidableEq I] [Fintype κ] [Finty
   σ : I → ℝ
   ℓ : I → ℝ
   prod : Mkt
+  /-- What the hours that household `j` works cost it in goods, at capacity
+  `C` and capital `K`. It is zero when hours are fixed. -/
+  work : I → ℝ → ℝ → ℝ
   dc : ℝ
   bc : ℝ
   tlo : ℝ
@@ -226,6 +229,12 @@ structure VHypT (V : VTree Nd I κ J) (lbar M ch : ℝ) (ψ : Nd → ℝ) : Prop
   mreg : MktReg V.prod
   x0_nonneg : ∀ j, 0 ≤ V.x0 j
   x0_sum : ∑ j, V.x0 j = 1
+  /-- the cost of work is never negative -/
+  work_nonneg : ∀ j C K, 0 < C → 0 < K → 0 ≤ V.work j C K
+  /-- **No output is left over**: whatever part of output is not paid to
+  capital, compute or labour's net pay is the households' own cost of work -/
+  work_sum : ∀ C K, 0 < C → 0 < K →
+    ∑ j, V.work j C K = (1 - V.prod.α - V.prod.γ - V.prod.ω) * V.prod.Y C K
   σ_gt_one : ∀ j, 1 < V.σ j
   ℓ_pos : ∀ j, 0 < V.ℓ j
   ℓ_sum : ∑ j, V.ℓ j = 1
@@ -565,7 +574,7 @@ theorem house_hyp : ∃ δ Λ ybar : ℝ, 0 < δ ∧
   have hΛ : ∀ j, 1 / (V.σ j - 1) ≤ Λ := fun j =>
     single_le_sum (f := fun j => 1 / (V.σ j - 1))
       (fun i _ => (one_div_pos.mpr (sub_pos.mpr (h.σ_gt_one i))).le) (mem_univ j)
-  obtain ⟨d, hd0, hdy, hd⟩ := exists_low h.σ_gt_one hπ hy0 Λ
+  obtain ⟨d, hd0, hdy, -, hd⟩ := exists_low h.σ_gt_one hπ hy0 Λ hy0
   refine ⟨d, Λ, ybar, hd0, fun j n => hy (j, n), ?_⟩
   exact
     { π_pos := hπ

@@ -44,16 +44,23 @@ theorem owned_all (hx : ∑ j, V.x0 j = 1) (hv : VoteEq V plain z a) (n : Nd) :
 noncomputable def cons (V : VTree Nd I κ J) (z : Plan Nd) (a : I → Nd → ℝ) (j : I) (n : Nd) : ℝ :=
   cN (frame V fun j => crraUtility (V.σ j)) (nums V plain z).1 (nums V plain z).2 j (a j) n
 
-/-- **Goods balance at every node (PROVED).** Consumption, capital carried
-out, the voted investment in capacity, the levy, the running cost of the
-compute in use and the cost of work use up output and the undepreciated
-capital. The rent that is not invested is part of consumption or of capital
-carried out, so no goods are lost when compute is scarce. -/
+/-- The goods household `j` uses at a node. Its wages in `nums` are net of the
+cost of its work, so what it uses is `cons` and that cost. With fixed hours
+the cost is zero and this is its consumption. -/
+noncomputable def eats (V : VTree Nd I κ J) (z : Plan Nd) (a : I → Nd → ℝ) (j : I) (n : Nd) : ℝ :=
+  cons V z a j n + V.work j (cap V z n) (kN V plain z n)
+
+/-- **Goods balance at every node, with nothing left over (PROVED).** What the
+households use, the capital they carry out, the voted investment in capacity,
+the levy and the running cost of the compute in use are all of output and the
+undepreciated capital. The rent that is not invested is part of what
+households use or carry out, so no goods are lost when compute is scarce. -/
 theorem goods_vote (hx : ∑ j, V.x0 j = 1) (hℓ : ∑ j, V.ℓ j = 1) (hP : MktReg V.prod)
+    (hw : ∀ C K, 0 < C → 0 < K →
+      ∑ j, V.work j C K = (1 - V.prod.α - V.prod.γ - V.prod.ω) * V.prod.Y C K)
     (hv : VoteEq V plain z a) (n : Nd) (hK : 0 < kN V plain z n) (hC : 0 < cap V z n) :
-    ∑ j, cons V z a j n + z n 0 + iN V plain z n + V.lam n * yN V plain z n
+    ∑ j, eats V z a j n + z n 0 + iN V plain z n + V.lam n * yN V plain z n
         + V.prod.uc * min (V.prod.D (kN V plain z n)) (cap V z n)
-        + (1 - V.prod.α - V.prod.γ - V.prod.ω) * yN V plain z n
       = yN V plain z n + (1 - V.P.δ) * kN V plain z n := by
   have h1 : ∑ j, cons V z a j n = capI V plain z n + wgN V plain z n - z n 0 := by
     show ∑ j, (capI V plain z n / kN V plain z n
@@ -62,10 +69,25 @@ theorem goods_vote (hx : ∑ j, V.x0 j = 1) (hℓ : ∑ j, V.ℓ j = 1) (hP : Mk
       div_mul_cancel₀ _ hK.ne', hv.clear n]
   have h2 : rnN V plain z n = V.prod.γ * yN V plain z n
       - V.prod.uc * min (V.prod.D (kN V plain z n)) (cap V z n) := hP.rn_eq hC hK
-  rw [h1]
+  have h3 : ∑ j, V.work j (cap V z n) (kN V plain z n)
+      = (1 - V.prod.α - V.prod.γ - V.prod.ω) * yN V plain z n := hw _ _ hC hK
+  unfold eats
+  rw [sum_add_distrib, h1, h3]
   unfold capI wgN
   rw [h2]
   ring
+
+omit [Fintype Nd] in
+/-- **With fixed hours the shares have to add up (PROVED).** If no household
+has a cost of work, labour is paid all that capital and compute leave. -/
+theorem fixed_hours_shares (hP : MktReg V.prod)
+    (hw : ∀ C K, 0 < C → 0 < K →
+      ∑ j, V.work j C K = (1 - V.prod.α - V.prod.γ - V.prod.ω) * V.prod.Y C K)
+    (h0 : ∀ j C K, V.work j C K = 0) : V.prod.ω = 1 - V.prod.α - V.prod.γ := by
+  have h1 := hw 1 1 one_pos one_pos
+  simp only [h0, sum_const_zero] at h1
+  have h2 := (mul_eq_zero.mp h1.symm).resolve_right (hP.Y_pos one_pos one_pos).ne'
+  linarith
 
 /-- **At a closed node capital wears out (PROVED).** -/
 theorem closed_wears (hx : ∑ j, V.x0 j = 1) (hv : VoteEq V plain z a) {n : Nd}
@@ -141,37 +163,76 @@ end Split
 
 /-! ## The institution's tree -/
 
+section Dues
+
+variable (V : VTree Nd I κ J) (z : Plan Nd) (a : I → Nd → ℝ)
+
+/-- **What household `j` owes at a node**: the voted part of the levy falls on
+claims, by shares of capital, and the rest on work, by shares of labour. -/
+noncomputable def owes (n : Nd) (j : I) : ℝ :=
+  xN V plain z a n j * (z n 2 * (V.lam n * yN V plain z n))
+    + V.ℓ j * ((1 - z n 2) * (V.lam n * yN V plain z n))
+
+/-- Household `j`'s income at a node before the levy: its share of capital's
+part of output, of the rent that is not invested and of the undepreciated
+capital, and its wages net of the cost of its work. -/
+noncomputable def gross (n : Nd) (j : I) : ℝ :=
+  xN V plain z a n j * (V.prod.α * yN V plain z n + (rnN V plain z n - iN V plain z n)
+      + (1 - V.P.δ) * kN V plain z n)
+    + V.ℓ j * (V.prod.ω * yN V plain z n)
+
+variable {V z a}
+
+/-- What a household has at a node is its gross income less what it owes. -/
+theorem net_income {n : Nd} (hK : 0 < kN V plain z n) (j : I) :
+    (nums V plain z).1 n * ain (frame V fun j => crraUtility (V.σ j)) j (a j) n
+      + (nums V plain z).2 j n = gross V z a n j - owes V z a n j := by
+  have e : ain (frame V fun j => crraUtility (V.σ j)) j (a j) n
+      = xN V plain z a n j * kN V plain z n := (div_mul_cancel₀ _ hK.ne').symm
+  rw [e]
+  show capI V plain z n / kN V plain z n * (xN V plain z a n j * kN V plain z n)
+    + V.ℓ j * wgN V plain z n = _
+  have e2 : capI V plain z n / kN V plain z n * (xN V plain z a n j * kN V plain z n)
+      = xN V plain z a n j * capI V plain z n := by field_simp
+  rw [e2]
+  unfold gross owes capI wgN
+  ring
+
+end Dues
+
 section Inst
 
-variable {St : Type*} (e : St → Disturbance) (x0 : InstitutionalState) (f : LevyRule St)
-  (P : List St → St → ℝ) (T : ℕ)
+variable {St : Type*} (tr : CompleteLoopTree.Tree Nd) (hl : Nd → List St) (e : St → Disturbance)
+  (x0 : InstitutionalState) (f : LevyRule St) (P : List St → St → ℝ)
 
-/-- **The voting economy with the institution in it.** Its nodes are the
-histories of shocks that the law can produce. The levy rule sets how many
-units are raised at a node, and a unit costs the share `u` of output. A
-repair that failed closes financing. The households vote on who pays and on
-new capacity, above the floor `cl`. -/
-noncomputable def voteInst (D : VData I κ J) (u : ℝ) (cl : RHist P T → ℝ) : VTree (RHist P T) I κ J where
+/-- **The voting economy with the institution in it**, on a tree whose nodes
+stand for histories of shocks. The levy rule sets how many units are raised
+at a node, and a unit costs the share `u` of output. A repair that failed
+closes financing. The households vote on who pays and on new capacity, above
+the floor `cl`. -/
+noncomputable def voteOn (D : VData I κ J) (u : ℝ) (cl : Nd → ℝ) : VTree Nd I κ J where
   toVData := D
-  tr := reachTree P T
-  lam := fun n => nodeLevy e x0 f n.1 * u
-  kap := fun n => nodeKappa e x0 f n.1
-  pr := fun n => nodeProb P n.1
+  tr := tr
+  lam := fun n => levyAt e x0 f (hl n) * u
+  kap := fun n => switchAt e x0 f (hl n)
+  pr := fun n => histProb P (hl n)
   cl := cl
 
-variable {e x0 f P T} {D : VData I κ J} {u : ℝ}
+variable {tr hl e x0 f P} {D : VData I κ J} {u : ℝ}
 
 /-- **The economy's links at a node, with the votes.** -/
-structure VoteAt [Fintype (RHist P T)] (V : VTree (RHist P T) I κ J) (z : Plan (RHist P T))
-    (a : I → RHist P T → ℝ) (n : RHist P T) : Prop where
+structure VoteAt [Fintype Nd] (V : VTree Nd I κ J) (z : Plan Nd) (a : I → Nd → ℝ) (n : Nd) :
+    Prop where
   /-- Capital is owned: the claims brought in add up to it. -/
   owned : 0 < kN V plain z n ∧
     ∑ j, ain (frame V fun j => crraUtility (V.σ j)) j (a j) n = kN V plain z n
-  /-- Contracts: capital and labour pay the levy in the voted split, and what
-  is left for each is positive. -/
-  dues : z n 2 * V.lam n * yN V plain z n + (1 - z n 2) * V.lam n * yN V plain z n
-      = V.lam n * yN V plain z n ∧
-    0 < V.prod.α - z n 2 * V.lam n ∧ 0 < wgN V plain z n
+  /-- Contracts: what each household owes, adding up to the levy, out of its
+  gross income. -/
+  dues : (∀ j, 0 ≤ owes V z a n j) ∧ ∑ j, owes V z a n j = V.lam n * yN V plain z n ∧
+    ∀ j, (nums V plain z).1 n * ain (frame V fun j => crraUtility (V.σ j)) j (a j) n
+      + (nums V plain z).2 j n = gross V z a n j - owes V z a n j
+  /-- What is left of capital's part and of wages is positive. -/
+  covers : 0 < V.prod.α - z n 2 * V.lam n ∧ 0 < wgN V plain z n
   /-- Production: compute earns a rent exactly when capacity is short. -/
   compute : 0 ≤ rnN V plain z n ∧
     (0 < rnN V plain z n ↔ cap V z n < V.prod.D (kN V plain z n))
@@ -189,16 +250,18 @@ structure VoteAt [Fintype (RHist P T)] (V : VTree (RHist P T) I κ J) (z : Plan 
   or another investment share. -/
   votes : (∀ τ ∈ Set.Icc V.tlo V.thi, ¬ Moves V plain z a n (ySplit V plain z a n τ)) ∧
     ∀ θ ∈ Set.Icc (0 : ℝ) 1, ¬ Moves V plain z a n (yInv V plain z a n θ)
-  /-- Settlement: goods balance. -/
-  goods : ∑ j, cons V z a j n + z n 0 + iN V plain z n + V.lam n * yN V plain z n
+  /-- Settlement: goods balance, and no term is left over. What a household
+  uses is its consumption and the cost of the hours it works. -/
+  goods : ∑ j, eats V z a j n + z n 0 + iN V plain z n + V.lam n * yN V plain z n
       + V.prod.uc * min (V.prod.D (kN V plain z n)) (cap V z n)
-      + (1 - V.prod.α - V.prod.γ - V.prod.ω) * yN V plain z n
     = yN V plain z n + (1 - V.P.δ) * kN V plain z n
 
-/-- What a failed repair leaves in the voting economy. -/
-def VoteClosed [Fintype (RHist P T)] (V : VTree (RHist P T) I κ J) (z : Plan (RHist P T))
-    (a : I → RHist P T → ℝ) (n : RHist P T) : Prop :=
-  ¬ InstitutionalViability (stateAt e x0 f (nodeList n.1)) ∧
+/-- **What a failed repair leaves in the voting economy.** The institution is
+outside its viable set, no household carries out more than the worn part of
+what it brought in, and capital wears out. -/
+def VoteClosed (x0 : InstitutionalState) (e : St → Disturbance) (f : LevyRule St)
+    (hl : Nd → List St) (V : VTree Nd I κ J) (z : Plan Nd) (a : I → Nd → ℝ) (n : Nd) : Prop :=
+  ¬ InstitutionalViability (stateAt e x0 f (hl n)) ∧
   (∀ j, a j n ≤ (1 - V.P.δ) * ain (frame V fun j => crraUtility (V.σ j)) j (a j) n) ∧
   z n 0 ≤ (1 - V.P.δ) * kN V plain z n
 
@@ -257,62 +320,135 @@ end Band
 
 section Chain
 
-variable [DecidableEq J] {St : Type*} [Fintype St] {e : St → Disturbance}
-  {x0 : InstitutionalState} {f : LevyRule St} {P : List St → St → ℝ} {T : ℕ} {D : VData I κ J}
-  {u : ℝ} {cl : RHist P T → ℝ} [Fintype (RHist P T)] [DecidableEq (RHist P T)] {lbar M ch : ℝ} {ψ : RHist P T → ℝ}
+variable [Fintype Nd] {St : Type*} {tr : CompleteLoopTree.Tree Nd} {hl : Nd → List St}
+  {e : St → Disturbance} {x0 : InstitutionalState} {f : LevyRule St} {P : List St → St → ℝ}
+  {D : VData I κ J} {u : ℝ} {cl : Nd → ℝ} {lbar M ch : ℝ} {ψ : Nd → ℝ}
 
-omit [DecidableEq J] in
-/-- **The milestone chain at every node, with the votes in it (PARTIAL).**
-Take any vote equilibrium on the tree of shocks whose capital stays in the
-band. Households do best against the chances of failure. At every node the
-economy's links hold: ownership, the levy in its voted split, compute's rent,
-income, saving, investment paid from the rent and building capacity, both
-ballots unbeaten, and goods that balance. The shock, the levy and the repair
-link every node to its parent. The institution's links hold exactly where
-financing is open. Where it is closed, claims fall and capital wears out.
-What keeps this partial is the band, which is assumed here. -/
-theorem vote_chain (hx0 : InstitutionalViability x0) (hP0 : ∀ h s, 0 ≤ P h s)
-    (hP1 : ∀ h, ∑ s, P h s = 1) (h : VHypT (voteInst e x0 f P T D u cl) lbar M ch ψ)
-    {z : Plan (RHist P T)} {a : I → RHist P T → ℝ}
-    (hv : VoteEq (voteInst e x0 f P T D u cl) plain z a)
-    (hr : ∀ n, Inner (voteInst e x0 f P T D u cl) n → ψ n ≤ z n 0 ∧ z n 0 ≤ M) :
-    ProbWeights (frame (voteInst e x0 f P T D u cl) fun j => crraUtility (D.σ j)) D.P.β
-      (fun n => nodeProb P n.1) ∧
-    (∀ j, BestN (frame (voteInst e x0 f P T D u cl) fun j => crraUtility (D.σ j)) (D.σ j)
-      (nums (voteInst e x0 f P T D u cl) plain z).1 (nums (voteInst e x0 f P T D u cl) plain z).2 j
-      (a j)) ∧
-    ∀ n, VoteAt (voteInst e x0 f P T D u cl) z a n ∧ EventAt e x0 f P T n ∧
-      (NodeOpen e x0 f n.1 ↔ InstAt x0 (stateAt e x0 f (nodeList n.1))) ∧
-      (¬ NodeOpen e x0 f n.1 →
-        VoteClosed (e := e) (x0 := x0) (f := f) (voteInst e x0 f P T D u cl) z a n) := by
+/-- **The economy's links hold at every node (PARTIAL: the band is assumed).**
+This does not use the institution. -/
+theorem vote_at {V : VTree Nd I κ J} (h : VHypT V lbar M ch ψ) {z : Plan Nd} {a : I → Nd → ℝ}
+    (hv : VoteEq V plain z a) (hr : ∀ n, Inner V n → ψ n ≤ z n 0 ∧ z n 0 ≤ M) (n : Nd) :
+    VoteAt V z a n := by
   obtain ⟨MM, hz⟩ := in_box h ((voteEq_hold_iff hr).1.mpr hv)
-  have ek := kN_plain (V := voteInst e x0 f P T D u cl) hr
-  have es := spN_plain (V := voteInst e x0 f P T D u cl) hr
-  refine ⟨reach_weights hP0 hP1 rfl h.reg.β_pos fun j n => rfl, hv.best, fun n => ?_⟩
-  have hK : 0 < kN (voteInst e x0 f P T D u cl) plain z n := by rw [← ek]; exact kN_pos h z n
+  have ek := kN_plain (V := V) hr
+  have es := spN_plain (V := V) hr
+  have hK : 0 < kN V plain z n := by rw [← ek]; exact kN_pos h z n
   have hC := cap_pos h hz n
   have hin := owned_all h.x0_sum hv n
-  have hY : 0 < yN (voteInst e x0 f P T D u cl) plain z n := h.mreg.Y_pos hC hK
+  have hY : 0 < yN V plain z n := h.mreg.Y_pos hC hK
   obtain ⟨-, -, hα, hω⟩ := split_pos h hz n
   have hsp := spN_bounds h hz n (hz n).2.2.2
   rw [es] at hsp
-  have hrn : rnN (voteInst e x0 f P T D u cl) (hold ψ M) z n
-      = rnN (voteInst e x0 f P T D u cl) plain z n := by unfold rnN; rw [ek]
+  have hrn : rnN V (hold ψ M) z n = rnN V plain z n := by unfold rnN; rw [ek]
   rw [hrn] at hsp
-  refine ⟨⟨⟨hK, hin⟩, ⟨by ring, hα, mul_pos hω hY⟩, ⟨h.mreg.rn_nonneg hC hK, h.mreg.rn_pos_iff hC hK⟩,
-    ?_, fun j => ⟨((hv.best j).1 n).1, (hv.best j).2.1 n⟩, hv.clear n,
+  have hx : ∑ j, xN V plain z a n j = 1 := by
+    unfold xN; rw [← sum_div, hin, div_self hK.ne']
+  have hx0 : ∀ j, 0 ≤ xN V plain z a n j := fun j => by
+    refine div_nonneg ?_ hK.le
+    show 0 ≤ (match V.tr.par n with
+      | none => V.x0 j * V.P.K0
+      | some m => a j m)
+    rcases V.tr.par n with _ | m
+    · exact mul_nonneg (h.x0_nonneg j) h.reg.K0_pos.le
+    · exact ((hv.best j).1 m).1
+  have hL : 0 ≤ V.lam n * yN V plain z n := mul_nonneg (h.lam_nonneg n) hY.le
+  have hτ := hv.split_mem n
+  refine ⟨⟨hK, hin⟩, ⟨fun j => ?_, ?_, fun j => net_income hK j⟩, ⟨hα, mul_pos hω hY⟩,
+    ⟨h.mreg.rn_nonneg hC hK, h.mreg.rn_pos_iff hC hK⟩, ?_,
+    fun j => ⟨((hv.best j).1 n).1, (hv.best j).2.1 n⟩, hv.clear n,
     ⟨hsp.1, hsp.2.1, fun k hk => ?_⟩, ⟨hv.split_unbeaten n, hv.invest_unbeaten n⟩,
-    goods_vote h.x0_sum h.ℓ_sum h.mreg hv n hK hC⟩, event_at hx0 n, (instAt_iff hx0 _).symm,
-    fun hn => ?_⟩
+    goods_vote h.x0_sum h.ℓ_sum h.mreg h.work_sum hv n hK hC⟩
+  · exact add_nonneg (mul_nonneg (hx0 j) (mul_nonneg (h.tlo_nonneg.trans hτ.1) hL))
+      (mul_nonneg (h.ℓ_pos j).le (mul_nonneg (sub_nonneg.mpr (hτ.2.trans h.thi_le_one)) hL))
+  · unfold owes
+    rw [sum_add_distrib, ← sum_mul, ← sum_mul, hx, h.ℓ_sum]; ring
   · rw [← mul_sum, hin]
     exact div_mul_cancel₀ _ hK.ne'
-  · have e1 : cap (voteInst e x0 f P T D u cl) z k = z n 1 := by unfold cap; rw [hk]
+  · have e1 : cap V z k = z n 1 := by unfold cap; rw [hk]
     rw [e1, hv.build n]
     unfold capOut
     exact ite_eq_left ⟨k, hk⟩
-  · have h0 : (voteInst e x0 f P T D u cl).kap n = 0 := ite_eq_right hn
-    exact ⟨fun hv => hn ((viable_iff_open hx0 _).1 hv), closed_wears h.x0_sum hv h0⟩
+
+/-- **The milestone chain at every node, with the votes in it (PARTIAL).**
+Take any vote equilibrium on a finite tree of shocks whose capital stays in
+the band. At every node the economy's links hold: ownership, what each
+household owes in the voted split, compute's rent, income, saving, investment
+paid from the rent and building capacity, both ballots unbeaten, and goods
+that balance. The shock, the levy and the repair link every node to its
+parent. The institution's links hold exactly where financing is open. Where
+it is closed, claims fall and capital wears out. What keeps this partial is
+the band, which is assumed here. -/
+theorem vote_chain (hf : Follows tr hl P) (hx0 : InstitutionalViability x0)
+    (h : VHypT (voteOn tr hl e x0 f P D u cl) lbar M ch ψ) {z : Plan Nd} {a : I → Nd → ℝ}
+    (hv : VoteEq (voteOn tr hl e x0 f P D u cl) plain z a)
+    (hr : ∀ n, Inner (voteOn tr hl e x0 f P D u cl) n → ψ n ≤ z n 0 ∧ z n 0 ≤ M) (n : Nd) :
+    VoteAt (voteOn tr hl e x0 f P D u cl) z a n ∧ EventOn tr hl e x0 f P n ∧
+      (FinancingOpen (stateAt e x0 f (hl n)) ↔ InstAt x0 (stateAt e x0 f (hl n))) ∧
+      (¬ FinancingOpen (stateAt e x0 f (hl n)) →
+        VoteClosed x0 e f hl (voteOn tr hl e x0 f P D u cl) z a n) := by
+  refine ⟨vote_at h hv hr n, event_on hf hx0 n, (instAt_iff hx0 _).symm, fun hn => ?_⟩
+  have h0 : (voteOn tr hl e x0 f P D u cl).kap n = 0 := ite_eq_right hn
+  exact ⟨fun hv => hn ((viable_iff_open hx0 _).1 hv), closed_wears h.x0_sum hv h0⟩
 
 end Chain
+
+/-! ## Floors on capacity from technology -/
+
+section Floor
+
+/-- **Small floors can always be kept (PROVED).** When capital stays above
+`K1`, technology gives a level `c0 > 0` such that for any floor `c` up to
+`c0` the rent pays for the upkeep of the floor, at any capacity from `c` on
+and any capital from `K1` on. The level does not depend on the tree. -/
+theorem small_floor {m : Mkt} (H : MktReg m) {dc bc K1 : ℝ} (hd0 : 0 ≤ dc) (hd : dc < 1)
+    (hb : 0 < bc) (hK1 : 0 < K1) : ∃ c0, 0 < c0 ∧ ∀ c, 0 < c → c ≤ c0 → c ≤ m.D K1 ∧
+      ∀ C K, c ≤ C → K1 ≤ K → bc * (c - (1 - dc) * C) ≤ m.rn C K := by
+  have hd' : 0 < 1 - dc := by linarith
+  have hD := H.D_pos hK1
+  have hB := mul_pos H.γ_pos (H.bs_pos hK1)
+  have hA : 0 < m.uc / (1 - dc) + bc * dc :=
+    add_pos_of_pos_of_nonneg (div_pos H.uc_pos hd') (mul_nonneg hb.le hd0)
+  have hg0 : 0 < m.g := H.γ_pos.trans_le H.γ_le_g
+  have he : 0 < 1 / (1 - m.g) := one_div_pos.mpr (by linarith [H.g_lt_one])
+  have hx : 0 < m.γ * m.bs K1 / (m.uc / (1 - dc) + bc * dc) := div_pos hB hA
+  refine ⟨min ((1 - dc) * m.D K1) ((m.γ * m.bs K1 / (m.uc / (1 - dc) + bc * dc)) ^ (1 / (1 - m.g))),
+    lt_min (mul_pos hd' hD) (Real.rpow_pos_of_pos hx _), fun c hc hc0 => ?_⟩
+  have h1 : c ≤ (1 - dc) * m.D K1 := hc0.trans (min_le_left _ _)
+  have h2 : (m.uc / (1 - dc) + bc * dc) * c ≤ m.γ * (m.bs K1 * c ^ m.g) := by
+    have h3 : c ^ (1 - m.g) ≤ m.γ * m.bs K1 / (m.uc / (1 - dc) + bc * dc) := by
+      refine (Real.rpow_le_rpow hc.le (hc0.trans (min_le_right _ _))
+        (by linarith [H.g_lt_one])).trans ?_
+      rw [← Real.rpow_mul hx.le, one_div_mul_cancel (by linarith [H.g_lt_one]), Real.rpow_one]
+    rw [le_div_iff₀ hA] at h3
+    have h4 : c = c ^ (1 - m.g) * c ^ m.g := by
+      rw [← Real.rpow_add hc, sub_add_cancel, Real.rpow_one]
+    calc (m.uc / (1 - dc) + bc * dc) * c
+        = c ^ (1 - m.g) * (m.uc / (1 - dc) + bc * dc) * c ^ m.g := by
+          conv_lhs => rw [h4]
+          ring
+      _ ≤ m.γ * m.bs K1 * c ^ m.g := mul_le_mul_of_nonneg_right h3 (Real.rpow_nonneg hc.le _)
+      _ = _ := by ring
+  refine ⟨h1.trans (by nlinarith), fun C K hC hK => ?_⟩
+  have hC0 := hc.trans_le hC
+  have hK0 := hK1.trans_le hK
+  rcases le_total (c - (1 - dc) * C) 0 with hs | hs
+  · exact (mul_nonpos_of_nonneg_of_nonpos hb.le hs).trans (H.rn_nonneg hC0 hK0)
+  · have hCle : C ≤ c / (1 - dc) := by rw [le_div_iff₀ hd']; linarith
+    have hdem : C ≤ m.D K :=
+      hCle.trans (((div_le_iff₀ hd').mpr (by linarith)).trans (H.D_mono hK1 hK))
+    rw [H.rn_eq hC0 hK0, H.Y_binding hC0 hK0 hdem, min_eq_right hdem]
+    have h5 : m.bs K1 * c ^ m.g ≤ m.bs K * C ^ m.g :=
+      mul_le_mul (H.bs_mono hK1 hK) (Real.rpow_le_rpow hc.le hC hg0.le)
+        (Real.rpow_nonneg hc.le _) (H.bs_pos hK0).le
+    have h6 := mul_le_mul_of_nonneg_left h5 H.γ_pos.le
+    have h7 := mul_le_mul_of_nonneg_left hCle H.uc_pos.le
+    have h8 : m.uc * (c / (1 - dc)) = m.uc / (1 - dc) * c := by ring
+    have h9 : bc * (c - (1 - dc) * C) ≤ bc * dc * c := by
+      have := mul_le_mul_of_nonneg_left hC hd'.le
+      have := mul_le_mul_of_nonneg_left (show c - (1 - dc) * C ≤ dc * c by linarith) hb.le
+      linarith
+    linarith
+
+end Floor
 
 end CompleteLoopVoteTreeChain

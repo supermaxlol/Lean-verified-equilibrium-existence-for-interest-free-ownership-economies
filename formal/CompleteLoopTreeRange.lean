@@ -611,7 +611,7 @@ theorem Btop_nonneg {Rb Yb K0 : ℝ} (hR : 0 ≤ Rb) (hY : 0 ≤ Yb) (hK : 0 ≤
 
 /-- A level `d` low enough that consuming `d` at one node is worse than
 consuming `ybar` at every node. -/
-theorem exists_low_le [Fintype Nd] {σ : I → ℝ} (hσ : ∀ j, 1 < σ j) {π : I → Nd → ℝ}
+theorem exists_low [Fintype Nd] {σ : I → ℝ} (hσ : ∀ j, 1 < σ j) {π : I → Nd → ℝ}
     (hπ : ∀ j n, 0 < π j n) {ybar : ℝ} (hy : 0 < ybar) (Λ : ℝ) {d0 : ℝ} (hd0 : 0 < d0) :
     ∃ d, 0 < d ∧ d ≤ d0 ∧ d ≤ ybar ∧ ∀ j n, π j n * crraUtility (σ j) d
       + ((∑ k, π j k) - π j n) * Λ < (∑ k, π j k) * crraUtility (σ j) ybar := by
@@ -624,14 +624,6 @@ theorem exists_low_le [Fintype Nd] {σ : I → ℝ} (hσ : ∀ j, 1 < σ j) {π 
       (((eventually_le_nhds hy).filter_mono nhdsWithin_le_nhds).and
         (eventually_all.mpr fun j => eventually_all.mpr (h j))))).exists
   exact ⟨d, h1, h0, h2, h3⟩
-
-/-- The same with no upper bound asked for. -/
-theorem exists_low [Fintype Nd] {σ : I → ℝ} (hσ : ∀ j, 1 < σ j) {π : I → Nd → ℝ}
-    (hπ : ∀ j n, 0 < π j n) {ybar : ℝ} (hy : 0 < ybar) (Λ : ℝ) :
-    ∃ d, 0 < d ∧ d ≤ ybar ∧ ∀ j n, π j n * crraUtility (σ j) d
-      + ((∑ k, π j k) - π j n) * Λ < (∑ k, π j k) * crraUtility (σ j) ybar :=
-  let ⟨d, h1, _, h2, h3⟩ := exists_low_le hσ hπ hy Λ one_pos
-  ⟨d, h1, h2, h3⟩
 
 /-- The clamped economy meets the conditions of the tree equilibrium. -/
 theorem clamp_hyp [Fintype Nd] [DecidableEq Nd] (p : Prim E lbar) (r : RentHyp E rn)
@@ -661,7 +653,7 @@ theorem clamp_hyp [Fintype Nd] [DecidableEq Nd] (p : Prim E lbar) (r : RentHyp E
   have hΛj : ∀ j, 1 / (E.σ j - 1) ≤ Λ := fun j =>
     single_le_sum (f := fun j => 1 / (E.σ j - 1))
       (fun i _ => (one_div_pos.mpr (by linarith [hσ i])).le) (mem_univ j)
-  obtain ⟨d, hd0, hdd, hdy, hd⟩ := exists_low_le (Nd := Nd) hσ hπ hy0 Λ hdp
+  obtain ⟨d, hd0, hdd, hdy, hd⟩ := exists_low (Nd := Nd) hσ hπ hy0 Λ hdp
   set rb : Nd → ℝ := fun n => Rk E (floorAt E tr ψ n)
     + E.P.γ * (E.Y (floorAt E tr ψ n) / floorAt E tr ψ n) with hrb
   have hrb0 : ∀ n, 0 ≤ rb n := fun n => add_nonneg (p.ret_pos (hlo n)).le
@@ -1153,7 +1145,6 @@ end CompleteLoopTreeRange
 #print axioms CompleteLoopTreeRange.Rk_le_ret
 #print axioms CompleteLoopTreeRange.ret_le_of
 #print axioms CompleteLoopTreeRange.Btop_nonneg
-#print axioms CompleteLoopTreeRange.exists_low_le
 #print axioms CompleteLoopTreeRange.exists_low
 #print axioms CompleteLoopTreeRange.clamp_hyp
 #print axioms CompleteLoopTreeRange.band_step
