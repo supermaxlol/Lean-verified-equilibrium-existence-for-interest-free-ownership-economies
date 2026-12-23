@@ -4,12 +4,69 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Author: Shehzad Ahmed
 -/
 import CompleteLoopVoteTreeHours
-import CompleteLoopRepairLedger
+import CompleteLoopRepairInfinite
 
 /-!
 # Votes, with every use of output named
 
-WIP header.
+`CompleteLoopVoteTreeRange` has the milestone chain with votes on every finite
+tree of shocks. Compute capacity wears out there and is paid for out of the
+rent. `CompleteLoopRepairLedger` accounts for the levy. This file joins them.
+Three things could take goods away without a use: a levy above what the
+institution needs, compute whose price is above what it costs, and a part of
+output that is paid to nobody. Here all three are closed in one economy.
+
+## Results
+
+- `votes_tight` (**PROVED**): existence from primitives on every finite tree of
+  shocks, for the levy that is one administration while financing is open and
+  two after a failure. The households vote on who pays it and on new compute
+  capacity. The institution's stock never exceeds one administration.
+- `hours_votes_tight` (**PROVED**): the same when households choose their hours.
+- `VoteSplit`, `vote_split` (**PROVED**): settlement at a node, whichever date
+  comes next. Output, the capital that is left and the stock brought in are:
+  what households use, capital carried out, investment in capacity, compute's
+  running cost, administration paid, the stock carried on, and what a cut
+  destroyed. No term is left over.
+- `LastAt`, `vote_last`, `last_carries_none` (**PROVED**): the last date. No levy
+  is set there (`lastFree`), since it would buy administration for a date that
+  does not come. Nothing is carried out or invested. What households use and
+  compute's running cost are everything.
+- `root_split` (**PROVED**): which way the vote on the levy goes at the first
+  date. A household with most of the claims decides. If its share of claims is
+  above its share of labour, labour pays. If it is below, capital pays.
+
+## Witnesses, at yearly numbers
+
+- `owners_witness`: compute is scarce at the first date, capacity falls to the
+  next, a cut closes financing, and the owner of all claims votes the whole
+  levy onto labour.
+- `workers_witness`: the household that decides has more of the labour than of
+  the claims, and votes the whole levy onto capital.
+- `hours_accounts_witness`: with chosen hours the levy, what compute costs and
+  the cost of work are all positive at every node with a next date.
+
+## NEGATIVE
+
+- `drop_one_NEGATIVE`: leave out the levy's uses, or what compute costs to run
+  and to build, or the cost of work, and output is not used up. The levies that
+  pile up are in `CompleteLoopRepairLedger`.
+
+## Remaining gaps
+
+- **The tree is finite.** At the last date the institution still holds its stock,
+  and capacity is still there. Neither can be consumed.
+- **A surge in costs is left out**, as in `CompleteLoopRepairLedger`.
+- **What a cut destroys is a real loss.** It has its own term.
+- **The levy's size is a rule, not a vote.** The votes are on who pays and on
+  investment. What a unit of administration costs, `u` as a share of output, is
+  given.
+- **Which way the vote on investment goes is not shown.** No share beats the one
+  in force. The witnesses do not compute it.
+- The other limits are those of `CompleteLoopVoteTreeRange` and
+  `CompleteLoopVoteTreeHours`. Curvature is above one, every household has some
+  labour, wealth does not change hours, and uniqueness is not claimed. The
+  numbers are an example and are not fitted to data.
 -/
 
 namespace CompleteLoopVoteTight
@@ -20,6 +77,7 @@ open DatedJointExistence InstitutionalAccessControl EndogenousLoopClosure Comple
   CompleteLoopRepairLedger CompleteLoopNodeRange CompleteLoopVoteTreeHouse CompleteLoopVoteMarket
   CompleteLoopVoteTree CompleteLoopVoteTreeChain CompleteLoopVoteTreeRange
   CompleteLoopVoteTreeWitness CrraGeneralSigma
+open CompleteLoopVoteTreeHours (hoursD hours_base hours_node hours_best HoursAt HoursBest)
 
 universe w'
 
@@ -291,6 +349,258 @@ theorem votes_tight [Nonempty I] {D : VData I κ J} {lbar u : ℝ} (b : VoteBase
     (fun n => tight_le hu hl _) (tight_row hx0 hb hs)
   exact ⟨z, a, tight_of_chain b.σ_gt_one b.reg.β_pos hx0 hb hs hP0 hP1 e1 e3, e2⟩
 
+/-- **The same with chosen hours (PROVED).** Households also choose how long to
+work. The labour market clears at every node, no household has a better plan of
+consumption, hours and claims, and what a household uses contains the cost of
+its own work. -/
+theorem hours_votes_tight [Nonempty I] [DecidableEq J] {G : CompleteLoopHours.HEcon I κ J}
+    {x : I → ℝ} {dc bc tlo thi lbar u : ℝ} {r : VotingRulesOnMenu.VotingRule I}
+    (h : CompleteLoopVoteTreeHours.HoursBase G x dc bc tlo thi r lbar) (hu : 0 ≤ u) :
+    ∃ m0 M c, 0 < m0 ∧ m0 ≤ G.P.K0 ∧ G.P.K0 ≤ M ∧ 0 < c ∧
+      ∀ (St : Type w') [Fintype St] (e : St → Disturbance) (x0 : InstitutionalState)
+        (P : List St → St → ℝ) (T : ℕ) [Fintype (RHist P T)] [DecidableEq (RHist P T)],
+        InstitutionalViability x0 → x0.budget ≤ adminCost x0 →
+        (∀ s, e s ≠ Disturbance.costSurge) → (∀ h s, 0 ≤ P h s) → (∀ h, ∑ s, P h s = 1) →
+        2 * adminCost x0 * u ≤ lbar →
+        ∃ z a, TightVotes e x0 P T (hoursD G x dc bc tlo thi r) u c z a ∧
+          (∀ n, (∃ k, (reachTree P T).par k = some n) → m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧
+          (∀ n, HoursAt G (tightV e x0 P T (hoursD G x dc bc tlo thi r) u c) z a n) ∧
+          HoursBest G (tightV e x0 P T (hoursD G x dc bc tlo thi r) u c) z a := by
+  obtain ⟨m0, M, c, h1, h2, h3, h4, hall⟩ := votes_tight.{w'} (hours_base h) hu
+  refine ⟨m0, M, c, h1, h2, h3, h4, fun St _ e x0 P T _ _ hx0 hb hs hP0 hP1 hl => ?_⟩
+  obtain ⟨z, a, e1, e2⟩ := hall St e x0 P T hx0 hb hs hP0 hP1 hl
+  have hK := fun n => (e1.chain n).1.owned.1
+  have hC := fun n => (e1.chain n).1.room
+  exact ⟨z, a, e1, e2, fun n => hours_node h.hreg rfl (hK n) (hC n),
+    hours_best h.hreg rfl h.σ_gt_one (fun j n => mul_pos (pow_pos (h.hreg.reg.β_pos j) _)
+      ((histProb_pos_iff hP0 _).2 n.2)) e1.eq hK hC⟩
+
 end Main
 
+/-! ## Which way the vote on the levy goes -/
+
+section Root
+
+variable {Nd : Type*} [Fintype Nd] {V : VTree Nd (Fin 2) (Fin 1) (Fin 1)} {z : Plan Nd}
+  {a : Fin 2 → Nd → ℝ} {n : Nd}
+
+omit [Fintype Nd] in
+/-- At the first date a household's share of the claims is its first share. -/
+theorem root_share (hn : V.tr.par n = none) (hK : V.P.K0 ≠ 0) : xN V plain z a n = V.x0 := by
+  funext j
+  have h1 : ain (frame V fun j => crraUtility (V.σ j)) j (a j) n = V.x0 j * V.P.K0 := by
+    show (match V.tr.par n with
+      | none => V.x0 j * V.P.K0
+      | some m => a j m) = _
+    rw [hn]
+  have h2 : kN V plain z n = V.P.K0 := by unfold kN; rw [hn]
+  unfold xN
+  rw [h1, h2, mul_div_cancel_right₀ _ hK]
+
+/-- **One household with most of the claims decides (PROVED).** Votes go by
+claims. If its share of claims is above its share of labour, the levy falls on
+labour. If it is below, the levy falls on capital. -/
+theorem root_split (hσ : ∀ j, 1 < V.σ j) (hπ : ∀ j n, 0 < V.P.β j ^ V.tr.rank n * V.pr n)
+    (hr : V.rule = VotingRulesOnMenu.majorityRule) (hP : MktReg V.prod)
+    (hv : VoteEq V plain z a) (h : VoteAt V z a n) (hn : V.tr.par n = none) (hK : 0 < V.P.K0)
+    (hlam : 0 < V.lam n) (h0 : 1 / 2 < V.x0 0) (hx : V.x0 0 + V.x0 1 = 1) :
+    (V.ℓ 0 < V.x0 0 → z n 2 = V.tlo) ∧ (V.x0 0 < V.ℓ 0 → z n 2 = V.thi) := by
+  have hs := root_share (z := z) (a := a) hn hK.ne'
+  have hY : 0 < V.lam n * yN V plain z n := mul_pos hlam (hP.Y_pos h.room h.owned.1)
+  have hG : VotingPower.Decisive (V.rule.weights (xN V plain z a n)) V.rule.quota {0} := by
+    rw [hs, hr]
+    unfold VotingPower.Decisive VotingPower.weight
+    show 1 / 2 * ∑ i, V.x0 i < ∑ i ∈ {0}, V.x0 i
+    rw [Fin.sum_univ_two, sum_singleton, hx]
+    linarith
+  refine ⟨fun hl => split_low hσ hπ hv hY hG fun i hi => ?_,
+    fun hl => split_high hσ hπ hv hY hG fun i hi => ?_⟩
+  · rw [mem_singleton.1 hi, hs]; exact hl
+  · rw [mem_singleton.1 hi, hs]; exact hl
+
+end Root
+
+/-! ## Witnesses at yearly numbers -/
+
+section Witness
+
+open CompleteLoopTreeRangeWitness CompleteLoopTreeRangeInfiniteWitness
+open CompleteLoopRepairInfinite (bool_cut)
+open CompleteLoopRepairEquilibrium (year_num)
+
+/-- The levy is positive at every node with a next date. -/
+theorem levy_pos {T : ℕ} {m n : RHist cutP T} (hp : (reachTree cutP T).par n = some m) :
+    100 ≤ levyAt shock canonicalInstitutionalState
+      (lastFree T (tightRule canonicalInstitutionalState)) (nodeList m.1) := by
+  obtain ⟨s, hs⟩ := reach_follows.step n m hp
+  have h1 : (nodeList m.1).length < T := by
+    have h2 := len_le n
+    have h3 : nodeList n.1 = s :: nodeList m.1 := hs
+    rw [h3] at h2
+    exact h2
+  rw [levy_lastFree h1]
+  show 100 ≤ (if _ then 2 * 100 else 100)
+  split_ifs <;> norm_num
+
+/-- The first cut closes financing. -/
+theorem first_cut {T : ℕ} (hT : 1 ≤ T) :
+    ¬ FinancingOpen (stateAt shock canonicalInstitutionalState
+      (lastFree T (tightRule canonicalInstitutionalState)) [true]) := by
+  have hv := canonical_institutional_viability
+  rw [state_lastFree [true] hT]
+  intro ho
+  have h1 : repairCost (stateAt shock canonicalInstitutionalState
+      (tightRule canonicalInstitutionalState) []) (shock true)
+        ≤ tightRule canonicalInstitutionalState [] _ := (viable_cons_iff hv [] true).2.1 ho
+  have h2 : tightRule canonicalInstitutionalState []
+      (stateAt shock canonicalInstitutionalState (tightRule canonicalInstitutionalState) [])
+        = 100 := (raise_levy (e := shock) hv _ _ []).1 (viable_open hv)
+  rw [bool_cut, h2] at h1
+  omega
+
+/-- **The economy of `yearD` with the other balance of interests.** The first
+household has three quarters of the claims and nine tenths of the labour. -/
+noncomputable def yearW : VData (Fin 2) (Fin 1) (Fin 1) :=
+  { yearD with x0 := ![3 / 4, 1 / 4], ℓ := ![9 / 10, 1 / 10] }
+
+theorem yearW_base : VoteBase yearW (1 / 50) :=
+  { yearD_base with
+    ℓ_pos := fun j => by fin_cases j <;> norm_num [yearW]
+    ℓ_sum := by rw [Fin.sum_univ_two]; norm_num [yearW]
+    x0_nonneg := fun j => by fin_cases j <;> norm_num [yearW]
+    x0_sum := by rw [Fin.sum_univ_two]; norm_num [yearW] }
+
+theorem cutP_law : (∀ h s, 0 ≤ cutP h s) ∧ ∀ h, ∑ s, cutP h s = 1 :=
+  ⟨fun _ b => by cases b <;> norm_num [cutP], fun _ => by norm_num [cutP]⟩
+
+/-- **A yearly economy, a cut with chance `1/4`, and votes by claims.** On trees
+of every length there is an equilibrium with every use of output named. A cut
+closes financing. The first household has most of the claims, so it decides who
+pays the levy at the first date. -/
+theorem year_votes {D : VData (Fin 2) (Fin 1) (Fin 1)} (b : VoteBase D (1 / 50))
+    (hr : D.rule = VotingRulesOnMenu.majorityRule) (h0 : 1 / 2 < D.x0 0) :
+    ∃ m0 M c, 0 < m0 ∧ m0 ≤ D.P.K0 ∧ D.P.K0 ≤ M ∧ 0 < c ∧ ∀ (T : ℕ) [Fintype (RHist cutP T)]
+      [DecidableEq (RHist cutP T)], 1 ≤ T → ∃ z a,
+      TightVotes shock canonicalInstitutionalState cutP T D (1 / 10000) c z a ∧
+      (∃ n : RHist cutP T, ¬ FinancingOpen (stateAt shock canonicalInstitutionalState
+        (lastFree T (tightRule canonicalInstitutionalState)) (nodeList n.1))) ∧
+      ∀ n, (reachTree cutP T).par n = none → (∃ k, (reachTree cutP T).par k = some n) →
+        (D.ℓ 0 < D.x0 0 → z n 2 = D.tlo) ∧ (D.x0 0 < D.ℓ 0 → z n 2 = D.thi) := by
+  have hv := canonical_institutional_viability
+  obtain ⟨m0, M, c, h1, h2, h3, h4, h⟩ := votes_tight b (u := 1 / 10000) (by norm_num)
+  refine ⟨m0, M, c, h1, h2, h3, h4, fun T _ _ hT => ?_⟩
+  obtain ⟨z, a, e1, -⟩ := h Bool shock canonicalInstitutionalState cutP T hv canonical_tight.1
+    (fun s => by cases s <;> decide) cutP_law.1 cutP_law.2 (by rw [canonical_tight.2]; norm_num)
+  refine ⟨z, a, e1, ?_, fun n hn ⟨k, hk⟩ => ?_⟩
+  · obtain ⟨n, hn⟩ := node_exists (P := cutP) (T := T) [true] ⟨by norm_num [cutP], trivial⟩ hT
+    exact ⟨n, by rw [hn]; exact first_cut hT⟩
+  · have h6 : (100 : ℝ) ≤ levyAt shock canonicalInstitutionalState
+        (lastFree T (tightRule canonicalInstitutionalState)) (nodeList n.1) := by
+      exact_mod_cast levy_pos hk
+    exact root_split (V := tightV shock canonicalInstitutionalState cutP T D (1 / 10000) c)
+      b.σ_gt_one (fun j n => mul_pos (pow_pos (b.reg.β_pos j) _)
+        ((histProb_pos_iff cutP_law.1 _).2 n.2)) hr b.mreg e1.eq (e1.chain n).1 hn b.reg.K0_pos
+      (mul_pos (by linarith) (by norm_num)) h0 (by
+        have h7 := b.x0_sum
+        rwa [Fin.sum_univ_two] at h7)
+
+/-- **Witness: owners vote the levy onto labour, and capacity moves (PROVED).**
+Yearly numbers with scarce compute at the start, and a levy of 1% of output and
+2% after a failure. The first household holds all claims and half of the labour.
+It carries the vote, and labour pays the whole levy at the first date. Compute
+earns a rent there, and capacity falls to the next date. A cut closes
+financing. -/
+theorem owners_witness :
+    ∃ m0 M c : ℝ, 0 < m0 ∧ m0 ≤ 64 ∧ 64 ≤ M ∧ 0 < c ∧ ∀ (T : ℕ) [Fintype (RHist cutP T)]
+      [DecidableEq (RHist cutP T)], 1 ≤ T → ∃ z a,
+      TightVotes shock canonicalInstitutionalState cutP T yearD (1 / 10000) c z a ∧
+      (∃ n : RHist cutP T, ¬ FinancingOpen (stateAt shock canonicalInstitutionalState
+        (lastFree T (tightRule canonicalInstitutionalState)) (nodeList n.1))) ∧
+      ∀ n k, (reachTree cutP T).par n = none → (reachTree cutP T).par k = some n → z n 2 = 0 ∧
+        0 < rnN (tightV shock canonicalInstitutionalState cutP T yearD (1 / 10000) c) plain z n ∧
+        cap (tightV shock canonicalInstitutionalState cutP T yearD (1 / 10000) c) z k
+          < cap (tightV shock canonicalInstitutionalState cutP T yearD (1 / 10000) c) z n := by
+  have hx : yearD.ℓ 0 = 1 / 2 ∧ yearD.x0 0 = 1 := ⟨rfl, rfl⟩
+  obtain ⟨m0, M, c, h1, h2, h3, h4, h⟩ := year_votes yearD_base rfl (by rw [hx.2]; norm_num)
+  have hK : (yearD.P).K0 = 64 := year_num.2
+  rw [hK] at h2 h3
+  refine ⟨m0, M, c, h1, h2, h3, h4, fun T _ _ hT => ?_⟩
+  obtain ⟨z, a, e1, e2, e3⟩ := h T hT
+  exact ⟨z, a, e1, e2, fun n k hn hk => ⟨(e3 n hn ⟨k, hk⟩).1 (by rw [hx.1, hx.2]; norm_num),
+    (capacity_falls rfl hn hk (e1.chain n).1).2⟩⟩
+
+/-- **Witness: the vote goes the other way (PROVED).** The same economy, but the
+household that decides has more of the labour than of the claims. It puts the
+whole levy on capital at the first date. -/
+theorem workers_witness : ∃ c, ∀ (T : ℕ) [Fintype (RHist cutP T)] [DecidableEq (RHist cutP T)],
+    1 ≤ T → ∃ z a, TightVotes shock canonicalInstitutionalState cutP T yearW (1 / 10000) c z a ∧
+      ∀ n k, (reachTree cutP T).par n = none → (reachTree cutP T).par k = some n → z n 2 = 1 := by
+  have hx : yearW.ℓ 0 = 9 / 10 ∧ yearW.x0 0 = 3 / 4 := ⟨rfl, rfl⟩
+  obtain ⟨m0, M, c, -, -, -, -, h⟩ := year_votes yearW_base rfl (by rw [hx.2]; norm_num)
+  refine ⟨c, fun T _ _ hT => ?_⟩
+  obtain ⟨z, a, e1, -, e3⟩ := h T hT
+  exact ⟨z, a, e1, fun n k hn hk => (e3 n hn ⟨k, hk⟩).2 (by rw [hx.1, hx.2]; norm_num)⟩
+
+/-- **Witness: chosen hours, and all three accounts are there (PROVED).** The
+yearly economy with chosen hours and votes. At every node with a next date the
+levy, what compute costs and the cost of work are all positive, so by
+`drop_one_NEGATIVE` none of them can be left out. -/
+theorem hours_accounts_witness (T : ℕ) [Fintype (RHist cutP T)] [DecidableEq (RHist cutP T)] :
+    ∃ c z a, TightVotes shock canonicalInstitutionalState cutP T
+        (hoursD CompleteLoopVoteTreeHours.yearG ![1, 0] (1 / 5) 100 0 1
+          VotingRulesOnMenu.majorityRule) (1 / 10000) c z a ∧
+      (∀ n, HoursAt CompleteLoopVoteTreeHours.yearG (tightV shock canonicalInstitutionalState cutP T
+        (hoursD CompleteLoopVoteTreeHours.yearG ![1, 0] (1 / 5) 100 0 1
+          VotingRulesOnMenu.majorityRule) (1 / 10000) c) z a n) ∧
+      ∀ n, (∃ k, (reachTree cutP T).par k = some n) →
+        let V := tightV shock canonicalInstitutionalState cutP T
+          (hoursD CompleteLoopVoteTreeHours.yearG ![1, 0] (1 / 5) 100 0 1
+            VotingRulesOnMenu.majorityRule) (1 / 10000) c
+        0 < V.lam n * yN V plain z n ∧
+        0 < V.prod.uc * min (V.prod.D (kN V plain z n)) (cap V z n) ∧
+        0 < ∑ j, V.work j (cap V z n) (kN V plain z n) := by
+  have hb := hours_base CompleteLoopVoteTreeHours.yearG_base
+  obtain ⟨m0, M, c, -, -, -, -, h⟩ := hours_votes_tight CompleteLoopVoteTreeHours.yearG_base
+    (u := 1 / 10000) (by norm_num)
+  obtain ⟨z, a, e1, -, e3, -⟩ := h Bool shock canonicalInstitutionalState cutP T
+    canonical_institutional_viability canonical_tight.1 (fun s => by cases s <;> decide)
+    cutP_law.1 cutP_law.2 (by rw [canonical_tight.2]; norm_num)
+  refine ⟨c, z, a, e1, e3, fun n ⟨k, hk⟩ => ?_⟩
+  have hC := (e1.chain n).1.room
+  have hK := (e1.chain n).1.owned.1
+  have h6 : (100 : ℝ) ≤ levyAt shock canonicalInstitutionalState
+      (lastFree T (tightRule canonicalInstitutionalState)) (nodeList n.1) := by
+    exact_mod_cast levy_pos hk
+  refine ⟨mul_pos (mul_pos (by linarith) (by norm_num)) (hb.mreg.Y_pos hC hK),
+    mul_pos hb.mreg.uc_pos (lt_min (hb.mreg.D_pos hK) hC), ?_⟩
+  refine lt_of_lt_of_eq (mul_pos ?_ (hb.mreg.Y_pos hC hK)) (hb.work_sum _ _ hC hK).symm
+  show (0 : ℝ) < 1 - scarceP.α - scarceP.γ - (1 - scarceP.α - scarceP.γ) / (1 + 1)
+  norm_num [scarceP, CompleteLoopCapitalRange.ordP]
+
+end Witness
+
 end CompleteLoopVoteTight
+
+#print axioms CompleteLoopVoteTight.state_lastFree
+#print axioms CompleteLoopVoteTight.levy_lastFree
+#print axioms CompleteLoopVoteTight.levy_last
+#print axioms CompleteLoopVoteTight.vote_split
+#print axioms CompleteLoopVoteTight.last_carries_none
+#print axioms CompleteLoopVoteTight.vote_last
+#print axioms CompleteLoopVoteTight.drop_one_NEGATIVE
+#print axioms CompleteLoopVoteTight.len_le
+#print axioms CompleteLoopVoteTight.tight_le
+#print axioms CompleteLoopVoteTight.tight_row
+#print axioms CompleteLoopVoteTight.tight_of_chain
+#print axioms CompleteLoopVoteTight.votes_tight
+#print axioms CompleteLoopVoteTight.hours_votes_tight
+#print axioms CompleteLoopVoteTight.root_share
+#print axioms CompleteLoopVoteTight.root_split
+#print axioms CompleteLoopVoteTight.levy_pos
+#print axioms CompleteLoopVoteTight.first_cut
+#print axioms CompleteLoopVoteTight.yearW_base
+#print axioms CompleteLoopVoteTight.cutP_law
+#print axioms CompleteLoopVoteTight.year_votes
+#print axioms CompleteLoopVoteTight.owners_witness
+#print axioms CompleteLoopVoteTight.workers_witness
+#print axioms CompleteLoopVoteTight.hours_accounts_witness

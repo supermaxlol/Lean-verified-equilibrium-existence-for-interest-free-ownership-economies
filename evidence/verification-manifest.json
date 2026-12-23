@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 1955,
-  "audited_endpoints": 20689,
+  "module_count": 1956,
+  "audited_endpoints": 20712,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -43189,6 +43189,40 @@
         "CompleteLoopVoteTreeHours.hours_votes_chain",
         "CompleteLoopVoteTreeHours.yearG_base",
         "CompleteLoopVoteTreeHours.hours_votes_witness"
+      ],
+      "lint_warnings": 0
+    },
+    "CompleteLoopVoteTight": {
+      "stage": "LOOP",
+      "title": "COMPLETE_LOOP_VOTE_TIGHT",
+      "source": "formal/CompleteLoopVoteTight.lean",
+      "source_sha256": "b9557be0228137fcfe0a34c180693fc31ddd662efc8f4e164f38a28ada9fc617",
+      "audit_log": "evidence/axioms/CompleteLoopVoteTight.txt",
+      "audit_log_sha256": "c2503696ac152a2d11487c772efef63c1126c84e1de832b89f2267ec442c3df5",
+      "audited_declarations": [
+        "CompleteLoopVoteTight.state_lastFree",
+        "CompleteLoopVoteTight.levy_lastFree",
+        "CompleteLoopVoteTight.levy_last",
+        "CompleteLoopVoteTight.vote_split",
+        "CompleteLoopVoteTight.last_carries_none",
+        "CompleteLoopVoteTight.vote_last",
+        "CompleteLoopVoteTight.drop_one_NEGATIVE",
+        "CompleteLoopVoteTight.len_le",
+        "CompleteLoopVoteTight.tight_le",
+        "CompleteLoopVoteTight.tight_row",
+        "CompleteLoopVoteTight.tight_of_chain",
+        "CompleteLoopVoteTight.votes_tight",
+        "CompleteLoopVoteTight.hours_votes_tight",
+        "CompleteLoopVoteTight.root_share",
+        "CompleteLoopVoteTight.root_split",
+        "CompleteLoopVoteTight.levy_pos",
+        "CompleteLoopVoteTight.first_cut",
+        "CompleteLoopVoteTight.yearW_base",
+        "CompleteLoopVoteTight.cutP_law",
+        "CompleteLoopVoteTight.year_votes",
+        "CompleteLoopVoteTight.owners_witness",
+        "CompleteLoopVoteTight.workers_witness",
+        "CompleteLoopVoteTight.hours_accounts_witness"
       ],
       "lint_warnings": 0
     }
