@@ -101,11 +101,10 @@ financing is closed until a later levy covers the cost again.
 
 ## Remaining gaps
 
-- **Households do not see the risk yet.** In `risk_chain` they plan as if
-  financing stays open. So the path is an equilibrium only on histories
-  without a failure. Saving under the risk of closure needs the households'
-  event tree, which is written elsewhere. `stateAt` and `capOn` live on the
-  same kind of tree so that the two can join. `capOn` takes the households'
+- **Households do not see the risk in this file.** In `risk_chain` they plan
+  as if financing stays open. So the path is an equilibrium only on histories
+  without a failure. `CompleteLoopRepairTree` puts the institution on the
+  households' event tree, where they do see it. `capOn` takes the households'
   choice as given.
 - **Trade in existing claims at a closed node is left out.** The tree
   economy's limit (`closed_claims`) is on each household. The institution's
