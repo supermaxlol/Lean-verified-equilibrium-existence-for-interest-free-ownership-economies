@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 1957,
-  "audited_endpoints": 20723,
+  "module_count": 1958,
+  "audited_endpoints": 20738,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -43245,6 +43245,32 @@
         "CompleteLoopVoteNode.infinite_accounts",
         "CompleteLoopVoteNode.infinite_hours",
         "CompleteLoopVoteNode.wear_witness"
+      ],
+      "lint_warnings": 0
+    },
+    "CompleteLoopRepairSurge": {
+      "stage": "LOOP",
+      "title": "Surges in the cost of administration that last",
+      "source": "formal/CompleteLoopRepairSurge.lean",
+      "source_sha256": "0e4c00075fcb4847d1c276e08183019c0d359eb9534c033b4f3ef97395df71d1",
+      "audit_log": "evidence/axioms/CompleteLoopRepairSurge.txt",
+      "audit_log_sha256": "ff7a91dec227e5f33e79794d0b51e57faafdcbdf593d3e2be8347024d3a96356",
+      "audited_declarations": [
+        "CompleteLoopRepairSurge.surges_cons",
+        "CompleteLoopRepairSurge.cost_surges",
+        "CompleteLoopRepairSurge.open_iff",
+        "CompleteLoopRepairSurge.refill_stock",
+        "CompleteLoopRepairSurge.refill_zero",
+        "CompleteLoopRepairSurge.refill_tight",
+        "CompleteLoopRepairSurge.refill_le",
+        "CompleteLoopRepairSurge.refill_row",
+        "CompleteLoopRepairSurge.endless_surge_NEGATIVE",
+        "CompleteLoopRepairSurge.all_output_NEGATIVE",
+        "CompleteLoopRepairSurge.votes_surge",
+        "CompleteLoopRepairSurge.onceP_law",
+        "CompleteLoopRepairSurge.onceP_once",
+        "CompleteLoopRepairSurge.three_steps",
+        "CompleteLoopRepairSurge.surge_witness"
       ],
       "lint_warnings": 0
     }
