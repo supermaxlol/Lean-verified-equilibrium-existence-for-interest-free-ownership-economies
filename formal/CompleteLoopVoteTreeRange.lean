@@ -118,6 +118,63 @@ theorem fixedL_top [DecidableEq J] {P : CanonicalPrimitives I κ J} (hP : Regula
     rw [neg_sub]
     exact (outY_div hP hK).symm
 
+section Hours
+
+open CompleteLoopHours CompleteLoopHoursMarket CompleteLoopVoteHours
+
+variable {E : HEcon I κ J} (H : HReg E)
+include H
+
+omit [DecidableEq I] in
+/-- Production at chosen hours meets them too. -/
+theorem hoursMkt_top : TopReg (hoursMkt E) := by
+  have hR := hoursMkt_reg H
+  have hq0 : 0 < qx E := by linarith [qx_gt H]
+  have hA : 0 < s1 E := mul_pos (inv_pos.mpr (G0_pos H))
+    (Real.rpow_pos_of_pos (mul_pos (G0_pos H) (D1_pos H.reg)) _)
+  set θ := theta E.P * (qx E / (qx E - r1 E.P)) with hθ
+  have hθ1 : θ - 1 < 0 := by
+    have hm := theta_mem H
+    rw [hθ, mul_div_assoc', sub_neg, div_lt_one (q1_pos H), r1_eq H]
+    nlinarith [mul_pos (sub_pos.mpr hm.2) (sub_pos.mpr (qx_gt H))]
+  have hdiv : ∀ {K : ℝ}, 0 < K → (hoursMkt E).top K / K = s1 E * K ^ (θ - 1) := fun {K} hK => by
+    show s1 E * K ^ θ / K = _
+    rw [Real.rpow_sub_one hK.ne', mul_div_assoc]
+  refine ⟨fun {K} hK => ?_, ?_, ?_⟩
+  · have h1 := hR.Y_binding (hR.D_pos hK) hK le_rfl
+    rw [h1]
+    exact (hours_meet H hK).ge
+  · refine Tendsto.congr' ?_ ((tendsto_rpow_neg_nhdsGT_zero hθ1).const_mul_atTop hA)
+    filter_upwards [self_mem_nhdsWithin] with K hK
+    exact (hdiv hK).symm
+  · have h := (tendsto_rpow_neg_atTop (by linarith : 0 < 1 - θ)).const_mul (s1 E)
+    rw [mul_zero] at h
+    refine h.congr' ?_
+    filter_upwards [eventually_gt_atTop 0] with K hK
+    rw [neg_sub]
+    exact (hdiv hK).symm
+
+omit [DecidableEq I] in
+/-- **With chosen hours the gap is the cost of work (PROVED).** What is left of
+output after capital, compute and labour's net pay is exactly the sum of what
+the hours that households choose cost them. -/
+theorem hours_work {C K : ℝ} (hC : 0 < C) (hK : 0 < K) :
+    (∀ j, 0 ≤ cost E.ψ (E.χ j) (hM E K C 0 j)) ∧
+      ∑ j, cost E.ψ (E.χ j) (hM E K C 0 j)
+        = (1 - (hoursMkt E).α - (hoursMkt E).γ - (hoursMkt E).ω) * (hoursMkt E).Y C K := by
+  have hag := one_sub_ag_pos H
+  have hψ := H.ψ_pos
+  refine ⟨fun j => cost_nK_nonneg (mkt_reg H hC le_rfl hag) hK j, ?_⟩
+  have h1 := workCost_eq H hK hC le_rfl hag
+  unfold workCost at h1
+  rw [h1, hours_out H hK hC]
+  show _ = (1 - E.P.α - E.P.γ - (1 - E.P.α - E.P.γ) / (1 + E.ψ)) * YM E K C 0
+  have : (1 : ℝ) + E.ψ ≠ 0 := by linarith
+  field_simp
+  ring
+
+end Hours
+
 /-! ## The votes are one family -/
 
 /-- The economy with enough capacity: full output `top`. -/

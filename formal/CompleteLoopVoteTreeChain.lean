@@ -50,6 +50,26 @@ the cost is zero and this is its consumption. -/
 noncomputable def eats (V : VTree Nd I κ J) (z : Plan Nd) (a : I → Nd → ℝ) (j : I) (n : Nd) : ℝ :=
   cons V z a j n + V.work j (cap V z n) (kN V plain z n)
 
+/-- What households consume beyond the cost of work, with everything else that
+uses goods, is short of output by the part of output that is paid to nobody. -/
+theorem goods_cons (hx : ∑ j, V.x0 j = 1) (hℓ : ∑ j, V.ℓ j = 1) (hP : MktReg V.prod)
+    (hv : VoteEq V plain z a) (n : Nd) (hK : 0 < kN V plain z n) (hC : 0 < cap V z n) :
+    ∑ j, cons V z a j n + z n 0 + iN V plain z n + V.lam n * yN V plain z n
+        + V.prod.uc * min (V.prod.D (kN V plain z n)) (cap V z n)
+        + (1 - V.prod.α - V.prod.γ - V.prod.ω) * yN V plain z n
+      = yN V plain z n + (1 - V.P.δ) * kN V plain z n := by
+  have h1 : ∑ j, cons V z a j n = capI V plain z n + wgN V plain z n - z n 0 := by
+    show ∑ j, (capI V plain z n / kN V plain z n
+      * ain (frame V fun j => crraUtility (V.σ j)) j (a j) n + V.ℓ j * wgN V plain z n - a j n) = _
+    rw [sum_sub_distrib, sum_add_distrib, ← mul_sum, owned_all hx hv n, ← sum_mul, hℓ, one_mul,
+      div_mul_cancel₀ _ hK.ne', hv.clear n]
+  have h2 : rnN V plain z n = V.prod.γ * yN V plain z n
+      - V.prod.uc * min (V.prod.D (kN V plain z n)) (cap V z n) := hP.rn_eq hC hK
+  rw [h1]
+  unfold capI wgN
+  rw [h2]
+  ring
+
 /-- **Goods balance at every node, with nothing left over (PROVED).** What the
 households use, the capital they carry out, the voted investment in capacity,
 the levy and the running cost of the compute in use are all of output and the
@@ -62,20 +82,28 @@ theorem goods_vote (hx : ∑ j, V.x0 j = 1) (hℓ : ∑ j, V.ℓ j = 1) (hP : Mk
     ∑ j, eats V z a j n + z n 0 + iN V plain z n + V.lam n * yN V plain z n
         + V.prod.uc * min (V.prod.D (kN V plain z n)) (cap V z n)
       = yN V plain z n + (1 - V.P.δ) * kN V plain z n := by
-  have h1 : ∑ j, cons V z a j n = capI V plain z n + wgN V plain z n - z n 0 := by
-    show ∑ j, (capI V plain z n / kN V plain z n
-      * ain (frame V fun j => crraUtility (V.σ j)) j (a j) n + V.ℓ j * wgN V plain z n - a j n) = _
-    rw [sum_sub_distrib, sum_add_distrib, ← mul_sum, owned_all hx hv n, ← sum_mul, hℓ, one_mul,
-      div_mul_cancel₀ _ hK.ne', hv.clear n]
-  have h2 : rnN V plain z n = V.prod.γ * yN V plain z n
-      - V.prod.uc * min (V.prod.D (kN V plain z n)) (cap V z n) := hP.rn_eq hC hK
+  have h1 := goods_cons hx hℓ hP hv n hK hC
   have h3 : ∑ j, V.work j (cap V z n) (kN V plain z n)
       = (1 - V.prod.α - V.prod.γ - V.prod.ω) * yN V plain z n := hw _ _ hC hK
   unfold eats
-  rw [sum_add_distrib, h1, h3]
-  unfold capI wgN
-  rw [h2]
-  ring
+  rw [sum_add_distrib, h3]
+  linarith
+
+/-- **NEGATIVE: a share of output that nobody gets is a leak.** Drop the tie
+between the gap and the cost of work. If hours are fixed and the three shares
+add up to less than one, then in every vote equilibrium goods go missing at
+every node. -/
+theorem lost_share_NEGATIVE (hx : ∑ j, V.x0 j = 1) (hℓ : ∑ j, V.ℓ j = 1) (hP : MktReg V.prod)
+    (h0 : ∀ j C K, V.work j C K = 0) (hgap : V.prod.α + V.prod.γ + V.prod.ω < 1)
+    (hv : VoteEq V plain z a) (n : Nd) (hK : 0 < kN V plain z n) (hC : 0 < cap V z n) :
+    ∑ j, eats V z a j n + z n 0 + iN V plain z n + V.lam n * yN V plain z n
+        + V.prod.uc * min (V.prod.D (kN V plain z n)) (cap V z n)
+      < yN V plain z n + (1 - V.P.δ) * kN V plain z n := by
+  have h1 := goods_cons hx hℓ hP hv n hK hC
+  have hY : 0 < yN V plain z n := hP.Y_pos hC hK
+  unfold eats
+  simp only [h0, add_zero]
+  nlinarith [mul_pos (show 0 < 1 - V.prod.α - V.prod.γ - V.prod.ω by linarith) hY]
 
 omit [Fintype Nd] in
 /-- **With fixed hours the shares have to add up (PROVED).** If no household
@@ -226,6 +254,8 @@ structure VoteAt [Fintype Nd] (V : VTree Nd I κ J) (z : Plan Nd) (a : I → Nd 
   /-- Capital is owned: the claims brought in add up to it. -/
   owned : 0 < kN V plain z n ∧
     ∑ j, ain (frame V fun j => crraUtility (V.σ j)) j (a j) n = kN V plain z n
+  /-- There is compute capacity. -/
+  room : 0 < cap V z n
   /-- Contracts: what each household owes, adding up to the levy, out of its
   gross income. -/
   dues : (∀ j, 0 ≤ owes V z a n j) ∧ ∑ j, owes V z a n j = V.lam n * yN V plain z n ∧
@@ -353,7 +383,7 @@ theorem vote_at {V : VTree Nd I κ J} (h : VHypT V lbar M ch ψ) {z : Plan Nd} {
     · exact ((hv.best j).1 m).1
   have hL : 0 ≤ V.lam n * yN V plain z n := mul_nonneg (h.lam_nonneg n) hY.le
   have hτ := hv.split_mem n
-  refine ⟨⟨hK, hin⟩, ⟨fun j => ?_, ?_, fun j => net_income hK j⟩, ⟨hα, mul_pos hω hY⟩,
+  refine ⟨⟨hK, hin⟩, hC, ⟨fun j => ?_, ?_, fun j => net_income hK j⟩, ⟨hα, mul_pos hω hY⟩,
     ⟨h.mreg.rn_nonneg hC hK, h.mreg.rn_pos_iff hC hK⟩, ?_,
     fun j => ⟨((hv.best j).1 n).1, (hv.best j).2.1 n⟩, hv.clear n,
     ⟨hsp.1, hsp.2.1, fun k hk => ?_⟩, ⟨hv.split_unbeaten n, hv.invest_unbeaten n⟩,

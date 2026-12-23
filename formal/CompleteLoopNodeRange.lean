@@ -800,6 +800,45 @@ theorem no_capacity_NEGATIVE {lbar a0 w0 m M : ℝ} (p : Prim E lbar) (hδ1 : E.
       have h5 : 0 ≤ E.P.β j * (B ^ (-E.σ j) * b 1) := by positivity
       linarith
 
+/-- The economy with first capital `m` and first claims in proportion to labour. -/
+def startAt (E : Econ I κ J) (m : ℝ) : Econ I κ J :=
+  { E with P := { E.P with K0 := m, x0 := E.ℓ } }
+
+/-- **NEGATIVE: the least output is needed.** For every technology, patience,
+least shares, `η` and `ζ` there are a floor `m` and a top `M` that meet every
+condition of `FamEdges`, and an economy that starts at `m`, in which every
+bound but the least output `out` holds, each plan is best, and nobody
+carries any claims. So capital falls below the floor. -/
+theorem least_output_needed_NEGATIVE [Nonempty I] {lbar a0 w0 η ζ : ℝ} (p : Prim E lbar)
+    (ha : 0 < a0) (hw : 0 < w0) (haw : a0 + w0 < 1) (hη : 0 < η) (hη1 : η ≤ 1) (hζ : 0 < ζ)
+    (hζ1 : ζ ≤ 1) (hδ : 0 < E.P.δ) (hδ1 : E.P.δ < 1) (hℓ : ∀ j, 0 < E.ℓ j)
+    (h0 : Tendsto (fun K => E.Y K / K) (𝓝[>] 0) atTop)
+    (hinf : Tendsto (fun K => E.Y K / K) atTop (𝓝 0)) :
+    ∃ m M, 0 < m ∧ FamEdges (startAt E m) a0 w0 η ζ m M ∧
+      ∃ (o r : Fin 2 → ℝ) (y a : I → Fin 2 → ℝ),
+        (∀ n, a0 * o n / readK (startAt E m) two (fun _ => m) M (fun n => ∑ j, a j n) n
+          + (1 - E.P.δ) ≤ r n) ∧
+        (∀ j n, E.ℓ j * (w0 * o n) ≤ y j n) ∧
+        (∀ n, r n * readK (startAt E m) two (fun _ => m) M (fun n => ∑ j, a j n) n + ∑ j, y j n
+          ≤ fY E (readK (startAt E m) two (fun _ => m) M (fun n => ∑ j, a j n) n)) ∧
+        (∀ j, BestN (houses (startAt E m) E.ℓ two (fun _ => 1) (fun _ => 1)) (E.σ j) r y j (a j)) ∧
+        ∑ j, a j 0 = 0 := by
+  obtain ⟨m1, M, e⟩ := fam_edges_exist p ha hw haw hη hη1 hζ hζ1 hδ hδ1 hℓ h0 hinf
+  obtain ⟨m, hm, hmm, hmY⟩ : ∃ m, 0 < m ∧ m ≤ m1 ∧ 1 ≤ E.Y m / m :=
+    ((eventually_mem_nhdsWithin (a := (0 : ℝ)) (s := Set.Ioi 0)).and
+      (((eventually_le_nhds e.m_pos).filter_mono nhdsWithin_le_nhds).and
+        (h0.eventually_ge_atTop _))).exists
+  rw [le_div_iff₀ hm, one_mul] at hmY
+  have e' := e.lower hm hmm
+  have p' : Prim (startAt E m) lbar :=
+    { p with
+      reg := { p.reg with
+        K0_pos := hm
+        x0_pos := hℓ
+        x0_sum := p.ℓ_sum } }
+  exact ⟨m, M, hm, ⟨hm, le_rfl, e'.m_le.trans e'.le_M, e'.top, e'.drift, e'.hold⟩,
+    no_capacity_NEGATIVE p' hδ1 (fun _ => rfl) rfl hm (e'.m_le.trans e'.le_M) hmY⟩
+
 end Negative
 
 end CompleteLoopNodeRange
