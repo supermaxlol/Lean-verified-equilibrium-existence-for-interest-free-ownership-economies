@@ -1726,7 +1726,8 @@ theorem vote_equilibrium_no_last_date [Fintype S] [DecidableEq S] [Nonempty S] [
     {W : VInf S I κ J} {lbar : ℝ} {k : ℕ} (hb : VoteBase W.toVData lbar) (h : InfOK W lbar k)
     (hℓ : ∀ j, 0 < W.ℓ j) :
     ∃ (m0 M cT ch : ℝ) (z : Plan (IHist S)) (a : I → IHist S → ℝ), 0 < m0 ∧ 0 < cT ∧
-      W.VoteEq cT z a ∧ (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧ (∀ n, cT ≤ z n 1 ∧ z n 1 ≤ ch) := by
+      W.VoteEq cT z a ∧ (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧ (∀ n, cT ≤ z n 1 ∧ z n 1 ≤ ch) ∧
+      VHypT (W.full cT) lbar M ch (fun _ => m0) ∧ z ∈ ZBox (W.full cT) M ch := by
   obtain ⟨m0, M, c, cT, ch, zT, aT, φ, z, a, h1, -, h4, h5, hφ, hT, hzl, hal, hA, hband, hmem,
     hlohi, hzB, hfull, hzbox⟩ := limit_core hb h hℓ
   have hS := slopes_of_limit h1 hφ hT hzl hal hA hband hmem hlohi hzB hfull hzbox
@@ -1734,7 +1735,7 @@ theorem vote_equilibrium_no_last_date [Fintype S] [DecidableEq S] [Nonempty S] [
     { toAlloc := hA
       split_unbeaten := split_unbeaten_inf hA hS hfull hzB hband
       invest_unbeaten := invest_unbeaten_inf hA hS hfull hzB hband },
-    hband, fun n => hzbox n 1⟩
+    hband, fun n => hzbox n 1, hfull, hzB⟩
 
 /-! ## Witness -/
 
@@ -1760,8 +1761,10 @@ theorem wW_ok : InfOK wW (1 / 50) 0 where
 dates has a vote equilibrium with no last date. -/
 theorem no_last_date_witness : ∃ (m0 M cT ch : ℝ) (z : Plan (IHist Unit))
     (a : Fin 2 → IHist Unit → ℝ), 0 < m0 ∧ 0 < cT ∧ wW.VoteEq cT z a ∧
-      (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧ (∀ n, cT ≤ z n 1 ∧ z n 1 ≤ ch) :=
-  vote_equilibrium_no_last_date (W := wW) yearD_base wW_ok fun _ => by show (0 : ℝ) < 1 / 2; norm_num
+      (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧ (∀ n, cT ≤ z n 1 ∧ z n 1 ≤ ch) := by
+  obtain ⟨m0, M, cT, ch, z, a, h1, h2, h3, h4, h5, -, -⟩ := vote_equilibrium_no_last_date (W := wW)
+    yearD_base wW_ok fun _ => by show (0 : ℝ) < 1 / 2; norm_num
+  exact ⟨m0, M, cT, ch, z, a, h1, h2, h3, h4, h5⟩
 
 end Witness
 
