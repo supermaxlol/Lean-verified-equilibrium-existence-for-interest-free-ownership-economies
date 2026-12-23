@@ -419,7 +419,7 @@ theorem vote_at {V : VTree Nd I κ J} (h : VHypT V lbar M ch ψ) {z : Plan Nd} {
     ⟨hsp.1, hsp.2.1, fun k hk => ?_⟩, ⟨hv.split_unbeaten n, hv.invest_unbeaten n⟩,
     goods_vote h.x0_sum h.ℓ_sum h.mreg h.work_sum hv n hK hC⟩
   · exact add_nonneg (mul_nonneg (hx0 j) (mul_nonneg (h.tlo_nonneg.trans hτ.1) hL))
-      (mul_nonneg (h.ℓ_pos j).le (mul_nonneg (sub_nonneg.mpr (hτ.2.trans h.thi_le_one)) hL))
+      (mul_nonneg (h.ℓ_nonneg j) (mul_nonneg (sub_nonneg.mpr (hτ.2.trans h.thi_le_one)) hL))
   · unfold owes
     rw [sum_add_distrib, ← sum_mul, ← sum_mul, hx, h.ℓ_sum]; ring
   · rw [← mul_sum, hin]

@@ -64,8 +64,8 @@ output that is paid to nobody. Here all three are closed in one economy.
 - **Which way the vote on investment goes is not shown.** No share beats the one
   in force. The witnesses do not compute it.
 - The other limits are those of `CompleteLoopVoteTreeRange` and
-  `CompleteLoopVoteTreeHours`. Curvature is above one, every household has some
-  labour, wealth does not change hours, and uniqueness is not claimed. The
+  `CompleteLoopVoteTreeHours`. Curvature is above one, every household starts
+  with some labour or some claims, wealth does not change hours, and uniqueness is not claimed. The
   numbers are an example and are not fitted to data.
 -/
 
@@ -465,7 +465,8 @@ noncomputable def yearW : VData (Fin 2) (Fin 1) (Fin 1) :=
 
 theorem yearW_base : VoteBase yearW (1 / 50) :=
   { yearD_base with
-    ℓ_pos := fun j => by fin_cases j <;> norm_num [yearW]
+    ℓ_nonneg := fun j => by fin_cases j <;> norm_num [yearW]
+    able := fun j => .inl (by fin_cases j <;> norm_num [yearW])
     ℓ_sum := by rw [Fin.sum_univ_two]; norm_num [yearW]
     x0_nonneg := fun j => by fin_cases j <;> norm_num [yearW]
     x0_sum := by rw [Fin.sum_univ_two]; norm_num [yearW] }
