@@ -115,6 +115,8 @@ stays there. Deriving them from technology and patience is the next step.
 An instance where the capacity bound binds is not built here.
 
 **Limit.** Compute rent goes to nobody. When capacity binds, compute's whole share of output is counted as used up, so the rent leaves the economy. CompleteLoopTreeEconomy pays it to the owners of capital.
+
+**Limit.** Part of the levy goes to nobody. The maintenance action raises four times the administration cost, and one times that cost is used. The whole levy is counted as used up. The rest stays in the institution's budget until a budget cut removes it.
 -/
 
 namespace CompleteLoopOneChain

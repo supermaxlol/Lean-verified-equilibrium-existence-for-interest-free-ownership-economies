@@ -42,6 +42,8 @@ firms buy `computeAt K`; above it they get the capacity. Resources are
 
 **Limit.** Compute rent goes to nobody. When capacity binds, compute's whole share of output is counted as used up, so the rent leaves the economy. CompleteLoopTreeEconomy pays it to the owners of capital.
 The rent is compared with the upkeep it could pay, but the goods balance does not pay it to anyone.
+
+**Limit.** Part of the levy goes to nobody. The maintenance action raises four times the administration cost, and one times that cost is used. The whole levy is counted as used up. The rest stays in the institution's budget until a budget cut removes it.
 -/
 
 namespace CompleteLoopRationed

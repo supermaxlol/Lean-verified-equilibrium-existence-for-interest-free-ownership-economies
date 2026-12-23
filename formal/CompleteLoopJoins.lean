@@ -89,6 +89,8 @@ This reverses the choice to pin the compute price at unit cost.
   equal to the date-zero rent is sustainable.
 - `w4_slack_NEGATIVE`: on a slack economy (`shrinkPar`) the rent is zero
   at every date, so a project with upkeep one is never sustainable.
+
+**Limit.** Part of the levy goes to nobody. The maintenance action raises four times the administration cost, and one times that cost is used. The whole levy is counted as used up. The rest stays in the institution's budget until a budget cut removes it.
 -/
 
 namespace CompleteLoopJoins

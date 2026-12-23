@@ -58,6 +58,8 @@ saves as much as a more patient log owner.
   `s = 1`, consumption is zero and the conclusion fails.
 - `log_rule_breaks_crra_euler_NEGATIVE`: the old log rule violates the
   Euler equation of any owner with `σ ≠ 1` and `β g ≠ 1`.
+
+**Limit.** Part of the levy goes to nobody. The maintenance action raises four times the administration cost, and one times that cost is used. The whole levy is counted as used up. The rest stays in the institution's budget until a budget cut removes it.
 -/
 
 namespace CompleteLoopCRRA
