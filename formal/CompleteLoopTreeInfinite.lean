@@ -25,7 +25,8 @@ to an equilibrium on the infinite tree.
   `valN` is a plan's value to depth `N`.
 - `IHyp`: the conditions. Capital at node `n` in `[m n, Mb n]` with
   `m n > 0`; `R` and `y` continuous there; an income floor `ybar j n > 0`
-  at each node; utility bounded above, continuous and increasing on
+  at each node; claims at the root adding up to starting capital; utility
+  bounded above, continuous and increasing on
   `c > 0`, and going to minus infinity at zero (`low`); summed weights and
   summed weighted utility of the income floor both finite.
 
@@ -263,7 +264,7 @@ at least `ybar j n > 0`. Utility is bounded above by `Λ ≥ 0`, increasing
 and continuous on `(0, ∞)`, and runs to minus infinity at zero
 consumption (`low`): this is CRRA with curvature above one. The weights
 and the weighted utility of income are summable over histories. -/
-structure IHyp [Fintype S] (E : TreeEcon (IHist S) I) (m Mb : IHist S → ℝ)
+structure IHyp [Fintype S] [Fintype I] (E : TreeEcon (IHist S) I) (m Mb : IHist S → ℝ)
     (ybar : I → IHist S → ℝ) (Λ : ℝ) : Prop where
   tree : E.tr = itree S
   π_pos : ∀ j n, 0 < E.π j n
@@ -274,6 +275,7 @@ structure IHyp [Fintype S] (E : TreeEcon (IHist S) I) (m Mb : IHist S → ℝ)
   y_ge : ∀ j n K, K ∈ Set.Icc (m n) (Mb n) → ybar j n ≤ E.y j n K
   ybar_pos : ∀ j n, 0 < ybar j n
   F0_nonneg : ∀ j, 0 ≤ E.F0 j
+  F0_sum : ∑ j, E.F0 j = E.K0
   κ_nonneg : ∀ n, 0 ≤ E.κ n
   κ_le : ∀ n, E.κ n ≤ 1
   dep_nonneg : 0 ≤ E.dep
@@ -302,7 +304,7 @@ theorem capOf_nonneg_gen {Nd : Type*} (E' : TreeEcon Nd I) (Sp : Nd → ℝ) (j 
 
 section Floor
 
-variable [Fintype S] {E : TreeEcon (IHist S) I} {m Mb : IHist S → ℝ}
+variable [Fintype S] [Fintype I] {E : TreeEcon (IHist S) I} {m Mb : IHist S → ℝ}
   {ybar : I → IHist S → ℝ} {Λ : ℝ} (H : IHyp E m Mb ybar Λ)
 include H
 
@@ -470,13 +472,13 @@ theorem X_eq (T : ℕ) : ext T (Sp T) = fun n => ∑ j, ext T (a T j) n := by
   funext ν
   exact (hEq T).clear ν
 
-omit hEq [Fintype I] in
+omit hEq in
 theorem Kof_mem_inf (T : ℕ) (n : IHist S) (h : n.1 ≤ T) :
     Kof E (ext T (Sp T)) n ∈ Set.Icc (m n) (Mb n) := by
   have := hK T (nodeT T n h)
   rwa [Kof_trunc E H.tree, emb_nodeT] at this
 
-omit hEq [Fintype I] in
+omit hEq in
 /-- Capital carried out of a node is capital at its child. -/
 theorem X_le [Nonempty S] (T : ℕ) (n : IHist S) (h : n.1 < T) : ext T (Sp T) n ≤ Mb (chd n) := by
   have hm := (Kof_mem_inf H hK T (chd n) (by unfold chd; simp only; omega)).2
@@ -1009,7 +1011,7 @@ noncomputable def wI : TreeEcon (IHist Unit) Unit where
   K0 := 1
   R := fun _ _ => 1
   y := fun _ _ _ => 2
-  F0 := fun _ => 0
+  F0 := fun _ => 1
   π := fun _ n => (1 / 2 : ℝ) ^ n.1
   u := fun _ c => -max c⁻¹ 1
   κ := fun _ => 1 / 2
@@ -1035,7 +1037,8 @@ theorem w_hyp : IHyp wI (fun _ => 1 / 2) (fun _ => 1) (fun _ _ => 2) 0 where
   R_nonneg := fun _ _ _ => by show (0 : ℝ) ≤ 1; norm_num
   y_ge := fun _ _ _ _ => le_rfl
   ybar_pos := fun _ _ => by norm_num
-  F0_nonneg := fun _ => le_rfl
+  F0_nonneg := fun _ => zero_le_one
+  F0_sum := by simp [wI]
   κ_nonneg := fun _ => by show (0 : ℝ) ≤ 1 / 2; norm_num
   κ_le := fun _ => by show (1 / 2 : ℝ) ≤ 1; norm_num
   dep_nonneg := by show (0 : ℝ) ≤ 1; norm_num
@@ -1077,7 +1080,7 @@ theorem w_cap (T : ℕ) (δ : ℝ) (Sp b : Hist Unit T → ℝ) (hb : ∀ ν, 0 
   have hx : 0 ≤ ain (trunc wI T δ) () b ν := by
     unfold ain
     rcases (trunc wI T δ).tr.par ν with _ | p
-    · exact le_rfl
+    · exact zero_le_one
     · exact hb p
   unfold capA capOf Vof
   show 1 ≤ min (1 / 2 * (1 * _ + 2) + (1 - 1 / 2) * (1 - 1) * _) (1 * _ + 2)
@@ -1098,7 +1101,7 @@ theorem w_feq (T : ℕ) (δ : ℝ) :
       have hx : 0 ≤ ain (trunc wI T δ) () (fun _ => (1 / 2 : ℝ)) ν := by
         unfold ain
         rcases (trunc wI T δ).tr.par ν with _ | p
-        · exact le_rfl
+        · exact zero_le_one
         · norm_num
       unfold cnsA VA Vof
       show 1 ≤ 1 * _ + 2 - 1 / 2

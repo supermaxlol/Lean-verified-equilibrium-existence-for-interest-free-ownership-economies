@@ -9,7 +9,7 @@ node stay general functions of the capital there, so the production economy on t
 `trunc E T δ` cuts the economy at date `T`, with utility flattened below `δ`.
 
 Conditions (`IHyp`): capital at node `n` in `[m n, Mb n]` with `m n > 0`; return and income continuous
-on that interval; an income floor `ybar j n > 0` at every node; utility bounded above, continuous and
+on that interval; an income floor `ybar j n > 0` at every node; claims at the root adding up to starting capital; utility bounded above, continuous and
 increasing for positive consumption, and going to minus infinity at zero (`low`); the summed weights
 and the summed weighted utility of the income floor both finite.
 

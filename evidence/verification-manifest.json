@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 1923,
-  "audited_endpoints": 19786,
+  "module_count": 1924,
+  "audited_endpoints": 19792,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -41934,6 +41934,23 @@
         "CompleteLoopTreeRangeInfiniteWitness.shut_decay",
         "CompleteLoopTreeRangeInfiniteWitness.shut_cns",
         "CompleteLoopTreeRangeInfiniteWitness.closed_for_good_NEGATIVE"
+      ],
+      "lint_warnings": 0
+    },
+    "CompleteLoopTreeProductionInfinite": {
+      "stage": "LOOP",
+      "title": "COMPLETE_LOOP_TREE_PRODUCTION_INFINITE",
+      "source": "formal/CompleteLoopTreeProductionInfinite.lean",
+      "source_sha256": "82876d7d4ef962fa167c77aa57ec6840d6cc3ed9a190541ba0aec64b7c8b826a",
+      "audit_log": "evidence/axioms/CompleteLoopTreeProductionInfinite.txt",
+      "audit_log_sha256": "964bcd83782f6a2b5c485b2ac44262d60e42c5bb9a2521b96eda67bba77b6d79",
+      "audited_declarations": [
+        "CompleteLoopTreeProductionInfinite.ain_total_cl",
+        "CompleteLoopTreeProductionInfinite.goods_cl",
+        "CompleteLoopTreeProductionInfinite.valN_eq_valC",
+        "CompleteLoopTreeProductionInfinite.production_infinite",
+        "CompleteLoopTreeProductionInfinite.yearly_production_infinite",
+        "CompleteLoopTreeProductionInfinite.closures_for_good_NEGATIVE"
       ],
       "lint_warnings": 0
     }

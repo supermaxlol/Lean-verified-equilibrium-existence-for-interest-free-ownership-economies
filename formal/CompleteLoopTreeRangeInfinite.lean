@@ -515,6 +515,9 @@ theorem prod_ihyp (pr : Prim E lbar) (r : RentHyp E rn) (hδ1 : E.P.δ < 1)
       linarith
     ybar_pos := fun j n => mul_pos (hℓ j) (mul_pos hw (pr.Y_pos (hlo n)))
     F0_nonneg := fun j => mul_nonneg (pr.reg.x0_pos j).le hK0'
+    F0_sum := by
+      show ∑ j, E.P.x0 j * E.P.K0 = E.P.K0
+      rw [← sum_mul, pr.reg.x0_sum, one_mul]
     κ_nonneg := hL.kap_nonneg
     κ_le := hL.kap_le
     dep_nonneg := pr.δ_nonneg
