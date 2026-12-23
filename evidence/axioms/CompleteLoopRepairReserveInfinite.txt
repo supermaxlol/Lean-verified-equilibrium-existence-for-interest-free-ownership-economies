@@ -1,0 +1,5 @@
+'CompleteLoopRepairReserveInfinite.billInf_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopRepairReserveInfinite.billInf_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopRepairReserveInfinite.reserve_no_last_date' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopRepairReserveInfinite.reserve_too_small_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopRepairReserveInfinite.reserve_no_last_date_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 1971,
-  "audited_endpoints": 21004,
+  "module_count": 1973,
+  "audited_endpoints": 21009,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -43660,9 +43660,9 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_VOTE_TREE_JOIN",
       "source": "formal/CompleteLoopVoteTreeJoin.lean",
-      "source_sha256": "9d5190913fdd3788a5196e68143fce617030cc17b9ddc6f2dea67a4febaf8df8",
+      "source_sha256": "d7c21a1d1a116c33d257b7db82de13f797a975215c0aaa9de75b78ab7fe29606",
       "audit_log": "evidence/axioms/CompleteLoopVoteTreeJoin.txt",
-      "audit_log_sha256": "f99b32977664a0d29668705ad148a23158790dbbb6d6ea09688a5bda9cd408a9",
+      "audit_log_sha256": "9ff1f8a4d26f1b7762d60e7b94c67d468ddb91ad97e584630592b78d96e3c109",
       "audited_declarations": [
         "CompleteLoopVoteTreeJoin.onTree_full",
         "CompleteLoopVoteTreeJoin.onTree_ok",
@@ -43673,13 +43673,40 @@
         "CompleteLoopVoteTreeJoin.refill_no_last_date",
         "CompleteLoopVoteTreeJoin.amended_row_inf",
         "CompleteLoopVoteTreeJoin.amended_no_last_date",
-        "CompleteLoopVoteTreeJoin.onBill_full",
-        "CompleteLoopVoteTreeJoin.reserve_row_inf",
-        "CompleteLoopVoteTreeJoin.reserve_no_last_date",
-        "CompleteLoopVoteTreeJoin.reserve_no_last_date_witness",
         "CompleteLoopVoteTreeJoin.first_cut_inf",
         "CompleteLoopVoteTreeJoin.risk_witness",
         "CompleteLoopVoteTreeJoin.no_means_inf_NEGATIVE"
+      ],
+      "lint_warnings": 0
+    },
+    "CompleteLoopRepairReserveInfinite": {
+      "stage": "LOOP",
+      "title": "COMPLETE_LOOP_REPAIR_RESERVE_INFINITE",
+      "source": "formal/CompleteLoopRepairReserveInfinite.lean",
+      "source_sha256": "5e3283152b5a4ea012f008636dc0292521a9edf00b040c7d13fef523489acab6",
+      "audit_log": "evidence/axioms/CompleteLoopRepairReserveInfinite.txt",
+      "audit_log_sha256": "62cc8e2655b1c9952f975f9316b0d9d8f3c259face566200b7b987a898bbbfb0",
+      "audited_declarations": [
+        "CompleteLoopRepairReserveInfinite.billInf_full",
+        "CompleteLoopRepairReserveInfinite.billInf_ok",
+        "CompleteLoopRepairReserveInfinite.reserve_no_last_date",
+        "CompleteLoopRepairReserveInfinite.reserve_too_small_NEGATIVE",
+        "CompleteLoopRepairReserveInfinite.reserve_no_last_date_witness"
+      ],
+      "lint_warnings": 0
+    },
+    "CompleteLoopSurpriseInfinite": {
+      "stage": "LOOP",
+      "title": "COMPLETE_LOOP_SURPRISE_INFINITE",
+      "source": "formal/CompleteLoopSurpriseInfinite.lean",
+      "source_sha256": "4241f7bb9c6cea1f29b384674d82bc1c1eb813202c6a63ef5e18357b1fc020d9",
+      "audit_log": "evidence/axioms/CompleteLoopSurpriseInfinite.txt",
+      "audit_log_sha256": "de123b9790e307a0ebb2713feb3faf904731eb2944f3a3c72e67d8a7a5ad440c",
+      "audited_declarations": [
+        "CompleteLoopSurpriseInfinite.heldInf_of_inBand",
+        "CompleteLoopSurpriseInfinite.replan_no_last_date",
+        "CompleteLoopSurpriseInfinite.too_big_no_last_date_NEGATIVE",
+        "CompleteLoopSurpriseInfinite.replan_no_last_date_witness"
       ],
       "lint_warnings": 0
     }
