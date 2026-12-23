@@ -130,7 +130,7 @@ theorem core_of_solved {E : Econ I κ J} (H : Tech E) (hx0 : InstitutionalViabil
     (h : TreeSolved E (rent E.P) (reachTree P T) (fun n K => nodeLevy e x0 f n.1 * w K)
       (fun n => nodeKappa e x0 f n.1) (fun n => nodeProb P n.1) lo M) :
     ∃ d S a, CoreEquilibrium e x0 f P T E w lo M d S a := by
-  obtain ⟨d, hd, S, a, hS, hband, hc, hbest⟩ := h
+  obtain ⟨d, hd, -, S, a, hS, hband, hc, hbest⟩ := h 1 one_pos
   obtain ⟨hw1, -, hch⟩ := tree_chain (ut := fun j => flat (E.σ j) d) H hx0 hP0 hP1 hw hS hlo
     (fun n => (hband n).1) hcov
   exact ⟨d, S, a, hd, hS, hbest, hc, hband,
@@ -457,21 +457,3 @@ end Yearly
 
 end CompleteLoopRepairEquilibrium
 
-#print axioms CompleteLoopRepairEquilibrium.econAt_util
-#print axioms CompleteLoopRepairEquilibrium.core_of_solved
-#print axioms CompleteLoopRepairEquilibrium.inst_data
-#print axioms CompleteLoopRepairEquilibrium.institution_equilibrium
-#print axioms CompleteLoopRepairEquilibrium.runBefore_le
-#print axioms CompleteLoopRepairEquilibrium.lowK_ge
-#print axioms CompleteLoopRepairEquilibrium.raise_runBefore
-#print axioms CompleteLoopRepairEquilibrium.institution_goods
-#print axioms CompleteLoopRepairEquilibrium.wit_reach_cut
-#print axioms CompleteLoopRepairEquilibrium.cut_fails
-#print axioms CompleteLoopRepairEquilibrium.wit_le
-#print axioms CompleteLoopRepairEquilibrium.raise_le
-#print axioms CompleteLoopRepairEquilibrium.year_tech
-#print axioms CompleteLoopRepairEquilibrium.year_num
-#print axioms CompleteLoopRepairEquilibrium.react_nodes
-#print axioms CompleteLoopRepairEquilibrium.react_witness
-#print axioms CompleteLoopRepairEquilibrium.flat_witness
-#print axioms CompleteLoopRepairEquilibrium.fixed_cost_witness_NEGATIVE
