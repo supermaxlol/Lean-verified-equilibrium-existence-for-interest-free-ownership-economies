@@ -388,10 +388,10 @@ theorem slopeTree_secSlope (a : Fin 3 → Fin 1 → ℝ) (s' : ℝ) :
     rintro ⟨k, hk⟩
     have hpar : slopeTree.tr.par k = none := rfl
     rw [hpar] at hk
-    exact Option.noConfusion hk
+    simp at hk
   have hinv : investS slopeTree slopePlan 0 = 0 := by
     unfold investS spS
-    rw [if_neg hinner]
+    rw [ite_eq_right hinner]
   rw [slopeTree_kS, slopeTree_capS, slopeTree_xS, hell, hinv]
   norm_num [slopeTree, slopePlan]
 
