@@ -404,7 +404,7 @@ theorem ipar_chd [Nonempty S] (n : IHist S) : ipar (chd n) = some n := by
   rw [Fin.heq_fun_iff (by simp)]
   intro i
   have hi : (i : ℕ) < n.1 := by have := i.2; simp only [Nat.add_sub_cancel] at this; omega
-  simp only [Fin.snoc, Fin.coe_castLE, hi, ↓reduceDIte, cast_eq]
+  simp only [Fin.snoc, Fin.val_castLE, hi, ↓reduceDIte, cast_eq]
   exact congrArg n.snd (Fin.ext (by simp))
 
 /-- A node of length at most `T` as a node of the cut tree. -/
@@ -437,6 +437,7 @@ theorem Kof_mem_inf (T : ℕ) (n : IHist S) (h : n.1 ≤ T) :
   have := hK T (nodeT T n h)
   rwa [Kof_trunc E H.tree, emb_nodeT] at this
 
+omit hEq in
 /-- Capital carried out of a node is capital at its child. -/
 theorem X_le [Nonempty S] (T : ℕ) (n : IHist S) (h : n.1 < T) : ext T (Sp T) n ≤ Mb (chd n) := by
   have hm := (Kof_mem_inf H hK T (chd n) (by unfold chd; simp only; omega)).2
@@ -453,7 +454,7 @@ theorem A_nonneg (T : ℕ) (j : I) (n : IHist S) : 0 ≤ ext T (a T j) n := by
 
 theorem A_le [Nonempty S] (T : ℕ) (j : I) (n : IHist S) (h : n.1 < T) :
     ext T (a T j) n ≤ Mb (chd n) := by
-  refine le_trans ?_ (X_le H hEq hK T n h)
+  refine le_trans ?_ (X_le H hK T n h)
   rw [X_eq hEq]
   show _ ≤ ∑ i, ext T (a T i) n
   exact Finset.single_le_sum (fun i _ => A_nonneg hEq T i n) (Finset.mem_univ j)
@@ -476,8 +477,116 @@ theorem limit_exists [Nonempty S] :
   have hc := ((continuous_apply (j, n)).tendsto z).comp hlim
   refine hc.congr' ?_
   filter_upwards [hφ.tendsto_atTop.eventually_gt_atTop n.1] with k hk
-  simp only [Function.comp, Z, if_pos hk]
+  simp only [Function.comp, Z, hk, ↓reduceIte]
 
 end Limit
+
+
+/-! ## General tools for the limit -/
+
+section Tools
+
+/-- Incoming claims are not negative when the plan is not. -/
+theorem ain_nonneg_gen {Nd : Type*} (E' : TreeEcon Nd I) (j : I) {p : Nd → ℝ}
+    (hF : 0 ≤ E'.F0 j) (hp : ∀ n, 0 ≤ p n) (n : Nd) : 0 ≤ ain E' j p n := by
+  unfold ain
+  rcases E'.tr.par n with _ | m
+  · exact hF
+  · exact hp m
+
+/-- **Saved fractions give a feasible plan** whenever the limit is never negative. -/
+theorem feasible_acl_gen {Nd : Type*} (E' : TreeEcon Nd I) (S' : Nd → ℝ) (j : I) {s : Nd → ℝ}
+    (hs : s ∈ Frac) (hF : 0 ≤ E'.F0 j) (hcap : ∀ n x, 0 ≤ x → 0 ≤ capOf E' S' j n x) :
+    Feasible E' S' j (acl E' S' j s) := by
+  have hnn : ∀ n, 0 ≤ acl E' S' j s n := fun n => by
+    refine Tree.induction E'.tr (fun n => 0 ≤ acl E' S' j s n) (fun n hn => ?_)
+      (fun n m hnm ih => ?_) n
+    · rw [acl_eq]
+      refine mul_nonneg (hs n (Set.mem_univ n)).1 (hcap n _ ?_)
+      unfold ain; rw [hn]; exact hF
+    · rw [acl_eq]
+      refine mul_nonneg (hs n (Set.mem_univ n)).1 (hcap n _ ?_)
+      unfold ain; rw [hnm]; exact ih
+  intro n
+  refine ⟨hnn n, ?_⟩
+  have hc := hcap n _ (ain_nonneg_gen E' j hF hnn n)
+  rw [acl_eq]
+  unfold capA at hc ⊢
+  have h1 := (hs n (Set.mem_univ n)).2
+  nlinarith
+
+/-- Claims under two sets of fractions agree below depth `N` when the
+fractions agree there. -/
+theorem acl_agree {Nd : Type*} (E' : TreeEcon Nd I) (S' : Nd → ℝ) (j : I) {s s' : Nd → ℝ}
+    (N : ℕ) (hss : ∀ n, E'.tr.rank n < N → s n = s' n) (n : Nd) (hn : E'.tr.rank n < N) :
+    acl E' S' j s n = acl E' S' j s' n := by
+  refine Tree.induction E'.tr (fun n => E'.tr.rank n < N → acl E' S' j s n = acl E' S' j s' n)
+    (fun n hr _ => ?_) (fun n m hnm ih hn => ?_) n hn
+  · rw [acl_eq, acl_eq E' S' j s', hss n (by rw [E'.tr.rank_root n hr]; omega)]
+    unfold capA ain; rw [hr]
+  · have := E'.tr.rank_par n m hnm
+    rw [acl_eq, acl_eq E' S' j s', hss n hn]
+    unfold capA ain; rw [hnm]; simp only; rw [ih (by omega)]
+
+variable [Fintype S]
+
+theorem dsum_tend {α : Type*} {l : Filter α} {f : α → IHist S → ℝ} {g : IHist S → ℝ} {N : ℕ}
+    (h : ∀ n : IHist S, n.1 < N → Tendsto (fun k => f k n) l (𝓝 (g n))) :
+    Tendsto (fun k => dsum N (f k)) l (𝓝 (dsum N g)) := by
+  unfold dsum
+  exact tendsto_finsetSum _ fun t ht => tendsto_finsetSum _ fun h' _ =>
+    h ⟨t, h'⟩ (Finset.mem_range.1 ht)
+
+theorem dIco_mono_on {f g : IHist S → ℝ} {N M : ℕ}
+    (hfg : ∀ n : IHist S, N ≤ n.1 → n.1 < M → f n ≤ g n) : dIco N M f ≤ dIco N M g :=
+  Finset.sum_le_sum fun t ht => Finset.sum_le_sum fun h' _ =>
+    hfg ⟨t, h'⟩ (Finset.mem_Ico.1 ht).1 (Finset.mem_Ico.1 ht).2
+
+theorem dIco_neg (N M : ℕ) (f : IHist S → ℝ) : dIco N M (fun n => -f n) = -dIco N M f := by
+  unfold dIco; simp [Finset.sum_neg_distrib]
+
+theorem dIco_cmul (N M : ℕ) (c : ℝ) (f : IHist S → ℝ) :
+    dIco N M (fun n => c * f n) = c * dIco N M f := by
+  unfold dIco; simp [Finset.mul_sum]
+
+theorem dsum_sub (N : ℕ) (f g : IHist S → ℝ) :
+    dsum N (fun n => f n - g n) = dsum N f - dsum N g := by
+  unfold dsum; simp [Finset.sum_sub_distrib]
+
+theorem dsum_cmul (N : ℕ) (c : ℝ) (f : IHist S → ℝ) :
+    dsum N (fun n => c * f n) = c * dsum N f := by
+  unfold dsum; simp [Finset.mul_sum]
+
+theorem dsum_congr {f g : IHist S → ℝ} {N : ℕ} (h : ∀ n : IHist S, n.1 < N → f n = g n) :
+    dsum N f = dsum N g :=
+  Finset.sum_congr rfl fun t ht => Finset.sum_congr rfl fun h' _ =>
+    h ⟨t, h'⟩ (Finset.mem_range.1 ht)
+
+variable (E : TreeEcon (IHist S) I) (hE : E.tr = itree S)
+include hE
+
+omit [Fintype S] in
+/-- Consumption at a node depends only on the plan at the node and above it. -/
+theorem cnsA_congr (X : IHist S → ℝ) (j : I) {f g : IHist S → ℝ} (n : IHist S)
+    (h : ∀ m : IHist S, m.1 ≤ n.1 → f m = g m) : cnsA E X j f n = cnsA E X j g n := by
+  have hn := h n le_rfl
+  unfold cnsA VA ain
+  rcases hp : E.tr.par n with _ | p
+  · simp only [hn]
+  · have hr := (itree S).rank_par n p (hE ▸ hp)
+    change n.1 = p.1 + 1 at hr
+    simp only [hn, h p (by omega)]
+
+/-- The value of a plan in the cut economy, as a sum to depth `T + 1`. -/
+theorem valA_trunc_eq (T : ℕ) (δ : ℝ) (Sp : Hist S T → ℝ) (j : I) (p : Hist S T → ℝ) :
+    valA (trunc E T δ) Sp j p =
+      dsum (T + 1) fun n => E.π j n * E.u j (max (cnsA E (ext T Sp) j (ext T p) n) δ) := by
+  unfold valA
+  rw [← sum_trunc]
+  refine Finset.sum_congr rfl fun ν _ => ?_
+  rw [cnsA_trunc E hE]
+  rfl
+
+end Tools
 
 end CompleteLoopTreeInf
