@@ -1108,4 +1108,230 @@ theorem dInv_loc [Fintype S] [DecidableEq S] [Nonempty S] {W : VInf S I κ J} {c
     mInc_loc (hAc s)]
   rfl
 
+/-! ## The slopes in the limit -/
+
+section HoldPlain
+
+variable {W : VInf S I κ J} {c m0 M : ℝ} {z : Plan (IHist S)} {a : I → IHist S → ℝ}
+  (hr : ∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M)
+include hr
+
+/-- **Read in the band, the marginal values are the economy's own (PROVED).** -/
+theorem marg_hold_plain [Fintype S] :
+    xN (W.full c) (hold (fun _ => m0) M) z a = xN (W.full c) plain z a ∧
+    mu (W.full c) (hold (fun _ => m0) M) z a = mu (W.full c) plain z a ∧
+    dSplit (W.full c) (hold (fun _ => m0) M) z a = dSplit (W.full c) plain z a ∧
+    W.dInv c (hold (fun _ => m0) M) z a = W.dInv c plain z a := by
+  have hr' : ∀ n, Inner (W.full c) n → m0 ≤ z n 0 ∧ z n 0 ≤ M := fun n _ => hr n
+  have hk := kN_plain (V := W.full c) hr'
+  have hn := (nums_hold_plain (V := W.full c) hr').1
+  have hx : xN (W.full c) (hold (fun _ => m0) M) z a = xN (W.full c) plain z a := by
+    funext n j; unfold xN; rw [hk]
+  have hmu : mu (W.full c) (hold (fun _ => m0) M) z a = mu (W.full c) plain z a := by
+    funext j n; unfold mu; rw [hn]
+  have hmp : mpc (W.full c) (hold (fun _ => m0) M) z = mpc (W.full c) plain z := by
+    funext k; unfold mpc; rw [hk]
+  have hmi : mInc (W.full c) (hold (fun _ => m0) M) z a = mInc (W.full c) plain z a := by
+    funext k j; unfold mInc; rw [hx, hmp]
+  refine ⟨hx, hmu, by funext n j; unfold dSplit; rw [hmu, hx], by
+    funext n j; unfold VInf.dInv; rw [hmu, hx, hmi]⟩
+
+end HoldPlain
+
+omit [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J] in
+/-- A limit of a sequence that is eventually constant is that constant. -/
+theorem lim_of_ev {f : ℕ → ℝ} {L C : ℝ} (hf : Tendsto f atTop (𝓝 L))
+    (he : ∀ᶠ q in atTop, f q = C) : L = C :=
+  tendsto_nhds_unique hf (tendsto_const_nhds.congr' (he.mono fun _ e => e.symm))
+
+omit [DecidableEq I] [Fintype κ] [Fintype J] in
+/-- A coalition decisive at the limit weights is decisive along the way. -/
+theorem decisive_ev {w : ℕ → I → ℝ} {w0 : I → ℝ} {q : ℝ} {G : Finset I}
+    (hw : ∀ j, Tendsto (fun k => w k j) atTop (𝓝 (w0 j)))
+    (h : VotingPower.Decisive w0 q G) : ∀ᶠ k in atTop, VotingPower.Decisive (w k) q G := by
+  unfold VotingPower.Decisive VotingPower.weight at *
+  have t : Tendsto (fun k => ∑ i ∈ G, w k i - q * ∑ i ∈ univ, w k i) atTop
+      (𝓝 (∑ i ∈ G, w0 i - q * ∑ i ∈ univ, w0 i)) :=
+    (tendsto_finsetSum _ fun i _ => hw i).sub ((tendsto_finsetSum _ fun i _ => hw i).const_mul q)
+  filter_upwards [t.eventually (lt_mem_nhds (sub_pos.mpr h))] with k hk
+  linarith
+
+section SlopesLimit
+
+variable [Fintype S] [DecidableEq S] [Nonempty S] {W : VInf S I κ J} {lbar m0 M c cT ch : ℝ}
+  {zT : ∀ T, Plan (Hist S T)} {aT : ∀ T, I → Hist S T → ℝ} {φ : ℕ → ℕ} {z : Plan (IHist S)}
+  {a : I → IHist S → ℝ}
+
+/-- **The slopes pass to the limit (PROVED).** A coalition decisive at the
+limit whose members all gain from moving a ballot one way is decisive on the
+cuts far enough out, its members gain there too, so the ballot sits at that
+end on every such cut and in the limit. -/
+theorem slopes_of_limit (hm0 : 0 < m0) (hφ : StrictMono φ)
+    (hT : ∀ T, VHypT (W.cut T cT) lbar M ch (fun _ => m0) ∧ VoteEq (W.cut T cT) plain (zT T) (aT T) ∧
+      Slopes (W.cut T cT) plain (zT T) (aT T) ∧
+      ∀ n, NodeBounds (W.cut T cT) lbar m0 M c ch (zT T) (aT T) n)
+    (hzl : ∀ n i, Tendsto (fun q => CompleteLoopTreeInf.ext (φ q) (fun m => zT (φ q) m i) n) atTop
+      (𝓝 (z n i)))
+    (hal : ∀ j n, Tendsto (fun q => CompleteLoopTreeInf.ext (φ q) (aT (φ q) j) n) atTop (𝓝 (a j n)))
+    (hA : W.Alloc cT z a) (hband : ∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M)
+    (hmem : ∀ T (m : Hist S T), m.1.val < T → ∀ i,
+      zT T m i ∈ Set.Icc (W.zlo m0 cT i) (W.zhi M ch i))
+    (hlohi : ∀ i, W.zlo m0 cT i ≤ W.zhi M ch i) (hzB : z ∈ ZBox (W.full cT) M ch)
+    (hfull : VHypT (W.full cT) lbar M ch (fun _ => m0))
+    (hzbox : ∀ n i, z n i ∈ Set.Icc (W.zlo m0 cT i) (W.zhi M ch i)) :
+    W.Slopes cT z a := by
+  set lo := W.zlo m0 cT
+  set hi := W.zhi M ch
+  set zc : ℕ → Plan (IHist S) := fun q m i =>
+    clampR (lo i) (hi i) (CompleteLoopTreeInf.ext (φ q) (fun x => zT (φ q) x i) m) with hzcdef
+  set ac : ℕ → I → IHist S → ℝ := fun q j => CompleteLoopTreeInf.ext (φ q) (aT (φ q) j) with hacdef
+  set ρ : IHist S → ℝ → ℝ := hold (fun _ => m0) M
+  have hev : ∀ (n : IHist S) (d : ℕ), ∀ᶠ q in atTop, n.1 + d < φ q := fun n d =>
+    eventually_atTop.2 ⟨n.1 + d + 1, fun q hq => lt_of_lt_of_le (show n.1 + d < q by omega)
+      (hφ.id_le q)⟩
+  have hclc : ∀ i, Continuous (clampR (lo i) (hi i)) := fun i =>
+    continuous_const.max (continuous_id.min continuous_const)
+  have hzc : ∀ n i, Tendsto (fun q => zc q n i) atTop (𝓝 (z n i)) := fun n i => by
+    have := ((hclc i).tendsto _).comp (hzl n i)
+    rwa [clampR_eq (hzbox n i)] at this
+  have hzct : Tendsto zc atTop (𝓝 z) :=
+    tendsto_pi_nhds.2 fun n => tendsto_pi_nhds.2 fun i => hzc n i
+  have hzcB : ∀ q, zc q ∈ ZBox (W.full cT) M ch := fun q n => by
+    have hb' : ∀ i, zc q n i ∈ Set.Icc (lo i) (hi i) := fun i => clampR_mem (hlohi i) _
+    exact ⟨⟨hm0.le.trans (hb' 0).1, (hb' 0).2⟩, hb' 1, hb' 2, hb' 3⟩
+  have hhere : ∀ q (m : Hist S (φ q)), m.1.val < φ q → ∀ i,
+      zc q (emb (φ q) m) i = zT (φ q) m i := by
+    intro q m hm i
+    show clampR (lo i) (hi i) (CompleteLoopTreeInf.ext (φ q) (fun m => zT (φ q) m i)
+      (emb (φ q) m)) = _
+    rw [ext_emb, clampR_eq (hmem _ m hm i)]
+  have hAg : ∀ q (m : Hist S (φ q)), m.1.val < φ q → Agree (zT (φ q)) (zc q) m0 M m := by
+    intro q m hq
+    refine ⟨hhere q m hq, ⟨(hmem _ m hq 0).1, (hmem _ m hq 0).2⟩, fun p hp => ?_⟩
+    have hr : m.1.val = p.1.val + 1 := (histTree S (φ q)).rank_par _ _ hp
+    have hp' : p.1.val < φ q := by omega
+    exact ⟨hhere q p hp', (hmem _ p hp' 0).1, (hmem _ p hp' 0).2⟩
+  -- the whole tree's quantities at the clamped plans converge
+  have hzw : Tendsto zc atTop (𝓝[ZBox (W.full cT) M ch] z) :=
+    tendsto_nhdsWithin_iff.2 ⟨hzct, Eventually.of_forall hzcB⟩
+  have hnums := ((nums_cont (MM := M) hfull).continuousWithinAt hzB).tendsto.comp hzw
+  have hN1 : ∀ m, Tendsto (fun q => (nums (W.full cT) ρ (zc q)).1 m) atTop
+      (𝓝 ((nums (W.full cT) ρ z).1 m)) := fun m =>
+    tendsto_pi_nhds.1 ((continuous_fst.tendsto _).comp hnums) m
+  have hN2 : ∀ j m, Tendsto (fun q => (nums (W.full cT) ρ (zc q)).2 j m) atTop
+      (𝓝 ((nums (W.full cT) ρ z).2 j m)) := fun j m =>
+    tendsto_pi_nhds.1 (tendsto_pi_nhds.1 ((continuous_snd.tendsto _).comp hnums) j) m
+  have hkN : ∀ m, Tendsto (fun q => kN (W.full cT) ρ (zc q) m) atTop
+      (𝓝 (kN (W.full cT) ρ z m)) := fun m =>
+    ((continuousOn_univ.1 (kN_cont (V := W.full cT) (ψ := fun _ => m0) (M := M) m)).tendsto z).comp
+      hzct
+  have hcap : ∀ m, Tendsto (fun q => cap (W.full cT) (zc q) m) atTop (𝓝 (cap (W.full cT) z m)) :=
+    fun m => ((continuousOn_univ.1 (cap_cont (V := W.full cT) m)).tendsto z).comp hzct
+  have hain : ∀ (u : I → ℝ → ℝ) j m, Tendsto (fun q => ain (frame (W.full cT) u) j (ac q j) m)
+      atTop (𝓝 (ain (frame (W.full cT) u) j (a j) m)) := by
+    intro u j m
+    unfold ain
+    rcases (frame (W.full cT) u).tr.par m with _ | p
+    · exact tendsto_const_nhds
+    · exact hal j p
+  have hKp : ∀ m, 0 < kN (W.full cT) ρ z m := fun m => kN_pos hfull z m
+  have hCp : ∀ m, 0 < cap (W.full cT) z m := fun m => cap_pos hfull hzB m
+  have hxN : ∀ m j, Tendsto (fun q => xN (W.full cT) ρ (zc q) (ac q) m j) atTop
+      (𝓝 (xN (W.full cT) ρ z a m j)) := fun m j =>
+    (hain _ j m).div (hkN m) (hKp m).ne'
+  obtain ⟨ex, emu, eds, edi⟩ := marg_hold_plain (W := W) (c := cT) (a := a) hband
+  have hnp := (nums_hold_plain (V := W.full cT) (ψ := fun _ => m0) (M := M) (z := z)
+    fun n _ => hband n).1
+  have hcN : ∀ j m, Tendsto (fun q => cN (frame (W.full cT) fun j => crraUtility (W.σ j))
+      (nums (W.full cT) ρ (zc q)).1 (nums (W.full cT) ρ (zc q)).2 j (ac q j) m) atTop
+      (𝓝 (cN (frame (W.full cT) fun j => crraUtility (W.σ j))
+        (nums (W.full cT) ρ z).1 (nums (W.full cT) ρ z).2 j (a j) m)) := fun j m =>
+    (((hN1 m).mul (hain _ j m)).add (hN2 j m)).sub (hal j m)
+  have hcNp : ∀ j m, 0 < cN (frame (W.full cT) fun j => crraUtility (W.σ j))
+      (nums (W.full cT) ρ z).1 (nums (W.full cT) ρ z).2 j (a j) m := fun j m => by
+    rw [hnp]; exact hA.pos j m
+  have hmu : ∀ j m, Tendsto (fun q => mu (W.full cT) ρ (zc q) (ac q) j m) atTop
+      (𝓝 (mu (W.full cT) ρ z a j m)) := fun j m =>
+    tendsto_const_nhds.mul ((hcN j m).rpow_const (Or.inl (hcNp j m).ne'))
+  have hdS : ∀ m j, Tendsto (fun q => dSplit (W.full cT) ρ (zc q) (ac q) m j) atTop
+      (𝓝 (dSplit (W.full cT) ρ z a m j)) := fun m j =>
+    (hmu j m).mul (tendsto_const_nhds.sub (hxN m j))
+  have hmpc : ∀ m, Tendsto (fun q => mpc (W.full cT) ρ (zc q) m) atTop
+      (𝓝 (mpc (W.full cT) ρ z m)) := fun m =>
+    tendsto_const_nhds.mul
+      (((hfull.mreg.bs_cont.continuousAt (Ioi_mem_nhds (hKp m))).tendsto.comp (hkN m)).mul
+        ((hcap m).rpow_const (Or.inl (hCp m).ne')))
+  have hmInc : ∀ m j, Tendsto (fun q => mInc (W.full cT) ρ (zc q) (ac q) m j) atTop
+      (𝓝 (mInc (W.full cT) ρ z a m j)) := fun m j =>
+    ((hxN m j).mul ((((tendsto_const_nhds.sub ((hzc m 2).mul tendsto_const_nhds)).mul (hmpc m)).add
+      ((tendsto_const_nhds.mul (hmpc m)).sub tendsto_const_nhds)))).add
+      (tendsto_const_nhds.mul (((tendsto_const_nhds.sub ((tendsto_const_nhds.sub (hzc m 2)).mul
+        tendsto_const_nhds)).mul (hmpc m))))
+  have hdI : ∀ m j, Tendsto (fun q => W.dInv cT ρ (zc q) (ac q) m j) atTop
+      (𝓝 (W.dInv cT ρ z a m j)) := fun m j =>
+    (((hmu j m).mul (hxN m j)).neg).add
+      (tendsto_finsetSum _ fun s _ => ((hmu j (ich m s)).mul (hmInc (ich m s) j)).div_const _)
+  have hwt : ∀ m j, Tendsto (fun q => W.rule.weights (xN (W.full cT) ρ (zc q) (ac q) m) j) atTop
+      (𝓝 (W.rule.weights (xN (W.full cT) ρ z a m) j)) := fun m j =>
+    ((hfull.weights_cont j).tendsto _).comp (tendsto_pi_nhds.2 fun j => hxN m j)
+  -- the slopes on the cuts, read on the whole tree
+  have hcut : ∀ (n : IHist S) q (hq : n.1 < φ q),
+      xN (W.full cT) ρ (zc q) (ac q) n = xN (W.cut (φ q) cT) plain (zT (φ q)) (aT (φ q))
+        (cutN (φ q) n hq.le) ∧
+      dSplit (W.full cT) ρ (zc q) (ac q) n
+        = dSplit (W.cut (φ q) cT) plain (zT (φ q)) (aT (φ q)) (cutN (φ q) n hq.le) := by
+    intro n q hq
+    exact ⟨funext fun j => xN_loc (hAg q (cutN (φ q) n hq.le) hq) j,
+      funext fun j => dSplit_loc (hAg q (cutN (φ q) n hq.le) hq) hq j⟩
+  have hcutI : ∀ (n : IHist S) q (hq : n.1 + 1 < φ q),
+      W.dInv cT ρ (zc q) (ac q) n
+        = dInv (W.cut (φ q) cT) plain (zT (φ q)) (aT (φ q)) (cutN (φ q) n (by omega)) := by
+    intro n q hq
+    exact funext fun j => dInv_loc (n := cutN (φ q) n (by omega)) hq
+      (hAg q (cutN (φ q) n (by omega)) (by show n.1 < φ q; omega))
+      (fun s => hAg q (CompleteLoopRepairRisk.child (cutN (φ q) n (by omega)) (by
+        show n.1 < φ q; omega) s) (by show n.1 + 1 < φ q; exact hq)) j
+  refine ⟨fun n G hG hp => ?_, fun n G hG hp => ?_, fun n G hG hp => ?_, fun n G hG hp => ?_⟩
+  all_goals rw [← ex] at hG
+  · rw [← eds] at hp
+    refine lim_of_ev (hzc n 2) ?_
+    filter_upwards [hev n 0, decisive_ev (hwt n) hG, (eventually_all_finset G).2 fun i hi =>
+      (hdS n i).eventually (lt_mem_nhds (hp i hi))] with q hq hd hgain
+    have hq' : n.1 < φ q := by omega
+    obtain ⟨e1, e2⟩ := hcut n q hq'
+    refine Eq.trans (hhere q (cutN (φ q) n hq'.le) hq' 2) ?_
+    rw [e1] at hd
+    exact (hT (φ q)).2.2.1.split_up _ G hd fun i hi => by rw [← e2]; exact hgain i hi
+  · rw [← eds] at hp
+    refine lim_of_ev (hzc n 2) ?_
+    filter_upwards [hev n 0, decisive_ev (hwt n) hG, (eventually_all_finset G).2 fun i hi =>
+      (hdS n i).eventually (gt_mem_nhds (hp i hi))] with q hq hd hgain
+    have hq' : n.1 < φ q := by omega
+    obtain ⟨e1, e2⟩ := hcut n q hq'
+    refine Eq.trans (hhere q (cutN (φ q) n hq'.le) hq' 2) ?_
+    rw [e1] at hd
+    exact (hT (φ q)).2.2.1.split_down _ G hd fun i hi => by rw [← e2]; exact hgain i hi
+  · rw [← edi] at hp
+    refine lim_of_ev (hzc n 3) ?_
+    filter_upwards [hev n 1, decisive_ev (hwt n) hG, (eventually_all_finset G).2 fun i hi =>
+      (hdI n i).eventually (lt_mem_nhds (hp i hi))] with q hq hd hgain
+    have hq' : n.1 < φ q := by omega
+    obtain ⟨e1, -⟩ := hcut n q hq'
+    refine Eq.trans (hhere q (cutN (φ q) n hq'.le) hq' 3) ?_
+    rw [e1] at hd
+    exact (hT (φ q)).2.2.1.invest_up _ G hd fun i hi => by
+      rw [← hcutI n q hq]; exact hgain i hi
+  · rw [← edi] at hp
+    refine lim_of_ev (hzc n 3) ?_
+    filter_upwards [hev n 1, decisive_ev (hwt n) hG, (eventually_all_finset G).2 fun i hi =>
+      (hdI n i).eventually (gt_mem_nhds (hp i hi))] with q hq hd hgain
+    have hq' : n.1 < φ q := by omega
+    obtain ⟨e1, -⟩ := hcut n q hq'
+    refine Eq.trans (hhere q (cutN (φ q) n hq'.le) hq' 3) ?_
+    rw [e1] at hd
+    exact (hT (φ q)).2.2.1.invest_down _ G hd fun i hi => by
+      rw [← hcutI n q hq]; exact hgain i hi
+
+end SlopesLimit
+
 end CompleteLoopVoteTreeCut
