@@ -54,28 +54,15 @@ output (`shareCost`). A fixed amount of goods (`goodsCost`) is a variant.
   possible and never covered, a tree with more dates than that has no
   equilibrium at all.
 
-## Witnesses
-
-- `react_witness`: the yearly economy on any tree of two dates of shocks or
-  more. The levy is 150, and 200 after a failure. A cut closes financing, and
-  every node after it is open again, a second cut included. A flat levy of
-  150 stays closed there. An equilibrium with production exists and
-  `tree_chain` applies to it.
-- `share_witness`, `goods_witness`, `fixed_witness_NEGATIVE`: with the flat
-  levy of 150 at a share of output an equilibrium exists on a tree of any
-  length. At a fixed cost, for each length there is a small enough cost with
-  an equilibrium, and for each cost there is a length without one.
-
 ## Remaining gaps
 
-- **Existence is assumed in `tree_chain`.** The witnesses have an equilibrium
-  from primitives (`wear_eq`), but their households have a consumption
-  target (`targetU`): more is better up to the target and of no use above it.
-  Existence with production for the core's own utility, and the floors that
-  come with it, are being proved elsewhere.
+- **Existence and the floors are assumed in `tree_chain`.**
+  `CompleteLoopRepairEquilibrium` supplies both for the core's own
+  households, and has the witnesses for this file.
 - **The horizon is finite.** After the last date nothing follows. Households
   need not save there, and the levy set there buys no repair.
 - **The levy rule and the unit cost are given.** Votes are to set the levy.
+  When the levy is a share of output, nothing in the economy changes it.
 - **`q` in `tree_survives` is assumed.** It is the households' choice, and is
   at most `1 - δ`.
 - **No trade in old claims at a closed node.** The limit is on each
@@ -771,3 +758,39 @@ theorem raise_run (hx0 : InstitutionalViability x0) {P : List St → St → ℝ}
 end Raise
 
 end CompleteLoopRepairTree
+
+#print axioms CompleteLoopRepairTree.Tech.of_plain
+#print axioms CompleteLoopRepairTree.Y_pos
+#print axioms CompleteLoopRepairTree.shareCost_ok
+#print axioms CompleteLoopRepairTree.goodsCost_ok
+#print axioms CompleteLoopRepairTree.covers_up
+#print axioms CompleteLoopRepairTree.share_covers_iff
+#print axioms CompleteLoopRepairTree.Y_scale
+#print axioms CompleteLoopRepairTree.goods_survives
+#print axioms CompleteLoopRepairTree.Y_le
+#print axioms CompleteLoopRepairTree.resTop_mono
+#print axioms CompleteLoopRepairTree.resTop_small
+#print axioms CompleteLoopRepairTree.Kof_some
+#print axioms CompleteLoopRepairTree.S_nonneg
+#print axioms CompleteLoopRepairTree.Kof_nonneg
+#print axioms CompleteLoopRepairTree.levy_le
+#print axioms CompleteLoopRepairTree.run_capital
+#print axioms CompleteLoopRepairTree.run_floor
+#print axioms CompleteLoopRepairTree.fixed_cost_NEGATIVE
+#print axioms CompleteLoopRepairTree.S_le
+#print axioms CompleteLoopRepairTree.due_share
+#print axioms CompleteLoopRepairTree.viable_iff_open
+#print axioms CompleteLoopRepairTree.instAt_iff
+#print axioms CompleteLoopRepairTree.event_at
+#print axioms CompleteLoopRepairTree.rent_share
+#print axioms CompleteLoopRepairTree.tree_chain
+#print axioms CompleteLoopRepairTree.full_chain_iff
+#print axioms CompleteLoopRepairTree.node_exists
+#print axioms CompleteLoopRepairTree.par_of_cons
+#print axioms CompleteLoopRepairTree.repeat_run
+#print axioms CompleteLoopRepairTree.fixed_levy_NEGATIVE
+#print axioms CompleteLoopRepairTree.tree_survives
+#print axioms CompleteLoopRepairTree.short_iff
+#print axioms CompleteLoopRepairTree.raise_levy
+#print axioms CompleteLoopRepairTree.raise_reopens
+#print axioms CompleteLoopRepairTree.raise_run

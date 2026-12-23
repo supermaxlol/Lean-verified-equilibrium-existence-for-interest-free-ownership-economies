@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 1920,
-  "audited_endpoints": 19676,
+  "module_count": 1921,
+  "audited_endpoints": 19680,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -41261,7 +41261,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_REPAIR_RISK",
       "source": "formal/CompleteLoopRepairRisk.lean",
-      "source_sha256": "36eb9ece2456101e36624b90681d6cfe7bc293cc695de70286318a33f8fccfe1",
+      "source_sha256": "1007ca3a3a2af1c39ec737ab503234e6df53b589caa7a81c47ef8ad4e64a4825",
       "audit_log": "evidence/axioms/CompleteLoopRepairRisk.txt",
       "audit_log_sha256": "5bc05ed4d2b7bc3a6ec0620d01414967d065528596159c85557dbebd46fe40e9",
       "audited_declarations": [
@@ -41606,9 +41606,9 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_REPAIR_TREE",
       "source": "formal/CompleteLoopRepairTree.lean",
-      "source_sha256": "ce58e87e2963892c6ecb16d3be4cab44f66e09af1df26f1b64080dbd644a2781",
+      "source_sha256": "50b5e634d104d38bd5216f303383df89fc0a7a6af71673b54f21e5871d8db4c7",
       "audit_log": "evidence/axioms/CompleteLoopRepairTree.txt",
-      "audit_log_sha256": "345ed51aca22fc150eeeb17475a56d9b9000fb7dee632ddeb93a39b4abb4f8c8",
+      "audit_log_sha256": "f9a816027964cf817e53ed54d9845cea59a60ad586f59207794aedbe0a9bedde",
       "audited_declarations": [
         "CompleteLoopRepairTree.Tech.of_plain",
         "CompleteLoopRepairTree.Y_pos",
@@ -41633,7 +41633,7 @@
         "CompleteLoopRepairTree.viable_iff_open",
         "CompleteLoopRepairTree.instAt_iff",
         "CompleteLoopRepairTree.event_at",
-        "CompleteLoopRepairTree.rent_le",
+        "CompleteLoopRepairTree.rent_share",
         "CompleteLoopRepairTree.tree_chain",
         "CompleteLoopRepairTree.full_chain_iff",
         "CompleteLoopRepairTree.node_exists",
@@ -41644,21 +41644,7 @@
         "CompleteLoopRepairTree.short_iff",
         "CompleteLoopRepairTree.raise_levy",
         "CompleteLoopRepairTree.raise_reopens",
-        "CompleteLoopRepairTree.raise_run",
-        "CompleteLoopRepairTree.wear_eq",
-        "CompleteLoopRepairTree.inst_wear",
-        "CompleteLoopRepairTree.wit_tech",
-        "CompleteLoopRepairTree.wit_x0",
-        "CompleteLoopRepairTree.goal_pos",
-        "CompleteLoopRepairTree.wit_reach_cut",
-        "CompleteLoopRepairTree.cut_fails",
-        "CompleteLoopRepairTree.wit_le",
-        "CompleteLoopRepairTree.wit_covers",
-        "CompleteLoopRepairTree.raise_le",
-        "CompleteLoopRepairTree.react_witness",
-        "CompleteLoopRepairTree.share_witness",
-        "CompleteLoopRepairTree.goods_witness",
-        "CompleteLoopRepairTree.fixed_witness_NEGATIVE"
+        "CompleteLoopRepairTree.raise_run"
       ],
       "lint_warnings": 0
     },
@@ -41791,6 +41777,35 @@
         "CompleteLoopTreeRangeWitness.closed_decay",
         "CompleteLoopTreeRangeWitness.uniform_floor_NEGATIVE",
         "CompleteLoopTreeRangeWitness.full_depreciation_floor_NEGATIVE"
+      ],
+      "lint_warnings": 0
+    },
+    "CompleteLoopRepairEquilibrium": {
+      "stage": "LOOP",
+      "title": "COMPLETE_LOOP_REPAIR_EQUILIBRIUM",
+      "source": "formal/CompleteLoopRepairEquilibrium.lean",
+      "source_sha256": "108cac94a6371c42453767b08871af96f7dab6b8b7ad3e3397f47e78481cc3a0",
+      "audit_log": "evidence/axioms/CompleteLoopRepairEquilibrium.txt",
+      "audit_log_sha256": "11297c9eb5aeadfe6c15a55a3f242964afb355aa3fc72a196f3675c59f4b5908",
+      "audited_declarations": [
+        "CompleteLoopRepairEquilibrium.econAt_util",
+        "CompleteLoopRepairEquilibrium.core_of_solved",
+        "CompleteLoopRepairEquilibrium.inst_data",
+        "CompleteLoopRepairEquilibrium.institution_equilibrium",
+        "CompleteLoopRepairEquilibrium.runBefore_le",
+        "CompleteLoopRepairEquilibrium.lowK_ge",
+        "CompleteLoopRepairEquilibrium.raise_runBefore",
+        "CompleteLoopRepairEquilibrium.institution_goods",
+        "CompleteLoopRepairEquilibrium.wit_reach_cut",
+        "CompleteLoopRepairEquilibrium.cut_fails",
+        "CompleteLoopRepairEquilibrium.wit_le",
+        "CompleteLoopRepairEquilibrium.raise_le",
+        "CompleteLoopRepairEquilibrium.year_tech",
+        "CompleteLoopRepairEquilibrium.year_num",
+        "CompleteLoopRepairEquilibrium.react_nodes",
+        "CompleteLoopRepairEquilibrium.react_witness",
+        "CompleteLoopRepairEquilibrium.flat_witness",
+        "CompleteLoopRepairEquilibrium.fixed_cost_witness_NEGATIVE"
       ],
       "lint_warnings": 0
     }
