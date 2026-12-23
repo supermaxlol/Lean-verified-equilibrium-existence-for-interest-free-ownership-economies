@@ -194,7 +194,7 @@ theorem wit_node {s b y : ℝ} (hb : 0 < b)
     rw [this]; exact hy'
   · show rentM witM 1 16 (tau (1 / 5) s) = _
     have : tau (1 / 5) s = (1 - s) / 5 := by unfold tau; ring
-    rw [this, hrent, hn, hy', witM_compute hb, min_eq_left hsqrt] <;> ring
+    rw [this, hrent, hn, hy', witM_compute hb, min_eq_left hsqrt]; ring
 
 /-- A square root of a rational square, in `rpow` form. -/
 theorem rpow_half_sq {a : ℝ} (ha : 0 ≤ a) : (a ^ 2) ^ (1 / 2 : ℝ) = a := by
@@ -384,8 +384,14 @@ theorem slopeTree_secSlope (a : Fin 3 → Fin 1 → ℝ) (s' : ℝ) :
         / (s' - 7 / 100) := by
   unfold secSlope
   have hell : ell slopeTree.G 0 = 0 := slopeTree_ell
+  have hinner : ¬ CompleteLoopVoteLevyTree.InnerS slopeTree 0 := by
+    rintro ⟨k, hk⟩
+    have hpar : slopeTree.tr.par k = none := rfl
+    rw [hpar] at hk
+    exact Option.noConfusion hk
   have hinv : investS slopeTree slopePlan 0 = 0 := by
-    simp [investS, slopePlan]
+    unfold investS spS
+    rw [if_neg hinner]
   rw [slopeTree_kS, slopeTree_capS, slopeTree_xS, hell, hinv]
   norm_num [slopeTree, slopePlan]
 
