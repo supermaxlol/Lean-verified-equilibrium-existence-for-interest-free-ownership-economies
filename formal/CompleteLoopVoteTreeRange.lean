@@ -26,6 +26,9 @@ because capacity has a floor.
   after it.
 - `votes_range` (**PROVED**): `RangeIn`, for every rule and quota, every levy up
   to `lbar`, and every finite tree with at most `k` closures in a row.
+- `votes_from_every_start` (**PROVED**): the same from every start of capital and
+  capacity inside one band, when financing is open there. The band does not
+  depend on the start.
 - `votes_on_every_tree` (**PROVED**): vote equilibria on every finite tree from
   `VoteBase`, which mentions no tree and no range. One floor of capital, one
   top and one floor of capacity serve all of them.
@@ -750,6 +753,13 @@ end CompleteLoopVoteTreeRange
 #print axioms CompleteLoopVoteTreeRange.hours_work
 #print axioms CompleteLoopVoteTreeRange.full_prim
 #print axioms CompleteLoopVoteTreeRange.read_eq
+#print axioms CompleteLoopVoteTreeRange.votes_edges
+#print axioms CompleteLoopVoteTreeRange.votes_range_from
 #print axioms CompleteLoopVoteTreeRange.votes_range
+#print axioms CompleteLoopVoteTreeRange.hyp_of_base
 #print axioms CompleteLoopVoteTreeRange.votes_on_every_tree
+#print axioms CompleteLoopVoteTreeRange.start_cap
+#print axioms CompleteLoopVoteTreeRange.start_self
+#print axioms CompleteLoopVoteTreeRange.start_base
+#print axioms CompleteLoopVoteTreeRange.votes_from_every_start
 #print axioms CompleteLoopVoteTreeRange.votes_chain_from_primitives

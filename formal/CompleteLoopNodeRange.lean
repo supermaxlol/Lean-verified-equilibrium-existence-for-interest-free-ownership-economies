@@ -1095,8 +1095,10 @@ end CompleteLoopNodeRange
 #print axioms CompleteLoopNodeRange.row_eq
 #print axioms CompleteLoopNodeRange.row_le_run
 #print axioms CompleteLoopNodeRange.row_le_rank
+#print axioms CompleteLoopNodeRange.row_floor_from
 #print axioms CompleteLoopNodeRange.row_floor
 #print axioms CompleteLoopNodeRange.family_range
+#print axioms CompleteLoopNodeRange.family_range_from
 #print axioms CompleteLoopNodeRange.family_range_runs
 #print axioms CompleteLoopNodeRange.no_capacity_NEGATIVE
 #print axioms CompleteLoopNodeRange.least_output_needed_NEGATIVE

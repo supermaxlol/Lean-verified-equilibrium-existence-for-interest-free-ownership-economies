@@ -52,7 +52,7 @@ surprise above the reserve closes financing.
   does not change technology or patience.
 - A surprise on the date of a cut does not save or lose anything more: the cut
   closes financing by itself.
-- Households plan again after a surprise. That is not in this file.
+- Households plan again after a surprise. That is in `CompleteLoopReplan`.
 -/
 
 namespace CompleteLoopSurprise

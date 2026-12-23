@@ -26,5 +26,5 @@ what it costs, and a part of output that is paid to nobody.
 - A surge in costs is left out. What a cut destroys is a real loss with its own term.
 - The levy's size is a rule, not a vote. What a unit of administration costs is given.
 - Which way the vote on investment goes is not shown.
-- Curvature is above one, every household has some labour, wealth does not change hours, and uniqueness
-  is not claimed.
+- Curvature is above one, every household starts with some labour or some claims, wealth does not change
+  hours, and uniqueness is not claimed.

@@ -24,4 +24,4 @@ which is the reserve `R`.
 
 - What cannot be paid of a surprise is not followed.
 - A surprise is a bill. It does not destroy capital, claims or compute.
-- Households plan again after a surprise. That is not in this file.
+- Households plan again after a surprise. That is in `CompleteLoopReplan`.
