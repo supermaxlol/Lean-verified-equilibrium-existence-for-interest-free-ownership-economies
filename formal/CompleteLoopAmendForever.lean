@@ -11,7 +11,53 @@ import CompleteLoopAmendValue
 /-!
 # Who guards the limits, when there is no last date
 
-DOC
+The levy rule may be changed inside two limits. The lower one is that a failed
+repair gets covered, so that financing opens again. Who keeps people from
+voting that limit away? Here the economy has no last date, and voters compare
+whole economies: going on as now, or going on after the levy has ended for good.
+
+## PROVED
+
+- `shut_loss`: once financing stays shut, capital wears out, and the loss of a
+  household that is patient enough against wear grows past every bound. This
+  needs no equilibrium after the motion. It holds for all that the shut
+  economy can pay for (`Shut`), and `shut_of_alloc` shows that every
+  equilibrium with capital above zero is among those.
+- `kept_loss`: in the equilibrium in force the loss from any node on is bounded.
+- `shut_loses`: so from some depth on the shut economy is behind by more than
+  any number, at every node.
+- `shut_never_carries`, `voters_guard_the_limit`: from primitives, there is a
+  vote equilibrium with no last date in which the motion to end the levy for good
+  carries at no node with a stock below two administrations. It is enough
+  that households which fail the condition on patience are not decisive.
+- `income_floor`, `inst_ok`: one floor of income along the whole tree, and every
+  levy rule inside the limits meets the conditions with no last date.
+- `guard_witness`: yearly numbers with cuts and the tight levy. The motion fails
+  at every node, whoever holds the claims.
+
+## NEGATIVE
+
+- `own_dues_NEGATIVE`: voters who see only their own dues do not guard the
+  limit. A household that the shut gate does not hold gains from the motion.
+- `conditions_clash`: the condition on patience used here cannot hold together
+  with `β (1 - δ) ^ (1 - σ) < 1`, the condition under which owners who
+  never work are covered elsewhere.
+
+## Limits
+
+- Only the lower limit is guarded here. That the levy must stay below a largest
+  size is still assumed.
+- Voters compare standing economies. The motion is to end the levy for good.
+  Ending it for a while, or a weaker rule that leaves financing shut now and
+  then, is not covered.
+- Better means ahead by a fixed amount at infinitely many depths, so that no
+  such coalition is the strong statement.
+- That the economy after the motion has an equilibrium with no last date is not
+  proved. The comparison covers any that exists, and all it can pay for.
+- Every shock has a positive chance after every history, shocks to the running
+  costs of the institution are left out, every household has some labour,
+  and curvature is above one.
+- The witness is an example that is not fitted to data.
 -/
 
 namespace CompleteLoopAmendForever

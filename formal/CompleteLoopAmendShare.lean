@@ -9,7 +9,44 @@ import CompleteLoopVoteTreeWitness
 /-!
 # When the smallest owner's share grows
 
-DOC
+Does the share of a small owner who works grow? This file gives the exact test
+at every node, and one economy in which who votes decides the answer.
+
+## PROVED
+
+- `next_share`: what a household's share adds, times the capital carried out, is
+  what it earns from work beyond its share of claims, less what it consumes
+  beyond that share. It follows from the accounts alone.
+- `share_grows_iff`: so the share grows exactly when the first is more than the
+  second. This holds at every node where the chain holds.
+- `shares_toward_labour`, `small_owner_falls`: with two dates and equal patience,
+  shares move toward labour when wages today outrun wages tomorrow, and a small
+  owner who works falls behind when it is the other way round. The comparison
+  is made at the growth of consumption.
+- `slow_sign`: in every equilibrium of the economy `slowV` with the chain at both
+  dates, a levy on work lowers the small owner's share and a levy on claims
+  raises it.
+- `vote_decides_share`: the small owner has a quarter of the claims and three
+  quarters of the labour. When votes go by claims, the levy falls on work and
+  the share falls below a quarter. When votes go by work, the levy falls on
+  claims and the share rises above a quarter. Everything else is the same.
+
+## NEGATIVE
+
+- `wages_alone_NEGATIVE`: earning more from work than one's share of claims is
+  not enough. In the vote by claims that holds, and the share falls.
+
+## Limits
+
+- **Nothing is claimed about the long run.** The test is from one date to the
+  next, and the example has two dates.
+- The example has equal patience for all, curvature two, a large levy of a
+  quarter of output at the first date and none at the last, and capital that is
+  sixteen times output or more. The numbers are chosen to be clear and are not
+  fitted to data.
+- The levy in the example is a number at a node. It is not tied to the
+  institution there.
+- Which voting rule is in force is given. Nobody votes on it here.
 -/
 
 namespace CompleteLoopAmendShare

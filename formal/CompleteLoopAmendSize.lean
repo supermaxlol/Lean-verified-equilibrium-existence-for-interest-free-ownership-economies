@@ -8,7 +8,41 @@ import CompleteLoopAmendForever
 /-!
 # The exact size of the levy on the ballot
 
-DOC
+So far people could replace the levy rule. Here the size of the levy itself is
+on the ballot at every node, next to who pays and how much is invested, and
+the economy has no last date. Voters look at their own dues.
+
+## PROVED
+
+- `size_ballot`: under votes by claims, the levy in force at a node stands
+  against a menu of sizes exactly when no size on the menu is smaller.
+- `tight_least`: the tight levy is the least that keeps financing open after a
+  quiet date.
+- `levy_size_equilibrium`: from primitives there is a vote equilibrium with no
+  last date in which the tight levy also stands on this ballot. At each node a
+  number of units beats it exactly when it would leave financing shut after a
+  quiet date.
+- `size_witness`: yearly numbers. At the first date the sizes that win against
+  100 units are those below 100.
+
+## NEGATIVE
+
+- `zero_on_menu_NEGATIVE`: put zero on the menu and zero wins, at every node. So
+  this ballot does not guard its own lower end. `CompleteLoopAmendForever`
+  does, for voters who compare whole economies.
+
+## Limits
+
+- **The lower end of the menu is given.** It holds the sizes that keep financing
+  open after a quiet date.
+- Voters take the gates as given, and also output, returns and the split. A
+  levy above the tight one could also cover a cut. These voters do not count
+  that in its favour.
+- Sizes are whole units of administration, and one unit costs the given share
+  `u` of output.
+- Votes go by claims with a simple majority.
+- Every shock has a positive chance, shocks to the running costs of the
+  institution are left out, and every household has some labour.
 -/
 
 namespace CompleteLoopAmendSize
