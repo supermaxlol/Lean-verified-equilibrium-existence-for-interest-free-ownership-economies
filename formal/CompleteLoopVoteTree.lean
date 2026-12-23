@@ -1034,7 +1034,6 @@ theorem mu_cont (j : I) (n : Nd) :
     fun z hz => Or.inl (hpos z hz j n).ne')
 
 omit [Fintype Nd] in
-omit [Fintype Nd] in
 theorem dSplit_cont (n : Nd) (j : I) :
     ContinuousOn (fun z => dSplit V (hold ψ M) z (a z) n j) (ZBox V MM ch) :=
   (mu_cont h ha hpos j n).mul (continuousOn_const.sub (xN_cont h ha n j))

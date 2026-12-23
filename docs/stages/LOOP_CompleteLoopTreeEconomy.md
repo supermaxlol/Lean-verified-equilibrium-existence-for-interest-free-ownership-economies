@@ -15,6 +15,7 @@ has the one definition both use, `prodTree`.
 | Result | Content |
 | --- | --- |
 | `TreeEq` | An equilibrium in claims: feasible plans, each best, and capital equal to the claims. |
+| `Plans` | Feasible plans that clear the market, on a tree of any size. The accounts need only this (`plan_ain_total`, `plan_goods_core`, `plan_closed_capital`). |
 | `ain_total` | Claims brought into a node add up to its capital. |
 | `goods_node`, `goods_core` | Goods balance at every node. In the core case compute uses up its running cost alone, so no goods are lost when compute is scarce. |
 | `closed_capital` | At a closed node capital carried out is at most the undepreciated part. |
