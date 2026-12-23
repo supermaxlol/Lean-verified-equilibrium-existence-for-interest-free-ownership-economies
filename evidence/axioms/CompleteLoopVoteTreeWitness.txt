@@ -1,0 +1,5 @@
+'CompleteLoopVoteTreeWitness.raise_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopVoteTreeWitness.yearD_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopVoteTreeWitness.year_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopVoteTreeWitness.capacity_falls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopVoteTreeWitness.votes_tree_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

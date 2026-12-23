@@ -384,7 +384,7 @@ theorem solved_of_tree [Fintype Nd] [DecidableEq J] (hσ : ∀ j, 1 < E.σ j) (h
     (hkap : ∀ n, 0 ≤ kap n) {lo : Nd → ℝ} (hlo : ∀ n, 0 < lo n) {M : ℝ}
     (h : TreeSolved (treeE E) (rentH E) tr (fun n K => Tx n K + workShare E * YH E K) kap pr lo M) :
     HoursTreeSolved E tr Tx kap pr lo M := by
-  obtain ⟨d, hd, S, a, hEq, hband, hcons, hbest⟩ := h
+  obtain ⟨d, hd, -, S, a, hEq, hband, hcons, hbest⟩ := h 1 one_pos
   have hband' : ∀ n, lo n ≤ KN E tr S n ∧ KN E tr S n ≤ M := hband
   have hK : ∀ n, 0 < KN E tr S n := fun n => (hlo n).trans_le (hband' n).1
   have hcns : ∀ (ut : I → ℝ → ℝ) j b n, cnsA (hoursTree E tr Tx kap pr ut) S j b n

@@ -1,0 +1,6 @@
+'CompleteLoopTreeProductionInfinite.ain_total_cl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopTreeProductionInfinite.goods_cl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopTreeProductionInfinite.valN_eq_valC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopTreeProductionInfinite.production_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopTreeProductionInfinite.yearly_production_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopTreeProductionInfinite.closures_for_good_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

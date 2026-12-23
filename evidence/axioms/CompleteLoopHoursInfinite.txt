@@ -1,0 +1,7 @@
+'CompleteLoopHoursInfinite.goods_node_cl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopHoursInfinite.levy_hours' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopHoursInfinite.hours_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopHoursInfinite.yearH_levy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopHoursInfinite.yearH_rare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopHoursInfinite.yearly_hours_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopHoursInfinite.levy_too_large_inf_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

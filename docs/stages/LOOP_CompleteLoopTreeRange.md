@@ -1,6 +1,6 @@
 # Production on the event tree, with the capital range derived
 
-Modules: `CompleteLoopTreeRange.lean`, `CompleteLoopComputeRent.lean`, `CompleteLoopTreeRangeWitness.lean`. Label: **PROVED** on finite trees. Author: Shehzad Ahmed.
+Modules: `CompleteLoopTreeRange.lean`, `CompleteLoopComputeRent.lean`, `CompleteLoopTreeRangeWitness.lean`, `CompleteLoopTreeRangeInfinite.lean`, `CompleteLoopTreeRangeInfiniteWitness.lean`. Label: **PROVED** on finite trees. With no last date: the conditions for the limit theorem of `CompleteLoopTreeInfinite` are **PROVED** here. Author: Shehzad Ahmed.
 
 `CompleteLoopTree.tree_equilibrium` has households that may not borrow, but its conditions (`THyp`) rule
 out ordinary production near zero capital. Here the production economy `prodTree` has an equilibrium on
@@ -29,6 +29,20 @@ positive at every node.
 | `uniform_floor_NEGATIVE` | The closures. With financing closed at every node no positive floor holds on trees of every length. |
 | `full_depreciation_floor_NEGATIVE` | `δ < 1`. A closed root leaves nothing to its children. |
 | `share_alone_NEGATIVE` | Capital's own share. The rent alone rises per unit of capital between two levels. |
+
+## No last date
+
+| Result | Content |
+| --- | --- |
+| `prod_ihyp` | The production economy on the infinite tree meets the conditions `IHyp` of `CompleteLoopTreeInfinite`, when closures are rare enough: `β_j (q G_j + (1-q)/G_j) < 1` with `G_j = (1-δ)^{1-σ_j}` and `q` the largest chance of a closure after any history. |
+| `infinite_from_plain` | One `m` and one `M` serve every law of shocks. For every last date the cut economy has an equilibrium in the same band, node by node. |
+| `yearly_infinite_witness` | The yearly numbers above on the infinite tree. A cut closes financing after every history and the next quiet date reopens it. |
+| `closed_for_good_NEGATIVE`, `only_rare_dropped_NEGATIVE` | Drops the limit on closures. With financing closed at every node and curvature 4, discounted utility falls below every bound for every household. Every other condition of `infinite_from_plain` holds there. |
+
+The equilibrium with no last date is the limit of these cut economies, by `CompleteLoopTreeInfinite`. The
+two are composed in a file of their own. The chance of a closure is bounded after every history, not only on
+average. The condition on closures is sufficient, not necessary.
+The levy here is at most a share of output at every capital level, so a fixed amount of goods does not fit.
 
 ## Still assumed
 

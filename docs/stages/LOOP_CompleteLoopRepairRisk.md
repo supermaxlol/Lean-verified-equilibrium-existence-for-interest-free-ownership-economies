@@ -46,15 +46,18 @@ A failure closes financing until a later levy covers the cost again.
 
 ## Remaining gaps
 
-- Households do not see the risk yet. The path in `risk_chain` is an equilibrium only on histories
-  without a failure. Saving under the risk of closure needs the households' event tree. `stateAt` and
-  `capOn` live on the same kind of tree so that the two can join.
+- Households do not see the risk in this file. The path in `risk_chain` is an equilibrium only on histories
+  without a failure. `CompleteLoopRepairTree` puts the institution on the households' event tree, where
+  they do see it.
 - The limit at a closed node is a rule for each household. The institution only blocks new claims, so
   trade in existing claims is left out here. The limit needs depreciation below one: with full
   depreciation a closed node carries nothing out, and its children have no capital and no income.
 - Debt in the yearly witnesses. Both households work half the time and one is less patient. Nothing
   here says that claims stay nonnegative, and a check on paper says that the less patient household
   ends in debt. The tree economy rules debt out in each household's own choice.
+- Compute's rent goes to nobody in `risk_chain`. The single chain counts compute's whole price as
+  goods used up, so goods are lost when capacity is short. `CompleteLoopTreeEconomy.goods_core` pays
+  the rent to the owners.
 - The levy rule is given until votes set it.
 - In `risk_chain` the levy plan depends on the date only. A levy that reacts to past shocks moves net
   wages, so it needs the event tree too.
@@ -63,3 +66,9 @@ A failure closes financing until a later levy covers the cost again.
 
 Builds on: Stages 1192, 1834, 1861 and 1862, `EndogenousLoopClosure`, `CompleteLoopDisturbanceLaw`,
 `CompleteLoopOneChain`, `CompleteLoopCapitalRange`, `CompleteLoopTree`, and OWRV's `InfiniteSurvival`.
+
+Two gaps that hold here too:
+
+- The whole levy is booked as used up. `CompleteLoopRepairLedger` splits it by use, and gives the rule
+  under which nothing piles up.
+- Compute capacity is free. It is the same at every node, costs nothing and never wears out.

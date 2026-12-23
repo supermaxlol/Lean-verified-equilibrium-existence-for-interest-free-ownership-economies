@@ -101,11 +101,10 @@ financing is closed until a later levy covers the cost again.
 
 ## Remaining gaps
 
-- **Households do not see the risk yet.** In `risk_chain` they plan as if
-  financing stays open. So the path is an equilibrium only on histories
-  without a failure. Saving under the risk of closure needs the households'
-  event tree, which is written elsewhere. `stateAt` and `capOn` live on the
-  same kind of tree so that the two can join. `capOn` takes the households'
+- **Households do not see the risk in this file.** In `risk_chain` they plan
+  as if financing stays open. So the path is an equilibrium only on histories
+  without a failure. `CompleteLoopRepairTree` puts the institution on the
+  households' event tree, where they do see it. `capOn` takes the households'
   choice as given.
 - **Trade in existing claims at a closed node is left out.** The tree
   economy's limit (`closed_claims`) is on each household. The institution's
@@ -124,6 +123,13 @@ financing is closed until a later levy covers the cost again.
   as written holds, but goods are lost exactly when compute is scarce.
   `CompleteLoopTreeEconomy.goods_core` closes this on the event tree by paying
   the rent to the owners.
+- **A levy above administration piles up.** The institution uses only its
+  administrative costs. The rest of the levy stays in its budget until a cut
+  destroys it. In the witnesses the levies of 150 and 200 leave a stock that
+  grows by 50 and 100 a date. `CompleteLoopRepairLedger` proves this and gives
+  the levy that leaves nothing over.
+- **Compute capacity is free.** It is the same at every date, costs nothing and
+  never wears out. Votes on investment, paid from the rent, are to close this.
 - The levy rule is given. Votes are to set it.
 - In `risk_chain` the levy plan depends on the date only. A levy that reacts
   to past shocks moves net wages with them, and so needs the event tree too.
