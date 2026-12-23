@@ -9,7 +9,44 @@ import CompleteLoopTreeInfinite
 /-!
 # Production on the infinite tree: the conditions for no last date
 
-Work in progress.
+`CompleteLoopTreeRange` gives an equilibrium with production on every finite
+tree, inside one band of capital. `CompleteLoopTreeInfinite` takes the last
+date to infinity for any economy that meets its conditions `IHyp`. This file
+proves that the production economy meets them, with compute rent paid to the
+owners of capital, and that the cut economies stay in the band.
+
+- `run_emb`, `lowK_emb`, `cut_data` (**PROVED**): floors, chances and switches
+  on the cut tree are those of the infinite tree.
+- `dat_run_succ`, `run_sum_bdd` (**PROVED**): let `G ≥ 1` and let the next node
+  be closed with chance at most `q` after every history. The mean of
+  `G ^ run` over a date grows at most by the factor `q G + (1-q)/G`, plus
+  one. An open node takes one closure off the run, so it divides by `G`.
+- `wageLow_util` (**PROVED**): utility at the wage floor of a node grows at most
+  like `G ^ run` with `G = (1-δ)^{1-σ}`.
+- `prod_ihyp` (**PROVED**): `IHyp` holds under `ClosureRare`, which asks that
+  `β_j (q G_j + (1-q)/G_j) < 1` for every household. The weaker factor
+  `1 + q (G - 1)`, which leaves recovery out, is larger.
+- `infinite_conditions`, `infinite_from_plain` (**PROVED**): one `m` and one `M`
+  serve every law of shocks, levy and switch. For every last date `T` and
+  every bound on the utility floor there is an equilibrium of the cut economy
+  in the band, node by node.
+
+The witness at yearly numbers and the NEGATIVE are in
+`CompleteLoopTreeRangeInfiniteWitness`.
+
+## Assumptions and gaps
+
+- This file gives the conditions and the finite equilibria. The equilibrium
+  with no last date is the limit in `CompleteLoopTreeInfinite`, which is not
+  finished.
+- `ClosureRare` is a sufficient condition. It uses that output falls at most
+  in proportion to capital. With output like `K^α` wages fall more slowly, so
+  the condition could be weaker.
+- The levy is at most a share of output at every capital level. A fixed
+  amount of goods does not fit here, since the floors go to zero along ever
+  longer runs of closures.
+- Curvature above one, some labour for every household and depreciation
+  strictly between zero and one, as in `CompleteLoopTreeRange`.
 -/
 
 namespace CompleteLoopTreeRangeInfinite
@@ -585,3 +622,28 @@ theorem infinite_from_plain [DecidableEq S] [DecidableEq J] [Nonempty I] (h : Pl
 end Economy
 
 end CompleteLoopTreeRangeInfinite
+
+#print axioms CompleteLoopTreeRangeInfinite.ipar_ich
+#print axioms CompleteLoopTreeRangeInfinite.ich_of_par
+#print axioms CompleteLoopTreeRangeInfinite.dsum_eq
+#print axioms CompleteLoopTreeRangeInfinite.dat_succ
+#print axioms CompleteLoopTreeRangeInfinite.dat_mono
+#print axioms CompleteLoopTreeRangeInfinite.dat_add
+#print axioms CompleteLoopTreeRangeInfinite.dat_mul
+#print axioms CompleteLoopTreeRangeInfinite.dsum_tendsto
+#print axioms CompleteLoopTreeRangeInfinite.runBefore_ich
+#print axioms CompleteLoopTreeRangeInfinite.dat_p
+#print axioms CompleteLoopTreeRangeInfinite.dat_run_succ
+#print axioms CompleteLoopTreeRangeInfinite.run_sum_bdd
+#print axioms CompleteLoopTreeRangeInfinite.crraE_eq
+#print axioms CompleteLoopTreeRangeInfinite.run_emb
+#print axioms CompleteLoopTreeRangeInfinite.lowK_emb
+#print axioms CompleteLoopTreeRangeInfinite.trunc_prod
+#print axioms CompleteLoopTreeRangeInfinite.cut_data
+#print axioms CompleteLoopTreeRangeInfinite.Y_scale
+#print axioms CompleteLoopTreeRangeInfinite.lowK_ge
+#print axioms CompleteLoopTreeRangeInfinite.wageLow_util
+#print axioms CompleteLoopTreeRangeInfinite.crra_low
+#print axioms CompleteLoopTreeRangeInfinite.prod_ihyp
+#print axioms CompleteLoopTreeRangeInfinite.infinite_conditions
+#print axioms CompleteLoopTreeRangeInfinite.infinite_from_plain
