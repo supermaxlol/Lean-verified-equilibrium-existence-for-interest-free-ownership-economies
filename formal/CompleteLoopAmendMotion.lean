@@ -8,10 +8,53 @@ import CompleteLoopAmend
 /-!
 # A challenge to the levy rule, when voters look at their own dues
 
-DOC
+Anyone at a node may move to replace the levy rule from there on. A household
+gains when it has a plan that keeps the limits of the new gates, changes
+nothing outside the subtree, and gives more expected utility at the new dues.
+The motion carries when a decisive coalition gains. In this file voters look
+at their own dues and at their own gate, and take the rest of the economy as
+given. `CompleteLoopAmendValue` lets them see all of it.
+
+## PROVED
+
+- `motion_gain_le`: a motion that opens no gate is worth at most the dues it
+  saves, valued at the household's own marginal utility and chances.
+- `free_gate`: a shut gate that does not bind is not missed.
+- `payers_decide`: under votes by claims those who owe part of the levy are
+  decisive.
+- `no_levy_stands`: with two dates, a rule that charges nothing stands against
+  every other rule. With `last_levy_falls` this settles two dates.
+
+## NEGATIVE
+
+- `last_levy_falls`, `last_levy_falls_claims`: the levy one date before the end
+  is voted down, on every finite tree, in every equilibrium.
+- `tight_levy_falls`: this happens in the core. The economy of `votes_tight`
+  has an equilibrium from primitives in which the challenge carries at every
+  such node.
+- `no_claims_NEGATIVE`: a household that holds no claims gains from ending the
+  levy at every node, not only near the end.
+- `arrears_NEGATIVE`: a skipped levy that is owed later does not protect the
+  levy, even when it comes back at more than twice the return on claims.
+  Dues that may be paid late work like a loan, and a household that cannot
+  borrow takes it.
+
+## Limits
+
+- Returns, output, later splits and later investment are taken as given by the
+  voters.
+- A motion is one replacement at one node. Voters do not foresee later motions.
+- What happens to a motion in the middle of a long tree, under votes by people
+  who add to their claims, is **OPEN**.
+- `arrears_NEGATIVE` is about one household at given incomes and returns. It is
+  not a statement about a whole economy with arrears.
+- The tree is finite, the voting rule and the evidence standard are fixed, and
+  shocks to the running costs of the institution are left out.
 -/
 
 namespace CompleteLoopAmendMotion
+
+universe w'
 
 open Finset Filter Topology
 open DatedJointExistence InstitutionalAccessControl EndogenousLoopClosure CompleteLoopProduction
@@ -274,6 +317,113 @@ theorem last_levy_falls_claims [Fintype (RHist P T)] (hr : D.rule = VotingRulesO
   exact last_levy_falls hσ hβ hδ hP0 hv hm hlev (hP.Y_pos h.room h.owned.1) hG hpay
 
 end Shocks
+
+/-! ## The levy of the core falls at the last repair, on every tree -/
+
+section Core
+
+variable {I κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J]
+
+/-- **NEGATIVE: in the core itself, voters who look only at their own dues end
+the levy (PROVED).** From primitives, on every finite tree of shocks with a
+next date, the economy of `votes_tight` has an equilibrium with every use of
+output named. With votes by claims, at every node one date before the end the
+challenge to the levy carries in it. -/
+theorem tight_levy_falls [Nonempty I] {D : VData I κ J} {lbar u : ℝ} (b : VoteBase D lbar)
+    (hr : D.rule = VotingRulesOnMenu.majorityRule) (hu : 0 < u) :
+    ∃ m0 M c, 0 < m0 ∧ m0 ≤ D.P.K0 ∧ D.P.K0 ≤ M ∧ 0 < c ∧
+      ∀ (St : Type w') [Fintype St] (e : St → Disturbance) (x0 : InstitutionalState)
+        (P : List St → St → ℝ) (T : ℕ) [Fintype (RHist P T)] [DecidableEq (RHist P T)],
+        InstitutionalViability x0 → x0.budget ≤ adminCost x0 → 0 < adminCost x0 →
+        (∀ s, e s ≠ Disturbance.costSurge) → (∀ h s, 0 ≤ P h s) → (∀ h, ∑ s, P h s = 1) →
+        2 * adminCost x0 * u ≤ lbar →
+        ∃ z a, TightVotes e x0 P T D u c z a ∧
+          ∀ m : RHist P T, (nodeList m.1).length + 1 = T →
+            ChallengeCarries e x0 (lastFree T (tightRule x0)) noLevy D u (fun _ => c) z a m := by
+  obtain ⟨m0, M, c, h1, h2, h3, h4, h⟩ := votes_tight.{w'} b hu.le
+  refine ⟨m0, M, c, h1, h2, h3, h4, fun St _ e x0 P T _ _ hx0 hb hA hs hP0 hP1 hl => ?_⟩
+  obtain ⟨z, a, e1, -⟩ := h St e x0 P T hx0 hb hs hP0 hP1 hl
+  refine ⟨z, a, e1, fun m hm => ?_⟩
+  refine last_levy_falls_claims hr b.mreg b.σ_gt_one b.reg.β_pos b.reg.δ_le_one b.ℓ_pos
+    b.reg.K0_pos b.x0_nonneg ⟨b.tlo_nonneg, b.thi_le_one⟩ hP0 e1.eq (e1.chain m).1 hm
+    (mul_pos (Nat.cast_pos.2 ?_) hu)
+  unfold levyAt tightRule raiseRule
+  split_ifs <;> omega
+
+end Core
+
+/-! ## Who is not held by the gate -/
+
+section Protect
+
+variable {I κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J] {St : Type*}
+  {e : St → Disturbance} {x0 : InstitutionalState} {f : LevyRule St} {P : List St → St → ℝ}
+  {T : ℕ} {D : VData I κ J} {u : ℝ} {cl : RHist P T → ℝ}
+
+/-- **NEGATIVE: a household without claims gains from ending the levy at every
+date (PROVED).** This is not only a last-date effect. The levy keeps financing
+open, and a household that never carries claims has no use for that as long as
+it looks only at its own dues. So the shut gate protects the levy only among
+those who add to their claims. -/
+theorem no_claims_NEGATIVE [Fintype (RHist P T)] (hσ : ∀ j, 1 < D.σ j) (hβ : ∀ j, 0 < D.P.β j)
+    (hδ : D.P.δ ≤ 1) (hP0 : ∀ h s, 0 ≤ P h s) (hu : 0 ≤ u) {z : Plan (RHist P T)}
+    {a : I → RHist P T → ℝ}
+    (hv : VoteEq (voteOn (reachTree P T) (fun n => nodeList n.1) e x0 f P D u cl) plain z a)
+    (hY : ∀ n, 0 < yN (voteOn (reachTree P T) (fun n => nodeList n.1) e x0 f P D u cl) plain z n)
+    {j : I} (hx : 0 ≤ D.x0 j * D.P.K0) (h0 : a j = 0)
+    (hB : ∀ n, 0 ≤ bears (voteOn (reachTree P T) (fun n => nodeList n.1) e x0 f P D u cl) z a n j)
+    {m : RHist P T} (hlev : 0 < (levyAt e x0 f (nodeList m.1) : ℝ) * u)
+    (hpay : 0 < bears (voteOn (reachTree P T) (fun n => nodeList n.1) e x0 f P D u cl) z a m j) :
+    GainsMotion (voteOn (reachTree P T) (fun n => nodeList n.1) e x0 f P D u cl) z a
+      (fun n => levyAt e x0 (amend f noLevy (nodeList m.1)) (nodeList n.1) * u)
+      (fun n => switchAt e x0 (amend f noLevy (nodeList m.1)) (nodeList n.1)) m j := by
+  set V := voteOn (reachTree P T) (fun n => nodeList n.1) e x0 f P D u cl with hV
+  have hle : ∀ n : RHist P T, 0 ≤ V.lam n
+      - levyAt e x0 (amend f noLevy (nodeList m.1)) (nodeList n.1) * u := fun n => by
+    by_cases hs : nodeList m.1 <:+ nodeList n.1
+    · rw [noLevy_at hs, Nat.cast_zero, zero_mul, sub_zero]
+      exact mul_nonneg (Nat.cast_nonneg _) hu
+    · rw [(amend_off hs).2]; exact (sub_self _).ge
+  refine free_gate (hσ j) (fun n => mul_pos (pow_pos (hβ j) _) ((histProb_pos_iff hP0 _).2 n.2))
+    (hv.best j) (fun n _ => ?_) (fun n => mul_nonneg (mul_nonneg (hle n) (hY n).le) (hB n))
+    (k0 := m) ?_
+  · rw [h0]
+    refine mul_nonneg (sub_nonneg.2 hδ) ?_
+    rcases hp : V.tr.par n with _ | i
+    · rw [ain_first hp]; exact hx
+    · rw [ain_next hp]; exact le_rfl
+  · rw [noLevy_at (List.suffix_refl _), Nat.cast_zero, zero_mul, sub_zero]
+    exact mul_pos (mul_pos hlev (hY m)) hpay
+
+/-- **NEGATIVE: arrears do not protect the levy, even with a charge on top.** Let
+a household that skips its levy owe it at the next date times `ρ`. The
+household of `wealth_ranking_NEGATIVE` holds no claims and would like to
+borrow. It earns 1 now and 2 next, and the return on claims is 1. A levy of
+one half falls on it now. Skipping it and paying later is better than its
+best plan for every `ρ` below 16/7. So a debt of dues works like a loan, and
+those who cannot borrow take it. -/
+theorem arrears_NEGATIVE :
+    BestN lone 2 (fun _ => 1) (fun _ => ![1, 2]) () 0 ∧ ∀ ρ : ℝ, 0 ≤ ρ → ρ < 16 / 7 →
+      ∃ b, Limits lone () b ∧
+        (∀ n, 0 < cN lone (fun _ => 1) (fun _ => ![1 + 1 / 2, 2 - ρ * (1 / 2)]) () b n) ∧
+        uN lone 2 (fun _ => 1) (fun _ => ![1, 2]) () 0
+          < uN lone 2 (fun _ => 1) (fun _ => ![1 + 1 / 2, 2 - ρ * (1 / 2)]) () b := by
+  refine ⟨wealth_ranking_NEGATIVE.1, fun ρ h0 h1 => ⟨0, wealth_ranking_NEGATIVE.1.1, ?_, ?_⟩⟩
+  · intro n; fin_cases n
+    · show (0 : ℝ) < 1 * 0 + (1 + 1 / 2) - 0; norm_num
+    · show (0 : ℝ) < 1 * 0 + (2 - ρ * (1 / 2)) - 0; linarith
+  · rw [(lone_u wealth_ranking_NEGATIVE.1.2.1).1, (lone_u (y := fun _ =>
+      ![1 + 1 / 2, 2 - ρ * (1 / 2)]) (b := 0) (fun n => by
+        fin_cases n
+        · show (0 : ℝ) < 1 * 0 + (1 + 1 / 2) - 0; norm_num
+        · show (0 : ℝ) < 1 * 0 + (2 - ρ * (1 / 2)) - 0; linarith)).1]
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Pi.zero_apply]
+    have h2 : 1 / (0 + (2 - ρ * (1 / 2)) - 0) < 7 / 6 := by
+      rw [div_lt_div_iff₀ (by linarith) (by norm_num)]; linarith
+    norm_num at h2 ⊢
+    linarith
+
+end Protect
 
 /-! ## Two dates: which rules stand -/
 

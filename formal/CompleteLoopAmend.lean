@@ -8,7 +8,43 @@ import CompleteLoopVoteTight
 /-!
 # Levy rules that people rewrite
 
-DOC
+The size of the levy has been a rule given from outside. Here people may
+replace the rule while the economy runs. A procedure decides at every history
+which rule is in force next. It may be any procedure at all, a vote, a
+court or a habit, and it may act as often as it likes.
+
+## PROVED
+
+- `amended_state`, `amended_levy`: a rule that is rewritten along the way is
+  again a levy rule, so everything proved for one rule applies to it.
+- `amended_row`: if every rule adopted keeps the two limits in `Keeps`, no two
+  repairs fail in a row. The limits are a largest levy, and enough to cover
+  a repair when the books show that one has failed.
+- `amended_loop`, `amended_loop_keeps`: from primitives, one floor of capital,
+  one top and one floor of capacity serve every such procedure, every law
+  of shocks and every length. An equilibrium with votes exists and the
+  milestone chain holds at every node.
+- `noLevy_closes`, `noLevy_capital`: when the levy ends for good and the stock
+  is below two administrations, financing is shut from the next date on, and
+  capital falls at least by the factor `1 - δ` a date.
+- `cutBack_keeps`, `rewrite_witness`: yearly numbers. The levy is 150, then 200
+  after a cut, and after a second cut 100 under the new rule where the old
+  one asks 150.
+
+## NEGATIVE
+
+- `end_levy_NEGATIVE`: an amendment that breaks the second limit. No floor of
+  capital above zero serves every length any more.
+
+## Limits
+
+- The tree is finite.
+- Shocks that raise the running costs of the institution are left out.
+- The voting rule, the evidence standard and what an administration costs in
+  output are not amended here.
+- The procedure is any function. Who would vote for which rule is in
+  `CompleteLoopAmendMotion` and `CompleteLoopAmendValue`.
+- The other limits are those of `CompleteLoopVoteTreeRange`.
 -/
 
 namespace CompleteLoopAmend

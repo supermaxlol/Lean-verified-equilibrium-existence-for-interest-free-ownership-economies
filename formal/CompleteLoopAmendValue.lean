@@ -11,7 +11,52 @@ import MarkovGovernance
 /-!
 # A challenge to the levy rule, when voters see the whole economy
 
-DOC
+In `CompleteLoopAmendMotion` voters look only at their own dues, and the levy
+falls. Here they compare what the whole economy is worth to them under two
+rules: the levy in force, and no levy from the first date on. Each rule has its
+own equilibrium, with its own capital, capacity, returns and incomes.
+
+## PROVED
+
+- `best_loss_le`: a best plan loses no more than living from income alone, and
+  that bound does not grow with the length of the tree. It uses the argument
+  of `CompleteLoopVoteTreeBounds.best_consumption_floor`.
+- `level_sum`, `later_sum`: chances at each date add up to one.
+- `noLevy_loss_ge`: without the levy capital wears out, and everybody's loss
+  grows by a fixed amount a date when patience is high enough against wear.
+- `levy_worth_more`: so from some length on **every** household, rich or poor,
+  is worth strictly more with the levy. It holds for every equilibrium in
+  the band under the one rule and every equilibrium under the other.
+- `ending_never_carries`: then no decisive coalition prefers to end the levy.
+- `unanimous_vote`: in every stationary voting equilibrium of Stage 1287 over
+  the two economies, the levy is never given up. If the other rule may be
+  proposed, it is brought back at once after it was given up.
+- `levy_seen_witness`: yearly numbers with curvature four. Both economies have
+  equilibria, the household that starts with no claims gains too, and the
+  voting equilibrium exists.
+
+## NEGATIVE
+
+- `one_date_NEGATIVE`: on a tree of one date everybody who owes part of the levy
+  is worth more without it. So the length cannot be dropped.
+- `closed_agenda_NEGATIVE`: if nobody may propose the levy again once it has
+  ended, the economy stays without it for ever, although everybody would
+  change it. The right to challenge is needed.
+
+## Limits
+
+- The comparison is between keeping the levy and ending it **at the first date**.
+  A motion late in the tree is not covered. Near the last date it carries, by
+  `last_levy_falls`.
+- `unanimous_vote` is a vote between two standing economies. The payoffs are
+  the values of whole trees, repeated at each vote, and the voting weights
+  stay at the first claims. It is not a vote inside one tree.
+- One of the two rules is always no levy at all. Two rules that both keep the
+  limits are not compared, and three rules may cycle (`AmendmentCycles`).
+- The length `N` exists but is not computed.
+- The tree is finite, every household has some labour, curvature is above one,
+  patience is the same in every vote, and the witness is an example that is not
+  fitted to data.
 -/
 
 namespace CompleteLoopAmendValue
@@ -543,6 +588,20 @@ theorem unanimous_vote {I : Type*} [Fintype I] {w : Bool → I → ℝ} {q : Boo
     · rw [hp] at h0; nlinarith
   exact ⟨E.reject_of_beats true ⟨univ, huniv _, fun i _ => by rw [ht]; exact hV i⟩,
     fun hp => E.adopt_of_beats false ⟨univ, huniv _, fun i _ => by rw [hp]; exact hV i⟩⟩
+
+/-- **The motion to end the levy does not carry (PROVED).** When every household
+is worth less without the levy, no decisive coalition prefers to end it, under
+any voting rule whose quota is a half or more. With `levy_worth_more` this
+is the join: on long trees, whoever holds the claims, the motion at the first
+date fails. -/
+theorem ending_never_carries {I : Type*} [Fintype I] [DecidableEq I]
+    {rule : VotingRulesOnMenu.VotingRule I} (hq : 1 / 2 ≤ rule.quota) {x : I → ℝ}
+    (hx : ∀ i, 0 ≤ x i) {keep endIt : I → ℝ} (h : ∀ j, endIt j < keep j) :
+    ¬ ∃ G : Finset I, VotingPower.Decisive (rule.weights x) rule.quota G ∧
+      ∀ i ∈ G, keep i < endIt i := by
+  rintro ⟨G, hG, hg⟩
+  obtain ⟨i, hi⟩ := decisive_nonempty hq hx hG
+  exact lt_asymm (hg i hi) (h i)
 
 /-- **NEGATIVE: a closed agenda keeps a rule that everybody would change.** If
 the levy has been ended and nobody may propose to bring it back, the economy
