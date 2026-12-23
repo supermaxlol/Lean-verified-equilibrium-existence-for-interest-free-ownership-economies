@@ -488,4 +488,43 @@ theorem catching_upF (j : I) (b : IHist S → ℝ) (hb : Feasible (F.at vstar) (
 
 end LimitPlan
 
+
+/-! ## The main theorem for families -/
+
+/-- **The limit for a family of economies (PROVED).** For each date `T`,
+take a finite-date equilibrium of the economy at votes `v T`, the votes at
+each node in a compact box `B n` that does not depend on `T`, with utility
+flattened below `δ T → 0` and capital in node bounds that do not depend on
+`T`. Along one subsequence of dates, plans and votes converge at every node.
+In the economy at the limit votes, the limit plans keep capital in the node
+bounds with capital equal to total claims; are feasible with no borrowing;
+keep consumption above the floor; catch up with every feasible plan with
+positive consumption; and have convergent values. -/
+theorem family_tree_equilibrium [Fintype S] [Fintype I] [Nonempty S] [TopologicalSpace V]
+    [FirstCountableTopology V] {F : VEcon S I V} {B : IHist S → Set V}
+    {m Mb : IHist S → ℝ} {ybar : I → IHist S → ℝ} {Λ : ℝ} (H : FHyp F B m Mb ybar Λ)
+    {δ : ℕ → ℝ} {Sp : ∀ T, Hist S T → ℝ} {a : ∀ T, I → Hist S T → ℝ} {v : ℕ → IHist S → V}
+    (hv : ∀ T n, v T n ∈ B n) (hδ : ∀ T, 0 < δ T) (hδ0 : Tendsto δ atTop (𝓝 0))
+    (hEq : ∀ T, FinEq (F.at (v T)) T (δ T) (Sp T) (a T))
+    (hK : ∀ T n, Kof (trunc (F.at (v T)) T (δ T)) (Sp T) n ∈ Set.Icc (m (emb T n)) (Mb (emb T n))) :
+    ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ (astar : I → IHist S → ℝ) (vstar : IHist S → V),
+      (∀ n, vstar n ∈ B n) ∧
+      (∀ j n, Tendsto (fun k => ext (φ k) (a (φ k) j) n) atTop (𝓝 (astar j n))) ∧
+      (∀ n, Tendsto (fun k => v (φ k) n) atTop (𝓝 (vstar n))) ∧
+      (∀ n, Kof (F.at vstar) (Xstar astar) n ∈ Set.Icc (m n) (Mb n)) ∧
+      (∀ j, Feasible (F.at vstar) (Xstar astar) j (astar j)) ∧
+      (∀ j n, 0 < cnsA (F.at vstar) (Xstar astar) j (astar j) n) ∧
+      (∀ j b, Feasible (F.at vstar) (Xstar astar) j b →
+        (∀ n, 0 < cnsA (F.at vstar) (Xstar astar) j b n) →
+        ∀ ε > 0, ∀ᶠ N in atTop,
+          valN (F.at vstar) (Xstar astar) j b N ≤ valN (F.at vstar) (Xstar astar) j (astar j) N + ε) ∧
+      (∀ j, ∃ w, Tendsto (fun N => valN (F.at vstar) (Xstar astar) j (astar j) N) atTop (𝓝 w)) := by
+  obtain ⟨φ, hφ, astar, vstar, hvs, hlim, hvlim⟩ := limit_existsF H hv hEq hK
+  exact ⟨φ, hφ, astar, vstar, hvs, hlim, hvlim,
+    Kof_starF H hv hδ hδ0 hEq hK hφ hvs hlim hvlim,
+    astar_feasibleF H hv hδ hδ0 hEq hK hφ hvs hlim hvlim,
+    astar_posF H hv hδ hδ0 hEq hK hφ hvs hlim hvlim,
+    fun j b hb hbpos ε hε => catching_upF H hv hδ hδ0 hEq hK hφ hvs hlim hvlim j b hb hbpos ε hε,
+    value_convergesF H hv hδ hδ0 hEq hK hφ hvs hlim hvlim⟩
+
 end CompleteLoopTreeFamily
