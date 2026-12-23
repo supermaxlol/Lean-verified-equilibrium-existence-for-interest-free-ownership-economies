@@ -9,7 +9,43 @@ import CompleteLoopHoursTree
 /-!
 # Chosen hours on the infinite tree, from primitives
 
-Work in progress.
+`CompleteLoopHoursTree` shows that the economy at chosen hours is the tree
+economy `prodTree` with output at chosen hours `YH`, compute rent `rentH` and
+the cost of work added to the levy, and proves its `Prim`, `RentHyp` and both
+output ratios. Those are exactly the inputs of
+`CompleteLoopTreeRangeInfinite.infinite_conditions`, so the conditions `IHyp`
+and the finite equilibria in one band follow, and
+`CompleteLoopTreeInf.infinite_tree_equilibrium` gives the limit.
+
+## Results
+
+- PROVED `hours_infinite`: from technology, patience, the cost of work, the
+  levy and the law of shocks, a band `[m, M]` and, for every law of shocks
+  with rare closures and every levy rule, capital and plans of claims and
+  hours such that at every node of the tree with no last date: capital is
+  in the band; the labour and compute markets clear at the hours households
+  choose; claims add up to capital on the way in and out; dues add up to the
+  levy; goods balance, with compute's rent paid to claims; each household's
+  joint plan is feasible, consumption exceeds the cost of work, the plan
+  catches up with every feasible joint plan of claims and hours with positive
+  consumption net of the cost of work, and its value converges.
+- PROVED `goods_node_cl`: goods balance from clearing alone, any rent: the
+  proof of `goods_node`, which uses only clearing.
+- PROVED `yearly_hours_infinite`: yearly numbers, a cut of chance `1/4` after
+  every history that closes financing, the next quiet date reopening it,
+  positive compute rent, both households working. The equilibrium exists.
+- NEGATIVE `levy_too_large_inf_NEGATIVE`: drop the bound on the levy and
+  some household has no feasible joint plan at the root, whatever capital is.
+
+## Gaps, named
+
+- Curvature above one for every household; optimality is catching up among
+  rival joint plans with positive net consumption; rival plans cannot
+  borrow.
+- The levy rule, the law of shocks and `ClosureRare` are inputs; the vote on
+  the levy split is the hours worker's next piece, not joined here.
+- Hours are those of `CompleteLoopHoursTree`: no wealth effect on hours,
+  the levy on wages at a constant rate.
 -/
 
 namespace CompleteLoopHoursInfinite
@@ -312,4 +348,59 @@ theorem yearly_hours_infinite :
 
 end Witness
 
+
+/-! ## NEGATIVE: a levy that pay cannot cover -/
+
+/-- **NEGATIVE: drop only the bound `hroom` on the levy in `hours_infinite`.**
+In every economy there is a levy, a constant share of output, that meets
+`ILevy`, under which some household has no feasible joint plan of claims and
+hours on the infinite tree, whatever capital is: at the root it owes more
+than its claims and its best hours bring in. The proof is that of
+`CompleteLoopHoursTree.levy_too_large_NEGATIVE`, at the root of the infinite
+tree and for any hours. -/
+theorem levy_too_large_inf_NEGATIVE [DecidableEq J] {S : Type*} {E : HEcon I κ J}
+    (H : HReg E) :
+    ∃ j lbar, 0 ≤ lbar ∧ ILevy (treeE E) lbar (fun (_ : IHist S) K => lbar * YH E K) (fun _ => 1) ∧
+      ∀ X b h, ¬ JointFeas E (itree S) (fun _ K => lbar * YH E K) X (fun _ => 1) j b h := by
+  obtain ⟨j, hj⟩ := H.works
+  have hK := H.reg.K0_pos
+  have hℓ : 0 < ell E j := div_pos (eff_pos H hj) (Th_pos H)
+  have hY := YH_pos H hK
+  set Z := retH E E.P.K0 * (E.P.x0 j * E.P.K0) + wK E E.P.K0 * E.e j * nK E j E.P.K0
+    - cost E.ψ (E.χ j) (nK E j E.P.K0) with hZ
+  have hl : 0 ≤ E.τ + (|Z| + 1) / (ell E j * YH E E.P.K0) :=
+    add_nonneg H.τ_nonneg (div_nonneg (by positivity) (mul_pos hℓ hY).le)
+  refine ⟨j, _, hl, ⟨fun _ => zero_le_one, fun _ => le_rfl,
+    fun _ => continuousOn_const.mul (YH_contOn H), fun _ K hK => mul_nonneg hl (YH_pos H hK).le,
+    fun _ K _ => le_rfl⟩, ?_⟩
+  intro X b h hf
+  set n0 : IHist S := ⟨0, Fin.elim0⟩ with hn0
+  have hpar : (itree S).par n0 = none := by
+    show CompleteLoopTreeInf.ipar n0 = none
+    unfold CompleteLoopTreeInf.ipar
+    simp [hn0]
+  have hKN : KN E (itree S) X n0 = E.P.K0 := by unfold KN; rw [hpar]
+  have hin : inN E (itree S) j b n0 = E.P.x0 j * E.P.K0 := by unfold inN; rw [hpar]
+  obtain ⟨hh, h1, h2⟩ := hf n0
+  have h3 := h1.trans (h2.trans (min_le_right _ _))
+  have h4 := resN_le H (Tx := fun _ K => (E.τ + (|Z| + 1) / (ell E j * YH E E.P.K0)) * YH E K)
+    j b h n0 (by rw [hKN]; exact hK) hh
+  have h5 := h3.trans h4
+  unfold resN consN headN hN at h5
+  rw [hKN, hin] at h5
+  have e : ell E j * ((E.τ + (|Z| + 1) / (ell E j * YH E E.P.K0)) * YH E E.P.K0
+      - E.τ * YH E E.P.K0) = |Z| + 1 := by
+    field_simp
+    ring
+  rw [e] at h5
+  linarith [le_abs_self Z]
+
 end CompleteLoopHoursInfinite
+
+#print axioms CompleteLoopHoursInfinite.goods_node_cl
+#print axioms CompleteLoopHoursInfinite.levy_hours
+#print axioms CompleteLoopHoursInfinite.hours_infinite
+#print axioms CompleteLoopHoursInfinite.yearH_levy
+#print axioms CompleteLoopHoursInfinite.yearH_rare
+#print axioms CompleteLoopHoursInfinite.yearly_hours_infinite
+#print axioms CompleteLoopHoursInfinite.levy_too_large_inf_NEGATIVE

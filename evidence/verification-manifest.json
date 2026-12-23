@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 1934,
-  "audited_endpoints": 20195,
+  "module_count": 1935,
+  "audited_endpoints": 20202,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -42464,6 +42464,24 @@
         "CompleteLoopHoursTree.yearH_rent",
         "CompleteLoopHoursTree.hours_tree_witness",
         "CompleteLoopHoursTree.levy_too_large_NEGATIVE"
+      ],
+      "lint_warnings": 0
+    },
+    "CompleteLoopHoursInfinite": {
+      "stage": "LOOP",
+      "title": "COMPLETE_LOOP_HOURS_INFINITE",
+      "source": "formal/CompleteLoopHoursInfinite.lean",
+      "source_sha256": "085025829e189dda6bb4e79daefd232185973d0751201d7b67ed6f66a2e2c36e",
+      "audit_log": "evidence/axioms/CompleteLoopHoursInfinite.txt",
+      "audit_log_sha256": "db125c5b7ffbe115333e5928f2f52d5ea5599aff007f6c40ecad867f3a99b207",
+      "audited_declarations": [
+        "CompleteLoopHoursInfinite.goods_node_cl",
+        "CompleteLoopHoursInfinite.levy_hours",
+        "CompleteLoopHoursInfinite.hours_infinite",
+        "CompleteLoopHoursInfinite.yearH_levy",
+        "CompleteLoopHoursInfinite.yearH_rare",
+        "CompleteLoopHoursInfinite.yearly_hours_infinite",
+        "CompleteLoopHoursInfinite.levy_too_large_inf_NEGATIVE"
       ],
       "lint_warnings": 0
     }
