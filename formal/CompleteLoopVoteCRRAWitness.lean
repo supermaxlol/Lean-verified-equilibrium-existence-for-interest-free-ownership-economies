@@ -558,9 +558,10 @@ theorem head_date5 {x : Path5} (hz : IsVoteEq5 headcE vb x) :
     have hτ0 : 0 ≤ x 1 2 := hτ.1
     have hτ1 : x 1 2 ≤ 1 := hτ.2
     rw [h2, h3]
-    show 2 / 9 * (1 / 500 * (blk headcE x).R 1) < uc vP * (1 / 2 * (1 - 1 / 2 - 1 / 4
-      - (1 - x 1 2) * vLam 1) - xC headcE x 1 j * (1 - 1 / 2 - 1 / 4 + x 1 2 * vLam 1))
-    rw [vP_uc, vLam_eq]
+    show 2 / 9 * (1 / 500 * (blk headcE x).R 1) < uc vP * (1 / 4 / (1 / 4)
+      * (1 / 2 * (1 - 1 / 2 - 1 / 4 - (1 - x 1 2) * vLam 1)
+        + xC headcE x 1 j * (1 / 2 - x 1 2 * vLam 1)) - xC headcE x 1 j * (1 - 1 / 4))
+    rw [vP_uc, vLam_eq, div_self (by norm_num : (1 / 4 : ℝ) ≠ 0)]
     have h4 : xC headcE x 1 j * (1 - 1 / 2 - 1 / 4 + x 1 2 * (1 / 16))
         ≤ 343 / 1000 * (1 - 1 / 2 - 1 / 4 + x 1 2 * (1 / 16)) :=
       mul_le_mul_of_nonneg_right h1 (by linarith)

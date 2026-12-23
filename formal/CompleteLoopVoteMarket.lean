@@ -90,17 +90,19 @@ theorem rn_cont : ContinuousOn (fun p : ℝ × ℝ => m.rn p.1 p.2) (Set.Ioi 0 �
   exact (continuousOn_const.mul H.Y_cont).sub (continuousOn_const.mul
     ((H.D_cont.comp continuousOn_snd fun p hp => hp.2).inf continuousOn_fst))
 
-/-- Below demand another unit of compute earns at least its running cost. -/
+/-- Below demand another unit of compute adds at least `g / γ` times its
+running cost to output. With labour fixed that is its running cost. -/
 theorem uc_le_marginal {C K : ℝ} (hC : 0 < C) (hK : 0 < K) (hD : C ≤ m.D K) :
-    m.uc ≤ m.g * (m.bs K * C ^ (m.g - 1)) := by
+    m.g / m.γ * m.uc ≤ m.g * (m.bs K * C ^ (m.g - 1)) := by
   have h1 := H.at_demand hK
   have hp := Real.rpow_pos_of_pos hC (m.g - 1)
   have h2 : m.D K ^ (m.g - 1) ≤ C ^ (m.g - 1) :=
     Real.rpow_le_rpow_of_nonpos hC hD (by linarith [H.g_lt_one])
   have h3 := mul_le_mul_of_nonneg_left h2 (H.bs_pos hK).le
-  rw [← h1]
-  exact mul_le_mul H.γ_le_g h3
-    (mul_pos (H.bs_pos hK) (Real.rpow_pos_of_pos (H.D_pos hK) _)).le (H.γ_pos.le.trans H.γ_le_g)
+  have h4 := H.γ_pos.ne'
+  rw [← h1, show m.g / m.γ * (m.γ * (m.bs K * m.D K ^ (m.g - 1)))
+    = m.g * (m.bs K * m.D K ^ (m.g - 1)) by field_simp]
+  exact mul_le_mul_of_nonneg_left h3 (H.γ_pos.le.trans H.γ_le_g)
 
 end Facts
 

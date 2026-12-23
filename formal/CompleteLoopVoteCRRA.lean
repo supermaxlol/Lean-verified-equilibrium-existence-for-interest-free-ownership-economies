@@ -18,7 +18,11 @@ at any depreciation rate.
 **Output, rent and wages are inputs.** The economy carries a production side
 `prod` (`CompleteLoopVoteMarket.Mkt`), functions of capital and capacity.
 With labour fixed it is the core's (`fixedL`). Chosen hours can join as
-another one, with labour paid net of the cost of work.
+another one, with labour paid net of the cost of work. The primitives
+`E.P.α`, `E.P.γ`, `E.P.A` and `E.P.Lbar` are not this economy's technology
+unless `prod = fixedL E.P`. The technology is `prod`. From `E.P` the economy
+takes depreciation, patience, the starting capital and claims, and the
+starting capacity.
 
 A path (`Path5`) holds capital, capacity, the levy split, the voted
 investment share, and capital income over total wealth.

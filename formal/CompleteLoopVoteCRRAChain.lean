@@ -573,12 +573,15 @@ theorem owners_keep_scarce5 (t : ℕ) (hJ : 0 < topC E x t - baseC E x t) {S : F
   linarith
 
 /-- **Workers build all that is useful (PROVED)** when a decisive coalition
-gains more from later wages than it gives up in claims income. -/
+gains more from later wages than it gives up in claims income. A unit of
+compute adds at least `g / γ` times its running cost to output. -/
 theorem workers_build_full5 (t : ℕ) (hJ : 0 < topC E x t - baseC E x t) {S : Finset I}
     (hS : VotingPower.Decisive (E.rule.weights (xC E x t)) E.rule.quota S)
     (hg : ∀ j ∈ S, xC E x t j * (E.bc * (blk E x).R (t + 1))
-      < E.prod.uc * (E.ℓ j * (E.prod.ω - (1 - x (t + 1) 2) * E.lam (t + 1))
-        - xC E x (t + 1) j * (1 - E.prod.α - E.prod.γ + x (t + 1) 2 * E.lam (t + 1)))) :
+      < E.prod.uc * (E.prod.g / E.prod.γ
+          * (E.ℓ j * (E.prod.ω - (1 - x (t + 1) 2) * E.lam (t + 1))
+            + xC E x (t + 1) j * (E.prod.α - x (t + 1) 2 * E.lam (t + 1)))
+        - xC E x (t + 1) j * (1 - E.prod.g))) :
     x t 3 = 1 := by
   by_contra hne
   have hc := hz.toConsistent5
@@ -604,7 +607,7 @@ theorem workers_build_full5 (t : ℕ) (hJ : 0 < topC E x t - baseC E x t) {S : F
   have i1 := incNextC_eq (E := E) (x := x) hP t hK hC1 hD1 j
   have i2 := incNextC_eq (E := E) (x := x) hP t hK hC2 hD2 j
   have ht := rpow_tangent (hP.γ_pos.trans_le hP.γ_le_g) hP.g_lt_one hC1 hC2
-  have hm : E.prod.uc ≤ E.prod.g * (E.prod.bs (x (t + 1) 0) * capNextC E x t 1 ^ (E.prod.g - 1)) :=
+  have hm : E.prod.g / E.prod.γ * E.prod.uc ≤ E.prod.g * (E.prod.bs (x (t + 1) 0) * capNextC E x t 1 ^ (E.prod.g - 1)) :=
     uc_le_marginal hP hC1 hK hD1
   obtain ⟨hA0, hW0⟩ := split_pos h hx (t + 1)
   have hgj := hg j hj
@@ -613,7 +616,7 @@ theorem workers_build_full5 (t : ℕ) (hJ : 0 < topC E x t - baseC E x t) {S : F
   set c1 := capNextC E x t 1
   set c2 := capNextC E x t (x t 3)
   set B := E.prod.bs (x (t + 1) 0)
-  have hY : E.prod.uc * (c1 - c2) ≤ B * c1 ^ E.prod.g - B * c2 ^ E.prod.g := by
+  have hY : E.prod.g / E.prod.γ * E.prod.uc * (c1 - c2) ≤ B * c1 ^ E.prod.g - B * c2 ^ E.prod.g := by
     have h1 := mul_le_mul_of_nonneg_left ht hbse.le
     have h2 := mul_le_mul_of_nonneg_right hm hdCp.le
     linarith
@@ -624,10 +627,12 @@ theorem workers_build_full5 (t : ℕ) (hJ : 0 < topC E x t - baseC E x t) {S : F
     rw [i1, i2]
     have h1 := mul_le_mul_of_nonneg_left hY hcoef
     have h2 := mul_lt_mul_of_pos_right hgj hdCp
-    have h3 : E.prod.uc * (E.ℓ j * W - xC E x (t + 1) j
-        * (1 - E.prod.α - E.prod.γ + x (t + 1) 2 * E.lam (t + 1))) * (c1 - c2)
-        = (xC E x (t + 1) j * (A + E.prod.γ) + E.ℓ j * W) * (E.prod.uc * (c1 - c2))
-          - xC E x (t + 1) j * (E.prod.uc * (c1 - c2)) := by rw [hA]; ring
+    have hγ := hP.γ_pos.ne'
+    have h3 : E.prod.uc * (E.prod.g / E.prod.γ * (E.ℓ j * W + xC E x (t + 1) j * A)
+        - xC E x (t + 1) j * (1 - E.prod.g)) * (c1 - c2)
+        = (xC E x (t + 1) j * (A + E.prod.γ) + E.ℓ j * W)
+            * (E.prod.g / E.prod.γ * E.prod.uc * (c1 - c2))
+          - xC E x (t + 1) j * (E.prod.uc * (c1 - c2)) := by field_simp; ring
     rw [h3] at h2
     linarith
   have hdiv := div_lt_div_of_pos_right hinc hR

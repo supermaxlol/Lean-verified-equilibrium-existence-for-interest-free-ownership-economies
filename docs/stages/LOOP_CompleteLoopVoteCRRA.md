@@ -23,7 +23,7 @@ the rent enough for it (`base_le_rent`). Goods balance with that spending includ
 The economy carries a production side (`Mkt`): output, compute rent and demand for compute at given
 capital and capacity, and the shares of capital, compute and labour. `MktReg` lists what the votes ask of
 it. `fixedL_reg` proves all of it for the core's production, with labour fixed and compute rationed.
-Chosen hours can join as another production side, with labour paid net of the cost of work.
+`CompleteLoopVoteHours` gives it chosen hours, with labour paid net of the cost of work. The primitives `E.P.α`, `E.P.γ`, `E.P.A` and `E.P.Lbar` are not the technology unless `prod = fixedL E.P`.
 
 ## Results
 
