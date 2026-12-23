@@ -183,6 +183,22 @@ theorem nums_plain {z : Plan Nd}
   have hw : wgN V (hold ψ M) z = wgN V plain z := by funext n; unfold wgN; rw [hy]
   unfold nums; rw [ek, hc, hw]
 
+/-- In a vote equilibrium in the band, returns are at least what is left after
+depreciation. -/
+theorem return_ge (h : VHypT V lbar M ch ψ) {z : Plan Nd} {a : I → Nd → ℝ}
+    (hv : VoteEq V plain z a)
+    (hr : ∀ n, CompleteLoopVoteTree.Inner V n → ψ n ≤ z n 0 ∧ z n 0 ≤ M) (k : Nd) :
+    1 - V.P.δ ≤ (nums V plain z).1 k := by
+  obtain ⟨MM, hz⟩ := in_box h ((voteEq_hold_iff hr).1.mpr hv)
+  rw [← nums_plain (V := V) hr]
+  have hK := kN_pos h z k
+  show _ ≤ capI V (hold ψ M) z k / kN V (hold ψ M) z k
+  rw [le_div_iff₀ hK]
+  have h2 := mul_pos (split_pos h hz k).2.2.1 (yN_pos h hz k)
+  have h3 := (spN_bounds h hz k (hz k).2.2.2).2.1
+  unfold CompleteLoopVoteTree.capI iN
+  linarith
+
 /-- **Every vote equilibrium in the band has these bounds (PROVED).** -/
 theorem node_bounds (h : VHypT V lbar M ch ψ) (hm : 0 < m0) (hmK : m0 ≤ V.P.K0)
     (hψ : ∀ n, m0 ≤ ψ n) (hc : 0 < c) (hcT : c ≤ capTot V.P) (hcl : ∀ n, c ≤ V.cl n)
@@ -381,6 +397,7 @@ end CompleteLoopVoteTreeBounds
 #print axioms CompleteLoopVoteTreeBounds.cLow_pos
 #print axioms CompleteLoopVoteTreeBounds.best_consumption_floor
 #print axioms CompleteLoopVoteTreeBounds.nums_plain
+#print axioms CompleteLoopVoteTreeBounds.return_ge
 #print axioms CompleteLoopVoteTreeBounds.node_bounds
 #print axioms CompleteLoopVoteTreeBounds.votes_consumption_floor
 #print axioms CompleteLoopVoteTreeBounds.reach_root

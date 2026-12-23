@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 1968,
-  "audited_endpoints": 20958,
+  "module_count": 1969,
+  "audited_endpoints": 20967,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -43248,9 +43248,9 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_VOTE_TREE_CUT",
       "source": "formal/CompleteLoopVoteTreeCut.lean",
-      "source_sha256": "fe5ed8a16859d72a3954767b5c3be3adc517be61b8fbf1c5d29461d480ed7ee4",
+      "source_sha256": "f65261aeb0a36975d50359e20f130f96864d0bcfe7d9fd4fb001e0e6ca13ab07",
       "audit_log": "evidence/axioms/CompleteLoopVoteTreeCut.txt",
-      "audit_log_sha256": "9f4cfa48dfad1e455a40379df79c82a7eb143586814226c424954b091c0d08ca",
+      "audit_log_sha256": "8e2e4a54c22de372a19e60c7e18ea4c5b3c8f1b86fb450b087de543517b832b0",
       "audited_declarations": [
         "CompleteLoopVoteTreeCut.row_emb",
         "CompleteLoopVoteTreeCut.cut_ok",
@@ -43286,6 +43286,8 @@
         "CompleteLoopVoteTreeCut.full_hyp",
         "CompleteLoopVoteTreeCut.nums_hold_plain",
         "CompleteLoopVoteTreeCut.ext_cut",
+        "CompleteLoopVoteTreeCut.disc_sum",
+        "CompleteLoopVoteTreeCut.safe_plan",
         "CompleteLoopVoteTreeCut.limit_core",
         "CompleteLoopVoteTreeCut.children_sum",
         "CompleteLoopVoteTreeCut.emb_child",
@@ -43311,7 +43313,10 @@
         "CompleteLoopVoteTreeCut.invest_unbeaten_inf",
         "CompleteLoopVoteTreeCut.vote_equilibrium_no_last_date",
         "CompleteLoopVoteTreeCut.wW_ok",
-        "CompleteLoopVoteTreeCut.no_last_date_witness"
+        "CompleteLoopVoteTreeCut.no_last_date_witness",
+        "CompleteLoopVoteTreeCut.oW_ok",
+        "CompleteLoopVoteTreeCut.owner_no_last_date_witness",
+        "CompleteLoopVoteTreeCut.no_means_inf_NEGATIVE"
       ],
       "lint_warnings": 0
     },
@@ -43319,14 +43324,15 @@
       "stage": "LOOP",
       "title": "CompleteLoopVoteTreeOwners",
       "source": "formal/CompleteLoopVoteTreeOwners.lean",
-      "source_sha256": "3e923092e7f7b35d158ffbf2f90a3538031f797f2054beac516c405f6885c80d",
+      "source_sha256": "5b269c4c9247de896a40dfec14a84911edbb48719fe090b83dd2a80e3a0acfd5",
       "audit_log": "evidence/axioms/CompleteLoopVoteTreeOwners.txt",
-      "audit_log_sha256": "e0e1c8a05433310d8d2c350b90bb9cbcb1873cdd86272ce4288513eea56d6345",
+      "audit_log_sha256": "2009e239f87fb57dce659c3dd507c329144e6879b30b1b0026e1edf5a28d9661",
       "audited_declarations": [
         "CompleteLoopVoteTreeOwners.best_owner_floor",
         "CompleteLoopVoteTreeOwners.owners_floor",
         "CompleteLoopVoteTreeOwners.ownG_base",
         "CompleteLoopVoteTreeOwners.owners_witness",
+        "CompleteLoopVoteTreeOwners.owner_patience",
         "CompleteLoopVoteTreeOwners.owners_floor_witness",
         "CompleteLoopVoteTreeOwners.no_means_NEGATIVE"
       ],
@@ -43601,6 +43607,20 @@
         "CompleteLoopAmendFloor.exit_always",
         "CompleteLoopAmendFloor.exit_consumes",
         "CompleteLoopAmendFloor.shut_gate_NEGATIVE"
+      ],
+      "lint_warnings": 0
+    },
+    "CompleteLoopTreeCatch": {
+      "stage": "LOOP",
+      "title": "CompleteLoopTreeCatch",
+      "source": "formal/CompleteLoopTreeCatch.lean",
+      "source_sha256": "83216af12a5978e364f3a2621c95a4295086548c2841509fd6588db5bffda74d",
+      "audit_log": "evidence/axioms/CompleteLoopTreeCatch.txt",
+      "audit_log_sha256": "696ae74bbcbdbd8acc6e3acfc6a5eb152b4835c84e7426d4061e5e13ca2a4a3b",
+      "audited_declarations": [
+        "CompleteLoopTreeCatch.w_mix",
+        "CompleteLoopTreeCatch.ain_emb",
+        "CompleteLoopTreeCatch.catch_limit"
       ],
       "lint_warnings": 0
     }

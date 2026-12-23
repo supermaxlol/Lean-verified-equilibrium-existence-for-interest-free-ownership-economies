@@ -149,15 +149,7 @@ theorem owners_floor {D : VData I κ J} {lbar : ℝ} (b : VoteBase D lbar) {j : 
     refine best_owner_floor (T := frame V fun j => crraUtility (V.σ j)) (b.σ_gt_one j) hβ0
       (fun _ => rfl) h.pr_pos hsum hroot hx hq0 hs0 (by show q + s ≤ 1 - V.P.δ; rw [hs]; linarith)
       hqb (fun k => ?_) (fun k => ?_) (hv.best j) n
-    · rw [← hn]
-      have hK := kN_pos h z k
-      show _ ≤ capI V (hold ψ M) z k / kN V (hold ψ M) z k
-      rw [le_div_iff₀ hK]
-      have h2 := mul_pos (split_pos h hz k).2.2.1 (yN_pos h hz k)
-      have h3 := (spN_bounds h hz k (hz k).2.2.2).2.1
-      show (1 - V.P.δ) * _ ≤ _
-      unfold CompleteLoopVoteTree.capI iN
-      linarith
+    · exact return_ge h hv hr k
     · rw [← hn]
       exact mul_nonneg (h.ℓ_nonneg j) (mul_pos (split_pos h hz k).2.2.2 (yN_pos h hz k)).le
 
@@ -220,6 +212,16 @@ theorem owners_witness :
   · show (_ * (0 : ℝ) / 1) ^ (1 : ℝ) = 0
     rw [Real.rpow_one, mul_zero, zero_div]
 
+/-- The owner of the yearly economy is impatient enough for a floor that ignores
+the length of the tree: `0.94 * 0.92 ^ (-1/2) < 1`. -/
+theorem owner_patience : ownG.P.β 1 * (1 - ownG.P.δ) ^ (1 - ownG.σ 1) < 1 := by
+  have hδ : scarceP.δ = 2 / 25 := year_num.1
+  have hβ : scarceP.β 1 = 47 / 50 := by norm_num [scarceP, CompleteLoopCapitalRange.ordP]
+  show scarceP.β 1 * (1 - scarceP.δ) ^ (1 - 3 / 2 : ℝ) < 1
+  rw [hβ, hδ, show (1 - 3 / 2 : ℝ) = -(1 / 2) by norm_num, Real.rpow_neg (by norm_num),
+    ← Real.sqrt_eq_rpow, ← div_eq_mul_inv, div_lt_one (Real.sqrt_pos.mpr (by norm_num))]
+  exact Real.lt_sqrt_of_sq_lt (by norm_num)
+
 /-- **Witness (PROVED).** The owner of the same yearly economy never consumes
 less than one floor of the date and the chance, on trees of every length. -/
 theorem owners_floor_witness :
@@ -235,16 +237,7 @@ theorem owners_floor_witness :
             (cutLaw (1 / 4)) (hoursD ownG ![0, 1] (1 / 5) 100 0 1 VotingRulesOnMenu.majorityRule)
             (1 / 10000) fun _ => cT) z a 1 n := by
   have b := hours_base ownG_base
-  have hδ : scarceP.δ = 2 / 25 := year_num.1
-  have hc : (47 / 50 : ℝ) * (1 - scarceP.δ) ^ (1 - 3 / 2 : ℝ) < 1 := by
-    rw [hδ, show (1 - 3 / 2 : ℝ) = -(1 / 2) by norm_num, Real.rpow_neg (by norm_num),
-      ← Real.sqrt_eq_rpow, ← div_eq_mul_inv, div_lt_one (Real.sqrt_pos.mpr (by norm_num))]
-    exact Real.lt_sqrt_of_sq_lt (by norm_num)
-  obtain ⟨f, hf0, hf⟩ := owners_floor b (j := 1) (by show (0 : ℝ) < 1; norm_num) (by
-    have hβ : scarceP.β 1 = 47 / 50 := by
-      norm_num [scarceP, CompleteLoopCapitalRange.ordP]
-    show scarceP.β 1 * (1 - scarceP.δ) ^ (1 - 3 / 2 : ℝ) < 1
-    rw [hβ]; exact hc)
+  obtain ⟨f, hf0, hf⟩ := owners_floor b (j := 1) (by show (0 : ℝ) < 1; norm_num) owner_patience
   obtain ⟨m0, M, c, cT, ch, -, -, -, -, -, -, h⟩ := votes_consumption_floor b 1
   refine ⟨f, cT, hf0, fun T _ _ => ?_⟩
   obtain ⟨hyp, ⟨z, a, e1, -, e3⟩, -⟩ := h _ (voteOn (reachTree (cutLaw (1 / 4)) T)
@@ -282,5 +275,6 @@ end CompleteLoopVoteTreeOwners
 #print axioms CompleteLoopVoteTreeOwners.owners_floor
 #print axioms CompleteLoopVoteTreeOwners.ownG_base
 #print axioms CompleteLoopVoteTreeOwners.owners_witness
+#print axioms CompleteLoopVoteTreeOwners.owner_patience
 #print axioms CompleteLoopVoteTreeOwners.owners_floor_witness
 #print axioms CompleteLoopVoteTreeOwners.no_means_NEGATIVE

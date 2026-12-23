@@ -3,8 +3,9 @@ Copyright (c) 2026 Shehzad Ahmed. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Author: Shehzad Ahmed
 -/
-import CompleteLoopVoteTreeBounds
+import CompleteLoopVoteTreeOwners
 import CompleteLoopTreeFamily
+import CompleteLoopTreeCatch
 import CompleteLoopTreeRangeInfinite
 import CompleteLoopTreeGain
 
@@ -24,18 +25,26 @@ plans are `VInf.Alloc`; the ballots use the original `ySplit` and `yInv`.
   row and positive chances that add up (`InfOK`), there is a vote equilibrium
   with no last date. Capital stays in `[m0, M]` and capacity carried out in
   `[cT, ch]` at every node.
+  Each household has some labour, or starts with some claims and has
+  `β (1 - δ) ^ (1 - σ) < 1`. So an owner may never work.
 - PROVED `no_last_date_witness`: the year economy on the infinite line of
   dates meets the conditions.
+- PROVED `owner_no_last_date_witness`: the year economy with chosen hours in
+  which one household owns all claims at the start and cannot work, with a levy
+  of 1% of output.
+- NEGATIVE `no_means_inf_NEGATIVE`: a household with neither labour nor claims
+  leaves no vote equilibrium.
 - The steps, each PROVED:
-  - `cut_ok`, `cuts_finEq`: every cut of the tree at date `T` has a vote
-    equilibrium (from `votes_consumption_floor`), and it is a finite-date
-    equilibrium of one family of economies. `flat_opt`: best for true CRRA is
-    best for utility flattened below a floor that may depend on the cut, so
-    no floor uniform along the tree is needed.
-  - `limit_core`: a subsequence converges node by node (the family theorem);
-    the limit keeps the band, each household's limits, positive consumption
-    and catching up, claims adding up to capital, the build law and the
-    ranges (`build_ge`, `full_hyp`, the agreement lemmas `*_loc`).
+  - `cut_ok`, `votes_consumption_floor`: every cut of the tree at date `T` has a
+    vote equilibrium, with bounds that do not depend on `T`.
+  - `safe_plan`: a plan that each household can follow whatever the returns and
+    incomes in the bounds, whose value adds up over the whole tree. A worker
+    carries nothing. An owner carries a fixed part of its claims.
+  - `limit_core`: a subsequence converges node by node; the limit keeps the
+    band, each household's limits, positive consumption and catching up
+    (`CompleteLoopTreeCatch.catch_limit`), claims adding up to capital, the
+    build law and the ranges (`build_ge`, `full_hyp`, the agreement lemmas
+    `*_loc`).
   - `slopes_of_limit`: the ballots' slopes pass to the limit, with the value
     of investment summed over the next shocks (`VInf.dInv`).
   - `gain_pos_inf`, `split_unbeaten_inf`, `invest_unbeaten_inf`: through
@@ -54,8 +63,15 @@ plans are `VInf.Alloc`; the ballots use the original `ySplit` and `yInv`.
   convention.
 - The gain bound needs financing open or closed (`κ` zero or one) where
   income rises; `CompleteLoopTreeGain.gain_NEGATIVE` shows that this cannot be
-  dropped. There is no NEGATIVE for this headline itself yet.
-- Every household has some labour (`VoteBase` asks `ℓ j > 0`).
+  dropped.
+- An owner without labour needs `β (1 - δ) ^ (1 - σ) < 1`, so that living off
+  its claims at the worst return is worth a finite amount. Returns in the band
+  are higher, so this is stronger than it has to be. It holds at the yearly
+  numbers with curvature `3/2` and patience `0.94`, and fails at curvature two.
+  Whether it can be dropped is **OPEN**.
+- `cuts_finEq`, `opt_cut`, `flat_opt` and `fam_hyp` are the earlier way through
+  `CompleteLoopTreeFamily`, for households that all work. The headline no longer
+  uses them.
 -/
 
 namespace CompleteLoopVoteTreeCut
@@ -850,13 +866,97 @@ theorem ext_cut {T : ℕ} (f : Hist S T → ℝ) {n : IHist S} (h : n.1 ≤ T) :
     CompleteLoopTreeInf.ext T f n = f (cutN T n h) := by
   unfold CompleteLoopTreeInf.ext cutN; simp only [h, ↓reduceDIte]
 
+omit [DecidableEq I] [Fintype κ] [Fintype J] [Fintype I] in
+/-- Discounted chances add up over the whole tree, for any discount below one. -/
+theorem disc_sum (h : IChance (S := S) kp pp 1) {β : ℝ} (hβ : 0 < β) (hβ1 : β < 1) :
+    ∃ Q, Tendsto (fun N => dsum N fun n => β ^ (itree S).rank n * pp n) atTop (𝓝 Q) := by
+  refine CompleteLoopTreeRangeInfinite.dsum_tendsto
+    (fun n => (mul_pos (pow_pos hβ _) (h.p_pos n)).le) (B := 1 / (1 - β)) fun N => ?_
+  have hdat : ∀ t, dat t (fun n => β ^ (itree S).rank n * pp n) = β ^ t := fun t => by
+    have e : dat t (fun n => β ^ (itree S).rank n * pp n) = β ^ t * dat t pp := by
+      unfold dat; rw [mul_sum]; rfl
+    rw [e, CompleteLoopTreeRangeInfinite.dat_p h t, mul_one]
+  rw [CompleteLoopTreeRangeInfinite.dsum_eq, one_div, ← tsum_geometric_of_lt_one hβ.le hβ1]
+  simp only [hdat]
+  exact (summable_geometric_of_lt_one hβ.le hβ1).sum_le_tsum (range N) fun t _ => pow_nonneg hβ.le t
+
+/-- **A safe plan for every household (PROVED).** With some labour it carries
+nothing and consumes at least its least income `yl`. Without labour it starts
+with some claims, carries the part `q` of them and consumes a part of the
+rest. For an owner the values add up when `β (1 - δ) ^ (1 - σ) < 1`. -/
+theorem safe_plan (hb : VoteBase W.toVData lbar) (h : InfOK W lbar k) (c : ℝ) {j : I} {yl : ℝ}
+    (hyl : 0 < W.ℓ j → 0 < yl) (hyl0 : 0 ≤ yl)
+    (hj : 0 < W.ℓ j ∨ W.P.β j * (1 - W.P.δ) ^ (1 - W.σ j) < 1) :
+    ∃ (pl low : IHist S → ℝ) (Q : ℝ), Limits (W.house c) j pl ∧ (∀ n, 0 < low n) ∧
+      (∀ n r y, 1 - W.P.δ ≤ r → yl ≤ y → low n ≤ r * ain (W.house c) j pl n + y - pl n) ∧
+      Tendsto (fun N => dsum N fun n => (W.house c).π j n * low n ^ (1 - W.σ j)) atTop (𝓝 Q) := by
+  have hβ0 := hb.reg.β_pos j
+  have hd : 0 < 1 - W.P.δ := by linarith [hb.δ_lt_one]
+  have hF0 : 0 ≤ W.x0 j * W.P.K0 := mul_nonneg (hb.x0_nonneg j) hb.reg.K0_pos.le
+  by_cases hl : 0 < W.ℓ j
+  · have hx : ∀ n, 0 ≤ ain (W.house c) j (fun _ => (0 : ℝ)) n := fun n => by
+      unfold ain
+      rcases (W.house c).tr.par n with _ | m
+      · exact hF0
+      · exact le_rfl
+    obtain ⟨Q, hQ⟩ := disc_sum (chance_of h) hβ0 (hb.β_lt_one j)
+    refine ⟨fun _ => 0, fun _ => yl, yl ^ (1 - W.σ j) * Q,
+      fun n => ⟨le_rfl, fun _ => mul_nonneg hd.le (hx n)⟩, fun _ => hyl hl, fun n r y hr hy => ?_, ?_⟩
+    · linarith [mul_nonneg (hd.le.trans hr) (hx n)]
+    · refine (hQ.const_mul _).congr fun N => ?_
+      rw [← dsum_cmul]
+      exact dsum_congr fun n _ => mul_comm _ _
+  · have hx0 : 0 < W.x0 j * W.P.K0 := mul_pos ((hb.able j).resolve_left hl) hb.reg.K0_pos
+    obtain ⟨q, ⟨hq0, hq1⟩, hqb⟩ : ∃ q, (0 < q ∧ q < 1 - W.P.δ) ∧
+        W.P.β j * q ^ (1 - W.σ j) < 1 := by
+      have h1 : Tendsto (fun q : ℝ => W.P.β j * q ^ (1 - W.σ j)) (𝓝[<] (1 - W.P.δ))
+          (𝓝 (W.P.β j * (1 - W.P.δ) ^ (1 - W.σ j))) :=
+        ((Real.continuousAt_rpow_const _ _ (Or.inl hd.ne')).tendsto.mono_left
+          nhdsWithin_le_nhds).const_mul _
+      have h2 : ∀ᶠ q : ℝ in 𝓝[<] (1 - W.P.δ), q < 1 - W.P.δ := self_mem_nhdsWithin
+      exact ((((eventually_gt_nhds hd).filter_mono nhdsWithin_le_nhds).and h2).and
+        (h1.eventually_lt_const (hj.resolve_left hl))).exists
+    set F := W.x0 j * W.P.K0 with hF
+    set s := 1 - W.P.δ - q with hs
+    have hs0 : 0 < s := by rw [hs]; linarith
+    have hx : ∀ n, 0 < q ^ (itree S).rank n * F := fun n => mul_pos (pow_pos hq0 _) hx0
+    have hain : ∀ n, ain (W.house c) j (fun n => q * (q ^ (itree S).rank n * F)) n
+        = q ^ (itree S).rank n * F := fun n => by
+      unfold ain
+      rw [show (W.house c).tr = itree S from rfl]
+      rcases hp : (itree S).par n with _ | m
+      · rw [(itree S).rank_root n hp, pow_zero, one_mul]; rfl
+      · rw [(itree S).rank_par n m hp, pow_succ]; ring
+    obtain ⟨Q, hQ⟩ := disc_sum (chance_of h) (mul_pos hβ0 (Real.rpow_pos_of_pos hq0 _)) hqb
+    refine ⟨fun n => q * (q ^ (itree S).rank n * F), fun n => s * (q ^ (itree S).rank n * F),
+      (s * F) ^ (1 - W.σ j) * Q, fun n => ⟨(mul_pos hq0 (hx n)).le, fun _ => ?_⟩,
+      fun n => mul_pos hs0 (hx n), fun n r y hr hy => ?_, ?_⟩
+    · rw [hain]; exact mul_le_mul_of_nonneg_right hq1.le (hx n).le
+    · rw [hain]
+      have h1 := mul_le_mul_of_nonneg_right hr (hx n).le
+      have h2 : s * (q ^ (itree S).rank n * F) = (1 - W.P.δ) * (q ^ (itree S).rank n * F)
+          - q * (q ^ (itree S).rank n * F) := by rw [hs]; ring
+      linarith
+    · refine (hQ.const_mul _).congr fun N => ?_
+      rw [← dsum_cmul]
+      refine dsum_congr fun n _ => ?_
+      show _ = W.P.β j ^ (itree S).rank n * W.pr n
+        * (s * (q ^ (itree S).rank n * F)) ^ (1 - W.σ j)
+      have e1 : (q ^ (itree S).rank n) ^ (1 - W.σ j) = (q ^ (1 - W.σ j)) ^ (itree S).rank n := by
+        rw [← Real.rpow_natCast q, ← Real.rpow_natCast (q ^ (1 - W.σ j)), ← Real.rpow_mul hq0.le,
+          ← Real.rpow_mul hq0.le, mul_comm]
+      rw [show s * (q ^ (itree S).rank n * F) = (s * F) * q ^ (itree S).rank n by ring,
+        Real.mul_rpow (mul_pos hs0 hx0).le (pow_pos hq0 _).le, e1, mul_pow]
+      ring
+
 /-- **The households, the claims, capacity and the ranges in the limit
 (PROVED).** Every cut has a vote equilibrium; a subsequence of them converges
 node by node; the limit keeps the band, every household's limits, positive
 consumption and catching up, the claims adding up to capital, the build law
 and the ranges. -/
 theorem limit_core [DecidableEq S] [Nonempty S] [Nonempty I] (hb : VoteBase W.toVData lbar)
-    (h : InfOK W lbar k) (hℓ : ∀ j, 0 < W.ℓ j) :
+    (h : InfOK W lbar k)
+    (hj : ∀ j, 0 < W.ℓ j ∨ W.P.β j * (1 - W.P.δ) ^ (1 - W.σ j) < 1) :
     ∃ (m0 M c cT ch : ℝ) (zT : ∀ T, Plan (Hist S T)) (aT : ∀ T, I → Hist S T → ℝ) (φ : ℕ → ℕ)
       (z : Plan (IHist S)) (a : I → IHist S → ℝ),
       0 < m0 ∧ m0 ≤ M ∧ 0 < c ∧ c ≤ cT ∧ StrictMono φ ∧
@@ -870,8 +970,11 @@ theorem limit_core [DecidableEq S] [Nonempty S] [Nonempty I] (hb : VoteBase W.to
       (∀ i, W.zlo m0 cT i ≤ W.zhi M ch i) ∧ z ∈ ZBox (W.full cT) M ch ∧
       VHypT (W.full cT) lbar M ch (fun _ => m0) ∧
       (∀ n i, z n i ∈ Set.Icc (W.zlo m0 cT i) (W.zhi M ch i)) := by
-  obtain ⟨m0, M, c, cT, ch, h1, h2, h3, h4, h5, h6, hT⟩ := cuts_finEq hb h hℓ
-  choose zT aT δT hδ hδle hyp hv hs hnb hfe using hT
+  obtain ⟨m0, M, c, cT, ch, h1, h2, h3, h4, h5, h6, hV⟩ := votes_consumption_floor.{u} hb k
+  have hT := fun T => hV (Hist S T) (W.cut T cT) rfl rfl (cut_ok h T cT) (root_sum h T cT)
+  have hyp := fun T => (hT T).1
+  choose zT aT hv hs hbd using fun T => (hT T).2.1
+  have hnb := fun T => (hT T).2.2 (zT T) (aT T) (hv T) (hbd T)
   set yl := yLow W.toVData lbar m0 c
   set rT := W.rTop m0 M
   set yT := W.yTop M
@@ -892,13 +995,32 @@ theorem limit_core [DecidableEq S] [Nonempty S] [Nonempty I] (hb : VoteBase W.to
     · show (0 : ℝ) ≤ 1; norm_num
   have hvB : ∀ T n, v T n ∈ box rT yT yl lo hi := fun T n =>
     ⟨clampR_mem hrT _, fun j _ => clampR_mem (hyl j) _, fun i _ => clampR_mem (hlohi i) _⟩
-  have H := fam_hyp (c := cT) (rT := rT) (yT := yT) (lo := lo) (hi := hi) (M := M) hb h h1 h6
-  have hδ0 : Tendsto δT atTop (𝓝 0) :=
-    squeeze_zero (fun T => (hδ T).le) hδle tendsto_one_div_add_atTop_nhds_zero_nat
-  have hK : ∀ T n, Kof (trunc ((W.fam cT).at (v T)) T (δT T)) (fun n => zT T n 0) n
-      ∈ Set.Icc m0 M := fun T n => (hnb T n).capital
-  obtain ⟨φ, hφ, a, vs, hvs, hla, hlv, -, hfeas, hpos, hcatch, -⟩ :=
-    family_tree_equilibrium H (fun T n => hvB T n) hδ hδ0 hfe hK
+  -- plans and votes converge at every node along one subsequence of dates
+  have hg0 : 0 ≤ gTop W.toVData M := by
+    obtain ⟨e1, e2⟩ := (hnb 0 r0).claims (Classical.arbitrary I)
+    exact e1.trans e2
+  have hab : ∀ T j n, CompleteLoopTreeInf.ext T (aT T j) n ∈ Set.Icc 0 (gTop W.toVData M) :=
+      fun T j n => by
+    unfold CompleteLoopTreeInf.ext
+    split_ifs
+    · exact (hnb T _).claims j
+    · exact ⟨le_rfl, hg0⟩
+  obtain ⟨φ, hφ, a, vs, hvs, hla, hlv⟩ : ∃ φ : ℕ → ℕ, StrictMono φ ∧
+      ∃ (a : I → IHist S → ℝ) (vs : IHist S → Vt I), (∀ n, vs n ∈ box rT yT yl lo hi) ∧
+        (∀ j n, Tendsto (fun q => CompleteLoopTreeInf.ext (φ q) (aT (φ q) j) n) atTop
+          (𝓝 (a j n))) ∧ ∀ n, Tendsto (fun q => v (φ q) n) atTop (𝓝 (vs n)) := by
+    have hK : IsCompact ((Set.pi Set.univ fun _ : I => Set.pi Set.univ fun _ : IHist S =>
+        Set.Icc 0 (gTop W.toVData M)) ×ˢ Set.pi Set.univ fun _ : IHist S =>
+          box (I := I) rT yT yl lo hi) :=
+      (isCompact_univ_pi fun _ => isCompact_univ_pi fun _ => isCompact_Icc).prod
+        (isCompact_univ_pi fun _ => isCompact_Icc.prod
+          ((isCompact_univ_pi fun _ => isCompact_Icc).prod (isCompact_univ_pi fun _ => isCompact_Icc)))
+    obtain ⟨⟨a, vs⟩, ⟨-, hvs⟩, φ, hφ, hl⟩ := hK.tendsto_subseq
+      (x := fun T => (fun j => CompleteLoopTreeInf.ext T (aT T j), v T))
+      fun T => ⟨fun j _ n _ => hab T j n, fun n _ => hvB T n⟩
+    exact ⟨φ, hφ, a, vs, fun n => hvs n trivial, fun j n =>
+      tendsto_pi_nhds.1 (tendsto_pi_nhds.1 ((continuous_fst.tendsto _).comp hl) j) n,
+      fun n => tendsto_pi_nhds.1 ((continuous_snd.tendsto _).comp hl) n⟩
   set z : Plan (IHist S) := fun n i => (vs n).2.2 i with hzdef
   set zc : ℕ → Plan (IHist S) := fun q n i => (v (φ q) n).2.2 i with hzcdef
   have hfull := full_hyp h hyp
@@ -1000,11 +1122,41 @@ theorem limit_core [DecidableEq S] [Nonempty S] [Nonempty I] (hb : VoteBase W.to
       exact (capOut_loc (hAg q n hq) hq).symm
     have := tendsto_nhds_unique (hzc n 1) (hco.congr' (t3.mono fun q e => e.symm))
     rw [this, hcp]
-  have hE : (W.fam cT).at vs = W.at cT z (W.y cT z) := by
-    simp only [VEcon.at, VInf.at, atNum, VInf.fam, hrv, hyv]
-  have hκ : ∀ n, (W.house cT).κ n = 0 ∨ (W.house cT).κ n = 1 := h.open_or
-  have hc : ∀ j n, 0 < cN (W.house cT) (W.r cT z) (W.y cT z) j (a j) n := fun j n => by
-    have := hpos j n; rw [hE] at this; exact this
+  -- plans stay best
+  have hylp : ∀ j, 0 ≤ yl j := fun j => by
+    rcases (hb.ℓ_nonneg j).eq_or_lt with e | e
+    · show 0 ≤ yLow W.toVData lbar m0 c j
+      unfold yLow; rw [← e, zero_mul]
+    · exact (h6 j e).le
+  have hplan : ∀ j, Limits (W.house cT) j (a j) ∧
+      (∀ n, 0 < cN (W.house cT) (W.r cT z) (W.y cT z) j (a j) n) ∧
+      ∀ b, Limits (W.house cT) j b → (∀ n, 0 < cN (W.house cT) (W.r cT z) (W.y cT z) j b n) →
+        ∀ ε > 0, ∀ᶠ N in atTop, dsum N (fun n => (W.house cT).π j n
+            * crraUtility (W.σ j) (cN (W.house cT) (W.r cT z) (W.y cT z) j b n))
+          ≤ dsum N (fun n => (W.house cT).π j n
+            * crraUtility (W.σ j) (cN (W.house cT) (W.r cT z) (W.y cT z) j (a j) n)) + ε := fun j => by
+    obtain ⟨pl, low, Q, hp1, hp2, hp3, hp4⟩ := safe_plan hb h cT (h6 j) (hylp j) (hj j)
+    refine CompleteLoopTreeCatch.catch_limit (E := W.house cT) (j := j) (σ := W.σ j) rfl
+      (hb.σ_gt_one j) (fun n => mul_pos (pow_pos (hb.reg.β_pos j) _) (h.pr_pos n))
+      (mul_nonneg (hb.x0_nonneg j) hb.reg.K0_pos.le) (sub_nonneg.mpr hb.reg.δ_le_one) hφ
+      (rT := fun T => (nums (W.cut T cT) plain (zT T)).1)
+      (yT := fun T => (nums (W.cut T cT) plain (zT T)).2) (aT := fun T => aT T j)
+      (fun T n => (hnb T n).returns.1) (fun T n => (hylp j).trans ((hnb T n).income j).1)
+      (fun T => (hv T).best j) (r := W.r cT z) (y := W.y cT z) (a := a j) (fun n => ?_)
+      (fun n => ?_) (hla j) hp1 hp2 (fun T n => hp3 _ _ _ (return_ge (hyp T) (hv T) (hbd T) n)
+        ((hnb T n).income j).1) hp4
+    · rw [← hrv]
+      refine ((continuous_fst.tendsto _).comp (hlv n)).congr' ?_
+      filter_upwards [hev n] with q hq
+      show clampR 0 rT (CompleteLoopTreeInf.ext (φ q) _ n) = _
+      rw [ext_cut _ hq.le, clampR_eq (show _ ∈ Set.Icc 0 rT from (hnb _ _).returns)]
+    · rw [← hyv]
+      refine ((((continuous_apply j).comp (continuous_fst.comp continuous_snd)).tendsto _).comp
+        (hlv n)).congr' ?_
+      filter_upwards [hev n] with q hq
+      show clampR (yl j) yT (CompleteLoopTreeInf.ext (φ q) _ n) = _
+      rw [ext_cut _ hq.le, clampR_eq (show _ ∈ Set.Icc (yl j) yT from (hnb _ _).income j)]
+  have hc := fun j => (hplan j).2.1
   refine ⟨m0, M, c, cT, ch, zT, aT, φ, z, a, h1, hmM, h4, h5, hφ,
     fun T => ⟨hyp T, hv T, hs T, hnb T⟩, fun n i => ?_, hla, ?_, hband, hmem, hlohi, hzB, hfull,
     fun n i => (hvs n).2.2 i trivial⟩
@@ -1013,13 +1165,15 @@ theorem limit_core [DecidableEq S] [Nonempty S] [Nonempty I] (hb : VoteBase W.to
     show clampR _ _ _ = _
     rw [ext_cut _ hq.le, clampR_eq (hmem _ _ hq i)]
   · exact
-    { limits := fun j => (feasible_iff hκ (hc j)).1 (by have := hfeas j; rw [hE] at this; exact this)
+    { limits := fun j => (hplan j).1
       pos := hc
       best := fun j b hl hp ε hε => by
-        have hfb : Feasible ((W.fam cT).at vs) (Xstar a) j b := by
-          rw [hE]; exact (feasible_iff hκ hp).2 hl
-        have := hcatch j b hfb (fun n => by rw [hE]; exact hp n) ε hε
-        rw [hE] at this; exact this
+        have e : ∀ p : IHist S → ℝ, (∀ n, 0 < cN (W.house cT) (W.r cT z) (W.y cT z) j p n) → ∀ N,
+            valN (W.at cT z (W.y cT z)) 0 j p N = dsum N fun n => (W.house cT).π j n
+              * crraUtility (W.σ j) (cN (W.house cT) (W.r cT z) (W.y cT z) j p n) :=
+          fun p hp N => dsum_congr fun n _ => congrArg _ (crraE_eq (hp n))
+        filter_upwards [(hplan j).2.2 b hl hp ε hε] with N hN
+        rw [e b hp, e (a j) (hc j)]; exact hN
       clear := hclear
       build := hbuild
       split_mem := fun n => (hvs n).2.2 2 trivial
@@ -1714,7 +1868,8 @@ end Invest
 /-! ## The headline -/
 
 /-- **Vote equilibria with no last date exist (PROVED).** From the conditions
-that mention no tree (`VoteBase`) and an infinite tree of shocks with levies
+that mention no tree (`VoteBase`), a condition on households that never work
+(`hj`), and an infinite tree of shocks with levies
 at most `lbar`, at most `k` closures in a row and positive chances that add
 up, there is a least capacity `cT` and a plan with a vote equilibrium on the
 whole tree: every household keeps its limits, consumes a positive amount and
@@ -1724,12 +1879,12 @@ coalition gains from another split or another investment share at any node.
 Capital stays in one band `[m0, M]` and capacity carried out in `[cT, ch]`. -/
 theorem vote_equilibrium_no_last_date [Fintype S] [DecidableEq S] [Nonempty S] [Nonempty I]
     {W : VInf S I κ J} {lbar : ℝ} {k : ℕ} (hb : VoteBase W.toVData lbar) (h : InfOK W lbar k)
-    (hℓ : ∀ j, 0 < W.ℓ j) :
+    (hj : ∀ j, 0 < W.ℓ j ∨ W.P.β j * (1 - W.P.δ) ^ (1 - W.σ j) < 1) :
     ∃ (m0 M cT ch : ℝ) (z : Plan (IHist S)) (a : I → IHist S → ℝ), 0 < m0 ∧ 0 < cT ∧
       W.VoteEq cT z a ∧ (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧ (∀ n, cT ≤ z n 1 ∧ z n 1 ≤ ch) ∧
       VHypT (W.full cT) lbar M ch (fun _ => m0) ∧ z ∈ ZBox (W.full cT) M ch := by
   obtain ⟨m0, M, c, cT, ch, zT, aT, φ, z, a, h1, -, h4, h5, hφ, hT, hzl, hal, hA, hband, hmem,
-    hlohi, hzB, hfull, hzbox⟩ := limit_core hb h hℓ
+    hlohi, hzB, hfull, hzbox⟩ := limit_core hb h hj
   have hS := slopes_of_limit h1 hφ hT hzl hal hA hband hmem hlohi hzB hfull hzbox
   exact ⟨m0, M, cT, ch, z, a, h1, h4.trans_le h5,
     { toAlloc := hA
@@ -1763,8 +1918,75 @@ theorem no_last_date_witness : ∃ (m0 M cT ch : ℝ) (z : Plan (IHist Unit))
     (a : Fin 2 → IHist Unit → ℝ), 0 < m0 ∧ 0 < cT ∧ wW.VoteEq cT z a ∧
       (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧ (∀ n, cT ≤ z n 1 ∧ z n 1 ≤ ch) := by
   obtain ⟨m0, M, cT, ch, z, a, h1, h2, h3, h4, h5, -, -⟩ := vote_equilibrium_no_last_date (W := wW)
-    yearD_base wW_ok fun _ => by show (0 : ℝ) < 1 / 2; norm_num
+    yearD_base wW_ok fun _ => Or.inl (by show (0 : ℝ) < 1 / 2; norm_num)
   exact ⟨m0, M, cT, ch, z, a, h1, h2, h3, h4, h5⟩
+
+open CompleteLoopVoteTreeOwners CompleteLoopVoteTreeHours
+
+/-- The yearly economy of `CompleteLoopVoteTreeOwners` with chosen hours, on the
+line of dates. The first household works and starts with nothing. The second
+owns all claims and cannot work. The levy is 1% of output at every date. -/
+noncomputable def oW : VInf Unit (Fin 2) (Fin 1) (Fin 1) :=
+  { hoursD ownG ![0, 1] (1 / 5) 100 0 1 VotingRulesOnMenu.majorityRule with
+    lam := fun _ => 1 / 100, kap := fun _ => 1, pr := fun _ => 1 }
+
+theorem oW_ok : InfOK oW (1 / 50) 0 where
+  lam_nonneg := fun _ => by show (0 : ℝ) ≤ 1 / 100; norm_num
+  lam_le := fun _ => by show (1 / 100 : ℝ) ≤ 1 / 50; norm_num
+  open_or := fun _ => Or.inr rfl
+  rows := fun n => by rw [row_eq]; simp [oW]
+  pr_pos := fun _ => one_pos
+  pr_root := fun _ => rfl
+  pr_sum := fun _ => by simp [oW]
+
+/-- **Witness: an owner who never works, with no last date (PROVED).** The
+yearly economy with chosen hours has a vote equilibrium on the infinite line of
+dates. The owner has no labour at all and consumes at every date, and the
+levy is positive. -/
+theorem owner_no_last_date_witness : ∃ (m0 M cT : ℝ) (z : Plan (IHist Unit))
+    (a : Fin 2 → IHist Unit → ℝ), 0 < m0 ∧ 0 < cT ∧ oW.VoteEq cT z a ∧
+      (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧ oW.ℓ 1 = 0 ∧
+      ∀ n, 0 < cN (oW.house cT) (oW.r cT z) (oW.y cT z) 1 (a 1) n := by
+  have h1 : oW.ℓ 1 = 0 := by
+    show CompleteLoopHours.ell ownG 1 = 0
+    have h0 : CompleteLoopHours.eff ownG 1 = 0 := by
+      unfold CompleteLoopHours.eff
+      show (0 : ℝ) * _ = 0
+      rw [zero_mul]
+    unfold CompleteLoopHours.ell
+    rw [h0, zero_div]
+  have h0 : 0 < oW.ℓ 0 := by
+    have h2 : oW.ℓ 0 + oW.ℓ 1 = 1 := by
+      have := (hours_base ownG_base).ℓ_sum
+      rwa [Fin.sum_univ_two] at this
+    linarith
+  obtain ⟨m0, M, cT, ch, z, a, e1, e2, e3, e4, -⟩ := vote_equilibrium_no_last_date (W := oW)
+    (hours_base ownG_base) oW_ok fun j => by
+      fin_cases j
+      · exact Or.inl h0
+      · exact Or.inr owner_patience
+  exact ⟨m0, M, cT, z, a, e1, e2, e3, e4, h1, e3.pos 1⟩
+
+/-- **NEGATIVE: neither labour nor claims (PROVED).** If a household has no
+labour and starts with no claims, there is no vote equilibrium with no last
+date, whatever the tree and the least capacity. It has nothing to consume at
+the first date. -/
+theorem no_means_inf_NEGATIVE {S I κ J : Type*} [Fintype S] [Fintype I] [DecidableEq I]
+    [Fintype κ] [Fintype J] {W : VInf S I κ J} {j : I} (hℓ : W.ℓ j = 0) (hx : W.x0 j = 0) (c : ℝ) :
+    ¬ ∃ z a, W.VoteEq c z a := by
+  rintro ⟨z, a, hv⟩
+  set n : IHist S := ⟨0, Fin.elim0⟩
+  have h1 := hv.pos j n
+  have h2 := (hv.limits j n).1
+  have h3 : ain (W.house c) j (a j) n = 0 := by
+    show W.x0 j * W.P.K0 = 0
+    rw [hx, zero_mul]
+  have h4 : W.y c z j n = 0 := by
+    show W.ℓ j * _ = 0
+    rw [hℓ, zero_mul]
+  unfold cN at h1
+  rw [h3, h4] at h1
+  linarith
 
 end Witness
 
@@ -1804,6 +2026,8 @@ end CompleteLoopVoteTreeCut
 #print axioms CompleteLoopVoteTreeCut.full_hyp
 #print axioms CompleteLoopVoteTreeCut.nums_hold_plain
 #print axioms CompleteLoopVoteTreeCut.ext_cut
+#print axioms CompleteLoopVoteTreeCut.disc_sum
+#print axioms CompleteLoopVoteTreeCut.safe_plan
 #print axioms CompleteLoopVoteTreeCut.limit_core
 #print axioms CompleteLoopVoteTreeCut.children_sum
 #print axioms CompleteLoopVoteTreeCut.emb_child
@@ -1830,3 +2054,6 @@ end CompleteLoopVoteTreeCut
 #print axioms CompleteLoopVoteTreeCut.vote_equilibrium_no_last_date
 #print axioms CompleteLoopVoteTreeCut.wW_ok
 #print axioms CompleteLoopVoteTreeCut.no_last_date_witness
+#print axioms CompleteLoopVoteTreeCut.oW_ok
+#print axioms CompleteLoopVoteTreeCut.owner_no_last_date_witness
+#print axioms CompleteLoopVoteTreeCut.no_means_inf_NEGATIVE
