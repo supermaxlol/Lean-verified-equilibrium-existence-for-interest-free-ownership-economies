@@ -223,7 +223,7 @@ at least `ybar j n > 0`. Utility is bounded above by `Λ ≥ 0`, increasing
 and continuous on `(0, ∞)`, and runs to minus infinity at zero
 consumption (`low`): this is CRRA with curvature above one. The weights
 and the weighted utility of income are summable over histories. -/
-structure IHyp [Fintype S] (E : TreeEcon (IHist S) I) (m Mb : IHist S → ℝ)
+structure IHyp [Fintype S] [Fintype I] (E : TreeEcon (IHist S) I) (m Mb : IHist S → ℝ)
     (ybar : I → IHist S → ℝ) (Λ : ℝ) : Prop where
   tree : E.tr = itree S
   π_pos : ∀ j n, 0 < E.π j n
@@ -234,6 +234,7 @@ structure IHyp [Fintype S] (E : TreeEcon (IHist S) I) (m Mb : IHist S → ℝ)
   y_ge : ∀ j n K, K ∈ Set.Icc (m n) (Mb n) → ybar j n ≤ E.y j n K
   ybar_pos : ∀ j n, 0 < ybar j n
   F0_nonneg : ∀ j, 0 ≤ E.F0 j
+  F0_sum : ∑ j, E.F0 j = E.K0
   κ_nonneg : ∀ n, 0 ≤ E.κ n
   κ_le : ∀ n, E.κ n ≤ 1
   dep_nonneg : 0 ≤ E.dep
@@ -386,5 +387,97 @@ theorem cns_floor (hδ : 0 < δ) {a : I → Hist S T → ℝ}
   · rwa [max_eq_left h] at this
 
 end Floor
+
+
+/-! ## The limit, node by node -/
+
+section Limit
+
+/-- A child of a node: add one shock. -/
+noncomputable def chd [Nonempty S] (n : IHist S) : IHist S :=
+  ⟨n.1 + 1, Fin.snoc (α := fun _ => S) n.2 (Classical.arbitrary S)⟩
+
+theorem ipar_chd [Nonempty S] (n : IHist S) : ipar (chd n) = some n := by
+  unfold ipar chd
+  simp only [Nat.add_eq_zero_iff, one_ne_zero, and_false, ↓reduceIte, Option.some.injEq]
+  refine Sigma.ext (by simp) ?_
+  rw [Fin.heq_fun_iff (by simp)]
+  intro i
+  have hi : (i : ℕ) < n.1 := by have := i.2; simp only [Nat.add_sub_cancel] at this; omega
+  simp only [Fin.snoc, Fin.coe_castLE, hi, ↓reduceDIte, cast_eq]
+  exact congrArg n.snd (Fin.ext (by simp))
+
+/-- A node of length at most `T` as a node of the cut tree. -/
+def nodeT (T : ℕ) (n : IHist S) (h : n.1 ≤ T) : Hist S T := ⟨⟨n.1, by omega⟩, n.2⟩
+
+theorem emb_nodeT (T : ℕ) (n : IHist S) (h : n.1 ≤ T) : emb T (nodeT T n h) = n := rfl
+
+theorem ext_sum [Fintype I] (T : ℕ) (a : I → Hist S T → ℝ) (n : IHist S) :
+    ext T (fun ν => ∑ j, a j ν) n = ∑ j, ext T (a j) n := by
+  unfold ext; split_ifs <;> simp
+
+variable [Fintype S] [Fintype I] {E : TreeEcon (IHist S) I} {m Mb : IHist S → ℝ}
+  {ybar : I → IHist S → ℝ} {Λ : ℝ} (H : IHyp E m Mb ybar Λ)
+  {δ : ℕ → ℝ} {Sp : ∀ T, Hist S T → ℝ} {a : ∀ T, I → Hist S T → ℝ}
+  (hEq : ∀ T, FinEq E T (δ T) (Sp T) (a T))
+  (hK : ∀ T n, Kof (trunc E T (δ T)) (Sp T) n ∈ Set.Icc (m (emb T n)) (Mb (emb T n)))
+include H hEq hK
+
+omit H hK in
+theorem X_eq (T : ℕ) : ext T (Sp T) = fun n => ∑ j, ext T (a T j) n := by
+  funext n
+  rw [← ext_sum]
+  congr 1
+  funext ν
+  exact (hEq T).clear ν
+
+omit hEq in
+theorem Kof_mem_inf (T : ℕ) (n : IHist S) (h : n.1 ≤ T) :
+    Kof E (ext T (Sp T)) n ∈ Set.Icc (m n) (Mb n) := by
+  have := hK T (nodeT T n h)
+  rwa [Kof_trunc E H.tree, emb_nodeT] at this
+
+/-- Capital carried out of a node is capital at its child. -/
+theorem X_le [Nonempty S] (T : ℕ) (n : IHist S) (h : n.1 < T) : ext T (Sp T) n ≤ Mb (chd n) := by
+  have hm := (Kof_mem_inf H hK T (chd n) (by unfold chd; simp only; omega)).2
+  have e : Kof E (ext T (Sp T)) (chd n) = ext T (Sp T) n := by
+    unfold Kof
+    rw [show E.tr.par (chd n) = some n by rw [H.tree]; exact ipar_chd n]
+  rwa [e] at hm
+
+omit H hK in
+theorem A_nonneg (T : ℕ) (j : I) (n : IHist S) : 0 ≤ ext T (a T j) n := by
+  unfold ext; split_ifs
+  · exact ((hEq T).feas j _).1
+  · exact le_rfl
+
+theorem A_le [Nonempty S] (T : ℕ) (j : I) (n : IHist S) (h : n.1 < T) :
+    ext T (a T j) n ≤ Mb (chd n) := by
+  refine le_trans ?_ (X_le H hEq hK T n h)
+  rw [X_eq hEq]
+  show _ ≤ ∑ i, ext T (a T i) n
+  exact Finset.single_le_sum (fun i _ => A_nonneg hEq T i n) (Finset.mem_univ j)
+
+/-- **The node-by-node limit exists** along a subsequence of dates. -/
+theorem limit_exists [Nonempty S] :
+    ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ astar : I → IHist S → ℝ,
+      ∀ j n, Tendsto (fun k => ext (φ k) (a (φ k) j) n) atTop (𝓝 (astar j n)) := by
+  set Z : ℕ → I × IHist S → ℝ := fun T c => if c.2.1 < T then ext T (a T c.1) c.2 else 0
+  set Kset : Set (I × IHist S → ℝ) := Set.pi Set.univ fun c => Set.Icc 0 (Mb (chd c.2))
+  have hKc : IsCompact Kset := isCompact_univ_pi fun _ => isCompact_Icc
+  have hZ : ∀ T, Z T ∈ Kset := fun T c _ => by
+    simp only [Z]
+    split_ifs with h
+    · exact ⟨A_nonneg hEq T c.1 c.2, A_le H hEq hK T c.1 c.2 h⟩
+    · exact ⟨le_rfl, le_trans (A_nonneg hEq (c.2.1 + 1) c.1 c.2)
+        (A_le H hEq hK _ c.1 c.2 (by omega))⟩
+  obtain ⟨z, -, φ, hφ, hlim⟩ := hKc.tendsto_subseq hZ
+  refine ⟨φ, hφ, fun j n => z (j, n), fun j n => ?_⟩
+  have hc := ((continuous_apply (j, n)).tendsto z).comp hlim
+  refine hc.congr' ?_
+  filter_upwards [hφ.tendsto_atTop.eventually_gt_atTop n.1] with k hk
+  simp only [Function.comp, Z, if_pos hk]
+
+end Limit
 
 end CompleteLoopTreeInf
