@@ -9,9 +9,49 @@ import CompleteLoopRepairEquilibrium
 import CompleteLoopNodeRange
 
 /-!
-# The capital range when votes move capacity and the split of the levy
+# The capital range with votes, and votes on every finite tree
 
-WIP header.
+`CompleteLoopVoteTree` proves a vote equilibrium with one input, `RangeIn`:
+capital stays in a band. This file proves that input. The votes are one
+family in the sense of `CompleteLoopNodeRange`. Whatever the ballots choose,
+claims keep at least the share `α - thi lbar` of output, labour keeps at least
+`ω - (1 - tlo) lbar`, and output is at least a fixed part of full output,
+because capacity has a floor.
+
+## Results
+
+- `least_output` (**PROVED**): with capacity at least the part `q` of the demand
+  at capital `s m`, output is at least the part `(q s)^g` of full output at any
+  capital up to `m`. That part does not depend on `m`, so `m` can be chosen
+  after it.
+- `votes_range` (**PROVED**): `RangeIn`, for every rule and quota, every levy up
+  to `lbar`, and every finite tree with at most `k` closures in a row.
+- `votes_on_every_tree` (**PROVED**): vote equilibria on every finite tree from
+  `VoteBase`, which mentions no tree and no range. One floor of capital, one
+  top and one floor of capacity serve all of them.
+- `votes_chain_from_primitives` (**PROVED**): the milestone chain with votes at
+  every node of every finite tree of shocks, for every law and every levy rule
+  that costs at most `lbar` of output. The floors depend on the bound `k` on
+  failed repairs in a row and not on the length of the tree.
+- `fixedL_top`, `hoursMkt_top`, `hours_work` (**PROVED**): production with fixed
+  hours and with chosen hours meet the conditions. With chosen hours the
+  output not paid out is the sum of the households' costs of work.
+
+The witnesses are in `CompleteLoopVoteTreeWitness` and
+`CompleteLoopVoteTreeHours`. The NEGATIVE for the least output is
+`CompleteLoopNodeRange.least_output_needed_NEGATIVE`.
+
+## Limits
+
+- The tree is finite.
+- The condition on closures is on their number in a row. A levy that reacts to a
+  failure gives one at most (`CompleteLoopVoteTreeWitness.raise_row`). On a tree
+  of a given length the length itself is a bound (`row_le_rank`).
+- `cap_ok` and `wage_ok` ask that capital and labour keep something when the
+  largest levy falls on them as far as the ballot allows.
+- The floor of capacity comes first in the use of the rent. It is a rule of the
+  economy and is not voted.
+- The levy counts as used up, as in `CompleteLoopVoteTreeChain`.
 -/
 
 namespace CompleteLoopVoteTreeRange
@@ -524,3 +564,18 @@ theorem votes_chain_from_primitives [Nonempty I] {D : VData I κ J} {lbar u : �
 end Institution
 
 end CompleteLoopVoteTreeRange
+
+#print axioms CompleteLoopVoteTreeRange.top_eq
+#print axioms CompleteLoopVoteTreeRange.top_pos'
+#print axioms CompleteLoopVoteTreeRange.top_cont
+#print axioms CompleteLoopVoteTreeRange.demand_top
+#print axioms CompleteLoopVoteTreeRange.demand_scale
+#print axioms CompleteLoopVoteTreeRange.least_output
+#print axioms CompleteLoopVoteTreeRange.fixedL_top
+#print axioms CompleteLoopVoteTreeRange.hoursMkt_top
+#print axioms CompleteLoopVoteTreeRange.hours_work
+#print axioms CompleteLoopVoteTreeRange.full_prim
+#print axioms CompleteLoopVoteTreeRange.read_eq
+#print axioms CompleteLoopVoteTreeRange.votes_range
+#print axioms CompleteLoopVoteTreeRange.votes_on_every_tree
+#print axioms CompleteLoopVoteTreeRange.votes_chain_from_primitives

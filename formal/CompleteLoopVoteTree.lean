@@ -10,7 +10,52 @@ import CompleteLoopVoteCRRAExistence
 /-!
 # Votes on the event tree
 
-Work in progress.
+On a finite tree of shocks, households save, two ballots are held at every
+node, and capital, capacity, returns and incomes follow. One ballot splits
+the levy between claims and labour. The other sets how much of the compute
+rent is invested in new capacity.
+
+## Results
+
+- `held_equilibrium_exists` (**PROVED**): a vote equilibrium exists when
+  capital is read in a band. Each plan is best against the risk, markets
+  clear, and at every node no decisive coalition gains from another split or
+  another investment.
+- `voteEq_of_slopes`, `slopes_limit` (**PROVED**): ballots through the slopes
+  of the members' gains, as limits of smoothed majority steps.
+- `voteEq_hold_iff` (**PROVED**): if capital stays in the band, the reading
+  changes nothing.
+- `vote_equilibrium_on_tree` (**PARTIAL**): the band is the one input,
+  `RangeIn`. `CompleteLoopVoteTreeRange.votes_range` proves it from
+  primitives, and `votes_on_every_tree` there has no such input.
+
+## The cost of work
+
+`work j C K` in `VData` stands for what household `j`'s own hours cost it, at
+the hours it chooses at capacity `C` and capital `K`. The condition
+`work_sum` says only that these costs add up to the output that is not paid
+to capital, compute or labour's net pay. By itself it does not show where
+that output goes, so a use has to give the real cost. It is proved in two
+cases.
+
+- Fixed hours: the cost is zero, and labour gets all that capital and compute
+  leave. See `CompleteLoopVoteTreeWitness.yearD` and
+  `CompleteLoopVoteTreeChain.fixed_hours_shares`.
+- Chosen hours: the cost is that of the hours each household chooses on the
+  cleared labour market. See `CompleteLoopVoteTreeHours.hoursD`.
+
+`CompleteLoopVoteTreeChain.lost_share_NEGATIVE` shows that goods go missing
+when hours are fixed and the shares do not add up.
+
+## Limits
+
+- The tree is finite.
+- The split divides a given levy. Labour's part is owed by labour share, so
+  the split does not change hours.
+- The levy itself is given at each node. Votes do not set it.
+- Curvature is above one, and every household has some labour. A household may
+  start with no claims.
+- Uniqueness is not claimed.
 -/
 
 namespace CompleteLoopVoteTree
@@ -1280,3 +1325,68 @@ theorem vote_equilibrium_on_tree (h : VHypT V lbar M ch ψ) (hrange : RangeIn V 
 end Exists
 
 end CompleteLoopVoteTree
+
+#print axioms CompleteLoopVoteTree.M_pos
+#print axioms CompleteLoopVoteTree.hold_mem
+#print axioms CompleteLoopVoteTree.hold_pos
+#print axioms CompleteLoopVoteTree.kFl_pos
+#print axioms CompleteLoopVoteTree.cFl_pos
+#print axioms CompleteLoopVoteTree.kN_mem
+#print axioms CompleteLoopVoteTree.kN_pos
+#print axioms CompleteLoopVoteTree.lbar_nonneg
+#print axioms CompleteLoopVoteTree.cap_mem
+#print axioms CompleteLoopVoteTree.cap_pos
+#print axioms CompleteLoopVoteTree.yN_pos
+#print axioms CompleteLoopVoteTree.split_pos
+#print axioms CompleteLoopVoteTree.rnN_bounds
+#print axioms CompleteLoopVoteTree.baseN_nonneg
+#print axioms CompleteLoopVoteTree.base_le_rent
+#print axioms CompleteLoopVoteTree.base_le_top
+#print axioms CompleteLoopVoteTree.spN_bounds
+#print axioms CompleteLoopVoteTree.capOut_mem
+#print axioms CompleteLoopVoteTree.capTh_dem
+#print axioms CompleteLoopVoteTree.top_pos
+#print axioms CompleteLoopVoteTree.RbV_nonneg
+#print axioms CompleteLoopVoteTree.YbV_nonneg
+#print axioms CompleteLoopVoteTree.yN_le_top
+#print axioms CompleteLoopVoteTree.capI_nonneg
+#print axioms CompleteLoopVoteTree.nums_mem
+#print axioms CompleteLoopVoteTree.house_hyp
+#print axioms CompleteLoopVoteTree.gains_pos
+#print axioms CompleteLoopVoteTree.split_gain
+#print axioms CompleteLoopVoteTree.mu_pos
+#print axioms CompleteLoopVoteTree.xN_nonneg
+#print axioms CompleteLoopVoteTree.inc_le
+#print axioms CompleteLoopVoteTree.invest_gain
+#print axioms CompleteLoopVoteTree.decisive_nonempty
+#print axioms CompleteLoopVoteTree.ballot_of_slopes
+#print axioms CompleteLoopVoteTree.voteEq_of_slopes
+#print axioms CompleteLoopVoteTree.slopes_limit
+#print axioms CompleteLoopVoteTree.zc
+#print axioms CompleteLoopVoteTree.hold_cont
+#print axioms CompleteLoopVoteTree.kN_cont
+#print axioms CompleteLoopVoteTree.cap_cont
+#print axioms CompleteLoopVoteTree.yN_cont
+#print axioms CompleteLoopVoteTree.rnN_cont
+#print axioms CompleteLoopVoteTree.baseN_cont
+#print axioms CompleteLoopVoteTree.topN_cont
+#print axioms CompleteLoopVoteTree.iN_cont
+#print axioms CompleteLoopVoteTree.capOut_cont
+#print axioms CompleteLoopVoteTree.capI_cont
+#print axioms CompleteLoopVoteTree.wgN_cont
+#print axioms CompleteLoopVoteTree.nums_cont
+#print axioms CompleteLoopVoteTree.mpc_cont
+#print axioms CompleteLoopVoteTree.ain_cont
+#print axioms CompleteLoopVoteTree.xN_cont
+#print axioms CompleteLoopVoteTree.mInc_cont
+#print axioms CompleteLoopVoteTree.mu_cont
+#print axioms CompleteLoopVoteTree.dSplit_cont
+#print axioms CompleteLoopVoteTree.dInv_cont
+#print axioms CompleteLoopVoteTree.zbox_eq
+#print axioms CompleteLoopVoteTree.held_equilibrium_exists
+#print axioms CompleteLoopVoteTree.hold_id
+#print axioms CompleteLoopVoteTree.kN_plain
+#print axioms CompleteLoopVoteTree.topN_plain
+#print axioms CompleteLoopVoteTree.spN_plain
+#print axioms CompleteLoopVoteTree.voteEq_hold_iff
+#print axioms CompleteLoopVoteTree.vote_equilibrium_on_tree
