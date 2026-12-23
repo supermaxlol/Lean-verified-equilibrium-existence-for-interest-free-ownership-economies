@@ -336,23 +336,29 @@ Rows: 11.
 Running cost only: 6.
 Full share: 0.
 Full share, rent paid to a named receiver: 2.
-Unsure: 3.
-Header yes: 0. Header no: 3. Header not needed: 8.
+Not a compute rent term: 3.
+Unsure: 0.
+Header yes: 0. Header no: 0. Header not needed: 11.
 
 ```tsv
 source	file	line	definition or field	exact compute term	label	header says rent goes to nobody
-main	CanonicalJointTuple.lean	319	DateEquilibrium.goods_clearing	z.invC	unsure	no
+main	CanonicalJointTuple.lean	319	DateEquilibrium.goods_clearing	z.invC	not a compute rent term	not needed
 main	ComputeMarketClearingMap.lean	192	excessDemand	GoodsComputeResourceConstraint.resourceCostOf par.q par.a C	running cost only	not needed
 main	EndogenousDateConsistency.lean	287	DerivedRegime.hspend	par.γ * outputAt par s sel / par.θ	full share, rent paid to a named receiver: expenditureAt par s sel	not needed
 main	EndogenousDateConsistency.lean	291	DerivedRegime.hallocReq	GoodsComputeResourceConstraint.resourceCostOf par.q par.a (computeQty par s sel.L)	running cost only	not needed
 main	EndogenousFactorAndGoodsPrices.lean	722	DerivedPricePackage.euler	p * C	running cost only	not needed
 main	EndogenousFactorAndGoodsPrices.lean	725	DerivedPricePackage.spending_share	γ * ComputeAugmentedProduction.Y A α γ K L C	full share, rent paid to a named receiver: Mh	not needed
 main	FiniteHorizonComputeEquilibriumExistence.lean	257	DateConsistency.attainable	GoodsComputeResourceConstraint.resourceCostOf par.q par.a (FirmOptimalComputeDemand.Cstar par.A par.α par.γ s.K ctx.labour p)	running cost only	not needed
-main	FundingPortfolioAndGoodsClosure.lean	137	allocRequired	resource	unsure	no
+main	FundingPortfolioAndGoodsClosure.lean	137	allocRequired	resource	not a compute rent term	not needed
 main	GoodsComputeResourceConstraint.lean	117	ResourceFeasible.exhausts	resourceCostOf q a C	running cost only	not needed
 main	HouseholdOptimalityBinding.lean	216	Binding.demand_bound	JointComputeFactorChoice.unitCost par.q par.a * HouseholdComputeDemand.computeDemand par.θ (JointComputeFactorChoice.unitCost par.q par.a) (expenditureAt par s sel)	running cost only	not needed
-main	JointConsumptionLabourPortfolio.lean	141	Feasible	p * x.compute	unsure	no
+main	JointConsumptionLabourPortfolio.lean	141	Feasible	p * x.compute	not a compute rent term	not needed
 ```
+
+Reasons for the three reclassified rows:
+`CanonicalJointTuple.goods_clearing`: `invC` is investment in compute.
+`FundingPortfolioAndGoodsClosure.allocRequired`: `resource` is an input, described in the file as the resource cost of compute.
+`JointConsumptionLabourPortfolio.Feasible`: a household's own budget.
 
 ### CompleteLoop at 56bbc4d0
 
@@ -381,18 +387,34 @@ complete-loop	CompleteLoopVoteCRRAChain.lean	336	VoteChain5	E.prod.uc * min (E.p
 complete-loop	CompleteLoopVoteHours.lean	490	HoursDate	E.prod.uc * min (E.prod.D (x t 0)) (x t 1)	running cost only	not needed
 ```
 
+Note: `CompleteLoopHours` names the rent gap in its header from `9478565` on.
+
 ## CI
 
-`gh` was not logged in locally.
-The authenticated GitHub helper was used for the same run data.
-All five heads were in progress when checked.
-No first failing module exists yet.
+The authenticated GitHub helper was used for the run data.
+No listed head failed.
+No first failing module exists.
+Cancelled and in progress are not failures.
 
 ```tsv
 head	run	result
-c4cfb61	51223076973	in progress
-ae1878f	51222086873	in progress
-9478565	51222527089	in progress
-c6e9597	51223233115	in progress
-56bbc4d	51223157370	in progress
+75742f2	51113829585	success
+dec943d	51113996975	success
+7c159c3	51169432380	success
+0caadce	51169016050	success
+96eec65	51167758580	success
+b77bf3d	51165017198	success
+c4cfb61	51223076973	cancelled
+ae1878f	51222086873	success
+9478565	51222527089	success
+c6e9597	51223233115	success
+56bbc4d	51223157370	success
+e0c5bdb	51225074578	success
+0ae0302	51225111434	success
+b99f9ff	51224371433	success
+4edd7aa	51268321561	in progress
+9ba4b42	51268446435	in progress
+3bbe1c3	51270745893	in progress
+e1f6a8e	51270895582	in progress
+20651d9	51272800106	in progress
 ```
