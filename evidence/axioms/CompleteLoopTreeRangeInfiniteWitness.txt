@@ -12,3 +12,4 @@
 'CompleteLoopTreeRangeInfiniteWitness.shut_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopTreeRangeInfiniteWitness.shut_cns' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopTreeRangeInfiniteWitness.closed_for_good_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopTreeRangeInfiniteWitness.only_rare_dropped_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

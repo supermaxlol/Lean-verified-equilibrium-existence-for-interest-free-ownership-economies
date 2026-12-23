@@ -17,7 +17,7 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
   "module_count": 1921,
-  "audited_endpoints": 19665,
+  "audited_endpoints": 19666,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -41738,7 +41738,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_TREE_RANGE_INFINITE",
       "source": "formal/CompleteLoopTreeRangeInfinite.lean",
-      "source_sha256": "98981b42a7e358410fca2975621f5d0b23cf6d37d281e7b227cb3ea036c202b3",
+      "source_sha256": "b12d5b967c68c7c52daeaedab7528b4f1d8446afb0a524d5c664660b722a380d",
       "audit_log": "evidence/axioms/CompleteLoopTreeRangeInfinite.txt",
       "audit_log_sha256": "f0bd3e23b55ae36868abdf3100ef579fa4de4e94226f6b0868360923fe9796b0",
       "audited_declarations": [
@@ -41773,9 +41773,9 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_TREE_RANGE_INFINITE_WITNESS",
       "source": "formal/CompleteLoopTreeRangeInfiniteWitness.lean",
-      "source_sha256": "1ec90ce4d86243597eeb8f1793e087981b7fa14c2a7de4a2928b1afe85910b85",
+      "source_sha256": "d511efdc16e1a5aa5fa8c16cfc293a980af6842a401424febd2bf5193558a43c",
       "audit_log": "evidence/axioms/CompleteLoopTreeRangeInfiniteWitness.txt",
-      "audit_log_sha256": "7a941170efa2267e88fec2195a0fdc2f834569993fb8b6bf4604340d61ff06d9",
+      "audit_log_sha256": "711e77a6d392ad097d0038acb4a9a0fe7bf0ebe8cb70af4243d4c58184a29097",
       "audited_declarations": [
         "CompleteLoopTreeRangeInfiniteWitness.ilist_ich",
         "CompleteLoopTreeRangeInfiniteWitness.stI_inv",
@@ -41790,7 +41790,8 @@
         "CompleteLoopTreeRangeInfiniteWitness.shut_total",
         "CompleteLoopTreeRangeInfiniteWitness.shut_decay",
         "CompleteLoopTreeRangeInfiniteWitness.shut_cns",
-        "CompleteLoopTreeRangeInfiniteWitness.closed_for_good_NEGATIVE"
+        "CompleteLoopTreeRangeInfiniteWitness.closed_for_good_NEGATIVE",
+        "CompleteLoopTreeRangeInfiniteWitness.only_rare_dropped_NEGATIVE"
       ],
       "lint_warnings": 0
     }
