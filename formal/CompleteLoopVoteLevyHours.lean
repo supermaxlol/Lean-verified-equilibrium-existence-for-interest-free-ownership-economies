@@ -123,6 +123,7 @@ theorem nodeRes_sub {G : HEcon I κ J} (H : HReg G)
 section Continuity
 
 variable {G : HEcon I κ J} (H : HReg G) {K C lam lo hi : ℝ}
+include H
 
 private theorem mapsTo_dom (hK : 0 < K) (hC : 0 < C) (hlam : 0 ≤ lam)
     (hhi : hi ≤ 1) (hroom : tau lam lo < 1 - G.P.α - G.P.γ) :
@@ -143,7 +144,8 @@ theorem continuousOn_out (hK : 0 < K) (hC : 0 < C) (hlam : 0 ≤ lam)
     unfold tau
     fun_prop
   have hcomp : ContinuousOn (fun s => YM G K C (tau lam s)) (Icc lo hi) :=
-    (YM_contOn H).comp hg.continuousOn (mapsTo_dom hK hC hlam hhi hroom)
+    (YM_contOn H).comp hg.continuousOn (mapsTo_dom H hK hC hlam hhi hroom)
+  unfold out
   exact hcomp
 
 /-- **Rent is continuous in the split (PROVED)** on the same interval. -/
@@ -154,7 +156,8 @@ theorem continuousOn_rent (hK : 0 < K) (hC : 0 < C) (hlam : 0 ≤ lam)
     unfold tau
     fun_prop
   have hcomp : ContinuousOn (fun s => rentM G K C (tau lam s)) (Icc lo hi) :=
-    (rentM_contOn H).comp hg.continuousOn (mapsTo_dom hK hC hlam hhi hroom)
+    (rentM_contOn H).comp hg.continuousOn (mapsTo_dom H hK hC hlam hhi hroom)
+  unfold rentAt
   exact hcomp
 
 /-- **Node resources are continuous in the split (PROVED)** on the same
