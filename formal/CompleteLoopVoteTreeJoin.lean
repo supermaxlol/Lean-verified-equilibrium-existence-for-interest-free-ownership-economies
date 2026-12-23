@@ -7,6 +7,7 @@ import CompleteLoopVoteTreeCut
 import CompleteLoopVoteNode
 import CompleteLoopRepairSurge
 import CompleteLoopAmend
+import CompleteLoopRepairReserve
 import CompleteLoopTreeRangeWitness
 
 /-!
@@ -33,8 +34,12 @@ the voting economy under a levy rule `f` on the tree of all shock histories is
   - `tight_no_last_date`: the tight rule (closures at most once in a row,
     `raise_row_inf`), with the institution's stock one administration while
     open and zero after a failure;
-  - `refill_no_last_date`: the rule that refills to a ceiling, when at most
-    `N` surges in costs come along any history;
+  - `refill_no_last_date`: the rule that refills to a ceiling, with surges
+    in costs that last, at most `N` along any history;
+  - `reserve_no_last_date`: surges that pass, as extra bills of up to `R`
+    with no bound on their number, paid from a reserve of `R`; at most one
+    closure in a row, and the bill is a use of output of its own. Witness
+    `reserve_no_last_date_witness` at yearly numbers;
   - `amended_no_last_date`: any procedure of amendment whose rules keep the
     two limits (`Keeps`), closures at most once in a row (`amended_row_inf`).
 - PROVED `risk_witness`: the yearly economy with chosen hours, votes by
@@ -48,7 +53,8 @@ the voting economy under a levy rule `f` on the tree of all shock histories is
 - Every household has some labour (`hℓ`). Owners who never work are covered
   for finite lengths only; `no_means_inf_NEGATIVE` refutes only the case with
   no means at all.
-- The rule that refills needs a bound on surges along every history.
+- Surges that last need a bound on their number along every history. Surges
+  that pass need none.
 - A shock nobody forecast and plans made anew are not joined here.
 -/
 
@@ -214,9 +220,10 @@ theorem tight_no_last_date [Fintype St] [DecidableEq St] [Nonempty St] [Nonempty
   exact ⟨m0, M, cT, ch, z, a, h1, h2, hc, h3, h4, fun h =>
     ⟨(tight_stock hx0 hb hs h).2.1, (tight_stock hx0 hb hs h).2.2.1⟩⟩
 
-/-- **The rule that refills to a ceiling, with surges that pass (PROVED).** When
-at most `N` surges in costs come along any history, the complete loop holds with
-no last date. -/
+/-- **The rule that refills to a ceiling, with surges that last (PROVED).** Each
+lasting surge doubles administration. When at most `N` such surges come along any
+history, the complete loop holds with no last date; the levy bound carries
+`2^(N+1)` administrations. -/
 theorem refill_no_last_date [Fintype St] [DecidableEq St] [Nonempty St] [Nonempty I]
     (b : VoteBase D lbar) (hℓ : ∀ j, 0 < D.ℓ j) (hu : 0 ≤ u) (hx0 : InstitutionalViability x0)
     {R N : ℕ} (hb : x0.budget ≤ adminCost x0 + R) (hN : ∀ n : IHist St, CompleteLoopRepairSurge.surgesIn e (ihl n) ≤ N)
@@ -295,6 +302,142 @@ theorem amended_no_last_date [Fintype St] [DecidableEq St] [Nonempty St] [Nonemp
   exact le_trans (mul_le_mul_of_nonneg_right (by exact_mod_cast h1) hu) hlev
 
 end Amend
+
+/-! ## Surges that pass: a reserve, with no last date -/
+
+section Reserve
+
+open CompleteLoopRepairReserve CompleteLoopVoteTreeWitness CompleteLoopRepairSurge
+
+variable {g : St → ℕ} {R : ℕ}
+
+open Classical in
+/-- **The voting economy with extra bills and a reserve, on the infinite tree.**
+The levy refills the stock to one administration and `R`, and a failed repair
+closes financing. -/
+noncomputable def onBill (e : St → Disturbance) (g : St → ℕ) (x0 : InstitutionalState) (R : ℕ)
+    (P : List St → St → ℝ) (D : VData I κ J) (u : ℝ) : VInf St I κ J :=
+  { D with
+    lam := fun n => billLevy e g x0 (refill R) (ihl n) * u
+    kap := fun n => if FinancingOpen (billAt e g x0 (refill R) (ihl n)) then 1 else 0
+    pr := fun n => histProb P (ihl n) }
+
+theorem onBill_full (c : ℝ) : (onBill e g x0 R P D u).full c
+    = billOn (itree St) ihl e g x0 (refill R) P D u (fun _ => c) := rfl
+
+/-- With a reserve, financing closes at most once in a row on the tree with no
+last date. -/
+theorem reserve_row_inf (hP : ∀ h s, 0 < P h s) (hx0 : InstitutionalViability x0)
+    (hb : x0.budget ≤ adminCost x0 + R) (hS : Passing e g R) (n : IHist St) :
+    row (itree St) (onBill e g x0 R P D u).kap n ≤ 1 := by
+  classical
+  rw [row_eq]
+  split_ifs with hn
+  · exact Nat.zero_le _
+  · unfold rowBefore
+    rcases hp : (itree St).par n with _ | i
+    · exact le_rfl
+    · have hi1 : (onBill e g x0 R P D u).kap i = 1 := by
+        by_contra hi0
+        refine hn ?_
+        have ho : ¬ FinancingOpen (billAt e g x0 (refill R) (ihl i)) := fun h =>
+          hi0 (ite_eq_left h)
+        obtain ⟨s, hs⟩ := (infinite_follows hP).step n i hp
+        obtain ⟨-, g2, -, -⟩ := reserve_covers (g := g) hx0 hb hS.no_lasting hS.small hS.cut
+          (ihl i) s
+        exact ite_eq_left (by rw [hs]; exact g2 ho)
+      show row _ _ i + 1 ≤ 1
+      rw [row_eq, ite_eq_left hi1]
+
+/-- **Surges that pass, with no last date (PROVED).** Shocks may cut the budget
+and may bring extra bills of up to `R` units, with no bound on how many come
+along a history; none comes on the date of a cut. The levy refills the stock to
+one administration and `R`, and two administrations and `R` cost at most `lbar`
+of output. Then there is a vote equilibrium with no last date in which, at every
+node, the economy's links, the event and the institution's links hold, the stock
+has its ceiling, only a cut closes financing and never twice in a row, and output
+is used up by named uses whichever shock comes next, the extra bill as a use of
+its own. -/
+theorem reserve_no_last_date [Fintype St] [DecidableEq St] [Nonempty St] [Nonempty I]
+    (b : VoteBase D lbar) (hℓ : ∀ j, 0 < D.ℓ j) (hu : 0 ≤ u) (hx0 : InstitutionalViability x0)
+    (hb : x0.budget ≤ adminCost x0 + R) (hS : Passing e g R) (hP : ∀ h s, 0 < P h s)
+    (hP1 : ∀ h, ∑ s, P h s = 1) (hl : ((2 * adminCost x0 + R : ℕ) : ℝ) * u ≤ lbar) :
+    ∃ (m0 M cT ch : ℝ) (z : Plan (IHist St)) (a : I → IHist St → ℝ), 0 < m0 ∧ 0 < cT ∧
+      (onBill e g x0 R P D u).VoteEq cT z a ∧
+      (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧ (∀ n, cT ≤ z n 1 ∧ z n 1 ≤ ch) ∧
+      (∀ n, NodeLinks (billOn (itree St) ihl e g x0 (refill R) P D u fun _ => cT) z a n ∧
+        BillEvent (itree St) ihl e g x0 (refill R) P n ∧
+        BillInst ihl e g x0 (refill R) (billOn (itree St) ihl e g x0 (refill R) P D u fun _ => cT)
+          z a n) ∧
+      (∀ h, (billAt e g x0 (refill R) h).budget ≤ adminCost x0 + R) ∧
+      (∀ h s, ¬ FinancingOpen (billAt e g x0 (refill R) (s :: h)) →
+        e s = Disturbance.budgetCut ∧ FinancingOpen (billAt e g x0 (refill R) h)) ∧
+      ∀ n s, BillSplit ihl e g x0 (refill R) u
+        (billOn (itree St) ihl e g x0 (refill R) P D u fun _ => cT) z a n (ich n s) := by
+  have hlev : ∀ n : IHist St, (billLevy e g x0 (refill R) (ihl n) : ℝ) * u ≤ lbar := fun n => by
+    refine le_trans (mul_le_mul_of_nonneg_right ?_ hu) hl
+    exact_mod_cast (reserve_ceiling hx0 hb hS.no_lasting (ihl n)).2.1
+  have hok : InfOK (onBill e g x0 R P D u) lbar 1 :=
+    { lam_nonneg := fun n => mul_nonneg (Nat.cast_nonneg _) hu
+      lam_le := hlev
+      open_or := fun n => by
+        classical
+        show (if FinancingOpen (billAt e g x0 (refill R) (ihl n)) then (1 : ℝ) else 0) = 0 ∨
+          (if FinancingOpen (billAt e g x0 (refill R) (ihl n)) then (1 : ℝ) else 0) = 1
+        split_ifs <;> simp
+      rows := reserve_row_inf hP hx0 hb hS
+      pr_pos := fun n => (histProb_pos_iff (fun h s => (hP h s).le) _).2 (reach_all hP _)
+      pr_root := fun h => by simp [onBill, ihl, histProb]
+      pr_sum := fun n => by
+        show ∑ s, histProb P (ihl (ich n s)) = histProb P (ihl n)
+        simp only [ihl_ich]; exact histProb_sum hP1 _ }
+  obtain ⟨m0, M, cT, ch, z, a, h1, h2, hv, hband, hcap, hfull, hzB⟩ :=
+    vote_equilibrium_no_last_date (W := onBill e g x0 R P D u) b hok hℓ
+  set V := billOn (itree St) ihl e g x0 (refill R) P D u fun _ => cT
+  have hK : ∀ n, 0 < kN V plain z n := fun n => by
+    show 0 < kN ((onBill e g x0 R P D u).full cT) plain z n
+    unfold kN
+    rcases ((onBill e g x0 R P D u).full cT).tr.par n with _ | p
+    · exact b.reg.K0_pos
+    · exact h1.trans_le (hband p).1
+  have hC : ∀ n, 0 < cap V z n := fun n => by
+    show 0 < cap ((onBill e g x0 R P D u).full cT) z n
+    unfold cap
+    rcases ((onBill e g x0 R P D u).full cT).tr.par n with _ | p
+    · exact CompleteLoopRationed.capTot_pos b.reg
+    · exact h2.trans_le (hcap p).1
+  have hf : ∀ n, baseN V z n ≤ topN V plain z n := fun n => by
+    have := base_le_top hfull hzB n
+    have e := topN_plain (V := (onBill e g x0 R P D u).full cT) (ψ := fun _ => m0) (M := M)
+      (fun n _ => hband n) (inner_full n)
+    rw [e] at this
+    exact this
+  have hkept : Kept V z a := ⟨hv.limits, hv.pos, hv.clear, hv.build, hv.split_mem, hv.share_mem⟩
+  exact ⟨m0, M, cT, ch, z, a, h1, h2, hv, hband, hcap,
+    infinite_reserve b hu hx0 hb hS hP hl hkept hK hC hf⟩
+
+/-- **Witness (PROVED).** Yearly numbers, votes by claims, a cut with chance
+`1/8` and a surge that passes with chance `1/8` after every history, and a
+reserve of one administration. The surge leaves financing open; a cut after a
+quiet date closes it. -/
+theorem reserve_no_last_date_witness :
+    ∃ (m0 M cT ch : ℝ) (z : Plan (IHist (Fin 3))) (a : Fin 2 → IHist (Fin 3) → ℝ),
+      0 < m0 ∧ 0 < cT ∧
+      (onBill eP gP canonicalInstitutionalState 100 pP yearD (1 / 15000)).VoteEq cT z a ∧
+      (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧ (∀ n, cT ≤ z n 1 ∧ z n 1 ≤ ch) ∧
+      FinancingOpen (billAt eP gP canonicalInstitutionalState (refill 100) [2, 0]) ∧
+      ¬ FinancingOpen (billAt eP gP canonicalInstitutionalState (refill 100) [1, 0]) := by
+  have hv := canonical_institutional_viability
+  obtain ⟨m0, M, cT, ch, z, a, h1, h2, h3, h4, h5, -⟩ := reserve_no_last_date (St := Fin 3)
+    (e := eP) (g := gP) (x0 := canonicalInstitutionalState) (R := 100) (P := pP)
+    (u := 1 / 15000) yearD_base (fun j => by fin_cases j <;> norm_num [yearD]) (by norm_num) hv
+    (canonical_tight.1.trans (Nat.le_add_right _ _)) eP_passing pP_law.1 pP_law.2
+    (by rw [canonical_tight.2]; norm_num)
+  refine ⟨m0, M, cT, ch, z, a, h1, h2, h3, h4, h5, reserve_choice.1, ?_⟩
+  rw [(bill_open_iff hv _).2]
+  decide
+
+end Reserve
 
 /-! ## Witness with real risk -/
 
@@ -383,6 +526,10 @@ end CompleteLoopVoteTreeJoin
 #print axioms CompleteLoopVoteTreeJoin.refill_no_last_date
 #print axioms CompleteLoopVoteTreeJoin.amended_row_inf
 #print axioms CompleteLoopVoteTreeJoin.amended_no_last_date
+#print axioms CompleteLoopVoteTreeJoin.onBill_full
+#print axioms CompleteLoopVoteTreeJoin.reserve_row_inf
+#print axioms CompleteLoopVoteTreeJoin.reserve_no_last_date
+#print axioms CompleteLoopVoteTreeJoin.reserve_no_last_date_witness
 #print axioms CompleteLoopVoteTreeJoin.first_cut_inf
 #print axioms CompleteLoopVoteTreeJoin.risk_witness
 #print axioms CompleteLoopVoteTreeJoin.no_means_inf_NEGATIVE

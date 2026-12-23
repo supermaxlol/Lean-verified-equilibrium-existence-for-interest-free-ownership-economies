@@ -17,7 +17,7 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
   "module_count": 1971,
-  "audited_endpoints": 21000,
+  "audited_endpoints": 21004,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -43660,9 +43660,9 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_VOTE_TREE_JOIN",
       "source": "formal/CompleteLoopVoteTreeJoin.lean",
-      "source_sha256": "b43d37b2d13e5963b59b9f9ae21dd0a1d133b04bdf3b43f6a3ca396f9c44c879",
+      "source_sha256": "9d5190913fdd3788a5196e68143fce617030cc17b9ddc6f2dea67a4febaf8df8",
       "audit_log": "evidence/axioms/CompleteLoopVoteTreeJoin.txt",
-      "audit_log_sha256": "9ff1f8a4d26f1b7762d60e7b94c67d468ddb91ad97e584630592b78d96e3c109",
+      "audit_log_sha256": "f99b32977664a0d29668705ad148a23158790dbbb6d6ea09688a5bda9cd408a9",
       "audited_declarations": [
         "CompleteLoopVoteTreeJoin.onTree_full",
         "CompleteLoopVoteTreeJoin.onTree_ok",
@@ -43673,6 +43673,10 @@
         "CompleteLoopVoteTreeJoin.refill_no_last_date",
         "CompleteLoopVoteTreeJoin.amended_row_inf",
         "CompleteLoopVoteTreeJoin.amended_no_last_date",
+        "CompleteLoopVoteTreeJoin.onBill_full",
+        "CompleteLoopVoteTreeJoin.reserve_row_inf",
+        "CompleteLoopVoteTreeJoin.reserve_no_last_date",
+        "CompleteLoopVoteTreeJoin.reserve_no_last_date_witness",
         "CompleteLoopVoteTreeJoin.first_cut_inf",
         "CompleteLoopVoteTreeJoin.risk_witness",
         "CompleteLoopVoteTreeJoin.no_means_inf_NEGATIVE"
