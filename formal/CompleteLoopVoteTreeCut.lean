@@ -381,6 +381,74 @@ theorem opt_cut (hκ : ∀ n, W.kap n = 0 ∨ W.kap n = 1) {j : I} (hσ : 1 < W.
 
 end Read
 
+/-! ## Every cut, with the same bounds -/
+
+/-- The top of returns, the same on every cut. -/
+noncomputable def VInf.rTop (W : VInf S I κ J) (m0 M : ℝ) : ℝ :=
+  (W.prod.α + W.prod.γ) * W.prod.top M / m0 + 1
+/-- The top of incomes from work, the same on every cut. -/
+noncomputable def VInf.yTop (W : VInf S I κ J) (M : ℝ) : ℝ := W.prod.ω * W.prod.top M
+/-- The bottom of the box for a node's decisions. -/
+def VInf.zlo (W : VInf S I κ J) (m0 c : ℝ) : Fin 4 → ℝ := ![m0, c, W.tlo, 0]
+/-- The top of the box for a node's decisions. -/
+def VInf.zhi (W : VInf S I κ J) (M ch : ℝ) : Fin 4 → ℝ := ![M, ch, W.thi, 1]
+
+/-- The first node of a cut has chance one. -/
+theorem root_sum [DecidableEq S] {W : VInf S I κ J} {lbar : ℝ} {k : ℕ}
+    (h : InfOK W lbar k) (T : ℕ) (c : ℝ) :
+    ∑ n ∈ univ.filter (fun n => (W.cut T c).tr.par n = none), (W.cut T c).pr n ≤ 1 := by
+  set r0 : Hist S T := ⟨⟨0, Nat.succ_pos T⟩, Fin.elim0⟩
+  have hsub : univ.filter (fun n => (W.cut T c).tr.par n = none) ⊆ {r0} := by
+    intro n hn
+    have h1 : histPar n = none := (mem_filter.1 hn).2
+    have h0 : n.1.val = 0 := by
+      unfold histPar at h1
+      by_contra hc
+      simp only [hc, ↓reduceDIte] at h1
+    rw [mem_singleton]
+    obtain ⟨⟨t, ht⟩, v⟩ := n
+    simp only at h0
+    subst h0
+    exact Sigma.ext rfl (heq_of_eq (funext fun i => i.elim0))
+  calc _ ≤ ∑ n ∈ {r0}, (W.cut T c).pr n :=
+        sum_le_sum_of_subset_of_nonneg hsub fun n _ _ => (h.pr_pos _).le
+    _ = 1 := by rw [sum_singleton]; exact h.pr_root _
+
+/-- **Every cut has a vote equilibrium that is a finite-date equilibrium of
+one family (PROVED).** The levels are those of `votes_consumption_floor`. On
+the economy cut at `T` the votes read by `vOf` give an economy of the family
+whose finite-date equilibrium is the vote equilibrium's plans, with utility
+flattened below some `δ ≤ 1/(T+1)`. -/
+theorem cuts_finEq [DecidableEq S] [Nonempty I] {W : VInf S I κ J} {lbar : ℝ}
+    {k : ℕ} (hb : VoteBase W.toVData lbar) (h : InfOK W lbar k) :
+    ∃ m0 M c cT ch, 0 < m0 ∧ m0 ≤ W.P.K0 ∧ W.P.K0 ≤ M ∧ 0 < c ∧ c ≤ cT ∧
+      (∀ j, 0 < yLow W.toVData lbar m0 c j) ∧
+      ∀ T : ℕ, ∃ (z : Plan (Hist S T)) (a : I → Hist S T → ℝ) (δ : ℝ), 0 < δ ∧ δ ≤ 1 / (T + 1) ∧
+        VHypT (W.cut T cT) lbar M ch (fun _ => m0) ∧ VoteEq (W.cut T cT) plain z a ∧
+        Slopes (W.cut T cT) plain z a ∧ (∀ n, NodeBounds (W.cut T cT) lbar m0 M c ch z a n) ∧
+        FinEq ((W.fam cT).at (W.vOf T cT (W.rTop m0 M) (W.yTop M) (yLow W.toVData lbar m0 c)
+          (W.zlo m0 c) (W.zhi M ch) z)) T δ (fun n => z n 0) a := by
+  obtain ⟨m0, M, c, cT, ch, h1, h2, h3, h4, h5, h6, hV⟩ := votes_consumption_floor.{u} hb k
+  refine ⟨m0, M, c, cT, ch, h1, h2, h3, h4, h5, h6, fun T => ?_⟩
+  obtain ⟨hyp, ⟨z, a, hv, hs, hr⟩, hnb⟩ :=
+    hV (Hist S T) (W.cut T cT) rfl rfl (cut_ok h T cT) (root_sum h T cT)
+  have hn := hnb z a hv hr
+  have hR : ∀ n, (nums (W.cut T cT) plain z).1 n ∈ Set.Icc 0 (W.rTop m0 M) := fun n =>
+    (hn n).returns
+  have hy : ∀ j n, (nums (W.cut T cT) plain z).2 j n
+      ∈ Set.Icc (yLow W.toVData lbar m0 c j) (W.yTop M) := fun j n => (hn n).income j
+  have hπ : ∀ j n, 0 < (frT W T cT).π j n := fun j n =>
+    mul_pos (pow_pos (hb.reg.β_pos j) _) (h.pr_pos _)
+  choose d hd hD using fun j => opt_cut (lo := W.zlo m0 c) (hi := W.zhi M ch) hR hy h.open_or
+    (hb.σ_gt_one j) (hπ j) (hv.best j)
+  set δ := min (1 / ((T : ℝ) + 1)) (univ.inf' univ_nonempty d)
+  have hδ : 0 < δ := lt_min (by positivity) ((lt_inf'_iff _).2 fun j _ => hd j)
+  refine ⟨z, a, δ, hδ, min_le_left _ _, hyp, hv, hs, hn,
+    { feas := fun j => (feas_cut hR hy h.open_or _ j (a j)).2
+        ⟨(hv.best j).1, fun n => ((hv.best j).2.1 n).le⟩
+      opt := fun j b hfb => hD j δ hδ ((min_le_right _ _).trans (inf'_le _ (mem_univ j))) _ b hfb
+      clear := hv.clear }⟩
+
 end Family
 
 end CompleteLoopVoteTreeCut
