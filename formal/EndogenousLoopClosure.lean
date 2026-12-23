@@ -102,7 +102,7 @@ technology, capital, labour and unit cost, `0 < α < 1`,
 nonnegative capacity with positive total. The institutional start
 is in the viable set K_I.
 
-**Not claimed, and so not assumed.** Three gaps on the original
+**Not claimed, and so not assumed.** Four gaps on the original
 list are not hypotheses here because the conclusion does not claim
 what they would deliver:
 - household optimality (Euler and envelope). The capital law allows
@@ -115,9 +115,13 @@ what they would deliver:
   1656). The maintenance policy, the issuance rule and the retained
   and floor rates are primitives or fixed policies here, so the path
   is built by forward iteration and no fixed point is needed or
-  claimed.
+  claimed;
+- where the unused levy goes. The maintenance action raises four times
+  the administration cost, and one times that cost is used. Goods balance
+  counts all of it as used. The rest stays in the institution's budget
+  until a budget cut removes it. No household receives it.
 
-None of the three is hidden in a definition: `Regular`,
+None of the first three is hidden in a definition: `Regular`,
 `LinksAt`, `OwnershipLaw` and `LoopConclusion` contain no
 optimality, kappa-level or fixed-point condition.
 

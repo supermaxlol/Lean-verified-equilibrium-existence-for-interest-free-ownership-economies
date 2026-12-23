@@ -40257,7 +40257,7 @@
       "stage": "LOOP",
       "title": "ENDOGENOUS_LOOP_CLOSURE",
       "source": "formal/EndogenousLoopClosure.lean",
-      "source_sha256": "4868cb4fb31ff1928543745e8a18ca879197f08b0cd839c96b90ff65f285f56f",
+      "source_sha256": "c5e6c3b10298be5f124641e566accef12f7daa6bbba9846708e9a9b323c286e0",
       "audit_log": "evidence/axioms/EndogenousLoopClosure.txt",
       "audit_log_sha256": "52b09257c8ea4db9f79a456d6d2460e6e98444d79a97b0fb4b7de2b8c1d1df20",
       "audited_declarations": [
