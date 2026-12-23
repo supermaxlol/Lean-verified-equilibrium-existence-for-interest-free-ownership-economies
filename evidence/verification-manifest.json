@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 1959,
-  "audited_endpoints": 20765,
+  "module_count": 1960,
+  "audited_endpoints": 20779,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -43309,6 +43309,31 @@
         "CompleteLoopRepairReserve.reserve_choice",
         "CompleteLoopRepairReserve.reserve_witness",
         "CompleteLoopRepairReserve.infinite_reserve_witness"
+      ],
+      "lint_warnings": 0
+    },
+    "CompleteLoopSurprise": {
+      "stage": "LOOP",
+      "title": "A shock nobody forecast",
+      "source": "formal/CompleteLoopSurprise.lean",
+      "source_sha256": "0258710470398c872285ef2caf02168e26fdf96813dddda07e666ae4bf5add57",
+      "audit_log": "evidence/axioms/CompleteLoopSurprise.txt",
+      "audit_log_sha256": "67246dd8ecf2848a21f88e11854e5d402677c3b70d179765b6116d0dc9290489",
+      "audited_declarations": [
+        "CompleteLoopSurprise.surprised_zero",
+        "CompleteLoopSurprise.surprised_open_iff",
+        "CompleteLoopSurprise.surprised_cost",
+        "CompleteLoopSurprise.surprised_stock",
+        "CompleteLoopSurprise.surprise_survived",
+        "CompleteLoopSurprise.surprise_affordable",
+        "CompleteLoopSurprise.surprise_restart",
+        "CompleteLoopSurprise.surprise_ledger",
+        "CompleteLoopSurprise.surprise_reopens",
+        "CompleteLoopSurprise.every_rule_NEGATIVE",
+        "CompleteLoopSurprise.beyond_reserve_NEGATIVE",
+        "CompleteLoopSurprise.many_survived",
+        "CompleteLoopSurprise.no_response",
+        "CompleteLoopSurprise.surprise_witness"
       ],
       "lint_warnings": 0
     }
