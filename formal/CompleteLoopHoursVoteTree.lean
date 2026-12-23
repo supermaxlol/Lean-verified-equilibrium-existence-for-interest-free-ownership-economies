@@ -1473,11 +1473,10 @@ theorem scarce_all {Nd : Type*} [Fintype Nd] [DecidableEq Nd] {V : VTree Nd I κ
 
 /-! ## The theorem -/
 
-/-- **The conditions, all on primitives.** Those of the votes with chosen hours,
-every household can work, compute is scarce at the start, and it wears out
-fast enough next to capital. -/
-structure SplitBase (E : HEcon I κ J) (x0 : I → ℝ) (dc bc tlo thi : ℝ)
-    (r : VotingRulesOnMenu.VotingRule I) (lbar t g0 : ℝ) : Prop where
+/-- **The conditions of the votes with chosen hours, all on primitives.** Every
+household can work. Nothing here says that compute is scarce. -/
+structure SplitCore (E : HEcon I κ J) (x0 : I → ℝ) (dc bc tlo thi : ℝ)
+    (r : VotingRulesOnMenu.VotingRule I) (lbar : ℝ) : Prop where
   hreg : HReg E
   β_lt_one : ∀ j, E.P.β j < 1
   σ_gt_one : ∀ j, 1 < E.σ j
@@ -1497,14 +1496,20 @@ structure SplitBase (E : HEcon I κ J) (x0 : I → ℝ) (dc bc tlo thi : ℝ)
   bc_pos : 0 < bc
   quota : 1 / 2 ≤ r.quota
   weights_cont : ∀ j, Continuous fun x => r.weights x j
+
+/-- **The conditions of the theorem, all on primitives**: those of `SplitCore`,
+compute is scarce at the start, and it wears out fast enough next to capital. -/
+structure SplitBase (E : HEcon I κ J) (x0 : I → ℝ) (dc bc tlo thi : ℝ)
+    (r : VotingRulesOnMenu.VotingRule I) (lbar t g0 : ℝ) : Prop
+    extends SplitCore E x0 dc bc tlo thi r lbar where
   /-- compute is scarce at the start, even with the whole levy on wages -/
   start : capTot E.P ≤ demS E E.P.K0 ((1 - tlo) * lbar)
   wears : Wears E dc (thi * lbar) ((1 - tlo) * lbar) t g0
 
-theorem SplitBase.tau0 (b : SplitBase E x0 dc bc tlo thi r lbar t g0) : 0 ≤ (1 - tlo) * lbar :=
+theorem SplitCore.tau0 (b : SplitCore E x0 dc bc tlo thi r lbar) : 0 ≤ (1 - tlo) * lbar :=
   mul_nonneg (sub_nonneg.mpr (b.tlo_le.trans b.thi_le_one)) b.lbar_nonneg
 
-theorem SplitBase.base (b : SplitBase E x0 dc bc tlo thi r lbar t g0) :
+theorem SplitCore.base (b : SplitCore E x0 dc bc tlo thi r lbar) :
     Base (splitD E x0 dc bc tlo thi r lbar) lbar where
   reg := b.hreg.reg
   mreg := CompleteLoopHoursLasts.low_reg b.hreg b.wage_ok
@@ -1522,23 +1527,16 @@ theorem SplitBase.base (b : SplitBase E x0 dc bc tlo thi r lbar t g0) :
   cap_ok := b.cap_ok
   wage_ok := b.wage_ok
 
-/-- **Votes that move hours, on every finite tree, from primitives (PROVED).**
-Under `SplitBase` and a bound `k` on closures in a row, one floor and one top
-for capital and one floor for capacity serve every finite tree. On each there
-are plans, capital, capacity, splits and investment that form a vote
-equilibrium of the economy itself: at every split a voter compares, output and
-rent are those of the labour market that clears at that split. Compute is
-scarce at every node. No range and no scarcity is assumed. -/
-theorem split_votes_on_every_tree [Nonempty I] (b : SplitBase E x0 dc bc tlo thi r lbar t g0)
-    (k : ℕ) :
+/-- **A vote equilibrium at the proof's technology (PROVED)**, with capital in
+its range on every finite tree. Compute need not be scarce here. -/
+theorem sim_votes [Nonempty I] (b : SplitCore E x0 dc bc tlo thi r lbar) (k : ℕ) :
     ∃ m0 M c, 0 < m0 ∧ m0 ≤ E.P.K0 ∧ E.P.K0 ≤ M ∧ 0 < c ∧
       ∀ (Nd : Type w) [Fintype Nd] [DecidableEq Nd] [Nonempty Nd] (V : VTree Nd I κ J),
         V.toVData = splitD E x0 dc bc tlo thi r lbar → V.cl = (fun _ => c) →
         TreeOK V.tr V.lam V.kap V.pr lbar k →
-        ∃ z a, VoteEqT (market E) (omE E) V plain z a ∧
-          (∀ n, Inner V n → m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧
-          ∀ n, 0 < kN V plain z n ∧ 0 < cap V z n ∧
-            cap V z n ≤ demS E (kN V plain z n) ((1 - tlo) * lbar) := by
+        ∃ ch MM z a, VHypT V lbar M ch (fun _ => m0) ∧ Moves V (pw E) (omE E) ∧ z ∈ ZBox V MM ch ∧
+          VoteEqT (simV V (pw E) lbar) (omE E) V (hold (fun _ => m0) M) z a ∧
+          ∀ n, Inner V n → m0 ≤ z n 0 ∧ z n 0 ≤ M := by
   set D := splitD E x0 dc bc tlo thi r lbar with hDd
   have B := b.base
   have hτ0 := b.tau0
@@ -1632,6 +1630,34 @@ theorem split_votes_on_every_tree [Nonempty I] (b : SplitBase E x0 dc bc tlo thi
   have hℓ : ∀ j, 0 < V.ℓ j := fun j => div_pos (eff_pos b.hreg (b.works j)) (Th_pos b.hreg)
   obtain ⟨MM, z, a, hz, hv⟩ := heldT_exists h g hℓ
   have hrg := hr m h3 le_rfl Nd V _ MM z a rfl h T.rows T.pr_sum hcT (fun n => by rw [hcl]; exact le_rfl) hz hv
+  exact ⟨_, MM, z, a, h, g, hz, hv, hrg⟩
+
+/-- **Votes that move hours, on every finite tree, from primitives (PROVED).**
+Under `SplitBase` and a bound `k` on closures in a row, one floor and one top
+for capital and one floor for capacity serve every finite tree. On each there
+are plans, capital, capacity, splits and investment that form a vote
+equilibrium of the economy itself: at every split a voter compares, output and
+rent are those of the labour market that clears at that split. Compute is
+scarce at every node. No range and no scarcity is assumed. -/
+theorem split_votes_on_every_tree [Nonempty I] (b : SplitBase E x0 dc bc tlo thi r lbar t g0)
+    (k : ℕ) :
+    ∃ m0 M c, 0 < m0 ∧ m0 ≤ E.P.K0 ∧ E.P.K0 ≤ M ∧ 0 < c ∧
+      ∀ (Nd : Type w) [Fintype Nd] [DecidableEq Nd] [Nonempty Nd] (V : VTree Nd I κ J),
+        V.toVData = splitD E x0 dc bc tlo thi r lbar → V.cl = (fun _ => c) →
+        TreeOK V.tr V.lam V.kap V.pr lbar k →
+        ∃ z a, VoteEqT (market E) (omE E) V plain z a ∧
+          (∀ n, Inner V n → m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧
+          ∀ n, 0 < kN V plain z n ∧ 0 < cap V z n ∧
+            cap V z n ≤ demS E (kN V plain z n) ((1 - tlo) * lbar) := by
+  have hτ0 := b.tau0
+  have hτ1 : (1 - tlo) * lbar < Ls E := b.wage_ok
+  have hK0 := b.hreg.reg.K0_pos
+  obtain ⟨m0, M, c, h1, h2, h3, h4, hall⟩ := sim_votes.{w} b.toSplitCore k
+  refine ⟨m0, M, c, h1, h2, h3, h4, fun Nd _ _ _ V hV hcl T => ?_⟩
+  obtain ⟨ch, MM, z, a, h, g, hz, hv, hrg⟩ := hall Nd V hV hcl T
+  obtain ⟨D', tr, lam, kap, pr, cl⟩ := V
+  obtain rfl : D' = _ := hV
+  set V : VTree Nd I κ J := ⟨splitD E x0 dc bc tlo thi r lbar, tr, lam, kap, pr, cl⟩ with hVd
   have hst : capTot E.P ≤ (low E ((1 - tlo) * lbar)).D E.P.K0 :=
     b.start.trans (CompleteLoopHoursLasts.low_D b.hreg hτ0 hτ1 hK0).ge
   have hsc := scarce_all b.hreg rfl h g b.wears hτ1 hτ0 hst T.pr_sum hz hv hrg
