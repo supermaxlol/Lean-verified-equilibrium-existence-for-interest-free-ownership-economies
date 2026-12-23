@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 1963,
-  "audited_endpoints": 20814,
+  "module_count": 1964,
+  "audited_endpoints": 20822,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -43402,6 +43402,25 @@
         "CompleteLoopReplan.replan",
         "CompleteLoopReplan.too_big_NEGATIVE",
         "CompleteLoopReplan.replan_witness"
+      ],
+      "lint_warnings": 0
+    },
+    "CompleteLoopVoteInvest": {
+      "stage": "LOOP",
+      "title": "Which way the vote on new compute capacity goes",
+      "source": "formal/CompleteLoopVoteInvest.lean",
+      "source_sha256": "42a4299072c911c5d819ebb1bf1a1395fc380c922e6d835774148be92a5137b6",
+      "audit_log": "evidence/axioms/CompleteLoopVoteInvest.txt",
+      "audit_log_sha256": "ca3ec6b3eb1aea09ad4eec9028d238a7027c0d072481b5754986234415362b77",
+      "audited_declarations": [
+        "CompleteLoopVoteInvest.more_compute",
+        "CompleteLoopVoteInvest.invest_all",
+        "CompleteLoopVoteInvest.dir_update",
+        "CompleteLoopVoteInvest.save_by_labour",
+        "CompleteLoopVoteInvest.invest_before_last",
+        "CompleteLoopVoteInvest.claims_rule_NEGATIVE",
+        "CompleteLoopVoteInvest.yearH_base",
+        "CompleteLoopVoteInvest.invest_witness"
       ],
       "lint_warnings": 0
     }

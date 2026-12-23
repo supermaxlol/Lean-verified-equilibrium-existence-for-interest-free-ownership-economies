@@ -1,0 +1,8 @@
+'CompleteLoopVoteInvest.more_compute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopVoteInvest.invest_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopVoteInvest.dir_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopVoteInvest.save_by_labour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopVoteInvest.invest_before_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopVoteInvest.claims_rule_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopVoteInvest.yearH_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopVoteInvest.invest_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
