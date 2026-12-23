@@ -356,7 +356,7 @@ shares, `η`, and the factor `ζ`: a floor may rise by at most `1/ζ` when a
 node is open. Nothing here mentions a tree, a vote or a capacity. -/
 structure FamEdges (E : Econ I κ J) (a0 w0 η ζ m M : ℝ) : Prop where
   m_pos : 0 < m
-  m_le : m ≤ E.P.K0
+  m_le : m ≤ M
   le_M : E.P.K0 ≤ M
   top : fY E M ≤ M
   drift : ∀ k, 0 < k → k ≤ m → k + ∑ j, want E a0 η j k
@@ -455,7 +455,7 @@ theorem fam_edges_exist [Nonempty I] {lbar a0 w0 η ζ : ℝ} (p : Prim E lbar) 
     (hδ : 0 < E.P.δ) (hδ1 : E.P.δ < 1)
     (h0 : Tendsto (fun K => E.Y K / K) (𝓝[>] 0) atTop)
     (hinf : Tendsto (fun K => E.Y K / K) atTop (𝓝 0)) :
-    ∃ m M, FamEdges E a0 w0 η ζ m M := by
+    ∃ m M, FamEdges E a0 w0 η ζ m M ∧ m ≤ E.P.K0 := by
   have hd : 0 < 1 - E.P.δ := by linarith
   have haw0 := add_pos ha hw
   have ha1 : a0 ≤ 1 := by linarith
@@ -489,8 +489,8 @@ theorem fam_edges_exist [Nonempty I] {lbar a0 w0 η ζ : ℝ} (p : Prim E lbar) 
     refine mul_le_of_le_one_left (by have := p.Y_pos hk; positivity) ?_
     rw [div_le_one (by exact_mod_cast Fintype.card_pos)]
     exact_mod_cast Fintype.card_pos (α := I)
-  refine ⟨m, M, hm, hmm.trans e.m_le, hM0, ?_, fun k hk hkm => ?_, fun j k hk hkm => ?_,
-    fun j k hk hkm => ?_⟩
+  refine ⟨m, M, ⟨hm, hmm.trans (e.m_le.trans hM0), hM0, ?_, fun k hk hkm => ?_,
+    fun j k hk hkm => ?_, fun j k hk hkm => ?_⟩, hmm.trans e.m_le⟩
   · rw [div_lt_iff₀ (p.reg.K0_pos.trans_le hM0)] at hMY
     unfold fY; linarith
   · have h1 := e.drift k hk (hkm.trans hmm)
@@ -634,7 +634,7 @@ theorem node_range {lbar a0 w0 η ζ : ℝ} (p : Prim E lbar) (ha : 0 < a0) (hw 
         have h3 : floorAt E tr ψ c = ψ n := by unfold floorAt; rw [hc]
         have h4 : capAt E tr S c = S n := by unfold capAt floorAt; rw [hc]
         have h5 : floorAt E tr θ c = θ n := by unfold floorAt; rw [hc]
-        have h6 : S n ≤ M := hlt.le.trans (hkm.trans (e.m_le.trans e.le_M))
+        have h6 : S n ≤ M := hlt.le.trans (hkm.trans e.m_le)
         refine ⟨h3, ?_, ?_⟩ <;> unfold readK <;> rw [h4, h5, min_eq_left h6]
         · exact le_max_right _ _
         · exact max_le (hθψ n) hlt.le
@@ -780,33 +780,51 @@ theorem row_le_rank (tr : CompleteLoopTree.Tree Nd) (kap : Nd → ℝ) (n : Nd) 
     · simpa using ih
 
 omit [Fintype Nd] [DecidableEq Nd] in
-/-- **Floors that start again (PROVED).** With at most `k` closures in a row,
-the floor `m (1-δ)^row` is a profile for `ζ = (1-δ)^k`. It is back at `m`
-after every open node, so no floor depends on the length of the tree. -/
-theorem row_floor {lbar : ℝ} (p : Prim E lbar) (hδ1 : E.P.δ < 1) (hm : 0 < m) (hmK : m ≤ E.P.K0)
-    {k : ℕ} (hk : ∀ n, row tr kap n ≤ k) :
+/-- **Floors that start again, from a low start (PROVED).** As in `row_floor`, but
+the start may be as low as `m (1-δ)^k` when financing is open there. The nodes
+after it are back at `m`, so a low start is not passed on. -/
+theorem row_floor_from {lbar : ℝ} (p : Prim E lbar) (hδ1 : E.P.δ < 1) (hm : 0 < m) {k : ℕ}
+    (h0 : ∀ n, tr.par n = none → m ≤ E.P.K0 ∨ kap n = 1 ∧ (1 - E.P.δ) ^ k * m ≤ E.P.K0)
+    (hk : ∀ n, row tr kap n ≤ k) :
     FamFloor E tr kap ((1 - E.P.δ) ^ k) m fun n => m * (1 - E.P.δ) ^ row tr kap n := by
   classical
   have hq0 : 0 < 1 - E.P.δ := by linarith
   have hq1 : 1 - E.P.δ ≤ 1 := by linarith [p.δ_nonneg]
-  have hb : ∀ n, m * (1 - E.P.δ) ^ rowBefore tr kap n
-      ≤ floorAt E tr (fun n => m * (1 - E.P.δ) ^ row tr kap n) n := fun n => by
-    unfold floorAt rowBefore
-    rcases tr.par n with _ | i
-    · simpa using hmK
-    · exact le_rfl
   have hkb : ∀ n, rowBefore tr kap n ≤ k := fun n => by
     unfold rowBefore
     rcases tr.par n with _ | i
     · exact Nat.zero_le _
     · exact hk i
-  refine ⟨fun n => by positivity, fun n => ?_, fun n hn => le_trans ?_ (hb n), fun n hn => ?_⟩
+  have hb : ∀ n, m * (1 - E.P.δ) ^ rowBefore tr kap n
+        ≤ floorAt E tr (fun n => m * (1 - E.P.δ) ^ row tr kap n) n ∨
+      kap n = 1 ∧ (1 - E.P.δ) ^ k * m
+        ≤ floorAt E tr (fun n => m * (1 - E.P.δ) ^ row tr kap n) n := fun n => by
+    unfold floorAt rowBefore
+    rcases hp : tr.par n with _ | i
+    · simpa using h0 n hp
+    · exact .inl le_rfl
+  refine ⟨fun n => by positivity, fun n => ?_, fun n hn => ?_, fun n hn => ?_⟩
   · exact mul_le_of_le_one_right hm.le (pow_le_one₀ hq0.le hq1)
-  · rw [row_eq, ite_eq_left hn, pow_zero, mul_one, mul_comm]
-    exact mul_le_mul_of_nonneg_left (pow_le_pow_of_le_one hq0.le hq1 (hkb n)) hm.le
-  · rw [row_eq, ite_eq_right (by rw [hn]; exact zero_ne_one), pow_succ]
-    have := mul_le_mul_of_nonneg_left (hb n) hq0.le
-    linarith
+  · rw [row_eq, ite_eq_left hn, pow_zero, mul_one]
+    rcases hb n with h | h
+    · refine le_trans ?_ h
+      rw [mul_comm]
+      exact mul_le_mul_of_nonneg_left (pow_le_pow_of_le_one hq0.le hq1 (hkb n)) hm.le
+    · exact h.2
+  · rcases hb n with h | h
+    · rw [row_eq, ite_eq_right (by rw [hn]; exact zero_ne_one), pow_succ]
+      have := mul_le_mul_of_nonneg_left h hq0.le
+      linarith
+    · rw [hn] at h; exact absurd h.1 zero_ne_one
+
+omit [Fintype Nd] [DecidableEq Nd] in
+/-- **Floors that start again (PROVED).** With at most `k` closures in a row,
+the floor `m (1-δ)^row` is a profile for `ζ = (1-δ)^k`. It is back at `m`
+after every open node, so no floor depends on the length of the tree. -/
+theorem row_floor {lbar : ℝ} (p : Prim E lbar) (hδ1 : E.P.δ < 1) (hm : 0 < m) (hmK : m ≤ E.P.K0)
+    {k : ℕ} (hk : ∀ n, row tr kap n ≤ k) :
+    FamFloor E tr kap ((1 - E.P.δ) ^ k) m fun n => m * (1 - E.P.δ) ^ row tr kap n :=
+  row_floor_from p hδ1 hm (fun _ _ => .inl hmK) hk
 
 /-- **What a family of numbers has to meet on a tree**: the switch is open or
 closed, chances are positive and add up, the numbers meet the bounds, and
@@ -846,9 +864,27 @@ theorem family_range [Nonempty I] {lbar a0 w0 η : ℝ} (p : Prim E lbar) (ha : 
   have hd : 0 < 1 - E.P.δ := by linarith
   have hz := pow_pos hd k
   have hz1 : (1 - E.P.δ) ^ k ≤ 1 := pow_le_one₀ hd.le (by linarith)
-  obtain ⟨m, M, e⟩ := fam_edges_exist p ha hw haw hη hη1 hz hz1 hδ hδ1 h0 hinf
-  refine ⟨m, M, e.m_pos, e.m_le, e.le_M, fun m' hm' hmm' Nd _ _ tr x0 kap pr θ o r y a hk F => ?_⟩
-  exact node_range p ha hw hη hz hz1 hδ1 (e.lower hm' hmm') (row_floor p hδ1 hm' (hmm'.trans e.m_le) hk) F.θ_pos F.θ_le
+  obtain ⟨m, M, e, hmK⟩ := fam_edges_exist p ha hw haw hη hη1 hz hz1 hδ hδ1 h0 hinf
+  refine ⟨m, M, e.m_pos, hmK, e.le_M, fun m' hm' hmm' Nd _ _ tr x0 kap pr θ o r y a hk F => ?_⟩
+  exact node_range p ha hw hη hz hz1 hδ1 (e.lower hm' hmm')
+    (row_floor p hδ1 hm' (hmm'.trans hmK) hk) F.θ_pos F.θ_le
+    F.x0_nonneg F.x0_sum F.open_or F.p_pos F.p_sum F.nums F.best
+
+/-- **The range from any start (PROVED).** Edges found once serve any start of
+capital up to `M`. It may be below `m`, down to `m (1-δ)^k`, when financing is
+open there. The floors and the top do not change. -/
+theorem family_range_from {lbar a0 w0 η m1 M m : ℝ} {k : ℕ} (p : Prim E lbar) (ha : 0 < a0)
+    (hw : 0 < w0) (hη : 0 < η) (hδ1 : E.P.δ < 1)
+    (e : FamEdges E a0 w0 η ((1 - E.P.δ) ^ k) m1 M) (hm : 0 < m) (hmm : m ≤ m1)
+    {tr : CompleteLoopTree.Tree Nd} {x0 : I → ℝ} {kap pr θ o r : Nd → ℝ} {y a : I → Nd → ℝ}
+    (h0 : ∀ n, tr.par n = none → m ≤ E.P.K0 ∨ kap n = 1 ∧ (1 - E.P.δ) ^ k * m ≤ E.P.K0)
+    (hk : ∀ n, row tr kap n ≤ k)
+    (F : FamOn E x0 tr kap pr a0 w0 η m M θ (fun n => m * (1 - E.P.δ) ^ row tr kap n) o r y a) :
+    ∀ n, (∃ c, tr.par c = some n) →
+      m * (1 - E.P.δ) ^ row tr kap n ≤ ∑ j, a j n ∧ ∑ j, a j n ≤ M := by
+  have hd : 0 < 1 - E.P.δ := by linarith
+  exact node_range p ha hw hη (pow_pos hd k) (pow_le_one₀ hd.le (by linarith [p.δ_nonneg])) hδ1
+    (e.lower hm hmm) (row_floor_from p hδ1 hm h0 hk) F.θ_pos F.θ_le
     F.x0_nonneg F.x0_sum F.open_or F.p_pos F.p_sum F.nums F.best
 
 omit [Fintype Nd] [DecidableEq Nd] in
@@ -868,10 +904,10 @@ theorem family_range_runs [Nonempty I] {lbar a0 w0 η : ℝ} (p : Prim E lbar) (
           m * (1 - E.P.δ) ^ run tr kap n ≤ ∑ j, a j n ∧ ∑ j, a j n ≤ M := by
   have hd : 0 < 1 - E.P.δ := by linarith
   have hz1 : 1 - E.P.δ ≤ 1 := by linarith
-  obtain ⟨m, M, e⟩ := fam_edges_exist p ha hw haw hη hη1 hd hz1 hδ hδ1 h0 hinf
-  refine ⟨m, M, e.m_pos, e.m_le, e.le_M, fun m' hm' hmm' Nd _ _ tr x0 kap pr θ o r y a F => ?_⟩
+  obtain ⟨m, M, e, hmK⟩ := fam_edges_exist p ha hw haw hη hη1 hd hz1 hδ hδ1 h0 hinf
+  refine ⟨m, M, e.m_pos, hmK, e.le_M, fun m' hm' hmm' Nd _ _ tr x0 kap pr θ o r y a F => ?_⟩
   exact node_range p ha hw hη hd hz1 hδ1 (e.lower hm' hmm')
-    (NodeFloor.fam (run_floor p hδ1 hm' (hmm'.trans e.m_le)))
+    (NodeFloor.fam (run_floor p hδ1 hm' (hmm'.trans hmK)))
     F.θ_pos F.θ_le F.x0_nonneg F.x0_sum F.open_or F.p_pos F.p_sum F.nums F.best
 
 end Main
@@ -1026,7 +1062,7 @@ theorem least_output_needed_NEGATIVE [Nonempty I] {lbar a0 w0 η ζ : ℝ} (p : 
           ≤ fY E (readK (startAt E m) two (fun _ => m) M (fun n => ∑ j, a j n) n)) ∧
         (∀ j, BestN (houses (startAt E m) E.ℓ two (fun _ => 1) (fun _ => 1)) (E.σ j) r y j (a j)) ∧
         ∑ j, a j 0 = 0 := by
-  obtain ⟨m1, M, e⟩ := fam_edges_exist p ha hw haw hη hη1 hζ hζ1 hδ hδ1 h0 hinf
+  obtain ⟨m1, M, e, -⟩ := fam_edges_exist p ha hw haw hη hη1 hζ hζ1 hδ hδ1 h0 hinf
   obtain ⟨m, hm, hmm, hmY⟩ : ∃ m, 0 < m ∧ m ≤ m1 ∧ 1 ≤ E.Y m / m :=
     ((eventually_mem_nhdsWithin (a := (0 : ℝ)) (s := Set.Ioi 0)).and
       (((eventually_le_nhds e.m_pos).filter_mono nhdsWithin_le_nhds).and
@@ -1039,8 +1075,8 @@ theorem least_output_needed_NEGATIVE [Nonempty I] {lbar a0 w0 η ζ : ℝ} (p : 
         K0_pos := hm
         x0_pos := hℓ
         x0_sum := p.ℓ_sum } }
-  exact ⟨m, M, hm, ⟨hm, le_rfl, e'.m_le.trans e'.le_M, e'.top, e'.drift, e'.hold_own, e'.hold_wage⟩,
-    no_capacity_NEGATIVE p' hδ1 (fun _ => rfl) rfl hm (e'.m_le.trans e'.le_M) hmY⟩
+  exact ⟨m, M, hm, ⟨hm, e'.m_le, e'.m_le, e'.top, e'.drift, e'.hold_own, e'.hold_wage⟩,
+    no_capacity_NEGATIVE p' hδ1 (fun _ => rfl) rfl hm e'.m_le hmY⟩
 
 end Negative
 
@@ -1059,8 +1095,10 @@ end CompleteLoopNodeRange
 #print axioms CompleteLoopNodeRange.row_eq
 #print axioms CompleteLoopNodeRange.row_le_run
 #print axioms CompleteLoopNodeRange.row_le_rank
+#print axioms CompleteLoopNodeRange.row_floor_from
 #print axioms CompleteLoopNodeRange.row_floor
 #print axioms CompleteLoopNodeRange.family_range
+#print axioms CompleteLoopNodeRange.family_range_from
 #print axioms CompleteLoopNodeRange.family_range_runs
 #print axioms CompleteLoopNodeRange.no_capacity_NEGATIVE
 #print axioms CompleteLoopNodeRange.least_output_needed_NEGATIVE
