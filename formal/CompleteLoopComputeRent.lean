@@ -21,8 +21,10 @@ model needs in order to pay the rent to claims, as part of capital income.
 - `income_mono`, `income_ratio_anti` (**PROVED**): capital's share of output
   plus the rent grows with capital, and falls per unit of capital. The
   second holds across the level of capital where capacity starts to bind.
-- `rent_binds_witness` (**PROVED**, non-vacuity): in the base's witness
-  economy the rent is positive at large capital.
+- `rent_witness` (**PROVED**, non-vacuity): in the base's witness economy the
+  rent is zero at capital `1` and positive at capital `256`.
+- `share_alone_NEGATIVE`: dropping capital's own share, the rent alone does
+  not fall per unit of capital.
 
 Labour is fixed here.
 -/
@@ -223,4 +225,52 @@ end Market
 
 end Rent
 
+/-! ## Witness and NEGATIVE -/
+
+theorem witY_shares : witY.α + witY.γ < 1 := by norm_num [witY]
+
+/-- **Witness.** The rent is zero at capital `1` and positive at capital `256`,
+while capital income with the rent falls per unit of capital. -/
+theorem rent_witness : rent witY 1 = 0 ∧ 0 < rent witY 256 ∧
+    (witY.α * outR witY 256 + rent witY 256) / 256
+      ≤ (witY.α * outR witY 1 + rent witY 1) / 1 := by
+  have hP := witY_regular
+  refine ⟨?_, ?_, income_ratio_anti hP witY_shares one_pos (by norm_num)⟩
+  · have h : computeAt witY 1 ≤ capTot witY := by
+      rw [witY_compute one_pos]
+      unfold capTot
+      simp [witY]
+    rw [rent_eq_max hP witY_shares one_pos, max_eq_left (slack_share hP one_pos h)]
+  · rw [(clearing_at hP (by norm_num)).2.2.2.2]
+    exact witY_binds256
+
+/-- **NEGATIVE.** Per unit of capital the rent alone rises between capital `1`
+and `256`. Capital's own share is what makes the sum fall. -/
+theorem share_alone_NEGATIVE : rent witY 1 / 1 < rent witY 256 / 256 := by
+  rw [rent_witness.1, zero_div]
+  exact div_pos rent_witness.2.1 (by norm_num)
+
 end CompleteLoopComputeRent
+
+#print axioms CompleteLoopComputeRent.demand_foc
+#print axioms CompleteLoopComputeRent.share_demand
+#print axioms CompleteLoopComputeRent.share_cap
+#print axioms CompleteLoopComputeRent.cap_split
+#print axioms CompleteLoopComputeRent.slack_out
+#print axioms CompleteLoopComputeRent.bind_out
+#print axioms CompleteLoopComputeRent.slack_share
+#print axioms CompleteLoopComputeRent.bind_share
+#print axioms CompleteLoopComputeRent.computeAt_cont
+#print axioms CompleteLoopComputeRent.rent_eq
+#print axioms CompleteLoopComputeRent.rent_eq_max
+#print axioms CompleteLoopComputeRent.rent_nonneg
+#print axioms CompleteLoopComputeRent.rent_le
+#print axioms CompleteLoopComputeRent.rent_cont
+#print axioms CompleteLoopComputeRent.rent_mono
+#print axioms CompleteLoopComputeRent.income_mono
+#print axioms CompleteLoopComputeRent.ratio_slack
+#print axioms CompleteLoopComputeRent.ratio_bind
+#print axioms CompleteLoopComputeRent.income_ratio_anti
+#print axioms CompleteLoopComputeRent.witY_shares
+#print axioms CompleteLoopComputeRent.rent_witness
+#print axioms CompleteLoopComputeRent.share_alone_NEGATIVE

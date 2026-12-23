@@ -52,3 +52,5 @@ output the behaviour of output per unit of capital is a theorem (`outR_ratio_zer
   household forces `ℓ = x0`.
 - Zero depreciation is not covered.
 - One equilibrium path is found. Uniqueness is not claimed.
+- When compute capacity binds, the single chain counts all of compute's share of output as used up, so
+  the rent above unit cost is paid to nobody. `CompleteLoopTreeRange` pays it to the owners of capital.

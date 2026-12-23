@@ -10,7 +10,74 @@ import CompleteLoopComputeRent
 /-!
 # Production on the event tree, with the capital range derived
 
-Work in progress.
+`CompleteLoopTree.tree_equilibrium` gives an equilibrium in which no
+household borrows, but its conditions (`THyp`) ask for bounded returns and
+for income above zero on all of `[0, M]`. No economy with ordinary
+production meets them near zero capital. This file proves existence for the
+production economy `CompleteLoopTreeEconomy.prodTree` with no capital range
+assumed, on every finite tree. Compute rent goes to the owners of capital.
+
+## The argument
+
+- **A band.** `clampE` reads returns and incomes at capital held between a
+  floor at each node and one top level `M`. That economy meets `THyp`
+  (`clamp_hyp`), so it has an equilibrium. If the equilibrium stays in the
+  band it is one of the true economy (`treeEq_of_clamp`).
+- **The first-order inequality** (`euler_ge`). At a node where a household
+  carries out less than its limit, marginal utility there is at least the
+  discounted expected marginal value of one more claim. It holds for a
+  household at zero claims too. Since every child of a node has the same
+  capital and so the same return, some child has consumption at least
+  `(β R)^{1/σ}` times that at the node (`child_growth`). The chances drop out.
+- **Lower edge at an open node.** If capital carried out were below its
+  floor, the return there would be so high that every household would
+  consume next to nothing now. Then goods left over would exceed the floor.
+- **Lower edge at any other node.** Some household would carry out less than
+  its undepreciated claims while consuming less than its own net wage. That
+  breaks its budget. Here every household needs some labour.
+- **Upper edge.** Goods alone keep capital below `M` when
+  `Y(M) + (1-δ) M ≤ M`. Rent is at most compute's share of output.
+- **The step down the tree** (`band_step`) carries the band from a node to
+  its children, so the band is never left.
+
+## Results
+
+- `tree_edges_exist` (**PROVED**): technology and patience give `m` and `M`.
+- `tree_range` (**PROVED**): existence for any profile of floors that meets
+  `NodeFloor`. The levy is in goods, may differ by node and may move with
+  capital. It must be at most the share `lbar` of output between the
+  node's floor and `M`, so a fixed amount of goods fits if it is small enough at the
+  floor.
+- `tree_from_primitives` (**PROVED**): one `m` and one `M` serve every finite
+  tree, whatever its length, chances, levies and closures. Capital at a node
+  is at least `m (1-δ)^r`, with `r` the run of closures before it (`lowK`).
+  An open node takes one closure off the run.
+- `tree_from_plain` (**PROVED**): the same for rationed output with the
+  core's compute rent, where the behaviour of output per unit of capital is
+  a theorem.
+
+In each, `TreeSolved` gives consumption above a positive level at every
+node, and plans that are best for true CRRA utility among feasible plans with
+positive consumption. The flattened utility is only a device of the proof.
+
+The witness at yearly numbers and the NEGATIVEs are in
+`CompleteLoopTreeRangeWitness`.
+
+## Assumptions and gaps
+
+- The tree is finite, so there is a last date, at which everything is
+  consumed. `m` and `M` do not depend on its length. The level `d` below
+  which no plan consumes does.
+- Curvature is above one for every household. Curvature below one and log
+  are not covered.
+- Every household has some labour, `ℓ_j > 0`. A pure owner is not covered.
+- Depreciation is strictly between zero and one.
+- In `prodTree` the limit at a closed node is on each household, so it also
+  stops one household selling old claims to another there.
+- `m` and `M` are proved to exist and are not computed. Uniqueness is not
+  claimed.
+- The single chain (`CompleteLoopOneChain`, `CompleteLoopCapitalRange`) still
+  pays compute rent to nobody.
 -/
 
 namespace CompleteLoopTreeRange
@@ -466,6 +533,8 @@ end Clamp
 /-! ## The conditions on a tree -/
 
 section Main
+
+universe w
 
 variable {Nd I κ J : Type*} [Fintype I] [Fintype κ] [Fintype J]
 
@@ -944,6 +1013,13 @@ noncomputable def lowK (E : Econ I κ J) (tr : CompleteLoopTree.Tree Nd) (kap : 
     Nd → ℝ :=
   floorAt E tr fun n => m * (1 - E.P.δ) ^ run tr kap n
 
+theorem lowK_pos (p : Prim E lbar) (hδ1 : E.P.δ < 1) (hm : 0 < m) (n : Nd) :
+    0 < lowK E tr kap m n := by
+  unfold lowK floorAt
+  rcases tr.par n with _ | i
+  · exact p.reg.K0_pos
+  · exact mul_pos hm (pow_pos (by linarith) _)
+
 /-- The floors that count closures meet the conditions, on every tree. -/
 theorem run_floor (p : Prim E lbar) (hδ1 : E.P.δ < 1) (hm : 0 < m) (hmK : m ≤ E.P.K0) :
     NodeFloor E tr kap m fun n => m * (1 - E.P.δ) ^ run tr kap n := by
@@ -987,7 +1063,7 @@ structure NodeData [Fintype Nd] [DecidableEq Nd] (E : Econ I κ J) (lbar : ℝ)
 One lower level `m` and one upper level `M` serve every finite tree, whatever
 its length, its chances, its levies and its closures. Capital at a node is at
 least `m` cut by `1 - δ` for each closure in the run before it. -/
-theorem tree_from_primitives.{w} [Nonempty I] (p : Prim E lbar) (r : RentHyp E rn)
+theorem tree_from_primitives [Nonempty I] (p : Prim E lbar) (r : RentHyp E rn)
     (hδ : 0 < E.P.δ) (hδ1 : E.P.δ < 1) (hℓ : ∀ j, 0 < E.ℓ j) (hσ : ∀ j, 1 < E.σ j)
     (h0 : Tendsto (fun K => E.Y K / K) (𝓝[>] 0) atTop)
     (hinf : Tendsto (fun K => E.Y K / K) atTop (𝓝 0)) :
@@ -1017,7 +1093,7 @@ theorem rent_hyp [DecidableEq J] (h : Plain E lbar) : RentHyp E (rent E.P) where
 
 /-- **The rationed economy on every event tree (PROVED)**, with compute rent
 paid to claims. Output per unit of capital is a theorem here. -/
-theorem tree_from_plain.{w} [DecidableEq J] [Nonempty I] (h : Plain E lbar) (hδ1 : E.P.δ < 1)
+theorem tree_from_plain [DecidableEq J] [Nonempty I] (h : Plain E lbar) (hδ1 : E.P.δ < 1)
     (hℓ : ∀ j, 0 < E.ℓ j) (hσ : ∀ j, 1 < E.σ j) :
     ∃ m M, 0 < m ∧ m ≤ E.P.K0 ∧ E.P.K0 ≤ M ∧
       ∀ (Nd : Type w) [Fintype Nd] [DecidableEq Nd] (tr : CompleteLoopTree.Tree Nd)
@@ -1030,3 +1106,49 @@ theorem tree_from_plain.{w} [DecidableEq J] [Nonempty I] (h : Plain E lbar) (hδ
 end Main
 
 end CompleteLoopTreeRange
+
+#print axioms CompleteLoopTreeRange.crra_mono
+#print axioms CompleteLoopTreeRange.crra_cont
+#print axioms CompleteLoopTreeRange.crra_deriv
+#print axioms CompleteLoopTreeRange.crra_sconc
+#print axioms CompleteLoopTreeRange.flat_eq
+#print axioms CompleteLoopTreeRange.flat_cont
+#print axioms CompleteLoopTreeRange.flat_mono
+#print axioms CompleteLoopTreeRange.crra_le_flat
+#print axioms CompleteLoopTreeRange.flat_sconc
+#print axioms CompleteLoopTreeRange.flat_le
+#print axioms CompleteLoopTreeRange.crra_bot
+#print axioms CompleteLoopTreeRange.flat_loss
+#print axioms CompleteLoopTreeRange.flat_gain
+#print axioms CompleteLoopTreeRange.ain_bump
+#print axioms CompleteLoopTreeRange.VA_bump
+#print axioms CompleteLoopTreeRange.par_ne
+#print axioms CompleteLoopTreeRange.cns_bump_self
+#print axioms CompleteLoopTreeRange.cns_bump_child
+#print axioms CompleteLoopTreeRange.cns_bump_other
+#print axioms CompleteLoopTreeRange.feas_bump
+#print axioms CompleteLoopTreeRange.euler_ge
+#print axioms CompleteLoopTreeRange.child_growth
+#print axioms CompleteLoopTreeRange.exists_pos_le
+#print axioms CompleteLoopTreeRange.tree_edges_exist
+#print axioms CompleteLoopTreeRange.clamp_id
+#print axioms CompleteLoopTreeRange.Vof_clamp
+#print axioms CompleteLoopTreeRange.cnsA_clamp
+#print axioms CompleteLoopTreeRange.feasible_clamp
+#print axioms CompleteLoopTreeRange.treeEq_of_clamp
+#print axioms CompleteLoopTreeRange.floorAt_pos
+#print axioms CompleteLoopTreeRange.floorAt_le
+#print axioms CompleteLoopTreeRange.ret_split
+#print axioms CompleteLoopTreeRange.Rk_le_ret
+#print axioms CompleteLoopTreeRange.ret_le_of
+#print axioms CompleteLoopTreeRange.Btop_nonneg
+#print axioms CompleteLoopTreeRange.exists_low
+#print axioms CompleteLoopTreeRange.clamp_hyp
+#print axioms CompleteLoopTreeRange.band_step
+#print axioms CompleteLoopTreeRange.tree_range
+#print axioms CompleteLoopTreeRange.run_eq
+#print axioms CompleteLoopTreeRange.lowK_pos
+#print axioms CompleteLoopTreeRange.run_floor
+#print axioms CompleteLoopTreeRange.tree_from_primitives
+#print axioms CompleteLoopTreeRange.rent_hyp
+#print axioms CompleteLoopTreeRange.tree_from_plain

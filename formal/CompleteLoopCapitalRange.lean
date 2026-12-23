@@ -96,6 +96,11 @@ patient. A borrowing limit that binds is not on this path. In
 `no_debt_witness` the households differ in size only. Zero depreciation is not covered. Curvature one is
 excluded, as in the base. The path found is one equilibrium, and
 uniqueness is not claimed.
+
+When compute capacity binds, compute's share of output is above the cost
+of the compute used. This file follows the single chain and counts the
+whole share as used up, so that rent is paid to nobody.
+`CompleteLoopTreeRange` pays it to the owners of capital.
 -/
 
 namespace CompleteLoopCapitalRange

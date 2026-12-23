@@ -173,3 +173,11 @@ theorem closed_capital (hx : ∑ j, E.P.x0 j = 1)
 end Accounts
 
 end CompleteLoopTreeEconomy
+
+#print axioms CompleteLoopTreeEconomy.retN_zero
+#print axioms CompleteLoopTreeEconomy.treeEq_of_hyp
+#print axioms CompleteLoopTreeEconomy.ain_total
+#print axioms CompleteLoopTreeEconomy.goods_node
+#print axioms CompleteLoopTreeEconomy.running_cost
+#print axioms CompleteLoopTreeEconomy.goods_core
+#print axioms CompleteLoopTreeEconomy.closed_capital
