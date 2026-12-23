@@ -451,4 +451,98 @@ theorem cuts_finEq [DecidableEq S] [Nonempty I] {W : VInf S I κ J} {lbar : ℝ}
 
 end Family
 
+/-! ## What a cut says at a node with a next date is what the whole tree says -/
+
+section Local
+
+variable {W : VInf S I κ J} {c m0 M : ℝ} {T : ℕ} {z : Plan (Hist S T)} {z' : Plan (IHist S)}
+  {n : Hist S T}
+
+theorem full_par (W : VInf S I κ J) (c : ℝ) (T : ℕ) (n : Hist S T) :
+    (W.full c).tr.par (emb T n) = (histPar n).map (emb T) := emb_par T n
+
+theorem cut_par (W : VInf S I κ J) (c : ℝ) (T : ℕ) (n : Hist S T) :
+    (W.cut T c).tr.par n = histPar n := rfl
+
+/-- At a node, the plan on the whole tree agrees with the plan on the cut, there
+and at the parent, and capital there and at the parent is in the band. -/
+structure Agree (z : Plan (Hist S T)) (z' : Plan (IHist S)) (m0 M : ℝ) (n : Hist S T) : Prop where
+  here : ∀ i, z' (emb T n) i = z n i
+  band : m0 ≤ z n 0 ∧ z n 0 ≤ M
+  par : ∀ m, histPar n = some m → (∀ i, z' (emb T m) i = z m i) ∧ m0 ≤ z m 0 ∧ z m 0 ≤ M
+
+omit [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J] in
+theorem hold_in {x : ℝ} (h : m0 ≤ x ∧ x ≤ M) (k : IHist S) : hold (fun _ => m0) M k x = x := by
+  unfold hold; rw [min_eq_left h.2, max_eq_right h.1]
+
+variable (hA : Agree z z' m0 M n)
+include hA
+
+theorem kN_loc : kN (W.full c) (hold (fun _ => m0) M) z' (emb T n) = kN (W.cut T c) plain z n := by
+  unfold kN
+  rw [full_par, cut_par]
+  rcases h : histPar n with _ | m
+  · rfl
+  · obtain ⟨e, hm⟩ := hA.par m h
+    show hold (fun _ => m0) M (emb T m) (z' (emb T m) 0) = z m 0
+    rw [e, hold_in hm]
+
+theorem cap_loc : cap (W.full c) z' (emb T n) = cap (W.cut T c) z n := by
+  unfold cap
+  rw [full_par, cut_par]
+  rcases h : histPar n with _ | m
+  · rfl
+  · exact (hA.par m h).1 1
+
+theorem yN_loc : yN (W.full c) (hold (fun _ => m0) M) z' (emb T n) = yN (W.cut T c) plain z n := by
+  unfold yN; rw [kN_loc hA, cap_loc hA]; rfl
+
+theorem rnN_loc : rnN (W.full c) (hold (fun _ => m0) M) z' (emb T n) = rnN (W.cut T c) plain z n := by
+  unfold rnN; rw [kN_loc hA, cap_loc hA]; rfl
+
+theorem baseN_loc : baseN (W.full c) z' (emb T n) = baseN (W.cut T c) z n := by
+  unfold baseN; rw [cap_loc hA]; rfl
+
+theorem topN_loc : topN (W.full c) (hold (fun _ => m0) M) z' (emb T n) = topN (W.cut T c) plain z n := by
+  unfold topN; rw [rnN_loc hA, cap_loc hA, hA.here 0, hold_in hA.band]; rfl
+
+omit hA in
+theorem inner_full [Nonempty S] (k : IHist S) : Inner (W.full c) k :=
+  ⟨ich k (Classical.arbitrary S), ipar_ich k _⟩
+
+omit hA in
+theorem inner_cut [Nonempty S] (hn : n.1.val < T) : Inner (W.cut T c) n :=
+  ⟨CompleteLoopRepairRisk.child n hn (Classical.arbitrary S), CompleteLoopRepairRisk.par_child n hn _⟩
+
+theorem iN_loc [Nonempty S] (hn : n.1.val < T) :
+    iN (W.full c) (hold (fun _ => m0) M) z' (emb T n) = iN (W.cut T c) plain z n := by
+  unfold iN spN
+  rw [ite_eq_left (inner_full _), ite_eq_left (inner_cut hn), baseN_loc hA, topN_loc hA, hA.here 3]
+
+theorem capI_loc [Nonempty S] (hn : n.1.val < T) :
+    capI (W.full c) (hold (fun _ => m0) M) z' (emb T n) = capI (W.cut T c) plain z n := by
+  unfold capI; rw [yN_loc hA, rnN_loc hA, iN_loc hA hn, kN_loc hA, hA.here 2]; rfl
+
+theorem wgN_loc : wgN (W.full c) (hold (fun _ => m0) M) z' (emb T n) = wgN (W.cut T c) plain z n := by
+  unfold wgN; rw [yN_loc hA, hA.here 2]; rfl
+
+/-- **The returns and incomes agree (PROVED).** -/
+theorem nums_loc [Nonempty S] (hn : n.1.val < T) :
+    (nums (W.full c) (hold (fun _ => m0) M) z').1 (emb T n) = (nums (W.cut T c) plain z).1 n ∧
+      ∀ j, (nums (W.full c) (hold (fun _ => m0) M) z').2 j (emb T n)
+        = (nums (W.cut T c) plain z).2 j n := by
+  refine ⟨?_, fun j => ?_⟩
+  · show capI _ _ _ _ / kN _ _ _ _ = capI _ _ _ _ / kN _ _ _ _
+    rw [capI_loc hA hn, kN_loc hA]
+  · show _ * wgN _ _ _ _ = _ * wgN _ _ _ _
+    rw [wgN_loc hA]; rfl
+
+/-- **Capacity carried out agrees (PROVED).** -/
+theorem capOut_loc [Nonempty S] (hn : n.1.val < T) :
+    capOut (W.full c) (hold (fun _ => m0) M) z' (emb T n) = capOut (W.cut T c) plain z n := by
+  unfold capOut
+  rw [ite_eq_left (inner_full _), ite_eq_left (inner_cut hn), cap_loc hA, iN_loc hA hn]; rfl
+
+end Local
+
 end CompleteLoopVoteTreeCut
