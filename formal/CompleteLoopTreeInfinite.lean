@@ -246,4 +246,145 @@ structure IHyp [Fintype S] (E : TreeEcon (IHist S) I) (m Mb : IHist S → ℝ)
   π_sum : ∀ j, ∃ P, Tendsto (fun N => dsum N (E.π j)) atTop (𝓝 P)
   u_sum : ∀ j, ∃ Q, Tendsto (fun N => dsum N fun n => E.π j n * |E.u j (ybar j n)|) atTop (𝓝 Q)
 
+
+/-! ## The consumption floor -/
+
+/-- The most a household can carry out is never negative. -/
+theorem capOf_nonneg_gen {Nd : Type*} (E' : TreeEcon Nd I) (Sp : Nd → ℝ) (j : I) (n : Nd)
+    {x : ℝ} (hx : 0 ≤ x) (hR : 0 ≤ E'.R n (Kof E' Sp n)) (hy : 0 ≤ E'.y j n (Kof E' Sp n))
+    (hκ0 : 0 ≤ E'.κ n) (hκ1 : E'.κ n ≤ 1) (hd : E'.dep ≤ 1) : 0 ≤ capOf E' Sp j n x := by
+  have hV : 0 ≤ Vof E' Sp j n x := by unfold Vof; positivity
+  unfold capOf
+  refine le_min ?_ hV
+  have h1 := mul_nonneg hκ0 hV
+  have h2 := mul_nonneg (mul_nonneg (by linarith : 0 ≤ 1 - E'.κ n) (by linarith : 0 ≤ 1 - E'.dep)) hx
+  linarith
+
+section Floor
+
+variable [Fintype S] [Fintype I] {E : TreeEcon (IHist S) I} {m Mb : IHist S → ℝ}
+  {ybar : I → IHist S → ℝ} {Λ : ℝ} (H : IHyp E m Mb ybar Λ)
+include H
+
+/-- The limit of the summed weights. -/
+noncomputable def Pw (j : I) : ℝ := Classical.choose (H.π_sum j)
+
+/-- The limit of the summed weighted utility of income. -/
+noncomputable def Qw (j : I) : ℝ := Classical.choose (H.u_sum j)
+
+theorem Pw_spec (j : I) : Tendsto (fun N => dsum N (E.π j)) atTop (𝓝 (Pw H j)) :=
+  Classical.choose_spec (H.π_sum j)
+
+theorem Qw_spec (j : I) :
+    Tendsto (fun N => dsum N fun n => E.π j n * |E.u j (ybar j n)|) atTop (𝓝 (Qw H j)) :=
+  Classical.choose_spec (H.u_sum j)
+
+/-- The floor on consumption at a node, the same at every date. -/
+noncomputable def εf (j : I) (n : IHist S) : ℝ :=
+  Classical.choose (H.low j ((-Qw H j - Λ * Pw H j) / E.π j n))
+
+theorem εf_pos (j : I) (n : IHist S) : 0 < εf H j n :=
+  (Classical.choose_spec (H.low j ((-Qw H j - Λ * Pw H j) / E.π j n))).1
+
+theorem εf_spec (j : I) (n : IHist S) {c : ℝ} (hc : 0 < c)
+    (hL : (-Qw H j - Λ * Pw H j) / E.π j n ≤ E.u j c) : εf H j n ≤ c :=
+  (Classical.choose_spec (H.low j ((-Qw H j - Λ * Pw H j) / E.π j n))).2 c hc hL
+
+variable {T : ℕ} {δ : ℝ} {Sp : Hist S T → ℝ}
+  (hK : ∀ n, Kof (trunc E T δ) Sp n ∈ Set.Icc (m (emb T n)) (Mb (emb T n)))
+include hK
+
+theorem trunc_capOf_nonneg (j : I) (n : Hist S T) {x : ℝ} (hx : 0 ≤ x) :
+    0 ≤ capOf (trunc E T δ) Sp j n x :=
+  capOf_nonneg_gen _ _ j n hx (H.R_nonneg _ _ (hK n))
+    (le_trans (H.ybar_pos j _).le (H.y_ge j _ _ (hK n))) (H.κ_nonneg _) (H.κ_le _) H.dep_le
+
+theorem zero_feasible (j : I) : Feasible (trunc E T δ) Sp j 0 := fun n => by
+  refine ⟨le_rfl, ?_⟩
+  unfold capA
+  refine trunc_capOf_nonneg H hK j n ?_
+  unfold ain
+  rcases (trunc E T δ).tr.par n with _ | p
+  · exact H.F0_nonneg j
+  · exact le_rfl
+
+/-- Under the zero plan a household consumes at least its income floor. -/
+theorem zero_cns_ge (j : I) (n : Hist S T) : ybar j (emb T n) ≤ cnsA (trunc E T δ) Sp j 0 n := by
+  unfold cnsA VA Vof
+  have hx : 0 ≤ ain (trunc E T δ) j 0 n := by
+    unfold ain
+    rcases (trunc E T δ).tr.par n with _ | p
+    · exact H.F0_nonneg j
+    · exact le_rfl
+  have := mul_nonneg (H.R_nonneg _ _ (hK n)) hx
+  have := H.y_ge j _ _ (hK n)
+  simp only [Pi.zero_apply, sub_zero]
+  show ybar j (emb T n) ≤ E.R (emb T n) _ * _ + E.y j (emb T n) _
+  linarith
+
+omit hK in
+/-- The flattened utility is at least the utility of a lower positive level. -/
+theorem uflat_ge (j : I) (hδ : 0 < δ) {c z : ℝ} (hz : 0 < z) (hzc : z ≤ c) :
+    E.u j z ≤ E.u j (max c δ) :=
+  H.u_mono j hz (lt_of_lt_of_le hδ (le_max_right _ _)) (le_trans hzc (le_max_left _ _))
+
+/-- **The floor on flattened utility at every node, the same at every date.** -/
+theorem uflat_floor (hδ : 0 < δ) {a : I → Hist S T → ℝ}
+    (hopt : ∀ j b, Feasible (trunc E T δ) Sp j b →
+      valA (trunc E T δ) Sp j b ≤ valA (trunc E T δ) Sp j (a j)) (j : I) (n : Hist S T) :
+    -Qw H j - Λ * Pw H j ≤ E.π j (emb T n) * E.u j (max (cnsA (trunc E T δ) Sp j (a j) n) δ) := by
+  classical
+  have h0 := hopt j 0 (zero_feasible H hK j)
+  -- the zero plan is worth at least `-Q`
+  have hv0 : -Qw H j ≤ valA (trunc E T δ) Sp j 0 := by
+    have hq := dsum_le_lim (fun n => mul_nonneg (H.π_pos j n).le (abs_nonneg _)) (Qw_spec H j) (T + 1)
+    rw [← sum_trunc] at hq
+    unfold valA
+    rw [← neg_le_neg_iff, neg_neg, ← Finset.sum_neg_distrib]
+    refine le_trans (Finset.sum_le_sum fun n _ => ?_) hq
+    have hu := uflat_ge H j hδ (H.ybar_pos j _) (zero_cns_ge H hK j n)
+    have hp := H.π_pos j (emb T n)
+    show -(E.π j (emb T n) * E.u j (max _ δ)) ≤ E.π j (emb T n) * |E.u j (ybar j (emb T n))|
+    nlinarith [neg_abs_le (E.u j (ybar j (emb T n)))]
+  -- the best plan is worth at most its value at `n` plus `Λ` times the other weights
+  have hvA : valA (trunc E T δ) Sp j (a j)
+      ≤ E.π j (emb T n) * E.u j (max (cnsA (trunc E T δ) Sp j (a j) n) δ) + Λ * Pw H j := by
+    unfold valA
+    rw [← Finset.add_sum_erase _ _ (Finset.mem_univ n)]
+    have hp := dsum_le_lim (fun n => (H.π_pos j n).le) (Pw_spec H j) (T + 1)
+    rw [← sum_trunc] at hp
+    have hrest : ∑ x ∈ Finset.univ.erase n, (trunc E T δ).π j x * (trunc E T δ).u j
+        (cnsA (trunc E T δ) Sp j (a j) x) ≤ Λ * ∑ x : Hist S T, E.π j (emb T x) := by
+      rw [Finset.mul_sum]
+      calc _ ≤ ∑ x ∈ Finset.univ.erase n, Λ * E.π j (emb T x) :=
+            Finset.sum_le_sum fun x _ => by
+              have := H.u_le j (max (cnsA (trunc E T δ) Sp j (a j) x) δ)
+              have hp := H.π_pos j (emb T x)
+              show E.π j (emb T x) * E.u j _ ≤ _
+              nlinarith
+        _ ≤ _ := Finset.sum_le_sum_of_subset_of_nonneg (Finset.erase_subset _ _)
+            fun x _ _ => mul_nonneg H.Λ_nonneg (H.π_pos j _).le
+    have := mul_le_mul_of_nonneg_left hp H.Λ_nonneg
+    show E.π j (emb T n) * E.u j _ + _ ≤ _
+    linarith
+  linarith
+
+/-- **The consumption floor.** Once the utility floor `δ` is below `εf`,
+consumption at node `n` is at least `εf j n`, whatever the date `T`. -/
+theorem cns_floor (hδ : 0 < δ) {a : I → Hist S T → ℝ}
+    (hopt : ∀ j b, Feasible (trunc E T δ) Sp j b →
+      valA (trunc E T δ) Sp j b ≤ valA (trunc E T δ) Sp j (a j)) (j : I) (n : Hist S T)
+    (hsmall : δ < εf H j (emb T n)) : εf H j (emb T n) ≤ cnsA (trunc E T δ) Sp j (a j) n := by
+  have hfl := uflat_floor H hK hδ hopt j n
+  have hp := H.π_pos j (emb T n)
+  have hL : (-Qw H j - Λ * Pw H j) / E.π j (emb T n)
+      ≤ E.u j (max (cnsA (trunc E T δ) Sp j (a j) n) δ) := by
+    rw [div_le_iff₀ hp]; linarith
+  have := εf_spec H j (emb T n) (lt_of_lt_of_le hδ (le_max_right _ _)) hL
+  rcases le_total (cnsA (trunc E T δ) Sp j (a j) n) δ with h | h
+  · rw [max_eq_right h] at this; linarith
+  · rwa [max_eq_left h] at this
+
+end Floor
+
 end CompleteLoopTreeInf
