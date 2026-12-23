@@ -6,6 +6,7 @@ Author: Shehzad Ahmed
 import CompleteLoopVoteTreeBounds
 import CompleteLoopTreeFamily
 import CompleteLoopTreeRangeInfinite
+import CompleteLoopTreeGain
 
 /-!
 # The voting economy on the infinite tree, cut at each date
@@ -21,6 +22,7 @@ open CompleteLoopTree CompleteLoopTreeInf CompleteLoopVoteTree CompleteLoopVoteT
   CompleteLoopVoteTreeBounds
 open CompleteLoopTreeRangeInfinite (ich ipar_ich ich_of_par IChance ILevy cut_data crraE crraE_eq
   crra_low topU dat)
+open CompleteLoopTreeGain (incomeUp gain_bound)
 
 universe u
 
@@ -1333,5 +1335,147 @@ theorem slopes_of_limit (hm0 : 0 < m0) (hφ : StrictMono φ)
       rw [← hcutI n q hq]; exact hgain i hi
 
 end SlopesLimit
+
+/-! ## From slopes to no gain, through the gain bound -/
+
+section Sums
+
+variable [Fintype S]
+
+omit [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J] in
+theorem dat_one {t : ℕ} {n : IHist S} (ht : n.1 = t) (f : IHist S → ℝ)
+    (hf : ∀ k : IHist S, k.1 = t → k ≠ n → f k = 0) : dat t f = f n := by
+  subst ht
+  unfold dat
+  rw [sum_eq_single n.2]
+  · intro h _ hne
+    refine hf _ rfl fun e => hne ?_
+    exact eq_of_heq (Sigma.mk.inj e).2
+  · intro h; exact absurd (mem_univ _) h
+
+omit [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J] in
+theorem dat_none {t : ℕ} (f : IHist S → ℝ) (hf : ∀ k : IHist S, k.1 = t → f k = 0) :
+    dat t f = 0 := sum_eq_zero fun _ _ => hf _ rfl
+
+omit [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J] in
+/-- A sum to a depth of something that lives at one node. -/
+theorem dsum_one {N : ℕ} {n : IHist S} (hn : n.1 < N) (f : IHist S → ℝ)
+    (hf : ∀ k, k ≠ n → f k = 0) : dsum N f = f n := by
+  rw [CompleteLoopTreeRangeInfinite.dsum_eq, sum_eq_single n.1]
+  · exact dat_one rfl f fun k _ hk => hf k hk
+  · intro t _ ht
+    exact dat_none f fun k hk => hf k fun e => ht (by rw [← hk, e])
+  · intro h; exact absurd (mem_range.2 hn) h
+
+omit [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J] in
+/-- A sum to a depth of something that lives at one node and its next nodes. -/
+theorem dsum_two {N : ℕ} {n : IHist S} (hn : n.1 + 1 < N) (f : IHist S → ℝ)
+    (hf : ∀ k, k ≠ n → ipar k ≠ some n → f k = 0) : dsum N f = f n + ∑ s, f (ich n s) := by
+  have hpar : ∀ k : IHist S, ipar k = some n → k.1 = n.1 + 1 := fun k hk =>
+    (itree S).rank_par k n hk
+  rw [CompleteLoopTreeRangeInfinite.dsum_eq, sum_eq_add_of_mem n.1 (n.1 + 1)
+    (mem_range.2 (by omega)) (mem_range.2 hn) (by omega)]
+  · congr 1
+    · exact dat_one rfl f fun k hk hne => hf k hne fun e => by have := hpar k e; omega
+    · rw [CompleteLoopTreeRangeInfinite.dat_succ]
+      refine dat_one rfl _ fun m hm hne => sum_eq_zero fun s _ => hf _ ?_ ?_
+      · intro e; have := congrArg Sigma.fst e; simp [ich] at this; omega
+      · rw [ipar_ich]; intro e; exact hne (Option.some.inj e)
+  · intro t _ ⟨h1, h2⟩
+    refine dat_none f fun k hk => hf k (fun e => h1 (by rw [← hk, e])) fun e => h2 ?_
+    rw [← hk, hpar k e]
+
+end Sums
+
+section NoGain
+
+variable [Fintype S] {W : VInf S I κ J} {c : ℝ} {z : Plan (IHist S)} {a : I → IHist S → ℝ}
+
+omit [Fintype S] in
+theorem at_eq (W : VInf S I κ J) (c : ℝ) (z : Plan (IHist S)) (y' : I → IHist S → ℝ) :
+    W.at c z y' = atNum (W.house c) (W.r c z) y' := rfl
+
+/-- **A household that gains, with no last date, has a positive income gain at
+its own marginal utility (PROVED).** This is `gain_bound` read on the voting
+economy: where its incomes change only before depth `N0`, a gain of `η` for
+infinitely many depths leaves the change, valued at marginal utility, above
+`η / 2`. -/
+theorem gain_pos_inf (hA : W.Alloc c z a) (hσ : ∀ j, 1 < W.σ j)
+    (hπ : ∀ j n, 0 < (W.house c).π j n) (hκ : ∀ n, W.kap n = 0 ∨ W.kap n = 1) {j : I}
+    {n : IHist S} {y' : I → IHist S → ℝ} {N0 : ℕ}
+    (hg0 : ∀ k : IHist S, N0 ≤ k.1 → y' j k - W.y c z j k = 0) (hG : W.Gains c z a j n y') :
+    0 < dsum N0 (fun k => mu (W.full c) plain z a j k * (y' j k - W.y c z j k)) := by
+  classical
+  obtain ⟨b, hbl, -, hbp, η, hη, hfr⟩ := hG
+  set g : IHist S → ℝ := fun k => y' j k - W.y c z j k with hgdef
+  set E := W.at c z (W.y c z) with hE
+  set y'' : I → IHist S → ℝ := fun i k => W.y c z i k + if i = j then g k else 0 with hy''
+  have hEu : incomeUp E j g = atNum (W.house c) (W.r c z) y'' := rfl
+  have hcy : ∀ k, cN (W.house c) (W.r c z) y'' j b k = cN (W.house c) (W.r c z) y' j b k :=
+    fun k => by unfold cN; simp only [hy'', hgdef, ↓reduceIte]; ring
+  have hbpos : ∀ k, 0 < cnsA (incomeUp E j g) 0 j b k := fun k => by
+    rw [hEu, cN_eq, hcy]; exact hbp k
+  have hbf : Feasible (incomeUp E j g) 0 j b := by
+    rw [hEu]
+    exact (feasible_iff hκ fun k => by rw [hcy]; exact hbp k).2 hbl
+  have hval : ∀ N, valN (incomeUp E j g) 0 j b N = valN (W.at c z y') 0 j b N := fun N =>
+    dsum_congr fun k _ => by
+      show _ * _ = _ * _
+      rw [hEu, cN_eq, at_eq, cN_eq, hcy]; rfl
+  have hσ0 : ∀ j, 0 < W.σ j := fun j => by linarith [hσ j]
+  have hgb := gain_bound (E := E) (X := 0) (j := j) (a := a j) (g := g) (N0 := N0)
+    (du := fun x => x ^ (-W.σ j)) (hπ j)
+    (fun k => by show 0 ≤ W.kap k; rcases hκ k with e | e <;> simp [e])
+    (fun x hx y hy => by
+      show crraE (W.σ j) y ≤ crraE (W.σ j) x + x ^ (-W.σ j) * (y - x)
+      rw [crraE_eq hx, crraE_eq hy]
+      exact (crra_supergradient_general (hσ0 j) (by linarith [hσ j]) hx).2 y hy)
+    (fun k _ => Real.continuousAt_rpow_const _ _ (Or.inl (hA.pos j k).ne'))
+    hg0 (fun k _ => hκ k) ((feasible_iff hκ (hA.pos j)).2 (hA.limits j)) (hA.pos j)
+    (fun b' hb' hbp' ε hε => hA.best j b' ((feasible_iff hκ hbp').1 hb') hbp' ε hε) hbf hbpos
+  obtain ⟨N, h1, h2⟩ := (hfr.and_eventually (hgb (η / 2) (half_pos hη))).exists
+  rw [hval] at h2
+  have hD : dsum N0 (fun k => E.π j k * ((fun x => x ^ (-W.σ j)) (cnsA E 0 j (a j) k) * g k))
+      = dsum N0 (fun k => mu (W.full c) plain z a j k * (y' j k - W.y c z j k)) :=
+    dsum_congr fun k _ => by
+      show (W.full c).P.β j ^ (W.full c).tr.rank k * (W.full c).pr k
+          * (cN (frame (W.full c) fun j => crraUtility ((W.full c).σ j)) (nums (W.full c) plain z).1
+            (nums (W.full c) plain z).2 j (a j) k ^ (-(W.full c).σ j) * g k) = _
+      simp only [hgdef]; unfold mu; ring
+  rw [hD] at h2
+  linarith
+
+/-- **No split beats the one in force, with no last date (PROVED).** -/
+theorem split_unbeaten_inf {lbar M ch m0 : ℝ} (hA : W.Alloc c z a) (hs : W.Slopes c z a)
+    (hfull : VHypT (W.full c) lbar M ch (fun _ => m0)) (hzB : z ∈ ZBox (W.full c) M ch)
+    (hband : ∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) :
+    ∀ n, ∀ τ ∈ Set.Icc W.tlo W.thi, ¬ W.Moves c z a n (ySplit (W.full c) plain z a n τ) := by
+  classical
+  rintro n τ hτ ⟨G, hG, hgain⟩
+  have hk : kN (W.full c) plain z = kN (W.full c) (hold (fun _ => m0) M) z :=
+    (kN_plain (V := W.full c) fun n _ => hband n).symm
+  have hKp : 0 < kN (W.full c) plain z n := by rw [hk]; exact kN_pos hfull z n
+  have hx : ∀ j, 0 ≤ xN (W.full c) plain z a n j := fun j => by
+    refine div_nonneg ?_ hKp.le
+    unfold ain
+    rcases (frame (W.full c) fun j => crraUtility ((W.full c).σ j)).tr.par n with _ | p
+    · exact mul_nonneg (hfull.x0_nonneg j) hfull.reg.K0_pos.le
+    · exact (hA.limits j p).1
+  have hy : 0 < yN (W.full c) plain z n := by
+    unfold yN; rw [hk]; exact yN_pos hfull hzB n
+  refine ballot_of_slopes (decisive_nonempty hfull.quota hx hG) hτ
+    (mul_nonneg (hfull.lam_nonneg n) hy.le) (hs.split_up n G hG) (hs.split_down n G hG)
+    fun i hi => ?_
+  have hz0 : ∀ k, k ≠ n → ySplit (W.full c) plain z a n τ i k - W.y c z i k = 0 := fun k hkn => by
+    unfold ySplit VInf.y; rw [ite_eq_right hkn]; ring
+  have h1 := gain_pos_inf (N0 := n.1 + 1) hA hfull.σ_gt_one
+    (fun j k => mul_pos (pow_pos (hfull.reg.β_pos j) _) (hfull.pr_pos k)) hfull.kap_open
+    (fun (k : IHist S) (hk' : n.1 + 1 ≤ k.1) => hz0 k fun e => by rw [e] at hk'; omega)
+    (hgain i hi)
+  rw [dsum_one (n := n) (by omega) _ fun k hkn => by rw [hz0 k hkn, mul_zero]] at h1
+  refine h1.trans_le (le_of_eq ?_)
+  unfold ySplit VInf.y dSplit; rw [ite_eq_left rfl]; ring
+
+end NoGain
 
 end CompleteLoopVoteTreeCut
