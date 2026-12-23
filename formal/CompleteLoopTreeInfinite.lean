@@ -25,7 +25,8 @@ to an equilibrium on the infinite tree.
   `valN` is a plan's value to depth `N`.
 - `IHyp`: the conditions. Capital at node `n` in `[m n, Mb n]` with
   `m n > 0`; `R` and `y` continuous there; an income floor `ybar j n > 0`
-  at each node; utility bounded above, continuous and increasing on
+  at each node; claims at the root adding up to starting capital; utility
+  bounded above, continuous and increasing on
   `c > 0`, and going to minus infinity at zero (`low`); summed weights and
   summed weighted utility of the income floor both finite.
 

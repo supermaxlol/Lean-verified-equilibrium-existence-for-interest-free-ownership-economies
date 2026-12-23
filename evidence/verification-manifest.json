@@ -41261,7 +41261,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_TREE_INFINITE",
       "source": "formal/CompleteLoopTreeInfinite.lean",
-      "source_sha256": "988fd38d847c558b4a80e33bd57a1040df91bd8464c3ebe986651ddceddefd95",
+      "source_sha256": "7d84b9a89be1acf1f4e1ecadc410eec283ba76ffa087e305094d141fae63b53e",
       "audit_log": "evidence/axioms/CompleteLoopTreeInfinite.txt",
       "audit_log_sha256": "60f8cfb64d25f656feb2e132da9878a5dd3f9738ac4dea45580877883d1fc200",
       "audited_declarations": [
