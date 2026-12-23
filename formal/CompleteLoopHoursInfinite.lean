@@ -245,4 +245,71 @@ theorem hours_infinite [DecidableEq S] [DecidableEq J] [Nonempty I] [Nonempty S]
 
 end Hours
 
+
+/-! ## Witness: yearly numbers with chosen hours and no last date -/
+
+section Witness
+
+open CompleteLoopTreeRangeWitness CompleteLoopTreeRangeInfiniteWitness
+open CompleteLoopTreeRangeInfinite (ich)
+
+/-- The levy at a node: the institution's 150 units, `0.75` per cent of output. -/
+noncomputable def yearTxI (_n : IHist Bool) (K : ℝ) : ℝ := 3 / 400 * YH yearH K
+
+theorem yearH_levy : ILevy (treeE yearH) (1 / 50) yearTxI kapI := by
+  have H := yearH_reg
+  refine ⟨year_levy.kap_nonneg, year_levy.kap_le, fun n => continuousOn_const.mul (YH_contOn H),
+    fun n K hK => mul_nonneg (by norm_num) (YH_pos H hK).le,
+    fun n K hK => mul_le_mul_of_nonneg_right (by norm_num) (YH_pos H hK).le⟩
+
+theorem yearH_rare : ClosureRare (treeE yearH) (1 / 4) := fun j => by
+  have e : (1 - (treeE yearH).P.δ) ^ (1 - (treeE yearH).σ j) = 25 / 23 := by
+    show (1 - 2 / 25 : ℝ) ^ (1 - (2 : ℝ)) = _
+    rw [show (1 : ℝ) - 2 = -1 by norm_num, Real.rpow_neg_one]; norm_num
+  rw [e]
+  fin_cases j <;> norm_num [treeE, toEcon, yearH, scarceP, CompleteLoopCapitalRange.ordP]
+
+/-- **Witness (PROVED).** Yearly numbers with chosen hours on the infinite
+tree. A budget cut comes with chance `1/4` after every history and closes
+financing; the next quiet date reopens it. Compute's rent is positive at the
+start. Both households work. The equilibrium of `hours_infinite` exists. -/
+theorem yearly_hours_infinite :
+    (∀ n, kapI (ich n true) = 0 ∧ kapI (ich n false) = 1) ∧ 0 < rentH yearH yearH.P.K0 ∧
+    ∃ m M, 0 < m ∧ m ≤ 64 ∧ 64 ≤ M ∧
+      ∃ (X : IHist Bool → ℝ) (a : Fin 2 → IHist Bool → ℝ),
+        (∀ n,
+          (lowK (treeE yearH) (itree Bool) kapI m n ≤ KN yearH (itree Bool) X n ∧
+            KN yearH (itree Bool) X n ≤ M) ∧
+          MarketProps yearH (KN yearH (itree Bool) X n) (capTot yearH.P) yearH.τ ∧
+          ∑ j, inN yearH (itree Bool) j (a j) n = KN yearH (itree Bool) X n ∧ ∑ j, a j n = X n ∧
+          ∑ j, duesN yearH (itree Bool) yearTxI X j n = yearTxI n (KN yearH (itree Bool) X n) ∧
+          ∑ j, consN yearH (itree Bool) yearTxI X j (a j) (hN yearH (itree Bool) X j) n + X n
+              + yearTxI n (KN yearH (itree Bool) X n)
+              + uc yearH.P * min (computeAt (atL yearH.P (LN yearH (KN yearH (itree Bool) X n)))
+                  (KN yearH (itree Bool) X n)) (capTot yearH.P)
+            = YH yearH (KN yearH (itree Bool) X n) + (1 - yearH.P.δ) * KN yearH (itree Bool) X n) ∧
+        ∀ j, JointFeas yearH (itree Bool) yearTxI X kapI j (a j) (hN yearH (itree Bool) X j) ∧
+          (∀ n, 0 < consN yearH (itree Bool) yearTxI X j (a j) (hN yearH (itree Bool) X j) n
+            - cost yearH.ψ (yearH.χ j) (hN yearH (itree Bool) X j n)) ∧
+          (∀ b h, JointFeas yearH (itree Bool) yearTxI X kapI j b h →
+            (∀ n, 0 < consN yearH (itree Bool) yearTxI X j b h n - cost yearH.ψ (yearH.χ j) (h n)) →
+            ∀ ε > 0, ∀ᶠ N in atTop,
+              valH yearH yearTxI X pI j b h N
+                ≤ valH yearH yearTxI X pI j (a j) (hN yearH (itree Bool) X j) N + ε) ∧
+          ∃ v, Tendsto (fun N => valH yearH yearTxI X pI j (a j) (hN yearH (itree Bool) X j) N)
+            atTop (𝓝 v) := by
+  have H := yearH_reg
+  refine ⟨kapI_ich, yearH_rent, ?_⟩
+  obtain ⟨m, M, h1, h2, h3, h⟩ := hours_infinite (S := Bool) H (lbar := 1 / 50)
+    (fun _ => by norm_num [yearH])
+    (fun j => by fin_cases j <;> norm_num [yearH, scarceP, CompleteLoopCapitalRange.ordP])
+    (by norm_num [yearH, scarceP, CompleteLoopCapitalRange.ordP])
+    (by norm_num [yearH, scarceP, CompleteLoopCapitalRange.ordP])
+    (fun j => by fin_cases j <;> norm_num [yearH]) (by norm_num)
+    (by rw [yearH_nu]; norm_num [yearH])
+  exact ⟨m, M, h1, h2, h3,
+    h yearTxI kapI pI (1 / 4) year_chance yearH_levy (by norm_num) (by norm_num) yearH_rare⟩
+
+end Witness
+
 end CompleteLoopHoursInfinite
