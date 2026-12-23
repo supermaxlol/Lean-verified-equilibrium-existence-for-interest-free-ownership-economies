@@ -980,4 +980,132 @@ theorem limit_core [DecidableEq S] [Nonempty S] [Nonempty I] (hb : VoteBase W.to
 
 end Limit
 
+/-! ## The ballots' slopes with no last date -/
+
+section SlopesDef
+
+variable [Fintype S] (W : VInf S I κ J) (c : ℝ)
+
+/-- **What one more unit of investment at `n` is worth, with no last date**: the
+owners pay now and incomes rise at the next nodes, one for each shock. -/
+noncomputable def VInf.dInv (ρ : IHist S → ℝ → ℝ) (z : Plan (IHist S)) (a : I → IHist S → ℝ)
+    (n : IHist S) (j : I) : ℝ :=
+  -(mu (W.full c) ρ z a j n * xN (W.full c) ρ z a n j)
+    + ∑ s, mu (W.full c) ρ z a j (ich n s) * mInc (W.full c) ρ z a (ich n s) j / W.bc
+
+/-- **The ballots through their slopes, with no last date.** -/
+structure VInf.Slopes (z : Plan (IHist S)) (a : I → IHist S → ℝ) : Prop where
+  split_up : ∀ n G, VotingPower.Decisive (W.rule.weights (xN (W.full c) plain z a n))
+    W.rule.quota G → (∀ i ∈ G, 0 < dSplit (W.full c) plain z a n i) → z n 2 = W.thi
+  split_down : ∀ n G, VotingPower.Decisive (W.rule.weights (xN (W.full c) plain z a n))
+    W.rule.quota G → (∀ i ∈ G, dSplit (W.full c) plain z a n i < 0) → z n 2 = W.tlo
+  invest_up : ∀ n G, VotingPower.Decisive (W.rule.weights (xN (W.full c) plain z a n))
+    W.rule.quota G → (∀ i ∈ G, 0 < W.dInv c plain z a n i) → z n 3 = 1
+  invest_down : ∀ n G, VotingPower.Decisive (W.rule.weights (xN (W.full c) plain z a n))
+    W.rule.quota G → (∀ i ∈ G, W.dInv c plain z a n i < 0) → z n 3 = 0
+
+end SlopesDef
+
+section Children
+
+variable {T : ℕ}
+
+omit [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J] in
+/-- Summing over the next nodes of a cut is summing over the next shock. -/
+theorem children_sum [Fintype S] [DecidableEq S] (n : Hist S T) (hn : n.1.val < T)
+    (f : Hist S T → ℝ) :
+    ∑ k, (if histPar k = some n then f k else 0) = ∑ s, f (CompleteLoopRepairRisk.child n hn s) := by
+  classical
+  rw [← sum_filter]
+  have himg : univ.filter (fun k => histPar k = some n)
+      = univ.image (CompleteLoopRepairRisk.child n hn) := by
+    refine Finset.ext fun k => ?_
+    simp only [mem_filter, mem_univ, true_and, mem_image]
+    constructor
+    · intro hk
+      obtain ⟨s, hs⟩ := CompleteLoopRepairRisk.nodeList_par (S := S) (T := T) hk
+      refine ⟨s, CompleteLoopRepairRisk.nodeList_injective ?_⟩
+      rw [CompleteLoopRepairRisk.nodeList_child, hs]
+    · rintro ⟨s, rfl⟩
+      exact CompleteLoopRepairRisk.par_child n hn s
+  rw [himg, sum_image]
+  intro s _ s' _ hss
+  have := congrArg CompleteLoopRepairRisk.nodeList hss
+  rw [CompleteLoopRepairRisk.nodeList_child, CompleteLoopRepairRisk.nodeList_child] at this
+  exact (List.cons.inj this).1
+
+omit [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J] in
+theorem emb_child (n : Hist S T) (hn : n.1.val < T) (s : S) :
+    emb T (CompleteLoopRepairRisk.child n hn s) = ich (emb T n) s := rfl
+
+end Children
+
+/-! ## Marginal values agree at nodes far from the last date -/
+
+section LocalMarginal
+
+variable {W : VInf S I κ J} {c m0 M : ℝ} {T : ℕ} {z : Plan (Hist S T)} {z' : Plan (IHist S)}
+  {n : Hist S T} {a : I → Hist S T → ℝ}
+
+theorem ain_loc (W : VInf S I κ J) (c : ℝ) (j : I) (a : Hist S T → ℝ) (n : Hist S T)
+    (u u' : I → ℝ → ℝ) :
+    ain (frame (W.full c) u) j (CompleteLoopTreeInf.ext T a) (emb T n) = ain (frame (W.cut T c) u') j a n := by
+  unfold ain
+  rw [show (frame (W.full c) u).tr.par (emb T n) = (histPar n).map (emb T) from emb_par T n,
+    show (frame (W.cut T c) u').tr.par n = histPar n from rfl]
+  rcases histPar n with _ | m
+  · rfl
+  · simp only [Option.map_some]; rw [ext_emb]
+
+variable (hA : Agree z z' m0 M n)
+include hA
+
+theorem xN_loc (j : I) :
+    xN (W.full c) (hold (fun _ => m0) M) z' (fun j => CompleteLoopTreeInf.ext T (a j)) (emb T n) j
+      = xN (W.cut T c) plain z a n j := by
+  unfold xN; rw [kN_loc hA, ain_loc W c j (a j) n _ (fun j => crraUtility ((W.cut T c).σ j))]
+
+theorem mu_loc [Nonempty S] (hn : n.1.val < T) (j : I) :
+    mu (W.full c) (hold (fun _ => m0) M) z' (fun j => CompleteLoopTreeInf.ext T (a j)) j (emb T n)
+      = mu (W.cut T c) plain z a j n := by
+  unfold mu cN
+  simp only [(nums_loc hA hn).1, (nums_loc hA hn).2 j,
+    ain_loc W c j (a j) n _ (fun j => crraUtility ((W.cut T c).σ j)), ext_emb]
+  rfl
+
+theorem dSplit_loc [Nonempty S] (hn : n.1.val < T) (j : I) :
+    dSplit (W.full c) (hold (fun _ => m0) M) z' (fun j => CompleteLoopTreeInf.ext T (a j)) (emb T n) j
+      = dSplit (W.cut T c) plain z a n j := by
+  unfold dSplit; rw [mu_loc hA hn, xN_loc hA]; rfl
+
+theorem mpc_loc :
+    mpc (W.full c) (hold (fun _ => m0) M) z' (emb T n) = mpc (W.cut T c) plain z n := by
+  unfold mpc; rw [kN_loc hA, cap_loc hA]; rfl
+
+theorem mInc_loc (j : I) :
+    mInc (W.full c) (hold (fun _ => m0) M) z' (fun j => CompleteLoopTreeInf.ext T (a j)) (emb T n) j
+      = mInc (W.cut T c) plain z a n j := by
+  unfold mInc; rw [xN_loc hA, mpc_loc hA, hA.here 2]; rfl
+
+end LocalMarginal
+
+/-- **The value of investment agrees two dates before the last (PROVED).** -/
+theorem dInv_loc [Fintype S] [DecidableEq S] [Nonempty S] {W : VInf S I κ J} {c m0 M : ℝ} {T : ℕ}
+    {z : Plan (Hist S T)} {z' : Plan (IHist S)} {n : Hist S T} {a : I → Hist S T → ℝ}
+    (hn : n.1.val + 1 < T) (hA : Agree z z' m0 M n)
+    (hAc : ∀ s, Agree z z' m0 M (CompleteLoopRepairRisk.child n (by omega) s)) (j : I) :
+    W.dInv c (hold (fun _ => m0) M) z' (fun j => CompleteLoopTreeInf.ext T (a j)) (emb T n) j
+      = dInv (W.cut T c) plain z a n j := by
+  unfold VInf.dInv dInv
+  rw [mu_loc hA (by omega), xN_loc hA]
+  congr 1
+  refine Eq.trans ?_ ((children_sum n (by omega) (fun k => mu (W.cut T c) plain z a j k
+    * mInc (W.cut T c) plain z a k j / (W.cut T c).bc)).symm.trans
+    (sum_congr rfl fun k _ => by
+      split_ifs with h1 h2 h2 <;> first | rfl | (exact absurd h1 h2) | (exact absurd h2 h1)))
+  refine sum_congr rfl fun s _ => ?_
+  rw [← emb_child n (by omega) s, mu_loc (hAc s) (by show n.1.val + 1 < T; exact hn),
+    mInc_loc (hAc s)]
+  rfl
+
 end CompleteLoopVoteTreeCut
