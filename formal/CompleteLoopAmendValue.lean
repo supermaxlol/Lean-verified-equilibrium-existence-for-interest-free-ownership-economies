@@ -5,6 +5,8 @@ Author: Shehzad Ahmed
 -/
 import CompleteLoopAmendMotion
 import CompleteLoopVoteTreeBounds
+import CompleteLoopVoteTreeWitness
+import MarkovGovernance
 
 /-!
 # A challenge to the levy rule, when voters see the whole economy
@@ -412,5 +414,270 @@ theorem levy_worth_more [Nonempty I] {D : VData I κ J} {lbar u : ℝ} (b : Vote
   exact (hl1.trans_lt (hN j)).trans_le (hl3.trans hl2)
 
 end Stands
+
+/-! ## One date: the levy falls -/
+
+section OneDate
+
+variable {I κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J] {St : Type*}
+  {e : St → Disturbance} {x0 : InstitutionalState} {f : LevyRule St} {P : List St → St → ℝ}
+  {D : VData I κ J} {u : ℝ}
+
+/-- On a tree of one date a household uses all it has. -/
+theorem one_date_cons [Fintype (RHist P 0)] (hσ : ∀ j, 1 < D.σ j) (hβ : ∀ j, 0 < D.P.β j)
+    (hK0 : 0 < D.P.K0) (hP0 : ∀ h s, 0 ≤ P h s) {cl : RHist P 0 → ℝ} {z : Plan (RHist P 0)}
+    {a : I → RHist P 0 → ℝ}
+    (hv : VoteEq (voteOn (reachTree P 0) (fun n => nodeList n.1) e x0 f P D u cl) plain z a)
+    (n : RHist P 0) (j : I) :
+    cons (voteOn (reachTree P 0) (fun n => nodeList n.1) e x0 f P D u cl) z a j n
+      = D.x0 j * (D.prod.α * D.prod.Y (capTot D.P) D.P.K0 + D.prod.rn (capTot D.P) D.P.K0
+            + (1 - D.P.δ) * D.P.K0) + D.ℓ j * (D.prod.ω * D.prod.Y (capTot D.P) D.P.K0)
+        - levyAt e x0 f (nodeList n.1) * u * D.prod.Y (capTot D.P) D.P.K0
+          * (D.x0 j * z n 2 + D.ℓ j * (1 - z n 2)) := by
+  classical
+  set V := voteOn (reachTree P 0) (fun n => nodeList n.1) e x0 f P D u cl with hV
+  have hroot : V.tr.par n = none := by
+    rcases hp : (reachTree P 0).par n with _ | i
+    · exact hp
+    · have := (reachTree P 0).rank_par n i hp
+      have h2 := len_le n
+      have h3 : (nodeList n.1).length = (nodeList i.1).length + 1 := by
+        rw [nodeList_length, nodeList_length]; exact this
+      omega
+  have hleaf : ∀ k, V.tr.par k ≠ some n := fun k hk => by
+    have := (reachTree P 0).rank_par k n hk
+    have h2 := len_le k
+    have h3 : (nodeList k.1).length = (nodeList n.1).length + 1 := by
+      rw [nodeList_length, nodeList_length]; exact this
+    omega
+  have hπ : ∀ (j : I) (n : RHist P 0), 0 < V.P.β j ^ V.tr.rank n * V.pr n := fun j n =>
+    mul_pos (pow_pos (hβ j) _) ((histProb_pos_iff hP0 _).2 n.2)
+  have ha : a j n = 0 := last_carries_none (one_pos.trans (hσ j)) (hσ j).ne' (hπ j) (hv.best j) hleaf
+  have hk : kN V plain z n = D.P.K0 := by unfold kN; rw [hroot]; rfl
+  have hc : cap V z n = capTot D.P := by unfold cap; rw [hroot]; rfl
+  have hi : iN V plain z n = 0 := ite_eq_right fun ⟨k, hk⟩ => hleaf k hk
+  have hain : ain (frame V fun j => crraUtility (V.σ j)) j (a j) n = D.x0 j * D.P.K0 := ain_first hroot
+  show capI V plain z n / kN V plain z n * ain (frame V fun j => crraUtility (V.σ j)) j (a j) n
+    + V.ℓ j * wgN V plain z n - a j n = _
+  unfold capI wgN yN rnN
+  rw [hain, ha, hi, hk, hc]
+  show ((D.prod.α - z n 2 * (levyAt e x0 f (nodeList n.1) * u)) * D.prod.Y (capTot D.P) D.P.K0
+      + (D.prod.rn (capTot D.P) D.P.K0 - 0) + (1 - D.P.δ) * D.P.K0) / D.P.K0 * (D.x0 j * D.P.K0)
+    + D.ℓ j * ((D.prod.ω - (1 - z n 2) * (levyAt e x0 f (nodeList n.1) * u))
+      * D.prod.Y (capTot D.P) D.P.K0) - 0 = _
+  field_simp
+  ring
+
+/-- **NEGATIVE: with too few dates seeing everything does not save the levy.**
+On a tree of one date, every household that owes part of the levy is worth
+strictly more when the levy ends, in whatever equilibria are compared. So the
+length in `levy_worth_more` cannot be dropped. -/
+theorem one_date_NEGATIVE [Fintype (RHist P 0)] (hσ : ∀ j, 1 < D.σ j) (hβ : ∀ j, 0 < D.P.β j)
+    (hK0 : 0 < D.P.K0) (hY : 0 < D.prod.Y (capTot D.P) D.P.K0) (hP0 : ∀ h s, 0 ≤ P h s)
+    (hlev : 0 < (levyAt e x0 f [] : ℝ) * u) {cl cl' : RHist P 0 → ℝ} {z z' : Plan (RHist P 0)}
+    {a a' : I → RHist P 0 → ℝ}
+    (hv : VoteEq (voteOn (reachTree P 0) (fun n => nodeList n.1) e x0 f P D u cl) plain z a)
+    (hv' : VoteEq (voteOn (reachTree P 0) (fun n => nodeList n.1) e x0 (amend f noLevy []) P D u
+      cl') plain z' a') {j : I} (hown : ∀ n, 0 < D.x0 j * z n 2 + D.ℓ j * (1 - z n 2)) :
+    worth (voteOn (reachTree P 0) (fun n => nodeList n.1) e x0 f P D u cl) z a j
+      < worth (voteOn (reachTree P 0) (fun n => nodeList n.1) e x0 (amend f noLevy []) P D u cl')
+        z' a' j := by
+  classical
+  have hnil : ∀ n : RHist P 0, nodeList n.1 = [] := fun n =>
+    List.length_eq_zero_iff.1 (Nat.le_zero.1 (len_le n))
+  obtain ⟨o, -⟩ := node_exists (P := P) (T := 0) [] trivial le_rfl
+  have hlt : ∀ n, cons (voteOn (reachTree P 0) (fun n => nodeList n.1) e x0 f P D u cl) z a j n
+      < cons (voteOn (reachTree P 0) (fun n => nodeList n.1) e x0 (amend f noLevy []) P D u cl')
+        z' a' j n := fun n => by
+    rw [one_date_cons hσ hβ hK0 hP0 hv, one_date_cons hσ hβ hK0 hP0 hv',
+      noLevy_at (List.nil_suffix), hnil n]
+    have := mul_pos (mul_pos hlev hY) (hown n)
+    simp only [Nat.cast_zero, zero_mul, sub_zero]
+    linarith
+  refine sum_lt_sum_of_nonempty ⟨o, mem_univ o⟩ fun n _ => ?_
+  refine mul_lt_mul_of_pos_left ?_ (mul_pos (pow_pos (hβ j) _) ((histProb_pos_iff hP0 _).2 n.2))
+  have h1 := Real.rpow_lt_rpow_of_neg ((hv.best j).2.1 n) (hlt n)
+    (by linarith [hσ j] : 1 - D.σ j < 0)
+  show (_ - 1) / (1 - D.σ j) < (_ - 1) / (1 - D.σ j)
+  exact div_lt_div_of_neg_of_lt (by linarith [hσ j]) (sub_lt_sub_right h1 1)
+
+end OneDate
+
+/-! ## The vote between the two economies -/
+
+section Vote
+
+open MarkovGovernance
+
+/-- **What everybody prefers is kept, and brought back if it can be proposed
+(PROVED).** Two rules, `true` and `false`, and every household is worth more
+under `true`. Take any stationary voting equilibrium of Stage 1287, in which
+households look ahead over all later votes. If the other rule may be
+proposed, `true` is never given up and `false` is given up at once. -/
+theorem unanimous_vote {I : Type*} [Fintype I] {w : Bool → I → ℝ} {q : Bool → ℝ}
+    {pay : Bool → I → ℝ} {β : ℝ} (hβ : 0 ≤ β) (hβ1 : β < 1) (hw : ∀ c, 0 < ∑ i, w c i)
+    (hq : ∀ c, q c < 1) (hpay : ∀ i, pay false i < pay true i) {prop : Bool → Bool}
+    (ht : prop true = false) (E : MixedStationaryVotingEquilibrium w q prop pay β) :
+    E.p true = 0 ∧ (prop false = true → E.p false = 1) := by
+  have huniv : ∀ c, VotingPower.Decisive (w c) (q c) univ := fun c => by
+    show q c * ∑ i, w c i < ∑ i, w c i
+    nlinarith [hw c, hq c]
+  have hV : ∀ i, E.V false i < E.V true i := fun i => by
+    have h1 : E.V true i = pay true i
+        + β * ((1 - E.p true) * E.V true i + E.p true * E.V (prop true) i) :=
+      congrFun (congrFun E.value_eq true) i
+    have h0 : E.V false i = pay false i
+        + β * ((1 - E.p false) * E.V false i + E.p false * E.V (prop false) i) :=
+      congrFun (congrFun E.value_eq false) i
+    rw [ht] at h1
+    obtain ⟨a1, a2⟩ := E.p_mem true
+    obtain ⟨b1, b2⟩ := E.p_mem false
+    by_contra hle
+    have hd : 0 ≤ E.V false i - E.V true i := sub_nonneg.2 (not_lt.1 hle)
+    have h2 := hpay i
+    have h3 : β * (E.V false i - E.V true i) ≤ E.V false i - E.V true i := by nlinarith
+    have h4 := mul_nonneg (mul_nonneg hβ a1) hd
+    have h5 := mul_nonneg (mul_nonneg hβ b1) hd
+    rcases hp : prop false with _ | _
+    · rw [hp] at h0; nlinarith
+    · rw [hp] at h0; nlinarith
+  exact ⟨E.reject_of_beats true ⟨univ, huniv _, fun i _ => by rw [ht]; exact hV i⟩,
+    fun hp => E.adopt_of_beats false ⟨univ, huniv _, fun i _ => by rw [hp]; exact hV i⟩⟩
+
+/-- **NEGATIVE: a closed agenda keeps a rule that everybody would change.** If
+the levy has been ended and nobody may propose to bring it back, the economy
+stays there with chance one, in every equilibrium, although every household
+is worth more under the other rule. The right to challenge is what
+`unanimous_vote` uses, and it cannot be dropped. -/
+theorem closed_agenda_NEGATIVE {I : Type*} [Fintype I] {w : Bool → I → ℝ} {q : Bool → ℝ}
+    {pay : Bool → I → ℝ} {β : ℝ} {prop : Bool → Bool} (hp : prop false = false)
+    (E : MixedStationaryVotingEquilibrium w q prop pay β) :
+    kernelOf prop E.p false false = 1 ∧ kernelOf prop E.p false true = 0 := by
+  unfold kernelOf; rw [hp]; simp
+
+end Vote
+
+/-! ## Numbers -/
+
+section Numbers
+
+open CompleteLoopJoins CompleteLoopCapitalRange CompleteLoopRepairEquilibrium
+  CompleteLoopVoteTreeWitness CompleteLoopTreeRangeWitness CompleteLoopOneChain
+
+/-- With fixed hours output is a power of capital. -/
+theorem fixedL_pow {I κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J]
+    {P : CanonicalPrimitives I κ J} (hP : Regular P) (hαγ : P.α + P.γ < 1) :
+    PowTop (fixedL P) (Atil P) (theta P) where
+  B_nonneg := (Atil_pos hP).le
+  θ_pos := div_pos hP.α_pos (by linarith [hP.γ_lt_one])
+  θ_le := (theta_lt_one hP hαγ).le
+  le := fun hK => (outY_power hP hK).le
+
+/-- The economy of `yearD` with curvature four. -/
+noncomputable def yearF : VData (Fin 2) (Fin 1) (Fin 1) := { yearD with σ := fun _ => 4 }
+
+theorem yearF_base : VoteBase yearF (1 / 50) :=
+  { yearD_base with σ_gt_one := fun _ => by norm_num [yearF] }
+
+/-- Patience of `0.96` and `0.94` is high enough against a wear of `0.08`. -/
+theorem yearF_patient (j : Fin 2) :
+    1 ≤ yearF.P.β j * ((1 - yearF.P.δ) ^ theta scarceP) ^ (1 - yearF.σ j) := by
+  have hδ : yearF.P.δ = 2 / 25 := year_num.1.trans (by norm_num)
+  have hθ : theta scarceP = 33 / 95 := by unfold theta; norm_num [scarceP, ordP]
+  have hβ : 47 / 50 ≤ yearF.P.β j := by
+    fin_cases j <;> norm_num [yearF, yearD, scarceP, ordP]
+  rw [hδ, hθ, ← Real.rpow_mul (by norm_num)]
+  have h1 : ((1 : ℝ) - 2 / 25) ^ (-1 : ℝ) ≤ (1 - 2 / 25) ^ (33 / 95 * (1 - yearF.σ j)) :=
+    Real.rpow_le_rpow_of_exponent_ge (by norm_num) (by norm_num) (by
+      show 33 / 95 * (1 - (4 : ℝ)) ≤ -1; norm_num)
+  rw [Real.rpow_neg_one] at h1
+  have h2 : (1 : ℝ) ≤ 47 / 50 * (1 - 2 / 25)⁻¹ := by norm_num
+  exact h2.trans (mul_le_mul hβ h1 (by norm_num) ((by norm_num : (0 : ℝ) ≤ 47 / 50).trans hβ))
+
+/-- **Witness (PROVED).** Yearly numbers: capital share `0.33`, wear `0.08`,
+patience `0.96` and `0.94`, curvature four, a budget cut with chance `1/4` a
+year, a levy of 1.5% of output and 2% after a failed repair. There is a
+length from which on, on every tree, both economies have equilibria, and in
+whatever equilibria one compares each household is worth more with the levy.
+The second household starts with no claims, and it gains too. If anybody may
+propose the other rule, then in every stationary voting equilibrium over the
+two rules, with votes by first claims, the levy is never given up, and it is
+brought back at once if it was. -/
+theorem levy_seen_witness :
+    ∃ (c : ℝ) (N : ℕ), 0 < c ∧ ∀ (T : ℕ)
+      [Fintype (RHist (cutLaw (1 / 4)) T)] [DecidableEq (RHist (cutLaw (1 / 4)) T)], N ≤ T →
+      ∃ z a cl z' a',
+        VoteEq (voteOn (reachTree (cutLaw (1 / 4)) T) (fun n => nodeList n.1) id
+          canonicalInstitutionalState (raiseRule 150 200) (cutLaw (1 / 4)) yearF (1 / 10000)
+          fun _ => c) plain z a ∧
+        VoteEq (voteOn (reachTree (cutLaw (1 / 4)) T) (fun n => nodeList n.1) id
+          canonicalInstitutionalState (amend (raiseRule 150 200) noLevy []) (cutLaw (1 / 4)) yearF
+          (1 / 10000) cl) plain z' a' ∧
+        (∀ j, worth (voteOn (reachTree (cutLaw (1 / 4)) T) (fun n => nodeList n.1) id
+            canonicalInstitutionalState (amend (raiseRule 150 200) noLevy []) (cutLaw (1 / 4)) yearF
+            (1 / 10000) cl) z' a' j
+          < worth (voteOn (reachTree (cutLaw (1 / 4)) T) (fun n => nodeList n.1) id
+            canonicalInstitutionalState (raiseRule 150 200) (cutLaw (1 / 4)) yearF (1 / 10000)
+            fun _ => c) z a j) ∧
+        ∀ (β : ℝ), 0 ≤ β → β < 1 →
+          (Nonempty (MarkovGovernance.MixedStationaryVotingEquilibrium
+            (fun _ : Bool => yearF.rule.weights yearF.x0) (fun _ => yearF.rule.quota) not
+            (fun s j => if s then worth (voteOn (reachTree (cutLaw (1 / 4)) T)
+                (fun n => nodeList n.1) id canonicalInstitutionalState (raiseRule 150 200)
+                (cutLaw (1 / 4)) yearF (1 / 10000) fun _ => c) z a j
+              else worth (voteOn (reachTree (cutLaw (1 / 4)) T) (fun n => nodeList n.1) id
+                canonicalInstitutionalState (amend (raiseRule 150 200) noLevy []) (cutLaw (1 / 4))
+                yearF (1 / 10000) cl) z' a' j) β)) ∧
+          ∀ E : MarkovGovernance.MixedStationaryVotingEquilibrium
+            (fun _ : Bool => yearF.rule.weights yearF.x0) (fun _ => yearF.rule.quota) not
+            (fun s j => if s then worth (voteOn (reachTree (cutLaw (1 / 4)) T)
+                (fun n => nodeList n.1) id canonicalInstitutionalState (raiseRule 150 200)
+                (cutLaw (1 / 4)) yearF (1 / 10000) fun _ => c) z a j
+              else worth (voteOn (reachTree (cutLaw (1 / 4)) T) (fun n => nodeList n.1) id
+                canonicalInstitutionalState (amend (raiseRule 150 200) noLevy []) (cutLaw (1 / 4))
+                yearF (1 / 10000) cl) z' a' j) β, E.p true = 0 ∧ E.p false = 1 := by
+  have hv := canonical_institutional_viability
+  have hag : scarceP.α + scarceP.γ < 1 := by norm_num [scarceP, ordP]
+  obtain ⟨m0, M, c, N, -, -, -, h4, h⟩ := levy_worth_more yearF_base (u := 1 / 10000)
+    (by norm_num) 1 (fixedL_pow scarceP_regular hag) yearF_patient
+  refine ⟨c, N, h4, fun T _ _ hT => ?_⟩
+  have hP0 := cutLaw_nonneg quarter0 quarter1
+  obtain ⟨⟨z, a, e1, e2⟩, e3⟩ := h Disturbance id canonicalInstitutionalState (raiseRule 150 200)
+    (cutLaw (1 / 4)) T hT hv (by decide) hP0 (cutLaw_sum _) (fun n => by
+      have hl : (levyAt id canonicalInstitutionalState (raiseRule 150 200) (nodeList n.1) : ℝ)
+          ≤ 200 := by
+        exact_mod_cast raise_le _ _
+      linarith) (raise_row hv fun h s hr _ => wit_le _ hr)
+  obtain ⟨_, _, c', _, _, _, _, h'⟩ := votes_chain_from_primitives yearF_base (u := 1 / 10000)
+    (by norm_num) (T + 1)
+  obtain ⟨z', a', g1, -, g3⟩ := h' Disturbance id canonicalInstitutionalState
+    (amend (raiseRule 150 200) noLevy []) (cutLaw (1 / 4)) T hv hP0 (cutLaw_sum _) (fun n => by
+      rw [noLevy_at List.nil_suffix]; norm_num)
+    fun n => (row_le_rank _ _ n).trans (Nat.succ_le_succ (Nat.lt_succ_iff.1 n.1.1.isLt))
+  have h5 := e3 z a e1 e2 _ z' a' g1 fun n => (g3 n).1
+  refine ⟨z, a, _, z', a', e1, g1, h5, fun β hβ hβ1 => ⟨?_, fun E => ?_⟩⟩
+  · set pay : Bool → Fin 2 → ℝ := fun s j => if s then worth (voteOn (reachTree (cutLaw (1 / 4)) T)
+        (fun n => nodeList n.1) id canonicalInstitutionalState (raiseRule 150 200)
+        (cutLaw (1 / 4)) yearF (1 / 10000) fun _ => c) z a j
+      else worth (voteOn (reachTree (cutLaw (1 / 4)) T) (fun n => nodeList n.1) id
+        canonicalInstitutionalState (amend (raiseRule 150 200) noLevy []) (cutLaw (1 / 4))
+        yearF (1 / 10000) fun _ => c') z' a' j with hpay
+    have hB : ∀ s j, |pay s j| ≤ ∑ s, ∑ j, |pay s j| := fun s j =>
+      (single_le_sum (f := fun j => |pay s j|) (fun _ _ => abs_nonneg _) (mem_univ j)).trans
+        (single_le_sum (f := fun s => ∑ j, |pay s j|)
+          (fun _ _ => sum_nonneg fun _ _ => abs_nonneg _) (mem_univ s))
+    exact MarkovGovernance.mixed_stationary_equilibrium_exists
+      (fun _ i => yearF.rule.weights_nonneg _ yearF_base.x0_nonneg i) (fun _ => yearF_base.quota)
+      hβ hβ1 _ (sum_nonneg fun _ _ => sum_nonneg fun _ _ => abs_nonneg _) hB
+  · have hq : yearF.rule.quota < 1 := by
+      show (1 / 2 : ℝ) < 1; norm_num
+    have hw : 0 < ∑ i, yearF.rule.weights yearF.x0 i := by
+      show 0 < ∑ i, yearF.x0 i
+      rw [yearF_base.x0_sum]; exact one_pos
+    have := unanimous_vote hβ hβ1 (fun _ => hw) (fun _ => hq) (fun i => by simpa using h5 i)
+      (ht := rfl) E
+    exact ⟨this.1, this.2 rfl⟩
+
+end Numbers
 
 end CompleteLoopAmendValue
