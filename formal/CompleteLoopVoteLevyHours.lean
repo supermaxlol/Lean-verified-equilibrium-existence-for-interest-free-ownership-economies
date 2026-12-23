@@ -190,7 +190,7 @@ theorem continuousOn_nodeRes (hK : 0 < K) (hC : 0 < C) (hlam : 0 ≤ lam)
       (lam := lam) (s := s) (x := x) (ell := ell) (invest := invest) H hK hC
       (mul_nonneg (by linarith [hs.2, hhi]) hlam)
       (lt_of_le_of_lt
-        (mul_le_mul_of_nonneg_right (by linarith [hs.1]) hlam) hroom)).symm
+        (mul_le_mul_of_nonneg_right (by linarith [hs.1]) hlam) hroom))
 
 end Continuity
 
