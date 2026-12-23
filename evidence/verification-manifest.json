@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 1931,
-  "audited_endpoints": 20083,
+  "module_count": 1932,
+  "audited_endpoints": 20118,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -42319,6 +42319,52 @@
         "CompleteLoopHoursTree.yearH_rent",
         "CompleteLoopHoursTree.hours_tree_witness",
         "CompleteLoopHoursTree.levy_too_large_NEGATIVE"
+      ],
+      "lint_warnings": 0
+    },
+    "CompleteLoopHoursVote": {
+      "stage": "LOOP",
+      "title": "COMPLETE_LOOP_HOURS_VOTE",
+      "source": "formal/CompleteLoopHoursVote.lean",
+      "source_sha256": "c67564b20b0151d94cc65623208057b59e032dcf1b066fcedd77f4e4b64e7446",
+      "audit_log": "evidence/axioms/CompleteLoopHoursVote.txt",
+      "audit_log_sha256": "d80f09f6bb0d2ac4c354084b96fcc8e8733c68129ca5ca48cc5cdf764e1b080f",
+      "audited_declarations": [
+        "CompleteLoopHoursVote.one_side",
+        "CompleteLoopHoursVote.two_income_unbeaten",
+        "CompleteLoopHoursVote.split_dom",
+        "CompleteLoopHoursVote.incomes_cont",
+        "CompleteLoopHoursVote.split_vote_unbeaten",
+        "CompleteLoopHoursVote.payS_path",
+        "CompleteLoopHoursVote.plan_scales",
+        "CompleteLoopHoursVote.crra_strict",
+        "CompleteLoopHoursVote.utility_ranks",
+        "CompleteLoopHoursVote.vote_ranks_utility",
+        "CompleteLoopHoursVote.power_peak",
+        "CompleteLoopHoursVote.binds_all",
+        "CompleteLoopHoursVote.YM_power",
+        "CompleteLoopHoursVote.owner_best_split",
+        "CompleteLoopHoursVote.wroom",
+        "CompleteLoopHoursVote.wrent",
+        "CompleteLoopHoursVote.wcap",
+        "CompleteLoopHoursVote.wslack",
+        "CompleteLoopHoursVote.two_peaks",
+        "CompleteLoopHoursVote.witV_reg",
+        "CompleteLoopHoursVote.wC_pos",
+        "CompleteLoopHoursVote.ell_wit",
+        "CompleteLoopHoursVote.wbind",
+        "CompleteLoopHoursVote.wpoint",
+        "CompleteLoopHoursVote.wrent_point",
+        "CompleteLoopHoursVote.wowner",
+        "CompleteLoopHoursVote.wtop",
+        "CompleteLoopHoursVote.vote_inc",
+        "CompleteLoopHoursVote.vote_R",
+        "CompleteLoopHoursVote.vote_hyp",
+        "CompleteLoopHoursVote.wpay_owner",
+        "CompleteLoopHoursVote.dec_iff",
+        "CompleteLoopHoursVote.quarter_unbeaten_iff",
+        "CompleteLoopHoursVote.vote_witness",
+        "CompleteLoopHoursVote.low_quota_NEGATIVE"
       ],
       "lint_warnings": 0
     }
