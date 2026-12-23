@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Author: Shehzad Ahmed
 -/
 import CompleteLoopVoteTreeCut
+import CompleteLoopVoteTreeOwners
 import CompleteLoopVoteNode
 import CompleteLoopRepairSurge
 import CompleteLoopAmend
@@ -40,14 +41,17 @@ the voting economy under a levy rule `f` on the tree of all shock histories is
 - PROVED `risk_witness`: the yearly economy with chosen hours, votes by
   claims, the tight rule and a cut with chance `1/4` after every history; the
   history that starts with a cut is a closed node.
+- PROVED `owner_risk_witness`: the same with one household that owns all claims
+  at the start and never works.
 - NEGATIVE `no_means_inf_NEGATIVE`: a household with neither labour nor claims
   leaves no vote equilibrium with no last date.
 
 ## Limits
 
-- Every household has some labour (`hℓ`). Owners who never work are covered
-  for finite lengths only; `no_means_inf_NEGATIVE` refutes only the case with
-  no means at all.
+- A household that never works needs `β (1 - δ) ^ (1 - σ) < 1` (`hj`), so that
+  living off its claims at the worst return is worth a finite amount. Whether
+  this can be dropped is **OPEN**; `no_means_inf_NEGATIVE` refutes only the
+  case with no means at all.
 - The rule that refills needs a bound on surges along every history.
 - A shock nobody forecast and plans made anew are not joined here.
 -/
@@ -113,12 +117,14 @@ structure Complete [Fintype St] (e : St → Disturbance) (x0 : InstitutionalStat
 /-- **The complete loop with no last date, for any levy rule (PROVED).** Take a
 levy rule whose levies cost at most `lbar` of output and whose closures come at
 most `k` in a row, chances that are positive at every history and add up, and
-households that each have some labour. Then there is a vote equilibrium with no
+households that each have some labour, or never work and have
+`β (1 - δ) ^ (1 - σ) < 1`. Then there is a vote equilibrium with no
 last date in which the chain holds at every node, output is used up by named
 uses at every node, and the settlement holds between each node and the next.
 Capital stays in `[m0, M]` and capacity in `[cT, ch]`. -/
 theorem complete_no_last_date [Fintype St] [DecidableEq St] [Nonempty St] [Nonempty I]
-    (b : VoteBase D lbar) (hℓ : ∀ j, 0 < D.ℓ j) (hu : 0 ≤ u) (hx0 : InstitutionalViability x0)
+    (b : VoteBase D lbar) (hj : ∀ j, 0 < D.ℓ j ∨ D.P.β j * (1 - D.P.δ) ^ (1 - D.σ j) < 1)
+    (hu : 0 ≤ u) (hx0 : InstitutionalViability x0)
     (hP : ∀ h s, 0 < P h s) (hP1 : ∀ h, ∑ s, P h s = 1)
     (hlev : ∀ n : IHist St, (levyAt e x0 f (ihl n) : ℝ) * u ≤ lbar)
     (hrow : ∀ n, row (itree St) (fun n => switchAt e x0 f (ihl n)) n ≤ k) :
@@ -126,7 +132,7 @@ theorem complete_no_last_date [Fintype St] [DecidableEq St] [Nonempty St] [Nonem
       Complete e x0 f P D u cT z a ∧ (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧
       (∀ n, cT ≤ z n 1 ∧ z n 1 ≤ ch) := by
   obtain ⟨m0, M, cT, ch, z, a, h1, h2, hv, hband, hcap, hfull, hzB⟩ :=
-    vote_equilibrium_no_last_date (W := onTree e x0 f P D u) b (onTree_ok hu hP hP1 hlev hrow) hℓ
+    vote_equilibrium_no_last_date (W := onTree e x0 f P D u) b (onTree_ok hu hP hP1 hlev hrow) hj
   set V := voteOn (itree St) ihl e x0 f P D u fun _ => cT
   have hK : ∀ n, 0 < kN V plain z n := fun n => by
     show 0 < kN ((onTree e x0 f P D u).full cT) plain z n
@@ -193,7 +199,8 @@ theorem raise_row_inf (hP : ∀ h s, 0 < P h s) (hx0 : InstitutionalViability x0
 two after a failure. The complete loop holds with no last date, and the
 institution's stock is one administration while open and zero after a failure. -/
 theorem tight_no_last_date [Fintype St] [DecidableEq St] [Nonempty St] [Nonempty I]
-    (b : VoteBase D lbar) (hℓ : ∀ j, 0 < D.ℓ j) (hu : 0 ≤ u) (hx0 : InstitutionalViability x0)
+    (b : VoteBase D lbar) (hj : ∀ j, 0 < D.ℓ j ∨ D.P.β j * (1 - D.P.δ) ^ (1 - D.σ j) < 1)
+    (hu : 0 ≤ u) (hx0 : InstitutionalViability x0)
     (hb : x0.budget ≤ adminCost x0) (hs : ∀ s, e s ≠ Disturbance.costSurge)
     (hP : ∀ h s, 0 < P h s) (hP1 : ∀ h, ∑ s, P h s = 1) (hlev : 2 * adminCost x0 * u ≤ lbar) :
     ∃ (m0 M cT ch : ℝ) (z : Plan (IHist St)) (a : I → IHist St → ℝ), 0 < m0 ∧ 0 < cT ∧
@@ -209,7 +216,7 @@ theorem tight_no_last_date [Fintype St] [DecidableEq St] [Nonempty St] [Nonempty
       unfold levyAt tightRule raiseRule
       split_ifs <;> omega
     exact_mod_cast this
-  obtain ⟨m0, M, cT, ch, z, a, h1, h2, hc, h3, h4⟩ := complete_no_last_date (k := 1) b hℓ hu hx0 hP
+  obtain ⟨m0, M, cT, ch, z, a, h1, h2, hc, h3, h4⟩ := complete_no_last_date (k := 1) b hj hu hx0 hP
     hP1 hl (raise_row_inf hP hx0 fun h s _ hc => ((tight_stock hx0 hb hs h).2.2.2 s).2 hc)
   exact ⟨m0, M, cT, ch, z, a, h1, h2, hc, h3, h4, fun h =>
     ⟨(tight_stock hx0 hb hs h).2.1, (tight_stock hx0 hb hs h).2.2.1⟩⟩
@@ -218,14 +225,15 @@ theorem tight_no_last_date [Fintype St] [DecidableEq St] [Nonempty St] [Nonempty
 at most `N` surges in costs come along any history, the complete loop holds with
 no last date. -/
 theorem refill_no_last_date [Fintype St] [DecidableEq St] [Nonempty St] [Nonempty I]
-    (b : VoteBase D lbar) (hℓ : ∀ j, 0 < D.ℓ j) (hu : 0 ≤ u) (hx0 : InstitutionalViability x0)
+    (b : VoteBase D lbar) (hj : ∀ j, 0 < D.ℓ j ∨ D.P.β j * (1 - D.P.δ) ^ (1 - D.σ j) < 1)
+    (hu : 0 ≤ u) (hx0 : InstitutionalViability x0)
     {R N : ℕ} (hb : x0.budget ≤ adminCost x0 + R) (hN : ∀ n : IHist St, CompleteLoopRepairSurge.surgesIn e (ihl n) ≤ N)
     (hP : ∀ h s, 0 < P h s) (hP1 : ∀ h, ∑ s, P h s = 1)
     (hlev : ((2 ^ (N + 1) * adminCost x0 + R : ℕ) : ℝ) * u ≤ lbar) :
     ∃ (m0 M cT ch : ℝ) (z : Plan (IHist St)) (a : I → IHist St → ℝ), 0 < m0 ∧ 0 < cT ∧
       Complete e x0 (CompleteLoopRepairSurge.refill R) P D u cT z a ∧
       (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧ (∀ n, cT ≤ z n 1 ∧ z n 1 ≤ ch) := by
-  refine complete_no_last_date (k := N + 1) b hℓ hu hx0 hP hP1 (fun n => ?_) fun n =>
+  refine complete_no_last_date (k := N + 1) b hj hu hx0 hP hP1 (fun n => ?_) fun n =>
     (CompleteLoopRepairSurge.refill_row (infinite_follows hP) hx0 hb n).trans (by
       have := hN n; omega)
   have h1 := CompleteLoopRepairSurge.refill_le (e := e) (x0 := x0) (R := R) (hN n)
@@ -279,7 +287,8 @@ rule the procedure can produce levies at most `hi` and raises at least two
 administrations when the stock runs short, and no surge in costs comes, the
 complete loop holds with no last date under the amended rule. -/
 theorem amended_no_last_date [Fintype St] [DecidableEq St] [Nonempty St] [Nonempty I]
-    (b : VoteBase D lbar) (hℓ : ∀ j, 0 < D.ℓ j) (hu : 0 ≤ u) (hx0 : InstitutionalViability x0)
+    (b : VoteBase D lbar) (hj : ∀ j, 0 < D.ℓ j ∨ D.P.β j * (1 - D.P.δ) ^ (1 - D.σ j) < 1)
+    (hu : 0 ≤ u) (hx0 : InstitutionalViability x0)
     {A : Procedure St} {f0 : LevyRule St} {hi : ℕ}
     (hs : ∀ s, e s ≠ Disturbance.costSurge) (h0 : f0 ∈ Keeps (adminCost x0) hi)
     (hA : ∀ h x, ∀ g ∈ Keeps (adminCost x0) hi, A h x g ∈ Keeps (adminCost x0) hi)
@@ -287,7 +296,7 @@ theorem amended_no_last_date [Fintype St] [DecidableEq St] [Nonempty St] [Nonemp
     ∃ (m0 M cT ch : ℝ) (z : Plan (IHist St)) (a : I → IHist St → ℝ), 0 < m0 ∧ 0 < cT ∧
       Complete e x0 (amended e x0 A f0) P D u cT z a ∧
       (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧ (∀ n, cT ≤ z n 1 ∧ z n 1 ≤ ch) := by
-  refine complete_no_last_date (k := 1) b hℓ hu hx0 hP hP1 (fun n => ?_)
+  refine complete_no_last_date (k := 1) b hj hu hx0 hP hP1 (fun n => ?_)
     (amended_row_inf hP hx0 (fun h s _ => hs s) h0 hA)
   have h1 : levyAt e x0 (amended e x0 A f0) (ihl n) ≤ hi := by
     rw [amended_levy]
@@ -339,11 +348,31 @@ theorem risk_witness : ∃ (m0 M cT ch : ℝ) (z : Plan (IHist Bool)) (a : Fin 2
     fun j => div_pos (CompleteLoopHours.eff_pos yearG_base.hreg (by fin_cases j <;> norm_num [yearG]))
       (CompleteLoopHours.Th_pos yearG_base.hreg)
   obtain ⟨m0, M, cT, ch, z, a, h1, h2, hc, h3, h4, -⟩ := tight_no_last_date (St := Bool) (e := shock)
-    (x0 := canonicalInstitutionalState) (P := cutP) (u := 1 / 10000) hb hℓ (by norm_num)
+    (x0 := canonicalInstitutionalState) (P := cutP) (u := 1 / 10000) hb (fun j => Or.inl (hℓ j)) (by norm_num)
     canonical_institutional_viability canonical_tight.1 (fun s => by cases s <;> decide)
     (fun _ s => by cases s <;> norm_num [cutP]) (fun _ => by norm_num [cutP])
     (by rw [canonical_tight.2]; norm_num)
   exact ⟨m0, M, cT, ch, z, a, h1, h2, hc, h3, h4, complete_hours yearG_base hc, first_cut_inf⟩
+
+open CompleteLoopVoteTreeOwners in
+/-- **Witness: an owner who never works, with real risk (PROVED).** The same
+economy, but the second household owns all claims at the start and has no
+labour. It consumes at every history, although the first household alone earns
+wages and a cut may come at any date. -/
+theorem owner_risk_witness : ∃ (m0 M cT ch : ℝ) (z : Plan (IHist Bool))
+    (a : Fin 2 → IHist Bool → ℝ), 0 < m0 ∧ 0 < cT ∧
+    Complete shock canonicalInstitutionalState (tightRule canonicalInstitutionalState) cutP
+      (hoursD ownG ![0, 1] (1 / 5) 100 0 1 VotingRulesOnMenu.majorityRule) (1 / 10000) cT z a ∧
+    (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧ (∀ n, cT ≤ z n 1 ∧ z n 1 ≤ ch) ∧
+    (hoursD ownG ![0, 1] (1 / 5) 100 0 1 VotingRulesOnMenu.majorityRule).ℓ 1 = 0 := by
+  have hb := hours_base ownG_base
+  obtain ⟨m0, M, cT, ch, z, a, h1, h2, hc, h3, h4, -⟩ := tight_no_last_date (St := Bool) (e := shock)
+    (x0 := canonicalInstitutionalState) (P := cutP) (u := 1 / 10000) hb owner_or_worker
+    (by norm_num)
+    canonical_institutional_viability canonical_tight.1 (fun s => by cases s <;> decide)
+    (fun _ s => by cases s <;> norm_num [cutP]) (fun _ => by norm_num [cutP])
+    (by rw [canonical_tight.2]; norm_num)
+  exact ⟨m0, M, cT, ch, z, a, h1, h2, hc, h3, h4, owner_idle⟩
 
 end Witness
 
@@ -353,9 +382,8 @@ end Witness
 household has no labour and starts with no claims, the voting economy with no
 last date has no vote equilibrium, under any levies, closures, chances and
 least capacity: at the first node it has nothing to consume. This refutes the
-headline with the condition on means dropped altogether. It does not refute it
-for owners who never work but hold claims; that case is open with no last date
-and proved for finite lengths in `CompleteLoopVoteTreeOwners`. -/
+headline with the condition on means dropped altogether. Owners who never work
+but hold claims are covered by `owner_risk_witness`. -/
 theorem no_means_inf_NEGATIVE [Fintype St] {W : VInf St I κ J} {j : I} (hℓ : W.ℓ j = 0)
     (hx : W.x0 j = 0) : ¬ ∃ c z a, W.VoteEq c z a := by
   rintro ⟨c, z, a, hv⟩

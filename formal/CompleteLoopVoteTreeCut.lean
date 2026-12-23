@@ -32,8 +32,8 @@ plans are `VInf.Alloc`; the ballots use the original `ySplit` and `yInv`.
 - PROVED `owner_no_last_date_witness`: the year economy with chosen hours in
   which one household owns all claims at the start and cannot work, with a levy
   of 1% of output.
-- NEGATIVE `no_means_inf_NEGATIVE`: a household with neither labour nor claims
-  leaves no vote equilibrium.
+- The NEGATIVE is `CompleteLoopVoteTreeJoin.no_means_inf_NEGATIVE`: a household
+  with neither labour nor claims leaves no vote equilibrium.
 - The steps, each PROVED:
   - `cut_ok`, `votes_consumption_floor`: every cut of the tree at date `T` has a
     vote equilibrium, with bounds that do not depend on `T`.
@@ -1939,6 +1939,28 @@ theorem oW_ok : InfOK oW (1 / 50) 0 where
   pr_root := fun _ => rfl
   pr_sum := fun _ => by simp [oW]
 
+/-- The owner has no labour at all. -/
+theorem owner_idle : (hoursD ownG ![0, 1] (1 / 5) 100 0 1 VotingRulesOnMenu.majorityRule).ℓ 1 = 0 := by
+  show CompleteLoopHours.ell ownG 1 = 0
+  have h0 : CompleteLoopHours.eff ownG 1 = 0 := by
+    unfold CompleteLoopHours.eff
+    show (0 : ℝ) * _ = 0
+    rw [zero_mul]
+  unfold CompleteLoopHours.ell
+  rw [h0, zero_div]
+
+/-- The first household works, and the owner is impatient enough. -/
+theorem owner_or_worker (j : Fin 2) :
+    0 < (hoursD ownG ![0, 1] (1 / 5) 100 0 1 VotingRulesOnMenu.majorityRule).ℓ j ∨
+      ownG.P.β j * (1 - ownG.P.δ) ^ (1 - ownG.σ j) < 1 := by
+  fin_cases j
+  · left
+    have h1 := (hours_base ownG_base).ℓ_sum
+    rw [Fin.sum_univ_two, owner_idle] at h1
+    show 0 < (hoursD ownG ![0, 1] (1 / 5) 100 0 1 VotingRulesOnMenu.majorityRule).ℓ 0
+    linarith
+  · exact Or.inr owner_patience
+
 /-- **Witness: an owner who never works, with no last date (PROVED).** The
 yearly economy with chosen hours has a vote equilibrium on the infinite line of
 dates. The owner has no labour at all and consumes at every date, and the
@@ -1947,46 +1969,9 @@ theorem owner_no_last_date_witness : ∃ (m0 M cT : ℝ) (z : Plan (IHist Unit))
     (a : Fin 2 → IHist Unit → ℝ), 0 < m0 ∧ 0 < cT ∧ oW.VoteEq cT z a ∧
       (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧ oW.ℓ 1 = 0 ∧
       ∀ n, 0 < cN (oW.house cT) (oW.r cT z) (oW.y cT z) 1 (a 1) n := by
-  have h1 : oW.ℓ 1 = 0 := by
-    show CompleteLoopHours.ell ownG 1 = 0
-    have h0 : CompleteLoopHours.eff ownG 1 = 0 := by
-      unfold CompleteLoopHours.eff
-      show (0 : ℝ) * _ = 0
-      rw [zero_mul]
-    unfold CompleteLoopHours.ell
-    rw [h0, zero_div]
-  have h0 : 0 < oW.ℓ 0 := by
-    have h2 : oW.ℓ 0 + oW.ℓ 1 = 1 := by
-      have := (hours_base ownG_base).ℓ_sum
-      rwa [Fin.sum_univ_two] at this
-    linarith
   obtain ⟨m0, M, cT, ch, z, a, e1, e2, e3, e4, -⟩ := vote_equilibrium_no_last_date (W := oW)
-    (hours_base ownG_base) oW_ok fun j => by
-      fin_cases j
-      · exact Or.inl h0
-      · exact Or.inr owner_patience
-  exact ⟨m0, M, cT, z, a, e1, e2, e3, e4, h1, e3.pos 1⟩
-
-/-- **NEGATIVE: neither labour nor claims (PROVED).** If a household has no
-labour and starts with no claims, there is no vote equilibrium with no last
-date, whatever the tree and the least capacity. It has nothing to consume at
-the first date. -/
-theorem no_means_inf_NEGATIVE {S I κ J : Type*} [Fintype S] [Fintype I] [DecidableEq I]
-    [Fintype κ] [Fintype J] {W : VInf S I κ J} {j : I} (hℓ : W.ℓ j = 0) (hx : W.x0 j = 0) (c : ℝ) :
-    ¬ ∃ z a, W.VoteEq c z a := by
-  rintro ⟨z, a, hv⟩
-  set n : IHist S := ⟨0, Fin.elim0⟩
-  have h1 := hv.pos j n
-  have h2 := (hv.limits j n).1
-  have h3 : ain (W.house c) j (a j) n = 0 := by
-    show W.x0 j * W.P.K0 = 0
-    rw [hx, zero_mul]
-  have h4 : W.y c z j n = 0 := by
-    show W.ℓ j * _ = 0
-    rw [hℓ, zero_mul]
-  unfold cN at h1
-  rw [h3, h4] at h1
-  linarith
+    (hours_base ownG_base) oW_ok owner_or_worker
+  exact ⟨m0, M, cT, z, a, e1, e2, e3, e4, owner_idle, e3.pos 1⟩
 
 end Witness
 
