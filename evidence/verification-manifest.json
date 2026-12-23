@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 1964,
-  "audited_endpoints": 20906,
+  "module_count": 1968,
+  "audited_endpoints": 20958,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -43505,6 +43505,102 @@
         "CompleteLoopRepairReserve.reserve_choice",
         "CompleteLoopRepairReserve.reserve_witness",
         "CompleteLoopRepairReserve.infinite_reserve_witness"
+      ],
+      "lint_warnings": 0
+    },
+    "CompleteLoopAmend": {
+      "stage": "LOOP",
+      "title": "The loop under a levy rule that is rewritten along the way",
+      "source": "formal/CompleteLoopAmend.lean",
+      "source_sha256": "fcdd1ab1350538b55f9f3b71785561acc1ff4a47c0e6e05ac4fc69ecaa54a82d",
+      "audit_log": "evidence/axioms/CompleteLoopAmend.txt",
+      "audit_log_sha256": "ce11e47469967f1f17d1a3a2132b4661dcc9c830b19e06ba7be624685cee69b3",
+      "audited_declarations": [
+        "CompleteLoopAmend.amended_state",
+        "CompleteLoopAmend.amended_levy",
+        "CompleteLoopAmend.law_mem",
+        "CompleteLoopAmend.admin_same",
+        "CompleteLoopAmend.repair_le",
+        "CompleteLoopAmend.amended_row",
+        "CompleteLoopAmend.amended_loop",
+        "CompleteLoopAmend.amended_loop_keeps",
+        "CompleteLoopAmend.amend_state",
+        "CompleteLoopAmend.amend_state_self",
+        "CompleteLoopAmend.noLevy_closes",
+        "CompleteLoopAmend.reach_on",
+        "CompleteLoopAmend.noLevy_capital",
+        "CompleteLoopAmend.end_levy_NEGATIVE",
+        "CompleteLoopAmend.cutBack_keeps",
+        "CompleteLoopAmend.rewrite_witness"
+      ],
+      "lint_warnings": 0
+    },
+    "CompleteLoopAmendMotion": {
+      "stage": "LOOP",
+      "title": "A challenge to the levy rule when voters look at their own dues",
+      "source": "formal/CompleteLoopAmendMotion.lean",
+      "source_sha256": "e0b04526764d0ffd121e2efb2235b9afa563a0769fd5f4062a3e5f4215908015",
+      "audit_log": "evidence/axioms/CompleteLoopAmendMotion.txt",
+      "audit_log_sha256": "0ee492dd602d1f5220e213a5999c60cb96e2250e7380a64b7829d6bf29bb95af",
+      "audited_declarations": [
+        "CompleteLoopAmendMotion.owes_eq",
+        "CompleteLoopAmendMotion.ain_first",
+        "CompleteLoopAmendMotion.ain_next",
+        "CompleteLoopAmendMotion.share_nonneg",
+        "CompleteLoopAmendMotion.motion_gain_le",
+        "CompleteLoopAmendMotion.free_gate",
+        "CompleteLoopAmendMotion.amend_off",
+        "CompleteLoopAmendMotion.noLevy_at",
+        "CompleteLoopAmendMotion.last_levy_falls",
+        "CompleteLoopAmendMotion.payers_decide",
+        "CompleteLoopAmendMotion.last_levy_falls_claims",
+        "CompleteLoopAmendMotion.tight_levy_falls",
+        "CompleteLoopAmendMotion.no_claims_NEGATIVE",
+        "CompleteLoopAmendMotion.arrears_NEGATIVE",
+        "CompleteLoopAmendMotion.no_levy_stands"
+      ],
+      "lint_warnings": 0
+    },
+    "CompleteLoopAmendValue": {
+      "stage": "LOOP",
+      "title": "A challenge to the levy rule when voters see the whole economy",
+      "source": "formal/CompleteLoopAmendValue.lean",
+      "source_sha256": "ffb00e1af2db239965c0f19e455d3c939f43b0859ec1964863360d161ed22ad4",
+      "audit_log": "evidence/axioms/CompleteLoopAmendValue.txt",
+      "audit_log_sha256": "9b768d39dbbfa494b35346b20076aca7bb0f4ddf8dcd7a6e3981490867fc4620",
+      "audited_declarations": [
+        "CompleteLoopAmendValue.worth_eq",
+        "CompleteLoopAmendValue.best_loss_le",
+        "CompleteLoopAmendValue.level_sum",
+        "CompleteLoopAmendValue.later_sum",
+        "CompleteLoopAmendValue.cons_le",
+        "CompleteLoopAmendValue.noLevy_loss_ge",
+        "CompleteLoopAmendValue.levy_worth_more",
+        "CompleteLoopAmendValue.one_date_cons",
+        "CompleteLoopAmendValue.one_date_NEGATIVE",
+        "CompleteLoopAmendValue.unanimous_vote",
+        "CompleteLoopAmendValue.ending_never_carries",
+        "CompleteLoopAmendValue.closed_agenda_NEGATIVE",
+        "CompleteLoopAmendValue.fixedL_pow",
+        "CompleteLoopAmendValue.yearF_base",
+        "CompleteLoopAmendValue.yearF_patient",
+        "CompleteLoopAmendValue.levy_seen_witness"
+      ],
+      "lint_warnings": 0
+    },
+    "CompleteLoopAmendFloor": {
+      "stage": "LOOP",
+      "title": "A floor under every allowed levy rule and the right to leave",
+      "source": "formal/CompleteLoopAmendFloor.lean",
+      "source_sha256": "3bcdf11fb495f02d2a0eeb083a077daead57cf4606c4ea3436c42476b2e287df",
+      "audit_log": "evidence/axioms/CompleteLoopAmendFloor.txt",
+      "audit_log_sha256": "265d15713828569900f06cd00cfe33f108fd9c719b81d37645b7dabdfbc158c5",
+      "audited_declarations": [
+        "CompleteLoopAmendFloor.floor_under_any_rule",
+        "CompleteLoopAmendFloor.floor_NEGATIVE",
+        "CompleteLoopAmendFloor.exit_always",
+        "CompleteLoopAmendFloor.exit_consumes",
+        "CompleteLoopAmendFloor.shut_gate_NEGATIVE"
       ],
       "lint_warnings": 0
     }
