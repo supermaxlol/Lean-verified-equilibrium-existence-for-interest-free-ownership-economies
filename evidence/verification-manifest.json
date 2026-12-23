@@ -42437,7 +42437,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_HOURS_TREE",
       "source": "formal/CompleteLoopHoursTree.lean",
-      "source_sha256": "fff7c2b8dd16b4799c4489d0a98d511133737154a6da3efd13bf5bb54b90700f",
+      "source_sha256": "eb5f4cc6a8f8c6067b752bf9d537d498f5da64f4be86f411d727b3a105dd88d7",
       "audit_log": "evidence/axioms/CompleteLoopHoursTree.txt",
       "audit_log_sha256": "87cd113ad1b5287f9e6155fc02d7844c3e849f17b6d79c5c1611f558d6945f2e",
       "audited_declarations": [
