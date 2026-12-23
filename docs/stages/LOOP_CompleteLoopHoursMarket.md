@@ -14,8 +14,12 @@ rent, the net wage and each household's hours are functions of `(K, C, τ)`.
 | `split_room` | In the votes the wage levy is `(1 - s) λ` for a split `s`. The votes' standing conditions give the room this market needs. |
 | `NM_contOn`, `YM_contOn`, `rentM_contOn`, `wM_contOn`, `hM_contOn`, `netPay_contOn`, `workCost_contOn` | Labour, output, rent, the net wage, hours, net pay and the cost of work are jointly continuous in `(K, C, τ)`. |
 | `levy_moves_hours` | A higher rate lowers that date's labour, output and every worker's hours, and never raises rent. |
-| `dated_levy_moves_its_date` | With the same capital and capacity, raising the rate at one date lowers hours at that date and leaves every other date as it was. |
+| `dated_levy_moves_its_date` | With capital and capacity held fixed at every date, raising the rate at one date lowers hours at that date. The other dates are unchanged by construction. In equilibrium the levy moves saving, so later capital and later hours move too. |
 | `capacity_mono` | More capacity never lowers labour or output. |
+| `retM_strictAnti`, `resM_props` | The return `α Y/K + 1 - δ` falls strictly with capital. Households' resources net of the cost of work are positive and rise strictly with capital. |
+| `retR_strictAnti`, `retR_slack` | The return with compute rent paid to claims, `(α Y + rent + (1-δ) K)/K`, also falls strictly with capital, across the level at which capacity starts to bind. With slack capacity the two returns agree. |
+| `retR_bounds` | Bounds on that return on the same box of inputs. |
+| `YM_corners`, `retM_corners`, `rentM_corners` | Bounds on output, the return and rent for every capital in `[m, M]`, capacity in `[Clo, Chi]` and levy rate in `[τlo, τhi]`. Output and the return lie between their values at two corners of that box. |
 | `market_witness` | One economy at capital one. Capacity `16`, rate `1/8`: labour `1`, output `12`, no rent. Capacity `1/128`, rate `1/8`: capacity binds, labour `1/4`, output `3/4`, rent `21/64`. Capacity `16`, rate `15/64`: labour `1/4`, output `6`. |
 | `one_rate_for_all_dates_NEGATIVE` | Drop the date's own rate: hours chosen at one rate are strictly worse than the date's own at another rate, for every household that can work. |
 
