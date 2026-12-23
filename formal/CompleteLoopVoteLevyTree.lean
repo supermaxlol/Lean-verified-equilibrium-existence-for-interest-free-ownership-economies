@@ -55,9 +55,14 @@ the end of this header.
 namespace CompleteLoopVoteLevyTree
 
 open Finset
-open CompleteLoopHours CompleteLoopHoursMarket CompleteLoopVoteHours
-  CompleteLoopVoteLevyHours CompleteLoopVoteMarket CompleteLoopVoteTree
-  CompleteLoopTree CompleteLoopVoteTreeHouse CrraGeneralSigma
+open DatedJointExistence InstitutionalAccessControl EndogenousLoopClosure
+  CompleteLoopProduction CompleteLoopRationed CompleteLoopJoins CompleteLoopTree
+  CompleteLoopRepairRisk CompleteLoopRepairTree CompleteLoopHours
+  CompleteLoopHoursMarket CompleteLoopVoteHours CompleteLoopVoteLevyHours
+  CompleteLoopNodeRange CompleteLoopVoteEconomy CompleteLoopVoteMarket
+  CompleteLoopVoteTreeHouse CompleteLoopVoteTree CompleteLoopVoteTreeChain
+  CompleteLoopVoteTreeRange CompleteLoopVoteTreeWitness CompleteLoopTreeRangeWitness
+  CompleteLoopRepairEquilibrium CrraGeneralSigma
 
 variable {I κ J Nd : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J]
 
