@@ -202,6 +202,7 @@ def Gains (j : I) (n : Nd) (r : Nd → ℝ) (y y' : I → Nd → ℝ) : Prop :=
     uN (frame V fun j => crraUtility (V.σ j)) (V.σ j) r y j (a j)
       < uN (frame V fun j => crraUtility (V.σ j)) (V.σ j) r y' j b
 
+omit [Fintype Nd] in
 open Classical in
 /-- Incomes when the split at node `n` becomes `τ`: each household's part of
 the levy there changes. -/
@@ -209,6 +210,7 @@ noncomputable def ySplit (n : Nd) (τ : ℝ) (j : I) (k : Nd) : ℝ :=
   (nums V ρ z).2 j k
     + if k = n then (τ - z n 2) * (V.lam n * yN V ρ z n) * (V.ℓ j - xN V ρ z a n j) else 0
 
+omit [Fintype Nd] in
 /-- Household `j`'s income from output and rent at node `k`, if capacity
 there were `C`. -/
 noncomputable def incN (j : I) (k : Nd) (C : ℝ) : ℝ :=
@@ -216,10 +218,12 @@ noncomputable def incN (j : I) (k : Nd) (C : ℝ) : ℝ :=
       + V.prod.rn C (kN V ρ z k))
     + V.ℓ j * ((V.prod.ω - (1 - z k 2) * V.lam k) * V.prod.Y C (kN V ρ z k))
 
+omit [Fintype Nd] in
 /-- Capacity carried out of `n` when the investment share there is `θ`. -/
 noncomputable def capTh (n : Nd) (θ : ℝ) : ℝ :=
   (1 - V.dc) * cap V z n + spN V ρ z n θ / V.bc
 
+omit [Fintype Nd] in
 open Classical in
 /-- Incomes when the investment share at node `n` becomes `θ`: the owners of
 claims pay for it there, and incomes at the next nodes move with capacity. -/
