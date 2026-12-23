@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 1920,
-  "audited_endpoints": 19582,
+  "module_count": 1921,
+  "audited_endpoints": 19613,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -41697,6 +41697,48 @@
         "CompleteLoopHoursMarket.witM_point",
         "CompleteLoopHoursMarket.witM_compute",
         "CompleteLoopHoursMarket.market_witness"
+      ],
+      "lint_warnings": 0
+    },
+    "CompleteLoopHoursBlock": {
+      "stage": "LOOP",
+      "title": "COMPLETE_LOOP_HOURS_BLOCK",
+      "source": "formal/CompleteLoopHoursBlock.lean",
+      "source_sha256": "2de03aae54ec597177bd25ca65fadd8131c903ff71cb6115ec32c2d1664f6e5f",
+      "audit_log": "evidence/axioms/CompleteLoopHoursBlock.txt",
+      "audit_log_sha256": "c3e5a8b033a1cf079e95b252dc6cd63eed5d01d4bd07ab3cf9ed2ec10021f8ce",
+      "audited_declarations": [
+        "CompleteLoopHoursBlock.joint_plan_best",
+        "CompleteLoopHoursBlock.Yt_pos",
+        "CompleteLoopHoursBlock.capInc_pos",
+        "CompleteLoopHoursBlock.netInc_pos",
+        "CompleteLoopHoursBlock.blk_hyp",
+        "CompleteLoopHoursBlock.reg_at",
+        "CompleteLoopHoursBlock.pay_eq",
+        "CompleteLoopHoursBlock.cost_eq",
+        "CompleteLoopHoursBlock.share_netInc",
+        "CompleteLoopHoursBlock.wage_levy",
+        "CompleteLoopHoursBlock.res_wage",
+        "CompleteLoopHoursBlock.hours_join",
+        "CompleteLoopHoursBlock.join_exists",
+        "CompleteLoopHoursBlock.join_no_borrowing",
+        "CompleteLoopHoursBlock.YM_chain",
+        "CompleteLoopHoursBlock.hours_chain_is_join",
+        "CompleteLoopHoursBlock.sOpt_const",
+        "CompleteLoopHoursBlock.Bt_const",
+        "CompleteLoopHoursBlock.u_const",
+        "CompleteLoopHoursBlock.witB_reg",
+        "CompleteLoopHoursBlock.wit_market",
+        "CompleteLoopHoursBlock.wit_inc",
+        "CompleteLoopHoursBlock.wit_R",
+        "CompleteLoopHoursBlock.wit_a",
+        "CompleteLoopHoursBlock.wit_hyp",
+        "CompleteLoopHoursBlock.wit_phi",
+        "CompleteLoopHoursBlock.join_witness",
+        "CompleteLoopHoursBlock.neg_inc",
+        "CompleteLoopHoursBlock.neg_R",
+        "CompleteLoopHoursBlock.neg_hyp",
+        "CompleteLoopHoursBlock.capital_not_held_NEGATIVE"
       ],
       "lint_warnings": 0
     }
