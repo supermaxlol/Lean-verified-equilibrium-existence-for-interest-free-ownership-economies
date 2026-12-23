@@ -1135,9 +1135,9 @@ theorem infinite_witness :
 
 /-! ## NEGATIVE: the summed weights cannot be dropped
 
-With weight one at every date in place of `(1/2)^t`, the same witness keeps
-every other condition and has finite equilibria at every date, but no plan
-has a convergent value: each date adds at most `-1`. -/
+With weight one at every date in place of `(1/2)^t`, no plan has a
+convergent value: each date adds at most `-1`. That this economy keeps the
+other conditions and has finite equilibria is not proved here. -/
 
 /-- The witness with no discounting. -/
 noncomputable def wU : TreeEcon (IHist Unit) Unit := { wI with π := fun _ _ => 1 }
