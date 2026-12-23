@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 1936,
-  "audited_endpoints": 20234,
+  "module_count": 1937,
+  "audited_endpoints": 20266,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -42489,7 +42489,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_TREE_FAMILY",
       "source": "formal/CompleteLoopTreeFamily.lean",
-      "source_sha256": "c417a0660402bf6e3f76ad3f212990e26fb50bd441886ab23281660cf89b65f5",
+      "source_sha256": "992368badd545a490eb04d4b7c29c16ece9134e7730e63d9d5080ff640b4ada0",
       "audit_log": "evidence/axioms/CompleteLoopTreeFamily.txt",
       "audit_log_sha256": "b1d9c559cc9cdcbb3eecfdf07483803582538bd743485a75f3a75bdfe73faecc",
       "audited_declarations": [
@@ -42525,6 +42525,49 @@
         "CompleteLoopTreeFamily.wF_feq",
         "CompleteLoopTreeFamily.family_witness",
         "CompleteLoopTreeFamily.unbounded_votes_NEGATIVE"
+      ],
+      "lint_warnings": 0
+    },
+    "CompleteLoopTreeGain": {
+      "stage": "LOOP",
+      "title": "COMPLETE_LOOP_TREE_GAIN",
+      "source": "formal/CompleteLoopTreeGain.lean",
+      "source_sha256": "77476deca10b29bbe3ab84bd90ee892440b6606698b7e565a49551fa393caf41",
+      "audit_log": "evidence/axioms/CompleteLoopTreeGain.txt",
+      "audit_log_sha256": "28f08d84a60c3a36422d8fad5fdf6213c7a3663c90889fa7f99ede9ff8c9c9e8",
+      "audited_declarations": [
+        "CompleteLoopTreeGain.ain_mix",
+        "CompleteLoopTreeGain.cns_up",
+        "CompleteLoopTreeGain.cns_mix",
+        "CompleteLoopTreeGain.mix_feasible_at",
+        "CompleteLoopTreeGain.dsum_add",
+        "CompleteLoopTreeGain.dsum_stop",
+        "CompleteLoopTreeGain.eventually_all_depth",
+        "CompleteLoopTreeGain.gain_bound",
+        "CompleteLoopTreeGain.ipar_r0",
+        "CompleteLoopTreeGain.ipar_one",
+        "CompleteLoopTreeGain.ipar_ge_one",
+        "CompleteLoopTreeGain.dsum_two",
+        "CompleteLoopTreeGain.dsum_one",
+        "CompleteLoopTreeGain.g_sg",
+        "CompleteLoopTreeGain.gdu_cont",
+        "CompleteLoopTreeGain.g_cns",
+        "CompleteLoopTreeGain.g_cap",
+        "CompleteLoopTreeGain.g_ain_r0",
+        "CompleteLoopTreeGain.g_ain_one",
+        "CompleteLoopTreeGain.g_ain_nonneg",
+        "CompleteLoopTreeGain.ga_cns",
+        "CompleteLoopTreeGain.ga_feasible",
+        "CompleteLoopTreeGain.ga_pos",
+        "CompleteLoopTreeGain.g_u_at",
+        "CompleteLoopTreeGain.two_bound",
+        "CompleteLoopTreeGain.ga_best",
+        "CompleteLoopTreeGain.gain_witness",
+        "CompleteLoopTreeGain.dIco_congr_on",
+        "CompleteLoopTreeGain.gb_cns",
+        "CompleteLoopTreeGain.gb_feasible",
+        "CompleteLoopTreeGain.gb_pos",
+        "CompleteLoopTreeGain.gain_NEGATIVE"
       ],
       "lint_warnings": 0
     }

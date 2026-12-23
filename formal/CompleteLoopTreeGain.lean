@@ -8,7 +8,39 @@ import CompleteLoopTreeInfinite
 /-!
 # What a finite change in incomes can gain, on the infinite tree
 
-Work in progress.
+A vote changes household incomes at one node and its children. To go from
+the slope form of the votes to "no coalition gains" on the tree with no last
+date, one needs a bound on what a household can gain from a finite change in
+its incomes, in the catching-up sense. This is that bound.
+
+## Results
+
+- PROVED `gain_bound`: let `a` be feasible with positive consumption and
+  catch up with every feasible plan with positive consumption. Raise the
+  household's income by `g`, zero from depth `N0` on, and where `g n > 0`
+  let the closure limit not depend on income (`κ n` is `0` or `1`). Then
+  every feasible plan with positive consumption in the new economy is worth,
+  from some depth on, at most `a`'s value plus `Σ π(n) u'(c_a(n)) g(n)` plus
+  any `ε > 0`. Utility needs only a supergradient `u'`, continuous at `a`'s
+  consumption where income changes. The proof mixes the rival with `a` by a
+  small weight `t`, uses `a`'s catching up against the mixture at `tε`, and
+  lets `t` fall to zero; no transversality condition is used.
+- PROVED `gain_witness`: the bound applies to an explicit economy on the
+  line tree when the root's income falls by `1/10`.
+- NEGATIVE `gain_NEGATIVE`: drop the condition on `κ` where income rises. In
+  the same economy half of wealth can be carried at the root, the best plan
+  carries all it may, and raising the root's income by `1/10` lets a rival
+  gain `18/11` from the second date on, above the bound `2/5` plus `1`. The
+  rise in income also raises what may be carried, and that is worth more
+  than its value at marginal utility.
+
+## Gaps, named
+
+- Only incomes change here; a vote that also moves the return on claims at
+  a node is not covered.
+- The household's capital profile and returns are held fixed; prices do not
+  respond to the change.
+- The join to the votes' slopes in the limit is the next step.
 -/
 
 namespace CompleteLoopTreeGain
@@ -289,7 +321,7 @@ theorem ipar_one (n : IHist Unit) (h : n.1 = 1) : ipar n = some r0 := by
 theorem ipar_ge_one (n : IHist Unit) (h : 2 ≤ n.1) : ∃ m, ipar n = some m ∧ 1 ≤ m.1 := by
   refine ⟨⟨n.1 - 1, fun i => n.2 (Fin.castLE (Nat.sub_le _ _) i)⟩, ?_, by simp only; omega⟩
   unfold ipar
-  rw [if_neg (by omega)]
+  simp only [show ¬ n.1 = 0 by omega, ↓reduceIte]
 
 theorem dsum_two (f : IHist Unit → ℝ) : dsum 2 f = f r0 + f n1 := by
   unfold dsum r0 n1
@@ -342,7 +374,7 @@ theorem gdu_cont : ContinuousAt gdu (1 / 2) := by
     (continuousAt_id.pow 2).inv₀ (by norm_num)
   refine h.congr ?_
   filter_upwards [Iio_mem_nhds (by norm_num : (1 / 2 : ℝ) < 1)] with c hc
-  unfold gdu; rw [if_pos (show c < 1 from hc)]
+  unfold gdu; simp only [show c < 1 from hc, ↓reduceIte]
 
 theorem g_cns (X p : IHist Unit → ℝ) (n : IHist Unit) :
     cnsA gE X () p n = ain gE () p n + (if n.1 = 1 then 0 else 1) - p n := by
@@ -440,7 +472,8 @@ theorem ga_best (X : IHist Unit → ℝ) (b : IHist Unit → ℝ) (hb : Feasible
   have hdeep : dIco 2 N (fun n => gE.π () n * gE.u () (cnsA gE X () b n))
       ≤ dIco 2 N (fun n => gE.π () n * gE.u () (cnsA gE X () ga n)) :=
     dIco_mono_on fun n hn _ => by
-      rw [ga_cns, if_neg (by omega)]
+      rw [ga_cns]
+      simp only [show ¬ n.1 ≤ 1 by omega, ↓reduceIte]
       have hp : (0 : ℝ) < gE.π () n := by show (0 : ℝ) < if n.1 = 1 then 8 else 1; split_ifs <;> norm_num
       show gE.π () n * -max _ 1 ≤ gE.π () n * -max (1 : ℝ)⁻¹ 1
       rw [g_u_at 1 le_rfl]
@@ -468,6 +501,152 @@ theorem ga_best (X : IHist Unit → ℝ) (b : IHist Unit → ℝ) (hb : Feasible
   norm_num
   linarith
 
+/-- **Witness (PROVED).** The gain bound applies to the example when the
+root's income falls by `1/10`. -/
+theorem gain_witness (X : IHist Unit → ℝ) (b : IHist Unit → ℝ)
+    (hb : Feasible (incomeUp gE () fun n => if n.1 = 0 then -(1 / 10) else 0) X () b)
+    (hbpos : ∀ n, 0 < cnsA (incomeUp gE () fun n => if n.1 = 0 then -(1 / 10) else 0) X () b n) :
+    ∀ ε > 0, ∀ᶠ N in atTop,
+      valN (incomeUp gE () fun n => if n.1 = 0 then -(1 / 10) else 0) X () b N
+        ≤ valN gE X () ga N + dsum 1 (fun n => gE.π () n
+          * (gdu (cnsA gE X () ga n) * (if n.1 = 0 then -(1 / 10) else 0))) + ε :=
+  gain_bound (fun n => by show (0 : ℝ) < if n.1 = 1 then 8 else 1; split_ifs <;> norm_num)
+    (fun n => by show (0 : ℝ) ≤ if n.1 = 0 then 1 / 2 else 1; split_ifs <;> norm_num)
+    (fun c hc x hx => g_sg c hc x hx)
+    (fun n hn => by rw [ga_cns]; simp only [show n.1 ≤ 1 by omega, ↓reduceIte]; exact gdu_cont)
+    (fun n hn => by simp only [show ¬ n.1 = 0 by omega, ↓reduceIte])
+    (fun n hg => by split_ifs at hg <;> norm_num at hg)
+    (ga_feasible X) (ga_pos X)
+    (fun b hb hbpos ε hε => (eventually_ge_atTop 2).mono fun N hN =>
+      (ga_best X b hb hbpos N hN).trans (le_add_of_nonneg_right hε.le))
+    hb hbpos
+
+theorem dIco_congr_on {S : Type*} [Fintype S] {f g : IHist S → ℝ} {N M : ℕ}
+    (h : ∀ n : IHist S, N ≤ n.1 → n.1 < M → f n = g n) : dIco N M f = dIco N M g :=
+  le_antisymm (dIco_mono_on fun n h1 h2 => (h n h1 h2).le)
+    (dIco_mono_on fun n h1 h2 => (h n h1 h2).ge)
+
+/-- The rival: carry `11/20` out of the root, nothing after. -/
+noncomputable def gb (n : IHist Unit) : ℝ := if n.1 = 0 then 11 / 20 else 0
+
+/-- The rise in the root's income. -/
+noncomputable def gup (n : IHist Unit) : ℝ := if n.1 = 0 then 1 / 10 else 0
+
+theorem gb_cns (X : IHist Unit → ℝ) (n : IHist Unit) :
+    cnsA (incomeUp gE () gup) X () gb n = if n.1 ≤ 1 then 11 / 20 else 1 := by
+  rw [cns_up, g_cns]
+  rcases Nat.lt_or_ge n.1 2 with h | h
+  · rcases Nat.lt_succ_iff.1 h |>.lt_or_eq with h0 | h1
+    · have h0' : n.1 = 0 := by omega
+      have : n = r0 := Sigma.ext h0' (by apply Function.hfunext (by simp [h0', r0]); intro _ _ _; exact heq_of_eq (Subsingleton.elim _ _))
+      subst this
+      rw [g_ain_r0]; unfold gb gup r0; norm_num
+    · rw [g_ain_one _ n h1]; unfold gb gup r0; simp [h1]
+  · obtain ⟨m, hm, hm1⟩ := ipar_ge_one n h
+    have e : ain gE () gb n = gb m := by
+      unfold ain
+      rw [show gE.tr.par n = ipar n from rfl, hm]
+    rw [e]; unfold gb gup
+    simp only [show ¬ m.1 = 0 by omega, show ¬ n.1 = 1 by omega, show ¬ n.1 = 0 by omega,
+      show ¬ n.1 ≤ 1 by omega, ↓reduceIte]
+    norm_num
+
+theorem gb_feasible (X : IHist Unit → ℝ) : Feasible (incomeUp gE () gup) X () gb := fun n => by
+  have hg0 : ∀ q, 0 ≤ gb q := fun q => by unfold gb; split_ifs <;> norm_num
+  refine ⟨hg0 n, ?_⟩
+  have hx := g_ain_nonneg hg0 n
+  have hcap : capA (incomeUp gE () gup) X () gb n = min ((if n.1 = 0 then 1 / 2 else 1)
+      * (1 * ain gE () gb n + ((if n.1 = 1 then 0 else 1) + gup n))
+      + (1 - (if n.1 = 0 then 1 / 2 else 1)) * (1 - 1) * ain gE () gb n)
+      (1 * ain gE () gb n + ((if n.1 = 1 then 0 else 1) + gup n)) := by
+    show min (_ * (1 * ain gE () gb n + ((if n.1 = 1 then 0 else 1) + if () = () then gup n else 0))
+      + _) (1 * ain gE () gb n + ((if n.1 = 1 then 0 else 1) + if () = () then gup n else 0)) = _
+    simp only [ite_true]
+    rfl
+  rw [hcap]
+  by_cases h0 : n.1 = 0
+  · have : n = r0 := Sigma.ext h0 (by apply Function.hfunext (by simp [h0, r0]); intro _ _ _; exact heq_of_eq (Subsingleton.elim _ _))
+    subst this
+    rw [g_ain_r0]; unfold gb gup r0; norm_num
+  · have hz : gb n = 0 := by unfold gb; simp only [h0, ↓reduceIte]
+    have hu : gup n = 0 := by unfold gup; simp only [h0, ↓reduceIte]
+    rw [hz, hu]
+    simp only [h0, ↓reduceIte]
+    split_ifs <;> refine le_min ?_ ?_ <;> nlinarith
+
+theorem gb_pos (X : IHist Unit → ℝ) (n : IHist Unit) :
+    0 < cnsA (incomeUp gE () gup) X () gb n := by
+  rw [gb_cns]; split_ifs <;> norm_num
+
+/-- **NEGATIVE: drop the condition that the closure limit does not depend on
+income where income rises.** At the root of the example half of wealth can
+be carried (`κ = 1/2`), the plan `ga` carries the most it may, and it is the
+best plan in the catching-up sense. Raise the root's income by `1/10`. The
+rival `gb` carries `11/20`: it gains `18/11` from the second date on, more
+than the bound `2/5` plus `1`. Every other condition of `gain_bound` holds. -/
+theorem gain_NEGATIVE (X : IHist Unit → ℝ) :
+    gE.κ r0 = 1 / 2 ∧ 0 < gup r0 ∧ Feasible (incomeUp gE () gup) X () gb ∧
+    (∀ n, 0 < cnsA (incomeUp gE () gup) X () gb n) ∧
+    ¬ ∀ ε > 0, ∀ᶠ N in atTop, valN (incomeUp gE () gup) X () gb N
+      ≤ valN gE X () ga N + dsum 1 (fun n => gE.π () n * (gdu (cnsA gE X () ga n) * gup n)) + ε := by
+  refine ⟨by simp [gE, r0], by simp [gup, r0], gb_feasible X, gb_pos X, fun h => ?_⟩
+  obtain ⟨N, hN, hN2⟩ := ((h 1 one_pos).and (eventually_ge_atTop 2)).exists
+  have hbnd : dsum 1 (fun n => gE.π () n * (gdu (cnsA gE X () ga n) * gup n)) = 2 / 5 := by
+    rw [dsum_one, ga_cns]
+    simp only [gE, gdu, gup, r0]
+    norm_num
+  have hdeep : dIco 2 N (fun n => (incomeUp gE () gup).π () n
+        * (incomeUp gE () gup).u () (cnsA (incomeUp gE () gup) X () gb n))
+      = dIco 2 N (fun n => gE.π () n * gE.u () (cnsA gE X () ga n)) :=
+    dIco_congr_on fun n h1 _ => by
+      rw [gb_cns, ga_cns]
+      simp only [show ¬ n.1 ≤ 1 by omega, ↓reduceIte]
+  unfold valN at hN
+  rw [dsum_split hN2, dsum_split hN2, dsum_two, dsum_two, hdeep, hbnd, gb_cns, gb_cns, ga_cns,
+    ga_cns] at hN
+  have q0 : gE.π () r0 = 1 := by simp [gE, r0]
+  have q1 : gE.π () n1 = 8 := by simp [gE, n1]
+  have d0 : r0.1 ≤ 1 := by simp [r0]
+  have d1 : n1.1 ≤ 1 := by simp [n1]
+  have ub : gE.u () (11 / 20) = -(20 / 11) := by
+    show -max (11 / 20 : ℝ)⁻¹ 1 = _; norm_num
+  have ua : gE.u () (1 / 2) = -2 := by
+    show -max (1 / 2 : ℝ)⁻¹ 1 = _; norm_num
+  simp only [d0, d1, ↓reduceIte, q0, q1, ua] at hN
+  linarith
 end Example
 
 end CompleteLoopTreeGain
+
+#print axioms CompleteLoopTreeGain.ain_mix
+#print axioms CompleteLoopTreeGain.cns_up
+#print axioms CompleteLoopTreeGain.cns_mix
+#print axioms CompleteLoopTreeGain.mix_feasible_at
+#print axioms CompleteLoopTreeGain.dsum_add
+#print axioms CompleteLoopTreeGain.dsum_stop
+#print axioms CompleteLoopTreeGain.eventually_all_depth
+#print axioms CompleteLoopTreeGain.gain_bound
+#print axioms CompleteLoopTreeGain.ipar_r0
+#print axioms CompleteLoopTreeGain.ipar_one
+#print axioms CompleteLoopTreeGain.ipar_ge_one
+#print axioms CompleteLoopTreeGain.dsum_two
+#print axioms CompleteLoopTreeGain.dsum_one
+#print axioms CompleteLoopTreeGain.g_sg
+#print axioms CompleteLoopTreeGain.gdu_cont
+#print axioms CompleteLoopTreeGain.g_cns
+#print axioms CompleteLoopTreeGain.g_cap
+#print axioms CompleteLoopTreeGain.g_ain_r0
+#print axioms CompleteLoopTreeGain.g_ain_one
+#print axioms CompleteLoopTreeGain.g_ain_nonneg
+#print axioms CompleteLoopTreeGain.ga_cns
+#print axioms CompleteLoopTreeGain.ga_feasible
+#print axioms CompleteLoopTreeGain.ga_pos
+#print axioms CompleteLoopTreeGain.g_u_at
+#print axioms CompleteLoopTreeGain.two_bound
+#print axioms CompleteLoopTreeGain.ga_best
+#print axioms CompleteLoopTreeGain.gain_witness
+#print axioms CompleteLoopTreeGain.dIco_congr_on
+#print axioms CompleteLoopTreeGain.gb_cns
+#print axioms CompleteLoopTreeGain.gb_feasible
+#print axioms CompleteLoopTreeGain.gb_pos
+#print axioms CompleteLoopTreeGain.gain_NEGATIVE
