@@ -183,6 +183,7 @@ theorem nums_plain {z : Plan Nd}
   have hw : wgN V (hold ψ M) z = wgN V plain z := by funext n; unfold wgN; rw [hy]
   unfold nums; rw [ek, hc, hw]
 
+omit [DecidableEq Nd] in
 /-- In a vote equilibrium in the band, returns are at least what is left after
 depreciation. -/
 theorem return_ge (h : VHypT V lbar M ch ψ) {z : Plan Nd} {a : I → Nd → ℝ}
