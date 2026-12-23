@@ -160,17 +160,571 @@ theorem sum_trunc [Fintype S] (T : ℕ) (f : IHist S → ℝ) :
   rw [Fintype.sum_sigma, ← Fin.sum_univ_eq_sum_range (fun t => ∑ h : Fin t → S, f ⟨t, h⟩)]
   rfl
 
-end CompleteLoopTreeInf
 
-#print axioms CompleteLoopTreeInf.ext_emb
-#print axioms CompleteLoopTreeInf.emb_par
-#print axioms CompleteLoopTreeInf.trunc_par
-#print axioms CompleteLoopTreeInf.Epar
-#print axioms CompleteLoopTreeInf.Kof_trunc
-#print axioms CompleteLoopTreeInf.ain_trunc
-#print axioms CompleteLoopTreeInf.Vof_trunc
-#print axioms CompleteLoopTreeInf.capOf_trunc
-#print axioms CompleteLoopTreeInf.cnsA_trunc
-#print axioms CompleteLoopTreeInf.capA_trunc
-#print axioms CompleteLoopTreeInf.acl_trunc
-#print axioms CompleteLoopTreeInf.sum_trunc
+
+/-! ## Sums to a depth -/
+
+section DSum
+
+variable [Fintype S]
+
+/-- The sum over histories with length in `[N, M)`. -/
+noncomputable def dIco (N M : ℕ) (f : IHist S → ℝ) : ℝ :=
+  ∑ t ∈ Ico N M, ∑ h : Fin t → S, f ⟨t, h⟩
+
+theorem dsum_split {N M : ℕ} (h : N ≤ M) (f : IHist S → ℝ) :
+    dsum M f = dsum N f + dIco N M f := by
+  unfold dsum dIco
+  exact (Finset.sum_range_add_sum_Ico _ h).symm
+
+theorem dsum_mono {f : IHist S → ℝ} (hf : ∀ n, 0 ≤ f n) : Monotone fun N => dsum N f := by
+  intro N M h
+  simp only
+  rw [dsum_split h]
+  have : 0 ≤ dIco N M f := Finset.sum_nonneg fun t _ => Finset.sum_nonneg fun h _ => hf _
+  linarith
+
+theorem dsum_le_lim {f : IHist S → ℝ} (hf : ∀ n, 0 ≤ f n) {P : ℝ}
+    (hP : Tendsto (fun N => dsum N f) atTop (𝓝 P)) (N : ℕ) : dsum N f ≤ P :=
+  (dsum_mono hf).ge_of_tendsto hP N
+
+theorem dIco_le {f : IHist S → ℝ} (hf : ∀ n, 0 ≤ f n) {P : ℝ}
+    (hP : Tendsto (fun N => dsum N f) atTop (𝓝 P)) {N M : ℕ} (h : N ≤ M) :
+    dIco N M f ≤ P - dsum N f := by
+  have := dsum_le_lim hf hP M
+  rw [dsum_split h] at this
+  linarith
+
+theorem dIco_mono {f g : IHist S → ℝ} (hfg : ∀ n, f n ≤ g n) (N M : ℕ) :
+    dIco N M f ≤ dIco N M g :=
+  Finset.sum_le_sum fun _ _ => Finset.sum_le_sum fun _ _ => hfg _
+
+theorem dsum_mono' {f g : IHist S → ℝ} (hfg : ∀ n, f n ≤ g n) (N : ℕ) : dsum N f ≤ dsum N g :=
+  Finset.sum_le_sum fun _ _ => Finset.sum_le_sum fun _ _ => hfg _
+
+end DSum
+
+/-! ## The conditions -/
+
+/-- **A finite-date equilibrium** of the economy cut at `T`: plans that are
+feasible and best among feasible plans, with capital at every node equal to
+the claims carried into it. -/
+structure FinEq [Fintype S] [Fintype I] (E : TreeEcon (IHist S) I) (T : ℕ) (δ : ℝ)
+    (Sp : Hist S T → ℝ) (a : I → Hist S T → ℝ) : Prop where
+  feas : ∀ j, Feasible (trunc E T δ) Sp j (a j)
+  opt : ∀ j b, Feasible (trunc E T δ) Sp j b →
+    valA (trunc E T δ) Sp j b ≤ valA (trunc E T δ) Sp j (a j)
+  clear : ∀ n, Sp n = ∑ j, a j n
+
+/-- **The conditions on the infinite economy.** Capital at node `n` is in
+`[m n, Mb n]` with `m n > 0`; the return and income need only be
+continuous there, with the return nonnegative and each household's income
+at least `ybar j n > 0`. Utility is bounded above by `Λ ≥ 0`, increasing
+and continuous on `(0, ∞)`, and runs to minus infinity at zero
+consumption (`low`): this is CRRA with curvature above one. The weights
+and the weighted utility of income are summable over histories. -/
+structure IHyp [Fintype S] [Fintype I] (E : TreeEcon (IHist S) I) (m Mb : IHist S → ℝ)
+    (ybar : I → IHist S → ℝ) (Λ : ℝ) : Prop where
+  tree : E.tr = itree S
+  π_pos : ∀ j n, 0 < E.π j n
+  m_pos : ∀ n, 0 < m n
+  R_cont : ∀ n, ContinuousOn (E.R n) (Set.Icc (m n) (Mb n))
+  y_cont : ∀ j n, ContinuousOn (E.y j n) (Set.Icc (m n) (Mb n))
+  R_nonneg : ∀ n K, K ∈ Set.Icc (m n) (Mb n) → 0 ≤ E.R n K
+  y_ge : ∀ j n K, K ∈ Set.Icc (m n) (Mb n) → ybar j n ≤ E.y j n K
+  ybar_pos : ∀ j n, 0 < ybar j n
+  F0_nonneg : ∀ j, 0 ≤ E.F0 j
+  F0_sum : ∑ j, E.F0 j = E.K0
+  κ_nonneg : ∀ n, 0 ≤ E.κ n
+  κ_le : ∀ n, E.κ n ≤ 1
+  dep_nonneg : 0 ≤ E.dep
+  dep_le : E.dep ≤ 1
+  Λ_nonneg : 0 ≤ Λ
+  u_le : ∀ j c, E.u j c ≤ Λ
+  u_cont : ∀ j, ContinuousOn (E.u j) (Set.Ioi 0)
+  u_mono : ∀ j, MonotoneOn (E.u j) (Set.Ioi 0)
+  low : ∀ j (L : ℝ), ∃ ε > 0, ∀ c, 0 < c → L ≤ E.u j c → ε ≤ c
+  π_sum : ∀ j, ∃ P, Tendsto (fun N => dsum N (E.π j)) atTop (𝓝 P)
+  u_sum : ∀ j, ∃ Q, Tendsto (fun N => dsum N fun n => E.π j n * |E.u j (ybar j n)|) atTop (𝓝 Q)
+
+
+/-! ## The consumption floor -/
+
+/-- The most a household can carry out is never negative. -/
+theorem capOf_nonneg_gen {Nd : Type*} (E' : TreeEcon Nd I) (Sp : Nd → ℝ) (j : I) (n : Nd)
+    {x : ℝ} (hx : 0 ≤ x) (hR : 0 ≤ E'.R n (Kof E' Sp n)) (hy : 0 ≤ E'.y j n (Kof E' Sp n))
+    (hκ0 : 0 ≤ E'.κ n) (hκ1 : E'.κ n ≤ 1) (hd : E'.dep ≤ 1) : 0 ≤ capOf E' Sp j n x := by
+  have hV : 0 ≤ Vof E' Sp j n x := by unfold Vof; positivity
+  unfold capOf
+  refine le_min ?_ hV
+  have h1 := mul_nonneg hκ0 hV
+  have h2 := mul_nonneg (mul_nonneg (by linarith : 0 ≤ 1 - E'.κ n) (by linarith : 0 ≤ 1 - E'.dep)) hx
+  linarith
+
+section Floor
+
+variable [Fintype S] [Fintype I] {E : TreeEcon (IHist S) I} {m Mb : IHist S → ℝ}
+  {ybar : I → IHist S → ℝ} {Λ : ℝ} (H : IHyp E m Mb ybar Λ)
+include H
+
+/-- The limit of the summed weights. -/
+noncomputable def Pw (j : I) : ℝ := Classical.choose (H.π_sum j)
+
+/-- The limit of the summed weighted utility of income. -/
+noncomputable def Qw (j : I) : ℝ := Classical.choose (H.u_sum j)
+
+theorem Pw_spec (j : I) : Tendsto (fun N => dsum N (E.π j)) atTop (𝓝 (Pw H j)) :=
+  Classical.choose_spec (H.π_sum j)
+
+theorem Qw_spec (j : I) :
+    Tendsto (fun N => dsum N fun n => E.π j n * |E.u j (ybar j n)|) atTop (𝓝 (Qw H j)) :=
+  Classical.choose_spec (H.u_sum j)
+
+/-- The floor on consumption at a node, the same at every date. -/
+noncomputable def εf (j : I) (n : IHist S) : ℝ :=
+  Classical.choose (H.low j ((-Qw H j - Λ * Pw H j) / E.π j n))
+
+theorem εf_pos (j : I) (n : IHist S) : 0 < εf H j n :=
+  (Classical.choose_spec (H.low j ((-Qw H j - Λ * Pw H j) / E.π j n))).1
+
+theorem εf_spec (j : I) (n : IHist S) {c : ℝ} (hc : 0 < c)
+    (hL : (-Qw H j - Λ * Pw H j) / E.π j n ≤ E.u j c) : εf H j n ≤ c :=
+  (Classical.choose_spec (H.low j ((-Qw H j - Λ * Pw H j) / E.π j n))).2 c hc hL
+
+variable {T : ℕ} {δ : ℝ} {Sp : Hist S T → ℝ}
+  (hK : ∀ n, Kof (trunc E T δ) Sp n ∈ Set.Icc (m (emb T n)) (Mb (emb T n)))
+include hK
+
+theorem trunc_capOf_nonneg (j : I) (n : Hist S T) {x : ℝ} (hx : 0 ≤ x) :
+    0 ≤ capOf (trunc E T δ) Sp j n x :=
+  capOf_nonneg_gen _ _ j n hx (H.R_nonneg _ _ (hK n))
+    (le_trans (H.ybar_pos j _).le (H.y_ge j _ _ (hK n))) (H.κ_nonneg _) (H.κ_le _) H.dep_le
+
+theorem zero_feasible (j : I) : Feasible (trunc E T δ) Sp j 0 := fun n => by
+  refine ⟨le_rfl, ?_⟩
+  unfold capA
+  refine trunc_capOf_nonneg H hK j n ?_
+  unfold ain
+  rcases (trunc E T δ).tr.par n with _ | p
+  · exact H.F0_nonneg j
+  · exact le_rfl
+
+/-- Under the zero plan a household consumes at least its income floor. -/
+theorem zero_cns_ge (j : I) (n : Hist S T) : ybar j (emb T n) ≤ cnsA (trunc E T δ) Sp j 0 n := by
+  unfold cnsA VA Vof
+  have hx : 0 ≤ ain (trunc E T δ) j 0 n := by
+    unfold ain
+    rcases (trunc E T δ).tr.par n with _ | p
+    · exact H.F0_nonneg j
+    · exact le_rfl
+  have := mul_nonneg (H.R_nonneg _ _ (hK n)) hx
+  have := H.y_ge j _ _ (hK n)
+  simp only [Pi.zero_apply, sub_zero]
+  show ybar j (emb T n) ≤ E.R (emb T n) _ * _ + E.y j (emb T n) _
+  linarith
+
+omit hK in
+/-- The flattened utility is at least the utility of a lower positive level. -/
+theorem uflat_ge (j : I) (hδ : 0 < δ) {c z : ℝ} (hz : 0 < z) (hzc : z ≤ c) :
+    E.u j z ≤ E.u j (max c δ) :=
+  H.u_mono j hz (lt_of_lt_of_le hδ (le_max_right _ _)) (le_trans hzc (le_max_left _ _))
+
+/-- **The floor on flattened utility at every node, the same at every date.** -/
+theorem uflat_floor (hδ : 0 < δ) {a : I → Hist S T → ℝ}
+    (hopt : ∀ j b, Feasible (trunc E T δ) Sp j b →
+      valA (trunc E T δ) Sp j b ≤ valA (trunc E T δ) Sp j (a j)) (j : I) (n : Hist S T) :
+    -Qw H j - Λ * Pw H j ≤ E.π j (emb T n) * E.u j (max (cnsA (trunc E T δ) Sp j (a j) n) δ) := by
+  classical
+  have h0 := hopt j 0 (zero_feasible H hK j)
+  -- the zero plan is worth at least `-Q`
+  have hv0 : -Qw H j ≤ valA (trunc E T δ) Sp j 0 := by
+    have hq := dsum_le_lim (fun n => mul_nonneg (H.π_pos j n).le (abs_nonneg _)) (Qw_spec H j) (T + 1)
+    rw [← sum_trunc] at hq
+    unfold valA
+    rw [← neg_le_neg_iff, neg_neg, ← Finset.sum_neg_distrib]
+    refine le_trans (Finset.sum_le_sum fun n _ => ?_) hq
+    have hu := uflat_ge H j hδ (H.ybar_pos j _) (zero_cns_ge H hK j n)
+    have hp := H.π_pos j (emb T n)
+    show -(E.π j (emb T n) * E.u j (max _ δ)) ≤ E.π j (emb T n) * |E.u j (ybar j (emb T n))|
+    nlinarith [neg_abs_le (E.u j (ybar j (emb T n)))]
+  -- the best plan is worth at most its value at `n` plus `Λ` times the other weights
+  have hvA : valA (trunc E T δ) Sp j (a j)
+      ≤ E.π j (emb T n) * E.u j (max (cnsA (trunc E T δ) Sp j (a j) n) δ) + Λ * Pw H j := by
+    unfold valA
+    rw [← Finset.add_sum_erase _ _ (Finset.mem_univ n)]
+    have hp := dsum_le_lim (fun n => (H.π_pos j n).le) (Pw_spec H j) (T + 1)
+    rw [← sum_trunc] at hp
+    have hrest : ∑ x ∈ Finset.univ.erase n, (trunc E T δ).π j x * (trunc E T δ).u j
+        (cnsA (trunc E T δ) Sp j (a j) x) ≤ Λ * ∑ x : Hist S T, E.π j (emb T x) := by
+      rw [Finset.mul_sum]
+      calc _ ≤ ∑ x ∈ Finset.univ.erase n, Λ * E.π j (emb T x) :=
+            Finset.sum_le_sum fun x _ => by
+              have := H.u_le j (max (cnsA (trunc E T δ) Sp j (a j) x) δ)
+              have hp := H.π_pos j (emb T x)
+              show E.π j (emb T x) * E.u j _ ≤ _
+              nlinarith
+        _ ≤ _ := Finset.sum_le_sum_of_subset_of_nonneg (Finset.erase_subset _ _)
+            fun x _ _ => mul_nonneg H.Λ_nonneg (H.π_pos j _).le
+    have := mul_le_mul_of_nonneg_left hp H.Λ_nonneg
+    show E.π j (emb T n) * E.u j _ + _ ≤ _
+    linarith
+  linarith
+
+/-- **The consumption floor.** Once the utility floor `δ` is below `εf`,
+consumption at node `n` is at least `εf j n`, whatever the date `T`. -/
+theorem cns_floor (hδ : 0 < δ) {a : I → Hist S T → ℝ}
+    (hopt : ∀ j b, Feasible (trunc E T δ) Sp j b →
+      valA (trunc E T δ) Sp j b ≤ valA (trunc E T δ) Sp j (a j)) (j : I) (n : Hist S T)
+    (hsmall : δ < εf H j (emb T n)) : εf H j (emb T n) ≤ cnsA (trunc E T δ) Sp j (a j) n := by
+  have hfl := uflat_floor H hK hδ hopt j n
+  have hp := H.π_pos j (emb T n)
+  have hL : (-Qw H j - Λ * Pw H j) / E.π j (emb T n)
+      ≤ E.u j (max (cnsA (trunc E T δ) Sp j (a j) n) δ) := by
+    rw [div_le_iff₀ hp]; linarith
+  have := εf_spec H j (emb T n) (lt_of_lt_of_le hδ (le_max_right _ _)) hL
+  rcases le_total (cnsA (trunc E T δ) Sp j (a j) n) δ with h | h
+  · rw [max_eq_right h] at this; linarith
+  · rwa [max_eq_left h] at this
+
+end Floor
+
+
+/-! ## The limit, node by node -/
+
+section Limit
+
+/-- A child of a node: add one shock. -/
+noncomputable def chd [Nonempty S] (n : IHist S) : IHist S :=
+  ⟨n.1 + 1, Fin.snoc (α := fun _ => S) n.2 (Classical.arbitrary S)⟩
+
+theorem ipar_chd [Nonempty S] (n : IHist S) : ipar (chd n) = some n := by
+  unfold ipar chd
+  simp only [Nat.add_eq_zero_iff, one_ne_zero, and_false, ↓reduceIte, Option.some.injEq]
+  refine Sigma.ext (by simp) ?_
+  rw [Fin.heq_fun_iff (by simp)]
+  intro i
+  have hi : (i : ℕ) < n.1 := by have := i.2; simp only [Nat.add_sub_cancel] at this; omega
+  simp only [Fin.snoc, Fin.val_castLE, hi, ↓reduceDIte, cast_eq]
+  exact congrArg n.snd (Fin.ext (by simp))
+
+/-- A node of length at most `T` as a node of the cut tree. -/
+def nodeT (T : ℕ) (n : IHist S) (h : n.1 ≤ T) : Hist S T := ⟨⟨n.1, by omega⟩, n.2⟩
+
+theorem emb_nodeT (T : ℕ) (n : IHist S) (h : n.1 ≤ T) : emb T (nodeT T n h) = n := rfl
+
+theorem ext_sum [Fintype I] (T : ℕ) (a : I → Hist S T → ℝ) (n : IHist S) :
+    ext T (fun ν => ∑ j, a j ν) n = ∑ j, ext T (a j) n := by
+  unfold ext; split_ifs <;> simp
+
+variable [Fintype S] [Fintype I] {E : TreeEcon (IHist S) I} {m Mb : IHist S → ℝ}
+  {ybar : I → IHist S → ℝ} {Λ : ℝ} (H : IHyp E m Mb ybar Λ)
+  {δ : ℕ → ℝ} {Sp : ∀ T, Hist S T → ℝ} {a : ∀ T, I → Hist S T → ℝ}
+  (hEq : ∀ T, FinEq E T (δ T) (Sp T) (a T))
+  (hK : ∀ T n, Kof (trunc E T (δ T)) (Sp T) n ∈ Set.Icc (m (emb T n)) (Mb (emb T n)))
+include H hEq hK
+
+omit H hK in
+theorem X_eq (T : ℕ) : ext T (Sp T) = fun n => ∑ j, ext T (a T j) n := by
+  funext n
+  rw [← ext_sum]
+  congr 1
+  funext ν
+  exact (hEq T).clear ν
+
+omit hEq in
+theorem Kof_mem_inf (T : ℕ) (n : IHist S) (h : n.1 ≤ T) :
+    Kof E (ext T (Sp T)) n ∈ Set.Icc (m n) (Mb n) := by
+  have := hK T (nodeT T n h)
+  rwa [Kof_trunc E H.tree, emb_nodeT] at this
+
+omit hEq in
+/-- Capital carried out of a node is capital at its child. -/
+theorem X_le [Nonempty S] (T : ℕ) (n : IHist S) (h : n.1 < T) : ext T (Sp T) n ≤ Mb (chd n) := by
+  have hm := (Kof_mem_inf H hK T (chd n) (by unfold chd; simp only; omega)).2
+  have e : Kof E (ext T (Sp T)) (chd n) = ext T (Sp T) n := by
+    unfold Kof
+    rw [show E.tr.par (chd n) = some n by rw [H.tree]; exact ipar_chd n]
+  rwa [e] at hm
+
+omit H hK in
+theorem A_nonneg (T : ℕ) (j : I) (n : IHist S) : 0 ≤ ext T (a T j) n := by
+  unfold ext; split_ifs
+  · exact ((hEq T).feas j _).1
+  · exact le_rfl
+
+theorem A_le [Nonempty S] (T : ℕ) (j : I) (n : IHist S) (h : n.1 < T) :
+    ext T (a T j) n ≤ Mb (chd n) := by
+  refine le_trans ?_ (X_le H hK T n h)
+  rw [X_eq hEq]
+  show _ ≤ ∑ i, ext T (a T i) n
+  exact Finset.single_le_sum (fun i _ => A_nonneg hEq T i n) (Finset.mem_univ j)
+
+/-- **The node-by-node limit exists** along a subsequence of dates. -/
+theorem limit_exists [Nonempty S] :
+    ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ astar : I → IHist S → ℝ,
+      ∀ j n, Tendsto (fun k => ext (φ k) (a (φ k) j) n) atTop (𝓝 (astar j n)) := by
+  set Z : ℕ → I × IHist S → ℝ := fun T c => if c.2.1 < T then ext T (a T c.1) c.2 else 0
+  set Kset : Set (I × IHist S → ℝ) := Set.pi Set.univ fun c => Set.Icc 0 (Mb (chd c.2))
+  have hKc : IsCompact Kset := isCompact_univ_pi fun _ => isCompact_Icc
+  have hZ : ∀ T, Z T ∈ Kset := fun T c _ => by
+    simp only [Z]
+    split_ifs with h
+    · exact ⟨A_nonneg hEq T c.1 c.2, A_le H hEq hK T c.1 c.2 h⟩
+    · exact ⟨le_rfl, le_trans (A_nonneg hEq (c.2.1 + 1) c.1 c.2)
+        (A_le H hEq hK _ c.1 c.2 (by omega))⟩
+  obtain ⟨z, -, φ, hφ, hlim⟩ := hKc.tendsto_subseq hZ
+  refine ⟨φ, hφ, fun j n => z (j, n), fun j n => ?_⟩
+  have hc := ((continuous_apply (j, n)).tendsto z).comp hlim
+  refine hc.congr' ?_
+  filter_upwards [hφ.tendsto_atTop.eventually_gt_atTop n.1] with k hk
+  simp only [Function.comp, Z, hk, ↓reduceIte]
+
+end Limit
+
+
+/-! ## General tools for the limit -/
+
+section Tools
+
+/-- Incoming claims are not negative when the plan is not. -/
+theorem ain_nonneg_gen {Nd : Type*} (E' : TreeEcon Nd I) (j : I) {p : Nd → ℝ}
+    (hF : 0 ≤ E'.F0 j) (hp : ∀ n, 0 ≤ p n) (n : Nd) : 0 ≤ ain E' j p n := by
+  unfold ain
+  rcases E'.tr.par n with _ | m
+  · exact hF
+  · exact hp m
+
+/-- **Saved fractions give a feasible plan** whenever the limit is never negative. -/
+theorem feasible_acl_gen {Nd : Type*} (E' : TreeEcon Nd I) (S' : Nd → ℝ) (j : I) {s : Nd → ℝ}
+    (hs : s ∈ Frac) (hF : 0 ≤ E'.F0 j) (hcap : ∀ n x, 0 ≤ x → 0 ≤ capOf E' S' j n x) :
+    Feasible E' S' j (acl E' S' j s) := by
+  have hnn : ∀ n, 0 ≤ acl E' S' j s n := fun n => by
+    refine Tree.induction E'.tr (fun n => 0 ≤ acl E' S' j s n) (fun n hn => ?_)
+      (fun n m hnm ih => ?_) n
+    · rw [acl_eq]
+      refine mul_nonneg (hs n (Set.mem_univ n)).1 (hcap n _ ?_)
+      unfold ain; rw [hn]; exact hF
+    · rw [acl_eq]
+      refine mul_nonneg (hs n (Set.mem_univ n)).1 (hcap n _ ?_)
+      unfold ain; rw [hnm]; exact ih
+  intro n
+  refine ⟨hnn n, ?_⟩
+  have hc := hcap n _ (ain_nonneg_gen E' j hF hnn n)
+  rw [acl_eq]
+  unfold capA at hc ⊢
+  have h1 := (hs n (Set.mem_univ n)).2
+  nlinarith
+
+/-- Claims under two sets of fractions agree below depth `N` when the
+fractions agree there. -/
+theorem acl_agree {Nd : Type*} (E' : TreeEcon Nd I) (S' : Nd → ℝ) (j : I) {s s' : Nd → ℝ}
+    (N : ℕ) (hss : ∀ n, E'.tr.rank n < N → s n = s' n) (n : Nd) (hn : E'.tr.rank n < N) :
+    acl E' S' j s n = acl E' S' j s' n := by
+  refine Tree.induction E'.tr (fun n => E'.tr.rank n < N → acl E' S' j s n = acl E' S' j s' n)
+    (fun n hr _ => ?_) (fun n m hnm ih hn => ?_) n hn
+  · rw [acl_eq, acl_eq E' S' j s', hss n (by rw [E'.tr.rank_root n hr]; omega)]
+    unfold capA ain; rw [hr]
+  · have := E'.tr.rank_par n m hnm
+    rw [acl_eq, acl_eq E' S' j s', hss n hn]
+    unfold capA ain; rw [hnm]; simp only; rw [ih (by omega)]
+
+variable [Fintype S]
+
+theorem dsum_tend {α : Type*} {l : Filter α} {f : α → IHist S → ℝ} {g : IHist S → ℝ} {N : ℕ}
+    (h : ∀ n : IHist S, n.1 < N → Tendsto (fun k => f k n) l (𝓝 (g n))) :
+    Tendsto (fun k => dsum N (f k)) l (𝓝 (dsum N g)) := by
+  unfold dsum
+  exact tendsto_finsetSum _ fun t ht => tendsto_finsetSum _ fun h' _ =>
+    h ⟨t, h'⟩ (Finset.mem_range.1 ht)
+
+theorem dIco_mono_on {f g : IHist S → ℝ} {N M : ℕ}
+    (hfg : ∀ n : IHist S, N ≤ n.1 → n.1 < M → f n ≤ g n) : dIco N M f ≤ dIco N M g :=
+  Finset.sum_le_sum fun t ht => Finset.sum_le_sum fun h' _ =>
+    hfg ⟨t, h'⟩ (Finset.mem_Ico.1 ht).1 (Finset.mem_Ico.1 ht).2
+
+theorem dIco_neg (N M : ℕ) (f : IHist S → ℝ) : dIco N M (fun n => -f n) = -dIco N M f := by
+  unfold dIco; simp [Finset.sum_neg_distrib]
+
+theorem dIco_cmul (N M : ℕ) (c : ℝ) (f : IHist S → ℝ) :
+    dIco N M (fun n => c * f n) = c * dIco N M f := by
+  unfold dIco; simp [Finset.mul_sum]
+
+theorem dsum_sub (N : ℕ) (f g : IHist S → ℝ) :
+    dsum N (fun n => f n - g n) = dsum N f - dsum N g := by
+  unfold dsum; simp [Finset.sum_sub_distrib]
+
+theorem dsum_cmul (N : ℕ) (c : ℝ) (f : IHist S → ℝ) :
+    dsum N (fun n => c * f n) = c * dsum N f := by
+  unfold dsum; simp [Finset.mul_sum]
+
+theorem dsum_neg (N : ℕ) (f : IHist S → ℝ) : dsum N (fun n => -f n) = -dsum N f := by
+  unfold dsum; simp [Finset.sum_neg_distrib]
+
+theorem dsum_congr {f g : IHist S → ℝ} {N : ℕ} (h : ∀ n : IHist S, n.1 < N → f n = g n) :
+    dsum N f = dsum N g :=
+  Finset.sum_congr rfl fun t ht => Finset.sum_congr rfl fun h' _ =>
+    h ⟨t, h'⟩ (Finset.mem_range.1 ht)
+
+variable (E : TreeEcon (IHist S) I) (hE : E.tr = itree S)
+include hE
+
+omit [Fintype S] in
+/-- Consumption at a node depends only on the plan at the node and above it. -/
+theorem cnsA_congr (X : IHist S → ℝ) (j : I) {f g : IHist S → ℝ} (n : IHist S)
+    (h : ∀ m : IHist S, m.1 ≤ n.1 → f m = g m) : cnsA E X j f n = cnsA E X j g n := by
+  have hn := h n le_rfl
+  unfold cnsA VA ain
+  rcases hp : E.tr.par n with _ | p
+  · simp only [hn]
+  · have hr := (itree S).rank_par n p (hE ▸ hp)
+    change n.1 = p.1 + 1 at hr
+    simp only [hn, h p (by omega)]
+
+/-- The value of a plan in the cut economy, as a sum to depth `T + 1`. -/
+theorem valA_trunc_eq (T : ℕ) (δ : ℝ) (Sp : Hist S T → ℝ) (j : I) (p : Hist S T → ℝ) :
+    valA (trunc E T δ) Sp j p =
+      dsum (T + 1) fun n => E.π j n * E.u j (max (cnsA E (ext T Sp) j (ext T p) n) δ) := by
+  unfold valA
+  rw [← sum_trunc]
+  refine Finset.sum_congr rfl fun ν _ => ?_
+  rw [cnsA_trunc E hE]
+  rfl
+
+end Tools
+
+
+/-! ## The limit plan -/
+
+/-- Total claims at a node. -/
+def Xstar [Fintype I] (astar : I → IHist S → ℝ) (n : IHist S) : ℝ := ∑ j, astar j n
+
+/-- Incoming claims converge when the plans converge at the parent. -/
+theorem ain_tend {Nd : Type*} (E' : TreeEcon Nd I) (j : I) {pk : ℕ → Nd → ℝ} {p : Nd → ℝ}
+    (n : Nd) (h : ∀ q, E'.tr.par n = some q → Tendsto (fun k => pk k q) atTop (𝓝 (p q))) :
+    Tendsto (fun k => ain E' j (pk k) n) atTop (𝓝 (ain E' j p n)) := by
+  unfold ain
+  rcases hp : E'.tr.par n with _ | q
+  · exact tendsto_const_nhds
+  · exact h q hp
+
+section LimitPlan
+
+variable [Fintype S] [Fintype I] {E : TreeEcon (IHist S) I} {m Mb : IHist S → ℝ}
+  {ybar : I → IHist S → ℝ} {Λ : ℝ} (H : IHyp E m Mb ybar Λ)
+  {δ : ℕ → ℝ} {Sp : ∀ T, Hist S T → ℝ} {a : ∀ T, I → Hist S T → ℝ}
+  (hδ : ∀ T, 0 < δ T) (hδ0 : Tendsto δ atTop (𝓝 0))
+  (hEq : ∀ T, FinEq E T (δ T) (Sp T) (a T))
+  (hK : ∀ T n, Kof (trunc E T (δ T)) (Sp T) n ∈ Set.Icc (m (emb T n)) (Mb (emb T n)))
+  {φ : ℕ → ℕ} (hφ : StrictMono φ) {astar : I → IHist S → ℝ}
+  (hlim : ∀ j n, Tendsto (fun k => ext (φ k) (a (φ k) j) n) atTop (𝓝 (astar j n)))
+include H hδ hδ0 hEq hK hφ hlim
+
+theorem Kof_tend (n : IHist S) :
+    Tendsto (fun k => Kof E (ext (φ k) (Sp (φ k))) n) atTop (𝓝 (Kof E (Xstar astar) n)) := by
+  unfold Kof Xstar
+  rcases E.tr.par n with _ | p
+  · exact tendsto_const_nhds
+  · have e : ∀ k, ext (φ k) (Sp (φ k)) p = ∑ j, ext (φ k) (a (φ k) j) p := fun k => by
+      rw [X_eq hEq]
+    simp only [e]
+    exact tendsto_finsetSum _ fun j _ => hlim j p
+
+theorem Kof_ev (n : IHist S) :
+    ∀ᶠ k in atTop, Kof E (ext (φ k) (Sp (φ k))) n ∈ Set.Icc (m n) (Mb n) :=
+  (hφ.tendsto_atTop.eventually_ge_atTop n.1).mono fun k hk => Kof_mem_inf H hK (φ k) n hk
+
+theorem Kof_star (n : IHist S) : Kof E (Xstar astar) n ∈ Set.Icc (m n) (Mb n) :=
+  isClosed_Icc.mem_of_tendsto (Kof_tend H hδ hδ0 hEq hK hφ hlim n) (Kof_ev H hδ hδ0 hEq hK hφ hlim n)
+
+theorem Vof_tend (j : I) (n : IHist S) {x : ℕ → ℝ} {x0 : ℝ} (hx : Tendsto x atTop (𝓝 x0)) :
+    Tendsto (fun k => Vof E (ext (φ k) (Sp (φ k))) j n (x k)) atTop
+      (𝓝 (Vof E (Xstar astar) j n x0)) := by
+  have hKw : Tendsto (fun k => Kof E (ext (φ k) (Sp (φ k))) n) atTop
+      (𝓝[Set.Icc (m n) (Mb n)] (Kof E (Xstar astar) n)) :=
+    tendsto_nhdsWithin_iff.2 ⟨Kof_tend H hδ hδ0 hEq hK hφ hlim n, Kof_ev H hδ hδ0 hEq hK hφ hlim n⟩
+  have hs := Kof_star H hδ hδ0 hEq hK hφ hlim n
+  have hR := ((H.R_cont n) _ hs).tendsto.comp hKw
+  have hy := ((H.y_cont j n) _ hs).tendsto.comp hKw
+  unfold Vof
+  exact (hR.mul hx).add hy
+
+theorem capOf_tend (j : I) (n : IHist S) {x : ℕ → ℝ} {x0 : ℝ} (hx : Tendsto x atTop (𝓝 x0)) :
+    Tendsto (fun k => capOf E (ext (φ k) (Sp (φ k))) j n (x k)) atTop
+      (𝓝 (capOf E (Xstar astar) j n x0)) := by
+  have hV := Vof_tend H hδ hδ0 hEq hK hφ hlim j n hx
+  unfold capOf
+  exact ((tendsto_const_nhds.mul hV).add (tendsto_const_nhds.mul hx)).min hV
+
+theorem cnsA_tend (j : I) {pk : ℕ → IHist S → ℝ} {p : IHist S → ℝ}
+    (hp : ∀ q, Tendsto (fun k => pk k q) atTop (𝓝 (p q))) (n : IHist S) :
+    Tendsto (fun k => cnsA E (ext (φ k) (Sp (φ k))) j (pk k) n) atTop
+      (𝓝 (cnsA E (Xstar astar) j p n)) := by
+  unfold cnsA VA
+  exact (Vof_tend H hδ hδ0 hEq hK hφ hlim j n (ain_tend E j n fun q _ => hp q)).sub (hp n)
+
+theorem capA_tend (j : I) {pk : ℕ → IHist S → ℝ} {p : IHist S → ℝ}
+    (hp : ∀ q, Tendsto (fun k => pk k q) atTop (𝓝 (p q))) (n : IHist S) :
+    Tendsto (fun k => capA E (ext (φ k) (Sp (φ k))) j (pk k) n) atTop
+      (𝓝 (capA E (Xstar astar) j p n)) := by
+  unfold capA
+  exact capOf_tend H hδ hδ0 hEq hK hφ hlim j n (ain_tend E j n fun q _ => hp q)
+
+/-- Claims under fixed saved fractions converge along the dates. -/
+theorem acl_tend (j : I) (s : IHist S → ℝ) (n : IHist S) :
+    Tendsto (fun k => acl E (ext (φ k) (Sp (φ k))) j s n) atTop
+      (𝓝 (acl E (Xstar astar) j s n)) := by
+  have e : ∀ X n, acl E X j s n = s n * capOf E X j n (ain E j (acl E X j s) n) :=
+    fun X n => acl_eq E X j s n
+  refine Tree.induction E.tr (fun n => Tendsto (fun k => acl E (ext (φ k) (Sp (φ k))) j s n)
+    atTop (𝓝 (acl E (Xstar astar) j s n))) (fun n hn => ?_) (fun n q hnq ih => ?_) n
+  · simp only [e]
+    refine tendsto_const_nhds.mul (capOf_tend H hδ hδ0 hEq hK hφ hlim j n
+      (ain_tend E j n fun q hq => ?_))
+    rw [hn] at hq; cases hq
+  · simp only [e]
+    refine tendsto_const_nhds.mul (capOf_tend H hδ hδ0 hEq hK hφ hlim j n
+      (ain_tend E j n fun q' hq => ?_))
+    rw [hnq] at hq; cases hq; simpa only [e] using ih
+
+/-- Flattened utility converges to true utility at a positive limit. -/
+theorem uflat_tend (j : I) {c : ℕ → ℝ} {c0 : ℝ} (hc : Tendsto c atTop (𝓝 c0)) (hpos : 0 < c0) :
+    Tendsto (fun k => E.u j (max (c k) (δ (φ k)))) atTop (𝓝 (E.u j c0)) := by
+  have hm : Tendsto (fun k => max (c k) (δ (φ k))) atTop (𝓝 (max c0 0)) :=
+    hc.max (hδ0.comp hφ.tendsto_atTop)
+  rw [max_eq_left hpos.le] at hm
+  exact ((H.u_cont j).continuousAt (Ioi_mem_nhds hpos)).tendsto.comp hm
+
+theorem astar_nonneg (j : I) (n : IHist S) : 0 ≤ astar j n :=
+  ge_of_tendsto (hlim j n) (Eventually.of_forall fun k => A_nonneg hEq _ j n)
+
+/-- **The consumption floor holds in the limit.** -/
+theorem astar_floor (j : I) (n : IHist S) : εf H j n ≤ cnsA E (Xstar astar) j (astar j) n := by
+  have hc := cnsA_tend H hδ hδ0 hEq hK hφ hlim j (pk := fun k => ext (φ k) (a (φ k) j))
+    (fun q => hlim j q) n
+  refine ge_of_tendsto hc ?_
+  have hδev : ∀ᶠ k in atTop, δ (φ k) < εf H j n :=
+    (hδ0.comp hφ.tendsto_atTop).eventually (gt_mem_nhds (εf_pos H j n))
+  filter_upwards [hδev, hφ.tendsto_atTop.eventually_ge_atTop n.1] with k h1 h2
+  have := cns_floor H (hK (φ k)) (hδ (φ k)) (hEq (φ k)).opt j (nodeT (φ k) n h2) h1
+  rw [cnsA_trunc E H.tree] at this
+  exact this
+
+theorem astar_pos (j : I) (n : IHist S) : 0 < cnsA E (Xstar astar) j (astar j) n :=
+  lt_of_lt_of_le (εf_pos H j n) (astar_floor H hδ hδ0 hEq hK hφ hlim j n)
+
+/-- **The limit plans are feasible.** -/
+theorem astar_feasible (j : I) : Feasible E (Xstar astar) j (astar j) := fun n => by
+  refine ⟨astar_nonneg H hδ hδ0 hEq hK hφ hlim j n, ?_⟩
+  refine le_of_tendsto_of_tendsto (hlim j n)
+    (capA_tend H hδ hδ0 hEq hK hφ hlim j (pk := fun k => ext (φ k) (a (φ k) j))
+      (fun q => hlim j q) n) ?_
+  filter_upwards [hφ.tendsto_atTop.eventually_ge_atTop n.1] with k hk
+  have := ((hEq (φ k)).feas j (nodeT (φ k) n hk)).2
+  rw [capA_trunc E H.tree] at this
+  rw [show ext (φ k) (a (φ k) j) n = a (φ k) j (nodeT (φ k) n hk) from
+    ext_emb (φ k) (a (φ k) j) (nodeT (φ k) n hk)]
+  exact this
+
+end LimitPlan
+
+end CompleteLoopTreeInf

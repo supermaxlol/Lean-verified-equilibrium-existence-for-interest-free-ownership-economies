@@ -40,6 +40,10 @@ Remaining gap: the capital range. `OHyp.top`, `OHyp.bot` and the fields of `RHyp
 `[m, M]`, the lower factor `ρlo` and the bound `k` on `β_j R^{1-σ_j}`) are assumed, not derived from
 technology and patience. That derivation is the next step.
 
+Remaining gap: compute's rent. When capacity binds, compute's rent is paid at the market price but no
+household receives it, so goods balance counts it as a use. When capacity does not bind, the rent is
+zero and nothing is lost.
+
 Not built: a CRRA instance of borrowing when an impatient household holds labour (the log case is
 `CompleteLoopSavingWorkers.impatient_worker_borrows_NEGATIVE`), and an instance where the capacity
 bound binds.

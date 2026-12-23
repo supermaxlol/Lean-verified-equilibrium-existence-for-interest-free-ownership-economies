@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 1921,
-  "audited_endpoints": 19680,
+  "module_count": 1923,
+  "audited_endpoints": 19718,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -41708,7 +41708,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_TREE_RANGE",
       "source": "formal/CompleteLoopTreeRange.lean",
-      "source_sha256": "800231aba1c5dba17abceabdbb23b13c8bf45b7ed7b2f4c5a8b4debc9a327357",
+      "source_sha256": "55e02516ce4d78f4b56f713f547cac30c930edb9e07238e32625f065f5b54a2f",
       "audit_log": "evidence/axioms/CompleteLoopTreeRange.txt",
       "audit_log_sha256": "06a4439140ebb0b2951253f780fe81f58f5a30806334b2444f1ab861f338befe",
       "audited_declarations": [
@@ -41806,6 +41806,66 @@
         "CompleteLoopRepairEquilibrium.react_witness",
         "CompleteLoopRepairEquilibrium.flat_witness",
         "CompleteLoopRepairEquilibrium.fixed_cost_witness_NEGATIVE"
+      ],
+      "lint_warnings": 0
+    },
+    "CompleteLoopTreeRangeInfinite": {
+      "stage": "LOOP",
+      "title": "COMPLETE_LOOP_TREE_RANGE_INFINITE",
+      "source": "formal/CompleteLoopTreeRangeInfinite.lean",
+      "source_sha256": "98981b42a7e358410fca2975621f5d0b23cf6d37d281e7b227cb3ea036c202b3",
+      "audit_log": "evidence/axioms/CompleteLoopTreeRangeInfinite.txt",
+      "audit_log_sha256": "f0bd3e23b55ae36868abdf3100ef579fa4de4e94226f6b0868360923fe9796b0",
+      "audited_declarations": [
+        "CompleteLoopTreeRangeInfinite.ipar_ich",
+        "CompleteLoopTreeRangeInfinite.ich_of_par",
+        "CompleteLoopTreeRangeInfinite.dsum_eq",
+        "CompleteLoopTreeRangeInfinite.dat_succ",
+        "CompleteLoopTreeRangeInfinite.dat_mono",
+        "CompleteLoopTreeRangeInfinite.dat_add",
+        "CompleteLoopTreeRangeInfinite.dat_mul",
+        "CompleteLoopTreeRangeInfinite.dsum_tendsto",
+        "CompleteLoopTreeRangeInfinite.runBefore_ich",
+        "CompleteLoopTreeRangeInfinite.dat_p",
+        "CompleteLoopTreeRangeInfinite.dat_run_succ",
+        "CompleteLoopTreeRangeInfinite.run_sum_bdd",
+        "CompleteLoopTreeRangeInfinite.crraE_eq",
+        "CompleteLoopTreeRangeInfinite.run_emb",
+        "CompleteLoopTreeRangeInfinite.lowK_emb",
+        "CompleteLoopTreeRangeInfinite.trunc_prod",
+        "CompleteLoopTreeRangeInfinite.cut_data",
+        "CompleteLoopTreeRangeInfinite.Y_scale",
+        "CompleteLoopTreeRangeInfinite.lowK_ge",
+        "CompleteLoopTreeRangeInfinite.wageLow_util",
+        "CompleteLoopTreeRangeInfinite.crra_low",
+        "CompleteLoopTreeRangeInfinite.prod_ihyp",
+        "CompleteLoopTreeRangeInfinite.infinite_conditions",
+        "CompleteLoopTreeRangeInfinite.infinite_from_plain"
+      ],
+      "lint_warnings": 0
+    },
+    "CompleteLoopTreeRangeInfiniteWitness": {
+      "stage": "LOOP",
+      "title": "COMPLETE_LOOP_TREE_RANGE_INFINITE_WITNESS",
+      "source": "formal/CompleteLoopTreeRangeInfiniteWitness.lean",
+      "source_sha256": "1ec90ce4d86243597eeb8f1793e087981b7fa14c2a7de4a2928b1afe85910b85",
+      "audit_log": "evidence/axioms/CompleteLoopTreeRangeInfiniteWitness.txt",
+      "audit_log_sha256": "7a941170efa2267e88fec2195a0fdc2f834569993fb8b6bf4604340d61ff06d9",
+      "audited_declarations": [
+        "CompleteLoopTreeRangeInfiniteWitness.ilist_ich",
+        "CompleteLoopTreeRangeInfiniteWitness.stI_inv",
+        "CompleteLoopTreeRangeInfiniteWitness.kapI_ich",
+        "CompleteLoopTreeRangeInfiniteWitness.pI_ich",
+        "CompleteLoopTreeRangeInfiniteWitness.year_chance",
+        "CompleteLoopTreeRangeInfiniteWitness.year_levy",
+        "CompleteLoopTreeRangeInfiniteWitness.year_rare",
+        "CompleteLoopTreeRangeInfiniteWitness.yearly_infinite_witness",
+        "CompleteLoopTreeRangeInfiniteWitness.yearY_zero",
+        "CompleteLoopTreeRangeInfiniteWitness.steep_not_rare",
+        "CompleteLoopTreeRangeInfiniteWitness.shut_total",
+        "CompleteLoopTreeRangeInfiniteWitness.shut_decay",
+        "CompleteLoopTreeRangeInfiniteWitness.shut_cns",
+        "CompleteLoopTreeRangeInfiniteWitness.closed_for_good_NEGATIVE"
       ],
       "lint_warnings": 0
     }
