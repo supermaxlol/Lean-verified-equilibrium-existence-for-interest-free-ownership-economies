@@ -404,7 +404,7 @@ theorem root_sum [DecidableEq S] {W : VInf S I κ J} {lbar : ℝ} {k : ℕ}
     have h0 : n.1.val = 0 := by
       unfold histPar at h1
       by_contra hc
-      simp only [hc, ↓reduceDIte] at h1
+      simp [hc] at h1
     rw [mem_singleton]
     obtain ⟨⟨t, ht⟩, v⟩ := n
     simp only at h0
