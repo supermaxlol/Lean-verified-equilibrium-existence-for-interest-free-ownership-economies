@@ -43433,7 +43433,7 @@
     },
     "CompleteLoopVoteNode": {
       "stage": "LOOP",
-      "title": "The voted accounts at a node, on any tree",
+      "title": "COMPLETE_LOOP_VOTE_NODE",
       "source": "formal/CompleteLoopVoteNode.lean",
       "source_sha256": "470f0363bdc5c3b44810e475412222074ef1f2dc6f7ab088320a309bdb8df1df",
       "audit_log": "evidence/axioms/CompleteLoopVoteNode.txt",
@@ -43549,9 +43549,9 @@
     },
     "CompleteLoopAmendMotion": {
       "stage": "LOOP",
-      "title": "A challenge to the levy rule when voters look at their own dues",
+      "title": "COMPLETE_LOOP_AMEND_MOTION",
       "source": "formal/CompleteLoopAmendMotion.lean",
-      "source_sha256": "e0b04526764d0ffd121e2efb2235b9afa563a0769fd5f4062a3e5f4215908015",
+      "source_sha256": "985e6ee08df02497063da2dee8f033b5fa32ace32cc19de06aaf67a5107ac880",
       "audit_log": "evidence/axioms/CompleteLoopAmendMotion.txt",
       "audit_log_sha256": "0ee492dd602d1f5220e213a5999c60cb96e2250e7380a64b7829d6bf29bb95af",
       "audited_declarations": [
@@ -43575,9 +43575,9 @@
     },
     "CompleteLoopAmendValue": {
       "stage": "LOOP",
-      "title": "A challenge to the levy rule when voters see the whole economy",
+      "title": "COMPLETE_LOOP_AMEND_VALUE",
       "source": "formal/CompleteLoopAmendValue.lean",
-      "source_sha256": "ffb00e1af2db239965c0f19e455d3c939f43b0859ec1964863360d161ed22ad4",
+      "source_sha256": "3c1c413168541fbec8d88a575102ac6e6a28af23614520166762c5f038086b67",
       "audit_log": "evidence/axioms/CompleteLoopAmendValue.txt",
       "audit_log_sha256": "9b768d39dbbfa494b35346b20076aca7bb0f4ddf8dcd7a6e3981490867fc4620",
       "audited_declarations": [
@@ -43602,9 +43602,9 @@
     },
     "CompleteLoopAmendFloor": {
       "stage": "LOOP",
-      "title": "A floor under every allowed levy rule and the right to leave",
+      "title": "COMPLETE_LOOP_AMEND_FLOOR",
       "source": "formal/CompleteLoopAmendFloor.lean",
-      "source_sha256": "3bcdf11fb495f02d2a0eeb083a077daead57cf4606c4ea3436c42476b2e287df",
+      "source_sha256": "2773afae1490c736b0c2c3ee07d512d7b6527bafc0239c958a3a9da37daaac10",
       "audit_log": "evidence/axioms/CompleteLoopAmendFloor.txt",
       "audit_log_sha256": "265d15713828569900f06cd00cfe33f108fd9c719b81d37645b7dabdfbc158c5",
       "audited_declarations": [
