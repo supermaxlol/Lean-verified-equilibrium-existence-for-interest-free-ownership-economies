@@ -14,8 +14,11 @@ institution's file and the existence proof both use. It has the technology
 of the single chain (`CompleteLoopOneChain.Econ`) and the households of
 `CompleteLoopTree`.
 
-- At a node with capital `K` the gross return on claims is `Rk E K`, capital
-  income per unit of capital.
+- At a node with capital `K` the gross return on claims is `retN E rn K`:
+  capital income and the rent `rn K`, per unit of capital. The core case is
+  `rent E.P`, the profit compute makes over its running cost when capacity
+  is short (`CompleteLoopJoins.rent`). It belongs to the owners, as in the
+  votes piece. With `rn = 0` nobody receives it, as in the single chain.
 - Household `j` earns its labour share of gross wages `(1 - α - γ) Y(K)` and
   owes its labour share of the levy. The levy `tx n K` is in goods, and may
   depend on the node and on the capital there. A levy that is a share of
@@ -34,7 +37,9 @@ from `tx` and curvature from `ut`.
   whenever `THyp` holds.
 - `ain_total`, `goods_node` (**PROVED**): in any equilibrium the claims
   brought into a node add up to its capital, and goods balance there with
-  the levy and compute's share.
+  the levy and compute's share net of the rent. `goods_core`: with the core's
+  rent, what compute uses up is its running cost alone, so no goods are lost
+  when compute is scarce.
 - `closed_capital` (**PROVED**): at a closed node the capital carried out is
   at most the undepreciated part of the capital there.
 
@@ -45,17 +50,26 @@ this economy as it stands. Existence with production is proved elsewhere.
 namespace CompleteLoopTreeEconomy
 
 open Finset
-open DatedJointExistence CompleteLoopProduction CompleteLoopOneChain CompleteLoopCapitalRange
+open DatedJointExistence EndogenousLoopClosure CompleteLoopRationed CompleteLoopJoins
+  CompleteLoopProduction CompleteLoopOneChain CompleteLoopCapitalRange
   CompleteLoopTree
 
 variable {Nd I κ J : Type*} [Fintype I] [Fintype κ] [Fintype J]
 
+/-- **The gross return on claims**: capital income and rent per unit of
+capital. -/
+noncomputable def retN (E : Econ I κ J) (rn : ℝ → ℝ) (K : ℝ) : ℝ := (capI E K + rn K) / K
+
+/-- Without rent the return is the single chain's. -/
+theorem retN_zero (E : Econ I κ J) : retN E (fun _ => 0) = Rk E := by
+  funext K; unfold retN Rk CompleteLoopCRRAGeneric.retG; rw [add_zero]
+
 /-- **The production economy on a tree.** -/
-noncomputable def prodTree (E : Econ I κ J) (tr : CompleteLoopTree.Tree Nd) (tx : Nd → ℝ → ℝ)
+noncomputable def prodTree (E : Econ I κ J) (rn : ℝ → ℝ) (tr : CompleteLoopTree.Tree Nd) (tx : Nd → ℝ → ℝ)
     (kap p : Nd → ℝ) (ut : I → ℝ → ℝ) : TreeEcon Nd I where
   tr := tr
   K0 := E.P.K0
-  R := fun _ K => Rk E K
+  R := fun _ K => retN E rn K
   y := fun j n K => E.ℓ j * ((1 - E.P.α - E.P.γ) * E.Y K - tx n K)
   F0 := fun j => E.P.x0 j * E.P.K0
   π := fun j n => E.P.β j ^ tr.rank n * p n
@@ -78,12 +92,12 @@ theorem treeEq_of_hyp [Fintype Nd] {T : TreeEcon Nd I} {M d Λ ybar Rb Yb : ℝ}
 
 section Accounts
 
-variable {E : Econ I κ J} {tr : CompleteLoopTree.Tree Nd} {tx : Nd → ℝ → ℝ} {kap p : Nd → ℝ}
+variable {E : Econ I κ J} {rn : ℝ → ℝ} {tr : CompleteLoopTree.Tree Nd} {tx : Nd → ℝ → ℝ} {kap p : Nd → ℝ}
   {ut : I → ℝ → ℝ} [Fintype Nd] {S : Nd → ℝ} {a : I → Nd → ℝ}
 
 /-- **Claims brought into a node add up to its capital (PROVED).** -/
-theorem ain_total (hx : ∑ j, E.P.x0 j = 1) (h : TreeEq (prodTree E tr tx kap p ut) S a) (n : Nd) :
-    ∑ j, ain (prodTree E tr tx kap p ut) j (a j) n = Kof (prodTree E tr tx kap p ut) S n := by
+theorem ain_total (hx : ∑ j, E.P.x0 j = 1) (h : TreeEq (prodTree E rn tr tx kap p ut) S a) (n : Nd) :
+    ∑ j, ain (prodTree E rn tr tx kap p ut) j (a j) n = Kof (prodTree E rn tr tx kap p ut) S n := by
   show ∑ j, (match tr.par n with
       | none => E.P.x0 j * E.P.K0
       | some m => a j m) = match tr.par n with
@@ -95,38 +109,64 @@ theorem ain_total (hx : ∑ j, E.P.x0 j = 1) (h : TreeEq (prodTree E tr tx kap p
   · exact (h.clear m).symm
 
 /-- **Goods balance at every node (PROVED).** Consumption, capital carried
-out, the levy and compute's share use up output and the undepreciated
-capital. -/
+out, the levy and compute's share net of the rent use up output and the
+undepreciated capital. -/
 theorem goods_node (hx : ∑ j, E.P.x0 j = 1) (hℓ : ∑ j, E.ℓ j = 1)
-    (h : TreeEq (prodTree E tr tx kap p ut) S a) (n : Nd)
-    (hK : 0 < Kof (prodTree E tr tx kap p ut) S n) :
-    ∑ j, cnsA (prodTree E tr tx kap p ut) S j (a j) n + S n
-        + tx n (Kof (prodTree E tr tx kap p ut) S n)
-        + E.P.γ * E.Y (Kof (prodTree E tr tx kap p ut) S n)
-      = E.Y (Kof (prodTree E tr tx kap p ut) S n)
-        + (1 - E.P.δ) * Kof (prodTree E tr tx kap p ut) S n := by
+    (h : TreeEq (prodTree E rn tr tx kap p ut) S a) (n : Nd)
+    (hK : 0 < Kof (prodTree E rn tr tx kap p ut) S n) :
+    ∑ j, cnsA (prodTree E rn tr tx kap p ut) S j (a j) n + S n
+        + tx n (Kof (prodTree E rn tr tx kap p ut) S n)
+        + (E.P.γ * E.Y (Kof (prodTree E rn tr tx kap p ut) S n)
+          - rn (Kof (prodTree E rn tr tx kap p ut) S n))
+      = E.Y (Kof (prodTree E rn tr tx kap p ut) S n)
+        + (1 - E.P.δ) * Kof (prodTree E rn tr tx kap p ut) S n := by
   have hin := ain_total hx h n
-  set K := Kof (prodTree E tr tx kap p ut) S n with hKd
-  have hret : Rk E K * K = E.P.α * E.Y K + (1 - E.P.δ) * K := by
-    unfold Rk CompleteLoopCRRAGeneric.retG capI
+  set K := Kof (prodTree E rn tr tx kap p ut) S n with hKd
+  have hret : retN E rn K * K = E.P.α * E.Y K + (1 - E.P.δ) * K + rn K := by
+    unfold retN capI
     field_simp
-  have hV : ∑ j, VA (prodTree E tr tx kap p ut) S j (a j) n
-      = Rk E K * K + ((1 - E.P.α - E.P.γ) * E.Y K - tx n K) := by
-    show ∑ j, (Rk E K * ain (prodTree E tr tx kap p ut) j (a j) n
+  have hV : ∑ j, VA (prodTree E rn tr tx kap p ut) S j (a j) n
+      = retN E rn K * K + ((1 - E.P.α - E.P.γ) * E.Y K - tx n K) := by
+    show ∑ j, (retN E rn K * ain (prodTree E rn tr tx kap p ut) j (a j) n
       + E.ℓ j * ((1 - E.P.α - E.P.γ) * E.Y K - tx n K)) = _
     rw [sum_add_distrib, ← mul_sum, hin, ← sum_mul, hℓ, one_mul]
   unfold cnsA
   rw [sum_sub_distrib, hV, h.clear n, hret]
   ring
 
+/-- What compute uses up is its share of output less its rent: the unit cost
+of the quantity the market clears at. -/
+theorem running_cost [DecidableEq J] {P : CanonicalPrimitives I κ J} (hP : Regular P)
+    (hαγ : P.α + P.γ < 1) {K : ℝ} (hK : 0 < K) :
+    P.γ * outR P K - rent P K = uc P * (clearPC P K).2 := by
+  rw [← compute_share hP hαγ hK]
+  unfold rent uc
+  ring
+
+/-- **Goods balance with the core's rent (PROVED).** Output and the
+undepreciated capital go to consumption, capital carried out, the levy and
+the running cost of the compute in use. Nothing else leaves the economy,
+whether compute is scarce or not. -/
+theorem goods_core [DecidableEq J] (hP : Regular E.P) (hαγ : E.P.α + E.P.γ < 1)
+    (hY : E.Y = outR E.P) (hℓ : ∑ j, E.ℓ j = 1) (h : TreeEq (prodTree E (rent E.P) tr tx kap p ut) S a) (n : Nd)
+    (hK : 0 < Kof (prodTree E (rent E.P) tr tx kap p ut) S n) :
+    ∑ j, cnsA (prodTree E (rent E.P) tr tx kap p ut) S j (a j) n + S n
+        + tx n (Kof (prodTree E (rent E.P) tr tx kap p ut) S n)
+        + uc E.P * (clearPC E.P (Kof (prodTree E (rent E.P) tr tx kap p ut) S n)).2
+      = outR E.P (Kof (prodTree E (rent E.P) tr tx kap p ut) S n)
+        + (1 - E.P.δ) * Kof (prodTree E (rent E.P) tr tx kap p ut) S n := by
+  have hg := goods_node hP.x0_sum hℓ h n hK
+  rw [hY, running_cost hP hαγ hK] at hg
+  exact hg
+
 /-- **At a closed node capital wears out (PROVED).** -/
 theorem closed_capital (hx : ∑ j, E.P.x0 j = 1)
-    (h : TreeEq (prodTree E tr tx kap p ut) S a) {n : Nd} (h0 : kap n = 0) :
-    S n ≤ (1 - E.P.δ) * Kof (prodTree E tr tx kap p ut) S n := by
+    (h : TreeEq (prodTree E rn tr tx kap p ut) S a) {n : Nd} (h0 : kap n = 0) :
+    S n ≤ (1 - E.P.δ) * Kof (prodTree E rn tr tx kap p ut) S n := by
   rw [h.clear n, ← ain_total hx h n, mul_sum]
   refine sum_le_sum fun j _ => ?_
   have h1 := ((h.feas j n).2).trans (min_le_left _ _)
-  have h2 : (prodTree E tr tx kap p ut).κ n = 0 := h0
+  have h2 : (prodTree E rn tr tx kap p ut).κ n = 0 := h0
   rw [h2, zero_mul, zero_add, sub_zero, one_mul] at h1
   exact h1
 
