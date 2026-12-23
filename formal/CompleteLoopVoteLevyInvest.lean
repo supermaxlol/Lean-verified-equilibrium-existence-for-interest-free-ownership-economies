@@ -184,7 +184,7 @@ theorem invSp_witness {n : Nd} (hi : invInner V n)
   refine ⟨invSp_strict V z hi hrange one_pos, ?_⟩
   have h := invCapTh_sub V z hi 0 1
   have hpos : 0 < (1 - 0 : ℝ) * (invTop V z n - invBase V z n) / V.bc :=
-    div_pos (mul_pos one_pos (sub_pos.mpr hrange)) hbc
+    div_pos (mul_pos (sub_pos.mpr one_pos) (sub_pos.mpr hrange)) hbc
   linarith
 
 /-- **NEGATIVE: drop the positive investment range.** When the
