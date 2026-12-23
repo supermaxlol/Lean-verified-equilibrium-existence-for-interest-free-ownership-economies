@@ -5,6 +5,7 @@ Author: Shehzad Ahmed
 -/
 import CompleteLoopVoteTreeChain
 import CompleteLoopVoteHours
+import CompleteLoopRepairEquilibrium
 import CompleteLoopNodeRange
 
 /-!
@@ -286,5 +287,183 @@ theorem votes_range [Nonempty I] {D : VData I κ J} {lbar q : ℝ} (b : Base D l
   have h4 := hall m hm hmm Nd V.tr V.x0 V.kap V.pr _ _ _ _ a hrow hF n hn
   rw [hv.clear n]
   exact ⟨(hψ n).trans h4.1, h4.2⟩
+
+/-! ## Votes on every tree, from primitives -/
+
+/-- **All conditions that do not mention a tree**: those of the range, the
+first shares of claims, the cost of work, the wear and the cost of compute
+capacity, and the voting rule. -/
+structure VoteBase (D : VData I κ J) (lbar : ℝ) : Prop extends Base D lbar where
+  x0_nonneg : ∀ j, 0 ≤ D.x0 j
+  x0_sum : ∑ j, D.x0 j = 1
+  work_nonneg : ∀ j C K, 0 < C → 0 < K → 0 ≤ D.work j C K
+  work_sum : ∀ C K, 0 < C → 0 < K →
+    ∑ j, D.work j C K = (1 - D.prod.α - D.prod.γ - D.prod.ω) * D.prod.Y C K
+  dc_nonneg : 0 ≤ D.dc
+  dc_lt_one : D.dc < 1
+  bc_pos : 0 < D.bc
+  quota : 1 / 2 ≤ D.rule.quota
+  weights_cont : ∀ j, Continuous fun x => D.rule.weights x j
+
+/-- **All conditions on a tree**: levies between zero and `lbar`, financing
+open or closed with at most `k` closures in a row, and chances that are
+positive and add up. -/
+structure TreeOK {Nd : Type*} [Fintype Nd] [DecidableEq Nd] (tr : CompleteLoopTree.Tree Nd)
+    (lam kap pr : Nd → ℝ) (lbar : ℝ) (k : ℕ) : Prop where
+  lam_nonneg : ∀ n, 0 ≤ lam n
+  lam_le : ∀ n, lam n ≤ lbar
+  open_or : ∀ n, kap n = 0 ∨ kap n = 1
+  rows : ∀ n, row tr kap n ≤ k
+  pr_pos : ∀ n, 0 < pr n
+  pr_sum : ∀ n, (∃ c, tr.par c = some n) →
+    ∑ c ∈ univ.filter (fun c => tr.par c = some n), pr c = pr n
+
+/-- **Votes on every finite tree, from primitives (PROVED).** Technology,
+patience, labour, the levy bound `lbar` and a bound `k` on closures in a row
+give a floor `m0` and a top `M` for capital, and a floor `c` for capacity.
+These serve every finite tree, whatever its length, chances, levies and
+closures. On each there are plans, capital, capacity, splits and investment
+that form a vote equilibrium. Capital carried out is never below `m0` and
+never above `M` at a node with a next date. No range is assumed. -/
+theorem votes_on_every_tree [Nonempty I] {D : VData I κ J} {lbar : ℝ} (b : VoteBase D lbar)
+    (k : ℕ) :
+    ∃ m0 M c ch, 0 < m0 ∧ m0 ≤ D.P.K0 ∧ D.P.K0 ≤ M ∧ 0 < c ∧
+      ∀ (Nd : Type w) [Fintype Nd] [DecidableEq Nd] (V : VTree Nd I κ J), V.toVData = D →
+        V.cl = (fun _ => c) → TreeOK V.tr V.lam V.kap V.pr lbar k →
+        VHypT V lbar M ch (fun _ => m0) ∧ ∃ z a, VoteEq V plain z a ∧ Slopes V plain z a ∧
+          ∀ n, CompleteLoopVoteTree.Inner V n → m0 ≤ z n 0 ∧ z n 0 ≤ M := by
+  have hd : 0 < 1 - D.P.δ := by linarith [b.δ_lt_one]
+  have hs := pow_pos hd k
+  have hs1 : (1 - D.P.δ) ^ k ≤ 1 := pow_le_one₀ hd.le (by linarith [b.δ_pos])
+  have hK0 := b.reg.K0_pos
+  have hD0 := b.mreg.D_pos hK0
+  have hct := capTot_pos b.reg
+  obtain ⟨q0, h1, h2, hq⟩ := CompleteLoopVoteTreeChain.floor_share b.mreg b.dc_nonneg b.dc_lt_one b.bc_pos
+  set q := min q0 (capTot D.P / D.prod.D D.P.K0) with hqd
+  have hq0 : 0 < q := lt_min h1 (div_pos hct hD0)
+  obtain ⟨m, M, h3, h4, h5, hr⟩ := votes_range.{w} b.toBase hq0 ((min_le_left _ _).trans h2) k
+  set m0 := m * (1 - D.P.δ) ^ k with hm0
+  have hm : 0 < m0 := mul_pos h3 hs
+  have hmK : m0 ≤ D.P.K0 := (mul_le_of_le_one_right h3.le hs1).trans h4
+  have hDm := b.mreg.D_pos hm
+  set c := q * D.prod.D m0 with hc
+  have hc0 : 0 < c := mul_pos hq0 hDm
+  have hcq : c ≤ q0 * D.prod.D m0 := mul_le_mul_of_nonneg_right (min_le_left _ _) hDm.le
+  obtain ⟨hcD, hrent⟩ := hq m0 hm c hc0 hcq
+  have hcT : c ≤ capTot D.P := by
+    have h6 := mul_le_mul_of_nonneg_left (b.mreg.D_mono hm hmK) hq0.le
+    have h7 := mul_le_mul_of_nonneg_right (min_le_right q0 (capTot D.P / D.prod.D D.P.K0)) hD0.le
+    rw [div_mul_cancel₀ _ hD0.ne'] at h7
+    exact h6.trans h7
+  refine ⟨m0, M, c, max (capTot D.P) (D.prod.D M), hm, hmK, h5, hc0,
+    fun Nd _ _ V hV hcl t => ?_⟩
+  subst hV
+  have h : VHypT V lbar M (max (capTot V.P) (V.prod.D M)) (fun _ => m0) :=
+    { reg := b.reg
+      mreg := b.mreg
+      x0_nonneg := b.x0_nonneg
+      x0_sum := b.x0_sum
+      work_nonneg := b.work_nonneg
+      work_sum := b.work_sum
+      σ_gt_one := b.σ_gt_one
+      ℓ_pos := b.ℓ_pos
+      ℓ_sum := b.ℓ_sum
+      δ_nonneg := b.δ_pos.le
+      lam_nonneg := t.lam_nonneg
+      lam_le := t.lam_le
+      kap_open := t.open_or
+      pr_pos := t.pr_pos
+      dc_nonneg := b.dc_nonneg
+      dc_lt_one := b.dc_lt_one
+      bc_pos := b.bc_pos
+      tlo_nonneg := b.tlo_nonneg
+      tlo_le := b.tlo_le
+      thi_le_one := b.thi_le_one
+      cap_ok := b.cap_ok
+      wage_ok := b.wage_ok
+      quota := b.quota
+      weights_cont := b.weights_cont
+      K0_le := h5
+      ψ_pos := fun _ => hm
+      ψ_le := fun _ => hmK.trans h5
+      le_ch := le_max_left _ _
+      demand_ch := le_max_right _ _
+      cl_pos := fun n => by rw [hcl]; exact hc0
+      cl_le := fun n => by rw [hcl]; exact hcT.trans (le_max_left _ _)
+      cl_demand := fun n => by rw [hcl]; exact hcD
+      floor_rent := fun n C K hC _ hK _ => by
+        rw [hcl]
+        refine hrent C K ?_ ?_
+        · refine le_trans ?_ hC
+          unfold cFl
+          rcases V.tr.par n with _ | i
+          · exact hcT
+          · show c ≤ V.cl i
+            rw [hcl]
+        · refine le_trans ?_ hK
+          unfold kFl
+          rcases V.tr.par n with _ | i
+          · exact hmK
+          · exact le_rfl }
+  exact ⟨h, vote_equilibrium_on_tree h (hr m h3 le_rfl Nd V _ rfl h t.rows t.pr_sum hcT
+    fun n => by rw [hcl])⟩
+
+/-! ## The milestone chain with votes, from primitives -/
+
+section Institution
+
+open InstitutionalAccessControl CompleteLoopRepairRisk CompleteLoopRepairTree
+  CompleteLoopVoteTreeChain
+
+universe w'
+
+/-- What the milestone chain with votes says at one node: the economy's links,
+the shock that leads to the node, the institution's links exactly where
+financing is open, and what a failed repair leaves where it is closed. -/
+def FullChainAt {Nd St : Type*} [Fintype Nd] (tr : CompleteLoopTree.Tree Nd) (hl : Nd → List St)
+    (e : St → Disturbance) (x0 : InstitutionalState) (f : LevyRule St) (P : List St → St → ℝ)
+    (V : VTree Nd I κ J) (z : Plan Nd) (a : I → Nd → ℝ) (n : Nd) : Prop :=
+  VoteAt V z a n ∧ EventOn tr hl e x0 f P n ∧
+    (FinancingOpen (stateAt e x0 f (hl n)) ↔ InstAt x0 (stateAt e x0 f (hl n))) ∧
+    (¬ FinancingOpen (stateAt e x0 f (hl n)) → VoteClosed x0 e f hl V z a n)
+
+/-- **The milestone chain with votes on every tree of shocks, from primitives
+(PROVED).** Take the conditions of `VoteBase`, a cost `u ≥ 0` of one unit of
+levy as a share of output, and a bound `k` on failed repairs in a row. Then
+one floor for capital, one top, and one floor for capacity serve every
+finite set of shocks, every law, every levy rule that costs at most `lbar` of
+output and every length `T` of the tree. On each there is an equilibrium in
+which households plan for the risk, vote on who pays the levy and on new
+capacity, and the chain holds at every node. No range is assumed. -/
+theorem votes_chain_from_primitives [Nonempty I] {D : VData I κ J} {lbar u : ℝ}
+    (b : VoteBase D lbar) (hu : 0 ≤ u) (k : ℕ) :
+    ∃ m0 M c, 0 < m0 ∧ m0 ≤ D.P.K0 ∧ D.P.K0 ≤ M ∧ 0 < c ∧
+      ∀ (St : Type w') [Fintype St] (e : St → Disturbance) (x0 : InstitutionalState)
+        (f : LevyRule St) (P : List St → St → ℝ) (T : ℕ) [Fintype (RHist P T)]
+        [DecidableEq (RHist P T)], InstitutionalViability x0 → (∀ h s, 0 ≤ P h s) →
+        (∀ h, ∑ s, P h s = 1) → (∀ n : RHist P T, levyAt e x0 f (nodeList n.1) * u ≤ lbar) →
+        (∀ n, row (reachTree P T) (fun n => switchAt e x0 f (nodeList n.1)) n ≤ k) →
+        ∃ z a, VoteEq (voteOn (reachTree P T) (fun n => nodeList n.1) e x0 f P D u fun _ => c)
+            plain z a ∧
+          (∀ n, (∃ c, (reachTree P T).par c = some n) → m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧
+          ∀ n, FullChainAt (reachTree P T) (fun n => nodeList n.1) e x0 f P
+            (voteOn (reachTree P T) (fun n => nodeList n.1) e x0 f P D u fun _ => c) z a n := by
+  obtain ⟨m0, M, c, ch, h1, h2, h3, h4, h⟩ := votes_on_every_tree.{w'} b k
+  refine ⟨m0, M, c, h1, h2, h3, h4, fun St _ e x0 f P T _ _ hx0 hP0 hP1 hlev hrow => ?_⟩
+  have hw := reach_weights (T := T) hP0 hP1 (E := houses (full D) D.x0 (reachTree P T)
+    (fun _ => 1) fun n => nodeProb P n.1) rfl b.reg.β_pos fun j n => rfl
+  obtain ⟨hV, z, a, hv, -, hr⟩ := h _ (voteOn (reachTree P T) (fun n => nodeList n.1) e x0 f P D u
+    fun _ => c) rfl rfl
+    { lam_nonneg := fun n => mul_nonneg (Nat.cast_nonneg _) hu
+      lam_le := hlev
+      open_or := fun n => by
+        show switchAt e x0 f _ = 0 ∨ switchAt e x0 f _ = 1
+        unfold switchAt; split_ifs <;> simp
+      rows := hrow
+      pr_pos := hw.p_pos
+      pr_sum := hw.p_children }
+  exact ⟨z, a, hv, hr, fun n => vote_chain reach_follows hx0 hV hv hr n⟩
+
+end Institution
 
 end CompleteLoopVoteTreeRange

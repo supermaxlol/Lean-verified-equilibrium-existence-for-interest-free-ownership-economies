@@ -396,30 +396,46 @@ end Chain
 
 section Floor
 
-/-- **Small floors can always be kept (PROVED).** When capital stays above
-`K1`, technology gives a level `c0 > 0` such that for any floor `c` up to
-`c0` the rent pays for the upkeep of the floor, at any capacity from `c` on
-and any capital from `K1` on. The level does not depend on the tree. -/
-theorem small_floor {m : Mkt} (H : MktReg m) {dc bc K1 : ℝ} (hd0 : 0 ≤ dc) (hd : dc < 1)
-    (hb : 0 < bc) (hK1 : 0 < K1) : ∃ c0, 0 < c0 ∧ ∀ c, 0 < c → c ≤ c0 → c ≤ m.D K1 ∧
-      ∀ C K, c ≤ C → K1 ≤ K → bc * (c - (1 - dc) * C) ≤ m.rn C K := by
+/-- **A floor that is a small share of demand can always be kept (PROVED).**
+Technology gives one share `q` of the demand for compute. At any level `K1`
+of capital, the rent pays for the upkeep of any floor up to that share of the
+demand at `K1`, at any capacity from the floor on and any capital from `K1`
+on. The share depends on no level of capital and on no tree. -/
+theorem floor_share {m : Mkt} (H : MktReg m) {dc bc : ℝ} (hd0 : 0 ≤ dc) (hd : dc < 1)
+    (hb : 0 < bc) : ∃ q, 0 < q ∧ q ≤ 1 ∧ ∀ K1, 0 < K1 → ∀ c, 0 < c → c ≤ q * m.D K1 →
+      c ≤ m.D K1 ∧ ∀ C K, c ≤ C → K1 ≤ K → bc * (c - (1 - dc) * C) ≤ m.rn C K := by
   have hd' : 0 < 1 - dc := by linarith
-  have hD := H.D_pos hK1
-  have hB := mul_pos H.γ_pos (H.bs_pos hK1)
   have hA : 0 < m.uc / (1 - dc) + bc * dc :=
     add_pos_of_pos_of_nonneg (div_pos H.uc_pos hd') (mul_nonneg hb.le hd0)
   have hg0 : 0 < m.g := H.γ_pos.trans_le H.γ_le_g
-  have he : 0 < 1 / (1 - m.g) := one_div_pos.mpr (by linarith [H.g_lt_one])
-  have hx : 0 < m.γ * m.bs K1 / (m.uc / (1 - dc) + bc * dc) := div_pos hB hA
-  refine ⟨min ((1 - dc) * m.D K1) ((m.γ * m.bs K1 / (m.uc / (1 - dc) + bc * dc)) ^ (1 / (1 - m.g))),
-    lt_min (mul_pos hd' hD) (Real.rpow_pos_of_pos hx _), fun c hc hc0 => ?_⟩
-  have h1 : c ≤ (1 - dc) * m.D K1 := hc0.trans (min_le_left _ _)
+  have hg1 : 0 < 1 - m.g := by linarith [H.g_lt_one]
+  have hx : 0 < m.uc / (m.uc / (1 - dc) + bc * dc) := div_pos H.uc_pos hA
+  set q := min (1 - dc) ((m.uc / (m.uc / (1 - dc) + bc * dc)) ^ (1 / (1 - m.g))) with hq
+  have hq0 : 0 < q := lt_min hd' (Real.rpow_pos_of_pos hx _)
+  refine ⟨q, hq0, (min_le_left _ _).trans (by linarith), fun K1 hK1 c hc hc0 => ?_⟩
+  have hD := H.D_pos hK1
+  have h1 : c ≤ (1 - dc) * m.D K1 :=
+    hc0.trans (mul_le_mul_of_nonneg_right (min_le_left _ _) hD.le)
   have h2 : (m.uc / (1 - dc) + bc * dc) * c ≤ m.γ * (m.bs K1 * c ^ m.g) := by
-    have h3 : c ^ (1 - m.g) ≤ m.γ * m.bs K1 / (m.uc / (1 - dc) + bc * dc) := by
-      refine (Real.rpow_le_rpow hc.le (hc0.trans (min_le_right _ _))
-        (by linarith [H.g_lt_one])).trans ?_
-      rw [← Real.rpow_mul hx.le, one_div_mul_cancel (by linarith [H.g_lt_one]), Real.rpow_one]
-    rw [le_div_iff₀ hA] at h3
+    have hDg : m.D K1 ^ (1 - m.g) * m.uc = m.γ * m.bs K1 := by
+      have h5 : m.D K1 ^ (1 - m.g) * m.D K1 ^ (m.g - 1) = 1 := by
+        rw [← Real.rpow_add hD, show 1 - m.g + (m.g - 1) = 0 by ring, Real.rpow_zero]
+      rw [← H.at_demand hK1]
+      linear_combination (m.γ * m.bs K1) * h5
+    have h3 : c ^ (1 - m.g) * (m.uc / (1 - dc) + bc * dc) ≤ m.γ * m.bs K1 := by
+      have h6 : c ^ (1 - m.g) ≤ q ^ (1 - m.g) * m.D K1 ^ (1 - m.g) := by
+        rw [← Real.mul_rpow hq0.le hD.le]
+        exact Real.rpow_le_rpow hc.le hc0 hg1.le
+      have h7 : q ^ (1 - m.g) ≤ m.uc / (m.uc / (1 - dc) + bc * dc) := by
+        refine (Real.rpow_le_rpow hq0.le (min_le_right _ _) hg1.le).trans ?_
+        rw [← Real.rpow_mul hx.le, one_div_mul_cancel hg1.ne', Real.rpow_one]
+      rw [le_div_iff₀ hA] at h7
+      have h8 := Real.rpow_pos_of_pos hD (1 - m.g)
+      calc _ ≤ q ^ (1 - m.g) * m.D K1 ^ (1 - m.g) * (m.uc / (1 - dc) + bc * dc) :=
+            mul_le_mul_of_nonneg_right h6 hA.le
+        _ = m.D K1 ^ (1 - m.g) * (q ^ (1 - m.g) * (m.uc / (1 - dc) + bc * dc)) := by ring
+        _ ≤ m.D K1 ^ (1 - m.g) * m.uc := mul_le_mul_of_nonneg_left h7 h8.le
+        _ = _ := hDg
     have h4 : c = c ^ (1 - m.g) * c ^ m.g := by
       rw [← Real.rpow_add hc, sub_add_cancel, Real.rpow_one]
     calc (m.uc / (1 - dc) + bc * dc) * c
@@ -448,6 +464,15 @@ theorem small_floor {m : Mkt} (H : MktReg m) {dc bc K1 : ℝ} (hd0 : 0 ≤ dc) (
       have := mul_le_mul_of_nonneg_left (show c - (1 - dc) * C ≤ dc * c by linarith) hb.le
       linarith
     linarith
+
+/-- **Small floors can always be kept (PROVED).** When capital stays above
+`K1`, technology gives a level `c0 > 0` such that for any floor `c` up to
+`c0` the rent pays for the upkeep of the floor. -/
+theorem small_floor {m : Mkt} (H : MktReg m) {dc bc K1 : ℝ} (hd0 : 0 ≤ dc) (hd : dc < 1)
+    (hb : 0 < bc) (hK1 : 0 < K1) : ∃ c0, 0 < c0 ∧ ∀ c, 0 < c → c ≤ c0 → c ≤ m.D K1 ∧
+      ∀ C K, c ≤ C → K1 ≤ K → bc * (c - (1 - dc) * C) ≤ m.rn C K := by
+  obtain ⟨q, h0, -, h⟩ := floor_share H hd0 hd hb
+  exact ⟨q * m.D K1, mul_pos h0 (H.D_pos hK1), h K1 hK1⟩
 
 end Floor
 
