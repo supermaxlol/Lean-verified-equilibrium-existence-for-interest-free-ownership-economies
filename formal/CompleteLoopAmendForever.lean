@@ -896,3 +896,33 @@ theorem guard_witness : ∃ m0 cT z a, 0 < m0 ∧
 end Numbers
 
 end CompleteLoopAmendForever
+
+#print axioms CompleteLoopAmendForever.below_rank
+#print axioms CompleteLoopAmendForever.subsum_def
+#print axioms CompleteLoopAmendForever.below_ich
+#print axioms CompleteLoopAmendForever.sub_level
+#print axioms CompleteLoopAmendForever.subsum_mono
+#print axioms CompleteLoopAmendForever.subsum_disc
+#print axioms CompleteLoopAmendForever.subsum_grows
+#print axioms CompleteLoopAmendForever.goingOn_eq
+#print axioms CompleteLoopAmendForever.shut_capital
+#print axioms CompleteLoopAmendForever.shut_loss
+#print axioms CompleteLoopAmendForever.kept_loss
+#print axioms CompleteLoopAmendForever.shut_loses
+#print axioms CompleteLoopAmendForever.shut_never_carries
+#print axioms CompleteLoopAmendForever.conditions_clash
+#print axioms CompleteLoopAmendForever.cap_pos_inf
+#print axioms CompleteLoopAmendForever.kN_pos_inf
+#print axioms CompleteLoopAmendForever.owned_inf
+#print axioms CompleteLoopAmendForever.ain_nonneg_inf
+#print axioms CompleteLoopAmendForever.share_nonneg_inf
+#print axioms CompleteLoopAmendForever.income_floor
+#print axioms CompleteLoopAmendForever.shut_of_alloc
+#print axioms CompleteLoopAmendForever.keeps_row
+#print axioms CompleteLoopAmendForever.inst_ok
+#print axioms CompleteLoopAmendForever.below_suffix
+#print axioms CompleteLoopAmendForever.voters_guard_the_limit
+#print axioms CompleteLoopAmendForever.raise_gain
+#print axioms CompleteLoopAmendForever.own_dues_NEGATIVE
+#print axioms CompleteLoopAmendForever.shut_exists
+#print axioms CompleteLoopAmendForever.guard_witness

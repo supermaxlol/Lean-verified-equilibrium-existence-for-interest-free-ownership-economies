@@ -258,3 +258,11 @@ theorem size_witness : ∃ m0 cT z a, 0 < m0 ∧
 end Numbers
 
 end CompleteLoopAmendSize
+
+#print axioms CompleteLoopAmendSize.larger_no_gain
+#print axioms CompleteLoopAmendSize.smaller_gain
+#print axioms CompleteLoopAmendSize.size_ballot
+#print axioms CompleteLoopAmendSize.tight_least
+#print axioms CompleteLoopAmendSize.levy_size_equilibrium
+#print axioms CompleteLoopAmendSize.zero_on_menu_NEGATIVE
+#print axioms CompleteLoopAmendSize.size_witness

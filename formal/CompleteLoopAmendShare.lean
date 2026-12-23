@@ -723,3 +723,31 @@ end Votes
 end Economy
 
 end CompleteLoopAmendShare
+
+#print axioms CompleteLoopAmendShare.next_share
+#print axioms CompleteLoopAmendShare.share_grows_iff
+#print axioms CompleteLoopAmendShare.shares_toward_labour
+#print axioms CompleteLoopAmendShare.small_owner_falls
+#print axioms CompleteLoopAmendShare.share_sign
+#print axioms CompleteLoopAmendShare.slowP_regular
+#print axioms CompleteLoopAmendShare.slowD_base
+#print axioms CompleteLoopAmendShare.slow_ok
+#print axioms CompleteLoopAmendShare.pow_scale
+#print axioms CompleteLoopAmendShare.half_quarter
+#print axioms CompleteLoopAmendShare.two_fifths_half
+#print axioms CompleteLoopAmendShare.slow_theta
+#print axioms CompleteLoopAmendShare.slow_bse
+#print axioms CompleteLoopAmendShare.slow_Y
+#print axioms CompleteLoopAmendShare.slow_Y0
+#print axioms CompleteLoopAmendShare.slow_Y_high
+#print axioms CompleteLoopAmendShare.slow_Y_low
+#print axioms CompleteLoopAmendShare.sq_inv
+#print axioms CompleteLoopAmendShare.slow_euler
+#print axioms CompleteLoopAmendShare.slow_numbers
+#print axioms CompleteLoopAmendShare.slow_sign
+#print axioms CompleteLoopAmendShare.slow_first
+#print axioms CompleteLoopAmendShare.slow_second
+#print axioms CompleteLoopAmendShare.slow_exists
+#print axioms CompleteLoopAmendShare.mu_pos
+#print axioms CompleteLoopAmendShare.vote_decides_share
+#print axioms CompleteLoopAmendShare.wages_alone_NEGATIVE
