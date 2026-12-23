@@ -19,13 +19,15 @@ hours and claims, and the levy on wages may change at every date. Compute rent t
 ## Assumptions
 
 - `HReg` from `CompleteLoopHours`.
-- `PHyp`: positive capital and capacity, `0 ≤ τ_t < 1 - α - γ`, `κ_t < α`, `η_t < (1 - α - γ - τ_t)/(1 + ψ)`, invested
-  rent at most the rent there is, and returns that keep each household's discounted factor at or below some `k < 1`.
+- `PHyp`: positive capital and capacity, `0 ≤ τ_t < 1 - α - γ`, `κ_t < α`, `η_t < (1 - α - γ - τ_t)/(1 + ψ)`, a whole
+  levy that is not negative, invested rent between zero and the rent there is, and returns that keep each household's discounted factor at or below some `k < 1`.
 - In `hours_join`, claims add up to the given capital.
 
 ## Limits
 
 - The paths are given. The existence of matching capital for a chosen levy or vote is not proved here.
-- The levies on capital income and by labour share may be negative, which is a rebate.
+- The levy on capital income or by labour share may be negative, which is a rebate. The other levies must then pay
+  for it, since the whole levy is not negative.
+- Capacity and invested rent are separate paths. Rent invested in compute does not raise later capacity here.
 - Wealth does not change hours. The preference rules it out.
 - In the witness every household has the same patience and capital is constant.

@@ -70,7 +70,10 @@ with output `Y` and rent at the hours households choose at that date.
   `Kp = K` exist for a chosen levy or vote. That is the fixed point of the
   votes branch.
 - The condition on returns (`path`) is assumed for the given paths.
-- `κ` and `η` may be negative, which is a rebate. `τ` may not.
+- `κ` or `η` may be negative, which is a rebate. The other levies must then
+  pay for it, since the whole levy is not negative.
+- Capacity and invested rent are separate paths. Rent invested in compute
+  does not raise later capacity here.
 - Wealth does not change hours. The preference rules it out.
 - Compute that is used is paid for at unit cost and used up. The rent above
   cost is paid to claims or invested.
@@ -166,7 +169,8 @@ noncomputable def dues (u : ℕ → ℝ) (j : I) (t : ℕ) : ℝ :=
 end Defs
 
 /-- **The hypotheses on the paths.** Each levy leaves something of the
-income it falls on, and no more rent is invested than there is. -/
+income it falls on, the whole levy is not negative, and the rent invested is
+between zero and the rent there is. -/
 structure PHyp (E : HEcon I κ J) (p : Paths) (k : ℝ) : Prop where
   K_pos : ∀ t, 0 < p.K t
   C_pos : ∀ t, 0 < p.C t
@@ -174,6 +178,8 @@ structure PHyp (E : HEcon I κ J) (p : Paths) (k : ℝ) : Prop where
   τ_lt : ∀ t, p.τ t < 1 - E.P.α - E.P.γ
   κ_lt : ∀ t, p.κ t < E.P.α
   η_lt : ∀ t, p.η t < (1 - E.P.α - E.P.γ - p.τ t) / (1 + E.ψ)
+  levy_nonneg : ∀ t, 0 ≤ p.τ t + p.κ t + p.η t
+  inv_nonneg : ∀ t, 0 ≤ p.inv t
   inv_le : ∀ t, p.inv t ≤ rt E p t
   path : ∀ j, PathHyp (E.σ j) (E.P.β j) (blk E p).R k
 
@@ -512,6 +518,13 @@ theorem hours_chain_is_join [Nonempty I] {m M ρlo k lbar : ℝ} (G : HRange E m
       τ_lt := fun _ => H.wage_room
       κ_lt := fun _ => H.reg.α_pos
       η_lt := fun t => lt_of_le_of_lt (sub_le_sub_right (G.lam_le t) _) G.levy
+      levy_nonneg := fun t => by
+        show 0 ≤ E.τ + 0 + (E.lam t - E.τ)
+        linarith [G.lam_nonneg t]
+      inv_nonneg := fun t => by
+        have hC := capTot_pos H.reg
+        have hN := NM_pos H (hL t) hC H.τ_nonneg H.wage_room
+        classical exact rentC_nonneg (atL_regular H.reg hN) (αγ_lt H) hC (hL t)
       inv_le := fun t => le_rfl
       path := hB.path }
 
@@ -627,6 +640,11 @@ theorem wit_hyp (d : ℕ → Fin 3) : PHyp witB (witPaths d) ((64 / 65) ^ 2) whe
   η_lt := fun t => by
     show ![0, 0, 15 / 256] (d t) < ((1 - 1 / 4 - 1 / 2 - ![1 / 8, 15 / 64, 1 / 8] (d t)) / (1 + 1) : ℝ)
     generalize d t = i; fin_cases i <;> norm_num
+  levy_nonneg := fun t => by
+    show (0 : ℝ) ≤ ![1 / 8, 15 / 64, 1 / 8] (d t) + ![0, 21 / 128, 53 / 256] (d t)
+      + ![0, 0, 15 / 256] (d t)
+    generalize d t = i; fin_cases i <;> norm_num
+  inv_nonneg := fun _ => le_rfl
   inv_le := fun t => by
     rw [(wit_market d t).2]
     show (0 : ℝ) ≤ _
@@ -740,6 +758,8 @@ theorem neg_hyp : PHyp witB negPaths (128 / 455) where
   τ_lt := fun _ => by show (1 / 8 : ℝ) < 1 - 1 / 4 - 1 / 2; norm_num
   κ_lt := fun _ => by show (0 : ℝ) < 1 / 4; norm_num
   η_lt := fun _ => by show (0 : ℝ) < (1 - 1 / 4 - 1 / 2 - 1 / 8) / (1 + 1); norm_num
+  levy_nonneg := fun _ => by show (0 : ℝ) ≤ 1 / 8 + 0 + 0; norm_num
+  inv_nonneg := fun _ => le_rfl
   inv_le := fun _ => by
     obtain ⟨⟨-, -, -, r1⟩, -⟩ := market_witness
     exact r1.ge
