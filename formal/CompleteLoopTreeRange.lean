@@ -612,23 +612,24 @@ theorem Btop_nonneg {Rb Yb K0 : ℝ} (hR : 0 ≤ Rb) (hY : 0 ≤ Yb) (hK : 0 ≤
 /-- A level `d` low enough that consuming `d` at one node is worse than
 consuming `ybar` at every node. -/
 theorem exists_low [Fintype Nd] {σ : I → ℝ} (hσ : ∀ j, 1 < σ j) {π : I → Nd → ℝ}
-    (hπ : ∀ j n, 0 < π j n) {ybar : ℝ} (hy : 0 < ybar) (Λ : ℝ) :
-    ∃ d, 0 < d ∧ d ≤ ybar ∧ ∀ j n, π j n * crraUtility (σ j) d
+    (hπ : ∀ j n, 0 < π j n) {ybar : ℝ} (hy : 0 < ybar) (Λ : ℝ) {d0 : ℝ} (hd0 : 0 < d0) :
+    ∃ d, 0 < d ∧ d ≤ d0 ∧ d ≤ ybar ∧ ∀ j n, π j n * crraUtility (σ j) d
       + ((∑ k, π j k) - π j n) * Λ < (∑ k, π j k) * crraUtility (σ j) ybar := by
   have h : ∀ j n, ∀ᶠ d in 𝓝[>] (0 : ℝ), π j n * crraUtility (σ j) d
       + ((∑ k, π j k) - π j n) * Λ < (∑ k, π j k) * crraUtility (σ j) ybar := fun j n =>
     (tendsto_atBot_add_const_right _ _
       ((crra_bot (hσ j)).const_mul_atBot (hπ j n))).eventually_lt_atBot _
-  obtain ⟨d, h1, h2, h3⟩ := ((eventually_mem_nhdsWithin (a := (0 : ℝ)) (s := Set.Ioi 0)).and
-    (((eventually_le_nhds hy).filter_mono nhdsWithin_le_nhds).and
-      (eventually_all.mpr fun j => eventually_all.mpr (h j)))).exists
-  exact ⟨d, h1, h2, h3⟩
+  obtain ⟨d, h1, h0, h2, h3⟩ := ((eventually_mem_nhdsWithin (a := (0 : ℝ)) (s := Set.Ioi 0)).and
+    (((eventually_le_nhds hd0).filter_mono nhdsWithin_le_nhds).and
+      (((eventually_le_nhds hy).filter_mono nhdsWithin_le_nhds).and
+        (eventually_all.mpr fun j => eventually_all.mpr (h j))))).exists
+  exact ⟨d, h1, h0, h2, h3⟩
 
 /-- The clamped economy meets the conditions of the tree equilibrium. -/
 theorem clamp_hyp [Fintype Nd] [DecidableEq Nd] (p : Prim E lbar) (r : RentHyp E rn)
     (hℓ : ∀ j, 0 < E.ℓ j) (hσ : ∀ j, 1 < E.σ j) (e : TEdges E lbar m M) (f : NodeFloor E tr kap m ψ)
-    (h : NodeHyp E lbar M tr tx kap pr ψ) :
-    ∃ d, 0 < d ∧ ∃ M' Λ ybar Rb Yb, THyp (clampE (prodTree E rn tr tx kap pr
+    (h : NodeHyp E lbar M tr tx kap pr ψ) {d0 : ℝ} (hdp : 0 < d0) :
+    ∃ d, 0 < d ∧ d ≤ d0 ∧ ∃ M' Λ ybar Rb Yb, THyp (clampE (prodTree E rn tr tx kap pr
       (fun j => flat (E.σ j) d)) (floorAt E tr ψ) M) M' d Λ ybar Rb Yb := by
   have hlo := floorAt_pos (Nd := Nd) p f
   have hloM := floorAt_le (Nd := Nd) e f
@@ -652,7 +653,7 @@ theorem clamp_hyp [Fintype Nd] [DecidableEq Nd] (p : Prim E lbar) (r : RentHyp E
   have hΛj : ∀ j, 1 / (E.σ j - 1) ≤ Λ := fun j =>
     single_le_sum (f := fun j => 1 / (E.σ j - 1))
       (fun i _ => (one_div_pos.mpr (by linarith [hσ i])).le) (mem_univ j)
-  obtain ⟨d, hd0, hdy, hd⟩ := exists_low (Nd := Nd) hσ hπ hy0 Λ
+  obtain ⟨d, hd0, hdd, hdy, hd⟩ := exists_low (Nd := Nd) hσ hπ hy0 Λ hdp
   set rb : Nd → ℝ := fun n => Rk E (floorAt E tr ψ n)
     + E.P.γ * (E.Y (floorAt E tr ψ n) / floorAt E tr ψ n) with hrb
   have hrb0 : ∀ n, 0 ≤ rb n := fun n => add_nonneg (p.ret_pos (hlo n)).le
@@ -663,7 +664,7 @@ theorem clamp_hyp [Fintype Nd] [DecidableEq Nd] (p : Prim E lbar) (r : RentHyp E
   have hYb0 : 0 ≤ Yb := mul_nonneg (by linarith) hYM.le
   have hK0 := p.reg.K0_pos.le
   have hB := Btop_nonneg hRb0 hYb0 hK0
-  refine ⟨d, hd0, E.P.K0 + ∑ n, Btop Rb Yb E.P.K0 (tr.rank n), Λ, ybar, Rb, Yb, ?_⟩
+  refine ⟨d, hd0, hdd, E.P.K0 + ∑ n, Btop Rb Yb E.P.K0 (tr.rank n), Λ, ybar, Rb, Yb, ?_⟩
   exact
   { π_pos := hπ
     R_cont := fun n => (((p.capI_cont.add r.cont).div continuousOn_id
@@ -913,11 +914,12 @@ end Step
 /-- **The conclusion on a tree.** A capital profile `S` and plans `a` that are
 an equilibrium of the production economy, with capital at every node between
 `lo n` and `M`. Utility is flattened below a level `d > 0` that no plan
-reaches, so consumption is positive everywhere, and every plan is best for
+reaches, and `d` can be taken as small as wanted. So consumption is positive
+everywhere, and every plan is best for
 true CRRA utility among the feasible plans with positive consumption. -/
 def TreeSolved [Fintype Nd] (E : Econ I κ J) (rn : ℝ → ℝ) (tr : CompleteLoopTree.Tree Nd)
     (tx : Nd → ℝ → ℝ) (kap pr lo : Nd → ℝ) (M : ℝ) : Prop :=
-  ∃ d, 0 < d ∧ ∃ S a,
+  ∀ d0, 0 < d0 → ∃ d, 0 < d ∧ d ≤ d0 ∧ ∃ S a,
     TreeEq (prodTree E rn tr tx kap pr (fun j => flat (E.σ j) d)) S a ∧
     (∀ n, lo n ≤ Kof (prodTree E rn tr tx kap pr (fun j => flat (E.σ j) d)) S n ∧
       Kof (prodTree E rn tr tx kap pr (fun j => flat (E.σ j) d)) S n ≤ M) ∧
@@ -933,7 +935,8 @@ theorem tree_range [Fintype Nd] [DecidableEq Nd] (p : Prim E lbar) (r : RentHyp 
     (hδ1 : E.P.δ < 1) (hℓ : ∀ j, 0 < E.ℓ j) (hσ : ∀ j, 1 < E.σ j) (e : TEdges E lbar m M)
     (f : NodeFloor E tr kap m ψ) (h : NodeHyp E lbar M tr tx kap pr ψ) :
     TreeSolved E rn tr tx kap pr (floorAt E tr ψ) M := by
-  obtain ⟨d, hd, M', Λ, ybar, Rb, Yb, H⟩ := clamp_hyp p r hℓ hσ e f h
+  intro d0 hd0
+  obtain ⟨d, hd, hdd, M', Λ, ybar, Rb, Yb, H⟩ := clamp_hyp p r hℓ hσ e f h hd0
   obtain ⟨S, hS, s, hs, hclear, -⟩ := tree_equilibrium H
   set T := clampE (prodTree E rn tr tx kap pr (fun j => flat (E.σ j) d)) (floorAt E tr ψ) M with hT
   have hEq : TreeEq T S fun j => acl T S j (s j) :=
@@ -963,7 +966,7 @@ theorem tree_range [Fintype Nd] [DecidableEq Nd] (p : Prim E lbar) (r : RentHyp 
       (acl T S j (s j)) n := fun j n => by
     rw [← cnsA_clamp hband]; exact hc j n
   have hE := treeEq_of_clamp hband hEq
-  refine ⟨d, hd, S, _, hE, hband, hc', fun j b hb hb0 => ?_⟩
+  refine ⟨d, hd, hdd, S, _, hE, hband, hc', fun j b hb hb0 => ?_⟩
   have h1 := hE.best j b hb
   have h2 : valA (prodTree E rn tr tx kap pr (fun j => crraUtility (E.σ j))) S j b
       ≤ valA (prodTree E rn tr tx kap pr (fun j => flat (E.σ j) d)) S j b :=
