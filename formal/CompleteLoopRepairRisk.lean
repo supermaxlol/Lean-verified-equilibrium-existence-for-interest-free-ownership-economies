@@ -1134,8 +1134,6 @@ theorem reach_par {P : List S → S → ℝ} {n m : Hist S T} (h : histPar n = s
 def reachTree (P : List S → S → ℝ) (T : ℕ) : CompleteLoopTree.Tree (RHist P T) where
   par := fun n => (histPar n.1).pmap Subtype.mk fun _ hm => reach_par hm n.2
   rank := fun n => n.1.1.val
-  T := T + 1
-  rank_lt := fun n => n.1.1.isLt
   rank_par := fun n m h => by
     obtain ⟨a, _, ha, rfl⟩ := Option.pmap_eq_some_iff.1 h
     exact (histTree S T).rank_par n.1 a ha
@@ -1333,7 +1331,7 @@ theorem risk_chain [Nonempty I] [Fintype S] [MeasurableSpace S] [MeasurableSingl
   have hE : ∀ t, EconLinks E u (g t) L t := fun t => by
     have H' : Plain (withCap E s0) lbar := ⟨H.reg, H.out, H.δ_pos, H.β_lt_one, H.σ_pos,
       H.σ_ne_one, H.ℓ_nonneg, H.ℓ_sum, H.lam_nonneg, H.lam_le, H.levy⟩
-    exact econLinks_of H' (hR s0 le_rfl h4).2.1 (congrFun hlam t)
+    exact econLinks_of H' (hR.2 s0 le_rfl h4).2.1 (congrFun hlam t)
   have hiff : ∀ (ω : ℕ → S) t, RiskChainAt e x0 (fun h _ => g h.length) E u ω L t ↔
       InstitutionalViability (stateAt e x0 (fun h _ => g h.length) (prefixList t ω)) := by
     intro ω t
