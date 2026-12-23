@@ -565,7 +565,7 @@ theorem house_hyp : ∃ δ Λ ybar : ℝ, 0 < δ ∧
   have hΛ : ∀ j, 1 / (V.σ j - 1) ≤ Λ := fun j =>
     single_le_sum (f := fun j => 1 / (V.σ j - 1))
       (fun i _ => (one_div_pos.mpr (sub_pos.mpr (h.σ_gt_one i))).le) (mem_univ j)
-  obtain ⟨d, hd0, hdy, hd⟩ := exists_low h.σ_gt_one hπ hy0 Λ
+  obtain ⟨d, hd0, hdy, -, hd⟩ := exists_low h.σ_gt_one hπ hy0 Λ hy0
   refine ⟨d, Λ, ybar, hd0, fun j n => hy (j, n), ?_⟩
   exact
     { π_pos := hπ
