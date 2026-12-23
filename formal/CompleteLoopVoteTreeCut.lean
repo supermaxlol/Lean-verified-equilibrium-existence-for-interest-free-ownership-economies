@@ -3,7 +3,7 @@ Copyright (c) 2026 Shehzad Ahmed. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Author: Shehzad Ahmed
 -/
-import CompleteLoopVoteTreeRange
+import CompleteLoopVoteTreeBounds
 import CompleteLoopTreeFamily
 import CompleteLoopTreeRangeInfinite
 
@@ -17,7 +17,8 @@ namespace CompleteLoopVoteTreeCut
 
 open Finset Filter Topology
 open CompleteLoopTree CompleteLoopTreeInf CompleteLoopVoteTree CompleteLoopVoteTreeHouse CrraGeneralSigma
-  CompleteLoopNodeRange CompleteLoopVoteTreeRange CompleteLoopTreeRange
+  CompleteLoopNodeRange CompleteLoopVoteTreeRange CompleteLoopTreeRange CompleteLoopTreeFamily
+  CompleteLoopVoteTreeBounds
 open CompleteLoopTreeRangeInfinite (ich ipar_ich ich_of_par IChance ILevy cut_data crraE crraE_eq
   crra_low topU)
 
@@ -216,33 +217,6 @@ def VInf.Gains (j : I) (n : IHist S) (y' : I → IHist S → ℝ) : Prop :=
     ∃ η > 0, ∃ᶠ N in atTop, valN (W.at c z (W.y c z)) 0 j (a j) N + η
       ≤ valN (W.at c z y') 0 j b N
 
-open Classical in
-/-- Incomes when the split at node `n` becomes `τ`. -/
-noncomputable def VInf.ySplit (n : IHist S) (τ : ℝ) (j : I) (k : IHist S) : ℝ :=
-  W.y c z j k + if k = n then (τ - z n 2) * ((W.full c).lam n * yN (W.full c) plain z n)
-    * ((W.full c).ℓ j - xN (W.full c) plain z a n j) else 0
-
-/-- Household `j`'s income from output and rent at node `k`, if capacity
-there were `C`. -/
-noncomputable def VInf.incN (j : I) (k : IHist S) (C : ℝ) : ℝ :=
-  xN (W.full c) plain z a k j * ((W.prod.α - z k 2 * W.lam k)
-      * W.prod.Y C (kN (W.full c) plain z k) + W.prod.rn C (kN (W.full c) plain z k))
-    + W.ℓ j * ((W.prod.ω - (1 - z k 2) * W.lam k) * W.prod.Y C (kN (W.full c) plain z k))
-
-/-- Capacity carried out of `n` when the investment share there is `θ`. -/
-noncomputable def VInf.capTh (n : IHist S) (θ : ℝ) : ℝ :=
-  (1 - W.dc) * cap (W.full c) z n + spN (W.full c) plain z n θ / W.bc
-
-open Classical in
-/-- Incomes when the investment share at node `n` becomes `θ`: the owners of
-claims pay for it there, and incomes at the next nodes move with capacity. -/
-noncomputable def VInf.yInv (n : IHist S) (θ : ℝ) (j : I) (k : IHist S) : ℝ :=
-  W.y c z j k
-    + ((if k = n then xN (W.full c) plain z a n j
-          * (iN (W.full c) plain z n - spN (W.full c) plain z n θ) else 0)
-      + if ipar k = some n then
-          W.incN c z a j k (W.capTh c z n θ) - W.incN c z a j k (W.capTh c z n (z n 3)) else 0)
-
 /-- **A coalition carries a change**: it is decisive under the rule and every
 member gains. -/
 def VInf.Moves (n : IHist S) (y' : I → IHist S → ℝ) : Prop :=
@@ -254,7 +228,9 @@ keeps its limits and consumes a positive amount, the claims add up to
 capital, capacity is what the floor rule and the voted investment build, and
 the split and the share are in their ranges. Each plan catches up with every
 plan that keeps the limits and consumes a positive amount. No decisive
-coalition gains from another split or another investment share at any node. -/
+coalition gains from another split or another investment share at any node.
+The changed incomes are those of `CompleteLoopVoteTree`, `ySplit` and `yInv`,
+on this economy. -/
 structure VInf.VoteEq : Prop where
   limits : ∀ j, Limits (W.house c) j (a j)
   pos : ∀ j n, 0 < cN (W.house c) (W.r c z) (W.y c z) j (a j) n
@@ -265,9 +241,146 @@ structure VInf.VoteEq : Prop where
   build : ∀ n, z n 1 = capOut (W.full c) plain z n
   split_mem : ∀ n, z n 2 ∈ Set.Icc W.tlo W.thi
   share_mem : ∀ n, z n 3 ∈ Set.Icc (0 : ℝ) 1
-  split_unbeaten : ∀ n, ∀ τ ∈ Set.Icc W.tlo W.thi, ¬ W.Moves c z a n (W.ySplit c z a n τ)
-  invest_unbeaten : ∀ n, ∀ θ ∈ Set.Icc (0 : ℝ) 1, ¬ W.Moves c z a n (W.yInv c z a n θ)
+  split_unbeaten : ∀ n, ∀ τ ∈ Set.Icc W.tlo W.thi, ¬ W.Moves c z a n (ySplit (W.full c) plain z a n τ)
+  invest_unbeaten : ∀ n, ∀ θ ∈ Set.Icc (0 : ℝ) 1, ¬ W.Moves c z a n (yInv (W.full c) plain z a n θ)
 
 end NoLastDate
+
+/-! ## Each finite vote equilibrium is a finite-date equilibrium of one family -/
+
+section Family
+
+/-- What the family reads at a node: the return, the incomes and the node's
+four decisions. -/
+abbrev Vt (I : Type*) := ℝ × (I → ℝ) × (Fin 4 → ℝ)
+
+/-- **The family of economies**: at votes `w` the return at a node is `w.1`
+and the incomes are `w.2.1`. -/
+noncomputable def VInf.fam (W : VInf S I κ J) (c : ℝ) : VEcon S I (Vt I) where
+  base := W.house c
+  Rv := fun _ w _ => w.1
+  yv := fun j _ w _ => w.2.1 j
+
+/-- Clamp to an interval. -/
+noncomputable def clampR (lo hi x : ℝ) : ℝ := max lo (min x hi)
+
+omit [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J] in
+theorem clampR_mem {lo hi : ℝ} (h : lo ≤ hi) (x : ℝ) : clampR lo hi x ∈ Set.Icc lo hi :=
+  ⟨le_max_left _ _, max_le h (min_le_right _ _)⟩
+
+omit [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J] in
+theorem clampR_eq {lo hi x : ℝ} (h : x ∈ Set.Icc lo hi) : clampR lo hi x = x := by
+  unfold clampR; rw [min_eq_left h.2, max_eq_right h.1]
+
+/-- **The votes read from an allocation of the economy cut at `T`**, kept in
+the box. Inside the bounds the clamps change nothing. -/
+noncomputable def VInf.vOf (W : VInf S I κ J) (T : ℕ) (cT Rb Yb : ℝ) (yl : I → ℝ)
+    (lo hi : Fin 4 → ℝ) (z : Plan (Hist S T)) (n : IHist S) : Vt I :=
+  (clampR 0 Rb (ext T (nums (W.cut T cT) plain z).1 n),
+    fun j => clampR (yl j) Yb (ext T ((nums (W.cut T cT) plain z).2 j) n),
+    fun i => clampR (lo i) (hi i) (ext T (fun m => z m i) n))
+
+variable [Fintype S] {W : VInf S I κ J} {T : ℕ} {cT Rb Yb δ : ℝ} {yl : I → ℝ} {lo hi : Fin 4 → ℝ}
+  {z : Plan (Hist S T)}
+
+/-- The households' side of the cut, with CRRA utility. -/
+noncomputable abbrev frT (W : VInf S I κ J) (T : ℕ) (cT : ℝ) : TreeEcon (Hist S T) I :=
+  frame (W.cut T cT) fun j => crraUtility (W.σ j)
+
+section Read
+
+variable (hR : ∀ n, (nums (W.cut T cT) plain z).1 n ∈ Set.Icc 0 Rb)
+  (hy : ∀ j n, (nums (W.cut T cT) plain z).2 j n ∈ Set.Icc (yl j) Yb)
+include hR hy
+
+omit [Fintype S] in
+/-- **The cut family economy's consumption is the cut voting economy's (PROVED).** -/
+theorem cns_cut (Sp : Hist S T → ℝ) (j : I) (b : Hist S T → ℝ) (n : Hist S T) :
+    cnsA (trunc ((W.fam cT).at (W.vOf T cT Rb Yb yl lo hi z)) T δ) Sp j b n
+      = cN (frT W T cT) (nums (W.cut T cT) plain z).1 (nums (W.cut T cT) plain z).2 j b n := by
+  unfold cnsA VA Vof cN
+  simp only [trunc, VInf.fam, VInf.vOf, ext_emb, clampR_eq (hR n), clampR_eq (hy j n)]
+  rfl
+
+omit [Fintype S] in
+/-- **Feasible in the cut family economy is keeping the limits with
+consumption at least zero (PROVED).** -/
+theorem feas_cut (hκ : ∀ n, W.kap n = 0 ∨ W.kap n = 1) (Sp : Hist S T → ℝ) (j : I)
+    (b : Hist S T → ℝ) :
+    Feasible (trunc ((W.fam cT).at (W.vOf T cT Rb Yb yl lo hi z)) T δ) Sp j b ↔
+      Limits (frT W T cT) j b ∧
+        ∀ n, 0 ≤ cN (frT W T cT) (nums (W.cut T cT) plain z).1 (nums (W.cut T cT) plain z).2 j b n := by
+  set E' := trunc ((W.fam cT).at (W.vOf T cT Rb Yb yl lo hi z)) T δ
+  have hV : ∀ n, VA E' Sp j b n
+      = cN (frT W T cT) (nums (W.cut T cT) plain z).1 (nums (W.cut T cT) plain z).2 j b n + b n :=
+    fun n => by
+      have := cns_cut hR hy (δ := δ) (lo := lo) (hi := hi) Sp j b n
+      unfold cnsA at this; linarith
+  have hx : ∀ n, ain E' j b n = ain (frT W T cT) j b n := fun n => rfl
+  have hk : ∀ n, E'.κ n = W.kap (emb T n) := fun n => rfl
+  have hd : E'.dep = W.P.δ := rfl
+  have hk' : ∀ n, (frT W T cT).κ n = W.kap (emb T n) := fun n => rfl
+  have hd' : (frT W T cT).dep = W.P.δ := rfl
+  constructor
+  · intro hf
+    refine ⟨fun n => ⟨(hf n).1, fun h0 => ?_⟩, fun n => ?_⟩
+    · have h1 := (hf n).2
+      unfold capA capOf at h1
+      rw [hk' n] at h0
+      rw [hk n, h0, hd, hx] at h1
+      rw [hd']
+      have := h1.trans (min_le_left _ _)
+      linarith
+    · have h1 := (hf n).2
+      unfold capA capOf at h1
+      have := h1.trans (min_le_right _ _)
+      have h2 := hV n
+      unfold VA at h2
+      linarith
+  · rintro ⟨hl, hc⟩ n
+    refine ⟨(hl n).1, ?_⟩
+    have h2 := hV n
+    unfold VA at h2
+    unfold capA capOf
+    rcases hκ (emb T n) with h | h
+    · have h3 := (hl n).2 (by rw [hk']; exact h)
+      rw [hk n, h, hd, hx]
+      rw [hx] at h2
+      rw [hd'] at h3
+      refine le_min (by linarith) (by linarith [hc n])
+    · rw [hk n, h]
+      refine le_min (by linarith [hc n]) (by linarith [hc n])
+
+/-- **A best plan of the cut voting economy is best in the cut family economy
+once utility is flattened low enough (PROVED).** -/
+theorem opt_cut (hκ : ∀ n, W.kap n = 0 ∨ W.kap n = 1) {j : I} (hσ : 1 < W.σ j)
+    (hπ : ∀ n, 0 < (frT W T cT).π j n) {a : Hist S T → ℝ}
+    (hb : BestN (frT W T cT) (W.σ j) (nums (W.cut T cT) plain z).1 (nums (W.cut T cT) plain z).2 j a) :
+    ∃ δ0 > 0, ∀ δ, 0 < δ → δ ≤ δ0 → ∀ (Sp : Hist S T → ℝ) b,
+      Feasible (trunc ((W.fam cT).at (W.vOf T cT Rb Yb yl lo hi z)) T δ) Sp j b →
+      valA (trunc ((W.fam cT).at (W.vOf T cT Rb Yb yl lo hi z)) T δ) Sp j b
+        ≤ valA (trunc ((W.fam cT).at (W.vOf T cT Rb Yb yl lo hi z)) T δ) Sp j a := by
+  have : Nonempty (Hist S T) := ⟨⟨⟨0, Nat.succ_pos T⟩, Fin.elim0⟩⟩
+  obtain ⟨δ0, hδ0, H⟩ := flat_opt hπ hσ hb.2.1
+  refine ⟨δ0, hδ0, fun δ hδ hle Sp b hf => ?_⟩
+  obtain ⟨hca, H2⟩ := H δ hδ hle
+  have hval : ∀ b', valA (trunc ((W.fam cT).at (W.vOf T cT Rb Yb yl lo hi z)) T δ) Sp j b'
+      = ∑ n, (frT W T cT).π j n * crraE (W.σ j) (max (cN (frT W T cT)
+        (nums (W.cut T cT) plain z).1 (nums (W.cut T cT) plain z).2 j b' n) δ) := fun b' => by
+    unfold valA
+    refine sum_congr rfl fun n _ => ?_
+    rw [cns_cut hR hy]
+    rfl
+  rw [hval, hval]
+  have he : ∑ n, (frT W T cT).π j n * crraE (W.σ j) (max (cN (frT W T cT)
+        (nums (W.cut T cT) plain z).1 (nums (W.cut T cT) plain z).2 j a n) δ)
+      = uN (frT W T cT) (W.σ j) (nums (W.cut T cT) plain z).1 (nums (W.cut T cT) plain z).2 j a :=
+    sum_congr rfl fun n _ => by rw [max_eq_left (hca n), crraE_eq (hb.2.1 n)]
+  rw [he]
+  exact H2 _ fun hpos => hb.2.2 b ((feas_cut hR hy hκ Sp j b).1 hf).1 hpos
+
+end Read
+
+end Family
 
 end CompleteLoopVoteTreeCut
