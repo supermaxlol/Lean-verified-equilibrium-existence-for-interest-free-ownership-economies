@@ -7,6 +7,7 @@ import CompleteLoopVoteTreeCut
 import CompleteLoopVoteNode
 import CompleteLoopRepairSurge
 import CompleteLoopAmend
+import CompleteLoopTreeRangeWitness
 
 /-!
 # The complete loop with no last date, for any levy rule
@@ -257,5 +258,56 @@ theorem amended_no_last_date [Fintype St] [DecidableEq St] [Nonempty St] [Nonemp
   exact le_trans (mul_le_mul_of_nonneg_right (by exact_mod_cast h1) hu) hlev
 
 end Amend
+
+/-! ## Witness with real risk -/
+
+section Witness
+
+open CompleteLoopTreeRangeWitness CompleteLoopRepairInfinite CompleteLoopVoteTreeHours
+
+/-- With the tight rule on the tree of all histories, the first cut closes
+financing. -/
+theorem first_cut_inf : ¬ FinancingOpen (stateAt shock canonicalInstitutionalState
+    (tightRule canonicalInstitutionalState) [true]) := by
+  have hv := canonical_institutional_viability
+  intro ho
+  have h1 : repairCost (stateAt shock canonicalInstitutionalState
+      (tightRule canonicalInstitutionalState) []) (shock true)
+        ≤ tightRule canonicalInstitutionalState [] _ := (viable_cons_iff hv [] true).2.1 ho
+  have h2 : tightRule canonicalInstitutionalState []
+      (stateAt shock canonicalInstitutionalState (tightRule canonicalInstitutionalState) [])
+        = 100 := (raise_levy (e := shock) hv _ _ []).1 (viable_open hv)
+  rw [bool_cut, h2] at h1
+  omega
+
+/-- **The complete loop with no last date, with real risk (PROVED).** The yearly
+economy with chosen hours (`yearG`), votes by claims, the tight rule, and a cut
+with chance `1/4` after every history. There is a vote equilibrium with no last
+date in which the chain and the settlement hold at every node and the labour
+market clears at every node, and the history that starts with a cut is a
+closed node. -/
+theorem risk_witness : ∃ (m0 M cT ch : ℝ) (z : Plan (IHist Bool)) (a : Fin 2 → IHist Bool → ℝ),
+    0 < m0 ∧ 0 < cT ∧
+    Complete shock canonicalInstitutionalState (tightRule canonicalInstitutionalState) cutP
+      (hoursD yearG ![1, 0] (1 / 5) 100 0 1 VotingRulesOnMenu.majorityRule) (1 / 10000) cT z a ∧
+    (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧ (∀ n, cT ≤ z n 1 ∧ z n 1 ≤ ch) ∧
+    (∀ n, HoursAt yearG (voteOn (itree Bool) ihl shock canonicalInstitutionalState
+      (tightRule canonicalInstitutionalState) cutP
+      (hoursD yearG ![1, 0] (1 / 5) 100 0 1 VotingRulesOnMenu.majorityRule) (1 / 10000)
+      fun _ => cT) z a n) ∧
+    ¬ FinancingOpen (stateAt shock canonicalInstitutionalState
+      (tightRule canonicalInstitutionalState) [true]) := by
+  have hb := hours_base yearG_base
+  have hℓ : ∀ j, 0 < (hoursD yearG ![1, 0] (1 / 5) 100 0 1 VotingRulesOnMenu.majorityRule).ℓ j :=
+    fun j => div_pos (CompleteLoopHours.eff_pos yearG_base.hreg (by fin_cases j <;> norm_num [yearG]))
+      (CompleteLoopHours.Th_pos yearG_base.hreg)
+  obtain ⟨m0, M, cT, ch, z, a, h1, h2, hc, h3, h4, -⟩ := tight_no_last_date (St := Bool) (e := shock)
+    (x0 := canonicalInstitutionalState) (P := cutP) (u := 1 / 10000) hb hℓ (by norm_num)
+    canonical_institutional_viability canonical_tight.1 (fun s => by cases s <;> decide)
+    (fun _ s => by cases s <;> norm_num [cutP]) (fun _ => by norm_num [cutP])
+    (by rw [canonical_tight.2]; norm_num)
+  exact ⟨m0, M, cT, ch, z, a, h1, h2, hc, h3, h4, complete_hours yearG_base hc, first_cut_inf⟩
+
+end Witness
 
 end CompleteLoopVoteTreeJoin
