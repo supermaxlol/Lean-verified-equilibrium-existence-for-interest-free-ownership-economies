@@ -39,7 +39,8 @@ is open, so any further use has to prove what its cost of work is.
 
 ## Gaps
 
-- **The levy counts as used up (OPEN).** What the institution does with it is not followed in the goods balance.
+- **The levy counts as used up here.** `CompleteLoopVoteTight` follows it and names every use. Its `hours_votes_tight`
+  is the theorem to cite for the finite version.
 - **Hours do not respond to the split (OPEN).** They respond to capital and capacity, and so to the voted investment.
   Labour's part of the levy is a head charge here.
 - **No last date (OPEN).** The floors do not depend on the length of the tree, but the limit is not taken here.

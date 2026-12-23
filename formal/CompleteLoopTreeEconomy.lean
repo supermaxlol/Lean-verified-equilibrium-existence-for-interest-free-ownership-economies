@@ -46,6 +46,16 @@ from `tx` and curvature from `ut`.
 
 `THyp` asks for bounded returns near zero capital, so it does not hold for
 this economy as it stands. Existence with production is proved elsewhere.
+
+## Two things this file does not close
+
+- **Where the levy goes.** `goods_node` books the whole levy as used up at the
+  node. That is right only for the part the levy's receiver uses. For the
+  institution, `CompleteLoopRepairLedger` splits it into administration, the
+  stock carried on and what a cut destroys, and gives the one levy rule under
+  which nothing piles up.
+- **Compute capacity is free.** It is the same at every node, costs nothing and
+  never wears out. Votes on investment, paid from the rent, are to close this.
 -/
 
 namespace CompleteLoopTreeEconomy

@@ -108,6 +108,10 @@ curvatures that are not one, the levy's bound, and the capital range.
 - Hours have no upper limit in the household's choice. `hours_le_top` says
   when a limit would not bind.
 - Capacity does not bind in the witnesses.
+- **Compute rent goes to nobody.** When capacity binds, compute is paid its
+  share of output and the rent in it is counted as used up, as in the single
+  chain. Households do not get it. `CompleteLoopHoursMarket` states the
+  return with the rent paid to claims.
 -/
 
 namespace CompleteLoopHours

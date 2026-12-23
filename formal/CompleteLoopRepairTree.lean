@@ -67,6 +67,12 @@ output (`shareCost`). A fixed amount of goods (`goodsCost`) is a variant.
   repair. `CompleteLoopRepairInfinite` has no last date.
 - **The levy rule and the unit cost are given.** Votes are to set the levy.
   When the levy is a share of output, nothing in the economy changes it.
+- **Where the levy goes.** Settlement here books the whole levy as used up. The
+  institution uses only its administrative costs, and any surplus stays in its
+  budget until a cut destroys it. `CompleteLoopRepairLedger` splits the levy by
+  use at every node, and gives the rule under which nothing piles up.
+- **Compute capacity is free.** It is the same at every node, costs nothing and
+  never wears out. Votes on investment, paid from the rent, are to close this.
 - **`q` in `tree_survives` is assumed.** It is the households' choice, and is
   at most `1 - δ`.
 - **No trade in old claims at a closed node.** The limit is on each

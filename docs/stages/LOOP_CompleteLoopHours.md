@@ -41,6 +41,8 @@ Limits:
 - `ψ` is common to all households. Efficiencies and cost weights are given.
 - Hours have no upper limit in the household's choice.
 - Capacity does not bind in the witnesses.
+- Compute rent goes to nobody. When capacity binds, the rent in compute's share is counted as used up,
+  as in the single chain. `CompleteLoopHoursMarket` states the return with the rent paid to claims.
 
 Base used: `CompleteLoopOneChain`, `CompleteLoopRationed`, `CompleteLoopJoins`,
 `ComputeAugmentedProduction` (the wage), `LabourAllTypes` (Stage 1003, for the NEGATIVE). Stages 1004 to
