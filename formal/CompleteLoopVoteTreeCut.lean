@@ -545,4 +545,59 @@ theorem capOut_loc [Nonempty S] (hn : n.1.val < T) :
 
 end Local
 
+/-! ## Capacity carried out is at least the floor -/
+
+section Floor
+
+variable {Nd : Type*} [Fintype Nd] {V : VTree Nd I κ J} {lbar M ch : ℝ} {ψ : Nd → ℝ}
+  {z : Plan Nd} {a : I → Nd → ℝ}
+
+/-- **In a vote equilibrium in the band, every node carries out at least the
+least capacity (PROVED).** -/
+theorem build_ge (h : VHypT V lbar M ch ψ) (hv : VoteEq V plain z a)
+    (hr : ∀ n, Inner V n → ψ n ≤ z n 0 ∧ z n 0 ≤ M) (hcap : ∀ n, cap V z n ≤ ch) :
+    ∀ n, V.cl n ≤ z n 1 := by
+  have hk : ∀ n, kFl V ψ n ≤ kN V plain z n ∧ kN V plain z n ≤ M := fun n => by
+    unfold kN kFl
+    rcases hp : V.tr.par n with _ | m
+    · exact ⟨le_rfl, h.K0_le⟩
+    · exact hr m ⟨n, hp⟩
+  have key : ∀ n, cFl V n ≤ cap V z n → V.cl n ≤ z n 1 := fun n hc => by
+    have hcp : 0 < cap V z n := (cFl_pos h n).trans_le hc
+    have hKp : 0 < kN V plain z n := (kFl_pos h n).trans_le (hk n).1
+    have hb := h.bc_pos
+    rw [hv.build n]
+    unfold capOut
+    by_cases hi : Inner V n
+    · rw [ite_eq_left hi]
+      have hrent : baseN V z n ≤ rnN V plain z n := by
+        unfold baseN
+        rcases le_total (V.cl n - (1 - V.dc) * cap V z n) 0 with hs | hs
+        · rw [max_eq_left hs, mul_zero]; exact h.mreg.rn_nonneg hcp hKp
+        · rw [max_eq_right hs]
+          exact h.floor_rent n _ _ hc (hcap n) (hk n).1 (hk n).2
+      have hdem : baseN V z n
+          ≤ V.bc * max 0 (V.prod.D (plain n (z n 0)) - (1 - V.dc) * cap V z n) :=
+        mul_le_mul_of_nonneg_left (max_le_max le_rfl (sub_le_sub_right
+          ((h.cl_demand n).trans (h.mreg.D_mono (h.ψ_pos n) (hr n hi).1)) _)) hb.le
+      have htop : baseN V z n ≤ topN V plain z n := le_min hrent hdem
+      have hθ := hv.share_mem n
+      have hi' : iN V plain z n
+          = baseN V z n + z n 3 * (topN V plain z n - baseN V z n) := by
+        unfold iN spN; rw [ite_eq_left hi]
+      have h1 : baseN V z n ≤ iN V plain z n := by
+        rw [hi']; nlinarith [hθ.1]
+      have h2 : V.cl n - (1 - V.dc) * cap V z n ≤ baseN V z n / V.bc := by
+        unfold baseN; rw [mul_div_cancel_left₀ _ hb.ne']; exact le_max_right _ _
+      have h3 : baseN V z n / V.bc ≤ iN V plain z n / V.bc := div_le_div_of_nonneg_right h1 hb.le
+      linarith
+    · rw [ite_eq_right hi]
+  intro n
+  refine Tree.induction V.tr (fun n => V.cl n ≤ z n 1) (fun n hn => key n ?_)
+    (fun n m hnm ih => key n ?_) n
+  · unfold cFl cap; rw [hn]
+  · unfold cFl cap; rw [hnm]; exact ih
+
+end Floor
+
 end CompleteLoopVoteTreeCut
