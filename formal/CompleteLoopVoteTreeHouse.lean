@@ -40,6 +40,7 @@ hours or the votes, only has to supply the numbers.
 ## Limits
 
 The tree is finite. Curvature is one number per household and is not one.
+Production and prices are not in this file: the numbers are given.
 -/
 
 namespace CompleteLoopVoteTreeHouse
@@ -300,13 +301,24 @@ theorem aF_num_cont (E : TreeEcon Nd I) (j : I) : ∀ k n,
             | some m => aF (atNum E q.1.1 q.1.2) 0 j q.2 k m) + q.1.2 j n :=
         ((by fun_prop : Continuous fun q : ((Nd → ℝ) × (I → Nd → ℝ)) × (Nd → ℝ) => q.1.1 n).mul
           hx).add (by fun_prop)
-      exact ((continuous_apply n).comp continuous_snd).mul
-        (((continuous_const.mul hV).add (continuous_const.mul hx)).min hV)
+      have hκ : Continuous fun q : ((Nd → ℝ) × (I → Nd → ℝ)) × (Nd → ℝ) =>
+          min (E.κ n * (q.1.1 n * (match E.tr.par n with
+              | none => E.F0 j
+              | some m => aF (atNum E q.1.1 q.1.2) 0 j q.2 k m) + q.1.2 j n)
+            + (1 - E.κ n) * (1 - E.dep) * (match E.tr.par n with
+              | none => E.F0 j
+              | some m => aF (atNum E q.1.1 q.1.2) 0 j q.2 k m))
+          (q.1.1 n * (match E.tr.par n with
+              | none => E.F0 j
+              | some m => aF (atNum E q.1.1 q.1.2) 0 j q.2 k m) + q.1.2 j n) :=
+        ((continuous_const.mul hV).add (continuous_const.mul hx)).min hV
+      have hs : Continuous fun q : ((Nd → ℝ) × (I → Nd → ℝ)) × (Nd → ℝ) => q.2 n := by fun_prop
+      exact (hs.mul hκ :)
 
 omit [Fintype Nd] [Fintype I] in
 theorem acl_num_cont (E : TreeEcon Nd I) (j : I) (n : Nd) :
     Continuous fun q : ((Nd → ℝ) × (I → Nd → ℝ)) × (Nd → ℝ) =>
-      acl (atNum E q.1.1 q.1.2) 0 j q.2 n := aF_num_cont E j _ n
+      acl (atNum E q.1.1 q.1.2) 0 j q.2 n := aF_num_cont E j (E.tr.rank n + 1) n
 
 omit [Fintype I] in
 theorem val_num_cont (E : TreeEcon Nd I) (hu : ∀ j, Continuous (E.u j)) (j : I) :
@@ -347,10 +359,10 @@ section Props
 
 variable {E : TreeEcon Nd I} {δ Λ ybar Rb Yb : ℝ} (H : NHyp E δ Λ ybar)
   {p : (Nd → ℝ) × (I → Nd → ℝ)} (hp : p ∈ Num Nd I ybar Rb Yb) (hRb : 0 ≤ Rb) (hYb : 0 ≤ Yb)
-include hp hRb hYb
+include H hp hRb hYb
 
 theorem zero_box : (0 : Nd → ℝ) ∈ CBox (topM E Rb Yb) :=
-  fun n _ => ⟨le_rfl, M_nonneg (num_hyp H hp hRb hYb)⟩
+  Set.mem_univ_pi.mpr fun _ => ⟨le_rfl, M_nonneg (num_hyp H hp hRb hYb)⟩
 
 theorem clm_feas (j : I) : Feasible (atNum E p.1 p.2) 0 j (clm H.u_cont p j) :=
   feasible_acl (num_hyp H hp hRb hYb) (zero_box H hp hRb hYb) j
@@ -358,6 +370,7 @@ theorem clm_feas (j : I) : Feasible (atNum E p.1 p.2) 0 j (clm H.u_cont p j) :=
 
 theorem clm_nonneg (j : I) (n : Nd) : 0 ≤ clm H.u_cont p j n := (clm_feas H hp hRb hYb j n).1
 
+omit hp hRb hYb in
 /-- **Best among all feasible plans (PROVED).** -/
 theorem clm_best (j : I) {a : Nd → ℝ} (ha : Feasible (atNum E p.1 p.2) 0 j a) :
     valA (atNum E p.1 p.2) 0 j a ≤ valA (atNum E p.1 p.2) 0 j (clm H.u_cont p j) := by
@@ -395,7 +408,7 @@ end Props
 theorem clm_cont {E : TreeEcon Nd I} {δ Λ ybar Rb Yb : ℝ} (H : NHyp E δ Λ ybar) (hRb : 0 ≤ Rb)
     (hYb : 0 ≤ Yb) (j : I) (n : Nd) :
     ContinuousOn (fun p => clm H.u_cont p j n) (Num Nd I ybar Rb Yb) := by
-  rw [continuousOn_iff_continuous_restrict]
+  rw [continuousOn_iff_continuous_domRestrict]
   refine continuous_iff_continuousAt.mpr fun p0 => ?_
   have hq : Continuous fun q : Num Nd I ybar Rb Yb × (Nd → ℝ) =>
       ((q.1 : (Nd → ℝ) × (I → Nd → ℝ)), q.2) :=
@@ -429,7 +442,7 @@ theorem clm_bestN {E : TreeEcon Nd I} {δ Λ ybar Rb Yb : ℝ} (H : NHyp E δ Λ
   have hc : ∀ n, δ ≤ cN E p.1 p.2 j (clm H.u_cont p j) n := clm_floor H hp hRb hYb j
   have hc0 : ∀ n, 0 < cN E p.1 p.2 j (clm H.u_cont p j) n := fun n => hδ.trans_le (hc n)
   refine ⟨(feasible_iff hκ hc0).mp (clm_feas H hp hRb hYb j), hc0, fun b hb hbc => ?_⟩
-  have h1 := clm_best H hp hRb hYb j ((feasible_iff (S := 0) hκ hbc).mpr hb)
+  have h1 := clm_best H j ((feasible_iff (S := 0) hκ hbc).mpr hb)
   have h2 : uN E (σ j) p.1 p.2 j b ≤ valA (atNum E p.1 p.2) 0 j b :=
     sum_le_sum fun n _ => mul_le_mul_of_nonneg_left (by
       show _ ≤ E.u j _
@@ -442,5 +455,97 @@ theorem clm_bestN {E : TreeEcon Nd I} {δ Λ ybar Rb Yb : ℝ} (H : NHyp E δ Λ
   exact h2.trans (h1.trans h3.le)
 
 end Crra
+
+/-! ## NEGATIVE: wealth does not rank options at the limit -/
+
+section Neg
+
+/-- Two dates, one after the other. -/
+def twoTree : CompleteLoopTree.Tree (Fin 2) where
+  par := ![none, some 0]
+  rank := ![0, 1]
+  rank_par := by decide
+  rank_root := by decide
+
+/-- One household with patience `1/2` and no claims to start with. -/
+noncomputable def lone : TreeEcon (Fin 2) Unit where
+  tr := twoTree
+  K0 := 0
+  R := fun _ _ => 1
+  y := fun _ _ _ => 0
+  F0 := fun _ => 0
+  π := fun _ => ![1, 1 / 2]
+  u := fun _ => crraUtility 2
+  κ := fun _ => 1
+  dep := 0
+
+theorem crra_two {c : ℝ} (hc : 0 < c) : crraUtility 2 c = 1 - 1 / c := by
+  unfold crraUtility
+  rw [show (1 - 2 : ℝ) = -1 by norm_num, Real.rpow_neg_one]
+  field_simp
+  ring
+
+/-- Expected utility of a plan of the lone household at the return one. -/
+theorem lone_u {y : Unit → Fin 2 → ℝ} {b : Fin 2 → ℝ}
+    (hb : ∀ n, 0 < cN lone (fun _ => 1) y () b n) :
+    uN lone 2 (fun _ => 1) y () b
+      = (1 - 1 / (y () 0 - b 0)) + 1 / 2 * (1 - 1 / (b 0 + y () 1 - b 1)) ∧
+      0 < y () 0 - b 0 ∧ 0 < b 0 + y () 1 - b 1 := by
+  have e0 : cN lone (fun _ => 1) y () b 0 = y () 0 - b 0 := by
+    show 1 * (0 : ℝ) + y () 0 - b 0 = _; ring
+  have e1 : cN lone (fun _ => 1) y () b 1 = b 0 + y () 1 - b 1 := by
+    show 1 * b 0 + y () 1 - b 1 = _; ring
+  have h0 := hb 0
+  have h1 := hb 1
+  rw [e0] at h0
+  rw [e1] at h1
+  refine ⟨?_, h0, h1⟩
+  unfold uN
+  rw [Fin.sum_univ_two, e0, e1, crra_two h0, crra_two h1]
+  show (1 : ℝ) * _ + 1 / 2 * _ = _
+  ring
+
+/-- **NEGATIVE: wealth at the return on claims does not rank options.** The
+household consumes `1` now and `2` at the next date, holds no claims, and
+this is its best plan. An option takes `1/2` from its income now and adds
+`1` at the next date. At the return one its lifetime wealth rises by `1/2`.
+Under every plan it can follow it is worse off. -/
+theorem wealth_ranking_NEGATIVE :
+    BestN lone 2 (fun _ => 1) (fun _ => ![1, 2]) () 0 ∧
+      (1 / 2 - 1 : ℝ) + (3 - 2) / 1 = 1 / 2 ∧
+      ∀ b, Limits lone () b → (∀ n, 0 < cN lone (fun _ => 1) (fun _ => ![1 / 2, 3]) () b n) →
+        uN lone 2 (fun _ => 1) (fun _ => ![1 / 2, 3]) () b
+          < uN lone 2 (fun _ => 1) (fun _ => ![1, 2]) () 0 := by
+  have hc : ∀ n, 0 < cN lone (fun _ => 1) (fun _ => ![1, 2]) () 0 n := fun n => by
+    fin_cases n
+    · show (0 : ℝ) < 1 * 0 + 1 - 0; norm_num
+    · show (0 : ℝ) < 1 * 0 + 2 - 0; norm_num
+  have hv : uN lone 2 (fun _ => 1) (fun _ => ![1, 2]) () 0 = 1 / 4 := by
+    rw [(lone_u hc).1]
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Pi.zero_apply]
+    norm_num
+  refine ⟨⟨fun n => ⟨le_rfl, fun h => absurd h one_ne_zero⟩, hc, fun b hb hbc => ?_⟩, by norm_num,
+    fun b hb hbc => ?_⟩
+  · obtain ⟨h1, h2, h3⟩ := lone_u hbc
+    rw [hv, h1]
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one] at h2 h3 ⊢
+    have b0 := (hb 0).1
+    have b1 := (hb 1).1
+    have k1 : 1 + b 0 ≤ 1 / (1 - b 0) := by rw [le_div_iff₀ h2]; nlinarith
+    have k2 : 1 / 2 * (1 - b 0 / 2) ≤ 1 / (b 0 + 2 - b 1) := by
+      rw [le_div_iff₀ h3]
+      rcases le_or_gt (1 - b 0 / 2) 0 with h | h
+      · nlinarith
+      · nlinarith [mul_nonneg h.le b1]
+    linarith
+  · obtain ⟨h1, h2, h3⟩ := lone_u hbc
+    rw [hv, h1]
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one] at h2 h3 ⊢
+    have b0 := (hb 0).1
+    have k1 : 2 ≤ 1 / (1 / 2 - b 0) := by rw [le_div_iff₀ h2]; linarith
+    have k2 : 0 < 1 / (b 0 + 3 - b 1) := one_div_pos.mpr h3
+    linarith
+
+end Neg
 
 end CompleteLoopVoteTreeHouse
