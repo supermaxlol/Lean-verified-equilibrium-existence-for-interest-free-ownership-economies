@@ -270,7 +270,7 @@ theorem last_levy_falls [Fintype (RHist P T)] (hσ : ∀ j, 1 < D.σ j) (hβ : �
     exact mul_pos (mul_pos hlev hY) (hpay i hi)
 
 /-- Under votes by claims those who owe part of the levy are always decisive. -/
-theorem payers_decide {Nd : Type*} [Fintype Nd] {V : VTree Nd I κ J} {z : Plan Nd}
+theorem payers_decide {Nd : Type*} {V : VTree Nd I κ J} {z : Plan Nd}
     {a : I → Nd → ℝ} (hr : V.rule = VotingRulesOnMenu.majorityRule) (hℓ : ∀ j, 0 < V.ℓ j)
     {n : Nd} (hx0 : ∀ j, 0 ≤ xN V plain z a n j) (hx : ∑ j, xN V plain z a n j = 1)
     (hτ : 0 ≤ z n 2 ∧ z n 2 ≤ 1) :
