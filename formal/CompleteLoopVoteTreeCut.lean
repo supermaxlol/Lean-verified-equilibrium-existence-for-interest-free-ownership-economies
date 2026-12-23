@@ -9,9 +9,53 @@ import CompleteLoopTreeRangeInfinite
 import CompleteLoopTreeGain
 
 /-!
-# The voting economy on the infinite tree, cut at each date
+# Vote equilibria with no last date
 
-Work in progress.
+The voting economy of `CompleteLoopVoteTree` on the infinite tree of shock
+histories (`VInf`), and the existence of its vote equilibria. The equilibrium
+with no last date (`VInf.VoteEq`) says at every node what
+`CompleteLoopVoteTree.VoteEq` says on a finite tree. Its node laws and best
+plans are `VInf.Alloc`; the ballots use the original `ySplit` and `yInv`.
+
+## Results
+
+- PROVED `vote_equilibrium_no_last_date`: from `VoteBase` (no tree, no range)
+  and an infinite tree with levies at most `lbar`, at most `k` closures in a
+  row and positive chances that add up (`InfOK`), there is a vote equilibrium
+  with no last date. Capital stays in `[m0, M]` and capacity carried out in
+  `[cT, ch]` at every node.
+- PROVED `no_last_date_witness`: the year economy on the infinite line of
+  dates meets the conditions.
+- The steps, each PROVED:
+  - `cut_ok`, `cuts_finEq`: every cut of the tree at date `T` has a vote
+    equilibrium (from `votes_consumption_floor`), and it is a finite-date
+    equilibrium of one family of economies. `flat_opt`: best for true CRRA is
+    best for utility flattened below a floor that may depend on the cut, so
+    no floor uniform along the tree is needed.
+  - `limit_core`: a subsequence converges node by node (the family theorem);
+    the limit keeps the band, each household's limits, positive consumption
+    and catching up, claims adding up to capital, the build law and the
+    ranges (`build_ge`, `full_hyp`, the agreement lemmas `*_loc`).
+  - `slopes_of_limit`: the ballots' slopes pass to the limit, with the value
+    of investment summed over the next shocks (`VInf.dInv`).
+  - `gain_pos_inf`, `split_unbeaten_inf`, `invest_unbeaten_inf`: through
+    `CompleteLoopTreeGain.gain_bound`, a household that gains has a positive
+    income gain at its own marginal utility, so the slopes leave no decisive
+    coalition that gains.
+
+## Conventions and limits
+
+- A gain is read weakly: some `η > 0` and infinitely many depths where the
+  rival beats the plan in force by `η`. So "no coalition gains" is the strong
+  statement. A household's gain keeps its plan outside the subtree below the
+  node, as on the finite tree.
+- A voter values a change in incomes at the returns in force; a voter who
+  also counts a new return on claims not yet chosen is outside the votes'
+  convention.
+- The gain bound needs financing open or closed (`κ` zero or one) where
+  income rises; `CompleteLoopTreeGain.gain_NEGATIVE` shows that this cannot be
+  dropped. There is no NEGATIVE for this headline itself yet.
+- Every household has some labour (`VoteBase` asks `ℓ j > 0`).
 -/
 
 namespace CompleteLoopVoteTreeCut
@@ -1690,4 +1734,94 @@ theorem vote_equilibrium_no_last_date [Fintype S] [DecidableEq S] [Nonempty S] [
       invest_unbeaten := invest_unbeaten_inf hA hS hfull hzB hband },
     hband, fun n => hzbox n 1⟩
 
+/-! ## Witness -/
+
+section Witness
+
+open CompleteLoopVoteTreeWitness
+
+/-- The witness: the year economy of `CompleteLoopVoteTreeWitness` on the line
+of dates (one shock), with no levy and financing always open. -/
+noncomputable def wW : VInf Unit (Fin 2) (Fin 1) (Fin 1) :=
+  { yearD with lam := fun _ => 0, kap := fun _ => 1, pr := fun _ => 1 }
+
+theorem wW_ok : InfOK wW (1 / 50) 0 where
+  lam_nonneg := fun _ => le_rfl
+  lam_le := fun _ => by show (0 : ℝ) ≤ 1 / 50; norm_num
+  open_or := fun _ => Or.inr rfl
+  rows := fun n => by rw [row_eq]; simp [wW]
+  pr_pos := fun _ => one_pos
+  pr_root := fun _ => rfl
+  pr_sum := fun _ => by simp [wW]
+
+/-- **The headline applies (PROVED)**: the year economy on the infinite line of
+dates has a vote equilibrium with no last date. -/
+theorem no_last_date_witness : ∃ (m0 M cT ch : ℝ) (z : Plan (IHist Unit))
+    (a : Fin 2 → IHist Unit → ℝ), 0 < m0 ∧ 0 < cT ∧ wW.VoteEq cT z a ∧
+      (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧ (∀ n, cT ≤ z n 1 ∧ z n 1 ≤ ch) :=
+  vote_equilibrium_no_last_date (W := wW) yearD_base wW_ok
+
+end Witness
+
 end CompleteLoopVoteTreeCut
+
+#print axioms CompleteLoopVoteTreeCut.row_emb
+#print axioms CompleteLoopVoteTreeCut.cut_ok
+#print axioms CompleteLoopVoteTreeCut.flat_opt
+#print axioms CompleteLoopVoteTreeCut.clampR_mem
+#print axioms CompleteLoopVoteTreeCut.clampR_eq
+#print axioms CompleteLoopVoteTreeCut.cns_cut
+#print axioms CompleteLoopVoteTreeCut.feas_cut
+#print axioms CompleteLoopVoteTreeCut.opt_cut
+#print axioms CompleteLoopVoteTreeCut.root_sum
+#print axioms CompleteLoopVoteTreeCut.cuts_finEq
+#print axioms CompleteLoopVoteTreeCut.full_par
+#print axioms CompleteLoopVoteTreeCut.cut_par
+#print axioms CompleteLoopVoteTreeCut.hold_in
+#print axioms CompleteLoopVoteTreeCut.kN_loc
+#print axioms CompleteLoopVoteTreeCut.cap_loc
+#print axioms CompleteLoopVoteTreeCut.yN_loc
+#print axioms CompleteLoopVoteTreeCut.rnN_loc
+#print axioms CompleteLoopVoteTreeCut.baseN_loc
+#print axioms CompleteLoopVoteTreeCut.topN_loc
+#print axioms CompleteLoopVoteTreeCut.inner_full
+#print axioms CompleteLoopVoteTreeCut.inner_cut
+#print axioms CompleteLoopVoteTreeCut.iN_loc
+#print axioms CompleteLoopVoteTreeCut.capI_loc
+#print axioms CompleteLoopVoteTreeCut.wgN_loc
+#print axioms CompleteLoopVoteTreeCut.nums_loc
+#print axioms CompleteLoopVoteTreeCut.capOut_loc
+#print axioms CompleteLoopVoteTreeCut.build_ge
+#print axioms CompleteLoopVoteTreeCut.chance_of
+#print axioms CompleteLoopVoteTreeCut.fam_hyp
+#print axioms CompleteLoopVoteTreeCut.cFl_loc
+#print axioms CompleteLoopVoteTreeCut.kFl_loc
+#print axioms CompleteLoopVoteTreeCut.full_hyp
+#print axioms CompleteLoopVoteTreeCut.nums_hold_plain
+#print axioms CompleteLoopVoteTreeCut.ext_cut
+#print axioms CompleteLoopVoteTreeCut.limit_core
+#print axioms CompleteLoopVoteTreeCut.children_sum
+#print axioms CompleteLoopVoteTreeCut.emb_child
+#print axioms CompleteLoopVoteTreeCut.ain_loc
+#print axioms CompleteLoopVoteTreeCut.xN_loc
+#print axioms CompleteLoopVoteTreeCut.mu_loc
+#print axioms CompleteLoopVoteTreeCut.dSplit_loc
+#print axioms CompleteLoopVoteTreeCut.mpc_loc
+#print axioms CompleteLoopVoteTreeCut.mInc_loc
+#print axioms CompleteLoopVoteTreeCut.dInv_loc
+#print axioms CompleteLoopVoteTreeCut.marg_hold_plain
+#print axioms CompleteLoopVoteTreeCut.lim_of_ev
+#print axioms CompleteLoopVoteTreeCut.decisive_ev
+#print axioms CompleteLoopVoteTreeCut.slopes_of_limit
+#print axioms CompleteLoopVoteTreeCut.dat_one
+#print axioms CompleteLoopVoteTreeCut.dat_none
+#print axioms CompleteLoopVoteTreeCut.dsum_one
+#print axioms CompleteLoopVoteTreeCut.dsum_two
+#print axioms CompleteLoopVoteTreeCut.at_eq
+#print axioms CompleteLoopVoteTreeCut.gain_pos_inf
+#print axioms CompleteLoopVoteTreeCut.split_unbeaten_inf
+#print axioms CompleteLoopVoteTreeCut.inc_le'
+#print axioms CompleteLoopVoteTreeCut.invest_unbeaten_inf
+#print axioms CompleteLoopVoteTreeCut.vote_equilibrium_no_last_date
+#print axioms CompleteLoopVoteTreeCut.wW_ok
+#print axioms CompleteLoopVoteTreeCut.no_last_date_witness
