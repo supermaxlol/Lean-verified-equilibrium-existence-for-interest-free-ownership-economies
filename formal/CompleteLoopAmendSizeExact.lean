@@ -113,8 +113,8 @@ output times the part the household bears. So every household bearing a
 positive part is strictly worse off at every larger size, and no household
 bearing a nonnegative part is better off. The least allowed size is the
 best allowed size for the payers, not only the unbeaten one. -/
-theorem ySize_sub {Nd : Type*} [DecidableEq Nd] {V : VTree Nd I κ J} {z : Plan Nd}
-    {a : I → Nd → ℝ} {n : Nd} {l l' : ℝ} {j : I} :
+theorem ySize_sub {S : Type u} {V : VTree (IHist S) I κ J} {z : Plan (IHist S)}
+    {a : I → IHist S → ℝ} {n : IHist S} {l l' : ℝ} {j : I} :
     ySize V z a n l j n - ySize V z a n l' j n
       = (l' - l) * yN V plain z n * bears V z a n j := by
   unfold ySize
@@ -184,7 +184,7 @@ theorem unrestricted_menu_NEGATIVE [DecidableEq St] [Nonempty St] [Nonempty I]
     (ha : 0 < adminCost x0) (hs : ∀ s, e s ≠ Disturbance.costSurge)
     (hP : ∀ h s, 0 < P h s) (hP1 : ∀ h, ∑ s, P h s = 1) (hu : 0 < u)
     (hl : ((2 * adminCost x0 : ℕ) : ℝ) * u ≤ lbar) :
-    ∃ m0 cT z a, 0 < m0 ∧
+    ∃ m0 : ℝ, ∃ cT z a, 0 < m0 ∧
       (instV D e x0 (tightRule x0) P u).VoteEq cT z a ∧
       (instV D e x0 (tightRule x0) P u).Moves cT z a ⟨0, Fin.elim0⟩
         (ySize ((instV D e x0 (tightRule x0) P u).full cT) z a ⟨0, Fin.elim0⟩ 0) ∧
@@ -251,6 +251,7 @@ end Numbers
 
 #print axioms CompleteLoopAmendSizeExact.openMenu_iff
 #print axioms CompleteLoopAmendSizeExact.least_openMenu
+#print axioms CompleteLoopAmendSizeExact.ySize_sub
 #print axioms CompleteLoopAmendSizeExact.size_exact_equilibrium
 #print axioms CompleteLoopAmendSizeExact.unrestricted_menu_NEGATIVE
 #print axioms CompleteLoopAmendSizeExact.size_exact_witness
