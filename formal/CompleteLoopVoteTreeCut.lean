@@ -20,7 +20,7 @@ open CompleteLoopTree CompleteLoopTreeInf CompleteLoopVoteTree CompleteLoopVoteT
   CompleteLoopNodeRange CompleteLoopVoteTreeRange CompleteLoopTreeRange CompleteLoopTreeFamily
   CompleteLoopVoteTreeBounds
 open CompleteLoopTreeRangeInfinite (ich ipar_ich ich_of_par IChance ILevy cut_data crraE crraE_eq
-  crra_low topU)
+  crra_low topU dat)
 
 universe u
 
@@ -427,7 +427,7 @@ theorem cuts_finEq [DecidableEq S] [Nonempty I] {W : VInf S I κ J} {lbar : ℝ}
         VHypT (W.cut T cT) lbar M ch (fun _ => m0) ∧ VoteEq (W.cut T cT) plain z a ∧
         Slopes (W.cut T cT) plain z a ∧ (∀ n, NodeBounds (W.cut T cT) lbar m0 M c ch z a n) ∧
         FinEq ((W.fam cT).at (W.vOf T cT (W.rTop m0 M) (W.yTop M) (yLow W.toVData lbar m0 c)
-          (W.zlo m0 c) (W.zhi M ch) z)) T δ (fun n => z n 0) a := by
+          (W.zlo m0 cT) (W.zhi M ch) z)) T δ (fun n => z n 0) a := by
   obtain ⟨m0, M, c, cT, ch, h1, h2, h3, h4, h5, h6, hV⟩ := votes_consumption_floor.{u} hb k
   refine ⟨m0, M, c, cT, ch, h1, h2, h3, h4, h5, h6, fun T => ?_⟩
   obtain ⟨hyp, ⟨z, a, hv, hs, hr⟩, hnb⟩ :=
@@ -439,7 +439,7 @@ theorem cuts_finEq [DecidableEq S] [Nonempty I] {W : VInf S I κ J} {lbar : ℝ}
       ∈ Set.Icc (yLow W.toVData lbar m0 c j) (W.yTop M) := fun j n => (hn n).income j
   have hπ : ∀ j n, 0 < (frT W T cT).π j n := fun j n =>
     mul_pos (pow_pos (hb.reg.β_pos j) _) (h.pr_pos _)
-  choose d hd hD using fun j => opt_cut (lo := W.zlo m0 c) (hi := W.zhi M ch) hR hy h.open_or
+  choose d hd hD using fun j => opt_cut (lo := W.zlo m0 cT) (hi := W.zhi M ch) hR hy h.open_or
     (hb.σ_gt_one j) (hπ j) (hv.best j)
   set δ := min (1 / ((T : ℝ) + 1)) (univ.inf' univ_nonempty d)
   have hδ : 0 < δ := lt_min (by positivity) ((lt_inf'_iff _).2 fun j _ => hd j)
@@ -599,5 +599,112 @@ theorem build_ge (h : VHypT V lbar M ch ψ) (hv : VoteEq V plain z a)
   · unfold cFl cap; rw [hnm]; exact ih
 
 end Floor
+
+/-! ## The family's conditions and the whole tree's -/
+
+section Hyps
+
+variable [Fintype S] {W : VInf S I κ J} {lbar : ℝ} {k : ℕ}
+
+/-- The chances as `IChance`. -/
+theorem chance_of (h : InfOK W lbar k) : IChance W.kap W.pr 1 :=
+  { p_pos := h.pr_pos
+    p_root := h.pr_root
+    p_sum := h.pr_sum
+    close := fun n => by
+      rw [one_mul, ← h.pr_sum n]
+      refine sum_le_sum fun s _ => ?_
+      split_ifs
+      · exact (h.pr_pos _).le
+      · exact le_rfl }
+
+/-- The box of votes at every node. -/
+def box (rT yT : ℝ) (yl : I → ℝ) (lo hi : Fin 4 → ℝ) : Set (Vt I) :=
+  Set.Icc 0 rT ×ˢ (Set.pi Set.univ fun j => Set.Icc (yl j) yT) ×ˢ
+    Set.pi Set.univ fun i => Set.Icc (lo i) (hi i)
+
+/-- **The family meets the conditions of the family theorem (PROVED).** Capital
+lies in `[m0, M]` at every node, incomes from work are at least `yl j > 0`, and
+utility is CRRA, bounded above by `topU`. -/
+theorem fam_hyp (hb : VoteBase W.toVData lbar) (h : InfOK W lbar k) {m0 M rT yT c : ℝ}
+    {yl : I → ℝ} {lo hi : Fin 4 → ℝ} (hm : 0 < m0) (hyl : ∀ j, 0 < yl j) :
+    FHyp (W.fam c) (fun _ => box (I := I) rT yT yl lo hi) (fun _ => m0) (fun _ => M) (fun j _ => yl j)
+      (topU W.σ) := by
+  have hσ := hb.σ_gt_one
+  have htop : ∀ j, 1 / (W.σ j - 1) ≤ topU W.σ := fun j =>
+    single_le_sum (f := fun j => 1 / (W.σ j - 1))
+      (fun i _ => (one_div_pos.mpr (by linarith [hσ i])).le) (mem_univ j)
+  have htop0 : 0 ≤ topU W.σ :=
+    sum_nonneg fun i _ => (one_div_pos.mpr (by linarith [hσ i])).le
+  have hπ : ∀ j n, 0 < W.P.β j ^ (itree S).rank n * W.pr n := fun j n =>
+    mul_pos (pow_pos (hb.reg.β_pos j) _) (h.pr_pos n)
+  have hdat : ∀ j t, dat t (fun n => W.P.β j ^ (itree S).rank n * W.pr n) = W.P.β j ^ t := by
+    intro j t
+    have e : dat t (fun n => W.P.β j ^ (itree S).rank n * W.pr n)
+        = W.P.β j ^ t * dat t W.pr := by
+      unfold dat; rw [mul_sum]; rfl
+    rw [e, CompleteLoopTreeRangeInfinite.dat_p (chance_of h) t, mul_one]
+  have hπs : ∀ j, ∃ P, Tendsto (fun N => dsum N (fun n => W.P.β j ^ (itree S).rank n * W.pr n))
+      atTop (𝓝 P) := fun j => by
+    refine CompleteLoopTreeRangeInfinite.dsum_tendsto (fun n => (hπ j n).le)
+      (B := 1 / (1 - W.P.β j)) fun N => ?_
+    have hb0 := hb.reg.β_pos j
+    have hb1 := hb.β_lt_one j
+    rw [CompleteLoopTreeRangeInfinite.dsum_eq, one_div, ← tsum_geometric_of_lt_one hb0.le hb1]
+    simp only [hdat]
+    exact (summable_geometric_of_lt_one hb0.le hb1).sum_le_tsum (range N)
+      fun t _ => pow_nonneg hb0.le t
+  have hK0 := hb.reg.K0_pos
+  exact
+  { tree := rfl
+    B_compact := fun _ => isCompact_Icc.prod ((isCompact_univ_pi fun _ => isCompact_Icc).prod
+      (isCompact_univ_pi fun _ => isCompact_Icc))
+    π_pos := hπ
+    m_pos := fun _ => hm
+    R_cont := fun _ => (continuous_fst.comp continuous_fst).continuousOn
+    y_cont := fun j _ => ((continuous_apply j).comp
+      (continuous_fst.comp (continuous_snd.comp continuous_fst))).continuousOn
+    R_nonneg := fun _ w _ hw _ => hw.1.1
+    y_ge := fun j _ w _ hw _ => (hw.2.1 j (Set.mem_univ j)).1
+    ybar_pos := fun j _ => hyl j
+    F0_nonneg := fun j => mul_nonneg (hb.x0_nonneg j) hK0.le
+    F0_sum := by
+      show ∑ j, W.x0 j * W.P.K0 = W.P.K0
+      rw [← sum_mul, hb.x0_sum, one_mul]
+    κ_nonneg := fun n => by
+      show 0 ≤ W.kap n
+      rcases h.open_or n with e | e <;> simp [e]
+    κ_le := fun n => by
+      show W.kap n ≤ 1
+      rcases h.open_or n with e | e <;> simp [e]
+    dep_nonneg := hb.δ_pos.le
+    dep_le := hb.reg.δ_le_one
+    Λ_nonneg := htop0
+    u_le := fun j c => by
+      show crraE (W.σ j) c ≤ _
+      by_cases hc : 0 < c
+      · have := flat_le (hσ j) hc c
+        rw [flat_eq le_rfl] at this
+        rw [crraE_eq hc]
+        exact le_trans this (htop j)
+      · unfold crraE; rw [ite_eq_right hc]; exact htop0
+    u_cont := fun j => crra_cont.congr fun c hc => crraE_eq hc
+    u_mono := fun j a ha b hb' hab => by
+      show crraE (W.σ j) a ≤ crraE (W.σ j) b
+      rw [crraE_eq ha, crraE_eq hb']
+      exact crra_mono (by linarith [hσ j]) (by linarith [hσ j]) ha hab
+    low := fun j L => crra_low (hσ j) L
+    π_sum := hπs
+    u_sum := fun j => by
+      obtain ⟨P, hP⟩ := hπs j
+      refine ⟨|crraE (W.σ j) (yl j)| * P, ?_⟩
+      have e : ∀ N, dsum N (fun n => (W.house c).π j n * |(W.house c).u j (yl j)|)
+          = |crraE (W.σ j) (yl j)| * dsum N (fun n => W.P.β j ^ (itree S).rank n * W.pr n) :=
+        fun N => by
+          rw [← dsum_cmul]
+          exact dsum_congr fun n _ => mul_comm _ _
+      exact (hP.const_mul _).congr fun N => (e N).symm }
+
+end Hyps
 
 end CompleteLoopVoteTreeCut
