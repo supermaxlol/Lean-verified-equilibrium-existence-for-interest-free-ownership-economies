@@ -155,8 +155,9 @@ theorem fhyp_toRef {ybar : I → IHist S → ℝ} (H : FHyp F B m Mb ybar Λ) :
       rcases (F.at w).tr.par n with _ | p
       · exact H.F0_nonneg j
       · exact le_rfl
-    have hR := mul_nonneg (H.R_nonneg n (w n) _ (hw n) hK) hx
-    have hy := H.y_ge j n (w n) _ (hw n) hK
+    have hK' : Kof (F.at w) X n ∈ Set.Icc (m n) (Mb n) := hK
+    have hR := mul_nonneg (H.R_nonneg n (w n) _ (hw n) hK') hx
+    have hy := H.y_ge j n (w n) _ (hw n) hK'
     unfold cnsA VA Vof
     show ybar j n ≤ F.Rv n (w n) _ * _ + F.yv j n (w n) _ - 0
     linarith
@@ -219,9 +220,9 @@ theorem trunc_capOf_nonneg_ref (j : I) (n : Hist S T) {x : ℝ} (hx : 0 ≤ x) :
   capOf_nonneg_gen _ _ j n hx (H.R_nonneg _ _ _ (hw _) (hK n))
     (H.y_nonneg j _ _ _ (hw _) (hK n)) (H.κ_nonneg _) (H.κ_le _) H.dep_le
 
+omit hw hK in
 /-- Claims brought into a cut node under the restricted reference plan are
 the claims brought in under the reference plan itself. -/
-omit hw hK in
 theorem ain_ref_ext (j : I) (ν : Hist S T) :
     ain (F.at w) j (ext T (fun ν => ref j (emb T ν))) (emb T ν)
       = ain (F.at w) j (ref j) (emb T ν) := by
@@ -340,7 +341,7 @@ rival before `N` and whose consumption in every finite economy, at every
 node of depth at least `N`, is at least `cbar`. With an income floor the
 zero fractions do this; with only a reference plan it is a real condition
 on the rival, stated here rather than assumed away. -/
-def SpliceableRef {S I V : Type*} (F : VEcon S I V) (cbar : I → IHist S → ℝ)
+def SpliceableRef {S I V : Type*} [Fintype I] (F : VEcon S I V) (cbar : I → IHist S → ℝ)
     (v : ℕ → IHist S → V) (δ : ℕ → ℝ) (Sp : ∀ T, Hist S T → ℝ)
     (vstar : IHist S → V) (astar : I → IHist S → ℝ) (j : I) (b : IHist S → ℝ) : Prop :=
   ∀ N, ∃ s' ∈ Frac,
@@ -593,11 +594,10 @@ theorem catch_boundRef (j : I) (b : IHist S → ℝ) (hb : Feasible (F.at vstar)
     set T := φ k with hT
     set sT : Hist S T → ℝ := fun ν => s' (emb T ν) with hsT_def
     have hsT : sT ∈ Frac := fun ν _ => hs' _ (Set.mem_univ _)
-    have hext : ext T sT = s' := funext fun n => by
+    have hext : ∀ q : IHist S, q.1 ≤ T → ext T sT q = s' q := fun q hq => by
       unfold ext
-      split_ifs with h
-      · rfl
-      · simp only [hs'_def, show ¬ n.1 < N by omega, ↓reduceIte]
+      rw [dif_pos hq]
+      rfl
     set pT := acl (trunc (F.at (v T)) T (δ T)) (Sp T) j sT with hpT_def
     have hpF : Feasible (trunc (F.at (v T)) T (δ T)) (Sp T) j pT :=
       feasible_acl_gen _ _ j hsT (H.F0_nonneg j) fun ν x hx => trunc_capOf_nonneg_ref H (hv T) (hK T) j ν hx
@@ -605,9 +605,16 @@ theorem catch_boundRef (j : I) (b : IHist S → ℝ) (hb : Feasible (F.at vstar)
     rw [valA_trunc_eq (F.at (v T)) (H.tr _), valA_trunc_eq (F.at (v T)) (H.tr _), dsum_split (show N ≤ T + 1 by omega),
       dsum_split (show N ≤ T + 1 by omega)] at hopt
     have hpe : ∀ q : IHist S, q.1 ≤ T → ext T pT q = acl (F.at (v T)) (ext T (Sp T)) j s' q := fun q hq => by
-      have := acl_trunc (F.at (v T)) (H.tr _) T (δ T) (Sp T) j sT (nodeT T q hq)
-      rw [hext] at this
-      exact (ext_emb T pT (nodeT T q hq)).trans this
+      have h1 := acl_trunc (F.at (v T)) (H.tr _) T (δ T) (Sp T) j sT (nodeT T q hq)
+      rw [emb_nodeT] at h1
+      have h2 : acl (F.at (v T)) (ext T (Sp T)) j (ext T sT) q
+          = acl (F.at (v T)) (ext T (Sp T)) j s' q :=
+        acl_agree _ _ j (T + 1) (fun m hm => hext m (by
+          rw [H.tr (v T)] at hm
+          exact Nat.le_of_lt_succ hm)) q (by
+          rw [H.tr (v T)]
+          exact Nat.lt_succ_of_le hq)
+      exact (ext_emb T pT (nodeT T q hq)).trans (h1.trans h2)
     have hhead : dsum N (fun n => F.base.π j n * F.base.u j (max (cnsA (F.at (v T)) (ext T (Sp T)) j (ext T pT) n) (δ T)))
         = dsum N (fun n => F.base.π j n * F.base.u j (max (cnsA (F.at (v T)) (ext T (Sp T)) j
           (acl (F.at (v T)) (ext T (Sp T)) j s') n) (δ T))) :=
@@ -622,7 +629,7 @@ theorem catch_boundRef (j : I) (b : IHist S → ℝ) (hb : Feasible (F.at vstar)
         ≤ dIco N (T + 1) (fun n => F.base.π j n * F.base.u j
           (max (cnsA (F.at (v T)) (ext T (Sp T)) j (ext T pT) n) (δ T))) := dIco_mono_on fun n hn1 hn2 => by
       have hc : cbar j n ≤ cnsA (F.at (v T)) (ext T (Sp T)) j (ext T pT) n := by
-        rw [hpe n (by omega)]
+        rw [cnsA_congr _ (H.tr _) _ j n (fun m hm => hpe m (by omega))]
         exact hs'tail T hk n hn1 (by omega)
       have hu := uflat_ref H j (hδ T) (H.cbar_pos j n) hc
       have hp := H.π_pos j n
@@ -683,7 +690,7 @@ theorem valN_lowerRef (j : I) (N : ℕ) :
       ≤ Λ * PwRef H j := by
     have h3 : dIco N (T + 1) (fun n => F.base.π j n * F.base.u j
           (max (cnsA (F.at (v T)) (ext T (Sp T)) j (ext T (a T j)) n) (δ T)))
-        ≤ dIco N (T + 1) (fun n => Λ * F.base.π j n) := dIco_mono fun n => by
+        ≤ dIco N (T + 1) (fun n => Λ * F.base.π j n) := dIco_mono_on fun n _ _ => by
       have := H.u_le j (max (cnsA (F.at (v T)) (ext T (Sp T)) j (ext T (a T j)) n) (δ T))
       have := H.π_pos j n
       nlinarith
@@ -696,7 +703,6 @@ theorem valN_lowerRef (j : I) (N : ℕ) :
     linarith [h3, h4, mul_nonneg H.Λ_nonneg h5]
   have hsplit := dsum_split (f := fun n => F.base.π j n * F.base.u j
     (max (cnsA (F.at (v T)) (ext T (Sp T)) j (ext T (a T j)) n) (δ T))) (show N ≤ T + 1 by omega)
-  unfold valN
   linarith
 
 /-- **The limit plan's value is a convergent sum.** -/
@@ -845,7 +851,7 @@ theorem ownF_hypRef :
   m_pos := fun _ => by norm_num
   R_cont := fun _ => continuousOn_const
   y_cont := fun _ _ => continuousOn_const
-  R_nonneg := fun _ _ _ _ _ => by norm_num
+  R_nonneg := fun _ _ _ _ _ => zero_le_one
   y_nonneg := fun _ _ _ _ _ _ => le_rfl
   cbar_pos := fun _ n => by positivity
   ref_nonneg := fun _ n => by positivity
@@ -873,7 +879,7 @@ theorem ownF_hypRef :
   κ_nonneg := fun _ => zero_le_one
   κ_le := fun _ => le_rfl
   dep_nonneg := le_rfl
-  dep_le := by norm_num
+  dep_le := zero_le_one
   Λ_nonneg := le_rfl
   u_le := fun _ c => le_trans (w_u_le c) (by norm_num)
   u_cont := fun _ => by
@@ -918,9 +924,9 @@ theorem ownF_hypRef :
     simp only [e]
     have h := own_geom (1 / 2) (by norm_num) (by norm_num)
     have h2 := h.const_mul 2
-    refine h2.congr fun N => ?_
-    rw [← dsum_cmul]
-    norm_num⟩
+    rw [show (2 : ℝ) * (1 - 1 / 2)⁻¹ = 4 by norm_num] at h2
+    exact h2.congr fun N =>
+      (dsum_cmul N 2 (fun n : IHist Unit => (1 / 2 : ℝ) ^ n.1)).symm⟩
 
 /-- **NEGATIVE: no positive income floor.** The owner family meets no
 `FHyp` on this box and band, for any income floor: income is zero. -/

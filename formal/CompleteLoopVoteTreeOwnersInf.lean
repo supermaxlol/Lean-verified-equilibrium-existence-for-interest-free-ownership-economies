@@ -99,7 +99,7 @@ theorem unified_floor [Nonempty I] {D : VData I κ J} {lbar : ℝ} (b : VoteBase
       intro Nd _ _ V hVD hcl hok hroot z a hv hr n
       have hnb := (hV Nd V hVD hcl hok hroot).2.2 z a hv hr n
       have := (hnb.consumption j).1
-      rwa [hVD] at this ⊢
+      exact this
     · obtain ⟨f, hf0, hf⟩ := owners_floor.{w} b hx hβ
       refine ⟨f, hf0, fun Nd _ _ V hVD hcl hok hroot z a hv hr n => ?_⟩
       exact hf Nd V M ch (fun _ => m0) hVD (hV Nd V hVD hcl hok hroot).1
@@ -127,7 +127,7 @@ theorem no_income_floor_NEGATIVE {D : VData I κ J} {lbar m0 c : ℝ} {j : I}
 owns all claims, has no labour, meets the owner's patience condition, and
 the unified length-free floor applies to both households. -/
 theorem owners_inf_witness :
-    ∃ m0 M c cT ch, 0 < m0 ∧ 0 < c ∧
+    ∃ m0 M c cT ch : ℝ, 0 < m0 ∧ 0 < c ∧
       ∃ f : Fin 2 → ℕ → ℝ → ℝ, (∀ j t p, 0 < p → 0 < f j t p) ∧
         ∀ (Nd : Type) [Fintype Nd] [DecidableEq Nd]
           (V : VTree Nd (Fin 2) (Fin 1) (Fin 1)),
@@ -139,8 +139,10 @@ theorem owners_inf_witness :
             ∀ j n, f j (V.tr.rank n) (V.pr n)
               ≤ CompleteLoopVoteTreeChain.cons V z a j n := by
   have b := CompleteLoopVoteTreeHours.hours_base ownG_base
-  have hδ : scarceP.δ = 2 / 25 := year_num.1
-  have hc : (47 / 50 : ℝ) * (1 - scarceP.δ) ^ (1 - 3 / 2 : ℝ) < 1 := by
+  have hδ : CompleteLoopTreeRangeWitness.scarceP.δ = 2 / 25 := by
+    norm_num [CompleteLoopTreeRangeWitness.scarceP, CompleteLoopCapitalRange.ordP]
+  have hc : (47 / 50 : ℝ)
+      * (1 - CompleteLoopTreeRangeWitness.scarceP.δ) ^ (1 - 3 / 2 : ℝ) < 1 := by
     rw [hδ, show (1 - 3 / 2 : ℝ) = -(1 / 2) by norm_num, Real.rpow_neg (by norm_num),
       ← Real.sqrt_eq_rpow, ← div_eq_mul_inv, div_lt_one (Real.sqrt_pos.mpr (by norm_num))]
     exact Real.lt_sqrt_of_sq_lt (by norm_num)
@@ -150,12 +152,15 @@ theorem owners_inf_witness :
     fin_cases j
     · left
       show 0 < CompleteLoopHours.ell ownG 0
-      norm_num [CompleteLoopHours.ell, ownG, CompleteLoopVoteTreeHours.yearG]
+      unfold CompleteLoopHours.ell
+      exact div_pos (CompleteLoopHours.eff_pos ownG_base.hreg (by norm_num [ownG]))
+        (CompleteLoopHours.Th_pos ownG_base.hreg)
     · right
-      refine ⟨by norm_num, ?_⟩
-      have hβ : scarceP.β 1 = 47 / 50 := by
-        norm_num [scarceP, CompleteLoopCapitalRange.ordP]
-      show scarceP.β 1 * (1 - scarceP.δ) ^ (1 - 3 / 2 : ℝ) < 1
+      refine ⟨by show (0 : ℝ) < ![0, 1] 1; norm_num, ?_⟩
+      have hβ : CompleteLoopTreeRangeWitness.scarceP.β 1 = 47 / 50 := by
+        norm_num [CompleteLoopTreeRangeWitness.scarceP, CompleteLoopCapitalRange.ordP]
+      show CompleteLoopTreeRangeWitness.scarceP.β 1
+        * (1 - CompleteLoopTreeRangeWitness.scarceP.δ) ^ (1 - 3 / 2 : ℝ) < 1
       rw [hβ]; exact hc
   obtain ⟨m0, M, c, cT, ch, h1, -, -, h4, -, f, hf0, h⟩ := unified_floor b 1 hcov
   refine ⟨m0, M, c, cT, ch, h1, h4, f, hf0, fun Nd _ _ V hVD hcl hok hroot => ?_⟩
