@@ -549,3 +549,29 @@ theorem wealth_ranking_NEGATIVE :
 end Neg
 
 end CompleteLoopVoteTreeHouse
+
+#print axioms CompleteLoopVoteTreeHouse.cN_eq
+#print axioms CompleteLoopVoteTreeHouse.feasible_iff
+#print axioms CompleteLoopVoteTreeHouse.ain_mix
+#print axioms CompleteLoopVoteTreeHouse.cN_mix
+#print axioms CompleteLoopVoteTreeHouse.limits_mix
+#print axioms CompleteLoopVoteTreeHouse.first_order
+#print axioms CompleteLoopVoteTreeHouse.gain_le
+#print axioms CompleteLoopVoteTreeHouse.more_income
+#print axioms CompleteLoopVoteTreeHouse.num_hyp
+#print axioms CompleteLoopVoteTreeHouse.aF_num_cont
+#print axioms CompleteLoopVoteTreeHouse.acl_num_cont
+#print axioms CompleteLoopVoteTreeHouse.val_num_cont
+#print axioms CompleteLoopVoteTreeHouse.exists_bst
+#print axioms CompleteLoopVoteTreeHouse.zero_box
+#print axioms CompleteLoopVoteTreeHouse.clm_feas
+#print axioms CompleteLoopVoteTreeHouse.clm_nonneg
+#print axioms CompleteLoopVoteTreeHouse.clm_best
+#print axioms CompleteLoopVoteTreeHouse.clm_floor
+#print axioms CompleteLoopVoteTreeHouse.clm_unique
+#print axioms CompleteLoopVoteTreeHouse.clm_sum_le
+#print axioms CompleteLoopVoteTreeHouse.clm_cont
+#print axioms CompleteLoopVoteTreeHouse.clm_bestN
+#print axioms CompleteLoopVoteTreeHouse.crra_two
+#print axioms CompleteLoopVoteTreeHouse.lone_u
+#print axioms CompleteLoopVoteTreeHouse.wealth_ranking_NEGATIVE

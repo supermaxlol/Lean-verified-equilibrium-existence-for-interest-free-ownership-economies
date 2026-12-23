@@ -9,7 +9,37 @@ import CompleteLoopRepairTree
 /-!
 # The milestone chain on the tree, with votes in it
 
-Work in progress.
+What a vote equilibrium on a finite tree of shocks delivers at each node.
+
+## Results
+
+- `goods_vote` (**PROVED**): goods balance at every node with nothing left
+  over. What households use (`eats`) is their consumption and the cost of the
+  hours they work.
+- `fixed_hours_shares` (**PROVED**): with fixed hours that balance holds only
+  if labour is paid all that capital and compute leave.
+- `net_income`, `owes` (**PROVED**): each household's part of the levy in the
+  voted split, and its income before and after it.
+- `split_moves`, `split_low`, `split_high` (**PROVED**): when a decisive
+  coalition wants another split, the split in force moves.
+- `vote_at`, `vote_chain` (**PARTIAL**): the chain at every node of an
+  equilibrium whose capital stays in the band. The band is assumed here.
+  `CompleteLoopVoteTreeRange.votes_chain_from_primitives` has the same
+  conclusion with no band assumed.
+- `floor_share`, `small_floor` (**PROVED**): technology gives one share of the
+  demand for compute, the same at every level of capital, up to which the
+  rent can always keep a floor of capacity.
+
+## NEGATIVE
+
+- `lost_share_NEGATIVE`: drop the tie between the gap in the shares and the
+  cost of work. With fixed hours goods go missing at every node.
+
+## Gap
+
+- **The levy counts as used up.** In `VoteAt.goods` the whole levy leaves the
+  households. What the institution does with it, and what stays in its budget,
+  is not followed here.
 -/
 
 namespace CompleteLoopVoteTreeChain
@@ -507,3 +537,20 @@ theorem small_floor {m : Mkt} (H : MktReg m) {dc bc K1 : ℝ} (hd0 : 0 ≤ dc) (
 end Floor
 
 end CompleteLoopVoteTreeChain
+
+#print axioms CompleteLoopVoteTreeChain.owned_all
+#print axioms CompleteLoopVoteTreeChain.goods_cons
+#print axioms CompleteLoopVoteTreeChain.goods_vote
+#print axioms CompleteLoopVoteTreeChain.lost_share_NEGATIVE
+#print axioms CompleteLoopVoteTreeChain.fixed_hours_shares
+#print axioms CompleteLoopVoteTreeChain.closed_wears
+#print axioms CompleteLoopVoteTreeChain.gains_of_more
+#print axioms CompleteLoopVoteTreeChain.split_moves
+#print axioms CompleteLoopVoteTreeChain.split_low
+#print axioms CompleteLoopVoteTreeChain.split_high
+#print axioms CompleteLoopVoteTreeChain.net_income
+#print axioms CompleteLoopVoteTreeChain.in_box
+#print axioms CompleteLoopVoteTreeChain.vote_at
+#print axioms CompleteLoopVoteTreeChain.vote_chain
+#print axioms CompleteLoopVoteTreeChain.floor_share
+#print axioms CompleteLoopVoteTreeChain.small_floor

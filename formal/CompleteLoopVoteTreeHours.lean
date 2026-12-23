@@ -8,7 +8,40 @@ import CompleteLoopVoteTreeWitness
 /-!
 # Chosen hours and votes on every finite tree of shocks
 
-WIP header.
+This joins chosen hours to the votes and the institution on the tree. The
+production side is the cleared labour market of `CompleteLoopHoursMarket`, as
+in `CompleteLoopVoteHours`. The cost of work in the goods balance is each
+household's own cost at the hours it chooses.
+
+## Results
+
+- `hours_base` (**PROVED**): chosen hours meet every condition of the votes. The
+  output that is not paid out equals the households' costs of work because
+  the labour market clears.
+- `hours_node` (**PROVED**): at every node the labour market clears, hours are
+  each household's one best choice, and every budget holds in goods, hours
+  and claims.
+- `hours_best` (**PROVED**): no plan of consumption, hours and claims does
+  better.
+- `hours_votes_chain` (**PROVED**): all of this with the milestone chain at every
+  node of every finite tree of shocks, from `HoursBase`. No range is assumed.
+- `hours_votes_witness` (**PROVED**): yearly numbers, where the household that is
+  twice as efficient works twice as long.
+
+## What moves hours here
+
+Hours respond to the capital and the capacity at a node, and so to the voted
+investment. They do **not** respond to the levy or to its voted split,
+because labour's part of the levy is a head charge, owed by labour share
+whatever hours are worked. A levy collected on hours, where output moves with
+the split, is **OPEN** on the tree.
+
+## Limits
+
+- Wealth does not change hours.
+- Every household has efficiency above zero. A household that never works is not
+  covered.
+- The tree is finite, and the levy counts as used up.
 -/
 
 namespace CompleteLoopVoteTreeHours
@@ -311,3 +344,11 @@ theorem hours_votes_witness (T : ℕ) [Fintype (RHist (cutLaw (1 / 4)) T)]
   refine ⟨by rw [mul_one]; exact hw, by ring⟩
 
 end CompleteLoopVoteTreeHours
+
+#print axioms CompleteLoopVoteTreeHours.hours_base
+#print axioms CompleteLoopVoteTreeHours.hours_node
+#print axioms CompleteLoopVoteTreeHours.hours_net_le
+#print axioms CompleteLoopVoteTreeHours.hours_best
+#print axioms CompleteLoopVoteTreeHours.hours_votes_chain
+#print axioms CompleteLoopVoteTreeHours.yearG_base
+#print axioms CompleteLoopVoteTreeHours.hours_votes_witness

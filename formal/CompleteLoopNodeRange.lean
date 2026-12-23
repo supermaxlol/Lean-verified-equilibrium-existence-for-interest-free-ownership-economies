@@ -6,9 +6,61 @@ Author: Shehzad Ahmed
 import CompleteLoopVoteTreeHouse
 
 /-!
-# The capital range when output, rent and the levy differ by node
+# The capital range when returns, output and wages differ by node
 
-WIP header.
+`CompleteLoopTreeRange` derives the capital range for one output function and
+one rent function at all nodes. Votes and chosen hours change output, returns
+and wages from node to node. This file derives the range for any numbers at
+the nodes that meet four bounds. Votes on the levy, votes on capacity and
+chosen hours are uses of one theorem.
+
+## The bounds (`FamNums`)
+
+`E.Y` is output with enough capacity, and `o n` is output at node `n`.
+
+- `out`: `o n` is at least the part `η` of `E.Y`, at capital up to the node's
+  own floor.
+- `ret`: claims earn at least the share `a0` of output and what is left after
+  depreciation.
+- `wage`: each household earns at least its part of the share `w0` of output.
+- `goods`: households together never receive more than full output and
+  undepreciated capital.
+
+## Results
+
+- `euler_numbers` (**PROVED**): the first-order inequality at given numbers.
+  Returns may differ between the children of a node.
+- `node_step` (**PROVED**): the lower edge at one node from a bound on the
+  children's returns and goods. It mentions no function of capital, no
+  capacity and no vote.
+- `fam_edges_exist` (**PROVED**): the edges exist for any `a0`, `w0`, `η` above
+  zero. It reuses `tree_edges_exist` on a surrogate with output `η Y` and
+  patience `β η^σ`.
+- `node_range` (**PROVED**): the range for any profile of floors that meets
+  `FamFloor`. The floor at which capital is read may be below the floor that
+  is proved.
+- `family_range` (**PROVED**): the headline. Given a bound `k` on closures in a
+  row, every `m` up to one level and one `M` serve every finite tree and every
+  family. Capital carried out is at least `m (1-δ)^row`, where `row` counts
+  closures in a row. An open node starts the count again, so the floor never
+  falls below `m (1-δ)^k`, however long the tree is.
+- `family_range_runs` (**PROVED**): the same with no bound on closures, with
+  floors that count the run of closures.
+
+## NEGATIVE
+
+- `least_output_needed_NEGATIVE`: drop only `out`. For every technology there
+  are edges and an economy with two dates in which the other bounds hold, each
+  plan is best, and nobody carries any claims.
+
+## Limits
+
+- The tree is finite. No constant depends on its length.
+- With no bound on closures, `out` has to hold with one `η` at floors that keep
+  falling. A capacity floor that is one number does not give that.
+- Curvature is not one, and every household has some labour. A household with
+  no labour is not covered.
+- The levels `m` and `M` are proved to exist and are not computed.
 -/
 
 namespace CompleteLoopNodeRange
@@ -842,3 +894,22 @@ theorem least_output_needed_NEGATIVE [Nonempty I] {lbar a0 w0 η ζ : ℝ} (p : 
 end Negative
 
 end CompleteLoopNodeRange
+
+#print axioms CompleteLoopNodeRange.euler_numbers
+#print axioms CompleteLoopNodeRange.ain_sum
+#print axioms CompleteLoopNodeRange.ain_nonneg'
+#print axioms CompleteLoopNodeRange.node_step
+#print axioms CompleteLoopNodeRange.sur_prim
+#print axioms CompleteLoopNodeRange.want_le_sur
+#print axioms CompleteLoopNodeRange.fam_edges_exist
+#print axioms CompleteLoopNodeRange.FamEdges.lower
+#print axioms CompleteLoopNodeRange.NodeFloor.fam
+#print axioms CompleteLoopNodeRange.node_range
+#print axioms CompleteLoopNodeRange.row_eq
+#print axioms CompleteLoopNodeRange.row_le_run
+#print axioms CompleteLoopNodeRange.row_le_rank
+#print axioms CompleteLoopNodeRange.row_floor
+#print axioms CompleteLoopNodeRange.family_range
+#print axioms CompleteLoopNodeRange.family_range_runs
+#print axioms CompleteLoopNodeRange.no_capacity_NEGATIVE
+#print axioms CompleteLoopNodeRange.least_output_needed_NEGATIVE

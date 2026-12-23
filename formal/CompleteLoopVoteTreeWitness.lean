@@ -8,7 +8,18 @@ import CompleteLoopVoteTreeRange
 /-!
 # Votes on the tree at yearly numbers
 
-WIP header.
+- `votes_tree_witness` (**PROVED**): the yearly economy with scarce compute.
+  Hours are fixed, one of the two households starts with no claims, votes go by
+  claims with a simple majority, and a levy that reacts follows a budget cut
+  with chance `1/4` a year. One floor of capital and one of capacity serve
+  trees of every length. Compute earns a rent at the start. Capacity really
+  differs between dates: in every such equilibrium it falls from the first date
+  to the next (`capacity_falls`), since the rent cannot pay for its upkeep.
+- `raise_row` (**PROVED**): a levy that covers any shock after a failure gives at
+  most one closure in a row.
+
+The numbers are an example and are not fitted to data. Nothing is claimed
+about which way each vote goes here.
 -/
 
 namespace CompleteLoopVoteTreeWitness
@@ -199,3 +210,9 @@ theorem votes_tree_witness :
   exact (capacity_falls rfl hn hk (e3 n).1).2
 
 end CompleteLoopVoteTreeWitness
+
+#print axioms CompleteLoopVoteTreeWitness.raise_row
+#print axioms CompleteLoopVoteTreeWitness.yearD_base
+#print axioms CompleteLoopVoteTreeWitness.year_start
+#print axioms CompleteLoopVoteTreeWitness.capacity_falls
+#print axioms CompleteLoopVoteTreeWitness.votes_tree_witness
