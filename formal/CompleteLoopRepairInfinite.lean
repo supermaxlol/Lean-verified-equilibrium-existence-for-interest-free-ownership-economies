@@ -1,5 +1,72 @@
+/-
+Copyright (c) 2026 Shehzad Ahmed. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Author: Shehzad Ahmed
+-/
 import CompleteLoopRepairEquilibrium
 import CompleteLoopTreeProductionInfinite
+
+/-!
+# The milestone chain under real uncertainty, with no last date
+
+`CompleteLoopRepairEquilibrium` has the chain on trees of every finite
+length. Here the tree has no last date. The households are the core's own,
+with CRRA utility. They cannot borrow, and they plan for the chance that a
+repair fails and closes financing.
+
+## Results
+
+- `InfiniteEquilibrium`: feasible plans that clear the market, positive
+  consumption, plans that catch up with every feasible plan with positive
+  consumption, convergent values, capital in its range, and the milestone
+  chain at every node.
+- `infinite_react` (**PROVED**): a levy that rises after a failure to cover
+  the next shock. The conditions are on technology, patience, labour and the
+  levy. Nothing is asked of how likely a failure is. Capital never falls below
+  one floor, the same at every node.
+- `infinite_bounded` (**PROVED**): the same for any levy rule under which no
+  node has more than `k` closures behind it.
+- `flat_ihyp` (**PROVED**): why the condition on the odds goes away. With one
+  floor of capital, utility at the wage floor is bounded, so discounting alone
+  makes it summable.
+- `infinite_rare` (**PROVED**): any levy rule, when repairs fail rarely enough
+  for `ClosureRare`. The equilibrium is that of `production_infinite`.
+- `inst_chance`, `inst_ilevy` (**PROVED**): the law of shocks, the levy rule
+  and the repairs meet the conditions of the infinite tree.
+
+## Witnesses
+
+- `often_witness`: curvature four, and a cut three dates out of four. The levy
+  is 1.5% of output, and 2% after a failure. The condition on the odds fails
+  (`often_not_rare`) and the equilibrium exists.
+- `flat_infinite_witness`: curvature two, a cut with chance `1/4`, and a flat
+  levy of 1.5%. Failures are rare enough.
+
+## NEGATIVE
+
+- `fixed_cost_infinite_NEGATIVE`, `flat_goods_NEGATIVE`: the flat levy at a
+  fixed cost of a unit in goods, however small. No feasible plans clear the
+  market, whatever the chances and the utilities.
+- For a levy rule that lets closures pile up, some condition on the odds is
+  needed: see `CompleteLoopTreeProductionInfinite.closures_for_good_NEGATIVE`.
+  Whether `ClosureRare` is the weakest one is **OPEN**.
+
+## Remaining gaps
+
+- **Every shock has a positive chance after every history.** On finite trees
+  the set of possible shocks may change with the past. Here it may not. The
+  chances themselves may still depend on the whole past.
+- **The levy is a share of output.** The levy that reacts, at a fixed cost in
+  goods, is proved on finite trees only (`institution_goods`).
+- **Nothing in the economy changes the levy yet.** The rule is given. Votes
+  are to set it.
+- **Best means catching up**, among rival plans that always consume something.
+- Curvature is above one, every household has some labour, and depreciation
+  is strictly between zero and one.
+- No trade in old claims at a closed node, as in `CompleteLoopRepairRisk`.
+- Uniqueness is not claimed. The numbers are an example and are not fitted to
+  data.
+-/
 
 namespace CompleteLoopRepairInfinite
 
@@ -497,3 +564,26 @@ theorem flat_goods_NEGATIVE {c : ℝ} (hc : 0 < c) (ut : Fin 2 → ℝ → ℝ) 
 end Witness
 
 end CompleteLoopRepairInfinite
+
+#print axioms CompleteLoopRepairInfinite.ihl_ich
+#print axioms CompleteLoopRepairInfinite.reach_all
+#print axioms CompleteLoopRepairInfinite.infinite_follows
+#print axioms CompleteLoopRepairInfinite.inst_chance
+#print axioms CompleteLoopRepairInfinite.inst_ilevy
+#print axioms CompleteLoopRepairInfinite.flat_ihyp
+#print axioms CompleteLoopRepairInfinite.flat_floor
+#print axioms CompleteLoopRepairInfinite.runBefore_open
+#print axioms CompleteLoopRepairInfinite.infinite_of
+#print axioms CompleteLoopRepairInfinite.infinite_bounded
+#print axioms CompleteLoopRepairInfinite.infinite_react
+#print axioms CompleteLoopRepairInfinite.infinite_rare
+#print axioms CompleteLoopRepairInfinite.ihl_again
+#print axioms CompleteLoopRepairInfinite.fixed_cost_infinite_NEGATIVE
+#print axioms CompleteLoopRepairInfinite.bool_cost
+#print axioms CompleteLoopRepairInfinite.bool_cut
+#print axioms CompleteLoopRepairInfinite.bool_le
+#print axioms CompleteLoopRepairInfinite.steep_plain
+#print axioms CompleteLoopRepairInfinite.often_not_rare
+#print axioms CompleteLoopRepairInfinite.often_witness
+#print axioms CompleteLoopRepairInfinite.flat_infinite_witness
+#print axioms CompleteLoopRepairInfinite.flat_goods_NEGATIVE

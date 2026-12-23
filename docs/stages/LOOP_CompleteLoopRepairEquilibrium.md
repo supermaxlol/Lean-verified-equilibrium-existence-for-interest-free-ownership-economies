@@ -22,7 +22,7 @@ levy that reacts has an equilibrium at every length, and the flat levy has none 
 
 **Remaining gaps.**
 
-- The horizon is finite, of any length. The infinite tree is being proved elsewhere.
+- The horizon is finite, of any length. `CompleteLoopRepairInfinite` has no last date.
 - Nothing in the economy changes the levy yet. When it is a share of output, the economy reaches the
   institution only through whether wages can pay. Votes are to set it.
 - Plans are best among those that always consume something. `flat_eq` covers all feasible plans, with

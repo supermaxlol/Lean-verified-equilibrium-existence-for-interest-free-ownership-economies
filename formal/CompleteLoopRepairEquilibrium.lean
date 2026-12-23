@@ -47,7 +47,7 @@ with CRRA utility.
 
 - **The horizon is finite.** Any length is allowed, and `m` and `M` do not
   depend on it. At the last date everything is consumed, and the levy set
-  there buys no repair. The infinite tree is being proved elsewhere.
+  there buys no repair. `CompleteLoopRepairInfinite` has no last date.
 - **Nothing in the economy changes the levy yet.** The levy rule is given.
   When the levy is a share of output, the economy reaches the institution
   only through whether wages can pay. Votes are to set the levy.
@@ -249,7 +249,8 @@ theorem raise_runBefore_on {St Nd : Type*} {tr : CompleteLoopTree.Tree Nd}
         rw [run_eq, hb, h0]
         exact ⟨Nat.zero_le _, fun h => by rw [ite_eq_left h], fun h => by rw [ite_eq_right h]⟩
       · have hr := ih.2.2 hi1
-        have hn1 : kap n = 1 := (h1 n).2 (raise_reopens_on hf hx0 hcost hni fun ho => hi1 ((h1 i).2 ho))
+        have hn1 : kap n = 1 := (h1 n).2
+          (raise_reopens_on hf hx0 hcost hni fun ho => hi1 ((h1 i).2 ho))
         rw [run_eq, hb]
         exact ⟨hr, fun h => by rw [ite_eq_left h]; omega, fun h => absurd hn1 h⟩
   exact (hkey n).1
@@ -466,3 +467,22 @@ end Yearly
 
 end CompleteLoopRepairEquilibrium
 
+#print axioms CompleteLoopRepairEquilibrium.econAt_util
+#print axioms CompleteLoopRepairEquilibrium.core_of_solved
+#print axioms CompleteLoopRepairEquilibrium.inst_data
+#print axioms CompleteLoopRepairEquilibrium.institution_equilibrium
+#print axioms CompleteLoopRepairEquilibrium.runBefore_le
+#print axioms CompleteLoopRepairEquilibrium.lowK_ge
+#print axioms CompleteLoopRepairEquilibrium.raise_runBefore_on
+#print axioms CompleteLoopRepairEquilibrium.raise_runBefore
+#print axioms CompleteLoopRepairEquilibrium.institution_goods
+#print axioms CompleteLoopRepairEquilibrium.wit_reach_cut
+#print axioms CompleteLoopRepairEquilibrium.cut_fails
+#print axioms CompleteLoopRepairEquilibrium.wit_le
+#print axioms CompleteLoopRepairEquilibrium.raise_le
+#print axioms CompleteLoopRepairEquilibrium.year_tech
+#print axioms CompleteLoopRepairEquilibrium.year_num
+#print axioms CompleteLoopRepairEquilibrium.react_nodes
+#print axioms CompleteLoopRepairEquilibrium.react_witness
+#print axioms CompleteLoopRepairEquilibrium.flat_witness
+#print axioms CompleteLoopRepairEquilibrium.fixed_cost_witness_NEGATIVE

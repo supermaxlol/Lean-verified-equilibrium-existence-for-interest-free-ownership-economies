@@ -239,3 +239,15 @@ end Accounts
 
 end CompleteLoopTreeEconomy
 
+#print axioms CompleteLoopTreeEconomy.retN_zero
+#print axioms CompleteLoopTreeEconomy.TreeEq.plans
+#print axioms CompleteLoopTreeEconomy.treeEq_of_hyp
+#print axioms CompleteLoopTreeEconomy.plan_ain_total
+#print axioms CompleteLoopTreeEconomy.plan_goods_node
+#print axioms CompleteLoopTreeEconomy.running_cost
+#print axioms CompleteLoopTreeEconomy.plan_goods_core
+#print axioms CompleteLoopTreeEconomy.plan_closed_capital
+#print axioms CompleteLoopTreeEconomy.ain_total
+#print axioms CompleteLoopTreeEconomy.goods_node
+#print axioms CompleteLoopTreeEconomy.goods_core
+#print axioms CompleteLoopTreeEconomy.closed_capital

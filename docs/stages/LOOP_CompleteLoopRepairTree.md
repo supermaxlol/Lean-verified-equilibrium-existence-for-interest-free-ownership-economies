@@ -11,6 +11,7 @@ shocks.
 | Result | Content |
 | --- | --- |
 | `tree_chain` (PARTIAL) | Every plan is best against the risk. The economy's links hold at every node. Every node follows from its parent by one shock and one try at repair. The institution's links hold where financing is open. Claims fall and capital wears out where it is closed. |
+| `chain_on` | The chain at a node, on a tree of any size, for feasible plans that clear the market with capital above a floor. |
 | `full_chain_iff` (PARTIAL) | The full chain holds at a node exactly when financing is open there. |
 | `covers_up` | Wages that cover the levy at the floor cover it at any capital above. |
 | `share_covers_iff` | A levy that is a share of output is covered at every capital or at none. |

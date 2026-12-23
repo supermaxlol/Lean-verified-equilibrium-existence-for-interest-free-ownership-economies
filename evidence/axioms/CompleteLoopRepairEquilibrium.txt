@@ -4,6 +4,7 @@
 'CompleteLoopRepairEquilibrium.institution_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopRepairEquilibrium.runBefore_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopRepairEquilibrium.lowK_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopRepairEquilibrium.raise_runBefore_on' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopRepairEquilibrium.raise_runBefore' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopRepairEquilibrium.institution_goods' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopRepairEquilibrium.wit_reach_cut' depends on axioms: [propext, Classical.choice, Quot.sound]

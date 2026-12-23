@@ -30,6 +30,9 @@ output (`shareCost`). A fixed amount of goods (`goodsCost`) is a variant.
   at repair, the institution's links hold where financing is open, and claims
   fall and capital wears out where it is closed. The equilibrium and the
   floors are assumed here.
+- `chain_on` (**PROVED**): the chain at a node, on a tree of any size, for
+  feasible plans that clear the market with capital above a floor. Nothing
+  about the best plan enters.
 - `full_chain_iff` (**PARTIAL**, same assumptions): the full milestone chain
   holds at a node exactly when financing is open there.
 - `covers_up` (**PROVED**): wages that cover the levy at the floor cover it
@@ -59,8 +62,9 @@ output (`shareCost`). A fixed amount of goods (`goodsCost`) is a variant.
 - **Existence and the floors are assumed in `tree_chain`.**
   `CompleteLoopRepairEquilibrium` supplies both for the core's own
   households, and has the witnesses for this file.
-- **The horizon is finite.** After the last date nothing follows. Households
-  need not save there, and the levy set there buys no repair.
+- **The horizon is finite in `tree_chain`.** After the last date nothing
+  follows. Households need not save there, and the levy set there buys no
+  repair. `CompleteLoopRepairInfinite` has no last date.
 - **The levy rule and the unit cost are given.** Votes are to set the levy.
   When the levy is a share of output, nothing in the economy changes it.
 - **`q` in `tree_survives` is assumed.** It is the households' choice, and is
@@ -311,7 +315,8 @@ theorem levy_le (H : Tech E) (hrn : ∀ {K}, 0 < K → rn K ≤ E.P.γ * E.Y K)
     linarith [hrn hpos]
 
 /-- **Along a run of failures capital wears out (PROVED).** -/
-theorem run_capital (H : Tech E) (h : Plans (prodTree E rn tr tx kap p ut) S a) {r n : Nd} {k : ℕ}
+theorem run_capital (H : Tech E) (h : Plans (prodTree E rn tr tx kap p ut) S a) {r n : Nd}
+    {k : ℕ}
     (hr : ClosedRun tr kap r k n) :
     Kof (prodTree E rn tr tx kap p ut) S n
       ≤ (1 - E.P.δ) ^ k * Kof (prodTree E rn tr tx kap p ut) S r := by
@@ -340,9 +345,9 @@ theorem run_floor {T : TreeEcon Nd I} {q : ℝ} (hq : 0 ≤ q) {r n : Nd} {k : �
 depreciation, and a levy of at least `c0 > 0` goods, no equilibrium on any
 tree, finite or infinite, has a run of `runBound E c0 Kbar` closed nodes or more that starts with
 capital at most `Kbar`. There are not even feasible plans that clear the market.
-This holds whatever the chances, the utilities and the rent, as long as the rent is at most compute's share. Capital cannot be
-rebuilt while financing is closed, so in the end the levy is more than all
-there is. -/
+This holds whatever the chances, the utilities and the rent, as long as the
+rent is at most compute's share. Capital cannot be rebuilt while financing is
+closed, so in the end the levy is more than all there is. -/
 theorem fixed_cost_NEGATIVE (H : Tech E) (hδ : 0 < E.P.δ)
     (hrn : ∀ {K}, 0 < K → rn K ≤ E.P.γ * E.Y K) {c0 Kbar : ℝ} (hc : 0 < c0) (hKb : 0 < Kbar)
     {k : ℕ} (hk : runBound E c0 Kbar ≤ k) {r n : Nd} (hr : ClosedRun tr kap r k n)
@@ -829,3 +834,41 @@ end Raise
 
 end CompleteLoopRepairTree
 
+#print axioms CompleteLoopRepairTree.Tech.of_plain
+#print axioms CompleteLoopRepairTree.Y_pos
+#print axioms CompleteLoopRepairTree.shareCost_ok
+#print axioms CompleteLoopRepairTree.goodsCost_ok
+#print axioms CompleteLoopRepairTree.covers_up
+#print axioms CompleteLoopRepairTree.share_covers_iff
+#print axioms CompleteLoopRepairTree.Y_scale
+#print axioms CompleteLoopRepairTree.goods_survives
+#print axioms CompleteLoopRepairTree.Y_le
+#print axioms CompleteLoopRepairTree.resTop_mono
+#print axioms CompleteLoopRepairTree.resTop_small
+#print axioms CompleteLoopRepairTree.Kof_some
+#print axioms CompleteLoopRepairTree.S_nonneg
+#print axioms CompleteLoopRepairTree.Kof_nonneg
+#print axioms CompleteLoopRepairTree.levy_le
+#print axioms CompleteLoopRepairTree.run_capital
+#print axioms CompleteLoopRepairTree.run_floor
+#print axioms CompleteLoopRepairTree.fixed_cost_NEGATIVE
+#print axioms CompleteLoopRepairTree.S_le
+#print axioms CompleteLoopRepairTree.due_share
+#print axioms CompleteLoopRepairTree.viable_iff_open
+#print axioms CompleteLoopRepairTree.instAt_iff
+#print axioms CompleteLoopRepairTree.event_on
+#print axioms CompleteLoopRepairTree.rent_share
+#print axioms CompleteLoopRepairTree.chain_on
+#print axioms CompleteLoopRepairTree.reach_follows
+#print axioms CompleteLoopRepairTree.tree_chain
+#print axioms CompleteLoopRepairTree.full_chain_iff
+#print axioms CompleteLoopRepairTree.node_exists
+#print axioms CompleteLoopRepairTree.par_of_cons
+#print axioms CompleteLoopRepairTree.repeat_run
+#print axioms CompleteLoopRepairTree.fixed_levy_NEGATIVE
+#print axioms CompleteLoopRepairTree.tree_survives
+#print axioms CompleteLoopRepairTree.short_iff
+#print axioms CompleteLoopRepairTree.raise_levy
+#print axioms CompleteLoopRepairTree.raise_reopens_on
+#print axioms CompleteLoopRepairTree.raise_reopens
+#print axioms CompleteLoopRepairTree.raise_run
