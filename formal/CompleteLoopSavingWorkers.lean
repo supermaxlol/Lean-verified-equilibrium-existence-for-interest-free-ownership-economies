@@ -67,6 +67,8 @@ no-borrowing equilibrium.
 **Not built.** Depreciation below one (the split above uses `δ = 1`),
 and the mixed case where impatient workers sit at the no-borrowing limit
 while others save.
+
+**Limit.** Compute rent goes to nobody. When capacity binds, compute's whole share of output is counted as used up, so the rent leaves the economy. CompleteLoopTreeEconomy pays it to the owners of capital.
 -/
 
 namespace CompleteLoopSavingWorkers

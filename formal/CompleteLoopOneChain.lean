@@ -113,6 +113,8 @@ fields of `RHyp` (the box `[m, M]`, the lower factor `ρlo` and the bound
 `k` on `β_j R^{1-σ_j}` over the box) say that capital starting in `[m, M]`
 stays there. Deriving them from technology and patience is the next step.
 An instance where the capacity bound binds is not built here.
+
+**Limit.** Compute rent goes to nobody. When capacity binds, compute's whole share of output is counted as used up, so the rent leaves the economy. CompleteLoopTreeEconomy pays it to the owners of capital.
 -/
 
 namespace CompleteLoopOneChain

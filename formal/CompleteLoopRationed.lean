@@ -39,6 +39,9 @@ firms buy `computeAt K`; above it they get the capacity. Resources are
 - `pinned_price_fails_in_band_NEGATIVE`: at capital 256 no clearing at
   unit cost exists, so the production core's unrationed output is not
   feasible there.
+
+**Limit.** Compute rent goes to nobody. When capacity binds, compute's whole share of output is counted as used up, so the rent leaves the economy. CompleteLoopTreeEconomy pays it to the owners of capital.
+The rent is compared with the upkeep it could pay, but the goods balance does not pay it to anyone.
 -/
 
 namespace CompleteLoopRationed
