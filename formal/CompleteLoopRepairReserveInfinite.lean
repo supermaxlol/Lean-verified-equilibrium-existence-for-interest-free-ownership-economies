@@ -66,13 +66,14 @@ open DatedJointExistence InstitutionalAccessControl EndogenousLoopClosure Comple
   CompleteLoopRepairLedger CompleteLoopRepairInfinite CompleteLoopRepairSurge
   CompleteLoopRepairReserve CompleteLoopNodeRange CompleteLoopVoteTreeHouse CompleteLoopVoteTree
   CompleteLoopVoteTreeChain CompleteLoopVoteTreeRange CompleteLoopVoteTreeCut
-  CompleteLoopVoteTreeJoin
+  CompleteLoopVoteTreeJoin CompleteLoopVoteNode
 open CompleteLoopTreeRangeInfinite (ich ipar_ich)
 
 variable {St : Type*} {I κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J]
   {e : St → Disturbance} {g : St → ℕ} {x0 : InstitutionalState}
   {P : List St → St → ℝ} {R : ℕ} {D : VData I κ J} {u lbar : ℝ}
 
+open Classical in
 /-- **The voting economy with extra bills and a reserve, with no last date.**
 The levy is what the refilling rule sets on the path with bills, financing is
 open where the institution is viable, and the chance of a history is its
