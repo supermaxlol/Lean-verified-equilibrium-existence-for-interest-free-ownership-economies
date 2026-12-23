@@ -35,6 +35,7 @@ from `tx` and curvature from `ut`.
   capital carried out of a node is the sum of the claims carried out.
 - `treeEq_of_hyp` (**PROVED**): `CompleteLoopTree.tree_equilibrium` gives one
   whenever `THyp` holds.
+- `Plans`: feasible plans that clear the market, on a tree of any size.
 - `ain_total`, `goods_node` (**PROVED**): in any equilibrium the claims
   brought into a node add up to its capital, and goods balance there with
   the levy and compute's share net of the rent. `goods_core`: with the core's
@@ -65,8 +66,8 @@ theorem retN_zero (E : Econ I κ J) : retN E (fun _ => 0) = Rk E := by
   funext K; unfold retN Rk CompleteLoopCRRAGeneric.retG; rw [add_zero]
 
 /-- **The production economy on a tree.** -/
-noncomputable def prodTree (E : Econ I κ J) (rn : ℝ → ℝ) (tr : CompleteLoopTree.Tree Nd) (tx : Nd → ℝ → ℝ)
-    (kap p : Nd → ℝ) (ut : I → ℝ → ℝ) : TreeEcon Nd I where
+noncomputable def prodTree (E : Econ I κ J) (rn : ℝ → ℝ) (tr : CompleteLoopTree.Tree Nd)
+    (tx : Nd → ℝ → ℝ) (kap p : Nd → ℝ) (ut : I → ℝ → ℝ) : TreeEcon Nd I where
   tr := tr
   K0 := E.P.K0
   R := fun _ K => retN E rn K
@@ -83,6 +84,16 @@ structure TreeEq [Fintype Nd] (T : TreeEcon Nd I) (S : Nd → ℝ) (a : I → Nd
   best : ∀ j b, Feasible T S j b → valA T S j b ≤ valA T S j (a j)
   clear : ∀ n, S n = ∑ j, a j n
 
+/-- **Plans that are feasible and clear the market.** Nothing here is about
+the best plan, or about the size of the tree. The accounts below need only
+this, so they hold on infinite trees too. -/
+structure Plans (T : TreeEcon Nd I) (S : Nd → ℝ) (a : I → Nd → ℝ) : Prop where
+  feas : ∀ j, Feasible T S j (a j)
+  clear : ∀ n, S n = ∑ j, a j n
+
+theorem TreeEq.plans [Fintype Nd] {T : TreeEcon Nd I} {S : Nd → ℝ} {a : I → Nd → ℝ}
+    (h : TreeEq T S a) : Plans T S a := ⟨h.feas, h.clear⟩
+
 /-- `tree_equilibrium` gives a `TreeEq`. -/
 theorem treeEq_of_hyp [Fintype Nd] {T : TreeEcon Nd I} {M d Λ ybar Rb Yb : ℝ}
     (H : THyp T M d Λ ybar Rb Yb) : ∃ S a, TreeEq T S a := by
@@ -90,13 +101,15 @@ theorem treeEq_of_hyp [Fintype Nd] {T : TreeEcon Nd I} {M d Λ ybar Rb Yb : ℝ}
   exact ⟨S, fun j => acl T S j (s j), fun j => feasible_acl H hS j (hs j).1,
     fun j b hb => (hs j).2.1 b hb, hclear⟩
 
-section Accounts
+section Plan
 
-variable {E : Econ I κ J} {rn : ℝ → ℝ} {tr : CompleteLoopTree.Tree Nd} {tx : Nd → ℝ → ℝ} {kap p : Nd → ℝ}
-  {ut : I → ℝ → ℝ} [Fintype Nd] {S : Nd → ℝ} {a : I → Nd → ℝ}
+variable {E : Econ I κ J} {rn : ℝ → ℝ} {tr : CompleteLoopTree.Tree Nd}
+  {tx : Nd → ℝ → ℝ} {kap p : Nd → ℝ}
+  {ut : I → ℝ → ℝ} {S : Nd → ℝ} {a : I → Nd → ℝ}
 
 /-- **Claims brought into a node add up to its capital (PROVED).** -/
-theorem ain_total (hx : ∑ j, E.P.x0 j = 1) (h : TreeEq (prodTree E rn tr tx kap p ut) S a) (n : Nd) :
+theorem plan_ain_total (hx : ∑ j, E.P.x0 j = 1) (h : Plans (prodTree E rn tr tx kap p ut) S a)
+    (n : Nd) :
     ∑ j, ain (prodTree E rn tr tx kap p ut) j (a j) n = Kof (prodTree E rn tr tx kap p ut) S n := by
   show ∑ j, (match tr.par n with
       | none => E.P.x0 j * E.P.K0
@@ -111,8 +124,8 @@ theorem ain_total (hx : ∑ j, E.P.x0 j = 1) (h : TreeEq (prodTree E rn tr tx ka
 /-- **Goods balance at every node (PROVED).** Consumption, capital carried
 out, the levy and compute's share net of the rent use up output and the
 undepreciated capital. -/
-theorem goods_node (hx : ∑ j, E.P.x0 j = 1) (hℓ : ∑ j, E.ℓ j = 1)
-    (h : TreeEq (prodTree E rn tr tx kap p ut) S a) (n : Nd)
+theorem plan_goods_node (hx : ∑ j, E.P.x0 j = 1) (hℓ : ∑ j, E.ℓ j = 1)
+    (h : Plans (prodTree E rn tr tx kap p ut) S a) (n : Nd)
     (hK : 0 < Kof (prodTree E rn tr tx kap p ut) S n) :
     ∑ j, cnsA (prodTree E rn tr tx kap p ut) S j (a j) n + S n
         + tx n (Kof (prodTree E rn tr tx kap p ut) S n)
@@ -120,7 +133,7 @@ theorem goods_node (hx : ∑ j, E.P.x0 j = 1) (hℓ : ∑ j, E.ℓ j = 1)
           - rn (Kof (prodTree E rn tr tx kap p ut) S n))
       = E.Y (Kof (prodTree E rn tr tx kap p ut) S n)
         + (1 - E.P.δ) * Kof (prodTree E rn tr tx kap p ut) S n := by
-  have hin := ain_total hx h n
+  have hin := plan_ain_total hx h n
   set K := Kof (prodTree E rn tr tx kap p ut) S n with hKd
   have hret : retN E rn K * K = E.P.α * E.Y K + (1 - E.P.δ) * K + rn K := by
     unfold retN capI
@@ -147,37 +160,94 @@ theorem running_cost [DecidableEq J] {P : CanonicalPrimitives I κ J} (hP : Regu
 undepreciated capital go to consumption, capital carried out, the levy and
 the running cost of the compute in use. Nothing else leaves the economy,
 whether compute is scarce or not. -/
-theorem goods_core [DecidableEq J] (hP : Regular E.P) (hαγ : E.P.α + E.P.γ < 1)
-    (hY : E.Y = outR E.P) (hℓ : ∑ j, E.ℓ j = 1) (h : TreeEq (prodTree E (rent E.P) tr tx kap p ut) S a) (n : Nd)
+theorem plan_goods_core [DecidableEq J] (hP : Regular E.P) (hαγ : E.P.α + E.P.γ < 1)
+    (hY : E.Y = outR E.P) (hℓ : ∑ j, E.ℓ j = 1)
+    (h : Plans (prodTree E (rent E.P) tr tx kap p ut) S a) (n : Nd)
     (hK : 0 < Kof (prodTree E (rent E.P) tr tx kap p ut) S n) :
     ∑ j, cnsA (prodTree E (rent E.P) tr tx kap p ut) S j (a j) n + S n
         + tx n (Kof (prodTree E (rent E.P) tr tx kap p ut) S n)
         + uc E.P * (clearPC E.P (Kof (prodTree E (rent E.P) tr tx kap p ut) S n)).2
       = outR E.P (Kof (prodTree E (rent E.P) tr tx kap p ut) S n)
         + (1 - E.P.δ) * Kof (prodTree E (rent E.P) tr tx kap p ut) S n := by
-  have hg := goods_node hP.x0_sum hℓ h n hK
+  have hg := plan_goods_node hP.x0_sum hℓ h n hK
   rw [hY, running_cost hP hαγ hK] at hg
   exact hg
 
 /-- **At a closed node capital wears out (PROVED).** -/
-theorem closed_capital (hx : ∑ j, E.P.x0 j = 1)
-    (h : TreeEq (prodTree E rn tr tx kap p ut) S a) {n : Nd} (h0 : kap n = 0) :
+theorem plan_closed_capital (hx : ∑ j, E.P.x0 j = 1)
+    (h : Plans (prodTree E rn tr tx kap p ut) S a) {n : Nd} (h0 : kap n = 0) :
     S n ≤ (1 - E.P.δ) * Kof (prodTree E rn tr tx kap p ut) S n := by
-  rw [h.clear n, ← ain_total hx h n, mul_sum]
+  rw [h.clear n, ← plan_ain_total hx h n, mul_sum]
   refine sum_le_sum fun j _ => ?_
   have h1 := ((h.feas j n).2).trans (min_le_left _ _)
   have h2 : (prodTree E rn tr tx kap p ut).κ n = 0 := h0
   rw [h2, zero_mul, zero_add, sub_zero, one_mul] at h1
   exact h1
 
+end Plan
+
+/-! ### The same in an equilibrium -/
+
+section Accounts
+
+variable {E : Econ I κ J} {rn : ℝ → ℝ} {tr : CompleteLoopTree.Tree Nd}
+  {tx : Nd → ℝ → ℝ} {kap p : Nd → ℝ}
+  {ut : I → ℝ → ℝ} [Fintype Nd] {S : Nd → ℝ} {a : I → Nd → ℝ}
+
+/-- **Claims brought into a node add up to its capital (PROVED).** -/
+theorem ain_total (hx : ∑ j, E.P.x0 j = 1) (h : TreeEq (prodTree E rn tr tx kap p ut) S a)
+    (n : Nd) :
+    ∑ j, ain (prodTree E rn tr tx kap p ut) j (a j) n = Kof (prodTree E rn tr tx kap p ut) S n :=
+  plan_ain_total hx h.plans n
+
+/-- **Goods balance at every node (PROVED).** Consumption, capital carried
+out, the levy and compute's share net of the rent use up output and the
+undepreciated capital. -/
+theorem goods_node (hx : ∑ j, E.P.x0 j = 1) (hℓ : ∑ j, E.ℓ j = 1)
+    (h : TreeEq (prodTree E rn tr tx kap p ut) S a) (n : Nd)
+    (hK : 0 < Kof (prodTree E rn tr tx kap p ut) S n) :
+    ∑ j, cnsA (prodTree E rn tr tx kap p ut) S j (a j) n + S n
+        + tx n (Kof (prodTree E rn tr tx kap p ut) S n)
+        + (E.P.γ * E.Y (Kof (prodTree E rn tr tx kap p ut) S n)
+          - rn (Kof (prodTree E rn tr tx kap p ut) S n))
+      = E.Y (Kof (prodTree E rn tr tx kap p ut) S n)
+        + (1 - E.P.δ) * Kof (prodTree E rn tr tx kap p ut) S n :=
+  plan_goods_node hx hℓ h.plans n hK
+
+/-- **Goods balance with the core's rent (PROVED).** Output and the
+undepreciated capital go to consumption, capital carried out, the levy and
+the running cost of the compute in use. Nothing else leaves the economy,
+whether compute is scarce or not. -/
+theorem goods_core [DecidableEq J] (hP : Regular E.P) (hαγ : E.P.α + E.P.γ < 1)
+    (hY : E.Y = outR E.P) (hℓ : ∑ j, E.ℓ j = 1)
+    (h : TreeEq (prodTree E (rent E.P) tr tx kap p ut) S a) (n : Nd)
+    (hK : 0 < Kof (prodTree E (rent E.P) tr tx kap p ut) S n) :
+    ∑ j, cnsA (prodTree E (rent E.P) tr tx kap p ut) S j (a j) n + S n
+        + tx n (Kof (prodTree E (rent E.P) tr tx kap p ut) S n)
+        + uc E.P * (clearPC E.P (Kof (prodTree E (rent E.P) tr tx kap p ut) S n)).2
+      = outR E.P (Kof (prodTree E (rent E.P) tr tx kap p ut) S n)
+        + (1 - E.P.δ) * Kof (prodTree E (rent E.P) tr tx kap p ut) S n :=
+  plan_goods_core hP hαγ hY hℓ h.plans n hK
+
+/-- **At a closed node capital wears out (PROVED).** -/
+theorem closed_capital (hx : ∑ j, E.P.x0 j = 1)
+    (h : TreeEq (prodTree E rn tr tx kap p ut) S a) {n : Nd} (h0 : kap n = 0) :
+    S n ≤ (1 - E.P.δ) * Kof (prodTree E rn tr tx kap p ut) S n :=
+  plan_closed_capital hx h.plans h0
+
 end Accounts
 
 end CompleteLoopTreeEconomy
 
 #print axioms CompleteLoopTreeEconomy.retN_zero
+#print axioms CompleteLoopTreeEconomy.TreeEq.plans
 #print axioms CompleteLoopTreeEconomy.treeEq_of_hyp
+#print axioms CompleteLoopTreeEconomy.plan_ain_total
+#print axioms CompleteLoopTreeEconomy.plan_goods_node
+#print axioms CompleteLoopTreeEconomy.running_cost
+#print axioms CompleteLoopTreeEconomy.plan_goods_core
+#print axioms CompleteLoopTreeEconomy.plan_closed_capital
 #print axioms CompleteLoopTreeEconomy.ain_total
 #print axioms CompleteLoopTreeEconomy.goods_node
-#print axioms CompleteLoopTreeEconomy.running_cost
 #print axioms CompleteLoopTreeEconomy.goods_core
 #print axioms CompleteLoopTreeEconomy.closed_capital

@@ -24,6 +24,9 @@ import CompleteLoopTreeRangeWitness
   household's discounted utility falls below every bound along every path that
   clears with no borrowing and positive consumption. `steep_not_rare`: the
   growth condition fails there.
+- `only_rare_dropped_NEGATIVE`: the same on the witness's tree, with every
+  other condition of `infinite_from_plain` stated and met. Only `ClosureRare`
+  fails.
 
 The numbers are an example and are not fitted to data.
 -/
@@ -393,6 +396,43 @@ theorem closed_for_good_NEGATIVE [Fintype S] {kap : IHist S → ℝ} {q : ℝ} (
   rw [dsum_eq]
   linarith
 
+/-- **NEGATIVE: only the growth condition is dropped.** On the infinite tree of
+the witness, with curvature four and financing closed at every node, every
+other condition of `infinite_from_plain` holds with `q = 1`. `ClosureRare`
+fails, and every household's discounted utility falls below every bound. -/
+theorem only_rare_dropped_NEGATIVE :
+    Plain steepE (1 / 50) ∧ steepE.P.δ < 1 ∧ (∀ j, 0 < steepE.ℓ j) ∧ (∀ j, 1 < steepE.σ j) ∧
+    IChance (fun _ => 0) pI 1 ∧ ILevy steepE (1 / 50) txI (fun _ => 0) ∧ ¬ ClosureRare steepE 1 ∧
+    ∀ (Sp : IHist Bool → ℝ) (a : Fin 2 → IHist Bool → ℝ),
+      (∀ j, Feasible (shutE txI pI) Sp j (a j)) → (∀ n, Sp n = ∑ j, a j n) →
+      (∀ j n, 0 < cnsA (shutE txI pI) Sp j (a j) n) →
+      ∀ j L, ∃ N, valN (shutE txI pI) Sp j (a j) N < L := by
+  have hpl : Plain steepE (1 / 50) :=
+    { yearE_plain with
+      σ_pos := fun _ => by norm_num [steepE]
+      σ_ne_one := fun _ => by norm_num [steepE] }
+  have hch : IChance (fun _ => 0) pI 1 :=
+    { p_pos := year_chance.p_pos
+      p_root := year_chance.p_root
+      p_sum := year_chance.p_sum
+      close := fun n => by
+        have h := year_chance.p_sum n
+        rw [Fintype.sum_bool] at h ⊢
+        simp only [zero_ne_one, ite_false, one_mul]
+        exact h.le }
+  have hlv : ILevy steepE (1 / 50) txI (fun _ => 0) :=
+    { kap_nonneg := fun _ => le_rfl
+      kap_le := fun _ => zero_le_one
+      tx_cont := year_levy.tx_cont
+      tx_nonneg := year_levy.tx_nonneg
+      tx_le := year_levy.tx_le }
+  refine ⟨hpl, by norm_num [steepE, yearE, scarceP, ordP], fun _ => by norm_num [steepE, yearE],
+    fun _ => by norm_num [steepE], hch, hlv, steep_not_rare, fun Sp a hf hcl hpos j L =>
+    closed_for_good_NEGATIVE hch (fun n K hK => ?_) hf hcl hpos j L⟩
+  rcases hK.eq_or_lt with h0 | h0
+  · rw [← h0]; unfold txI; rw [yearY_zero, mul_zero]
+  · exact year_levy.tx_nonneg n K h0
+
 end Decay
 
 end CompleteLoopTreeRangeInfiniteWitness
@@ -411,3 +451,4 @@ end CompleteLoopTreeRangeInfiniteWitness
 #print axioms CompleteLoopTreeRangeInfiniteWitness.shut_decay
 #print axioms CompleteLoopTreeRangeInfiniteWitness.shut_cns
 #print axioms CompleteLoopTreeRangeInfiniteWitness.closed_for_good_NEGATIVE
+#print axioms CompleteLoopTreeRangeInfiniteWitness.only_rare_dropped_NEGATIVE
