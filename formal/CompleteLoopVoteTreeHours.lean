@@ -38,6 +38,8 @@ the split, is **OPEN** on the tree.
 
 ## Limits
 
+- The wage levy rate `G.τ` of `HEcon` is not used. The labour market is read at a
+  wage levy of zero.
 - Wealth does not change hours.
 - Every household has efficiency above zero. A household that never works is not
   covered.
@@ -164,10 +166,11 @@ structure HoursAt (G : HEcon I κ J) (V : VTree Nd I κ J) (z : Plan Nd) (a : I 
     = (nums V plain z).1 n * ain (frame V fun j => crraUtility (V.σ j)) j (a j) n
       + wageN G V z n * G.e j * hoursN G V z j n - headN V z j n
 
-/-- **No plan of consumption, hours and claims does better (PROVED).** Whatever
-hours a household would work at each node and whatever claims it would carry,
-within the limits and with positive consumption net of the cost of work, its
-expected utility is at most that of its plan in force. -/
+/-- No plan of consumption, hours and claims does better: whatever hours a
+household would work at each node and whatever claims it would carry, within
+the limits and with positive consumption net of the cost of work, its
+expected utility is at most that of its plan in force. `hours_best` proves
+it. -/
 def HoursBest (G : HEcon I κ J) (V : VTree Nd I κ J) (z : Plan Nd) (a : I → Nd → ℝ) : Prop :=
   ∀ j (b h : Nd → ℝ), Limits (frame V fun j => crraUtility (V.σ j)) j b → (∀ n, 0 ≤ h n) →
     (∀ n, 0 < (nums V plain z).1 n * ain (frame V fun j => crraUtility (V.σ j)) j b n
@@ -178,6 +181,7 @@ def HoursBest (G : HEcon I κ J) (V : VTree Nd I κ J) (z : Plan Nd) (a : I → 
       ≤ ∑ n, V.P.β j ^ V.tr.rank n * V.pr n * crraUtility (V.σ j) (CompleteLoopVoteTreeChain.cons V z a j n)
 
 omit [Fintype Nd] in
+/-- **The labour market and the budgets at a node (PROVED).** -/
 theorem hours_node (H : HReg G) (hV : V.toVData = hoursD G x0 dc bc tlo thi r) {z : Plan Nd}
     {a : I → Nd → ℝ} {n : Nd} (hK : 0 < kN V plain z n) (hC : 0 < cap V z n) :
     HoursAt G V z a n := by
@@ -209,6 +213,7 @@ theorem hours_net_le (H : HReg G) (hV : V.toVData = hoursD G x0 dc bc tlo thi r)
     ≤ _ + ell G j * (((hoursMkt G).ω - (1 - z n 2) * lam n) * (hoursMkt G).Y _ _) - b n
   linarith
 
+/-- **No other plan does better (PROVED)**, in any vote equilibrium. -/
 theorem hours_best (H : HReg G) (hV : V.toVData = hoursD G x0 dc bc tlo thi r)
     (hσ : ∀ j, 1 < V.σ j) (hπ : ∀ j n, 0 < V.P.β j ^ V.tr.rank n * V.pr n) {z : Plan Nd}
     {a : I → Nd → ℝ} (hv : VoteEq V plain z a) (hK : ∀ n, 0 < kN V plain z n)

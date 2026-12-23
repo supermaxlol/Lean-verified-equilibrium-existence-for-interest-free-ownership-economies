@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 1956,
-  "audited_endpoints": 20712,
+  "module_count": 1957,
+  "audited_endpoints": 20719,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -43178,7 +43178,7 @@
       "stage": "LOOP",
       "title": "CompleteLoopVoteTreeHours",
       "source": "formal/CompleteLoopVoteTreeHours.lean",
-      "source_sha256": "49e065b1f70adf0b104851167ab22c15dbc9a3c08b62b50de01387ee5c10b418",
+      "source_sha256": "19f110e07654336d5de9db685d9858e39e60e5642467d30a9ade2a66f96c7997",
       "audit_log": "evidence/axioms/CompleteLoopVoteTreeHours.txt",
       "audit_log_sha256": "4756306d1c0fe82eda40b4391a367a49007bf1037f705644b67fa5760d1287f0",
       "audited_declarations": [
@@ -43223,6 +43223,24 @@
         "CompleteLoopVoteTight.owners_witness",
         "CompleteLoopVoteTight.workers_witness",
         "CompleteLoopVoteTight.hours_accounts_witness"
+      ],
+      "lint_warnings": 0
+    },
+    "CompleteLoopVoteTreeBounds": {
+      "stage": "LOOP",
+      "title": "CompleteLoopVoteTreeBounds",
+      "source": "formal/CompleteLoopVoteTreeBounds.lean",
+      "source_sha256": "a54507c0ad4be376ba1a5fb523a725f04311d79170946d7d2dcd66f37b0139a8",
+      "audit_log": "evidence/axioms/CompleteLoopVoteTreeBounds.txt",
+      "audit_log_sha256": "135e17a24014971365221e13a34e2a137da2f8921193dcf408549a8badd25763",
+      "audited_declarations": [
+        "CompleteLoopVoteTreeBounds.weights_le",
+        "CompleteLoopVoteTreeBounds.cLow_pos",
+        "CompleteLoopVoteTreeBounds.best_consumption_floor",
+        "CompleteLoopVoteTreeBounds.node_bounds",
+        "CompleteLoopVoteTreeBounds.votes_consumption_floor",
+        "CompleteLoopVoteTreeBounds.reach_root",
+        "CompleteLoopVoteTreeBounds.year_bounds_witness"
       ],
       "lint_warnings": 0
     }
