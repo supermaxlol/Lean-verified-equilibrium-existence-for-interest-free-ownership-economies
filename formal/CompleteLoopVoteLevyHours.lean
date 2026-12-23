@@ -68,7 +68,7 @@ theorem split_market_moves [DecidableEq J] {G : HEcon I κ J} (H : HReg G)
     labour G K C lam s < labour G K C lam s' ∧
       out G K C lam s < out G K C lam s' ∧
       (∀ j, 0 < G.e j → hoursAt G K C lam s j < hoursAt G K C lam s' j) ∧
-      rentAt G K C lam s' ≤ rentAt G K C lam s := by
+      rentAt G K C lam s ≤ rentAt G K C lam s' := by
   have htau' : 0 ≤ tau lam s' := mul_nonneg (by linarith) hlam.le
   have htau : tau lam s' < tau lam s := by
     unfold tau
@@ -123,6 +123,7 @@ theorem nodeRes_sub {G : HEcon I κ J} (H : HReg G)
 section Continuity
 
 variable {G : HEcon I κ J} (H : HReg G) {K C lam lo hi : ℝ}
+include H
 
 private theorem mapsTo_dom (hK : 0 < K) (hC : 0 < C) (hlam : 0 ≤ lam)
     (hhi : hi ≤ 1) (hroom : tau lam lo < 1 - G.P.α - G.P.γ) :
@@ -202,14 +203,22 @@ theorem split_witness :
   obtain ⟨⟨-, hn1, hy1, -⟩, ⟨-, -, -, -⟩, ⟨-, hn3, hy3⟩, hh1, hh2, hh3, hh4⟩ :=
     market_witness
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · convert hy3 using 2 <;> norm_num [tau]
-  · convert hy1 using 2 <;> norm_num [tau]
-  · convert hn3 using 2 <;> norm_num [tau]
-  · convert hn1 using 2 <;> norm_num [tau]
-  · convert hh3 using 2 <;> norm_num [tau]
-  · convert hh1 using 2 <;> norm_num [tau]
-  · convert hh4 using 2 <;> norm_num [tau]
-  · convert hh2 using 2 <;> norm_num [tau]
+  · show YM witM 1 16 (15 / 64) = 6
+    exact hy3
+  · show YM witM 1 16 (1 / 8) = 12
+    exact hy1
+  · show NM witM 1 16 (15 / 64) = 1 / 4
+    exact hn3
+  · show NM witM 1 16 (1 / 8) = 1
+    exact hn1
+  · show hM witM 1 16 (15 / 64) 1 = 1 / 20
+    exact hh3
+  · show hM witM 1 16 (1 / 8) 1 = 1 / 5
+    exact hh1
+  · show hM witM 1 16 (15 / 64) 2 = 1 / 10
+    exact hh4
+  · show hM witM 1 16 (1 / 8) 2 = 2 / 5
+    exact hh2
 
 /-- **NEGATIVE: drop the positive levy.** With no levy, changing the split
 does not change output, so the strict response in `split_market_moves`
