@@ -1666,4 +1666,28 @@ theorem invest_unbeaten_inf [Nonempty S] {lbar M ch m0 : ℝ} (hA : W.Alloc c z 
 
 end Invest
 
+/-! ## The headline -/
+
+/-- **Vote equilibria with no last date exist (PROVED).** From the conditions
+that mention no tree (`VoteBase`) and an infinite tree of shocks with levies
+at most `lbar`, at most `k` closures in a row and positive chances that add
+up, there is a least capacity `cT` and a plan with a vote equilibrium on the
+whole tree: every household keeps its limits, consumes a positive amount and
+catches up with every rival plan; claims add up to capital; capacity follows
+the build law; the split and the share are in their ranges; and no decisive
+coalition gains from another split or another investment share at any node.
+Capital stays in one band `[m0, M]` and capacity carried out in `[cT, ch]`. -/
+theorem vote_equilibrium_no_last_date [Fintype S] [DecidableEq S] [Nonempty S] [Nonempty I]
+    {W : VInf S I κ J} {lbar : ℝ} {k : ℕ} (hb : VoteBase W.toVData lbar) (h : InfOK W lbar k) :
+    ∃ (m0 M cT ch : ℝ) (z : Plan (IHist S)) (a : I → IHist S → ℝ), 0 < m0 ∧ 0 < cT ∧
+      W.VoteEq cT z a ∧ (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧ (∀ n, cT ≤ z n 1 ∧ z n 1 ≤ ch) := by
+  obtain ⟨m0, M, c, cT, ch, zT, aT, φ, z, a, h1, -, h4, h5, hφ, hT, hzl, hal, hA, hband, hmem,
+    hlohi, hzB, hfull, hzbox⟩ := limit_core hb h
+  have hS := slopes_of_limit h1 hφ hT hzl hal hA hband hmem hlohi hzB hfull hzbox
+  exact ⟨m0, M, cT, ch, z, a, h1, h4.trans_le h5,
+    { toAlloc := hA
+      split_unbeaten := split_unbeaten_inf hA hS hfull hzB hband
+      invest_unbeaten := invest_unbeaten_inf hA hS hfull hzB hband },
+    hband, fun n => hzbox n 1⟩
+
 end CompleteLoopVoteTreeCut
