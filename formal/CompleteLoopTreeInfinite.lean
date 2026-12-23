@@ -8,19 +8,59 @@ import CompleteLoopTree
 /-!
 # No borrowing on the infinite tree of shock histories
 
-Work in progress. This part fixes the objects.
+The event tree of `CompleteLoopTree` runs to a fixed last date. Here it has
+no last date. Finite equilibria at growing dates `T` converge, node by node,
+to an equilibrium on the infinite tree.
 
 ## Objects
 
 - `IHist S`: all finite histories of shocks, the infinite event tree
   `itree S`. The economy on it is a `TreeEcon (IHist S) I` from
-  `CompleteLoopTree`, with the true period utility.
-- `trunc E T δ`: the economy cut at date `T`, on `Hist S T`, with utility
-  flattened below `δ`, as `CompleteLoopTree` needs.
-- `emb`, `ext`: a finite history as an infinite one, and a finite profile
-  extended by zero.
+  `CompleteLoopTree`, with the true period utility. The return `R n` and the
+  income `y j n` at a node stay general functions of capital there, so the
+  production economy on the tree fits.
+- `trunc E T δ`: the economy cut at date `T`, with utility flattened below
+  `δ`, as `CompleteLoopTree` needs.
 - `dsum N f`: the sum of `f` over all histories of length below `N`;
   `valN` is a plan's value to depth `N`.
+- `IHyp`: the conditions. Capital at node `n` in `[m n, Mb n]` with
+  `m n > 0`; `R` and `y` continuous there; an income floor `ybar j n > 0`
+  at each node; utility bounded above, continuous and increasing on
+  `c > 0`, and going to minus infinity at zero (`low`); summed weights and
+  summed weighted utility of the income floor both finite.
+
+## Results
+
+- PROVED `cns_floor`: the consumption floor `εf j n > 0` at each node, the
+  same at every date `T`. It is derived by comparing with the plan that
+  carries no claims, not assumed.
+- PROVED `limit_exists`: finite equilibria converge at every node along a
+  subsequence of dates.
+- PROVED `infinite_tree_equilibrium`: the limit plans keep capital in the
+  node bounds, with capital equal to total claims; are feasible with no
+  borrowing; keep consumption above the floor; catch up with every feasible
+  plan with positive consumption (`catch_bound` gives the remainder); and
+  have convergent values.
+- PROVED `infinite_witness` (thin): all conditions hold together in a line
+  tree with one household and satiated utility `-max (1/c) 1`.
+- NEGATIVE `no_discount_NEGATIVE`: with weight one at every date, no plan
+  has a convergent value, so the summed weights cannot be dropped.
+
+## Gaps, named
+
+- The finite equilibria at every date, with capital in the node bounds,
+  are inputs (`hEq`, `hK`). `CompleteLoopTree.tree_equilibrium` gives
+  finite equilibria but its conditions exclude production near zero
+  capital; the production economy on finite trees, with node floors, is
+  the capital range worker's (`CompleteLoopTreeRange`). Joining the two is
+  next.
+- Curvature below one is excluded: there utility is bounded below at zero
+  and `low` fails, so the consumption floor is not derived.
+- Optimality is catching up, among rival plans with positive consumption
+  at every node. Rival plans cannot borrow.
+- Goods balance at each node is not restated for the limit.
+- The witness is thin: satiation makes the finite equilibria easy to
+  write down. It is not the production economy.
 -/
 
 namespace CompleteLoopTreeInf
@@ -262,7 +302,7 @@ theorem capOf_nonneg_gen {Nd : Type*} (E' : TreeEcon Nd I) (Sp : Nd → ℝ) (j 
 
 section Floor
 
-variable [Fintype S] [Fintype I] {E : TreeEcon (IHist S) I} {m Mb : IHist S → ℝ}
+variable [Fintype S] {E : TreeEcon (IHist S) I} {m Mb : IHist S → ℝ}
   {ybar : I → IHist S → ℝ} {Λ : ℝ} (H : IHyp E m Mb ybar Λ)
 include H
 
@@ -430,13 +470,13 @@ theorem X_eq (T : ℕ) : ext T (Sp T) = fun n => ∑ j, ext T (a T j) n := by
   funext ν
   exact (hEq T).clear ν
 
-omit hEq in
+omit hEq [Fintype I] in
 theorem Kof_mem_inf (T : ℕ) (n : IHist S) (h : n.1 ≤ T) :
     Kof E (ext T (Sp T)) n ∈ Set.Icc (m n) (Mb n) := by
   have := hK T (nodeT T n h)
   rwa [Kof_trunc E H.tree, emb_nodeT] at this
 
-omit hEq in
+omit hEq [Fintype I] in
 /-- Capital carried out of a node is capital at its child. -/
 theorem X_le [Nonempty S] (T : ℕ) (n : IHist S) (h : n.1 < T) : ext T (Sp T) n ≤ Mb (chd n) := by
   have hm := (Kof_mem_inf H hK T (chd n) (by unfold chd; simp only; omega)).2
@@ -618,6 +658,7 @@ variable [Fintype S] [Fintype I] {E : TreeEcon (IHist S) I} {m Mb : IHist S → 
   (hlim : ∀ j n, Tendsto (fun k => ext (φ k) (a (φ k) j) n) atTop (𝓝 (astar j n)))
 include H hδ hδ0 hEq hK hφ hlim
 
+set_option linter.unusedSectionVars false in
 theorem Kof_tend (n : IHist S) :
     Tendsto (fun k => Kof E (ext (φ k) (Sp (φ k))) n) atTop (𝓝 (Kof E (Xstar astar) n)) := by
   unfold Kof Xstar
@@ -628,6 +669,7 @@ theorem Kof_tend (n : IHist S) :
     simp only [e]
     exact tendsto_finsetSum _ fun j _ => hlim j p
 
+set_option linter.unusedSectionVars false in
 theorem Kof_ev (n : IHist S) :
     ∀ᶠ k in atTop, Kof E (ext (φ k) (Sp (φ k))) n ∈ Set.Icc (m n) (Mb n) :=
   (hφ.tendsto_atTop.eventually_ge_atTop n.1).mono fun k hk => Kof_mem_inf H hK (φ k) n hk
@@ -685,6 +727,7 @@ theorem acl_tend (j : I) (s : IHist S → ℝ) (n : IHist S) :
       (ain_tend E j n fun q' hq => ?_))
     rw [hnq] at hq; cases hq; simpa only [e] using ih
 
+set_option linter.unusedSectionVars false in
 /-- Flattened utility converges to true utility at a positive limit. -/
 theorem uflat_tend (j : I) {c : ℕ → ℝ} {c0 : ℝ} (hc : Tendsto c atTop (𝓝 c0)) (hpos : 0 < c0) :
     Tendsto (fun k => E.u j (max (c k) (δ (φ k)))) atTop (𝓝 (E.u j c0)) := by
@@ -693,8 +736,9 @@ theorem uflat_tend (j : I) {c : ℕ → ℝ} {c0 : ℝ} (hc : Tendsto c atTop (�
   rw [max_eq_left hpos.le] at hm
   exact ((H.u_cont j).continuousAt (Ioi_mem_nhds hpos)).tendsto.comp hm
 
+set_option linter.unusedSectionVars false in
 theorem astar_nonneg (j : I) (n : IHist S) : 0 ≤ astar j n :=
-  ge_of_tendsto (hlim j n) (Eventually.of_forall fun k => A_nonneg hEq _ j n)
+  ge_of_tendsto (hlim j n) (Eventually.of_forall fun _ => A_nonneg hEq _ j n)
 
 /-- **The consumption floor holds in the limit.** -/
 theorem astar_floor (j : I) (n : IHist S) : εf H j n ≤ cnsA E (Xstar astar) j (astar j) n := by
@@ -746,7 +790,7 @@ theorem catch_bound (j : I) (b : IHist S → ℝ) (hb : Feasible E (Xstar astar)
     have := acl_agree E (Xstar astar) j (s := s) (s' := s') N (fun q hq => by
       rw [H.tree] at hq
       simp only [hs'_def]
-      rw [if_pos (show q.1 < N from hq)]) n (by rw [H.tree]; exact hn)
+      simp only [show q.1 < N from hq, ↓reduceIte]) n (by rw [H.tree]; exact hn)
     rw [← this]
     exact congrFun (acl_sOf (E := E) j hb) n
   -- the heads converge
@@ -781,7 +825,7 @@ theorem catch_bound (j : I) (b : IHist S → ℝ) (hb : Feasible E (Xstar astar)
       unfold ext
       split_ifs with h
       · rfl
-      · simp only [hs'_def]; rw [if_neg (by omega)]
+      · simp only [hs'_def, show ¬ n.1 < N by omega, ↓reduceIte]
     set pT := acl (trunc E T (δ T)) (Sp T) j sT with hpT_def
     have hpF : Feasible (trunc E T (δ T)) (Sp T) j pT :=
       feasible_acl_gen _ _ j hsT (H.F0_nonneg j) fun ν x hx => trunc_capOf_nonneg H (hK T) j ν hx
@@ -807,8 +851,7 @@ theorem catch_bound (j : I) (b : IHist S → ℝ) (hb : Feasible E (Xstar astar)
           (max (cnsA E (ext T (Sp T)) j (ext T pT) n) (δ T))) := dIco_mono_on fun n hn1 hn2 => by
       have hz : ext T pT n = 0 := by
         rw [hpe n (by omega), acl_eq]
-        simp only [hs'_def]
-        rw [if_neg (by omega)]
+        simp only [hs'_def, show ¬ n.1 < N by omega, ↓reduceIte]
         ring
       have hc : ybar j n ≤ cnsA E (ext T (Sp T)) j (ext T pT) n := by
         unfold cnsA VA Vof
@@ -1115,3 +1158,84 @@ theorem no_discount_NEGATIVE (b : IHist Unit → ℝ) (X : IHist Unit → ℝ) :
 end Witness
 
 end CompleteLoopTreeInf
+
+#print axioms CompleteLoopTreeInf.ext_emb
+#print axioms CompleteLoopTreeInf.emb_par
+#print axioms CompleteLoopTreeInf.trunc_par
+#print axioms CompleteLoopTreeInf.Epar
+#print axioms CompleteLoopTreeInf.Kof_trunc
+#print axioms CompleteLoopTreeInf.ain_trunc
+#print axioms CompleteLoopTreeInf.Vof_trunc
+#print axioms CompleteLoopTreeInf.capOf_trunc
+#print axioms CompleteLoopTreeInf.cnsA_trunc
+#print axioms CompleteLoopTreeInf.capA_trunc
+#print axioms CompleteLoopTreeInf.acl_trunc
+#print axioms CompleteLoopTreeInf.sum_trunc
+#print axioms CompleteLoopTreeInf.dsum_split
+#print axioms CompleteLoopTreeInf.dsum_mono
+#print axioms CompleteLoopTreeInf.dsum_le_lim
+#print axioms CompleteLoopTreeInf.dIco_le
+#print axioms CompleteLoopTreeInf.dIco_mono
+#print axioms CompleteLoopTreeInf.dsum_mono'
+#print axioms CompleteLoopTreeInf.capOf_nonneg_gen
+#print axioms CompleteLoopTreeInf.Pw_spec
+#print axioms CompleteLoopTreeInf.Qw_spec
+#print axioms CompleteLoopTreeInf.εf_pos
+#print axioms CompleteLoopTreeInf.εf_spec
+#print axioms CompleteLoopTreeInf.trunc_capOf_nonneg
+#print axioms CompleteLoopTreeInf.zero_feasible
+#print axioms CompleteLoopTreeInf.zero_cns_ge
+#print axioms CompleteLoopTreeInf.uflat_ge
+#print axioms CompleteLoopTreeInf.uflat_floor
+#print axioms CompleteLoopTreeInf.cns_floor
+#print axioms CompleteLoopTreeInf.ipar_chd
+#print axioms CompleteLoopTreeInf.emb_nodeT
+#print axioms CompleteLoopTreeInf.ext_sum
+#print axioms CompleteLoopTreeInf.X_eq
+#print axioms CompleteLoopTreeInf.Kof_mem_inf
+#print axioms CompleteLoopTreeInf.X_le
+#print axioms CompleteLoopTreeInf.A_nonneg
+#print axioms CompleteLoopTreeInf.A_le
+#print axioms CompleteLoopTreeInf.limit_exists
+#print axioms CompleteLoopTreeInf.ain_nonneg_gen
+#print axioms CompleteLoopTreeInf.feasible_acl_gen
+#print axioms CompleteLoopTreeInf.acl_agree
+#print axioms CompleteLoopTreeInf.dsum_tend
+#print axioms CompleteLoopTreeInf.dIco_mono_on
+#print axioms CompleteLoopTreeInf.dIco_neg
+#print axioms CompleteLoopTreeInf.dIco_cmul
+#print axioms CompleteLoopTreeInf.dsum_sub
+#print axioms CompleteLoopTreeInf.dsum_cmul
+#print axioms CompleteLoopTreeInf.dsum_neg
+#print axioms CompleteLoopTreeInf.dsum_congr
+#print axioms CompleteLoopTreeInf.cnsA_congr
+#print axioms CompleteLoopTreeInf.valA_trunc_eq
+#print axioms CompleteLoopTreeInf.ain_tend
+#print axioms CompleteLoopTreeInf.Kof_tend
+#print axioms CompleteLoopTreeInf.Kof_ev
+#print axioms CompleteLoopTreeInf.Kof_star
+#print axioms CompleteLoopTreeInf.Vof_tend
+#print axioms CompleteLoopTreeInf.capOf_tend
+#print axioms CompleteLoopTreeInf.cnsA_tend
+#print axioms CompleteLoopTreeInf.capA_tend
+#print axioms CompleteLoopTreeInf.acl_tend
+#print axioms CompleteLoopTreeInf.uflat_tend
+#print axioms CompleteLoopTreeInf.astar_nonneg
+#print axioms CompleteLoopTreeInf.astar_floor
+#print axioms CompleteLoopTreeInf.astar_pos
+#print axioms CompleteLoopTreeInf.astar_feasible
+#print axioms CompleteLoopTreeInf.catch_bound
+#print axioms CompleteLoopTreeInf.zero_feasible_star
+#print axioms CompleteLoopTreeInf.zero_cns_star
+#print axioms CompleteLoopTreeInf.value_converges
+#print axioms CompleteLoopTreeInf.catching_up
+#print axioms CompleteLoopTreeInf.infinite_tree_equilibrium
+#print axioms CompleteLoopTreeInf.w_dsum
+#print axioms CompleteLoopTreeInf.w_geom
+#print axioms CompleteLoopTreeInf.w_u_le
+#print axioms CompleteLoopTreeInf.w_hyp
+#print axioms CompleteLoopTreeInf.w_cap
+#print axioms CompleteLoopTreeInf.w_feq
+#print axioms CompleteLoopTreeInf.w_band
+#print axioms CompleteLoopTreeInf.infinite_witness
+#print axioms CompleteLoopTreeInf.no_discount_NEGATIVE
