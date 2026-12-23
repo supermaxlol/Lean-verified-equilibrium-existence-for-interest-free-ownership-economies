@@ -8,7 +8,44 @@ import CompleteLoopTreeInfinite
 /-!
 # The limit on the infinite tree for a family of economies
 
-Work in progress.
+`CompleteLoopTreeInf.infinite_tree_equilibrium` cuts one economy at growing
+dates. With votes, the return and income at a node depend on that node's
+votes (capacity, levy split, investment share), which are part of each
+finite equilibrium and differ with the date. This file takes a family: at
+date `T` the economy `F.at (v T)` at votes `v T`, the votes at node `n` in a
+compact box `B n` that may differ by node but not with `T`, and node bounds
+on capital that do not depend on `T`. It reads the conditions the way the
+uncertainty worker's `flat_ihyp` does: one floor per node, free of `T`.
+
+## Results
+
+- PROVED `FHyp.ihyp`: at votes in the box, each economy meets `IHyp`, so
+  the consumption floor of `CompleteLoopTreeInf.cns_floor` applies to every
+  member of the family with one floor.
+- PROVED `limit_existsF`: plans and votes converge at every node along one
+  subsequence of dates; the limit votes are in the box.
+- PROVED `family_tree_equilibrium`: in the economy at the limit votes, the
+  limit plans keep capital in the node bounds with capital equal to total
+  claims; are feasible with no borrowing; keep consumption positive; catch
+  up with every feasible plan with positive consumption; and have
+  convergent values. The subsequence and the limits of plans and votes are
+  returned, for the votes' limit.
+- PROVED `family_witness`: votes that move income and differ with the date
+  (`1/(T+1)` at date `T`). Thin: it is the line economy of
+  `CompleteLoopTreeInf`, with satiated utility.
+- NEGATIVE `unbounded_votes_NEGATIVE`: votes in `[0, ∞)` running off with
+  the date have no convergent subsequence at any node.
+
+## Gaps, named
+
+- The finite equilibria at every date, with the votes in the box and
+  capital in the node bounds, are inputs (`hEq`, `hK`, `hv`). For votes,
+  `vote_equilibrium_on_tree` supplies them; the join is not done here.
+- What the votes satisfy in the limit is not stated here. The plan is the
+  slope form (`Slopes`, `slopes_limit` in the votes files), with each
+  node's slope summed over its children only.
+- Curvature above one; catching up among rival plans with positive
+  consumption; no borrowing.
 -/
 
 namespace CompleteLoopTreeFamily
@@ -527,4 +564,158 @@ theorem family_tree_equilibrium [Fintype S] [Fintype I] [Nonempty S] [Topologica
     fun j b hb hbpos ε hε => catching_upF H hv hδ hδ0 hEq hK hφ hvs hlim hvlim j b hb hbpos ε hε,
     value_convergesF H hv hδ hδ0 hEq hK hφ hvs hlim hvlim⟩
 
+
+/-! ## Witness: votes that move income and differ with the date -/
+
+section Witness
+
+/-- The witness family: the line economy `wI` of `CompleteLoopTreeInfinite`,
+with income `2 + w` at votes `w ∈ [0, 1]`. -/
+noncomputable def wF : VEcon Unit Unit ℝ where
+  base := wI
+  Rv := fun _ _ _ => 1
+  yv := fun _ _ w _ => 2 + w
+
+theorem wF_hyp : FHyp wF (fun _ => Set.Icc 0 1) (fun _ => 1 / 2) (fun _ => 1) (fun _ _ => 2) 0 where
+  tree := rfl
+  B_compact := fun _ => isCompact_Icc
+  π_pos := w_hyp.π_pos
+  m_pos := w_hyp.m_pos
+  R_cont := fun _ => continuousOn_const
+  y_cont := fun _ _ => (continuous_const.add continuous_fst).continuousOn
+  R_nonneg := fun _ _ _ _ _ => by show (0 : ℝ) ≤ 1; norm_num
+  y_ge := fun _ _ w _ hw _ => by show (2 : ℝ) ≤ 2 + w; linarith [hw.1]
+  ybar_pos := w_hyp.ybar_pos
+  F0_nonneg := w_hyp.F0_nonneg
+  F0_sum := w_hyp.F0_sum
+  κ_nonneg := w_hyp.κ_nonneg
+  κ_le := w_hyp.κ_le
+  dep_nonneg := w_hyp.dep_nonneg
+  dep_le := w_hyp.dep_le
+  Λ_nonneg := w_hyp.Λ_nonneg
+  u_le := w_hyp.u_le
+  u_cont := w_hyp.u_cont
+  u_mono := w_hyp.u_mono
+  low := w_hyp.low
+  π_sum := w_hyp.π_sum
+  u_sum := w_hyp.u_sum
+
+/-- Votes at date `T`: `1/(T+1)` at every node. -/
+noncomputable def wv (T : ℕ) (_n : IHist Unit) : ℝ := 1 / ((T : ℝ) + 1)
+
+theorem wv_mem (T : ℕ) (n : IHist Unit) : wv T n ∈ Set.Icc (0 : ℝ) 1 := by
+  unfold wv
+  refine ⟨by positivity, ?_⟩
+  rw [div_le_one (by positivity)]
+  have : (0 : ℝ) ≤ T := Nat.cast_nonneg T
+  linarith
+
+theorem wF_cap (T : ℕ) (δ : ℝ) (Sp b : Hist Unit T → ℝ) (hb : ∀ ν, 0 ≤ b ν) (ν : Hist Unit T) :
+    1 ≤ capA (trunc (wF.at (wv T)) T δ) Sp () b ν := by
+  have hx : 0 ≤ ain (trunc (wF.at (wv T)) T δ) () b ν := by
+    unfold ain
+    rcases (trunc (wF.at (wv T)) T δ).tr.par ν with _ | p
+    · exact zero_le_one
+    · exact hb p
+  have hw := (wv_mem T (emb T ν)).1
+  unfold capA capOf Vof
+  show 1 ≤ min (1 / 2 * (1 * _ + (2 + wv T (emb T ν))) + (1 - 1 / 2) * (1 - 1) * _)
+    (1 * _ + (2 + wv T (emb T ν)))
+  rw [le_min_iff]
+  constructor <;> nlinarith
+
+theorem wF_feq (T : ℕ) (δ : ℝ) :
+    FinEq (wF.at (wv T)) T δ (fun _ => 1 / 2) (fun _ _ => 1 / 2) where
+  feas := fun _ ν => ⟨by norm_num, le_trans (by norm_num)
+    (wF_cap T δ _ _ (fun _ => by norm_num) ν)⟩
+  opt := fun _ b hb => by
+    unfold valA
+    refine Finset.sum_le_sum fun ν _ => ?_
+    have hp : (0 : ℝ) < (1 / 2) ^ (emb T ν).1 := by positivity
+    show (1 / 2 : ℝ) ^ (emb T ν).1 * (-max (max _ δ)⁻¹ 1)
+      ≤ (1 / 2 : ℝ) ^ (emb T ν).1 * (-max (max _ δ)⁻¹ 1)
+    have hc : 1 ≤ cnsA (trunc (wF.at (wv T)) T δ) (fun _ => 1 / 2) () (fun _ => 1 / 2) ν := by
+      have hx : 0 ≤ ain (trunc (wF.at (wv T)) T δ) () (fun _ => (1 / 2 : ℝ)) ν := by
+        unfold ain
+        rcases (trunc (wF.at (wv T)) T δ).tr.par ν with _ | p
+        · exact zero_le_one
+        · norm_num
+      have hw := (wv_mem T (emb T ν)).1
+      unfold cnsA VA Vof
+      show 1 ≤ 1 * _ + (2 + wv T (emb T ν)) - 1 / 2
+      linarith
+    have hm : 1 ≤ max (cnsA (trunc (wF.at (wv T)) T δ) (fun _ => 1 / 2) () (fun _ => 1 / 2) ν) δ :=
+      le_trans hc (le_max_left _ _)
+    rw [max_eq_right (inv_le_one_of_one_le₀ hm)]
+    have := w_u_le (max (cnsA (trunc (wF.at (wv T)) T δ) (fun _ => 1 / 2) () b ν) δ)
+    nlinarith
+  clear := fun _ => by simp
+
+/-- **The family theorem applies (PROVED, witness).** Votes move income and
+differ with the date, `1/(T+1)` at date `T`; the conditions hold, and the
+limit votes are in the box. -/
+theorem family_witness :
+    ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ (astar : Unit → IHist Unit → ℝ) (vstar : IHist Unit → ℝ),
+      (∀ n, vstar n ∈ Set.Icc 0 1) ∧
+      (∀ j, Feasible (wF.at vstar) (Xstar astar) j (astar j)) ∧
+      (∀ j b, Feasible (wF.at vstar) (Xstar astar) j b →
+        (∀ n, 0 < cnsA (wF.at vstar) (Xstar astar) j b n) →
+        ∀ ε > 0, ∀ᶠ N in atTop,
+          valN (wF.at vstar) (Xstar astar) j b N
+            ≤ valN (wF.at vstar) (Xstar astar) j (astar j) N + ε) ∧
+      (∀ j, ∃ w, Tendsto (fun N => valN (wF.at vstar) (Xstar astar) j (astar j) N)
+        atTop (𝓝 w)) := by
+  obtain ⟨φ, hφ, astar, vstar, hvs, -, -, -, hF, -, hC, hV⟩ := family_tree_equilibrium wF_hyp
+    (δ := fun T => 1 / ((T : ℝ) + 1)) (Sp := fun _ _ => 1 / 2) (a := fun _ _ _ => 1 / 2)
+    wv_mem (fun T => by positivity) tendsto_one_div_add_atTop_nhds_zero_nat
+    (fun T => wF_feq T _) (fun T ν => w_band T (1 / ((T : ℝ) + 1)) ν)
+  exact ⟨φ, hφ, astar, vstar, hvs, hF, hC, hV⟩
+
+/-! ## NEGATIVE: the box must be compact -/
+
+/-- **NEGATIVE: drop compactness of the box.** With votes in `[0, ∞)` and the
+vote `T` at date `T`, no subsequence of dates has votes that converge at any
+node, so there is no limit economy. -/
+theorem unbounded_votes_NEGATIVE (n : IHist Unit) :
+    ¬ ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ w : ℝ,
+      Tendsto (fun k => ((fun (T : ℕ) (_ : IHist Unit) => (T : ℝ)) (φ k) n)) atTop (𝓝 w) := by
+  rintro ⟨φ, hφ, w, hw⟩
+  exact not_tendsto_nhds_of_tendsto_atTop
+    (tendsto_natCast_atTop_atTop.comp hφ.tendsto_atTop) w hw
+
+end Witness
+
 end CompleteLoopTreeFamily
+
+#print axioms CompleteLoopTreeFamily.FHyp.ihyp
+#print axioms CompleteLoopTreeFamily.FHyp.tr
+#print axioms CompleteLoopTreeFamily.X_eqF
+#print axioms CompleteLoopTreeFamily.Kof_memF
+#print axioms CompleteLoopTreeFamily.A_nonnegF
+#print axioms CompleteLoopTreeFamily.A_leF
+#print axioms CompleteLoopTreeFamily.limit_existsF
+#print axioms CompleteLoopTreeFamily.Kof_tendF
+#print axioms CompleteLoopTreeFamily.Kof_evF
+#print axioms CompleteLoopTreeFamily.Kof_starF
+#print axioms CompleteLoopTreeFamily.Vof_tendF
+#print axioms CompleteLoopTreeFamily.capOf_tendF
+#print axioms CompleteLoopTreeFamily.cnsA_tendF
+#print axioms CompleteLoopTreeFamily.capA_tendF
+#print axioms CompleteLoopTreeFamily.acl_tendF
+#print axioms CompleteLoopTreeFamily.uflat_tendF
+#print axioms CompleteLoopTreeFamily.astar_nonnegF
+#print axioms CompleteLoopTreeFamily.astar_floorF
+#print axioms CompleteLoopTreeFamily.astar_posF
+#print axioms CompleteLoopTreeFamily.astar_feasibleF
+#print axioms CompleteLoopTreeFamily.catch_boundF
+#print axioms CompleteLoopTreeFamily.zero_feasible_starF
+#print axioms CompleteLoopTreeFamily.zero_cns_starF
+#print axioms CompleteLoopTreeFamily.value_convergesF
+#print axioms CompleteLoopTreeFamily.catching_upF
+#print axioms CompleteLoopTreeFamily.family_tree_equilibrium
+#print axioms CompleteLoopTreeFamily.wF_hyp
+#print axioms CompleteLoopTreeFamily.wv_mem
+#print axioms CompleteLoopTreeFamily.wF_cap
+#print axioms CompleteLoopTreeFamily.wF_feq
+#print axioms CompleteLoopTreeFamily.family_witness
+#print axioms CompleteLoopTreeFamily.unbounded_votes_NEGATIVE

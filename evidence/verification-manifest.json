@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 1935,
-  "audited_endpoints": 20202,
+  "module_count": 1936,
+  "audited_endpoints": 20234,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -42482,6 +42482,49 @@
         "CompleteLoopHoursInfinite.yearH_rare",
         "CompleteLoopHoursInfinite.yearly_hours_infinite",
         "CompleteLoopHoursInfinite.levy_too_large_inf_NEGATIVE"
+      ],
+      "lint_warnings": 0
+    },
+    "CompleteLoopTreeFamily": {
+      "stage": "LOOP",
+      "title": "COMPLETE_LOOP_TREE_FAMILY",
+      "source": "formal/CompleteLoopTreeFamily.lean",
+      "source_sha256": "c417a0660402bf6e3f76ad3f212990e26fb50bd441886ab23281660cf89b65f5",
+      "audit_log": "evidence/axioms/CompleteLoopTreeFamily.txt",
+      "audit_log_sha256": "b1d9c559cc9cdcbb3eecfdf07483803582538bd743485a75f3a75bdfe73faecc",
+      "audited_declarations": [
+        "CompleteLoopTreeFamily.FHyp.ihyp",
+        "CompleteLoopTreeFamily.FHyp.tr",
+        "CompleteLoopTreeFamily.X_eqF",
+        "CompleteLoopTreeFamily.Kof_memF",
+        "CompleteLoopTreeFamily.A_nonnegF",
+        "CompleteLoopTreeFamily.A_leF",
+        "CompleteLoopTreeFamily.limit_existsF",
+        "CompleteLoopTreeFamily.Kof_tendF",
+        "CompleteLoopTreeFamily.Kof_evF",
+        "CompleteLoopTreeFamily.Kof_starF",
+        "CompleteLoopTreeFamily.Vof_tendF",
+        "CompleteLoopTreeFamily.capOf_tendF",
+        "CompleteLoopTreeFamily.cnsA_tendF",
+        "CompleteLoopTreeFamily.capA_tendF",
+        "CompleteLoopTreeFamily.acl_tendF",
+        "CompleteLoopTreeFamily.uflat_tendF",
+        "CompleteLoopTreeFamily.astar_nonnegF",
+        "CompleteLoopTreeFamily.astar_floorF",
+        "CompleteLoopTreeFamily.astar_posF",
+        "CompleteLoopTreeFamily.astar_feasibleF",
+        "CompleteLoopTreeFamily.catch_boundF",
+        "CompleteLoopTreeFamily.zero_feasible_starF",
+        "CompleteLoopTreeFamily.zero_cns_starF",
+        "CompleteLoopTreeFamily.value_convergesF",
+        "CompleteLoopTreeFamily.catching_upF",
+        "CompleteLoopTreeFamily.family_tree_equilibrium",
+        "CompleteLoopTreeFamily.wF_hyp",
+        "CompleteLoopTreeFamily.wv_mem",
+        "CompleteLoopTreeFamily.wF_cap",
+        "CompleteLoopTreeFamily.wF_feq",
+        "CompleteLoopTreeFamily.family_witness",
+        "CompleteLoopTreeFamily.unbounded_votes_NEGATIVE"
       ],
       "lint_warnings": 0
     }
