@@ -66,6 +66,7 @@ open CompleteLoopTreeRangeInfinite (ich ipar_ich)
 
 variable {I κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J]
 
+open Classical in
 /-- **The bill economy on the tree with no last date.** The levy is the
 refilling levy on the path with planned bills, financing is open where the
 institution is viable, and the chance of a history is its probability. -/
@@ -105,10 +106,10 @@ theorem billInf_ok {St : Type} [Fintype St] {e : St → Disturbance} {g : St →
     · exact Or.inl (ite_eq_right h)
   rows := fun n => by
     classical
-    rw [row_eq]
+    rw [CompleteLoopNodeRange.row_eq]
     split_ifs with hn
     · exact Nat.zero_le _
-    · unfold rowBefore
+    · unfold CompleteLoopNodeRange.rowBefore
       rcases hp : (itree St).par n with _ | m
       · exact le_rfl
       · obtain ⟨s, hs⟩ := (infinite_follows hP).step n m hp
@@ -118,8 +119,8 @@ theorem billInf_ok {St : Type} [Fintype St] {e : St → Disturbance} {g : St →
           by_contra hpm
           exact hc (hs ▸ (reserve_covers (g := g) hx0 hb hS.no_lasting hS.small
             hS.cut (ihl m) s).2.1 hpm)
-        show row (itree St) _ m + 1 ≤ 1
-        rw [row_eq, ite_eq_left (show (billInf e g x0 R P D u).kap m = 1 from
+        show CompleteLoopNodeRange.row (itree St) _ m + 1 ≤ 1
+        rw [CompleteLoopNodeRange.row_eq, ite_eq_left (show (billInf e g x0 R P D u).kap m = 1 from
           ite_eq_left hparent)]
   pr_pos := fun n => (histProb_pos_iff (fun h s => (hP h s).le) _).2 (reach_all hP _)
   pr_root := fun h => by simp [billInf, ihl, histProb]
@@ -188,7 +189,7 @@ theorem heldInf_of_inBand [Nonempty I] {St : Type} [Fintype St] [DecidableEq St]
   have hC : ∀ n, 0 < cap V z n := fun n => by
     unfold cap
     rcases V.tr.par n with _ | p
-    · show 0 < capTot (dataAt D s1).P
+    · show 0 < CompleteLoopRationed.capTot (dataAt D s1).P
       rw [start_cap b.reg]
       exact hc.trans_le hs.C_mem.1
     · exact hcT.trans_le (hcap p).1
@@ -213,7 +214,7 @@ and future planned bills pass through the reserve. -/
 theorem replan_no_last_date [Nonempty I] {D : VData I κ J} {lbar u : ℝ}
     (b : VoteBase D lbar) (hℓ : ∀ j, 0 < D.ℓ j) (hu : 0 ≤ u) :
     ∃ m0 M c ch, 0 < m0 ∧ m0 ≤ D.P.K0 ∧ D.P.K0 ≤ M ∧ 0 < c ∧
-      c ≤ capTot D.P ∧ capTot D.P ≤ ch ∧
+      c ≤ CompleteLoopRationed.capTot D.P ∧ CompleteLoopRationed.capTot D.P ≤ ch ∧
       ∀ (A R : ℕ), 0 < A → ((2 * A + R : ℕ) : ℝ) * u ≤ lbar →
       ∀ s0 : Start I, InBand D m0 M c ch A R s0 → ∀ (N : ℕ) (s1 : Start I),
       Reached.{0} D m0 M c ch u R s0 N s1 → InBand D m0 M c ch A R s1 ∧
