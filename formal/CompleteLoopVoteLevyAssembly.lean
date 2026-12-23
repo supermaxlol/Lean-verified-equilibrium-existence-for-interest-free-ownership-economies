@@ -112,6 +112,7 @@ noncomputable def frameS (ut : I → ℝ → ℝ) : TreeEcon Nd I where
   κ := V.kap
   dep := V.G.P.δ
 
+open Classical in
 /-- Capacity carried out under the split-dependent investment rule. -/
 noncomputable def capOutS (n : Nd) : ℝ :=
   if InnerS V n then (1 - V.dc) * capS V z n + investS V z n / V.bc
@@ -176,7 +177,7 @@ theorem ySplitS_diff (n : Nd) (j : I) {s' : ℝ} (hs' : s' ≠ z n 2) :
       = (s' - z n 2) * secSlope V z a n j s' := by
   have hne : s' - z n 2 ≠ 0 := sub_ne_zero.mpr hs'
   unfold ySplitS secSlope
-  rw [if_pos rfl]
+  rw [ite_eq_left rfl]
   field_simp
   ring
 
@@ -210,7 +211,6 @@ theorem secSlope_eq (H : HReg V.G) (n : Nd) (j : I) {s' : ℝ}
   unfold secSlope
   rw [nodeRes_sub H hK hC h0 hroom h0' hroom']
   field_simp
-  ring
 
 end Secant
 
@@ -222,9 +222,11 @@ delivers, do not by themselves make the split unbeaten. -/
 theorem diagonal_NEGATIVE :
     ∃ f : ℝ → ℝ, HasDerivAt f 1 0 ∧ (f 1 - f 0) / (1 - 0) < 0 := by
   refine ⟨fun s => s - 2 * s ^ 2, ?_, by norm_num⟩
-  have h := (hasDerivAt_id (0 : ℝ)).sub
-    ((hasDerivAt_pow 2 (0 : ℝ)).const_mul 2)
-  simpa using h
+  have h : HasDerivAt (fun s : ℝ => s - 2 * s ^ 2)
+      (1 - 2 * ((2 : ℝ) * (0 : ℝ) ^ (2 - 1))) 0 :=
+    HasDerivAt.fun_sub (hasDerivAt_id' (0 : ℝ))
+      ((hasDerivAt_pow 2 (0 : ℝ)).const_mul 2)
+  exact HasDerivAt.congr_deriv h (by norm_num)
 
 section Lanes
 
@@ -233,7 +235,7 @@ variable (V : STree Nd I κ J) (lbar : ℝ)
 /-- **Lane A input: market regularity at every wage levy rate.** To be
 filled by `mktAt_reg`, `mktAt_out` and `mktAt_rent` on merge. -/
 structure LaneA : Prop where
-  reg : ∀ τ, 0 ≤ τ → τ < 1 - V.G.P.α - V.G.P.γ → MktReg (mktAt V.G τ)
+  reg : ∀ τ, 0 ≤ τ → τ < 1 - V.G.P.α - V.G.P.γ → CompleteLoopVoteMarket.MktReg (mktAt V.G τ)
   out_eq : ∀ τ, 0 ≤ τ → τ < 1 - V.G.P.α - V.G.P.γ →
     ∀ {K C : ℝ}, 0 < K → 0 < C → (mktAt V.G τ).Y C K = YM V.G K C τ
   rent_eq : ∀ τ, 0 ≤ τ → τ < 1 - V.G.P.α - V.G.P.γ →
@@ -354,7 +356,7 @@ theorem voteEqS_of_slopes (hC : LaneC V yInv e) (hgap : DiagGap V d)
     rcases lt_trichotomy s' (z n 2) with h | h | h
     · have hsec : ∀ i ∈ G, secSlope V z a n i s' < 0 := fun i hi => by
         by_contra hle
-        push_neg at hle
+        push Not at hle
         have hnonpos := mul_nonpos_of_nonpos_of_nonneg
           (sub_nonpos.mpr h.le) hle
         linarith [hsign i hi]
@@ -368,7 +370,7 @@ theorem voteEqS_of_slopes (hC : LaneC V yInv e) (hgap : DiagGap V d)
       simp at this
     · have hsec : ∀ i ∈ G, 0 < secSlope V z a n i s' := fun i hi => by
         by_contra hle
-        push_neg at hle
+        push Not at hle
         have hnonpos := mul_nonpos_of_nonneg_of_nonpos
           (sub_nonneg.mpr h.le) hle
         linarith [hsign i hi]
@@ -382,7 +384,7 @@ theorem voteEqS_of_slopes (hC : LaneC V yInv e) (hgap : DiagGap V d)
     rcases lt_trichotomy θ (z n 3) with h | h | h
     · have he : ∀ i ∈ G, e z a n i < 0 := fun i hi => by
         by_contra hle
-        push_neg at hle
+        push Not at hle
         have hnonpos := mul_nonpos_of_nonpos_of_nonneg
           (sub_nonpos.mpr h.le) hle
         linarith [hsign i hi]
@@ -394,7 +396,7 @@ theorem voteEqS_of_slopes (hC : LaneC V yInv e) (hgap : DiagGap V d)
       simp at this
     · have he : ∀ i ∈ G, 0 < e z a n i := fun i hi => by
         by_contra hle
-        push_neg at hle
+        push Not at hle
         have hnonpos := mul_nonpos_of_nonneg_of_nonpos
           (sub_nonneg.mpr h.le) hle
         linarith [hsign i hi]
