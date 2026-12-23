@@ -363,6 +363,13 @@ theorem fam_edges_exist [Nonempty I] {lbar a0 w0 η ζ : ℝ} (p : Prim E lbar) 
     exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
       (mul_le_mul_of_nonneg_right hle (p.Y_pos hk).le) hw.le) (hℓ j).le
 
+omit [Fintype Nd] [DecidableEq Nd] in
+/-- Any lower `m` does as well. -/
+theorem FamEdges.lower {a0 w0 η ζ m' : ℝ} (e : FamEdges E a0 w0 η ζ m M) (h0 : 0 < m')
+    (h : m' ≤ m) : FamEdges E a0 w0 η ζ m' M :=
+  ⟨h0, h.trans e.m_le, e.le_M, e.top, fun k hk hkm => e.drift k hk (hkm.trans h),
+    fun j k hk hkm => e.hold j k hk (hkm.trans h)⟩
+
 /-- **A profile of floors** for the capital carried out of each node, at most
 `m`. At a closed node the floor falls by the factor `1 - δ`. After an open
 node it may rise by any factor up to `1/ζ`. -/
@@ -629,8 +636,9 @@ structure FamOn (E : Econ I κ J) (x0 : I → ℝ) (tr : CompleteLoopTree.Tree N
 omit [Fintype Nd] [DecidableEq Nd] in
 /-- **One range for every family and every tree (PROVED).** Take the least
 shares `a0`, `w0`, the least part of output `η`, and a bound `k` on closures
-in a row. Then one `m` and one `M` serve every finite tree, whatever its
-length and chances, and every family of numbers that meets the bounds.
+in a row. Then every `m` up to one level `m1`, and one `M`, serve every finite
+tree, whatever its length and chances, and every family of numbers that
+meets the bounds.
 Capital carried out of a node is at least `m (1-δ)^row`, so it is never
 below `m (1-δ)^k`, and it is at most `M`. -/
 theorem family_range [Nonempty I] {lbar a0 w0 η : ℝ} (p : Prim E lbar) (ha : 0 < a0)
@@ -638,7 +646,7 @@ theorem family_range [Nonempty I] {lbar a0 w0 η : ℝ} (p : Prim E lbar) (ha : 
     (hδ : 0 < E.P.δ) (hδ1 : E.P.δ < 1) (hℓ : ∀ j, 0 < E.ℓ j)
     (h0 : Tendsto (fun K => E.Y K / K) (𝓝[>] 0) atTop)
     (hinf : Tendsto (fun K => E.Y K / K) atTop (𝓝 0)) (k : ℕ) :
-    ∃ m M, 0 < m ∧ m ≤ E.P.K0 ∧ E.P.K0 ≤ M ∧
+    ∃ m1 M, 0 < m1 ∧ m1 ≤ E.P.K0 ∧ E.P.K0 ≤ M ∧ ∀ m, 0 < m → m ≤ m1 →
       ∀ (Nd : Type w) [Fintype Nd] [DecidableEq Nd] (tr : CompleteLoopTree.Tree Nd)
         (x0 : I → ℝ) (kap pr θ o r : Nd → ℝ) (y a : I → Nd → ℝ), (∀ n, row tr kap n ≤ k) →
         FamOn E x0 tr kap pr a0 w0 η m M θ (fun n => m * (1 - E.P.δ) ^ row tr kap n) o r y a →
@@ -648,8 +656,8 @@ theorem family_range [Nonempty I] {lbar a0 w0 η : ℝ} (p : Prim E lbar) (ha : 
   have hz := pow_pos hd k
   have hz1 : (1 - E.P.δ) ^ k ≤ 1 := pow_le_one₀ hd.le (by linarith)
   obtain ⟨m, M, e⟩ := fam_edges_exist p ha hw haw hη hη1 hz hz1 hδ hδ1 hℓ h0 hinf
-  refine ⟨m, M, e.m_pos, e.m_le, e.le_M, fun Nd _ _ tr x0 kap pr θ o r y a hk F => ?_⟩
-  exact node_range p ha hw hη hz hz1 hδ1 e (row_floor p hδ1 e.m_pos e.m_le hk) F.θ_pos F.θ_le
+  refine ⟨m, M, e.m_pos, e.m_le, e.le_M, fun m' hm' hmm' Nd _ _ tr x0 kap pr θ o r y a hk F => ?_⟩
+  exact node_range p ha hw hη hz hz1 hδ1 (e.lower hm' hmm') (row_floor p hδ1 hm' (hmm'.trans e.m_le) hk) F.θ_pos F.θ_le
     F.x0_nonneg F.x0_sum F.open_or F.p_pos F.p_sum F.nums F.best
 
 omit [Fintype Nd] [DecidableEq Nd] in
@@ -661,7 +669,7 @@ theorem family_range_runs [Nonempty I] {lbar a0 w0 η : ℝ} (p : Prim E lbar) (
     (hδ : 0 < E.P.δ) (hδ1 : E.P.δ < 1) (hℓ : ∀ j, 0 < E.ℓ j)
     (h0 : Tendsto (fun K => E.Y K / K) (𝓝[>] 0) atTop)
     (hinf : Tendsto (fun K => E.Y K / K) atTop (𝓝 0)) :
-    ∃ m M, 0 < m ∧ m ≤ E.P.K0 ∧ E.P.K0 ≤ M ∧
+    ∃ m1 M, 0 < m1 ∧ m1 ≤ E.P.K0 ∧ E.P.K0 ≤ M ∧ ∀ m, 0 < m → m ≤ m1 →
       ∀ (Nd : Type w) [Fintype Nd] [DecidableEq Nd] (tr : CompleteLoopTree.Tree Nd)
         (x0 : I → ℝ) (kap pr θ o r : Nd → ℝ) (y a : I → Nd → ℝ),
         FamOn E x0 tr kap pr a0 w0 η m M θ (fun n => m * (1 - E.P.δ) ^ run tr kap n) o r y a →
@@ -670,8 +678,9 @@ theorem family_range_runs [Nonempty I] {lbar a0 w0 η : ℝ} (p : Prim E lbar) (
   have hd : 0 < 1 - E.P.δ := by linarith
   have hz1 : 1 - E.P.δ ≤ 1 := by linarith
   obtain ⟨m, M, e⟩ := fam_edges_exist p ha hw haw hη hη1 hd hz1 hδ hδ1 hℓ h0 hinf
-  refine ⟨m, M, e.m_pos, e.m_le, e.le_M, fun Nd _ _ tr x0 kap pr θ o r y a F => ?_⟩
-  exact node_range p ha hw hη hd hz1 hδ1 e (NodeFloor.fam (run_floor p hδ1 e.m_pos e.m_le))
+  refine ⟨m, M, e.m_pos, e.m_le, e.le_M, fun m' hm' hmm' Nd _ _ tr x0 kap pr θ o r y a F => ?_⟩
+  exact node_range p ha hw hη hd hz1 hδ1 (e.lower hm' hmm')
+    (NodeFloor.fam (run_floor p hδ1 hm' (hmm'.trans e.m_le)))
     F.θ_pos F.θ_le F.x0_nonneg F.x0_sum F.open_or F.p_pos F.p_sum F.nums F.best
 
 end Main
