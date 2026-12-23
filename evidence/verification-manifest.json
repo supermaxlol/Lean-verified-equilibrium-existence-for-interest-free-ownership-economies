@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 1956,
-  "audited_endpoints": 20712,
+  "module_count": 1957,
+  "audited_endpoints": 20723,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -43223,6 +43223,28 @@
         "CompleteLoopVoteTight.owners_witness",
         "CompleteLoopVoteTight.workers_witness",
         "CompleteLoopVoteTight.hours_accounts_witness"
+      ],
+      "lint_warnings": 0
+    },
+    "CompleteLoopVoteNode": {
+      "stage": "LOOP",
+      "title": "The voted accounts at a node, on any tree",
+      "source": "formal/CompleteLoopVoteNode.lean",
+      "source_sha256": "3581371fbd46deab4158847751353c0ee7b543977fa8e6c6b570c14051d89c5a",
+      "audit_log": "evidence/axioms/CompleteLoopVoteNode.txt",
+      "audit_log_sha256": "00e90787bd9e55967e39f891cfa10c0510b6c0916c5e2cb1d31aa4703a6708f2",
+      "audited_declarations": [
+        "CompleteLoopVoteNode.kept_of_vote",
+        "CompleteLoopVoteNode.voteAt_iff",
+        "CompleteLoopVoteNode.owned_sum",
+        "CompleteLoopVoteNode.goods_gap",
+        "CompleteLoopVoteNode.unowned_NEGATIVE",
+        "CompleteLoopVoteNode.node_links",
+        "CompleteLoopVoteNode.band_links",
+        "CompleteLoopVoteNode.node_chain",
+        "CompleteLoopVoteNode.infinite_accounts",
+        "CompleteLoopVoteNode.infinite_hours",
+        "CompleteLoopVoteNode.wear_witness"
       ],
       "lint_warnings": 0
     }
