@@ -224,34 +224,43 @@ end Runs
 
 /-- **Under a levy that reacts, no node has more than one closure behind it
 (PROVED).** So one floor of capital serves trees of every length. -/
-theorem raise_runBefore {St : Type*} {e : St → Disturbance} {x0 : InstitutionalState}
-    (hx0 : InstitutionalViability x0) {P : List St → St → ℝ} {T lo hi : ℕ}
+theorem raise_runBefore_on {St Nd : Type*} {tr : CompleteLoopTree.Tree Nd}
+    {hl : Nd → List St} {e : St → Disturbance} {x0 : InstitutionalState}
+    {P : List St → St → ℝ} (hf : Follows tr hl P) (hx0 : InstitutionalViability x0) {lo hi : ℕ}
     (hcost : ∀ h s, Reach P (s :: h) → ¬ FinancingOpen (stateAt e x0 (raiseRule lo hi) h) →
-      repairCost (stateAt e x0 (raiseRule lo hi) h) (e s) ≤ hi) (n : RHist P T) :
-    runBefore (reachTree P T) (fun n => nodeKappa e x0 (raiseRule lo hi) n.1) n ≤ 1 := by
+      repairCost (stateAt e x0 (raiseRule lo hi) h) (e s) ≤ hi) (n : Nd) :
+    runBefore tr (fun n => switchAt e x0 (raiseRule lo hi) (hl n)) n ≤ 1 := by
   classical
-  set kap : RHist P T → ℝ := fun n => nodeKappa e x0 (raiseRule lo hi) n.1 with hkap
-  have h1 : ∀ n, kap n = 1 ↔ NodeOpen e x0 (raiseRule lo hi) n.1 := fun n => by
-    show nodeKappa e x0 (raiseRule lo hi) n.1 = 1 ↔ _
-    unfold nodeKappa; split_ifs with h <;> simp [h]
-  have hkey : ∀ n, runBefore (reachTree P T) kap n ≤ 1 ∧
-      (kap n = 1 → run (reachTree P T) kap n = 0) ∧
-      (kap n ≠ 1 → run (reachTree P T) kap n ≤ 1) := by
-    refine Tree.induction (reachTree P T) _ (fun n hn => ?_) (fun n i hni ih => ?_)
-    · have h0 : runBefore (reachTree P T) kap n = 0 := by unfold runBefore; rw [hn]
+  set kap : Nd → ℝ := fun n => switchAt e x0 (raiseRule lo hi) (hl n) with hkap
+  have h1 : ∀ n, kap n = 1 ↔ FinancingOpen (stateAt e x0 (raiseRule lo hi) (hl n)) := fun n => by
+    show switchAt e x0 (raiseRule lo hi) (hl n) = 1 ↔ _
+    unfold switchAt; split_ifs with h <;> simp [h]
+  have hkey : ∀ n, runBefore tr kap n ≤ 1 ∧
+      (kap n = 1 → run tr kap n = 0) ∧
+      (kap n ≠ 1 → run tr kap n ≤ 1) := by
+    refine Tree.induction tr _ (fun n hn => ?_) (fun n i hni ih => ?_)
+    · have h0 : runBefore tr kap n = 0 := by unfold runBefore; rw [hn]
       rw [run_eq, h0]
       exact ⟨Nat.zero_le _, fun h => by rw [ite_eq_left h], fun h => by rw [ite_eq_right h]⟩
-    · have hb : runBefore (reachTree P T) kap n = run (reachTree P T) kap i := by
+    · have hb : runBefore tr kap n = run tr kap i := by
         unfold runBefore; rw [hni]
       by_cases hi1 : kap i = 1
       · have h0 := ih.2.1 hi1
         rw [run_eq, hb, h0]
         exact ⟨Nat.zero_le _, fun h => by rw [ite_eq_left h], fun h => by rw [ite_eq_right h]⟩
       · have hr := ih.2.2 hi1
-        have hn1 : kap n = 1 := (h1 n).2 (raise_reopens hx0 hcost hni fun ho => hi1 ((h1 i).2 ho))
+        have hn1 : kap n = 1 := (h1 n).2 (raise_reopens_on hf hx0 hcost hni fun ho => hi1 ((h1 i).2 ho))
         rw [run_eq, hb]
         exact ⟨hr, fun h => by rw [ite_eq_left h]; omega, fun h => absurd hn1 h⟩
   exact (hkey n).1
+
+/-- The same on the tree up to date `T`. -/
+theorem raise_runBefore {St : Type*} {e : St → Disturbance} {x0 : InstitutionalState}
+    (hx0 : InstitutionalViability x0) {P : List St → St → ℝ} {T lo hi : ℕ}
+    (hcost : ∀ h s, Reach P (s :: h) → ¬ FinancingOpen (stateAt e x0 (raiseRule lo hi) h) →
+      repairCost (stateAt e x0 (raiseRule lo hi) h) (e s) ≤ hi) (n : RHist P T) :
+    runBefore (reachTree P T) (fun n => nodeKappa e x0 (raiseRule lo hi) n.1) n ≤ 1 :=
+  raise_runBefore_on reach_follows hx0 hcost n
 
 /-- **The same chain when a unit of funding costs a fixed amount of goods
 (PROVED).** With at most `k` closures behind any node, it is enough that the

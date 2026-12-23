@@ -7,9 +7,10 @@ open Finset Filter Topology
 open InstitutionalAccessControl DatedJointExistence EndogenousLoopClosure CompleteLoopProduction
   CompleteLoopRationed CompleteLoopJoins CompleteLoopOneChain CompleteLoopCapitalRange
   CompleteLoopTree CompleteLoopTreeEconomy CompleteLoopRepairRisk CompleteLoopRepairTree
-  CompleteLoopRepairEquilibrium CompleteLoopTreeInf CompleteLoopTreeRangeInfinite
-  CompleteLoopTreeProductionInfinite
+  CompleteLoopRepairEquilibrium CompleteLoopTreeInf CompleteLoopTreeProductionInfinite
+open CompleteLoopTreeRangeInfinite hiding lowK_ge Y_scale
 open CompleteLoopTreeRange hiding run_floor
+open CompleteLoopRepairEquilibrium (lowK_ge)
 
 universe w'
 
@@ -184,5 +185,101 @@ theorem flat_floor (pr : Prim E lbar) (hδ1 : E.P.δ < 1) (hm : 0 < m) {k : ℕ}
       _ ≤ _ := by rw [mul_one]; exact mul_le_mul_of_nonneg_left h1 hm.le
 
 end Bounded
+
+/-- On a tree that never closes there is no run of closures. -/
+theorem runBefore_open {Nd : Type*} (tr : CompleteLoopTree.Tree Nd) (n : Nd) :
+    runBefore tr (fun _ => 1) n = 0 := by
+  classical
+  refine Tree.induction tr (fun n => runBefore tr (fun _ => 1) n = 0) (fun n hn => ?_)
+    (fun n i hni ih => ?_) n
+  · unfold runBefore; rw [hn]
+  · have h1 : runBefore tr (fun _ => 1) n = run tr (fun _ => 1) i := by unfold runBefore; rw [hni]
+    rw [h1, run_eq, ite_eq_left rfl, ih]
+
+section Exists
+
+variable {St : Type*} [Fintype St] {e : St → Disturbance} {x0 : InstitutionalState}
+  {f : LevyRule St} {P : List St → St → ℝ} {E : Econ I κ J} {lbar : ℝ}
+
+/-- Plans on the infinite tree with positive floors carry the chain at every
+node. -/
+theorem infinite_of (H : Plain E lbar) (hx0 : InstitutionalViability x0)
+    (hP : ∀ h s, 0 < P h s) {u : ℝ} (hu : 0 ≤ u) (hlev : ∀ h, levyAt e x0 f h * u ≤ lbar)
+    {lo : IHist St → ℝ} {M : ℝ} (hlo : ∀ n, 0 < lo n) {S : IHist St → ℝ} {a : I → IHist St → ℝ}
+    (hpl : Plans (instInf e x0 f P E (shareCost E u)) S a)
+    (hc : ∀ j n, 0 < cnsA (instInf e x0 f P E (shareCost E u)) S j (a j) n)
+    (hbest : ∀ j b, Feasible (instInf e x0 f P E (shareCost E u)) S j b →
+      (∀ n, 0 < cnsA (instInf e x0 f P E (shareCost E u)) S j b n) → ∀ ε > 0, ∀ᶠ N in atTop,
+        valN (instInf e x0 f P E (shareCost E u)) S j b N
+          ≤ valN (instInf e x0 f P E (shareCost E u)) S j (a j) N + ε)
+    (hv : ∀ j, ∃ v, Tendsto (fun N => valN (instInf e x0 f P E (shareCost E u)) S j (a j) N)
+      atTop (𝓝 v))
+    (hb : ∀ n, Kof (instInf e x0 f P E (shareCost E u)) S n ∈ Set.Icc (lo n) M) :
+    InfiniteEquilibrium e x0 f P E (shareCost E u) lo M S a := by
+  have hT : Tech E := .of_plain H
+  exact ⟨hpl, hc, hbest, hv, hb, fun n => chain_on (infinite_follows hP) hT hx0
+    (shareCost_ok hT hu) hpl (hlo n) (hb n).1
+    ((share_covers_iff hT (hlo n)).2 (by linarith [hlev (ihl n), H.levy]))⟩
+
+end Exists
+
+/-- **The milestone chain with no last date, when closures cannot pile up
+(PROVED).** The conditions are on technology, patience, labour and the levy
+rule. One `m` and one `M` serve every institution that starts viable, every
+finite set of shocks, every law that gives each shock a positive chance after
+every history, and every levy rule that costs at most the share `lbar` of
+output. If no node has more than `k` closures behind it, there is an
+equilibrium without a last date, capital never falls below `m (1 - δ) ^ k`,
+and the chain holds at every node. Nothing is asked of how likely a closure
+is. -/
+theorem infinite_bounded [Nonempty I] {E : Econ I κ J} {lbar : ℝ} (H : Plain E lbar)
+    (hδ1 : E.P.δ < 1) (hℓ : ∀ j, 0 < E.ℓ j) (hσ : ∀ j, 1 < E.σ j) {u : ℝ} (hu : 0 ≤ u) :
+    ∃ m M, 0 < m ∧ m ≤ E.P.K0 ∧ E.P.K0 ≤ M ∧
+      ∀ (St : Type w') [Fintype St] [DecidableEq St] [Nonempty St] (e : St → Disturbance)
+        (x0 : InstitutionalState) (f : LevyRule St) (P : List St → St → ℝ) (k : ℕ),
+        InstitutionalViability x0 → (∀ h s, 0 < P h s) → (∀ h, ∑ s, P h s = 1) →
+        (∀ h, levyAt e x0 f h * u ≤ lbar) →
+        (∀ n, runBefore (itree St) (fun n => switchAt e x0 f (ihl n)) n ≤ k) →
+        ∃ S a, InfiniteEquilibrium e x0 f P E (shareCost E u) (fun _ => m * (1 - E.P.δ) ^ k)
+          M S a := by
+  classical
+  have p := H.toPrim
+  obtain ⟨m, M, h1, h2, h3, h⟩ := tree_from_plain.{w'} H hδ1 hℓ hσ
+  refine ⟨m, M, h1, h2, h3, fun St _ _ _ e x0 f P k hx0 hP hP1 hlev hk => ?_⟩
+  have hd : 0 < 1 - E.P.δ := by linarith
+  have hm' : 0 < m * (1 - E.P.δ) ^ k := mul_pos h1 (pow_pos hd k)
+  have hmK : m * (1 - E.P.δ) ^ k ≤ E.P.K0 := by
+    have := pow_le_one₀ (n := k) hd.le (by linarith [H.δ_pos] : 1 - E.P.δ ≤ 1)
+    nlinarith
+  have hfail : ∀ h, failChance e x0 f P h ≤ 1 := fun h => by
+    rw [failChance_eq, ← hP1 h]
+    exact sum_le_sum fun s _ => by split_ifs; exacts [(hP h s).le, le_rfl]
+  have hch := inst_chance (f := f) hx0 hP hP1 hfail
+  have hL := inst_ilevy (e := e) (x0 := x0) (f := f) H hu hlev
+  have hI := flat_ihyp (M := M) p (rent_hyp H) hδ1 hℓ hσ hm' hmK hch hL
+  choose d hd0 hdd Sp a hE hband hrest using fun T : ℕ => h (Hist St T) (histTree St T) _ _ _
+    (cut_data hch hL T) (1 / ((T : ℝ) + 1)) (by positivity)
+  have hdt : Tendsto d atTop (𝓝 0) :=
+    tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds
+      tendsto_one_div_add_atTop_nhds_zero_nat (fun T => (hd0 T).le) hdd
+  have hFE : ∀ T, FinEq (instInf e x0 f P E (shareCost E u)) T (d T) (Sp T) (a T) := fun T => by
+    refine ⟨?_, ?_, (hE T).clear⟩
+    · unfold instInf instOn; rw [trunc_prod T (hd0 T)]; exact (hE T).feas
+    · unfold instInf instOn; rw [trunc_prod T (hd0 T)]; exact (hE T).best
+  have hBd : ∀ T n, Kof (trunc (instInf e x0 f P E (shareCost E u)) T (d T)) (Sp T) n
+      ∈ Set.Icc (lowK E (itree St) (fun _ => 1) (m * (1 - E.P.δ) ^ k) (emb T n)) M := fun T n => by
+    unfold instInf instOn
+    rw [trunc_prod T (hd0 T)]
+    refine ⟨le_trans ?_ (hband T n).1, (hband T n).2⟩
+    rw [show lowK E (histTree St T) (fun n => switchAt e x0 f (ihl (emb T n))) m n = _ from
+      lowK_emb (fun n => switchAt e x0 f (ihl n)) T n]
+    exact flat_floor p hδ1 h1 (hk _)
+  obtain ⟨as, hK, hF, hfl, hC, hV⟩ := infinite_tree_equilibrium hI hd0 hdt hFE hBd
+  refine ⟨Xstar as, as, infinite_of H hx0 hP hu hlev (fun _ => hm') ⟨hF, fun _ => rfl⟩
+    (fun j n => (εf_pos hI j n).trans_le (hfl j n)) hC hV fun n => ⟨?_, (hK n).2⟩⟩
+  have h4 := lowK_ge (E := E) (tr := itree St) (kap := fun _ => 1) (n := n) (k := 0) H.δ_pos.le
+    hδ1 hm' hmK (runBefore_open _ n).le
+  rw [pow_zero, mul_one] at h4
+  exact h4.trans (hK n).1
 
 end CompleteLoopRepairInfinite

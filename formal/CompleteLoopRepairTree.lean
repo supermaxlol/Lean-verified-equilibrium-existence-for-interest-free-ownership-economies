@@ -781,21 +781,31 @@ theorem raise_levy (hx0 : InstitutionalViability x0) (lo hi : ℕ) (h : List St)
 
 /-- **A higher levy after a failure reopens financing (PROVED).** When `hi`
 covers every shock that can come after a failure, no two failures come in a
-row, whatever the law: each child of a closed node is open. -/
-theorem raise_reopens (hx0 : InstitutionalViability x0) {P : List St → St → ℝ} {T lo hi : ℕ}
+row, whatever the law and the size of the tree: each child of a closed node
+is open. -/
+theorem raise_reopens_on {Nd : Type*} {tr : CompleteLoopTree.Tree Nd} {hl : Nd → List St}
+    {P : List St → St → ℝ} (hf : Follows tr hl P) (hx0 : InstitutionalViability x0) {lo hi : ℕ}
     (hcost : ∀ h s, Reach P (s :: h) → ¬ FinancingOpen (stateAt e x0 (raiseRule lo hi) h) →
       repairCost (stateAt e x0 (raiseRule lo hi) h) (e s) ≤ hi)
-    {m n : RHist P T} (hp : (reachTree P T).par n = some m)
-    (hm : ¬ NodeOpen e x0 (raiseRule lo hi) m.1) : NodeOpen e x0 (raiseRule lo hi) n.1 := by
-  obtain ⟨s, hs⟩ := nodeList_par (reachTree_par.1 hp)
-  have hr := n.2
+    {m n : Nd} (hp : tr.par n = some m)
+    (hm : ¬ FinancingOpen (stateAt e x0 (raiseRule lo hi) (hl m))) :
+    FinancingOpen (stateAt e x0 (raiseRule lo hi) (hl n)) := by
+  obtain ⟨s, hs⟩ := hf.step n m hp
+  have hr := hf.reach n
   rw [hs] at hr
-  unfold NodeOpen
   rw [hs]
   refine (viable_cons_iff hx0 _ s).2.2 ?_
   unfold Covered
   rw [(raise_levy hx0 lo hi _).2 hm]
   exact hcost _ s hr hm
+
+/-- The same on the tree up to date `T`. -/
+theorem raise_reopens (hx0 : InstitutionalViability x0) {P : List St → St → ℝ} {T lo hi : ℕ}
+    (hcost : ∀ h s, Reach P (s :: h) → ¬ FinancingOpen (stateAt e x0 (raiseRule lo hi) h) →
+      repairCost (stateAt e x0 (raiseRule lo hi) h) (e s) ≤ hi)
+    {m n : RHist P T} (hp : (reachTree P T).par n = some m)
+    (hm : ¬ NodeOpen e x0 (raiseRule lo hi) m.1) : NodeOpen e x0 (raiseRule lo hi) n.1 :=
+  raise_reopens_on reach_follows hx0 hcost hp hm
 
 /-- So a run of closed nodes under that rule has at most one step. -/
 theorem raise_run (hx0 : InstitutionalViability x0) {P : List St → St → ℝ} {T lo hi : ℕ}
