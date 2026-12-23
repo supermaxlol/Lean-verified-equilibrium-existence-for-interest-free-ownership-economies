@@ -216,3 +216,9 @@ theorem shut_gate_NEGATIVE (ha : Limits E j a) {n : Nd} (h0 : E.κ n = 0) (hd : 
 end Exit
 
 end CompleteLoopAmendFloor
+
+#print axioms CompleteLoopAmendFloor.floor_under_any_rule
+#print axioms CompleteLoopAmendFloor.floor_NEGATIVE
+#print axioms CompleteLoopAmendFloor.exit_always
+#print axioms CompleteLoopAmendFloor.exit_consumes
+#print axioms CompleteLoopAmendFloor.shut_gate_NEGATIVE

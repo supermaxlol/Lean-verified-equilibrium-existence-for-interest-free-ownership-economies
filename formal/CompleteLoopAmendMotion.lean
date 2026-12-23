@@ -544,3 +544,19 @@ theorem no_levy_stands [Fintype (RHist P 1)] (hσ : ∀ j, 1 < D.σ j) (hβ : �
 end TwoDates
 
 end CompleteLoopAmendMotion
+
+#print axioms CompleteLoopAmendMotion.owes_eq
+#print axioms CompleteLoopAmendMotion.ain_first
+#print axioms CompleteLoopAmendMotion.ain_next
+#print axioms CompleteLoopAmendMotion.share_nonneg
+#print axioms CompleteLoopAmendMotion.motion_gain_le
+#print axioms CompleteLoopAmendMotion.free_gate
+#print axioms CompleteLoopAmendMotion.amend_off
+#print axioms CompleteLoopAmendMotion.noLevy_at
+#print axioms CompleteLoopAmendMotion.last_levy_falls
+#print axioms CompleteLoopAmendMotion.payers_decide
+#print axioms CompleteLoopAmendMotion.last_levy_falls_claims
+#print axioms CompleteLoopAmendMotion.tight_levy_falls
+#print axioms CompleteLoopAmendMotion.no_claims_NEGATIVE
+#print axioms CompleteLoopAmendMotion.arrears_NEGATIVE
+#print axioms CompleteLoopAmendMotion.no_levy_stands

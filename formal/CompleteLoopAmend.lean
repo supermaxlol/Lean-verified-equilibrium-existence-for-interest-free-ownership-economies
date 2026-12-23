@@ -392,8 +392,8 @@ end Tree
 for good at a history that can happen, with a stock below two administrations.
 Then for every floor `m0 > 0` and every top `M` there is a length from which
 on no vote equilibrium keeps capital between them. So the one floor of
-`amended_loop` that serves every length is lost. The other conditions of that
-theorem may all hold. -/
+`amended_loop` that serves every length is lost. All the other
+conditions of that theorem may hold. -/
 theorem end_levy_NEGATIVE {I κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J]
     [Fintype St] {D : VData I κ J} (hx0 : InstitutionalViability x0) (hx : ∑ j, D.x0 j = 1)
     (hδ0 : 0 < D.P.δ) (hδ : D.P.δ ≤ 1)
@@ -542,3 +542,20 @@ theorem rewrite_witness :
     · rw [hd]; decide
 
 end CompleteLoopAmend
+
+#print axioms CompleteLoopAmend.amended_state
+#print axioms CompleteLoopAmend.amended_levy
+#print axioms CompleteLoopAmend.law_mem
+#print axioms CompleteLoopAmend.admin_same
+#print axioms CompleteLoopAmend.repair_le
+#print axioms CompleteLoopAmend.amended_row
+#print axioms CompleteLoopAmend.amended_loop
+#print axioms CompleteLoopAmend.amended_loop_keeps
+#print axioms CompleteLoopAmend.amend_state
+#print axioms CompleteLoopAmend.amend_state_self
+#print axioms CompleteLoopAmend.noLevy_closes
+#print axioms CompleteLoopAmend.reach_on
+#print axioms CompleteLoopAmend.noLevy_capital
+#print axioms CompleteLoopAmend.end_levy_NEGATIVE
+#print axioms CompleteLoopAmend.cutBack_keeps
+#print axioms CompleteLoopAmend.rewrite_witness

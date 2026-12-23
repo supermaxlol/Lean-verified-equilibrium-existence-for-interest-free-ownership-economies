@@ -740,3 +740,20 @@ theorem levy_seen_witness :
 end Numbers
 
 end CompleteLoopAmendValue
+
+#print axioms CompleteLoopAmendValue.worth_eq
+#print axioms CompleteLoopAmendValue.best_loss_le
+#print axioms CompleteLoopAmendValue.level_sum
+#print axioms CompleteLoopAmendValue.later_sum
+#print axioms CompleteLoopAmendValue.cons_le
+#print axioms CompleteLoopAmendValue.noLevy_loss_ge
+#print axioms CompleteLoopAmendValue.levy_worth_more
+#print axioms CompleteLoopAmendValue.one_date_cons
+#print axioms CompleteLoopAmendValue.one_date_NEGATIVE
+#print axioms CompleteLoopAmendValue.unanimous_vote
+#print axioms CompleteLoopAmendValue.ending_never_carries
+#print axioms CompleteLoopAmendValue.closed_agenda_NEGATIVE
+#print axioms CompleteLoopAmendValue.fixedL_pow
+#print axioms CompleteLoopAmendValue.yearF_base
+#print axioms CompleteLoopAmendValue.yearF_patient
+#print axioms CompleteLoopAmendValue.levy_seen_witness
