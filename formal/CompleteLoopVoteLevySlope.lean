@@ -30,8 +30,10 @@ ballot, or infinite-horizon limit is claimed here.
   because the fixed-output term and the output correction are both
   positive and there is no rent correction. A pure owner loses strictly
   when capital's share does not exceed the levy charged to it at the
-  first split, because all three terms are then non-positive and the
-  fixed-output term is negative.
+  first split and the rent correction is non-positive (a named
+  hypothesis, since rent does not fall), because the fixed-output and
+  output terms are then non-positive and the fixed-output term is
+  negative.
 - `continuousOn_gain`, `continuousOn_fixedTerm`, `continuousOn_outCorr`,
   `continuousOn_rentCorr` and `continuousOn_slope_off_diagonal`
   (**PROVED**): the gain and each correction are continuous in the
@@ -69,7 +71,7 @@ toward capital income, and this term prices that rise. -/
 noncomputable def outCorr (G : HEcon I κ J) (K C lam s s' x ell : ℝ) : ℝ :=
   coeff G lam s x ell * (out G K C lam s' - out G K C lam s)
 
-/-- The rent correction: rent does not rise when the split moves toward
+/-- The rent correction: rent does not fall when the split moves toward
 capital income, and the claim share receives that change. -/
 noncomputable def rentCorr (G : HEcon I κ J) (K C lam s s' x : ℝ) : ℝ :=
   x * (rentAt G K C lam s' - rentAt G K C lam s)
@@ -145,6 +147,7 @@ section Signs
 
 variable [DecidableEq J] {G : HEcon I κ J} (H : HReg G)
   {K C lam s s' invest : ℝ}
+include H
 
 /-- **A pure worker gains from moving the split toward capital income
 (PROVED).** With no claim share, the fixed-output term is positive, the
@@ -186,12 +189,14 @@ theorem gain_pos_pure_worker (hK : 0 < K) (hC : 0 < C) (hlam : 0 < lam)
 /-- **A pure owner loses from moving the split toward capital income
 when capital's share does not exceed its levy charge (PROVED).** With
 no labour share, the fixed-output term is negative, the output
-correction is non-positive, and the rent correction is non-positive
-because rent does not rise. -/
+correction is non-positive. The rent correction is assumed
+non-positive as a named hypothesis: rent itself does not fall when the
+split moves toward capital, so this does not follow from the market
+response alone and is not claimed to. -/
 theorem gain_neg_pure_owner (hK : 0 < K) (hC : 0 < C) (hlam : 0 < lam)
     (hs : s < s') (hs' : s' ≤ 1)
     (hroom : tau lam s < 1 - G.P.α - G.P.γ) {x : ℝ} (hx : 0 < x)
-    (hα : G.P.α ≤ lam * s) :
+    (hα : G.P.α ≤ lam * s) (hrent : rentCorr G K C lam s s' x ≤ 0) :
     gain G K C lam s s' x 0 invest < 0 := by
   have h0 : 0 ≤ tau lam s := by
     have hs0 : s ≤ 1 := le_of_lt (lt_of_lt_of_le hs hs')
@@ -219,14 +224,14 @@ theorem gain_neg_pure_owner (hK : 0 < K) (hC : 0 < C) (hlam : 0 < lam)
       simp only [zero_mul, add_zero]
       exact mul_nonpos_of_nonneg_of_nonpos hx.le (by linarith)
     exact mul_nonpos_of_nonpos_of_nonneg hcoeff (sub_pos.mpr hY).le
-  · unfold rentCorr
-    exact mul_nonpos_of_nonneg_of_nonpos hx.le (by linarith)
+  · exact hrent
 
 end Signs
 
 section Continuity
 
 variable {G : HEcon I κ J} (H : HReg G) {K C lam lo hi s x ell invest : ℝ}
+include H
 
 /-- **The gain is continuous in the proposed split (PROVED)** on a
 ballot interval leaving positive net wages. -/
@@ -307,6 +312,7 @@ section Optimality
 
 variable [DecidableEq J] {G : HEcon I κ J} (H : HReg G)
   {K C lam s : ℝ}
+include H
 
 /-- **Household optimality at split-dependent wages (PROVED).** At the
 net wage induced by the node's levy and split, with no head charge,
@@ -346,7 +352,7 @@ theorem slope_witness :
     0 < gain witM 1 16 (1 / 4) (1 / 16) (1 / 2) 0 (1 / 5) 0 ∧
       out witM 1 16 (1 / 4) (1 / 16) = 6 ∧
       out witM 1 16 (1 / 4) (1 / 2) = 12 ∧
-      hoursAt witM 1 16 (1 / 4) (1 / 2) 1 = 1 / 5 ∧
+      CompleteLoopVoteLevyHours.hoursAt witM 1 16 (1 / 4) (1 / 2) 1 = 1 / 5 ∧
       ∀ n : ℝ, 0 ≤ n →
         wageAt witM 1 16 (1 / 4) (1 / 2) * witM.e 1 * n
             - cost witM.ψ (witM.χ 1) n
