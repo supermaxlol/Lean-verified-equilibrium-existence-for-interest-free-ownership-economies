@@ -126,7 +126,7 @@ variable {G : HEcon I κ J} (H : HReg G) {K C lam lo hi : ℝ}
 
 private theorem mapsTo_dom (hK : 0 < K) (hC : 0 < C) (hlam : 0 ≤ lam)
     (hhi : hi ≤ 1) (hroom : tau lam lo < 1 - G.P.α - G.P.γ) :
-    MapsTo (fun s => (K, C, tau lam s)) (Icc lo hi) (Dom G) := by
+    MapsTo (fun s => ((K, C, tau lam s) : ℝ × ℝ × ℝ)) (Icc lo hi) (Dom G) := by
   intro s hs
   refine ⟨hK, hC, mul_nonneg (by linarith [hs.2]) hlam, ?_⟩
   have hle : tau lam s ≤ tau lam lo := by
@@ -134,28 +134,30 @@ private theorem mapsTo_dom (hK : 0 < K) (hC : 0 < C) (hlam : 0 ≤ lam)
     exact mul_le_mul_of_nonneg_right (by linarith [hs.1]) hlam
   exact lt_of_le_of_lt hle hroom
 
+include H
+
 /-- **Output is continuous in the split (PROVED)** on a ballot interval
 that leaves positive net wages. -/
 theorem continuousOn_out (hK : 0 < K) (hC : 0 < C) (hlam : 0 ≤ lam)
     (hhi : hi ≤ 1) (hroom : tau lam lo < 1 - G.P.α - G.P.γ) :
     ContinuousOn (fun s => out G K C lam s) (Icc lo hi) := by
-  have hg : Continuous fun s : ℝ => (K, C, tau lam s) := by
+  have hg : Continuous fun s : ℝ => ((K, C, tau lam s) : ℝ × ℝ × ℝ) := by
     unfold tau
     fun_prop
-  have hcomp : ContinuousOn (fun s => YM G K C (tau lam s)) (Icc lo hi) :=
-    (YM_contOn H).comp hg.continuousOn (mapsTo_dom hK hC hlam hhi hroom)
-  exact hcomp
+  have hc := (YM_contOn H).comp hg.continuousOn (mapsTo_dom hK hC hlam hhi hroom)
+  refine hc.congr (fun s _ => ?_)
+  rfl
 
 /-- **Rent is continuous in the split (PROVED)** on the same interval. -/
 theorem continuousOn_rent (hK : 0 < K) (hC : 0 < C) (hlam : 0 ≤ lam)
     (hhi : hi ≤ 1) (hroom : tau lam lo < 1 - G.P.α - G.P.γ) :
     ContinuousOn (fun s => rentAt G K C lam s) (Icc lo hi) := by
-  have hg : Continuous fun s : ℝ => (K, C, tau lam s) := by
+  have hg : Continuous fun s : ℝ => ((K, C, tau lam s) : ℝ × ℝ × ℝ) := by
     unfold tau
     fun_prop
-  have hcomp : ContinuousOn (fun s => rentM G K C (tau lam s)) (Icc lo hi) :=
-    (rentM_contOn H).comp hg.continuousOn (mapsTo_dom hK hC hlam hhi hroom)
-  exact hcomp
+  have hc := (rentM_contOn H).comp hg.continuousOn (mapsTo_dom hK hC hlam hhi hroom)
+  refine hc.congr (fun s _ => ?_)
+  rfl
 
 /-- **Node resources are continuous in the split (PROVED)** on the same
 interval, for fixed claim share, labour share and investment. -/
@@ -184,10 +186,11 @@ theorem continuousOn_nodeRes (hK : 0 < K) (hC : 0 < C) (hlam : 0 ≤ lam)
       apply ContinuousOn.mul _ hY
       exact continuousOn_const.sub
         ((continuousOn_const.sub continuousOn_id).mul continuousOn_const)
-  exact hcont.congr fun s hs => (nodeRes_eq H hK hC
-      (mul_nonneg (by linarith [hs.2]) hlam)
+  exact hcont.congr fun s hs => (nodeRes_eq (G := G) (K := K) (C := C)
+      (lam := lam) (s := s) (x := x) (ell := ell) (invest := invest) H hK hC
+      (mul_nonneg (by linarith [hs.2, hhi]) hlam)
       (lt_of_le_of_lt
-        (mul_le_mul_of_nonneg_right (by linarith [hs.1]) hlam) hroom)).symm
+        (mul_le_mul_of_nonneg_right (by linarith [hs.1]) hlam) hroom))
 
 end Continuity
 
