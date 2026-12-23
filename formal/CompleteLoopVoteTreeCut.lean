@@ -707,4 +707,78 @@ theorem fam_hyp (hb : VoteBase W.toVData lbar) (h : InfOK W lbar k) {m0 M rT yT 
 
 end Hyps
 
+/-! ## The whole tree's standing conditions -/
+
+section Full
+
+variable {W : VInf S I κ J} {lbar : ℝ} {k : ℕ}
+
+theorem cFl_loc (W : VInf S I κ J) (c : ℝ) (T : ℕ) (n : Hist S T) :
+    cFl (W.full c) (emb T n) = cFl (W.cut T c) n := by
+  unfold cFl; rw [full_par, cut_par]; rcases histPar n with _ | m <;> rfl
+
+theorem kFl_loc (W : VInf S I κ J) (c m0 : ℝ) (T : ℕ) (n : Hist S T) :
+    kFl (W.full c) (fun _ => m0) (emb T n) = kFl (W.cut T c) (fun _ => m0) n := by
+  unfold kFl; rw [full_par, cut_par]; rcases histPar n with _ | m <;> rfl
+
+/-- **The standing conditions hold on the whole tree (PROVED)**, from those on
+every cut. -/
+theorem full_hyp [Fintype S] (h : InfOK W lbar k) {cT M ch m0 : ℝ}
+    (hyp : ∀ T, VHypT (W.cut T cT) lbar M ch (fun _ => m0)) :
+    VHypT (W.full cT) lbar M ch (fun _ => m0) := by
+  have h0 := hyp 0
+  let r0 : Hist S 0 := ⟨⟨0, Nat.succ_pos 0⟩, Fin.elim0⟩
+  exact
+  { reg := h0.reg
+    mreg := h0.mreg
+    x0_nonneg := h0.x0_nonneg
+    x0_sum := h0.x0_sum
+    work_nonneg := h0.work_nonneg
+    work_sum := h0.work_sum
+    σ_gt_one := h0.σ_gt_one
+    ℓ_pos := h0.ℓ_pos
+    ℓ_sum := h0.ℓ_sum
+    δ_nonneg := h0.δ_nonneg
+    lam_nonneg := h.lam_nonneg
+    lam_le := h.lam_le
+    kap_open := h.open_or
+    pr_pos := h.pr_pos
+    dc_nonneg := h0.dc_nonneg
+    dc_lt_one := h0.dc_lt_one
+    bc_pos := h0.bc_pos
+    tlo_nonneg := h0.tlo_nonneg
+    tlo_le := h0.tlo_le
+    thi_le_one := h0.thi_le_one
+    cap_ok := h0.cap_ok
+    wage_ok := h0.wage_ok
+    quota := h0.quota
+    weights_cont := h0.weights_cont
+    K0_le := h0.K0_le
+    ψ_pos := fun _ => h0.ψ_pos r0
+    ψ_le := fun _ => h0.ψ_le r0
+    le_ch := h0.le_ch
+    demand_ch := h0.demand_ch
+    cl_pos := fun _ => h0.cl_pos r0
+    cl_le := fun _ => h0.cl_le r0
+    cl_demand := fun _ => h0.cl_demand r0
+    floor_rent := fun n C K hC hC' hK hK' =>
+      (hyp n.1).floor_rent ⟨⟨n.1, Nat.lt_succ_self _⟩, n.2⟩ C K
+        (by rw [← cFl_loc]; exact hC) hC' (by rw [← kFl_loc]; exact hK) hK' }
+
+/-- **Read in the band, the numbers are the economy's own (PROVED).** -/
+theorem nums_hold_plain {V : VTree (IHist S) I κ J} {ψ : IHist S → ℝ} {M : ℝ} {z : Plan (IHist S)}
+    (hr : ∀ n, Inner V n → ψ n ≤ z n 0 ∧ z n 0 ≤ M) :
+    nums V (hold ψ M) z = nums V plain z ∧ capOut V (hold ψ M) z = capOut V plain z := by
+  have hk := kN_plain hr
+  have hs := spN_plain hr
+  have hi : iN V (hold ψ M) z = iN V plain z := by funext n; unfold iN; rw [hs]
+  have hy : yN V (hold ψ M) z = yN V plain z := by funext n; unfold yN; rw [hk]
+  have hrn : rnN V (hold ψ M) z = rnN V plain z := by funext n; unfold rnN; rw [hk]
+  have hc : capI V (hold ψ M) z = capI V plain z := by
+    funext n; unfold capI; rw [hk, hi, hy, hrn]
+  have hw : wgN V (hold ψ M) z = wgN V plain z := by funext n; unfold wgN; rw [hy]
+  refine ⟨by unfold nums; rw [hk, hc, hw], by funext n; unfold capOut; rw [hi]⟩
+
+end Full
+
 end CompleteLoopVoteTreeCut
