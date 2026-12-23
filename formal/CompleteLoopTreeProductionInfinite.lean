@@ -8,7 +8,42 @@ import CompleteLoopTreeRangeInfiniteWitness
 /-!
 # The production economy on the infinite tree, from primitives
 
-Work in progress.
+This file joins two pieces. `CompleteLoopTreeRangeInfinite.infinite_from_plain`
+derives, from technology, patience, the levy and the law of shocks, the
+conditions `IHyp` and an equilibrium of the economy cut at every date with
+capital in one band, node by node. `CompleteLoopTreeInf.infinite_tree_equilibrium`
+turns such finite equilibria into an equilibrium on the tree with no last date.
+
+## Results
+
+- PROVED `production_infinite`: from primitives alone, a band `[m, M]` and,
+  for every law of shocks with rare closures and every levy rule, plans for
+  every household such that at every node of the infinite tree capital is in
+  the band and equals the claims carried in; each plan keeps the no-borrowing
+  limit and the limit after a closure by choice; consumption is positive;
+  each plan catches up with every feasible plan with positive consumption,
+  with true CRRA utility, and its value converges; and goods balance, with
+  compute's rent paid to claims and only compute's running cost used up.
+  No equilibrium and no band are assumed.
+- PROVED `goods_cl`: goods balance at a node from clearing alone. It is the
+  proof of `goods_node` and `goods_core`, which take a finite-tree
+  equilibrium but use only its clearing.
+- PROVED `yearly_production_infinite`: at yearly numbers, with a cut of
+  chance `1/4` after every history that closes financing, the next quiet
+  date reopening it, and positive compute rent, the equilibrium exists.
+- NEGATIVE `closures_for_good_NEGATIVE`: with financing closed at every node
+  (no `ClosureRare`), no clearing path has a convergent value.
+
+## Gaps, named
+
+- Curvature above one for every household. Below one the consumption floor
+  is not derived.
+- Optimality is catching up, among rival plans with positive consumption at
+  every node; rival plans cannot borrow.
+- The levy rule, the law of shocks and when financing closes are inputs
+  here (`ILevy`, `IChance`, `ClosureRare`). Votes on the levy and hours are
+  other workers' pieces, not joined here.
+- Production needs depreciation below one (`hδ1`).
 -/
 
 namespace CompleteLoopTreeProductionInfinite
@@ -152,4 +187,68 @@ theorem production_infinite [DecidableEq S] [DecidableEq J] [Nonempty I] [Nonemp
 
 end Economy
 
+
+/-! ## Witness at yearly numbers, with a closure that happens -/
+
+section Witness
+
+open CompleteLoopTreeRangeWitness CompleteLoopTreeRangeInfiniteWitness
+
+/-- **The production economy on the infinite tree at yearly numbers
+(PROVED).** Two households, a cut with chance `1/4` after every history that
+closes financing, the next quiet date reopening it, and compute's rent
+positive at the start. The equilibrium of `production_infinite` exists. -/
+theorem yearly_production_infinite :
+    (∀ n, kapI (ich n true) = 0 ∧ kapI (ich n false) = 1) ∧
+    (∀ n, pI (ich n true) = 1 / 4 * pI n) ∧
+    0 < rent yearE.P yearE.P.K0 ∧
+    ∃ m M, 0 < m ∧ m ≤ 64 ∧ 64 ≤ M ∧ ∃ astar : Fin 2 → IHist Bool → ℝ,
+      (∀ n, Kof (PE yearE txI kapI pI) (Xstar astar) n
+        ∈ Set.Icc (lowK yearE (itree Bool) kapI m n) M) ∧
+      (∀ j, Feasible (PE yearE txI kapI pI) (Xstar astar) j (astar j)) ∧
+      (∀ j n, 0 < cnsA (PE yearE txI kapI pI) (Xstar astar) j (astar j) n) ∧
+      (∀ j b, Feasible (PE yearE txI kapI pI) (Xstar astar) j b →
+        (∀ n, 0 < cnsA (PE yearE txI kapI pI) (Xstar astar) j b n) →
+        ∀ ε > 0, ∀ᶠ N in atTop,
+          valC yearE txI kapI pI (Xstar astar) j b N
+            ≤ valC yearE txI kapI pI (Xstar astar) j (astar j) N + ε) ∧
+      (∀ j, ∃ v, Tendsto (fun N => valC yearE txI kapI pI (Xstar astar) j (astar j) N)
+        atTop (𝓝 v)) ∧
+      (∀ n, ∑ j, cnsA (PE yearE txI kapI pI) (Xstar astar) j (astar j) n + Xstar astar n
+          + txI n (Kof (PE yearE txI kapI pI) (Xstar astar) n)
+          + uc yearE.P * (clearPC yearE.P (Kof (PE yearE txI kapI pI) (Xstar astar) n)).2
+        = outR yearE.P (Kof (PE yearE txI kapI pI) (Xstar astar) n)
+          + (1 - yearE.P.δ) * Kof (PE yearE txI kapI pI) (Xstar astar) n) := by
+  refine ⟨kapI_ich, fun n => by rw [pI_ich]; norm_num, yearE_rent, ?_⟩
+  obtain ⟨m, M, h1, h2, h3, h⟩ := production_infinite (S := Bool) yearE_plain
+    (by norm_num [yearE, scarceP, ordP]) (fun _ => by norm_num [yearE])
+    (fun _ => by norm_num [yearE])
+  exact ⟨m, M, h1, h2, h3,
+    h txI kapI pI (1 / 4) year_chance year_levy (by norm_num) (by norm_num) year_rare⟩
+
+/-- **NEGATIVE (closures for good).** Drop `ClosureRare`: financing closed at
+every node, curvature four, all else at yearly numbers. Then no clearing
+path with no borrowing and positive consumption has a convergent value for
+any household, so the conclusion of `production_infinite` fails. From
+`closed_for_good_NEGATIVE`. -/
+theorem closures_for_good_NEGATIVE [Fintype S] {tx : IHist S → ℝ → ℝ} {p : IHist S → ℝ}
+    {Sp : IHist S → ℝ} {a : Fin 2 → IHist S → ℝ} {kap : IHist S → ℝ} {q : ℝ}
+    (H : IChance kap p q) (htx : ∀ n K, 0 ≤ K → 0 ≤ tx n K)
+    (hf : ∀ j, Feasible (shutE tx p) Sp j (a j)) (hcl : ∀ n, Sp n = ∑ j, a j n)
+    (hpos : ∀ j n, 0 < cnsA (shutE tx p) Sp j (a j) n) (j : Fin 2) :
+    ¬ ∃ v, Tendsto (fun N => valN (shutE tx p) Sp j (a j) N) atTop (𝓝 v) := by
+  rintro ⟨v, hv⟩
+  obtain ⟨L, hL⟩ := hv.bddBelow_range
+  obtain ⟨N, hN⟩ := closed_for_good_NEGATIVE H htx hf hcl hpos j L
+  exact absurd (hL ⟨N, rfl⟩) (not_le.2 hN)
+
+end Witness
+
 end CompleteLoopTreeProductionInfinite
+
+#print axioms CompleteLoopTreeProductionInfinite.ain_total_cl
+#print axioms CompleteLoopTreeProductionInfinite.goods_cl
+#print axioms CompleteLoopTreeProductionInfinite.valN_eq_valC
+#print axioms CompleteLoopTreeProductionInfinite.production_infinite
+#print axioms CompleteLoopTreeProductionInfinite.yearly_production_infinite
+#print axioms CompleteLoopTreeProductionInfinite.closures_for_good_NEGATIVE
