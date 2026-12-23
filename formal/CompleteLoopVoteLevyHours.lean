@@ -68,7 +68,7 @@ theorem split_market_moves [DecidableEq J] {G : HEcon I κ J} (H : HReg G)
     labour G K C lam s < labour G K C lam s' ∧
       out G K C lam s < out G K C lam s' ∧
       (∀ j, 0 < G.e j → hoursAt G K C lam s j < hoursAt G K C lam s' j) ∧
-      rentAt G K C lam s' ≤ rentAt G K C lam s := by
+      rentAt G K C lam s ≤ rentAt G K C lam s' := by
   have htau' : 0 ≤ tau lam s' := mul_nonneg (by linarith) hlam.le
   have htau : tau lam s' < tau lam s := by
     unfold tau
