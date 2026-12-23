@@ -98,8 +98,9 @@ theorem unified_floor [Nonempty I] {D : VData I κ J} {lbar : ℝ} (b : VoteBase
         fun t p hp => cLow_pos (b.reg.β_pos j) (b.β_lt_one j) (h6 j hℓ) hp t, ?_⟩
       intro Nd _ _ V hVD hcl hok hroot z a hv hr n
       have hnb := (hV Nd V hVD hcl hok hroot).2.2 z a hv hr n
-      have := (hnb.consumption j).1
-      exact this
+      have hcons := (hnb.consumption j).1
+      subst hVD
+      exact hcons
     · obtain ⟨f, hf0, hf⟩ := owners_floor.{w} b hx hβ
       refine ⟨f, hf0, fun Nd _ _ V hVD hcl hok hroot z a hv hr n => ?_⟩
       exact hf Nd V M ch (fun _ => m0) hVD (hV Nd V hVD hcl hok hroot).1
