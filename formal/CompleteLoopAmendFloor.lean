@@ -67,7 +67,7 @@ equilibrium exists, and in every equilibrium in the band each household earns
 at least `yLow j` from its work at every node, and it consumes at least
 `cLow`, which is above zero. No sequence of motions can go below. -/
 theorem floor_under_any_rule [Nonempty I] {D : VData I κ J} {lbar u : ℝ} (b : VoteBase D lbar)
-    (hu : 0 ≤ u) :
+    (hℓ : ∀ j, 0 < D.ℓ j) (hu : 0 ≤ u) :
     ∃ m0 M c cT ch, 0 < m0 ∧ 0 < c ∧ (∀ j, 0 < yLow D lbar m0 c j) ∧
       ∀ (St : Type w') [Fintype St] (e : St → Disturbance) (x0 : InstitutionalState) (hi : ℕ)
         (A : Procedure St) (f0 : LevyRule St) (P : List St → St → ℝ) (T : ℕ)
@@ -86,7 +86,7 @@ theorem floor_under_any_rule [Nonempty I] {D : VData I κ J} {lbar u : ℝ} (b :
             ∀ j, 0 < cLow (D.σ j) (D.P.β j) (yLow D lbar m0 c j) ((reachTree P T).rank n)
               (histProb P (nodeList n.1)) := by
   obtain ⟨m0, M, c, cT, ch, h1, -, -, h4, -, h6, h⟩ := votes_consumption_floor.{w'} b 1
-  refine ⟨m0, M, c, cT, ch, h1, h4, h6, fun St _ e x0 hi A f0 P T _ _ hx0 hs hP0 hP1 hl h0 hA => ?_⟩
+  refine ⟨m0, M, c, cT, ch, h1, h4, fun j => h6 j (hℓ j), fun St _ e x0 hi A f0 P T _ _ hx0 hs hP0 hP1 hl h0 hA => ?_⟩
   have hw := reach_weights (T := T) hP0 hP1 (E := houses (full D) D.x0 (reachTree P T)
     (fun _ => 1) fun n => nodeProb P n.1) rfl b.reg.β_pos fun j n => rfl
   obtain ⟨-, ⟨z, a, e1, -, e3⟩, e4⟩ := h _ (voteOn (reachTree P T) (fun n => nodeList n.1) e x0
@@ -104,7 +104,7 @@ theorem floor_under_any_rule [Nonempty I] {D : VData I κ J} {lbar u : ℝ} (b :
       pr_pos := hw.p_pos
       pr_sum := hw.p_children } reach_root
   exact ⟨⟨z, a, e1, e3⟩, fun z a hv hr n => ⟨e4 z a hv hr n, fun j =>
-    cLow_pos (b.reg.β_pos j) (b.β_lt_one j) (h6 j) ((histProb_pos_iff hP0 _).2 n.2) _⟩⟩
+    cLow_pos (b.reg.β_pos j) (b.β_lt_one j) (h6 j (hℓ j)) ((histProb_pos_iff hP0 _).2 n.2) _⟩⟩
 
 /-- **NEGATIVE: without the limit on the size of the levy there is no floor.** A
 levy as large as labour's share of output, put on labour, leaves nobody any

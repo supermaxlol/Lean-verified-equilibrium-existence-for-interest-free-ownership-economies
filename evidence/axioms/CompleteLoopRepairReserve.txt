@@ -17,6 +17,9 @@
 'CompleteLoopRepairReserve.bill_lastFree' does not depend on any axioms
 'CompleteLoopRepairReserve.billLevy_lastFree' does not depend on any axioms
 'CompleteLoopRepairReserve.billLevy_last' depends on axioms: [propext, Quot.sound]
+'CompleteLoopRepairReserve.reserve_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopRepairReserve.reserve_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopRepairReserve.reserve_of_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopRepairReserve.votes_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopRepairReserve.infinite_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopRepairReserve.pP_law' depends on axioms: [propext, Classical.choice, Quot.sound]

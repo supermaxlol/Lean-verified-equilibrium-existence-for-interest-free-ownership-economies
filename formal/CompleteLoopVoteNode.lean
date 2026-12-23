@@ -223,7 +223,7 @@ theorem node_links {lbar : ℝ} (b : VoteBase V.toVData lbar) (hl0 : ∀ n, 0 �
     ⟨hrn, b.mreg.rn_pos_iff (hC n) (hK n)⟩, ?_, fun j => ⟨(h.limits j n).1, h.pos j n⟩,
     h.clear n, ⟨hi.1, hi.2, fun k hk => ?_⟩, ?_⟩
   · exact add_nonneg (mul_nonneg (hx0 j) (mul_nonneg (b.tlo_nonneg.trans hτ.1) hL))
-      (mul_nonneg (b.ℓ_pos j).le (mul_nonneg (sub_nonneg.2 (hτ.2.trans b.thi_le_one)) hL))
+      (mul_nonneg (b.ℓ_nonneg j) (mul_nonneg (sub_nonneg.2 (hτ.2.trans b.thi_le_one)) hL))
   · unfold owes
     rw [sum_add_distrib, ← sum_mul, ← sum_mul, hx, b.ℓ_sum]; ring
   · rw [← mul_sum, ho]
@@ -490,7 +490,7 @@ theorem wear_kept {St : Type*} [Nonempty St] {lam kap pr : IHist St → ℝ}
           have e : V.prod = yearD.prod := rfl
           rw [e]; linarith
         have h3 : 0 < V.ℓ j * wgN V plain wearZ n := by
-          refine mul_pos (b.ℓ_pos j) (mul_pos ?_ (hY n))
+          refine mul_pos (show (0 : ℝ) < 1 / 2 by norm_num) (mul_pos ?_ (hY n))
           show 0 < yearD.prod.ω - (1 - 0) * V.lam n
           have := b.wage_ok
           have h5 : yearD.tlo = 0 := rfl

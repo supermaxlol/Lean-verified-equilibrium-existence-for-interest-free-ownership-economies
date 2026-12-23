@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 1969,
-  "audited_endpoints": 20968,
+  "module_count": 1971,
+  "audited_endpoints": 21001,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -43038,9 +43038,9 @@
       "stage": "LOOP",
       "title": "CompleteLoopVoteTree",
       "source": "formal/CompleteLoopVoteTree.lean",
-      "source_sha256": "0a334174586793ae2dd0522416dafbf56db1e4b56375ca2726e747fd49484847",
+      "source_sha256": "d56337122572c12050a7e055d06491592573d9248225f2a8156741a878591cb7",
       "audit_log": "evidence/axioms/CompleteLoopVoteTree.txt",
-      "audit_log_sha256": "fc0471849c29695943a698d8dd3bc065c3cd17a91cf4d380f59ceae2844e7b53",
+      "audit_log_sha256": "4a9e765e76883239d3e6853e7830e9ddb63079dd1a46b4a62faa2cd41e901ab2",
       "audited_declarations": [
         "CompleteLoopVoteTree.M_pos",
         "CompleteLoopVoteTree.hold_mem",
@@ -43099,6 +43099,9 @@
         "CompleteLoopVoteTree.dSplit_cont",
         "CompleteLoopVoteTree.dInv_cont",
         "CompleteLoopVoteTree.zbox_eq",
+        "CompleteLoopVoteTree.held_exists_workers",
+        "CompleteLoopVoteTree.mix_hyp",
+        "CompleteLoopVoteTree.mix_floor",
         "CompleteLoopVoteTree.held_equilibrium_exists",
         "CompleteLoopVoteTree.hold_id",
         "CompleteLoopVoteTree.kN_plain",
@@ -43113,9 +43116,9 @@
       "stage": "LOOP",
       "title": "CompleteLoopNodeRange",
       "source": "formal/CompleteLoopNodeRange.lean",
-      "source_sha256": "ec52d526796ae464117b0321e54604aeba59ed7d41d108305ec7bcb730212756",
+      "source_sha256": "c778970587631d4f29715d3e94b6cac21fc3a49dea52ad9417080281bad7d71c",
       "audit_log": "evidence/axioms/CompleteLoopNodeRange.txt",
-      "audit_log_sha256": "f4c47bc74b2bff052ad1f0f476f210c7b76813c42afe0c81840e897677e6e34e",
+      "audit_log_sha256": "8529d9cf1806c4b0875273724bb54971b88fe1d23a03828b8f16754719bd505a",
       "audited_declarations": [
         "CompleteLoopNodeRange.euler_numbers",
         "CompleteLoopNodeRange.ain_sum",
@@ -43130,8 +43133,10 @@
         "CompleteLoopNodeRange.row_eq",
         "CompleteLoopNodeRange.row_le_run",
         "CompleteLoopNodeRange.row_le_rank",
+        "CompleteLoopNodeRange.row_floor_from",
         "CompleteLoopNodeRange.row_floor",
         "CompleteLoopNodeRange.family_range",
+        "CompleteLoopNodeRange.family_range_from",
         "CompleteLoopNodeRange.family_range_runs",
         "CompleteLoopNodeRange.no_capacity_NEGATIVE",
         "CompleteLoopNodeRange.least_output_needed_NEGATIVE"
@@ -43169,9 +43174,9 @@
       "stage": "LOOP",
       "title": "CompleteLoopVoteTreeRange",
       "source": "formal/CompleteLoopVoteTreeRange.lean",
-      "source_sha256": "e8c6e7a37486f238b32c044bbd6f25636ce5fb56e4cd027d7b63026d5b48b0f7",
+      "source_sha256": "b41e46f36a578b38a6192460ab2ac2fc065473cb146307c29bfba34312e95a98",
       "audit_log": "evidence/axioms/CompleteLoopVoteTreeRange.txt",
-      "audit_log_sha256": "681928d5ab2c728f39e72360a132c59f520847bb2efb8a5f6a13bee6bfe47279",
+      "audit_log_sha256": "7843e16ee6f1980bf52f8d040e04d9e1e6640740b76ad39d2ce1d640107dcd5e",
       "audited_declarations": [
         "CompleteLoopVoteTreeRange.top_eq",
         "CompleteLoopVoteTreeRange.top_pos'",
@@ -43184,8 +43189,15 @@
         "CompleteLoopVoteTreeRange.hours_work",
         "CompleteLoopVoteTreeRange.full_prim",
         "CompleteLoopVoteTreeRange.read_eq",
+        "CompleteLoopVoteTreeRange.votes_edges",
+        "CompleteLoopVoteTreeRange.votes_range_from",
         "CompleteLoopVoteTreeRange.votes_range",
+        "CompleteLoopVoteTreeRange.hyp_of_base",
         "CompleteLoopVoteTreeRange.votes_on_every_tree",
+        "CompleteLoopVoteTreeRange.start_cap",
+        "CompleteLoopVoteTreeRange.start_self",
+        "CompleteLoopVoteTreeRange.start_base",
+        "CompleteLoopVoteTreeRange.votes_from_every_start",
         "CompleteLoopVoteTreeRange.votes_chain_from_primitives"
       ],
       "lint_warnings": 0
@@ -43431,9 +43443,9 @@
     },
     "CompleteLoopVoteNode": {
       "stage": "LOOP",
-      "title": "The voted accounts at a node, on any tree",
+      "title": "COMPLETE_LOOP_VOTE_NODE",
       "source": "formal/CompleteLoopVoteNode.lean",
-      "source_sha256": "1ff12d4dc0e4cea7416b75e759dbca27e413df07fc9d458a841d2a2fcb3aa95b",
+      "source_sha256": "470f0363bdc5c3b44810e475412222074ef1f2dc6f7ab088320a309bdb8df1df",
       "audit_log": "evidence/axioms/CompleteLoopVoteNode.txt",
       "audit_log_sha256": "e8a6df3c16e9edeb7f79a7891663ef260543e787f52f4a5e1b5cc5aa9941a0b7",
       "audited_declarations": [
@@ -43482,9 +43494,9 @@
       "stage": "LOOP",
       "title": "Surges that pass, and what a reserve buys",
       "source": "formal/CompleteLoopRepairReserve.lean",
-      "source_sha256": "62db5932f2b470ff4750d426f954c37aeacc54c4b8b519bbe32158edaf1d3f76",
+      "source_sha256": "2868552babfd08f1e969065be75ec46d122c20420629d6a51f62d4b2a124ee76",
       "audit_log": "evidence/axioms/CompleteLoopRepairReserve.txt",
-      "audit_log_sha256": "6919fb574ffdb8505b7d11f16fcf28cf3efc6be152e5295f3433d3178ac7eece",
+      "audit_log_sha256": "67a70eae1d6a43f7e8fdd35ac6bec6a3dce2485d66697745f415f9c7628b75b3",
       "audited_declarations": [
         "CompleteLoopRepairReserve.billStep_zero",
         "CompleteLoopRepairReserve.sameCharter_bill",
@@ -43505,6 +43517,9 @@
         "CompleteLoopRepairReserve.bill_lastFree",
         "CompleteLoopRepairReserve.billLevy_lastFree",
         "CompleteLoopRepairReserve.billLevy_last",
+        "CompleteLoopRepairReserve.reserve_run",
+        "CompleteLoopRepairReserve.reserve_tree",
+        "CompleteLoopRepairReserve.reserve_of_eq",
         "CompleteLoopRepairReserve.votes_reserve",
         "CompleteLoopRepairReserve.infinite_reserve",
         "CompleteLoopRepairReserve.pP_law",
@@ -43544,9 +43559,9 @@
     },
     "CompleteLoopAmendMotion": {
       "stage": "LOOP",
-      "title": "A challenge to the levy rule when voters look at their own dues",
+      "title": "COMPLETE_LOOP_AMEND_MOTION",
       "source": "formal/CompleteLoopAmendMotion.lean",
-      "source_sha256": "e0b04526764d0ffd121e2efb2235b9afa563a0769fd5f4062a3e5f4215908015",
+      "source_sha256": "985e6ee08df02497063da2dee8f033b5fa32ace32cc19de06aaf67a5107ac880",
       "audit_log": "evidence/axioms/CompleteLoopAmendMotion.txt",
       "audit_log_sha256": "0ee492dd602d1f5220e213a5999c60cb96e2250e7380a64b7829d6bf29bb95af",
       "audited_declarations": [
@@ -43570,9 +43585,9 @@
     },
     "CompleteLoopAmendValue": {
       "stage": "LOOP",
-      "title": "A challenge to the levy rule when voters see the whole economy",
+      "title": "COMPLETE_LOOP_AMEND_VALUE",
       "source": "formal/CompleteLoopAmendValue.lean",
-      "source_sha256": "ffb00e1af2db239965c0f19e455d3c939f43b0859ec1964863360d161ed22ad4",
+      "source_sha256": "3c1c413168541fbec8d88a575102ac6e6a28af23614520166762c5f038086b67",
       "audit_log": "evidence/axioms/CompleteLoopAmendValue.txt",
       "audit_log_sha256": "9b768d39dbbfa494b35346b20076aca7bb0f4ddf8dcd7a6e3981490867fc4620",
       "audited_declarations": [
@@ -43597,9 +43612,9 @@
     },
     "CompleteLoopAmendFloor": {
       "stage": "LOOP",
-      "title": "A floor under every allowed levy rule and the right to leave",
+      "title": "COMPLETE_LOOP_AMEND_FLOOR",
       "source": "formal/CompleteLoopAmendFloor.lean",
-      "source_sha256": "3bcdf11fb495f02d2a0eeb083a077daead57cf4606c4ea3436c42476b2e287df",
+      "source_sha256": "2773afae1490c736b0c2c3ee07d512d7b6527bafc0239c958a3a9da37daaac10",
       "audit_log": "evidence/axioms/CompleteLoopAmendFloor.txt",
       "audit_log_sha256": "265d15713828569900f06cd00cfe33f108fd9c719b81d37645b7dabdfbc158c5",
       "audited_declarations": [
@@ -43622,6 +43637,46 @@
         "CompleteLoopTreeCatch.w_mix",
         "CompleteLoopTreeCatch.ain_emb",
         "CompleteLoopTreeCatch.catch_limit"
+      ],
+      "lint_warnings": 0
+    },
+    "CompleteLoopSurprise": {
+      "stage": "LOOP",
+      "title": "A shock nobody forecast",
+      "source": "formal/CompleteLoopSurprise.lean",
+      "source_sha256": "c2d78da5af85d1e3dc51fb21fc56aece984833d14ecf4d96d63da21126fe7244",
+      "audit_log": "evidence/axioms/CompleteLoopSurprise.txt",
+      "audit_log_sha256": "67246dd8ecf2848a21f88e11854e5d402677c3b70d179765b6116d0dc9290489",
+      "audited_declarations": [
+        "CompleteLoopSurprise.surprised_zero",
+        "CompleteLoopSurprise.surprised_open_iff",
+        "CompleteLoopSurprise.surprised_cost",
+        "CompleteLoopSurprise.surprised_stock",
+        "CompleteLoopSurprise.surprise_survived",
+        "CompleteLoopSurprise.surprise_affordable",
+        "CompleteLoopSurprise.surprise_restart",
+        "CompleteLoopSurprise.surprise_ledger",
+        "CompleteLoopSurprise.surprise_reopens",
+        "CompleteLoopSurprise.every_rule_NEGATIVE",
+        "CompleteLoopSurprise.beyond_reserve_NEGATIVE",
+        "CompleteLoopSurprise.many_survived",
+        "CompleteLoopSurprise.no_response",
+        "CompleteLoopSurprise.surprise_witness"
+      ],
+      "lint_warnings": 0
+    },
+    "CompleteLoopReplan": {
+      "stage": "LOOP",
+      "title": "Planning again after a shock nobody forecast",
+      "source": "formal/CompleteLoopReplan.lean",
+      "source_sha256": "3b5be5b478543ff96468f1844769090e3a7aaa8d818043448a6fd287f6494fb3",
+      "audit_log": "evidence/axioms/CompleteLoopReplan.txt",
+      "audit_log_sha256": "6da94762077947b094f4bb03762c3b0cd1393038c60f181a26417b1c548ccf23",
+      "audited_declarations": [
+        "CompleteLoopReplan.after_surprise",
+        "CompleteLoopReplan.replan",
+        "CompleteLoopReplan.too_big_NEGATIVE",
+        "CompleteLoopReplan.replan_witness"
       ],
       "lint_warnings": 0
     }

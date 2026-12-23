@@ -51,7 +51,7 @@ The levy `refill R` brings the stock back to one administration and a reserve of
 - **No reserve saves financing from a cut**, since a cut destroys the reserve
   itself. That is the old model's cut, which takes the whole stock.
 - **The sizes of the extra bills are known and bounded by `R`.** A bill that
-  nobody expected is not in this file.
+  nobody expected is in `CompleteLoopSurprise` and `CompleteLoopReplan`.
 - **Surges that last and a reserve together** are only covered by the rule in
   `CompleteLoopRepairSurge`, without extra bills.
 - **There is no equilibrium with no last date here.** `infinite_reserve` asks for
@@ -512,40 +512,36 @@ structure ReserveVotes {St : Type*} (e : St → Disturbance) (g : St → ℕ) (x
   /-- Every node has a next one or settles as a last date. -/
   last : ∀ m, (∃ n, (reachTree P T).par n = some m) ∨ LastAt (reserveV e g x0 P T R D u c) z a m
 
-/-- **Votes with a reserve on every finite tree of shocks (PROVED).** Take the
-conditions of `VoteBase`. Shocks may cut the budget and may bring extra bills of
-up to `R` units, surges that pass included. The levy refills the stock to one
-administration and `R`. Two administrations and `R` cost at most `lbar` of
-output. Then one floor and one top for capital and one floor for capacity serve
-every law, every such `R` and every length. On each tree there is an equilibrium
-with votes, only cuts close financing, never twice in a row, and goods balance
-with every use named. -/
-theorem votes_reserve [Nonempty I] {D : VData I κ J} {lbar u : ℝ} (b : VoteBase D lbar)
-    (hu : 0 ≤ u) :
-    ∃ m0 M c, 0 < m0 ∧ m0 ≤ D.P.K0 ∧ D.P.K0 ≤ M ∧ 0 < c ∧
-      ∀ (St : Type w') [Fintype St] (e : St → Disturbance) (g : St → ℕ) (x0 : InstitutionalState)
-        (P : List St → St → ℝ) (T R : ℕ) [Fintype (RHist P T)] [DecidableEq (RHist P T)],
-        InstitutionalViability x0 → x0.budget ≤ adminCost x0 + R → Passing e g R →
-        (∀ h s, 0 ≤ P h s) → (∀ h, ∑ s, P h s = 1) →
-        ((2 * adminCost x0 + R : ℕ) : ℝ) * u ≤ lbar →
-        ∃ z a, ReserveVotes e g x0 P T R D u c z a ∧
-          ∀ n, (∃ k, (reachTree P T).par k = some n) → m0 ≤ z n 0 ∧ z n 0 ≤ M := by
-  obtain ⟨m0, M, c, ch, h1, h2, h3, h4, h⟩ := votes_on_every_tree.{w'} b 1
-  refine ⟨m0, M, c, h1, h2, h3, h4, fun St _ e g x0 P T R _ _ hx0 hb hS hP0 hP1 hl => ?_⟩
+section Tree
+
+variable {St : Type*} [Fintype St] {e : St → Disturbance} {g : St → ℕ} {x0 : InstitutionalState}
+  {P : List St → St → ℝ} {T R : ℕ} [Fintype (RHist P T)] {D : VData I κ J} {u lbar c : ℝ}
+
+omit [Fintype St] [Fintype (RHist P T)] in
+/-- **Two nodes in a row are never both closed (PROVED)**, and only a cut closes
+one. -/
+theorem reserve_run (hx0 : InstitutionalViability x0) (hb : x0.budget ≤ adminCost x0 + R)
+    (hS : Passing e g R) {m n : RHist P T} {s : St} (hs : nodeList n.1 = s :: nodeList m.1)
+    (hc : ¬ FinancingOpen (billAt e g x0 (lastFree T (refill R)) (nodeList n.1))) :
+    e s = Disturbance.budgetCut ∧
+      FinancingOpen (billAt e g x0 (lastFree T (refill R)) (nodeList m.1)) := by
+  rw [bill_lastFree _ (len_le n), hs] at hc
+  rw [bill_lastFree _ (len_le m)]
+  obtain ⟨g1, g2, -, -⟩ := reserve_covers (g := g) hx0 hb hS.no_lasting hS.small hS.cut
+    (nodeList m.1) s
+  exact ⟨by_contra fun h5 => hc (g1 h5), by_contra fun h5 => hc (g2 h5)⟩
+
+/-- **The tree with a reserve meets the conditions on a tree (PROVED)**, with at
+most one closure in a row. -/
+theorem reserve_tree [DecidableEq (RHist P T)] (b : VoteBase D lbar) (hu : 0 ≤ u)
+    (hx0 : InstitutionalViability x0) (hb : x0.budget ≤ adminCost x0 + R) (hS : Passing e g R)
+    (hP0 : ∀ h s, 0 ≤ P h s) (hP1 : ∀ h, ∑ s, P h s = 1)
+    (hl : ((2 * adminCost x0 + R : ℕ) : ℝ) * u ≤ lbar) :
+    TreeOK (reserveV e g x0 P T R D u c).tr (reserveV e g x0 P T R D u c).lam
+      (reserveV e g x0 P T R D u c).kap (reserveV e g x0 P T R D u c).pr lbar 1 := by
   have hw := reach_weights (T := T) hP0 hP1 (E := houses (full D) D.x0 (reachTree P T)
     (fun _ => 1) fun n => nodeProb P n.1) rfl b.reg.β_pos fun j n => rfl
-  have hcov := reserve_covers (g := g) hx0 hb hS.no_lasting hS.small hS.cut
-  -- two nodes in a row are never both closed
-  have hrun : ∀ m n s, (reachTree P T).par n = some m → nodeList n.1 = s :: nodeList m.1 →
-      ¬ FinancingOpen (billAt e g x0 (lastFree T (refill R)) (nodeList n.1)) →
-      e s = Disturbance.budgetCut ∧
-        FinancingOpen (billAt e g x0 (lastFree T (refill R)) (nodeList m.1)) :=
-    fun m n s _ hs hc => by
-      rw [bill_lastFree _ (len_le n), hs] at hc
-      rw [bill_lastFree _ (len_le m)]
-      obtain ⟨g1, g2, -, -⟩ := hcov (nodeList m.1) s
-      exact ⟨by_contra fun h5 => hc (g1 h5), by_contra fun h5 => hc (g2 h5)⟩
-  obtain ⟨hV, z, a, hv, -, hr⟩ := h _ (reserveV e g x0 P T R D u c) rfl rfl
+  exact
     { lam_nonneg := fun n => mul_nonneg (Nat.cast_nonneg _) hu
       lam_le := fun n => by
         refine le_trans (mul_le_mul_of_nonneg_right ?_ hu) hl
@@ -570,19 +566,29 @@ theorem votes_reserve [Nonempty I] {D : VData I κ J} {lbar u : ℝ} (b : VoteBa
         obtain ⟨s, hs⟩ := reach_follows.step n m hp
         have hc : ¬ FinancingOpen (billAt e g x0 (lastFree T (refill R)) (nodeList n.1)) :=
           fun ho => h5 (ite_eq_left ho)
-        have h6 := (hrun m n s hp hs hc).2
+        have h6 := (reserve_run hx0 hb hS hs hc).2
         show row _ _ m + 1 ≤ 1
         rw [row_eq, ite_eq_left (show (reserveV e g x0 P T R D u c).kap m = 1 from ite_eq_left h6)]
       pr_pos := hw.p_pos
       pr_sum := hw.p_children }
+
+/-- **From an equilibrium in the band to all its accounts (PROVED).** -/
+theorem reserve_of_eq {M ch : ℝ} {ψ : RHist P T → ℝ} (hσ : ∀ j, 1 < D.σ j) (hβ : ∀ j, 0 < D.P.β j)
+    (hx0 : InstitutionalViability x0) (hb : x0.budget ≤ adminCost x0 + R) (hS : Passing e g R)
+    (hP0 : ∀ h s, 0 ≤ P h s) (hP1 : ∀ h, ∑ s, P h s = 1)
+    (hV : VHypT (reserveV e g x0 P T R D u c) lbar M ch ψ) {z : Plan (RHist P T)}
+    {a : I → RHist P T → ℝ} (hv : VoteEq (reserveV e g x0 P T R D u c) plain z a)
+    (hr : ∀ n, CompleteLoopVoteTree.Inner (reserveV e g x0 P T R D u c) n →
+      ψ n ≤ z n 0 ∧ z n 0 ≤ M) : ReserveVotes e g x0 P T R D u c z a := by
   have hat := fun n => vote_at hV hv hr n
   obtain ⟨e1, e2⟩ := bill_chain reach_follows hx0 (kept_of_vote hv) fun n => (voteAt_iff.1 (hat n)).1
-  refine ⟨z, a, ⟨hv, fun n => ⟨hat n, e1 n⟩, fun n => ?_, hrun, e2, fun m => ?_⟩, hr⟩
+  refine ⟨hv, fun n => ⟨hat n, e1 n⟩, fun n => ?_, fun m n s _ hs hc => reserve_run hx0 hb hS hs hc,
+    e2, fun m => ?_⟩
   · rw [bill_lastFree _ (len_le n)]
     exact (reserve_ceiling hx0 hb hS.no_lasting _).1
   · by_cases hm : ∃ n, (reachTree P T).par n = some m
     · exact .inl hm
-    · refine .inr (vote_last b.σ_gt_one (fun j n => mul_pos (pow_pos (b.reg.β_pos j) _)
+    · refine .inr (vote_last hσ (fun j n => mul_pos (pow_pos (hβ j) _)
         ((histProb_pos_iff hP0 _).2 n.2)) hv (hat m) (fun n hn => hm ⟨n, hn⟩) ?_)
       have hT : (nodeList m.1).length = T := by
         refine le_antisymm (len_le m) (not_lt.1 fun hlt => hm ?_)
@@ -592,6 +598,32 @@ theorem votes_reserve [Nonempty I] {D : VData I κ J} {lbar u : ℝ} (b : VoteBa
         exact ⟨n, par_of_cons hn⟩
       show (billLevy e g x0 (lastFree T (refill R)) (nodeList m.1) : ℝ) * u = 0
       rw [billLevy_last hT, Nat.cast_zero, zero_mul]
+
+end Tree
+
+/-- **Votes with a reserve on every finite tree of shocks (PROVED).** Take the
+conditions of `VoteBase`. Shocks may cut the budget and may bring extra bills of
+up to `R` units, surges that pass included. The levy refills the stock to one
+administration and `R`. Two administrations and `R` cost at most `lbar` of
+output. Then one floor and one top for capital and one floor for capacity serve
+every law, every such `R` and every length. On each tree there is an equilibrium
+with votes, only cuts close financing, never twice in a row, and goods balance
+with every use named. -/
+theorem votes_reserve [Nonempty I] {D : VData I κ J} {lbar u : ℝ} (b : VoteBase D lbar)
+    (hu : 0 ≤ u) :
+    ∃ m0 M c, 0 < m0 ∧ m0 ≤ D.P.K0 ∧ D.P.K0 ≤ M ∧ 0 < c ∧
+      ∀ (St : Type w') [Fintype St] (e : St → Disturbance) (g : St → ℕ) (x0 : InstitutionalState)
+        (P : List St → St → ℝ) (T R : ℕ) [Fintype (RHist P T)] [DecidableEq (RHist P T)],
+        InstitutionalViability x0 → x0.budget ≤ adminCost x0 + R → Passing e g R →
+        (∀ h s, 0 ≤ P h s) → (∀ h, ∑ s, P h s = 1) →
+        ((2 * adminCost x0 + R : ℕ) : ℝ) * u ≤ lbar →
+        ∃ z a, ReserveVotes e g x0 P T R D u c z a ∧
+          ∀ n, (∃ k, (reachTree P T).par k = some n) → m0 ≤ z n 0 ∧ z n 0 ≤ M := by
+  obtain ⟨m0, M, c, ch, h1, h2, h3, h4, h⟩ := votes_on_every_tree.{w'} b 1
+  refine ⟨m0, M, c, h1, h2, h3, h4, fun St _ e g x0 P T R _ _ hx0 hb hS hP0 hP1 hl => ?_⟩
+  obtain ⟨hV, z, a, hv, -, hr⟩ := h _ (reserveV e g x0 P T R D u c) rfl rfl
+    (reserve_tree b hu hx0 hb hS hP0 hP1 hl)
+  exact ⟨z, a, reserve_of_eq b.σ_gt_one b.reg.β_pos hx0 hb hS hP0 hP1 hV hv hr, hr⟩
 
 /-! ## No last date -/
 
@@ -733,6 +765,9 @@ end CompleteLoopRepairReserve
 #print axioms CompleteLoopRepairReserve.bill_lastFree
 #print axioms CompleteLoopRepairReserve.billLevy_lastFree
 #print axioms CompleteLoopRepairReserve.billLevy_last
+#print axioms CompleteLoopRepairReserve.reserve_run
+#print axioms CompleteLoopRepairReserve.reserve_tree
+#print axioms CompleteLoopRepairReserve.reserve_of_eq
 #print axioms CompleteLoopRepairReserve.votes_reserve
 #print axioms CompleteLoopRepairReserve.infinite_reserve
 #print axioms CompleteLoopRepairReserve.pP_law

@@ -330,7 +330,7 @@ next date, the economy of `votes_tight` has an equilibrium with every use of
 output named. With votes by claims, at every node one date before the end the
 challenge to the levy carries in it. -/
 theorem tight_levy_falls [Nonempty I] {D : VData I κ J} {lbar u : ℝ} (b : VoteBase D lbar)
-    (hr : D.rule = VotingRulesOnMenu.majorityRule) (hu : 0 < u) :
+    (hℓ : ∀ j, 0 < D.ℓ j) (hr : D.rule = VotingRulesOnMenu.majorityRule) (hu : 0 < u) :
     ∃ m0 M c, 0 < m0 ∧ m0 ≤ D.P.K0 ∧ D.P.K0 ≤ M ∧ 0 < c ∧
       ∀ (St : Type w') [Fintype St] (e : St → Disturbance) (x0 : InstitutionalState)
         (P : List St → St → ℝ) (T : ℕ) [Fintype (RHist P T)] [DecidableEq (RHist P T)],
@@ -344,7 +344,7 @@ theorem tight_levy_falls [Nonempty I] {D : VData I κ J} {lbar u : ℝ} (b : Vot
   refine ⟨m0, M, c, h1, h2, h3, h4, fun St _ e x0 P T _ _ hx0 hb hA hs hP0 hP1 hl => ?_⟩
   obtain ⟨z, a, e1, -⟩ := h St e x0 P T hx0 hb hs hP0 hP1 hl
   refine ⟨z, a, e1, fun m hm => ?_⟩
-  refine last_levy_falls_claims hr b.mreg b.σ_gt_one b.reg.β_pos b.reg.δ_le_one b.ℓ_pos
+  refine last_levy_falls_claims hr b.mreg b.σ_gt_one b.reg.β_pos b.reg.δ_le_one hℓ
     b.reg.K0_pos b.x0_nonneg ⟨b.tlo_nonneg, b.thi_le_one⟩ hP0 e1.eq (e1.chain m).1 hm
     (mul_pos (Nat.cast_pos.2 ?_) hu)
   unfold levyAt tightRule raiseRule

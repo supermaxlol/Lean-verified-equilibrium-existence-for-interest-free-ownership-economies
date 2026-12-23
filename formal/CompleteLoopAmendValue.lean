@@ -387,7 +387,7 @@ that keeps the two limits than when the levy ends at the first date. This
 holds for every equilibrium under the first in the band and every equilibrium
 under the second, so it does not matter which ones are compared. -/
 theorem levy_worth_more [Nonempty I] {D : VData I κ J} {lbar u : ℝ} (b : VoteBase D lbar)
-    (hu : 0 ≤ u) (k : ℕ) {B θ : ℝ} (hB : PowTop D.prod B θ)
+    (hℓ : ∀ j, 0 < D.ℓ j) (hu : 0 ≤ u) (k : ℕ) {B θ : ℝ} (hB : PowTop D.prod B θ)
     (hβ : ∀ j, 1 ≤ D.P.β j * ((1 - D.P.δ) ^ θ) ^ (1 - D.σ j)) :
     ∃ m0 M c N, 0 < m0 ∧ m0 ≤ D.P.K0 ∧ D.P.K0 ≤ M ∧ 0 < c ∧
       ∀ (St : Type w') [Fintype St] (e : St → Disturbance) (x0 : InstitutionalState)
@@ -449,7 +449,7 @@ theorem levy_worth_more [Nonempty I] {D : VData I κ J} {lbar u : ℝ} (b : Vote
     best_loss_le (T := frame (voteOn (reachTree P T) (fun n => nodeList n.1) e x0 f P D u
       fun _ => cT) fun j => crraUtility (D.σ j)) hσ (b.reg.β_pos j) (b.β_lt_one j) (fun _ => rfl)
       hw.p_pos hw.p_children reach_root (mul_nonneg (b.x0_nonneg j) hK0.le) b.reg.δ_le_one
-      (fun n => (hnb n).returns.1) (h6 j) (fun n => ((hnb n).income j).1) (hv.best j)
+      (fun n => (hnb n).returns.1) (h6 j (hℓ j)) (fun n => ((hnb n).income j).1) (hv.best j)
   have hl2 := noLevy_loss_ge (f := f) b hu hB hx0 hs hP0 hP1 hv' hch' (hβ j)
   have hTj : (N j : ℝ) ≤ T := Nat.cast_le.2 ((le_sup (f := N) (mem_univ j)).trans hT)
   have hl3 := mul_le_mul_of_nonneg_right hTj (hg j).le
@@ -697,7 +697,7 @@ theorem levy_seen_witness :
                 yearF (1 / 10000) cl) z' a' j) β, E.p true = 0 ∧ E.p false = 1 := by
   have hv := canonical_institutional_viability
   have hag : scarceP.α + scarceP.γ < 1 := by norm_num [scarceP, ordP]
-  obtain ⟨m0, M, c, N, -, -, -, h4, h⟩ := levy_worth_more yearF_base (u := 1 / 10000)
+  obtain ⟨m0, M, c, N, -, -, -, h4, h⟩ := levy_worth_more yearF_base (fun _ => by norm_num [yearF, yearD]) (u := 1 / 10000)
     (by norm_num) 1 (fixedL_pow scarceP_regular hag) yearF_patient
   refine ⟨c, N, h4, fun T _ _ hT => ?_⟩
   have hP0 := cutLaw_nonneg quarter0 quarter1

@@ -24,6 +24,7 @@ history. With no reserve one unit does it.
 **Remaining gaps.**
 
 - No reserve saves financing from a cut, since a cut destroys the reserve itself.
-- The sizes of the extra bills are known and bounded by `R`. A bill nobody expected is not covered.
+- The sizes of the extra bills are known and bounded by `R`. A bill nobody expected is in
+  `CompleteLoopSurprise` and `CompleteLoopReplan`.
 - The reserve is a rule, not a vote. There is no equilibrium with no last date here.
 - A cut and an extra bill do not come on the same date.
