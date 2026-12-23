@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 1927,
-  "audited_endpoints": 19764,
+  "module_count": 1928,
+  "audited_endpoints": 19781,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -41956,6 +41956,34 @@
         "CompleteLoopVoteHoursWitness.claim_dateH",
         "CompleteLoopVoteHoursWitness.head_dateH",
         "CompleteLoopVoteHoursWitness.votes_change_hours_economy"
+      ],
+      "lint_warnings": 0
+    },
+    "CompleteLoopVoteRange": {
+      "stage": "LOOP",
+      "title": "COMPLETE_LOOP_VOTE_RANGE",
+      "source": "formal/CompleteLoopVoteRange.lean",
+      "source_sha256": "cacfd660a33d792c8e06b72baed80bb9f7a75c355a0e665e40c0418a39f9c748",
+      "audit_log": "evidence/axioms/CompleteLoopVoteRange.txt",
+      "audit_log_sha256": "fbd7f7deeb1145cc0741c6c719dd2de99e7564d7c908efcae656c2469e5c4905",
+      "audited_declarations": [
+        "CompleteLoopVoteRange.pow_small",
+        "CompleteLoopVoteRange.pow_steep",
+        "CompleteLoopVoteRange.pow_flat",
+        "CompleteLoopVoteRange.fixedL_edge",
+        "CompleteLoopVoteRange.hours_edge",
+        "CompleteLoopVoteRange.ret_root",
+        "CompleteLoopVoteRange.part_exists",
+        "CompleteLoopVoteRange.range_for_small_floors",
+        "CompleteLoopVoteRange.votes_from_primitives",
+        "CompleteLoopVoteRange.hours_votes_from_primitives",
+        "CompleteLoopVoteRange.cE_prims",
+        "CompleteLoopVoteRange.claim_floor",
+        "CompleteLoopVoteRange.head_floor",
+        "CompleteLoopVoteRange.floors_witness",
+        "CompleteLoopVoteRange.high_floor_NEGATIVE",
+        "CompleteLoopVoteRange.hE_prims",
+        "CompleteLoopVoteRange.hours_floors_witness"
       ],
       "lint_warnings": 0
     }

@@ -39,5 +39,6 @@ Builds on `CompleteLoopVoteCRRAChain` and `CompleteLoopHoursMarket`.
 - Labour's part of the levy is a head charge, owed by labour share. A vote
   on a levy collected on hours is **OPEN**.
 - Wealth does not change hours.
-- The conditions of `CBase` are still assumed, the capital range among them.
+- The capital range is assumed in this file. `CompleteLoopVoteRange` derives
+  it for small capacity floors.
 - Voters look one date ahead, on two questions taken one at a time.
