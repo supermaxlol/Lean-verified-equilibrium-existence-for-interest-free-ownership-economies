@@ -818,7 +818,11 @@ theorem limit_core [DecidableEq S] [Nonempty S] [Nonempty I] (hb : VoteBase W.to
         ∀ n, NodeBounds (W.cut T cT) lbar m0 M c ch (zT T) (aT T) n) ∧
       (∀ n i, Tendsto (fun q => CompleteLoopTreeInf.ext (φ q) (fun m => zT (φ q) m i) n) atTop (𝓝 (z n i))) ∧
       (∀ j n, Tendsto (fun q => CompleteLoopTreeInf.ext (φ q) (aT (φ q) j) n) atTop (𝓝 (a j n))) ∧
-      W.Alloc cT z a ∧ (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) := by
+      W.Alloc cT z a ∧ (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧
+      (∀ T (m : Hist S T), m.1.val < T → ∀ i, zT T m i ∈ Set.Icc (W.zlo m0 cT i) (W.zhi M ch i)) ∧
+      (∀ i, W.zlo m0 cT i ≤ W.zhi M ch i) ∧ z ∈ ZBox (W.full cT) M ch ∧
+      VHypT (W.full cT) lbar M ch (fun _ => m0) ∧
+      (∀ n i, z n i ∈ Set.Icc (W.zlo m0 cT i) (W.zhi M ch i)) := by
   obtain ⟨m0, M, c, cT, ch, h1, h2, h3, h4, h5, h6, hT⟩ := cuts_finEq hb h
   choose zT aT δT hδ hδle hyp hv hs hnb hfe using hT
   set yl := yLow W.toVData lbar m0 c
@@ -955,7 +959,8 @@ theorem limit_core [DecidableEq S] [Nonempty S] [Nonempty I] (hb : VoteBase W.to
   have hc : ∀ j n, 0 < cN (W.house cT) (W.r cT z) (W.y cT z) j (a j) n := fun j n => by
     have := hpos j n; rw [hE] at this; exact this
   refine ⟨m0, M, c, cT, ch, zT, aT, φ, z, a, h1, hmM, h4, h5, hφ,
-    fun T => ⟨hyp T, hv T, hs T, hnb T⟩, fun n i => ?_, hla, ?_, hband⟩
+    fun T => ⟨hyp T, hv T, hs T, hnb T⟩, fun n i => ?_, hla, ?_, hband, hmem, hlohi, hzB, hfull,
+    fun n i => (hvs n).2.2 i trivial⟩
   · refine (hzc n i).congr' ?_
     filter_upwards [hev n] with q hq
     show clampR _ _ _ = _
