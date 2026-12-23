@@ -915,4 +915,203 @@ theorem catching_up (j : I) (b : IHist S → ℝ) (hb : Feasible E (Xstar astar)
 
 end LimitPlan
 
+
+/-! ## The main theorem -/
+
+/-- **Equilibrium on the infinite tree, as the limit of finite equilibria.**
+Take finite-date equilibria at every date `T`, with utility flattened below
+`δ T → 0` and capital in the node bounds `[m n, Mb n]`. Along a subsequence
+of dates the plans converge at every node. The limit plans:
+- keep capital in the node bounds, and capital equals total claims
+  (`Xstar` is the sum of the plans);
+- are feasible, with no borrowing;
+- keep consumption above the floor `εf`, derived, not assumed;
+- catch up with every feasible plan with positive consumption;
+- have values that converge. -/
+theorem infinite_tree_equilibrium [Fintype S] [Fintype I] [Nonempty S]
+    {E : TreeEcon (IHist S) I} {m Mb : IHist S → ℝ} {ybar : I → IHist S → ℝ} {Λ : ℝ}
+    (H : IHyp E m Mb ybar Λ) {δ : ℕ → ℝ} {Sp : ∀ T, Hist S T → ℝ} {a : ∀ T, I → Hist S T → ℝ}
+    (hδ : ∀ T, 0 < δ T) (hδ0 : Tendsto δ atTop (𝓝 0))
+    (hEq : ∀ T, FinEq E T (δ T) (Sp T) (a T))
+    (hK : ∀ T n, Kof (trunc E T (δ T)) (Sp T) n ∈ Set.Icc (m (emb T n)) (Mb (emb T n))) :
+    ∃ astar : I → IHist S → ℝ,
+      (∀ n, Kof E (Xstar astar) n ∈ Set.Icc (m n) (Mb n)) ∧
+      (∀ j, Feasible E (Xstar astar) j (astar j)) ∧
+      (∀ j n, εf H j n ≤ cnsA E (Xstar astar) j (astar j) n) ∧
+      (∀ j b, Feasible E (Xstar astar) j b → (∀ n, 0 < cnsA E (Xstar astar) j b n) →
+        ∀ ε > 0, ∀ᶠ N in atTop,
+          valN E (Xstar astar) j b N ≤ valN E (Xstar astar) j (astar j) N + ε) ∧
+      (∀ j, ∃ v, Tendsto (fun N => valN E (Xstar astar) j (astar j) N) atTop (𝓝 v)) := by
+  obtain ⟨φ, hφ, astar, hlim⟩ := limit_exists H hEq hK
+  exact ⟨astar, Kof_star H hδ hδ0 hEq hK hφ hlim, astar_feasible H hδ hδ0 hEq hK hφ hlim,
+    astar_floor H hδ hδ0 hEq hK hφ hlim,
+    fun j b hb hbpos ε hε => catching_up H hδ hδ0 hEq hK hφ hlim j b hb hbpos ε hε,
+    value_converges H hδ hδ0 hEq hK hφ hlim⟩
+
+/-! ## A thin witness
+
+One shock, so the tree is a line; one household. The return is one, income
+is two, half of wealth can be carried, and claims close fully at failure.
+Utility is `-max (1/c) 1`: the usual `-1/c` below one, satiated at and above
+one. This is thin on purpose: satiation makes every plan with consumption at
+least one optimal, so the finite equilibria are written down by hand. It
+shows the conditions can all hold together; it is not the production
+economy. -/
+
+section Witness
+
+/-- The witness economy. -/
+noncomputable def wI : TreeEcon (IHist Unit) Unit where
+  tr := itree Unit
+  K0 := 1
+  R := fun _ _ => 1
+  y := fun _ _ _ => 2
+  F0 := fun _ => 0
+  π := fun _ n => (1 / 2 : ℝ) ^ n.1
+  u := fun _ c => -max c⁻¹ 1
+  κ := fun _ => 1 / 2
+  dep := 1
+
+theorem w_dsum (N : ℕ) : dsum N (fun n : IHist Unit => (1 / 2 : ℝ) ^ n.1) =
+    ∑ t ∈ range N, (1 / 2 : ℝ) ^ t := by
+  unfold dsum; simp
+
+theorem w_geom : Tendsto (fun N => dsum N (fun n : IHist Unit => (1 / 2 : ℝ) ^ n.1)) atTop (𝓝 2) := by
+  simp only [w_dsum]
+  exact hasSum_geometric_two.tendsto_sum_nat
+
+theorem w_u_le (c : ℝ) : -max c⁻¹ 1 ≤ -1 := by
+  have := le_max_right c⁻¹ 1; linarith
+
+theorem w_hyp : IHyp wI (fun _ => 1 / 2) (fun _ => 1) (fun _ _ => 2) 0 where
+  tree := rfl
+  π_pos := fun _ n => by show (0 : ℝ) < (1 / 2) ^ n.1; positivity
+  m_pos := fun _ => by norm_num
+  R_cont := fun _ => continuousOn_const
+  y_cont := fun _ _ => continuousOn_const
+  R_nonneg := fun _ _ _ => by show (0 : ℝ) ≤ 1; norm_num
+  y_ge := fun _ _ _ _ => le_rfl
+  ybar_pos := fun _ _ => by norm_num
+  F0_nonneg := fun _ => le_rfl
+  κ_nonneg := fun _ => by show (0 : ℝ) ≤ 1 / 2; norm_num
+  κ_le := fun _ => by show (1 / 2 : ℝ) ≤ 1; norm_num
+  dep_nonneg := by show (0 : ℝ) ≤ 1; norm_num
+  dep_le := le_rfl
+  Λ_nonneg := le_rfl
+  u_le := fun _ c => le_trans (w_u_le c) (by norm_num)
+  u_cont := fun _ => by
+    have h : ContinuousOn (fun c : ℝ => c⁻¹) (Set.Ioi 0) :=
+      continuousOn_inv₀.mono fun c (hc : (0 : ℝ) < c) => hc.ne'
+    exact (ContinuousOn.sup h continuousOn_const).neg
+  u_mono := fun _ c (hc : 0 < c) d (hd : 0 < d) hcd => by
+    show -max c⁻¹ 1 ≤ -max d⁻¹ 1
+    have := inv_anti₀ hc hcd
+    have := max_le_max this (le_refl (1 : ℝ))
+    linarith
+  low := fun _ L => ⟨1 / (|L| + 1), by positivity, fun c hc hL => by
+    show 1 / (|L| + 1) ≤ c
+    have h1 : c⁻¹ ≤ |L| := by
+      have := le_max_left c⁻¹ 1
+      have : -L ≤ |L| := neg_le_abs L
+      change L ≤ -max c⁻¹ 1 at hL
+      linarith
+    rw [div_le_iff₀ (by positivity)]
+    have := mul_le_mul_of_nonneg_left h1 hc.le
+    rw [mul_inv_cancel₀ hc.ne'] at this
+    nlinarith⟩
+  π_sum := fun _ => ⟨2, w_geom⟩
+  u_sum := fun _ => ⟨2, by
+    have e : (fun n : IHist Unit => wI.π () n * |wI.u () ((fun _ _ => (2 : ℝ)) () n)|)
+        = fun n => (1 / 2 : ℝ) ^ n.1 := funext fun n => by
+      show (1 / 2 : ℝ) ^ n.1 * |-max (2 : ℝ)⁻¹ 1| = _
+      rw [max_eq_right (by norm_num)]; norm_num
+    simp only [e]
+    exact w_geom⟩
+
+/-- Every plan of the witness at every date has capacity at least one. -/
+theorem w_cap (T : ℕ) (δ : ℝ) (Sp b : Hist Unit T → ℝ) (hb : ∀ ν, 0 ≤ b ν) (ν : Hist Unit T) :
+    1 ≤ capA (trunc wI T δ) Sp () b ν := by
+  have hx : 0 ≤ ain (trunc wI T δ) () b ν := by
+    unfold ain
+    rcases (trunc wI T δ).tr.par ν with _ | p
+    · exact le_rfl
+    · exact hb p
+  unfold capA capOf Vof
+  show 1 ≤ min (1 / 2 * (1 * _ + 2) + (1 - 1 / 2) * (1 - 1) * _) (1 * _ + 2)
+  rw [le_min_iff]
+  constructor <;> nlinarith
+
+theorem w_feq (T : ℕ) (δ : ℝ) :
+    FinEq wI T δ (fun _ => 1 / 2) (fun _ _ => 1 / 2) where
+  feas := fun _ ν => ⟨by norm_num, le_trans (by norm_num)
+    (w_cap T δ _ _ (fun _ => by norm_num) ν)⟩
+  opt := fun _ b hb => by
+    unfold valA
+    refine Finset.sum_le_sum fun ν _ => ?_
+    have hp : (0 : ℝ) < (1 / 2) ^ (emb T ν).1 := by positivity
+    show (1 / 2 : ℝ) ^ (emb T ν).1 * (-max (max _ δ)⁻¹ 1)
+      ≤ (1 / 2 : ℝ) ^ (emb T ν).1 * (-max (max _ δ)⁻¹ 1)
+    have hc : 1 ≤ cnsA (trunc wI T δ) (fun _ => 1 / 2) () (fun _ => 1 / 2) ν := by
+      have hx : 0 ≤ ain (trunc wI T δ) () (fun _ => (1 / 2 : ℝ)) ν := by
+        unfold ain
+        rcases (trunc wI T δ).tr.par ν with _ | p
+        · exact le_rfl
+        · norm_num
+      unfold cnsA VA Vof
+      show 1 ≤ 1 * _ + 2 - 1 / 2
+      linarith
+    have hm : 1 ≤ max (cnsA (trunc wI T δ) (fun _ => 1 / 2) () (fun _ => 1 / 2) ν) δ :=
+      le_trans hc (le_max_left _ _)
+    have hinv : (max (cnsA (trunc wI T δ) (fun _ => 1 / 2) () (fun _ => 1 / 2) ν) δ)⁻¹ ≤ 1 :=
+      inv_le_one_of_one_le₀ hm
+    rw [max_eq_right hinv]
+    have := w_u_le (max (cnsA (trunc wI T δ) (fun _ => 1 / 2) () b ν) δ)
+    nlinarith
+  clear := fun _ => by simp
+
+theorem w_band (T : ℕ) (δ : ℝ) (ν : Hist Unit T) :
+    Kof (trunc wI T δ) (fun _ => 1 / 2) ν ∈ Set.Icc (1 / 2) 1 := by
+  unfold Kof
+  rcases (trunc wI T δ).tr.par ν with _ | p
+  · show (1 : ℝ) ∈ Set.Icc (1 / 2) 1; norm_num
+  · show (1 / 2 : ℝ) ∈ Set.Icc (1 / 2) 1; norm_num
+
+/-- **The conditions of `infinite_tree_equilibrium` hold together** (thin witness). -/
+theorem infinite_witness :
+    ∃ astar : Unit → IHist Unit → ℝ,
+      (∀ j, Feasible wI (Xstar astar) j (astar j)) ∧
+      (∀ j b, Feasible wI (Xstar astar) j b → (∀ n, 0 < cnsA wI (Xstar astar) j b n) →
+        ∀ ε > 0, ∀ᶠ N in atTop,
+          valN wI (Xstar astar) j b N ≤ valN wI (Xstar astar) j (astar j) N + ε) ∧
+      (∀ j, ∃ v, Tendsto (fun N => valN wI (Xstar astar) j (astar j) N) atTop (𝓝 v)) := by
+  obtain ⟨astar, -, hF, -, hC, hV⟩ := infinite_tree_equilibrium w_hyp
+    (δ := fun T => 1 / ((T : ℝ) + 1)) (Sp := fun _ _ => 1 / 2) (a := fun _ _ _ => 1 / 2)
+    (fun T => by positivity) tendsto_one_div_add_atTop_nhds_zero_nat
+    (fun T => w_feq T _) (fun T ν => w_band T _ ν)
+  exact ⟨astar, hF, hC, hV⟩
+
+/-! ## NEGATIVE: the summed weights cannot be dropped
+
+With weight one at every date in place of `(1/2)^t`, the same witness keeps
+every other condition and has finite equilibria at every date, but no plan
+has a convergent value: each date adds at most `-1`. -/
+
+/-- The witness with no discounting. -/
+noncomputable def wU : TreeEcon (IHist Unit) Unit := { wI with π := fun _ _ => 1 }
+
+theorem no_discount_NEGATIVE (b : IHist Unit → ℝ) (X : IHist Unit → ℝ) :
+    ¬ ∃ v, Tendsto (fun N => valN wU X () b N) atTop (𝓝 v) := by
+  rintro ⟨v, hv⟩
+  have hle : ∀ N, valN wU X () b N ≤ -(N : ℝ) := fun N => by
+    have : valN wU X () b N ≤ dsum N (fun _ => (-1 : ℝ)) := dsum_mono' (fun n => by
+      show 1 * (-max _ 1) ≤ -1
+      have := w_u_le (cnsA wU X () b n); linarith) N
+    refine le_trans this (le_of_eq ?_)
+    unfold dsum; simp
+  have hbot : Tendsto (fun N => valN wU X () b N) atTop atBot :=
+    tendsto_atBot_mono hle (tendsto_neg_atTop_atBot.comp tendsto_natCast_atTop_atTop)
+  exact not_tendsto_nhds_of_tendsto_atBot hbot v hv
+
+end Witness
+
 end CompleteLoopTreeInf
