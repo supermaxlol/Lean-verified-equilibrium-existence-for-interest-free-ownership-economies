@@ -195,4 +195,67 @@ theorem refill_no_last_date [Fintype St] [DecidableEq St] [Nonempty St] [Nonempt
       ≤ ((2 ^ (N + 1) * adminCost x0 + R : ℕ) : ℝ) := by exact_mod_cast h1
   exact le_trans (mul_le_mul_of_nonneg_right h2 hu) hlev
 
+/-! ## Rules people amend -/
+
+section Amend
+
+open CompleteLoopAmend
+
+omit [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J] in
+/-- **An amended rule that keeps the two limits closes at most once in a row,
+with no last date (PROVED).** The argument of `CompleteLoopAmend.amended_row`
+on the tree of all histories. -/
+theorem amended_row_inf (hP : ∀ h s, 0 < P h s) (hx0 : InstitutionalViability x0)
+    {A : Procedure St} {f0 : LevyRule St} {hi : ℕ}
+    (hs : ∀ h s, Reach P (s :: h) → e s ≠ Disturbance.costSurge)
+    (h0 : f0 ∈ Keeps (adminCost x0) hi)
+    (hA : ∀ h x, ∀ g ∈ Keeps (adminCost x0) hi, A h x g ∈ Keeps (adminCost x0) hi) (n : IHist St) :
+    row (itree St) (fun n => switchAt e x0 (amended e x0 A f0) (ihl n)) n ≤ 1 := by
+  classical
+  set f := amended e x0 A f0 with hf
+  have hfo := infinite_follows hP
+  have key : ∀ i n : IHist St, (itree St).par n = some i →
+      ¬ FinancingOpen (stateAt e x0 f (ihl i)) → FinancingOpen (stateAt e x0 f (ihl n)) :=
+    fun i n hp hc => by
+      obtain ⟨s, hs'⟩ := hfo.step n i hp
+      have hr := hfo.reach n
+      rw [hs'] at hr ⊢
+      refine (viable_cons_iff hx0 _ s).2.2 ((repair_le hs f hr).trans ?_)
+      have h1 := (law_mem (e := e) (x0 := x0) h0 hA (ihl i) (ihl i) (stateAt e x0 f (ihl i))).2
+        ((short_iff hx0 _).2 hc)
+      exact h1.trans (amended_levy e x0 A f0 _).ge
+  rw [row_eq]
+  split_ifs with hn
+  · exact Nat.zero_le _
+  · have hn' : ¬ FinancingOpen (stateAt e x0 f (ihl n)) := fun ho => hn (ite_eq_left ho)
+    unfold rowBefore
+    rcases hp : (itree St).par n with _ | i
+    · exact le_rfl
+    · have hi1 : FinancingOpen (stateAt e x0 f (ihl i)) := by
+        by_contra hc; exact hn' (key i n hp hc)
+      show row _ _ i + 1 ≤ 1
+      rw [row_eq, ite_eq_left (show switchAt e x0 f (ihl i) = 1 from ite_eq_left hi1)]
+
+/-- **Any procedure of amendment that keeps the two limits (PROVED).** When every
+rule the procedure can produce levies at most `hi` and raises at least two
+administrations when the stock runs short, and no surge in costs comes, the
+complete loop holds with no last date under the amended rule. -/
+theorem amended_no_last_date [Fintype St] [DecidableEq St] [Nonempty St] [Nonempty I]
+    (b : VoteBase D lbar) (hℓ : ∀ j, 0 < D.ℓ j) (hu : 0 ≤ u) (hx0 : InstitutionalViability x0)
+    {A : Procedure St} {f0 : LevyRule St} {hi : ℕ}
+    (hs : ∀ s, e s ≠ Disturbance.costSurge) (h0 : f0 ∈ Keeps (adminCost x0) hi)
+    (hA : ∀ h x, ∀ g ∈ Keeps (adminCost x0) hi, A h x g ∈ Keeps (adminCost x0) hi)
+    (hP : ∀ h s, 0 < P h s) (hP1 : ∀ h, ∑ s, P h s = 1) (hlev : (hi : ℝ) * u ≤ lbar) :
+    ∃ (m0 M cT ch : ℝ) (z : Plan (IHist St)) (a : I → IHist St → ℝ), 0 < m0 ∧ 0 < cT ∧
+      Complete e x0 (amended e x0 A f0) P D u cT z a ∧
+      (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧ (∀ n, cT ≤ z n 1 ∧ z n 1 ≤ ch) := by
+  refine complete_no_last_date (k := 1) b hℓ hu hx0 hP hP1 (fun n => ?_)
+    (amended_row_inf hP hx0 (fun h s _ => hs s) h0 hA)
+  have h1 : levyAt e x0 (amended e x0 A f0) (ihl n) ≤ hi := by
+    rw [amended_levy]
+    exact (law_mem h0 hA (ihl n) (ihl n) _).1
+  exact le_trans (mul_le_mul_of_nonneg_right (by exact_mod_cast h1) hu) hlev
+
+end Amend
+
 end CompleteLoopVoteTreeJoin
