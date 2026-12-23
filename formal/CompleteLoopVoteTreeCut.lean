@@ -223,15 +223,12 @@ def VInf.Moves (n : IHist S) (y' : I → IHist S → ℝ) : Prop :=
   ∃ G : Finset I, VotingPower.Decisive (W.rule.weights (xN (W.full c) plain z a n)) W.rule.quota G ∧
     ∀ i ∈ G, W.Gains c z a i n y'
 
-/-- **A vote equilibrium with no last date.** At every node: each household
-keeps its limits and consumes a positive amount, the claims add up to
-capital, capacity is what the floor rule and the voted investment build, and
-the split and the share are in their ranges. Each plan catches up with every
-plan that keeps the limits and consumes a positive amount. No decisive
-coalition gains from another split or another investment share at any node.
-The changed incomes are those of `CompleteLoopVoteTree`, `ySplit` and `yInv`,
-on this economy. -/
-structure VInf.VoteEq : Prop where
+/-- **The node laws and best plans with no last date.** At every node: each
+household keeps its limits and consumes a positive amount, the claims add up
+to capital, capacity is what the floor rule and the voted investment build,
+and the split and the share are in their ranges. Each plan catches up with
+every plan that keeps the limits and consumes a positive amount. -/
+structure VInf.Alloc : Prop where
   limits : ∀ j, Limits (W.house c) j (a j)
   pos : ∀ j n, 0 < cN (W.house c) (W.r c z) (W.y c z) j (a j) n
   best : ∀ j b, Limits (W.house c) j b → (∀ n, 0 < cN (W.house c) (W.r c z) (W.y c z) j b n) →
@@ -241,6 +238,17 @@ structure VInf.VoteEq : Prop where
   build : ∀ n, z n 1 = capOut (W.full c) plain z n
   split_mem : ∀ n, z n 2 ∈ Set.Icc W.tlo W.thi
   share_mem : ∀ n, z n 3 ∈ Set.Icc (0 : ℝ) 1
+
+/-- **A vote equilibrium with no last date.** At every node: each household
+keeps its limits and consumes a positive amount, the claims add up to
+capital, capacity is what the floor rule and the voted investment build, and
+the split and the share are in their ranges. Each plan catches up with every
+plan that keeps the limits and consumes a positive amount. No decisive
+coalition gains from another split or another investment share at any node.
+The changed incomes are those of `CompleteLoopVoteTree`, `ySplit` and `yInv`,
+on this economy. A household's gain keeps its plan outside the subtree below
+the node. -/
+structure VInf.VoteEq : Prop extends VInf.Alloc W c z a where
   split_unbeaten : ∀ n, ∀ τ ∈ Set.Icc W.tlo W.thi, ¬ W.Moves c z a n (ySplit (W.full c) plain z a n τ)
   invest_unbeaten : ∀ n, ∀ θ ∈ Set.Icc (0 : ℝ) 1, ¬ W.Moves c z a n (yInv (W.full c) plain z a n θ)
 
@@ -780,5 +788,191 @@ theorem nums_hold_plain {V : VTree (IHist S) I κ J} {ψ : IHist S → ℝ} {M :
   refine ⟨by unfold nums; rw [hk, hc, hw], by funext n; unfold capOut; rw [hi]⟩
 
 end Full
+
+/-! ## The limit -/
+
+section Limit
+
+variable [Fintype S] {W : VInf S I κ J} {lbar : ℝ} {k : ℕ}
+
+/-- A history of length at most `T` as a node of the cut. -/
+def cutN (T : ℕ) (n : IHist S) (h : n.1 ≤ T) : Hist S T := ⟨⟨n.1, Nat.lt_succ_of_le h⟩, n.2⟩
+
+omit [Fintype S] in
+theorem ext_cut {T : ℕ} (f : Hist S T → ℝ) {n : IHist S} (h : n.1 ≤ T) :
+    CompleteLoopTreeInf.ext T f n = f (cutN T n h) := by
+  unfold CompleteLoopTreeInf.ext cutN; simp only [h, ↓reduceDIte]
+
+/-- **The households, the claims, capacity and the ranges in the limit
+(PROVED).** Every cut has a vote equilibrium; a subsequence of them converges
+node by node; the limit keeps the band, every household's limits, positive
+consumption and catching up, the claims adding up to capital, the build law
+and the ranges. -/
+theorem limit_core [DecidableEq S] [Nonempty S] [Nonempty I] (hb : VoteBase W.toVData lbar)
+    (h : InfOK W lbar k) :
+    ∃ (m0 M c cT ch : ℝ) (zT : ∀ T, Plan (Hist S T)) (aT : ∀ T, I → Hist S T → ℝ) (φ : ℕ → ℕ)
+      (z : Plan (IHist S)) (a : I → IHist S → ℝ),
+      0 < m0 ∧ m0 ≤ M ∧ 0 < c ∧ c ≤ cT ∧ StrictMono φ ∧
+      (∀ T, VHypT (W.cut T cT) lbar M ch (fun _ => m0) ∧ VoteEq (W.cut T cT) plain (zT T) (aT T) ∧
+        Slopes (W.cut T cT) plain (zT T) (aT T) ∧
+        ∀ n, NodeBounds (W.cut T cT) lbar m0 M c ch (zT T) (aT T) n) ∧
+      (∀ n i, Tendsto (fun q => CompleteLoopTreeInf.ext (φ q) (fun m => zT (φ q) m i) n) atTop (𝓝 (z n i))) ∧
+      (∀ j n, Tendsto (fun q => CompleteLoopTreeInf.ext (φ q) (aT (φ q) j) n) atTop (𝓝 (a j n))) ∧
+      W.Alloc cT z a ∧ (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) := by
+  obtain ⟨m0, M, c, cT, ch, h1, h2, h3, h4, h5, h6, hT⟩ := cuts_finEq hb h
+  choose zT aT δT hδ hδle hyp hv hs hnb hfe using hT
+  set yl := yLow W.toVData lbar m0 c
+  set rT := W.rTop m0 M
+  set yT := W.yTop M
+  set lo := W.zlo m0 cT
+  set hi := W.zhi M ch
+  set v : ℕ → IHist S → Vt I := fun T => W.vOf T cT rT yT yl lo hi (zT T) with hvdef
+  let r0 : Hist S 0 := ⟨⟨0, Nat.succ_pos 0⟩, Fin.elim0⟩
+  have hrT : 0 ≤ rT := (hnb 0 r0).returns.1.trans (hnb 0 r0).returns.2
+  have hyl : ∀ j, yl j ≤ yT := fun j => ((hnb 0 r0).income j).1.trans ((hnb 0 r0).income j).2
+  have hcch : cT ≤ ch := (hyp 0).cl_le r0
+  have hmM : m0 ≤ M := h2.trans h3
+  have hlohi : ∀ i, lo i ≤ hi i := by
+    intro i
+    fin_cases i
+    · exact hmM
+    · exact hcch
+    · exact hb.tlo_le
+    · show (0 : ℝ) ≤ 1; norm_num
+  have hvB : ∀ T n, v T n ∈ box rT yT yl lo hi := fun T n =>
+    ⟨clampR_mem hrT _, fun j _ => clampR_mem (hyl j) _, fun i _ => clampR_mem (hlohi i) _⟩
+  have H := fam_hyp (c := cT) (rT := rT) (yT := yT) (lo := lo) (hi := hi) (M := M) hb h h1 h6
+  have hδ0 : Tendsto δT atTop (𝓝 0) :=
+    squeeze_zero (fun T => (hδ T).le) hδle tendsto_one_div_add_atTop_nhds_zero_nat
+  have hK : ∀ T n, Kof (trunc ((W.fam cT).at (v T)) T (δT T)) (fun n => zT T n 0) n
+      ∈ Set.Icc m0 M := fun T n => (hnb T n).capital
+  obtain ⟨φ, hφ, a, vs, hvs, hla, hlv, -, hfeas, hpos, hcatch, -⟩ :=
+    family_tree_equilibrium H (fun T n => hvB T n) hδ hδ0 hfe hK
+  set z : Plan (IHist S) := fun n i => (vs n).2.2 i with hzdef
+  set zc : ℕ → Plan (IHist S) := fun q n i => (v (φ q) n).2.2 i with hzcdef
+  have hfull := full_hyp h hyp
+  have hin : ∀ T (m : Hist S T), Inner (W.cut T cT) m →
+      m0 ≤ zT T m 0 ∧ zT T m 0 ≤ M ∧ zT T m 1 ≤ ch := by
+    rintro T m ⟨kk, hkk⟩
+    have e1 : kN (W.cut T cT) plain (zT T) kk = zT T m 0 := by unfold kN; rw [hkk]; rfl
+    have e2 : cap (W.cut T cT) (zT T) kk = zT T m 1 := by unfold cap; rw [hkk]
+    exact ⟨e1 ▸ (hnb T kk).capital.1, e1 ▸ (hnb T kk).capital.2, e2 ▸ (hnb T kk).capacity.2⟩
+  have hmem : ∀ T (m : Hist S T), m.1.val < T → ∀ i, zT T m i ∈ Set.Icc (lo i) (hi i) := by
+    intro T m hm i
+    have hi' := hin T m (inner_cut hm)
+    fin_cases i
+    · exact ⟨hi'.1, hi'.2.1⟩
+    · exact ⟨build_ge (hyp T) (hv T) (fun n hn => ⟨(hin T n hn).1, (hin T n hn).2.1⟩)
+        (fun n => (hnb T n).capacity.2) m, hi'.2.2⟩
+    · exact (hv T).split_mem m
+    · exact (hv T).share_mem m
+  have hev : ∀ n : IHist S, ∀ᶠ q in atTop, n.1 < φ q := fun n =>
+    eventually_atTop.2 ⟨n.1 + 1, fun q hq => lt_of_lt_of_le (show n.1 < q by omega) (hφ.id_le q)⟩
+  have hhere : ∀ q (m : Hist S (φ q)), m.1.val < φ q → ∀ i,
+      zc q (emb (φ q) m) i = zT (φ q) m i := by
+    intro q m hm i
+    show clampR (lo i) (hi i) (CompleteLoopTreeInf.ext (φ q) (fun m => zT (φ q) m i)
+      (emb (φ q) m)) = _
+    rw [ext_emb, clampR_eq (hmem _ m hm i)]
+  have hAg : ∀ q (n : IHist S) (hq : n.1 < φ q),
+      Agree (zT (φ q)) (zc q) m0 M (cutN (φ q) n hq.le) := by
+    intro q n hq
+    refine ⟨hhere q _ hq, ⟨(hmem _ _ hq 0).1, (hmem _ _ hq 0).2⟩, fun m hm => ?_⟩
+    have hr : n.1 = m.1.val + 1 := (histTree S (φ q)).rank_par _ _ hm
+    have hm' : m.1.val < φ q := by omega
+    exact ⟨hhere q m hm', (hmem _ m hm' 0).1, (hmem _ m hm' 0).2⟩
+  have hzc : ∀ n i, Tendsto (fun q => zc q n i) atTop (𝓝 (z n i)) := fun n i =>
+    (((continuous_apply i).comp (continuous_snd.comp continuous_snd)).tendsto (vs n)).comp (hlv n)
+  have hzct : Tendsto zc atTop (𝓝 z) :=
+    tendsto_pi_nhds.2 fun n => tendsto_pi_nhds.2 fun i => hzc n i
+  have hzcB : ∀ q, zc q ∈ ZBox (W.full cT) M ch := fun q n => by
+    have hb' := (hvB (φ q) n).2.2
+    exact ⟨⟨h1.le.trans (hb' 0 trivial).1, (hb' 0 trivial).2⟩, hb' 1 trivial, hb' 2 trivial,
+      hb' 3 trivial⟩
+  have hzB : z ∈ ZBox (W.full cT) M ch := fun n => by
+    have hb' := (hvs n).2.2
+    exact ⟨⟨h1.le.trans (hb' 0 trivial).1, (hb' 0 trivial).2⟩, hb' 1 trivial, hb' 2 trivial,
+      hb' 3 trivial⟩
+  have hband : ∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M := fun n => (hvs n).2.2 0 trivial
+  have hzw : Tendsto zc atTop (𝓝[ZBox (W.full cT) M ch] z) :=
+    tendsto_nhdsWithin_iff.2 ⟨hzct, Eventually.of_forall hzcB⟩
+  have hnums := ((nums_cont (MM := M) hfull).continuousWithinAt hzB).tendsto.comp hzw
+  obtain ⟨hnp, hcp⟩ := nums_hold_plain (V := W.full cT) (ψ := fun _ => m0) (M := M) (z := z)
+    fun n _ => hband n
+  have hrv : ∀ n, (vs n).1 = W.r cT z n := by
+    intro n
+    have t1 : Tendsto (fun q => (v (φ q) n).1) atTop (𝓝 (vs n).1) :=
+      (continuous_fst.tendsto _).comp (hlv n)
+    have t2 : Tendsto (fun q => (nums (W.full cT) (hold (fun _ => m0) M) (zc q)).1 n) atTop
+        (𝓝 ((nums (W.full cT) (hold (fun _ => m0) M) z).1 n)) :=
+      tendsto_pi_nhds.1 ((continuous_fst.tendsto _).comp hnums) n
+    have t3 : ∀ᶠ q in atTop,
+        (v (φ q) n).1 = (nums (W.full cT) (hold (fun _ => m0) M) (zc q)).1 n := by
+      filter_upwards [hev n] with q hq
+      refine Eq.trans ?_ (nums_loc (hAg q n hq) hq).1.symm
+      show clampR 0 rT (CompleteLoopTreeInf.ext (φ q) _ n) = _
+      rw [ext_cut _ hq.le, clampR_eq (show _ ∈ Set.Icc 0 rT from (hnb _ _).returns)]
+    have := tendsto_nhds_unique (t1.congr' t3) t2
+    rw [this, hnp]; rfl
+  have hyv : ∀ j n, (vs n).2.1 j = W.y cT z j n := by
+    intro j n
+    have t1 : Tendsto (fun q => (v (φ q) n).2.1 j) atTop (𝓝 ((vs n).2.1 j)) :=
+      (((continuous_apply j).comp (continuous_fst.comp continuous_snd)).tendsto _).comp (hlv n)
+    have t2 : Tendsto (fun q => (nums (W.full cT) (hold (fun _ => m0) M) (zc q)).2 j n) atTop
+        (𝓝 ((nums (W.full cT) (hold (fun _ => m0) M) z).2 j n)) :=
+      tendsto_pi_nhds.1 (tendsto_pi_nhds.1 ((continuous_snd.tendsto _).comp hnums) j) n
+    have t3 : ∀ᶠ q in atTop,
+        (v (φ q) n).2.1 j = (nums (W.full cT) (hold (fun _ => m0) M) (zc q)).2 j n := by
+      filter_upwards [hev n] with q hq
+      refine Eq.trans ?_ ((nums_loc (hAg q n hq) hq).2 j).symm
+      show clampR (yl j) yT (CompleteLoopTreeInf.ext (φ q) _ n) = _
+      rw [ext_cut _ hq.le, clampR_eq (show _ ∈ Set.Icc (yl j) yT from (hnb _ _).income j)]
+    have := tendsto_nhds_unique (t1.congr' t3) t2
+    rw [this, hnp]; rfl
+  have hclear : ∀ n, z n 0 = ∑ j, a j n := by
+    intro n
+    have t2 : Tendsto (fun q => ∑ j, CompleteLoopTreeInf.ext (φ q) (aT (φ q) j) n) atTop
+        (𝓝 (∑ j, a j n)) := tendsto_finsetSum _ fun j _ => hla j n
+    have t3 : ∀ᶠ q in atTop, zc q n 0 = ∑ j, CompleteLoopTreeInf.ext (φ q) (aT (φ q) j) n := by
+      filter_upwards [hev n] with q hq
+      refine ((hAg q n hq).here 0).trans ?_
+      rw [(hv _).clear]
+      exact sum_congr rfl fun j _ => (ext_cut _ hq.le).symm
+    exact tendsto_nhds_unique (hzc n 0) (t2.congr' (t3.mono fun q e => e.symm))
+  have hbuild : ∀ n, z n 1 = capOut (W.full cT) plain z n := by
+    intro n
+    have hco := ((capOut_cont (MM := M) hfull n).continuousWithinAt hzB).tendsto.comp hzw
+    have t3 : ∀ᶠ q in atTop, zc q n 1 = capOut (W.full cT) (hold (fun _ => m0) M) (zc q) n := by
+      filter_upwards [hev n] with q hq
+      refine ((hAg q n hq).here 1).trans ?_
+      rw [(hv _).build]
+      exact (capOut_loc (hAg q n hq) hq).symm
+    have := tendsto_nhds_unique (hzc n 1) (hco.congr' (t3.mono fun q e => e.symm))
+    rw [this, hcp]
+  have hE : (W.fam cT).at vs = W.at cT z (W.y cT z) := by
+    simp only [VEcon.at, VInf.at, atNum, VInf.fam, hrv, hyv]
+  have hκ : ∀ n, (W.house cT).κ n = 0 ∨ (W.house cT).κ n = 1 := h.open_or
+  have hc : ∀ j n, 0 < cN (W.house cT) (W.r cT z) (W.y cT z) j (a j) n := fun j n => by
+    have := hpos j n; rw [hE] at this; exact this
+  refine ⟨m0, M, c, cT, ch, zT, aT, φ, z, a, h1, hmM, h4, h5, hφ,
+    fun T => ⟨hyp T, hv T, hs T, hnb T⟩, fun n i => ?_, hla, ?_, hband⟩
+  · refine (hzc n i).congr' ?_
+    filter_upwards [hev n] with q hq
+    show clampR _ _ _ = _
+    rw [ext_cut _ hq.le, clampR_eq (hmem _ _ hq i)]
+  · exact
+    { limits := fun j => (feasible_iff hκ (hc j)).1 (by have := hfeas j; rw [hE] at this; exact this)
+      pos := hc
+      best := fun j b hl hp ε hε => by
+        have hfb : Feasible ((W.fam cT).at vs) (Xstar a) j b := by
+          rw [hE]; exact (feasible_iff hκ hp).2 hl
+        have := hcatch j b hfb (fun n => by rw [hE]; exact hp n) ε hε
+        rw [hE] at this; exact this
+      clear := hclear
+      build := hbuild
+      split_mem := fun n => (hvs n).2.2 2 trivial
+      share_mem := fun n => (hvs n).2.2 3 trivial }
+
+end Limit
 
 end CompleteLoopVoteTreeCut
