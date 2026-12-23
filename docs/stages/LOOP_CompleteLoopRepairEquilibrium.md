@@ -30,3 +30,9 @@ levy that reacts has an equilibrium at every length, and the flat levy has none 
 - Curvature is above one, every household has some labour, and depreciation is strictly between zero
   and one. `m` and `M` are proved to exist and not computed.
 - Households do not trade old claims at a closed node.
+
+Two gaps that hold here too:
+
+- The whole levy is booked as used up. `CompleteLoopRepairLedger` splits it by use, and gives the rule
+  under which nothing piles up.
+- Compute capacity is free. It is the same at every node, costs nothing and never wears out.

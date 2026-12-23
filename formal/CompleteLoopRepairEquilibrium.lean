@@ -51,6 +51,12 @@ with CRRA utility.
 - **Nothing in the economy changes the levy yet.** The levy rule is given.
   When the levy is a share of output, the economy reaches the institution
   only through whether wages can pay. Votes are to set the levy.
+- **The levies in the witnesses pile up.** The institution uses 100 units a
+  date. Levies of 150 leave a stock that grows by 50 on every quiet date, until
+  a cut destroys it (`CompleteLoopRepairLedger.levy_150_NEGATIVE`). The witness
+  in `CompleteLoopRepairInfinite` uses the levy that leaves nothing over.
+- **Compute capacity is free.** It is the same at every node, costs nothing and
+  never wears out. Votes on investment, paid from the rent, are to close this.
 - **Zero consumption.** Plans are best among the feasible plans that always
   consume something. CRRA utility with curvature above one is minus infinity
   at zero, which a real function cannot say. `flat_eq` has the equilibrium

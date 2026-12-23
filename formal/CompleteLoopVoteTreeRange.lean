@@ -233,7 +233,7 @@ structure Base (D : VData I κ J) (lbar : ℝ) : Prop where
   top : TopReg D.prod
   β_lt_one : ∀ j, D.P.β j < 1
   σ_gt_one : ∀ j, 1 < D.σ j
-  ℓ_pos : ∀ j, 0 < D.ℓ j
+  ℓ_nonneg : ∀ j, 0 ≤ D.ℓ j
   ℓ_sum : ∑ j, D.ℓ j = 1
   δ_pos : 0 < D.P.δ
   δ_lt_one : D.P.δ < 1
@@ -265,7 +265,7 @@ theorem full_prim {D : VData I κ J} {lbar : ℝ} (b : Base D lbar) : Prim (full
   σ_ne_one := fun j => (b.σ_gt_one j).ne'
   β_lt_one := b.β_lt_one
   δ_nonneg := b.δ_pos.le
-  ℓ_nonneg := fun j => (b.ℓ_pos j).le
+  ℓ_nonneg := b.ℓ_nonneg
   ℓ_sum := b.ℓ_sum
   lam_nonneg := fun _ => le_rfl
   lam_le := fun _ => le_rfl
@@ -324,7 +324,7 @@ theorem votes_range [Nonempty I] {D : VData I κ J} {lbar q : ℝ} (b : Base D l
   have hη1 : (q * (1 - D.P.δ) ^ k) ^ D.prod.g ≤ 1 :=
     Real.rpow_le_one hqs.le ((mul_le_of_le_one_left hs.le hq1).trans hs1) (b.mreg.γ_pos.le.trans b.mreg.γ_le_g)
   obtain ⟨m1, M, h1, h2, h3, hall⟩ := family_range p ha hw haw hη hη1 b.δ_pos b.δ_lt_one
-    b.ℓ_pos b.top.zero b.top.inf k
+    b.top.zero b.top.inf k
   refine ⟨m1, M, h1, h2, h3, fun m hm hmm Nd _ _ V ch hV h hrow hsum hroot hcl z a hv n hn => ?_⟩
   subst hV
   obtain ⟨MM, hz⟩ := CompleteLoopVoteTreeChain.in_box h hv
@@ -365,7 +365,23 @@ theorem votes_range [Nonempty I] {D : VData I κ J} {lbar q : ℝ} (b : Base D l
             unfold CompleteLoopVoteTree.capI iN
             linarith
           wage := fun j n => mul_le_mul_of_nonneg_left
-            (mul_le_mul_of_nonneg_right (split_pos h hz n).2.1 (yN_pos h hz n).le) (h.ℓ_pos j).le
+            (mul_le_mul_of_nonneg_right (split_pos h hz n).2.1 (yN_pos h hz n).le) (h.ℓ_nonneg j)
+          pay := fun j n => by
+            rw [hread]
+            have hK := kN_pos h z n
+            have hY := (yN_pos h hz n).le
+            have hd' := mul_nonneg hd.le hK.le
+            have h5 : V.prod.ω - (1 - z n 2) * V.lam n ≤ 1 := by
+              have := mul_nonneg (sub_nonneg.mpr ((hz n).2.2.1.2.trans h.thi_le_one))
+                (h.lam_nonneg n)
+              linarith [b.mreg.shares, b.mreg.α_pos, b.mreg.γ_pos]
+            have h6 := mul_le_mul_of_nonneg_right h5 hY
+            have h7 := b.mreg.Y_le_top (cap_pos h hz n) hK
+            refine mul_le_mul_of_nonneg_left ?_ (h.ℓ_nonneg j)
+            show wgN V _ z n ≤ V.prod.top (kN V _ z n) + (1 - V.P.δ) * kN V _ z n
+            unfold wgN
+            unfold yN at h6 hY ⊢
+            linarith
           goods := fun n => by
             rw [hread]
             have hK := kN_pos h z n
@@ -392,6 +408,8 @@ first shares of claims, the cost of work, the wear and the cost of compute
 capacity, and the voting rule. -/
 structure VoteBase (D : VData I κ J) (lbar : ℝ) : Prop extends Base D lbar where
   x0_nonneg : ∀ j, 0 ≤ D.x0 j
+  /-- each household has some labour or some claims at the start -/
+  able : ∀ j, 0 < D.ℓ j ∨ 0 < D.x0 j
   x0_sum : ∑ j, D.x0 j = 1
   work_nonneg : ∀ j C K, 0 < C → 0 < K → 0 ≤ D.work j C K
   work_sum : ∀ C K, 0 < C → 0 < K →
@@ -463,7 +481,8 @@ theorem votes_on_every_tree [Nonempty I] {D : VData I κ J} {lbar : ℝ} (b : Vo
       work_nonneg := b.work_nonneg
       work_sum := b.work_sum
       σ_gt_one := b.σ_gt_one
-      ℓ_pos := b.ℓ_pos
+      ℓ_nonneg := b.ℓ_nonneg
+      able := fun j => (b.able j).imp_right fun hj => ⟨hj, b.δ_lt_one⟩
       ℓ_sum := b.ℓ_sum
       δ_nonneg := b.δ_pos.le
       lam_nonneg := t.lam_nonneg

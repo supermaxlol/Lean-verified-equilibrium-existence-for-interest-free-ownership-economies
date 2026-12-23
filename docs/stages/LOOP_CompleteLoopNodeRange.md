@@ -11,7 +11,7 @@ than there are.
 
 | Result | Status | What it says |
 |---|---|---|
-| `node_step` | PROVED | The lower edge at one node, from bounds on the children's returns and goods. No function of capital appears. |
+| `node_step` | PROVED | The lower edge at one node, from bounds on the children's returns and goods. No household has to work. No function of capital appears. |
 | `fam_edges_exist` | PROVED | The edges exist for any least shares and any least part of output above zero. |
 | `node_range` | PROVED | The range for any profile of floors that falls by `1 - δ` at a closed node and rises by at most a fixed factor after an open one. |
 | `family_range` | PROVED | One range for every finite tree and every family, given a bound `k` on closures in a row. |
@@ -27,5 +27,5 @@ the number of dates.
 ## Limits
 
 - The tree is finite.
-- Curvature is not one, and every household has some labour. A household with no labour is not covered.
+- Curvature is not one, and a household may have no labour at all.
 - `m` and `M` are proved to exist and are not computed.

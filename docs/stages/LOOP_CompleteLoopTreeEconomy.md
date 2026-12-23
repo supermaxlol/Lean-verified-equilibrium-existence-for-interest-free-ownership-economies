@@ -22,3 +22,9 @@ has the one definition both use, `prodTree`.
 
 **Gap closed here.** The single chain counts all of compute's share as used up, so its rent goes to
 nobody when capacity is short. `goods_core` pays the rent to the owners.
+
+Two gaps that hold here too:
+
+- The whole levy is booked as used up. `CompleteLoopRepairLedger` splits it by use, and gives the rule
+  under which nothing piles up.
+- Compute capacity is free. It is the same at every node, costs nothing and never wears out.

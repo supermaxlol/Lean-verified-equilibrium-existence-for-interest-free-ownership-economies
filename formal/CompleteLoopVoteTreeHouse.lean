@@ -209,6 +209,43 @@ theorem more_income (hσ : 0 < σ) (hσ1 : σ ≠ 1) (hπ : ∀ n, 0 < E.π j n)
   · rw [h]
   · exact (hmono (hc n) h).le
 
+omit hσ hσ1 hπ in
+/-- **A best plan is never too poor at a node (PROVED).** With curvature above
+one, take any plan that keeps the limits and consumes at least `low` at each
+node. If the discounted chances weighted by `low ^ (1 - σ)` add up to at most
+`B`, then the best plan consumes at least `(π n / B) ^ (1 / (σ - 1))` at `n`. -/
+theorem best_low {E : TreeEcon Nd I} {r : Nd → ℝ} {y : I → Nd → ℝ} {j : I} {a b low : Nd → ℝ}
+    {σ B : ℝ} (hσ : 1 < σ) (hπ : ∀ n, 0 < E.π j n) (h : BestN E σ r y j a) (hb : Limits E j b)
+    (hl : ∀ n, 0 < low n) (hlow : ∀ n, low n ≤ cN E r y j b n)
+    (hB : ∑ k, E.π j k * low k ^ (1 - σ) ≤ B) (n : Nd) :
+    (E.π j n / B) ^ (1 / (σ - 1)) ≤ cN E r y j a n := by
+  have hs : 0 < σ - 1 := by linarith
+  have hbest := h.2.2 b hb fun n => (hl n).trans_le (hlow n)
+  -- utility, up to a constant, is minus a negative power
+  have hu : ∀ c, crraUtility σ c = 1 / (σ - 1) - c ^ (1 - σ) / (σ - 1) := fun c => by
+    unfold crraUtility
+    rw [← neg_div_neg_eq, neg_sub, neg_sub, ← sub_div]
+  have h2 : ∑ k, E.π j k * cN E r y j a k ^ (1 - σ) ≤ ∑ k, E.π j k * cN E r y j b k ^ (1 - σ) := by
+    unfold uN at hbest
+    simp only [hu, mul_sub, sum_sub_distrib, mul_div_assoc', ← sum_div] at hbest
+    exact (div_le_div_iff_of_pos_right hs).mp (by linarith)
+  have h3 : ∑ k, E.π j k * cN E r y j b k ^ (1 - σ) ≤ B := (sum_le_sum fun k _ =>
+    mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_nonpos (hl k) (hlow k) (by linarith))
+      (hπ k).le).trans hB
+  have hc := h.2.1 n
+  have h4 : E.π j n * cN E r y j a n ^ (1 - σ) ≤ B :=
+    (single_le_sum (f := fun k => E.π j k * cN E r y j a k ^ (1 - σ))
+      (fun k _ => mul_nonneg (hπ k).le (Real.rpow_nonneg (h.2.1 k).le _)) (mem_univ n)).trans
+      (h2.trans h3)
+  have hB0 : 0 < B := (mul_pos (hπ n) (Real.rpow_pos_of_pos hc _)).trans_le h4
+  have hq := div_pos (hπ n) hB0
+  by_contra hlt
+  push Not at hlt
+  have h5 := Real.rpow_lt_rpow_of_neg hc hlt (by linarith : 1 - σ < 0)
+  rw [← Real.rpow_mul hq.le, show 1 / (σ - 1) * (1 - σ) = -1 by field_simp; ring,
+    Real.rpow_neg_one, inv_div, div_lt_iff₀ (hπ n)] at h5
+  linarith
+
 end First
 
 /-! ## The best plan and its continuity -/
@@ -558,6 +595,7 @@ end CompleteLoopVoteTreeHouse
 #print axioms CompleteLoopVoteTreeHouse.first_order
 #print axioms CompleteLoopVoteTreeHouse.gain_le
 #print axioms CompleteLoopVoteTreeHouse.more_income
+#print axioms CompleteLoopVoteTreeHouse.best_low
 #print axioms CompleteLoopVoteTreeHouse.num_hyp
 #print axioms CompleteLoopVoteTreeHouse.aF_num_cont
 #print axioms CompleteLoopVoteTreeHouse.acl_num_cont

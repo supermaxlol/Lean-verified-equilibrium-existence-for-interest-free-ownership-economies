@@ -41,8 +41,8 @@ the split, is **OPEN** on the tree.
 - The wage levy rate `G.τ` of `HEcon` is not used. The labour market is read at a
   wage levy of zero.
 - Wealth does not change hours.
-- Every household has efficiency above zero. A household that never works is not
-  covered.
+- Every household has efficiency above zero or some claims at the start. For
+  owners who never work see `CompleteLoopVoteTreeOwners`.
 - The tree is finite, and the levy counts as used up.
 -/
 
@@ -87,7 +87,6 @@ structure HoursBase (G : HEcon I κ J) (x0 : I → ℝ) (dc bc tlo thi : ℝ)
   hreg : HReg G
   β_lt_one : ∀ j, G.P.β j < 1
   σ_gt_one : ∀ j, 1 < G.σ j
-  works : ∀ j, 0 < G.e j
   δ_pos : 0 < G.P.δ
   δ_lt_one : G.P.δ < 1
   lbar_nonneg : 0 ≤ lbar
@@ -98,6 +97,8 @@ structure HoursBase (G : HEcon I κ J) (x0 : I → ℝ) (dc bc tlo thi : ℝ)
   wage_ok : (1 - tlo) * lbar < (1 - G.P.α - G.P.γ) / (1 + G.ψ)
   x0_nonneg : ∀ j, 0 ≤ x0 j
   x0_sum : ∑ j, x0 j = 1
+  /-- each household can work or has some claims at the start -/
+  able : ∀ j, 0 < G.e j ∨ 0 < x0 j
   dc_nonneg : 0 ≤ dc
   dc_lt_one : dc < 1
   bc_pos : 0 < bc
@@ -116,7 +117,7 @@ theorem hours_base (h : HoursBase G x0 dc bc tlo thi r lbar) :
   top := hoursMkt_top h.hreg
   β_lt_one := h.β_lt_one
   σ_gt_one := h.σ_gt_one
-  ℓ_pos := fun j => div_pos (eff_pos h.hreg (h.works j)) (Th_pos h.hreg)
+  ℓ_nonneg := ell_nonneg h.hreg
   ℓ_sum := ell_sum h.hreg
   δ_pos := h.δ_pos
   δ_lt_one := h.δ_lt_one
@@ -128,6 +129,7 @@ theorem hours_base (h : HoursBase G x0 dc bc tlo thi r lbar) :
   wage_ok := h.wage_ok
   x0_nonneg := h.x0_nonneg
   x0_sum := h.x0_sum
+  able := fun j => (h.able j).imp_left fun he => div_pos (eff_pos h.hreg he) (Th_pos h.hreg)
   work_nonneg := fun j _ _ hC hK => (hours_work h.hreg hC hK).1 j
   work_sum := fun _ _ hC hK => (hours_work h.hreg hC hK).2
   dc_nonneg := h.dc_nonneg
@@ -291,7 +293,6 @@ theorem yearG_base :
       wage_room := by norm_num [yearG, scarceP, ordP] }
   β_lt_one := yearE_plain.β_lt_one
   σ_gt_one := fun _ => by norm_num [yearG]
-  works := fun j => by fin_cases j <;> norm_num [yearG]
   δ_pos := yearE_plain.δ_pos
   δ_lt_one := by show yearE.P.δ < 1; rw [year_num.1]; norm_num
   lbar_nonneg := by norm_num
@@ -302,6 +303,7 @@ theorem yearG_base :
   wage_ok := by norm_num [yearG, scarceP, ordP]
   x0_nonneg := fun j => by fin_cases j <;> norm_num
   x0_sum := by simp
+  able := fun j => Or.inl (by fin_cases j <;> norm_num [yearG])
   dc_nonneg := by norm_num
   dc_lt_one := by norm_num
   bc_pos := by norm_num
