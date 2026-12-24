@@ -1,4 +1,4 @@
-# Stage 773 — HalfWeightTie: the half-weight knife edge of 658 (NEGATIVE)
+# Stage 773: HalfWeightTie: the half-weight knife edge of 658 (NEGATIVE)
 
 Status: NEGATIVE
 

@@ -1,4 +1,4 @@
-# Stage 1268 — EndogenousAccess
+# Stage 1268: EndogenousAccess
 
 **Label: PARTIAL** (menu, agenda, regime values, shares and discount
 supplied; successor, absorption and incidence derived). 24 declarations
@@ -35,7 +35,7 @@ reopening vote.
 - `access_successor_preference_based`: adoption iff agenda regime
   in-menu and a coalition decisive at gated weights/regime quota
   strictly prefers its continuation payoff; status quo otherwise and
-  on indifference (non-negative quota/shares) — tie rule as theorem.
+  on indifference (non-negative quota/shares), tie rule as theorem.
 - `preference_blind_superseded`: where an `AdmitsVote` coalition exists
   but no decisive coalition strictly prefers the agenda regime, Stage
   1253 `ruleSuccessor` adopts it and this successor keeps the status

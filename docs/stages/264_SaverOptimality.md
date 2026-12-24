@@ -1,4 +1,4 @@
-# Stage 264 — The log saver's rule is optimal against whole plans
+# Stage 264: The log saver's rule is optimal against whole plans
 
 Status: PARTIAL
 
@@ -13,13 +13,13 @@ Setting: discount factor `0 < β < 1`, gross return `R > 0`, log felicity. A pla
 consumption path `c` and a wealth path `W` with `W (t+1) = R * (W t - c t)` and
 `0 < c t < W t`. `saverValue β R W` is the closed-form value function of stage 258.
 
-- `truncated_le` — for every horizon `T`, discounted utility up to `T` plus
+- `truncated_le`, for every horizon `T`, discounted utility up to `T` plus
   `β ^ T * saverValue (W T)` is at most `saverValue (W 0)`.
-- `truncated_eq` — the rule "consume the fraction `1 - β` of wealth" gives equality at
+- `truncated_eq`, the rule "consume the fraction `1 - β` of wealth" gives equality at
   every horizon.
-- `rule_tail` — along the rule the tail term `β ^ T * saverValue (W T)` tends to zero.
-- `rule_value` — along the rule discounted utility converges to `saverValue (W 0)`.
-- `rule_optimal` — any plan whose discounted utility converges and whose tail term has a
+- `rule_tail`, along the rule the tail term `β ^ T * saverValue (W T)` tends to zero.
+- `rule_value`, along the rule discounted utility converges to `saverValue (W 0)`.
+- `rule_optimal`, any plan whose discounted utility converges and whose tail term has a
   non-negative limit has discounted utility at most `saverValue (W 0)`.
 
 Reading: the saving rule assumed in stage 263 is optimal among all plans that satisfy the

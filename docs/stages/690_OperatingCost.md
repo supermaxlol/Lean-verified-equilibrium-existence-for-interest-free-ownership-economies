@@ -1,4 +1,4 @@
-# Stage 690 — OperatingCost
+# Stage 690: OperatingCost
 
 Status: PARTIAL
 

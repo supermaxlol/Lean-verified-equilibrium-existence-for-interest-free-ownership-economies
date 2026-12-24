@@ -7,7 +7,7 @@ Module: `LockInCapstone.lean`, namespace `LockInCapstone`,
 ## What is proved
 
 Persistence in a worse arrangement has four separate channels,
-kept separate throughout — no merged lock-in predicate:
+kept separate throughout, no merged lock-in predicate:
 
 1. **Individual** (`individual_channel`, Stages 1303–1304):
    locked in iff gain positive and at most exit cost; strictly
@@ -15,7 +15,7 @@ kept separate throughout — no merged lock-in predicate:
 2. **Coordination** (`coordination_channel`, Stage 1305):
    all-stay and all-leave both equilibria under the threshold
    conditions, all-leave strictly better for every agent, lone
-   deviation strictly worse than all-leave — no individual
+   deviation strictly worse than all-leave, no individual
    escape.
 3. **Liquidity** (`liquidity_channel`, Stage 1306):
    buffer-locked iff gain exceeds cost and buffer is below it;
@@ -33,7 +33,7 @@ stage witnesses (`acceptance_tests_m9`), and a witness panel
 
 ## NEGATIVE results
 
-- `channels_distinct`: no channel implies another, exhibited —
+- `channels_distinct`: no channel implies another, exhibited,
   coordination locks at zero cost with nobody individually
   locked in; buffer binds where individual does not; individual
   binds with ample buffer; governance closes both routes at

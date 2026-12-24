@@ -1,4 +1,4 @@
-# Stage 730 — StochasticOpt
+# Stage 730: StochasticOpt
 
 Status: PARTIAL
 

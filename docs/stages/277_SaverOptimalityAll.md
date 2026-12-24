@@ -1,15 +1,15 @@
-# Stage 277 — The saving rule is optimal with no tail condition
+# Stage 277: The saving rule is optimal with no tail condition
 
 Status: PROVED
 
 Lean 4.35 / Mathlib, 4 audited declarations, all `[propext, Classical.choice, Quot.sound]`, no errors, no warnings. The stage-264 source is inlined.
 
-Setting: stage 264 — log saver, discount `0 < β < 1`, gross return `R > 0`, wealth
+Setting: stage 264, log saver, discount `0 < β < 1`, gross return `R > 0`, wealth
 `W (t + 1) = R * (W t - c t)`, consumption `0 < c t < W t`.
 
-- `step_bound` — `S (T + 1) - β * S T ≤ (1 - β) * (saverValue (W 0) - β ^ T * valueConst)`,
+- `step_bound`, `S (T + 1) - β * S T ≤ (1 - β) * (saverValue (W 0) - β ^ T * valueConst)`,
   where `S T` is discounted utility up to `T`.
-- `rule_optimal_all` — if the discounted utility of a feasible plan converges to `U`,
+- `rule_optimal_all`, if the discounted utility of a feasible plan converges to `U`,
   then `U ≤ saverValue β R (W 0)`.
 
 Reading: stage 264 assumed that the tail term `β ^ T * saverValue (W T)` has a

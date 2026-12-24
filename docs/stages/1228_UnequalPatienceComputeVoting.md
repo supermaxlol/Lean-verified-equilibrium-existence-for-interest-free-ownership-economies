@@ -1,4 +1,4 @@
-# Stage 1228: UnequalPatienceComputeVoting — patience gives the retaken vote its direction
+# Stage 1228: UnequalPatienceComputeVoting: patience gives the retaken vote its direction
 
 **Status: PARTIAL.** Binary ballot `{lo, 1}`, sincere share-weighted
 voting, supplied prices and menu. Integrated in v2.31, compiled in the library; CI is the
@@ -29,7 +29,7 @@ repeated vote at saving weights `β` and share weights;
   with `γ > 0` holds every share above the grant floor at `lamBar`
   (`floor_pos`) and no share tends to zero. Constant pro rata is
   the Stage 903 `less_patient_vanishes` regression.
-- `eventual_rule_capture`: crossing one half is absorbing — weight
+- `eventual_rule_capture`: crossing one half is absorbing, weight
   above the equal share then beats weight below it forever, the
   vote is pro rata at every later date, the patient share never
   falls back, and concentration completes. **Correction to the
@@ -59,7 +59,7 @@ repeated vote at saving weights `β` and share weights;
   `vote_weights_follow` content), the path is Stage 1181
   `sharePath` at the date-0 voted rule, and `patientSet` is
   everyone. Worked example continuing the Stage 1186 lineage:
-  `β = ![1/2, 5/6]`, `γ = 1`, `lo = 0`, equal shares — pro rata at
+  `β = ![1/2, 5/6]`, `γ = 1`, `lo = 0`, equal shares, pro rata at
   date 0, shares `![3/8, 5/8]` at date 1, pro rata every date,
   patient share tends to one.
 - `captured_rule_incidence`: past the crossing the grant leg

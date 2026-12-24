@@ -1,4 +1,4 @@
-# Stage 1656 — JointEndogenousEquilibriumCapstone
+# Stage 1656: JointEndogenousEquilibriumCapstone
 
 # Joint endogenous equilibrium capstone (Stage 1656, Gate D)
 

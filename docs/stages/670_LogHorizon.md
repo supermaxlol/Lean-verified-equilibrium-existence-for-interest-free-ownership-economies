@@ -1,6 +1,6 @@
 # Stage 670: saving with a long horizon (510's limit "utility looks one period ahead")
 
-Status: PARTIAL (aligned to the `formal/LogHorizon.lean` file header, which says PARTIAL; this note previously said PROVED — label mismatch flagged)
+Status: PARTIAL (aligned to the `formal/LogHorizon.lean` file header, which says PARTIAL; this note previously said PROVED, label mismatch flagged)
 
 File: [`formal/LogHorizon.lean`](../../formal/LogHorizon.lean). Axiom audits: 5 qualified `#print axioms` (`LogHorizon.plan_bound`, `LogHorizon.policy_value`, `LogHorizon.rate_limit`, `LogHorizon.policy_value_witness`, `LogHorizon.policy_value_hβ_drop_NEGATIVE`); `evidence/axioms/LogHorizon.txt` records only `propext`, `Classical.choice`, `Quot.sound` for the first 3, no `sorryAx`. The two witness/NEGATIVE audits are not yet recorded there: no compile verdict was obtained in the backfill round.
 

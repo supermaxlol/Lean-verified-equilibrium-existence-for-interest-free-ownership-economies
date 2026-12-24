@@ -1,4 +1,4 @@
-# Stage 1486 — ClaimConversionPower
+# Stage 1486: ClaimConversionPower
 
 # Claim conversion power (Stage 1486)
 

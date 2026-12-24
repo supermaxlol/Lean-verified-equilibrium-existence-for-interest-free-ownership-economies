@@ -1,4 +1,4 @@
-# Stage 1168 — Net output after compute costs
+# Stage 1168: Net output after compute costs
 
 Module: `formal/NetOutputAfterComputeCosts.lean`
 Namespace: `NetOutputAfterComputeCosts`
@@ -38,11 +38,11 @@ positivity conditions, spending decomposition.
 - `operator_input_bill`: operator input bill equals revenue at unit-cost
   price; profit zero (`zero_profits`). No rent leg in the deduction.
 - `no_double_deduction`: deducting both forms understates net output by
-  exactly `rc` (strict when `rc > 0`) — goods-side analogue of Stage
+  exactly `rc` (strict when `rc > 0`), goods-side analogue of Stage
   1148 `no_double_count`, Stage 1149 `reserve_double_count`.
 - `net_pos_iff`: `0 < Ynet ↔ rc < Y`.
 - `resource_share_iff`: `rc ≤ γ * Y ↔ unitCost w a ≤ rC` when
-  `rc = unitCost w a * C` — Stage 1136 unit cost against Stage 1167
+  `rc = unitCost w a * C`. Stage 1136 unit cost against Stage 1167
   marginal product.
 - `net_pos_of_unitCost_le_rC`: unit cost at most marginal product and
   `γ < 1` give positive net output.
@@ -58,11 +58,11 @@ positivity conditions, spending decomposition.
   `rc > 0`; a budget against gross `Y` overstates consumable output by
   exactly the resource cost, so Stage 1146's consumption path is
   infeasible as stated once compute is productive and resource-using.
-- `witness1168_net_pos_of_unitCost_le_rC` — concrete witness
+- `witness1168_net_pos_of_unitCost_le_rC`, concrete witness
   (`A = K = L = C = 1`, `α = γ = 1/4`, one input price `1`,
   requirement `1/4`, resource cost `1/4`) applying
   `net_pos_of_unitCost_le_rC` by name.
-- `negative1168_dropping_hc` (NEGATIVE) — dropping named hypothesis
+- `negative1168_dropping_hc` (NEGATIVE), dropping named hypothesis
   `hc` (`unitCost w a ≤ rC A α γ K L C`): unit cost and resource
   cost `2` against marginal product `1/4`, net output `-1`.
 

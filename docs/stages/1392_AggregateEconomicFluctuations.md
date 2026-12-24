@@ -9,7 +9,7 @@ capital map, steady state approached from below/above
 shock, shortfall positive exactly in default, ownership
 never defaults (`ShockIncidence`, Stage 807); aggregate
 labour supply monotone in wage, bounded
-(`LabourAggregate`, Stage 1004) — all grep-verified in
+(`LabourAggregate`, Stage 1004), all grep-verified in
 `formal/`, cited whole in `cited_fluctuation_legs_beside_headline`.
 stage integrated in v2.32 only; integrated in v2.32. Neighbouring stages 1390–1391 and 1393–1396
 prose-cited only, not imported.
@@ -18,7 +18,7 @@ prose-cited only, not imported.
 
 General layer: expenditure identity Y=C+I+G every period;
 log-deviation production split with capital share α and
-Solow residual. Restricted layer: `MacroFluctuation` —
+Solow residual. Restricted layer: `MacroFluctuation`,
 persistence ρ, shock, shock variance, consumption
 response, accelerator κ, Okun coefficient, natural
 unemployment, discount factor β, hand-to-mouth share h,

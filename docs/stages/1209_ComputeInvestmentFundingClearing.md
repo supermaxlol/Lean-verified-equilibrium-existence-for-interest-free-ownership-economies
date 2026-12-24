@@ -1,4 +1,4 @@
-# Stage 1209 — Compute investment funding clearing
+# Stage 1209: Compute investment funding clearing
 
 Module: `formal/ComputeInvestmentFundingClearing.lean`
 Namespace: `ComputeInvestmentFundingClearing`
@@ -41,8 +41,8 @@ stationary regression, maximal solvent investment.
   terms, saving, retained cash, and the Stage 1173 `Funding` identity
   joining them. No external-funds term.
 - `funding_split_of_supplied_funds`: under either supplied priority a clearing
-  split exists — priority leg at its desired level, other leg residual
-  claimant on saving plus retained cash — with the Stage 1207 market
+  split exists, priority leg at its desired level, other leg residual
+  claimant on saving plus retained cash, with the Stage 1207 market
   clearing (`subscribed = sought`), Stage 1208 proceeds inside
   subscriber cash (`proceeds_le_cash`), and an interior portfolio
   optimum at return equalisation (Stage 1182 `portfolio_optimal`).

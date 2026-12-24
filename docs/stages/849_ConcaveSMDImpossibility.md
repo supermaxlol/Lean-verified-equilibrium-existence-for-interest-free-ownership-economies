@@ -1,8 +1,8 @@
-# Stage 849 — ConcaveSMDImpossibility (exact concave decomposition fails for continuous non-Lipschitz excess demand)
+# Stage 849: ConcaveSMDImpossibility (exact concave decomposition fails for continuous non-Lipschitz excess demand)
 
-Status: NEGATIVE (the formal header carries no explicit status label — mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded)
+Status: NEGATIVE (the formal header carries no explicit status label, mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded)
 
-File: [`formal/ConcaveSMDImpossibility.lean`](../../formal/ConcaveSMDImpossibility.lean) (7 audited declarations; imports ConcaveRevealed). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
+File: [`formal/ConcaveSMDImpossibility.lean`](../../formal/ConcaveSMDImpossibility.lean) (7 audited declarations; imports ConcaveRevealed). Status: **not compiled in this backfill round**, no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
 
 ## Why this stage
 
@@ -39,4 +39,4 @@ decomposition remained open. This stage resolves the question **negatively and u
 
 ## Witness and NEGATIVE (backfill)
 
-A concrete NEGATIVE was already present in the formal file — the headline `non_lipschitz_no_concave_decomp` itself is the negative resolution of Finding 89 — and there is no separate `Witness849` module, but no concrete witness applying a headline theorem was present, so the missing witness was added. `non_lipschitz_no_concave_decomp_witness` applies `non_lipschitz_no_concave_decomp` by name at `ε = 1 / 4`, exporting the full conclusion: `zWave` is continuous, Walrasian and bounded by `2` on the `1 / 4`-interior of the price cap, yet admits no finite concave decomposition.
+A concrete NEGATIVE was already present in the formal file, the headline `non_lipschitz_no_concave_decomp` itself is the negative resolution of Finding 89, and there is no separate `Witness849` module, but no concrete witness applying a headline theorem was present, so the missing witness was added. `non_lipschitz_no_concave_decomp_witness` applies `non_lipschitz_no_concave_decomp` by name at `ε = 1 / 4`, exporting the full conclusion: `zWave` is continuous, Walrasian and bounded by `2` on the `1 / 4`-interior of the price cap, yet admits no finite concave decomposition.

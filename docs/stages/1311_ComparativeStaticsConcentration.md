@@ -1,4 +1,4 @@
-# Stage 1311: Comparative statics — concentration
+# Stage 1311: Comparative statics: concentration
 
 **Label: PARTIAL.** The sign is proved as stated for the
 two-holder return-weighted successor; the many-holder path and
@@ -10,7 +10,7 @@ rate formation are Stage 1297's content, not claimed here.
   return-weighted lender share, gap `g = Rd - Rg`. Weakly
   increasing in the gap (`lenderShare_mono_gap`), strictly for
   interior initial share (`lenderShare_strict_gap`), unchanged
-  at gap zero (`lenderShare_zero_gap` — the gap, not the debt
+  at gap zero (`lenderShare_zero_gap`, the gap, not the debt
   contract's existence, concentrates).
 - `topShare_mono_gap`: with lender initially at least half, the
   Stage 1309 top-share observable of the successor vector
@@ -19,7 +19,7 @@ rate formation are Stage 1297's content, not claimed here.
   share tends to one (limit leg). Zero gap: constant path.
 - `floor_caps_static`: a maintained share floor caps the
   top-share observable at `1 - (card I - 1) * f` whatever the
-  gap (Stage 1262 `floor_bounds_top` cited) — the static is
+  gap (Stage 1262 `floor_bounds_top` cited), the static is
   truncated by the floor; positive floor and limit leg are
   incompatible regimes, stated not resolved.
 - `observable_topShare_mono_gap`, `concentration_prediction`:

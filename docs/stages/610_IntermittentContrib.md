@@ -1,6 +1,6 @@
-# Stage 610 — IntermittentContrib
+# Stage 610: IntermittentContrib
 
-Status: PROVED
+Status: PARTIAL. Unbounded gaps between contributions are not treated.
 
 File: [`formal/IntermittentContrib.lean`](../../formal/IntermittentContrib.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx). Witness/NEGATIVE backfill below adds 2 further `#print axioms` lines (5 in source); those two audits and any new linter warnings are pending CI verification, not yet clean.
 

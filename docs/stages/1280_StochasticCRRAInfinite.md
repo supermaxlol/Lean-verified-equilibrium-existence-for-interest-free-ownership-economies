@@ -15,30 +15,30 @@ existence, and the two claims must not be confused.
 
 ## Declarations (10)
 
-- `InfiniteEquilibrium` — dated price/excess paths, simplex,
+- `InfiniteEquilibrium`, dated price/excess paths, simplex,
   excess selection, nonpositivity, floor-regime split per date;
   no terminal field.
-- `finite_family_coherence` — fixed per-date selection (Stage
+- `finite_family_coherence`, fixed per-date selection (Stage
   1278 existence) assembles into one infinite path; horizon
   restrictions agree at common dates.
-- `stochastic_infinite_exists` (main) — per-date validity plus
+- `stochastic_infinite_exists` (main), per-date validity plus
   uniform-in-date cap/endowment bounds give an infinite
   equilibrium with prices in `[0,1]` and excess uniformly bounded
   by `2 * card I * B`. Uniformity is spent on the bound, named.
-- `diagonal_subsequence` — uniformly bounded paths have a
+- `diagonal_subsequence`, uniformly bounded paths have a
   subsequence converging at every date (product compactness).
-- `clearing_preserved_under_limit` — Stage 1278 closed graph:
+- `clearing_preserved_under_limit`. Stage 1278 closed graph:
   limits of clearing pairs clear at a fixed economy.
-- `transversality_leg` — bounded positions discounted at rate in
+- `transversality_leg`, bounded positions discounted at rate in
   `[0,1)` vanish (Stage 1272 squeeze, dated form).
-- NEGATIVE `horizon_dependence_breaks_coherence` — two distinct
+- NEGATIVE `horizon_dependence_breaks_coherence`, two distinct
   demand selections at one clearing price (Stage 1278
   `existence_not_uniqueness`); horizon-parity selection alternates,
   coherence fails. Coherence has content.
 - NEGATIVE `limit_not_stationary` -- the capital path `K t = t` is unrelated to the equilibrium in `limit_not_stationary`. It does not show that the equilibrium clears along that path. No stationary law is manufactured.
-- `finite_regression` — restriction to dates `≤ T` is Stage
+- `finite_regression`, restriction to dates `≤ T` is Stage
   1278-form clearing at each date; selection non-uniqueness named.
-- `infinite_witness` — non-vacuity: Stage 1278 witness economy
+- `infinite_witness`, non-vacuity: Stage 1278 witness economy
   every date, `B = 5` checked with numbers, explicit constant
   clearing path, excess exactly zero; all main-theorem hypotheses
   discharged.

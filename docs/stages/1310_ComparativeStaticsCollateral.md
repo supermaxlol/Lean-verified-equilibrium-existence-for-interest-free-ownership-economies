@@ -1,4 +1,4 @@
-# Stage 1310: Comparative statics — collateral
+# Stage 1310: Comparative statics: collateral
 
 **Label: PARTIAL** (sign proved as stated; one operator, one
 date, output and amount sought held fixed).
@@ -44,7 +44,7 @@ the module header, not hidden.
 `static_not_identification`: R1 investment at shares
 `1/4, 1/2, 3/4` (own 0, land 1, sought 1) equals
 leakage-adjusted R0 investment at audit rates
-`1/16, 1/8, 3/16`, price 1, fine 4 — all below the deterrence
+`1/16, 1/8, 3/16`, price 1, fine 4, all below the deterrence
 bound `a ≥ 1/4`, false reports pay (Stage 1143
 `underaudit_profits` cited). Same signed pattern, two regimes;
 sign alone does not identify. Anticipates Stage 1313. The

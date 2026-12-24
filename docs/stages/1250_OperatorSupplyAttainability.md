@@ -1,4 +1,4 @@
-# Stage 1250: OperatorSupplyAttainability — supply attainability in the slack regime
+# Stage 1250: OperatorSupplyAttainability: supply attainability in the slack regime
 
 **Status: PARTIAL.** Wave 11 eliminates Stage 1244's supplied
 `DateConsistency` clause by clause. This stage closes the
@@ -24,7 +24,7 @@ attainability is derived under a named capacity-adequacy condition.
   `s.Kc / card J`. This is an aggregate capacity definition, not a
   claim that the register distributes serviceable hardware equally.
 - `operatorDataOf`: operator data derived from parameters, state
-  and a compute quantity — equal-split capacities, common unit
+  and a compute quantity, equal-split capacities, common unit
   cost, common requirements and input prices, input supply exactly
   covering the quantity.
 - `supplyInterval`: the exact aggregate supply interval at a price,
@@ -71,7 +71,7 @@ attainability is derived under a named capacity-adequacy condition.
   and finite-operator Nash capacity
   `M * (card J - 1) / (card J * (c + u))` (Stage 1161), strictly
   below the long-run total, are cited as steady-state comparisons
-  at supplied spending and holding charge — not per-date
+  at supplied spending and holding charge, not per-date
   attainability at a predetermined stock. The slack price is
   operating unit cost only; the holding/replacement charge is not
   in it.

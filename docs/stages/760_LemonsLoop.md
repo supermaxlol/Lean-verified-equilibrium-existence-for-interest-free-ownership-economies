@@ -1,4 +1,4 @@
-# Stage 760 — LemonsLoop
+# Stage 760: LemonsLoop
 
 Status: PROVED
 

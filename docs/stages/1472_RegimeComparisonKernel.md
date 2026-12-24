@@ -1,4 +1,4 @@
-# Stage 1472 — RegimeComparisonKernel
+# Stage 1472: RegimeComparisonKernel
 
 # Regime comparison kernel (Stage 1472)
 

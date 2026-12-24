@@ -1,7 +1,7 @@
 # Stage 1356: Distributional incidence and loss allocation
 
 **Status: PARTIAL.** Milestone 8 (distribution and welfare).
-Map row: covered — 1201 incidence exhaustion, 1214 priority,
+Map row: covered. 1201 incidence exhaustion, 1214 priority,
 draft 1296 regime incidence; cite, canonical port only. This
 stage therefore rebuilds nothing: it audits coverage against the
 landed modules, joins the cited legs at one package tuple, and
@@ -45,10 +45,10 @@ legs is the remaining port work once 1296 lands.
 exhausting it (Stage 1201 `Exhausts`), ownership shares summing
 to one, a buffer (reserve or equity cushion), a Stage 1214
 `Waterfall` (receipts; supplier, replacement, owner dues), and a
-receipts process. Ported quantities — total/expected incidence,
+receipts process. Ported quantities, total/expected incidence,
 equity and capped legs, first/residual bearer legs, total dues,
 waterfall shortfall, leg incidence, three payments, three
-shortfalls — are defined from the landed definitions and
+shortfalls, are defined from the landed definitions and
 identified with them in `ported_quantities_identified`.
 
 ## Headline
@@ -79,10 +79,10 @@ lack), `equal_expected_not_equal_risk_NEGATIVE` (1201: flat
 `1,1` beats spread `0,2` under every strictly concave utility
 at equal mean incidence).
 
-Derived glue: `not_all_shielded_NEGATIVE` — with positive
+Derived glue: `not_all_shielded_NEGATIVE`, with positive
 loss the classes cannot all bear zero, nor all bear a
 nonpositive amount; some class bears a positive amount in
-every state. `buffer_cannot_shield_all_NEGATIVE` — once the
+every state. `buffer_cannot_shield_all_NEGATIVE`, once the
 loss exceeds the buffer, the residual bearer bears exactly
 loss minus buffer, positively; no buffer shields everyone
 from a loss larger than itself.
@@ -127,12 +127,12 @@ no number about a real economy.
 No local compile is possible; CI compiles the integrated library, and
 this stage is integrated until integration. Main risks, in
 order: (1) the `cited_*` restatements must match landed
-signatures exactly — names and binders were grep-verified
+signatures exactly, names and binders were grep-verified
 against `formal/` and section-implicit arguments supplied by
 name, but only the compiler confirms the match; (2) definitional
 unfolding in `package_waterfall`, `headline_joined` and the
 NEGATIVE restatements, where ported definitions must reduce to
-the landed forms under `exact`; (3) witness computations —
+the landed forms under `exact`; (3) witness computations,
 `Fin.sum_univ_three`/`Fin.sum_univ_two`, `fin_cases` and
 `norm_num` on `Fin` literal equalities in the incidence and
 share functions; (4) transitive imports for the wage, rationing

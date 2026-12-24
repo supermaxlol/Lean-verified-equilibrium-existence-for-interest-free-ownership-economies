@@ -1,4 +1,4 @@
-# Stage 1445 — PostWageInfiniteReproduction
+# Stage 1445: PostWageInfiniteReproduction
 
 # Post-wage infinite reproduction (Stage 1445)
 

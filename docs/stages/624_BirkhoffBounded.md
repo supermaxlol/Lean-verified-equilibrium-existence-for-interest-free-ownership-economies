@@ -1,4 +1,4 @@
-# Stage 624 — BirkhoffBounded
+# Stage 624: BirkhoffBounded
 
 Status: PARTIAL
 

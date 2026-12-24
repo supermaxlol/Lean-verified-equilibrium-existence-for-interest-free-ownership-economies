@@ -10,7 +10,7 @@ smaller of pool and claims (`FinancingClaims.par_trilemma`,
 capacity reaching largest claim (`ReserveChoice.covers_iff`,
 829); least foreign share, home-retained surplus, net
 foreign-exchange condition (`ImportedCapital.share_star`,
-`home_retained`, `nfx_pos_iff`, 814) — grep-verified in
+`home_retained`, `nfx_pos_iff`, 814), grep-verified in
 `formal/`. stage integrated in v2.32 only; integrated in v2.32, no repo
 edits or commits. Neighbours 1402–1404, 1406 prose-cited
 only, not imported.
@@ -22,7 +22,7 @@ transfers, liabilities, reserves, flows in foreign currency;
 home income/revenue in home currency; nominal rate home per
 foreign, stressed rate a second stated rate. Recovery,
 blocked, haircut, rollover, guarantee-call shares are stated
-fractions of stated amounts; no interest-bearing claim —
+fractions of stated amounts; no interest-bearing claim,
 claims due, amounts paid, shares, limits, reserves,
 conversion at stated rates.
 
@@ -136,7 +136,7 @@ contagion; claim-stock dynamics; ownership behind the claim
 no real numbers.
 
 CI risk: stage integrated, integrated in v2.32; no local Lean
-toolchain claim — first full check is integration build +
+toolchain claim, first full check is integration build +
 axiom harvest. Main risks: `min_le_left`/`min_le_right`/
 `min_eq_left`/`min_eq_right`/`min_le_min` forms in transfer
 restriction; `nlinarith` on burden rise and share bounds;
@@ -166,7 +166,7 @@ Composition OPEN: `cited_risk_legs_beside_headline` states imported legs beside 
 
 - Pair already present, no formal edit this round: `witness_concrete`
   plus `headline_witness`, which applies `sovereign_and_currency_risk`
-  by name at `witnessSystem` — precisely, its blocked-share leg
+  by name at `witnessSystem`, precisely, its blocked-share leg
   (`.2.2.1`): `0 < transferRequestedForeign` and `blockedShare < 1`
   are the stated conjuncts, and the last leg is that leg's positive
   net-transfer conclusion. The headline has no single top-level

@@ -1,4 +1,4 @@
-# Stage 893 — EqualPatienceN (equal patience with any number of households)
+# Stage 893: EqualPatienceN (equal patience with any number of households)
 
 Status: PROVED
 

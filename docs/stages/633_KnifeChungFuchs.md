@@ -1,6 +1,6 @@
-# Stage 633 — KnifeChungFuchs
+# Stage 633: KnifeChungFuchs
 
-Status: PARTIAL (aligned to the `formal/KnifeChungFuchs.lean` file header; this note previously said PROVED — label mismatch flagged)
+Status: PARTIAL (aligned to the `formal/KnifeChungFuchs.lean` file header; this note previously said PROVED, label mismatch flagged)
 
 File: [`formal/KnifeChungFuchs.lean`](../../formal/KnifeChungFuchs.lean). Axiom audits: 5 qualified `#print axioms` (`KnifeChungFuchs.sum_infinite`, `KnifeChungFuchs.chung_fuchs`, `KnifeChungFuchs.dichotomy`, `KnifeChungFuchs.chung_fuchs_witness`, `KnifeChungFuchs.chung_fuchs_h0_drop_NEGATIVE`); `evidence/axioms/KnifeChungFuchs.txt` records only `propext`, `Classical.choice`, `Quot.sound` for the first three, no `sorryAx`. The two witness/NEGATIVE audits are not yet recorded there: no compile was run in the backfill round.
 

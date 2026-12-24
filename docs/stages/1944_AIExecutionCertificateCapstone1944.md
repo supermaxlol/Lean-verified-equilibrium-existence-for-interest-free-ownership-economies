@@ -1,4 +1,4 @@
-# Stage 1944 — AIExecutionCertificateCapstone1944
+# Stage 1944: AIExecutionCertificateCapstone1944
 
 Module: `AIExecutionCertificateCapstone1944.lean` (rebuild1937-1944, Wave VIII). Label: **PARTIAL**
 (conditional; in-model legs proved, gaps in fields 5/8/12). Counts
@@ -38,11 +38,11 @@ runtime compiler/posthoc online/certificate; assurance chain separate).
 2. Ontologies and relation: VerifiableAI Wave VIII ontology joining
    Wave VI execution (1921-1928), Wave VII evidence (1929-1936) and
    Wave I provenance (1885, via 1929) by import,
-   `UNVERSIONED — registry debt` (no registry identifier invented).
+   `UNVERSIONED, registry debt` (no registry identifier invented).
    Relation: composition on one canonical path (field 11); ontologies
    bridged by named theorems, not identified. Assurance levels are
    distinct constructors/legs, never identified.
-3. Context: none specified — abstract small model. No claim about any
+3. Context: none specified, abstract small model. No claim about any
    real AI system, training run, benchmark, router, sampler, compiler
    or deployment may be drawn.
 4. Definitions: load-bearing definitions in Built above;
@@ -63,7 +63,7 @@ runtime compiler/posthoc online/certificate; assurance chain separate).
    reality; stage stays PARTIAL. Missing derivations: concrete ZK system, hiding commitments, deployment, truth OPEN; credential/rule/decision join composed at 1936 and inherited.
 9. Witness: witness_1944: one path model (10,1), nonce 77, value 5, seed 42 throughout. Single canonical path by design (common-path
    requirement); heterogeneity not claimed.
-10. NEGATIVEs: (a) dropped-leg — certificate_not_assurance_not_truth_NEGATIVE: all verification legs hold yet chain incomplete, human review, claim 5 != correct 6; 1928 execution_not_truth_NEGATIVE composed. No declared field silently
+10. NEGATIVEs: (a) dropped-leg, certificate_not_assurance_not_truth_NEGATIVE: all verification legs hold yet chain incomplete, human review, claim 5 != correct 6; 1928 execution_not_truth_NEGATIVE composed. No declared field silently
     inert; every load-bearing field is shown or its residue stated.
 11. Composition and imports: 1936 evidenceGroundedOutputCapstone1936_PARTIAL.1 (Theorem C via 1928); 1937-1943 every leg; canonicalCertificate evidence legs. Method: manual proof-term reading
     plus scoped compile under shared lock queued behind Wave VII,
@@ -85,7 +85,7 @@ runtime compiler/posthoc online/certificate; assurance chain separate).
     four tests re-run; decision record: Wave VIII rebuild follows
     recovered governing plan; reversal criterion is governing-plan
     change by shehzad.
-16. Empirical claim made: none — no empirical claim made. No training,
+16. Empirical claim made: none, no empirical claim made. No training,
     evaluation, routing, sampling, compiler or latency behaviour
     measured.
 17. Representational-adequacy requirements: adequacy would require
@@ -94,7 +94,7 @@ runtime compiler/posthoc online/certificate; assurance chain separate).
     and timing measurements showing the named distinctions; revision
     trigger is evidence a stage distinction cannot represent a real
     assurance state. No falsifier invented for in-model results.
-18. Changed statements: programme-level restatement — Wave VIII follows
+18. Changed statements: programme-level restatement. Wave VIII follows
     the recovered-plan objectives; label PARTIAL, no upgrade.
     Baseline 2026-12-19.
 

@@ -1,4 +1,4 @@
-# Stage 767 — KernelSplit: Incomplete markets: no common pricing kernel (NEGATIVE)
+# Stage 767: KernelSplit: Incomplete markets: no common pricing kernel (NEGATIVE)
 
 Status: NEGATIVE
 

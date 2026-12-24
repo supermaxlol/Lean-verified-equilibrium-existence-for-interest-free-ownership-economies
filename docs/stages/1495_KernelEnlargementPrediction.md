@@ -1,4 +1,4 @@
-# Stage 1495 — KernelEnlargementPrediction
+# Stage 1495: KernelEnlargementPrediction
 
 # Redesign to kernel enlargement prediction (Stage 1495)
 

@@ -16,7 +16,7 @@ separates holders by share gap
 `herfindahl_le_one`, 1083); disjoint coalitions not both
 decisive at quota ≥ 1/2, single-holder decisive condition,
 complement weight bound (`VotingPower.quota_proper`,
-`single_decisive_iff`, `complement_blocks`, 1081) —
+`single_decisive_iff`, `complement_blocks`, 1081),
 grep-verified in `formal/`. stage integrated in v2.32 only; not
 integrated. Neighbours 1410,
 1411, 1413–1416 prose-cited only, not imported. **No
@@ -80,7 +80,7 @@ control; higher amendment quota ≠ stability/legitimacy.
   unchanged (`mul_div_mul_left`); per-capita·population
   = output.
 - `comparative_constitutional_economics` (headline):
-  under floor/quota/cover conditions — broad floor
+  under floor/quota/cover conditions, broad floor
   higher, pool + blocking threshold lower, claims
   covered, output + broad income gap forms, surplus
   difference = claims reduction.
@@ -152,7 +152,7 @@ amendment dynamics; causal attribution; join to landed
 GE; no real numbers.
 
 CI risk: stage integrated, integrated in v2.32; no local Lean
-toolchain claim — first full check is integration build +
+toolchain claim, first full check is integration build +
 axiom harvest. Main risks: `GovernanceComparison.mix`
 citations with implicit `{ι}`/`[Fintype ι]`/`[Nonempty ι]`
 and `@`-explicit instances; `CaptureConcentration`

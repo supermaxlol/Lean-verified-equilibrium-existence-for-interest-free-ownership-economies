@@ -1,4 +1,4 @@
-# Stage 1274 — IntegratedConvergence
+# Stage 1274: IntegratedConvergence
 
 **Label: PARTIAL.** Convergence to the Stage 1273 stationary
 projection from a named basin, with geometric rate and limit
@@ -19,31 +19,31 @@ basin.
 
 ## Declarations (10)
 
-- `reducedMap` — definition above, unfolded in header.
-- `gap_tendsto` — gap contraction at rate `q < 1` implies
+- `reducedMap`, definition above, unfolded in header.
+- `gap_tendsto`, gap contraction at rate `q < 1` implies
   convergence with bound `q ^ t * |v 0 - L|` (squeeze).
-- `Basin` — structure: path, selections, allocation rule, rate,
+- `Basin`, structure: path, selections, allocation rule, rate,
   domain membership, per-date regime, derived steps, reduced-map
   following, allocation fixing the stationary stock, monotonicity,
   crossing both ways, continuity, contraction, positivity, gap
   clauses for compute stock / shares / hours / serviceable / cash /
   reserve / derived labour, eventual constancy of constitution and
   access. Each field own line and type.
-- `reducedMap_fix` — stationary stock is a fixed point.
-- `integrated_converges` (headline) — componentwise convergence of
+- `reducedMap_fix`, stationary stock is a fixed point.
+- `integrated_converges` (headline), componentwise convergence of
   the Stage 1273 projection plus derived labour; goods capital via
   Stage 999 `RamseyConverge.converge`, other components via
   `gap_tendsto`, governance via eventual constancy.
-- `convergence_rate` — basin geometric bound; decoupled exact rates
+- `convergence_rate`, basin geometric bound; decoupled exact rates
   cited (Stage 1185 `goods_log_gap`, Stage 1162 `gap_multiplier`).
-- `limit_identified` — convergent reduced path limits at a fixed
+- `limit_identified`, convergent reduced path limits at a fixed
   point, hence at the stationary stock under crossing.
-- `clearing_not_convergence_integrated` (NEGATIVE) — Stage 1185
+- `clearing_not_convergence_integrated` (NEGATIVE). Stage 1185
   `clearing_not_stability` transported: dated recursion holds,
   two-cycle, no convergence at gain `γ = 2 - δc`.
-- `convergence_regressions` — Stage 1131 `converges` (full
+- `convergence_regressions`. Stage 1131 `converges` (full
   depreciation log leg) and Stage 1185 `stability_region`.
-- `convergence_witness` (non-vacuity) — Stage 1273 stationary
+- `convergence_witness` (non-vacuity). Stage 1273 stationary
   instance, constant path, `alloc = par.δ`, `q = 1 - par.δ`; every
   basin clause verified, first reduced iterate computed
   (`reducedMap par B.alloc 1 = 1`), headline convergence concluded.

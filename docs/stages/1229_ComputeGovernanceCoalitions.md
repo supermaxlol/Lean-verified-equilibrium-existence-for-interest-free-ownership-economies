@@ -30,7 +30,7 @@ the concentration link, and the Stage 863 core boundary.
   form an antichain; singleton minimal winning iff holder above quota
   (`single_decisive_iff`), who then decides alone
   (`uncapped_dictator`, 1145).
-- `coalition_dynamics`: full sale with a uniquely most patient type —
+- `coalition_dynamics`: full sale with a uniquely most patient type,
   `{i}` eventually decisive at every quota `q < 1`, every coalition
   excluding `i` eventually non-blocking at every `q < 1`
   (`patient_concentration`, 1181). Equal grant: the issuance floor

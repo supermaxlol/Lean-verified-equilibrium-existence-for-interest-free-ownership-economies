@@ -43,7 +43,7 @@ applied. NEGATIVE: `converges_tendsto_NEGATIVE` drops the named hypothesis
 `hσ : 0 < σ` on the same economy with `σ = 0`; the step is then the
 identity, so the path stays at `(1 / 4, 3 / 4)` and does not converge to
 `(1 / 2, 1 / 2)`, although that distribution is still a rest point.
-Composition: OPEN across stages — the file is Mathlib-only and restates
+Composition: OPEN across stages, the file is Mathlib-only and restates
 the stage 357 definitions rather than importing them; inside the file
 `converges_tendsto` is proved from `converges`, `exists_K0` and
 `lam_bounds`. Hollow: the convergence is derived by the headline, not

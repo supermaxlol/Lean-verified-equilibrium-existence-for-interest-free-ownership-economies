@@ -1,4 +1,4 @@
-# Overlap audit — Phase C rebuild Stages 1829–1836
+# Overlap audit: Phase C rebuild Stages 1829–1836
 
 Author: Shehzad Ahmed
 Date: 2026-12-19

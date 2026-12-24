@@ -1,4 +1,4 @@
-# Milestone A1 — StationaryDividendEquilibrium
+# Milestone A1: StationaryDividendEquilibrium
 
 File: `formal/StationaryDividendEquilibrium.lean` (8 audited declarations;
 imports `DividendHours`, `HouseholdSaving`, `ManySaverInvariant`).
@@ -17,15 +17,15 @@ as one integrated theorem and adds the conclusions Stage 1107 did not state:
 uniqueness of the whole tuple, per-household optimality, and the resource
 identity.
 
-- `hoursAt_eq` — bridge lemma: Stage 1106's constant-plan hours at holdings
+- `hoursAt_eq`, bridge lemma: Stage 1106's constant-plan hours at holdings
   `x_i K / μ_i` are exactly Stage 1107's chosen hours on dividend income.
   One rewrite: `(R - 1) a0 = (r - δ) x_i K / μ_i` for `R = 1 - δ + r`.
-- `ratio_eq_ks` — exact replacement alone pins capital per unit of labour:
+- `ratio_eq_ks`, exact replacement alone pins capital per unit of labour:
   at any stationary state with saving share `s > 0`, `K / L = ks A α s δ`
   (Stage 1008). No wage-only type and no labour-supply hypothesis are needed;
   this is the step that makes uniqueness provable without the Stage 1014
   hypotheses, which the dividend economy does not satisfy.
-- `equilibrium_exists_unique` (headline) — under Stage 1107's hypotheses
+- `equilibrium_exists_unique` (headline), under Stage 1107's hypotheses
   (`μ, φ, κ > 0` pointwise, `0 < α < 1`, `0 < A`, `0 < δ < 1`, `0 ≤ lam < 1`,
   `0 < β < 1`, finitely many types, at least one present) there is exactly one
   tuple `(K, L, w, r, γ, ℓ, x, m)` stationary at `s*`, paying dividends as
@@ -37,16 +37,16 @@ identity.
   dividends are written `θ_i L`, then capital, dividends and hours follow.
   Stated as existence plus a uniqueness clause over competing tuples, rather
   than nested `∃!`, so it destructures directly.
-- `household_optimal` — each type's constant plan (keep holdings
+- `household_optimal`, each type's constant plan (keep holdings
   `x_i K / μ_i`, work `ℓ_i` hours) is optimal among all no-borrowing plans
   with the same starting holdings at prices `(1 - δ + r, w)`, in the exact
   utility-limit form of Stage 1106 `constant_plan_optimal`, with the hours
   identified through `hoursAt_eq`.
-- `resources` — weighted consumption plus replacement exhausts output:
+- `resources`, weighted consumption plus replacement exhausts output:
   `∑ i, μ_i (m_i + w ℓ_i) + δ K = Y`. Dividend income aggregates to
   `(r - δ) K` by the simplex, wage income to `w L` by labour clearing, and
   Stage 1106 `aggregate_consumption` with exact replacement closes it.
-- `saving_share_unique` — no saving share other than `s*` is consistent with
+- `saving_share_unique`, no saving share other than `s*` is consistent with
   household choice at a stationary state: a stationary state at share `s > 0`
   satisfying the Euler condition has `s = s*` (Stage 1106 `saving_pinned`).
 
@@ -80,7 +80,7 @@ assembly, and the packaging.
 ## Not claimed
 
 Anything along a transition: saving and hours off the stationary state are
-not derived here. The origin of the ownership split is not derived — it is
+not derived here. The origin of the ownership split is not derived, it is
 the issuance fixed point of the supplied `κ, lam`, unique given them, not
 spread by saving alone (contrast Stages 1129–1130, where saving never spreads
 ownership; the boundary results are milestone A2). A single patience `β` is

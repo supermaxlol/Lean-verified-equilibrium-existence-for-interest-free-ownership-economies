@@ -1,4 +1,4 @@
-# Stage 721 — GreatestProfile
+# Stage 721: GreatestProfile
 
 Status: PARTIAL
 

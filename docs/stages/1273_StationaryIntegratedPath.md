@@ -1,4 +1,4 @@
-# Stage 1273 — StationaryIntegratedPath
+# Stage 1273: StationaryIntegratedPath
 
 **Label: PARTIAL.** Stationary path of the derived-context
 economy in a named regime; identification with Stage 1184

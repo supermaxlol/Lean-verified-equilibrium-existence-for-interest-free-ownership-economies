@@ -1,4 +1,4 @@
-# Stage 1504 — BoundaryCrisisGap
+# Stage 1504: BoundaryCrisisGap
 
 # Boundary crisis gap (Stage 1504)
 

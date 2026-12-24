@@ -1,4 +1,4 @@
-# Stage 1449 — PublicProductiveCapitalRegime
+# Stage 1449: PublicProductiveCapitalRegime
 
 # Public productive capital regime (Stage 1449)
 

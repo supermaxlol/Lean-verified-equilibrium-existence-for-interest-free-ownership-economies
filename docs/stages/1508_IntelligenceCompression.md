@@ -1,4 +1,4 @@
-# Stage 1508 — IntelligenceCompression
+# Stage 1508: IntelligenceCompression
 
 # Intelligence as predictive compression (Stage 1508)
 

@@ -1,4 +1,4 @@
-# Stage 881 — ReciprocalOwnership (issuance rules that respond to the distribution they create)
+# Stage 881: ReciprocalOwnership (issuance rules that respond to the distribution they create)
 
 Status: PROVED
 

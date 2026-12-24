@@ -1,6 +1,6 @@
 # Stage 648: FlatExists. Closes Gap D (strictly quasi-concave version)
 
-Status: PARTIAL (aligned to the `formal/FlatExists.lean` file header; this note previously said PROVED — label mismatch flagged)
+Status: PARTIAL (aligned to the `formal/FlatExists.lean` file header; this note previously said PROVED, label mismatch flagged)
 
 File: [`formal/FlatExists.lean`](../../formal/FlatExists.lean). Axiom audits: 6 qualified `#print axioms` (`FlatExists.flat_strict`, `FlatExists.flat_exists`, `FlatExists.E_compact`, `FlatExists.strict_debreu`, `FlatExists.strict_debreu_witness`, `FlatExists.strict_debreu_hW_drop_NEGATIVE`); `evidence/axioms/FlatExists.txt` records only `propext`, `Classical.choice`, `Quot.sound` for the first 4, no `sorryAx`. The two witness/NEGATIVE audits are not yet recorded there: no compile was run in the backfill round.
 
@@ -30,7 +30,7 @@ File: [`formal/FlatExists.lean`](../../formal/FlatExists.lean). Axiom audits: 6 
 - CLOSED for strictly quasi-concave preferences.
 - OPEN for concave utilities. This variant is not claimed.
 
-Limits (actual): `strict_debreu` assumes `ε > 0` (`hε`), `M ≥ 0` (`hM`), the `ε`-interior `E ε` nonempty (`hne`), Walras' law on `E ε` (`hW`), the bound `|z q k| ≤ M` on `E ε` (`hz`) and continuity of each `z · k` on `E ε` (`hzc`) — continuity of `z` is essential here, unlike stage 637. Gap D is closed for strictly quasi-concave utilities only; concave utilities remain OPEN and are not claimed.
+Limits (actual): `strict_debreu` assumes `ε > 0` (`hε`), `M ≥ 0` (`hM`), the `ε`-interior `E ε` nonempty (`hne`), Walras' law on `E ε` (`hW`), the bound `|z q k| ≤ M` on `E ε` (`hz`) and continuity of each `z · k` on `E ε` (`hzc`), continuity of `z` is essential here, unlike stage 637. Gap D is closed for strictly quasi-concave utilities only; concave utilities remain OPEN and are not claimed.
 
 ## Witness and NEGATIVE
 

@@ -4,11 +4,11 @@
 (1392–1396), Stage 1393: how different ownership and
 financing structures distribute cyclical risk. Landed
 base: one loss under ownership vs debt with identical
-resources — ownership spreads by stakes, debt
+resources, ownership spreads by stakes, debt
 concentrates on the entrepreneur (`ShockSharing`,
 Stage 361); share claims solvent in every state, fixed
 claims default below a threshold and amplify dispersion
-(`SolvencyByConstruction`, Stage 272) — grep-verified in
+(`SolvencyByConstruction`, Stage 272), grep-verified in
 `formal/`, cited whole in `cited_risk_sharing_legs_beside_headline`.
 stage integrated in v2.32 only; integrated in v2.32. Neighbouring stages 1392, 1394–1396
 prose-cited only, not imported.
@@ -16,7 +16,7 @@ prose-cited only, not imported.
 ## Model
 
 One enterprise, two states: boom output, bust output.
-`CycleEconomy` — entrepreneur/outsider stakes E, F,
+`CycleEconomy`, entrepreneur/outsider stakes E, F,
 face claim D, fixed wage w, reserve, consumption floor,
 hybrid weight θ. Four structures at output Y: ownership
 (outsider share s = F/(E+F), payoffs sY and (1−s)Y),
@@ -38,7 +38,7 @@ Reserve need = max (floor − payoff) 0; pooled payoff =
   bust < D < boom ⇒ creditor D−bust, entrepreneur
   boom−D; boom ≤ D ⇒ entrepreneur swing 0, creditor
   whole swing; swings always sum to output swing.
-- `structure_comparison_downturn`: covered regime —
+- `structure_comparison_downturn`: covered regime,
   debt and fixed wage put whole swing on residual
   claimant, none on creditor/workers; ownership
   entrepreneur swing strictly smaller; hybrid swing =
@@ -57,7 +57,7 @@ Reserve need = max (floor − payoff) 0; pooled payoff =
 - `pooling_idiosyncratic_vs_aggregate`: mirror firms
   pooled pay midpoint in both idiosyncratic states
   (swing 0 vs whole swing unpooled); aggregate pooled
-  pays boom in boom, bust in bust — aggregate swing
+  pays boom in boom, bust in bust, aggregate swing
   untouched.
 - `intertemporal_smoothing`: transferring half the
   ownership entrepreneur swing boom→bust equalises
@@ -124,7 +124,7 @@ stabilisation (1395); join to landed GE; no
 real-economy numbers.
 
 CI risk: stage integrated, integrated in v2.32; no local Lean
-toolchain on this host, so no compile claim — first
+toolchain on this host, so no compile claim, first
 full check is integration build + axiom harvest. Main
 risks: `field_simp` share/swing identities;
 `div_lt_div_of_pos_left` signature; `norm_num`
@@ -147,7 +147,7 @@ Composition OPEN: `cited_risk_sharing_legs_beside_headline` states imported legs
 
 Backfill (1390–1394 round): `headline_witness` already
 present (applies `business_cycle_risk_sharing` by
-name); `headline_NEGATIVE` added — drops `hcycle`
+name); `headline_NEGATIVE` added, drops `hcycle`
 (`bustOutput < boomOutput`) in the same witness
 economy with `boomOutput := 30`, where the ownership
 entrepreneur payoff does not rise from bust to boom.

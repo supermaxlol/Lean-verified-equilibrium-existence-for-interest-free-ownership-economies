@@ -1,4 +1,4 @@
-# Stage 806 — ConstitutionEquilibrium (a fund constitution that meets every requirement at once)
+# Stage 806: ConstitutionEquilibrium (a fund constitution that meets every requirement at once)
 
 Status: PROVED
 
@@ -60,7 +60,7 @@ File: [`formal/ConstitutionEquilibrium.lean`](../../formal/ConstitutionEquilibri
   `E = 0`, dropping `constitution_exists`'s named hypothesis `hE` (`0 < E`); the
   closed-form cap is `kh 0 4 = 0`, so the `0 < kh E T` component fails.
 - Qualified `#print axioms` lines for both declarations were added.
-- Label alignment: **mismatch flagged** — this note says PROVED, but the formal header
+- Label alignment: **mismatch flagged**, this note says PROVED, but the formal header
   carries no Status label to align it to, so the note label is retained only as flagged,
   not as header-confirmed.
 - Verification honesty: these backfill additions are **not compiled** (no local build run

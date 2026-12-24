@@ -1,4 +1,4 @@
-# Stage B3: EscReplacementAndDistribution — reserve first, owners last
+# Stage B3: EscReplacementAndDistribution: reserve first, owners last
 
 **Status: PARTIAL.** The milestone theorem is closed under its stated hypotheses,
 but prices, metering, admission, the reserve policy shape and ownership shares are
@@ -15,7 +15,7 @@ reserve before owners are paid, replacement capex is the money value of Stage
 reserve obligation and the buffer for later bills.
 
 The reserve policy is a stated rule, not an optimisation. `topUp` is the top-up
-shape — earmark the smaller of available free cash and the uncovered obligation —
+shape, earmark the smaller of available free cash and the uncovered obligation,
 and `ReserveFirst` is the exact-obligation form used in the headline: each date
 the reserve is earmarked exactly the required replacement spend, draws pay exactly
 capex, capex is exactly that spend, and no finance arrives after construction.
@@ -59,7 +59,7 @@ capex, capex is exactly that spend, and no finance arrives after construction.
   policy, investment meeting the requirement and the cumulative receipts condition
   give solvency, maintained capacity, a non-negative reserve, distributions only
   from free cash by share, and financeability exactly when construction, outside
-  option and buffer fit inside subscriptions — which, solvency being proved, they
+  option and buffer fit inside subscriptions, which, solvency being proved, they
   do. Composition of B1–B3 with Stages 1140 and 1144.
 
 ## Built on
@@ -79,7 +79,7 @@ Governance choice of price, penalty or fee (Stage 1145), optimising the reserve
 policy, unequal-patience dynamics, stochastic receipts, multi-buyer books, or any
 number about a real economy. The exact-obligation `ReserveFirst` form is the
 policy hypothesis; the `topUp` rule shape is proved bounded but the headline is
-not stated for every top-up path — a reserve that can only earmark what free cash
+not stated for every top-up path, a reserve that can only earmark what free cash
 allows needs the cumulative condition to bind date by date, which is what the
 headline assumes.
 

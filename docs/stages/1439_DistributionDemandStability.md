@@ -1,4 +1,4 @@
-# Stage 1439 — DistributionDemandStability
+# Stage 1439: DistributionDemandStability
 
 # Distribution and demand stability (Stage 1439)
 

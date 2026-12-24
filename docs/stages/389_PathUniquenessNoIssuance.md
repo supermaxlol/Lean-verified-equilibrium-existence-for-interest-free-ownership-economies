@@ -35,7 +35,7 @@ named hypothesis `hx0 : ∀ h, 0 ≤ x0 h` with signed starting holdings
 `![69 / 4, -183 / 16]`; returns `1` and `32` are then both equilibria,
 so uniqueness fails. The witness is at horizon one; it does not by
 itself exhibit the every-horizon content. Composition: OPEN across
-stages — the file is Mathlib-only and restates the stage 364
+stages, the file is Mathlib-only and restates the stage 364
 definitions rather than importing them. Hollow: the second
 equilibrium is arbitrary and its equality with the explicit one is
 derived, not supplied.

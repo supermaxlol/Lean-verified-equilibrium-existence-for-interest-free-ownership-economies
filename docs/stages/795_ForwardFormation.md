@@ -1,4 +1,4 @@
-# Stage 795 — ForwardFormation (forward-looking formation (infinite-horizon fixed point))
+# Stage 795: ForwardFormation (forward-looking formation (infinite-horizon fixed point))
 
 Status: PARTIAL
 
@@ -66,7 +66,7 @@ A forward-looking equilibrium (`Forward`) is `(V, q, a)` such that:
   `2`, dropping `pv_mem`'s named hypothesis `hd` (bound `d t a s ≤ D = 1`); present value
   `4` lies outside the box bound `2`.
 - Qualified `#print axioms` lines for both declarations were added.
-- Label alignment: **mismatch flagged** — this note says PARTIAL, but the formal header carries
+- Label alignment: **mismatch flagged**, this note says PARTIAL, but the formal header carries
   no Status label to align it to, so the note label is retained only as flagged, not as
   header-confirmed.
 - Verification honesty: these backfill additions are **not compiled** (no local build run for

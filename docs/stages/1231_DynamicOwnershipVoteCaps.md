@@ -64,7 +64,7 @@ objects throughout.
   (`CycleGovernance.capped_total_le_one`), and `equalVote` is
   `1 / card`.
 - `splitting_evades_cap`: a holder above the cap split over `n`
-  identities carries capped weight exactly `min (x i) (n * κ)` —
+  identities carries capped weight exactly `min (x i) (n * κ)`,
   full uncapped weight once `n * κ ≥ x i`, strictly increasing in
   `n` below that threshold. A cap without identity cost is a tax
   on honesty. The identity assignment is supplied.

@@ -3,7 +3,7 @@
 **Status: PARTIAL.** Roadmap 1367–1416, Milestone 12:
 inheritance, transfers, intergenerational capital
 accumulation, wealth distribution. Landed base has pieces in
-isolation — `Inheritance.division_vanishes`,
+isolation, `Inheritance.division_vanishes`,
 `Inheritance.levy_converges`/`levy_total`/`no_levy_persists`,
 `ControlInheritance.estate_split`/`dynasty_converges`/
 `majority_dissolves` (all grep-verified in `formal/`, cited
@@ -29,7 +29,7 @@ inherited advantage dies, persists or compounds.
 - `affine_reproduction`: affine form; a ≥ 0 under natural
   ranges; monotonicity in inherited wealth (strict if
   a > 0); aggregate heir pool
-  `k·nextWealth W = (1−δ)(1−τ)σ(RW+y) + kT` — division
+  `k·nextWealth W = (1−δ)(1−τ)σ(RW+y) + kT`, division
   redistributes the pool, does not shrink it.
 - `persistence_threshold`: a < 1 ⟺ (1−δ)(1−τ)σR < k;
   a falls with τ, δ, k and rises with R.
@@ -65,17 +65,17 @@ inherited advantage dies, persists or compounds.
 ## NEGATIVE
 
 - `division_alone_NEGATIVE`: equal division alone does not
-  equalise — with y = T = 0 intercept is zero, all dynasties
+  equalise, with y = T = 0 intercept is zero, all dynasties
   scale by same a, ratio and top share exactly preserved
   however many heirs. Needs common additive term, not common
   divisor.
 - `equal_transfers_NEGATIVE`: equal lump-sum transfers do
-  not close the absolute gap — next gap = a × current gap at
+  not close the absolute gap, next gap = a × current gap at
   any transfer level, while steady wealth strictly rises.
   Levels/ratios move; absolute gap answers only to
   persistence or targeted transfers.
 - `persistence_NEGATIVE`: at a ≥ 1 inherited advantage never
-  dies — gap after n generations ≥ initial gap, wealth
+  dies, gap after n generations ≥ initial gap, wealth
   nondecreasing when b ≥ 0, and for a > 1, b > 0 the only
   fixed point is negative wealth. Parameters must move.
 
@@ -110,7 +110,7 @@ saving/bequest response to tax; assortative mating;
 population growth with changing N; GE feedback from
 aggregate capital to R and y; join to landed GE; optimal
 tax/transfer/dilution; empirical calibration. Behavioural
-responses absent by construction — rebate result and
+responses absent by construction, rebate result and
 NEGATIVEs are identities/signs inside the map, not policy
 rankings.
 
@@ -118,7 +118,7 @@ CI risk: stage integrated, integrated in v2.32. A local compile
 was attempted (Lean 4.35.0, Mathlib oleans present;
 `ControlInheritance` built, `Inheritance` still building
 under heavy parallel CPU sharing when this note was
-finalised) — no compile verdict claimed; integration build
+finalised), no compile verdict claimed; integration build
 + axiom harvest are the first full check. Main risks:
 `div_le_div_of_nonneg_left`/`div_lt_div_right` argument
 order; structure-update projections reducing by `rfl`

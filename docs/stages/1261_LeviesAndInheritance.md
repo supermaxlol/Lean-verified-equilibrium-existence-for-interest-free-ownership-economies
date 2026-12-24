@@ -1,4 +1,4 @@
-# Stage 1261 — LeviesAndInheritance
+# Stage 1261: LeviesAndInheritance
 
 **Label: PARTIAL.** Integrated in v2.31, compiled in the library; CI compiles the integrated library. Manifest, lakefile and axiom-log entries follow CI
 confirmation.
@@ -104,7 +104,7 @@ fixed-point dependency (Stage 1277 audit).
   unconditional; uniqueness/convergence below the threshold
   are named open, not claimed.
 - Patience order of the stationary vector is not stated
-  (design: state if proved, else named — named here).
+  (design: state if proved, else named, named here).
 - `inheritance_division_limit` carries `2 ≤ k` explicitly so
   the pure-division leg cites Stage 1086 `division_vanishes`
   verbatim.

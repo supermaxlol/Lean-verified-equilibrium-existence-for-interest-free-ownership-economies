@@ -1,6 +1,6 @@
 # Stage 1353: Heterogeneous household welfare
 
-**Status: PARTIAL.** Milestone 8. Map row: partial — 1178/1181
+**Status: PARTIAL.** Milestone 8. Map row: partial. 1178/1181
 heterogeneity, draft 1299 no-ranking NEGATIVE; gap is welfare
 comparison across types in the canonical economy, with P2
 witnesses. This stage builds the comparison apparatus over a
@@ -39,7 +39,7 @@ by every type.
 ## Results
 
 - `pareto_not_cycle`, `pareto_trans`: Pareto dominance is
-  transitive and never cycles — a partial discipline, not a
+  transitive and never cycles, a partial discipline, not a
   complete ranking.
 - `pareto_implies_weighted_aggregate`: Pareto improvement
   raises every nonnegative-weighted aggregate, strictly when
@@ -52,7 +52,7 @@ by every type.
   baseline at the reform's aggregate (surplus handed to one
   named type; recipient is a choice).
   `potential_pareto_asymmetric`: the compensation test cannot
-  pass in both directions under those hypotheses — no
+  pass in both directions under those hypotheses, no
   Scitovsky reversal in this restricted setting.
 - `pareto_preserves_floor`: weak Pareto moves preserve any
   floor the baseline met.

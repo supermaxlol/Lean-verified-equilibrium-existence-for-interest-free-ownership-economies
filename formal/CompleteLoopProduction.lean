@@ -69,6 +69,11 @@ to 40 at date 1, and the return changes from 2 at date 0.
 Kept: log owners on this core. With CRRA curvature and a changing
 return the saving fraction changes date by date (an Euler path), which
 is not built here; `CompleteLoopCRRA` covers CRRA at a constant return.
+
+**Limit.** Part of the levy goes to nobody. The maintenance action raises four times the administration cost, and one times that cost is used. The whole levy is counted as used up. The rest stays in the institution's budget until a budget cut removes it.
+
+The later tree files close this leak: `CompleteLoopVoteTight` and `CompleteLoopVoteTreeJoin` name every
+use of the levy. `CompleteLoopTreeRange` pays the compute rent to the owners of capital.
 -/
 
 namespace CompleteLoopProduction

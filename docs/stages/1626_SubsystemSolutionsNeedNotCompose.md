@@ -1,4 +1,4 @@
-# Stage 1626 — SubsystemSolutionsNeedNotCompose
+# Stage 1626: SubsystemSolutionsNeedNotCompose
 
 # Subsystem solutions need not compose (Stage 1626)
 

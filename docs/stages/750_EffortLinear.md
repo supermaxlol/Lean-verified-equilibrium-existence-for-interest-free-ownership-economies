@@ -1,6 +1,6 @@
-# Stage 750 — EffortLinear: the 507 valuation is monotone with fixed control, and consistency is degenerate
+# Stage 750: EffortLinear: the 507 valuation is monotone with fixed control, and consistency is degenerate
 
-Status: PROVED (vote-reactive case OPEN in this stage; covered later by 758)
+Status: PARTIAL (fixed-control case proved; vote-reactive case OPEN in this stage, covered later by 758)
 
 File: [`formal/EffortLinear.lean`](../../formal/EffortLinear.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 1 clean audit, no sorryAx).
 
@@ -39,4 +39,4 @@ knife_edge_witness_composition applies val_fixed_iff, val_eq and val_mono on the
 
 ## Witness / NEGATIVE check
 
-Label mismatch flagged and fixed: this note said NEGATIVE while the formal header says PROVED (vote-reactive case OPEN in this stage, covered later by 758); the note label now matches the header, and the degeneracy result remains described as NEGATIVE in the body. The witness/NEGATIVE pair already existed (`knife_edge_witness_composition`, `nonzero_value_not_fixed_off_knife_edge_NEGATIVE`, with qualified `#print axioms` lines), so no formal change was made in this round. No local compile was run in this round and no new axiom-audit output is in evidence here; the compiled status above refers to the pre-existing stage content.
+Label aligned to the file header: PARTIAL (21 Dec relabel; vote-reactive case OPEN in this stage, covered later by 758), and the degeneracy result remains described as NEGATIVE in the body. The witness/NEGATIVE pair already existed (`knife_edge_witness_composition`, `nonzero_value_not_fixed_off_knife_edge_NEGATIVE`, with qualified `#print axioms` lines), so no formal change was made in this round. No local compile was run in this round and no new axiom-audit output is in evidence here; the compiled status above refers to the pre-existing stage content.

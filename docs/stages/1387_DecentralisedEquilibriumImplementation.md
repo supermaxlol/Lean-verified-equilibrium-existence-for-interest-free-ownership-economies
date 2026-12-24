@@ -14,7 +14,7 @@ spanning interest-free contracts implement Arrow–Debreu
 equilibria (`InterestFreeImpl.budget_eq`, `implement`,
 Stage 320); complete-markets log equilibrium is pure
 ownership (`EquityImplementsAD.shares_sum`,
-`equity_equilibrium`, Stage 266) — the last two modules
+`equity_equilibrium`, Stage 266), the last two modules
 grep-verified in `formal/`, cited whole in
 `cited_implementation_legs_beside_headline`; Stages 1002/1119/1026
 prose-cited only. stage integrated in v2.32 only; integrated in v2.32,
@@ -52,7 +52,7 @@ c−e. Symmetric interior class.
   participation) iff p Pigouvian plus the four non-price
   conditions. Each necessary, jointly sufficient.
 - `implementing_price_exists_unique`: exactly one posted
-  price aligns choice with target — Pigouvian; any other
+  price aligns choice with target. Pigouvian; any other
   misses by exact gap; allocation strictly falls in price.
 - `clearing_price_compatibility`: best responses clear Y
   iff price = b−aY/n; that equals Pigouvian iff
@@ -73,7 +73,7 @@ c−e. Symmetric interior class.
 ## NEGATIVE
 
 - `uncorrected_externality_NEGATIVE`: ¬∀-economy
-  implementation — p=c, e=2: response 3 < target 4, loss
+  implementation, p=c, e=2: response 3 < target 4, loss
   exactly 1; e=−2: response 3 > target 2, loss > 0.
 - `price_alone_not_enough_NEGATIVE`: scarce economy posts
   exactly Pigouvian price, response on target (4), yet
@@ -127,7 +127,7 @@ join to Stages 1002/1119/1026 decentralisation; no
 real-economy numbers.
 
 CI risk: stage integrated, integrated in v2.32; no local Lean
-toolchain was available, so no compile claim — integration
+toolchain was available, so no compile claim, integration
 build + axiom harvest are the integrated library build check.
 Main risks: `field_simp`+`ring` quadratic/division
 identities (payoff/surplus completions, gap and loss
@@ -153,7 +153,7 @@ Witness + NEGATIVE pair already present in formal, so no Lean
 change and no separate `Witness1387` module: `headline_witness`
 applies `decentralised_equilibrium_implementation` by name at
 `witnessEconomy` and proves `Implements witnessEconomy`.
-Flag: `headline_NEGATIVE` does not drop a headline binder —
+Flag: `headline_NEGATIVE` does not drop a headline binder,
 the headline's only hypotheses are `ha : 0 < m.curvature` and
 `hn : 0 < m.agentCount`; it drops the Pigouvian-price leg of
 the implementation conditions on the same model
@@ -166,5 +166,5 @@ declarations, 31 qualified `#print axioms` lines, names
 matching in order (stale audit count 29/29 corrected above).
 Label remains PARTIAL in formal and note (decentralised price
 formation and the cited-legs composition OPEN, as above); not
-upgraded. Not compiled in this round — note-only alignment;
+upgraded. Not compiled in this round, note-only alignment;
 CI is the verdict.

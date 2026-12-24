@@ -1,8 +1,8 @@
-# Stage 860 — SupermodularFundCompetition (Topkis/Milgrom–Roberts supermodular games and exact potential games)
+# Stage 860: SupermodularFundCompetition (Topkis/Milgrom–Roberts supermodular games and exact potential games)
 
 Status: PROVED
 
-File: [`formal/SupermodularFundCompetition.lean`](../../formal/SupermodularFundCompetition.lean) (10 audited declarations; imports Mathlib; ported and adapted from `PaperLib.GameTheory.Supermodular.{Basic,SupermodularGame,Topkis}` and `PaperLib.GameTheory.PotentialGame`, The PaperLib contributors, Apache 2.0 license, with competing-fund bridges). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
+File: [`formal/SupermodularFundCompetition.lean`](../../formal/SupermodularFundCompetition.lean) (10 audited declarations; imports Mathlib; ported and adapted from `PaperLib.GameTheory.Supermodular.{Basic,SupermodularGame,Topkis}` and `PaperLib.GameTheory.PotentialGame`, The PaperLib contributors, Apache 2.0 license, with competing-fund bridges). Status: **not compiled in this backfill round**, no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
 
 ## Why this stage
 

@@ -50,7 +50,7 @@ NEGATIVE: `wealth_saving_contraction_NEGATIVE` drops the named hypothesis
 steeply with wealth, `φ z = 1 / 20 + z / 5`, with `A = 1 / 20`,
 `δ = L = 1 / 5`, so `Kmod = 119 / 10`; every other hypothesis holds, but
 both the equal distribution and `(1 / 4, 3 / 4)` are rest points, so
-uniqueness fails. Composition: OPEN across stages — the file is
+uniqueness fails. Composition: OPEN across stages, the file is
 Mathlib-only and restates the stage 365 step rather than importing it;
 inside the file the headline is proved from `T_lip` and `T_maps` with the
 Banach fixed point theorem. Hollow: the rest point, uniqueness, rate and

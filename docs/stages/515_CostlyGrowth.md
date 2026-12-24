@@ -21,4 +21,4 @@ Setting of stage 498 (scale follows total savings, assumed). Stage 505 needed no
 Limits: bounds only, and wide ones; the lower factor ignores the surplus. With common beliefs and saving
 rates the exact factor is in stage 511, which allows start-up costs and binding capacity.
 
-Witness/NEGATIVE (fix pass): `costly_bounds_witness` (`growthWitnessEconomy`, savings `![4]`, `ℓ = ![1/2]`, `lo = ![1]`); `costly_shrinks_hg_drop_NEGATIVE` drops `hg` at `g = 2` with the rate bound retained — totals stay ≥ `4`, so no convergence to `0`. Axiom audits for both added.
+Witness/NEGATIVE (fix pass): `costly_bounds_witness` (`growthWitnessEconomy`, savings `![4]`, `ℓ = ![1/2]`, `lo = ![1]`); `costly_shrinks_hg_drop_NEGATIVE` drops `hg` at `g = 2` with the rate bound retained, totals stay ≥ `4`, so no convergence to `0`. Axiom audits for both added.

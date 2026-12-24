@@ -1,4 +1,4 @@
-# Stage 1444 — PostWageCapitalAccumulation
+# Stage 1444: PostWageCapitalAccumulation
 
 # Post-wage capital accumulation (Stage 1444) -- bridge/interface
 

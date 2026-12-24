@@ -24,6 +24,6 @@ majority voting.
 Limits: one example, not a characterisation; it shows that no general existence theorem holds.
 
 ## Witness/NEGATIVE backfill
-- `no_design_witness`: equal mixture `a = ![1/3, 1/3, 1/3]`; every hypothesis checked and `no_design` applied — some admissible mixture is strictly preferred by two owners.
-- `no_design_NEGATIVE`: named hypothesis `hs` (weights sum to one) dropped at `a = ![10, 10, 10]` (sum `30`); nonnegativity holds and the conclusion fails — every state pays `40` under `a` (value `log 40 > 2` each), while any admissible mixture has value at most `1/2`.
+- `no_design_witness`: equal mixture `a = ![1/3, 1/3, 1/3]`; every hypothesis checked and `no_design` applied, some admissible mixture is strictly preferred by two owners.
+- `no_design_NEGATIVE`: named hypothesis `hs` (weights sum to one) dropped at `a = ![10, 10, 10]` (sum `30`); nonnegativity holds and the conclusion fails, every state pays `40` under `a` (value `log 40 > 2` each), while any admissible mixture has value at most `1/2`.
 - Composition: `no_design` composes `always_beaten` (via `beaten_up`/`beaten_down`/`beaten_zero`/`rotate`, resting on `move_gain`/`common_step`) with `eum`. One example, not a characterisation; label stays NEGATIVE, as above.

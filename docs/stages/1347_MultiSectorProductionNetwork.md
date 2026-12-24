@@ -10,7 +10,7 @@ pass is not a compile verdict for the current file.
 Milestone 7 (general productive economy), target 1347, verdict
 new in the closure map. Base: Stages 1167-1171 single
 compute-augmented production and Stage 1203 network shocks.
-Gap: the multi-sector / intermediate-input model class itself —
+Gap: the multi-sector / intermediate-input model class itself,
 sectors producing gross output from each other's output
 (input-output matrix `A`, where `A i j` is sector `i` output per
 unit of sector `j` gross output) and from primary factors
@@ -78,7 +78,7 @@ draft module is imported; the cone is landed modules only.
   `productive_transpose_one_add_zero` bridging the plain and
   `(1 + 0)`-scaled forms of transposed productivity).
 - `headline_package`: the joined statement at one pair `(x, p)`
-  — feasibility and its uniqueness, gross dominating final
+  : feasibility and its uniqueness, gross dominating final
   demand sector by sector and in total, non-negative prices
   realising the supplied value added and unique in doing so,
   value added at those prices equal to the supplied vector, and

@@ -209,5 +209,5 @@ by name at `witnessEvidence`/`witness_release_ready` (with
 `Witness1366` module. Count corrected against formal: 55
 declarations, 55 qualified `#print axioms` lines (note
 previously said 51). Label remains PARTIAL; not upgraded, no
-release performed or claimed. Not compiled in this round —
+release performed or claimed. Not compiled in this round,
 note-only alignment; CI is the verdict.

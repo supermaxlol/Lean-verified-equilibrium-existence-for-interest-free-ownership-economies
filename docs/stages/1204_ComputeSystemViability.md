@@ -1,4 +1,4 @@
-# Stage 1204 — ComputeSystemViability
+# Stage 1204: ComputeSystemViability
 
 **Status: PARTIAL.** Finite horizon throughout. The kernel is the
 cumulative-criterion kernel for a supplied system net-flow path, not an
@@ -8,9 +8,9 @@ policies generate the supplied budgets and paths is not derived.
 
 ## Objective
 
-Viability of the whole system — a finite family of project budgets
+Viability of the whole system, a finite family of project budgets
 (operators, pool, household-facing legs, as supplied) plus one shared
-reserve, one aggregate capacity path and one clearing condition — in
+reserve, one aggregate capacity path and one clearing condition, in
 the three quantifiers of Stage 1192, with project viability and system
 viability separated in both directions, a finite viability kernel, and
 the Stage 1139 OWRV bridge at system level.
@@ -42,7 +42,7 @@ cumulative prefix deficit of the supplied net flow `f` to horizon `T`.
   aggregate cash under any law. Converses fail by Stage 1192's examples
   embedded unchanged.
 - `project_vs_system`: (a) a two-project system viable over the
-  horizon with one project not viable — aggregate cash absorbs it,
+  horizon with one project not viable, aggregate cash absorbs it,
   which is the pool/reserve mechanism of Stages 1198/1199 entering
   through the supplied budgets; (b) every project law-solvent under a
   law concentrated on the good state, yet aggregate cash negative on
@@ -57,7 +57,7 @@ cumulative prefix deficit of the supplied net flow `f` to horizon `T`.
   aggregate budget gives the explicit bound. "Kernel empty" is stated
   as no state surviving all horizons, since a large reserve defeats
   emptiness at any fixed horizon.
-- `owrv_bridge_system`: constant-parameter case recovers Stage 1139 —
+- `owrv_bridge_system`: constant-parameter case recovers Stage 1139,
   all-horizon viability forces `δ * B ≤ r` and `q * δ * B ≤ g`, the
   constant replacement path is viable when upkeep is paid, the
   inequalities are OWRV kernel non-emptiness (`sustainable_iff`),
@@ -67,7 +67,7 @@ cumulative prefix deficit of the supplied net flow `f` to horizon `T`.
 - `viable_financeable_system`: viability equivalent to clearing,
   floor, reserve integrity, the exact subscription inequality on
   aggregate net flow, and aggregate finance-in identically zero when
-  every project's is — financeable from receipts plus reserve, no
+  every project's is, financeable from receipts plus reserve, no
   external funds hidden in the aggregate. The recognised-receipts leg
   certifying receipts is Stage B2's, cited not restated.
 - `expected_viability_not_viability` (NEGATIVE): positive expected

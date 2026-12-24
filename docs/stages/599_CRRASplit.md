@@ -1,6 +1,6 @@
-# Stage 599 — CRRASplit
+# Stage 599: CRRASplit
 
-Status: PROVED
+Status: PARTIAL. Different γ across households and different beliefs with incomplete markets remain OPEN.
 
 File: [`formal/CRRASplit.lean`](../../formal/CRRASplit.lean). Status: **compiled** (full compile against the repository imports: 0 errors, 3 clean audits, no sorryAx).
 
@@ -36,4 +36,4 @@ share gives `19/2`, so optimality fails at convex utility.
 
 Limits: one project, two states, one household wealth in each.
 Label unchanged: PROVED for the stated result, PARTIAL as programme
-scope — different γ and different beliefs remain OPEN as above.
+scope, different γ and different beliefs remain OPEN as above.

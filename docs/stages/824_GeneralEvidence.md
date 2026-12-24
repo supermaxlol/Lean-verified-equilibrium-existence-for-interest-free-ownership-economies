@@ -1,8 +1,8 @@
-# Stage 824 — GeneralEvidence (the best test exists for any continuous evidence technology)
+# Stage 824: GeneralEvidence (the best test exists for any continuous evidence technology)
 
-Status: PROVED (the formal header carries no explicit status label — mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim)
+Status: PROVED (the formal header carries no explicit status label, mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim)
 
-File: [`formal/GeneralEvidence.lean`](../../formal/GeneralEvidence.lean) (7 theorems; imports WelfareObjective). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for all declarations including the two new ones, but their audit output is not in evidence.
+File: [`formal/GeneralEvidence.lean`](../../formal/GeneralEvidence.lean) (7 theorems; imports WelfareObjective). Status: **not compiled in this backfill round**, no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for all declarations including the two new ones, but their audit output is not in evidence.
 
 ## Setting
 

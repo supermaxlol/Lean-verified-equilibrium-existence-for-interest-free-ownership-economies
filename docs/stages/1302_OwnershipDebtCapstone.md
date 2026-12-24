@@ -44,7 +44,7 @@ leakage leg.
 ## Supplied vs derived
 
 Headline supplied items are the fields of
-`OwnershipDebtAssumptions`; assembly only — no leg is proved here
+`OwnershipDebtAssumptions`; assembly only, no leg is proved here
 that an earlier stage did not prove.
 
 | Item | Status | Field / basis | Source stage |

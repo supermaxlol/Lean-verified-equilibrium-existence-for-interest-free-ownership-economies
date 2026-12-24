@@ -18,7 +18,7 @@ Stage 1256 a governed dated state, Stage 1290 a joint witness
 whose packages remain separate instantiations. No landed tuple
 realises every leg at one set of panel numbers, and this stage
 does not override that record. What it adds is one explicit
-aggregate economy — thirteen supplied fields — carried through
+aggregate economy, thirteen supplied fields, carried through
 every aggregate subsystem at once: income exhaustion, goods
 clearing, saving funding investment, capital reproduction,
 ownership above a floor, no debt, no interest, with the
@@ -76,7 +76,7 @@ tests breaking readiness one shock at a time.
   failures at the same numbers (non-vacuity).
 - Landed panel, cited not re-derived: `landed_worked_example`
   (Stage 1186 `worked_example_wave4`: stationary capital 8,
-  output 16 at its parameters — the numbers the witness is
+  output 16 at its parameters, the numbers the witness is
   aligned to, capital and output only);
   `landed_funding_leg` (Stage 1186 `dynamic_leg` funding
   identity at the case numbers, named section-implicit
@@ -184,6 +184,6 @@ stress tests (e.g. `output_shock_breaks_NEGATIVE`,
 same economy. No separate `Witness1365` module. Count checked
 against formal: 55 declarations, 55 qualified `#print axioms`
 lines. Label remains PARTIAL (canonical-economy join OPEN, as
-above); not upgraded. Not compiled in this round — note-only
+above); not upgraded. Not compiled in this round, note-only
 alignment (stale headline name `end_to_end` corrected to
 `ready_case_field_projection_bundle`); CI is the verdict.

@@ -1,4 +1,4 @@
-# Stage 287 — Mantel utilities: monotone and quasi-concave
+# Stage 287: Mantel utilities: monotone and quasi-concave
 
 Status: PARTIAL
 

@@ -1,8 +1,10 @@
-# Stage 1994 — CulturalNormativePower (Wave V, PARTIAL)
+# Stage 1994: CulturalNormativePower (Wave V, PARTIAL)
+
+**Status: PARTIAL (conditional).** Norm membership proved in-model over a supplied profile; how norms form, whose values they are, and whether they are legitimate are OPEN (normative validity established by no programme, ROIE Section 13). Counts 0/2/10 unchanged. Merged to main; not a tagged release.
 
 Plan confirmation (FULL_PLAN_1961_2040_RECOVERED.md, Wave V
 1993-2000, read verbatim entire with ROIE_SPECIFICATION.md):
-1994 `CulturalNormativePower` — influence over social norms, values, legitimacy and accepted conduct. Wave objective: formalise how power
+1994 `CulturalNormativePower`, influence over social norms, values, legitimacy and accepted conduct. Wave objective: formalise how power
 shapes preferences, beliefs, population capabilities and the
 time horizons available to individuals. Item-by-item: 1993
 agenda/attention, 1994 cultural/normative, 1995
@@ -20,12 +22,12 @@ Part VII: witness/NEGATIVE/composition/hollow per stage.
    population, institution or empirical pathway result.
 2. Ontologies and relation: institutional-access ontology of
    Stages 1813-1880 plus Wave V social/temporal ontology
-   (`UNVERSIONED — registry debt`; seed entry: Wave V
-   social/temporal power over the canonical path) — relation
+   (`UNVERSIONED, registry debt`; seed entry: Wave V
+   social/temporal power over the canonical path), relation
    `composition` (earlier theorems applied inside this stage
    on the same path). No second identity/gate/contract/
    authority ontology (plan Part V).
-3. Context: none specified — abstract model. Consequence: no
+3. Context: none specified, abstract model. Consequence: no
    institutional validity beyond the model's own rules; no
    claim about any real jurisdiction, population or period.
 4. Definitions: load-bearing definitions in the module
@@ -76,7 +78,7 @@ Part VII: witness/NEGATIVE/composition/hollow per stage.
     and thresholds; no strategic behaviour, preference
     formation dynamics, informal power, or measurement
     error; excluded parties bear no modelled cost.
-13. Translation and loss audit: no translation — untranslated
+13. Translation and loss audit: no translation, untranslated
     coexistence, debt, for the not-yet-built 1961-1976 and
     1986-1992 power waves; bridges to 1817/1871/1984/1985
     predicates are definitional composition on the same
@@ -85,12 +87,12 @@ Part VII: witness/NEGATIVE/composition/hollow per stage.
     Theorem preservation: preserved.
 14. Revision procedure (in-model): appeal route is Stage
     1837-1844 meaningful appeal where composed through the
-    import cone; otherwise none — absence disclosed for
+    import cone; otherwise none, absence disclosed for
     parties outside that route.
 15. Revision procedure (research): revise only with the full
     plan text and ROIE spec, re-audit overlap and four tests,
     recompile the wave chain; no ontology decision recorded.
-16. Empirical claim made: none — no empirical claim made.
+16. Empirical claim made: none, no empirical claim made.
     Stage 1995's pathway links are empirical requirements,
     not claims; no inequality-to-DNA claim exists.
 17. Representational-adequacy requirements: evidence would be
@@ -100,12 +102,12 @@ Part VII: witness/NEGATIVE/composition/hollow per stage.
     case where the modelled legs hold but the social/
     temporal effect reverses. No falsifier invented for
     in-model theorems.
-18. Changed statements: none — first specification, baseline
+18. Changed statements: none, first specification, baseline
     2026-12-19. Additions outside earlier headlines recorded
     in OVERLAP_AUDIT_1993_2000.md.
 
 Four tests: witness (A), dropped-hypothesis NEGATIVE (B),
-composition (C, named above), hollow audit (D) — all in the
+composition (C, named above), hollow audit (D), all in the
 module. Counts 0 closed-conditional / 2 NEGATIVE-bounded /
 10 PARTIAL unchanged. Merged to main; not a tagged release.
 

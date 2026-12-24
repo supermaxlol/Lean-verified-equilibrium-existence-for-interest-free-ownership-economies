@@ -1,4 +1,4 @@
-# Stage 1435 — IntergenerationalProductiveOwnership
+# Stage 1435: IntergenerationalProductiveOwnership
 
 # Intergenerational productive ownership (Stage 1435)
 

@@ -1,4 +1,4 @@
-# Stage 723 — RetentionIdeal
+# Stage 723: RetentionIdeal
 
 Status: PARTIAL
 

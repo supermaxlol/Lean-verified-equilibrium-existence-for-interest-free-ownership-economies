@@ -1,4 +1,4 @@
-# Stage 1513 — FormulaNegativeAtlas
+# Stage 1513: FormulaNegativeAtlas
 
 # Atlas of formula negatives (Stage 1513)
 

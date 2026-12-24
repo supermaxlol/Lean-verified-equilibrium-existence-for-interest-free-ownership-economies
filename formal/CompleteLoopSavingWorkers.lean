@@ -67,6 +67,13 @@ no-borrowing equilibrium.
 **Not built.** Depreciation below one (the split above uses `δ = 1`),
 and the mixed case where impatient workers sit at the no-borrowing limit
 while others save.
+
+**Limit.** Compute rent goes to nobody. When capacity binds, compute's whole share of output is counted as used up, so the rent leaves the economy. CompleteLoopTreeEconomy pays it to the owners of capital.
+
+**Limit.** Part of the levy goes to nobody. The maintenance action raises four times the administration cost, and one times that cost is used. The whole levy is counted as used up. The rest stays in the institution's budget until a budget cut removes it.
+
+The later tree files close both leaks: `CompleteLoopTreeRange` pays the rent to the owners of capital,
+and `CompleteLoopVoteTight` and `CompleteLoopVoteTreeJoin` name every use of the levy.
 -/
 
 namespace CompleteLoopSavingWorkers

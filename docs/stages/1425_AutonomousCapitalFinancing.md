@@ -1,4 +1,4 @@
-# Stage 1425 — AutonomousCapitalFinancing
+# Stage 1425: AutonomousCapitalFinancing
 
 # Autonomous capital financing (Stage 1425)
 

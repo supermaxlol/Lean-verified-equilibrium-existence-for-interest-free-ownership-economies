@@ -1,4 +1,4 @@
-# Production, welfare and frontier note — Stages 228–249
+# Production, welfare and frontier note: Stages 228–249
 
 Sealed 2026-11-06. Repository release: **90 Lean modules, 918 retained
 declaration-audit endpoints** (previous: 70 modules, 871 endpoints). All retained
@@ -12,19 +12,19 @@ SHA-pinned sources and clean audit logs are verified by
   profit-maximizing production joined to clearing equilibrium with profit income
   in household budgets (228); production-price fixed point and micro-founded
   production equilibrium (230); decreasing returns and a money object (232);
-  profit-income production capstone — budget lower-hemicontinuity at general
+  profit-income production capstone, budget lower-hemicontinuity at general
   wealth, demand from utility maximization over profit-augmented budgets, and
   clearing with production (236); endogenous scale firm `η(p) = max(0, p·v)·v`
-  (238, folded into stage 239's file — see ledger note below); a reusable
+  (238, folded into stage 239's file, see ledger note below); a reusable
   `ProductionEconomy` structure folding `z − η` into Gale–Nikaido–Debreu (245);
   continuous firm supply over a production set via the general Berge engine
   (248). The general production-set firm (248) is the proper completion of the
   one-parameter scale firm (238).
 - **Welfare theorems (234, 235, 237, 246).** Micro-founded multi-household
   equilibrium (234); first welfare theorem, core/coalition-proofness, uniqueness
-  (WARP) and money premium (235); second welfare separating-hyperplane core —
+  (WARP) and money premium (235); second welfare separating-hyperplane core,
   a nonzero supporting price for an efficient aggregate (237); and the economic
-  wrapper from preferences — convex/open aggregate better set, efficiency to
+  wrapper from preferences, convex/open aggregate better set, efficiency to
   exterior point (246).
 - **Upstream engines (240–244).** Aggregate-set lemmas (convex/open under finite
   Minkowski sum, 240); Walras' law from local non-satiation (241); set-valued
@@ -32,7 +32,7 @@ SHA-pinned sources and clean audit logs are verified by
   Berge maximum theorem (243); price-vector extraction and separating price
   (244). These remove the strict-concavity crutch across the stack.
 - **Demand theory (233, 239, 247, 249).** Function-level SMD realizability
-  (233); rational SMD — utility-maximizing households generate continuous Walras
+  (233); rational SMD, utility-maximizing households generate continuous Walras
   excess demand with a clearing price (239); Nash bargaining existence and
   uniqueness (247); expenditure minimization / Hicksian demand (249).
 - **Formation (229, 231).** Simultaneous primary formation (229); interacting

@@ -1,4 +1,4 @@
-# Stage 1252: ESCBookBudgetDynamics — dated-stock budget and book
+# Stage 1252: ESCBookBudgetDynamics: dated-stock budget and book
 
 **Status: PARTIAL.** Budget and book evolve as dated stocks
 updated from clearing quantities; receipts are generated through
@@ -17,7 +17,7 @@ parent's path-valued `budget`/`book` fields are **derived
 objects, not independent state**: the budget path is `budgetOf`
 (initial stocks + clearing-quantity path), and
 `budgetOf_cash_reserve` proves its Stage 1149 cash/reserve paths
-equal the iterated dated stocks at every date — the
+equal the iterated dated stocks at every date, the
 projection-compatibility proof. The register is a dated
 serviceable slice `serviceable : J → ℝ`, not Stage 1148's
 path-valued `Register` (whose fields are whole paths); the book
@@ -69,7 +69,7 @@ the retained path form.
 - `financeability_from_activity_joined`: Stage B2
   `financeable_from_activity` buffer criterion; Stage 1225
   `haircut_cannot_be_waived`; at `ψ = 0`, no false leg,
-  receipts are zero at any sales — unrecognised activity
+  receipts are zero at any sales, unrecognised activity
   cannot fund.
 - `book_update_coherence`: history appends the date's events,
   dispute record takes its successor, serviceable slice
@@ -93,7 +93,7 @@ Supplied: clearing quantities (interface for Stages
 1248–1251), gate parameters (Stage 1253 wires them to
 constitution fields: audit budget, attestation quorum), event
 truth and dispute outcomes (metering truth open; the
-false-settled leg is priced, not eliminated — Stage B1
+false-settled leg is priced, not eliminated. Stage B1
 `false_job_funds`), initial stocks, successor serviceable
 slice (generation from dispatch/replacement is Stage
 1250/1254 content), per-date policy bounds in the solvency

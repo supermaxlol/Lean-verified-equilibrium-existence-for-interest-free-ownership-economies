@@ -1,6 +1,6 @@
-# Stage 631 — KnifeSum
+# Stage 631: KnifeSum
 
-Status: PARTIAL (aligned to the `formal/KnifeSum.lean` file header; this note previously said PROVED — label mismatch flagged)
+Status: PARTIAL (aligned to the `formal/KnifeSum.lean` file header; this note previously said PROVED, label mismatch flagged)
 
 File: [`formal/KnifeSum.lean`](../../formal/KnifeSum.lean). Axiom audits: 4 qualified `#print axioms` (`KnifeSum.shift_law`, `KnifeSum.io_of_sum`, `KnifeSum.io_of_sum_witness`, `KnifeSum.io_of_sum_hsum_drop_NEGATIVE`); `evidence/axioms/KnifeSum.txt` records only `propext`, `Classical.choice`, `Quot.sound` for the first two, no `sorryAx`. The two witness/NEGATIVE audits are not yet recorded there: no compile was run in the backfill round.
 
@@ -9,7 +9,7 @@ File: [`formal/KnifeSum.lean`](../../formal/KnifeSum.lean). Axiom audits: 4 qual
 A_m = {|S_m|<ε, |S_n| ≥ ε ∀ n ≥ m+k}: each path in at most k of them, so ∑ P(A_m) ≤ k; A_m ⊇ independent product
 {|S_m|<ε} ∩ {|S_{m+j}−S_m| ≥ 2ε ∀ j ≥ k}, so P(|S_j| ≥ 2ε ∀ j ≥ k) · ∞ ≤ k, hence 0. Fixed times only.
 
-Limits (actual): `io_of_sum` assumes i.i.d. moves (`hXm`, `hX : iIndepFun`, `hid` identical distribution) on a probability space and the visit-sum hypothesis `hsum : ∑' n, μ {|S_n| < ε} = ∞` as a hypothesis — it is not derived in this stage (that is 633, via 632). No boundedness or moment assumption, but also no conclusion when the visit sum is finite; the conclusion is `|S_n| < 2ε` infinitely often a.s., with the factor `2` as stated, not `|S_n| < ε`.
+Limits (actual): `io_of_sum` assumes i.i.d. moves (`hXm`, `hX : iIndepFun`, `hid` identical distribution) on a probability space and the visit-sum hypothesis `hsum : ∑' n, μ {|S_n| < ε} = ∞` as a hypothesis, it is not derived in this stage (that is 633, via 632). No boundedness or moment assumption, but also no conclusion when the visit sum is finite; the conclusion is `|S_n| < 2ε` infinitely often a.s., with the factor `2` as stated, not `|S_n| < ε`.
 
 ## Witness and NEGATIVE
 

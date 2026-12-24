@@ -1,4 +1,4 @@
-# Stage 729 — EqContinuity
+# Stage 729: EqContinuity
 
 Status: PARTIAL
 

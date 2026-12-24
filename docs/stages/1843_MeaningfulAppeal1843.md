@@ -1,4 +1,4 @@
-# Stage 1843 — Meaningful appeal: conditions for effective contestability
+# Stage 1843: Meaningful appeal: conditions for effective contestability
 
 Module: `MeaningfulAppeal1843.lean` (`formal/`, Phase D). Label: **PARTIAL**
 (in-model legs proved; stage PARTIAL for reasons in field 5/8).
@@ -29,11 +29,11 @@ parallel, not yet available; no B/C types used.
 1. Phenomenon: Effective contestability of gate decisions under six named conditions. Title checked against content: module contains
    exactly the objects/results named above, no downstream phase material.
 2. Ontologies and relation: InstitutionalAccessControl Phase A/D ontology,
-   `UNVERSIONED — registry debt` (seed entry needed: institutional
+   `UNVERSIONED, registry debt` (seed entry needed: institutional
    recognition/evidence/gate/appeal ontology; no registry identifier
    invented). Relation: composition (earlier Phase A/D theorems applied
    inside this stage, named in field 11); any bridge loss in field 13.
-3. Context: none specified — abstract model. No institutional validity
+3. Context: none specified, abstract model. No institutional validity
    beyond the model's own rules; no claim about any real jurisdiction,
    institution or period may be drawn.
 4. Definitions: operational-in-model definitions, constitutive inside the
@@ -60,7 +60,7 @@ parallel, not yet available; no B/C types used.
    applies the composition theorems in field 11. Canonical path is a
    single actor/asset/event family by design (common-path requirement);
    heterogeneity across households/sectors is not claimed.
-10. NEGATIVEs: (a) dropped-hypothesis — captured_review_not_meaningful_NEGATIVE (independence dropped) and late_review_not_meaningful_NEGATIVE (timeliness dropped), same model, other legs standing. Kinds (d)
+10. NEGATIVEs: (a) dropped-hypothesis, captured_review_not_meaningful_NEGATIVE (independence dropped) and late_review_not_meaningful_NEGATIVE (timeliness dropped), same model, other legs standing. Kinds (d)
     inert-parameter and (e) translation-loss recorded in fields 12/13
     where they apply; no declared field is silently inert.
 11. Composition and imports: Stages 1837 AppealWellFormed, 1838 resubmit/correctEvidence, 1839 ValidReview, 1840 applyOutcome, 1841 TimelyAppeal, 1842 DisclosureSufficient; Stage 1820 valid/incorrect rejection cases. Superseded capstone leg set (cost+rule contestability, no disclosure) rebuilt to plan six conditions. Method: manual proof-term reading
@@ -77,13 +77,13 @@ parallel, not yet available; no B/C types used.
     decision record: Phase D rebuild follows the recovered governing
     plan over the superseded index-based drafts (remap verdict 0 keep),
     reversal criterion is a governing-plan change by shehzad.
-16. Empirical claim made: none — no empirical claim made.
+16. Empirical claim made: none, no empirical claim made.
 17. Representational-adequacy requirements: adequacy would require an
     adopting institution's actual appeal records showing the named
     separations; revision trigger is evidence that a stage distinction
     cannot represent a real appeal state. No falsifier/competitor is
     invented for definitionally-true in-model results.
-18. Changed statements: programme-level restatement — superseded
+18. Changed statements: programme-level restatement, superseded
     index-based stage 1843 topic replaced by recovered-plan Phase D
     objective for stage 1843 (governing plan + REMAP_1837_1852.md);
     label PARTIAL retained, no label upgrade. Baseline 2026-12-19.

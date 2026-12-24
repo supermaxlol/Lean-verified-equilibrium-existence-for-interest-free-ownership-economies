@@ -63,9 +63,9 @@ Derived: output, marginal products `rentC` / `wageC` / `rC`, Euler split.
   `(1 - α - γ) * Y` is strictly below the two-factor share `(1 - α) * Y`
   and compute payments are positive, so factor payments cannot carry
   over unchanged; equilibrium must be re-solved.
-- `witness1167_prices_pos` — concrete witness (`A = K = L = C = 1`,
+- `witness1167_prices_pos`, concrete witness (`A = K = L = C = 1`,
   `α = γ = 1/4`) applying `prices_pos` by name.
-- `negative1167_dropping_hγ` (NEGATIVE) — dropping named hypothesis
+- `negative1167_dropping_hγ` (NEGATIVE), dropping named hypothesis
   `hγ` (`0 < γ`): `γ = -1/4` with `α + γ < 1` retained, compute
   marginal product `-1/4`, prices not all positive.
 

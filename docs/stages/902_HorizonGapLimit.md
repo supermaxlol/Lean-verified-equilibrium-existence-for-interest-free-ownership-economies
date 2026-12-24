@@ -1,4 +1,4 @@
-# Stage 902 — HorizonGapLimit (the horizon gaps vanish)
+# Stage 902: HorizonGapLimit (the horizon gaps vanish)
 
 Status: PARTIAL
 

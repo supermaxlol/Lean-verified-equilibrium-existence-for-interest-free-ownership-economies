@@ -1,4 +1,4 @@
-# Stage 687 — SelfSustaining
+# Stage 687: SelfSustaining
 
 Status: PARTIAL
 

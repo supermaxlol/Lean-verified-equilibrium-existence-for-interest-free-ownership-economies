@@ -1,4 +1,4 @@
-# Stage 810 — CurrencyMismatch (foreign-currency debt against domestic revenue)
+# Stage 810: CurrencyMismatch (foreign-currency debt against domestic revenue)
 
 Status: PROVED
 
@@ -30,4 +30,4 @@ domestic units. An ownership claim pays the investor `α R s` domestic units.
 
 ## Backfill
 
-`currency_mismatch_witness` applies `critical_rate` by name at `Dx = 4`, revenue `6`, rate `2`, `own_fx_free` by name at share `1 / 2` of revenue `10`, and `investor_fx_risk` by name at rates `2` and `4`. `own_fx_free_without_alpha_le_one_NEGATIVE` drops the named hypothesis `hα1 : α ≤ 1` of `own_fx_free` in the same model (share `2`, revenue `10`). Qualified `#print axioms` lines for both are in the source; they were not compiled in this round and audit output is not in evidence. Label check: the formal header carries no explicit PROVED/PARTIAL label, so the note's Status: PROVED has no header label to align to — mismatch flagged, label retained for the proved headlines.
+`currency_mismatch_witness` applies `critical_rate` by name at `Dx = 4`, revenue `6`, rate `2`, `own_fx_free` by name at share `1 / 2` of revenue `10`, and `investor_fx_risk` by name at rates `2` and `4`. `own_fx_free_without_alpha_le_one_NEGATIVE` drops the named hypothesis `hα1 : α ≤ 1` of `own_fx_free` in the same model (share `2`, revenue `10`). Qualified `#print axioms` lines for both are in the source; they were not compiled in this round and audit output is not in evidence. Label check: the formal header carries no explicit PROVED/PARTIAL label, so the note's Status: PROVED has no header label to align to, mismatch flagged, label retained for the proved headlines.

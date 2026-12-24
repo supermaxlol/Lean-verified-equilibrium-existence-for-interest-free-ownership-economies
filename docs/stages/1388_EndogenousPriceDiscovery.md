@@ -6,7 +6,7 @@ under decentralised supply and demand. Landed base: entry
 lowering the full-regime price and possibly destroying
 incumbent viability
 (`ComputeOperatorEntryExit.entry_lowers_price`,
-`entry_can_cause_exit`, Stage 1157) — grep-verified in
+`entry_can_cause_exit`, Stage 1157), grep-verified in
 `formal/`, cited whole in `cited_price_discovery_legs_beside_headline`.
 Stage 1155 (price cannot create capacity) and
 `TatonnementStability` (continuous adjustment stability)
@@ -56,7 +56,7 @@ quantity q\* = (dA + b·s0)/(b+d).
 - `endogenous_price_discovery` (headline): unique
   clearing, sign signal, contracting no-overshoot
   revision, gains split at midpoint, rationing premium,
-  wedge incidence — coordination by price signal, no
+  wedge incidence, coordination by price signal, no
   central allocator in the model.
 
 ## NEGATIVE
@@ -151,4 +151,4 @@ formal: 1069 lines, 39 declarations, 39 qualified
 count 1023/37/37 corrected above). Label remains PARTIAL in
 formal and note (strategic quote formation and the cited-legs
 composition OPEN, as above); not upgraded. Not compiled in
-this round — note-only alignment; CI is the verdict.
+this round, note-only alignment; CI is the verdict.

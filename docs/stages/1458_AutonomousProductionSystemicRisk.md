@@ -1,4 +1,4 @@
-# Stage 1458 — AutonomousProductionSystemicRisk
+# Stage 1458: AutonomousProductionSystemicRisk
 
 # Autonomous production systemic risk (Stage 1458)
 

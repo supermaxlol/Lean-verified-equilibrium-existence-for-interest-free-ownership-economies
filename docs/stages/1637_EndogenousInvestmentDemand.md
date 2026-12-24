@@ -1,4 +1,4 @@
-# Stage 1637 — EndogenousInvestmentDemand
+# Stage 1637: EndogenousInvestmentDemand
 
 # Endogenous investment demand (Stage 1637)
 

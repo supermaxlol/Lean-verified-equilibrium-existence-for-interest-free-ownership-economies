@@ -5,7 +5,7 @@
 
 Stages 1167–1169 fix Cobb–Douglas shares. This stage makes substitution
 explicit in two regimes, not conflated: Cobb–Douglas (shares constant,
-wage level rising as compute gets cheap — complements in levels despite
+wage level rising as compute gets cheap, complements in levels despite
 unit elasticity) and the Leontief bound from Stage 1136 feasibility
 (substitution stops at the bottleneck input).
 

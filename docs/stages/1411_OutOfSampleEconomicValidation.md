@@ -13,7 +13,7 @@ to ownership, total wealth = labour income + profit
 holder short, NAV payment pays exactly assets, units at a
 stated value recover the amount raised
 (`FinancingClaims.par_trilemma`, `nav_total`,
-`units_value`) — grep-verified in `formal/`. Separate
+`units_value`), grep-verified in `formal/`. Separate
 draft only; integrated in v2.32.
 Neighbours 1407–1410 prose-cited only, not imported.
 **No data in hand and none claimed**; counts, predictions
@@ -77,7 +77,7 @@ record sets are disjoint or leak-free.
   (`mul_div_mul_left`); MSE·test = total.
 - `out_of_sample_economic_validation` (headline,
   Milestone 19 capstone): under zero overlap / nominal
-  coverage / full hits — split adds up, coverage at
+  coverage / full hits, split adds up, coverage at
   nominal, rate one, output error + benchmark improvement
   forms, degradation form, gap error form.
 
@@ -146,7 +146,7 @@ origins, regime change; causal attribution; join to
 landed GE; no real numbers.
 
 CI risk: stage integrated, integrated in v2.32; no local Lean
-toolchain claim — first full check is integration build +
+toolchain claim, first full check is integration build +
 axiom harvest. Main risks: `EvidenceInterface` citations
 with implicit `{A}`/`[Fintype A]`/`{W}`/`{w₁ w₂}` and
 `@`-explicit instance arguments; `OwnershipDistribution`

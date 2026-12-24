@@ -113,7 +113,7 @@ price plus quadratic cost.
   decline at a slower speed, not growth.
 - `capture_NEGATIVE`: at full capture the private net
   return is exactly `-1`, the private optimum is strictly
-  negative, and every positive investment loses money —
+  negative, and every positive investment loses money,
   while the social net return and socially optimal
   investment are strictly positive. Skill only others are
   paid for is skill nobody builds.
@@ -160,7 +160,7 @@ arithmetic checked independently of the Lean).
 | Obsolescence fraction `φ` | Obsolescence loss and recovery price |
 | Wage share | Incidence decomposition; all three NEGATIVEs |
 | Linear accumulation law, quadratic cost | Payback horizon threshold |
-| Landed tech path, incidence split, CRS exhaustion, wage exhaustion | — (cited as proved there) |
+| Landed tech path, incidence split, CRS exhaustion, wage exhaustion |, (cited as proved there) |
 
 ## Built on / not claimed
 
@@ -171,7 +171,7 @@ claimed: skill inside the general production equilibrium
 (wage per skill supplied, not cleared against effective
 labour supply); the Stage 1372 lifecycle join (age-varying
 horizons, retirement, education financed from lifecycle
-saving — `payback_horizon` is only its scalar shadow);
+saving, `payback_horizon` is only its scalar shadow);
 heterogeneous ability and sorting into education;
 signalling vs productivity in credential returns; general
 vs firm-specific skill with endogenous portability deriving
@@ -196,5 +196,5 @@ maintenance-path constancy after unfolding
 `min (1/25) (1/50)` in the witness; `nlinarith` hints in
 `credit_constraint` and `ownership_unchanged_NEGATIVE`.
 
-Fix note. New `human_capital_headline` joins investment, capture, skill path and wage legs. `headline_witness` applies it. `headline_NEGATIVE` drops positive capture. Status stays PARTIAL. OPEN: education time against production labour. Pair already present on re-check (2026-12-21 backfill): no formal change this round, note only. Corrected count: 4 NEGATIVE theorems in total (3 stage NEGATIVEs above plus `headline_NEGATIVE`); 42 declarations, each with a qualified `#print axioms`. Not compiled locally this round; no compile claim — CI verdict is the parent's to obtain. Label remains PARTIAL, not upgraded.
+Fix note. New `human_capital_headline` joins investment, capture, skill path and wage legs. `headline_witness` applies it. `headline_NEGATIVE` drops positive capture. Status stays PARTIAL. OPEN: education time against production labour. Pair already present on re-check (2026-12-21 backfill): no formal change this round, note only. Corrected count: 4 NEGATIVE theorems in total (3 stage NEGATIVEs above plus `headline_NEGATIVE`); 42 declarations, each with a qualified `#print axioms`. Not compiled locally this round; no compile claim. CI verdict is the parent's to obtain. Label remains PARTIAL, not upgraded.
 Composition OPEN: `cited_human_capital_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.

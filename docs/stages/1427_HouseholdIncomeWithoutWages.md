@@ -1,4 +1,4 @@
-# Stage 1427 — HouseholdIncomeWithoutWages
+# Stage 1427: HouseholdIncomeWithoutWages
 
 # Household income without wages (Stage 1427) -- bridge/interface
 

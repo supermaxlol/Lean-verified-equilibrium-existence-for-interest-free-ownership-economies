@@ -11,7 +11,7 @@ destroying truth with ≥2 agents/outcomes
 Stage 864); weighted-median vote strategy-proofness
 (`MedianStrategyProof.rmed_strategyproof`, Stage 755);
 profit sharing not selecting on risk among equal-mean types
-(`Screening.ps_no_selection`, Stage 314) — all cited whole
+(`Screening.ps_no_selection`, Stage 314), all cited whole
 in `cited_mechanism_legs_beside_headline`. Neighbours 1387, 1388, 1390,
 1391 and 1383/1384 prose-cited only, not imported.
 stage integrated in v2.32 only; integrated in v2.32.
@@ -61,10 +61,10 @@ arbitrary type/message/outcome spaces.
 ## NEGATIVE
 
 - `zero_payment_manipulation_NEGATIVE`: efficient rule,
-  no payments — lower-value applicant overstating past the
+  no payments, lower-value applicant overstating past the
   opponent takes the unit, gains their whole value; truth
   is not dominant. The payment is load-bearing.
-- `first_price_shading_NEGATIVE`: winner pays own report —
+- `first_price_shading_NEGATIVE`: winner pays own report,
   truth yields 0, shading to midpoint yields (v−w)/2 > 0.
 - `collusion_NEGATIVE`: DSIC is not coalition-proof. Joint
   zero reports: joint utility v vs truthful v−w, gain w,
@@ -108,7 +108,7 @@ proved there. Not claimed / gaps: Clarke not optimal, fair
 or preferable in general; efficiency is total value at
 supplied values, not risk-averse or distribution-weighted
 welfare; DSIC is individual only (collusion NEGATIVE);
-surplus assigned to no one — institutional question left
+surplus assigned to no one, institutional question left
 open; audit assumes stated detection probability and
 collectible penalty; many applicants/units inside this
 object (landed 864 is general, its budget/rent/collusion
@@ -124,7 +124,7 @@ CI risk: stage integrated, integrated in v2.32; integration build
 imports. A local Mathlib-only stripped-copy check (landed
 imports have no local oleans for these modules, cited
 theorem removed for that check only) timed out at 540s in
-Mathlib loading with no verdict and no errors emitted — no
+Mathlib loading with no verdict and no errors emitted, no
 compile claim for the module as written. Main risks: cited
 restatements matching sources exactly (especially the
 `let`-bound Clarke statement and `RetentionVote.rmed`
@@ -154,5 +154,5 @@ formal: 737 lines, 34 declarations, 34 qualified
 count 689/32/32 corrected above). Label remains PARTIAL in
 formal and note (collusion/multi-unit demand and the
 cited-legs composition OPEN, as above); not upgraded. Not
-compiled in this round — note-only alignment; CI is the
+compiled in this round, note-only alignment; CI is the
 verdict.

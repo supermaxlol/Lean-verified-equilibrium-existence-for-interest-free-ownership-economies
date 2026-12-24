@@ -1,4 +1,4 @@
-# Stage 699 — LimitedLiability
+# Stage 699: LimitedLiability
 
 Status: PARTIAL
 

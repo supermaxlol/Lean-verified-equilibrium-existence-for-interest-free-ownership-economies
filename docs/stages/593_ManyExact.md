@@ -1,4 +1,4 @@
-# Stage 593: ManyExact — exact equalisation boundary for any n
+# Stage 593: ManyExact: exact equalisation boundary for any n
 
 Status: PROVED
 

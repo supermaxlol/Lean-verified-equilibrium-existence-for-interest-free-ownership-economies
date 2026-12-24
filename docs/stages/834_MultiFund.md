@@ -1,8 +1,8 @@
-# Stage 834 — MultiFund (several funds, joint contributions, returns fulfilled in every fund at once)
+# Stage 834: MultiFund (several funds, joint contributions, returns fulfilled in every fund at once)
 
-Status: PROVED (the formal header carries no explicit status label — mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded)
+Status: PROVED (the formal header carries no explicit status label, mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded)
 
-File: [`formal/MultiFund.lean`](../../formal/MultiFund.lean) (11 theorems; imports IncomeFixedPoint, EffortFixedPoint). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for all declarations, but their audit output is not in evidence.
+File: [`formal/MultiFund.lean`](../../formal/MultiFund.lean) (11 theorems; imports IncomeFixedPoint, EffortFixedPoint). Status: **not compiled in this backfill round**, no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for all declarations, but their audit output is not in evidence.
 
 ## Setting
 

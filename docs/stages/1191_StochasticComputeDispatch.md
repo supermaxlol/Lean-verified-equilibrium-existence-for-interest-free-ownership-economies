@@ -1,4 +1,4 @@
-# Stage 1191 — Stochastic compute dispatch
+# Stage 1191: Stochastic compute dispatch
 
 Module: `formal/StochasticComputeDispatch.lean`
 Namespace: `StochasticComputeDispatch`
@@ -150,6 +150,6 @@ PARTIAL: dispatch characterised given the supplied joint law and
 state-contingent costs, capacities and demand. Solvency of the
 dispatched project under shocks is Stage 1192; equilibrium
 formation is Stage 1193. No almost-sure statement; correlation
-neither helps nor hurts in general — its sign is the covariance
+neither helps nor hurts in general, its sign is the covariance
 term supplied by the joint law; expected dispatch is neither
 feasible nor optimal in general. No number about a real economy.

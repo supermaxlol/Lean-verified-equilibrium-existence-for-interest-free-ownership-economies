@@ -1,4 +1,4 @@
-# Stage 1498 — PostWageFormulaBridge
+# Stage 1498: PostWageFormulaBridge
 
 # Post-wage regime bridge (Stage 1498)
 

@@ -1,4 +1,4 @@
-# Stage 1166 — Compute competition welfare
+# Stage 1166: Compute competition welfare
 
 Module: `formal/ComputeCompetitionWelfare.lean`
 Namespace: `ComputeCompetitionWelfare`
@@ -59,11 +59,11 @@ bounds, withholding loss sign/size, rationing order, funding condition.
 - `reversed_class_values_NEGATIVE` (NEGATIVE): dropping the
   class-value order `v 1 ≤ v 0` reverses the rationing order.
   Priority allocation is strictly worse at equal totals.
-- `witness1166_rents_decompose` — concrete witness (two operators,
+- `witness1166_rents_decompose`, concrete witness (two operators,
   costs `1` and `2`, dispatch `3` each, price `5`, reference
   marginal cost `3`, served total `6`) applying `rents_decompose`
   by name.
-- `negative1166_dropping_hxD` (NEGATIVE) — dropping named hypothesis
+- `negative1166_dropping_hxD` (NEGATIVE), dropping named hypothesis
   `hxD` (`∑ j, x j = D`): served total claimed as `10`, total rent
   `21` against premium plus infra-marginal rent `29`.
 

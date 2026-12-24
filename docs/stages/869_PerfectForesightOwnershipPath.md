@@ -1,11 +1,11 @@
-# Stage 869 — PerfectForesightOwnershipPath (cross-period perfect-foresight ownership–storage equilibrium and intertemporal asset pricing)
+# Stage 869: PerfectForesightOwnershipPath (cross-period perfect-foresight ownership–storage equilibrium and intertemporal asset pricing)
 
 Status: PROVED
 
 Scope check: Infinite-horizon part is only one good with log utility, and optimality is shown only for paths whose utility sum converges. The claims below are limited to what the Lean states.
 
 
-File: [`formal/PerfectForesightOwnershipPath.lean`](../../formal/PerfectForesightOwnershipPath.lean) (8 audited declarations; imports DynamicIntegratedEconomy). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
+File: [`formal/PerfectForesightOwnershipPath.lean`](../../formal/PerfectForesightOwnershipPath.lean) (8 audited declarations; imports DynamicIntegratedEconomy). Status: **not compiled in this backfill round**, no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
 
 ## Why this stage
 

@@ -1,4 +1,4 @@
-# Stage 772 — PowerMeanHom: power means satisfy 743's hypotheses
+# Stage 772: PowerMeanHom: power means satisfy 743's hypotheses
 
 Status: PROVED
 

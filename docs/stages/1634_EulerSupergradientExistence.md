@@ -1,4 +1,4 @@
-# Stage 1634 — EulerSupergradientExistence
+# Stage 1634: EulerSupergradientExistence
 
 # Euler supergradient existence (Stage 1634)
 

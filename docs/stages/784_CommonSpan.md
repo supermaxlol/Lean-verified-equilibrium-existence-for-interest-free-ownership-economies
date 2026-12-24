@@ -1,4 +1,4 @@
-# Stage 784 — CommonSpan: what households share under incomplete markets with different beliefs and different γ
+# Stage 784: CommonSpan: what households share under incomplete markets with different beliefs and different γ
 
 Status: PROVED
 

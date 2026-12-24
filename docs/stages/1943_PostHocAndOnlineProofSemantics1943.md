@@ -1,4 +1,4 @@
-# Stage 1943 — PostHocAndOnlineProofSemantics1943
+# Stage 1943: PostHocAndOnlineProofSemantics1943
 
 Module: `PostHocAndOnlineProofSemantics1943.lean` (rebuild1937-1944, Wave VIII). Label: **PARTIAL**
 (conditional; in-model legs proved, gaps in fields 5/8/12). Counts
@@ -38,11 +38,11 @@ runtime compiler/posthoc online/certificate; assurance chain separate).
 2. Ontologies and relation: VerifiableAI Wave VIII ontology joining
    Wave VI execution (1921-1928), Wave VII evidence (1929-1936) and
    Wave I provenance (1885, via 1929) by import,
-   `UNVERSIONED — registry debt` (no registry identifier invented).
+   `UNVERSIONED, registry debt` (no registry identifier invented).
    Relation: composition on one canonical path (field 11); ontologies
    bridged by named theorems, not identified. Assurance levels are
    distinct constructors/legs, never identified.
-3. Context: none specified — abstract small model. No claim about any
+3. Context: none specified, abstract small model. No claim about any
    real AI system, training run, benchmark, router, sampler, compiler
    or deployment may be drawn.
 4. Definitions: load-bearing definitions in Built above;
@@ -63,7 +63,7 @@ runtime compiler/posthoc online/certificate; assurance chain separate).
    reality; stage stays PARTIAL. Missing derivations: real clocks, proof-generation latency/cost, reliance definition in institutions OPEN.
 9. Witness: witness_1943: earlier/equal availability online, later post-hoc. Single canonical path by design (common-path
    requirement); heterogeneity not claimed.
-10. NEGATIVEs: (a) dropped-leg — posthoc_not_online_NEGATIVE: valid proof alone does not justify reliance (general claim refuted); invalid proof online also unjustified. No declared field silently
+10. NEGATIVEs: (a) dropped-leg, posthoc_not_online_NEGATIVE: valid proof alone does not justify reliance (general claim refuted); invalid proof online also unjustified. No declared field silently
     inert; every load-bearing field is shown or its residue stated.
 11. Composition and imports: 1927 verifyInference canonical proof; 1942 assuranceChainComplete false as third separate leg. Method: manual proof-term reading
     plus scoped compile under shared lock queued behind Wave VII,
@@ -85,7 +85,7 @@ runtime compiler/posthoc online/certificate; assurance chain separate).
     four tests re-run; decision record: Wave VIII rebuild follows
     recovered governing plan; reversal criterion is governing-plan
     change by shehzad.
-16. Empirical claim made: none — no empirical claim made. No training,
+16. Empirical claim made: none, no empirical claim made. No training,
     evaluation, routing, sampling, compiler or latency behaviour
     measured.
 17. Representational-adequacy requirements: adequacy would require
@@ -94,6 +94,6 @@ runtime compiler/posthoc online/certificate; assurance chain separate).
     and timing measurements showing the named distinctions; revision
     trigger is evidence a stage distinction cannot represent a real
     assurance state. No falsifier invented for in-model results.
-18. Changed statements: programme-level restatement — Wave VIII follows
+18. Changed statements: programme-level restatement. Wave VIII follows
     the recovered-plan objectives; label PARTIAL, no upgrade.
     Baseline 2026-12-19.

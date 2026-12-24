@@ -1,4 +1,4 @@
-# Stage 1501 — GovernanceFormulaKernel
+# Stage 1501: GovernanceFormulaKernel
 
 # Governance inside the decision architecture (Stage 1501)
 

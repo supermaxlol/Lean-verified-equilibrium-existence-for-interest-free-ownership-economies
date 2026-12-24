@@ -16,7 +16,9 @@ Built only from theorems already in the program:
       `negishi_budget`.
 Still OPEN (hypothesis of (iii)): the uniform floor `phimin ≤ Φ_h`. The 490 wealth-floor argument bounds `W + y`,
 not `W`, so it does not give it.
-Status: PROVED (REPL-clean 2026-12-01); the floor hypothesis of (iii) is OPEN. 
+Status: PARTIAL. (i) and (ii) are PROVED (REPL-clean 2026-12-01). (iii) is PROVED only as a conditional theorem:
+its uniform floor hypothesis is a named gap, not proved in this stage. Later stages reach the A3 equilibrium by a
+different route (below); they do not prove the floor. 
 Update 2026-12-02: closed by later stages: uniform floor replaced by face condition, then derived from primitives (747, 748, 749).
 Update 2026-12-02: the floor hypothesis of (iii) is replaced by the face condition (747), and that condition is derived in 748/749.
 -/

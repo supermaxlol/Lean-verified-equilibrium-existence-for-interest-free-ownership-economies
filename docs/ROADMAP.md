@@ -387,15 +387,15 @@ governance and the one-period computational ownership equilibrium (1145–1146, 
 
 Next block, planned and not yet claimed:
 
-- **Stage 1147 — dynamic computational ownership.** Link dates through compute capital:
+- **Stage 1147, dynamic computational ownership.** Link dates through compute capital:
   investment, replacement and obsolescence carry the one-period equilibrium of Stage 1146
   across time, so compute capacity at one date is chosen with its effect on later dates in
   view. Partial depreciation and CRRA in the capstone belong here or in a stated follow-on,
   not in Stage 1146.
-- **Stage 1148 — dynamic ownership emergence.** Start from a given ownership split and
+- **Stage 1148, dynamic ownership emergence.** Start from a given ownership split and
   follow it: household saving, worker income, issuance, dividends, fees and losses move the
-  shares date by date. Prove where the split ends up — convergence to a stated limit, a
-  floor that survives, or concentration — or prove that it stays stuck where it started.
+  shares date by date. Prove where the split ends up (convergence to a stated limit, a
+  floor that survives, or concentration), or prove that it stays stuck where it started.
   This turns Stage 1131's NEGATIVE result (the stationary equilibrium does not determine
   the split) into a dynamics result: equilibrium alone does not choose the owners, but the
   path from a given split might.
@@ -557,7 +557,7 @@ joint module. Stage 226 closes [integer payout/fee distribution and certified
 price bounds](PAYOUTS_AND_PRICE_CERTIFICATES.md). Stages 228–249 close the
 production/welfare/frontier extension (endogenous profit-maximizing production,
 both welfare theorems, upstream engines, Nash bargaining, firm supply,
-expenditure minimization — see
+expenditure minimization, see
 [the frontier note](GE_FRONTIER_2026-11-06.md)). These are completed targets,
 not unfinished next steps.
 

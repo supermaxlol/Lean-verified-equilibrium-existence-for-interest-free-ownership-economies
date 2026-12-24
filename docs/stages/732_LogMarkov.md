@@ -1,4 +1,4 @@
-# Stage 732 — LogMarkov
+# Stage 732: LogMarkov
 
 Status: PARTIAL
 

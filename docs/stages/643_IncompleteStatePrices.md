@@ -1,6 +1,6 @@
-# Stage 643 — IncompleteStatePrices
+# Stage 643: IncompleteStatePrices
 
-Status: PARTIAL (aligned to the `formal/IncompleteStatePrices.lean` file header, which says PARTIAL; this note previously said PROVED — label mismatch flagged)
+Status: PARTIAL (aligned to the `formal/IncompleteStatePrices.lean` file header, which says PARTIAL; this note previously said PROVED, label mismatch flagged)
 
 File: [`formal/IncompleteStatePrices.lean`](../../formal/IncompleteStatePrices.lean). Axiom audits: 4 qualified `#print axioms` (`IncompleteStatePrices.foc_dir`, `IncompleteStatePrices.state_prices`, `IncompleteStatePrices.state_prices_witness`, `IncompleteStatePrices.state_prices_ho_drop_NEGATIVE`); `evidence/axioms/IncompleteStatePrices.txt` records only `propext`, `Classical.choice`, `Quot.sound` for the first two, no `sorryAx`. The two witness/NEGATIVE audits are not yet recorded there: no compile was run in the backfill round.
 
@@ -29,7 +29,7 @@ That is right about uniqueness of `p` but wrong about existence. Stage 371 (`Mul
 - Uniqueness of `p`.
 - Spanning: stage 544 (iii) still needs it, which is the inherent limit of incomplete markets.
 
-Limits (actual): `state_prices` assumes differentiability with `u' > 0` on positive consumption, positive beliefs, a positive budget, and an `Optimum` (budget exhausted, positive payoffs, optimality among admissible portfolios in a neighbourhood); existence of such an optimum/equilibrium is not proved here. Uniqueness of the state prices `p` and spanning are not claimed — with incomplete markets `p` need not be unique.
+Limits (actual): `state_prices` assumes differentiability with `u' > 0` on positive consumption, positive beliefs, a positive budget, and an `Optimum` (budget exhausted, positive payoffs, optimality among admissible portfolios in a neighbourhood); existence of such an optimum/equilibrium is not proved here. Uniqueness of the state prices `p` and spanning are not claimed, with incomplete markets `p` need not be unique.
 
 ## Witness and NEGATIVE
 

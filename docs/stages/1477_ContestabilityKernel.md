@@ -1,4 +1,4 @@
-# Stage 1477 — ContestabilityKernel
+# Stage 1477: ContestabilityKernel
 
 # Contestability kernel (Stage 1477)
 

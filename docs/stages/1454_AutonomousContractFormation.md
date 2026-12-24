@@ -1,4 +1,4 @@
-# Stage 1454 — AutonomousContractFormation
+# Stage 1454: AutonomousContractFormation
 
 # Autonomous contract formation (Stage 1454) -- bridge/interface
 

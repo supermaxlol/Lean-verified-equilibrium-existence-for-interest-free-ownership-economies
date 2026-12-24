@@ -21,4 +21,4 @@ if assets fall short. What remains goes to owners by share. No owner owes more t
 
 Limits: priority among claims, renegotiation and the timing of recovery are not modelled.
 
-Four tests: `paid_sum_witness` constructs assets `10`, claims `3` and `4` and owner shares `1/4, 3/4`, then applies `paid_sum`. `paid_sum_NEGATIVE` drops the named hypothesis `hσ` (shares sum to one): with both shares `1` total payments are `13 ≠ 10`. Composition: OPEN — this module imports only Mathlib, so no earlier stage theorem is used. Hollow: the payout identity is derived from the pro-rata and remainder definitions, not supplied.
+Four tests: `paid_sum_witness` constructs assets `10`, claims `3` and `4` and owner shares `1/4, 3/4`, then applies `paid_sum`. `paid_sum_NEGATIVE` drops the named hypothesis `hσ` (shares sum to one): with both shares `1` total payments are `13 ≠ 10`. Composition: OPEN, this module imports only Mathlib, so no earlier stage theorem is used. Hollow: the payout identity is derived from the pro-rata and remainder definitions, not supplied.

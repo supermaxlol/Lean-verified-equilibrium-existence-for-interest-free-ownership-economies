@@ -24,7 +24,7 @@ Stage 1147 derived investment I_t = lambda M_t / q and proved the stock is maint
 
 Status: **PARTIAL**.
 
-Backfill evidence: `target_preserved_witness` and `target_preserved_NEGATIVE_dropping_hKc` added in this round; not compiled and no CI verdict in this evidence. Label aligned to the formal header (**PARTIAL**); the note header previously said "integrated, compiled in the library" while the status line already said PARTIAL — mismatch flagged, no upgrade.
+Backfill evidence: `target_preserved_witness` and `target_preserved_NEGATIVE_dropping_hKc` added in this round; not compiled and no CI verdict in this evidence. Label aligned to the formal header (**PARTIAL**); the note header previously said "integrated, compiled in the library" while the status line already said PARTIAL, mismatch flagged, no upgrade.
 
 ## Not claimed
 

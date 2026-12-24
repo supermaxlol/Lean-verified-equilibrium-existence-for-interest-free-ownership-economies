@@ -1,4 +1,4 @@
-# Stage 708 — LargeHousehold
+# Stage 708: LargeHousehold
 
 Status: PROVED
 
@@ -24,7 +24,7 @@ The OPEN items above are kept as originally written. Later stages settled them a
 - Closed by 715, 726, 735, 736: price impact; optimal policy; log without truncation; infinite horizon.
 - Nothing in this note stays OPEN.
 
-Limits (actual): the result is for the specific one-period log objective `obj W κ = κW · (2 − (1−κ)W)(1−κ)W` (linear price impact, `β = 1`) at the two wealths `W = 1` and `W = 1 / 10`, with the rate restricted to `κ ∈ [0, 1]`; it is a negative result about wealth-free rates in this model, not a general existence or rate-movement bound (both OPEN as originally written, later stages above notwithstanding). The file header label is PROVED; this note previously said NEGATIVE and is corrected to PROVED to match — the proved statement itself is the negative claim.
+Limits (actual): the result is for the specific one-period log objective `obj W κ = κW · (2 − (1−κ)W)(1−κ)W` (linear price impact, `β = 1`) at the two wealths `W = 1` and `W = 1 / 10`, with the rate restricted to `κ ∈ [0, 1]`; it is a negative result about wealth-free rates in this model, not a general existence or rate-movement bound (both OPEN as originally written, later stages above notwithstanding). The file header label is PROVED; this note previously said NEGATIVE and is corrected to PROVED to match, the proved statement itself is the negative claim.
 
 ## Witness and NEGATIVE
 

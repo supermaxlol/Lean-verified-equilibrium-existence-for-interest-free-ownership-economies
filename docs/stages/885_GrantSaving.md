@@ -1,4 +1,4 @@
-# Stage 885 — GrantSaving (saving and issuance on one path)
+# Stage 885: GrantSaving (saving and issuance on one path)
 
 Status: PARTIAL
 

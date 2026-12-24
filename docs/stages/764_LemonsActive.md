@@ -1,4 +1,4 @@
-# Stage 764 — LemonsActive: Active lemons resale (`g(1 − f) > 1`)
+# Stage 764: LemonsActive: Active lemons resale (`g(1 − f) > 1`)
 
 Status: PROVED
 

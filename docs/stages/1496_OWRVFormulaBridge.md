@@ -1,4 +1,4 @@
-# Stage 1496 — OWRVFormulaBridge
+# Stage 1496: OWRVFormulaBridge
 
 # OWRV to formula bridge (Stage 1496)
 

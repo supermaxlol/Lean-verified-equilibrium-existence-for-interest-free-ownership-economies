@@ -30,5 +30,5 @@ and claim verification are not in this stage. Households may choose to contribut
 
 ## Witness/NEGATIVE backfill
 - `pool_threshold_witness`: one household, `ℓ = p = 1/2`, beliefs `![1/2, 1/2]`, payoffs `![![1, 0], ![1/2, 1]]`, `θ = ![8/9, 1]`, `K = ![10, 10]`, `c = ![0, 1/2]`, savings `6`; equilibrium `q = ![9/4, 3/2]`, `u = ![2, 1]` constructed and checked, all hypotheses checked, `pool_threshold` applied.
-- `pool_threshold_NEGATIVE`: same `θ`/`c`/`ℓ`/`p`/beliefs/payoffs with named hypothesis `hbig` dropped by capping `K = ![1/4, 10]` (`2/9 ≤ 1/8` fails); equilibrium `q = ![136/225, 8/15]`, `u = ![1/4, 1/30]`, savings `38/225` constructed and checked — pool financed (`1/30 > 0`) although `θ₀(ℓc₁)² = 1/18` is not below `p²S = 19/450`, so the threshold equivalence fails.
+- `pool_threshold_NEGATIVE`: same `θ`/`c`/`ℓ`/`p`/beliefs/payoffs with named hypothesis `hbig` dropped by capping `K = ![1/4, 10]` (`2/9 ≤ 1/8` fails); equilibrium `q = ![136/225, 8/15]`, `u = ![1/4, 1/30]`, savings `38/225` constructed and checked, pool financed (`1/30 > 0`) although `θ₀(ℓc₁)² = 1/18` is not below `p²S = 19/450`, so the threshold equivalence fails.
 - Composition: `pool_threshold` composes stage-490 `funded_iff` with the `Kelly` conditions in `SelEq`. Private loss, moral hazard and adverse selection remain outside this stage as above.

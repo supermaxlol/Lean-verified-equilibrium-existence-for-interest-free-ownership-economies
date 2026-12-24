@@ -1,15 +1,15 @@
 # Stage 1354: Social choice and welfare criteria
 
-**Status: PARTIAL.** Milestone 8 (closure map row: partial —
+**Status: PARTIAL.** Milestone 8 (closure map row: partial,
 1286 welfare sign flip, 1206 frontier no-scalarisation, draft
 1299 criterion dependence; gap: criteria comparison stated
 once, normatively explicit). This stage states the comparison
 once over a common allocation space. Integrated in v2.32;
 Stage 1299 is context only and is not imported.
 
-**Normatively explicit.** The choice of criterion —
+**Normatively explicit.** The choice of criterion,
 utilitarian sum, which weights, maximin floor, Pareto
-restraint, which voting rule — is a value judgement supplied
+restraint, which voting rule, is a value judgement supplied
 to the model, never derived inside it. No theorem here derives
 it. What is derived is the consequence of each supplied
 choice: forced agreement on Pareto-comparable pairs,
@@ -41,12 +41,12 @@ partial order rather than a score. Majority rule over a menu
   Pareto-comparable pairs.
 - `utilitarian_strict` / `weighted_strict`: the utilitarian
   sum and any weighted sum with strictly positive weights
-  strictly respect Pareto dominance. Weight positivity — every
-  agent counts — is supplied, stated as hypothesis.
+  strictly respect Pareto dominance. Weight positivity, every
+  agent counts, is supplied, stated as hypothesis.
 - `weight_threshold_flip`: two-agent trade-off (`c` better for
   agent 0, worse for agent 1), weight `t` on agent 0, weight
   1 on agent 1: ranking flips at exact threshold
-  `(d 1 - c 1) / (c 0 - d 0)` — below it `d` above `c`, at it
+  `(d 1 - c 1) / (c 0 - d 0)`, below it `d` above `c`, at it
   a tie, above it `c` above `d`. Threshold derived; which side
   of it society sits on is the supplied judgement.
 - `disagreement_implies_incomparable`: if one monotone
@@ -58,7 +58,7 @@ partial order rather than a score. Majority rule over a menu
 - `floorScore_bounds`: floor score is weakly below every
   agent's allocation and weakly above any common lower bound.
 - `cited_welfare_sign_flip`: Stage 1286
-  `welfare_sign_not_unambiguous` cited — utilitarian log
+  `welfare_sign_not_unambiguous` cited, utilitarian log
   welfare ranks interior split `![1/4, 3/4]` above vertex
   `![0, 1]` at every background `y > 0`; supplied
   patience-weighted criterion agrees at background `1/10`,
@@ -70,7 +70,7 @@ partial order rather than a score. Majority rule over a menu
   strictly less under equal).
 - `cited_frontier_no_scalar_ranking`: Stage 1206
   `resilience_frontier` and `no_free_resilience` cited whole,
-  quantified — frontier monotonicities, payment identity,
+  quantified, frontier monotonicities, payment identity,
   past-full-cover pure cost, statewise payment for any
   consumption improvement, incidence cannot fall below the
   loss. No scalar ranking across the three frontier objectives
@@ -80,7 +80,7 @@ partial order rather than a score. Majority rule over a menu
 ## NEGATIVE
 
 - `criteria_disagree_NEGATIVE` (headline): same pair
-  `c = ![4, 1]`, `d = ![2, 2]` — utilitarian ranks `c` above
+  `c = ![4, 1]`, `d = ![2, 2]`, utilitarian ranks `c` above
   `d` (5 > 4), floor ranks `d` above `c` (2 > 1), weights
   `![1, 3]` rank `d` above `c` (8 > 7), weights `![3, 1]`
   rank `c` above `d` (13 > 8), neither Pareto-dominates the
@@ -158,7 +158,7 @@ criterion; any number about a real economy.
 
 ## Gaps and CI risks
 
-Gaps: PARTIAL as above — four criteria and one majority menu,
+Gaps: PARTIAL as above, four criteria and one majority menu,
 not a characterisation of all criteria; floor is plain
 maximin, no leximin; weighted threshold is two-agent;
 scalarisation NEGATIVE is the three-point nonconvex exhibit,

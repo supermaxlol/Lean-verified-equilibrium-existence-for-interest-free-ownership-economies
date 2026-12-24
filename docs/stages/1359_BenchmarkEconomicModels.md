@@ -77,7 +77,7 @@ unintegrated draft ranges (1291–1316, 1317–1366) is imported.
   share of the common output equals the face value
   (`ownership_eq_debt_iff`; an earlier draft of this statement omitted
   the face-value condition on the right-hand side and was false as
-  stated — restated honestly, see below).
+  stated, restated honestly, see below).
 - `headline_benchmarks` joins the Ramsey/golden/Solow/OLG comparisons
   at one tuple in the standing ranges (OLG utility supplied);
   `headline_market_benchmarks` joins incomplete-markets existence and
@@ -93,14 +93,14 @@ unintegrated draft ranges (1291–1316, 1317–1366) is imported.
 - `ramsey_ne_gold_NEGATIVE`: for `beta < 1`, `delta > 0` the Ramsey
   stock and net rate differ from the golden ones.
 - `expected_equality_not_statewise_NEGATIVE`: outputs `2` and `4`,
-  share `1 / 2`, fixed claim `3 / 2` — equal expected payoff,
+  share `1 / 2`, fixed claim `3 / 2`, equal expected payoff,
   different payoff in both states. Mean equivalence is not contract
   equivalence.
 - `nonspanning_budget_NEGATIVE`: one constant-payoff contract over
-  two states, unit state prices, zero endowment — bundle `(1, -1)`
+  two states, unit state prices, zero endowment, bundle `(1, -1)`
   is Arrow–Debreu affordable and reached by no contract portfolio.
   The spanning hypothesis cannot be dropped.
-- `equivalence_fails_NEGATIVE`: the original stub numbers kept —
+- `equivalence_fails_NEGATIVE`: the original stub numbers kept,
   fixed claim `3` against ownership payoff `2` (share `1 / 2` of
   output `4`), shortfall `1`, everything else matched.
 

@@ -1,4 +1,4 @@
-# Stage 644 — BeliefLink
+# Stage 644: BeliefLink
 
 Status: PARTIAL
 

@@ -1,4 +1,4 @@
-# Overlap audit — Phase G rebuild 1861–1864
+# Overlap audit: Phase G rebuild 1861–1864
 
 Author: Shehzad Ahmed
 Status: PARTIAL, integrated on the feature branch only. Counts unchanged
@@ -17,7 +17,7 @@ alternative pathways; 1862 successor preservation under conditions;
 transitions, adequate capacity, separation, admissible disturbances;
 X₀∈K_I → ∃π ∀t X_t^π∈K_I, traceable, challengeable, correctable,
 independent review, alternatives, valid revision, legitimate
-denials possible — viability not universal service); 1864 complete
+denials possible, viability not universal service); 1864 complete
 witness. Four tests, one common path, honest PARTIAL labels.
 
 Base: Phase A 1813–1820, Phase B 1821–1828, Phase C 1829–1836,
@@ -25,7 +25,7 @@ Phase D 1837–1844, Phase E 1845–1852 exact types/theorems; Phase F
 1853–1860 composed at 1864 only (compile-clean at integration:
 all 8 modules exit 0 in rebuild1853-1860/compile.log). Name
 collisions across C/E/F/G checked by declaration-name intersection:
-none. K_I does not internalise Phase F feedback dynamics — named
+none. K_I does not internalise Phase F feedback dynamics, named
 OPEN integration residual, not a silent assumption.
 
 ## Exact reuse (theorem applied in proof)

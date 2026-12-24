@@ -8,7 +8,7 @@ terms and exhausts real output (`FactorPrices.euler`,
 real wealth identity (`EndogenousMoney.price_return`,
 `EndogenousMoney.cons_id`), and settles claims against a
 pool (`FinancingClaims.par_trilemma`,
-`FinancingClaims.units_value`) — all grep-verified in
+`FinancingClaims.units_value`), all grep-verified in
 `formal/`, cited whole with named arguments in
 `cited_nominal_legs_beside_headline`. No landed stage states the real/nominal
 dictionary itself; this stage builds it. stage integrated in v2.32 only;
@@ -65,7 +65,7 @@ touches nothing real.
   changes no real quantity. Nominal units are not resources.
 - `claims_exceed_output_NEGATIVE`: nominal claims > nominal
   output ⟺ real claims > real output; then no payments from
-  output honour both claims — someone paid below claim.
+  output honour both claims, someone paid below claim.
   Scalar shadow of landed `par_trilemma`.
 - `nominal_profit_NEGATIVE`: 4P on s/2 presents as 2·(P·s):
   nominal profit doubles while real surplus halves.
@@ -113,7 +113,7 @@ moving-weight price index; claim maturities/default; bank
 money/credit creation vs landed ledger stages; exchange
 rates between accounting units; join to landed GE; no real
 economy neutrality claim (exact only for pure
-redenomination — non-neutrality enters via fixed nominal
+redenomination, non-neutrality enters via fixed nominal
 claims, measured); no optimal inflation; quantity equation
 not claimed false, only undetermining alone.
 

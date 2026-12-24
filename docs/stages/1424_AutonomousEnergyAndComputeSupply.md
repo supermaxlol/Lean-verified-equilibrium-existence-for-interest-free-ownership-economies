@@ -1,4 +1,4 @@
-# Stage 1424 — AutonomousEnergyAndComputeSupply
+# Stage 1424: AutonomousEnergyAndComputeSupply
 
 # Autonomous energy and compute supply (Stage 1424) -- bridge/interface
 

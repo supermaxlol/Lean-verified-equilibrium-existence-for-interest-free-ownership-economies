@@ -1,4 +1,4 @@
-# Stage 1157 — Compute operator entry and exit
+# Stage 1157: Compute operator entry and exit
 
 **Status: PARTIAL.** Integrated in v2.31, compiled in the library; CI compiles the integrated library
 (Stages 1154–1156 must land first). No compiled claim is made here.
@@ -18,35 +18,35 @@ voluntary exit only (insolvent resolution is Stage 1215).
 
 ## Results (11 audited declarations)
 
-- `entry_threshold` — entry taken iff cumulative post-entry rent exceeds
+- `entry_threshold`, entry taken iff cumulative post-entry rent exceeds
   entry cost and entry is financeable (Stage 1140 `financeable_iff`
   cited): subscriptions cover entry cost, outside option and buffer.
   Profitability and financeability are separate conditions.
-- `exit_threshold` — exit strictly preferred iff salvage exceeds cumulative
+- `exit_threshold`, exit strictly preferred iff salvage exceeds cumulative
   continuation rent. Stage 1133 `demand_fall_loss` is the one-operator
   shadow; Stage 1156 `finite_reserve_negative_upkeep` covers continuation
   that is viable at no horizon.
-- `hysteresis_band` — `S j < F j` gives a nonempty rent interval with no
+- `hysteresis_band`, `S j < F j` gives a nonempty rent interval with no
   entry and no exit: the zero-profit boundary is a band, not Stage 1133's
   point `p = c`, and the active set is history-dependent.
-- `zero_profit_boundary` — active rents at least `S j / T`, inactive
+- `zero_profit_boundary`, active rents at least `S j / T`, inactive
   post-entry rents at most `F j / T`; a marginal active operator forces
   `S j ≤ 0`, so slack clearing with positive salvage is exit-unstable.
-- `costless_entry_recovers_1133` — single cost, zero entry/salvage: price
+- `costless_entry_recovers_1133`, single cost, zero entry/salvage: price
   `= c₀`, quantity `= M / c₀` (`long_run_iff`), zero rent, owners earn
   exactly `ρ` (`owners_earn_patience`).
-- `entry_lowers_price` — full-regime price `M / s` strictly falls when
+- `entry_lowers_price`, full-regime price `M / s` strictly falls when
   entrant capacity is added (Stage 1155 `price_regimes` form).
-- `entry_can_cause_exit` — constructive witness: incumbent rent covers its
+- `entry_can_cause_exit`, constructive witness: incumbent rent covers its
   exit threshold before entry and falls below it after.
-- `exists_entry_eq_identical` — identical-operator existence by explicit
+- `exists_entry_eq_identical`, identical-operator existence by explicit
   witness. General heterogeneous existence is open (Stages 1164/1244).
-- `hysteresis_band_witness` — `hysteresis_band` applied by name at
+- `hysteresis_band_witness`, `hysteresis_band` applied by name at
   salvage `1`, entry cost `3`, horizon `2`.
-- `hysteresis_band_NEGATIVE_dropping_hSF` (NEGATIVE) — salvage/entry
+- `hysteresis_band_NEGATIVE_dropping_hSF` (NEGATIVE), salvage/entry
   cost swapped (`3`/`1`), dropping only the named hypothesis
   `hSF : S j < F j`; no rent lies in the band.
-- `active_set_not_pinned` (NEGATIVE) — two different active sets are both
+- `active_set_not_pinned` (NEGATIVE), two different active sets are both
   equilibria at the same price and quantity; the entry form of Stage 1137
   `split_free`.
 

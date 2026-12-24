@@ -1,4 +1,4 @@
-# Stage 1645 — RetainedEarningsDistributionJoint
+# Stage 1645: RetainedEarningsDistributionJoint
 
 # Retained earnings and distribution, jointly (Stage 1645)
 

@@ -1,4 +1,4 @@
-# Stage 1417 — AIProductiveCapital
+# Stage 1417: AIProductiveCapital
 
 # Autonomous productive capital (Stage 1417)
 

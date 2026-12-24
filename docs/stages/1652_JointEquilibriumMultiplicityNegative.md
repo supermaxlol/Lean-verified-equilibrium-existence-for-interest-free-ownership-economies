@@ -1,4 +1,4 @@
-# Stage 1652 — JointEquilibriumMultiplicityNegative
+# Stage 1652: JointEquilibriumMultiplicityNegative
 
 # Joint equilibrium multiplicity, NEGATIVE (Stage 1652)
 

@@ -1,4 +1,4 @@
-# Overlap audit — Phase B rebuild 1821–1828
+# Overlap audit: Phase B rebuild 1821–1828
 
 Author: Shehzad Ahmed. Date: 2026-12-19. Method: manual proof-term
 reading at build time + compile. Duplicate = bridge/drop: no Phase A

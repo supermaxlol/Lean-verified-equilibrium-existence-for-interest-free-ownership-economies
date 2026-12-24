@@ -1,4 +1,4 @@
-# Stage 1431 — PostWageFiniteEquilibrium
+# Stage 1431: PostWageFiniteEquilibrium
 
 # Post-wage finite equilibrium (Stage 1431)
 

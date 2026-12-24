@@ -1,6 +1,6 @@
 # Stage 665: uniqueness of the foreseen-surplus step under dilution (special case of stage 656)
 
-Status: PARTIAL (aligned to the `formal/StepUnique.lean` file header, which says PARTIAL; this note previously said PROVED — label mismatch flagged)
+Status: PARTIAL (aligned to the `formal/StepUnique.lean` file header, which says PARTIAL; this note previously said PROVED, label mismatch flagged)
 
 File: [`formal/StepUnique.lean`](../../formal/StepUnique.lean). Axiom audits: 5 qualified `#print axioms` (`StepUnique.saving_anti`, `StepUnique.sigma_anti`, `StepUnique.fixed_unique`, `StepUnique.fixed_unique_witness`, `StepUnique.fixed_unique_hσ_drop_NEGATIVE`); `evidence/axioms/StepUnique.txt` records only `propext`, `Classical.choice`, `Quot.sound` for the first 3, no `sorryAx`. The two witness/NEGATIVE audits are not yet recorded there: no compile was run in the backfill round.
 

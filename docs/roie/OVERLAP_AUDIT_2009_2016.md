@@ -6,7 +6,7 @@ GateNetworkComposition1836 (compiled, cone 1829-1836 gate
 network) and RecursivePoliticalEconomyCapstone1880
 (compiled, cone 1873-1879 plus 1865-1868 rent/concentration
 and 1813-1864). Prior power capstone 2008 unavailable
-(rebuild2001-2008 contains no modules at drafting time) —
+(rebuild2001-2008 contains no modules at drafting time),
 interface + rewire in PowerNetworkCapstone2016
 (`PowerConversionCapstone2008Headline`), no import of uncompiled modules.
 Rewire: when 2001-2008 compile, import

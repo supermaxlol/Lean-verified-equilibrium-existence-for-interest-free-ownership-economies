@@ -1,4 +1,4 @@
-# Stage 630 — KnifeDichotomy
+# Stage 630: KnifeDichotomy
 
 Status: PARTIAL
 

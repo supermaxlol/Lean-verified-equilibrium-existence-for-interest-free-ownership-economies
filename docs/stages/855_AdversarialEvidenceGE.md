@@ -1,8 +1,8 @@
-# Stage 855 — AdversarialEvidenceGE (adversarial evidence, attester stake-slashing, and collusion boundaries inside Stage 846)
+# Stage 855: AdversarialEvidenceGE (adversarial evidence, attester stake-slashing, and collusion boundaries inside Stage 846)
 
-Status: PROVED (the formal header carries no explicit status label — mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded)
+Status: PROVED (the formal header carries no explicit status label, mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim, and no label is upgraded)
 
-File: [`formal/AdversarialEvidenceGE.lean`](../../formal/AdversarialEvidenceGE.lean) (8 audited declarations; imports DynamicIntegratedEconomy, SidePayments). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
+File: [`formal/AdversarialEvidenceGE.lean`](../../formal/AdversarialEvidenceGE.lean) (8 audited declarations; imports DynamicIntegratedEconomy, SidePayments). Status: **not compiled in this backfill round**, no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
 
 ## Why this stage
 

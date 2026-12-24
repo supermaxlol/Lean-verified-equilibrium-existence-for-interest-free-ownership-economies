@@ -119,6 +119,11 @@ An instance where the capacity bound binds is not built here.
 When capacity binds, compute's rent is paid at the market price but no
 household receives it, so goods balance counts it as a use. When capacity
 does not bind, the rent is zero and nothing is lost.
+
+**Limit.** Part of the levy goes to nobody. The maintenance action raises four times the administration cost, and one times that cost is used. The whole levy is counted as used up. The rest stays in the institution's budget until a budget cut removes it.
+
+The later tree files close both leaks: `CompleteLoopTreeRange` pays the rent to the owners of capital,
+and `CompleteLoopVoteTight` and `CompleteLoopVoteTreeJoin` name every use of the levy.
 -/
 
 namespace CompleteLoopOneChain

@@ -1,4 +1,4 @@
-# Stage 901 — RankStrict (strict rank order on the joint path)
+# Stage 901: RankStrict (strict rank order on the joint path)
 
 Status: PROVED
 

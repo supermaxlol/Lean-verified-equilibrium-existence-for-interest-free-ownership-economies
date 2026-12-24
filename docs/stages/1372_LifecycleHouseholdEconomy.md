@@ -3,11 +3,11 @@
 **Status: PARTIAL.** Roadmap 1367–1416, Milestone 12
 (complete human economy): consumption, saving, labour and
 ownership across the human lifecycle. The landed base has
-the pieces separately — workers' saving along a wage path
+the pieces separately, workers' saving along a wage path
 (`WorkerSaving`), the CRRA saving rate
 (`CRRAOverlapSaving`), optimal hours at a date
 (`HouseholdPlan` / `LabourAllTypes`), and the
-wage/ownership income split (`AutomationOwnership`) — but
+wage/ownership income split (`AutomationOwnership`), but
 no landed stage assembles one age-indexed household that is
 young, then at peak earnings, then retired. This stage does
 that assembly: three ages (young, peak, retired) over
@@ -38,7 +38,7 @@ capital value.
 - `budget_identity`: wealth recursion, saving definition,
   nonnegative next wealth iff consumption ≤ resources,
   exact three-age unrolling.
-- `wealth_hump`: derived, not assumed — gross return ≥ 1
+- `wealth_hump`: derived, not assumed, gross return ≥ 1
   and positive net saving young and at peak give wealth
   strictly rising into retirement; retirement consumption
   above income plus return-adjusted draw gives a strict
@@ -73,7 +73,7 @@ capital value.
 - `dilution_NEGATIVE`: positive saving does not guarantee
   ownership accumulation. Share after saving against
   capital growth is below the initial share iff saving <
-  `ownershipShare * growth` — including at strictly
+  `ownershipShare * growth`, including at strictly
   positive saving. Saving ≠ ownership accumulation when
   capital grows faster.
 - `borrowing_constraint_NEGATIVE`: smoothing need not be
@@ -146,5 +146,5 @@ supplied by named argument), `nonneg_of_mul_nonneg_left`
 and `div_lt_iff₀` / `le_div_iff₀` spellings, and
 `Finset.sum_range_succ` in the share telescoping.
 
-Fix note. New `lifecycle_headline` joins budget, smoothing, dividend, labour and ownership legs. `headline_witness` applies it. `headline_NEGATIVE` drops gross return one. Status stays PARTIAL. OPEN: joint hours and saving choice. Pair already present on re-check (2026-12-21 backfill): no formal change this round, note only. Corrected count: 4 NEGATIVE theorems in total (3 stage NEGATIVEs above plus `headline_NEGATIVE`); 32 declarations, each with a qualified `#print axioms`. Not compiled locally this round; no compile claim — CI verdict is the parent's to obtain. Label remains PARTIAL, not upgraded.
+Fix note. New `lifecycle_headline` joins budget, smoothing, dividend, labour and ownership legs. `headline_witness` applies it. `headline_NEGATIVE` drops gross return one. Status stays PARTIAL. OPEN: joint hours and saving choice. Pair already present on re-check (2026-12-21 backfill): no formal change this round, note only. Corrected count: 4 NEGATIVE theorems in total (3 stage NEGATIVEs above plus `headline_NEGATIVE`); 32 declarations, each with a qualified `#print axioms`. Not compiled locally this round; no compile claim. CI verdict is the parent's to obtain. Label remains PARTIAL, not upgraded.
 Composition OPEN: `cited_household_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.

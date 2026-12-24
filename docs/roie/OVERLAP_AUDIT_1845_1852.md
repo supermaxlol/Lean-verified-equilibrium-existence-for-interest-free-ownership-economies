@@ -1,4 +1,4 @@
-# Overlap audit — Phase E rebuild 1845–1852
+# Overlap audit: Phase E rebuild 1845–1852
 
 Author: Shehzad Ahmed. Date: 2026-12-19. Method: manual proof-term
 reading at build time + scoped compile. Duplicate = bridge/drop: no
@@ -6,7 +6,7 @@ Phase A/B/D definition redefined; superseded batch1845-1852 code kept
 as-is: none (0 keep; salvage ideas only, per REMAP_1837_1852.md).
 
 Plan confirmation: FULL_PLAN_1813_1880_RECOVERED.md read full verbatim;
-Phase E items confirmed item-by-item — 1845 nine powers
+Phase E items confirmed item-by-item. 1845 nine powers
 O,R,V,N,A,E,U,P,M + Controls(i,p); 1846 incompatible combinations;
 1847 verification independent of originator, nominal ≠ independent
 under common control; 1848 preserve versions/provenance; 1849
@@ -31,7 +31,7 @@ Earlier repo authority/governance overlap (checked, not imported):
 different actor type), `GatekeeperConversion` (rent margin arithmetic),
 `PowerConcentration`/`NoGrantConcentration` (share dynamics over
 supplied weights), governance tuple modules (GovernanceP9Coordinates,
-GovernanceSamePath etc.) — different ontology from the Phase A–E
+GovernanceSamePath etc.), different ontology from the Phase A–E
 institutional path; importing them would duplicate, not compose, so
 they are neither redefined nor identified here. Bridge to that base
 remains the Phase A ESC admissibility/recognition legs only.

@@ -1,4 +1,4 @@
-# Stage 1327 — UniformFiniteHorizonBounds
+# Stage 1327: UniformFiniteHorizonBounds
 
 **Status: PARTIAL.** Draft only, not compiled; CI compiles the integrated library. Milestone 3 (1327–1331) opening stage, per
 `CLOSURE_1317_1366_MAP.md`: base 1271 finite-to-infinite
@@ -19,40 +19,40 @@ the unit-cost pin. No constant mentions horizon or date, so
 `uniformConstant par b` (domain bounds + unit cost + 1) bounds
 capital, shares and price uniformly. Cash/reserve/escrow/
 retained/labour have floors only in the base: ceilings are
-supplied data (`SuppliedCaps`), never derived — hence PARTIAL.
+supplied data (`SuppliedCaps`), never derived, hence PARTIAL.
 
 ## Declarations (15, qualified `#print axioms` on each)
 
 - `uniformConstant`, `SuppliedCaps` (supplied ceilings, each
   field own line/type).
-- `state_uniform_bounds` — domain bounds, derived.
-- `selection_uniform_bounds` — regime bounds, derived.
-- `uniform_bounds_of_coherent_family` — supplied coherent
+- `state_uniform_bounds`, domain bounds, derived.
+- `selection_uniform_bounds`, regime bounds, derived.
+- `uniform_bounds_of_coherent_family`, supplied coherent
   family + limit + projection agreement ⇒ same bounds every
   horizon/date, finite members agree at common dates,
   single-constant bounds. Price leg before horizon, terminal
   date disjunct stated.
-- `canonical_uniform_bounds` (headline) — closed good set +
+- `canonical_uniform_bounds` (headline), closed good set +
   selection rule + initial good state ⇒ Stage 1271 family and
   limit with uniform bounds and consistent restrictions.
-- `truncated_diagonal_limit` — horizon-truncated `K` family
+- `truncated_diagonal_limit`, horizon-truncated `K` family
   (floor filling beyond horizon, named) uniformly bounded;
   Stage 1280 `diagonal_subsequence` extraction; limit at each
   fixed date identified with `(inf.state t).K` via eventual
   restriction agreement + uniqueness of limits.
-- `supplied_caps_extend` — supplied ceilings extend derived
+- `supplied_caps_extend`, supplied ceilings extend derived
   bounds; reserve ceiling derived from reserve ≤ cash.
-- `per_horizon_bounds_not_uniform` (NEGATIVE) — `a T t = T`
+- `per_horizon_bounds_not_uniform` (NEGATIVE), `a T t = T`
   bounded per horizon, no uniform constant.
-- `floor_not_ceiling_negative` (NEGATIVE) — floor clause
+- `floor_not_ceiling_negative` (NEGATIVE), floor clause
   implies no ceiling; cash ceilings cannot come from 1254.
-- `boundaries_negative` (NEGATIVE bundle) — 1271
+- `boundaries_negative` (NEGATIVE bundle). 1271
   `zero_filling_not_uniform` retained + both NEGATIVEs above.
-- `abstract_supplied_cap_witness` — supplied cap + diagonal
+- `abstract_supplied_cap_witness`, supplied cap + diagonal
   at constant family `1`, `B = 1`. Abstract only.
-- `uniform_bounds_witness` — non-vacuity, below.
-- `regression1276Boundaries` — 1276 `boundaries_m5` cited.
-- `negative_unbounded_cash_path_no_uniform_bound` (NEGATIVE) —
+- `uniform_bounds_witness`, non-vacuity, below.
+- `regression1276Boundaries`. 1276 `boundaries_m5` cited.
+- `negative_unbounded_cash_path_no_uniform_bound` (NEGATIVE),
   cash path `t` bounded on every finite horizon, no single
   uniform bound; abstract cash path, not the concrete witness
   economy, dropping the closed good set / supplied caps.

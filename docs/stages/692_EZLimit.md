@@ -1,4 +1,4 @@
-# Stage 692 — EZLimit
+# Stage 692: EZLimit
 
 Status: PARTIAL
 

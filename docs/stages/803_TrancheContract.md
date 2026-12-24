@@ -1,4 +1,4 @@
-# Stage 803 — TrancheContract (the production tranche bought by contract)
+# Stage 803: TrancheContract (the production tranche bought by contract)
 
 Status: PROVED
 
@@ -33,7 +33,7 @@ balance, and its inflow rises by the dividend `d` per date. The seller accepts a
 - `negative_803_drop_hP`: same model with price `P = 9`, dropping `reserve_safe`'s
   named hypothesis `hP` (`P ≤ B₀ − T`); the fund is `1 < T` already at date `0`.
 - Qualified `#print axioms` lines for both declarations were added.
-- Label alignment: **mismatch flagged** — this note says PROVED, but the formal header
+- Label alignment: **mismatch flagged**, this note says PROVED, but the formal header
   carries no Status label to align it to, so the note label is retained only as flagged,
   not as header-confirmed.
 - Verification honesty: these backfill additions are **not compiled** (no local build run

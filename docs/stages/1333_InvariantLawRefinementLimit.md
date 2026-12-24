@@ -1,6 +1,6 @@
-# Stage 1333 — InvariantLawRefinementLimit
+# Stage 1333: InvariantLawRefinementLimit
 
-**Status: PARTIAL.** Not compiled in this backfill pass; no compile verdict is claimed here — CI on the integrated library is the verdict.
+**Status: PARTIAL.** Not compiled in this backfill pass; no compile verdict is claimed here. CI on the integrated library is the verdict.
 Module: `InvariantLawRefinementLimit.lean` (959 lines, 34 declarations,
 each with a qualified `#print axioms`). Imports
 `ComputeCapitalInvariantLaw` (Stage 1281) and
@@ -139,7 +139,7 @@ transition: the limit here is at the level of stationary expectations
 of Lipschitz test functions along subsequences. Assembling those
 limits into one measure invariant for all bounded continuous test
 functions (Prokhorov tightness plus Feller continuity in the measure
-topology) is not in the base and is not asserted — that, plus
+topology) is not in the base and is not asserted, that, plus
 ergodicity for uniqueness, is why the label is PARTIAL. Mesh control
 at general parameters (verified only at the witness). Pathwise
 solvency or reproduction from stationary-law identities (Stage 1281

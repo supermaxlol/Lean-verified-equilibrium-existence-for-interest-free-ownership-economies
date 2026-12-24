@@ -1,4 +1,4 @@
-# Release notes — 19 November 2026 (v2.3)
+# Release notes: 19 November 2026 (v2.3)
 
 Extends v2.2 (195 modules, 2,113 audited declarations) with Stage 356.
 

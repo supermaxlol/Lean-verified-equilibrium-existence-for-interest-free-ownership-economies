@@ -1,4 +1,4 @@
-# Stage 283 — Heterogeneous risk tolerance under exponential (CARA) utility
+# Stage 283: Heterogeneous risk tolerance under exponential (CARA) utility
 
 Status: PARTIAL
 

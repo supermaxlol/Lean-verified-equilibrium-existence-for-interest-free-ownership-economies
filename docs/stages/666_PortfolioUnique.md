@@ -1,6 +1,6 @@
 # Stage 666: uniqueness of the portfolio in stage 660 (closes 660's "only saving is unique")
 
-Status: PARTIAL (aligned to the `formal/PortfolioUnique.lean` file header, which says PARTIAL; this note previously said PROVED — label mismatch flagged)
+Status: PARTIAL (aligned to the `formal/PortfolioUnique.lean` file header, which says PARTIAL; this note previously said PROVED, label mismatch flagged)
 
 File: [`formal/PortfolioUnique.lean`](../../formal/PortfolioUnique.lean). Axiom audits: 6 qualified `#print axioms` (`PortfolioUnique.L_strict`, `PortfolioUnique.Llog_strict`, `PortfolioUnique.wealth_unique`, `PortfolioUnique.portfolio_unique`, `PortfolioUnique.portfolio_unique_witness`, `PortfolioUnique.portfolio_unique_hinj_drop_NEGATIVE`); `evidence/axioms/PortfolioUnique.txt` records only `propext`, `Classical.choice`, `Quot.sound` for the first 4, no `sorryAx`. The two witness/NEGATIVE audits are not yet recorded there: no compile verdict was obtained in the backfill round.
 

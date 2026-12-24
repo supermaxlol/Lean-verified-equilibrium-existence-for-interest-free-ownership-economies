@@ -1,4 +1,4 @@
-# Stage 1469 — AssembledTransition
+# Stage 1469: AssembledTransition
 
 # Assembled transition (Stage 1469)
 

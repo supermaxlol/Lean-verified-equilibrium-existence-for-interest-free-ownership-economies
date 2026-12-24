@@ -9,7 +9,7 @@ Stage 1082), core allocations efficient with every
 coalition paid at least its worth
 (`OwnershipFundCore.IsInCore.le_sum`, `isEfficient`),
 entry lowering price, possibly causing exit, hysteresis
-band (`ComputeOperatorEntryExit`, Stage 1157) — all
+band (`ComputeOperatorEntryExit`, Stage 1157), all
 grep-verified in `formal/`, cited whole in
 `cited_coalition_legs_beside_headline`, including stability here =
 core membership via `isInCore_iff_forall_finset`.
@@ -22,7 +22,7 @@ General layer: finite coalition game, worth `v` on
 `Finset ι`, allocation `x`; `Blocks v x S` iff
 `∑ i ∈ S, x i < v S`; `StableAlloc` = efficient +
 no coalition blocks. Restricted layer:
-`CoalitionMarket` — standalone value u, pair worth p,
+`CoalitionMarket`, standalone value u, pair worth p,
 grand worth V (symmetric three members), entry cost F,
 salvage, disagreement payoffs d1, d2, market spending
 M, incumbent/entrant capacities. Symmetric payoff V/3,
@@ -56,7 +56,7 @@ M/capacity before/after entry.
 - `entry_and_dilution`: entry gain positive iff
   p+F+u < V; symPayoff − pairPayoff = (2V−3p)/6;
   entry raises incumbent payoff iff p < 2V/3, lowers
-  iff pair blocks, unchanged at boundary — pair
+  iff pair blocks, unchanged at boundary, pair
   stability and non-diluting entry are one inequality.
 - `market_entry_price`: entry capacity strictly lowers
   price; incumbent revenue falls from M to below M;
@@ -69,7 +69,7 @@ M/capacity before/after entry.
 ## NEGATIVE
 
 - `empty_core_NEGATIVE`: majority market u=0, p=1,
-  V=1 has no stable allocation — three pair
+  V=1 has no stable allocation, three pair
   inequalities sum to 2 ≥ 3; symmetric allocation
   pair-blocked, yet grand coalition forms. Stability
   need not exist; formation can cycle.

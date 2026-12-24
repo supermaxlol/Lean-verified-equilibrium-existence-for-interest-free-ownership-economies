@@ -33,6 +33,11 @@ escrowed in each owner's name by share.
 - `crra_chain_cost_surge_NEGATIVE`: with a cost surge every date the levy
   bound fails for every levy rate `u > 0` (the funding doubles every
   date), so workers' net wage turns negative at some date.
+
+**Limit.** Part of the levy goes to nobody. The maintenance action raises four times the administration cost, and one times that cost is used. The whole levy is counted as used up. The rest stays in the institution's budget until a budget cut removes it.
+
+The later tree files close this leak: `CompleteLoopVoteTight` and `CompleteLoopVoteTreeJoin` name every
+use of the levy. `CompleteLoopTreeRange` pays the compute rent to the owners of capital.
 -/
 
 namespace CompleteLoopChainCRRA

@@ -1,4 +1,4 @@
-# Stage 1659 — ContestabilityEquilibriumBoundary
+# Stage 1659: ContestabilityEquilibriumBoundary
 
 # Contestability equilibrium boundary (Stage 1659)
 

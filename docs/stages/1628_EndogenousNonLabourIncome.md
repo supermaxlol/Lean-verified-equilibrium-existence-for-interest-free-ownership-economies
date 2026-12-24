@@ -1,4 +1,4 @@
-# Stage 1628 — EndogenousNonLabourIncome
+# Stage 1628: EndogenousNonLabourIncome
 
 # Endogenous non-labour income (Stage 1628)
 

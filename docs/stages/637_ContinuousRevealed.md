@@ -1,6 +1,6 @@
-# Stage 637 — ContinuousRevealed
+# Stage 637: ContinuousRevealed
 
-Status: PARTIAL (aligned to the `formal/ContinuousRevealed.lean` file header; this note previously said PROVED — label mismatch flagged)
+Status: PARTIAL (aligned to the `formal/ContinuousRevealed.lean` file header; this note previously said PROVED, label mismatch flagged)
 
 File: [`formal/ContinuousRevealed.lean`](../../formal/ContinuousRevealed.lean). Axiom audits: 6 qualified `#print axioms` (`ContinuousRevealed.V_trade`, `ContinuousRevealed.continuous`, `ContinuousRevealed.quasiconcave`, `ContinuousRevealed.decomposition`, `ContinuousRevealed.decomposition_witness`, `ContinuousRevealed.decomposition_hW_drop_NEGATIVE`); `evidence/axioms/ContinuousRevealed.txt` records only `propext`, `Classical.choice`, `Quot.sound` for the first 4, no `sorryAx`. The two witness/NEGATIVE audits are not yet recorded there: no compile was run in the backfill round.
 

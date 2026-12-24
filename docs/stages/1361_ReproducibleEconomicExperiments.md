@@ -18,7 +18,7 @@ stays outside the library and is not claimed.
   basis points so transition arithmetic is exact integer
   arithmetic.
 - `shock`: magnitude, start period, duration.
-- `seedInterface`: seed, generator name, interface version —
+- `seedInterface`: seed, generator name, interface version,
   the seed alone does not record the draws.
 - `horizon`, `initialState` (capital, reserves).
 
@@ -78,7 +78,7 @@ The recorded run passes `replayCheck`.
    consumed (43 against 42, different trace); equal outputs do
    not certify equal versions (version bumped to 2.3.1, trace
    unchanged, because the transition does not read the version
-   field — version is provenance metadata).
+   field, version is provenance metadata).
 
 ## Built on / not claimed
 

@@ -1,4 +1,4 @@
-# Stage 1276 — InfiniteCapstone
+# Stage 1276: InfiniteCapstone
 
 **Label: PARTIAL.** Milestones 2 + 5 assembly: ownership limit
 on the infinite derived-context path in one named regime, every
@@ -31,22 +31,22 @@ than hidden.
 
 ## Declarations (8)
 
-- `InfiniteAssumptions` — supplied primitives: parameters,
+- `InfiniteAssumptions`, supplied primitives: parameters,
   validity, menu, domain bounds with positive floors, Stage
   1273 stationary point, Stage 1274 basin. Basin clauses
   (monotonicity, crossing, continuity, gap clauses, eventual
   governance constancy) are supplied, unproved at general
   parameters. Good-set closure does not enter: the basin path
   is already a derived-step path in the domain.
-- `basinEquilibrium` — basin path as Stage 1271
+- `basinEquilibrium`, basin path as Stage 1271
   `InfiniteEndogenousEquilibrium`; clearing per date by Stage
   1255 `derived_clearing` at unit cost.
-- `basin_shares_eq_sharePath` — regime matching: path shares
+- `basin_shares_eq_sharePath`, regime matching: path shares
   equal the Stage 1181/1259 share path under constant
   `(γ, lam)` and the `κ` identification, by induction on the
   share component of the derived step. The one new proof step;
   assembly otherwise.
-- `infinite_capstone` (headline) — per-date `DateConsistency`
+- `infinite_capstone` (headline), per-date `DateConsistency`
   and clearing (1271), derived TVC and fundamental claim value
   under the named pricing hypothesis (1272), projection
   convergence with eventually constant constitution/access
@@ -55,19 +55,19 @@ than hidden.
   criterion and exact reserve quantified over budgets (1275;
   budget-to-stocks joining not asserted), finite restriction
   (1271).
-- `acceptance_tests_m5` — evaluated witness leg per stage
+- `acceptance_tests_m5`, evaluated witness leg per stage
   1271–1275 plus M2 floor leg, each cited from that stage's
   witness.
-- `boundaries_m5` (NEGATIVE) — not uniform (1271), bubble
+- `boundaries_m5` (NEGATIVE), not uniform (1271), bubble
   without TVC at `β = 1/2` (1272), clearing ≠ convergence
   two-cycle (1274), upkeep shock kills forever (1275),
   `lam = 1` concentration (1259), viability ≠ welfare (1204),
   vote cap ≠ share bound (1263 exhibit).
-- `capstone_regressions` — finite restriction to Stage 1256
+- `capstone_regressions`, finite restriction to Stage 1256
   object; Stage 1021 existence/uniqueness as separate-economy
   leg (no identification map asserted, per Stage 1271 gap);
   constant rent/upkeep witness viable forever (1275).
-- `infinite_capstone_witness` — non-vacuity, below.
+- `infinite_capstone_witness`, non-vacuity, below.
 
 ## Hypothesis table (witness)
 
@@ -87,7 +87,7 @@ restriction every horizon.
 
 ## Risks for CI
 
-- `basin_shares_eq_sharePath`: `rw [hx, ih]` then `rfl` —
+- `basin_shares_eq_sharePath`: `rw [hx, ih]` then `rfl`,
   share projection defeq (`toDynamicState.x` vs `.x`) and
   `pathK`/`sharePath` definitional unfolding at `t + 1`.
 - Anonymous-constructor flattening in the headline `refine`

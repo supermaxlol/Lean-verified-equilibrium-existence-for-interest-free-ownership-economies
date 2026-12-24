@@ -1,4 +1,4 @@
-# Stage 876 — SelfReproduction (the physical and price core of a reproducing economy)
+# Stage 876: SelfReproduction (the physical and price core of a reproducing economy)
 
 Status: PROVED
 

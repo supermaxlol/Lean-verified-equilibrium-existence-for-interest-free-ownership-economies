@@ -1,8 +1,8 @@
-# Stage 819 — ChosenContributions (members choose their own contributions)
+# Stage 819: ChosenContributions (members choose their own contributions)
 
-Status: PROVED (the formal header carries no explicit status label — mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim)
+Status: PROVED (the formal header carries no explicit status label, mismatch flagged; the label is retained as the header makes no PARTIAL/OPEN claim)
 
-File: [`formal/ChosenContributions.lean`](../../formal/ChosenContributions.lean) (10 theorems; imports FairShares). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for all declarations including the two new ones, but their audit output is not in evidence.
+File: [`formal/ChosenContributions.lean`](../../formal/ChosenContributions.lean) (10 theorems; imports FairShares). Status: **not compiled in this backfill round**, no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for all declarations including the two new ones, but their audit output is not in evidence.
 
 ## Setting
 

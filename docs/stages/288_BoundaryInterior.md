@@ -1,4 +1,4 @@
-# Stage 288 — Boundary allocations: non-negative optima are interior
+# Stage 288: Boundary allocations: non-negative optima are interior
 
 Status: PROVED
 

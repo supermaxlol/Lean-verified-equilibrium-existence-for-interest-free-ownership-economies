@@ -1,4 +1,4 @@
-# Stage 728 — IncomeMultiplier
+# Stage 728: IncomeMultiplier
 
 Status: PARTIAL
 

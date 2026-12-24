@@ -1,4 +1,4 @@
-# Stage 785 — StepSlope: step uniqueness without the monotone ratio
+# Stage 785: StepSlope: step uniqueness without the monotone ratio
 
 Status: PARTIAL
 
@@ -35,7 +35,7 @@ two steps coincide, by `step_unique` applied by name) and
 household with `r A = 2 - 2A`, `k = 2`, dropping the named
 hypothesis `hK : ∑ h, k h / (1 + γ h) < 1` with the other
 hypotheses retained; both `1/4` and `1/2` are steps, so
-uniqueness fails — the `continuum` boundary stated for
+uniqueness fails, the `continuum` boundary stated for
 `step_unique` itself), each with a qualified `#print axioms`.
 **Label mismatch flagged:** this note said PARTIAL while the
 module header carried no status label; the header has been

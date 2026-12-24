@@ -1,4 +1,4 @@
-# Stage 780 — LogPlusOverlap: overlapping payoffs with utilities outside the CRRA class
+# Stage 780: LogPlusOverlap: overlapping payoffs with utilities outside the CRRA class
 
 Status: PROVED
 

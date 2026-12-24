@@ -72,7 +72,7 @@ attribution of any gap to an architecture.
   output ratio unchanged, scales mixed value, gaps and
   cover surplus; per-capita · population = output.
 - `comparative_financial_architecture` (headline): under
-  matching/mixed/cover conditions — baselines equal, mixed
+  matching/mixed/cover conditions, baselines equal, mixed
   outcomes are mixes, claims covered, output/investment
   chains add up, surplus difference = claims reduction,
   loss reduction = debt − ownership loss.
@@ -137,7 +137,7 @@ causal attribution; heterogeneity; dynamics/transition/GE
 feedback; join to landed GE; no real numbers.
 
 CI risk: stage integrated, integrated in v2.32; no local Lean
-toolchain claim — first full check is integration build +
+toolchain claim, first full check is integration build +
 axiom harvest. Main risks: `GovernanceComparison.mix`
 citations with implicit `{ι}`/`[Fintype ι]`/`[Nonempty ι]`
 and `@`-explicit instance arguments; `EquityDebt` citation

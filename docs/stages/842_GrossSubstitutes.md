@@ -1,8 +1,8 @@
-# Stage 842 — GrossSubstitutes (uniqueness and convergence of equilibrium prices)
+# Stage 842: GrossSubstitutes (uniqueness and convergence of equilibrium prices)
 
-Status: PARTIAL (the formal header carries no explicit status label — mismatch flagged; the label is retained as the header makes no stronger claim, and no label is upgraded).
+Status: PARTIAL (the formal header carries no explicit status label, mismatch flagged; the label is retained as the header makes no stronger claim, and no label is upgraded).
 
-File: [`formal/GrossSubstitutes.lean`](../../formal/GrossSubstitutes.lean) (8 audited declarations). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for all declarations, but their audit output is not in evidence.
+File: [`formal/GrossSubstitutes.lean`](../../formal/GrossSubstitutes.lean) (8 audited declarations). Status: **not compiled in this backfill round**, no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for all declarations, but their audit output is not in evidence.
 
 ## Why this stage
 

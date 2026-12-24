@@ -1,4 +1,4 @@
-# Stage 698 — JointFailure
+# Stage 698: JointFailure
 
 Status: PARTIAL
 
@@ -12,7 +12,7 @@ Every project failing in the same state (683 open item).
 3. `holds_storage`: every household then holds positive storage.
 
 ## Not claimed / OPEN
-- Wiring storage into 683's loop (as a non-voted, non-claimed asset) — not done.
+- Wiring storage into 683's loop (as a non-voted, non-claimed asset), not done.
 
 ## Update 2026-12-02
 

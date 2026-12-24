@@ -1,4 +1,4 @@
-# Stage 1646 — FirmIssuanceOwnershipFixedPoint
+# Stage 1646: FirmIssuanceOwnershipFixedPoint
 
 # Firm, issuance and ownership fixed point (Stage 1646, Gate C)
 

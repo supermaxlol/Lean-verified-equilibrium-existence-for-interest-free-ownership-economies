@@ -1,8 +1,10 @@
-# Stage 1991 — InstitutionalDependenceAndVeto (Wave IV, PARTIAL)
+# Stage 1991: InstitutionalDependenceAndVeto (Wave IV, PARTIAL)
+
+**Status: PARTIAL (conditional).** Veto/bottleneck logic proved in-model over supplied veto lists and channels; who should hold vetoes, bargaining, and real dependence magnitudes are OPEN. Counts 0/2/10 unchanged. Merged to main; not a tagged release.
 
 Plan confirmation (FULL_PLAN_1961_2040_RECOVERED.md, Wave IV
 1985-1992, read verbatim entire with ROIE_SPECIFICATION.md):
-1991 `InstitutionalDependenceAndVeto` — veto rights, institutional dependencies and decision bottlenecks. Wave objective: how power becomes
+1991 `InstitutionalDependenceAndVeto`, veto rights, institutional dependencies and decision bottlenecks. Wave objective: how power becomes
 embedded in rules, legal rights and institutional authority.
 Theorem target carried across the wave: formal separation of
 institutional functions does not guarantee effective independence
@@ -13,12 +15,12 @@ institutional functions does not guarantee effective independence
    contains exactly this institutional mechanism, no real
    jurisdiction or empirical institution.
 2. Ontologies and relation: institutional-access ontology of
-   Stages 1813-1880 (`UNVERSIONED — registry debt`; seed entry:
-   Wave IV institutional power over the 1845 matrix) — relation
+   Stages 1813-1880 (`UNVERSIONED, registry debt`; seed entry:
+   Wave IV institutional power over the 1845 matrix), relation
    `composition` (earlier theorems applied inside this stage on
    the same path). No second identity/gate/contract/authority
    ontology (plan Part V).
-3. Context: none specified — abstract model. Consequence: no
+3. Context: none specified, abstract model. Consequence: no
    institutional validity beyond the model's own rules; no claim
    about any real jurisdiction, institution or period.
 4. Definitions: load-bearing definitions in the module docstring;
@@ -64,31 +66,31 @@ institutional functions does not guarantee effective independence
 12. Representational limitations: stipulated assignments and
     channels; no strategic behaviour, bargaining, informal power,
     or measurement error; excluded parties bear no modelled cost.
-13. Translation and loss audit: no translation — untranslated
+13. Translation and loss audit: no translation, untranslated
     coexistence, debt, for the not-yet-built 1961-1984 power waves;
     bridge to 1845/1846/1839 predicates is definitional
     projection, preserved, loss: none in-model, invented: channel
     distinctness at 1990. Theorem preservation: preserved.
 14. Revision procedure (in-model): appeal route is Stage
     1837-1844 meaningful appeal where composed; amendment route
-    is Stage 1849 procedure; otherwise none — absence disclosed
+    is Stage 1849 procedure; otherwise none, absence disclosed
     for parties outside those routes.
 15. Revision procedure (research): revise only with the full
     plan text and ROIE spec, re-audit overlap and four tests,
     recompile the wave chain; no ontology decision recorded.
-16. Empirical claim made: none — no empirical claim made.
+16. Empirical claim made: none, no empirical claim made.
 17. Representational-adequacy requirements: evidence would be
     measured holdings, funding/appointment/information channels
     and decision outcomes in a named institution; revision
     trigger: a case where the modelled legs hold but the
     institutional effect reverses. No falsifier invented for
     in-model theorems.
-18. Changed statements: none — first specification, baseline
+18. Changed statements: none, first specification, baseline
     2026-12-19. Additions outside earlier headlines recorded in
     OVERLAP_AUDIT_1985_1992.md.
 
 Four tests: witness (A), dropped-hypothesis NEGATIVE (B),
-composition (C, named above), hollow audit (D) — all in the
+composition (C, named above), hollow audit (D), all in the
 module. Counts 0 closed-conditional / 2 NEGATIVE-bounded /
 10 PARTIAL unchanged. Merged to main; not a tagged release.
 

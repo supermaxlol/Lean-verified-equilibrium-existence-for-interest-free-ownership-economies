@@ -1,4 +1,4 @@
-# Stage 1264 — ConstitutionMenu
+# Stage 1264: ConstitutionMenu
 
 **Label: PARTIAL.** 16 declarations, `#print axioms` on each.
 Integrated in v2.31, compiled in the library; CI compiles the integrated library. Manifest,
@@ -10,7 +10,7 @@ Collect the object Milestone 3 governance choice maximises over:
 for each constitution in a finite menu, held fixed, a Wave A
 equilibrium and its discounted payoff value, set-valued because
 equilibrium multiplicity (Stage 1245 fibres) persists. Values are
-fixed-rule values — voting switched off inside each menu item —
+fixed-rule values, voting switched off inside each menu item,
 and the header says so.
 
 ## Deviation recorded: Stage 1256 not landed
@@ -45,7 +45,7 @@ to this object date by date; the value definition is unchanged.
   all fixed-rule equilibria at the item.
 - `MenuEquilibrium par b menu β T`: selection `eqOf` per menu
   item, `valueOf`, `value_mem`; fields own line/type. Selection
-  is data after existence — different selections are different
+  is data after existence, different selections are different
   governance games (Stage 1245).
 
 ## Theorems
@@ -66,13 +66,13 @@ to this object date by date; the value definition is unchanged.
   payoff; at discount one, `T` × payoff.
 - `menu_value_not_unique` (NEGATIVE): (1) raising the selection's
   issuance rate by one gives a distinct equilibrium at the same
-  item — selection not unique; (2) those two have equal value at
-  every discount/horizon — landed payoff channels read shares and
+  item, selection not unique; (2) those two have equal value at
+  every discount/horizon, landed payoff channels read shares and
   constitution only, so that fibre (and a Stage 1245 dispatch
   fibre transported through these channels) is payoff-irrelevant;
   (3) value multiplicity is conditional: distinct per-date
   payoffs give distinct values at discount one, positive horizon;
-  (4) Stage 1253 `median_blocks_clearing` transported — fixed-rule
+  (4) Stage 1253 `median_blocks_clearing` transported, fixed-rule
   value is not governed-equilibrium value once voting is on.
   Design correction flagged: the sketch's unconditional
   two-equilibria-different-values exhibit cannot be transported
@@ -132,7 +132,7 @@ no forbidden mentions.
   defeq through the local definitions; `show` forms are used for
   the payoff computations, but domain/regime transport tuples
   (`hs'`, `hr'`) rely on defeq of `Adequate`, `labourMap`,
-  `expenditureAt`, `savingsAt`, `capOf` at the replaced state —
+  `expenditureAt`, `savingsAt`, `capOf` at the replaced state,
   all read only unchanged fields (`K`, `Kc`, `x`, `ℓ`, budget,
   book, stocks), checked against definitions, not compiled.
 - Anonymous-constructor flattening: `InvariantStates` membership
@@ -202,7 +202,7 @@ and the payoff is the constitution version); and
 `selection_value_hT_necessary`, the same witness economy and
 menu items with distinct per-date payoffs (version vs
 version + 1) at horizon zero, dropping the named hypothesis
-`hT : 0 < T` — both values are zero, so distinct payoffs give
+`hT : 0 < T`, both values are zero, so distinct payoffs give
 no distinct values there. Value multiplicity remains
 conditional as stated above; label remains PARTIAL, no
 upgrade.

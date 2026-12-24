@@ -1,4 +1,4 @@
-# Stage 904 — GrantKeepsEveryone (the equal grant keeps every household in)
+# Stage 904: GrantKeepsEveryone (the equal grant keeps every household in)
 
 Status: PROVED
 

@@ -1,4 +1,4 @@
-# Stage 700 — OutsideClaims
+# Stage 700: OutsideClaims
 
 Status: PARTIAL
 

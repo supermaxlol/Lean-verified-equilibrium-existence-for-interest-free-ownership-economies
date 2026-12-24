@@ -1,4 +1,4 @@
-# Stage 1485 — OwnershipCommonShock
+# Stage 1485: OwnershipCommonShock
 
 # Ownership common shock (Stage 1485)
 

@@ -1,6 +1,6 @@
 # Stage 1023: InfiniteBoundary (infinite-horizon failure boundaries)
 
-File: [`formal/InfiniteBoundary.lean`](../../formal/InfiniteBoundary.lean) (17 audited declarations; imports Mathlib, `BalancedGrowthPath`). Status: **PROVED** (aligned to the formal header; the previous count of 16 was wrong — the file had 15 audited declarations before this batch). This batch's witness/NEGATIVE additions are not compiled and no CI verdict is in evidence here.
+File: [`formal/InfiniteBoundary.lean`](../../formal/InfiniteBoundary.lean) (17 audited declarations; imports Mathlib, `BalancedGrowthPath`). Status: **PROVED** (aligned to the formal header; the previous count of 16 was wrong, the file had 15 audited declarations before this batch). This batch's witness/NEGATIVE additions are not compiled and no CI verdict is in evidence here.
 
 Setting of Stages 1021-1022. Earlier failure theorems are imported, not reproved.
 

@@ -10,7 +10,7 @@ infrastructure exactly (`TaxRedistribution.post_total`,
 and equal payouts each pay the total, pro-rata rewards
 stake, equal split does not (`GovernanceWelfare`, 432);
 productive technology serves non-negative demand, one-good
-steady stock (`SelfReproduction`, 872–877) — grep-verified
+steady stock (`SelfReproduction`, 872–877), grep-verified
 in `formal/`. stage integrated in v2.32 only; integrated in v2.32, no repo
 edits or commits. Neighbours 1396, 1398–1401 prose-cited
 only, not imported.
@@ -130,7 +130,7 @@ incidence (1401), funding fiscal system (1398); join to
 landed GE; no real numbers.
 
 CI risk: stage integrated, integrated in v2.32; no local Lean
-toolchain on this host, so no compile claim — first full
+toolchain on this host, so no compile claim, first full
 check is integration build + axiom harvest. Main risks:
 `norm_num` unfolding witness projections and max in
 funding gap; `div_lt_div_iff₀`/`div_le_iff₀` forms;
@@ -155,8 +155,8 @@ Audit: 1029 lines, 38 declarations, 38 qualified
 Composition OPEN: `cited_collective_legs_beside_headline` states imported legs beside the headline. They are not used in the headline proof. Joining them at shared objects is OPEN. Status remains PARTIAL.
 
 Backfill check (2026-12-21): witness/NEGATIVE pair already present
-in formal — `headline_witness` applies the headline theorem by
+in formal, `headline_witness` applies the headline theorem by
 name at `witnessSystem`, with `free_rider_NEGATIVE`, `congestion_NEGATIVE`, `unfunded_maintenance_NEGATIVE`, `nonpivotal_contribution_NEGATIVE` (4 NEGATIVEs).
 No formal edit made in this round. Label PARTIAL aligns formal
 and note; not upgraded. Not compiled locally in this round;
-no compile claim — CI/lane verdict remains the check.
+no compile claim. CI/lane verdict remains the check.

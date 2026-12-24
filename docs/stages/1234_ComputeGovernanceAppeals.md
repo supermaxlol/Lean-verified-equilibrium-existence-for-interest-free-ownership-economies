@@ -20,7 +20,7 @@ correction; appeal without finality is no governance at all.
 
 - `GovernanceAppeal` / `Standing` / `CanAppeal`: appellant,
   arbiter, bond, window, rounds, each field on its own line.
-  `CanAppeal` is the conjunction of the three gates —
+  `CanAppeal` is the conjunction of the three gates,
   standing at the weight threshold, bond postable from liquid
   wealth, filing inside the window: none assumed silently.
   Recusal is the hypothesis `arbiter ∉ deciders`.
@@ -72,7 +72,7 @@ correction; appeal without finality is no governance at all.
   if their total reaches the cost; bond above liquid wealth
   bars appeal; bond above reversal gain deters filing
   exactly.
-- `recognition_appeal_regression`: Stage 1219 recovered —
+- `recognition_appeal_regression`: Stage 1219 recovered,
   one round multiplies error by the survival factor, zero
   rounds recover initial error, receipts telescope, priced
   form Stage 1143 `appeals_clear_errors` (via Stage 1219
@@ -109,7 +109,7 @@ correction; appeal without finality is no governance at all.
    1233 `exclusion_incidence` binding remains OPEN.
 2. "Reversal probability zero for the affected class"
    (`appeal_theatre`) is formalised as `¬ CanAppeal` at every
-   filing date plus arbiter corruptibility at zero audit —
+   filing date plus arbiter corruptibility at zero audit,
    no probability space over rulings is invented.
 3. Interim irreversible effects are stated as exact dilution
    arithmetic (`w / (1 + g)`, loss `w * g / (1 + g)`) rather

@@ -1,4 +1,4 @@
-# Stage 1448 — UniversalOwnershipRegime
+# Stage 1448: UniversalOwnershipRegime
 
 # Universal ownership regime (Stage 1448) -- bridge/interface
 

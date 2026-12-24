@@ -1,4 +1,4 @@
-# Stage 770 — CRRAContinuous: CRRA saver with a continuous shock distribution
+# Stage 770: CRRAContinuous: CRRA saver with a continuous shock distribution
 
 Status: PROVED
 

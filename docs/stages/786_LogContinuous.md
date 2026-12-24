@@ -1,4 +1,4 @@
-# Stage 786 — LogContinuous: log saver with a continuous shock distribution
+# Stage 786: LogContinuous: log saver with a continuous shock distribution
 
 Status: PROVED
 

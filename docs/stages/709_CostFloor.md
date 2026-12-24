@@ -1,4 +1,4 @@
-# Stage 709 — CostFloor
+# Stage 709: CostFloor
 
 Status: PROVED
 

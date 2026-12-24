@@ -6,37 +6,37 @@ state-price existence.
 
 ## Declarations (10)
 
-- `StochasticDerivedSelection` — per-state endogenous state +
+- `StochasticDerivedSelection`, per-state endogenous state +
   Stage 1255 selection (fields each own line/type).
-- `ctxOfStochastic` — Stage 1255 `ctxOf` statewise; every field
+- `ctxOfStochastic`. Stage 1255 `ctxOf` statewise; every field
   derived, none supplied.
-- `PathwiseConsistent` — Stage 1244 `DateConsistency` in every
+- `PathwiseConsistent`. Stage 1244 `DateConsistency` in every
   state (pathwise tag).
-- `stochastic_consistency` (pathwise) — per-state domain + regime
+- `stochastic_consistency` (pathwise), per-state domain + regime
   ⇒ consistency in every state, via 1255 `ctxOf_consistency`.
-- `stochastic_derived_clearing` (pathwise) — 1242 clearing
+- `stochastic_derived_clearing` (pathwise). 1242 clearing
   selection at unit cost per state + 1255 identification legs
   (1174 `JointClearing`, 1155 `ClearsAt`, 1173 `Funding`).
-- `expected_expenditure_pos` (in expectation) — weaker corollary
+- `expected_expenditure_pos` (in expectation), weaker corollary
   under any law; no stationary-law claim.
-- `context_from_choices_exists` (main) — 1278 clearing state
+- `context_from_choices_exists` (main). 1278 clearing state
   prices + pathwise derived context. The two price objects
   (1278 state prices vs Wave A unit-cost slack price) are distinct
   and explicitly not identified.
-- NEGATIVE `expected_context_not_pathwise_context` — 1192 exhibit:
+- NEGATIVE `expected_context_not_pathwise_context`. 1192 exhibit:
   expected solvent, insolvent mass 1/2, law/pathwise false.
-- NEGATIVE `recognition_gap_statewise` — 1252 ψ=1/4 gap: closing
+- NEGATIVE `recognition_gap_statewise`. 1252 ψ=1/4 gap: closing
   cash negative in the bad state at every distribution, escrow
   no rescue.
-- `deterministic_regression` — constant family recovers 1255.
-- `stochastic_context_witness` — non-vacuity: 1255 witness in both
+- `deterministic_regression`, constant family recovers 1255.
+- `stochastic_context_witness`, non-vacuity: 1255 witness in both
   states of Fin 2 + 1278 witness economy; all main hypotheses
   discharged, pathwise consistency, positive expenditure.
 
 ## Supplied vs derived
 
 Supplied (named): kernel/1278 economy, per-state domain membership
-(successor adequacy in every reachable state — strictly stronger
+(successor adequacy in every reachable state, strictly stronger
 than 1254's named hypothesis), per-state regimes, menu/agenda and
 gate truth/metering opens from 1255/1256.
 Derived: every context field per state, consistency, clearing,

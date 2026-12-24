@@ -69,7 +69,7 @@ profit, population. Nothing estimated, sampled or fitted.
   population = output.
 - `observable_implications_of_ownership_economies`
   (headline): under accounting/income/share/tolerance/cover
-  conditions — output = absorption, income parts exhaust
+  conditions, output = absorption, income parts exhaust
   output, incomes sum to profit, broad share of profit =
   broad share, downside losses split by shares, residual in
   tolerance, claims covered, capital-growth iff.
@@ -127,7 +127,7 @@ architecture comparison (1410); out-of-sample testing
 GE; no real numbers.
 
 CI risk: stage integrated, integrated in v2.32; no local Lean
-toolchain claim — first full check is integration build +
+toolchain claim, first full check is integration build +
 axiom harvest. Main risks: `OwnershipDistribution` citations
 with implicit `{H}`/`[Fintype H]` variable inclusion (S
 instance assumed not included) and `intro H _inst` instance

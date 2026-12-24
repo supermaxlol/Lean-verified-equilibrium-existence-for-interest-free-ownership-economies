@@ -46,8 +46,8 @@ declarations with qualified `#print axioms`.
 ## Witness
 
 Inside the region: own funds 0, χ = 1/4 below threshold 1/2, land
-value 2, sought 1, subscriptions 1 — R1 invests 1/2, R0 invests 1.
-Loss: cushion 1/2, face 3/2, loss 1 — burden 1/4 against 1/2.
+value 2, sought 1, subscriptions 1. R1 invests 1/2, R0 invests 1.
+Loss: cushion 1/2, face 3/2, loss 1, burden 1/4 against 1/2.
 Shock receipts `![1, 2]` at equal mass, default shortfall 1/2,
 expected loss positive. Boundaries: χ at threshold (investment
 equality), zero loss (incidence equality).

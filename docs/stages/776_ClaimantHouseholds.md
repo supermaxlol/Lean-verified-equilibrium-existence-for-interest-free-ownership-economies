@@ -1,4 +1,4 @@
-# Stage 776 — ClaimantHouseholds: outside claimants as households inside the loop
+# Stage 776: ClaimantHouseholds: outside claimants as households inside the loop
 
 Status: PROVED
 

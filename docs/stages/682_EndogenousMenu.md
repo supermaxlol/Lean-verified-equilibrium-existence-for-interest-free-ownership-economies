@@ -1,4 +1,4 @@
-# Stage 682 — EndogenousMenu
+# Stage 682: EndogenousMenu
 
 Status: PARTIAL
 

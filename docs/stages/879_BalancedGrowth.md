@@ -1,4 +1,4 @@
-# Stage 879 — BalancedGrowth (growth at a positive rate)
+# Stage 879: BalancedGrowth (growth at a positive rate)
 
 Status: PROVED
 

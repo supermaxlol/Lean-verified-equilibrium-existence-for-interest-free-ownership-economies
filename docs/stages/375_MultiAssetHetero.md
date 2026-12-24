@@ -49,7 +49,7 @@ endowment payoffs and the derivative conditions are all checked, and
 `hθ0 : ∀ i s, 0 < pay d (θ0 i) s` with zero endowment portfolios; positive
 consumption at strictly positive state prices costs a positive amount
 while the endowment costs nothing, so no equilibrium exists. Composition:
-OPEN across stages — the file is Mathlib-only and restates the stage
+OPEN across stages, the file is Mathlib-only and restates the stage
 366/371 setup rather than importing it; inside the file the headline is
 proved from `exists_ad_equilibrium`. Hollow: state prices, asset prices,
 portfolios, optimality and clearing are derived by the headline, not

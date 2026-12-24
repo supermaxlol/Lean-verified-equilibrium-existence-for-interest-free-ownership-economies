@@ -39,6 +39,14 @@ firms buy `computeAt K`; above it they get the capacity. Resources are
 - `pinned_price_fails_in_band_NEGATIVE`: at capital 256 no clearing at
   unit cost exists, so the production core's unrationed output is not
   feasible there.
+
+**Limit.** Compute rent goes to nobody. When capacity binds, compute's whole share of output is counted as used up, so the rent leaves the economy. CompleteLoopTreeEconomy pays it to the owners of capital.
+The rent is compared with the upkeep it could pay, but the goods balance does not pay it to anyone.
+
+**Limit.** Part of the levy goes to nobody. The maintenance action raises four times the administration cost, and one times that cost is used. The whole levy is counted as used up. The rest stays in the institution's budget until a budget cut removes it.
+
+The later tree files close both leaks: `CompleteLoopTreeRange` pays the rent to the owners of capital,
+and `CompleteLoopVoteTight` and `CompleteLoopVoteTreeJoin` name every use of the levy.
 -/
 
 namespace CompleteLoopRationed

@@ -1,4 +1,4 @@
-# Stage 812 — ObsolescenceReserve (the retention rule that keeps capacity against obsolescence; the debt spiral)
+# Stage 812: ObsolescenceReserve (the retention rule that keeps capacity against obsolescence; the debt spiral)
 
 Status: PROVED
 
@@ -34,4 +34,4 @@ A productive asset of value `K t` yields cash `y K t` per period, with `y > 0`. 
 
 ## Backfill
 
-`obsolescence_reserve_witness` applies `own_floor` by name at `y = 1`, `r = 1 / 2`, `δb = 1 / 2`, `K0 = 10`, `t = 2`, and `debt_exhausts` by name in the same parameters with debt service `D = 6`. `own_floor_without_retention_cover_NEGATIVE` drops the named hypothesis `hr : δb ≤ r * y` of `own_floor` in the same model (`y = 1`, `r = 0`, `δb = 1 / 2`, `K0 = 10`, `t = 1`). Qualified `#print axioms` lines for both are in the source; they were not compiled in this round and audit output is not in evidence. Label check: the formal header carries no explicit PROVED/PARTIAL label, so the note's Status: PROVED has no header label to align to — mismatch flagged, label retained for the proved headlines.
+`obsolescence_reserve_witness` applies `own_floor` by name at `y = 1`, `r = 1 / 2`, `δb = 1 / 2`, `K0 = 10`, `t = 2`, and `debt_exhausts` by name in the same parameters with debt service `D = 6`. `own_floor_without_retention_cover_NEGATIVE` drops the named hypothesis `hr : δb ≤ r * y` of `own_floor` in the same model (`y = 1`, `r = 0`, `δb = 1 / 2`, `K0 = 10`, `t = 1`). Qualified `#print axioms` lines for both are in the source; they were not compiled in this round and audit output is not in evidence. Label check: the formal header carries no explicit PROVED/PARTIAL label, so the note's Status: PROVED has no header label to align to, mismatch flagged, label retained for the proved headlines.

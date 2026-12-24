@@ -1,4 +1,4 @@
-# Stage 1259 — UnequalPatienceLimit
+# Stage 1259: UnequalPatienceLimit
 
 **Label: PARTIAL.** 19 declarations, `#print axioms` on each. Milestone 2 (who owns what). Module:
 `formal/UnequalPatienceLimit.lean` (integrated; CI compiles the library).
@@ -7,7 +7,7 @@
 
 Unequal patience on the joined Stage 1257 share map: the limit
 set by patience ranking and issuance rule, including the two
-regimes the base does not cover in joined form — tied maximum
+regimes the base does not cover in joined form, tied maximum
 and CRRA weights.
 
 ## Results
@@ -22,17 +22,17 @@ and CRRA weights.
   proof-internal only.
 - `sharePath_one_explicit`: no-grant path in closed form
   `w i ^ t * x0 i / ∑ k, w k ^ t * x0 k`.
-- `limit_no_grant_unique_max`: full pro rata, unique maximiser —
+- `limit_no_grant_unique_max`: full pro rata, unique maximiser,
   monotone concentration to one, others to zero (Stage 1181
   `patient_concentration` at joined weights), ratio attached.
 - `limit_no_grant_tied_max` (new regime): tied argmax set `P`
-  with positive initial mass — limit `x0 i / ∑ j ∈ P, x0 j` on
+  with positive initial mass, limit `x0 i / ∑ j ∈ P, x0 j` on
   `P`, zero off `P`, for arbitrary sub-maximal weights. Tie
   modules 919/940/941/993 were checked first: equal-on-a-set /
   zero-elsewhere weights or stationary tie splits, not this
   form, so this is not a demoted assembly.
 - `limit_grant_interior`: constant issuance rate, constant rule
-  `lam < 1` — unique interior stationary split, global
+  `lam < 1`, unique interior stationary split, global
   convergence, patience order, explicit floor (Stages 885/992).
   Date-varying issuance rate or rule is named open, not assumed;
   the joined economy does not give constancy for free.
@@ -45,7 +45,7 @@ and CRRA weights.
   curvature one recovers log weights.
 - `joinedPath`, `joinedPath_simplex_pos`,
   `endogenous_rule_dichotomy`: dichotomy proved directly on the
-  joined path at capped vote weights — eventually full pro rata
+  joined path at capped vote weights, eventually full pro rata
   concentrates; eventually bounded away from full pro rata with
   positive issuance floors every share and nobody vanishes. No
   cap non-binding hypothesis needed; Stage 1228 is the

@@ -1,4 +1,4 @@
-# Stage 1284: stochastic capstone — general CRRA under shocks assembled
+# Stage 1284: stochastic capstone: general CRRA under shocks assembled
 
 **Label: PARTIAL** (assembly of PARTIAL stages). Module:
 `formal/StochasticCapstone.lean` (integrated).
@@ -7,14 +7,14 @@ Milestone 6 capstone; depends on 1277–1283, regression to 1196,
 
 ## What is proved
 
-Assembly only — no leg is proved here that an earlier stage did
+Assembly only, no leg is proved here that an earlier stage did
 not prove.
 
 - `Assumptions`: every remaining supplied item listed as a named
   field, each on its own line with its own type: dated CRRA
   economies `E` (kernel inside each economy, Stage 1040 language),
   per-date validity `hV` (curvature `σ > 0`, taste `θ ∈ (0,1)`
-  interior — essential, Stage 1240/1278 — positive endowments,
+  interior, essential, Stage 1240/1278, positive endowments,
   cap, price floor `qmin > 0`, utility continuous/quasiconcave on
   capped budgets), uniform-in-date bound `B`/`hB`, deterministic
   parameters `par`/`Vpar`, governance `menu`, domain bounds `b`
@@ -117,7 +117,7 @@ Fin 1)`, `degenerate_kernel_regression (S := Fin 2)`,
 `zero_price_no_extension (θ := 1/4) (e := 2) (p := 1/2)`).
 Integrated in the library. Risks: conjunction
 projection indices into cited bundles (`grid_law_not_capital_law
-.2.2.2.2`, `infinite_witness.2.1`, `no_complete... .1` — checked
+.2.2.2.2`, `infinite_witness.2.1`, `no_complete... .1`, checked
 against statements); implicit-binder lambda elaboration in
 quantified acceptance/boundaries legs; unqualified `closedGraph`
 resolving through the transitive dependency import; `rfl` number

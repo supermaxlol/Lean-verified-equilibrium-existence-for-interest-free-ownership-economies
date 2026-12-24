@@ -8,7 +8,7 @@ covering capacity unique (`ReserveChoice.covers_iff`,
 `best_worst_case`, 829); units recover amount raised, NAV
 payment pays exactly assets (`FinancingClaims.units_value`,
 `nav_total`); money's price return and real wealth identity
-(`EndogenousMoney.price_return`, `cons_id`) — grep-verified
+(`EndogenousMoney.price_return`, `cons_id`), grep-verified
 in `formal/`. stage integrated in v2.32 only; integrated in v2.32, no repo
 edits or commits. Neighbours 1407, 1409–1411 prose-cited
 only, not imported. **No data in hand and none claimed**;
@@ -69,7 +69,7 @@ residual/loss. No estimator, no sampling, no fitted values.
   scale gives same moment; normalised · factor = parameter.
 - `structural_identification_and_calibration` (headline):
   under non-zero-scale/matching/tolerance/positive-weight
-  conditions — candidate = parameter, both recovered, loss
+  conditions, candidate = parameter, both recovered, loss
   zero at zero residual, target in tolerance, weighted
   ordering; plus product-equivalence and third-moment forms.
 
@@ -126,7 +126,7 @@ out-of-sample validation (1411); join to landed GE; no real
 numbers.
 
 CI risk: stage integrated, integrated in v2.32; no local Lean
-toolchain claim — first full check is integration build +
+toolchain claim, first full check is integration build +
 axiom harvest. Main risks: `ReserveChoice.covers`/
 `covers_iff`/`best_worst_case` implicit-binder transcription;
 `mul_right_cancel₀`, `mul_self_eq_zero`/`mul_self_pos`,

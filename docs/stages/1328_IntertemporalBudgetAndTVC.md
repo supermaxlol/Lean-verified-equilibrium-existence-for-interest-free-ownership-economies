@@ -1,4 +1,4 @@
-# Stage 1328 — IntertemporalBudgetAndTVC
+# Stage 1328: IntertemporalBudgetAndTVC
 
 **Status: PARTIAL.** Draft only, not compiled; CI compiles the integrated library.
 Milestone 3 (1327–1331), target 1328, per
@@ -22,7 +22,7 @@ state's stocks; summation by parts gives the discounted form with
 explicit terminal term `β ^ T * cash T`.
 
 State used is 1252 `EndogenousState` (the state 1317 canonicalises);
-the 1317 draft type is not imported — originals only
+the 1317 draft type is not imported, originals only
 (`TransversalityNoBubble`, `ComputeFirmBudgetPath`,
 `ESCBookBudgetDynamics`, all verified in `lean-work/formal/`).
 
@@ -37,44 +37,44 @@ the 1317 draft type is not imported — originals only
 - **Derived:** budget-to-stock linkage; intertemporal budget and
   reserve identities on the state's stocks; discounted identity
   with terminal term; household and claim TVC on the linked path
-  (1272, unconditional in regime — simplex shares bound holdings);
+  (1272, unconditional in regime, simplex shares bound holdings);
   under bounded cash, vanishing discounted terminal cash and the
   present-value budget limit.
 
 ## Declarations (15, each with qualified `#print axioms`)
 
-- `LinkedBudgetPath` — equilibrium + extracted `ψ`, `q` +
+- `LinkedBudgetPath`, equilibrium + extracted `ψ`, `q` +
   `stocks_step`. Each field own line and type.
-- `linked_of_infinite` — every 1271 infinite equilibrium is linked
+- `linked_of_infinite`, every 1271 infinite equilibrium is linked
   (`choose` on the step existential); same `par`/`menu`/`b`/`eq`.
-- `budgetOfPath` — 1252 `budgetOf` at opening stocks.
-- `stocksPath_eq_state` — iterated stocks = path stocks, induction.
-- `budget_cash_eq_stocks`, `budget_reserve_eq_stocks` — linkage via
+- `budgetOfPath`. 1252 `budgetOf` at opening stocks.
+- `stocksPath_eq_state`, iterated stocks = path stocks, induction.
+- `budget_cash_eq_stocks`, `budget_reserve_eq_stocks`, linkage via
   1252 `budgetOf_cash_reserve`. The 1276 named gap, closed.
-- `budget_net_eq` — budget net = 1252 `netOf` of derived lines;
+- `budget_net_eq`, budget net = 1252 `netOf` of derived lines;
   cash stock steps by budget net.
-- `intertemporal_budget` — closing cash stock + cumulative outflows
+- `intertemporal_budget`, closing cash stock + cumulative outflows
   = opening cash stock + cumulative inflows, every horizon, plus
   reserve identity; lines are derived 1252 budget lines.
-- `discounted_net_identity` — summation by parts, terminal term
+- `discounted_net_identity`, summation by parts, terminal term
   explicit.
-- `discounted_budget_identity` — discounted budget on linked path.
-- `discounted_budget_limit` — bounded cash ⇒ discounted terminal
+- `discounted_budget_identity`, discounted budget on linked path.
+- `discounted_budget_limit`, bounded cash ⇒ discounted terminal
   cash → 0 and discounted net-flow partial sums → present-value
   form (geometric comparison for summability).
-- `intertemporal_budget_and_tvc` (headline) — linkage + identities
+- `intertemporal_budget_and_tvc` (headline), linkage + identities
   + 1272 household TVC ∀ types + claim TVC + discounted identity +
   bounded-cash limit clause, one linked path.
-- `budget_identity_not_tvc` (NEGATIVE) — budget with non-negative
+- `budget_identity_not_tvc` (NEGATIVE), budget with non-negative
   receipts, cash `β⁻¹ ^ t`, discounted terminal cash identically
   `1`. Bounded-cash hypothesis cannot be dropped; 1254 domain
   bounds cash below and reserve by cash but not cash above, so it
   does not supply the bound. Cash analogue of 1272
   `bubble_without_tvc`.
-- `cash_path_not_lines` (NEGATIVE) — receipts/distributions shifted
+- `cash_path_not_lines` (NEGATIVE), receipts/distributions shifted
   together: identical cash paths, different lines every date.
   Linkage identifies stocks, not a unique line decomposition.
-- `intertemporal_witness` (non-vacuity) — 1271 witness equilibrium
+- `intertemporal_witness` (non-vacuity). 1271 witness equilibrium
   linked; budget cash/reserve = dated stocks, intertemporal
   identity every horizon, household and claim TVC there.
 

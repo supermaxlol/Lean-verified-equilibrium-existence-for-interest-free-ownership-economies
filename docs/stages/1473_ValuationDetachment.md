@@ -1,4 +1,4 @@
-# Stage 1473 — ValuationDetachment
+# Stage 1473: ValuationDetachment
 
 # Valuation detachment (Stage 1473)
 

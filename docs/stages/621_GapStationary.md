@@ -1,4 +1,4 @@
-# Stage 621 — GapStationary
+# Stage 621: GapStationary
 
 Status: PARTIAL
 

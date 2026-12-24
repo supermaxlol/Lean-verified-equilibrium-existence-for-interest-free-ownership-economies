@@ -1,4 +1,4 @@
-# Stage 1917 — MetadataCorrelationResistance1917
+# Stage 1917: MetadataCorrelationResistance1917
 
 Module: `MetadataCorrelationResistance1917.lean` (rebuild1913-1920, Wave V). Label: **PARTIAL**
 (conditional; in-model legs proved, gaps in fields 5/8/12). Counts
@@ -34,10 +34,10 @@ item confirmed against task steer.
 2. Ontologies and relation: CrossInstitutionPrivacy Wave V ontology
    joining PrivateEligibility (1897-1904), PrivacyGate (1905-1912) and
    InstitutionalAccessControl (1813-1880) objects by import,
-   `UNVERSIONED — registry debt` (no registry identifier invented).
+   `UNVERSIONED, registry debt` (no registry identifier invented).
    Relation: composition on one canonical path (field 11); ontologies
    bridged by named theorems, not identified.
-3. Context: none specified — abstract model. No claim about any real
+3. Context: none specified, abstract model. No claim about any real
    person, issuer, institution or deployed system may be drawn.
 4. Definitions: load-bearing definitions in Built above;
    operational-in-model, stipulative as a model of real presentations.
@@ -62,7 +62,7 @@ item confirmed against task steer.
    derivations: network anonymity, traffic analysis, side channels OPEN.
 9. Witness: witness_1917: diff time/network/relationship, identical metadata view ⟨10,10⟩. Single canonical path by design (common-path
    requirement); heterogeneity not claimed.
-10. NEGATIVEs: (a) dropped-hypothesis — metadata_channel_NEGATIVE: raw distinguishes; global id joins; bucket boundary 1099/1100 residue. No declared field
+10. NEGATIVEs: (a) dropped-hypothesis, metadata_channel_NEGATIVE: raw distinguishes; global id joins; bucket boundary 1099/1100 residue. No declared field
     silently inert; every load-bearing field is shown or its residue
     stated.
 11. Composition and imports: 1916 joinedView; 1903 statusView/witnessSnapshot; 1913 pairwiseId/globalId; 1904 eligibilityView. Method: manual proof-term reading
@@ -83,13 +83,13 @@ item confirmed against task steer.
     four tests re-run; decision record: Wave V rebuild follows
     recovered governing plan over superseded index drafts (0 keep);
     reversal criterion is governing-plan change by shehzad.
-16. Empirical claim made: none — no empirical claim made.
+16. Empirical claim made: none, no empirical claim made.
 17. Representational-adequacy requirements: adequacy would require a
     concrete scheme's assumption registry, error bounds, measured
     prover/verifier costs and cross-institution correlation/collusion/
     metadata tests showing the named distinctions; revision trigger is
     evidence a stage distinction cannot represent a real gate/proof
     state. No falsifier invented for in-model results.
-18. Changed statements: programme-level restatement — superseded
+18. Changed statements: programme-level restatement, superseded
     index-based stage 1917 topic replaced by recovered-plan Wave V
     objective; label PARTIAL retained, no upgrade. Baseline 2026-12-19.

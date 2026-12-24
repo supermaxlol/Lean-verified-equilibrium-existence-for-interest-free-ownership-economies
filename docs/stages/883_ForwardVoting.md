@@ -1,4 +1,4 @@
-# Stage 883 — ForwardVoting (forward-looking voters on the issuance rule)
+# Stage 883: ForwardVoting (forward-looking voters on the issuance rule)
 
 Status: PROVED
 

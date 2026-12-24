@@ -1,4 +1,4 @@
-# Stage 882 — VotedOwnership (shares as a distribution, saving from patience, a vote on the rule)
+# Stage 882: VotedOwnership (shares as a distribution, saving from patience, a vote on the rule)
 
 Status: PROVED
 

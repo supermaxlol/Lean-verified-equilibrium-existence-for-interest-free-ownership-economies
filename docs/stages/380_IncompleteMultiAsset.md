@@ -49,7 +49,7 @@ applied. NEGATIVE: `exists_optimum_NEGATIVE` drops the named hypothesis
 `he : ∀ s, 0 < pay d e s` with zero endowment portfolio `![0]`; a
 portfolio with positive consumption in every state costs a positive
 amount at state prices `(1, 1)` while the endowment costs nothing, so no
-optimum exists. Composition: OPEN across stages — the file is
+optimum exists. Composition: OPEN across stages, the file is
 Mathlib-only; inside the file the headline is proved from `K_compact`,
 `small_delta` and `V_diff_le`. Hollow: the optimal portfolio and its
 optimality against every affordable positive-consumption portfolio are

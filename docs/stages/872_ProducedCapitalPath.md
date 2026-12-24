@@ -1,8 +1,8 @@
-# Stage 872 — ProducedCapitalPath (perfect-foresight ownership economy with an input-output technology)
+# Stage 872: ProducedCapitalPath (perfect-foresight ownership economy with an input-output technology)
 
 Status: PROVED
 
-File: [`formal/ProducedCapitalPath.lean`](../../formal/ProducedCapitalPath.lean) (4 audited declarations; imports DynamicIntegratedEconomy). Status: **not compiled in this backfill round** — no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
+File: [`formal/ProducedCapitalPath.lean`](../../formal/ProducedCapitalPath.lean) (4 audited declarations; imports DynamicIntegratedEconomy). Status: **not compiled in this backfill round**, no local compile was run and no CI verdict is in evidence here; qualified `#print axioms` lines are present for the audited declarations, but their audit output is not in evidence.
 
 ## Why this stage
 
