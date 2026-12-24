@@ -1,18 +1,24 @@
 # What has been constructed, proved and tested
 
-As of 24 December 2026. Main through Stage 2040 has 1,995 Lean modules and
-21,469 audited declarations in the retained manifest. Latest published release
-v2.35 (Stages up to 1784) has 1,618 Lean modules and 14,799 audited declarations.
-Main after v2.35 is not a tagged release. Capstones
+As of 24 December 2026. Release v2.36 (stages up to 2040 and the complete core) has
+1,995 Lean modules and 21,469 audited declarations in the retained manifest. Capstones
 remain PARTIAL and residual counts remain 0 closed-conditional, 2 NEGATIVE-bounded,
 10 PARTIAL survivors. Every audited declaration uses only the
 three standard axioms. The summary directly below was first written for v2.30 and is
 updated here for release status and totals; the stage table further down summarises
 Stages 388–1146 and is retained as that tranche's historical account, with Stages
-1147–1784 integrated and published in v2.35 after it. The rest of the file is the
+1147–1784 published in v2.35 and stages 1785–2040 in v2.36 after it. The rest of the file is the
 6 November account of the foundation results; those results still hold and are not repeated above.
 
-## Where we stand (v2.35, December 2026)
+## The complete core (v2.36, December 2026)
+
+An existence theorem from primitives closes the loop from events to settlement in one economy, with
+no last date and uncertain shocks (`CompleteLoopVoteTreeJoin.complete_no_last_date`). A second one
+covers a vote that also changes how many hours people work (`CompleteLoopHoursVoteJoin.hours_loop`).
+The limits, the results that fail and the questions still open are in
+`docs/RELEASE_NOTES_2026-12-24_v2.36.md`. The core does not discharge the older capstones.
+
+## Where we stood before the core (stages up to 1784)
 
 **In one sentence:** we have built, and a computer has checked, an integrated productive-ownership
 economy, within a stated class of models, that runs on ownership instead of interest. It clears its
@@ -23,7 +29,8 @@ and so are the places where it fails.
 What has been proved, from the ground up:
 
 1. **Markets clear with no interest rate.** A competitive equilibrium exists with positive prices,
-   binding budgets and exact clearing. Both welfare theorems hold. Time value comes from patience,
+   binding budgets and exact clearing. The first welfare theorem holds.
+   For the second, only a nonzero separating price is proved. Time value comes from patience,
    not from a lending rate. This holds with many households, incomplete markets, many dates and
    production (Stages 183–390).
 2. **One economy holds all the pieces at once.** Households, enterprises, competing funds, energy
@@ -75,7 +82,7 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** Release v2.35 has 1,618 Lean modules and 14,799 audited results, each resting
+- **Scale.** Release v2.36 has 1,995 Lean modules and 21,469 audited results, each resting
   only on the three standard axioms of mathematics. To our knowledge this is one of the
   largest machine-checked bodies of economic theory. Anyone can rebuild it from source.
 - **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always

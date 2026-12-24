@@ -40,8 +40,8 @@ and its accounts are `CompleteLoopRepairReserve.infinite_reserve`.
 
 ## Remaining gaps
 
-- Each household has some labour or is patient enough against the worst
-  return (`hj`), as in the join.
+- Each household has some labour or is impatient enough next to the
+  worst return (`hj`), as in the join.
 - Each unforecast bill, together with that date's planned bill, is at most the
   reserve and does not fall on the date of a cut. A larger bill closes
   financing; nothing here is safe against anything at all.

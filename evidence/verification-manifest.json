@@ -43673,7 +43673,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_VOTE_TREE_JOIN",
       "source": "formal/CompleteLoopVoteTreeJoin.lean",
-      "source_sha256": "2f42067792c5b14891e8f5050233fd5ee758a3461498b6b9217eb1891c04e257",
+      "source_sha256": "741ea2bc90d86639d551ea909590dd6077797d2d97a1df93bafdb319820b614f",
       "audit_log": "evidence/axioms/CompleteLoopVoteTreeJoin.txt",
       "audit_log_sha256": "cbe0718d8454aaf6f247b8d73406d032d9a1a1a647352d9d13fe7e654c9af5cc",
       "audited_declarations": [
@@ -43697,7 +43697,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_REPAIR_RESERVE_INFINITE",
       "source": "formal/CompleteLoopRepairReserveInfinite.lean",
-      "source_sha256": "cbafa8a8cf51ae30a5f0fd26e9e4bf2797961d32e9a959643d12cd781347cb75",
+      "source_sha256": "f3089bab502e9fc02cd5fc612cc4157f6d91ef3e9a4e3d8db3198cce83b228e6",
       "audit_log": "evidence/axioms/CompleteLoopRepairReserveInfinite.txt",
       "audit_log_sha256": "b27fb9fad24090db0a59d0e467e9e07e6c519c3264a9fa6df1c65b1011009b98",
       "audited_declarations": [
@@ -43714,7 +43714,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_SURPRISE_INFINITE",
       "source": "formal/CompleteLoopSurpriseInfinite.lean",
-      "source_sha256": "9e76090e2b78413a41461618241b5eb626153fddc04682802d13e42d8fbf0b05",
+      "source_sha256": "e2e16576a598392bf9fffa1713632b7dbb6457f4c1bfe7ad414862193bfd6034",
       "audit_log": "evidence/axioms/CompleteLoopSurpriseInfinite.txt",
       "audit_log_sha256": "de123b9790e307a0ebb2713feb3faf904731eb2944f3a3c72e67d8a7a5ad440c",
       "audited_declarations": [
@@ -44384,7 +44384,7 @@
       "stage": "LOOP",
       "title": "The complete loop with no last date in which the vote on the levy moves hours",
       "source": "formal/CompleteLoopHoursVoteJoin.lean",
-      "source_sha256": "3fac074b28055d46545f9299c59a7e11c695a6f0907f5891c45cecff1c6fa9b2",
+      "source_sha256": "a2670a33b424cb80afed8329f4a428cffe27491e6a1f9496c566b52e9d25f84d",
       "audit_log": "evidence/axioms/CompleteLoopHoursVoteJoin.txt",
       "audit_log_sha256": "ba4fdff0ca7bc20a84a7bdf6abc14dc0b52213f39e5ba98cad7abf8fa8be30ed",
       "audited_declarations": [
