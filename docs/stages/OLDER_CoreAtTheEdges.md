@@ -9,9 +9,9 @@ answered here from the core's own equilibrium, or refused by a counterexample.
 
 ## Results
 
-- `true_pair` (**PROVED**): households are alike and the ballot leaves room. Then there
-  are two vote equilibria with no last date whose splits differ at every node. So the
-  outcome is not unique. `CompleteLoopOneOutcome.one_outcome` says when it is.
+- `true_pair` (**PROVED**): households are of one kind, with first claims in proportion to
+  labour, and the ballot leaves room. Then there are two vote equilibria with no last
+  date whose splits differ at every node. So the outcome is not unique. `CompleteLoopOneOutcome.one_outcome` says when it is.
 - `shares_have_no_floor` (**PROVED**): of two owners who never work, the less patient
   one's share falls below every number above zero, for good. So no floor on shares
   comes with the core.

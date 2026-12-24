@@ -41,7 +41,8 @@ This file has both.
 - `SettleI` (**PROVED** in `hours_loop`): the same with the levy split into
   administration paid, the stock carried on and what a cut destroyed.
 - `NodeAt.moves` (**PROVED**): where there is a levy, moving it off wages raises
-  every household's hours, and output, at the capital and compute of that node.
+  output and the hours of every household that can work, at the capital and compute
+  of that node.
 - `best_inf` (**PROVED**): no other plan of consumption, hours and claims does
   better.
 
@@ -53,6 +54,9 @@ This file has both.
   every node the levy is positive, both households work, and the split moves
   their hours. The history that starts with a cut is a closed node.
 - `fast_witness`: compute loses a third a year, and none is ever idle.
+- `owner_loop`: the second household owns all claims at the start and can't work. It
+  votes on the levy, consumes at every node and works zero hours, and the split
+  moves the hours of the other one.
 
 ## NEGATIVE
 
@@ -67,6 +71,8 @@ This file has both.
   This is not the economy of `year_loop`. The first compute is just what firms
   want under the heaviest levy on wages, the levy is 2% of output at every date,
   financing is closed at the first date only, and the future is certain.
+- `no_means_hours_NEGATIVE`: drop `able`. With a household that has neither work nor
+  claims there is no vote equilibrium, whatever the technology.
 - `idle_next` (**PROVED**): the general form. Take a closed node with at least
   the compute that is wanted there. If compute loses less a year than the demand
   for it falls when capital only wears out, `1 - dc > (1 - δ) ^ eD`, there is more
@@ -75,7 +81,9 @@ This file has both.
 
 ## Limits, in full
 
-- Every household can work. Owners who never work are not covered.
+- At least one household can work. One that never works starts with some claims
+  (`SplitCore.able`) and has `β (1 - δ) ^ (1 - σ) < 1` (`hj`), so that living off its
+  claims at the worst return is worth a finite amount.
 - Firms use at most the compute they would want under the heaviest levy on
   wages, and nobody may build beyond that demand. These are rules. Under
   `SplitBase` the first one never binds: capacity is at most that demand at every
@@ -114,9 +122,9 @@ This file has both.
   administration costs something. Every shock can come again after every history,
   so such jumps have no bound on their number, and no levy within `lbar` then
   keeps financing from closing for good
-  (`CompleteLoopRepairSurge.all_output_NEGATIVE`). They are covered up to a last
-  date (`CompleteLoopRepairSurge.votes_surge`). With no last date they are
-  **OPEN**.
+  (`CompleteLoopRepairSurge.all_output_NEGATIVE`). With at most `N` of them along each
+  history they are in `CompleteLoopRepairLasting.lasting_no_last_date`, where the vote
+  on the levy leaves hours alone. The two are not joined.
 - Households do not work less when they are richer. All have the same `ψ`.
 - Curvature is above one, patience below one, and depreciation between zero and
   one. Nobody borrows.
@@ -197,10 +205,10 @@ structure NodeAt (F : Tech) (E : HEcon I κ J) (C : ℝ) (V : VTree Nd I κ J) (
   goods : ∑ j, eatsF F E C V z a j n + z n 0 + iT F V plain z n
       + V.lam n * yT F V plain z n + uc E.P * C
     = yT F V plain z n + (1 - E.P.δ) * kN V plain z n
-  /-- moving the levy off wages raises everyone's hours, and output -/
+  /-- moving the levy off wages raises output, and the hours of everyone who can work -/
   moves : 0 < V.lam n → ∀ s ∈ Set.Icc V.tlo V.thi, ∀ s' ∈ Set.Icc V.tlo V.thi, s < s' →
     YM E (kN V plain z n) C ((1 - s) * V.lam n) < YM E (kN V plain z n) C ((1 - s') * V.lam n) ∧
-      ∀ j, hM E (kN V plain z n) C ((1 - s) * V.lam n) j
+      ∀ j, 0 < E.e j → hM E (kN V plain z n) C ((1 - s) * V.lam n) j
         < hM E (kN V plain z n) C ((1 - s') * V.lam n) j
 
 end Accounts
@@ -283,7 +291,7 @@ theorem node_at (b : SplitCore E x0 dc bc tlo thi r lbar)
   · have h5 := levy_moves_hours H hK hC (levy_between b hl0 hl h4).1
       (show (1 - s') * lam n < (1 - s) * lam n from mul_lt_mul_of_pos_right (by linarith) hlam)
       ((levy_between b hl0 hl h3).2.trans_lt b.wage_ok)
-    exact ⟨h5.2.1, fun j => h5.2.2.1 j (b.works j)⟩
+    exact ⟨h5.2.1, h5.2.2.1⟩
 
 /-- **No plan of consumption, hours and claims does better, with no last date.**
 The plan in force catches up with every plan that keeps the limits and consumes
@@ -434,7 +442,8 @@ heaviest levy on wages, and the rest stands idle. Every other thing is the
 economy's own. When compute is scarce at the start and wears out fast enough
 (`SplitBase`), all of it is in use at every node, at the levy in force, and the
 same plans are the loop of the economy with no such rule on use. -/
-theorem hours_loop [Nonempty I] (b : SplitCore E x dc bc tlo thi r lbar) (hu : 0 ≤ u) (k : ℕ) :
+theorem hours_loop [Nonempty I] (b : SplitCore E x dc bc tlo thi r lbar)
+    (hj : ∀ j, 0 < E.e j ∨ E.P.β j * (1 - E.P.δ) ^ (1 - E.σ j) < 1) (hu : 0 ≤ u) (k : ℕ) :
     ∃ m0 M c ch, 0 < m0 ∧ m0 ≤ E.P.K0 ∧ E.P.K0 ≤ M ∧ 0 < c ∧
       ∀ (St : Type u) [Fintype St] [DecidableEq St] [Nonempty St] (e : St → Disturbance)
         (x0 : InstitutionalState) (f : LevyRule St) (P : List St → St → ℝ),
@@ -449,7 +458,7 @@ theorem hours_loop [Nonempty I] (b : SplitCore E x dc bc tlo thi r lbar) (hu : 0
           ((∃ t g0, SplitBase E x dc bc tlo thi r lbar t g0) →
             LoopI (market E) E (cap ((onTree e x0 f P (splitD E x dc bc tlo thi r lbar) u).full c) z)
               e x0 f P (splitD E x dc bc tlo thi r lbar) u c z a) := by
-  obtain ⟨m0, M, c, ch, h1, h2, h3, h4, hall⟩ := idle_votes.{u} b k
+  obtain ⟨m0, M, c, ch, h1, h2, h3, h4, hall⟩ := idle_votes.{u} b hj k
   refine ⟨m0, M, c, ch, h1, h2, h3, h4, fun St _ _ _ e x0 f P hx0 hP hP1 hlev hrow => ?_⟩
   have hok : InfOK (onTree e x0 f P (splitD E x dc bc tlo thi r lbar) u) lbar k :=
     onTree_ok hu hP hP1 hlev hrow
@@ -470,7 +479,8 @@ omit [Fintype St] in
 /-- **The tight rule (PROVED)**: one administration while financing is open and
 two after a failed repair. `hours_loop` applies, and the institution holds one
 administration while open and nothing after a failure. -/
-theorem tight_loop [Nonempty I] (b : SplitCore E x dc bc tlo thi r lbar) (hu : 0 ≤ u) :
+theorem tight_loop [Nonempty I] (b : SplitCore E x dc bc tlo thi r lbar)
+    (hj : ∀ j, 0 < E.e j ∨ E.P.β j * (1 - E.P.δ) ^ (1 - E.σ j) < 1) (hu : 0 ≤ u) :
     ∃ m0 M c ch, 0 < m0 ∧ m0 ≤ E.P.K0 ∧ E.P.K0 ≤ M ∧ 0 < c ∧
       ∀ (St : Type u) [Fintype St] [DecidableEq St] [Nonempty St] (e : St → Disturbance)
         (x0 : InstitutionalState) (P : List St → St → ℝ),
@@ -490,7 +500,7 @@ theorem tight_loop [Nonempty I] (b : SplitCore E x dc bc tlo thi r lbar) (hu : 0
             LoopI (market E) E
               (cap ((onTree e x0 (tightRule x0) P (splitD E x dc bc tlo thi r lbar) u).full c) z)
               e x0 (tightRule x0) P (splitD E x dc bc tlo thi r lbar) u c z a) := by
-  obtain ⟨m0, M, c, ch, h1, h2, h3, h4, hall⟩ := hours_loop.{u} b hu 1
+  obtain ⟨m0, M, c, ch, h1, h2, h3, h4, hall⟩ := hours_loop.{u} b hj hu 1
   refine ⟨m0, M, c, ch, h1, h2, h3, h4, fun St _ _ _ e x0 P hx0 hb hs hP hP1 hlev => ?_⟩
   have hl : ∀ n : IHist St, (levyAt e x0 (tightRule x0) (ihl n) : ℝ) * u ≤ lbar := fun n => by
     refine le_trans (mul_le_mul_of_nonneg_right ?_ hu) hlev
@@ -550,7 +560,8 @@ theorem year_loop {dc : ℝ} (h0 : 0 ≤ dc) (h1 : dc < 1) :
         (splitD yearH ![3 / 4, 1 / 4] dc 100 0 1 VotingRulesOnMenu.majorityRule (1 / 50))
         (1 / 10000) c z a) := by
   obtain ⟨m0, M, c, ch, h2, h3, h4, h5, hall⟩ :=
-    tight_loop.{0} (yearS_core h0 h1) (u := 1 / 10000) (by norm_num)
+    tight_loop.{0} (yearS_core h0 h1)
+      (fun j => Or.inl (by fin_cases j <;> norm_num [yearH])) (u := 1 / 10000) (by norm_num)
   obtain ⟨z, a, hL, hB, hC, -, hm⟩ := hall Bool shock canonicalInstitutionalState cutP
     canonical_institutional_viability canonical_tight.1 (fun s => by cases s <;> decide)
     (fun _ s => by cases s <;> norm_num [cutP]) (fun _ => by norm_num [cutP])
@@ -564,7 +575,9 @@ theorem year_loop {dc : ℝ} (h0 : 0 ≤ dc) (h1 : dc < 1) :
         split_ifs <;> norm_num
       exact_mod_cast this
     have hl : 0 < (yearT dc).lam n := mul_pos (by linarith) (by norm_num)
-    refine ⟨hl, fun j => ?_, (hL.node n).moves hl⟩
+    refine ⟨hl, fun j => ?_, fun s hs s' hs' hss =>
+      ⟨((hL.node n).moves hl s hs s' hs' hss).1, fun j => ((hL.node n).moves hl s hs s' hs' hss).2 j
+        (by fin_cases j <;> norm_num [yearH])⟩⟩
     have hw := (hL.node n).clears.2.2.2.1.1
     have he : 0 < yearH.e j := by fin_cases j <;> norm_num [yearH]
     show 0 < (_ * yearH.e j / CompleteLoopHoursTree.yearχ) ^ (1 : ℝ)
@@ -593,7 +606,107 @@ theorem fast_witness : ∃ (m0 M c : ℝ) (z : Plan (IHist Bool)) (a : Fin 2 →
     year_loop (dc := 1 / 3) (by norm_num) (by norm_num)
   have hL := h6 rfl
   exact ⟨m0, M, c, z, a, h1, h2, hL, h3, h4, fun n => ⟨(h5 n).1, fun s hs s' hs' hss =>
-    ((hL.node n).moves (h5 n).1 s hs s' hs' hss).2⟩⟩
+    fun j => ((hL.node n).moves (h5 n).1 s hs s' hs' hss).2 j
+      (by fin_cases j <;> norm_num [yearH])⟩⟩
+
+/-- The yearly economy with chosen hours in which only the first household can
+work. The second is an owner, with patience `0.94` and curvature `3/2`. -/
+noncomputable def ownS : HEcon (Fin 2) (Fin 1) (Fin 1) :=
+  { yearH with σ := fun _ => 3 / 2, e := ![1, 0] }
+
+theorem ownS_core {dc : ℝ} (h0 : 0 ≤ dc) (h1 : dc < 1) :
+    SplitCore ownS ![0, 1] dc 100 0 1 VotingRulesOnMenu.majorityRule (1 / 50) :=
+  { yearS_core h0 h1 with
+    hreg :=
+      { yearH_reg with
+        e_nonneg := fun j => by fin_cases j <;> norm_num [ownS]
+        works := ⟨0, by norm_num [ownS]⟩ }
+    σ_gt_one := fun _ => by norm_num [ownS]
+    x0_nonneg := fun j => by fin_cases j <;> norm_num
+    x0_sum := by simp
+    able := fun j => by
+      fin_cases j
+      · left; norm_num [ownS]
+      · right; norm_num }
+
+theorem ownS_means (j : Fin 2) :
+    0 < ownS.e j ∨ ownS.P.β j * (1 - ownS.P.δ) ^ (1 - ownS.σ j) < 1 := by
+  fin_cases j
+  · left; norm_num [ownS]
+  · right; exact CompleteLoopVoteTreeOwners.owner_patience
+
+/-- **Witness: an owner who never works votes on the levy that moves hours
+(PROVED).** Yearly numbers, no last date. The second household owns all claims
+at the start and can't work. The levy is 1% of output, 2% after a failed repair,
+and a cut comes with chance `1/4` a year. There is the loop of `hours_loop`. At
+every node the levy is positive, the first household works and the owner works
+zero hours, both consume, and moving the levy off wages would raise hours and
+output. The history that starts with a cut is a closed node. -/
+theorem owner_loop {dc : ℝ} (h0 : 0 ≤ dc) (h1 : dc < 1) :
+    ∃ (m0 M c ch : ℝ) (z : Plan (IHist Bool)) (a : Fin 2 → IHist Bool → ℝ) (C : IHist Bool → ℝ)
+      (V : VTree (IHist Bool) (Fin 2) (Fin 1) (Fin 1)),
+      V = (onTree shock canonicalInstitutionalState (tightRule canonicalInstitutionalState) cutP
+        (splitD ownS ![0, 1] dc 100 0 1 VotingRulesOnMenu.majorityRule (1 / 50))
+          (1 / 10000)).full c ∧
+      C = usedN ownS ((1 - 0) * (1 / 50)) V z ∧ 0 < m0 ∧ 0 < c ∧
+      LoopI (idleMarket ownS ((1 - 0) * (1 / 50))) ownS C shock canonicalInstitutionalState
+        (tightRule canonicalInstitutionalState) cutP
+        (splitD ownS ![0, 1] dc 100 0 1 VotingRulesOnMenu.majorityRule (1 / 50))
+        (1 / 10000) c z a ∧
+      (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧ (∀ n, c ≤ z n 1 ∧ z n 1 ≤ ch) ∧
+      ¬ FinancingOpen (stateAt shock canonicalInstitutionalState
+        (tightRule canonicalInstitutionalState) [true]) ∧
+      ∀ n, 0 < V.lam n ∧ 0 < hoursF ownS (C n) V z 0 n ∧ hoursF ownS (C n) V z 1 n = 0 ∧
+        (∀ j, 0 < consF (idleMarket ownS ((1 - 0) * (1 / 50))) ownS V z a j n) ∧
+        ∀ s ∈ Set.Icc (0 : ℝ) 1, ∀ s' ∈ Set.Icc (0 : ℝ) 1, s < s' →
+          YM ownS (kN V plain z n) (C n) ((1 - s) * V.lam n)
+              < YM ownS (kN V plain z n) (C n) ((1 - s') * V.lam n) ∧
+            hM ownS (kN V plain z n) (C n) ((1 - s) * V.lam n) 0
+              < hM ownS (kN V plain z n) (C n) ((1 - s') * V.lam n) 0 := by
+  obtain ⟨m0, M, c, ch, h2, h3, h4, h5, hall⟩ :=
+    tight_loop.{0} (ownS_core h0 h1) ownS_means (u := 1 / 10000) (by norm_num)
+  obtain ⟨z, a, hL, hB, hC, -, -⟩ := hall Bool shock canonicalInstitutionalState cutP
+    canonical_institutional_viability canonical_tight.1 (fun s => by cases s <;> decide)
+    (fun _ s => by cases s <;> norm_num [cutP]) (fun _ => by norm_num [cutP])
+    (by rw [canonical_tight.2]; norm_num)
+  refine ⟨m0, M, c, ch, z, a, _, _, rfl, rfl, h2, h5, hL, hB, hC, first_cut_inf, fun n => ?_⟩
+  have h6 : (100 : ℝ) ≤ levyAt shock canonicalInstitutionalState
+      (tightRule canonicalInstitutionalState) (ihl n) := by
+    have : 100 ≤ levyAt shock canonicalInstitutionalState
+        (tightRule canonicalInstitutionalState) (ihl n) := by
+      show 100 ≤ (if _ then 2 * 100 else 100)
+      split_ifs <;> norm_num
+    exact_mod_cast this
+  have hw := (hL.node n).clears.2.2.2.1.1
+  refine ⟨mul_pos (by linarith) (by norm_num), ?_, ?_, fun j => ((hL.node n).saves j).2,
+    fun s hs s' hs' hss => ?_⟩
+  · show 0 < (_ * (1 : ℝ) / CompleteLoopHoursTree.yearχ) ^ (1 : ℝ)
+    rw [Real.rpow_one, mul_one]
+    exact div_pos hw yearχ_pos
+  · show (_ * (0 : ℝ) / CompleteLoopHoursTree.yearχ) ^ (1 : ℝ) = 0
+    rw [Real.rpow_one, mul_zero, zero_div]
+  · have h7 := (hL.node n).moves (mul_pos (by linarith) (by norm_num)) s hs s' hs' hss
+    exact ⟨h7.1, h7.2 0 (by norm_num [ownS])⟩
+
+/-- **NEGATIVE: neither work nor claims.** Drop the condition `able` for one
+household. At the first node it has nothing to consume, so there is no vote
+equilibrium with any technology, levies, closures, chances and least capacity. -/
+theorem no_means_hours_NEGATIVE {S I κ J : Type*} [Fintype S] [Fintype I] [DecidableEq I]
+    [Fintype κ] [Fintype J] {W : VInf S I κ J} {F : Tech} {om : ℝ} {j : I} (hℓ : W.ℓ j = 0)
+    (hx : W.x0 j = 0) : ¬ ∃ c z a, VoteEqI F om W c z a := by
+  rintro ⟨c, z, a, hv⟩
+  set r0 : IHist S := ⟨0, Fin.elim0⟩
+  have h1 := hv.pos j r0
+  have h2 := (hv.limits j r0).1
+  have h3 : ain (W.house c) j (a j) r0 = 0 := by
+    show W.x0 j * W.P.K0 = 0
+    rw [hx, zero_mul]
+  have h4 : yI F om W c z j r0 = 0 := by
+    show W.ℓ j * _ = 0
+    rw [hℓ, zero_mul]
+  unfold cN at h1
+  rw [h3, h4] at h1
+  linarith
 
 end Witness
 
@@ -755,7 +868,8 @@ theorem slow_wear_NEGATIVE :
   refine ⟨hb, yearF_start.le, slowW_ok dc, fun c z a hv k hk => ?_, ?_⟩
   · refine idle_next hb rfl hv.toAllocI hk rfl hK0 ?_ (hown c z a) yearF_start.ge hp
     exact (market_clears yearF_reg hK0 hC0 (hτ hv.toAllocI).1 (hτ hv.toAllocI).2).2.2.2.2.1.2.1
-  · obtain ⟨m0, M, c, ch, -, -, -, -, hall⟩ := idle_votes.{0} hb 1
+  · obtain ⟨m0, M, c, ch, -, -, -, -, hall⟩ := idle_votes.{0} hb
+      (fun j => Or.inl (by fin_cases j <;> norm_num [yearF, yearH])) 1
     obtain ⟨z, a, hv, -, -⟩ := hall Unit (slowW dc) rfl (slowW_ok dc)
     refine ⟨c, z, a, hv, fun k hk => ?_⟩
     refine idle_next hb rfl hv.toAllocI hk rfl hK0 ?_ (hown c z a) yearF_start.ge hp
@@ -775,6 +889,10 @@ end CompleteLoopHoursVoteJoin
 #print axioms CompleteLoopHoursVoteJoin.tight_loop
 #print axioms CompleteLoopHoursVoteJoin.year_loop
 #print axioms CompleteLoopHoursVoteJoin.fast_witness
+#print axioms CompleteLoopHoursVoteJoin.ownS_core
+#print axioms CompleteLoopHoursVoteJoin.ownS_means
+#print axioms CompleteLoopHoursVoteJoin.owner_loop
+#print axioms CompleteLoopHoursVoteJoin.no_means_hours_NEGATIVE
 #print axioms CompleteLoopHoursVoteJoin.idle_next
 #print axioms CompleteLoopHoursVoteJoin.slowW_ok
 #print axioms CompleteLoopHoursVoteJoin.slow_power

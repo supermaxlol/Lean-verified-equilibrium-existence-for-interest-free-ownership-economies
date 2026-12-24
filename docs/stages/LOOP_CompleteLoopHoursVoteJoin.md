@@ -15,19 +15,21 @@ The theorem to cite is `hours_loop`. For any levy rule whose levies cost at most
 `tight_loop` is the instance for the tight rule.
 
 Witnesses at yearly numbers: `year_loop` for any wear of compute, and `fast_witness`, where compute loses a third a year and all
-of it is in use at every date.
+of it is in use at every date. In `owner_loop` the second household owns all claims at the start and never works. It votes on the
+levy that moves the hours of the other one.
 
 NEGATIVE: `slow_wear_NEGATIVE`. When compute loses 4% a year or less, against 8% for capital, and a repair fails at the first
 date, every vote equilibrium of the economy with no rule on use has more compute at the second date than firms would want under the
 heaviest levy on wages. So the scarcity that `split_votes` gives fails without the condition on wear. Under a lighter levy firms
 may still want all of it, so this does not show that compute is idle there. With the rule on use an equilibrium exists and
 compute does stand idle in it. The economy differs from that of `year_loop` in its first compute, its levy and its closures.
-`idle_next` is the general form.
+`idle_next` is the general form. `no_means_hours_NEGATIVE`: with a household that has neither work nor claims there is no vote
+equilibrium.
 
-Limits: every household can work. Firms use at most the compute they would want under the heaviest levy on wages, and nobody may
+Limits: at least one household can work. One that never works starts with some claims and has `β (1 - δ) ^ (1 - σ) < 1`. Firms use at most the compute they would want under the heaviest levy on wages, and nobody may
 build beyond that. Between a loss of 4.2% and a third a year, whether compute is ever idle at yearly numbers is not settled.
 Which split wins is not computed. The levy's size is a rule. Uniqueness is not claimed.
 The quota is at least one half, the weights of the votes are continuous in the claims, and the largest levies on claims and on
 wages are below the shares of capital and labour. The institution starts viable.
-An economy in which a lasting jump in costs can happen is not covered, since every shock can come again. Such jumps are covered
-up to a last date (`CompleteLoopRepairSurge.votes_surge`), and with no last date they are **OPEN**. The full list is in the file.
+An economy in which a lasting jump in costs can happen is not covered, since every shock can come again. With at most `N` such jumps
+along each history they are in `CompleteLoopRepairLasting`, where the vote on the levy leaves hours alone. The two are not joined. The full list is in the file.

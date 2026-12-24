@@ -10,7 +10,7 @@ and every use of output is named. The vote changes hours, output, rent and incom
 | --- | --- |
 | `split_votes_tight` | Existence from primitives, with the levy rule and the institution of `CompleteLoopVoteTight`. |
 | `split_at` | The accounts of a node: the labour market clears at the levy on wages in force, all compute is used, budgets hold, and goods balance with the cost of work named. |
-| `SplitAt.moves` | Moving the levy off wages raises every household's hours, and output, at the capital and compute of that node. |
+| `SplitAt.moves` | Moving the levy off wages raises output, and the hours of every household that can work, at the capital and compute of that node. |
 | `SplitSettle`, `SplitLast` | Settlement with administration, the stock carried on and what a cut destroyed as terms of their own, and settlement at a last date. |
 | `best_hours` | No other plan of consumption, hours and claims does better. |
 | `split_witness` | Yearly numbers. Capital loses 8% a year and compute a third. The levy is 1% of output, and 2% after a failed repair. A closed node with a next date is on the tree. |
@@ -23,7 +23,7 @@ owner's best split can jump without it.
 **Limits, in full.** The header of the module has the same list.
 
 - The tree is finite. `CompleteLoopHoursVoteJoin.hours_loop` has no last date. Here, at the last date the institution's stock and the compute are still there.
-- Every household can work. Owners who never work are not covered.
+- At least one household can work. One that never works has some claims at the start.
 - Compute is scarce at the start and wears out fast enough. Nobody may build more of it than next date's demand under
   the heaviest levy on wages.
 - Which split wins is not computed, and that the vote changes over time is not shown.

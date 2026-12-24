@@ -15,6 +15,6 @@ closures in a row, and all chances.
 Proof: vote equilibria on every cut of the tree with one band, their limit node by node, plans that catch up with every rival,
 slopes that pass to the limit, and the gain bound of `CompleteLoopTreeGain`.
 
-Limits: every household can work. The cap on use is a rule. Without it, and with idle compute, existence is **OPEN**.
+Limits: at least one household can work. One that never works starts with some claims and has `β (1 - δ) ^ (1 - σ) < 1`. The cap on use is a rule. Without it, and with idle compute, existence is **OPEN**.
 
 The loop on top of it, with its witnesses, accounts and NEGATIVE, is `CompleteLoopHoursVoteJoin`.

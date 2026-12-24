@@ -41,9 +41,9 @@ conditions of the infinite tree with at most one closure in a row
 ## Remaining gaps
 
 - **Surges that last are not here.** A lasting surge doubles the cost for
-  good. Surges that last are covered up to a last date
-  (`CompleteLoopRepairSurge.votes_surge`). With no last date they are **OPEN**,
-  with or without a reserve. Without a bound on their number no levy rule
+  good. With at most `N` of them along each history they are in
+  `CompleteLoopRepairLasting.lasting_no_last_date`, together with the reserve and
+  with no last date. Without a bound on their number no levy rule
   keeps financing open
   (`CompleteLoopRepairSurge.endless_surge_NEGATIVE`).
 - **The reserve and the levy are rules, not votes.** The theorems hold for

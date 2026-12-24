@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 2020,
-  "audited_endpoints": 21678,
+  "module_count": 2022,
+  "audited_endpoints": 21726,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -43673,7 +43673,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_VOTE_TREE_JOIN",
       "source": "formal/CompleteLoopVoteTreeJoin.lean",
-      "source_sha256": "741ea2bc90d86639d551ea909590dd6077797d2d97a1df93bafdb319820b614f",
+      "source_sha256": "13be24ba80a9c920381f21b0e7c684885f3c8b1566f5f90645b6571f80b3528b",
       "audit_log": "evidence/axioms/CompleteLoopVoteTreeJoin.txt",
       "audit_log_sha256": "cbe0718d8454aaf6f247b8d73406d032d9a1a1a647352d9d13fe7e654c9af5cc",
       "audited_declarations": [
@@ -43697,7 +43697,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_REPAIR_RESERVE_INFINITE",
       "source": "formal/CompleteLoopRepairReserveInfinite.lean",
-      "source_sha256": "f3089bab502e9fc02cd5fc612cc4157f6d91ef3e9a4e3d8db3198cce83b228e6",
+      "source_sha256": "4823bd11090566afa9f9e9af257489cea3fadf6bbe0fb33e18b97690d84adcc3",
       "audit_log": "evidence/axioms/CompleteLoopRepairReserveInfinite.txt",
       "audit_log_sha256": "b27fb9fad24090db0a59d0e467e9e07e6c519c3264a9fa6df1c65b1011009b98",
       "audited_declarations": [
@@ -43994,9 +43994,9 @@
       "stage": "LOOP",
       "title": "Votes on a levy that changes how much people work, on every finite tree",
       "source": "formal/CompleteLoopHoursVoteTree.lean",
-      "source_sha256": "2175b41ca4b315472273b82dc524cfcbf088a93f335338fb08f0781ba48adadb",
+      "source_sha256": "0985f94e18b277878023bdac0d93ebf63b7d787e8dea7e552b3d44b74993333a",
       "audit_log": "evidence/axioms/CompleteLoopHoursVoteTree.txt",
-      "audit_log_sha256": "0ba267f56e576a46e83cf1deead65baf86ff20c0b3a2bc494e95f91b3477c494",
+      "audit_log_sha256": "e272606bc31db1b196fdec207b47ae0ad0fe63bef60b72dc518b32fdfd2287aa",
       "audited_declarations": [
         "CompleteLoopHoursVoteTree.ph_facts",
         "CompleteLoopHoursVoteTree.tau_mem",
@@ -44033,6 +44033,8 @@
         "CompleteLoopHoursVoteTree.muT_cont",
         "CompleteLoopHoursVoteTree.dSplitT_cont",
         "CompleteLoopHoursVoteTree.dInvT_cont",
+        "CompleteLoopHoursVoteTree.heldT_workers",
+        "CompleteLoopHoursVoteTree.mixT_floor",
         "CompleteLoopHoursVoteTree.heldT_slopes",
         "CompleteLoopHoursVoteTree.heldT_exists",
         "CompleteLoopHoursVoteTree.fullT_prim",
@@ -44041,6 +44043,7 @@
         "CompleteLoopHoursVoteTree.scarce_all",
         "CompleteLoopHoursVoteTree.SplitCore.tau0",
         "CompleteLoopHoursVoteTree.SplitCore.base",
+        "CompleteLoopHoursVoteTree.SplitCore.voteBase",
         "CompleteLoopHoursVoteTree.sim_slopes",
         "CompleteLoopHoursVoteTree.sim_votes",
         "CompleteLoopHoursVoteTree.split_votes_on_every_tree"
@@ -44051,7 +44054,7 @@
       "stage": "LOOP",
       "title": "The complete loop in which the vote on the levy moves hours",
       "source": "formal/CompleteLoopHoursVoteTight.lean",
-      "source_sha256": "9c76f053fdfad744dfa10fab978b5344da86a811abed7e1f30a20e0a06c85406",
+      "source_sha256": "ee9f5880ea3e9a5e115087db95e3531905d82f37d2fe80a38c360c9e38b29367",
       "audit_log": "evidence/axioms/CompleteLoopHoursVoteTight.txt",
       "audit_log_sha256": "7a8f98e802d320ad7fce4c851de67a41829c117a5d8c5bf5d83ffa1c169f42c1",
       "audited_declarations": [
@@ -44123,12 +44126,13 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_LONG_SHARE",
       "source": "formal/CompleteLoopLongShare.lean",
-      "source_sha256": "6052b134c308c13658fccbd771009c4a2ffae42411b47f65339a421a78341ec2",
+      "source_sha256": "6c7f110a6b3fc3584343bc94803ab3669fe84f72dc61248efea6f9ee54aa7c07",
       "audit_log": "evidence/axioms/CompleteLoopLongShare.txt",
-      "audit_log_sha256": "41f80e38bc337a1a23f21dfb90f80c390da49fa48eed03924fe92de2a8667428",
+      "audit_log_sha256": "a4625e396bc35e2e2eed29c5ddf95a9f0031be68bbc710d321e93201482b8c4a",
       "audited_declarations": [
         "CompleteLoopLongShare.share_test",
         "CompleteLoopLongShare.crra_scale",
+        "CompleteLoopLongShare.scaled_ratio",
         "CompleteLoopLongShare.idle_ratio",
         "CompleteLoopLongShare.no_vote_helps_NEGATIVE",
         "CompleteLoopLongShare.at_eq",
@@ -44141,7 +44145,10 @@
         "CompleteLoopLongShare.chance_one",
         "CompleteLoopLongShare.eat_succ",
         "CompleteLoopLongShare.owner_carries",
+        "CompleteLoopLongShare.move_worthless",
+        "CompleteLoopLongShare.move_slope",
         "CompleteLoopLongShare.euler_line",
+        "CompleteLoopLongShare.euler_ge",
         "CompleteLoopLongShare.grow_pos",
         "CompleteLoopLongShare.grow_succ",
         "CompleteLoopLongShare.claims_sum",
@@ -44152,7 +44159,8 @@
         "CompleteLoopLongShare.fourW_ok",
         "CompleteLoopLongShare.four_means",
         "CompleteLoopLongShare.long_share_witness"
-      ]
+      ],
+      "lint_warnings": 0
     },
     "CompleteLoopGroupExit": {
       "stage": "LOOP",
@@ -44186,13 +44194,16 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_ONE_OUTCOME",
       "source": "formal/CompleteLoopOneOutcome.lean",
-      "source_sha256": "205ea29e2e9b1c9f97144c57982f794f28a78204095f6ed92bd5d7e50c495e5e",
+      "source_sha256": "29bc8072b6d0219fb550ce5f0ccd651b348738ed2520979905b50e8f2e04d491",
       "audit_log": "evidence/axioms/CompleteLoopOneOutcome.txt",
-      "audit_log_sha256": "7fc60b92a6f55fbb23160d1253476f19e08071441e25c0e77290e0548163a0f4",
+      "audit_log_sha256": "24032e51efa66412164dc3da13ea1f16d7ee776ddaaaf0bf188e4d5fe32436fe",
       "audited_declarations": [
+        "CompleteLoopOneOutcome.Alike.inProportion",
         "CompleteLoopOneOutcome.alike_same",
         "CompleteLoopOneOutcome.alike_share",
         "CompleteLoopOneOutcome.hold1_base",
+        "CompleteLoopOneOutcome.lower_incomes",
+        "CompleteLoopOneOutcome.same_incomes",
         "CompleteLoopOneOutcome.several_outcomes",
         "CompleteLoopOneOutcome.outcomes_differ",
         "CompleteLoopOneOutcome.plenty_flat",
@@ -44214,7 +44225,8 @@
         "CompleteLoopOneOutcome.twinRisk_ok",
         "CompleteLoopOneOutcome.one_witness",
         "CompleteLoopOneOutcome.group_exit_witness"
-      ]
+      ],
+      "lint_warnings": 0
     },
     "CompleteLoopPatientOwner": {
       "stage": "LOOP",
@@ -44327,7 +44339,7 @@
       "stage": "LOOP",
       "title": "The vote on who bears the levy moves hours: the equilibrium with no last date",
       "source": "formal/CompleteLoopHoursVoteCut.lean",
-      "source_sha256": "f0c673f4c54c8aacfdbb9d035ba7f7c925f2346437c91860dded75e849f55ecf",
+      "source_sha256": "2c0425b6ed18559c06f4e04c4d75bf0b1a87f734431f0d8a7d8b79a93a8efd1c",
       "audit_log": "evidence/axioms/CompleteLoopHoursVoteCut.txt",
       "audit_log_sha256": "dc178e58c061b7ce762fa2979f01eae8cdae9dd86bf468f8a7fe111bfc7e3137",
       "audited_declarations": [
@@ -44384,9 +44396,9 @@
       "stage": "LOOP",
       "title": "The complete loop with no last date in which the vote on the levy moves hours",
       "source": "formal/CompleteLoopHoursVoteJoin.lean",
-      "source_sha256": "a2670a33b424cb80afed8329f4a428cffe27491e6a1f9496c566b52e9d25f84d",
+      "source_sha256": "feb0db45799f7d3caba2cbf1ae847a3c861a9cbc9fd07c4abf587eadee6fe660",
       "audit_log": "evidence/axioms/CompleteLoopHoursVoteJoin.txt",
-      "audit_log_sha256": "ba4fdff0ca7bc20a84a7bdf6abc14dc0b52213f39e5ba98cad7abf8fa8be30ed",
+      "audit_log_sha256": "2be76ceaf348e2fceabc14fba1cd35e04134848337236ceb6bf56e31e035df2b",
       "audited_declarations": [
         "CompleteLoopHoursVoteJoin.node_at",
         "CompleteLoopHoursVoteJoin.dsum_le",
@@ -44396,10 +44408,70 @@
         "CompleteLoopHoursVoteJoin.tight_loop",
         "CompleteLoopHoursVoteJoin.year_loop",
         "CompleteLoopHoursVoteJoin.fast_witness",
+        "CompleteLoopHoursVoteJoin.ownS_core",
+        "CompleteLoopHoursVoteJoin.ownS_means",
+        "CompleteLoopHoursVoteJoin.owner_loop",
+        "CompleteLoopHoursVoteJoin.no_means_hours_NEGATIVE",
         "CompleteLoopHoursVoteJoin.idle_next",
         "CompleteLoopHoursVoteJoin.slowW_ok",
         "CompleteLoopHoursVoteJoin.slow_power",
         "CompleteLoopHoursVoteJoin.slow_wear_NEGATIVE"
+      ],
+      "lint_warnings": 0
+    },
+    "CompleteLoopRepairLasting": {
+      "stage": "LOOP",
+      "title": "Cost jumps that last, with a reserve, and no last date",
+      "source": "formal/CompleteLoopRepairLasting.lean",
+      "source_sha256": "3e46f03d482ea0e643a3306f111abada933eb03e25ccca21650e3d4e073676a4",
+      "audit_log": "evidence/axioms/CompleteLoopRepairLasting.txt",
+      "audit_log_sha256": "8bafe0d273cf207ba2be52b092c3527b727c41be31c05895e4580985136db14d",
+      "audited_declarations": [
+        "CompleteLoopRepairLasting.bill_surges",
+        "CompleteLoopRepairLasting.both_step",
+        "CompleteLoopRepairLasting.both_stock",
+        "CompleteLoopRepairLasting.lasting_open_iff",
+        "CompleteLoopRepairLasting.both_le",
+        "CompleteLoopRepairLasting.both_row",
+        "CompleteLoopRepairLasting.lab_fst",
+        "CompleteLoopRepairLasting.labP_eq",
+        "CompleteLoopRepairLasting.histProb_lab",
+        "CompleteLoopRepairLasting.lab_reach",
+        "CompleteLoopRepairLasting.lab_follows",
+        "CompleteLoopRepairLasting.fixed_jump_NEGATIVE",
+        "CompleteLoopRepairLasting.upTo_surges",
+        "CompleteLoopRepairLasting.vote_links",
+        "CompleteLoopRepairLasting.bothInf_full",
+        "CompleteLoopRepairLasting.bothInf_ok",
+        "CompleteLoopRepairLasting.lasting_no_last_date",
+        "CompleteLoopRepairLasting.fourP_law",
+        "CompleteLoopRepairLasting.four_lasting",
+        "CompleteLoopRepairLasting.lasting_witness",
+        "CompleteLoopRepairLasting.lasting_owner_witness"
+      ],
+      "lint_warnings": 0
+    },
+    "CompleteLoopLongShareWorkers": {
+      "stage": "LOOP",
+      "title": "The share of a household that works, in the long run",
+      "source": "formal/CompleteLoopLongShareWorkers.lean",
+      "source_sha256": "e554b63378acddc7b56a92ec6f45e85495fca6dc84fde83444b91c9a2806d07c",
+      "audit_log": "evidence/axioms/CompleteLoopLongShareWorkers.txt",
+      "audit_log_sha256": "f517de07f4e67496f165876a8330e7611a7f47030b09b7bd3886416d9d5cef6c",
+      "audited_declarations": [
+        "CompleteLoopLongShareWorkers.val_line",
+        "CompleteLoopLongShareWorkers.loses_ground",
+        "CompleteLoopLongShareWorkers.runs_out",
+        "CompleteLoopLongShareWorkers.less_patient_worker",
+        "CompleteLoopLongShareWorkers.any_division_lasts",
+        "CompleteLoopLongShareWorkers.pairP_regular",
+        "CompleteLoopLongShareWorkers.pairW_base",
+        "CompleteLoopLongShareWorkers.line_ok",
+        "CompleteLoopLongShareWorkers.runs_out_witness",
+        "CompleteLoopLongShareWorkers.restP_regular",
+        "CompleteLoopLongShareWorkers.restW_base",
+        "CompleteLoopLongShareWorkers.rest_level",
+        "CompleteLoopLongShareWorkers.share_not_settled_NEGATIVE"
       ],
       "lint_warnings": 0
     },
@@ -44453,7 +44525,7 @@
       "stage": "OLDER",
       "title": "The complete core at its edges: a pair of outcomes, floors, interest, crowds and a stock",
       "source": "formal/CoreAtTheEdges.lean",
-      "source_sha256": "110361909df77e262500b69935e8594d3655e7879a3562e6f24ea1ecd562bb94",
+      "source_sha256": "8cb71c937f03810e6b5505d1da1e47e70ee97b0b42d2b9d0aa08a734f7054c30",
       "audit_log": "evidence/axioms/CoreAtTheEdges.txt",
       "audit_log_sha256": "ec0620fa4b1a35209cba6302a3b887782ec2b0938a8d3b6d7a784cdbccff2ba6",
       "audited_declarations": [

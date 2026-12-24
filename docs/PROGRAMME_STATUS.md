@@ -1,7 +1,8 @@
 # What has been constructed, proved and tested
 
 As of 24 December 2026. Release v2.36 (stages up to 2040 and the complete core) has
-1,995 Lean modules and 21,469 audited declarations in the retained manifest. Capstones
+1,995 Lean modules and 21,469 audited declarations. The main branch is ahead of it, with
+1,997 modules and 21,517 audited declarations in the retained manifest. Capstones
 remain PARTIAL and residual counts remain 0 closed-conditional, 2 NEGATIVE-bounded,
 10 PARTIAL survivors. Every audited declaration uses only the
 three standard axioms. The summary directly below was first written for v2.30 and is
@@ -17,6 +18,15 @@ no last date and uncertain shocks (`CompleteLoopVoteTreeJoin.complete_no_last_da
 covers a vote that also changes how many hours people work (`CompleteLoopHoursVoteJoin.hours_loop`).
 The limits, the results that fail and the questions still open are in
 `docs/RELEASE_NOTES_2026-12-24_v2.36.md`. The core does not discharge the older capstones.
+
+Added on the main branch since v2.36:
+
+- Lasting jumps in costs with a reserve and no last date, when what a shock brings may depend on the
+  history and at most `N` jumps last along each (`CompleteLoopRepairLasting.lasting_no_last_date`).
+- Owners who never work in the vote that changes hours, when they start with some claims and are
+  impatient enough (`CompleteLoopHoursVoteJoin.hours_loop`, `owner_loop`).
+- The long-run share of households that work, for a certain future only
+  (`CompleteLoopLongShareWorkers`). With real risk it is **OPEN**.
 
 ## Where we stood before the core (stages up to 1784)
 

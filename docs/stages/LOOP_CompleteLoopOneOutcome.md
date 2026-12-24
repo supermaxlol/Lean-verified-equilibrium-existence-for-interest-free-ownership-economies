@@ -6,8 +6,10 @@ The complete loop with no last date has a vote equilibrium
 (`CompleteLoopVoteTreeCut.vote_equilibrium_no_last_date`). Is it the only one? Here
 are an exact case with a continuum of them, and an exact case with one.
 
-Both are about households that are alike: the same patience, curvature, labour and
-first claims. They then carry the same claims (`alike_same`).
+Both are about households in proportion (`InProportion`): the same patience and the same
+curvature, and each starts with the same part of all claims as of all labour. They
+may be of any sizes. Each then holds that part at every node (`alike_share`).
+Households that are alike are one case (`Alike.inProportion`, `alike_same`).
 
 ## Many
 
@@ -19,6 +21,8 @@ first claims. They then carry the same claims (`alike_same`).
 - PROVED `every_split_one_floor`: when compute is plentiful and does not wear out, one
   floor on capacity serves every split, so all these outcomes are outcomes of one
   economy with the same givens (`floor_free`).
+- PROVED `lower_incomes`: a change in incomes is carried only if those whose income rises
+  somewhere are decisive.
 - PROVED `outcomes_differ`: on a line of dates with open financing and a levy, two of
   them with different splits do not have the same claims and capacity. The split
   changes the return on saving.
@@ -46,13 +50,14 @@ first claims. They then carry the same claims (`alike_same`).
 
 ## What this says
 
-The ballot on the split is where the choice between outcomes lies. When people are
-alike it is not decided by their votes, though it matters to all of them.
+The ballot on the split is where the choice between outcomes lies. When people are in
+proportion it is not decided by their votes, though it matters to all of them.
 
 ## Limits
 
-- Whether the outcome is unique is **OPEN** when households differ, and when compute is
-  short. Its rent is paid to claims, so the return is not output at the margin.
+- Here the outcome is unique only when households are in proportion and compute is
+  plentiful. When compute is short its rent is paid to claims, so the return is not
+  output at the margin.
 - `good_of_vote`, `every_split_one_floor` and both witnesses need compute that never wears
   out, and plenty of it. When compute wears out or is short, `several_outcomes` still
   gives an outcome for every split, but the floor on capacity may differ from split
@@ -60,4 +65,5 @@ alike it is not decided by their votes, though it matters to all of them.
 - "Exactly one" is for one given floor on capacity and a split that is fixed and not
   voted on. It is about claims, capital, capacity and consumption. The voted share of
   investment is not covered: with no rent, every share invests nothing.
-- The continuum comes from households that are exactly alike.
+- The continuum comes from households whose claims are exactly in proportion to their
+  labour.

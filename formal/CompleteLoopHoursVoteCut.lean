@@ -47,7 +47,9 @@ its NEGATIVE, is `CompleteLoopHoursVoteJoin`.
 
 ## Limits
 
-- Every household can work. Owners who never work are not covered here.
+- At least one household can work. One that never works starts with some claims and
+  has `β (1 - δ) ^ (1 - σ) < 1` (`hj`), so that living off its claims at the worst
+  return is worth a finite amount.
 - In `idle_votes` the cap on the use of compute is a rule of the economy, like
   the cap on building it. Under a lighter levy firms may want a little more
   than the cap when some is idle.
@@ -514,7 +516,8 @@ theorem Lim.scarce (h : InfOK W lbar k)
 
 /-- **Plans and laws in the limit (PROVED).** -/
 theorem Lim.alloc [DecidableEq S] (h : InfOK W lbar k) (hc : c ≤ capTot W.P) (hK : m0 ≤ W.P.K0)
-    (hℓ : ∀ j, 0 < W.ℓ j) (hβ : ∀ j, W.P.β j < 1) : AllocI (simW W p lbar) om W c z a := by
+    (hb : CompleteLoopVoteTreeRange.VoteBase W.toVData lbar)
+    (hj : ∀ j, 0 < W.ℓ j ∨ W.P.β j * (1 - W.P.δ) ^ (1 - W.σ j) < 1) : AllocI (simW W p lbar) om W c z a := by
   have hf := L.full h
   have hm0 := L.m0_pos
   let r0 : Hist S 0 := ⟨⟨0, Nat.succ_pos 0⟩, Fin.elim0⟩
@@ -537,8 +540,9 @@ theorem Lim.alloc [DecidableEq S] (h : InfOK W lbar k) (hc : c ≤ capTot W.P) (
     rw [(L.eq _).build]
     exact capOutT_loc hA _ hq'
   set yl : I → ℝ := fun j => W.ℓ j * (om * ((W.prod.ω - (1 - W.tlo) * lbar) * W.prod.Y c m0))
-  have hyl : ∀ j, 0 < yl j := fun j => mul_pos (hℓ j) (mul_pos L.moves.om_pos
-    (mul_pos (sub_pos.mpr hf.wage_ok) (hf.mreg.Y_pos hc0 hm0)))
+  have hw0 : 0 < om * ((W.prod.ω - (1 - W.tlo) * lbar) * W.prod.Y c m0) := mul_pos L.moves.om_pos
+    (mul_pos (sub_pos.mpr hf.wage_ok) (hf.mreg.Y_pos hc0 hm0))
+  have hyl : ∀ j, 0 ≤ yl j := fun j => mul_nonneg (hf.ℓ_nonneg j) hw0.le
   have hg : ∀ T, Moves (W.cut T c) p om := fun T =>
     ⟨L.moves.shares, L.moves.p_pos, L.moves.om_pos, L.moves.om_le⟩
   have hylow : ∀ T j n, yl j ≤ (numsT (simW W p lbar) om (W.cut T c) (hold (fun _ => m0) M)
@@ -557,7 +561,7 @@ theorem Lim.alloc [DecidableEq S] (h : InfOK W lbar k) (hc : c ≤ capTot W.P) (
     exact mul_le_mul_of_nonneg_left (le_trans (mul_le_mul_of_nonneg_left
       (mul_le_mul_of_nonneg_left ((hf.mreg.Y_mono hc0 h1 hm0 h2).trans
         (yT_low (L.hyp T) (hg T) hz n).1) (sub_nonneg.mpr hf.wage_ok.le)) L.moves.om_pos.le)
-      (incomes_low (L.hyp T) (hg T) hz n).2.1) (hℓ j).le
+      (incomes_low (L.hyp T) (hg T) hz n).2.1) (hf.ℓ_nonneg j)
   have hret : ∀ T n, 1 - W.P.δ ≤ (numsT (simW W p lbar) om (W.cut T c) (hold (fun _ => m0) M)
       (zT T)).1 n := fun T n => by
     obtain ⟨MM, hz⟩ := L.box T
@@ -569,31 +573,27 @@ theorem Lim.alloc [DecidableEq S] (h : InfOK W lbar k) (hc : c ≤ capTot W.P) (
     exact (le_add_of_nonneg_left h4).trans h3
   have hd : 0 ≤ 1 - W.P.δ := sub_nonneg.mpr hf.reg.δ_le_one
   obtain ⟨hr, hy⟩ := L.nums h
-  choose Q hQ using fun j => disc_sum (chance_of h) (hf.reg.β_pos j) (hβ j)
-  have hplan := fun j => by
+  have hplan : ∀ j, Limits (W.house c) j (a j) ∧
+      (∀ n, 0 < cN (W.house c) (rI (simW W p lbar) om W c z) (yI (simW W p lbar) om W c z) j (a j) n) ∧
+      ∀ b, Limits (W.house c) j b →
+        (∀ n, 0 < cN (W.house c) (rI (simW W p lbar) om W c z) (yI (simW W p lbar) om W c z) j b n) →
+        ∀ ε > 0, ∀ᶠ N in atTop,
+          dsum N (fun n => (W.house c).π j n * crraUtility (W.σ j) (cN (W.house c)
+              (rI (simW W p lbar) om W c z) (yI (simW W p lbar) om W c z) j b n))
+            ≤ dsum N (fun n => (W.house c).π j n * crraUtility (W.σ j) (cN (W.house c)
+              (rI (simW W p lbar) om W c z) (yI (simW W p lbar) om W c z) j (a j) n)) + ε := fun j => by
     have hF : 0 ≤ W.x0 j * W.P.K0 := mul_nonneg (hf.x0_nonneg j) hf.reg.K0_pos.le
-    have hx : ∀ n, 0 ≤ ain (W.house c) j (fun _ => (0 : ℝ)) n := fun n => by
-      unfold ain
-      rcases (W.house c).tr.par n with _ | m
-      · exact hF
-      · exact le_rfl
+    obtain ⟨pl, low, Q, hp1, hp2, hp3, hp4⟩ :=
+      safe_plan hb h c (fun hl => mul_pos hl hw0) (hyl j) (hj j)
     exact CompleteLoopTreeCatch.catch_limit (E := W.house c) (j := j) (σ := W.σ j) rfl
       (hf.σ_gt_one j) (fun n => mul_pos (pow_pos (hf.reg.β_pos j) _) (h.pr_pos n)) hF hd L.mono
       (rT := fun T => (numsT (simW W p lbar) om (W.cut T c) (hold (fun _ => m0) M) (zT T)).1)
       (yT := fun T => (numsT (simW W p lbar) om (W.cut T c) (hold (fun _ => m0) M) (zT T)).2)
       (aT := fun T => aT T j) (fun T n => hd.trans (hret T n))
-      (fun T n => (hyl j).le.trans (hylow T j n)) (fun T => (L.eq T).best j)
+      (fun T n => (hyl j).trans (hylow T j n)) (fun T => (L.eq T).best j)
       (r := rI (simW W p lbar) om W c z) (y := yI (simW W p lbar) om W c z) (a := a j) hr (hy j)
-      (L.alim j) (pl := fun _ => 0) (low := fun _ => yl j)
-      (fun n => ⟨le_rfl, fun _ => mul_nonneg hd (hx n)⟩) (fun _ => hyl j)
-      (fun T n => by
-        have h1 := mul_nonneg (hd.trans (hret T n)) (hx (emb T n))
-        have h2 := hylow T j n
-        show yl j ≤ _ * ain (W.house c) j (fun _ => (0 : ℝ)) (emb T n) + _ - 0
-        linarith)
-      (Q := yl j ^ (1 - W.σ j) * Q j) (((hQ j).const_mul _).congr fun N => by
-        rw [← dsum_cmul]
-        exact dsum_congr fun n _ => mul_comm _ _)
+      (L.alim j) (pl := pl) (low := low) hp1 hp2
+      (fun T n => hp3 (emb T n) _ _ (hret T n) (hylow T j n)) (Q := Q) hp4
   exact
     { limits := fun j => (hplan j).1
       pos := fun j => (hplan j).2.1
@@ -799,7 +799,7 @@ theorem gainI_pos {F : Tech} (hA : AllocI F om W c z a) (hσ : ∀ j, 1 < W.σ j
 
 variable (hA : AllocI (simW W p lbar) om W c z a) (hs : SlopesI (simW W p lbar) p om lbar W c z a)
   (hf : VHypT (W.full c) lbar M ch (fun _ => m0)) (g : Moves (W.full c) p om)
-  (hℓ : ∀ j, 0 < W.ℓ j) (hzB : z ∈ ZBox (W.full c) M ch) (hband : ∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M)
+  (hzB : z ∈ ZBox (W.full c) M ch) (hband : ∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M)
 include hA hf hband
 
 theorem xI_nonneg (n : IHist S) (j : I) : 0 ≤ xN (W.full c) plain z a n j := by
@@ -818,7 +818,6 @@ theorem muI_pos (hf : VHypT (W.full c) lbar M ch (fun _ => m0)) (j : I) (n : IHi
 
 include hs g hzB
 
-include hℓ in
 /-- **No split beats the one in force, with no last date (PROVED).** -/
 theorem split_unbeatenI : ∀ n, ∀ s ∈ Set.Icc W.tlo W.thi,
     ¬ MovesI (simW W p lbar) om W c z a n (ySplitT (simW W p lbar) om (W.full c) plain z a n s) := by
@@ -837,7 +836,7 @@ theorem split_unbeatenI : ∀ n, ∀ s ∈ Set.Icc W.tlo W.thi,
   obtain ⟨ex, emu, eds, -, -⟩ := margT_plain (W := W) (c := c) (a := a) (p := p) (om := om)
     (lbar := lbar) hband (simW W p lbar)
   have ei := incT_plain (W := W) (c := c) (a := a) (om := om) hband (simW W p lbar)
-  have h2 := splitT_sign hf g hzB (a := a) (j := i) (n := n) (hℓ i)
+  have h2 := splitT_sign hf g hzB (a := a) (j := i) (n := n)
     (by erw [emu]; exact muI_pos hA hf i n) (by rw [ex]; exact xI_nonneg hA hf hband n i) hs'
     (by erw [emu, ei]
         refine h1.trans_le (le_of_eq ?_)
@@ -1078,7 +1077,8 @@ structure InBand (W : VInf S I κ J) (c m0 M ch : ℝ) (z : Plan (IHist S)) : Pr
 variable [Nonempty I]
 
 /-- **Constants that serve every tree of shocks.** -/
-theorem hours_limit (b : SplitCore E x0 dc bc tlo thi r lbar) (k : ℕ) :
+theorem hours_limit (b : SplitCore E x0 dc bc tlo thi r lbar)
+    (hj : ∀ j, 0 < E.e j ∨ E.P.β j * (1 - E.P.δ) ^ (1 - E.σ j) < 1) (k : ℕ) :
     ∃ m0 M c ch, 0 < m0 ∧ m0 ≤ E.P.K0 ∧ E.P.K0 ≤ M ∧ 0 < c ∧
       ∀ (S : Type u) [Fintype S] [DecidableEq S] [Nonempty S] (W : VInf S I κ J), W.toVData = splitD E x0 dc bc tlo thi r lbar →
         InfOK W lbar k →
@@ -1099,10 +1099,10 @@ theorem hours_limit (b : SplitCore E x0 dc bc tlo thi r lbar) (k : ℕ) :
   obtain ⟨zT, aT, φ, z, a, L⟩ := lim_exists (W := W) (p := pw E) (om := omE E) (c := c)
     (fun T => (hT T).1) g fun T => (hT T).2.2
   have hf := L.full h
-  have hℓ : ∀ j, 0 < W.ℓ j := fun j => div_pos (eff_pos b.hreg (b.works j)) (Th_pos b.hreg)
-  have hA := L.alloc h h5 h2 hℓ b.β_lt_one
+  have hA := L.alloc h h5 h2 b.voteBase fun j => (hj j).imp_left fun h' =>
+    div_pos (eff_pos b.hreg h') (Th_pos b.hreg)
   have hs := L.slopesI h hA
-  refine ⟨z, a, ⟨hA, split_unbeatenI hA hs hf g hℓ L.zbox L.bandz,
+  refine ⟨z, a, ⟨hA, split_unbeatenI hA hs hf g L.zbox L.bandz,
     invest_unbeatenI hA hs hf g L.zbox L.bandz⟩, ⟨L.bandz, fun n => L.zmem n 1, fun n => ?_,
     fun n => cap_pos hf L.zbox n⟩, hf, g, L.zbox, ?_⟩
   · rw [← kH_plain (W := W) (c := c) L.bandz]; exact kN_pos hf z n
@@ -1130,7 +1130,8 @@ there is a vote equilibrium in which output, rent and incomes, at every split
 a voter compares, are those of the labour market that clears there with the
 compute in use. Compute beyond what firms want under the heaviest levy on
 wages stands idle. No condition on wear, on the start or on scarcity. -/
-theorem idle_votes (b : SplitCore E x0 dc bc tlo thi r lbar) (k : ℕ) :
+theorem idle_votes (b : SplitCore E x0 dc bc tlo thi r lbar)
+    (hj : ∀ j, 0 < E.e j ∨ E.P.β j * (1 - E.P.δ) ^ (1 - E.σ j) < 1) (k : ℕ) :
     ∃ m0 M c ch, 0 < m0 ∧ m0 ≤ E.P.K0 ∧ E.P.K0 ≤ M ∧ 0 < c ∧
       ∀ (S : Type u) [Fintype S] [DecidableEq S] [Nonempty S] (W : VInf S I κ J), W.toVData = splitD E x0 dc bc tlo thi r lbar →
         InfOK W lbar k →
@@ -1138,7 +1139,7 @@ theorem idle_votes (b : SplitCore E x0 dc bc tlo thi r lbar) (k : ℕ) :
           ((∃ t g0, SplitBase E x0 dc bc tlo thi r lbar t g0) →
             VoteEqI (market E) (omE E) W c z a ∧
             ∀ n, cap (W.full c) z n ≤ demS E (kN (W.full c) plain z n) ((1 - tlo) * lbar)) := by
-  obtain ⟨m0, M, c, ch, h1, h2, h3, h4, hall⟩ := hours_limit.{u} b k
+  obtain ⟨m0, M, c, ch, h1, h2, h3, h4, hall⟩ := hours_limit.{u} b hj k
   refine ⟨m0, M, c, ch, h1, h2, h3, h4, fun S _ _ _ W hW h => ?_⟩
   obtain ⟨z, a, hv, hB, hf, g, hz, hsc⟩ := hall S W hW h
   obtain ⟨D', lam, kap, pr⟩ := W
@@ -1197,13 +1198,14 @@ theorem idle_votes (b : SplitCore E x0 dc bc tlo thi r lbar) (k : ℕ) :
 /-- **Votes that move hours, with no last date, and no idle compute (PROVED).**
 Under `SplitBase` compute is scarce at every node, so the rule on use in
 `idle_votes` never binds and the equilibrium is one of the economy itself. -/
-theorem split_votes (b : SplitBase E x0 dc bc tlo thi r lbar t g0) (k : ℕ) :
+theorem split_votes (b : SplitBase E x0 dc bc tlo thi r lbar t g0)
+    (hj : ∀ j, 0 < E.e j ∨ E.P.β j * (1 - E.P.δ) ^ (1 - E.σ j) < 1) (k : ℕ) :
     ∃ m0 M c ch, 0 < m0 ∧ m0 ≤ E.P.K0 ∧ E.P.K0 ≤ M ∧ 0 < c ∧
       ∀ (S : Type u) [Fintype S] [DecidableEq S] [Nonempty S] (W : VInf S I κ J), W.toVData = splitD E x0 dc bc tlo thi r lbar →
         InfOK W lbar k →
         ∃ z a, VoteEqI (market E) (omE E) W c z a ∧ InBand W c m0 M ch z ∧
           ∀ n, cap (W.full c) z n ≤ demS E (kN (W.full c) plain z n) ((1 - tlo) * lbar) := by
-  obtain ⟨m0, M, c, ch, h1, h2, h3, h4, hall⟩ := idle_votes.{u} b.toSplitCore k
+  obtain ⟨m0, M, c, ch, h1, h2, h3, h4, hall⟩ := idle_votes.{u} b.toSplitCore hj k
   refine ⟨m0, M, c, ch, h1, h2, h3, h4, fun S _ _ _ W hW h => ?_⟩
   obtain ⟨z, a, -, hB, hs⟩ := hall S W hW h
   obtain ⟨hv, hsc⟩ := hs ⟨t, g0, b⟩
