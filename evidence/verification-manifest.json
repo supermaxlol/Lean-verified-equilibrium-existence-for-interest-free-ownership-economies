@@ -17,7 +17,7 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
   "module_count": 1996,
-  "audited_endpoints": 21490,
+  "audited_endpoints": 21497,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -43994,9 +43994,9 @@
       "stage": "LOOP",
       "title": "Votes on a levy that changes how much people work, on every finite tree",
       "source": "formal/CompleteLoopHoursVoteTree.lean",
-      "source_sha256": "2175b41ca4b315472273b82dc524cfcbf088a93f335338fb08f0781ba48adadb",
+      "source_sha256": "0985f94e18b277878023bdac0d93ebf63b7d787e8dea7e552b3d44b74993333a",
       "audit_log": "evidence/axioms/CompleteLoopHoursVoteTree.txt",
-      "audit_log_sha256": "0ba267f56e576a46e83cf1deead65baf86ff20c0b3a2bc494e95f91b3477c494",
+      "audit_log_sha256": "e272606bc31db1b196fdec207b47ae0ad0fe63bef60b72dc518b32fdfd2287aa",
       "audited_declarations": [
         "CompleteLoopHoursVoteTree.ph_facts",
         "CompleteLoopHoursVoteTree.tau_mem",
@@ -44033,6 +44033,8 @@
         "CompleteLoopHoursVoteTree.muT_cont",
         "CompleteLoopHoursVoteTree.dSplitT_cont",
         "CompleteLoopHoursVoteTree.dInvT_cont",
+        "CompleteLoopHoursVoteTree.heldT_workers",
+        "CompleteLoopHoursVoteTree.mixT_floor",
         "CompleteLoopHoursVoteTree.heldT_slopes",
         "CompleteLoopHoursVoteTree.heldT_exists",
         "CompleteLoopHoursVoteTree.fullT_prim",
@@ -44041,6 +44043,7 @@
         "CompleteLoopHoursVoteTree.scarce_all",
         "CompleteLoopHoursVoteTree.SplitCore.tau0",
         "CompleteLoopHoursVoteTree.SplitCore.base",
+        "CompleteLoopHoursVoteTree.SplitCore.voteBase",
         "CompleteLoopHoursVoteTree.sim_slopes",
         "CompleteLoopHoursVoteTree.sim_votes",
         "CompleteLoopHoursVoteTree.split_votes_on_every_tree"
@@ -44051,7 +44054,7 @@
       "stage": "LOOP",
       "title": "The complete loop in which the vote on the levy moves hours",
       "source": "formal/CompleteLoopHoursVoteTight.lean",
-      "source_sha256": "9c76f053fdfad744dfa10fab978b5344da86a811abed7e1f30a20e0a06c85406",
+      "source_sha256": "ee9f5880ea3e9a5e115087db95e3531905d82f37d2fe80a38c360c9e38b29367",
       "audit_log": "evidence/axioms/CompleteLoopHoursVoteTight.txt",
       "audit_log_sha256": "7a8f98e802d320ad7fce4c851de67a41829c117a5d8c5bf5d83ffa1c169f42c1",
       "audited_declarations": [
@@ -44327,7 +44330,7 @@
       "stage": "LOOP",
       "title": "The vote on who bears the levy moves hours: the equilibrium with no last date",
       "source": "formal/CompleteLoopHoursVoteCut.lean",
-      "source_sha256": "f0c673f4c54c8aacfdbb9d035ba7f7c925f2346437c91860dded75e849f55ecf",
+      "source_sha256": "2c0425b6ed18559c06f4e04c4d75bf0b1a87f734431f0d8a7d8b79a93a8efd1c",
       "audit_log": "evidence/axioms/CompleteLoopHoursVoteCut.txt",
       "audit_log_sha256": "dc178e58c061b7ce762fa2979f01eae8cdae9dd86bf468f8a7fe111bfc7e3137",
       "audited_declarations": [
@@ -44384,9 +44387,9 @@
       "stage": "LOOP",
       "title": "The complete loop with no last date in which the vote on the levy moves hours",
       "source": "formal/CompleteLoopHoursVoteJoin.lean",
-      "source_sha256": "a2670a33b424cb80afed8329f4a428cffe27491e6a1f9496c566b52e9d25f84d",
+      "source_sha256": "33e79f1d3c98e82db993d3439c0bdd65b508d2af49d16518e23356ce87d68579",
       "audit_log": "evidence/axioms/CompleteLoopHoursVoteJoin.txt",
-      "audit_log_sha256": "ba4fdff0ca7bc20a84a7bdf6abc14dc0b52213f39e5ba98cad7abf8fa8be30ed",
+      "audit_log_sha256": "2be76ceaf348e2fceabc14fba1cd35e04134848337236ceb6bf56e31e035df2b",
       "audited_declarations": [
         "CompleteLoopHoursVoteJoin.node_at",
         "CompleteLoopHoursVoteJoin.dsum_le",
@@ -44396,6 +44399,10 @@
         "CompleteLoopHoursVoteJoin.tight_loop",
         "CompleteLoopHoursVoteJoin.year_loop",
         "CompleteLoopHoursVoteJoin.fast_witness",
+        "CompleteLoopHoursVoteJoin.ownS_core",
+        "CompleteLoopHoursVoteJoin.ownS_means",
+        "CompleteLoopHoursVoteJoin.owner_loop",
+        "CompleteLoopHoursVoteJoin.no_means_hours_NEGATIVE",
         "CompleteLoopHoursVoteJoin.idle_next",
         "CompleteLoopHoursVoteJoin.slowW_ok",
         "CompleteLoopHoursVoteJoin.slow_power",

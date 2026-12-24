@@ -33,7 +33,8 @@ incomes. The levy rule, the institution and the account of the levy are those of
   investment in compute, the levy, and running compute. The rent is part of
   capital income, so it is in what households use, save or invest.
 - `SplitAt.moves` (**PROVED**): where there is a levy, moving it off wages raises
-  every household's hours, and output, at the capital and compute of that node.
+  output and the hours of every household that can work, at the capital and compute
+  of that node.
 - `SplitSettle` (**PROVED** in `split_votes_tight`): the same with the levy split
   into administration paid, the stock carried on and what a cut destroyed.
 - `SplitLast` (**PROVED** in `split_votes_tight`): at a last date nothing is
@@ -68,7 +69,8 @@ incomes. The levy rule, the institution and the account of the levy are those of
 - The tree is finite. `CompleteLoopHoursVoteJoin.hours_loop` has no last date.
   Here, at the last date the institution's stock and the compute
   are still there.
-- Every household can work. Owners who never work are not covered.
+- At least one household can work. One that never works has some claims at the
+  start (`SplitCore.able`).
 - Compute is scarce at the start and wears out fast enough (`Wears`). Nobody may
   build more of it than next date's demand under the heaviest levy on wages.
 - Which split wins is not computed. That another split would change hours is
@@ -153,11 +155,11 @@ structure SplitAt (E : HEcon I κ J) (V : VTree Nd I κ J) (z : Plan Nd) (a : I 
   goods : ∑ j, eatsS E V z a j n + z n 0 + iT (market E) V plain z n
       + V.lam n * yT (market E) V plain z n + uc E.P * cap V z n
     = yT (market E) V plain z n + (1 - E.P.δ) * kN V plain z n
-  /-- moving the levy off wages raises everyone's hours, and output -/
+  /-- moving the levy off wages raises output, and the hours of everyone who can work -/
   moves : 0 < V.lam n → ∀ s ∈ Set.Icc V.tlo V.thi, ∀ s' ∈ Set.Icc V.tlo V.thi, s < s' →
     YM E (kN V plain z n) (cap V z n) ((1 - s) * V.lam n)
         < YM E (kN V plain z n) (cap V z n) ((1 - s') * V.lam n) ∧
-      ∀ j, hM E (kN V plain z n) (cap V z n) ((1 - s) * V.lam n) j
+      ∀ j, 0 < E.e j → hM E (kN V plain z n) (cap V z n) ((1 - s) * V.lam n) j
         < hM E (kN V plain z n) (cap V z n) ((1 - s') * V.lam n) j
 
 /-- No plan of consumption, hours and claims does better, within the limits
@@ -275,7 +277,7 @@ theorem split_at [Fintype Nd] (b : SplitCore E x0 dc bc tlo thi r lbar)
   · have h5 := levy_moves_hours H hK hC (hτ s' h4).1
       (show (1 - s') * lam n < (1 - s) * lam n from mul_lt_mul_of_pos_right (by linarith) hlam)
       ((hτ s h3).2.trans_lt b.wage_ok)
-    exact ⟨h5.2.1, fun j => h5.2.2.1 j (b.works j)⟩
+    exact ⟨h5.2.1, h5.2.2.1⟩
 
 /-- **Hours, claims and consumption are best together (PROVED).** -/
 theorem best_hours [Fintype Nd] (b : SplitCore E x0 dc bc tlo thi r lbar)
@@ -601,7 +603,7 @@ theorem yearS_core {dc : ℝ} (h0 : 0 ≤ dc) (h1 : dc < 1) :
   wage_ok := by norm_num [yearH, scarceP, ordP]
   x0_nonneg := fun j => by fin_cases j <;> norm_num
   x0_sum := by rw [Fin.sum_univ_two]; norm_num
-  works := fun j => by fin_cases j <;> norm_num [yearH]
+  able := fun j => Or.inl (by fin_cases j <;> norm_num [yearH])
   dc_nonneg := h0
   dc_lt_one := h1
   bc_pos := by norm_num
@@ -661,7 +663,9 @@ theorem split_witness :
       exact_mod_cast levy_pos hk
     have hl : 0 < (treeV shock canonicalInstitutionalState cutP T yearS (1 / 10000) c).lam n :=
       mul_pos (by linarith) (by norm_num)
-    refine ⟨hl, fun j => ?_, (e1.node n).moves hl⟩
+    refine ⟨hl, fun j => ?_, fun s hs s' hs' hss =>
+      ⟨((e1.node n).moves hl s hs s' hs' hss).1, fun j => ((e1.node n).moves hl s hs s' hs' hss).2 j
+        (by fin_cases j <;> norm_num [yearH])⟩⟩
     have hw := (e1.node n).clears.2.2.2.1.1
     have he : 0 < yearH.e j := by fin_cases j <;> norm_num [yearH]
     show 0 < (_ * yearH.e j / yearχ) ^ (1 : ℝ)
