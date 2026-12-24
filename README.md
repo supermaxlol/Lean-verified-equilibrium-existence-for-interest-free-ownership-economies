@@ -1504,3 +1504,8 @@ saves its progress, and re-running it continues where it stopped.
 ## Author
 
 Shehzad Ahmed. ORCID [0009-0007-3538-6811](https://orcid.org/0009-0007-3538-6811).
+
+## Licence
+
+MIT or Apache 2.0, at your choice. Twelve files with other people's Apache code are under Apache 2.0
+only. See `LICENSE` and `NOTICE.md`.

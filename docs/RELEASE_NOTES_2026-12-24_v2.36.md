@@ -204,6 +204,14 @@ The full working record is in `docs/release-notes/v2.36-change-log.md`. Witness
 and NEGATIVE theorems were added to many older stages. Many still have none.
 The labels audit is in `docs/audit/`.
 
+## Licence
+
+This release is available under the MIT License or the Apache License 2.0, at
+the reader's choice. Twelve files contain other people's Apache code and are
+under Apache 2.0 only. `LICENSE` lists them and `NOTICE.md` credits their
+sources. In v2.35 the licence file named MIT and many file headers named
+Apache 2.0. The licence file now covers both.
+
 ## How to check it
 
 Run `lake build` for a fresh build, then `python3 scripts/verify_release.py`
