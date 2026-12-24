@@ -8,7 +8,7 @@ We have machine-checked a large part of the answer, and we say plainly which par
 The latest release is v2.36. It holds the complete core and stages up to 2040, with 1,995 Lean
 modules and 21,469 audited declarations, all on the standard axioms only. The release notes are in
 [`docs/RELEASE_NOTES_2026-12-24_v2.36.md`](docs/RELEASE_NOTES_2026-12-24_v2.36.md). The main branch is ahead of the
-release, with 1,998 modules and 21,540 audited declarations. What was added since is marked below.
+release, with 1,999 modules and 21,597 audited declarations. What was added since is marked below.
 
 **In one sentence:** within a stated class of models, a computer has checked an interest-free
 competitive equilibrium for a two-date exchange economy, and many results about production,
@@ -80,8 +80,12 @@ no last date, within the limits in the header of its file.
   A rule caps the use of compute at what firms would want under the heaviest levy on wages, and the rest
   stands idle. When compute is scarce at the start and wears out fast enough, all of it is in use and the rule
   never binds (`CompleteLoopHoursVoteCut.split_votes`). When it wears out slowly, a failed repair can leave
-  some idle under the rule. Without the rule, whether an
-  equilibrium exists when compute is idle is **OPEN**.
+  some idle under the rule.
+- **The rule on idle compute can't be dropped, a counterexample** (`CompleteLoopHoursNoRule`, since the
+  release): an economy that meets every other condition has no equilibrium with no last date without the
+  rule, and has one with it. The owner who decides the vote switches between two splits, and what people
+  save in expecting either one makes it pick the other. Its numbers are chosen to be exact and are not
+  yearly. Whether it can happen at yearly numbers is **OPEN**.
 
 What has been proved, from the ground up:
 

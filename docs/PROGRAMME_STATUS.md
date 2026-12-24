@@ -2,7 +2,7 @@
 
 As of 24 December 2026. Release v2.36 (stages up to 2040 and the complete core) has
 1,995 Lean modules and 21,469 audited declarations. The main branch is ahead of it, with
-1,998 modules and 21,540 audited declarations in the retained manifest. Capstones
+1,999 modules and 21,597 audited declarations in the retained manifest. Capstones
 remain PARTIAL and residual counts remain 0 closed-conditional, 2 NEGATIVE-bounded,
 10 PARTIAL survivors. Every audited declaration uses only the
 three standard axioms. The summary directly below was first written for v2.30 and is
@@ -31,6 +31,9 @@ Added on the main branch since v2.36:
   vote, whatever people differ in. When compute is short, one path of compute gives one outcome, if
   households start in proportion and financing never closes. **OPEN**: two answers in the vote on new
   compute, one outcome when people differ with the split fixed, and nodes where financing closes.
+- The rule on idle compute can't be dropped (`CompleteLoopHoursNoRule.no_rule_NEGATIVE`): one economy
+  has an equilibrium with the rule and none without it. Whether that can happen at yearly numbers
+  is **OPEN**.
 
 ## Where we stood before the core (stages up to 1784)
 
