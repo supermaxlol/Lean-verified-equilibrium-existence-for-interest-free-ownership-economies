@@ -6,6 +6,7 @@ Author: Shehzad Ahmed
 import CompleteLoopReplan
 import CompleteLoopVoteTreeJoin
 import CompleteLoopRepairReserveInfinite
+import CompleteLoopExitInfinite
 
 /-!
 # Planning again after a shock nobody forecast, with no last date

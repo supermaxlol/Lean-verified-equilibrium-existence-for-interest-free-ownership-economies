@@ -1,0 +1,5 @@
+'CompleteLoopExitInfinite.exit_of_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopExitInfinite.exit_no_last_date' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopExitInfinite.exit_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopExitInfinite.exit_shut_gate_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopExitInfinite.exit_no_labour_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
