@@ -53,9 +53,9 @@ derived here.
   `1 / 5 ≤ (4 / 5) / (1 + 1)`, and its node resources do not fall when
   the split rises from `1 / 16` to `1 / 2` at levy `1 / 4`.
 - `owner_NEGATIVE` (**PROVED**): dropping the condition breaks the
-  result in the same economy at the same splits. A pure owner with
-  `x = 1` and `ell = 0` has strictly lower node resources at the higher
-  split, even though output doubles. So the condition
+  result in the same economy. At levy `1 / 5`, a pure owner with
+  `x = 1` and `ell = 0` has strictly lower node resources at split
+  `3 / 8` than at split `7 / 100`. So the condition
   `x ≤ ell / (1 + ψ)` cannot simply be removed.
 
 ## Limits
@@ -330,48 +330,88 @@ theorem salvage_witness :
     norm_num
 
 /-- **NEGATIVE (PROVED).** Drop `x ≤ ell / (1 + ψ)`: a pure owner with
-`x = 1` and `ell = 0` in the same witness economy, at the same levy and
-splits, has strictly lower node resources at the higher split. The
-condition cannot simply be removed. -/
+`x = 1` and `ell = 0` in the same witness economy, at levy `1 / 5`,
+has strictly lower node resources at split `3 / 8` than at split
+`7 / 100`. The condition cannot simply be removed. -/
 theorem owner_NEGATIVE :
-    ¬ nodeRes witM 1 16 (1 / 4) (1 / 16) 1 0 0
-      ≤ nodeRes witM 1 16 (1 / 4) (1 / 2) 1 0 0 := by
+    ¬ nodeRes witM 1 16 (1 / 5) (7 / 100) 1 0 0
+      ≤ nodeRes witM 1 16 (1 / 5) (3 / 8) 1 0 0 := by
   have hα : witM.P.α = 1 / 4 := rfl
   have hγ : witM.P.γ = 1 / 2 := rfl
   have hδ : witM.P.δ = 1 / 2 := rfl
-  have hroom : ∀ s : ℝ, s = 1 / 16 ∨ s = 1 / 2 →
-      tau (1 / 4) s < 1 - witM.P.α - witM.P.γ := by
+  have hroom : ∀ s : ℝ, s = 7 / 100 ∨ s = 3 / 8 →
+      tau (1 / 5) s < 1 - witM.P.α - witM.P.γ := by
     intro s hs
     unfold tau
     rw [hα, hγ]
     rcases hs with rfl | rfl <;> norm_num
-  have e1 := nodeRes_eq witM_reg (K := 1) (C := 16) (lam := 1 / 4)
-    (s := 1 / 16) (x := 1) (ell := 0) (invest := 0)
+  have e1 := nodeRes_eq witM_reg (K := 1) (C := 16) (lam := 1 / 5)
+    (s := 7 / 100) (x := 1) (ell := 0) (invest := 0)
     one_pos (by norm_num) (by unfold tau; norm_num)
     (hroom _ (Or.inl rfl))
-  have e2 := nodeRes_eq witM_reg (K := 1) (C := 16) (lam := 1 / 4)
-    (s := 1 / 2) (x := 1) (ell := 0) (invest := 0)
+  have e2 := nodeRes_eq witM_reg (K := 1) (C := 16) (lam := 1 / 5)
+    (s := 3 / 8) (x := 1) (ell := 0) (invest := 0)
     one_pos (by norm_num) (by unfold tau; norm_num)
     (hroom _ (Or.inr rfl))
-  have hout1 : out witM 1 16 (1 / 4) (1 / 16) = 6 := split_witness.1
-  have hout2 : out witM 1 16 (1 / 4) (1 / 2) = 12 := split_witness.2.1
-  have hrent2 : rentAt witM 1 16 (1 / 4) (1 / 2) = 0 := by
-    unfold rentAt tau
+  have h16 : (16 : ℝ) ^ (1 / 2 : ℝ) = 4 := by
+    rw [show (16 : ℝ) = (4 : ℝ) ^ (2 : ℝ) by norm_num,
+      ← Real.rpow_mul (by norm_num)]
     norm_num
-    exact market_witness.1.2.2.2
-  have hrent1 : 0 ≤ rentAt witM 1 16 (1 / 4) (1 / 16) := by
-    unfold rentAt tau
+  have hsqrt : ((16 / 25 : ℝ)) ^ (1 / 2 : ℝ) = 4 / 5 := by
+    rw [show (16 / 25 : ℝ) = (4 / 5 : ℝ) ^ (2 : ℝ) by norm_num,
+      ← Real.rpow_mul (by norm_num)]
     norm_num
-    exact (market_clears witM_reg (K := 1) (C := 16) (τ := 15 / 64)
-      one_pos (by norm_num) (by norm_num)
-      (by rw [hα, hγ]; norm_num)).2.2.2.2.1.2.1
-  rw [hout1] at e1
+  have hquarter : (1 / 5 : ℝ) ≤ ((16 / 25 : ℝ)) ^ (1 / 4 : ℝ) := by
+    have h1 : ((1 / 5 : ℝ) ^ 4) ^ (1 / 4 : ℝ) = 1 / 5 := by
+      rw [show ((1 / 5 : ℝ) ^ 4) = (1 / 5 : ℝ) ^ (4 : ℝ) by norm_num,
+        ← Real.rpow_mul (by norm_num)]
+      norm_num
+    rw [← h1]
+    exact Real.rpow_le_rpow (by positivity) (by norm_num) (by norm_num)
+  obtain ⟨hn1, hy1⟩ := witM_point (C := 16) (τ := 93 / 500)
+    (b := 16 / 25) (y := 48 / 5) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)
+    (by rw [hsqrt, h16, min_eq_left (by linarith)]; norm_num)
+    (by norm_num)
+  have hout1 : out witM 1 16 (1 / 5) (7 / 100) = 48 / 5 := by
+    show YM witM 1 16 (tau (1 / 5) (7 / 100)) = 48 / 5
+    have htau : tau (1 / 5 : ℝ) (7 / 100) = 93 / 500 := by
+      unfold tau; norm_num
+    rw [htau]; exact hy1
+  have hout2 : out witM 1 16 (1 / 5) (3 / 8) = 12 := by
+    show YM witM 1 16 (tau (1 / 5) (3 / 8)) = 12
+    have htau : tau (1 / 5 : ℝ) (3 / 8) = 1 / 8 := by
+      unfold tau; norm_num
+    rw [htau]; exact market_witness.1.2.2.1
+  have hrent2 : rentAt witM 1 16 (1 / 5) (3 / 8) = 0 := by
+    show rentM witM 1 16 (tau (1 / 5) (3 / 8)) = 0
+    have htau : tau (1 / 5 : ℝ) (3 / 8) = 1 / 8 := by
+      unfold tau; norm_num
+    rw [htau]; exact market_witness.1.2.2.2
+  have hrent1 : rentAt witM 1 16 (1 / 5) (7 / 100) = 0 := by
+    have hroom' : (93 / 500 : ℝ) < 1 - witM.P.α - witM.P.γ := by
+      rw [hα, hγ]; norm_num
+    have hu : CompleteLoopProduction.uc witP = 6 := by
+      norm_num [CompleteLoopProduction.uc,
+        JointComputeFactorChoice.unitCost, witP]
+    have hrent : rentM witM 1 16 (93 / 500)
+        = 1 / 2 * YM witM 1 16 (93 / 500)
+          - 6 * min (CompleteLoopProduction.computeAt
+              (atL witP (NM witM 1 16 (93 / 500))) 1) 16 := by
+      rw [YM_eq_outC witM_reg one_pos (by norm_num) (by norm_num) hroom',
+        ← hu]
+      rfl
+    show rentM witM 1 16 (tau (1 / 5) (7 / 100)) = 0
+    have htau : tau (1 / 5 : ℝ) (7 / 100) = 93 / 500 := by
+      unfold tau; norm_num
+    rw [htau, hrent, hn1, hy1, witM_compute (by norm_num), hsqrt]
+    norm_num
+  rw [hout1, hrent1] at e1
   rw [hout2, hrent2] at e2
   rw [hα, hδ] at e1 e2
   intro hle
   rw [e1, e2] at hle
   norm_num at hle
-  linarith
 
 end Witness
 
