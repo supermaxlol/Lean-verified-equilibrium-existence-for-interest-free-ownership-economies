@@ -7,7 +7,8 @@ We have machine-checked a large part of the answer, and we say plainly which par
 
 The latest release is v2.36. It holds the complete core and stages up to 2040, with 1,995 Lean
 modules and 21,469 audited declarations, all on the standard axioms only. The release notes are in
-[`docs/RELEASE_NOTES_2026-12-24_v2.36.md`](docs/RELEASE_NOTES_2026-12-24_v2.36.md).
+[`docs/RELEASE_NOTES_2026-12-24_v2.36.md`](docs/RELEASE_NOTES_2026-12-24_v2.36.md). The main branch is ahead of the
+release, with 1,997 modules and 21,517 audited declarations. What was added since is marked below.
 
 **In one sentence:** within a stated class of models, a computer has checked an interest-free
 competitive equilibrium for a two-date exchange economy, and many results about production,
@@ -27,9 +28,11 @@ in which that vote changes how many hours people work, with no last date
 (`CompleteLoopHoursVoteJoin.hours_loop`) and for any finite number of dates
 (`CompleteLoopHoursVoteTight.split_votes_tight`). The limits: the levy's size follows a given rule, its
 cost and the number of failed repairs in a row are bounded, and the equilibrium is not shown to be
-unique. Neither theorem with no last date covers an economy in which a lasting jump in costs can happen.
-An owner who never works must be impatient enough in the first theorem and is not covered where
-the vote changes hours. The finite one of those also needs compute that is scarce at the start and wears
+unique. Lasting jumps in costs with no last date are covered, together with a reserve, since the release
+(`CompleteLoopRepairLasting.lasting_no_last_date`). There what a shock brings may depend on the history, and
+at most `N` jumps last along each history. That theorem is not joined to the vote that changes hours. An
+owner who never works must start with some claims and be impatient enough. Since the release such owners
+also vote where the vote changes hours. The finite theorem on hours also needs compute that is scarce at the start and wears
 out fast enough. The one with no last date replaces that by a rule on the use of compute, explained
 below. The capstone stages above keep their PARTIAL label.
 
@@ -50,17 +53,23 @@ no last date, within the limits in the header of its file.
   from work has a floor under every levy rule in the limits. One household, or a group that works, can take
   out its claims, and the economy goes on. When everybody takes out all claims, it does not.
 - **The smallest share** (`CompleteLoopLongShare`): among owners who never work, those who are alike keep
-  the ratio of their claims, and in a certain future the less patient one's share goes to zero. For
-  households that work the long run is **OPEN**.
+  the ratio of their claims, and in a certain future the less patient one's share goes to zero.
+- **The share of a household that works, for a certain future** (`CompleteLoopLongShareWorkers`, since the
+  release): a less patient household that works holds no claims at dates that never stop coming, when its
+  curvature is that of a more patient one. With equal patience, any first division of claims that the vote
+  leaves alone can last for ever, so labour, patience and curvature do not settle the share. With real risk
+  the long run is **OPEN**, except that households of one kind keep the ratio of their claims.
 - **Patient owners who never work, a counterexample** (`CompleteLoopPatientOwner`): an economy that meets
   every other condition has no equilibrium with no last date. So the condition on their patience can't be
   dropped.
-- **One outcome or many** (`CompleteLoopOneOutcome`): when households are alike and vote on who pays the
+- **One outcome or many** (`CompleteLoopOneOutcome`): when each household starts with the same part of all
+  claims as of all labour, with one patience and one curvature, and they vote on who pays the
   levy, there are as many outcomes as splits on the ballot. With the split fixed where it takes the same
   part of both incomes, plenty of compute that does not wear out and one given floor on capacity, there is
-  exactly one. When households differ or compute is short it is **OPEN**.
+  exactly one. When households differ in other ways or compute is short it is **OPEN**.
 - **A vote on the levy that changes hours, proved** (`CompleteLoopHoursVoteJoin`): with no last date, a vote
-  on who pays the levy changes hours and output, and every use of output is named. Every household can work.
+  on who pays the levy changes hours and output, and every use of output is named. Since the release,
+  owners who never work are covered too.
   A rule caps the use of compute at what firms would want under the heaviest levy on wages, and the rest
   stands idle. When compute is scarce at the start and wears out fast enough, all of it is in use and the rule
   never binds (`CompleteLoopHoursVoteCut.split_votes`). When it wears out slowly, a failed repair can leave
