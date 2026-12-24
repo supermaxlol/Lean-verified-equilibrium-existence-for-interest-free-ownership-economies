@@ -20,6 +20,9 @@ open DatedJointExistence CompleteLoopProduction CompleteLoopTree CompleteLoopTre
 open CompleteLoopVoteTreeRange (TreeOK)
 open CompleteLoopTreeRangeInfinite (ich ipar_ich crraE crraE_eq)
 open CompleteLoopTreeGain (incomeUp gain_bound)
+open CompleteLoopHours CompleteLoopHoursMarket
+open CompleteLoopHoursLasts (Ls low phi)
+open CompleteLoopHoursScarce (pw demS)
 
 universe u
 
@@ -880,5 +883,274 @@ theorem invest_unbeatenI [Nonempty S] : ∀ n, ∀ θ ∈ Set.Icc (0 : ℝ) 1,
       ring
 
 end NoGain
+
+/-! ## The same equilibrium at another technology -/
+
+section Congr
+
+variable [Fintype S] {W : VInf S I κ J} {c om : ℝ} {z : Plan (IHist S)} {a : I → IHist S → ℝ}
+
+/-- **An equilibrium only sees the values it uses (PROVED).**
+`voteEqT_congr` with no last date. -/
+theorem voteEqI_congr {F F' : Tech}
+    (hY : ∀ n, ∀ s ∈ Set.Icc W.tlo W.thi,
+      F.Y ((1 - s) * W.lam n) (cap (W.full c) z n) (kN (W.full c) plain z n)
+          = F'.Y ((1 - s) * W.lam n) (cap (W.full c) z n) (kN (W.full c) plain z n) ∧
+        F.rn ((1 - s) * W.lam n) (cap (W.full c) z n) (kN (W.full c) plain z n)
+          = F'.rn ((1 - s) * W.lam n) (cap (W.full c) z n) (kN (W.full c) plain z n))
+    (hI : ∀ n k, (W.full c).tr.par k = some n → ∀ θ ∈ Set.Icc (0 : ℝ) 1,
+      F.Y ((1 - z k 2) * W.lam k) (capThT F (W.full c) plain z n θ) (kN (W.full c) plain z k)
+          = F'.Y ((1 - z k 2) * W.lam k) (capThT F (W.full c) plain z n θ) (kN (W.full c) plain z k) ∧
+        F.rn ((1 - z k 2) * W.lam k) (capThT F (W.full c) plain z n θ) (kN (W.full c) plain z k)
+          = F'.rn ((1 - z k 2) * W.lam k) (capThT F (W.full c) plain z n θ) (kN (W.full c) plain z k))
+    (hv : VoteEqI F om W c z a) : VoteEqI F' om W c z a := by
+  set V := W.full c with hV
+  have hy : yT F V plain z = yT F' V plain z := funext fun n => (hY n _ (hv.split_mem n)).1
+  have hr : rT F V plain z = rT F' V plain z := funext fun n => (hY n _ (hv.split_mem n)).2
+  have hs : spT F V plain z = spT F' V plain z := by
+    funext n θ; unfold spT topT; rw [hr]
+  have hi : iT F V plain z = iT F' V plain z := by funext n; unfold iT; rw [hs]
+  have hc : capT F V plain z = capT F' V plain z := by funext n; unfold capT; rw [hi, hy, hr]
+  have hw : wgT F om V plain z = wgT F' om V plain z := by funext n; unfold wgT; rw [hy]
+  have hn : numsT F om V plain z = numsT F' om V plain z := by unfold numsT; rw [hc, hw]
+  have hrI : rI F om W c z = rI F' om W c z := congrArg Prod.fst hn
+  have hyI : yI F om W c z = yI F' om W c z := congrArg Prod.snd hn
+  have ho : capOutT F V plain z = capOutT F' V plain z := by funext n; unfold capOutT; rw [hi]
+  have ht : capThT F V plain z = capThT F' V plain z := by funext n θ; unfold capThT; rw [hs]
+  have h1 : ∀ n, ∀ s ∈ Set.Icc W.tlo W.thi, ySplitT F' om V plain z a n s
+      = ySplitT F om V plain z a n s := fun n s hs' => by
+    have e : ∀ j, ∀ t ∈ Set.Icc W.tlo W.thi, incT F om V plain z a j n t (cap V z n)
+        = incT F' om V plain z a j n t (cap V z n) := fun j t ht' => by
+      have h1 : F.Y ((1 - t) * V.lam n) (cap V z n) (kN V plain z n)
+        = F'.Y ((1 - t) * V.lam n) (cap V z n) (kN V plain z n) := (hY n t ht').1
+      have h2 : F.rn ((1 - t) * V.lam n) (cap V z n) (kN V plain z n)
+        = F'.rn ((1 - t) * V.lam n) (cap V z n) (kN V plain z n) := (hY n t ht').2
+      unfold incT; rw [h1, h2]
+    funext j k
+    unfold ySplitT
+    rw [hn, e j s hs', e j _ (hv.split_mem n)]
+  have h2 : ∀ n, ∀ θ ∈ Set.Icc (0 : ℝ) 1, yInvT F' om V plain z a n θ
+      = yInvT F om V plain z a n θ := fun n θ hθ => by
+    have e : ∀ j k, V.tr.par k = some n → ∀ t ∈ Set.Icc (0 : ℝ) 1,
+        incT F' om V plain z a j k (z k 2) (capThT F V plain z n t)
+          = incT F om V plain z a j k (z k 2) (capThT F V plain z n t) := fun j k hkn t ht' => by
+      have h1 : F.Y ((1 - z k 2) * V.lam k) (capThT F V plain z n t) (kN V plain z k)
+        = F'.Y ((1 - z k 2) * V.lam k) (capThT F V plain z n t) (kN V plain z k) :=
+          (hI n k hkn t ht').1
+      have h2 : F.rn ((1 - z k 2) * V.lam k) (capThT F V plain z n t) (kN V plain z k)
+        = F'.rn ((1 - z k 2) * V.lam k) (capThT F V plain z n t) (kN V plain z k) :=
+          (hI n k hkn t ht').2
+      unfold incT; rw [h1, h2]
+    funext j k
+    unfold yInvT
+    rw [hn, hi, hs, ← ht]
+    by_cases hkn : V.tr.par k = some n
+    · rw [ite_eq_left hkn, ite_eq_left hkn, e j k hkn θ hθ, e j k hkn _ (hv.share_mem n)]
+    · rw [ite_eq_right hkn, ite_eq_right hkn]
+  have hm : ∀ n y', MovesI F' om W c z a n y' → MovesI F om W c z a n y' := fun n y' hh => by
+    unfold MovesI GainsI at hh ⊢; rwa [hrI, hyI]
+  refine ⟨⟨hv.limits, ?_, ?_, hv.clear, fun n => ho ▸ hv.build n, hv.split_mem, hv.share_mem⟩,
+    fun n s hs' hh => hv.split_unbeaten n s hs' ?_, fun n θ hθ hh => hv.invest_unbeaten n θ hθ ?_⟩
+  · rw [← hrI, ← hyI]; exact hv.pos
+  · rw [← hrI, ← hyI]; exact hv.best
+  · rw [← h1 n s hs']; exact hm n _ hh
+  · rw [← h2 n θ hθ]; exact hm n _ hh
+
+end Congr
+
+/-! ## The economy with chosen hours -/
+
+section Hours
+
+variable {E : HEcon I κ J} {x0 : I → ℝ} {dc bc tlo thi lbar t g0 : ℝ}
+  {r : VotingRulesOnMenu.VotingRule I}
+
+/-- **The labour market with idle compute.** Firms use at most the compute they
+would want under the heaviest levy `τb` on wages. The rest stands idle and
+earns nothing. Output, hours and rent are those of the economy's own labour
+market at the compute in use. -/
+noncomputable def idleMarket (E : HEcon I κ J) (τb : ℝ) : Tech where
+  Y := fun τ C K => YM E K (min C (demS E K τb)) τ
+  rn := fun τ C K => rentM E K (min C (demS E K τb)) τ
+
+omit [DecidableEq I] in
+/-- When compute is at least what is wanted, more of it adds no output. -/
+theorem flat_above {m : CompleteLoopVoteMarket.Mkt} (h : CompleteLoopVoteMarket.MktReg m) {K C : ℝ}
+    (hK : 0 < K) (hC : m.D K ≤ C) : m.Y C K = m.Y (m.D K) K := by
+  have key : ∀ {C'}, m.D K ≤ C' → m.γ * m.Y C' K = m.uc * m.D K := fun {C'} h' => by
+    have hC0 := (h.D_pos hK).trans_le h'
+    have h1 := h.rn_nonneg hC0 hK
+    have h2 : ¬ 0 < m.rn C' K := fun hh => absurd ((h.rn_pos_iff hC0 hK).1 hh) (not_lt.mpr h')
+    have h3 := h.rn_eq hC0 hK
+    rw [min_eq_left h'] at h3
+    linarith [not_lt.mp h2]
+  exact mul_left_cancel₀ h.γ_pos.ne' ((key hC).trans (key le_rfl).symm)
+
+omit [DecidableEq I] in
+/-- **The technology of the proof is the labour market with idle compute
+(PROVED)**, at every capacity. -/
+theorem sim_idle (H : HReg E) {τb τ C K : ℝ} (h0 : 0 ≤ τb) (h1 : τb < Ls E) (hK : 0 < K)
+    (hC : 0 < C) (t0 : 0 ≤ τ) (t1 : τ ≤ τb) :
+    (sim (low E τb) (pw E) τb).Y τ C K = (idleMarket E τb).Y τ C K ∧
+      (sim (low E τb) (pw E) τb).rn τ C K = (idleMarket E τb).rn τ C K := by
+  have hm := CompleteLoopHoursLasts.low_reg H h1
+  have hD := CompleteLoopHoursLasts.low_D H h0 h1 hK
+  have hD0 := hm.D_pos hK
+  set C' := min C ((low E τb).D K) with hC'
+  have hC0 : 0 < C' := lt_min hC hD0
+  have hle : C' ≤ (low E τb).D K := min_le_right _ _
+  have e1 : (low E τb).Y C K = (low E τb).Y C' K := by
+    rcases le_total C ((low E τb).D K) with h | h
+    · rw [hC', min_eq_left h]
+    · rw [hC', min_eq_right h]; exact flat_above hm hK h
+  have e2 : min ((low E τb).D K) C = min ((low E τb).D K) C' := by
+    rw [hC', min_comm C, ← min_assoc, min_self]
+  have e3 : (sim (low E τb) (pw E) τb).Y τ C K = phi E τb τ * (low E τb).Y C K := rfl
+  have e4 : (sim (low E τb) (pw E) τb).rn τ C K
+      = E.P.γ * (phi E τb τ * (low E τb).Y C K) - uc E.P * min ((low E τb).D K) C := rfl
+  refine ⟨?_, ?_⟩
+  · rw [e3, e1, ← CompleteLoopHoursLasts.YM_low H h0 h1 hK hC0 hle t0 t1, hC', hD]; rfl
+  · rw [e4, e1, e2, ← CompleteLoopHoursLasts.rentM_low H h0 h1 hK hC0 hle t0 t1, hC', hD]; rfl
+
+/-- What the equilibria of this file give at every node: capital in one band,
+capacity above a floor, and compute never short of zero. -/
+structure InBand (W : VInf S I κ J) (c m0 M ch : ℝ) (z : Plan (IHist S)) : Prop where
+  capital : ∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M
+  compute : ∀ n, c ≤ z n 1 ∧ z n 1 ≤ ch
+  K_pos : ∀ n, 0 < kN (W.full c) plain z n
+  C_pos : ∀ n, 0 < cap (W.full c) z n
+
+variable [Fintype S] [DecidableEq S] [Nonempty S] [Nonempty I]
+
+/-- **Constants that serve every tree of shocks.** -/
+theorem hours_limit (b : SplitCore E x0 dc bc tlo thi r lbar) (k : ℕ) :
+    ∃ m0 M c ch, 0 < m0 ∧ m0 ≤ E.P.K0 ∧ E.P.K0 ≤ M ∧ 0 < c ∧
+      ∀ W : VInf S I κ J, W.toVData = splitD E x0 dc bc tlo thi r lbar → InfOK W lbar k →
+        ∃ z a, VoteEqI (simW W (pw E) lbar) (omE E) W c z a ∧ InBand W c m0 M ch z ∧
+          VHypT (W.full c) lbar M ch (fun _ => m0) ∧ Moves (W.full c) (pw E) (omE E) ∧
+          z ∈ ZBox (W.full c) M ch ∧
+          ((∃ t g0, SplitBase E x0 dc bc tlo thi r lbar t g0) →
+            ∀ n, cap (W.full c) z n ≤ W.prod.D (kN (W.full c) plain z n)) := by
+  obtain ⟨m0, M, c, ch, h1, h2, h3, h4, h5, hall⟩ := sim_slopes.{u} b k
+  refine ⟨m0, M, c, ch, h1, h2, h3, h4, fun W hW h => ?_⟩
+  obtain ⟨D', lam, kap, pr⟩ := W
+  obtain rfl : D' = _ := hW
+  set W : VInf S I κ J := ⟨splitD E x0 dc bc tlo thi r lbar, lam, kap, pr⟩ with hWd
+  have hne : ∀ T, Nonempty (Hist S T) := fun T => ⟨⟨⟨0, Nat.succ_pos T⟩, Fin.elim0⟩⟩
+  have hT := fun T => hall (Hist S T) (W.cut T c) rfl rfl (cut_ok h T c)
+  have g : Moves (W.full c) (pw E) (omE E) :=
+    ⟨(hT 0).2.1.shares, (hT 0).2.1.p_pos, (hT 0).2.1.om_pos, (hT 0).2.1.om_le⟩
+  obtain ⟨zT, aT, φ, z, a, L⟩ := lim_exists (W := W) (p := pw E) (om := omE E) (c := c)
+    (fun T => (hT T).1) g fun T => (hT T).2.2
+  have hf := L.full h
+  have hℓ : ∀ j, 0 < W.ℓ j := fun j => div_pos (eff_pos b.hreg (b.works j)) (Th_pos b.hreg)
+  have hA := L.alloc h h5 h2 hℓ b.β_lt_one
+  have hs := L.slopesI h hA
+  refine ⟨z, a, ⟨hA, split_unbeatenI hA hs hf g hℓ L.zbox L.bandz,
+    invest_unbeatenI hA hs hf g L.zbox L.bandz⟩, ⟨L.bandz, fun n => L.zmem n 1, fun n => ?_,
+    fun n => cap_pos hf L.zbox n⟩, hf, g, L.zbox, ?_⟩
+  · rw [← kH_plain (W := W) (c := c) L.bandz]; exact kN_pos hf z n
+  · rintro ⟨t, g0, B⟩
+    refine L.scarce h fun T => ?_
+    obtain ⟨MM, hz⟩ := L.box T
+    have hτ0 := B.tau0
+    have hτ1 : (1 - tlo) * lbar < Ls E := B.wage_ok
+    exact scarce_all b.hreg rfl (L.hyp T) (hT T).2.1 B.wears hτ1 hτ0
+      (B.start.trans (CompleteLoopHoursLasts.low_D b.hreg hτ0 hτ1 b.hreg.reg.K0_pos).ge)
+      (cut_ok h T c).pr_sum hz (L.eq T) (L.band T)
+
+omit [Nonempty I] in
+/-- The levy on wages at a split on the ballot is between zero and the heaviest. -/
+theorem levy_between (b : SplitCore E x0 dc bc tlo thi r lbar) {l s : ℝ} (h0 : 0 ≤ l) (h1 : l ≤ lbar)
+    (hs : s ∈ Set.Icc tlo thi) : 0 ≤ (1 - s) * l ∧ (1 - s) * l ≤ (1 - tlo) * lbar :=
+  ⟨mul_nonneg (sub_nonneg.mpr (hs.2.trans b.thi_le_one)) h0,
+    mul_le_mul (by linarith [hs.1]) h1 h0 (by linarith [b.tlo_le, b.thi_le_one])⟩
+
+/-- **Votes that move hours, with no last date, however slowly compute wears
+out (PROVED).** From `SplitCore`, all on primitives, and a bound `k` on
+closures in a row. One floor and one top for capital and capacity serve every
+levy, every pattern of closures and all chances. On the tree of all histories
+there is a vote equilibrium in which output, rent and incomes, at every split
+a voter compares, are those of the labour market that clears there with the
+compute in use. Compute beyond what firms want under the heaviest levy on
+wages stands idle. No condition on wear, on the start or on scarcity. -/
+theorem idle_votes (b : SplitCore E x0 dc bc tlo thi r lbar) (k : ℕ) :
+    ∃ m0 M c ch, 0 < m0 ∧ m0 ≤ E.P.K0 ∧ E.P.K0 ≤ M ∧ 0 < c ∧
+      ∀ W : VInf S I κ J, W.toVData = splitD E x0 dc bc tlo thi r lbar → InfOK W lbar k →
+        ∃ z a, VoteEqI (idleMarket E ((1 - tlo) * lbar)) (omE E) W c z a ∧ InBand W c m0 M ch z ∧
+          ((∃ t g0, SplitBase E x0 dc bc tlo thi r lbar t g0) →
+            VoteEqI (market E) (omE E) W c z a ∧
+            ∀ n, cap (W.full c) z n ≤ demS E (kN (W.full c) plain z n) ((1 - tlo) * lbar)) := by
+  obtain ⟨m0, M, c, ch, h1, h2, h3, h4, hall⟩ := hours_limit (S := S) b k
+  refine ⟨m0, M, c, ch, h1, h2, h3, h4, fun W hW h => ?_⟩
+  obtain ⟨z, a, hv, hB, hf, g, hz, hsc⟩ := hall W hW h
+  obtain ⟨D', lam, kap, pr⟩ := W
+  obtain rfl : D' = _ := hW
+  set W : VInf S I κ J := ⟨splitD E x0 dc bc tlo thi r lbar, lam, kap, pr⟩ with hWd
+  have hτ0 := b.tau0
+  have hτ1 : (1 - tlo) * lbar < Ls E := b.wage_ok
+  have hτm : ∀ n, ∀ s ∈ Set.Icc tlo thi, 0 ≤ (1 - s) * W.lam n ∧
+      (1 - s) * W.lam n ≤ (1 - tlo) * lbar := fun n s hs' =>
+    levy_between b (h.lam_nonneg n) (h.lam_le n) hs'
+  have ect : capThT (simW W (pw E) lbar) (W.full c) (hold (fun _ => m0) M) z
+      = capThT (simW W (pw E) lbar) (W.full c) plain z := by
+    funext m θ; unfold capThT
+    rw [(numsT_plain (W := W) (c := c) (om := omE E) hB.capital _).2.1]
+  have hCθ : ∀ n, ∀ θ ∈ Set.Icc (0 : ℝ) 1,
+      0 < capThT (simW W (pw E) lbar) (W.full c) plain z n θ := fun n θ hθ => by
+    rw [← ect]; exact capThT_pos hf g hz hθ
+  have hv1 : VoteEqI (idleMarket E ((1 - tlo) * lbar)) (omE E) W c z a :=
+    voteEqI_congr (fun n s hs' => sim_idle b.hreg hτ0 hτ1 (hB.K_pos n) (hB.C_pos n)
+        (hτm n s hs').1 (hτm n s hs').2)
+      (fun n i _ θ hθ => sim_idle b.hreg hτ0 hτ1 (hB.K_pos i) (hCθ n θ hθ)
+        (hτm i _ (hz i).2.2.1).1 (hτm i _ (hz i).2.2.1).2) hv
+  refine ⟨z, a, hv1, hB, fun B => ?_⟩
+  have hs1 : ∀ n, cap (W.full c) z n ≤ W.prod.D (kN (W.full c) plain z n) := hsc B
+  have hs2 : ∀ n, cap (W.full c) z n ≤ demS E (kN (W.full c) plain z n) ((1 - tlo) * lbar) :=
+    fun n => (hs1 n).trans (CompleteLoopHoursLasts.low_D b.hreg hτ0 hτ1 (hB.K_pos n)).le
+  refine ⟨voteEqI_congr (fun n s hs' => ?_) (fun n i hi θ hθ => ?_) hv, hs2⟩
+  · obtain ⟨t0, t1⟩ := hτm n s hs'
+    exact ⟨(CompleteLoopHoursLasts.YM_low b.hreg hτ0 hτ1 (hB.K_pos n) (hB.C_pos n) (hs1 n) t0 t1).symm,
+      (CompleteLoopHoursLasts.rentM_low b.hreg hτ0 hτ1 (hB.K_pos n) (hB.C_pos n) (hs1 n) t0 t1).symm⟩
+  · obtain ⟨t0, t1⟩ := hτm i _ (hz i).2.2.1
+    have hin : Inner (W.full c) n := ⟨i, hi⟩
+    have hk := kH_plain (W := W) (c := c) hB.capital
+    have hKe : kN (W.full c) (hold (fun _ => m0) M) z i = hold (fun _ => m0) M n (z n 0) := by
+      unfold kN; rw [hi]
+    have hold' : (1 - W.dc) * cap (W.full c) z n ≤ W.prod.D (kN (W.full c) plain z i) := by
+      have e1 : cap (W.full c) z i
+          = capThT (simW W (pw E) lbar) (W.full c) (hold (fun _ => m0) M) z n (z n 3) := by
+        have e2 : cap (W.full c) z i = z n 1 := by unfold cap; rw [hi]
+        rw [e2, hv.build n, ect]; unfold capOutT; exact ite_eq_left hin
+      have h6 := div_nonneg (spT_bounds hf g hz n (hz n).2.2.2).1 hf.bc_pos.le
+      have h7 := hs1 i
+      rw [e1] at h7
+      unfold capThT at h7
+      have h8 : (1 - W.dc) * cap (W.full c) z n + spT (simV (W.full c) (pw E) lbar) (W.full c)
+          (hold (fun _ => m0) M) z n (z n 3) / (W.full c).bc ≤ _ := h7
+      linarith
+    have hCD : capThT (simW W (pw E) lbar) (W.full c) plain z n θ
+        ≤ W.prod.D (kN (W.full c) plain z i) := by
+      rw [← ect]
+      refine (capThT_le hf g hz hin hθ).trans (max_le ?_ hold')
+      exact (congrArg W.prod.D (hKe.symm.trans (congrFun hk i))).le
+    exact ⟨(CompleteLoopHoursLasts.YM_low b.hreg hτ0 hτ1 (hB.K_pos i) (hCθ n θ hθ) hCD t0 t1).symm,
+      (CompleteLoopHoursLasts.rentM_low b.hreg hτ0 hτ1 (hB.K_pos i) (hCθ n θ hθ) hCD t0 t1).symm⟩
+
+/-- **Votes that move hours, with no last date, and no idle compute (PROVED).**
+Under `SplitBase` compute is scarce at every node, so the rule on use in
+`idle_votes` never binds and the equilibrium is one of the economy itself. -/
+theorem split_votes (b : SplitBase E x0 dc bc tlo thi r lbar t g0) (k : ℕ) :
+    ∃ m0 M c ch, 0 < m0 ∧ m0 ≤ E.P.K0 ∧ E.P.K0 ≤ M ∧ 0 < c ∧
+      ∀ W : VInf S I κ J, W.toVData = splitD E x0 dc bc tlo thi r lbar → InfOK W lbar k →
+        ∃ z a, VoteEqI (market E) (omE E) W c z a ∧ InBand W c m0 M ch z ∧
+          ∀ n, cap (W.full c) z n ≤ demS E (kN (W.full c) plain z n) ((1 - tlo) * lbar) := by
+  obtain ⟨m0, M, c, ch, h1, h2, h3, h4, hall⟩ := idle_votes (S := S) b.toSplitCore k
+  refine ⟨m0, M, c, ch, h1, h2, h3, h4, fun W hW h => ?_⟩
+  obtain ⟨z, a, -, hB, hs⟩ := hall W hW h
+  obtain ⟨hv, hsc⟩ := hs ⟨t, g0, b⟩
+  exact ⟨z, a, hv, hB, hsc⟩
+
+end Hours
 
 end CompleteLoopHoursVoteCut
