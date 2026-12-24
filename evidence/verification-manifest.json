@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 1995,
-  "audited_endpoints": 21469,
+  "module_count": 1998,
+  "audited_endpoints": 21485,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -44402,6 +44402,52 @@
         "CompleteLoopHoursVoteJoin.slow_wear_NEGATIVE"
       ],
       "lint_warnings": 0
+    },
+    "CoreMargins": {
+      "stage": "OLDER",
+      "title": "Saving at the margin in the complete core, with risk and no last date",
+      "source": "formal/CoreMargins.lean",
+      "source_sha256": "b8400384a0867510e09636a8befb8073f5a2689ad02802a48245b79965c2ef6d",
+      "audit_log": "evidence/axioms/CoreMargins.txt",
+      "audit_log_sha256": "2bc257b704d454a4a8130b238c0109ac465b0f63cb82f7861a80b6f597f3ba3a",
+      "audited_declarations": [
+        "CoreMargins.saving_up",
+        "CoreMargins.saving_down",
+        "CoreMargins.claims_fade",
+        "CoreMargins.core_margins",
+        "CoreMargins.corner_NEGATIVE"
+      ]
+    },
+    "CoreJointTuple": {
+      "stage": "OLDER",
+      "title": "One joint equilibrium with its parts derived",
+      "source": "formal/CoreJointTuple.lean",
+      "source_sha256": "530009f2f32c27e6db2bae4cb2e173e11c234bca7e360aa57ea4fd96aa3953fb",
+      "audit_log": "evidence/axioms/CoreJointTuple.txt",
+      "audit_log_sha256": "e2ae6531bfa351a881aacdfb21cb3659988b8692d1ef6a942db2ca3ad9da56ac",
+      "audited_declarations": [
+        "CoreJointTuple.derived_at",
+        "CoreJointTuple.joint_tuple_from_core",
+        "CoreJointTuple.joint_tuple_witness",
+        "CoreJointTuple.unit_cost_pin_NEGATIVE"
+      ]
+    },
+    "CoreFirms": {
+      "stage": "OLDER",
+      "title": "Firms, free entry and several sectors at the prices of the complete core",
+      "source": "formal/CoreFirms.lean",
+      "source_sha256": "12721869c87afc0c5c51c2d4b389f6a2b71a772e7ab10f956a402e1231b609e9",
+      "audit_log": "evidence/axioms/CoreFirms.txt",
+      "audit_log_sha256": "84019e2c9ad629925ac9952c226b0d59d894dc2e2560843d1a3df1152d79b623",
+      "audited_declarations": [
+        "CoreFirms.no_profit",
+        "CoreFirms.entry_cost_keeps_out",
+        "CoreFirms.sectors_add_up",
+        "CoreFirms.core_no_profit",
+        "CoreFirms.entry_witness",
+        "CoreFirms.wrong_price_NEGATIVE",
+        "CoreFirms.equal_split_NEGATIVE"
+      ]
     }
   },
   "controls": {
