@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 1990,
-  "audited_endpoints": 21362,
+  "module_count": 1993,
+  "audited_endpoints": 21408,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -44242,6 +44242,82 @@
         "CompleteLoopPatientOwner.path_return",
         "CompleteLoopPatientOwner.path_owner",
         "CompleteLoopPatientOwner.patient_owner_NEGATIVE"
+      ]
+    },
+    "CompleteLoopExitInfinite": {
+      "stage": "LOOP",
+      "title": "COMPLETE_LOOP_EXIT_INFINITE",
+      "source": "formal/CompleteLoopExitInfinite.lean",
+      "source_sha256": "28cee8261500ea952affaaff884154dea50a34fb1c7b584586896563e47a660d",
+      "audit_log": "evidence/axioms/CompleteLoopExitInfinite.txt",
+      "audit_log_sha256": "f3a36f2f39b284f076710d535cccde8fd2205ae7c40864341cfd7ac043d497f8",
+      "audited_declarations": [
+        "CompleteLoopExitInfinite.exit_of_complete",
+        "CompleteLoopExitInfinite.exit_no_last_date",
+        "CompleteLoopExitInfinite.exit_witness",
+        "CompleteLoopExitInfinite.exit_shut_gate_NEGATIVE",
+        "CompleteLoopExitInfinite.exit_no_labour_NEGATIVE"
+      ]
+    },
+    "CompleteLoopSameRules": {
+      "stage": "LOOP",
+      "title": "COMPLETE_LOOP_SAME_RULES",
+      "source": "formal/CompleteLoopSameRules.lean",
+      "source_sha256": "c801e76c634bfddcfcc6476432fc51c06f1248433cb51cf510ab168b3cd810a6",
+      "audit_log": "evidence/axioms/CompleteLoopSameRules.txt",
+      "audit_log_sha256": "be6dd78f89b869f74d3034b8d34e01956941df470c76d079a73c510d5eedc52e",
+      "audited_declarations": [
+        "CompleteLoopSameRules.majorityRule_anon",
+        "CompleteLoopSameRules.rules_bind_all",
+        "CompleteLoopSameRules.kN_perm",
+        "CompleteLoopSameRules.cap_perm",
+        "CompleteLoopSameRules.yN_perm",
+        "CompleteLoopSameRules.rnN_perm",
+        "CompleteLoopSameRules.iN_perm",
+        "CompleteLoopSameRules.capOut_perm",
+        "CompleteLoopSameRules.wgN_perm",
+        "CompleteLoopSameRules.nums_fst_perm",
+        "CompleteLoopSameRules.nums_snd_perm",
+        "CompleteLoopSameRules.ain_frame_perm",
+        "CompleteLoopSameRules.xN_perm",
+        "CompleteLoopSameRules.owes_perm",
+        "CompleteLoopSameRules.gross_perm",
+        "CompleteLoopSameRules.eats_perm",
+        "CompleteLoopSameRules.ySplit_perm",
+        "CompleteLoopSameRules.yInv_perm",
+        "CompleteLoopSameRules.eats_sum",
+        "CompleteLoopSameRules.nodeLinks_perm",
+        "CompleteLoopSameRules.voteClosed_perm",
+        "CompleteLoopSameRules.voteSplit_perm",
+        "CompleteLoopSameRules.ain_house_perm",
+        "CompleteLoopSameRules.limits_house_perm",
+        "CompleteLoopSameRules.cN_house_perm",
+        "CompleteLoopSameRules.valN_perm",
+        "CompleteLoopSameRules.gains_perm",
+        "CompleteLoopSameRules.moves_perm",
+        "CompleteLoopSameRules.rename",
+        "CompleteLoopSameRules.same_rules_witness",
+        "CompleteLoopSameRules.named_rule_NEGATIVE"
+      ]
+    },
+    "CompleteLoopOwnHistory": {
+      "stage": "LOOP",
+      "title": "COMPLETE_LOOP_OWN_HISTORY",
+      "source": "formal/CompleteLoopOwnHistory.lean",
+      "source_sha256": "97f6e6dc74785329be4bc12f35e3ebddb92b0ddce5b4635ed845e2b2b37aae4c",
+      "audit_log": "evidence/axioms/CompleteLoopOwnHistory.txt",
+      "audit_log_sha256": "201c7711fa0a40d07c6f50d6d48b25423ff975314c8bc8fffb22542f4fa99afd",
+      "audited_declarations": [
+        "CompleteLoopOwnHistory.owes_eq",
+        "CompleteLoopOwnHistory.anc_self",
+        "CompleteLoopOwnHistory.anc_zero",
+        "CompleteLoopOwnHistory.ipar_anc_succ",
+        "CompleteLoopOwnHistory.ain_root",
+        "CompleteLoopOwnHistory.ain_anc_succ",
+        "CompleteLoopOwnHistory.consumed_eq",
+        "CompleteLoopOwnHistory.own_history",
+        "CompleteLoopOwnHistory.own_history_witness",
+        "CompleteLoopOwnHistory.own_history_drop_NEGATIVE"
       ]
     }
   },
