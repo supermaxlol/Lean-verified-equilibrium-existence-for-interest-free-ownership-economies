@@ -1,0 +1,8 @@
+'RulesOverManyDates.voted_and_admitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulesOverManyDates.rules_settle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulesOverManyDates.numbered_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulesOverManyDates.veto_by_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulesOverManyDates.kept_for_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulesOverManyDates.cycle_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulesOverManyDates.lower_quota_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulesOverManyDates.refused_step_NEGATIVE' depends on axioms: [propext]

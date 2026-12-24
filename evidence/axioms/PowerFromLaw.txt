@@ -1,0 +1,9 @@
+'PowerFromLaw.held_traces' does not depend on any axioms
+'PowerFromLaw.cut_off' does not depend on any axioms
+'PowerFromLaw.matrix_controls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerFromLaw.rooted_authorised' does not depend on any axioms
+'PowerFromLaw.standing_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerFromLaw.chain_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerFromLaw.one_step_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerFromLaw.self_source_NEGATIVE' depends on axioms: [propext]
+'PowerFromLaw.no_return_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

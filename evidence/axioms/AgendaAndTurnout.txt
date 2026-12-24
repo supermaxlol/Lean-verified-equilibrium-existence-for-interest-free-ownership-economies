@@ -1,0 +1,6 @@
+'AgendaAndTurnout.last_wins' depends on axioms: [propext]
+'AgendaAndTurnout.top_wins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AgendaAndTurnout.turnout_iff' depends on axioms: [propext, Quot.sound]
+'AgendaAndTurnout.order_witness' does not depend on any axioms
+'AgendaAndTurnout.false_ranking_NEGATIVE' depends on axioms: [propext, Quot.sound]
+'AgendaAndTurnout.low_turnout_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

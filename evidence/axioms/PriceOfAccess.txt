@@ -1,0 +1,5 @@
+'PriceOfAccess.best_fee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceOfAccess.loss_is_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceOfAccess.rival_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceOfAccess.fee_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceOfAccess.given_users_NEGATIVE' depends on axioms: [propext, Quot.sound]

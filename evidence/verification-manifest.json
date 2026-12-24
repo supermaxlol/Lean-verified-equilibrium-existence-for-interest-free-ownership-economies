@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 1998,
-  "audited_endpoints": 21485,
+  "module_count": 2013,
+  "audited_endpoints": 21602,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -44447,6 +44447,273 @@
         "CoreFirms.entry_witness",
         "CoreFirms.wrong_price_NEGATIVE",
         "CoreFirms.equal_split_NEGATIVE"
+      ]
+    },
+    "CoreAtTheEdges": {
+      "stage": "OLDER",
+      "title": "The complete core at its edges: a pair of outcomes, floors, interest, crowds and a stock",
+      "source": "formal/CoreAtTheEdges.lean",
+      "source_sha256": "110361909df77e262500b69935e8594d3655e7879a3562e6f24ea1ecd562bb94",
+      "audit_log": "evidence/axioms/CoreAtTheEdges.txt",
+      "audit_log_sha256": "ec0620fa4b1a35209cba6302a3b887782ec2b0938a8d3b6d7a784cdbccff2ba6",
+      "audited_declarations": [
+        "CoreAtTheEdges.true_pair",
+        "CoreAtTheEdges.shares_have_no_floor",
+        "CoreAtTheEdges.floor_by_rule",
+        "CoreAtTheEdges.fixed_promise",
+        "CoreAtTheEdges.margin_pos",
+        "CoreAtTheEdges.crowd",
+        "CoreAtTheEdges.stock_in_band",
+        "CoreAtTheEdges.output_in_band",
+        "CoreAtTheEdges.zakat_on_claims",
+        "CoreAtTheEdges.atlas_in_one_core",
+        "CoreAtTheEdges.edges_witness"
+      ]
+    },
+    "DatedPathNegatives": {
+      "stage": "OLDER",
+      "title": "What each condition of the dated path is for",
+      "source": "formal/DatedPathNegatives.lean",
+      "source_sha256": "05808d478a8de3d03087eb0bc6cd155704f54fbb4e449a35984092040431a0dd",
+      "audit_log": "evidence/axioms/DatedPathNegatives.txt",
+      "audit_log_sha256": "3be971a54de48fdcda68e9564eca96457eb7f7fd9fcf8d407951802ff4274d45",
+      "audited_declarations": [
+        "DatedPathNegatives.no_patience_NEGATIVE",
+        "DatedPathNegatives.no_capital_part_NEGATIVE",
+        "DatedPathNegatives.shares_two_NEGATIVE",
+        "DatedPathNegatives.no_start_NEGATIVE",
+        "DatedPathNegatives.wrong_legs_NEGATIVE",
+        "DatedPathNegatives.path_exists",
+        "DatedPathNegatives.package_NEGATIVE"
+      ]
+    },
+    "PrivateProofNoAssumption": {
+      "stage": "OLDER",
+      "title": "A concrete private proof that needs no assumption",
+      "source": "formal/PrivateProofNoAssumption.lean",
+      "source_sha256": "c656fa3961310d80e17e5ff81a7ceef6710de93f872797e9195760425e7e34d5",
+      "audit_log": "evidence/axioms/PrivateProofNoAssumption.txt",
+      "audit_log_sha256": "72f3682eee7febf843eab8a1b00a7814904ec486d4fc43fccd5bedb5adcfb874",
+      "audited_declarations": [
+        "PrivateProofNoAssumption.sound_n",
+        "PrivateProofNoAssumption.two_runs_tell",
+        "PrivateProofNoAssumption.private_any",
+        "PrivateProofNoAssumption.guess_half",
+        "PrivateProofNoAssumption.range_true",
+        "PrivateProofNoAssumption.seal_opens_twice",
+        "PrivateProofNoAssumption.range_witness",
+        "PrivateProofNoAssumption.hide_not_bind_NEGATIVE",
+        "PrivateProofNoAssumption.known_question_NEGATIVE",
+        "PrivateProofNoAssumption.valid_iff_access",
+        "PrivateProofNoAssumption.interface_trivial_NEGATIVE"
+      ]
+    },
+    "RoutesUnderOneHand": {
+      "stage": "OLDER",
+      "title": "Routes, required gates and joint control in any access network",
+      "source": "formal/RoutesUnderOneHand.lean",
+      "source_sha256": "453b612bb8e8eadd274dabb9c67bd59d3c89dfb5b211b810485a56a3b5f0c5c2",
+      "audit_log": "evidence/axioms/RoutesUnderOneHand.txt",
+      "audit_log_sha256": "d0338cdbec3c34d308d40ed43b66f92fb7a048f825951b5a9b823d521ced47f3",
+      "audited_declarations": [
+        "RoutesUnderOneHand.cut_iff_blocks",
+        "RoutesUnderOneHand.required_iff",
+        "RoutesUnderOneHand.controller_blocks_iff",
+        "RoutesUnderOneHand.apart_not_cut",
+        "RoutesUnderOneHand.edges_say_nothing",
+        "RoutesUnderOneHand.two_verifiers_witness",
+        "RoutesUnderOneHand.one_parent_NEGATIVE",
+        "RoutesUnderOneHand.one_operator_NEGATIVE"
+      ]
+    },
+    "AuthorityFromTies": {
+      "stage": "OLDER",
+      "title": "Independence found from ownership, appointment, funding and information",
+      "source": "formal/AuthorityFromTies.lean",
+      "source_sha256": "12c1f8cdedced8177441edc93a8b654e8d138d674137e9edad6214801647f712",
+      "audit_log": "evidence/axioms/AuthorityFromTies.txt",
+      "audit_log_sha256": "1fd2f55cef14566d00f595169a3818735e6a7ec3575542d09bc4a6be70fb3262",
+      "audited_declarations": [
+        "AuthorityFromTies.one_holder",
+        "AuthorityFromTies.top_exists",
+        "AuthorityFromTies.free_independent",
+        "AuthorityFromTies.independent_iff_free",
+        "AuthorityFromTies.separated_from_ties",
+        "AuthorityFromTies.audit_from_ties",
+        "AuthorityFromTies.ties_witness",
+        "AuthorityFromTies.mixed_ties_NEGATIVE",
+        "AuthorityFromTies.two_holders_NEGATIVE"
+      ]
+    },
+    "PowerFromLaw": {
+      "stage": "OLDER",
+      "title": "Powers traced to law: delegation chains, registry entries and suspension",
+      "source": "formal/PowerFromLaw.lean",
+      "source_sha256": "9dba6c4fcebbb6441757d03ca629c7cf4f741e8f4232c71f93cecbd4b83df1e1",
+      "audit_log": "evidence/axioms/PowerFromLaw.txt",
+      "audit_log_sha256": "8982d33fe116c43f75137f931cd678b77c3881450cfa35b29b3506def06e067b",
+      "audited_declarations": [
+        "PowerFromLaw.held_traces",
+        "PowerFromLaw.cut_off",
+        "PowerFromLaw.matrix_controls",
+        "PowerFromLaw.rooted_authorised",
+        "PowerFromLaw.standing_window",
+        "PowerFromLaw.chain_witness",
+        "PowerFromLaw.one_step_NEGATIVE",
+        "PowerFromLaw.self_source_NEGATIVE",
+        "PowerFromLaw.no_return_NEGATIVE"
+      ]
+    },
+    "AppealThatAnswers": {
+      "stage": "OLDER",
+      "title": "An appeal that must answer: duty, deadline and capacity",
+      "source": "formal/AppealThatAnswers.lean",
+      "source_sha256": "915a24e0cfe1763b359e172c1ebaae5298f069832ac49c406673035fc15b23d9",
+      "audit_log": "evidence/axioms/AppealThatAnswers.txt",
+      "audit_log_sha256": "113d718feac76807fa83e89d810620f797d6e7606c8a14e9f6759a68aea7a208",
+      "audited_declarations": [
+        "AppealThatAnswers.answer_follows_rule",
+        "AppealThatAnswers.wrong_denial_reversed",
+        "AppealThatAnswers.right_denial_stands",
+        "AppealThatAnswers.by_the_deadline",
+        "AppealThatAnswers.capacity_iff",
+        "AppealThatAnswers.appeal_witness",
+        "AppealThatAnswers.free_choice_NEGATIVE",
+        "AppealThatAnswers.silent_reviewer_NEGATIVE",
+        "AppealThatAnswers.short_budget_NEGATIVE"
+      ]
+    },
+    "WhatAViewReveals": {
+      "stage": "OLDER",
+      "title": "What a view reveals: inference from the fields that are shown",
+      "source": "formal/WhatAViewReveals.lean",
+      "source_sha256": "0a6f0f3ee5e3e4f92bc46d45f538934cee7f75ad5c979a9810b16440d7c2e67b",
+      "audit_log": "evidence/axioms/WhatAViewReveals.txt",
+      "audit_log_sha256": "fc27e0d99734ff71eef0b4c651c6b5f1ce7ff591c6a65b14bd966fbcb17d33fc",
+      "audited_declarations": [
+        "WhatAViewReveals.reveals_iff",
+        "WhatAViewReveals.blank_no_gain",
+        "WhatAViewReveals.coarser_blank",
+        "WhatAViewReveals.blank_witness",
+        "WhatAViewReveals.proxy_NEGATIVE",
+        "WhatAViewReveals.joined_views_NEGATIVE"
+      ]
+    },
+    "EffectFromDesign": {
+      "stage": "OLDER",
+      "title": "An effect found by design, and how far a score can be off",
+      "source": "formal/EffectFromDesign.lean",
+      "source_sha256": "b68c2188f6c9627f0521bb1a48192a85129d5c43cd955d191615e92c8227fae9",
+      "audit_log": "evidence/axioms/EffectFromDesign.txt",
+      "audit_log_sha256": "3fe2e43adbc905a29d60f0242231278c2dd1ce61635eac2afef6e5de97d2db08",
+      "audited_declarations": [
+        "EffectFromDesign.gap_is_effect",
+        "EffectFromDesign.error_cancels",
+        "EffectFromDesign.score_error",
+        "EffectFromDesign.mean_error",
+        "EffectFromDesign.lean_error_NEGATIVE",
+        "EffectFromDesign.lot_witness",
+        "EffectFromDesign.own_choice_NEGATIVE",
+        "EffectFromDesign.error_by_arm_NEGATIVE"
+      ]
+    },
+    "AccessTrap": {
+      "stage": "OLDER",
+      "title": "When access feeds back on itself: the trap derived from production",
+      "source": "formal/AccessTrap.lean",
+      "source_sha256": "e5d1bd03d6860217ea0cbd7ca7b692059872466a8d07ee837b5a4736f1e7a0a3",
+      "audit_log": "evidence/axioms/AccessTrap.txt",
+      "audit_log_sha256": "98900d03bd66d3e7ee8344620e579a5a869ca518498a92a92de533038658702f",
+      "audited_declarations": [
+        "AccessTrap.never_in",
+        "AccessTrap.gets_in",
+        "AccessTrap.stays_in",
+        "AccessTrap.access_iff",
+        "AccessTrap.trap_witness",
+        "AccessTrap.low_gate_NEGATIVE",
+        "AccessTrap.no_facility_NEGATIVE"
+      ]
+    },
+    "OrganisingAndBargaining": {
+      "stage": "OLDER",
+      "title": "Who organises, who holds out, and what a measure rewards",
+      "source": "formal/OrganisingAndBargaining.lean",
+      "source_sha256": "1ef388c8134d96a4252d7b0917411fb280093cbbde4cfc5ab9a61c2a16b46340",
+      "audit_log": "evidence/axioms/OrganisingAndBargaining.txt",
+      "audit_log_sha256": "63d97524c28310ecee518338cbe2e8929eb8520d74b26d9887b5dea230568232",
+      "audited_declarations": [
+        "OrganisingAndBargaining.stable_iff",
+        "OrganisingAndBargaining.members_only",
+        "OrganisingAndBargaining.threat_unused",
+        "OrganisingAndBargaining.breakdown_iff",
+        "OrganisingAndBargaining.gaming_iff",
+        "OrganisingAndBargaining.union_witness",
+        "OrganisingAndBargaining.everyone_joins_NEGATIVE",
+        "OrganisingAndBargaining.no_way_out_NEGATIVE"
+      ]
+    },
+    "PriceOfAccess": {
+      "stage": "OLDER",
+      "title": "The price of access: who sets it, what it takes, and what caps it",
+      "source": "formal/PriceOfAccess.lean",
+      "source_sha256": "f8581cb1617257b9b5be85ce560ed5e6b4cbf9da1cf494602db298a6594fd361",
+      "audit_log": "evidence/axioms/PriceOfAccess.txt",
+      "audit_log_sha256": "9deb4139a8fb9f2004fc14e45a1a2dffcef37d09c4d0f31f7c14e08e217588b3",
+      "audited_declarations": [
+        "PriceOfAccess.best_fee",
+        "PriceOfAccess.loss_is_half",
+        "PriceOfAccess.rival_caps",
+        "PriceOfAccess.fee_witness",
+        "PriceOfAccess.given_users_NEGATIVE"
+      ]
+    },
+    "RulesOverManyDates": {
+      "stage": "OLDER",
+      "title": "Rules over many dates: voted, admitted, repeated",
+      "source": "formal/RulesOverManyDates.lean",
+      "source_sha256": "1d49244bd6275cb94ee90544c94f3f3f719d333bb3e27ebfcbc5781935ea797b",
+      "audit_log": "evidence/axioms/RulesOverManyDates.txt",
+      "audit_log_sha256": "f87d8449636ef1ccc18247faebc4ea4996017f5301a7ca44d5e765b7108235e9",
+      "audited_declarations": [
+        "RulesOverManyDates.voted_and_admitted",
+        "RulesOverManyDates.rules_settle",
+        "RulesOverManyDates.numbered_rest",
+        "RulesOverManyDates.veto_by_weight",
+        "RulesOverManyDates.kept_for_good",
+        "RulesOverManyDates.cycle_witness",
+        "RulesOverManyDates.lower_quota_NEGATIVE",
+        "RulesOverManyDates.refused_step_NEGATIVE"
+      ]
+    },
+    "CheckingAndMoving": {
+      "stage": "OLDER",
+      "title": "Checks, evasion, and moving to another channel",
+      "source": "formal/CheckingAndMoving.lean",
+      "source_sha256": "8043cd94b90101b5581d9664a56ded3af02d330d482dca3bf9e47863593efb83",
+      "audit_log": "evidence/axioms/CheckingAndMoving.txt",
+      "audit_log_sha256": "6d88a908d5465dedfd87069985ef9226cef40e8dced835f7ad37e54365e8e65e",
+      "audited_declarations": [
+        "CheckingAndMoving.all_or_nothing",
+        "CheckingAndMoving.least_checks",
+        "CheckingAndMoving.fine_within_wealth",
+        "CheckingAndMoving.two_channel_witness",
+        "CheckingAndMoving.one_cap_NEGATIVE"
+      ]
+    },
+    "AgendaAndTurnout": {
+      "stage": "OLDER",
+      "title": "Who sets the order, who votes, and who tells the truth",
+      "source": "formal/AgendaAndTurnout.lean",
+      "source_sha256": "daf77604b36855635aa3b9ec391da860f0f6cf8115c1f97209a730e959a7a033",
+      "audit_log": "evidence/axioms/AgendaAndTurnout.txt",
+      "audit_log_sha256": "0c754076b1c458253cd0ca782f907d77af28810c327b53d55e0a734687fe755f",
+      "audited_declarations": [
+        "AgendaAndTurnout.last_wins",
+        "AgendaAndTurnout.top_wins",
+        "AgendaAndTurnout.turnout_iff",
+        "AgendaAndTurnout.order_witness",
+        "AgendaAndTurnout.false_ranking_NEGATIVE",
+        "AgendaAndTurnout.low_turnout_NEGATIVE"
       ]
     }
   },

@@ -1,0 +1,6 @@
+'WhatAViewReveals.reveals_iff' does not depend on any axioms
+'WhatAViewReveals.blank_no_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WhatAViewReveals.coarser_blank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WhatAViewReveals.blank_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WhatAViewReveals.proxy_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WhatAViewReveals.joined_views_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
