@@ -46,6 +46,11 @@ and the finite equilibria in one band follow, and
   the levy split is the hours worker's next piece, not joined here.
 - Hours are those of `CompleteLoopHoursTree`: no wealth effect on hours,
   the levy on wages at a constant rate.
+- Leaks, named. Compute capacity is fixed forever, with no wear and no
+  cost; in the final theorem it must wear out and be paid for from the
+  rent, as the votes do. The levy is counted as used up in goods balance,
+  but the institution uses only its administration cost; the rest has no
+  receiver here.
 -/
 
 namespace CompleteLoopHoursInfinite

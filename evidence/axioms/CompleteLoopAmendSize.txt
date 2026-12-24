@@ -1,0 +1,7 @@
+'CompleteLoopAmendSize.larger_no_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopAmendSize.smaller_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopAmendSize.size_ballot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopAmendSize.tight_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopAmendSize.levy_size_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopAmendSize.zero_on_menu_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopAmendSize.size_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+'CompleteLoopReplan.after_surprise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopReplan.replan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopReplan.too_big_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopReplan.replan_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

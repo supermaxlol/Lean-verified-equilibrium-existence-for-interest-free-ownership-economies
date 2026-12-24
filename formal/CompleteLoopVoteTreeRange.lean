@@ -26,6 +26,9 @@ because capacity has a floor.
   after it.
 - `votes_range` (**PROVED**): `RangeIn`, for every rule and quota, every levy up
   to `lbar`, and every finite tree with at most `k` closures in a row.
+- `votes_from_every_start` (**PROVED**): the same from every start of capital and
+  capacity inside one band, when financing is open there. The band does not
+  depend on the start.
 - `votes_on_every_tree` (**PROVED**): vote equilibria on every finite tree from
   `VoteBase`, which mentions no tree and no range. One floor of capital, one
   top and one floor of capacity serve all of them.
@@ -290,24 +293,17 @@ theorem read_eq (h : VHypT V lbar M ch ψ) {z : Plan Nd} {a : I → Nd → ℝ}
 
 end Range
 
-/-- **The capital range for the votes (PROVED).** Take a part `q` and a bound
-`k` on closures in a row. Then one `M`, and every `m` up to one level `m1`,
-serve every finite tree, whatever its length, chances and levies up to
-`lbar`. If capital is read above the constant floor `m (1-δ)^k`, and
-capacity never falls below the part `q` of the demand at that floor, then no
-vote equilibrium leaves the band. This is the input `RangeIn` of
-`vote_equilibrium_on_tree`, for every rule and quota. -/
-theorem votes_range [Nonempty I] {D : VData I κ J} {lbar q : ℝ} (b : Base D lbar) (hq : 0 < q)
+section From
+
+variable {Nd : Type*} [Fintype Nd] [DecidableEq Nd]
+
+/-- **The edges of the range for the votes (PROVED).** One `m1` and one `M` from
+technology, patience, the levy bound `lbar`, a part `q` and a bound `k` on
+closures in a row. -/
+theorem votes_edges [Nonempty I] {D : VData I κ J} {lbar q : ℝ} (b : Base D lbar) (hq : 0 < q)
     (hq1 : q ≤ 1) (k : ℕ) :
-    ∃ m1 M, 0 < m1 ∧ m1 ≤ D.P.K0 ∧ D.P.K0 ≤ M ∧ ∀ m, 0 < m → m ≤ m1 →
-      ∀ (Nd : Type w) [Fintype Nd] [DecidableEq Nd] (V : VTree Nd I κ J) (ch : ℝ),
-        V.toVData = D → VHypT V lbar M ch (fun _ => m * (1 - D.P.δ) ^ k) →
-        (∀ n, row V.tr V.kap n ≤ k) →
-        (∀ n, (∃ c, V.tr.par c = some n) →
-          ∑ c ∈ univ.filter (fun c => V.tr.par c = some n), V.pr c = V.pr n) →
-        q * D.prod.D (m * (1 - D.P.δ) ^ k) ≤ capTot D.P →
-        (∀ n, q * D.prod.D (m * (1 - D.P.δ) ^ k) ≤ V.cl n) →
-        RangeIn V (fun _ => m * (1 - D.P.δ) ^ k) M := by
+    ∃ m1 M, FamEdges (full D) (D.prod.α - D.thi * lbar) (D.prod.ω - (1 - D.tlo) * lbar)
+      ((q * (1 - D.P.δ) ^ k) ^ D.prod.g) ((1 - D.P.δ) ^ k) m1 M ∧ m1 ≤ D.P.K0 := by
   have p := full_prim b
   have hd : 0 < 1 - D.P.δ := by linarith [b.δ_lt_one]
   have hd1 : 1 - D.P.δ ≤ 1 := by linarith [b.δ_pos]
@@ -320,13 +316,35 @@ theorem votes_range [Nonempty I] {D : VData I κ J} {lbar q : ℝ} (b : Base D l
     have h2 := mul_nonneg (sub_nonneg.mpr (b.tlo_le.trans b.thi_le_one)) b.lbar_nonneg
     linarith [b.mreg.shares, b.mreg.γ_pos]
   have hqs := mul_pos hq hs
-  have hη := Real.rpow_pos_of_pos hqs D.prod.g
-  have hη1 : (q * (1 - D.P.δ) ^ k) ^ D.prod.g ≤ 1 :=
-    Real.rpow_le_one hqs.le ((mul_le_of_le_one_left hs.le hq1).trans hs1) (b.mreg.γ_pos.le.trans b.mreg.γ_le_g)
-  obtain ⟨m1, M, h1, h2, h3, hall⟩ := family_range p ha hw haw hη hη1 b.δ_pos b.δ_lt_one
-    b.top.zero b.top.inf k
-  refine ⟨m1, M, h1, h2, h3, fun m hm hmm Nd _ _ V ch hV h hrow hsum hroot hcl z a hv n hn => ?_⟩
-  subst hV
+  exact fam_edges_exist p ha hw haw (Real.rpow_pos_of_pos hqs D.prod.g)
+    (Real.rpow_le_one hqs.le ((mul_le_of_le_one_left hs.le hq1).trans hs1)
+      (b.mreg.γ_pos.le.trans b.mreg.γ_le_g)) hs hs1 b.δ_pos b.δ_lt_one b.top.zero b.top.inf
+
+/-- **The capital range for the votes, from any start (PROVED).** Edges found once
+serve every start. It may be as low as `m (1-δ)^k` when financing is open there.
+Capital read above that floor and capacity above the part `q` of the demand at
+it never leave the band. -/
+theorem votes_range_from {V : VTree Nd I κ J} {lbar q m1 M ch m : ℝ} {k : ℕ}
+    (b : Base V.toVData lbar) (hq : 0 < q) (hq1 : q ≤ 1)
+    (e : FamEdges (full V.toVData) (V.prod.α - V.thi * lbar) (V.prod.ω - (1 - V.tlo) * lbar)
+      ((q * (1 - V.P.δ) ^ k) ^ V.prod.g) ((1 - V.P.δ) ^ k) m1 M)
+    (hm : 0 < m) (hmm : m ≤ m1) (h : VHypT V lbar M ch (fun _ => m * (1 - V.P.δ) ^ k))
+    (h0 : ∀ n, V.tr.par n = none → m ≤ V.P.K0 ∨ V.kap n = 1 ∧ (1 - V.P.δ) ^ k * m ≤ V.P.K0)
+    (hrow : ∀ n, row V.tr V.kap n ≤ k)
+    (hsum : ∀ n, (∃ c, V.tr.par c = some n) →
+      ∑ c ∈ univ.filter (fun c => V.tr.par c = some n), V.pr c = V.pr n)
+    (hroot : q * V.prod.D (m * (1 - V.P.δ) ^ k) ≤ capTot V.P)
+    (hcl : ∀ n, q * V.prod.D (m * (1 - V.P.δ) ^ k) ≤ V.cl n) :
+    RangeIn V (fun _ => m * (1 - V.P.δ) ^ k) M := by
+  intro z a hv n hn
+  have p := full_prim b
+  have hd : 0 < 1 - V.P.δ := by linarith [b.δ_lt_one]
+  have hd1 : 1 - V.P.δ ≤ 1 := by linarith [b.δ_pos]
+  have hs := pow_pos hd k
+  have hs1 : (1 - V.P.δ) ^ k ≤ 1 := pow_le_one₀ hd.le hd1
+  have ha : 0 < V.prod.α - V.thi * lbar := by linarith [b.cap_ok]
+  have hw : 0 < V.prod.ω - (1 - V.tlo) * lbar := by linarith [b.wage_ok]
+  have hη := Real.rpow_pos_of_pos (mul_pos hq hs) V.prod.g
   obtain ⟨MM, hz⟩ := CompleteLoopVoteTreeChain.in_box h hv
   have hread := read_eq h hv.clear
   have hψ : ∀ n, m * (1 - V.P.δ) ^ k ≤ m * (1 - V.P.δ) ^ row V.tr V.kap n := fun n =>
@@ -397,9 +415,34 @@ theorem votes_range [Nonempty I] {D : VData I κ J} {lbar q : ℝ} (b : Base D l
             unfold CompleteLoopVoteTree.capI wgN iN
             unfold yN at h6 h7 h8 ⊢
             linarith } }
-  have h4 := hall m hm hmm Nd V.tr V.x0 V.kap V.pr _ _ _ _ a hrow hF n hn
+  have h4 := family_range_from p ha hw hη b.δ_lt_one e hm hmm h0 hrow hF n hn
   rw [hv.clear n]
   exact ⟨(hψ n).trans h4.1, h4.2⟩
+
+end From
+
+/-- **The capital range for the votes (PROVED).** Take a part `q` and a bound
+`k` on closures in a row. Then one `M`, and every `m` up to one level `m1`,
+serve every finite tree, whatever its length, chances and levies up to
+`lbar`. If capital is read above the constant floor `m (1-δ)^k`, and
+capacity never falls below the part `q` of the demand at that floor, then no
+vote equilibrium leaves the band. This is the input `RangeIn` of
+`vote_equilibrium_on_tree`, for every rule and quota. -/
+theorem votes_range [Nonempty I] {D : VData I κ J} {lbar q : ℝ} (b : Base D lbar) (hq : 0 < q)
+    (hq1 : q ≤ 1) (k : ℕ) :
+    ∃ m1 M, 0 < m1 ∧ m1 ≤ D.P.K0 ∧ D.P.K0 ≤ M ∧ ∀ m, 0 < m → m ≤ m1 →
+      ∀ (Nd : Type w) [Fintype Nd] [DecidableEq Nd] (V : VTree Nd I κ J) (ch : ℝ),
+        V.toVData = D → VHypT V lbar M ch (fun _ => m * (1 - D.P.δ) ^ k) →
+        (∀ n, row V.tr V.kap n ≤ k) →
+        (∀ n, (∃ c, V.tr.par c = some n) →
+          ∑ c ∈ univ.filter (fun c => V.tr.par c = some n), V.pr c = V.pr n) →
+        q * D.prod.D (m * (1 - D.P.δ) ^ k) ≤ capTot D.P →
+        (∀ n, q * D.prod.D (m * (1 - D.P.δ) ^ k) ≤ V.cl n) →
+        RangeIn V (fun _ => m * (1 - D.P.δ) ^ k) M := by
+  obtain ⟨m1, M, e, hmK⟩ := votes_edges b hq hq1 k
+  refine ⟨m1, M, e.m_pos, hmK, e.le_M, fun m hm hmm Nd _ _ V ch hV h hrow hsum hroot hcl => ?_⟩
+  subst hV
+  exact votes_range_from b hq hq1 e hm hmm h (fun _ _ => .inl (hmm.trans hmK)) hrow hsum hroot hcl
 
 /-! ## Votes on every tree, from primitives -/
 
@@ -432,6 +475,64 @@ structure TreeOK {Nd : Type*} [Fintype Nd] [DecidableEq Nd] (tr : CompleteLoopTr
   pr_pos : ∀ n, 0 < pr n
   pr_sum : ∀ n, (∃ c, tr.par c = some n) →
     ∑ c ∈ univ.filter (fun c => tr.par c = some n), pr c = pr n
+
+/-- **The standing conditions on a tree (PROVED)**, from the conditions that do not
+mention one and four constants: a floor `m0` and a top `M` for capital, a floor
+`c` and a top `ch` for capacity. The start has to be inside them. -/
+theorem hyp_of_base {Nd : Type*} [Fintype Nd] [DecidableEq Nd] {V : VTree Nd I κ J}
+    {lbar m0 M c ch : ℝ} {k : ℕ} (b : VoteBase V.toVData lbar)
+    (t : TreeOK V.tr V.lam V.kap V.pr lbar k) (hcl : V.cl = fun _ => c) (hm : 0 < m0)
+    (hmK : m0 ≤ V.P.K0) (hKM : V.P.K0 ≤ M) (hc0 : 0 < c) (hcT : c ≤ capTot V.P)
+    (hTch : capTot V.P ≤ ch) (hDch : V.prod.D M ≤ ch) (hcD : c ≤ V.prod.D m0)
+    (hrent : ∀ C K, c ≤ C → m0 ≤ K → V.bc * (c - (1 - V.dc) * C) ≤ V.prod.rn C K) :
+    VHypT V lbar M ch (fun _ => m0) where
+  reg := b.reg
+  mreg := b.mreg
+  x0_nonneg := b.x0_nonneg
+  x0_sum := b.x0_sum
+  work_nonneg := b.work_nonneg
+  work_sum := b.work_sum
+  σ_gt_one := b.σ_gt_one
+  ℓ_nonneg := b.ℓ_nonneg
+  able := fun j => (b.able j).imp_right fun hj => ⟨hj, b.δ_lt_one⟩
+  ℓ_sum := b.ℓ_sum
+  δ_nonneg := b.δ_pos.le
+  lam_nonneg := t.lam_nonneg
+  lam_le := t.lam_le
+  kap_open := t.open_or
+  pr_pos := t.pr_pos
+  dc_nonneg := b.dc_nonneg
+  dc_lt_one := b.dc_lt_one
+  bc_pos := b.bc_pos
+  tlo_nonneg := b.tlo_nonneg
+  tlo_le := b.tlo_le
+  thi_le_one := b.thi_le_one
+  cap_ok := b.cap_ok
+  wage_ok := b.wage_ok
+  quota := b.quota
+  weights_cont := b.weights_cont
+  K0_le := hKM
+  ψ_pos := fun _ => hm
+  ψ_le := fun _ => hmK.trans hKM
+  le_ch := hTch
+  demand_ch := hDch
+  cl_pos := fun n => by rw [hcl]; exact hc0
+  cl_le := fun n => by rw [hcl]; exact hcT.trans hTch
+  cl_demand := fun n => by rw [hcl]; exact hcD
+  floor_rent := fun n C K hC _ hK _ => by
+    rw [hcl]
+    refine hrent C K ?_ ?_
+    · refine le_trans ?_ hC
+      unfold cFl
+      rcases V.tr.par n with _ | i
+      · exact hcT
+      · show c ≤ V.cl i
+        rw [hcl]
+    · refine le_trans ?_ hK
+      unfold kFl
+      rcases V.tr.par n with _ | i
+      · exact hmK
+      · exact le_rfl
 
 /-- **Votes on every finite tree, from primitives (PROVED).** Technology,
 patience, labour, the levy bound `lbar` and a bound `k` on closures in a row
@@ -474,55 +575,112 @@ theorem votes_on_every_tree [Nonempty I] {D : VData I κ J} {lbar : ℝ} (b : Vo
     fun Nd _ _ V hV hcl t => ?_⟩
   subst hV
   have h : VHypT V lbar M (max (capTot V.P) (V.prod.D M)) (fun _ => m0) :=
-    { reg := b.reg
-      mreg := b.mreg
-      x0_nonneg := b.x0_nonneg
-      x0_sum := b.x0_sum
-      work_nonneg := b.work_nonneg
-      work_sum := b.work_sum
-      σ_gt_one := b.σ_gt_one
-      ℓ_nonneg := b.ℓ_nonneg
-      able := fun j => (b.able j).imp_right fun hj => ⟨hj, b.δ_lt_one⟩
-      ℓ_sum := b.ℓ_sum
-      δ_nonneg := b.δ_pos.le
-      lam_nonneg := t.lam_nonneg
-      lam_le := t.lam_le
-      kap_open := t.open_or
-      pr_pos := t.pr_pos
-      dc_nonneg := b.dc_nonneg
-      dc_lt_one := b.dc_lt_one
-      bc_pos := b.bc_pos
-      tlo_nonneg := b.tlo_nonneg
-      tlo_le := b.tlo_le
-      thi_le_one := b.thi_le_one
-      cap_ok := b.cap_ok
-      wage_ok := b.wage_ok
-      quota := b.quota
-      weights_cont := b.weights_cont
-      K0_le := h5
-      ψ_pos := fun _ => hm
-      ψ_le := fun _ => hmK.trans h5
-      le_ch := le_max_left _ _
-      demand_ch := le_max_right _ _
-      cl_pos := fun n => by rw [hcl]; exact hc0
-      cl_le := fun n => by rw [hcl]; exact hcT.trans (le_max_left _ _)
-      cl_demand := fun n => by rw [hcl]; exact hcD
-      floor_rent := fun n C K hC _ hK _ => by
-        rw [hcl]
-        refine hrent C K ?_ ?_
-        · refine le_trans ?_ hC
-          unfold cFl
-          rcases V.tr.par n with _ | i
-          · exact hcT
-          · show c ≤ V.cl i
-            rw [hcl]
-        · refine le_trans ?_ hK
-          unfold kFl
-          rcases V.tr.par n with _ | i
-          · exact hmK
-          · exact le_rfl }
+    hyp_of_base b t hcl hm hmK h5 hc0 hcT (le_max_left _ _) (le_max_right _ _) hcD hrent
   exact ⟨h, vote_equilibrium_on_tree h (hr m h3 le_rfl Nd V _ rfl h t.rows t.pr_sum hcT
     fun n => by rw [hcl])⟩
+
+/-! ## Any start inside the band -/
+
+/-- **The same data from another start**: capital `K`, total compute capacity `C`
+split over the units as before, and shares `x` of the claims. -/
+noncomputable def startV (D : VData I κ J) (K C : ℝ) (x : I → ℝ) : VData I κ J :=
+  { D with
+    P := { D.P with K0 := K, cap := fun j => D.P.cap j * (C / capTot D.P) }
+    x0 := x }
+
+theorem start_cap {D : VData I κ J} (hD : Regular D.P) (K C : ℝ) (x : I → ℝ) :
+    capTot (startV D K C x).P = C := by
+  show ∑ j, D.P.cap j * (C / capTot D.P) = C
+  rw [← sum_mul]
+  exact mul_div_cancel₀ _ (capTot_pos hD).ne'
+
+/-- The first start is one of them. -/
+theorem start_self {D : VData I κ J} (hD : Regular D.P) :
+    startV D D.P.K0 (capTot D.P) D.x0 = D := by
+  unfold startV
+  simp only [div_self (capTot_pos hD).ne', mul_one]
+
+/-- **Shares of claims that can start the economy**: none is negative, they add up
+to one, and a household without labour holds some. -/
+structure Shares (D : VData I κ J) (x : I → ℝ) : Prop where
+  nonneg : ∀ j, 0 ≤ x j
+  sum : ∑ j, x j = 1
+  able : ∀ j, 0 < D.ℓ j ∨ 0 < x j
+
+theorem start_base {D : VData I κ J} {lbar K C : ℝ} {x : I → ℝ} (b : VoteBase D lbar)
+    (hK : 0 < K) (hC : 0 < C) (hx : Shares D x) : VoteBase (startV D K C x) lbar :=
+  { b with
+    reg := { b.reg with
+      K0_pos := hK
+      cap_nonneg := fun j => mul_nonneg (b.reg.cap_nonneg j)
+        (div_nonneg hC.le (capTot_pos b.reg).le)
+      cap_pos := lt_of_lt_of_eq hC (start_cap b.reg K C x).symm }
+    x0_nonneg := hx.nonneg
+    x0_sum := hx.sum
+    able := hx.able }
+
+/-- **Votes on every finite tree, from every start in the band (PROVED).** One
+floor `m0` and one top `M` for capital, and one floor `c` and one top `ch` for
+capacity, come from technology, patience, the levy bound and the bound `k` on
+closures in a row. They serve every start inside them at which financing is
+open, whatever the shares of the claims. From each start there is a vote
+equilibrium on every finite tree. Capital and capacity carried out stay between
+the same floors and tops. So a start may be where an earlier plan was left, and
+nothing falls each time people start again. -/
+theorem votes_from_every_start [Nonempty I] {D : VData I κ J} {lbar : ℝ} (b : VoteBase D lbar)
+    (k : ℕ) :
+    ∃ m0 M c ch, 0 < m0 ∧ m0 ≤ D.P.K0 ∧ D.P.K0 ≤ M ∧ 0 < c ∧ c ≤ capTot D.P ∧ capTot D.P ≤ ch ∧
+      ∀ (K C : ℝ) (x : I → ℝ), m0 ≤ K → K ≤ M → c ≤ C → C ≤ ch → Shares D x →
+      ∀ (Nd : Type w) [Fintype Nd] [DecidableEq Nd] (V : VTree Nd I κ J),
+        V.toVData = startV D K C x → V.cl = (fun _ => c) → TreeOK V.tr V.lam V.kap V.pr lbar k →
+        (∀ n, V.tr.par n = none → V.kap n = 1) →
+        VHypT V lbar M ch (fun _ => m0) ∧ ∃ z a, VoteEq V plain z a ∧ Slopes V plain z a ∧
+          ∀ n, CompleteLoopVoteTree.Inner V n → m0 ≤ z n 0 ∧ z n 0 ≤ M := by
+  have hd : 0 < 1 - D.P.δ := by linarith [b.δ_lt_one]
+  have hs := pow_pos hd k
+  have hs1 : (1 - D.P.δ) ^ k ≤ 1 := pow_le_one₀ hd.le (by linarith [b.δ_pos])
+  have hD0 := b.mreg.D_pos b.reg.K0_pos
+  have hct := capTot_pos b.reg
+  obtain ⟨q0, h1, h2, hq⟩ := CompleteLoopVoteTreeChain.floor_share b.mreg b.dc_nonneg b.dc_lt_one b.bc_pos
+  set q := min q0 (capTot D.P / D.prod.D D.P.K0) with hqd
+  have hq0 : 0 < q := lt_min h1 (div_pos hct hD0)
+  have hq1 : q ≤ 1 := (min_le_left _ _).trans h2
+  obtain ⟨m, M, e, h4⟩ := votes_edges b.toBase hq0 hq1 k
+  set m0 := m * (1 - D.P.δ) ^ k with hm0
+  have hm : 0 < m0 := mul_pos e.m_pos hs
+  have hmK : m0 ≤ D.P.K0 := (mul_le_of_le_one_right e.m_pos.le hs1).trans h4
+  have hDm := b.mreg.D_pos hm
+  set c := q * D.prod.D m0 with hc
+  have hc0 : 0 < c := mul_pos hq0 hDm
+  obtain ⟨hcD, hrent⟩ := hq m0 hm c hc0 (mul_le_mul_of_nonneg_right (min_le_left _ _) hDm.le)
+  have hcT : c ≤ capTot D.P := by
+    have h6 := mul_le_mul_of_nonneg_left (b.mreg.D_mono hm hmK) hq0.le
+    have h7 := mul_le_mul_of_nonneg_right (min_le_right q0 (capTot D.P / D.prod.D D.P.K0)) hD0.le
+    rw [div_mul_cancel₀ _ hD0.ne'] at h7
+    exact h6.trans h7
+  refine ⟨m0, M, c, max (capTot D.P) (D.prod.D M), hm, hmK, e.le_M, hc0, hcT, le_max_left _ _,
+    fun K C x hK hKM hC hCh hx Nd _ _ V hV hcl t ho => ?_⟩
+  have b' := start_base b (hm.trans_le hK) (hc0.trans_le hC) hx
+  have hcap := start_cap b.reg K C x
+  rw [← hV] at b' hcap
+  have hP : V.P.δ = D.P.δ ∧ V.P.K0 = K ∧ V.prod = D.prod ∧ V.bc = D.bc ∧ V.dc = D.dc := by
+    rw [hV]; exact ⟨rfl, rfl, rfl, rfl, rfl⟩
+  have e' : FamEdges (full V.toVData) (V.prod.α - V.thi * lbar) (V.prod.ω - (1 - V.tlo) * lbar)
+      ((q * (1 - V.P.δ) ^ k) ^ V.prod.g) ((1 - V.P.δ) ^ k) m M := by
+    rw [hV]
+    exact ⟨e.m_pos, e.m_le, hKM, e.top, e.drift, e.hold_own, e.hold_wage⟩
+  obtain ⟨p1, p2, p3, p4, p5⟩ := hP
+  have h : VHypT V lbar M (max (capTot D.P) (D.prod.D M)) (fun _ => m0) :=
+    hyp_of_base b' t hcl hm (by rw [p2]; exact hK) (by rw [p2]; exact hKM) hc0
+      (by rw [hcap]; exact hC) (by rw [hcap]; exact hCh) (by rw [p3]; exact le_max_right _ _)
+      (by rw [p3]; exact hcD) (by rw [p3, p4, p5]; exact hrent)
+  refine ⟨h, vote_equilibrium_on_tree h ?_⟩
+  have := votes_range_from (ch := max (capTot D.P) (D.prod.D M)) b'.toBase hq0 hq1 e' e.m_pos le_rfl
+    (by rw [p1]; exact h)
+    (fun n hn => .inr ⟨ho n hn, by rw [p1, p2, mul_comm]; exact hK⟩) t.rows t.pr_sum
+    (by rw [p1, p3, hcap]; exact hC) (fun n => by rw [p1, p3, hcl])
+  rw [p1] at this
+  exact this
 
 /-! ## The milestone chain with votes, from primitives -/
 
@@ -595,6 +753,13 @@ end CompleteLoopVoteTreeRange
 #print axioms CompleteLoopVoteTreeRange.hours_work
 #print axioms CompleteLoopVoteTreeRange.full_prim
 #print axioms CompleteLoopVoteTreeRange.read_eq
+#print axioms CompleteLoopVoteTreeRange.votes_edges
+#print axioms CompleteLoopVoteTreeRange.votes_range_from
 #print axioms CompleteLoopVoteTreeRange.votes_range
+#print axioms CompleteLoopVoteTreeRange.hyp_of_base
 #print axioms CompleteLoopVoteTreeRange.votes_on_every_tree
+#print axioms CompleteLoopVoteTreeRange.start_cap
+#print axioms CompleteLoopVoteTreeRange.start_self
+#print axioms CompleteLoopVoteTreeRange.start_base
+#print axioms CompleteLoopVoteTreeRange.votes_from_every_start
 #print axioms CompleteLoopVoteTreeRange.votes_chain_from_primitives

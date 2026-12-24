@@ -1,0 +1,3 @@
+'CompleteLoopTreeCatch.w_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopTreeCatch.ain_emb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopTreeCatch.catch_limit' depends on axioms: [propext, Classical.choice, Quot.sound]

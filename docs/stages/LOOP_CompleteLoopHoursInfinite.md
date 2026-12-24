@@ -19,3 +19,7 @@ Gaps. Curvature above one; catching up among rival joint plans with positive net
 borrowing. The levy rule, the law of shocks and `ClosureRare` are inputs; the vote on the levy split is
 not joined. Hours have no wealth effect and the levy on wages is at a constant rate. The hours file
 needed one line to match the newer `TreeSolved` (any bound on the floor): `bb92cb1`.
+
+Leaks, named. Compute capacity is fixed forever, with no wear and no cost; in the final theorem it must wear out
+and be paid for from the rent, as the votes do. The levy is counted as used up in goods balance, but the institution
+uses only its administration cost; the rest has no receiver here.
