@@ -12,11 +12,23 @@ This development builds on:
 
 The fixed-point theorems are supplied by the harfe dependency and are not
 re-hosted here. The exact dependency revision is pinned. The formalizations
-in `GEOverlap.lean` and `formal/` are maintained in this project under its MIT
-license. Underlying classical mathematics is not claimed as a new invention:
+in `GEOverlap.lean` and `formal/` are maintained in this project. They are
+available under the MIT License or the Apache License 2.0, at the reader's
+choice, except the twelve files credited below, which are under Apache 2.0
+only. See LICENSE. Underlying classical mathematics is not claimed as a new invention:
 the status documentation names its economic and mathematical predecessors.
 The historical foundation seal is retained unchanged; current scope and the
 extension inventory are stated in README.md and the release manifest.
+
+## Apache License 2.0 attribution (Stage 634)
+
+`formal/KnifeBirkhoff.lean` is a port of `pointwise-birkhoff`
+(https://github.com/lua-vr/pointwise-birkhoff) by Lucas Viana Reis, Oliver Butterley and
+Pietro Monticone, licensed under the Apache License, Version 2.0.
+
+Modifications from upstream: ported from Lean 4.20 to 4.35 and placed in the namespace
+`KnifeBirkhoff`. Helper lemmas that Mathlib now provides are taken from Mathlib. A witness
+was added. The file header lists the changes.
 
 ## Apache License 2.0 attribution (Stages 858–866)
 
