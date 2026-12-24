@@ -315,7 +315,7 @@ theorem voteClosed_perm {St' : Type*} {x0' : InstitutionalState} {e' : St' → D
   refine ⟨h1, fun j => ?_, ?_⟩
   · have := h2 (σ j)
     rwa [ain_frame_perm]
-  · rw [kN_perm]; exact h.owned.1
+  · rw [kN_perm]; exact h3
 
 theorem voteSplit_perm {St' : Type*} {hl : Nd → List St'} {e' : St' → Disturbance}
     {x0' : InstitutionalState} {f' : LevyRule St'} {u' : ℝ} {z : Plan Nd}
