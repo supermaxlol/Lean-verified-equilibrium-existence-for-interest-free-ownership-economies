@@ -55,8 +55,8 @@ each reader, and hands out goods from the readings alone.
 
 ## Limits
 
-- Households know the economy. Only the payer works from readings. A
-  household's income is its share of true output. The reading decides what is
+- **The main one.** A household's income is its share of true output, not of the
+  reading. Households know the economy, and only the payer works from readings. The reading decides what is
   handed out now and what stays in the store as part of claims, and a
   disagreement costs a recount.
 - The recount is assumed near. Nothing here makes a reader honest, and who

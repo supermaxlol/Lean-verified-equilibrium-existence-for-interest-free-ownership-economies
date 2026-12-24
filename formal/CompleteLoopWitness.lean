@@ -62,8 +62,8 @@ each reader, and hands out goods from the readings alone.
 
 ## Limits
 
-- Households know the economy. Only the payer works from readings. A
-  household's income is its share of true output. The reading decides what is
+- **The main one.** A household's income is its share of true output, not of the
+  reading. Households know the economy, and only the payer works from readings. The reading decides what is
   handed out now and what stays in the store as part of claims, and a
   disagreement costs a recount.
 - The recount is assumed near. Nothing here makes a reader honest, and who
@@ -518,6 +518,9 @@ node with the two readers above, and payments pause after every cut, so at every
 date of the history of cuts only. -/
 theorem witness_economy : ∃ ε0 m0 M cT ch : ℝ, 0 < ε0 ∧ 0 < m0 ∧ 0 < cT ∧
     ∀ ε, 0 ≤ ε → ε ≤ ε0 → ∃ (z : Plan (IHist Bool)) (a : Fin 2 → IHist Bool → ℝ),
+      (watched shock canonicalInstitutionalState (tightRule canonicalInstitutionalState) cutP
+        (hoursD yearG ![1, 0] (1 / 5) 100 0 1 VotingRulesOnMenu.majorityRule)
+        (1 / 20000) (1 / 100) ε twoReaders).VoteEq cT z a ∧
       (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧ (∀ n, cT ≤ z n 1 ∧ z n 1 ≤ ch) ∧
       (∀ n, WitnessAt shock canonicalInstitutionalState (tightRule canonicalInstitutionalState) cutP
         ((watched shock canonicalInstitutionalState (tightRule canonicalInstitutionalState) cutP
@@ -546,12 +549,12 @@ theorem witness_economy : ∃ ε0 m0 M cT ch : ℝ, 0 < ε0 ∧ 0 < m0 ∧ 0 < c
     (raise_row_inf hP hv fun h s _ hc => ((tight_stock hv canonical_tight.1
       (fun s => by cases s <;> decide) h).2.2.2 s).2 hc)
   refine ⟨ε0, m0, M, cT, ch, h1, h3, h4, fun ε he0 he => ?_⟩
-  obtain ⟨z, a, -, e1, e2, e3⟩ := h ε twoReaders (fun _ => 1) he0 he
+  obtain ⟨z, a, e0, e1, e2, e3⟩ := h ε twoReaders (fun _ => 1) he0 he
     (fun n => ⟨0, by
       have e0 : twoReaders 0 n = 1 := ite_eq_right fun h => absurd h.1 (by decide)
       rw [e0]; simpa [Near] using he0⟩)
     (fun n _ => by simpa [Near] using he0)
-  exact ⟨z, a, e1, e2, e3, two_pause he0 (he.trans_lt h2)⟩
+  exact ⟨z, a, e0, e1, e2, e3, two_pause he0 (he.trans_lt h2)⟩
 
 end Example
 

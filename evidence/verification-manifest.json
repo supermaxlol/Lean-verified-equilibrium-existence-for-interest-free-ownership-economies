@@ -17,7 +17,7 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
   "module_count": 1989,
-  "audited_endpoints": 21334,
+  "audited_endpoints": 21341,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -44078,7 +44078,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_WITNESS",
       "source": "formal/CompleteLoopWitness.lean",
-      "source_sha256": "d357e88f503fc8afd8e516798538bf26795aa33b42c73acd1d68ccf777f8b4a4",
+      "source_sha256": "1c06f5fe7024bbc0215d3782e92496d15e618678c8c07523d9cf04c1dc4a5be3",
       "audit_log": "evidence/axioms/CompleteLoopWitness.txt",
       "audit_log_sha256": "e5a36ac488746af18fa7dce56ce5b36b3d7a6176e6338605bc4e875722755407",
       "audited_declarations": [
@@ -44183,9 +44183,9 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_ONE_OUTCOME",
       "source": "formal/CompleteLoopOneOutcome.lean",
-      "source_sha256": "5b33ab0a8879df11c2836c0651f03de2a33110d9675314fea9b339be4c533221",
+      "source_sha256": "c25d0207d74b1c049bb639775541047fd1c4e5efc2c7f9b805814828d0ee0be1",
       "audit_log": "evidence/axioms/CompleteLoopOneOutcome.txt",
-      "audit_log_sha256": "02235c756a495d8369c6af337a27daade363bd4796e10ac6029a8245647cdedf",
+      "audit_log_sha256": "7fc60b92a6f55fbb23160d1253476f19e08071441e25c0e77290e0548163a0f4",
       "audited_declarations": [
         "CompleteLoopOneOutcome.alike_same",
         "CompleteLoopOneOutcome.alike_share",
@@ -44196,10 +44196,17 @@
         "CompleteLoopOneOutcome.buys_more",
         "CompleteLoopOneOutcome.one_outcome",
         "CompleteLoopOneOutcome.good_of_vote",
+        "CompleteLoopOneOutcome.links_of_good",
+        "CompleteLoopOneOutcome.sp_free",
+        "CompleteLoopOneOutcome.floor_free",
+        "CompleteLoopOneOutcome.floor_low",
+        "CompleteLoopOneOutcome.capacity_stays",
+        "CompleteLoopOneOutcome.every_split_one_floor",
         "CompleteLoopOneOutcome.tangent_fixedL",
         "CompleteLoopOneOutcome.twinP_regular",
         "CompleteLoopOneOutcome.twin_alike",
         "CompleteLoopOneOutcome.twinD_base",
+        "CompleteLoopOneOutcome.twin_level",
         "CompleteLoopOneOutcome.many_witness",
         "CompleteLoopOneOutcome.twinRisk_ok",
         "CompleteLoopOneOutcome.one_witness",
