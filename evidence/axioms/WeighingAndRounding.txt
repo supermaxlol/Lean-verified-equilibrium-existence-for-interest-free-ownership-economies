@@ -1,0 +1,11 @@
+'WeighingAndRounding.weights_are_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeighingAndRounding.sure_enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeighingAndRounding.heads_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeighingAndRounding.copies_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeighingAndRounding.rounded_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeighingAndRounding.same_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeighingAndRounding.rounding_flips_NEGATIVE' does not depend on any axioms
+'WeighingAndRounding.order_of_sums_NEGATIVE' does not depend on any axioms
+'WeighingAndRounding.draw_chance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeighingAndRounding.seeds_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeighingAndRounding.remainder_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

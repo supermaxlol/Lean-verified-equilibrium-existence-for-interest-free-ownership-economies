@@ -1,0 +1,7 @@
+'SharedRecoveryKey.enough_rebuild' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedRecoveryKey.too_few_learn_nothing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedRecoveryKey.lost_and_added' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedRecoveryKey.new_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedRecoveryKey.three_guardians' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedRecoveryKey.sum_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedRecoveryKey.false_part_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

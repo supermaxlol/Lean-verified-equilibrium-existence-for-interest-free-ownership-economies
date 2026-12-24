@@ -1,0 +1,18 @@
+'ManyAtATime.many_items' depends on axioms: [propext, Quot.sound]
+'ManyAtATime.owed_act_clears' depends on axioms: [propext]
+'ManyAtATime.series_iff' depends on axioms: [propext, Quot.sound]
+'ManyAtATime.parallel_iff' depends on axioms: [propext]
+'ManyAtATime.versions_nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManyAtATime.all_interoperable' does not depend on any axioms
+'ManyAtATime.everybody_coherent' depends on axioms: [propext]
+'ManyAtATime.change_splits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManyAtATime.order_matters_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManyAtATime.compound_checked' does not depend on any axioms
+'ManyAtATime.not_from_silence_NEGATIVE' does not depend on any axioms
+'ManyAtATime.convert_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManyAtATime.whole_units_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManyAtATime.chain_binds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManyAtATime.transcript_NEGATIVE' does not depend on any axioms
+'ManyAtATime.leads_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManyAtATime.incomparable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManyAtATime.holders_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

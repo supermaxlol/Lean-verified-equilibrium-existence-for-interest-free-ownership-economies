@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 2013,
-  "audited_endpoints": 21602,
+  "module_count": 2018,
+  "audited_endpoints": 21663,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -44714,6 +44714,117 @@
         "AgendaAndTurnout.order_witness",
         "AgendaAndTurnout.false_ranking_NEGATIVE",
         "AgendaAndTurnout.low_turnout_NEGATIVE"
+      ]
+    },
+    "PowerFromCore": {
+      "stage": "OLDER",
+      "title": "Wealth, finance, options and influence read from the complete core",
+      "source": "formal/PowerFromCore.lean",
+      "source_sha256": "c99f228267b0d075090cf59c1fb72c649d34b9dab0857c4760d4142ef98adb14",
+      "audit_log": "evidence/axioms/PowerFromCore.txt",
+      "audit_log_sha256": "780fad5f5bf1a870be9ea9fa078ec015766587149ffacde4dcc67f589171d685",
+      "audited_declarations": [
+        "PowerFromCore.claims_derived",
+        "PowerFromCore.means_add_up",
+        "PowerFromCore.loss_shared",
+        "PowerFromCore.backed",
+        "PowerFromCore.can_wait",
+        "PowerFromCore.wait_iff",
+        "PowerFromCore.waiting_test_NEGATIVE",
+        "PowerFromCore.more_claims_more_options",
+        "PowerFromCore.gap_passed_on",
+        "PowerFromCore.power_filled",
+        "PowerFromCore.workers_stay_in",
+        "PowerFromCore.drops_out_NEGATIVE",
+        "PowerFromCore.power_witness"
+      ]
+    },
+    "InstitutionStaysIn": {
+      "stage": "OLDER",
+      "title": "Who pays for the institution, and what keeps it in order",
+      "source": "formal/InstitutionStaysIn.lean",
+      "source_sha256": "6fd05ccb2c7e5e83c6bd2064f9b380bb32ca3f75e9c9ad3cd50e7a84555a2e02",
+      "audit_log": "evidence/axioms/InstitutionStaysIn.txt",
+      "audit_log_sha256": "809ad26b592e2e20c6b9e19f34a7089503507970e6f602c2143a7603256bfa0a",
+      "audited_declarations": [
+        "InstitutionStaysIn.households_pay",
+        "InstitutionStaysIn.checkers_paid",
+        "InstitutionStaysIn.any_shock",
+        "InstitutionStaysIn.any_path",
+        "InstitutionStaysIn.charter_NEGATIVE",
+        "InstitutionStaysIn.one_office",
+        "InstitutionStaysIn.new_rules_inside",
+        "InstitutionStaysIn.new_rules_witness",
+        "InstitutionStaysIn.open_case_NEGATIVE",
+        "InstitutionStaysIn.person_stays_in",
+        "InstitutionStaysIn.person_out",
+        "InstitutionStaysIn.one_closure_NEGATIVE"
+      ]
+    },
+    "ManyAtATime": {
+      "stage": "OLDER",
+      "title": "Many items, gates, versions, people and holders at once",
+      "source": "formal/ManyAtATime.lean",
+      "source_sha256": "52b88f787bd329732f970f2db47255e2f88c79461f04951a5265e626c71d25d6",
+      "audit_log": "evidence/axioms/ManyAtATime.txt",
+      "audit_log_sha256": "2338e606ec26367deed6b29bb253c9c71bb93307bf50da00229b051401e47da6",
+      "audited_declarations": [
+        "ManyAtATime.many_items",
+        "ManyAtATime.owed_act_clears",
+        "ManyAtATime.series_iff",
+        "ManyAtATime.parallel_iff",
+        "ManyAtATime.versions_nested",
+        "ManyAtATime.all_interoperable",
+        "ManyAtATime.everybody_coherent",
+        "ManyAtATime.change_splits",
+        "ManyAtATime.order_matters_NEGATIVE",
+        "ManyAtATime.compound_checked",
+        "ManyAtATime.not_from_silence_NEGATIVE",
+        "ManyAtATime.convert_back",
+        "ManyAtATime.whole_units_NEGATIVE",
+        "ManyAtATime.chain_binds",
+        "ManyAtATime.transcript_NEGATIVE",
+        "ManyAtATime.leads_iff",
+        "ManyAtATime.incomparable_iff",
+        "ManyAtATime.holders_witness"
+      ]
+    },
+    "SharedRecoveryKey": {
+      "stage": "OLDER",
+      "title": "Sharing out a recovery key",
+      "source": "formal/SharedRecoveryKey.lean",
+      "source_sha256": "7a3f836cc48092358a26d6f43d1c6dfe821468691aca54a308bf72f0547f9ee8",
+      "audit_log": "evidence/axioms/SharedRecoveryKey.txt",
+      "audit_log_sha256": "2a4770989e36e47641049a079d61a225b5d365d67c377a053cb1724a101762e8",
+      "audited_declarations": [
+        "SharedRecoveryKey.enough_rebuild",
+        "SharedRecoveryKey.too_few_learn_nothing",
+        "SharedRecoveryKey.lost_and_added",
+        "SharedRecoveryKey.new_parts",
+        "SharedRecoveryKey.three_guardians",
+        "SharedRecoveryKey.sum_NEGATIVE",
+        "SharedRecoveryKey.false_part_NEGATIVE"
+      ]
+    },
+    "WeighingAndRounding": {
+      "stage": "OLDER",
+      "title": "Weights of sources, rounding, and drawing a token",
+      "source": "formal/WeighingAndRounding.lean",
+      "source_sha256": "119fdde30cee9ff772879e7d300cb5cae87712e41c4fb5876cdf104568b13b08",
+      "audit_log": "evidence/axioms/WeighingAndRounding.txt",
+      "audit_log_sha256": "7ff50f3fcbc72d455da569ca495b17512e3ba77b1e120f637698899c1d82f0ad",
+      "audited_declarations": [
+        "WeighingAndRounding.weights_are_right",
+        "WeighingAndRounding.sure_enough",
+        "WeighingAndRounding.heads_NEGATIVE",
+        "WeighingAndRounding.copies_NEGATIVE",
+        "WeighingAndRounding.rounded_sum",
+        "WeighingAndRounding.same_choice",
+        "WeighingAndRounding.rounding_flips_NEGATIVE",
+        "WeighingAndRounding.order_of_sums_NEGATIVE",
+        "WeighingAndRounding.draw_chance",
+        "WeighingAndRounding.seeds_close",
+        "WeighingAndRounding.remainder_NEGATIVE"
       ]
     }
   },
