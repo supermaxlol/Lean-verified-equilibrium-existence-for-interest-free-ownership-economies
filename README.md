@@ -3,11 +3,11 @@
 **Can an economy run on ownership instead of interest?
 We have machine-checked a large part of the answer, and we say plainly which parts are still open.**
 
-## Where we stand (main, stages up to 2040)
+## Where we stand (v2.36, December 2026)
 
-The last tagged release is v2.35 (stages up to 1784, 1,618 Lean modules, 14,799 audited
-declarations). Main now holds stages up to 2040 with 1,995 Lean modules and 21,469 audited
-declarations, all on the standard axioms only. Main after v2.35 is not a tagged release.
+The latest release is v2.36. It holds the complete core and stages up to 2040, with 1,995 Lean
+modules and 21,469 audited declarations, all on the standard axioms only. The release notes are in
+[`docs/RELEASE_NOTES_2026-12-24_v2.36.md`](docs/RELEASE_NOTES_2026-12-24_v2.36.md).
 
 **In one sentence:** within a stated class of models, a computer has checked an interest-free
 competitive equilibrium for a two-date exchange economy, and many results about production,
@@ -18,7 +18,7 @@ gaps are per-date clearing prices in the dynamic economy, settlement equal to in
 level of the saving weights κ, worker optimality with δ < 1, and a common fixed point of the
 joint map.
 
-**The complete core (on main, not a tagged release).** Beside those stages, main holds a core built
+**The complete core (new in v2.36).** Beside those stages, the library holds a core built
 from primitives in which the loop is one economy, within the limits named here. With no last date and
 uncertain shocks, there is an equilibrium in which households plan without borrowing, vote on who pays
 the institution's levy and on new compute, and every use of output is named at every date
@@ -32,7 +32,7 @@ the vote changes hours. The finite one of those also needs compute that is scarc
 out fast enough. The one with no last date replaces that by a rule on the use of compute, explained
 below. The capstone stages above keep their PARTIAL label.
 
-**Questions about the core, answered (on main, not a tagged release).** Each answer is for the core with
+**Questions about the core, answered (new in v2.36).** Each answer is for the core with
 no last date, within the limits in the header of its file.
 
 - **Paying from measured output, proved** (`CompleteLoopWitness`): with a small error, one honest reading
@@ -140,11 +140,11 @@ What has been proved, from the ground up:
    (1667–1784); the Stage 1656 joint capstone, Stage 1665 flagship and the closure
    capstones (1716, 1728, 1758, 1769) are PARTIAL, with 12 named residuals in the
    Stage 1749 audit, so one unconditional dynamic equilibrium joining all of these
-   is not claimed. Main additionally holds Stages 1785–2040 (PARTIAL, not a tagged release).
+   is not claimed. v2.36 adds Stages 1785–2040, all PARTIAL, and the complete core described above.
 
 **Why this is not nothing.**
 
-- **Scale.** Main has 1,995 Lean modules and 21,469 audited results (release v2.35: 1,618 and 14,799), each resting only on
+- **Scale.** Release v2.36 has 1,995 Lean modules and 21,469 audited results, each resting only on
   the three standard axioms of mathematics. To our knowledge this is one of the largest
   machine-checked bodies of economic theory. Anyone can rebuild it from source.
 - **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always
@@ -201,7 +201,7 @@ Shariah ruling.
   No money is lost or created.
 - **The equilibrium path is unique** at every horizon and every issuance level, for any number of
   households with any patience profile (Stages 389, 392–394, 586).
-- **Every step is machine-checked.** Main has 1,995 Lean modules and 21,469 audited
+- **Every step is machine-checked.** Release v2.36 has 1,995 Lean modules and 21,469 audited
   results.
   Each one uses only the three standard axioms of mathematics (`propext`, `Classical.choice`,
   `Quot.sound`).
@@ -1490,7 +1490,7 @@ saves its progress, and re-running it continues where it stopped.
 - `GEOverlap.lean`: Stage-1 fixed-point core and warm-up module (historical seal preserved unchanged).
 - `AXIOM_AUDIT.txt`: the GEOverlap axiom audit (its theorems: `[propext, Classical.choice, Quot.sound]`).
 - `SEAL_GND.json`: historical foundations snapshot, not the latest gap ledger.
-- `formal/`: accepted productive-ownership extension sources (Stages 183–249, 250–870 and 872–1784 published, 1785–1806 unreleased).
+- `formal/`: accepted productive-ownership extension sources (Stages 183–249, 250–870 and 872–2040, and the complete core in the `CompleteLoop` files).
 - `docs/stages/`: statement and limits of each stage from 250 on.
 - `evidence/verification-manifest.json`: portable module/stage/hash inventory.
 - `evidence/axioms/`: clean retained extension compiler/axiom logs.
