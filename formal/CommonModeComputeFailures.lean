@@ -12,6 +12,8 @@ import ComputeReserveOptimization
 /-!
 # Common-mode compute failures (Stage 1202)
 
+**Status: PARTIAL.**
+
 Diversification arguments in this programme have so far been made one
 instrument at a time: dispatch redundancy across operators (Stage 1191),
 pooling across members (the `CorrelatedPool` variance arithmetic), reserves

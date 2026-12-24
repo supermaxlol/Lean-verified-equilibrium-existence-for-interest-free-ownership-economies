@@ -13,6 +13,8 @@ import UnequalPatienceComputeGE
 /-!
 # Compute secondary ownership market (Stage 1213)
 
+**Status: PARTIAL.**
+
 Existing ownership claims on compute capacity can change hands. This
 stage prices that secondary market against Stage 1210's risk-adjusted
 equity value, reconciles post-trade shares against Stage 1148's asset

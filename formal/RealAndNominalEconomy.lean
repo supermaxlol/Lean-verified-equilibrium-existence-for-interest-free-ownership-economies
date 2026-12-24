@@ -10,6 +10,8 @@ import FinancingClaims
 /-!
 # Real and nominal economy (Stage 1377)
 
+**Status: PARTIAL.**
+
 Roadmap 1367--1416, Milestone 13 (1377--1381), Stage 1377:
 real production versus nominal prices, accounting units, and
 financial claims. The landed base prices factors in real terms

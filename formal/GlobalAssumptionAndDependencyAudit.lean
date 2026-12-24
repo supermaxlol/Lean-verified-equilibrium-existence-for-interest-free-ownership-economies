@@ -8,6 +8,8 @@ import SuppliedConsistencyAudit
 /-!
 # Global assumption and dependency audit (Stage 1363)
 
+**Status: PARTIAL.**
+
 Milestone 10 (architecture and release). The closure map records
 this stage as partial: an audit system already exists outside the
 theorem library (checks for forbidden proof terms, forbidden

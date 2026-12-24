@@ -2,6 +2,8 @@ import UnifiedConstitution
 
 /-! Stage 833: the numbers of the unified constitution are unique.
 
+**Status: PROVED.**
+
 832 proves that a unified constitution exists but not that it is unique. Here:
 
 (i)   `return_unique`: the self-fulfilling return of 827 is unique. If `R, R' ≥ 1` both solve `(R − 1) S(R) = n`

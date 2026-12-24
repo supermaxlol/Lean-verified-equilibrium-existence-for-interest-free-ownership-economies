@@ -15,6 +15,8 @@ import EvidenceGate
 /-!
 # Adversarial evidence and truth (Stage 1343)
 
+**Status: PARTIAL.**
+
 ESC finance pays on recognised events, so the economy pays on evidence, not on
 truth. The base prices each channel separately: Stage 1143 (false job gains
 `price - a * F`; short budget leaves someone under-audited; independent meters

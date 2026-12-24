@@ -13,6 +13,8 @@ import Mathlib.Tactic
 /-!
 # Firm entry, exit and capacity (Stage 1349)
 
+**Status: PARTIAL.**
+
 Milestone 7 (firms, production and markets), target 1349. Base per the
 closure map: Stage 1157 entry/exit hysteresis, Stage 1161 capacity
 investment, Stage 1163 long-run industry. Gap: entry/exit inside one

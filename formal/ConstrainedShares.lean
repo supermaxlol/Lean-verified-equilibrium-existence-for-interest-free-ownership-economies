@@ -10,6 +10,8 @@ import GrantSaving
 /-!
 # The share path when saving rates are chosen under the no-borrowing limit (Stage 909)
 
+**Status: PROVED.**
+
 Stages 885, 888 and 893 used the unconstrained patience step: household `i` carries the
 fraction `β_i` of its wealth into the next date. Stage 885 also showed that this step can
 require borrowing. This stage replaces `β` by any saving fractions `κ_t ≥ 0`. Under the

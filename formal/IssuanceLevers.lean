@@ -9,6 +9,8 @@ import ConstrainedShares
 /-!
 # What the issuance rule controls (Stage 933)
 
+**Status: PROVED.**
+
 In the single-saver state of Stages 909 and 910, each non-saver holds the floor
 `f = (1 - λ) γ / n / (1 + γ)` and the saver holds the rest. This stage records how the two
 levers of the rule, the pro-rata fraction `λ` and the issuance rate `γ`, move that split.

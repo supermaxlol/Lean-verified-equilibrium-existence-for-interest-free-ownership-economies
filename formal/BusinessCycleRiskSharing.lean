@@ -9,6 +9,8 @@ import SolvencyByConstruction
 /-!
 # Business-cycle risk sharing (Stage 1393)
 
+**Status: PARTIAL.**
+
 Roadmap 1367--1416, Milestone 16 (1392--1396), Stage 1393: how different
 ownership and financing structures distribute cyclical risk. The landed base
 already compares one loss under ownership and debt with identical resources:

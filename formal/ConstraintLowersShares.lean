@@ -10,6 +10,8 @@ import ConstrainedShares
 /-!
 # The no-borrowing limit lowers impatient households' shares to the floor (Stage 918)
 
+**Status: PROVED.**
+
 Stage 911 found the resting shares when every household saves a fraction of wealth (the
 unconstrained step). Stage 909 found that under the no-borrowing limit, with one saver, every
 other household holds exactly the issuance floor `(1 - λ) γ / n / (1 + γ)`.

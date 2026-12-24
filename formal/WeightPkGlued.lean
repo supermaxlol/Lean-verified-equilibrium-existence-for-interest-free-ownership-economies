@@ -3,6 +3,8 @@ import Mathlib
 /-!
 Stage 336 (extends stage 330): the weight `w q = q_k` reduces to a one-variable inequality.
 
+**Status: PROVED.**
+
 Debreu's consumer `k` with weight `w q = q_k` trades `x q = q_k · (e_k − q_k q)` at unit price `q`.
 The small-constant condition of stage 334 does not cover it (the relative Lipschitz constant of
 `q_k` is about `1/q_k ≥ 1`).

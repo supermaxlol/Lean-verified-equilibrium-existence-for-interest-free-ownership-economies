@@ -30,6 +30,8 @@ import NoArbitrageIssue
 /-!
 # Compute claims financeability bridge (Stage 1225)
 
+**Status: PARTIAL.**
+
 Stages 1217–1224 built and priced the conversion layer: a dated revenue
 ledger over many contracts (1217), evidence quality chosen at a cost
 (1218), appeals with delay priced into funding (1219), an audit budget

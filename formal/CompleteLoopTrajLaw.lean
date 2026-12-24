@@ -9,6 +9,8 @@ import ShareLawConvergence
 /-!
 # B4: ESC's i.i.d. shock law and OWRV's trajectory measure
 
+**Status: PROVED.**
+
 ESC's long-run share laws (Stages 613-615: `StationaryLaw`,
 `StationaryUnique`, `ShareLawConvergence`) are statements about the
 product law `Measure.infinitePi (fun _ => ν)` of i.i.d. shocks. OWRV's

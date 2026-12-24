@@ -3,6 +3,8 @@ import PathUniquenessNoIssuance
 /-!
 # Stage 393: path uniqueness, heterogeneous patience, every `γ > 1` with bounded spread
 
+**Status: PARTIAL.**
+
 Stage 389 proved uniqueness of the no-issuance (`g = 0`) equilibrium path for heterogeneous
 patience only when `1 < γ < 2`, and for every `γ > 1` only with common patience. This file
 proves a condition that contains both and reaches into `γ ≥ 2` with heterogeneous patience.

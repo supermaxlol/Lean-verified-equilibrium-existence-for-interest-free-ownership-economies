@@ -3,6 +3,8 @@ import Mathlib
 /-!
 Stage 251 (Study C): automation, ownership and issuance.
 
+**Status: PROVED.**
+
 Revenue `R` is split between labour (share `lam`) and capital (share `1 - lam`).
 Household `h` receives wage share `wsh h` and ownership share `θ h`.
 

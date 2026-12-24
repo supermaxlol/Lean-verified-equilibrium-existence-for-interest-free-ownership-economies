@@ -9,6 +9,8 @@ import HorizonLimit
 /-!
 # Finite to infinite (Stage 1271)
 
+**Status: PARTIAL.**
+
 Stage 1256 gives an endogenous equilibrium at every finite
 horizon and, by recursion on successor existence, one infinite
 path. It does not say that the finite-horizon equilibria form a

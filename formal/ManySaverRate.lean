@@ -10,6 +10,8 @@ import ManySaverBounds
 /-!
 # Many savers: what sets the speed of convergence (Stage 990)
 
+**Status: PROVED.**
+
 Setting of Stages 986–988. Write `θ = (1 + λγ) / (1 + γ)`, the weight that issuance leaves on old
 holdings, and `ρ = θ κ_max / M*` for the factor of Stage 986, so Stage 988 gives
 `|x_{t+1,i} - s*_i| ≤ ρ^t (1/f² - 1) s*_i`.

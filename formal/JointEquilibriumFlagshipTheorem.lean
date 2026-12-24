@@ -9,6 +9,8 @@ import JointEndogenousEquilibriumCapstone
 /-!
 # Joint equilibrium flagship theorem (Stage 1665): restatement of Stage 1290 plus composition with the Stage 1656 capstone
 
+**Status: PARTIAL.**
+
 Roadmap Joint Endogenous Equilibrium 1617--1666, Milestone 45,
 Stage 1665: `JointEquilibriumFlagshipTheorem`, integrated into
 the formal library and published in v2.33. Classified

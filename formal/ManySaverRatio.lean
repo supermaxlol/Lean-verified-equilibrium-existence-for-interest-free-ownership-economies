@@ -9,6 +9,8 @@ import ManySaverInvariant
 /-!
 # Many savers: a Lyapunov ratio that shrinks every period (Stage 986)
 
+**Status: PROVED.**
+
 Setting of Stages 984 and 985, with `κ_i > 0`, `γ > 0` and `0 ≤ λ < 1`. Let `s*` be the
 stationary split (Stage 985) and `M* = ∑ κ_j s*_j` its saving mass. Write
 

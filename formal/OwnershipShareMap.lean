@@ -23,6 +23,8 @@ import EndogenousComputeSubscriptions
 /-!
 # Ownership share map (Stage 1257)
 
+**Status: PARTIAL.**
+
 Milestone 2, who owns what, opens by stating the one share
 successor the joined Wave A economy runs. Three successor
 equations coexisted: Stage 1237 `StepWith` at supplied weights

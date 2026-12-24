@@ -14,6 +14,8 @@ import ComparativeStaticsRevaluation
 /-!
 # Parameter bounds: sign regions for the bridge predictions (Stage 1314)
 
+**Status: PARTIAL.**
+
 Milestone 10 states the restricted model's predictions in checkable
 form. A signed prediction without its parameter region is not
 checkable: outside the region the sign can flatten or reverse, and

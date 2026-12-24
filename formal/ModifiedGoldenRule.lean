@@ -8,6 +8,8 @@ import Mathlib
 /-!
 # The return on capital from production (Stage 916)
 
+**Status: PROVED.**
+
 Stages 907-914 took the gross return `R` as given. Here `R` comes from production. Output is
 `A K^α` with `0 < α < 1`, and the gross return is one plus the marginal product,
 `R(K) = 1 + α A K^(α - 1)` (no depreciation).

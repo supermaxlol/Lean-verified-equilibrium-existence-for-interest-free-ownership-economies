@@ -11,6 +11,8 @@ import DiminishingWelfare
 /-!
 # Heterogeneous household welfare (Stage 1353)
 
+**Status: PARTIAL.**
+
 Stage 1178 (`CRRAComputeHouseholds`) made curvature type-relevant: the saving share and the
 compute expenditure share respond to returns and prices with signs determined by curvature
 against one. Stage 1181 (`UnequalPatienceComputeGE`) made patience type-relevant: ownership

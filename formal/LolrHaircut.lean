@@ -4,6 +4,8 @@ import Mathlib
 Stage 305: an interest-free lender of last resort with a haircut in place of Bagehot's
 penalty rate.
 
+**Status: PROVED.**
+
 A bank pledges collateral worth `V0` today; its value at repayment is `V s` in state `s`.  The
 central bank lends `(1 − h) V0` at zero interest and recovers `min (V s, loan)`.
 

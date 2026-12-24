@@ -6,6 +6,8 @@ import ReinvestmentRules
 
 /-! Stage 457: the validation suite in one checked statement.
 
+**Status: PROVED.**
+
 Required outcome 8 asks for an end-to-end multi-household, multi-period example with productive
 investment, uncertain outcomes, operating cashflows, adverse events, protection, distributions
 and reinvestment, a verified transition from initial funding to the next cycle, and tests of

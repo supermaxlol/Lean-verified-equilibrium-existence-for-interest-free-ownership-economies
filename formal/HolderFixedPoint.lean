@@ -9,6 +9,8 @@ import LabourIncomeEffect
 /-!
 # Total labour when the holder's hours feed back into its income (Stage 965)
 
+**Status: PROVED.**
+
 Wage-only households supply the total `L_w > 0` (Stage 957). The capital holder chooses hours as
 in Stage 953, at the wage `w > 0`. Its capital income grows with total labour: `m = ρ L` with
 `ρ ≥ 0`. (With constant returns, capital in use is proportional to labour; Stage 966.) Total labour

@@ -13,6 +13,8 @@ import StochasticComputeSolvency
 /-!
 # Compute network shock propagation (Stage 1203)
 
+**Status: PARTIAL.**
+
 Compute operators buy compute services from each other: dispatch,
 hosting, verification and settlement at one node are inputs to
 services at another. This stage puts the stochastic compute nodes of

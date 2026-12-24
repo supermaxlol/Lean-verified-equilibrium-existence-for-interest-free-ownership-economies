@@ -10,6 +10,8 @@ import LabourIssuance
 /-!
 # The closed loop with unequal labour (Stage 944)
 
+**Status: PROVED.**
+
 Stage 927 closed the loop with equal labour. This stage allows any positive labour weights `ℓ`
 summing to one. Household `i` is paid the wage `ℓ i · (1 - α) A K^α`.
 

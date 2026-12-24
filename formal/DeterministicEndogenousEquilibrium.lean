@@ -10,6 +10,8 @@ import FinalCapstone
 /-!
 # Deterministic endogenous equilibrium (Stage 1321)
 
+**Status: PARTIAL.**
+
 Milestone 1 of the closure programme (1317--1321) ends here. The
 base already contains the pieces in separate packages: Stage 1186
 assembles a stationary reproducing economy with supplied

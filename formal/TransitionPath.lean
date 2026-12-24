@@ -9,6 +9,8 @@ import DepreciationGolden
 /-!
 # Convergence of capital from any starting stock (Stage 945)
 
+**Status: PARTIAL.**
+
 This is the first transition result for the capital stock. Take full depreciation, `δ = 1`, and
 let the holder reinvest the share `α β` of output, the classical log-utility policy:
 

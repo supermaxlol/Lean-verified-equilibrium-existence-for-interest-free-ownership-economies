@@ -5,6 +5,8 @@ Stage 324 (extends stage 316, reproduced below): on a finite price set the Mante
 finitely many values and is NOT lower semicontinuous, hence not continuous (`not_lsc`,
 `mantel_not_lsc`, `mantel_not_continuous`).  A continuous utility needs a different construction.
 
+**Status: NEGATIVE.**
+
 Stage 316: the Mantel utility is upper semicontinuous (`uu_usc`, `mantel_usc`), via compactness
 of convex hulls of compact sets (`hull_compact`, Carathéodory).
 

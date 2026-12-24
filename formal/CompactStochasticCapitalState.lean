@@ -9,6 +9,8 @@ import ComputeCapitalInvariantLaw
 /-!
 # Compact stochastic capital state space (Stage 1332)
 
+**Status: PARTIAL.**
+
 Milestone 4, target 1332. The stochastic closure so far lives on
 two truncated objects: Stage 1278 puts state prices on the
 truncated simplex `StochasticFiniteCRRA.StatePriceDomain`, and

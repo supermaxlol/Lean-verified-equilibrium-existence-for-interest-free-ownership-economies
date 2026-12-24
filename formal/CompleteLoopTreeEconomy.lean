@@ -9,6 +9,8 @@ import CompleteLoopTree
 /-!
 # Production on the event tree: one definition
 
+**Status: PROVED.**
+
 This file fixes the one production economy on an event tree that the
 institution's file and the existence proof both use. It has the technology
 of the single chain (`CompleteLoopOneChain.Econ`) and the households of

@@ -2,6 +2,8 @@ import ChosenContributions
 
 /-! Stage 827 : chosen contributions when members have other income later.
 
+**Status: PROVED.**
+
 819 assumes no income on the second date besides the fund, so the chosen contribution does not depend on the fund's
 return. Here household `h` also receives `y_h > 0` on the second date: utility `log (w_h − τ) + δ_h log (y_h + R τ)`.
 

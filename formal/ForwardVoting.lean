@@ -9,6 +9,8 @@ import VotedOwnership
 /-!
 # Forward-looking voters on the issuance rule (Stage 883)
 
+**Status: PROVED.**
+
 Stage 882 let households vote on the issuance rule one date at a time. Each voter looked only at
 the next date. This stage lets voters judge a whole plan of rules `λ_0, λ_1, …` over any horizon.
 

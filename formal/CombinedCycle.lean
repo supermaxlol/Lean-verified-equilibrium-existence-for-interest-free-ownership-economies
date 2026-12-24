@@ -5,6 +5,8 @@ import HonestClaims
 /-! Stage 524: the full cycle of stage 507 with any constant relative risk aversion, votes cast with the
 voters' own risk aversion, and honest claims.
 
+**Status: PROVED.**
+
 Household `h` has relative risk aversion `1 + δ_h`, `δ_h > −1`. The events are those of stage 507. Portfolios are the
 stage-516 equilibrium; both votes use the utility `ut δ_h` of the same risk aversion instead of the logarithm; and
 members file claims on the claims pool, which are audited.

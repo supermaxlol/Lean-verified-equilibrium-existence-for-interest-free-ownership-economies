@@ -10,6 +10,8 @@ import CompleteLoopVoteMarket
 /-!
 # Votes in an economy with CRRA households and any depreciation
 
+**Status: PROVED.**
+
 The log votes (`CompleteLoopVoteEconomy`) need full depreciation. Here the
 same two votes, who pays the levy and how much rent is invested in
 compute, sit on the CRRA household side of `CompleteLoopVoteHouseholds`,

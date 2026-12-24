@@ -3,6 +3,8 @@ import Mathlib
 /-!
 Stage 253: issuance dynamics as a trading equilibrium.
 
+**Status: PROVED.**
+
 Each period the stock of ownership units grows by the factor `1 + g`; a fraction `σ` of
 the new units is issued equally (equal share `c`), the rest pro rata.  Each unit pays a
 dividend `d`.  Households then trade units at price `q`.  A household with wealth `W`

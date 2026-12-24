@@ -8,6 +8,8 @@ import EndogenousLabourAndHours
 /-!
 # Endogenous non-labour income (Stage 1628)
 
+**Status: PARTIAL.**
+
 Roadmap Joint Endogenous Equilibrium 1617--1666, Milestone 42,
 Stage 1628: `EndogenousNonLabourIncome`. Integrated stage; not
 integrated into the formal library. Classified

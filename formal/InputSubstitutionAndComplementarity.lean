@@ -10,6 +10,8 @@ import EnergyAllocation
 /-!
 # Input substitution and complementarity (Stage 1369)
 
+**Status: PARTIAL.**
+
 Milestone 11, general production theory. Earlier stages treat
 substitution one regime at a time and leave the comparison
 open. Stage 1170 (`ComputeFactorSubstitution`) fixes

@@ -17,6 +17,8 @@ import ViabilityForever
 /-!
 # Unified boundary and failure atlas (Stage 1357)
 
+**Status: PARTIAL.**
+
 Stage 1039 (`BoundaryAtlas`) collected the boundary and counterexample
 theorems of Stages 984--1038 into one indexed list, and expressly claimed no
 completeness beyond the theorems listed. The stages since then have added

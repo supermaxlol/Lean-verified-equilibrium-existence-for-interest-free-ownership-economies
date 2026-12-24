@@ -13,6 +13,8 @@ import ComputeConstitutionalAmendments
 /-!
 # Infinite amendment cycles (Stage 1288)
 
+**Status: PARTIAL.**
+
 Stage 1267 exhibited a majority cycle on a finite menu and Stage 1287
 built stationary voting equilibrium on an infinite horizon. This stage
 joins them, and the join is a NEGATIVE: the cycle is not a finite-horizon

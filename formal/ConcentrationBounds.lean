@@ -14,6 +14,8 @@ import CycleOwnershipDynamics
 /-!
 # Concentration bounds (Stage 1262)
 
+**Status: PARTIAL.**
+
 Milestone 2, who owns what: quantitative bounds on the top share
 and on the Herfindahl index along the joined share path of Stages
 1257/1259, from a share floor, from patience gaps, and from vote

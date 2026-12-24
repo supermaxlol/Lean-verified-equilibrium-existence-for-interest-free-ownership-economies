@@ -10,6 +10,8 @@ import ModifiedGoldenRule
 /-!
 # Off the stationary state, workers want to save (Stage 950)
 
+**Status: NEGATIVE.**
+
 In the stationary state a less patient household is right to consume its wage, because
 `β_i R ≤ 1` (Stage 907). Along a transition the return moves. This stage shows the condition can
 fail.

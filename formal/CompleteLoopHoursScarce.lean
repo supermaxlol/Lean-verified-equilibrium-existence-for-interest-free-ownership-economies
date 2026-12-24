@@ -10,6 +10,8 @@ import CompleteLoopComputeRent
 /-!
 # One best split when compute is scarce
 
+**Status: PROVED.**
+
 `CompleteLoopHoursVote` shows that a vote on the split of the levy has an
 unbeaten outcome at given capital, capacity and prices, although payoffs can
 have two peaks. For a whole path the votes branch uses the limit of smoothed

@@ -2,6 +2,8 @@ import SustainablePayout
 
 /-! Stage 802: joining the fund voluntarily, in the steady state.
 
+**Status: PROVED.**
+
 801 chooses the payout share `ρ`; the inflow `I` was given. Here `I = S + D`, with `S = Σ τ_h` the members'
 contributions per date and `D ≥ 0` the dividend from the production tranche (788). Member `h` holds the fund share
 `ω_h` (payout) and the claim share `θ_h` (its part of the claims paid), with `Σ ω = Σ θ = 1`. `κ` is the realised

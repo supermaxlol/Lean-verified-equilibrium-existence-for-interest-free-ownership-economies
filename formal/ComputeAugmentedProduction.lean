@@ -11,6 +11,8 @@ import FactorPrices
 /-!
 # Compute-augmented production (Stage 1167)
 
+**Status: PARTIAL.**
+
 Through Stage 1166 compute is a consumption/spending good (Stage 1146's taste
 share `θ`) or a standalone industry. Goods production
 `FactorPrices.output A α K L = A * K ^ α * L ^ (1 - α)` has no compute

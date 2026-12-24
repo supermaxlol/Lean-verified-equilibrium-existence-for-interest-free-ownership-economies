@@ -9,6 +9,8 @@ import DomainAtlas
 /-!
 # The end-to-end productive-ownership theorem (Stage 1028)
 
+**Status: PARTIAL.**
+
 Setting: a valid economy `e` of Stage 1024 with `λ < 1` (the domain of Stage 1027). The
 primitives are household types with masses `μ_i`, leisure weights `φ_i`, incomes `m_i` used in
 the hours decision and saving fractions `κ_i`; technology `A K^α L^(1-α)`; depreciation `δ`;

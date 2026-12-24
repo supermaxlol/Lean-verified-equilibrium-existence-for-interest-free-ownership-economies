@@ -9,6 +9,8 @@ import LabourCapitalCRS
 /-!
 # The stationary state with chosen labour is unique (Stage 977)
 
+**Status: PROVED.**
+
 Stage 966 built one joint stationary state: capital per unit of labour `k* = K*_δ`, and total
 labour `L*` from Stage 965 at the wage and capital income that `k*` implies.
 

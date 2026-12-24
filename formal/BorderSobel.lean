@@ -3,6 +3,8 @@ import Mathlib
 /-!
 Stage 315: the Border–Sobel optimal audit schedule.
 
+**Status: PROVED.**
+
 Finitely many states, output `y`, repayment schedule `R` with `R ≤ y`.  A borrower in state `s`
 reporting `m` is audited with probability `a m`; a detected lie forfeits everything (maximal
 penalty, as in Border–Sobel 1987 and stage 308).  Truth-telling is

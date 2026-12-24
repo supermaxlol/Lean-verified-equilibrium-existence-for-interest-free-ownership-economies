@@ -9,6 +9,8 @@ import CompleteLoopRepairInfinite
 /-!
 # The finite version of the complete loop
 
+**Status: PROVED.**
+
 **The theorem to cite is `hours_votes_tight`.** Its witness is
 `idle_owner_witness`, and its limits are listed below in full.
 

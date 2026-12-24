@@ -3,6 +3,8 @@ import ArrowDebreuGeneral
 /-!
 # Stage 840: a sequential economy with a budget at every date
 
+**Status: PROVED.**
+
 Stage 839 used one budget per household over all dated goods. That lets a household sell
 a future good today, which is a forward sale and so a form of credit. This stage removes it.
 Goods are dated, `D × G`. At every date `d` a household must pay for what it consumes at `d`

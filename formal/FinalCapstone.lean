@@ -17,6 +17,8 @@ import Entrenchment
 /-!
 # Final capstone: floors and infinite governance (Stage 1290)
 
+**Status: PARTIAL.**
+
 Milestone 7 assembly, and the closing assembly of the roadmap.
 Milestone 1 is a release checklist, not a theorem, and enters
 this header only. The theorem milestones assembled here are:

@@ -9,6 +9,8 @@ import CompleteLoopHoursInfinite
 /-!
 # The complete chain with chosen hours and no last date
 
+**Status: PROVED.**
+
 `CompleteLoopRepairInfinite` has the milestone chain on the tree with no last
 date, with labour fixed. `CompleteLoopHoursInfinite` lets households choose
 their hours there, for a levy and closures that are given. This file puts the

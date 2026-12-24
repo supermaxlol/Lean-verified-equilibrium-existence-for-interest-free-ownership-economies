@@ -9,6 +9,8 @@ import CompleteLoopHoursTree
 /-!
 # Chosen hours on the infinite tree, from primitives
 
+**Status: PROVED.**
+
 `CompleteLoopHoursTree` shows that the economy at chosen hours is the tree
 economy `prodTree` with output at chosen hours `YH`, compute rent `rentH` and
 the cost of work added to the levy, and proves its `Prim`, `RentHyp` and both

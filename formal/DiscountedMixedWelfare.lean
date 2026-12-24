@@ -3,6 +3,8 @@ import MixedWelfarePath
 /-!
 # Stage 469: discounted infinite-horizon welfare under mixed payout rules
 
+**Status: PROVED.**
+
 Setting of stages 463–464: a fraction `lam` of output is paid to contributors and `1 − lam`
 pro rata to holdings; contributions buy new holdings, so the rule changes future shares.
 Here date-`t` total surplus is discounted by `β ^ t` and summed over an infinite horizon.

@@ -9,6 +9,8 @@ import EfficientIsOwnership
 /-!
 # Market--planner equivalence and its limits (Stage 1391)
 
+**Status: PARTIAL.**
+
 Roadmap 1367--1416, Milestone 15 (1387--1391), Stage 1391, the milestone
 capstone: when decentralised markets reproduce efficient allocations and when
 institutional constraints prevent that. The landed base already separates a

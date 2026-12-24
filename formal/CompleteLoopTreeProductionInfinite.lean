@@ -8,6 +8,8 @@ import CompleteLoopTreeRangeInfiniteWitness
 /-!
 # The production economy on the infinite tree, from primitives
 
+**Status: PROVED.**
+
 This file joins two pieces. `CompleteLoopTreeRangeInfinite.infinite_from_plain`
 derives, from technology, patience, the levy and the law of shocks, the
 conditions `IHyp` and an equilibrium of the economy cut at every date with

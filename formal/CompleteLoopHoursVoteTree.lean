@@ -9,6 +9,8 @@ import CompleteLoopVoteTreeOwners
 /-!
 # Votes on a levy that changes how much people work, on every finite tree
 
+**Status: PROVED.**
+
 In `CompleteLoopVoteTree` the split of the levy between capital and wages moves
 who pays and leaves hours alone. Here labour's part is a levy on wages. When a
 vote moves it, hours, output and compute rent move too, and a voter reads them

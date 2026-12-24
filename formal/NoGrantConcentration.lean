@@ -9,6 +9,8 @@ import GrantSaving
 /-!
 # Without the grant, the less patient vanish (Stage 903)
 
+**Status: NEGATIVE.**
+
 This is the benchmark the equal grant is measured against. Set `λ = 1`, so all new units go pro
 rata and there is no equal grant. Then the joint path is pure saving.
 

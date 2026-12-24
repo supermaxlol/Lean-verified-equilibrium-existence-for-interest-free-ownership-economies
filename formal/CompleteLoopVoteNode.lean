@@ -8,6 +8,8 @@ import CompleteLoopVoteTight
 /-!
 # The voted accounts at a node, on any tree
 
+**Status: PROVED.**
+
 `CompleteLoopVoteTight` accounts for every unit of output in the voting economy
 on finite trees. A vote equilibrium is defined there with sums over the whole
 tree. But the accounts at one node do not need such sums. This file proves them

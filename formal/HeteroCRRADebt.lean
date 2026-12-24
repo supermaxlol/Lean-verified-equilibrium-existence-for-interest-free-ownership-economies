@@ -3,6 +3,8 @@ import Mathlib
 /-!
 # Stage 354: equity and debt with heterogeneous CRRA — the bond is traded
 
+**Status: PARTIAL.**
+
 Stage 285: with a share of output and a bond paying one in every state, and a *common*
 homothetic felicity, no household issues or holds the bond. This file treats different CRRA
 coefficients `γ i` (marginal utility `c ^ (-γ i)`, which covers log and every power utility).

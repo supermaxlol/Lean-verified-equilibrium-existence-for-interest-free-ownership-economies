@@ -3,6 +3,8 @@ import Mathlib
 /-!
 # Stage 367: uniqueness of the rest point and convergence to it, when the update is a contraction
 
+**Status: PROVED.**
+
 Stage 365 proved that the ownership dynamics have a rest point for every continuous
 wealth-dependent patience or access rule, and gave a continuous rule with two rest points, so
 existence alone says nothing about uniqueness or convergence. This file isolates a condition

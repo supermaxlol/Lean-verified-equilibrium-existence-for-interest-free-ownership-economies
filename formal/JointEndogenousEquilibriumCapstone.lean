@@ -11,6 +11,8 @@ import FirmIssuanceOwnershipFixedPoint
 /-!
 # Joint endogenous equilibrium capstone (Stage 1656, Gate D)
 
+**Status: PARTIAL.**
+
 Roadmap Joint Endogenous Equilibrium 1617--1666, Milestone 44,
 Stage 1656: `JointEndogenousEquilibriumCapstone`, integrated into
 the formal library and published in v2.33. Classified

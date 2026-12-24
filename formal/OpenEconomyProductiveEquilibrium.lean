@@ -10,6 +10,8 @@ import FinancingClaims
 /-!
 # Open-economy productive equilibrium (Stage 1406)
 
+**Status: PARTIAL.**
+
 Roadmap 1367--1416, Milestone 18 (1402--1406), Stage 1406, the milestone
 capstone: joint equilibrium across multiple economies with trade, ownership
 and cross-border financial claims. The landed base already has the pieces

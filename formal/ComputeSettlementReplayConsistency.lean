@@ -23,6 +23,8 @@ import PrimaryEscrow
 /-!
 # Compute settlement replay consistency (Stage 1224)
 
+**Status: PARTIAL.**
+
 Stages 1217–1223 built the conversion layer as accounting and gates: a
 dated revenue ledger over many contracts (1217), evidence quality chosen
 at a cost (1218), appeals with delay priced into funding (1219), an audit

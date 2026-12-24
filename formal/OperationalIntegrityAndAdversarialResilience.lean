@@ -11,6 +11,8 @@ import HonestClaims
 /-!
 # Operational integrity and adversarial resilience (Stage 1414)
 
+**Status: PARTIAL.**
+
 Roadmap 1367--1416, Milestone 20 (1412--1416), Stage 1414:
 evaluate fraud, identity, cyber risk, evidence manipulation,
 auditing and operational failures. The landed base already has

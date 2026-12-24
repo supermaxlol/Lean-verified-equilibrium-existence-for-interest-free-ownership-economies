@@ -11,6 +11,8 @@ import ComputeLiquidityCapitalCallEquilibrium
 /-!
 # Buffer starvation (Stage 1306)
 
+**Status: PARTIAL.**
+
 Stage 1303 priced leaving: an agent leaves, in preference, iff
 the gain exceeds the exit cost. Stage 1304 is about whether
 staying is optimal. This stage is about a different constraint:

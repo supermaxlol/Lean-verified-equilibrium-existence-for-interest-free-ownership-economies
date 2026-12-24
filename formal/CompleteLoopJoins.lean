@@ -11,6 +11,8 @@ import OWRVUpkeepBridge
 /-!
 # The interface map's joins on the complete core
 
+**Status: PROVED.**
+
 The interface map (19 Dec) lists joins between ESC pieces that no stage
 delivered. This file builds them on the complete cores.
 

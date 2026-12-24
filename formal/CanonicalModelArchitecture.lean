@@ -9,6 +9,8 @@ import ArrowDebreuGeneral
 /-!
 # Canonical model architecture (Stage 1362)
 
+**Status: PARTIAL.**
+
 Milestone 10 (architecture and release) opens here. The closure
 map records this stage as partial: duplicates audited (the
 Stages 250--355 copies; the measured audit counts 292 orphans

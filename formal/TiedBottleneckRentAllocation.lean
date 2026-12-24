@@ -9,6 +9,8 @@ import CostBasedComputeDispatch
 /-!
 # Tied bottleneck rent allocation (Stage 1160)
 
+**Status: PARTIAL.**
+
 Stage 1135 proved that one strict bottleneck takes all spending
 (`unique_bottleneck`) and left the tied case open: "With ties between
 bottlenecks the split of the rent among them is not pinned." Stage 1154

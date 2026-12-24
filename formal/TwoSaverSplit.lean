@@ -9,6 +9,8 @@ import ConstrainedShares
 /-!
 # Two savers, unequal fractions, an equal part of issuance: a stationary split (Stage 961)
 
+**Status: PROVED.**
+
 Stage 956 left open the case of unequal saving fractions when part of new issuance is shared
 equally (`λ < 1`). Here there are two households. Household 1 saves the fraction `κ₁`, household 2
 saves `κ₂`, with `0 < κ₂ ≤ κ₁`. The share of household 1 moves by the map `g` below.

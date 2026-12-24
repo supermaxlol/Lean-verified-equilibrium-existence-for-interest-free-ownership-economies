@@ -10,6 +10,8 @@ import SolvencyByConstruction
 /-!
 # Debt-independent macroeconomic stabilisation (Stage 1395)
 
+**Status: PARTIAL.**
+
 Roadmap 1367--1416, Milestone 16 (1392--1396), Stage 1395: stabilisation
 mechanisms that do not depend on interest-bearing debt as the default
 instrument. The landed base already has the pieces separately: a reserve

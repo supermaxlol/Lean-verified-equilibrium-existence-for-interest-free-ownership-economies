@@ -9,6 +9,8 @@ import RamseyConcave
 /-!
 # An optimal finite-horizon capital path exists, with partial depreciation (Stage 995)
 
+**Status: PROVED.**
+
 Resources `f(K) = A K^α + (1-δ)K` (Stage 979) with `0 ≤ α`, `0 ≤ A` and `δ ≤ 1`. Fix a horizon
 `T` and a start `K_0 ≥ 0`. A plan is a vector of capital stocks `k_0, ..., k_T` with
 `k_0 = K_0` and `0 ≤ k_{t+1} ≤ f(k_t)` for `t < T`. Consumption is `c_t = f(k_t) - k_{t+1}`,

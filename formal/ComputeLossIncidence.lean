@@ -17,6 +17,8 @@ import ComputeCapacityRationing
 /-!
 # Compute loss incidence (Stage 1201)
 
+**Status: PARTIAL.**
+
 Wave 5 put the reproducing economy under finite-state shocks and Wave 6
 built the instruments that allocate the resulting risk: state-contingent
 claims (Stage 1197), a voluntary risk pool (Stage 1198), reserves

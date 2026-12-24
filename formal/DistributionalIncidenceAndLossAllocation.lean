@@ -18,6 +18,8 @@ import StochasticOwnerWorkerGE
 /-!
 # Distributional incidence and loss allocation (Stage 1356)
 
+**Status: PARTIAL.**
+
 Covered stage in the closure map: the mathematics already exists in landed stages, so this
 module is a citation port, not a rebuild. It audits coverage (each target component mapped to
 the landed stage, module and theorem proving it), joins the cited legs at one package tuple,

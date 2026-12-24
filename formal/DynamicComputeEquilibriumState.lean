@@ -36,6 +36,8 @@ import ComputeEventStateContracts
 /-!
 # Dynamic compute equilibrium state (Stage 1237)
 
+**Status: PARTIAL.**
+
 Wave 10 builds the existence join the programme has deferred at every
 capstone: correspondences for the compute primitives, a clearing map,
 Walras from the dated budgets, and finite-horizon existence in

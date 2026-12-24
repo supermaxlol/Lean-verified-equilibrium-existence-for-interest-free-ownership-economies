@@ -2,6 +2,8 @@ import ShockIncidence
 
 /-! Stage 809 : a shock passes down a debt chain; ownership claims carry no default downstream.
 
+**Status: PROVED.**
+
 Enterprises `0, 1, 2, …` form a supply chain. Enterprise `k` has its own revenue `Y k ≥ 0` and receives `p k` from
 enterprise `k − 1` (`p 0 = 0`).
 

@@ -9,6 +9,8 @@ import CompleteLoopCRRAInfinite
 /-!
 # The milestone chain with CRRA owners
 
+**Status: PROVED.**
+
 `CompleteLoopChain` puts every milestone link on one path with log owners.
 This file puts them on one path with CRRA owners facing the changing
 return of the production core, forever (`CompleteLoopCRRAInfinite`). The

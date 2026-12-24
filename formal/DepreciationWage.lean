@@ -10,6 +10,8 @@ import DepreciationGolden
 /-!
 # Wages, holdings and resources with depreciation (Stage 923)
 
+**Status: PROVED.**
+
 Stage 921 closed the no-borrowing stationary state with wage grants and no depreciation. Stage
 922 found the capital stock `K*_δ` when a fraction `δ ≥ 0` (economically `δ ≤ 1`) wears out each date. This stage joins
 them.

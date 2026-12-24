@@ -17,6 +17,8 @@ import NoArbitrageIssue
 /-!
 # Unequal patience and the retaken vote (Stage 1228)
 
+**Status: PARTIAL.**
+
 Stage 1227 retook the issuance vote every date with supplied saving
 weights. This stage gives that vote its direction: the saving weights
 are the patience profile `β` itself (Stage 1122 `kappa_pinned` —

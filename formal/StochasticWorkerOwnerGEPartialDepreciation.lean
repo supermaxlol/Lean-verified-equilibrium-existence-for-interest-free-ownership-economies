@@ -18,6 +18,8 @@ import StochasticComputeCapitalPolicy
 /-!
 # Stochastic worker-owner general equilibrium, partial depreciation (Stage 1193)
 
+**Status: PARTIAL.**
+
 Milestone C core. Wave 4 closed at Stage 1186 with the first complete
 endogenous reproducing economy, deterministic. Wave 5 puts that economy
 under finite-state Markov shocks: Stage 1187 made compute demand

@@ -3,6 +3,8 @@ import Mathlib
 /-!
 Stage 284: households with different beliefs (log utility).
 
+**Status: PARTIAL.**
+
 Household `i` believes state `s` has probability `π i s`.  Let `w i` be wealth shares and
 `P s = ∑ j, w j * π j s` the wealth-weighted belief.
 

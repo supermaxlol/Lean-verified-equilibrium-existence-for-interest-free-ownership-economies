@@ -13,6 +13,8 @@ import GEOverlap
 /-!
 # Stochastic finite-horizon CRRA equilibrium existence (Stage 1278)
 
+**Status: PARTIAL.**
+
 Milestone 6 core stage: finite states, finite household types, general
 CRRA curvature, existence of a clearing state-price vector from choices.
 The finite horizon is folded into the finite state type `S` (read `S` as

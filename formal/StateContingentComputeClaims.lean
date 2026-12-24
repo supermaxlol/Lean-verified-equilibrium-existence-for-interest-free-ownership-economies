@@ -13,6 +13,8 @@ import StochasticWorkerOwnerGEPartialDepreciation
 /-!
 # State-contingent compute claims (Stage 1197)
 
+**Status: PARTIAL.**
+
 Stage 1194 characterised the transfers that would share compute-economy
 income risk; this stage prices the instruments. Claims pay in specified
 shock states: wage-floor insurance, demand-state revenue claims,

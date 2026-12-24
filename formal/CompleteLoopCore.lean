@@ -8,6 +8,8 @@ import EndogenousLoopKappa
 /-!
 # The complete loop core (model change, PROVED)
 
+**Status: PROVED.**
+
 This file builds a second core beside the Stage 1771 core. The 1771
 core, `EndogenousLoopClosure`, `EndogenousLoopGaps` and
 `EndogenousLoopKappa` are unchanged and stay as the record, with their

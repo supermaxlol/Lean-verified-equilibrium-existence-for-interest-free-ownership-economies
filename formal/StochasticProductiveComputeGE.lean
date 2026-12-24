@@ -21,6 +21,8 @@ import StationaryDistributionComputeGE
 /-!
 # Stochastic productive compute general equilibrium (Stage 1196, Wave 5 capstone)
 
+**Status: PARTIAL.**
+
 Assembly of supplied parts: the stochastic counterpart of Stage 1186's endogenous
 reproducing economy, and the v2.33 gate stage. Wave 4 closed at Stage
 1186 with a deterministic economy that reproduces itself from its own

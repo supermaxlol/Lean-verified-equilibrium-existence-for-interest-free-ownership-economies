@@ -2,6 +2,8 @@ import HoldingsFeedback
 
 /-! Stage 468: non-quadratic (power) contribution costs in the holdings-feedback dynamic.
 
+**Status: PROVED.**
+
 Cost `κ c^p / p` with `p > 1` replaces the quadratic `κc²/2` (the case `p = 2`).
 
 (i) `power_best`: a contributor who values a unit of contribution at `w > 0` maximises

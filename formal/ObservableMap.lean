@@ -10,6 +10,8 @@ import HouseholdComputeDemand
 /-!
 # Observable map: model quantities to data concepts (Stage 1309)
 
+**Status: PARTIAL.**
+
 Milestone 10 opens the calibration bridge. This stage fixes the
 interface only: which model quantities map to which data concepts,
 in which units, aggregated how, and what each observable can and

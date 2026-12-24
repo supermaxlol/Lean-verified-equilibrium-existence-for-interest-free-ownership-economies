@@ -9,6 +9,8 @@ import DepreciationWage
 /-!
 # Resources balance at every date, from any holdings (Stage 943)
 
+**Status: PROVED.**
+
 Stage 927 checked the goods market only at the stationary state. This stage checks it at every
 date, for any capital holdings and any saving choices.
 

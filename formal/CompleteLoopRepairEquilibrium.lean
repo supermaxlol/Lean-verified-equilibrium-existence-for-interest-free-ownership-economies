@@ -9,6 +9,8 @@ import CompleteLoopTreeRangeWitness
 /-!
 # The milestone chain under real uncertainty, with nothing assumed about the equilibrium
 
+**Status: PROVED.**
+
 `CompleteLoopRepairTree.tree_chain` proves the milestone chain at every node
 of the tree of shocks, for any equilibrium with capital above a floor. This
 file supplies the equilibrium and the floor, from

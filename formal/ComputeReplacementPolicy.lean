@@ -9,6 +9,8 @@ import CapacityReplacement
 /-!
 # Compute replacement policy (Stage 1150)
 
+**Status: PARTIAL.**
+
 Stage 1147 derived investment `I_t = λ M_t / q` and proved the compute
 capital stock is maintained at a date exactly when investment replaces
 total outflow. This stage turns that one-date condition into a dated

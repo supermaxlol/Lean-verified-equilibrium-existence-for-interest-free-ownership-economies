@@ -3,6 +3,8 @@ import IntegratedOwnershipEconomy
 /-!
 # Stage 847: dynamics, ownership vs. debt, and efficiency in the integrated economy
 
+**Status: PROVED.**
+
 Stage 846 (`IntegratedOwnershipEconomy`) proves one simultaneous equilibrium coupling household
 contributions, enterprise production, fund ownership acquisition, physical claims reserves,
 evidence-determined payouts, and date-by-date market clearing under a single endogenous price

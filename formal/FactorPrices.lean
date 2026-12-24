@@ -9,6 +9,8 @@ import LabourCapitalCRS
 /-!
 # Factor prices away from the stationary state (Stage 1005)
 
+**Status: PROVED.**
+
 Output is `Y = A K^α L^(1-α)` with `0 < α < 1`, `A > 0`, capital `K > 0` and labour `L > 0`.
 Stage 966 worked with capital per unit of labour `k = K / L` at the stationary state. Here `K`
 and `L` are any positive numbers. The wage and the rent are

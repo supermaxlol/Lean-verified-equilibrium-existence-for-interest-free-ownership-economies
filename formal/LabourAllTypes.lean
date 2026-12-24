@@ -10,6 +10,8 @@ import LabourIncomeEffect
 /-!
 # Labour for every household type (Stage 1003)
 
+**Status: PROVED.**
+
 Stage 953 solved the interior case `φ m ≤ w` and Stage 954 the corner `w ≤ φ m`. Here both are
 put into one closed form. With wage `w > 0`, non-labour income `m ≥ 0` and leisure weight
 `φ > 0`, the chosen hours are

@@ -12,6 +12,8 @@ import GEOverlap
 /-!
 # Fixed-point toolkit interface (Stage 1277)
 
+**Status: PARTIAL.**
+
 Milestone 6 (general CRRA under shocks) needs a finite-dimensional fixed
 point. The toolkit audit settled the roadmap's question: no prerequisite
 fixed-point stage is needed. Brouwer and Kakutani already exist, pinned and

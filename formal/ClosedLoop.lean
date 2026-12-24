@@ -10,6 +10,8 @@ import DepreciationWage
 /-!
 # Production, wages, saving, ownership and reinvestment in one stationary state (Stage 927)
 
+**Status: PROVED.**
+
 This stage puts the stationary pieces on one statement, with nothing about prices or incomes
 supplied from outside. Fix technology `Y = A K^α`, wear `δ ≥ 0` (economically `δ ≤ 1`; see Stage 922), patience `β_i`, and an issuance
 rule `(γ, λ)`. Let `i0` be the most patient household.

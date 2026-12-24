@@ -10,6 +10,8 @@ import OwnershipFundCore
 /-!
 # Coalition stability and market entry (Stage 1390)
 
+**Status: PARTIAL.**
+
 Roadmap 1367--1416, Milestone 15 (1387--1391), Stage 1390: formation, exit,
 bargaining, coalitions and stability against group deviations, in a decentralised
 economy with no central allocator. The landed base already splits a surplus between

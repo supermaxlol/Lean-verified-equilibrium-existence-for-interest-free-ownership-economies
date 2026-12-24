@@ -14,6 +14,8 @@ import ComputeBudgetWalrasConsistency
 /-!
 # Funding, portfolio and goods closure (Stage 1251)
 
+**Status: PARTIAL.**
+
 Wave 11 eliminates Stage 1244's supplied `DateConsistency` clause by
 clause. Stage 1249 derived income, saving and expenditure, with the
 distribution margin meeting the slack-price spending equation

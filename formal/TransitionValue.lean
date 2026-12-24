@@ -9,6 +9,8 @@ import TransitionOptimal
 /-!
 # The transition path is optimal (Stage 948)
 
+**Status: PROVED.**
+
 * `log_cons`: `log c_t = log ((1 - α β) A) + α log K_t`.
 * `value`: discounted log utility along the path converges, to
   `V = a / (1 - β) + α g / (1 - α β)`, where `a = log ((1 - α β) A) + α log K*` and

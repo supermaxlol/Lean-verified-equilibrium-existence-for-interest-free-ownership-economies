@@ -3,6 +3,8 @@ import Mathlib
 /-!
 # Stage 346: a quantitative margin for the weight `p_k`, and Debreu's weights `Z_k + A p_k`
 
+**Status: PROVED.**
+
 Stage 339 proved the one-variable inequality of stage 336 for
 
     L a = sin α cos α e^{−Kα},   F a = ∫₀^α (sin t cos t)² e^{−Kt} dt   (a = cos α).

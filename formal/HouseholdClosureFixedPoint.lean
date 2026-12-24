@@ -9,6 +9,8 @@ import DeterministicEndogenousEquilibrium
 /-!
 # Household closure fixed point (Stage 1636, Gate B capstone)
 
+**Status: PARTIAL.**
+
 Roadmap Joint Endogenous Equilibrium 1617--1666, Stage 1636:
 `HouseholdClosureFixedPoint`. Integrated stage; integrated into the
 formal library and integrated. Classified COMPOSE by the overlap

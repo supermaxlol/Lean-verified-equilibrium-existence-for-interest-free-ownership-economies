@@ -3,6 +3,8 @@ import Mathlib
 /-!
 Stage 300: Mantel on finite price sets with strictly concave utilities and unique demand.
 
+**Status: PROVED.**
+
 Stage 296 used Afriat utilities, which are concave but piecewise linear, so demand need not be
 unique.  Here each Afriat piece gets a strictly concave correction
 `δ * (ψ y - ψ (x k) - ∇ψ (x k) · (y - x k))` with `ψ y = ∑ s, -exp (-y s)`.  The correction

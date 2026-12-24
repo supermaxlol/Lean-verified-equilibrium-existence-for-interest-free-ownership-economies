@@ -10,6 +10,8 @@ import ImportedCapital
 /-!
 # Sovereign and currency risk (Stage 1405)
 
+**Status: PARTIAL.**
+
 Roadmap 1367--1416, Milestone 18 (1402--1406), Stage 1405: transfer
 restrictions, sovereign default, foreign-exchange mismatch and jurisdictional
 risks. The landed base already has the pieces separately: claims above the

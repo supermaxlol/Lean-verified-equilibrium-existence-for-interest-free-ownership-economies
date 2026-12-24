@@ -4,6 +4,8 @@ import Mathlib
 # Stage 379: a continuous, monotone, quasi-concave utility for each Debreu consumer, for
 # continuous excess demand
 
+**Status: PROVED.**
+
 Stage 372 decomposed a continuous Walras excess demand into `n` trades `x_k` (the Debreu
 decomposition) and stage 374 rationalised each trade by a monotone, quasi-concave utility
 whose continuity was left open. This file closes that gap: the utility is continuous (indeed

@@ -10,6 +10,8 @@ import HouseholdPortfolioComputeEquilibrium
 /-!
 # Competitive ownership-finance equilibrium (Stage 1386)
 
+**Status: PARTIAL.**
+
 Roadmap 1367--1416, Milestone 14 (1382--1386), Stage 1386, the milestone capstone:
 competition among intermediaries and financing instruments for real savings and productive
 opportunities. The landed base already makes the active set of operators an equilibrium

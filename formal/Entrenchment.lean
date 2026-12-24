@@ -11,6 +11,8 @@ import DynamicOwnershipVoteCaps
 /-!
 # Entrenchment (Stage 1289)
 
+**Status: PARTIAL.**
+
 Which constitutional locks make the governed economy stable
 *forever*? "Stable" is decomposed before it is proved, because
 the base contains stable-but-bad states: closure is absorbing

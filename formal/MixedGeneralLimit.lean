@@ -4,6 +4,8 @@ import RiskAverseLimit
 /-! Stage 476: equalisation under any mixed payout rule with general contribution
 responses.
 
+**Status: PROVED.**
+
 Household `i` keeps `k_i = lam + (1 − lam) x_i` of what its contribution produces (stage 463)
 and contributes `g(k_i)`. Stages 463–464 treated `g` linear (quadratic cost, risk neutral);
 467 and 473 treated risk aversion and 468 and 474 power costs, but only for `lam = 0`.

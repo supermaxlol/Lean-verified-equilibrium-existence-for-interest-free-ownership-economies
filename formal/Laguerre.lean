@@ -3,6 +3,8 @@ import Mathlib
 /-!
 # Stage 397a: Laguerre's rule of signs for real exponential sums
 
+**Status: PROVED.**
+
 `Ex m β l τ = Σ_{j<m} β_j exp(l_j τ)` with strictly increasing exponents `l`.
 
 * `laguerre`: if `Ex m β l` alternates in sign `n + 1` times on the real line, the coefficient

@@ -3,6 +3,8 @@ import Mathlib
 /-!
 Stage 263: issuance dynamics with infinite-horizon savers.
 
+**Status: PARTIAL.**
+
 Stage 253 used a two-period log saver.  Here every household follows the infinite-horizon
 rule of stage 258: consume `1 - β` of wealth, hold the rest in ownership units.
 

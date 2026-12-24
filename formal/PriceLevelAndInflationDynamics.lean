@@ -10,6 +10,8 @@ import OLGMoney
 /-!
 # Price level and inflation dynamics (Stage 1380)
 
+**Status: PARTIAL.**
+
 Roadmap 1367--1416, Milestone 13 (1377--1381), Stage 1380: price-level formation,
 inflation dynamics and alternative nominal anchors. The landed base already has a
 stationary price level clearing the money market (`OLGMoney.price_clears`,

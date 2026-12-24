@@ -16,6 +16,8 @@ import ComputeFeasibleStateInvariant
 /-!
 # Operator best-response correspondences (Stage 1239)
 
+**Status: PARTIAL.**
+
 Wave 10 turns the programme's optimality predicates into
 correspondences and proves existence of equilibrium in restricted
 form (Stage 1244). This stage is the operator/firm side: dispatch

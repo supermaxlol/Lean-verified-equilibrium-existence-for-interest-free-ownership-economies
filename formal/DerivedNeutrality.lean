@@ -3,6 +3,8 @@ import Mathlib
 /-!
 # Stage 352: ownership neutrality from utility maximisation
 
+**Status: PROVED.**
+
 Stage 250 took the Cobb–Douglas demand rule as given; stage 252 showed it is the unique
 maximiser of `∑ α s * log (x s)`. This stage joins the two. Households choose *any*
 utility-maximising bundle (`IsBest`); no demand rule is assumed. Results:

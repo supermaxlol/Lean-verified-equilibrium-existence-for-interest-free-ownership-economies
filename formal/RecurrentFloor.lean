@@ -4,6 +4,8 @@ import FormedCycle
 /-! Stage 796: the reserve floor without output in every state, and the least formation contribution that
 attains it.
 
+**Status: PARTIAL.**
+
 792 derives the fund floor from primitives, but needs every issue to yield at least `r₀ > 0` in EVERY state, and
 788 (`dividend_zero_of_fail`) shows that this cannot be dropped state by state: in a joint-failure state the dividend
 is zero. Here the per-state requirement is replaced by recurrence along the path.

@@ -11,6 +11,8 @@ import SelfReproduction
 /-!
 # Demography and migration (Stage 1375)
 
+**Status: PARTIAL.**
+
 Roadmap 1367--1416, Milestone 12, Stage 1375: births, mortality, household formation, migration and
 population transitions. The landed base carries population only as a fixed mass: household types have
 a positive `mass` (`HouseholdState.Household.Valid.mass_pos`), aggregate labour supply is bounded by

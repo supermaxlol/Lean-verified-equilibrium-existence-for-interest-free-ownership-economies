@@ -2,6 +2,8 @@ import MultiFund
 
 /-! Stage 845: when the several-fund returns are unique.
 
+**Status: PROVED.**
+
 Stage 834 proves that returns `R*` with `(R*_f − 1) S_f(R*) = n_f` in every fund exist (Brouwer), and leaves
 uniqueness open. Here:
 

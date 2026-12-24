@@ -17,6 +17,8 @@ import ComputeIndustryGE
 /-!
 # Compute competition welfare (Stage 1166)
 
+**Status: PARTIAL.**
+
 Wave 2 (Stages 1157–1165) added entry and exit, strategic withholding,
 rationing, tied bottleneck rents, capacity investment and cycles, the
 long-run industry equilibrium, demand growth against capacity, and vintage

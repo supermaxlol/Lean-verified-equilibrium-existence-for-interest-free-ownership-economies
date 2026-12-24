@@ -9,6 +9,8 @@ import SolowStep
 /-!
 # Partial depreciation: convergence from any start (Stage 952)
 
+**Status: PROVED.**
+
 Iterate the map of Stage 951, `K_{t+1} = s A K_t^α + (1 - δ) K_t`, from any `K_0 > 0`.
 
 * `up`: from below the rest stock, the path rises and stays below it.

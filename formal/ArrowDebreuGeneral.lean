@@ -9,6 +9,8 @@ open GEOverlap
 /-!
 Stage 260: Arrow–Debreu existence with production, from primitives.
 
+**Status: PROVED.**
+
 Primitives: finitely many households with continuous quasi-concave utility, strictly
 positive endowments and non-negative profit shares summing to one; one compact convex
 production set containing inaction; consumption sets `[0, M]^S`.

@@ -15,6 +15,8 @@ import UnequalPatienceComputeGE
 /-!
 # Endogenous wealth distribution (Stage 1352)
 
+**Status: PARTIAL.**
+
 Milestone 8 (distribution and welfare), first stage. The
 ownership milestone (Stages 1257-1263) proved the pieces of
 distribution dynamics separately: one share successor (1257),

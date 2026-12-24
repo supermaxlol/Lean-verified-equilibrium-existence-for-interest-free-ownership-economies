@@ -14,6 +14,8 @@ import StochasticComputeSolvency
 /-!
 # Voluntary compute risk pool (Stage 1198)
 
+**Status: PARTIAL.**
+
 Stage 1197 priced state-contingent claims; this stage forms the pool that
 would sell them, and forms it *voluntarily*. Operators and households
 contribute premiums, the pool pays state-contingent shortfalls, and

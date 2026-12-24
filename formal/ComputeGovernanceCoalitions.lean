@@ -16,6 +16,8 @@ import UnequalPatienceComputeVoting
 /-!
 # Governance coalitions at dated weights (Stage 1229)
 
+**Status: PARTIAL.**
+
 Stage 1081 defined decisiveness statically: a coalition `S` is decisive
 at quota `q` when its weight exceeds `q` times total weight
 (`VotingPower.Decisive`), and Stage 1145 used it for one decision at a

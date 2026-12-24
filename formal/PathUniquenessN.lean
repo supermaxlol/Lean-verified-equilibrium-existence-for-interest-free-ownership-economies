@@ -3,6 +3,8 @@ import Mathlib
 /-!
 # Stage 378: a unique path at every finite horizon, heterogeneous patience, `γ` near one
 
+**Status: PARTIAL.**
+
 Stage 373 proved uniqueness of the stage 364 equilibrium path with heterogeneous patience and
 `γ ≠ 1` for horizon two. This file proves it for every finite horizon `N`, under a band on `γ`
 that narrows with `N`. The stage 364 definitions are restated unchanged (`B`, `amp`, `T`, `F`,

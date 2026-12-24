@@ -3,6 +3,8 @@ import Mathlib
 /-!
 Stage 286: dynamic ownership (Lucas tree, log utility, Markov output).
 
+**Status: PARTIAL.**
+
 Finitely many states `S`, transition weights `π s s'` summing to one, output `Y s > 0`,
 discount `0 < β < 1`.  One asset: the claim to all future output, price
 `p s = β / (1 - β) * Y s`.

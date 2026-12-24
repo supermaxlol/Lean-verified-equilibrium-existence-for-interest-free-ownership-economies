@@ -12,6 +12,8 @@ import ComputeFactorSubstitution
 /-!
 # Joint goods/labour/compute clearing (Stage 1174)
 
+**Status: PARTIAL.**
+
 Earlier stages cleared one market at a time: Stage 1130 goods and capital
 with compute absent, Stage 1137 compute with spending given, Stage 1155
 compute across dates. This stage states one date at which the three

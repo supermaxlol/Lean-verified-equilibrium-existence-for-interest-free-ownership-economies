@@ -20,6 +20,8 @@ import ComputeSecondaryOwnershipMarket
 /-!
 # Compute enterprise resolution (Stage 1215)
 
+**Status: PARTIAL.**
+
 When a compute enterprise fails, three different things may have gone
 wrong, and they call for different resolutions. It may be balance-sheet
 insolvent (dues above the value of the enterprise, Stage 1210), illiquid

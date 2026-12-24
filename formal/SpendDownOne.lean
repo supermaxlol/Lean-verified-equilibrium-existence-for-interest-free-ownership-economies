@@ -9,6 +9,8 @@ import ConstrainedEuler
 /-!
 # Spending down: a one-date saving plan that is optimal (Stage 915)
 
+**Status: PARTIAL.**
+
 Stage 907 showed that consuming the grant is optimal when starting wealth is small. When starting
 wealth is larger, an impatient household (`β R ≤ 1`) saves for one date and then lives on its
 grant. This stage proves that such a plan is optimal under the no-borrowing limit.

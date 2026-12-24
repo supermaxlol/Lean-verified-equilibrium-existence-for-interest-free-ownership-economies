@@ -9,6 +9,8 @@ import HorizonConvergence
 /-!
 # The finite-horizon gap, exactly, and how fast it closes (Stage 889)
 
+**Status: PARTIAL.**
+
 Stage 886 proved that the horizon-`N` plans converge to the long-run plans as `N` grows. It
 gave no rate. Here we give the gap exactly. Prices are the Stage 878 stationary prices, with
 `β R = 1`, `R > 1`.

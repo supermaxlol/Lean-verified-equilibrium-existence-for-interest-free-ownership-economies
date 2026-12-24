@@ -9,6 +9,8 @@ import ConstrainedShares
 /-!
 # Under a tie, resting ownership is not pinned down (Stage 930)
 
+**Status: NEGATIVE.**
+
 Stage 919 showed that when several households tie at the top patience, any split of the capital
 among them is optimal. This stage shows the matching fact for ownership shares. Take the issuance
 rule of Stage 909 with `γ > 0` and `λ < 1`.

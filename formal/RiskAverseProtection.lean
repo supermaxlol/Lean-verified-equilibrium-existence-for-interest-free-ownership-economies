@@ -2,6 +2,8 @@ import ProtectionIncentives
 
 /-! Stage 417: optimal protection coverage for a risk-averse member.
 
+**Status: PROVED.**
+
 Stage 411 isolated incentives with a risk-neutral member. Here a member faces loss `L > 0`
 with probability `p ∈ (0, 1)`. They choose coverage `α`, pay the contribution
 `(1 + m) · p · α · L` (loading `m ≥ 0` covers the pool's costs), and rank outcomes by mean

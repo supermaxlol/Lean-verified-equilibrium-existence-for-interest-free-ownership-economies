@@ -11,6 +11,8 @@ import ComputeEquilibriumViability
 /-!
 # Whole-domain successor closure (Stage 1324)
 
+**Status: PARTIAL.**
+
 Milestone 2 of the closure programme (1322--1326), verdict NEW
 in the closure map. Stage 1256's principal theorem takes a
 named set `Good` of states, contained in the Stage 1254

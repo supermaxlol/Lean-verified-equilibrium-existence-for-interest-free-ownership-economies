@@ -11,6 +11,8 @@ import ComputeAssetRegister
 /-!
 # Canonical economic state (Stage 1317)
 
+**Status: PARTIAL.**
+
 Milestone 1 of the closure programme opens here. The base already
 has the pieces as separate states: Stage 1237
 `DynamicComputeEquilibriumState.DynamicState` (goods capital,

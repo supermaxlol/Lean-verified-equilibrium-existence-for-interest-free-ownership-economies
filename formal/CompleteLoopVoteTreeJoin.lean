@@ -13,6 +13,8 @@ import CompleteLoopTreeRangeWitness
 /-!
 # The complete loop with no last date, for any levy rule
 
+**Status: PROVED.**
+
 The vote equilibrium with no last date of `CompleteLoopVoteTreeCut`, joined to
 the institution and the accounts of `CompleteLoopVoteNode`. No new economics:
 the voting economy under a levy rule `f` on the tree of all shock histories is

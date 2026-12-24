@@ -14,6 +14,8 @@ import MarkovShocks
 /-!
 # Compute capital invariant law on a finite grid (Stage 1281)
 
+**Status: PARTIAL.**
+
 Stage 1195 proved stationary aggregates for shock-state quantities and
 named the capital invariant law on `ℝ` OPEN. This stage is the finite
 grid version, not a restatement: compute capital is restricted to the

@@ -6,6 +6,8 @@ price set, including Debreu's `S_ε`.  It never takes a value strictly between `
 (`uu_gap`), so continuity plus connectedness of `ℝ^S` is impossible (`not_lsc_compact`,
 `mantel_debreu_not_lsc`).
 
+**Status: NEGATIVE.**
+
 Stage 324 (extends stage 316, reproduced below): on a finite price set the Mantel utility takes
 finitely many values and is NOT lower semicontinuous, hence not continuous (`not_lsc`,
 `mantel_not_lsc`, `mantel_not_continuous`).  A continuous utility needs a different construction.

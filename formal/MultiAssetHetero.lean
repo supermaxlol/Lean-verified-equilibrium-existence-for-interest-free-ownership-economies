@@ -4,6 +4,8 @@ import Mathlib
 /-!
 # Stage 375: equilibrium with many assets and heterogeneous CRRA (complete markets)
 
+**Status: PROVED.**
+
 Stage 366 proved existence with two assets (equity and a bond) and heterogeneous CRRA; stage 371
 proved existence with any number of assets but a common CRRA coefficient. This file proves
 existence with any number of assets and heterogeneous CRRA coefficients **when the assets span

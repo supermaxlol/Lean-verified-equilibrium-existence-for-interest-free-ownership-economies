@@ -8,6 +8,8 @@ import EndogenousReproducingEconomy
 /-!
 # GeneralReproductiveViabilityCapstone (Stage 1596)
 
+**Status: PARTIAL.**
+
 TEER roadmap 1517--1616, Stage 1596: `GeneralReproductiveViabilityCapstone`.
 Integrated stage. Overlap-audit class: BRIDGE (EXTENDS/NEW in audit). It does
 not redefine the canonical state, the viability kernel, ESC settlement,

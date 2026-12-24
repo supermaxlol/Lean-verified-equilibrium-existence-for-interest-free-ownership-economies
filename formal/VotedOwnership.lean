@@ -9,6 +9,8 @@ import SaverOptimalityAll
 /-!
 # Voted ownership: shares as a distribution, saving from patience, and a vote on the rule (Stage 882)
 
+**Status: PROVED.**
+
 Stage 881 left three gaps. Its share vector was any real vector, with the number of households `n`
 a free parameter. Its saving rates were inputs. Its issuance rule was imposed, not chosen. This
 stage closes each gap in the same issuance model.

@@ -10,6 +10,8 @@ import ESCBookBudgetDynamics
 /-!
 # Heterogeneity, entry/exit and ESC match (Stage 1777)
 
+**Status: PARTIAL.**
+
 Integrated in v2.34. Residual 9 of
 `RESIDUAL_FEASIBILITY_AUDIT.md`, roadmap stage 1777. Stage 1770
 is imported, and `canonical_tuple_active_sector_esc` states

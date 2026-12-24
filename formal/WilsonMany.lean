@@ -3,6 +3,8 @@ import Mathlib
 /-!
 Stage 294: Wilson for n households — linear sharing forces one common cautiousness for all, and aggregate tolerance is the sum.
 
+**Status: PROVED.**
+
 Two households with marginal utilities `gi`, `gj` (derivatives `hi`, `hj`) share output `Y`
 by affine rules `ci Y = bi * Y + ki`, `cj Y = bj * Y + kj` that satisfy the first-order
 conditions of an efficient allocation, `λi * gi (ci Y) = μ Y = λj * gj (cj Y)`, for all `Y`

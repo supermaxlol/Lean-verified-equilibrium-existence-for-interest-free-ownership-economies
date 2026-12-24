@@ -10,6 +10,8 @@ import CompleteLoopComputeRent
 /-!
 # Repair that can fail, in an economy where households see the risk
 
+**Status: PARTIAL.**
+
 `CompleteLoopRepairRisk` has the institution on the tree of shock histories.
 `CompleteLoopTreeEconomy` has production and the households' own choice on a
 tree. This file puts the two together (`instTree`). Households choose claims

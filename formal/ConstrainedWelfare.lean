@@ -9,6 +9,8 @@ import StationaryHolder
 /-!
 # Welfare in the no-borrowing stationary state (Stage 914)
 
+**Status: PROVED.**
+
 Stage 908 gave the stationary state under the no-borrowing limit: the most patient household
 holds all capital `K` and consumes `(R - 1) K + y`; the others consume their grant `y`.
 This stage computes and compares lifetime values.

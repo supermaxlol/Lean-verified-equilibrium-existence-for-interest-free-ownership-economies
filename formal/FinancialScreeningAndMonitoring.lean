@@ -11,6 +11,8 @@ import CostlyVerification
 /-!
 # Financial screening and monitoring (Stage 1383)
 
+**Status: PARTIAL.**
+
 Roadmap 1367--1416, Milestone 14 (1382--1386), Stage 1383: how investors
 assess projects, managers, productive assets and information quality before
 and after funding. The landed base already proves that profit sharing does

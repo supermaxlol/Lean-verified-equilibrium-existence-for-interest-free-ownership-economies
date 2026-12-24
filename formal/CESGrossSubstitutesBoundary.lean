@@ -3,6 +3,8 @@ import IntegratedMonetaryFX
 /-!
 # Stage 870: Endogenous Gross Substitutes from CES Preferences and the Sharp `σ = 1` Uniqueness Boundary
 
+**Status: PROVED.**
+
 Closes the preference-foundation open item left by Stage 842 (`GrossSubstitutes`) and Stage 848
 (`IntegratedMonetaryFX`) in `docs/ROADMAP.md`: Stages 842 and 848 assumed `GrossSubstitutes.GrossSub`
 and `GrossSubstitutes.Homog` directly on an abstract aggregate excess-demand map `z` without deriving

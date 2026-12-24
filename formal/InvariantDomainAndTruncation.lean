@@ -20,6 +20,8 @@ import ForwardVoting
 /-!
 # Invariant domain and truncation (Stage 1254)
 
+**Status: PARTIAL.**
+
 Stage 1247 proved that Stage 1244's consistency hypothesis, quantified
 over every feasible state, is unsatisfiable: the feasible set allows
 `K = 0` and all-idle hours, which contradict the consistency clauses

@@ -3,6 +3,8 @@ import Mathlib
 /-!
 Stage 290: Wilson's converse — linear sharing forces common cautiousness.
 
+**Status: PROVED.**
+
 Two households with marginal utilities `gi`, `gj` (derivatives `hi`, `hj`) share output `Y`
 by affine rules `ci Y = bi * Y + ki`, `cj Y = bj * Y + kj` that satisfy the first-order
 conditions of an efficient allocation, `λi * gi (ci Y) = μ Y = λj * gj (cj Y)`, for all `Y`

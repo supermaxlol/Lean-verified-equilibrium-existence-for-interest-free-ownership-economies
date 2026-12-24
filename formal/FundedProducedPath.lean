@@ -3,6 +3,8 @@ import ProducedCapitalPath
 /-!
 # Step B: a constitutional fund inside the produced-capital path
 
+**Status: PROVED.**
+
 Household `i` pays the share `τ i ∈ [0, 1)` of its date wealth into a fund at the
 equilibrium prices of that date. The fund pays the pool out by evidence shares
 `σ i ≥ 0` with `∑ σ = 1`. So household `i`'s funded date-`t` wealth is

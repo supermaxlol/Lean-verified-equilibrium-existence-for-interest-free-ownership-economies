@@ -4,6 +4,8 @@ import Mathlib
 Stage 272: share claims are solvent in every state; fixed claims are not, and they amplify
 the dispersion of what is left.
 
+**Status: PROVED.**
+
 States `S`, output `Y s > 0`.  A share claim pays `w * Y s`.  A fixed claim pays `b` in
 every state, leaving the issuer `a * Y s - b`.
 

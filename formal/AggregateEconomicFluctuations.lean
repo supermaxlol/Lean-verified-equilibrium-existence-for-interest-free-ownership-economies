@@ -10,6 +10,8 @@ import LabourAggregate
 /-!
 # Aggregate economic fluctuations (Stage 1392)
 
+**Status: PARTIAL.**
+
 Roadmap 1367--1416, Milestone 16 (1392--1396), Stage 1392, the milestone
 opener: aggregate output, employment, consumption, investment and
 productivity fluctuations. The landed base already has a one-step capital

@@ -10,6 +10,8 @@ import ConstrainedShares
 /-!
 # The constrained joint state, derived from household choices (Stage 910)
 
+**Status: PARTIAL.**
+
 This stage puts Stages 908 and 909 on one statement. The saving fractions are not assumed.
 They are read off the plans that Stage 908 proves optimal under the no-borrowing limit:
 household `i0` (with `β_{i0} R = 1`) carries `K` out of wealth `R K + y_{i0}`, so its saving

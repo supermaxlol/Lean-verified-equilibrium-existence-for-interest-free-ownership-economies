@@ -3,6 +3,8 @@ import EndogenousCycle
 
 /-! Stage 508: the recurring cycle without log utility over risk.
 
+**Status: PROVED.**
+
 Household `h` has relative risk aversion `1 + δ_h` over next period's wealth, `δ_h > 0`, and values consumption now
 and wealth later by `log c + γ logU`, where `logU` is the log certainty equivalent of stage 504.
 Risk aversion therefore differs across households and from one, while the elasticity of

@@ -12,6 +12,8 @@ import SuppliedConsistencyAudit
 /-!
 # Endogenous date consistency (Stage 1255)
 
+**Status: PARTIAL.**
+
 Stage 1244 supplied the per-date context and assumed
 `DateConsistency` for it; Stage 1247 proved that assumption, as
 quantified over every feasible state, is unsatisfiable, and that its

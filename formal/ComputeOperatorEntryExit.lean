@@ -11,6 +11,8 @@ import ComputeProjectFinanceability
 /-!
 # Compute operator entry and exit (Stage 1157)
 
+**Status: PARTIAL.**
+
 Stage 1155 clears a market for a fixed set of operators and Stage 1156 says
 when one operator's path stops being viable, but nobody enters and nobody
 leaves, and the zero-profit boundary of Stages 1133/1137 is proved for

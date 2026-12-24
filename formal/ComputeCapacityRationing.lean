@@ -11,6 +11,8 @@ import ComputeDemandClearing
 /-!
 # Compute capacity rationing (Stage 1159)
 
+**Status: PARTIAL.**
+
 Stage 1155 proved that when physical demand exceeds total capacity someone
 waits at any price (`price_cannot_create_capacity`), and Stage 1152 queues
 the excess in aggregate. Neither says whose work waits. This stage allocates

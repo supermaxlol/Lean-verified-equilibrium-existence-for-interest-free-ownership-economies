@@ -3,6 +3,8 @@ import Mathlib
 /-!
 Stage 309: Moral hazard, profit sharing and interest-free debt.
 
+**Status: PARTIAL.**
+
 Effort is high or low and shifts the distribution of output: `πH`, `πL` over finitely many states
 with output `y s`.  High effort costs the entrepreneur `κ`.  Under repayment schedule `R` the
 entrepreneur keeps `y − R`, so high effort is chosen iff `κ ≤ E_H[y − R] − E_L[y − R]`.

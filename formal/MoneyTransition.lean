@@ -3,6 +3,8 @@ import Mathlib
 /-!
 # Stage 381: transition dynamics of the money-growth economy of stage 377
 
+**Status: PARTIAL.**
+
 Stage 377 studied stationary equilibria of the overlapping-generations economy with a money
 stock growing at rate `μ > −1` (new money handed lump-sum to the old). This file studies the
 non-stationary paths of the same economy.

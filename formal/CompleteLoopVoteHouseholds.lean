@@ -8,6 +8,8 @@ import CompleteLoopOneChain
 /-!
 # The household side for any path of returns and income shares
 
+**Status: PROVED.**
+
 The complete core keeps capital, returns and wages on one path. This file
 takes the household side out of that path, so that any other economy can
 use it. The two inputs are

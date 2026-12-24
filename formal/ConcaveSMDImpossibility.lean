@@ -3,6 +3,8 @@ import ConcaveRevealed
 /-!
 # Stage 849: Exact concave decomposition fails for continuous non-Lipschitz excess demand (Finding 89)
 
+**Status: NEGATIVE.**
+
 Stages 763 (`ConcaveRevealed`) and 783 (`ConcaveApprox`) established two sides of Gap D (concave
 variant) on the `ε`-interior `Pε` of the price cap:
 * every **Lipschitz** Walrasian excess demand `z` on `Pε` admits an exact finite decomposition into

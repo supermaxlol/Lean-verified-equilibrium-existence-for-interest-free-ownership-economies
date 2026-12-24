@@ -12,6 +12,8 @@ import EqualPatienceFrozen
 /-!
 # Ownership dynamics in the two regimes (Stage 1297)
 
+**Status: PARTIAL.**
+
 Milestone 8 compares one restricted economy with interest-bearing
 debt banned (R0) and allowed (R1). Stages 1291-1292 added the
 contract type and the regime overlay: lenders are households inside

@@ -9,6 +9,8 @@ import CompleteLoopTreeInfinite
 /-!
 # Best plans on cuts converge to a best plan with no last date
 
+**Status: PROVED.**
+
 `CompleteLoopTreeFamily` passes to the limit when every household has some
 income at every node. A household that owns and never works has none. This file
 passes to the limit for one household with a **safe plan** in place of income.

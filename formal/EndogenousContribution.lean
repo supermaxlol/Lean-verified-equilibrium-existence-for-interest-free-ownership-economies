@@ -2,6 +2,8 @@ import ShareConvergence
 
 /-! Stage 442: endogenous contribution responses to the payout rule.
 
+**Status: PROVED.**
+
 Each of `n` households chooses a contribution `y ∈ [0, C]` at private cost `k` per unit; output
 is `θ` per unit contributed. Output is paid out by the stage-435 mixed rule: a fraction `lam`
 pro rata to contribution, `1 − lam` split equally. With the others contributing `O` in total, a

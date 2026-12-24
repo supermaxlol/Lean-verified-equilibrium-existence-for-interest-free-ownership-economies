@@ -13,6 +13,8 @@ import ConcentrationBounds
 /-!
 # Ownership capstone (Stage 1263)
 
+**Status: PARTIAL.**
+
 Milestone 2, who owns what: one assembly theorem citing Stages
 1257–1262, with every supplied item listed in
 `OwnershipAssumptions` or in a leg hypothesis. Assembly only; no

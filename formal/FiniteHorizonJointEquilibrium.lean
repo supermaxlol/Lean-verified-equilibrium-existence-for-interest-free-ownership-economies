@@ -12,6 +12,8 @@ import IssuanceSettlement
 /-!
 # Finite-horizon joint equilibrium (Stage 1647)
 
+**Status: PARTIAL.**
+
 Roadmap Joint Endogenous Equilibrium 1617--1666, Stage 1647:
 `FiniteHorizonJointEquilibrium`. Integrated stage; integrated into
 the formal library and integrated. Classified COMPOSE by the

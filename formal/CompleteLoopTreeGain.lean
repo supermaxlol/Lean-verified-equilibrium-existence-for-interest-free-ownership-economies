@@ -8,6 +8,8 @@ import CompleteLoopTreeInfinite
 /-!
 # What a finite change in incomes can gain, on the infinite tree
 
+**Status: PROVED.**
+
 A vote changes household incomes at one node and its children. To go from
 the slope form of the votes to "no coalition gains" on the tree with no last
 date, one needs a bound on what a household can gain from a finite change in

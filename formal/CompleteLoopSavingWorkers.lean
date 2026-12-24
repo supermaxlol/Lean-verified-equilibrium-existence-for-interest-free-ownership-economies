@@ -9,6 +9,8 @@ import CompleteLoopHouseholds
 /-!
 # Saving workers on the production path
 
+**Status: PROVED.**
+
 `CompleteLoopHouseholds` built saving workers on the AK core with
 constant funding. This file puts them on the production path: output is
 the rationed output of `CompleteLoopRationed` (the compute market clears

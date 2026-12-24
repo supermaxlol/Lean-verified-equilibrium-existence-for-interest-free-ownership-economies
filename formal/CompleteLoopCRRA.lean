@@ -10,6 +10,8 @@ import CRRAComputeHouseholds
 /-!
 # The complete core with CRRA owners (reversal 6, PROVED)
 
+**Status: PROVED.**
+
 Reversed choice: **log utility only.** The 1771 core and `CompleteLoopCore`
 give every owner log utility, so each saves the fraction `β` of wealth.
 Here each owner `i` has its own CRRA curvature `σ_i > 0` (log is

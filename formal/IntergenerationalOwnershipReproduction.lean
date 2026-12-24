@@ -9,6 +9,8 @@ import ControlInheritance
 /-!
 # Intergenerational ownership reproduction (Stage 1376)
 
+**Status: PARTIAL.**
+
 Roadmap 1367--1416, Milestone 12, Stage 1376: inheritance,
 transfers, intergenerational capital accumulation and the
 wealth distribution. The landed base has the pieces in

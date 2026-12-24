@@ -3,6 +3,8 @@ import PathUniquenessGeneral
 /-!
 # Stage 398: nondegeneracy of the no-issuance fixed point
 
+**Status: PARTIAL.**
+
 Gap B (issuance with heterogeneous patience), step (i) of the small-issuance argument
 (NOTES finding 52). At the unique fixed point `ρ` of the stage-364 system with no issuance,
 the linearised fixed-point equation has only the zero solution (with `X 0 = 0`).

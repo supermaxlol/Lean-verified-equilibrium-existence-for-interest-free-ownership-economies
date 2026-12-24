@@ -3,6 +3,8 @@ import Mathlib
 /-!
 Stage 269: every division of ownership is Pareto efficient (homothetic utility).
 
+**Status: PROVED.**
+
 Setting of stage 268: states `S`, probabilities `π`, output `Y`, felicity `u` with a
 homogeneous supergradient `m`.  Household `i` holds the share `w i` of output in every
 state, shares summing to one.

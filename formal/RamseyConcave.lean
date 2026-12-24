@@ -9,6 +9,8 @@ import TransitionOptimal
 /-!
 # Resources with partial depreciation are concave in capital (Stage 979)
 
+**Status: PROVED.**
+
 With depreciation `0 ≤ δ`, capital `K` yields the resources `f(K) = A K^α + (1 - δ) K` for
 consumption and next period's capital: `c_t + K_{t+1} = f(K_t)`, that is
 `K_{t+1} = (1-δ)K_t + I_t` with investment `I_t = A K_t^α - c_t`.

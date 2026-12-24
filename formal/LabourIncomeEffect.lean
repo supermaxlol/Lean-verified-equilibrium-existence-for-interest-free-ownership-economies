@@ -9,6 +9,8 @@ import LabourChoice
 /-!
 # Who works less: the corner and the income effect (Stage 954)
 
+**Status: PROVED.**
+
 Continuing Stage 953.
 
 * `corner`: if non-labour income is large, `w ≤ φ m` with `m > 0`, then not working is optimal:

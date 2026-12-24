@@ -9,6 +9,8 @@ import NoArbitrageIssue
 /-!
 # Bidders with limited cash (Stage 894)
 
+**Status: PARTIAL.**
+
 Stage 887 assumed bidders can pay any amount. Here the bidders together hold cash `C ≥ 0`. Below
 the no-arbitrage price `p*` they want unlimited units, so they bid all their cash. The price is
 `p_C = min(p*, C / (λγ))`.

@@ -9,6 +9,8 @@ import ManySaverReduce
 /-!
 # Many savers: the stationary split is unique (Stage 969)
 
+**Status: PROVED.**
+
 Setting of Stage 967.
 
 * `F_anti`: where every `den_i(M)` is positive, `F` strictly falls as the saving mass rises.

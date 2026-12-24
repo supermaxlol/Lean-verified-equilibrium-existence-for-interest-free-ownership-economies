@@ -9,6 +9,8 @@ import GovernanceComparison
 /-!
 # Execution, settlement, disputes and governance over time (Stage 1104)
 
+**Status: PROVED.**
+
 **Results.**
 * `reach_run`: a run from a reachable dispute state ends in a reachable state.
 * `settlement_path`: along any run from a reachable state, the amount settled never falls,

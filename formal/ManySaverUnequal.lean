@@ -9,6 +9,8 @@ import ManySaverOrder
 /-!
 # Many savers: equal saving gives equal shares, unequal saving does not (Stage 971)
 
+**Status: PROVED.**
+
 Setting of Stages 967 and 970, with a stationary split `s` on the simplex.
 
 * `uniform`: if every household saves the same fraction, every share is `1/n`.

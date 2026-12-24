@@ -9,6 +9,8 @@ import ConstrainedEuler
 /-!
 # Who holds capital under the no-borrowing limit (Stage 908)
 
+**Status: PARTIAL.**
+
 Stage 907 gave a test for optimal saving with the no-borrowing limit. This stage applies it to
 a stationary economy with a constant gross return `R` and a constant grant `y_i` to each
 household. The result has the shape of Becker's (1980) steady state for economies with

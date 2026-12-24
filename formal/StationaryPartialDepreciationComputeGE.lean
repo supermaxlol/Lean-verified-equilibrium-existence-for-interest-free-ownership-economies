@@ -17,6 +17,8 @@ import HouseholdPortfolioComputeEquilibrium
 /-!
 # Stationary partial-depreciation compute general equilibrium (Stage 1184)
 
+**Status: PARTIAL.**
+
 The Wave 4 stationary state: partial depreciation of both stocks, CRRA
 households, chosen labour, an unequal-patience ownership distribution,
 portfolio allocation between goods capital and compute claims, and joint

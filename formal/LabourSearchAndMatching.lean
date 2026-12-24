@@ -11,6 +11,8 @@ import NashBargaining
 /-!
 # Labour search and matching (Stage 1374)
 
+**Status: PARTIAL.**
+
 Roadmap 1367--1416, Milestone 12, Stage 1374: unemployment,
 job matching, wage formation, bargaining and labour mobility.
 The landed base clears the labour market frictionlessly

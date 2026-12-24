@@ -9,6 +9,8 @@ import CRRAOwnershipLimit
 /-!
 # B2's last step: each date's claim market as a two-date exchange
 
+**Status: PROVED.**
+
 `CompleteLoopJoins.b2_claim_price` shows book value is the only claim
 price at which issuing claims is optimal. This file reads each date's
 market for existing claims as an instance of the two-date existence

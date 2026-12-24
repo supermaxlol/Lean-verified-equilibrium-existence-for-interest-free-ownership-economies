@@ -8,6 +8,8 @@ import EventEconomy
 /-!
 # From recognised states to rights and obligations (Stage 1102)
 
+**Status: PROVED.**
+
 **Results.**
 * `init_owes_nothing`: at the initial dispute state no one is owed anything.
 * `paid_sourced`: every obligation in the paid book comes from a contract in the book and a

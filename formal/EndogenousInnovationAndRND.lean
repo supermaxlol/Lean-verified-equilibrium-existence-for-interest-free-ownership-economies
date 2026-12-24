@@ -11,6 +11,8 @@ import HardwareObsolescenceShocks
 /-!
 # Endogenous innovation and R&D (Stage 1370)
 
+**Status: PARTIAL.**
+
 Roadmap 1367--1416, Milestone 11 (general production theory),
 Stage 1370: innovation, research investment, technological
 adoption and productivity growth. The landed base has growth

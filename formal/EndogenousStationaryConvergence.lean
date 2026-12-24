@@ -9,6 +9,8 @@ import EndogenousReproducingEconomy
 /-!
 # Endogenous stationary convergence (Stage 1330)
 
+**Status: PARTIAL.**
+
 Milestone 3, target 1330. Stage 1274 proved convergence to the
 Stage 1273 stationary projection from a basin whose regularity
 clauses — reduced-map monotonicity, diagonal crossing both ways,

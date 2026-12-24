@@ -9,6 +9,8 @@ import DepreciationGolden
 /-!
 # No over-accumulation (Stage 937)
 
+**Status: PROVED.**
+
 The golden-rule stock `K_gold = (α A / δ)^(1 / (1 - α))` is where the marginal product of capital
 equals wear, `mpk(K_gold) = δ`. In the standard theory it gives the most consumption
 `A K^α - δ K` that can be kept up forever; that maximum is not proved here. This stage compares it with the stationary stock `K*_δ` of Stage 922.

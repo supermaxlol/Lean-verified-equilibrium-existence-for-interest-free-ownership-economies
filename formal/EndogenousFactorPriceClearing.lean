@@ -10,6 +10,8 @@ import IntegratedNetwork
 /-!
 # Endogenous factor-price clearing (Stage 1320)
 
+**Status: PARTIAL.**
+
 Milestone 1 of the closure programme, price leg. The base derives
 factor prices at marginal products (Stage 1167 `wageC`, `rentC`)
 and firm compute demand from profit maximisation (Stage 1169

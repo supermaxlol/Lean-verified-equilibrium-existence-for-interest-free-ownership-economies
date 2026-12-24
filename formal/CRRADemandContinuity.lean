@@ -9,6 +9,8 @@ import CRRAValueIteration
 /-!
 # CRRA demand moves continuously with state prices (Stage 1113)
 
+**Status: PROVED.**
+
 Setting: Stage 380. One date, finitely many states with probabilities `π s > 0`, finitely many
 assets with any payoffs `d j s` (markets may be incomplete). A household has marginal utility
 `c^{-γ}` with any `γ > 0` and an endowment portfolio `e` that pays a positive amount in every

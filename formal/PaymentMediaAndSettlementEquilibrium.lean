@@ -10,6 +10,8 @@ import ReserveChoice
 /-!
 # Payment media and settlement equilibrium (Stage 1379)
 
+**Status: PARTIAL.**
+
 Roadmap 1367--1416, Stage 1379: how payment instruments are issued, accepted,
 circulated and settled. The landed base has settlement of issued ownership units
 financing investment and final settlement paths that never reverse

@@ -9,6 +9,8 @@ import LabourAllTypes
 /-!
 # One economy where households choose their hours
 
+**Status: PROVED.**
+
 `CompleteLoopOneChain` fixes labour. Here each household picks its hours
 from the wage it is paid, and output uses those hours. Everything else in
 the single chain is kept: CRRA households who work, save and own, any

@@ -15,6 +15,8 @@ import VotedOwnership
 /-!
 # Equal patience, frozen or not (Stage 1258)
 
+**Status: PARTIAL.**
+
 Milestone 2, who owns what, second stage. Stage 1257 stated the
 one share successor of the joined economy: Stage 909 `stepK` at
 derived log weights `weightsOf par i = par.βi i` and the Stage

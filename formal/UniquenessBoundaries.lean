@@ -5,6 +5,8 @@ import LogPlusOverlap
 /-!
 # Stage 851: Sharp uniqueness boundaries for multi-state steps, antitone forward maps, and non-CRRA overlap markets
 
+**Status: PROVED.**
+
 Closes three open uniqueness boundaries from `docs/ROADMAP.md` in one consolidated module:
 
 1. **Sharpness of Stage 836's multi-state step uniqueness bound (`multi_state_bound_sharp`).**

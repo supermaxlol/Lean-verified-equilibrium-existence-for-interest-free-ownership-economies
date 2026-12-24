@@ -3,6 +3,8 @@ import Mathlib
 /-!
 # Stage 347: unique demand for Debreu's weight-`p_k` consumer (first-order arc argument)
 
+**Status: PARTIAL.**
+
 Stage 335 proved unique demand only for weights with a small relative Lipschitz constant
 (`4κ ≤ ε`), via a quadratic upper bound (`key_upper`).  The weight `p_k` is not of that kind.
 This file replaces the quadratic bound by a first-order argument that works for any continuum

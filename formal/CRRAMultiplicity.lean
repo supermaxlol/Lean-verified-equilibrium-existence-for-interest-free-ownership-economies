@@ -10,6 +10,8 @@ import CRRAComputeHouseholds
 /-!
 # CRRA scalar excess demand: two zeros for σ > 1; GE multiplicity OPEN (Stage 1283)
 
+**Status: PARTIAL.**
+
 Milestone 6 boundary stage, repaired after audit. Stage 1278 proves
 existence of clearing state prices at general CRRA curvature; Stage
 1245 separates existence, uniqueness and identification. This stage

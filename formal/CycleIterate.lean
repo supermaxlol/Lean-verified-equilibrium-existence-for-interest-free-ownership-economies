@@ -2,6 +2,8 @@ import CycleHandoff
 
 /-! Stage 400: the ownership cycle repeated for every period.
 
+**Status: PARTIAL.**
+
 State at date `t`: household resources `e t` and initial ownership `a0 t` of a fixed
 issue family `J` with positive supply. At each date an actual equilibrium of the
 accepted nonnegative-initial-ownership market is selected. Equilibrium holdings become

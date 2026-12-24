@@ -9,6 +9,8 @@ import CashLimitedIssue
 /-!
 # Bidders who differ in cash (Stage 896)
 
+**Status: PARTIAL.**
+
 Stage 894 treated the bidders as one pool of cash `C`. Here bidder `j` holds cash `c j ≥ 0`, with
 `C = ∑ c j > 0`. Below `p*` every bidder spends all their cash, so bidder `j` gets `c j / p` units.
 

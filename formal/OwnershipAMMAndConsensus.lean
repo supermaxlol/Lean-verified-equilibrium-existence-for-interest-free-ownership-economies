@@ -3,6 +3,8 @@ import Mathlib
 /-!
 # Stage 866: Interest-free CFMM secondary share liquidity and Aumann attester consensus
 
+**Status: PROVED.**
+
 Ported and adapted to Lean 4.35 from `PaperLib.Probability.Finance.MarketMaker` and
 `PaperLib.Probability.Decision.AumannAgreement` (The PaperLib contributors, Apache 2.0 license),
 with original ownership-pool and evidence-consensus bridges appended below. All proofs depend

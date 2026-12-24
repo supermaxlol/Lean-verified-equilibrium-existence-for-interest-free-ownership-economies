@@ -10,6 +10,8 @@ import FinancingClaims
 /-!
 # Out-of-sample economic validation (Stage 1411)
 
+**Status: PARTIAL.**
+
 Roadmap 1367--1416, Milestone 19 (1407--1411), Stage 1411, the
 Milestone 19 capstone: predictions and robustness tested against
 evidence not used for calibration. The landed base already has the

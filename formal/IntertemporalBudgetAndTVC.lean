@@ -10,6 +10,8 @@ import ESCBookBudgetDynamics
 /-!
 # Intertemporal budget and transversality (Stage 1328)
 
+**Status: PARTIAL.**
+
 Milestone 3, target 1328. Stage 1272 derived household
 transversality on Stage 1271 infinite paths and Stage 1149
 proved the dated firm budget identity, but the two were never

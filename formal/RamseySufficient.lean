@@ -9,6 +9,8 @@ import RamseyConcave
 /-!
 # Euler plus transversality is enough for optimality, with partial depreciation (Stage 980)
 
+**Status: PROVED.**
+
 Resources `f(K) = A K^α + (1-δ)K` (Stage 979), log utility, discount `0 < β < 1`. A path of
 capital `k` from `K_0` gives consumption `c_t = f(k_t) - k_{t+1}`.
 

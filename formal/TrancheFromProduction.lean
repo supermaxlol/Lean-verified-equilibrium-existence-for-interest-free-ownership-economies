@@ -2,6 +2,8 @@ import TrancheContract
 
 /-! Stage 820 : the dividend `D`, the seller's valuation `v_s` and the tranche price from production.
 
+**Status: PROVED.**
+
 803 takes the tranche dividend `d` and the seller's valuation `v_s` as given, and shows that the acceptable prices
 form the interval `[v_s, B₀ − T]`. Here:
 

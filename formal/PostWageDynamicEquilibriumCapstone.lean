@@ -10,6 +10,8 @@ import WholeDomainSuccessorClosure
 /-!
 # Post-wage dynamic equilibrium capstone (Stage 1446) -- composed, PARTIAL
 
+**Status: PARTIAL.**
+
 Roadmap 1417--1466 (Post-Wage Productive Ownership Economy), Stage 1446.
 Overlap audit classification: DUPLICATE. The duplicate scalar content of
 the original draft was removed and this file was only a bridge/interface

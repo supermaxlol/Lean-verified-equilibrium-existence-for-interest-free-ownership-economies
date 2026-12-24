@@ -12,6 +12,8 @@ import ShareConvergence
 /-!
 # Multi-sector, post-wage and stability (Stage 1778)
 
+**Status: PARTIAL.**
+
 Integrated in v2.34. Residual 10 of
 `RESIDUAL_FEASIBILITY_AUDIT.md`, roadmap stage 1778. Stage 1770
 is imported, and `canonical_tuple_sector_income` states the

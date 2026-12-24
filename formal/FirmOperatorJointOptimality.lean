@@ -11,6 +11,8 @@ import ComputeAugmentedProduction
 /-!
 # Firm-operator joint optimality (Stage 1319)
 
+**Status: PARTIAL.**
+
 Milestone 1 of the closure programme: production, input demand,
 operator dispatch, capacity and replacement choices derived jointly
 in one tuple, instead of one subsystem at a time. The base already

@@ -9,6 +9,8 @@ import TieEqualStep
 /-!
 # Tied savers converge to equal ownership (Stage 940)
 
+**Status: PROVED.**
+
 Take Stage 939's path: savers in `S` save the same fraction `q > 0`, others save nothing, then
 issuance `(γ, λ)` with `0 ≤ γ`, `0 ≤ λ ≤ 1`. Start from any shares `s_0` with `Σ_{j ∈ S} s_{0,j} > 0`.
 Write `a = 1 + λ γ`, `c = (1 - λ) γ / n`, `k = |S|`, and `ρ = a / (a + k c)`.

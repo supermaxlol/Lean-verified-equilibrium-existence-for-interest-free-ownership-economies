@@ -10,6 +10,8 @@ import FixedPointToolkit
 /-!
 # CRRA owners in equilibrium on the production core
 
+**Status: PROVED.**
+
 On the production core (`CompleteLoopProduction`) the return
 `R_t = res(K_t)/K_t` changes with capital. CRRA owners' saving fractions
 depend on future returns (`CompleteLoopCRRADated`), and the returns

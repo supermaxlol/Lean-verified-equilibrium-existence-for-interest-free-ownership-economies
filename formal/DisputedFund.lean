@@ -2,6 +2,8 @@ import FundedReturn
 
 /-! Stage 790: claims go through the dispute process across dates, inside the funded cycle.
 
+**Status: PROVED.**
+
 In 787/788 the admitted claims were a rule `adm` given from outside. Here they are produced by a claims register
 carried in the state. Each household's claim has a status, an outstanding amount and an "ever attested" flag:
 

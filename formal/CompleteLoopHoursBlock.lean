@@ -9,6 +9,8 @@ import CompleteLoopVoteHouseholds
 /-!
 # Chosen hours joined to the household side, for given paths
 
+**Status: PROVED.**
+
 `CompleteLoopVoteHouseholds` solves the household side for any path of
 returns and income shares, with labour fixed. `CompleteLoopHoursMarket`
 clears one date's labour and compute markets at any capital, capacity and

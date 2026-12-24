@@ -19,6 +19,8 @@ import FirmComputeInvestmentFunding
 /-!
 # Repeated compute issuance voting (Stage 1227)
 
+**Status: PARTIAL.**
+
 Stages 1127 and 1145 chose the issuance rule once, at date 0, and
 equal patience froze it: the share-weighted vote never moved again
 (Stage 1127 `governed_vote_constant`, Stage 1181

@@ -18,6 +18,8 @@ import JointComputeFactorChoice
 /-!
 # Operator supply attainability (Stage 1250)
 
+**Status: PARTIAL.**
+
 Wave 11 eliminates Stage 1244's supplied `DateConsistency` clause by
 clause. This stage closes the operator-supply clause in the slack
 regime named by the wave design: identical operator technology

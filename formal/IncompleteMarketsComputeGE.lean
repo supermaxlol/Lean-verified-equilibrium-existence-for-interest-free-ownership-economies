@@ -15,6 +15,8 @@ import NoBorrowingComputeEquilibrium
 /-!
 # Incomplete-markets compute general equilibrium (Stage 1200)
 
+**Status: PARTIAL.**
+
 Stage 1193 cleared goods, labour and compute on every history, and Stage
 1197 showed the traded claim span is proper: wage-floor insurance is
 outside the span of linear equity claims, and state prices extending

@@ -11,6 +11,8 @@ import GovernanceWelfare
 /-!
 # Social choice and welfare criteria (Stage 1354)
 
+**Status: PARTIAL.**
+
 Milestone 8 compares regimes, and every comparison in it runs
 through a criterion: Stage 1286 (`FloorDesignCosts`) showed the
 welfare sign of the issuance floor flips between utilitarian log

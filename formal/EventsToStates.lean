@@ -8,6 +8,8 @@ import EventEconomy
 /-!
 # From events and evidence to recognised states (Stage 1101)
 
+**Status: PROVED.**
+
 **Results.**
 * `state_valid`: every reachable dispute state under the evidence rule of Stage 1069 has paid
   inside final, final inside recognised, no reversed event recognised, and every recognised

@@ -11,6 +11,8 @@ import WholeDomainSuccessorClosure
 /-!
 # Full formula capstone (Stage 1516)
 
+**Status: PARTIAL.**
+
 Roadmap 1467--1516 (Full Formula), Stage 1516: `FullFormulaCapstone`.
 Integrated in v2.33. The formula is S_{t+1} = T(S_t, Gamma(S_t)) with
 S_0 in the viability kernel V-infinity. This stage composes the landed

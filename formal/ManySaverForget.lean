@@ -9,6 +9,8 @@ import ManySaverConverge
 /-!
 # Many savers with saving fractions that change over time: paths forget where they started (Stage 991)
 
+**Status: PROVED.**
+
 Setting of Stages 984 to 990, except that the saving fractions may change from date to date:
 `κ_t : I → ℝ`, with `0 < κmin ≤ κ_{t,i} ≤ κmax` at every date. There may be no stationary split at
 all. The question is whether two paths that face the same fractions forget their starting splits.

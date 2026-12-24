@@ -23,6 +23,8 @@ import FormationLedgerCore
 /-!
 # Escrow, reserve and waterfall joined (Stage 1223)
 
+**Status: PARTIAL.**
+
 Three cash containers meet at the birth of a compute enterprise, and each
 is routinely mistaken for another. Escrow holds subscription cash locked
 until the release gates pass; it is refundable to subscribers and cannot

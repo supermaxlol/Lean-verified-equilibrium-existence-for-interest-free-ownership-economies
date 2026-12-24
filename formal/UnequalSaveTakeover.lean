@@ -9,6 +9,8 @@ import UnequalSaveClosed
 /-!
 # Under pro-rata issuance the most frugal saver takes everything (Stage 956)
 
+**Status: PROVED.**
+
 Continuing Stage 955 (`λ = 1`, fixed saving fractions `κ i > 0`). Let household `i0` save the
 strictly largest fraction and start with a positive share.
 

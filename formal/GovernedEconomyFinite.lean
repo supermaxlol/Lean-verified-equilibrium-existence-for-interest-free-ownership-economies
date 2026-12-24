@@ -13,6 +13,8 @@ import EndogenousFiniteHorizonExistence
 /-!
 # Governed economy, finite horizon (Stage 1270)
 
+**Status: PARTIAL.**
+
 Milestone 4 in full: Wave A (Stages 1247–1256, derived context,
 literal `DateConsistency` on the invariant domain, finite-horizon
 existence with no context field) joined to Milestone 3 governance

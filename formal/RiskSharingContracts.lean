@@ -3,6 +3,8 @@ import DynamicIntegratedEconomy
 /-!
 # Stage 853: Default-free nonlinear risk-sharing contracts and reserve-backed floors
 
+**Status: PROVED.**
+
 Stage 847 (`DynamicIntegratedEconomy`) proved that at endogenous Stage 846 equilibrium revenues
 `X d = vd p d (y j) ≥ 0`, pure linear equity `(β X, (1 − β) X)` and fixed-claim debt
 `(min(F₀, X), max(X − F₀, 0))` induce opposite risk preferences when expected investor payouts match:

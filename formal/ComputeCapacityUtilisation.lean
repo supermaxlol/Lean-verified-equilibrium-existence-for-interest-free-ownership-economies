@@ -10,6 +10,8 @@ import ComputeDemandClearing
 /-!
 # Installed, available, dispatched: capacity utilisation (Stage 1151)
 
+**Status: PARTIAL.**
+
 Four quantities are routinely conflated. Stage 1148's register records, per
 operator and date, installed hardware (physical units), serviceable hardware
 (efficiency units that can run) and dispatched hardware, with idle defined as

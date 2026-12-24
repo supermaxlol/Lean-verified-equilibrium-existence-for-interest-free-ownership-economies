@@ -10,6 +10,8 @@ import AmendmentBackwardInduction
 /-!
 # Stage 1337: MarkovPerfectGovernanceExistence
 
+**Status: PARTIAL.**
+
 Milestone 5 asks for Markov-perfect governance existence. The
 landed base splits that into three notions not to be conflated;
 this stage binds them with their exact boundaries.

@@ -3,6 +3,8 @@ import Mathlib
 /-!
 # Stage 385: existence of two-cycles in the money economy, from the slope at `m*`
 
+**Status: PROVED.**
+
 Stage 384 found one explicit two-cycle (`γ = 3`, the path `1, 8, 1, 8, …`) but had no general
 theorem. This file proves one. Definitions are copied from stage 384 (`MoneyDynamics.lean`, not
 modified): `Av x = x (e1 − x) ^ (−γ)`, `Bv y = y (e2 + G y) ^ (−γ)`, `K = β G / (1 + μ)`, and a path

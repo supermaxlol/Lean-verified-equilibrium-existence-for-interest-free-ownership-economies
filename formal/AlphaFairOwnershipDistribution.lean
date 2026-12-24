@@ -3,6 +3,8 @@ import Mathlib
 /-!
 # Stage 865: α-Fairness welfare optimality and EF1/MMS fair division for ownership distributions
 
+**Status: PARTIAL as an ownership-economy result (standalone α-fairness / fair-division mathematics PROVED).**
+
 Ported and adapted to Lean 4.35 from `PaperLib.Optimization.AlphaFairness` and
 `PaperLib.Optimization.GameTheory.FairDivision` (The PaperLib contributors, Apache 2.0 license),
 with original ownership-distribution welfare bridges appended below. All proofs depend strictly on

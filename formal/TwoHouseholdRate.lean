@@ -9,6 +9,8 @@ import TwoHouseholdJoint
 /-!
 # How fast the two-household joint path converges (Stage 892)
 
+**Status: PROVED.**
+
 Stage 888 proved that the two-household joint path converges to one resting share. It gave no
 speed. Here we bound the speed.
 

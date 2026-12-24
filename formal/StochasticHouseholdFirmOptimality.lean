@@ -12,6 +12,8 @@ import MaximumTheorem
 /-!
 # Stochastic household-firm optimality (Stage 1335)
 
+**Status: PARTIAL.**
+
 Milestone 4, target 1335. The base has the pieces in separate
 packages: Stage 1190 makes the firm replacement policy
 state-contingent, Stage 1193 joins worker-owners pathwise under

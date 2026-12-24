@@ -3,6 +3,8 @@ import Mathlib
 /-!
 # Stage 363: convergence, equilibrium paths, and wealth-dependent patience
 
+**Status: PARTIAL.**
+
 Continues stage 357 (definitions restated so the file stands alone). With full access, the
 equilibrium issuance step is `T x h = (amp · s h x h / B s x + g σ c) / (1 + g)` (stage 357,
 `step_full`), where `B s x = ∑ s k x k` and `amp = 1 + g (1 − σ)`.

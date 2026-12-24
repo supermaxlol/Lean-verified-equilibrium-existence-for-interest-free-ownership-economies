@@ -9,6 +9,8 @@ import EndToEnd
 /-!
 # Stationary joint endogenous equilibrium (Stage 1649)
 
+**Status: PARTIAL.**
+
 Roadmap Joint Endogenous Equilibrium 1617--1666, Milestone 44,
 Stage 1649: `StationaryJointEndogenousEquilibrium`. Integrated stage;
 integrated into the formal library and integrated. Classified

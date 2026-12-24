@@ -9,6 +9,8 @@ import TieConvergence
 /-!
 # Without equal issuance, the starting split persists (Stage 942)
 
+**Status: NEGATIVE.**
+
 Stage 940's convergence needs the equal part of issuance, `c = (1 - λ) γ / n > 0`. This stage
 shows that it is needed.
 

@@ -8,6 +8,8 @@ import StochasticFiniteCRRA
 /-!
 # Stochastic infinite horizon (Stage 1280)
 
+**Status: PARTIAL.**
+
 Milestone 6: the infinite-horizon limit of Stage 1278. Stage 1278
 folds one finite horizon into the finite state type `S` (date--state
 pairs); here the economy itself is dated, `E : ℕ → Economy S I`, one

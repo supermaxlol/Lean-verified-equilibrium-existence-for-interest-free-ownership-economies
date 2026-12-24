@@ -11,6 +11,8 @@ import ArbiterIncentives
 /-!
 # Agency and moral hazard equilibrium (Stage 1384)
 
+**Status: PARTIAL.**
+
 Roadmap 1367--1416, Milestone 14 (1382--1386), Stage 1384: strategic behaviour, incentive
 compatibility and hidden actions and information asymmetry inside ownership-based finance. The
 landed base already prices the dilution of effort incentives under profit sharing

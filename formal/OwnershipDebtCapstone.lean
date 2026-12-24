@@ -19,6 +19,8 @@ import ShockSharing
 /-!
 # Ownership versus debt capstone (Stage 1302)
 
+**Status: PARTIAL.**
+
 Milestone 8 assembly (Stages 1291–1301): the same restricted
 economy in two regimes, R0 (interest-bearing debt banned,
 ownership and profit-sharing only) and R1 (debt allowed at a

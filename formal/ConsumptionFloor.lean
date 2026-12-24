@@ -4,6 +4,8 @@ import Mathlib
 /-!
 # Stage 390: sequential incomplete-markets equilibrium on an event tree (CRRA, γ > 1)
 
+**Status: PARTIAL.**
+
 The existence proof for sequential incomplete markets on an event tree needs
 a bound on asset prices. Bounding prices through first-order conditions needs a floor under
 consumption, and in stage 382 the available floor depended on the price set, which made the

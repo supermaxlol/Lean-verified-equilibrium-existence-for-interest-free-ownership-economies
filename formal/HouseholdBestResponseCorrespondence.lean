@@ -15,6 +15,8 @@ import ComputeFeasibleStateInvariant
 /-!
 # Household best-response correspondence (Stage 1240)
 
+**Status: PARTIAL.**
+
 Wave 10 assembles an existence argument, and existence arguments run
 on correspondences: set-valued best responses with proved
 nonemptiness, convex values and closed graph on truncated domains.

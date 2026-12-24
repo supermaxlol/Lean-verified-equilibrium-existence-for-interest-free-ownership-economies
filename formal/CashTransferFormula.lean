@@ -9,6 +9,8 @@ import ZeroSumShortfall
 /-!
 # The size of the cash-shortfall transfer (Stage 899)
 
+**Status: PARTIAL.**
+
 Stage 895 showed a cash shortfall is a pure transfer from holders to buyers. Here we give its
 size as a function of the bidders' cash `C`. Write `D = 1 + (1 - λ)γ`.
 

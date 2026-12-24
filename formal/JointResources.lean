@@ -9,6 +9,8 @@ import LabourCapitalCRS
 /-!
 # Where output goes in the economy with chosen labour (Stage 975)
 
+**Status: PROVED.**
+
 Capital per unit of labour `k > 0`, total labour `L > 0`, worker labour `L_w`. The holder earns
 the net return `ρ = (R(k) - 1) k` per unit of labour on capital `kL`, plus the wage on its own
 hours `L - L_w`. Workers earn the wage on `L_w`.

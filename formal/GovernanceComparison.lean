@@ -10,6 +10,8 @@ import ConstitutionEquilibrium
 /-!
 # Comparing governance systems (Stage 1088)
 
+**Status: PROVED.**
+
 A payout `T` is shared among `N` holders with ownership shares `x` (summing to one) by a mixed
 rule: a part `1 - μ` pro rata and a part `μ` equally, `μ ∈ [0, 1]`.
 

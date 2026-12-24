@@ -9,6 +9,8 @@ import CompleteLoopJoins
 /-!
 # The milestone chain on one path of the complete production core
 
+**Status: PROVED.**
+
 The milestone runs Events, Evidence, Recognition, Contracts, Financing,
 Production, Household income, Saving, Ownership, Governance, Settlement.
 This file states every link on one path of the complete production core

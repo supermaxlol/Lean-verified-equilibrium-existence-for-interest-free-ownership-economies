@@ -14,6 +14,8 @@ import EndogenousComputeSubscriptions
 /-!
 # Compute audit budget equilibrium (Stage 1220)
 
+**Status: PARTIAL.**
+
 Stage 1143 priced deterrence for one false job and Stage 1053 priced
 deterring every claim, but neither allocated an audit budget across many
 jobs nor financed it. This stage joins the two: the budget that deters

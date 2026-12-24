@@ -18,6 +18,8 @@ import GovernedEconomyFinite
 /-!
 # Stochastic capstone: general CRRA under shocks (Stage 1284)
 
+**Status: PARTIAL.**
+
 Milestone 6 assembly. Stages 1277–1283 proved, in order: the
 fixed-point interface (1277); finite-state CRRA equilibrium existence
 from choices on a truncated state-price domain (1278); the Wave A

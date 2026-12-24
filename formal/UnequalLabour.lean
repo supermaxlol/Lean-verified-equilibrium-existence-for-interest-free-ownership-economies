@@ -9,6 +9,8 @@ import WageGrant
 /-!
 # Wages with unequal labour (Stage 925)
 
+**Status: PROVED.**
+
 Stage 921 split one unit of labour equally. Here household `i` supplies `ℓ_i > 0`, with
 `Σ ℓ_i = 1`, and earns `ℓ_i w(K)`.
 

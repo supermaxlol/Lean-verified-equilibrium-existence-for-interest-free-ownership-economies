@@ -11,6 +11,8 @@ import AmendmentBackwardInduction
 /-!
 # Endogenous access (Stage 1268)
 
+**Status: PARTIAL.**
+
 Access rules are chosen inside the governance loop, by the same
 finite-menu, agenda-and-decisive-coalition method as the rest of
 Milestone 3, and the access successor is preference-based. This

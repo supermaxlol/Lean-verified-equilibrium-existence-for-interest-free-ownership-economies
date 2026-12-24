@@ -9,6 +9,8 @@ import ESCBookBudgetDynamics
 /-!
 # Stage 1342: EconomicEventRecognition
 
+**Status: PARTIAL.**
+
 Closure target 1342 is a **covered** target: economic event
 recognition is already established by the landed ESC work, and this
 stage cites and composes it rather than rebuilding it. The only new

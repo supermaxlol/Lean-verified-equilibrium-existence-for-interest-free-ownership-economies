@@ -3,6 +3,8 @@ import Mathlib
 /-!
 Stage 250 (Study A): initial ownership and distribution.
 
+**Status: PARTIAL.**
+
 Households `h : H` hold labour income `L h` and ownership share `θ h` of a firm with
 profit `π`.  Demand is taken in the Cobb–Douglas (identical, homothetic) form
 `x h s = α s * w h / p s`.  Results:

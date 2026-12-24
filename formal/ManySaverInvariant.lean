@@ -11,6 +11,8 @@ import ManySaverUnique
 /-!
 # Many savers: the simplex is invariant and the map's fixed point is the split of 967–969 (Stage 985)
 
+**Status: PROVED.**
+
 Setting of Stage 984, with fixed saving fractions `κ_i > 0`, `γ ≥ 0` and `0 ≤ λ ≤ 1`. The share
 path is `x_{t+1} = stepK γ λ κ x_t` (`path`).
 

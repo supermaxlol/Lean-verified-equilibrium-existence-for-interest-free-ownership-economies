@@ -11,6 +11,8 @@ import ComputeIndustryGE
 /-!
 # Net output after compute costs (Stage 1168)
 
+**Status: PARTIAL.**
+
 Stage 1147 carried the resource cost of running compute, `(1 - λ) M_t`,
 explicitly *not* deducted from goods output. Stage 1167 made compute a
 productive input, so gross output `Y = A * K ^ α * L ^ (1 - α - γ) * C ^ γ`

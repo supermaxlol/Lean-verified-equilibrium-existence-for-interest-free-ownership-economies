@@ -10,6 +10,8 @@ import VotedOwnership
 /-!
 # Wage-only households: labour weights derived (Stage 957)
 
+**Status: PROVED.**
+
 Stages 925 and 944 took labour weights `ℓ i` as given. Using the choice of Stage 953, a household
 with no non-labour income works `1 / (1 + φ_i)`, at any wage.
 

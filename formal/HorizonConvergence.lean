@@ -9,6 +9,8 @@ import StationaryOwnershipEquilibrium
 /-!
 # Finite horizons converge to the stationary plan (Stage 886)
 
+**Status: PARTIAL.**
+
 Stage 878 found a stationary ownership equilibrium at prices with `β R = 1`. Stage 874 found
 equilibria with a finite horizon. This stage asks whether long finite horizons approach the
 stationary paths. It answers at the household level, at the Stage 878 prices.

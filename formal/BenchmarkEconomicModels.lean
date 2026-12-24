@@ -13,6 +13,8 @@ import InterestFreeImplementation
 /-!
 # Benchmark economic models (Stage 1359)
 
+**Status: PARTIAL.**
+
 The closure map records this stage as new: no matched-assumption comparison against the
 standard benchmark families -- general equilibrium, Ramsey, overlapping generations,
 incomplete markets -- existed in the repository. This stage builds that comparison on

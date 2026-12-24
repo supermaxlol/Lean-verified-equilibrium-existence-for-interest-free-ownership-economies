@@ -10,6 +10,8 @@ import EnergyAllocation
 /-!
 # Externalities and common resources (Stage 1399)
 
+**Status: PARTIAL.**
+
 Roadmap 1367--1416, Milestone 17 (1397--1401), Stage 1399: pollution,
 congestion, common-property resources and externality internalisation.
 The landed base already has the pieces separately: a flat levy funding

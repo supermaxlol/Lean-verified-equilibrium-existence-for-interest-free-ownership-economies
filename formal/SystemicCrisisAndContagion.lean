@@ -10,6 +10,8 @@ import SolvencyByConstruction
 /-!
 # Systemic crisis and contagion (Stage 1394)
 
+**Status: PARTIAL.**
+
 Roadmap 1367--1416, Milestone 16 (1392--1396), Stage 1394: financial
 distress, supply-chain failures, liquidity crises and systemic propagation.
 The landed base already has the one-link contagion condition -- a downstream

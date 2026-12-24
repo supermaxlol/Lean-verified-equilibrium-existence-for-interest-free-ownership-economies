@@ -8,6 +8,8 @@ import CompleteLoopSurprise
 /-!
 # Planning again after a shock nobody forecast
 
+**Status: PROVED.**
+
 `CompleteLoopSurprise` says when the institution survives a bill that is on
 nobody's list. The households gave it no chance, so their plans say nothing
 about it. Here they plan again, from the capital, the compute capacity, the

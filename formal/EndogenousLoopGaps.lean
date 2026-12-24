@@ -8,6 +8,8 @@ import EndogenousLoopClosure
 /-!
 # The loop theorem's open gaps (loop closure, second form, PARTIAL)
 
+**Status: PARTIAL.**
+
 This file works on the two open gaps of
 `EndogenousLoopClosure.endogenous_loop_closes_PARTIAL`, the dated
 price gap `DatedPriceSlack` and the stock settlement gap

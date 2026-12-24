@@ -9,6 +9,8 @@ import ForwardVoting
 /-!
 # Strategic voters gain nothing from voting strategically (Stage 890)
 
+**Status: PROVED.**
+
 Stage 883 compared constant plans. A strategic voter might instead vote today to steer
 tomorrow's vote. Here we prove that this channel is closed, and that today's best vote does not
 depend on what the voter expects later.

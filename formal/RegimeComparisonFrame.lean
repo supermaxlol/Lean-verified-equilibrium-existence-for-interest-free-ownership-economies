@@ -12,6 +12,8 @@ import OwnershipShareMap
 /-!
 # Regime comparison frame (Stage 1293)
 
+**Status: PARTIAL.**
+
 Milestone 8 compares one restricted economy with interest-bearing
 debt banned (R0) and allowed (R1). Stage 1291 added the contract
 type and Stage 1292 the regime overlay: one `DebtTerms` toggle

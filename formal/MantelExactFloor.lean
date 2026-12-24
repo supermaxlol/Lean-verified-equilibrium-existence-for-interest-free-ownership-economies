@@ -3,6 +3,8 @@ import Mathlib
 /-!
 Stage 337 (extends stages 332–333): consumer-specific endowment floors.
 
+**Status: PROVED.**
+
 Stage 333 asked every endowment coordinate to be at least the uniform bound `Mbd p Z`. That is
 more than the construction uses. Only nonnegative consumption is needed, so the floor that
 matters is `e_i s ≥ −mx_i(p_k) s` for every price `k`.

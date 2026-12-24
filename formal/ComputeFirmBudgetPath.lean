@@ -12,6 +12,8 @@ import GridCapacityInvestment
 /-!
 # The compute firm budget path (Stage 1149)
 
+**Status: PARTIAL.**
+
 Stages 1126, 1140 and 1141 each covered a fragment of the compute firm's money account:
 one date's cash flow after a replacement reserve (1126), financeability from an opaque
 dated net-cash list (1140), identical replacement cycles with constant rent (1141). Stage

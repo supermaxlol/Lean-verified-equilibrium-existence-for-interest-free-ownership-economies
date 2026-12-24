@@ -3,6 +3,8 @@ import IncompleteMarketsExistence
 
 /-! Stage 426: CRRA households in the stage-414 multi-issue equilibrium.
 
+**Status: PROVED.**
+
 Stage 414 proved existence of a joint equilibrium of several issues (Brouwer) under three
 conditions on aggregate demand: continuity, a spending bound, and excess demand at the lowest
 price. Stage 425 proved uniqueness for separable demand, including CRRA saving demand, but used

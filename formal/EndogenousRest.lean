@@ -4,6 +4,8 @@ import Mathlib
 /-!
 # Stage 365: a long-run distribution with wealth-dependent patience and access
 
+**Status: PROVED.**
+
 Continues stages 356, 363 and 364 (definitions restated). Ownership shares `x` lie in the simplex.
 Each period a household keeps the saved part of its ownership, `post h = s h x h / B` with
 `B = ∑ s k x k`, and new units are issued at rate `g`: a fraction `σ` equally (`c` each,

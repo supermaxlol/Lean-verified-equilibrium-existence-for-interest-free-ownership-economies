@@ -4,6 +4,8 @@ import Mathlib
 Stage 307: the 306 bound comes from compactness, continuity is derived, and the result holds on
 Debreu's exact domain `S_ε` (`mantel_compact`, `Seps_compact`, `mantel_debreu`).
 
+**Status: PARTIAL.**
+
 Built on stage 306: Mantel/Debreu on a continuum of prices with unique demand.
 
 Same setting as stage 302 (prices on `S_ε`, bounded `Z` with Walras' law, Debreu's

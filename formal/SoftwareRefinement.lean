@@ -10,6 +10,8 @@ import GovernanceComparison
 /-!
 # A refinement proof for a software implementation (Stage 1097)
 
+**Status: PROVED.**
+
 The priority waterfall of Stage 1067 is a specification. Here a tail-recursive implementation,
 the kind a program would run, is proved to compute exactly the same payments. A rational-number
 implementation of the mixed payout rule of Stage 1088 is proved to agree with the real-number

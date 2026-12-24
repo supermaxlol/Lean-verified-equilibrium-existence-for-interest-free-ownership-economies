@@ -11,6 +11,8 @@ import DepreciationGolden
 /-!
 # How output is split between the holder and the others (Stage 928)
 
+**Status: PROVED.**
+
 In the stationary state of Stages 917 and 921 (no depreciation), the capital holder consumes its
 capital income `(R* - 1) K*` plus a wage share, and every other household consumes a wage share.
 This stage computes the split.

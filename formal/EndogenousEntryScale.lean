@@ -3,6 +3,8 @@ import DynamicIntegratedEconomy
 /-!
 # Stage 854: Endogenous enterprise entry, exit, and investment scale inside the integrated economy
 
+**Status: PROVED.**
+
 Stage 846 (`IntegratedOwnershipEconomy`) allows arbitrary compact convex production sets `Y j` with
 `0 ∈ Y j`, but did not characterise endogenous entry/exit thresholds, interior optimal scale, or the
 non-convex fixed-cost boundary. Here we embed decreasing-returns scale technologies directly into

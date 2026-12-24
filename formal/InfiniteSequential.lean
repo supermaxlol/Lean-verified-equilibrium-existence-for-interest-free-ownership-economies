@@ -2,6 +2,8 @@ import SequentialEconomy
 
 /-! Stage 843: an infinite horizon with a budget at every date.
 
+**Status: PROVED.**
+
 Time is an infinite sequence of periods `k = 0, 1, 2, …`. Each period is a finite sequential economy of stage 840:
 it has its own dates `d ∈ D` (so production can take inputs at early dates of the period and deliver outputs at
 later ones), its own goods, technologies, endowments and capital-call bounds, all of which may change from period to

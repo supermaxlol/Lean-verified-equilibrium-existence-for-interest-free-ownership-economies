@@ -125,6 +125,8 @@ state-contingent versus fixed payoff, and all three NEGATIVEs.
 re-derived. Neighbouring Milestone 14 stages are drafted in parallel, prose-cited only, not
 imported.
 
+**Status: PARTIAL.**
+
 **Composition OPEN.** The imported legs in `cited_intermediation_legs_beside_headline` are stated beside
 the headline and are not used in its proof. Joining those legs into
 the headline at shared objects is OPEN. The headline stands as a

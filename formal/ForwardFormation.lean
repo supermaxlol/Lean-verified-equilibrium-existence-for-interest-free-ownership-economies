@@ -4,6 +4,8 @@ import EffortFixedPoint
 /-! Stage 795: forward-looking formation. Buyers at date 0 price every later per-unit payout of the cycle,
 and the valuation is an infinite-horizon fixed point.
 
+**Status: PARTIAL.**
+
 In 399/404 and 794 a formation unit pays only its date-1 output. Here a unit also carries the claim to every later
 per-unit payout of the cycle (reserve income, dividends, whatever the cycle pays per unit at dates `t ≥ 1`). Its
 state-contingent value at date 1 is `V s`: the discounted sum of those payouts. Buyers value a unit at formation by

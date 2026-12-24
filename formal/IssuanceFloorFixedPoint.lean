@@ -17,6 +17,8 @@ import FixedPointTheorems.brouwer
 /-!
 # Issuance floor fixed point (Stage 1285)
 
+**Status: PARTIAL.**
+
 The roadmap sentence for this stage was: interior stationary shares
 exist iff the issuance floor binds all types. That sentence is false
 as literally stated, and this stage proves the corrected version.

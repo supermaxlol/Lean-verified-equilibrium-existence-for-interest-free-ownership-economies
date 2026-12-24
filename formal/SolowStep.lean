@@ -8,6 +8,8 @@ import Mathlib
 /-!
 # Partial depreciation: the one-step map (Stage 951)
 
+**Status: PROVED.**
+
 Stages 945 to 948 needed full depreciation. Here `0 < δ ≤ 1`. Reinvest a fixed share `s` of
 output:
 

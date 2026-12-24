@@ -12,6 +12,8 @@ import CRRAMultiplicity
 /-!
 # Stochastic endogenous equilibrium (Stage 1336)
 
+**Status: PARTIAL.**
+
 Milestone 4 (stochastic closure), target 1336. The base is three capstone
 assemblies that do not yet share one economy: Stage 1196
 (`StochasticProductiveComputeGE`, restricted log worker-owner economy under

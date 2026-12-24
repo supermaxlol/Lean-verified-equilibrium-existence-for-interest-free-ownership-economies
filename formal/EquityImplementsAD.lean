@@ -3,6 +3,8 @@ import Mathlib
 /-!
 Stage 266: with log utility, the complete-markets equilibrium is pure ownership.
 
+**Status: PROVED.**
+
 States `S` with probabilities `π`, aggregate output `Y s > 0`, households `I` with
 endowments `ω i` summing to `Y` and expected log utility.  At state prices `π s / Y s`
 each household's optimal contingent consumption is `w i * Y s`, a fixed share `w i` of

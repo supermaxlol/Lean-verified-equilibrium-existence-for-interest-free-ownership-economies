@@ -3,6 +3,8 @@ import Mathlib
 /-!
 Stage 304: pooling (takaful) for interest-free lending.
 
+**Status: PROVED.**
+
 `N` borrowers on a finite probability space; `L i ω` is borrower `i`'s shortfall (what an
 interest-free lender loses on it).  A mutual fund collects a contribution per member and pays
 the average shortfall.

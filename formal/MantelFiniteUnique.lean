@@ -3,6 +3,8 @@ import Mathlib
 /-!
 Stage 326: stage 296 with unique demand.
 
+**Status: PROVED.**
+
 Copy of stage 296 (`MantelFinite`) extended so that each consumer's assigned net trade is the
 unique maximiser of a continuous, concave, strictly monotone utility on its budget set
 (`afriat_unique`, `mantel_finite_unique`). The Afriat utility is built from strict

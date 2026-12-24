@@ -12,6 +12,8 @@ import HouseholdOptimalityBinding
 /-!
 # Infinite-horizon joint limit (Stage 1648)
 
+**Status: PARTIAL.**
+
 Roadmap Joint Endogenous Equilibrium 1617--1666, Stage 1648:
 `InfiniteHorizonJointLimit`. Integrated stage; integrated into
 the formal library and integrated. Classified COMPOSE by the

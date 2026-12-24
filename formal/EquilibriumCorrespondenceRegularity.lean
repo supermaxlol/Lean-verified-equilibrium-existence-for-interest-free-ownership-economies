@@ -11,6 +11,8 @@ import FixedPointTheorems.kakutani
 /-!
 # Equilibrium correspondence regularity (Stage 1325)
 
+**Status: PARTIAL.**
+
 Milestone 2 of the closure programme (1322--1326). Stages 1239--1241
 proved regularity leg by leg: dispatch and supply are nonempty,
 convex-valued and closed-graph; firm demand, log household demand

@@ -14,6 +14,8 @@ import CorrelatedComputeShockLaw
 /-!
 # Compute reserve optimisation (Stage 1199)
 
+**Status: PARTIAL.**
+
 Stage 1192 sized reserves by feasibility under three quantifiers: pathwise,
 stationary-law, in expectation. Feasibility is not optimality. A reserve held
 against compute losses (replacement shortfall, obsolescence jumps, dispatch

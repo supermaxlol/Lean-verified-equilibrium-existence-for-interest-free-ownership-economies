@@ -12,6 +12,8 @@ import IntegratedNetwork
 /-!
 # A unified event-driven economy (Stage 1100)
 
+**Status: PARTIAL.**
+
 One setting with two layers. The institutional layer is the chain of Stages 1060-1069: a
 history of events, an admission rule, a book of contracts and a dispute state. The productive
 layer is the network economy of Stage 1079: input coefficients, an ownership margin, wages and

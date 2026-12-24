@@ -7,6 +7,8 @@ Authors: Shehzad Ahmed
 /-!
 # Reproducible economic experiments (Stage 1361)
 
+**Status: PARTIAL.**
+
 Milestone 9 (robustness and empirical) closes here. Stages
 1095, 1096 and 1098 kept data and simulation on a side branch
 outside the theorem library, and the Stage 1099 boundary keeps

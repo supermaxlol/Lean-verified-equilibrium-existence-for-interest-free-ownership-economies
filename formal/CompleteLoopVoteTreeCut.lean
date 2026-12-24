@@ -12,6 +12,8 @@ import CompleteLoopTreeGain
 /-!
 # Vote equilibria with no last date
 
+**Status: PROVED.**
+
 The voting economy of `CompleteLoopVoteTree` on the infinite tree of shock
 histories (`VInf`), and the existence of its vote equilibria. The equilibrium
 with no last date (`VInf.VoteEq`) says at every node what

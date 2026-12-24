@@ -3,6 +3,8 @@ import Mathlib
 /-!
 Stage 303: the price of profit sharing under costly verification (builds on stage 301).
 
+**Status: PROVED.**
+
 New results at the end: total surplus splits between lender and borrower; debt beats
 full-audit profit sharing by exactly `c * P(no default)`; and truthful profit sharing must
 verify every state whose output is below the top unverified level.

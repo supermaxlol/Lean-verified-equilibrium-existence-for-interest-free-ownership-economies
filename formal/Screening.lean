@@ -3,6 +3,8 @@ import Mathlib
 /-!
 Stage 314: Stiglitz–Weiss screening without interest.
 
+**Status: PROVED.**
+
 Borrower types share a mean output `μ` but differ in risk.  Each type `t` has a distribution
 `π t` over finitely many states with output `y`.  A safe type has output `μ` for sure.
 

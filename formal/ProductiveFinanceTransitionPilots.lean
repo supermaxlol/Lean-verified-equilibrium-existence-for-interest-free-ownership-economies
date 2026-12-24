@@ -10,6 +10,8 @@ import DynamicSettlement
 /-!
 # Productive finance transition pilots (Stage 1415)
 
+**Status: PARTIAL.**
+
 Roadmap 1367--1416, Milestone 20 (1412--1416), Stage 1415: design
 practical pilots for productive asset finance, shared ownership and
 institutional settlement. The landed base already has the pieces

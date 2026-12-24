@@ -13,6 +13,8 @@ import EndogenousIncomeExpenditureSaving
 /-!
 # Household optimality binding (Stage 1318)
 
+**Status: PARTIAL.**
+
 Milestone 1 of the closure programme, second stage. The base
 already has the household pieces as separate results at separate
 tuples: Stage 1240 household, portfolio and saving best-response

@@ -8,6 +8,8 @@ import EndogenousReproducingEconomy
 /-!
 # End-to-end economic case study (Stage 1365)
 
+**Status: PARTIAL.**
+
 Milestone 10, architecture and release. The closure map records
 this target as partial: the Stage 1186, 1256 and 1290 worked
 examples and the Stage 1290 joint witness exist, and the gap is

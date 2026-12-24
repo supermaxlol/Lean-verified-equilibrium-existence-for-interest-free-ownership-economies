@@ -4,6 +4,8 @@ import Mathlib
 # Stage 382: incomplete markets with one good per state: continuity of demand and the
 # reduction of equilibrium to clearing of payoffs
 
+**Status: PARTIAL.**
+
 SCOPE: ONE GOOD PER STATE. Everything here is for a single consumption good in each state, so
 asset payoffs are real and do not depend on spot prices. With several goods per state,
 equilibrium in incomplete markets with real assets can fail to exist (Hart 1975); nothing in

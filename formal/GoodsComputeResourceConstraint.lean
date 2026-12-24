@@ -13,6 +13,8 @@ import FirmOptimalComputeDemand
 /-!
 # Goods–compute resource constraint (Stage 1171)
 
+**Status: PARTIAL.**
+
 Stage 1146 stated its own gap: compute was a consumption good, and "the
 resource cost of compute inputs is not taken out of goods output". Stage 1167
 made compute a productive input, `Y = A * K ^ α * L ^ (1 - α - γ) * C ^ γ`,

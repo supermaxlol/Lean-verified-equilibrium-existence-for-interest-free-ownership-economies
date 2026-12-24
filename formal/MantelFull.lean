@@ -3,6 +3,8 @@ import Mathlib
 /-!
 Stage 302: Mantel/Debreu on a continuum of prices.
 
+**Status: PARTIAL.**
+
 Prices live on a set `P` of unit vectors with every coordinate at least `ε > 0` (the whole
 compact set `S_ε`, not finitely many prices).  `Z` is any bounded function on `P` with
 Walras' law.  Following Debreu (1974):

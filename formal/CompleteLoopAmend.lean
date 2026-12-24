@@ -8,6 +8,8 @@ import CompleteLoopVoteTight
 /-!
 # Levy rules that people rewrite
 
+**Status: PROVED.**
+
 The size of the levy has been a rule given from outside. Here people may
 replace the rule while the economy runs. A procedure decides at every history
 which rule is in force next. It may be any procedure at all, a vote, a

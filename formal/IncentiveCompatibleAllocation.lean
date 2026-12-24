@@ -10,6 +10,8 @@ import Screening
 /-!
 # Incentive-compatible allocation (Stage 1389)
 
+**Status: PARTIAL.**
+
 Roadmap 1367--1416, Milestone 15 (1387--1391), Stage 1389: allocation mechanisms that
 account for private information and strategic behaviour. The landed base already proves
 dominant-strategy incentive compatibility and ex-post individual rationality for the

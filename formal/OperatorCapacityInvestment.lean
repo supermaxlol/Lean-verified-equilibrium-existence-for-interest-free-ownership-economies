@@ -8,6 +8,8 @@ import ComputeInvestment
 /-!
 # Operator capacity investment (Stage 1161)
 
+**Status: PARTIAL.**
+
 Every stage so far supplies capacity: Stage 1153/1154 take `cap j` as given,
 Stage 1155 takes the additions allocation as a supplied policy, and
 Stage 1135/1160 price capacity nobody chose. Stage 1125 chose hardware for

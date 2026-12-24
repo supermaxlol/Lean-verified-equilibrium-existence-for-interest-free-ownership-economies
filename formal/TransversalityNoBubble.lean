@@ -12,6 +12,8 @@ import EndogenousIncomeExpenditureSaving
 /-!
 # Transversality and no bubble (Stage 1272)
 
+**Status: PARTIAL.**
+
 On a Stage 1271 infinite path, household transversality is
 **derived** from bounded positions, not assumed — the contrast
 is Stage 980/297's successors `RamseySufficient.optimal` and

@@ -8,6 +8,8 @@ import CompleteLoopRepairSurge
 /-!
 # Surges that pass, and what a reserve buys
 
+**Status: PROVED.**
+
 `CompleteLoopRepairSurge` covers surges in costs that last. Their number has to
 be bounded, so they have no place on a tree with no last date. Here a surge
 raises the cost of one date only. It is an extra bill on that date, and the

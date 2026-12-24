@@ -11,6 +11,8 @@ import WageGrant
 /-!
 # Labour, wages and capital at the stationary state, solved together (Stage 966)
 
+**Status: PROVED.**
+
 Output is `Y = A K^α L^(1-α)`. Write `k = K / L` for capital per unit of labour.
 
 * `scale`: `A (k L)^α L^(1-α) = L · A k^α`. Output per unit of labour depends only on `k`.

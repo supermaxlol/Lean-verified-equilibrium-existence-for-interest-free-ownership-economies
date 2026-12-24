@@ -11,6 +11,8 @@ import ComputeReplacementPolicy
 /-!
 # Stationary productive-compute path (Stage 1175)
 
+**Status: PARTIAL.**
+
 Stage 1174 cleared goods, labour and compute at one date, conditional
 on household compute spending agreeing with derived firm demand,
 `Mh = γ * Y`. This stage closes that equation across dates: a positive

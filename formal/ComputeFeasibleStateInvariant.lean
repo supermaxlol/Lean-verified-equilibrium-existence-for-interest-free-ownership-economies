@@ -21,6 +21,8 @@ import ConstrainedShares
 /-!
 # Feasible state invariant (Stage 1238)
 
+**Status: PARTIAL.**
+
 Stage 1237 fixed the joined economy's state and transition relation.
 This stage carves the feasible set out of that state, proves it
 invariant under `Step` at stated selection bounds, and proves the

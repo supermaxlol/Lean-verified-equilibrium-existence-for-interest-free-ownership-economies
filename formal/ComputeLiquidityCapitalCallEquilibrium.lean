@@ -27,6 +27,8 @@ import ComputeEquityIssueClearing
 /-!
 # Compute liquidity and capital-call equilibrium (Stage 1211)
 
+**Status: PARTIAL.**
+
 Through Stage 1210 the compute enterprise can be subscribed (Stage 1207),
 valued risk-adjusted (Stage 1210), reserved against (Stage 1199) and pooled
 (Stage 1198), but a dated cash need — upkeep, replacement, a shortfall state —

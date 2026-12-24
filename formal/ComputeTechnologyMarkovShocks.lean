@@ -15,6 +15,8 @@ import ComputeAugmentedProduction
 /-!
 # Compute technology Markov shocks (Stage 1188)
 
+**Status: PARTIAL.**
+
 Wave 5 puts the Stage 1186 reproducing economy under finite-state Markov
 shocks. Stage 1187 made compute demand a Markov process; this stage is the
 supply leg. Technology is state-contingent: productivity `A s`, and the

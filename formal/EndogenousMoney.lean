@@ -4,6 +4,8 @@ import Mathlib
 # Stage 377: a growing money supply, its welfare cost, and a money supply that responds to
 # real balances
 
+**Status: PROVED.**
+
 Stage 369 treated a fixed stock of fiat money in the stationary overlapping-generations
 economy. This file lets the money stock grow, `M (t + 1) = (1 + μ) M t` with `μ > −1`, the new
 money being handed out lump-sum to the old, and then lets the growth rate respond to the state

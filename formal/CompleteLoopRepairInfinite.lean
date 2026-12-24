@@ -9,6 +9,8 @@ import CompleteLoopTreeProductionInfinite
 /-!
 # The milestone chain under real uncertainty, with no last date
 
+**Status: PROVED.**
+
 `CompleteLoopRepairEquilibrium` has the chain on trees of every finite
 length. Here the tree has no last date. The households are the core's own,
 with CRRA utility. They cannot borrow, and they plan for the chance that a

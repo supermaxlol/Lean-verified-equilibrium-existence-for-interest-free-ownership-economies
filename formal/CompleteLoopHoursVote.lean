@@ -9,6 +9,8 @@ import CompleteLoopVoteBallot
 /-!
 # The vote on who pays the levy, when the levy lowers hours
 
+**Status: PROVED.**
+
 At each date households vote on the split `s` of the levy `lam`: the part
 `s lam` is charged on capital income and `(1-s) lam` on wages. In
 `CompleteLoopVoteBallot` output does not react to the split. Here households

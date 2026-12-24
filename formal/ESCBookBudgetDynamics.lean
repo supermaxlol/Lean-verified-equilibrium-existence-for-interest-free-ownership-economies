@@ -17,6 +17,8 @@ import ComputeEventStateContracts
 /-!
 # ESC book and budget dynamics (Stage 1252)
 
+**Status: PARTIAL.**
+
 Stages 1237–1246 carry the Stage 1149 budget and the Stage B1 book as
 whole-path objects inside the state, persisted unchanged by `Step`,
 with solvency pre-assumed as a feasibility clause. That is the frozen

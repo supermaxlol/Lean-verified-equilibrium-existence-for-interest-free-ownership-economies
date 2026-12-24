@@ -4,6 +4,8 @@ import Mathlib
 Stage 289: the Lucas tree with general CRRA utility, the price derived by contraction,
 and optimality of holding the tree against every history-dependent plan.
 
+**Status: PARTIAL.**
+
 Felicity `u c = c ^ p / p` with `p < 1`, `p ≠ 0` (relative risk aversion `1 - p`).
 Markov output `Y s > 0`, transition weights `π s s'`, discount `0 < β < 1`.
 

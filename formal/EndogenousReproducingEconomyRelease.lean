@@ -9,6 +9,8 @@ import InfiniteCapstone
 /-!
 # Endogenous reproducing economy release (Stage 1366)
 
+**Status: PARTIAL.**
+
 Milestone 10, architecture and release; the capstone target of
 the closure programme 1317–1366. The closure map records this
 target as new: release machinery exists (squash, pages, a notes

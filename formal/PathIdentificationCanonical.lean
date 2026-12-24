@@ -15,6 +15,8 @@ import CanonicalJointTuple
 /-!
 # Path identification on the canonical tuple (Stage 1772)
 
+**Status: PARTIAL.**
+
 Integrated in v2.34. This stage attacks the
 second half of residual 1 of `RESIDUAL_FEASIBILITY_AUDIT.md`:
 identifying the Stage 1038 non-stationary path, the Stage 1117

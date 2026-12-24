@@ -10,6 +10,8 @@ import InterestFreeImplementation
 /-!
 # Debt-independent monetary equilibrium (Stage 1381)
 
+**Status: PARTIAL.**
+
 Roadmap 1367--1416, Stage 1381: conditions under which monetary exchange, liquidity
 and investment coordination work without relying on interest-bearing debt as the
 universal pricing primitive. Three objects are kept apart throughout, as the roadmap

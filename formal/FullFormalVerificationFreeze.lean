@@ -8,6 +8,8 @@ import CertifiedAlgorithms
 /-!
 # Full formal verification freeze (Stage 1364)
 
+**Status: PARTIAL.**
+
 Milestone 10, architecture and release. The closure map records
 this target as partial: `verify_release` and `check_build_log`
 exist as scripts, the verification manifest stops at Stage 1146,

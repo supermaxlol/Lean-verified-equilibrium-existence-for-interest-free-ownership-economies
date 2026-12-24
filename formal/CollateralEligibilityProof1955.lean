@@ -9,6 +9,8 @@ import PredicateEligibilityProof1899
 /-!
 # Stage 1955 — CollateralEligibilityProof1955 (PARTIAL)
 
+**Status: PARTIAL.**
+
 Plan confirmation (FULL_PLAN_1881_1960, Wave X 1953-1960, read in full):
 1953 asset provenance credential; 1954 private ownership; 1955 collateral;
 1956 income/capacity; 1957 versioned contract compliance with Shariah scope

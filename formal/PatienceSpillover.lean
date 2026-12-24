@@ -10,6 +10,8 @@ import WageGrant
 /-!
 # A more patient holder raises everyone's wage (Stage 932)
 
+**Status: PROVED.**
+
 In the stationary state of Stages 917 and 921 the capital stock is set by the patience `b` of the
 most patient household. This stage compares two economies that differ only in `b`.
 

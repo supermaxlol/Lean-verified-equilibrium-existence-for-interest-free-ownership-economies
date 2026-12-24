@@ -10,6 +10,8 @@ import ImportedCapital
 /-!
 # Cross-border ownership and settlement (Stage 1404)
 
+**Status: PARTIAL.**
+
 Roadmap 1367--1416, Milestone 18 (1402--1406), Stage 1404: international
 ownership claims, investment flows, settlement and repatriation. The landed
 base already has the pieces separately: a distribution rule pays out exactly

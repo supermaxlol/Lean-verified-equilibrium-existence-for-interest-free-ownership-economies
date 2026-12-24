@@ -22,6 +22,8 @@ import VotingPower
 /-!
 # Contracts and governance as a correspondence (Stage 1241)
 
+**Status: PARTIAL.**
+
 Wave 10 builds the existence argument for a finite-horizon compute
 equilibrium out of best-response correspondences: operators
 (Stage 1239), households (Stage 1240). This stage is the third

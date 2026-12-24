@@ -3,6 +3,8 @@ import Mathlib
 /-!
 Stage 334 (extends stage 330): Debreu's consumer with price-dependent weights.
 
+**Status: PARTIAL.**
+
 Debreu's consumer with weight `w q > 0` trades `x q = w q · (e_k − q_k q)` at unit price `q`.
 
 * `debreu_variable_weight` — if the weight is relatively Lipschitz with a small constant,

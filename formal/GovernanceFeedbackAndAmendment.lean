@@ -16,6 +16,8 @@ import ComputeFeasibleStateInvariant
 /-!
 # Governance feedback and amendment (Stage 1253)
 
+**Status: PARTIAL.**
+
 Stages 1227–1236 endogenised rule-setting one gate at a time, and
 Stage 1241 collected the reachable successors into a correspondence.
 But in the joined economy of Stages 1237–1246 governance is still

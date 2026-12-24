@@ -3,6 +3,8 @@ import Mathlib
 /-!
 Stage 297: transversality derived from position limits.
 
+**Status: PROVED.**
+
 Stage 293 assumed that the terminal term vanishes.  Here it is derived: if every portfolio is
 bounded (a position limit, which rules out Ponzi debt rollover), the terminal term is at most
 `β ^ n * K`, so it tends to zero, and holding the tree beats the plan with no extra assumption.

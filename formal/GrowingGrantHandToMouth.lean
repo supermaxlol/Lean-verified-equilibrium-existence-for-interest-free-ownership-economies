@@ -9,6 +9,8 @@ import ConstrainedEuler
 /-!
 # Hand-to-mouth under growing grants (Stage 913)
 
+**Status: PROVED.**
+
 In the issuance economy the equal part of new shares grows with the stock, so a household's
 grant can grow over time. This stage takes grants `g_t = y (1 + γ)^t` with `y > 0`, `γ ≥ 0`.
 

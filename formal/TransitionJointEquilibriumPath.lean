@@ -10,6 +10,8 @@ import TransitionDividendLabour
 /-!
 # Transition joint equilibrium path (Stage 1650)
 
+**Status: PARTIAL.**
+
 Roadmap Joint Endogenous Equilibrium 1617--1666, Milestone 44,
 Stage 1650: `TransitionJointEquilibriumPath`. Integrated stage; not
 integrated into the formal library. Classified

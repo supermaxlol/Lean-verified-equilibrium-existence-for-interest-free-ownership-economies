@@ -9,6 +9,8 @@ import ManySaverConverge
 /-!
 # Many savers: where convergence to one split fails (Stage 989)
 
+**Status: PROVED.**
+
 Stage 988 needs new issuance (`γ > 0`) and an equal part of it (`λ < 1`). Here is what fails
 without them. Write `e_k` for the split where household `k` owns everything.
 

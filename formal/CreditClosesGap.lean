@@ -9,6 +9,8 @@ import CashTransferFormula
 /-!
 # Interest-free credit to bidders closes the gap (Stage 900)
 
+**Status: PARTIAL.**
+
 Stage 894 left borrowing to bid open. Here bidders may add an interest-free credit line `B ≥ 0`
 to their cash `C`. The credit is repaid at face value, so it changes nothing else in the model.
 

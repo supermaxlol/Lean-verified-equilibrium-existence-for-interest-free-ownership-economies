@@ -10,6 +10,8 @@ open GEOverlap
 /-!
 Stage 254: production equilibrium with convex-valued demand and supply.
 
+**Status: PARTIAL.**
+
 Wires the set-valued Gale–Nikaido–Debreu engine (`SetValuedGND`) into a production economy whose
 consumer excess demand `Z` and net supply `Y` are correspondences (convex-valued, closed
 graph, values in compact convex sets) linked by the production Walras law.  No strict

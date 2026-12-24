@@ -13,6 +13,8 @@ import FiniteToInfinite
 /-!
 # Viability forever (Stage 1275)
 
+**Status: PARTIAL.**
+
 Stages 1156 and 1204 characterised viability to a finite horizon `T`
 cumulatively, Stage 1246 joined viability to equilibrium and recovery
 at a finite horizon, and Stage 1139 gave the constant-rate

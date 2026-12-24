@@ -2,6 +2,8 @@ import CycleIterate
 
 /-! Stage 406: ownership and governance on the repeated cycle.
 
+**Status: PROVED.**
+
 On the stage-400 path, ownership of enterprise `j` at date `t` is `a0 t i j` with
 `∑ i, a0 t i j = N j`. Three control rules are compared on that ownership state.
 

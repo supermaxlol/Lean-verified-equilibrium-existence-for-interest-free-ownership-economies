@@ -4,6 +4,8 @@ import UncertainRun
 /-! Stage 439: new issuance as a transition of the canonical state, deriving the
 stage-435 share law.
 
+**Status: PROVED.**
+
 Stage 409 fixes the units outstanding `N` in the type of `State`. Here the economy carries its
 current units with it (`GState`: units `N`, their positivity and a `State H J N`). This adds a
 second transition, `issue`. New units `γ N_j` of each enterprise are allocated: a fraction `lam`

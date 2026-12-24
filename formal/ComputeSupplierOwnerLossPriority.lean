@@ -13,6 +13,8 @@ import EquityDebt
 /-!
 # Supplier/owner loss priority (Stage 1214)
 
+**Status: PARTIAL.**
+
 When a compute enterprise's receipts fall short of what it owes, someone is
 not paid in full: operating claimants (suppliers, workers, maintenance),
 the replacement reserve that keeps capacity intact, or the owners. A

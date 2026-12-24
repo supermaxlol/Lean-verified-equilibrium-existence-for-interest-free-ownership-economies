@@ -9,6 +9,8 @@ import GrantSaving
 /-!
 # One resting distribution for any number of households and any patience (Stage 911)
 
+**Status: PROVED.**
+
 Stage 885 proved that the joint saving-and-issuance path has a resting distribution of shares
 (Brouwer). Uniqueness was proved for two households (Stage 888) and for equal patience
 (Stage 893). This stage proves it for any number of households with any patience levels, when

@@ -9,6 +9,8 @@ import HolderFixedPoint
 /-!
 # How the holder's hours respond to workers' hours and to capital income (Stage 974)
 
+**Status: PROVED.**
+
 Setting of Stage 965: wage `w > 0`, capital income per unit of labour `ρ`, leisure weight
 `φ > 0`, worker labour `L_w`. Total labour is `L* = w((1+φ)L_w + 1)/((1+φ)w + φρ)`.
 

@@ -18,6 +18,8 @@ import ComputeSystemViability
 /-!
 # Post-shock compute recovery (Stage 1205)
 
+**Status: PARTIAL.**
+
 Stage 1190 gave a Markov replacement policy and an invariant band for
 compute capital; Stage 1191/1152 gave backlog accounting; Stage 1199
 gave an optimal reserve; Stage 1181 gave ownership concentration under

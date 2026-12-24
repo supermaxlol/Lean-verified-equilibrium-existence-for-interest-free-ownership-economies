@@ -10,6 +10,8 @@ import PathResources
 /-!
 # The transition with wages and one capital holder (Stage 949)
 
+**Status: PROVED.**
+
 Stages 945 to 948 describe a planner. This stage splits income. With `δ = 1` the gross return is
 the marginal product, `R(K) = α A K^(α-1)`. One household holds all capital and earns `R(K) K`.
 Every household earns its wage `ℓ i (1 - α) A K^α`.

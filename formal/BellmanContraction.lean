@@ -3,6 +3,8 @@ import Mathlib
 /-!
 Stage 258: the Bellman equation by contraction mapping.
 
+**Status: PARTIAL.**
+
 Part 1 (finite state space).
 * `blackwell` — Blackwell's sufficient conditions: a monotone, `β`-discounting operator on
   value functions is a `β`-contraction in the sup metric;

@@ -10,6 +10,8 @@ import ModifiedGoldenRule
 /-!
 # The transition path satisfies the household's conditions (Stage 946)
 
+**Status: PROVED.**
+
 Along the path of Stage 945, consumption is `c_t = (1 - α β) A K_t^α`, with `α β < 1`.
 
 * `resources`: `c_t + K_{t+1} = A K_t^α` at every date. With `δ = 1` nothing is left of the old

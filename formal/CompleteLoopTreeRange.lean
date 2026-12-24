@@ -10,6 +10,8 @@ import CompleteLoopComputeRent
 /-!
 # Production on the event tree, with the capital range derived
 
+**Status: PROVED.**
+
 `CompleteLoopTree.tree_equilibrium` gives an equilibrium in which no
 household borrows, but its conditions (`THyp`) ask for bounded returns and
 for income above zero on all of `[0, M]`. No economy with ordinary

@@ -3,6 +3,8 @@ import ClaimsIncentive
 
 /-! Stage 821 : one evidence test sets verification, the penalty, accepted claims and reliability.
 
+**Status: PROVED.**
+
 804 takes the error rates `α`, `β` of the production test as given; 805 takes the verification probability `v` and the
 penalty `k` as given; 806 takes the expected claims `E` as given. Here one test of strictness `σ ∈ [0, 1]` is used for
 everything. The evidence technology (a primitive) is the linear family `α(σ) = a (1 − σ)` (false accept) and

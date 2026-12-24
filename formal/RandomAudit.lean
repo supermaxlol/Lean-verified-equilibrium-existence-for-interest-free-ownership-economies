@@ -3,6 +3,8 @@ import Mathlib
 /-!
 Stage 308: Random audits (Mookherjee–Png) and interest-free contracts.
 
+**Status: PARTIAL.**
+
 Finite states `s` with output `y s`.  The borrower reports `m`, repays `R m`, and the lender audits the
 report with probability `a m`.  A lie that is caught costs the borrower everything (maximal penalty), so
 truth-telling requires `(1 − a m)(y s − R m) ≤ y s − R s` whenever report `m` is affordable in state `s`.

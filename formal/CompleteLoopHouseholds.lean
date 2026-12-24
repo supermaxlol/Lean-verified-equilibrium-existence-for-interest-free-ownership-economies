@@ -8,6 +8,8 @@ import CompleteLoopWorkers
 /-!
 # Patient workers who save: the joint fixed point (reversal 5, second part)
 
+**Status: PROVED.**
+
 `CompleteLoopWorkers` proved that a worker no more patient than every
 owner holds no claims by choice, and that a more patient worker strictly
 gains by saving. This file builds the economy in which such workers do

@@ -21,6 +21,8 @@ import MultiIssueEquilibrium
 /-!
 # Compute investment funding clearing (Stage 1209)
 
+**Status: PARTIAL.**
+
 Stage 1207 cleared the subscription quantity and Stage 1208 priced the
 new issue. This stage joins those legs to investment demand: investment
 actually undertaken is a split of saving plus retained cash satisfying

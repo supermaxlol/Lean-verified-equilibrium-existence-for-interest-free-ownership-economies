@@ -2,6 +2,8 @@ import GovernanceWelfare
 
 /-! Stage 456: how distribution rules change future resources through reinvestment.
 
+**Status: PROVED.**
+
 A total payout `T ≥ 0` is distributed as `d` (`Σ d = T`, `d ≥ 0`). Household `i` reinvests a
 fraction `ρ_i` of its payout in productive issues with gross output `g_i`; its reinvestment
 productivity is `m_i = ρ_i g_i ≥ 0`. Next-period productive resources are `next d = Σ m_i d_i`.

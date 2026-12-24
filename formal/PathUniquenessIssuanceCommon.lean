@@ -3,6 +3,8 @@ import PathUniquenessNoIssuance
 /-!
 # Stage 392: path uniqueness with issuance, common patience, every `γ > 1`
 
+**Status: PARTIAL.**
+
 Stage 389 (`PathUniquenessNoIssuance.lean`) proved uniqueness of the equilibrium path of the
 stage 364 model at every horizon for `g = 0` (no issuance), either with common patience (every
 `γ > 1`) or with heterogeneous patience and `1 < γ < 2`. With issuance (`g > 0`) every case was

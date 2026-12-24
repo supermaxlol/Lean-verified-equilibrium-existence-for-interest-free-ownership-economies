@@ -10,6 +10,8 @@ import OwnershipDistribution
 /-!
 # General productive ownership theory release (Stage 1416)
 
+**Status: PARTIAL.**
+
 Roadmap 1367--1416, Milestone 20 (1412--1416), Stage 1416: publish the
 integrated theory, verified mathematical core, empirical results,
 implementation limitations and independent replication record. This is

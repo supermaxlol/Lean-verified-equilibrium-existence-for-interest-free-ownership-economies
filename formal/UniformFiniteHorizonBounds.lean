@@ -10,6 +10,8 @@ import StochasticCRRAInfinite
 /-!
 # Uniform finite-horizon bounds (Stage 1327)
 
+**Status: PARTIAL.**
+
 Milestone 3, target 1327. Stage 1271 proved that the canonical
 finite-horizon family of the deterministic derived economy is
 coherent under a named selection rule and converges, at each

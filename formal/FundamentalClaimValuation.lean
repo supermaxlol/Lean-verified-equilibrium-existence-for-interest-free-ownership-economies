@@ -11,6 +11,8 @@ open scoped BoundedContinuousFunction
 /-!
 # Fundamental claim valuation (Stage 1329)
 
+**Status: PARTIAL.**
+
 Milestone 3, target 1329. Stage 1272 proved that the ownership
 claim price equals its fundamental value under a *named* pricing
 regime: the per-date equation `FiatNoBubble.Prices` for a type's

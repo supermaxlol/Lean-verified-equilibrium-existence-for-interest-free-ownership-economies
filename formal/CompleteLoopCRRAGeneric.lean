@@ -8,6 +8,8 @@ import CompleteLoopCRRAInfinite
 /-!
 # CRRA owners in equilibrium for any resource function
 
+**Status: PROVED.**
+
 `CompleteLoopCRRAProduction` and `CompleteLoopCRRAInfinite` prove the CRRA
 equilibrium on the production core's resources `res P`. Their proofs use
 only four properties of the resource function: positive, increasing,

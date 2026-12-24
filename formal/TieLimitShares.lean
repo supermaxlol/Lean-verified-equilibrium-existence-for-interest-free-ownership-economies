@@ -9,6 +9,8 @@ import TieConvergence
 /-!
 # Where tied savers end up (Stage 941)
 
+**Status: PROVED.**
+
 On Stage 940's path, with `S` nonempty, `γ > 0` and `λ < 1`:
 
 * `share_identity`: each saver's share is the average saver share plus its average gap to the

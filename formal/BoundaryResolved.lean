@@ -3,6 +3,8 @@ import Mathlib
 /-!
 # Stage 345: the boundary of a closed cap, resolved
 
+**Status: PARTIAL.**
+
 Stage 341 left open whether Debreu's trade is the unique maximiser at boundary prices of a closed
 cap, for trades in the outward cone.  This file settles it for the canonical Afriat utility and
 gives the cure.

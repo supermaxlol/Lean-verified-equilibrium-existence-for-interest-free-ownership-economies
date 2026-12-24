@@ -10,6 +10,8 @@ import SelfReproduction
 /-!
 # Public goods and collective investment (Stage 1397)
 
+**Status: PARTIAL.**
+
 Roadmap 1367--1416, Milestone 17 (1397--1401), Stage 1397, opening the
 public-economics and ecological-constraints milestone: public
 infrastructure, shared productive assets and collective investment

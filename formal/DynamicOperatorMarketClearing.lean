@@ -11,6 +11,8 @@ import ComputeDemandClearing
 /-!
 # Dynamic operator market clearing (Stage 1155)
 
+**Status: PARTIAL.**
+
 Wave 1 built the pieces of a dated operator industry; none of them cleared a
 market across dates. Stage 1147 carries the aggregate compute stock forward
 with derived investment, 1148 registers it operator by operator, 1149 gives

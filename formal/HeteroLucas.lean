@@ -3,6 +3,8 @@ import Mathlib
 /-!
 Stage 299: heterogeneous Lucas economy with debt.
 
+**Status: PARTIAL.**
+
 Households differ in their tree share `θ i` (all share CRRA `0 < p < 1`).  Besides the tree,
 any number of other assets (e.g. one-period debt) trade in zero net supply.  Prices are set by
 the Euler equation at aggregate consumption.  Each household holding its share and not

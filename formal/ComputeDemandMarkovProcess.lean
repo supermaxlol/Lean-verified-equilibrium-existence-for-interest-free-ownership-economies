@@ -13,6 +13,8 @@ import ComputeWorkloadScheduling
 /-!
 # Compute demand as a Markov process (Stage 1187)
 
+**Status: PARTIAL.**
+
 Stages 1169 and 1172 derived compute demand at a single date: households spend the
 share `θ` of expenditure `e` on compute, quantity `θ * e / p` at price `p`
 (Stage 1172 `demand_derived`), and firms spend the share `γ` of output value,

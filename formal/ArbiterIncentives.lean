@@ -2,6 +2,8 @@ import PrimaryCRRAFormation
 
 /-! Stage 418: incentives of whoever decides disputed claims.
 
+**Status: PROVED.**
+
 Stage 413 proved that a dispute process keeps pool accounting sound for *whatever* the arbiter
 decides. This stage asks when the arbiter decides honestly. The arbiter receives a fee `f`
 per case. One side can offer a side payment `b ≥ 0` for a wrong ruling. An audit (an appeal)

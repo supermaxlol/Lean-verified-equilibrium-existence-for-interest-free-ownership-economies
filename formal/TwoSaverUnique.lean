@@ -9,6 +9,8 @@ import TwoSaverSplit
 /-!
 # The two-saver split is unique (Stage 962)
 
+**Status: PROVED.**
+
 Continuing Stage 961. Write `D(x) = κ₁ x + κ₂ (1 - x)` and `c = (1 - λ) γ / 2`.
 
 * `fixed_poly`: `g(x) = x` gives `h(x) = (1 + γ) x D(x) - (1 + λγ) κ₁ x - c D(x) = 0`.

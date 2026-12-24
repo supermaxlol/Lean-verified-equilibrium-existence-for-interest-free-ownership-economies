@@ -11,6 +11,8 @@ import WorkerSaving
 /-!
 # Lifecycle household economy (Stage 1372)
 
+**Status: PARTIAL.**
+
 Roadmap 1367--1416, Milestone 12 (complete human economy),
 Stage 1372: consumption, saving, labour and ownership across
 the human lifecycle. The landed base has the pieces in

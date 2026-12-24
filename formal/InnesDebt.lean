@@ -3,6 +3,8 @@ import Mathlib
 /-!
 # Stage 327 — Innes (1990): debt is optimal under MLRP
 
+**Status: PROVED.**
+
 Finite states `Ω`. Low effort has state weights `πL ≥ 0`; high effort has weights
 `l ω * πL ω` with a positive likelihood ratio `l`. Output is `y`. A contract `R` is
 *limited liability* (`R ≤ y`) and *monotone* (`y ω ≤ y ω' → R ω ≤ R ω'`). The

@@ -5,6 +5,8 @@ import EvidenceGate
 
 /-! Stage 438: the integrated theorem on a concrete accepted economy.
 
+**Status: PROVED.**
+
 The economy is the accepted stage-405 voluntary formation: two CRRA households with cash 16
 and 20, plan cap 6, physical cost 7, reserve 5, risky output, equilibrium price 2 and 3 units
 each. Its first-date loss is 8 in formation state `s`, and the ongoing reserve and pool start

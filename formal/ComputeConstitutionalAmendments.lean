@@ -19,6 +19,8 @@ import PoolVote
 /-!
 # Constitutional amendments at dated weights (Stage 1230)
 
+**Status: PARTIAL.**
+
 Waves 1–8 supplied the institutional rule tuple: the issuance ballot
 low rule (Stage 1227), the decision quota (Stage 1229), the vote cap
 (Stage 1231), the audit budget (Stage 1220), the attestation quorum

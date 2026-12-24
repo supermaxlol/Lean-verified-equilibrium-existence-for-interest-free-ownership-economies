@@ -4,6 +4,8 @@ import SidePayments
 /-!
 # Stage 855: Adversarial evidence, attester stake-slashing, and collusion boundaries inside Stage 846
 
+**Status: PROVED.**
+
 Stage 846 (`IntegratedOwnershipEconomy`) integrates claimant-side incentive compatibility
 (`ClaimsIncentive.gain ≤ 0`) and evidence-determined payouts under supplied error curves `(αe, βe)`,
 while Stages 541–560 (`StakeSlash`, `ChallengeRound`, `CoalitionChallenge`, `SidePayments`)

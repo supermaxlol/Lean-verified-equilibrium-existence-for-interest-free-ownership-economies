@@ -9,6 +9,8 @@ import ProductionHolder
 /-!
 # Grants paid as wages from production (Stage 921)
 
+**Status: PROVED.**
+
 Stages 908 and 917 took each household's grant as given. Here the grant is the household's wage.
 Output is `A K^α` with one unit of labour split equally among the `N` households. Capital earns its
 marginal product and labour earns the rest, `w(K) = (1 - α) A K^α`.

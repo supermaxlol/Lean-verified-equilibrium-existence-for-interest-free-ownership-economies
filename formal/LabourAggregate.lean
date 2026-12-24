@@ -9,6 +9,8 @@ import LabourAllTypes
 /-!
 # Aggregate labour supply over household types (Stage 1004)
 
+**Status: PROVED.**
+
 Stage 1003 gave the hours `lopt w m φ = max 0 ℓ*` of one household type. Here there are finitely
 many types `i`, each with population mass `μ i ≥ 0`, leisure weight `φ i > 0` and non-labour
 income `m i ≥ 0`. At the wage `w > 0`, aggregate labour supply is

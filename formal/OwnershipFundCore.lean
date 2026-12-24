@@ -3,6 +3,8 @@ import Mathlib
 /-!
 # Stage 863: Cooperative Core stability, Shapley value, and equitable allocations for ownership funds
 
+**Status: PROVED.**
+
 Ported and adapted to Lean 4.35 from `PaperLib.Optimization.GameTheory.CooperativeCore`,
 `ShapleyValue`, and `EquitableAllocation` (The PaperLib contributors, Apache 2.0 license), with
 original mutual-protection ownership-fund stability theorems appended below. All proofs depend

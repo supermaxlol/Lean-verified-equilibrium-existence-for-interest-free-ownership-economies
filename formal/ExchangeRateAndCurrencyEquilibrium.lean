@@ -10,6 +10,8 @@ import ReserveChoice
 /-!
 # Exchange rate and currency equilibrium (Stage 1403)
 
+**Status: PARTIAL.**
+
 Roadmap 1367--1416, Milestone 18 (1402--1406), Stage 1403: currency demand,
 exchange-rate formation and alternative exchange-rate regimes. The landed base
 already has the pieces separately: imported hardware replaced as it becomes

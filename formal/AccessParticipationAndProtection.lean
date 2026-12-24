@@ -12,6 +12,8 @@ import AccessFinance
 /-!
 # Access, participation and protection (Stage 1355)
 
+**Status: PARTIAL.**
+
 Milestone 8 asks who is inside the protective arrangements, on
 what terms, and who pays. Stage 1198 made pool membership
 voluntary (participation is a premium bound; the floor is

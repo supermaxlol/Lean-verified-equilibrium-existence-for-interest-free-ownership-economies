@@ -9,6 +9,8 @@ import ConstrainedShares
 /-!
 # A common shock to saving does not move ownership (Stage 972)
 
+**Status: PROVED.**
+
 Households save the fractions `θ_t κ_i`: a common factor `θ_t ≠ 0` that may change every period,
 times a fixed individual pattern `κ_i`.
 

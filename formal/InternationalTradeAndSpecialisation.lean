@@ -10,6 +10,8 @@ import EnergyAllocation
 /-!
 # International trade and specialisation (Stage 1402)
 
+**Status: PARTIAL.**
+
 Roadmap 1367--1416, Milestone 18 (1402--1406), Stage 1402, opening the
 international and open-economy milestone: trade, comparative advantage,
 productive specialisation and cross-border supply chains. The landed base

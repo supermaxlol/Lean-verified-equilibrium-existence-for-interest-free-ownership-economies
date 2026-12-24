@@ -9,6 +9,8 @@ import BellmanContraction
 /-!
 # The ownership tree with CRRA households (Stage 1112)
 
+**Status: PARTIAL.**
+
 Setting: Stage 286's economy. Finitely many Markov states `s`, transition weights `π s s'`,
 output `Y s > 0`, one asset: the claim to all future output. Households now have CRRA
 utility `c^{1-γ}/(1-γ)` with any `γ > 0` (log at `γ = 1`). The weight of next state `s'` in

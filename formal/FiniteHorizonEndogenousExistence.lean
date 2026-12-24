@@ -10,6 +10,8 @@ import WholeDomainSuccessorClosure
 /-!
 # Finite-horizon endogenous existence (Stage 1326)
 
+**Status: PARTIAL.**
+
 Milestone 2, first stopping point. Stage 1256 proved conditional
 existence from a *supplied* closed set `Good` of states
 (`GoodStates`): the set, its closure and the initial state's

@@ -10,6 +10,8 @@ import IssuanceSettlement
 /-!
 # Firm, issuance and ownership fixed point (Stage 1646, Gate C)
 
+**Status: PARTIAL.**
+
 Roadmap Joint Endogenous Equilibrium 1617--1666, Stage 1646:
 `FirmIssuanceOwnershipFixedPoint`. Integrated stage; integrated
 into the formal library and integrated. Classified COMPOSE by

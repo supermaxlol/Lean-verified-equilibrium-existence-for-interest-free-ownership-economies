@@ -3,6 +3,8 @@ import Mathlib
 /-!
 Stage 285: incomplete markets with only equity and debt.
 
+**Status: PARTIAL.**
+
 Only two assets are traded: a share of output (payoff `Y s`) and a bond (payoff one in
 every state).  A household endowed with the share `e` chooses a share `θ` and a bond
 position `b`, consuming `θ * Y s + b`.  Asset prices are those implied by the ownership

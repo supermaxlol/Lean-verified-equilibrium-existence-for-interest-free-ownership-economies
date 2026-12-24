@@ -9,6 +9,8 @@ import LabourCapitalCRS
 /-!
 # When the holder works, in terms of deep parameters only (Stage 976)
 
+**Status: PROVED.**
+
 At the patient stationary stock `k* = K*_δ` (Stage 966), write `w = (1-α)A k*^α` for the wage
 and `ρ = (R(k*) - 1) k*` for the holder's net capital income per unit of labour.
 

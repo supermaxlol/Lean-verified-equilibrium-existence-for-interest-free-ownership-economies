@@ -2,6 +2,8 @@ import KnifeWander
 
 /-! Stage 594: at the knife edge the log wealth ratio swings to both sides and keeps coming back.
 
+**Status: PROVED.**
+
 Stage 592 showed that, with independent and identically distributed periods, almost every path of
 the knife-edge log ratio leaves every bounded band. It left open which side is visited and whether the
 ratio returns. Here, with mean-zero one-period log ratio `f` (the knife edge, stage 557):

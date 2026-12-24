@@ -9,6 +9,8 @@ import SelfReproduction
 /-!
 # The stationary ownership equilibrium is the reproduction path (Stage 878)
 
+**Status: PARTIAL.**
+
 Stage 876 built a reproduction path (one stock that reproduces itself forever) and ownership
 prices with a residual return `π`, but no household chose anything. This module puts households
 into that economy over an infinite horizon and shows that the reproduction path is an

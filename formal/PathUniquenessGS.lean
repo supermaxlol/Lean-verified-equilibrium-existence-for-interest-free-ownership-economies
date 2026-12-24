@@ -3,6 +3,8 @@ import Mathlib
 /-!
 # Stage 383: gross substitutes and the equilibrium path at every finite horizon
 
+**Status: PARTIAL.**
+
 Stages 370, 373 and 378 proved uniqueness of the stage 364 equilibrium path in special cases:
 log utility, common patience, horizon one, horizon two under a band on `γ`, and every finite
 horizon under a band that narrows with the horizon. This file uses the sign of the saving

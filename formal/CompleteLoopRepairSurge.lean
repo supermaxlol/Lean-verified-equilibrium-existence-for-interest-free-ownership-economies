@@ -8,6 +8,8 @@ import CompleteLoopVoteNode
 /-!
 # Surges in the cost of administration that last
 
+**Status: PROVED.**
+
 `CompleteLoopRepairLedger` and `CompleteLoopVoteTight` leave one shock out: a
 surge in costs. A surge doubles what administration costs, and the cost does
 not come back down (`Disturbance.costSurge`, Stage 1862). The tight levy reads

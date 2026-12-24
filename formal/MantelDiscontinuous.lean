@@ -3,6 +3,8 @@ import Mathlib
 /-!
 Stage 256: the Debreu decomposition (first half of Sonnenschein–Mantel–Debreu surjectivity).
 
+**Status: NEGATIVE.**
+
 At a price `p`, let `proj p i` be the projection of the `i`-th unit vector onto the budget
 hyperplane `p · x = 0`.  Then any vector `z` with `p · z = 0` is
 

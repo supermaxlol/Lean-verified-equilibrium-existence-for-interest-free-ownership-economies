@@ -8,6 +8,8 @@ import CompleteLoopTreeInfinite
 /-!
 # The limit on the infinite tree for a family of economies
 
+**Status: PROVED.**
+
 `CompleteLoopTreeInf.infinite_tree_equilibrium` cuts one economy at growing
 dates. With votes, the return and income at a node depend on that node's
 votes (capacity, levy split, investment share), which are part of each

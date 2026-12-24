@@ -9,6 +9,8 @@ import ManySaverReduce
 /-!
 # Many savers: who holds more at the stationary split (Stage 970)
 
+**Status: PROVED.**
+
 Setting of Stage 967. Let `s` be a stationary split on the simplex and `M = ∑ κ_j s_j` its
 saving mass (the share-weighted average saving fraction).
 

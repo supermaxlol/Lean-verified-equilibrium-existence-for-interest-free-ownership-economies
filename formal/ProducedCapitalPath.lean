@@ -3,6 +3,8 @@ import DynamicIntegratedEconomy
 /-!
 # Produced capital: a perfect-foresight ownership economy with an input-output technology
 
+**Status: PROVED.**
+
 Step A of the self-reproducing ownership economy (Stages 872–877).
 
 Stage 869 moved value across dates only by storing each good on its own: one unit of good `g`

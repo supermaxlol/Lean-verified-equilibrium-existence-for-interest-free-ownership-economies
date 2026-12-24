@@ -11,6 +11,8 @@ import FixedPointTheorems.kakutani
 /-!
 # Markov governance: stationary voting equilibrium (Stage 1287)
 
+**Status: PARTIAL.**
+
 Finite governance (Milestone 3) chose amendments by backward induction
 over a finite horizon. This stage is the infinite-horizon analogue in
 the landed adoption form of Stages 1253/1265/1268: a finite state space

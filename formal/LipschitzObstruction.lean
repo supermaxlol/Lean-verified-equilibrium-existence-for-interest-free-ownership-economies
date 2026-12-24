@@ -3,6 +3,8 @@ import Mathlib
 /-!
 # Stage 355: why a uniform Lipschitz bound cannot close continuous Mantel
 
+**Status: NEGATIVE.**
+
 Stage 353 shows that a Walras excess demand which is bounded and `Lz`-Lipschitz on the cap is
 a sum of `n` rational consumers' trades, with the scale `A` chosen so that
 `Lz / (A ε) ≤ ν (1 − δ0)`. The natural route to merely continuous `z` approximates it by

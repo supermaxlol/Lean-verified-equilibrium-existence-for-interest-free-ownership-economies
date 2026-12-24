@@ -9,6 +9,8 @@ import ComputeDemandClearing
 /-!
 # Strategic compute competition (Stage 1158)
 
+**Status: PARTIAL.**
+
 Every clearing so far is competitive: Stage 1133/1137 price equals cost,
 Stage 1154 dispatch minimises cost, Stage 1155 price is marginal cost or
 spending over capacity, Stage 1157 entrants evaluate rent at clearing

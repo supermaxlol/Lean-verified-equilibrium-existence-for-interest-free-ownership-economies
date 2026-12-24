@@ -11,6 +11,8 @@ import StochasticComputeSolvency
 /-!
 # Repair that can fail: the institution under real uncertainty
 
+**Status: PROVED.**
+
 The core's institution (`CompleteLoopOneChain`) is given its disturbance
 path, and its repair always works. Here the shocks are drawn, the levy is
 set before each draw, and a levy that is too small makes the repair fail.

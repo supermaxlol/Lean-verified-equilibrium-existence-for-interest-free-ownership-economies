@@ -8,6 +8,8 @@ import ComputeReplacementPolicy
 /-!
 # Compute capacity cycles (Stage 1162)
 
+**Status: PARTIAL.**
+
 Stage 1161 characterises equilibrium investment at a date and Stage 1155
 clears each date given capacity. Neither says capacity converges to
 equilibrium when investment is chosen myopically date by date against

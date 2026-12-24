@@ -8,6 +8,8 @@ import Mathlib
 /-!
 # Labour chosen, not given (Stage 953)
 
+**Status: PROVED.**
+
 So far labour weights were primitives. Here a household chooses how much to work. It has
 non-labour income `m ≥ 0` (for example capital income), wage `w > 0`, and weight `φ > 0` on
 leisure. Working `ℓ ∈ [0, 1)` gives utility

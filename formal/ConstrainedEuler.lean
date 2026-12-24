@@ -8,6 +8,8 @@ import Mathlib
 /-!
 # Saving when future grants cannot be borrowed against (Stage 907)
 
+**Status: PROVED.**
+
 Stage 885 showed that the unconstrained saving rule drives an impatient household's financial
 wealth negative. This stage sets up the household problem with the no-borrowing limit imposed
 and gives a test for optimality.

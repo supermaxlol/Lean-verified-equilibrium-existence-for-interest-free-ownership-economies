@@ -3,6 +3,8 @@ import Mathlib
 /-!
 Stage 330: Afriat's construction on a continuum of prices.
 
+**Status: PARTIAL.**
+
 Let `P` be any (possibly infinite) set of prices with coordinates in `[ε, 1]`, and `x q` the
 trade chosen at `q`.  If there are numbers `V q` (utility levels) and `λ q ∈ [ε, Λ]` (marginal
 utilities of income) satisfying the continuum Afriat inequalities

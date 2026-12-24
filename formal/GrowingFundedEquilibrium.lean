@@ -11,6 +11,8 @@ import StationaryOwnershipEquilibrium
 /-!
 # A growing ownership equilibrium with a fund that owns enterprises (Stage 880)
 
+**Status: PARTIAL.**
+
 Stage 878 proved that the stationary reproduction path is an equilibrium. Stage 879 proved that a
 productive technology can grow. This module joins them and adds a fund that keeps a reserve
 across dates and owns part of the enterprises.

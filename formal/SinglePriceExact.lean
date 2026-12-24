@@ -3,6 +3,8 @@ import Mathlib
 /-!
 Stage 338 (complements stages 333 and 337): with a single price, the aggregate floor is exact.
 
+**Status: PARTIAL.**
+
 Stage 333 showed a necessary condition for scale-1 Mantel: `−Z s ≤ ∑_i e_i s`. Stage 337 gave a
 sufficient one tied to Debreu's decomposition. With **one** price the necessary condition is
 also sufficient:

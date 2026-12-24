@@ -3,6 +3,8 @@ import PairEqualisation
 /-! Stage 588: the knife-edge `r (1 − lam) = 1 + lam` for two households, and the exact
 equalisation criterion.
 
+**Status: PROVED.**
+
 Stage 587 proved equalisation of the two shares when `r (1 − lam) < 1 + lam` and a persistent
 lead when `r (1 − lam) > 1 + lam`, and left the knife-edge open. On the knife-edge the Möbius
 bound of 587 holds with exponent `r a = 1`, so the contribution ratio is at most the holdings

@@ -3,6 +3,8 @@ import Mathlib
 /-!
 Stage 265: a competitive equilibrium allocation lies in the core.
 
+**Status: PROVED.**
+
 Exchange economy, households `I`, goods `S`, endowments `ω`, utilities `U`.  At prices
 `p ≥ 0` each `x i` is optimal in the budget set `{x ≥ 0 | p · x ≤ p · ω i}`.
 

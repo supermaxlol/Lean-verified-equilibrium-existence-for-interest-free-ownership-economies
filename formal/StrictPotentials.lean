@@ -5,6 +5,8 @@ import StrictRationalisation
 /-!
 # Stage 395: strict potentials for Debreu's consumers (problem 2, limit (i))
 
+**Status: PARTIAL.**
+
 `StrictRationalisation.strict_rationalisation` turns continuous Afriat potentials `U, λ` with
 **strict slack** (`U p < U p' + λ p' · p' · (x p − x p')` whenever `x p ≠ x p'`) into a strictly
 concave, strictly monotone utility with each observed bundle the **unique** maximiser on its

@@ -9,6 +9,8 @@ import ManySaverReduce
 /-!
 # Many savers: the ownership map is a positive linear map, rescaled (Stage 984)
 
+**Status: PROVED.**
+
 There are `n` households. Household `i` saves the fixed fraction `κ_i`. New issuance grows the
 share base by `γ`, and the part `1 - λ` of it is shared equally (Stage 909). The share map of
 Stage 909 with fixed saving fractions is `stepK γ λ κ`. Write `M(s) = ∑ κ_j s_j` (the saving

@@ -10,6 +10,8 @@ import RamseyConcave
 /-!
 # Euler supergradient existence (Stage 1634)
 
+**Status: PARTIAL.**
+
 Roadmap Joint Endogenous Equilibrium 1617--1666, Milestone 42,
 Stage 1634: `EulerSupergradientExistence`. Integrated stage; not
 integrated into the formal library. Classified

@@ -2,6 +2,8 @@ import PrimaryCRRAFormation
 
 /-! Stage 411: pricing protection contributions, moral hazard and verification.
 
+**Status: PROVED.**
+
 A member of a mutual protection pool faces a loss `L > 0` that occurs with probability
 `p e` depending on effort `e ∈ {0, 1}`; effort lowers the loss probability
 (`p 1 < p 0`) and costs `κ > 0`. The pool covers a fraction `α ∈ [0, 1]` of the loss. A

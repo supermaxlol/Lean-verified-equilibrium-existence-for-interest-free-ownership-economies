@@ -5,6 +5,8 @@ import EvidenceGate
 
 /-! Stage 437: long-run ownership dynamics composed with the integrated run.
 
+**Status: PARTIAL.**
+
 Stage 433 (`integrated_economy`) runs the economy from an accepted voluntary formation under any
 shocks, governance rule and evidence. Its date-0 ownership shares form a distribution. Here
 those ACTUAL shares are fed into the stage-435 reinvestment share law with an issuance path

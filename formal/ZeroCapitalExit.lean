@@ -19,6 +19,8 @@ import UnequalPatienceComputeGE
 /-!
 # Zero-capital exit (Stage 1260)
 
+**Status: PARTIAL.**
+
 Milestone 2, who owns what. A worker starting with no capital and
 no shares: can saving alone ever make them an owner, and if not,
 what does? Zero is absorbing in every general-equilibrium module

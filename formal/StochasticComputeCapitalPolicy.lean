@@ -16,6 +16,8 @@ import ComputeTechnologyMarkovShocks
 /-!
 # Stochastic compute capital policy (Stage 1190)
 
+**Status: PARTIAL.**
+
 Wave 5 puts the Stage 1186 reproducing economy under finite-state Markov
 shocks. Stage 1187 made compute demand a Markov process and Stage 1188
 made technology state-contingent; this stage is the policy leg. A

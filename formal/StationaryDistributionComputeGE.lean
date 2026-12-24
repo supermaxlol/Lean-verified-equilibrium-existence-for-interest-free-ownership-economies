@@ -18,6 +18,8 @@ import StochasticWorkerOwnerGEPartialDepreciation
 /-!
 # Stationary distribution of the stochastic compute economy (Stage 1195)
 
+**Status: PARTIAL.**
+
 Wave 5 puts the Stage 1186 reproducing economy under finite-state
 shocks. This stage is its long-run leg: a stationary law over shock
 states (Stage 1110) joined to state-contingent aggregates, giving

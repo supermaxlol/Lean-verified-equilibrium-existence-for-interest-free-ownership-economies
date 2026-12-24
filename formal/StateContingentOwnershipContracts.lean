@@ -10,6 +10,8 @@ import RiskSharingContracts
 /-!
 # State-contingent ownership contracts (Stage 1382)
 
+**Status: PARTIAL.**
+
 Roadmap 1367--1416, Milestone 14 (1382--1386), Stage 1382:
 a general family of claims linked to productive outcomes,
 revenues, assets and risks. The landed base already shares

@@ -10,6 +10,8 @@ import EndogenousIncomeExpenditureSaving
 /-!
 # Derived household saving fractions (Stage 1630)
 
+**Status: PARTIAL.**
+
 Roadmap Joint Endogenous Equilibrium 1617--1666, Milestone 42,
 Stage 1630: `DerivedHouseholdSavingFractions`. Integrated stage; not
 integrated into the formal library. Classified

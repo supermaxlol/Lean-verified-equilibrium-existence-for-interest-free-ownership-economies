@@ -9,6 +9,8 @@ import TwoSaverSplit
 /-!
 # The two-saver share map is increasing and keeps shares in `[0, 1]` (Stage 963)
 
+**Status: PROVED.**
+
 The share map `g` of Stage 961, with `κ₁, κ₂ > 0`, `γ ≥ 0` and `0 ≤ λ ≤ 1`.
 
 * `ratio_mono`: the saving-weighted share `κ₁ x / (κ₁ x + κ₂ (1 - x))` is increasing on `[0, 1]`.

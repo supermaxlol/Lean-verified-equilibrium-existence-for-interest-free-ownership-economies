@@ -9,6 +9,8 @@ import UncertainChoice
 /-!
 # Precautionary saving for every CRRA level (Stage 1111)
 
+**Status: PROVED.**
+
 Setting: the CRRA saver of Stages 768 and 769. Relative risk aversion `γ > 0`, `γ ≠ 1`,
 discount factor `β`, sure gross return `R`, and a share return shock `ρ j > 0` with
 probabilities `p j`. The saver keeps a fraction `s` of wealth each date.

@@ -9,6 +9,8 @@ import ForwardVoting
 /-!
 # Issuance rules that change over time (Stage 898)
 
+**Status: PROVED.**
+
 Stage 893 fixed the pro-rata fraction `λ`. Here `λ_k` may change every date, as when each date's
 vote picks it. Let `ρ(λ) = (1 + λγ)/(1 + γ)`.
 

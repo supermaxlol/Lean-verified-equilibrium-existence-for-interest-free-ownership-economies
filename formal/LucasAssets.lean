@@ -3,6 +3,8 @@ import Mathlib
 /-!
 Stage 293: Lucas tree with many assets, short sales and zero consumption.
 
+**Status: PARTIAL.**
+
 Any finite set of assets with dividends `d j s`, priced by the representative household's
 Euler equation.  Households may short any asset and may consume zero.  Holding one share of
 the tree forever is optimal against every history-dependent plan, up to the transversality

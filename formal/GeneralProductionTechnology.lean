@@ -9,6 +9,8 @@ import ComputeAugmentedProduction
 /-!
 # General production technology (Stage 1367)
 
+**Status: PARTIAL.**
+
 Milestone 11 opens the move from one productive technology to a
 general theory of production. The landed programme works with
 Cobb--Douglas forms: two factors in Stage 1005 (`FactorPrices`,

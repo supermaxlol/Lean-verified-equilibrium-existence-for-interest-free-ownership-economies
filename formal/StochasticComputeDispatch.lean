@@ -17,6 +17,8 @@ import CorrelatedComputeShockLaw
 /-!
 # Stochastic compute dispatch (Stage 1191)
 
+**Status: PARTIAL.**
+
 Stage 1154 dispatched a given demand across heterogeneous operators at
 least cost, one date at a time. Stages 1187–1189 put demand, technology
 and their joint law under finite-state Markov shocks. This stage joins

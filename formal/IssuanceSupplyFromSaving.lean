@@ -11,6 +11,8 @@ import UnequalPatienceComputeGE
 /-!
 # Issuance supply from saving (Stage 1638)
 
+**Status: PARTIAL.**
+
 Roadmap Joint Endogenous Equilibrium 1617--1666, Milestone 43,
 Stage 1638: `IssuanceSupplyFromSaving`. Integrated stage; not
 integrated into the formal library. Classified

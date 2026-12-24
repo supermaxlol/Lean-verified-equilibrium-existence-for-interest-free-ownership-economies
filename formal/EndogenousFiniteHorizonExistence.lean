@@ -10,6 +10,8 @@ import ComputeEquilibriumMultiplicityBoundaries
 /-!
 # Endogenous finite-horizon existence (Stage 1256)
 
+**Status: PARTIAL.**
+
 Stage 1244's principal theorem supplied a context path and assumed
 `DateConsistency` at every feasible state; Stage 1247 proved that
 package contradictory, so the theorem was vacuous as quantified.

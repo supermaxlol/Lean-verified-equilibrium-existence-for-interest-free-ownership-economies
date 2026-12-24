@@ -10,6 +10,8 @@ import GrantSaving
 # Any number of households with equal patience: one resting point, reached geometrically
 (Stage 893)
 
+**Status: PROVED.**
+
 Stage 885 proved a resting share distribution exists for any number of households. Stage 888
 proved uniqueness and convergence for two. Here we prove both for any number of households
 with equal patience, with the exact rate.

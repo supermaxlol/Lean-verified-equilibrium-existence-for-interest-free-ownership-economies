@@ -3,6 +3,8 @@ import Mathlib
 /-!
 # Stage 861: Undiscounted infinite-horizon average-reward reserve control via span contraction
 
+**Status: PROVED.**
+
 Ported and adapted to Lean 4.35 from `PaperLib.Probability.Control.SpanContraction`
 (The PaperLib contributors, Apache 2.0 license), with original mutual-protection reserve-control
 theorems appended below. All proofs depend strictly on the three standard axioms

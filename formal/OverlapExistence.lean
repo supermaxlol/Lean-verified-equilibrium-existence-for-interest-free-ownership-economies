@@ -4,6 +4,8 @@ import MultiIssueEquilibrium
 /-! Stage 489: existence of the joint equilibrium with overlapping payoffs under common
 beliefs.
 
+**Status: PROVED.**
+
 Stage 483 proved that the joint issue equilibrium with overlapping payoffs is unique, but not
 that it exists; stage 488 proved that, at given prices, a log household has a Kelly portfolio.
 Here existence is proved when all households share the same beliefs `π`.

@@ -3,6 +3,8 @@ import Mathlib
 /-!
 # Stage 350: the shape of debt and the interest on it are separable
 
+**Status: PARTIAL.**
+
 Finite states `S`, probabilities `π`, output `y`. A debt contract with face `D` pays
 `min (y s) D`; the state is verified (at cost `c`) exactly when the borrower defaults,
 `y s < D`. The lender's outside option is cash at zero return, so the face `D0` that just

@@ -10,6 +10,8 @@ import EndogenousMoney
 /-!
 # Structural identification and calibration (Stage 1408)
 
+**Status: PARTIAL.**
+
 Roadmap 1367--1416, Milestone 19 (1407--1411), Stage 1408: identification
 of parameters, estimation and calibration methodology. The landed base
 already has the pieces separately: reserve cover holds exactly when

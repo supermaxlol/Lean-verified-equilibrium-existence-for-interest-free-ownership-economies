@@ -11,6 +11,8 @@ import OwnershipAMMAndConsensus
 /-!
 # Multiple attesters and correlated errors (Stage 1055)
 
+**Status: PARTIAL.**
+
 A finite probability space `Ω` with weights `μ ω ≥ 0` summing to one. `P A = ∑ ω ∈ A, μ ω`.
 
 * `independent_all_wrong`: if `n` attesters err independently, each with probability `e`, all

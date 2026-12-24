@@ -9,6 +9,8 @@ import SelfReproduction
 /-!
 # Balanced growth at a positive rate (Stage 879)
 
+**Status: PROVED.**
+
 Stage 876 proved that a productive technology reproduces one stock forever. This module proves
 that it can also grow. Goods `G`, a non-negative input-output matrix `A`; output at date `t + 1`
 needs the inputs `A x_{t+1}` at date `t`. A balanced path at growth factor `1 + γ` has stock

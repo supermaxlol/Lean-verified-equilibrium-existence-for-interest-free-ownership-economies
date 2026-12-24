@@ -19,6 +19,8 @@ import RiskWelfare
 /-!
 # Compute resilience and the welfare boundary (Stage 1206)
 
+**Status: PARTIAL.**
+
 Wave 6 assembly. Stages 1197–1205 priced state-contingent claims,
 formed voluntary pools, optimised reserves, built the
 incomplete-markets equilibrium, exhausted loss incidence, bounded

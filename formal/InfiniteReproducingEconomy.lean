@@ -11,6 +11,8 @@ import EndogenousStationaryConvergence
 /-!
 # Infinite reproducing economy (Stage 1331)
 
+**Status: PARTIAL.**
+
 Milestone 3 primary release target. Stage 1273 landed a
 stationary integrated point and Stage 1276 an infinite capstone,
 but as separate packages: the stationary tuple, the basin path,

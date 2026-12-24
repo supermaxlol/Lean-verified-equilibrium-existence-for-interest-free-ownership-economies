@@ -10,6 +10,8 @@ import ComputeOperatorEntryExit
 /-!
 # Heterogeneous firm technology (Stage 1368)
 
+**Status: PARTIAL.**
+
 Milestone 11 (general production theory), Roadmap 1367-1416: different
 firms, productivity, cost structures, technologies and capacities. The
 landed base already carries much of the machinery in compute-operator

@@ -10,6 +10,8 @@ import OwnershipDynamicsRegimes
 /-!
 # Comparative statics: concentration (Stage 1311)
 
+**Status: PARTIAL.**
+
 Milestone 10 states the restricted model's predictions in
 checkable form: sign, region, and observable. This stage takes
 the Stage 1297 ownership-dynamics comparison — in regime R1,

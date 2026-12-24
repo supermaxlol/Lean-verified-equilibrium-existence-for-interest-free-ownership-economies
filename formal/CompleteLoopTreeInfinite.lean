@@ -8,6 +8,8 @@ import CompleteLoopTree
 /-!
 # No borrowing on the infinite tree of shock histories
 
+**Status: PROVED.**
+
 The event tree of `CompleteLoopTree` runs to a fixed last date. Here it has
 no last date. Finite equilibria at growing dates `T` converge, node by node,
 to an equilibrium on the infinite tree.

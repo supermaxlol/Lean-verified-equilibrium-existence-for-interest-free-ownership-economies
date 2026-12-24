@@ -9,6 +9,8 @@ import VotedOwnership
 /-!
 # A price inside the issuance step (Stage 884)
 
+**Status: PARTIAL.**
+
 In Stage 882 the pro-rata part of new issuance went to holders in proportion to their shares, at
 no price. Here that part is sold. Each date the firm issues `γ` new units per unit outstanding.
 The part `(1 - λ) γ` is granted equally. The part `λ γ` is sold for money. Household `h` bids

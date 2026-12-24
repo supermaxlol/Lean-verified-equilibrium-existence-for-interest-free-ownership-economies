@@ -3,6 +3,8 @@ import Mathlib
 /-!
 Stage 321: moral hazard under limited liability, debt versus profit sharing.
 
+**Status: PARTIAL.**
+
 Finite outcomes `s`, output `y s ≥ 0`, outcome probabilities `πH` (effort) and `πL` (shirking),
 effort cost `κ`.  A contract repays `R s` with `0 ≤ R s ≤ y s` (limited liability).  The borrower
 works iff `Σ πL (y − R) ≤ Σ πH (y − R) − κ`.

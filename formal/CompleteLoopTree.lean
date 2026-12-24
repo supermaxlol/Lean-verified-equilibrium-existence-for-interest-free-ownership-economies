@@ -10,6 +10,8 @@ import FixedPointToolkit
 /-!
 # Saving with no borrowing on a finite event tree
 
+**Status: PROVED.**
+
 Households choose how much to save at every node of a finite event tree,
 with no borrowing inside each household's own choice. Who saves and who
 sits at zero claims is decided by the model.

@@ -13,6 +13,8 @@ import DatedJointExistence
 /-!
 # Stochastic joint, general parameters (Stage 1779)
 
+**Status: PARTIAL.**
+
 Integrated in v2.34. Residual 4 of
 `RESIDUAL_FEASIBILITY_AUDIT.md`, roadmap stage 1779. Stages
 1770 and 1771 are imported, and

@@ -22,6 +22,8 @@ import NoArbitrageIssue
 /-!
 # Controller private benefits (Stage 1232)
 
+**Status: PARTIAL.**
+
 Stage 1080 proved the static wedge: a controller with cash-flow
 stake `s` and private benefit `b` approves an action changing
 enterprise value by `dV` exactly when `b + s * dV > 0`, so a

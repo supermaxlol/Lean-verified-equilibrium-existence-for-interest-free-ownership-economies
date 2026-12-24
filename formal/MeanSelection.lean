@@ -3,6 +3,8 @@ import Mathlib
 /-!
 Stage 318: selection on the mean under profit sharing, and how borrower contribution limits it.
 
+**Status: PROVED.**
+
 Stage 314 showed profit sharing removes Stiglitz–Weiss selection on *risk*.  It still prices every
 applicant at the pool mean `μ̄`.  A project of size `I`, borrower contribution `k ≤ I`, lender share
 `θ = (I − k)/μ̄` (lender breaks even at the pool mean).  For a type with mean `μ`:

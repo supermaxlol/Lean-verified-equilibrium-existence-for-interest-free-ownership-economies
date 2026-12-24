@@ -9,6 +9,8 @@ import CompleteLoopChain
 /-!
 # Production when compute capacity binds
 
+**Status: PROVED.**
+
 On the production core output uses compute bought at unit cost. When
 firm demand at unit cost exceeds capacity, the compute market clears
 above unit cost (B1) and firms get only the capacity. This file puts

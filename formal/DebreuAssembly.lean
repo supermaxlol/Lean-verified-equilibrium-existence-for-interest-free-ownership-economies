@@ -3,6 +3,8 @@ import Mathlib
 /-!
 # Stage 353: Debreu's decomposition and the weight `A p_k + Z_k`, assembled
 
+**Status: PARTIAL.**
+
 Debreu's construction writes a Walras excess demand `z` on unit prices as a sum of `n`
 consumers' trades `x_k(p) = (A p_k + z_k(p)) (e_k − p_k p)`. For unit `p` with `p · z = 0`,
 

@@ -4,6 +4,8 @@ import Mathlib
 # Stage 374: a monotone, quasi-concave utility for each Debreu consumer, for continuous
 # excess demand
 
+**Status: PARTIAL.**
+
 Stage 372 splits a continuous Walras excess demand `z` on unit prices into `n` trades
 `x_k(p) = (A p_k + z_k(p)) (e_k − p_k p)` and shows each is the unique best choice for some
 complete, transitive preference (a linear order), with no regularity. This file replaces the

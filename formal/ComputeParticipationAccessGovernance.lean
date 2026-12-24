@@ -21,6 +21,8 @@ import DynamicOwnershipVoteCaps
 /-!
 # Participation and access governance (Stage 1233)
 
+**Status: PARTIAL.**
+
 Earlier stages supplied the boundary of the system: the authorised
 attester set `auth` (Stage 1062), the issuance access set (Stages
 356/357), the rationing rule (Stage 1207), pool participation (Stage

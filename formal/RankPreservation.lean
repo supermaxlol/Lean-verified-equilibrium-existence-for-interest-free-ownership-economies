@@ -9,6 +9,8 @@ import GrantSaving
 /-!
 # The joint path keeps rank order (Stage 897)
 
+**Status: PROVED.**
+
 Stage 893 settled equal patience. With unequal patience and three or more households,
 uniqueness is still open. Here is one thing that does hold for any number of households with any
 patience weights.

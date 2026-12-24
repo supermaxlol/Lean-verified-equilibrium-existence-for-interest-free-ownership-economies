@@ -3,6 +3,8 @@ import Mathlib
 /-!
 # Stage 356: the issuance equilibrium with different patience and unequal access
 
+**Status: PROVED.**
+
 This generalises the stage-263 issuance equilibrium. Stage 263 assumed that every household has
 the same patience, the same saving rate and the same access to new units. Here household `h`
 saves the fraction `s t h` of its wealth in period `t` (any rule; for log utility `s = β h`, for

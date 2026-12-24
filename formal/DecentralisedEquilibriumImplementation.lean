@@ -9,6 +9,8 @@ import EquityImplementsAD
 /-!
 # Decentralised equilibrium implementation (Stage 1387)
 
+**Status: PARTIAL.**
+
 Roadmap 1367--1416, Milestone 15 (1387--1391), Stage 1387, the milestone opener:
 conditions under which decentralised decisions implement the intended equilibrium.
 The landed base already decentralises a planner optimum at the prices the path

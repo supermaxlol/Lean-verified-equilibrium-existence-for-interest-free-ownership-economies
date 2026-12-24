@@ -16,6 +16,8 @@ import HouseholdPortfolioComputeEquilibrium
 /-!
 # Equilibrium with no-borrowing constraints (Stage 1183)
 
+**Status: PARTIAL.**
+
 Households cannot borrow: saving carried out of every date satisfies `a i t ≥ 0`, and
 there is no debt instrument to relax the constraint. Constrained and unconstrained
 households coexist at the same prices. The single-agent theory is Stage 907

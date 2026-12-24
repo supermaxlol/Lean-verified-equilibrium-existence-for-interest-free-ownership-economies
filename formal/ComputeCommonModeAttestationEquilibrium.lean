@@ -20,6 +20,8 @@ import EscFinancedProject
 /-!
 # Compute common-mode attestation equilibrium (Stage 1221)
 
+**Status: PARTIAL.**
+
 Stages 1218–1220 priced evidence quality, appeals and audit. This stage prices the
 attesters themselves. Independent attesters drive joint error to zero; a shared
 common-mode failure mass floors it at that mass, and no quorum size removes the floor.

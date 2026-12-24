@@ -10,6 +10,8 @@ import ComputeNetworkShockPropagation
 /-!
 # Network clearing and bottlenecks (Stage 1350)
 
+**Status: PARTIAL.**
+
 Stages 1159, 1160 and 1203 each clear one side of a supply chain
 and leave the join open. Stage 1159 (`ComputeCapacityRationing`)
 rations a given capacity among priority classes but takes the

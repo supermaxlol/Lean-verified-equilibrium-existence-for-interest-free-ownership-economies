@@ -2,6 +2,8 @@ import MixedWelfarePath
 
 /-! Stage 465: individual households' surplus paths under mixed payout rules.
 
+**Status: PROVED.**
+
 Stage 464 tracked TOTAL surplus. Here each household's own contribution surplus
 `θ c_i − κ c_i²/2 = (θ²/κ)(k_i − k_i²/2)`, with `k_i = lam + (1−lam)x_i` the fraction of its
 contribution's output it keeps.

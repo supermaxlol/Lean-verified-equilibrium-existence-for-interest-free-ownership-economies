@@ -12,6 +12,8 @@ import ErgodicShares
 /-!
 # Stochastic stability and its failure boundaries (Stage 1049)
 
+**Status: PROVED.**
+
 Where the stochastic results stop holding.
 
 * `ratio_vanishes`: with no contributions, a holder whose return factor `g k` is below another's

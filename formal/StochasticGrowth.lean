@@ -6,6 +6,8 @@ import GrowingState
 /-! Stage 443: one composed multi-period stochastic run, compared under alternative
 governance rules on every shock path.
 
+**Status: PROVED.**
+
 Shocks `ω : ℕ → Sh` (any type of states, any path) select at each date both
 * the market inputs `X (ω t)` of the stage-409 step: losses, output, income, reserves, pool and
   distributions may all depend on the shock (adverse events included), and

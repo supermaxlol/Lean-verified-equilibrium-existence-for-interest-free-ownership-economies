@@ -4,6 +4,8 @@ import IncompleteMarketsExistence
 /-! Stage 490: joint equilibrium with overlapping payoffs, heterogeneous beliefs and
 endogenous project selection.
 
+**Status: PROVED.**
+
 Stage 483 proved uniqueness for log households with any positive beliefs; stage 489 proved
 existence only when all households share one belief, and every issue was always financed. Here
 beliefs may differ, and issue `j` has cost `c_j k + k²/(2θ_j)` with `c_j ≥ 0`, so a project whose

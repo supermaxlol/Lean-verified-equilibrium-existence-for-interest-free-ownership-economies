@@ -10,6 +10,8 @@ import RamseyConcave
 /-!
 # The finite-horizon optimum is unique under strictly concave utility (Stage 998)
 
+**Status: PROVED.**
+
 Setting of Stage 995: resources `f(K) = A K^α + (1-δ)K`, plans `k_0, ..., k_T` from `K_0`
 with `0 ≤ k_{t+1} ≤ f(k_t)`, consumption `c_t = f(k_t) - k_{t+1}`, and value
 `Σ_{t<T} β^t u(c_t)`. Here `0 ≤ α ≤ 1`, `0 ≤ A`, `K_0 ≥ 0` and `β > 0`. Utility `u` is

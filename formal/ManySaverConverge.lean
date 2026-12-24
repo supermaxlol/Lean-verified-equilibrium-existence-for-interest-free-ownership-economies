@@ -9,6 +9,8 @@ import ManySaverStable
 /-!
 # Many savers: the share path reaches the stationary split from any start (Stage 988)
 
+**Status: PROVED.**
+
 Setting of Stages 984–987: `n` households save fixed fractions `κ_i > 0`, new issuance grows the
 share base by `γ > 0`, and the part `1 - λ > 0` of it is shared equally. Let `f = c / (1 + γ)`
 be the equal-issuance floor of Stage 985 and `ρ < 1` the factor of Stage 986.

@@ -9,6 +9,8 @@ import ConstrainedEuler
 /-!
 # Spending down over many dates (Stage 920)
 
+**Status: PARTIAL.**
+
 Stage 915 proved a one-date spend-down plan optimal. Here the household may save for any number
 `n` of dates before it lives on its grant `y`, and `β R ≤ 1`.
 

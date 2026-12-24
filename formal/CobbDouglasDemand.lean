@@ -3,6 +3,8 @@ import Mathlib
 /-!
 Stage 252: Cobb–Douglas demand derived from utility maximisation.
 
+**Status: PROVED.**
+
 For weights `α s > 0` summing to one, prices `p s > 0` and wealth `w > 0`, the bundle
 `x* s = α s * w / p s` maximises `∑ α s * log (x s)` over all strictly positive bundles
 within the budget, and is the unique maximiser.  This discharges the demand rule that

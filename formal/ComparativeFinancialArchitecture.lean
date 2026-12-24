@@ -11,6 +11,8 @@ import FinancingClaims
 /-!
 # Comparative financial architecture (Stage 1410)
 
+**Status: PARTIAL.**
+
 Roadmap 1367--1416, Milestone 19 (1407--1411), Stage 1410: matched
 comparisons of debt-based, equity-based, ownership-based and mixed
 financial architectures. The landed base already has the pieces

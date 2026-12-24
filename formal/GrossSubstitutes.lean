@@ -2,6 +2,8 @@ import Mathlib
 
 /-! Stage 842: uniqueness and convergence of equilibrium prices.
 
+**Status: PARTIAL.**
+
 Stages 233 and 353 show that continuity, homogeneity and Walras' law restrict aggregate excess demand very little,
 so equilibrium need be neither unique nor stable in general. This stage proves both under stated conditions on
 excess demand `z`.

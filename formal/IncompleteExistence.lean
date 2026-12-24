@@ -3,6 +3,8 @@ import Mathlib
 /-!
 # Stage 366: existence of the equity-and-bond equilibrium with heterogeneous CRRA
 
+**Status: PROVED.**
+
 Stage 354 showed that in any equilibrium of the one-date economy with a share of output `Y` and
 a bond paying one in every state, households with different CRRA coefficients trade the bond.
 It did not prove that an equilibrium exists. This file proves it.

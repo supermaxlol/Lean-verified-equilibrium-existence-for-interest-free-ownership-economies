@@ -3,6 +3,8 @@ import Mathlib
 /-!
 Stage 271: the shadow riskless return is below the expected return on ownership.
 
+**Status: PROVED.**
+
 Setting of stage 266: states `S`, probabilities `π s > 0` summing to one, output `Y s > 0`,
 state prices `π s / Y s`.  The claim to all output costs one (stage 266, `equity_budget`),
 so its expected gross return is `∑ s, π s * Y s`.  A claim paying one unit in every state

@@ -9,6 +9,8 @@ import ShareConvergence
 /-!
 # Scope and process re-audit (Stage 1780)
 
+**Status: PARTIAL.**
+
 Integrated in v2.34. Residuals 11--12
 of the residual feasibility audit: re-audit, do not re-draft, the
 scope legs of Stages 1726--1769, and state the process gates.

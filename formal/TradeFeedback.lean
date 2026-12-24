@@ -2,6 +2,8 @@ import TradeLimit
 
 /-! Stage 486: secondary trade that responds to holdings.
 
+**Status: PARTIAL.**
+
 Stage 472 treated date-`t` trade `e_t` as a given sequence and showed `x_t → 1/n` iff
 `e_t → 0`. Here trade depends on the household's own position `d_t = y_t − 1/n`, through the
 stage-435 law `y_{t+1} = step(γ, lam, n, y_t + e_t)`, so `d_{t+1} = ρ(d_t + e_t)` with

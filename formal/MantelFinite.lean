@@ -3,6 +3,8 @@ import Mathlib
 /-!
 Stage 296: Mantel with continuous preferences on any finite set of prices.
 
+**Status: PROVED.**
+
 Given finitely many distinct, strictly positive, normalised price vectors and any excess
 demands satisfying Walras' law at them, there are as many consumers as goods, each with a
 continuous, concave, strictly monotone utility over net trades, whose optimal net trades at

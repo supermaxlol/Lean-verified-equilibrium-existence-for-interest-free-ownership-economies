@@ -12,6 +12,8 @@ import LeviesAndInheritance
 /-!
 # Comparative statics and sensitivity (Stage 1358)
 
+**Status: PARTIAL.**
+
 The signed-statics drafts (Stages 1310--1312) and the parameter-bounds draft (Stage 1314) are not
 integrated, so nothing here imports them; they are cited in prose only. This stage instead signs
 comparative statics on landed closed forms and on elementary closed forms identified with landed

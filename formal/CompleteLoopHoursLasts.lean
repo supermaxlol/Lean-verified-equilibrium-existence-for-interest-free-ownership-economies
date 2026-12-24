@@ -9,6 +9,8 @@ import CompleteLoopVoteTreeRange
 /-!
 # What keeps compute scarce when the levy lowers hours
 
+**Status: PROVED.**
+
 A vote on who pays the levy has one best split per household when compute is
 scarce (`CompleteLoopHoursScarce`), and can jump when it is not. This file gives
 the condition on primitives that keeps compute scarce from one date to the next,

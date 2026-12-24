@@ -3,6 +3,8 @@ import Mathlib
 /-!
 Stage 268: ownership implements the complete-markets equilibrium for homothetic utility.
 
+**Status: PROVED.**
+
 Generalises stage 266 from log utility to any felicity `u` with a marginal-utility function
 `m` that is a supergradient (`u a ≤ u b + m b * (a - b)`) and homogeneous
 (`m (w * y) = h w * m y`).  State prices are `π s * m (Y s)`.

@@ -3,6 +3,8 @@ import Mathlib
 /-!
 Stage 313: random audits with a bounded penalty.
 
+**Status: PROVED.**
+
 Stage 308 used the maximal penalty (full surrender on a detected lie).  Here a detected misreport
 costs the true repayment plus a fine `F ≥ 0`.  A borrower in state `s` who reports `m` saves the gap
 `D = R s − R m` unless audited (probability `a`).

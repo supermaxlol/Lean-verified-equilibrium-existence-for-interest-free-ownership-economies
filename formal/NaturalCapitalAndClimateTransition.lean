@@ -10,6 +10,8 @@ import TaxRedistribution
 /-!
 # Natural capital and climate transition (Stage 1400)
 
+**Status: PARTIAL.**
+
 Roadmap 1367--1416, Milestone 17 (1397--1401), Stage 1400:
 natural-resource stocks, environmental degradation and investment in
 transition. The landed base already has the pieces separately: a

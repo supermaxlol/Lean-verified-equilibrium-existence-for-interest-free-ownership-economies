@@ -13,6 +13,8 @@ import VotingRulesOnMenu
 /-!
 # Constitutional safeguards (Stage 1269)
 
+**Status: PARTIAL.**
+
 Stage 1268 proved the closure trap: an incumbent majority can
 close access and keep it closed, because excluded holders lose
 exactly the vote that could reopen. This stage prices the

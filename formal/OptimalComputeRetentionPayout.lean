@@ -18,6 +18,8 @@ import EndogenousComputeSubscriptions
 /-!
 # Optimal compute retention and payout (Stage 1212)
 
+**Status: PARTIAL.**
+
 Through Stage 1207 subscriptions clear and retained cash enters the funding
 identity as a derived term (Stage 1173), but the retention/payout margin
 itself was supplied: nobody chose how much of compute receipts to retain for

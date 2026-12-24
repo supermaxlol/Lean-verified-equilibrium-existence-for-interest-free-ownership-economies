@@ -12,6 +12,8 @@ import DatedJointExistence
 /-!
 # Binding price and ownership price in the tuple (Stage 1773)
 
+**Status: PARTIAL.**
+
 Integrated in v2.34. This stage attacks
 residual 3 (binding price in
 tuple plus ownership-price level, class A with a class C

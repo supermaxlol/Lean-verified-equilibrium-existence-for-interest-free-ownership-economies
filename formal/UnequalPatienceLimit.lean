@@ -14,6 +14,8 @@ import UnequalPatienceComputeVoting
 /-!
 # Unequal patience limit (Stage 1259)
 
+**Status: PARTIAL.**
+
 Milestone 2, who owns what, on the joined share map of Stage
 1257: saving weights are patience `par.βi` in the log case and
 `(par.βi i) ^ (1 / par.σ)` in the CRRA case, issuance is the

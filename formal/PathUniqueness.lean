@@ -3,6 +3,8 @@ import Mathlib
 /-!
 # Stage 370: when the transition path is unique
 
+**Status: PARTIAL.**
+
 Stage 364 proved that a finite-horizon perfect-foresight equilibrium path exists for every
 `γ > 0` (Brouwer), but not that it is unique. This file gives sufficient conditions for
 uniqueness. The definitions of stage 364 are restated (`B`, `amp`, `T`, `F`, `ex`, `rr`, `savN`,

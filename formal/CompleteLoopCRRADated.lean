@@ -9,6 +9,8 @@ import CRRAComputeHouseholds
 /-!
 # CRRA owners facing a changing return
 
+**Status: PROVED.**
+
 `CompleteLoopCRRA` gives CRRA owners at a constant return. On the
 production core (`CompleteLoopProduction`) the return changes date by
 date. This file solves the CRRA owner's problem on any return path whose

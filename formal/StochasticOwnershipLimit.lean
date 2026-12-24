@@ -12,6 +12,8 @@ import ConstrainedShares
 /-!
 # Stochastic ownership limit: luck concentrates (Stage 1282)
 
+**Status: PARTIAL.**
+
 Milestone 6, general CRRA under shocks. The roadmap name for
 this stage collides with the existing share-space module
 `StochasticOwnership` (Stage 436 exhibits `equal_rule`,

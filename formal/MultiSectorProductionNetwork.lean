@@ -8,6 +8,8 @@ import ProductiveNetwork
 /-!
 # Stage 1347: MultiSectorProductionNetwork
 
+**Status: PARTIAL.**
+
 A multi-sector production network: sectors `ι` produce gross output
 using intermediate inputs from each other (input-output matrix `A`,
 where `A i j` is the amount of sector `i` output used per unit of

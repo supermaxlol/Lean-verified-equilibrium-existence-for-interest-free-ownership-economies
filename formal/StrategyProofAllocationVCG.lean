@@ -3,6 +3,8 @@ import Mathlib
 /-!
 # Stage 864: Strategy-proof VCG project allocation and Gale–Shapley investor–enterprise matching
 
+**Status: PROVED.**
+
 Ported and adapted to Lean 4.35 from `PaperLib.Optimization.GameTheory.VickreyClarkeGroves`,
 `QuasilinearVCG`, and `StableMatching` (The PaperLib contributors, Apache 2.0 license), with
 original interest-free funding mechanism bridges appended below. All proofs depend strictly on

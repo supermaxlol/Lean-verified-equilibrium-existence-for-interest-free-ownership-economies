@@ -11,6 +11,8 @@ import LucasTransversality
 /-!
 # Envelope, interiority and TVC (Stage 1774)
 
+**Status: PARTIAL.**
+
 Roadmap 1770--1781, residual 5 (envelope/Euler growth, Ramsey TVC,
 Class B interiority). Integrated in v2.34. Canonical discipline: primitives (technology `α A δ`,
 patience `β`, curvature `σ`, utility `u`, Inada behaviour) are

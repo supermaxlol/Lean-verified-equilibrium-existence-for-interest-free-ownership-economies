@@ -13,6 +13,8 @@ import ComputeIndustryGE
 /-!
 # Long-run compute industry equilibrium (Stage 1163)
 
+**Status: PARTIAL.**
+
 Wave 2's pieces exist separately: entry and exit (Stage 1157), rationing
 (Stage 1159), tied bottleneck rents (Stage 1160), the investment game
 (Stage 1161), capacity cycles (Stage 1162), and Wave 1's dated clearing

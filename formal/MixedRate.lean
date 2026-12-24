@@ -2,6 +2,8 @@ import MixedWelfarePath
 
 /-! Stage 475: the rate of convergence under mixed payout rules.
 
+**Status: PROVED.**
+
 Stages 463–464: under a mixed rule (fraction `lam` of output to contributors), the distance of
 holdings from equal shares is `P_t` times its initial value, and the welfare shortfall is
 `c·G₀·P_t²`, where `P_t = Π_{s<t} (N₀ + sD + A)/(N₀ + sD + D)`. `P_t → 0` was proved; the rate

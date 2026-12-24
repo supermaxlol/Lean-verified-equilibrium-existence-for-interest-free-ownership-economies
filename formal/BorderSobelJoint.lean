@@ -3,6 +3,8 @@ import Mathlib
 /-!
 Stage 319: the Border–Sobel program with the repayment schedule chosen too.
 
+**Status: PARTIAL.**
+
 Stage 315 found the cheapest audit schedule `astar` for a *given* repayment schedule `R`.  Here the
 lender also chooses `R`, subject to repayments within output, truth-telling, and breaking even
 after audit costs (`Feasible`).

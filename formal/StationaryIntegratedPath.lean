@@ -9,6 +9,8 @@ import StationaryPartialDepreciationComputeGE
 /-!
 # Stationary integrated path (Stage 1273)
 
+**Status: PARTIAL.**
+
 **Adequacy settlement, before any statement.** Stage 1186's
 aggregates are not a stationary state of the derived-context
 economy: Stage 1254 recorded that adequacy fails there

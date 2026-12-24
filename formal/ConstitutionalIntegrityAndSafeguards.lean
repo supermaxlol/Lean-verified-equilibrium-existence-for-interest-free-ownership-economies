@@ -9,6 +9,8 @@ import InfiniteAmendmentCycles
 /-!
 # Constitutional integrity and safeguards (Stage 1340)
 
+**Status: PARTIAL.**
+
 Stages 1230–1236 built the constitutional primitives, Stage
 1269 priced safeguards as a filter on the governance menu,
 Stage 1289 classified which locks are stable forever, and

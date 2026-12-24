@@ -4,6 +4,8 @@ import PathUniquenessTwoClass
 /-!
 # Stage 397: path uniqueness for every patience profile, every γ > 1, every horizon
 
+**Status: PROVED.**
+
 Setting: the stage-364 system with no issuance (`g = 0`), `IsFix N π c κ ρ` with
 `c h k = b h ^ k`, any finite set of households with patience `b h > 0` (no restriction on
 the number of distinct values) and weights `π h ≥ 0`.

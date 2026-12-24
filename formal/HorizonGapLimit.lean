@@ -9,6 +9,8 @@ import HorizonGap
 /-!
 # The horizon gaps vanish (Stage 902)
 
+**Status: PARTIAL.**
+
 Stage 889 bounded how far the finite-horizon plan sits from the infinite-horizon plan. Here we
 show both gaps go to zero.
 

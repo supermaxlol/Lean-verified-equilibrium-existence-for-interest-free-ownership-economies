@@ -10,6 +10,8 @@ import BellmanContraction
 /-!
 # Certified equilibrium algorithms (Stage 1090)
 
+**Status: PROVED.**
+
 For the productive network of Stage 1070, a computed bundle can be checked rather than trusted.
 
 * `lower_certificate`: if a bundle `lo` satisfies `lo ≤ A lo + c`, it lies below the true gross

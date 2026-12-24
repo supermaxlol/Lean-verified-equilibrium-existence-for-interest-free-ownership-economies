@@ -12,6 +12,8 @@ import FirmOptimalComputeDemand
 /-!
 # Endogenous factor and goods prices (Stage 1348)
 
+**Status: PARTIAL.**
+
 The base pins the compute price at unit cost `unitCost q a`
 (Stage 1136, Stage 1174 `JointClearing.price_cost`), and the
 Stage 1320 draft forms the scalar compute price, wage and rent

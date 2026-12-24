@@ -3,6 +3,8 @@ import LogUniqueness
 /-! Stage 429: uniqueness of the stage-414 multi-issue equilibrium WITH cross-price
 effects.
 
+**Status: PROVED.**
+
 Stage 425 proved uniqueness when demand for each issue depends only on its own price. Here
 demand for issue `j` may depend on all issue prices. Two conditions:
 

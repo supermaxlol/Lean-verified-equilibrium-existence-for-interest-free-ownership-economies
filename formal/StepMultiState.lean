@@ -3,6 +3,8 @@ import StepSlope
 
 /-! Stage 836: uniqueness of the foreseen-surplus step with several states and increasing returns.
 
+**Status: PROVED.**
+
 785 settled the one-state case: the step is unique when `Σ_h k_h/(1+γ_h) < 1`, where `k_h` bounds how fast the
 ratio `c/a` falls as the anticipated aggregate `A` rises, and the bound is sharp. With several states the optimum
 has no closed form. Here:

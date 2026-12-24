@@ -13,6 +13,8 @@ import ESCBookBudgetDynamics
 /-!
 # Viability and domain bounds (Stage 1323)
 
+**Status: PARTIAL.**
+
 Milestone 2 of the closure programme (1322--1326). Stages 1156,
 1204, 1246 and 1275 characterised viability cumulatively, but on
 supplied paths and budgets: the capacity path, the budget and the

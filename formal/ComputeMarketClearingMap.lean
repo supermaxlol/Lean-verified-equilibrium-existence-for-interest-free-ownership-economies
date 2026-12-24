@@ -17,6 +17,8 @@ import ProductiveComputeEquilibrium
 /-!
 # Compute market-clearing map (Stage 1242)
 
+**Status: PARTIAL.**
+
 Wave 10 assembles an existence argument, and this stage assembles
 the object Stage 1244 must solve: the excess-demand correspondence
 built from the Stage 1239 operator/firm best responses and the

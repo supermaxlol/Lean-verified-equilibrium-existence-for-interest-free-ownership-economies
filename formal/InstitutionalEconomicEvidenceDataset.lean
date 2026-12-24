@@ -10,6 +10,8 @@ import FinancingClaims
 /-!
 # Institutional economic evidence dataset (Stage 1409)
 
+**Status: PARTIAL.**
+
 Roadmap 1367--1416, Milestone 19 (1407--1411), Stage 1409: reproducible data on
 productive ownership, financing arrangements, institutional rules and outcomes. The
 landed base already has the pieces separately: an evidence rule reads reports alone,

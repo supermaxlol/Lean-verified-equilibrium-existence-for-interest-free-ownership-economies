@@ -15,6 +15,8 @@ import NoBorrowingComputeEquilibrium
 /-!
 # Endogenous reproducing economy (Stage 1186, capstone)
 
+**Status: PARTIAL.**
+
 Assembly stage: the first complete endogenous reproducing economy, the
 target stopping point of the programme. Wave 4 removed the restrictions
 Stage 1176 (first working model) left open — log utility (1178), full

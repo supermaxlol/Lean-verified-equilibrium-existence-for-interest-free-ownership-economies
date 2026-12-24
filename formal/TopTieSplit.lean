@@ -9,6 +9,8 @@ import StationaryHolder
 /-!
 # Ties at the top patience (Stage 919)
 
+**Status: NEGATIVE.**
+
 Stage 908 built the stationary state with one most patient household. Here several households
 share the top patience: `β_i R = 1` for every `i` in a set `S`.
 

@@ -5,6 +5,8 @@ Authors: Shehzad Ahmed
 
 # Step C: a closed produced-capital economy
 
+**Status: PROVED.**
+
 Step A (`ProducedCapitalPath`) needs strictly positive outside endowments at every date.
 This file removes that need. Outside endowments may now be zero, at every date and for
 every good. The only primitive inflow left is enterprise operating capacity `Y`, owned

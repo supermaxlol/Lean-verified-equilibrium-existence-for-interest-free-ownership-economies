@@ -17,6 +17,8 @@ import ComputeEventRevenueLedger
 /-!
 # Contingent compute payment rights (Stage 1222)
 
+**Status: PARTIAL.**
+
 A recognised payment right is a claim on settled receipts, and settled
 receipts are state-contingent: what the ledger of Stage 1217 settles
 depends on which jobs are recognised, which disputes survive and which

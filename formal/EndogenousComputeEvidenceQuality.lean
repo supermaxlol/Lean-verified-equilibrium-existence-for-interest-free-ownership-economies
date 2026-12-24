@@ -17,6 +17,8 @@ import ComputeEventRevenueLedger
 /-!
 # Endogenous compute evidence quality (Stage 1218)
 
+**Status: PARTIAL.**
+
 Stage B1 derived dated receipts from recognised-and-settled activity, but the metering
 that decides recognition was supplied: how good the evidence is, and what it costs, sat
 outside the economy. This stage makes evidence quality a choice. The operator/project

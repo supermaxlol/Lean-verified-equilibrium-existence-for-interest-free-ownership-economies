@@ -13,6 +13,8 @@ import UncertainRun
 /-!
 # State-contingent governance (Stage 1235)
 
+**Status: PARTIAL.**
+
 Stages 1227–1234 endogenised rule-setting across dates, but the
 constitution of Stage 1230 is still one tuple: the same quota, cap,
 audit budget and issuance ballot in every circumstance. This stage

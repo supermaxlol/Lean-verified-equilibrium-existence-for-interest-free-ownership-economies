@@ -15,6 +15,8 @@ import ComputeTechnologyMarkovShocks
 /-!
 # Correlated compute shock law (Stage 1189)
 
+**Status: PARTIAL.**
+
 Stages 1187 and 1188 put compute demand and compute technology under
 separate finite-state Markov processes. This stage joins them: a supplied
 joint kernel on the product state space `S × T`, so demand can be high

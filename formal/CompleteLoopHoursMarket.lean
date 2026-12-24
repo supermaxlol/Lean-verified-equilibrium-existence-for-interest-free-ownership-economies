@@ -9,6 +9,8 @@ import CompleteLoopVoteEconomy
 /-!
 # The labour market of one date, at any capital, capacity and wage levy
 
+**Status: PROVED.**
+
 `CompleteLoopHours` clears the labour market at a constant wage levy and a
 constant compute capacity. The votes of `CompleteLoopVoteEconomy` change
 both from date to date. This file states the market of a single date with

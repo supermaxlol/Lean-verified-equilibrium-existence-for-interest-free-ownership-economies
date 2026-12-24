@@ -9,6 +9,8 @@ import ConstrainedShares
 /-!
 # Unequal saving fractions under pro-rata issuance: closed form (Stage 955)
 
+**Status: PROVED.**
+
 Stages 939 to 942 assumed tied savers save the same fraction. Here each household saves its own
 fixed fraction `κ i > 0`, and issuance is purely pro rata (`λ = 1`).
 

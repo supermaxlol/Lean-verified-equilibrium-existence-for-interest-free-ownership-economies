@@ -11,6 +11,8 @@ import ComputeDemandClearing
 /-!
 # Workload scheduling, backlog and delay (Stage 1152)
 
+**Status: PARTIAL.**
+
 Every compute stage so far is one date at a time or a stock identity. Stage 1133
 clears demand `M / p` against a fixed stock at one date; Stage 1142 counts
 recognised finished jobs in an event history; Stage 1148 records dispatched

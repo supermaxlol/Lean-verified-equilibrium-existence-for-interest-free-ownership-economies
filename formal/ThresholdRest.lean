@@ -3,6 +3,8 @@ import Mathlib
 /-!
 # Stage 368: long-run distributions under threshold (discontinuous) access
 
+**Status: PARTIAL.**
+
 Stage 365 proved that a long-run distribution exists when saving and access rules are
 continuous in the distribution, using Brouwer's theorem. All-or-nothing access rules (a
 household gets new units pro rata only once its share reaches a threshold `θb`, stage 356) are

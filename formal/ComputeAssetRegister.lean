@@ -11,6 +11,8 @@ import ComputeOwnershipDistribution
 /-!
 # The compute asset register (Stage 1148)
 
+**Status: PARTIAL.**
+
 Stage 1147 gave an aggregate compute capital stock,
 `Kc (t + 1) = (1 - δc t) Kc t + I_t`, with the outflow split into wear,
 retirement and obsolescence rates. It did not say where the hardware

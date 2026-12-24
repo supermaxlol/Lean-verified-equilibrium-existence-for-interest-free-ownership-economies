@@ -3,6 +3,8 @@ import Mathlib
 /-!
 # Stage 389: path uniqueness at every horizon without issuance (one patience level, or γ < 2)
 
+**Status: PARTIAL.**
+
 Stage 387 (`PathUniquenessH2.lean`) proved uniqueness of the equilibrium path of the stage 364
 model at horizon two for every `γ > 0`. Longer horizons with `γ > 1` were open. This file settles
 two cases of that problem **at every finite horizon `N`**, for the model **without issuance**

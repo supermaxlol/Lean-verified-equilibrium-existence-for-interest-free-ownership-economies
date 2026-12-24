@@ -3,6 +3,8 @@ import Mathlib
 /-!
 # Stage 343: stability of optimal trades under locally uniform limits
 
+**Status: PARTIAL.**
+
 The grid route to the continuum: rationalise the given excess demand exactly on finer and finer
 finite grids of prices (finite Mantel, stages 296–333), then pass to a limit.  This file proves
 the limit step that does not depend on any estimate:

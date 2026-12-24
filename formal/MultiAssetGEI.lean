@@ -3,6 +3,8 @@ import Mathlib
 /-!
 # Stage 371: many assets, one date: optimal portfolios, state prices, and an equilibrium
 
+**Status: PARTIAL.**
+
 Stage 366 proved that the one-date economy with an equity and a bond has an equilibrium when
 households differ in CRRA risk aversion. This file goes beyond two assets.
 

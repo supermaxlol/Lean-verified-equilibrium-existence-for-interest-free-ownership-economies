@@ -10,6 +10,8 @@ import GovernanceWelfare
 /-!
 # Taxation, redistribution and common infrastructure (Stage 1087)
 
+**Status: PROVED.**
+
 Incomes `y i` of `N` households. A flat levy `τ ∈ [0, 1]` funds an equal transfer, so household
 `i` ends with `post τ y i = (1 - τ) y i + τ ȳ`, where `ȳ` is mean income. A share `σ` of the
 levy can instead fund common infrastructure `G = σ τ ∑ y`, used by all.

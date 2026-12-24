@@ -9,6 +9,8 @@ import StochasticCapstone
 /-!
 # Pathwise solvency and risk sharing (Stage 1334)
 
+**Status: PARTIAL.**
+
 Milestone 4 (stochastic closure), target 1334, recorded in the
 closure map as covered: Stage 1192 separated the solvency
 quantifiers, Stage 1194 characterised state-contingent risk

@@ -3,6 +3,8 @@ import Mathlib
 /-!
 Stage 301: costly state verification and interest-free debt.
 
+**Status: PROVED.**
+
 A borrower needs `I` from a lender.  Project output `y s ≥ 0` depends on a finite state `s`
 seen only by the borrower; the lender can verify the state at cost `c ≥ 0`.  A contract is a
 payment `r s` as a function of the reported state and a set `V` of reports that trigger

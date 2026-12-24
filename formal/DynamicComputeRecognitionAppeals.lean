@@ -16,6 +16,8 @@ import ComputeEventRevenueLedger
 /-!
 # Dynamic compute recognition appeals (Stage 1219)
 
+**Status: PARTIAL.**
+
 Recognition over time. A disputed event enters appeal rounds; each round
 multiplies the residual error mass by a survival factor, delays settlement,
 and moves the funding buffer; finality — paid is final, reversal only before

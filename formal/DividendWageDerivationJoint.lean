@@ -9,6 +9,8 @@ import EndogenousLabourAndHours
 /-!
 # Dividend and wage derivation, joint reading (Stage 1641)
 
+**Status: PARTIAL.**
+
 Roadmap Joint Endogenous Equilibrium 1617--1666, Milestone 43,
 Stage 1641: `DividendWageDerivationJoint`. Integrated stage; not
 integrated into the formal library. Classified

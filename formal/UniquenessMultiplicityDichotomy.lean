@@ -14,6 +14,8 @@ import CanonicalJointTuple
 /-!
 # Uniqueness / multiplicity dichotomy (Stage 1775)
 
+**Status: PARTIAL.**
+
 Roadmap 1770--1781, residual 6 (joint uniqueness vs multiplicity,
 class C: the unconditional claim is false and the NEGATIVE
 boundary is the closure). Integrated in v2.34. Canonical discipline: primitives (economy parameters,

@@ -4,6 +4,8 @@ import Mathlib
 Stage 340 (complements stages 337 and 338): Debreu's decomposition can overshoot the
 necessary endowment floor.
 
+**Status: NEGATIVE.**
+
 Stage 337 gives a sufficient floor, `−mx_i(p_k) ≤ e_i`, tied to the one-consumer-per-good
 decomposition `mx p Z i k s = (Z_k i + c p_k i)(δ_{si} − p_k i p_k s)` with
 `c = 1 + ∑_k ∑_i |Z_k i| / p_k i`. Stage 333 gives the necessary floor

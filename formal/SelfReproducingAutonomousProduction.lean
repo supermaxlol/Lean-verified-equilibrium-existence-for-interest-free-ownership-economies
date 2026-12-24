@@ -9,6 +9,8 @@ import OWRVUpkeepBridge
 /-!
 # Self-reproducing autonomous production (Stage 1426)
 
+**Status: PARTIAL.**
+
 Roadmap 1417--1466, Milestone 22 (1422--1426), Stage 1426, the
 milestone capstone: establish conditions for autonomous productive
 capacity to reproduce itself. Milestone 21 showed production without

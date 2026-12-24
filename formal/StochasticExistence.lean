@@ -12,6 +12,8 @@ import OverlapHeteroExistence
 /-!
 # Existence of the stochastic multi-household equilibrium (Stage 1046)
 
+**Status: PARTIAL.**
+
 Households own shares `θ i > 0` of output (`∑ θ = 1`), share the belief `π` and have log
 utility. Output in state `s` is `Y s > 0`, and the claim on state `s` costs `q s = π s / Y s`.
 

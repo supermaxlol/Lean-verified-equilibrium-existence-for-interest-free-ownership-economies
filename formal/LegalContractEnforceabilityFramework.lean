@@ -11,6 +11,8 @@ import DisputeFinality
 /-!
 # Legal contract enforceability framework (Stage 1413)
 
+**Status: PARTIAL.**
+
 Roadmap 1367--1416, Milestone 20 (1412--1416), Stage 1413: map formal
 contracts and recognised economic rights to actual legal systems and
 enforcement processes. The landed base already has the pieces separately: a

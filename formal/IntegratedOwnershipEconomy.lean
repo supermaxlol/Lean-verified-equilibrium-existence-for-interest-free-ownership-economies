@@ -4,6 +4,8 @@ import ClaimsIncentive
 /-!
 # Stage 846: an integrated ownership-based financial economy
 
+**Status: PROVED.**
+
 Stages 840 and 841 placed enterprises and the energy fund inside a sequential economy with
 date-by-date budgets, but ownership shares were fixed, capital calls were paid pro rata, and
 neither protection reserves nor evidence-determined payouts were part of the equilibrium.

@@ -4,6 +4,8 @@ import Mathlib
 Stage 291: boundary allocations for power utility, and a corner that the Inada condition
 excludes.
 
+**Status: PROVED.**
+
 Includes stage 288 (`boundary_improvable`, `optimum_interior`, square-root instance) and adds:
 * `power_inada`, `power_lip` — `u c = c ^ p` with `0 < p < 1` satisfies both hypotheses;
 * `power_optimum_interior` — for every such power, an optimum over non-negative bundles is

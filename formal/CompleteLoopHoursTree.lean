@@ -9,6 +9,8 @@ import CompleteLoopTreeRangeWitness
 /-!
 # Chosen hours on the event tree
 
+**Status: PROVED.**
+
 `CompleteLoopTreeRange` proves that an economy with production has an
 equilibrium on every finite event tree, with the capital range derived from
 technology and patience. Labour is fixed there. This file lets households

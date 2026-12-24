@@ -16,6 +16,8 @@ import FixedPointTheorems.brouwer
 /-!
 # Levies and inheritance (Stage 1261)
 
+**Status: PARTIAL.**
+
 Milestone 2, who owns what. Which levy or inheritance rules give
 an interior limit on the joined share map, what levy revenue
 funds, and below which threshold a levy does not stop

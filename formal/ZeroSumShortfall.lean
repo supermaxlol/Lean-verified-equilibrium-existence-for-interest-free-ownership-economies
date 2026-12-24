@@ -9,6 +9,8 @@ import CashLimitedIssue
 /-!
 # A cash shortfall is a pure transfer (Stage 895)
 
+**Status: PROVED.**
+
 Stage 894 showed that when bidders are short of cash, buyers gain and existing units lose value.
 Here we show the two amounts are exactly equal. Nothing is created or destroyed. Value only moves.
 

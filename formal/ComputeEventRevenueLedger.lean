@@ -15,6 +15,8 @@ import EscPrimitives
 /-!
 # Compute event revenue ledger (Stage 1217)
 
+**Status: PARTIAL.**
+
 Stage B1 dated one book: one buyer, one operator, two contracts
 (`useContract`, `serviceContract`), one metering history and one dispute
 record per date. This stage generalises the book to a dated revenue ledger

@@ -15,6 +15,8 @@ import StochasticWorkerOwnerGEPartialDepreciation
 /-!
 # Compute income risk sharing (Stage 1194)
 
+**Status: PARTIAL.**
+
 Wave 5 puts the Stage 1186 reproducing economy under finite-state shocks.
 The retained NEGATIVE line of the wave is that ownership shares do not
 insure wage risk: a household paid a state-contingent wage consumes a

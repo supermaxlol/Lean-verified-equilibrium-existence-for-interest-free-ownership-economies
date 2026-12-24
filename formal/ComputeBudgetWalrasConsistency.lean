@@ -30,6 +30,8 @@ import FrontierResults
 /-!
 # Compute budget and Walras consistency (Stage 1243)
 
+**Status: PARTIAL.**
+
 Stage 1242 assembled the excess-demand correspondence; this stage
 prices it. The Walras inequality for the Stage 1242 map is derived
 from the dated budget identities — households exhaust budgets

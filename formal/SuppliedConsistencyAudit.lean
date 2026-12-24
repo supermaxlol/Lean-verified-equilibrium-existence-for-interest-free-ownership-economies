@@ -17,6 +17,8 @@ import TransitionDividendLabour
 /-!
 # Supplied consistency audit (Stage 1247)
 
+**Status: PARTIAL.**
+
 Wave 11 eliminates Stage 1244's supplied `DateConsistency` and
 context path: households, firms, operators, suppliers, ownership
 holders and governance are to generate the consistency conditions

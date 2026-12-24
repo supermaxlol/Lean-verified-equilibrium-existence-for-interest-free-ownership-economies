@@ -8,6 +8,8 @@ import PartialDepreciationHouseholdSaving
 /-!
 # Transition saving rule bridge (Stage 1629)
 
+**Status: PARTIAL.**
+
 Roadmap Joint Endogenous Equilibrium 1617--1666, Milestone 42,
 Stage 1629: `TransitionSavingRule1117Bridge`. Integrated stage; not
 integrated into the formal library. Classified

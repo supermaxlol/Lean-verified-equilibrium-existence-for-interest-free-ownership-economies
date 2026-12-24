@@ -10,6 +10,8 @@ import ShockSharing
 /-!
 # Robustness to parameter uncertainty (Stage 1093)
 
+**Status: PROVED.**
+
 In the productive network of Stage 1070, fix the productivity witness `xb > 0` with
 `A xb < xb` and its slack `d = xb - A xb > 0`.
 

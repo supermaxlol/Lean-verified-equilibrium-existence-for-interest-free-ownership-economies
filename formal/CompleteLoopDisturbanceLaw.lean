@@ -9,6 +9,8 @@ import CompleteLoopTrajLaw
 /-!
 # B3: ESC's disturbances as OWRV observations
 
+**Status: PROVED.**
+
 Stage 1862's eight named disturbances form a finite alphabet. Any
 history-dependent law `P` on it, including reactive ones, gives OWRV's
 Ionescu-Tulcea trajectory measure `trajLaw P` on disturbance paths

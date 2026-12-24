@@ -6,6 +6,8 @@ coordinate at least `λ M`) and consumption utility `c ↦ u_i((c − e_i)/λ)`,
 concave and strictly monotone; demand `e_i + λ x_i` is unique on `p·c ≤ p·e_i`, consumption is
 nonnegative, and aggregate excess demand is `λ Z` (`mantel_finite_endow`).
 
+**Status: PARTIAL.**
+
 Stage 326: stage 296 with unique demand.
 
 Copy of stage 296 (`MantelFinite`) extended so that each consumer's assigned net trade is the

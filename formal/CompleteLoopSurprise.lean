@@ -8,6 +8,8 @@ import CompleteLoopRepairReserve
 /-!
 # A shock nobody forecast
 
+**Status: PROVED.**
+
 Households plan on a list of shocks and their chances. So far every theorem
 followed histories on that list. Here a bill comes that is on no list. Nobody
 gave it a chance. This file gives the institution's side: how big a reserve

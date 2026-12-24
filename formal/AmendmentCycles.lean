@@ -10,6 +10,8 @@ import GovernanceFeedbackAndAmendment
 /-!
 # Amendment cycles (Stage 1267)
 
+**Status: PARTIAL.**
+
 Stage 1265 defined `Beats` and `Unbeaten` for a voting rule on a
 menu of constitutions and expressly did not claim that an unbeaten
 constitution exists. This stage is the NEGATIVE heart of the

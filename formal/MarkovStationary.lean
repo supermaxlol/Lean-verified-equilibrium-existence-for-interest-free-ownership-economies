@@ -9,6 +9,8 @@ import InvariantLaws
 /-!
 # Stationary laws for every finite Markov kernel (Stage 1110)
 
+**Status: PROVED.**
+
 Closes the gap named in Stage 1047.
 
 **Results.**

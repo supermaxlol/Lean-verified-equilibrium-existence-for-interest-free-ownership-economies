@@ -11,6 +11,8 @@ import ManySaverUnequal
 /-!
 # Possible, reachable and resting ownership splits (Stage 994)
 
+**Status: PROVED.**
+
 Three sets of ownership splits are easy to confuse. A split is *possible* if it lies on the
 simplex and gives every household at least the floor `f = (1 - λ)γ/n/(1 + γ)`. It is *reachable
 in one step* if some saving fractions take some split there in one date. It is a *resting* split

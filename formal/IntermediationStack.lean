@@ -3,6 +3,8 @@ import Mathlib
 /-!
 Stage 311: the interest-free intermediation stack (capstone of 301–310).
 
+**Status: PARTIAL.**
+
 A lender advances principal `I` per member at zero markup.  The member's shortfall after collateral
 is the per-member pooled loss `X ω` (stage 304).  The shortfall is absorbed by a per-member buffer
 

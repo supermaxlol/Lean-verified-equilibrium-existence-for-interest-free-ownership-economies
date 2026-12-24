@@ -9,6 +9,8 @@ import EndogenousFiscalAndLevySystem
 /-!
 # Where the levy goes
 
+**Status: PROVED.**
+
 The settlement link of `CompleteLoopRepairTree` books the whole levy as used
 up at the node that pays it. The institution uses only what administration
 costs. The rest stays in its budget, and a budget cut destroys what is there.

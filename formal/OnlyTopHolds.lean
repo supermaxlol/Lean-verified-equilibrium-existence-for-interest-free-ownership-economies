@@ -9,6 +9,8 @@ import StationaryHolder
 /-!
 # Only the most patient hold capital (Stage 924)
 
+**Status: NEGATIVE.**
+
 Stage 908 showed that the most patient household holding all capital is a stationary state.
 Here the converse: in any stationary state where every plan passes Stage 907's test, a household
 that is strictly less patient than `1 / R` holds no capital.

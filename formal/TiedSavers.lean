@@ -9,6 +9,8 @@ import ManySaverReduce
 /-!
 # No borrowing with several most patient households: the path the shares take (Stage 993)
 
+**Status: PROVED.**
+
 Under the no-borrowing limit, the stationary state of Stage 908 has only the most patient
 households saving. The others save nothing. Stage 919 showed that when several households tie at
 the top patience the split of capital among them is not pinned down, and Stage 930 showed that

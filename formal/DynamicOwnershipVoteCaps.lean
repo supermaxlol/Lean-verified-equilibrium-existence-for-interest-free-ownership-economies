@@ -20,6 +20,8 @@ import UnequalPatienceComputeVoting
 /-!
 # Dynamic ownership vote caps (Stage 1231)
 
+**Status: PARTIAL.**
+
 Stage 1084 proved the static cap: counting votes as `min (x i) κ`
 leaves no member decisive alone at quota `q` provided the
 self-referential condition `κ ≤ q * (capped total)` holds

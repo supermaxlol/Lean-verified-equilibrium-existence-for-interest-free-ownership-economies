@@ -18,6 +18,8 @@ import ComputeParticipationAccessGovernance
 /-!
 # Governance appeals (Stage 1234)
 
+**Status: PARTIAL.**
+
 Stage 1219 appeals a recognition decision inside a supplied rule:
 error decays geometrically with rounds, delay is priced into the
 funding buffer, and finality bounds what can still be corrected.

@@ -4,6 +4,8 @@ import Mathlib
 /-!
 # Stage 364: an equilibrium path with forward-looking saving, finite and infinite horizon
 
+**Status: PARTIAL.**
+
 Continues stages 357 and 363 (definitions restated). Households have CRRA utility with curvature
 `γ > 0` and patience factor `b h = β h ^ (1 / γ)`. A household that saves at date `t` earns the
 gross return `Q t` on saved ownership, and the return is set by the issuance step: `Q t = 1 / B`,

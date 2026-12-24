@@ -9,6 +9,8 @@ import ComputeNetworkShockPropagation
 /-!
 # Compute system viability (Stage 1204)
 
+**Status: PARTIAL.**
+
 Stages 1156 and 1192 treated viability and solvency for one project and
 one budget. This stage lifts both to the joint system: a finite family
 of project budgets (operators, pool, household-facing legs, as supplied)

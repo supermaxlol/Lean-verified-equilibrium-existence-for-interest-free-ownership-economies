@@ -3,6 +3,8 @@ import Mathlib
 /-!
 # Stage 358: the Ramsey rule is paid by ownership, not by a loan
 
+**Status: PROVED.**
+
 The Euler (Ramsey) condition for consumption, `u'(C_t) = β R u'(C_{t+1})`, says that waiting
 must earn the gross real return `R`. It is often read as proving that *interest* must be
 positive. This file shows the required return is delivered in full by ownership of output.

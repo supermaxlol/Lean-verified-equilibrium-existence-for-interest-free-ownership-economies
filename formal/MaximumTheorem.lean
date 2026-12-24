@@ -3,6 +3,8 @@ import Mathlib
 /-!
 Stage 257: the maximum theorem for correspondences.
 
+**Status: PROVED.**
+
 For a continuous objective `f` and a constraint correspondence `B` with closed graph that
 is lower hemicontinuous, the correspondence of maximisers
 

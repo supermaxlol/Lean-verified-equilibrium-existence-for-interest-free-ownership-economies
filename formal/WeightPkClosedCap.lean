@@ -3,6 +3,8 @@ import Mathlib
 /-!
 # Stage 348: unique demand up to the boundary of the closed cap
 
+**Status: PROVED.**
+
 This file is stage 347 in full, with `rich_band` and `pk_unique_closed_cap` added at the end of
 `PkExplicit`: rationalise on a slightly larger open band, so that boundary prices of the closed
 cap `[ε, β]` are interior to the rich set.

@@ -4,6 +4,8 @@ import Mathlib
 Stage 339 (discharges the scalar hypothesis of stage 336): the one-variable inequality for the
 weight `p_k` holds with an explicit exponent.
 
+**Status: PROVED.**
+
 Stage 336 reduced rationalising Debreu's weight-`p_k` consumer on `S_ε` to finding `F, L` with
 
     F b − F a ≤ L a · b · (a − b (a b + √((1 − a²)(1 − b²))))   for a, b ∈ [ε, β].

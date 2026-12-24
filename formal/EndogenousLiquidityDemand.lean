@@ -10,6 +10,8 @@ import ReserveChoice
 /-!
 # Endogenous liquidity demand (Stage 1378)
 
+**Status: PARTIAL.**
+
 Roadmap 1367--1416, Stage 1378: why households and firms demand liquid balances and
 transaction services. The landed base has money held in equilibrium and taxed by money
 growth (`EndogenousMoney.balances_anti`, `young_balances`, `own_money`), precautionary

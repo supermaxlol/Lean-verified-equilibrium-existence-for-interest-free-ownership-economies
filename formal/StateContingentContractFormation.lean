@@ -12,6 +12,8 @@ import EscReplacementAndDistribution
 /-!
 # Stage 1344: StateContingentContractFormation
 
+**Status: PARTIAL.**
+
 Closure target 1344 is **partial**: Stage 1197 prices abstract state-contingent claims and
 characterises their span, Stage 1222 forms contingent payment rights on a *supplied*
 settled-receipts payoff process, and the B1--B3 bridge derives dated receipts from

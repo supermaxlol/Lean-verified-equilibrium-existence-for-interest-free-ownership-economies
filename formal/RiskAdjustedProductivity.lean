@@ -4,6 +4,8 @@ import Mathlib.Analysis.SpecificLimits.Basic
 /-! Stage 461: rule-dependent productivity with risk-averse contributors, and the
 stationary infinite horizon.
 
+**Status: PROVED.**
+
 Stage 460 had risk-neutral contributors, for whom pro rata (`α = 1`) maximises surplus. Here
 (as in stage 454) a household bearing fraction `α` of its contribution's risk pays a risk cost
 `v α² c²/2` and contributes `c* = θα/(κ + vα²)`. Risk-adjusted surplus per household is

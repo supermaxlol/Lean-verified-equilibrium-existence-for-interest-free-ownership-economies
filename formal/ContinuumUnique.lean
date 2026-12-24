@@ -3,6 +3,8 @@ import Mathlib
 /-!
 Stage 331 (extends stage 330): unique demand on a continuum of prices.
 
+**Status: PARTIAL.**
+
 Debreu's constant-weight consumer `x q = c (e_k − q_k q)` on any set `P` of unit prices with
 coordinates at least `ε > 0` is rationalised by a continuous, concave, strictly monotone utility
 for which `x p` is the **unique** maximiser on the budget `{y | p·y ≤ 0}` for every `p ∈ P`

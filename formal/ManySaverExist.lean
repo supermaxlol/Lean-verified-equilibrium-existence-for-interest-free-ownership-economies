@@ -9,6 +9,8 @@ import ManySaverReduce
 /-!
 # Many savers: a stationary split exists (Stage 968)
 
+**Status: PROVED.**
+
 Setting of Stage 967: `n` households with saving fractions `κ_i > 0`, issuance `γ > 0`, and the
 part `1 - λ > 0` of new shares spread equally.
 

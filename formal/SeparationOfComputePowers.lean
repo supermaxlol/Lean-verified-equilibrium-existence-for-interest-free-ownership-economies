@@ -34,6 +34,8 @@ import VotedOwnership
 /-!
 # Separation of compute powers (Stage 1236)
 
+**Status: PARTIAL.**
+
 Stages 1227–1235 endogenised rule-setting across dates: the issuance
 vote retaken each date, patience-driven capture against the grant
 floor, coalitions and blocking minorities, constitutional amendment,

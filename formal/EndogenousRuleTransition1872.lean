@@ -8,6 +8,8 @@ import CountervailingCapacity1871
 /-!
 # Endogenous rule transition (Stage 1872)
 
+**Status: PARTIAL.**
+
 Plan objective (Phase I): define the transition from existing
 rules to new rules through specified governance procedures,
 

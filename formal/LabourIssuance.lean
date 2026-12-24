@@ -9,6 +9,8 @@ import ConstrainedShares
 /-!
 # Issuance weighted by labour (Stage 929)
 
+**Status: PROVED.**
+
 Stage 909's issuance gives the fraction `λ` of new shares pro rata and the rest in equal parts.
 Here the rest goes by labour supplied: household `i` gets the weight `ℓ_i`, with `ℓ_i ≥ 0` and
 `Σ ℓ_i = 1`.

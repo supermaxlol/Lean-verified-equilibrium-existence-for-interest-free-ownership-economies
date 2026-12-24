@@ -11,6 +11,8 @@ import ProductionEconomy
 /-!
 # General production equilibrium (Stage 1371)
 
+**Status: PARTIAL.**
+
 Roadmap 1367--1416, Milestone 11 (general production theory),
 Stage 1371: existence and characterisation of production
 equilibrium across the specified technology classes. Stages

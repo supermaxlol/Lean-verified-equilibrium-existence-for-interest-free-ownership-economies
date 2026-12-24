@@ -4,6 +4,8 @@ import Mathlib
 # Stage 380: incomplete markets with many assets: the household optimum exists at every
 # arbitrage-free price
 
+**Status: PROVED.**
+
 Stages 366, 371 and 375 left open the existence of equilibrium with many assets, incomplete
 markets and heterogeneous risk aversion. Stages 371 and 375 named the missing ingredients:
 existence of each household's optimal portfolio at arbitrary arbitrage-free prices, continuity

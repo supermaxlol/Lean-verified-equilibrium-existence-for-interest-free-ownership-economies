@@ -10,6 +10,8 @@ import HolderHoursResponse
 /-!
 # The holder's hours in the joint stationary state (Stage 978)
 
+**Status: PROVED.**
+
 Combine Stage 974 (holder hours `L* - L_w = (w - φρL_w)/((1+φ)w + φρ)`) with Stage 976 (`ρ/w`
 in deep parameters) at the joint stationary state.
 

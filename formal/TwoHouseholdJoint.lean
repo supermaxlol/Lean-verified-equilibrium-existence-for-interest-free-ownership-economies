@@ -9,6 +9,8 @@ import GrantSaving
 /-!
 # The joint path with two households: one resting point, reached from every start (Stage 888)
 
+**Status: PROVED.**
+
 Stage 885 proved that the joint saving-and-issuance map has a resting share distribution, by
 Brouwer. It did not prove that the point is unique or that the path reaches it. Here we prove
 both for two households.

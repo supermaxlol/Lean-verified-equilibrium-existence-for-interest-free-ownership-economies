@@ -4,6 +4,8 @@ import Mathlib
 /-!
 # Stage 386: existence of equilibrium with incomplete markets and heterogeneous CRRA
 
+**Status: PROVED.**
+
 Stage 375 proved existence with many assets and heterogeneous CRRA only under COMPLETE markets;
 stage 382 reduced the incomplete-markets case to a Negishi-type fixed point but left existence
 open. This file closes that case for the one-period, one-good asset economy below, by the

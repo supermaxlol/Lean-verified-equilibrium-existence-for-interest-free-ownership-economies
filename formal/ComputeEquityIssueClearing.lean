@@ -17,6 +17,8 @@ import VotedPricedIssuance
 /-!
 # Compute equity issue clearing (Stage 1208)
 
+**Status: PARTIAL.**
+
 Stage 1207 cleared the subscription quantity: how much cash households
 subscribe out of derived saving, plus the firm's retained leg. This stage
 prices the new issue that cash buys. A compute firm worth `V0` before the

@@ -10,6 +10,8 @@ import TransitionPath
 /-!
 # The optimal path is a fixed-share path (Stage 959)
 
+**Status: PROVED.**
+
 Stage 945 solved the optimal path when capital wears out fully (`δ = 1`). Stages 951 and 952 studied
 paths that invest a fixed share `s` of output. The two meet here.
 

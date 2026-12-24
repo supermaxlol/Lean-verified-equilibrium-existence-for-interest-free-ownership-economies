@@ -3,6 +3,8 @@ import Mathlib
 /-!
 # Self-reproduction of a produced-capital ownership economy (Step D)
 
+**Status: PROVED.**
+
 Step D of the self-reproducing ownership economy (Stages 872–877).
 
 The economy has goods `G` and one process per good. Producing one unit of good `j` at date

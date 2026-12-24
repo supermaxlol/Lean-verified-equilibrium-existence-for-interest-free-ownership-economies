@@ -16,6 +16,8 @@ import LeviesAndInheritance
 /-!
 # Floor design costs (Stage 1286)
 
+**Status: PARTIAL.**
+
 Stage 1285 corrected the existence question for the issuance grant
 floor: interior stationary shares exist under equal patience or an
 active grant leg (`γ > 0`, `lam < 1`), and the floor never literally

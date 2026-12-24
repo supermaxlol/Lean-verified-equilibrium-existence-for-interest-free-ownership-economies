@@ -9,6 +9,8 @@ import ConstrainedShares
 /-!
 # Many savers: the stationary split reduces to one number (Stage 967)
 
+**Status: PROVED.**
+
 There are `n` households. Household `i` saves the fixed fraction `κ_i > 0`. New issuance grows the
 share base by `γ > 0`, and the part `1 - λ > 0` of it is shared equally (Stage 909). Write
 `a = 1 + λγ`, `b = 1 + γ`, `c = (1 - λ)γ / n`, and for a number `M > 0`

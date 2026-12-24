@@ -10,6 +10,8 @@ import WageGrant
 /-!
 # Better technology raises wages, not the return (Stage 935)
 
+**Status: PROVED.**
+
 Compare two stationary economies (Stages 917 and 921) that differ only in productivity `A`.
 
 * `kstar_mono_A`: higher `A` gives a strictly larger capital stock `K*`.

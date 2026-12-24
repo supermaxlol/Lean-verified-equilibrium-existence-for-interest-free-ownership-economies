@@ -10,6 +10,8 @@ import ManySaverOrder
 /-!
 # Households that save by patience: the share path converges, ordered by patience (Stage 992)
 
+**Status: PROVED.**
+
 Stage 885 showed that a log saver with patience `β_i` carries the fraction `β_i` of its total
 wealth into the next date, and it put that rule on one path with issuance: the joint path
 `s ↦ issue(β s / Σ β s)`. It proved that a stationary split exists. It left uniqueness and

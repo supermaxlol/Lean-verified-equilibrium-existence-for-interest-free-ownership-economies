@@ -3,6 +3,8 @@ import Mathlib
 /-!
 # Hawkins–Simon for input-output economies
 
+**Status: PROVED.**
+
 A nonnegative input matrix `A` is *productive* when some strictly positive activity
 vector `r` produces strictly more of every good than it uses: `A r < r`.
 

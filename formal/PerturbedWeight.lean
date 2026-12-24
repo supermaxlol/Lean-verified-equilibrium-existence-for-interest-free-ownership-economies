@@ -3,6 +3,8 @@ import Mathlib
 /-!
 # Stage 342: perturbing a weight that has Afriat numbers with a margin
 
+**Status: PARTIAL.**
+
 Debreu's consumer `k` trades `x p = w p · (e_k − p_k p)`, so with any Afriat numbers `V, λ` the
 continuum Afriat inequalities read
 

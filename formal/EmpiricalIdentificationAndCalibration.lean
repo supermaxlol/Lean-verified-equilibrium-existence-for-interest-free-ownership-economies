@@ -10,6 +10,8 @@ import BridgeCapstone
 /-!
 # Empirical identification and calibration (Stage 1360)
 
+**Status: PARTIAL.**
+
 Milestone 9, robustness and empirical. This stage states what
 calibration against the Stage 1309 observable list could and could
 not deliver, before any data is in hand — and none is: Stage 1315's

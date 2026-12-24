@@ -4,6 +4,8 @@ import Mathlib
 Stage 270: with strictly concave homothetic utility the ownership bundle is the unique
 optimum, and a fixed claim layered on it is strictly costly.
 
+**Status: PROVED.**
+
 Setting of stage 268 with the supergradient inequality strict off the diagonal
 (`u a < u b + m b * (a - b)` for `a ≠ b`).
 

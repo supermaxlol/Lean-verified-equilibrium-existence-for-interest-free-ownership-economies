@@ -8,6 +8,8 @@ import Mathlib
 /-!
 # Reciprocal ownership: rules that respond to the distribution they create (Stage 881)
 
+**Status: PROVED.**
+
 Earlier stages fix the issuance rule and study the ownership distribution it produces
 (Stages 357, 363). Here the rule is itself a state. The distribution `s_t` evolves under the rule
 `λ_t`, and the rule evolves in response to the distribution:

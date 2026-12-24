@@ -19,6 +19,8 @@ import ScopeProcessReaudit
 /-!
 # Closed conditional capstone (Stage 1781) -- composed, PARTIAL
 
+**Status: PARTIAL.**
+
 Integrated in v2.34. Final stage of the residual-closure plan
 (Stages 1770--1781). This file was a checklist and gate definition:
 `closed_conditional_gate_iff` is `Iff.rfl` over supplied evidence

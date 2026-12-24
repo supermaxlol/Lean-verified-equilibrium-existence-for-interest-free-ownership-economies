@@ -9,6 +9,8 @@ import CapacityReplacement
 /-!
 # Interval and uncertain parameters (Stage 1092)
 
+**Status: PROVED.**
+
 Parameters known only to lie in intervals. Each result says that the computed bounds contain
 every value the true parameters could give.
 

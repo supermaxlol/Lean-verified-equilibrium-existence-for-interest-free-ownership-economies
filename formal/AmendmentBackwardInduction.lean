@@ -12,6 +12,8 @@ import RepeatedComputeIssuanceVoting
 /-!
 # Amendment backward induction (Stage 1266)
 
+**Status: PARTIAL.**
+
 Stage 1253's successor is one-step and myopic: the agenda proposal
 is adopted when a decisive coalition strictly prefers its
 current-date payoff, and the access successor is preference-blind.

@@ -11,6 +11,8 @@ import VotingPower
 /-!
 # Comparative constitutional economics (Stage 1412)
 
+**Status: PARTIAL.**
+
 Roadmap 1367--1416, Milestone 20 (1412--1416), Stage 1412, opening
 the institutional implementation milestone: compare governance and
 institutional designs under different ownership distributions and

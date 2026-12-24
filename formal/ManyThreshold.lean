@@ -3,6 +3,8 @@ import ManyTrap
 /-! Stage 591: for three or more households a lead persists strictly below the local value, with an
 explicit threshold.
 
+**Status: NEGATIVE.**
+
 Stage 590 gave the `n`-household bracket `[1 + lam, 1 + (n − 1) lam]` for the equalisation boundary
 (in units of `r (1 − lam)`, power costs `g(k) = (b k)^r`, payout rule `k_i = lam + (1 − lam) x_i`).
 This stage shows the upper end is not sharp for `n ≥ 3`. With `m = n − 1` and

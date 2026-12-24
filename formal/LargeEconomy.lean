@@ -9,6 +9,8 @@ import FactorShares
 /-!
 # Many households (Stage 931)
 
+**Status: PROVED.**
+
 Stages 909 and 928 give closed forms that depend on the number of households `n`. This stage
 asks what happens as `n` grows.
 

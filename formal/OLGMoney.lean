@@ -3,6 +3,8 @@ import Mathlib
 /-!
 # Stage 369: valued fiat money in a stationary overlapping-generations economy
 
+**Status: PROVED.**
+
 A first, narrowly scoped treatment of money inside the model. Each period a generation is born,
 lives two periods, receives `e1 > 0` when young and `e2 > 0` when old, and has utility
 `u c₁ + β u c₂` with `β > 0` and marginal utility `c ^ (−γ)`, `γ > 0` (log and every power

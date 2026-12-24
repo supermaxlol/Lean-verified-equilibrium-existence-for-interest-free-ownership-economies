@@ -2,6 +2,8 @@ import OverlapHeteroExistence
 
 /-! Stage 495: managers' effort and their pay inside the ownership equilibrium.
 
+**Status: PROVED.**
+
 Project `j` is run by one manager per unit of capacity. Effort `e ≥ 0` scales the unit's payoff to
 `e · r s j`, costs the manager `κ_j e²/2`, and is not contractible. The manager is risk neutral with
 expected unit payoff `m_j > 0` at unit effort, and is paid the share `σ_j ∈ [0,1]` of the unit's

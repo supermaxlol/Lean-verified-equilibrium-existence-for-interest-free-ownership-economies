@@ -6,6 +6,8 @@ set_option linter.unusedSectionVars false
 Stage 242: Gale–Nikaido–Debreu for excess-demand CORRESPONDENCES (convex-valued
 demand) — upstream target ①.
 
+**Status: PARTIAL.**
+
 Generalizes `gale_nikaido_debreu` from a continuous excess-demand FUNCTION to a convex-valued,
 closed-graph excess-demand CORRESPONDENCE `Z`. This removes the strict-concavity crutch: a
 quasi-concave household has a convex (not necessarily singleton) demand set, and the

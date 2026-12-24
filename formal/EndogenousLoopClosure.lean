@@ -12,6 +12,8 @@ import OpenWorldRecursiveViability.Core.RecursiveViability
 /-!
 # One theorem for the whole loop (loop closure, PARTIAL)
 
+**Status: PARTIAL.**
+
 The loop is Events, Evidence, Recognition, Contracts, Financing,
 Production, Household income, Saving, Ownership, Governance,
 Settlement, and back to Events. This file states one theorem,

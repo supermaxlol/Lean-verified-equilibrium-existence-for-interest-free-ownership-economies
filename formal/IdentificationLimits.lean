@@ -11,6 +11,8 @@ import DebtContractPrimitive
 # Identification limits: regime not identified from observables
 (Stage 1313)
 
+**Status: PARTIAL.**
+
 Milestone 10's principal NEGATIVE. Stage 1309 fixed an observable
 list — land share of collateral, investment rate, top ownership
 share, Herfindahl index, default rate — as ratios and concentration

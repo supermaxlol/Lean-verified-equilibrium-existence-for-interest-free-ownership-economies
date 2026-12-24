@@ -9,6 +9,8 @@ import VotedOwnership
 /-!
 # One share, one vote: the voted rule still never changes (Stage 891)
 
+**Status: PROVED.**
+
 Stage 890 fixed the voting weights. Here each household votes with its current share, so the
 weights move with the shares. This is Stage 882's `votedPath` with `wt s = s`.
 

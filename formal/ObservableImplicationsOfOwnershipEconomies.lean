@@ -10,6 +10,8 @@ import FinancingClaims
 /-!
 # Observable implications of ownership economies (Stage 1407)
 
+**Status: PARTIAL.**
+
 Roadmap 1367--1416, Milestone 19 (1407--1411), Stage 1407, the milestone
 opener: testable implications of the theory for output, investment,
 ownership, risk and distribution. The landed base already has the pieces

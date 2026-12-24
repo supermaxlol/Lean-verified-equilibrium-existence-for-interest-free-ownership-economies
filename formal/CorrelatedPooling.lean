@@ -3,6 +3,8 @@ import Mathlib
 /-!
 Stage 322: pooling a finite number of correlated risks.
 
+**Status: PROVED.**
+
 Finite probability space, `N` losses `L i`.  Each has variance `v`, and every pair has covariance
 `c` (equicorrelated).  Complements stage 310, which took the limit `N → ∞`.
 

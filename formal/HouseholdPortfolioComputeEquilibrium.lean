@@ -13,6 +13,8 @@ import PartialDepreciationHouseholdSaving
 /-!
 # Household portfolio allocation between goods capital and compute claims (Stage 1182)
 
+**Status: PARTIAL.**
+
 Stage 1173 proved the funding identity `invGoods + invComputeCash = savings + retained`
 but supplied the allocation of saving between the two stocks, and Stage 1176 kept that
 allocation supplied. This stage derives the allocation margin. A household splitting total

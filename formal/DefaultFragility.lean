@@ -11,6 +11,8 @@ import ViabilityForever
 /-!
 # Default and fragility (Stage 1298)
 
+**Status: PARTIAL.**
+
 Milestone 8 compares one restricted economy with
 interest-bearing debt banned (R0) and allowed (R1). This stage
 states the fragility difference. R1 adds a failure mode R0 does

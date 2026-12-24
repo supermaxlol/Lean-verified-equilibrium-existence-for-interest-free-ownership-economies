@@ -8,6 +8,8 @@ import CompleteLoopCRRA
 /-!
 # The complete core with the price leg's own production (reversal 7, PROVED)
 
+**Status: PROVED.**
+
 Reversed choice: **output as the reduced form `A K`.** In the 1771 core,
 in `CompleteLoopCore` and in `CompleteLoopCRRA`, dividends, wages and
 the capital law use output `A K`, while the compute price leg uses the

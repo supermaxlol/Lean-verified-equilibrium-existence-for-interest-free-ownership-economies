@@ -3,6 +3,8 @@ import ManyEqualisation
 /-! Stage 590: a persistent lead for any number of households above the local value, and the
 `n`-household bracket.
 
+**Status: NEGATIVE.**
+
 Stage 589 proved that for `n` households under power costs `g(k) = (b k)^r` and the mixed payout
 rule `k_i = lam + (1 − lam) x_i`, `r (1 − lam) ≤ 1 + lam` implies equalisation. Stage 485 gave the
 local value `r (1 − lam) = 1 + (n − 1) lam`. This stage proves that above the local value a lead

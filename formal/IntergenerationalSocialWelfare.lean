@@ -10,6 +10,8 @@ import GovernanceWelfare
 /-!
 # Intergenerational social welfare (Stage 1401)
 
+**Status: PARTIAL.**
+
 Roadmap 1367--1416, Milestone 17 (1397--1401), Stage 1401, the Milestone 17 capstone: distribution
 of costs, productive assets, public goods and environmental resources across generations. The landed
 base already has the pieces separately: an estate divided among heirs each generation leaves each

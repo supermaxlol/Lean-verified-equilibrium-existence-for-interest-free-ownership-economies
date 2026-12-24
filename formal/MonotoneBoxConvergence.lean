@@ -3,6 +3,8 @@ import Mathlib
 /-!
 # Stage 859: Boyd–Wong nonlinear contractions and global monotone box convergence for forward ownership dynamics
 
+**Status: PARTIAL.**
+
 Ported and adapted to Lean 4.35 from `PaperLib.Analysis.FixedPoint.BoydWong` and
 `PaperLib.Dynamics.FixedPoint.MonotoneMap.OrthantOrder` (The PaperLib contributors, Apache 2.0
 license), with original forward-ownership convergence bridges appended below. All proofs depend

@@ -9,6 +9,8 @@ import LabourIssuance
 /-!
 # Ownership follows labour income (Stage 934)
 
+**Status: PROVED.**
+
 Combine Stage 925 (household `i` earns `ℓ_i w`) with Stage 929 (issuance weighted by `ℓ`). In the
 single-saver state:
 

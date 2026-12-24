@@ -3,6 +3,8 @@ import DynamicIntegratedEconomy
 /-!
 # Stage 869: Cross-Period Perfect-Foresight Ownership–Storage Equilibrium and Intertemporal Asset Pricing
 
+**Status: PROVED.**
+
 Closes the cross-period perfect-foresight dynamics open item in `docs/ROADMAP.md` (upgrading Stage
 847's myopic `DynamicIntegratedEconomy.integrated_dynamic_path`):
 

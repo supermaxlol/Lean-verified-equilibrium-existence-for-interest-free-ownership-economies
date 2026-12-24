@@ -10,6 +10,8 @@ import WealthSavingContraction
 /-!
 # Error bounds (Stage 1091)
 
+**Status: PROVED.**
+
 A map `T` on a metric space is a contraction with factor `K < 1` and has a fixed point `xs`.
 
 * `a_posteriori`: for any point `x`, `dist x xs ≤ dist x (T x) / (1 - K)`. One step of the

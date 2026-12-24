@@ -9,6 +9,8 @@ import RamseySufficient
 /-!
 # Which way consumption moves along an Euler path (Stage 983)
 
+**Status: PROVED.**
+
 Setting of Stage 980, with `0 ≤ δ` and `0 < β < 1`.
 
 * `mpk_anti`: the marginal product `α A K^(α-1)` strictly falls as `K` rises.

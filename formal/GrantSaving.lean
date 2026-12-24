@@ -10,6 +10,8 @@ import VotedOwnership
 /-!
 # Saving and issuance on one path (Stage 885)
 
+**Status: PARTIAL.**
+
 Stage 882 had households save optimally, and it had issuance with an equal grant. It did not put
 the two on one path. The difficulty is that a grant is income. A household that expects grants
 does not save the fraction `β` of its financial wealth. This stage handles that and then studies

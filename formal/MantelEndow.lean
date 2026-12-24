@@ -4,6 +4,8 @@ import Mathlib
 Stage 312: Mantel with endowments (`mantel_endow`): consumption `e_k + x_k(p) ≥ 0`, budget
 `p·c ≤ p·e_k`, unique demand, for endowments above an explicit bound.
 
+**Status: PROVED.**
+
 Built on stage 307 (compact domain, derived continuity) and stage 306: Mantel/Debreu on a
 continuum of prices with unique demand.
 

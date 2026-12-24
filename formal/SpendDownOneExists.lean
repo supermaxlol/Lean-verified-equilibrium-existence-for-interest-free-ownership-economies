@@ -9,6 +9,8 @@ import SpendDownOne
 /-!
 # When the one-date spend-down applies (Stage 926)
 
+**Status: PROVED.**
+
 Stage 915 proved the one-date plan optimal under conditions on the saving `s`. Here the
 conditions are stated in terms of starting wealth alone, with `s` given by Stage 915's formula
 `s = (β R W0 - y) / (R (1 + β))`.

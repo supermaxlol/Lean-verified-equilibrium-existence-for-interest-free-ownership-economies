@@ -9,6 +9,8 @@ import StationaryUniqueN
 /-!
 # Unequal shares at rest come only from unequal patience (Stage 912)
 
+**Status: PROVED.**
+
 Stage 911 showed the joint path has one resting distribution for any patience levels. This
 stage says what that distribution looks like.
 

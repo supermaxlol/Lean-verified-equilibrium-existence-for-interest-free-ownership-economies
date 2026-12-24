@@ -12,6 +12,8 @@ import LucasTransversality
 /-!
 # Joint consumption, labour and portfolio choice (Stage 1632)
 
+**Status: PARTIAL.**
+
 Roadmap Joint Endogenous Equilibrium 1617--1666, Milestone 42,
 Stage 1632: `JointConsumptionLabourPortfolio`. Integrated stage; not
 integrated into the formal library. Classified

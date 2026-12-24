@@ -10,6 +10,8 @@ import DepreciationGolden
 /-!
 # The capital holder works less (Stage 958)
 
+**Status: PROVED.**
+
 At the stationary state of Stage 922 the most patient household holds `K = K*_δ` and earns the net
 capital income `m = (R - 1) K`, where `R = 1 - δ + α A K^(α-1)`. Let it choose hours as in Stage
 953, at a wage rate `w > 0`, with the same taste for leisure `φ > 0` as a wage-only household.

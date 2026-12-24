@@ -10,6 +10,8 @@ import CompleteLoopHoursTree
 /-!
 # The complete loop in which the vote on the levy moves hours
 
+**Status: PROVED.**
+
 **The theorem to cite is `split_votes_tight`.** Its witness is `split_witness`,
 and its limits are listed below in full.
 

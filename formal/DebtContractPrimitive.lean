@@ -13,6 +13,8 @@ import ComputeSupplierOwnerLossPriority
 /-!
 # Debt contract primitive (Stage 1291)
 
+**Status: PARTIAL.**
+
 Milestone 8 compares one restricted economy in two regimes:
 interest-bearing debt banned (R0) and allowed (R1). This stage
 adds debt as a new contract type, not a new economy. A

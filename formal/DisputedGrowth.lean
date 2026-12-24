@@ -4,6 +4,8 @@ import DisputeAudit
 /-! Stage 447: the stage-413 claims and dispute process wired into the growing
 stochastic run.
 
+**Status: PARTIAL.**
+
 Enterprises are `Fin n`. For each date `t`, a protection-claims record `D t` gives the stage-413
 process: claim amounts, pool funds `f0`, external predicates `attests` (independent auditor) and
 `upholds` (arbiter), and a final claims state reachable from the initial one under the 413

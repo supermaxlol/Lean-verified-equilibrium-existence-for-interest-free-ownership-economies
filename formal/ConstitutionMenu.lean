@@ -13,6 +13,8 @@ import EndogenousFiniteHorizonExistence
 /-!
 # Constitution menu (Stage 1264)
 
+**Status: PARTIAL.**
+
 Milestone 3 puts governance choice inside the loop: a finite menu
 of constitutions and access regimes (Stage 1253), backward
 induction over a finite horizon, no convexification of rules

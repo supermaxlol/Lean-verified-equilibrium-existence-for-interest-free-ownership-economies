@@ -2,6 +2,8 @@ import Mathlib
 
 /-! Stage 811 : hardware obsolescence against a debt schedule.
 
+**Status: PROVED.**
+
 Hardware worth `V0 > 0` loses value at rate `δ ∈ [0, 1)` per period (obsolescence plus wear): `V t = V0 (1 − δ)^t`.
 It is financed with debt `D0 ∈ [0, V0]` repaid on a fixed schedule that removes a share `m ∈ [0, 1)` of the
 balance per period: `D t = D0 (1 − m)^t`. A collateral gap is a date with `V t < D t`.

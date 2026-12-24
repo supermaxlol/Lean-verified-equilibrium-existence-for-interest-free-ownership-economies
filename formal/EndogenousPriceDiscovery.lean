@@ -8,6 +8,8 @@ import ComputeOperatorEntryExit
 /-!
 # Endogenous price discovery (Stage 1388)
 
+**Status: PARTIAL.**
+
 Roadmap 1367--1416, Milestone 15 (1387--1391), Stage 1388: price formation and
 adjustment under decentralised supply and demand. The landed base already has entry
 lowering a full-regime clearing price and possibly destroying incumbent viability

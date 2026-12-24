@@ -3,6 +3,8 @@ import Mathlib
 /-!
 # Stage 349: the compactness step of the grid route
 
+**Status: PARTIAL.**
+
 Stage 343 (`GridLimit`) took a sequence of grid economies and assumed the grid utilities
 converge.  This file proves the compactness step that supplies a limit, under explicit
 uniform bounds:

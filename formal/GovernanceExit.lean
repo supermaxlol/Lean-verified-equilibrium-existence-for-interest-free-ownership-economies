@@ -16,6 +16,8 @@ import ComputeConstitutionalAmendments
 /-!
 # Governance exit (Stage 1307)
 
+**Status: PARTIAL.**
+
 Stages 1303–1306 priced leaving for one agent: gain against exit
 cost, coordination, and the buffer needed to fund the cost. This
 stage joins the exit channel to the amendment channel. A worse

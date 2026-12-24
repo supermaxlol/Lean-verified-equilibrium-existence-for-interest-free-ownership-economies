@@ -3,6 +3,8 @@ import PathUniquenessNoIssuance
 /-!
 # Stage 396: path uniqueness with two patience classes, every γ > 1, every horizon
 
+**Status: PROVED.**
+
 Setting: the stage-364 system with no issuance (`g = 0`), `IsFix N π c κ ρ` with
 `c h k = b h ^ k`, where every household's patience is one of two values `bL ≤ bU`
 (any number of households in each class, arbitrary non-negative weights).

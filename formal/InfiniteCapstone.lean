@@ -15,6 +15,8 @@ import InfiniteEquilibrium
 /-!
 # Infinite capstone (Stage 1276)
 
+**Status: PARTIAL.**
+
 Milestones 2 and 5 in one assembly: the ownership limit on the
 infinite derived-context path, with every remaining assumption
 listed in `InfiniteAssumptions` or in a leg hypothesis. Assembly

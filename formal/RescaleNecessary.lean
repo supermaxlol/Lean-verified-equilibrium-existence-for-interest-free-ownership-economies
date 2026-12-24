@@ -3,6 +3,8 @@ import Mathlib
 /-!
 # Stage 325 — the rescaling in stage 323 is necessary
 
+**Status: NEGATIVE.**
+
 Stage 323 realizes *a positive multiple* of an arbitrary Walras-law excess-demand
 field from arbitrary positive endowments. This file shows the multiple cannot be
 dropped: with nonnegative consumption, aggregate excess demand in good `i` is

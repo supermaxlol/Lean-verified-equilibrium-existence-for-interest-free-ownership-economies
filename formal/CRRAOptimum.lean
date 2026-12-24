@@ -3,6 +3,8 @@ import Mathlib
 /-!
 Stage 298: CRRA optimum in closed form for every `p < 1`, `p ≠ 0`.
 
+**Status: PROVED.**
+
 With extended utility (`⊥` off the positive orthant, as in stage 295), the bundle
 `c s = W / (∑ t, q t * r t) * r s`, `r s = (π s / q s) ^ (1 / (1 - p))`, is optimal among all
 non-negative affordable bundles.  For `p < 0` this is the honest model (`c ^ p / p → -∞` at 0).

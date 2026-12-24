@@ -3,6 +3,8 @@ import CESExistence
 /-! Stage 446: existence of the multi-issue CES equilibrium for gross complements
 (`0 ≤ σ ≤ 1`).
 
+**Status: PROVED.**
+
 Stage 431 proved existence for `σ ≥ 1`. For `σ ≤ 1` the exponent `1 − σ ≥ 0`, so on the price
 box `[ε, hi]` the CES denominator is at most `D = Σ a_k hi_k^(1−σ)`, which does not depend on
 `ε`. With `ε ≤ 1`, `ε^(−σ) ≥ 1`, so demand for issue `j` at `q_j = ε` is at least `W a_j / D`.

@@ -11,6 +11,8 @@ import OwnerSavingPath
 /-!
 # Dated joint existence, reconciled to the landed 1770 tuple (Stage 1771)
 
+**Status: PARTIAL.**
+
 Integrated in v2.34. This stage attacks
 residual 1 (dated-share path
 identification, class B) at its first half: existence of a dated

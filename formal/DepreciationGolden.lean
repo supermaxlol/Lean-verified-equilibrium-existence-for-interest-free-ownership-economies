@@ -9,6 +9,8 @@ import ModifiedGoldenRule
 /-!
 # The return on capital with depreciation (Stage 922)
 
+**Status: PROVED.**
+
 Stage 916 had no depreciation. Here a fraction `δ ≥ 0` of capital wears out each date, so
 the gross return is `R(K) = 1 - δ + α A K^(α - 1)`. Write `D = 1 - β (1 - δ)`.
 

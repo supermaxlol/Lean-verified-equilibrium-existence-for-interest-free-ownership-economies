@@ -14,6 +14,8 @@ import DividendHours
 /-!
 # Endogenous labour and hours (Stage 1248)
 
+**Status: PARTIAL.**
+
 Wave 11 eliminates Stage 1244's supplied `DateConsistency` clause by
 clause. This stage closes the labour clauses, `labour_eq` and
 `labour_pos`, and the frozen-`ℓ` defect: hours are household best

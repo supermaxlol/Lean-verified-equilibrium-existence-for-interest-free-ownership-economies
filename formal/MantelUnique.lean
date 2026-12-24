@@ -3,6 +3,8 @@ import Mathlib
 /-!
 Stage 306: Mantel/Debreu on a continuum of prices with unique demand.
 
+**Status: PARTIAL.**
+
 Same setting as stage 302 (prices on `S_ε`, bounded `Z` with Walras' law, Debreu's
 decomposition `x k p = α k p (e_k − p_k p)`).  Here each consumer's preference is built from
 convex hulls of choices instead of supporting half-spaces:

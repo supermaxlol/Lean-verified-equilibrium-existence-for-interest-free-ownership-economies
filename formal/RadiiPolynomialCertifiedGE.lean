@@ -3,6 +3,8 @@ import Mathlib
 /-!
 # Stage 858: Radii-polynomial certified equilibrium computation in Banach spaces and `ℝⁿ`
 
+**Status: PROVED.**
+
 Ported and adapted to Lean 4.35 from `PaperLib.Analysis.FixedPoint.RadiiPolynomial`
 (The PaperLib contributors, Apache 2.0 license), with original ownership general-equilibrium
 certification theorems appended below. All proofs depend strictly on the three standard axioms

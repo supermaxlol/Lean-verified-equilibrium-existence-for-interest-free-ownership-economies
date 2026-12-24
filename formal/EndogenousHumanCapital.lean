@@ -11,6 +11,8 @@ import WageGrant
 /-!
 # Endogenous human capital (Stage 1373)
 
+**Status: PARTIAL.**
+
 Roadmap 1367--1416, Milestone 12 (1372--1376), Stage 1373:
 education, skills, training, productivity and human-capital
 investment. The landed base has labour supply and hours

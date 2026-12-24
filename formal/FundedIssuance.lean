@@ -3,6 +3,8 @@ import UncertainRun
 
 /-! Stage 440: issuance with its cash side (paid reinvestment).
 
+**Status: PROVED.**
+
 Stage 439's `issue` allocated new units without moving cash. Here households PAY for their new
 units at issue price `p_j ≥ 0`. A household's resources fall by `Σ_j p_j · alloc_ij`, and the
 proceeds `p_j · γ N_j` are added to enterprise `j`'s reserve, which is capital retained for

@@ -23,6 +23,8 @@ import FactorPrices
 /-!
 # Endogenous income, expenditure and saving (Stage 1249)
 
+**Status: PARTIAL.**
+
 Wave 11 eliminates Stage 1244's supplied `DateConsistency` clause by
 clause. Stage 1248 derived hours and aggregate labour at the joined
 wage. This stage derives household income, saving and expenditure at

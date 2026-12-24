@@ -11,6 +11,8 @@ import MultiProjectComputePortfolioGE
 /-!
 # Productive project portfolio equilibrium (Stage 1351)
 
+**Status: PARTIAL.**
+
 Stages 1207 to 1209 clear one project at a time: subscriptions
 clear against the amount sought (Stage 1207), the new issue is
 priced and its proceeds fit inside subscriber cash (Stage 1208),

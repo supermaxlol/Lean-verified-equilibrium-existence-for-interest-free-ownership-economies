@@ -3,6 +3,8 @@ import Mathlib
 /-!
 Stage 288: boundary allocations.
 
+**Status: PROVED.**
+
 Bundles are only required to be non-negative.  If marginal utility is unbounded near zero
 (an Inada condition, stated as a hypothesis on `u`) and `u` is Lipschitz from above away
 from zero, then a bundle with zero consumption in one state and positive consumption in

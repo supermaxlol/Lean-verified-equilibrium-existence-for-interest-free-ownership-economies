@@ -3,6 +3,8 @@ import Mathlib
 /-!
 # Stage 351: the benchmark ownership economy is globally stable
 
+**Status: PARTIAL.**
+
 Households share Cobb–Douglas (log) weights `α s > 0` with `∑ α = 1` (the demand rule
 derived in stage 252) and the aggregate endowment is `ω s > 0`. Aggregate excess demand is
 

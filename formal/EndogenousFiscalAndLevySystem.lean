@@ -10,6 +10,8 @@ import GovernanceComparison
 /-!
 # Endogenous fiscal and levy system (Stage 1398)
 
+**Status: PARTIAL.**
+
 Roadmap 1367--1416, Milestone 17 (1397--1401), Stage 1398: taxation,
 levies, transfers, public budgets and fiscal governance. The landed
 base already has the levy pieces separately: a flat levy funding an

@@ -13,6 +13,8 @@ import CapacityReplacement
 /-!
 # From contracts to funding, ownership, investment and production (Stage 1103)
 
+**Status: PARTIAL.**
+
 The amount a book of contracts has paid, `F = payable cs h s.paid`, is spent each period on a
 fixed bundle `b` of investment goods. Final demand is `c0 + F b`.
 

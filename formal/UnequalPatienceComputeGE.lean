@@ -11,6 +11,8 @@ import PartialDepreciationHouseholdSaving
 /-!
 # Unequal patience, ownership concentration and governance weights (Stage 1181)
 
+**Status: PARTIAL.**
+
 Milestone A1 has a single patience `β`, and milestone A2 recorded that as an exclusion:
 in the full-sale ownership dynamics an owner more patient than the share-weighted
 average strictly gains share, so no interior stationary division survives unequal

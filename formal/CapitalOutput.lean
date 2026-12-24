@@ -9,6 +9,8 @@ import DepreciationGolden
 /-!
 # The capital-output ratio (Stage 936)
 
+**Status: PROVED.**
+
 At the stationary capital stock `K*_δ` of Stage 922:
 
 * `kstar_pow`: `K*_δ^(1 - α) = α A β / (1 - β (1 - δ))`.

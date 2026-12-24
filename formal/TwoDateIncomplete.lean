@@ -4,6 +4,8 @@ import Mathlib
 /-!
 # Stage 388: two dates, consumption today, incomplete markets tomorrow
 
+**Status: PROVED.**
+
 Stage 386 proved existence of equilibrium with incomplete markets and heterogeneous CRRA for a
 one-period economy in which consumption is the portfolio payoff, with no consumption at date 0.
 This file adds date-0 consumption: households consume the single good today and hold a portfolio

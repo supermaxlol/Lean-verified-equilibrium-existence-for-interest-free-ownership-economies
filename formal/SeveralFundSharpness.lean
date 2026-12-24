@@ -3,6 +3,8 @@ import MultiFundUnique
 /-!
 # Stage 867: Unconditional uniqueness and monotone comparative statics for several-fund returns
 
+**Status: PROVED.**
+
 Closes the open necessity question left by Stage 845 (`MultiFundUnique`) in `docs/ROADMAP.md`:
 
 Stage 834 (`MultiFund`) proved existence of simultaneous equilibrium returns `R ≥ 1` solving

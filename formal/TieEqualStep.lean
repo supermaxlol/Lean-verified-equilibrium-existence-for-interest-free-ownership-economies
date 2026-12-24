@@ -9,6 +9,8 @@ import ConstrainedShares
 /-!
 # Tied savers with equal saving fractions: one step (Stage 939)
 
+**Status: PROVED.**
+
 Stage 930 showed that under a tie at the top patience, resting ownership is not pinned down by
 the rest-point condition alone. This stage and the next three study the path. Let a set `S` of
 households save the same fraction `q > 0` of their holdings, and let everyone else save nothing

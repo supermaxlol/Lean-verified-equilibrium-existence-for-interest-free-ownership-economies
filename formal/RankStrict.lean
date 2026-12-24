@@ -9,6 +9,8 @@ import RankPreservation
 /-!
 # Strict rank order on the joint path (Stage 901)
 
+**Status: PROVED.**
+
 Stage 897 showed weak rank order is kept. Here the strict version: a household that starts
 strictly richer and is at least as patient stays strictly richer at every date. The grant pulls
 shares together but never makes them cross or touch.

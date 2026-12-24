@@ -3,6 +3,8 @@ import Mathlib
 /-!
 Stage 310: the pooling limit.
 
+**Status: PROVED.**
+
 Stage 304 proved that with `N` members, common loss variance `v` and common correlation `ρ`, the
 variance of the per-member pooled loss is `ρ v + (1 − ρ) v / N`.  Here, as a function of `N`:
 

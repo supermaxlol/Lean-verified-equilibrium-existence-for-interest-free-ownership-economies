@@ -8,6 +8,8 @@ import CompleteLoopCRRASummable
 /-!
 # The capital range derived from technology and patience
 
+**Status: PROVED.**
+
 `CompleteLoopOneChain` joins CRRA owners and saving workers on one
 capital path, but assumes the capital range (`OHyp.top`, `OHyp.bot` and
 the fields of `RHyp`: the box `[m, M]`, the lower factor `ρlo` and a

@@ -10,6 +10,8 @@ import FactorPrices
 /-!
 # Labour market equilibrium within a period (Stage 1006)
 
+**Status: PROVED.**
+
 Capital `K > 0` is given, and so are the non-labour incomes `m i ≥ 0` of the household types of
 Stage 1004. Firms pay the wage of Stage 1005, `wage(L) = (1 - α) A K^α L^(-α)`. Labour clears when
 the labour firms use equals the labour households supply at that wage:

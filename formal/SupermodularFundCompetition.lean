@@ -3,6 +3,8 @@ import Mathlib
 /-!
 # Stage 860: Supermodular competing-fund equilibria, Topkis comparative statics, and potential games
 
+**Status: PROVED.**
+
 Ported and adapted to Lean 4.35 from `PaperLib.Optimization.GameTheory.Basic`,
 `SupermodularGame`, `Topkis`, and `PotentialGame` (The PaperLib contributors, Apache 2.0 license),
 with original competing-ownership-fund bridge theorems appended below. All proofs depend strictly

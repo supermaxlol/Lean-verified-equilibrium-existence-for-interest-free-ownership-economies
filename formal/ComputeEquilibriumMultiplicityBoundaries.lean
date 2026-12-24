@@ -25,6 +25,8 @@ open scoped BoundedContinuousFunction
 /-!
 # Equilibrium multiplicity and identification boundaries (Stage 1245)
 
+**Status: PARTIAL.**
+
 **Results.** Three questions the programme has so far run together
 are separated: what is unique, what is multiple, and what is
 identified from named observables. Identification here is exact

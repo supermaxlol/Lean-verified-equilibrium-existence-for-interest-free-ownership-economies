@@ -9,6 +9,8 @@ import RamseyFinite
 /-!
 # The Euler equation is necessary at an interior date of a finite-horizon optimum (Stage 997)
 
+**Status: PROVED.**
+
 Setting of Stage 995: resources `f(K) = A K^α + (1-δ)K`, plans `k_0, ..., k_T` from `K_0`
 with `0 ≤ k_{t+1} ≤ f(k_t)`, consumption `c_t = f(k_t) - k_{t+1}`, and value
 `Σ_{t<T} β^t u(c_t)`. Take two consecutive dates `s` and `s' = s + 1` below the horizon. The

@@ -10,6 +10,8 @@ import StochasticComputeSolvency
 /-!
 # Stochastic context from choices (Stage 1279)
 
+**Status: PARTIAL.**
+
 Wave A under shocks: the Stage 1255 derived context, generated
 state by state. A stochastic derived selection is a family of
 Stage 1255 selections and endogenous states indexed by the finite

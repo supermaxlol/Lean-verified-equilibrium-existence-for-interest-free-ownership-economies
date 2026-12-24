@@ -3,6 +3,8 @@ import Mathlib
 /-!
 # Stage 360: productive capacity and the distribution of ownership
 
+**Status: PROVED.**
+
 Household `h` saves the fraction `β h` of wealth (stage 356) and owns the share `x h`. Saved
 wealth becomes next period's productive capacity, which returns the gross factor `R`, so
 capacity grows by `R * B x`, where `B x = ∑ h, β h * x h` is the aggregate saving rate.

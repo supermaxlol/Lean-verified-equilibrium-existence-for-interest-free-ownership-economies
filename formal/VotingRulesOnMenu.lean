@@ -13,6 +13,8 @@ import GovernanceFeedbackAndAmendment
 /-!
 # Voting rules on a menu (Stage 1265)
 
+**Status: PARTIAL.**
+
 Stage 1253 gave the governance successor: an agenda proposal is
 adopted when it lies in the menu and some coalition decisive at
 capped weights strictly prefers it to the status quo. That adoption

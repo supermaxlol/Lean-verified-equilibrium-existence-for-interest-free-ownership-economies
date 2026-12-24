@@ -9,6 +9,8 @@ import LabourConverge
 /-!
 # Subsystem solutions need not compose (Stage 1626)
 
+**Status: NEGATIVE.**
+
 Roadmap Joint Endogenous Equilibrium 1617--1666, Milestone 41,
 Stage 1626: `SubsystemSolutionsNeedNotCompose`. Integrated stage.
 It is the NEGATIVE capstone of Gate A, at toy level only (see the

@@ -3,6 +3,8 @@ import PathUniquenessSpread
 /-!
 # Stage 394: path uniqueness, heterogeneous patience, sharp constant `tanh(Δ/4)`
 
+**Status: PARTIAL.**
+
 Stage 393 (`PathUniquenessSpread.lean`) proved uniqueness of the no-issuance (`g = 0`) path
 for heterogeneous patience under `(γ - 1) · tanh(Δ/2) < 1`, `Δ = N log(bU/bL)`. This file
 formalises the sharp Birkhoff–Hopf constant: the condition becomes

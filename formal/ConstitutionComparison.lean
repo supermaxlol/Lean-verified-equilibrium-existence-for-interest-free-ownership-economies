@@ -12,6 +12,8 @@ import ObsolescenceGap
 /-!
 # Comparing economic constitutions (Stage 1094)
 
+**Status: PROVED.**
+
 A constitution here is a choice of rules: how payouts are shared, and whether enterprises are
 financed by ownership or by debt.
 

@@ -9,6 +9,8 @@ import CrraGeneralSigma
 /-!
 # One economy: CRRA households who work, save and own, at any depreciation
 
+**Status: PROVED.**
+
 This file joins CRRA owners and saving workers on one capital path, for
 any depreciation rate and any output function with the properties the
 CRRA equilibrium uses. Every household `j` has curvature `σ_j`, patience

@@ -15,6 +15,8 @@ import EscReplacementAndDistribution
 /-!
 # Stochastic compute solvency (Stage 1192)
 
+**Status: PARTIAL.**
+
 Wave 5 puts the Stage 1186 reproducing economy under finite-state Markov
 shocks. Stages 1187–1190 made demand, technology, the joint shock law and
 the replacement policy state-contingent. This stage is the solvency leg,

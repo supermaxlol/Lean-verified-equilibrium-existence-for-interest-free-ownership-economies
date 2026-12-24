@@ -10,6 +10,8 @@ import VaryingIssueConvergence
 /-!
 # Saving plus a changing issuance rule (Stage 905)
 
+**Status: PROVED.**
+
 Stage 898 let `λ_k` change every date, but without saving. Stage 893 had saving with a fixed
 `λ`. Here we combine them: the joint path with a changing rule.
 

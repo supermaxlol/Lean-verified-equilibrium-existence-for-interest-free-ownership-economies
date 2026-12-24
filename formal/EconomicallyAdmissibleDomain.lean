@@ -10,6 +10,8 @@ import EndogenousFiniteHorizonExistence
 /-!
 # Economically admissible domain (Stage 1322)
 
+**Status: PARTIAL.**
+
 Milestone 2 of the closure programme (1322--1326) opens here.
 Stage 1238 defined feasible states at a supplied truncation:
 stock caps `Kmax`, `Kcmax` and a price box, supplied as a

@@ -8,6 +8,8 @@ import IntegratedStationary
 /-!
 # Saving from household choice at the stationary state (Stage 1106)
 
+**Status: PROVED.**
+
 Setting: a stationary equilibrium of the integrated economy (Stage 1015, `IsStationary`) with
 saving share `s > 0`, and households with log utility, leisure weight `φ > 0` and discount
 factor `β ∈ (0, 1)` (Stage 1011). The gross return on holdings is `R = 1 - δ + r`.

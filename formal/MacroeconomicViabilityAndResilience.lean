@@ -9,6 +9,8 @@ import NetworkResilience
 /-!
 # Macroeconomic viability and resilience (Stage 1396)
 
+**Status: PARTIAL.**
+
 Roadmap 1367--1416, Milestone 16 (1392--1396), Stage 1396, the milestone
 capstone: conditions for long-run viability, crisis absorption, recovery
 and sustainable reproduction. The milestone has built up to this point:

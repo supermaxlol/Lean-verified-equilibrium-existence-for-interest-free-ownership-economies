@@ -9,6 +9,8 @@ import StochasticCRRAInfinite
 /-!
 # CRRA owners in equilibrium forever on the production core
 
+**Status: PROVED.**
+
 `CompleteLoopCRRAProduction` gives an equilibrium at every finite horizon.
 This file takes the limit. The capital paths of the finite-horizon
 equilibria lie in the band `[m, M]`; the base's diagonal subsequence

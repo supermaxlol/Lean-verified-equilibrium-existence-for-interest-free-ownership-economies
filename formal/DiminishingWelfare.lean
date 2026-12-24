@@ -3,6 +3,8 @@ import Mathlib
 /-!
 # Stage 362: diminishing marginal utility — why the distribution of ownership matters
 
+**Status: PROVED.**
+
 Stage 250 shows that consumption shares equal ownership (wealth) shares, so with total
 consumption `C` household `h` consumes `x h * C`. Let every household have the same felicity
 `u`, strictly concave on `[0, ∞)`: marginal utility diminishes. Utilitarian welfare is

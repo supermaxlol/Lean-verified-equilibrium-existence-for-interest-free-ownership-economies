@@ -4,6 +4,8 @@ import Mathlib
 Stage 316: the Mantel utility is upper semicontinuous (`uu_usc`, `mantel_usc`), via compactness
 of convex hulls of compact sets (`hull_compact`, Carathéodory).
 
+**Status: PROVED.**
+
 Built on stage 307: the 306 bound comes from compactness, continuity is derived, and the result holds on
 Debreu's exact domain `S_ε` (`mantel_compact`, `Seps_compact`, `mantel_debreu`).
 

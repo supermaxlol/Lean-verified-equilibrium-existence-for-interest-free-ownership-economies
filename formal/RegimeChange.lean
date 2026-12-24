@@ -5,6 +5,8 @@ import Witness832
 /-! Stage 838: a change of regime. The economy runs under old primitives until date `t0` and under new
 primitives from then on. Does the constitution carry its obligations across the change and reach a new one?
 
+**Status: PROVED.**
+
 Old regime: claims bound `L0`, capacity `L0`, reserve `T`, an investor holding a foreign share `β0` of the energy
 project's revenue. New regime: any primitives satisfying the hypotheses of 832, with claims bound `L1 > L0`.
 

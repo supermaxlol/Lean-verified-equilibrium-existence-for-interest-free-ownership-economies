@@ -9,6 +9,8 @@ import ManySaverReduce
 /-!
 # Many savers: a ceiling on any share and bounds on the saving mass (Stage 973)
 
+**Status: PROVED.**
+
 Setting of Stage 967, with a stationary split `s` on the simplex and saving mass
 `M = ∑ κ_j s_j`.
 
