@@ -1,0 +1,11 @@
+'PrivateProofNoAssumption.sound_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateProofNoAssumption.two_runs_tell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateProofNoAssumption.private_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateProofNoAssumption.guess_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateProofNoAssumption.range_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateProofNoAssumption.seal_opens_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateProofNoAssumption.range_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateProofNoAssumption.hide_not_bind_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateProofNoAssumption.known_question_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateProofNoAssumption.valid_iff_access' does not depend on any axioms
+'PrivateProofNoAssumption.interface_trivial_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

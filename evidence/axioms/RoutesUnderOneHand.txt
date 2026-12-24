@@ -1,0 +1,8 @@
+'RoutesUnderOneHand.cut_iff_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoutesUnderOneHand.required_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoutesUnderOneHand.controller_blocks_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoutesUnderOneHand.apart_not_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoutesUnderOneHand.edges_say_nothing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoutesUnderOneHand.two_verifiers_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoutesUnderOneHand.one_parent_NEGATIVE' depends on axioms: [propext, Quot.sound]
+'RoutesUnderOneHand.one_operator_NEGATIVE' depends on axioms: [propext, Quot.sound]

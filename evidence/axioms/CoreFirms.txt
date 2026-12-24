@@ -1,0 +1,7 @@
+'CoreFirms.no_profit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreFirms.entry_cost_keeps_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreFirms.sectors_add_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreFirms.core_no_profit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreFirms.entry_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreFirms.wrong_price_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreFirms.equal_split_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

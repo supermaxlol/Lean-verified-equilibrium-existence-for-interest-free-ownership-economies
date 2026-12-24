@@ -1,0 +1,7 @@
+'DatedPathNegatives.no_patience_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DatedPathNegatives.no_capital_part_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DatedPathNegatives.shares_two_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DatedPathNegatives.no_start_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DatedPathNegatives.wrong_legs_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DatedPathNegatives.path_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DatedPathNegatives.package_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

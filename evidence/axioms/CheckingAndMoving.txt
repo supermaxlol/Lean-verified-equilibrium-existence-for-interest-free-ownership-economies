@@ -1,0 +1,5 @@
+'CheckingAndMoving.all_or_nothing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckingAndMoving.least_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckingAndMoving.fine_within_wealth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckingAndMoving.two_channel_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckingAndMoving.one_cap_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

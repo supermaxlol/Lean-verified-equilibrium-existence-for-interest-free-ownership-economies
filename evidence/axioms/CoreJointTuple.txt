@@ -1,0 +1,4 @@
+'CoreJointTuple.derived_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreJointTuple.joint_tuple_from_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreJointTuple.joint_tuple_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreJointTuple.unit_cost_pin_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

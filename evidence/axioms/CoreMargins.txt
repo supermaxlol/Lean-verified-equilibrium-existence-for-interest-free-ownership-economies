@@ -1,0 +1,5 @@
+'CoreMargins.saving_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreMargins.saving_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreMargins.claims_fade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreMargins.core_margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreMargins.corner_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
