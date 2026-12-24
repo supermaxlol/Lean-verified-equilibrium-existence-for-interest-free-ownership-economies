@@ -37,6 +37,10 @@ in the witness); Stage 1846 `NominallySeparatedMatrix`,
 negative: a separated institution can still be captured, here
 through funding/appointment/information rather than control.
 
+**NEGATIVE** (`AuthorityFromTies.mixed_ties_NEGATIVE`): the tests of
+`SubstantivelyIndependent` look at one kind of tie at a time. They pass
+though one institution stands above both through ties of mixed kinds.
+
 **Status: PARTIAL (conditional).** Separation and its failure
 modes proved in-model over supplied dependence channels; measuring
 real funding/appointment/information dependence is OPEN. Counts

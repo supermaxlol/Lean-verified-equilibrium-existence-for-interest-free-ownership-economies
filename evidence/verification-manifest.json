@@ -37709,7 +37709,7 @@
       "stage": 1883,
       "title": "ISSUER_AUTHORITY_REGISTRY1883",
       "source": "formal/IssuerAuthorityRegistry1883.lean",
-      "source_sha256": "6fed7bcace6dfc5e5469d897873c129f07ed58f601db5d14eb625e6d79c7af2a",
+      "source_sha256": "4f1008b0660ed83b598af09bfb363393ba4b913fb01300b7dc988a92fd15e555",
       "audit_log": "evidence/axioms/IssuerAuthorityRegistry1883.txt",
       "audit_log_sha256": "70a5dce07b90a5cc2e4d003eddd2ee0b9ca4eb08350fd2f509eed757eec172b5",
       "audited_declarations": [
@@ -37834,7 +37834,7 @@
       "stage": 1891,
       "title": "PROOF_RELATION1891",
       "source": "formal/ProofRelation1891.lean",
-      "source_sha256": "71145bad52b5fa2aa4b97faf61cf532a37749abe8aabda14d5cf4071b4b2b19d",
+      "source_sha256": "0fc848727998e153a71128ccc4f45a5af92f28db6e8c3b12eccb7bae20b0b968",
       "audit_log": "evidence/axioms/ProofRelation1891.txt",
       "audit_log_sha256": "2078fe2c56243f235531ff938f2e5bb4d19a192816799928797854e6ad45a7de",
       "audited_declarations": [
@@ -38367,7 +38367,7 @@
       "stage": 1926,
       "title": "OUTPUT_TRANSCRIPT_BINDING1926",
       "source": "formal/OutputTranscriptBinding1926.lean",
-      "source_sha256": "bdb26dabef422a3f3dc890c55349338e1d856c936b36fa259493154b2db0fe90",
+      "source_sha256": "41199c8a59791058d8c33d275e021180571eeb68a57528f51665d0dda6bc0012",
       "audit_log": "evidence/axioms/OutputTranscriptBinding1926.txt",
       "audit_log_sha256": "29f88b776e45dd5ee45f888a531407aca82f61deff6eee40b4b51c1d70e1aa17",
       "audited_declarations": [
@@ -39360,7 +39360,7 @@
       "stage": 1990,
       "title": "AUTHORITY_SEPARATION1990",
       "source": "formal/AuthoritySeparation1990.lean",
-      "source_sha256": "4a34238b5bf2da5129739a8d671ee85504ab928f362f9da0c29bd32a6d800629",
+      "source_sha256": "46bed449d75a66f3318f628ad2bb9b80318ddc7f99b8585ff8f4cb337e1550f3",
       "audit_log": "evidence/axioms/AuthoritySeparation1990.txt",
       "audit_log_sha256": "4403a69bbf23e4b7065e0a66f36eafe9ee43edd8dd99fda78dd7d360c96c3295",
       "audited_declarations": [
@@ -39468,7 +39468,7 @@
       "stage": 1996,
       "title": "TEMPORAL_OPTION_SETTING_POWER1996",
       "source": "formal/TemporalOptionSettingPower1996.lean",
-      "source_sha256": "28d5f36eecc2c6cd56083069a27e7e73595902750ed153a8c403e7d1b8a4e92d",
+      "source_sha256": "f64484457343daee6360d72d457e3f1f05006bdbb3d4771f9ac8b9d7997934d1",
       "audit_log": "evidence/axioms/TemporalOptionSettingPower1996.txt",
       "audit_log_sha256": "04f490b9fe1d944469ba24fa81f68d1fcdf4a7b395112878d7663c61a7cf86d1",
       "audited_declarations": [

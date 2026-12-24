@@ -17,6 +17,10 @@ is detectable. Multi-token autoregressive transcripts, streaming
 and partial-output semantics are OPEN; one greedy token with a step
 count is the in-model case.
 
+**NEGATIVE** (`ManyAtATime.transcript_NEGATIVE`): `encodeTranscript` packs
+the tokens by a fixed base. Two different transcripts can get one number,
+so this encoding does not bind. `ManyAtATime.chain_binds` gives one that does.
+
 **Status: PARTIAL.** Counts 0/2/10 unchanged. Merged to main;
 not a tagged release.
 -/
