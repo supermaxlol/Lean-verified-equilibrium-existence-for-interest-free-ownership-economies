@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 1995,
-  "audited_endpoints": 21469,
+  "module_count": 1996,
+  "audited_endpoints": 21490,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -44400,6 +44400,38 @@
         "CompleteLoopHoursVoteJoin.slowW_ok",
         "CompleteLoopHoursVoteJoin.slow_power",
         "CompleteLoopHoursVoteJoin.slow_wear_NEGATIVE"
+      ],
+      "lint_warnings": 0
+    },
+    "CompleteLoopRepairLasting": {
+      "stage": "LOOP",
+      "title": "Cost jumps that last, with a reserve, and no last date",
+      "source": "formal/CompleteLoopRepairLasting.lean",
+      "source_sha256": "3e46f03d482ea0e643a3306f111abada933eb03e25ccca21650e3d4e073676a4",
+      "audit_log": "evidence/axioms/CompleteLoopRepairLasting.txt",
+      "audit_log_sha256": "8bafe0d273cf207ba2be52b092c3527b727c41be31c05895e4580985136db14d",
+      "audited_declarations": [
+        "CompleteLoopRepairLasting.bill_surges",
+        "CompleteLoopRepairLasting.both_step",
+        "CompleteLoopRepairLasting.both_stock",
+        "CompleteLoopRepairLasting.lasting_open_iff",
+        "CompleteLoopRepairLasting.both_le",
+        "CompleteLoopRepairLasting.both_row",
+        "CompleteLoopRepairLasting.lab_fst",
+        "CompleteLoopRepairLasting.labP_eq",
+        "CompleteLoopRepairLasting.histProb_lab",
+        "CompleteLoopRepairLasting.lab_reach",
+        "CompleteLoopRepairLasting.lab_follows",
+        "CompleteLoopRepairLasting.fixed_jump_NEGATIVE",
+        "CompleteLoopRepairLasting.upTo_surges",
+        "CompleteLoopRepairLasting.vote_links",
+        "CompleteLoopRepairLasting.bothInf_full",
+        "CompleteLoopRepairLasting.bothInf_ok",
+        "CompleteLoopRepairLasting.lasting_no_last_date",
+        "CompleteLoopRepairLasting.fourP_law",
+        "CompleteLoopRepairLasting.four_lasting",
+        "CompleteLoopRepairLasting.lasting_witness",
+        "CompleteLoopRepairLasting.lasting_owner_witness"
       ],
       "lint_warnings": 0
     }
