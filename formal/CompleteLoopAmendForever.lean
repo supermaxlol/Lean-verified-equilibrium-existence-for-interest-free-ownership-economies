@@ -702,7 +702,7 @@ theorem voters_guard_the_limit [DecidableEq St] [Nonempty St] [Nonempty I] (b : 
   have hok := inst_ok (D := D) hx0 hs hP hP1 hu hl hf
   have hch := inst_chance (e := e) (f := f) hx0 hP hP1 (fail_le_one hP hP1)
   obtain ⟨m0, M, cT, ch, z, a, h1, h2, h3, h4, h5⟩ :=
-    vote_equilibrium_no_last_date (W := instV D e x0 f P u) b hok hℓ
+    vote_equilibrium_no_last_date (W := instV D e x0 f P u) b hok (fun j => Or.inl (hℓ j))
   refine ⟨m0, cT, z, a, h1, h3, fun n => (h4 n).1, fun n hst hrest c' z' a' hA' hz' => ?_⟩
   have hshut := shut_of_alloc (W := instV D e x0 (amend f noLevy (ihl n)) P u) (n := n) b
     (fun k => mul_nonneg (Nat.cast_nonneg _) hu) hA' hz' fun k hb hk => by

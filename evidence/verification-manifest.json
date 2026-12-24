@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 1978,
-  "audited_endpoints": 21082,
+  "module_count": 1979,
+  "audited_endpoints": 21090,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -43038,9 +43038,9 @@
       "stage": "LOOP",
       "title": "CompleteLoopVoteTree",
       "source": "formal/CompleteLoopVoteTree.lean",
-      "source_sha256": "0a334174586793ae2dd0522416dafbf56db1e4b56375ca2726e747fd49484847",
+      "source_sha256": "d56337122572c12050a7e055d06491592573d9248225f2a8156741a878591cb7",
       "audit_log": "evidence/axioms/CompleteLoopVoteTree.txt",
-      "audit_log_sha256": "fc0471849c29695943a698d8dd3bc065c3cd17a91cf4d380f59ceae2844e7b53",
+      "audit_log_sha256": "4a9e765e76883239d3e6853e7830e9ddb63079dd1a46b4a62faa2cd41e901ab2",
       "audited_declarations": [
         "CompleteLoopVoteTree.M_pos",
         "CompleteLoopVoteTree.hold_mem",
@@ -43099,6 +43099,9 @@
         "CompleteLoopVoteTree.dSplit_cont",
         "CompleteLoopVoteTree.dInv_cont",
         "CompleteLoopVoteTree.zbox_eq",
+        "CompleteLoopVoteTree.held_exists_workers",
+        "CompleteLoopVoteTree.mix_hyp",
+        "CompleteLoopVoteTree.mix_floor",
         "CompleteLoopVoteTree.held_equilibrium_exists",
         "CompleteLoopVoteTree.hold_id",
         "CompleteLoopVoteTree.kN_plain",
@@ -43237,14 +43240,15 @@
       "stage": "LOOP",
       "title": "CompleteLoopVoteTreeBounds",
       "source": "formal/CompleteLoopVoteTreeBounds.lean",
-      "source_sha256": "3a2d16548ecfd18758f41579f6d323e5e7e63c9cf042d405730ae7cee4db7b27",
+      "source_sha256": "764708cd1316e30fafdcf9199197d8bd066a772559029b7ae0d5bfd40008c259",
       "audit_log": "evidence/axioms/CompleteLoopVoteTreeBounds.txt",
-      "audit_log_sha256": "c4d75616b9d30da777aeaace2559c251a9357616f43e57140c3d267963079109",
+      "audit_log_sha256": "9996e92b28bb08f357cbe06a5df23747eeb6cd9b330108d0e361290a8ca2c3e3",
       "audited_declarations": [
         "CompleteLoopVoteTreeBounds.weights_le",
         "CompleteLoopVoteTreeBounds.cLow_pos",
         "CompleteLoopVoteTreeBounds.best_consumption_floor",
         "CompleteLoopVoteTreeBounds.nums_plain",
+        "CompleteLoopVoteTreeBounds.return_ge",
         "CompleteLoopVoteTreeBounds.node_bounds",
         "CompleteLoopVoteTreeBounds.votes_consumption_floor",
         "CompleteLoopVoteTreeBounds.reach_root",
@@ -43328,14 +43332,15 @@
       "stage": "LOOP",
       "title": "CompleteLoopVoteTreeOwners",
       "source": "formal/CompleteLoopVoteTreeOwners.lean",
-      "source_sha256": "3e923092e7f7b35d158ffbf2f90a3538031f797f2054beac516c405f6885c80d",
+      "source_sha256": "5b269c4c9247de896a40dfec14a84911edbb48719fe090b83dd2a80e3a0acfd5",
       "audit_log": "evidence/axioms/CompleteLoopVoteTreeOwners.txt",
-      "audit_log_sha256": "e0e1c8a05433310d8d2c350b90bb9cbcb1873cdd86272ce4288513eea56d6345",
+      "audit_log_sha256": "2009e239f87fb57dce659c3dd507c329144e6879b30b1b0026e1edf5a28d9661",
       "audited_declarations": [
         "CompleteLoopVoteTreeOwners.best_owner_floor",
         "CompleteLoopVoteTreeOwners.owners_floor",
         "CompleteLoopVoteTreeOwners.ownG_base",
         "CompleteLoopVoteTreeOwners.owners_witness",
+        "CompleteLoopVoteTreeOwners.owner_patience",
         "CompleteLoopVoteTreeOwners.owners_floor_witness",
         "CompleteLoopVoteTreeOwners.no_means_NEGATIVE"
       ],
@@ -43835,6 +43840,20 @@
         "CompleteLoopAmendGuard.raise_never_gains",
         "CompleteLoopAmendGuard.raise_never_carries",
         "CompleteLoopAmendGuard.over_limit_witness"
+      ],
+      "lint_warnings": 0
+    },
+    "CompleteLoopTreeCatch": {
+      "stage": "LOOP",
+      "title": "CompleteLoopTreeCatch",
+      "source": "formal/CompleteLoopTreeCatch.lean",
+      "source_sha256": "83216af12a5978e364f3a2621c95a4295086548c2841509fd6588db5bffda74d",
+      "audit_log": "evidence/axioms/CompleteLoopTreeCatch.txt",
+      "audit_log_sha256": "696ae74bbcbdbd8acc6e3acfc6a5eb152b4835c84e7426d4061e5e13ca2a4a3b",
+      "audited_declarations": [
+        "CompleteLoopTreeCatch.w_mix",
+        "CompleteLoopTreeCatch.ain_emb",
+        "CompleteLoopTreeCatch.catch_limit"
       ],
       "lint_warnings": 0
     }

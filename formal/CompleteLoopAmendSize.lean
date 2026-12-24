@@ -195,7 +195,7 @@ theorem levy_size_equilibrium [DecidableEq St] [Nonempty St] [Nonempty I] (b : V
     · exact ⟨by omega, fun h => absurd h hx⟩
   have hok := inst_ok (D := D) hx0 hs hP hP1 hu.le hl hf
   obtain ⟨m0, M, cT, ch, z, a, h1, h2, h3, h4, h5⟩ :=
-    vote_equilibrium_no_last_date (W := instV D e x0 (tightRule x0) P u) b hok hℓ
+    vote_equilibrium_no_last_date (W := instV D e x0 (tightRule x0) P u) b hok (fun j => Or.inl (hℓ j))
   refine ⟨m0, cT, z, a, h1, h3, fun n => (h4 n).1, fun n g => ?_⟩
   have h6 := size_ballot (W := instV D e x0 (tightRule x0) P u) b hℓ hok hr h3.toAlloc
     (fun n => h1.trans_le (h4 n).1) n {(g : ℝ) * u}

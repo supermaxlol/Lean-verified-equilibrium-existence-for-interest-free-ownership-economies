@@ -2,6 +2,7 @@
 'CompleteLoopVoteTreeBounds.cLow_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopVoteTreeBounds.best_consumption_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopVoteTreeBounds.nums_plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopVoteTreeBounds.return_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopVoteTreeBounds.node_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopVoteTreeBounds.votes_consumption_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopVoteTreeBounds.reach_root' depends on axioms: [propext, Classical.choice, Quot.sound]

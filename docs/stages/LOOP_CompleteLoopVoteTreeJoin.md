@@ -9,7 +9,8 @@ Module: `CompleteLoopVoteTreeJoin.lean`. Label: **PROVED**, with a NEGATIVE. Aut
 | `tight_no_last_date`, `refill_no_last_date`, `amended_no_last_date` | The tight rule, the rule that refills with surges that last (at most N along any history), and any amendment that keeps the two limits. |
 | (in `CompleteLoopRepairReserveInfinite`) | Surges that pass, with no bound on their number, paid from a reserve. |
 | `risk_witness` | Chosen hours, votes by claims, the tight rule and a cut with chance 1/4; a closed node. |
+| `owner_risk_witness` | The same, with one household that owns all claims at the start and never works. |
 | `no_means_inf_NEGATIVE` | A household with neither labour nor claims leaves no equilibrium. |
 
-Limits. Every household has some labour. Surges that last need a bound on their number; surges that pass need none. The shock nobody
+Limits. A household that never works needs `β (1 - δ)^(1 - σ) < 1`; whether this can be dropped is OPEN. Surges that last need a bound on their number; surges that pass need none. The shock nobody
 forecast is not joined here.

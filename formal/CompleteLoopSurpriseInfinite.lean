@@ -99,7 +99,8 @@ planned bills pass through the reserve. -/
 theorem heldInf_of_inBand [Nonempty I] {St : Type} [Fintype St] [DecidableEq St]
     [Nonempty St] {D : VData I κ J} {lbar u : ℝ} {m0 M c ch : ℝ} {A R : ℕ}
     {s1 : Start I} {e : St → Disturbance} {g : St → ℕ} {P : List St → St → ℝ}
-    (b : VoteBase D lbar) (hℓ : ∀ j, 0 < D.ℓ j) (hu : 0 ≤ u)
+    (b : VoteBase D lbar)
+    (hj : ∀ j, 0 < D.ℓ j ∨ D.P.β j * (1 - D.P.δ) ^ (1 - D.σ j) < 1) (hu : 0 ≤ u)
     (hm0 : 0 < m0) (hc : 0 < c) (hs : InBand D m0 M c ch A R s1)
     (hS : Passing e g R) (hP : ∀ h s, 0 < P h s) (hP1 : ∀ h, ∑ s, P h s = 1)
     (hl : ((2 * A + R : ℕ) : ℝ) * u ≤ lbar) :
@@ -114,7 +115,7 @@ theorem heldInf_of_inBand [Nonempty I] {St : Type} [Fintype St] [DecidableEq St]
   obtain ⟨m1, M1, cT, ch1, z, a, hm1, hcT, hv, hband, hcap, hfull, hzB⟩ :=
     vote_equilibrium_no_last_date
       (W := billInf e g s1.inst P R (dataAt D s1) u) b'
-      (billInf_ok hu hs.viable hb hS hP hP1 hl') (fun j => hℓ j)
+      (billInf_ok hu hs.viable hb hS hP hP1 hl') (fun j => hj j)
   set V := billOn (itree St) ihl e g s1.inst (refill R) P (dataAt D s1) u
     (fun _ => cT) with hV
   have hkept : Kept V z a :=
@@ -151,7 +152,8 @@ shocks, with every use of output named. The limits are those in the header:
 every household has some labour, each surprise fits and is not on a cut date,
 and future planned bills pass through the reserve. -/
 theorem replan_no_last_date [Nonempty I] {D : VData I κ J} {lbar u : ℝ}
-    (b : VoteBase D lbar) (hℓ : ∀ j, 0 < D.ℓ j) (hu : 0 ≤ u) :
+    (b : VoteBase D lbar)
+    (hj : ∀ j, 0 < D.ℓ j ∨ D.P.β j * (1 - D.P.δ) ^ (1 - D.σ j) < 1) (hu : 0 ≤ u) :
     ∃ m0 M c ch, 0 < m0 ∧ m0 ≤ D.P.K0 ∧ D.P.K0 ≤ M ∧ 0 < c ∧
       c ≤ CompleteLoopRationed.capTot D.P ∧ CompleteLoopRationed.capTot D.P ≤ ch ∧
       ∀ (A R : ℕ), 0 < A → ((2 * A + R : ℕ) : ℝ) * u ≤ lbar →
@@ -167,7 +169,7 @@ theorem replan_no_last_date [Nonempty I] {D : VData I κ J} {lbar u : ℝ}
     fun A R hA hl s0 hs0 N s1 hN => ?_⟩
   have key : InBand D m0 M c ch A R s1 := (h A R hA hl s0 hs0 N s1 hN).1
   exact ⟨key, fun St _ _ _ e g P hS hP hP1 =>
-    heldInf_of_inBand b hℓ hu h1 h4 key hS hP hP1 hl⟩
+    heldInf_of_inBand b hj hu h1 h4 key hS hP hP1 hl⟩
 
 /-- **NEGATIVE: a surprise that does not fit.** Drop the bound on its size. A
 surprise of `R + 1` units on a date without a cut leaves no start in the band
@@ -204,7 +206,7 @@ theorem replan_no_last_date_witness :
   refine ⟨m0, M, c, ch, hm0, hc, fun N => ?_⟩
   obtain ⟨s1, hN, hband, -⟩ := h N
   refine ⟨s1, hN, hband, ?_⟩
-  exact heldInf_of_inBand yearD_base (fun j => by norm_num [yearD])
+  exact heldInf_of_inBand yearD_base (fun j => Or.inl (by norm_num [yearD]))
     (by norm_num) hm0 hc hband eP_passing pP_law.1 pP_law.2 (by norm_num)
 
 end Witness

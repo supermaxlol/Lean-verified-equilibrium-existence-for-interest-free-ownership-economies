@@ -47,8 +47,9 @@ conditions of the infinite tree with at most one closure in a row
   (`CompleteLoopRepairSurge.endless_surge_NEGATIVE`).
 - **The reserve and the levy are rules, not votes.** The theorems hold for
   each `R`, so a vote on it can be added.
-- **Every household has some labour** (`hℓ`), as in the join. Owners who
-  never work are covered for finite lengths only.
+- Each household has some labour or is patient enough against the worst
+  return (`hj`), as in the join; `reserve_owner_witness` has an owner who
+  never works.
 - A cut destroys the reserve itself, so no reserve saves financing from a
   cut; it only keeps the closure to one date.
 - The sizes of the extra bills are known and bounded by `R`. A bill nobody
@@ -160,7 +161,8 @@ every node and output is used up by named uses, the extra bill and the
 reserve included. Capital stays in `[m0, M]` and capacity carried out in
 `[cT, ch]`. The jumps may come at every date; their number has no bound. -/
 theorem reserve_no_last_date [Fintype St] [DecidableEq St] [Nonempty St] [Nonempty I]
-    (b : VoteBase D lbar) (hℓ : ∀ j, 0 < D.ℓ j) (hu : 0 ≤ u)
+    (b : VoteBase D lbar)
+    (hj : ∀ j, 0 < D.ℓ j ∨ D.P.β j * (1 - D.P.δ) ^ (1 - D.σ j) < 1) (hu : 0 ≤ u)
     (hx0 : InstitutionalViability x0) (hb : x0.budget ≤ adminCost x0 + R)
     (hS : Passing e g R) (hP : ∀ h s, 0 < P h s) (hP1 : ∀ h, ∑ s, P h s = 1)
     (hl : ((2 * adminCost x0 + R : ℕ) : ℝ) * u ≤ lbar) :
@@ -169,7 +171,7 @@ theorem reserve_no_last_date [Fintype St] [DecidableEq St] [Nonempty St] [Nonemp
       (∀ n, cT ≤ z n 1 ∧ z n 1 ≤ ch) := by
   obtain ⟨m0, M, cT, ch, z, a, h1, h2, hv, hband, hcap, hfull, hzB⟩ :=
     vote_equilibrium_no_last_date (W := billInf e g x0 P R D u) b
-      (billInf_ok hu hx0 hb hS hP hP1 hl) hℓ
+      (billInf_ok hu hx0 hb hS hP hP1 hl) hj
   set V := billOn (itree St) ihl e g x0 (refill R) P D u (fun _ => cT) with hV
   have hK : ∀ n, 0 < kN V plain z n := fun n => by
     show 0 < kN ((billInf e g x0 P R D u).full cT) plain z n
@@ -229,12 +231,32 @@ theorem reserve_no_last_date_witness :
   have hv := canonical_institutional_viability
   obtain ⟨m0, M, cT, ch, z, a, h1, h2, h3, h4, h5⟩ := reserve_no_last_date (St := Fin 3) (e := eP)
     (g := gP) (x0 := canonicalInstitutionalState) (R := 100) (P := pP) (u := 1 / 15000) yearD_base
-    (fun _ => by show (0 : ℝ) < 1 / 2; norm_num) (by norm_num) hv
+    (fun _ => Or.inl (by show (0 : ℝ) < 1 / 2; norm_num)) (by norm_num) hv
     (canonical_tight.1.trans (Nat.le_add_right _ _)) eP_passing pP_law.1 pP_law.2
     (by rw [canonical_tight.2]; norm_num)
   refine ⟨m0, M, cT, ch, z, a, h1, h2, h3, h4, h5, reserve_choice.1, ?_⟩
   rw [(bill_open_iff hv _).2]
   decide
+
+open CompleteLoopVoteTreeHours CompleteLoopVoteTreeOwners in
+/-- **Witness with an owner who never works (PROVED).** The yearly economy
+with chosen hours in which the second household owns all claims at the start
+and has no labour, cuts and surges that pass each with chance `1 / 8`, and a
+reserve of one administration. There is a vote equilibrium with no last date
+with every use of output named. -/
+theorem reserve_owner_witness :
+    ∃ (m0 M cT ch : ℝ) (z : Plan (IHist (Fin 3))) (a : Fin 2 → IHist (Fin 3) → ℝ),
+      0 < m0 ∧ 0 < cT ∧
+      ReserveComplete eP gP canonicalInstitutionalState pP 100
+        (hoursD ownG ![0, 1] (1 / 5) 100 0 1 VotingRulesOnMenu.majorityRule) (1 / 15000) cT z a ∧
+      (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧ (∀ n, cT ≤ z n 1 ∧ z n 1 ≤ ch) ∧
+      (hoursD ownG ![0, 1] (1 / 5) 100 0 1 VotingRulesOnMenu.majorityRule).ℓ 1 = 0 := by
+  obtain ⟨m0, M, cT, ch, z, a, h1, h2, h3, h4, h5⟩ := reserve_no_last_date (St := Fin 3) (e := eP)
+    (g := gP) (x0 := canonicalInstitutionalState) (R := 100) (P := pP) (u := 1 / 15000)
+    (hours_base ownG_base) owner_or_worker (by norm_num) canonical_institutional_viability
+    (canonical_tight.1.trans (Nat.le_add_right _ _)) eP_passing pP_law.1 pP_law.2
+    (by rw [canonical_tight.2]; norm_num)
+  exact ⟨m0, M, cT, ch, z, a, h1, h2, h3, h4, h5, owner_idle⟩
 
 end Witness
 
@@ -245,3 +267,4 @@ end CompleteLoopRepairReserveInfinite
 #print axioms CompleteLoopRepairReserveInfinite.reserve_no_last_date
 #print axioms CompleteLoopRepairReserveInfinite.reserve_too_small_NEGATIVE
 #print axioms CompleteLoopRepairReserveInfinite.reserve_no_last_date_witness
+#print axioms CompleteLoopRepairReserveInfinite.reserve_owner_witness

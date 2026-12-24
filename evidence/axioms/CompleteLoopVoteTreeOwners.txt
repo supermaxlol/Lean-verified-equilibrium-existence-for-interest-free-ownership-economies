@@ -2,5 +2,6 @@
 'CompleteLoopVoteTreeOwners.owners_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopVoteTreeOwners.ownG_base' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopVoteTreeOwners.owners_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopVoteTreeOwners.owner_patience' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopVoteTreeOwners.owners_floor_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopVoteTreeOwners.no_means_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
