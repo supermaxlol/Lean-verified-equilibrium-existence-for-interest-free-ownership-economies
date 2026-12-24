@@ -17,7 +17,7 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
   "module_count": 1972,
-  "audited_endpoints": 21013,
+  "audited_endpoints": 21015,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -43261,9 +43261,9 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_VOTE_TREE_CUT",
       "source": "formal/CompleteLoopVoteTreeCut.lean",
-      "source_sha256": "f65261aeb0a36975d50359e20f130f96864d0bcfe7d9fd4fb001e0e6ca13ab07",
+      "source_sha256": "2c1982bdb5bd9092de9798125ffbf76fcbe814f1864d7dea2d7a7bdc610a7dfd",
       "audit_log": "evidence/axioms/CompleteLoopVoteTreeCut.txt",
-      "audit_log_sha256": "8e2e4a54c22de372a19e60c7e18ea4c5b3c8f1b86fb450b087de543517b832b0",
+      "audit_log_sha256": "4f75b61d31c6928591e80c1575f932c21f0a12a0215c18e8e7c486287babb9ba",
       "audited_declarations": [
         "CompleteLoopVoteTreeCut.row_emb",
         "CompleteLoopVoteTreeCut.cut_ok",
@@ -43328,8 +43328,9 @@
         "CompleteLoopVoteTreeCut.wW_ok",
         "CompleteLoopVoteTreeCut.no_last_date_witness",
         "CompleteLoopVoteTreeCut.oW_ok",
-        "CompleteLoopVoteTreeCut.owner_no_last_date_witness",
-        "CompleteLoopVoteTreeCut.no_means_inf_NEGATIVE"
+        "CompleteLoopVoteTreeCut.owner_idle",
+        "CompleteLoopVoteTreeCut.owner_or_worker",
+        "CompleteLoopVoteTreeCut.owner_no_last_date_witness"
       ],
       "lint_warnings": 0
     },
@@ -43684,9 +43685,9 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_VOTE_TREE_JOIN",
       "source": "formal/CompleteLoopVoteTreeJoin.lean",
-      "source_sha256": "b43d37b2d13e5963b59b9f9ae21dd0a1d133b04bdf3b43f6a3ca396f9c44c879",
+      "source_sha256": "29af78f9a60fb466d81b9d2d03b6696b1f99a0fc00c86caafdf3996669c68c23",
       "audit_log": "evidence/axioms/CompleteLoopVoteTreeJoin.txt",
-      "audit_log_sha256": "9ff1f8a4d26f1b7762d60e7b94c67d468ddb91ad97e584630592b78d96e3c109",
+      "audit_log_sha256": "cbe0718d8454aaf6f247b8d73406d032d9a1a1a647352d9d13fe7e654c9af5cc",
       "audited_declarations": [
         "CompleteLoopVoteTreeJoin.onTree_full",
         "CompleteLoopVoteTreeJoin.onTree_ok",
@@ -43699,6 +43700,7 @@
         "CompleteLoopVoteTreeJoin.amended_no_last_date",
         "CompleteLoopVoteTreeJoin.first_cut_inf",
         "CompleteLoopVoteTreeJoin.risk_witness",
+        "CompleteLoopVoteTreeJoin.owner_risk_witness",
         "CompleteLoopVoteTreeJoin.no_means_inf_NEGATIVE"
       ],
       "lint_warnings": 0

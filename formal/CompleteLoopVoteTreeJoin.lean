@@ -413,4 +413,5 @@ end CompleteLoopVoteTreeJoin
 #print axioms CompleteLoopVoteTreeJoin.amended_no_last_date
 #print axioms CompleteLoopVoteTreeJoin.first_cut_inf
 #print axioms CompleteLoopVoteTreeJoin.risk_witness
+#print axioms CompleteLoopVoteTreeJoin.owner_risk_witness
 #print axioms CompleteLoopVoteTreeJoin.no_means_inf_NEGATIVE

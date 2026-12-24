@@ -9,4 +9,5 @@
 'CompleteLoopVoteTreeJoin.amended_no_last_date' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopVoteTreeJoin.first_cut_inf' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopVoteTreeJoin.risk_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopVoteTreeJoin.owner_risk_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopVoteTreeJoin.no_means_inf_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
