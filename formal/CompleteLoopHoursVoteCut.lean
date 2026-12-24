@@ -8,6 +8,61 @@ import CompleteLoopHoursVoteTree
 
 /-!
 # Votes on a levy that changes hours, with no last date
+
+`CompleteLoopHoursVoteTree` has the vote on the split of the levy that moves
+hours, output and compute rent, on finite trees. This file takes it to the tree
+of all histories. The loop built on it, with its accounts, its witnesses and
+its NEGATIVE, is `CompleteLoopHoursVoteJoin`.
+
+## Results
+
+- `VoteEqI`: the vote equilibrium with no last date when the split moves output.
+  It is `CompleteLoopVoteTreeCut.VInf.VoteEq`, with hours, output and rent read
+  at each split a voter compares.
+- `idle_votes` (**PROVED**): from `SplitCore` alone it exists. No condition says
+  how fast compute wears out, how much there is at the start, or that it is
+  scarce. Firms use at most the compute they would want under the heaviest levy
+  on wages, and the rest stands idle (`idleMarket`). One band for capital and
+  one for capacity serve every set of shocks, every levy up to `lbar`, every
+  pattern of at most `k` closures in a row, and all chances.
+- `split_votes` (**PROVED**): add that compute is scarce at the start and wears
+  out fast enough (`SplitBase`). Then none is ever idle, and the equilibrium is
+  one of the economy with no such rule on use (`market`).
+- `sim_idle` (**PROVED**): why the wear is not needed for existence. The
+  technology of the finite proof is, at every capacity, the labour market with
+  the compute in use.
+
+## The steps, each PROVED
+
+- `lim_exists`: vote equilibria on every cut of the tree, with one band, and a
+  subsequence of them that converges at every node.
+- `Lim.alloc`: the limit keeps each household's limits, positive consumption
+  and catching up with every rival plan. Claims add up and capacity is what is
+  built.
+- `Lim.slopesI`: the slopes of the ballots pass to the limit.
+- `Lim.scarce`: so does scarcity, because it is a weak inequality.
+- `gainI_pos`, `split_unbeatenI`, `invest_unbeatenI`: a household that gains has
+  a positive income gain at its own marginal utility, so the slopes leave no
+  decisive coalition that gains.
+
+## Limits
+
+- Every household can work. Owners who never work are not covered here.
+- In `idle_votes` the cap on the use of compute is a rule of the economy, like
+  the cap on building it. Under a lighter levy firms may want a little more
+  than the cap when some is idle.
+- Whether the economy with no rule on use has a vote equilibrium when compute
+  is idle is **OPEN**. `CompleteLoopHoursScarce.owner_jumps_NEGATIVE` shows why
+  this proof does not reach it: an owner's best split can jump there.
+- A gain is read weakly, some `η > 0` for infinitely many depths, so that "no
+  coalition gains" is the strong statement.
+- The other limits are those of `CompleteLoopHoursVoteTree`: the levy's size is
+  given, voters take what others carry as given, households do not work less
+  when they are richer, and uniqueness is not claimed.
+
+## Label
+
+**PROVED**, with these limits.
 -/
 
 namespace CompleteLoopHoursVoteCut
@@ -351,7 +406,7 @@ theorem lim_exists [Nonempty S] (hyp : ∀ T, VHypT (W.cut T c) lbar M ch (fun _
     rw [ext_cut _ hq.le]
     exact clampR_eq (ha _ j _ hq)
 
-namespace Lim
+section LimFacts
 
 variable {zT : ∀ T, Plan (Hist S T)} {aT : ∀ T, I → Hist S T → ℝ} {φ : ℕ → ℕ} {z : Plan (IHist S)}
   {a : I → IHist S → ℝ} (L : Lim W lbar p om m0 M c ch zT aT φ z a)
@@ -363,21 +418,21 @@ noncomputable def zq (W : VInf S I κ J) (m0 M c ch : ℝ) (zT : ∀ T, Plan (Hi
 
 include L
 
-theorem far (n : IHist S) (d : ℕ) : ∀ᶠ q in atTop, n.1 + d < φ q :=
+theorem Lim.far (n : IHist S) (d : ℕ) : ∀ᶠ q in atTop, n.1 + d < φ q :=
   eventually_atTop.2 ⟨n.1 + d + 1, fun q hq => lt_of_lt_of_le (show n.1 + d < q by omega)
     (L.mono.id_le q)⟩
 
-theorem full (h : InfOK W lbar k) : VHypT (W.full c) lbar M ch (fun _ => m0) := full_hyp h L.hyp
+theorem Lim.full (h : InfOK W lbar k) : VHypT (W.full c) lbar M ch (fun _ => m0) := full_hyp h L.hyp
 
 variable [Nonempty S]
 
-theorem here (q : ℕ) (m : Hist S (φ q)) (hm : m.1.val < φ q) (i : Fin 4) :
+theorem Lim.here (q : ℕ) (m : Hist S (φ q)) (hm : m.1.val < φ q) (i : Fin 4) :
     zq W m0 M c ch zT φ q (emb (φ q) m) i = zT (φ q) m i := by
   obtain ⟨MM, hz⟩ := L.box (φ q)
   show clampR _ _ (ext (φ q) (fun m => zT (φ q) m i) (emb (φ q) m)) = _
   rw [ext_emb, clampR_eq (cut_mem hz (L.band (φ q)) hm i)]
 
-theorem agree (q : ℕ) (m : Hist S (φ q)) (hm : m.1.val < φ q) :
+theorem Lim.agree (q : ℕ) (m : Hist S (φ q)) (hm : m.1.val < φ q) :
     Agree (zT (φ q)) (zq W m0 M c ch zT φ q) m0 M m := by
   refine ⟨L.here q m hm, L.band _ m (inner_cut hm), fun p' hp => ?_⟩
   have hr : m.1.val = p'.1.val + 1 := (histTree S (φ q)).rank_par _ _ hp
@@ -385,32 +440,32 @@ theorem agree (q : ℕ) (m : Hist S (φ q)) (hm : m.1.val < φ q) :
   exact ⟨L.here q p' hp', L.band _ p' (inner_cut hp')⟩
 
 omit [Nonempty S] in
-theorem bandz (n : IHist S) : m0 ≤ z n 0 ∧ z n 0 ≤ M := L.zmem n 0
+theorem Lim.bandz (n : IHist S) : m0 ≤ z n 0 ∧ z n 0 ≤ M := L.zmem n 0
 
 omit [Nonempty S] in
-theorem m0_pos : 0 < m0 := (L.hyp 0).ψ_pos ⟨⟨0, Nat.succ_pos 0⟩, Fin.elim0⟩
+theorem Lim.m0_pos : 0 < m0 := (L.hyp 0).ψ_pos ⟨⟨0, Nat.succ_pos 0⟩, Fin.elim0⟩
 
 omit [Nonempty S] in
-theorem zbox : z ∈ ZBox (W.full c) M ch := fun n =>
+theorem Lim.zbox : z ∈ ZBox (W.full c) M ch := fun n =>
   ⟨⟨L.m0_pos.le.trans (L.zmem n 0).1, (L.zmem n 0).2⟩, L.zmem n 1, L.zmem n 2, L.zmem n 3⟩
 
-theorem zqbox (q : ℕ) : zq W m0 M c ch zT φ q ∈ ZBox (W.full c) M ch := fun n => by
+theorem Lim.zqbox (q : ℕ) : zq W m0 M c ch zT φ q ∈ ZBox (W.full c) M ch := fun n => by
   have h : ∀ i, zq W m0 M c ch zT φ q n i ∈ Set.Icc (W.zlo m0 c i) (W.zhi M ch i) := fun i =>
     clampR_mem (hyp_range (W := W) L.hyp i) _
   exact ⟨⟨L.m0_pos.le.trans (h 0).1, (h 0).2⟩, h 1, h 2, h 3⟩
 
-theorem within : Tendsto (zq W m0 M c ch zT φ) atTop (𝓝[ZBox (W.full c) M ch] z) :=
+theorem Lim.within : Tendsto (zq W m0 M c ch zT φ) atTop (𝓝[ZBox (W.full c) M ch] z) :=
   tendsto_nhdsWithin_iff.2 ⟨tendsto_pi_nhds.2 fun n => tendsto_pi_nhds.2 fun i => L.zlim n i,
     Eventually.of_forall L.zqbox⟩
 
 /-- Anything continuous on the box converges. -/
-theorem pass {X : Type*} [TopologicalSpace X] {f : Plan (IHist S) → X}
+theorem Lim.pass {X : Type*} [TopologicalSpace X] {f : Plan (IHist S) → X}
     (hf : ContinuousOn f (ZBox (W.full c) M ch)) :
     Tendsto (fun q => f (zq W m0 M c ch zT φ q)) atTop (𝓝 (f z)) :=
   (hf z L.zbox).tendsto.comp L.within
 
 /-- **The returns and incomes of the cuts converge (PROVED).** -/
-theorem nums (h : InfOK W lbar k) :
+theorem Lim.nums (h : InfOK W lbar k) :
     (∀ n, Tendsto (fun q => ext (φ q) (numsT (simW W p lbar) om (W.cut (φ q) c)
       (hold (fun _ => m0) M) (zT (φ q))).1 n) atTop (𝓝 (rI (simW W p lbar) om W c z n))) ∧
     ∀ j n, Tendsto (fun q => ext (φ q) ((numsT (simW W p lbar) om (W.cut (φ q) c)
@@ -438,7 +493,7 @@ theorem nums (h : InfOK W lbar k) :
     exact (numsT_loc (L.agree q (cutN (φ q) n hq'.le) hq') _ hq').2 j
 
 /-- **Scarcity passes to the limit (PROVED).** -/
-theorem scarce (h : InfOK W lbar k)
+theorem Lim.scarce (h : InfOK W lbar k)
     (hs : ∀ T n, cap (W.cut T c) (zT T) n
       ≤ W.prod.D (kN (W.cut T c) (hold (fun _ => m0) M) (zT T) n)) (n : IHist S) :
     cap (W.full c) z n ≤ W.prod.D (kN (W.full c) plain z n) := by
@@ -458,7 +513,7 @@ theorem scarce (h : InfOK W lbar k)
   exact hs _ _
 
 /-- **Plans and laws in the limit (PROVED).** -/
-theorem alloc [DecidableEq S] (h : InfOK W lbar k) (hc : c ≤ capTot W.P) (hK : m0 ≤ W.P.K0)
+theorem Lim.alloc [DecidableEq S] (h : InfOK W lbar k) (hc : c ≤ capTot W.P) (hK : m0 ≤ W.P.K0)
     (hℓ : ∀ j, 0 < W.ℓ j) (hβ : ∀ j, W.P.β j < 1) : AllocI (simW W p lbar) om W c z a := by
   have hf := L.full h
   have hm0 := L.m0_pos
@@ -559,7 +614,7 @@ theorem alloc [DecidableEq S] (h : InfOK W lbar k) (hc : c ≤ capTot W.P) (hK :
       share_mem := fun n => L.zmem n 3 }
 
 /-- **The slopes pass to the limit (PROVED).** -/
-theorem slopesI [DecidableEq S] (h : InfOK W lbar k) (hA : AllocI (simW W p lbar) om W c z a) :
+theorem Lim.slopesI [DecidableEq S] (h : InfOK W lbar k) (hA : AllocI (simW W p lbar) om W c z a) :
     SlopesI (simW W p lbar) p om lbar W c z a := by
   have hf := L.full h
   set F := simW W p lbar with hF
@@ -677,7 +732,7 @@ theorem slopesI [DecidableEq S] (h : InfOK W lbar k) (hA : AllocI (simW W p lbar
     exact (L.slopes (φ q)).invest_down _ G hd fun i hi => by
       rw [← hcutI n q hq]; exact hgain i hi
 
-end Lim
+end LimFacts
 
 end Limit
 
@@ -1157,3 +1212,50 @@ theorem split_votes (b : SplitBase E x0 dc bc tlo thi r lbar t g0) (k : ℕ) :
 end Hours
 
 end CompleteLoopHoursVoteCut
+
+#print axioms CompleteLoopHoursVoteCut.kH_loc
+#print axioms CompleteLoopHoursVoteCut.tauN_loc
+#print axioms CompleteLoopHoursVoteCut.yT_loc
+#print axioms CompleteLoopHoursVoteCut.rT_loc
+#print axioms CompleteLoopHoursVoteCut.topT_loc
+#print axioms CompleteLoopHoursVoteCut.iT_loc
+#print axioms CompleteLoopHoursVoteCut.numsT_loc
+#print axioms CompleteLoopHoursVoteCut.capOutT_loc
+#print axioms CompleteLoopHoursVoteCut.xH_loc
+#print axioms CompleteLoopHoursVoteCut.muT_loc
+#print axioms CompleteLoopHoursVoteCut.dSplitT_loc
+#print axioms CompleteLoopHoursVoteCut.mIncT_loc
+#print axioms CompleteLoopHoursVoteCut.dInvT_loc
+#print axioms CompleteLoopHoursVoteCut.kH_plain
+#print axioms CompleteLoopHoursVoteCut.numsT_plain
+#print axioms CompleteLoopHoursVoteCut.margT_plain
+#print axioms CompleteLoopHoursVoteCut.incT_plain
+#print axioms CompleteLoopHoursVoteCut.hyp_range
+#print axioms CompleteLoopHoursVoteCut.cut_mem
+#print axioms CompleteLoopHoursVoteCut.lim_exists
+#print axioms CompleteLoopHoursVoteCut.Lim.far
+#print axioms CompleteLoopHoursVoteCut.Lim.full
+#print axioms CompleteLoopHoursVoteCut.Lim.here
+#print axioms CompleteLoopHoursVoteCut.Lim.agree
+#print axioms CompleteLoopHoursVoteCut.Lim.bandz
+#print axioms CompleteLoopHoursVoteCut.Lim.m0_pos
+#print axioms CompleteLoopHoursVoteCut.Lim.zbox
+#print axioms CompleteLoopHoursVoteCut.Lim.zqbox
+#print axioms CompleteLoopHoursVoteCut.Lim.within
+#print axioms CompleteLoopHoursVoteCut.Lim.pass
+#print axioms CompleteLoopHoursVoteCut.Lim.nums
+#print axioms CompleteLoopHoursVoteCut.Lim.scarce
+#print axioms CompleteLoopHoursVoteCut.Lim.alloc
+#print axioms CompleteLoopHoursVoteCut.Lim.slopesI
+#print axioms CompleteLoopHoursVoteCut.gainI_pos
+#print axioms CompleteLoopHoursVoteCut.xI_nonneg
+#print axioms CompleteLoopHoursVoteCut.muI_pos
+#print axioms CompleteLoopHoursVoteCut.split_unbeatenI
+#print axioms CompleteLoopHoursVoteCut.invest_unbeatenI
+#print axioms CompleteLoopHoursVoteCut.voteEqI_congr
+#print axioms CompleteLoopHoursVoteCut.flat_above
+#print axioms CompleteLoopHoursVoteCut.sim_idle
+#print axioms CompleteLoopHoursVoteCut.hours_limit
+#print axioms CompleteLoopHoursVoteCut.levy_between
+#print axioms CompleteLoopHoursVoteCut.idle_votes
+#print axioms CompleteLoopHoursVoteCut.split_votes

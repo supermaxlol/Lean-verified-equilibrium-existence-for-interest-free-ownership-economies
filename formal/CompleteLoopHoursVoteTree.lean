@@ -23,7 +23,7 @@ loop built on it, with its witness, its accounts and its NEGATIVE, is
 - `VoteEqT`: a vote equilibrium when the split moves output. Plans are best
   against the risk, claims add up, capacity is what is built, and neither
   another split nor another investment is carried by a decisive coalition.
-- `heldT_exists`, `rangeT`, `sim_votes` (**PROVED**): existence and the range of
+- `heldT_exists`, `rangeT`, `sim_slopes`, `sim_votes` (**PROVED**): existence and the range of
   capital on every finite tree, at the technology `sim`. It is the economy's own
   while compute is scarce, and an extension of it otherwise.
 - `scarce_all` (**PROVED**): under `SplitBase` compute is scarce at every node of
@@ -43,7 +43,8 @@ out fast enough (`CompleteLoopHoursLasts.Wears`).
 
 ## Limits
 
-- The tree is finite.
+- The tree is finite. `CompleteLoopHoursVoteCut` has no last date, and needs no
+  condition on wear when compute that is not wanted may stand idle.
 - Every household can work. Owners who never work are not covered here. They are
   in `CompleteLoopVoteTreeOwners`, where the split does not move hours.
 - Nobody may build more compute than next date's demand under the heaviest levy
@@ -1813,12 +1814,12 @@ end CompleteLoopHoursVoteTree
 #print axioms CompleteLoopHoursVoteTree.full_pos
 #print axioms CompleteLoopHoursVoteTree.numsT_mem
 #print axioms CompleteLoopHoursVoteTree.houseT
+#print axioms CompleteLoopHoursVoteTree.splitT_sign
+#print axioms CompleteLoopHoursVoteTree.incT_le_of
 #print axioms CompleteLoopHoursVoteTree.gainsT_pos
 #print axioms CompleteLoopHoursVoteTree.xN_nonnegT
 #print axioms CompleteLoopHoursVoteTree.muT_pos
 #print axioms CompleteLoopHoursVoteTree.splitT_gain
-#print axioms CompleteLoopHoursVoteTree.incT_le_of
-#print axioms CompleteLoopHoursVoteTree.splitT_sign
 #print axioms CompleteLoopHoursVoteTree.investT_gain
 #print axioms CompleteLoopHoursVoteTree.voteEqT_of_slopes
 #print axioms CompleteLoopHoursVoteTree.tauN_cont

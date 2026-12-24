@@ -9,6 +9,90 @@ import CompleteLoopVoteTreeJoin
 
 /-!
 # The complete loop in which the vote on the levy moves hours, with no last date
+
+**The theorem to cite is `hours_loop`.** Its witnesses are `year_loop` and
+`fast_witness`, and its limits are listed below in full.
+
+`CompleteLoopVoteTreeJoin` is the complete loop with no last date. A vote on
+the split of the levy moves who pays there and leaves hours alone.
+`CompleteLoopHoursVoteTight` has the vote that moves hours, up to a last date.
+This file has both.
+
+## Results
+
+- `hours_loop` (**PROVED**): existence from primitives, for any levy rule whose
+  levies cost at most `lbar` of output and whose closures come at most `k` in a
+  row, with every shock possible after every history. One set of plans has all
+  of `LoopI`: consumption, hours and claims that catch up with every rival plan,
+  votes on the split and on new compute that no decisive coalition can beat, the
+  milestone chain at every node, and settlement with every use of output named.
+  Capital and capacity stay in bands. No condition says how fast compute wears
+  out. When it wears out fast enough none is idle, and the same plans are the
+  loop of the economy with no rule on the use of compute.
+- `tight_loop` (**PROVED**): the same for the tight rule. The institution holds
+  one administration while open and nothing after a failed repair.
+- `NodeAt`, `node_at` (**PROVED**): the accounts of a node. The labour market
+  clears at the levy on wages in force and the compute in use. Budgets hold in
+  goods, hours and claims. Output and the capital that is left are: what
+  households use with the cost of their work in it, capital carried out,
+  investment in compute, the levy, and running the compute in use. The rent is
+  part of capital income, so it is in what households use, save or invest.
+- `SettleI` (**PROVED** in `hours_loop`): the same with the levy split into
+  administration paid, the stock carried on and what a cut destroyed.
+- `NodeAt.moves` (**PROVED**): where there is a levy, moving it off wages raises
+  every household's hours, and output, at the capital and compute of that node.
+- `best_inf` (**PROVED**): no other plan of consumption, hours and claims does
+  better.
+
+## Witnesses, at yearly numbers
+
+- `year_loop`: capital's share is a third, capital loses 8% a year, and patience
+  is `24/25` and `47/50`. The levy is 1% of output and 2% after a failed repair.
+  A cut comes with chance `1/4` a year. Compute may lose any part a year. At
+  every node the levy is positive, both households work, and the split moves
+  their hours. The history that starts with a cut is a closed node.
+- `fast_witness`: compute loses a third a year, and none is ever idle.
+
+## NEGATIVE
+
+- `slow_wear_NEGATIVE`: drop only the condition that compute wears out fast.
+  When compute loses 4% a year or less and a repair fails at the first date, in
+  every vote equilibrium there is more compute at the second date than can be
+  used. So scarcity at every node fails. The equilibrium of `idle_votes` still
+  exists there, and compute does stand idle in it.
+- `idle_next` (**PROVED**): the general form. Take a closed node with at least
+  the compute that is wanted there. If compute loses less a year than the demand
+  for it falls when capital only wears out, `1 - dc > (1 - δ) ^ eD`, compute is
+  idle at every next node. At yearly numbers that is any loss below 4.2%.
+
+## Limits, in full
+
+- Every household can work. Owners who never work are not covered.
+- Firms use at most the compute they would want under the heaviest levy on
+  wages, and nobody may build beyond that demand. These are rules. The first one
+  never binds under `SplitBase`. Without it, and with compute that wears out
+  slowly, existence is **OPEN**.
+- Between a loss of 4.2% and one of a third a year, whether compute is ever idle
+  at yearly numbers is not settled here.
+- Which split wins is not computed. That another split would change hours is
+  proved. That the vote changes over time is not.
+- The levy's size is a rule, not a vote. What a unit of administration costs is
+  given, and so are the range of the split, the voting rule and its quota.
+- A voter on the split takes the investment at that node as given. A voter on
+  investment looks at that node and the next ones. Both take what others carry
+  as given.
+- Lasting surges in costs need a rule and a bound that keep closures at most `k`
+  in a row (`CompleteLoopVoteTreeJoin.refill_no_last_date`). They are not joined
+  here one by one.
+- Households do not work less when they are richer. All have the same `ψ`.
+- Curvature is above one, patience below one, and depreciation between zero and
+  one. Nobody borrows.
+- The first capital, claims, compute and stock are given.
+- Uniqueness is not claimed. The numbers are an example and are not fitted.
+
+## Label
+
+**PROVED**, with these limits.
 -/
 
 namespace CompleteLoopHoursVoteJoin
@@ -643,3 +727,16 @@ theorem slow_wear_NEGATIVE :
 end Negative
 
 end CompleteLoopHoursVoteJoin
+
+#print axioms CompleteLoopHoursVoteJoin.node_at
+#print axioms CompleteLoopHoursVoteJoin.dsum_le
+#print axioms CompleteLoopHoursVoteJoin.best_inf
+#print axioms CompleteLoopHoursVoteJoin.loop_of
+#print axioms CompleteLoopHoursVoteJoin.hours_loop
+#print axioms CompleteLoopHoursVoteJoin.tight_loop
+#print axioms CompleteLoopHoursVoteJoin.year_loop
+#print axioms CompleteLoopHoursVoteJoin.fast_witness
+#print axioms CompleteLoopHoursVoteJoin.idle_next
+#print axioms CompleteLoopHoursVoteJoin.slowW_ok
+#print axioms CompleteLoopHoursVoteJoin.slow_power
+#print axioms CompleteLoopHoursVoteJoin.slow_wear_NEGATIVE

@@ -65,7 +65,8 @@ incomes. The levy rule, the institution and the account of the levy are those of
 
 ## Limits, in full
 
-- The tree is finite. At the last date the institution's stock and the compute
+- The tree is finite. `CompleteLoopHoursVoteJoin.hours_loop` has no last date.
+  Here, at the last date the institution's stock and the compute
   are still there.
 - Every household can work. Owners who never work are not covered.
 - Compute is scarce at the start and wears out fast enough (`Wears`). Nobody may
