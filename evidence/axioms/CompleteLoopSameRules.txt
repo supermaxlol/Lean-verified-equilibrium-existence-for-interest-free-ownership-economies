@@ -1,0 +1,5 @@
+'CompleteLoopSameRules.rules_bind_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopSameRules.majorityRule_anon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopSameRules.rename' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopSameRules.same_rules_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopSameRules.named_rule_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
