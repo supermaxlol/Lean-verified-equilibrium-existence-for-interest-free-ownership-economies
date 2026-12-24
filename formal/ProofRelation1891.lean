@@ -22,6 +22,11 @@ Composition (exact): Stage 1889 statement/witness split; Stage 1827
 `witness_1827`, `data_boundary_no_cross_purpose`, `CanAccess`; Stage 1824
 `allowedFields`; Stage 1820 `erroneousEvidence`.
 
+**NEGATIVE** (`PrivateProofNoAssumption.interface_trivial_NEGATIVE`):
+`ValidStatement` lets the prover choose the evidence. So a statement is
+valid here exactly when the checker has access, and an empty proof
+passes. A proof about real evidence has to be about something sealed.
+
 **Status: PARTIAL.** Relation, decidable check and boundary legs
 PROVED in-model; credential authenticity/authority legs from Wave I
 and material truth remain separate and OPEN here. Counts 0/2/10

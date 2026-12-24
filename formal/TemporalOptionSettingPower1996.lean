@@ -29,6 +29,10 @@ here (plan Part V). Part VII negatives: same price does
 not imply same options; a legal right to sell does not
 imply the practical capacity to refuse.
 
+**NEGATIVE** (`PowerFromCore.waiting_test_NEGATIVE`): `CanWait` compares
+expenses with reserves and leaves out what reserves earn or lose. A
+household can pass it for three dates and run out at the third.
+
 **Status: PARTIAL (conditional).** Waiting arithmetic
 proved in-model over supplied reserves, expenses and price;
 price formation, uncertainty and bargaining outcomes are

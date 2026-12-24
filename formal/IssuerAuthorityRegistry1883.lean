@@ -27,6 +27,10 @@ registry holds no verification power. Salvage: old
 `batch1885-1892/*` audited, 0 keep as-is (their `Grant` ontology is
 the superseded 1845 draft's, dropped there as a one-row matrix).
 
+**NEGATIVE** (`PowerFromLaw.self_source_NEGATIVE`): `DelegationSound`
+accepts an entry that names itself as its source. So it does not show
+that authority comes from somebody else.
+
 **Status: PARTIAL** (in-model legs proved; PROVED-CONDITIONAL on the
 supplied registry). Who may write the registry, and whether its
 assignments are legitimate, are OPEN (Phases E/I). Counts 0/2/10
