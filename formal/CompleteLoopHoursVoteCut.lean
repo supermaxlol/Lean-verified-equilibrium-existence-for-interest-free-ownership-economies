@@ -1013,26 +1013,27 @@ theorem sim_idle (H : HReg E) {τb τ C K : ℝ} (h0 : 0 ≤ τb) (h1 : τb < Ls
   · rw [e4, e1, e2, ← CompleteLoopHoursLasts.rentM_low H h0 h1 hK hC0 hle t0 t1, hC', hD]; rfl
 
 /-- What the equilibria of this file give at every node: capital in one band,
-capacity above a floor, and compute never short of zero. -/
+capacity between a floor and a top, and both in use above zero. -/
 structure InBand (W : VInf S I κ J) (c m0 M ch : ℝ) (z : Plan (IHist S)) : Prop where
   capital : ∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M
   compute : ∀ n, c ≤ z n 1 ∧ z n 1 ≤ ch
   K_pos : ∀ n, 0 < kN (W.full c) plain z n
   C_pos : ∀ n, 0 < cap (W.full c) z n
 
-variable [Fintype S] [DecidableEq S] [Nonempty S] [Nonempty I]
+variable [Nonempty I]
 
 /-- **Constants that serve every tree of shocks.** -/
 theorem hours_limit (b : SplitCore E x0 dc bc tlo thi r lbar) (k : ℕ) :
     ∃ m0 M c ch, 0 < m0 ∧ m0 ≤ E.P.K0 ∧ E.P.K0 ≤ M ∧ 0 < c ∧
-      ∀ W : VInf S I κ J, W.toVData = splitD E x0 dc bc tlo thi r lbar → InfOK W lbar k →
+      ∀ (S : Type u) [Fintype S] [DecidableEq S] [Nonempty S] (W : VInf S I κ J), W.toVData = splitD E x0 dc bc tlo thi r lbar →
+        InfOK W lbar k →
         ∃ z a, VoteEqI (simW W (pw E) lbar) (omE E) W c z a ∧ InBand W c m0 M ch z ∧
           VHypT (W.full c) lbar M ch (fun _ => m0) ∧ Moves (W.full c) (pw E) (omE E) ∧
           z ∈ ZBox (W.full c) M ch ∧
           ((∃ t g0, SplitBase E x0 dc bc tlo thi r lbar t g0) →
             ∀ n, cap (W.full c) z n ≤ W.prod.D (kN (W.full c) plain z n)) := by
   obtain ⟨m0, M, c, ch, h1, h2, h3, h4, h5, hall⟩ := sim_slopes.{u} b k
-  refine ⟨m0, M, c, ch, h1, h2, h3, h4, fun W hW h => ?_⟩
+  refine ⟨m0, M, c, ch, h1, h2, h3, h4, fun S _ _ _ W hW h => ?_⟩
   obtain ⟨D', lam, kap, pr⟩ := W
   obtain rfl : D' = _ := hW
   set W : VInf S I κ J := ⟨splitD E x0 dc bc tlo thi r lbar, lam, kap, pr⟩ with hWd
@@ -1076,14 +1077,15 @@ compute in use. Compute beyond what firms want under the heaviest levy on
 wages stands idle. No condition on wear, on the start or on scarcity. -/
 theorem idle_votes (b : SplitCore E x0 dc bc tlo thi r lbar) (k : ℕ) :
     ∃ m0 M c ch, 0 < m0 ∧ m0 ≤ E.P.K0 ∧ E.P.K0 ≤ M ∧ 0 < c ∧
-      ∀ W : VInf S I κ J, W.toVData = splitD E x0 dc bc tlo thi r lbar → InfOK W lbar k →
+      ∀ (S : Type u) [Fintype S] [DecidableEq S] [Nonempty S] (W : VInf S I κ J), W.toVData = splitD E x0 dc bc tlo thi r lbar →
+        InfOK W lbar k →
         ∃ z a, VoteEqI (idleMarket E ((1 - tlo) * lbar)) (omE E) W c z a ∧ InBand W c m0 M ch z ∧
           ((∃ t g0, SplitBase E x0 dc bc tlo thi r lbar t g0) →
             VoteEqI (market E) (omE E) W c z a ∧
             ∀ n, cap (W.full c) z n ≤ demS E (kN (W.full c) plain z n) ((1 - tlo) * lbar)) := by
-  obtain ⟨m0, M, c, ch, h1, h2, h3, h4, hall⟩ := hours_limit (S := S) b k
-  refine ⟨m0, M, c, ch, h1, h2, h3, h4, fun W hW h => ?_⟩
-  obtain ⟨z, a, hv, hB, hf, g, hz, hsc⟩ := hall W hW h
+  obtain ⟨m0, M, c, ch, h1, h2, h3, h4, hall⟩ := hours_limit.{u} b k
+  refine ⟨m0, M, c, ch, h1, h2, h3, h4, fun S _ _ _ W hW h => ?_⟩
+  obtain ⟨z, a, hv, hB, hf, g, hz, hsc⟩ := hall S W hW h
   obtain ⟨D', lam, kap, pr⟩ := W
   obtain rfl : D' = _ := hW
   set W : VInf S I κ J := ⟨splitD E x0 dc bc tlo thi r lbar, lam, kap, pr⟩ with hWd
@@ -1142,12 +1144,13 @@ Under `SplitBase` compute is scarce at every node, so the rule on use in
 `idle_votes` never binds and the equilibrium is one of the economy itself. -/
 theorem split_votes (b : SplitBase E x0 dc bc tlo thi r lbar t g0) (k : ℕ) :
     ∃ m0 M c ch, 0 < m0 ∧ m0 ≤ E.P.K0 ∧ E.P.K0 ≤ M ∧ 0 < c ∧
-      ∀ W : VInf S I κ J, W.toVData = splitD E x0 dc bc tlo thi r lbar → InfOK W lbar k →
+      ∀ (S : Type u) [Fintype S] [DecidableEq S] [Nonempty S] (W : VInf S I κ J), W.toVData = splitD E x0 dc bc tlo thi r lbar →
+        InfOK W lbar k →
         ∃ z a, VoteEqI (market E) (omE E) W c z a ∧ InBand W c m0 M ch z ∧
           ∀ n, cap (W.full c) z n ≤ demS E (kN (W.full c) plain z n) ((1 - tlo) * lbar) := by
-  obtain ⟨m0, M, c, ch, h1, h2, h3, h4, hall⟩ := idle_votes (S := S) b.toSplitCore k
-  refine ⟨m0, M, c, ch, h1, h2, h3, h4, fun W hW h => ?_⟩
-  obtain ⟨z, a, -, hB, hs⟩ := hall W hW h
+  obtain ⟨m0, M, c, ch, h1, h2, h3, h4, hall⟩ := idle_votes.{u} b.toSplitCore k
+  refine ⟨m0, M, c, ch, h1, h2, h3, h4, fun S _ _ _ W hW h => ?_⟩
+  obtain ⟨z, a, -, hB, hs⟩ := hall S W hW h
   obtain ⟨hv, hsc⟩ := hs ⟨t, g0, b⟩
   exact ⟨z, a, hv, hB, hsc⟩
 
