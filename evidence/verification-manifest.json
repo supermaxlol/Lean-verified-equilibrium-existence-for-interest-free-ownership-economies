@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 2018,
-  "audited_endpoints": 21663,
+  "module_count": 2020,
+  "audited_endpoints": 21678,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -44825,6 +44825,41 @@
         "WeighingAndRounding.draw_chance",
         "WeighingAndRounding.seeds_close",
         "WeighingAndRounding.remainder_NEGATIVE"
+      ]
+    },
+    "PrivateProofsForStages": {
+      "stage": "OLDER",
+      "title": "Private proofs for any finite statement, and for many proofs at once",
+      "source": "formal/PrivateProofsForStages.lean",
+      "source_sha256": "0138b4805c420dc606a097747f9e639b74ffb22943fc0ea6c6e4b583de72c21e",
+      "audit_log": "evidence/axioms/PrivateProofsForStages.txt",
+      "audit_log_sha256": "41180628cb3df26aabb3a57a5afd204b98a2012389c6ef0f0bde3e0d5d40c5c7",
+      "audited_declarations": [
+        "PrivateProofsForStages.any_of",
+        "PrivateProofsForStages.any_statement",
+        "PrivateProofsForStages.seal_hides",
+        "PrivateProofsForStages.many_at_once",
+        "PrivateProofsForStages.one_question_NEGATIVE"
+      ]
+    },
+    "CorrectionsSeatsEntry": {
+      "stage": "OLDER",
+      "title": "Who may correct, how votes become seats, and what it takes to enter",
+      "source": "formal/CorrectionsSeatsEntry.lean",
+      "source_sha256": "eb78b33edf20b3666a22de3107a6d3c8a3012e1c2b23b05bb033d0632e28ee6b",
+      "audit_log": "evidence/axioms/CorrectionsSeatsEntry.txt",
+      "audit_log_sha256": "3302118255e9ddbbd90f68d077942fcd37b0f63b9e2b1903e7febf65162ee5d4",
+      "audited_declarations": [
+        "CorrectionsSeatsEntry.any_entry",
+        "CorrectionsSeatsEntry.both_must_err",
+        "CorrectionsSeatsEntry.alone_NEGATIVE",
+        "CorrectionsSeatsEntry.seats_close",
+        "CorrectionsSeatsEntry.districts_least",
+        "CorrectionsSeatsEntry.quarter_wins",
+        "CorrectionsSeatsEntry.holds_iff",
+        "CorrectionsSeatsEntry.enters_iff",
+        "CorrectionsSeatsEntry.open_market",
+        "CorrectionsSeatsEntry.count_NEGATIVE"
       ]
     }
   },

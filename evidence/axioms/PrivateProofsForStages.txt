@@ -1,0 +1,5 @@
+'PrivateProofsForStages.any_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateProofsForStages.any_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateProofsForStages.seal_hides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateProofsForStages.many_at_once' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateProofsForStages.one_question_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
