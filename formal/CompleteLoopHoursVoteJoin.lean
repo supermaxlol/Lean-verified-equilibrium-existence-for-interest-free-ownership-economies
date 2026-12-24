@@ -122,9 +122,9 @@ This file has both.
   administration costs something. Every shock can come again after every history,
   so such jumps have no bound on their number, and no levy within `lbar` then
   keeps financing from closing for good
-  (`CompleteLoopRepairSurge.all_output_NEGATIVE`). They are covered up to a last
-  date (`CompleteLoopRepairSurge.votes_surge`). With no last date they are
-  **OPEN**.
+  (`CompleteLoopRepairSurge.all_output_NEGATIVE`). With at most `N` of them along each
+  history they are in `CompleteLoopRepairLasting.lasting_no_last_date`, where the vote
+  on the levy leaves hours alone. The two are not joined.
 - Households do not work less when they are richer. All have the same `ψ`.
 - Curvature is above one, patience below one, and depreciation between zero and
   one. Nobody borrows.

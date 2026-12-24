@@ -43673,7 +43673,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_VOTE_TREE_JOIN",
       "source": "formal/CompleteLoopVoteTreeJoin.lean",
-      "source_sha256": "741ea2bc90d86639d551ea909590dd6077797d2d97a1df93bafdb319820b614f",
+      "source_sha256": "13be24ba80a9c920381f21b0e7c684885f3c8b1566f5f90645b6571f80b3528b",
       "audit_log": "evidence/axioms/CompleteLoopVoteTreeJoin.txt",
       "audit_log_sha256": "cbe0718d8454aaf6f247b8d73406d032d9a1a1a647352d9d13fe7e654c9af5cc",
       "audited_declarations": [
@@ -43697,7 +43697,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_REPAIR_RESERVE_INFINITE",
       "source": "formal/CompleteLoopRepairReserveInfinite.lean",
-      "source_sha256": "f3089bab502e9fc02cd5fc612cc4157f6d91ef3e9a4e3d8db3198cce83b228e6",
+      "source_sha256": "4823bd11090566afa9f9e9af257489cea3fadf6bbe0fb33e18b97690d84adcc3",
       "audit_log": "evidence/axioms/CompleteLoopRepairReserveInfinite.txt",
       "audit_log_sha256": "b27fb9fad24090db0a59d0e467e9e07e6c519c3264a9fa6df1c65b1011009b98",
       "audited_declarations": [
@@ -44396,7 +44396,7 @@
       "stage": "LOOP",
       "title": "The complete loop with no last date in which the vote on the levy moves hours",
       "source": "formal/CompleteLoopHoursVoteJoin.lean",
-      "source_sha256": "33e79f1d3c98e82db993d3439c0bdd65b508d2af49d16518e23356ce87d68579",
+      "source_sha256": "feb0db45799f7d3caba2cbf1ae847a3c861a9cbc9fd07c4abf587eadee6fe660",
       "audit_log": "evidence/axioms/CompleteLoopHoursVoteJoin.txt",
       "audit_log_sha256": "2be76ceaf348e2fceabc14fba1cd35e04134848337236ceb6bf56e31e035df2b",
       "audited_declarations": [

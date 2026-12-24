@@ -13,10 +13,9 @@ Module: `CompleteLoopVoteTreeJoin.lean`. Label: **PROVED**, with a NEGATIVE. Aut
 | `no_means_inf_NEGATIVE` | A household with neither labour nor claims leaves no equilibrium. |
 
 Limits. A household that never works needs `β (1 - δ)^(1 - σ) < 1`; this can't be dropped (`CompleteLoopPatientOwner.patient_owner_NEGATIVE`). An economy
-in which a lasting jump in costs can happen is not covered, since every shock can come again. Such jumps are covered up to a last
-date (`CompleteLoopRepairSurge.votes_surge`), and with no last date they are **OPEN**. Jumps that pass are covered. The shock
+in which a lasting jump in costs can happen is not covered here, since every shock can come again. With shocks that depend on the
+history and at most `N` such jumps along each, it is `CompleteLoopRepairLasting.lasting_no_last_date`. Jumps that pass are covered. The shock
 nobody forecast is not joined here.
 
-A vote on the split that moves hours is `CompleteLoopHoursVoteJoin.hours_loop`, with no last date and some labour in every
-household. A rule caps the use of compute there. It never binds when compute is scarce at the start and wears out fast enough
+A vote on the split that moves hours is `CompleteLoopHoursVoteJoin.hours_loop`, with no last date. A rule caps the use of compute there. It never binds when compute is scarce at the start and wears out fast enough
 (`CompleteLoopHoursVoteCut.split_votes`).

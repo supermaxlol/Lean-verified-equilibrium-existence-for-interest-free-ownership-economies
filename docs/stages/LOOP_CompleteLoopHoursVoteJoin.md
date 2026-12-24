@@ -31,5 +31,5 @@ build beyond that. Between a loss of 4.2% and a third a year, whether compute is
 Which split wins is not computed. The levy's size is a rule. Uniqueness is not claimed.
 The quota is at least one half, the weights of the votes are continuous in the claims, and the largest levies on claims and on
 wages are below the shares of capital and labour. The institution starts viable.
-An economy in which a lasting jump in costs can happen is not covered, since every shock can come again. Such jumps are covered
-up to a last date (`CompleteLoopRepairSurge.votes_surge`), and with no last date they are **OPEN**. The full list is in the file.
+An economy in which a lasting jump in costs can happen is not covered, since every shock can come again. With at most `N` such jumps
+along each history they are in `CompleteLoopRepairLasting`, where the vote on the levy leaves hours alone. The two are not joined. The full list is in the file.

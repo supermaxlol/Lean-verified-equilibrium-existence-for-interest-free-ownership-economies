@@ -71,9 +71,8 @@ held in the band).
 
 In these theorems a vote on the split moves who pays the levy and leaves hours
 as they are. A vote on the split that moves hours, output and compute rent is
-in `CompleteLoopHoursVoteJoin.hours_loop`, with no last date and with some
-labour in every household. A rule caps the use of compute there, and it never
-binds when compute is scarce at the start and wears out fast enough
+in `CompleteLoopHoursVoteJoin.hours_loop`, with no last date. Owners who never
+work vote there too. A rule caps the use of compute there, and it never binds when compute is scarce at the start and wears out fast enough
 (`CompleteLoopHoursVoteCut.split_votes`). For finite
 trees it is in `CompleteLoopHoursVoteTight.split_votes_tight`.
 
@@ -82,13 +81,14 @@ trees it is in `CompleteLoopHoursVoteTight.split_votes_tight`.
 - A household that never works needs `β (1 - δ) ^ (1 - σ) < 1` (`hj`), so that
   living off its claims at the worst return is worth a finite amount. This
   can't be dropped (`CompleteLoopPatientOwner.patient_owner_NEGATIVE`).
-- An economy in which a lasting surge in costs can happen is not covered, once
-  administration costs something. Every shock can come again after every history,
-  so such surges have no bound on their number, and no levy within `lbar` then
-  keeps financing from closing for good
-  (`CompleteLoopRepairSurge.all_output_NEGATIVE`). They are covered up to a last
-  date (`CompleteLoopRepairSurge.votes_surge`). With no last date they are
-  **OPEN**. Surges that pass are covered, with no bound on their number.
+- An economy in which a lasting surge in costs can happen is not covered in this
+  file, once administration costs something. Every shock can come again after every
+  history here, so such surges have no bound on their number, and no levy within
+  `lbar` then keeps financing from closing for good
+  (`CompleteLoopRepairSurge.all_output_NEGATIVE`). When what a shock brings may
+  depend on the history, and at most `N` surges last along each, the loop with no last
+  date is `CompleteLoopRepairLasting.lasting_no_last_date`. Surges that pass are
+  covered, with no bound on their number.
 - The voting quota is at least one half, and the weights of the votes move
   continuously with the claims. The largest levy on claims is below capital's
   share of output, and the largest levy on wages is below labour's share. The
@@ -267,7 +267,8 @@ theorem tight_no_last_date [Fintype St] [DecidableEq St] [Nonempty St] [Nonempty
 administration, and `hN` asks for at most `N` of them on every history. If some
 shock is a lasting surge, the history that repeats it breaks `hN`. So `hN` holds
 only when no shock is one, and this theorem says nothing about surges that last.
-They are covered up to a last date in `CompleteLoopRepairSurge.votes_surge`. -/
+They are covered in `CompleteLoopRepairLasting.lasting_no_last_date`, with shocks that
+depend on the history. -/
 theorem refill_no_last_date [Fintype St] [DecidableEq St] [Nonempty St] [Nonempty I]
     (b : VoteBase D lbar) (hj : ∀ j, 0 < D.ℓ j ∨ D.P.β j * (1 - D.P.δ) ^ (1 - D.σ j) < 1)
     (hu : 0 ≤ u) (hx0 : InstitutionalViability x0)
