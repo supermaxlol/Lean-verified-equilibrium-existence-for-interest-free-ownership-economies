@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 1989,
-  "audited_endpoints": 21341,
+  "module_count": 1990,
+  "audited_endpoints": 21362,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -43261,7 +43261,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_VOTE_TREE_CUT",
       "source": "formal/CompleteLoopVoteTreeCut.lean",
-      "source_sha256": "614514154bd8738abf5aca42f9330885d46761701ac62c260d7c103df06ab1e5",
+      "source_sha256": "8e81bc846ed46c08d5e8462a8a0635d9e660b3097e7f52b8dce474bf766b0ec6",
       "audit_log": "evidence/axioms/CompleteLoopVoteTreeCut.txt",
       "audit_log_sha256": "0de2613fb1d1b67bf8de2b81ad137ab9f577bd701ff49caeaa128c9a3a3bcb7e",
       "audited_declarations": [
@@ -43673,7 +43673,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_VOTE_TREE_JOIN",
       "source": "formal/CompleteLoopVoteTreeJoin.lean",
-      "source_sha256": "b84454b5354529593d7b97bcc772a7a3d060b63a08cee991e1151baf3f385bee",
+      "source_sha256": "7d1c7eed0547c55c50055f9ca0f51f254e7ec63ad5e6da249ba14c5c1200a78d",
       "audit_log": "evidence/axioms/CompleteLoopVoteTreeJoin.txt",
       "audit_log_sha256": "cbe0718d8454aaf6f247b8d73406d032d9a1a1a647352d9d13fe7e654c9af5cc",
       "audited_declarations": [
@@ -44078,7 +44078,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_WITNESS",
       "source": "formal/CompleteLoopWitness.lean",
-      "source_sha256": "1c06f5fe7024bbc0215d3782e92496d15e618678c8c07523d9cf04c1dc4a5be3",
+      "source_sha256": "75baf28032848f53c3b3b84bf4c2253008783519c2446c054a45f9940a5e9690",
       "audit_log": "evidence/axioms/CompleteLoopWitness.txt",
       "audit_log_sha256": "e5a36ac488746af18fa7dce56ce5b36b3d7a6176e6338605bc4e875722755407",
       "audited_declarations": [
@@ -44108,7 +44108,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_PLAN_UNIQUE",
       "source": "formal/CompleteLoopPlanUnique.lean",
-      "source_sha256": "9f69a908689522388ba983ca40e3fd98ca4dddfe4328d4024484fe4f2124679a",
+      "source_sha256": "6ce3c986581ef13c4e26d6dd9a10178d8b24380e5dd8f10750dcc0d178c1988f",
       "audit_log": "evidence/axioms/CompleteLoopPlanUnique.txt",
       "audit_log_sha256": "c85f447524c61afebed6ec316ab65f181d68739e858c0d3a8325c9e6e1c8f28a",
       "audited_declarations": [
@@ -44120,7 +44120,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_LONG_SHARE",
       "source": "formal/CompleteLoopLongShare.lean",
-      "source_sha256": "815fcce98de40a1e670f28d719d64cf3c035781c05e95ca1546b2ecfedace1a7",
+      "source_sha256": "6052b134c308c13658fccbd771009c4a2ffae42411b47f65339a421a78341ec2",
       "audit_log": "evidence/axioms/CompleteLoopLongShare.txt",
       "audit_log_sha256": "41f80e38bc337a1a23f21dfb90f80c390da49fa48eed03924fe92de2a8667428",
       "audited_declarations": [
@@ -44155,7 +44155,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_GROUP_EXIT",
       "source": "formal/CompleteLoopGroupExit.lean",
-      "source_sha256": "8f79fc60ae1f6890ed01eed1376c4e6f25539a0ba0e25d9d6faddd18d1eb3f6d",
+      "source_sha256": "ff800cfed38ef3221f01b15968b6707f434fff434378b6415291d9c8e445b8b5",
       "audit_log": "evidence/axioms/CompleteLoopGroupExit.txt",
       "audit_log_sha256": "027ae826e850e29fdadfd0fcce6fd346bbfb55ddbc6d3c896e3ea0f418d55a0a",
       "audited_declarations": [
@@ -44183,7 +44183,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_ONE_OUTCOME",
       "source": "formal/CompleteLoopOneOutcome.lean",
-      "source_sha256": "c25d0207d74b1c049bb639775541047fd1c4e5efc2c7f9b805814828d0ee0be1",
+      "source_sha256": "205ea29e2e9b1c9f97144c57982f794f28a78204095f6ed92bd5d7e50c495e5e",
       "audit_log": "evidence/axioms/CompleteLoopOneOutcome.txt",
       "audit_log_sha256": "7fc60b92a6f55fbb23160d1253476f19e08071441e25c0e77290e0548163a0f4",
       "audited_declarations": [
@@ -44211,6 +44211,37 @@
         "CompleteLoopOneOutcome.twinRisk_ok",
         "CompleteLoopOneOutcome.one_witness",
         "CompleteLoopOneOutcome.group_exit_witness"
+      ]
+    },
+    "CompleteLoopPatientOwner": {
+      "stage": "LOOP",
+      "title": "COMPLETE_LOOP_PATIENT_OWNER",
+      "source": "formal/CompleteLoopPatientOwner.lean",
+      "source_sha256": "7bea0ddda8cfba6126813466c7adeb387d128b71868cdacf26282795ef164248",
+      "audit_log": "evidence/axioms/CompleteLoopPatientOwner.txt",
+      "audit_log_sha256": "a133036e2aa32d421312e3070f17f81631a31c54779955c26ed45c5c3db9fb33",
+      "audited_declarations": [
+        "CompleteLoopPatientOwner.ain_root",
+        "CompleteLoopPatientOwner.ain_next",
+        "CompleteLoopPatientOwner.val_eq",
+        "CompleteLoopPatientOwner.save_more",
+        "CompleteLoopPatientOwner.finite_value",
+        "CompleteLoopPatientOwner.patP_regular",
+        "CompleteLoopPatientOwner.T1_eq",
+        "CompleteLoopPatientOwner.T1_range",
+        "CompleteLoopPatientOwner.patD_base",
+        "CompleteLoopPatientOwner.fear_range",
+        "CompleteLoopPatientOwner.patW_ok",
+        "CompleteLoopPatientOwner.pat_fails",
+        "CompleteLoopPatientOwner.patient_finite",
+        "CompleteLoopPatientOwner.pat_good",
+        "CompleteLoopPatientOwner.pat_numbers",
+        "CompleteLoopPatientOwner.crra_two",
+        "CompleteLoopPatientOwner.worker_fears",
+        "CompleteLoopPatientOwner.path_floor",
+        "CompleteLoopPatientOwner.path_return",
+        "CompleteLoopPatientOwner.path_owner",
+        "CompleteLoopPatientOwner.patient_owner_NEGATIVE"
       ]
     }
   },

@@ -18,7 +18,8 @@ first claims. They then carry the same claims (`alike_same`).
 
 ## Many
 
-- PROVED `several_outcomes`: with the split of the levy on the ballot, there is a vote
+- PROVED `several_outcomes`: let every household have some labour, or be impatient enough
+  (`β (1 - δ) ^ (1 - σ) < 1`). With the split of the levy on the ballot, there is a vote
   equilibrium for every split on the ballot, with that split at every node. Each
   household holds the same part of claims as of labour, so no split moves what it
   owes, and nobody gains from another one.
@@ -63,7 +64,9 @@ alike it is not decided by their votes, though it matters to all of them.
   out, and plenty of it. When compute wears out or is short, `several_outcomes` still
   gives an outcome for every split, but the floor on capacity may differ from split
   to split.
-- `one_witness` compares equilibria with the same given floor on capacity.
+- "Exactly one" is for one given floor on capacity and a split that is fixed and not
+  voted on. It is about claims, capital, capacity and consumption. The voted share of
+  investment is not covered: with no rent, every share invests nothing.
 - The continuum comes from households that are exactly alike.
 -/
 

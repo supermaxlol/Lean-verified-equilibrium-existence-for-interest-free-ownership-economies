@@ -19,4 +19,5 @@ subtree below the node. Voters value changes in incomes at the returns in force.
 
 Limits. The gain bound needs financing open or closed where income rises (`gain_NEGATIVE`). Each
 household has some labour, or starts with some claims and has `β (1 - δ)^(1 - σ) < 1`. The condition uses the worst
-return, so it is stronger than it has to be. Whether it can be dropped is OPEN.
+return, so it is stronger than it has to be. It can't be dropped
+(`CompleteLoopPatientOwner.patient_owner_NEGATIVE`).

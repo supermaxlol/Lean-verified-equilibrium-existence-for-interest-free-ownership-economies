@@ -22,12 +22,13 @@ each reader, and hands out goods from the readings alone.
 - PROVED `confirmed_safe`, `confirmed_low`: one near reader is enough, and the
   payer need not know which. What is confirmed never exceeds true output, and
   falls short of it by at most the factor `((1 - ε) / (1 + ε)) ^ 2`.
-- PROVED `best_safe_rule`: with a near reader and no recount, no safe rule pays
-  more than the lowest reading over `1 + ε`.
+- PROVED `best_safe_rule`: with a near reader, readings that are not negative and no
+  recount, no safe rule pays more than the lowest reading over `1 + ε`.
 - PROVED `served_iff`: every order at a node is met exactly when the output that
   is not confirmed is at most the capital carried out.
 - PROVED `witness_no_last_date`: the headline. One bound `ε0 > 0` and one band
-  serve every pattern of readings with a near reader at each node, any levy rule
+  serve every `ε` up to `ε0` and every pattern of readings that has a near reader at
+  each node and a near recount wherever there is a pause, any levy rule
   within the limits, and any run of pauses. For each there is a vote equilibrium
   with no last date in which, at every node: what is confirmed is at most what
   was produced; every order is met from what is confirmed and the old capital;
@@ -59,6 +60,10 @@ each reader, and hands out goods from the readings alone.
   reading. Households know the economy, and only the payer works from readings. The reading decides what is
   handed out now and what stays in the store as part of claims, and a
   disagreement costs a recount.
+- What each reader will read after each history is given before the equilibrium. So
+  households know after which histories a pause comes.
+- A pause is a recount at the same date, with a cost. Payment is not moved to a later
+  date.
 - The recount is assumed near. Nothing here makes a reader honest, and who
   reads is not chosen.
 - `ε0` comes from the band of the core, which is not computed here.

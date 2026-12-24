@@ -12,7 +12,7 @@ Module: `CompleteLoopVoteTreeJoin.lean`. Label: **PROVED**, with a NEGATIVE. Aut
 | `owner_risk_witness` | The same, with one household that owns all claims at the start and never works. |
 | `no_means_inf_NEGATIVE` | A household with neither labour nor claims leaves no equilibrium. |
 
-Limits. A household that never works needs `β (1 - δ)^(1 - σ) < 1`; whether this can be dropped is OPEN. Surges that last need a bound on their number; surges that pass need none. The shock nobody
+Limits. A household that never works needs `β (1 - δ)^(1 - σ) < 1`; this can't be dropped (`CompleteLoopPatientOwner.patient_owner_NEGATIVE`). Surges that last need a bound on their number; surges that pass need none. The shock nobody
 forecast is not joined here.
 
 A vote on the split that moves hours is `CompleteLoopHoursVoteTight.split_votes_tight`, for finite trees, with scarce compute

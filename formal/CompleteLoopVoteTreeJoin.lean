@@ -76,9 +76,8 @@ household. It is not joined to the infinite tree.
 ## Limits
 
 - A household that never works needs `β (1 - δ) ^ (1 - σ) < 1` (`hj`), so that
-  living off its claims at the worst return is worth a finite amount. Whether
-  this can be dropped is **OPEN**; `no_means_inf_NEGATIVE` refutes only the
-  case with no means at all.
+  living off its claims at the worst return is worth a finite amount. This
+  can't be dropped (`CompleteLoopPatientOwner.patient_owner_NEGATIVE`).
 - Surges that last need a bound on their number along every history. Surges
   that pass need none.
 - A shock nobody forecast and plans made anew are not joined here.
