@@ -1,0 +1,5 @@
+'CompleteLoopAmendFloor.floor_under_any_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopAmendFloor.floor_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopAmendFloor.exit_always' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopAmendFloor.exit_consumes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopAmendFloor.shut_gate_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

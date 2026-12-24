@@ -6,7 +6,7 @@ We have machine-checked a large part of the answer, and we say plainly which par
 ## Where we stand (main, stages up to 2040)
 
 The last tagged release is v2.35 (stages up to 1784, 1,618 Lean modules, 14,799 audited
-declarations). Main now holds stages up to 2040 with 1,890 Lean modules and 18,558 audited
+declarations). Main now holds stages up to 2040 with 1,984 Lean modules and 21,250 audited
 declarations, all on the standard axioms only. Main after v2.35 is not a tagged release.
 
 **In one sentence:** within a stated class of models, a computer has checked an interest-free
@@ -17,6 +17,18 @@ production, income, saving, ownership, governance and settlement) is **PARTIAL**
 gaps are per-date clearing prices in the dynamic economy, settlement equal to investment, the
 level of the saving weights κ, worker optimality with δ < 1, and a common fixed point of the
 joint map.
+
+**The complete core (on main, not a tagged release).** Beside those stages, main holds a core built
+from primitives in which the loop is one economy, within the limits named here. With no last date and
+uncertain shocks, there is an equilibrium in which households plan without borrowing, vote on who pays
+the institution's levy and on new compute, and every use of output is named at every date
+(`CompleteLoopVoteTreeJoin.complete_no_last_date`; chosen hours in `complete_hours`). For any finite
+number of dates, there is also one in which that vote changes how many hours people work
+(`CompleteLoopHoursVoteTight.split_votes_tight`). The limits: the levy's size follows a given rule, its
+cost and the number of failed repairs in a row are bounded, and the equilibrium is not shown to be
+unique. An owner who never works must be impatient enough in the first theorem and is not covered in
+the second, which also needs compute that is scarce at the start and wears out fast enough. The
+capstone stages above keep their PARTIAL label.
 
 What has been proved, from the ground up:
 
@@ -97,7 +109,7 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** Main has 1,890 Lean modules and 18,558 audited results (release v2.35: 1,618 and 14,799), each resting only on
+- **Scale.** Main has 1,984 Lean modules and 21,250 audited results (release v2.35: 1,618 and 14,799), each resting only on
   the three standard axioms of mathematics. To our knowledge this is one of the largest
   machine-checked bodies of economic theory. Anyone can rebuild it from source.
 - **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always
@@ -154,7 +166,7 @@ Shariah ruling.
   No money is lost or created.
 - **The equilibrium path is unique** at every horizon and every issuance level, for any number of
   households with any patience profile (Stages 389, 392–394, 586).
-- **Every step is machine-checked.** Main has 1,890 Lean modules and 18,558 audited
+- **Every step is machine-checked.** Main has 1,984 Lean modules and 21,250 audited
   results.
   Each one uses only the three standard axioms of mathematics (`propext`, `Classical.choice`,
   `Quot.sound`).

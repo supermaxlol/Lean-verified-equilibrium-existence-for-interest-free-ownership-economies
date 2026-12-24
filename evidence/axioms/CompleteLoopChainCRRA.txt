@@ -1,0 +1,3 @@
+'CompleteLoopChainCRRA.crra_chain_closes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopChainCRRA.crra_chain_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopChainCRRA.crra_chain_cost_surge_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

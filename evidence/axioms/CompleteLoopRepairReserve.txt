@@ -1,0 +1,29 @@
+'CompleteLoopRepairReserve.billStep_zero' does not depend on any axioms
+'CompleteLoopRepairReserve.sameCharter_bill' does not depend on any axioms
+'CompleteLoopRepairReserve.bill_ledger' depends on axioms: [propext, Quot.sound]
+'CompleteLoopRepairReserve.cost_bill' depends on axioms: [propext]
+'CompleteLoopRepairReserve.budget_bill' depends on axioms: [propext]
+'CompleteLoopRepairReserve.billAt_zero' does not depend on any axioms
+'CompleteLoopRepairReserve.billAt_charter' does not depend on any axioms
+'CompleteLoopRepairReserve.bill_open_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopRepairReserve.bill_cost' depends on axioms: [propext]
+'CompleteLoopRepairReserve.reserve_step' depends on axioms: [propext]
+'CompleteLoopRepairReserve.reserve_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopRepairReserve.reserve_buys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopRepairReserve.reserve_costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopRepairReserve.reserve_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopRepairReserve.small_reserve_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopRepairReserve.bill_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopRepairReserve.bill_lastFree' does not depend on any axioms
+'CompleteLoopRepairReserve.billLevy_lastFree' does not depend on any axioms
+'CompleteLoopRepairReserve.billLevy_last' depends on axioms: [propext, Quot.sound]
+'CompleteLoopRepairReserve.reserve_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopRepairReserve.reserve_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopRepairReserve.reserve_of_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopRepairReserve.votes_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopRepairReserve.infinite_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopRepairReserve.pP_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopRepairReserve.eP_passing' depends on axioms: [propext]
+'CompleteLoopRepairReserve.reserve_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopRepairReserve.reserve_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopRepairReserve.infinite_reserve_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

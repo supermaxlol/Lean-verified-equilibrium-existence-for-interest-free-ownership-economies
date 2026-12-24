@@ -1,0 +1,4 @@
+'CompleteLoopAmendGuard.breaks_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopAmendGuard.raise_never_gains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopAmendGuard.raise_never_carries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopAmendGuard.over_limit_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
