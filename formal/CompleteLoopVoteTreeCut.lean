@@ -40,7 +40,7 @@ plans are `VInf.Alloc`; the ballots use the original `ySplit` and `yInv`.
   - `safe_plan`: a plan that each household can follow whatever the returns and
     incomes in the bounds, whose value adds up over the whole tree. A worker
     carries nothing. An owner carries a fixed part of its claims.
-  - `limit_core`: a subsequence converges node by node; the limit keeps the
+  - `limit_core_from`, `limit_core`: a subsequence converges node by node; the limit keeps the
     band, each household's limits, positive consumption and catching up
     (`CompleteLoopTreeCatch.catch_limit`), claims adding up to capital, the
     build law and the ranges (`build_ge`, `full_hyp`, the agreement lemmas
@@ -949,15 +949,30 @@ theorem safe_plan (hb : VoteBase W.toVData lbar) (h : InfOK W lbar k) (c : ℝ) 
         Real.mul_rpow (mul_pos hs0 hx0).le (pow_pos hq0 _).le, e1, mul_pow]
       ring
 
-/-- **The households, the claims, capacity and the ranges in the limit
-(PROVED).** Every cut has a vote equilibrium; a subsequence of them converges
-node by node; the limit keeps the band, every household's limits, positive
-consumption and catching up, the claims adding up to capital, the build law
-and the ranges. -/
-theorem limit_core [DecidableEq S] [Nonempty S] [Nonempty I] (hb : VoteBase W.toVData lbar)
+/-- **Constants that serve every tree.** One band `[m0, M]` for capital and
+levels `c ≤ cT ≤ ch` for capacity, chosen before the levies, the closures and
+the chances. `votes_consumption_floor` gives them. -/
+def Bands (D : VData I κ J) (lbar : ℝ) (k : ℕ) (m0 M c cT ch : ℝ) : Prop :=
+  0 < m0 ∧ m0 ≤ D.P.K0 ∧ D.P.K0 ≤ M ∧ 0 < c ∧ c ≤ cT ∧
+    (∀ j, 0 < D.ℓ j → 0 < yLow D lbar m0 c j) ∧
+    ∀ (Nd : Type u) [Fintype Nd] [DecidableEq Nd] (V : VTree Nd I κ J), V.toVData = D →
+      V.cl = (fun _ => cT) → TreeOK V.tr V.lam V.kap V.pr lbar k →
+      ∑ n ∈ univ.filter (fun n => V.tr.par n = none), V.pr n ≤ 1 →
+      VHypT V lbar M ch (fun _ => m0) ∧
+      (∃ z a, VoteEq V plain z a ∧ Slopes V plain z a ∧
+        ∀ n, CompleteLoopVoteTree.Inner V n → m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧
+      ∀ z a, VoteEq V plain z a →
+        (∀ n, CompleteLoopVoteTree.Inner V n → m0 ≤ z n 0 ∧ z n 0 ≤ M) →
+        ∀ n, NodeBounds V lbar m0 M c ch z a n
+
+/-- **The limit at given constants (PROVED).** `limit_core` with its band and
+its levels of capacity chosen first, so that they serve every levy, closure and
+chance that keeps the limits. -/
+theorem limit_core_from [DecidableEq S] [Nonempty S] [Nonempty I] (hb : VoteBase W.toVData lbar)
     (h : InfOK W lbar k)
-    (hj : ∀ j, 0 < W.ℓ j ∨ W.P.β j * (1 - W.P.δ) ^ (1 - W.σ j) < 1) :
-    ∃ (m0 M c cT ch : ℝ) (zT : ∀ T, Plan (Hist S T)) (aT : ∀ T, I → Hist S T → ℝ) (φ : ℕ → ℕ)
+    (hj : ∀ j, 0 < W.ℓ j ∨ W.P.β j * (1 - W.P.δ) ^ (1 - W.σ j) < 1) {m0 M c cT ch : ℝ}
+    (B : Bands.{u} W.toVData lbar k m0 M c cT ch) :
+    ∃ (zT : ∀ T, Plan (Hist S T)) (aT : ∀ T, I → Hist S T → ℝ) (φ : ℕ → ℕ)
       (z : Plan (IHist S)) (a : I → IHist S → ℝ),
       0 < m0 ∧ m0 ≤ M ∧ 0 < c ∧ c ≤ cT ∧ StrictMono φ ∧
       (∀ T, VHypT (W.cut T cT) lbar M ch (fun _ => m0) ∧ VoteEq (W.cut T cT) plain (zT T) (aT T) ∧
@@ -970,7 +985,7 @@ theorem limit_core [DecidableEq S] [Nonempty S] [Nonempty I] (hb : VoteBase W.to
       (∀ i, W.zlo m0 cT i ≤ W.zhi M ch i) ∧ z ∈ ZBox (W.full cT) M ch ∧
       VHypT (W.full cT) lbar M ch (fun _ => m0) ∧
       (∀ n i, z n i ∈ Set.Icc (W.zlo m0 cT i) (W.zhi M ch i)) := by
-  obtain ⟨m0, M, c, cT, ch, h1, h2, h3, h4, h5, h6, hV⟩ := votes_consumption_floor.{u} hb k
+  obtain ⟨h1, h2, h3, h4, h5, h6, hV⟩ := B
   have hT := fun T => hV (Hist S T) (W.cut T cT) rfl rfl (cut_ok h T cT) (root_sum h T cT)
   have hyp := fun T => (hT T).1
   choose zT aT hv hs hbd using fun T => (hT T).2.1
@@ -1157,7 +1172,7 @@ theorem limit_core [DecidableEq S] [Nonempty S] [Nonempty I] (hb : VoteBase W.to
       show clampR (yl j) yT (CompleteLoopTreeInf.ext (φ q) _ n) = _
       rw [ext_cut _ hq.le, clampR_eq (show _ ∈ Set.Icc (yl j) yT from (hnb _ _).income j)]
   have hc := fun j => (hplan j).2.1
-  refine ⟨m0, M, c, cT, ch, zT, aT, φ, z, a, h1, hmM, h4, h5, hφ,
+  refine ⟨zT, aT, φ, z, a, h1, hmM, h4, h5, hφ,
     fun T => ⟨hyp T, hv T, hs T, hnb T⟩, fun n i => ?_, hla, ?_, hband, hmem, hlohi, hzB, hfull,
     fun n i => (hvs n).2.2 i trivial⟩
   · refine (hzc n i).congr' ?_
@@ -1186,6 +1201,30 @@ end Limit
 section SlopesDef
 
 variable [Fintype S] (W : VInf S I κ J) (c : ℝ)
+
+/-- **The households, the claims, capacity and the ranges in the limit
+(PROVED).** Every cut has a vote equilibrium; a subsequence of them converges
+node by node; the limit keeps the band, every household's limits, positive
+consumption and catching up, the claims adding up to capital, the build law
+and the ranges. -/
+theorem limit_core [DecidableEq S] [Nonempty S] [Nonempty I] (hb : VoteBase W.toVData lbar)
+    (h : InfOK W lbar k)
+    (hj : ∀ j, 0 < W.ℓ j ∨ W.P.β j * (1 - W.P.δ) ^ (1 - W.σ j) < 1) :
+    ∃ (m0 M c cT ch : ℝ) (zT : ∀ T, Plan (Hist S T)) (aT : ∀ T, I → Hist S T → ℝ) (φ : ℕ → ℕ)
+      (z : Plan (IHist S)) (a : I → IHist S → ℝ),
+      0 < m0 ∧ m0 ≤ M ∧ 0 < c ∧ c ≤ cT ∧ StrictMono φ ∧
+      (∀ T, VHypT (W.cut T cT) lbar M ch (fun _ => m0) ∧ VoteEq (W.cut T cT) plain (zT T) (aT T) ∧
+        Slopes (W.cut T cT) plain (zT T) (aT T) ∧
+        ∀ n, NodeBounds (W.cut T cT) lbar m0 M c ch (zT T) (aT T) n) ∧
+      (∀ n i, Tendsto (fun q => CompleteLoopTreeInf.ext (φ q) (fun m => zT (φ q) m i) n) atTop (𝓝 (z n i))) ∧
+      (∀ j n, Tendsto (fun q => CompleteLoopTreeInf.ext (φ q) (aT (φ q) j) n) atTop (𝓝 (a j n))) ∧
+      W.Alloc cT z a ∧ (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧
+      (∀ T (m : Hist S T), m.1.val < T → ∀ i, zT T m i ∈ Set.Icc (W.zlo m0 cT i) (W.zhi M ch i)) ∧
+      (∀ i, W.zlo m0 cT i ≤ W.zhi M ch i) ∧ z ∈ ZBox (W.full cT) M ch ∧
+      VHypT (W.full cT) lbar M ch (fun _ => m0) ∧
+      (∀ n i, z n i ∈ Set.Icc (W.zlo m0 cT i) (W.zhi M ch i)) := by
+  obtain ⟨m0, M, c, cT, ch, B⟩ := votes_consumption_floor.{u} hb k
+  exact ⟨m0, M, c, cT, ch, limit_core_from hb h hj B⟩
 
 /-- **What one more unit of investment at `n` is worth, with no last date**: the
 owners pay now and incomes rise at the next nodes, one for each shock. -/
@@ -1867,6 +1906,25 @@ end Invest
 
 /-! ## The headline -/
 
+/-- **Vote equilibria with no last date, in one band (PROVED).** The band and the
+levels of capacity come first. They serve every levy at most `lbar`, every
+pattern of at most `k` closures in a row, and all chances. -/
+theorem vote_equilibrium_in_band [Fintype S] [DecidableEq S] [Nonempty S] [Nonempty I]
+    {W : VInf S I κ J} {lbar : ℝ} {k : ℕ} (hb : VoteBase W.toVData lbar) (h : InfOK W lbar k)
+    (hj : ∀ j, 0 < W.ℓ j ∨ W.P.β j * (1 - W.P.δ) ^ (1 - W.σ j) < 1) {m0 M c cT ch : ℝ}
+    (B : Bands.{u} W.toVData lbar k m0 M c cT ch) :
+    ∃ (z : Plan (IHist S)) (a : I → IHist S → ℝ),
+      W.VoteEq cT z a ∧ (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧ (∀ n, cT ≤ z n 1 ∧ z n 1 ≤ ch) ∧
+      VHypT (W.full cT) lbar M ch (fun _ => m0) ∧ z ∈ ZBox (W.full cT) M ch := by
+  obtain ⟨zT, aT, φ, z, a, h1, -, h4, h5, hφ, hT, hzl, hal, hA, hband, hmem,
+    hlohi, hzB, hfull, hzbox⟩ := limit_core_from hb h hj B
+  have hS := slopes_of_limit h1 hφ hT hzl hal hA hband hmem hlohi hzB hfull hzbox
+  exact ⟨z, a,
+    { toAlloc := hA
+      split_unbeaten := split_unbeaten_inf hA hS hfull hzB hband
+      invest_unbeaten := invest_unbeaten_inf hA hS hfull hzB hband },
+    hband, fun n => hzbox n 1, hfull, hzB⟩
+
 /-- **Vote equilibria with no last date exist (PROVED).** From the conditions
 that mention no tree (`VoteBase`), a condition on households that never work
 (`hj`), and an infinite tree of shocks with levies
@@ -1883,14 +1941,9 @@ theorem vote_equilibrium_no_last_date [Fintype S] [DecidableEq S] [Nonempty S] [
     ∃ (m0 M cT ch : ℝ) (z : Plan (IHist S)) (a : I → IHist S → ℝ), 0 < m0 ∧ 0 < cT ∧
       W.VoteEq cT z a ∧ (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧ (∀ n, cT ≤ z n 1 ∧ z n 1 ≤ ch) ∧
       VHypT (W.full cT) lbar M ch (fun _ => m0) ∧ z ∈ ZBox (W.full cT) M ch := by
-  obtain ⟨m0, M, c, cT, ch, zT, aT, φ, z, a, h1, -, h4, h5, hφ, hT, hzl, hal, hA, hband, hmem,
-    hlohi, hzB, hfull, hzbox⟩ := limit_core hb h hj
-  have hS := slopes_of_limit h1 hφ hT hzl hal hA hband hmem hlohi hzB hfull hzbox
-  exact ⟨m0, M, cT, ch, z, a, h1, h4.trans_le h5,
-    { toAlloc := hA
-      split_unbeaten := split_unbeaten_inf hA hS hfull hzB hband
-      invest_unbeaten := invest_unbeaten_inf hA hS hfull hzB hband },
-    hband, fun n => hzbox n 1, hfull, hzB⟩
+  obtain ⟨m0, M, c, cT, ch, B⟩ := votes_consumption_floor.{u} hb k
+  obtain ⟨z, a, hv⟩ := vote_equilibrium_in_band hb h hj B
+  exact ⟨m0, M, cT, ch, z, a, B.1, B.2.2.2.1.trans_le B.2.2.2.2.1, hv⟩
 
 /-! ## Witness -/
 
@@ -2013,6 +2066,7 @@ end CompleteLoopVoteTreeCut
 #print axioms CompleteLoopVoteTreeCut.ext_cut
 #print axioms CompleteLoopVoteTreeCut.disc_sum
 #print axioms CompleteLoopVoteTreeCut.safe_plan
+#print axioms CompleteLoopVoteTreeCut.limit_core_from
 #print axioms CompleteLoopVoteTreeCut.limit_core
 #print axioms CompleteLoopVoteTreeCut.children_sum
 #print axioms CompleteLoopVoteTreeCut.emb_child
@@ -2036,6 +2090,7 @@ end CompleteLoopVoteTreeCut
 #print axioms CompleteLoopVoteTreeCut.split_unbeaten_inf
 #print axioms CompleteLoopVoteTreeCut.inc_le'
 #print axioms CompleteLoopVoteTreeCut.invest_unbeaten_inf
+#print axioms CompleteLoopVoteTreeCut.vote_equilibrium_in_band
 #print axioms CompleteLoopVoteTreeCut.vote_equilibrium_no_last_date
 #print axioms CompleteLoopVoteTreeCut.wW_ok
 #print axioms CompleteLoopVoteTreeCut.no_last_date_witness

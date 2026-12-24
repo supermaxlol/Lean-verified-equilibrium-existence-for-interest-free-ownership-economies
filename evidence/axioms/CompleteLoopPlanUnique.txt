@@ -1,0 +1,2 @@
+'CompleteLoopPlanUnique.plan_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopPlanUnique.vote_plans_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
