@@ -2,7 +2,7 @@
 
 As of 24 December 2026. Release v2.36 (stages up to 2040 and the complete core) has
 1,995 Lean modules and 21,469 audited declarations. The main branch is ahead of it, with
-1,997 modules and 21,517 audited declarations in the retained manifest. Capstones
+1,998 modules and 21,540 audited declarations in the retained manifest. Capstones
 remain PARTIAL and residual counts remain 0 closed-conditional, 2 NEGATIVE-bounded,
 10 PARTIAL survivors. Every audited declaration uses only the
 three standard axioms. The summary directly below was first written for v2.30 and is
@@ -27,6 +27,10 @@ Added on the main branch since v2.36:
   impatient enough (`CompleteLoopHoursVoteJoin.hours_loop`, `owner_loop`).
 - The long-run share of households that work, for a certain future only
   (`CompleteLoopLongShareWorkers`). With real risk it is **OPEN**.
+- One outcome or many (`CompleteLoopOutcomes`): any split can be in force when neither side carries the
+  vote, whatever people differ in. When compute is short, one path of compute gives one outcome, if
+  households start in proportion and financing never closes. **OPEN**: two answers in the vote on new
+  compute, one outcome when people differ with the split fixed, and nodes where financing closes.
 
 ## Where we stood before the core (stages up to 1784)
 

@@ -8,7 +8,7 @@ We have machine-checked a large part of the answer, and we say plainly which par
 The latest release is v2.36. It holds the complete core and stages up to 2040, with 1,995 Lean
 modules and 21,469 audited declarations, all on the standard axioms only. The release notes are in
 [`docs/RELEASE_NOTES_2026-12-24_v2.36.md`](docs/RELEASE_NOTES_2026-12-24_v2.36.md). The main branch is ahead of the
-release, with 1,997 modules and 21,517 audited declarations. What was added since is marked below.
+release, with 1,998 modules and 21,540 audited declarations. What was added since is marked below.
 
 **In one sentence:** within a stated class of models, a computer has checked an interest-free
 competitive equilibrium for a two-date exchange economy, and many results about production,
@@ -66,7 +66,14 @@ no last date, within the limits in the header of its file.
   claims as of all labour, with one patience and one curvature, and they vote on who pays the
   levy, there are as many outcomes as splits on the ballot. With the split fixed where it takes the same
   part of both incomes, plenty of compute that does not wear out and one given floor on capacity, there is
-  exactly one. When households differ in other ways or compute is short it is **OPEN**.
+  exactly one.
+- **One outcome or many, when people differ or compute is short** (`CompleteLoopOutcomes`, since the
+  release): under a rule that needs everybody, or when the two sides of an even vote are equal, any split
+  can be in force in an equilibrium, whatever people differ in. When compute is short, one path of
+  compute gives one outcome, if households start in proportion with one patience and curvature, the split
+  is fixed there, and financing never closes. Three things are **OPEN**: whether the vote on new compute
+  can end in two ways, whether there is one outcome when people differ with the split fixed, and short
+  compute where financing closes.
 - **A vote on the levy that changes hours, proved** (`CompleteLoopHoursVoteJoin`): with no last date, a vote
   on who pays the levy changes hours and output, and every use of output is named. Since the release,
   owners who never work are covered too.
