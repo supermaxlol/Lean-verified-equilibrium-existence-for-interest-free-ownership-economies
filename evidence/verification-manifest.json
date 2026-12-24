@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 1997,
-  "audited_endpoints": 21517,
+  "module_count": 1998,
+  "audited_endpoints": 21540,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -44194,7 +44194,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_ONE_OUTCOME",
       "source": "formal/CompleteLoopOneOutcome.lean",
-      "source_sha256": "29bc8072b6d0219fb550ce5f0ccd651b348738ed2520979905b50e8f2e04d491",
+      "source_sha256": "226e6337c96b078ad2a57e0021abd79d4302af27b7b75544ab01985079de6ebc",
       "audit_log": "evidence/axioms/CompleteLoopOneOutcome.txt",
       "audit_log_sha256": "24032e51efa66412164dc3da13ea1f16d7ee776ddaaaf0bf188e4d5fe32436fe",
       "audited_declarations": [
@@ -44472,6 +44472,40 @@
         "CompleteLoopLongShareWorkers.restW_base",
         "CompleteLoopLongShareWorkers.rest_level",
         "CompleteLoopLongShareWorkers.share_not_settled_NEGATIVE"
+      ],
+      "lint_warnings": 0
+    },
+    "CompleteLoopOutcomes": {
+      "stage": "LOOP",
+      "title": "One outcome or many, when people differ and when compute is short",
+      "source": "formal/CompleteLoopOutcomes.lean",
+      "source_sha256": "b6d689f331df11207ca27e94e00d34605170488be6a1b3510c53ba4502d8fd1d",
+      "audit_log": "evidence/axioms/CompleteLoopOutcomes.txt",
+      "audit_log_sha256": "d62f59daa87805bb7d84bdb6c0dd7352aea5acfc39374d3e5b897805e37453bc",
+      "audited_declarations": [
+        "CompleteLoopOutcomes.shares_sum",
+        "CompleteLoopOutcomes.split_kept",
+        "CompleteLoopOutcomes.held_outcome",
+        "CompleteLoopOutcomes.unanimity_many",
+        "CompleteLoopOutcomes.even_vote_many",
+        "CompleteLoopOutcomes.split_moves_NEGATIVE",
+        "CompleteLoopOutcomes.subsum_sharp",
+        "CompleteLoopOutcomes.even_floor",
+        "CompleteLoopOutcomes.euler_tree",
+        "CompleteLoopOutcomes.never_apart",
+        "CompleteLoopOutcomes.power_falls",
+        "CompleteLoopOutcomes.fixedL_falls",
+        "CompleteLoopOutcomes.rent_mono",
+        "CompleteLoopOutcomes.return_falls",
+        "CompleteLoopOutcomes.part_of_total",
+        "CompleteLoopOutcomes.same_compute_same_outcome",
+        "CompleteLoopOutcomes.evenD_base",
+        "CompleteLoopOutcomes.even_means",
+        "CompleteLoopOutcomes.evenW_ok",
+        "CompleteLoopOutcomes.even_witness",
+        "CompleteLoopOutcomes.sizesD_base",
+        "CompleteLoopOutcomes.sizesW_ok",
+        "CompleteLoopOutcomes.short_witness"
       ],
       "lint_warnings": 0
     }

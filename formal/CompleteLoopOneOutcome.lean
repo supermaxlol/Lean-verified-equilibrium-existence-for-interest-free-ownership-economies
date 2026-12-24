@@ -65,6 +65,7 @@ proportion it is not decided by their votes, though it matters to all of them.
 - Here the outcome is unique only when households are in proportion and compute is
   plentiful. When compute is short its rent is paid to claims, so the return is not
   output at the margin.
+  `CompleteLoopOutcomes` has what holds when people differ and when compute is short.
 - `good_of_vote`, `every_split_one_floor` and both witnesses need compute that never wears
   out, and plenty of it. When compute wears out or is short, `several_outcomes` still
   gives an outcome for every split, but the floor on capacity may differ from split
