@@ -7,7 +7,40 @@ import CompleteLoopHoursScarce
 import CompleteLoopVoteTreeRange
 
 /-!
-HEADER
+# What keeps compute scarce when the levy lowers hours
+
+A vote on who pays the levy has one best split per household when compute is
+scarce (`CompleteLoopHoursScarce`), and can jump when it is not. This file gives
+the condition on primitives that keeps compute scarce from one date to the next,
+and the one-date facts behind it. `CompleteLoopHoursVoteTree` uses them.
+
+## Results
+
+- `YM_low`, `rentM_low` (**PROVED**): while compute is scarce, output at a levy
+  on wages is output under the heaviest levy a vote can pass, times a number
+  `phi` that depends on the levy alone. So the split can be read off one
+  production function.
+- `low_D`, `low_scale` (**PROVED**): that function's demand for compute is the
+  economy's own demand under the heaviest levy, and it scales with a power `eD`
+  of capital, which is below one.
+- `Wears`: the condition. Compute wears out fast enough next to capital, given
+  patience, the shares and the size of the levy.
+- `claims_hold` (**PROVED**): under `Wears`, one household's saving condition
+  already stops total claims from falling so far that old compute is more than
+  is demanded.
+
+## Limits
+
+- `Wears` is sufficient. Whether it is close to necessary is not shown. That it
+  cannot be dropped is `CompleteLoopHoursVoteTight.no_wear_NEGATIVE`.
+- Households do not work less when they are richer, as in `CompleteLoopHours`.
+- All households have the same `ψ`, the response of hours to pay.
+
+## Label
+
+**PROVED**, with these limits. It holds at yearly numbers:
+`CompleteLoopHoursVoteTight.yearS_wears`, where compute loses a third a year and
+capital 8%.
 -/
 
 namespace CompleteLoopHoursLasts
@@ -65,6 +98,7 @@ theorem low_reg : MktReg (low E τb) :=
     ω_pos := one_sub_ag_pos H
     shares := by show E.P.α + E.P.γ + (1 - E.P.α - E.P.γ) ≤ 1; linarith }
 
+omit h0 in
 theorem low_top [DecidableEq I] : TopReg (low E τb) :=
   { hoursMkt_top (shrink_reg H h1) with }
 
@@ -247,3 +281,16 @@ theorem claims_hold {E : HEcon I κ J} {dc zb τb t g0 : ℝ} (W : Wears E dc zb
   nlinarith
 
 end CompleteLoopHoursLasts
+
+#print axioms CompleteLoopHoursLasts.gap_pos
+#print axioms CompleteLoopHoursLasts.shrink_reg
+#print axioms CompleteLoopHoursLasts.low_reg
+#print axioms CompleteLoopHoursLasts.low_top
+#print axioms CompleteLoopHoursLasts.G0_shrink
+#print axioms CompleteLoopHoursLasts.low_D
+#print axioms CompleteLoopHoursLasts.phi_facts
+#print axioms CompleteLoopHoursLasts.phi_cont
+#print axioms CompleteLoopHoursLasts.YM_low
+#print axioms CompleteLoopHoursLasts.rentM_low
+#print axioms CompleteLoopHoursLasts.low_scale
+#print axioms CompleteLoopHoursLasts.claims_hold

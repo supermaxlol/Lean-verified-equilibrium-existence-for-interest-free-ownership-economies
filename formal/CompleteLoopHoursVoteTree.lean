@@ -7,7 +7,57 @@ import CompleteLoopHoursLasts
 import CompleteLoopVoteTreeOwners
 
 /-!
-HEADER
+# Votes on a levy that changes how much people work, on every finite tree
+
+In `CompleteLoopVoteTree` the split of the levy between capital and wages moves
+who pays and leaves hours alone. Here labour's part is a levy on wages. When a
+vote moves it, hours, output and compute rent move too, and a voter reads them
+at each split it compares, on the labour market that would clear there.
+
+**The theorem to cite in this file is `split_votes_on_every_tree`.** The complete
+loop built on it, with its witness, its accounts and its NEGATIVE, is
+`CompleteLoopHoursVoteTight`.
+
+## Results
+
+- `VoteEqT`: a vote equilibrium when the split moves output. Plans are best
+  against the risk, claims add up, capacity is what is built, and neither
+  another split nor another investment is carried by a decisive coalition.
+- `heldT_exists`, `rangeT`, `sim_votes` (**PROVED**): existence and the range of
+  capital on every finite tree, at the technology `sim`. It is the economy's own
+  while compute is scarce, and an extension of it otherwise.
+- `scarce_all` (**PROVED**): under `SplitBase` compute is scarce at every node of
+  such an equilibrium.
+- `split_votes_on_every_tree` (**PROVED**): so the equilibrium is one of the
+  economy itself, at `market`. One floor and one top for capital and one floor
+  for capacity serve every finite tree with at most `k` closures in a row. No
+  range and no scarcity is assumed.
+
+## Conditions, all on primitives
+
+`SplitCore`: technology, patience below one, curvature above one, depreciation
+between zero and one, a levy small enough for capital and wages to bear, a quota
+of at least one half, and every household able to work. `SplitBase` adds two:
+compute is scarce at the start even with the whole levy on wages, and it wears
+out fast enough (`CompleteLoopHoursLasts.Wears`).
+
+## Limits
+
+- The tree is finite.
+- Every household can work. Owners who never work are not covered here. They are
+  in `CompleteLoopVoteTreeOwners`, where the split does not move hours.
+- Nobody may build more compute than next date's demand under the heaviest levy
+  on wages. This is a rule of the economy (`topT`), not a result.
+- A voter on the split takes the investment at that node as given. A voter on
+  investment looks at that node and the next ones. Both take what others carry
+  as given.
+- The levy's size is given. The vote is on who pays.
+- Households do not work less when they are richer.
+- Uniqueness is not claimed.
+
+## Label
+
+**PROVED**, with these limits.
 -/
 
 namespace CompleteLoopHoursVoteTree
@@ -521,7 +571,7 @@ theorem gainsT_pos (h : VHypT V lbar M ch ψ) {r : Nd → ℝ} {y y' : I → Nd 
   show V.P.β j ^ V.tr.rank k * V.pr k * _ = _
   ring
 
-theorem xN_nonneg' {r : Nd → ℝ} {y : I → Nd → ℝ} (h : VHypT V lbar M ch ψ)
+theorem xN_nonnegT {r : Nd → ℝ} {y : I → Nd → ℝ} (h : VHypT V lbar M ch ψ)
     (hb : ∀ j, BestN (frame V fun j => crraUtility (V.σ j)) (V.σ j) r y j (a j)) (n : Nd) (j : I) :
     0 ≤ xN V (hold ψ M) z a n j := by
   refine div_nonneg ?_ (kN_pos h z n).le
@@ -597,7 +647,7 @@ theorem splitT_gain (hℓ : ∀ j, 0 < V.ℓ j) {j : I} {n : Nd} {s : ℝ} (hs :
   have hz2 := (hz n).2.2.1
   rw [hinc hz2, hinc hs] at h3
   have h4 := lt_of_mul_lt_mul_left (sub_lt_sub_iff_right _ |>.mp h3) hc0.le
-  have hx0 : 0 ≤ x := xN_nonneg' h hb n j
+  have hx0 : 0 ≤ x := xN_nonnegT h hb n j
   have hpos : 0 < x * (1 - V.lam n)
       - (x - V.ℓ j * om) * (V.prod.ω - (1 - z n 2) * V.lam n) := by
     have e3 : x * (1 - V.lam n) - (x - V.ℓ j * om) * (V.prod.ω - (1 - z n 2) * V.lam n)
@@ -668,7 +718,7 @@ theorem incT_le (hcap : ∀ n, z n 1 = capOutT (simV V p lbar) V (hold ψ M) z n
     linarith
   set Y1 := f * V.prod.Y (capThT S V (hold ψ M) z n θ) (kN V (hold ψ M) z k) with hY1
   set Y2 := f * V.prod.Y (capThT S V (hold ψ M) z n (z n 3)) (kN V (hold ψ M) z k) with hY2
-  have hx := xN_nonneg' (z := z) h hb k j
+  have hx := xN_nonnegT (z := z) h hb k j
   obtain ⟨-, -, hc1, hc2⟩ := split_pos h hz k
   rw [← hdC']
   have e : incT S om V (hold ψ M) z a j k (z k 2) (capThT S V (hold ψ M) z n θ)
@@ -785,11 +835,11 @@ theorem voteEqT_of_slopes [Fintype Nd] {V : VTree Nd I κ J} {lbar M ch MM p om 
   refine ⟨hb, hc, hcap, fun n => (hz n).2.2.1, fun n => (hz n).2.2.2, fun n τ hτ => ?_,
     fun n θ hθ => ?_⟩
   · rintro ⟨G, hG, hg⟩
-    exact ballot_of_slopes (decisive_nonempty h.quota (xN_nonneg' h hb n) hG) hτ
+    exact ballot_of_slopes (decisive_nonempty h.quota (xN_nonnegT h hb n) hG) hτ
       (h.lam_nonneg n) (hs.split_up n G hG) (hs.split_down n G hG)
       fun i hi => splitT_gain h g hz hb hℓ hτ (hg i hi)
   · rintro ⟨G, hG, hg⟩
-    exact ballot_of_slopes (decisive_nonempty h.quota (xN_nonneg' h hb n) hG) hθ
+    exact ballot_of_slopes (decisive_nonempty h.quota (xN_nonnegT h hb n) hG) hθ
       (le_max_left _ _) (hs.invest_up n G hG) (hs.invest_down n G hG)
       fun i hi => investT_gain h g hz hb hcap hθ (hg i hi)
 
@@ -955,7 +1005,7 @@ theorem heldT_exists [Nonempty Nd] (h : VHypT V lbar M ch ψ) (g : Moves V p om)
       (numsT S om V (hold ψ M) z).1 (numsT S om V (hold ψ M) z).2 j (a z j) n := fun z hz j =>
     (hbest z hz j).2.1
   have hx : ∀ z ∈ ZBox V MM ch, ∀ n j, 0 ≤ xN V (hold ψ M) z (a z) n j := fun z hz n j =>
-    xN_nonneg' h (hbest z hz) n j
+    xN_nonnegT h (hbest z hz) n j
   have hwc : ∀ n j, ContinuousOn (fun z => V.rule.weights (xN V (hold ψ M) z (a z) n) j)
       (ZBox V MM ch) := fun n j =>
     (h.weights_cont j).comp_continuousOn (continuousOn_pi.mpr fun i => xN_cont h ha n i)
@@ -1424,7 +1474,7 @@ theorem scarce_all {Nd : Type*} [Fintype Nd] [DecidableEq Nd] {V : VTree Nd I κ
         rw [hKc, div_mul_cancel₀ _ hK'0.ne']
         exact i4
       · -- next date's output is at most what worn capacity can make
-        have h3 := demand_top h.mreg (CompleteLoopHoursLasts.low_top H hb0 hb1) hK'0
+        have h3 := demand_top h.mreg (CompleteLoopHoursLasts.low_top H hb1) hK'0
         have h4 : 0 ≤ V.prod.γ * yN V ρ z m - V.prod.uc * C := by
           have h5 := (rnN_bounds h hz m).1
           have h6 : rnN V ρ z m = _ := h.mreg.rn_eq hCm hKm
@@ -1513,7 +1563,7 @@ theorem SplitCore.base (b : SplitCore E x0 dc bc tlo thi r lbar) :
     Base (splitD E x0 dc bc tlo thi r lbar) lbar where
   reg := b.hreg.reg
   mreg := CompleteLoopHoursLasts.low_reg b.hreg b.wage_ok
-  top := CompleteLoopHoursLasts.low_top b.hreg b.tau0 b.wage_ok
+  top := CompleteLoopHoursLasts.low_top b.hreg b.wage_ok
   β_lt_one := b.β_lt_one
   σ_gt_one := b.σ_gt_one
   ℓ_nonneg := ell_nonneg b.hreg
@@ -1700,3 +1750,47 @@ theorem split_votes_on_every_tree [Nonempty I] (b : SplitBase E x0 dc bc tlo thi
 end Hours
 
 end CompleteLoopHoursVoteTree
+
+#print axioms CompleteLoopHoursVoteTree.ph_facts
+#print axioms CompleteLoopHoursVoteTree.tau_mem
+#print axioms CompleteLoopHoursVoteTree.phN
+#print axioms CompleteLoopHoursVoteTree.yT_low
+#print axioms CompleteLoopHoursVoteTree.rT_bounds
+#print axioms CompleteLoopHoursVoteTree.base_le_topT
+#print axioms CompleteLoopHoursVoteTree.spT_bounds
+#print axioms CompleteLoopHoursVoteTree.capThT_le
+#print axioms CompleteLoopHoursVoteTree.capThT_pos
+#print axioms CompleteLoopHoursVoteTree.capOutT_mem
+#print axioms CompleteLoopHoursVoteTree.capThT_dem
+#print axioms CompleteLoopHoursVoteTree.incomes_low
+#print axioms CompleteLoopHoursVoteTree.full_pos
+#print axioms CompleteLoopHoursVoteTree.numsT_mem
+#print axioms CompleteLoopHoursVoteTree.houseT
+#print axioms CompleteLoopHoursVoteTree.gainsT_pos
+#print axioms CompleteLoopHoursVoteTree.xN_nonnegT
+#print axioms CompleteLoopHoursVoteTree.muT_pos
+#print axioms CompleteLoopHoursVoteTree.splitT_gain
+#print axioms CompleteLoopHoursVoteTree.incT_le
+#print axioms CompleteLoopHoursVoteTree.investT_gain
+#print axioms CompleteLoopHoursVoteTree.voteEqT_of_slopes
+#print axioms CompleteLoopHoursVoteTree.tauN_cont
+#print axioms CompleteLoopHoursVoteTree.ph_cont
+#print axioms CompleteLoopHoursVoteTree.yT_cont
+#print axioms CompleteLoopHoursVoteTree.rT_cont
+#print axioms CompleteLoopHoursVoteTree.topT_cont
+#print axioms CompleteLoopHoursVoteTree.iT_cont
+#print axioms CompleteLoopHoursVoteTree.capOutT_cont
+#print axioms CompleteLoopHoursVoteTree.numsT_cont
+#print axioms CompleteLoopHoursVoteTree.mIncT_cont
+#print axioms CompleteLoopHoursVoteTree.muT_cont
+#print axioms CompleteLoopHoursVoteTree.dSplitT_cont
+#print axioms CompleteLoopHoursVoteTree.dInvT_cont
+#print axioms CompleteLoopHoursVoteTree.heldT_exists
+#print axioms CompleteLoopHoursVoteTree.fullT_prim
+#print axioms CompleteLoopHoursVoteTree.rangeT
+#print axioms CompleteLoopHoursVoteTree.voteEqT_congr
+#print axioms CompleteLoopHoursVoteTree.scarce_all
+#print axioms CompleteLoopHoursVoteTree.SplitCore.tau0
+#print axioms CompleteLoopHoursVoteTree.SplitCore.base
+#print axioms CompleteLoopHoursVoteTree.sim_votes
+#print axioms CompleteLoopHoursVoteTree.split_votes_on_every_tree

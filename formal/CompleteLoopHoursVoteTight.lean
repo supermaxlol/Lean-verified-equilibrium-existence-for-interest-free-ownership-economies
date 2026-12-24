@@ -8,7 +8,85 @@ import CompleteLoopVoteTight
 import CompleteLoopHoursTree
 
 /-!
-HEADER
+# The complete loop in which the vote on the levy moves hours
+
+**The theorem to cite is `split_votes_tight`.** Its witness is `split_witness`,
+and its limits are listed below in full.
+
+`CompleteLoopVoteTight` is the finite version of the complete loop. The levy
+does not change how much people work there. Here it does. Labour's part of the
+levy is a levy on wages, so a vote that moves it moves hours, output, rent and
+incomes. The levy rule, the institution and the account of the levy are those of
+`CompleteLoopVoteTight`.
+
+## Results
+
+- `split_votes_tight` (**PROVED**): existence from primitives on every finite
+  tree of shocks. One equilibrium has all of `SplitVotes`: best plans of
+  consumption, hours and claims, votes on the split and on new compute that no
+  decisive coalition can beat, the milestone chain at every node, and every use
+  of output named.
+- `SplitAt`, `split_at` (**PROVED**): the accounts of a node. The labour market
+  clears at the levy on wages in force. All compute is used. Budgets hold in
+  goods, hours and claims. Output and the capital that is left are: what
+  households use with the cost of their work in it, capital carried out,
+  investment in compute, the levy, and running compute. The rent is part of
+  capital income, so it is in what households use, save or invest.
+- `SplitAt.moves` (**PROVED**): where there is a levy, moving it off wages raises
+  every household's hours, and output, at the capital and compute of that node.
+- `SplitSettle` (**PROVED** in `split_votes_tight`): the same with the levy split
+  into administration paid, the stock carried on and what a cut destroyed.
+- `SplitLast` (**PROVED** in `split_votes_tight`): at a last date nothing is
+  carried out, invested or levied, and nothing is left over.
+- `best_hours` (**PROVED**): no other plan of consumption, hours and claims does
+  better.
+
+## Witness, at yearly numbers
+
+- `split_witness`: capital's share is a third, capital loses 8% a year and
+  compute a third, and patience is `24/25` and `47/50`. The levy is 1% of output
+  and 2% after a failed repair. A cut comes with chance `1/4` a year. For any
+  number of dates from two on, the equilibrium exists and has a closed node with
+  a next date. At every node with a next date the levy is positive, both
+  households work, and the split moves their hours.
+- `yearS_base`: every condition holds at these numbers, `Wears` included.
+
+## NEGATIVE
+
+- `no_wear_NEGATIVE`: drop only the condition that compute wears out. Capital
+  falls after a failed repair, compute does not, and in every vote equilibrium
+  compute is more than is demanded at the second date. So the scarcity that
+  `split_votes_on_every_tree` gives is lost. Whether a vote equilibrium exists
+  there is not claimed either way.
+- `CompleteLoopHoursScarce.owner_jumps_NEGATIVE`: why scarcity matters. Once
+  compute is not scarce an owner's best split can jump.
+- `CompleteLoopVoteTight.drop_one_NEGATIVE`: leave out one of the accounts and
+  output is not used up. It is about the version in which hours do not move.
+
+## Limits, in full
+
+- The tree is finite. At the last date the institution's stock and the compute
+  are still there.
+- Every household can work. Owners who never work are not covered.
+- Compute is scarce at the start and wears out fast enough (`Wears`). Nobody may
+  build more of it than next date's demand under the heaviest levy on wages.
+- Which split wins is not computed. That another split would change hours is
+  proved. That the vote changes over time is not.
+- The levy's size is a rule, not a vote. What a unit of administration costs is
+  given, and so are the range of the split, the voting rule and its quota.
+- A voter on the split takes the investment at that node as given. A voter on
+  investment looks at that node and the next ones. Both take what others carry
+  as given.
+- A surge in costs is left out. Every other shock and every law is covered.
+- Households do not work less when they are richer. All have the same `ψ`.
+- Curvature is above one, patience below one, and depreciation between zero and
+  one. Nobody borrows.
+- The first capital, claims, compute and stock are given.
+- Uniqueness is not claimed. The numbers are an example and are not fitted.
+
+## Label
+
+**PROVED**, with these limits.
 -/
 
 namespace CompleteLoopHoursVoteTight
@@ -740,3 +818,23 @@ theorem no_wear_NEGATIVE :
 end Negative
 
 end CompleteLoopHoursVoteTight
+
+#print axioms CompleteLoopHoursVoteTight.work_split
+#print axioms CompleteLoopHoursVoteTight.rent_scarce
+#print axioms CompleteLoopHoursVoteTight.split_at
+#print axioms CompleteLoopHoursVoteTight.best_hours
+#print axioms CompleteLoopHoursVoteTight.closed_falls
+#print axioms CompleteLoopHoursVoteTight.split_votes_tight
+#print axioms CompleteLoopHoursVoteTight.yearS_shares
+#print axioms CompleteLoopHoursVoteTight.yearS_wears
+#print axioms CompleteLoopHoursVoteTight.yearS_start
+#print axioms CompleteLoopHoursVoteTight.yearS_core
+#print axioms CompleteLoopHoursVoteTight.yearS_base
+#print axioms CompleteLoopHoursVoteTight.split_witness
+#print axioms CompleteLoopHoursVoteTight.demS_zero
+#print axioms CompleteLoopHoursVoteTight.scarcity_lost
+#print axioms CompleteLoopHoursVoteTight.yearF_reg
+#print axioms CompleteLoopHoursVoteTight.yearF_core
+#print axioms CompleteLoopHoursVoteTight.yearF_start
+#print axioms CompleteLoopHoursVoteTight.yearF_wears
+#print axioms CompleteLoopHoursVoteTight.no_wear_NEGATIVE
