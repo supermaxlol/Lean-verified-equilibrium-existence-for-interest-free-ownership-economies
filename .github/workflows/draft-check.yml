@@ -2,10 +2,16 @@ name: draft-check
 on:
   push:
     branches: ['closure-*']
+    paths:
+      - '**.lean'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+      - 'lean-toolchain'
+      - '.github/workflows/draft-check.yml'
 
 concurrency:
   group: draft-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   lean:
@@ -20,6 +26,7 @@ jobs:
         with:
           auto-config: false
           use-mathlib-cache: true
+          use-github-cache: false
           build: false
           test: false
           lint: false
@@ -28,7 +35,9 @@ jobs:
         with:
           path: .lake/build
           key: lake-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ github.sha }}
-          restore-keys: lake-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
+          restore-keys: |
+            lake-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
+            lake-build-
       - name: Build (only changed modules recompile)
         run: |
           set -o pipefail

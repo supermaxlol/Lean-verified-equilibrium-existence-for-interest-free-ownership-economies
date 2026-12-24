@@ -38,6 +38,8 @@ never work it does not: it stays in proportion, or it goes to zero.
 
 ## Limits
 
+- `idle_ratio` is about the ratio of one owner's claims to another's. Their share of all
+  claims can still move with what workers save.
 - `idle_ratio` and `less_patient_vanishes` are about owners who never work and have
   the same curvature. For a household that works the test at each node is exact,
   but where its share goes in the long run is **OPEN**.

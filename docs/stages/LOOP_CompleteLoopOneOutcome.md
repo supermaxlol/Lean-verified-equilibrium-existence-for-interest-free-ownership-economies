@@ -11,15 +11,20 @@ first claims. They then carry the same claims (`alike_same`).
 
 ## Many
 
-- PROVED `several_outcomes`: with the split of the levy on the ballot, there is a vote
+- PROVED `several_outcomes`: let every household have some labour, or be impatient enough
+  (`β (1 - δ) ^ (1 - σ) < 1`). With the split of the levy on the ballot, there is a vote
   equilibrium for every split on the ballot, with that split at every node. Each
   household holds the same part of claims as of labour, so no split moves what it
   owes, and nobody gains from another one.
+- PROVED `every_split_one_floor`: when compute is plentiful and does not wear out, one
+  floor on capacity serves every split, so all these outcomes are outcomes of one
+  economy with the same givens (`floor_free`).
 - PROVED `outcomes_differ`: on a line of dates with open financing and a levy, two of
   them with different splits do not have the same claims and capacity. The split
   changes the return on saving.
-- PROVED `many_witness`: the yearly economy with two households that are alike. There
-  are as many outcomes as numbers between zero and one.
+- PROVED `many_witness`: one yearly economy with two households that are alike, and one
+  floor on capacity. There are as many outcomes as numbers between zero and one.
+  Their capacity is the same and their claims differ.
 
 ## One
 
@@ -48,5 +53,11 @@ alike it is not decided by their votes, though it matters to all of them.
 
 - Whether the outcome is unique is **OPEN** when households differ, and when compute is
   short. Its rent is paid to claims, so the return is not output at the margin.
-- `one_witness` compares equilibria with the same given floor on capacity.
+- `good_of_vote`, `every_split_one_floor` and both witnesses need compute that never wears
+  out, and plenty of it. When compute wears out or is short, `several_outcomes` still
+  gives an outcome for every split, but the floor on capacity may differ from split
+  to split.
+- "Exactly one" is for one given floor on capacity and a split that is fixed and not
+  voted on. It is about claims, capital, capacity and consumption. The voted share of
+  investment is not covered: with no rent, every share invests nothing.
 - The continuum comes from households that are exactly alike.

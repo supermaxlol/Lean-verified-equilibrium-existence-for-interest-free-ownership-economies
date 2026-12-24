@@ -15,13 +15,15 @@ wages and votes change for everybody.
 
 ## PROVED
 
-- `floor_no_last_date`: one band and one number `w > 0` come before the levy rule.
+- `floor_no_last_date`: let every household have some labour, or be impatient enough
+  (`β (1 - δ) ^ (1 - σ) < 1`). One band and one number `w > 0` come before the levy rule.
   Under every levy rule in the limits there is a vote equilibrium in the band.
   In every such equilibrium each household earns at least `ℓ j * w` from work at
   every node, and whoever has some labour consumes at least `cLow`, which is above
   zero.
-- `group_exit`: at any node, any group of people who work takes out all its
-  claims. As long as somebody else carries claims out, the economy goes on from
+- `group_exit`: under the same condition, at any node, any group of people who work
+  takes out all its claims. Each one who stays must have some labour or carry some
+  claims. As long as somebody who stays carries claims out, the economy goes on from
   what is left, whichever shock comes next: a vote equilibrium with no last date,
   with its own returns, wages, splits and investment. Claims add up to what is
   left, and goods balance at every node. At the node where the group leaves, goods

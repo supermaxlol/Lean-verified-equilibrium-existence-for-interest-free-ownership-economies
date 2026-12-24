@@ -29,12 +29,13 @@ each reader, and hands out goods from the readings alone.
 - PROVED `confirmed_safe`, `confirmed_low`: one near reader is enough, and the
   payer need not know which. What is confirmed never exceeds true output, and
   falls short of it by at most the factor `((1 - ε) / (1 + ε)) ^ 2`.
-- PROVED `best_safe_rule`: with a near reader and no recount, no safe rule pays
-  more than the lowest reading over `1 + ε`.
+- PROVED `best_safe_rule`: with a near reader, readings that are not negative and no
+  recount, no safe rule pays more than the lowest reading over `1 + ε`.
 - PROVED `served_iff`: every order at a node is met exactly when the output that
   is not confirmed is at most the capital carried out.
 - PROVED `witness_no_last_date`: the headline. One bound `ε0 > 0` and one band
-  serve every pattern of readings with a near reader at each node, any levy rule
+  serve every `ε` up to `ε0` and every pattern of readings that has a near reader at
+  each node and a near recount wherever there is a pause, any levy rule
   within the limits, and any run of pauses. For each there is a vote equilibrium
   with no last date in which, at every node: what is confirmed is at most what
   was produced; every order is met from what is confirmed and the old capital;
@@ -62,10 +63,14 @@ each reader, and hands out goods from the readings alone.
 
 ## Limits
 
-- Households know the economy. Only the payer works from readings. A
-  household's income is its share of true output. The reading decides what is
+- **The main one.** A household's income is its share of true output, not of the
+  reading. Households know the economy, and only the payer works from readings. The reading decides what is
   handed out now and what stays in the store as part of claims, and a
   disagreement costs a recount.
+- What each reader will read after each history is given before the equilibrium. So
+  households know after which histories a pause comes.
+- A pause is a recount at the same date, with a cost. Payment is not moved to a later
+  date.
 - The recount is assumed near. Nothing here makes a reader honest, and who
   reads is not chosen.
 - `ε0` comes from the band of the core, which is not computed here.
@@ -518,6 +523,9 @@ node with the two readers above, and payments pause after every cut, so at every
 date of the history of cuts only. -/
 theorem witness_economy : ∃ ε0 m0 M cT ch : ℝ, 0 < ε0 ∧ 0 < m0 ∧ 0 < cT ∧
     ∀ ε, 0 ≤ ε → ε ≤ ε0 → ∃ (z : Plan (IHist Bool)) (a : Fin 2 → IHist Bool → ℝ),
+      (watched shock canonicalInstitutionalState (tightRule canonicalInstitutionalState) cutP
+        (hoursD yearG ![1, 0] (1 / 5) 100 0 1 VotingRulesOnMenu.majorityRule)
+        (1 / 20000) (1 / 100) ε twoReaders).VoteEq cT z a ∧
       (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧ (∀ n, cT ≤ z n 1 ∧ z n 1 ≤ ch) ∧
       (∀ n, WitnessAt shock canonicalInstitutionalState (tightRule canonicalInstitutionalState) cutP
         ((watched shock canonicalInstitutionalState (tightRule canonicalInstitutionalState) cutP
@@ -546,12 +554,12 @@ theorem witness_economy : ∃ ε0 m0 M cT ch : ℝ, 0 < ε0 ∧ 0 < m0 ∧ 0 < c
     (raise_row_inf hP hv fun h s _ hc => ((tight_stock hv canonical_tight.1
       (fun s => by cases s <;> decide) h).2.2.2 s).2 hc)
   refine ⟨ε0, m0, M, cT, ch, h1, h3, h4, fun ε he0 he => ?_⟩
-  obtain ⟨z, a, -, e1, e2, e3⟩ := h ε twoReaders (fun _ => 1) he0 he
+  obtain ⟨z, a, e0, e1, e2, e3⟩ := h ε twoReaders (fun _ => 1) he0 he
     (fun n => ⟨0, by
       have e0 : twoReaders 0 n = 1 := ite_eq_right fun h => absurd h.1 (by decide)
       rw [e0]; simpa [Near] using he0⟩)
     (fun n _ => by simpa [Near] using he0)
-  exact ⟨z, a, e1, e2, e3, two_pause he0 (he.trans_lt h2)⟩
+  exact ⟨z, a, e0, e1, e2, e3, two_pause he0 (he.trans_lt h2)⟩
 
 end Example
 

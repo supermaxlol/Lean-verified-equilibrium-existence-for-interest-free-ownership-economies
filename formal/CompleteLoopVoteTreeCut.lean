@@ -34,6 +34,10 @@ plans are `VInf.Alloc`; the ballots use the original `ySplit` and `yInv`.
   of 1% of output.
 - The NEGATIVE is `CompleteLoopVoteTreeJoin.no_means_inf_NEGATIVE`: a household
   with neither labour nor claims leaves no vote equilibrium.
+- PROVED `limit_core_from`, `vote_equilibrium_in_band`: the same with the constants given
+  first. `Bands` says that one band for capital and one floor on capacity serve every
+  tree with levies at most `lbar` and at most `k` closures in a row. They do not
+  depend on the levies, so one band serves many levy rules.
 - The steps, each PROVED:
   - `cut_ok`, `votes_consumption_floor`: every cut of the tree at date `T` has a
     vote equilibrium, with bounds that do not depend on `T`.
@@ -68,7 +72,8 @@ plans are `VInf.Alloc`; the ballots use the original `ySplit` and `yInv`.
   its claims at the worst return is worth a finite amount. Returns in the band
   are higher, so this is stronger than it has to be. It holds at the yearly
   numbers with curvature `3/2` and patience `0.94`, and fails at curvature two.
-  Whether it can be dropped is **OPEN**.
+  It can't be dropped: `CompleteLoopPatientOwner.patient_owner_NEGATIVE` is an economy
+  that meets every other condition and has no vote equilibrium with no last date.
 - `cuts_finEq`, `opt_cut`, `flat_opt` and `fam_hyp` are the earlier way through
   `CompleteLoopTreeFamily`, for households that all work. The headline no longer
   uses them.
