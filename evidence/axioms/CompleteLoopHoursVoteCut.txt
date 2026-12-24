@@ -42,5 +42,6 @@
 'CompleteLoopHoursVoteCut.sim_idle' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopHoursVoteCut.hours_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopHoursVoteCut.levy_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopHoursVoteCut.idle_of_sim' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopHoursVoteCut.idle_votes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopHoursVoteCut.split_votes' depends on axioms: [propext, Classical.choice, Quot.sound]
