@@ -1,0 +1,4 @@
+'CompleteLoopOwnHistory.owes_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopOwnHistory.own_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopOwnHistory.own_history_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopOwnHistory.own_history_drop_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
