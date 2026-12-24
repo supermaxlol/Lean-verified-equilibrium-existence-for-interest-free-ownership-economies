@@ -27,8 +27,9 @@ This file has both.
   votes on the split and on new compute that no decisive coalition can beat, the
   milestone chain at every node, and settlement with every use of output named.
   Capital and capacity stay in bands. No condition says how fast compute wears
-  out. When it wears out fast enough none is idle, and the same plans are the
-  loop of the economy with no rule on the use of compute.
+  out. Under `SplitBase` all of it is in use at every node, at the levy in force
+  (`NodeAt.wanted`), and the same plans are the loop of the economy with no rule
+  on the use of compute.
 - `tight_loop` (**PROVED**): the same for the tight rule. The institution holds
   one administration while open and nothing after a failed repair.
 - `NodeAt`, `node_at` (**PROVED**): the accounts of a node. The labour market
@@ -57,23 +58,51 @@ This file has both.
 
 - `slow_wear_NEGATIVE`: drop only the condition that compute wears out fast.
   When compute loses 4% a year or less and a repair fails at the first date, in
-  every vote equilibrium there is more compute at the second date than can be
-  used. So scarcity at every node fails. The equilibrium of `idle_votes` still
-  exists there, and compute does stand idle in it.
+  every vote equilibrium of the economy with no rule on use there is more
+  compute at the second date than firms would want under the heaviest levy on
+  wages. So the scarcity that `split_votes` gives fails. Under a lighter levy on
+  wages firms may still want all of it, so this does not show that compute is
+  idle there. In the economy with the rule on use the equilibrium of
+  `idle_votes` exists, and compute does stand idle in it.
+  This is not the economy of `year_loop`. The first compute is just what firms
+  want under the heaviest levy on wages, the levy is 2% of output at every date,
+  financing is closed at the first date only, and the future is certain.
 - `idle_next` (**PROVED**): the general form. Take a closed node with at least
   the compute that is wanted there. If compute loses less a year than the demand
-  for it falls when capital only wears out, `1 - dc > (1 - δ) ^ eD`, compute is
-  idle at every next node. At yearly numbers that is any loss below 4.2%.
+  for it falls when capital only wears out, `1 - dc > (1 - δ) ^ eD`, there is more
+  at every next node than firms want under the heaviest levy on wages. Under the
+  rule on use the rest is idle. At yearly numbers that is any loss below 4.2%.
 
 ## Limits, in full
 
 - Every household can work. Owners who never work are not covered.
 - Firms use at most the compute they would want under the heaviest levy on
-  wages, and nobody may build beyond that demand. These are rules. The first one
-  never binds under `SplitBase`. Without it, and with compute that wears out
-  slowly, existence is **OPEN**.
+  wages, and nobody may build beyond that demand. These are rules. Under
+  `SplitBase` the first one never binds: capacity is at most that demand at every
+  node. `hours_loop` states less, that all compute is in use and is wanted at the
+  levy in force. The rest is stated by `CompleteLoopHoursVoteCut.split_votes`.
+  Without the rule, and with compute that wears out slowly, existence is
+  **OPEN**.
+- `SplitBase` asks for two things more than `SplitCore`. At the start there is no
+  more compute than firms want under the heaviest levy on wages. And `Wears`
+  holds: there are a part `t` of capital and a bound `g0` such that the compute
+  left after a year is at most what the part `t` still demands, `g0` bounds how
+  much a household cuts its consumption growth at the least return `1 - δ`, and
+  capital, claims and work are each large enough next to them. `Wears` is
+  enough. It is not shown to be needed.
 - Between a loss of 4.2% and one of a third a year, whether compute is ever idle
   at yearly numbers is not settled here.
+- The voting quota is at least one half, and the weights of the votes move
+  continuously with the claims.
+- The largest levy on claims is below capital's share of output, and the largest
+  levy on wages is below labour's share.
+- The institution starts viable.
+- `tight_loop` also asks that the institution starts with at most one
+  administration, that no shock is a lasting jump in costs, and that two
+  administrations cost at most `lbar` of output.
+- A voting rule under which no group is ever decisive is allowed, and so is a
+  levy that costs nothing. There the conditions on the votes, or the effect of
+  the split on hours, say nothing. What the votes do is shown by the witnesses.
 - Which split wins is not computed. That another split would change hours is
   proved. That the vote changes over time is not.
 - The levy's size is a rule, not a vote. What a unit of administration costs is
@@ -81,9 +110,13 @@ This file has both.
 - A voter on the split takes the investment at that node as given. A voter on
   investment looks at that node and the next ones. Both take what others carry
   as given.
-- Lasting surges in costs need a rule and a bound that keep closures at most `k`
-  in a row (`CompleteLoopVoteTreeJoin.refill_no_last_date`). They are not joined
-  here one by one.
+- An economy in which a lasting jump in costs can happen is not covered, once
+  administration costs something. Every shock can come again after every history,
+  so such jumps have no bound on their number, and no levy within `lbar` then
+  keeps financing from closing for good
+  (`CompleteLoopRepairSurge.all_output_NEGATIVE`). They are covered up to a last
+  date (`CompleteLoopRepairSurge.votes_surge`). With no last date they are
+  **OPEN**.
 - Households do not work less when they are richer. All have the same `ψ`.
 - Curvature is above one, patience below one, and depreciation between zero and
   one. Nobody borrows.
@@ -399,8 +432,8 @@ output and whose closures come at most `k` in a row, and all chances that are
 positive and add up. Firms use at most the compute they would want under the
 heaviest levy on wages, and the rest stands idle. Every other thing is the
 economy's own. When compute is scarce at the start and wears out fast enough
-(`SplitBase`), none is ever idle, and the same plans are the loop of the economy
-with no such rule on use. -/
+(`SplitBase`), all of it is in use at every node, at the levy in force, and the
+same plans are the loop of the economy with no such rule on use. -/
 theorem hours_loop [Nonempty I] (b : SplitCore E x dc bc tlo thi r lbar) (hu : 0 ≤ u) (k : ℕ) :
     ∃ m0 M c ch, 0 < m0 ∧ m0 ≤ E.P.K0 ∧ E.P.K0 ≤ M ∧ 0 < c ∧
       ∀ (St : Type u) [Fintype St] [DecidableEq St] [Nonempty St] (e : St → Disturbance)
@@ -574,10 +607,13 @@ variable {S : Type u} [Fintype S] {I κ J : Type*} [Fintype I] [DecidableEq I] [
   {a : I → IHist S → ℝ} {F : Tech}
 
 omit [DecidableEq J] in
-/-- **When compute falls idle (PROVED).** Take a closed node where compute is at
-least what is wanted there. If compute loses less a year than the demand for it
-falls when capital only wears out, there is idle compute at every next node.
-This holds for every plan that keeps the laws, best or not. -/
+/-- **When there is more compute than the heaviest levy leaves room for (PROVED).**
+Take a closed node where compute is at least what is wanted there under that
+levy. If compute loses less a year than the demand for it falls when capital
+only wears out, there is more compute at every next node than
+firms would want under the heaviest levy on wages. Under the rule on use the
+rest is idle. With no such rule, and a lighter levy on wages, firms may want all
+of it. This holds for every plan that keeps the laws, best or not. -/
 theorem idle_next (b : SplitCore E x0 dc bc tlo thi r lbar)
     (hW : W.toVData = splitD E x0 dc bc tlo thi r lbar) (hA : AllocI F (omE E) W c z a)
     {n k : IHist S} (hk : ipar k = some n) (h0 : W.kap n = 0)
@@ -677,10 +713,13 @@ theorem slow_power : (1 - yearF.P.δ) ^ eD yearF < 24 / 25 := by
 just the compute it demands. With compute that loses a third a year every
 condition of `SplitBase` holds. Now let compute lose 4% a year or less, against
 8% for capital. All but `wears` hold, and a repair has failed at the first date.
-In every vote equilibrium of the economy itself there is more compute at the
-second date than can be used. So the conclusion of `split_votes` fails, and the
-rule on use in `idle_votes` cannot be dropped from it for free: that theorem
-still gives an equilibrium there, and compute does stand idle in it. -/
+In every vote equilibrium of the economy with no rule on use there is more
+compute at the second date than firms would want under the heaviest levy on
+wages. So the conclusion of `split_votes` fails. That compute is idle there is
+not shown, since firms want more under a lighter levy. With the rule on use
+`idle_votes` still gives an equilibrium, and compute does stand idle in it.
+The economy differs from that of `year_loop` in its first compute, its levy,
+which is 2% of output at every date, and its closures. -/
 theorem slow_wear_NEGATIVE :
     SplitBase yearF ![3 / 4, 1 / 4] (1 / 3) 100 0 1 VotingRulesOnMenu.majorityRule (1 / 50)
       (23 / 50) (27 / 25) ∧

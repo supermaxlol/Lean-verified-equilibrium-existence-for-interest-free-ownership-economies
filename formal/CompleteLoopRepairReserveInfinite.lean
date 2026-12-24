@@ -41,14 +41,15 @@ conditions of the infinite tree with at most one closure in a row
 ## Remaining gaps
 
 - **Surges that last are not here.** A lasting surge doubles the cost for
-  good; with a reserve and no last date it is still open. The bounded case
-  is `CompleteLoopVoteTreeJoin.refill_no_last_date`, and without a bound no
-  levy rule keeps financing open
+  good. Surges that last are covered up to a last date
+  (`CompleteLoopRepairSurge.votes_surge`). With no last date they are **OPEN**,
+  with or without a reserve. Without a bound on their number no levy rule
+  keeps financing open
   (`CompleteLoopRepairSurge.endless_surge_NEGATIVE`).
 - **The reserve and the levy are rules, not votes.** The theorems hold for
   each `R`, so a vote on it can be added.
-- Each household has some labour or is patient enough against the worst
-  return (`hj`), as in the join; `reserve_owner_witness` has an owner who
+- Each household has some labour or is impatient enough next to the
+  worst return (`hj`), as in the join; `reserve_owner_witness` has an owner who
   never works.
 - A cut destroys the reserve itself, so no reserve saves financing from a
   cut; it only keeps the closure to one date.

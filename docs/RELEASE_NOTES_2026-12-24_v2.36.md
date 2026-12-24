@@ -42,8 +42,13 @@ people work, and so changes output. The witnesses are `year_loop` and
 Rules that are given, not voted on in these theorems:
 
 - The levy's size follows a given rule. Its cost is bounded.
-- The number of failed repairs in a row is bounded. If cost surges last, their
-  number is bounded too.
+- The number of failed repairs in a row is bounded.
+- Neither theorem covers an economy in which a lasting cost jump can happen,
+  once running the institution costs something. Every shock can come again, and
+  the bound on the levy then fails. Cost jumps
+  that last are covered up to a last date
+  (`CompleteLoopRepairSurge.votes_surge`). With no last date they are **OPEN**,
+  with or without a reserve.
 - The voting rule, its quota and the range of the split are given.
 - What a unit of administration costs is given.
 
@@ -56,15 +61,22 @@ Conditions on people and technology:
   `β (1 - δ) ^ (1 - σ) < 1`. This condition can't be dropped.
 - In the second theorem every household can work. Owners who never work are not
   covered.
+- In both theorems a group needs at least half of the votes to decide, and the
+  weight of each vote moves continuously with the claims.
+- In both theorems the largest levy on claims is below capital's share of
+  output, and the largest levy on wages is below labour's share.
+- In both theorems the institution starts viable.
 
 In the second theorem two rules concern compute. Firms use at most what they
 would want under the heaviest levy on wages, and nobody builds beyond that. The
 rule on use never binds when compute is scarce at the start and wears out fast
-enough. Without that rule, and with compute that wears out slowly, existence is
-**OPEN**.
+enough (`CompleteLoopHoursVoteCut.split_votes`). Without that rule, and with
+compute that wears out slowly, existence is **OPEN**.
 
 How far the votes go. A voter judges one change at one date and takes what
-others carry as given. Which split wins is not computed. Uniqueness is not
+others carry as given. A voting rule under which no group can decide is allowed,
+and so is a levy that costs nothing, so what the votes do is shown by the
+witnesses. Which split wins is not computed. Uniqueness is not
 claimed in either theorem. The numbers in the witnesses are examples and are
 not fitted to data.
 
@@ -114,8 +126,10 @@ not fitted to data.
   (`no_means_inf_NEGATIVE`).
 - A patient owner who never works can leave no equilibrium with no last date,
   though every finite version has one (`patient_owner_NEGATIVE`).
-- When compute wears out slowly and a repair fails at the first date, some
-  compute stands idle at the next (`slow_wear_NEGATIVE`).
+- When compute wears out slowly and a repair fails at the first date, there is
+  more compute at the next date than firms would want under the heaviest levy on
+  wages. With the rule on use some of it stands idle. Without that rule firms may
+  still want it all under a lighter levy (`slow_wear_NEGATIVE`).
 - When everybody takes out all claims, the economy cannot go on
   (`all_leave_NEGATIVE`, `everybody_leaves_NEGATIVE`).
 - With no bound on the error, a safe payer pays nothing
@@ -137,7 +151,7 @@ not fitted to data.
 - The long-run share of households that work.
 - Uniqueness when households differ, or when compute is short.
 - The vote that changes hours, with owners who never work.
-- Cost surges that last, with a reserve and no last date.
+- Cost jumps that last, with no last date, with or without a reserve.
 - Whether any real institution or economy meets the conditions. Nothing here
   is a calibration, a legal opinion or a Shariah ruling.
 

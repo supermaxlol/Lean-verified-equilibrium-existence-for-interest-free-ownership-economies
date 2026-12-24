@@ -27,7 +27,8 @@ in which that vote changes how many hours people work, with no last date
 (`CompleteLoopHoursVoteJoin.hours_loop`) and for any finite number of dates
 (`CompleteLoopHoursVoteTight.split_votes_tight`). The limits: the levy's size follows a given rule, its
 cost and the number of failed repairs in a row are bounded, and the equilibrium is not shown to be
-unique. An owner who never works must be impatient enough in the first theorem and is not covered where
+unique. Neither theorem with no last date covers an economy in which a lasting jump in costs can happen.
+An owner who never works must be impatient enough in the first theorem and is not covered where
 the vote changes hours. The finite one of those also needs compute that is scarce at the start and wears
 out fast enough. The one with no last date replaces that by a rule on the use of compute, explained
 below. The capstone stages above keep their PARTIAL label.
@@ -61,8 +62,9 @@ no last date, within the limits in the header of its file.
 - **A vote on the levy that changes hours, proved** (`CompleteLoopHoursVoteJoin`): with no last date, a vote
   on who pays the levy changes hours and output, and every use of output is named. Every household can work.
   A rule caps the use of compute at what firms would want under the heaviest levy on wages, and the rest
-  stands idle. When compute is scarce at the start and wears out fast enough, none is ever idle and the rule
-  never binds. When it wears out slowly, a failed repair can leave some idle. Without the rule, whether an
+  stands idle. When compute is scarce at the start and wears out fast enough, all of it is in use and the rule
+  never binds (`CompleteLoopHoursVoteCut.split_votes`). When it wears out slowly, a failed repair can leave
+  some idle under the rule. Without the rule, whether an
   equilibrium exists when compute is idle is **OPEN**.
 
 What has been proved, from the ground up:
