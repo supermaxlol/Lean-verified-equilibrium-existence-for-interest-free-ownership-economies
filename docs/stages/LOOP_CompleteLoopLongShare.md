@@ -14,6 +14,11 @@ next, with an economy of two dates. Here there is no last date.
   curvature. At every node of every vote equilibrium their claims stay in the ratio
   they started with. No vote, levy, closure or shock moves it. So for owners who
   live from claims, being small is neither made worse nor made good.
+- `scaled_ratio`: the same for two households that work. One with `t` times the labour and
+  `t` times the first claims of another holds `t` times its claims at every node.
+- `euler_line`, `euler_ge`: what a unit of saving is worth, in a certain future with open
+  financing. It is worth what it gives when the household carries claims, and never
+  more than it costs.
 - `less_patient_vanishes`: a certain future with financing always open, and two owners
   who never work with the same curvature. The claims of the less patient one, as a
   share of all claims, fall below any level: they are at most `q0 * θ ^ t` of the
@@ -34,6 +39,6 @@ never work it does not: it stays in proportion, or it goes to zero.
 - `idle_ratio` is about the ratio of one owner's claims to another's. Their share of all
   claims can still move with what workers save.
 - `idle_ratio` and `less_patient_vanishes` are about owners who never work and have
-  the same curvature. For a household that works the test at each node is exact,
-  but where its share goes in the long run is **OPEN**.
+  the same curvature. For a household that works the test at each node is exact, and
+  where its share goes in the long run is in `CompleteLoopLongShareWorkers`.
 - `less_patient_vanishes` needs a certain future and open financing.

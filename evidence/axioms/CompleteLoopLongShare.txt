@@ -1,5 +1,6 @@
 'CompleteLoopLongShare.share_test' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopLongShare.crra_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopLongShare.scaled_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopLongShare.idle_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopLongShare.no_vote_helps_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopLongShare.at_eq' does not depend on any axioms
@@ -12,7 +13,10 @@
 'CompleteLoopLongShare.chance_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopLongShare.eat_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopLongShare.owner_carries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopLongShare.move_worthless' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopLongShare.move_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopLongShare.euler_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopLongShare.euler_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopLongShare.grow_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopLongShare.grow_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopLongShare.claims_sum' depends on axioms: [propext, Classical.choice, Quot.sound]

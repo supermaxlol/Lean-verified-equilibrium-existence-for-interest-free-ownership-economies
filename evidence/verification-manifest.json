@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 1996,
-  "audited_endpoints": 21497,
+  "module_count": 1997,
+  "audited_endpoints": 21517,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -44126,12 +44126,13 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_LONG_SHARE",
       "source": "formal/CompleteLoopLongShare.lean",
-      "source_sha256": "6052b134c308c13658fccbd771009c4a2ffae42411b47f65339a421a78341ec2",
+      "source_sha256": "6c7f110a6b3fc3584343bc94803ab3669fe84f72dc61248efea6f9ee54aa7c07",
       "audit_log": "evidence/axioms/CompleteLoopLongShare.txt",
-      "audit_log_sha256": "41f80e38bc337a1a23f21dfb90f80c390da49fa48eed03924fe92de2a8667428",
+      "audit_log_sha256": "a4625e396bc35e2e2eed29c5ddf95a9f0031be68bbc710d321e93201482b8c4a",
       "audited_declarations": [
         "CompleteLoopLongShare.share_test",
         "CompleteLoopLongShare.crra_scale",
+        "CompleteLoopLongShare.scaled_ratio",
         "CompleteLoopLongShare.idle_ratio",
         "CompleteLoopLongShare.no_vote_helps_NEGATIVE",
         "CompleteLoopLongShare.at_eq",
@@ -44144,7 +44145,10 @@
         "CompleteLoopLongShare.chance_one",
         "CompleteLoopLongShare.eat_succ",
         "CompleteLoopLongShare.owner_carries",
+        "CompleteLoopLongShare.move_worthless",
+        "CompleteLoopLongShare.move_slope",
         "CompleteLoopLongShare.euler_line",
+        "CompleteLoopLongShare.euler_ge",
         "CompleteLoopLongShare.grow_pos",
         "CompleteLoopLongShare.grow_succ",
         "CompleteLoopLongShare.claims_sum",
@@ -44155,7 +44159,8 @@
         "CompleteLoopLongShare.fourW_ok",
         "CompleteLoopLongShare.four_means",
         "CompleteLoopLongShare.long_share_witness"
-      ]
+      ],
+      "lint_warnings": 0
     },
     "CompleteLoopGroupExit": {
       "stage": "LOOP",
@@ -44189,13 +44194,16 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_ONE_OUTCOME",
       "source": "formal/CompleteLoopOneOutcome.lean",
-      "source_sha256": "205ea29e2e9b1c9f97144c57982f794f28a78204095f6ed92bd5d7e50c495e5e",
+      "source_sha256": "29bc8072b6d0219fb550ce5f0ccd651b348738ed2520979905b50e8f2e04d491",
       "audit_log": "evidence/axioms/CompleteLoopOneOutcome.txt",
-      "audit_log_sha256": "7fc60b92a6f55fbb23160d1253476f19e08071441e25c0e77290e0548163a0f4",
+      "audit_log_sha256": "24032e51efa66412164dc3da13ea1f16d7ee776ddaaaf0bf188e4d5fe32436fe",
       "audited_declarations": [
+        "CompleteLoopOneOutcome.Alike.inProportion",
         "CompleteLoopOneOutcome.alike_same",
         "CompleteLoopOneOutcome.alike_share",
         "CompleteLoopOneOutcome.hold1_base",
+        "CompleteLoopOneOutcome.lower_incomes",
+        "CompleteLoopOneOutcome.same_incomes",
         "CompleteLoopOneOutcome.several_outcomes",
         "CompleteLoopOneOutcome.outcomes_differ",
         "CompleteLoopOneOutcome.plenty_flat",
@@ -44217,7 +44225,8 @@
         "CompleteLoopOneOutcome.twinRisk_ok",
         "CompleteLoopOneOutcome.one_witness",
         "CompleteLoopOneOutcome.group_exit_witness"
-      ]
+      ],
+      "lint_warnings": 0
     },
     "CompleteLoopPatientOwner": {
       "stage": "LOOP",
@@ -44439,6 +44448,30 @@
         "CompleteLoopRepairLasting.four_lasting",
         "CompleteLoopRepairLasting.lasting_witness",
         "CompleteLoopRepairLasting.lasting_owner_witness"
+      ],
+      "lint_warnings": 0
+    },
+    "CompleteLoopLongShareWorkers": {
+      "stage": "LOOP",
+      "title": "The share of a household that works, in the long run",
+      "source": "formal/CompleteLoopLongShareWorkers.lean",
+      "source_sha256": "e554b63378acddc7b56a92ec6f45e85495fca6dc84fde83444b91c9a2806d07c",
+      "audit_log": "evidence/axioms/CompleteLoopLongShareWorkers.txt",
+      "audit_log_sha256": "f517de07f4e67496f165876a8330e7611a7f47030b09b7bd3886416d9d5cef6c",
+      "audited_declarations": [
+        "CompleteLoopLongShareWorkers.val_line",
+        "CompleteLoopLongShareWorkers.loses_ground",
+        "CompleteLoopLongShareWorkers.runs_out",
+        "CompleteLoopLongShareWorkers.less_patient_worker",
+        "CompleteLoopLongShareWorkers.any_division_lasts",
+        "CompleteLoopLongShareWorkers.pairP_regular",
+        "CompleteLoopLongShareWorkers.pairW_base",
+        "CompleteLoopLongShareWorkers.line_ok",
+        "CompleteLoopLongShareWorkers.runs_out_witness",
+        "CompleteLoopLongShareWorkers.restP_regular",
+        "CompleteLoopLongShareWorkers.restW_base",
+        "CompleteLoopLongShareWorkers.rest_level",
+        "CompleteLoopLongShareWorkers.share_not_settled_NEGATIVE"
       ],
       "lint_warnings": 0
     }
