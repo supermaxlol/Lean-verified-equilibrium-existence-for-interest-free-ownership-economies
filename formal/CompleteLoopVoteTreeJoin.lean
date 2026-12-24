@@ -69,9 +69,10 @@ held in the band).
 
 In these theorems a vote on the split moves who pays the levy and leaves hours
 as they are. A vote on the split that moves hours, output and compute rent is
-`CompleteLoopHoursVoteTight.split_votes_tight`. It is for finite trees, with
-compute that is scarce and wears out fast enough, and with some labour in every
-household. It is not joined to the infinite tree.
+in `CompleteLoopHoursVoteJoin.hours_loop`, with no last date and with some
+labour in every household. A rule caps the use of compute there, and it never
+binds when compute is scarce at the start and wears out fast enough. For finite
+trees it is in `CompleteLoopHoursVoteTight.split_votes_tight`.
 
 ## Limits
 

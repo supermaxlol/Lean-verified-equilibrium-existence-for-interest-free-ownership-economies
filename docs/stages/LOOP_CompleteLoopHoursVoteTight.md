@@ -22,7 +22,7 @@ owner's best split can jump without it.
 
 **Limits, in full.** The header of the module has the same list.
 
-- The tree is finite. At the last date the institution's stock and the compute are still there.
+- The tree is finite. `CompleteLoopHoursVoteJoin.hours_loop` has no last date. Here, at the last date the institution's stock and the compute are still there.
 - Every household can work. Owners who never work are not covered.
 - Compute is scarce at the start and wears out fast enough. Nobody may build more of it than next date's demand under
   the heaviest levy on wages.

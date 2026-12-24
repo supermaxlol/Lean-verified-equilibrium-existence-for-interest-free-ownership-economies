@@ -1,0 +1,26 @@
+# The complete loop in which the vote on the levy moves hours, with no last date
+
+Module: `CompleteLoopHoursVoteJoin.lean`. Label: **PROVED**, with the limits named below. Author: Shehzad Ahmed.
+
+The theorem to cite is `hours_loop`. For any levy rule whose levies cost at most `lbar` of output and whose closures come at most
+`k` in a row, with every shock possible after every history, there are plans with all of `LoopI`:
+
+- consumption, hours and claims that catch up with every rival plan;
+- votes on the split of the levy and on new compute that no decisive coalition can beat, with hours, output and rent read at
+  each split a voter compares;
+- events, evidence, recognition, financing and governance at every node;
+- settlement with every use of output named: what households use with the cost of their work, capital carried out, investment in
+  compute, running compute, the administration paid, the stock carried on, and what a cut destroyed.
+
+`tight_loop` is the instance for the tight rule.
+
+Witnesses at yearly numbers: `year_loop` for any wear of compute, and `fast_witness`, where compute loses a third a year and none
+is ever idle.
+
+NEGATIVE: `slow_wear_NEGATIVE`. When compute loses 4% a year or less, against 8% for capital, and a repair fails at the first
+date, every vote equilibrium has more compute at the second date than can be used. So the condition on wear cannot be dropped
+from the claim that none is idle. `idle_next` is the general form.
+
+Limits: every household can work. Firms use at most the compute they would want under the heaviest levy on wages, and nobody may
+build beyond that. Between a loss of 4.2% and a third a year, whether compute is ever idle at yearly numbers is not settled.
+Which split wins is not computed. The levy's size is a rule. Uniqueness is not claimed. The full list is in the file.
