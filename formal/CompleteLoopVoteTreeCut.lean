@@ -2040,5 +2040,6 @@ end CompleteLoopVoteTreeCut
 #print axioms CompleteLoopVoteTreeCut.wW_ok
 #print axioms CompleteLoopVoteTreeCut.no_last_date_witness
 #print axioms CompleteLoopVoteTreeCut.oW_ok
+#print axioms CompleteLoopVoteTreeCut.owner_idle
+#print axioms CompleteLoopVoteTreeCut.owner_or_worker
 #print axioms CompleteLoopVoteTreeCut.owner_no_last_date_witness
-#print axioms CompleteLoopVoteTreeCut.no_means_inf_NEGATIVE

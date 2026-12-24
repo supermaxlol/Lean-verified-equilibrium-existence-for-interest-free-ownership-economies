@@ -40,8 +40,8 @@ and its accounts are `CompleteLoopRepairReserve.infinite_reserve`.
 
 ## Remaining gaps
 
-- Every household has some labour. Owners who never work are not covered with
-  no last date here.
+- Each household has some labour or is patient enough against the worst
+  return (`hj`), as in the join.
 - Each unforecast bill, together with that date's planned bill, is at most the
   reserve and does not fall on the date of a cut. A larger bill closes
   financing; nothing here is safe against anything at all.
@@ -149,7 +149,7 @@ is chosen once. Start anywhere inside it. After any number of unforecast
 bills that fit in the reserve, people are inside the same band, and from
 there they hold a vote equilibrium with no last date on the future tree of
 shocks, with every use of output named. The limits are those in the header:
-every household has some labour, each surprise fits and is not on a cut date,
+each household has some labour or enough patience, each surprise fits and is not on a cut date,
 and future planned bills pass through the reserve. -/
 theorem replan_no_last_date [Nonempty I] {D : VData I κ J} {lbar u : ℝ}
     (b : VoteBase D lbar)

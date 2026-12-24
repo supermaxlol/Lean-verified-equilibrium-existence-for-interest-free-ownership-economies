@@ -38,7 +38,7 @@ the voting economy under a levy rule `f` on the tree of all shock histories is
     in costs that last, at most `N` along any history;
   - surges that pass, with no bound on their number, paid from a reserve:
     `CompleteLoopRepairReserveInfinite.reserve_no_last_date`, which builds on
-    this file;
+    this file, with a witness where an owner never works;
   - `amended_no_last_date`: any procedure of amendment whose rules keep the
     two limits (`Keeps`), closures at most once in a row (`amended_row_inf`).
 - PROVED `risk_witness`: the yearly economy with chosen hours, votes by
@@ -61,7 +61,8 @@ bands. With chosen hours the labour market clears too.
 It does not say: that the levy rule itself is chosen by vote (that is
 `CompleteLoopAmendForever.voters_guard_the_limit` and
 `CompleteLoopAmendSize.levy_size_equilibrium`, which keep labour in every
-household as a hypothesis; `conditions_clash` shows the guard cannot cover
+household as a hypothesis, as do the consumption floors of
+`CompleteLoopAmendFloor` and `CompleteLoopAmendValue`; `conditions_clash` shows the guard cannot cover
 owners who never work); that the equilibrium is unique; anything about a
 shock nobody forecast (that is `CompleteLoopSurpriseInfinite`, from a start
 held in the band).
@@ -435,4 +436,5 @@ end CompleteLoopVoteTreeJoin
 #print axioms CompleteLoopVoteTreeJoin.amended_no_last_date
 #print axioms CompleteLoopVoteTreeJoin.first_cut_inf
 #print axioms CompleteLoopVoteTreeJoin.risk_witness
+#print axioms CompleteLoopVoteTreeJoin.owner_risk_witness
 #print axioms CompleteLoopVoteTreeJoin.no_means_inf_NEGATIVE
