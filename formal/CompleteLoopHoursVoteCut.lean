@@ -53,9 +53,9 @@ its NEGATIVE, is `CompleteLoopHoursVoteJoin`.
 - In `idle_votes` the cap on the use of compute is a rule of the economy, like
   the cap on building it. Under a lighter levy firms may want a little more
   than the cap when some is idle.
-- Whether the economy with no rule on use has a vote equilibrium when compute
-  is idle is **OPEN**. `CompleteLoopHoursScarce.owner_jumps_NEGATIVE` shows why
-  this proof does not reach it: an owner's best split can jump there.
+- The rule can't be dropped. `CompleteLoopHoursNoRule.no_rule_NEGATIVE` is an economy
+  that meets the conditions of `idle_votes` and has no vote equilibrium without the
+  rule. The cause is the jump in `CompleteLoopHoursScarce.owner_jumps_NEGATIVE`.
 - A gain is read weakly, some `η > 0` for infinitely many depths, so that "no
   coalition gains" is the strong statement.
 - The other limits are those of `CompleteLoopHoursVoteTree`: the levy's size is
@@ -1122,26 +1122,19 @@ theorem levy_between (b : SplitCore E x0 dc bc tlo thi r lbar) {l s : ℝ} (h0 :
   ⟨mul_nonneg (sub_nonneg.mpr (hs.2.trans b.thi_le_one)) h0,
     mul_le_mul (by linarith [hs.1]) h1 h0 (by linarith [b.tlo_le, b.thi_le_one])⟩
 
-/-- **Votes that move hours, with no last date, however slowly compute wears
-out (PROVED).** From `SplitCore`, all on primitives, and a bound `k` on
-closures in a row. One floor and one top for capital and capacity serve every
-levy, every pattern of closures and all chances. On the tree of all histories
-there is a vote equilibrium in which output, rent and incomes, at every split
-a voter compares, are those of the labour market that clears there with the
-compute in use. Compute beyond what firms want under the heaviest levy on
-wages stands idle. No condition on wear, on the start or on scarcity. -/
-theorem idle_votes (b : SplitCore E x0 dc bc tlo thi r lbar)
-    (hj : ∀ j, 0 < E.e j ∨ E.P.β j * (1 - E.P.δ) ^ (1 - E.σ j) < 1) (k : ℕ) :
-    ∃ m0 M c ch, 0 < m0 ∧ m0 ≤ E.P.K0 ∧ E.P.K0 ≤ M ∧ 0 < c ∧
-      ∀ (S : Type u) [Fintype S] [DecidableEq S] [Nonempty S] (W : VInf S I κ J), W.toVData = splitD E x0 dc bc tlo thi r lbar →
-        InfOK W lbar k →
-        ∃ z a, VoteEqI (idleMarket E ((1 - tlo) * lbar)) (omE E) W c z a ∧ InBand W c m0 M ch z ∧
-          ((∃ t g0, SplitBase E x0 dc bc tlo thi r lbar t g0) →
-            VoteEqI (market E) (omE E) W c z a ∧
-            ∀ n, cap (W.full c) z n ≤ demS E (kN (W.full c) plain z n) ((1 - tlo) * lbar)) := by
-  obtain ⟨m0, M, c, ch, h1, h2, h3, h4, hall⟩ := hours_limit.{u} b hj k
-  refine ⟨m0, M, c, ch, h1, h2, h3, h4, fun S _ _ _ W hW h => ?_⟩
-  obtain ⟨z, a, hv, hB, hf, g, hz, hsc⟩ := hall S W hW h
+omit [Nonempty I] in
+/-- **From the technology of the proof to the market with idle compute (PROVED).** A vote
+equilibrium at `simW` is one at `idleMarket`, and investment there is paid from the rent
+at every node. -/
+theorem idle_of_sim [Fintype S] {W : VInf S I κ J} {c m0 M ch : ℝ} {k : ℕ} {z : Plan (IHist S)}
+    {a : I → IHist S → ℝ} (b : SplitCore E x0 dc bc tlo thi r lbar)
+    (hW : W.toVData = splitD E x0 dc bc tlo thi r lbar) (h : InfOK W lbar k)
+    (hv : VoteEqI (simW W (pw E) lbar) (omE E) W c z a) (hB : InBand W c m0 M ch z)
+    (hf : VHypT (W.full c) lbar M ch (fun _ => m0)) (g : Moves (W.full c) (pw E) (omE E))
+    (hz : z ∈ ZBox (W.full c) M ch) :
+    VoteEqI (idleMarket E ((1 - tlo) * lbar)) (omE E) W c z a ∧
+      ∀ n, iT (idleMarket E ((1 - tlo) * lbar)) (W.full c) plain z n
+        ≤ rT (idleMarket E ((1 - tlo) * lbar)) (W.full c) plain z n := by
   obtain ⟨D', lam, kap, pr⟩ := W
   obtain rfl : D' = _ := hW
   set W : VInf S I κ J := ⟨splitD E x0 dc bc tlo thi r lbar, lam, kap, pr⟩ with hWd
@@ -1162,6 +1155,61 @@ theorem idle_votes (b : SplitCore E x0 dc bc tlo thi r lbar)
         (hτm n s hs').1 (hτm n s hs').2)
       (fun n i _ θ hθ => sim_idle b.hreg hτ0 hτ1 (hB.K_pos i) (hCθ n θ hθ)
         (hτm i _ (hz i).2.2.1).1 (hτm i _ (hz i).2.2.1).2) hv
+  refine ⟨hv1, fun n => ?_⟩
+  have hs := (hz n).2.2.1
+  have e1 : rT (idleMarket E ((1 - tlo) * lbar)) (W.full c) plain z n
+      = rT (simW W (pw E) lbar) (W.full c) plain z n :=
+    (sim_idle b.hreg hτ0 hτ1 (hB.K_pos n) (hB.C_pos n) (hτm n _ hs).1 (hτm n _ hs).2).2.symm
+  have e2 : iT (idleMarket E ((1 - tlo) * lbar)) (W.full c) plain z n
+      = iT (simW W (pw E) lbar) (W.full c) plain z n := by
+    unfold iT spT topT; rw [e1]
+  have e3 := numsT_plain (W := W) (c := c) (om := omE E) hB.capital (simW W (pw E) lbar)
+  have e4 : spT (simW W (pw E) lbar) (W.full c) (hold (fun _ => m0) M) z n (z n 3)
+      ≤ rT (simW W (pw E) lbar) (W.full c) (hold (fun _ => m0) M) z n :=
+    (spT_bounds hf g hz n (hz n).2.2.2).2.1
+  have e5 : rT (simW W (pw E) lbar) (W.full c) (hold (fun _ => m0) M) z n
+      = rT (simW W (pw E) lbar) (W.full c) plain z n := by
+    unfold rT; rw [kH_plain (W := W) (c := c) hB.capital]
+  rw [e1, e2]
+  rw [e3.2.1, e5] at e4
+  exact e4
+
+/-- **Votes that move hours, with no last date, however slowly compute wears
+out (PROVED).** From `SplitCore`, all on primitives, and a bound `k` on
+closures in a row. One floor and one top for capital and capacity serve every
+levy, every pattern of closures and all chances. On the tree of all histories
+there is a vote equilibrium in which output, rent and incomes, at every split
+a voter compares, are those of the labour market that clears there with the
+compute in use. Compute beyond what firms want under the heaviest levy on
+wages stands idle. No condition on wear, on the start or on scarcity. -/
+theorem idle_votes (b : SplitCore E x0 dc bc tlo thi r lbar)
+    (hj : ∀ j, 0 < E.e j ∨ E.P.β j * (1 - E.P.δ) ^ (1 - E.σ j) < 1) (k : ℕ) :
+    ∃ m0 M c ch, 0 < m0 ∧ m0 ≤ E.P.K0 ∧ E.P.K0 ≤ M ∧ 0 < c ∧
+      ∀ (S : Type u) [Fintype S] [DecidableEq S] [Nonempty S] (W : VInf S I κ J), W.toVData = splitD E x0 dc bc tlo thi r lbar →
+        InfOK W lbar k →
+        ∃ z a, VoteEqI (idleMarket E ((1 - tlo) * lbar)) (omE E) W c z a ∧ InBand W c m0 M ch z ∧
+          ((∃ t g0, SplitBase E x0 dc bc tlo thi r lbar t g0) →
+            VoteEqI (market E) (omE E) W c z a ∧
+            ∀ n, cap (W.full c) z n ≤ demS E (kN (W.full c) plain z n) ((1 - tlo) * lbar)) := by
+  obtain ⟨m0, M, c, ch, h1, h2, h3, h4, hall⟩ := hours_limit.{u} b hj k
+  refine ⟨m0, M, c, ch, h1, h2, h3, h4, fun S _ _ _ W hW h => ?_⟩
+  obtain ⟨z, a, hv, hB, hf, g, hz, hsc⟩ := hall S W hW h
+  have hv1 := (idle_of_sim b hW h hv hB hf g hz).1
+  obtain ⟨D', lam, kap, pr⟩ := W
+  obtain rfl : D' = _ := hW
+  set W : VInf S I κ J := ⟨splitD E x0 dc bc tlo thi r lbar, lam, kap, pr⟩ with hWd
+  have hτ0 := b.tau0
+  have hτ1 : (1 - tlo) * lbar < Ls E := b.wage_ok
+  have hτm : ∀ n, ∀ s ∈ Set.Icc tlo thi, 0 ≤ (1 - s) * W.lam n ∧
+      (1 - s) * W.lam n ≤ (1 - tlo) * lbar := fun n s hs' =>
+    levy_between b (h.lam_nonneg n) (h.lam_le n) hs'
+  have ect : capThT (simW W (pw E) lbar) (W.full c) (hold (fun _ => m0) M) z
+      = capThT (simW W (pw E) lbar) (W.full c) plain z := by
+    funext m θ; unfold capThT
+    rw [(numsT_plain (W := W) (c := c) (om := omE E) hB.capital _).2.1]
+  have hCθ : ∀ n, ∀ θ ∈ Set.Icc (0 : ℝ) 1,
+      0 < capThT (simW W (pw E) lbar) (W.full c) plain z n θ := fun n θ hθ => by
+    rw [← ect]; exact capThT_pos hf g hz hθ
   refine ⟨z, a, hv1, hB, fun B => ?_⟩
   have hs1 : ∀ n, cap (W.full c) z n ≤ W.prod.D (kN (W.full c) plain z n) := hsc B
   have hs2 : ∀ n, cap (W.full c) z n ≤ demS E (kN (W.full c) plain z n) ((1 - tlo) * lbar) :=
@@ -1259,5 +1307,6 @@ end CompleteLoopHoursVoteCut
 #print axioms CompleteLoopHoursVoteCut.sim_idle
 #print axioms CompleteLoopHoursVoteCut.hours_limit
 #print axioms CompleteLoopHoursVoteCut.levy_between
+#print axioms CompleteLoopHoursVoteCut.idle_of_sim
 #print axioms CompleteLoopHoursVoteCut.idle_votes
 #print axioms CompleteLoopHoursVoteCut.split_votes

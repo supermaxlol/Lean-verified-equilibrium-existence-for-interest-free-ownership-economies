@@ -26,6 +26,8 @@ next, with an economy of two dates. Here there is no last date.
 - `euler_line`, `euler_ge`: what a unit of saving is worth, in a certain future with open
   financing. It is worth what it gives when the household carries claims, and never
   more than it costs.
+- `plan_euler`, `plan_euler_ge`: the same for any best plan (`BestP`), wherever the
+  returns and incomes come from.
 - `less_patient_vanishes`: a certain future with financing always open, and two owners
   who never work with the same curvature. The claims of the less patient one, as a
   share of all claims, fall below any level: they are at most `q0 * θ ^ t` of the
@@ -296,33 +298,54 @@ theorem owner_carries (h : W.VoteEq c z a) {j : I} (hj : W.ℓ j = 0) (t : ℕ) 
   have h5 : 0 < a j (at' t) := h3.lt_of_ne fun e => by rw [← e, mul_zero] at h4; exact lt_irrefl _ h4
   exact ⟨h5, pos_of_mul_pos_left h4 h3⟩
 
+/-- **A plan nothing beats, at given returns and incomes.** It keeps the limits,
+consumes a positive amount and catches up with every rival plan. Nothing is said
+about where the returns and incomes come from. -/
+structure BestP (W : VInf Unit I κ J) (c : ℝ) (r : IHist Unit → ℝ) (y : I → IHist Unit → ℝ)
+    (j : I) (p : IHist Unit → ℝ) : Prop where
+  limits : Limits (W.house c) j p
+  pos : ∀ n, 0 < cN (W.house c) r y j p n
+  best : ∀ b, Limits (W.house c) j b → (∀ n, 0 < cN (W.house c) r y j b n) → ∀ ε > 0,
+    ∀ᶠ N in atTop, valN (atNum (W.house c) r y) 0 j b N ≤ valN (atNum (W.house c) r y) 0 j p N + ε
+
+/-- What a plan consumes at date `t`. -/
+noncomputable def eatP (W : VInf Unit I κ J) (c : ℝ) (r : IHist Unit → ℝ) (y : I → IHist Unit → ℝ)
+    (j : I) (p : IHist Unit → ℝ) (t : ℕ) : ℝ := cN (W.house c) r y j p (at' t)
+
+theorem bestP_of_vote (h : W.VoteEq c z a) (j : I) : BestP W c (W.r c z) (W.y c z) j (a j) :=
+  ⟨h.limits j, h.pos j, h.best j⟩
+
+section Plan
+
+variable {r : IHist Unit → ℝ} {y : I → IHist Unit → ℝ} {j : I} {p : IHist Unit → ℝ}
+
 /-- The value of moving `x` from date `t` to the next, at the return `r`. -/
-noncomputable def moveVal (W : VInf Unit I κ J) (c : ℝ) (z : Plan (IHist Unit))
-    (a : I → IHist Unit → ℝ) (j : I) (t : ℕ) (x : ℝ) : ℝ :=
-  W.P.β j ^ t * crraUtility (W.σ j) (eat W c z a j t - x)
-    + W.P.β j ^ (t + 1) * crraUtility (W.σ j) (eat W c z a j (t + 1) + W.r c z (at' (t + 1)) * x)
+noncomputable def moveP (W : VInf Unit I κ J) (c : ℝ) (r : IHist Unit → ℝ)
+    (y : I → IHist Unit → ℝ) (j : I) (p : IHist Unit → ℝ) (t : ℕ) (x : ℝ) : ℝ :=
+  W.P.β j ^ t * crraUtility (W.σ j) (eatP W c r y j p t - x)
+    + W.P.β j ^ (t + 1) * crraUtility (W.σ j) (eatP W c r y j p (t + 1) + r (at' (t + 1)) * x)
 
 /-- **No small move that leaves the claims at zero or more is worth making (PROVED).** -/
-theorem move_worthless (ho : InfOK W lbar k) (hk : ∀ n, W.kap n = 1)
-    (h : W.VoteEq c z a) (j : I) (t : ℕ) :
-    ∀ᶠ x in 𝓝 (0 : ℝ), 0 ≤ a j (at' t) + x → moveVal W c z a j t x ≤ moveVal W c z a j t 0 := by
-  set r := W.r c z (at' (t + 1)) with hrdef
-  have hc0 : 0 < eat W c z a j t := h.pos j _
-  have hc1 : 0 < eat W c z a j (t + 1) := h.pos j _
-  set g : ℝ → ℝ := moveVal W c z a j t with hg
-  have hev : ∀ᶠ x : ℝ in 𝓝 0, 0 < eat W c z a j t - x ∧ 0 < eat W c z a j (t + 1) + r * x := by
-    have e1 : Continuous fun x : ℝ => eat W c z a j t - x := by fun_prop
-    have e2 : Continuous fun x : ℝ => eat W c z a j (t + 1) + r * x := by fun_prop
+theorem plan_move (ho : InfOK W lbar k) (hk : ∀ n, W.kap n = 1)
+    (h : BestP W c r y j p) (t : ℕ) :
+    ∀ᶠ x in 𝓝 (0 : ℝ), 0 ≤ p (at' t) + x → moveP W c r y j p t x ≤ moveP W c r y j p t 0 := by
+  set R := r (at' (t + 1)) with hrdef
+  have hc0 : 0 < eatP W c r y j p t := h.pos _
+  have hc1 : 0 < eatP W c r y j p (t + 1) := h.pos _
+  set g : ℝ → ℝ := moveP W c r y j p t with hg
+  have hev : ∀ᶠ x : ℝ in 𝓝 0, 0 < eatP W c r y j p t - x ∧ 0 < eatP W c r y j p (t + 1) + R * x := by
+    have e1 : Continuous fun x : ℝ => eatP W c r y j p t - x := by fun_prop
+    have e2 : Continuous fun x : ℝ => eatP W c r y j p (t + 1) + R * x := by fun_prop
     refine ((e1.tendsto 0).eventually_const_lt (by simpa using hc0)).and
       ((e2.tendsto 0).eventually_const_lt (by simpa using hc1))
   filter_upwards [hev] with x ⟨h1, h2⟩ h3
-  set p : IHist Unit → ℝ := Function.update (a j) (at' t) (a j (at' t) + x) with hp
+  set q' : IHist Unit → ℝ := Function.update p (at' t) (p (at' t) + x) with hp
   have hneq : ∀ s, s ≠ t → at' s ≠ at' t := fun s hs e => hs (congrArg Sigma.fst e)
-  have hpt : p (at' t) = a j (at' t) + x := Function.update_self _ _ _
-  have hps : ∀ s, s ≠ t → p (at' s) = a j (at' s) := fun s hs => Function.update_of_ne (hneq s hs) _ _
-  have hcp : ∀ s, cN (W.house c) (W.r c z) (W.y c z) j p (at' s)
-      = eat W c z a j s + (if s = t then -x else 0) + if s = t + 1 then r * x else 0 := fun s => by
-    unfold eat cN
+  have hpt : q' (at' t) = p (at' t) + x := Function.update_self _ _ _
+  have hps : ∀ s, s ≠ t → q' (at' s) = p (at' s) := fun s hs => Function.update_of_ne (hneq s hs) _ _
+  have hcp : ∀ s, cN (W.house c) r y j q' (at' s)
+      = eatP W c r y j p s + (if s = t then -x else 0) + if s = t + 1 then R * x else 0 := fun s => by
+    unfold eatP cN
     rcases s with _ | s
     · rw [ain_zero, ain_zero]
       by_cases h0 : 0 = t
@@ -336,39 +359,39 @@ theorem move_worthless (ho : InfOK W lbar k) (hk : ∀ n, W.kap n = 1)
         by_cases h1 : s + 1 = t
         · rw [h1, hpt, ite_eq_left rfl]; ring
         · rw [hps (s + 1) h1, ite_eq_right h1]; ring
-  have hlim : Limits (W.house c) j p := fun n => by
+  have hlim : Limits (W.house c) j q' := fun n => by
     rw [at_eq n]
     refine ⟨?_, fun h0 => absurd ((hk _).symm.trans h0) one_ne_zero⟩
     by_cases hn : n.1 = t
     · rw [hn, hpt]; exact h3
-    · rw [hps _ hn]; exact (h.limits j _).1
-  have hpos : ∀ n, 0 < cN (W.house c) (W.r c z) (W.y c z) j p n := fun n => by
+    · rw [hps _ hn]; exact (h.limits _).1
+  have hpos : ∀ n, 0 < cN (W.house c) r y j q' n := fun n => by
     rw [at_eq n, hcp]
     by_cases hn : n.1 = t
     · rw [hn, ite_eq_left rfl, ite_eq_right (by omega)]; linarith
     · rw [ite_eq_right hn]
       by_cases hn1 : n.1 = t + 1
       · rw [hn1, ite_eq_left rfl]; linarith
-      · rw [ite_eq_right hn1, add_zero, add_zero]; exact h.pos j _
+      · rw [ite_eq_right hn1, add_zero, add_zero]; exact h.pos _
   refine le_of_forall_pos_le_add fun ε hε => ?_
-  obtain ⟨N, hN, hNt⟩ := ((h.best j p hlim hpos ε hε).and (eventually_gt_atTop (t + 1))).exists
-  have hval : ∀ q, (∀ n, 0 < cN (W.house c) (W.r c z) (W.y c z) j q n) →
-      valN (W.at c z (W.y c z)) 0 j q N = ∑ s ∈ range N, W.P.β j ^ s
-        * crraUtility (W.σ j) (cN (W.house c) (W.r c z) (W.y c z) j q (at' s)) := fun q hq => by
+  obtain ⟨N, hN, hNt⟩ := ((h.best q' hlim hpos ε hε).and (eventually_gt_atTop (t + 1))).exists
+  have hval : ∀ q, (∀ n, 0 < cN (W.house c) r y j q n) →
+      valN (atNum (W.house c) r y) 0 j q N = ∑ s ∈ range N, W.P.β j ^ s
+        * crraUtility (W.σ j) (cN (W.house c) r y j q (at' s)) := fun q hq => by
     unfold valN
     rw [dsum_line]
     refine sum_congr rfl fun s _ => ?_
-    show W.P.β j ^ s * W.pr (at' s) * crraE (W.σ j) (cN (W.house c) (W.r c z) (W.y c z) j q (at' s)) = _
+    show W.P.β j ^ s * W.pr (at' s) * crraE (W.σ j) (cN (W.house c) r y j q (at' s)) = _
     rw [chance_one ho, mul_one, crraE_eq (hq _)]
-  rw [hval p hpos, hval (a j) (h.pos j)] at hN
+  rw [hval q' hpos, hval p (h.pos)] at hN
   have hd : ∑ s ∈ range N, W.P.β j ^ s
-        * crraUtility (W.σ j) (cN (W.house c) (W.r c z) (W.y c z) j p (at' s))
+        * crraUtility (W.σ j) (cN (W.house c) r y j q' (at' s))
       - ∑ s ∈ range N, W.P.β j ^ s
-        * crraUtility (W.σ j) (cN (W.house c) (W.r c z) (W.y c z) j (a j) (at' s)) = g x - g 0 := by
+        * crraUtility (W.σ j) (cN (W.house c) r y j p (at' s)) = g x - g 0 := by
     rw [← sum_sub_distrib]
     have hz : ∀ s ∈ range N, s ∉ ({t, t + 1} : Finset ℕ) → W.P.β j ^ s
-        * crraUtility (W.σ j) (cN (W.house c) (W.r c z) (W.y c z) j p (at' s)) - W.P.β j ^ s
-        * crraUtility (W.σ j) (cN (W.house c) (W.r c z) (W.y c z) j (a j) (at' s)) = 0 := by
+        * crraUtility (W.σ j) (cN (W.house c) r y j q' (at' s)) - W.P.β j ^ s
+        * crraUtility (W.σ j) (cN (W.house c) r y j p (at' s)) = 0 := by
       intro s _ hs
       simp only [mem_insert, mem_singleton, not_or] at hs
       rw [hcp, ite_eq_right hs.1, ite_eq_right hs.2, add_zero, add_zero]
@@ -376,31 +399,30 @@ theorem move_worthless (ho : InfOK W lbar k) (hk : ∀ n, W.kap n = 1)
     rw [← sum_subset (s₁ := {t, t + 1}) (fun s hs => by
       simp only [mem_insert, mem_singleton] at hs
       exact mem_range.2 (by omega)) hz, sum_pair (by omega), hcp, hcp, hg]
-    unfold moveVal
+    unfold moveP
     simp only [ite_true, Nat.succ_ne_self, ite_false, add_zero, sub_zero, mul_zero,
       show ¬ t = t + 1 by omega]
-    show _ * crraUtility _ (eat W c z a j t + -x) - _ * crraUtility _ (eat W c z a j t)
-      + (_ * crraUtility _ (eat W c z a j (t + 1) + r * x) - _ * crraUtility _ (eat W c z a j (t + 1))) = _
+    show _ * crraUtility _ (eatP W c r y j p t + -x) - _ * crraUtility _ (eatP W c r y j p t)
+      + (_ * crraUtility _ (eatP W c r y j p (t + 1) + R * x) - _ * crraUtility _ (eatP W c r y j p (t + 1))) = _
     rw [← sub_eq_add_neg]; ring
   linarith
 
 /-- The slope of the value of a move at zero. -/
-theorem move_slope (b : VoteBase W.toVData lbar) (h : W.VoteEq c z a) (j : I) (t : ℕ) :
-    HasDerivAt (moveVal W c z a j t) (W.P.β j ^ t * (W.P.β j * W.r c z (at' (t + 1))
-      * eat W c z a j (t + 1) ^ (-W.σ j) - eat W c z a j t ^ (-W.σ j))) 0 := by
-  have hσ := b.σ_gt_one j
+theorem plan_slope (hσ : 1 < W.σ j) (h : BestP W c r y j p) (t : ℕ) :
+    HasDerivAt (moveP W c r y j p t) (W.P.β j ^ t * (W.P.β j * r (at' (t + 1))
+      * eatP W c r y j p (t + 1) ^ (-W.σ j) - eatP W c r y j p t ^ (-W.σ j))) 0 := by
   have hne : W.σ j ≠ 1 := by linarith
-  set r := W.r c z (at' (t + 1)) with hrdef
-  have hc0 : 0 < eat W c z a j t := h.pos j _
-  have hc1 : 0 < eat W c z a j (t + 1) := h.pos j _
-  have e1 : HasDerivAt (fun x : ℝ => eat W c z a j t - x) (-1) 0 := by
-    simpa using (hasDerivAt_id (0 : ℝ)).const_sub (eat W c z a j t)
-  have e2 : HasDerivAt (fun x : ℝ => eat W c z a j (t + 1) + r * x) r 0 := by
-    simpa using ((hasDerivAt_id (0 : ℝ)).const_mul r).const_add (eat W c z a j (t + 1))
-  have f1 := CompleteLoopTreeRange.crra_deriv hne (x := eat W c z a j t - 0) (by simpa using hc0)
-  have f2 := CompleteLoopTreeRange.crra_deriv hne (x := eat W c z a j (t + 1) + r * 0)
+  set R := r (at' (t + 1)) with hrdef
+  have hc0 : 0 < eatP W c r y j p t := h.pos _
+  have hc1 : 0 < eatP W c r y j p (t + 1) := h.pos _
+  have e1 : HasDerivAt (fun x : ℝ => eatP W c r y j p t - x) (-1) 0 := by
+    simpa using (hasDerivAt_id (0 : ℝ)).const_sub (eatP W c r y j p t)
+  have e2 : HasDerivAt (fun x : ℝ => eatP W c r y j p (t + 1) + R * x) R 0 := by
+    simpa using ((hasDerivAt_id (0 : ℝ)).const_mul R).const_add (eatP W c r y j p (t + 1))
+  have f1 := CompleteLoopTreeRange.crra_deriv hne (x := eatP W c r y j p t - 0) (by simpa using hc0)
+  have f2 := CompleteLoopTreeRange.crra_deriv hne (x := eatP W c r y j p (t + 1) + R * 0)
     (by simpa using hc1)
-  have f3 : HasDerivAt (moveVal W c z a j t) _ 0 :=
+  have f3 : HasDerivAt (moveP W c r y j p t) _ 0 :=
     ((f1.comp (0 : ℝ) e1).const_mul (W.P.β j ^ t)).add
       ((f2.comp (0 : ℝ) e2).const_mul (W.P.β j ^ (t + 1)))
   rw [sub_zero, mul_zero, add_zero] at f3
@@ -409,18 +431,66 @@ theorem move_slope (b : VoteBase W.toVData lbar) (h : W.VoteEq c z a) (j : I) (t
 
 /-- **Saving at the margin (PROVED).** With financing open, a household that carries
 claims at date `t` values a unit there as it values its return at the next. -/
+theorem plan_euler (hβ : 0 < W.P.β j) (hσ : 1 < W.σ j) (ho : InfOK W lbar k) (hk : ∀ n, W.kap n = 1)
+    (h : BestP W c r y j p) {t : ℕ} (ha : 0 < p (at' t)) :
+    eatP W c r y j p t ^ (-W.σ j)
+      = W.P.β j * r (at' (t + 1)) * eatP W c r y j p (t + 1) ^ (-W.σ j) := by
+  have hmax : IsLocalMax (moveP W c r y j p t) 0 := by
+    have e3 : Continuous fun x : ℝ => p (at' t) + x := by fun_prop
+    filter_upwards [plan_move ho hk h t,
+      (e3.tendsto 0).eventually_const_lt (by simpa using ha)] with x hx h3
+    exact hx h3.le
+  have h0 := hmax.hasDerivAt_eq_zero (plan_slope hσ h t)
+  have := (mul_eq_zero.1 h0).resolve_left (pow_pos (hβ) t).ne'
+  linarith
+
+/-- **Saving is never worth less than it gives (PROVED).** With financing open, every
+household values a unit at date `t` at least as it values its return at the next,
+whether or not it carries claims. -/
+theorem plan_euler_ge (hβ : 0 < W.P.β j) (hσ : 1 < W.σ j) (ho : InfOK W lbar k) (hk : ∀ n, W.kap n = 1)
+    (h : BestP W c r y j p) (t : ℕ) :
+    W.P.β j * r (at' (t + 1)) * eatP W c r y j p (t + 1) ^ (-W.σ j)
+      ≤ eatP W c r y j p t ^ (-W.σ j) := by
+  by_contra hlt
+  push Not at hlt
+  have hs := mul_pos (pow_pos (hβ) t) (sub_pos.2 hlt)
+  have h1 := (plan_slope hσ h t).hasDerivWithinAt (s := Set.Ioi 0)
+  rw [hasDerivWithinAt_iff_tendsto_slope' (by simp)] at h1
+  have h2 := h1.eventually_const_lt hs
+  have h3 := (plan_move ho hk h t).filter_mono (nhdsWithin_le_nhds (s := Set.Ioi 0))
+  obtain ⟨x, h4, h5, h6⟩ := (h2.and (h3.and self_mem_nhdsWithin)).exists
+  have hx : 0 < x := h6
+  have h7 := h5 (add_nonneg (h.limits _).1 hx.le)
+  rw [slope_def_field, sub_zero] at h4
+  exact absurd h4 (not_lt.2 (div_nonpos_of_nonpos_of_nonneg (by linarith) hx.le))
+
+end Plan
+
+/-- The value of moving `x` from date `t` to the next, at the return `r`. -/
+noncomputable def moveVal (W : VInf Unit I κ J) (c : ℝ) (z : Plan (IHist Unit))
+    (a : I → IHist Unit → ℝ) (j : I) (t : ℕ) (x : ℝ) : ℝ :=
+  W.P.β j ^ t * crraUtility (W.σ j) (eat W c z a j t - x)
+    + W.P.β j ^ (t + 1) * crraUtility (W.σ j) (eat W c z a j (t + 1) + W.r c z (at' (t + 1)) * x)
+
+/-- **No small move that leaves the claims at zero or more is worth making (PROVED).** -/
+theorem move_worthless (ho : InfOK W lbar k) (hk : ∀ n, W.kap n = 1)
+    (h : W.VoteEq c z a) (j : I) (t : ℕ) :
+    ∀ᶠ x in 𝓝 (0 : ℝ), 0 ≤ a j (at' t) + x → moveVal W c z a j t x ≤ moveVal W c z a j t 0 :=
+  plan_move ho hk (bestP_of_vote h j) t
+
+/-- The slope of the value of a move at zero. -/
+theorem move_slope (b : VoteBase W.toVData lbar) (h : W.VoteEq c z a) (j : I) (t : ℕ) :
+    HasDerivAt (moveVal W c z a j t) (W.P.β j ^ t * (W.P.β j * W.r c z (at' (t + 1))
+      * eat W c z a j (t + 1) ^ (-W.σ j) - eat W c z a j t ^ (-W.σ j))) 0 :=
+  plan_slope (b.σ_gt_one j) (bestP_of_vote h j) t
+
+/-- **Saving at the margin (PROVED).** With financing open, a household that carries
+claims at date `t` values a unit there as it values its return at the next. -/
 theorem euler_line (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) (hk : ∀ n, W.kap n = 1)
     (h : W.VoteEq c z a) {j : I} {t : ℕ} (ha : 0 < a j (at' t)) :
     eat W c z a j t ^ (-W.σ j)
-      = W.P.β j * W.r c z (at' (t + 1)) * eat W c z a j (t + 1) ^ (-W.σ j) := by
-  have hmax : IsLocalMax (moveVal W c z a j t) 0 := by
-    have e3 : Continuous fun x : ℝ => a j (at' t) + x := by fun_prop
-    filter_upwards [move_worthless ho hk h j t,
-      (e3.tendsto 0).eventually_const_lt (by simpa using ha)] with x hx h3
-    exact hx h3.le
-  have h0 := hmax.hasDerivAt_eq_zero (move_slope b h j t)
-  have := (mul_eq_zero.1 h0).resolve_left (pow_pos (b.reg.β_pos j) t).ne'
-  linarith
+      = W.P.β j * W.r c z (at' (t + 1)) * eat W c z a j (t + 1) ^ (-W.σ j) :=
+  plan_euler (b.reg.β_pos j) (b.σ_gt_one j) ho hk (bestP_of_vote h j) ha
 
 /-- **Saving is never worth less than it gives (PROVED).** With financing open, every
 household values a unit at date `t` at least as it values its return at the next,
@@ -428,19 +498,8 @@ whether or not it carries claims. -/
 theorem euler_ge (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) (hk : ∀ n, W.kap n = 1)
     (h : W.VoteEq c z a) (j : I) (t : ℕ) :
     W.P.β j * W.r c z (at' (t + 1)) * eat W c z a j (t + 1) ^ (-W.σ j)
-      ≤ eat W c z a j t ^ (-W.σ j) := by
-  by_contra hlt
-  push Not at hlt
-  have hs := mul_pos (pow_pos (b.reg.β_pos j) t) (sub_pos.2 hlt)
-  have h1 := (move_slope b h j t).hasDerivWithinAt (s := Set.Ioi 0)
-  rw [hasDerivWithinAt_iff_tendsto_slope' (by simp)] at h1
-  have h2 := h1.eventually_const_lt hs
-  have h3 := (move_worthless ho hk h j t).filter_mono (nhdsWithin_le_nhds (s := Set.Ioi 0))
-  obtain ⟨x, h4, h5, h6⟩ := (h2.and (h3.and self_mem_nhdsWithin)).exists
-  have hx : 0 < x := h6
-  have h7 := h5 (add_nonneg (h.limits j _).1 hx.le)
-  rw [slope_def_field, sub_zero] at h4
-  exact absurd h4 (not_lt.2 (div_nonpos_of_nonpos_of_nonneg (by linarith) hx.le))
+      ≤ eat W c z a j t ^ (-W.σ j) :=
+  plan_euler_ge (b.reg.β_pos j) (b.σ_gt_one j) ho hk (bestP_of_vote h j) t
 
 /-- The return on a unit held from the first date to date `t`. -/
 noncomputable def grow (W : VInf Unit I κ J) (c : ℝ) (z : Plan (IHist Unit)) (t : ℕ) : ℝ :=
@@ -787,6 +846,11 @@ end CompleteLoopLongShare
 #print axioms CompleteLoopLongShare.chance_one
 #print axioms CompleteLoopLongShare.eat_succ
 #print axioms CompleteLoopLongShare.owner_carries
+#print axioms CompleteLoopLongShare.bestP_of_vote
+#print axioms CompleteLoopLongShare.plan_move
+#print axioms CompleteLoopLongShare.plan_slope
+#print axioms CompleteLoopLongShare.plan_euler
+#print axioms CompleteLoopLongShare.plan_euler_ge
 #print axioms CompleteLoopLongShare.move_worthless
 #print axioms CompleteLoopLongShare.move_slope
 #print axioms CompleteLoopLongShare.euler_line
