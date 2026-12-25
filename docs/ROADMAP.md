@@ -1,5 +1,37 @@
 # Remaining gaps and the claims they would enable
 
+## Current position (25 December 2026; v2.37 released, main ahead of it)
+
+Release v2.37 (main `336f3cfd`, stages to 2040 and the complete core) is tagged,
+released and on Zenodo. Main has gone on since, to `49bf9c62` at the time of
+writing, with 29 further modules beside the core: named stocks, unlike wear, a
+shock to one stock, claim-part prices, firms that enter, leave and fail, idle
+compute at yearly numbers, growth, unlike goods, families, newcomers, one economy
+joining stocks, growth and families, labour and ballots by place, a lot on the
+split, a charter chosen once, one dated rule change, pooled wages, levy and
+reserve votes where hours move, an equal grant, an honest reader, who keeps what,
+a start out of order, debts too large, missed payments, and a path from debt to
+ownership. Each stands alone unless its header says it joins, and each carries
+its named limit in `docs/PROGRAMME_STATUS.md`. No further tag, release or publish
+is made by this page.
+
+What is still open, in the programme's own counts: `docs/OLDER_GAPS.csv` lists
+411 older gaps, 69 settled, 179 in part, 11 joined by later stages, 152 outside
+proof (116 not settleable in Lean, 15 conditional on a hardness assumption, 20
+mixed engineering, 1 settleable in principle). No partly row was closed by the
+post-v2.37 modules; 68 were narrowed and 111 stand unchanged
+(`docs/audit/OLDER_GAPS_REAUDIT_2026-12-25.md`). Capstones remain PARTIAL,
+residual counts remain 0 closed-conditional, 2 NEGATIVE-bounded, 10 PARTIAL,
+stages 1785-2040 keep their PARTIAL labels, and the fix-brief and hollow nine
+remain OPEN. The next mathematics is the named limits themselves: a charter
+chosen again at a later date, a floor under ownership that is foreseen, trade in
+claim parts, fixed costs and a least size for firms, endless arrivals, unlike
+age-wear, and the long-run share with wages and real risk.
+
+Everything below this section is the roadmap as it stood on 14 December 2026
+(v2.30) and earlier, kept as history. Where it disagrees with the position
+above, the position above governs.
+
 Historical roadmap head (v2.30 era), superseded for current status by `docs/PROGRAMME_STATUS.md`.
 
 ## Current position (14 December 2026; v2.30 released, Stages 1120–1146 unreleased)
