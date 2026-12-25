@@ -95,7 +95,9 @@ read from the core with no last date. Each has its limits in its header.
   at later dates that lenders foresee are not covered. Where financing is shut a sale of claims finds no buyer.
 - **From debt to ownership** (`CompleteLoopDebtToOwnership.path_loop`): old loans are frozen. Debtors hand over pledged claims, then pay a part of
   their wages up to a given date, and the rest is written off. Nobody pays more than it owes, and everybody foresees the payments. After that,
-  incomes and rules are the core's own. Lenders lose what is written off. That interest stops is a rule from outside.
+  incomes and rules are the core's own. Lenders lose what is written off. **PARTIAL**: the parts
+  of wages are set low enough that nobody can overpay on any history, so a loan that could be paid over time may still be partly written off. To
+  pay until the debt is gone and then stop is **OPEN**, and so are chosen hours. That interest stops is a rule from outside.
 
 ## Where we stood before the core (stages up to 1784)
 

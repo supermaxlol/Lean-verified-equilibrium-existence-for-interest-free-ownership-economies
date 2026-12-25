@@ -61,6 +61,9 @@ loses on the way?
   and is not computed.
 - While they last, the payments change who gains from the split of the levy, so they can change votes.
 - Hours are fixed, so paying out of wages makes nobody work less. With chosen hours it would. That case is OPEN.
+- The parts of wages are small enough that nobody can pay too much on any history. So on most histories more could have been paid. A loan that could be paid in
+  full over time may still be partly written off here. "Pay until the debt is gone, then stop" is the better rule. It needs what was paid
+  before inside the data of a node, and that is OPEN.
 - That what follows the last payment is itself a vote equilibrium from that node on is not claimed.
 - That interest stops is a rule from outside. Law is not modeled.
 - The limits of `CompleteLoopMissedPayments` hold: claims pass at book value, and nobody chooses to miss.

@@ -1,6 +1,6 @@
 # From debt to ownership: part claims, part wages, part written off
 
-Module: `CompleteLoopDebtToOwnership.lean`. Label: **PROVED and NEGATIVE**, with the limits named below. Author: Shehzad Ahmed.
+Module: `CompleteLoopDebtToOwnership.lean`. Label: **PARTIAL**, with the limits named below. Author: Shehzad Ahmed.
 
 An economy starts with old loans that may be too large to be paid. The loans are frozen: what is owed at the first date is a
 number, and it gathers no more interest. Nobody lends again. Is there a path from there to the core's own loop, and who
@@ -53,6 +53,9 @@ loses on the way?
   and is not computed.
 - While they last, the payments change who gains from the split of the levy, so they can change votes.
 - Hours are fixed, so paying out of wages makes nobody work less. With chosen hours it would. That case is OPEN.
+- The parts of wages are small enough that nobody can pay too much on any history. So on most histories more could have been paid. A loan that could be paid in
+  full over time may still be partly written off here. "Pay until the debt is gone, then stop" is the better rule. It needs what was paid
+  before inside the data of a node, and that is OPEN.
 - That what follows the last payment is itself a vote equilibrium from that node on is not claimed.
 - That interest stops is a rule from outside. Law is not modeled.
 - The limits of `CompleteLoopMissedPayments` hold: claims pass at book value, and nobody chooses to miss.

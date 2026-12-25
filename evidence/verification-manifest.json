@@ -45478,7 +45478,7 @@
       "stage": "CORE",
       "title": "From debt to ownership: part claims, part wages, part written off",
       "source": "formal/CompleteLoopDebtToOwnership.lean",
-      "source_sha256": "c2932bb34ff68a749a1b601105c41d49df09e7e34f6f9bb12be0d4f1f7b82038",
+      "source_sha256": "d598f75ada9ee418a4419cf55f5b0cf714c7a6d1d0399efd7636df5ad9c41e82",
       "audit_log": "evidence/axioms/CompleteLoopDebtToOwnership.txt",
       "audit_log_sha256": "a498bf0d257e99a749c415fd330277a3827f0e89b68a23b4e5d2ec2abce0b4ab",
       "audited_declarations": [
