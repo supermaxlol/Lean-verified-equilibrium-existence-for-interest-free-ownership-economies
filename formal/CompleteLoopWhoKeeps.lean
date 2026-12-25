@@ -43,7 +43,8 @@ and in what people use.
 
 ## Limits
 
-- A gap in patience is met only in a certain future with open financing. With real risk it is OPEN.
+- A gap in patience is met only in a certain future with open financing. With real risk,
+  `CompleteLoopLongShareRisk` treats two owners who never work. For households with wages it is OPEN.
 - With a grant the use of goods has a floor above zero. That it ends at or above the use at the
   first date is not claimed.
 - The menu has no grant that is locked. `CompleteLoopGrant.lock_floor` gives the floor in
