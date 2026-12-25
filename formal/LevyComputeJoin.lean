@@ -48,7 +48,7 @@ open DatedJointExistence EndogenousLoopClosure CompleteLoopProduction
   CompleteLoopJoins CompleteLoopRationed
 
 variable {I κ J : Type*} [Fintype I] [Fintype κ] [Fintype J] [DecidableEq J]
-variable {P : CanonicalPrimitives I κ J} (hP : Regular P)
+variable {P : CanonicalPrimitives I κ J}
 
 /-- The levy taken from the compute rent at rate `τ`. -/
 noncomputable def levyOnRent (τ : ℝ) (P : CanonicalPrimitives I κ J)
@@ -66,17 +66,17 @@ theorem levy_add_kept (τ K : ℝ) :
   unfold levyOnRent keptRent; ring
 
 /-- At a rate between `0` and `1` the levy is never negative. -/
-theorem levy_nonneg (hαγ : P.α + P.γ < 1) {τ K : ℝ} (hτ : 0 ≤ τ)
+theorem levy_nonneg (hP : Regular P) (hαγ : P.α + P.γ < 1) {τ K : ℝ} (hτ : 0 ≤ τ)
     (hK : 0 < K) : 0 ≤ levyOnRent τ P K :=
   mul_nonneg hτ (CompleteLoopComputeRent.rent_nonneg hP hαγ hK)
 
 /-- At a rate at most `1` what claims keep is never negative. -/
-theorem kept_nonneg (hαγ : P.α + P.γ < 1) {τ K : ℝ} (hτ : τ ≤ 1)
+theorem kept_nonneg (hP : Regular P) (hαγ : P.α + P.γ < 1) {τ K : ℝ} (hτ : τ ≤ 1)
     (hK : 0 < K) : 0 ≤ keptRent τ P K :=
   mul_nonneg (by linarith) (CompleteLoopComputeRent.rent_nonneg hP hαγ hK)
 
 /-- The levy never exceeds compute's share of rationed output. -/
-theorem levy_le_share (hαγ : P.α + P.γ < 1) {τ K : ℝ} (hτ0 : 0 ≤ τ)
+theorem levy_le_share (hP : Regular P) (hαγ : P.α + P.γ < 1) {τ K : ℝ} (hτ0 : 0 ≤ τ)
     (hτ1 : τ ≤ 1) (hK : 0 < K) :
     levyOnRent τ P K ≤ P.γ * outR P K := by
   have hr := CompleteLoopComputeRent.rent_nonneg hP hαγ hK
@@ -88,7 +88,7 @@ theorem levy_le_share (hαγ : P.α + P.γ < 1) {τ K : ℝ} (hτ0 : 0 ≤ τ)
     _ ≤ P.γ * outR P K := hle
 
 /-- At a fixed nonnegative rate the levy never falls as capital grows. -/
-theorem levy_mono (hαγ : P.α + P.γ < 1) {τ K K' : ℝ} (hτ : 0 ≤ τ)
+theorem levy_mono (hP : Regular P) (hαγ : P.α + P.γ < 1) {τ K K' : ℝ} (hτ : 0 ≤ τ)
     (hK : 0 < K) (hKK : K ≤ K') :
     levyOnRent τ P K ≤ levyOnRent τ P K' :=
   mul_le_mul_of_nonneg_left
