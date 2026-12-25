@@ -86,6 +86,7 @@ theorem holdings_le_capital {St : Type u} [Fintype St]
   rw [h.votes.clear n]
   exact single_le_sum (fun i _ => ((h.chain n).1.saving i).1) (mem_univ j)
 
+omit [DecidableEq I] in
 /-- **A backed issued locked stock (PROVED).** The issued stock of one
 household is defined as `locked δ g T t`; no holding is supplied.
 When the total issued to all households is backed by the capital
@@ -95,7 +96,6 @@ stock is at least the locked floor, at most that capital, and its
 share of that capital is at least the floor over `M` and at most
 one. The floor itself is `lock_floor` applied with the issued stock
 in place of a supplied holding. -/
-omit [DecidableEq I] in
 theorem issued_backed_floor [Nonempty I] {δ g0 M cap : ℝ}
     (hδ : 0 < δ) (hδ1 : δ ≤ 1) {g : ℕ → ℝ} {T : ℕ}
     (hg0 : 0 ≤ g0) (hg : ∀ t, g0 ≤ g t) (t : ℕ)
