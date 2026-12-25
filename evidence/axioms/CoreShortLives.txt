@@ -1,0 +1,5 @@
+'CoreShortLives.held_before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreShortLives.nobody_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreShortLives.short_lives_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreShortLives.two_dates_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreShortLives.three_dates_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

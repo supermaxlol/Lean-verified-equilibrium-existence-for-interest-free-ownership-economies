@@ -8,7 +8,8 @@ We have machine-checked a large part of the answer, and we say plainly which par
 The latest release is v2.37. It holds the complete core and stages up to 2040, with 2,024 Lean
 modules and 21,811 audited declarations, all on the standard axioms only. The release notes are in
 [`docs/RELEASE_NOTES_2026-12-25_v2.37.md`](docs/RELEASE_NOTES_2026-12-25_v2.37.md). They also correct sentences in the
-notes of v2.36 that said too much. What is new in v2.37 is marked below.
+notes of v2.36 that said too much. What is new in v2.37 is marked below. Main has gone on since and holds
+2,031 modules and 21,866 audited declarations.
 
 **In one sentence:** within a stated class of models, a computer has checked an interest-free
 competitive equilibrium for a two-date exchange economy, and many results about production,
@@ -95,12 +96,27 @@ no last date, within the limits in the header of its file.
   people save in expecting either one makes it pick the other. Its numbers are chosen to be exact and are
   not yearly. Whether it can happen at yearly numbers is **OPEN**.
 
+**After v2.37 (on main, not yet in a release).** Six files read more from the core's equilibrium with no
+last date. Each stands alone: they are not yet joined into one theorem.
+
+- **Named stocks of capital** (`CoreSectors.sector_loop`): sectors use each other's goods, each has its own
+  stock, every stock has its owners, and each stock moves by its own wear and its own new capital. All stocks
+  wear at one rate, and the first stocks are in the best proportions.
+- **Growth** (`CoreGrowth.growing_loop`): skill and families grow at given steady rates, and capital passes
+  every bound. Growth too fast for people's patience breaks it.
+- **Goods that differ** (`CoreGoods.goods_loop`): households may want different baskets.
+- **Births and deaths inside families** (`CoreFamilies.families_loop`): claims pass inside the family at death. People
+  born without a family stay **OPEN**. With no heirs, once financing has been closed for one date
+  fewer than a life lasts, nobody holds any claim (`CoreShortLives.short_lives_NEGATIVE`).
+- **A lot on the split** (`CompleteLoopLot`): under unanimity, a draw made once before the first date can pick the
+  split of the levy, with the same bounds for every draw.
+
 **Older parts (new in v2.37).** Twenty-five new files stand beside the older capstones and
 Stages 1785 to 2040. They read the older joint tuple, saving at the margin, firms, power and
 who pays for institutions from the complete core. They also prove a private proof in three moves
 that needs no assumption, and rules for many items, gates and people at once. Several older tests
 turn out to be too weak, and counterexamples show where. No older label changes, and those stages
-stay **PARTIAL**. People born at each date are not in the core.
+stay **PARTIAL**. People born without a family are not in the core.
 
 What has been proved, from the ground up:
 
@@ -181,7 +197,8 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** Release v2.37 has 2,024 Lean modules and 21,811 audited results, each resting only on
+- **Scale.** Main has 2,031 Lean modules and 21,866 audited results (release v2.37 has 2,024 and
+  21,811), each resting only on
   the three standard axioms of mathematics. To our knowledge this is one of the largest
   machine-checked bodies of economic theory. Anyone can rebuild it from source.
 - **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always
@@ -238,7 +255,7 @@ Shariah ruling.
   No money is lost or created.
 - **The equilibrium path is unique** at every horizon and every issuance level, for any number of
   households with any patience profile (Stages 389, 392–394, 586).
-- **Every step is machine-checked.** Release v2.37 has 2,024 Lean modules and 21,811 audited
+- **Every step is machine-checked.** Main has 2,031 Lean modules and 21,866 audited
   results.
   Each one uses only the three standard axioms of mathematics (`propext`, `Classical.choice`,
   `Quot.sound`).
