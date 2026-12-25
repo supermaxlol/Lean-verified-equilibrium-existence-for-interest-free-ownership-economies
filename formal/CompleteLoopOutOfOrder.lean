@@ -148,10 +148,11 @@ theorem capped_stock (hs : ∀ s, e s ≠ Disturbance.budgetCut ∧ e s ≠ Dist
     obtain ⟨i1, i2⟩ := ih
     simp only [startAt]
     rw [adminCost_riskStep, budget_riskStep, adminCost_disturbed, budget_disturbed,
-      ite_eq_right (hs s).1, ite_eq_right (hs s).2, i1, List.length_cons, Nat.succ_mul]
+      ite_eq_right (hs s).1, ite_eq_right (hs s).2, i1, List.length_cons,
+      Nat.succ_mul h.length (L - adminCost y),
+      show capped L h (startAt e x0 y (capped L) h) = min L (2 * adminCost y
+        - (startAt e x0 y (capped L) h).budget) by unfold capped at i1 ⊢; rw [i1]]
     refine ⟨rfl, ?_⟩
-    unfold capped
-    rw [i1]
     generalize h.length * (L - adminCost y) = w at i2 ⊢
     omega
 

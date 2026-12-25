@@ -154,7 +154,7 @@ variable {St : Type u} {I κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ]
 claims it carries out. The hand has at most a share `g` of the capital carried
 out. With `g < q * τ`, in any vote equilibrium with positive capital, best answers
 leave a near reading at every node. -/
-theorem near_at_every_node {W : VInf St I κ J} {cT m0 ε q τ g : ℝ} {z : Plan (IHist St)}
+theorem near_at_every_node [Fintype St] {W : VInf St I κ J} {cT m0 ε q τ g : ℝ} {z : Plan (IHist St)}
     {a : I → IHist St → ℝ} (hv : W.VoteEq cT z a) (h0 : 0 < m0) (hz : ∀ n, m0 ≤ z n 0)
     (hg : g < q * τ) {r b : I → IHist St → ℝ} (n : IHist St) (hb : ∑ i, b i n ≤ g * z n 0)
     (h : Answers ε 1 q (fun i => τ * a i n) (fun i => b i n) fun i => r i n) :
@@ -167,7 +167,7 @@ theorem near_at_every_node {W : VInf St I κ J} {cT m0 ε q τ g : ℝ} {z : Pla
 equilibrium the hand can pay the readers out of its share so that each of them
 strictly prefers the same wrong reading `c`. The readings agree, no pause comes, and more
 is confirmed than was produced. -/
-theorem one_hand_NEGATIVE [Nonempty I] {W : VInf St I κ J} {cT m0 ε q τ g c Y m' : ℝ}
+theorem one_hand_NEGATIVE [Fintype St] [Nonempty I] {W : VInf St I κ J} {cT m0 ε q τ g c Y m' : ℝ}
     {z : Plan (IHist St)} {a : I → IHist St → ℝ} (hv : W.VoteEq cT z a) (h0 : 0 < m0)
     (hz : ∀ n, m0 ≤ z n 0) (hg : q * τ < g) (he : 0 ≤ ε) (hY : 0 < Y) (hc : 1 + ε < c)
     (n : IHist St) :
@@ -184,6 +184,7 @@ chance of a count. -/
 theorem no_limit_NEGATIVE {q τ : ℝ} (hq0 : 0 ≤ q) (hq : q ≤ 1) (hτ : τ ≤ 1) : ¬ (1 : ℝ) < q * τ :=
   not_lt.2 ((mul_le_mul_of_nonneg_left hτ hq0).trans (by linarith))
 
+omit [Fintype I] [DecidableEq I] in
 /-- True readings are calm. -/
 theorem calm_true {ε : ℝ} (h : 0 ≤ ε) : Calm ε (fun _ : I => (1 : ℝ)) := fun _ _ => by linarith
 

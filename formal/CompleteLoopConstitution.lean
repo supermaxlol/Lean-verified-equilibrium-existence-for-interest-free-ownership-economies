@@ -115,7 +115,7 @@ theorem in_every_group [Fintype M] [Nonempty M] {w : I → ℝ} (hw : ∀ i, 0 �
   by_contra hno
   push Not at hno
   choose out hout using hno
-  set n : ℝ := Fintype.card M with hn
+  set n : ℝ := (Fintype.card M : ℝ) with hn
   have hn0 : 0 < n := by rw [hn]; exact_mod_cast Fintype.card_pos
   set T := VotingPower.weight w univ with hT
   have hT0 : 0 ≤ T := sum_nonneg fun i _ => hw i
@@ -158,7 +158,7 @@ theorem some_stands [Fintype M] [Nonempty M] {x : I → ℝ} (hx : ∀ i, 0 ≤ 
   push Not at hno
   choose g G hG hg using hno
   obtain ⟨m0⟩ := ‹Nonempty M›
-  haveI : Nonempty M := ⟨m0⟩
+  have : Nonempty M := ⟨m0⟩
   obtain ⟨i, hi⟩ := in_every_group (w := (R m0).weights x) ((R m0).weights_nonneg x hx) hq
     (G := G) fun m => by rw [hR m0 m]; exact hG m
   obtain ⟨m, -, hm⟩ := exists_max_image univ (fun m => v m i) univ_nonempty
@@ -184,9 +184,9 @@ theorem small_quota_NEGATIVE (n : ℕ) {q : ℝ} (hq : q < 1 - 1 / ((n : ℝ) + 
   · have hne : k - j ≠ Fin.last (n + 1) := fun h => by
       refine (mem_erase.1 hj).1 ?_
       have h1 : k - j + 1 = 0 := by rw [h]; exact Fin.last_add_one _
-      have h2 : k + 1 - j = 0 := by rw [← h1]; ring
+      have h2 : k + 1 - j = 0 := by rw [add_sub_right_comm]; exact h1
       exact (sub_eq_zero.1 h2).symm
-    have h3 : k + 1 - j = k - j + 1 := by ring
+    have h3 : k + 1 - j = k - j + 1 := add_sub_right_comm k 1 j
     show (((k - j : Fin (n + 2)) : ℕ) : ℝ) < ((k + 1 - j : Fin (n + 2)) : ℕ)
     rw [h3, Fin.val_add_one_of_lt (Fin.lt_last_iff_ne_last.2 hne)]
     push_cast; linarith
@@ -362,7 +362,8 @@ theorem outcome_worth (hg : Within e x0 D u lbar k g)
         exact ⟨yl, fun _ => h1, h1.le, h2⟩
       · exact ⟨0, fun h' => absurd hl.symm (ne_of_gt h'), le_rfl, fun n =>
           mul_nonneg (hg.base.ℓ_nonneg j) (hw n).le⟩
-    exact worth_of_best hg.base hok h1 h2 (hj j) (outcome_return hg h) h3 (hv.pos j) (hv.best j)
+    exact worth_of_best hg.base hok h1 h2 (hj j)
+      (fun n => outcome_return (D := D) hg h n) h3 (hv.pos j) (hv.best j)
   choose v hv using key
   exact ⟨v, hv⟩
 
@@ -384,7 +385,7 @@ theorem charter_stands {M : Type*} [Fintype M] [Nonempty M] [DecidableEq St] [No
   refine ⟨fun m => has_outcome (hg m) hj hu hx0 hP hP1, fun c z a ho => ?_⟩
   choose v hv using fun m => outcome_worth (hg m) hj hu hP hP1 (ho m)
   obtain ⟨m0⟩ := ‹Nonempty M›
-  haveI : Nonempty M := ⟨m0⟩
+  have : Nonempty M := ⟨m0⟩
   exact ⟨v, hv, some_stands (hg m0).base.x0_nonneg (R := fun _ => R) (fun _ _ => rfl)
     (fun _ => hR) v⟩
 
@@ -404,7 +405,7 @@ theorem charter_keeps_itself {M : Type*} [Fintype M] [Nonempty M] {g : M → Cha
       ∃ m, ∀ m', ¬ BeatsBy (g m).rule D.x0 v m' m := by
   choose v hv using fun m => outcome_worth (hg m) hj hu hP hP1 (ho m)
   obtain ⟨m0⟩ := ‹Nonempty M›
-  haveI : Nonempty M := ⟨m0⟩
+  have : Nonempty M := ⟨m0⟩
   exact ⟨v, hv, some_stands (hg m0).base.x0_nonneg (R := fun m => (g m).rule) hw hq v⟩
 
 /-! ## People in proportion agree -/
@@ -448,7 +449,7 @@ theorem in_proportion_agree {M : Type*} [Fintype M] [Nonempty M] [Nonempty St] [
       ∃ m, (∀ m' j, v m' j ≤ v m j) ∧
         ∀ R : VotingRule I, 0 ≤ R.quota → ∀ m', ¬ BeatsBy R D.x0 v m' m := by
   obtain ⟨m0⟩ := ‹Nonempty M›
-  haveI : Nonempty M := ⟨m0⟩
+  have : Nonempty M := ⟨m0⟩
   have hℓ : ∀ j, 0 < D.ℓ j := fun j =>
     ((hg m0).base.able j).elim id fun h => lt_of_lt_of_eq h (hA.own j)
   choose v hv using fun m => outcome_worth (hg m) (fun j => Or.inl (hℓ j)) hu hP hP1 (ho m)
@@ -473,7 +474,8 @@ theorem in_proportion_agree {M : Type*} [Fintype M] [Nonempty M] [Nonempty St] [
     show _ * (D.ℓ j * C m n) ^ (1 - D.σ j) = _
     rw [Real.mul_rpow (hℓ j).le h1.le]; ring
   have hsame : ∀ m m' j, v m' i ≤ v m i → v m' j ≤ v m j := fun m m' j hle => by
-    have hs : ∀ j, 0 < D.σ j - 1 := fun j => by linarith [hσ j]
+    have hs : ∀ j, 0 < D.σ j - 1 := fun j =>
+      sub_pos.2 (hσ j)
     have hdiff : ∀ j', Tendsto (fun N => (D.σ j' - 1) / D.ℓ j' ^ (1 - D.σ j')
         * (valueTo e x0 P D u (g m) (c m) (z m) (a m) j' N
           - valueTo e x0 P D u (g m') (c m') (z m') (a m') j' N)) atTop
@@ -562,6 +564,8 @@ section Witness
 open CompleteLoopTreeRangeWitness (shock cutP)
 open CompleteLoopVoteTreeWitness (yearD yearD_base)
 open CompleteLoopAmend (Keeps)
+open CompleteLoopRepairLedger (tightRule canonical_tight)
+open CompleteLoopRepairTree (raiseRule)
 
 /-- Two households. The first has three quarters of the claims and a quarter of the labour,
 and the second the other way round. Yearly numbers. -/
@@ -643,8 +647,8 @@ theorem charter_witness :
         (ihl (root (St := Bool))) : ℝ) * (1 / 10000) := by
       have : 0 < levyAt shock canonicalInstitutionalState (threeCharters 0).levy
           (ihl (root (St := Bool))) := by
-        show 0 < if _ then 2 * adminCost canonicalInstitutionalState
-          else adminCost canonicalInstitutionalState
+        show 0 < tightRule canonicalInstitutionalState (ihl (root (St := Bool))) _
+        unfold tightRule raiseRule
         rw [canonical_tight.2]; split_ifs <;> norm_num
       exact mul_pos (by exact_mod_cast this) (by norm_num)
     refine (first_split (three_within 0) (by norm_num) hP hP1 (ho 0) (i := 0) ?_ hl).1
@@ -655,8 +659,8 @@ theorem charter_witness :
         (ihl (root (St := Bool))) : ℝ) * (1 / 10000) := by
       have : 0 < levyAt shock canonicalInstitutionalState (threeCharters 1).levy
           (ihl (root (St := Bool))) := by
-        show 0 < if _ then 2 * adminCost canonicalInstitutionalState
-          else adminCost canonicalInstitutionalState
+        show 0 < tightRule canonicalInstitutionalState (ihl (root (St := Bool))) _
+        unfold tightRule raiseRule
         rw [canonical_tight.2]; split_ifs <;> norm_num
       exact mul_pos (by exact_mod_cast this) (by norm_num)
     refine (first_split (three_within 1) (by norm_num) hP hP1 (ho 1) (i := 1) ?_ hl).2

@@ -92,7 +92,7 @@ noncomputable def billInf (hl : IHist St → List L) (e : L → Disturbance) (g 
     kap := fun n => if FinancingOpen (billAt e g x0 f (hl n)) then 1 else 0
     pr := fun n => histProb P (hl n) }
 
-omit [DecidableEq J] in
+omit [Fintype St] [DecidableEq J] in
 theorem billInf_full (hl : IHist St → List L) (e : L → Disturbance) (g : L → ℕ)
     (x0 : InstitutionalState) (f : LevyRule L) (P : List L → L → ℝ) (D : VData I κ J) (u c : ℝ) :
     (billInf hl e g x0 f P D u).full c = billOn (itree St) hl e g x0 f P D u fun _ => c := rfl
@@ -422,7 +422,7 @@ theorem lasting_hours_witness {dc : ℝ} (h0 : 0 ≤ dc) (h1 : dc < 1) :
     fourP 100 hv (canonical_tight.1.trans (Nat.le_add_right _ _)) (four_lasting 2) fourP_law.1
     fourP_law.2 (by rw [canonical_tight.2]; norm_num)
   refine ⟨m0, M, c, ch, z, a, _, h2, h5, hL, hB, hC, fun n => ⟨jumpY_levy n,
-    fun s hs s' hs' hss j => ((hL.node n).moves (jumpY_levy n) s hs s' hs' hss).2 j
+    fun s hs s' hs' hss j => ((hL.node n).moves (jumpY_levy (G := yearH) (y := ![3 / 4, 1 / 4]) (dc := dc) n) s hs s' hs' hss).2 j
       (by fin_cases j <;> norm_num [yearH])⟩, ?_⟩
   rw [(bill_open_iff hv _).2, (bill_open_iff hv _).2]
   decide

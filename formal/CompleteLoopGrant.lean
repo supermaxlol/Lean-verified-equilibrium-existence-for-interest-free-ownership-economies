@@ -157,7 +157,7 @@ theorem grant_base [Nonempty I] (b : GrantBase D lbar θ) : VoteBase (grantD D �
       tlo_le := b.tlo_le
       thi_le_one := b.thi_le_one
       cap_ok := b.grant_ok
-      wage_ok := by show _ < D.prod.ω + θ; linarith [b.wage_ok]
+      wage_ok := by show (1 - D.tlo) * lbar < D.prod.ω + θ; linarith [b.wage_ok]
       x0_nonneg := b.x0_nonneg
       able := fun j => Or.inl (hp j)
       x0_sum := b.x0_sum
@@ -198,6 +198,7 @@ theorem sold_at_par (m g use carry : ℝ) :
     (∃ sold, use = m + sold ∧ carry = g - sold) ↔ use + carry = m + g :=
   ⟨fun ⟨s, h1, h2⟩ => by rw [h1, h2]; ring, fun h => ⟨use - m, by ring, by linarith⟩⟩
 
+omit [DecidableEq I] in
 /-- **A right that can't be sold gives a floor (PROVED).** At any node, let `xj` be a household's part of
 all claims. Of the part `α` of output that claims earn, before the levy, `α - θ` goes to
 claims and `θ` to everybody alike. Then the household gets at least the part `θ / (α N)`. -/
@@ -252,7 +253,7 @@ theorem grant_no_last_date [Fintype St] [DecidableEq St] [Nonempty St] [Nonempty
     show 0 ≤ (_ - z n 2 * _) * yN _ plain z n + (rnN _ plain z n - iN _ plain z n)
       + (1 - D.P.δ) * kN _ plain z n
     linarith
-  exact ⟨_, mul_pos hy0 (Real.rpow_pos_of_pos (by linarith [b.β_lt_one j]) _),
+  exact ⟨_, mul_pos hy0 (Real.rpow_pos_of_pos (sub_pos.2 (b.β_lt_one j)) _),
     fun n => CompleteLoopOutcomes.even_floor hB hok h3.votes hr hy0 hy n⟩
 
 end Loop
@@ -358,7 +359,7 @@ theorem grant_witness : ∃ (c fl : ℝ) (z : Plan (IHist Unit)) (a : Fin 2 → 
       + (1 - idleD.P.δ) * kN _ plain z n
     linarith
   refine ⟨c, _, z, a, hv, rfl, rfl, mul_pos hy0 (Real.rpow_pos_of_pos
-      (by linarith [idleD_grant.β_lt_one 1] : (0 : ℝ) < 1 - idleW.P.β 1) (1 / (idleW.σ 1 - 1))),
+      (sub_pos.2 (idleD_grant.β_lt_one 1) : (0 : ℝ) < 1 - idleW.P.β 1) (1 / (idleW.σ 1 - 1))),
     fun t => CompleteLoopOutcomes.even_floor (W := idleW) b ho hv hr hy0 hy (at' t),
     fun n => h1.trans_le (h3 n).1, ?_⟩
   exact grant_eaten_NEGATIVE (W := idleW) idleD_grant rfl ho (fun _ => rfl) hv h1 h2 h3
