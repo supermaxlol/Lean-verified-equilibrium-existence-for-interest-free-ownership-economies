@@ -9,7 +9,7 @@ The latest release is v2.37. It holds the complete core and stages up to 2040, w
 modules and 21,811 audited declarations, all on the standard axioms only. The release notes are in
 [`docs/RELEASE_NOTES_2026-12-25_v2.37.md`](docs/RELEASE_NOTES_2026-12-25_v2.37.md). They also correct sentences in the
 notes of v2.36 that said too much. What is new in v2.37 is marked below. Main has gone on since and holds
-2,048 modules and 22,068 audited declarations.
+2,050 modules and 22,091 audited declarations.
 
 **In one sentence:** within a stated class of models, a computer has checked an interest-free
 competitive equilibrium for a two-date exchange economy, and many results about production,
@@ -130,13 +130,18 @@ last date. One of them joins named stocks, growth and families. The rest stand a
 - **A lot on the split** (`CompleteLoopLot`): under unanimity, a draw made once before the first date can pick the
   split of the levy, with the same bounds for every draw.
 
-**Rules that people choose, and who ends up owning (after v2.37, on main, not yet in a release).** Twelve files
+**Rules that people choose, and who ends up owning (after v2.37, on main, not yet in a release).** Fourteen files
 read from the core with no last date. Each has its limits in its header.
 
 - **The voting rule** (`CompleteLoopConstitution.charter_stands`): people make one choice, once, before the first
   date, from a finite list of `m` rules. If the first vote needs at least `1 - 1/m` to carry, some rule on the list is beaten by
-  no other. That bound on votes is Greenberg's and Nakamura's (1979). Changing the rule at a later
-  date is **not covered**.
+  no other. That bound on votes is Greenberg's and Nakamura's (1979). A vote held again
+  at a later date is **not covered**.
+- **A change that comes later** (`CompleteLoopRulePath.one_change_stands`): people vote once, in advance, on a dated change of the voting rule or the
+  ballot, and everybody foresees it. Both plans have an outcome and every household's worth is a finite number. The plan is kept: nobody can reopen the
+  vote. If people vote at each date instead, the choices can go round in a circle for some given worths. Whether the core itself brings such worths is **OPEN**.
+- **Sharing the risk of wages** (`CompleteLoopPool`): households pool a part of their wages, and vote once on how much. It moves parts of one wage
+  bill, so a fall in all wages can't be pooled away. Whether each would join by choice is **OPEN**.
 - **The levy, the reserve and hours** (`CompleteLoopHoursVoteLasting`, `CompleteLoopAmendSizeHours`,
   `CompleteLoopConstitutionHours`): the vote on the levy moves hours, also with jumps in cost that last, and the
   size of the levy and the reserve can be voted on. Voters who look at one date only always cut the reserve.
@@ -248,7 +253,7 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** Main has 2,048 Lean modules and 22,068 audited results (release v2.37 has 2,024 and
+- **Scale.** Main has 2,050 Lean modules and 22,091 audited results (release v2.37 has 2,024 and
   21,811), each resting only on
   the three standard axioms of mathematics. To our knowledge this is one of the largest
   machine-checked bodies of economic theory. Anyone can rebuild it from source.
@@ -306,7 +311,7 @@ Shariah ruling.
   No money is lost or created.
 - **The equilibrium path is unique** at every horizon and every issuance level, for any number of
   households with any patience profile (Stages 389, 392–394, 586).
-- **Every step is machine-checked.** Main has 2,048 Lean modules and 22,068 audited
+- **Every step is machine-checked.** Main has 2,050 Lean modules and 22,091 audited
   results.
   Each one uses only the three standard axioms of mathematics (`propext`, `Classical.choice`,
   `Quot.sound`).
