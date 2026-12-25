@@ -75,7 +75,7 @@ namespace FixedComputeOlderLoop
 open DatedJointExistence InstitutionalAccessControl EndogenousLoopClosure
   EndogenousLoopGaps
 
-variable {I κ J : Type*} [Fintype I] [Fintype κ] [Fintype J]
+variable {I κ J : Type*} [Fintype I] [Fintype κ] [Fintype J] [Nonempty I]
 
 /-- **Fixed compute capacity closes the older loop only on the knife
 edge, and there it closes (PROVED).** Necessity reuses
