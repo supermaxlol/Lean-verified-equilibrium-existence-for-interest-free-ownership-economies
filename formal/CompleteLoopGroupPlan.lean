@@ -54,7 +54,7 @@ open DatedJointExistence EndogenousLoopClosure CompleteLoopProduction
 
 universe u
 
-variable {Nd I κ J : Type*} [Fintype Nd] [Fintype I] [Fintype κ] [Fintype J]
+variable {Nd I κ J : Type*} [Fintype Nd] [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J]
   {V : VTree Nd I κ J} {ρ : Nd → ℝ → ℝ} {z : Plan Nd} {a : I → Nd → ℝ} {n : Nd}
 
 /-- **No group gains by planning together at the numbers in force
@@ -76,7 +76,7 @@ theorem group_transfer_sum {E : TreeEcon Nd I} {r : Nd → ℝ} {y : I → Nd �
     (hout : ∑ i ∈ G, b i n = ∑ i ∈ G, a i n) :
     ∑ i ∈ G, cN E r y i (b i) n = ∑ i ∈ G, cN E r y i (a i) n := by
   unfold cN
-  rw [sum_add_distrib, sum_add_distrib, sum_sub_distrib, sum_sub_distrib,
+  rw [sum_sub_distrib, sum_sub_distrib, sum_add_distrib, sum_add_distrib,
     ← mul_sum, ← mul_sum, hin, hout]
 
 /-- **A gap that shrinks by a fixed part at every date dies (PROVED).**
@@ -101,7 +101,7 @@ theorem gap_dies {d : ℕ → ℝ} {q : ℝ} (hq0 : 0 ≤ q) (hq1 : q < 1)
 /-- **NEGATIVE: a gap that need not shrink need not die (PROVED).** With
 `q = 1` the constant gap of one meets the condition and stays. -/
 theorem gap_stays_NEGATIVE :
-    (∀ t, (1 : ℝ) ≤ 1 * 1) ∧ ¬ Tendsto (fun _ : ℕ => (1 : ℝ)) atTop (𝓝 0) := by
+    (∀ t : ℕ, (1 : ℝ) ≤ 1 * 1) ∧ ¬ Tendsto (fun _ : ℕ => (1 : ℝ)) atTop (𝓝 0) := by
   refine ⟨fun t => by norm_num, ?_⟩
   rw [tendsto_const_nhds_iff]
   norm_num
