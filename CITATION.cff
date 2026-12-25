@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 title: "Lean-verified equilibrium existence for interest-free ownership economies"
-abstract: "Machine-checked Lean 4 and Mathlib results on ownership economies without an interest rate. The main result is an existence theorem from primitives. With no last date and uncertain shocks there is an equilibrium in which households plan without borrowing, claims add up to capital, people vote on who pays a levy and on new compute, a failed repair can close financing, and every use of output is named at every date. A second theorem covers a vote that also changes how many hours people work. Limits: the size of the levy follows a given rule, its cost and the number of failed repairs in a row are bounded, and an owner who never works must be impatient enough. Where the vote changes hours, everyone must be able to work and a rule caps the use of compute. Uniqueness is proved only for alike households in a special case. Existence without the rule on compute, uniqueness in general, and the long-run share of households that work are open. The older joint equilibrium capstones 1656, 1665, 1716, 1728, 1758, 1769 and 1781 remain PARTIAL. The examples are not fitted to data. Licence: MIT or Apache 2.0, at the reader's choice, except twelve files listed in LICENSE that are under Apache 2.0 only. 1995 modules, 21469 audited results."
+abstract: "Machine-checked Lean 4 and Mathlib results on ownership economies without an interest rate. The main result is an existence theorem from primitives. With no last date and uncertain shocks there is an equilibrium in which households plan without borrowing, claims add up to capital, people vote on who pays a levy and on new compute, a failed repair can close financing, and every use of output is named at every date. Each ballot changes one choice at one date, with later returns taken as given. A second theorem covers a vote that also changes how many hours people work. Limits: the size of the levy follows a given rule, its cost and the number of failed repairs in a row are bounded, and an owner who never works must be impatient enough. The first theorem takes the cost of work as given. When people choose their hours it is proved to be the real cost. Where the vote changes hours, a rule caps the use of compute. A counterexample economy has no equilibrium without that rule in which investment is paid from the rent and compute keeps its floor. Jumps in costs that last are covered when at most a fixed number come along each history, for the vote that leaves hours alone. The outcome is shown to be the only one in special cases, and in others there are many. The long-run share of households that work is open when risk is real. The older joint equilibrium capstones 1656, 1665, 1716, 1728, 1758, 1769 and 1781 remain PARTIAL. The examples are not fitted to data. Licence: MIT or Apache 2.0, at the reader's choice, except twelve files listed in LICENSE that are under Apache 2.0 only. 2024 modules, 21811 audited results."
 type: software
 authors:
   - family-names: Ahmed
@@ -32,8 +32,8 @@ identifiers:
     description: "Version 2.35"
 repository-code: "https://github.com/supermaxlol/Lean-verified-equilibrium-existence-for-interest-free-ownership-economies"
 license: MIT
-version: "2.36"
-date-released: 2026-12-24
+version: "2.37"
+date-released: 2026-12-25
 keywords:
   - Lean 4
   - formal verification
