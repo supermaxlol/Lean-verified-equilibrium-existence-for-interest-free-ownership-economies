@@ -2,7 +2,7 @@
 
 As of 25 December 2026. Release v2.37 (stages up to 2040 and the complete core) has
 2,024 Lean modules and 21,811 audited declarations. Main has gone on since: the retained
-manifest holds 2,035 modules and 21,906 audited declarations. Capstones
+manifest holds 2,036 modules and 21,914 audited declarations. Capstones
 remain PARTIAL and residual counts remain 0 closed-conditional, 2 NEGATIVE-bounded,
 10 PARTIAL survivors. Every audited declaration uses only the
 three standard axioms. The summary directly below was first written for v2.30 and is
@@ -43,7 +43,7 @@ Added in v2.37:
   `docs/OLDER_GAPS.csv` lists all 411 gaps: 69 settled, 179 in part with what is missing, 11 joined by later
   stages, and 152 that need data, law or a judgement.
 
-Added after v2.37, on main and not yet in a release. Ten files read more from the core's equilibrium with no
+Added after v2.37, on main and not yet in a release. Eleven files read more from the core's equilibrium with no
 last date. One of them joins named stocks, growth and families. The rest stand alone.
 
 - **Named stocks of capital** (`CoreSectors.sector_loop`): sectors use each other's goods, each has its own
@@ -52,6 +52,10 @@ last date. One of them joins named stocks, growth and families. The rest stand a
 - **Stocks that wear at unlike rates** (`CoreWear.wear_loop`): use wears a stock as well as age, so each stock has its
   own rate at every node, borne by its own holders. The part that comes with age is still one rate for all, and unlike
   rates of that part stay **OPEN**.
+- **A shock that damages one stock** (`CoreHits.hit_loop`): a shock may damage one stock of capital and leave
+  the others whole. It is mended the same date, out of that date's output, everybody who holds claims shares the
+  cost, and the vote on the split says how much falls on work. Damage is a bounded part of output. A stock that
+  is lost and not rebuilt, and holding one stock alone at its own price, stay **OPEN**.
 - **Growth** (`CoreGrowth.growing_loop`): skill and families grow at given steady rates, and capital passes
   every bound. Growth too fast for people's patience breaks it.
 - **Goods that differ** (`CoreGoods.goods_loop`): households may want different baskets.
@@ -137,7 +141,7 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** Main has 2,035 Lean modules and 21,906 audited results, each resting
+- **Scale.** Main has 2,036 Lean modules and 21,914 audited results, each resting
   only on the three standard axioms of mathematics. To our knowledge this is one of the
   largest machine-checked bodies of economic theory. Anyone can rebuild it from source.
 - **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always
