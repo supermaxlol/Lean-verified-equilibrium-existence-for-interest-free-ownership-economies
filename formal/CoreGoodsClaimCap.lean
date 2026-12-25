@@ -67,10 +67,12 @@ open Finset CoreGoods
 
 variable {G I : Type*} [Fintype G] [DecidableEq G] {N : Goods G I} (r : GoodsReg N)
 
+include r in
 /-- What a good is worth in the basket of capital is not negative. -/
 theorem cap_worth_nonneg (g : G) : 0 ≤ price N g * N.cap g :=
   mul_nonneg (price_pos r g).le (r.cap_nonneg g)
 
+include r in
 /-- **The cap on how far tastes can lean (PROVED).** Under `GoodsReg`, `Mix s N`
 holds if and only if `s` is at most each household's taste for each good over
 that good's worth in the basket of capital, wherever that worth is not zero. -/
@@ -88,6 +90,7 @@ theorem mix_iff_cap {s : ℝ} :
     · rw [← le_div_iff₀ ((cap_worth_nonneg r g).lt_of_ne' hne)]
       exact h j g hne
 
+include r in
 /-- **No feasible lean passes one (PROVED).** With a household present, `Mix`
 and `GoodsReg` give `s ≤ 1`: the parts asked for add up to `s` times the worth
 of the basket of capital, and the tastes they are asked from add up to one. -/
@@ -98,15 +101,18 @@ theorem mix_le_one [Nonempty I] {s : ℝ} (h : Mix s N) : s ≤ 1 := by
   rw [← mul_sum, r.cap_one, mul_one, r.θ_sum] at hsum
   exact hsum
 
+include r in
 /-- **A smaller lean stands wherever a larger one does (PROVED).** -/
 theorem mix_mono {s t : ℝ} (hts : t ≤ s) (h : Mix s N) : Mix t N :=
   fun j g => (mul_le_mul_of_nonneg_right hts (cap_worth_nonneg r g)).trans (h j g)
 
+include r in
 /-- **Every nonpositive lean stands (PROVED).** -/
 theorem mix_of_nonpos {s : ℝ} (hs : s ≤ 0) : Mix s N :=
   fun j g => (mul_nonpos_of_nonpos_of_nonneg hs (cap_worth_nonneg r g)).trans
     (r.θ_nonneg j g)
 
+include r in
 /-- **NEGATIVE: a lean above one cannot stand (PROVED).** -/
 theorem mix_gt_one_NEGATIVE [Nonempty I] {s : ℝ} (hs : 1 < s) : ¬ Mix s N :=
   fun h => not_lt_of_ge (mix_le_one r h) hs
