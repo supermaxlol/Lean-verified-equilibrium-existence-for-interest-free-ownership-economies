@@ -118,7 +118,7 @@ the best proportions stays exactly where it started, for ever. -/
 theorem no_wear_NEGATIVE
     (hx : ∀ t g, x (t + 1) g = (1 - 0) * x t g + pK N g * I t)
     (hK : ∀ t, K (t + 1) = (1 - 0) * K t + I t)
-    (hI : ∀ t, I t = 0) (t : ℕ) (g : G) :
+    (_hI : ∀ t, I t = 0) (t : ℕ) (g : G) :
     x t g - pK N g * K t = x 0 g - pK N g * K 0 := by
   rw [deviation hx hK t g]
   simp
@@ -133,7 +133,9 @@ theorem proportional_NEGATIVE
   induction t with
   | zero => rfl
   | succ t ih =>
-    rw [hx t g, mul_div_assoc, div_self (hK (t + 1)), one_mul]
+    have he : (K (t + 1) / K t * x t g) / K (t + 1) = x t g / K t := by
+      field_simp [hK t, hK (t + 1)]
+    rw [hx t g, he]
     exact ih
 
 /-- **Witness (PROVED).** On `CoreSectors.twoN` the best stocks are two
@@ -167,14 +169,15 @@ theorem wrong_witness :
         + (1 - (9 / 10 : ℝ) ^ t) * (pK twoN 0 * 2) - pK twoN 0 * 2
       = -(1 / 3) * (9 / 10 : ℝ) ^ t
     rw [hp]
-    norm_num
+    norm_num [Matrix.cons_val_zero]
     ring
   · intro t
     have hp : ∑ g, pK twoN g = 1 := (parts twoN_reg twoN_pos).2.2.2.1
     show ∑ g, ((9 / 10 : ℝ) ^ t * ![1, 1] g
         + (1 - (9 / 10 : ℝ) ^ t) * (pK twoN g * 2)) = 2
-    rw [sum_add_distrib, ← mul_sum, ← mul_sum]
-    norm_num [Fin.sum_univ_two, hp]
+    have h1 : ∑ g, ![1, 1] g = 2 := by norm_num [Fin.sum_univ_two]
+    have h2 : ∑ g, pK twoN g * 2 = 2 := by rw [← sum_mul, hp]; norm_num
+    rw [sum_add_distrib, ← mul_sum, ← mul_sum, h1, h2]
     ring
   · have hp : pK twoN 0 = 2 / 3 := twoN_parts.2.2.2.1
     show (9 / 10 : ℝ) ^ 0 * ![1, 1] 0
