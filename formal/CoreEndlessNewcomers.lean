@@ -56,7 +56,7 @@ open CoreNewcomers (Joins)
 
 universe u
 
-variable {S : Type u} {I κ J : Type*} [Fintype I] [DecidableEq I]
+variable {S : Type u} {I κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J]
 variable {W : VInf S I κ J} {A : I → IHist S → Prop} {lab : I → IHist S → ℝ}
 
 /-- **How many people with a labour floor can be there (PROVED).** If `G` is a
