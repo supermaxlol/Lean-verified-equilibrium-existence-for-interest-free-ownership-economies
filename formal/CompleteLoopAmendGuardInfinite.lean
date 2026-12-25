@@ -77,11 +77,11 @@ theorem raise_never_gains_inf (hA : W.Alloc c z a) (hσ : ∀ j, 1 < W.σ j)
     unfold valN dsum
     refine sum_le_sum fun t _ => sum_le_sum fun h _ => ?_
     refine mul_le_mul_of_nonneg_left ?_ (hπ j ⟨t, h⟩)
-    show (W.at c z y').u j (cnsA (W.at c z y') 0 j b ⟨t, h⟩)
-      ≤ (W.at c z (W.y c z)).u j (cnsA (W.at c z (W.y c z)) 0 j b ⟨t, h⟩)
-    rw [show cnsA (W.at c z y') 0 j b ⟨t, h⟩
+    show (W.at c z y').u j (CompleteLoopTree.cnsA (W.at c z y') 0 j b ⟨t, h⟩)
+      ≤ (W.at c z (W.y c z)).u j (CompleteLoopTree.cnsA (W.at c z (W.y c z)) 0 j b ⟨t, h⟩)
+    rw [show CompleteLoopTree.cnsA (W.at c z y') 0 j b ⟨t, h⟩
         = cN (W.house c) (W.r c z) y' j b ⟨t, h⟩ from rfl,
-      show cnsA (W.at c z (W.y c z)) 0 j b ⟨t, h⟩
+      show CompleteLoopTree.cnsA (W.at c z (W.y c z)) 0 j b ⟨t, h⟩
         = cN (W.house c) (W.r c z) (W.y c z) j b ⟨t, h⟩ from rfl]
     show crraE (W.σ j) _ ≤ crraE (W.σ j) _
     rw [crraE_eq (hbp ⟨t, h⟩), crraE_eq (hpos ⟨t, h⟩)]
