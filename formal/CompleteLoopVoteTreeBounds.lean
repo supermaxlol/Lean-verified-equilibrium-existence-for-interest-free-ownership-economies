@@ -23,9 +23,12 @@ row, and not on how many dates the tree has.
 - `node_bounds` (**PROVED**): in any vote equilibrium in the band, bounds on
   capital, capacity, returns, incomes, consumption net of the cost of work, and
   claims, at every node.
-- `votes_consumption_floor` (**PROVED**): existence as in `votes_on_every_tree`,
-  with these bounds for every vote equilibrium in the band. `ballot_consumption_floor`:
-  one set of constants for every ballot inside the economy's own.
+- `votes_consumption_floor` (**PROVED**): existence as in `votes_on_every_tree`, for
+  trees meeting `TreeOK` with root chances adding to at most one, with these bounds
+  for every vote equilibrium in the band. `ballot_consumption_floor`: one set of
+  constants for every narrower ballot `[lo, hi]` with `tlo ≤ lo ≤ hi ≤ thi`, on such
+  trees for the changed data. The positive income floor is stated for households
+  with labour.
 - `reach_root` (**PROVED**): a tree of shocks has one first node, of chance one.
 - `year_bounds_witness` (**PROVED**): one set of bounds serves the yearly
   economy of `CompleteLoopVoteTreeWitness` on trees of every length.

@@ -20,13 +20,13 @@ plans are `VInf.Alloc`; the ballots use the original `ySplit` and `yInv`.
 
 ## Results
 
-- PROVED `vote_equilibrium_no_last_date`: from `VoteBase` (no tree, no range)
-  and an infinite tree with levies at most `lbar`, at most `k` closures in a
-  row and positive chances that add up (`InfOK`), there is a vote equilibrium
-  with no last date. Capital stays in `[m0, M]` and capacity carried out in
-  `[cT, ch]` at every node.
-  Each household has some labour, or starts with some claims and has
-  `β (1 - δ) ^ (1 - σ) < 1`. So an owner may never work.
+- PROVED `vote_equilibrium_no_last_date`: from `VoteBase` (no tree, no range),
+  `InfOK` (levies from zero to `lbar`, financing open or closed with at most `k`
+  closures in a row, and positive chances that are one at the root and add up), and
+  `hj`, there is a vote equilibrium with no last date. Capital stays in `[m0, M]`
+  and capacity carried out in `[cT, ch]` at every node. Each household has some
+  labour, or has `β (1 - δ) ^ (1 - σ) < 1` and, by `VoteBase`, starts with some
+  claims. So an owner may never work.
 - PROVED `no_last_date_witness`: the year economy on the infinite line of
   dates meets the conditions.
 - PROVED `owner_no_last_date_witness`: the year economy with chosen hours in
@@ -38,7 +38,8 @@ plans are `VInf.Alloc`; the ballots use the original `ySplit` and `yInv`.
   first. `Bands` says that one band for capital and one floor on capacity serve every
   tree with levies at most `lbar` and at most `k` closures in a row. They do not
   depend on the levies, so one band serves many levy rules. PROVED `bands_ballot`: one
-  set serves every ballot on the split inside the economy's own, too.
+  set serves every narrower ballot `[lo, hi]` with `tlo ≤ lo ≤ hi ≤ thi`, as `Bands`
+  for the changed data. It does not by itself choose a tree or an equilibrium.
 - Labour, the ballot's limits and the voting rule may differ by node, within
   `CompleteLoopVoteTree.NodeData`. `VInf.Plain` names the case where they do not.
 - The steps, each PROVED:
