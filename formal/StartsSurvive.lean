@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Author: Shehzad Ahmed
 -/
 import ViabilityForever
+import CompleteLoopOutOfOrder
 
 /-!
 # Which starts survive, with the proof checked
@@ -15,7 +16,11 @@ as cumulative conditions), `reserve_criterion` (the exact reserve),
 non-negative goods stock and reserve covering every prefix deficit;
 empty when deficits are unbounded), and `deficit_boundary_cases`
 (summable deficits succeed at reserve exactly `2`, harmonic
-deficits defeat every finite reserve).
+deficits defeat every finite reserve). In the vote core itself,
+`CompleteLoopOutOfOrder.survives_iff` already says which
+institutional starts survive when shocks take no money and raise
+no cost: cap above the cost of administration, or cap equal to it
+with a full stock at the start.
 
 This module is only the start-by-start reading of those results,
 checked on named starts. A start survives when it lies in the
@@ -24,8 +29,11 @@ infinite kernel. Exact reuse, applied in proofs:
 `reserve_criterion` and `deficit_boundary_cases`.
 
 **Status: PARTIAL.** The dated net flow `f` and the floor `B` are
-supplied. Which starts of the vote core survive, with the flow
-derived from its equilibrium, is not claimed and remains OPEN.
+supplied, and the core reading is the landed `survives_iff` under
+its no-money-no-cost shocks. Which starts survive when shocks
+take the stock or raise the cost again and again, with the flow
+derived from the core equilibrium, is not claimed and remains
+OPEN.
 -/
 
 namespace StartsSurvive
@@ -128,6 +136,71 @@ theorem below_floor_NEGATIVE :
   rintro ⟨h, -, -⟩
   norm_num at h
 
+/-- **The core reading, reused.** Which institutional starts
+survive in the vote core, when shocks take no money and raise no
+cost (`CompleteLoopOutOfOrder.survives_iff`, applied): some levy
+rule under the cap `L` has the institution in order from some date
+on for good exactly when the cap is above the cost of
+administration, or equal to it with a full stock at the start.
+Nothing else about the start counts. -/
+theorem core_start_survives_iff {St : Type*} [Nonempty St]
+    {e : St → InstitutionalAccessControl.Disturbance}
+    {x0 y : InstitutionalAccessControl.InstitutionalState}
+    (hx0 : InstitutionalAccessControl.InstitutionalViability x0)
+    (hy : CompleteLoopRepairRisk.SameCharter x0 y)
+    (hs : ∀ s, e s ≠ InstitutionalAccessControl.Disturbance.budgetCut ∧
+      e s ≠ InstitutionalAccessControl.Disturbance.costSurge)
+    (L : ℕ) :
+    (∃ g : CompleteLoopRepairRisk.LevyRule St,
+      (∀ h x, g h x ≤ L) ∧
+      ∃ T, ∀ h : List St, T < h.length →
+        InstitutionalAccessControl.InstitutionalViability
+          (CompleteLoopOutOfOrder.startAt e x0 y g h)) ↔
+    InstitutionalAccessControl.adminCost y < L ∨
+      (InstitutionalAccessControl.adminCost y = L ∧
+        InstitutionalAccessControl.adminCost y ≤ y.budget) :=
+  CompleteLoopOutOfOrder.survives_iff hx0 hy hs L
+
+/-- A cap above the cost of administration is enough, whatever
+the stock at the start. -/
+theorem core_start_cap_above_cost_survives {St : Type*} [Nonempty St]
+    {e : St → InstitutionalAccessControl.Disturbance}
+    {x0 y : InstitutionalAccessControl.InstitutionalState}
+    (hx0 : InstitutionalAccessControl.InstitutionalViability x0)
+    (hy : CompleteLoopRepairRisk.SameCharter x0 y)
+    (hs : ∀ s, e s ≠ InstitutionalAccessControl.Disturbance.budgetCut ∧
+      e s ≠ InstitutionalAccessControl.Disturbance.costSurge)
+    {L : ℕ} (hL : InstitutionalAccessControl.adminCost y < L) :
+    ∃ g : CompleteLoopRepairRisk.LevyRule St,
+      (∀ h x, g h x ≤ L) ∧
+      ∃ T, ∀ h : List St, T < h.length →
+        InstitutionalAccessControl.InstitutionalViability
+          (CompleteLoopOutOfOrder.startAt e x0 y g h) :=
+  (core_start_survives_iff hx0 hy hs L).2 (Or.inl hL)
+
+/-- NEGATIVE at the boundary: cap equal to the cost and a stock
+below the cost at the start. No levy rule under the cap brings
+the institution in order for good. -/
+theorem core_start_cap_eq_cost_short_NEGATIVE {St : Type*}
+    [Nonempty St]
+    {e : St → InstitutionalAccessControl.Disturbance}
+    {x0 y : InstitutionalAccessControl.InstitutionalState}
+    (hx0 : InstitutionalAccessControl.InstitutionalViability x0)
+    (hy : CompleteLoopRepairRisk.SameCharter x0 y)
+    (hs : ∀ s, e s ≠ InstitutionalAccessControl.Disturbance.budgetCut ∧
+      e s ≠ InstitutionalAccessControl.Disturbance.costSurge)
+    {L : ℕ} (hL : InstitutionalAccessControl.adminCost y = L)
+    (hshort : y.budget < InstitutionalAccessControl.adminCost y) :
+    ¬ ∃ g : CompleteLoopRepairRisk.LevyRule St,
+      (∀ h x, g h x ≤ L) ∧
+      ∃ T, ∀ h : List St, T < h.length →
+        InstitutionalAccessControl.InstitutionalViability
+          (CompleteLoopOutOfOrder.startAt e x0 y g h) := by
+  intro h
+  rcases (core_start_survives_iff hx0 hy hs L).1 h with h1 | ⟨-, h2⟩
+  · omega
+  · omega
+
 end StartsSurvive
 
 #print axioms StartsSurvive.survives_iff
@@ -138,3 +211,5 @@ end StartsSurvive
 #print axioms StartsSurvive.witness_survives
 #print axioms StartsSurvive.reserve_one_NEGATIVE
 #print axioms StartsSurvive.below_floor_NEGATIVE
+#print axioms StartsSurvive.core_start_survives_iff
+#print axioms StartsSurvive.core_start_cap_eq_cost_short_NEGATIVE
