@@ -23,6 +23,7 @@ before the first date, and everybody foresees what each plan brings.
 - `mix_allowed`: a plan that names allowed terms at every node gives data by node as the core allows. So any change at any node is allowed.
 - `plan_outcomes`: every plan has an outcome, the complete loop with no last date.
 - `outcome_worth`: in every such outcome each household's worth is a finite number.
+- `options_stand`: the same vote on any finite list of economies of the core, whatever they differ in.
 - `plan_stands`: with `p` plans on the table and a first vote whose quota is at least `1 - 1 / p`, some plan is beaten by no other. For
   a long list that is close to unanimity.
 - `all_plans_stand`: the same for the list of all plans on the first `N` dates, where the terms in force at date `N` stay for good.
@@ -135,25 +136,42 @@ theorem placed_ok (hu : 0 ≤ u) (hP : ∀ h s, 0 < P h s) (hP1 : ∀ h, ∑ s, 
   have hok := onTree_ok (D := D) hu hP hP1 hlev hrow
   exact ⟨hok.lam_nonneg, hok.lam_le, hok.open_or, hok.rows, hok.pr_pos, hok.pr_root, hok.pr_sum⟩
 
-/-- **Worths are finite numbers (PROVED).** For data by node, in every outcome. -/
-theorem outcome_worth {W : VInf St I κ J} (b : VoteBase W.toVData lbar) (h : InfOK W lbar k)
+/-- **Worths are finite numbers (PROVED).** For any economy of the core with data by node, in any vote equilibrium whose links hold at every node and whose
+capital and capacity stay above a floor. -/
+theorem worth_exists {W : VInf St I κ J} (b : VoteBase W.toVData lbar) (h : InfOK W lbar k)
     (hj : ∀ j, 0 < W.ℓ j ∨ W.P.β j * (1 - W.P.δ) ^ (1 - W.σ j) < 1) {c : ℝ} {z : Plan (IHist St)}
-    {a : I → IHist St → ℝ} (ho : Outcome e x0 f P u W c z a) : ∃ v, IsWorth W c z a v := by
-  have hv := ho.loop.votes
-  obtain ⟨m0, hm, hB⟩ := ho.capital
+    {a : I → IHist St → ℝ} (hv : W.VoteEq c z a) (hl : ∀ n, NodeLinks (W.full c) z a n) (hc : 0 < c)
+    {m0 : ℝ} (hm : 0 < m0) (hB : ∀ n, m0 ≤ z n 0) (hC : ∀ n, c ≤ z n 1) : ∃ v, IsWorth W c z a v := by
   have key : ∀ j, ∃ v, Tendsto (valN (W.at c z (W.y c z)) 0 j (a j)) atTop (𝓝 v) := fun j => by
-    have hw : ∀ n, 0 < wgN (W.full c) plain z n := fun n =>
-      ((ho.loop.chain n).1 : NodeLinks (W.full c) z a n).covers.2
+    have hw : ∀ n, 0 < wgN (W.full c) plain z n := fun n => (hl n).covers.2
     obtain ⟨yl, h1, h2, h3⟩ : ∃ yl : ℝ, (0 < W.ℓ j → 0 < yl) ∧ 0 ≤ yl ∧ ∀ n, yl ≤ W.y c z j n := by
       rcases (b.ℓ_nonneg j).lt_or_eq with hl | hl
-      · obtain ⟨yl, h1, h2⟩ := CompleteLoopAmendForever.income_floor b h hm ho.floor hv.split_mem hB ho.compute j hl
+      · obtain ⟨yl, h1, h2⟩ := CompleteLoopAmendForever.income_floor b h hm hc hv.split_mem hB hC j hl
         exact ⟨yl, fun _ => h1, h1.le, h2⟩
       · refine ⟨0, fun h' => absurd hl.symm (ne_of_gt h'), le_rfl, fun n => mul_nonneg ?_ (hw n).le⟩
         exact (mul_nonneg W.keep.lq_pos.le (b.ℓ_nonneg j)).trans (W.keep.lab_low j n)
     exact worth_of_best b h h1 h2 (hj j)
-      (fun n => CompleteLoopGroupExit.return_left b (ho.loop.chain n).1) h3 (hv.pos j) (hv.best j)
+      (fun n => CompleteLoopGroupExit.return_left b (hl n)) h3 (hv.pos j) (hv.best j)
   choose v hv' using key
   exact ⟨v, hv'⟩
+
+/-- **In every outcome each household has a worth (PROVED).** -/
+theorem outcome_worth {W : VInf St I κ J} (b : VoteBase W.toVData lbar) (h : InfOK W lbar k)
+    (hj : ∀ j, 0 < W.ℓ j ∨ W.P.β j * (1 - W.P.δ) ^ (1 - W.σ j) < 1) {c : ℝ} {z : Plan (IHist St)}
+    {a : I → IHist St → ℝ} (ho : Outcome e x0 f P u W c z a) : ∃ v, IsWorth W c z a v :=
+  let ⟨_, hm, hB⟩ := ho.capital
+  worth_exists b h hj ho.loop.votes (fun n => (ho.loop.chain n).1) ho.floor hm hB ho.compute
+
+/-- **One of finitely many economies stands (PROVED).** People choose between `p` economies `W q` of the core, once, before the first date. They may differ in anything that
+the core lets differ. With an outcome picked for each, some option is beaten by no other when the quota is at least `1 - 1 / p`. Votes are counted
+at the shares `x`. -/
+theorem options_stand {Q : Type*} [Fintype Q] [Nonempty Q] {W : Q → VInf St I κ J} (b : ∀ q, VoteBase (W q).toVData lbar)
+    (h : ∀ q, InfOK (W q) lbar k) (hj : ∀ q j, 0 < (W q).ℓ j ∨ (W q).P.β j * (1 - (W q).P.δ) ^ (1 - (W q).σ j) < 1)
+    {R : VotingRule I} (hR : 1 - 1 / (Fintype.card Q : ℝ) ≤ R.quota) {x : I → ℝ} (hx : ∀ j, 0 ≤ x j)
+    {c : Q → ℝ} {z : Q → Plan (IHist St)} {a : Q → I → IHist St → ℝ} (ho : ∀ q, Outcome e x0 f P u (W q) (c q) (z q) (a q)) :
+    ∃ v : Q → I → ℝ, (∀ q, IsWorth (W q) (c q) (z q) (a q) (v q)) ∧ ∃ q, ∀ q', ¬ BeatsBy R x v q' q := by
+  choose v hv using fun q => outcome_worth (b q) (h q) (hj q) (ho q)
+  exact ⟨v, hv, some_stands hx (R := fun _ => R) (fun _ _ => rfl) (fun _ => hR) v⟩
 
 /-! ## The vote on plans -/
 
@@ -194,10 +212,9 @@ theorem plan_stands [DecidableEq St] [Nonempty St] [Nonempty I] {Q : Type*} [Fin
       (∀ π, Outcome e x0 f P u (under e x0 f P D u hg hN (σ π)) (c π) (z π) (a π)) →
       ∃ v : Q → I → ℝ, (∀ π, IsWorth (under e x0 f P D u hg hN (σ π)) (c π) (z π) (a π) (v π)) ∧
         ∃ π, ∀ π', ¬ BeatsBy R D.x0 v π' π := by
-  refine ⟨fun π => plan_outcomes b hj hu hx0 hP hP1 hlev hrow hg hN (σ π), fun c z a ho => ?_⟩
-  choose v hv using fun π => outcome_worth (W := under e x0 f P D u hg hN (σ π)) b
-    (placed_ok hu hP hP1 hlev hrow (mix_allowed hg hN (σ π))) hj (ho π)
-  exact ⟨v, hv, some_stands b.x0_nonneg (R := fun _ => R) (fun _ _ => rfl) (fun _ => hR) v⟩
+  exact ⟨fun π => plan_outcomes b hj hu hx0 hP hP1 hlev hrow hg hN (σ π), fun c z a ho =>
+    options_stand (W := fun π => under e x0 f P D u hg hN (σ π)) (fun _ => b)
+      (fun π => placed_ok hu hP hP1 hlev hrow (mix_allowed hg hN (σ π))) (fun _ => hj) hR b.x0_nonneg ho⟩
 
 /-- **One change of the rules (PROVED).** `σ0` is the plan in force and `σ1` changes it in a given way, for example from a date on. A quota of
 one half is enough: with any outcome picked for each, one of the two is not beaten by the other. -/
@@ -339,7 +356,9 @@ end CompleteLoopRulePath
 
 #print axioms CompleteLoopRulePath.mix_allowed
 #print axioms CompleteLoopRulePath.placed_ok
+#print axioms CompleteLoopRulePath.worth_exists
 #print axioms CompleteLoopRulePath.outcome_worth
+#print axioms CompleteLoopRulePath.options_stand
 #print axioms CompleteLoopRulePath.plan_outcomes
 #print axioms CompleteLoopRulePath.plan_stands
 #print axioms CompleteLoopRulePath.one_change_stands
