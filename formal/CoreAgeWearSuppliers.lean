@@ -320,7 +320,6 @@ theorem toFinal_value (hl : ∀ g, 0 < lam N g) (n : Nd) (h : G) :
         * gross (worn N ν) (kN V plain z n) V.P.Lbar (used V z n) h)
     = N.θ h * yN V plain z n
   field_simp [hlam, hgross]
-  ring
 
 /-- **Holder payments for one stock add up to its extra mending
 (PROVED)**, by claim share, from `SectorNode.owned` of the worn network. -/
