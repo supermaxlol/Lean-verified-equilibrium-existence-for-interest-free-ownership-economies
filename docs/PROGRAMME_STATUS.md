@@ -2,7 +2,7 @@
 
 As of 25 December 2026. Release v2.37 (stages up to 2040 and the complete core) has
 2,024 Lean modules and 21,811 audited declarations. Main has gone on since: the retained
-manifest holds 2,053 modules and 22,124 audited declarations. Capstones
+manifest holds 2,054 modules and 22,134 audited declarations. Capstones
 remain PARTIAL and residual counts remain 0 closed-conditional, 2 NEGATIVE-bounded,
 10 PARTIAL survivors. Every audited declaration uses only the
 three standard axioms. The summary directly below was first written for v2.30 and is
@@ -60,8 +60,12 @@ last date. One of them joins named stocks, growth and families. The rest stand a
   their own stock's damage alone, claims on the stocks need unlike prices. For people alike in proportion there is
   one price for each, the parts of a claim on the whole cost one unit together, the stock that is hit less is
   dearer, and nobody gains by holding the parts unlike. One unit for every part is not a price
-  (`one_price_NEGATIVE`). Nobody trades in the end. Trade between people who differ, and capital that can't be
-  moved or turned back, stay **OPEN**.
+  (`one_price_NEGATIVE`). Nobody trades in the end. Trade between people who differ stays **OPEN**.
+- **What an old claim costs where nothing new can be built** (`CorePriceWhenShut.market`): where financing is shut, goods
+  can't be turned into claims. If old claims may be traded there, one costs one unit or more. It costs more where people
+  would hold more than wear leaves them, and a price above one tomorrow is part of the price today. For people alike in
+  proportion there is one price, and nobody trades in the end. At a price of one everybody wants more
+  (`one_when_shut_NEGATIVE`). A price below one needs capital that can't be turned back into goods. That stays **OPEN**.
 - **Firms that enter, leave and fail** (`CoreFirmLives.firm_loop`): each sector has many firms, and they come
   and go. One equilibrium serves every history of firms with the same damage to the sectors, because returns to
   scale are constant and all firms that are there use one best technique. A firm fails when a shock damages it
@@ -193,7 +197,7 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** Main has 2,053 Lean modules and 22,124 audited results, each resting
+- **Scale.** Main has 2,054 Lean modules and 22,134 audited results, each resting
   only on the three standard axioms of mathematics. To our knowledge this is one of the
   largest machine-checked bodies of economic theory. Anyone can rebuild it from source.
 - **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always

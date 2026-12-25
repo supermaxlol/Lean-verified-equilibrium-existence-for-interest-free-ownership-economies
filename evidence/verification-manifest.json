@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 2053,
-  "audited_endpoints": 22124,
+  "module_count": 2054,
+  "audited_endpoints": 22134,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -45628,7 +45628,7 @@
       "stage": "CORE",
       "title": "What a claim on one sector's stock is worth against a claim on another's",
       "source": "formal/CorePartPrices.lean",
-      "source_sha256": "408e8051d6ffb1f317f79f7f5da5d5437d61242f89d1287c232e4f54847c1740",
+      "source_sha256": "9762309eb59f1c92f23136046b4108348002746d5731f7c209ba3a3a8253a5ae",
       "audit_log": "evidence/axioms/CorePartPrices.txt",
       "audit_log_sha256": "891f6df54c2574e55cc9b21e907e2c60d5a0e5d643566ba73b1d477539da4a50",
       "audited_declarations": [
@@ -45642,6 +45642,26 @@
         "CorePartPrices.one_price_NEGATIVE",
         "CorePartPrices.alikeD_base",
         "CorePartPrices.part_witness"
+      ]
+    },
+    "CorePriceWhenShut": {
+      "stage": "CORE",
+      "title": "The price of an old claim where nothing new can be built",
+      "source": "formal/CorePriceWhenShut.lean",
+      "source_sha256": "d6fa40c32ec88710bfbc5672126ebc7b887036b8eb3153b530c558430858464a",
+      "audit_log": "evidence/axioms/CorePriceWhenShut.txt",
+      "audit_log_sha256": "845824120d557301cda2dbe1be4b5cf8e97d9d88e4a457eb3086035a7964be23",
+      "audited_declarations": [
+        "CorePriceWhenShut.claim_fix",
+        "CorePriceWhenShut.price_is_mean",
+        "CorePriceWhenShut.trade_best",
+        "CorePriceWhenShut.same_price",
+        "CorePriceWhenShut.market",
+        "CorePriceWhenShut.dear_when_short",
+        "CorePriceWhenShut.one_when_shut_NEGATIVE",
+        "CorePriceWhenShut.poorD_base",
+        "CorePriceWhenShut.poor_ok",
+        "CorePriceWhenShut.shut_witness"
       ]
     }
   },

@@ -56,8 +56,8 @@ bears its own stock's damage alone and nothing of the others' (`partRet`). Nobod
   labour. People who differ would trade risk with each other, and that changes the core. **OPEN**.
 - Financing is open at every node.
 - A price holds for one date ahead. At the start of the next date a unit of any stock is worth one unit of the
-  good again, because capital moves freely. Capital that can't be moved or turned back, where a gain on a
-  claim lasts, is **OPEN**.
+  good again, because capital moves freely. Where financing is shut a gain on a claim lasts
+  (`CorePriceWhenShut`). Capital that can't be turned back into goods is **OPEN**.
 - Unlike wear with age stays **OPEN**. The damage is data, as in `CoreHits`.
 -/
 
