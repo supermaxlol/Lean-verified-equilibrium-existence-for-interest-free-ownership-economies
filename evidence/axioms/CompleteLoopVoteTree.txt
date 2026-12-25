@@ -65,3 +65,6 @@
 'CompleteLoopVoteTree.spN_plain' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopVoteTree.voteEq_hold_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopVoteTree.vote_equilibrium_on_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopVoteTree.nodeData_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopVoteTree.VTree.wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopVoteTree.mix_keep' depends on axioms: [propext, Classical.choice, Quot.sound]

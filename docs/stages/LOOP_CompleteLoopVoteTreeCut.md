@@ -21,3 +21,6 @@ Limits. The gain bound needs financing open or closed where income rises (`gain_
 household has some labour, or starts with some claims and has `β (1 - δ)^(1 - σ) < 1`. The condition uses the worst
 return, so it is stronger than it has to be. It can't be dropped
 (`CompleteLoopPatientOwner.patient_owner_NEGATIVE`).
+
+Labour, the limits of the ballot and the voting rule may differ from node to node, within `NodeData`. When they are
+not named, they are the same everywhere (`nodeData_same`).

@@ -169,6 +169,17 @@ def permTree (V : VTree Nd I κ J) (σ : Equiv.Perm I) : VTree Nd I κ J where
   kap := V.kap
   pr := V.pr
   cl := V.cl
+  lq := V.lq
+  lab := fun j => V.lab (σ j)
+  lo := V.lo
+  hi := V.hi
+  rl := V.rl
+  keep :=
+    { V.keep with
+      lab_low := fun j => V.keep.lab_low (σ j)
+      lab_sum := fun h n => (Equiv.sum_comp σ fun j => V.lab j n).trans
+        (V.keep.lab_sum ((Equiv.sum_comp σ V.ℓ).symm.trans h) n)
+      lab_shut := fun j => V.keep.lab_shut (σ j) }
 
 theorem kN_perm (ρ : Nd → ℝ → ℝ) (z : Plan Nd) (n : Nd) :
     kN (permTree V σ) ρ z n = kN V ρ z n := rfl

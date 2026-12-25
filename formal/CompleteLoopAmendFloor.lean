@@ -110,9 +110,9 @@ theorem floor_under_any_rule [Nonempty I] {D : VData I κ J} {lbar u : ℝ} (b :
 levy as large as labour's share of output, put on labour, leaves nobody any
 income from work. -/
 theorem floor_NEGATIVE {Nd : Type*} {V : VTree Nd I κ J} {z : Plan Nd} {n : Nd}
-    (hℓ : ∀ j, 0 ≤ V.ℓ j) (hY : 0 ≤ yN V plain z n) (hτ : z n 2 = 0) (hl : V.prod.ω ≤ V.lam n)
+    (hℓ : ∀ j, 0 ≤ V.lab j n) (hY : 0 ≤ yN V plain z n) (hτ : z n 2 = 0) (hl : V.prod.ω ≤ V.lam n)
     (j : I) : (nums V plain z).2 j n ≤ 0 := by
-  show V.ℓ j * ((V.prod.ω - (1 - z n 2) * V.lam n) * yN V plain z n) ≤ 0
+  show V.lab j n * ((V.prod.ω - (1 - z n 2) * V.lam n) * yN V plain z n) ≤ 0
   rw [hτ]
   exact mul_nonpos_of_nonneg_of_nonpos (hℓ j)
     (mul_nonpos_of_nonpos_of_nonneg (by linarith) hY)

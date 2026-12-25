@@ -156,7 +156,7 @@ structure SplitAt (E : HEcon I κ J) (V : VTree Nd I κ J) (z : Plan Nd) (a : I 
       + V.lam n * yT (market E) V plain z n + uc E.P * cap V z n
     = yT (market E) V plain z n + (1 - E.P.δ) * kN V plain z n
   /-- moving the levy off wages raises output, and the hours of everyone who can work -/
-  moves : 0 < V.lam n → ∀ s ∈ Set.Icc V.tlo V.thi, ∀ s' ∈ Set.Icc V.tlo V.thi, s < s' →
+  moves : 0 < V.lam n → ∀ s ∈ Set.Icc (V.lo n) (V.hi n), ∀ s' ∈ Set.Icc (V.lo n) (V.hi n), s < s' →
     YM E (kN V plain z n) (cap V z n) ((1 - s) * V.lam n)
         < YM E (kN V plain z n) (cap V z n) ((1 - s') * V.lam n) ∧
       ∀ j, 0 < E.e j → hM E (kN V plain z n) (cap V z n) ((1 - s) * V.lam n) j
@@ -209,15 +209,17 @@ variable {V : VTree Nd I κ J} {x0 : I → ℝ} {dc bc tlo thi lbar : ℝ}
 
 /-- **The accounts of a node (PROVED).** -/
 theorem split_at [Fintype Nd] (b : SplitCore E x0 dc bc tlo thi r lbar)
-    (hV : V.toVData = splitD E x0 dc bc tlo thi r lbar)
+    (hV : V.toVData = splitD E x0 dc bc tlo thi r lbar) (hL : V.lab = fun j _ => V.ℓ j)
     (hv : VoteEqT (market E) (omE E) V plain z a) {n : Nd} (hl0 : 0 ≤ V.lam n) (hl : V.lam n ≤ lbar)
     (hK : 0 < kN V plain z n) (hC : 0 < cap V z n)
     (hs : cap V z n ≤ demS E (kN V plain z n) ((1 - tlo) * lbar)) : SplitAt E V z a n := by
-  obtain ⟨D', tr, lam, kap, pr, cl⟩ := V
+  obtain ⟨D', tr, lam, kap, pr, cl, lq, lab, lo, hi, rl, keep⟩ := V
   obtain rfl : D' = _ := hV
-  set V : VTree Nd I κ J := ⟨splitD E x0 dc bc tlo thi r lbar, tr, lam, kap, pr, cl⟩ with hVd
+  obtain rfl : lab = fun j _ => (splitD E x0 dc bc tlo thi r lbar).ℓ j := hL
+  set V : VTree Nd I κ J := ⟨splitD E x0 dc bc tlo thi r lbar, tr, lam, kap, pr, cl,
+    lq, _, lo, hi, rl, keep⟩ with hVd
   have H := b.hreg
-  have hz : z n 2 ∈ Set.Icc tlo thi := hv.split_mem n
+  have hz : z n 2 ∈ Set.Icc tlo thi := V.wide (hv.split_mem n)
   have hτ : ∀ s ∈ Set.Icc tlo thi, 0 ≤ (1 - s) * lam n ∧ (1 - s) * lam n ≤ (1 - tlo) * lbar :=
     fun s hs' => ⟨mul_nonneg (by linarith [hs'.2, b.thi_le_one]) hl0,
       mul_le_mul (by linarith [hs'.1]) hl hl0 (by linarith [b.tlo_le, b.thi_le_one])⟩
@@ -274,9 +276,9 @@ theorem split_at [Fintype Nd] (b : SplitCore E x0 dc bc tlo thi r lbar)
     rw [h6] at h7 ⊢
     show _ + lam n * Y + _ = _
     linarith
-  · have h5 := levy_moves_hours H hK hC (hτ s' h4).1
+  · have h5 := levy_moves_hours H hK hC (hτ s' (V.wide h4)).1
       (show (1 - s') * lam n < (1 - s) * lam n from mul_lt_mul_of_pos_right (by linarith) hlam)
-      ((hτ s h3).2.trans_lt b.wage_ok)
+      ((hτ s (V.wide h3)).2.trans_lt b.wage_ok)
     exact ⟨h5.2.1, h5.2.2.1⟩
 
 /-- **Hours, claims and consumption are best together (PROVED).** -/
@@ -425,9 +427,9 @@ theorem split_votes_tight [Nonempty I] (b : SplitBase E x dc bc tlo thi r lbar t
       rows := tight_row hx0 hb hs
       pr_pos := hw.p_pos
       pr_sum := hw.p_children }
-  obtain ⟨z, a, hv, hrg, hK⟩ := hall _ (treeV e x0 P T D u c) rfl rfl hok
+  obtain ⟨z, a, hv, hrg, hK⟩ := hall _ (treeV e x0 P T D u c) rfl rfl rfl hok
   have hS : ∀ n, SplitAt E (treeV e x0 P T D u c) z a n := fun n =>
-    split_at b.toSplitCore rfl hv (hok.lam_nonneg n) (hok.lam_le n) (hK n).1 (hK n).2.1 (hK n).2.2
+    split_at b.toSplitCore rfl rfl hv (hok.lam_nonneg n) (hok.lam_le n) (hK n).1 (hK n).2.1 (hK n).2.2
   have hπ : ∀ (j : I) (n : RHist P T), 0 < E.P.β j ^ (reachTree P T).rank n * nodeProb P n.1 :=
     fun j n => mul_pos (pow_pos (b.hreg.reg.β_pos j) _) (hw.p_pos n)
   refine ⟨z, a, ⟨hv, best_hours b.toSplitCore rfl hπ hv hS, hS, fun n => event_on reach_follows hx0 n,
@@ -700,11 +702,12 @@ theorem scarcity_lost {Nd : Type*} [Fintype Nd] {E : HEcon I κ J} {V : VTree Nd
     (hown : ∑ j, ain (frame V fun j => crraUtility (V.σ j)) j (a j) n = kN V plain z n)
     (hlost : demS E ((1 - E.P.δ) * kN V plain z n) ((1 - tlo) * lbar) < (1 - dc) * cap V z n) :
     demS E (kN V plain z k) ((1 - tlo) * lbar) < cap V z k := by
-  obtain ⟨D', tr, lam, kap, pr, cl⟩ := V
+  obtain ⟨D', tr, lam, kap, pr, cl, lq, lab, lo, hi, rl, keep⟩ := V
   obtain rfl : D' = _ := hV
-  set V : VTree Nd I κ J := ⟨splitD E x0 dc bc tlo thi r lbar, tr, lam, kap, pr, cl⟩ with hVd
+  set V : VTree Nd I κ J := ⟨splitD E x0 dc bc tlo thi r lbar, tr, lam, kap, pr, cl,
+    lq, lab, lo, hi, rl, keep⟩ with hVd
   have hin : Inner V n := ⟨k, hk⟩
-  have hz : z n 2 ∈ Set.Icc tlo thi := hv.split_mem n
+  have hz : z n 2 ∈ Set.Icc tlo thi := V.wide (hv.split_mem n)
   have hrn : 0 ≤ rT (market E) V plain z n := by
     have h3 : 0 ≤ tauN V z n := mul_nonneg (by linarith [hz.2, b.thi_le_one]) hl0
     have h4 : tauN V z n < Ls E := lt_of_le_of_lt (mul_le_mul (by linarith [hz.1]) hl hl0
@@ -787,8 +790,8 @@ theorem no_wear_NEGATIVE :
   refine ⟨{ yearF_core (by norm_num) (by norm_num) with
       start := yearF_start.le
       wears := by norm_num; exact yearF_wears }, hb, yearF_start.le, fun cl =>
-    ⟨⟨splitD yearF ![3 / 4, 1 / 4] 0 100 0 1 VotingRulesOnMenu.majorityRule (1 / 50), two,
-      fun _ => 1 / 50, fun _ => 0, fun _ => 1, cl⟩, rfl, rfl, ?_, fun z a hv => ?_⟩⟩
+    ⟨{ splitD yearF ![3 / 4, 1 / 4] 0 100 0 1 VotingRulesOnMenu.majorityRule (1 / 50) with
+        tr := two, lam := fun _ => 1 / 50, kap := fun _ => 0, pr := fun _ => 1, cl := cl }, rfl, rfl, ?_, fun z a hv => ?_⟩⟩
   · refine ⟨fun _ => by norm_num, fun _ => le_rfl, fun _ => Or.inl rfl, fun n => ?_,
       fun _ => one_pos, fun n hn => ?_⟩
     · refine (row_le_rank two _ n).trans ?_

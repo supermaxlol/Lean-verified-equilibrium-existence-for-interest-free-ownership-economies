@@ -496,7 +496,7 @@ structure Margins (W : VInf S I κ J) (c : ℝ) (z : Plan (IHist S)) (a : I → 
 (PROVED).** Take any vote equilibrium of the core with no last date, with
 capital and capacity above a floor and accounts that hold at every node. The
 condition on owners who never work is the core's own. -/
-theorem core_margins [Nonempty S] (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
+theorem core_margins [W.Plain] [Nonempty S] (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
     (hj : ∀ j, 0 < W.ℓ j ∨ W.P.β j * (1 - W.P.δ) ^ (1 - W.σ j) < 1) {m0 : ℝ} (h1 : 0 < m0)
     (hmK : m0 ≤ W.P.K0) (h2 : 0 < c) (hv : W.VoteEq c z a) (hband : ∀ n, m0 ≤ z n 0)
     (hcap : ∀ n, c ≤ z n 1) (hn : ∀ n, NodeLinks (W.full c) z a n) (j : I) :

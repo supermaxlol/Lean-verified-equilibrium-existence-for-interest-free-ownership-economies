@@ -124,8 +124,10 @@ variable [Fintype S] {W : VInf S I κ J} {lbar c : ℝ} {k : ℕ} {z : Plan (IHi
   {a : I → IHist S → ℝ}
 
 /-- **Households that are alike carry the same claims (PROVED).** -/
-theorem alike_same (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) (hA : Alike W.toVData)
+theorem alike_same [W.Plain] (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) (hA : Alike W.toVData)
     (h : W.VoteEq c z a) (i j : I) : a i = a j := by
+  obtain ⟨D, lam, kap, pr, rfl⟩ := VInf.Plain.out W
+  set W : VInf S I κ J := { D with lam := lam, kap := kap, pr := pr }
   funext n
   have := scaled_ratio b ho h one_pos (i := i) (j := j) (by rw [one_mul]; exact hA.ℓ i j)
     (by rw [one_mul]; exact hA.x0 i j) (hA.β i j) (hA.σ i j) n
@@ -133,9 +135,11 @@ theorem alike_same (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) (hA : Ali
 
 /-- **Each holds the same part of all claims as of all labour (PROVED)**, at every node, when
 it starts so. Households may be of any sizes. -/
-theorem alike_share (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) (hA : InProportion W.toVData)
+theorem alike_share [W.Plain] (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) (hA : InProportion W.toVData)
     (h : W.VoteEq c z a) (n : IHist S) (j : I) :
     ain (W.house c) j (a j) n = W.ℓ j * kN (W.full c) plain z n := by
+  obtain ⟨D, lam, kap, pr, rfl⟩ := VInf.Plain.out W
+  set W : VInf S I κ J := { D with lam := lam, kap := kap, pr := pr }
   have hℓ : ∀ i, 0 < W.ℓ i := fun i => (b.able i).elim id fun h => by rwa [hA.own i] at h
   have hs : ∀ i, ain (W.house c) i (a i) n = W.ℓ i / W.ℓ j * ain (W.house c) j (a j) n := fun i => by
     have e1 : W.ℓ i = W.ℓ i / W.ℓ j * W.ℓ j := (div_mul_cancel₀ _ (hℓ j).ne').symm
@@ -160,7 +164,10 @@ section Many
 variable [Fintype S]
 
 /-- The economy with the split held at `τ`. -/
-def hold1 (W : VInf S I κ J) (τ : ℝ) : VInf S I κ J := { W with tlo := τ, thi := τ }
+def hold1 (W : VInf S I κ J) (τ : ℝ) : VInf S I κ J :=
+  { { W.toVData with tlo := τ, thi := τ } with lam := W.lam, kap := W.kap, pr := W.pr }
+
+instance (W : VInf S I κ J) (τ : ℝ) : (hold1 W τ).Plain := ⟨rfl, rfl, rfl, rfl, rfl⟩
 
 omit [Fintype S] in
 /-- **With the split held at any value on the ballot, the economy meets the
@@ -178,7 +185,7 @@ theorem hold1_base {W : VInf S I κ J} {lbar τ : ℝ} (b : VoteBase W.toVData l
 /-- **Only those whose incomes rise somewhere can carry a change (PROVED).** Let `L` hold
 every household whose income rises at some node. If `L` is not decisive, no
 coalition carries the change. -/
-theorem lower_incomes {W : VInf S I κ J} {lbar c : ℝ} {k : ℕ} (b : VoteBase W.toVData lbar)
+theorem lower_incomes {W : VInf S I κ J} [W.Plain] {lbar c : ℝ} {k : ℕ} (b : VoteBase W.toVData lbar)
     (ho : InfOK W lbar k) {z : Plan (IHist S)} {a : I → IHist S → ℝ} {n : IHist S}
     (hK : 0 < kN (W.full c) plain z n) (ha : ∀ j, 0 ≤ ain (W.house c) j (a j) n)
     (hbest : ∀ j p, Limits (W.house c) j p → (∀ n, 0 < cN (W.house c) (W.r c z) (W.y c z) j p n) →
@@ -187,6 +194,8 @@ theorem lower_incomes {W : VInf S I κ J} {lbar c : ℝ} {k : ℕ} (b : VoteBase
     {y' : I → IHist S → ℝ} {L : Finset I}
     (hL : ¬ VotingPower.Decisive (W.rule.weights (xN (W.full c) plain z a n)) W.rule.quota L)
     (hy : ∀ i ∉ L, ∀ m, y' i m ≤ W.y c z i m) : ¬ W.Moves c z a n y' := by
+  obtain ⟨D, lam, kap, pr, rfl⟩ := VInf.Plain.out W
+  set W : VInf S I κ J := { D with lam := lam, kap := kap, pr := pr }
   rintro ⟨G, hG, hg⟩
   have hw : ∀ i, 0 ≤ W.rule.weights (xN (W.full c) plain z a n) i :=
     W.rule.weights_nonneg _ fun j => div_nonneg (ha j) hK.le
@@ -210,7 +219,7 @@ theorem lower_incomes {W : VInf S I κ J} {lbar c : ℝ} {k : ℕ} (b : VoteBase
   linarith [hval N]
 
 /-- **A change that moves nobody's income carries nobody (PROVED).** -/
-theorem same_incomes {W : VInf S I κ J} {lbar c : ℝ} {k : ℕ} (b : VoteBase W.toVData lbar)
+theorem same_incomes {W : VInf S I κ J} [W.Plain] {lbar c : ℝ} {k : ℕ} (b : VoteBase W.toVData lbar)
     (ho : InfOK W lbar k) {z : Plan (IHist S)} {a : I → IHist S → ℝ} {n : IHist S}
     (hK : 0 < kN (W.full c) plain z n) (ha : ∀ j, 0 ≤ ain (W.house c) j (a j) n)
     (hbest : ∀ j p, Limits (W.house c) j p → (∀ n, 0 < cN (W.house c) (W.r c z) (W.y c z) j p n) →
@@ -231,7 +240,7 @@ on the ballot there is a vote equilibrium with no last date in which the split i
 `τ` at every node, although every other split on the ballot may be proposed at every
 node. The floor `c` on capacity may differ from split to split. `every_split_one_floor`
 has one floor for all. -/
-theorem several_outcomes [DecidableEq S] [Nonempty S] [Nonempty I] {W : VInf S I κ J} {lbar : ℝ}
+theorem several_outcomes [DecidableEq S] [Nonempty S] [Nonempty I] {W : VInf S I κ J} [W.Plain] {lbar : ℝ}
     {k : ℕ} (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
     (hj : ∀ j, 0 < W.ℓ j ∨ W.P.β j * (1 - W.P.δ) ^ (1 - W.σ j) < 1) (hA : InProportion W.toVData) {τ : ℝ}
     (hτ : τ ∈ Set.Icc W.tlo W.thi) :
@@ -239,6 +248,8 @@ theorem several_outcomes [DecidableEq S] [Nonempty S] [Nonempty I] {W : VInf S I
       (∀ n, z n 2 = τ) ∧ (∀ n, m0 ≤ z n 0) ∧ (∀ n, c ≤ z n 1) ∧
       (∀ n, NodeLinks (W.full c) z a n) ∧
       ∃ M ch, VHypT ((hold1 W τ).full c) lbar M ch fun _ => m0 := by
+  obtain ⟨D, lam, kap, pr, rfl⟩ := VInf.Plain.out W
+  set W : VInf S I κ J := { D with lam := lam, kap := kap, pr := pr }
   have b1 := hold1_base b hτ
   have ho1 : InfOK (hold1 W τ) lbar k :=
     ⟨ho.lam_nonneg, ho.lam_le, ho.open_or, ho.rows, ho.pr_pos, ho.pr_root, ho.pr_sum⟩
@@ -276,7 +287,7 @@ theorem several_outcomes [DecidableEq S] [Nonempty S] [Nonempty I] {W : VInf S I
       show ain (W.house c) i (a i) n / _ = _
       rw [e, mul_div_cancel_right₀ _ (hK n).ne']
     rw [hx]
-    have h7 : (W.full c).ℓ i = W.ℓ i := rfl
+    have h7 : (W.full c).lab i n = W.ℓ i := rfl
     rw [h7, sub_self, mul_zero, ite_self, add_zero]
     rfl
 
@@ -292,11 +303,13 @@ alike, on a line of dates with open financing and a levy. Take two vote equilibr
 with the same claims and the same capacity at every date. Then the split is the
 same in both at every date after the first: it sets the return that makes people
 save what they save. -/
-theorem outcomes_differ [Nonempty I] (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
+theorem outcomes_differ [W.Plain] [Nonempty I] (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
     (hA : InProportion W.toVData) (hk : ∀ n, W.kap n = 1) (h : W.VoteEq c z a) (h' : W.VoteEq c' z' a)
     (hl : ∀ n, NodeLinks (W.full c) z a n) (hl' : ∀ n, NodeLinks (W.full c') z' a n)
     (hz : ∀ n, 0 < z n 0) (hcap : ∀ n, z' n 1 = z n 1) (t : ℕ) (hlam : 0 < W.lam (at' (t + 1))) :
     z (at' (t + 1)) 2 = z' (at' (t + 1)) 2 := by
+  obtain ⟨D, lam, kap, pr, rfl⟩ := VInf.Plain.out W
+  set W : VInf Unit I κ J := { D with lam := lam, kap := kap, pr := pr }
   have hz0 : ∀ n, z' n 0 = z n 0 := fun n => by rw [h.clear, h'.clear]
   have hK : ∀ n, kN (W.full c') plain z' n = kN (W.full c) plain z n := fun n => by
     unfold kN
@@ -436,12 +449,14 @@ structure Good (W : VInf S I κ J) (c : ℝ) (z : Plan (IHist S)) (a : I → IHi
 
 /-- **At the prices of one outcome, the claims of another buy at least what they buy
 there (PROVED).** -/
-theorem buys_more (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) (hA : InProportion W.toVData)
+theorem buys_more [W.Plain] (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) (hA : InProportion W.toVData)
     (hT : Tangent W.prod) {τ : ℝ} (hτ : ∀ n, W.lam n * (τ * (W.prod.α + W.prod.ω) - W.prod.α) = 0)
     (hlam : ∀ n, W.lam n ≤ W.prod.α + W.prod.ω) {z z' : Plan (IHist S)} {a a' : I → IHist S → ℝ}
     (h : Good W c z a) (h' : Good W c z' a') (hs : ∀ n, z n 2 = τ) (hs' : ∀ n, z' n 2 = τ)
     (hcap : ∀ n, cap (W.full c) z' n = cap (W.full c) z n) (j : I) (n : IHist S) :
     cN (W.house c) (W.r c z') (W.y c z') j (a' j) n ≤ cN (W.house c) (W.r c z) (W.y c z) j (a' j) n := by
+  obtain ⟨D, lam, kap, pr, rfl⟩ := VInf.Plain.out W
+  set W : VInf S I κ J := { D with lam := lam, kap := kap, pr := pr }
   obtain ⟨r1, i1⟩ := plenty_flat b h.plenty h.K_pos h.C_pos h.floor n
   obtain ⟨r2, i2⟩ := plenty_flat b h'.plenty h'.K_pos h'.C_pos h'.floor n
   have hK := h.K_pos n
@@ -499,7 +514,7 @@ Compute is never short, output lies under its tangent, and the split is held whe
 the levy takes the same part of capital's income as of labour's, or there is no
 levy. Then two vote equilibria have the same claims, the same capital, the same
 capacity and the same consumption at every node. -/
-theorem one_outcome [Nonempty S] (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
+theorem one_outcome [W.Plain] [Nonempty S] (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
     (hA : InProportion W.toVData) (hT : Tangent W.prod)
     (hτ : ∀ n, W.lam n * (W.tlo * (W.prod.α + W.prod.ω) - W.prod.α) = 0) (hfix : W.tlo = W.thi)
     (hlam : ∀ n, W.lam n ≤ W.prod.α + W.prod.ω) {z z' : Plan (IHist S)} {a a' : I → IHist S → ℝ}
@@ -507,6 +522,8 @@ theorem one_outcome [Nonempty S] (b : VoteBase W.toVData lbar) (ho : InfOK W lba
     a = a' ∧ (∀ n, z n 0 = z' n 0) ∧ (∀ n, z n 1 = z' n 1) ∧
       ∀ j n, cN (W.house c) (W.r c z) (W.y c z) j (a j) n
         = cN (W.house c) (W.r c z') (W.y c z') j (a' j) n := by
+  obtain ⟨D, lam, kap, pr, rfl⟩ := VInf.Plain.out W
+  set W : VInf S I κ J := { D with lam := lam, kap := kap, pr := pr }
   have hs : ∀ n, z n 2 = W.tlo := fun n =>
     le_antisymm ((h.votes.split_mem n).2.trans hfix.ge) (h.votes.split_mem n).1
   have hs' : ∀ n, z' n 2 = W.tlo := fun n =>
@@ -652,11 +669,13 @@ theorem one_outcome [Nonempty S] (b : VoteBase W.toVData lbar) (ho : InfOK W lba
 made without capital, and let the first capacity cover the demand at a level `Kb`
 of capital that nobody can pass. Then every vote equilibrium has positive capital
 and capacity, and never less compute than is asked for. -/
-theorem good_of_vote [Nonempty S] {W : VInf S I κ J} {c lbar Kb : ℝ} {k : ℕ}
+theorem good_of_vote [Nonempty S] {W : VInf S I κ J} [W.Plain] {c lbar Kb : ℝ} {k : ℕ}
     (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) (hdc : W.dc = 0)
     (hY0 : ∀ C, W.prod.Y C 0 = 0) (hKb : W.P.K0 ≤ Kb) (htop : W.prod.top Kb ≤ W.P.δ * Kb)
     (hD : W.prod.D Kb ≤ capTot W.P) (hc : c ≤ capTot W.P) {z : Plan (IHist S)}
     {a : I → IHist S → ℝ} (h : W.VoteEq c z a) : Good W c z a := by
+  obtain ⟨D, lam, kap, pr, rfl⟩ := VInf.Plain.out W
+  set W : VInf S I κ J := { D with lam := lam, kap := kap, pr := pr }
   set V := W.full c with hV
   have hown := fun n => owned_sum (V := V) (z := z) (a := a) b.x0_sum h.clear n
   have hdV : V.dc = 0 := hdc
@@ -853,13 +872,15 @@ capital that nobody can pass. Take any floor on capacity up to the first capacit
 For every split `τ` on the ballot there is a vote equilibrium at that floor with the
 split `τ` at every node. So the outcomes differ through the split and nothing else
 that is given. -/
-theorem every_split_one_floor [DecidableEq S] [Nonempty S] [Nonempty I] {W : VInf S I κ J}
+theorem every_split_one_floor [DecidableEq S] [Nonempty S] [Nonempty I] {W : VInf S I κ J} [W.Plain]
     {lbar Kb c : ℝ} {k : ℕ} (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
     (hj : ∀ j, 0 < W.ℓ j ∨ W.P.β j * (1 - W.P.δ) ^ (1 - W.σ j) < 1) (hA : InProportion W.toVData)
     (hdc : W.dc = 0) (hY0 : ∀ C, W.prod.Y C 0 = 0) (hKb : W.P.K0 ≤ Kb)
     (htop : W.prod.top Kb ≤ W.P.δ * Kb) (hD : W.prod.D Kb ≤ capTot W.P) (hc : c ≤ capTot W.P)
     {τ : ℝ} (hτ : τ ∈ Set.Icc W.tlo W.thi) :
     ∃ (z : Plan (IHist S)) (a : I → IHist S → ℝ), Good W c z a ∧ ∀ n, z n 2 = τ := by
+  obtain ⟨D, lam, kap, pr, rfl⟩ := VInf.Plain.out W
+  set W : VInf S I κ J := { D with lam := lam, kap := kap, pr := pr }
   obtain ⟨m0, c1, z, a, h1, h2, hv, hs, h3, h4, hl, M, ch, hfull⟩ := several_outcomes b ho hj hA hτ
   have hc1 : c1 ≤ capTot W.P := (floor_low (W := hold1 W τ) (hold1_base b hτ)
     ⟨ho.lam_nonneg, ho.lam_le, ho.open_or, ho.rows, ho.pr_pos, ho.pr_root, ho.pr_sum⟩ hKb htop hD h1 h3
@@ -1013,6 +1034,8 @@ compute `q` that does not wear out. -/
 noncomputable def twinLine (q : ℝ) : VInf Unit (Fin 2) (Fin 1) (Fin 1) :=
   { twinD q 0 1 0 with lam := fun _ => 1 / 100, kap := fun _ => 1, pr := fun _ => 1 }
 
+instance (q : ℝ) : (twinLine q).Plain := ⟨rfl, rfl, rfl, rfl, rfl⟩
+
 /-- **Witness: as many outcomes as numbers between zero and one (PROVED).** One yearly
 economy with two households that are alike, and one floor `q` on capacity. Every
 split from zero to one is the split at every date of some vote equilibrium. Two of
@@ -1070,6 +1093,8 @@ part of both incomes, and compute `q` that does not wear out. -/
 noncomputable def twinRisk (q : ℝ) : VInf Bool (Fin 2) (Fin 1) (Fin 1) :=
   onTree shock canonicalInstitutionalState (tightRule canonicalInstitutionalState) cutP
     (twinD q (33 / 95) (33 / 95) 0) (1 / 10000)
+
+instance (q : ℝ) : (twinRisk q).Plain := ⟨rfl, rfl, rfl, rfl, rfl⟩
 
 theorem twinRisk_ok {q : ℝ} (hq : 0 < q) :
     VoteBase (twinRisk q).toVData (1 / 50) ∧ InfOK (twinRisk q) (1 / 50) 1 := by

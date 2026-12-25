@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 2032,
-  "audited_endpoints": 21873,
+  "module_count": 2034,
+  "audited_endpoints": 21894,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -43038,9 +43038,9 @@
       "stage": "LOOP",
       "title": "CompleteLoopVoteTree",
       "source": "formal/CompleteLoopVoteTree.lean",
-      "source_sha256": "d56337122572c12050a7e055d06491592573d9248225f2a8156741a878591cb7",
+      "source_sha256": "73ac0f7df3ab8bceb82445145e105deecc253911a6639b7e2045f21adb8b680a",
       "audit_log": "evidence/axioms/CompleteLoopVoteTree.txt",
-      "audit_log_sha256": "4a9e765e76883239d3e6853e7830e9ddb63079dd1a46b4a62faa2cd41e901ab2",
+      "audit_log_sha256": "e0e2065c9324584ad2805a6fddfea84db4d7c7051da230d79768f67abbcb7dca",
       "audited_declarations": [
         "CompleteLoopVoteTree.M_pos",
         "CompleteLoopVoteTree.hold_mem",
@@ -43108,7 +43108,10 @@
         "CompleteLoopVoteTree.topN_plain",
         "CompleteLoopVoteTree.spN_plain",
         "CompleteLoopVoteTree.voteEq_hold_iff",
-        "CompleteLoopVoteTree.vote_equilibrium_on_tree"
+        "CompleteLoopVoteTree.vote_equilibrium_on_tree",
+        "CompleteLoopVoteTree.nodeData_same",
+        "CompleteLoopVoteTree.VTree.wide",
+        "CompleteLoopVoteTree.mix_keep"
       ],
       "lint_warnings": 0
     },
@@ -43116,9 +43119,9 @@
       "stage": "LOOP",
       "title": "CompleteLoopNodeRange",
       "source": "formal/CompleteLoopNodeRange.lean",
-      "source_sha256": "c778970587631d4f29715d3e94b6cac21fc3a49dea52ad9417080281bad7d71c",
+      "source_sha256": "cb2dfe735f6cd1b3554dc2e0dc2423456ccff22b0a86cd4e57ae38d2111e85e5",
       "audit_log": "evidence/axioms/CompleteLoopNodeRange.txt",
-      "audit_log_sha256": "8529d9cf1806c4b0875273724bb54971b88fe1d23a03828b8f16754719bd505a",
+      "audit_log_sha256": "a88de412df18b914a34631e943fca460084383d2a2dc940637fbc9c8d278edf2",
       "audited_declarations": [
         "CompleteLoopNodeRange.euler_numbers",
         "CompleteLoopNodeRange.ain_sum",
@@ -43129,6 +43132,7 @@
         "CompleteLoopNodeRange.fam_edges_exist",
         "CompleteLoopNodeRange.FamEdges.lower",
         "CompleteLoopNodeRange.NodeFloor.fam",
+        "CompleteLoopNodeRange.labOK_const",
         "CompleteLoopNodeRange.node_range",
         "CompleteLoopNodeRange.row_eq",
         "CompleteLoopNodeRange.row_le_run",
@@ -43139,7 +43143,8 @@
         "CompleteLoopNodeRange.family_range_from",
         "CompleteLoopNodeRange.family_range_runs",
         "CompleteLoopNodeRange.no_capacity_NEGATIVE",
-        "CompleteLoopNodeRange.least_output_needed_NEGATIVE"
+        "CompleteLoopNodeRange.least_output_needed_NEGATIVE",
+        "CompleteLoopNodeRange.labOK_const"
       ],
       "lint_warnings": 0
     },
@@ -43147,7 +43152,7 @@
       "stage": "LOOP",
       "title": "CompleteLoopVoteTreeChain",
       "source": "formal/CompleteLoopVoteTreeChain.lean",
-      "source_sha256": "5c461d0db2ed588c152d68abb182ca3df9f533e320b99c6a66414ae64b9a599f",
+      "source_sha256": "da4cbe3ce20975259381241b455ef2481e84bf8a8fd620af3dab4c9d4690865f",
       "audit_log": "evidence/axioms/CompleteLoopVoteTreeChain.txt",
       "audit_log_sha256": "9dbcb2d558fd6d70094f43361a99fec91cb77a9f0688425933e5cec7989b0ba3",
       "audited_declarations": [
@@ -43174,7 +43179,7 @@
       "stage": "LOOP",
       "title": "CompleteLoopVoteTreeRange",
       "source": "formal/CompleteLoopVoteTreeRange.lean",
-      "source_sha256": "cd6321ead6bf9bd75b05ca452e48ac61964e1c604c7af27e9f77c877f083ada2",
+      "source_sha256": "ca9972c7b98a45eaf95f77326f9a9041a65ed019a5517947be63b9c4c6b0cca3",
       "audit_log": "evidence/axioms/CompleteLoopVoteTreeRange.txt",
       "audit_log_sha256": "c6054030288c434599cf44c4784c92dd8d38c3cee8e032858848ef32261e126a",
       "audited_declarations": [
@@ -43209,7 +43214,7 @@
       "stage": "LOOP",
       "title": "CompleteLoopVoteTreeWitness",
       "source": "formal/CompleteLoopVoteTreeWitness.lean",
-      "source_sha256": "c7038a057f4713becd91cdec877c11cabe531cc34eb985495f9597452a3abc2a",
+      "source_sha256": "b52a1fb6b8e4e90657f3c3e595b0e43e2ca820646a6c8020168400aa42dd1ece",
       "audit_log": "evidence/axioms/CompleteLoopVoteTreeWitness.txt",
       "audit_log_sha256": "5750b2ec0be153c0e3b6cb214208cf9273faf61e22e4e862707381326379774e",
       "audited_declarations": [
@@ -43225,7 +43230,7 @@
       "stage": "LOOP",
       "title": "CompleteLoopVoteTreeHours",
       "source": "formal/CompleteLoopVoteTreeHours.lean",
-      "source_sha256": "e2dcfe59107ce4321ec253b8929d8f9937ecffaaacbb9f4955eba69e07ae1af9",
+      "source_sha256": "0fa29d75830c474ac092e7eea494bfde525c348459ea0929bf9b0fc9860b6a5c",
       "audit_log": "evidence/axioms/CompleteLoopVoteTreeHours.txt",
       "audit_log_sha256": "4756306d1c0fe82eda40b4391a367a49007bf1037f705644b67fa5760d1287f0",
       "audited_declarations": [
@@ -43243,7 +43248,7 @@
       "stage": "LOOP",
       "title": "CompleteLoopVoteTreeBounds",
       "source": "formal/CompleteLoopVoteTreeBounds.lean",
-      "source_sha256": "a26f8b12b5c435e002211b51db440b76a42c7233b79cb0ea8011f9a954577e1b",
+      "source_sha256": "05898fba4a9db87532b3a14594e9f071cf271d77fc3fe87a8d3de639dc691a6c",
       "audit_log": "evidence/axioms/CompleteLoopVoteTreeBounds.txt",
       "audit_log_sha256": "e0b30bcb4b75a152ce99a38057d631ebd2a066d388f610bb0fcee68c92f80d8c",
       "audited_declarations": [
@@ -43265,9 +43270,9 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_VOTE_TREE_CUT",
       "source": "formal/CompleteLoopVoteTreeCut.lean",
-      "source_sha256": "4c2da0f158a79a51af4301c978b84bdd77f75a8208f4aff5c4aa14e38d187631",
+      "source_sha256": "24a0ff5629813ae8cf9f4c25403d72b5426ed450f6f23a8a7c85ecaa5ca427fd",
       "audit_log": "evidence/axioms/CompleteLoopVoteTreeCut.txt",
-      "audit_log_sha256": "90e3085062d7e8d0af676a603bd93f9dfc6d82f79f941bd606af4257796f477d",
+      "audit_log_sha256": "3c4d914fe2c65c79f0795d8720d291574841c63b11ad66e9cbdc58027a21ca75",
       "audited_declarations": [
         "CompleteLoopVoteTreeCut.row_emb",
         "CompleteLoopVoteTreeCut.cut_ok",
@@ -43337,7 +43342,10 @@
         "CompleteLoopVoteTreeCut.oW_ok",
         "CompleteLoopVoteTreeCut.owner_idle",
         "CompleteLoopVoteTreeCut.owner_or_worker",
-        "CompleteLoopVoteTreeCut.owner_no_last_date_witness"
+        "CompleteLoopVoteTreeCut.owner_no_last_date_witness",
+        "CompleteLoopVoteTreeCut.VInf.keep_cut",
+        "CompleteLoopVoteTreeCut.VInf.Plain.out",
+        "CompleteLoopVoteTreeCut.VInf.Plain.y"
       ],
       "lint_warnings": 0
     },
@@ -43345,7 +43353,7 @@
       "stage": "LOOP",
       "title": "CompleteLoopVoteTreeOwners",
       "source": "formal/CompleteLoopVoteTreeOwners.lean",
-      "source_sha256": "5b269c4c9247de896a40dfec14a84911edbb48719fe090b83dd2a80e3a0acfd5",
+      "source_sha256": "c98d57539f4b58bd216abbeb725b62f7a447c030797c6d800fdd104946e19de3",
       "audit_log": "evidence/axioms/CompleteLoopVoteTreeOwners.txt",
       "audit_log_sha256": "2009e239f87fb57dce659c3dd507c329144e6879b30b1b0026e1edf5a28d9661",
       "audited_declarations": [
@@ -43418,7 +43426,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_VOTE_TIGHT",
       "source": "formal/CompleteLoopVoteTight.lean",
-      "source_sha256": "6929d80992e759c698ef38879d7d4622c23e6ddc052f4dc6214ec0503c22020b",
+      "source_sha256": "cafe336eb2b0439f2ae87a9bc838fa8a4c834f495cde629741b8b5797aff1a5a",
       "audit_log": "evidence/axioms/CompleteLoopVoteTight.txt",
       "audit_log_sha256": "6494a9e2984920982d6b949ea99ab61798055751091a48197ca7c66200249e86",
       "audited_declarations": [
@@ -43453,7 +43461,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_VOTE_NODE",
       "source": "formal/CompleteLoopVoteNode.lean",
-      "source_sha256": "470f0363bdc5c3b44810e475412222074ef1f2dc6f7ab088320a309bdb8df1df",
+      "source_sha256": "e1a832ba1688f801a934c3e7bd5db0999fc4b841d0a38db92c27e901d63c58dc",
       "audit_log": "evidence/axioms/CompleteLoopVoteNode.txt",
       "audit_log_sha256": "e8a6df3c16e9edeb7f79a7891663ef260543e787f52f4a5e1b5cc5aa9941a0b7",
       "audited_declarations": [
@@ -43569,7 +43577,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_AMEND_MOTION",
       "source": "formal/CompleteLoopAmendMotion.lean",
-      "source_sha256": "13bec8e6c0ae576034992ae2cc9f24136aeed7afe771b76b747121b338b231e7",
+      "source_sha256": "7e31133509638116b92db9d220c2e24a3f1fce214d284c5d0cf040112eef270b",
       "audit_log": "evidence/axioms/CompleteLoopAmendMotion.txt",
       "audit_log_sha256": "0ee492dd602d1f5220e213a5999c60cb96e2250e7380a64b7829d6bf29bb95af",
       "audited_declarations": [
@@ -43595,7 +43603,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_AMEND_VALUE",
       "source": "formal/CompleteLoopAmendValue.lean",
-      "source_sha256": "3c1c413168541fbec8d88a575102ac6e6a28af23614520166762c5f038086b67",
+      "source_sha256": "60b880c6f4c970a092b7ebe41c66fc7b11d74dcbbb564bdcd722b0042c97a55b",
       "audit_log": "evidence/axioms/CompleteLoopAmendValue.txt",
       "audit_log_sha256": "9b768d39dbbfa494b35346b20076aca7bb0f4ddf8dcd7a6e3981490867fc4620",
       "audited_declarations": [
@@ -43622,7 +43630,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_AMEND_FLOOR",
       "source": "formal/CompleteLoopAmendFloor.lean",
-      "source_sha256": "2773afae1490c736b0c2c3ee07d512d7b6527bafc0239c958a3a9da37daaac10",
+      "source_sha256": "59a323d2eb349e23e2d6201692acc6b3aab46799582840af1a2aec9e79effe0a",
       "audit_log": "evidence/axioms/CompleteLoopAmendFloor.txt",
       "audit_log_sha256": "265d15713828569900f06cd00cfe33f108fd9c719b81d37645b7dabdfbc158c5",
       "audited_declarations": [
@@ -43678,7 +43686,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_VOTE_TREE_JOIN",
       "source": "formal/CompleteLoopVoteTreeJoin.lean",
-      "source_sha256": "1d3b4c644c99ec209c34bb5261f4ddfa46c343abc58fbe55b617d5dad9df9a74",
+      "source_sha256": "c7e4531c4dcf3c673241dc9801b47622de3df5f526e964529f3f1488f6e2fbed",
       "audit_log": "evidence/axioms/CompleteLoopVoteTreeJoin.txt",
       "audit_log_sha256": "cbe0718d8454aaf6f247b8d73406d032d9a1a1a647352d9d13fe7e654c9af5cc",
       "audited_declarations": [
@@ -43734,7 +43742,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_AMEND_FOREVER",
       "source": "formal/CompleteLoopAmendForever.lean",
-      "source_sha256": "850a2013919b4ff351d285b8dd624169a0277d37db5c98fb8841e516fa875c13",
+      "source_sha256": "02a7a7401d18afc583562b067a560e1a5b5b6f46aec071725b9419fdbe5ffb9c",
       "audit_log": "evidence/axioms/CompleteLoopAmendForever.txt",
       "audit_log_sha256": "7568518852e6e43268e141c0ec77cd0136c50a3ffe00d23f792c44c39a1f2418",
       "audited_declarations": [
@@ -43774,7 +43782,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_AMEND_SIZE",
       "source": "formal/CompleteLoopAmendSize.lean",
-      "source_sha256": "7ed48f88d5d4eb654858d80e46cf21a135e766271b51526cea23a6ba52e6ab86",
+      "source_sha256": "44b51a9ee03b13d25400fd823b96b96093375fc1dd2608ed5b0371a288e29403",
       "audit_log": "evidence/axioms/CompleteLoopAmendSize.txt",
       "audit_log_sha256": "e5105e43a096514dec996f2929218cb1c9f1e0e3c5da2388d7ae3fe0adcd14ae",
       "audited_declarations": [
@@ -43792,7 +43800,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_AMEND_SHARE",
       "source": "formal/CompleteLoopAmendShare.lean",
-      "source_sha256": "71b757843af89b262b66e35df85b12e1d1d9f276c1e9cfbccd9e0b28d7dec7f7",
+      "source_sha256": "b92f63d4413cc0999e0f3646ffaf13125fedacf2b76ebe21bc2aec074201d88c",
       "audit_log": "evidence/axioms/CompleteLoopAmendShare.txt",
       "audit_log_sha256": "ae5b0500b7b6e3f0674e82d484472159a64be019cc8b8158635d41324b9d6fba",
       "audited_declarations": [
@@ -43847,7 +43855,7 @@
       "stage": "LOOP",
       "title": "Who guards the upper limit on the levy",
       "source": "formal/CompleteLoopAmendGuard.lean",
-      "source_sha256": "1ffe864d7dc1952b8f148a9364cbc49e289ab44f12b2aa986e1ba1694493413d",
+      "source_sha256": "0de652c2cff8634520f8baa819d7e44946927e01f880603d101317786d93d57f",
       "audit_log": "evidence/axioms/CompleteLoopAmendGuard.txt",
       "audit_log_sha256": "d0c648eecc9a4b10cfdca2adf02b6a6e9e58f747b037d452a6813f0cb8911951",
       "audited_declarations": [
@@ -43999,7 +44007,7 @@
       "stage": "LOOP",
       "title": "Votes on a levy that changes how much people work, on every finite tree",
       "source": "formal/CompleteLoopHoursVoteTree.lean",
-      "source_sha256": "0985f94e18b277878023bdac0d93ebf63b7d787e8dea7e552b3d44b74993333a",
+      "source_sha256": "111546f44249e9b7eda8bba7d05b6e70752ebbf033439ed531cbf3c90d60f0d5",
       "audit_log": "evidence/axioms/CompleteLoopHoursVoteTree.txt",
       "audit_log_sha256": "e272606bc31db1b196fdec207b47ae0ad0fe63bef60b72dc518b32fdfd2287aa",
       "audited_declarations": [
@@ -44059,7 +44067,7 @@
       "stage": "LOOP",
       "title": "The complete loop in which the vote on the levy moves hours",
       "source": "formal/CompleteLoopHoursVoteTight.lean",
-      "source_sha256": "ee9f5880ea3e9a5e115087db95e3531905d82f37d2fe80a38c360c9e38b29367",
+      "source_sha256": "68cf699f639b5124d119c8e13a0f8912e4fd705759f60f2f4b7fd66033d69d81",
       "audit_log": "evidence/axioms/CompleteLoopHoursVoteTight.txt",
       "audit_log_sha256": "7a8f98e802d320ad7fce4c851de67a41829c117a5d8c5bf5d83ffa1c169f42c1",
       "audited_declarations": [
@@ -44131,7 +44139,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_LONG_SHARE",
       "source": "formal/CompleteLoopLongShare.lean",
-      "source_sha256": "b49eef9416ee073c8b0a5f462a30df6727f62c332010b8997f215459af0896c7",
+      "source_sha256": "ec1da3592c278fb3dad12b83d5bf17576275e25fc613b2e567719a020da62ea4",
       "audit_log": "evidence/axioms/CompleteLoopLongShare.txt",
       "audit_log_sha256": "7529631ce3c3a5e1595d07b28ca6e2a2b9de69a2ee753c530d57c68845d15941",
       "audited_declarations": [
@@ -44176,7 +44184,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_GROUP_EXIT",
       "source": "formal/CompleteLoopGroupExit.lean",
-      "source_sha256": "ff800cfed38ef3221f01b15968b6707f434fff434378b6415291d9c8e445b8b5",
+      "source_sha256": "125f4668d7e54d627431d73f064b34c94adbf5ca12d30376ffe940ce6ba3d2df",
       "audit_log": "evidence/axioms/CompleteLoopGroupExit.txt",
       "audit_log_sha256": "027ae826e850e29fdadfd0fcce6fd346bbfb55ddbc6d3c896e3ea0f418d55a0a",
       "audited_declarations": [
@@ -44204,7 +44212,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_ONE_OUTCOME",
       "source": "formal/CompleteLoopOneOutcome.lean",
-      "source_sha256": "226e6337c96b078ad2a57e0021abd79d4302af27b7b75544ab01985079de6ebc",
+      "source_sha256": "02ce64863e8a2ffebdeb2738f0ced9726bee0609ac576061347d3adbac0bd454",
       "audit_log": "evidence/axioms/CompleteLoopOneOutcome.txt",
       "audit_log_sha256": "24032e51efa66412164dc3da13ea1f16d7ee776ddaaaf0bf188e4d5fe32436fe",
       "audited_declarations": [
@@ -44242,7 +44250,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_PATIENT_OWNER",
       "source": "formal/CompleteLoopPatientOwner.lean",
-      "source_sha256": "7bea0ddda8cfba6126813466c7adeb387d128b71868cdacf26282795ef164248",
+      "source_sha256": "38a390e88199676005e29b8d9380ff9e789073c916a6ec6d9ca902c7e7ad09f3",
       "audit_log": "evidence/axioms/CompleteLoopPatientOwner.txt",
       "audit_log_sha256": "a133036e2aa32d421312e3070f17f81631a31c54779955c26ed45c5c3db9fb33",
       "audited_declarations": [
@@ -44288,7 +44296,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_SAME_RULES",
       "source": "formal/CompleteLoopSameRules.lean",
-      "source_sha256": "c801e76c634bfddcfcc6476432fc51c06f1248433cb51cf510ab168b3cd810a6",
+      "source_sha256": "ca7cf93e03bf7442ae6f22309f4501872115bbc91124618de9bc113527d09fb2",
       "audit_log": "evidence/axioms/CompleteLoopSameRules.txt",
       "audit_log_sha256": "be6dd78f89b869f74d3034b8d34e01956941df470c76d079a73c510d5eedc52e",
       "audited_declarations": [
@@ -44329,7 +44337,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_OWN_HISTORY",
       "source": "formal/CompleteLoopOwnHistory.lean",
-      "source_sha256": "97f6e6dc74785329be4bc12f35e3ebddb92b0ddce5b4635ed845e2b2b37aae4c",
+      "source_sha256": "1963003f56b0e314b1b477a86945d70e27faacf95e78dfee3e8fbdd4801f12b9",
       "audit_log": "evidence/axioms/CompleteLoopOwnHistory.txt",
       "audit_log_sha256": "201c7711fa0a40d07c6f50d6d48b25423ff975314c8bc8fffb22542f4fa99afd",
       "audited_declarations": [
@@ -44349,7 +44357,7 @@
       "stage": "LOOP",
       "title": "The vote on who bears the levy moves hours: the equilibrium with no last date",
       "source": "formal/CompleteLoopHoursVoteCut.lean",
-      "source_sha256": "adf78f69d708d3f3091421fa492b9474c4752c13a1916c5d287f7b62f2330e41",
+      "source_sha256": "9476d0879a3df4fe2783d1f3971455fb7958ceb2652a5612511432294c69266d",
       "audit_log": "evidence/axioms/CompleteLoopHoursVoteCut.txt",
       "audit_log_sha256": "144af976c202b4cb637992345f9bac38011f6450a06d780c2aa4001c621d3442",
       "audited_declarations": [
@@ -44407,7 +44415,7 @@
       "stage": "LOOP",
       "title": "The complete loop with no last date in which the vote on the levy moves hours",
       "source": "formal/CompleteLoopHoursVoteJoin.lean",
-      "source_sha256": "eeb4910e600bebcc0d41b02fbc606a5baf85775482014762033ff22422e4f5e8",
+      "source_sha256": "c5436dd2c28679c3b2f0fd9d456b045dd13e42ff30eb382bbe83cadb9ac9356d",
       "audit_log": "evidence/axioms/CompleteLoopHoursVoteJoin.txt",
       "audit_log_sha256": "2be76ceaf348e2fceabc14fba1cd35e04134848337236ceb6bf56e31e035df2b",
       "audited_declarations": [
@@ -44466,7 +44474,7 @@
       "stage": "LOOP",
       "title": "The share of a household that works, in the long run",
       "source": "formal/CompleteLoopLongShareWorkers.lean",
-      "source_sha256": "e554b63378acddc7b56a92ec6f45e85495fca6dc84fde83444b91c9a2806d07c",
+      "source_sha256": "33fef88a12a229d31c2b19eabfa874803989ef3abd71233c4c0f78b6cfd7b2a7",
       "audit_log": "evidence/axioms/CompleteLoopLongShareWorkers.txt",
       "audit_log_sha256": "f517de07f4e67496f165876a8330e7611a7f47030b09b7bd3886416d9d5cef6c",
       "audited_declarations": [
@@ -44490,7 +44498,7 @@
       "stage": "LOOP",
       "title": "One outcome or many, when people differ and when compute is short",
       "source": "formal/CompleteLoopOutcomes.lean",
-      "source_sha256": "d5736e8212411296c74127fb7b2fbe411f2d63f9b87f277d0d37e3bdbfc0029d",
+      "source_sha256": "854edab4599c04229f4967c56f1d6297f3b02f73424915d514e4cb6d2440f49d",
       "audit_log": "evidence/axioms/CompleteLoopOutcomes.txt",
       "audit_log_sha256": "3937ff7364a1dd5eaec1d60cc6d436d80db7ed8e7a7a1549497e6b5298ce1206",
       "audited_declarations": [
@@ -44524,7 +44532,7 @@
       "stage": "OLDER",
       "title": "Saving at the margin in the complete core, with risk and no last date",
       "source": "formal/CoreMargins.lean",
-      "source_sha256": "b8400384a0867510e09636a8befb8073f5a2689ad02802a48245b79965c2ef6d",
+      "source_sha256": "3227d3460b2b14c2a0804cabfdee7a65ea7b8abd161a1d2f2e7e39b5442d8518",
       "audit_log": "evidence/axioms/CoreMargins.txt",
       "audit_log_sha256": "2bc257b704d454a4a8130b238c0109ac465b0f63cb82f7861a80b6f597f3ba3a",
       "audited_declarations": [
@@ -44539,7 +44547,7 @@
       "stage": "OLDER",
       "title": "One joint equilibrium with its parts derived",
       "source": "formal/CoreJointTuple.lean",
-      "source_sha256": "2d751bd4511873f16e2fabae6ae1351775b287ce47269ee61e09267a2feb0e17",
+      "source_sha256": "a5cd51121779084ffeb0b69dafe402168484d7b0b28457f61bc6e31a9906e3e6",
       "audit_log": "evidence/axioms/CoreJointTuple.txt",
       "audit_log_sha256": "e2ae6531bfa351a881aacdfb21cb3659988b8692d1ef6a942db2ca3ad9da56ac",
       "audited_declarations": [
@@ -44570,7 +44578,7 @@
       "stage": "OLDER",
       "title": "The complete core at its edges: a pair of outcomes, floors, interest, crowds and a stock",
       "source": "formal/CoreAtTheEdges.lean",
-      "source_sha256": "8cb71c937f03810e6b5505d1da1e47e70ee97b0b42d2b9d0aa08a734f7054c30",
+      "source_sha256": "8a5e5370034b40bd3a165cd5770003a77e8702636bc2f1c5d30d88b791e4ac01",
       "audit_log": "evidence/axioms/CoreAtTheEdges.txt",
       "audit_log_sha256": "ec0620fa4b1a35209cba6302a3b887782ec2b0938a8d3b6d7a784cdbccff2ba6",
       "audited_declarations": [
@@ -44983,7 +44991,7 @@
       "stage": "LOOP",
       "title": "The vote that changes hours, with idle compute and no rule on its use",
       "source": "formal/CompleteLoopHoursNoRule.lean",
-      "source_sha256": "6e80e920b988604653cbaa1c3412c6256ece272d31f675269061d6bc27466a74",
+      "source_sha256": "2b2aa2fc2f8ed4decaa182e5fdb22b1ce77956289d91d68d6ce10dd1833d9cf0",
       "audit_log": "evidence/axioms/CompleteLoopHoursNoRule.txt",
       "audit_log_sha256": "e79df5112aada8344764bab5df495a7bde144a9a3610d1d8f8a903f1029fc914",
       "audited_declarations": [
@@ -45081,7 +45089,7 @@
       "stage": "CORE",
       "title": "The core with steady growth and no last date",
       "source": "formal/CoreGrowth.lean",
-      "source_sha256": "143ac8b644608fc2c7a8865f1cb5d089469057ac9fade849a116dbb5d0dcde0d",
+      "source_sha256": "81885cfbc2c0b1d345415d1b34c04224363e19f0164bff9b8e551e4cbfd54081",
       "audit_log": "evidence/axioms/CoreGrowth.txt",
       "audit_log_sha256": "0ebaedf3263ee06ea5ed6e439443dba24ab96961a1af9da3cb4e27b768bea278",
       "audited_declarations": [
@@ -45100,7 +45108,7 @@
       "stage": "CORE",
       "title": "The core with goods that differ and households that want different baskets",
       "source": "formal/CoreGoods.lean",
-      "source_sha256": "65a7054ad8e0e3b8ad7b83df9ad6cd9824472a26d6e06b93010b934108e1e795",
+      "source_sha256": "172e8262c134f35911c6c0d6c19b1ada3d9999a6459b438914bdfb4c7a667eb7",
       "audit_log": "evidence/axioms/CoreGoods.txt",
       "audit_log_sha256": "9badde8d87f515f3c9453f5142225cade2dacb8b4d5d9b10aba4b65e6cfb64a8",
       "audited_declarations": [
@@ -45136,7 +45144,7 @@
       "stage": "CORE",
       "title": "The core with people who are born and die inside families",
       "source": "formal/CoreFamilies.lean",
-      "source_sha256": "c20cf3fdf59c4ccbc0946ab1f731b6431dfda774c2491082f9064d450ee6dfb1",
+      "source_sha256": "932e5c58c9ca588bd54def6d175e0e0f20c7c67254b0befa2e5fb80d36a76a70",
       "audit_log": "evidence/axioms/CoreFamilies.txt",
       "audit_log_sha256": "72be3261b5c7e26e6ac018a8eb48bf5a4d60e335250bc34c9c6acfa93129f541",
       "audited_declarations": [
@@ -45157,7 +45165,7 @@
       "stage": "CORE",
       "title": "The equilibrium by lot under a vote on the levy's split",
       "source": "formal/CompleteLoopLot.lean",
-      "source_sha256": "94ff47cf187cea181458514caa6e903150931ac92b9007ca08c74dbb3ba999f5",
+      "source_sha256": "76137393cd86c8d571d0578e6df5d6c406f40362260eb6973f8d4d71812812bd",
       "audit_log": "evidence/axioms/CompleteLoopLot.txt",
       "audit_log_sha256": "1d96519637be7ba8d2d065e61844fe9b71c9a9b7741243a3b32f2e6fda4a29da",
       "audited_declarations": [
@@ -45170,7 +45178,7 @@
       "stage": "CORE",
       "title": "One economy: named stocks, steady growth, and people born and dying in families",
       "source": "formal/CoreOneEconomy.lean",
-      "source_sha256": "752b8a58ecdf7d145669147d62a7c649c6ded87b42d6906915fa21d8d9a91d5e",
+      "source_sha256": "f1950b2f657a3f1b8c6cc7021649c6ab6088a747243921f62b473d0b185baf5b",
       "audit_log": "evidence/axioms/CoreOneEconomy.txt",
       "audit_log_sha256": "249a75ad0dea6ec0d4ed2d9bfdb93f04316a2c7a3d903e1a19455033024dc777",
       "audited_declarations": [
@@ -45181,6 +45189,39 @@
         "CoreOneEconomy.one_economy",
         "CoreOneEconomy.stock_without_heir_NEGATIVE",
         "CoreOneEconomy.one_economy_witness"
+      ]
+    },
+    "CoreByPlace": {
+      "stage": "CORE",
+      "title": "Labour, the ballot and the voting rule by place and date",
+      "source": "formal/CoreByPlace.lean",
+      "source_sha256": "458bea9dd38a3e4faca208f0c09c221901294d200c5bd3bbddd2c602eef8be68",
+      "audit_log": "evidence/axioms/CoreByPlace.txt",
+      "audit_log_sha256": "fc732030a13e0f39c6c6cc1216a4e36c8f9af5b64441291ec5e6b10e1a1f72f1",
+      "audited_declarations": [
+        "CoreByPlace.placed",
+        "CoreByPlace.Loop",
+        "CoreByPlace.by_place",
+        "CoreByPlace.no_work_yet_NEGATIVE",
+        "CoreByPlace.dataW",
+        "CoreByPlace.by_place_witness"
+      ]
+    },
+    "CoreWear": {
+      "stage": "CORE",
+      "title": "Stocks that wear at unlike rates through use",
+      "source": "formal/CoreWear.lean",
+      "source_sha256": "5378917c6c5c19bd64c6d9e71a78d8d6fc450e4944f0c5582841a41a07c24d57",
+      "audit_log": "evidence/axioms/CoreWear.txt",
+      "audit_log_sha256": "d9226658d427e1cbfb53aab470cf4b93f3d0ea63b471fe267e2f0a2c8beebcf9",
+      "audited_declarations": [
+        "CoreWear.mk_worn",
+        "CoreWear.worn_reg",
+        "CoreWear.rate_eq",
+        "CoreWear.wear_node",
+        "CoreWear.one_rate_NEGATIVE",
+        "CoreWear.wear_loop",
+        "CoreWear.wear_witness"
       ]
     }
   },

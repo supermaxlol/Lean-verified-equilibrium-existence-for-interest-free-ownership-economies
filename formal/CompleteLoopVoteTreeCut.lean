@@ -39,6 +39,8 @@ plans are `VInf.Alloc`; the ballots use the original `ySplit` and `yInv`.
   tree with levies at most `lbar` and at most `k` closures in a row. They do not
   depend on the levies, so one band serves many levy rules. PROVED `bands_ballot`: one
   set serves every ballot on the split inside the economy's own, too.
+- Labour, the ballot's limits and the voting rule may differ by node, within
+  `CompleteLoopVoteTree.NodeData`. `VInf.Plain` names the case where they do not.
 - The steps, each PROVED:
   - `cut_ok`, `votes_consumption_floor`: every cut of the tree at date `T` has a
     vote equilibrium, with bounds that do not depend on `T`.
@@ -95,12 +97,60 @@ universe u
 variable {S : Type u} {I κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J]
 
 /-- **The voting economy on the infinite tree of shock histories.** The levy,
-the switch for financing and the chance of each history. -/
+the switch for financing and the chance of each history. Labour, the ballot's limits and
+the voting rule may differ by history, as in `VTree`. When they are not named they are those
+of `VData` everywhere. -/
 structure VInf (S : Type u) (I κ J : Type*) [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J]
     extends VData I κ J where
   lam : IHist S → ℝ
   kap : IHist S → ℝ
   pr : IHist S → ℝ
+  lq : ℝ := 1
+  lab : I → IHist S → ℝ := fun j _ => ℓ j
+  lo : IHist S → ℝ := fun _ => tlo
+  hi : IHist S → ℝ := fun _ => thi
+  rl : IHist S → VotingRulesOnMenu.VotingRule I := fun _ => rule
+  keep : NodeData ℓ tlo thi rule (itree S) kap lq lab lo hi rl := by
+    exact nodeData_same _ _ _ _ _ _
+
+/-- What differs by history keeps its bounds on a tree cut at a last date. -/
+theorem VInf.keep_cut (W : VInf S I κ J) (T : ℕ) :
+    NodeData W.ℓ W.tlo W.thi W.rule (histTree S T) (fun n => W.kap (emb T n)) W.lq
+      (fun j n => W.lab j (emb T n)) (fun n => W.lo (emb T n)) (fun n => W.hi (emb T n))
+      fun n => W.rl (emb T n) where
+  lq_pos := W.keep.lq_pos
+  lq_le := W.keep.lq_le
+  lab_low := fun j n => W.keep.lab_low j _
+  lab_sum := fun h n => W.keep.lab_sum h _
+  lab_shut := fun j n k h0 hk => W.keep.lab_shut j _ _ h0 (by
+    show ipar (emb T k) = some (emb T n)
+    rw [emb_par, show histPar k = some n from hk]; rfl)
+  lo_ge := fun n => W.keep.lo_ge _
+  lo_le := fun h n => W.keep.lo_le h _
+  hi_le := fun n => W.keep.hi_le _
+  quota := fun h n => W.keep.quota h _
+  cont := fun h n j => W.keep.cont h _ j
+
+/-- **Nothing but the levy, the gate and the chances differs by history.** Economies written
+without the data by node are of this kind, and so is `onTree`. -/
+class VInf.Plain (W : VInf S I κ J) : Prop where
+  lq : W.lq = 1
+  lab : W.lab = fun j _ => W.ℓ j
+  lo : W.lo = fun _ => W.tlo
+  hi : W.hi = fun _ => W.thi
+  rl : W.rl = fun _ => W.rule
+
+theorem VInf.Plain.out (W : VInf S I κ J) [hW : W.Plain] :
+    ∃ (D : VData I κ J) (lam kap pr : IHist S → ℝ),
+      W = { D with lam := lam, kap := kap, pr := pr } := by
+  obtain ⟨D, lam, kap, pr, lq, lab, lo, hi, rl, keep⟩ := W
+  obtain ⟨h1, h2, h3, h4, h5⟩ := hW
+  obtain rfl : lq = 1 := h1
+  obtain rfl : lab = fun j _ => D.ℓ j := h2
+  obtain rfl : lo = fun _ => D.tlo := h3
+  obtain rfl : hi = fun _ => D.thi := h4
+  obtain rfl : rl = fun _ => D.rule := h5
+  exact ⟨D, lam, kap, pr, rfl⟩
 
 /-- **The economy cut at date `T`**, with the least capacity `c` to carry out
 of every node. -/
@@ -110,7 +160,13 @@ def VInf.cut (W : VInf S I κ J) (T : ℕ) (c : ℝ) : VTree (Hist S T) I κ J :
     lam := fun n => W.lam (emb T n)
     kap := fun n => W.kap (emb T n)
     pr := fun n => W.pr (emb T n)
-    cl := fun _ => c }
+    cl := fun _ => c
+    lq := W.lq
+    lab := fun j n => W.lab j (emb T n)
+    lo := fun n => W.lo (emb T n)
+    hi := fun n => W.hi (emb T n)
+    rl := fun n => W.rl (emb T n)
+    keep := W.keep_cut T }
 
 /-- **The conditions on the infinite tree**: levies between zero and `lbar`,
 financing open or closed with at most `k` closures in a row, positive chances
@@ -255,7 +311,13 @@ def VInf.full : VTree (IHist S) I κ J :=
     lam := W.lam
     kap := W.kap
     pr := W.pr
-    cl := fun _ => c }
+    cl := fun _ => c
+    lq := W.lq
+    lab := W.lab
+    lo := W.lo
+    hi := W.hi
+    rl := W.rl
+    keep := W.keep }
 
 /-- The households' side, with CRRA utility (zero where consumption is not
 positive, a value no plan with positive consumption meets). -/
@@ -268,6 +330,12 @@ variable (z : Plan (IHist S)) (a : I → IHist S → ℝ)
 noncomputable def VInf.r : IHist S → ℝ := (nums (W.full c) plain z).1
 /-- The incomes the households face. -/
 noncomputable def VInf.y : I → IHist S → ℝ := (nums (W.full c) plain z).2
+
+omit [Fintype S] in
+/-- In a plain economy a household earns its one amount of labour times the wage. -/
+theorem VInf.Plain.y {W : VInf S I κ J} [hW : W.Plain] {c : ℝ} {z : Plan (IHist S)} (j : I)
+    (n : IHist S) : W.y c z j n = W.ℓ j * wgN (W.full c) plain z n := by
+  show W.lab j n * _ = _; rw [hW.lab]
 
 /-- The economy a household faces, at incomes `y'`. -/
 noncomputable def VInf.at (y' : I → IHist S → ℝ) : TreeEcon (IHist S) I :=
@@ -288,7 +356,7 @@ def VInf.Gains (j : I) (n : IHist S) (y' : I → IHist S → ℝ) : Prop :=
 /-- **A coalition carries a change**: it is decisive under the rule and every
 member gains. -/
 def VInf.Moves (n : IHist S) (y' : I → IHist S → ℝ) : Prop :=
-  ∃ G : Finset I, VotingPower.Decisive (W.rule.weights (xN (W.full c) plain z a n)) W.rule.quota G ∧
+  ∃ G : Finset I, VotingPower.Decisive ((W.rl n).weights (xN (W.full c) plain z a n)) (W.rl n).quota G ∧
     ∀ i ∈ G, W.Gains c z a i n y'
 
 /-- **The node laws and best plans with no last date.** At every node: each
@@ -304,7 +372,7 @@ structure VInf.Alloc : Prop where
       valN (W.at c z (W.y c z)) 0 j b N ≤ valN (W.at c z (W.y c z)) 0 j (a j) N + ε
   clear : ∀ n, z n 0 = ∑ j, a j n
   build : ∀ n, z n 1 = capOut (W.full c) plain z n
-  split_mem : ∀ n, z n 2 ∈ Set.Icc W.tlo W.thi
+  split_mem : ∀ n, z n 2 ∈ Set.Icc (W.lo n) (W.hi n)
   share_mem : ∀ n, z n 3 ∈ Set.Icc (0 : ℝ) 1
 
 /-- **A vote equilibrium with no last date.** At every node: each household
@@ -317,7 +385,7 @@ The changed incomes are those of `CompleteLoopVoteTree`, `ySplit` and `yInv`,
 on this economy. A household's gain keeps its plan outside the subtree below
 the node. -/
 structure VInf.VoteEq : Prop extends VInf.Alloc W c z a where
-  split_unbeaten : ∀ n, ∀ τ ∈ Set.Icc W.tlo W.thi, ¬ W.Moves c z a n (ySplit (W.full c) plain z a n τ)
+  split_unbeaten : ∀ n, ∀ τ ∈ Set.Icc (W.lo n) (W.hi n), ¬ W.Moves c z a n (ySplit (W.full c) plain z a n τ)
   invest_unbeaten : ∀ n, ∀ θ ∈ Set.Icc (0 : ℝ) 1, ¬ W.Moves c z a n (yInv (W.full c) plain z a n θ)
 
 end NoLastDate
@@ -351,12 +419,12 @@ theorem clampR_eq {lo hi x : ℝ} (h : x ∈ Set.Icc lo hi) : clampR lo hi x = x
 /-- **The votes read from an allocation of the economy cut at `T`**, kept in
 the box. Inside the bounds the clamps change nothing. -/
 noncomputable def VInf.vOf (W : VInf S I κ J) (T : ℕ) (cT Rb Yb : ℝ) (yl : I → ℝ)
-    (lo hi : Fin 4 → ℝ) (z : Plan (Hist S T)) (n : IHist S) : Vt I :=
+    (lo hi : IHist S → Fin 4 → ℝ) (z : Plan (Hist S T)) (n : IHist S) : Vt I :=
   (clampR 0 Rb (ext T (nums (W.cut T cT) plain z).1 n),
     fun j => clampR (yl j) Yb (ext T ((nums (W.cut T cT) plain z).2 j) n),
-    fun i => clampR (lo i) (hi i) (ext T (fun m => z m i) n))
+    fun i => clampR (lo n i) (hi n i) (ext T (fun m => z m i) n))
 
-variable [Fintype S] {W : VInf S I κ J} {T : ℕ} {cT Rb Yb δ : ℝ} {yl : I → ℝ} {lo hi : Fin 4 → ℝ}
+variable [Fintype S] {W : VInf S I κ J} {T : ℕ} {cT Rb Yb δ : ℝ} {yl : I → ℝ} {lo hi : IHist S → Fin 4 → ℝ}
   {z : Plan (Hist S T)}
 
 /-- The households' side of the cut, with CRRA utility. -/
@@ -465,9 +533,9 @@ noncomputable def VInf.rTop (W : VInf S I κ J) (m0 M : ℝ) : ℝ :=
 /-- The top of incomes from work, the same on every cut. -/
 noncomputable def VInf.yTop (W : VInf S I κ J) (M : ℝ) : ℝ := W.prod.ω * W.prod.top M
 /-- The bottom of the box for a node's decisions. -/
-def VInf.zlo (W : VInf S I κ J) (m0 c : ℝ) : Fin 4 → ℝ := ![m0, c, W.tlo, 0]
+def VInf.zlo (W : VInf S I κ J) (m0 c : ℝ) (n : IHist S) : Fin 4 → ℝ := ![m0, c, W.lo n, 0]
 /-- The top of the box for a node's decisions. -/
-def VInf.zhi (W : VInf S I κ J) (M ch : ℝ) : Fin 4 → ℝ := ![M, ch, W.thi, 1]
+def VInf.zhi (W : VInf S I κ J) (M ch : ℝ) (n : IHist S) : Fin 4 → ℝ := ![M, ch, W.hi n, 1]
 
 /-- The first node of a cut has chance one. -/
 theorem root_sum [DecidableEq S] {W : VInf S I κ J} {lbar : ℝ} {k : ℕ}
@@ -498,21 +566,21 @@ flattened below some `δ ≤ 1/(T+1)`. -/
 theorem cuts_finEq [DecidableEq S] [Nonempty I] {W : VInf S I κ J} {lbar : ℝ}
     {k : ℕ} (hb : VoteBase W.toVData lbar) (h : InfOK W lbar k) (hℓ : ∀ j, 0 < W.ℓ j) :
     ∃ m0 M c cT ch, 0 < m0 ∧ m0 ≤ W.P.K0 ∧ W.P.K0 ≤ M ∧ 0 < c ∧ c ≤ cT ∧
-      (∀ j, 0 < yLow W.toVData lbar m0 c j) ∧
+      (∀ j, 0 < W.lq * yLow W.toVData lbar m0 c j) ∧
       ∀ T : ℕ, ∃ (z : Plan (Hist S T)) (a : I → Hist S T → ℝ) (δ : ℝ), 0 < δ ∧ δ ≤ 1 / (T + 1) ∧
         VHypT (W.cut T cT) lbar M ch (fun _ => m0) ∧ VoteEq (W.cut T cT) plain z a ∧
         Slopes (W.cut T cT) plain z a ∧ (∀ n, NodeBounds (W.cut T cT) lbar m0 M c ch z a n) ∧
-        FinEq ((W.fam cT).at (W.vOf T cT (W.rTop m0 M) (W.yTop M) (yLow W.toVData lbar m0 c)
+        FinEq ((W.fam cT).at (W.vOf T cT (W.rTop m0 M) (W.yTop M) (fun j => W.lq * yLow W.toVData lbar m0 c j)
           (W.zlo m0 cT) (W.zhi M ch) z)) T δ (fun n => z n 0) a := by
   obtain ⟨m0, M, c, cT, ch, h1, h2, h3, h4, h5, h6, hV⟩ := votes_consumption_floor.{u} hb k
-  refine ⟨m0, M, c, cT, ch, h1, h2, h3, h4, h5, fun j => h6 j (hℓ j), fun T => ?_⟩
+  refine ⟨m0, M, c, cT, ch, h1, h2, h3, h4, h5, fun j => mul_pos W.keep.lq_pos (h6 j (hℓ j)), fun T => ?_⟩
   obtain ⟨hyp, ⟨z, a, hv, hs, hr⟩, hnb⟩ :=
     hV (Hist S T) (W.cut T cT) rfl rfl (cut_ok h T cT) (root_sum h T cT)
   have hn := hnb z a hv hr
   have hR : ∀ n, (nums (W.cut T cT) plain z).1 n ∈ Set.Icc 0 (W.rTop m0 M) := fun n =>
     (hn n).returns
   have hy : ∀ j n, (nums (W.cut T cT) plain z).2 j n
-      ∈ Set.Icc (yLow W.toVData lbar m0 c j) (W.yTop M) := fun j n => (hn n).income j
+      ∈ Set.Icc (W.lq * yLow W.toVData lbar m0 c j) (W.yTop M) := fun j n => (hn n).income j
   have hπ : ∀ j n, 0 < (frT W T cT).π j n := fun j n =>
     mul_pos (pow_pos (hb.reg.β_pos j) _) (h.pr_pos _)
   choose d hd hD using fun j => opt_cut (lo := W.zlo m0 cT) (hi := W.zhi M ch) hR hy h.open_or
@@ -703,8 +771,8 @@ def box (rT yT : ℝ) (yl : I → ℝ) (lo hi : Fin 4 → ℝ) : Set (Vt I) :=
 lies in `[m0, M]` at every node, incomes from work are at least `yl j > 0`, and
 utility is CRRA, bounded above by `topU`. -/
 theorem fam_hyp (hb : VoteBase W.toVData lbar) (h : InfOK W lbar k) {m0 M rT yT c : ℝ}
-    {yl : I → ℝ} {lo hi : Fin 4 → ℝ} (hm : 0 < m0) (hyl : ∀ j, 0 < yl j) :
-    FHyp (W.fam c) (fun _ => box (I := I) rT yT yl lo hi) (fun _ => m0) (fun _ => M) (fun j _ => yl j)
+    {yl : I → ℝ} {lo hi : IHist S → Fin 4 → ℝ} (hm : 0 < m0) (hyl : ∀ j, 0 < yl j) :
+    FHyp (W.fam c) (fun n => box (I := I) rT yT yl (lo n) (hi n)) (fun _ => m0) (fun _ => M) (fun j _ => yl j)
       (topU W.σ) := by
   have hσ := hb.σ_gt_one
   have htop : ∀ j, 1 / (W.σ j - 1) ≤ topU W.σ := fun j =>
@@ -996,16 +1064,17 @@ theorem limit_core_from [DecidableEq S] [Nonempty S] [Nonempty I] (hb : VoteBase
       (∀ n i, Tendsto (fun q => CompleteLoopTreeInf.ext (φ q) (fun m => zT (φ q) m i) n) atTop (𝓝 (z n i))) ∧
       (∀ j n, Tendsto (fun q => CompleteLoopTreeInf.ext (φ q) (aT (φ q) j) n) atTop (𝓝 (a j n))) ∧
       W.Alloc cT z a ∧ (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧
-      (∀ T (m : Hist S T), m.1.val < T → ∀ i, zT T m i ∈ Set.Icc (W.zlo m0 cT i) (W.zhi M ch i)) ∧
-      (∀ i, W.zlo m0 cT i ≤ W.zhi M ch i) ∧ z ∈ ZBox (W.full cT) M ch ∧
+      (∀ T (m : Hist S T), m.1.val < T → ∀ i, zT T m i ∈
+        Set.Icc (W.zlo m0 cT (emb T m) i) (W.zhi M ch (emb T m) i)) ∧
+      (∀ n i, W.zlo m0 cT n i ≤ W.zhi M ch n i) ∧ z ∈ ZBox (W.full cT) M ch ∧
       VHypT (W.full cT) lbar M ch (fun _ => m0) ∧
-      (∀ n i, z n i ∈ Set.Icc (W.zlo m0 cT i) (W.zhi M ch i)) := by
+      (∀ n i, z n i ∈ Set.Icc (W.zlo m0 cT n i) (W.zhi M ch n i)) := by
   obtain ⟨h1, h2, h3, h4, h5, h6, hV⟩ := B
   have hT := fun T => hV (Hist S T) (W.cut T cT) rfl rfl (cut_ok h T cT) (root_sum h T cT)
   have hyp := fun T => (hT T).1
   choose zT aT hv hs hbd using fun T => (hT T).2.1
   have hnb := fun T => (hT T).2.2 (zT T) (aT T) (hv T) (hbd T)
-  set yl := yLow W.toVData lbar m0 c
+  set yl := fun j => W.lq * yLow W.toVData lbar m0 c j
   set rT := W.rTop m0 M
   set yT := W.yTop M
   set lo := W.zlo m0 cT
@@ -1016,15 +1085,15 @@ theorem limit_core_from [DecidableEq S] [Nonempty S] [Nonempty I] (hb : VoteBase
   have hyl : ∀ j, yl j ≤ yT := fun j => ((hnb 0 r0).income j).1.trans ((hnb 0 r0).income j).2
   have hcch : cT ≤ ch := (hyp 0).cl_le r0
   have hmM : m0 ≤ M := h2.trans h3
-  have hlohi : ∀ i, lo i ≤ hi i := by
-    intro i
+  have hlohi : ∀ n i, lo n i ≤ hi n i := by
+    intro n i
     fin_cases i
     · exact hmM
     · exact hcch
-    · exact hb.tlo_le
+    · exact W.keep.lo_le hb.tlo_le n
     · show (0 : ℝ) ≤ 1; norm_num
-  have hvB : ∀ T n, v T n ∈ box rT yT yl lo hi := fun T n =>
-    ⟨clampR_mem hrT _, fun j _ => clampR_mem (hyl j) _, fun i _ => clampR_mem (hlohi i) _⟩
+  have hvB : ∀ T n, v T n ∈ box rT yT yl (lo n) (hi n) := fun T n =>
+    ⟨clampR_mem hrT _, fun j _ => clampR_mem (hyl j) _, fun i _ => clampR_mem (hlohi _ i) _⟩
   -- plans and votes converge at every node along one subsequence of dates
   have hg0 : 0 ≤ gTop W.toVData M := by
     obtain ⟨e1, e2⟩ := (hnb 0 r0).claims (Classical.arbitrary I)
@@ -1036,12 +1105,12 @@ theorem limit_core_from [DecidableEq S] [Nonempty S] [Nonempty I] (hb : VoteBase
     · exact (hnb T _).claims j
     · exact ⟨le_rfl, hg0⟩
   obtain ⟨φ, hφ, a, vs, hvs, hla, hlv⟩ : ∃ φ : ℕ → ℕ, StrictMono φ ∧
-      ∃ (a : I → IHist S → ℝ) (vs : IHist S → Vt I), (∀ n, vs n ∈ box rT yT yl lo hi) ∧
+      ∃ (a : I → IHist S → ℝ) (vs : IHist S → Vt I), (∀ n, vs n ∈ box rT yT yl (lo n) (hi n)) ∧
         (∀ j n, Tendsto (fun q => CompleteLoopTreeInf.ext (φ q) (aT (φ q) j) n) atTop
           (𝓝 (a j n))) ∧ ∀ n, Tendsto (fun q => v (φ q) n) atTop (𝓝 (vs n)) := by
     have hK : IsCompact ((Set.pi Set.univ fun _ : I => Set.pi Set.univ fun _ : IHist S =>
-        Set.Icc 0 (gTop W.toVData M)) ×ˢ Set.pi Set.univ fun _ : IHist S =>
-          box (I := I) rT yT yl lo hi) :=
+        Set.Icc 0 (gTop W.toVData M)) ×ˢ Set.pi Set.univ fun n : IHist S =>
+          box (I := I) rT yT yl (lo n) (hi n)) :=
       (isCompact_univ_pi fun _ => isCompact_univ_pi fun _ => isCompact_Icc).prod
         (isCompact_univ_pi fun _ => isCompact_Icc.prod
           ((isCompact_univ_pi fun _ => isCompact_Icc).prod (isCompact_univ_pi fun _ => isCompact_Icc)))
@@ -1060,7 +1129,8 @@ theorem limit_core_from [DecidableEq S] [Nonempty S] [Nonempty I] (hb : VoteBase
     have e1 : kN (W.cut T cT) plain (zT T) kk = zT T m 0 := by unfold kN; rw [hkk]; rfl
     have e2 : cap (W.cut T cT) (zT T) kk = zT T m 1 := by unfold cap; rw [hkk]
     exact ⟨e1 ▸ (hnb T kk).capital.1, e1 ▸ (hnb T kk).capital.2, e2 ▸ (hnb T kk).capacity.2⟩
-  have hmem : ∀ T (m : Hist S T), m.1.val < T → ∀ i, zT T m i ∈ Set.Icc (lo i) (hi i) := by
+  have hmem : ∀ T (m : Hist S T), m.1.val < T → ∀ i, zT T m i ∈
+      Set.Icc (lo (emb T m) i) (hi (emb T m) i) := by
     intro T m hm i
     have hi' := hin T m (inner_cut hm)
     fin_cases i
@@ -1074,7 +1144,7 @@ theorem limit_core_from [DecidableEq S] [Nonempty S] [Nonempty I] (hb : VoteBase
   have hhere : ∀ q (m : Hist S (φ q)), m.1.val < φ q → ∀ i,
       zc q (emb (φ q) m) i = zT (φ q) m i := by
     intro q m hm i
-    show clampR (lo i) (hi i) (CompleteLoopTreeInf.ext (φ q) (fun m => zT (φ q) m i)
+    show clampR (lo _ i) (hi _ i) (CompleteLoopTreeInf.ext (φ q) (fun m => zT (φ q) m i)
       (emb (φ q) m)) = _
     rw [ext_emb, clampR_eq (hmem _ m hm i)]
   have hAg : ∀ q (n : IHist S) (hq : n.1 < φ q),
@@ -1155,9 +1225,9 @@ theorem limit_core_from [DecidableEq S] [Nonempty S] [Nonempty I] (hb : VoteBase
   -- plans stay best
   have hylp : ∀ j, 0 ≤ yl j := fun j => by
     rcases (hb.ℓ_nonneg j).eq_or_lt with e | e
-    · show 0 ≤ yLow W.toVData lbar m0 c j
-      unfold yLow; rw [← e, zero_mul]
-    · exact (h6 j e).le
+    · show 0 ≤ W.lq * yLow W.toVData lbar m0 c j
+      unfold yLow; rw [← e, zero_mul, mul_zero]
+    · exact (mul_pos W.keep.lq_pos (h6 j e)).le
   have hplan : ∀ j, Limits (W.house cT) j (a j) ∧
       (∀ n, 0 < cN (W.house cT) (W.r cT z) (W.y cT z) j (a j) n) ∧
       ∀ b, Limits (W.house cT) j b → (∀ n, 0 < cN (W.house cT) (W.r cT z) (W.y cT z) j b n) →
@@ -1165,7 +1235,8 @@ theorem limit_core_from [DecidableEq S] [Nonempty S] [Nonempty I] (hb : VoteBase
             * crraUtility (W.σ j) (cN (W.house cT) (W.r cT z) (W.y cT z) j b n))
           ≤ dsum N (fun n => (W.house cT).π j n
             * crraUtility (W.σ j) (cN (W.house cT) (W.r cT z) (W.y cT z) j (a j) n)) + ε := fun j => by
-    obtain ⟨pl, low, Q, hp1, hp2, hp3, hp4⟩ := safe_plan hb h cT (h6 j) (hylp j) (hj j)
+    obtain ⟨pl, low, Q, hp1, hp2, hp3, hp4⟩ := safe_plan hb h cT
+      (fun e => mul_pos W.keep.lq_pos (h6 j e)) (hylp j) (hj j)
     refine CompleteLoopTreeCatch.catch_limit (E := W.house cT) (j := j) (σ := W.σ j) rfl
       (hb.σ_gt_one j) (fun n => mul_pos (pow_pos (hb.reg.β_pos j) _) (h.pr_pos n))
       (mul_nonneg (hb.x0_nonneg j) hb.reg.K0_pos.le) (sub_nonneg.mpr hb.reg.δ_le_one) hφ
@@ -1193,7 +1264,8 @@ theorem limit_core_from [DecidableEq S] [Nonempty S] [Nonempty I] (hb : VoteBase
   · refine (hzc n i).congr' ?_
     filter_upwards [hev n] with q hq
     show clampR _ _ _ = _
-    rw [ext_cut _ hq.le, clampR_eq (hmem _ _ hq i)]
+    rw [ext_cut _ hq.le]
+    exact clampR_eq (hmem _ (cutN (φ q) n hq.le) hq i)
   · exact
     { limits := fun j => (hplan j).1
       pos := hc
@@ -1234,10 +1306,11 @@ theorem limit_core [DecidableEq S] [Nonempty S] [Nonempty I] (hb : VoteBase W.to
       (∀ n i, Tendsto (fun q => CompleteLoopTreeInf.ext (φ q) (fun m => zT (φ q) m i) n) atTop (𝓝 (z n i))) ∧
       (∀ j n, Tendsto (fun q => CompleteLoopTreeInf.ext (φ q) (aT (φ q) j) n) atTop (𝓝 (a j n))) ∧
       W.Alloc cT z a ∧ (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧
-      (∀ T (m : Hist S T), m.1.val < T → ∀ i, zT T m i ∈ Set.Icc (W.zlo m0 cT i) (W.zhi M ch i)) ∧
-      (∀ i, W.zlo m0 cT i ≤ W.zhi M ch i) ∧ z ∈ ZBox (W.full cT) M ch ∧
+      (∀ T (m : Hist S T), m.1.val < T → ∀ i, zT T m i ∈
+        Set.Icc (W.zlo m0 cT (emb T m) i) (W.zhi M ch (emb T m) i)) ∧
+      (∀ n i, W.zlo m0 cT n i ≤ W.zhi M ch n i) ∧ z ∈ ZBox (W.full cT) M ch ∧
       VHypT (W.full cT) lbar M ch (fun _ => m0) ∧
-      (∀ n i, z n i ∈ Set.Icc (W.zlo m0 cT i) (W.zhi M ch i)) := by
+      (∀ n i, z n i ∈ Set.Icc (W.zlo m0 cT n i) (W.zhi M ch n i)) := by
   obtain ⟨m0, M, c, cT, ch, B⟩ := votes_consumption_floor.{u} hb k
   exact ⟨m0, M, c, cT, ch, limit_core_from hb h hj B⟩
 
@@ -1250,14 +1323,14 @@ noncomputable def VInf.dInv (ρ : IHist S → ℝ → ℝ) (z : Plan (IHist S)) 
 
 /-- **The ballots through their slopes, with no last date.** -/
 structure VInf.Slopes (z : Plan (IHist S)) (a : I → IHist S → ℝ) : Prop where
-  split_up : ∀ n G, VotingPower.Decisive (W.rule.weights (xN (W.full c) plain z a n))
-    W.rule.quota G → (∀ i ∈ G, 0 < dSplit (W.full c) plain z a n i) → z n 2 = W.thi
-  split_down : ∀ n G, VotingPower.Decisive (W.rule.weights (xN (W.full c) plain z a n))
-    W.rule.quota G → (∀ i ∈ G, dSplit (W.full c) plain z a n i < 0) → z n 2 = W.tlo
-  invest_up : ∀ n G, VotingPower.Decisive (W.rule.weights (xN (W.full c) plain z a n))
-    W.rule.quota G → (∀ i ∈ G, 0 < W.dInv c plain z a n i) → z n 3 = 1
-  invest_down : ∀ n G, VotingPower.Decisive (W.rule.weights (xN (W.full c) plain z a n))
-    W.rule.quota G → (∀ i ∈ G, W.dInv c plain z a n i < 0) → z n 3 = 0
+  split_up : ∀ n G, VotingPower.Decisive ((W.rl n).weights (xN (W.full c) plain z a n))
+    (W.rl n).quota G → (∀ i ∈ G, 0 < dSplit (W.full c) plain z a n i) → z n 2 = W.hi n
+  split_down : ∀ n G, VotingPower.Decisive ((W.rl n).weights (xN (W.full c) plain z a n))
+    (W.rl n).quota G → (∀ i ∈ G, dSplit (W.full c) plain z a n i < 0) → z n 2 = W.lo n
+  invest_up : ∀ n G, VotingPower.Decisive ((W.rl n).weights (xN (W.full c) plain z a n))
+    (W.rl n).quota G → (∀ i ∈ G, 0 < W.dInv c plain z a n i) → z n 3 = 1
+  invest_down : ∀ n G, VotingPower.Decisive ((W.rl n).weights (xN (W.full c) plain z a n))
+    (W.rl n).quota G → (∀ i ∈ G, W.dInv c plain z a n i < 0) → z n 3 = 0
 
 end SlopesDef
 
@@ -1430,34 +1503,34 @@ theorem slopes_of_limit (hm0 : 0 < m0) (hφ : StrictMono φ)
     (hal : ∀ j n, Tendsto (fun q => CompleteLoopTreeInf.ext (φ q) (aT (φ q) j) n) atTop (𝓝 (a j n)))
     (hA : W.Alloc cT z a) (hband : ∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M)
     (hmem : ∀ T (m : Hist S T), m.1.val < T → ∀ i,
-      zT T m i ∈ Set.Icc (W.zlo m0 cT i) (W.zhi M ch i))
-    (hlohi : ∀ i, W.zlo m0 cT i ≤ W.zhi M ch i) (hzB : z ∈ ZBox (W.full cT) M ch)
+      zT T m i ∈ Set.Icc (W.zlo m0 cT (emb T m) i) (W.zhi M ch (emb T m) i))
+    (hlohi : ∀ n i, W.zlo m0 cT n i ≤ W.zhi M ch n i) (hzB : z ∈ ZBox (W.full cT) M ch)
     (hfull : VHypT (W.full cT) lbar M ch (fun _ => m0))
-    (hzbox : ∀ n i, z n i ∈ Set.Icc (W.zlo m0 cT i) (W.zhi M ch i)) :
+    (hzbox : ∀ n i, z n i ∈ Set.Icc (W.zlo m0 cT n i) (W.zhi M ch n i)) :
     W.Slopes cT z a := by
   set lo := W.zlo m0 cT
   set hi := W.zhi M ch
   set zc : ℕ → Plan (IHist S) := fun q m i =>
-    clampR (lo i) (hi i) (CompleteLoopTreeInf.ext (φ q) (fun x => zT (φ q) x i) m) with hzcdef
+    clampR (lo m i) (hi m i) (CompleteLoopTreeInf.ext (φ q) (fun x => zT (φ q) x i) m) with hzcdef
   set ac : ℕ → I → IHist S → ℝ := fun q j => CompleteLoopTreeInf.ext (φ q) (aT (φ q) j) with hacdef
   set ρ : IHist S → ℝ → ℝ := hold (fun _ => m0) M
   have hev : ∀ (n : IHist S) (d : ℕ), ∀ᶠ q in atTop, n.1 + d < φ q := fun n d =>
     eventually_atTop.2 ⟨n.1 + d + 1, fun q hq => lt_of_lt_of_le (show n.1 + d < q by omega)
       (hφ.id_le q)⟩
-  have hclc : ∀ i, Continuous (clampR (lo i) (hi i)) := fun i =>
+  have hclc : ∀ n i, Continuous (clampR (lo n i) (hi n i)) := fun n i =>
     continuous_const.max (continuous_id.min continuous_const)
   have hzc : ∀ n i, Tendsto (fun q => zc q n i) atTop (𝓝 (z n i)) := fun n i => by
-    have := ((hclc i).tendsto _).comp (hzl n i)
+    have := ((hclc n i).tendsto _).comp (hzl n i)
     rwa [clampR_eq (hzbox n i)] at this
   have hzct : Tendsto zc atTop (𝓝 z) :=
     tendsto_pi_nhds.2 fun n => tendsto_pi_nhds.2 fun i => hzc n i
   have hzcB : ∀ q, zc q ∈ ZBox (W.full cT) M ch := fun q n => by
-    have hb' : ∀ i, zc q n i ∈ Set.Icc (lo i) (hi i) := fun i => clampR_mem (hlohi i) _
+    have hb' : ∀ i, zc q n i ∈ Set.Icc (lo n i) (hi n i) := fun i => clampR_mem (hlohi n i) _
     exact ⟨⟨hm0.le.trans (hb' 0).1, (hb' 0).2⟩, hb' 1, hb' 2, hb' 3⟩
   have hhere : ∀ q (m : Hist S (φ q)), m.1.val < φ q → ∀ i,
       zc q (emb (φ q) m) i = zT (φ q) m i := by
     intro q m hm i
-    show clampR (lo i) (hi i) (CompleteLoopTreeInf.ext (φ q) (fun m => zT (φ q) m i)
+    show clampR (lo _ i) (hi _ i) (CompleteLoopTreeInf.ext (φ q) (fun m => zT (φ q) m i)
       (emb (φ q) m)) = _
     rw [ext_emb, clampR_eq (hmem _ m hm i)]
   have hAg : ∀ q (m : Hist S (φ q)), m.1.val < φ q → Agree (zT (φ q)) (zc q) m0 M m := by
@@ -1526,9 +1599,9 @@ theorem slopes_of_limit (hm0 : 0 < m0) (hφ : StrictMono φ)
       (𝓝 (W.dInv cT ρ z a m j)) := fun m j =>
     (((hmu j m).mul (hxN m j)).neg).add
       (tendsto_finsetSum _ fun s _ => ((hmu j (ich m s)).mul (hmInc (ich m s) j)).div_const _)
-  have hwt : ∀ m j, Tendsto (fun q => W.rule.weights (xN (W.full cT) ρ (zc q) (ac q) m) j) atTop
-      (𝓝 (W.rule.weights (xN (W.full cT) ρ z a m) j)) := fun m j =>
-    ((hfull.weights_cont j).tendsto _).comp (tendsto_pi_nhds.2 fun j => hxN m j)
+  have hwt : ∀ m j, Tendsto (fun q => (W.rl m).weights (xN (W.full cT) ρ (zc q) (ac q) m) j) atTop
+      (𝓝 ((W.rl m).weights (xN (W.full cT) ρ z a m) j)) := fun m j =>
+    ((W.keep.cont hfull.weights_cont m j).tendsto _).comp (tendsto_pi_nhds.2 fun j => hxN m j)
   -- the slopes on the cuts, read on the whole tree
   have hcut : ∀ (n : IHist S) q (hq : n.1 < φ q),
       xN (W.full cT) ρ (zc q) (ac q) n = xN (W.cut (φ q) cT) plain (zT (φ q)) (aT (φ q))
@@ -1702,7 +1775,7 @@ theorem gain_pos_inf (hA : W.Alloc c z a) (hσ : ∀ j, 1 < W.σ j)
 theorem split_unbeaten_inf {lbar M ch m0 : ℝ} (hA : W.Alloc c z a) (hs : W.Slopes c z a)
     (hfull : VHypT (W.full c) lbar M ch (fun _ => m0)) (hzB : z ∈ ZBox (W.full c) M ch)
     (hband : ∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) :
-    ∀ n, ∀ τ ∈ Set.Icc W.tlo W.thi, ¬ W.Moves c z a n (ySplit (W.full c) plain z a n τ) := by
+    ∀ n, ∀ τ ∈ Set.Icc (W.lo n) (W.hi n), ¬ W.Moves c z a n (ySplit (W.full c) plain z a n τ) := by
   classical
   rintro n τ hτ ⟨G, hG, hgain⟩
   have hk : kN (W.full c) plain z = kN (W.full c) (hold (fun _ => m0) M) z :=
@@ -1716,7 +1789,7 @@ theorem split_unbeaten_inf {lbar M ch m0 : ℝ} (hA : W.Alloc c z a) (hs : W.Slo
     · exact (hA.limits j p).1
   have hy : 0 < yN (W.full c) plain z n := by
     unfold yN; rw [hk]; exact yN_pos hfull hzB n
-  refine ballot_of_slopes (decisive_nonempty hfull.quota hx hG) hτ
+  refine ballot_of_slopes (decisive_nonempty (W.keep.quota hfull.quota n) hx hG) hτ
     (mul_nonneg (hfull.lam_nonneg n) hy.le) (hs.split_up n G hG) (hs.split_down n G hG)
     fun i hi => ?_
   have hz0 : ∀ k, k ≠ n → ySplit (W.full c) plain z a n τ i k - W.y c z i k = 0 := fun k hkn => by
@@ -1791,13 +1864,13 @@ theorem inc_le' (hcap : ∀ n, z n 1 = capOut V (hold ψ M) z n) {n k : Nd}
   have e : incN V (hold ψ M) z a j k (capTh V (hold ψ M) z n θ)
         - incN V (hold ψ M) z a j k (capTh V (hold ψ M) z n (z n 3))
       = (xN V (hold ψ M) z a k j * ((V.prod.α - z k 2 * V.lam k) + V.prod.γ)
-          + V.ℓ j * (V.prod.ω - (1 - z k 2) * V.lam k)) * (Y1 - Y2)
+          + V.lab j k * (V.prod.ω - (1 - z k 2) * V.lam k)) * (Y1 - Y2)
         - xN V (hold ψ M) z a k j * V.prod.uc * dC := by
     unfold incN; rw [r1, r2, hdC]; ring
   rw [e]
   have hcoef : 0 ≤ xN V (hold ψ M) z a k j * ((V.prod.α - z k 2 * V.lam k) + V.prod.γ)
-      + V.ℓ j * (V.prod.ω - (1 - z k 2) * V.lam k) :=
-    add_nonneg (mul_nonneg hx (by linarith [hP.γ_pos])) (mul_nonneg (h.ℓ_nonneg j) hc2.le)
+      + V.lab j k * (V.prod.ω - (1 - z k 2) * V.lam k) :=
+    add_nonneg (mul_nonneg hx (by linarith [hP.γ_pos])) (mul_nonneg (lab_nonneg h j k) hc2.le)
   have h1 := mul_le_mul_of_nonneg_left hY hcoef
   refine (sub_le_sub_right h1 _).trans (le_of_eq ?_)
   unfold mInc; ring
@@ -1848,7 +1921,7 @@ theorem invest_unbeaten_inf [Nonempty S] {lbar M ch m0 : ℝ} (hA : W.Alloc c z 
   have hspn : ∀ t, spN (W.full c) plain z n t
       = baseN (W.full c) z n + t * (topN (W.full c) plain z n - baseN (W.full c) z n) := fun t => by
     unfold spN; exact ite_eq_left (hin n)
-  refine ballot_of_slopes (decisive_nonempty hfull.quota (hx n) hG) hθ
+  refine ballot_of_slopes (decisive_nonempty (W.keep.quota hfull.quota n) (hx n) hG) hθ
     (le_max_left 0 (topN (W.full c) plain z n - baseN (W.full c) z n)) (hs.invest_up n G hG) (hs.invest_down n G hG) fun i hi => ?_
   set g : IHist S → ℝ := fun k => yInv (W.full c) plain z a n θ i k - W.y c z i k with hgdef
   have hpar : ∀ k : IHist S, ipar k = some n → k.1 = n.1 + 1 := fun k e => (itree S).rank_par k n e
@@ -1971,6 +2044,8 @@ of dates (one shock), with no levy and financing always open. -/
 noncomputable def wW : VInf Unit (Fin 2) (Fin 1) (Fin 1) :=
   { yearD with lam := fun _ => 0, kap := fun _ => 1, pr := fun _ => 1 }
 
+instance : wW.Plain := ⟨rfl, rfl, rfl, rfl, rfl⟩
+
 theorem wW_ok : InfOK wW (1 / 50) 0 where
   lam_nonneg := fun _ => le_rfl
   lam_le := fun _ => by show (0 : ℝ) ≤ 1 / 50; norm_num
@@ -1997,6 +2072,8 @@ owns all claims and cannot work. The levy is 1% of output at every date. -/
 noncomputable def oW : VInf Unit (Fin 2) (Fin 1) (Fin 1) :=
   { hoursD ownG ![0, 1] (1 / 5) 100 0 1 VotingRulesOnMenu.majorityRule with
     lam := fun _ => 1 / 100, kap := fun _ => 1, pr := fun _ => 1 }
+
+instance : oW.Plain := ⟨rfl, rfl, rfl, rfl, rfl⟩
 
 theorem oW_ok : InfOK oW (1 / 50) 0 where
   lam_nonneg := fun _ => by show (0 : ℝ) ≤ 1 / 100; norm_num
@@ -2114,3 +2191,6 @@ end CompleteLoopVoteTreeCut
 #print axioms CompleteLoopVoteTreeCut.owner_idle
 #print axioms CompleteLoopVoteTreeCut.owner_or_worker
 #print axioms CompleteLoopVoteTreeCut.owner_no_last_date_witness
+#print axioms CompleteLoopVoteTreeCut.VInf.keep_cut
+#print axioms CompleteLoopVoteTreeCut.VInf.Plain.out
+#print axioms CompleteLoopVoteTreeCut.VInf.Plain.y

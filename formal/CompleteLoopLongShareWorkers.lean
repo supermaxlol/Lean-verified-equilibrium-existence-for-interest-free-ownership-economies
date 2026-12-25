@@ -75,7 +75,7 @@ variable {W : VInf Unit I κ J} {lbar c : ℝ} {k : ℕ} {z : Plan (IHist Unit)}
   {a : I → IHist Unit → ℝ}
 
 /-- The value of a plan to date `N` on the line of dates. -/
-theorem val_line (ho : InfOK W lbar k) {j : I} {q : IHist Unit → ℝ}
+theorem val_line [W.Plain] (ho : InfOK W lbar k) {j : I} {q : IHist Unit → ℝ}
     (hq : ∀ n, 0 < cN (W.house c) (W.r c z) (W.y c z) j q n) (N : ℕ) :
     valN (W.at c z (W.y c z)) 0 j q N = ∑ s ∈ range N, W.P.β j ^ s
       * crraUtility (W.σ j) (cN (W.house c) (W.r c z) (W.y c z) j q (at' s)) := by
@@ -89,7 +89,7 @@ theorem val_line (ho : InfOK W lbar k) {j : I} {q : IHist Unit → ℝ}
 
 /-- **While it carries claims, a less patient household loses ground at every date
 (PROVED).** Its consumption, as a part of the other's, falls by `θ` or more. -/
-theorem loses_ground (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) (hk : ∀ n, W.kap n = 1)
+theorem loses_ground [W.Plain] (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) (hk : ∀ n, W.kap n = 1)
     (h : W.VoteEq c z a) {i j : I} (hσ : W.σ i = W.σ j) {t : ℕ} (hi : 0 < a i (at' t)) :
     eat W c z a i (t + 1) / eat W c z a j (t + 1)
       ≤ (W.P.β i / W.P.β j) ^ (1 / W.σ j) * (eat W c z a i t / eat W c z a j t) := by
@@ -125,7 +125,7 @@ certain future with financing always open. Two households have the same curvatur
 and `i` is less patient than `j`. Its income from work never falls below `w > 0`,
 and what `j` consumes never passes `M`. Then after every date there is a later one
 at which `i` carries no claims. -/
-theorem runs_out (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) (hk : ∀ n, W.kap n = 1)
+theorem runs_out [W.Plain] (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) (hk : ∀ n, W.kap n = 1)
     (h : W.VoteEq c z a) {i j : I} (hσ : W.σ i = W.σ j) (hβ : W.P.β i < W.P.β j)
     (hr : ∀ n, 0 ≤ W.r c z n) {w M : ℝ} (hw0 : 0 < w) (hw : ∀ n, w ≤ W.y c z i n)
     (hM : ∀ t, eat W c z a j t ≤ M) (T : ℕ) : ∃ t, T ≤ t ∧ a i (at' t) = 0 := by
@@ -261,12 +261,14 @@ theorem eat_le (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) {M : ℝ} (h0
 /-- **So its share of all claims has no floor (PROVED).** In the band that the existence
 theorem gives, with some labour of its own, a less patient household holds none of
 the claims at dates that never stop coming. -/
-theorem less_patient_worker (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
+theorem less_patient_worker [W.Plain] (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
     (hk : ∀ n, W.kap n = 1) {m0 M : ℝ} (h : W.VoteEq c z a) (h1 : 0 < m0) (h2 : 0 < c)
     (h3 : ∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) (h4 : ∀ n, c ≤ z n 1)
     (hl : ∀ n, NodeLinks (W.full c) z a n) (hK : ∀ n, kN (W.full c) plain z n ≤ M)
     {i j : I} (hℓ : 0 < W.ℓ i) (hσ : W.σ i = W.σ j) (hβ : W.P.β i < W.P.β j) :
     ∃ᶠ t in atTop, a i (at' t) / z (at' t) 0 = 0 := by
+  obtain ⟨D, lam, kap, pr, rfl⟩ := VInf.Plain.out W
+  set W : VInf Unit I κ J := { D with lam := lam, kap := kap, pr := pr }
   have hKp := fun n => (hl n).owned.1
   -- capital and capacity at a node are at least the least of the start and the band
   set m1 := min m0 W.P.K0 with hm1
@@ -320,7 +322,7 @@ and so gain when the levy moves to claims, are not decisive. Then the first
 division of claims is the division at every date of a vote equilibrium. In it the
 levy stays on wages as far as the ballot allows. Labour and curvature may differ in
 any way. -/
-theorem any_division_lasts (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
+theorem any_division_lasts [W.Plain] (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
     (hk : ∀ n, W.kap n = 1) {l : ℝ} (hlam : ∀ n, W.lam n = l) (hdc : W.dc = 0)
     (hD : W.prod.D W.P.K0 ≤ capTot W.P) (hc : c ≤ capTot W.P)
     (hvote : ¬ VotingPower.Decisive (W.rule.weights W.x0) W.rule.quota
@@ -330,6 +332,8 @@ theorem any_division_lasts (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
     W.VoteEq c (still W.P.K0 (capTot W.P) W.tlo) (fun j _ => W.x0 j * W.P.K0) ∧
       ∀ n j, xN (W.full c) plain (still W.P.K0 (capTot W.P) W.tlo)
         (fun j _ => W.x0 j * W.P.K0) n j = W.x0 j := by
+  obtain ⟨D, lam, kap, pr, rfl⟩ := VInf.Plain.out W
+  set W : VInf Unit I κ J := { D with lam := lam, kap := kap, pr := pr }
   set K := W.P.K0 with hKd
   set C := capTot W.P with hCd
   set z := still K C W.tlo with hz
@@ -500,6 +504,8 @@ patient. The levy may be split in any way, and compute loses a fifth a year. -/
 noncomputable def pairW : VInf Unit (Fin 2) (Fin 1) (Fin 1) :=
   { twinLine 1 with P := pairP, prod := fixedL pairP, dc := 1 / 5 }
 
+instance : pairW.Plain := ⟨rfl, rfl, rfl, rfl, rfl⟩
+
 theorem pairW_base : VoteBase pairW.toVData (1 / 50) :=
   { twinD_base (q := 1) (lo := 0) (hi := 1) (d := 1 / 5) one_pos le_rfl zero_le_one le_rfl
       (by norm_num) (by norm_num) with
@@ -549,6 +555,8 @@ claims at the start. The levy is 1% of output and may be split in any way, by
 majority of claims. Compute does not wear out. -/
 noncomputable def restW (K q s : ℝ) : VInf Unit (Fin 2) (Fin 1) (Fin 1) :=
   { twinLine q with P := restP K q, prod := fixedL (restP K q), x0 := ![s, 1 - s] }
+
+instance (K q s : ℝ) : (restW K q s).Plain := ⟨rfl, rfl, rfl, rfl, rfl⟩
 
 theorem restW_base {K q s : ℝ} (hK : 0 < K) (hq : 0 < q) (hs : s ∈ Set.Icc (0 : ℝ) 1) :
     VoteBase (restW K q s).toVData (1 / 50) :=

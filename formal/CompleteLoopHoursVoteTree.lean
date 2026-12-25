@@ -119,7 +119,7 @@ costs all but the part `om` of net wages. -/
 noncomputable def wgT (n : Nd) : ℝ := om * ((V.prod.ω - tauN V z n) * yT T V ρ z n)
 /-- **The returns and incomes** the households face. -/
 noncomputable def numsT : (Nd → ℝ) × (I → Nd → ℝ) :=
-  (fun n => capT T V ρ z n / kN V ρ z n, fun j n => V.ℓ j * wgT T om V ρ z n)
+  (fun n => capT T V ρ z n / kN V ρ z n, fun j n => V.lab j n * wgT T om V ρ z n)
 open Classical in
 /-- Capacity that a node carries out. -/
 noncomputable def capOutT (n : Nd) : ℝ :=
@@ -135,7 +135,7 @@ and hours follow the split. -/
 noncomputable def incT (j : I) (k : Nd) (s C : ℝ) : ℝ :=
   xN V ρ z a k j * ((V.prod.α - s * V.lam k) * T.Y ((1 - s) * V.lam k) C (kN V ρ z k)
       + T.rn ((1 - s) * V.lam k) C (kN V ρ z k))
-    + V.ℓ j * (om * ((V.prod.ω - (1 - s) * V.lam k) * T.Y ((1 - s) * V.lam k) C (kN V ρ z k)))
+    + V.lab j k * (om * ((V.prod.ω - (1 - s) * V.lam k) * T.Y ((1 - s) * V.lam k) C (kN V ρ z k)))
 
 open Classical in
 /-- Incomes when the split at node `n` becomes `s`. Investment there is taken
@@ -160,7 +160,7 @@ variable [Fintype Nd]
 /-- **A coalition carries a change** when it is decisive under the rule and
 every member gains. -/
 def MovesT (n : Nd) (y' : I → Nd → ℝ) : Prop :=
-  ∃ G : Finset I, VotingPower.Decisive (V.rule.weights (xN V ρ z a n)) V.rule.quota G ∧
+  ∃ G : Finset I, VotingPower.Decisive ((V.rl n).weights (xN V ρ z a n)) (V.rl n).quota G ∧
     ∀ i ∈ G, Gains V a i n (numsT T om V ρ z).1 (numsT T om V ρ z).2 y'
 
 /-- **A vote equilibrium on the tree when the split moves hours.** -/
@@ -172,10 +172,10 @@ structure VoteEqT : Prop where
   clear : ∀ n, z n 0 = ∑ j, a j n
   /-- capacity is what the floor rule and the voted investment build -/
   build : ∀ n, z n 1 = capOutT T V ρ z n
-  split_mem : ∀ n, z n 2 ∈ Set.Icc V.tlo V.thi
+  split_mem : ∀ n, z n 2 ∈ Set.Icc (V.lo n) (V.hi n)
   share_mem : ∀ n, z n 3 ∈ Set.Icc (0 : ℝ) 1
   /-- no split beats the one in force -/
-  split_unbeaten : ∀ n, ∀ s ∈ Set.Icc V.tlo V.thi, ¬ MovesT T om V ρ z a n (ySplitT T om V ρ z a n s)
+  split_unbeaten : ∀ n, ∀ s ∈ Set.Icc (V.lo n) (V.hi n), ¬ MovesT T om V ρ z a n (ySplitT T om V ρ z a n s)
   /-- no investment share beats the one in force -/
   invest_unbeaten : ∀ n, ∀ θ ∈ Set.Icc (0 : ℝ) 1, ¬ MovesT T om V ρ z a n (yInvT T om V ρ z a n θ)
 
@@ -227,7 +227,7 @@ include hz
 
 omit [Fintype Nd] g in
 theorem tau_mem (n : Nd) : 0 ≤ tauN V z n ∧ tauN V z n ≤ tb V lbar := by
-  have hs := (hz n).2.2.1
+  have hs := V.wide (hz n).2.2.1
   have hl := h.lam_nonneg n
   exact ⟨mul_nonneg (sub_nonneg.mpr (hs.2.trans h.thi_le_one)) hl,
     mul_le_mul (by linarith [hs.1]) (h.lam_le n) hl (by linarith [h.tlo_le, h.thi_le_one])⟩
@@ -381,7 +381,7 @@ theorem incomes_low (n : Nd) :
   obtain ⟨i1, i2, -⟩ := spT_bounds h g hz n (hz n).2.2.2
   obtain ⟨t1, t2⟩ := tau_mem h hz n
   have hs := g.shares
-  have hzl := mul_nonneg (h.tlo_nonneg.trans (hz n).2.2.1.1) (h.lam_nonneg n)
+  have hzl := mul_nonneg (h.tlo_nonneg.trans ((V.keep.lo_ge n).trans (hz n).2.2.1.1)) (h.lam_nonneg n)
   have e1 := mul_le_mul_of_nonneg_right s1 hY.le
   have e2 : (V.prod.ω - tauN V z n) * yT (simV V p lbar) V (hold ψ M) z n
       ≤ V.prod.ω * yT (simV V p lbar) V (hold ψ M) z n :=
@@ -428,7 +428,7 @@ theorem full_pos [Nonempty Nd] : 0 < ph p V.prod.ω (tb V lbar) 0 * V.prod.top M
 omit [Fintype Nd] in
 /-- **The numbers stay in one range (PROVED).** -/
 theorem numsT_mem [Nonempty Nd] {mm ybar : ℝ} (hmm : 0 < mm) (hm : ∀ n, mm ≤ kFl V ψ n)
-    (hy : ∀ j n, ybar ≤ V.ℓ j * (om * ((V.prod.ω - tb V lbar) * V.prod.Y (cFl V n) (kFl V ψ n))))
+    (hy : ∀ j n, ybar ≤ V.lab j n * (om * ((V.prod.ω - tb V lbar) * V.prod.Y (cFl V n) (kFl V ψ n))))
     {z : Plan Nd} (hz : z ∈ ZBox V MM ch) :
     numsT (simV V p lbar) om V (hold ψ M) z
       ∈ Num Nd I ybar (RbT V p lbar mm M) (YbT V p om lbar M) := by
@@ -458,23 +458,23 @@ theorem numsT_mem [Nonempty Nd] {mm ybar : ℝ} (hmm : 0 < mm) (hm : ∀ n, mm �
     exact mul_le_mul_of_nonneg_left hKm (mul_pos hαγ hF).le
   · refine (hy j n).trans (mul_le_mul_of_nonneg_left (le_trans (mul_le_mul_of_nonneg_left
       (mul_le_mul_of_nonneg_left ?_ (sub_nonneg.mpr h.wage_ok.le)) g.om_pos.le)
-      (incomes_low h g hz n).2.1) (h.ℓ_nonneg j))
+      (incomes_low h g hz n).2.1) (lab_nonneg h j n))
     exact (h.mreg.Y_mono (cFl_pos h n) (cap_mem h hz n).1 (kFl_pos h n) (kN_mem h z n).1).trans
       (yT_low h g hz n).1
-  · show ∑ j, V.ℓ j * wgT (simV V p lbar) om V (hold ψ M) z n ≤ _
-    rw [← sum_mul, h.ℓ_sum, one_mul]
+  · show ∑ j, V.lab j n * wgT (simV V p lbar) om V (hold ψ M) z n ≤ _
+    rw [← sum_mul, V.keep.lab_sum h.ℓ_sum n, one_mul]
     exact (incomes_low h g hz n).2.2.2.2.trans (mul_le_mul_of_nonneg_left
       (mul_le_mul_of_nonneg_left (htop n) h.mreg.ω_pos.le) g.om_pos.le)
 
 /-- **The households' problem is well posed.** -/
 theorem houseT (hℓ : ∀ j, 0 < V.ℓ j) : ∃ δ Λ ybar : ℝ, 0 < δ ∧
-    (∀ j n, ybar ≤ V.ℓ j * (om * ((V.prod.ω - tb V lbar) * V.prod.Y (cFl V n) (kFl V ψ n)))) ∧
+    (∀ j n, ybar ≤ V.lab j n * (om * ((V.prod.ω - tb V lbar) * V.prod.Y (cFl V n) (kFl V ψ n)))) ∧
     NHyp (frame V fun j => flat (V.σ j) δ) δ Λ ybar := by
   have hσ0 : ∀ j, 0 < V.σ j := fun j => one_pos.trans (h.σ_gt_one j)
   obtain ⟨ybar, hy0, hy⟩ := exists_pos_le
-    (fun q : I × Nd => V.ℓ q.1 * (om * ((V.prod.ω - tb V lbar)
+    (fun q : I × Nd => V.lab q.1 q.2 * (om * ((V.prod.ω - tb V lbar)
       * V.prod.Y (cFl V q.2) (kFl V ψ q.2)))) fun q =>
-      mul_pos (hℓ q.1) (mul_pos g.om_pos (mul_pos (sub_pos.mpr h.wage_ok)
+      mul_pos (lab_pos (hℓ q.1) q.2) (mul_pos g.om_pos (mul_pos (sub_pos.mpr h.wage_ok)
         (h.mreg.Y_pos (cFl_pos h q.2) (kFl_pos h q.2))))
   have hπ : ∀ (j : I) (n : Nd), 0 < V.P.β j ^ V.tr.rank n * V.pr n := fun j n =>
     mul_pos (pow_pos (h.reg.β_pos j) _) (h.pr_pos n)
@@ -529,7 +529,7 @@ noncomputable def muT (j : I) (n : Nd) : ℝ :=
 positive factor, when hours and output follow the split. -/
 noncomputable def dSplitT (n : Nd) (j : I) : ℝ :=
   muT T om V ρ z a j n * (p * (xN V ρ z a n j * (1 - V.lam n))
-    - (1 + p) * ((xN V ρ z a n j - V.ℓ j * om) * (V.prod.ω - tauN V z n)))
+    - (1 + p) * ((xN V ρ z a n j - V.lab j n * om) * (V.prod.ω - tauN V z n)))
 
 /-- Output from one more unit of capacity, at the split in force. -/
 noncomputable def mpcT (lbar : ℝ) (k : Nd) : ℝ :=
@@ -539,7 +539,7 @@ noncomputable def mpcT (lbar : ℝ) (k : Nd) : ℝ :=
 noncomputable def mIncT (lbar : ℝ) (k : Nd) (j : I) : ℝ :=
   xN V ρ z a k j * ((V.prod.α - z k 2 * V.lam k) * mpcT p V ρ z lbar k
       + (V.prod.γ * mpcT p V ρ z lbar k - V.prod.uc))
-    + V.ℓ j * (om * ((V.prod.ω - tauN V z k) * mpcT p V ρ z lbar k))
+    + V.lab j k * (om * ((V.prod.ω - tauN V z k) * mpcT p V ρ z lbar k))
 
 variable [Fintype Nd]
 
@@ -566,7 +566,7 @@ raises a household's income at the node, valued at a positive marginal
 utility, the slope points that way. -/
 theorem splitT_sign {j : I} {n : Nd}
     (hm : 0 < muT (simV V p lbar) om V (hold ψ M) z a j n) (hx0 : 0 ≤ xN V (hold ψ M) z a n j)
-    {s : ℝ} (hs : s ∈ Set.Icc V.tlo V.thi)
+    {s : ℝ} (hs : s ∈ Set.Icc (V.lo n) (V.hi n))
     (h2 : 0 < muT (simV V p lbar) om V (hold ψ M) z a j n
       * (incT (simV V p lbar) om V (hold ψ M) z a j n s (cap V z n)
         - incT (simV V p lbar) om V (hold ψ M) z a j n (z n 2) (cap V z n))) :
@@ -579,15 +579,16 @@ theorem splitT_sign {j : I} {n : Nd}
   have hg0 : 0 < V.prod.ω - tb V lbar := sub_pos.mpr h.wage_ok
   have hq := Real.rpow_pos_of_pos hg0 p
   have hl0 := h.lam_nonneg n
-  have hν : ∀ {t : ℝ}, t ∈ Set.Icc V.tlo V.thi → 0 < V.prod.ω - (1 - t) * V.lam n := fun {t} ht => by
-    have : (1 - t) * V.lam n ≤ tb V lbar := mul_le_mul (by linarith [ht.1]) (h.lam_le n) hl0
+  have hν : ∀ {t : ℝ}, t ∈ Set.Icc (V.lo n) (V.hi n) → 0 < V.prod.ω - (1 - t) * V.lam n := fun {t} ht => by
+    have : (1 - t) * V.lam n ≤ tb V lbar := mul_le_mul (by linarith [(V.wide ht).1])
+      (h.lam_le n) hl0
       (by linarith [h.tlo_le, h.thi_le_one])
     linarith
   set c := yN V (hold ψ M) z n / (V.prod.ω - tb V lbar) ^ p with hc
   have hc0 : 0 < c := div_pos hY hq
-  have hinc : ∀ {t : ℝ}, t ∈ Set.Icc V.tlo V.thi → incT S om V (hold ψ M) z a j n t (cap V z n)
+  have hinc : ∀ {t : ℝ}, t ∈ Set.Icc (V.lo n) (V.hi n) → incT S om V (hold ψ M) z a j n t (cap V z n)
       = c * ((V.prod.ω - (1 - t) * V.lam n) ^ p * (x * (1 - V.lam n)
-        - (x - V.ℓ j * om) * (V.prod.ω - (1 - t) * V.lam n)))
+        - (x - V.lab j n * om) * (V.prod.ω - (1 - t) * V.lam n)))
         - x * (V.prod.uc * min (V.prod.D (kN V (hold ψ M) z n)) (cap V z n)) := fun {t} ht => by
     have e1 : S.Y ((1 - t) * V.lam n) (cap V z n) (kN V (hold ψ M) z n)
         = c * (V.prod.ω - (1 - t) * V.lam n) ^ p := by
@@ -605,13 +606,13 @@ theorem splitT_sign {j : I} {n : Nd}
   rw [hinc hz2, hinc hs] at h3
   have h4 := lt_of_mul_lt_mul_left (sub_lt_sub_iff_right _ |>.mp h3) hc0.le
   have hpos : 0 < x * (1 - V.lam n)
-      - (x - V.ℓ j * om) * (V.prod.ω - (1 - z n 2) * V.lam n) := by
-    have e3 : x * (1 - V.lam n) - (x - V.ℓ j * om) * (V.prod.ω - (1 - z n 2) * V.lam n)
+      - (x - V.lab j n * om) * (V.prod.ω - (1 - z n 2) * V.lam n) := by
+    have e3 : x * (1 - V.lam n) - (x - V.lab j n * om) * (V.prod.ω - (1 - z n 2) * V.lam n)
         = x * (V.prod.α - z n 2 * V.lam n + V.prod.γ)
-          + V.ℓ j * om * (V.prod.ω - (1 - z n 2) * V.lam n) := by
+          + V.lab j n * om * (V.prod.ω - (1 - z n 2) * V.lam n) := by
       have : V.prod.ω = 1 - V.prod.α - V.prod.γ := by linarith [g.shares]
       rw [this]; ring
-    have hl1 := h.ℓ_nonneg j
+    have hl1 := lab_nonneg h j n
     have h7 : 0 < V.prod.α - z n 2 * V.lam n + V.prod.γ := by
       linarith [(split_pos h hz n).2.2.1, h.mreg.γ_pos]
     rw [e3]
@@ -624,7 +625,7 @@ theorem splitT_sign {j : I} {n : Nd}
         (mul_pos (mul_pos hl2 g.om_pos) (hν hz2))
   have h5 : 0 < (V.prod.ω - (1 - s) * V.lam n - (V.prod.ω - (1 - z n 2) * V.lam n))
       * (p * (x * (1 - V.lam n))
-        - (1 + p) * (x - V.ℓ j * om) * (V.prod.ω - (1 - z n 2) * V.lam n)) := by
+        - (1 + p) * (x - V.lab j n * om) * (V.prod.ω - (1 - z n 2) * V.lam n)) := by
     by_contra hn
     refine lt_asymm h4 (CompleteLoopHoursScarce.hump g.p_pos (hν hz2) (hν hs) (fun he => ?_) hpos
       (not_lt.mp hn))
@@ -687,7 +688,7 @@ theorem incT_le_of (hcap : ∀ n, z n 1 = capOutT (simV V p lbar) V (hold ψ M) 
   have e : incT S om V (hold ψ M) z a j k (z k 2) (capThT S V (hold ψ M) z n θ)
         - incT S om V (hold ψ M) z a j k (z k 2) (capThT S V (hold ψ M) z n (z n 3))
       = (xN V (hold ψ M) z a k j * ((V.prod.α - z k 2 * V.lam k) + V.prod.γ)
-          + V.ℓ j * (om * (V.prod.ω - tauN V z k))) * (Y1 - Y2)
+          + V.lab j k * (om * (V.prod.ω - tauN V z k))) * (Y1 - Y2)
         - xN V (hold ψ M) z a k j * V.prod.uc * dC := by
     unfold incT
     show _ * (_ * Y1 + (V.prod.γ * Y1 - V.prod.uc * min (V.prod.D (kN V (hold ψ M) z k)) _))
@@ -698,9 +699,9 @@ theorem incT_le_of (hcap : ∀ n, z n 1 = capOutT (simV V p lbar) V (hold ψ M) 
     unfold tauN; ring
   rw [e]
   have hcoef : 0 ≤ xN V (hold ψ M) z a k j * ((V.prod.α - z k 2 * V.lam k) + V.prod.γ)
-      + V.ℓ j * (om * (V.prod.ω - tauN V z k)) :=
+      + V.lab j k * (om * (V.prod.ω - tauN V z k)) :=
     add_nonneg (mul_nonneg hx (by linarith [hP.γ_pos]))
-      (mul_nonneg (h.ℓ_nonneg j) (mul_nonneg g.om_pos.le hc2.le))
+      (mul_nonneg (lab_nonneg h j k) (mul_nonneg g.om_pos.le hc2.le))
   have h1 := mul_le_mul_of_nonneg_left hY hcoef
   refine (sub_le_sub_right h1 _).trans (le_of_eq ?_)
   unfold mIncT; ring
@@ -752,7 +753,7 @@ include g hz
 
 /-- **Who gains from another split when hours follow it (PROVED).** A gain
 means that the slope points that way, for every mix of claims and labour. -/
-theorem splitT_gain {j : I} {n : Nd} {s : ℝ} (hs : s ∈ Set.Icc V.tlo V.thi)
+theorem splitT_gain {j : I} {n : Nd} {s : ℝ} (hs : s ∈ Set.Icc (V.lo n) (V.hi n))
     (hg : Gains V a j n (numsT (simV V p lbar) om V (hold ψ M) z).1
       (numsT (simV V p lbar) om V (hold ψ M) z).2 (ySplitT (simV V p lbar) om V (hold ψ M) z a n s)) :
     0 < (s - z n 2) * (V.lam n * dSplitT (simV V p lbar) p om V (hold ψ M) z a n j) := by
@@ -845,13 +846,13 @@ end Gains
 /-- **The ballots through their slopes**, as in `CompleteLoopVoteTree.Slopes`. -/
 structure SlopesT [Fintype Nd] (T : Tech) (p om lbar : ℝ) (V : VTree Nd I κ J) (ρ : Nd → ℝ → ℝ)
     (z : Plan Nd) (a : I → Nd → ℝ) : Prop where
-  split_up : ∀ n G, VotingPower.Decisive (V.rule.weights (xN V ρ z a n)) V.rule.quota G →
-    (∀ i ∈ G, 0 < dSplitT T p om V ρ z a n i) → z n 2 = V.thi
-  split_down : ∀ n G, VotingPower.Decisive (V.rule.weights (xN V ρ z a n)) V.rule.quota G →
-    (∀ i ∈ G, dSplitT T p om V ρ z a n i < 0) → z n 2 = V.tlo
-  invest_up : ∀ n G, VotingPower.Decisive (V.rule.weights (xN V ρ z a n)) V.rule.quota G →
+  split_up : ∀ n G, VotingPower.Decisive ((V.rl n).weights (xN V ρ z a n)) (V.rl n).quota G →
+    (∀ i ∈ G, 0 < dSplitT T p om V ρ z a n i) → z n 2 = V.hi n
+  split_down : ∀ n G, VotingPower.Decisive ((V.rl n).weights (xN V ρ z a n)) (V.rl n).quota G →
+    (∀ i ∈ G, dSplitT T p om V ρ z a n i < 0) → z n 2 = V.lo n
+  invest_up : ∀ n G, VotingPower.Decisive ((V.rl n).weights (xN V ρ z a n)) (V.rl n).quota G →
     (∀ i ∈ G, 0 < dInvT T p om V ρ z a lbar n i) → z n 3 = 1
-  invest_down : ∀ n G, VotingPower.Decisive (V.rule.weights (xN V ρ z a n)) V.rule.quota G →
+  invest_down : ∀ n G, VotingPower.Decisive ((V.rl n).weights (xN V ρ z a n)) (V.rl n).quota G →
     (∀ i ∈ G, dInvT T p om V ρ z a lbar n i < 0) → z n 3 = 0
 
 theorem voteEqT_of_slopes [Fintype Nd] {V : VTree Nd I κ J} {lbar M ch MM p om : ℝ} {ψ : Nd → ℝ}
@@ -865,11 +866,11 @@ theorem voteEqT_of_slopes [Fintype Nd] {V : VTree Nd I κ J} {lbar M ch MM p om 
   refine ⟨hb, hc, hcap, fun n => (hz n).2.2.1, fun n => (hz n).2.2.2, fun n τ hτ => ?_,
     fun n θ hθ => ?_⟩
   · rintro ⟨G, hG, hg⟩
-    exact ballot_of_slopes (decisive_nonempty h.quota (xN_nonnegT h hb n) hG) hτ
+    exact ballot_of_slopes (decisive_nonempty (V.keep.quota h.quota n) (xN_nonnegT h hb n) hG) hτ
       (h.lam_nonneg n) (hs.split_up n G hG) (hs.split_down n G hG)
       fun i hi => splitT_gain h g hz hb hτ (hg i hi)
   · rintro ⟨G, hG, hg⟩
-    exact ballot_of_slopes (decisive_nonempty h.quota (xN_nonnegT h hb n) hG) hθ
+    exact ballot_of_slopes (decisive_nonempty (V.keep.quota h.quota n) (xN_nonnegT h hb n) hG) hθ
       (le_max_left _ _) (hs.invest_up n G hG) (hs.invest_down n G hG)
       fun i hi => investT_gain h g hz hb hcap hθ (hg i hi)
 
@@ -1000,9 +1001,9 @@ moves toward the side with more votes. -/
 noncomputable def stepT (T : Tech) (p om lbar : ℝ) (V : VTree Nd I κ J) (ρ : Nd → ℝ → ℝ)
     (a : Plan Nd → I → Nd → ℝ) (N : ℕ) (z : Plan Nd) : Plan Nd := fun n =>
   ![∑ j, a z j n, capOutT T V ρ z n,
-    clamp V.tlo V.thi (z n 2 + ∑ j, V.rule.weights (xN V ρ z (a z) n) j
+    clamp (V.lo n) (V.hi n) (z n 2 + ∑ j, (V.rl n).weights (xN V ρ z (a z) n) j
       * sg N (dSplitT T p om V ρ z (a z) n j)),
-    clamp 0 1 (z n 3 + ∑ j, V.rule.weights (xN V ρ z (a z) n) j
+    clamp 0 1 (z n 3 + ∑ j, (V.rl n).weights (xN V ρ z (a z) n) j
       * sg N (dInvT T p om V ρ z (a z) lbar n j))]
 
 /-- A bound on all claims together, from the bounds on returns and incomes. -/
@@ -1042,9 +1043,9 @@ theorem heldT_workers [Nonempty Nd] (h : VHypT V lbar M ch ψ) (g : Moves V p om
     (hbest z hz j).2.1
   have hx : ∀ z ∈ ZBox V MM ch, ∀ n j, 0 ≤ xN V (hold ψ M) z (a z) n j := fun z hz n j =>
     xN_nonnegT h (hbest z hz) n j
-  have hwc : ∀ n j, ContinuousOn (fun z => V.rule.weights (xN V (hold ψ M) z (a z) n) j)
+  have hwc : ∀ n j, ContinuousOn (fun z => (V.rl n).weights (xN V (hold ψ M) z (a z) n) j)
       (ZBox V MM ch) := fun n j =>
-    (h.weights_cont j).comp_continuousOn (continuousOn_pi.mpr fun i => xN_cont h ha n i)
+    (V.keep.cont h.weights_cont n j).comp_continuousOn (continuousOn_pi.mpr fun i => xN_cont h ha n i)
   have hcl : ∀ lo hi : ℝ, Continuous (clamp lo hi) := fun lo hi =>
     continuous_const.max (continuous_const.min continuous_id)
   have hstep : ∀ N n i, ContinuousOn (fun z => stepT S p om lbar V (hold ψ M) a N z n i)
@@ -1060,7 +1061,7 @@ theorem heldT_workers [Nonempty Nd] (h : VHypT V lbar M ch ψ) (g : Moves V p om
   have hmaps : ∀ N, ∀ z ∈ ZBox V MM ch, stepT S p om lbar V (hold ψ M) a N z ∈ ZBox V MM ch := by
     intro N z hz n
     exact ⟨⟨sum_nonneg fun j _ => clm_nonneg H (hnum hz) hRb hYb j n,
-      clm_sum_le H (hnum hz) hRb hYb n⟩, capOutT_mem h g hz n, clamp_mem h.tlo_le _,
+      clm_sum_le H (hnum hz) hRb hYb n⟩, capOutT_mem h g hz n, clamp_mem (V.keep.lo_le h.tlo_le n) _,
       clamp_mem zero_le_one _⟩
   have hcomp : IsCompact (ZBox V MM ch) := by
     rw [zbox_eq]; exact isCompact_univ_pi fun _ => isCompact_univ_pi fun _ => isCompact_Icc
@@ -1068,8 +1069,8 @@ theorem heldT_workers [Nonempty Nd] (h : VHypT V lbar M ch ψ) (g : Moves V p om
     rw [zbox_eq]; exact convex_pi fun _ _ => convex_pi fun _ _ => convex_Icc _ _
   have hMM0 : 0 ≤ MM := add_nonneg H.K0_nonneg
     (sum_nonneg fun n _ => Btop_nonneg hRb hYb H.K0_nonneg _)
-  have hne : (ZBox V MM ch).Nonempty := ⟨fun n => ![0, V.cl n, V.tlo, 0], fun n =>
-    ⟨⟨le_rfl, hMM0⟩, ⟨le_rfl, h.cl_le n⟩, ⟨le_rfl, h.tlo_le⟩, le_rfl, zero_le_one⟩⟩
+  have hne : (ZBox V MM ch).Nonempty := ⟨fun n => ![0, V.cl n, V.lo n, 0], fun n =>
+    ⟨⟨le_rfl, hMM0⟩, ⟨le_rfl, h.cl_le n⟩, ⟨le_rfl, V.keep.lo_le h.tlo_le n⟩, le_rfl, zero_le_one⟩⟩
   have hfix : ∀ N, ∃ z ∈ ZBox V MM ch, stepT S p om lbar V (hold ψ M) a N z = z := by
     intro N
     obtain ⟨x, hx⟩ := FixedPointToolkit.brouwer_interface (ZBox V MM ch) hconv hcomp hne
@@ -1090,13 +1091,13 @@ theorem heldT_workers [Nonempty Nd] (h : VHypT V lbar M ch ψ) (g : Moves V p om
       (congrFun (congrFun (hwf N) n) 0).symm
   have e1 : ∀ n, z n 1 = capOutT S V (hold ψ M) z n := fun n =>
     pass n 1 (capOutT_cont h g n) fun N => (congrFun (congrFun (hwf N) n) 1).symm
-  have hsp := fun n G => slopes_limit (N := φ) hφ.tendsto_atTop V.rule h.quota h.tlo_le
+  have hsp := fun n G => slopes_limit (N := φ) hφ.tendsto_atTop (V.rl n) (V.keep.quota h.quota n) (V.keep.lo_le h.tlo_le n)
       (lim (zc n 2)) (hz n).2.2.1 (x := fun N => xN V (hold ψ M) (w (φ N)) (a (w (φ N))) n)
       (fun N j => hx _ (hw _) n j) (hx z hz n) (fun j => lim (hwc n j))
       (d := fun N j => dSplitT S p om V (hold ψ M) (w (φ N)) (a (w (φ N))) n j)
       (d0 := dSplitT S p om V (hold ψ M) z (a z) n) (fun j => lim (dSplitT_cont h g ha hpos n j))
       (Eventually.of_forall fun N => (congrFun (congrFun (hwf (φ N)) n) 2).symm) (G := G)
-  have hin := fun n G => slopes_limit (N := φ) hφ.tendsto_atTop V.rule h.quota zero_le_one
+  have hin := fun n G => slopes_limit (N := φ) hφ.tendsto_atTop (V.rl n) (V.keep.quota h.quota n) zero_le_one
       (lim (zc n 3)) (hz n).2.2.2 (x := fun N => xN V (hold ψ M) (w (φ N)) (a (w (φ N))) n)
       (fun N j => hx _ (hw _) n j) (hx z hz n) (fun j => lim (hwc n j))
       (d := fun N j => dInvT S p om V (hold ψ M) (w (φ N)) (a (w (φ N))) lbar n j)
@@ -1114,14 +1115,14 @@ A household with no labour and some claims is reached as a limit, as in
 equal part of labour (`mix`), and the part goes to zero. -/
 
 /-- **One floor of consumption for every small part `ε` (PROVED).** -/
-theorem mixT_floor (h : VHypT V lbar M ch ψ) (g : Moves V p om) {MM : ℝ} (j : I) :
-    ∃ c : Nd → ℝ, (∀ n, 0 < c n) ∧ ∀ ε, 0 < ε → ε ≤ 1 / 2 → ∀ z ∈ ZBox V MM ch,
+theorem mixT_floor [Nonempty I] (h : VHypT V lbar M ch ψ) (g : Moves V p om) {MM : ℝ} (j : I) :
+    ∃ c : Nd → ℝ, (∀ n, 0 < c n) ∧ ∀ ε (h0 : 0 < ε) (h1 : ε ≤ 1 / 2), ∀ z ∈ ZBox V MM ch,
       ∀ b, BestN (frame V fun j => crraUtility (V.σ j)) (V.σ j)
-        (numsT (simV V p lbar) om (mix V ε) (hold ψ M) z).1
-        (numsT (simV V p lbar) om (mix V ε) (hold ψ M) z).2 j b →
+        (numsT (simV V p lbar) om (mix V ε h0 h1) (hold ψ M) z).1
+        (numsT (simV V p lbar) om (mix V ε h0 h1) (hold ψ M) z).2 j b →
       ∀ n, c n ≤ cN (frame V fun j => crraUtility (V.σ j))
-        (numsT (simV V p lbar) om (mix V ε) (hold ψ M) z).1
-        (numsT (simV V p lbar) om (mix V ε) (hold ψ M) z).2 j b n := by
+        (numsT (simV V p lbar) om (mix V ε h0 h1) (hold ψ M) z).1
+        (numsT (simV V p lbar) om (mix V ε h0 h1) (hold ψ M) z).2 j b n := by
   set T := frame V fun j => crraUtility (V.σ j) with hT
   set q := (1 - V.P.δ) / 2 with hq
   have hd : 0 ≤ 1 - V.P.δ := sub_nonneg.mpr h.reg.δ_le_one
@@ -1132,13 +1133,13 @@ theorem mixT_floor (h : VHypT V lbar M ch ψ) (g : Moves V p om) {MM : ℝ} (j :
   have hY : ∀ n, 0 < yl n := fun n => mul_pos g.om_pos
     (mul_pos (sub_pos.mpr h.wage_ok) (h.mreg.Y_pos (cFl_pos h n) (kFl_pos h n)))
   set low : Nd → ℝ := fun n => q * (q ^ V.tr.rank n * (V.x0 j * V.P.K0))
-    + V.ℓ j / 2 * yl n with hlow
+    + V.lq * V.ℓ j / 2 * yl n with hlow
   have hl : ∀ n, 0 < low n := fun n => by
     have h1 : 0 ≤ q * (q ^ V.tr.rank n * (V.x0 j * V.P.K0)) :=
       mul_nonneg hq0 (mul_nonneg (pow_nonneg hq0 _) hF)
-    have h2 := mul_nonneg (div_nonneg (h.ℓ_nonneg j) zero_le_two) (hY n).le
+    have h2 := mul_nonneg (div_nonneg (mul_nonneg V.keep.lq_pos.le (h.ℓ_nonneg j)) zero_le_two) (hY n).le
     rcases h.able j with h3 | ⟨h3, h4⟩
-    · exact add_pos_of_nonneg_of_pos h1 (mul_pos (half_pos h3) (hY n))
+    · exact add_pos_of_nonneg_of_pos h1 (mul_pos (half_pos (mul_pos V.keep.lq_pos h3)) (hY n))
     · have hq1 : 0 < q := by rw [hq]; linarith
       exact add_pos_of_pos_of_nonneg
         (mul_pos hq1 (mul_pos (pow_pos hq1 _) (mul_pos h3 h.reg.K0_pos))) h2
@@ -1166,22 +1167,23 @@ theorem mixT_floor (h : VHypT V lbar M ch ψ) (g : Moves V p om) {MM : ℝ} (j :
   · have hK := kN_pos h z n
     obtain ⟨i1, i2, -, -, -⟩ := incomes_low h g hz n
     have hYn := yT_low h g hz n
-    have hr : 1 - V.P.δ ≤ (numsT (simV V p lbar) om (mix V ε) (hold ψ M) z).1 n := by
+    have hr : 1 - V.P.δ ≤ (numsT (simV V p lbar) om (mix V ε h0 h1) (hold ψ M) z).1 n := by
       show _ ≤ capT (simV V p lbar) V (hold ψ M) z n / kN V (hold ψ M) z n
       rw [le_div_iff₀ hK]
       have h2 := mul_pos (sub_pos.mpr h.cap_ok) hYn.2.1
       linarith
-    have hy : V.ℓ j / 2 * yl n ≤ (numsT (simV V p lbar) om (mix V ε) (hold ψ M) z).2 j n := by
+    have hy : V.lq * V.ℓ j / 2 * yl n ≤ (numsT (simV V p lbar) om (mix V ε h0 h1) (hold ψ M) z).2 j n := by
       have h2 : V.prod.Y (cFl V n) (kFl V ψ n) ≤ yN V (hold ψ M) z n :=
         h.mreg.Y_mono (cFl_pos h n) (cap_mem h hz n).1 (kFl_pos h n) (kN_mem h z n).1
-      have h3 : V.ℓ j / 2 ≤ (1 - ε) * V.ℓ j + ε / Fintype.card I := by
-        have := mul_le_mul_of_nonneg_right (show 1 / 2 ≤ 1 - ε by linarith) (h.ℓ_nonneg j)
+      have h3 : V.lq * V.ℓ j / 2 ≤ (1 - ε) * V.lab j n + ε / Fintype.card I := by
+        have := mul_le_mul_of_nonneg_right (show 1 / 2 ≤ 1 - ε by linarith) (lab_nonneg h j n)
+        have := V.keep.lab_low j n
         have : 0 ≤ ε / Fintype.card I := by positivity
         linarith
       have h4 : yl n ≤ wgT (simV V p lbar) om V (hold ψ M) z n :=
         (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (h2.trans hYn.1)
           (sub_pos.mpr h.wage_ok).le) g.om_pos.le).trans i2
-      exact mul_le_mul h3 h4 (hY n).le ((div_nonneg (h.ℓ_nonneg j) zero_le_two).trans h3)
+      exact mul_le_mul h3 h4 (hY n).le ((div_nonneg (mul_nonneg V.keep.lq_pos.le (h.ℓ_nonneg j)) zero_le_two).trans h3)
     have h5 := mul_le_mul_of_nonneg_right hr (hx n)
     unfold cN
     rw [hain]
@@ -1204,9 +1206,9 @@ theorem heldT_slopes [Nonempty I] [Nonempty Nd] (h : VHypT V lbar M ch ψ) (g : 
   have he : ∀ N : ℕ, 0 < 1 / ((N : ℝ) + 2) ∧ 1 / ((N : ℝ) + 2) ≤ 1 / 2 := fun N =>
     ⟨by positivity, one_div_le_one_div_of_le two_pos (by linarith [N.cast_nonneg (α := ℝ)])⟩
   set e : ℕ → ℝ := fun N => 1 / ((N : ℝ) + 2) with hedef
-  have hex : ∀ N, ∃ z a, z ∈ ZBox V MM ch ∧ VoteEqT F om (mix V (e N)) (hold ψ M) z a ∧
-      SlopesT F p om lbar (mix V (e N)) (hold ψ M) z a := fun N => by
-    obtain ⟨h1, h2⟩ := mix_hyp h (he N).1 ((he N).2.trans_lt (by norm_num))
+  have hex : ∀ N, ∃ z a, z ∈ ZBox V MM ch ∧ VoteEqT F om (mix V (e N) (he N).1 (he N).2) (hold ψ M) z a ∧
+      SlopesT F p om lbar (mix V (e N) (he N).1 (he N).2) (hold ψ M) z a := fun N => by
+    obtain ⟨h1, h2⟩ := mix_hyp h (he N).1 (he N).2
     exact heldT_workers h1 ⟨g.shares, g.p_pos, g.om_pos, g.om_le⟩ h2 hmm hm
   choose w b hw hv hs using hex
   have hb0 : ∀ N j n, 0 ≤ b N j n := fun N j n => (((hv N).best j).1 n).1
@@ -1226,22 +1228,23 @@ theorem heldT_slopes [Nonempty I] [Nonempty Nd] (h : VHypT V lbar M ch ψ) (g : 
   have lim : ∀ {f : Plan Nd → ℝ}, ContinuousOn f (ZBox V MM ch) →
       Tendsto (fun N => f (w (φ N))) atTop (𝓝 (f z)) := fun hf =>
     (hf z hz).tendsto.comp (tendsto_nhdsWithin_iff.mpr ⟨hlz, Eventually.of_forall fun n => hw _⟩)
-  have hle : ∀ j, Tendsto (fun N => (mix V (e (φ N))).ℓ j) atTop (𝓝 (V.ℓ j)) := fun j => by
+  have hle : ∀ j n, Tendsto (fun N => (mix V (e (φ N)) (he _).1 (he _).2).lab j n) atTop
+      (𝓝 (V.lab j n)) := fun j n => by
     have h1 : Tendsto e atTop (𝓝 0) := by
       have := (tendsto_natCast_atTop_atTop (R := ℝ)).atTop_add (tendsto_const_nhds (x := (2 : ℝ)))
       exact this.inv_tendsto_atTop.congr fun N => by simp [hedef]
     have h2 := h1.comp hφ.tendsto_atTop
-    have h3 := ((h2.const_sub 1).mul_const (V.ℓ j)).add (h2.div_const (Fintype.card I : ℝ))
+    have h3 := ((h2.const_sub 1).mul_const (V.lab j n)).add (h2.div_const (Fintype.card I : ℝ))
     rw [sub_zero, one_mul, zero_div, add_zero] at h3
     exact h3
   -- returns and incomes
-  have hr : ∀ n, Tendsto (fun N => (numsT F om (mix V (e (φ N))) (hold ψ M) (w (φ N))).1 n) atTop
+  have hr : ∀ n, Tendsto (fun N => (numsT F om (mix V (e (φ N)) (he _).1 (he _).2) (hold ψ M) (w (φ N))).1 n) atTop
       (𝓝 ((numsT F om V (hold ψ M) z).1 n)) := fun n =>
     lim (continuousOn_pi.mp (numsT_cont h g).fst n)
   have hwg : ∀ n, ContinuousOn (fun z => wgT F om V (hold ψ M) z n) (ZBox V MM ch) := fun n =>
     continuousOn_const.mul ((continuousOn_const.sub (tauN_cont n)).mul (yT_cont h g n))
-  have hy : ∀ j n, Tendsto (fun N => (numsT F om (mix V (e (φ N))) (hold ψ M) (w (φ N))).2 j n)
-      atTop (𝓝 ((numsT F om V (hold ψ M) z).2 j n)) := fun j n => (hle j).mul (lim (hwg n))
+  have hy : ∀ j n, Tendsto (fun N => (numsT F om (mix V (e (φ N)) (he _).1 (he _).2) (hold ψ M) (w (φ N))).2 j n)
+      atTop (𝓝 ((numsT F om V (hold ψ M) z).2 j n)) := fun j n => (hle j n).mul (lim (hwg n))
   have hcl : ∀ j (p : ℕ → Nd → ℝ) (p0 : Nd → ℝ), (∀ n, Tendsto (fun N => p N n) atTop (𝓝 (p0 n))) →
       ∀ n, Tendsto (fun N => ain T j (p N) n) atTop (𝓝 (ain T j p0 n)) := fun j p p0 hp n => by
     unfold ain
@@ -1249,14 +1252,14 @@ theorem heldT_slopes [Nonempty I] [Nonempty Nd] (h : VHypT V lbar M ch ψ) (g : 
     · exact tendsto_const_nhds
     · exact hp m
   have hcn : ∀ j (p : ℕ → Nd → ℝ) (p0 : Nd → ℝ), (∀ n, Tendsto (fun N => p N n) atTop (𝓝 (p0 n))) →
-      ∀ n, Tendsto (fun N => cN T (numsT F om (mix V (e (φ N))) (hold ψ M) (w (φ N))).1
-        (numsT F om (mix V (e (φ N))) (hold ψ M) (w (φ N))).2 j (p N) n) atTop
+      ∀ n, Tendsto (fun N => cN T (numsT F om (mix V (e (φ N)) (he _).1 (he _).2) (hold ψ M) (w (φ N))).1
+        (numsT F om (mix V (e (φ N)) (he _).1 (he _).2) (hold ψ M) (w (φ N))).2 j (p N) n) atTop
         (𝓝 (cN T (numsT F om V (hold ψ M) z).1 (numsT F om V (hold ψ M) z).2 j p0 n)) :=
       fun j p p0 hp n => (((hr n).mul (hcl j p p0 hp n)).add (hy j n)).sub (hp n)
   have hu : ∀ j (p : ℕ → Nd → ℝ) (p0 : Nd → ℝ), (∀ n, Tendsto (fun N => p N n) atTop (𝓝 (p0 n))) →
       (∀ n, 0 < cN T (numsT F om V (hold ψ M) z).1 (numsT F om V (hold ψ M) z).2 j p0 n) →
-      Tendsto (fun N => uN T (V.σ j) (numsT F om (mix V (e (φ N))) (hold ψ M) (w (φ N))).1
-        (numsT F om (mix V (e (φ N))) (hold ψ M) (w (φ N))).2 j (p N)) atTop
+      Tendsto (fun N => uN T (V.σ j) (numsT F om (mix V (e (φ N)) (he _).1 (he _).2) (hold ψ M) (w (φ N))).1
+        (numsT F om (mix V (e (φ N)) (he _).1 (he _).2) (hold ψ M) (w (φ N))).2 j (p N)) atTop
         (𝓝 (uN T (V.σ j) (numsT F om V (hold ψ M) z).1 (numsT F om V (hold ψ M) z).2 j p0)) :=
       fun j p p0 hp hpos => tendsto_finsetSum _ fun n _ => Tendsto.const_mul _ (by
     unfold crraUtility
@@ -1281,22 +1284,22 @@ theorem heldT_slopes [Nonempty I] [Nonempty Nd] (h : VHypT V lbar M ch ψ) (g : 
   have hx : ∀ n j, Tendsto (fun N => xN V (hold ψ M) (w (φ N)) (b (φ N)) n j) atTop
       (𝓝 (xN V (hold ψ M) z a n j)) := fun n j =>
     (hcl j _ _ (hla j) n).div (lim (kN_cont n)) (kN_pos h z n).ne'
-  have hmu : ∀ j n, Tendsto (fun N => muT F om (mix V (e (φ N))) (hold ψ M) (w (φ N)) (b (φ N)) j n)
+  have hmu : ∀ j n, Tendsto (fun N => muT F om (mix V (e (φ N)) (he _).1 (he _).2) (hold ψ M) (w (φ N)) (b (φ N)) j n)
       atTop (𝓝 (muT F om V (hold ψ M) z a j n)) := fun j n =>
     Tendsto.const_mul _ ((hcn j _ _ (hla j) n).rpow_const (Or.inl (hpos j n).ne'))
-  have hd1 : ∀ n j, Tendsto (fun N => dSplitT F p om (mix V (e (φ N))) (hold ψ M) (w (φ N))
+  have hd1 : ∀ n j, Tendsto (fun N => dSplitT F p om (mix V (e (φ N)) (he _).1 (he _).2) (hold ψ M) (w (φ N))
       (b (φ N)) n j) atTop (𝓝 (dSplitT F p om V (hold ψ M) z a n j)) := fun n j =>
     (hmu j n).mul ((((hx n j).mul_const _).const_mul p).sub
-      ((((hx n j).sub ((hle j).mul_const om)).mul
+      ((((hx n j).sub ((hle j n).mul_const om)).mul
         (lim (continuousOn_const.sub (tauN_cont n)))).const_mul (1 + p)))
-  have hmi : ∀ k j, Tendsto (fun N => mIncT p om (mix V (e (φ N))) (hold ψ M) (w (φ N)) (b (φ N))
+  have hmi : ∀ k j, Tendsto (fun N => mIncT p om (mix V (e (φ N)) (he _).1 (he _).2) (hold ψ M) (w (φ N)) (b (φ N))
       lbar k j) atTop (𝓝 (mIncT p om V (hold ψ M) z a lbar k j)) := fun k j => by
     have hm : ContinuousOn (fun z => mpcT p V (hold ψ M) z lbar k) (ZBox V MM ch) :=
       (ph_cont g k).mul (mpc_cont (MM := MM) h k)
     exact ((hx k j).mul (lim (((continuousOn_const.sub ((zc k 2).mul continuousOn_const)).mul
       hm).add ((continuousOn_const.mul hm).sub continuousOn_const)))).add
-        ((hle j).mul (lim (continuousOn_const.mul ((continuousOn_const.sub (tauN_cont k)).mul hm))))
-  have hd2 : ∀ n j, Tendsto (fun N => dInvT F p om (mix V (e (φ N))) (hold ψ M) (w (φ N)) (b (φ N))
+        ((hle j k).mul (lim (continuousOn_const.mul ((continuousOn_const.sub (tauN_cont k)).mul hm))))
+  have hd2 : ∀ n j, Tendsto (fun N => dInvT F p om (mix V (e (φ N)) (he _).1 (he _).2) (hold ψ M) (w (φ N)) (b (φ N))
       lbar n j) atTop (𝓝 (dInvT F p om V (hold ψ M) z a lbar n j)) := fun n j => by
     refine ((hmu j n).mul (hx n j)).neg.add (tendsto_finsetSum _ fun k _ => ?_)
     show Tendsto (fun N => if V.tr.par k = some n then _ else _) _ _
@@ -1305,12 +1308,12 @@ theorem heldT_slopes [Nonempty I] [Nonempty Nd] (h : VHypT V lbar M ch ψ) (g : 
       exact ((hmu j k).mul (hmi k j)).div_const _
     · simp only [ite_eq_right hk]
       exact tendsto_const_nhds
-  have hdec : ∀ n G, VotingPower.Decisive (V.rule.weights (xN V (hold ψ M) z a n)) V.rule.quota G →
-      ∀ᶠ N in atTop, VotingPower.Decisive (V.rule.weights
-        (xN V (hold ψ M) (w (φ N)) (b (φ N)) n)) V.rule.quota G := fun n G hG => by
-    have h1 : ∀ j, Tendsto (fun N => V.rule.weights (xN V (hold ψ M) (w (φ N)) (b (φ N)) n) j)
-        atTop (𝓝 (V.rule.weights (xN V (hold ψ M) z a n) j)) := fun j =>
-      ((h.weights_cont j).tendsto _).comp (tendsto_pi_nhds.mpr (hx n))
+  have hdec : ∀ n G, VotingPower.Decisive ((V.rl n).weights (xN V (hold ψ M) z a n)) (V.rl n).quota G →
+      ∀ᶠ N in atTop, VotingPower.Decisive ((V.rl n).weights
+        (xN V (hold ψ M) (w (φ N)) (b (φ N)) n)) (V.rl n).quota G := fun n G hG => by
+    have h1 : ∀ j, Tendsto (fun N => (V.rl n).weights (xN V (hold ψ M) (w (φ N)) (b (φ N)) n) j)
+        atTop (𝓝 ((V.rl n).weights (xN V (hold ψ M) z a n) j)) := fun j =>
+      ((V.keep.cont h.weights_cont n j).tendsto _).comp (tendsto_pi_nhds.mpr (hx n))
     exact ((tendsto_finsetSum _ fun j _ => h1 j).const_mul _).eventually_lt
       (tendsto_finsetSum _ fun j _ => h1 j) hG
   have hup : ∀ (d : I → ℝ) (dN : ℕ → I → ℝ), (∀ j, Tendsto (fun N => dN N j) atTop (𝓝 (d j))) →
@@ -1433,8 +1436,9 @@ theorem rangeT [Nonempty I] {D : VData I κ J} {lbar q p om : ℝ} (b : Base D l
       (om * (V.prod.ω - (1 - V.tlo) * lbar)) ((q * (1 - V.P.δ) ^ k) ^ V.prod.g / F) m M
       (fun _ => m * (1 - V.P.δ) ^ k) (fun n => m * (1 - V.P.δ) ^ row V.tr V.kap n)
       (yT (simV V p lbar) V ρ z) (numsT (simV V p lbar) om V ρ z).1
-      (numsT (simV V p lbar) om V ρ z).2 a :=
-    { x0_nonneg := h.x0_nonneg
+      (numsT (simV V p lbar) om V ρ z).2 a V.lab :=
+    { lab := ⟨lab_nonneg h, V.keep.lab_sum h.ℓ_sum, V.keep.lab_shut⟩
+      x0_nonneg := h.x0_nonneg
       x0_sum := h.x0_sum
       θ_pos := fun _ => mul_pos hm hs
       θ_le := hψ
@@ -1458,7 +1462,7 @@ theorem rangeT [Nonempty I] {D : VData I κ J} {lbar q p om : ℝ} (b : Base D l
             exact (incomes_low h g hz n).1
           wage := fun j n => mul_le_mul_of_nonneg_left (by
             have := (incomes_low h g hz n).2.1
-            rw [mul_assoc]; exact this) (h.ℓ_nonneg j)
+            rw [mul_assoc]; exact this) (lab_nonneg h j n)
           pay := fun j n => by
             rw [hread']
             have hK := kN_pos h z n
@@ -1467,7 +1471,7 @@ theorem rangeT [Nonempty I] {D : VData I κ J} {lbar q p om : ℝ} (b : Base D l
             have h5 : 0 ≤ (V.prod.α - V.thi * lbar) * yT (simV V p lbar) V ρ z n :=
               mul_nonneg ha.le hY.le
             have h6 := mul_nonneg hd.le hK.le
-            refine mul_le_mul_of_nonneg_left ?_ (h.ℓ_nonneg j)
+            refine mul_le_mul_of_nonneg_left ?_ (lab_nonneg h j n)
             show wgT (simV V p lbar) om V ρ z n
               ≤ F * V.prod.top (kN V ρ z n) + (1 - V.P.δ) * kN V ρ z n
             have hY3 : yT (simV V p lbar) V ρ z n ≤ F * V.prod.top (kN V ρ z n) := hY2
@@ -1479,11 +1483,11 @@ theorem rangeT [Nonempty I] {D : VData I κ J} {lbar q p om : ℝ} (b : Base D l
             have hY3 : yT (simV V p lbar) V ρ z n ≤ F * V.prod.top (kN V ρ z n) :=
               (yT_low h g hz n).2.2
             show capT (simV V p lbar) V ρ z n / kN V ρ z n * kN V ρ z n
-              + ∑ j, V.ℓ j * wgT (simV V p lbar) om V ρ z n
+              + ∑ j, V.lab j n * wgT (simV V p lbar) om V ρ z n
               ≤ F * V.prod.top (kN V ρ z n) + (1 - V.P.δ) * kN V ρ z n
-            rw [div_mul_cancel₀ _ hK.ne', ← sum_mul, h.ℓ_sum, one_mul]
+            rw [div_mul_cancel₀ _ hK.ne', ← sum_mul, V.keep.lab_sum h.ℓ_sum n, one_mul]
             linarith } }
-  have h4 := hall m hm hmm Nd V.tr V.x0 V.kap V.pr _ _ _ _ a hrow hA n hn
+  have h4 := hall m hm hmm Nd V.tr V.x0 V.kap V.pr _ _ _ _ a V.lab hrow hA n hn
   rw [hv.clear n]
   exact ⟨(hψ n).trans h4.1, h4.2⟩
 
@@ -1498,7 +1502,7 @@ same vote equilibria. -/
 theorem voteEqT_congr [Fintype Nd] {V : VTree Nd I κ J} {T T' : Tech} {om : ℝ} {ρ ρ' : Nd → ℝ → ℝ}
     {z : Plan Nd} {a : I → Nd → ℝ} (hk : kN V ρ z = kN V ρ' z)
     (hD : ∀ n, Inner V n → ρ n (z n 0) = ρ' n (z n 0))
-    (hY : ∀ n, ∀ s ∈ Set.Icc V.tlo V.thi,
+    (hY : ∀ n, ∀ s ∈ Set.Icc (V.lo n) (V.hi n),
       T.Y ((1 - s) * V.lam n) (cap V z n) (kN V ρ' z n)
           = T'.Y ((1 - s) * V.lam n) (cap V z n) (kN V ρ' z n) ∧
         T.rn ((1 - s) * V.lam n) (cap V z n) (kN V ρ' z n)
@@ -1527,9 +1531,9 @@ theorem voteEqT_congr [Fintype Nd] {V : VTree Nd I κ J} {T T' : Tech} {om : ℝ
   have hx : xN V ρ z a = xN V ρ' z a := by funext n j; unfold xN; rw [hk]
   have ho : capOutT T V ρ z = capOutT T' V ρ' z := by funext n; unfold capOutT; rw [hi]
   have ht : capThT T V ρ z = capThT T' V ρ' z := by funext n θ; unfold capThT; rw [hs]
-  have h1 : ∀ n, ∀ s ∈ Set.Icc V.tlo V.thi, ySplitT T om V ρ z a n s = ySplitT T' om V ρ' z a n s :=
+  have h1 : ∀ n, ∀ s ∈ Set.Icc (V.lo n) (V.hi n), ySplitT T om V ρ z a n s = ySplitT T' om V ρ' z a n s :=
       fun n s hs' => by
-    have e : ∀ j, ∀ t ∈ Set.Icc V.tlo V.thi, incT T om V ρ z a j n t (cap V z n)
+    have e : ∀ j, ∀ t ∈ Set.Icc (V.lo n) (V.hi n), incT T om V ρ z a j n t (cap V z n)
         = incT T' om V ρ' z a j n t (cap V z n) := fun j t ht' => by
       unfold incT; rw [hk, hx, (hY n t ht').1, (hY n t ht').2]
     funext j k
@@ -1596,7 +1600,7 @@ on any finite tree reaches a node with more compute than it can use, whatever
 the shocks, the closures and the votes. -/
 theorem scarce_all {Nd : Type*} [Fintype Nd] [DecidableEq Nd] {V : VTree Nd I κ J} {M ch MM : ℝ}
     {ψ : Nd → ℝ} (H : HReg E) (hV : V.toVData = splitD E x0 dc bc tlo thi r lbar)
-    (h : VHypT V lbar M ch ψ) (g : Moves V (pw E) (omE E))
+    (hL : V.lab = fun j _ => V.ℓ j) (h : VHypT V lbar M ch ψ) (g : Moves V (pw E) (omE E))
     (W : Wears E dc (thi * lbar) ((1 - tlo) * lbar) t g0) (hb1 : (1 - tlo) * lbar < Ls E)
     (hb0 : 0 ≤ (1 - tlo) * lbar)
     (h0 : capTot E.P ≤ (low E ((1 - tlo) * lbar)).D E.P.K0)
@@ -1606,9 +1610,11 @@ theorem scarce_all {Nd : Type*} [Fintype Nd] [DecidableEq Nd] {V : VTree Nd I κ
     (hv : VoteEqT (simV V (pw E) lbar) (omE E) V (hold ψ M) z a)
     (hr : ∀ n, Inner V n → ψ n ≤ z n 0 ∧ z n 0 ≤ M) (n : Nd) :
     cap V z n ≤ V.prod.D (kN V (hold ψ M) z n) := by
-  obtain ⟨D', tr, lam, kap, pr, cl⟩ := V
+  obtain ⟨D', tr, lam, kap, pr, cl, lq, lab, lo, hi, rl, keep⟩ := V
   obtain rfl : D' = _ := hV
-  set V : VTree Nd I κ J := ⟨splitD E x0 dc bc tlo thi r lbar, tr, lam, kap, pr, cl⟩ with hVd
+  obtain rfl : lab = fun j _ => (splitD E x0 dc bc tlo thi r lbar).ℓ j := hL
+  set V : VTree Nd I κ J := ⟨splitD E x0 dc bc tlo thi r lbar, tr, lam, kap, pr, cl,
+    lq, _, lo, hi, rl, keep⟩ with hVd
   set ρ := hold ψ M with hρ
   set S := simV V (pw E) lbar with hS
   have hδ : 0 ≤ 1 - E.P.δ := sub_nonneg.mpr h.reg.δ_le_one
@@ -1917,9 +1923,10 @@ theorem sim_slopes [Nonempty I] (b : SplitCore E x0 dc bc tlo thi r lbar) (k : �
     rw [div_mul_cancel₀ _ hD0.ne'] at h7
     exact h6.trans h7
   refine ⟨m0, M, c, max (capTot D.P) (D.prod.D M), hm, hmK, h5, hc0, hcT, fun Nd _ _ _ V hV hcl T => ?_⟩
-  obtain ⟨D', tr, lam, kap, pr, cl⟩ := V
+  obtain ⟨D', tr, lam, kap, pr, cl, lq, lab, lo, hi, rl, keep⟩ := V
   obtain rfl : D' = _ := hV
-  set V : VTree Nd I κ J := ⟨D, tr, lam, kap, pr, cl⟩ with hVd
+  set V : VTree Nd I κ J := ⟨D, tr, lam, kap, pr, cl,
+    lq, lab, lo, hi, rl, keep⟩ with hVd
   replace hcl : V.cl = fun _ => c := hcl
   have h : VHypT V lbar M (max (capTot V.P) (V.prod.D M)) (fun _ => m0) :=
     { reg := B.reg
@@ -2003,7 +2010,7 @@ theorem split_votes_on_every_tree [Nonempty I] (b : SplitBase E x0 dc bc tlo thi
     (k : ℕ) :
     ∃ m0 M c, 0 < m0 ∧ m0 ≤ E.P.K0 ∧ E.P.K0 ≤ M ∧ 0 < c ∧
       ∀ (Nd : Type w) [Fintype Nd] [DecidableEq Nd] [Nonempty Nd] (V : VTree Nd I κ J),
-        V.toVData = splitD E x0 dc bc tlo thi r lbar → V.cl = (fun _ => c) →
+        V.toVData = splitD E x0 dc bc tlo thi r lbar → V.lab = (fun j _ => V.ℓ j) → V.cl = (fun _ => c) →
         TreeOK V.tr V.lam V.kap V.pr lbar k →
         ∃ z a, VoteEqT (market E) (omE E) V plain z a ∧
           (∀ n, Inner V n → m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧
@@ -2013,14 +2020,15 @@ theorem split_votes_on_every_tree [Nonempty I] (b : SplitBase E x0 dc bc tlo thi
   have hτ1 : (1 - tlo) * lbar < Ls E := b.wage_ok
   have hK0 := b.hreg.reg.K0_pos
   obtain ⟨m0, M, c, h1, h2, h3, h4, hall⟩ := sim_votes.{w} b.toSplitCore k
-  refine ⟨m0, M, c, h1, h2, h3, h4, fun Nd _ _ _ V hV hcl T => ?_⟩
+  refine ⟨m0, M, c, h1, h2, h3, h4, fun Nd _ _ _ V hV hL hcl T => ?_⟩
   obtain ⟨ch, MM, z, a, h, g, hz, hv, hrg⟩ := hall Nd V hV hcl T
-  obtain ⟨D', tr, lam, kap, pr, cl⟩ := V
+  obtain ⟨D', tr, lam, kap, pr, cl, lq, lab, lo, hi, rl, keep⟩ := V
   obtain rfl : D' = _ := hV
-  set V : VTree Nd I κ J := ⟨splitD E x0 dc bc tlo thi r lbar, tr, lam, kap, pr, cl⟩ with hVd
+  set V : VTree Nd I κ J := ⟨splitD E x0 dc bc tlo thi r lbar, tr, lam, kap, pr, cl,
+    lq, lab, lo, hi, rl, keep⟩ with hVd
   have hst : capTot E.P ≤ (low E ((1 - tlo) * lbar)).D E.P.K0 :=
     b.start.trans (CompleteLoopHoursLasts.low_D b.hreg hτ0 hτ1 hK0).ge
-  have hsc := scarce_all b.hreg rfl h g b.wears hτ1 hτ0 hst T.pr_sum hz hv hrg
+  have hsc := scarce_all b.hreg rfl hL h g b.wears hτ1 hτ0 hst T.pr_sum hz hv hrg
   have hk := kN_plain hrg
   have hK : ∀ n, 0 < kN V plain z n := fun n => by rw [← hk]; exact kN_pos h z n
   have hsc' : ∀ n, cap V z n ≤ V.prod.D (kN V plain z n) := fun n => by rw [← hk]; exact hsc n
@@ -2032,10 +2040,10 @@ theorem split_votes_on_every_tree [Nonempty I] (b : SplitBase E x0 dc bc tlo thi
   refine ⟨z, a, voteEqT_congr (T := simV V (pw E) lbar) (ρ := hold (fun _ => m0) M) hk
     (fun n hn => hold_id hrg hn) (fun n s hs' => ?_) (fun n i hi θ hθ => ?_) hv, hrg,
     fun n => ⟨hK n, cap_pos h hz n, ?_⟩⟩
-  · obtain ⟨t0, t1⟩ := hτm n s hs'
+  · obtain ⟨t0, t1⟩ := hτm n s (V.wide hs')
     exact ⟨(CompleteLoopHoursLasts.YM_low b.hreg hτ0 hτ1 (hK n) (cap_pos h hz n) (hsc' n) t0 t1).symm,
       (CompleteLoopHoursLasts.rentM_low b.hreg hτ0 hτ1 (hK n) (cap_pos h hz n) (hsc' n) t0 t1).symm⟩
-  · obtain ⟨t0, t1⟩ := hτm i _ (hz i).2.2.1
+  · obtain ⟨t0, t1⟩ := hτm i _ (V.wide (hz i).2.2.1)
     have hin : Inner V n := ⟨i, hi⟩
     have hKe : kN V (hold (fun _ => m0) M) z i = hold (fun _ => m0) M n (z n 0) := by
       unfold kN; rw [hi]

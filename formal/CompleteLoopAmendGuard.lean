@@ -93,7 +93,7 @@ theorem raise_never_gains {j : I} (hσ : 1 < V.σ j)
 /-- **Such a motion never carries.** Under a quota of at least a half and
 nonnegative claim shares, a decisive coalition is nonempty, and nobody in
 it gains from a motion that only raises dues and opens no gate. -/
-theorem raise_never_carries (hq : 1 / 2 ≤ V.rule.quota)
+theorem raise_never_carries (hq : 1 / 2 ≤ (V.rl m).quota)
     (hx : ∀ i, 0 ≤ xN V plain z a m i)
     (hσ : ∀ j, 1 < V.σ j)
     (hπ : ∀ j k, 0 < V.P.β j ^ V.tr.rank k * V.pr k)

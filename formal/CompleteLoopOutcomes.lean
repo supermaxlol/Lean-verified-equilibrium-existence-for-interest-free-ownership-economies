@@ -142,7 +142,7 @@ theorem shares_sum (b : VoteBase W.toVData lbar) {c : ℝ} {z : Plan (IHist S)} 
 vote equilibrium. At every node let those who hold less of the claims than of the
 labour not be decisive, and those who hold more not be decisive. Then the same
 plans are a vote equilibrium when every split on the ballot may be proposed. -/
-theorem split_kept (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) {τ : ℝ}
+theorem split_kept [W.Plain] (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) {τ : ℝ}
     (hτ : τ ∈ Set.Icc W.tlo W.thi) {c : ℝ} {z : Plan (IHist S)} {a : I → IHist S → ℝ}
     (hv : (hold1 W τ).VoteEq c z a) (hK : ∀ n, 0 < kN (W.full c) plain z n)
     (hC : ∀ n, 0 < cap (W.full c) z n)
@@ -151,6 +151,8 @@ theorem split_kept (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) {τ : ℝ
     (hdn : ∀ n, ¬ VotingPower.Decisive (W.rule.weights (xN (W.full c) plain z a n)) W.rule.quota
       (univ.filter fun j => W.ℓ j < xN (W.full c) plain z a n j)) :
     W.VoteEq c z a ∧ ∀ n, z n 2 = τ := by
+  obtain ⟨D, lam, kap, pr, rfl⟩ := VInf.Plain.out W
+  set W : VInf S I κ J := { D with lam := lam, kap := kap, pr := pr }
   have hs : ∀ n, z n 2 = τ := fun n => le_antisymm (hv.split_mem n).2 (hv.split_mem n).1
   refine ⟨{ limits := hv.limits
             pos := hv.pos
@@ -220,7 +222,7 @@ Households may differ in labour, claims, patience and curvature. Somebody always
 holds as much of the claims as of the labour, or more, and somebody as little or
 less, so nobody can move the split. One band and one floor on compute serve every
 split. -/
-theorem unanimity_many [DecidableEq S] [Nonempty S] [Nonempty I] (b : VoteBase W.toVData lbar)
+theorem unanimity_many [W.Plain] [DecidableEq S] [Nonempty S] [Nonempty I] (b : VoteBase W.toVData lbar)
     (ho : InfOK W lbar k) (hj : ∀ j, 0 < W.ℓ j ∨ W.P.β j * (1 - W.P.δ) ^ (1 - W.σ j) < 1)
     (hU : ∀ x (L : Finset I), L ≠ univ → ¬ VotingPower.Decisive (W.rule.weights x) W.rule.quota L) :
     ∃ m0 M c ch : ℝ, 0 < m0 ∧ 0 < c ∧ ∀ τ ∈ Set.Icc W.tlo W.thi,
@@ -252,7 +254,7 @@ way. Neither group is decisive on its own. Then for every split on the ballot th
 is a vote equilibrium with that split at every node, with one band and one floor on
 compute for all of them. How much of the levy falls on claims and how much on wages is
 then not settled by the economy. -/
-theorem even_vote_many [DecidableEq S] [Nonempty S] [Nonempty I] (b : VoteBase W.toVData lbar)
+theorem even_vote_many [W.Plain] [DecidableEq S] [Nonempty S] [Nonempty I] (b : VoteBase W.toVData lbar)
     (ho : InfOK W lbar k) (hj : ∀ j, 0 < W.ℓ j ∨ W.P.β j * (1 - W.P.δ) ^ (1 - W.σ j) < 1)
     (hkind : ∀ i j, 0 < W.ℓ i → 0 < W.ℓ j →
       W.P.β i = W.P.β j ∧ W.σ i = W.σ j ∧ W.x0 i * W.ℓ j = W.x0 j * W.ℓ i)
@@ -304,12 +306,14 @@ theorem even_vote_many [DecidableEq S] [Nonempty S] [Nonempty I] (b : VoteBase W
 node with a levy, and another split on the ballot. If a decisive group would each owe
 less under it, the plans are not an outcome. So `split_kept` fails when a decisive side
 has something to gain. Where the split goes from there is not said. -/
-theorem split_moves_NEGATIVE (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) {c : ℝ}
+theorem split_moves_NEGATIVE [W.Plain] (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) {c : ℝ}
     {z : Plan (IHist S)} {a : I → IHist S → ℝ} {n : IHist S} (hK : 0 < kN (W.full c) plain z n)
     (hC : 0 < cap (W.full c) z n) (hlam : 0 < W.lam n) {τ : ℝ} (hτ : τ ∈ Set.Icc W.tlo W.thi)
     {G : Finset I}
     (hG : VotingPower.Decisive (W.rule.weights (xN (W.full c) plain z a n)) W.rule.quota G)
     (hg : ∀ i ∈ G, 0 < (τ - z n 2) * (W.ℓ i - xN (W.full c) plain z a n i)) : ¬ W.VoteEq c z a := by
+  obtain ⟨D, lam, kap, pr, rfl⟩ := VInf.Plain.out W
+  set W : VInf S I κ J := { D with lam := lam, kap := kap, pr := pr }
   classical
   intro hv
   refine hv.split_unbeaten n τ hτ ⟨G, hG, fun i hi => ?_⟩
@@ -938,10 +942,12 @@ noncomputable def totC (W : VInf S I κ J) (c : ℝ) (z : Plan (IHist S)) (n : I
   capI (W.full c) plain z n + wgN (W.full c) plain z n - z n 0
 
 /-- When households are in proportion, each consumes its part of the whole. -/
-theorem part_of_total [Nonempty S] (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
+theorem part_of_total [W.Plain] [Nonempty S] (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
     (hA : InProportion W.toVData) {z : Plan (IHist S)} {a : I → IHist S → ℝ} (h : W.VoteEq c z a)
     (hK : ∀ n, 0 < kN (W.full c) plain z n) (j : I) (n : IHist S) :
     cN (W.house c) (W.r c z) (W.y c z) j (a j) n = W.ℓ j * totC W c z n ∧ a j n = W.ℓ j * z n 0 := by
+  obtain ⟨D, lam, kap, pr, rfl⟩ := VInf.Plain.out W
+  set W : VInf S I κ J := { D with lam := lam, kap := kap, pr := pr }
   have e : a j n = W.ℓ j * z n 0 := by
     have h1 := alike_share b ho hA h (ich n (Classical.arbitrary S)) j
     have hp : (itree S).par (ich n (Classical.arbitrary S)) = some n := ipar_ich n _
@@ -971,7 +977,7 @@ stay in one band and keep the accounts of the loop, with the same split and the 
 compute at every node. Then they have the same claims,
 the same capital and the same consumption at every node. The voted share of investment
 is left out: two shares can build the same compute. -/
-theorem same_compute_same_outcome [Nonempty S] [Nonempty I] (b : VoteBase W.toVData lbar)
+theorem same_compute_same_outcome [W.Plain] [Nonempty S] [Nonempty I] (b : VoteBase W.toVData lbar)
     (ho : InfOK W lbar k) (hk : ∀ n, W.kap n = 1) (hA : InProportion W.toVData) {e : ℝ}
     (he0 : 0 ≤ e) (he : Falls W.prod e) (hbig : W.prod.γ < (W.prod.α + W.prod.γ - W.thi * lbar) * e)
     {m1 M c1 : ℝ} (hm1 : 0 < m1) (hc1 : 0 < c1) {z z' : Plan (IHist S)} {a a' : I → IHist S → ℝ}
@@ -979,6 +985,8 @@ theorem same_compute_same_outcome [Nonempty S] [Nonempty I] (b : VoteBase W.toVD
     (hcap : ∀ n, z n 1 = z' n 1) :
     a = a' ∧ (∀ n, z n 0 = z' n 0) ∧ ∀ j n, cN (W.house c) (W.r c z) (W.y c z) j (a j) n
         = cN (W.house c) (W.r c z') (W.y c z') j (a' j) n := by
+  obtain ⟨D, lam, kap, pr, rfl⟩ := VInf.Plain.out W
+  set W : VInf S I κ J := { D with lam := lam, kap := kap, pr := pr }
   obtain ⟨j⟩ := ‹Nonempty I›
   have hℓ : 0 < W.ℓ j := (b.able j).elim id fun h => by rwa [hA.own j] at h
   have hM : 0 < M := hm1.trans_le ((h.K_low ⟨0, Fin.elim0⟩).trans (h.K_top _))
@@ -1273,6 +1281,8 @@ noncomputable def evenW : VInf Bool (Fin 4) (Fin 1) (Fin 1) :=
   onTree shock canonicalInstitutionalState (tightRule canonicalInstitutionalState) cutP
     evenD (1 / 10000)
 
+instance : evenW.Plain := ⟨rfl, rfl, rfl, rfl, rfl⟩
+
 theorem evenW_ok : InfOK evenW (1 / 50) 1 := by
   have h := (twinRisk_ok one_pos).2
   exact ⟨h.lam_nonneg, h.lam_le, h.open_or, h.rows, h.pr_pos, h.pr_root, h.pr_sum⟩
@@ -1332,6 +1342,8 @@ noncomputable def sizesW : VInf Bool (Fin 2) (Fin 1) (Fin 1) :=
     lam := fun n => if (ihl n).head? = some true then 1 / 50 else 1 / 100
     kap := fun _ => 1
     pr := fun n => (1 / 2) ^ n.1 }
+
+instance : sizesW.Plain := ⟨rfl, rfl, rfl, rfl, rfl⟩
 
 theorem sizesW_ok : InfOK sizesW (1 / 50) 0 where
   lam_nonneg := fun n => by

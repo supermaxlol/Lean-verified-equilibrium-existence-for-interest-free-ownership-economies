@@ -77,18 +77,18 @@ brought in, plus the levy rate per unit of labour times its labour share
 theorem owes_eq (W : VInf St I κ J) (c : ℝ) (z : Plan (IHist St))
     (a : I → IHist St → ℝ) (j : I) (n : IHist St) :
     owes (W.full c) z a n j
-      = qk W c z n * ain (W.house c) j (a j) n + ql W c z n * W.ℓ j := by
+      = qk W c z n * ain (W.house c) j (a j) n + ql W c z n * W.lab j n := by
   have hain : ain (frame (W.full c) fun j => crraUtility ((W.full c).σ j)) j (a j) n
       = ain (W.house c) j (a j) n := rfl
   unfold owes qk ql xN
   rw [hain]
-  show _ / _ * (z n 2 * (W.lam n * _)) + W.ℓ j * ((1 - z n 2) * (W.lam n * _)) = _
+  show _ / _ * (z n 2 * (W.lam n * _)) + W.lab j n * ((1 - z n 2) * (W.lam n * _)) = _
   ring
 
 /-- Net income at a node: return on the claims brought in, plus wages. -/
 noncomputable def income (W : VInf St I κ J) (c : ℝ) (z : Plan (IHist St))
     (a : I → IHist St → ℝ) (j : I) (n : IHist St) : ℝ :=
-  W.r c z n * ain (W.house c) j (a j) n + W.ℓ j * wgN (W.full c) plain z n
+  W.r c z n * ain (W.house c) j (a j) n + W.lab j n * wgN (W.full c) plain z n
 
 /-- What a household can see at one date on its path: what it consumed, its
 labour, and the public return, wage and levy rates. The claims it carried
@@ -135,7 +135,7 @@ theorem ipar_anc_succ (n : IHist St) (t : ℕ) (ht : t + 1 ≤ n.1)
 noncomputable def ownEntry (W : VInf St I κ J) (c : ℝ) (z : Plan (IHist St))
     (a : I → IHist St → ℝ) (j : I) (m : IHist St) : OwnEntry where
   consumed := cN (W.house c) (W.r c z) (W.y c z) j (a j) m
-  labour := W.ℓ j
+  labour := W.lab j m
   ret := W.r c z m
   wage := wgN (W.full c) plain z m
   qk := qk W c z m
@@ -172,7 +172,7 @@ theorem consumed_eq (W : VInf St I κ J) (c : ℝ) (z : Plan (IHist St))
         + (ownEntry W c z a j m).labour * (ownEntry W c z a j m).wage
         - a j m := by
   show cN (W.house c) (W.r c z) (W.y c z) j (a j) m
-      = W.r c z m * ain (W.house c) j (a j) m + W.ℓ j * wgN (W.full c) plain z m
+      = W.r c z m * ain (W.house c) j (a j) m + W.lab j m * wgN (W.full c) plain z m
         - a j m
   unfold cN
   rfl
@@ -243,17 +243,17 @@ theorem own_history {W W' : VInf St I κ J} {c c' : ℝ}
   have hql := congrArg OwnEntry.ql he
   refine ⟨hain, ha, ?_, ?_⟩
   · rw [owes_eq, owes_eq, hain]
-    show qk W c z n * ain (W'.house c') j (a' j) n + ql W c z n * W.ℓ j
-        = qk W' c' z' n * ain (W'.house c') j (a' j) n + ql W' c' z' n * W'.ℓ j
+    show qk W c z n * ain (W'.house c') j (a' j) n + ql W c z n * W.lab j n
+        = qk W' c' z' n * ain (W'.house c') j (a' j) n + ql W' c' z' n * W'.lab j n
     rw [show qk W c z n = qk W' c' z' n from hqk,
       show ql W c z n = ql W' c' z' n from hql,
-      show W.ℓ j = W'.ℓ j from hl]
+      show W.lab j n = W'.lab j n from hl]
   · unfold income
-    show W.r c z n * ain (W.house c) j (a j) n + W.ℓ j * wgN (W.full c) plain z n
+    show W.r c z n * ain (W.house c) j (a j) n + W.lab j n * wgN (W.full c) plain z n
         = W'.r c' z' n * ain (W'.house c') j (a' j) n
-          + W'.ℓ j * wgN (W'.full c') plain z' n
+          + W'.lab j n * wgN (W'.full c') plain z' n
     rw [hain, show W.r c z n = W'.r c' z' n from hr,
-      show W.ℓ j = W'.ℓ j from hl,
+      show W.lab j n = W'.lab j n from hl,
       show wgN (W.full c) plain z n = wgN (W'.full c') plain z' n from hw]
 
 section Witness

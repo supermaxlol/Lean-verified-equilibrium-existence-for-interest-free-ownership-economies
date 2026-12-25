@@ -70,9 +70,9 @@ wages, `C` all consumption, `x` the share of claims a household brings in and
 `l` its share of labour. What its next share adds, times the capital carried
 out, is what it earns from work beyond its share, less what it consumes
 beyond its share. -/
-theorem next_share (hℓ : ∑ j, V.ℓ j = 1) (h : VoteAt V z a n) (hz : z n 0 ≠ 0) (j : I) :
+theorem next_share (hℓ : ∑ j, V.lab j n = 1) (h : VoteAt V z a n) (hz : z n 0 ≠ 0) (j : I) :
     (a j n / z n 0 - xN V plain z a n j) * z n 0
-      = wgN V plain z n * (V.ℓ j - xN V plain z a n j)
+      = wgN V plain z n * (V.lab j n - xN V plain z a n j)
         - (cons V z a j n - (∑ i, cons V z a i n) * xN V plain z a n j) := by
   have hK := h.owned.1
   set F := frame V fun j => crraUtility (V.σ j) with hF
@@ -81,8 +81,8 @@ theorem next_share (hℓ : ∑ j, V.ℓ j = 1) (h : VoteAt V z a n) (hz : z n 0 
   have hx : ∀ i, ain F i (a i) n = xN V plain z a n i * kN V plain z n := fun i =>
     (div_mul_cancel₀ _ hK.ne').symm
   have hc : ∀ i, cons V z a i n
-      = xN V plain z a n i * capI V plain z n + V.ℓ i * wgN V plain z n - a i n := fun i => by
-    show (nums V plain z).1 n * ain F i (a i) n + V.ℓ i * wgN V plain z n - a i n = _
+      = xN V plain z a n i * capI V plain z n + V.lab i n * wgN V plain z n - a i n := fun i => by
+    show (nums V plain z).1 n * ain F i (a i) n + V.lab i n * wgN V plain z n - a i n = _
     rw [hx, ← hr]; ring
   have hx1 : ∑ i, xN V plain z a n i = 1 := by
     unfold xN; rw [← sum_div]; exact (congrArg (· / _) h.owned.2).trans (div_self hK.ne')
@@ -96,11 +96,11 @@ theorem next_share (hℓ : ∑ j, V.ℓ j = 1) (h : VoteAt V z a n) (hz : z n 0 
 /-- **The exact test (PROVED).** A household's share grows from this date to the
 next exactly when what it earns from work beyond its share is more than what
 it consumes beyond its share. -/
-theorem share_grows_iff (hℓ : ∑ j, V.ℓ j = 1) (h : VoteAt V z a n) (hz : 0 < z n 0) {k : Nd}
+theorem share_grows_iff (hℓ : ∑ j, V.lab j n = 1) (h : VoteAt V z a n) (hz : 0 < z n 0) {k : Nd}
     (hk : V.tr.par k = some n) (j : I) :
     xN V plain z a n j < xN V plain z a k j ↔
       cons V z a j n - (∑ i, cons V z a i n) * xN V plain z a n j
-        < wgN V plain z n * (V.ℓ j - xN V plain z a n j) := by
+        < wgN V plain z n * (V.lab j n - xN V plain z a n j) := by
   have h1 := next_share hℓ h hz.ne' j
   have h2 : xN V plain z a k j = a j n / z n 0 := by
     have h3 : kN V plain z k = z n 0 := by unfold kN; rw [hk]; rfl

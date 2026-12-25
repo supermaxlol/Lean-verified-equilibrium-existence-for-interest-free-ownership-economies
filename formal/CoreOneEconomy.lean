@@ -526,7 +526,7 @@ theorem one_economy {G : Type*} [Fintype G] [DecidableEq G] [Nonempty G] [Fintyp
     fun n τ hτ hm => h4.split_unbeaten n τ hτ (hmv hm),
     fun n θ hθ hm => h4.invest_unbeaten n θ hθ (hmv hm)⟩, ?_⟩
   refine CoreFamilies.family_loop hQ (W := onTree e x0 f P E.det u) (det_base hok bN)
-    hpr hrule h3.votes fun n => ?_
+    hpr (fun _ => hrule) h3.votes fun n => ?_
   have h7 := hK n
   rw [KL_eq (W := onTree e x0 f P E.det u) (c := cT) hok rfl] at h7
   exact (div_pos_iff_of_pos_right (Grow.G_pos hok)).1 (pos_of_mul_pos_right h7 (hGt _).le)

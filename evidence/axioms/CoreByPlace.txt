@@ -1,0 +1,6 @@
+'CoreByPlace.placed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreByPlace.Loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreByPlace.by_place' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreByPlace.no_work_yet_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreByPlace.dataW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreByPlace.by_place_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -365,8 +365,9 @@ theorem ballot_range_from {V : VTree Nd I κ J} {lbar q m1 M ch m lo hi : ℝ} {
       (fun _ => m * (1 - V.P.δ) ^ k) (fun n => m * (1 - V.P.δ) ^ row V.tr V.kap n)
       (yN V (hold (fun _ => m * (1 - V.P.δ) ^ k) M) z)
       (nums V (hold (fun _ => m * (1 - V.P.δ) ^ k) M) z).1
-      (nums V (hold (fun _ => m * (1 - V.P.δ) ^ k) M) z).2 a :=
-    { x0_nonneg := h.x0_nonneg
+      (nums V (hold (fun _ => m * (1 - V.P.δ) ^ k) M) z).2 a V.lab :=
+    { lab := ⟨lab_nonneg h, V.keep.lab_sum h.ℓ_sum, V.keep.lab_shut⟩
+      x0_nonneg := h.x0_nonneg
       x0_sum := h.x0_sum
       θ_pos := fun _ => mul_pos hm hs
       θ_le := hψ
@@ -390,19 +391,19 @@ theorem ballot_range_from {V : VTree Nd I κ J} {lbar q m1 M ch m lo hi : ℝ} {
             linarith
           wage := fun j n => mul_le_mul_of_nonneg_left
             (mul_le_mul_of_nonneg_right (show V.prod.ω - (1 - lo) * lbar ≤ V.prod.ω - (1 - z n 2) * V.lam n by
-              linarith [(split_pos h hz n).2.1]) (yN_pos h hz n).le) (h.ℓ_nonneg j)
+              linarith [(split_pos h hz n).2.1]) (yN_pos h hz n).le) (lab_nonneg h j n)
           pay := fun j n => by
             rw [hread]
             have hK := kN_pos h z n
             have hY := (yN_pos h hz n).le
             have hd' := mul_nonneg hd.le hK.le
             have h5 : V.prod.ω - (1 - z n 2) * V.lam n ≤ 1 := by
-              have := mul_nonneg (sub_nonneg.mpr ((hz n).2.2.1.2.trans h.thi_le_one))
+              have := mul_nonneg (sub_nonneg.mpr (((hz n).2.2.1.2.trans (V.keep.hi_le n)).trans h.thi_le_one))
                 (h.lam_nonneg n)
               linarith [b.mreg.shares, b.mreg.α_pos, b.mreg.γ_pos]
             have h6 := mul_le_mul_of_nonneg_right h5 hY
             have h7 := b.mreg.Y_le_top (cap_pos h hz n) hK
-            refine mul_le_mul_of_nonneg_left ?_ (h.ℓ_nonneg j)
+            refine mul_le_mul_of_nonneg_left ?_ (lab_nonneg h j n)
             show wgN V _ z n ≤ V.prod.top (kN V _ z n) + (1 - V.P.δ) * kN V _ z n
             unfold wgN
             unfold yN at h6 hY ⊢
@@ -411,8 +412,8 @@ theorem ballot_range_from {V : VTree Nd I κ J} {lbar q m1 M ch m lo hi : ℝ} {
             rw [hread]
             have hK := kN_pos h z n
             have hY := yN_pos h hz n
-            show CompleteLoopVoteTree.capI V _ z n / kN V _ z n * kN V _ z n + ∑ j, V.ℓ j * wgN V _ z n ≤ _
-            rw [div_mul_cancel₀ _ hK.ne', ← sum_mul, h.ℓ_sum, one_mul]
+            show CompleteLoopVoteTree.capI V _ z n / kN V _ z n * kN V _ z n + ∑ j, V.lab j n * wgN V _ z n ≤ _
+            rw [div_mul_cancel₀ _ hK.ne', ← sum_mul, V.keep.lab_sum h.ℓ_sum n, one_mul]
             have h5 := (spN_bounds h hz n (hz n).2.2.2).1
             have h6 := (rnN_bounds h hz n).2
             have h7 := mul_nonneg (h.lam_nonneg n) hY.le
@@ -611,9 +612,10 @@ theorem votes_on_every_ballot [Nonempty I] {D : VData I κ J} {lbar : ℝ} (b : 
   refine ⟨m0, M, c, max (capTot D.P) (D.prod.D M), hm, hmK, h5, hc0,
     fun lo hi hlo hlh hhi Nd _ _ V hV hcl t => ?_⟩
   have bV : VoteBase V.toVData lbar := hV ▸ b.ballot hlo hlh hhi
-  obtain ⟨D', tr, lam, kap, pr, cl⟩ := V
+  obtain ⟨D', tr, lam, kap, pr, cl, lq, lab, lo', hi', rl, keep⟩ := V
   obtain rfl : D' = _ := hV
-  set V : VTree Nd I κ J := ⟨{ D with tlo := lo, thi := hi }, tr, lam, kap, pr, cl⟩ with hVd
+  set V : VTree Nd I κ J := ⟨{ D with tlo := lo, thi := hi }, tr, lam, kap, pr, cl,
+    lq, lab, lo', hi', rl, keep⟩ with hVd
   have h : VHypT V lbar M (max (capTot V.P) (V.prod.D M)) (fun _ => m0) :=
     hyp_of_base bV t hcl hm hmK h5 hc0 hcT (le_max_left _ _) (le_max_right _ _) hcD hrent
   exact ⟨h, vote_equilibrium_on_tree h (ballot_range_from (V := V) bV.toBase hlo hhi b.cap_ok b.wage_ok
