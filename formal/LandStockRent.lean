@@ -136,12 +136,24 @@ theorem witness_land_bottleneck_rent :
       (fun k : Fin 5 => if k = 0 then (2 : ℝ) else 10) 0 <
         (fun k : Fin 5 => if k = 0 then (2 : ℝ) else 10) j := by
     intro j hj
-    simp [hj]
+    show (if (0 : Fin 5) = 0 then (2 : ℝ) else 10) <
+      if j = 0 then (2 : ℝ) else 10
+    rw [if_pos rfl, if_neg hj]
+    norm_num
   have hE := GridCapacityInvestment.exists_equilibrium
     (ι := Fin 5) (X := fun k : Fin 5 => if k = 0 then (2 : ℝ) else 10)
     (M := 20) (k0 := 0) (by norm_num) hX hk0
   refine ⟨?_, by norm_num, fun j hj => by simp [hj]⟩
-  simpa using hE
+  have hp : (20 : ℝ) /
+      (fun k : Fin 5 => if k = 0 then (2 : ℝ) else 10) 0 = 10 := by
+    show (20 : ℝ) / (if (0 : Fin 5) = 0 then (2 : ℝ) else 10) = 10
+    rw [if_pos rfl]
+    norm_num
+  have hQ : (fun k : Fin 5 => if k = 0 then (2 : ℝ) else 10) 0 = 2 := by
+    show (if (0 : Fin 5) = 0 then (2 : ℝ) else 10) = 2
+    rw [if_pos rfl]
+  rw [hp, hQ] at hE
+  exact hE
 
 end LandStockRent
 
