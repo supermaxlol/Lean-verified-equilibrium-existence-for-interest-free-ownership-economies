@@ -42,7 +42,7 @@ def owedAfter (owed : ℝ) (due : ℕ → ℝ) : ℕ → ℝ
   | t + 1 => owedAfter owed due t - min (owedAfter owed due t) (due t)
 
 theorem owedAfter_nonneg {owed : ℝ} (h0 : 0 ≤ owed) {due : ℕ → ℝ}
-    (hd : ∀ t, 0 ≤ due t) : ∀ t, 0 ≤ owedAfter owed due t := by
+    (_hd : ∀ t, 0 ≤ due t) : ∀ t, 0 ≤ owedAfter owed due t := by
   intro t
   induction t with
   | zero => exact h0
@@ -77,7 +77,7 @@ theorem owedAfter_reaches_zero {owed m : ℝ} (h0 : 0 ≤ owed) (hm : 0 < m)
   have key : ∀ t, owedAfter owed due t ≤ owed - t * m ∨ owedAfter owed due t = 0 := by
     intro t
     induction t with
-    | zero => left; simp
+    | zero => left; simp [owedAfter]
     | succ t ih =>
       rcases ih with h | h
       · by_cases hz : owedAfter owed due t ≤ due t
@@ -101,16 +101,14 @@ theorem owedAfter_reaches_zero {owed m : ℝ} (h0 : 0 ≤ owed) (hm : 0 < m)
 
 /-- **NEGATIVE 103.** With nothing due, the debt never moves: the fixed
 positive part is needed. -/
-theorem owedAfter_NEGATIVE {owed : ℝ} (t : ℕ) :
+theorem owedAfter_NEGATIVE {owed : ℝ} (h0 : 0 ≤ owed) (t : ℕ) :
     owedAfter owed (fun _ => 0) t = owed := by
   induction t with
   | zero => rfl
   | succ t ih =>
     show owedAfter owed (fun _ => 0) t - min (owedAfter owed (fun _ => 0) t) 0 = owed
-    rw [ih]
-    by_cases h : owed ≤ 0
-    · rw [min_eq_left h]; linarith
-    · rw [min_eq_right (le_of_not_ge h)]; simp
+    rw [ih, min_eq_right h0]
+    simp
 
 /-- Witness 103: 3 goods owed, 2 due a date, gone at date 2, never over.
 The witness applies the headline rule at concrete numbers. -/
@@ -135,7 +133,7 @@ exactly what the other loses. -/
 theorem both_witness : (3 : ℝ) + 7 = 10 ∧ ¬ ((3 : ℝ) < 4 ∧ (7 : ℝ) < 6) := by
   constructor
   · norm_num
-  · exact not_both_better (by norm_num) (by norm_num)
+  · exact not_both_better (T := 10) (by norm_num) (by norm_num)
 
 /-- **Composition (PARTIAL).** Pay-until-gone reaches zero, and each loan
 still splits as claims handed over, wages paid and write-off, by
