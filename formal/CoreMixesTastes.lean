@@ -235,6 +235,7 @@ theorem basket_cost_of_eats {θ : I → G → ℝ} {p : G → ℝ} (hp : ∀ g, 
     ∑ g, p g * basketAt θ p j (s j * E) g = e := by
   rw [basket_cost hp hθ1, ← h]
 
+omit [DecidableEq I] in
 /-- **The baskets are the eaten part of final use (PROVED).** At a node's
 sector prices for the aggregate network, with output `Y` and total eating
 `E`, what the households buy of good `g` is the `E / Y` part of what goes
