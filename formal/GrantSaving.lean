@@ -8,6 +8,8 @@ import Mathlib
 import VotedOwnership
 
 /-!
+
+**Status: PARTIAL.**
 # Saving and issuance on one path (Stage 885)
 
 Stage 882 had households save optimally, and it had issuance with an equal grant. It did not put

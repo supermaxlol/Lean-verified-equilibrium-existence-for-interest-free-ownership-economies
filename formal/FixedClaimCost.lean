@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 Stage 267: a fixed claim layered on ownership is strictly costly under log utility.
 
 Setting of stage 266: states `S`, probabilities `π s > 0`, output `Y s > 0`, state prices

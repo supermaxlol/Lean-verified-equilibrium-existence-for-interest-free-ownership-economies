@@ -2,6 +2,8 @@ import DisputedFund
 import FormedCycle
 
 /-! Stage 793: 790 and 791 in one theorem. The system starts from voluntary formation, and the claims
+
+**Status: PROVED.**
 register runs inside the funded cycle.
 
 Date 0 is the accepted formation (399/404) and its seeded fund (791). The claims register starts empty: every

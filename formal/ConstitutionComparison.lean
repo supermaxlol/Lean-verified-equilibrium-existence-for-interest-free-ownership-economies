@@ -10,6 +10,8 @@ import EnergyFundEquilibrium
 import ObsolescenceGap
 
 /-!
+
+**Status: PROVED.**
 # Comparing economic constitutions (Stage 1094)
 
 A constitution here is a choice of rules: how payouts are shared, and whether enterprises are

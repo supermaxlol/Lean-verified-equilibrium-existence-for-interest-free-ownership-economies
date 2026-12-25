@@ -7,6 +7,8 @@ import Mathlib
 import ProductionHolder
 
 /-!
+
+**Status: PROVED.**
 # Grants paid as wages from production (Stage 921)
 
 Stages 908 and 917 took each household's grant as given. Here the grant is the household's wage.

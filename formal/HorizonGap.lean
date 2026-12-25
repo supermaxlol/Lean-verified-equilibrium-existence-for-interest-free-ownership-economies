@@ -7,6 +7,8 @@ import Mathlib
 import HorizonConvergence
 
 /-!
+
+**Status: PARTIAL.**
 # The finite-horizon gap, exactly, and how fast it closes (Stage 889)
 
 Stage 886 proved that the horizon-`N` plans converge to the long-run plans as `N` grows. It

@@ -8,6 +8,8 @@ import CertifiedAlgorithms
 import ShockSharing
 
 /-!
+
+**Status: PROVED.**
 # Robustness to parameter uncertainty (Stage 1093)
 
 In the productive network of Stage 1070, fix the productivity witness `xb > 0` with

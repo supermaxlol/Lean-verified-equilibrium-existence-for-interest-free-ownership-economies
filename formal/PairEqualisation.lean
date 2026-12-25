@@ -3,6 +3,8 @@ import PowerTrap
 
 /-! Stage 587: the exact equalisation boundary for two households under power costs.
 
+**Status: PROVED.**
+
 Mixed payout rule with weight `lam` (stage 476): household `i` keeps the fraction
 `k_i = lam + (1 − lam)·x_i` of its own contribution's output, and contributes
 `g(k_i) = (b k_i)^r`. Stage 479 proved equalisation of shares when `lam (lam^{−r} − 1) < 1`.

@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 Stage 251 (Study C): automation, ownership and issuance.
 
 Revenue `R` is split between labour (share `lam`) and capital (share `1 - lam`).

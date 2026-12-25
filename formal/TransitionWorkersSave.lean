@@ -8,6 +8,8 @@ import TransitionPath
 import ModifiedGoldenRule
 
 /-!
+
+**Status: NEGATIVE.**
 # Off the stationary state, workers want to save (Stage 950)
 
 In the stationary state a less patient household is right to consume its wage, because

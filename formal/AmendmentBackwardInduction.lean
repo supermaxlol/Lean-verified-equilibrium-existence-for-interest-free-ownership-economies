@@ -10,6 +10,8 @@ import ContractGovernanceCorrespondence
 import RepeatedComputeIssuanceVoting
 
 /-!
+
+**Status: PARTIAL.**
 # Amendment backward induction (Stage 1266)
 
 Stage 1253's successor is one-step and myopic: the agenda proposal

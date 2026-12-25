@@ -7,6 +7,8 @@ import Mathlib
 import HorizonGap
 
 /-!
+
+**Status: PARTIAL.**
 # The horizon gaps vanish (Stage 902)
 
 Stage 889 bounded how far the finite-horizon plan sits from the infinite-horizon plan. Here we

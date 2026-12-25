@@ -2,6 +2,8 @@ import KnifeSpread
 
 /-! Stage 592: at the knife edge the log wealth ratio leaves every bounded band, path by path.
 
+**Status: PROVED.**
+
 Stage 557 showed that at the knife edge of market selection the expected log wealth ratio stays at
 its start, and stage 563 that its variance grows linearly. Neither says what happens on a single
 path. Here, with mutually independent and identically distributed periods on a finite state space:

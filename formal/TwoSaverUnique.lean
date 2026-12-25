@@ -7,6 +7,8 @@ import Mathlib
 import TwoSaverSplit
 
 /-!
+
+**Status: PROVED.**
 # The two-saver split is unique (Stage 962)
 
 Continuing Stage 961. Write `D(x) = κ₁ x + κ₂ (1 - x)` and `c = (1 - λ) γ / 2`.

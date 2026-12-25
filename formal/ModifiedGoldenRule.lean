@@ -6,6 +6,8 @@ Authors: Shehzad Ahmed
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 # The return on capital from production (Stage 916)
 
 Stages 907-914 took the gross return `R` as given. Here `R` comes from production. Output is

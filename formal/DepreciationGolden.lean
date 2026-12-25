@@ -7,6 +7,8 @@ import Mathlib
 import ModifiedGoldenRule
 
 /-!
+
+**Status: PROVED.**
 # The return on capital with depreciation (Stage 922)
 
 Stage 916 had no depreciation. Here a fraction `δ ≥ 0` of capital wears out each date, so

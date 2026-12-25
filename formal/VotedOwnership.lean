@@ -7,6 +7,8 @@ import Mathlib
 import SaverOptimalityAll
 
 /-!
+
+**Status: PROVED.**
 # Voted ownership: shares as a distribution, saving from patience, and a vote on the rule (Stage 882)
 
 Stage 881 left three gaps. Its share vector was any real vector, with the number of households `n`

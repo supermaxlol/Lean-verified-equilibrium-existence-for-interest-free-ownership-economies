@@ -7,6 +7,8 @@ import Mathlib
 import ManySaverRatio
 
 /-!
+
+**Status: PROVED.**
 # Many savers: the stationary split is stable, with a geometric bound near it (Stage 987)
 
 Setting of Stage 986: `κ_i > 0`, `γ > 0`, `0 ≤ λ < 1`, the stationary split `s*` with mass `M*`,

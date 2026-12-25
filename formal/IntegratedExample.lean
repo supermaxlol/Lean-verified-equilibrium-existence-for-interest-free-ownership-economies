@@ -2,6 +2,8 @@ import IntegratedCycle
 
 /-! Stage 405: an exact two-household, multi-period instance of stage 404.
 
+**Status: PROVED.**
+
 Formation data are the accepted `ConnectedEnterpriseDemo` fixture, restated here so the
 example does not depend on the persistent-database modules: two CRRA buyers with cash
 16 and 20, plan cap 6, physical cost 7, reserve 5, risky output (2 in state 0, 0 in

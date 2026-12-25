@@ -8,6 +8,8 @@ import VotedOwnership
 import GrantSaving
 
 /-!
+
+**Status: PROVED.**
 # The share path when saving rates are chosen under the no-borrowing limit (Stage 909)
 
 Stages 885, 888 and 893 used the unconstrained patience step: household `i` carries the

@@ -2,6 +2,8 @@ import PowerCostLimit
 
 /-! Stage 481: power costs flatter than quadratic concentrate ownership.
 
+**Status: PROVED.**
+
 Stage 468: with contribution cost `κc^p/p` household `i` adds `(b x_i)^r` to its holdings each
 date (`b = θ/κ`, `r = 1/(p−1)`) under pure pro-rata payout, and for `r ≥ 1` (`1 < p ≤ 2`) the
 larger-to-smaller holdings ratio never falls. Stage 474 proved equalisation for `r < 1`. The

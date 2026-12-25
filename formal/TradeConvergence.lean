@@ -2,6 +2,8 @@ import FundedIssuance
 
 /-! Stage 441: long-run ownership with secondary trading.
 
+**Status: PROVED.**
+
 Stage 439 proved convergence of shares to `1/n` only when the market step leaves holdings
 unchanged. Here secondary trade at each date may move a household's share by any amount
 `e_t` with `|e_t| ≤ E`; it need not follow any rule. With issuance rule `lam < 1` and rates

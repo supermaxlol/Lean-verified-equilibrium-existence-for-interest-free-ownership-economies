@@ -3,6 +3,8 @@ import CycleGovernance
 
 /-! Stage 409: one canonical economic state with verified interfaces.
 
+**Status: PROVED.**
+
 `State H J N` is the single date state of the productive-ownership economy:
 household resources, ownership, enterprise reserves and the protection pool, with the
 admissibility invariant (resources > 0, ownership ≥ 0, ownership clears supply `N`) and

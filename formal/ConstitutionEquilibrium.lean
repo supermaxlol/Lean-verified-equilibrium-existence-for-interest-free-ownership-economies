@@ -3,6 +3,8 @@ import ClaimsIncentive
 
 /-! Stage 806: a fund constitution chosen by its members that meets every requirement at once.
 
+**Status: PROVED.**
+
 801–805 each make one rule endogenous. Here they are put together. A constitution is a payout share `ρ` and a
 claims cap `κ` (with fair shares, 802; the verification rule, 805 (i); a tranche bought by contract, 803). The
 primitives are the inflow `I = S + D > 0` (contributions plus dividend), the expected honest claims `E ∈ (0, I)`

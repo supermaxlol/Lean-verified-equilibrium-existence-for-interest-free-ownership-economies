@@ -2,6 +2,8 @@ import ConstitutionEquilibrium
 
 /-! Stage 818 : the reserve target `T` and the claims level come from the loss law.
 
+**Status: PROVED.**
+
 806 takes the expected honest claims `E` and the reserve target `T` as primitives. Here a date's honest claims are a
 random variable `L ω ≥ 0` on finitely many states with weights `π ω ≥ 0`. The 806 constitution is run with a regular
 claims capacity `C` (in 806's notation, `C` replaces `E`), and claims above `C` are paid from what the fund retains.

@@ -7,6 +7,8 @@ import Mathlib
 import VotedOwnership
 
 /-!
+
+**Status: PARTIAL.**
 # A price inside the issuance step (Stage 884)
 
 In Stage 882 the pro-rata part of new issuance went to holders in proportion to their shares, at

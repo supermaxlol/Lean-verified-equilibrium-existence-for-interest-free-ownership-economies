@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 Stage 290: Wilson's converse — linear sharing forces common cautiousness.
 
 Two households with marginal utilities `gi`, `gj` (derivatives `hi`, `hj`) share output `Y`

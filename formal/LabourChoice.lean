@@ -6,6 +6,8 @@ Authors: Shehzad Ahmed
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 # Labour chosen, not given (Stage 953)
 
 So far labour weights were primitives. Here a household chooses how much to work. It has

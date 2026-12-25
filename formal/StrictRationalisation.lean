@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PARTIAL.**
 # Stage 391: strictly convex, strictly monotone rationalisation from Afriat potentials
 
 Stage 379 rationalised continuous excess demand with continuous, weakly monotone, quasi-concave

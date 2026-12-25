@@ -7,6 +7,8 @@ import Mathlib
 import StationaryOwnershipEquilibrium
 
 /-!
+
+**Status: PARTIAL.**
 # Finite horizons converge to the stationary plan (Stage 886)
 
 Stage 878 found a stationary ownership equilibrium at prices with `β R = 1`. Stage 874 found

@@ -2,6 +2,8 @@ import Mathlib
 
 /-! Stage 521: majority votes on designs when beliefs differ.
 
+**Status: NEGATIVE.**
+
 With common beliefs owners agree (stage 514). Here three owners with equal holdings and log utility have different
 beliefs over three states. Design `t` pays 2 in state `t` and 1 in the others. A mixture `a` of the designs pays
 `1 + a_s` in state `s`.

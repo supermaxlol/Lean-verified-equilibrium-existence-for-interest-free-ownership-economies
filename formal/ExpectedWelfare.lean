@@ -2,6 +2,8 @@ import GovernanceWelfare
 
 /-! Stage 450: expected household welfare under uncertainty.
 
+**Status: PROVED.**
+
 Finitely many outcome states `s` with probabilities `π s ≥ 0`, `Σ π = 1`. In state `s`,
 households have prior resources `b s` and a distribution rule pays `d s` with `Σ_i d s i = T s`.
 Welfare of household `i` is `u(b s i + d s i)`, `u` concave.

@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 # Stage 377: a growing money supply, its welfare cost, and a money supply that responds to
 # real balances
 

@@ -6,6 +6,8 @@ Authors: Shehzad Ahmed
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 # Saving when future grants cannot be borrowed against (Stage 907)
 
 Stage 885 showed that the unconstrained saving rule drives an impatient household's financial

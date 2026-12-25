@@ -7,6 +7,8 @@ import Mathlib
 import ManySaverConverge
 
 /-!
+
+**Status: PROVED.**
 # Many savers with saving fractions that change over time: paths forget where they started (Stage 991)
 
 Setting of Stages 984 to 990, except that the saving fractions may change from date to date:

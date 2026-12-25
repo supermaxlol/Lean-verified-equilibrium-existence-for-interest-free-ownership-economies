@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 # Stage 858: Radii-polynomial certified equilibrium computation in Banach spaces and `ℝⁿ`
 
 Ported and adapted to Lean 4.35 from `PaperLib.Analysis.FixedPoint.RadiiPolynomial`

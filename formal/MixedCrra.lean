@@ -2,6 +2,8 @@ import CrraLow
 
 /-! Stage 516: households with any constant relative risk aversion together.
 
+**Status: PROVED.**
+
 Household `h` has relative risk aversion `1 + δ_h` with `δ_h > −1`: above one for `δ_h > 0` (stage 504), log for
 `δ_h = 0` (stage 490), below one for `δ_h < 0` (stage 512). All three kinds may be present at once, with different beliefs.
 `Val` is the log certainty equivalent, defined at zero wealth when `δ_h < 0`.

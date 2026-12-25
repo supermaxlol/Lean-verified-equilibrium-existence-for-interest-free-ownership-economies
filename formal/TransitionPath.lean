@@ -7,6 +7,8 @@ import Mathlib
 import DepreciationGolden
 
 /-!
+
+**Status: PARTIAL.**
 # Convergence of capital from any starting stock (Stage 945)
 
 This is the first transition result for the capital stock. Take full depreciation, `δ = 1`, and

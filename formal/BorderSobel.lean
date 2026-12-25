@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 Stage 315: the Border–Sobel optimal audit schedule.
 
 Finitely many states, output `y`, repayment schedule `R` with `R ≤ y`.  A borrower in state `s`

@@ -2,6 +2,8 @@ import InvestmentGrowth
 
 /-! Stage 511: the exact long-run growth rate.
 
+**Status: PARTIAL.**
+
 Setting of stage 498 (scale follows total savings, assumed) with any number of projects, start-up costs and
 capacity limits, when households share beliefs `π` and the saving rate `β`. Shares of surplus and savings may differ.
 

@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 Stage 296: Mantel with continuous preferences on any finite set of prices.
 
 Given finitely many distinct, strictly positive, normalised price vectors and any excess

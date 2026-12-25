@@ -10,6 +10,8 @@ import EscTransition
 import IntegratedNetwork
 
 /-!
+
+**Status: PARTIAL.**
 # A unified event-driven economy (Stage 1100)
 
 One setting with two layers. The institutional layer is the chain of Stages 1060-1069: a

@@ -7,6 +7,8 @@ import Mathlib
 import ManySaverReduce
 
 /-!
+
+**Status: PROVED.**
 # Many savers: the stationary split is unique (Stage 969)
 
 Setting of Stage 967.

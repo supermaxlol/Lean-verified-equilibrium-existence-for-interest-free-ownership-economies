@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 # Stage 366: existence of the equity-and-bond equilibrium with heterogeneous CRRA
 
 Stage 354 showed that in any equilibrium of the one-date economy with a share of output `Y` and

@@ -7,6 +7,8 @@ import Mathlib
 import LabourIssuance
 
 /-!
+
+**Status: PROVED.**
 # Ownership follows labour income (Stage 934)
 
 Combine Stage 925 (household `i` earns `ℓ_i w`) with Stage 929 (issuance weighted by `ℓ`). In the

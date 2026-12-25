@@ -7,6 +7,8 @@ import CRRAVerification
 import UncertainChoice
 
 /-!
+
+**Status: PROVED.**
 # Precautionary saving for every CRRA level (Stage 1111)
 
 Setting: the CRRA saver of Stages 768 and 769. Relative risk aversion `γ > 0`, `γ ≠ 1`,

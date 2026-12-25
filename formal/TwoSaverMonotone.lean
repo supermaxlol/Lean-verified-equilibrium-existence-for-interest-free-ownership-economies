@@ -7,6 +7,8 @@ import Mathlib
 import TwoSaverSplit
 
 /-!
+
+**Status: PROVED.**
 # The two-saver share map is increasing and keeps shares in `[0, 1]` (Stage 963)
 
 The share map `g` of Stage 961, with `κ₁, κ₂ > 0`, `γ ≥ 0` and `0 ≤ λ ≤ 1`.

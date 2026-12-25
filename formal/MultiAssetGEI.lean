@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PARTIAL.**
 # Stage 371: many assets, one date: optimal portfolios, state prices, and an equilibrium
 
 Stage 366 proved that the one-date economy with an equity and a bond has an equilibrium when

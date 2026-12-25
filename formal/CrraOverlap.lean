@@ -2,6 +2,8 @@ import OverlapHeteroExistence
 
 /-! Stage 504: non-log utility with overlapping payoffs.
 
+**Status: PROVED.**
+
 Household `h` has constant relative risk aversion `1 + δ_h`, with `δ_h > 0` differing across households,
 and its own beliefs. Payoffs overlap freely. Supply is that of stage 490 (start-up cost, convex cost,
 capacity). Since the portfolio budget is fixed, the household maximises the log of its certainty

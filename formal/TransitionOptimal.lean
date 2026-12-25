@@ -7,6 +7,8 @@ import Mathlib
 import TransitionEuler
 
 /-!
+
+**Status: PROVED.**
 # No feasible path does better, horizon by horizon (Stage 947)
 
 Stage 946 showed that the transition path meets the Euler equation and transversality. This

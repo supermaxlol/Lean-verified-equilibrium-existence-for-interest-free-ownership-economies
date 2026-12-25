@@ -2,6 +2,8 @@ import MultiIssueEquilibrium
 
 /-! Stage 415: a new issue and the same-date secondary market, in joint equilibrium.
 
+**Status: PARTIAL.**
+
 Stage 414 cleared several *new* issues at once. Here existing shares also trade on the
 same date. The new feature is a wealth effect: households who already own shares are
 richer when the secondary price is higher, and they spend part of that wealth on the new

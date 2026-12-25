@@ -7,6 +7,8 @@ import Mathlib
 import SpendDownOne
 
 /-!
+
+**Status: PROVED.**
 # When the one-date spend-down applies (Stage 926)
 
 Stage 915 proved the one-date plan optimal under conditions on the saving `s`. Here the

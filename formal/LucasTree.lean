@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PARTIAL.**
 Stage 286: dynamic ownership (Lucas tree, log utility, Markov output).
 
 Finitely many states `S`, transition weights `π s s'` summing to one, output `Y s > 0`,

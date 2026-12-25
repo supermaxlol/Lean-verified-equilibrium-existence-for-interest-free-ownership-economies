@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 # Stage 376: wealth-dependent saving that still gives a unique, globally stable rest point
 
 Stage 365 proved that the ownership dynamics have a rest point for any continuous rule that makes

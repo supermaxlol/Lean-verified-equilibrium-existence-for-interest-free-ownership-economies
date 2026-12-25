@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 Stage 336 (extends stage 330): the weight `w q = q_k` reduces to a one-variable inequality.
 
 Debreu's consumer `k` with weight `w q = q_k` trades `x q = q_k · (e_k − q_k q)` at unit price `q`.

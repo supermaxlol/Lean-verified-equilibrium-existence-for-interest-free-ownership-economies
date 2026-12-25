@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 Stage 298: CRRA optimum in closed form for every `p < 1`, `p ≠ 0`.
 
 With extended utility (`⊥` off the positive orthant, as in stage 295), the bundle

@@ -6,6 +6,8 @@ Authors: Shehzad Ahmed
 import EventEconomy
 
 /-!
+
+**Status: PROVED.**
 # From events and evidence to recognised states (Stage 1101)
 
 **Results.**

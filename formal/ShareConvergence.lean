@@ -2,6 +2,8 @@ import GovernanceWelfare
 
 /-! Stage 435: long-run ownership dynamics under mixed distribution rules.
 
+**Status: PROVED.**
+
 Each period new ownership units equal to a fraction `γ t > 0` of outstanding units are issued
 from reinvested payouts. A fraction `lam` of the new units is allocated pro rata to existing
 holdings (ownership-rights rule) and `1 − lam` equally across the `n` households (equalizing

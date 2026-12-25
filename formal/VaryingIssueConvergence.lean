@@ -7,6 +7,8 @@ import Mathlib
 import ForwardVoting
 
 /-!
+
+**Status: PROVED.**
 # Issuance rules that change over time (Stage 898)
 
 Stage 893 fixed the pro-rata fraction `λ`. Here `λ_k` may change every date, as when each date's

@@ -8,6 +8,8 @@ import ConstrainedJointState
 import DepreciationWage
 
 /-!
+
+**Status: PROVED.**
 # Production, wages, saving, ownership and reinvestment in one stationary state (Stage 927)
 
 This stage puts the stationary pieces on one statement, with nothing about prices or incomes

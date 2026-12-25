@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 # Stage 864: Strategy-proof VCG project allocation and Gale–Shapley investor–enterprise matching
 
 Ported and adapted to Lean 4.35 from `PaperLib.Optimization.GameTheory.VickreyClarkeGroves`,

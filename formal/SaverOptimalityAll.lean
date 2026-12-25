@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 Stage 258: the Bellman equation by contraction mapping.
 
 Part 1 (finite state space).

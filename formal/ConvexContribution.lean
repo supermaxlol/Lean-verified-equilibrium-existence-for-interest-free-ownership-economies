@@ -2,6 +2,8 @@ import Mathlib
 
 /-! Stage 452: contribution responses with a convex (quadratic) cost.
 
+**Status: PROVED.**
+
 Stage 442 used a linear contribution cost, which gives all-or-nothing responses. Here a
 household contributing `c ≥ 0` pays a convex cost `κ c² / 2` (`κ > 0`). Under the mixed payout
 rule with pro-rata weight `lam` among `n ≥ 2` households, each unit contributed returns `θ`

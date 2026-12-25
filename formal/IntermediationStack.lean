@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PARTIAL.**
 Stage 311: the interest-free intermediation stack (capstone of 301–310).
 
 A lender advances principal `I` per member at zero markup.  The member's shortfall after collateral

@@ -1,6 +1,8 @@
 import PathUniquenessSpread
 
 /-!
+
+**Status: PARTIAL.**
 # Stage 394: path uniqueness, heterogeneous patience, sharp constant `tanh(Δ/4)`
 
 Stage 393 (`PathUniquenessSpread.lean`) proved uniqueness of the no-issuance (`g = 0`) path

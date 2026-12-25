@@ -3,6 +3,8 @@ import DebreuAssembly
 import StrictRationalisation
 
 /-!
+
+**Status: PARTIAL.**
 # Stage 395: strict potentials for Debreu's consumers (problem 2, limit (i))
 
 `StrictRationalisation.strict_rationalisation` turns continuous Afriat potentials `U, λ` with

@@ -2,6 +2,8 @@ import PrimaryCRRAFormation
 import EffortFixedPoint
 
 /-! Stage 795: forward-looking formation. Buyers at date 0 price every later per-unit payout of the cycle,
+
+**Status: PARTIAL.**
 and the valuation is an infinite-horizon fixed point.
 
 In 399/404 and 794 a formation unit pays only its date-1 output. Here a unit also carries the claim to every later

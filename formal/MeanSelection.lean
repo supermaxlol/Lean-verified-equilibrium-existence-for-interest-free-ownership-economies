@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 Stage 318: selection on the mean under profit sharing, and how borrower contribution limits it.
 
 Stage 314 showed profit sharing removes Stiglitz–Weiss selection on *risk*.  It still prices every

@@ -7,6 +7,8 @@ import Mathlib
 import CashLimitedIssue
 
 /-!
+
+**Status: PARTIAL.**
 # Bidders who differ in cash (Stage 896)
 
 Stage 894 treated the bidders as one pool of cash `C`. Here bidder `j` holds cash `c j ≥ 0`, with

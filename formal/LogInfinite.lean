@@ -2,6 +2,8 @@ import InfiniteHorizon
 
 /-! Stage 740: UNBOUNDED log rewards on the infinite horizon, in 708's price-impact model (736's open item).
 
+**Status: PROVED.**
+
 708: consume `κ W`, save `z = (1 − κ) W`, next wealth `g(W, κ) = z (2 − z)` (linear price impact). For `0 < W ≤ 1`
 and `0 < κ < 1` next wealth stays in `(0, 1]`. Reward `log (κ W)` is unbounded below (`κ → 0` or `W → 0`), so 736
 (bounded rewards) does not apply directly. Change of variables `v(W) = log W / (1 − β) + u(W)` (a weighted norm):

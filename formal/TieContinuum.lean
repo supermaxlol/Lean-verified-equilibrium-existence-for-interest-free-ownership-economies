@@ -7,6 +7,8 @@ import Mathlib
 import ConstrainedShares
 
 /-!
+
+**Status: NEGATIVE.**
 # Under a tie, resting ownership is not pinned down (Stage 930)
 
 Stage 919 showed that when several households tie at the top patience, any split of the capital

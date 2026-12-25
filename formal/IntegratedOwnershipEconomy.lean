@@ -2,6 +2,8 @@ import ProductiveOwnershipGE
 import ClaimsIncentive
 
 /-!
+
+**Status: PROVED.**
 # Stage 846: an integrated ownership-based financial economy
 
 Stages 840 and 841 placed enterprises and the energy fund inside a sequential economy with

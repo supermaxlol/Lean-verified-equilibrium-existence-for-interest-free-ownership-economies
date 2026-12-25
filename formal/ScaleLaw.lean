@@ -3,6 +3,8 @@ import CrraCycle
 
 /-! Stage 523: growth when productive scale is a state of its own.
 
+**Status: PROVED.**
+
 Stages 498, 505, 511, 515 and 522 set scale equal to total savings. Here the state is savings `S` and a scale `k`
 that multiplies marginal supply `θ_j` and capacity `K_j`. Scale depreciates and is added to by the activity financed:
 `k' = (1 − dep) k + ι A`, where `A` is total savings.

@@ -7,6 +7,8 @@ import Mathlib
 import SolowStep
 
 /-!
+
+**Status: PROVED.**
 # The saving share that maximises rest consumption (Stage 960)
 
 At the rest stock `K_s` of Stage 951, consumption is `c(s) = (1 - s) A K_s^α`.

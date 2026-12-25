@@ -2,6 +2,8 @@ import Mathlib
 
 /-! Stage 531: ownership shares over many periods.
 
+**Status: PARTIAL.**
+
 Shares `x h` evolve by `x' h = (x h · g h + e h) / ∑ (x k · g k + e k)`, where `g h ≥ 0` is household `h`'s return
 factor this period and `e h ≥ 0` its new contribution.
 

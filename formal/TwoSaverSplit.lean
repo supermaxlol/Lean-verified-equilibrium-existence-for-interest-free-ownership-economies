@@ -7,6 +7,8 @@ import Mathlib
 import ConstrainedShares
 
 /-!
+
+**Status: PROVED.**
 # Two savers, unequal fractions, an equal part of issuance: a stationary split (Stage 961)
 
 Stage 956 left open the case of unequal saving fractions when part of new issuance is shared

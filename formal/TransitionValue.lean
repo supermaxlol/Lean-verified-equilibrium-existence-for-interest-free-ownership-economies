@@ -7,6 +7,8 @@ import Mathlib
 import TransitionOptimal
 
 /-!
+
+**Status: PROVED.**
 # The transition path is optimal (Stage 948)
 
 * `log_cons`: `log c_t = log ((1 - α β) A) + α log K_t`.

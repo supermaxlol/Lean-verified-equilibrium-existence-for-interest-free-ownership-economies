@@ -7,6 +7,8 @@ import PrivateOwnershipProof1954
 import PredicateEligibilityProof1899
 
 /-!
+
+**Status: PARTIAL.**
 # Stage 1955 — CollateralEligibilityProof1955 (PARTIAL)
 
 Plan confirmation (FULL_PLAN_1881_1960, Wave X 1953-1960, read in full):

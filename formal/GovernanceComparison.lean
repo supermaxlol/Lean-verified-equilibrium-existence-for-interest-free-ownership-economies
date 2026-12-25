@@ -8,6 +8,8 @@ import GovernanceWelfare
 import ConstitutionEquilibrium
 
 /-!
+
+**Status: PROVED.**
 # Comparing governance systems (Stage 1088)
 
 A payout `T` is shared among `N` holders with ownership shares `x` (summing to one) by a mixed

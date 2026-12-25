@@ -7,6 +7,8 @@ import Mathlib
 import StationaryHolder
 
 /-!
+
+**Status: NEGATIVE.**
 # Ties at the top patience (Stage 919)
 
 Stage 908 built the stationary state with one most patient household. Here several households

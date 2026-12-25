@@ -3,6 +3,8 @@ import CycleProduction
 
 /-! Stage 410: control with economic effect -- owners vote on production.
 
+**Status: PROVED.**
+
 At each date the capacity `k` of each enterprise is chosen by its owners from the finite
 menu of stage 407. Household `i` with ownership share `s i` values capacity `k` at
 `s i * profit k + b i k`, where `b i k` is a private benefit of control (a perk, a

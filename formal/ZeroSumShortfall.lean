@@ -7,6 +7,8 @@ import Mathlib
 import CashLimitedIssue
 
 /-!
+
+**Status: PROVED.**
 # A cash shortfall is a pure transfer (Stage 895)
 
 Stage 894 showed that when bidders are short of cash, buyers gain and existing units lose value.

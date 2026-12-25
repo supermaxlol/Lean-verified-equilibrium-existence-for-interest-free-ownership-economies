@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 Stage 305: an interest-free lender of last resort with a haircut in place of Bagehot's
 penalty rate.
 

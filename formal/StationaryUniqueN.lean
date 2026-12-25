@@ -7,6 +7,8 @@ import Mathlib
 import GrantSaving
 
 /-!
+
+**Status: PROVED.**
 # One resting distribution for any number of households and any patience (Stage 911)
 
 Stage 885 proved that the joint saving-and-issuance path has a resting distribution of shares

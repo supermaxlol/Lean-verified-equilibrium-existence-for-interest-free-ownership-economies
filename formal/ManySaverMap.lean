@@ -7,6 +7,8 @@ import Mathlib
 import ManySaverReduce
 
 /-!
+
+**Status: PROVED.**
 # Many savers: the ownership map is a positive linear map, rescaled (Stage 984)
 
 There are `n` households. Household `i` saves the fixed fraction `κ_i`. New issuance grows the

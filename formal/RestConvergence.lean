@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 # Stage 367: uniqueness of the rest point and convergence to it, when the update is a contraction
 
 Stage 365 proved that the ownership dynamics have a rest point for every continuous

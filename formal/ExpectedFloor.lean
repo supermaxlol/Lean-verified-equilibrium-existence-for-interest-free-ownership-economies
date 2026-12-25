@@ -2,6 +2,8 @@ import RecurrentFloor
 
 /-! Stage 798: the expected reserve floor under random shocks, including i.i.d. shocks with joint failure.
 
+**Status: PARTIAL.**
+
 796 needs a productive executed date in every window of `k` dates. Under i.i.d. shocks with positive joint-failure
 probability that fails almost surely (long failure runs occur). Here the floor is taken in expectation instead.
 

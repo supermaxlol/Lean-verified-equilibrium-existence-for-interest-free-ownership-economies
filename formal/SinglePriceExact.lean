@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PARTIAL.**
 Stage 338 (complements stages 333 and 337): with a single price, the aggregate floor is exact.
 
 Stage 333 showed a necessary condition for scale-1 Mantel: `−Z s ≤ ∑_i e_i s`. Stage 337 gave a

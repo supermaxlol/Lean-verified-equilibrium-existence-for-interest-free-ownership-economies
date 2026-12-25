@@ -3,6 +3,8 @@ import ForwardUnique
 import LogPlusOverlap
 
 /-!
+
+**Status: PROVED.**
 # Stage 851: Sharp uniqueness boundaries for multi-state steps, antitone forward maps, and non-CRRA overlap markets
 
 Closes three open uniqueness boundaries from `docs/ROADMAP.md` in one consolidated module:

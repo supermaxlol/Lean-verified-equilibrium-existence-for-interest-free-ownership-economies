@@ -7,6 +7,8 @@ import Mathlib
 import ManySaverStable
 
 /-!
+
+**Status: PROVED.**
 # Many savers: the share path reaches the stationary split from any start (Stage 988)
 
 Setting of Stages 984–987: `n` households save fixed fractions `κ_i > 0`, new issuance grows the

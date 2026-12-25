@@ -2,6 +2,8 @@ import CycleGovernance
 
 /-! Stage 422: concentration, exclusion and convergence of ownership over cycles.
 
+**Status: PROVED.**
+
 Ownership shares `x : H → ℝ` (summing to 1) are carried from cycle to cycle. Two forces are
 studied separately.
 

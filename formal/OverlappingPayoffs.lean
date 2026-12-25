@@ -2,6 +2,8 @@ import StateContingentIssues
 
 /-! Stage 480: log portfolios when issue payoffs overlap across outcome states.
 
+**Status: PROVED.**
+
 Stage 453 assumed each issue pays only in its own outcome state; then a log household spends
 `π_j S` on issue `j` whatever the payoffs. Here payoffs are general: issue `j` pays
 `R s j ≥ 0` per unit in state `s`. Spending `y_j` buys `y_j / q_j` units, so wealth in state

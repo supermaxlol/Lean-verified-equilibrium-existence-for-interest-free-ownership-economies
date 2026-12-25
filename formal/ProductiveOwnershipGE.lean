@@ -4,6 +4,8 @@ import EnergyAllocation
 
 /-! Stage 841: the productive ownership constitution as an equilibrium of the sequential economy.
 
+**Status: PARTIAL.**
+
 Stages 795–832 proved the constitution's guarantees with prices, the fund's value, the members' contributions and
 the return supplied. Here the constitution is placed inside the sequential economy of stage 840, where prices,
 production, ownership dividends, households' choices and the funding of capital calls are determined jointly, and

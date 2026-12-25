@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PARTIAL.**
 Stage 330: Afriat's construction on a continuum of prices.
 
 Let `P` be any (possibly infinite) set of prices with coordinates in `[ε, 1]`, and `x q` the

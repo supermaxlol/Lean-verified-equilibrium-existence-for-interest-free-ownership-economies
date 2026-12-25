@@ -2,6 +2,8 @@ import Mathlib
 
 /-! Stage 526: when majority voting over three or more designs has a winner.
 
+**Status: PROVED.**
+
 Stage 521 shows that, with different beliefs, every mixture of three designs can be beaten by a two-thirds
 majority. Here the designs are ordered on a line (for example by the share paid to outside claimants) and each
 voter's preference is single-peaked: it rises up to the voter's favourite design and falls after it.

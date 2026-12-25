@@ -1,6 +1,8 @@
 import DynamicIntegratedEconomy
 
 /-!
+
+**Status: PROVED.**
 # Stage 853: Default-free nonlinear risk-sharing contracts and reserve-backed floors
 
 Stage 847 (`DynamicIntegratedEconomy`) proved that at endogenous Stage 846 equilibrium revenues

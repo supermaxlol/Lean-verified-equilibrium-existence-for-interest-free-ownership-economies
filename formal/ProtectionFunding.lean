@@ -2,6 +2,8 @@ import OverlapHeteroExistence
 
 /-! Stage 492: protection funding determined inside the ownership equilibrium.
 
+**Status: PROVED.**
+
 A mutual protection pool is one of the issues `p` of the stage-490 equilibrium. A member's
 contribution is `q_p u_hp`, the pool's capital is its financed capacity `X_p = Σ_h u_hp`, its price
 is `q_p`, and it pays `R s p` per unit in state `s`. Existence, uniqueness of pool capital, and the

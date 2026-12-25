@@ -7,6 +7,8 @@ import Mathlib
 import TransitionOptimal
 
 /-!
+
+**Status: PROVED.**
 # Resources with partial depreciation are concave in capital (Stage 979)
 
 With depreciation `0 ≤ δ`, capital `K` yields the resources `f(K) = A K^α + (1 - δ) K` for

@@ -7,6 +7,8 @@ import Mathlib
 import StationaryHolder
 
 /-!
+
+**Status: PROVED.**
 # Welfare in the no-borrowing stationary state (Stage 914)
 
 Stage 908 gave the stationary state under the no-borrowing limit: the most patient household

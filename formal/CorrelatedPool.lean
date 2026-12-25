@@ -2,6 +2,8 @@ import PrimaryCRRAFormation
 
 /-! Stage 420: correlated losses and the limits of pooling.
 
+**Status: PROVED.**
+
 A protection pool has `n ≥ 1` members. Each member's loss has variance `σ² ≥ 0`, and any two
 members' losses have correlation `ρ ∈ [0, 1]` (equicorrelation). The variance of the pool's
 total claims is the sum of all entries of the covariance matrix. Each member's share of the

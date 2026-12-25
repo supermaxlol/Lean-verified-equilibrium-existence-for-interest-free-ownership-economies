@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PARTIAL.**
 Stage 293: Lucas tree with many assets, short sales and zero consumption.
 
 Any finite set of assets with dividends `d j s`, priced by the representative household's

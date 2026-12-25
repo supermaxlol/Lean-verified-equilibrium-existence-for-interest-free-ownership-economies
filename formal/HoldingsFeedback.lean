@@ -2,6 +2,8 @@ import RiskAdjustedProductivity
 
 /-! Stage 462: infinite horizon with feedback from holdings to contributions.
 
+**Status: PROVED.**
+
 Stages 460–461 had a stationary per-period surplus. Here incentives and holdings feed back on
 each other. Output from contributions is paid pro rata to HOLDINGS, so household `i` with share
 `x_i = u_i / N` keeps fraction `x_i` of what its own contribution produces and contributes

@@ -7,6 +7,8 @@ import Mathlib
 import RamseyFinite
 
 /-!
+
+**Status: PROVED.**
 # Capital stays bounded, and an optimal infinite-horizon path exists for bounded utility (Stage 996)
 
 Resources `f(K) = A K^α + (1-δ)K` (Stage 979) with `0 ≤ α < 1`, `A > 0` and `0 < δ ≤ 1`. Let

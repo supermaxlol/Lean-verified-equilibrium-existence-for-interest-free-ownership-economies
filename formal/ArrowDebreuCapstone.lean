@@ -3,6 +3,8 @@ import GEOverlap
 set_option linter.unusedSectionVars false
 
 /-!
+
+**Status: PARTIAL.**
 Stage 242: Gale–Nikaido–Debreu for excess-demand CORRESPONDENCES (convex-valued
 demand) — upstream target ①.
 

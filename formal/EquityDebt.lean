@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PARTIAL.**
 Stage 285: incomplete markets with only equity and debt.
 
 Only two assets are traded: a share of output (payoff `Y s`) and a bond (payoff one in

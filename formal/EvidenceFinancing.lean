@@ -8,6 +8,8 @@ import EvidenceMechanism
 import GeneralEvidence
 
 /-!
+
+**Status: PARTIAL.**
 # Evidence, verification and financing in one equilibrium (Stage 1059)
 
 A funder finances a claim of size `m` against a pool. False claims gain `G`; checks find them

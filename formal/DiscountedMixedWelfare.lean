@@ -1,6 +1,8 @@
 import MixedWelfarePath
 
 /-!
+
+**Status: PROVED.**
 # Stage 469: discounted infinite-horizon welfare under mixed payout rules
 
 Setting of stages 463–464: a fraction `lam` of output is paid to contributors and `1 − lam`

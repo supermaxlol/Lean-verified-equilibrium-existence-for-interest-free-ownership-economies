@@ -2,6 +2,8 @@ import DynamicContribution
 
 /-! Stage 459: ownership issued at a market price.
 
+**Status: PROVED.**
+
 Stage 455 issued one unit per unit contributed. Here new units are sold at a positive price
 `p_s` at date `s`: household `i` contributes `c_i > 0` each date and receives `c_i / p_s`
 units. With cumulative purchasing power `S_t = Σ_{s<t} 1/p_s`, it holds `u0_i + S_t c_i` of

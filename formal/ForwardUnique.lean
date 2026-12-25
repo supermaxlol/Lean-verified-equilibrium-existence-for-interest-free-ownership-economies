@@ -2,6 +2,8 @@ import ForwardFormation
 
 /-! Stage 837: uniqueness of the forward-looking equilibrium without a contraction.
 
+**Status: PROVED.**
+
 795 proves the forward-looking equilibrium unique when `V ↦ C(holdings(V))` is a contraction. Here two conditions
 of a different kind each give uniqueness; neither needs a Lipschitz constant below one.
 
