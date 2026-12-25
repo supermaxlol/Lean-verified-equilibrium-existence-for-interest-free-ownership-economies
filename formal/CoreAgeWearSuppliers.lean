@@ -314,6 +314,11 @@ theorem toFinal_value (hl : ∀ g, 0 < lam N g) (n : Nd) (h : G) :
   have hgross : gross (worn N ν) (kN V plain z n) V.P.Lbar (used V z n) h ≠ 0 :=
     (gross_pos (worn N ν) _ _ _ h).ne'
   unfold pr' price toFinal
+  show lam (worn N ν) h * yN V plain z n
+        / gross (worn N ν) (kN V plain z n) V.P.Lbar (used V z n) h
+      * (N.θ h / lam (worn N ν) h
+        * gross (worn N ν) (kN V plain z n) V.P.Lbar (used V z n) h)
+    = N.θ h * yN V plain z n
   field_simp [hlam, hgross]
   ring
 
