@@ -19,8 +19,8 @@ Until the institution is in order nobody can add to claims.
 
 - `in_order_iff`: when `y` has the charter of `x0`, the institution is in order after a date
   exactly when that date's levy covers the cost. It does not matter how far out of order `y` is.
-- `survives_iff`: **which starts survive.** Let the cap on the levy be `L` and the cost of
-  administration `A`, with shocks that take no money and raise no cost. Some levy rule under
+- `survives_iff`: with shocks that take no money and raise no cost, **which starts survive.** Let the
+  cap on the levy be `L` and the cost of administration `A`. Some levy rule under
   the cap brings the institution in order from some date on for good if and only if `A < L`,
   or `L = A` and the stock at the start is at least `A`. Nothing else about the start counts.
 - `capped_in_order`: how long it takes. With `A < L` the rule that levies what is missing, up to the
