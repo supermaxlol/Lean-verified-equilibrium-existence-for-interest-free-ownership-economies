@@ -2,7 +2,7 @@
 
 As of 25 December 2026. Release v2.37 (stages up to 2040 and the complete core) has
 2,024 Lean modules and 21,811 audited declarations. Main has gone on since: the retained
-manifest holds 2,053 modules and 22,124 audited declarations. Capstones
+manifest holds 2,056 modules and 22,157 audited declarations. Capstones
 remain PARTIAL and residual counts remain 0 closed-conditional, 2 NEGATIVE-bounded,
 10 PARTIAL survivors. Every audited declaration uses only the
 three standard axioms. The summary directly below was first written for v2.30 and is
@@ -43,7 +43,7 @@ Added in v2.37:
   `docs/OLDER_GAPS.csv` lists all 411 gaps: 69 settled, 179 in part with what is missing, 11 joined by later
   stages, and 152 that need data, law or a judgement.
 
-Added after v2.37, on main and not yet in a release. Eleven files read more from the core's equilibrium with no
+Added after v2.37, on main and not yet in a release. Twelve files read more from the core's equilibrium with no
 last date. One of them joins named stocks, growth and families. The rest stand alone.
 
 - **Named stocks of capital** (`CoreSectors.sector_loop`): sectors use each other's goods, each has its own
@@ -55,7 +55,23 @@ last date. One of them joins named stocks, growth and families. The rest stand a
 - **A shock that damages one stock** (`CoreHits.hit_loop`): a shock may damage one stock of capital and leave
   the others whole. It is mended the same date, out of that date's output, everybody who holds claims shares the
   cost, and the vote on the split says how much falls on work. Damage is a bounded part of output. A stock that
-  is lost and not rebuilt, and holding one stock alone at its own price, stay **OPEN**.
+  is lost and not rebuilt stays **OPEN**.
+- **What a claim on one sector's stock is worth** (`CorePartPrices.parts_best`): if the holders of a stock bear
+  their own stock's damage alone, claims on the stocks need unlike prices. For people alike in proportion there is
+  one price for each, the parts of a claim on the whole cost one unit together, the stock that is hit less is
+  dearer, and nobody gains by holding the parts unlike. One unit for every part is not a price
+  (`one_price_NEGATIVE`). Nobody trades in the end. Trade between people who differ, and capital that can't be
+  moved or turned back, stay **OPEN**.
+- **Firms that enter, leave and fail** (`CoreFirmLives.firm_loop`): each sector has many firms, and they come
+  and go. One equilibrium serves every history of firms with the same damage to the sectors, because returns to
+  scale are constant and all firms that are there use one best technique. A firm fails when a shock damages it
+  or when it loses its skill, and named people pay for the loss. That is not bankruptcy, since there is no debt.
+  A fixed cost, a least size or a better technique kept to one firm breaks it (`fixed_cost_NEGATIVE`,
+  `least_size_NEGATIVE`, `better_firm_NEGATIVE`).
+- **The rule on idle compute at yearly numbers** (`CoreIdleYearly.split_votes_slow_wear`): when compute is
+  scarce at the start, loses a fifth a year and financing is never shut, the vote that moves hours has an
+  equilibrium with no last date and no rule on the use of compute. The older condition needed about a third a
+  year. A start with too much compute, and years when financing is shut, stay **OPEN**.
 - **Growth** (`CoreGrowth.growing_loop`): skill and families grow at given steady rates, and capital passes
   every bound. Growth too fast for people's patience breaks it.
 - **Goods that differ** (`CoreGoods.goods_loop`): households may want different baskets.
@@ -184,7 +200,7 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** Main has 2,053 Lean modules and 22,124 audited results, each resting
+- **Scale.** Main has 2,056 Lean modules and 22,157 audited results, each resting
   only on the three standard axioms of mathematics. To our knowledge this is one of the
   largest machine-checked bodies of economic theory. Anyone can rebuild it from source.
 - **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always

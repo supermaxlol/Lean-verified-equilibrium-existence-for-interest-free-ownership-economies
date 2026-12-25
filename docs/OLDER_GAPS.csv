@@ -33,7 +33,7 @@ stage,theorem_file,gap,kind,cause,answered_by,state
 1758,CompleteCapstone,R6 uniqueness or a true pair of equilibria,1,One outcome or many,CoreAtTheEdges.true_pair,ANSWERED
 1758,CompleteCapstone,R7 ballot with weights equal to derived shares,1,Older tuple took parts as given that the core derives,CoreJointTuple.joint_tuple_from_core; CoreJointTuple.joint_tuple_witness,ANSWERED
 1758,CompleteCapstone,"R8 retained earnings, institution, contestability floor",2,Contestability floor for shares,CoreAtTheEdges,PARTLY ANSWERED: what a floor rule does to shares is proved. A core in which households foresee such a rule is not built
-1758,CompleteCapstone,"R9 many agents and firms, entry and exit",2,Free entry and exit,CoreFirms,"PARTLY ANSWERED: price-taking firms, entry costs and crowds of any size are done. Fixed costs and a least size are not"
+1758,CompleteCapstone,"R9 many agents and firms, entry and exit",2,Free entry and exit,CoreFirms; CoreFirmLives,"PARTLY ANSWERED: price-taking firms of any size, entry costs, and firms that enter, leave and fail over time are done. Fixed costs and a least size break the core's allocation. An equilibrium with them is not given"
 1758,CompleteCapstone,R10 several sectors and an economy after wages,2,Several sectors,CoreFirms,PARTLY ANSWERED: sectors with fixed value shares are done. Other ways of joining and an economy after wages are not
 1758,CompleteCapstone,R11 scope extensions,2,Scope extensions,CoreAtTheEdges,"PARTLY ANSWERED: a bank, a foreign rate, a crowd, a carbon stock and zakat are answered beside the core, not inside it"
 1758,CompleteCapstone,R12 release gates,4,Release and review gates,,OUTSIDE PROOF
@@ -54,7 +54,7 @@ stage,theorem_file,gap,kind,cause,answered_by,state
 1781,ClosedConditionalCapstone,R5 Euler and transversality evidence,2,Conditions at the margin and at infinity,CoreMargins,PARTLY ANSWERED: done where financing is open. At closed nodes one side only
 1781,ClosedConditionalCapstone,R6 uniqueness and multiplicity evidence,1,One outcome or many,CoreAtTheEdges.true_pair; CompleteLoopOneOutcome.one_outcome,"PARTLY ANSWERED: a pair of equilibria and one outcome are each proved under named conditions. There is no rule for every economy, and one outcome does not cover the share of investment"
 1781,ClosedConditionalCapstone,R8 contestability floor evidence,2,Contestability floor for shares,CoreAtTheEdges,PARTLY ANSWERED: what a floor rule does to shares is proved. A core in which households foresee such a rule is not built
-1781,ClosedConditionalCapstone,R9 entry evidence,2,Free entry and exit,CoreFirms,PARTLY ANSWERED: done for price-taking firms without a least size
+1781,ClosedConditionalCapstone,R9 entry evidence,2,Free entry and exit,CoreFirms; CoreFirmLives,PARTLY ANSWERED: done over time for price-taking firms without a fixed cost or a least size
 1781,ClosedConditionalCapstone,R10 sector evidence,2,Several sectors,CoreFirms,PARTLY ANSWERED: done for fixed value shares only
 1781,ClosedConditionalCapstone,R11 scope gate,2,Scope extensions,CoreAtTheEdges,"PARTLY ANSWERED: answered beside the core, not inside it"
 1781,ClosedConditionalCapstone,R12 process gate,4,Release and review gates,,OUTSIDE PROOF
