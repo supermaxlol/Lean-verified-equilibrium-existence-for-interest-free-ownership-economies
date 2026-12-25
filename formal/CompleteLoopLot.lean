@@ -76,7 +76,7 @@ from the lot there is a vote equilibrium with split `τ` at every node,
 capital carried out in `[m0, M]` at every node, and compute carried out in
 `[c, ch]` at every node. The bounds come before the draw in the statement,
 so the same bounds serve every draw. The plans may depend on the draw. -/
-theorem lot_split [DecidableEq S] [Nonempty S] [Nonempty I] (b : VoteBase W.toVData lbar)
+theorem lot_split [W.Plain] [DecidableEq S] [Nonempty S] [Nonempty I] (b : VoteBase W.toVData lbar)
     (ho : InfOK W lbar k) (hj : ∀ j, 0 < W.ℓ j ∨ W.P.β j * (1 - W.P.δ) ^ (1 - W.σ j) < 1)
     (hU : ∀ x (L : Finset I), L ≠ univ → ¬ VotingPower.Decisive (W.rule.weights x) W.rule.quota L)
     (lot : Finset ℝ) (hlot : ∀ τ ∈ lot, τ ∈ Set.Icc W.tlo W.thi) :
@@ -90,7 +90,7 @@ theorem lot_split [DecidableEq S] [Nonempty S] [Nonempty I] (b : VoteBase W.toVD
 same conditions as `lot_split`, the lot `{W.tlo, W.thi}` has the same
 property, with one set of bounds for both ends. This lot is not empty, so
 the statement is not vacuous in the draw. It is not a concrete economy. -/
-theorem lot_endpoints_witness [DecidableEq S] [Nonempty S] [Nonempty I]
+theorem lot_endpoints_witness [W.Plain] [DecidableEq S] [Nonempty S] [Nonempty I]
     (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
     (hj : ∀ j, 0 < W.ℓ j ∨ W.P.β j * (1 - W.P.δ) ^ (1 - W.σ j) < 1)
     (hU : ∀ x (L : Finset I), L ≠ univ → ¬ VotingPower.Decisive (W.rule.weights x) W.rule.quota L) :
@@ -108,11 +108,12 @@ not in `[W.tlo, W.thi]`, there are no plans that are a vote equilibrium
 with split `τ` at every node, at any floor on compute. So a lot with a
 member off the ballot cannot have the property in `lot_split` for that
 member. -/
-theorem lot_outside_NEGATIVE {c τ : ℝ} (hτ : τ ∉ Set.Icc W.tlo W.thi) :
+theorem lot_outside_NEGATIVE [W.Plain] {c τ : ℝ} (hτ : τ ∉ Set.Icc W.tlo W.thi) :
     ¬ ∃ (z : Plan (IHist S)) (a : I → IHist S → ℝ), W.VoteEq c z a ∧ ∀ n, z n 2 = τ := by
   rintro ⟨z, a, hv, hs⟩
   have hmem := hv.split_mem (⟨0, Fin.elim0⟩ : IHist S)
   rw [hs ⟨0, Fin.elim0⟩] at hmem
+  rw [VInf.Plain.lo (W := W), VInf.Plain.hi (W := W)] at hmem
   exact hτ hmem
 
 end CompleteLoopLot

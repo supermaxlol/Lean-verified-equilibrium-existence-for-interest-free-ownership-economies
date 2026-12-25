@@ -143,6 +143,10 @@ noncomputable def onTree (e : St → Disturbance) (x0 : InstitutionalState) (f :
     kap := fun n => switchAt e x0 f (ihl n)
     pr := fun n => histProb P (ihl n) }
 
+instance (e : St → Disturbance) (x0 : InstitutionalState) (f : LevyRule St)
+    (P : List St → St → ℝ) (D : VData I κ J) (u : ℝ) : (onTree e x0 f P D u).Plain :=
+  ⟨rfl, rfl, rfl, rfl, rfl⟩
+
 variable {e : St → Disturbance} {x0 : InstitutionalState} {f : LevyRule St}
   {P : List St → St → ℝ} {D : VData I κ J} {u lbar : ℝ} {k : ℕ}
 
@@ -237,7 +241,7 @@ theorem complete_hours [Fintype St] [Nonempty I] [DecidableEq J] {G : CompleteLo
     CompleteLoopVoteTreeHours.HoursAt G
       (voteOn (itree St) ihl e x0 f P (CompleteLoopVoteTreeHours.hoursD G x dc bc tlo thi r) u
         fun _ => c) z a n :=
-  CompleteLoopVoteTreeHours.hours_node h.hreg rfl (hc.chain n).1.owned.1 (hc.chain n).1.room
+  CompleteLoopVoteTreeHours.hours_node h.hreg rfl rfl (hc.chain n).1.owned.1 (hc.chain n).1.room
 
 /-! ## Rules with closures that do not come in a row -/
 
@@ -450,13 +454,13 @@ end Witness
 /-! ## NEGATIVE -/
 
 /-- **NEGATIVE: a household with neither labour nor claims (PROVED).** If some
-household has no labour and starts with no claims, the voting economy with no
+household has no labour at the first node and starts with no claims, the voting economy with no
 last date has no vote equilibrium, under any levies, closures, chances and
 least capacity: at the first node it has nothing to consume. This refutes the
 headline with the condition on means dropped altogether. Owners who never work
 but hold claims are covered by `owner_risk_witness`. -/
-theorem no_means_inf_NEGATIVE [Fintype St] {W : VInf St I κ J} {j : I} (hℓ : W.ℓ j = 0)
-    (hx : W.x0 j = 0) : ¬ ∃ c z a, W.VoteEq c z a := by
+theorem no_means_inf_NEGATIVE [Fintype St] {W : VInf St I κ J} {j : I} 
+    (hℓ : W.lab j ⟨0, Fin.elim0⟩ = 0) (hx : W.x0 j = 0) : ¬ ∃ c z a, W.VoteEq c z a := by
   rintro ⟨c, z, a, hv⟩
   set r0 : IHist St := ⟨0, Fin.elim0⟩
   have h1 := hv.pos j r0
@@ -465,7 +469,7 @@ theorem no_means_inf_NEGATIVE [Fintype St] {W : VInf St I κ J} {j : I} (hℓ : 
     show W.x0 j * W.P.K0 = 0
     rw [hx, zero_mul]
   have h4 : W.y c z j r0 = 0 := by
-    show W.ℓ j * wgN (W.full c) plain z r0 = 0
+    show W.lab j r0 * wgN (W.full c) plain z r0 = 0
     rw [hℓ, zero_mul]
   unfold cN at h1
   rw [show ain (W.house c) j (a j) r0 = 0 from h3, h4] at h1

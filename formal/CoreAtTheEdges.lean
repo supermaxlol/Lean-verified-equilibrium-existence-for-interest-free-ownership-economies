@@ -78,7 +78,7 @@ variable {S : Type u} {I κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ] 
 
 /-- **A true pair of equilibria (PROVED).** One economy, one floor on capacity, and two
 vote equilibria with no last date whose splits differ at every node. -/
-theorem true_pair {W : VInf S I κ J} {lbar Kb c : ℝ} {k : ℕ} (b : VoteBase W.toVData lbar)
+theorem true_pair {W : VInf S I κ J} [W.Plain] {lbar Kb c : ℝ} {k : ℕ} (b : VoteBase W.toVData lbar)
     (ho : InfOK W lbar k)
     (hj : ∀ j, 0 < W.ℓ j ∨ W.P.β j * (1 - W.P.δ) ^ (1 - W.σ j) < 1) (hA : InProportion W.toVData)
     (hdc : W.dc = 0) (hY0 : ∀ C, W.prod.Y C 0 = 0) (hKb : W.P.K0 ≤ Kb)
@@ -102,7 +102,7 @@ variable {I κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J]
   {W : VInf Unit I κ J} {lbar c : ℝ} {k : ℕ} {z : Plan (IHist Unit)} {a : I → IHist Unit → ℝ}
 
 /-- **No floor on shares (PROVED).** Every number above zero is passed for good. -/
-theorem shares_have_no_floor (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
+theorem shares_have_no_floor [W.Plain] (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
     (hk : ∀ n, W.kap n = 1) (h : W.VoteEq c z a) {i j : I} (hi : W.ℓ i = 0) (hj : W.ℓ j = 0)
     (hσ : W.σ i = W.σ j) (hβ : W.P.β i < W.P.β j) {φ : ℝ} (hφ : 0 < φ) :
     ∃ T, ∀ t, T ≤ t → a i (at' t) / z (at' t) 0 < φ :=
@@ -320,7 +320,7 @@ and start apart, and `l` is less patient. In every vote equilibrium:
 - wherever compute is short its price is above unit cost, so a price held at unit cost
   does not clear;
 - if the first starts with less, no vote ever gives it as much as the second. -/
-theorem atlas_in_one_core {W : VInf Unit I κ J} {lbar c : ℝ} {k : ℕ} {z : Plan (IHist Unit)}
+theorem atlas_in_one_core {W : VInf Unit I κ J} [W.Plain] {lbar c : ℝ} {k : ℕ} {z : Plan (IHist Unit)}
     {a : I → IHist Unit → ℝ} (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
     (hk : ∀ n, W.kap n = 1) (h : W.VoteEq c z a) (hn : ∀ n, NodeLinks (W.full c) z a n) {i j l : I}
     (hi : W.ℓ i = 0) (hj : W.ℓ j = 0) (hl : W.ℓ l = 0) (hβ : W.P.β i = W.P.β j)

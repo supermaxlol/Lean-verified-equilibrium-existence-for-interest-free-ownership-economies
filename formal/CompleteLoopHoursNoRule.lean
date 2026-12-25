@@ -620,6 +620,8 @@ noncomputable def noW : VInf Unit (Fin 2) (Fin 1) (Fin 1) :=
   { splitD noE ![1, 0] (19 / 20) (1 / 1000000) 0 (1 / 4) VotingRulesOnMenu.majorityRule (7 / 20) with
     lam := fun n => if n.1 = 1 then 7 / 20 else 0, kap := fun _ => 1, pr := fun _ => 1 }
 
+instance : noW.Plain := ⟨rfl, rfl, rfl, rfl, rfl⟩
+
 theorem noW_ok : InfOK noW (7 / 20) 0 where
   lam_nonneg := fun n => by
     show (0 : ℝ) ≤ if n.1 = 1 then 7 / 20 else 0
@@ -902,7 +904,7 @@ theorem second_vote (h : VoteEqI (market noE) (omE noE) noW c z a) (hp : Paid (m
   have inc : ∀ s, incT (market noE) (omE noE) (noW.full c) plain z a 0 (at' 1) s (cap (noW.full c) z (at' 1))
       = x * ((1 / 8 - s * (7 / 20)) * YM noE (q ^ 4) ((47 / 10) ^ 2) ((1 - s) * (7 / 20))
         + rentM noE (q ^ 4) ((47 / 10) ^ 2) ((1 - s) * (7 / 20))) := fun s => by
-    have e0 : (noW.full c).ℓ 0 = 0 := noE_ell.1
+    have e0 : (noW.full c).lab 0 (at' 1) = 0 := noE_ell.1
     have e2 : (noW.full c).lam (at' 1) = 7 / 20 := e1
     unfold incT
     rw [e0, e2, zero_mul, add_zero, eK, eC]

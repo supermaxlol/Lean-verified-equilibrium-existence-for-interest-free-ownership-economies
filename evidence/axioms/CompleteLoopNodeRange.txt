@@ -7,6 +7,7 @@
 'CompleteLoopNodeRange.fam_edges_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopNodeRange.FamEdges.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopNodeRange.NodeFloor.fam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopNodeRange.labOK_const' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopNodeRange.node_range' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopNodeRange.row_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopNodeRange.row_le_run' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -18,3 +19,4 @@
 'CompleteLoopNodeRange.family_range_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopNodeRange.no_capacity_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopNodeRange.least_output_needed_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopNodeRange.labOK_const' depends on axioms: [propext, Classical.choice, Quot.sound]

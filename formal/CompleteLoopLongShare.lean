@@ -74,18 +74,18 @@ for any date that comes next: the share of household `j` grows exactly when what
 earns from work beyond its share is more than what it consumes beyond its
 share. -/
 theorem share_test {V : VTree (IHist S) I κ J} {z : Plan (IHist S)} {a : I → IHist S → ℝ}
-    {n k : IHist S} (hℓ : ∑ j, V.ℓ j = 1) (h : NodeLinks V z a n) (hz : 0 < z n 0)
+    {n k : IHist S} (hℓ : ∑ j, V.lab j n = 1) (h : NodeLinks V z a n) (hz : 0 < z n 0)
     (hk : V.tr.par k = some n) (j : I) :
     xN V plain z a n j < xN V plain z a k j ↔
       cons V z a j n - (∑ i, cons V z a i n) * xN V plain z a n j
-        < wgN V plain z n * (V.ℓ j - xN V plain z a n j) := by
+        < wgN V plain z n * (V.lab j n - xN V plain z a n j) := by
   have hK := h.owned.1
   have hx : ∀ i, ain (frame V fun j => crraUtility (V.σ j)) i (a i) n
       = xN V plain z a n i * kN V plain z n := fun i => (div_mul_cancel₀ _ hK.ne').symm
   have hc : ∀ i, a i n = (nums V plain z).1 n * (xN V plain z a n i * kN V plain z n)
-      + V.ℓ i * wgN V plain z n - cons V z a i n := fun i => by
+      + V.lab i n * wgN V plain z n - cons V z a i n := fun i => by
     have e : cons V z a i n = (nums V plain z).1 n
-        * ain (frame V fun j => crraUtility (V.σ j)) i (a i) n + V.ℓ i * wgN V plain z n - a i n := rfl
+        * ain (frame V fun j => crraUtility (V.σ j)) i (a i) n + V.lab i n * wgN V plain z n - a i n := rfl
     rw [hx] at e; linarith
   have hs : ∑ i, xN V plain z a n i = 1 := by
     unfold xN; rw [← sum_div, h.owned.2, div_self hK.ne']
@@ -111,7 +111,7 @@ theorem share_test {V : VTree (IHist S) I κ J} {z : Plan (IHist S)} {a : I → 
 
 section Idle
 
-variable {W : VInf S I κ J} {lbar c : ℝ} {k : ℕ} {z : Plan (IHist S)} {a : I → IHist S → ℝ}
+variable {W : VInf S I κ J} [W.Plain] {lbar c : ℝ} {k : ℕ} {z : Plan (IHist S)} {a : I → IHist S → ℝ}
 
 /-- CRRA utility of a multiple. -/
 theorem crra_scale {σ : ℝ} (hσ1 : σ ≠ 1) {t x : ℝ} (ht : 0 < t) (hx : 0 < x) :
@@ -144,7 +144,7 @@ theorem scaled_ratio (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) (h : W.
         = t * cN (W.house c) (W.r c z) (W.y c z) j p n := by
     intro i j t hx hℓ p n
     have hy : W.y c z i n = t * W.y c z j n := by
-      show W.ℓ i * _ = t * (W.ℓ j * _); rw [hℓ, mul_assoc]
+      rw [VInf.Plain.y, VInf.Plain.y, hℓ, mul_assoc]
     unfold cN; rw [hain hx, hy]; ring
   have hlim : ∀ {i j : I} {t : ℝ}, 0 < t → W.x0 i = t * W.x0 j → ∀ p, Limits (W.house c) j p →
       Limits (W.house c) i fun m => t * p m := by
@@ -250,8 +250,9 @@ theorem dsum_line (N : ℕ) (f : IHist Unit → ℝ) : dsum N f = ∑ t ∈ rang
   sum_congr rfl fun t _ => by
     rw [Fintype.sum_unique]; exact congrArg f (at_eq _)
 
-variable {W : VInf Unit I κ J} {lbar c : ℝ} {k : ℕ} {z : Plan (IHist Unit)} {a : I → IHist Unit → ℝ}
+variable {W : VInf Unit I κ J} [W.Plain] {lbar c : ℝ} {k : ℕ} {z : Plan (IHist Unit)} {a : I → IHist Unit → ℝ}
 
+omit [W.Plain] in
 theorem ain_zero (j : I) (p : IHist Unit → ℝ) : ain (W.house c) j p (at' 0) = W.x0 j * W.P.K0 := by
   unfold ain
   show (match (itree Unit).par (at' 0) with
@@ -259,6 +260,7 @@ theorem ain_zero (j : I) (p : IHist Unit → ℝ) : ain (W.house c) j p (at' 0) 
     | some m => p m) = _
   rw [par_zero]
 
+omit [W.Plain] in
 theorem ain_succ (j : I) (p : IHist Unit → ℝ) (t : ℕ) :
     ain (W.house c) j p (at' (t + 1)) = p (at' t) := by
   unfold ain
@@ -267,6 +269,7 @@ theorem ain_succ (j : I) (p : IHist Unit → ℝ) (t : ℕ) :
     | some m => p m) = _
   rw [par_succ]
 
+omit [W.Plain] in
 theorem chance_one (ho : InfOK W lbar k) (t : ℕ) : W.pr (at' t) = 1 := by
   induction t with
   | zero => exact ho.pr_root _
@@ -283,7 +286,8 @@ theorem eat_succ {j : I} (hj : W.ℓ j = 0) (t : ℕ) :
     eat W c z a j (t + 1) = W.r c z (at' (t + 1)) * a j (at' t) - a j (at' (t + 1)) := by
   unfold eat cN
   rw [ain_succ]
-  have : W.y c z j (at' (t + 1)) = 0 := by show W.ℓ j * _ = 0; rw [hj, zero_mul]
+  have : W.y c z j (at' (t + 1)) = 0 := by
+    rw [VInf.Plain.y, hj, zero_mul]
   rw [this, add_zero]
 
 /-- An owner who never works always carries claims, and the return on them is above
@@ -312,6 +316,7 @@ structure BestP (W : VInf Unit I κ J) (c : ℝ) (r : IHist Unit → ℝ) (y : I
 noncomputable def eatP (W : VInf Unit I κ J) (c : ℝ) (r : IHist Unit → ℝ) (y : I → IHist Unit → ℝ)
     (j : I) (p : IHist Unit → ℝ) (t : ℕ) : ℝ := cN (W.house c) r y j p (at' t)
 
+omit [W.Plain] in
 theorem bestP_of_vote (h : W.VoteEq c z a) (j : I) : BestP W c (W.r c z) (W.y c z) j (a j) :=
   ⟨h.limits j, h.pos j, h.best j⟩
 
@@ -325,6 +330,7 @@ noncomputable def moveP (W : VInf Unit I κ J) (c : ℝ) (r : IHist Unit → ℝ
   W.P.β j ^ t * crraUtility (W.σ j) (eatP W c r y j p t - x)
     + W.P.β j ^ (t + 1) * crraUtility (W.σ j) (eatP W c r y j p (t + 1) + r (at' (t + 1)) * x)
 
+omit [W.Plain] in
 /-- **No small move that leaves the claims at zero or more is worth making (PROVED).** -/
 theorem plan_move (ho : InfOK W lbar k) (hk : ∀ n, W.kap n = 1)
     (h : BestP W c r y j p) (t : ℕ) :
@@ -407,6 +413,7 @@ theorem plan_move (ho : InfOK W lbar k) (hk : ∀ n, W.kap n = 1)
     rw [← sub_eq_add_neg]; ring
   linarith
 
+omit [W.Plain] in
 /-- The slope of the value of a move at zero. -/
 theorem plan_slope (hσ : 1 < W.σ j) (h : BestP W c r y j p) (t : ℕ) :
     HasDerivAt (moveP W c r y j p t) (W.P.β j ^ t * (W.P.β j * r (at' (t + 1))
@@ -429,6 +436,7 @@ theorem plan_slope (hσ : 1 < W.σ j) (h : BestP W c r y j p) (t : ℕ) :
   convert f3 using 1
   rw [pow_succ]; ring
 
+omit [W.Plain] in
 /-- **Saving at the margin (PROVED).** With financing open, a household that carries
 claims at date `t` values a unit there as it values its return at the next. -/
 theorem plan_euler (hβ : 0 < W.P.β j) (hσ : 1 < W.σ j) (ho : InfOK W lbar k) (hk : ∀ n, W.kap n = 1)
@@ -444,6 +452,7 @@ theorem plan_euler (hβ : 0 < W.P.β j) (hσ : 1 < W.σ j) (ho : InfOK W lbar k)
   have := (mul_eq_zero.1 h0).resolve_left (pow_pos (hβ) t).ne'
   linarith
 
+omit [W.Plain] in
 /-- **Saving is never worth less than it gives (PROVED).** With financing open, every
 household values a unit at date `t` at least as it values its return at the next,
 whether or not it carries claims. -/
@@ -472,18 +481,21 @@ noncomputable def moveVal (W : VInf Unit I κ J) (c : ℝ) (z : Plan (IHist Unit
   W.P.β j ^ t * crraUtility (W.σ j) (eat W c z a j t - x)
     + W.P.β j ^ (t + 1) * crraUtility (W.σ j) (eat W c z a j (t + 1) + W.r c z (at' (t + 1)) * x)
 
+omit [W.Plain] in
 /-- **No small move that leaves the claims at zero or more is worth making (PROVED).** -/
 theorem move_worthless (ho : InfOK W lbar k) (hk : ∀ n, W.kap n = 1)
     (h : W.VoteEq c z a) (j : I) (t : ℕ) :
     ∀ᶠ x in 𝓝 (0 : ℝ), 0 ≤ a j (at' t) + x → moveVal W c z a j t x ≤ moveVal W c z a j t 0 :=
   plan_move ho hk (bestP_of_vote h j) t
 
+omit [W.Plain] in
 /-- The slope of the value of a move at zero. -/
 theorem move_slope (b : VoteBase W.toVData lbar) (h : W.VoteEq c z a) (j : I) (t : ℕ) :
     HasDerivAt (moveVal W c z a j t) (W.P.β j ^ t * (W.P.β j * W.r c z (at' (t + 1))
       * eat W c z a j (t + 1) ^ (-W.σ j) - eat W c z a j t ^ (-W.σ j))) 0 :=
   plan_slope (b.σ_gt_one j) (bestP_of_vote h j) t
 
+omit [W.Plain] in
 /-- **Saving at the margin (PROVED).** With financing open, a household that carries
 claims at date `t` values a unit there as it values its return at the next. -/
 theorem euler_line (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) (hk : ∀ n, W.kap n = 1)
@@ -492,6 +504,7 @@ theorem euler_line (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) (hk : ∀
       = W.P.β j * W.r c z (at' (t + 1)) * eat W c z a j (t + 1) ^ (-W.σ j) :=
   plan_euler (b.reg.β_pos j) (b.σ_gt_one j) ho hk (bestP_of_vote h j) ha
 
+omit [W.Plain] in
 /-- **Saving is never worth less than it gives (PROVED).** With financing open, every
 household values a unit at date `t` at least as it values its return at the next,
 whether or not it carries claims. -/
@@ -508,6 +521,7 @@ noncomputable def grow (W : VInf Unit I κ J) (c : ℝ) (z : Plan (IHist Unit)) 
 theorem grow_pos (h : W.VoteEq c z a) {j : I} (hj : W.ℓ j = 0) (t : ℕ) : 0 < grow W c z t :=
   prod_pos fun s _ => (owner_carries h hj s).2
 
+omit [W.Plain] in
 theorem grow_succ (t : ℕ) : grow W c z (t + 1) = grow W c z t * W.r c z (at' (t + 1)) :=
   prod_range_succ _ _
 
@@ -777,6 +791,8 @@ theorem fourD_base : VoteBase fourD (1 / 50) where
 /-- The four households on the line of dates, with a levy of 1% and open financing. -/
 noncomputable def fourW : VInf Unit (Fin 4) (Fin 1) (Fin 1) :=
   { fourD with lam := fun _ => 1 / 100, kap := fun _ => 1, pr := fun _ => 1 }
+
+instance : fourW.Plain := ⟨rfl, rfl, rfl, rfl, rfl⟩
 
 theorem fourW_ok : InfOK fourW (1 / 50) 0 where
   lam_nonneg := fun _ => by show (0 : ℝ) ≤ 1 / 100; norm_num

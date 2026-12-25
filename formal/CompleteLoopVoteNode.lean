@@ -73,7 +73,7 @@ structure Kept (V : VTree Nd I κ J) (z : Plan Nd) (a : I → Nd → ℝ) : Prop
   pos : ∀ j n, 0 < cons V z a j n
   clear : ∀ n, z n 0 = ∑ j, a j n
   build : ∀ n, z n 1 = capOut V plain z n
-  split_mem : ∀ n, z n 2 ∈ Set.Icc V.tlo V.thi
+  split_mem : ∀ n, z n 2 ∈ Set.Icc (V.lo n) (V.hi n)
   share_mem : ∀ n, z n 3 ∈ Set.Icc (0 : ℝ) 1
 
 /-- **The links at a node that need no ballot.** They are those of
@@ -120,7 +120,7 @@ theorem kept_of_vote [Fintype Nd] (hv : VoteEq V plain z a) : Kept V z a :=
 /-- **On a finite tree these are the links of the voted chain, less the votes
 (PROVED).** -/
 theorem voteAt_iff [Fintype Nd] {n : Nd} : VoteAt V z a n ↔ NodeLinks V z a n ∧
-    (∀ τ ∈ Set.Icc V.tlo V.thi, ¬ Moves V plain z a n (ySplit V plain z a n τ)) ∧
+    (∀ τ ∈ Set.Icc (V.lo n) (V.hi n), ¬ Moves V plain z a n (ySplit V plain z a n τ)) ∧
     ∀ θ ∈ Set.Icc (0 : ℝ) 1, ¬ Moves V plain z a n (yInv V plain z a n θ) :=
   ⟨fun h => ⟨⟨h.owned, h.room, h.dues, h.covers, h.compute, h.income, h.saving, h.carried,
     h.capacity, h.goods⟩, h.votes⟩,
@@ -151,8 +151,8 @@ theorem goods_gap {lbar : ℝ} (b : VoteBase V.toVData lbar) {n : Nd}
       = yN V plain z n + (1 - V.P.δ) * kN V plain z n + (z n 0 - ∑ j, a j n) := by
   have h1 : ∑ j, cons V z a j n = capI V plain z n + wgN V plain z n - ∑ j, a j n := by
     show ∑ j, (capI V plain z n / kN V plain z n
-      * ain (frame V fun j => crraUtility (V.σ j)) j (a j) n + V.ℓ j * wgN V plain z n - a j n) = _
-    rw [sum_sub_distrib, sum_add_distrib, ← mul_sum, ho, ← sum_mul, b.ℓ_sum, one_mul,
+      * ain (frame V fun j => crraUtility (V.σ j)) j (a j) n + V.lab j n * wgN V plain z n - a j n) = _
+    rw [sum_sub_distrib, sum_add_distrib, ← mul_sum, ho, ← sum_mul, V.keep.lab_sum b.ℓ_sum n, one_mul,
       div_mul_cancel₀ _ hK.ne']
   have h2 : rnN V plain z n = V.prod.γ * yN V plain z n
       - V.prod.uc * min (V.prod.D (kN V plain z n)) (cap V z n) := b.mreg.rn_eq hC hK
@@ -191,9 +191,9 @@ theorem node_links {lbar : ℝ} (b : VoteBase V.toVData lbar) (hl0 : ∀ n, 0 �
   have hτ := h.split_mem n
   have hθ := h.share_mem n
   have hthi : 0 ≤ V.thi := b.tlo_nonneg.trans b.tlo_le
-  have h1 : z n 2 * V.lam n ≤ V.thi * lbar := mul_le_mul hτ.2 (hl n) (hl0 n) hthi
+  have h1 : z n 2 * V.lam n ≤ V.thi * lbar := mul_le_mul (V.wide hτ).2 (hl n) (hl0 n) hthi
   have h2 : (1 - z n 2) * V.lam n ≤ (1 - V.tlo) * lbar :=
-    mul_le_mul (by linarith [hτ.1]) (hl n) (hl0 n) (by linarith [b.tlo_le, b.thi_le_one])
+    mul_le_mul (by linarith [(V.wide hτ).1]) (hl n) (hl0 n) (by linarith [b.tlo_le, b.thi_le_one])
   have hrn : 0 ≤ rnN V plain z n := b.mreg.rn_nonneg (hC n) (hK n)
   have hb0 : 0 ≤ baseN V z n := mul_nonneg b.bc_pos.le (le_max_left _ _)
   have hi : 0 ≤ iN V plain z n ∧ iN V plain z n ≤ rnN V plain z n := by
@@ -222,10 +222,11 @@ theorem node_links {lbar : ℝ} (b : VoteBase V.toVData lbar) (hl0 : ∀ n, 0 �
     ⟨by linarith [b.cap_ok], mul_pos (by linarith [b.wage_ok]) hY⟩,
     ⟨hrn, b.mreg.rn_pos_iff (hC n) (hK n)⟩, ?_, fun j => ⟨(h.limits j n).1, h.pos j n⟩,
     h.clear n, ⟨hi.1, hi.2, fun k hk => ?_⟩, ?_⟩
-  · exact add_nonneg (mul_nonneg (hx0 j) (mul_nonneg (b.tlo_nonneg.trans hτ.1) hL))
-      (mul_nonneg (b.ℓ_nonneg j) (mul_nonneg (sub_nonneg.2 (hτ.2.trans b.thi_le_one)) hL))
+  · exact add_nonneg (mul_nonneg (hx0 j) (mul_nonneg (b.tlo_nonneg.trans (V.wide hτ).1) hL))
+      (mul_nonneg ((mul_nonneg V.keep.lq_pos.le (b.ℓ_nonneg j)).trans (V.keep.lab_low j n))
+        (mul_nonneg (sub_nonneg.2 ((V.wide hτ).2.trans b.thi_le_one)) hL))
   · unfold owes
-    rw [sum_add_distrib, ← sum_mul, ← sum_mul, hx, b.ℓ_sum]; ring
+    rw [sum_add_distrib, ← sum_mul, ← sum_mul, hx, V.keep.lab_sum b.ℓ_sum n]; ring
   · rw [← mul_sum, ho]
     exact div_mul_cancel₀ _ (hK n).ne'
   · have e1 : cap V z k = z n 1 := by unfold cap; rw [hk]
@@ -387,7 +388,7 @@ theorem infinite_hours [Nonempty I] [DecidableEq J] {G : CompleteLoopHours.HEcon
     (n : IHist St) :
     CompleteLoopVoteTreeHours.HoursAt G
       (tightInf e x0 P (CompleteLoopVoteTreeHours.hoursD G x dc bc tlo thi r) u cl) z a n :=
-  CompleteLoopVoteTreeHours.hours_node h.hreg rfl (hA.chain n).1.owned.1 (hA.chain n).1.room
+  CompleteLoopVoteTreeHours.hours_node h.hreg rfl rfl (hA.chain n).1.owned.1 (hA.chain n).1.room
 
 end NoLastDate
 
@@ -489,7 +490,7 @@ theorem wear_kept {St : Type*} [Nonempty St] {lam kap pr : IHist St → ℝ}
           have := hr n
           have e : V.prod = yearD.prod := rfl
           rw [e]; linarith
-        have h3 : 0 < V.ℓ j * wgN V plain wearZ n := by
+        have h3 : 0 < V.lab j n * wgN V plain wearZ n := by
           refine mul_pos (show (0 : ℝ) < 1 / 2 by norm_num) (mul_pos ?_ (hY n))
           show 0 < yearD.prod.ω - (1 - 0) * V.lam n
           have := b.wage_ok
@@ -498,7 +499,7 @@ theorem wear_kept {St : Type*} [Nonempty St] {lam kap pr : IHist St → ℝ}
           have h6 : V.lam n ≤ 1 / 50 := hlam n
           linarith
         have h4 := mul_le_mul_of_nonneg_right h1 (ha0 j n)
-        show 0 < capI V plain wearZ n / kN V plain wearZ n * _ + V.ℓ j * wgN V plain wearZ n - wearA j n
+        show 0 < capI V plain wearZ n / kN V plain wearZ n * _ + V.lab j n * wgN V plain wearZ n - wearA j n
         rw [hstep j n]; linarith
       clear := fun n => by
         show (1 - yearD.P.δ) ^ (n.1 + 1) * yearD.P.K0 = ∑ j, wearA j n

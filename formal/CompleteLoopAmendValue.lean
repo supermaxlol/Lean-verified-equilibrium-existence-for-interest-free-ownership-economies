@@ -449,7 +449,7 @@ theorem levy_worth_more [Nonempty I] {D : VData I κ J} {lbar u : ℝ} (b : Vote
     best_loss_le (T := frame (voteOn (reachTree P T) (fun n => nodeList n.1) e x0 f P D u
       fun _ => cT) fun j => crraUtility (D.σ j)) hσ (b.reg.β_pos j) (b.β_lt_one j) (fun _ => rfl)
       hw.p_pos hw.p_children reach_root (mul_nonneg (b.x0_nonneg j) hK0.le) b.reg.δ_le_one
-      (fun n => (hnb n).returns.1) (h6 j (hℓ j)) (fun n => ((hnb n).income j).1) (hv.best j)
+      (fun n => (hnb n).returns.1) (h6 j (hℓ j)) (fun n => (one_mul _).symm.le.trans ((hnb n).income j).1) (hv.best j)
   have hl2 := noLevy_loss_ge (f := f) b hu hB hx0 hs hP0 hP1 hv' hch' (hβ j)
   have hTj : (N j : ℝ) ≤ T := Nat.cast_le.2 ((le_sup (f := N) (mem_univ j)).trans hT)
   have hl3 := mul_le_mul_of_nonneg_right hTj (hg j).le

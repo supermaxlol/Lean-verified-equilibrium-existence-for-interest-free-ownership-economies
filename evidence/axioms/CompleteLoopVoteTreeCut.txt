@@ -67,3 +67,6 @@
 'CompleteLoopVoteTreeCut.owner_idle' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopVoteTreeCut.owner_or_worker' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopVoteTreeCut.owner_no_last_date_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopVoteTreeCut.VInf.keep_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopVoteTreeCut.VInf.Plain.out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopVoteTreeCut.VInf.Plain.y' depends on axioms: [propext, Classical.choice, Quot.sound]

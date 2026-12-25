@@ -116,7 +116,7 @@ theorem smaller_gain (b : VoteBase W.toVData lbar) (h : InfOK W lbar k) (hA : W.
 voters see their own dues. In an equilibrium with no last date and with
 capital everywhere, the levy in force at a node stands against every size on a
 menu exactly when no size on the menu is smaller. -/
-theorem size_ballot [Nonempty S] (b : VoteBase W.toVData lbar) (hℓ : ∀ j, 0 < W.ℓ j)
+theorem size_ballot [Nonempty S] [W.Plain] (b : VoteBase W.toVData lbar) (hℓ : ∀ j, 0 < W.ℓ j)
     (h : InfOK W lbar k)
     (hr : W.rule = VotingRulesOnMenu.majorityRule) (hA : W.Alloc c z a) (hz : ∀ n, 0 < z n 0)
     (n : IHist S) (menu : Set ℝ) :
@@ -125,7 +125,11 @@ theorem size_ballot [Nonempty S] (b : VoteBase W.toVData lbar) (hℓ : ∀ j, 0 
   have hY : 0 < yN (W.full c) plain z n :=
     b.mreg.Y_pos (cap_pos_inf (c := c) b hz hA.build hA.share_mem n).1 hK
   have hx := share_nonneg_inf b hA hz n
-  have hτ := hA.split_mem n
+  have hτ := (W.full c).wide (hA.split_mem n)
+  have hℓ' : ∀ j, W.ℓ j = (W.full c).lab j n := fun j => by
+    show _ = W.lab j n; rw [VInf.Plain.lab (W := W)]
+  have hr' : ∀ n, (W.full c).rl n = VotingRulesOnMenu.majorityRule := fun n => by
+    show W.rl n = _; rw [VInf.Plain.rl (W := W)]; exact hr
   have hx1 : ∑ j, xN (W.full c) plain z a n j = 1 := by
     have h1 := owned_inf (c := c) b hA.clear n
     unfold xN
@@ -133,14 +137,14 @@ theorem size_ballot [Nonempty S] (b : VoteBase W.toVData lbar) (hℓ : ∀ j, 0 
     exact (congrArg (· / _) h1).trans (div_self hK.ne')
   refine forall₂_congr fun l _ => ⟨fun hn => ?_, fun hl => ?_⟩
   · by_contra hlt
-    obtain ⟨G, hG, hpay⟩ := payers_decide (V := W.full c) hr hℓ hx hx1
+    obtain ⟨G, hG, hpay⟩ := payers_decide (V := W.full c) (hr' n) (fun j => hℓ' j ▸ hℓ j) hx hx1
       ⟨b.tlo_nonneg.trans hτ.1, hτ.2.trans b.thi_le_one⟩
     exact hn ⟨G, hG, fun i hi => smaller_gain b h hA (not_le.1 hlt) hY (hpay i hi)⟩
   · rintro ⟨G, hG, hg⟩
-    obtain ⟨i, hi⟩ := decisive_nonempty b.quota hx hG
+    obtain ⟨i, hi⟩ := decisive_nonempty (W.keep.quota b.quota n) hx hG
     refine larger_no_gain b h hA hl hY.le ?_ (hg i hi)
     exact add_nonneg (mul_nonneg (hx i) (b.tlo_nonneg.trans hτ.1))
-      (mul_nonneg (b.ℓ_nonneg i) (sub_nonneg.2 (hτ.2.trans b.thi_le_one)))
+      (mul_nonneg (hℓ' i ▸ b.ℓ_nonneg i) (sub_nonneg.2 (hτ.2.trans b.thi_le_one)))
 
 end Ballot
 

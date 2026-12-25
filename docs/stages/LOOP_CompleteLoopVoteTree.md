@@ -49,3 +49,6 @@ is open, so any further use has to prove what its cost of work is.
   owner in the yearly example meets it at curvature `3/2`. At curvature two these yearly numbers do not.
 - Every household has some labour or starts with some claims.
 - Curvature is above one. Uniqueness is not claimed.
+
+Labour, the limits of the ballot and the voting rule may differ from node to node, within `NodeData`. When they are
+not named, they are the same everywhere (`nodeData_same`).

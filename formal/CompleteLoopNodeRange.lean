@@ -27,6 +27,9 @@ chosen hours are uses of one theorem.
 - `goods`: households together never receive more than full output and
   undepreciated capital.
 
+- `LabOK`: each household's part of labour may differ by node. After a node with
+  financing closed nobody's part is larger than it was there.
+
 ## Results
 
 - `euler_numbers` (**PROVED**): the first-order inequality at given numbers.
@@ -555,21 +558,35 @@ omit [Fintype Nd] [DecidableEq Nd] in
 theorem NodeFloor.fam (f : NodeFloor E tr kap m ψ) : FamFloor E tr kap (1 - E.P.δ) m ψ :=
   ⟨f.pos, f.le, f.opn, fun n h => f.cls n (by rw [h]; exact zero_ne_one)⟩
 
+/-- **Labour shares at each node.** They add up to one everywhere. After a node with
+financing closed no share is larger than it was there, so nobody waits for a rise in
+pay to run claims down. Elsewhere they may move in any way. -/
+structure LabOK (lb : I → Nd → ℝ) (tr : CompleteLoopTree.Tree Nd) (kap : Nd → ℝ) : Prop where
+  nonneg : ∀ j n, 0 ≤ lb j n
+  sum : ∀ n, ∑ j, lb j n = 1
+  shut : ∀ j n k, kap n = 0 → tr.par k = some n → lb j k ≤ lb j n
+
+omit [Fintype Nd] [DecidableEq Nd] in
+/-- Shares that never move are one case. -/
+theorem labOK_const {lbar : ℝ} (p : Prim E lbar) : LabOK (fun j (_ : Nd) => E.ℓ j) tr kap :=
+  ⟨fun j _ => p.ℓ_nonneg j, fun _ => p.ℓ_sum, fun _ _ _ _ _ => le_rfl⟩
+
 /-- **Numbers at each node that meet the family's bounds.** `o n` is output
 at the node. Capital is read in a band whose floor is `θ`, and `ψ` is the
 floor to be proved, which may be higher. How the numbers come about, by a
-capacity, a vote on the levy or a choice of hours, does not matter. -/
+capacity, a vote on the levy or a choice of hours, does not matter. `lb` is labour by
+node, and stays at `E.ℓ` when it is not named. -/
 structure FamNums (E : Econ I κ J) (tr : CompleteLoopTree.Tree Nd) (a0 w0 η m M : ℝ)
-    (θ ψ S o r : Nd → ℝ) (y : I → Nd → ℝ) : Prop where
+    (θ ψ S o r : Nd → ℝ) (y : I → Nd → ℝ) (lb : I → Nd → ℝ := fun j _ => E.ℓ j) : Prop where
   /-- at least the part `η` of full output, at capital up to the node's own floor -/
   out : ∀ n x, 0 < x → x ≤ floorAt E tr ψ n → x ≤ readK E tr θ M S n → x ≤ m →
     η * E.Y x ≤ o n
   /-- capital is paid at least the share `a0` -/
   ret : ∀ n, a0 * o n / readK E tr θ M S n + (1 - E.P.δ) ≤ r n
   /-- each household earns at least its part of the share `w0` -/
-  wage : ∀ j n, E.ℓ j * (w0 * o n) ≤ y j n
+  wage : ∀ j n, lb j n * (w0 * o n) ≤ y j n
   /-- no household earns more than its part of all goods -/
-  pay : ∀ j n, y j n ≤ E.ℓ j * fY E (readK E tr θ M S n)
+  pay : ∀ j n, y j n ≤ lb j n * fY E (readK E tr θ M S n)
   /-- households together never receive more than full output -/
   goods : ∀ n, r n * readK E tr θ M S n + ∑ j, y j n ≤ fY E (readK E tr θ M S n)
 
@@ -585,7 +602,8 @@ theorem node_range {lbar a0 w0 η ζ : ℝ} (p : Prim E lbar) (ha : 0 < a0) (hw 
     (hκ : ∀ n, kap n = 0 ∨ kap n = 1) (hp : ∀ n, 0 < pr n)
     (hsum : ∀ n, (∃ k, tr.par k = some n) →
       ∑ k ∈ univ.filter (fun k => tr.par k = some n), pr k = pr n)
-    {o : Nd → ℝ} (F : FamNums E tr a0 w0 η m M θ ψ (fun n => ∑ j, a j n) o r y)
+    {o : Nd → ℝ} {lb : I → Nd → ℝ} (hlb : LabOK lb tr kap)
+    (F : FamNums E tr a0 w0 η m M θ ψ (fun n => ∑ j, a j n) o r y lb)
     (hbest : ∀ j, BestN (houses E x0 tr kap pr) (E.σ j) r y j (a j)) :
     ∀ n, (∃ k, tr.par k = some n) → ψ n ≤ ∑ j, a j n ∧ ∑ j, a j n ≤ M := by
   set S : Nd → ℝ := fun n => ∑ j, a j n with hS
@@ -622,7 +640,7 @@ theorem node_range {lbar a0 w0 η ζ : ℝ} (p : Prim E lbar) (ha : 0 < a0) (hw 
       have := mul_le_mul_of_nonneg_right hret hK0.le
       rwa [add_mul, div_mul_cancel₀ _ hK0.ne'] at this
     have hwag : w0 * o n ≤ ∑ j, y j n := by
-      calc w0 * o n = ∑ j, E.ℓ j * (w0 * o n) := by rw [← sum_mul, p.ℓ_sum, one_mul]
+      calc w0 * o n = ∑ j, lb j n * (w0 * o n) := by rw [← sum_mul, hlb.sum, one_mul]
         _ ≤ _ := sum_le_sum fun j _ => F.wage j n
     have hk0 := f.pos n
     have hkm := f.le n
@@ -652,7 +670,7 @@ theorem node_range {lbar a0 w0 η ζ : ℝ} (p : Prim E lbar) (ha : 0 < a0) (hw 
         have e1 : ∀ x : ℝ, a0 * (η * E.Y x) / x = a0 * η * (E.Y x / x) := fun x => by ring
         rw [e1] at h8 ⊢
         linarith [F.ret c]
-      · exact (mul_nonneg (p.ℓ_nonneg j) (mul_pos hw (ho c)).le).trans (F.wage j c)
+      · exact (mul_nonneg (hlb.nonneg j c) (mul_pos hw (ho c)).le).trans (F.wage j c)
       · obtain ⟨h3, h4, h5⟩ := hrd hlt c hc
         have h6 := F.goods c
         have h7 := mul_le_mul_of_nonneg_left h4 (hd.le.trans (hR0 c))
@@ -688,8 +706,11 @@ theorem node_range {lbar a0 w0 η ζ : ℝ} (p : Prim E lbar) (ha : 0 < a0) (hw 
           unfold want at h8
           rw [div_le_iff₀ (hB j)] at h8
           have h9 := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left h5 hw.le) (hB j).le
-          have h10 := mul_le_mul_of_nonneg_left (h7.trans (h8.trans h9)) (p.ℓ_nonneg j)
+          have h10 := mul_le_mul_of_nonneg_left (h7.trans (h8.trans h9)) (hlb.nonneg j n)
           have h11 := mul_le_mul_of_nonneg_left (F.wage j n) (hB j).le
+          have h12 := mul_le_mul_of_nonneg_right (hlb.shut j n c hcl hc)
+            (show 0 ≤ fY E (readK E tr θ M S c) from
+              (add_pos (p.Y_pos (hrK c)) (mul_pos hd (hrK c))).le)
           linarith [F.pay j c]
     · have h3 : S n ≤ r n * capAt E tr S n + ∑ j, y j n := by
         have h4 := ain_sum (E := E) (a := a) (kap := kap) (pr := pr) (tr := tr) hx1 n
@@ -830,7 +851,8 @@ theorem row_floor {lbar : ℝ} (p : Prim E lbar) (hδ1 : E.P.δ < 1) (hm : 0 < m
 closed, chances are positive and add up, the numbers meet the bounds, and
 each household's claims are best for it at those numbers. -/
 structure FamOn (E : Econ I κ J) (x0 : I → ℝ) (tr : CompleteLoopTree.Tree Nd) (kap pr : Nd → ℝ)
-    (a0 w0 η m M : ℝ) (θ ψ o r : Nd → ℝ) (y a : I → Nd → ℝ) : Prop where
+    (a0 w0 η m M : ℝ) (θ ψ o r : Nd → ℝ) (y a : I → Nd → ℝ)
+    (lb : I → Nd → ℝ := fun j _ => E.ℓ j) : Prop where
   x0_nonneg : ∀ j, 0 ≤ x0 j
   x0_sum : ∑ j, x0 j = 1
   θ_pos : ∀ n, 0 < θ n
@@ -839,7 +861,8 @@ structure FamOn (E : Econ I κ J) (x0 : I → ℝ) (tr : CompleteLoopTree.Tree N
   p_pos : ∀ n, 0 < pr n
   p_sum : ∀ n, (∃ k, tr.par k = some n) →
     ∑ k ∈ univ.filter (fun k => tr.par k = some n), pr k = pr n
-  nums : FamNums E tr a0 w0 η m M θ ψ (fun n => ∑ j, a j n) o r y
+  lab : LabOK lb tr kap
+  nums : FamNums E tr a0 w0 η m M θ ψ (fun n => ∑ j, a j n) o r y lb
   best : ∀ j, BestN (houses E x0 tr kap pr) (E.σ j) r y j (a j)
 
 omit [Fintype Nd] [DecidableEq Nd] in
@@ -857,18 +880,18 @@ theorem family_range [Nonempty I] {lbar a0 w0 η : ℝ} (p : Prim E lbar) (ha : 
     (hinf : Tendsto (fun K => E.Y K / K) atTop (𝓝 0)) (k : ℕ) :
     ∃ m1 M, 0 < m1 ∧ m1 ≤ E.P.K0 ∧ E.P.K0 ≤ M ∧ ∀ m, 0 < m → m ≤ m1 →
       ∀ (Nd : Type w) [Fintype Nd] [DecidableEq Nd] (tr : CompleteLoopTree.Tree Nd)
-        (x0 : I → ℝ) (kap pr θ o r : Nd → ℝ) (y a : I → Nd → ℝ), (∀ n, row tr kap n ≤ k) →
-        FamOn E x0 tr kap pr a0 w0 η m M θ (fun n => m * (1 - E.P.δ) ^ row tr kap n) o r y a →
+        (x0 : I → ℝ) (kap pr θ o r : Nd → ℝ) (y a lb : I → Nd → ℝ), (∀ n, row tr kap n ≤ k) →
+        FamOn E x0 tr kap pr a0 w0 η m M θ (fun n => m * (1 - E.P.δ) ^ row tr kap n) o r y a lb →
         ∀ n, (∃ c, tr.par c = some n) →
           m * (1 - E.P.δ) ^ row tr kap n ≤ ∑ j, a j n ∧ ∑ j, a j n ≤ M := by
   have hd : 0 < 1 - E.P.δ := by linarith
   have hz := pow_pos hd k
   have hz1 : (1 - E.P.δ) ^ k ≤ 1 := pow_le_one₀ hd.le (by linarith)
   obtain ⟨m, M, e, hmK⟩ := fam_edges_exist p ha hw haw hη hη1 hz hz1 hδ hδ1 h0 hinf
-  refine ⟨m, M, e.m_pos, hmK, e.le_M, fun m' hm' hmm' Nd _ _ tr x0 kap pr θ o r y a hk F => ?_⟩
+  refine ⟨m, M, e.m_pos, hmK, e.le_M, fun m' hm' hmm' Nd _ _ tr x0 kap pr θ o r y a lb hk F => ?_⟩
   exact node_range p ha hw hη hz hz1 hδ1 (e.lower hm' hmm')
     (row_floor p hδ1 hm' (hmm'.trans hmK) hk) F.θ_pos F.θ_le
-    F.x0_nonneg F.x0_sum F.open_or F.p_pos F.p_sum F.nums F.best
+    F.x0_nonneg F.x0_sum F.open_or F.p_pos F.p_sum F.lab F.nums F.best
 
 /-- **The range from any start (PROVED).** Edges found once serve any start of
 capital up to `M`. It may be below `m`, down to `m (1-δ)^k`, when financing is
@@ -876,16 +899,16 @@ open there. The floors and the top do not change. -/
 theorem family_range_from {lbar a0 w0 η m1 M m : ℝ} {k : ℕ} (p : Prim E lbar) (ha : 0 < a0)
     (hw : 0 < w0) (hη : 0 < η) (hδ1 : E.P.δ < 1)
     (e : FamEdges E a0 w0 η ((1 - E.P.δ) ^ k) m1 M) (hm : 0 < m) (hmm : m ≤ m1)
-    {tr : CompleteLoopTree.Tree Nd} {x0 : I → ℝ} {kap pr θ o r : Nd → ℝ} {y a : I → Nd → ℝ}
+    {tr : CompleteLoopTree.Tree Nd} {x0 : I → ℝ} {kap pr θ o r : Nd → ℝ} {y a lb : I → Nd → ℝ}
     (h0 : ∀ n, tr.par n = none → m ≤ E.P.K0 ∨ kap n = 1 ∧ (1 - E.P.δ) ^ k * m ≤ E.P.K0)
     (hk : ∀ n, row tr kap n ≤ k)
-    (F : FamOn E x0 tr kap pr a0 w0 η m M θ (fun n => m * (1 - E.P.δ) ^ row tr kap n) o r y a) :
+    (F : FamOn E x0 tr kap pr a0 w0 η m M θ (fun n => m * (1 - E.P.δ) ^ row tr kap n) o r y a lb) :
     ∀ n, (∃ c, tr.par c = some n) →
       m * (1 - E.P.δ) ^ row tr kap n ≤ ∑ j, a j n ∧ ∑ j, a j n ≤ M := by
   have hd : 0 < 1 - E.P.δ := by linarith
   exact node_range p ha hw hη (pow_pos hd k) (pow_le_one₀ hd.le (by linarith [p.δ_nonneg])) hδ1
     (e.lower hm hmm) (row_floor_from p hδ1 hm h0 hk) F.θ_pos F.θ_le
-    F.x0_nonneg F.x0_sum F.open_or F.p_pos F.p_sum F.nums F.best
+    F.x0_nonneg F.x0_sum F.open_or F.p_pos F.p_sum F.lab F.nums F.best
 
 omit [Fintype Nd] [DecidableEq Nd] in
 /-- **The same with no bound on closures (PROVED)**, for floors that count
@@ -898,17 +921,17 @@ theorem family_range_runs [Nonempty I] {lbar a0 w0 η : ℝ} (p : Prim E lbar) (
     (hinf : Tendsto (fun K => E.Y K / K) atTop (𝓝 0)) :
     ∃ m1 M, 0 < m1 ∧ m1 ≤ E.P.K0 ∧ E.P.K0 ≤ M ∧ ∀ m, 0 < m → m ≤ m1 →
       ∀ (Nd : Type w) [Fintype Nd] [DecidableEq Nd] (tr : CompleteLoopTree.Tree Nd)
-        (x0 : I → ℝ) (kap pr θ o r : Nd → ℝ) (y a : I → Nd → ℝ),
-        FamOn E x0 tr kap pr a0 w0 η m M θ (fun n => m * (1 - E.P.δ) ^ run tr kap n) o r y a →
+        (x0 : I → ℝ) (kap pr θ o r : Nd → ℝ) (y a lb : I → Nd → ℝ),
+        FamOn E x0 tr kap pr a0 w0 η m M θ (fun n => m * (1 - E.P.δ) ^ run tr kap n) o r y a lb →
         ∀ n, (∃ c, tr.par c = some n) →
           m * (1 - E.P.δ) ^ run tr kap n ≤ ∑ j, a j n ∧ ∑ j, a j n ≤ M := by
   have hd : 0 < 1 - E.P.δ := by linarith
   have hz1 : 1 - E.P.δ ≤ 1 := by linarith
   obtain ⟨m, M, e, hmK⟩ := fam_edges_exist p ha hw haw hη hη1 hd hz1 hδ hδ1 h0 hinf
-  refine ⟨m, M, e.m_pos, hmK, e.le_M, fun m' hm' hmm' Nd _ _ tr x0 kap pr θ o r y a F => ?_⟩
+  refine ⟨m, M, e.m_pos, hmK, e.le_M, fun m' hm' hmm' Nd _ _ tr x0 kap pr θ o r y a lb F => ?_⟩
   exact node_range p ha hw hη hd hz1 hδ1 (e.lower hm' hmm')
     (NodeFloor.fam (run_floor p hδ1 hm' (hmm'.trans hmK)))
-    F.θ_pos F.θ_le F.x0_nonneg F.x0_sum F.open_or F.p_pos F.p_sum F.nums F.best
+    F.θ_pos F.θ_le F.x0_nonneg F.x0_sum F.open_or F.p_pos F.p_sum F.lab F.nums F.best
 
 end Main
 
@@ -1091,6 +1114,7 @@ end CompleteLoopNodeRange
 #print axioms CompleteLoopNodeRange.fam_edges_exist
 #print axioms CompleteLoopNodeRange.FamEdges.lower
 #print axioms CompleteLoopNodeRange.NodeFloor.fam
+#print axioms CompleteLoopNodeRange.labOK_const
 #print axioms CompleteLoopNodeRange.node_range
 #print axioms CompleteLoopNodeRange.row_eq
 #print axioms CompleteLoopNodeRange.row_le_run
@@ -1102,3 +1126,4 @@ end CompleteLoopNodeRange
 #print axioms CompleteLoopNodeRange.family_range_runs
 #print axioms CompleteLoopNodeRange.no_capacity_NEGATIVE
 #print axioms CompleteLoopNodeRange.least_output_needed_NEGATIVE
+#print axioms CompleteLoopNodeRange.labOK_const
