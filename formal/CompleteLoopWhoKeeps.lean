@@ -43,6 +43,8 @@ and in what people use.
 
 ## Limits
 
+- Labour, the ballot's limits and the voting rule are the same at every node in
+  every statement but `someone_keeps` and `use_floor` (`VInf.Plain`).
 - A gap in patience is met only in a certain future with open financing. With real risk,
   `CompleteLoopLongShareRisk` treats two owners who never work. For households with wages it is OPEN.
 - With a grant the use of goods has a floor above zero. That it ends at or above the use at the
@@ -90,7 +92,7 @@ variable {S : Type u} [Fintype S] {W : VInf S I κ J} {lbar c : ℝ} {k : ℕ} {
   {a : I → IHist S → ℝ}
 
 /-- **In proportion everybody keeps the first part of all claims (PROVED)**, at every node. -/
-theorem in_proportion_keeps [Nonempty S] (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
+theorem in_proportion_keeps [Nonempty S] [W.Plain] (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
     (hA : InProportion W.toVData) (h : W.VoteEq c z a) (j : I) (n : IHist S) :
     a j n = W.x0 j * z n 0 := by
   obtain ⟨s⟩ := ‹Nonempty S›
@@ -154,7 +156,7 @@ theorem has_banded [Nonempty I] (b : VoteBase W.toVData lbar) (ho : InfOK W lbar
 variable {m0 M : ℝ}
 
 /-- **The less patient falls below any part of the claims, again and again (PROVED).** -/
-theorem below_any_part (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) (hk : ∀ n, W.kap n = 1)
+theorem below_any_part [W.Plain] (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) (hk : ∀ n, W.kap n = 1)
     (h : Banded W c m0 M z a) {i j : I} (hσ : W.σ i = W.σ j) (hβ : W.P.β i < W.P.β j)
     (hℓ : 0 < W.ℓ i ∨ W.ℓ i = 0 ∧ W.ℓ j = 0) {s : ℝ} (hs : 0 < s) :
     ∃ᶠ t in atTop, a i (at' t) / z (at' t) 0 < s := by
@@ -165,7 +167,7 @@ theorem below_any_part (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) (hk :
 
 /-- **NEGATIVE: with no income but claims, what the less patient owner uses goes to zero (PROVED).** The more patient
 household may work. -/
-theorem use_vanishes (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) (hk : ∀ n, W.kap n = 1)
+theorem use_vanishes [W.Plain] (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) (hk : ∀ n, W.kap n = 1)
     (h : Banded W c m0 M z a) {i j : I} (hσ : W.σ i = W.σ j) (hβ : W.P.β i < W.P.β j)
     (hi : W.ℓ i = 0) : Tendsto (fun t => eat W c z a i t) atTop (𝓝 0) := by
   have hq : 0 < W.P.β i / W.P.β j := div_pos (b.reg.β_pos i) (b.reg.β_pos j)
@@ -197,7 +199,7 @@ theorem use_vanishes (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) (hk : �
 
 /-- **NEGATIVE: with no grant the less patient owner ends with less use of goods than at the first
 date (PROVED).** -/
-theorem use_falls_NEGATIVE (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
+theorem use_falls_NEGATIVE [W.Plain] (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
     (hk : ∀ n, W.kap n = 1) (h : Banded W c m0 M z a) {i j : I} (hσ : W.σ i = W.σ j)
     (hβ : W.P.β i < W.P.β j) (hi : W.ℓ i = 0) : ∀ᶠ t in atTop, eat W c z a i t < eat W c z a i 0 :=
   (use_vanishes b ho hk h hσ hβ hi).eventually_lt_const (h.votes.pos i _)
@@ -218,15 +220,15 @@ variable {D : VData I κ J} {g : MenuRule I}
 /-- **No rule on the menu passes in claims (PROVED, NEGATIVE).** The less patient owner `i` starts
 with some claims. Whatever the rule, it does not end with the first part of all claims, and
 it does not end with the first amount of claims either. -/
-theorem no_rule_keeps_claims [Nonempty I] (hω : 0 < D.prod.ω) (hg : 0 ≤ g.grant)
+theorem no_rule_keeps_claims [Nonempty I] [W.Plain] (hω : 0 < D.prod.ω) (hg : 0 ≤ g.grant)
     (hW : W.toVData = g.on D) (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
     (hk : ∀ n, W.kap n = 1) (h : Banded W c m0 M z a) {i j : I} (hi : D.ℓ i = 0) (hj : D.ℓ j = 0)
     (hσ : D.σ i = D.σ j) (hβ : D.P.β i < D.P.β j) (hx : 0 < D.x0 i) :
     (¬ ∀ᶠ t in atTop, D.x0 i ≤ a i (at' t) / z (at' t) 0) ∧
       ¬ ∀ᶠ t in atTop, D.x0 i * D.P.K0 ≤ a i (at' t) := by
-  obtain ⟨D', lam, kap, pr⟩ := W
+  obtain ⟨D', lam, kap, pr, rfl⟩ := VInf.Plain.out W
   obtain rfl : D' = _ := hW
-  set W : VInf Unit I κ J := ⟨g.on D, lam, kap, pr⟩
+  set W : VInf Unit I κ J := { g.on D with lam := lam, kap := kap, pr := pr }
   have hN : (0 : ℝ) < Fintype.card I := by exact_mod_cast Fintype.card_pos
   have hℓ : 0 < W.ℓ i ∨ W.ℓ i = 0 ∧ W.ℓ j = 0 := by
     have e : ∀ {j}, D.ℓ j = 0 →
@@ -252,14 +254,14 @@ theorem no_rule_keeps_claims [Nonempty I] (hω : 0 < D.prod.ω) (hg : 0 ≤ g.gr
 /-- **In use of goods a rule passes exactly when it has a grant (PROVED).** The less patient owner
 `i` never works. It keeps some use of goods above zero for ever if and only if the grant is
 above zero. The more patient household may work. -/
-theorem use_test [Nonempty I] (hω : 0 < D.prod.ω) (hg : 0 ≤ g.grant)
+theorem use_test [Nonempty I] [W.Plain] (hω : 0 < D.prod.ω) (hg : 0 ≤ g.grant)
     (hW : W.toVData = g.on D) (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
     (hk : ∀ n, W.kap n = 1) (h : Banded W c m0 M z a) {i j : I} (hi : D.ℓ i = 0)
     (hσ : D.σ i = D.σ j) (hβ : D.P.β i < D.P.β j) :
     (∃ fl > 0, ∀ t, fl ≤ eat W c z a i t) ↔ 0 < g.grant := by
-  obtain ⟨D', lam, kap, pr⟩ := W
+  obtain ⟨D', lam, kap, pr, rfl⟩ := VInf.Plain.out W
   obtain rfl : D' = _ := hW
-  set W : VInf Unit I κ J := ⟨g.on D, lam, kap, pr⟩
+  set W : VInf Unit I κ J := { g.on D with lam := lam, kap := kap, pr := pr }
   have hN : (0 : ℝ) < Fintype.card I := by exact_mod_cast Fintype.card_pos
   have e : W.ℓ i = g.grant / (Fintype.card I : ℝ) / (D.prod.ω + g.grant) := by
     show (D.prod.ω * D.ℓ i + _) / _ = _
@@ -279,12 +281,12 @@ last date in a band. The less patient owner does not keep its first part of the 
 It keeps some use of goods for ever exactly when the rule has a grant. -/
 theorem who_keeps [Nonempty I] (hω : 0 < D.prod.ω) {i j : I} (hi : D.ℓ i = 0) (hj : D.ℓ j = 0)
     (hσ : D.σ i = D.σ j) (hβ : D.P.β i < D.P.β j) (hx : 0 < D.x0 i) :
-    ∀ (g : MenuRule I) (W : VInf Unit I κ J) (lbar : ℝ) (k : ℕ), 0 ≤ g.grant →
+    ∀ (g : MenuRule I) (W : VInf Unit I κ J) [W.Plain] (lbar : ℝ) (k : ℕ), 0 ≤ g.grant →
       W.toVData = g.on D → VoteBase W.toVData lbar → InfOK W lbar k → (∀ n, W.kap n = 1) →
       ∀ c m0 M z a, Banded W c m0 M z a →
         (¬ ∀ᶠ t in atTop, D.x0 i ≤ a i (at' t) / z (at' t) 0) ∧
         ((∃ fl > 0, ∀ t, fl ≤ eat W c z a i t) ↔ 0 < g.grant) :=
-  fun _ _ _ _ hg hW b ho hk _ _ _ _ _ h =>
+  fun _ _ _ _ _ hg hW b ho hk _ _ _ _ _ h =>
     ⟨(no_rule_keeps_claims hω hg hW b ho hk h hi hj hσ hβ hx).1, use_test hω hg hW b ho hk h hi hσ hβ⟩
 
 end Line
@@ -301,6 +303,8 @@ noncomputable def fourRule (θ : ℝ) : MenuRule (Fin 4) := ⟨VotingRulesOnMenu
 /-- One worker and three owners under that rule, with a levy of 1% and open financing. -/
 noncomputable def fourG (θ : ℝ) : VInf Unit (Fin 4) (Fin 1) (Fin 1) :=
   { (fourRule θ).on fourD with lam := fun _ => 1 / 100, kap := fun _ => 1, pr := fun _ => 1 }
+
+instance (θ : ℝ) : (fourG θ).Plain := ⟨rfl, rfl, rfl, rfl, rfl⟩
 
 theorem fourG_ok (θ : ℝ) : InfOK (fourG θ) (1 / 50) 0 where
   lam_nonneg := fun _ => by show (0 : ℝ) ≤ 1 / 100; norm_num

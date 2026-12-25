@@ -36,6 +36,7 @@ returns moves both plans in the same way.
 
 ## Limits
 
+- Labour, the ballot's limits and the voting rule are the same at every node here (`VInf.Plain`).
 - Both owners never work. A household with wages that carry a risk of their own may save against it. For
   that household real risk is still OPEN.
 - Both have the same curvature. Different curvature is not treated here.
@@ -859,8 +860,8 @@ section Vote
 variable [Nonempty S] {z : Plan (IHist S)} {a : I → IHist S → ℝ} {i j : I}
 
 omit [Fintype S] [Nonempty S] in
-theorem no_wage (hj : W.ℓ j = 0) (m : IHist S) : W.y c z j m = 0 := by
-  show W.ℓ j * _ = 0; rw [hj, zero_mul]
+theorem no_wage [W.Plain] (hj : W.ℓ j = 0) (m : IHist S) : W.y c z j m = 0 := by
+  rw [VInf.Plain.y, hj, zero_mul]
 
 omit [Fintype S] [Nonempty S] in
 theorem owner_starts (b : VoteBase W.toVData lbar) (hj : W.ℓ j = 0) : 0 < W.x0 j :=
@@ -871,7 +872,7 @@ tree of shocks. Levies and closures may differ from node to node, with at most `
 have the same curvature, and the first is less patient. Then there is a number `g < 1` such that along every history the
 claims of the first are at most `C * g ^ t` times those of the second. After some date, the same
 for all histories, the first holds less than any given part of all claims. -/
-theorem less_patient_vanishes_risk (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) (h : W.VoteEq c z a)
+theorem less_patient_vanishes_risk [W.Plain] (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) (h : W.VoteEq c z a)
     (hl : ∀ n, NodeLinks (W.full c) z a n) (hi : W.ℓ i = 0) (hj : W.ℓ j = 0) (hσ : W.σ i = W.σ j)
     (hβ : W.P.β i < W.P.β j) (hm : W.P.β j * (1 - W.P.δ) ^ (1 - W.σ j) < 1) :
     (∃ g C : ℝ, 0 < g ∧ g < 1 ∧ 0 < C ∧ ∀ n, a i n ≤ C * g ^ n.1 * a j n) ∧
@@ -911,7 +912,7 @@ theorem less_patient_vanishes_risk (b : VoteBase W.toVData lbar) (ho : InfOK W l
 
 /-- **With equal patience the split between two owners never moves (PROVED).** Not by shocks, levies, votes or
 closures. -/
-theorem equal_patience_keeps (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) (h : W.VoteEq c z a)
+theorem equal_patience_keeps [W.Plain] (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) (h : W.VoteEq c z a)
     (hl : ∀ n, NodeLinks (W.full c) z a n) (hi : W.ℓ i = 0) (hj : W.ℓ j = 0) (hσ : W.σ i = W.σ j)
     (hβ : W.P.β i = W.P.β j) (hm : W.P.β j * (1 - W.P.δ) ^ (1 - W.σ j) < 1) (n : IHist S) :
     a i n * W.x0 j = a j n * W.x0 i := by
@@ -942,6 +943,8 @@ starts with four tenths of all claims. -/
 noncomputable def riskW : VInf Bool (Fin 4) (Fin 1) (Fin 1) :=
   onTree shock canonicalInstitutionalState (tightRule canonicalInstitutionalState) cutP
     fourD (1 / 10000)
+
+instance : riskW.Plain := ⟨rfl, rfl, rfl, rfl, rfl⟩
 
 theorem riskW_ok : InfOK riskW (1 / 50) 1 := by
   have h := (twinRisk_ok one_pos).2

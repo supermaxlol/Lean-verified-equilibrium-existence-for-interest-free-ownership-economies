@@ -473,12 +473,12 @@ theorem voters_refound [Fintype St] [Nonempty St] {W W' : VInf St I κ J} (b : V
         ∀ i ∈ G, ∀ A : ℝ, ∀ᶠ N in atTop,
           goingOn W i (cN (W'.house c') (W'.r c' z') (W'.y c' z') i (a' i)) first N + A
             ≤ goingOn W i (cN (W.house c) (W.r c z) (W.y c z) i (a i)) first N) := by
-  obtain ⟨D1, lam, kap, pr⟩ := W
+  obtain ⟨D1, lam, kap, pr, lq, lab, lo, hi, rl, keep⟩ := W
   obtain rfl : D1 = _ := hW
-  obtain ⟨D2, lam', kap', pr'⟩ := W'
+  obtain ⟨D2, lam', kap', pr', lq', lab', lo', hi', rl', keep'⟩ := W'
   obtain rfl : D2 = _ := hW'
-  set W : VInf St I κ J := ⟨D2, lam, kap, pr⟩
-  set W' : VInf St I κ J := ⟨D2, lam', kap', pr'⟩
+  set W : VInf St I κ J := ⟨D2, lam, kap, pr, lq, lab, lo, hi, rl, keep⟩
+  set W' : VInf St I κ J := ⟨D2, lam', kap', pr', lq', lab', lo', hi', rl', keep'⟩
   have hsh := shut_of_alloc (W := W') (n := first) b hlam hA' hz' fun n _ _ => hshut n
   have hch : IChance W.kap W.pr 1 := ⟨ho.pr_pos, ho.pr_root, ho.pr_sum, fun n => by
     rw [one_mul, ← ho.pr_sum n]

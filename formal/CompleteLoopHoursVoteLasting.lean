@@ -219,11 +219,11 @@ theorem bill_hours_loop [Nonempty I] (b : SplitCore E x dc bc tlo thi r lbar)
     rw [← CompleteLoopHoursLasts.low_D b.hreg b.tau0 b.wage_ok (hB.K_pos n)]
     exact (CompleteLoopHoursLasts.low_reg b.hreg b.wage_ok).D_pos (hB.K_pos n)
   refine ⟨z, a, bill_loop_of b hf hx0 hok hv fun n => ?_, hB.capital, hB.compute, fun h => ?_⟩
-  · exact node_at b rfl hv.toAllocI (hok.lam_nonneg n) (hok.lam_le n) (hB.K_pos n)
+  · exact node_at b rfl rfl hv.toAllocI (hok.lam_nonneg n) (hok.lam_le n) (hB.K_pos n)
       (lt_min (hB.C_pos n) (hD0 n)) (min_le_left _ _) (fun τ _ _ => ⟨rfl, rfl⟩) (min_le_right _ _)
-  · obtain ⟨hv', hs⟩ := hsc h
+  · obtain ⟨hv', hs⟩ := hsc h rfl
     exact bill_loop_of b hf hx0 hok hv' fun n =>
-      node_at b rfl hv'.toAllocI (hok.lam_nonneg n) (hok.lam_le n) (hB.K_pos n) (hB.C_pos n) le_rfl
+      node_at b rfl rfl hv'.toAllocI (hok.lam_nonneg n) (hok.lam_le n) (hB.K_pos n) (hB.C_pos n) le_rfl
         (fun τ _ _ => ⟨rfl, rfl⟩) (hs n)
 
 end General

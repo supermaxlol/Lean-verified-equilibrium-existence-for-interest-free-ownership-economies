@@ -42,6 +42,7 @@ they are. This is how `hours_loop` reads a vote on the split.
 
 ## Limits
 
+- Labour, the ballot's limits and the voting rule are the same at every node here (`VInf.Plain`).
 - Later nodes and the gates are taken as given in this vote. A voter here does not count
   that a smaller size may shut financing.
 - Sizes on the menu are at most `lbar` of output.
@@ -131,7 +132,7 @@ noncomputable def incL (F : Tech) (om : ℝ) (V : VTree (IHist S) I κ J) (z : P
     (a : I → IHist S → ℝ) (j : I) (n : IHist S) (l : ℝ) : ℝ :=
   xN V plain z a n j * ((V.prod.α - z n 2 * l) * F.Y ((1 - z n 2) * l) (cap V z n) (kN V plain z n)
       + F.rn ((1 - z n 2) * l) (cap V z n) (kN V plain z n))
-    + V.ℓ j * (om * ((V.prod.ω - (1 - z n 2) * l)
+    + V.lab j n * (om * ((V.prod.ω - (1 - z n 2) * l)
       * F.Y ((1 - z n 2) * l) (cap V z n) (kN V plain z n)))
 
 open Classical in
@@ -158,7 +159,7 @@ omit [Fintype S] in
 `lbar`. Nobody with claims and labour from zero up has less income at `l`. If `l < l'`,
 everybody with claims has more, and so has everybody who can work when part of the levy
 falls on wages. -/
-theorem size_change (b : SplitCore E x0 dc bc tlo thi r lbar)
+theorem size_change [W.Plain] (b : SplitCore E x0 dc bc tlo thi r lbar)
     (hW : W.toVData = splitD E x0 dc bc tlo thi r lbar) {n : IHist S} {C : ℝ}
     (hK : 0 < kN (W.full c) plain z n)
     (hF : ReadsMarket E F (W.full c) z n C ((1 - tlo) * lbar)) (hz : z n 2 ∈ Set.Icc tlo thi)
@@ -167,9 +168,10 @@ theorem size_change (b : SplitCore E x0 dc bc tlo thi r lbar)
     incL F (omE E) (W.full c) z a j n l' ≤ incL F (omE E) (W.full c) z a j n l ∧
       (l < l' → 0 < xN (W.full c) plain z a n j ∨ (0 < E.e j ∧ z n 2 < 1) →
         incL F (omE E) (W.full c) z a j n l' < incL F (omE E) (W.full c) z a j n l) := by
-  obtain ⟨D', lam, kap, pr⟩ := W
+  obtain ⟨D', lam, kap, pr, rfl⟩ := VInf.Plain.out W
   obtain rfl : D' = _ := hW
-  set W : VInf S I κ J := ⟨splitD E x0 dc bc tlo thi r lbar, lam, kap, pr⟩ with hWd
+  set W : VInf S I κ J :=
+    { splitD E x0 dc bc tlo thi r lbar with lam := lam, kap := kap, pr := pr } with hWd
   have H := b.hreg
   obtain ⟨hC, hF⟩ := hF
   set K := kN (W.full c) plain z n with hKd
@@ -230,7 +232,7 @@ theorem size_change (b : SplitCore E x0 dc bc tlo thi r lbar)
 are best and claims add up. The households that hold claims can carry a vote together. Then
 the levy in force at a node stands against every size on a menu of sizes between zero and
 `lbar` exactly when no size on the menu is smaller. -/
-theorem size_ballot_hours {k : ℕ} (b : SplitCore E x0 dc bc tlo thi r lbar)
+theorem size_ballot_hours [W.Plain] {k : ℕ} (b : SplitCore E x0 dc bc tlo thi r lbar)
     (hW : W.toVData = splitD E x0 dc bc tlo thi r lbar) (ho : InfOK W lbar k)
     (hA : AllocI F (omE E) W c z a) {n : IHist S} {C : ℝ} (hK : 0 < kN (W.full c) plain z n)
     (hF : ReadsMarket E F (W.full c) z n C ((1 - tlo) * lbar))
@@ -241,10 +243,15 @@ theorem size_ballot_hours {k : ℕ} (b : SplitCore E x0 dc bc tlo thi r lbar)
     (∀ l ∈ menu, ¬ MovesI F (omE E) W c z a n (ySizeT F (omE E) (W.full c) z a n l)) ↔
       ∀ l ∈ menu, W.lam n ≤ l := by
   classical
+  obtain ⟨D', lam, kap, pr, rfl⟩ := VInf.Plain.out W
+  obtain rfl : D' = _ := hW
+  set W : VInf S I κ J :=
+    { splitD E x0 dc bc tlo thi r lbar with lam := lam, kap := kap, pr := pr } with hWd
+  have hW : W.toVData = splitD E x0 dc bc tlo thi r lbar := rfl
   have hDe : W.P = E.P ∧ W.σ = E.σ := by rw [hW]; exact ⟨rfl, rfl⟩
   have hσ : ∀ j, 1 < W.σ j := fun j => by rw [hDe.2]; exact b.σ_gt_one j
   have hβ : ∀ j, 0 < W.P.β j := fun j => by rw [hDe.1]; exact b.hreg.reg.β_pos j
-  have hz : z n 2 ∈ Set.Icc tlo thi := by have := hA.split_mem n; rwa [hW] at this
+  have hz : z n 2 ∈ Set.Icc tlo thi := hA.split_mem n
   have hq : 0 ≤ W.rule.quota := by rw [hW]; exact le_trans (by norm_num) b.quota
   have hyn : ∀ (l : ℝ) j, ySizeT F (omE E) (W.full c) z a n l j n = yI F (omE E) W c z j n
       + (incL F (omE E) (W.full c) z a j n l - incL F (omE E) (W.full c) z a j n (W.lam n)) :=
@@ -415,6 +422,7 @@ theorem reserve_cut_NEGATIVE {St : Type w} [Fintype St] {L : Type*} {hl : IHist 
           - (billAt e g x0 (CompleteLoopRepairSurge.refill R) (hl n)).budget : ℕ) : ℝ) * u)) := by
   set W := billInf hl e g x0 (CompleteLoopRepairSurge.refill R) P
     (splitD E x dc bc tlo thi VotingRulesOnMenu.majorityRule lbar) u with hW
+  have : W.Plain := ⟨rfl, rfl, rfl, rfl, rfl⟩
   set A := adminCost (billAt e g x0 (CompleteLoopRepairSurge.refill R) (hl n)) with hA
   set B := (billAt e g x0 (CompleteLoopRepairSurge.refill R) (hl n)).budget with hB
   have hlam : W.lam n = ((2 * A + R - B : ℕ) : ℝ) * u := rfl

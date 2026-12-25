@@ -465,7 +465,7 @@ theorem firstWorth_le (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) {x : I
   -- all incomes are consumption and claims carried out
   have h2 : ∀ i, firstWorth W c z x i ≤ eats ((shared W x).full c) z a i root + a i root := fun i => by
     have h3 : 0 ≤ (nums ((shared W x).full c) plain z).2 i root :=
-      mul_nonneg (b.ℓ_nonneg i) hl.covers.2.le
+      mul_nonneg ((mul_nonneg W.keep.lq_pos.le (b.ℓ_nonneg i)).trans (W.keep.lab_low i _)) hl.covers.2.le
     have h4 := b.work_nonneg i _ _ hl.room hK
     have h5 : cons ((shared W x).full c) z a i root
         = firstWorth W c z x i + (nums ((shared W x).full c) plain z).2 i root - a i root := rfl
@@ -549,7 +549,7 @@ theorem small_debts_clear (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) {x
       rw [show (W.house c).tr.par n = some m from hp, show ((shared W x).house c).tr.par n = some m from hp]
       exact Iff.rfl
   refine ⟨?_, ⟨fun n => CompleteLoopGroupExit.return_left (W := shared W x) hb (hl n),
-    fun j n => mul_nonneg (b.ℓ_nonneg j) (hl n).covers.2.le, fun j _ => ⟨(hlim j _).2 (hv.limits j),
+    fun j n => mul_nonneg ((mul_nonneg W.keep.lq_pos.le (b.ℓ_nonneg j)).trans (W.keep.lab_low j n)) (hl n).covers.2.le, fun j _ => ⟨(hlim j _).2 (hv.limits j),
       fun n => by rw [hcN]; exact hv.pos j n, fun p h1 h2 ε hε => ?_⟩,
     fun j => by rw [hcN]; exact hv.pos j _, ?_⟩⟩
   · rw [← sum_mul, sum_sub_distrib, show ∑ j, x j = 1 from hb.x0_sum, b.x0_sum, sub_self, zero_mul]
