@@ -48,6 +48,8 @@ at the next date is known today, whatever the shock, and no stock has to move.
 
 - All stocks wear at one rate. Stocks with unlike wear need another split, which moves with
   capital, and a claim on capital that no longer pays one fixed part of output. OPEN.
+- The first stocks are already in the best proportions (a stock is `pK` times the first
+  capital). An economy that starts with its capital in the wrong sectors is not covered.
 - No shock hits one stock alone. Losses in this file are wear, and the levy.
 - When people eat capital, all stocks shrink by the same part. A stock that is not wanted
   turns back into the final good at par.

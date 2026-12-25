@@ -1,0 +1,3 @@
+'CompleteLoopLot.lot_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopLot.lot_endpoints_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopLot.lot_outside_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
