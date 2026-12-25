@@ -198,7 +198,9 @@ at the limit itself is OPEN. -/
 theorem exactDebtLimit_approx {d : I → ℝ} (hne : (clearable W d).Nonempty)
     {ε : ℝ} (hε : 0 < ε) :
     ∃ B ∈ clearable W d, exactDebtLimit W d - ε < B :=
-  exists_lt_of_lt_csSup hne (by linarith)
+  exists_lt_of_lt_csSup hne (by
+    show exactDebtLimit W d - ε < exactDebtLimit W d
+    linarith)
 
 end Debt
 
