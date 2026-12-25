@@ -1,0 +1,618 @@
+term,name,file,line,form,exact_definition,same_meaning_group,search_scope
+asset,Stage1953.AssetCredential,formal/AssetProvenanceCredential1953.lean,90,structure,"structure AssetCredential where
+  evidence : EvidenceRecord
+  authorised : Bool
+  issuedAt : Nat
+  expiresAt : Nat
+  materialExists : Bool
+deriving DecidableEq",own meaning: AssetCredential,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+asset,InstitutionalAccessControl.Asset,formal/InstitutionalAccessControlCommon.lean,44,structure,"structure Asset where
+  id : Nat
+  deriving DecidableEq, Repr",own meaning: Asset,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+asset,OverlapPrimitive.assetSupply,formal/JointPrimitiveEconomy.lean,30,def,"def assetSupply (supply : J → ℝ) (v : PrimitiveShock H J S) (j : J) : ℝ :=
+  supply j+∑ i, v.2.1 i j",own meaning: assetSupply,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+asset,OwnershipBasedFinancialIntermediation.totalAssets,formal/OwnershipBasedFinancialIntermediation.lean,175,def,def totalAssets (f : OwnershipFund) : ℝ := f.liquidReserve + f.illiquidAssets,own meaning: totalAssets,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+asset,OwnershipBasedFinancialIntermediation.postIssueAssets,formal/OwnershipBasedFinancialIntermediation.lean,184,def,def postIssueAssets (f : OwnershipFund) : ℝ := totalAssets f + f.newContribution,own meaning: postIssueAssets,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+asset,OwnershipBasedFinancialIntermediation.remainingAssets,formal/OwnershipBasedFinancialIntermediation.lean,203,def,noncomputable def remainingAssets (f : OwnershipFund) (u : ℝ) : ℝ := totalAssets f - redemptionPayment f u,own meaning: remainingAssets,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+asset,OwnershipBasedFinancialIntermediation.netAssetsAfterCosts,formal/OwnershipBasedFinancialIntermediation.lean,257,def,def netAssetsAfterCosts (f : OwnershipFund) (assets : ℝ) : ℝ := assets - totalCosts f,own meaning: netAssetsAfterCosts,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+asset,OwnershipBasedFinancialIntermediation.expectedAssets,formal/OwnershipBasedFinancialIntermediation.lean,275,def,"def expectedAssets (f : OwnershipFund) : ℝ := f.lowProb * f.lowAssetValue
+    + (1 - f.lowProb) * f.highAssetValue",own meaning: expectedAssets,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+asset,ProductiveAssetOntology.AssetLedger,formal/ProductiveAssetOntology.lean,42,structure,"structure AssetLedger where
+  /-- plant and machinery stock. -/
+  plantStock : ℝ
+  /-- inventory stock. -/
+  inventoryStock : ℝ
+  /-- infrastructure stock. -/
+  infrastructureStock : ℝ
+  /-- natural-resource stock. -/
+  naturalStock : ℝ
+  /-- intangible capability stock. -/
+  intangibleStock : ℝ
+  /-- stock due for retirement. -/
+  retirementDue : ℝ",own meaning: AssetLedger,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+asset,ProductiveAssetOntology.totalAssetStock,formal/ProductiveAssetOntology.lean,57,def,"def totalAssetStock (a : AssetLedger) : ℝ :=
+  a.plantStock + a.inventoryStock + a.infrastructureStock + a.naturalStock + a.intangibleStock",own meaning: totalAssetStock,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+asset,ProductiveAssetOntology.assetSlack,formal/ProductiveAssetOntology.lean,61,def,"def assetSlack (a : AssetLedger) : ℝ :=
+  totalAssetStock a - a.retirementDue",own meaning: assetSlack,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+asset,ProductiveAssetOntology.AssetKind,formal/ProductiveAssetOntology.lean,110,inductive,"inductive AssetKind where
+  | productivePlant
+  | inventory
+  | infrastructure
+  | naturalResource
+  | intangibleCapability",own meaning: AssetKind,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+asset,MaterialPower.MaterialAsset,formal/ProductivePower1969.lean,122,inductive,"inductive MaterialAsset where
+  | machinery
+  | land
+  | computeCluster
+  | energySupply
+  | transportNetwork
+  | marketPlatform
+  deriving DecidableEq, Repr",own meaning: MaterialAsset,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+asset,StateContingentOwnershipContracts.assetPayoff,formal/StateContingentOwnershipContracts.lean,244,def,"noncomputable def assetPayoff (c : OwnershipContract) (a : ℝ) : ℝ :=
+  c.ownershipShare * a",share times amount,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+asset,InstitutionalAccessControl.herdAssetClaim,formal/VerifiableClaimSemantics1881.lean,77,def,"def herdAssetClaim : VerifiableClaim :=
+  ⟨18811, ClaimSubject.asset herd, ClaimPredicate.ownsQuantity, 12, 4⟩",own meaning: herdAssetClaim,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+asset,WorkerCapital.assets,formal/WorkerCapital.lean,70,def,noncomputable def assets (ℓ k0 : ℝ) (t : ℕ) : ℝ := R α Y K t * kpath α β Y K k0 t + wage α Y ℓ t,own meaning: assets,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+contestability,CanonicalBridge1804.ContestCondition,formal/CanonicalBridge1804.lean,107,def,"def ContestCondition : Prop :=
+  ∀ i, z.x i ≤ 1 - par.floorRule",no share above one less floor,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+contestability,ContestabilityKernel.contestedError,formal/ContestabilityKernel.lean,53,def,"def contestedError (errorValue : ℝ) (appealEffect : ℝ) : ℝ :=
+  errorValue * appealEffect",error times appeal factor,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+contestability,ContestabilityKernel.contestGain,formal/ContestabilityKernel.lean,56,def,"def contestGain (errorValue : ℝ) (appealEffect : ℝ) : ℝ :=
+  errorValue - contestedError errorValue appealEffect",error less contested error,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+contestability,InstitutionalAccessControl.contestableConfig,formal/InstitutionalConfigurationDynamics1877.lean,69,def,"def contestableConfig : InstitutionConfig := ⟨0, 80, true⟩",own meaning: contestableConfig,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+contestability,InstitutionalAccessControl.InContestableBasin,formal/InstitutionalStabilityAndBasins1879.lean,61,def,"def InContestableBasin (c : InstitutionConfig) : Prop :=
+  c.vetoActive = true ∧ c.captureBoost ≤ captureMargin ∧
+    65 ≤ c.budget",own meaning: InContestableBasin,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+contestability,LedgerContestability.contestDoorOfSettlement,formal/LedgerContestability.lean,90,def,"def contestDoorOfSettlement {Pp : Type*} (ob : EscPrimitives.Obligation Pp) : ℕ :=
+  (EscPrimitives.settle ob).amount",own meaning: contestDoorOfSettlement,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+contestability,RecognitionErrorAndContestation.contestedError,formal/RecognitionErrorAndContestation.lean,62,abbrev,"abbrev contestedError (errorValue factor : ℝ) : ℝ :=
+  ContestabilityKernel.contestedError errorValue factor",error times appeal factor,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+contestability,RecognitionErrorAndContestation.contestGain,formal/RecognitionErrorAndContestation.lean,66,abbrev,"abbrev contestGain (errorValue factor : ℝ) : ℝ :=
+  ContestabilityKernel.contestGain errorValue factor",error less contested error,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+contestability,RestatedCanonicalSemantics1802.CapacityEntryContestability,formal/RestatedCanonicalSemantics1802.lean,141,structure,"structure CapacityEntryContestability (par : Primitives I J)
+    (z : JointState I G J) : Prop where
+  sector_sum : ∑ j, z.sector j = z.K
+  entry : ∀ j, z.active j = true
+    ↔ par.entryCost j ≤ z.ph * par.sectorTech j
+  capacity_cs : ∀ j, 0 < z.sector j ↔ z.active j = true
+  contestability : ∀ i, z.x i ≤ 1 - z.floor",entry and capacity with no share above floor,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+contestability,RestatedCanonicalSemantics1802.UniformContestability,formal/RestatedCanonicalSemantics1802.lean,151,def,"def UniformContestability (phi rho lam : ℝ) (n : ℕ) : Prop :=
+  0 < rho ∧ lam < 1 ∧ 2 ≤ n ∧
+    phi ≤ rho * (1 - lam) * (1 - 1 / (n : ℝ)) / (1 + rho)",own meaning: UniformContestability,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+ownership,BenchmarkEconomicModels.ownershipPayoff,formal/BenchmarkEconomicModels.lean,195,def,"def ownershipPayoff (share Y : ℝ) : ℝ :=
+  share * Y",share times amount,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+ownership,Controls.zeroInitialOwnership,formal/CRRAOwnershipLimit.lean,193,def,def zeroInitialOwnership (i : Fin 2) (_ : Fin 2) : ℝ := if i = 0 then 0 else 1/2,own meaning: zeroInitialOwnership,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+ownership,Controls.sampleOwnership,formal/CRRAPositiveOwnershipExistence.lean,200,def,def sampleOwnership (i : Fin 2) (_ : Fin 2) : ℝ := if i = 0 then 9/20 else 1/20,own meaning: sampleOwnership,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+ownership,Controls.nearZeroOwnership,formal/CRRAUniformEquilibriumBounds.lean,177,def,"def nearZeroOwnership (t : ℝ) (i : Fin 2) (_ : Fin 2) : ℝ :=
+  if i = 0 then t else 1/2 - t",own meaning: nearZeroOwnership,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+ownership,CanonicalEconomicState.ownership,formal/CanonicalEconomicState.lean,209,def,def ownership (s : State I P J) : I → ℝ := s.x,own meaning: ownership,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+ownership,CanonicalJointTuple.ownershipWeight,formal/CanonicalJointTuple.lean,354,def,"noncomputable def ownershipWeight {I : Type*} [Fintype I]
+    (s y : I → ℝ) : I → ℝ :=
+  fun i => s i * y i / ∑ j, s j * y j",own meaning: ownershipWeight,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+ownership,CycleHandoff.handoffOwnership,formal/CycleHandoff.lean,81,def,def handoffOwnership (a : I → ℝ) : I → Unit → ℝ := fun i _ => a i,own meaning: handoffOwnership,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+ownership,DebtIndependentMacroeconomicStabilisation.ownershipPayment,formal/DebtIndependentMacroeconomicStabilisation.lean,278,def,"def ownershipPayment (c : StabilisationSystem) : ℝ :=
+  c.ownershipShare * c.ownershipReceipts",own meaning: ownershipPayment,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+ownership,DebtIndependentMonetaryEquilibrium.ownershipShare,formal/DebtIndependentMonetaryEquilibrium.lean,223,def,"noncomputable def ownershipShare (e : MonetaryEconomy) : ℝ :=
+  (1 + e.ownershipReturn) * e.investmentNeed / e.expectedPayoff",own meaning: ownershipShare,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+ownership,DebtIndependentMonetaryEquilibrium.ownershipPayoff,formal/DebtIndependentMonetaryEquilibrium.lean,246,def,noncomputable def ownershipPayoff (θ : ℝ) (Y : ℝ) : ℝ := θ * Y,share times amount,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+ownership,DemographyAndMigration.ownershipPerCapita,formal/DemographyAndMigration.lean,258,def,"noncomputable def ownershipPerCapita (totalShares : ℝ) (population : ℝ) : ℝ :=
+  totalShares / population",own meaning: ownershipPerCapita,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+ownership,EndogenousLoopClosure.OwnershipLaw,formal/EndogenousLoopClosure.lean,497,def,"def OwnershipLaw (P : CanonicalPrimitives I κ J) (path : ℕ → LoopState I κ J) :
+    Prop :=
+  ((∀ i j, P.β i = P.β j) → ∀ t, (path t).econ.x = P.x0) ∧
+  ∀ i, (∀ j, j ≠ i → P.β j < P.β i) →
+    Tendsto (fun t => (path t).econ.x i) atTop (𝓝 1) ∧
+    ∀ j, j ≠ i → Tendsto (fun t => (path t).econ.x j) atTop (𝓝 0)",own meaning: OwnershipLaw,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+ownership,OwnershipEconomy,formal/IntegratedOwnershipEconomy.lean,488,structure,"structure OwnershipEconomy (I J F D G : Type*) [Fintype I] [Fintype J] [Fintype F]
+    [Fintype D] [Fintype G] [DecidableEq D] where
+  /-- Formation / funding date. -/
+  d₀ : D
+  /-- Household utility over dated consumption bundles. -/
+  U : I → (D × G → ℝ) → ℝ
+  U_cont : ∀ i, Continuous (U i)
+  U_qc : ∀ i, QuasiconcaveOn ℝ Set.univ (U i)
+  /-- Household physical endowments. -/
+  ω : I → D × G → ℝ
+  ω_pos : ∀ i s, 0 < ω i s
+  /-- Initial founding ownership of enterprises at date `d₀`. -/
+  θ₀ : I → J → ℝ
+  θ₀_pos : ∀ i j, 0 < θ₀ i j
+  θ₀_sum : ∀ j, ∑ i, θ₀ i j = 1
+  /-- Enterprise production sets. -/
+  Y : J → Set (D × G → ℝ)
+  Y_compact : ∀ j, IsCompact (Y j)
+  Y_convex : ∀ j, Convex ℝ (Y j)
+  Y_zero : ∀ j, (0 : D × G → ℝ) ∈ Y j
+  /-- Bound on enterprise date-`d₀` capital calls, funded by initial owners' endowments. -/
+  c₀ : J → G → ℝ
+  Y_call₀ : ∀ j, ∀ y ∈ Y j, ∀ g, -c₀ j g ≤ y (d₀, g)
+  funded₀ : ∀ i g, ∑ j, θ₀ i j * c₀ j g < ω i (d₀, g)
+  /-- Operating-date shutdown / non-negativity: unprofitable date-`d` operations can be shut down. -/
+  Y_op : ∀ j, ∀ y ∈ Y j, ∀ d, d ≠ d₀ →
+    ∃ y' ∈ Y j, (∀ d', d' ≠ d → block y' d' = block y d') ∧ (∀ g, 0 ≤ y' (d, g))
+  /-- Unit asset scale of each fund. -/
+  K : F → ℝ
+  K_pos : ∀ f, 0 < K f
+  /-- Evidence false-claim acceptance curve `αe f σ` and honest-claim rejection curve `βe f σ`. -/
+  αe : F → ℝ → ℝ
+  βe : F → ℝ → ℝ
+  αe_cont : ∀ f, Continuous (αe f)
+  βe_cont : ∀ f, Continuous (βe f)
+  αe_cvx : ∀ f, ConvexOn ℝ (Set.Icc 0 1) (αe f)
+  βe_cvx : ∀ f, ConvexOn ℝ (Set.Icc 0 1) (βe f)
+  αe_bounds : ∀ f, ∀ σ ∈ Set.Icc (0 : ℝ) 1, 0 ≤ αe f σ ∧ αe f σ ≤ 1
+  βe_bounds : ∀ f, ∀ σ ∈ Set.Icc (0 : ℝ) 1, 0 ≤ βe f σ ∧ βe f σ ≤ 1
+  /-- Real honest claim, false claim, and claimant stake baskets per unit of fund `f`. -/
+  Lhon : F → D → G → ℝ
+  Lfal : F → D → G → ℝ
+  Kstk : F → D → G → ℝ
+  Lhon_nonneg : ∀ f d g, 0 ≤ Lhon f d g
+  Lfal_nonneg : ∀ f d g, 0 ≤ Lfal f d g
+  Kstk_nonneg : ∀ f d g, 0 ≤ Kstk f d g
+  /-- The strictest test `σ = 1` strictly deters false claims in every good at every later date. -/
+  ic_strict : ∀ f d, d ≠ d₀ → ∀ g, αe f 1 * (Lfal f d g + Kstk f d g) < Kstk f d g
+  /-- Each fund's unit scale strictly exceeds its worst-case claim baskets across later dates. -/
+  cap_covers : ∀ f,
+    ∑ d ∈ Finset.univ.filter (· ≠ d₀), ∑ g, (Lhon f d g + Lfal f d g) < K f
+  /-- Claim incidence across households at each date. -/
+  γ : I → F → D → ℝ
+  γ_nonneg : ∀ i f d, 0 ≤ γ i f d
+  γ_sum : ∀ f d, ∑ i, γ i f d = 1
+  /-- Auxiliary bounds used in the bounded fixed-point step, removed in the main theorem. -/
+  M : ℝ
+  M_nonneg : 0 ≤ M
+  Mh : ℝ
+  Mh_nonneg : 0 ≤ Mh",own meaning: OwnershipEconomy,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+ownership,JointEquilibriumTuple.ownershipCoord,formal/JointEquilibriumTuple.lean,98,def,"def ownershipCoord (t : Tuple I P J) : I → ℝ :=
+  CanonicalEconomicState.ownership t.state",own meaning: ownershipCoord,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+ownership,NonEmploymentHouseholdEquilibrium.ownershipWealth,formal/NonEmploymentHouseholdEquilibrium.lean,65,def,def ownershipWealth (share profit : ℝ) : ℝ := share * profit,share times amount,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+ownership,OwnershipBasedFinancialIntermediation.OwnershipFund,formal/OwnershipBasedFinancialIntermediation.lean,151,structure,"structure OwnershipFund where
+  liquidReserve : ℝ
+  illiquidAssets : ℝ
+  unitsOutstanding : ℝ
+  holdingUnits : ℝ
+  newContribution : ℝ
+  projectCount : ℝ
+  projectVariance : ℝ
+  correlation : ℝ
+  commonLossPerProject : ℝ
+  protectionBuffer : ℝ
+  redemptionDemand : ℝ
+  fireSalePrice : ℝ
+  managementFee : ℝ
+  operatingCost : ℝ
+  seniorClaim : ℝ
+  juniorClaim : ℝ
+  unitClaim : ℝ
+  fixedClaim : ℝ
+  lowAssetValue : ℝ
+  highAssetValue : ℝ
+  lowProb : ℝ",own meaning: OwnershipFund,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+ownership,OwnershipCapstone.OwnershipAssumptions,formal/OwnershipCapstone.lean,130,structure,"structure OwnershipAssumptions where
+  par : ComputeEquilibriumParams I κ J
+  con : ComputeConstitutionalAmendments.Constitution
+  valid : ParamsValid par
+  identification : par.κ = OwnershipShareMap.weightsOf par
+  patience_pos : ∀ i, 0 < par.βi i
+  lo_nonneg : 0 ≤ con.lo
+  lo_le_one : con.lo ≤ 1
+  two_holders : ∃ i j : I, i ≠ j
+  x0 : I → ℝ
+  x0_simplex : VotedOwnership.Simplex x0",own meaning: OwnershipAssumptions,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+ownership,OwnershipCommonShock.ownershipLoss,formal/OwnershipCommonShock.lean,51,def,def ownershipLoss (share : ℝ) (shock : ℝ) : ℝ := share * shock,share times amount,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+ownership,OwnershipDebtCapstone.OwnershipDebtAssumptions,formal/OwnershipDebtCapstone.lean,117,structure,"structure OwnershipDebtAssumptions where
+  terms : DebtRegimeEquilibrium.DebtTerms
+  terms_valid : DebtRegimeEquilibrium.DebtTermsValid terms
+  own : ℝ
+  pledgeability : ℝ
+  land : ℝ
+  sought : ℝ
+  subscribed : ℝ
+  equity : ℝ
+  face : ℝ
+  loss : ℝ
+  land_pos : 0 < land
+  sought_pos : 0 < sought
+  low_pledgeability :
+    R0DominanceConditions.LowPledgeability own pledgeability
+      land sought
+  subscription_covers : sought ≤ own + subscribed
+  equity_pos : 0 < equity
+  face_pos : 0 < face
+  loss_pos : 0 < loss
+  loss_lt : loss < equity + face
+  audit_price : ℝ
+  audit_rate : ℝ
+  audit_penalty : ℝ
+  audit_penalty_pos : 0 < audit_penalty
+  audit_bound_met :
+    EvidenceLayerLink.auditBound audit_price audit_penalty
+      ≤ audit_rate",own meaning: OwnershipDebtAssumptions,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+ownership,MaterialPower.OwnershipClaim,formal/OwnershipPower1970.lean,47,structure,"structure OwnershipClaim where
+  holder : Institution
+  asset : MaterialAsset
+  residualShare : Nat
+  incomeShare : Nat
+  controlShare : Nat
+  deriving DecidableEq, Repr",own meaning: OwnershipClaim,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+ownership,Stage1954.OwnershipProof,formal/PrivateOwnershipProof1954.lean,97,structure,"structure OwnershipProof where
+  credential : Stage1953.AssetCredential
+  portfolio : List Holding
+  asset : Nat
+  threshold : Nat
+  now : Nat",own meaning: OwnershipProof,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+ownership,Stage1954.ownershipCredOf,formal/PrivateOwnershipProof1954.lean,146,def,"def ownershipCredOf (pr : OwnershipProof) :
+    PrivateEligibility.Credential :=
+  ⟨pr.asset, pr.credential.evidence.issuer, 11, 2,
+   PrivateEligibility.publicKeyOf 42,
+   [(PrivateEligibility.Attr.asset,
+      shareOf pr.portfolio pr.asset),
+    (PrivateEligibility.Attr.govId, 999111)]⟩",own meaning: ownershipCredOf,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+ownership,ProductiveOwnershipEconomy,formal/ProductiveOwnershipEconomy.lean,78,structure,"structure ProductiveOwnershipEconomy (I : Type*) [Fintype I] where
+  /-- Mass of each household type. -/
+  μ : I → ℝ
+  /-- Leisure weight of each type. -/
+  φ : I → ℝ
+  /-- Non-labour income used in the hours decision. -/
+  m : I → ℝ
+  /-- Saving fraction of each type. -/
+  κ : I → ℝ
+  /-- A type that lives on wages alone. -/
+  i0 : I
+  /-- Total factor productivity. -/
+  A : ℝ
+  /-- Capital share. -/
+  α : ℝ
+  /-- Depreciation. -/
+  δ : ℝ
+  /-- Aggregate saving share. -/
+  s : ℝ
+  /-- Fraction of new units sold for money. -/
+  lam : ℝ
+  /-- Growth rate of labour-augmenting technology. -/
+  g : ℝ
+  /-- Initial capital. -/
+  K0 : ℝ
+  /-- Initial ownership split. -/
+  x0 : I → ℝ",own meaning: ProductiveOwnershipEconomy,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+ownership,ProductiveOwnershipMatrix.OwnershipMatrixLedger,formal/ProductiveOwnershipMatrix.lean,42,structure,"structure OwnershipMatrixLedger where
+  /-- owner one, asset one share. -/
+  ownerOneAssetOne : ℝ
+  /-- owner one, asset two share. -/
+  ownerOneAssetTwo : ℝ
+  /-- owner two, asset one share. -/
+  ownerTwoAssetOne : ℝ
+  /-- owner two, asset two share. -/
+  ownerTwoAssetTwo : ℝ
+  /-- unissued share. -/
+  unissuedShare : ℝ
+  /-- claims due on matrix. -/
+  claimsDue : ℝ",own meaning: OwnershipMatrixLedger,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+ownership,RegimeComparisonKernel.ownershipAdvantage,formal/RegimeComparisonKernel.lean,62,def,"def ownershipAdvantage (r : RegimeMargins) : ℝ :=
+  r.ownershipMargin - r.debtMargin",own meaning: ownershipAdvantage,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+ownership,StateContingentOwnershipContracts.OwnershipContract,formal/StateContingentOwnershipContracts.lean,191,structure,"structure OwnershipContract where
+  lowRevenue : ℝ
+  highRevenue : ℝ
+  lowProb : ℝ
+  capital : ℝ
+  ownershipShare : ℝ
+  revenueShare : ℝ
+  profitShare : ℝ
+  operatingCost : ℝ
+  fixedClaim : ℝ
+  capClaim : ℝ
+  reserve : ℝ
+  blendWeight : ℝ
+  lowAssetValue : ℝ
+  highAssetValue : ℝ",own meaning: OwnershipContract,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+ownership,StateContingentOwnershipContracts.ownershipPayoff,formal/StateContingentOwnershipContracts.lean,218,def,"noncomputable def ownershipPayoff (c : OwnershipContract) (x : ℝ) : ℝ :=
+  c.ownershipShare * x",share times amount,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+ownership,StateContingentOwnershipContracts.expectedOwnershipPayoff,formal/StateContingentOwnershipContracts.lean,280,def,"noncomputable def expectedOwnershipPayoff (c : OwnershipContract) : ℝ :=
+  c.lowProb * ownershipPayoff c c.lowRevenue
+    + (1 - c.lowProb) * ownershipPayoff c c.highRevenue",expected share times amount,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+saving,AgencyUpstream.upstreamSaving,formal/AgencyUpstream.lean,48,def,def upstreamSaving (cost loss n : ℝ) : ℝ := n * loss - cost,own meaning: upstreamSaving,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+saving,CRRAComputeHouseholds.savingShare,formal/CRRAComputeHouseholds.lean,118,def,def savingShare (σ β R : ℝ) : ℝ := (β * R ^ (1 - σ)) ^ (1 / σ),CRRA saving share formula,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+saving,ComparativeStaticsAndSensitivity.savingShareOf,formal/ComparativeStaticsAndSensitivity.lean,202,def,"noncomputable def savingShareOf (sigma beta R : ℝ) : ℝ :=
+  CRRAComputeHouseholds.savingShare sigma beta R",CRRA saving share formula,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+saving,SavingProps,formal/CompleteLoopSavingWorkers.lean,778,def,"def SavingProps (P : CanonicalPrimitives I κ J) (ℓ : I → ℝ) (lam : ℕ → ℝ) : Prop :=
+    Kw P ℓ lam 0 = P.K0 ∧ (∀ j, Fj P ℓ lam j 0 = P.x0 j * P.K0) ∧
+    ∀ t,
+      0 < Kw P ℓ lam t ∧
+      ∑ j, Fj P ℓ lam j t = Kw P ℓ lam t ∧
+      (∀ j, cj P ℓ lam j t + Fj P ℓ lam j (t + 1)
+        = Rw P ℓ lam t * Fj P ℓ lam j t + ℓ j * Ww P ℓ lam t) ∧
+      (∀ j, cj P ℓ lam j t = (1 - P.β j) * (th P ℓ lam j t * Om P ℓ lam t)) ∧
+      (∀ j, th P ℓ lam j (t + 1) * Om P ℓ lam (t + 1)
+        = P.β j * Rw P ℓ lam (t + 1) * (th P ℓ lam j t * Om P ℓ lam t)) ∧
+      (Hw P ℓ lam t = Ww P ℓ lam t + Hw P ℓ lam (t + 1) / Rw P ℓ lam (t + 1) ∧
+        0 ≤ Hw P ℓ lam t) ∧
+      (∀ j T (c F : ℕ → ℝ), F 0 = P.x0 j * P.K0 → (∀ s, 0 ≤ F s) → (∀ s, s < T → 0 < c s) →
+        (∀ s, s < T → c s + F (s + 1) = Rw P ℓ lam s * F s + ℓ j * Ww P ℓ lam s) →
+        util (P.β j) c T ≤ util (P.β j) (cj P ℓ lam j) T + P.β j ^ T / (1 - P.β j)) ∧
+      ((∑ j, cj P ℓ lam j t) + Kw P ℓ lam (t + 1) + lam t * outR P (Kw P ℓ lam t)
+          + (clearPC P (Kw P ℓ lam t)).1 * (clearPC P (Kw P ℓ lam t)).2
+        = outR P (Kw P ℓ lam t)) ∧
+      (CompleteLoopHouseholds.PatientLabour P ℓ → Monotone lam → ∀ j, 0 ≤ Fj P ℓ lam j t)",own meaning: SavingProps,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+saving,SavingChain,formal/CompleteLoopSavingWorkers.lean,840,def,"def SavingChain (P : CanonicalPrimitives I κ J) (ℓ : I → ℝ) (u : ℝ) (x0 : InstitutionalState)
+    (d : ℕ → Disturbance) (t : ℕ) : Prop :=
+      -- Events, Evidence, Recognition
+      instPath x0 d (t + 1) = successorState (instPath x0 d t)
+        (maintenanceAction (instPath x0 d t)) (d t) ∧
+      KEvidence (instPath x0 d t) ∧
+      ((instPath x0 d t).spec = x0.spec ∧
+        InteroperableUnder (instPath x0 d t).standard (instPath x0 d t).spec
+          (instPath x0 d t).financingSpec) ∧
+      -- Contracts: the levy escrowed by ownership share
+      (∑ j, Fj P ℓ (lamI u x0 d) j t / Kw P ℓ (lamI u x0 d) t
+          * (lamI u x0 d t * outR P (Kw P ℓ (lamI u x0 d) t))
+        = lamI u x0 d t * outR P (Kw P ℓ (lamI u x0 d) t)) ∧
+      -- Financing: the levy is the share `u` of output times the funding
+      (lamI u x0 d t * outR P (Kw P ℓ (lamI u x0 d) t)
+        = u * outR P (Kw P ℓ (lamI u x0 d) t)
+          * ((4 * adminCost (instPath x0 d t) : ℕ) : ℝ)) ∧
+      -- Production: compute clears at the market price and is paid its share;
+      -- the rent is positive exactly when capacity binds
+      (ClearsAt P (Kw P ℓ (lamI u x0 d) t) (clearPC P (Kw P ℓ (lamI u x0 d) t)).1
+          (clearPC P (Kw P ℓ (lamI u x0 d) t)).2 ∧
+        (clearPC P (Kw P ℓ (lamI u x0 d) t)).1 * (clearPC P (Kw P ℓ (lamI u x0 d) t)).2
+          = P.γ * outR P (Kw P ℓ (lamI u x0 d) t) ∧
+        0 ≤ rent P (Kw P ℓ (lamI u x0 d) t) ∧
+        (0 < rent P (Kw P ℓ (lamI u x0 d) t) ↔ ¬ computeAt P (Kw P ℓ (lamI u x0 d) t) ≤ capTot P)) ∧
+      -- Household income: positive net wages; Saving: every budget and the optimal plan
+      0 < Ww P ℓ (lamI u x0 d) t ∧
+      (∀ j, cj P ℓ (lamI u x0 d) j t + Fj P ℓ (lamI u x0 d) j (t + 1)
+        = Rw P ℓ (lamI u x0 d) t * Fj P ℓ (lamI u x0 d) j t + ℓ j * Ww P ℓ (lamI u x0 d) t) ∧
+      (∀ j T (c F : ℕ → ℝ), F 0 = P.x0 j * P.K0 → (∀ s, 0 ≤ F s) → (∀ s, s < T → 0 < c s) →
+        (∀ s, s < T → c s + F (s + 1)
+          = Rw P ℓ (lamI u x0 d) s * F s + ℓ j * Ww P ℓ (lamI u x0 d) s) →
+        util (P.β j) c T ≤ util (P.β j) (cj P ℓ (lamI u x0 d) j) T + P.β j ^ T / (1 - P.β j)) ∧
+      -- Ownership and Governance: claims clear, never negative
+      (∑ j, Fj P ℓ (lamI u x0 d) j t = Kw P ℓ (lamI u x0 d) t ∧
+        ∀ j, 0 ≤ Fj P ℓ (lamI u x0 d) j t) ∧
+      -- the institution
+      (InstitutionalViability (instPath x0 d t) ∧
+        instPath x0 d t ∈ OWRV.RecursiveViability.Kern institutionalSys) ∧
+      -- Settlement: goods balance
+      ((∑ j, cj P ℓ (lamI u x0 d) j t) + Kw P ℓ (lamI u x0 d) (t + 1)
+          + lamI u x0 d t * outR P (Kw P ℓ (lamI u x0 d) t)
+          + (clearPC P (Kw P ℓ (lamI u x0 d) t)).1 * (clearPC P (Kw P ℓ (lamI u x0 d) t)).2
+        = outR P (Kw P ℓ (lamI u x0 d) t))",own meaning: SavingChain,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+saving,Connect1811_1812.savingCD,formal/Connect1811_1812.lean,200,def,"noncomputable def savingCD (i : I) : ℝ :=
+  saveRate p.base i * disposableCD p g t z i",save rate times income,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+saving,Connect1811_1812.aggregateSavingCD,formal/Connect1811_1812.lean,206,def,"noncomputable def aggregateSavingCD : ℝ :=
+  ∑ i, savingCD p g t z i",sum of household saving,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+saving,ConstructiveDatedEconomy1803.savingAmount,formal/ConstructiveDatedEconomy1803.lean,67,def,noncomputable def savingAmount (i : I) : ℝ := saveRate par i * income par t z i,save rate times income,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+saving,ConstructiveDatedEconomy1803.aggregateSaving,formal/ConstructiveDatedEconomy1803.lean,68,def,"noncomputable def aggregateSaving : ℝ := ∑ i, savingAmount par t z i",sum of household saving,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+saving,DatedJointExistence.StrongSavingLeg,formal/DatedJointExistence.lean,622,def,"def StrongSavingLeg (par : Primitives I κ J)
+    (z : JointState I κ J) : Prop :=
+  sOf par z.K z.x = ∑ i, par.β i * z.x i",own meaning: StrongSavingLeg,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+saving,DatedJointExistence.FocSavingLeg,formal/DatedJointExistence.lean,628,def,"def FocSavingLeg (par : Primitives I κ J)
+    (z : JointState I κ J) : Prop :=
+  sOf par z.K z.x = ∑ i, z.kappa i * z.x i",own meaning: FocSavingLeg,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+saving,EndToEndEconomicCaseStudy.savingRate,formal/EndToEndEconomicCaseStudy.lean,198,def,"noncomputable def savingRate (e : CaseEconomy) : ℝ :=
+  e.saving / e.output",own meaning: savingRate,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+saving,EndogenousDateConsistency.savingsAt,formal/EndogenousDateConsistency.lean,222,def,"def savingsAt (par : ComputeEquilibriumParams I κ J)
+    (s : ESCBookBudgetDynamics.EndogenousState I P J)
+    (sel : DerivedSelection J) : ℝ :=
+  EndogenousIncomeExpenditureSaving.savingsAgg par s.toDynamicState
+    sel.L (computeQty par s sel.L) sel.D (goodsReturn par s sel.L)",own meaning: savingsAt,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+saving,EndogenousIncomeExpenditureSaving.marginalSavingRate,formal/EndogenousIncomeExpenditureSaving.lean,173,def,"noncomputable def marginalSavingRate (β R : ℝ) : ℝ :=
+  max 0 ((β * R - 1) / (R * (1 + β)))",own meaning: marginalSavingRate,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+saving,EndogenousIncomeExpenditureSaving.savingOf,formal/EndogenousIncomeExpenditureSaving.lean,178,def,"noncomputable def savingOf (par : ComputeEquilibriumParams I κ J)
+    (s : DynamicState I P) (L C D Rg : ℝ) (i : I) : ℝ :=
+  max 0 (NoBorrowingComputeEquilibrium.desiredSaving (par.βi i) Rg
+    (incomeOf par s L C D i) (incomeOf par s L C D i))",own meaning: savingOf,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+saving,EndogenousIncomeExpenditureSaving.savingsAgg,formal/EndogenousIncomeExpenditureSaving.lean,184,def,"noncomputable def savingsAgg (par : ComputeEquilibriumParams I κ J)
+    (s : DynamicState I P) (L C D Rg : ℝ) : ℝ :=
+  ∑ i, par.μ i * savingOf par s L C D Rg i",sum of household saving,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+saving,EndogenousLoopClosure.settledSaving,formal/EndogenousLoopClosure.lean,339,def,"def settledSaving (z : JointState I κ J) : ℝ := ∑ i, z.kappa i * z.m i",sum of household saving,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+saving,EndogenousLoopClosure.PayoutCoversSaving,formal/EndogenousLoopClosure.lean,451,def,"def PayoutCoversSaving (P : CanonicalPrimitives I κ J) : Prop :=
+  ∀ i, focKappa P i ≤ 1 - P.retainedRate",own meaning: PayoutCoversSaving,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+saving,EndogenousLoopGaps.SavingWithinInvestment,formal/EndogenousLoopGaps.lean,514,def,"def SavingWithinInvestment (P : CanonicalPrimitives I κ J) : Prop :=
+  ∀ i, 0 ≤ typeDraw P i",own meaning: SavingWithinInvestment,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+saving,GoodsIssuanceAccounting1800.aggregateSaving,formal/GoodsIssuanceAccounting1800.lean,33,def,"def aggregateSaving (z : CanonicalJointTuple.JointState I G J) : ℝ :=
+  ∑ i, z.kappaS i * (z.m i + z.w * z.hours i)",sum of household saving,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+saving,GovernmentPolicyConditioned1812.policySaving,formal/GovernmentPolicyConditioned1812.lean,96,def,"noncomputable def policySaving (i : I) : ℝ :=
+  saveRate par i * disposableIncome par t z g i",save rate times income,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+saving,HouseholdBestResponseCorrespondence.savingBR,formal/HouseholdBestResponseCorrespondence.lean,204,def,"def savingBR (σ β R : ℝ) : Set ℝ :=
+  {CRRAComputeHouseholds.savingShare σ β R}",singleton set of CRRA saving share,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+saving,HouseholdState.savingMass,formal/HouseholdState.lean,124,def,"def savingMass (E : Economy I) : ℝ := ∑ j, kappas E j * shares E j",sum of household saving,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+saving,HumanMachineTaskSubstitution.taskSaving,formal/HumanMachineTaskSubstitution.lean,98,def,"def taskSaving (humanCost machineCost : ℝ) : ℝ :=
+  max (humanCost - machineCost) 0",own meaning: taskSaving,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+saving,HumanMachineTaskSubstitution.totalSaving,formal/HumanMachineTaskSubstitution.lean,102,def,"def totalSaving {ι : Type*} (s : Finset ι)
+    (humanCost machineCost : ι → ℝ) : ℝ :=
+  ∑ i ∈ s, taskSaving (humanCost i) (machineCost i)",own meaning: totalSaving,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+saving,IntergenerationalSocialWelfare.savingsResidual,formal/IntergenerationalSocialWelfare.lean,251,def,"def savingsResidual (g : GenerationalSystem) : ℝ :=
+  g.saving - g.productiveInvestment - g.bequest",own meaning: savingsResidual,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+saving,Join1812PolicyOwnership.aggregatePolicySaving,formal/Join1812PolicyOwnership.lean,105,def,"noncomputable def aggregatePolicySaving : ℝ :=
+  ∑ i, policySaving par t z g i",sum of household saving,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+saving,KappaCompatibilityAudit.savingAmount,formal/KappaCompatibilityAudit.lean,194,def,"def savingAmount {I : Type*} (s y : I → ℝ) : I → ℝ :=
+  fun i => s i * y i",share times income by household,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+saving,KappaCompatibilityAudit.crraSavingRate,formal/KappaCompatibilityAudit.lean,289,def,"noncomputable def crraSavingRate (sigma beta R : ℝ) : ℝ :=
+  (beta * R ^ (1 - sigma)) ^ (1 / sigma)",CRRA saving share formula,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+saving,KappaCompatibilityAudit.constrainedSavingAmount,formal/KappaCompatibilityAudit.lean,294,def,"noncomputable def constrainedSavingAmount
+    (beta R W y : ℝ) : ℝ :=
+  max 0 ((beta * R * W - y) / (R * (1 + beta)))",desired saving floored at zero,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+saving,LifecycleHouseholdEconomy.savingAt,formal/LifecycleHouseholdEconomy.lean,296,def,"def savingAt (e : LifecycleHousehold) (c : ℕ → ℝ)
+    (t : ℕ) : ℝ :=
+  wealthPath e c t + incomeAt e t - c t",own meaning: savingAt,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+saving,LifecycleHouseholdEconomy.netSavingAt,formal/LifecycleHouseholdEconomy.lean,304,def,"def netSavingAt (e : LifecycleHousehold) (c : ℕ → ℝ)
+    (t : ℕ) : ℝ :=
+  incomeAt e t - c t",own meaning: netSavingAt,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+saving,NoBorrowingComputeEquilibrium.desiredSaving,formal/NoBorrowingComputeEquilibrium.lean,124,def,"noncomputable def desiredSaving (β R W y : ℝ) : ℝ :=
+  (β * R * W - y) / (R * (1 + β))",desired saving formula,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+saving,PaymentMediaAndSettlementEquilibrium.nettingSaving,formal/PaymentMediaAndSettlementEquilibrium.lean,235,def,noncomputable def nettingSaving (e : PaymentEconomy) : ℝ := e.nettingShare * e.paymentVolume,own meaning: nettingSaving,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+saving,RestatedCanonicalSemantics1802.savingAmount,formal/RestatedCanonicalSemantics1802.lean,40,def,"def savingAmount (z : JointState I G J) (i : I) : ℝ :=
+  saveRate z i * income z i",save rate times income,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+saving,RestatedCanonicalSemantics1802.aggregateSaving,formal/RestatedCanonicalSemantics1802.lean,44,def,"def aggregateSaving (z : JointState I G J) : ℝ :=
+  ∑ i, savingAmount z i",sum of household saving,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+saving,SubsystemSolutionsNeedNotCompose.zeroSaving,formal/SubsystemSolutionsNeedNotCompose.lean,216,def,def zeroSaving (_h : Unit) : ℝ := 0,own meaning: zeroSaving,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+saving,SwitchableUpkeepKernel.upkeepSaving,formal/SwitchableUpkeepKernel.lean,56,def,"def upkeepSaving (fixedUpkeep : ℝ) (base : ℝ) (rate : ℝ)
+    (usage : ℝ) : ℝ :=
+  fixedUpkeep - switchableUpkeep base rate usage",own meaning: upkeepSaving,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+saving,ViabilityTVCStrong1806.savingAmount,formal/ViabilityTVCStrong1806.lean,114,def,"noncomputable def savingAmount {I J : Type*} [Fintype I]
+    (par : Prim I J) (t : ℕ) (z : State I) (i : I) : ℝ :=
+  saveRate par i * income par t z i",save rate times income,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+saving,ViabilityTVCStrong1806.aggregateSaving,formal/ViabilityTVCStrong1806.lean,117,def,"noncomputable def aggregateSaving {I J : Type*} [Fintype I]
+    (par : Prim I J) (t : ℕ) (z : State I) : ℝ :=
+  ∑ i, savingAmount par t z i",sum of household saving,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+viability,CountervailingPower.PowerDistributionViabilityCapstone2024Headline,formal/CollectiveBargainingAndWorkerPower2025.lean,103,abbrev,"abbrev PowerDistributionViabilityCapstone2024Headline : Prop :=
+  aggregateOutput populationAfter =
+      aggregateOutput populationBefore ∧
+    aggregateOutput populationBefore = 100 ∧
+    PopulationViable populationBefore ∧
+    ¬ PopulationViable populationAfter ∧
+    FutureOption.invest ∈
+      Omega (wealthProfile ⟨2⟩ 40).determinants ∧
+    FutureOption.invest ∉
+      Omega (⟨20, 10, 10, 0, 10, 5⟩ : OptionDeterminants) ∧
+    FutureOption.wait ∉
+      Omega (⟨20, 10, 10, 0, 10, 5⟩ : OptionDeterminants) ∧
+    InstitutionalViability canonicalInstitutionalState ∧
+    (PowerDistribution.PowerConversionCapstone2008Headline ∧
+      PowerDistribution.PowerNetworkCapstone2016Headline)",own meaning: PowerDistributionViabilityCapstone2024Headline,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+viability,CompetitiveOwnershipFinanceEquilibrium.OwnViable,formal/CompetitiveOwnershipFinanceEquilibrium.lean,266,def,"def OwnViable (m : CompetitiveMarket) : Prop :=
+  m.outsideReturn ≤ netOwn m ∧
+  m.capitalNeed * (1 + m.outsideReturn) ≤ sharePayoff m m.ownershipShare",own meaning: OwnViable,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+viability,ComputeEquilibriumViability.viabilitySlack,formal/ComputeEquilibriumViability.lean,200,def,"def viabilitySlack (b : ComputeFirmBudgetPath.Budget) (t : ℕ) :
+    ℝ :=
+  min (b.cash0 + ∑ s ∈ Finset.range t, b.net s)
+    (b.cash0 + ∑ s ∈ Finset.range t, b.net s - b.reserve t)",own meaning: viabilitySlack,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+viability,ComputeEquilibriumViability.ViableEquilibrium,formal/ComputeEquilibriumViability.lean,219,def,"def ViableEquilibrium
+    (par : DynamicComputeEquilibriumState.ComputeEquilibriumParams
+      I κ J)
+    (tr : ComputeFeasibleStateInvariant.Truncation) (T : ℕ)
+    (Terminal :
+      DynamicComputeEquilibriumState.DynamicState I P → Prop)
+    (B : ℝ) : Prop :=
+  ∃ (eq : FiniteHorizonComputeEquilibriumExistence.FiniteHorizonEquilibrium (ι := ι) par tr T Terminal)
+      (inv : ℕ → ℝ),
+    (∀ t < T, (eq.state (t + 1)).Kc
+      = (1 - DynamicComputeEquilibriumState.outflowRate par)
+          * (eq.state t).Kc + inv t) ∧
+    ComputeProjectViabilityPath.Viable (eq.state 0).budget
+      (fun t => (eq.state t).Kc) inv (fun _ => par.δw)
+      (fun _ => par.δr) (fun _ => par.δo)
+      (fun t => ComputeMarketClearingMap.ClearingSelection par tr
+        (eq.ctx t) (eq.state t) (eq.price t)) B T",own meaning: ViableEquilibrium,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+viability,ComputeProjectViabilityPath.Viable,formal/ComputeProjectViabilityPath.lean,135,def,"def Viable (b : Budget) (Kc _I _δw _δr _δo : ℕ → ℝ) (Clearing : ℕ → Prop)
+    (B : ℝ) (T : ℕ) : Prop :=
+  (∀ t < T, Clearing t) ∧ (∀ t ≤ T, B ≤ Kc t) ∧ b.Solvent T ∧
+    ∀ t ≤ T, b.reserve t ≤ b.cash t",own meaning: Viable,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+viability,ComputeSystemViability.SystemViable,formal/ComputeSystemViability.lean,223,def,"def SystemViable {J : Type*} [Fintype J] (b : J → Budget)
+    (Kc I δw δr δo : ℕ → ℝ) (Clearing : ℕ → Prop) (B R : ℝ)
+    (T : ℕ) : Prop :=
+  Viable (sysBudget b R) Kc I δw δr δo Clearing B T",viable system budget,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+viability,ComputeSystemViability.ViabilityKernel,formal/ComputeSystemViability.lean,232,def,"def ViabilityKernel {S : Type*} (f : ℕ → ℝ) (B : ℝ) (T : ℕ) :
+    Set (SystemState S) :=
+  {x | B ≤ x.Kc ∧ 0 ≤ x.K
+    ∧ ∀ t ≤ T, 0 ≤ x.reserve + ∑ s ∈ Finset.range t, f s}",own meaning: ViabilityKernel,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+viability,EconomicallyAdmissibleDomain.KernelViable,formal/EconomicallyAdmissibleDomain.lean,378,def,"def KernelViable (B : ℝ) (T : ℕ)
+    (s : CanonicalEconomicState.State I P J) : Prop :=
+  (⟨s.Kc, s.K, s.stocks.reserve, ()⟩ :
+      ComputeSystemViability.SystemState Unit) ∈
+    ComputeSystemViability.ViabilityKernel (S := Unit)
+      s.budget.net B T",state in viability kernel,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+viability,EndogenousPriceDiscovery.nonviableQtyMarket,formal/EndogenousPriceDiscovery.lean,854,def,"noncomputable def nonviableQtyMarket : PriceMarket where
+  demandIntercept := 10
+  demandSlope := 1
+  supplyBase := -100
+  supplySlope := 1
+  adjustmentSpeed := 1 / 10
+  buyerValue := 50
+  sellerCost := 30
+  bid := 38
+  ask := 42
+  capacity := 70
+  wedge := 5",own meaning: nonviableQtyMarket,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+viability,EndogenousPriceDiscovery.nonviablePriceMarket,formal/EndogenousPriceDiscovery.lean,870,def,"noncomputable def nonviablePriceMarket : PriceMarket where
+  demandIntercept := 0
+  demandSlope := 1
+  supplyBase := 10
+  supplySlope := 1
+  adjustmentSpeed := 1 / 10
+  buyerValue := 50
+  sellerCost := 30
+  bid := 38
+  ask := 42
+  capacity := 70
+  wedge := 5",own meaning: nonviablePriceMarket,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+viability,FiniteHorizonEndogenousExistence.KernelViableForever,formal/FiniteHorizonEndogenousExistence.lean,186,def,"def KernelViableForever (par : ComputeEquilibriumParams I κ J)
+    (menu : GovernanceFeedbackAndAmendment.GovernanceMenu I)
+    (b : InvariantDomainAndTruncation.DomainBounds) :
+    Set (ESCBookBudgetDynamics.EndogenousState I P J) :=
+  {s | ∀ T : ℕ, s ∈ KernelAt par menu b T}",viable at every horizon,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+viability,PrivacyConstitution.PrivacyViable,formal/InstitutionalPrivacyViability1951.lean,49,def,"def PrivacyViable : Prop :=
+  InstitutionalViability canonicalInstitutionalState ∧
+    canonicalReceipt.disclosed = [] ∧
+    processingAllowed canonicalProofRequest
+      Purpose.ownershipRecognition = true ∧
+    coerciveDemand canonicalProofRequest = false ∧
+    ProofAppealValid canonicalGovernance recognitionGateSpec
+      canonicalProofAppeal ∧
+    auditSeparated canonicalGovernance verifierInst registry",own meaning: PrivacyViable,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+viability,InstitutionalAccessControl.InstitutionalViability,formal/InstitutionalViabilitySet1861.lean,160,def,"def InstitutionalViability (x : InstitutionalState) : Prop :=
+  KEvidence x ∧ KAuthority x ∧ KAppeal x ∧ KRevision x ∧ KAccess x",own meaning: InstitutionalViability,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+viability,Join1806To1810Path.Viable1803,formal/Join1806To1810Path.lean,160,def,"def Viable1803 (z : ConstructiveDatedEconomy1803.DatedState I) :
+    Prop :=
+  0 ≤ z.K ∧ 0 ≤ z.Kc ∧ (∀ i, 0 ≤ z.x i) ∧ ∑ i, z.x i = 1",nonnegative capital and simplex shares,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+viability,MacroeconomicViabilityAndResilience.ViableAt,formal/MacroeconomicViabilityAndResilience.lean,268,def,"def ViableAt (minimum : ℝ) (capital : ℝ) (reserve : ℝ) : Prop :=
+  minimum ≤ capital ∧ 0 ≤ reserve",own meaning: ViableAt,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+viability,PhysicalViabilityCharacterisation.ViabilityLedger,formal/PhysicalViabilityCharacterisation.lean,42,structure,"structure ViabilityLedger where
+  /-- physical buffer. -/
+  physicalBuffer : ℝ
+  /-- replacement buffer. -/
+  replacementBuffer : ℝ
+  /-- input buffer. -/
+  inputBuffer : ℝ
+  /-- energy buffer. -/
+  energyBuffer : ℝ
+  /-- maintenance buffer. -/
+  maintenanceBuffer : ℝ
+  /-- shock due. -/
+  shockDue : ℝ",own meaning: ViabilityLedger,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+viability,PhysicalViabilityCharacterisation.viabilityTotal,formal/PhysicalViabilityCharacterisation.lean,57,def,"def viabilityTotal (a : ViabilityLedger) : ℝ :=
+  a.physicalBuffer + a.replacementBuffer + a.inputBuffer + a.energyBuffer + a.maintenanceBuffer",own meaning: viabilityTotal,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+viability,PowerDistribution.PopulationViable,formal/PowerDistributionViabilityCapstone2024.lean,57,def,"def PopulationViable (ps : List ActorPowerProfile) : Prop :=
+  ∀ p ∈ ps, FutureOption.invest ∈ Omega p.determinants ∧
+    FutureOption.wait ∈ Omega p.determinants",own meaning: PopulationViable,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+viability,ProductiveFinanceTransitionPilots.viabilityMargin,formal/ProductiveFinanceTransitionPilots.lean,328,def,"def viabilityMargin (s : PilotDesign) : ℝ :=
+  differenceOf s.enrolledParticipants s.minimumViableParticipants",own meaning: viabilityMargin,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+viability,PowerEmpirical.ViableState2040,formal/RecursivePowerPoliticalEconomyCapstone2040.lean,83,def,"def ViableState2040 (s : RecursiveState2040) : Prop :=
+  0 < s.viability ∧ 0 < s.intergenerational",own meaning: ViableState2040,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+viability,UnifiedBoundaryAndFailureAtlas.ViabilityLeg,formal/UnifiedBoundaryAndFailureAtlas.lean,155,inductive,"inductive ViabilityLeg where
+  | physical : ViabilityLeg
+  | financial : ViabilityLeg
+  | institutional : ViabilityLeg
+  | coordination : ViabilityLeg
+deriving DecidableEq, Repr",own meaning: ViabilityLeg,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+viability,ViabilityAndDomainBounds.ViableBounds,formal/ViabilityAndDomainBounds.lean,654,def,"def ViableBounds
+    (par : DynamicComputeEquilibriumState.ComputeEquilibriumParams
+      I κ J)
+    (path : CanonicalPath par) (B : ℝ) (T : ℕ) : Prop :=
+  (∀ t : ℕ, t < T → path.clearing t) ∧
+  (∀ t : ℕ, t ≤ T → B ≤ path.capacity t) ∧
+  (∀ t : ℕ, t ≤ T → 0 ≤ path.cash t) ∧
+  ∀ t : ℕ, t ≤ T → path.reserve t ≤ path.cash t",own meaning: ViableBounds,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+viability,ViabilityAndDomainBounds.ViableBoundsForever,formal/ViabilityAndDomainBounds.lean,666,def,"def ViableBoundsForever
+    (par : DynamicComputeEquilibriumState.ComputeEquilibriumParams
+      I κ J)
+    (path : CanonicalPath par) (B : ℝ) : Prop :=
+  ∀ T : ℕ, ViableBounds par path B T",viable at every horizon,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+viability,ViabilityForever.ViableForever,formal/ViabilityForever.lean,131,def,"def ViableForever (b : ComputeFirmBudgetPath.Budget)
+    (Kc I δw δr δo : ℕ → ℝ) (Clearing : ℕ → Prop) (B : ℝ) : Prop :=
+  ∀ T, ComputeProjectViabilityPath.Viable b Kc I δw δr δo Clearing B T",viable at every horizon,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+viability,ViabilityForever.SystemViableForever,formal/ViabilityForever.lean,139,def,"def SystemViableForever {J : Type*} [Fintype J]
+    (b : J → ComputeFirmBudgetPath.Budget) (Kc I δw δr δo : ℕ → ℝ)
+    (Clearing : ℕ → Prop) (B R : ℝ) : Prop :=
+  ∀ T, ComputeSystemViability.SystemViable b Kc I δw δr δo Clearing
+    B R T",viable at every horizon,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+viability,ViabilityKernelTVC1796.ViableSet,formal/ViabilityKernelTVC1796.lean,33,def,"def ViableSet : Set (ℝ × (I → ℝ)) :=
+  {u | 0 < u.1 ∧ (∀ i, 0 < u.2 i) ∧ (∑ i, u.2 i) = 1}",own meaning: ViableSet,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+viability,ViabilityTVCStrong1806.Viable,formal/ViabilityTVCStrong1806.lean,188,def,"def Viable {I : Type*} [Fintype I] (z : State I) : Prop :=
+  0 ≤ z.K ∧ 0 ≤ z.Kc ∧ (∀ i, 0 ≤ z.x i) ∧ ∑ i, z.x i = 1",nonnegative capital and simplex shares,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
+viability,WholeDomainSuccessorClosure.SuccessorViabilityKernel,formal/WholeDomainSuccessorClosure.lean,218,def,"def SuccessorViabilityKernel (par : ComputeEquilibriumParams I κ J)
+    (menu : GovernanceFeedbackAndAmendment.GovernanceMenu I)
+    (b : InvariantDomainAndTruncation.DomainBounds) :
+    Set (ESCBookBudgetDynamics.EndogenousState I P J) :=
+  ⋃₀ {S | EndogenousFiniteHorizonExistence.GoodStates par menu b S}",own meaning: SuccessorViabilityKernel,"formal/*.lean and GEOverlap.lean at base 336f3cfd; def abbrev structure inductive class at line start, name contains term stem; theorem lemma instance excluded"
