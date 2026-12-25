@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 2036,
-  "audited_endpoints": 21914,
+  "module_count": 2037,
+  "audited_endpoints": 21925,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -45262,6 +45262,27 @@
         "CoreHits.hit_loop",
         "CoreHits.data_hit",
         "CoreHits.hit_witness"
+      ]
+    },
+    "CoreFirmLives": {
+      "stage": "CORE",
+      "title": "Firms that enter, leave and fail",
+      "source": "formal/CoreFirmLives.lean",
+      "source_sha256": "efb11d4327ef613277f89dbfd69daf8d1b7f1c8d2d08b5442fc76649953c2bce",
+      "audit_log": "evidence/axioms/CoreFirmLives.txt",
+      "audit_log_sha256": "a1077a9ce64ce6863526d0b2a71556c524ddd8eba94ea95650a99f0f10fefba2",
+      "audited_declarations": [
+        "CoreFirmLives.mk_scale",
+        "CoreFirmLives.firm_node",
+        "CoreFirmLives.firm_step",
+        "CoreFirmLives.better_firm_NEGATIVE",
+        "CoreFirmLives.fixed_cost_NEGATIVE",
+        "CoreFirmLives.least_size_NEGATIVE",
+        "CoreFirmLives.alone_NEGATIVE",
+        "CoreFirmLives.firm_loop",
+        "CoreFirmLives.separate_firms",
+        "CoreFirmLives.livesW",
+        "CoreFirmLives.lives_witness"
       ]
     }
   },
