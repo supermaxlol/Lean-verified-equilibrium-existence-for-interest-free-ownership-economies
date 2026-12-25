@@ -20,7 +20,9 @@ those NET incomes:
 
 Not claimed: the net vote composed with the menu, failure and shock features of 703 in one Lean statement (703's
 step is built on 702's `KStep`; replacing it by `NStep` is the same wrapping, done on paper).
-Status: PARTIAL. Integrated and compiled in the library. -/
+Status: PARTIAL. Integrated and compiled in the library. 
+**Composition correction.** `KStep` is related and NOT used in the proof in this file. Wording above saying this file composes or joins it should be read that way.
+-/
 noncomputable section
 open scoped BigOperators
 open scoped Classical

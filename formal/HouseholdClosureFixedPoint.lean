@@ -91,6 +91,8 @@ unconditional derivation of `s`, `κ_i`, `m_i` in the Stage 1024
 economy: the tuple, the identification, the distribution coordinate
 and the saving-share pin remain supplied or open exactly as tabled,
 and firm/issuance/price closure is Milestone 43.
+
+**Composition correction.** `kappa_pinned` is related and NOT used in the proof in this file. Wording above saying this file composes or joins it should be read that way.
 -/
 
 namespace HouseholdClosureFixedPoint

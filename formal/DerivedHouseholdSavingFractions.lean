@@ -103,6 +103,8 @@ positive scale as far as the successor shares can see. Removing
 the identification, dating the fractions, and closing the
 household block are Stages 1632--1636; Gate B inherits this
 residual exactly as tabled.
+
+**Composition correction.** `kappa_pinned` is related and NOT used in the proof in this file. Wording above saying this file composes or joins it should be read that way.
 -/
 
 namespace DerivedHouseholdSavingFractions

@@ -41,6 +41,8 @@ is proved in-model; real default settings in deployed wallets
 and gates, and retention defaults, are OPEN. Counts
 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL
 unchanged. Merged to main; not a tagged release.
+
+**Composition correction.** `necessaryAttrs`, `pairwiseId`, `crossInstitutionalPrivacyCapstone1920_PARTIAL` are related and NOT used in the proof in this file. Wording above saying this file composes or joins them should be read that way.
 -/
 
 namespace PrivacyConstitution

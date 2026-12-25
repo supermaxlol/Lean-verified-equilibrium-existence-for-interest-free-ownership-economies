@@ -38,6 +38,8 @@ cap proved in-model over stipulated stocks; proposal drafting,
 adoption politics and legitimacy of any resulting rule are
 OPEN (legitimacy OPEN since Stages 1819/1849). Counts 0/2/10
 unchanged. Merged to main; not a tagged release.
+
+**Composition correction.** `weight_wealth_invariant`, `convert_raises_weight` are related and NOT used in the proof in this file. Wording above saying this file composes or joins them should be read that way.
 -/
 
 namespace PowerConversion

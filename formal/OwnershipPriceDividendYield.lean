@@ -62,6 +62,8 @@ supplied infinite tuple `eq`, available only existentially in
 the imports. The bubble NEGATIVE is a different model and is
 not a strict NEGATIVE.
 
+
+**Composition correction.** `claim_price_fundamental` is related and NOT used in the proof in this file. Wording above saying this file composes or joins it should be read that way.
 -/
 
 namespace OwnershipPriceDividendYield

@@ -48,6 +48,8 @@ ownership/control distribution over the machinery.
 recursion are proved in-model; real gate wiring, transition
 magnitudes and legitimacy of criteria are OPEN.
 Counts 0/2/10 unchanged. Merged to main; not a tagged release.
+
+**Composition correction.** `no_universal_classification`, `OwnershipClaim` are related and NOT used in the proof in this file. Wording above saying this file composes or joins them should be read that way.
 -/
 
 namespace EpistemicPower

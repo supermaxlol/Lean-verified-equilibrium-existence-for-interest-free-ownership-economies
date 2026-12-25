@@ -42,6 +42,8 @@ imported here.
 
 **Not claimed.** No claim that spotlight weights are measured attention, or an empirical allocation claim. Witness numbers are stated
 numbers, not measurements.
+
+**Composition correction.** `unanimous_opt`, `state_dominance` are related and NOT used in the proof in this file. Wording above saying this file composes or joins them should be read that way.
 -/
 
 

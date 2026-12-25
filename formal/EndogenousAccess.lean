@@ -131,6 +131,8 @@ aggregate, or that safeguards work — that is Stage 1269.
 **Not claimed.** That auth-gating is how any real system weights
 votes, that the agenda is legitimate, or anything about a real
 economy.
+
+**Composition correction.** `exclusion_without_expropriation` is related and NOT used in the proof in this file. Wording above saying this file composes or joins it should be read that way.
 -/
 
 namespace EndogenousAccess

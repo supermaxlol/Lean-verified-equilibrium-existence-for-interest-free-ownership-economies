@@ -55,6 +55,8 @@ computation, and `kstar_d` at `δ = 0` is the no-depreciation stock.
 
 **Status: PARTIAL (BRIDGE). All-`δ` golden/share theory at supplied
 `δ`; endogenous depreciation remains open.**
+
+**Composition correction.** `general_depreciation_PARTIAL`, `full_depreciation_recovers_1130` are related and NOT used in the proof in this file. Wording above saying this file composes or joins them should be read that way.
 -/
 
 namespace GeneralDepreciation

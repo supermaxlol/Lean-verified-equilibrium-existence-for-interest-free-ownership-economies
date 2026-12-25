@@ -28,6 +28,8 @@ stage does.
 proved in-model; which purposes are legitimate for which
 institution in reality, and retention/reuse enforcement, are
 OPEN. Counts 0/2/10 unchanged. Merged to main; not a tagged release.
+
+**Composition correction.** `defaulted_minimum_disclosure` is related and NOT used in the proof in this file. Wording above saying this file composes or joins it should be read that way.
 -/
 
 namespace PrivacyConstitution

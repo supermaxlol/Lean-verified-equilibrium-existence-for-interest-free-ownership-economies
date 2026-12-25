@@ -24,6 +24,8 @@ models duplicate-use prevention.
 **Status: PARTIAL (conditional crypto).** Registry honesty,
 availability and who may write the spent set are OPEN governance
 questions. Counts 0/2/10 unchanged. Merged to main; not a tagged release.
+
+**Composition correction.** `pairwiseId`, `registryDomain`, `bankDomain`, `checkStatus` are related and NOT used in the proof in this file. Wording above saying this file composes or joins them should be read that way.
 -/
 
 namespace CrossInstitutionPrivacy

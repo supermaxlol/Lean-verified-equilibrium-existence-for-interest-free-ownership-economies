@@ -34,6 +34,8 @@ presentation payload are not carried into the 1895 context, and the
 
 **Status: PARTIAL (conditional crypto).** Counts 0/2/10 unchanged.
 Merged to main; not a tagged release.
+
+**Composition correction.** `bindProof`, `contextOfRequest` are related and NOT used in the proof in this file. Wording above saying this file composes or joins them should be read that way.
 -/
 
 namespace CrossInstitutionPrivacy

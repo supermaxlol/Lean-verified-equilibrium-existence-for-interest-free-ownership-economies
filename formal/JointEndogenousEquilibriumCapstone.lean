@@ -140,6 +140,8 @@ interior-only supergradients, the unit-cost price pin, supplied
 unidentified stochastic leg remain exactly as tabled. Quoting this
 capstone without those qualifications overclaims by precisely those
 residuals.
+
+**Composition correction.** `StochasticWorkerOwnerGEPartialDepreciation.clearing_every_history`, `owner_optimal_pathwise`, `worker_euler_statewise`, `saving_share_state_contingent` are related and NOT used in the proof in this file. Wording above saying this file composes or joins them should be read that way.
 -/
 
 namespace JointEndogenousEquilibriumCapstone

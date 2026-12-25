@@ -57,6 +57,8 @@ economics it audits is PARTIAL in exactly the table's right-hand
 column. Nothing here derives `s`, `κ_i`, `m_i`, `lam`, `g` or any
 Euler supergradient, and no later stage may cite this file as
 doing so.
+
+**Composition correction.** `m_i` is related and NOT used in the proof in this file. Wording above saying this file composes or joins it should be read that way.
 -/
 
 namespace SuppliedPrimitiveAudit1028

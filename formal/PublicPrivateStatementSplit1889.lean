@@ -39,6 +39,8 @@ probability is the counted fraction, never a supplied number.
 concrete cryptographic instantiation OPEN. No hollow security
 predicate is defined anywhere in Wave II. Counts 0 closed-conditional /
 2 NEGATIVE-bounded / 10 PARTIAL unchanged. Merged to main; not a tagged release.
+
+**Composition correction.** `canonical_claim_grounded` is related and NOT used in the proof in this file. Wording above saying this file composes or joins it should be read that way.
 -/
 
 namespace InstitutionalAccessControl
