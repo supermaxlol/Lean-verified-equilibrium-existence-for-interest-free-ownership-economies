@@ -66,8 +66,10 @@ output is below that amount. -/
 theorem small_output (H : Tech E) (B : ℝ) {c : ℝ} (hc : 0 < c) :
     ∃ K > 0, B * E.Y K < c := by
   have hα : 0 < E.P.α := H.reg.α_pos
-  have htend : Tendsto (fun K : ℝ => K ^ E.P.α) (𝓝[>] 0) (𝓝 0) :=
-    tendsto_rpow_nhdsGT_zero hα
+  have htend : Tendsto (fun K : ℝ => K ^ E.P.α) (𝓝[>] 0) (𝓝 0) := by
+    have h := (Real.continuousAt_rpow_const 0 E.P.α (Or.inr hα.le)).tendsto
+    rw [Real.zero_rpow hα.ne'] at h
+    exact h.mono_left nhdsWithin_le_nhds
   have hlim : Tendsto (fun K : ℝ => (|B| * |capScale E.P|) * K ^ E.P.α)
       (𝓝[>] 0) (𝓝 0) := by
     simpa using htend.const_mul (|B| * |capScale E.P|)
