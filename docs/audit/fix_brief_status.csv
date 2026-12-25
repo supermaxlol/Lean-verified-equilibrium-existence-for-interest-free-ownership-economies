@@ -129,7 +129,7 @@ section,point,summary,status,fixed_commit,evidence_file_line,still_file_line,uns
 13,13,Arithmetic NEGATIVEs 1785-1803,partly,unsure: not recorded in brief or ledgers; checked at base 336f3cfd,ledger Dec 20: notes honest in part,same model NEGATIVEs remain,
 13,14,Hollow headlines 1788-1880 list,partly,unsure: not recorded in brief or ledgers; checked at base 336f3cfd,"ledger Dec 20: partly, notes honest",Lean hollow legs remain,
 13,15,Repeated trivial NEGATIVE form,partly,unsure: not recorded in brief or ledgers; checked at base 336f3cfd,ledger Dec 20: classification done,real NEGATIVEs remain,
-13,16,1874 majority cycle model mismatch,still,,,"brief section 13 item 16, not rechecked at base",unsure at base
+13,16,1874 majority cycle model mismatch,partly,checked at base 336f3cfd,AgendaAndTurnout.order_witness uses Stage 1874 pairwiseSupport cycle; false_ranking_NEGATIVE uses aggregateChoice; turnout_iff proved,Arrow and Gibbard-Satterthwaite boundary OPEN; forward-looking agenda play not treated,
 13,17,Template headlines 1831-1880,partly,unsure: not recorded in brief or ledgers; checked at base 336f3cfd,ledger Dec 20: counts recorded,witness and hollow quality remains,
 13,18,Capstones 1812-1880 repackage,partly,unsure: not recorded in brief or ledgers; checked at base 336f3cfd,ledger Dec 20: docstrings partly fixed,repackage content remains,
 13,19,Solid list 1782-1878,fixed,unsure: not recorded in brief or ledgers; checked at base 336f3cfd,"brief section 13 item 19, no action",,
