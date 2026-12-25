@@ -12,8 +12,10 @@ import CompleteLoopLongShare
 `CompleteLoopHoursVoteCut.idle_votes` gives an equilibrium with no last date when a
 rule caps the use of compute at what firms want under the heaviest levy on wages. It
 was open whether the rule is needed when compute can stand idle. It is. This file
-gives one economy that meets every other condition and has no equilibrium without the
-rule. With the rule it has one.
+gives one economy that meets the other conditions of `idle_votes`. Without the rule it
+has no equilibrium in which investment is paid from the rent and compute keeps its
+floor, which is how the loop pays for compute (`Paid`). When there is no floor it has none
+at all. With the rule it has one that is paid that way.
 
 **The theorem to cite is `no_rule_NEGATIVE`.**
 
@@ -21,10 +23,16 @@ rule. With the rule it has one.
 
 One owner who never works holds all claims at the start. One worker holds none. Both
 have curvature two. The levy is 35% of output at the second date and zero at every
-other. Votes go by claims and need more than half. There are no shocks and financing
-is always open.
+other, and claims can be asked to pay at most a quarter of it. Votes go by claims and
+need more than half. There are no shocks and financing is always open. All the numbers are
+in `noP`, `noE` and `noW`. The first claims are those of `noE_core`, `![1, 0]`. The field `x0`
+of `noP` is not used.
 
 ## Why nothing fits
+
+This is a reading of the proof. The exact steps are the lemmas named in it. That there is
+a point where the owner is as well off either way, and that the rule removes the jump
+there, are not stated as theorems.
 
 The owner carries more than half of all claims into the second date, so it decides
 who pays the levy there. When all the levy is on wages, people work less and some
@@ -38,47 +46,55 @@ Now go back to the first date. If the first split is coming, the worker saves mo
 and capital ends above the switch, where the owner picks the second
 (`idle_too_much`). If the second is coming, the worker saves less, and capital ends
 below the switch, where the owner picks the first (`full_too_little`). Each forecast
-undoes itself. The rule on use removes the jump: under it more compute is never put
-to use when people work more, so the owner's best split moves without a leap.
+undoes itself. Under the rule more compute is never put to use when people work more,
+which is why one expects no such leap there. What is proved is that an equilibrium
+exists (`rule_restores`).
 
 ## Results
 
 - `saves_little` (**PROVED**): a household with no last date, open financing and no
-  income below zero carries at most the part `θ` of what it has, when
-  `(β r)^(1/σ) ≤ θ r` at the returns on what it carries.
-- `gain_here` (**PROVED**): more income at one date is a gain in the sense of the vote.
-- `owner_picks`, `second_vote` (**PROVED**): the owner's choice at the second date.
-- `rule_restores` (**PROVED**): with the rule the same economy has an equilibrium, its
-  investment is paid from the rent and compute keeps its floor. This is `hours_limit`
-  at these numbers.
+  income below zero, whose plan nothing beats, carries at most the part `θ` of what it
+  has, when `(β r)^(1/σ) ≤ θ r` at the returns on what it carries.
+- `gain_here` (**PROVED**): when plans are best and nothing else changes, more income at one
+  date is a gain in the sense of the vote.
+- `owner_picks` (**PROVED**): which split earns claims the most, at given capital.
+- `second_vote` (**PROVED**): a step of the contradiction. If there were an equilibrium and the
+  owner led, the split at the second date would be one of two.
+- `rule_restores` (**PROVED**): with the rule the same economy has, for some floor above zero,
+  an equilibrium whose investment is paid from the rent and whose compute keeps that
+  floor. It comes from `CompleteLoopHoursVoteCut.hours_limit`.
 
 ## NEGATIVE
 
 - `no_rule_NEGATIVE`: at the economy's own labour market (`market`) there is no vote
   equilibrium with no last date in which investment is paid from the rent and compute
-  keeps its floor, whatever the floor is. The economy meets `SplitCore` and `InfOK`
-  (`noE_core`, `noW_ok`), the conditions of `idle_votes`.
+  keeps its floor, whatever the floor is. The economy meets the conditions of `idle_votes`:
+  `SplitCore` (`noE_core`), `InfOK` with no closures (`noW_ok`), and the condition on
+  households that never work, which is checked inside `rule_restores`.
+  An equilibrium with a floor above zero in which more is invested than compute earns is
+  not ruled out.
 - `no_rule_no_floor_NEGATIVE`: with no floor on compute there is no vote equilibrium at
   all.
 
 ## Where output goes
 
-Nothing new is added to the economy, so the uses are those of
-`CompleteLoopHoursVoteJoin`: consumption, the cost of work, capital, compute built,
-compute used and the levy. No claim pays interest.
+Nothing new is added to the economy, and this file proves no accounts. The uses of output
+are those named and balanced in `CompleteLoopHoursVoteJoin`: consumption, the cost of work,
+capital, compute built, compute used and the levy. No claim pays interest.
 
 ## Limits
 
 - This is one economy. It says that the conditions of `idle_votes` without the rule are
-  not enough. It does not say that an equilibrium fails in most economies. When compute is
-  scarce at the start and wears out fast enough there is one without the rule
-  (`CompleteLoopHoursVoteCut.split_votes`).
+  not enough. It does not say that an equilibrium fails in most economies. Under
+  `SplitBase`, where compute is scarce at the start and wears out fast enough next to
+  capital, there is one without the rule (`CompleteLoopHoursVoteCut.split_votes`). This
+  economy does not meet that.
 - The numbers are chosen so that every step is exact. They are not yearly numbers. A
   date is long: patience is `1/1600`, three quarters of capital and nineteen twentieths
   of compute wear out by the next date, and hours respond strongly to pay. Whether it
   can happen at yearly numbers is **OPEN**.
-- A vote picks one split. An outcome in which the split is drawn by lot is not in the
-  model.
+- At each node one split is in force, and no decisive group gains from another. An outcome
+  in which the split is drawn by lot is not in the model.
 - The levy's dates and size are given.
 
 ## Label
@@ -102,11 +118,16 @@ open CompleteLoopLongShare CompleteLoopHoursVoteCut
 
 section Numbers
 
-/-- What claims earn from output and rent, over the split, with some compute idle. -/
+/-- What claims earn from output and rent when some compute is idle, at the part `t` of output
+left to labour. -/
 noncomputable def idleF (h t : ℝ) : ℝ := (2 / 5 - t) * (256 * h ^ 2 * t ^ 2)
-/-- What claims earn from output and rent, over the split, with all compute in use. -/
+
+/-- What claims earn from output and rent when all compute is in use. -/
 noncomputable def fullF (h t : ℝ) : ℝ := (13 / 20 - t) * (376 / 5 * h * t) - 2209 / 400
 
+/-- **Which split earns claims the most.** Let `f` be `idleF` where compute is idle and `fullF`
+where it is all in use. If `t` is best, it is one of two values, and each needs capital
+on its own side, up to a small overlap. -/
 theorem owner_picks {h t : ℝ} (hh : 0 < h) (ht : t ∈ Set.Icc (11 / 40 : ℝ) (29 / 80)) {f : ℝ → ℝ}
     (hs : ∀ s ∈ Set.Icc (11 / 40 : ℝ) (29 / 80), 160 * h * s ≤ 47 → f s = idleF h s)
     (hc : ∀ s ∈ Set.Icc (11 / 40 : ℝ) (29 / 80), 47 < 160 * h * s → f s = fullF h s)
@@ -249,7 +270,8 @@ end Numbers
 /-! ## The economy and its market -/
 
 
-/-- The primitives of the economy with no equilibrium. -/
+/-- The primitives of the economy. The first claims used are those of `noE_core`, not the field
+`x0` here. -/
 noncomputable def noP : CanonicalPrimitives (Fin 2) (Fin 1) (Fin 1) where
   β := fun _ => 1 / 1600
   A := 4
@@ -342,7 +364,8 @@ theorem noE_D1 : D1 noE.P = 4 ^ (4 / 3 : ℝ) := by
   show (4 : ℝ) ^ (1 / (1 - 1 / 4 : ℝ)) * ((1 / 4 : ℝ) / (1 / 4)) ^ ((1 / 4 : ℝ) / (1 - 1 / 4)) = _
   norm_num
 
-/-- Output when some compute is idle, at capital `h ^ 4` and wage levy `τ`. -/
+/-- What the economy would make with no limit on compute, at capital `h ^ 4` and wage levy
+`τ`. `market_idle` has it as output when compute is enough. -/
 theorem idle_out {h τ : ℝ} (hh : 0 < h) (h1 : τ < 5 / 8) :
     D1 noE.P * (h ^ 4) ^ theta noE.P * N1 { noE with τ := τ } (h ^ 4) ^ r1 noE.P
       = 256 * h ^ 2 * (5 / 8 - τ) ^ 2 := by
@@ -574,7 +597,8 @@ variable {F : Tech} {om : ℝ} {z : Plan (IHist Unit)} {a : I → IHist Unit →
 theorem bestP_of_alloc {j : I} (h : AllocI F om W c z a) :
     BestP W c (rI F om W c z) (yI F om W c z) j (a j) := ⟨h.limits j, h.pos j, h.best j⟩
 
-/-- **More income at one date is a gain (PROVED).** -/
+/-- **More income at one date is a gain (PROVED)**, when plans are best and no other income of
+the household changes. -/
 theorem gain_here {j : I} (hβ : 0 < W.P.β j) (hσ : 1 < W.σ j) (ho : InfOK W lbar k)
     (h : AllocI F om W c z a) {y' : I → IHist Unit → ℝ} {t : ℕ} {η : ℝ} (hη : 0 < η)
     (hy : ∀ s, y' j (at' s) = yI F om W c z j (at' s) + if s = t then η else 0) :
@@ -654,7 +678,7 @@ theorem tau_ok (n : IHist Unit) : 0 ≤ tauN (noW.full c) z n ∧ tauN (noW.full
   show 0 ≤ (1 - z n 2) * noW.lam n ∧ (1 - z n 2) * noW.lam n ≤ 7 / 20
   constructor <;> nlinarith
 
-/-- The owner has no pay, so it always carries claims, and capital is never zero. -/
+/-- In an allocation the owner has no pay, so it always carries claims. -/
 theorem owner_holds (t : ℕ) : 0 < a 0 (at' t) := by
   have h1 := h.pos 0 (at' (t + 1))
   have h2 := (h.limits 0 (at' (t + 1))).1
@@ -675,7 +699,8 @@ theorem K_pos (t : ℕ) : 0 < kN (noW.full c) plain z (at' t) := by
   · rw [kN_succ, h.clear, Fin.sum_univ_two]
     exact add_pos_of_pos_of_nonneg (owner_holds h t) (h.limits 1 _).1
 
-/-- Compute is there at every date, and what is invested is never negative. -/
+/-- In an allocation compute is there at every date, and neither rent nor investment is
+negative. -/
 theorem C_rn_i (t : ℕ) : 0 < cap (noW.full c) z (at' t) ∧
     0 ≤ rT (market noE) (noW.full c) plain z (at' t) ∧ 0 ≤ iT (market noE) (noW.full c) plain z (at' t) := by
   have key : ∀ t, 0 < cap (noW.full c) z (at' t) →
@@ -816,7 +841,9 @@ end Dates
 
 /-! ## The vote at the second date -/
 
-/-- The levy at the second date leaves labour the part `t` of output before the cost of work. -/
+/-- **A step of the contradiction.** Suppose there were an equilibrium paid from the rent and the
+owner led. Then the vote at the second date would leave labour the part `t` of output,
+with `t` one of two values. By `no_rule_NEGATIVE` there is no such equilibrium. -/
 theorem second_vote (h : VoteEqI (market noE) (omE noE) noW c z a) (hp : Paid (market noE) noW c z)
     (hlead : a 1 (at' 0) < a 0 (at' 0)) {q : ℝ} (hq : 0 < q) (hK : z (at' 0) 0 = q ^ 4) :
     ∃ t Y rn, t = 11 / 40 + 7 / 20 * z (at' 1) 2 ∧ Y = yT (market noE) (noW.full c) plain z (at' 1) ∧
@@ -959,7 +986,9 @@ theorem euler_two' {r x y : ℝ} (hr : 0 ≤ r) (hx : 0 < x) (hy : 0 < y)
   exact (pow_left_inj₀ hy.le (by positivity) two_ne_zero).1 h2
 
 set_option maxHeartbeats 800000 in
-/-- **NEGATIVE: without the rule on the use of compute there may be no equilibrium.** -/
+/-- **NEGATIVE: without the rule on the use of compute there may be no equilibrium that pays for
+its compute.** In this economy there is none with no last date in which investment is
+paid from the rent and compute keeps its floor `c`, whatever `c` is. -/
 theorem no_rule_NEGATIVE (c : ℝ) :
     ¬ ∃ z a, VoteEqI (market noE) (omE noE) noW c z a ∧ Paid (market noE) noW c z := by
   rintro ⟨z, a, h, hp⟩
@@ -1104,7 +1133,8 @@ theorem no_rule_NEGATIVE (c : ℝ) :
     · have := o2 q'
       rwa [ew, c1, c3] at this
 
-/-- **NEGATIVE, with no floor on compute.** Then nothing has to be asked of investment. -/
+/-- **NEGATIVE, with no floor on compute.** When `c` is not above zero there is no vote
+equilibrium at all. Nothing has to be asked of investment. -/
 theorem no_rule_no_floor_NEGATIVE {c : ℝ} (hc : c ≤ 0) :
     ¬ ∃ z a, VoteEqI (market noE) (omE noE) noW c z a := by
   rintro ⟨z, a, h⟩
@@ -1124,7 +1154,8 @@ theorem no_rule_no_floor_NEGATIVE {c : ℝ} (hc : c ≤ 0) :
     exact hc.trans (C_rn_i h.toAllocI (n.1 + 1)).1.le
 
 /-- **With the rule the same economy has an equilibrium (PROVED).** The levy, the voters, the
-technology and the start are those of `no_rule_NEGATIVE`. Only the use of compute differs. -/
+technology and the start are those of `no_rule_NEGATIVE`. Only the use of compute differs. The
+floor on compute is above zero and comes with the equilibrium. -/
 theorem rule_restores : ∃ (c : ℝ) (z : Plan (IHist Unit)) (a : Fin 2 → IHist Unit → ℝ), 0 < c ∧
     VoteEqI (idleMarket noE ((1 - 0) * (7 / 20))) (omE noE) noW c z a ∧
       Paid (idleMarket noE ((1 - 0) * (7 / 20))) noW c z := by

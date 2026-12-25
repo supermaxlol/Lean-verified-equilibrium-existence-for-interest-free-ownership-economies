@@ -1,6 +1,6 @@
 'CompleteLoopOutcomes.shares_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopOutcomes.split_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CompleteLoopOutcomes.held_outcome' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopOutcomes.held_outcomes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopOutcomes.unanimity_many' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopOutcomes.even_vote_many' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopOutcomes.split_moves_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

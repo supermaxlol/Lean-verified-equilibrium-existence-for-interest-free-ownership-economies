@@ -8,7 +8,7 @@ We have machine-checked a large part of the answer, and we say plainly which par
 The latest release is v2.36. It holds the complete core and stages up to 2040, with 1,995 Lean
 modules and 21,469 audited declarations, all on the standard axioms only. The release notes are in
 [`docs/RELEASE_NOTES_2026-12-24_v2.36.md`](docs/RELEASE_NOTES_2026-12-24_v2.36.md). The main branch is ahead of the
-release, with 2,024 modules and 21,806 audited declarations. What was added since is marked below.
+release, with 2,024 modules and 21,811 audited declarations. What was added since is marked below.
 
 **In one sentence:** within a stated class of models, a computer has checked an interest-free
 competitive equilibrium for a two-date exchange economy, and many results about production,
@@ -74,12 +74,13 @@ no last date, within the limits in the header of its file.
   part of both incomes, plenty of compute that does not wear out and one given floor on capacity, there is
   exactly one.
 - **One outcome or many, when people differ or compute is short** (`CompleteLoopOutcomes`, since the
-  release): under a rule that needs everybody, or when the two sides of an even vote are equal, any split
-  can be in force in an equilibrium, whatever people differ in. When compute is short, one path of
-  compute gives one outcome, if households start in proportion with one patience and curvature, the split
-  is fixed there, and financing never closes. Three things are **OPEN**: whether the vote on new compute
-  can end in two ways, whether there is one outcome when people differ with the split fixed, and short
-  compute where financing closes.
+  release): under a rule that needs everybody, or when neither those who work nor the owners who never work
+  carry the vote, one economy has an equilibrium for every split of the levy between claims and wages.
+  People may differ, within the conditions of the core. In the second case those who work are of one kind.
+  When compute is short, one path of compute gives one outcome, if households start in proportion with one
+  patience and curvature, the split is fixed there, and financing never closes. Three things are **OPEN**:
+  whether the vote on new compute can end in two ways, whether there is one outcome when people differ with
+  the split fixed, and short compute where financing closes.
 - **A vote on the levy that changes hours, proved** (`CompleteLoopHoursVoteJoin`): with no last date, a vote
   on who pays the levy changes hours and output, and every use of output is named. Since the release,
   owners who never work are covered too.
@@ -89,9 +90,10 @@ no last date, within the limits in the header of its file.
   some idle under the rule.
 - **The rule on idle compute can't be dropped, a counterexample** (`CompleteLoopHoursNoRule`, since the
   release): an economy that meets every other condition has no equilibrium with no last date without the
-  rule, and has one with it. The owner who decides the vote switches between two splits, and what people
-  save in expecting either one makes it pick the other. Its numbers are chosen to be exact and are not
-  yearly. Whether it can happen at yearly numbers is **OPEN**.
+  rule in which investment is paid from the rent and compute keeps its floor, and none at all when there is
+  no floor. With the rule it has one. The owner who decides the vote switches between two splits, and what
+  people save in expecting either one makes it pick the other. Its numbers are chosen to be exact and are
+  not yearly. Whether it can happen at yearly numbers is **OPEN**.
 
 **Older parts, since the release.** Twenty-five new files stand beside the older capstones and
 Stages 1785 to 2040. They read the older joint tuple, saving at the margin, firms, power and

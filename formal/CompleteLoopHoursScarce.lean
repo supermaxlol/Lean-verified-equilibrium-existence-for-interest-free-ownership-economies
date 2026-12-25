@@ -76,7 +76,8 @@ hump (`hump`), and its slope has the sign of `p A - (1+p) B ν` (`slopeS`).
   range of capital or a bound on its fall. The range on the tree depends on
   the least capacity, so the two have to be settled together.
 - The jump of the owner's best split shows that the argument here fails without
-  scarcity. An economy with no path of voted splits is in `CompleteLoopHoursNoRule`.
+  scarcity. `CompleteLoopHoursNoRule` has an economy with no path of voted splits that
+  pays for its compute from the rent.
 - `Room`: the levy is below labour's share and below capital's and compute's
   together, and the levy by labour share is small enough. Claims are not
   negative.

@@ -54,8 +54,8 @@ its NEGATIVE, is `CompleteLoopHoursVoteJoin`.
   the cap on building it. Under a lighter levy firms may want a little more
   than the cap when some is idle.
 - The rule can't be dropped. `CompleteLoopHoursNoRule.no_rule_NEGATIVE` is an economy
-  that meets the conditions of `idle_votes` and has no vote equilibrium without the
-  rule. The cause is the jump in `CompleteLoopHoursScarce.owner_jumps_NEGATIVE`.
+  that meets the conditions of `idle_votes` and has, without the rule, no vote equilibrium
+  in which investment is paid from the rent and compute keeps its floor. The cause is the jump in `CompleteLoopHoursScarce.owner_jumps_NEGATIVE`.
 - A gain is read weakly, some `η > 0` for infinitely many depths, so that "no
   coalition gains" is the strong statement.
 - The other limits are those of `CompleteLoopHoursVoteTree`: the levy's size is
