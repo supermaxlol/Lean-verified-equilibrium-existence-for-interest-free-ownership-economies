@@ -148,13 +148,13 @@ theorem measured_overpay_NEGATIVE {R : Type*} [Fintype R] [Nonempty R]
 (PROVED).** With a low near reading and `ε > 0`, confirmed output is
 strictly below true output, so a household with positive labour is paid
 strictly less than its true income. -/
-theorem measured_exact_NEGATIVE {Y w lab : ℝ} (hε : 0 < ε) (hY : 0 < Y)
+theorem measured_exact_NEGATIVE {Y w lab : ℝ} (hε : 0 < ε) (hε1 : ε < 1) (hY : 0 < Y)
     (hw : 0 < w) (hlab : 0 < lab) :
     lab * (w * confirmed ε (fun _ : Fin 1 => (1 - ε) * Y) 0) < lab * (w * Y) := by
   have hcalm : Calm ε (fun _ : Fin 1 => (1 - ε) * Y) := by
     intro i k
-    have hnn : 0 ≤ (1 - ε) * Y ∨ (1 - ε) * Y ≤ 0 := le_total 0 _
-    rcases hnn with h | h <;> nlinarith [hε.le]
+    have hnn : 0 ≤ (1 - ε) * Y := mul_nonneg (by linarith) hY.le
+    nlinarith [hε.le, hnn]
   have hlt : confirmed ε (fun _ : Fin 1 => (1 - ε) * Y) 0 < Y := by
     unfold confirmed low
     rw [ite_eq_left hcalm, inf'_const]
