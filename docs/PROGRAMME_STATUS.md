@@ -53,8 +53,8 @@ last date. Each stands alone: they are not yet joined into one theorem.
   every bound. Growth too fast for people's patience breaks it.
 - **Goods that differ** (`CoreGoods.goods_loop`): households may want different baskets.
 - **Births and deaths inside families** (`CoreFamilies.families_loop`): claims pass inside the family at death. People
-  born without a family stay **OPEN**. With lives of one date and no gifts, nobody can hold capital
-  (`CoreShortLives.short_lives_NEGATIVE`).
+  born without a family stay **OPEN**. With no heirs, once financing has been closed for one date
+  fewer than a life lasts, nobody holds any claim (`CoreShortLives.short_lives_NEGATIVE`).
 - **A lot on the split** (`CompleteLoopLot`): under unanimity, a draw made once before the first date can pick the
   split of the levy, with the same bounds for every draw.
 
