@@ -47,14 +47,20 @@ jobs:
           restore-keys: |
             lake-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
             lake-build-
-      # A cold build of all 602 modules can exceed one job's time limit. The build stops
+      # A cold build of all modules can exceed one job's time limit. The build stops
       # before the limit, progress is saved, and the next run (re-run this job) continues.
+      # Main is the only cache saver; draft branches restore only. The key
+      # hashes toolchain and manifest only, so lakefile.toml root additions
+      # do not invalidate the cached library.
       - name: Build all modules
         run: |
           set -o pipefail
           timeout 320m lake build 2>&1 | tee build.log
+      # Save even when the build timed out or failed, so partial progress
+      # is kept; main ref only, so pull-request and dispatched runs do
+      # not spend the shared cache budget.
       - name: Save build progress
-        if: always()
+        if: always() && github.ref == 'refs/heads/main'
         uses: actions/cache/save@v4
         with:
           path: .lake/build
