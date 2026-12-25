@@ -170,7 +170,7 @@ theorem basket_best_at {θ : I → G → ℝ} {p : G → ℝ} (hp : ∀ g, 0 < p
     div_nonneg (prod_nonneg fun g _ => Real.rpow_nonneg (hB g).le _) he.le
   have h2 := mul_le_mul_of_nonneg_left hcost hC
   rw [div_mul_cancel₀ _ he.ne'] at h2
-  exact h.trans h2
+  simpa [CoreGoods.comp] using h.trans h2
 
 /-- **The households' baskets add up to the aggregate basket (PROVED).** -/
 theorem baskets_agg {θ : I → G → ℝ} {s : I → ℝ} {p : G → ℝ} (Y : ℝ) (g : G) :
@@ -261,7 +261,7 @@ theorem tastes_loop [Nonempty G] [DecidableEq S] [Nonempty S] [Nonempty I] [Fint
         exact prod_eq_zero (mem_univ g0) (by rw [hx0 g0]; exact Real.zero_rpow (hθ j g0).ne')
       rw [hcomp]
       exact prod_nonneg fun g _ => Real.rpow_nonneg
-        (div_nonneg (mul_nonneg (hθ j g).le (by rw [hsj]; norm_num)) (hp g).le) _
+        (div_nonneg (mul_nonneg (hθ j g).le le_rfl) (hp g).le) _
     · exact basket_best_at hp (hθ j) (hθ1 j)
         (mul_pos (lt_of_le_of_ne (hs j) (Ne.symm hsj)) hY) hx hcost
   · exact baskets_toFinal hY.ne' (fun g => (hl g).ne') g
