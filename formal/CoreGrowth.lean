@@ -1003,14 +1003,16 @@ end Witness
 If `β w Γ ^ (1 - σ)` is one or more, then every plan that eats at most `X` times the
 economy's size a member is worth less than any number once the tree is long
 enough. Values no longer settle, and the core's existence proof has nothing to pass
-to the limit. This does not say that no plan catches up with the others. -/
+to the limit. The part `1 / (σ - 1)` of utility, which no plan changes, is left out of
+the sum. This does not say that no plan catches up with the others. -/
 theorem too_fast_NEGATIVE [Fintype S] {E : Grow I κ J} {j : I} (hΓ : 0 < E.Γ) (hH : 0 < E.H)
     (hβ : 0 < E.D.P.β j * E.w j) (hσ : 1 < E.D.σ j)
     (hfast : 1 ≤ E.D.P.β j * E.w j * E.Γ ^ (1 - E.D.σ j)) {kp pr : IHist S → ℝ}
     (hpr : CompleteLoopTreeRangeInfinite.IChance (S := S) kp pr 1) {r : IHist S → ℝ}
     {y : I → IHist S → ℝ} {b : IHist S → ℝ} {X : ℝ}
     (h0 : ∀ n, 0 < eatL E r y j b n) (hX : ∀ n, eatL E r y j b n ≤ X * E.G ^ n.1) (V : ℝ) :
-    ∃ N, ∀ T, N ≤ T → valL E pr r y j b T < V := by
+    ∃ N, ∀ T, N ≤ T → valL E pr r y j b T
+      - dsum T (fun n => (E.D.P.β j * E.w j) ^ n.1 * pr n * (1 / (E.D.σ j - 1))) < V := by
   have hs : 0 < E.D.σ j - 1 := by linarith
   have hG : 0 < E.G := mul_pos hΓ hH
   set q := X ^ (1 - E.D.σ j) / (E.D.σ j - 1) with hq
@@ -1021,8 +1023,13 @@ theorem too_fast_NEGATIVE [Fintype S] {E : Grow I κ J} {j : I} (hΓ : 0 < E.Γ)
     obtain ⟨n⟩ := hS
     exact pos_of_mul_pos_left ((h0 n).trans_le (hX n)) (pow_pos hG _).le
   have hq0 : 0 < q := div_pos (Real.rpow_pos_of_pos hX0 _) hs
-  have hle : ∀ T, valL E pr r y j b T ≤ -(q * T) := fun T => by
-    have h1 : valL E pr r y j b T ≤ dsum T fun n => (-q) * pr n := by
+  have hle : ∀ T, valL E pr r y j b T
+      - dsum T (fun n => (E.D.P.β j * E.w j) ^ n.1 * pr n * (1 / (E.D.σ j - 1))) ≤ -(q * T) := fun T => by
+    have h1 : valL E pr r y j b T
+        - dsum T (fun n => (E.D.P.β j * E.w j) ^ n.1 * pr n * (1 / (E.D.σ j - 1)))
+        ≤ dsum T fun n => (-q) * pr n := by
+      unfold valL
+      rw [← dsum_sub]
       refine dsum_mono' (fun n => ?_) T
       have hΓt := pow_pos hΓ n.1
       have hc : 0 < eatL E r y j b n / E.H ^ n.1 := div_pos (h0 n) (pow_pos hH _)
@@ -1044,14 +1051,15 @@ theorem too_fast_NEGATIVE [Fintype S] {E : Grow I κ J} {j : I} (hΓ : 0 < E.Γ)
         rw [h4] at this
         exact (le_mul_of_one_le_right (Real.rpow_pos_of_pos hX0 _).le h5).trans this
       have h7 := mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right h6 hs.le) (hpr.p_pos n).le
-      unfold crraUtility
-      rw [show 1 - E.D.σ j = -(E.D.σ j - 1) by ring, div_neg] at *
-      rw [hq]
-      simp only [neg_sub] at *
-      have e : ∀ x : ℝ, (E.D.P.β j * E.w j) ^ n.1 * pr n * -(x / (E.D.σ j - 1))
-          = -(pr n * ((E.D.P.β j * E.w j) ^ n.1 * x / (E.D.σ j - 1))) := fun x => by ring
-      rw [e]
-      linarith
+      have e : crraUtility (E.D.σ j) (eatL E r y j b n / E.H ^ n.1) - 1 / (E.D.σ j - 1)
+          = -((eatL E r y j b n / E.H ^ n.1) ^ (1 - E.D.σ j) / (E.D.σ j - 1)) := by
+        unfold crraUtility
+        rw [← neg_div_neg_eq, neg_sub, neg_sub]; ring
+      rw [← mul_sub, e, hq]
+      calc _ = -(pr n * ((E.D.P.β j * E.w j) ^ n.1
+              * (eatL E r y j b n / E.H ^ n.1) ^ (1 - E.D.σ j) / (E.D.σ j - 1))) := by ring
+        _ ≤ -(pr n * (X ^ (1 - E.D.σ j) / (E.D.σ j - 1))) := neg_le_neg h7
+        _ = _ := by ring
     refine h1.trans (le_of_eq ?_)
     rw [dsum_cmul, CompleteLoopTreeRangeInfinite.dsum_eq]
     simp [CompleteLoopTreeRangeInfinite.dat_p hpr]
