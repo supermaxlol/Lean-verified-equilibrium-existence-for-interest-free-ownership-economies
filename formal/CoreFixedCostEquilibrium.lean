@@ -70,10 +70,13 @@ noncomputable def profit (A α ω γ K L C p φ t : ℝ) : ℝ :=
 theorem make_scale (hα : 0 < α) (hω : 0 < ω) (hγ : 0 < γ) (h1 : α + ω + γ = 1)
     (hK : 0 ≤ K) (hL : 0 ≤ L) (hC : 0 ≤ C) {t : ℝ} (ht : 0 < t) :
     make A α ω γ (t * K) (t * L) (t * C) = t * make A α ω γ K L C := by
+  have hpow : t ^ α * t ^ ω * t ^ γ = t := by
+    rw [← Real.rpow_add ht, ← Real.rpow_add ht, h1, Real.rpow_one]
   unfold make
-  rw [Real.mul_rpow ht.le hK, Real.mul_rpow ht.le hL, Real.mul_rpow ht.le hC,
-    ← Real.rpow_add ht, ← Real.rpow_add ht, h1, Real.rpow_one]
-  ring
+  rw [Real.mul_rpow ht.le hK, Real.mul_rpow ht.le hL, Real.mul_rpow ht.le hC]
+  calc A * (t ^ α * K ^ α * (t ^ ω * L ^ ω) * (t ^ γ * C ^ γ))
+      = (t ^ α * t ^ ω * t ^ γ) * (A * (K ^ α * L ^ ω * C ^ γ)) := by ring
+    _ = t * (A * (K ^ α * L ^ ω * C ^ γ)) := by rw [hpow]
 
 /-- Profit in closed form, from `CoreFirms.no_profit`: the core's own inputs
 break even, so variable cost at scale `t` is `t` times core output. -/
@@ -121,7 +124,8 @@ theorem fixed_cost_dichotomy (hA : 0 < A) (hα : 0 < α) (hω : 0 < ω) (hγ : 0
       (lt_of_lt_of_le one_pos (le_max_right _ _))]
     have hpos : (0:ℝ) < (p - 1) * make A α ω γ K L C := mul_pos (by linarith) hY
     rw [div_lt_iff₀ hpos] at ht
-    have ht' : (t : ℝ) ≤ max t 1 := le_max_left _ _
+    have ht' : (t : ℝ) ≤ ((max t 1 : ℕ) : ℝ) := by
+      exact_mod_cast le_max_left t 1
     nlinarith [mul_le_mul_of_nonneg_right ht' hpos.le]
 
 /-- **NEGATIVE: free scale.** At any price above unit cost, dropping the cap
@@ -175,9 +179,10 @@ theorem fixed_cost_witness :
     (K := 1) (L := 1) (C := 1) one_pos (by norm_num) (by norm_num) (by norm_num)
     h1 one_pos one_pos one_pos (φ := 1) one_pos
   refine ⟨?_, (hd 1).1 le_rfl, (hd (3/2)).2 (by norm_num)⟩
+  have hY : make 1 (1/3) (1/3) (1/3) 1 1 1 = 1 := by simp [make]
   rw [profit_eq one_pos (by norm_num) (by norm_num) (by norm_num) h1
-    one_pos one_pos one_pos (3/2) 1 (by norm_num : (0:ℝ) < 2)]
-  simp [make]
+    one_pos one_pos one_pos (3/2) 1 (by norm_num : (0:ℝ) < 2), hY]
+  norm_num
 
 #print axioms fixed_cost_dichotomy
 #print axioms capped_break_even
