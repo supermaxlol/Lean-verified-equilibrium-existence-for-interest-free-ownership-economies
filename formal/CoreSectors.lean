@@ -907,7 +907,6 @@ open DatedJointExistence InstitutionalAccessControl EndogenousLoopClosure Comple
   CompleteLoopVoteTree CompleteLoopVoteTreeRange CompleteLoopVoteTight CompleteLoopVoteTreeJoin
   CompleteLoopVoteTreeWitness
 open CompleteLoopTreeRangeWitness (shock cutP)
-open CompleteLoopVoteTreeOwners (canonical_tight)
 
 /-- Two sectors. The second one makes a good that the first uses up, a quarter of the
 first sector's value. Capital's part is a quarter in the first and a half in the

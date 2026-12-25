@@ -7,6 +7,48 @@ import CompleteLoopVoteTreeJoin
 
 /-!
 # Growth in the core
+
+Skill grows by the factor `Γ` a date and every family by the factor `H`, so labour in
+units of skill grows by `G = Γ H`. The core is stationary. This file shows that the
+growing economy is the core in other units, and reads the core's equilibrium back.
+
+Stocks of date `t` are divided by `G ^ t` and flows too. Wear becomes
+`1 - (1 - δ) / G`, compute's wear likewise, and patience becomes `β w Γ ^ (1 - σ)`,
+where `w` is the weight on the number of members.
+
+## PROVED
+
+- `out_unit`, `demand_unit`, `rent_unit`: output, compute demand and rent scale.
+- `det_base`: the economy without growth meets the core's conditions.
+- `idle_owner_cond`: the condition on owners who never work. Growth in skill leaves it
+  as it is. Growth of families makes it harder.
+- `grow_of_core`: a vote equilibrium of the core with no last date is an equilibrium of
+  the growing economy, `GrowEq`, written in levels with the economy's own patience,
+  wear and technology: best plans, clearing, building, both votes and the goods
+  balance at every node.
+- `growing_loop`: the complete loop with growth and no last date. It rests on
+  `CompleteLoopVoteTreeJoin.complete_no_last_date`.
+- `capital_passes`: with growth, capital passes every bound on every history.
+- `growing_witness`: skill grows 2% and families 1% a year, with real cuts that close
+  financing.
+
+## NEGATIVE
+
+- `too_fast_NEGATIVE`: drop the condition on patience. Then the value of every plan
+  that keeps to the economy's size falls below any number.
+
+## Limits
+
+- Growth is given. Nobody chooses it and no research makes it.
+- Growth is steady and the same for all. Labour shares stay fixed, and no new
+  family is born.
+- Members share the family's claims equally. New members have their part from the date
+  they come.
+- The levy is a part of output, so the institution's cost in goods grows with the
+  economy. The same holds for the least capacity.
+- Hours are fixed (`work = 0`). Chosen hours, as in the core's `HEcon`, are not covered.
+- The price of compute in goods and the cost of building it stay fixed.
+- `too_fast_NEGATIVE` is about values, not about the absence of an equilibrium.
 -/
 
 namespace CoreGrowth
@@ -817,6 +859,215 @@ theorem grow_of_core [DecidableEq J] {lbar : ℝ} (b : VoteBase E.D lbar) (hv : 
     simp only at h2
     linear_combination h2
 
+/-! ## The loop with growth and no last date -/
+
+omit [Nonempty S] [Fintype S] h hW hreg hK hC hz in
+/-- **The complete loop with growth and no last date (PROVED).** Skill grows by the
+factor `Γ` a date and every family by the factor `H`. Take the core's conditions on
+the first date's technology, patience that stays below one once growth is taken into
+account, and households that each have some labour or meet the condition on idle
+owners. Then there is an equilibrium of the growing economy with no last date.
+Capital at date `t` lies between `m0 * G ^ t` and `M * G ^ t`, and so does capacity
+with its own numbers. The institution's chain and the settlement hold at every node,
+in units that take growth out. -/
+theorem growing_loop [Fintype S] [DecidableEq S] [Nonempty S] [Nonempty I] [DecidableEq J]
+    {E : Grow I κ J} (h : GrowOK E) {lbar u : ℝ} (b : VoteBase E.D lbar)
+    (hj : ∀ j, 0 < E.D.ℓ j ∨
+      E.D.P.β j * (1 - E.D.P.δ) ^ (1 - E.D.σ j) * (E.w j * E.H ^ (E.D.σ j - 1)) < 1)
+    {e : S → Disturbance} {x0 : InstitutionalState} {f : LevyRule S} {P : List S → S → ℝ} {k : ℕ}
+    (hu : 0 ≤ u) (hx0 : InstitutionalViability x0) (hP : ∀ h s, 0 < P h s)
+    (hP1 : ∀ h, ∑ s, P h s = 1) (hlev : ∀ n : IHist S, (levyAt e x0 f (ihl n) : ℝ) * u ≤ lbar)
+    (hrow : ∀ n, row (itree S) (fun n => switchAt e x0 f (ihl n)) n ≤ k) :
+    ∃ (m0 M cT ch : ℝ) (z : Plan (IHist S)) (a : I → IHist S → ℝ), 0 < m0 ∧ 0 < cT ∧
+      Complete e x0 f P E.det u cT z a ∧
+      GrowEq E (fun n => levyAt e x0 f (ihl n) * u) (fun n => switchAt e x0 f (ihl n))
+        (fun n => histProb P (ihl n)) cT (levZ E z) (levA E a) ∧
+      (∀ n, m0 * E.G ^ n.1 ≤ levZ E z n 0 ∧ levZ E z n 0 ≤ M * E.G ^ n.1) ∧
+      (∀ n, cT * E.G ^ n.1 ≤ levZ E z n 1 ∧ levZ E z n 1 ≤ ch * E.G ^ n.1) := by
+  have b' := det_base h b
+  have hG := Grow.G_pos h
+  obtain ⟨m0, M, cT, ch, z, a, h1, h2, hc, h3, h4⟩ := complete_no_last_date (k := k) b'
+    (fun j => (hj j).imp id fun hi => (idle_owner_cond h b.δ_lt_one j).trans_lt hi)
+    hu hx0 hP hP1 hlev hrow
+  have hK : ∀ n, 0 < kN ((onTree e x0 f P E.det u).full cT) plain z n := fun n => by
+    unfold kN
+    rcases ((onTree e x0 f P E.det u).full cT).tr.par n with _ | p
+    · exact b'.reg.K0_pos
+    · exact h1.trans_le (h3 p).1
+  have hC : ∀ n, 0 < cap ((onTree e x0 f P E.det u).full cT) z n := fun n => by
+    unfold cap
+    rcases ((onTree e x0 f P E.det u).full cT).tr.par n with _ | p
+    · exact CompleteLoopRationed.capTot_pos b'.reg
+    · exact h2.trans_le (h4 p).1
+  have hz : ∀ n, 0 < z n 0 := fun n => h1.trans_le (h3 n).1
+  refine ⟨m0, M, cT, ch, z, a, h1, h2, hc,
+    grow_of_core (W := onTree e x0 f P E.det u) h b.reg rfl hK hC hz b hc.votes
+      fun n => (hc.chain n).1, fun n => ?_, fun n => ?_⟩
+  · have hs := (pow_pos hG n.1).le
+    show _ ≤ E.G ^ n.1 * z n 0 ∧ E.G ^ n.1 * z n 0 ≤ _
+    rw [mul_comm m0, mul_comm M]
+    exact ⟨mul_le_mul_of_nonneg_left (h3 n).1 hs, mul_le_mul_of_nonneg_left (h3 n).2 hs⟩
+  · have hs := (pow_pos hG n.1).le
+    show _ ≤ E.G ^ n.1 * z n 1 ∧ E.G ^ n.1 * z n 1 ≤ _
+    rw [mul_comm cT, mul_comm ch]
+    exact ⟨mul_le_mul_of_nonneg_left (h4 n).1 hs, mul_le_mul_of_nonneg_left (h4 n).2 hs⟩
+
+omit [Nonempty S] [Fintype S] h hW hreg hK hC hz in
+/-- **With growth, capital passes every bound on every history (PROVED).** So the
+core's own band of capital does not hold in levels. -/
+theorem capital_passes {E : Grow I κ J} (hG : 1 < E.G) {m0 : ℝ} (hm : 0 < m0) {Z : Plan (IHist S)}
+    (hZ : ∀ n : IHist S, m0 * E.G ^ n.1 ≤ Z n 0) (X : ℝ) :
+    ∃ T, ∀ n : IHist S, T ≤ n.1 → X < Z n 0 := by
+  obtain ⟨T, hT⟩ := pow_unbounded_of_one_lt (X / m0) hG
+  refine ⟨T, fun n hn => ?_⟩
+  have h1 := pow_le_pow_right₀ hG.le hn
+  have h2 := (div_lt_iff₀ hm).1 (hT.trans_le h1)
+  linarith [hZ n]
+
 end Same
 
+/-! ## Witness -/
+
+section Witness
+
+open CompleteLoopTreeRangeWitness CompleteLoopVoteTreeWitness
+
+/-- The yearly economy with skill that grows 2% and families that grow 1% a year.
+Every member counts. -/
+noncomputable def yearGrow : Grow (Fin 2) (Fin 1) (Fin 1) where
+  D := yearD
+  Γ := 51 / 50
+  H := 101 / 100
+  w := fun _ => 101 / 100
+
+theorem yearGrow_ok : GrowOK yearGrow where
+  prod := rfl
+  work := fun _ _ _ => rfl
+  skill := by norm_num [yearGrow]
+  heads := by norm_num [yearGrow]
+  weight := fun _ => by norm_num [yearGrow]
+  up := by norm_num [yearGrow]
+  patient := fun j => by
+    have h1 : (51 / 50 : ℝ) ^ (1 - yearD.σ j) ≤ 1 :=
+      Real.rpow_le_one_of_one_le_of_nonpos (by norm_num) (by linarith [yearD_base.σ_gt_one j])
+    have h2 : yearD.P.β j ≤ 96 / 100 := by fin_cases j <;> norm_num [yearD, scarceP, ordP, witY]
+    have h3 := (yearD_base.reg.β_pos j).le
+    show yearD.P.β j * (101 / 100) * (51 / 50 : ℝ) ^ (1 - yearD.σ j) < 1
+    nlinarith [Real.rpow_nonneg (show (0 : ℝ) ≤ 51 / 50 by norm_num) (1 - yearD.σ j)]
+
+/-- **Witness (PROVED).** Yearly numbers: skill grows 2% a year and families 1%,
+capital loses 8% a year, and a cut comes with chance `1/4` after every history. The
+first cut closes financing. There is an equilibrium with no last date, capital keeps
+up with output, and it passes every bound. -/
+theorem growing_witness : ∃ (m0 M cT ch : ℝ) (z : Plan (IHist Bool)) (a : Fin 2 → IHist Bool → ℝ),
+    0 < m0 ∧ 0 < cT ∧
+    Complete shock canonicalInstitutionalState (tightRule canonicalInstitutionalState) cutP
+      yearGrow.det (1 / 10000) cT z a ∧
+    GrowEq yearGrow (fun n => levyAt shock canonicalInstitutionalState
+        (tightRule canonicalInstitutionalState) (ihl n) * (1 / 10000))
+      (fun n => switchAt shock canonicalInstitutionalState
+        (tightRule canonicalInstitutionalState) (ihl n))
+      (fun n => histProb cutP (ihl n)) cT (levZ yearGrow z) (levA yearGrow a) ∧
+    (∀ n, m0 * yearGrow.G ^ n.1 ≤ levZ yearGrow z n 0 ∧
+      levZ yearGrow z n 0 ≤ M * yearGrow.G ^ n.1) ∧
+    (∀ n, cT * yearGrow.G ^ n.1 ≤ levZ yearGrow z n 1 ∧
+      levZ yearGrow z n 1 ≤ ch * yearGrow.G ^ n.1) ∧
+    (∀ X : ℝ, ∃ T, ∀ n : IHist Bool, T ≤ n.1 → X < levZ yearGrow z n 0) ∧
+    ¬ FinancingOpen (stateAt shock canonicalInstitutionalState
+      (tightRule canonicalInstitutionalState) [true]) := by
+  have hv := canonical_institutional_viability
+  have hP : ∀ (h : List Bool) (s : Bool), 0 < cutP h s := fun _ s => by cases s <;> norm_num [cutP]
+  obtain ⟨m0, M, cT, ch, z, a, h1, h2, h3, h4, h5, h6⟩ := growing_loop (S := Bool) (e := shock)
+    (x0 := canonicalInstitutionalState) (P := cutP) (u := 1 / 10000)
+    (f := tightRule canonicalInstitutionalState) (k := 1) yearGrow_ok yearD_base
+    (fun j => Or.inl (by show 0 < yearD.ℓ j; fin_cases j <;> norm_num [yearD])) (by norm_num) hv hP
+    (fun _ => by norm_num [cutP])
+    (fun n => by
+      have h1 : levyAt shock canonicalInstitutionalState (tightRule canonicalInstitutionalState)
+          (ihl n) ≤ 200 := by
+        show (if _ then 2 * 100 else 100) ≤ 200
+        split_ifs <;> norm_num
+      have h2 : (levyAt shock canonicalInstitutionalState (tightRule canonicalInstitutionalState)
+          (ihl n) : ℝ) ≤ 200 := by exact_mod_cast h1
+      linarith)
+    (raise_row_inf hP hv fun h s _ hc => ((tight_stock hv canonical_tight.1
+      (fun s => by cases s <;> decide) h).2.2.2 s).2 hc)
+  exact ⟨m0, M, cT, ch, z, a, h1, h2, h3, h4, h5, h6,
+    capital_passes (by norm_num [Grow.G, yearGrow]) h1 fun n => (h5 n).1, first_cut_inf⟩
+
+end Witness
+
+/-! ## NEGATIVE -/
+
+/-- **NEGATIVE: families that grow too fast (PROVED).** Drop the condition on patience.
+If `β w Γ ^ (1 - σ)` is one or more, then every plan that eats at most `X` times the
+economy's size a member is worth less than any number once the tree is long
+enough. Values no longer settle, and the core's existence proof has nothing to pass
+to the limit. This does not say that no plan catches up with the others. -/
+theorem too_fast_NEGATIVE [Fintype S] {E : Grow I κ J} {j : I} (hΓ : 0 < E.Γ) (hH : 0 < E.H)
+    (hβ : 0 < E.D.P.β j * E.w j) (hσ : 1 < E.D.σ j)
+    (hfast : 1 ≤ E.D.P.β j * E.w j * E.Γ ^ (1 - E.D.σ j)) {kp pr : IHist S → ℝ}
+    (hpr : CompleteLoopTreeRangeInfinite.IChance (S := S) kp pr 1) {r : IHist S → ℝ}
+    {y : I → IHist S → ℝ} {b : IHist S → ℝ} {X : ℝ}
+    (h0 : ∀ n, 0 < eatL E r y j b n) (hX : ∀ n, eatL E r y j b n ≤ X * E.G ^ n.1) (V : ℝ) :
+    ∃ N, ∀ T, N ≤ T → valL E pr r y j b T < V := by
+  have hs : 0 < E.D.σ j - 1 := by linarith
+  have hG : 0 < E.G := mul_pos hΓ hH
+  set q := X ^ (1 - E.D.σ j) / (E.D.σ j - 1) with hq
+  by_cases hS : Nonempty (IHist S)
+  swap
+  · exact absurd ⟨⟨0, Fin.elim0⟩⟩ hS
+  have hX0 : 0 < X := by
+    obtain ⟨n⟩ := hS
+    exact pos_of_mul_pos_left ((h0 n).trans_le (hX n)) (pow_pos hG _).le
+  have hq0 : 0 < q := div_pos (Real.rpow_pos_of_pos hX0 _) hs
+  have hle : ∀ T, valL E pr r y j b T ≤ -(q * T) := fun T => by
+    have h1 : valL E pr r y j b T ≤ dsum T fun n => (-q) * pr n := by
+      refine dsum_mono' (fun n => ?_) T
+      have hΓt := pow_pos hΓ n.1
+      have hc : 0 < eatL E r y j b n / E.H ^ n.1 := div_pos (h0 n) (pow_pos hH _)
+      have h2 : eatL E r y j b n / E.H ^ n.1 ≤ X * E.Γ ^ n.1 := by
+        rw [div_le_iff₀ (pow_pos hH _)]
+        refine (hX n).trans (le_of_eq ?_)
+        unfold Grow.G; rw [mul_pow]; ring
+      have h3 : (X * E.Γ ^ n.1) ^ (1 - E.D.σ j) ≤ (eatL E r y j b n / E.H ^ n.1) ^ (1 - E.D.σ j) :=
+        Real.rpow_le_rpow_of_nonpos hc h2 (by linarith)
+      have h4 : (E.D.P.β j * E.w j) ^ n.1 * (X * E.Γ ^ n.1) ^ (1 - E.D.σ j)
+          = X ^ (1 - E.D.σ j) * (E.D.P.β j * E.w j * E.Γ ^ (1 - E.D.σ j)) ^ n.1 := by
+        rw [Real.mul_rpow hX0.le hΓt.le, mul_pow _ (E.Γ ^ _) n.1, ← Real.rpow_natCast (E.Γ ^ _) n.1,
+          ← Real.rpow_mul hΓ.le, mul_comm (1 - E.D.σ j), Real.rpow_mul hΓ.le, Real.rpow_natCast]
+        ring
+      have h5 : 1 ≤ (E.D.P.β j * E.w j * E.Γ ^ (1 - E.D.σ j)) ^ n.1 := one_le_pow₀ hfast
+      have h6 : X ^ (1 - E.D.σ j)
+          ≤ (E.D.P.β j * E.w j) ^ n.1 * (eatL E r y j b n / E.H ^ n.1) ^ (1 - E.D.σ j) := by
+        have := mul_le_mul_of_nonneg_left h3 (pow_pos hβ n.1).le
+        rw [h4] at this
+        exact (le_mul_of_one_le_right (Real.rpow_pos_of_pos hX0 _).le h5).trans this
+      have h7 := mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right h6 hs.le) (hpr.p_pos n).le
+      unfold crraUtility
+      rw [show 1 - E.D.σ j = -(E.D.σ j - 1) by ring, div_neg] at *
+      rw [hq]
+      simp only [neg_sub] at *
+      have e : ∀ x : ℝ, (E.D.P.β j * E.w j) ^ n.1 * pr n * -(x / (E.D.σ j - 1))
+          = -(pr n * ((E.D.P.β j * E.w j) ^ n.1 * x / (E.D.σ j - 1))) := fun x => by ring
+      rw [e]
+      linarith
+    refine h1.trans (le_of_eq ?_)
+    rw [dsum_cmul, CompleteLoopTreeRangeInfinite.dsum_eq]
+    simp [CompleteLoopTreeRangeInfinite.dat_p hpr]
+  obtain ⟨N, hN⟩ := exists_nat_gt (-V / q)
+  refine ⟨N, fun T hT => (hle T).trans_lt ?_⟩
+  have h1 := (div_lt_iff₀ hq0).1 (hN.trans_le (by exact_mod_cast hT : (N : ℝ) ≤ T))
+  linarith
+
 end CoreGrowth
+
+#print axioms CoreGrowth.out_unit
+#print axioms CoreGrowth.det_base
+#print axioms CoreGrowth.idle_owner_cond
+#print axioms CoreGrowth.valL_eq
+#print axioms CoreGrowth.grow_of_core
+#print axioms CoreGrowth.growing_loop
+#print axioms CoreGrowth.capital_passes
+#print axioms CoreGrowth.growing_witness
+#print axioms CoreGrowth.too_fast_NEGATIVE
