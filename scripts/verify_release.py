@@ -74,6 +74,8 @@ def main():
     assert reserve['passed']
     payouts=runpy.run_path(str(ROOT/'tests/payout_controls.py'))['check']()
     assert payouts['passed']
+    formula=runpy.run_path(str(ROOT/'tests/formula_copy.py'))['check']()
+    assert formula['passed'], 'The copy of the formula changed'
     print(f'PASS: {len(modules)} hash-bound modules; {total} retained declaration audits; standard foundations only.')
     print(f"PASS: {result['named_controls']} controls, {result['exact_refund_cases']} exact refund cases, {result['generated_attempts']} generated attempts.")
     print('PASS: import closure, pinned dependencies and configured library roots. No Lean module rebuilt.')
