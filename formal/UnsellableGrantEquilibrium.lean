@@ -95,6 +95,7 @@ stock is at least the locked floor, at most that capital, and its
 share of that capital is at least the floor over `M` and at most
 one. The floor itself is `lock_floor` applied with the issued stock
 in place of a supplied holding. -/
+omit [DecidableEq I] in
 theorem issued_backed_floor [Nonempty I] {δ g0 M cap : ℝ}
     (hδ : 0 < δ) (hδ1 : δ ≤ 1) {g : ℕ → ℝ} {T : ℕ}
     (hg0 : 0 ≤ g0) (hg : ∀ t, g0 ≤ g t) (t : ℕ)
