@@ -60,8 +60,10 @@ theorem hours_witness :
       < CompleteLoopHours.hrs 1 1 1 := by
   refine ⟨?_, ?_, hours_fall (by norm_num) (by norm_num) (by norm_num)
     (by norm_num) (by norm_num)⟩
-  · simp [CompleteLoopHours.hrs]
-  · simp [CompleteLoopHours.hrs]
+  · simp only [CompleteLoopHours.hrs, Real.rpow_one]
+    norm_num
+  · simp only [CompleteLoopHours.hrs, Real.rpow_one]
+    norm_num
 
 end CompleteLoopPaymentsHours
 
