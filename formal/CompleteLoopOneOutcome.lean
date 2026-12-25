@@ -20,9 +20,9 @@ Households that are alike are one case (`Alike.inProportion`, `alike_same`).
 
 ## Many
 
-- PROVED `several_outcomes`: let every household have some labour, or be impatient enough
-  (`β (1 - δ) ^ (1 - σ) < 1`). With the split of the levy on the ballot, there is a vote
-  equilibrium for every split on the ballot, with that split at every node. Each
+- PROVED `several_outcomes`: under `VoteBase` and `InfOK`, let every household have some
+  labour, or be impatient enough (`β (1 - δ) ^ (1 - σ) < 1`). For every split in
+  `[tlo, thi]` there is a vote equilibrium with that split at every node. Each
   household holds the same part of claims as of labour, so no split moves what it
   owes, and nobody gains from another one.
 - PROVED `every_split_one_floor`: when compute is plentiful and does not wear out, one
@@ -33,17 +33,21 @@ Households that are alike are one case (`Alike.inProportion`, `alike_same`).
 - PROVED `outcomes_differ`: on a line of dates with open financing and a levy, two of
   them with different splits do not have the same claims and capacity. The split
   changes the return on saving.
-- PROVED `many_witness`: one yearly economy with two households that are alike, and one
-  floor on capacity. There are as many outcomes as numbers between zero and one.
-  Their capacity is the same and their claims differ.
+- PROVED `many_witness`: one yearly economy on a line of dates, with two households that
+  are alike, a levy of 1% at every date, compute that does not wear out, and one floor
+  on capacity. For every split from none to all there is an outcome with that split at
+  every date. Their capacity is the same and their claims differ. No movement of the
+  split over time is shown.
 
 ## One
 
-- PROVED `one_outcome`: on any tree of shocks and closures, let compute never be short,
-  and fix the split where the levy takes the same part of capital's income and of
-  labour's (or let there be no levy). Then any two vote equilibria have the same
-  claims, capital, capacity and consumption at every node. The vote on investment
-  may differ in name only: there is no rent to invest.
+- PROVED `one_outcome`: under `VoteBase` and `InfOK`, with households in proportion,
+  technology meeting `Tangent`, the split fixed (`tlo = thi`) where the levy takes the
+  same part of capital's income and of labour's at every node with a levy, and the
+  levy at most `α + ω`, take two `Good` equilibria at the same floor on capacity:
+  vote equilibria with capital and capacity above zero, the floor condition, and
+  compute never short. Then they have the same claims, capital, capacity and
+  consumption at every node. The voted share of investment is not covered.
 - PROVED `good_of_vote`: compute is never short in any vote equilibrium when capacity
   does not wear out and the first capacity covers the demand at a level of capital
   that nobody can pass.
@@ -70,9 +74,9 @@ proportion it is not decided by their votes, though it matters to all of them.
   out, and plenty of it. When compute wears out or is short, `several_outcomes` still
   gives an outcome for every split, but the floor on capacity may differ from split
   to split.
-- "Exactly one" is for one given floor on capacity and a split that is fixed and not
-  voted on. It is about claims, capital, capacity and consumption. The voted share of
-  investment is not covered: with no rent, every share invests nothing.
+- "Exactly one" is for one given floor on capacity, a split fixed as above, and
+  `Good` equilibria. It is about claims, capital, capacity and consumption. The voted
+  share of investment is not covered: with no rent, every share invests nothing.
 - The continuum comes from households whose claims are exactly in proportion to their
   labour.
 -/

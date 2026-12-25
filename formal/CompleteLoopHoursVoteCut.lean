@@ -19,15 +19,18 @@ its NEGATIVE, is `CompleteLoopHoursVoteJoin`.
 - `VoteEqI`: the vote equilibrium with no last date when the split moves output.
   It is `CompleteLoopVoteTreeCut.VInf.VoteEq`, with hours, output and rent read
   at each split a voter compares.
-- `idle_votes` (**PROVED**): from `SplitCore` alone it exists. No condition says
-  how fast compute wears out, how much there is at the start, or that it is
-  scarce. Firms use at most the compute they would want under the heaviest levy
-  on wages, and the rest stands idle (`idleMarket`). One band for capital and
-  one for capacity serve every set of shocks, every levy up to `lbar`, every
-  pattern of at most `k` closures in a row, and all chances.
-- `split_votes` (**PROVED**): add that compute is scarce at the start and wears
-  out fast enough (`SplitBase`). Then none is ever idle, and the equilibrium is
-  one of the economy with no such rule on use (`market`).
+- `idle_votes` (**PROVED**): from `SplitCore` and `hj` it exists. No condition says
+  how fast compute wears out, how much there is at the start, or that it is scarce.
+  Firms use at most the compute they would want under the heaviest levy on wages,
+  and the rest stands idle (`idleMarket`). One band for capital and one for
+  capacity serve every shock type and every tree with the stated data meeting
+  `InfOK` at bound `k`. If `SplitBase` also holds for some wear bounds, the same
+  plans are an equilibrium of the economy with no rule on use, with capacity at
+  most demand under the heaviest levy on wages.
+- `split_votes` (**PROVED**): from `SplitBase` and `hj`, on such trees, there is an
+  equilibrium of the economy with no rule on use (`market`), with capacity at most
+  that demand at every node. `SplitBase` is the scarce-at-the-start and fast-wear
+  condition. It is not part of `SplitCore`.
 - `sim_idle` (**PROVED**): why the wear is not needed for existence. The
   technology of the finite proof is, at every capacity, the labour market with
   the compute in use.
@@ -53,9 +56,11 @@ its NEGATIVE, is `CompleteLoopHoursVoteJoin`.
 - In `idle_votes` the cap on the use of compute is a rule of the economy, like
   the cap on building it. Under a lighter levy firms may want a little more
   than the cap when some is idle.
-- The rule can't be dropped. `CompleteLoopHoursNoRule.no_rule_NEGATIVE` is an economy
-  that meets the conditions of `idle_votes` and has, without the rule, no vote equilibrium
-  in which investment is paid from the rent and compute keeps its floor. The cause is the jump in `CompleteLoopHoursScarce.owner_jumps_NEGATIVE`.
+- The rule can't be dropped for paid equilibria. `CompleteLoopHoursNoRule.no_rule_NEGATIVE`
+  is an economy that meets the conditions of `idle_votes` and has, without the rule,
+  no vote equilibrium in which investment is paid from the rent and compute keeps its
+  floor (`Paid`), and none at all with no floor. The jump in
+  `CompleteLoopHoursScarce.owner_jumps_NEGATIVE` is the reading of the cause.
 - A gain is read weakly, some `η > 0` for infinitely many depths, so that "no
   coalition gains" is the strong statement.
 - The other limits are those of `CompleteLoopHoursVoteTree`: the levy's size is
