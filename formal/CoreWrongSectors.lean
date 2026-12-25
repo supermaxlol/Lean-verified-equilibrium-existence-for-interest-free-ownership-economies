@@ -173,13 +173,10 @@ theorem wrong_witness :
     norm_num [Matrix.cons_val_zero]
     ring
   · intro t
-    have hp : ∑ g, pK twoN g = 1 := (parts twoN_reg twoN_pos).2.2.2.1
     show ∑ g, ((9 / 10 : ℝ) ^ t * ![1, 1] g
         + (1 - (9 / 10 : ℝ) ^ t) * (pK twoN g * 2)) = 2
-    have h1 : ∑ x, ![1, 1] x = 2 := by norm_num [Fin.sum_univ_two]
-    have h2 : ∑ i, pK twoN i * 2 = 2 := by rw [← sum_mul, hp]; norm_num
-    rw [sum_add_distrib, ← mul_sum, ← mul_sum]
-    simp only [h1, h2]
+    rw [Fin.sum_univ_two, twoN_parts.2.2.2.1, twoN_parts.2.2.2.2]
+    norm_num [Matrix.cons_val_zero, Matrix.cons_val_one]
     ring
   · have hp : pK twoN 0 = 2 / 3 := twoN_parts.2.2.2.1
     show (9 / 10 : ℝ) ^ 0 * ![1, 1] 0
