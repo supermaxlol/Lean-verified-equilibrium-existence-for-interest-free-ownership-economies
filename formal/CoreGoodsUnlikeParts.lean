@@ -40,8 +40,8 @@ join across nodes is OPEN, as stated under Limits below.
   of at `CoreGoods.price Q`.
 - `NodePiece N K L C`: what the sectors give at one node — positive prices, no
   firm of any size in any sector making a profit with the sectors' own inputs
-  breaking even, and the final-good bundle costing no less than any other
-  bundle and breaking even. Every field is an existing `CoreSectors` theorem
+  breaking even, and no nonnegative bundle worth more than it costs at node
+  prices, with the final-good bundle breaking even. Every field is an existing `CoreSectors` theorem
   applied by name (`node_loop_piece`); nothing is assumed.
 
 ## PROVED
@@ -63,14 +63,12 @@ join across nodes is OPEN, as stated under Limits below.
   in `CoreSectors.twoN` a fixed basket `x` is worth `x 0 + nodePrice .. 1 * x 1`
   (good `0` is the numéraire, `nodePrice_twoN_zero`), so its worth strictly
   falls from capital `1` to capital `2` if it contains any of good `1`, and is
-  unchanged if it contains none. The movement of a basket's worth is exactly
-  its content of the capital-heavy good times that good's price movement
-  (`CoreSectors.price_moves`).
+  unchanged if it contains none (`CoreSectors.price_moves` moves the price).
 - `worth_one_both_nodes_NEGATIVE`: a fixed basket containing good `1` cannot be
   worth one at both capitals. So the worth-one conditions of `GoodsReg`
   (`cap_one`, `chip_one`, `run_one`, `adm_one`) cannot all be carried across
   nodes at sector prices by fixed physical baskets when the parts are unlike:
-  at most the baskets with no good `1` in them keep their worth.
+  a basket with a positive amount of good `1` does not keep its worth.
 - `lean_bound_loosens_twoN`: the lean bound `s * (p 1 * x 1)` for a basket
   containing good `1` is strictly smaller at capital `2` than at capital `1`
   (for `s > 0`). A `Mix`-style condition checked at one node's prices is a
@@ -346,9 +344,8 @@ theorem worthOf_twoN_const_of_zero {x : Fin 2 → ℝ} (hx : x 1 = 0) :
 /-- **NEGATIVE: worth one cannot be carried across both nodes (PROVED).** A
 fixed basket containing good `1` is not worth one at capital `1` and at
 capital `2`. The worth-one conditions of `CoreGoods.GoodsReg` therefore cannot
-all hold at node prices across nodes for fixed physical baskets; the baskets
-that keep their worth are exactly those with no good `1` in them
-(`worthOf_twoN_const_of_zero`). -/
+all hold at node prices across nodes for fixed physical baskets. A basket
+with no good `1` in it does keep its worth (`worthOf_twoN_const_of_zero`). -/
 theorem worth_one_both_nodes_NEGATIVE {x : Fin 2 → ℝ} (hx : 0 < x 1) :
     ¬ (worthOf (nodePrice CoreSectors.twoN 1 1 1) x = 1
       ∧ worthOf (nodePrice CoreSectors.twoN 2 1 1) x = 1) := by
@@ -443,3 +440,8 @@ end CoreGoodsUnlikeParts
 #print axioms CoreGoodsUnlikeParts.worth_one_both_nodes_NEGATIVE
 #print axioms CoreGoodsUnlikeParts.lean_bound_loosens_twoN
 #print axioms CoreGoodsUnlikeParts.unlike_loop_witness
+#print axioms CoreGoodsUnlikeParts.final_twoN
+#print axioms CoreGoodsUnlikeParts.nodePrice_twoN_zero
+#print axioms CoreGoodsUnlikeParts.nodePrice_twoN_one_lt
+#print axioms CoreGoodsUnlikeParts.worthOf_twoN_eq
+#print axioms CoreGoodsUnlikeParts.worthOf_twoN_const_of_zero
