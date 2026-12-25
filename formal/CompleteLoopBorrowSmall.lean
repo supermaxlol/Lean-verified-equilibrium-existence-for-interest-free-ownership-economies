@@ -18,7 +18,8 @@ the core and all small limits. This file says that it is about the same loans as
 - `open_same`: with financing open everywhere and a limit `b j` that is the same at every node, the
   equilibrium of `CompleteLoopBorrowForever` is the one of `CompleteLoopBorrowLimit`.
 - `fixed_limit_loop`: so for every economy of the core, with shocks and votes and no last date, there
-  is an equilibrium with a small fixed limit. One `ε > 0` serves all of them with the same data.
+  is an equilibrium with a small fixed limit. One `ε > 0` serves all of them with the same data, whatever
+  the finite set of shocks.
 - `small_limits_used`: one yearly economy. For every `ε > 0` there are limits within `ε` and a vote
   equilibrium with no last date in which a worker owes at every date. So also at limits that
   `small_limit_loop` allows, somebody can really owe.
@@ -87,14 +88,15 @@ theorem open_same (ho : ∀ n, W.kap n = 1) :
 /-- **A small fixed limit on loans, in every economy of the core with financing open (PROVED).**
 One band for capital and one `ε > 0` serve every levy, all chances and all limits `b j` up to
 `ε` times a household's least labour. -/
-theorem fixed_limit_loop [DecidableEq S] [Nonempty S] [Nonempty I] {D : VData I κ J} {lbar : ℝ}
+theorem fixed_limit_loop [Nonempty I] {D : VData I κ J} {lbar : ℝ}
     (hb : VoteBase D lbar) (hj : ∀ j, 0 < D.ℓ j ∨ D.P.β j * (1 - D.P.δ) ^ (1 - D.σ j) < 1) :
-    ∃ m0 M cT ε, 0 < m0 ∧ 0 < cT ∧ 0 < ε ∧ ∀ W : VInf S I κ J, W.toVData = D →
+    ∃ m0 M cT ε, 0 < m0 ∧ 0 < cT ∧ 0 < ε ∧
+      ∀ (S : Type u) [Fintype S] [DecidableEq S] [Nonempty S] (W : VInf S I κ J), W.toVData = D →
       InfOK W lbar 0 → (∀ n, W.kap n = 1) → ∀ b : I → ℝ, (∀ j, 0 ≤ b j ∧ b j ≤ ε * (W.lq * W.ℓ j)) →
         ∃ z a, VoteEqB W b cT z a ∧ (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧ ∀ j n, -b j ≤ a j n := by
-  obtain ⟨m0, M, cT, ch, ε, h1, h2, h3, H⟩ := small_limit_loop.{u} (S := S) hb 0 hj
-  refine ⟨m0, M, cT, ε, h1, h2, h3, fun W hW h ho b hbl => ?_⟩
-  obtain ⟨z, a, hv, hz, -, ha⟩ := H W hW h (fun j _ => b j)
+  obtain ⟨m0, M, cT, ch, ε, h1, h2, h3, H⟩ := small_limit_loop.{u} hb 0 hj
+  refine ⟨m0, M, cT, ε, h1, h2, h3, fun S _ _ _ W hW h ho b hbl => ?_⟩
+  obtain ⟨z, a, hv, hz, -, ha⟩ := H S W hW h (fun j _ => b j)
     { lims := ⟨fun j _ => (hbl j).1, fun j n h0 _ => absurd (h0.symm.trans (ho n)) zero_ne_one⟩
       small := fun j _ => (hbl j).2 }
   exact ⟨z, a, (open_same ho).mp hv, hz, ha⟩

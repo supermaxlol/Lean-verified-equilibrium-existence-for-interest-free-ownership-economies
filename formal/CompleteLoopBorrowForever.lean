@@ -20,10 +20,10 @@ that there is only one.
 ## The order of the constants
 
 1. First the data: technology, patience, labour, the bound `lbar` on the levy, and a bound `k` on how
-   often financing is shut in a row.
+   often financing is shut in a row. The set of shocks is not one of these data.
 2. From these alone the band `m0 ≤ K ≤ M` for capital and the least capacity `cT`.
 3. Then `ε > 0`, from the band. The floor for capital doesn't depend on the limits.
-4. Then any tree of shocks with no last date, any chances, any levies up to `lbar`, and any limits
+4. Then any finite set of shocks and its tree with no last date, any chances, any levies up to `lbar`, and any limits
    `s j n` with `0 ≤ s j n ≤ ε * (least labour of j)`. The same `ε` serves all of them.
 
 ## PROVED
@@ -810,18 +810,19 @@ end NoGain
 
 /-- **Loans in the core with no last date (PROVED).** Technology, patience, labour, the bound
 on the levy and a bound `k` on closures in a row give one band for capital and one `ε > 0`.
-They serve every tree of shocks with no last date, and all limits up to `ε` times a
+They serve every finite set of shocks and its tree with no last date, and all limits up to `ε` times a
 household's labour. For each there is a vote equilibrium in which nobody owes more than the
 limit, and all claims less all debts add up to capital. -/
-theorem small_limit_loop [Fintype S] [DecidableEq S] [Nonempty S] [Nonempty I] {D : VData I κ J}
+theorem small_limit_loop [Nonempty I] {D : VData I κ J}
     {lbar : ℝ} (hb : VoteBase D lbar) (k : ℕ)
     (hj : ∀ j, 0 < D.ℓ j ∨ D.P.β j * (1 - D.P.δ) ^ (1 - D.σ j) < 1) :
-    ∃ m0 M cT ch ε, 0 < m0 ∧ 0 < cT ∧ 0 < ε ∧ ∀ W : VInf S I κ J, W.toVData = D →
+    ∃ m0 M cT ch ε, 0 < m0 ∧ 0 < cT ∧ 0 < ε ∧
+      ∀ (S : Type u) [Fintype S] [DecidableEq S] [Nonempty S] (W : VInf S I κ J), W.toVData = D →
       InfOK W lbar k → ∀ s, SmallF W s ε → ∃ (z : Plan (IHist S)) (a : I → IHist S → ℝ),
         VoteEqF W s cT z a ∧ (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧ (∀ n, cT ≤ z n 1 ∧ z n 1 ≤ ch) ∧
         ∀ j n, -s j n ≤ a j n := by
   obtain ⟨m0, M, cT, ch, ε, R, wl, h1, h2, h3, h4, h5, h6, H⟩ := loans_on_every_tree.{u} hb k
-  refine ⟨m0, M, cT, ch, ε, h1, h4, h5, fun W hW h s l => ?_⟩
+  refine ⟨m0, M, cT, ch, ε, h1, h4, h5, fun S _ _ _ W hW h s l => ?_⟩
   subst hW
   have hT := fun T => H (Hist S T) (W.cut T cT) rfl rfl (cut_ok h T cT)
   have hyp := fun T => (hT T).1
