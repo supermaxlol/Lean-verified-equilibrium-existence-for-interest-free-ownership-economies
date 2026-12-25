@@ -35,6 +35,8 @@ is lent and there is no interest. The pool holds no reserve: what goes in at a d
 ## Limits
 
 - Once the vote is taken everybody is in. Whether each household would join by its own choice, and stay in when it is lucky, is OPEN.
+- Luck here moves parts of one wage bill, so one household's good luck is another's bad luck. A person who loses a job while nobody else gains is not here.
+- A household's part can't rise straight after a date with financing shut, so luck in the witness is drawn once, at the first shock.
 - Hours are fixed, so nobody works less because of the pool.
 - What each household earns has to be known. Who reads it, and whether the reading can be bought, is not here.
 - Owners need no pool of this kind for damage: every claim is on all of the capital, so a loss falls on all claims in proportion (`CoreHits.owners_bear`).

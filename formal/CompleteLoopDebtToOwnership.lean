@@ -35,6 +35,8 @@ loses on the way?
 - `OnPath` lists what holds: every use of output is named at every node. What debtors pay at a node is what lenders get
   there. Each debtor with wages pays at least a fixed amount a date. After date `T + k` on every history the payments
   are over, and incomes and rules are the core's own from there on. Here `k` is the longest run of shut dates.
+- `loop_from`: from any node after the last payment on, nothing is due, incomes, ballots and the voting rule are the core's own, nobody can do better with another
+  plan that starts from the claims it has there, and no decisive group gains from another choice.
 - `both_starts`: the same when the institution starts out of order too, with shocks that take no money and raise no cost.
 - `path_witness`: yearly numbers and real shocks, with a loan too large for any returns to clear if it is paid in full.
 
@@ -64,7 +66,7 @@ loses on the way?
 - The parts of wages are small enough that nobody can pay too much on any history. So on most histories more could have been paid. A loan that could be paid in
   full over time may still be partly written off here. "Pay until the debt is gone, then stop" is the better rule. It needs what was paid
   before inside the data of a node, and that is OPEN.
-- That what follows the last payment is itself a vote equilibrium from that node on is not claimed.
+- `loop_from` speaks of the rest of the same tree. It does not write that rest as a new economy with its own first date.
 - That interest stops is a rule from outside. Law is not modeled.
 - The limits of `CompleteLoopMissedPayments` hold: claims pass at book value, and nobody chooses to miss.
 -/
@@ -275,8 +277,9 @@ structure OnPath (W : VInf S I κ J) (face : I → I → ℝ) (g : I → ℝ) (T
   never_over : ∀ i s N, paid W T c (bill W' cT z) i s N ≤ missed face pay i
   /-- Whoever pays, pays at least a fixed amount a date up to date `T`. -/
   at_least : ∃ w0 > 0, ∀ i s N, T < N → (T + 1 : ℕ) * (c i * W.ℓ i * w0) ≤ paid W T c (bill W' cT z) i s N
-  /-- After date `T + k` the payments are over. Incomes and rules are the core's own. -/
-  ended : ∀ n, T + k < n.1 → still W T n = 0 ∧ (∀ j, W'.lab j n = W.ℓ j) ∧ W'.rl n = W.rule
+  /-- After date `T + k` the payments are over. Incomes, rules and ballots are the core's own. -/
+  ended : ∀ n, T + k < n.1 → still W T n = 0 ∧ (∀ j, W'.lab j n = W.ℓ j) ∧ W'.rl n = W.rule ∧
+    W'.lo n = W.tlo ∧ W'.hi n = W.thi
 
 omit [Fintype S] in
 /-- Capital and capacity stay above a floor along the whole tree. -/
@@ -355,7 +358,7 @@ theorem path_loop [DecidableEq S] [Nonempty S] [Nonempty I] (b : VoteBase W.toVD
       passed := fun n => ?_
       never_over := fun i s N => (hpb i s N).1.trans ?_
       at_least := ⟨w0, hw0, fun i s N => (hpb i s N).2⟩
-      ended := fun n hn => ⟨still_over ho.rows hn, fun j => ?_, rfl⟩ }, hcT, ⟨m0, hmp, fun n => (hz0 n).1⟩, hz1⟩
+      ended := fun n hn => ⟨still_over ho.rows hn, fun j => ?_, rfl, rfl, rfl⟩ }, hcT, ⟨m0, hmp, fun n => (hz0 n).1⟩, hz1⟩
   · rw [← mul_sum, ← mul_sum, ← sum_mul, ← sum_mul, passes hz]
   · have hℓ1 : W.ℓ i ≤ 1 := by
       rw [← b.ℓ_sum]; exact single_le_sum (fun j _ => b.ℓ_nonneg j) (mem_univ i)
@@ -366,6 +369,32 @@ theorem path_loop [DecidableEq S] [Nonempty S] [Nonempty I] (b : VoteBase W.toVD
     linarith
   · show labPath W face c T j n = _
     unfold labPath; rw [still_over ho.rows hn, zero_mul, add_zero]
+
+/-- **The loop goes on after the last payment (PROVED).** Take a path and any node `n` after date `T + k`. From there on nothing is due, every household's part of all wages is
+that of `W`, and so are the ballot and the voting rule. Nobody can do better from `n` on with another plan that starts from the claims it has there. No decisive
+group gains from another split of the levy or another investment. -/
+theorem loop_from {W' : VInf S I κ J} {z : Plan (IHist S)} {a : I → IHist S → ℝ} (h : OnPath W face g T k pay c W' cT z a)
+    {n : IHist S} (hn : T + k < n.1) :
+    (∀ m, Below (itree S) n m → still W T m = 0 ∧ (∀ j, W'.y cT z j m = W.ℓ j * bill W' cT z m) ∧
+      W'.rl m = W.rule ∧ W'.lo m = W.tlo ∧ W'.hi m = W.thi) ∧
+    (∀ j, ¬ W'.Gains cT z a j n (W'.y cT z)) ∧
+    (∀ τ ∈ Set.Icc W.tlo W.thi, ¬ W'.Moves cT z a n (ySplit (W'.full cT) plain z a n τ)) ∧
+    ∀ θ ∈ Set.Icc (0 : ℝ) 1, ¬ W'.Moves cT z a n (yInv (W'.full cT) plain z a n θ) := by
+  refine ⟨fun m hm => ?_, fun j hg => ?_, fun τ hτ => h.votes.split_unbeaten n τ ?_, h.votes.invest_unbeaten n⟩
+  · have h1 : n.1 ≤ m.1 := by
+      induction hm with
+      | refl => exact le_rfl
+      | step _ hp ih =>
+        have h3 : _ = _ + 1 := (itree S).rank_par _ _ hp
+        exact ih.trans (h3 ▸ Nat.le_succ _ : _ ≤ (itree S).rank _)
+    obtain ⟨h2, -, h4⟩ := h.ended m (hn.trans_le h1)
+    refine ⟨h2, fun j => ?_, h4⟩
+    rw [h.income, labPath, h2, zero_mul, add_zero]
+  · obtain ⟨b, hb, -, hp, η, hη, hf⟩ := hg
+    obtain ⟨N, h1, h2⟩ := (hf.and_eventually (h.votes.best j b hb hp (η / 2) (half_pos hη))).exists
+    linarith
+  · obtain ⟨-, -, -, h4, h5⟩ := h.ended n hn
+    rw [h4, h5]; exact hτ
 
 omit [DecidableEq I] [Fintype S] in
 /-- **Each loan, split (PROVED).** What `i` owes `j` is what `j` gets of the claims handed over, its share of any amount `p` paid out of wages,
@@ -527,6 +556,7 @@ end CompleteLoopDebtToOwnership
 #print axioms CompleteLoopDebtToOwnership.path_any
 #print axioms CompleteLoopDebtToOwnership.paid_bounds
 #print axioms CompleteLoopDebtToOwnership.path_loop
+#print axioms CompleteLoopDebtToOwnership.loop_from
 #print axioms CompleteLoopDebtToOwnership.face_split
 #print axioms CompleteLoopDebtToOwnership.both_starts
 #print axioms CompleteLoopDebtToOwnership.rate_NEGATIVE

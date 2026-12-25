@@ -217,7 +217,8 @@ theorem plan_stands [DecidableEq St] [Nonempty St] [Nonempty I] {Q : Type*} [Fin
       (fun π => placed_ok hu hP hP1 hlev hrow (mix_allowed hg hN (σ π))) (fun _ => hj) hR b.x0_nonneg ho⟩
 
 /-- **One change of the rules (PROVED).** `σ0` is the plan in force and `σ1` changes it in a given way, for example from a date on. A quota of
-one half is enough: with any outcome picked for each, one of the two is not beaten by the other. -/
+one half is enough: with any outcome picked for each, one of the two is not beaten by the other. That last part is simple, since two groups can't both hold more than one
+half of the votes. The content is that both plans have an outcome and that every worth is a finite number. -/
 theorem one_change_stands [DecidableEq St] [Nonempty St] [Nonempty I] (b : VoteBase D lbar)
     (hj : ∀ j, 0 < D.ℓ j ∨ D.P.β j * (1 - D.P.δ) ^ (1 - D.σ j) < 1)
     (hu : 0 ≤ u) (hx0 : InstitutionalViability x0) (hP : ∀ h s, 0 < P h s) (hP1 : ∀ h, ∑ s, P h s = 1)
