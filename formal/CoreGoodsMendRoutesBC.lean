@@ -37,7 +37,7 @@ physical stock identification OPEN.
 
 - `reduced_basket_not_best_NEGATIVE`: drop the fall in spending. At the old
   spending `eats … j` the reduced basket is strictly worse than the old
-  basket whenever `0 < λ` and `0 < eats … j`. So route B is **not** an
+  basket whenever `0 < λ ≤ 1` and `0 < eats … j`. So route B is **not** an
   equilibrium at the old `(z, a)`: `eats` is derived from the plan and claims
   (`cons + work`), and cutting it changes the equilibrium. No theorem here
   finds the new `(z, a)`, the new `BasketEq`, or the votes at reduced eating.
@@ -52,10 +52,10 @@ physical stock identification OPEN.
 
 ## Route C — damage good delivered to the damaged stock
 
-- `hitPhys Q V z x n g = loss V z x n g / CoreGoods.price Q g`: the physical
+- `hitPhys V z x Q n g = loss V z x n g / CoreGoods.price Q g`: the physical
   amount of good `g` delivered to stock `g`. `hitPhys_value`: at the goods'
   prices it costs exactly `loss … g`, sector by sector and in total.
-- `admDamage Q V z x n g = Q.adm g * ∑ i, loss V z x n i`: the damage part of
+- `admDamage V z x Q n g = Q.adm g * ∑ i, loss V z x n i`: the damage part of
   what the administration basket receives in `hit_goods_node`. Note the
   correction to the next-piece note: the amount removed is `adm * ∑ loss`,
   not `adm * (∑ loss / Y)` — the administration term in `finalUse` is
@@ -65,8 +65,8 @@ physical stock identification OPEN.
 - `hit_delivered`, `hit_goods_delivered_node`: replace that part by
   `hitPhys`. Final use becomes baskets, capital, compute, administration for
   the institution's levy `L` only, and `hitPhys` named good by good as the
-  receiver (`hit_decomp`); gross output balances and value added is still
-  output (`hit_receiver_iff`, the same receiver shape as
+  receiver (`hit_decomp`, separate); gross output balances (`hit_delivered`)
+  and value added is still output (`hit_receiver_iff`, the same receiver shape as
   `mend_receiver_iff`, proved from `CoreGoods.gross_ok` and
   `CoreGoodsMend.finalUse_value`). Who pays is unchanged: `HitNode.paid`,
   the levy split and `V.lam n` are untouched, reused from `hit_goods_node`.
@@ -74,7 +74,8 @@ physical stock identification OPEN.
 ## Route C NEGATIVE
 
 - `hit_on_top_NEGATIVE`: drop the removal of the administration part. The
-  damage good added on top raises value added past output by `∑ loss`.
+  damage good added on top makes value added differ from output; the excess
+  in the proof is exactly `∑ loss`.
 - `twoG_admDamage_ne_hitPhys_NEGATIVE`: the replacement is not cosmetic. In
   the two-goods witness (`adm = ![1/2, 1/2]`, prices `1`), damage only to the
   second stock gives `hitPhys 0 = 0` but `admDamage 0 = (1/2) * ∑ loss > 0`:
