@@ -4,7 +4,8 @@ Module: `CompleteLoopHoursNoRule.lean`. Label: **NEGATIVE**, exact, with the lim
 
 `CompleteLoopHoursVoteCut.idle_votes` caps the use of compute at what firms want under the
 heaviest levy on wages. It was open whether that rule is needed when compute can stand
-idle. It is needed.
+idle. It is needed for an equilibrium that pays for compute from the rent and keeps its
+floor (`Paid`). With no floor there is none at all.
 
 ## What fails
 
@@ -18,7 +19,8 @@ idle. It is needed.
 
 ## Why
 
-This is a reading of the proof. The exact steps are listed below it. One owner decides who
+This is a reading of the proof, not a stated theorem. The exact steps are listed below
+it. One owner decides who
 pays the levy at the second date. It likes one of two splits best: all on wages, with some
 compute idle, or a seventh on claims, with all of it in use. It picks the first when
 capital is below a certain amount and the second when it is above. At the switch the
@@ -31,11 +33,14 @@ rule removes this leap is what one expects. What is proved is that an equilibriu
 
 - `owner_picks`: which split earns claims the most, at given capital.
 - `owner_leads`: the owner holds more than half of all claims at the second date.
-- `second_vote`: a step of the contradiction. If there were an equilibrium, the split at the second
-  date would be one of two.
-- `saves_little`: a household with no last date, open financing and a plan nothing beats carries at
-  most a small part of what it has. This bounds what can still be saved after the vote.
-- `gain_here`: when plans are best, more income at one date is a gain in the sense of the vote.
+- `second_vote`: a step of the contradiction. If there were a `Paid` equilibrium and the
+  owner led in claims at the first date, with capital there a fourth power, the split
+  at the second date would be one of two.
+- `saves_little`: with patience above zero, curvature above one, `InfOK`, financing open,
+  income not below zero, a best plan, and the stated return bound from some date, a
+  household carries at most a small part of what it has from that date.
+- `gain_here`: with patience above zero, curvature above one, `InfOK` and best plans,
+  more income at one date only is a gain in the sense of the vote.
 - `idle_too_much`, `full_too_little`: the two contradictions.
 
 ## Limits
@@ -44,8 +49,10 @@ rule removes this leap is what one expects. What is proved is that an equilibriu
   where compute is scarce at the start and wears out fast enough, there is one without the rule
   (`CompleteLoopHoursVoteCut.split_votes`). This economy does not meet that.
 - The numbers make every step exact. They are not yearly numbers. A date is long, and patience
-  is `1/1600`. Whether it can happen at yearly numbers is **OPEN**.
+  is `1/1600`. Whether one such economy at yearly numbers has no `Paid` equilibrium
+  without the rule is **OPEN**.
 - One split is in force at each node. A split drawn by lot is not in the model.
 - The levy's dates and size are given.
 
-No claim pays interest in this economy.
+In this economy's accounts no interest payment is a use of output. That is a scope
+statement for this economy, not a result about other economies.

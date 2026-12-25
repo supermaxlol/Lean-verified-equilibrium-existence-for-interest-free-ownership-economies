@@ -26,15 +26,22 @@ Added in v2.37:
   impatient enough (`CompleteLoopHoursVoteJoin.hours_loop`, `owner_loop`).
 - The long-run share of households that work, for a certain future only
   (`CompleteLoopLongShareWorkers`). With real risk it is **OPEN**.
-- One outcome or many (`CompleteLoopOutcomes`): when neither side carries the vote, one economy has an
-  equilibrium for every split of the levy between claims and wages, though people differ. When compute
-  is short, one path of compute gives one outcome, if households start in proportion and financing
-  never closes. **OPEN**: two answers in the vote on new compute, one outcome when people differ with
-  the split fixed, and nodes where financing closes.
-- The rule on idle compute can't be dropped (`CompleteLoopHoursNoRule.no_rule_NEGATIVE`): one economy
-  has an equilibrium with the rule. Without it there is none in which investment is paid from the rent
-  and compute keeps its floor, and none at all when there is no floor. Whether that can happen at
-  yearly numbers is **OPEN**.
+- One outcome or many (`CompleteLoopOutcomes`): when neither side is decisive at any
+  weights, one economy has an equilibrium for every split in `[tlo, thi]` between
+  claims and wages, though people differ within `VoteBase`, `InfOK` and `hj`. When
+  compute is short, two outcomes in the same band at the same floor, keeping the loop
+  accounts, with the same split and compute at every node, have the same claims,
+  capital and consumption, if households are in proportion, financing never closes,
+  and technology meets the stated fall condition. **OPEN**: two answers in the vote on
+  new compute with the split fixed and compute short, one outcome when people differ
+  with the split fixed and nobody can move it, and short compute where financing
+  closes.
+- The rule on idle compute is needed for paid equilibria
+  (`CompleteLoopHoursNoRule.no_rule_NEGATIVE`): one economy has an equilibrium with the
+  rule that pays for compute from the rent and keeps its floor. Without it there is
+  none of that kind (`Paid`), and none at all when there is no floor. Whether one
+  such economy at yearly numbers has no `Paid` equilibrium without the rule is
+  **OPEN**.
 - The older parts: 25 files beside the older capstones and Stages 1785 to 2040, each with a note
   `docs/stages/OLDER_*.md`. `CoreJointTuple`, `CoreMargins`, `CoreFirms` and `CoreAtTheEdges` read the
   older capstones' objects from the core. The rest answer gaps of single stages, in full or in part, by

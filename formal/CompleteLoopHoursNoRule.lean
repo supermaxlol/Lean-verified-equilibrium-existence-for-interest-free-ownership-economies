@@ -52,14 +52,16 @@ exists (`rule_restores`).
 
 ## Results
 
-- `saves_little` (**PROVED**): a household with no last date, open financing and no
-  income below zero, whose plan nothing beats, carries at most the part `θ` of what it
-  has, when `(β r)^(1/σ) ≤ θ r` at the returns on what it carries.
-- `gain_here` (**PROVED**): when plans are best and nothing else changes, more income at one
-  date is a gain in the sense of the vote.
+- `saves_little` (**PROVED**): with patience above zero, curvature above one, `InfOK`,
+  financing open and no income below zero, a household whose plan nothing beats carries
+  at most the part `θ` of what it has from a date, when `θ` is between zero and one
+  and `(β r)^(1/σ) ≤ θ r` at the later returns on what it carries.
+- `gain_here` (**PROVED**): with patience above zero, curvature above one, `InfOK` and
+  best plans, more income at one date only is a gain in the sense of the vote.
 - `owner_picks` (**PROVED**): which split earns claims the most, at given capital.
-- `second_vote` (**PROVED**): a step of the contradiction. If there were an equilibrium and the
-  owner led, the split at the second date would be one of two.
+- `second_vote` (**PROVED**): a step of the contradiction. If there were a `Paid`
+  equilibrium, the owner led in claims at the first date, and capital there were a
+  fourth power, the split at the second date would be one of two.
 - `rule_restores` (**PROVED**): with the rule the same economy has, for some floor above zero,
   an equilibrium whose investment is paid from the rent and whose compute keeps that
   floor. It comes from `CompleteLoopHoursVoteCut.hours_limit`.

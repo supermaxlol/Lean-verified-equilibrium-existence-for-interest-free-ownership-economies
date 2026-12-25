@@ -27,9 +27,11 @@ This file has both.
   votes on the split and on new compute that no decisive coalition can beat, the
   milestone chain at every node, and settlement with every use of output named.
   Capital and capacity stay in bands. No condition says how fast compute wears
-  out. Under `SplitBase` all of it is in use at every node, at the levy in force
-  (`NodeAt.wanted`), and the same plans are the loop of the economy with no rule
-  on the use of compute.
+  out. If `SplitBase` also holds for some wear bounds, all of it is in use at every
+  node, at the levy in force (`NodeAt.wanted`), and the same plans are the loop of
+  the economy with no rule on the use of compute. `SplitBase` is an added
+  hypothesis there, not part of `SplitCore`. The accounts are for the `LoopI`
+  plans, at every node.
 - `tight_loop` (**PROVED**): the same for the tight rule. The institution holds
   one administration while open and nothing after a failed repair.
 - `NodeAt`, `node_at` (**PROVED**): the accounts of a node. The labour market

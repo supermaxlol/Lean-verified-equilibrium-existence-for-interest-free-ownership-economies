@@ -30,16 +30,21 @@ because capacity has a floor.
   capacity inside one band, when financing is open there. The band does not
   depend on the start.
 - `votes_on_every_tree` (**PROVED**): vote equilibria on every finite tree from
-  `VoteBase`, which mentions no tree and no range. One floor of capital, one
-  top and one floor of capacity serve all of them. `votes_on_every_ballot`: they also
-  serve every ballot on the split inside the economy's own.
+  `VoteBase`, which mentions no tree and no range. One floor of capital, one top and
+  one floor of capacity serve all of them, for trees meeting `TreeOK`: levies from
+  zero to `lbar`, financing open or closed with at most `k` closures in a row, and
+  positive chances that add up, with the capacity floor constant on the tree.
+  `votes_on_every_ballot`: the same constants serve every narrower ballot
+  `[lo, hi]` with `tlo ≤ lo ≤ hi ≤ thi`, on trees meeting `TreeOK` for the changed
+  data. A wider ballot is not covered.
 - `votes_chain_from_primitives` (**PROVED**): the milestone chain with votes at
   every node of every finite tree of shocks, for every law and every levy rule
   that costs at most `lbar` of output. The floors depend on the bound `k` on
   failed repairs in a row and not on the length of the tree.
-- `fixedL_top`, `hoursMkt_top`, `hours_work` (**PROVED**): production with fixed
-  hours and with chosen hours meet the conditions. With chosen hours the
-  output not paid out is the sum of the households' costs of work.
+- `fixedL_top` (**PROVED**): production with fixed hours meets `TopReg`, under
+  `Regular` and `α + γ < 1`. `hoursMkt_top`, `hours_work` (**PROVED**): production
+  with chosen hours meets them under the section condition `HReg`. With chosen hours
+  the output not paid out is the sum of the households' costs of work.
 
 The witnesses are in `CompleteLoopVoteTreeWitness` and
 `CompleteLoopVoteTreeHours`. The NEGATIVE for the least output is
@@ -53,6 +58,12 @@ The witnesses are in `CompleteLoopVoteTreeWitness` and
   of a given length the length itself is a bound (`row_le_rank`).
 - `cap_ok` and `wage_ok` ask that capital and labour keep something when the
   largest levy falls on them as far as the ballot allows.
+- `ballot_range_from` is not from every start. It asks for `Base`, a ballot no wider
+  than the stated bounds with the strict `cap_ok` and `wage_ok` inequalities there,
+  the family edges, `VHypT`, at most `k` closures in a row, chances that add up, a
+  capacity floor at least `q` times demand at the stated capital and within total
+  capacity, and a root start with `m` at most first capital, or a closed root with
+  the discounted `m` at most first capital.
 - The floor of capacity comes first in the use of the rent. It is a rule of the
   economy and is not voted.
 - The levy counts as used up, as in `CompleteLoopVoteTreeChain`.
