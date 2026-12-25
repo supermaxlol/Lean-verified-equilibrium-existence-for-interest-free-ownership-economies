@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 # Stage 862: Rothschild–Stiglitz convex order and log-optimal Kelly equity portfolios without debt
 
 Ported and adapted to Lean 4.35 from `PaperLib.Probability.ConvexOrder.Basic`,

@@ -2,6 +2,8 @@ import ManyThreshold
 
 /-! Stage 593: the exact equalisation boundary for any number of households.
 
+**Status: PROVED.**
+
 Power costs `g(k) = (b k)^r`, payout rule `k_i = lam + (1 − lam) x_i`, `n ≥ 2` households, `m = n − 1`,
 and the one-leader map `q(ρ) = (ρ + lam m)/(1 + lam (m − 1) + lam ρ)` of stage 590.
 

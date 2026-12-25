@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 # Stage 356: the issuance equilibrium with different patience and unequal access
 
 This generalises the stage-263 issuance equilibrium. Stage 263 assumed that every household has

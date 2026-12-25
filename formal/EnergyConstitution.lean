@@ -3,6 +3,8 @@ import ReserveChoice
 
 /-! Stage 831: the energy-to-compute fund inside the fund constitution, date by date.
 
+**Status: PROVED.**
+
 828 states the energy fund alone; 823 and 830 state the constitution with a constant dividend. Here the constitution's
 productive inflow is the energy project's home dividend, and both evolve on one state.
 

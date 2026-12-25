@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 Stage 312: Mantel with endowments (`mantel_endow`): consumption `e_k + x_k(p) ≥ 0`, budget
 `p·c ≤ p·e_k`, unique demand, for endowments above an explicit bound.
 

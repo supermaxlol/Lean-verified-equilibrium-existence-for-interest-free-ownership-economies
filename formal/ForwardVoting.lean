@@ -7,6 +7,8 @@ import Mathlib
 import VotedOwnership
 
 /-!
+
+**Status: PROVED.**
 # Forward-looking voters on the issuance rule (Stage 883)
 
 Stage 882 let households vote on the issuance rule one date at a time. Each voter looked only at

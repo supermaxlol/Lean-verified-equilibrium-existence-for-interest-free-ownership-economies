@@ -3,6 +3,8 @@ import EffortFixedPoint
 
 /-! Stage 834: several funds, contributions chosen jointly, returns fulfilled in every fund at once.
 
+**Status: PROVED.**
+
 827 has one fund. Here there are finitely many funds `f ∈ F`. Household `h` has wealth `w_h > 0` now and, later,
 other income `y_hf > 0` in each fund's payout good (for example the output of the enterprise fund `f` finances).
 It splits its savings across funds at returns `R_f ≥ 1`, with utility

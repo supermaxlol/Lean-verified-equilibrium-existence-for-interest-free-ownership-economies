@@ -2,6 +2,8 @@ import Mathlib
 
 /-! Stage 807 : debt and ownership under the same physical shock.
 
+**Status: PROVED.**
+
 One enterprise, finitely many states `s` with probabilities `π s ≥ 0`, revenue `R s ≥ 0` after the physical shock
 (fuel shortfall, idle hardware, failed demand). It is financed in one of two ways.
 

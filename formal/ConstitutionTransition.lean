@@ -3,6 +3,8 @@ import ConstitutionEquilibrium
 
 /-! Stage 835: the constitution when primitives change over time, and the transition between steady states.
 
+**Status: PROVED.**
+
 829 fixes one claims bound `Lmax`. Here the bound `Lb t` and the inflow `I t` may change from date to date, and the
 capacity `C t` is chosen date by date. `coversTV Lb C T` says every claims path with `0 ≤ L t ≤ Lb t` is paid in full
 at every date, drawing on the reserve `T` for the excess `L t − C t` as in 826.

@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 # Stage 379: a continuous, monotone, quasi-concave utility for each Debreu consumer, for
 # continuous excess demand
 

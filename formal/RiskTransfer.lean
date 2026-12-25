@@ -2,6 +2,8 @@ import ShockIncidence
 
 /-! Stage 808 : ownership moves revenue risk to the investor; it does not remove it.
 
+**Status: PROVED.**
+
 The honest counterpart of 807. Debt with face `D ≥ 0` pays the investor `min D r`; ownership with share
 `α ∈ (0, 1]` pays `α r`. With `t = D / α`:
 

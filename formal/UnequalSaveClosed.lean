@@ -7,6 +7,8 @@ import Mathlib
 import ConstrainedShares
 
 /-!
+
+**Status: PROVED.**
 # Unequal saving fractions under pro-rata issuance: closed form (Stage 955)
 
 Stages 939 to 942 assumed tied savers save the same fraction. Here each household saves its own

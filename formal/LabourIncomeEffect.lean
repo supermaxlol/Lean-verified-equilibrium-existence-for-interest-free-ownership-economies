@@ -7,6 +7,8 @@ import Mathlib
 import LabourChoice
 
 /-!
+
+**Status: PROVED.**
 # Who works less: the corner and the income effect (Stage 954)
 
 Continuing Stage 953.

@@ -2,6 +2,8 @@ import Mathlib
 
 /-! Stage 528: exact growth with different beliefs, under log utility.
 
+**Status: PARTIAL.**
+
 Stage 522 bounds growth when beliefs differ. Here, in a log-utility market for state-contingent payoffs, the growth
 is exact. Household `h` saves `S h`, has belief `π h`, and keeps fraction `b h` of next-period wealth as savings.
 With log utility each household spreads savings across states in proportion to its belief divided by price, so

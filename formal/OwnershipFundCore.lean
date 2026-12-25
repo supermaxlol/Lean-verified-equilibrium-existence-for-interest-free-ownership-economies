@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 # Stage 863: Cooperative Core stability, Shapley value, and equitable allocations for ownership funds
 
 Ported and adapted to Lean 4.35 from `PaperLib.Optimization.GameTheory.CooperativeCore`,

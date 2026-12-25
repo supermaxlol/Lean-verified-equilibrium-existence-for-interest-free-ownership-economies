@@ -1,6 +1,8 @@
 import MultiFundUnique
 
 /-!
+
+**Status: PROVED.**
 # Stage 867: Unconditional uniqueness and monotone comparative statics for several-fund returns
 
 Closes the open necessity question left by Stage 845 (`MultiFundUnique`) in `docs/ROADMAP.md`:

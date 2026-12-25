@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PARTIAL.**
 Stage 263: issuance dynamics with infinite-horizon savers.
 
 Stage 253 used a two-period log saver.  Here every household follows the infinite-horizon

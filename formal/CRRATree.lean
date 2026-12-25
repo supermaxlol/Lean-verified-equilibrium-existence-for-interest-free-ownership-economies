@@ -7,6 +7,8 @@ import LucasTree
 import BellmanContraction
 
 /-!
+
+**Status: PARTIAL.**
 # The ownership tree with CRRA households (Stage 1112)
 
 Setting: Stage 286's economy. Finitely many Markov states `s`, transition weights `π s s'`,

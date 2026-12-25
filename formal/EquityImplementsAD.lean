@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 Stage 266: with log utility, the complete-markets equilibrium is pure ownership.
 
 States `S` with probabilities `π`, aggregate output `Y s > 0`, households `I` with

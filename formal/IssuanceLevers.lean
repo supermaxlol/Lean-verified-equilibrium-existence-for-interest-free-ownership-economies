@@ -7,6 +7,8 @@ import Mathlib
 import ConstrainedShares
 
 /-!
+
+**Status: PROVED.**
 # What the issuance rule controls (Stage 933)
 
 In the single-saver state of Stages 909 and 910, each non-saver holds the floor

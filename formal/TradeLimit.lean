@@ -2,6 +2,8 @@ import TradeConvergence
 
 /-! Stage 472: exact long-run ownership under secondary trading.
 
+**Status: PROVED.**
+
 Stage 441 bounded the distance of a share from `1/n` by `ρ^t·(initial) + Eρ/(1−ρ)` when trade
 moves the share by at most `E` per date. Whether shares converge EXACTLY to `1/n` under
 persistent trade was open. Write `e_t` for the change in the share caused by date-`t` trade

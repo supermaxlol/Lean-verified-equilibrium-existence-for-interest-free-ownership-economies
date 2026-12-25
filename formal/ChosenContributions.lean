@@ -2,6 +2,8 @@ import FairShares
 
 /-! Stage 819 : members choose their own contributions.
 
+**Status: PROVED.**
+
 802 takes the contributions `τ_h` as given. Here household `h` has endowment `w_h > 0` and patience `δ_h > 0`, and
 lives two dates (or, in the steady state, one date's saving decision). It consumes `w_h − τ_h` now and `R τ_h` later,
 where `R` is the gross return of the fund, with utility `log (w_h − τ_h) + δ_h log (R τ_h)`. There is no

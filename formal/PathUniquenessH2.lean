@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 # Stage 387: uniqueness of the horizon-two equilibrium path for every γ > 0
 
 Stage 383 (`PathUniquenessGS.lean`) proved path uniqueness for the stage 364 model only for

@@ -8,6 +8,8 @@ import ProductionHolder
 import WageGrant
 
 /-!
+
+**Status: PROVED.**
 # Better technology raises wages, not the return (Stage 935)
 
 Compare two stationary economies (Stages 917 and 921) that differ only in productivity `A`.

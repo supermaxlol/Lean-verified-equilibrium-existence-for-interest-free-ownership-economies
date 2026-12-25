@@ -2,6 +2,8 @@ import ConvexContribution
 
 /-! Stage 455: contributions that feed later-period ownership.
 
+**Status: PROVED.**
+
 Stages 452/454 gave each household's best one-period contribution. Here contributions buy
 ownership. Household `i` starts with `u0 i ≥ 0` units (total `N0 = Σ u0 > 0`), contributes
 `c i > 0` every period (e.g. its stage-452 best response `θα/κ_i`, which does not depend on

@@ -7,6 +7,8 @@ import Mathlib
 import RankPreservation
 
 /-!
+
+**Status: PROVED.**
 # Strict rank order on the joint path (Stage 901)
 
 Stage 897 showed weak rank order is kept. Here the strict version: a household that starts

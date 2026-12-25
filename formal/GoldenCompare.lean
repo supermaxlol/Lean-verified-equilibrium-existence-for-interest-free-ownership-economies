@@ -8,6 +8,8 @@ import DepreciationGolden
 import TransitionOptimal
 
 /-!
+
+**Status: PROVED.**
 # The patient stock lies below the golden-rule stock (Stage 982)
 
 With depreciation `0 < δ`, the golden-rule stock `k_g = (αA/δ)^(1/(1-α))` is where the marginal

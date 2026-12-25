@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 Stage 253: issuance dynamics as a trading equilibrium.
 
 Each period the stock of ownership units grows by the factor `1 + g`; a fraction `σ` of

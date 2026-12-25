@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 # Self-reproduction of a produced-capital ownership economy (Step D)
 
 Step D of the self-reproducing ownership economy (Stages 872–877).

@@ -7,6 +7,8 @@ import Mathlib
 import RamseyConcave
 
 /-!
+
+**Status: PROVED.**
 # An optimal finite-horizon capital path exists, with partial depreciation (Stage 995)
 
 Resources `f(K) = A K^α + (1-δ)K` (Stage 979) with `0 ≤ α`, `0 ≤ A` and `δ ≤ 1`. Fix a horizon

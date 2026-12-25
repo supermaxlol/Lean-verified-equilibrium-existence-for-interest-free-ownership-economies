@@ -1,6 +1,8 @@
 import ManyTrap
 
 /-! Stage 591: for three or more households a lead persists strictly below the local value, with an
+
+**Status: NEGATIVE.**
 explicit threshold.
 
 Stage 590 gave the `n`-household bracket `[1 + lam, 1 + (n − 1) lam]` for the equalisation boundary

@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 Stage 301: costly state verification and interest-free debt.
 
 A borrower needs `I` from a lender.  Project output `y s ≥ 0` depends on a finite state `s`

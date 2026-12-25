@@ -7,6 +7,8 @@ import Mathlib
 import LabourAllTypes
 
 /-!
+
+**Status: PROVED.**
 # Aggregate labour supply over household types (Stage 1004)
 
 Stage 1003 gave the hours `lopt w m φ = max 0 ℓ*` of one household type. Here there are finitely

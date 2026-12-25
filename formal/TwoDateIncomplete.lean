@@ -2,6 +2,8 @@ import FixedPointTheorems.brouwer
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 # Stage 388: two dates, consumption today, incomplete markets tomorrow
 
 Stage 386 proved existence of equilibrium with incomplete markets and heterogeneous CRRA for a

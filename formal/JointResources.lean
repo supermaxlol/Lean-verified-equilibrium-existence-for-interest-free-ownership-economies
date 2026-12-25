@@ -7,6 +7,8 @@ import Mathlib
 import LabourCapitalCRS
 
 /-!
+
+**Status: PROVED.**
 # Where output goes in the economy with chosen labour (Stage 975)
 
 Capital per unit of labour `k > 0`, total labour `L > 0`, worker labour `L_w`. The holder earns

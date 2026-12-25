@@ -7,6 +7,8 @@ import ESCPrivacyPreservingTransaction1959
 import PrivacyConstitutionCapstone1952
 
 /-!
+
+**Status: PARTIAL.**
 # Stage 1960 — PrivacyPreservingProductiveFinanceCapstone1960 (PARTIAL)
 
 Plan confirmation (FULL_PLAN_1881_1960, Wave X 1953-1960, read in full):

@@ -8,6 +8,8 @@ import ContribContraction
 import WealthSavingContraction
 
 /-!
+
+**Status: PROVED.**
 # Error bounds (Stage 1091)
 
 A map `T` on a metric space is a contraction with factor `K < 1` and has a fixed point `xs`.

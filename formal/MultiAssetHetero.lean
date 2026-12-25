@@ -2,6 +2,8 @@ import FixedPointTheorems.brouwer
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 # Stage 375: equilibrium with many assets and heterogeneous CRRA (complete markets)
 
 Stage 366 proved existence with two assets (equity and a bond) and heterogeneous CRRA; stage 371

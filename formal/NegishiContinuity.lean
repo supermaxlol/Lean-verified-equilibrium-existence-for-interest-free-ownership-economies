@@ -5,6 +5,8 @@ import IncomeMultiplier
 
 /-! Stage 738: the spending shares are continuous in the planner weights (737's remaining hypothesis).
 
+**Status: PROVED.**
+
 737 found Negishi weights by Brouwer, given that each household's spending share `Φ_h` at the weighted planner
 optimum is continuous in the weight profile. Here that hypothesis is derived, from theorems already in the program:
 

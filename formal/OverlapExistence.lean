@@ -2,6 +2,8 @@ import OverlapUniqueness
 import MultiIssueEquilibrium
 
 /-! Stage 489: existence of the joint equilibrium with overlapping payoffs under common
+
+**Status: PROVED.**
 beliefs.
 
 Stage 483 proved that the joint issue equilibrium with overlapping payoffs is unique, but not

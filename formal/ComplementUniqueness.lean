@@ -2,6 +2,8 @@ import HeterogeneousCRRA
 
 /-! Stage 482: uniqueness for every mixture of CES households, including complements.
 
+**Status: PROVED.**
+
 Stage 478 proved uniqueness of the joint issue equilibrium only when every household has
 elasticity `σ_h ≥ 1` (gross substitutes). Stage 471 covered `0 < σ < 1` only for one common
 elasticity. Here the households have any elasticities `σ_h > 0`, any weights and any wealth.

@@ -8,6 +8,8 @@ import DiminishingWelfare
 import GovernanceWelfare
 
 /-!
+
+**Status: PROVED.**
 # Taxation, redistribution and common infrastructure (Stage 1087)
 
 Incomes `y i` of `N` households. A flat levy `τ ∈ [0, 1]` funds an equal transfer, so household

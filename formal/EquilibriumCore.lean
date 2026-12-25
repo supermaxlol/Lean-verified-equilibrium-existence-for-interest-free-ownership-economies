@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 Stage 265: a competitive equilibrium allocation lies in the core.
 
 Exchange economy, households `I`, goods `S`, endowments `ω`, utilities `U`.  At prices

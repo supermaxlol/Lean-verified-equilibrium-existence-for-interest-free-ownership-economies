@@ -7,6 +7,8 @@ import Mathlib
 import DepreciationWage
 
 /-!
+
+**Status: PROVED.**
 # Resources balance at every date, from any holdings (Stage 943)
 
 Stage 927 checked the goods market only at the stationary state. This stage checks it at every

@@ -1,6 +1,8 @@
 import Mathlib
 
 /-! Stage 571: a price-free consumption floor for log utility (first module of the stage-390 redesign for
+
+**Status: PROVED.**
 Gap C at `γ = 1`; open-problems finding 59).
 
 Stage 390 (`ConsumptionFloor.lean`) proves sequential existence for `γ > 1`. Its only use of `γ > 1` is that utility

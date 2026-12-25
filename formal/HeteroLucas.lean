@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PARTIAL.**
 Stage 299: heterogeneous Lucas economy with debt.
 
 Households differ in their tree share `θ i` (all share CRRA `0 < p < 1`).  Besides the tree,

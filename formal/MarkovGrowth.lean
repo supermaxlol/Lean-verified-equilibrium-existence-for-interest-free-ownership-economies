@@ -4,6 +4,8 @@ import GrowingState
 
 /-! Stage 449: serially correlated shocks (a Markov chain) in the stage-443 run.
 
+**Status: PROVED.**
+
 Stage 445 assumed i.i.d. shocks. Here the shock follows a Markov chain on a finite state set:
 `P s s'` is the probability of moving from state `s` to `s'` (`P ≥ 0`, rows sum to 1). Given
 the current state `s`, a path over the next `T` dates is `p : Fin T → Sh`, with probability

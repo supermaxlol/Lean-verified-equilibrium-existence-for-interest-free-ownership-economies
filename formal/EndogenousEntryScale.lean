@@ -1,6 +1,8 @@
 import DynamicIntegratedEconomy
 
 /-!
+
+**Status: PROVED.**
 # Stage 854: Endogenous enterprise entry, exit, and investment scale inside the integrated economy
 
 Stage 846 (`IntegratedOwnershipEconomy`) allows arbitrary compact convex production sets `Y j` with

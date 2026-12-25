@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PARTIAL.**
 Stage 308: Random audits (Mookherjee–Png) and interest-free contracts.
 
 Finite states `s` with output `y s`.  The borrower reports `m`, repays `R m`, and the lender audits the

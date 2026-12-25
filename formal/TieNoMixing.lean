@@ -7,6 +7,8 @@ import Mathlib
 import TieConvergence
 
 /-!
+
+**Status: NEGATIVE.**
 # Without equal issuance, the starting split persists (Stage 942)
 
 Stage 940's convergence needs the equal part of issuance, `c = (1 - λ) γ / n > 0`. This stage

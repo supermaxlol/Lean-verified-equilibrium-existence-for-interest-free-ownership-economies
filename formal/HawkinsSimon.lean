@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 # Hawkins–Simon for input-output economies
 
 A nonnegative input matrix `A` is *productive* when some strictly positive activity

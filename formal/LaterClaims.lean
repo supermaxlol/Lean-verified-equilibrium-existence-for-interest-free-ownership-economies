@@ -3,6 +3,8 @@ import ForwardFormation
 
 /-! Stage 799: later-date claims, part 1. The path, boundedness and assembly layer.
 
+**Status: PARTIAL.**
+
 797 derived the date-1 claim. A unit also carries every later date's payout from the fund, and pricing that stream
 by 795 (iii) needs each date's per-unit payout to be continuous in formation holdings and uniformly bounded. Here the
 problem is reduced to ONE remaining input, the continuity of 788's date map in the state (G1–G2 below).

@@ -7,6 +7,8 @@ import Mathlib
 import NoGrantConcentration
 
 /-!
+
+**Status: PROVED.**
 # The equal grant keeps every household in (Stage 904)
 
 Stage 903 showed that without the grant (`λ = 1`) a less patient household's share goes to zero.

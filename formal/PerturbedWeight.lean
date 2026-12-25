@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PARTIAL.**
 # Stage 342: perturbing a weight that has Afriat numbers with a margin
 
 Debreu's consumer `k` trades `x p = w p · (e_k − p_k p)`, so with any Afriat numbers `V, λ` the

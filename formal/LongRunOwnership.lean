@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PARTIAL.**
 # Stage 357: the long-run distribution, wealth-dependent access, growth, and forward-looking saving
 
 Builds on the stage-356 issuance equilibrium (definitions restated here so the file stands alone).

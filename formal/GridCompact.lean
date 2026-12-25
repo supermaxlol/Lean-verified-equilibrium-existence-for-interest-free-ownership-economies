@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PARTIAL.**
 # Stage 349: the compactness step of the grid route
 
 Stage 343 (`GridLimit`) took a sequence of grid economies and assumed the grid utilities

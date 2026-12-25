@@ -3,6 +3,8 @@ import IssuanceContinuation
 
 /-! Stage 583: stage 580's nondegeneracy hypothesis, reduced to a linear-algebra statement.
 
+**Status: PARTIAL.**
+
 Stage 580 (`unique_all_model`) proves Gap B on `[0, ē]` under the hypothesis that at every positive
 zero `(x, e)` of the class map `Φ` the price-Jacobian `v ↦ DΦ(x, e)(v, 0)` is injective. Stage 570
 computed that Jacobian only at `e = 0`. Here it is computed at every issuance level.

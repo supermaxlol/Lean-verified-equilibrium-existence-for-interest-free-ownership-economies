@@ -4,6 +4,8 @@ import GrowingState
 
 /-! Stage 445: a probability law on shocks and expectations for the stage-443 run.
 
+**Status: PROVED.**
+
 Shocks are i.i.d. over dates with law `π` on a finite set of states (`π ≥ 0`, `Σ π = 1`).
 Over a horizon `T`, a path is `p : Fin T → Sh` with probability `Π_t π(p_t)`; it is extended
 past `T` by a fixed state (irrelevant before `T`, by non-anticipation).

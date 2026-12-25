@@ -2,6 +2,8 @@ import PowerCostFeedback
 import RiskAverseLimit
 
 /-! Stage 476: equalisation under any mixed payout rule with general contribution
+
+**Status: PROVED.**
 responses.
 
 Household `i` keeps `k_i = lam + (1 − lam) x_i` of what its contribution produces (stage 463)

@@ -8,6 +8,8 @@ open scoped BigOperators
 open GEOverlap
 
 /-!
+
+**Status: PARTIAL.**
 Stage 254: production equilibrium with convex-valued demand and supply.
 
 Wires the set-valued Gale–Nikaido–Debreu engine (`SetValuedGND`) into a production economy whose

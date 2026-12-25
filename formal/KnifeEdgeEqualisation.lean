@@ -1,6 +1,8 @@
 import PairEqualisation
 
 /-! Stage 588: the knife-edge `r (1 − lam) = 1 + lam` for two households, and the exact
+
+**Status: PROVED.**
 equalisation criterion.
 
 Stage 587 proved equalisation of the two shares when `r (1 − lam) < 1 + lam` and a persistent

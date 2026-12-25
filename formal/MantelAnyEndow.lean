@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PARTIAL.**
 Stage 323 (extends stage 312, whose full development is reproduced below): Mantel for any
 endowments bounded away from zero, with the excess demand rescaled by a positive constant
 (`mantel_any_endow`).  Rescaling keeps the zeros of `Z`, so the equilibrium prices are unchanged.

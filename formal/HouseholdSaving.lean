@@ -6,6 +6,8 @@ Authors: Shehzad Ahmed
 import IntegratedStationary
 
 /-!
+
+**Status: PROVED.**
 # Saving from household choice at the stationary state (Stage 1106)
 
 Setting: a stationary equilibrium of the integrated economy (Stage 1015, `IsStationary`) with

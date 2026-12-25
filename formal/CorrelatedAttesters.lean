@@ -9,6 +9,8 @@ import EvidenceGate
 import OwnershipAMMAndConsensus
 
 /-!
+
+**Status: PARTIAL.**
 # Multiple attesters and correlated errors (Stage 1055)
 
 A finite probability space `Ω` with weights `μ ω ≥ 0` summing to one. `P A = ∑ ω ∈ A, μ ω`.

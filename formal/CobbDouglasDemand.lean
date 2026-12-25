@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 Stage 252: Cobb–Douglas demand derived from utility maximisation.
 
 For weights `α s > 0` summing to one, prices `p s > 0` and wealth `w > 0`, the bundle

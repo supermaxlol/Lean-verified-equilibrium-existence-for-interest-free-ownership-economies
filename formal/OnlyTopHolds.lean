@@ -7,6 +7,8 @@ import Mathlib
 import StationaryHolder
 
 /-!
+
+**Status: NEGATIVE.**
 # Only the most patient hold capital (Stage 924)
 
 Stage 908 showed that the most patient household holding all capital is a stationary state.

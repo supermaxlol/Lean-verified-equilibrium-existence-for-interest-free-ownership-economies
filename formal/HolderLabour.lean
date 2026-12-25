@@ -8,6 +8,8 @@ import LabourIncomeEffect
 import DepreciationGolden
 
 /-!
+
+**Status: PROVED.**
 # The capital holder works less (Stage 958)
 
 At the stationary state of Stage 922 the most patient household holds `K = K*_δ` and earns the net

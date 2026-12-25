@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 # Stage 352: ownership neutrality from utility maximisation
 
 Stage 250 took the Cobb–Douglas demand rule as given; stage 252 showed it is the unique

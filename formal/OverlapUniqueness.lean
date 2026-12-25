@@ -2,6 +2,8 @@ import ComplementUniqueness
 
 /-! Stage 483: the joint issue equilibrium with overlapping payoffs is unique.
 
+**Status: PROVED.**
+
 Stage 480 solved one log household's problem when issue `j` pays `R s j ≥ 0` per unit in state
 `s` and payoffs overlap across states. Here several log households `h`, with their own beliefs
 `π h` and savings `S h > 0`, buy units `u h j ≥ 0` at prices `q j`, and firms supply

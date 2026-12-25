@@ -7,6 +7,8 @@ import Mathlib
 import LabourCapitalCRS
 
 /-!
+
+**Status: PROVED.**
 # When the holder works, in terms of deep parameters only (Stage 976)
 
 At the patient stationary stock `k* = K*_δ` (Stage 966), write `w = (1-α)A k*^α` for the wage

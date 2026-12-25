@@ -1,6 +1,8 @@
 import ProducedCapitalPath
 
 /-!
+
+**Status: PROVED.**
 # Step B: a constitutional fund inside the produced-capital path
 
 Household `i` pays the share `τ i ∈ [0, 1)` of its date wealth into a fund at the

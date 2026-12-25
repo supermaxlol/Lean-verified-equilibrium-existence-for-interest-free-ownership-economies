@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: NEGATIVE.**
 Stage 328 (extends stage 324): the Mantel utility is not lower semicontinuous on ANY compact
 price set, including Debreu's `S_ε`.  It never takes a value strictly between `-2` and `-1`
 (`uu_gap`), so continuity plus connectedness of `ℝ^S` is impossible (`not_lsc_compact`,

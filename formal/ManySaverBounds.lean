@@ -7,6 +7,8 @@ import Mathlib
 import ManySaverReduce
 
 /-!
+
+**Status: PROVED.**
 # Many savers: a ceiling on any share and bounds on the saving mass (Stage 973)
 
 Setting of Stage 967, with a stationary split `s` on the simplex and saving mass

@@ -2,6 +2,8 @@ import Mathlib
 
 /-! Stage 567: utility for risk aversion γ ≤ 1, and why the level floor fails (Gap C, findings 48, 53–55).
 
+**Status: NEGATIVE.**
+
 Sequential existence (stage 390, `ConsumptionFloor.lean`) is proved for CRRA utility with `γ > 1`, where
 `u γ c = −c^(1−γ)/(γ−1) ≤ 0` and `u → −∞` at `0`. That sign gives a consumption floor from utility levels alone.
 Gap C asks for `γ ≤ 1`. This stage settles the utility side and pins down the obstruction:

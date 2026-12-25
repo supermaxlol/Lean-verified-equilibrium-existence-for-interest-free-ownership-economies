@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 # Stage 861: Undiscounted infinite-horizon average-reward reserve control via span contraction
 
 Ported and adapted to Lean 4.35 from `PaperLib.Probability.Control.SpanContraction`

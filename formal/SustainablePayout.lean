@@ -2,6 +2,8 @@ import Mathlib
 
 /-! Stage 801: the payout share chosen, not supplied.
 
+**Status: PARTIAL.**
+
 Stages 787–800 run the fund on a SUPPLIED payout share `ρ`. Here `ρ` is chosen by the fund's own members. The fund
 keeps the share `(1 − ρ)(1 − κ)` of its balance each date (787: payout `ρ`, claims cap `κ`) and receives an inflow
 `I > 0` (contributions plus dividends; 788). Write `q(ρ) = κ + ρ(1 − κ) = 1 − (1 − ρ)(1 − κ)`.

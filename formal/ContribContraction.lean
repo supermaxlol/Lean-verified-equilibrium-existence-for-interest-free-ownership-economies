@@ -2,6 +2,8 @@ import ShareDynamics
 
 /-! Stage 608: with every household contributing, shares forget where they started.
 
+**Status: PARTIAL.**
+
 Stage 531's share step is `x' = (x · g + e) / ∑ (x · g + e)`. When shares sum to one, `x · g + e = (diag g + e 1ᵀ) x`,
 so the step is the projective action of a matrix with every entry positive as soon as every `e h > 0`. Here we prove,
 by hand, the one-step contraction behind Birkhoff's theorem for this matrix.

@@ -6,6 +6,8 @@ Authors: Shehzad Ahmed
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 # Reciprocal ownership: rules that respond to the distribution they create (Stage 881)
 
 Earlier stages fix the issuance rule and study the ownership distribution it produces

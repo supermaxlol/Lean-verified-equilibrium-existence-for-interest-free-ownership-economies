@@ -7,6 +7,8 @@ import Mathlib
 import ConstrainedShares
 
 /-!
+
+**Status: PROVED.**
 # Many savers: the stationary split reduces to one number (Stage 967)
 
 There are `n` households. Household `i` saves the fixed fraction `κ_i > 0`. New issuance grows the

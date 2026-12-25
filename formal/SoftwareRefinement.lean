@@ -8,6 +8,8 @@ import FinancingClaims
 import GovernanceComparison
 
 /-!
+
+**Status: PROVED.**
 # A refinement proof for a software implementation (Stage 1097)
 
 The priority waterfall of Stage 1067 is a specification. Here a tail-recursive implementation,

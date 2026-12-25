@@ -7,6 +7,8 @@ import Mathlib
 import LabourCapitalCRS
 
 /-!
+
+**Status: PROVED.**
 # The stationary state with chosen labour is unique (Stage 977)
 
 Stage 966 built one joint stationary state: capital per unit of labour `k* = K*_δ`, and total

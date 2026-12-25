@@ -8,6 +8,8 @@ import CredentialFoundationCapstone1888
 import EvidenceProvenance1814
 
 /-!
+
+**Status: PARTIAL.**
 # Stage 1953 — AssetProvenanceCredential1953 (PARTIAL)
 
 Plan confirmation (FULL_PLAN_1881_1960, Wave X 1953-1960, read in full):

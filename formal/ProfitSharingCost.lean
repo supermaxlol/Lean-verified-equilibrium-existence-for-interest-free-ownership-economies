@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 Stage 303: the price of profit sharing under costly verification (builds on stage 301).
 
 New results at the end: total surplus splits between lender and borrower; debt beats

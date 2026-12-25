@@ -2,6 +2,8 @@ import Mathlib
 
 /-! Stage 574: the utility interface behind stage 390, step 1 of the Gap C redesign.
 
+**Status: PROVED.**
+
 Stage 390 (`ConsumptionFloor`) proves equilibrium existence for CRRA utility with `γ > 1`. Its proof
 uses only a few facts about `u`. This file collects those facts in a structure `Util`:
 

@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 Stage 268: ownership implements the complete-markets equilibrium for homothetic utility.
 
 Generalises stage 266 from log utility to any felicity `u` with a marginal-utility function

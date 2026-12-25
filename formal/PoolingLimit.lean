@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 Stage 310: the pooling limit.
 
 Stage 304 proved that with `N` members, common loss variance `v` and common correlation `ρ`, the

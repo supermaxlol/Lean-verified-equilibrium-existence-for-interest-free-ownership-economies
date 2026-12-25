@@ -7,6 +7,8 @@ import Mathlib
 import TwoHouseholdJoint
 
 /-!
+
+**Status: PROVED.**
 # How fast the two-household joint path converges (Stage 892)
 
 Stage 888 proved that the two-household joint path converges to one resting share. It gave no

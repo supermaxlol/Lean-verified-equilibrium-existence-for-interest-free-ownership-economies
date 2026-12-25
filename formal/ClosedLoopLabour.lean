@@ -8,6 +8,8 @@ import ClosedLoop
 import LabourIssuance
 
 /-!
+
+**Status: PROVED.**
 # The closed loop with unequal labour (Stage 944)
 
 Stage 927 closed the loop with equal labour. This stage allows any positive labour weights `ℓ`

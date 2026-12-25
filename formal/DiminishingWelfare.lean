@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 # Stage 362: diminishing marginal utility — why the distribution of ownership matters
 
 Stage 250 shows that consumption shares equal ownership (wealth) shares, so with total

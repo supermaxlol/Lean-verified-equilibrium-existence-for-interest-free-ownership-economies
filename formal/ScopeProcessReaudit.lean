@@ -7,6 +7,8 @@ import CanonicalJointTuple
 import ShareConvergence
 
 /-!
+
+**Status: PARTIAL.**
 # Scope and process re-audit (Stage 1780)
 
 Integrated in v2.34. Residuals 11--12

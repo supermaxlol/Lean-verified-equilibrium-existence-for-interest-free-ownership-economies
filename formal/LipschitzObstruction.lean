@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: NEGATIVE.**
 # Stage 355: why a uniform Lipschitz bound cannot close continuous Mantel
 
 Stage 353 shows that a Walras excess demand which is bounded and `Lz`-Lipschitz on the cap is

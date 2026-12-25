@@ -2,6 +2,8 @@ import FixedPointTheorems.brouwer
 import Mathlib
 
 /-!
+
+**Status: PARTIAL.**
 # Stage 390: sequential incomplete-markets equilibrium on an event tree (CRRA, γ > 1)
 
 The existence proof for sequential incomplete markets on an event tree needs

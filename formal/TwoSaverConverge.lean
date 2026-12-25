@@ -8,6 +8,8 @@ import TwoSaverMonotone
 import TwoSaverUnique
 
 /-!
+
+**Status: PROVED.**
 # The two-saver share path reaches the unique split from any start (Stage 964)
 
 Two households save the fractions `κ₁, κ₂ > 0`. New issuance grows the share base by `γ > 0`, and

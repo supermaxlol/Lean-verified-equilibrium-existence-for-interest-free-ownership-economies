@@ -7,6 +7,8 @@ import Mathlib
 import CapitalOutput
 
 /-!
+
+**Status: PROVED.**
 # The saving rate and the consumption share (Stage 938)
 
 In the stationary state of Stages 922 and 923 the economy invests `δ K` each date to replace wear

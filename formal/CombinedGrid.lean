@@ -3,6 +3,8 @@ import ConcavePeak
 
 /-! Stage 533b: stage 533 applied to stage 524's voters.
 
+**Status: PROVED.**
+
 (i) `vc_grid_condorcet`: with stage 524's expected values `VC` (different beliefs, different CRRA with `δ > -1`,
     positive payoffs), the weighted median of grid favourites is beaten by no grid rate.
 

@@ -8,6 +8,8 @@ import RamseyConverge
 import RamseyStationary
 
 /-!
+
+**Status: PARTIAL.**
 # Comparative statics of the stationary stock and the speed of convergence (Stage 1000)
 
 Resources `f(K) = A K^α + (1-δ)K` (Stage 979), log utility, `0 < β < 1`,

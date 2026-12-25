@@ -1,6 +1,8 @@
 import PathUniquenessNoIssuance
 
 /-!
+
+**Status: PROVED.**
 # Stage 396: path uniqueness with two patience classes, every γ > 1, every horizon
 
 Setting: the stage-364 system with no issuance (`g = 0`), `IsFix N π c κ ρ` with

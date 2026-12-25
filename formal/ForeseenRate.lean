@@ -2,6 +2,8 @@ import Mathlib
 
 /-! Stage 525: a pooling rate that households foresee, for any period model.
 
+**Status: PARTIAL.**
+
 Stage 524 does not let households foresee the pooling rate when they buy. Suppose households anticipate a rate
 `r`, buy, produce, file and vote, and the vote returns `V r`. A foreseen rate is a fixed point `V r = r`. Stage 520
 proves one exists under common beliefs and log utility. Here, for any beliefs and risk aversions:

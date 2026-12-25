@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 Stage 272: share claims are solvent in every state; fixed claims are not, and they amplify
 the dispersion of what is left.
 

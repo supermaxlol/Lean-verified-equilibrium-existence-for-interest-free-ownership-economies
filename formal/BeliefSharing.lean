@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PARTIAL.**
 Stage 284: households with different beliefs (log utility).
 
 Household `i` believes state `s` has probability `π i s`.  Let `w i` be wealth shares and

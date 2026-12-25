@@ -7,6 +7,8 @@ import Mathlib
 import RamseySufficient
 
 /-!
+
+**Status: PROVED.**
 # Which way consumption moves along an Euler path (Stage 983)
 
 Setting of Stage 980, with `0 ≤ δ` and `0 < β < 1`.

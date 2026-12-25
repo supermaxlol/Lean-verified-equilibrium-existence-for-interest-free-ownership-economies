@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: NEGATIVE.**
 # Stage 325 — the rescaling in stage 323 is necessary
 
 Stage 323 realizes *a positive multiple* of an arbitrary Walras-law excess-demand

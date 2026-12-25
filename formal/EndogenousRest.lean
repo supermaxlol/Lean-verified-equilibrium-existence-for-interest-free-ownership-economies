@@ -2,6 +2,8 @@ import FixedPointTheorems.brouwer
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 # Stage 365: a long-run distribution with wealth-dependent patience and access
 
 Continues stages 356, 363 and 364 (definitions restated). Ownership shares `x` lie in the simplex.

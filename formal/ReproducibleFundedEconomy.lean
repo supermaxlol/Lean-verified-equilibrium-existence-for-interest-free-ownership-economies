@@ -5,6 +5,8 @@ Authors: Shehzad Ahmed
 
 # The joining theorem: a closed, funded economy on a productive technology
 
+**Status: PARTIAL.**
+
 This file puts four pieces together on one set of primitives.
 
 * Step C (`ClosedProducedPath`): a closed economy with no outside endowments of produced goods

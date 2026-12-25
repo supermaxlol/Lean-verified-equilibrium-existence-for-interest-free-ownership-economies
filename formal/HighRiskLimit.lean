@@ -3,6 +3,8 @@ import BoundedMixedLimit
 
 /-! Stage 484: the risk-averse holdings-feedback limit for every risk penalty `v > 0`.
 
+**Status: PROVED.**
+
 Stage 473 proved that under pure pro-rata payout with mean-variance contributors (risk
 penalty `v`, cost `κ`) every share converges to `1/n` when `0 < v ≤ κ`, and showed
 (`order_reversal`) that for `v > κ` the order of holdings can reverse, so its monotone

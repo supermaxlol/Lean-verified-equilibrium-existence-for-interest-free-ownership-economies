@@ -7,6 +7,8 @@ import IncomeAndCapacityProof1956
 import RuleVersionBoundVerification1908
 
 /-!
+
+**Status: PARTIAL.**
 # Stage 1957 — VersionedContractComplianceProof1957 (PARTIAL)
 
 Plan confirmation (FULL_PLAN_1881_1960, Wave X 1953-1960, read in full):

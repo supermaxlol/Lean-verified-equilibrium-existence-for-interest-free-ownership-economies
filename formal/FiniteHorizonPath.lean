@@ -2,6 +2,8 @@ import FixedPointTheorems.brouwer
 import Mathlib
 
 /-!
+
+**Status: PARTIAL.**
 # Stage 364: an equilibrium path with forward-looking saving, finite and infinite horizon
 
 Continues stages 357 and 363 (definitions restated). Households have CRRA utility with curvature

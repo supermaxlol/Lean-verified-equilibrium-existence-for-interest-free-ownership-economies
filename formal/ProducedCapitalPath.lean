@@ -1,6 +1,8 @@
 import DynamicIntegratedEconomy
 
 /-!
+
+**Status: PROVED.**
 # Produced capital: a perfect-foresight ownership economy with an input-output technology
 
 Step A of the self-reproducing ownership economy (Stages 872–877).

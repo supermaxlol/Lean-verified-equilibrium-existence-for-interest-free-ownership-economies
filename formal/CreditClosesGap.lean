@@ -7,6 +7,8 @@ import Mathlib
 import CashTransferFormula
 
 /-!
+
+**Status: PARTIAL.**
 # Interest-free credit to bidders closes the gap (Stage 900)
 
 Stage 894 left borrowing to bid open. Here bidders may add an interest-free credit line `B ≥ 0`
