@@ -14,7 +14,8 @@ with everything else at yearly numbers, as long as financing is never shut.**
 
 1. A household values a unit today at least as it values what the unit returns next date.
    Its consumption is then at most `g` times its mean at the next nodes (`save_ge`, `margin_mean`).
-   This is linear, so it holds for all people together.
+   This is linear, so it holds for all people together. Consumption here is what is left after the
+   cost of work.
 2. Compute can stand idle at a next node only if capital fell a lot. Then people ate capital. By
    step 1 they go on eating at least that much, divided by `g` each date, in the mean.
 3. Output later is at most what is made at full use of compute, however much compute is

@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 2052,
-  "audited_endpoints": 22114,
+  "module_count": 2053,
+  "audited_endpoints": 22124,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -45251,7 +45251,7 @@
       "stage": "CORE",
       "title": "A shock that damages one stock, and who pays for it",
       "source": "formal/CoreHits.lean",
-      "source_sha256": "feaa3b9cf73c79ed74c679d71cca7d5dd9fb66079a00caf41bf299b37df92e80",
+      "source_sha256": "cfded6092c870cfbe5fec091875fa5029a77682dafb526be4d66104bc9f93be9",
       "audit_log": "evidence/axioms/CoreHits.txt",
       "audit_log_sha256": "0015a112690419bc6307ab4e2a218642516c14a25772feefe654fa7b84aa95fb",
       "audited_declarations": [
@@ -45606,7 +45606,7 @@
       "stage": "CORE",
       "title": "The rule on idle compute is not needed at yearly numbers, while financing stays open",
       "source": "formal/CoreIdleYearly.lean",
-      "source_sha256": "1157d7567843fdcf99b8fb0d9bc1e86db3d75efb5e06d63db091ee2ddb31f5bc",
+      "source_sha256": "16cc1e256e82b426e41186a08075107f619a4b063b1af4f48003fc4f221bd4c4",
       "audit_log": "evidence/axioms/CoreIdleYearly.txt",
       "audit_log_sha256": "4a124533ca49c551665cfc517e8475ab7cda05597758d3c866bfb0a433d213c4",
       "audited_declarations": [
@@ -45622,6 +45622,26 @@
         "CoreIdleYearly.one_date_NEGATIVE",
         "CoreIdleYearly.yearO_ok",
         "CoreIdleYearly.slow_witness"
+      ]
+    },
+    "CorePartPrices": {
+      "stage": "CORE",
+      "title": "What a claim on one sector's stock is worth against a claim on another's",
+      "source": "formal/CorePartPrices.lean",
+      "source_sha256": "408e8051d6ffb1f317f79f7f5da5d5437d61242f89d1287c232e4f54847c1740",
+      "audit_log": "evidence/axioms/CorePartPrices.txt",
+      "audit_log_sha256": "891f6df54c2574e55cc9b21e907e2c60d5a0e5d643566ba73b1d477539da4a50",
+      "audited_declarations": [
+        "CorePartPrices.part_eq",
+        "CorePartPrices.parts_make_whole",
+        "CorePartPrices.same_price",
+        "CorePartPrices.whole_is_one",
+        "CorePartPrices.parts_best",
+        "CorePartPrices.price_pos",
+        "CorePartPrices.dearer_if_safer",
+        "CorePartPrices.one_price_NEGATIVE",
+        "CorePartPrices.alikeD_base",
+        "CorePartPrices.part_witness"
       ]
     }
   },
