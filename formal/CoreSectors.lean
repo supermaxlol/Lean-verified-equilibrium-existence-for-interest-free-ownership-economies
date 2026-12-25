@@ -11,6 +11,8 @@ import CoreReads
 /-!
 # Named stocks of capital in sectors that use each other's goods
 
+**Status: PROVED.**
+
 Each sector has its own stock of capital, its own labour and compute, and uses goods of
 other sectors. Each household owns a part of each stock. The core says only that all
 claims add up to all capital. This file says which stock each claim is on, and what

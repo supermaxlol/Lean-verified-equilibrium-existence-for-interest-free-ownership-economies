@@ -9,6 +9,8 @@ import CompleteLoopHoursVoteLasting
 /-!
 # The size of the levy on the ballot, where the levy moves hours
 
+**Status: PROVED.**
+
 `CompleteLoopAmendSizeExact` has a vote on the size of the levy in which voters look at
 their dues only. In `CompleteLoopHoursVoteJoin.hours_loop` a levy on wages moves hours,
 output and compute rent, so such voters miss something. Here they count it.

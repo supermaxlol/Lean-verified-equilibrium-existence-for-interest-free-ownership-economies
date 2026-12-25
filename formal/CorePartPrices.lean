@@ -9,6 +9,8 @@ import CompleteLoopOutcomes
 /-!
 # What a claim on one sector's stock is worth against a claim on another's
 
+**Status: PROVED.**
+
 This gives prices at which nobody trades in the end, because people are alike in proportion. It is not a
 theory of a stock market.
 

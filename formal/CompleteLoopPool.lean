@@ -8,6 +8,8 @@ import CompleteLoopRulePath
 /-!
 # Households share the risk of their wages
 
+**Status: PROVED.**
+
 In `CoreByPlace` each household's part of all wages may differ by shock: one is lucky, another is not. Here households share that
 risk in a pool. At every date each puts in the part `θ` of what it earns, and gets back `θ` times its normal part of all wages. Nothing
 is lent and there is no interest. The pool holds no reserve: what goes in at a date goes out at that date.

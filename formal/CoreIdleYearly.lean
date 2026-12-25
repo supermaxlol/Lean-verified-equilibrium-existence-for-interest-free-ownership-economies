@@ -10,6 +10,8 @@ import CompleteLoopOutcomes
 /-!
 # The rule on idle compute is not needed at yearly numbers, while financing stays open
 
+**Status: PROVED.**
+
 `CompleteLoopHoursVoteCut.idle_votes` has a rule: firms use at most the compute they would want
 under the heaviest levy on wages, and the rest stands idle. Without the rule there may be no
 equilibrium (`CompleteLoopHoursNoRule.no_rule_NEGATIVE`), in an economy whose numbers are far

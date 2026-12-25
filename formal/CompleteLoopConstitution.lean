@@ -10,6 +10,8 @@ import CompleteLoopVoteTreeJoin
 /-!
 # The rules chosen before the first date
 
+**Status: PROVED.**
+
 In `CompleteLoopVoteTreeJoin.complete_no_last_date` the voting rule, the range of the
 split on the ballot and the levy rule are given. Here people choose them, once, before
 the first date. What they choose between are whole economies with no last date.

@@ -9,6 +9,8 @@ import CoreReads
 /-!
 # Many goods, unlike tastes and unlike baskets in the core
 
+**Status: PROVED.**
+
 Goods use each other up in fixed amounts (`A`), and capital, labour and compute add
 value to each. Every sector adds its value with the core's technology. Households have
 their own tastes over goods. Capital, compute, running compute and administration are

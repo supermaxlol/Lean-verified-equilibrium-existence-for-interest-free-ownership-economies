@@ -8,6 +8,8 @@ import CompleteLoopVoteTreeCut
 /-!
 # What comes into a node
 
+**Status: PROVED.**
+
 Six small facts that several files read: capital, capacity and claims that come into
 the first node are the start's, and at any other node what the node before carried
 out. And the claims that come in add up to capital.

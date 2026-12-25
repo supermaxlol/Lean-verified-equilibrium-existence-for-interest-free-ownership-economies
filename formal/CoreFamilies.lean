@@ -9,6 +9,8 @@ import CoreReads
 /-!
 # Births, deaths and inheritance inside families
 
+**Status: PROVED.**
+
 The core has a fixed list of households, and each plans for ever. Here each household is
 a family. People are born into it and die, at dates and after shocks of any kind.
 There is no bound on how many people live, and none on how many are ever born.

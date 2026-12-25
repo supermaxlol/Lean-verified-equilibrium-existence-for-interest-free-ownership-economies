@@ -9,6 +9,8 @@ import CompleteLoopWitness
 /-!
 # Debts that are too large, and the same start as ownership
 
+**Status: PROVED.**
+
 The core starts with claims on capital and no debts. Here households also owe each other at
 the first date: household `j` is owed `owed j` in goods, or owes it when the number is
 negative. The question is whether any returns clear the market.

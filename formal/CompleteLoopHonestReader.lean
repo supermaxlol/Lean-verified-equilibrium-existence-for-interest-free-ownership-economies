@@ -9,6 +9,8 @@ import ArbiterIncentives
 /-!
 # An honest reader, from what readers can lose
 
+**Status: PROVED.**
+
 `CompleteLoopWitness` needs one near reader at every node, and assumes it. Here
 nobody is assumed honest. One hand can pay any reader for a wrong reading. A
 reader has something to lose.

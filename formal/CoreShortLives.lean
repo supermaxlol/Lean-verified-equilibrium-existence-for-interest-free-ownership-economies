@@ -8,6 +8,8 @@ import CompleteLoopTreeRangeInfinite
 /-!
 # Lives that end with no heir, and a failed repair
 
+**Status: PROVED.**
+
 In the core a claim has a holder for ever: a household, or a line in which each
 holder cares for the next one as for itself. Here people are born at each date, live
 `L` dates and leave nothing to anybody. The rule after a failed repair is the

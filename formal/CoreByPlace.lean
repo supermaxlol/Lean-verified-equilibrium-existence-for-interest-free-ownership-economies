@@ -9,6 +9,8 @@ import CompleteLoopOutcomes
 /-!
 # Labour, the ballot and the voting rule may differ by place and date
 
+**Status: PROVED.**
+
 In `CompleteLoopVoteTreeJoin.complete_no_last_date` each household has one amount of
 labour for ever, and every ballot has the same limits and the same voting rule. Here
 all three may differ from node to node, so they may follow what has happened. The

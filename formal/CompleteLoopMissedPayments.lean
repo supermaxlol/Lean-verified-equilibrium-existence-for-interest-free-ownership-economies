@@ -9,6 +9,8 @@ import DebtContractPrimitive
 /-!
 # Payments that are missed, inside the core
 
+**Status: PARTIAL.**
+
 Old loans fall due at the first date of the core. `CompleteLoopDebtOverhang.too_much_debt` shows that when they are
 too large and have to be paid in full, no returns clear. Here a debtor pays what it owes or what it has
 pledged, whichever is less. Who bears the rest, and does the loop go on?

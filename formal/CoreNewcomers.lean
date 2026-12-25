@@ -8,6 +8,8 @@ import CoreByPlace
 /-!
 # People who join the economy with nothing
 
+**Status: PROVED.**
+
 In the core everybody is there from the first date. `CoreFamilies` lets people be born
 into families that are already there. Here somebody joins who has no family in the
 economy and brings no claims. Before that this person earns, uses, holds and owes nothing, and

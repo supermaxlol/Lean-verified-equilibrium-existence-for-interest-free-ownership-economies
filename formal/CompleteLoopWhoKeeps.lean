@@ -9,6 +9,8 @@ import CompleteLoopGroupExit
 /-!
 # Who ends with at least what they started with, rule by rule
 
+**Status: PROVED.**
+
 One question put to every rule on a menu. A rule of the menu (`MenuRule`) is a voting rule,
 a range for the split of the levy, and an equal grant of a part of output, which may be
 zero. Any levy that the core allows may go with it. The question has two readings: in claims,

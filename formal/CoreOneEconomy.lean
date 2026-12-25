@@ -11,6 +11,8 @@ import CompleteLoopLongShare
 /-!
 # One economy: named stocks, steady growth, and people born and dying in families
 
+**Status: PROVED.**
+
 `CoreSectors`, `CoreGrowth` and `CoreFamilies` each read something from an equilibrium of
 the core. This file reads all of it from one equilibrium of one economy, in levels.
 

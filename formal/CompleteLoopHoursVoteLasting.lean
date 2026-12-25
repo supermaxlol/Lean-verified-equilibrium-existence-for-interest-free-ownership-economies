@@ -9,6 +9,8 @@ import CompleteLoopRepairLasting
 /-!
 # Cost jumps that last, in the loop where the vote on the levy moves hours
 
+**Status: PROVED.**
+
 `CompleteLoopHoursVoteJoin.hours_loop` has a vote on the split of the levy that moves
 hours, with no last date. It leaves out jumps in the cost of administration that
 last. `CompleteLoopRepairLasting.lasting_no_last_date` has those jumps, and there the

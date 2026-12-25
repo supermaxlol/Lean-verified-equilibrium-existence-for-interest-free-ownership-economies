@@ -10,6 +10,8 @@ import CompleteLoopVoteTreeJoin
 /-!
 # An equal grant out of claims' income, when people foresee it
 
+**Status: PROVED.**
+
 A part `θ` of output is taken out of what claims earn and goes to every household alike, at
 every date. Everybody knows it when they plan. Does this give people a lasting part of
 ownership?

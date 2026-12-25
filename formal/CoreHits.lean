@@ -9,6 +9,8 @@ import CoreByPlace
 /-!
 # A shock that damages one stock, and who pays for it
 
+**Status: PROVED.**
+
 In `CoreSectors` and `CoreWear` a stock of capital wears by rules that are known a date
 ahead. Here a shock may damage one stock and leave the others whole. The damage to each
 stock may be different after every history, and people know its chances.

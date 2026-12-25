@@ -9,6 +9,8 @@ import CompleteLoopHoursVoteLasting
 /-!
 # The rules and the reserve chosen before the first date, where the levy moves hours
 
+**Status: PROVED.**
+
 `CompleteLoopConstitution` lets people choose the voting rule, the range of the ballot and
 the levy rule before the first date, in the economy where a vote on the levy leaves hours
 alone. Here the vote moves hours, and jumps in the cost of the institution come, both the

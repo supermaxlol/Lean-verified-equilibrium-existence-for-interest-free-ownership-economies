@@ -9,6 +9,8 @@ import CoreByPlace
 /-!
 # People choose how the voting rule changes over time
 
+**Status: PROVED.**
+
 `CompleteLoopConstitution` lets people choose one voting rule for all dates. `CoreByPlace` lets the rule differ by node, but
 the rules there are given. Here people choose the whole path: which rule and which ballot range is in force after each history.
 

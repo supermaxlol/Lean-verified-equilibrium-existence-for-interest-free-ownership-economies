@@ -8,6 +8,8 @@ import CoreSectors
 /-!
 # Stocks that wear at unlike rates, because they are used unlike
 
+**Status: PROVED.**
+
 In `CoreSectors` every stock of capital wears at one rate. Here the wear of a stock has
 two parts. One comes with age and is the same for all. The other comes with use: a
 sector that makes one unit of its good uses up the part `ν g` of it to mend its own

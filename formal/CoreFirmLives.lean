@@ -8,6 +8,8 @@ import CoreHits
 /-!
 # Firms that enter, leave and fail
 
+**Status: PROVED.**
+
 In the core one producer makes everything, and in `CoreSectors` one in each sector. Here each
 sector has many firms, and firms come and go. **This changes nothing for households, for two
 reasons: returns to scale are constant, and all firms that are there use the sector's one best

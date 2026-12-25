@@ -10,6 +10,8 @@ import InstitutionStaysIn
 /-!
 # The complete loop from an institution that is out of order
 
+**Status: PROVED.**
+
 `CompleteLoopVoteTreeJoin.complete_no_last_date` starts with an institution in order. Here
 the institution starts out of order: `y` in place of `x0`, where `x0` is an institution in
 order that the repairs lead back to. The repair is paid from a levy on output with a cap.

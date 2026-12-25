@@ -9,6 +9,8 @@ import CoreReads
 /-!
 # Growth in the core
 
+**Status: PROVED.**
+
 Skill grows by the factor `Γ` a date and every family by the factor `H`, so labour in
 units of skill grows by `G = Γ H`. The core is stationary. This file shows that the
 growing economy is the core in other units, and reads the core's equilibrium back.

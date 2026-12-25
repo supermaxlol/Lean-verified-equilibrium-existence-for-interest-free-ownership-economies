@@ -9,6 +9,8 @@ import CompleteLoopGroupExit
 /-!
 # The less patient owner's part, with real risk
 
+**Status: PROVED.**
+
 `CompleteLoopLongShare.less_patient_vanishes` needs a certain future with financing open. Here the
 future may be risky, financing may shut, and votes and levies go on as in the core.
 

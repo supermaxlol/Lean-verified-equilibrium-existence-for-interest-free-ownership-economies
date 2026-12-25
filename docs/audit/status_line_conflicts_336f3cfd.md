@@ -309,3 +309,12 @@ Lean files checked: 2023. Status lines added: 537. Files listed below were not c
 | `formal/Witness260.lean` | none | none | no stage page |
 | `formal/Witness703_711_754.lean` | PARTIAL | none | known conflict from closure-docs-status-lines, rechecked at base |
 | `formal/Witness832.lean` | none | none | no stage page |
+
+## New files at 49bf9c62
+
+Lean files added since 336f3cfd: 29. Status lines added: 27 (PROVED 26, PARTIAL 1). Files listed below were not changed for the reason given.
+
+| File | Page label | Header label | Reason |
+|---|---|---|---|
+| `formal/CompleteLoopDebtToOwnership.lean` | PARTIAL | none | conflict: page label is PARTIAL and the header lists its results under PROVED with no PARTIAL label, so no label was chosen |
+| `formal/CompleteLoopLot.lean` | PROVED and PARTIAL | none | conflict: page label is PROVED and PARTIAL, so no single status line was chosen |
