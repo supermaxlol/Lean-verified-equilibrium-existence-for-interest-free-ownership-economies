@@ -2,7 +2,7 @@
 
 As of 25 December 2026. Release v2.37 (stages up to 2040 and the complete core) has
 2,024 Lean modules and 21,811 audited declarations. Main has gone on since: the retained
-manifest holds 2,051 modules and 22,102 audited declarations. Capstones
+manifest holds 2,052 modules and 22,114 audited declarations. Capstones
 remain PARTIAL and residual counts remain 0 closed-conditional, 2 NEGATIVE-bounded,
 10 PARTIAL survivors. Every audited declaration uses only the
 three standard axioms. The summary directly below was first written for v2.30 and is
@@ -62,6 +62,10 @@ last date. One of them joins named stocks, growth and families. The rest stand a
   or when it loses its skill, and named people pay for the loss. That is not bankruptcy, since there is no debt.
   A fixed cost, a least size or a better technique kept to one firm breaks it (`fixed_cost_NEGATIVE`,
   `least_size_NEGATIVE`, `better_firm_NEGATIVE`).
+- **The rule on idle compute at yearly numbers** (`CoreIdleYearly.split_votes_slow_wear`): when compute is
+  scarce at the start, loses a fifth a year and financing is never shut, the vote that moves hours has an
+  equilibrium with no last date and no rule on the use of compute. The older condition needed about a third a
+  year. A start with too much compute, and years when financing is shut, stay **OPEN**.
 - **Growth** (`CoreGrowth.growing_loop`): skill and families grow at given steady rates, and capital passes
   every bound. Growth too fast for people's patience breaks it.
 - **Goods that differ** (`CoreGoods.goods_loop`): households may want different baskets.
@@ -183,7 +187,7 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** Main has 2,051 Lean modules and 22,102 audited results, each resting
+- **Scale.** Main has 2,052 Lean modules and 22,114 audited results, each resting
   only on the three standard axioms of mathematics. To our knowledge this is one of the
   largest machine-checked bodies of economic theory. Anyone can rebuild it from source.
 - **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always
