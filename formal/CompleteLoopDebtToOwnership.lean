@@ -204,7 +204,7 @@ theorem path_any [DecidableEq S] [Nonempty S] [Nonempty I] {x : I → ℝ}
       ∀ {lq : ℝ} {lab : I → IHist S → ℝ} (hN : NodeData W.ℓ W.tlo W.thi W.rule (itree S) W.kap lq lab
         (fun _ => W.tlo) (fun _ => W.thi) fun _ => W.rule),
         ∃ (z : Plan (IHist S)) (a : I → IHist S → ℝ), (pathOf W x hN).VoteEq cT z a ∧
-          (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧ (∀ n, NodeLinks ((pathOf W x hN).full cT) z a n) ∧
+          (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧ (∀ n, cT ≤ z n 1) ∧ (∀ n, NodeLinks ((pathOf W x hN).full cT) z a n) ∧
           ∀ n, w0 ≤ bill (pathOf W x hN) cT z n ∧ bill (pathOf W x hN) cT z n ≤ w1 := by
   obtain ⟨m0, M, c, cT, ch, B⟩ := votes_consumption_floor.{u} b k
   have hm := B.1
@@ -224,7 +224,7 @@ theorem path_any [DecidableEq S] [Nonempty S] [Nonempty I] {x : I → ℝ}
   have hb : VoteBase (pathOf W x hN).toVData lbar := b
   obtain ⟨z, a, hv, h3, h4, hfull, hzB⟩ := vote_equilibrium_in_band hb hok hj B
   have hl := fun n => links_of_vote hb hok.lam_nonneg hok.lam_le hv hm hcT h3 (fun n => (h4 n).1) hfull hzB n
-  refine ⟨z, a, hv, h3, fun n => (hl n).1, fun n => ?_⟩
+  refine ⟨z, a, hv, h3, fun n => (h4 n).1, fun n => (hl n).1, fun n => ?_⟩
   have hτ : z n 2 ∈ Set.Icc W.tlo W.thi := hv.split_mem n
   have hK := (hl n).1.owned.1
   have hC := (hl n).1.room
@@ -279,6 +279,10 @@ structure OnPath (W : VInf S I κ J) (face : I → I → ℝ) (g : I → ℝ) (T
   ended : ∀ n, T + k < n.1 → still W T n = 0 ∧ (∀ j, W'.lab j n = W.ℓ j) ∧ W'.rl n = W.rule
 
 omit [Fintype S] in
+/-- Capital and capacity stay above a floor along the whole tree. -/
+def Floors (cT : ℝ) (z : Plan (IHist S)) : Prop := 0 < cT ∧ (∃ m0 > 0, ∀ n, m0 ≤ z n 0) ∧ ∀ n, cT ≤ z n 1
+
+omit [Fintype S] in
 /-- What is paid over a history has a ceiling and a floor. -/
 theorem paid_bounds (hℓ : ∀ j, 0 ≤ W.ℓ j) (hc : ∀ i, 0 ≤ c i) (ho : ∀ n, row (itree S) W.kap n ≤ k) {w : IHist S → ℝ}
     {w0 w1 : ℝ} (h0 : 0 < w0) (hw : ∀ n, w0 ≤ w n ∧ w n ≤ w1) (i : I) (s : ℕ → S) (N : ℕ) :
@@ -319,7 +323,7 @@ theorem path_loop [DecidableEq S] [Nonempty S] [Nonempty I] (b : VoteBase W.toVD
     (hj : ∀ j, 0 < W.ℓ j ∨ W.P.β j * (1 - W.P.δ) ^ (1 - W.σ j) < 1) (hf : ∀ i j, 0 ≤ face i j)
     (h0 : ∀ i, 0 ≤ g i) (h1 : ∀ i, g i < 1) (T : ℕ) :
     ∃ (pay c : I → ℝ) (W' : VInf S I κ J) (cT : ℝ) (z : Plan (IHist S)) (a : I → IHist S → ℝ),
-      OnPath W face g T k pay c W' cT z a ∧ ∀ n, 0 < z n 0 := by
+      OnPath W face g T k pay c W' cT z a ∧ Floors cT z := by
   obtain ⟨pay, hp, -⟩ := settles_unique (x := W.x0) (K := W.P.K0) hf h0 h1
   have hK := b.reg.K0_pos
   obtain ⟨hm0, -, -, -, x1, x2, x3⟩ := who_bears hf h0 h1 b.x0_nonneg hK hp b.x0_sum
@@ -339,7 +343,7 @@ theorem path_loop [DecidableEq S] [Nonempty S] [Nonempty I] (b : VoteBase W.toVD
   have hz : ∀ i, due face i = 0 → c i = 0 := fun i h => by
     refine le_antisymm (not_lt.1 fun h' => due_ne_zero hpay ((c2 i).1 h') h) (c0 i)
   have hN := path_data (W := W) b.ℓ_nonneg hf c0 hz (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num) c1 T
-  obtain ⟨z, a, hv, hz0, hl, hbill⟩ := hall hN
+  obtain ⟨z, a, hv, hz0, hz1, hl, hbill⟩ := hall hN
   have hpb := fun i s N => paid_bounds (T := T) (c := c) b.ℓ_nonneg c0 ho.rows hw0 hbill i s N
   refine ⟨pay, c, pathOf W x hN, cT, z, a,
     { settles := hp
@@ -351,7 +355,7 @@ theorem path_loop [DecidableEq S] [Nonempty S] [Nonempty I] (b : VoteBase W.toVD
       passed := fun n => ?_
       never_over := fun i s N => (hpb i s N).1.trans ?_
       at_least := ⟨w0, hw0, fun i s N => (hpb i s N).2⟩
-      ended := fun n hn => ⟨still_over ho.rows hn, fun j => ?_, rfl⟩ }, fun n => hmp.trans_le (hz0 n).1⟩
+      ended := fun n hn => ⟨still_over ho.rows hn, fun j => ?_, rfl⟩ }, hcT, ⟨m0, hmp, fun n => (hz0 n).1⟩, hz1⟩
   · rw [← mul_sum, ← mul_sum, ← sum_mul, ← sum_mul, passes hz]
   · have hℓ1 : W.ℓ i ≤ 1 := by
       rw [← b.ℓ_sum]; exact single_le_sum (fun j _ => b.ℓ_nonneg j) (mem_univ i)
@@ -396,7 +400,7 @@ theorem both_starts {St : Type u} [Fintype St] [DecidableEq St] [Nonempty St] [N
     (hL : adminCost y ≤ L) (hT : 2 * adminCost y ≤ y.budget + L + T' * (L - adminCost y))
     (hlev : (L : ℝ) * u ≤ lbar) (hf : ∀ i j, 0 ≤ face i j) (h0 : ∀ i, 0 ≤ g i) (h1 : ∀ i, g i < 1) (T : ℕ) :
     (∃ (pay c : I → ℝ) (W' : VInf St I κ J) (cT : ℝ) (z : Plan (IHist St)) (a : I → IHist St → ℝ),
-      OnPath (fromStart e x0 y (capped L) P D u) face g T (T' + 1) pay c W' cT z a ∧ ∀ n, 0 < z n 0) ∧
+      OnPath (fromStart e x0 y (capped L) P D u) face g T (T' + 1) pay c W' cT z a ∧ Floors cT z) ∧
     ∀ n : IHist St, T' < n.1 → InstitutionalViability (startAt e x0 y (capped L) (ihl n)) := by
   classical
   have hin : ∀ n : IHist St, T' < n.1 → InstitutionalViability (startAt e x0 y (capped L) (ihl n)) :=
@@ -467,7 +471,7 @@ core's own incomes. -/
 theorem path_witness : ∃ B : ℝ, 0 < B ∧ (∀ c, ¬ ∃ r y s, Clears debtorW c (net (workersLoan B)) r y s) ∧
     ∃ (pay c : Fin 4 → ℝ) (W' : VInf Bool (Fin 4) (Fin 1) (Fin 1)) (cT : ℝ) (z : Plan (IHist Bool))
       (a : Fin 4 → IHist Bool → ℝ),
-      OnPath debtorW (workersLoan B) (fun _ => 9 / 10) 10 1 pay c W' cT z a ∧ (∀ n, 0 < z n 0) ∧
+      OnPath debtorW (workersLoan B) (fun _ => 9 / 10) 10 1 pay c W' cT z a ∧ Floors cT z ∧
       pay 0 = 27 / 100 * debtorW.P.K0 ∧ debtorW.P.K0 < missed (workersLoan B) pay 0 ∧ 0 < c 0 ∧ debtorW.ℓ 0 = 1 := by
   have hK : 0 < fourD.P.K0 := fourD_base.reg.K0_pos
   have hm : fourD.P.β 2 * (1 - fourD.P.δ) ^ (1 - fourD.σ 2) < 1 :=
