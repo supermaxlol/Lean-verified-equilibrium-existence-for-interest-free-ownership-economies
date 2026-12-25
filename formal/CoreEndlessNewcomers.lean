@@ -47,13 +47,16 @@ This file settles the labour side of that limit, and no more.
 
 namespace CoreEndlessNewcomers
 
-open Finset
-open CompleteLoopTree CompleteLoopTreeInf
+open Finset Filter Topology
+open CompleteLoopTree CompleteLoopTreeInf CompleteLoopVoteTreeHouse CompleteLoopTreeCatch
+  CrraGeneralSigma
+open DatedJointExistence CompleteLoopProduction CompleteLoopRationed CompleteLoopVoteTree
+  CompleteLoopVoteTreeRange CompleteLoopVoteTreeBounds CompleteLoopVoteTreeCut CompleteLoopVoteMarket
 open CoreNewcomers (Joins)
 
 universe u
 
-variable {S : Type u} {I κ J : Type*} [Fintype I]
+variable {S : Type u} {I κ J : Type*} [Fintype I] [DecidableEq I]
 variable {W : VInf S I κ J} {A : I → IHist S → Prop} {lab : I → IHist S → ℝ}
 
 /-- **How many people with a labour floor can be there (PROVED).** If `G` is a
@@ -96,7 +99,7 @@ theorem floors_must_shrink (P : Joins W A lab) (n : IHist S) {l : ℝ}
   obtain ⟨m, hm⟩ := exists_nat_gt (1 / l)
   refine ⟨m, fun G hcard => ?_⟩
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hb := present_bound P n G hcon
   rw [hcard] at hb
   have hgt : (1 : ℝ) < (m : ℝ) * l := (div_lt_iff₀ hl).mp hm
@@ -131,7 +134,7 @@ theorem present_witness (n : IHist Bool) :
   rw [mem_singleton] at hj
   subst hj
   unfold CoreNewcomers.labN
-  split_ifs <;> norm_num
+  split_ifs <;> norm_num [Matrix.cons_val_zero]
 
 end CoreEndlessNewcomers
 
