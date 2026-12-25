@@ -23,7 +23,9 @@ joint map.
 from primitives in which the loop is one economy, within the limits named here. With no last date and
 uncertain shocks, there is an equilibrium in which households plan without borrowing, vote on who pays
 the institution's levy and on new compute, and every use of output is named at every date
-(`CompleteLoopVoteTreeJoin.complete_no_last_date`; chosen hours in `complete_hours`). There is also one
+(`CompleteLoopVoteTreeJoin.complete_no_last_date`; chosen hours in `complete_hours`). Each ballot there
+changes one date's split or one date's investment, with later returns taken as given. The cost of work is
+given there, and with chosen hours it is proved to be the real one. There is also one
 in which that vote changes how many hours people work, with no last date
 (`CompleteLoopHoursVoteJoin.hours_loop`) and for any finite number of dates
 (`CompleteLoopHoursVoteTight.split_votes_tight`). The limits: the levy's size follows a given rule, its
@@ -44,16 +46,20 @@ no last date, within the limits in the header of its file.
   assumed to be near the truth. With no bound on the error, with no recount, or with all readings wrong
   together, it fails.
 - **The same rules for everyone, proved** (`CompleteLoopSameRules`): one set of numbers binds every
-  household, and renaming households changes nothing when the voting rule names nobody. A rule that names a
-  household breaks it.
+  household. When the voting rule names nobody, households can swap names, each taking all its data along,
+  and the result is still an equilibrium. A rule that names a household breaks it.
 - **Proof of one's own history, proved** (`CompleteLoopOwnHistory`): a true record of a household's own
   dates fixes its claims, dues and income. Leave out one date and it may not. Nothing here shows that a
   record is true.
 - **A floor and the right to leave, proved** (`CompleteLoopExitInfinite`, `CompleteLoopGroupExit`): income
-  from work has a floor under every levy rule in the limits. One household, or a group that works, can take
-  out its claims, and the economy goes on. When everybody takes out all claims, it does not.
-- **The smallest share** (`CompleteLoopLongShare`): among owners who never work, those who are alike keep
-  the ratio of their claims, and in a certain future the less patient one's share goes to zero.
+  from work has a floor under every levy rule in the limits. One household can stop holding claims at any
+  date, at the returns of the equilibrium. If it never works it has nothing to live from afterwards. A group
+  can take out all its claims, and the economy goes on with new prices and votes, when everybody in the
+  group works, everybody who stays works or carries claims, and somebody who stays carries claims. When
+  everybody takes out all claims, it does not go on.
+- **The smallest share** (`CompleteLoopLongShare`): among owners who never work and have one curvature,
+  those with the same patience keep the ratio of their claims. In a certain future with financing open, the
+  share of a less patient one goes to zero.
 - **The share of a household that works, for a certain future** (`CompleteLoopLongShareWorkers`, since the
   release): a less patient household that works holds no claims at dates that never stop coming, when its
   curvature is that of a more patient one. With equal patience, any first division of claims that the vote
