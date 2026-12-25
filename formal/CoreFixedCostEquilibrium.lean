@@ -32,7 +32,16 @@ fixed cost `φ > 0` per active firm and free choice of scale `t > 0`.
 - `capped_break_even` (**PROVED**): with a size cap `T`, the price
   `1 + φ / (T * Y)` breaks even exactly at the cap and no smaller scale
   profits. The cap is the missing piece, priced exactly.
+- `capped_accounts_balance` (**PROVED**, applying `capped_break_even`): the
+  accounts at the cap, with nobody left out. The buyer pays for the whole
+  capped output; the inputs are paid exactly their core amount `T * Y`; the
+  recipient of `φ` receives exactly `φ`; the buyer payment is the inputs
+  paid plus `φ`, no more and no less; and the goods made and bought are
+  `T * Y`. So `φ` is a payment to a named recipient inside the accounts,
+  not a leak, and the goods balance at the cap.
 - `fixed_cost_witness` (**PROVED**): numbers, applying both.
+- `accounts_witness` (**PROVED**): the same numbers with the accounts named,
+  reusing `fixed_cost_witness`.
 
 ## NEGATIVE
 
@@ -42,14 +51,26 @@ fixed cost `φ > 0` per active firm and free choice of scale `t > 0`.
 - `no_fixed_cost_NEGATIVE` (**PROVED**): dropping `φ > 0` restores break-even
   at `p = 1` at every scale, which is `CoreFirms.no_profit`. The fixed cost is
   exactly what breaks it.
+- `no_recipient_income_NEGATIVE` (**PROVED**): if the buyer's income is only
+  the inputs paid, which is the unchanged core income, the buyer cannot buy
+  the whole capped output at the break-even price. The shortfall is exactly
+  `φ`. So a fixed cost cannot join the unchanged core: either the recipient
+  of `φ` is inside the buyer's income, which changes who receives what, or
+  the goods do not balance.
 
 ## Limits
 
 - **PARTIAL / OPEN**: an equilibrium of the complete loop with capped or
   decreasing-returns fixed-cost firms inside it is not built here. What is
-  proved is that free scale cannot work at any price, and the exact price at
-  which a cap does. Joining capped firms to `CoreFirmLives.firm_loop`, who
-  sets the cap, and entry with a least size inside the loop stay open.
+  proved is that free scale cannot work at any price, the exact price at
+  which a cap does, and that the accounts at that price balance only with
+  the recipient of `φ` inside them. Joining capped firms to
+  `CoreFirmLives.firm_loop`, who sets the cap, who owns the claim on `φ`,
+  how many capped firms enter, and whether households still choose the
+  core plan when the inputs' share of the buyer payment has fallen stay
+  open. Here `φ` is a payment to its recipient; a fixed cost paid in goods
+  used up in setting up, which would lower the goods left to buy, is not
+  the case proved here.
 - One technique, one output price, inputs at core prices. Heterogeneous
   techniques are `CoreFirmLives.better_firm_NEGATIVE` territory, not redone.
 -/
@@ -187,5 +208,101 @@ theorem fixed_cost_witness :
 #print axioms fixed_cost_dichotomy
 #print axioms capped_break_even
 #print axioms fixed_cost_witness
+
+/-! ## The accounts at the cap: buyer, inputs, recipient of `φ`, goods -/
+
+/-- What the buyer pays for the whole output at scale `t` and price `p`. -/
+noncomputable def buyerPays (A α ω γ K L C p t : ℝ) : ℝ :=
+  p * make A α ω γ (t * K) (t * L) (t * C)
+
+/-- What the inputs are paid at scale `t`, at the core prices. -/
+noncomputable def inputsPaid (A α ω γ K L C t : ℝ) : ℝ :=
+  costs (make A α ω γ K L C) α ω γ K L C (t * K) (t * L) (t * C)
+
+/-- The goods made at scale `t`, which is what the buyer buys. -/
+noncomputable def goodsMade (A α ω γ K L C t : ℝ) : ℝ :=
+  make A α ω γ (t * K) (t * L) (t * C)
+
+/-- **The accounts balance at the cap (PROVED).** At the break-even price
+`1 + φ / (T * Y)` the buyer pays for the whole capped output, the inputs are
+paid exactly `T * Y`, the recipient of `φ` receives exactly `φ`, the buyer
+payment is the inputs paid plus `φ`, the goods made are `T * Y`, and the
+firm's profit is `0`. Nothing is left over and nobody is missing: `φ` is paid
+by the buyer, through the price, to its recipient. -/
+theorem capped_accounts_balance (hA : 0 < A) (hα : 0 < α) (hω : 0 < ω) (hγ : 0 < γ)
+    (h1 : α + ω + γ = 1) (hK : 0 < K) (hL : 0 < L) (hC : 0 < C)
+    {φ T : ℝ} (hφ : 0 < φ) (hT : 0 < T) :
+    buyerPays A α ω γ K L C (1 + φ / (T * make A α ω γ K L C)) T
+        = inputsPaid A α ω γ K L C T + φ ∧
+      inputsPaid A α ω γ K L C T = T * make A α ω γ K L C ∧
+      goodsMade A α ω γ K L C T = T * make A α ω γ K L C ∧
+      profit A α ω γ K L C (1 + φ / (T * make A α ω γ K L C)) φ T = 0 := by
+  have h0 := (capped_break_even hA hα hω hγ h1 hK hL hC hφ hT).1
+  have hinputs : inputsPaid A α ω γ K L C T = T * make A α ω γ K L C := by
+    have hK0 : K ≠ 0 := hK.ne'
+    have hL0 : L ≠ 0 := hL.ne'
+    have hC0 : C ≠ 0 := hC.ne'
+    have e1 : α * make A α ω γ K L C / K * (T * K) = T * (α * make A α ω γ K L C) := by
+      field_simp
+      ring
+    have e2 : ω * make A α ω γ K L C / L * (T * L) = T * (ω * make A α ω γ K L C) := by
+      field_simp
+      ring
+    have e3 : γ * make A α ω γ K L C / C * (T * C) = T * (γ * make A α ω γ K L C) := by
+      field_simp
+      ring
+    unfold inputsPaid costs
+    rw [e1, e2, e3]
+    have e : T * (α * make A α ω γ K L C) + T * (ω * make A α ω γ K L C)
+        + T * (γ * make A α ω γ K L C)
+        = T * ((α + ω + γ) * make A α ω γ K L C) := by ring
+    rw [e, h1]
+    ring
+  refine ⟨?_, hinputs, make_scale hα hω hγ h1 hK.le hL.le hC.le hT, h0⟩
+  unfold buyerPays inputsPaid
+  unfold profit at h0
+  linarith
+
+/-- **NEGATIVE: no recipient income in the buyer's budget (PROVED).** If the
+buyer's income is only the inputs paid, which is the unchanged core income,
+the buyer cannot buy the whole capped output at the break-even price, and the
+shortfall is exactly `φ`. So the fixed cost cannot join the unchanged core:
+the recipient of `φ` must be inside the buyer's income, changing who receives
+what, or the goods do not balance. -/
+theorem no_recipient_income_NEGATIVE (hA : 0 < A) (hα : 0 < α) (hω : 0 < ω) (hγ : 0 < γ)
+    (h1 : α + ω + γ = 1) (hK : 0 < K) (hL : 0 < L) (hC : 0 < C)
+    {φ T income : ℝ} (hφ : 0 < φ) (hT : 0 < T)
+    (hincome : income = inputsPaid A α ω γ K L C T) :
+    income < buyerPays A α ω γ K L C (1 + φ / (T * make A α ω γ K L C)) T ∧
+      buyerPays A α ω γ K L C (1 + φ / (T * make A α ω γ K L C)) T - income = φ := by
+  have hbal := (capped_accounts_balance hA hα hω hγ h1 hK hL hC hφ hT).1
+  rw [hincome, hbal]
+  constructor <;> linarith
+
+/-- **Witness with the accounts named (PROVED).** Unit inputs, shares of a
+third, fixed cost `1`, cap `2`: the goods made are `2`, the inputs are paid
+`2`, the buyer pays `3` at the break-even price `3 / 2`, the recipient of the
+fixed cost receives the extra `1`, and a buyer with only the core income `2`
+is short exactly `1`. Reuses `fixed_cost_witness` for the firm's profit. -/
+theorem accounts_witness :
+    buyerPays 1 (1/3) (1/3) (1/3) 1 1 1 (3/2) 2 = 3 ∧
+    inputsPaid 1 (1/3) (1/3) (1/3) 1 1 1 2 = 2 ∧
+    goodsMade 1 (1/3) (1/3) (1/3) 1 1 1 2 = 2 ∧
+    (2 : ℝ) < buyerPays 1 (1/3) (1/3) (1/3) 1 1 1 (3/2) 2 ∧
+    buyerPays 1 (1/3) (1/3) (1/3) 1 1 1 (3/2) 2 - 2 = 1 ∧
+    profit 1 (1/3) (1/3) (1/3) 1 1 1 (3/2) 1 2 = 0 := by
+  have h1 : (1 : ℝ) / 3 + 1 / 3 + 1 / 3 = 1 := by norm_num
+  have hb := capped_accounts_balance (A := 1) (α := 1/3) (ω := 1/3) (γ := 1/3)
+    (K := 1) (L := 1) (C := 1) one_pos (by norm_num) (by norm_num) (by norm_num)
+    h1 one_pos one_pos one_pos (φ := 1) (T := 2) one_pos (by norm_num)
+  have hY : make 1 (1/3) (1/3) (1/3) 1 1 1 = 1 := by simp [make]
+  rw [hY] at hb
+  obtain ⟨hbal, hinputs, hgoods, -⟩ := hb
+  norm_num at hbal hinputs hgoods
+  exact ⟨by linarith, hinputs, hgoods, by linarith, by linarith, fixed_cost_witness.1⟩
+
+#print axioms capped_accounts_balance
+#print axioms no_recipient_income_NEGATIVE
+#print axioms accounts_witness
 
 end CoreFixedCostEquilibrium
