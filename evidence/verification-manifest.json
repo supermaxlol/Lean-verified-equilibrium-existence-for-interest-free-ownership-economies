@@ -2697,7 +2697,7 @@
         "CRRAOptimum.power_optimum",
         "CRRAOptimum.crra_optimum_witness",
         "CRRAOptimum.power_optimum_witness",
-        "CRRAOptimum.crra_optimum_NEGATIVE_without_hπ"
+        "CRRAOptimum.crra_optimum_NEGATIVE_without_h\u03c0"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -2715,7 +2715,7 @@
         "HeteroLucas.hold_beats_bounded_e",
         "HeteroLucas.hetero_equilibrium",
         "HeteroLucas.hetero_equilibrium_witness",
-        "HeteroLucas.hetero_equilibrium_NEGATIVE_without_hθ1"
+        "HeteroLucas.hetero_equilibrium_NEGATIVE_without_h\u03b81"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -2941,7 +2941,7 @@
         "MoralHazard.qard_gain_default",
         "MoralHazard.qard_ic_iff",
         "MoralHazard.ps_financeable_iff_witness",
-        "MoralHazard.ps_financeable_iff_NEGATIVE_without_hΔ"
+        "MoralHazard.ps_financeable_iff_NEGATIVE_without_h\u0394"
       ],
       "compiled": "local lean check of touched modules, 0 errors, 0 formal warnings; branch CI verdict pending"
     },
@@ -2961,7 +2961,7 @@
         "PoolingLimit.pv_indep_tendsto",
         "PoolingLimit.reserve_floor",
         "PoolingLimit.reserve_floor_witness",
-        "PoolingLimit.reserve_floor_NEGATIVE_without_hρ"
+        "PoolingLimit.reserve_floor_NEGATIVE_without_h\u03c1"
       ],
       "compiled": "local lean check of touched modules, 0 errors, 0 formal warnings; branch CI verdict pending"
     },
@@ -3036,7 +3036,7 @@
         "BoundedPenalty.ps_cost_le_debt",
         "BoundedPenalty.ps_need_tendsto",
         "BoundedPenalty.ps_uniform_ic_witness",
-        "BoundedPenalty.ps_uniform_ic_NEGATIVE_without_hΔ"
+        "BoundedPenalty.ps_uniform_ic_NEGATIVE_without_h\u0394"
       ],
       "compiled": "local lean check of touched modules, 0 errors, 0 formal warnings; branch CI verdict pending"
     },
@@ -3057,7 +3057,7 @@
         "Screening.ps_pool_return",
         "Screening.ps_pool_mono",
         "Screening.ps_no_selection_witness",
-        "Screening.ps_no_selection_NEGATIVE_without_hμ'"
+        "Screening.ps_no_selection_NEGATIVE_without_h\u03bc'"
       ],
       "compiled": "local lean check of touched modules, 0 errors, 0 formal warnings; branch CI verdict pending"
     },
@@ -3133,7 +3133,7 @@
         "TailBound.pool_tail",
         "TailBound.buffer_size",
         "TailBound.stage317_witness_buffer_size",
-        "TailBound.stage317_negative_drop_hπ"
+        "TailBound.stage317_negative_drop_h\u03c0"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -3256,7 +3256,7 @@
         "CorrelatedPooling.avg_antitone",
         "CorrelatedPooling.n_needed",
         "CorrelatedPooling.stage322_witness_pool_tail",
-        "CorrelatedPooling.stage322_negative_drop_hπ"
+        "CorrelatedPooling.stage322_negative_drop_h\u03c0"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -4188,7 +4188,7 @@
         "PkExplicit.rich_band",
         "PkExplicit.pk_unique_closed_cap",
         "PkExplicit.stage348_witness_pk_unique_closed_cap",
-        "PkExplicit.stage348_negative_drop_hε'ε"
+        "PkExplicit.stage348_negative_drop_h\u03b5'\u03b5"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -4270,7 +4270,7 @@
         "OwnershipStability.cd_unique",
         "OwnershipStability.cd_stable",
         "OwnershipStability.stage351_witness_cd_stable",
-        "OwnershipStability.stage351_negative_drop_hκ"
+        "OwnershipStability.stage351_negative_drop_h\u03ba"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -4295,7 +4295,7 @@
         "DerivedNeutrality.optimal_clearing_neutral",
         "DerivedNeutrality.optimal_consumption_share",
         "DerivedNeutrality.stage352_witness_optimal_demand_ownership_neutral",
-        "DerivedNeutrality.stage352_negative_drop_hθ'"
+        "DerivedNeutrality.stage352_negative_drop_h\u03b8'"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -4439,7 +4439,7 @@
         "LongRunOwnership.save_ratio",
         "LongRunOwnership.forward_takes_all",
         "LongRunOwnership.stage357_witness_stationary_exists",
-        "LongRunOwnership.stage357_negative_drop_hσ"
+        "LongRunOwnership.stage357_negative_drop_h\u03c3"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -4620,8 +4620,8 @@
         "EndogenousRest.exists_rest_access",
         "EndogenousRest.stationary_rule",
         "EndogenousRest.exists_stationary_forward",
-        "EndogenousRest.φc_cont",
-        "EndogenousRest.φc_mono",
+        "EndogenousRest.\u03c6c_cont",
+        "EndogenousRest.\u03c6c_mono",
         "EndogenousRest.two_rest_continuous",
         "EndogenousRest.witness_exists_rest",
         "EndogenousRest.exists_rest_NEGATIVE"
@@ -7910,7 +7910,7 @@
         "ScaleLaw.both_grow",
         "ScaleLaw.both_shrink",
         "ScaleLaw.kpath_exists_unique_witness",
-        "ScaleLaw.kstep_good_hι_drop_NEGATIVE"
+        "ScaleLaw.kstep_good_h\u03b9_drop_NEGATIVE"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -7994,7 +7994,7 @@
         "CostlyScale.costly_shrink",
         "CostlyScale.no_investment",
         "CostlyScale.cpath_exists_unique_witness",
-        "CostlyScale.cstep_good_hσ_drop_NEGATIVE"
+        "CostlyScale.cstep_good_h\u03c3_drop_NEGATIVE"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -8191,7 +8191,7 @@
         "ChosenScale.best_exists",
         "ChosenScale.chosen_grow",
         "ChosenScale.best_exists_witness",
-        "ChosenScale.best_exists_hσm_drop_NEGATIVE"
+        "ChosenScale.best_exists_h\u03c3m_drop_NEGATIVE"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -8245,7 +8245,7 @@
         "ScaleVote.shared_unanimous",
         "ScaleVote.scale_vote",
         "ScaleVote.scale_vote_witness",
-        "ScaleVote.scale_vote_hσm0_drop_NEGATIVE"
+        "ScaleVote.scale_vote_h\u03c3m0_drop_NEGATIVE"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -8989,7 +8989,7 @@
         "StrictPoolCRRA.vc_strict_crra",
         "StrictPoolCRRA.vc_foreseen_crra",
         "StrictPoolCRRA.vc_foreseen_crra_witness",
-        "StrictPoolCRRA.vc_strict_crra_hδ_drop_NEGATIVE"
+        "StrictPoolCRRA.vc_strict_crra_h\u03b4_drop_NEGATIVE"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -9367,7 +9367,7 @@
         "HeteroFailurePricing.worst_overweight",
         "HeteroFailurePricing.portfolio_discount",
         "HeteroFailurePricing.price_held_witness",
-        "HeteroFailurePricing.worst_overweight_hδ_drop_NEGATIVE"
+        "HeteroFailurePricing.worst_overweight_h\u03b4_drop_NEGATIVE"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -10031,7 +10031,7 @@
         "StationaryDependent.unique",
         "StationaryDependent.law_shift",
         "StationaryDependent.unique_witness",
-        "StationaryDependent.unique_hYφ_drop_NEGATIVE"
+        "StationaryDependent.unique_hY\u03c6_drop_NEGATIVE"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -10104,7 +10104,7 @@
         "BeliefLink.wealth_eq",
         "BeliefLink.price_eq",
         "BeliefLink.log_price_witness",
-        "BeliefLink.log_price_hπ1_drop_NEGATIVE"
+        "BeliefLink.log_price_h\u03c01_drop_NEGATIVE"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -10280,7 +10280,7 @@
         "ForeseenSurplus.opt_unique",
         "ForeseenSurplus.cycle_fixed",
         "ForeseenSurplus.cycle_fixed_witness",
-        "ForeseenSurplus.cycle_fixed_hσY_drop_NEGATIVE"
+        "ForeseenSurplus.cycle_fixed_h\u03c3Y_drop_NEGATIVE"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -10313,7 +10313,7 @@
         "SurplusUnique.saving_antitone",
         "SurplusUnique.step_unique",
         "SurplusUnique.step_unique_witness",
-        "SurplusUnique.step_unique_hσ_drop_NEGATIVE"
+        "SurplusUnique.step_unique_h\u03c3_drop_NEGATIVE"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -10378,7 +10378,7 @@
         "ForeseenTransfers.opt_exists",
         "ForeseenTransfers.saving_unique",
         "ForeseenTransfers.step_exists_witness",
-        "ForeseenTransfers.step_exists_hσY_drop_NEGATIVE"
+        "ForeseenTransfers.step_exists_h\u03c3Y_drop_NEGATIVE"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -10461,7 +10461,7 @@
         "StepUnique.sigma_anti",
         "StepUnique.fixed_unique",
         "StepUnique.fixed_unique_witness",
-        "StepUnique.fixed_unique_hσ_drop_NEGATIVE"
+        "StepUnique.fixed_unique_h\u03c3_drop_NEGATIVE"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -10546,7 +10546,7 @@
         "LogHorizon.policy_value",
         "LogHorizon.rate_limit",
         "LogHorizon.policy_value_witness",
-        "LogHorizon.policy_value_hβ_drop_NEGATIVE"
+        "LogHorizon.policy_value_h\u03b2_drop_NEGATIVE"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -10595,7 +10595,7 @@
         "EISBox.box_exists",
         "EISBox.eis_market",
         "EISBox.eis_market_witness",
-        "EISBox.eis_market_hρ1_drop_NEGATIVE"
+        "EISBox.eis_market_h\u03c11_drop_NEGATIVE"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -11177,7 +11177,7 @@
       "audited_declarations": [
         "LargeHousehold.no_wealth_free_rate",
         "LargeHousehold.no_wealth_free_rate_witness",
-        "LargeHousehold.no_wealth_free_rate_hκ_drop_NEGATIVE"
+        "LargeHousehold.no_wealth_free_rate_h\u03ba_drop_NEGATIVE"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -12428,7 +12428,7 @@
       "audit_log": "evidence/axioms/ConcaveApprox.txt",
       "audit_log_sha256": "2955e81c414b2be6841962f429a04e686f2536b7c3cb17256d866c1e75801fd5",
       "audited_declarations": [
-        "ConcaveApprox.Pε_compact",
+        "ConcaveApprox.P\u03b5_compact",
         "ConcaveApprox.infc_ge",
         "ConcaveApprox.infc_abs_lip",
         "ConcaveApprox.approx",
@@ -13729,7 +13729,7 @@
         "SequentialEconomy.SeqEconomy.date_wealth_pos",
         "SequentialEconomy.SeqEconomy.bud_lhc",
         "SequentialEconomy.SeqEconomy.dem_closed",
-        "SequentialEconomy.SeqEconomy.Γ_closed",
+        "SequentialEconomy.SeqEconomy.\u0393_closed",
         "SequentialEconomy.SeqEconomy.sequential_bounded",
         "SequentialEconomy.SeqEconomy.sequential_unbounded",
         "SequentialEconomy.SeqEconomy.sequential_equilibrium",
@@ -14040,7 +14040,7 @@
         "AdversarialEvidenceGE.bribery_breaks_under_low_stake",
         "AdversarialEvidenceGE.integrated_collusion_proof_equilibrium",
         "AdversarialEvidenceGE.derived_audit_curves_valid_witness",
-        "AdversarialEvidenceGE.derived_audit_curves_valid_negative_drop_hα"
+        "AdversarialEvidenceGE.derived_audit_curves_valid_negative_drop_h\u03b1"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -14082,7 +14082,7 @@
         "DrezeScaleInvariance.dreze_sequential_equilibrium_exists",
         "DrezeScaleInvariance.dreze_heterogeneous_mrs_witness",
         "DrezeScaleInvariance.dreze_fisher_unanimity_witness",
-        "DrezeScaleInvariance.dreze_fisher_unanimity_negative_drop_hθsum"
+        "DrezeScaleInvariance.dreze_fisher_unanimity_negative_drop_h\u03b8sum"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -17074,7 +17074,7 @@
         "HouseholdPlan.shift_sum",
         "HouseholdPlan.finite_optimal_euler",
         "HouseholdPlan.witness_wage_earner_optimal",
-        "HouseholdPlan.wage_earner_optimal_NEGATIVE_dropping_hβR"
+        "HouseholdPlan.wage_earner_optimal_NEGATIVE_dropping_h\u03b2R"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -17283,7 +17283,7 @@
         "IntegratedFinite.Lp_spec",
         "IntegratedFinite.invest_eq",
         "IntegratedFinite.invest_pos",
-        "IntegratedFinite.γp_pos",
+        "IntegratedFinite.\u03b3p_pos",
         "IntegratedFinite.wp_pos",
         "IntegratedFinite.path_eq",
         "IntegratedFinite.L_eq_Leq",
@@ -17507,7 +17507,7 @@
       "audit_log_sha256": "38910342de1fe0115fc222ce767c89b20a65245dcd7e2861c4b43cb97ddabe8f",
       "audited_declarations": [
         "InfiniteBoundary.path_infEq_of",
-        "InfiniteBoundary.γp_pos_of",
+        "InfiniteBoundary.\u03b3p_pos_of",
         "InfiniteBoundary.nonpos_lower",
         "InfiniteBoundary.nonpos_pos",
         "InfiniteBoundary.nonpos_diverges",
@@ -17767,7 +17767,7 @@
         "DecentralWelfare.planner_is_equilibrium",
         "DecentralWelfare.equilibrium_is_planner",
         "DecentralWelfare.no_overaccumulation_witness",
-        "DecentralWelfare.no_overaccumulation_NEGATIVE_hsβ"
+        "DecentralWelfare.no_overaccumulation_NEGATIVE_hs\u03b2"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -17974,7 +17974,7 @@
         "ForwardValuation.bubble_solves",
         "ForwardValuation.bubble_unbounded",
         "ForwardValuation.witness_1036",
-        "ForwardValuation.negative_1036_drop_hβ1"
+        "ForwardValuation.negative_1036_drop_h\u03b21"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -18062,7 +18062,7 @@
         "ReserveExit.cash_closed",
         "ReserveExit.drains",
         "ReserveExit.witness_1033",
-        "ReserveExit.negative_1033_drop_hρ"
+        "ReserveExit.negative_1033_drop_h\u03c1"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -18086,7 +18086,7 @@
         "NonStationaryEquilibrium.hypAt",
         "NonStationaryEquilibrium.capT_pos",
         "NonStationaryEquilibrium.wT_pos",
-        "NonStationaryEquilibrium.γT_pos",
+        "NonStationaryEquilibrium.\u03b3T_pos",
         "NonStationaryEquilibrium.techPath",
         "NonStationaryEquilibrium.L_eq",
         "NonStationaryEquilibrium.techUnique",
@@ -18122,7 +18122,7 @@
         "CRRAOverlapSaving.proportional_not_crra",
         "CRRAOverlapSaving.crra_not_log",
         "CRRAOverlapSaving.witness_1034",
-        "CRRAOverlapSaving.negative_1034_drop_hρ0"
+        "CRRAOverlapSaving.negative_1034_drop_h\u03c10"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -18188,7 +18188,7 @@
         "BoundaryAtlas.b51_fiat_zero",
         "BoundaryAtlas.b52_les_two_equilibria",
         "BoundaryAtlas.witness_b49_constant_not_priced",
-        "BoundaryAtlas.b49_NEGATIVE_dropping_hβ1"
+        "BoundaryAtlas.b49_NEGATIVE_dropping_h\u03b21"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -18224,7 +18224,7 @@
         "StoneGearyComplements.les_two_equilibria",
         "StoneGearyComplements.leontief_bridge",
         "StoneGearyComplements.witness_1035",
-        "StoneGearyComplements.negative_1035_drop_hγK"
+        "StoneGearyComplements.negative_1035_drop_h\u03b3K"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -19677,7 +19677,7 @@
       "audit_log_sha256": "cb38b160cece26d722222d813bc3eb7085334c1dfe74c27e1dc4b1caa2820473",
       "audited_declarations": [
         "CRRAPrecaution.precautionary_witness",
-        "CRRAPrecaution.precautionary_NEGATIVE_dropping_hγ",
+        "CRRAPrecaution.precautionary_NEGATIVE_dropping_h\u03b3",
         "CRRAPrecaution.precautionary_needs_gamma_NEGATIVE",
         "CRRAPrecaution.sstar_eq",
         "CRRAPrecaution.sstar_strictMono",
@@ -19723,7 +19723,7 @@
       "audit_log_sha256": "700d5c1242459b8edefe5c61d6d9d4a26e4e84941f3185b34cc05c0ef9ce603d",
       "audited_declarations": [
         "CRRADemandContinuity.payoff_continuous_witness",
-        "CRRADemandContinuity.payoff_continuous_NEGATIVE_dropping_hπ",
+        "CRRADemandContinuity.payoff_continuous_NEGATIVE_dropping_h\u03c0",
         "CRRADemandContinuity.payoff_without_probability_NEGATIVE",
         "CRRADemandContinuity.opt_exists",
         "CRRADemandContinuity.upper_bound",
@@ -19954,7 +19954,7 @@
         "OwnerWeights.interior_stationary_iff",
         "OwnerWeights.patient_grows",
         "OwnerWeights.kappa_pinned_witness",
-        "OwnerWeights.kappa_pinned_NEGATIVE_dropping_hκ"
+        "OwnerWeights.kappa_pinned_NEGATIVE_dropping_h\u03ba"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -20117,7 +20117,7 @@
         "JointHouseholdSaving.equilibrium",
         "JointHouseholdSaving.worker_owns_nothing",
         "JointHouseholdSaving.equilibrium_witness",
-        "JointHouseholdSaving.equilibrium_NEGATIVE_dropping_hβ1"
+        "JointHouseholdSaving.equilibrium_NEGATIVE_dropping_h\u03b21"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -20160,7 +20160,7 @@
         "StochasticOwnerWorkerGE.goods_clear",
         "StochasticOwnerWorkerGE.wage_risk",
         "StochasticOwnerWorkerGE.each_optimal_witness",
-        "StochasticOwnerWorkerGE.each_optimal_NEGATIVE_dropping_hβ1"
+        "StochasticOwnerWorkerGE.each_optimal_NEGATIVE_dropping_h\u03b21"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -20263,7 +20263,7 @@
         "ComputeIndustryGE.rho_from_households",
         "ComputeIndustryGE.split_free",
         "ComputeIndustryGE.outputs_clear_witness",
-        "ComputeIndustryGE.outputs_clear_NEGATIVE_dropping_hσ"
+        "ComputeIndustryGE.outputs_clear_NEGATIVE_dropping_h\u03c3"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -20694,7 +20694,7 @@
         "StationaryDividendEquilibrium.resources",
         "StationaryDividendEquilibrium.saving_share_unique",
         "StationaryDividendEquilibrium.equilibrium_exists_unique_witness",
-        "StationaryDividendEquilibrium.equilibrium_exists_unique_NEGATIVE_hβ1"
+        "StationaryDividendEquilibrium.equilibrium_exists_unique_NEGATIVE_h\u03b21"
       ],
       "lint_warnings": 0,
       "compiled": "branch CI lake build; 0 errors, 0 formal warnings"
@@ -20807,7 +20807,7 @@
         "EscFinancedProject.esc_budget_identity",
         "EscFinancedProject.esc_net",
         "EscFinancedProject.financeable_from_activity",
-        "EscFinancedProject.forall₂_le_refl",
+        "EscFinancedProject.forall\u2082_le_refl",
         "EscFinancedProject.bufferNeeded_antitone",
         "EscFinancedProject.recognition_lag_costs_buffer",
         "EscFinancedProject.recognition_lag_strict",
@@ -21058,7 +21058,7 @@
         "ComputeAugmentedProduction.no_compute_no_output",
         "ComputeAugmentedProduction.shares_must_resplit",
         "ComputeAugmentedProduction.witness1167_prices_pos",
-        "ComputeAugmentedProduction.negative1167_dropping_hγ"
+        "ComputeAugmentedProduction.negative1167_dropping_h\u03b3"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -21165,7 +21165,7 @@
         "FirmOptimalComputeDemand.demand_vanishes_high_price",
         "FirmOptimalComputeDemand.demand_unbounded_low_price",
         "FirmOptimalComputeDemand.witness1169_profit_max",
-        "FirmOptimalComputeDemand.negative1169_dropping_hγ1"
+        "FirmOptimalComputeDemand.negative1169_dropping_h\u03b31"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -21580,7 +21580,7 @@
         "ComputeDemandMarkovProcess.mean_demand_not_demand",
         "ComputeDemandMarkovProcess.flip_demand",
         "ComputeDemandMarkovProcess.witness_clearing_statewise",
-        "ComputeDemandMarkovProcess.clearing_statewise_NEGATIVE_dropping_hθ1"
+        "ComputeDemandMarkovProcess.clearing_statewise_NEGATIVE_dropping_h\u03b81"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -21628,7 +21628,7 @@
         "CorrelatedComputeShockLaw.degenerate_recovers",
         "CorrelatedComputeShockLaw.correlation_not_hedge_by_default",
         "CorrelatedComputeShockLaw.witness_marginalL_stochastic",
-        "CorrelatedComputeShockLaw.marginalL_stochastic_NEGATIVE_dropping_hν"
+        "CorrelatedComputeShockLaw.marginalL_stochastic_NEGATIVE_dropping_h\u03bd"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -21707,7 +21707,7 @@
         "StochasticComputeSolvency.persistent_shortfall_any_quantifier",
         "StochasticComputeSolvency.degenerate_recovers",
         "StochasticComputeSolvency.headline_witness",
-        "StochasticComputeSolvency.hμ_drop_NEGATIVE"
+        "StochasticComputeSolvency.h\u03bc_drop_NEGATIVE"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -21732,7 +21732,7 @@
         "ComputeIncomeRiskSharing.wageBillOfStochGE",
         "ComputeIncomeRiskSharing.wage_bill_risk_sharing_on_stochGE",
         "ComputeIncomeRiskSharing.headline_witness",
-        "ComputeIncomeRiskSharing.hμ_drop_NEGATIVE"
+        "ComputeIncomeRiskSharing.h\u03bc_drop_NEGATIVE"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -21830,7 +21830,7 @@
         "ComputeReserveOptimization.paid_plus_shortfall",
         "ComputeReserveOptimization.degenerate_recovers",
         "ComputeReserveOptimization.optimal_reserve_exists_witness",
-        "ComputeReserveOptimization.optimal_reserve_exists_drop_hκ1_NEGATIVE"
+        "ComputeReserveOptimization.optimal_reserve_exists_drop_h\u03ba1_NEGATIVE"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -21853,7 +21853,7 @@
         "StateContingentComputeClaims.unspanned_wage_risk",
         "StateContingentComputeClaims.state_prices_not_unique_incomplete",
         "StateContingentComputeClaims.wage_insurance_priced_witness",
-        "StateContingentComputeClaims.wage_insurance_priced_drop_hψ_NEGATIVE"
+        "StateContingentComputeClaims.wage_insurance_priced_drop_h\u03c8_NEGATIVE"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -21902,7 +21902,7 @@
         "VoluntaryComputeRiskPool.voluntary_pool_excludes_worst_risks",
         "VoluntaryComputeRiskPool.pool_not_reserve",
         "VoluntaryComputeRiskPool.pooling_gain_correlation_witness",
-        "VoluntaryComputeRiskPool.pooling_gain_correlation_drop_hρ_NEGATIVE"
+        "VoluntaryComputeRiskPool.pooling_gain_correlation_drop_h\u03c1_NEGATIVE"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -24212,7 +24212,7 @@
       "audit_log": "evidence/axioms/InfiniteAmendmentCycles.txt",
       "audit_log_sha256": "f8fe321b81f89ac198f890c6f148740aaeea7b25c139c168fe91f1bb4abc41a5",
       "audited_declarations": [
-        "InfiniteAmendmentCycles.cycleValueβ",
+        "InfiniteAmendmentCycles.cycleValue\u03b2",
         "InfiniteAmendmentCycles.cyclePath",
         "InfiniteAmendmentCycles.cyclePropG_ne_self",
         "InfiniteAmendmentCycles.cyclePropG_cube",
@@ -24978,10 +24978,10 @@
         "ObservableMap.observable_ranges",
         "ObservableMap.concentration_observable_bounds",
         "ObservableMap.observable_scale_invariant",
-        "ObservableMap.fibrePoint₁",
-        "ObservableMap.fibrePoint₂",
-        "ObservableMap.topShare_fibre₁",
-        "ObservableMap.topShare_fibre₂",
+        "ObservableMap.fibrePoint\u2081",
+        "ObservableMap.fibrePoint\u2082",
+        "ObservableMap.topShare_fibre\u2081",
+        "ObservableMap.topShare_fibre\u2082",
         "ObservableMap.observable_not_parameter",
         "ObservableMap.share_rationalises",
         "ObservableMap.observable_witness",
@@ -35444,7 +35444,7 @@
         "EquilibriumComputationComplexity.finite_precision_not_exact_NEGATIVE",
         "EquilibriumComputationComplexity.witness_concrete",
         "EquilibriumComputationComplexity.headline_witness",
-        "EquilibriumComputationComplexity.hε_drop_NEGATIVE"
+        "EquilibriumComputationComplexity.h\u03b5_drop_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -41207,7 +41207,7 @@
         "CompleteLoopTree.ain_acl_cont",
         "CompleteLoopTree.cns_cont",
         "CompleteLoopTree.val_cont",
-        "CompleteLoopTree.ProbWeights.π_pos",
+        "CompleteLoopTree.ProbWeights.\u03c0_pos",
         "CompleteLoopTree.M_nonneg",
         "CompleteLoopTree.Kof_mem",
         "CompleteLoopTree.Vof_ge",
@@ -41246,7 +41246,7 @@
         "CompleteLoopTree.uW_le_one",
         "CompleteLoopTree.uW_sconc",
         "CompleteLoopTree.wE_weights",
-        "CompleteLoopTree.wE_sumπ",
+        "CompleteLoopTree.wE_sum\u03c0",
         "CompleteLoopTree.wE_hyp",
         "CompleteLoopTree.w_cns",
         "CompleteLoopTree.uW_low",
@@ -41286,8 +41286,8 @@
         "CompleteLoopTreeInf.capOf_nonneg_gen",
         "CompleteLoopTreeInf.Pw_spec",
         "CompleteLoopTreeInf.Qw_spec",
-        "CompleteLoopTreeInf.εf_pos",
-        "CompleteLoopTreeInf.εf_spec",
+        "CompleteLoopTreeInf.\u03b5f_pos",
+        "CompleteLoopTreeInf.\u03b5f_spec",
         "CompleteLoopTreeInf.trunc_capOf_nonneg",
         "CompleteLoopTreeInf.zero_feasible",
         "CompleteLoopTreeInf.zero_cns_ge",
@@ -41951,7 +41951,7 @@
         "CompleteLoopVoteEconomy.outC_binding",
         "CompleteLoopVoteEconomy.lam_lt_one",
         "CompleteLoopVoteEconomy.VHyp.wage_ok",
-        "CompleteLoopVoteEconomy.VHyp.αγ",
+        "CompleteLoopVoteEconomy.VHyp.\u03b1\u03b3",
         "CompleteLoopVoteEconomy.ahyp",
         "CompleteLoopVoteEconomy.cap_net_pos",
         "CompleteLoopVoteEconomy.wage_net_pos",
@@ -42347,7 +42347,7 @@
       "audit_log_sha256": "da495c949d2c581d12d9d8e2563ac8d7eaac10fa87468e332c3a9479759119db",
       "audited_declarations": [
         "CompleteLoopHoursMarket.mkt_reg",
-        "CompleteLoopHoursMarket.αγ_lt",
+        "CompleteLoopHoursMarket.\u03b1\u03b3_lt",
         "CompleteLoopHoursMarket.NM_pos",
         "CompleteLoopHoursMarket.YM_eq_outC",
         "CompleteLoopHoursMarket.rentM_eq_rent",
@@ -42462,7 +42462,7 @@
         "CompleteLoopHoursTree.feas_iff",
         "CompleteLoopHoursTree.solved_of_tree",
         "CompleteLoopHoursTree.hours_tree",
-        "CompleteLoopHoursTree.yearχ_pos",
+        "CompleteLoopHoursTree.year\u03c7_pos",
         "CompleteLoopHoursTree.yearH_reg",
         "CompleteLoopHoursTree.yearH_nu",
         "CompleteLoopHoursTree.yearH_Th",
@@ -42585,7 +42585,7 @@
       "audit_log": "evidence/axioms/CompleteLoopVoteCRRA.txt",
       "audit_log_sha256": "d8c0aa574ff7742613edd87ff5ebf12e0a81995e68588769d2c6ac59cc657975",
       "audited_declarations": [
-        "CompleteLoopVoteCRRA.αγ",
+        "CompleteLoopVoteCRRA.\u03b1\u03b3",
         "CompleteLoopVoteCRRA.ulo_pos",
         "CompleteLoopVoteCRRA.K_pos",
         "CompleteLoopVoteCRRA.C_pos",
@@ -42758,7 +42758,7 @@
       "audit_log": "evidence/axioms/CompleteLoopVoteMarket.txt",
       "audit_log_sha256": "ef2c24f8dcc07f440e14860d1ad9568a3963a978f2c329f6468499c80482a6d3",
       "audited_declarations": [
-        "CompleteLoopVoteMarket.αγ_lt_one",
+        "CompleteLoopVoteMarket.\u03b1\u03b3_lt_one",
         "CompleteLoopVoteMarket.rn_le",
         "CompleteLoopVoteMarket.rn_cont",
         "CompleteLoopVoteMarket.uc_le_marginal",
@@ -42822,10 +42822,10 @@
         "CompleteLoopVoteHoursWitness.hG_s1",
         "CompleteLoopVoteHoursWitness.hG_s2",
         "CompleteLoopVoteHoursWitness.hMkt",
-        "CompleteLoopVoteHoursWitness.mω",
+        "CompleteLoopVoteHoursWitness.m\u03c9",
         "CompleteLoopVoteHoursWitness.mg",
-        "CompleteLoopVoteHoursWitness.mα",
-        "CompleteLoopVoteHoursWitness.mγ",
+        "CompleteLoopVoteHoursWitness.m\u03b1",
+        "CompleteLoopVoteHoursWitness.m\u03b3",
         "CompleteLoopVoteHoursWitness.muc",
         "CompleteLoopVoteHoursWitness.mtop",
         "CompleteLoopVoteHoursWitness.mbs",
