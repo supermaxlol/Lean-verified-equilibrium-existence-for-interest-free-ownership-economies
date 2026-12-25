@@ -146,11 +146,15 @@ variable {N : CoreSectors.Net G} (r : CoreSectors.NetReg N)
 /-- **The profile and the scale are forced (PROVED).** Under `NetReg`, like parts can only be presented with the economy's own
 parts `(sα N, sω N, sγ N)` as profile and each sector's value-added part
 `α h + ω h + γ h` as scale. -/
+include r in
 theorem likeParts_canonical (h : LikeParts N) :
     ∀ h, N.α h = (N.α h + N.ω h + N.γ h) * CoreSectors.sα N ∧
       N.ω h = (N.α h + N.ω h + N.γ h) * CoreSectors.sω N ∧
       N.γ h = (N.α h + N.ω h + N.γ h) * CoreSectors.sγ N := by
-  obtain ⟨a, w, c, t, -, -, -, habc, -, hα, hω, hγ⟩ := h
+  obtain ⟨a, w, c, t, -, -, -, habc, -, hparts⟩ := h
+  have hα : ∀ h, N.α h = t h * a := fun h => (hparts h).1
+  have hω : ∀ h, N.ω h = t h * w := fun h => (hparts h).2.1
+  have hγ : ∀ h, N.γ h = t h * c := fun h => (hparts h).2.2
   have hsα : CoreSectors.sα N = a * ∑ h, CoreSectors.lam N h * t h := by
     unfold CoreSectors.sα
     rw [mul_sum]
@@ -179,6 +183,7 @@ theorem likeParts_canonical (h : LikeParts N) :
 /-- **Like parts are exactly the same allocation mix (PROVED).** `LikeParts N`
 holds if and only if every sector holds the same part of capital, labour and
 compute (`pK = pL = pC` sector by sector). -/
+include r hl in
 theorem likeParts_iff_sameMix [Nonempty G] : LikeParts N ↔ SameMix N := by
   constructor
   · intro hlike h
@@ -240,6 +245,7 @@ theorem likeParts_iff_sameMix [Nonempty G] : LikeParts N ↔ SameMix N := by
 parts, from `(K, L, C) = (1, 1, 1)` to any positive `(K, L, C)`, each sector's
 gross output is multiplied by `K ^ sα N * L ^ sω N * C ^ sγ N`, the same factor
 for every sector. -/
+include r hl in
 theorem gross_scale_of_likeParts [Nonempty G] (hlike : LikeParts N)
     {K L C : ℝ} (hK : 0 < K) (hL : 0 < L) (hC : 0 < C) (g : G) :
     CoreSectors.gross N K L C g
@@ -300,13 +306,20 @@ theorem gross_scale_of_likeParts [Nonempty G] (hlike : LikeParts N)
     apply Matrix.mulVec_injective_iff_isUnit.mpr
       (HawkinsSimon.isUnit_one_sub (CoreSectors.prodT r))
     funext h
-    rw [Matrix.sub_mulVec, Matrix.one_mulVec]
-    show δ h - ∑ i, N.M i h * δ i = D - ∑ i, N.M i h * D
-    rw [hδeq h, hconsteq h]
+    have e1 : ((1 - N.M.transpose).mulVec δ) h = δ h - ∑ i, N.M i h * δ i := by
+      rw [Matrix.sub_mulVec, Matrix.one_mulVec]
+      congr 1
+      simp [Matrix.mulVec, dotProduct, Matrix.transpose_apply]
+    have e2 : ((1 - N.M.transpose).mulVec (fun _ => D)) h
+        = D - ∑ i, N.M i h * D := by
+      rw [Matrix.sub_mulVec, Matrix.one_mulVec]
+      congr 1
+      simp [Matrix.mulVec, dotProduct, Matrix.transpose_apply]
+    rw [e1, e2, hδeq h, hconsteq h]
   have hlog : Real.log (CoreSectors.gross N K L C g)
       = Real.log (CoreSectors.gross N 1 1 1 g) + D := by
     have hg := congrFun hδconst g
-    show Real.log (CoreSectors.gross N K L C g)
+    change Real.log (CoreSectors.gross N K L C g)
         - Real.log (CoreSectors.gross N 1 1 1 g) = D at hg
     linarith
   have hexpK : Real.exp (CoreSectors.sα N * Real.log K)
@@ -332,6 +345,7 @@ final output are the same list at every positive capital, labour and compute:
 final output and every sector's gross output scale by the same factor
 (`CoreSectors.final_gross` and `gross_scale_of_likeParts`), so the factor
 cancels in every price. -/
+include r hl in
 theorem price_fixed_of_likeParts [Nonempty G] (hlike : LikeParts N)
     {K L C : ℝ} (hK : 0 < K) (hL : 0 < L) (hC : 0 < C) (g : G) :
     CoreSectors.price N
@@ -373,6 +387,7 @@ variable {Q : CoreGoods.Goods G I} (rq : CoreGoods.GoodsReg Q)
 /-- **Proportional worth-one baskets are equal (PROVED).** Each basket is worth
 one at `CoreGoods.price` under `GoodsReg`, so a basket proportional to the
 basket of capital has scalar one and is that basket. -/
+include rq in
 theorem likeBaskets_iff_eq :
     LikeBaskets Q ↔ Q.chip = Q.cap ∧ Q.run = Q.cap ∧ Q.adm = Q.cap := by
   constructor
@@ -400,6 +415,7 @@ theorem likeBaskets_iff_eq :
 the basket of capital is then the same lean bound for the compute,
 running-compute and administration baskets, and `CoreGoods.price_eq`,
 `CoreGoods.basket_ok` and `CoreGoods.basket_best` are applied by name. -/
+include rq in
 theorem likeBaskets_mix_price_basket {s : ℝ} (hm : CoreGoods.Mix s Q)
     (hlike : LikeBaskets Q) :
     (∀ j g, s * (CoreGoods.price Q g * Q.chip g) ≤ Q.θ j g
@@ -509,14 +525,11 @@ noncomputable def likeG : CoreGoods.Goods (Fin 2) (Fin 2) where
   adm := ![1 / 2, 1 / 2]
 
 theorem likeG_price : CoreGoods.price likeG = ![1, 1] := by
-  have h : CoreGoods.price likeG
-      = (1 - (0 : Matrix (Fin 2) (Fin 2) ℝ)ᵀ)⁻¹ *ᵥ ![1, 1] := rfl
-  rw [h]
-  simp
+  simp [CoreGoods.price, likeG]
 
 theorem likeG_reg : CoreGoods.GoodsReg likeG where
   prod := ⟨fun i j => by simp [likeG], fun _ => 1, fun _ => one_pos,
-    fun i => by simp [likeG, Matrix.mulVec, Matrix.dotProduct]⟩
+    fun i => by simp [likeG, Matrix.mulVec, dotProduct]⟩
   b_pos := fun g => by fin_cases g <;> norm_num [likeG]
   θ_nonneg := fun _ g => by fin_cases g <;> norm_num [likeG]
   θ_sum := fun _ => by norm_num [likeG, Fin.sum_univ_two]
@@ -569,8 +582,8 @@ are unlike against one labour part, so sector `0` holds unlike parts of capital
 and labour, against `likeParts_iff_sameMix`. -/
 theorem twoN_not_likeParts : ¬ LikeParts CoreSectors.twoN := by
   intro hlike
-  have hmix := (likeParts_iff_sameMix CoreSectors.twoN_reg
-    CoreSectors.twoN_pos).mp hlike 0
+  have hmix := ((likeParts_iff_sameMix CoreSectors.twoN_reg
+    CoreSectors.twoN_pos).mp hlike 0).1
   rw [CoreSectors.twoN_parts.2.2.2.1, pL_twoN_zero] at hmix
   norm_num at hmix
 
@@ -596,13 +609,12 @@ theorem twoG_not_likeBaskets_NEGATIVE :
     CoreGoods.GoodsReg (CoreGoods.twoG (1 / 2) ![1, 1 / 2])
       ∧ CoreGoods.Mix (1 / 2) (CoreGoods.twoG (1 / 2) ![1, 1 / 2])
       ∧ ¬ LikeBaskets (CoreGoods.twoG (1 / 2) ![1, 1 / 2]) := by
-  obtain ⟨r, hm⟩ := CoreGoods.twoG_reg (by norm_num) (by norm_num)
+  obtain ⟨r, hm⟩ := CoreGoods.twoG_reg (s := 1 / 2) (by norm_num) (by norm_num)
     (t := ![1, 1 / 2]) (fun j => by fin_cases j <;> norm_num)
   refine ⟨r, hm, ?_⟩
   rintro ⟨c, -, -, hchip, -, -⟩
   have h1 := hchip 1
-  change (1 : ℝ) = c * 0 at h1
-  norm_num at h1
+  norm_num [CoreGoods.twoG] at h1
 
 end CoreGoodsLikeParts
 
