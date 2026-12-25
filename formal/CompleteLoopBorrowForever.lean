@@ -110,15 +110,16 @@ structure VoteEqF : Prop extends AllocF W s c z a where
   invest_unbeaten : ∀ n, ∀ θ ∈ Set.Icc (0 : ℝ) 1,
     ¬ MovesF W s c z a n (yInv (W.full c) plain z a n θ)
 
-/-- The ballots through their slopes, with the weights of claims held. -/
+/-- The ballots through their slopes, with the weights of claims held. Where a ballot moves
+nothing, since there is no levy or no useful investment, nothing is asked. -/
 structure SlopesF : Prop where
-  split_up : ∀ n G, VotingPower.Decisive ((W.rl n).weights (vw (W.full c) plain z a n))
+  split_up : ∀ n G, 0 < W.lam n → VotingPower.Decisive ((W.rl n).weights (vw (W.full c) plain z a n))
     (W.rl n).quota G → (∀ i ∈ G, 0 < dSplit (W.full c) plain z a n i) → z n 2 = W.hi n
-  split_down : ∀ n G, VotingPower.Decisive ((W.rl n).weights (vw (W.full c) plain z a n))
+  split_down : ∀ n G, 0 < W.lam n → VotingPower.Decisive ((W.rl n).weights (vw (W.full c) plain z a n))
     (W.rl n).quota G → (∀ i ∈ G, dSplit (W.full c) plain z a n i < 0) → z n 2 = W.lo n
-  invest_up : ∀ n G, VotingPower.Decisive ((W.rl n).weights (vw (W.full c) plain z a n))
+  invest_up : ∀ n G, 0 < topN (W.full c) plain z n - baseN (W.full c) z n → VotingPower.Decisive ((W.rl n).weights (vw (W.full c) plain z a n))
     (W.rl n).quota G → (∀ i ∈ G, 0 < W.dInv c plain z a n i) → z n 3 = 1
-  invest_down : ∀ n G, VotingPower.Decisive ((W.rl n).weights (vw (W.full c) plain z a n))
+  invest_down : ∀ n G, 0 < topN (W.full c) plain z n - baseN (W.full c) z n → VotingPower.Decisive ((W.rl n).weights (vw (W.full c) plain z a n))
     (W.rl n).quota G → (∀ i ∈ G, W.dInv c plain z a n i < 0) → z n 3 = 0
 
 /-- **What the limits have to meet, with no last date.** They wear down while financing is
@@ -221,24 +222,23 @@ variable [Fintype S] [DecidableEq S] [Nonempty S] {W : VInf S I κ J} {lbar m0 M
   {zT : ∀ T, Plan (Hist S T)} {aT : ∀ T, I → Hist S T → ℝ} {φ : ℕ → ℕ} {z : Plan (IHist S)}
   {a : I → IHist S → ℝ}
 
-/-- **The slopes pass to the limit (PROVED)**, as in `CompleteLoopVoteTreeCut.slopes_of_limit`,
-with votes weighed by the claims held. -/
-theorem slopesF_of_limit (hφ : StrictMono φ) {zc : ℕ → Plan (IHist S)}
-    (hsT : ∀ T, SlopesL (W.cut T cT) plain (zT T) (aT T))
-    (hhere : ∀ q (m : Hist S (φ q)), m.1.val < φ q → ∀ i, zc q (emb (φ q) m) i = zT (φ q) m i)
-    (hAg : ∀ q (m : Hist S (φ q)), m.1.val < φ q → Agree (zT (φ q)) (zc q) m0 M m)
+omit [DecidableEq S] [Nonempty S] in
+/-- **Weights and slopes move continuously with plans (PROVED)**, on the whole tree. -/
+theorem slopes_tend {zc : ℕ → Plan (IHist S)} {ac : ℕ → I → IHist S → ℝ}
     (hzc : ∀ n i, Tendsto (fun q => zc q n i) atTop (𝓝 (z n i)))
     (hzcB : ∀ q, zc q ∈ ZBox (W.full cT) M ch)
-    (hal : ∀ j n, Tendsto (fun q => CompleteLoopTreeInf.ext (φ q) (aT (φ q) j) n) atTop (𝓝 (a j n)))
+    (hal : ∀ j n, Tendsto (fun q => ac q j n) atTop (𝓝 (a j n)))
     (hpos : ∀ j n, 0 < cN (W.house cT) (W.r cT z) (W.y cT z) j (a j) n)
     (hband : ∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) (hzB : z ∈ ZBox (W.full cT) M ch)
     (hfull : VHypT (W.full cT) lbar M ch (fun _ => m0)) :
-    SlopesF W cT z a := by
-  set ac : ℕ → I → IHist S → ℝ := fun q j => CompleteLoopTreeInf.ext (φ q) (aT (φ q) j) with hacdef
+    (∀ m j, Tendsto (fun q => (W.rl m).weights
+        (vw (W.full cT) (hold (fun _ => m0) M) (zc q) (ac q) m) j) atTop
+      (𝓝 ((W.rl m).weights (vw (W.full cT) plain z a m) j))) ∧
+    (∀ m j, Tendsto (fun q => dSplit (W.full cT) (hold (fun _ => m0) M) (zc q) (ac q) m j) atTop
+      (𝓝 (dSplit (W.full cT) plain z a m j))) ∧
+    (∀ m j, Tendsto (fun q => W.dInv cT (hold (fun _ => m0) M) (zc q) (ac q) m j) atTop
+      (𝓝 (W.dInv cT plain z a m j))) := by
   set ρ : IHist S → ℝ → ℝ := hold (fun _ => m0) M
-  have hev : ∀ (n : IHist S) (d : ℕ), ∀ᶠ q in atTop, n.1 + d < φ q := fun n d =>
-    eventually_atTop.2 ⟨n.1 + d + 1, fun q hq => lt_of_lt_of_le (show n.1 + d < q by omega)
-      (hφ.id_le q)⟩
   have hzct : Tendsto zc atTop (𝓝 z) :=
     tendsto_pi_nhds.2 fun n => tendsto_pi_nhds.2 fun i => hzc n i
   -- the whole tree's quantities at the clamped plans converge
@@ -307,6 +307,28 @@ theorem slopesF_of_limit (hφ : StrictMono φ) {zc : ℕ → Plan (IHist S)}
       (𝓝 ((W.rl m).weights (vw (W.full cT) ρ z a m) j)) := fun m j =>
     ((W.keep.cont hfull.weights_cont m j).tendsto _).comp
       (tendsto_pi_nhds.2 fun j => tendsto_const_nhds.max (hxN m j))
+  rw [← evw, ← eds, ← edi]
+  exact ⟨hwt, hdS, hdI⟩
+
+/-- **The slopes pass to the limit (PROVED)**, as in `CompleteLoopVoteTreeCut.slopes_of_limit`,
+with votes weighed by the claims held. -/
+theorem slopesF_of_limit (hφ : StrictMono φ) {zc : ℕ → Plan (IHist S)}
+    (hsT : ∀ T, SlopesL (W.cut T cT) plain (zT T) (aT T))
+    (hhere : ∀ q (m : Hist S (φ q)), m.1.val < φ q → ∀ i, zc q (emb (φ q) m) i = zT (φ q) m i)
+    (hAg : ∀ q (m : Hist S (φ q)), m.1.val < φ q → Agree (zT (φ q)) (zc q) m0 M m)
+    (hzc : ∀ n i, Tendsto (fun q => zc q n i) atTop (𝓝 (z n i)))
+    (hzcB : ∀ q, zc q ∈ ZBox (W.full cT) M ch)
+    (hal : ∀ j n, Tendsto (fun q => CompleteLoopTreeInf.ext (φ q) (aT (φ q) j) n) atTop (𝓝 (a j n)))
+    (hpos : ∀ j n, 0 < cN (W.house cT) (W.r cT z) (W.y cT z) j (a j) n)
+    (hband : ∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) (hzB : z ∈ ZBox (W.full cT) M ch)
+    (hfull : VHypT (W.full cT) lbar M ch (fun _ => m0)) :
+    SlopesF W cT z a := by
+  set ac : ℕ → I → IHist S → ℝ := fun q j => CompleteLoopTreeInf.ext (φ q) (aT (φ q) j) with hacdef
+  set ρ : IHist S → ℝ → ℝ := hold (fun _ => m0) M
+  have hev : ∀ (n : IHist S) (d : ℕ), ∀ᶠ q in atTop, n.1 + d < φ q := fun n d =>
+    eventually_atTop.2 ⟨n.1 + d + 1, fun q hq => lt_of_lt_of_le (show n.1 + d < q by omega)
+      (hφ.id_le q)⟩
+  obtain ⟨hwt, hdS, hdI⟩ := slopes_tend (ac := ac) hzc hzcB hal hpos hband hzB hfull
   -- the slopes on the cuts, read on the whole tree
   have hcut : ∀ (n : IHist S) q (hq : n.1 < φ q),
       vw (W.full cT) ρ (zc q) (ac q) n = vw (W.cut (φ q) cT) plain (zT (φ q)) (aT (φ q))
@@ -324,10 +346,8 @@ theorem slopesF_of_limit (hφ : StrictMono φ) {zc : ℕ → Plan (IHist S)}
       (hAg q (cutN (φ q) n (by omega)) (by show n.1 < φ q; omega))
       (fun s => hAg q (CompleteLoopRepairRisk.child (cutN (φ q) n (by omega)) (by
         show n.1 < φ q; omega) s) (by show n.1 + 1 < φ q; exact hq)) j
-  refine ⟨fun n G hG hp => ?_, fun n G hG hp => ?_, fun n G hG hp => ?_, fun n G hG hp => ?_⟩
-  all_goals rw [← evw] at hG
-  · rw [← eds] at hp
-    refine lim_of_ev (hzc n 2) ?_
+  refine ⟨fun n G _ hG hp => ?_, fun n G _ hG hp => ?_, fun n G _ hG hp => ?_, fun n G _ hG hp => ?_⟩
+  · refine lim_of_ev (hzc n 2) ?_
     filter_upwards [hev n 0, decisive_ev (hwt n) hG, (eventually_all_finset G).2 fun i hi =>
       (hdS n i).eventually (lt_mem_nhds (hp i hi))] with q hq hd hgain
     have hq' : n.1 < φ q := by omega
@@ -335,8 +355,7 @@ theorem slopesF_of_limit (hφ : StrictMono φ) {zc : ℕ → Plan (IHist S)}
     refine Eq.trans (hhere q (cutN (φ q) n hq'.le) hq' 2) ?_
     rw [e1] at hd
     exact (hsT (φ q)).split_up _ G hd fun i hi => by rw [← e2]; exact hgain i hi
-  · rw [← eds] at hp
-    refine lim_of_ev (hzc n 2) ?_
+  · refine lim_of_ev (hzc n 2) ?_
     filter_upwards [hev n 0, decisive_ev (hwt n) hG, (eventually_all_finset G).2 fun i hi =>
       (hdS n i).eventually (gt_mem_nhds (hp i hi))] with q hq hd hgain
     have hq' : n.1 < φ q := by omega
@@ -344,8 +363,7 @@ theorem slopesF_of_limit (hφ : StrictMono φ) {zc : ℕ → Plan (IHist S)}
     refine Eq.trans (hhere q (cutN (φ q) n hq'.le) hq' 2) ?_
     rw [e1] at hd
     exact (hsT (φ q)).split_down _ G hd fun i hi => by rw [← e2]; exact hgain i hi
-  · rw [← edi] at hp
-    refine lim_of_ev (hzc n 3) ?_
+  · refine lim_of_ev (hzc n 3) ?_
     filter_upwards [hev n 1, decisive_ev (hwt n) hG, (eventually_all_finset G).2 fun i hi =>
       (hdI n i).eventually (lt_mem_nhds (hp i hi))] with q hq hd hgain
     have hq' : n.1 < φ q := by omega
@@ -354,8 +372,7 @@ theorem slopesF_of_limit (hφ : StrictMono φ) {zc : ℕ → Plan (IHist S)}
     rw [e1] at hd
     exact (hsT (φ q)).invest_up _ G hd fun i hi => by
       rw [← hcutI n q hq]; exact hgain i hi
-  · rw [← edi] at hp
-    refine lim_of_ev (hzc n 3) ?_
+  · refine lim_of_ev (hzc n 3) ?_
     filter_upwards [hev n 1, decisive_ev (hwt n) hG, (eventually_all_finset G).2 fun i hi =>
       (hdI n i).eventually (gt_mem_nhds (hp i hi))] with q hq hd hgain
     have hq' : n.1 < φ q := by omega
@@ -691,9 +708,18 @@ theorem split_unbeatenF {lbar M ch m0 : ℝ} (hA : AllocF W sl c z a) (hs : Slop
     (kN_plain (V := W.full c) fun n _ => hband n).symm
   have hy : 0 < yN (W.full c) plain z n := by
     unfold yN; rw [hk]; exact yN_pos hfull hzB n
-  refine ballot_of_slopes (decisive_nonempty (W.keep.quota hfull.quota n) (fun i => le_max_left _ _) hG) hτ
-    (mul_nonneg (hfull.lam_nonneg n) hy.le) (hs.split_up n G hG) (hs.split_down n G hG)
-    fun i hi => ?_
+  suffices hall : ∀ i ∈ G, 0 < (τ - z n 2) * ((W.full c).lam n * yN (W.full c) plain z n
+      * dSplit (W.full c) plain z a n i) by
+    have hne := decisive_nonempty (W.keep.quota hfull.quota n) (fun i => le_max_left _ _) hG
+    have hl : 0 < (W.full c).lam n := by
+      obtain ⟨i, hi⟩ := hne
+      refine lt_of_le_of_ne (hfull.lam_nonneg n) fun e => ?_
+      have := hall i hi
+      rw [← e] at this
+      simp at this
+    exact ballot_of_slopes hne hτ (mul_nonneg hl.le hy.le) (hs.split_up n G hl hG)
+      (hs.split_down n G hl hG) hall
+  intro i hi
   have hz0 : ∀ k, k ≠ n → ySplit (W.full c) plain z a n τ i k - W.y c z i k = 0 := fun k hkn => by
     unfold ySplit VInf.y; rw [ite_eq_right hkn]; ring
   have h1 := gainF_pos (N0 := n.1 + 1) hA hfull.σ_gt_one
@@ -735,8 +761,18 @@ theorem invest_unbeatenF [Nonempty S] {lbar M ch m0 : ℝ} (hA : AllocF W sl c z
   have hspn : ∀ t, spN (W.full c) plain z n t
       = baseN (W.full c) z n + t * (topN (W.full c) plain z n - baseN (W.full c) z n) := fun t => by
     unfold spN; exact ite_eq_left (hin n)
-  refine ballot_of_slopes (decisive_nonempty (W.keep.quota hfull.quota n) (fun i => le_max_left _ _) hG) hθ
-    (le_max_left 0 (topN (W.full c) plain z n - baseN (W.full c) z n)) (hs.invest_up n G hG) (hs.invest_down n G hG) fun i hi => ?_
+  suffices hall : ∀ i ∈ G, 0 < (θ - z n 3) * (max 0 (topN (W.full c) plain z n - baseN (W.full c) z n)
+      * W.dInv c plain z a n i) by
+    have hne := decisive_nonempty (W.keep.quota hfull.quota n) (fun i => le_max_left _ _) hG
+    have hJ : 0 < topN (W.full c) plain z n - baseN (W.full c) z n := by
+      obtain ⟨i, hi⟩ := hne
+      refine lt_of_le_of_ne hJ0 fun e => ?_
+      have := hall i hi
+      rw [← e] at this
+      simp at this
+    exact ballot_of_slopes hne hθ (le_max_left _ _) (hs.invest_up n G hJ hG)
+      (hs.invest_down n G hJ hG) hall
+  intro i hi
   set g : IHist S → ℝ := fun k => yInv (W.full c) plain z a n θ i k - W.y c z i k with hgdef
   have hpar : ∀ k : IHist S, ipar k = some n → k.1 = n.1 + 1 := fun k e => (itree S).rank_par k n e
   have hzero : ∀ k, k ≠ n → ipar k ≠ some n → g k = 0 := fun k h1 h2 => by
@@ -808,6 +844,40 @@ end NoGain
 
 /-! ## The headline -/
 
+/-- **The band, the bound on limits and what they give (PROVED).** This is `small_limit_loop`
+with the standing conditions kept, for later use. -/
+theorem small_limit_data [Nonempty I] {D : VData I κ J}
+    {lbar : ℝ} (hb : VoteBase D lbar) (k : ℕ)
+    (hj : ∀ j, 0 < D.ℓ j ∨ D.P.β j * (1 - D.P.δ) ^ (1 - D.σ j) < 1) :
+    ∃ m0 M cT ch ε, 0 < m0 ∧ m0 ≤ D.P.K0 ∧ D.P.K0 ≤ M ∧ 0 < cT ∧ 0 < ε ∧
+      ∀ (S : Type u) [Fintype S] [DecidableEq S] [Nonempty S] (W : VInf S I κ J), W.toVData = D →
+      InfOK W lbar k → VHypT (W.full cT) lbar M ch (fun _ => m0) ∧ ∀ s, SmallF W s ε →
+        LoanOK (W.full cT) lbar M m0 4 (fun _ => m0) s ∧
+        ∃ (z : Plan (IHist S)) (a : I → IHist S → ℝ), VoteEqF W s cT z a ∧
+          (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧ z ∈ ZBox (W.full cT) M ch := by
+  obtain ⟨m0, M, cT, ch, ε, R, wl, h1, h2, h3, h4, h5, h6, H⟩ := loans_on_every_tree.{u} hb k
+  refine ⟨m0, M, cT, ch, ε, h1, h2, h3, h4, h5, fun S _ _ _ W hW h => ?_⟩
+  subst hW
+  have hT := fun T => H (Hist S T) (W.cut T cT) rfl rfl (cut_ok h T cT)
+  have hyp := fun T => (hT T).1
+  refine ⟨full_hyp h hyp, fun s l => ?_⟩
+  have hs := fun T => (hT T).2 (cutS s T) (cut_small l h5.le hb.ℓ_nonneg T cT)
+  choose zT aT hvT hsT hbd hbox hnb using fun T => (hs T).2
+  obtain ⟨z, a, hA, hS, hband, hzB, hfull⟩ := loans_limit hb h hj h1 (h2.trans h3) h5.le h6 l hyp
+    hvT hsT hbd hbox hnb
+  have hl : LoanOK (W.full cT) lbar M m0 4 (fun _ => m0) s :=
+    { nonneg := l.lims.nonneg
+      carry := fun j n => by
+        have h7 := (hs n.1).1.carry j (cutN n.1 n le_rfl)
+        rw [← cFl_loc W cT n.1, ← kFl_loc W cT m0 n.1] at h7
+        rw [show bef (W.cut n.1 cT).tr (cutS s n.1) j (cutN n.1 n le_rfl)
+          = bef (itree S) s j n from bef_cut n.1 j (cutN n.1 n le_rfl)] at h7
+        exact h7 }
+  exact ⟨hl, z, a,
+    { toAllocF := hA
+      split_unbeaten := split_unbeatenF hA hS hfull hzB hband
+      invest_unbeaten := invest_unbeatenF hA hS hfull hl h1 h2 hzB hband }, hband, hzB⟩
+
 /-- **Loans in the core with no last date (PROVED).** Technology, patience, labour, the bound
 on the levy and a bound `k` on closures in a row give one band for capital and one `ε > 0`.
 They serve every finite set of shocks and its tree with no last date, and all limits up to `ε` times a
@@ -821,28 +891,10 @@ theorem small_limit_loop [Nonempty I] {D : VData I κ J}
       InfOK W lbar k → ∀ s, SmallF W s ε → ∃ (z : Plan (IHist S)) (a : I → IHist S → ℝ),
         VoteEqF W s cT z a ∧ (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧ (∀ n, cT ≤ z n 1 ∧ z n 1 ≤ ch) ∧
         ∀ j n, -s j n ≤ a j n := by
-  obtain ⟨m0, M, cT, ch, ε, R, wl, h1, h2, h3, h4, h5, h6, H⟩ := loans_on_every_tree.{u} hb k
+  obtain ⟨m0, M, cT, ch, ε, h1, -, -, h4, h5, H⟩ := small_limit_data.{u} hb k hj
   refine ⟨m0, M, cT, ch, ε, h1, h4, h5, fun S _ _ _ W hW h s l => ?_⟩
-  subst hW
-  have hT := fun T => H (Hist S T) (W.cut T cT) rfl rfl (cut_ok h T cT)
-  have hyp := fun T => (hT T).1
-  have hs := fun T => (hT T).2 (cutS s T) (cut_small l h5.le hb.ℓ_nonneg T cT)
-  choose zT aT hvT hsT hbd hbox hnb using fun T => (hs T).2
-  obtain ⟨z, a, hA, hS, hband, hzB, hfull⟩ := loans_limit hb h hj h1 (h2.trans h3) h5.le h6 l hyp
-    hvT hsT hbd hbox hnb
-  have hl : LoanOK (W.full cT) lbar M m0 4 (fun _ => m0) s :=
-    { nonneg := l.lims.nonneg
-      carry := fun j n => by
-        have h7 := (hs n.1).1.carry j (cutN n.1 n le_rfl)
-        rw [← cFl_loc W cT n.1, ← kFl_loc W cT m0 n.1] at h7
-        rw [show bef (W.cut n.1 cT).tr (cutS s n.1) j (cutN n.1 n le_rfl)
-          = bef (itree S) s j n from bef_cut n.1 j (cutN n.1 n le_rfl)] at h7
-        exact h7 }
-  exact ⟨z, a,
-    { toAllocF := hA
-      split_unbeaten := split_unbeatenF hA hS hfull hzB hband
-      invest_unbeaten := invest_unbeatenF hA hS hfull hl h1 h2 hzB hband }, hband,
-    fun n => (hzB n).2.1, fun j n => by linarith [(hA.limits j n).1]⟩
+  obtain ⟨-, z, a, hv, hband, hzB⟩ := (H S W hW h).2 s l
+  exact ⟨z, a, hv, hband, fun n => (hzB n).2.1, fun j n => by linarith [(hv.limits j n).1]⟩
 
 end CompleteLoopBorrowForever
 
@@ -852,6 +904,7 @@ end CompleteLoopBorrowForever
 #print axioms CompleteLoopBorrowForever.cut_small
 #print axioms CompleteLoopBorrowForever.cutN_emb
 #print axioms CompleteLoopBorrowForever.emb_cutN
+#print axioms CompleteLoopBorrowForever.slopes_tend
 #print axioms CompleteLoopBorrowForever.slopesF_of_limit
 #print axioms CompleteLoopBorrowForever.loans_limit
 #print axioms CompleteLoopBorrowForever.gainF_pos
@@ -859,4 +912,5 @@ end CompleteLoopBorrowForever
 #print axioms CompleteLoopBorrowForever.kFl_ge
 #print axioms CompleteLoopBorrowForever.split_unbeatenF
 #print axioms CompleteLoopBorrowForever.invest_unbeatenF
+#print axioms CompleteLoopBorrowForever.small_limit_data
 #print axioms CompleteLoopBorrowForever.small_limit_loop
