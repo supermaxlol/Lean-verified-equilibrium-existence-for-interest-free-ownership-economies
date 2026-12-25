@@ -20,14 +20,26 @@ with the same parts, so its prices are one fixed list, and it records
 
 This file joins the halves at the level the core allows. Households have
 unlike tastes `θ j g` over the sectors' goods and spend the parts `s j` of
-output. What the final good is made of is then not given: it is the
+what households eat, `E = ∑ j, eats … j n` at a node — not parts of output.
+That distinction is the repair of a leak in the first version of this file:
+baskets spending `s j * Y` are worth the whole output `Y` together, while
+`SectorNode.uses` already assigns that same `Y` to eating, new capital,
+investment, the levy and compute, so the baskets were assigned twice. Now
+the baskets together cost exactly `E`, they are the `E / Y` part of final
+use good by good, and the rest of final use is worth exactly
+`Y - E = new capital + investment + levy + compute`
+(`baskets_cost_total`, `baskets_final_share`, `baskets_rest_value`, and the
+balance in `tastes_loop`, which is `SectorNode.uses` itself). Spending the
+whole output on baskets while any other use is positive cannot be paid
+from what households eat (`baskets_worth_output_NEGATIVE`).
+
+What the final good is made of is then not given: it is the
 spending-weighted sum of the households' tastes, `aggθ θ s`. The network
 with that final basket, `netTastes N θ s`, is again a network
 (`netTastes_reg`), so `CoreSectors.sector_loop` gives the complete loop with
 unlike input mixes and named stocks, and at every node each household's
 basket is the best for its own tastes at that node's sector prices
-(`basket_best_at`), the baskets add up good by good to what goes to final
-use (`baskets_toFinal`), and no firm makes a profit and every stock is owned
+(`basket_best_at`), and no firm makes a profit and every stock is owned
 and rolls on, as `SectorNode` says. Prices move with capital, as
 `CoreSectors.price_moves` shows; the baskets are best at each node's own
 prices, which is how the join survives moving prices.
@@ -42,17 +54,20 @@ prices, which is how the join survives moving prices.
   `θ j g * e / p g` of good `g`, it costs exactly `e`, and no basket
   costing at most `e` has a larger composite `CoreGoods.comp (θ j) ·`.
   This rests on `CoreSectors.cd_costs`.
-- `baskets_agg`, `baskets_toFinal`: the households' baskets, spending
-  `s j * Y` each, add up to `aggθ θ s g * Y / p g` of good `g`, and at a
-  node's prices that is exactly `CoreSectors.toFinal` of the aggregate
-  network: final use is the households' baskets, nothing else.
+- `baskets_agg`, `baskets_cost_total`, `baskets_final_share`,
+  `baskets_rest_value`: the households' baskets, spending `s j * E` each
+  where `E` is what households eat in total, add up to
+  `aggθ θ s g * E / p g` of good `g`, cost `E` together, and at a node's
+  prices are the `E / Y` part of `CoreSectors.toFinal` of the aggregate
+  network, good by good. The rest of final use is worth `Y - E` exactly.
 - `tastes_loop`: the complete loop with no last date, unlike input mixes,
   unlike tastes, named stocks, and all of the above at every node. It rests
   on `CoreSectors.sector_loop` applied to `netTastes N θ s`.
 - `tastes_witness`: yearly numbers, the two unlike sectors of
   `CoreSectors.twoN`, two households with tastes `![3/4, 1/4]` and
-  `![1/4, 3/4]` spending half of output each. The aggregate basket is
-  `![1/2, 1/2]`, the loop holds, and the first cut closes financing.
+  `![1/4, 3/4]` spending half of what households eat each. The aggregate
+  basket is `![1/2, 1/2]`, the loop holds, and the first cut closes
+  financing.
 
 ## NEGATIVE
 
@@ -61,16 +76,26 @@ prices, which is how the join survives moving prices.
   (`aggθ_sum`), and the aggregate network is not a network: `NetReg` fails
   on its `θ_sum` field. Somebody's spending is counted twice or not at all,
   and final use is not output.
+- `baskets_worth_output_NEGATIVE`: spend the whole output `Y` on baskets
+  while new capital, investment, the levy and compute together take a
+  positive part of `Y`, as `SectorNode.uses` assigns them. Then the
+  baskets cost more than households eat: the same output is assigned
+  twice, and the baskets are not paid from eating.
 
 ## Limits
 
-- PARTIAL. The spending parts `s j` are given, not derived from the
-  households' incomes, claims and eating in the loop; and the composite
+- PARTIAL. The spending parts `s j` are given shares of what households
+  eat in total, so the baskets are paid from eating in total exactly, but
+  they are not derived from each household's own eating, income and claims
+  in the loop: `s j * E = eats … j n` for each `j` is not shown, and only
+  under that condition does household `j`'s basket cost exactly what it
+  eats (`basket_cost_of_eats`). Eating shares move from node to node while
+  the aggregate basket and the network are fixed, so deriving `s` inside
+  the loop is OPEN. The composite
   `CoreGoods.comp (θ j) ·` that each basket maximises is not the core's
   utility, so plans and votes are not shown to stand in baskets here as
-  `CoreGoods.basket_eq` shows them at fixed prices. Deriving `s` inside
-  the loop and joining the composite to the one utility at moving prices
-  are OPEN.
+  `CoreGoods.basket_eq` shows them at fixed prices. Joining the composite
+  to the one utility at moving prices is OPEN.
 - Tastes are Cobb-Douglas with every part positive, and hours are fixed.
   Capital, compute and administration are not separate baskets here; they
   are inside the sectors' unlike mixes and the core's named uses.
@@ -95,7 +120,7 @@ universe u
 variable {G I : Type*} [Fintype G] [DecidableEq G] [Fintype I] [DecidableEq I]
 
 /-- **The aggregate basket**: what the final good is made of when household
-`j` has tastes `θ j` and spends the part `s j` of output. -/
+`j` has tastes `θ j` and spends the part `s j` of what households eat. -/
 noncomputable def aggθ (θ : I → G → ℝ) (s : I → ℝ) (g : G) : ℝ := ∑ j, s j * θ j g
 
 /-- **The network whose final basket is the households' tastes together.**
@@ -173,19 +198,39 @@ theorem basket_best_at {θ : I → G → ℝ} {p : G → ℝ} (hp : ∀ g, 0 < p
   simpa [CoreGoods.comp] using h.trans h2
 
 /-- **The households' baskets add up to the aggregate basket (PROVED).** -/
-theorem baskets_agg {θ : I → G → ℝ} {s : I → ℝ} {p : G → ℝ} (Y : ℝ) (g : G) :
-    ∑ j, basketAt θ p j (s j * Y) g = aggθ θ s g * Y / p g := by
+theorem baskets_agg {θ : I → G → ℝ} {s : I → ℝ} {p : G → ℝ} (E : ℝ) (g : G) :
+    ∑ j, basketAt θ p j (s j * E) g = aggθ θ s g * E / p g := by
   unfold basketAt aggθ
   rw [sum_div]
   exact sum_congr rfl fun j _ => by ring
 
-/-- **Final use is the households' baskets (PROVED).** At a node's sector
-prices for the aggregate network, what goes to final use of good `g` is
-exactly what the households buy of it, spending `s j * Y` each. -/
-theorem baskets_toFinal {N : Net G} {θ : I → G → ℝ} {s : I → ℝ}
-    {Y K L C : ℝ} (hY : Y ≠ 0) (hl : ∀ g, lam (netTastes N θ s) g ≠ 0) (g : G) :
-    ∑ j, basketAt θ (price (netTastes N θ s) Y K L C) j (s j * Y) g
-      = toFinal (netTastes N θ s) K L C g := by
+/-- **The baskets together cost what households eat (PROVED).** Household
+`j` spends the part `s j` of the total `E` that households eat, the parts
+add up to one, and each basket costs what is spent on it (`basket_cost`),
+so together they cost `E` exactly — not the whole output. -/
+theorem baskets_cost_total {θ : I → G → ℝ} {s : I → ℝ} {p : G → ℝ}
+    (hp : ∀ g, p g ≠ 0) (hθ1 : ∀ j, ∑ g, θ j g = 1) (hs1 : ∑ j, s j = 1) (E : ℝ) :
+    ∑ j, ∑ g, p g * basketAt θ p j (s j * E) g = E := by
+  rw [sum_congr rfl fun j _ => basket_cost hp (hθ1 j) (s j * E), ← sum_mul, hs1, one_mul]
+
+/-- **One household's basket costs what it eats, when its part is its own
+eating (PROVED).** This is the condition the loop does not derive: `s j`
+is a given share of total eating, and only if `s j * E` is household `j`'s
+own eating does its basket cost exactly that. -/
+theorem basket_cost_of_eats {θ : I → G → ℝ} {p : G → ℝ} (hp : ∀ g, p g ≠ 0) {j : I}
+    (hθ1 : ∑ g, θ j g = 1) {s : I → ℝ} {E e : ℝ} (h : e = s j * E) :
+    ∑ g, p g * basketAt θ p j (s j * E) g = e := by
+  rw [basket_cost hp hθ1, ← h]
+
+/-- **The baskets are the eaten part of final use (PROVED).** At a node's
+sector prices for the aggregate network, with output `Y` and total eating
+`E`, what the households buy of good `g` is the `E / Y` part of what goes
+to final use of `g`. The rest of final use is not eaten: it is the new
+capital, investment, levy and compute of `SectorNode.uses`. -/
+theorem baskets_final_share {N : Net G} {θ : I → G → ℝ} {s : I → ℝ}
+    {E Y K L C : ℝ} (hY : Y ≠ 0) (hl : ∀ g, lam (netTastes N θ s) g ≠ 0) (g : G) :
+    ∑ j, basketAt θ (price (netTastes N θ s) Y K L C) j (s j * E) g
+      = (E / Y) * toFinal (netTastes N θ s) K L C g := by
   rw [baskets_agg]
   have hg := (gross_pos (netTastes N θ s) K L C g).ne'
   have hlg := hl g
@@ -193,20 +238,68 @@ theorem baskets_toFinal {N : Net G} {θ : I → G → ℝ} {s : I → ℝ}
   field_simp
   ring
 
+/-- **Final use is worth the output (PROVED).** At the node's prices, what
+goes to final use of every good together is worth `Y`. -/
+theorem final_value {N : Net G} (hθ : ∑ g, N.θ g = 1)
+    (hl : ∀ g, lam N g ≠ 0) (Y K L C : ℝ) :
+    ∑ g, price N Y K L C g * toFinal N K L C g = Y := by
+  have hterm : ∀ g ∈ univ, price N Y K L C g * toFinal N K L C g = N.θ g * Y :=
+    fun g _ => by
+      have hg := (gross_pos N K L C g).ne'
+      have hlg := hl g
+      unfold price toFinal
+      field_simp
+      ring
+  rw [sum_congr rfl hterm, ← sum_mul, hθ, one_mul]
+
+/-- **The rest of final use is worth what is not eaten (PROVED).** Final
+use less the households' baskets, at the node's prices, is worth
+`Y - E` exactly: the part of output that `SectorNode.uses` assigns to new
+capital, investment, the levy and compute, with nothing left over and
+nothing counted twice. -/
+theorem baskets_rest_value {N : Net G} {θ : I → G → ℝ} {s : I → ℝ}
+    (hθ1 : ∀ j, ∑ g, θ j g = 1) (hs1 : ∑ j, s j = 1)
+    (hl : ∀ g, lam (netTastes N θ s) g ≠ 0) {Y : ℝ} (hY : Y ≠ 0) (E K L C : ℝ) :
+    ∑ g, price (netTastes N θ s) Y K L C g
+        * (toFinal (netTastes N θ s) K L C g
+          - ∑ j, basketAt θ (price (netTastes N θ s) Y K L C) j (s j * E) g)
+      = Y - E := by
+  have hp : ∀ g, price (netTastes N θ s) Y K L C g ≠ 0 := fun g => by
+    unfold price
+    exact div_ne_zero (mul_ne_zero (hl g) hY) (gross_pos _ _ _ _ g).ne'
+  have hθsum : ∑ g, (netTastes N θ s).θ g = 1 := by
+    show ∑ g, aggθ θ s g = 1
+    rw [aggθ_sum hθ1, hs1]
+  have h1 : ∑ g, price (netTastes N θ s) Y K L C g
+        * (toFinal (netTastes N θ s) K L C g
+          - ∑ j, basketAt θ (price (netTastes N θ s) Y K L C) j (s j * E) g)
+      = (∑ g, price (netTastes N θ s) Y K L C g * toFinal (netTastes N θ s) K L C g)
+        - ∑ j, ∑ g, price (netTastes N θ s) Y K L C g
+            * basketAt θ (price (netTastes N θ s) Y K L C) j (s j * E) g := by
+    rw [sum_comm]
+    rw [← sum_sub_distrib]
+    exact sum_congr rfl fun g _ => by rw [mul_sub, mul_sum]
+  rw [h1, final_value hθsum hl, baskets_cost_total hp hθ1 hs1]
+
 /-! ## The loop -/
 
 section Loop
 
 variable {S : Type u} {κ J : Type*} [Fintype κ] [Fintype J] [DecidableEq J]
 
-/-- **The complete loop with unlike input mixes and unlike tastes
-(PROVED).** Take any network of sectors with unlike mixes, households with
-unlike tastes spending parts `s j` of output, and the core's conditions for
-the aggregate network. There is an equilibrium with no last date: the
-sectors, their named stocks, prices and owners at every node
-(`SectorLoop` for `netTastes N θ s`, by `CoreSectors.sector_loop`), each
-household's basket best for its tastes at that node's prices, and the
-baskets adding up to final use good by good. -/
+/-- **The complete loop with unlike input mixes and unlike tastes, baskets
+paid from eating (PROVED).** Take any network of sectors with unlike
+mixes, households with unlike tastes spending parts `s j` of what
+households eat in total, and the core's conditions for the aggregate
+network. There is an equilibrium with no last date: the sectors, their
+named stocks, prices and owners at every node (`SectorLoop` for
+`netTastes N θ s`, by `CoreSectors.sector_loop`), and at every node, with
+`E` what households eat there and `Y` output: each household's basket,
+spending `s j * E`, is best for its tastes at that node's prices; the
+baskets are the `E / Y` part of final use good by good; together they cost
+exactly `E`; eating, new capital, investment, the levy and compute add up
+to `Y` exactly (`SectorNode.uses`); and the rest of final use is worth
+exactly `Y - E`. No part of output is assigned twice. -/
 theorem tastes_loop [Nonempty G] [DecidableEq S] [Nonempty S] [Nonempty I] [Fintype S]
     {N : Net G} (r : NetReg N) {θ : I → G → ℝ} {s : I → ℝ}
     (hθ : ∀ j g, 0 < θ j g) (hθ1 : ∀ j, ∑ g, θ j g = 1)
@@ -224,13 +317,23 @@ theorem tastes_loop [Nonempty G] [DecidableEq S] [Nonempty S] [Nonempty I] [Fint
       SectorLoop (netTastes N θ s) e x0 f P D u cT z a ∧
       (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧ (∀ n, cT ≤ z n 1 ∧ z n 1 ≤ ch) ∧
       ∀ n, let V := voteOn (itree S) ihl e x0 f P (netD (netTastes N θ s) D) u fun _ => cT
+        let E := ∑ j, eats V z a j n
         (∀ j (x : G → ℝ), (∀ g, 0 ≤ x g) →
-          ∑ g, pr' (netTastes N θ s) V z n g * x g ≤ s j * yN V plain z n →
+          ∑ g, pr' (netTastes N θ s) V z n g * x g ≤ s j * E →
           CoreGoods.comp (θ j) x
             ≤ CoreGoods.comp (θ j)
-              (basketAt θ (pr' (netTastes N θ s) V z n) j (s j * yN V plain z n))) ∧
-        ∀ g, ∑ j, basketAt θ (pr' (netTastes N θ s) V z n) j (s j * yN V plain z n) g
-          = toFinal (netTastes N θ s) (kN V plain z n) V.P.Lbar (used V z n) g := by
+              (basketAt θ (pr' (netTastes N θ s) V z n) j (s j * E))) ∧
+        (∀ g, ∑ j, basketAt θ (pr' (netTastes N θ s) V z n) j (s j * E) g
+          = (E / yN V plain z n)
+            * toFinal (netTastes N θ s) (kN V plain z n) V.P.Lbar (used V z n) g) ∧
+        (∑ j, ∑ g, pr' (netTastes N θ s) V z n g
+            * basketAt θ (pr' (netTastes N θ s) V z n) j (s j * E) g = E) ∧
+        (E + (∑ g, newCap (netTastes N θ s) V z n g) + iN V plain z n
+            + V.lam n * yN V plain z n + V.prod.uc * used V z n = yN V plain z n) ∧
+        ∑ g, pr' (netTastes N θ s) V z n g
+            * (toFinal (netTastes N θ s) (kN V plain z n) V.P.Lbar (used V z n) g
+              - ∑ j, basketAt θ (pr' (netTastes N θ s) V z n) j (s j * E) g)
+          = yN V plain z n - E := by
   have r' := netTastes_reg r (fun j g => (hθ j g).le) hθ1 hs hs1
   obtain ⟨m0, M, cT, ch, z, a, h1, h2, h3, h4, h5⟩ :=
     sector_loop r' hl b hc hw hj hu hx0 hP hP1 hlev hrow
@@ -242,7 +345,13 @@ theorem tastes_loop [Nonempty G] [DecidableEq S] [Nonempty S] [Nonempty I] [Fint
   have hp : ∀ g, 0 < pr' (netTastes N θ s)
       (voteOn (itree S) ihl e x0 f P (netD (netTastes N θ s) D) u fun _ => cT) z n g := fun g =>
     div_pos (mul_pos (hl g) hY) (gross_pos _ _ _ _ g)
-  refine ⟨fun j x hx hcost => ?_, fun g => ?_⟩
+  have hE : 0 < ∑ j, eats (voteOn (itree S) ihl e x0 f P (netD (netTastes N θ s) D)
+        u fun _ => cT) z a j n :=
+    sum_pos (fun j _ => by
+      have hcons := ((h3.loop.chain n).1.saving j).2
+      unfold eats
+      simpa using hcons) univ_nonempty
+  refine ⟨fun j x hx hcost => ?_, fun g => ?_, ?_, ?_, ?_⟩
   · by_cases hsj : s j = 0
     · rw [hsj, zero_mul] at hcost ⊢
       have hx0 : ∀ g, x g = 0 := fun g => by
@@ -263,8 +372,11 @@ theorem tastes_loop [Nonempty G] [DecidableEq S] [Nonempty S] [Nonempty I] [Fint
       exact prod_nonneg fun g _ => Real.rpow_nonneg
         (div_nonneg (mul_nonneg (hθ j g).le le_rfl) (hp g).le) _
     · exact basket_best_at hp (hθ j) (hθ1 j)
-        (mul_pos (lt_of_le_of_ne (hs j) (Ne.symm hsj)) hY) hx hcost
-  · exact baskets_toFinal hY.ne' (fun g => (hl g).ne') g
+        (mul_pos (lt_of_le_of_ne (hs j) (Ne.symm hsj)) hE) hx hcost
+  · exact baskets_final_share hY.ne' (fun g => (hl g).ne') g
+  · exact baskets_cost_total (fun g => (hp g).ne') hθ1 hs1 _
+  · exact (h3.sectors n).uses
+  · exact baskets_rest_value hθ1 hs1 (fun g => (hl g).ne') hY.ne' _ _ _ _
 
 end Loop
 
@@ -280,6 +392,24 @@ theorem shares_NEGATIVE {N : Net G} {θ : I → G → ℝ} {s : I → ℝ}
   intro r'
   exact hs1 (by rw [← aggθ_sum hθ1]; exact r'.θ_sum)
 
+/-- **NEGATIVE: baskets worth the whole output are assigned twice
+(PROVED).** Drop the repair and let the households spend parts `s j` of
+the whole output `Y` on baskets, while eating `E` and the other uses of
+output together — new capital, investment, the levy and compute, as in
+`SectorNode.uses` — add up to `Y` with the other uses positive. Then the
+baskets together cost `Y` (`baskets_cost_total`), which is more than
+households eat, so they are not paid from eating: the same output is
+counted once as baskets and once as the sector uses. This is the leak
+`tastes_loop` repairs by spending parts of `E`, not of `Y`. -/
+theorem baskets_worth_output_NEGATIVE {θ : I → G → ℝ} {s : I → ℝ} {p : G → ℝ}
+    (hp : ∀ g, p g ≠ 0) (hθ1 : ∀ j, ∑ g, θ j g = 1) (hs1 : ∑ j, s j = 1)
+    {E other Y : ℝ} (huses : E + other = Y) (hother : 0 < other) :
+    (∑ j, ∑ g, p g * basketAt θ p j (s j * Y) g = Y)
+      ∧ E < ∑ j, ∑ g, p g * basketAt θ p j (s j * Y) g
+      ∧ ¬ (∑ j, ∑ g, p g * basketAt θ p j (s j * Y) g = E) := by
+  rw [baskets_cost_total hp hθ1 hs1 Y]
+  refine ⟨rfl, by linarith, by linarith⟩
+
 /-! ## Witness -/
 
 section Witness
@@ -289,7 +419,7 @@ open CompleteLoopTreeRangeWitness CompleteLoopVoteTreeWitness
 /-- Two households with unlike tastes over the two sectors' goods. -/
 noncomputable def tastesW : Fin 2 → Fin 2 → ℝ := ![![3 / 4, 1 / 4], ![1 / 4, 3 / 4]]
 
-/-- Each spends half of output. -/
+/-- Each spends half of what households eat. -/
 noncomputable def spendW : Fin 2 → ℝ := ![1 / 2, 1 / 2]
 
 theorem tastesW_pos (j g : Fin 2) : 0 < tastesW j g := by
@@ -324,10 +454,11 @@ theorem sωW : sω (netTastes twoN tastesW spendW) = 63 / 128 := by
 
 /-- **Witness (PROVED).** Yearly numbers: the two unlike sectors of
 `CoreSectors.twoN` — capital's part a quarter in the first, a half in the
-second — and two households with unlike tastes spending half of output
+second — and two households with unlike tastes spending half of what households eat
 each. The loop holds with named stocks at every node, each household's
-basket is best for its tastes at the node's prices, the baskets add up to
-final use, and the first cut closes financing. -/
+basket is best for its tastes at the node's prices, the baskets together
+cost what households eat and are that part of final use, and the first cut
+closes financing. -/
 theorem tastes_witness :
     ∃ (m0 M cT ch : ℝ) (z : Plan (IHist Bool)) (a : Fin 2 → IHist Bool → ℝ),
       0 < m0 ∧ 0 < cT ∧
@@ -362,7 +493,10 @@ end CoreMixesTastes
 #print axioms CoreMixesTastes.aggθ_sum
 #print axioms CoreMixesTastes.netTastes_reg
 #print axioms CoreMixesTastes.basket_best_at
-#print axioms CoreMixesTastes.baskets_toFinal
+#print axioms CoreMixesTastes.baskets_cost_total
+#print axioms CoreMixesTastes.baskets_final_share
+#print axioms CoreMixesTastes.baskets_rest_value
+#print axioms CoreMixesTastes.baskets_worth_output_NEGATIVE
 #print axioms CoreMixesTastes.tastes_loop
 #print axioms CoreMixesTastes.shares_NEGATIVE
 #print axioms CoreMixesTastes.tastes_witness
