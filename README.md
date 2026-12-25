@@ -9,7 +9,7 @@ The latest release is v2.37. It holds the complete core and stages up to 2040, w
 modules and 21,811 audited declarations, all on the standard axioms only. The release notes are in
 [`docs/RELEASE_NOTES_2026-12-25_v2.37.md`](docs/RELEASE_NOTES_2026-12-25_v2.37.md). They also correct sentences in the
 notes of v2.36 that said too much. What is new in v2.37 is marked below. Main has gone on since and holds
-2,046 modules and 22,041 audited declarations.
+2,048 modules and 22,068 audited declarations.
 
 **In one sentence:** within a stated class of models, a computer has checked an interest-free
 competitive equilibrium for a two-date exchange economy, and many results about production,
@@ -130,7 +130,7 @@ last date. One of them joins named stocks, growth and families. The rest stand a
 - **A lot on the split** (`CompleteLoopLot`): under unanimity, a draw made once before the first date can pick the
   split of the levy, with the same bounds for every draw.
 
-**Rules that people choose, and who ends up owning (after v2.37, on main, not yet in a release).** Ten files
+**Rules that people choose, and who ends up owning (after v2.37, on main, not yet in a release).** Twelve files
 read from the core with no last date. Each has its limits in its header.
 
 - **The voting rule** (`CompleteLoopConstitution.charter_stands`): people make one choice, once, before the first
@@ -152,6 +152,14 @@ read from the core with no last date. Each has its limits in its header.
 - **Debts that are too large** (`CompleteLoopDebtOverhang`): such debts leave no equilibrium, and the same start with
   ownership in place of the debts has one. The idea is A. Ndiaye's (arXiv 2612.10055), for an economy without production. The proof
   here is for the core. The sizes are hundreds of years of output at yearly numbers, and the exact limit is **OPEN**.
+- **Loans that can't be paid** (`CompleteLoopMissedPayments`): when everybody keeps some part of its claims, loans of any size that fall due at
+  the first date settle in exactly one way. Lenders bear all that is missed, each by the size of its loan, and the loop goes on. **PARTIAL**: misses
+  at later dates that lenders foresee are not covered. Where financing is shut a sale of claims finds no buyer.
+- **From debt to ownership** (`CompleteLoopDebtToOwnership.path_loop`): old loans are frozen. Debtors hand over pledged claims, then pay a part of
+  their wages up to a given date, and the rest is written off. Nobody pays more than it owes, and everybody foresees the payments. After that,
+  incomes and rules are the core's own. Lenders lose what is written off. **PARTIAL**: the parts
+  of wages are set low enough that nobody can overpay on any history, so a loan that could be paid over time may still be partly written off. To
+  pay until the debt is gone and then stop is **OPEN**, and so are chosen hours. That interest stops is a rule from outside.
 
 **Older parts (new in v2.37).** Twenty-five new files stand beside the older capstones and
 Stages 1785 to 2040. They read the older joint tuple, saving at the margin, firms, power and
@@ -240,7 +248,7 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** Main has 2,046 Lean modules and 22,041 audited results (release v2.37 has 2,024 and
+- **Scale.** Main has 2,048 Lean modules and 22,068 audited results (release v2.37 has 2,024 and
   21,811), each resting only on
   the three standard axioms of mathematics. To our knowledge this is one of the largest
   machine-checked bodies of economic theory. Anyone can rebuild it from source.
@@ -298,7 +306,7 @@ Shariah ruling.
   No money is lost or created.
 - **The equilibrium path is unique** at every horizon and every issuance level, for any number of
   households with any patience profile (Stages 389, 392–394, 586).
-- **Every step is machine-checked.** Main has 2,046 Lean modules and 22,041 audited
+- **Every step is machine-checked.** Main has 2,048 Lean modules and 22,068 audited
   results.
   Each one uses only the three standard axioms of mathematics (`propext`, `Classical.choice`,
   `Quot.sound`).

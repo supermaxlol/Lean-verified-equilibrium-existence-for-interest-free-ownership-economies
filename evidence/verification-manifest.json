@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 2046,
-  "audited_endpoints": 22041,
+  "module_count": 2048,
+  "audited_endpoints": 22068,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -45489,6 +45489,53 @@
         "CompleteLoopLongShareRisk.equal_patience_keeps",
         "CompleteLoopLongShareRisk.riskW_ok",
         "CompleteLoopLongShareRisk.risk_witness"
+      ]
+    },
+    "CompleteLoopMissedPayments": {
+      "stage": "CORE",
+      "title": "Payments that are missed, inside the core",
+      "source": "formal/CompleteLoopMissedPayments.lean",
+      "source_sha256": "0e247bf07090eb55b5a1f49f92b3be9364364539286c7532a1e1ba7bac1e2695",
+      "audit_log": "evidence/axioms/CompleteLoopMissedPayments.txt",
+      "audit_log_sha256": "5141e395643e70e1d6eeab6a31813da213bd283d054d709e7738414ea38f9f21",
+      "audited_declarations": [
+        "CompleteLoopMissedPayments.part_sum",
+        "CompleteLoopMissedPayments.through",
+        "CompleteLoopMissedPayments.settles_unique",
+        "CompleteLoopMissedPayments.pay_nonneg",
+        "CompleteLoopMissedPayments.who_bears",
+        "CompleteLoopMissedPayments.settled_loop",
+        "CompleteLoopMissedPayments.lender_gets",
+        "CompleteLoopMissedPayments.sale_shut",
+        "CompleteLoopMissedPayments.handed_over_or_sold",
+        "CompleteLoopMissedPayments.full_payment_NEGATIVE",
+        "CompleteLoopMissedPayments.ring_NEGATIVE",
+        "CompleteLoopMissedPayments.passes_on_NEGATIVE",
+        "CompleteLoopMissedPayments.missed_witness"
+      ]
+    },
+    "CompleteLoopDebtToOwnership": {
+      "stage": "CORE",
+      "title": "From debt to ownership: part claims, part wages, part written off",
+      "source": "formal/CompleteLoopDebtToOwnership.lean",
+      "source_sha256": "d598f75ada9ee418a4419cf55f5b0cf714c7a6d1d0399efd7636df5ad9c41e82",
+      "audit_log": "evidence/axioms/CompleteLoopDebtToOwnership.txt",
+      "audit_log_sha256": "a498bf0d257e99a749c415fd330277a3827f0e89b68a23b4e5d2ec2abce0b4ab",
+      "audited_declarations": [
+        "CompleteLoopDebtToOwnership.still_over",
+        "CompleteLoopDebtToOwnership.still_shut",
+        "CompleteLoopDebtToOwnership.passes",
+        "CompleteLoopDebtToOwnership.path_data",
+        "CompleteLoopDebtToOwnership.path_any",
+        "CompleteLoopDebtToOwnership.paid_bounds",
+        "CompleteLoopDebtToOwnership.path_loop",
+        "CompleteLoopDebtToOwnership.face_split",
+        "CompleteLoopDebtToOwnership.both_starts",
+        "CompleteLoopDebtToOwnership.rate_NEGATIVE",
+        "CompleteLoopDebtToOwnership.all_wages_NEGATIVE",
+        "CompleteLoopDebtToOwnership.debtorW_base",
+        "CompleteLoopDebtToOwnership.debtorW_ok",
+        "CompleteLoopDebtToOwnership.path_witness"
       ]
     }
   },
