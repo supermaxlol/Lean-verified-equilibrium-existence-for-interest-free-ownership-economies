@@ -187,8 +187,11 @@ theorem unpaid_NEGATIVE {n : Nd} (h : WearNode N ν V z a n) {g h' : G}
     (hne : ε g ≠ ε h') :
     ¬ ∃ R, ∀ i, unpaidRet N ν ε V z n i = R := by
   rintro ⟨R, hR⟩
-  rw [unpaid_eq h g, unpaid_eq h h'] at hR
-  exact hne (by linarith [hR g, hR h'])
+  have hg := hR g
+  have hh := hR h'
+  rw [unpaid_eq h g] at hg
+  rw [unpaid_eq h h'] at hh
+  exact hne (by linarith [hg, hh])
 
 end Node
 
@@ -257,7 +260,7 @@ theorem age_witness : ∃ (cT : ℝ) (z : Plan (IHist Bool)) (a : Fin 2 → IHis
   obtain ⟨h1, h2, -⟩ := twoN_parts
   have hv := canonical_institutional_viability
   have hP : ∀ (h : List Bool) (s : Bool), 0 < cutP h s := fun _ s => by cases s <;> norm_num [cutP]
-  obtain ⟨m0, M, cT, ch, z, a, -, -, h3, h4, -, -⟩ := age_loop (S := Bool)
+  obtain ⟨m0, M, cT, ch, z, a, -, -, h3, h4, -, -⟩ := age_loop (S := Bool) (ε := ageW) (Ssup := supW)
     (e := shock) (x0 := canonicalInstitutionalState) (P := cutP) (u := 1 / 10000)
     (f := tightRule canonicalInstitutionalState) (k := 1) twoN_reg twoN_pos useW_lt supW_sum
     ownD_base
