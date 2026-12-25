@@ -117,13 +117,13 @@ theorem price_determined (r : GoodsReg N) :
   have hprice : price N = p := huniq _
     ⟨fun g => (CoreGoods.price_pos r g).le, funext fun h => by
       rw [CoreGoods.price_eq r h]
-      simp [Matrix.vecMul, Matrix.dotProduct]⟩
+      simp [Matrix.vecMul, dotProduct]⟩
   refine ⟨price N, ⟨fun g => (CoreGoods.price_pos r g).le,
     fun h => CoreGoods.price_eq r h⟩, fun q hq => ?_⟩
   have hqp : q = p := huniq q
     ⟨hq.1, funext fun h => by
       rw [hq.2 h]
-      simp [Matrix.vecMul, Matrix.dotProduct]⟩
+      simp [Matrix.vecMul, dotProduct]⟩
   rw [hqp, ← hprice]
 
 /-- **Any nonnegative cost-covering list is the determined price (PROVED).** -/
@@ -215,7 +215,7 @@ theorem price_inside_witness :
         (∃! q' : Fin 2 → ℝ, (∀ g, 0 ≤ q' g) ∧
           ∀ h, q' h = ∑ g, q' g * (twoG s ![1, 1 / 2]).A g h
             + (twoG s ![1, 1 / 2]).b h) ∧
-        q = price (twoG s ![1, 1 / 2]) ∧ q = fun _ => 1 ∧
+        q = price (twoG s ![1, 1 / 2]) ∧ q = (fun _ => 1) ∧
         (∀ j g, s * (q g * (twoG s ![1, 1 / 2]).cap g)
           ≤ (twoG s ![1, 1 / 2]).θ j g) ∧
         (∑ g, q g * (twoG s ![1, 1 / 2]).cap g = 1) ∧
@@ -241,7 +241,7 @@ theorem no_price_without_productive_NEGATIVE :
     ∃ N : Goods (Fin 2) (Fin 2), (∀ h, 0 < N.b h) ∧
       ¬ ∃ q : Fin 2 → ℝ, (∀ g, 0 ≤ q g) ∧
         ∀ h, q h = ∑ g, q g * N.A g h + N.b h := by
-  refine ⟨{ A := !![1, 0; 0, 1], b := ![1, 1], θ := fun _ => ![1 / 2, 1 / 2],
+  refine ⟨{ A := !![1, 0; 0, 1], b := ![1, 1], θ := (fun _ => ![1 / 2, 1 / 2]),
       cap := ![1, 0], chip := ![0, 1], run := ![0, 1], adm := ![1 / 2, 1 / 2] },
     fun h => by fin_cases h <;> norm_num, ?_⟩
   rintro ⟨q, -, hcost⟩
