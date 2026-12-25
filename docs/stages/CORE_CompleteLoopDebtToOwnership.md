@@ -27,6 +27,8 @@ loses on the way?
 - `OnPath` lists what holds: every use of output is named at every node. What debtors pay at a node is what lenders get
   there. Each debtor with wages pays at least a fixed amount a date. After date `T + k` on every history the payments
   are over, and incomes and rules are the core's own from there on. Here `k` is the longest run of shut dates.
+- `loop_from`: from any node after the last payment on, nothing is due, incomes, ballots and the voting rule are the core's own, nobody can do better with another
+  plan that starts from the claims it has there, and no decisive group gains from another choice.
 - `both_starts`: the same when the institution starts out of order too, with shocks that take no money and raise no cost.
 - `path_witness`: yearly numbers and real shocks, with a loan too large for any returns to clear if it is paid in full.
 
@@ -56,6 +58,6 @@ loses on the way?
 - The parts of wages are small enough that nobody can pay too much on any history. So on most histories more could have been paid. A loan that could be paid in
   full over time may still be partly written off here. "Pay until the debt is gone, then stop" is the better rule. It needs what was paid
   before inside the data of a node, and that is OPEN.
-- That what follows the last payment is itself a vote equilibrium from that node on is not claimed.
+- `loop_from` speaks of the rest of the same tree. It does not write that rest as a new economy with its own first date.
 - That interest stops is a rule from outside. Law is not modeled.
 - The limits of `CompleteLoopMissedPayments` hold: claims pass at book value, and nobody chooses to miss.

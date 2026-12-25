@@ -75,7 +75,7 @@ variable {W : VInf Unit I κ J} {lbar c : ℝ} {k : ℕ} {z : Plan (IHist Unit)}
   {a : I → IHist Unit → ℝ}
 
 /-- The value of a plan to date `N` on the line of dates. -/
-theorem val_line [W.Plain] (ho : InfOK W lbar k) {j : I} {q : IHist Unit → ℝ}
+theorem val_line (ho : InfOK W lbar k) {j : I} {q : IHist Unit → ℝ}
     (hq : ∀ n, 0 < cN (W.house c) (W.r c z) (W.y c z) j q n) (N : ℕ) :
     valN (W.at c z (W.y c z)) 0 j q N = ∑ s ∈ range N, W.P.β j ^ s
       * crraUtility (W.σ j) (cN (W.house c) (W.r c z) (W.y c z) j q (at' s)) := by
