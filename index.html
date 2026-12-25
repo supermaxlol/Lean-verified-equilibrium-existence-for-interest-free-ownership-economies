@@ -4,25 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Interest-Free Economy, Machine-Checked: Equilibrium Without Interest (Lean 4)</title>
-<meta name="description" content="A machine-checked Lean 4 proof that an economy can run on ownership instead of interest. Competitive equilibrium exists with no interest rate. Islamic finance, general equilibrium, Arrow-Debreu.">
+<meta name="description" content="A machine-checked Lean 4 proof that a model economy can run on ownership instead of interest. Equilibrium exists with no interest rate. Islamic finance, general equilibrium, Arrow-Debreu.">
 <link rel="canonical" href="https://supermaxlol.github.io/Lean-verified-equilibrium-existence-for-interest-free-ownership-economies/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Can an economy run on ownership instead of interest? Proved, and machine-checked.">
-<meta property="og:description" content="961 Lean 4 modules, 6918 audited results: equilibrium with no interest rate, time value from patience, exact profit-share settlement.">
+<meta property="og:title" content="Can an economy run on ownership instead of interest? In a model, yes, and a computer checked the proof.">
+<meta property="og:description" content="2,024 Lean 4 modules, 21,811 checked results. One economy of owners with no interest rate and no last date, with its conditions and what fails.">
 <meta property="og:url" content="https://supermaxlol.github.io/Lean-verified-equilibrium-existence-for-interest-free-ownership-economies/">
 <meta name="twitter:card" content="summary">
 <meta name="citation_title" content="Lean-verified equilibrium existence for interest-free ownership economies">
 <meta name="citation_author" content="Ahmed, Shehzad">
-<meta name="citation_publication_date" content="2026/12/13">
+<meta name="citation_publication_date" content="2026/12/25">
 <meta name="citation_doi" content="10.5281/zenodo.23836096">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareSourceCode",
  "name":"Lean-verified equilibrium existence for interest-free ownership economies",
- "description":"Machine-checked proof that an economy can run on ownership instead of interest: competitive equilibrium exists with no interest rate. Release 2.30: 961 Lean 4 modules, 6,918 audited declarations.",
+ "description":"Machine-checked proof that a model economy can run on ownership instead of interest: equilibrium exists with no interest rate. Release 2.37: 2,024 Lean 4 modules, 21,811 audited declarations.",
  "author":{"@type":"Person","name":"Shehzad Ahmed","identifier":"https://orcid.org/0009-0007-3538-6811"},
  "codeRepository":"https://github.com/supermaxlol/Lean-verified-equilibrium-existence-for-interest-free-ownership-economies",
- "programmingLanguage":"Lean 4","license":"https://opensource.org/licenses/MIT",
- "identifier":"https://doi.org/10.5281/zenodo.23836096","version":"2.30","softwareVersion":"2.30","datePublished":"2026-12-13","dateModified":"2026-12-13",
+ "programmingLanguage":"Lean 4","license":["https://opensource.org/licenses/MIT","https://www.apache.org/licenses/LICENSE-2.0"],
+ "identifier":"https://doi.org/10.5281/zenodo.23836096","version":"2.37","softwareVersion":"2.37","datePublished":"2026-12-25","dateModified":"2026-12-25",
  "keywords":"Islamic finance, interest-free finance, riba-free, general equilibrium, Arrow-Debreu, Sonnenschein-Mantel-Debreu, Lean 4, formal verification"}
 </script>
 <style>
@@ -36,19 +36,44 @@ ul{padding-left:1.2em}li{margin:6px 0}
 .links{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}
 .links a{border:1px solid var(--line);padding:8px 14px;border-radius:6px;text-decoration:none;font-family:system-ui,sans-serif;font-size:.95rem}
 footer{margin-top:48px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);padding-top:16px}
+summary{cursor:pointer}
 </style>
 </head>
 <body><main>
 <h1>Can an economy run on ownership instead of interest?</h1>
-<p class="lede">We proved that it can, and a computer checked every step: 961 Lean 4 modules, 6,918 audited results, using only the three standard axioms of mathematics.</p>
+<p class="lede">In a mathematical model, yes. A computer checked every step of the proof: 2,024 Lean 4 modules, 21,811 results, using only the three standard axioms of mathematics.</p>
 <div class="links">
 <a href="https://github.com/supermaxlol/Lean-verified-equilibrium-existence-for-interest-free-ownership-economies">Source on GitHub</a>
 <a href="https://doi.org/10.5281/zenodo.23836096">Archived release (DOI)</a>
-<a href="https://github.com/supermaxlol/Lean-verified-equilibrium-existence-for-interest-free-ownership-economies/blob/main/docs/WHAT_THE_MATHS_SHOWS.md">What the maths shows</a>
+<a href="https://github.com/supermaxlol/Lean-verified-equilibrium-existence-for-interest-free-ownership-economies/releases/tag/v2.37">Release notes, v2.37</a>
 </div>
 <h2>The 50-year-old Islamic finance maths problem</h2>
-<p>For fifty years Islamic finance has priced against interest benchmarks such as LIBOR and SOFR, because no one had shown that an economy built on ownership and profit-sharing, with no interest rate, can clear. This work proves that it can.</p>
-<h2>What was achieved</h2>
+<p>Islamic finance has long priced against interest benchmarks such as LIBOR and SOFR. This work asks whether an economy built on ownership and profit-sharing needs an interest rate to clear its markets. In the models proved here, it does not.</p>
+<h2>What is proved now (v2.37)</h2>
+<p>One economy holds the pieces together, with uncertain shocks and no last date:</p>
+<ul>
+<li><strong>People own claims on capital.</strong> They choose what to consume and what to save, and nobody borrows. The claims add up to the capital.</li>
+<li><strong>Nothing goes missing.</strong> At every date, each use of output is named: consumption, new capital, new compute, the cost of the shared institution, and the cost of work.</li>
+<li><strong>People vote.</strong> They vote on who pays the levy that keeps the institution running, and on how much new compute to build. In a second theorem the vote also changes how many hours people work.</li>
+<li><strong>Things can go wrong.</strong> The institution can need repair, a repair can fail, and financing then closes for a time. A separate theorem covers costs that jump for good, a limited number of times.</li>
+</ul>
+<h2>What it needs</h2>
+<ul>
+<li>The size of the levy follows a given rule, and repairs may fail only a limited number of times in a row.</li>
+<li>An owner who never works has to be impatient enough.</li>
+<li>Where the vote changes hours, a rule caps the use of compute. A counterexample shows why that rule is there.</li>
+<li>One claim is one unit of capital, so claims have no price of their own.</li>
+</ul>
+<h2>What is not proved</h2>
+<ul>
+<li>That there is only one outcome in general. In some cases there is one, in others there are many.</li>
+<li>The long-run share of people who work, when risk is real.</li>
+<li>Many goods in this one economy, people being born into it, and growth.</li>
+<li>That any real economy meets the conditions. The examples are not fitted to data, and nothing here is a legal or Shariah ruling.</li>
+</ul>
+<h2>Earlier results</h2>
+<details>
+<summary>Results up to v2.30, each in its own model and with its own limits</summary>
 <ul>
 <li><strong>Markets clear without interest.</strong> People hold shares, not loans. Prices are positive, budgets balance, every market clears.</li>
 <li><strong>Time still has value.</strong> It comes from people's patience, not from a lending rate.</li>
@@ -71,9 +96,10 @@ footer{margin-top:48px;color:var(--muted);font-size:.9rem;border-top:1px solid v
 <li><strong>Many savers settle, labour solved jointly, and Ramsey optimality (v2.28).</strong> The two-saver share path reaches its unique split from any start. With any number of savers, the stationary split exists, is unique, and orders shares by saving fraction. Labour, wages and capital are solved together at the stationary state, uniquely, with the holder&rsquo;s hours decided by deep parameters. And with partial depreciation, Euler plus transversality is enough for optimality.</li>
 <li><strong>The ownership economy put together (v2.29).</strong> With any number of savers, the share path reaches its one resting split from every start, at a geometric rate. Households, the enterprise, issuance, wages and prices now sit in one economy: it has one stationary state, reaches it from every start, and keeps every share above a positive floor. This holds with a constant saving share and given saving fractions. Optimal saving is proved for one household with bounded utility; log utility is open, growth comes only from technology outside the model, and fiat money has no positive value outside overlapping generations.</li>
 <li><strong>Finance, risk and chosen saving (v2.30).</strong> The institutions of interest-free finance are now proved to work together: when the evidence is honest, only events that happened are paid, settlement never goes backwards, and the settled amount funds production with no interest paid. Shocks follow a Markov chain, and every finite chain has a stationary law. Owners&rsquo; saving is now chosen: the saving share is pinned at the stationary state, owners save the fraction &beta; of wealth along any path of returns, and under shocks with full depreciation saving &alpha;&beta; of output is optimal. Risk aversion beyond log utility is covered for precaution, asset prices and demand. Saving by workers, the planner with partial depreciation under shocks, and one dynamic equilibrium that joins all parts are still open.</li>
-<li><strong>Checked from scratch.</strong> All 961 modules are rebuilt from source on every change; the release build has no errors, no warnings and no unproved steps.</li>
 </ul>
+</details>
+<p><strong>Checked from scratch.</strong> All 2,024 modules were rebuilt from source for this release, with no unproved steps.</p>
 <h2>Why it matters</h2>
-<p>For Islamic finance, a price-setting rule that borrows from no interest benchmark. For an automated economy, where machines earn more of the income, proof that an economy of owners can clear. For economics, the loan contract removed and equilibrium still found.</p>
-<footer>Shehzad Ahmed · <a href="https://orcid.org/0009-0007-3538-6811">ORCID 0009-0007-3538-6811</a> · MIT licence · Cite: doi:10.5281/zenodo.23836096</footer>
+<p>For Islamic finance, a model where no price depends on an interest benchmark. For an economy where machines earn more of the income, a proof that an economy of owners can hold together, under stated conditions. For economics, the loan contract is removed and an equilibrium is still found.</p>
+<footer>Shehzad Ahmed · <a href="https://orcid.org/0009-0007-3538-6811">ORCID 0009-0007-3538-6811</a> · MIT or Apache 2.0 licence · Cite v2.37: <a href="https://doi.org/10.5281/zenodo.25620320">doi:10.5281/zenodo.25620320</a></footer>
 </main></body></html>
