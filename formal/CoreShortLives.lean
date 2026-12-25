@@ -46,7 +46,7 @@ claims that change hands at a price while financing is closed.
 namespace CoreShortLives
 
 open Finset
-open CompleteLoopTreeInf CompleteLoopRepairInfinite
+open CompleteLoopTree CompleteLoopTreeInf
 open CompleteLoopTreeRangeInfinite (ich ipar_ich ich_of_par)
 
 variable {S H : Type*}
@@ -129,7 +129,7 @@ theorem three_dates_witness : ∃ (kap : IHist Unit → ℝ) (b : ℕ → IHist 
   refine ⟨fun n => if n.1 = 1 then 0 else 1,
     fun i n => if i = 0 then (if n.1 = 0 then 1 else if n.1 = 1 then 23 / 25 else 0) else 0,
     ⟨fun i n => ?_, fun i n hi => ?_, fun i n hi => ?_, fun i n hc => ?_⟩, ich ⟨0, Fin.elim0⟩ (), ?_, ?_⟩
-  · dsimp only; split_ifs <;> norm_num
+  · split_ifs <;> norm_num
   · have : i ≠ 0 := by simp only [id] at hi; omega
     simp [this]
   · by_cases h0 : i = 0
