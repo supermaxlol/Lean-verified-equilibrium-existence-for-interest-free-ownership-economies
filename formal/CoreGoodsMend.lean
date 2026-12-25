@@ -107,7 +107,7 @@ open DatedJointExistence InstitutionalAccessControl EndogenousLoopClosure Comple
   CompleteLoopRepairTree CompleteLoopRepairLedger CompleteLoopRepairInfinite CompleteLoopNodeRange
   CompleteLoopVoteTreeHouse CompleteLoopVoteTree CompleteLoopVoteTreeRange CompleteLoopVoteTight
   CompleteLoopVoteTreeChain CompleteLoopVoteTreeCut CompleteLoopVoteTreeJoin
-  CompleteLoopVoteMarket CrraGeneralSigma CoreJointTuple
+  CompleteLoopVoteMarket CrraGeneralSigma CoreJointTuple CompleteLoopVoteNode
 open CoreSectors (Net NetReg lam sα sω sγ netD net_base SectorLoop claim stock
   twoN twoN_reg twoN_pos twoN_parts twoN_lam ownD ownD_base)
 open CoreGoods (Goods GoodsReg Mix GoodsNode BasketEq finalUse gross twoG twoG_reg twoG_price)
@@ -126,11 +126,12 @@ good: the part `ν g` of all it makes, written against what leaves the sector. -
 noncomputable def mendPhys (n : Nd) (g : G) : ℝ :=
   ν g / (1 - ν g) * CoreSectors.made (worn N ν) V z n g
 
-/-- **What the mending of sector `g` costs at the many goods' prices.** -/
-noncomputable def mendCost (Q : Goods G I) (n : Nd) (g : G) : ℝ :=
-  CoreGoods.price Q g * mendPhys N ν V z n g
-
 variable {N ν V z a}
+
+/-- **What the mending of sector `g` costs at the many goods' prices.** -/
+noncomputable def mendCost (Q : Goods G I) (N : Net G) (ν : G → ℝ) (V : VTree Nd I κ J)
+    (z : Plan Nd) (n : Nd) (g : G) : ℝ :=
+  CoreGoods.price Q g * mendPhys N ν V z n g
 
 /-- **The mending is never negative (PROVED)** when no part `ν g` is. -/
 theorem mendPhys_nonneg (hν0 : ∀ g, 0 ≤ ν g) (hν : ∀ g, ν g < 1) (n : Nd) (g : G) :
