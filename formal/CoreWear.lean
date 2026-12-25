@@ -40,6 +40,7 @@ stock. So each stock has its own rate of wear, which moves with how hard it is w
   (`CoreSectors.unlike_wear_NEGATIVE`). OPEN.
 - A stock is mended with its own sector's good, by a fixed part of what the sector makes.
 - Wear is known when use is. No shock wears one stock alone.
+- Each rate of wear by use is below one. That it is zero or more is meant and is not asked for in the theorems.
 - The rest is as in `CoreSectors`.
 -/
 

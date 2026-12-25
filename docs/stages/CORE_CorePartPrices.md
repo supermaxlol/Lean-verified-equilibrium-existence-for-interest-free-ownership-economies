@@ -27,8 +27,9 @@ bears its own stock's damage alone and nothing of the others' (`partRet`). Nobod
 - `whole_is_one` (**PROVED**): the parts of one claim on the whole cost one unit together. So nobody gains by
   splitting claims or joining them.
 - `parts_best` (**PROVED**): at these prices no plan of separate parts, for ever, does better than holding the
-  whole. So each part's market clears with everybody in the sectors' proportions, and the core's
-  equilibrium stays as it is.
+  whole.
+- `parts_clear` (**PROVED**): with everybody holding the whole, what all hold of a part is that sector's stock at the next date.
+  So each part's market clears, and the core's equilibrium stays as it is.
 - `dearer_if_safer` (**PROVED**): per unit of stock, and with the same return before damage, a stock that
   is never hit harder than another costs at least as much, and more if it is spared at some next node where
   claims pay.

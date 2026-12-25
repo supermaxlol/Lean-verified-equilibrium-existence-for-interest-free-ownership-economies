@@ -28,7 +28,7 @@ What a shock destroys is paid through the shared levy of `CoreHits`, by named pe
 - `FirmNode.leaves` (**PROVED**): a firm that has lost its skill loses on every plan that makes
   anything. So leaving is its own best choice.
 - `separate_firms` (**PROVED**): no plan of separate claims on firms does better than the pool.
-- `lives_witness` (**PROVED**): yearly numbers. A cut hits a firm, which loses less than it has. At
+- `lives_witness` (**PROVED**): yearly numbers. A cut hits a firm, which loses no more than it has. At
   the next date it has lost its skill and has left, and another firm has entered and holds the
   sector's stock.
 

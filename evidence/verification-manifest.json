@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 2054,
-  "audited_endpoints": 22134,
+  "module_count": 2055,
+  "audited_endpoints": 22151,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -45130,7 +45130,7 @@
       "stage": "CORE",
       "title": "What short lives do to ownership",
       "source": "formal/CoreShortLives.lean",
-      "source_sha256": "fafbc4f670360cfd8d9f8a3323c90742561e331470919379b0c1721d06d6c273",
+      "source_sha256": "a7707dfd942511f0f7b1d6efbfb7e0dc65b0d1a797bc338c2a5413db032b3ef7",
       "audit_log": "evidence/axioms/CoreShortLives.txt",
       "audit_log_sha256": "9dab575c7aa8d855104efd3fadcc426daa08bba515de625dfd7a2890d051d39a",
       "audited_declarations": [
@@ -45212,7 +45212,7 @@
       "stage": "CORE",
       "title": "Stocks that wear at unlike rates through use",
       "source": "formal/CoreWear.lean",
-      "source_sha256": "5378917c6c5c19bd64c6d9e71a78d8d6fc450e4944f0c5582841a41a07c24d57",
+      "source_sha256": "ddc91ceda30dbbdb01f0274d502a985acb072e88e18d4e97fcf21de605e7ece2",
       "audit_log": "evidence/axioms/CoreWear.txt",
       "audit_log_sha256": "d9226658d427e1cbfb53aab470cf4b93f3d0ea63b471fe267e2f0a2c8beebcf9",
       "audited_declarations": [
@@ -45585,7 +45585,7 @@
       "stage": "CORE",
       "title": "Firms that enter, leave and fail",
       "source": "formal/CoreFirmLives.lean",
-      "source_sha256": "a04a1382d0f493de68803a490bf1b7721af367b1ace2e9e80531a8960f1e325f",
+      "source_sha256": "558a3b6694b51544200cc0c4b25c4594c654e9caf1eda08515f831c30a2496fb",
       "audit_log": "evidence/axioms/CoreFirmLives.txt",
       "audit_log_sha256": "a1077a9ce64ce6863526d0b2a71556c524ddd8eba94ea95650a99f0f10fefba2",
       "audited_declarations": [
@@ -45606,7 +45606,7 @@
       "stage": "CORE",
       "title": "The rule on idle compute is not needed at yearly numbers, while financing stays open",
       "source": "formal/CoreIdleYearly.lean",
-      "source_sha256": "16cc1e256e82b426e41186a08075107f619a4b063b1af4f48003fc4f221bd4c4",
+      "source_sha256": "8df39e5c1921619db5c37e8c7ca2aa850c267c80871e7c655b4fff29d76bb236",
       "audit_log": "evidence/axioms/CoreIdleYearly.txt",
       "audit_log_sha256": "4a124533ca49c551665cfc517e8475ab7cda05597758d3c866bfb0a433d213c4",
       "audited_declarations": [
@@ -45628,14 +45628,15 @@
       "stage": "CORE",
       "title": "What a claim on one sector's stock is worth against a claim on another's",
       "source": "formal/CorePartPrices.lean",
-      "source_sha256": "9762309eb59f1c92f23136046b4108348002746d5731f7c209ba3a3a8253a5ae",
+      "source_sha256": "d4a5cb93c95f8d9de75bcd2b8d7e60f9642f7b3b94b4a775dbc3df4737d2daaf",
       "audit_log": "evidence/axioms/CorePartPrices.txt",
-      "audit_log_sha256": "891f6df54c2574e55cc9b21e907e2c60d5a0e5d643566ba73b1d477539da4a50",
+      "audit_log_sha256": "22ec227a9acba7cf814b32fc35b49e5c59dd59289998583d24afeaed75bcefd3",
       "audited_declarations": [
         "CorePartPrices.part_eq",
         "CorePartPrices.parts_make_whole",
         "CorePartPrices.same_price",
         "CorePartPrices.whole_is_one",
+        "CorePartPrices.parts_clear",
         "CorePartPrices.parts_best",
         "CorePartPrices.price_pos",
         "CorePartPrices.dearer_if_safer",
@@ -45662,6 +45663,32 @@
         "CorePriceWhenShut.poorD_base",
         "CorePriceWhenShut.poor_ok",
         "CorePriceWhenShut.shut_witness"
+      ]
+    },
+    "CoreForgetsStart": {
+      "stage": "CORE",
+      "title": "The economy forgets its first capital, when both starts have the same path of compute",
+      "source": "formal/CoreForgetsStart.lean",
+      "source_sha256": "276ba201dfdde326a6d643befa73fc6e4bcdce70c3c0e9c7604169efb9f97f43",
+      "audit_log": "evidence/axioms/CoreForgetsStart.txt",
+      "audit_log_sha256": "d3547993ad6558eea3cdaf3d929339d4fd23a560368945e879ac755affa847ab",
+      "audited_declarations": [
+        "CoreForgetsStart.order_abs",
+        "CoreForgetsStart.gaps_abs",
+        "CoreForgetsStart.euler_all",
+        "CoreForgetsStart.eat_order",
+        "CoreForgetsStart.worth_order",
+        "CoreForgetsStart.next_order",
+        "CoreForgetsStart.order_kept",
+        "CoreForgetsStart.one_outcome_with_closures",
+        "CoreForgetsStart.gaps_add_up",
+        "CoreForgetsStart.eat_gap",
+        "CoreForgetsStart.start_forgotten",
+        "CoreForgetsStart.split_remembered_NEGATIVE",
+        "CoreForgetsStart.band_split",
+        "CoreForgetsStart.two_starts",
+        "CoreForgetsStart.twin_falls",
+        "CoreForgetsStart.starts_witness"
       ]
     }
   },
