@@ -6,7 +6,49 @@ Author: Shehzad Ahmed
 import CompleteLoopOutOfOrder
 
 /-!
-HEADER
+# A rule on what counts as good backing, revised by what it brings
+
+Nobody borrows in the core, so nothing is pledged. **Backing** here is capital that the rule in force recognises as a
+thing new claims may be issued against. Where the rule recognises nothing, nobody can add to claims.
+
+The circle: the rule names a kind of capital, that kind is financed, it shows a loss that is taken out of output,
+the rule reads the loss, and it moves to its next state (`BackRule`, `ruleAt`). A kind that was not financed shows nothing.
+**The circle is closed along histories, not through people's choices**: how much a kind loses is data, and the rule reads
+only that. A rule that reads how much is made, which people do choose, is in `low_standard` and in
+`CoreSharpRule.sharp_rule_NEGATIVE`.
+
+## PROVED
+
+- `backing_loop`: with room for the levy and the loss of every kind the rule may name, the worst included, and
+  nothing recognised at most `k` dates in a row, there is a vote equilibrium with no last date in a band above
+  zero. `BackNode` names, at every node, the links of the core, what goes into mending, and what the next rule reads.
+- `backing_iff`: with room, there is an equilibrium with capital in a band above zero **iff** the dates in a row with nothing
+  recognised have one bound for all histories.
+- `low_standard`: let the rule also ask for output of at least `s`. One `y0 > 0` serves every rule: for `s ≤ y0` the standard
+  never binds and the loop lasts. A standard in the middle can leave no equilibrium: `CoreSharpRule`.
+- `lock_out`: what a rule stops financing it never sees again. After one bad reading a kind is out for good, whatever
+  it would have lost later.
+- `in_turn`: a rule that names each kind in turn reads all of them again and again and never shuts. It needs room for the loss of
+  the worst kind.
+- `backing_witness`: yearly numbers. One bad date, and the rule keeps the kind that loses 0.5% a year for ever in place of
+  the one that would lose nothing.
+
+## NEGATIVE
+
+- `one_strike_NEGATIVE`: a rule that strikes a kind off for good after one bad loss, when any kind can show one at any date.
+  On some history all kinds are out, and there is no equilibrium with capital in a band above zero.
+
+## Limits
+
+- The kinds are one good. They differ only by what they lose. The loss is a part of all output at the date.
+- The rule and how it is revised are given. They are not voted on here.
+- "In a band above zero" is for one band on every history. An equilibrium in which capital falls towards zero is not ruled out.
+- A gate that reads people's choices smoothly, or by chance, is **OPEN**: the core takes the gate and the chances as
+  functions of the history, so its fixed point would have to carry them.
+
+**Built on.** `CompleteLoopVoteTreeCut.vote_equilibrium_no_last_date` and `vote_equilibrium_in_band`,
+`CompleteLoopWitness.links_of_vote`. Stages 1853 to 1859 have a loop of classification for one actor with given steps.
+They are not used.
 -/
 
 namespace CoreBackingRule
@@ -487,3 +529,17 @@ theorem backing_witness :
 end Witness
 
 end CoreBackingRule
+
+#print axioms CoreBackingRule.ruleAt_cons
+#print axioms CoreBackingRule.Room.lost
+#print axioms CoreBackingRule.underRule_ok
+#print axioms CoreBackingRule.backing_loop
+#print axioms CoreBackingRule.wears_out
+#print axioms CoreBackingRule.backing_iff
+#print axioms CoreBackingRule.low_standard
+#print axioms CoreBackingRule.ihl_nodeOf
+#print axioms CoreBackingRule.never_shut
+#print axioms CoreBackingRule.one_strike_NEGATIVE
+#print axioms CoreBackingRule.lock_out
+#print axioms CoreBackingRule.in_turn
+#print axioms CoreBackingRule.backing_witness

@@ -1,5 +1,49 @@
+/-
+Copyright (c) 2026 Shehzad Ahmed. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Author: Shehzad Ahmed
+-/
 import EndogenousReproductionFormula
 import CoreStartsThatLast
+
+/-!
+# One link between the core, the viability library and the formula
+
+Three repositories speak of what can go on for ever.
+
+* The core: which starts let the loop go on (`CoreStartsThatLast.CanLast`).
+* The viability library `OpenWorldRecursiveViabilityLib`, at the commit pinned in `lakefile.toml`: the kernel `Kern`, the
+  largest set of states in which some decision always leads back into the set.
+* The formula `S(t+1) = T(S(t), Γ(S(t)))` with its kernel `kernelR`: the states that survive every finite number of dates.
+  `EndogenousReproductionFormula` is its file `Formula.lean`, word for word.
+
+## PROVED
+
+- `iter_iff`: read as a system of the library, the formula's iterates are the library's `KernN`.
+- `three_agree`: for the core, a start is in the formula's kernel at some floor above zero **iff** it is in the library's
+  kernel at some floor above zero **iff** it can last (`CanLast`).
+- `core_is_the_formula`: along every sequence of shocks the vote equilibrium with no last date is
+  `S(t+1) = T(S(t), Γ(S(t)))`, and all its states are in the formula's kernel at one floor.
+- `state_rule_lasts`: one `Γ` that reads only the state of the loop keeps every start of the kernel in it.
+
+## NEGATIVE
+
+- `kernels_differ_NEGATIVE`: the two kernels are not one by definition. When a decision is a choice among all
+  numbers, a state can survive every finite number of dates and still not last. The core's
+  decisions are choices among infinitely many too, so `three_agree` needs the proof of `canLast_of_kernN`.
+
+## Limits
+
+- In `core_is_the_formula` the state holds what has happened so far, and `Γ` reads it. That an equilibrium exists whose
+  decisions read only the state of the loop is **OPEN**. `state_rule_lasts` is about what is possible, not about what
+  people choose.
+- The formula's fourth leg, coordination, is read as "every decision kept the limits". That is a choice of reading.
+- The formula's own joint model (four actors, small whole numbers) is not used, and nothing here bears on its
+  data or on its reading of living things.
+- The other two repositories are not changed.
+
+**Built on.** `CoreStartsThatLast`, `OWRV.RecursiveViability`, `EndogenousReproduction`.
+-/
 
 namespace CoreThreeRepos
 
@@ -241,3 +285,16 @@ theorem state_rule_lasts (m : ℝ) :
 end Core
 
 end CoreThreeRepos
+
+#print axioms CoreThreeRepos.safe_of_iter
+#print axioms CoreThreeRepos.iter_iff
+#print axioms CoreThreeRepos.kernelR_iff
+#print axioms CoreThreeRepos.kern_sub_kernelR
+#print axioms CoreThreeRepos.pick_reads
+#print axioms CoreThreeRepos.kernels_differ_NEGATIVE
+#print axioms CoreThreeRepos.core_reads
+#print axioms CoreThreeRepos.three_agree
+#print axioms CoreThreeRepos.ich_nodeAt
+#print axioms CoreThreeRepos.path_first
+#print axioms CoreThreeRepos.core_is_the_formula
+#print axioms CoreThreeRepos.state_rule_lasts

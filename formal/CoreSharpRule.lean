@@ -7,7 +7,37 @@ import CompleteLoopVoteTreeWitness
 import CompleteLoopVoteTreeChain
 
 /-!
-HEADER
+# A rule that reads output can leave no equilibrium
+
+Three dates and one household that takes prices as given. It works, owns all claims, and starts with little capital.
+Financing at the second date is open exactly when output there is at least a standard. The household knows the
+rule.
+
+## NEGATIVE, an exact example
+
+- `sharp_rule_NEGATIVE`: at the standard `10.4` there is no equilibrium. With financing held open there is one, and in every one
+  output at the second date is below `10.4`, so the rule would shut it. With financing held shut there is one,
+  and in every one output is at least `10.4`, so the rule would open it. Output exactly at the standard counts
+  as open, and is covered.
+
+Why: whoever expects to be shut out tomorrow saves more today.
+
+- `open_low`, `shut_high`: less than, and at least, `0.4225` of capital is carried into the second date. Both hold for every
+  equilibrium, from the first-order inequalities of the best plan (`foc`). No plan is computed.
+
+The numbers: wear `0.08` a year, patience `0.96`, curvature three, capital's share `3/8`, compute's `1/4`. Output less the running cost
+of compute is `12 √K`. There is no levy and compute is never short.
+
+## Limits
+
+- The start is far below a steady state (capital `0.09`), so capital grows fast. How near to a steady state such an
+  example can be is not studied.
+- Three dates. The same with no last date is **OPEN**.
+- The gate is open or shut. A gate that opens in part, or by chance, may have an equilibrium. **OPEN** (`CoreBackingRule`).
+- With a low standard the problem goes away: `CoreBackingRule.low_standard`.
+
+**Built on.** `CompleteLoopVoteTreeRange.votes_on_every_tree`, `CompleteLoopVoteTreeHouse.first_order`,
+`CompleteLoopVoteMarket.fixedL`.
 -/
 
 namespace CoreSharpRule
@@ -626,3 +656,22 @@ theorem sharp_rule_NEGATIVE : ∃ c > 0,
   · exact absurd (hr.1 rfl) (not_le.2 (ho z a hv))
 
 end CoreSharpRule
+
+#print axioms CoreSharpRule.P_regular
+#print axioms CoreSharpRule.D_base
+#print axioms CoreSharpRule.uc_P
+#print axioms CoreSharpRule.compute_eq
+#print axioms CoreSharpRule.out_eq
+#print axioms CoreSharpRule.res_mono
+#print axioms CoreSharpRule.node_nums
+#print axioms CoreSharpRule.ret_mul
+#print axioms CoreSharpRule.eat_eq
+#print axioms CoreSharpRule.eat_none
+#print axioms CoreSharpRule.path_eq
+#print axioms CoreSharpRule.foc
+#print axioms CoreSharpRule.sqrt_ge
+#print axioms CoreSharpRule.ret_le
+#print axioms CoreSharpRule.ret_ge
+#print axioms CoreSharpRule.open_low
+#print axioms CoreSharpRule.shut_high
+#print axioms CoreSharpRule.sharp_rule_NEGATIVE

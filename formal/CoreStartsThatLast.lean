@@ -6,7 +6,70 @@ Author: Shehzad Ahmed
 import CompleteLoopOutOfOrder
 
 /-!
-HEADER
+# Which starts let the loop go on for ever
+
+The start is what a date hands on: the claims of each household, the compute capacity, and the institution with
+its money and its yearly cost. Two questions are kept apart.
+
+* **What is possible** (`lasts_iff`). Somebody picks everybody's decisions, inside the limits of the core, and
+  shocks from a given list do their worst. From which starts can the loop go on for ever? This is a
+  viability kernel of the library (`OWRV.RecursiveViability.Kern`).
+* **What happens** (`loop_runs_in_kernel`). In the core people choose for themselves and vote. From each of these
+  starts there is a vote equilibrium with no last date, and it stays in the kernel.
+
+## PROVED
+
+- `lasts_iff`: some floor `m > 0` has the start in its kernel **if and only if** (`CanLast`)
+  1. the limits were kept, the charter is that of `x0`, and no claim is negative;
+  2. capital and capacity are above zero;
+  3. every household has work or claims;
+  4. a shock that doubles the costs is on the list only if there are no costs;
+  5. if the money can be taken, the cap `L` on the levy covers two years of costs, `2 A ≤ L`. If not, `A < L`, or
+     `A = L` with a year of costs in stock.
+  Patience is not in the list, nor the size of first capital, claims or capacity.
+- `canLast_of_kernN`: a start that survives every finite number of dates is in the set. So a start outside fails by
+  some date, at every floor.
+- `no_rescue`: outside the set nobody can rescue the start: every strategy, also one that remembers every shock, fails at
+  some horizon.
+- `loop_runs_in_kernel`: from every start in the set, for every levy rule under the cap whose failures come at most
+  `k` in a row, there is a vote equilibrium with no last date whose first state is the start. Its states follow the
+  system's step and are in the kernel at one floor. `rule_of_repairable` gives such a levy rule.
+- `starts_witness`: yearly numbers.
+
+That the institution has to be in order is not put into the safe set. It comes out (`back_in_order`): while it is out of
+order nobody adds to claims, so capital wears out and passes any floor.
+
+When the money can be taken, `2 A ≤ L` lets the levy `2 A` cover every repair. So financing is shut at most at the first date,
+and claims that wear out in a shut date don't have to be won back again and again. That is why no
+condition on the size of capacity or on wear is needed.
+
+`loop_runs_in_kernel` needs conditions that `lasts_iff` doesn't:
+- a household that never works is impatient enough, `β (1 - δ) ^ (1 - σ) < 1`;
+- every shock on the list has a chance above zero, and there are finitely many;
+- a levy rule is given, with a bound on failures in a row.
+Both use the conditions of the core on technology and on the levy, `VoteBase` at the cap `L u`.
+
+## NEGATIVE
+
+- `short_levy_NEGATIVE`: with the cap equal to the cost and one year of costs in stock, one first levy below the cost
+  can't be made good later.
+- `starts_NEGATIVE`: at yearly numbers, starts that can't last: one unit of money missing at a cap equal to the cost; money
+  that can be taken with a cap one unit below two years of costs; no capital.
+- `no_means_NEGATIVE`: a household with neither work nor claims.
+
+## Limits
+
+- For ever means on every history, not with chance one. The floor is one number for all histories, and it depends on the start.
+- Shocks that double the costs do so for good. With a bound on their number
+  (`CompleteLoopRepairLasting.lasting_no_last_date`) more starts last. That case is not covered: here a shock on the list can
+  come again and again.
+- An institution with another charter fails condition 1 by definition. A change of charter before the first date
+  repairs that (`CompleteLoopOutOfOrder.refound_first`).
+- Shocks hit the institution only. Labour and the ballot are the same at all dates. There is one good, and the levy rule is given.
+- The kernel of one given floor is not described. Only the union over all floors above zero is.
+
+**Built on.** `CompleteLoopOutOfOrder.repair_first` and `capped_in_order`, `CompleteLoopVoteTreeCut`, and the library's
+`Kern`, `KernN`, `strategy_preserves` and `recursive_sub_kern`.
 -/
 
 namespace CoreStartsThatLast
@@ -650,4 +713,131 @@ theorem short_levy_NEGATIVE [Fintype St] [Nonempty St] [Nonempty I] (b : VoteBas
 
 end Inside
 
+/-! ## Yearly numbers -/
+
+section Witness
+
+open CompleteLoopVoteTight CompleteLoopAmendValue CompleteLoopVoteTreeWitness
+
+/-- The institution of Stage 1861 with money `b`. It costs 100 a year. -/
+def withMoney (b : ℕ) : InstitutionalState := { canonicalInstitutionalState with budget := b }
+
+/-- A start: capital 64 held as `x`, a quarter unit of compute, money `b`. -/
+noncomputable def startOf (x : Fin 2 → ℝ) (b : ℕ) : LoopState (Fin 2) := ⟨x, 1 / 4, withMoney b, True⟩
+
+/-- One unit of levy is `1 / 10000` of output. The levy may be `L` units, and `L` is at most 200. -/
+theorem yearF_cap {L : ℕ} (hL : L ≤ 200) : VoteBase yearF ((L : ℝ) * (1 / 10000)) := by
+  have h : ((L : ℕ) : ℝ) ≤ 200 := by exact_mod_cast hL
+  have h0 : (0 : ℝ) ≤ L := Nat.cast_nonneg _
+  exact { yearF_base with
+    lbar_nonneg := by positivity
+    cap_ok := by
+      have h1 := yearF_base.cap_ok
+      have h2 := yearF_base.tlo_nonneg.trans yearF_base.tlo_le
+      nlinarith
+    wage_ok := by
+      have h1 := yearF_base.wage_ok
+      have h2 : 0 ≤ 1 - yearF.tlo := by linarith [yearF_base.tlo_le, yearF_base.thi_le_one]
+      nlinarith }
+
+/-- **Witness (PROVED).** Costs are 1% of output a year and the levy may take 1.5%. One household holds all claims, the other
+works and holds none. There is no money at the start. One shock captures the reviewer. The start can last, and it is in
+the kernel at some floor above zero. -/
+theorem starts_witness :
+    CanLast yearF reviewer canonicalInstitutionalState 150 (startOf ![64, 0] 0) ∧
+    ∃ m > 0, startOf ![64, 0] 0 ∈ Kern (loopSys yearF (1 / 10000) 150 reviewer canonicalInstitutionalState m) := by
+  have hA : adminCost (withMoney 0) = 100 := rfl
+  have h : CanLast yearF reviewer canonicalInstitutionalState 150 (startOf ![64, 0] 0) :=
+    { kept := trivial
+      charter := ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, rfl⟩
+      claims_nonneg := fun j => by fin_cases j <;> norm_num [startOf]
+      stock_pos := by norm_num [stock, startOf, Fin.sum_univ_two]
+      room_pos := by norm_num [startOf]
+      means := fun _ => .inl (by norm_num [yearF, yearD])
+      order := ⟨fun ⟨w, hw⟩ => by cases w <;> simp [reviewer] at hw,
+        fun ⟨w, hw⟩ => by cases w <;> simp [reviewer] at hw, .inl (by
+          show adminCost (withMoney 0) < 150
+          rw [hA]; norm_num)⟩ }
+  exact ⟨h, (lasts_iff (by exact_mod_cast yearF_cap (L := 150) (by norm_num)) (by norm_num)
+    canonical_institutional_viability _).2 h⟩
+
+/-- A shock that takes the money, or none. -/
+def cuts (s : Bool) : Disturbance := if s then Disturbance.budgetCut else Disturbance.none
+
+/-- **NEGATIVE (PROVED).** Three starts at yearly numbers that nobody can keep going, at any floor above zero.
+* The cap is equal to the cost, 100, and there are 99 units of money in place of 100.
+* The money can be taken and the cap is 199, one below two years of costs, however much money there is.
+* There is no capital. -/
+theorem starts_NEGATIVE :
+    (∀ m > 0, startOf ![64, 0] 99 ∉
+      Kern (loopSys yearF (1 / 10000) 100 reviewer canonicalInstitutionalState m)) ∧
+    (∃ m > 0, startOf ![64, 0] 100 ∈
+      Kern (loopSys yearF (1 / 10000) 100 reviewer canonicalInstitutionalState m)) ∧
+    (∀ b, ∀ m > 0, startOf ![64, 0] b ∉
+      Kern (loopSys yearF (1 / 10000) 199 cuts canonicalInstitutionalState m)) ∧
+    ∀ m > 0, startOf ![0, 0] 100 ∉
+      Kern (loopSys yearF (1 / 10000) 150 reviewer canonicalInstitutionalState m) := by
+  have hA : ∀ b, adminCost (withMoney b) = 100 := fun _ => rfl
+  have hv := canonical_institutional_viability
+  refine ⟨fun m hm h => ?_, ?_, fun b m hm h => ?_, fun m hm h => ?_⟩
+  · have h1 := ((lasts_iff (by exact_mod_cast yearF_cap (L := 100) (by norm_num)) (by norm_num) hv _).1
+      ⟨m, hm, h⟩).order.2.2
+    change adminCost (withMoney 99) < 100 ∨ adminCost (withMoney 99) = 100 ∧ adminCost (withMoney 99) ≤ 99 at h1
+    rw [hA] at h1; omega
+  · refine (lasts_iff (by exact_mod_cast yearF_cap (L := 100) (by norm_num)) (by norm_num) hv _).2
+      { kept := trivial
+        charter := ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, rfl⟩
+        claims_nonneg := fun j => by fin_cases j <;> norm_num [startOf]
+        stock_pos := by norm_num [stock, startOf, Fin.sum_univ_two]
+        room_pos := by norm_num [startOf]
+        means := fun _ => .inl (by norm_num [yearF, yearD])
+        order := ⟨fun ⟨w, hw⟩ => by cases w <;> simp [reviewer] at hw,
+          fun ⟨w, hw⟩ => by cases w <;> simp [reviewer] at hw, .inr ⟨rfl, le_refl 100⟩⟩ }
+  · have h1 := ((lasts_iff (by exact_mod_cast yearF_cap (L := 199) (by norm_num)) (by norm_num) hv _).1
+      ⟨m, hm, h⟩).order.2.1 ⟨true, rfl⟩
+    change 2 * adminCost (withMoney b) ≤ 199 at h1
+    rw [hA] at h1; omega
+  · have h1 := ((lasts_iff (by exact_mod_cast yearF_cap (L := 150) (by norm_num)) (by norm_num) hv _).1
+      ⟨m, hm, h⟩).stock_pos
+    norm_num [stock, startOf, Fin.sum_univ_two] at h1
+
+/-- **NEGATIVE: a household with neither work nor claims (PROVED).** In any economy of the core, such a start can't last. -/
+theorem no_means_NEGATIVE {St : Type u} {I κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J]
+    [Fintype St] [Nonempty St] [Nonempty I] {D : VData I κ J} {u : ℝ} {L : ℕ} {e : St → Disturbance}
+    {x0 : InstitutionalState} (b : VoteBase D (L * u)) (hu : 0 ≤ u) (hx0 : InstitutionalViability x0)
+    {s : LoopState I} {j : I} (h1 : D.ℓ j = 0) (h2 : s.claims j = 0) {m : ℝ} (hm : 0 < m) :
+    s ∉ Kern (loopSys D u L e x0 m) := fun h => by
+  have := ((lasts_iff b hu hx0 s).1 ⟨m, hm, h⟩).means j
+  rw [h1, h2] at this
+  exact this.elim (lt_irrefl _) (lt_irrefl _)
+
+end Witness
+
 end CoreStartsThatLast
+
+#print axioms CoreStartsThatLast.run_of_kernN
+#print axioms CoreStartsThatLast.grow_mono
+#print axioms CoreStartsThatLast.save_le
+#print axioms CoreStartsThatLast.Run.fair
+#print axioms CoreStartsThatLast.Run.inst
+#print axioms CoreStartsThatLast.Run.stock
+#print axioms CoreStartsThatLast.Run.le_grow
+#print axioms CoreStartsThatLast.back_in_order
+#print axioms CoreStartsThatLast.Run.covered
+#print axioms CoreStartsThatLast.Run.cost
+#print axioms CoreStartsThatLast.Run.money
+#print axioms CoreStartsThatLast.canLast_of_kernN
+#print axioms CoreStartsThatLast.rule_of_repairable
+#print axioms CoreStartsThatLast.atStart_base
+#print axioms CoreStartsThatLast.node_step
+#print axioms CoreStartsThatLast.nodes_in_kern
+#print axioms CoreStartsThatLast.loop_runs_in_kernel
+#print axioms CoreStartsThatLast.hasty_base
+#print axioms CoreStartsThatLast.kern_of_canLast
+#print axioms CoreStartsThatLast.lasts_iff
+#print axioms CoreStartsThatLast.no_rescue
+#print axioms CoreStartsThatLast.short_levy_NEGATIVE
+#print axioms CoreStartsThatLast.yearF_cap
+#print axioms CoreStartsThatLast.starts_witness
+#print axioms CoreStartsThatLast.starts_NEGATIVE
+#print axioms CoreStartsThatLast.no_means_NEGATIVE
