@@ -78,7 +78,8 @@ theorem twoN_unlike :
     CoreSectors.twoN.α 0 = 1 / 4 ∧ CoreSectors.twoN.α 1 = 1 / 2 ∧
       CoreSectors.twoN.α 0 ≠ CoreSectors.twoN.α 1 ∧
       CoreSectors.twoN.M 1 0 = 1 / 4 ∧ CoreSectors.twoN.θ = ![1, 0] := by
-  refine ⟨by norm_num [CoreSectors.twoN], by norm_num [CoreSectors.twoN], by norm_num,
+  refine ⟨by norm_num [CoreSectors.twoN], by norm_num [CoreSectors.twoN],
+    by norm_num [CoreSectors.twoN],
     by norm_num [CoreSectors.twoN], rfl⟩
 
 /-- What the sectors make, with the unlike capital exponents in the open. Sector
@@ -88,14 +89,14 @@ theorem mk_one (k l c : ℝ) (z : Fin 2 → ℝ) :
       = 16 * (k ^ (1 / 2 : ℝ) * l ^ (7 / 16 : ℝ) * c ^ (1 / 16 : ℝ)) := by
   unfold CoreSectors.mk
   rw [Fin.prod_univ_two]
-  simp [CoreSectors.twoN] <;> ring
+  simp [CoreSectors.twoN]
 
 theorem mk_zero (k l c : ℝ) (z : Fin 2 → ℝ) :
     CoreSectors.mk CoreSectors.twoN 0 k l c z
       = 16 * (k ^ (1 / 4 : ℝ) * l ^ (7 / 16 : ℝ) * c ^ (1 / 16 : ℝ) * z 1 ^ (1 / 4 : ℝ)) := by
   unfold CoreSectors.mk
   rw [Fin.prod_univ_two]
-  simp [CoreSectors.twoN] <;> ring
+  simp [CoreSectors.twoN]
 
 /-- Sector prices are positive at positive capital, labour and compute. -/
 theorem cdPrice_pos {K L C : ℝ} (hK : 0 < K) (hL : 0 < L) (hC : 0 < C) (g : Fin 2) :
@@ -135,10 +136,7 @@ noncomputable def bridgeGoods (K L C : ℝ) : CoreGoods.Goods (Fin 2) (Fin 2) wh
 /-- The bridge system's Leontief price list is the sector price list at `K`. -/
 theorem bridge_price (K L C : ℝ) :
     CoreGoods.price (bridgeGoods K L C) = cdPrice K L C := by
-  have h : CoreGoods.price (bridgeGoods K L C)
-      = (1 - (0 : Matrix (Fin 2) (Fin 2) ℝ)ᵀ)⁻¹ *ᵥ cdPrice K L C := rfl
-  rw [h]
-  simp
+  simp [CoreGoods.price, bridgeGoods]
 
 /-- The bridge system meets everything `CoreGoods` asks of a goods system. -/
 theorem bridge_reg {K L C : ℝ} (hK : 0 < K) (hL : 0 < L) (hC : 0 < C) :
@@ -152,10 +150,11 @@ theorem bridge_reg {K L C : ℝ} (hK : 0 < K) (hL : 0 < L) (hC : 0 < C) :
     · norm_num [bridgeGoods]
   have hone : ∑ g, CoreGoods.price (bridgeGoods K L C) g * (bridgeGoods K L C).cap g = 1 := by
     rw [bridge_price, Fin.sum_univ_two]
-    simp [bridgeGoods, mul_one_div_cancel hp0]
+    show cdPrice K L C 0 * (1 / cdPrice K L C 0) + cdPrice K L C 1 * 0 = 1
+    rw [mul_one_div_cancel hp0, mul_zero, add_zero]
   exact
     { prod := ⟨fun i j => by simp [bridgeGoods], fun _ => 1, fun _ => one_pos,
-        fun i => by simp [bridgeGoods, Matrix.mulVec, Matrix.dotProduct]⟩
+        fun i => by simp [bridgeGoods, Matrix.mulVec, dotProduct]⟩
       b_pos := fun g => cdPrice_pos hK hL hC g
       θ_nonneg := fun _ g => by fin_cases g <;> norm_num [bridgeGoods]
       θ_sum := fun _ => by simp [bridgeGoods, Fin.sum_univ_two] <;> norm_num
@@ -227,11 +226,11 @@ theorem no_fixed_cost_equation_two_levels {A : Matrix (Fin 2) (Fin 2) ℝ} {b : 
     have e1 : cdPrice K₀ L C = p := huniq _
       ⟨fun g => (cdPrice_pos hK₀ hL hC g).le, funext fun h => by
         rw [hcost h]
-        simp [Matrix.vecMul, Matrix.dotProduct]⟩
+        simp [Matrix.vecMul, dotProduct]⟩
     have e2 : cdPrice K L C = p := huniq _
       ⟨fun g => (cdPrice_pos hK hL hC g).le, funext fun h => by
         rw [h1 h]
-        simp [Matrix.vecMul, Matrix.dotProduct]⟩
+        simp [Matrix.vecMul, dotProduct]⟩
     rw [e1, e2]
   have heq := congrFun (key (hK.trans hKK) h2) 1
   have hm := cdPrice_one_moves hK hKK hL hC
