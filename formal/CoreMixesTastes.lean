@@ -112,7 +112,7 @@ open DatedJointExistence InstitutionalAccessControl EndogenousLoopClosure Comple
   CompleteLoopRepairTree CompleteLoopRepairLedger CompleteLoopRepairInfinite CompleteLoopNodeRange
   CompleteLoopVoteTreeHouse CompleteLoopVoteMarket CompleteLoopVoteEconomy CompleteLoopVoteTree
   CompleteLoopVoteTreeRange CompleteLoopVoteTight CompleteLoopVoteNode CompleteLoopVoteTreeChain
-  CompleteLoopVoteTreeCut CompleteLoopVoteTreeJoin CrraGeneralSigma CoreSectors
+  CompleteLoopVoteTreeCut CompleteLoopVoteTreeJoin CrraGeneralSigma CoreSectors CoreJointTuple
 open CompleteLoopTreeRangeInfinite (ich ipar_ich ich_of_par)
 
 universe u
@@ -128,11 +128,13 @@ The unlike input mixes `α`, `ω`, `γ`, `M` are untouched. -/
 noncomputable def netTastes (N : Net G) (θ : I → G → ℝ) (s : I → ℝ) : Net G :=
   { N with θ := aggθ θ s }
 
+omit [Fintype G] [DecidableEq G] [DecidableEq I] in
 theorem aggθ_nonneg {θ : I → G → ℝ} {s : I → ℝ} (hθ : ∀ j g, 0 ≤ θ j g)
     (hs : ∀ j, 0 ≤ s j) (g : G) : 0 ≤ aggθ θ s g :=
   sum_nonneg fun j _ => mul_nonneg (hs j) (hθ j g)
 
 /-- **The aggregate parts add up to the spending parts (PROVED).** -/
+omit [DecidableEq G] [DecidableEq I] in
 theorem aggθ_sum {θ : I → G → ℝ} {s : I → ℝ} (hθ : ∀ j, ∑ g, θ j g = 1) :
     ∑ g, aggθ θ s g = ∑ j, s j := by
   unfold aggθ
@@ -150,7 +152,9 @@ theorem netTastes_reg {N : Net G} (r : NetReg N) {θ : I → G → ℝ} {s : I �
   M_nonneg := r.M_nonneg
   one := r.one
   θ_nonneg := aggθ_nonneg hθ hs
-  θ_sum := by rw [aggθ_sum hθ1, hs1]
+  θ_sum := by
+    show ∑ g, aggθ θ s g = 1
+    rw [aggθ_sum hθ1, hs1]
 
 /-! ## Baskets at a node's prices -/
 
@@ -160,6 +164,7 @@ noncomputable def basketAt (θ : I → G → ℝ) (p : G → ℝ) (j : I) (e : �
   θ j g * e / p g
 
 /-- **The basket costs exactly what is spent (PROVED).** -/
+omit [DecidableEq G] [Fintype I] [DecidableEq I] in
 theorem basket_cost {θ : I → G → ℝ} {p : G → ℝ} (hp : ∀ g, p g ≠ 0) {j : I}
     (hθ1 : ∑ g, θ j g = 1) (e : ℝ) :
     ∑ g, p g * basketAt θ p j e g = e := by
@@ -167,7 +172,6 @@ theorem basket_cost {θ : I → G → ℝ} {p : G → ℝ} (hp : ∀ g, p g ≠ 
     have hpg := hp g
     unfold basketAt
     field_simp
-    ring
   rw [sum_congr rfl this, ← sum_mul, hθ1, one_mul]
 
 /-- **The basket is the best for the household's tastes (PROVED).** At any
@@ -189,6 +193,8 @@ theorem basket_best_at {θ : I → G → ℝ} {p : G → ℝ} (hp : ∀ g, 0 < p
     have he' := he.ne'
     unfold basketAt CoreGoods.comp
     field_simp
+    rw [prod_congr rfl (fun i _ => by ring :
+      ∀ i ∈ univ, (θ j i * e * (p i)⁻¹) ^ θ j i = (e * θ j i * (p i)⁻¹) ^ θ j i)]
     ring
   rw [sum_congr rfl hterm, ← mul_sum] at h
   have hC : 0 ≤ CoreGoods.comp (θ j) (basketAt θ p j e) / e :=
@@ -201,7 +207,9 @@ theorem basket_best_at {θ : I → G → ℝ} {p : G → ℝ} (hp : ∀ g, 0 < p
 theorem baskets_agg {θ : I → G → ℝ} {s : I → ℝ} {p : G → ℝ} (E : ℝ) (g : G) :
     ∑ j, basketAt θ p j (s j * E) g = aggθ θ s g * E / p g := by
   unfold basketAt aggθ
-  rw [sum_div]
+  rw [← sum_div]
+  congr 1
+  rw [mul_sum]
   exact sum_congr rfl fun j _ => by ring
 
 /-- **The baskets together cost what households eat (PROVED).** Household
@@ -236,7 +244,6 @@ theorem baskets_final_share {N : Net G} {θ : I → G → ℝ} {s : I → ℝ}
   have hlg := hl g
   unfold price toFinal netTastes
   field_simp
-  ring
 
 /-- **Final use is worth the output (PROVED).** At the node's prices, what
 goes to final use of every good together is worth `Y`. -/
@@ -249,7 +256,6 @@ theorem final_value {N : Net G} (hθ : ∑ g, N.θ g = 1)
       have hlg := hl g
       unfold price toFinal
       field_simp
-      ring
   rw [sum_congr rfl hterm, ← sum_mul, hθ, one_mul]
 
 /-- **The rest of final use is worth what is not eaten (PROVED).** Final
@@ -350,6 +356,8 @@ theorem tastes_loop [Nonempty G] [DecidableEq S] [Nonempty S] [Nonempty I] [Fint
     sum_pos (fun j _ => by
       have hcons := ((h3.loop.chain n).1.saving j).2
       unfold eats
+      show 0 < cons (voteOn (itree S) ihl e x0 f P (netD (netTastes N θ s) D)
+          u fun _ => cT) z a j n + 0
       simpa using hcons) univ_nonempty
   refine ⟨fun j x hx hcost => ?_, fun g => ?_, ?_, ?_, ?_⟩
   · by_cases hsj : s j = 0
@@ -468,6 +476,8 @@ theorem tastes_witness :
       ¬ FinancingOpen (stateAt shock canonicalInstitutionalState
         (tightRule canonicalInstitutionalState) [true]) := by
   obtain ⟨m0, M, cT, ch, z, a, h1, h2, h3, h4, h5, -⟩ := tastes_loop (S := Bool)
+    (D := ownD) (e := shock) (x0 := canonicalInstitutionalState)
+    (f := tightRule canonicalInstitutionalState) (P := cutP) (u := 1 / 10000)
     twoN_reg tastesW_pos tastesW_sum spendW_nonneg spendW_sum lamW_pos ownD_base
     (by rw [sαW]; norm_num [ownD, yearD]) (by rw [sωW]; norm_num [ownD, yearD])
     (fun j => Or.inl (by show (0 : ℝ) < 1 / 2; norm_num)) (by norm_num)
