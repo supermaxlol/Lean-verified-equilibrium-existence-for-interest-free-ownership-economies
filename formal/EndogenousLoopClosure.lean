@@ -161,6 +161,8 @@ PROVED only when the hypothesis list is empty.
 **Not routed through.** 1186, 1244, 1246, 1665, 1781, 1290, 1880,
 1843's appeal condition, 255, 259, 1121, 1146, 1196, 1516, 1596,
 1131's distribution_free NEGATIVE.
+
+**Composition correction.** `dated_joint_existence_PARTIAL` is related and NOT used in the proof in this file. Wording above saying this file composes or joins it should be read that way.
 -/
 
 namespace EndogenousLoopClosure

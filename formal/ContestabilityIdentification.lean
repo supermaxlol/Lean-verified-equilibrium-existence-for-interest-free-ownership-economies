@@ -48,6 +48,8 @@ Not claimed: that the appeal-effect factor is derived from an
 appeal process (it is supplied in both copies), that
 contestability of the rule itself is modelled, or any
 measurement claim for door scores.
+
+**Composition correction.** `AppealsCorrection.appeal_helps` is related and NOT used in the proof in this file. Wording above saying this file composes or joins it should be read that way.
 -/
 
 namespace ConnectDuplicates.Contestability

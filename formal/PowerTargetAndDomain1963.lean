@@ -26,6 +26,8 @@ No earlier module defines the 16 domains or the 12 mechanisms.
 may split, merge or be reclassified; no exhaustiveness or
 mutual-exclusivity claim. Counts 0/2/10 unchanged.
 Merged to main; not a tagged release.
+
+**Composition correction.** `Power` is related and NOT used in the proof in this file. Wording above saying this file composes or joins it should be read that way.
 -/
 
 namespace PowerArchitecture

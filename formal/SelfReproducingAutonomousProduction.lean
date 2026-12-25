@@ -92,6 +92,8 @@ prove anyone can live on it.
 **Not claimed.** That any real productivity clears the threshold,
 that the distribution reaches households, or any infinite-horizon
 equilibrium of a complete economy.
+
+**Composition correction.** `leontief_solution` is related and NOT used in the proof in this file. Wording above saying this file composes or joins it should be read that way.
 -/
 
 noncomputable section

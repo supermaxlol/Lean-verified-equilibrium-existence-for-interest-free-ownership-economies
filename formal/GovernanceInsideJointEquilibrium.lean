@@ -76,6 +76,8 @@ compute-regime governed equilibrium under supplied feedback closure;
 it does not derive the Stage 1024 supplied objects `s`, `kappa_i`,
 `m_i`, does not prove closure from the menu, and does not identify
 the finite-horizon and stationary governance objects.
+
+**Composition correction.** `GovernedEconomyFinite.governed_equilibrium_from_supplied_compatibility_path` is related and NOT used in the proof in this file. Wording above saying this file composes or joins it should be read that way.
 -/
 
 namespace GovernanceInsideJointEquilibrium

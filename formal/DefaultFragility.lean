@@ -93,6 +93,8 @@ overall (its viability failure mode is exhibited, not
 ranked), that default is costless beyond the shortfall, or
 that the threshold computed here is a market quantity: faces
 and receipts are supplied until the regime stages price them.
+
+**Composition correction.** `ComputeEquilibriumViability` is related and NOT used in the proof in this file. Wording above saying this file composes or joins it should be read that way.
 -/
 
 namespace DefaultFragility

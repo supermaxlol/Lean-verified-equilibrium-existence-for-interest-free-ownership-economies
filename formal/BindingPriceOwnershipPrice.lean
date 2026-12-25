@@ -187,6 +187,8 @@ the normalisation level is presented as derived from shares, or
 if the dated price theorem is presented as path existence
 rather than derivation along an assumed path, this stage is not
 closed and stays PARTIAL.
+
+**Composition correction.** `s_eq` is related and NOT used in the proof in this file. Wording above saying this file composes or joins it should be read that way.
 -/
 
 namespace BindingPriceOwnershipPrice

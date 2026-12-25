@@ -24,6 +24,8 @@ not observed metadata.
 **Status: PARTIAL (conditional).** Real network anonymity, traffic
 analysis and implementation side channels are OPEN. Counts 0/2/10
 unchanged. Merged to main; not a tagged release.
+
+**Composition correction.** `statusView`, `eligibilityView` are related and NOT used in the proof in this file. Wording above saying this file composes or joins them should be read that way.
 -/
 
 namespace CrossInstitutionPrivacy

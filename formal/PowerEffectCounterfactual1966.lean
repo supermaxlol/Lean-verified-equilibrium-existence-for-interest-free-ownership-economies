@@ -29,6 +29,8 @@ of Stages 1861-1864 and option sets of Wave VIII (2017-2024).
 non-transitivity proved in-model; identifying a real baseline
 and real causal effect is OPEN. Counts 0/2/10 unchanged.
 Merged to main; not a tagged release.
+
+**Composition correction.** `PowerExercise` is related and NOT used in the proof in this file. Wording above saying this file composes or joins it should be read that way.
 -/
 
 namespace PowerArchitecture

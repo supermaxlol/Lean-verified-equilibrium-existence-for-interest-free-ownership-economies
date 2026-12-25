@@ -53,6 +53,8 @@ preferences and representation form, whether the limits are
 legitimate, and Phase I composition are OPEN. Counts
 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL
 unchanged.
+
+**Composition correction.** `institutional_access_capstone_PARTIAL`, `InfluenceDelegation1873` are related and NOT used in the proof in this file. Wording above saying this file composes or joins them should be read that way.
 -/
 
 namespace InstitutionalAccessControl

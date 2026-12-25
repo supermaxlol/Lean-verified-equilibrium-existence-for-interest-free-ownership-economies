@@ -125,6 +125,8 @@ with 1038/1117/1179 (1772); stochastic, entry/exit, scope legs.
 supplied outcome field in `Primitives`, or existence only from a
 kernel-selected initial state, or a supplied dated `s_t` sequence,
 this stage stays PARTIAL and the residual is restated, not closed.
+
+**Composition correction.** `saving_share`, `saveShare`, `deterministic_exists` are related and NOT used in the proof in this file. Wording above saying this file composes or joins them should be read that way.
 -/
 
 namespace DatedJointExistence

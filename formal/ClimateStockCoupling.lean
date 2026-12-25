@@ -65,6 +65,8 @@ net emissions `30`, path value `590` after 3 periods, inside budget
 **Status: PARTIAL.** Stock accumulation, damage coupling and
 irreversibility are exact as stated; the supplied-coordinate
 residual above is not discharged and must not be quoted as closed.
+
+**Composition correction.** `sequestration_requirement`, `carbon_budget_exceeded_NEGATIVE` are related and NOT used in the proof in this file. Wording above saying this file composes or joins them should be read that way.
 -/
 
 namespace ClimateStockCoupling

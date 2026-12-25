@@ -124,6 +124,8 @@ follow CI confirmation.
 on (`median_blocks_clearing` is the failure); uniqueness of
 equilibrium or of value at a constitution; that any menu,
 channel or discount factor is right; infinite-horizon anything.
+
+**Composition correction.** `endogenous_equilibrium_exists`, `median_blocks_clearing` are related and NOT used in the proof in this file. Wording above saying this file composes or joins them should be read that way.
 -/
 
 noncomputable section

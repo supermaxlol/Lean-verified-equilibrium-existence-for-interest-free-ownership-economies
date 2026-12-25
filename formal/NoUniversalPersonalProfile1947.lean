@@ -32,6 +32,8 @@ in-model; correlation through metadata, timing and collusion
 in deployed systems is OPEN (the Wave V mechanisms are
 composed in-model; deployed correlation is not established).
 Counts 0/2/10 unchanged. Merged to main; not a tagged release.
+
+**Composition correction.** `processing_only_declared_purpose` is related and NOT used in the proof in this file. Wording above saying this file composes or joins it should be read that way.
 -/
 
 namespace PrivacyConstitution

@@ -50,6 +50,8 @@ residual is not closed by this stage and is not claimed to be.
 
 **Not claimed.** Derivation of household non-labour incomes, or a
 general Walras law.
+
+**Composition correction.** `clearing_regimes` is related and NOT used in the proof in this file. Wording above saying this file composes or joins it should be read that way.
 -/
 
 namespace WalrasClearingDerivedIncomes

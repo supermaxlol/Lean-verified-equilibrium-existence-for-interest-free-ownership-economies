@@ -133,6 +133,8 @@ Measurable state, architecture, transition and kernel with
 preregistered falsifier and holdout remain the empirical obligation.
 The witness numbers are illustrative stated numbers, not
 measurements.
+
+**Composition correction.** `equilibrium_from_supplied_good_set` is related and NOT used in the proof in this file. Wording above saying this file composes or joins it should be read that way.
 -/
 
 namespace FullFormulaCapstone

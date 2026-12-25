@@ -37,6 +37,8 @@ in-model; which version is legitimately applicable, and
 transition policy adoption, are governance questions (Phase
 E/J). Counts 0 closed-conditional / 2 NEGATIVE-bounded /
 10 PARTIAL unchanged.
+
+**Composition correction.** `rulebookV1`, `rulebookV2` are related and NOT used in the proof in this file. Wording above saying this file composes or joins them should be read that way.
 -/
 
 namespace PrivacyGate

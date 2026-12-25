@@ -48,6 +48,8 @@ composed in-model above), concrete cryptographic
 instantiation, and every material/normative validity question. Counts
 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL
 unchanged. Merged to main; not a tagged release.
+
+**Composition correction.** `privacyPreservingGateCapstone1912_PARTIAL` is related and NOT used in the proof in this file. Wording above saying this file composes or joins it should be read that way.
 -/
 
 namespace PrivacyConstitution

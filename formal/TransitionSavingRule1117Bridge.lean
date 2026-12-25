@@ -93,6 +93,8 @@ from heterogeneous household rules, not chosen hours, and not the
 joint fixed point: incomes, labour paths, returns and the
 coincidence of the three capital paths remain supplied or
 later-stage objects exactly as tabled above.
+
+**Composition correction.** `OwnerTransition.policy_optimal`, `WorkerCapital.worker_optimal` are related and NOT used in the proof in this file. Wording above saying this file composes or joins them should be read that way.
 -/
 
 namespace TransitionSavingRule1117Bridge

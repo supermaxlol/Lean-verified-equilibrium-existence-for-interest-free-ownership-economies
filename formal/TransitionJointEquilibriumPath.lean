@@ -100,6 +100,8 @@ institutions with derived `s_t`, `κ_i,t`, `m_i,t`: `e.s`, `e.κ`,
 remain open exactly as tabled. That closure is the Gate D
 capstone's burden, at Stage 1656, with this file as its transition
 leg.
+
+**Composition correction.** `sstar` is related and NOT used in the proof in this file. Wording above saying this file composes or joins it should be read that way.
 -/
 
 namespace TransitionJointEquilibriumPath

@@ -41,6 +41,8 @@ one equilibrium claim.
 **Status: PARTIAL (BRIDGE).** The base leg is exact; the scope
 residual named above is not discharged and must not be quoted
 as closed.
+
+**Composition correction.** `AutonomousAndAIProductiveCapital` is related and NOT used in the proof in this file. Wording above saying this file composes or joins it should be read that way.
 -/
 
 namespace AIAutonomousAgents

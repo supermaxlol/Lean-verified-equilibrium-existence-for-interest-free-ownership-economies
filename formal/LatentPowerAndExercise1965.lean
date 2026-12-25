@@ -27,6 +27,8 @@ Stage 1968, not identified with exercises.
 exercise lists; what makes a real intervention an exercise of
 a given capability is OPEN. Counts 0/2/10 unchanged.
 Merged to main; not a tagged release.
+
+**Composition correction.** `herdSupportedCapabilities`, `PowerRelation`, `Agent` are related and NOT used in the proof in this file. Wording above saying this file composes or joins them should be read that way.
 -/
 
 namespace PowerArchitecture

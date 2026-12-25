@@ -117,6 +117,8 @@ statics beyond those restrictions belong to those stages.
 **Not claimed.** That any real economy's parameters lie in any
 region here; that a sign observed in data selects a regime
 (Stage 1313); any estimate, standard error, or sampling statement.
+
+**Composition correction.** `demand_strictAntiOn_price` is related and NOT used in the proof in this file. Wording above saying this file composes or joins it should be read that way.
 -/
 
 namespace ParameterBounds
