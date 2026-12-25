@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 2024,
-  "audited_endpoints": 21811,
+  "module_count": 2032,
+  "audited_endpoints": 21873,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -45040,6 +45040,148 @@
         "CompleteLoopHoursNoRule.rule_restores"
       ],
       "lint_warnings": 0
+    },
+    "CoreReads": {
+      "stage": "CORE",
+      "title": "The core: what a complete equilibrium says at one node",
+      "source": "formal/CoreReads.lean",
+      "source_sha256": "9cdb5d795eee85860d2cf8410a379da319ffb93708648e32f74be07d577e2d79",
+      "audit_log": "evidence/axioms/CoreReads.txt",
+      "audit_log_sha256": "753d59c3830b200d3f11ad7d7988456ec40ce3765b657572da2996de6bb41a61",
+      "audited_declarations": [
+        "CoreReads.ain_sum"
+      ]
+    },
+    "CoreSectors": {
+      "stage": "CORE",
+      "title": "The core with a network of sectors and a named stock of capital in each",
+      "source": "formal/CoreSectors.lean",
+      "source_sha256": "8445fccf886182b865cdea4ea76d39d8e28794f7b37781e75f370a631eef1e7e",
+      "audit_log": "evidence/axioms/CoreSectors.txt",
+      "audit_log_sha256": "6a74442f9d74e1b8f4445119b523440880306443d75e994ced7859f3dc0bd0db",
+      "audited_declarations": [
+        "CoreSectors.cd_costs",
+        "CoreSectors.lam_eq",
+        "CoreSectors.shares_one",
+        "CoreSectors.gross_made",
+        "CoreSectors.final_gross",
+        "CoreSectors.no_sector_profit",
+        "CoreSectors.split_best",
+        "CoreSectors.net_base",
+        "CoreSectors.sector_node",
+        "CoreSectors.separate_claims",
+        "CoreSectors.sectors_of_loop",
+        "CoreSectors.sector_loop",
+        "CoreSectors.sector_witness",
+        "CoreSectors.price_moves",
+        "CoreSectors.unlike_wear_NEGATIVE"
+      ]
+    },
+    "CoreGrowth": {
+      "stage": "CORE",
+      "title": "The core with steady growth and no last date",
+      "source": "formal/CoreGrowth.lean",
+      "source_sha256": "143ac8b644608fc2c7a8865f1cb5d089469057ac9fade849a116dbb5d0dcde0d",
+      "audit_log": "evidence/axioms/CoreGrowth.txt",
+      "audit_log_sha256": "0ebaedf3263ee06ea5ed6e439443dba24ab96961a1af9da3cb4e27b768bea278",
+      "audited_declarations": [
+        "CoreGrowth.out_unit",
+        "CoreGrowth.det_base",
+        "CoreGrowth.idle_owner_cond",
+        "CoreGrowth.valL_eq",
+        "CoreGrowth.grow_of_core",
+        "CoreGrowth.growing_loop",
+        "CoreGrowth.capital_passes",
+        "CoreGrowth.growing_witness",
+        "CoreGrowth.too_fast_NEGATIVE"
+      ]
+    },
+    "CoreGoods": {
+      "stage": "CORE",
+      "title": "The core with goods that differ and households that want different baskets",
+      "source": "formal/CoreGoods.lean",
+      "source_sha256": "65a7054ad8e0e3b8ad7b83df9ad6cd9824472a26d6e06b93010b934108e1e795",
+      "audit_log": "evidence/axioms/CoreGoods.txt",
+      "audit_log_sha256": "9badde8d87f515f3c9453f5142225cade2dacb8b4d5d9b10aba4b65e6cfb64a8",
+      "audited_declarations": [
+        "CoreGoods.price_eq",
+        "CoreGoods.gross_ok",
+        "CoreGoods.basket_best",
+        "CoreGoods.goods_node",
+        "CoreGoods.valB_le",
+        "CoreGoods.basket_eq",
+        "CoreGoods.lean_part",
+        "CoreGoods.goods_loop",
+        "CoreGoods.closed_shrinks",
+        "CoreGoods.goods_witness",
+        "CoreGoods.last_date_NEGATIVE"
+      ]
+    },
+    "CoreShortLives": {
+      "stage": "CORE",
+      "title": "What short lives do to ownership",
+      "source": "formal/CoreShortLives.lean",
+      "source_sha256": "fafbc4f670360cfd8d9f8a3323c90742561e331470919379b0c1721d06d6c273",
+      "audit_log": "evidence/axioms/CoreShortLives.txt",
+      "audit_log_sha256": "9dab575c7aa8d855104efd3fadcc426daa08bba515de625dfd7a2890d051d39a",
+      "audited_declarations": [
+        "CoreShortLives.held_before",
+        "CoreShortLives.nobody_holds",
+        "CoreShortLives.short_lives_NEGATIVE",
+        "CoreShortLives.two_dates_NEGATIVE",
+        "CoreShortLives.three_dates_witness"
+      ]
+    },
+    "CoreFamilies": {
+      "stage": "CORE",
+      "title": "The core with people who are born and die inside families",
+      "source": "formal/CoreFamilies.lean",
+      "source_sha256": "c20cf3fdf59c4ccbc0946ab1f731b6431dfda774c2491082f9064d450ee6dfb1",
+      "audit_log": "evidence/axioms/CoreFamilies.txt",
+      "audit_log_sha256": "72be3261b5c7e26e6ac018a8eb48bf5a4d60e335250bc34c9c6acfa93129f541",
+      "audited_declarations": [
+        "CoreFamilies.family_utility",
+        "CoreFamilies.family_accounts",
+        "CoreFamilies.family_plan",
+        "CoreFamilies.alone_best",
+        "CoreFamilies.own_plan",
+        "CoreFamilies.people_down",
+        "CoreFamilies.family_loop",
+        "CoreFamilies.families_loop",
+        "CoreFamilies.yearly_ok",
+        "CoreFamilies.families_witness",
+        "CoreFamilies.no_heir_NEGATIVE"
+      ]
+    },
+    "CompleteLoopLot": {
+      "stage": "CORE",
+      "title": "The equilibrium by lot under a vote on the levy's split",
+      "source": "formal/CompleteLoopLot.lean",
+      "source_sha256": "94ff47cf187cea181458514caa6e903150931ac92b9007ca08c74dbb3ba999f5",
+      "audit_log": "evidence/axioms/CompleteLoopLot.txt",
+      "audit_log_sha256": "1d96519637be7ba8d2d065e61844fe9b71c9a9b7741243a3b32f2e6fda4a29da",
+      "audited_declarations": [
+        "CompleteLoopLot.lot_split",
+        "CompleteLoopLot.lot_endpoints_witness",
+        "CompleteLoopLot.lot_outside_NEGATIVE"
+      ]
+    },
+    "CoreOneEconomy": {
+      "stage": "CORE",
+      "title": "One economy: named stocks, steady growth, and people born and dying in families",
+      "source": "formal/CoreOneEconomy.lean",
+      "source_sha256": "752b8a58ecdf7d145669147d62a7c649c6ded87b42d6906915fa21d8d9a91d5e",
+      "audit_log": "evidence/axioms/CoreOneEconomy.txt",
+      "audit_log_sha256": "249a75ad0dea6ec0d4ed2d9bfdb93f04316a2c7a3d903e1a19455033024dc777",
+      "audited_declarations": [
+        "CoreOneEconomy.out_make",
+        "CoreOneEconomy.stocks_at",
+        "CoreOneEconomy.people_plan",
+        "CoreOneEconomy.people_moves",
+        "CoreOneEconomy.one_economy",
+        "CoreOneEconomy.stock_without_heir_NEGATIVE",
+        "CoreOneEconomy.one_economy_witness"
+      ]
     }
   },
   "controls": {
