@@ -95,8 +95,8 @@ no rule on the use of compute, a vote equilibrium with no last date whose
 compute keeps the floor `c` at every node invests more than the rent at
 some node. This is `no_rule_NEGATIVE` read the other way: `Paid` fails, and
 the floor half of `Paid` holds, so the rent half fails somewhere. -/
-theorem invest_above_rent_necessary (c : ℝ) {z : Plan (IHist Unit)}
-    {a : Fin 2 → IHist Unit → ℝ}
+theorem invest_above_rent_necessary (c : ℝ) {z : Plan (CompleteLoopTreeInf.IHist Unit)}
+    {a : Fin 2 → CompleteLoopTreeInf.IHist Unit → ℝ}
     (hv : VoteEqI (market noE) (omE noE) noW c z a)
     (hfloor : ∀ n, c ≤ z n 1) :
     ∃ n, rT (market noE) (noW.full c) plain z n
@@ -109,8 +109,8 @@ theorem invest_above_rent_necessary (c : ℝ) {z : Plan (IHist Unit)}
 equilibrium (PROVED).** Under that condition every equilibrium keeping the
 floor is `Paid`, which `no_rule_NEGATIVE` rules out. So the excess over the
 rent, where it occurs, is the floor's cost and nothing else. -/
-theorem paid_of_floor_cost_le_rent (c : ℝ) {z : Plan (IHist Unit)}
-    {a : Fin 2 → IHist Unit → ℝ}
+theorem paid_of_floor_cost_le_rent (c : ℝ) {z : Plan (CompleteLoopTreeInf.IHist Unit)}
+    {a : Fin 2 → CompleteLoopTreeInf.IHist Unit → ℝ}
     (hv : VoteEqI (market noE) (omE noE) noW c z a)
     (hfloor : ∀ n, c ≤ z n 1)
     (hbase : ∀ n, baseN (noW.full c) z n
