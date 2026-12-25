@@ -1,0 +1,45 @@
+stage,file,main_theorem,main_line,witness,witness_theorem,witness_line,witness_applies_main,assumption_states_conclusion,label,note
+1247,formal/SuppliedConsistencyAudit.lean,hcons_unsatisfiable,174,no,,,no,no,PARTIAL,"audit stage; witnesses cover crossing price and attainability, not headline NEGATIVE"
+1248,formal/EndogenousLabourAndHours.lean,labour_fixed_point_exists_unique,313,yes,labour_fixed_point_exists_unique_witness,568,yes,no,PARTIAL,fixed point derived; mass positivity and sum are primitives
+1249,formal/EndogenousIncomeExpenditureSaving.lean,distribution_meets_spending,442,yes,distribution_meets_spending_witness,717,yes,no,PARTIAL,distribution bound is a condition on size; stationary expectation named
+1250,formal/OperatorSupplyAttainability.lean,heterogeneous_interval_exact,387,yes,heterogeneous_interval_exact_witness,638,yes,no,PARTIAL,"interval exact, no supplied conclusion"
+1251,formal/FundingPortfolioAndGoodsClosure.lean,funding_by_construction,148,yes,funding_by_construction_witness,475,yes,no,PARTIAL,fundable interval witness also present
+1252,formal/ESCBookBudgetDynamics.lean,cumulative_solvency,568,yes,cumulative_solvency_witness,746,yes,no,PARTIAL,solvency preserved along path
+1253,formal/GovernanceFeedbackAndAmendment.lean,median_policy_equilibrium,533,yes,median_policy_equilibrium_witness,674,yes,no,PARTIAL,median policy equilibrium derived in model
+1254,formal/InvariantDomainAndTruncation.lean,successor_preserves_domain,257,yes,successor_preserves_domain_witness,782,yes,no,PARTIAL,domain bounds are conditions on size
+1255,formal/EndogenousDateConsistency.lean,derived_clearing,435,yes,consistency_witness,1126,yes,yes,PARTIAL,DerivedRegime supplies hspend hxsum hfix; one point price box in brief
+1256,formal/EndogenousFiniteHorizonExistence.lean,equilibrium_from_supplied_good_set,237,yes,equilibrium_witness,773,yes,yes,PARTIAL,good set supplied; name states it
+1257,formal/OwnershipShareMap.lean,successor_simplex_floor,444,yes,successor_simplex_floor_witness,1061,yes,no,PARTIAL,weights derived log and CRRA witnesses also present
+1258,formal/EqualPatienceFrozen.lean,frozen_no_grant,193,yes,frozen_no_grant_witness,710,yes,no,PARTIAL,equal patience is a primitive case
+1259,formal/UnequalPatienceLimit.lean,limit_no_grant_unique_max,269,yes,unequal_patience_witness,785,yes,no,PARTIAL,patience order is a primitive case
+1260,formal/ZeroCapitalExit.lean,floor_exit_limit,260,yes,floor_exit_limit_witness,543,yes,no,PARTIAL,threshold and zero exit witnesses also present
+1261,formal/LeviesAndInheritance.lean,levy_interior_limit,459,yes,levy_interior_limit_witness,1033,yes,no,PARTIAL,levy rate is a primitive
+1262,formal/ConcentrationBounds.lean,herf_tendsto_one,264,yes,herf_tendsto_one_witness,460,yes,no,PARTIAL,floor and cap bounds are conditions on size
+1263,formal/OwnershipCapstone.lean,ownership_capstone,152,yes,worked_example_ownership,477,yes,yes,PARTIAL,OwnershipAssumptions supplies constitution and kappa identification; assembly only
+1264,formal/ConstitutionMenu.lean,fixed_rule_equilibrium_from_supplied_regime_point,272,yes,constitution_menu_witness,581,yes,yes,PARTIAL,regime point supplied; name states it
+1265,formal/VotingRulesOnMenu.lean,majority_beats_characterisation,217,yes,voting_rules_witness,521,no,no,PARTIAL,"rule payoff and shares supplied as primitives; witness applies beats_irrefl, not main theorem"
+1266,formal/AmendmentBackwardInduction.lean,backward_induction_exists,542,yes,backward_induction_witness,1017,yes,no,PARTIAL,menu and payoffs are primitives
+1267,formal/AmendmentCycles.lean,majority_cycle,168,yes,amendment_cycles_witness,476,yes,no,PARTIAL,cycle exhibited; supermajority stable choice also present
+1268,formal/EndogenousAccess.lean,access_successor_preference_based,305,yes,endogenous_access_witness,652,yes,no,PARTIAL,access path derived from preferences in model
+1269,formal/ConstitutionalSafeguards.lean,safeguarded_successor_preserves_floor,240,yes,constitutional_safeguards_witness,662,yes,no,PARTIAL,floor is a primitive rule
+1270,formal/GovernedEconomyFinite.lean,governed_equilibrium_from_supplied_compatibility_path,240,yes,governed_witness,859,yes,yes,PARTIAL,compatibility path supplied; name states it
+1271,formal/FiniteToInfinite.lean,finite_to_infinite_limit,397,yes,finite_to_infinite_witness,722,yes,unsure,PARTIAL,selection rule exists; limit may rest on supplied selections
+1272,formal/TransversalityNoBubble.lean,tvc_derived,187,yes,transversality_witness,415,yes,no,PARTIAL,transversality derived in model
+1273,formal/StationaryIntegratedPath.lean,stationary_path_from_supplied_regime_point,157,yes,stationary_witness,438,yes,yes,PARTIAL,regime point supplied; name states it
+1274,formal/IntegratedConvergence.lean,integrated_converges,231,yes,convergence_witness_nonconstant,506,yes,no,PARTIAL,non constant witness present
+1275,formal/ViabilityForever.lean,viable_forever_iff_cumulative,171,yes,viable_forever_iff_cumulative_witness,1114,yes,no,PARTIAL,iff characterisation; viability forever witness also present
+1276,formal/InfiniteCapstone.lean,infinite_capstone,235,yes,infinite_capstone_witness,556,yes,yes,PARTIAL,capstone assembly over supplied packages; non constant basin witness also present
+1277,formal/FixedPointToolkit.lean,brouwer_interface,117,yes,brouwer_interface_witness,630,yes,unsure,PARTIAL,toolkit interface; fixed point input may be supplied by interface hypotheses
+1278,formal/StochasticFiniteCRRA.lean,stochastic_crra_equilibrium_exists,423,yes,stochastic_crra_equilibrium_exists_witness,1028,yes,no,PARTIAL,existence in finite stochastic model
+1279,formal/StochasticContextFromChoices.lean,context_from_choices_exists,291,yes,context_from_choices_exists_witness,485,yes,no,PARTIAL,context built from choices
+1280,formal/StochasticCRRAInfinite.lean,stochastic_infinite_exists,165,yes,infinite_witness,358,yes,unsure,PARTIAL,infinite horizon existence; supplied path limits in brief history
+1281,formal/ComputeCapitalInvariantLaw.lean,grid_stationary_exists,200,yes,grid_stationary_exists_witness,686,yes,no,PARTIAL,stationary law on grid derived
+1282,formal/StochasticOwnershipLimit.lean,luck_concentrates,180,yes,luck_witness,404,yes,no,PARTIAL,one step scope named in note fix
+1283,formal/CRRAMultiplicity.lean,multiplicity_exhibit,245,yes,multiplicity_witness,399,yes,no,PARTIAL,multiplicity exhibit; uniqueness OPEN in note
+1284,formal/StochasticCapstone.lean,stochastic_crra_capstone,216,yes,capstone_witness,666,yes,yes,PARTIAL,capstone assembly over supplied packages
+1285,formal/IssuanceFloorFixedPoint.lean,governance_fixed_point_iff,311,yes,governance_fixed_point_headline_witness,843,yes,no,PARTIAL,iff characterisation of fixed point
+1286,formal/FloorDesignCosts.lean,output_cost_conditional,194,yes,floor_cost_witness,411,yes,unsure,PARTIAL,conditional cost result; floor design supplied
+1287,formal/MarkovGovernance.lean,mixed_stationary_equilibrium_exists,389,yes,markov_governance_witness,764,yes,no,PARTIAL,mixed stationary equilibrium exists in model
+1288,formal/InfiniteAmendmentCycles.lean,cycle_is_stationary_equilibrium,220,yes,infinite_cycles_witness,701,yes,no,PARTIAL,cycle exhibited as stationary equilibrium
+1289,formal/Entrenchment.lean,entrenchment_headline,315,yes,entrenchment_witness,604,yes,no,PARTIAL,floor quota lock also present
+1290,formal/FinalCapstone.lean,final_capstone,290,yes,final_capstone_witness,2252,yes,yes,PARTIAL,FinalAssumptions supplied packages; assembly only
