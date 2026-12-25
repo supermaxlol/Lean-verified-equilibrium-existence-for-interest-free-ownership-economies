@@ -55,12 +55,12 @@ last date. One of them joins named stocks, growth and families. The rest stand a
 - **Growth** (`CoreGrowth.growing_loop`): skill and families grow at given steady rates, and capital passes
   every bound. Growth too fast for people's patience breaks it.
 - **Goods that differ** (`CoreGoods.goods_loop`): households may want different baskets.
-- **Births and deaths inside families** (`CoreFamilies.families_loop`): claims pass inside the family at death. With no
-  heirs, once financing has been closed for one date fewer than a life lasts, nobody holds any claim
+- **Births and deaths inside families** (`CoreFamilies.families_loop`): claims pass inside the family at death.
+  With no heirs, once financing has been closed for one date fewer than a life lasts, nobody holds any claim
   (`CoreShortLives.short_lives_NEGATIVE`).
-- **People who join with nothing** (`CoreNewcomers.births_loop`): somebody without a family can join after
-  any history with work and no claims. Before that the person earns, uses, owns and owes nothing and has no
-  vote. Finitely many people ever join, and nobody joins right after a failed repair. Total work stays one, so a
+- **People who join with nothing** (`CoreNewcomers.births_loop`): somebody without a family can join with work
+  and no claims, after any history in which financing is open at the date before. Before that the person earns,
+  uses, owns and owes nothing and has no vote. Finitely many people ever join. Total work stays one, so a
   newcomer takes over a part of it. Endless arrivals stay **OPEN**. Joining with neither work nor claims is not
   possible (`CoreNewcomers.born_with_nothing_NEGATIVE`).
 - **One economy with all three** (`CoreOneEconomy.one_economy`): one equilibrium with no last date has named
