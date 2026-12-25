@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Author: Shehzad Ahmed
 -/
 import CompleteLoopVoteTreeJoin
+import CoreReads
 
 /-!
 # Births, deaths and inheritance inside families
@@ -60,7 +61,7 @@ open DatedJointExistence InstitutionalAccessControl EndogenousLoopClosure Comple
   CompleteLoopTree CompleteLoopTreeInf CompleteLoopRepairRisk CompleteLoopRepairTree
   CompleteLoopRepairLedger CompleteLoopRepairInfinite CompleteLoopVoteTreeHouse CompleteLoopVoteTree
   CompleteLoopVoteTreeChain CompleteLoopVoteTreeRange CompleteLoopVoteTight CompleteLoopVoteNode
-  CompleteLoopVoteTreeCut CompleteLoopVoteTreeJoin CrraGeneralSigma
+  CompleteLoopVoteTreeCut CompleteLoopNodeRange CompleteLoopVoteTreeJoin CrraGeneralSigma
 open CompleteLoopTreeRangeInfinite (ich ipar_ich crraE crraE_eq)
 
 /-! ## What a family is worth -/
@@ -200,17 +201,11 @@ structure PeopleAt (Q : People S I L) (W : VInf S I κ J) (c : ℝ) (z : Plan (I
 
 include hQ in
 /-- **The accounts of the living (PROVED).** -/
-theorem family_accounts (b : VoteBase W.toVData lbar) (hv : W.Alloc c z a) (n : IHist S) :
+theorem family_accounts [Fintype S] (b : VoteBase W.toVData lbar) (hv : W.Alloc c z a) (n : IHist S) :
     PeopleAt Q W c z a n where
   claims := by
     constructor
-    · refine (parts_sum hQ n fun j => ain (W.house c) j (a j) n).trans ?_
-      show ∑ j, (match ipar n with | none => W.x0 j * W.P.K0 | some m => a j m)
-        = match ipar n with | none => W.P.K0 | some m => z m 0
-      rcases ipar n with _ | m
-      · show ∑ j, W.x0 j * W.P.K0 = W.P.K0
-        rw [← sum_mul, b.x0_sum, one_mul]
-      · exact (hv.clear m).symm
+    · exact (parts_sum hQ n fun j => ain (W.house c) j (a j) n).trans (CoreReads.ain_sum b hv.clear n)
     · exact (parts_sum hQ n fun j => a j n).trans (hv.clear n).symm
   labor := by
     have := parts_sum hQ n W.ℓ
@@ -233,10 +228,7 @@ theorem family_accounts (b : VoteBase W.toVData lbar) (hv : W.Alloc c z a) (n : 
   gifts := fun m hm j => by
     have e : ∀ h ∈ Q.kin j n, bringsP Q W c a h n = Q.part h n * a j m := fun h hh => by
       unfold bringsP
-      rw [(mem_filter.1 hh).2]
-      congr 1
-      show (match ipar n with | none => W.x0 j * W.P.K0 | some m => a j m) = _
-      rw [hm]
+      rw [(mem_filter.1 hh).2, CoreReads.ain_next hm]
     rw [sum_congr rfl e, ← sum_mul, hQ.one, one_mul]
 
 /-! ## The family's plan, person by person -/
@@ -271,7 +263,7 @@ theorem crra_le {σ x y : ℝ} (hσ : 1 < σ) (hx : 0 < x) (h : x ≤ y) :
     (sub_le_sub_right (Real.rpow_le_rpow_of_nonpos hx h (by linarith)) 1)
 
 include hQ in
-omit [Fintype S] in
+omit [Fintype S] [Fintype I] in
 theorem kin_nonempty (j : I) (n : IHist S) : (Q.kin j n).Nonempty := by
   by_contra h
   rw [not_nonempty_iff_eq_empty] at h
@@ -279,7 +271,7 @@ theorem kin_nonempty (j : I) (n : IHist S) : (Q.kin j n).Nonempty := by
   simp [h] at this
 
 include hQ in
-omit [Fintype S] in
+omit [Fintype S] [Fintype I] in
 theorem kin_pos {j : I} {n : IHist S} : ∀ h ∈ Q.kin j n, 0 < Q.part h n := fun h hh =>
   hQ.pos n h (mem_filter.1 hh).1
 
@@ -313,7 +305,8 @@ theorem valF_own (hp : ∀ j n, 0 < cN (W.house c) (W.r c z) (W.y c z) j (a j) n
   have e : ∀ h ∈ Q.kin j n, Q.part h n ^ W.σ j * crraUtility (W.σ j) (eatP Q W c z a h n)
       = Q.part h n ^ W.σ j * crraUtility (W.σ j) (Q.part h n * eatF W c z a j n) := fun h hh => by
     unfold eatP; rw [(mem_filter.1 hh).2]
-  rw [sum_congr rfl e, family_equal (b0.σ_gt_one j) (kin_pos hQ) (hQ.one j n) (hp j n), mul_add]
+  rw [sum_congr rfl e, family_equal (b0.σ_gt_one j) (kin_pos hQ) (hQ.one j n)
+    (show 0 < eatF W c z a j n from hp j n), mul_add]
   show _ = W.P.β j ^ n.1 * W.pr n * crraE (W.σ j) (cN (W.house c) (W.r c z) (W.y c z) j (a j) n) + _
   rw [crraE_eq (hp j n)]; rfl
 
@@ -358,14 +351,10 @@ theorem people_down (hv : W.Alloc c z a) (hrule : ∀ x j, W.rule.weights x j = 
     (hm : MovesP Q W c z a n y') : W.Moves c z a n y' := by
   classical
   obtain ⟨F, hF, h1, h2⟩ := hm
-  have ha : ∀ j, 0 ≤ ain (W.house c) j (a j) n := fun j => by
-    show 0 ≤ (match ipar n with | none => W.x0 j * W.P.K0 | some m => a j m)
-    rcases ipar n with _ | m
-    · exact mul_nonneg (b0.x0_nonneg j) b0.reg.K0_pos.le
-    · exact (hv.limits j m).1
+  have ha : ∀ j, 0 ≤ ain (W.house c) j (a j) n := fun j =>
+    CoreReads.ain_nonneg b0 (fun n => (hv.limits j n).1) n
   have hacc := (family_accounts hQ b0 hv n).claims.1
-  have hall : ∑ j, ain (W.house c) j (a j) n = kN (W.full c) plain z n :=
-    (parts_sum hQ n fun j => ain (W.house c) j (a j) n).symm.trans hacc
+  have hall := CoreReads.ain_sum (c := c) b0 hv.clear n
   refine ⟨F.image Q.fam, ?_, fun j hj => ?_⟩
   · unfold VotingPower.Decisive VotingPower.weight
     simp only [hrule]
@@ -456,22 +445,20 @@ theorem alone_best (b0 : VoteBase W.toVData lbar) (hv : W.Alloc c z a) {j : I} {
     omega
   have hain_out : ∀ k, (¬ Below (itree S) n k ∨ k = n) →
       ain (W.house c) j B k = ain (W.house c) j (a j) k := fun k hk => by
-    show (match ipar k with | none => W.x0 j * W.P.K0 | some m => B m)
-      = match ipar k with | none => W.x0 j * W.P.K0 | some m => a j m
     rcases hm : ipar k with _ | m
-    · rfl
-    · have h1 : ¬ Below (itree S) n m := by
+    · rw [CoreReads.ain_root hm, CoreReads.ain_root hm]
+    · rw [CoreReads.ain_next hm, CoreReads.ain_next hm]
+      have h1 : ¬ Below (itree S) n m := by
         rcases hk with hk | rfl
         · exact up k hk m hm
         · exact hrt m hm
-      simp only [hB, h1, if_false]
+      simp only [hB, h1, ite_false]
   have hain_in : ∀ k m, ipar k = some m → Below (itree S) n m →
       ain (W.house c) j B k = b m / φ := fun k m hm h => by
-    show (match ipar k with | none => W.x0 j * W.P.K0 | some m => B m) = _
-    rw [hm]; simp only [hB, h, if_true]
-  have hBin : ∀ k, Below (itree S) n k → B k = b k / φ := fun k hk => by simp only [hB, hk, if_true]
+    rw [CoreReads.ain_next hm]; simp only [hB, h, ite_true]
+  have hBin : ∀ k, Below (itree S) n k → B k = b k / φ := fun k hk => by simp only [hB, hk, ite_true]
   have hBout : ∀ k, ¬ Below (itree S) n k → B k = a j k := fun k hk => by
-    simp only [hB, hk, if_false]
+    simp only [hB, hk, ite_false]
   have hcin : ∀ k, Below (itree S) n k → cN (W.house c) (W.r c z) (W.y c z) j B k = x k / φ :=
     fun k hk => by
       unfold cN
@@ -479,11 +466,11 @@ theorem alone_best (b0 : VoteBase W.toVData lbar) (hv : W.Alloc c z a) {j : I} {
       · rw [hain_out k (.inr rfl), hBin k hk]
         have := hb.first
         field_simp
-        linear_combination this
+        linear_combination -this
       · rw [hain_in k m hm hbm, hBin k hk]
         have := hb.next m k hbm hm
         field_simp
-        linear_combination this
+        linear_combination -this
   have hcout : ∀ k, ¬ Below (itree S) n k → cN (W.house c) (W.r c z) (W.y c z) j B k
       = cN (W.house c) (W.r c z) (W.y c z) j (a j) k := fun k hk => by
     unfold cN; rw [hain_out k (.inl hk), hBout k hk]
@@ -519,7 +506,7 @@ theorem alone_best (b0 : VoteBase W.toVData lbar) (hv : W.Alloc c z a) {j : I} {
       - W.P.β j ^ k.1 * W.pr k * crraE (W.σ j) (cN (W.house c) (W.r c z) (W.y c z) j (a j) k))
     rw [crraE_eq (hpos k), crraE_eq (hv.pos j k)]
     by_cases hk : Below (itree S) n k
-    · simp only [hk, if_true]
+    · simp only [hk, ite_true]
       rw [hcin k hk]
       have h1 := hb.pos k hk
       have h2 : 0 < eatF W c z a j k := hv.pos j k
@@ -529,7 +516,7 @@ theorem alone_best (b0 : VoteBase W.toVData lbar) (hv : W.Alloc c z a) {j : I} {
       have := hw.ne'
       field_simp
       ring
-    · simp only [hk, if_false]
+    · simp only [hk, ite_false]
       rw [hcout k hk]; ring
   have h1 : φ ^ (1 - W.σ j) * (valN (W.at c z (W.y c z)) 0 j B T
       - valN (W.at c z (W.y c z)) 0 j (a j) T) ≤ ε := by
@@ -545,9 +532,7 @@ theorem own_plan (hv : W.Alloc c z a) {j : I} {φ : ℝ} (hφ : 0 < φ) (n : IHi
   pos := fun k _ => mul_pos hφ (hv.pos j k)
   first := by unfold eatF cN; ring
   next := fun m k _ hm => by
-    have e : ain (W.house c) j (a j) k = a j m := by
-      show (match ipar k with | none => W.x0 j * W.P.K0 | some m => a j m) = _
-      rw [hm]
+    have e : ain (W.house c) j (a j) k = a j m := CoreReads.ain_next hm _ _
     unfold eatF cN; rw [e]; ring
   shut_first := fun h0 => by
     have := mul_le_mul_of_nonneg_left ((hv.limits j n).2 h0) hφ.le
@@ -555,9 +540,7 @@ theorem own_plan (hv : W.Alloc c z a) {j : I} {φ : ℝ} (hφ : 0 < φ) (n : IHi
     show _ * ((1 - W.P.δ) * _) = _
     ring
   shut := fun m k _ hm h0 => by
-    have e : ain (W.house c) j (a j) k = a j m := by
-      show (match ipar k with | none => W.x0 j * W.P.K0 | some m => a j m) = _
-      rw [hm]
+    have e : ain (W.house c) j (a j) k = a j m := CoreReads.ain_next hm _ _
     have := mul_le_mul_of_nonneg_left ((hv.limits j k).2 h0) hφ.le
     rw [e] at this
     refine this.trans (le_of_eq ?_)
@@ -729,18 +712,13 @@ end Witness
 parts add up to one in every family but `j`, and let nobody of family `j` live at node
 `n`, after a node where the family carried claims out. Then the claims of the living are
 less than capital: a part of capital has no owner. So a living heir is needed. -/
-theorem no_heir_NEGATIVE (hv : W.Alloc c z a) {n m : IHist S} (hm : ipar n = some m) {j : I}
+theorem no_heir_NEGATIVE [Fintype S] (hv : W.Alloc c z a) {n m : IHist S} (hm : ipar n = some m) {j : I}
     (h1 : ∀ i, i ≠ j → ∑ h ∈ Q.kin i n, Q.part h n = 1) (h0 : Q.kin j n = ∅) (ha : 0 < a j m) :
     ∑ h ∈ Q.alive n, bringsP Q W c a h n < kN (W.full c) plain z n := by
   have e : ∀ i, ∀ h ∈ Q.kin i n, bringsP Q W c a h n = Q.part h n * a i m := fun i h hh => by
     unfold bringsP
-    rw [(mem_filter.1 hh).2]
-    congr 1
-    show (match ipar n with | none => W.x0 i * W.P.K0 | some m => a i m) = _
-    rw [hm]
-  have hk : kN (W.full c) plain z n = ∑ i, a i m := by
-    show (match ipar n with | none => W.P.K0 | some m => z m 0) = _
-    rw [hm]; exact hv.clear m
+    rw [(mem_filter.1 hh).2, CoreReads.ain_next hm]
+  have hk : kN (W.full c) plain z n = ∑ i, a i m := (CoreReads.kN_next hm).trans (hv.clear m)
   rw [hk, kin_sum]
   refine sum_lt_sum (fun i _ => ?_) ⟨j, mem_univ j, ?_⟩
   · rw [sum_congr rfl (e i), ← sum_mul]

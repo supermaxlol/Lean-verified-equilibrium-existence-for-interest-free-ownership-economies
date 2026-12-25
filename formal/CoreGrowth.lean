@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Author: Shehzad Ahmed
 -/
 import CompleteLoopVoteTreeJoin
+import CoreReads
 
 /-!
 # Growth in the core
@@ -137,7 +138,7 @@ theorem demand_unit {k : ℝ} (hk : 0 < k) :
     ← Real.rpow_mul (div_pos hs hG).le, mul_one_div_cancel hg, Real.rpow_one]
   ring
 
-omit [DecidableEq I] in
+omit [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J] hP in
 theorem used_unit {c x : ℝ} (hc : 0 < c) : (s * (c / G)) ^ x = s ^ x * (c ^ x / G ^ x) := by
   rw [Real.mul_rpow hs.le (div_pos hc hG).le, Real.div_rpow hc.le hG.le]
 
@@ -153,7 +154,7 @@ theorem out_unit {c k : ℝ} (hc : 0 < c) (hk : 0 < k) :
     rwa [div_mul_cancel₀ _ hG.ne'] at h3
   have key : ∀ x, 0 < x → s ^ (1 - P.γ) * G ^ P.γ * bse (detP P G B) k * (s * (x / G)) ^ P.γ
       = s * (bse (detP P G B) k * x ^ P.γ) := fun x hx => by
-    rw [used_unit hP hG hs hx, Real.rpow_sub hs, Real.rpow_one]
+    rw [used_unit hG hs hx, Real.rpow_sub hs, Real.rpow_one]
     have h1 := (Real.rpow_pos_of_pos hG P.γ).ne'
     have h2 := (Real.rpow_pos_of_pos hs P.γ).ne'
     field_simp
@@ -450,34 +451,36 @@ theorem KL_eq (n : IHist S) :
   obtain ⟨D', lam, kap, pr⟩ := W
   obtain rfl : D' = _ := hW
   have hG := (Grow.G_pos h).ne'
-  show (match ipar n with | none => E.D.P.K0 | some m => levZ E z m 0)
-    = E.G ^ n.1 * ((match ipar n with | none => E.G * E.D.P.K0 | some m => plain m (z m 0)) / E.G)
+  unfold KL
   rcases hn : ipar n with _ | m
-  · rw [root_date hn]; simp only [pow_zero, one_mul]; field_simp
-  · exact stock_unit h hn _
+  · rw [CoreReads.kN_root hn, root_date hn]
+    show E.D.P.K0 = E.G ^ 0 * (E.G * E.D.P.K0 / E.G)
+    field_simp
+  · rw [CoreReads.kN_next hn]; exact stock_unit h hn _
 
 theorem CL_eq (n : IHist S) :
     CL E (levZ E z) n = E.G ^ n.1 * (cap (W.full c) z n / E.G) := by
   obtain ⟨D', lam, kap, pr⟩ := W
   obtain rfl : D' = _ := hW
   have hG := (Grow.G_pos h).ne'
-  show (match ipar n with | none => capTot E.D.P | some m => levZ E z m 1)
-    = E.G ^ n.1 * ((match ipar n with
-      | none => capTot (detP E.D.P E.G E.B) | some m => z m 1) / E.G)
+  unfold CL
   rcases hn : ipar n with _ | m
-  · rw [root_date hn, capTot_det]; simp only [pow_zero, one_mul]; field_simp
-  · exact stock_unit h hn _
+  · rw [CoreReads.cap_root hn, root_date hn]
+    show capTot E.D.P = E.G ^ 0 * (capTot (detP E.D.P E.G E.B) / E.G)
+    rw [capTot_det]; field_simp
+  · rw [CoreReads.cap_next hn]; exact stock_unit h hn _
 
 theorem AL_eq (j : I) (b : IHist S → ℝ) (n : IHist S) :
     AL E (fun _ n => E.G ^ n.1 * b n) j n = E.G ^ n.1 * (ain (W.house c) j b n / E.G) := by
   obtain ⟨D', lam, kap, pr⟩ := W
   obtain rfl : D' = _ := hW
   have hG := (Grow.G_pos h).ne'
-  show (match ipar n with | none => E.D.x0 j * E.D.P.K0 | some m => E.G ^ m.1 * b m)
-    = E.G ^ n.1 * ((match ipar n with | none => E.D.x0 j * (E.G * E.D.P.K0) | some m => b m) / E.G)
+  unfold AL
   rcases hn : ipar n with _ | m
-  · rw [root_date hn]; simp only [pow_zero, one_mul]; field_simp
-  · exact stock_unit h hn _
+  · rw [CoreReads.ain_root hn, root_date hn]
+    show E.D.x0 j * E.D.P.K0 = E.G ^ 0 * (E.D.x0 j * (E.G * E.D.P.K0) / E.G)
+    field_simp
+  · rw [CoreReads.ain_next hn]; exact stock_unit h hn _
 
 variable (hK : ∀ n, 0 < kN (W.full c) plain z n) (hC : ∀ n, 0 < cap (W.full c) z n)
 include hreg hK
@@ -856,7 +859,6 @@ theorem grow_of_core [DecidableEq J] {lbar : ℝ} (b : VoteBase E.D lbar) (hv : 
     have h4 : (W.full c).prod = W.prod := rfl
     rw [h3, h4] at h2
     have hG' := hG.ne'
-    simp only at h2
     linear_combination h2
 
 /-! ## The loop with growth and no last date -/
@@ -950,7 +952,7 @@ theorem yearGrow_ok : GrowOK yearGrow where
   patient := fun j => by
     have h1 : (51 / 50 : ℝ) ^ (1 - yearD.σ j) ≤ 1 :=
       Real.rpow_le_one_of_one_le_of_nonpos (by norm_num) (by linarith [yearD_base.σ_gt_one j])
-    have h2 : yearD.P.β j ≤ 96 / 100 := by fin_cases j <;> norm_num [yearD, scarceP, ordP, witY]
+    have h2 : yearD.P.β j ≤ 96 / 100 := by fin_cases j <;> norm_num [yearD, scarceP, CompleteLoopCapitalRange.ordP]
     have h3 := (yearD_base.reg.β_pos j).le
     show yearD.P.β j * (101 / 100) * (51 / 50 : ℝ) ^ (1 - yearD.σ j) < 1
     nlinarith [Real.rpow_nonneg (show (0 : ℝ) ≤ 51 / 50 by norm_num) (1 - yearD.σ j)]

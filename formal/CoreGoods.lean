@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Author: Shehzad Ahmed
 -/
 import CoreSectors
+import CoreReads
 
 /-!
 # Many goods, unlike tastes and unlike baskets in the core
@@ -631,12 +632,7 @@ theorem closed_shrinks {S : Type u} [Fintype S] {W : VInf S I κ J} {c lbar : �
   refine (sum_le_sum fun j _ => h1 j).trans (le_of_eq ?_)
   rw [← mul_sum]
   congr 1
-  show ∑ j, (match ipar n with | none => W.x0 j * W.P.K0 | some m => a j m)
-    = match ipar n with | none => W.P.K0 | some m => z m 0
-  rcases ipar n with _ | m
-  · show ∑ j, W.x0 j * W.P.K0 = W.P.K0
-    rw [← sum_mul, b.x0_sum, one_mul]
-  · exact (hv.clear m).symm
+  exact CoreReads.ain_sum b hv.clear n
 
 end Loop
 
