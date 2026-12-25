@@ -1,6 +1,6 @@
 # Status line conflicts at 336f3cfd
 
-Lean files checked: 2023. Status lines added: 538. Files listed below were not changed for the reason given.
+Lean files checked: 2023. Status lines added: 537. Files listed below were not changed for the reason given.
 
 | File | Page label | Header label | Reason |
 |---|---|---|---|
@@ -188,6 +188,7 @@ Lean files checked: 2023. Status lines added: 538. Files listed below were not c
 | `formal/FormationEscrowConnection.lean` | none | none | no stage page |
 | `formal/FormationLedgerBridge.lean` | none | none | no stage page |
 | `formal/FormationLedgerCore.lean` | none | none | no stage page |
+| `formal/ForwardUnique.lean` | PROVED | none | conflict: uniqueness holds only under an assumed condition on the map |
 | `formal/FrontierResults.lean` | none | none | no stage page |
 | `formal/FundedProtection.lean` | none | none | no stage page |
 | `formal/GapBAllN.lean` | none | none | stage page has no label |
