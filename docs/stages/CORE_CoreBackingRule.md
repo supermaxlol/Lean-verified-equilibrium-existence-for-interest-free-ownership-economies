@@ -29,7 +29,8 @@ choices**: how much a kind loses is data. A rule that reads how much is made, wh
 ## NEGATIVE
 
 - `one_strike_NEGATIVE`: a rule strikes a kind off for good after one bad loss, and any kind can show one at any date. On some history all kinds
-  are out, and there is no equilibrium with capital in a band above zero.
+  are out, and there is no equilibrium with capital in a band above zero. `strike_witness` has an economy at yearly numbers that meets
+  all of its conditions.
 
 ## Limits
 
