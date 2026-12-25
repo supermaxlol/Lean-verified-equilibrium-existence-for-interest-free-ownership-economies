@@ -471,3 +471,12 @@ theorem size_hours_witness {dc : ℝ} (h0 : 0 ≤ dc) (h1 : dc < 1) :
 end Witness
 
 end CompleteLoopAmendSizeHours
+
+#print axioms CompleteLoopAmendSizeHours.more_income
+#print axioms CompleteLoopAmendSizeHours.size_change
+#print axioms CompleteLoopAmendSizeHours.size_ballot_hours
+#print axioms CompleteLoopAmendSizeHours.owners_carry
+#print axioms CompleteLoopAmendSizeHours.node_reads
+#print axioms CompleteLoopAmendSizeHours.size_hours_equilibrium
+#print axioms CompleteLoopAmendSizeHours.reserve_cut_NEGATIVE
+#print axioms CompleteLoopAmendSizeHours.size_hours_witness

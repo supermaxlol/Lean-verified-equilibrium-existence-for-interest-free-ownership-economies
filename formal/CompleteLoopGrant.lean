@@ -368,3 +368,17 @@ theorem grant_witness : ∃ (c fl : ℝ) (z : Plan (IHist Unit)) (a : Fin 2 → 
 end Witness
 
 end CompleteLoopGrant
+
+#print axioms CompleteLoopGrant.grantMkt_reg
+#print axioms CompleteLoopGrant.grant_part_pos
+#print axioms CompleteLoopGrant.GrantBase.of_vote
+#print axioms CompleteLoopGrant.grant_base
+#print axioms CompleteLoopGrant.grant_income
+#print axioms CompleteLoopGrant.sold_at_par
+#print axioms CompleteLoopGrant.right_floor
+#print axioms CompleteLoopGrant.grant_no_last_date
+#print axioms CompleteLoopGrant.grant_eaten_NEGATIVE
+#print axioms CompleteLoopGrant.lock_floor
+#print axioms CompleteLoopGrant.no_lock_NEGATIVE
+#print axioms CompleteLoopGrant.idleD_grant
+#print axioms CompleteLoopGrant.grant_witness

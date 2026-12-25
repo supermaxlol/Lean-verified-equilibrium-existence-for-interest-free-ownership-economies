@@ -30,7 +30,7 @@ the closures that a reserve prevents count too.
   `1 - 1 / m`, some package is beaten by no other, whatever outcome is picked for each.
 - `package_witness`: yearly numbers, with a cut, a jump that passes and jumps that last. The
   packages are votes by claims with a reserve of 100 units, votes by claims with a reserve
-  of 300, and votes by work with a reserve of 100. One household, one vote, two thirds.
+  of 300, and one household, one vote with a reserve of 100. Two thirds decide.
 
 ## Limits
 
@@ -291,3 +291,9 @@ theorem package_witness {dc : ℝ} (h0 : 0 ≤ dc) (h1 : dc < 1) :
 end Witness
 
 end CompleteLoopConstitutionHours
+
+#print axioms CompleteLoopConstitutionHours.package_outcome
+#print axioms CompleteLoopConstitutionHours.package_worth
+#print axioms CompleteLoopConstitutionHours.package_stands
+#print axioms CompleteLoopConstitutionHours.packages_ok
+#print axioms CompleteLoopConstitutionHours.package_witness

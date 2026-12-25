@@ -451,3 +451,15 @@ theorem lasting_hours_owner_witness {dc : ℝ} (h0 : 0 ≤ dc) (h1 : dc < 1) :
 end Witness
 
 end CompleteLoopHoursVoteLasting
+
+#print axioms CompleteLoopHoursVoteLasting.billInf_full
+#print axioms CompleteLoopHoursVoteLasting.bill_loop_of
+#print axioms CompleteLoopHoursVoteLasting.bill_hours_loop
+#print axioms CompleteLoopHoursVoteLasting.jump_book
+#print axioms CompleteLoopHoursVoteLasting.lasting_hours_loop
+#print axioms CompleteLoopHoursVoteLasting.again_succ
+#print axioms CompleteLoopHoursVoteLasting.again_ihl
+#print axioms CompleteLoopHoursVoteLasting.endless_jumps_NEGATIVE
+#print axioms CompleteLoopHoursVoteLasting.jumpY_levy
+#print axioms CompleteLoopHoursVoteLasting.lasting_hours_witness
+#print axioms CompleteLoopHoursVoteLasting.lasting_hours_owner_witness

@@ -19,6 +19,19 @@ a levy rule. People, technology and shocks are the same under every charter. A c
 allowed when it keeps the fixed limits (`Within`): `VoteBase`, levies of at most `lbar` of
 output, closures at most `k` in a row. Then it has a vote equilibrium with no last date.
 
+## What is known and what is new
+
+That a quota of at least `1 - 1 / m` rules out cycles over `m` options, and that less does not,
+is a known result about votes (Greenberg 1979, "Consistent majority rules over compact sets of
+alternatives", Econometrica 47; Nakamura 1979, "The vetoers in a simple game with ordinal
+preferences", International Journal of Game Theory 8). `in_every_group`, `some_stands` and
+`small_quota_NEGATIVE` prove the finite case here.
+`AmendmentCycles.supermajority_stable_choice` has another condition: nobody can be left out.
+
+New is what the core adds: every allowed charter has an equilibrium with no last date, its
+worth to each household is a finite number, and a charter stands whatever outcome
+people expect under each charter.
+
 ## PROVED
 
 - `worth_of_best`, `outcome_worth`: the discounted expected utility of every household over
@@ -653,3 +666,21 @@ theorem charter_witness :
 end Witness
 
 end CompleteLoopConstitution
+
+#print axioms CompleteLoopConstitution.beatsBy_beats
+#print axioms CompleteLoopConstitution.in_every_group
+#print axioms CompleteLoopConstitution.some_stands
+#print axioms CompleteLoopConstitution.small_quota_NEGATIVE
+#print axioms CompleteLoopConstitution.value_loss
+#print axioms CompleteLoopConstitution.worth_of_best
+#print axioms CompleteLoopConstitution.has_outcome
+#print axioms CompleteLoopConstitution.outcome_return
+#print axioms CompleteLoopConstitution.outcome_worth
+#print axioms CompleteLoopConstitution.charter_stands
+#print axioms CompleteLoopConstitution.charter_keeps_itself
+#print axioms CompleteLoopConstitution.in_proportion_consumption
+#print axioms CompleteLoopConstitution.in_proportion_agree
+#print axioms CompleteLoopConstitution.first_split
+#print axioms CompleteLoopConstitution.mixD_base
+#print axioms CompleteLoopConstitution.three_within
+#print axioms CompleteLoopConstitution.charter_witness
