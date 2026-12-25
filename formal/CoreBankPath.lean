@@ -123,14 +123,13 @@ theorem interest_bank_NEGATIVE {D coll : ℕ → ℝ} {r m : ℝ}
 keeps the reserve at `10` for good; promising `20` at the first date is
 short. -/
 theorem bank_witness :
-    (∀ t, (fun _ => (10 : ℝ)) t = 10) ∧
-    ∃ R coll prom : ℕ → ℝ,
+    (∃ R coll prom : ℕ → ℝ,
       (∀ t, R (t + 1) = R t + coll t - prom t) ∧ R 0 = 10 ∧
-      (∀ t, coll t = 5) ∧ (∀ t, prom t = 5) ∧ ∀ t, 0 ≤ R t ∧
+      (∀ t, coll t = 5) ∧ (∀ t, prom t = 5) ∧ ∀ t, 0 ≤ R t) ∧
     ∃ R coll prom : ℕ → ℝ,
       (∀ t, R (t + 1) = R t + coll t - prom t) ∧ R 0 = 10 ∧
       coll 0 = 5 ∧ prom 0 = 20 ∧ R 1 < 0 := by
-  refine ⟨fun t => rfl, fun _ => 10, fun _ => 5, fun _ => 5,
+  refine ⟨fun _ => 10, fun _ => 5, fun _ => 5,
     fun t => by norm_num, rfl, fun t => rfl, fun t => rfl, fun t => by norm_num,
     fun t => 10 - 15 * t, fun _ => 5, fun _ => 20,
     fun t => by push_cast; ring, by norm_num, rfl, rfl, by norm_num⟩
