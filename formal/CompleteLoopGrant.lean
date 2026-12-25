@@ -243,7 +243,8 @@ theorem grant_no_last_date [Fintype St] [DecidableEq St] [Nonempty St] [Nonempty
   obtain ⟨yl, hy0, hy⟩ := CompleteLoopAmendForever.income_floor hB hok h1 h2 h3.votes.split_mem
     (fun n => (h4 n).1) (fun n => (h5 n).1) j (hp j)
   have hr : ∀ n, 0 ≤ (onTree e x0 f P (grantD D θ) u).r cT z n := fun n =>
-    (sub_nonneg.2 b.δ_lt_one.le).trans (CompleteLoopGroupExit.return_left hB (h3.chain n).1)
+    (sub_nonneg.2 b.δ_lt_one.le).trans (CompleteLoopGroupExit.return_left
+      (W := onTree e x0 f P (grantD D θ) u) hB (h3.chain n).1)
   exact ⟨_, mul_pos hy0 (Real.rpow_pos_of_pos (sub_pos.2 (b.β_lt_one j)) _),
     fun n => CompleteLoopOutcomes.even_floor hB hok h3.votes hr hy0 hy n⟩
 

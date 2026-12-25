@@ -326,19 +326,8 @@ theorem has_outcome [DecidableEq St] [Nonempty St] [Nonempty I] (hg : Within e x
 
 /-- Claims return at least what does not wear out. -/
 theorem outcome_return (hg : Within e x0 D u lbar k g) (h : Outcome e x0 P D u g c z a)
-    (n : IHist St) : 1 - D.P.δ ≤ (onTree e x0 g.levy P (g.on D) u).r c z n := by
-  have hl : NodeLinks ((onTree e x0 g.levy P (g.on D) u).full c) z a n := (h.loop.chain n).1
-  have hK := hl.owned.1
-  have hY : 0 < yN ((onTree e x0 g.levy P (g.on D) u).full c) plain z n :=
-    hg.base.mreg.Y_pos hl.room hK
-  show _ ≤ capI _ plain z n / kN _ plain z n
-  rw [le_div_iff₀ hK]
-  have h1 := mul_pos hl.covers.1 hY
-  have h2 := hl.capacity.2.1
-  show (1 - D.P.δ) * kN ((onTree e x0 g.levy P (g.on D) u).full c) plain z n
-    ≤ (_ - z n 2 * _) * yN _ plain z n + (rnN _ plain z n - iN _ plain z n)
-      + (1 - D.P.δ) * kN _ plain z n
-  linarith
+    (n : IHist St) : 1 - D.P.δ ≤ (onTree e x0 g.levy P (g.on D) u).r c z n :=
+  CompleteLoopGroupExit.return_left (W := onTree e x0 g.levy P (g.on D) u) hg.base (h.loop.chain n).1
 
 /-- **In every outcome of an allowed charter, each household has a worth that is a finite
 number (PROVED).** -/
