@@ -37,10 +37,10 @@ theorem bef_child {tr : CompleteLoopTree.Tree Nd} {s : I → Nd → ℝ} {j : I}
 
 /-- **The limits on loans.** `s j n` is the most that household `j` may owe out of node `n`.
 Where financing is open it may be any number that is not negative. While financing is shut
-it wears down as capital does. -/
+it wears down as capital does. This binds where another date can follow. -/
 structure Lims (tr : CompleteLoopTree.Tree Nd) (kap : Nd → ℝ) (δ : ℝ) (s : I → Nd → ℝ) : Prop where
   nonneg : ∀ j n, 0 ≤ s j n
-  shut : ∀ j n, kap n = 0 → s j n = (1 - δ) * bef tr s j n
+  shut : ∀ j n, kap n = 0 → (∃ c, tr.par c = some n) → s j n = (1 - δ) * bef tr s j n
 
 omit [Fintype I] in
 theorem Lims.bef_nonneg {tr : CompleteLoopTree.Tree Nd} {kap : Nd → ℝ} {δ : ℝ} {s : I → Nd → ℝ}
@@ -178,7 +178,7 @@ theorem loan_step (hP : Regular E.P) (hx1 : ∑ j, x0 j = 1)
     have key : ∀ j, 0 < x j → a j < (1 - E.P.δ) * x j → 0 < a j ∧
         (r n * x j - a j) * Sp ≤ a j * e := fun j hx hj => by
       obtain ⟨c, hc, hcg⟩ := hgrow j _ (sub_pos.mpr hj) fun _ => by
-        have h6 := l.shut j n h0
+        have h6 := l.shut j n h0 hch
         show _ ≤ (1 - E.P.δ) * _
         have h7 : x j = ain T j (p j) n - bef tr s j n := rfl
         rw [h7]; simp only [ha]; linarith
