@@ -181,6 +181,25 @@ structure CanLast (e : St → Disturbance) (x0 : InstitutionalState) (L : ℕ) (
 
 end Defs
 
+/-- The step reads technology, work, wear, the ballot and what capacity costs, and nothing else. -/
+theorem next_same {I κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J] {St : Type*}
+    {D D' : VData I κ J} (h1 : D'.prod = D.prod) (h2 : D'.ℓ = D.ℓ) (h3 : D'.P.δ = D.P.δ)
+    (h4 : D'.tlo = D.tlo) (h5 : D'.thi = D.thi) (h6 : D'.dc = D.dc) (h7 : D'.bc = D.bc) (u : ℝ) {L : ℕ}
+    (e : St → Disturbance) (x0 : InstitutionalState) :
+    next (L := L) D' u e x0 = next D u e x0 := by
+  have hc : ∀ (s : LoopState I) (q : Choice I L), eat D' u s q = eat D u s q := fun s q => by
+    funext j
+    unfold eat capPay workPay out
+    rw [h1, h2, h3]
+  have hf : ∀ (s : LoopState I) (q : Choice I L), Fair D' u s q ↔ Fair D u s q := fun s q =>
+    ⟨fun h => ⟨by rw [← h4, ← h5]; exact h.split_mem, by rw [← h1]; exact h.invest_mem, h.save_nonneg,
+      by rw [← hc]; exact h.eat_pos, by rw [← h3]; exact h.shut⟩,
+     fun h => ⟨by rw [h4, h5]; exact h.split_mem, by rw [h1]; exact h.invest_mem, h.save_nonneg,
+      by rw [hc]; exact h.eat_pos, by rw [h3]; exact h.shut⟩⟩
+  funext s q w
+  unfold next
+  rw [h6, h7, propext (hf s q)]
+
 /-! ## Outside the set nobody can rescue the start -/
 
 section Runs
@@ -461,7 +480,7 @@ theorem rule_of_repairable (hx0 : InstitutionalViability x0) (hy : SameCharter x
       induction g with
       | nil => rfl
       | cons s g ih =>
-        simp only [startAt]
+        show adminCost (riskStep _ _ _ _) = _
         rw [adminCost_riskStep, adminCost_disturbed, ih]
         split_ifs with hc
         · rw [h1 ⟨s, hc⟩]
@@ -561,9 +580,7 @@ theorem node_step [Fintype St] (hf : ∀ h x, f h x ≤ L)
   unfold next stateAtN choiceAtN
   congr 1
   · funext j
-    show a j n = ain _ j (a j) (ich n s)
-    unfold ain
-    show _ = match V.tr.par (ich n s) with | none => _ | some m => _
+    show a j n = match V.tr.par (ich n s) with | none => V.x0 j * V.P.K0 | some m => a j m
     rw [hp]
   · exact (hl.capacity.2.2 _ hp).symm
   · rw [ihl_ich]; rfl
@@ -603,6 +620,10 @@ theorem nodes_in_kern [Fintype St] (hf : ∀ h x, f h x ≤ L) (hy : SameCharter
 
 end Tree
 
+theorem next_start (s : LoopState I) :
+    next (L := L) (atStart D s) u e x0 = next D u e x0 :=
+  next_same (D := D) (D' := atStart D s) rfl rfl rfl rfl rfl rfl rfl u e x0
+
 /-- **The loop runs in the kernel (PROVED).** The start `s` can last. Take any levy rule under the cap whose
 failures, those at the start included, come at most `k` in a row. Households that never work are impatient
 enough (`hj`). There is a vote equilibrium with no last date from `s`, its state at the first date is `s`, and at
@@ -625,9 +646,12 @@ theorem loop_runs_in_kernel [Fintype St] [DecidableEq St] [Nonempty St] [Nonempt
   obtain ⟨b', hc⟩ := atStart_base b h
   obtain ⟨m0, M, cT, ch, z, a, h1, h2, hv, h3, h4, h5⟩ := repair_first (P := P) (e := e) b' hj hu hx0
     h.charter hP hP1 (fun n => mul_le_mul_of_nonneg_right (Nat.cast_le.2 (hf _ _)) hu) hrow
-  refine ⟨_, cT, z, a, ?_, h2, hv, ?_, fun n => ⟨nodes_in_kern (D := atStart D s) hf h.charter b' hv
-    (fun n => (h5 n).links) (fun n => (h3 n).1) (fun n => (h4 n).1) n,
-    (node_step hf hv n (h5 n).links).2⟩⟩
+  have hk := fun n => nodes_in_kern (D := atStart D s) hf h.charter b' hv
+    (fun n => (h5 n).links) (fun n => (h3 n).1) (fun n => (h4 n).1) n
+  have hs := fun n => (node_step hf hv n (h5 n).links).2
+  unfold loopSys at hk
+  rw [next_start] at hk hs
+  refine ⟨_, cT, z, a, ?_, h2, hv, ?_, fun n => ⟨hk n, hs n⟩⟩
   · rw [hc]; exact lt_min (lt_min h1 h.stock_pos) (lt_min h2 h.room_pos)
   · obtain ⟨cl, rm, y, kp⟩ := s
     unfold stateAtN
@@ -668,6 +692,8 @@ theorem kern_of_canLast [Fintype St] [Nonempty St] [Nonempty I] (b : VoteBase D 
     (row_early fun n hn => ite_eq_left (hT _ (by rw [ihl_length]; exact hn)))
   have h4 := (h3 first).1
   rw [h2] at h4
+  unfold loopSys at h4 ⊢
+  rw [next_same (D := D) (D' := hasty D) rfl rfl rfl rfl rfl rfl rfl] at h4
   exact ⟨m, h1, h4⟩
 
 /-- **Which starts let the loop go on for ever (PROVED).** Some floor above zero has the start in its
@@ -815,6 +841,7 @@ end Witness
 
 end CoreStartsThatLast
 
+#print axioms CoreStartsThatLast.next_same
 #print axioms CoreStartsThatLast.run_of_kernN
 #print axioms CoreStartsThatLast.grow_mono
 #print axioms CoreStartsThatLast.save_le
@@ -831,6 +858,7 @@ end CoreStartsThatLast
 #print axioms CoreStartsThatLast.atStart_base
 #print axioms CoreStartsThatLast.node_step
 #print axioms CoreStartsThatLast.nodes_in_kern
+#print axioms CoreStartsThatLast.next_start
 #print axioms CoreStartsThatLast.loop_runs_in_kernel
 #print axioms CoreStartsThatLast.hasty_base
 #print axioms CoreStartsThatLast.kern_of_canLast

@@ -63,6 +63,7 @@ noncomputable def P : CanonicalPrimitives (Fin 1) (Fin 1) (Fin 1) where
   a := fun _ => 1
   cap := fun _ => 200
   retainedRate := 0
+  floorRate := 0
 
 theorem P_regular : Regular P where
   β_pos := fun i => by norm_num [P]
@@ -317,7 +318,7 @@ theorem path_eq (hc : c ≤ 128) (hv : VoteEq (V g c) plain z a) :
     show z 0 1 = _
     rw [hv.build 0]
     unfold capOut
-    rw [if_pos i0, hb0, c0]
+    rw [ite_eq_left i0, hb0, c0]
     show (1 - 1 / 5) * 200 + 0 / 1 = (160 : ℝ)
     norm_num
   have hx4 : a 0 0 ≤ 4 := by
@@ -341,7 +342,7 @@ theorem path_eq (hc : c ≤ 128) (hv : VoteEq (V g c) plain z a) :
     show z 1 1 = _
     rw [hv.build 1]
     unfold capOut
-    rw [if_pos i1, n1.1, c1]
+    rw [ite_eq_left i1, n1.1, c1]
     show (1 - 1 / 5) * 160 + 0 / 1 = (128 : ℝ)
     norm_num
   have hy28 : a 0 1 ≤ 36 := by
@@ -361,8 +362,8 @@ theorem path_eq (hc : c ≤ 128) (hv : VoteEq (V g c) plain z a) :
     rw [k2, c2]; linarith [hsq (b := 6) (by norm_num) (by linarith : a 0 1 ≤ 6 ^ 2)]
   have i2 : ¬ Inner (V g c) 2 := by
     rintro ⟨k, hk⟩
-    have : line.par k = some 2 := hk
-    revert this; revert k; decide
+    have h : ∀ k, line.par k ≠ some 2 := by decide
+    exact h k hk
   have e2 := eat_eq (g := g) (z := z) (a := a) (n := 2) hc (by rw [k2]; exact hy) q2
     (by rw [c2]; norm_num) (fun h => absurd h i2) (show a 0 1 = _ from k2.symm)
   have n2 := node_nums (g := g) (z := z) (n := 2) hc (by rw [k2]; exact hy) q2
@@ -446,7 +447,7 @@ theorem foc (hc : c ≤ 128) (hv : VoteEq (V g c) plain z a) {b0 b1 : ℝ}
   refine le_trans (le_of_eq ?_) h
   simp only [div_eq_mul_inv]; ring
 
-theorem sqrt_ge {x b : ℝ} (hb : 0 ≤ b) (h : b ^ 2 ≤ x) : b ≤ √x := Real.le_sqrt_of_sq_le h
+theorem sqrt_ge {x b : ℝ} (_hb : 0 ≤ b) (h : b ^ 2 ≤ x) : b ≤ √x := Real.le_sqrt_of_sq_le h
 
 theorem ret_le {x b : ℝ} (hb : 0 < b) (h : b ^ 2 ≤ x) : ret x ≤ 6 / b + 23 / 25 := by
   unfold ret
@@ -551,6 +552,7 @@ theorem shut_high (hc : c ≤ 128) (hv : VoteEq (V 0 c) plain z a) : 169 / 400 �
       + 576 / 625 * (23 / 25) * (ret (a 0 1) * (1 / ce 0 c z a 2 ^ 3)) ≤ 0 := by
     refine le_trans (le_of_eq ?_) h1
     simp only [div_eq_mul_inv]; ring
+  simp only [one_div] at h3 m1 m2 q0
   norm_num at m1 m2 q0
   linarith
 
@@ -576,6 +578,8 @@ theorem sharp_rule_NEGATIVE : ∃ c > 0,
   obtain ⟨m0, M, c, ch, h1, h2, h3, h4, h⟩ := votes_on_every_tree.{0} D_base 1
   have hok : ∀ g : ℝ, g = 0 ∨ g = 1 → TreeOK (V g c).tr (V g c).lam (V g c).kap (V g c).pr 0 1 :=
     fun g hg =>
+    have h0 : ∀ n, (V g c).kap n = 1 → row (V g c).tr (V g c).kap n = 0 := fun n hn => by
+      rw [row_eq, ite_eq_left hn]
     { lam_nonneg := fun _ => le_rfl
       lam_le := fun _ => le_rfl
       open_or := fun n => by
@@ -585,20 +589,21 @@ theorem sharp_rule_NEGATIVE : ∃ c > 0,
         · exact .inr rfl
       rows := fun n => by
         fin_cases n
-        · rw [row_eq, if_pos (show (1 : ℝ) = 1 from rfl)]; omega
-        · rw [row_eq]
+        · exact (h0 0 rfl).le.trans zero_le_one
+        · show row (V g c).tr (V g c).kap 1 ≤ 1
+          rw [row_eq]
           split_ifs
-          · omega
-          · show row _ _ 0 + 1 ≤ 1
-            rw [row_eq, if_pos (show (1 : ℝ) = 1 from rfl)]
-        · rw [row_eq, if_pos (show (1 : ℝ) = 1 from rfl)]; omega
+          · exact zero_le_one
+          · show row (V g c).tr (V g c).kap 0 + 1 ≤ 1
+            rw [h0 0 rfl]
+        · exact (h0 2 rfl).le.trans zero_le_one
       pr_pos := fun _ => one_pos
       pr_sum := fun n hn => by
         show ∑ _c ∈ univ.filter (fun k => line.par k = some n), (1 : ℝ) = 1
         have : (univ.filter fun k => line.par k = some n).card = 1 := by
-          obtain ⟨k, hk⟩ := hn
-          have hk : line.par k = some n := hk
-          revert hk; revert k n; decide
+          have h1 : ∀ n, (∃ k, line.par k = some n) →
+              (univ.filter fun k => line.par k = some n).card = 1 := by decide
+          exact h1 n hn
         rw [sum_const, this]; simp }
   have hgo := fun g hg => h (Fin 3) (V g c) rfl rfl (hok g hg)
   -- the floor on capacity is small

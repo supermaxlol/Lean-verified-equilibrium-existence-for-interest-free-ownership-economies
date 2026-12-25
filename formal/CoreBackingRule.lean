@@ -199,8 +199,8 @@ theorem wears_out [Fintype St] {W : VInf St I κ J} (b : VoteBase W.toVData lbar
     z n 0 ≤ (1 - W.P.δ) ^ row (itree St) W.kap n * max M W.P.K0 := by
   classical
   have hd : 0 ≤ 1 - W.P.δ := by linarith [b.δ_lt_one]
-  have hz : W.kap n = 0 → z n 0 ≤ (1 - W.P.δ)
-      * ∑ j, ain (W.house c) j (a j) n := fun h => by
+  have hz : ∀ n, W.kap n = 0 → z n 0 ≤ (1 - W.P.δ)
+      * ∑ j, ain (W.house c) j (a j) n := fun n h => by
     rw [hA.clear n, mul_sum]
     exact sum_le_sum fun j _ => (hA.limits j n).2 h
   have hx : ∑ j, W.x0 j * W.P.K0 = W.P.K0 := by rw [← sum_mul, b.x0_sum, one_mul]
@@ -212,11 +212,14 @@ theorem wears_out [Fintype St] {W : VInf St I κ J} (b : VoteBase W.toVData lbar
     · have h2 : ∑ j, ain (W.house c) j (a j) n = W.P.K0 := by
         rw [← hx]
         refine sum_congr rfl fun j _ => ?_
-        show (match (itree St).par n with | none => W.x0 j * W.P.K0 | some m => a j m) = _
-        rw [hn]
+        unfold ain
+        split
+        · rfl
+        · rename_i m hm
+          exact absurd ((show (itree St).par n = some m from hm).symm.trans hn) (by simp)
       have h3 : rowBefore (itree St) W.kap n = 0 := by unfold rowBefore; rw [hn]
       rw [h3, zero_add, pow_one]
-      refine (hz ((hk n).resolve_right h1)).trans ?_
+      refine (hz n ((hk n).resolve_right h1)).trans ?_
       rw [h2]
       exact mul_le_mul_of_nonneg_left (le_max_right _ _) hd
   · rw [row_eq]
@@ -225,10 +228,14 @@ theorem wears_out [Fintype St] {W : VInf St I κ J} (b : VoteBase W.toVData lbar
     · have h2 : ∑ j, ain (W.house c) j (a j) n = z i 0 := by
         rw [hA.clear i]
         refine sum_congr rfl fun j _ => ?_
-        show (match (itree St).par n with | none => W.x0 j * W.P.K0 | some m => a j m) = _
-        rw [hn]
+        unfold ain
+        split
+        · rename_i hm
+          exact absurd (hn.symm.trans (show (itree St).par n = none from hm)) (by simp)
+        · rename_i m hm
+          rw [Option.some.inj (hn.symm.trans (show (itree St).par n = some m from hm))]
       have h3 : rowBefore (itree St) W.kap n = row (itree St) W.kap i := by unfold rowBefore; rw [hn]
-      refine (hz ((hk n).resolve_right h1)).trans ?_
+      refine (hz n ((hk n).resolve_right h1)).trans ?_
       rw [h2, h3, pow_succ', mul_assoc]
       exact mul_le_mul_of_nonneg_left ih hd
 
@@ -306,8 +313,8 @@ theorem low_standard [Fintype St] [DecidableEq St] [Nonempty St] [Nonempty I] (b
       · exact (h3 _).1
   show (if (named R loss (ihl n)).isSome then (1 : ℝ) else 0) = 1 ↔ _
   split_ifs with h
-  · exact iff_of_true rfl ⟨rfl, hY⟩
-  · exact iff_of_false zero_ne_one fun h' => absurd h'.1 (by simp)
+  · exact iff_of_true rfl ⟨h, hY⟩
+  · exact iff_of_false zero_ne_one fun h' => h h'.1
 
 end Loop
 
@@ -319,7 +326,7 @@ variable {St : Type u}
 
 /-- **One strike.** The kinds are in order of preference. The rule names the first that is still in, and
 strikes it off for good when its loss passes `tol`. -/
-def oneStrike (N : ℕ) (tol : ℝ) : BackRule ℕ (Fin N) where
+noncomputable def oneStrike (N : ℕ) (tol : ℝ) : BackRule ℕ (Fin N) where
   start := 0
   names := fun i => if h : i < N then some ⟨i, h⟩ else none
   revise := fun i e => open Classical in
@@ -328,7 +335,7 @@ def oneStrike (N : ℕ) (tol : ℝ) : BackRule ℕ (Fin N) where
     | some (_, l) => if tol < l then i + 1 else i
 
 /-- **One strike, but never the last.** As `oneStrike`, and the last kind of `N + 1` stays in. -/
-def keepLast (N : ℕ) (tol : ℝ) : BackRule ℕ (Fin (N + 1)) where
+noncomputable def keepLast (N : ℕ) (tol : ℝ) : BackRule ℕ (Fin (N + 1)) where
   start := 0
   names := fun i => some ⟨min i N, by omega⟩
   revise := fun i e => open Classical in
@@ -341,6 +348,30 @@ def eachInTurn (N : ℕ) : BackRule ℕ (Fin (N + 1)) where
   start := 0
   names := fun i => some ⟨i % (N + 1), Nat.mod_lt _ N.succ_pos⟩
   revise := fun i _ => i + 1
+
+/-- A bad loss strikes the kind off. -/
+theorem struck {N : ℕ} {tol : ℝ} {loss : Fin N → List St → ℝ} {q : ℕ} (hq : q < N) {h : List St}
+    (hs : tol < loss ⟨q, hq⟩ h) :
+    (oneStrike N tol).revise q (seen (oneStrike N tol) loss q h) = q + 1 := by
+  have h1 : (oneStrike N tol).names q = some ⟨q, hq⟩ := dite_eq_left hq
+  unfold seen
+  rw [h1]
+  exact ite_eq_left hs
+
+/-- No kind comes back. -/
+theorem never_back (N : ℕ) (tol : ℝ) (q : ℕ) (e : Option (Fin N × ℝ)) :
+    q ≤ (oneStrike N tol).revise q e := by
+  rcases e with _ | ⟨k, l⟩
+  · exact le_rfl
+  · show q ≤ if tol < l then q + 1 else q
+    split_ifs <;> omega
+
+theorem never_back' (N : ℕ) (tol : ℝ) (q : ℕ) (e : Option (Fin (N + 1) × ℝ)) :
+    q ≤ (keepLast N tol).revise q e := by
+  rcases e with _ | ⟨k, l⟩
+  · exact le_rfl
+  · show q ≤ if tol < l then q + 1 else q
+    split_ifs <;> omega
 
 /-- The node of a history. -/
 def nodeOf : List St → IHist St
@@ -359,7 +390,8 @@ variable {I κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J] {
 theorem never_shut {Q Kd : Type*} {R : BackRule Q Kd} (hR : ∀ q, (R.names q).isSome)
     (loss : Kd → List St → ℝ) (n : IHist St) :
     row (itree St) (underRule R loss dues P D).kap n ≤ 0 := by
-  rw [row_eq, if_pos (if_pos (hR _))]
+  have h : (underRule R loss dues P D).kap n = 1 := ite_eq_left (hR _)
+  rw [row_eq, ite_eq_left h]
 
 /-- **NEGATIVE: one strike and out (PROVED).** There are finitely many kinds, and whatever has happened, any kind
 may show a bad loss at the next date. Then there is no equilibrium with capital in a band above zero:
@@ -392,11 +424,7 @@ theorem one_strike_NEGATIVE [Fintype St] [DecidableEq St] [Nonempty St] [Nonempt
           show (oneStrike N tol).revise (ruleAt (oneStrike N tol) loss (s :: h))
             (seen (oneStrike N tol) loss (ruleAt (oneStrike N tol) loss (s :: h)) (s :: h)) = _
           rw [h1]
-          unfold seen oneStrike
-          simp only
-          rw [dif_pos (show ruleAt _ loss (s1 :: h) < N from hq)]
-          simp only [Option.map_some]
-          exact if_pos hs
+          exact struck hq hs
         rw [h2]; omega
       · exact ⟨s1 :: h, by simp, by omega⟩
   obtain ⟨h, hne, hN⟩ := key N
@@ -407,14 +435,7 @@ theorem one_strike_NEGATIVE [Fintype St] [DecidableEq St] [Nonempty St] [Nonempt
     induction i with
     | zero => exact hN
     | succ i ih =>
-      show N ≤ (oneStrike N tol).revise (ruleAt (oneStrike N tol) loss (List.replicate i s0 ++ h)) _
-      unfold oneStrike
-      simp only
-      split
-      · exact ih
-      · split_ifs
-        · exact ih.trans (Nat.le_succ _)
-        · exact ih
+      exact ih.trans (never_back N tol _ _)
   have hrow : ∀ i, i ≤ row (itree St) (underRule (oneStrike N tol) loss dues P D).kap
       (nodeOf (List.replicate i s0 ++ h)) := by
     intro i
@@ -423,12 +444,12 @@ theorem one_strike_NEGATIVE [Fintype St] [DecidableEq St] [Nonempty St] [Nonempt
     | succ i ih =>
       have h1 : named (oneStrike N tol) loss (ihl (nodeOf (List.replicate (i + 1) s0 ++ h))) = none := by
         rw [ihl_nodeOf]
-        exact dif_neg (not_lt.2 (hout (i + 1)))
+        exact dite_eq_right (not_lt.2 (hout (i + 1)))
       have h2 : (underRule (oneStrike N tol) loss dues P D).kap (nodeOf (List.replicate (i + 1) s0 ++ h))
           = 0 := by
         show (if _ then (1 : ℝ) else 0) = 0
         rw [h1]; rfl
-      rw [row_eq, h2, if_neg zero_ne_one]
+      rw [row_eq, h2, ite_eq_right zero_ne_one]
       refine Nat.succ_le_succ (ih.trans (le_of_eq ?_))
       unfold rowBefore
       rw [show (itree St).par (nodeOf (List.replicate (i + 1) s0 ++ h))
@@ -449,17 +470,9 @@ theorem lock_out {tol : ℝ} {loss : Fin 2 → List St → ℝ} {h : List St}
         (seen (keepLast 1 tol) loss (ruleAt (keepLast 1 tol) loss h) h)
       rw [hq]
       show 1 ≤ (if tol < loss 0 h then 0 + 1 else 0)
-      rw [if_pos hbad]
+      rw [ite_eq_left hbad]
     | cons s' g ih =>
-      show 1 ≤ (keepLast 1 tol).revise (ruleAt (keepLast 1 tol) loss (g ++ s :: h)) _
-      refine ih.trans ?_
-      unfold keepLast
-      simp only
-      split
-      · exact le_rfl
-      · split_ifs
-        · exact Nat.le_succ _
-        · exact le_rfl
+      exact ih.trans (never_back' 1 tol _ _)
   unfold named keepLast
   simp only
   congr 1
@@ -515,13 +528,13 @@ theorem backing_witness :
     (backing_iff yearF_base (fun j => .inl (hℓ j)) (hroom _) h1 h2).2 ⟨0, never_shut (fun _ => rfl) _⟩⟩
   · have h3 : ruleAt (keepLast 1 (1 / 100)) twoLosses [true] = 0 := by
       show (if (1 / 100 : ℝ) < twoLosses 0 [] then 0 + 1 else 0) = 0
-      rw [if_neg (by norm_num [twoLosses])]
+      rw [ite_eq_right (by norm_num [twoLosses])]
     have h4 := lock_out (tol := 1 / 100) (loss := twoLosses) h3 (by norm_num [twoLosses]) g s
     unfold lost
     rw [h4]
     norm_num [twoLosses]
   · unfold twoLosses
-    rw [if_pos rfl, if_neg]
+    rw [ite_eq_left rfl, ite_eq_right]
     intro h
     have := congrArg List.length h
     simp at this
@@ -537,6 +550,9 @@ end CoreBackingRule
 #print axioms CoreBackingRule.wears_out
 #print axioms CoreBackingRule.backing_iff
 #print axioms CoreBackingRule.low_standard
+#print axioms CoreBackingRule.struck
+#print axioms CoreBackingRule.never_back
+#print axioms CoreBackingRule.never_back'
 #print axioms CoreBackingRule.ihl_nodeOf
 #print axioms CoreBackingRule.never_shut
 #print axioms CoreBackingRule.one_strike_NEGATIVE

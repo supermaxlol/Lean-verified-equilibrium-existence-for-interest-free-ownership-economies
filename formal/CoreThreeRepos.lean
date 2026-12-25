@@ -220,7 +220,8 @@ theorem path_first (g : IHist St → LoopState I → Choice I L) (ω : ℕ → S
   induction t with
   | zero => rfl
   | succ t ih =>
-    show ich (path _ _ t).1 (ω (path _ _ t).1.1) = _
+    show ich (path (formulaOf D u e x0 g ω) (nodeAt ω 0, s) t).1
+      (ω (path (formulaOf D u e x0 g ω) (nodeAt ω 0, s) t).1.1) = _
     rw [ih]; exact ich_nodeAt ω t
 
 /-- **The vote equilibrium is the formula, and it stays in the kernel (PROVED).** From every start that can
@@ -256,9 +257,10 @@ theorem core_is_the_formula [Fintype St] [DecidableEq St] [Nonempty St] [Nonempt
       have h0 : nodeAt ω 0 = first := by unfold nodeAt first; congr 1; funext i; exact i.elim0
       rw [h0, h2]; rfl
     | succ t ih =>
-      show next D u e x0 (path _ _ t).2 (choiceAtN _ e x0 s.inst f hf z a (path _ _ t).1)
-        (ω (path _ _ t).1.1) = _
-      rw [ih, path_first, ← ich_nodeAt]
+      have h4 := path_first (D := D) (u := u) (e := e) (x0 := x0) (fun n _ => choiceAtN
+        ((fromStart e x0 s.inst f P (atStart D s) u).full cT) e x0 s.inst f hf z a n) ω s t
+      show next D u e x0 _ (choiceAtN _ e x0 s.inst f hf z a _) (ω _) = _
+      rw [ih, h4, ← ich_nodeAt]
       exact (h3 _).2 _
   exact ⟨key t, by rw [key t]; exact kern_sub_kernelR (core_reads m) (h3 _).1⟩
 
