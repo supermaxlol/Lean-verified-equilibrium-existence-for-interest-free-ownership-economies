@@ -85,7 +85,8 @@ interest 10 by 1, so the debt passes 1000, applying the headline. -/
 theorem fixed_rate_witness {R : ℕ → ℝ}
     (hR : ∀ t, R (t + 1) = (1 + 1 / 10) * R t - 9) (h0 : R 0 = 100) :
     ∃ t, 1000 < R t := by
-  refine fixed_rate_NEGATIVE (p := fun _ => 9) (by norm_num) (by norm_num)
+  refine fixed_rate_NEGATIVE (R := R) (p := fun _ => 9) (r := 1 / 10)
+    (m := 1) (by norm_num) (by norm_num)
     hR (fun t => ?_) 1000
   rw [h0]; norm_num
 
