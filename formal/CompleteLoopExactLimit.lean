@@ -76,7 +76,7 @@ theorem exact_quota_limit_iff (n : ℕ) (q : ℝ) :
   · intro hq v
     have hx : ∀ i : Fin (n + 2), 0 ≤ 1 / ((n : ℝ) + 2) := fun _ => by positivity
     have hcard : (Fintype.card (Fin (n + 2)) : ℝ) = (n : ℝ) + 2 := by
-      simp; ring
+      simp
     exact some_stands hx (R := fun _ => VotingRulesOnMenu.supermajorityRule q)
       (fun _ _ => rfl) (fun _ => by rw [hcard]; exact hq) v
 
@@ -98,9 +98,18 @@ theorem exact_quota_witness :
           (fun _ => 1 / ((1 : ℝ) + 2)) v m' m) ∧
     ∃ v : Fin 3 → Fin 3 → ℝ, ∀ k,
       BeatsBy (VotingRulesOnMenu.supermajorityRule (1 / 2))
-        (fun _ => 1 / ((1 : ℝ) + 2)) v (k + 1) k :=
-  ⟨(exact_quota_limit_iff 1 (2 / 3)).2 (by norm_num),
-    exact_quota_NEGATIVE 1 (by norm_num)⟩
+        (fun _ => 1 / ((1 : ℝ) + 2)) v (k + 1) k := by
+  show (∀ v : Fin (1 + 2) → Fin (1 + 2) → ℝ,
+        ∃ m, ∀ m', ¬ BeatsBy (VotingRulesOnMenu.supermajorityRule (2 / 3))
+          (fun _ => 1 / ((1 : ℝ) + 2)) v m' m) ∧
+    ∃ v : Fin (1 + 2) → Fin (1 + 2) → ℝ, ∀ k,
+      BeatsBy (VotingRulesOnMenu.supermajorityRule (1 / 2))
+        (fun _ => 1 / ((1 : ℝ) + 2)) v (k + 1) k
+  refine ⟨?_, ?_⟩
+  · exact (exact_quota_limit_iff 1 (2 / 3)).2
+      (by norm_num : (1 : ℝ) - 1 / ((1 : ℝ) + 2) ≤ 2 / 3)
+  · exact exact_quota_NEGATIVE 1
+      (by norm_num : (1 : ℝ) / 2 < 1 - 1 / ((1 : ℝ) + 2))
 
 /-! ## Reading 2: the exact debt limit along one pattern -/
 
