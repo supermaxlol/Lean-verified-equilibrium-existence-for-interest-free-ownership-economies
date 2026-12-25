@@ -60,7 +60,7 @@ open DatedJointExistence EndogenousLoopClosure CompleteLoopProduction
 
 universe u
 
-variable {Nd I κ J : Type*} [Fintype I] [Fintype κ] [Fintype J]
+variable {Nd I κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J]
 
 /-- **A household out of proportion at the first node (PROVED).** Its claims
 brought into a first node are not its part of labour times first capital.
@@ -88,7 +88,7 @@ theorem closed_node_one_sided {E : TreeEcon Nd I} {j : I} {a p : Nd → ℝ} {n 
     unfold ain
     rcases hm : E.tr.par n with _ | m
     · rfl
-    · rw [hout m (hn m hm)]
+    · exact hout m (hn m hm)
   have h1 := (hp n).2 hκ
   rw [e, ← ha] at h1
   exact h1
