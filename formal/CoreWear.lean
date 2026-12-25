@@ -38,6 +38,8 @@ stock. So each stock has its own rate of wear, which moves with how hard it is w
 - The part of wear that comes with age is one rate for all stocks. Unlike rates of that
   part move the best split of capital with the amount of capital, and they stop the core
   (`CoreSectors.unlike_wear_NEGATIVE`). OPEN.
+- The theorem asks only that each use-wear rate `ν g` is below one. It does not ask
+  that `ν g` is zero or more, so a negative rate is not ruled out by the statement.
 - A stock is mended with its own sector's good, by a fixed part of what the sector makes.
 - Wear is known when use is. No shock wears one stock alone.
 - The rest is as in `CoreSectors`.
