@@ -138,7 +138,7 @@ theorem witness_land_bottleneck_rent :
     intro j hj
     show (if (0 : Fin 5) = 0 then (2 : ℝ) else 10) <
       if j = 0 then (2 : ℝ) else 10
-    rw [if_pos rfl, if_neg hj]
+    rw [ite_eq_left rfl, ite_eq_right hj]
     norm_num
   have hE := GridCapacityInvestment.exists_equilibrium
     (ι := Fin 5) (X := fun k : Fin 5 => if k = 0 then (2 : ℝ) else 10)
@@ -147,11 +147,10 @@ theorem witness_land_bottleneck_rent :
   have hp : (20 : ℝ) /
       (fun k : Fin 5 => if k = 0 then (2 : ℝ) else 10) 0 = 10 := by
     show (20 : ℝ) / (if (0 : Fin 5) = 0 then (2 : ℝ) else 10) = 10
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     norm_num
-  have hQ : (fun k : Fin 5 => if k = 0 then (2 : ℝ) else 10) 0 = 2 := by
-    show (if (0 : Fin 5) = 0 then (2 : ℝ) else 10) = 2
-    rw [if_pos rfl]
+  have hQ : (if (0 : Fin 5) = 0 then (2 : ℝ) else 10) = 2 := by
+    rw [ite_eq_left rfl]
   rw [hp, hQ] at hE
   exact hE
 
