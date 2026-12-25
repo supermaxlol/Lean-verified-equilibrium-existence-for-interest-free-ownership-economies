@@ -52,7 +52,8 @@ falls on claims.
   and not rebuilt is **OPEN**. It needs wear that differs by node inside the core.
 - Everybody holds the stocks in the same parts. Whoever wants to hold only one stock, and
   bear its shocks alone for a better price, is not here. That needs a price for claims
-  on one stock against another. **OPEN**.
+  on one stock against another. `CorePartPrices` has it for people alike in proportion, where nobody
+  trades in the end. For people who differ it is **OPEN**.
 - One vote sets the split of the institution's levy and of the damage together.
 - Wear with age is one rate for all stocks, as in `CoreSectors`.
 -/
