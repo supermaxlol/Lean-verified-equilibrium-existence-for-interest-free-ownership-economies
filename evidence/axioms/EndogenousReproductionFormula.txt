@@ -1,0 +1,138 @@
+'EndogenousReproduction.EconomicState' does not depend on any axioms
+'EndogenousReproduction.System' does not depend on any axioms
+'EndogenousReproduction.step' does not depend on any axioms
+'EndogenousReproduction.path' does not depend on any axioms
+'EndogenousReproduction.path_zero' does not depend on any axioms
+'EndogenousReproduction.path_succ' does not depend on any axioms
+'EndogenousReproduction.path_step_succ' does not depend on any axioms
+'EndogenousReproduction.path_add' depends on axioms: [propext, Quot.sound]
+'EndogenousReproduction.Viability' does not depend on any axioms
+'EndogenousReproduction.vstar' does not depend on any axioms
+'EndogenousReproduction.pre' does not depend on any axioms
+'EndogenousReproduction.viabilityIter' does not depend on any axioms
+'EndogenousReproduction.kernel' does not depend on any axioms
+'EndogenousReproduction.kernel_subset_vstar' does not depend on any axioms
+'EndogenousReproduction.kernel_invariant' does not depend on any axioms
+'EndogenousReproduction.kernel_iff' does not depend on any axioms
+'EndogenousReproduction.kernel_greatest' does not depend on any axioms
+'EndogenousReproduction.kernel_path_kernel' does not depend on any axioms
+'EndogenousReproduction.kernel_path_vstar' does not depend on any axioms
+'EndogenousReproduction.HasBuffer' does not depend on any axioms
+'EndogenousReproduction.hasBuffer_zero' does not depend on any axioms
+'EndogenousReproduction.hasBuffer_mono' does not depend on any axioms
+'EndogenousReproduction.BufferedKernel' does not depend on any axioms
+'EndogenousReproduction.bufferedKernel_kernel' does not depend on any axioms
+'EndogenousReproduction.upstream_choosing_transition' does not depend on any axioms
+'EndogenousReproduction.downstream_irrelevant_if_transition_ignores_action' does not depend on any axioms
+'EndogenousReproduction.Meaning' does not depend on any axioms
+'EndogenousReproduction.meaning_relational' does not depend on any axioms
+'EndogenousReproduction.CapitalAccount' does not depend on any axioms
+'EndogenousReproduction.ExampleState' does not depend on any axioms
+'EndogenousReproduction.exampleEconomy' does not depend on any axioms
+'EndogenousReproduction.exampleTransition' does not depend on any axioms
+'EndogenousReproduction.exampleSystem' does not depend on any axioms
+'EndogenousReproduction.same_initial_capital' does not depend on any axioms
+'EndogenousReproduction.different_recognition' does not depend on any axioms
+'EndogenousReproduction.maintained_capital' does not depend on any axioms
+'EndogenousReproduction.decaying_capital' depends on axioms: [propext]
+'EndogenousReproduction.economies_diverge' depends on axioms: [propext]
+'EndogenousReproduction.negativeSystem' does not depend on any axioms
+'EndogenousReproduction.negativeViability' does not depend on any axioms
+'EndogenousReproduction.negative_whole_domain_closure_false' depends on axioms: [propext]
+'EndogenousReproduction.negative_vstar_not_subset_kernel' depends on axioms: [propext]
+'EndogenousReproduction.witnessSystem' does not depend on any axioms
+'EndogenousReproduction.witnessViability' does not depend on any axioms
+'EndogenousReproduction.witness_package' does not depend on any axioms
+'EndogenousReproduction.CorrSystem' does not depend on any axioms
+'EndogenousReproduction.robustPre' does not depend on any axioms
+'EndogenousReproduction.viabilityIterR' does not depend on any axioms
+'EndogenousReproduction.kernelR' does not depend on any axioms
+'EndogenousReproduction.kernelR_subset_vstar' does not depend on any axioms
+'EndogenousReproduction.kernelR_greatest' does not depend on any axioms
+'EndogenousReproduction.kernelR_finite_robust' does not depend on any axioms
+'EndogenousReproduction.embedSystem' does not depend on any axioms
+'EndogenousReproduction.embed_viabilityIter' does not depend on any axioms
+'EndogenousReproduction.embed_kernel_iff' does not depend on any axioms
+'EndogenousReproduction.BundleRight' does not depend on any axioms
+'EndogenousReproduction.RightsBundle' does not depend on any axioms
+'EndogenousReproduction.BundleConsistent' does not depend on any axioms
+'EndogenousReproduction.bundleConsistent_of_subset' does not depend on any axioms
+'EndogenousReproduction.fullBundle_consistent' does not depend on any axioms
+'EndogenousReproduction.supplierPayment' does not depend on any axioms
+'EndogenousReproduction.supplierCost' does not depend on any axioms
+'EndogenousReproduction.supplierMaintains' does not depend on any axioms
+'EndogenousReproduction.supplierAction' does not depend on any axioms
+'EndogenousReproduction.supplierMaintains_iff_recognised' depends on axioms: [propext]
+'EndogenousReproduction.supplierAction_eq_true_iff' depends on axioms: [propext]
+'EndogenousReproduction.derivedTransition' does not depend on any axioms
+'EndogenousReproduction.derivedSystem' does not depend on any axioms
+'EndogenousReproduction.derived_maintained_capital' depends on axioms: [propext]
+'EndogenousReproduction.derived_decaying_capital' depends on axioms: [propext]
+'EndogenousReproduction.derived_economies_diverge' depends on axioms: [propext]
+'EndogenousReproduction.produceStep' does not depend on any axioms
+'EndogenousReproduction.recogniseStep' does not depend on any axioms
+'EndogenousReproduction.settleStep' does not depend on any axioms
+'EndogenousReproduction.ruleUpdate' does not depend on any axioms
+'EndogenousReproduction.ruleUpdate_keeps_true' does not depend on any axioms
+'EndogenousReproduction.ruleUpdate_adopts_recognised' depends on axioms: [propext]
+'EndogenousReproduction.escTransition' does not depend on any axioms
+'EndogenousReproduction.escSystem' does not depend on any axioms
+'EndogenousReproduction.escTransition_claims' does not depend on any axioms
+'EndogenousReproduction.esc_claims' depends on axioms: [propext, Quot.sound]
+'EndogenousReproduction.escViability' does not depend on any axioms
+'EndogenousReproduction.escInvariant' does not depend on any axioms
+'EndogenousReproduction.esc_recognised_kernel' depends on axioms: [propext]
+'EndogenousReproduction.corrNegative' does not depend on any axioms
+'EndogenousReproduction.corr_negative_not_kernel' depends on axioms: [propext]
+'EndogenousReproduction.corrWitness' does not depend on any axioms
+'EndogenousReproduction.trivialViability' does not depend on any axioms
+'EndogenousReproduction.corrWitness_kernel' does not depend on any axioms
+'EndogenousReproduction.Actor' does not depend on any axioms
+'EndogenousReproduction.JointAction' does not depend on any axioms
+'EndogenousReproduction.JointState' does not depend on any axioms
+'EndogenousReproduction.maintenanceCost' does not depend on any axioms
+'EndogenousReproduction.worstMaintenance' does not depend on any axioms
+'EndogenousReproduction.enforcementCost' does not depend on any axioms
+'EndogenousReproduction.maintenanceCost_le_worst' depends on axioms: [propext, Quot.sound]
+'EndogenousReproduction.actorConstraint' does not depend on any axioms
+'EndogenousReproduction.jointGamma' does not depend on any axioms
+'EndogenousReproduction.produceStage' does not depend on any axioms
+'EndogenousReproduction.recogniseStage' does not depend on any axioms
+'EndogenousReproduction.rightsStage' does not depend on any axioms
+'EndogenousReproduction.financeStage' does not depend on any axioms
+'EndogenousReproduction.settleStage' does not depend on any axioms
+'EndogenousReproduction.jointTransition' does not depend on any axioms
+'EndogenousReproduction.jointSystem' does not depend on any axioms
+'EndogenousReproduction.jointWitnessAction' does not depend on any axioms
+'EndogenousReproduction.jointGamma_nonempty' depends on axioms: [propext, Quot.sound]
+'EndogenousReproduction.idleAction' does not depend on any axioms
+'EndogenousReproduction.maintainingAction' does not depend on any axioms
+'EndogenousReproduction.jointGamma_idle' depends on axioms: [propext]
+'EndogenousReproduction.joint_maintaining_iff' depends on axioms: [propext, Quot.sound]
+'EndogenousReproduction.joint_settlement_exact' depends on axioms: [propext, Quot.sound]
+'EndogenousReproduction.joint_participation' depends on axioms: [propext]
+'EndogenousReproduction.joint_rules_persist' depends on axioms: [propext]
+'EndogenousReproduction.joint_rules_adopt' depends on axioms: [propext]
+'EndogenousReproduction.joint_claims_accumulate' depends on axioms: [propext]
+'EndogenousReproduction.joint_unmaintained_decays' depends on axioms: [propext]
+'EndogenousReproduction.jointViability' does not depend on any axioms
+'EndogenousReproduction.jointInvariant' does not depend on any axioms
+'EndogenousReproduction.jointInvariant_vstar' depends on axioms: [propext, Quot.sound]
+'EndogenousReproduction.jointInvariant_robustPre' depends on axioms: [propext, Quot.sound]
+'EndogenousReproduction.joint_two_owner_kernel' depends on axioms: [propext, Quot.sound]
+'EndogenousReproduction.twoOwnerState' does not depend on any axioms
+'EndogenousReproduction.twoOwnerState_kernel' depends on axioms: [propext, Quot.sound]
+'EndogenousReproduction.boundaryState' does not depend on any axioms
+'EndogenousReproduction.joint_boundary_not_kernel' depends on axioms: [propext, Quot.sound]
+'EndogenousReproduction.joint_single_owner_not_vstar' depends on axioms: [propext, Quot.sound]
+'EndogenousReproduction.ownerBundle' does not depend on any axioms
+'EndogenousReproduction.ownerBundle_consistent' does not depend on any axioms
+'EndogenousReproduction.ownerBundle_two_withdraw' does not depend on any axioms
+'EndogenousReproduction.OwrvSystem' does not depend on any axioms
+'EndogenousReproduction.OwrvRecursive' does not depend on any axioms
+'EndogenousReproduction.ofCorr' does not depend on any axioms
+'EndogenousReproduction.owrvRecursive_subset_kernelR' does not depend on any axioms
+'EndogenousReproduction.joint_invariant_recursive' depends on axioms: [propext, Quot.sound]
+'EndogenousReproduction.joint_two_owner_kernel_via_owrv' depends on axioms: [propext, Quot.sound]
+'EndogenousReproduction.kernelR_unfold_sufficient' does not depend on any axioms
+'EndogenousReproduction.kernelR_unfold_of_unique' does not depend on any axioms

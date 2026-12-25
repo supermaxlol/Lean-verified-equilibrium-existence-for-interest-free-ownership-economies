@@ -1,0 +1,12 @@
+'CoreThreeRepos.safe_of_iter' does not depend on any axioms
+'CoreThreeRepos.iter_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreThreeRepos.kernelR_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreThreeRepos.kern_sub_kernelR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreThreeRepos.pick_reads' does not depend on any axioms
+'CoreThreeRepos.kernels_differ_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreThreeRepos.core_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreThreeRepos.three_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreThreeRepos.ich_nodeAt' depends on axioms: [propext, Quot.sound]
+'CoreThreeRepos.path_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreThreeRepos.core_is_the_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreThreeRepos.state_rule_lasts' depends on axioms: [propext, Classical.choice, Quot.sound]

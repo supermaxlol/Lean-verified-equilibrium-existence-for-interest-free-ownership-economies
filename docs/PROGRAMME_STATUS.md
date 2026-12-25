@@ -2,7 +2,7 @@
 
 As of 25 December 2026. Release v2.37 (stages up to 2040 and the complete core) has
 2,024 Lean modules and 21,811 audited declarations. Main has gone on since: the retained
-manifest holds 2,053 modules and 22,124 audited declarations. Capstones
+manifest holds 2,058 modules and 22,336 audited declarations. Capstones
 remain PARTIAL and residual counts remain 0 closed-conditional, 2 NEGATIVE-bounded,
 10 PARTIAL survivors. Every audited declaration uses only the
 three standard axioms. The summary directly below was first written for v2.30 and is
@@ -92,6 +92,25 @@ last date. One of them joins named stocks, growth and families. The rest stand a
   in the economy at that date (`CoreByPlace.no_work_yet_NEGATIVE`), but can join later with work.
 - **A lot on the split** (`CompleteLoopLot`): under unanimity, a draw made once before the first date can pick the
   split of the levy, with the same bounds for every draw.
+
+Which starts last, what counts as good backing, and one link to two other repositories, also after v2.37. Four files read from the core. A fifth is a word for word copy from
+the formula repository, and 138 of the audited declarations on main are its own, small examples among them.
+
+- **Which starts can last** (`CoreStartsThatLast.lasts_iff`): an exact test on the first claims, capital, compute capacity, money and costs. From a
+  start that passes, the loop can go on for ever whatever comes from a given list of shocks. From one that fails, nobody can rescue it (`no_rescue`). How
+  large the first capital is does not matter, as long as there is some. What decides is that everybody has work or claims, and that the levy can pay
+  the institution. From every start that passes there is also a vote equilibrium that lasts, when owners who never work are
+  impatient enough.
+- **One link between three repositories** (`CoreThreeRepos.three_agree`): the core, the viability library and the formula
+  `S(t+1) = T(S(t), Γ(S(t)))` agree on which starts last, and the core's vote equilibrium is such a path. The two kernels are not one by
+  definition (`kernels_differ_NEGATIVE`). Whether an equilibrium exists whose decisions read only the state of the loop is **OPEN**.
+- **A rule on what counts as good backing** (`CoreBackingRule.backing_iff`): the rule names the capital that new claims may be issued against, reads
+  what it loses, and is revised. With room for the losses, the loop lasts in a band above zero exactly when the dates in a row with nothing
+  recognised have a bound. A rule that strikes a kind off for good after one bad loss breaks it (`one_strike_NEGATIVE`). What a rule stops
+  financing it never sees again (`lock_out`). The losses are given, and the rule is not voted on.
+- **A rule that reads output can leave no equilibrium** (`CoreSharpRule.sharp_rule_NEGATIVE`): whoever expects to be shut out tomorrow saves more
+  today, so the rule is wrong either way. The example has three dates and starts far below a steady state. A low enough standard is safe. A gate that
+  opens in part or by chance is **OPEN**.
 
 Rules that people choose, and who ends up owning, also after v2.37. Fourteen files
 read from the core with no last date. Each has its limits in its header.
@@ -193,7 +212,7 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** Main has 2,053 Lean modules and 22,124 audited results, each resting
+- **Scale.** Main has 2,058 Lean modules and 22,336 audited results, each resting
   only on the three standard axioms of mathematics. To our knowledge this is one of the
   largest machine-checked bodies of economic theory. Anyone can rebuild it from source.
 - **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always
