@@ -2,7 +2,7 @@
 
 As of 25 December 2026. Release v2.37 (stages up to 2040 and the complete core) has
 2,024 Lean modules and 21,811 audited declarations. Main has gone on since: the retained
-manifest holds 2,031 modules and 21,866 audited declarations. Capstones
+manifest holds 2,032 modules and 21,873 audited declarations. Capstones
 remain PARTIAL and residual counts remain 0 closed-conditional, 2 NEGATIVE-bounded,
 10 PARTIAL survivors. Every audited declaration uses only the
 three standard axioms. The summary directly below was first written for v2.30 and is
@@ -43,8 +43,8 @@ Added in v2.37:
   `docs/OLDER_GAPS.csv` lists all 411 gaps: 69 settled, 178 in part with what is missing, 11 joined by later
   stages, 152 that need data, law or a judgement, and one open.
 
-Added after v2.37, on main and not yet in a release. Six files read more from the core's equilibrium with no
-last date. Each stands alone: they are not yet joined into one theorem.
+Added after v2.37, on main and not yet in a release. Seven files read more from the core's equilibrium with no
+last date. One of them joins named stocks, growth and families. The rest stand alone.
 
 - **Named stocks of capital** (`CoreSectors.sector_loop`): sectors use each other's goods, each has its own
   stock, every stock has its owners, and each stock moves by its own wear and its own new capital. All stocks
@@ -55,6 +55,9 @@ last date. Each stands alone: they are not yet joined into one theorem.
 - **Births and deaths inside families** (`CoreFamilies.families_loop`): claims pass inside the family at death. People
   born without a family stay **OPEN**. With no heirs, once financing has been closed for one date
   fewer than a life lasts, nobody holds any claim (`CoreShortLives.short_lives_NEGATIVE`).
+- **One economy with all three** (`CoreOneEconomy.one_economy`): one equilibrium with no last date has named
+  stocks, steady growth, and people born and dying in families, who own a named part of every stock. Unlike
+  goods, stocks that wear at different rates and people born without a family are not in it.
 - **A lot on the split** (`CompleteLoopLot`): under unanimity, a draw made once before the first date can pick the
   split of the levy, with the same bounds for every draw.
 
@@ -122,7 +125,7 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** Main has 2,031 Lean modules and 21,866 audited results, each resting
+- **Scale.** Main has 2,032 Lean modules and 21,873 audited results, each resting
   only on the three standard axioms of mathematics. To our knowledge this is one of the
   largest machine-checked bodies of economic theory. Anyone can rebuild it from source.
 - **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always
