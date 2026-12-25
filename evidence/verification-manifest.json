@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 2034,
-  "audited_endpoints": 21894,
+  "module_count": 2035,
+  "audited_endpoints": 21906,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -45144,7 +45144,7 @@
       "stage": "CORE",
       "title": "The core with people who are born and die inside families",
       "source": "formal/CoreFamilies.lean",
-      "source_sha256": "932e5c58c9ca588bd54def6d175e0e0f20c7c67254b0befa2e5fb80d36a76a70",
+      "source_sha256": "af565460b682ed9c1652356d5e4da74298be28d8d77ca72aaaed7880b47b12ed",
       "audit_log": "evidence/axioms/CoreFamilies.txt",
       "audit_log_sha256": "72be3261b5c7e26e6ac018a8eb48bf5a4d60e335250bc34c9c6acfa93129f541",
       "audited_declarations": [
@@ -45222,6 +45222,28 @@
         "CoreWear.one_rate_NEGATIVE",
         "CoreWear.wear_loop",
         "CoreWear.wear_witness"
+      ]
+    },
+    "CoreNewcomers": {
+      "stage": "CORE",
+      "title": "People who join the economy with nothing",
+      "source": "formal/CoreNewcomers.lean",
+      "source_sha256": "f5b65ecdbc43c046bb0473e9d62889d2e00f44da6103aa85c2935caf7ceae2ad",
+      "audit_log": "evidence/axioms/CoreNewcomers.txt",
+      "audit_log_sha256": "1a441fffaa5c7471e600d08fa8ed67d48637abbbe9500ea38ceb4d8577dd7c91",
+      "audited_declarations": [
+        "CoreNewcomers.later_limits",
+        "CoreNewcomers.join_limit",
+        "CoreNewcomers.gain_from",
+        "CoreNewcomers.join_core",
+        "CoreNewcomers.inc_in",
+        "CoreNewcomers.split_in",
+        "CoreNewcomers.invest_in",
+        "CoreNewcomers.joins_equilibrium",
+        "CoreNewcomers.join_books",
+        "CoreNewcomers.born_with_nothing_NEGATIVE",
+        "CoreNewcomers.births_loop",
+        "CoreNewcomers.births_witness"
       ]
     }
   },

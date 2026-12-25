@@ -35,8 +35,7 @@ an inheritance, and it stays in the family.
 ## Limits
 
 - **Everybody is born into a family.** A person who comes with labour, no claims and no
-  family is not covered. The missing step is a labour share that differs by node inside
-  the core's proof.
+  family is not in this file. `CoreNewcomers` has such people, without the families.
 - A family always has a living member, and an heir is always of the same family.
 - The family's part of all labour stays fixed. More people in it means less labour each.
   `CoreGrowth` lets families grow at a steady rate.

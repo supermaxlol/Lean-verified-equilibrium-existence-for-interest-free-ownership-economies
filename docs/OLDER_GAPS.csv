@@ -43,7 +43,7 @@ stage,theorem_file,gap,kind,cause,answered_by,state
 1769,ScopeCapstone1759,3 a continuum of households as a limit,2,Continuum of households,CoreAtTheEdges,PARTLY ANSWERED: a crowd of any finite size is covered. A continuum is not built
 1769,ScopeCapstone1759,4 a bank with interest beside the economy,2,A bank beside the economy,CoreAtTheEdges,PARTLY ANSWERED: a fixed promise is priced at one node. A whole economy with banks is not built
 1769,ScopeCapstone1759,5 foreign interest and capital flows,2,Foreign interest,CoreAtTheEdges,PARTLY ANSWERED: a foreign rate is priced as a fixed promise at one node. Capital flows are not in the core
-1769,ScopeCapstone1759,6 new people against new issue,2,New people,EntrantDilutionRace; CompleteLoopVoteTreeOwners,OPEN
+1769,ScopeCapstone1759,6 new people against new issue,2,New people,EntrantDilutionRace; CompleteLoopVoteTreeOwners; CoreNewcomers,PARTLY ANSWERED: finitely many people may join with work and no claims. They are not joined to steady growth of capital
 1769,ScopeCapstone1759,7 objectives of AI agents,4,Objectives of AI agents,,OUTSIDE PROOF
 1769,ScopeCapstone1759,8 cost of computing an equilibrium,4,Cost of computing an equilibrium,,OUTSIDE PROOF
 1769,ScopeCapstone1759,9 emissions and damage are supplied,2,Emissions and damage,CoreAtTheEdges,"PARTLY ANSWERED: the stock of carbon is bounded from the core's output. The emission rate is data, and damage does not feed back on output"
