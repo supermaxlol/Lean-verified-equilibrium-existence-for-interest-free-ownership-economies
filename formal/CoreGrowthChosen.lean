@@ -188,6 +188,7 @@ theorem slow_breaks_patient {E : Grow I κ J} {j : I} (hσ : 1 < E.D.σ j)
       = (E.D.P.β j * E.w j)⁻¹ := by
     rw [← Real.rpow_mul hβw.le]
     have h2 : (E.D.σ j - 1)⁻¹ * (1 - E.D.σ j) = -1 := by
+      have hne : E.D.σ j - 1 ≠ 0 := (sub_pos.2 hσ).ne'
       field_simp
       ring
     rw [h2, Real.rpow_neg_one]
