@@ -620,5 +620,6 @@ roots = [
   "CoreMargins", "CoreJointTuple", "CoreFirms", "CoreAtTheEdges", "DatedPathNegatives", "PrivateProofNoAssumption", "RoutesUnderOneHand", "AuthorityFromTies", "PowerFromLaw", "AppealThatAnswers", "WhatAViewReveals", "EffectFromDesign", "AccessTrap", "OrganisingAndBargaining", "PriceOfAccess", "RulesOverManyDates", "CheckingAndMoving", "AgendaAndTurnout", "PowerFromCore", "InstitutionStaysIn", "ManyAtATime", "SharedRecoveryKey", "WeighingAndRounding", "PrivateProofsForStages", "CorrectionsSeatsEntry",
   "CompleteLoopConstitution",
   "CompleteLoopDebtOverhang",
+  "CompleteLoopLongShareRisk",
   "CoreReads", "CoreSectors", "CoreGrowth", "CoreGoods", "CoreShortLives", "CoreFamilies", "CompleteLoopLot", "CoreOneEconomy",
 ]
