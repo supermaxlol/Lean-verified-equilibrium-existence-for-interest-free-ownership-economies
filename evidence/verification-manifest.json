@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 2031,
-  "audited_endpoints": 21866,
+  "module_count": 2032,
+  "audited_endpoints": 21873,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -45164,6 +45164,23 @@
         "CompleteLoopLot.lot_split",
         "CompleteLoopLot.lot_endpoints_witness",
         "CompleteLoopLot.lot_outside_NEGATIVE"
+      ]
+    },
+    "CoreOneEconomy": {
+      "stage": "CORE",
+      "title": "One economy: named stocks, steady growth, and people born and dying in families",
+      "source": "formal/CoreOneEconomy.lean",
+      "source_sha256": "752b8a58ecdf7d145669147d62a7c649c6ded87b42d6906915fa21d8d9a91d5e",
+      "audit_log": "evidence/axioms/CoreOneEconomy.txt",
+      "audit_log_sha256": "249a75ad0dea6ec0d4ed2d9bfdb93f04316a2c7a3d903e1a19455033024dc777",
+      "audited_declarations": [
+        "CoreOneEconomy.out_make",
+        "CoreOneEconomy.stocks_at",
+        "CoreOneEconomy.people_plan",
+        "CoreOneEconomy.people_moves",
+        "CoreOneEconomy.one_economy",
+        "CoreOneEconomy.stock_without_heir_NEGATIVE",
+        "CoreOneEconomy.one_economy_witness"
       ]
     }
   },

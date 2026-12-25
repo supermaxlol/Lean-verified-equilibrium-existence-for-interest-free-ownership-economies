@@ -1,0 +1,7 @@
+'CoreOneEconomy.out_make' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreOneEconomy.stocks_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreOneEconomy.people_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreOneEconomy.people_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreOneEconomy.one_economy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreOneEconomy.stock_without_heir_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreOneEconomy.one_economy_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
