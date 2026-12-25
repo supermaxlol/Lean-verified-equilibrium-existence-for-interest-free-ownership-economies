@@ -39,7 +39,12 @@ jobs:
           build: false
           test: false
           lint: false
+      # Main is the only branch that saves the build cache. Draft branches
+      # restore from here and never save, so their saves cannot evict it.
+      # The save below runs even on a partial build, so a timed-out cold
+      # build still leaves progress for the next run.
       - name: Restore build progress from earlier runs
+        id: cache
         uses: actions/cache/restore@v4
         with:
           path: .lake/build
@@ -47,7 +52,11 @@ jobs:
           restore-keys: |
             lake-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
             lake-build-
-      # A cold build of all 602 modules can exceed one job's time limit. The build stops
+      - name: Report cache result
+        run: |
+          echo "cache-hit (exact key): ${{ steps.cache.outputs.cache-hit }}"
+          echo "cache-matched-key: ${{ steps.cache.outputs.cache-matched-key }}"
+      # A cold build of all modules can exceed one job's time limit. The build stops
       # before the limit, progress is saved, and the next run (re-run this job) continues.
       - name: Build all modules
         run: |
