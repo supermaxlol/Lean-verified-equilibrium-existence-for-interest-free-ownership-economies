@@ -460,7 +460,7 @@ theorem valB_le {y' : I → IHist S → ℝ} {j : I} {b : IHist S → ℝ} {q : 
   show _ = _ * (W.P.β j ^ n.1 * W.pr n * crraE (W.σ j) (cN (W.house c) (W.r c z) y' j b n)) + _
   rw [crraE_eq (hc n)]; ring
 
-omit hpr b0 in
+omit hpr b0 [Fintype S] in
 theorem own_affords (hp : ∀ j n, 0 < cN (W.house c) (W.r c z) (W.y c z) j (a j) n)
     (hl : ∀ j, Limits (W.house c) j (a j)) (j : I) :
     Affords N W c z (W.y c z) j (a j) (own N W c z a j) where
@@ -510,7 +510,7 @@ theorem basket_eq (hv : W.VoteEq c z a) : BasketEq N W c z a := by
   rw [mul_add, mul_div_cancel₀ _ (hw j).ne'] at h7
   linarith [h5 T]
 
-omit r hpr [DecidableEq G] [Fintype G] in
+omit r hpr [DecidableEq G] [Fintype G] [Fintype S] in
 /-- **How far tastes must lean (PROVED).** In a band of capital and capacity there is a
 part `s` below one such that spending at every node covers, `s` times, whatever part
 of old capital is not carried on. It is found before any goods or tastes are named. -/
@@ -584,6 +584,14 @@ theorem lean_part [Nonempty S] (hprod : W.prod = fixedL W.P) (hwork : ∀ j C K,
     have h2 := mul_le_mul_of_nonneg_right hQ (mul_pos hg0 hy0).le
     nlinarith
 
+end Loop
+
+section Whole
+
+universe u
+
+variable {κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J]
+
 /-- **The complete loop with many goods and no last date (PROVED).** Take the core's
 conditions, with hours fixed. There is an equilibrium of the core with no last date
 and a number `s < 1` such that for ANY productive goods and any tastes that lean
@@ -634,7 +642,7 @@ theorem closed_shrinks {S : Type u} [Fintype S] {W : VInf S I κ J} {c lbar : �
   congr 1
   exact CoreReads.ain_sum b hv.clear n
 
-end Loop
+end Whole
 
 /-! ## Witness -/
 
@@ -749,7 +757,8 @@ end Witness
 
 section Negative
 
-open CoreSectors CompleteLoopVoteTreeWitness
+open CoreSectors CompleteLoopVoteTreeWitness CompleteLoopTreeRangeWitness CompleteLoopCapitalRange
+open CompleteLoopRepairEquilibrium (year_num)
 
 /-- Output of the yearly economy at its first node is at most 64. The bound is the one
 inside `CompleteLoopVoteTreeWitness.year_start`, which does not state it. -/

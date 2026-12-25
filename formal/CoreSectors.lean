@@ -6,9 +6,55 @@ Author: Shehzad Ahmed
 import CoreFirms
 import HawkinsSimon
 import CompleteLoopVoteTreeWitness
+import CoreReads
 
 /-!
-# Sectors that use each other's goods
+# Named stocks of capital in sectors that use each other's goods
+
+Each sector has its own stock of capital, its own labour and compute, and uses goods of
+other sectors. Each household owns a part of each stock. The core says only that all
+claims add up to all capital. This file says which stock each claim is on, and what
+happens to it.
+
+## PROVED
+
+- `gross_made`, `gross_used`, `final_gross`: what every sector makes and uses, and what
+  comes out as the final good. All together it is the core's technology.
+- `split_best`: no other split of capital, labour, compute and goods makes more.
+- `no_sector_profit`: no firm of any size in any sector makes a profit.
+- `sector_node`: at a node of the core each stock is owned in full by named households. It
+  rolls on as the old stock less its wear and the new capital put there. New claims on a
+  stock equal its new capital. Wear falls on the owners of that stock, by share. After a
+  failed repair nobody takes up new claims on any stock.
+- `separate_claims`: a household that may hold any claims on the stocks it likes can do no
+  better than hold them in the stocks' own proportions.
+- `sector_loop`: the complete loop with no last date and all of this at every node.
+- `sector_witness`: yearly numbers, two unlike sectors, real cuts and a closure.
+- `price_moves`: prices of the sectors' goods move with capital.
+
+## Why stocks can stay where they were put
+
+A sector spends fixed parts of its sales on capital, labour, compute and goods. So the
+best stocks are the same parts of capital at every date (`pK`). The stock a sector needs
+at the next date is known today, whatever the shock, and no stock has to move.
+
+## NEGATIVE
+
+- `unlike_wear_NEGATIVE`: let one stock wear faster, with everything else as it is. Then
+  no plan that holds both stocks is best, and the pool's split is not what owners would
+  choose.
+
+## Limits
+
+- All stocks wear at one rate. Stocks with unlike wear need another split, which moves with
+  capital, and a claim on capital that no longer pays one fixed part of output. OPEN.
+- No shock hits one stock alone. Losses in this file are wear, and the levy.
+- When people eat capital, all stocks shrink by the same part. A stock that is not wanted
+  turns back into the final good at par.
+- All sectors' goods go into one final good. Unlike baskets are in `CoreGoods`.
+- There is no price between claims on two stocks: they return the same, so it is one.
+- Sectors spend fixed parts of sales on inputs, and hours are fixed.
+- No sector enters or leaves.
 -/
 
 namespace CoreSectors
@@ -650,6 +696,7 @@ structure SectorNode (n : Nd) : Prop where
 
 variable {N V z a}
 
+omit [DecidableEq J] in
 /-- **Named stocks at every node of the core (PROVED).** -/
 theorem sector_node [Nonempty G] {lbar : ℝ} (r : NetReg N) (hl : ∀ g, 0 < lam N g)
     (b : VoteBase V.toVData lbar) (hprod : V.prod = fixedL V.P) (hA : V.P.A = lvl N)
@@ -729,7 +776,6 @@ theorem sector_node [Nonempty G] {lbar : ℝ} (r : NetReg N) (hl : ∀ g, 0 < la
     rw [h4]
     have := a1 g
     field_simp
-    ring
   · rw [← hfin]
     exact split_best r hl hK hL hu hk hl' hc hx hy sk sl sc hg
 
@@ -773,6 +819,7 @@ def LimS (N : Net G) (F0 δ : ℝ) (kap : IHist S → ℝ) (b : IHist S → G �
 
 variable [Fintype S]
 
+omit [DecidableEq J] in
 /-- **Separate claims on each stock change nothing when all stocks return the same
 (PROVED).** Take a best plan of the core with no last date. Split it over the stocks
 as they stand. It keeps the limits on separate claims and gives the same
@@ -794,12 +841,12 @@ theorem separate_claims [Nonempty G] {N : Net G} (r : NetReg N) (hl : ∀ g, 0 <
   set F0 := W.x0 j * W.P.K0 with hF0
   have hin : ∀ (b : IHist S → G → ℝ) n, ∑ g, binS N F0 b n g
       = ain (W.house c) j (fun n => ∑ g, b n g) n := fun b n => by
-    show _ = match ipar n with | none => F0 | some m => ∑ g, b m g
     unfold binS
-    rcases ipar n with _ | m
-    · show ∑ g, pK N g * F0 = F0
+    rcases h0 : ipar n with _ | m
+    · rw [CoreReads.ain_root h0]
+      show ∑ g, pK N g * F0 = F0
       rw [← sum_mul, s1, one_mul]
-    · rfl
+    · rw [CoreReads.ain_next h0]
   have hcons : ∀ (b : IHist S → G → ℝ) n, consS N F0 R (W.y c z j) b n
       = cN (W.house c) (W.r c z) (W.y c z) j (fun n => ∑ g, b n g) n := fun b n => by
     unfold consS cN
@@ -809,9 +856,10 @@ theorem separate_claims [Nonempty G] {N : Net G} (r : NetReg N) (hl : ∀ g, 0 <
     funext n; rw [← sum_mul, s1, one_mul]
   have hbin : ∀ n g, binS N F0 (fun n g => pK N g * a j n) n g
       = pK N g * ain (W.house c) j (a j) n := fun n g => by
-    show _ = pK N g * match ipar n with | none => F0 | some m => a j m
     unfold binS
-    rcases ipar n with _ | m <;> rfl
+    rcases h0 : ipar n with _ | m
+    · rw [CoreReads.ain_root h0]
+    · rw [CoreReads.ain_next h0]
   have hc : ∀ n, consS N F0 R (W.y c z j) (fun n g => pK N g * a j n) n
       = cN (W.house c) (W.r c z) (W.y c z) j (a j) n := fun n => by
     rw [hcons]; simp only [hown]
@@ -862,6 +910,7 @@ structure SectorLoop (N : Net G) (e : S → Disturbance) (x0 : InstitutionalStat
           (retS N (voteOn (itree S) ihl e x0 f P (netD N D) u fun _ => c) z)
           ((onTree e x0 f P (netD N D) u).y c z j) (fun n g => pK N g * a j n) n)) + ε
 
+omit [DecidableEq J] in
 /-- **From the loop to the loop with sectors (PROVED).** Any complete loop whose
 production is the network's has named stocks at every node, and separate claims on
 them change nothing. -/
@@ -1020,7 +1069,9 @@ theorem price_moves {K K' L C : ℝ} (hK : 0 < K) (hKK : K < K') (hL : 0 < L) (h
     have m0' : gross twoN k L C 0 = 16 * ((pK twoN 0 * k) ^ (1 / 4 : ℝ) * (pL twoN 0 * L) ^ (7 / 16 : ℝ)
         * (pC twoN 0 * C) ^ (1 / 16 : ℝ) * gross twoN k L C 1 ^ (1 / 4 : ℝ)) := by
       rw [m0]; unfold mk
-      rw [Fin.prod_univ_two, ei]
+      rw [Fin.prod_univ_two]
+      beta_reduce
+      simp only [ei]
       simp [twoN]
     have m1' : gross twoN k L C 1 = 16 * ((pK twoN 1 * k) ^ (1 / 2 : ℝ) * (pL twoN 1 * L) ^ (7 / 16 : ℝ)
         * (pC twoN 1 * C) ^ (1 / 16 : ℝ)) := by
@@ -1069,7 +1120,7 @@ the limits, never lowers consumption, and raises it after every next shock. So n
 plan that holds both stocks is best, and the pool's fixed split is not what
 owners of separate claims would choose. -/
 theorem unlike_wear_NEGATIVE {N : Net G} {F0 δ : ℝ} {kap q y : IHist S → ℝ} {d : G → ℝ}
-    {g0 g1 : G} (hd : d g0 < d g1) (hδ : δ ≤ 1) (hq : ∀ n g, 0 ≤ q n - d g)
+    {g0 g1 : G} (hd : d g0 < d g1)
     {b : IHist S → G → ℝ} (hb : LimS N F0 δ kap b) {n0 : IHist S} (hop : kap n0 ≠ 0)
     (hlast : ∀ s, kap (ich n0 s) ≠ 0) (hh : 0 < b n0 g1) :
     ∃ b', LimS N F0 δ kap b' ∧
@@ -1120,7 +1171,8 @@ theorem unlike_wear_NEGATIVE {N : Net G} {F0 δ : ℝ} {kap q y : IHist S → �
       obtain ⟨s, rfl⟩ := ich_of_par e
       exact hlast s hk
     have := (hb n g).2 hk
-    simp only [hb', hbin, hn, hp, ite_false, add_zero]
+    rw [hbin]
+    simp only [hb', hn, hp, ite_false, add_zero]
     exact this
   · rw [hcons]; split_ifs <;> linarith
   · rw [hcons, ite_eq_left (ipar_ich n0 s)]; linarith
@@ -1128,3 +1180,19 @@ theorem unlike_wear_NEGATIVE {N : Net G} {F0 δ : ℝ} {kap q y : IHist S → �
 end Wear
 
 end CoreSectors
+
+#print axioms CoreSectors.cd_costs
+#print axioms CoreSectors.lam_eq
+#print axioms CoreSectors.shares_one
+#print axioms CoreSectors.gross_made
+#print axioms CoreSectors.final_gross
+#print axioms CoreSectors.no_sector_profit
+#print axioms CoreSectors.split_best
+#print axioms CoreSectors.net_base
+#print axioms CoreSectors.sector_node
+#print axioms CoreSectors.separate_claims
+#print axioms CoreSectors.sectors_of_loop
+#print axioms CoreSectors.sector_loop
+#print axioms CoreSectors.sector_witness
+#print axioms CoreSectors.price_moves
+#print axioms CoreSectors.unlike_wear_NEGATIVE

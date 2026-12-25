@@ -30,8 +30,8 @@ an inheritance, and it stays in the family.
   person's own budget and limits hold.
 - `people_down`: with votes by claims, no group of living people that is decisive gains
   from another split or another investment.
-- `births_loop`: the complete loop with no last date and all of this.
-- `births_witness`: yearly numbers. One person is born in each family each year, lives
+- `families_loop`: the complete loop with no last date and all of this.
+- `families_witness`: yearly numbers. One person is born in each family each year, lives
   80 years and dies. Cuts come and the first one closes financing.
 
 ## NEGATIVE
@@ -596,7 +596,7 @@ theorem family_loop [Fintype S] (b : VoteBase W.toVData lbar) (hpr : ∀ n, 0 < 
 (PROVED).** Take the core's conditions and votes by claims. There is one equilibrium
 with no last date such that for ANY people in families, born and dying at any dates and
 after any shocks, all of `FamilyLoop` holds. -/
-theorem births_loop {S : Type u} [Fintype S] [DecidableEq S] [Nonempty S] [Nonempty I] [DecidableEq J]
+theorem families_loop {S : Type u} [Fintype S] [DecidableEq S] [Nonempty S] [Nonempty I] [DecidableEq J]
     {D : VData I κ J} {lbar u : ℝ} (b : VoteBase D lbar) (hrule : ∀ x j, D.rule.weights x j = x j)
     (hj : ∀ j, 0 < D.ℓ j ∨ D.P.β j * (1 - D.P.δ) ^ (1 - D.σ j) < 1)
     {e : S → Disturbance} {x0 : InstitutionalState} {f : LevyRule S} {P : List S → S → ℝ} {k : ℕ}
@@ -643,10 +643,10 @@ theorem yearly_ok {S I : Type*} [Fintype I] [DecidableEq I] {m : ℕ} (hm : 0 < 
       simp only [mem_univ, true_and]; omega
   refine ⟨fun n h hh => ?_, fun n h hh => ?_, fun j n => ?_⟩
   · show 0 < ite _ _ _
-    rw [if_pos ((hin n h).1 hh)]
+    rw [ite_eq_left ((hin n h).1 hh)]
     exact one_div_pos.2 (by exact_mod_cast hne n)
   · show ite _ _ _ = _
-    exact if_neg fun h1 => hh ((hin n h).2 h1)
+    exact ite_eq_right fun h1 => hh ((hin n h).2 h1)
   · have e : (yearly S I m).kin j n
         = ({j} : Finset I) ×ˢ (range (n.1 + 1)).filter fun t => n.1 < t + m := by
       ext h
@@ -659,7 +659,7 @@ theorem yearly_ok {S I : Type*} [Fintype I] [DecidableEq I] {m : ℕ} (hm : 0 < 
         (yearly S I m).part h n = 1 / (((range (n.1 + 1)).filter fun t => n.1 < t + m).card : ℝ) :=
       fun h hh => by
         rw [mem_product, mem_filter, mem_range] at hh
-        exact if_pos ⟨by omega, hh.2.2⟩
+        exact ite_eq_left ⟨by omega, hh.2.2⟩
     rw [sum_congr rfl e2, sum_const, card_product, card_singleton, one_mul, nsmul_eq_mul]
     have : (((range (n.1 + 1)).filter fun t => n.1 < t + m).card : ℝ) ≠ 0 := by
       exact_mod_cast (hne n).ne'
@@ -669,7 +669,7 @@ theorem yearly_ok {S I : Type*} [Fintype I] [DecidableEq I] {m : ℕ} (hm : 0 < 
 year and lives 80 years. So nobody who lives at the start is alive after 80 years, and
 people are born for ever. A cut comes with chance `1/4` after every history, and the first one
 closes financing. -/
-theorem births_witness : ∃ (m0 M cT ch : ℝ) (z : Plan (IHist Bool)) (a : Fin 2 → IHist Bool → ℝ),
+theorem families_witness : ∃ (m0 M cT ch : ℝ) (z : Plan (IHist Bool)) (a : Fin 2 → IHist Bool → ℝ),
     0 < m0 ∧ 0 < cT ∧
     Complete shock canonicalInstitutionalState (tightRule canonicalInstitutionalState) cutP
       yearD (1 / 10000) cT z a ∧
@@ -682,7 +682,7 @@ theorem births_witness : ∃ (m0 M cT ch : ℝ) (z : Plan (IHist Bool)) (a : Fin
       (tightRule canonicalInstitutionalState) [true]) := by
   have hv := canonical_institutional_viability
   have hP : ∀ (h : List Bool) (s : Bool), 0 < cutP h s := fun _ s => by cases s <;> norm_num [cutP]
-  obtain ⟨m0, M, cT, ch, z, a, h1, h2, h3, h4, h5, h⟩ := births_loop (S := Bool) (e := shock)
+  obtain ⟨m0, M, cT, ch, z, a, h1, h2, h3, h4, h5, h⟩ := families_loop (S := Bool) (e := shock)
     (x0 := canonicalInstitutionalState) (P := cutP) (u := 1 / 10000)
     (f := tightRule canonicalInstitutionalState) (k := 1) yearD_base (fun _ _ => rfl)
     (fun j => Or.inl (by show (0 : ℝ) < 1 / 2; norm_num)) (by norm_num) hv hP
@@ -736,7 +736,7 @@ end CoreFamilies
 #print axioms CoreFamilies.own_plan
 #print axioms CoreFamilies.people_down
 #print axioms CoreFamilies.family_loop
-#print axioms CoreFamilies.births_loop
+#print axioms CoreFamilies.families_loop
 #print axioms CoreFamilies.yearly_ok
-#print axioms CoreFamilies.births_witness
+#print axioms CoreFamilies.families_witness
 #print axioms CoreFamilies.no_heir_NEGATIVE
