@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Shehzad Ahmed
 -/
 import Mathlib
+import MoneyBankingSettlement
 
 /-!
 # Bank deposit creation under a reserve requirement (item 59 remainder)
@@ -46,6 +47,14 @@ parameters; no equation here derives `r` from voting, welfare or
 equilibrium, and reserve choice and lender-of-last-resort remain
 open. Whether any contract so formalised is Shariah-compliant is a
 non-Lean gate; no compliance claim is made.
+
+**Reuse audit.** Imported and applied in-proof:
+`MoneyBankingSettlement.settlement_waterfall_total` (Stage 1730),
+composed as `settlement_leg_reused` below and stated separately, not
+identified with deposits. Overlap: deposit creation itself is in no
+landed module (Stage 1730 names it as the residual); the balance-sheet
+identity and reserve bound are the new remainder only. Nothing landed
+is reproved.
 
 **Status: PARTIAL.** Accounting leg exact as stated; identification
 with the joint tuple, endogenous reserve choice and any equilibrium
@@ -101,5 +110,13 @@ theorem witness_concrete :
       (1 / 10 : ℝ) * b.deposits ≤ b.reserves ∧
       b.deposits ≤ 10 / (1 / 10 : ℝ) := by
   refine ⟨⟨90, 10, 100, 0, by norm_num⟩, rfl, by norm_num, by norm_num⟩
+
+/-- Reused settlement leg, stated separately and not identified with
+the deposit stock: the waterfall pays exactly `min Pool cs.sum`
+(`MoneyBankingSettlement.settlement_waterfall_total`, Stage 1730,
+applied here, not reproved). -/
+theorem settlement_leg_reused (Pool : ℕ) (cs : List ℕ) :
+    (FinancingClaims.waterfall Pool cs).sum = min Pool cs.sum :=
+  MoneyBankingSettlement.settlement_waterfall_total Pool cs
 
 end BankDepositCreation
