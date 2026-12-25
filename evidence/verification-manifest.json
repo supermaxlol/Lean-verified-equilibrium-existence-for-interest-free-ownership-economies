@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 2048,
-  "audited_endpoints": 22068,
+  "module_count": 2053,
+  "audited_endpoints": 22124,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -44474,7 +44474,7 @@
       "stage": "LOOP",
       "title": "The share of a household that works, in the long run",
       "source": "formal/CompleteLoopLongShareWorkers.lean",
-      "source_sha256": "3aa18475700c5971fefdc2403d1754063bea140cc609499305bb9463f2689fa0",
+      "source_sha256": "556b7268ac3dfca656971b7946bc47849ba98cf90aedfd0b3c4afebe5378d9f2",
       "audit_log": "evidence/axioms/CompleteLoopLongShareWorkers.txt",
       "audit_log_sha256": "5a54d9394047cdb084b8add2cc92b62b1b5758cea3a671dbb22078812b054c5b",
       "audited_declarations": [
@@ -45518,9 +45518,9 @@
       "stage": "CORE",
       "title": "From debt to ownership: part claims, part wages, part written off",
       "source": "formal/CompleteLoopDebtToOwnership.lean",
-      "source_sha256": "d598f75ada9ee418a4419cf55f5b0cf714c7a6d1d0399efd7636df5ad9c41e82",
+      "source_sha256": "9e745836d9c1dda2c8fc31ebbd46308b09c5abfc35fcebc80f816f83c959b726",
       "audit_log": "evidence/axioms/CompleteLoopDebtToOwnership.txt",
-      "audit_log_sha256": "a498bf0d257e99a749c415fd330277a3827f0e89b68a23b4e5d2ec2abce0b4ab",
+      "audit_log_sha256": "9b45c68466b996036e1f4de7f8c4dad418d8fe84883d0f1bd2a3577dd038825f",
       "audited_declarations": [
         "CompleteLoopDebtToOwnership.still_over",
         "CompleteLoopDebtToOwnership.still_shut",
@@ -45529,6 +45529,7 @@
         "CompleteLoopDebtToOwnership.path_any",
         "CompleteLoopDebtToOwnership.paid_bounds",
         "CompleteLoopDebtToOwnership.path_loop",
+        "CompleteLoopDebtToOwnership.loop_from",
         "CompleteLoopDebtToOwnership.face_split",
         "CompleteLoopDebtToOwnership.both_starts",
         "CompleteLoopDebtToOwnership.rate_NEGATIVE",
@@ -45536,6 +45537,111 @@
         "CompleteLoopDebtToOwnership.debtorW_base",
         "CompleteLoopDebtToOwnership.debtorW_ok",
         "CompleteLoopDebtToOwnership.path_witness"
+      ]
+    },
+    "CompleteLoopRulePath": {
+      "stage": "CORE",
+      "title": "People choose how the voting rule changes over time",
+      "source": "formal/CompleteLoopRulePath.lean",
+      "source_sha256": "b00d8a2e8f916f8eddf1f695bc60a4a3a7d78b3df16a1fbff640a8383d12740d",
+      "audit_log": "evidence/axioms/CompleteLoopRulePath.txt",
+      "audit_log_sha256": "9d75cd04a42ea985799e81555a86d3d717da282f9aa5f3734066344996776206",
+      "audited_declarations": [
+        "CompleteLoopRulePath.mix_allowed",
+        "CompleteLoopRulePath.placed_ok",
+        "CompleteLoopRulePath.worth_exists",
+        "CompleteLoopRulePath.outcome_worth",
+        "CompleteLoopRulePath.options_stand",
+        "CompleteLoopRulePath.plan_outcomes",
+        "CompleteLoopRulePath.plan_stands",
+        "CompleteLoopRulePath.one_change_stands",
+        "CompleteLoopRulePath.all_plans_stand",
+        "CompleteLoopRulePath.date_by_date_NEGATIVE",
+        "CompleteLoopRulePath.twoTerms_fits",
+        "CompleteLoopRulePath.one_change_witness"
+      ]
+    },
+    "CompleteLoopPool": {
+      "stage": "CORE",
+      "title": "Households share the risk of their wages",
+      "source": "formal/CompleteLoopPool.lean",
+      "source_sha256": "ef8f3ef7535926bc58c8b1abd04f024aaa5f90084447f4500f22265903497035",
+      "audit_log": "evidence/axioms/CompleteLoopPool.txt",
+      "audit_log_sha256": "41453ef95a33aaee06cb7b9ed2df452b5ca4f278ba69b973581113bb9e39a36e",
+      "audited_declarations": [
+        "CompleteLoopPool.net_sum",
+        "CompleteLoopPool.pool_data",
+        "CompleteLoopPool.full_pool",
+        "CompleteLoopPool.pool_loop",
+        "CompleteLoopPool.fair",
+        "CompleteLoopPool.pool_helps",
+        "CompleteLoopPool.pool_stands",
+        "CompleteLoopPool.shared_shock_NEGATIVE",
+        "CompleteLoopPool.never_unlucky_NEGATIVE",
+        "CompleteLoopPool.luck_data",
+        "CompleteLoopPool.pool_witness"
+      ]
+    },
+    "CompleteLoopPathVote": {
+      "stage": "CORE",
+      "title": "A vote on the way out of debt",
+      "source": "formal/CompleteLoopPathVote.lean",
+      "source_sha256": "9bb957c7039fce8f468fb7a902a60fab9e6b6b74a03a16000e57b037c0ab2440",
+      "audit_log": "evidence/axioms/CompleteLoopPathVote.txt",
+      "audit_log_sha256": "a39eda92eb625e440b8dc7e6a0264be15fab0fb53dd47d33530223c361fc68f8",
+      "audited_declarations": [
+        "CompleteLoopPathVote.path_worth",
+        "CompleteLoopPathVote.path_votes_exist",
+        "CompleteLoopPathVote.path_votes",
+        "CompleteLoopPathVote.new_start",
+        "CompleteLoopPathVote.one_lender_NEGATIVE",
+        "CompleteLoopPathVote.path_vote_witness"
+      ]
+    },
+    "CompleteLoopBorrowLimit": {
+      "stage": "CORE",
+      "title": "A limit on loans, with the core as limit zero",
+      "source": "formal/CompleteLoopBorrowLimit.lean",
+      "source_sha256": "848ff65840a6311eb29c2ee530cad6200c7611c3cd6822ba8aa04d26ae0d413f",
+      "audit_log": "evidence/axioms/CompleteLoopBorrowLimit.txt",
+      "audit_log_sha256": "95b96f28f678d3e8ba36198aa88c20cfab720acc7460de8902c800ff9a0323b5",
+      "audited_declarations": [
+        "CompleteLoopBorrowLimit.limitsB_zero",
+        "CompleteLoopBorrowLimit.shift",
+        "CompleteLoopBorrowLimit.mix_limits",
+        "CompleteLoopBorrowLimit.eats_at_limit",
+        "CompleteLoopBorrowLimit.at_limit_NEGATIVE",
+        "CompleteLoopBorrowLimit.limit_in_years",
+        "CompleteLoopBorrowLimit.no_work_NEGATIVE",
+        "CompleteLoopBorrowLimit.at_par_it_can",
+        "CompleteLoopBorrowLimit.val_mix",
+        "CompleteLoopBorrowLimit.gain_small",
+        "CompleteLoopBorrowLimit.inc_bends",
+        "CompleteLoopBorrowLimit.slack_same",
+        "CompleteLoopBorrowLimit.room_helps",
+        "CompleteLoopBorrowLimit.alike_any_limit",
+        "CompleteLoopBorrowLimit.returns_pass_every_bound",
+        "CompleteLoopBorrowLimit.no_worker_on_loans_NEGATIVE",
+        "CompleteLoopBorrowLimit.any_limit_witness"
+      ]
+    },
+    "CompleteLoopLoansUsed": {
+      "stage": "CORE",
+      "title": "An equilibrium in which somebody borrows",
+      "source": "formal/CompleteLoopLoansUsed.lean",
+      "source_sha256": "8ee7c0abfaa1955e9ece0f90ee176e4e7040e65bc509d68e8cc97ed38cda54df",
+      "audit_log": "evidence/axioms/CompleteLoopLoansUsed.txt",
+      "audit_log_sha256": "f92b750e14b49105c2fad84c7817d868cf448688f8f255ec4deed1cf392c1d7a",
+      "audited_declarations": [
+        "CompleteLoopLoansUsed.rest_facts",
+        "CompleteLoopLoansUsed.rest_eats",
+        "CompleteLoopLoansUsed.loans_used",
+        "CompleteLoopLoansUsed.who_borrows",
+        "CompleteLoopLoansUsed.gap",
+        "CompleteLoopLoansUsed.loan_helps",
+        "CompleteLoopLoansUsed.lateW_base",
+        "CompleteLoopLoansUsed.loans_witness",
+        "CompleteLoopLoansUsed.limit_zero_NEGATIVE"
       ]
     }
   },
