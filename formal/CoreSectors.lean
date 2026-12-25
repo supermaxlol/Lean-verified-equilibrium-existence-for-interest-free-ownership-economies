@@ -5,6 +5,7 @@ Author: Shehzad Ahmed
 -/
 import CoreFirms
 import HawkinsSimon
+import CompleteLoopVoteTreeWitness
 
 /-!
 # Sectors that use each other's goods
@@ -735,5 +736,396 @@ theorem sector_node [Nonempty G] {lbar : ℝ} (r : NetReg N) (hl : ∀ g, 0 < la
 end Node
 
 end Core
+
+/-! ## No last date -/
+
+section Loop
+
+open DatedJointExistence InstitutionalAccessControl EndogenousLoopClosure CompleteLoopProduction
+  CompleteLoopRationed CompleteLoopTree CompleteLoopTreeInf CompleteLoopRepairRisk
+  CompleteLoopRepairTree CompleteLoopRepairLedger CompleteLoopRepairInfinite CompleteLoopNodeRange
+  CompleteLoopVoteTreeHouse CompleteLoopVoteTree CompleteLoopVoteTreeRange CompleteLoopVoteTight
+  CompleteLoopVoteTreeChain CompleteLoopVoteTreeCut CompleteLoopVoteTreeJoin CrraGeneralSigma
+  CoreJointTuple Filter
+open CompleteLoopTreeRangeInfinite (ich ipar_ich crraE crraE_eq)
+
+universe u
+
+variable {S : Type u} {I κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J]
+  [DecidableEq J]
+
+/-- Claims on the stock of sector `g` that come into a node under a plan of separate
+claims. At the start they are the household's part of each stock. -/
+noncomputable def binS (N : Net G) (F0 : ℝ) (b : IHist S → G → ℝ) (n : IHist S) (g : G) : ℝ :=
+  match ipar n with
+  | none => pK N g * F0
+  | some m => b m g
+
+/-- What is left to consume under a plan of separate claims, at returns `R`. -/
+noncomputable def consS (N : Net G) (F0 : ℝ) (R : IHist S → G → ℝ) (y : IHist S → ℝ)
+    (b : IHist S → G → ℝ) (n : IHist S) : ℝ :=
+  ∑ g, R n g * binS N F0 b n g + y n - ∑ g, b n g
+
+/-- **The limits on separate claims**: none below zero, so nobody borrows and nobody
+sells what they do not have. After a failed repair no claim on any stock grows. -/
+def LimS (N : Net G) (F0 δ : ℝ) (kap : IHist S → ℝ) (b : IHist S → G → ℝ) : Prop :=
+  ∀ n g, 0 ≤ b n g ∧ (kap n = 0 → b n g ≤ (1 - δ) * binS N F0 b n g)
+
+variable [Fintype S]
+
+/-- **Separate claims on each stock change nothing when all stocks return the same
+(PROVED).** Take a best plan of the core with no last date. Split it over the stocks
+as they stand. It keeps the limits on separate claims and gives the same
+consumption, and it catches up with every plan of separate claims. -/
+theorem separate_claims [Nonempty G] {N : Net G} (r : NetReg N) (hl : ∀ g, 0 < lam N g)
+    {W : VInf S I κ J} {c : ℝ} {z : Plan (IHist S)} {a : I → IHist S → ℝ} (h : W.Alloc c z a)
+    {R : IHist S → G → ℝ} (hR : ∀ n g, R n g = W.r c z n) (j : I) :
+    LimS N (W.x0 j * W.P.K0) W.P.δ W.kap (fun n g => pK N g * a j n) ∧
+    (∀ n, consS N (W.x0 j * W.P.K0) R (W.y c z j) (fun n g => pK N g * a j n) n
+      = cN (W.house c) (W.r c z) (W.y c z) j (a j) n) ∧
+    ∀ b, LimS N (W.x0 j * W.P.K0) W.P.δ W.kap b →
+      (∀ n, 0 < consS N (W.x0 j * W.P.K0) R (W.y c z j) b n) → ∀ ε > 0, ∀ᶠ T in atTop,
+      dsum T (fun n => W.P.β j ^ n.1 * W.pr n
+          * crraUtility (W.σ j) (consS N (W.x0 j * W.P.K0) R (W.y c z j) b n))
+        ≤ dsum T (fun n => W.P.β j ^ n.1 * W.pr n
+          * crraUtility (W.σ j) (consS N (W.x0 j * W.P.K0) R (W.y c z j)
+            (fun n g => pK N g * a j n) n)) + ε := by
+  obtain ⟨a1, -, -, s1, -, -⟩ := parts r hl
+  set F0 := W.x0 j * W.P.K0 with hF0
+  have hin : ∀ (b : IHist S → G → ℝ) n, ∑ g, binS N F0 b n g
+      = ain (W.house c) j (fun n => ∑ g, b n g) n := fun b n => by
+    show _ = match ipar n with | none => F0 | some m => ∑ g, b m g
+    unfold binS
+    rcases ipar n with _ | m
+    · show ∑ g, pK N g * F0 = F0
+      rw [← sum_mul, s1, one_mul]
+    · rfl
+  have hcons : ∀ (b : IHist S → G → ℝ) n, consS N F0 R (W.y c z j) b n
+      = cN (W.house c) (W.r c z) (W.y c z) j (fun n => ∑ g, b n g) n := fun b n => by
+    unfold consS cN
+    simp only [hR]
+    rw [← mul_sum, hin]
+  have hown : (fun n => ∑ g, pK N g * a j n) = a j := by
+    funext n; rw [← sum_mul, s1, one_mul]
+  have hbin : ∀ n g, binS N F0 (fun n g => pK N g * a j n) n g
+      = pK N g * ain (W.house c) j (a j) n := fun n g => by
+    show _ = pK N g * match ipar n with | none => F0 | some m => a j m
+    unfold binS
+    rcases ipar n with _ | m <;> rfl
+  have hc : ∀ n, consS N F0 R (W.y c z j) (fun n g => pK N g * a j n) n
+      = cN (W.house c) (W.r c z) (W.y c z) j (a j) n := fun n => by
+    rw [hcons]; simp only [hown]
+  refine ⟨fun n g => ⟨mul_nonneg (a1 g).le (h.limits j n).1, fun hk => ?_⟩, hc,
+    fun b hb hpos ε hε => ?_⟩
+  · rw [hbin]
+    have h1 := mul_le_mul_of_nonneg_left ((h.limits j n).2 hk) (a1 g).le
+    have h2 : (W.house c).dep = W.P.δ := rfl
+    rw [h2] at h1
+    linarith
+  · have hB : Limits (W.house c) j fun n => ∑ g, b n g := fun n =>
+      ⟨sum_nonneg fun g _ => (hb n g).1, fun hk => by
+        rw [← hin, mul_sum]
+        exact sum_le_sum fun g _ => (hb n g).2 hk⟩
+    have hP : ∀ n, 0 < cN (W.house c) (W.r c z) (W.y c z) j (fun n => ∑ g, b n g) n := fun n => by
+      rw [← hcons]; exact hpos n
+    have e : ∀ (p : IHist S → ℝ), (∀ n, 0 < cN (W.house c) (W.r c z) (W.y c z) j p n) → ∀ T,
+        valN (W.at c z (W.y c z)) 0 j p T = dsum T fun n => W.P.β j ^ n.1 * W.pr n
+          * crraUtility (W.σ j) (cN (W.house c) (W.r c z) (W.y c z) j p n) := fun p hp T =>
+      dsum_congr fun n _ => by
+        show W.P.β j ^ n.1 * W.pr n * crraE (W.σ j) (cN (W.house c) (W.r c z) (W.y c z) j p n) = _
+        rw [crraE_eq (hp n)]
+    filter_upwards [h.best j _ hB hP ε hε] with T hT
+    rw [e _ hP, e _ (h.pos j)] at hT
+    simp only [hc]
+    simp only [hcons]
+    exact hT
+
+/-- **Everything the loop says, with a named stock of capital in each sector.** -/
+structure SectorLoop (N : Net G) (e : S → Disturbance) (x0 : InstitutionalState) (f : LevyRule S)
+    (P : List S → S → ℝ) (D : VData I κ J) (u c : ℝ) (z : Plan (IHist S))
+    (a : I → IHist S → ℝ) : Prop where
+  /-- votes, the chain with the institution, and settlement with each use of output named -/
+  loop : Complete e x0 f P (netD N D) u c z a
+  /-- the sectors, their stocks, goods, prices and owners at every node -/
+  sectors : ∀ n, SectorNode N (voteOn (itree S) ihl e x0 f P (netD N D) u fun _ => c) z a n
+  /-- no plan of separate claims on the stocks does better -/
+  separate : ∀ j b, LimS N (D.x0 j * D.P.K0) D.P.δ (fun n => switchAt e x0 f (ihl n)) b →
+    (∀ n, 0 < consS N (D.x0 j * D.P.K0)
+      (retS N (voteOn (itree S) ihl e x0 f P (netD N D) u fun _ => c) z)
+      ((onTree e x0 f P (netD N D) u).y c z j) b n) → ∀ ε > 0, ∀ᶠ T in atTop,
+    dsum T (fun n => D.P.β j ^ n.1 * histProb P (ihl n)
+        * crraUtility (D.σ j) (consS N (D.x0 j * D.P.K0)
+          (retS N (voteOn (itree S) ihl e x0 f P (netD N D) u fun _ => c) z)
+          ((onTree e x0 f P (netD N D) u).y c z j) b n))
+      ≤ dsum T (fun n => D.P.β j ^ n.1 * histProb P (ihl n)
+        * crraUtility (D.σ j) (consS N (D.x0 j * D.P.K0)
+          (retS N (voteOn (itree S) ihl e x0 f P (netD N D) u fun _ => c) z)
+          ((onTree e x0 f P (netD N D) u).y c z j) (fun n g => pK N g * a j n) n)) + ε
+
+/-- **From the loop to the loop with sectors (PROVED).** Any complete loop whose
+production is the network's has named stocks at every node, and separate claims on
+them change nothing. -/
+theorem sectors_of_loop [Nonempty G] {N : Net G} (r : NetReg N) (hl : ∀ g, 0 < lam N g)
+    {D : VData I κ J} {e : S → Disturbance} {x0 : InstitutionalState} {f : LevyRule S}
+    {P : List S → S → ℝ} {u lbar c : ℝ} (b : VoteBase (netD N D) lbar) {z : Plan (IHist S)}
+    {a : I → IHist S → ℝ} (h : Complete e x0 f P (netD N D) u c z a) :
+    SectorLoop N e x0 f P D u c z a := by
+  have hs : ∀ n, SectorNode N (voteOn (itree S) ihl e x0 f P (netD N D) u fun _ => c) z a n :=
+    fun n => sector_node r hl b rfl rfl rfl rfl (h.chain n).1 fun j => h.votes.limits j
+  exact ⟨h, hs, fun j => (separate_claims r hl h.votes.toAlloc
+    (R := retS N (voteOn (itree S) ihl e x0 f P (netD N D) u fun _ => c) z)
+    (fun n g => (hs n).returns g) j).2.2⟩
+
+/-- **The complete loop with a named stock of capital in each sector, and no last date
+(PROVED).** Take the core's conditions and any network of sectors that use each
+other's goods. Then there is an equilibrium with no last date with all of
+`SectorLoop`, and capital and capacity stay in bands. -/
+theorem sector_loop [Nonempty G] [DecidableEq S] [Nonempty S] [Nonempty I] {N : Net G}
+    (r : NetReg N) (hl : ∀ g, 0 < lam N g) {D : VData I κ J} {e : S → Disturbance}
+    {x0 : InstitutionalState} {f : LevyRule S} {P : List S → S → ℝ} {u lbar : ℝ} {k : ℕ}
+    (b : VoteBase D lbar) (hc : D.thi * lbar < sα N) (hw : (1 - D.tlo) * lbar < sω N)
+    (hj : ∀ j, 0 < D.ℓ j ∨ D.P.β j * (1 - D.P.δ) ^ (1 - D.σ j) < 1) (hu : 0 ≤ u)
+    (hx0 : InstitutionalViability x0) (hP : ∀ h s, 0 < P h s) (hP1 : ∀ h, ∑ s, P h s = 1)
+    (hlev : ∀ n : IHist S, (levyAt e x0 f (ihl n) : ℝ) * u ≤ lbar)
+    (hrow : ∀ n, row (itree S) (fun n => switchAt e x0 f (ihl n)) n ≤ k) :
+    ∃ (m0 M cT ch : ℝ) (z : Plan (IHist S)) (a : I → IHist S → ℝ), 0 < m0 ∧ 0 < cT ∧
+      SectorLoop N e x0 f P D u cT z a ∧ (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧
+      ∀ n, cT ≤ z n 1 ∧ z n 1 ≤ ch := by
+  have hb := net_base r hl b hc hw
+  obtain ⟨m0, M, cT, ch, z, a, h1, h2, h3, h4, h5⟩ :=
+    complete_no_last_date (D := netD N D) hb hj hu hx0 hP hP1 hlev hrow
+  exact ⟨m0, M, cT, ch, z, a, h1, h2, sectors_of_loop r hl hb h3, h4, h5⟩
+
+end Loop
+
+/-! ## Witness -/
+
+section Witness
+
+open DatedJointExistence InstitutionalAccessControl EndogenousLoopClosure CompleteLoopTreeInf
+  CompleteLoopRepairRisk CompleteLoopRepairTree CompleteLoopRepairLedger CompleteLoopRepairInfinite
+  CompleteLoopVoteTree CompleteLoopVoteTreeRange CompleteLoopVoteTight CompleteLoopVoteTreeJoin
+  CompleteLoopVoteTreeWitness
+open CompleteLoopTreeRangeWitness (shock cutP)
+open CompleteLoopVoteTreeOwners (canonical_tight)
+
+/-- Two sectors. The second one makes a good that the first uses up, a quarter of the
+first sector's value. Capital's part is a quarter in the first and a half in the
+second. Only the first sector's good goes into the final good. -/
+noncomputable def twoN : Net (Fin 2) where
+  A := fun _ => 16
+  α := ![1 / 4, 1 / 2]
+  ω := fun _ => 7 / 16
+  γ := fun _ => 1 / 16
+  M := !![0, 0; 1 / 4, 0]
+  θ := ![1, 0]
+
+theorem twoN_reg : NetReg twoN where
+  A_pos := fun _ => by norm_num [twoN]
+  α_pos := fun h => by fin_cases h <;> norm_num [twoN]
+  ω_pos := fun _ => by norm_num [twoN]
+  γ_pos := fun _ => by norm_num [twoN]
+  M_nonneg := fun g h => by fin_cases g <;> fin_cases h <;> norm_num [twoN]
+  one := fun h => by fin_cases h <;> norm_num [twoN, Fin.sum_univ_two]
+  θ_nonneg := fun g => by fin_cases g <;> norm_num [twoN]
+  θ_sum := by norm_num [twoN, Fin.sum_univ_two]
+
+theorem twoN_lam : lam twoN = ![1, 1 / 4] := lam_unique twoN_reg fun g => by
+  fin_cases g <;> norm_num [twoN, Fin.sum_univ_two]
+
+theorem twoN_pos (g : Fin 2) : 0 < lam twoN g := by
+  rw [twoN_lam]; fin_cases g <;> norm_num
+
+/-- The parts of output, and the stocks: two thirds and one third of capital. -/
+theorem twoN_parts : sα twoN = 3 / 8 ∧ sω twoN = 35 / 64 ∧ sγ twoN = 5 / 64 ∧
+    pK twoN 0 = 2 / 3 ∧ pK twoN 1 = 1 / 3 := by
+  have h1 : sα twoN = 3 / 8 := by
+    unfold sα; rw [twoN_lam]; norm_num [twoN, Fin.sum_univ_two]
+  refine ⟨h1, ?_, ?_, ?_, ?_⟩
+  · unfold sω; rw [twoN_lam]; norm_num [twoN, Fin.sum_univ_two]
+  · unfold sγ; rw [twoN_lam]; norm_num [twoN, Fin.sum_univ_two]
+  · unfold pK; rw [h1, twoN_lam]; norm_num [twoN]
+  · unfold pK; rw [h1, twoN_lam]; norm_num [twoN]
+
+/-- The yearly economy, with claims at the start of three quarters and one quarter. -/
+noncomputable def ownD : VData (Fin 2) (Fin 1) (Fin 1) := { yearD with x0 := ![3 / 4, 1 / 4] }
+
+theorem ownD_base : VoteBase ownD (1 / 50) :=
+  { yearD_base with
+    x0_nonneg := fun j => by fin_cases j <;> norm_num [ownD]
+    x0_sum := by norm_num [ownD, Fin.sum_univ_two]
+    able := fun _ => Or.inl (by norm_num [ownD, yearD]) }
+
+/-- **Witness (PROVED).** Yearly numbers: capital loses 8% a year, patience is `0.96`
+and `0.94`, two households own three quarters and a quarter of the claims, and two
+sectors use unlike parts of capital. A cut comes with chance `1/4` after every
+history, and the first one closes financing. The loop holds with named stocks at
+every node. Nobody takes up new claims on either stock after that first cut. -/
+theorem sector_witness : ∃ (m0 M cT ch : ℝ) (z : Plan (IHist Bool)) (a : Fin 2 → IHist Bool → ℝ),
+    0 < m0 ∧ 0 < cT ∧
+    SectorLoop twoN shock canonicalInstitutionalState (tightRule canonicalInstitutionalState) cutP
+      ownD (1 / 10000) cT z a ∧
+    (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧ (∀ n, cT ≤ z n 1 ∧ z n 1 ≤ ch) ∧
+    ¬ FinancingOpen (stateAt shock canonicalInstitutionalState
+      (tightRule canonicalInstitutionalState) [true]) := by
+  obtain ⟨h1, h2, -⟩ := twoN_parts
+  have hb := net_base twoN_reg twoN_pos ownD_base (by rw [h1]; norm_num [ownD, yearD])
+    (by rw [h2]; norm_num [ownD, yearD])
+  obtain ⟨m0, M, cT, ch, z, a, e1, e2, e3, e4, e5, -⟩ := tight_no_last_date (St := Bool) (e := shock)
+    (x0 := canonicalInstitutionalState) (P := cutP) (u := 1 / 10000) hb
+    (fun j => Or.inl (by show (0 : ℝ) < 1 / 2; norm_num)) (by norm_num)
+    canonical_institutional_viability canonical_tight.1 (fun s => by cases s <;> decide)
+    (fun _ s => by cases s <;> norm_num [cutP]) (fun _ => by norm_num [cutP])
+    (by rw [canonical_tight.2]; norm_num)
+  exact ⟨m0, M, cT, ch, z, a, e1, e2, sectors_of_loop twoN_reg twoN_pos hb e3, e4, e5, first_cut_inf⟩
+
+end Witness
+
+/-! ## Prices move with capital -/
+
+/-- **The price of the good that needs more capital falls as capital grows (PROVED).**
+In the two sectors above it is a number times `K ^ (-1/8)`. -/
+theorem price_moves {K K' L C : ℝ} (hK : 0 < K) (hKK : K < K') (hL : 0 < L) (hC : 0 < C) :
+    price twoN (final twoN.θ (toFinal twoN K' L C)) K' L C 1
+      < price twoN (final twoN.θ (toFinal twoN K L C)) K L C 1 := by
+  have hp1 : 0 < pK twoN 0 := (parts twoN_reg twoN_pos).1 0
+  have hp2 : 0 < pK twoN 1 := (parts twoN_reg twoN_pos).1 1
+  have hl0 : 0 < pL twoN 0 := (parts twoN_reg twoN_pos).2.1 0
+  have hl1 : 0 < pL twoN 1 := (parts twoN_reg twoN_pos).2.1 1
+  have hc0 : 0 < pC twoN 0 := (parts twoN_reg twoN_pos).2.2.1 0
+  have hc1 : 0 < pC twoN 1 := (parts twoN_reg twoN_pos).2.2.1 1
+  -- the logarithm of each sector's product
+  have key : ∀ k, 0 < k → Real.log (price twoN (final twoN.θ (toFinal twoN k L C)) k L C 1)
+      = (Real.log (1 / 4) + Real.log 16 + 1 / 4 * Real.log (pK twoN 0)
+        + 7 / 16 * Real.log (pL twoN 0 * L) + 1 / 16 * Real.log (pC twoN 0 * C)
+        - 3 / 4 * (Real.log 16 + 1 / 2 * Real.log (pK twoN 1)
+          + 7 / 16 * Real.log (pL twoN 1 * L) + 1 / 16 * Real.log (pC twoN 1 * C)))
+        - 1 / 8 * Real.log k := fun k hk => by
+    have x0 := gross_pos twoN k L C 0
+    have x1 := gross_pos twoN k L C 1
+    have m0 := gross_made twoN_reg twoN_pos hk hL hC 0
+    have m1 := gross_made twoN_reg twoN_pos hk hL hC 1
+    have ef : final twoN.θ (toFinal twoN k L C) = gross twoN k L C 0 := by
+      unfold final toFinal
+      rw [Fin.prod_univ_two, twoN_lam]
+      simp [twoN]
+    have ei : inter twoN k L C 1 0 = gross twoN k L C 1 := by
+      unfold inter pM; rw [twoN_lam]; norm_num [twoN]
+    have a0 := Real.rpow_pos_of_pos (mul_pos hp1 hk) (1 / 4)
+    have a1 := Real.rpow_pos_of_pos (mul_pos hp2 hk) (1 / 2)
+    have b0 := Real.rpow_pos_of_pos (mul_pos hl0 hL) (7 / 16)
+    have b1 := Real.rpow_pos_of_pos (mul_pos hl1 hL) (7 / 16)
+    have c0 := Real.rpow_pos_of_pos (mul_pos hc0 hC) (1 / 16)
+    have c1 := Real.rpow_pos_of_pos (mul_pos hc1 hC) (1 / 16)
+    have g0 := Real.rpow_pos_of_pos x1 (1 / 4)
+    have m0' : gross twoN k L C 0 = 16 * ((pK twoN 0 * k) ^ (1 / 4 : ℝ) * (pL twoN 0 * L) ^ (7 / 16 : ℝ)
+        * (pC twoN 0 * C) ^ (1 / 16 : ℝ) * gross twoN k L C 1 ^ (1 / 4 : ℝ)) := by
+      rw [m0]; unfold mk
+      rw [Fin.prod_univ_two, ei]
+      simp [twoN]
+    have m1' : gross twoN k L C 1 = 16 * ((pK twoN 1 * k) ^ (1 / 2 : ℝ) * (pL twoN 1 * L) ^ (7 / 16 : ℝ)
+        * (pC twoN 1 * C) ^ (1 / 16 : ℝ)) := by
+      conv_lhs => rw [m1]
+      unfold mk
+      rw [Fin.prod_univ_two]
+      simp [twoN]
+    have l0 := congrArg Real.log m0'
+    have l1 := congrArg Real.log m1'
+    rw [Real.log_mul (by norm_num) (by positivity), Real.log_mul (by positivity) g0.ne',
+      Real.log_mul (by positivity) c0.ne', Real.log_mul a0.ne' b0.ne',
+      Real.log_rpow (mul_pos hp1 hk), Real.log_rpow (mul_pos hl0 hL), Real.log_rpow (mul_pos hc0 hC),
+      Real.log_rpow x1, Real.log_mul hp1.ne' hk.ne'] at l0
+    rw [Real.log_mul (by norm_num) (by positivity), Real.log_mul (by positivity) c1.ne',
+      Real.log_mul a1.ne' b1.ne', Real.log_rpow (mul_pos hp2 hk), Real.log_rpow (mul_pos hl1 hL),
+      Real.log_rpow (mul_pos hc1 hC), Real.log_mul hp2.ne' hk.ne'] at l1
+    unfold price
+    rw [ef, Real.log_div (mul_pos (twoN_pos 1) x0).ne' x1.ne', Real.log_mul (twoN_pos 1).ne' x0.ne',
+      twoN_lam, show (![1, 1 / 4] : Fin 2 → ℝ) 1 = 1 / 4 from rfl]
+    linarith
+  have hpos : ∀ k, 0 < k → 0 < price twoN (final twoN.θ (toFinal twoN k L C)) k L C 1 :=
+    fun k hk => div_pos (mul_pos (twoN_pos 1) (by
+      rw [final_gross twoN_reg twoN_pos hk hL hC]
+      exact mul_pos (Real.exp_pos _) (mul_pos (mul_pos (Real.rpow_pos_of_pos hk _)
+        (Real.rpow_pos_of_pos hL _)) (Real.rpow_pos_of_pos hC _)))) (gross_pos _ _ _ _ _)
+  have hK' := hK.trans hKK
+  refine (Real.log_lt_log_iff (hpos K' hK') (hpos K hK)).1 ?_
+  rw [key K hK, key K' hK']
+  have := Real.log_lt_log hK hKK
+  linarith
+
+/-! ## NEGATIVE: stocks that wear out at unlike rates -/
+
+section Wear
+
+open CompleteLoopTreeInf CompleteLoopRepairInfinite Filter
+open CompleteLoopTreeRangeInfinite (ich ipar_ich ich_of_par)
+
+variable {S : Type*}
+
+/-- **NEGATIVE: like wear can't be dropped (PROVED).** Let stock `g` wear out at rate
+`d g`, with everything else as it is, so that a claim on it returns `q n - d g`.
+Take any plan of separate claims that at a node with financing open carries out a
+claim on the stock that wears faster. Moving that claim to the other stock keeps
+the limits, never lowers consumption, and raises it after every next shock. So no
+plan that holds both stocks is best, and the pool's fixed split is not what
+owners of separate claims would choose. -/
+theorem unlike_wear_NEGATIVE {N : Net G} {F0 δ : ℝ} {kap q y : IHist S → ℝ} {d : G → ℝ}
+    {g0 g1 : G} (hd : d g0 < d g1) (hδ : δ ≤ 1) (hq : ∀ n g, 0 ≤ q n - d g)
+    {b : IHist S → G → ℝ} (hb : LimS N F0 δ kap b) {n0 : IHist S} (hop : kap n0 ≠ 0)
+    (hlast : ∀ s, kap (ich n0 s) ≠ 0) (hh : 0 < b n0 g1) :
+    ∃ b', LimS N F0 δ kap b' ∧
+      (∀ n, consS N F0 (fun n g => q n - d g) y b n ≤ consS N F0 (fun n g => q n - d g) y b' n) ∧
+      ∀ s, consS N F0 (fun n g => q n - d g) y b (ich n0 s)
+        < consS N F0 (fun n g => q n - d g) y b' (ich n0 s) := by
+  classical
+  have hne : g0 ≠ g1 := fun e => by rw [e] at hd; exact lt_irrefl _ hd
+  set t := b n0 g1 with ht
+  set b' : IHist S → G → ℝ := fun n g =>
+    b n g + if n = n0 then (if g = g0 then t else 0) - (if g = g1 then t else 0) else 0 with hb'
+  have hsum : ∀ n, ∑ g, b' n g = ∑ g, b n g := fun n => by
+    simp only [hb', sum_add_distrib]
+    by_cases h : n = n0
+    · simp [h, sum_sub_distrib]
+    · simp [h]
+  have hbin : ∀ n g, binS N F0 b' n g = binS N F0 b n g
+      + if ipar n = some n0 then (if g = g0 then t else 0) - (if g = g1 then t else 0) else 0 :=
+    fun n g => by
+      unfold binS
+      rcases hp : ipar n with _ | m
+      · simp
+      · simp only [hb', Option.some.injEq]
+  have hcons : ∀ n, consS N F0 (fun n g => q n - d g) y b' n
+      = consS N F0 (fun n g => q n - d g) y b n + if ipar n = some n0 then t * (d g1 - d g0) else 0 :=
+    fun n => by
+      unfold consS
+      rw [hsum]
+      simp only [hbin, mul_add, sum_add_distrib]
+      by_cases h : ipar n = some n0
+      · simp only [h, ite_true, mul_sub, sum_sub_distrib, mul_ite, mul_zero, sum_ite_eq', mem_univ]
+        ring
+      · simp [h]
+  have hgain : 0 < t * (d g1 - d g0) := mul_pos hh (by linarith)
+  refine ⟨b', fun n g => ⟨?_, fun hk => ?_⟩, fun n => ?_, fun s => ?_⟩
+  · simp only [hb']
+    have h0 := (hb n g).1
+    by_cases h : n = n0
+    · subst h
+      by_cases h1 : g = g1
+      · subst h1; simp [hne.symm, ht]
+      · by_cases h2 : g = g0
+        · simp only [h2, hne, ite_true, ite_false]; rw [h2] at h0; linarith
+        · simp [h1, h2, h0]
+    · simp [h, h0]
+  · have hn : n ≠ n0 := fun e => hop (e ▸ hk)
+    have hp : ipar n ≠ some n0 := fun e => by
+      obtain ⟨s, rfl⟩ := ich_of_par e
+      exact hlast s hk
+    have := (hb n g).2 hk
+    simp only [hb', hbin, hn, hp, ite_false, add_zero]
+    exact this
+  · rw [hcons]; split_ifs <;> linarith
+  · rw [hcons, ite_eq_left (ipar_ich n0 s)]; linarith
+
+end Wear
 
 end CoreSectors
