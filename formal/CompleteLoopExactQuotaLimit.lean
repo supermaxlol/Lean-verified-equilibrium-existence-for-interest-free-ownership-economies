@@ -41,7 +41,7 @@ theorem exact_quota_limit (n : ℕ) {q : ℝ} :
     have hx : ∀ i : Fin (n + 2), 0 ≤ 1 / ((n : ℝ) + 2) := by
       intro i; positivity
     have hcard : (Fintype.card (Fin (n + 2)) : ℝ) = (n : ℝ) + 2 := by
-      simp; ring
+      simp
     exact some_stands hx (R := fun _ => VotingRulesOnMenu.supermajorityRule q)
       (fun _ _ => rfl) (fun _ => by rw [hcard]; exact hq) v
   · intro hq
@@ -54,7 +54,7 @@ theorem exact_limit_witness
     (v : Fin 2 → Fin 2 → ℝ) :
     ∃ m, ∀ m', ¬ BeatsBy (VotingRulesOnMenu.supermajorityRule (1 / 2))
       (fun _ => 1 / ((0 : ℝ) + 2)) v m' m :=
-  (exact_quota_limit 0).1 (by norm_num) v
+  (exact_quota_limit (q := (1 / 2 : ℝ)) 0).1 (by norm_num) v
 
 end CompleteLoopExactQuotaLimit
 
