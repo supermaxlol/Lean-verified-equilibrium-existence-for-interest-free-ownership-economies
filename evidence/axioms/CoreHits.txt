@@ -1,0 +1,8 @@
+'CoreHits.hit_node' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreHits.owners_bear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreHits.alone_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreHits.hitOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreHits.HitLoop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreHits.hit_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreHits.data_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreHits.hit_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

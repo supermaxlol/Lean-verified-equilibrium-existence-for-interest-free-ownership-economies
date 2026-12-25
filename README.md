@@ -9,7 +9,7 @@ The latest release is v2.37. It holds the complete core and stages up to 2040, w
 modules and 21,811 audited declarations, all on the standard axioms only. The release notes are in
 [`docs/RELEASE_NOTES_2026-12-25_v2.37.md`](docs/RELEASE_NOTES_2026-12-25_v2.37.md). They also correct sentences in the
 notes of v2.36 that said too much. What is new in v2.37 is marked below. Main has gone on since and holds
-2,044 modules and 22,021 audited declarations.
+2,048 modules and 22,068 audited declarations.
 
 **In one sentence:** within a stated class of models, a computer has checked an interest-free
 competitive equilibrium for a two-date exchange economy, and many results about production,
@@ -96,7 +96,7 @@ no last date, within the limits in the header of its file.
   people save in expecting either one makes it pick the other. Its numbers are chosen to be exact and are
   not yearly. Whether it can happen at yearly numbers is **OPEN**.
 
-**After v2.37 (on main, not yet in a release).** Nine files read more from the core's equilibrium with no
+**After v2.37 (on main, not yet in a release).** Eleven files read more from the core's equilibrium with no
 last date. One of them joins named stocks, growth and families. The rest stand alone.
 
 - **Named stocks of capital** (`CoreSectors.sector_loop`): sectors use each other's goods, each has its own
@@ -105,23 +105,32 @@ last date. One of them joins named stocks, growth and families. The rest stand a
 - **Stocks that wear at unlike rates** (`CoreWear.wear_loop`): use wears a stock as well as age, so each stock has its
   own rate at every node, borne by its own holders. The part that comes with age is still one rate for all, and unlike
   rates of that part stay **OPEN**.
+- **A shock that damages one stock** (`CoreHits.hit_loop`): a shock may damage one stock of capital and leave
+  the others whole. It is mended the same date, out of that date's output, everybody who holds claims shares the
+  cost, and the vote on the split says how much falls on work. Damage is a bounded part of output. A stock that
+  is lost and not rebuilt, and holding one stock alone at its own price, stay **OPEN**.
 - **Growth** (`CoreGrowth.growing_loop`): skill and families grow at given steady rates, and capital passes
   every bound. Growth too fast for people's patience breaks it.
 - **Goods that differ** (`CoreGoods.goods_loop`): households may want different baskets.
-- **Births and deaths inside families** (`CoreFamilies.families_loop`): claims pass inside the family at death. People
-  born without a family stay **OPEN**. With no heirs, once financing has been closed for one date
-  fewer than a life lasts, nobody holds any claim (`CoreShortLives.short_lives_NEGATIVE`).
+- **Births and deaths inside families** (`CoreFamilies.families_loop`): claims pass inside the family at death.
+  With no heirs, once financing has been closed for one date fewer than a life lasts, nobody holds any claim
+  (`CoreShortLives.short_lives_NEGATIVE`).
+- **People who join with nothing** (`CoreNewcomers.births_loop`): somebody without a family can join with work
+  and no claims, after any history in which financing is open at the date before. Before that the person earns,
+  uses, owns and owes nothing and has no vote. Finitely many people ever join. Total work stays one, so a
+  newcomer takes over a part of it. Endless arrivals stay **OPEN**. Joining with neither work nor claims is not
+  possible (`CoreNewcomers.born_with_nothing_NEGATIVE`).
 - **One economy with all three** (`CoreOneEconomy.one_economy`): one equilibrium with no last date has named
   stocks, steady growth, and people born and dying in families, who own a named part of every stock. Unlike
   goods, stocks that wear at different rates and people born without a family are not in it.
 - **Labour, ballots and voting rules by place and date** (`CoreByPlace.by_place`): how much each household works, the
   limits of the ballot on the split and the voting rule may follow what has happened. The core's own files carry
   these data now. Nobody chooses them. Somebody who owns nothing and has no work at the first date can't be
-  in the economy at all (`CoreByPlace.no_work_yet_NEGATIVE`).
+  in the economy at that date (`CoreByPlace.no_work_yet_NEGATIVE`), but can join later with work.
 - **A lot on the split** (`CompleteLoopLot`): under unanimity, a draw made once before the first date can pick the
   split of the levy, with the same bounds for every draw.
 
-**Rules that people choose, and who ends up owning (after v2.37, on main, not yet in a release).** Ten files
+**Rules that people choose, and who ends up owning (after v2.37, on main, not yet in a release).** Twelve files
 read from the core with no last date. Each has its limits in its header.
 
 - **The voting rule** (`CompleteLoopConstitution.charter_stands`): people make one choice, once, before the first
@@ -143,13 +152,22 @@ read from the core with no last date. Each has its limits in its header.
 - **Debts that are too large** (`CompleteLoopDebtOverhang`): such debts leave no equilibrium, and the same start with
   ownership in place of the debts has one. The idea is A. Ndiaye's (arXiv 2612.10055), for an economy without production. The proof
   here is for the core. The sizes are hundreds of years of output at yearly numbers, and the exact limit is **OPEN**.
+- **Loans that can't be paid** (`CompleteLoopMissedPayments`): when everybody keeps some part of its claims, loans of any size that fall due at
+  the first date settle in exactly one way. Lenders bear all that is missed, each by the size of its loan, and the loop goes on. **PARTIAL**: misses
+  at later dates that lenders foresee are not covered. Where financing is shut a sale of claims finds no buyer.
+- **From debt to ownership** (`CompleteLoopDebtToOwnership.path_loop`): old loans are frozen. Debtors hand over pledged claims, then pay a part of
+  their wages up to a given date, and the rest is written off. Nobody pays more than it owes, and everybody foresees the payments. After that,
+  incomes and rules are the core's own. Lenders lose what is written off. **PARTIAL**: the parts
+  of wages are set low enough that nobody can overpay on any history, so a loan that could be paid over time may still be partly written off. To
+  pay until the debt is gone and then stop is **OPEN**, and so are chosen hours. That interest stops is a rule from outside.
 
 **Older parts (new in v2.37).** Twenty-five new files stand beside the older capstones and
 Stages 1785 to 2040. They read the older joint tuple, saving at the margin, firms, power and
 who pays for institutions from the complete core. They also prove a private proof in three moves
 that needs no assumption, and rules for many items, gates and people at once. Several older tests
 turn out to be too weak, and counterexamples show where. No older label changes, and those stages
-stay **PARTIAL**. People born without a family are not in the core.
+stay **PARTIAL**. People without a family are now in the core
+too, in a file of their own (`CoreNewcomers`).
 
 What has been proved, from the ground up:
 
@@ -230,7 +248,7 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** Main has 2,044 Lean modules and 22,021 audited results (release v2.37 has 2,024 and
+- **Scale.** Main has 2,048 Lean modules and 22,068 audited results (release v2.37 has 2,024 and
   21,811), each resting only on
   the three standard axioms of mathematics. To our knowledge this is one of the largest
   machine-checked bodies of economic theory. Anyone can rebuild it from source.
@@ -288,7 +306,7 @@ Shariah ruling.
   No money is lost or created.
 - **The equilibrium path is unique** at every horizon and every issuance level, for any number of
   households with any patience profile (Stages 389, 392–394, 586).
-- **Every step is machine-checked.** Main has 2,044 Lean modules and 22,021 audited
+- **Every step is machine-checked.** Main has 2,048 Lean modules and 22,068 audited
   results.
   Each one uses only the three standard axioms of mathematics (`propext`, `Classical.choice`,
   `Quot.sound`).
