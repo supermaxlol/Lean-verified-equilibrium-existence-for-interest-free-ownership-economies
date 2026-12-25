@@ -36,7 +36,9 @@ and adds what Stage 1895 leaves open about many proofs at once.
   is for one round.
 - That the seals hold true figures is about the world, and stays open.
 
-## Older gaps this answers
+## Older gaps this bears on
+
+Some are settled here and some only in part. `docs/OLDER_GAPS.csv` says which, row by row.
 
 - 1895: many proofs at once, against a cheat who sees all questions.
 - 1896 to 1900, 1904, 1905, 1912, 1925, 1927, 1928, 1944, 1952 to 1960: a concrete private proof for their statements, long and in three moves.

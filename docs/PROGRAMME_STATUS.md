@@ -1,8 +1,7 @@
 # What has been constructed, proved and tested
 
-As of 24 December 2026. Release v2.36 (stages up to 2040 and the complete core) has
-1,995 Lean modules and 21,469 audited declarations. The main branch is ahead of it, with
-2,024 modules and 21,811 audited declarations in the retained manifest. Capstones
+As of 25 December 2026. Release v2.37 (stages up to 2040 and the complete core) has
+2,024 Lean modules and 21,811 audited declarations in the retained manifest. Capstones
 remain PARTIAL and residual counts remain 0 closed-conditional, 2 NEGATIVE-bounded,
 10 PARTIAL survivors. Every audited declaration uses only the
 three standard axioms. The summary directly below was first written for v2.30 and is
@@ -11,15 +10,15 @@ Stages 388–1146 and is retained as that tranche's historical account, with Sta
 1147–1784 published in v2.35 and stages 1785–2040 in v2.36 after it. The rest of the file is the
 6 November account of the foundation results; those results still hold and are not repeated above.
 
-## The complete core (v2.36, December 2026)
+## The complete core (v2.36 and v2.37, December 2026)
 
 An existence theorem from primitives closes the loop from events to settlement in one economy, with
 no last date and uncertain shocks (`CompleteLoopVoteTreeJoin.complete_no_last_date`). A second one
 covers a vote that also changes how many hours people work (`CompleteLoopHoursVoteJoin.hours_loop`).
 The limits, the results that fail and the questions still open are in
-`docs/RELEASE_NOTES_2026-12-24_v2.36.md`. The core does not discharge the older capstones.
+`docs/RELEASE_NOTES_2026-12-25_v2.37.md`. The core does not discharge the older capstones.
 
-Added on the main branch since v2.36:
+Added in v2.37:
 
 - Lasting jumps in costs with a reserve and no last date, when what a shock brings may depend on the
   history and at most `N` jumps last along each (`CompleteLoopRepairLasting.lasting_no_last_date`).
@@ -38,9 +37,9 @@ Added on the main branch since v2.36:
   yearly numbers is **OPEN**.
 - The older parts: 25 files beside the older capstones and Stages 1785 to 2040, each with a note
   `docs/stages/OLDER_*.md`. `CoreJointTuple`, `CoreMargins`, `CoreFirms` and `CoreAtTheEdges` read the
-  older capstones' objects from the core. The rest answer gaps of single stages, by proof or by
-  counterexample. No label changes. People born at each date stay **OPEN**.
-  `docs/OLDER_GAPS.csv` lists all 411 gaps: 102 settled, 145 in part with what is missing, 11 joined by later
+  older capstones' objects from the core. The rest answer gaps of single stages, in full or in part, by
+  proof or by counterexample. No label changes. People born at each date stay **OPEN**.
+  `docs/OLDER_GAPS.csv` lists all 411 gaps: 69 settled, 178 in part with what is missing, 11 joined by later
   stages, 152 that need data, law or a judgement, and one open.
 
 ## Where we stood before the core (stages up to 1784)
@@ -107,7 +106,7 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** Release v2.36 has 1,995 Lean modules and 21,469 audited results, each resting
+- **Scale.** Release v2.37 has 2,024 Lean modules and 21,811 audited results, each resting
   only on the three standard axioms of mathematics. To our knowledge this is one of the
   largest machine-checked bodies of economic theory. Anyone can rebuild it from source.
 - **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always

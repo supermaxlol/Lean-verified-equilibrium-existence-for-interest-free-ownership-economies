@@ -46,7 +46,9 @@ prove that the number in it is at least a threshold, and show nothing else.
 - Groups in which the equation is hard are not given. Privacy and soundness do
   not need one. Only the firmness of the seal does.
 
-## Older gaps this answers
+## Older gaps this bears on
+
+Some are settled here and some only in part. `docs/OLDER_GAPS.csv` says which, row by row.
 
 - 1889 to 1894 and the stages that rest on them: a real proof system in place of an interface, with completeness, soundness and privacy proved.
 - A finding on the interface itself: under the definitions of Stage 1891 a statement is valid exactly when the checker has access, so an empty proof passes all three tests.

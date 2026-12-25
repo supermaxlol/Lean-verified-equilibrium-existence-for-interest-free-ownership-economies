@@ -38,7 +38,9 @@ dates, so the paths are treated here.
   part. This file does not.
 - The gate looks at capital only.
 
-## Older gaps this answers
+## Older gaps this bears on
+
+Some are settled here and some only in part. `docs/OLDER_GAPS.csv` says which, row by row.
 
 - 1854, 1855, 1857 and 1860: the steps of the loop from production in place of +5 and +2.
 - 1877 and 1980: a step that is not stipulated.

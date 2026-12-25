@@ -40,7 +40,9 @@ those of the stages.
   wrong observation that nobody contests.
 - One budget and equal cost for each review.
 
-## Older gaps this answers
+## Older gaps this bears on
+
+Some are settled here and some only in part. `docs/OLDER_GAPS.csv` says which, row by row.
 
 - 1816 and 1840: the outcome owed.
 - 1841: a reviewer who is late or silent.

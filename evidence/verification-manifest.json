@@ -43678,7 +43678,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_VOTE_TREE_JOIN",
       "source": "formal/CompleteLoopVoteTreeJoin.lean",
-      "source_sha256": "13be24ba80a9c920381f21b0e7c684885f3c8b1566f5f90645b6571f80b3528b",
+      "source_sha256": "1d3b4c644c99ec209c34bb5261f4ddfa46c343abc58fbe55b617d5dad9df9a74",
       "audit_log": "evidence/axioms/CompleteLoopVoteTreeJoin.txt",
       "audit_log_sha256": "cbe0718d8454aaf6f247b8d73406d032d9a1a1a647352d9d13fe7e654c9af5cc",
       "audited_declarations": [
@@ -44539,7 +44539,7 @@
       "stage": "OLDER",
       "title": "One joint equilibrium with its parts derived",
       "source": "formal/CoreJointTuple.lean",
-      "source_sha256": "530009f2f32c27e6db2bae4cb2e173e11c234bca7e360aa57ea4fd96aa3953fb",
+      "source_sha256": "2d751bd4511873f16e2fabae6ae1351775b287ce47269ee61e09267a2feb0e17",
       "audit_log": "evidence/axioms/CoreJointTuple.txt",
       "audit_log_sha256": "e2ae6531bfa351a881aacdfb21cb3659988b8692d1ef6a942db2ca3ad9da56ac",
       "audited_declarations": [
@@ -44591,7 +44591,7 @@
       "stage": "OLDER",
       "title": "What each condition of the dated path is for",
       "source": "formal/DatedPathNegatives.lean",
-      "source_sha256": "05808d478a8de3d03087eb0bc6cd155704f54fbb4e449a35984092040431a0dd",
+      "source_sha256": "87ea6e81a58e3776d1b1ddeaca7c54a9f33fb0b356645665f8009ad0783defa0",
       "audit_log": "evidence/axioms/DatedPathNegatives.txt",
       "audit_log_sha256": "3be971a54de48fdcda68e9564eca96457eb7f7fd9fcf8d407951802ff4274d45",
       "audited_declarations": [
@@ -44821,7 +44821,7 @@
       "stage": "OLDER",
       "title": "Who sets the order, who votes, and who tells the truth",
       "source": "formal/AgendaAndTurnout.lean",
-      "source_sha256": "daf77604b36855635aa3b9ec391da860f0f6cf8115c1f97209a730e959a7a033",
+      "source_sha256": "89ed915de7173dc42fd2d7420e30b1affec5bab1dd38918fe6cdcb15572c3799",
       "audit_log": "evidence/axioms/AgendaAndTurnout.txt",
       "audit_log_sha256": "0c754076b1c458253cd0ca782f907d77af28810c327b53d55e0a734687fe755f",
       "audited_declarations": [

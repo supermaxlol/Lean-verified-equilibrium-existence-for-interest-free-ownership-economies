@@ -3,12 +3,12 @@
 **Can an economy run on ownership instead of interest?
 We have machine-checked a large part of the answer, and we say plainly which parts are still open.**
 
-## Where we stand (v2.36, December 2026)
+## Where we stand (v2.37, December 2026)
 
-The latest release is v2.36. It holds the complete core and stages up to 2040, with 1,995 Lean
-modules and 21,469 audited declarations, all on the standard axioms only. The release notes are in
-[`docs/RELEASE_NOTES_2026-12-24_v2.36.md`](docs/RELEASE_NOTES_2026-12-24_v2.36.md). The main branch is ahead of the
-release, with 2,024 modules and 21,811 audited declarations. What was added since is marked below.
+The latest release is v2.37. It holds the complete core and stages up to 2040, with 2,024 Lean
+modules and 21,811 audited declarations, all on the standard axioms only. The release notes are in
+[`docs/RELEASE_NOTES_2026-12-25_v2.37.md`](docs/RELEASE_NOTES_2026-12-25_v2.37.md). They also correct sentences in the
+notes of v2.36 that said too much. What is new in v2.37 is marked below.
 
 **In one sentence:** within a stated class of models, a computer has checked an interest-free
 competitive equilibrium for a two-date exchange economy, and many results about production,
@@ -23,20 +23,22 @@ joint map.
 from primitives in which the loop is one economy, within the limits named here. With no last date and
 uncertain shocks, there is an equilibrium in which households plan without borrowing, vote on who pays
 the institution's levy and on new compute, and every use of output is named at every date
-(`CompleteLoopVoteTreeJoin.complete_no_last_date`; chosen hours in `complete_hours`). There is also one
+(`CompleteLoopVoteTreeJoin.complete_no_last_date`; chosen hours in `complete_hours`). Each ballot there
+changes one date's split or one date's investment, with later returns taken as given. The cost of work is
+given there, and with chosen hours it is proved to be the real one. There is also one
 in which that vote changes how many hours people work, with no last date
 (`CompleteLoopHoursVoteJoin.hours_loop`) and for any finite number of dates
 (`CompleteLoopHoursVoteTight.split_votes_tight`). The limits: the levy's size follows a given rule, its
 cost and the number of failed repairs in a row are bounded, and the equilibrium is not shown to be
-unique. Lasting jumps in costs with no last date are covered, together with a reserve, since the release
+unique. Lasting jumps in costs with no last date are covered, together with a reserve, since v2.37
 (`CompleteLoopRepairLasting.lasting_no_last_date`). There what a shock brings may depend on the history, and
 at most `N` jumps last along each history. That theorem is not joined to the vote that changes hours. An
-owner who never works must start with some claims and be impatient enough. Since the release such owners
+owner who never works must start with some claims and be impatient enough. Since v2.37 such owners
 also vote where the vote changes hours. The finite theorem on hours also needs compute that is scarce at the start and wears
 out fast enough. The one with no last date replaces that by a rule on the use of compute, explained
 below. The capstone stages above keep their PARTIAL label.
 
-**Questions about the core, answered (new in v2.36).** Each answer is for the core with
+**Questions about the core, answered (since v2.36).** Each answer is for the core with
 no last date, within the limits in the header of its file.
 
 - **Paying from measured output, proved** (`CompleteLoopWitness`): with a small error, one honest reading
@@ -44,18 +46,22 @@ no last date, within the limits in the header of its file.
   assumed to be near the truth. With no bound on the error, with no recount, or with all readings wrong
   together, it fails.
 - **The same rules for everyone, proved** (`CompleteLoopSameRules`): one set of numbers binds every
-  household, and renaming households changes nothing when the voting rule names nobody. A rule that names a
-  household breaks it.
+  household. When the voting rule names nobody, households can swap names, each taking all its data along,
+  and the result is still an equilibrium. A rule that names a household breaks it.
 - **Proof of one's own history, proved** (`CompleteLoopOwnHistory`): a true record of a household's own
   dates fixes its claims, dues and income. Leave out one date and it may not. Nothing here shows that a
   record is true.
 - **A floor and the right to leave, proved** (`CompleteLoopExitInfinite`, `CompleteLoopGroupExit`): income
-  from work has a floor under every levy rule in the limits. One household, or a group that works, can take
-  out its claims, and the economy goes on. When everybody takes out all claims, it does not.
-- **The smallest share** (`CompleteLoopLongShare`): among owners who never work, those who are alike keep
-  the ratio of their claims, and in a certain future the less patient one's share goes to zero.
-- **The share of a household that works, for a certain future** (`CompleteLoopLongShareWorkers`, since the
-  release): a less patient household that works holds no claims at dates that never stop coming, when its
+  from work has a floor under every levy rule in the limits. One household can stop holding claims at any
+  date, at the returns of the equilibrium. If it never works it has nothing to live from afterwards. A group
+  can take out all its claims, and the economy goes on with new prices and votes, when everybody in the
+  group works, everybody who stays works or carries claims, and somebody who stays carries claims. When
+  everybody takes out all claims, it does not go on.
+- **The smallest share** (`CompleteLoopLongShare`): among owners who never work and have one curvature,
+  those with the same patience keep the ratio of their claims. In a certain future with financing open, the
+  share of a less patient one goes to zero.
+- **The share of a household that works, for a certain future** (`CompleteLoopLongShareWorkers`, new in
+  v2.37): a less patient household that works holds no claims at dates that never stop coming, when its
   curvature is that of a more patient one. With equal patience, any first division of claims that the vote
   leaves alone can last for ever, so labour, patience and curvature do not settle the share. With real risk
   the long run is **OPEN**, except that households of one kind keep the ratio of their claims.
@@ -67,8 +73,8 @@ no last date, within the limits in the header of its file.
   levy, there are as many outcomes as splits on the ballot. With the split fixed where it takes the same
   part of both incomes, plenty of compute that does not wear out and one given floor on capacity, there is
   exactly one.
-- **One outcome or many, when people differ or compute is short** (`CompleteLoopOutcomes`, since the
-  release): under a rule that needs everybody, or when neither those who work nor the owners who never work
+- **One outcome or many, when people differ or compute is short** (`CompleteLoopOutcomes`, new in
+  v2.37): under a rule that needs everybody, or when neither those who work nor the owners who never work
   carry the vote, one economy has an equilibrium for every split of the levy between claims and wages.
   People may differ, within the conditions of the core. In the second case those who work are of one kind.
   When compute is short, one path of compute gives one outcome, if households start in proportion with one
@@ -76,20 +82,20 @@ no last date, within the limits in the header of its file.
   whether the vote on new compute can end in two ways, whether there is one outcome when people differ with
   the split fixed, and short compute where financing closes.
 - **A vote on the levy that changes hours, proved** (`CompleteLoopHoursVoteJoin`): with no last date, a vote
-  on who pays the levy changes hours and output, and every use of output is named. Since the release,
+  on who pays the levy changes hours and output, and every use of output is named. Since v2.37,
   owners who never work are covered too.
   A rule caps the use of compute at what firms would want under the heaviest levy on wages, and the rest
   stands idle. When compute is scarce at the start and wears out fast enough, all of it is in use and the rule
   never binds (`CompleteLoopHoursVoteCut.split_votes`). When it wears out slowly, a failed repair can leave
   some idle under the rule.
-- **The rule on idle compute can't be dropped, a counterexample** (`CompleteLoopHoursNoRule`, since the
-  release): an economy that meets every other condition has no equilibrium with no last date without the
+- **The rule on idle compute can't be dropped, a counterexample** (`CompleteLoopHoursNoRule`, new in
+  v2.37): an economy that meets every other condition has no equilibrium with no last date without the
   rule in which investment is paid from the rent and compute keeps its floor, and none at all when there is
   no floor. With the rule it has one. The owner who decides the vote switches between two splits, and what
   people save in expecting either one makes it pick the other. Its numbers are chosen to be exact and are
   not yearly. Whether it can happen at yearly numbers is **OPEN**.
 
-**Older parts, since the release.** Twenty-five new files stand beside the older capstones and
+**Older parts (new in v2.37).** Twenty-five new files stand beside the older capstones and
 Stages 1785 to 2040. They read the older joint tuple, saving at the margin, firms, power and
 who pays for institutions from the complete core. They also prove a private proof in three moves
 that needs no assumption, and rules for many items, gates and people at once. Several older tests
@@ -175,7 +181,7 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** Release v2.36 has 1,995 Lean modules and 21,469 audited results, each resting only on
+- **Scale.** Release v2.37 has 2,024 Lean modules and 21,811 audited results, each resting only on
   the three standard axioms of mathematics. To our knowledge this is one of the largest
   machine-checked bodies of economic theory. Anyone can rebuild it from source.
 - **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always
@@ -232,7 +238,7 @@ Shariah ruling.
   No money is lost or created.
 - **The equilibrium path is unique** at every horizon and every issuance level, for any number of
   households with any patience profile (Stages 389, 392–394, 586).
-- **Every step is machine-checked.** Release v2.36 has 1,995 Lean modules and 21,469 audited
+- **Every step is machine-checked.** Release v2.37 has 2,024 Lean modules and 21,811 audited
   results.
   Each one uses only the three standard axioms of mathematics (`propext`, `Classical.choice`,
   `Quot.sound`).

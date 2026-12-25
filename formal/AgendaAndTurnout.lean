@@ -10,8 +10,8 @@ import ConstitutionalChoiceAggregation1874
 
 Stage 1874 adds up rankings and shows a majority cycle. Stages 1993 and 2030 count items
 on an agenda and people in a vote. All three leave open what the order of votes does,
-what absent voters do, and whether voters gain by a false ranking. This file settles
-the three.
+what absent voters do, and whether voters gain by a false ranking. This file treats
+the three, within the limits below.
 
 `MedianStrategyProof` has the good case: with choices on a line and one peak each, no
 one gains by a false report. The cases here have no such line.

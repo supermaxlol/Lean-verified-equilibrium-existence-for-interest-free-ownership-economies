@@ -40,7 +40,9 @@ has no treatment and no bound for a given number of cases, so both are proved he
 - The effect is on the group at hand. Carrying it to another group is a further claim.
 - In the score bound the cases are drawn from the pool one is asking about.
 
-## Older gaps this answers
+## Older gaps this bears on
+
+Some are settled here and some only in part. `docs/OLDER_GAPS.csv` says which, row by row.
 
 - 2035: zero bias from the design, not assumed.
 - 1966 and 1977: an effect against what would have been, and errors of measurement.
