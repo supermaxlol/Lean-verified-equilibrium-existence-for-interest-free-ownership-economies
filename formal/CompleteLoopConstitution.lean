@@ -607,10 +607,16 @@ theorem three_within (m : Fin 3) : Within shock canonicalInstitutionalState mixD
     (1 / 50) 1 (threeCharters m) := by
   have hP : ∀ (h : List Bool) s, 0 < cutP h s := fun _ s => by cases s <;> norm_num [cutP]
   have hA := canonical_tight.2
+  have key : ∀ lo ≤ 200, (raiseRule lo 200 : LevyRule Bool) ∈
+      Keeps (adminCost canonicalInstitutionalState) 200 := fun lo hl h x => by
+    rw [hA]
+    unfold raiseRule
+    split_ifs with hx
+    · exact ⟨le_rfl, fun _ => le_rfl⟩
+    · exact ⟨hl, fun h => absurd h hx⟩
   have hk : (threeCharters m).levy ∈ Keeps (adminCost canonicalInstitutionalState) 200 := by
-    intro h x
-    fin_cases m <;> simp only [threeCharters, tightRule, raiseRule, hA] <;>
-      constructor <;> (try intro hx) <;> split_ifs <;> omega
+    fin_cases m
+    exacts [key 100 (by norm_num), key 100 (by norm_num), key 150 (by norm_num)]
   refine ⟨?_, fun n => ?_, CompleteLoopAmendForever.keeps_row canonical_institutional_viability
     (fun s => by cases s <;> decide) hP hk⟩
   · fin_cases m
@@ -647,8 +653,8 @@ theorem charter_witness :
         (ihl (root (St := Bool))) : ℝ) * (1 / 10000) := by
       have : 0 < levyAt shock canonicalInstitutionalState (threeCharters 0).levy
           (ihl (root (St := Bool))) := by
-        show 0 < tightRule canonicalInstitutionalState (ihl (root (St := Bool))) _
-        unfold tightRule raiseRule
+        rw [show (threeCharters 0).levy = tightRule canonicalInstitutionalState from rfl]
+        unfold levyAt tightRule raiseRule
         rw [canonical_tight.2]; split_ifs <;> norm_num
       exact mul_pos (by exact_mod_cast this) (by norm_num)
     refine (first_split (three_within 0) (by norm_num) hP hP1 (ho 0) (i := 0) ?_ hl).1
@@ -659,8 +665,8 @@ theorem charter_witness :
         (ihl (root (St := Bool))) : ℝ) * (1 / 10000) := by
       have : 0 < levyAt shock canonicalInstitutionalState (threeCharters 1).levy
           (ihl (root (St := Bool))) := by
-        show 0 < tightRule canonicalInstitutionalState (ihl (root (St := Bool))) _
-        unfold tightRule raiseRule
+        rw [show (threeCharters 1).levy = tightRule canonicalInstitutionalState from rfl]
+        unfold levyAt tightRule raiseRule
         rw [canonical_tight.2]; split_ifs <;> norm_num
       exact mul_pos (by exact_mod_cast this) (by norm_num)
     refine (first_split (three_within 1) (by norm_num) hP hP1 (ho 1) (i := 1) ?_ hl).2
