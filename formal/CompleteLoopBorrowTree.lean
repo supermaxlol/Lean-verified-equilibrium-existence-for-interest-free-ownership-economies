@@ -9,7 +9,32 @@ import CompleteLoopVoteTreeOwners
 /-!
 # An equilibrium with loans on every finite tree
 
-HEADER
+The economy of `CompleteLoopVoteTree`, with one change: a household may owe claims, up to a limit
+`s j n` at each node. Claims less debts add up to capital. Who owes has no votes from claims.
+
+A plan is counted from the limit: `p = a + s`. Then `p` is never below zero, and it is a plan of the
+core's household with another income (`CompleteLoopBorrowFloor.lift`). So everything that is proved
+about the core's household is used as it stands.
+
+## PROVED
+
+- `zero_is_core`: with the limit zero the equilibrium is the core's, `CompleteLoopVoteTree.VoteEq`.
+- `heldL_exists`: an equilibrium when capital is read in a band.
+- `votesL_range`: capital never leaves the band, by `CompleteLoopBorrowFloor.loan_range`.
+- `loans_on_every_tree`: for every economy of the core, one band for capital and then one `ε > 0`
+  serve every finite tree with at most `k` closures in a row and all limits up to `ε` times a
+  household's least labour. On each there is a vote equilibrium.
+
+## NEGATIVE
+
+- `last_date_NEGATIVE`: drop only that nobody owes out of a last date. Then everybody owes there as
+  much as it may, and capital carried out is below zero.
+
+## Limits
+
+- The tree is finite. With no last date: `CompleteLoopBorrowForever`.
+- While financing is shut a limit wears down as capital does. This is assumed (`Lims.shut`).
+- `ε` exists and is not computed. Uniqueness is not claimed.
 -/
 
 namespace CompleteLoopBorrowTree
@@ -1335,4 +1360,95 @@ theorem loans_on_every_tree [Nonempty I] {D : VData I κ J} {lbar : ℝ} (b : Vo
   have h8 := mul_le_mul (V.keep.lab_low j n) h7 hF.le (lab_nonneg h j n)
   linarith [sl.lims.nonneg j n]
 
+/-! ## NEGATIVE: loans out of a last date -/
+
+section Last
+
+variable {Nd' I' : Type*} [Fintype Nd'] {T : TreeEcon Nd' I'} {r : Nd' → ℝ} {y : I' → Nd' → ℝ}
+  {j : I'} {p : Nd' → ℝ} {σ : ℝ}
+
+/-- Nobody carries anything out of a last date, counted from the limit. -/
+theorem last_empty (hσ : 0 < σ) (hσ1 : σ ≠ 1) (hπ : ∀ n, 0 < T.π j n) (hd : T.dep ≤ 1)
+    (hF : 0 ≤ T.F0 j) (h : BestN T σ r y j p) {n : Nd'} (hn : ∀ k, T.tr.par k ≠ some n) : p n = 0 := by
+  classical
+  by_contra hne
+  have hp : 0 < p n := lt_of_le_of_ne (h.1 n).1 (Ne.symm hne)
+  set b : Nd' → ℝ := fun k => if k = n then 0 else p k with hbd
+  have hain : ∀ k, ain T j b k = ain T j p k := fun k => by
+    unfold ain
+    rcases hk : T.tr.par k with _ | m
+    · rfl
+    · exact ite_eq_right fun e => hn k (by rw [hk, e])
+  have h0 : ∀ k, 0 ≤ ain T j p k := fun k => by
+    unfold ain
+    rcases T.tr.par k with _ | m
+    · exact hF
+    · exact (h.1 m).1
+  have hbl : Limits T j b := fun k => by
+    rw [hain]
+    by_cases hk : k = n
+    · simp only [hbd, hk, ite_true]
+      exact ⟨le_rfl, fun _ => mul_nonneg (sub_nonneg.mpr hd) (h0 _)⟩
+    · simp only [hbd, hk, ite_false]; exact h.1 k
+  have h1 := first_order hσ hσ1 hπ h hbl
+  have h2 : ∀ k, T.π j k * (cN T r y j p k ^ (-σ) * dir T r j p b k)
+      = if k = n then T.π j n * (cN T r y j p n ^ (-σ) * p n) else 0 := fun k => by
+    unfold dir; rw [hain]
+    by_cases hk : k = n
+    · subst hk; simp [hbd]
+    · simp [hbd, hk]
+  rw [sum_congr rfl fun k _ => h2 k, sum_ite_eq' univ n] at h1
+  simp only [mem_univ, ite_true] at h1
+  linarith [mul_pos (hπ n) (mul_pos (Real.rpow_pos_of_pos (h.2.1 n) (-σ)) hp)]
+
+end Last
+
+/-- **NEGATIVE: drop only that nobody owes out of a last date (PROVED).** Whoever may owe there
+owes as much as it may, since nobody comes to collect. Then capital carried out is below zero, and
+no such allocation has capital in a band above zero. -/
+theorem last_date_NEGATIVE [Fintype Nd] {V : VTree Nd I κ J} {lbar M ch : ℝ} {ψ : Nd → ℝ}
+    {ρ : Nd → ℝ → ℝ} {s : I → Nd → ℝ} {z : Plan Nd} {a : I → Nd → ℝ} (h : VHypT V lbar M ch ψ)
+    (hv : VoteEqL V s ρ z a) {n : Nd} (hn : ¬ Inner V n) (hs : 0 < ∑ j, s j n) :
+    (∀ j, a j n = -s j n) ∧ z n 0 < 0 := by
+  have h1 : ∀ j, a j n = -s j n := fun j => by
+    have := last_empty (T := fr V) (one_pos.trans (h.σ_gt_one j)) (h.σ_gt_one j).ne'
+      (fun k => mul_pos (pow_pos (h.reg.β_pos j) _) (h.pr_pos k)) h.reg.δ_le_one
+      (mul_nonneg (h.x0_nonneg j) h.reg.K0_pos.le) (hv.best j) (n := n) fun k hk => hn ⟨k, hk⟩
+    linarith
+  refine ⟨h1, ?_⟩
+  rw [hv.clear n, sum_congr rfl fun j _ => h1 j, sum_neg_distrib]
+  linarith
+
 end CompleteLoopBorrowTree
+
+#print axioms CompleteLoopBorrowTree.lift_zero
+#print axioms CompleteLoopBorrowTree.zero_is_core
+#print axioms CompleteLoopBorrowTree.ain_lift
+#print axioms CompleteLoopBorrowTree.cN_lift
+#print axioms CompleteLoopBorrowTree.cN_liftV
+#print axioms CompleteLoopBorrowTree.LoanOK.bef_nonneg
+#print axioms CompleteLoopBorrowTree.low_pos
+#print axioms CompleteLoopBorrowTree.wage_low
+#print axioms CompleteLoopBorrowTree.ret_mem
+#print axioms CompleteLoopBorrowTree.lift_low
+#print axioms CompleteLoopBorrowTree.numsL_mem
+#print axioms CompleteLoopBorrowTree.coef_nonneg
+#print axioms CompleteLoopBorrowTree.incL_le
+#print axioms CompleteLoopBorrowTree.eats_pos
+#print axioms CompleteLoopBorrowTree.gainsL_pos
+#print axioms CompleteLoopBorrowTree.splitL_gain
+#print axioms CompleteLoopBorrowTree.muL_pos
+#print axioms CompleteLoopBorrowTree.owe_le
+#print axioms CompleteLoopBorrowTree.investL_gain
+#print axioms CompleteLoopBorrowTree.votesL_of_slopes
+#print axioms CompleteLoopBorrowTree.house_lift
+#print axioms CompleteLoopBorrowTree.heldL_workers
+#print axioms CompleteLoopBorrowTree.mix_loan
+#print axioms CompleteLoopBorrowTree.mixL_floor
+#print axioms CompleteLoopBorrowTree.heldL_exists
+#print axioms CompleteLoopBorrowTree.voteEqL_hold_iff
+#print axioms CompleteLoopBorrowTree.fast_floor
+#print axioms CompleteLoopBorrowTree.votesL_range
+#print axioms CompleteLoopBorrowTree.loans_on_every_tree
+#print axioms CompleteLoopBorrowTree.last_empty
+#print axioms CompleteLoopBorrowTree.last_date_NEGATIVE
