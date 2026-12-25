@@ -2,6 +2,8 @@ import LogShock
 import UndominatedRates
 
 /-! Stage 850: unbounded log rewards on the infinite horizon with random shocks for ANY upper bound `R ≥ 1`
+
+**Status: PROVED.**
 (closes Stage 746's open `R ≥ 2` item and both open blockers flagged in Stage 771 `UndominatedRates`).
 
 In 708's price-impact model, consuming `κ W` and saving `z = (1 − κ) W` yields next wealth `ρ(s) · g(W, κ)` with

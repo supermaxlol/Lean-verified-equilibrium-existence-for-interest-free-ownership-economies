@@ -7,6 +7,8 @@ import Mathlib
 import VotedOwnership
 
 /-!
+
+**Status: PROVED.**
 # One share, one vote: the voted rule still never changes (Stage 891)
 
 Stage 890 fixed the voting weights. Here each household votes with its current share, so the

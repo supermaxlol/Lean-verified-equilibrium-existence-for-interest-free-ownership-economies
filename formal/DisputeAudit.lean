@@ -2,6 +2,8 @@ import PrimaryCRRAFormation
 
 /-! Stage 413: audit attestation and dispute resolution for protection claims.
 
+**Status: PROVED.**
+
 A protection pool holds `funds` and `n` claims. Each claim moves through
 
   filed → approved → (paid | disputed → (upheld → paid | rejected)),  filed → rejected.

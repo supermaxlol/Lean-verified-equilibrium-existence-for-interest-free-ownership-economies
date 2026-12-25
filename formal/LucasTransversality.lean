@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 Stage 297: transversality derived from position limits.
 
 Stage 293 assumed that the terminal term vanishes.  Here it is derived: if every portfolio is

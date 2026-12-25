@@ -8,6 +8,8 @@ import LabourChoice
 import LabourIncomeEffect
 
 /-!
+
+**Status: PROVED.**
 # Labour for every household type (Stage 1003)
 
 Stage 953 solved the interior case `φ m ≤ w` and Stage 954 the corner `w ≤ φ m`. Here both are

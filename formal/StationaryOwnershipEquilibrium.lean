@@ -7,6 +7,8 @@ import Mathlib
 import SelfReproduction
 
 /-!
+
+**Status: PARTIAL.**
 # The stationary ownership equilibrium is the reproduction path (Stage 878)
 
 Stage 876 built a reproduction path (one stock that reproduces itself forever) and ownership

@@ -7,6 +7,8 @@ import Mathlib
 import GrantSaving
 
 /-!
+
+**Status: PROVED.**
 # The joint path keeps rank order (Stage 897)
 
 Stage 893 settled equal patience. With unequal patience and three or more households,

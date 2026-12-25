@@ -9,6 +9,8 @@ import BalancedGrowth
 import StationaryOwnershipEquilibrium
 
 /-!
+
+**Status: PARTIAL.**
 # A growing ownership equilibrium with a fund that owns enterprises (Stage 880)
 
 Stage 878 proved that the stationary reproduction path is an equilibrium. Stage 879 proved that a

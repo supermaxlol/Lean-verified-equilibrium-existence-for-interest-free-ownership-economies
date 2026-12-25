@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PARTIAL.**
 Stage 295: boundary allocations for log and CRRA with `p < 0`.
 
 These felicities are `-∞` at zero.  Lean's real `log 0` and `0 ^ p` are junk finite values,

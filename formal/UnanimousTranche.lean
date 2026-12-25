@@ -2,6 +2,8 @@ import TrancheFromProduction
 
 /-! Stage 825 : the fund's valuation from its members, without a representative patience.
 
+**Status: PROVED.**
+
 820 values the dividend stream for the fund at one patience `δ_f`. Here members have their own per-date patience
 `δ_h ∈ [0, 1)` and fund shares `s_h ≥ 0` (fair shares, `Σ s_h = 1`). Buying the tranche at price `P` costs member `h`
 the share `s_h P` and gives it the share `s_h D` of each date's dividend, worth `s_h D / (1 − δ_h)` to it.

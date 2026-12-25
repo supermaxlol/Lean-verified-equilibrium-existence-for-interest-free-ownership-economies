@@ -7,6 +7,8 @@ import Mathlib
 import ConstrainedEuler
 
 /-!
+
+**Status: PARTIAL.**
 # Spending down: a one-date saving plan that is optimal (Stage 915)
 
 Stage 907 showed that consuming the grant is optimal when starting wealth is small. When starting

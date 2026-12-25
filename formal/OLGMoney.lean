@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 # Stage 369: valued fiat money in a stationary overlapping-generations economy
 
 A first, narrowly scoped treatment of money inside the model. Each period a generation is born,

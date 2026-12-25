@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 # Stage 380: incomplete markets with many assets: the household optimum exists at every
 # arbitrage-free price
 

@@ -2,6 +2,8 @@ import Laguerre
 import PathUniquenessTwoClass
 
 /-!
+
+**Status: PROVED.**
 # Stage 397: path uniqueness for every patience profile, every γ > 1, every horizon
 
 Setting: the stage-364 system with no issuance (`g = 0`), `IsFix N π c κ ρ` with

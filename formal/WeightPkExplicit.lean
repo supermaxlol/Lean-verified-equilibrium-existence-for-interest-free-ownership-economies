@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 Stage 339 (discharges the scalar hypothesis of stage 336): the one-variable inequality for the
 weight `p_k` holds with an explicit exponent.
 

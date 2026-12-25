@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PARTIAL.**
 # Stage 389: path uniqueness at every horizon without issuance (one patience level, or γ < 2)
 
 Stage 387 (`PathUniquenessH2.lean`) proved uniqueness of the equilibrium path of the stage 364

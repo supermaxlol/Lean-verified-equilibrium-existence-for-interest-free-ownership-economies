@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PARTIAL.**
 # Stage 378: a unique path at every finite horizon, heterogeneous patience, `γ` near one
 
 Stage 373 proved uniqueness of the stage 364 equilibrium path with heterogeneous patience and

@@ -2,6 +2,8 @@ import KnifeEdgeEqualisation
 
 /-! Stage 589: equalisation for any number of households below the two-household line.
 
+**Status: PROVED.**
+
 Stages 587 and 588 proved, for two households under power costs `g(k) = (b k)^r` and the mixed
 payout rule `k_i = lam + (1 − lam) x_i`, that shares equalise from every positive start if and
 only if `r (1 − lam) ≤ 1 + lam`. Stage 485 gave the local value `r (1 − lam) = 1 + (n − 1) lam` for

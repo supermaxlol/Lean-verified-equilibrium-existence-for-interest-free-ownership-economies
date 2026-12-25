@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 Stage 257: the maximum theorem for correspondences.
 
 For a continuous objective `f` and a constraint correspondence `B` with closed graph that

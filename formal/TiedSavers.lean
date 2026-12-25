@@ -7,6 +7,8 @@ import Mathlib
 import ManySaverReduce
 
 /-!
+
+**Status: PROVED.**
 # No borrowing with several most patient households: the path the shares take (Stage 993)
 
 Under the no-borrowing limit, the stationary state of Stage 908 has only the most patient

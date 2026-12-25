@@ -2,6 +2,8 @@ import RiskAverseFeedback
 
 /-! Stage 473: the limit of the risk-averse holdings-feedback dynamic.
 
+**Status: PROVED.**
+
 Stage 467 showed that under pure pro-rata payout with mean-variance contributors (risk
 penalty `v`, cost `κ`) the larger-to-smaller holdings ratio never rises when `v ≤ κ`. Open
 were strict decrease, the limit, and `v > κ`.

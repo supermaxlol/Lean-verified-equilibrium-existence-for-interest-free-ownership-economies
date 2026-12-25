@@ -7,6 +7,8 @@ import Mathlib
 import ManySaverInvariant
 
 /-!
+
+**Status: PROVED.**
 # Many savers: a Lyapunov ratio that shrinks every period (Stage 986)
 
 Setting of Stages 984 and 985, with `κ_i > 0`, `γ > 0` and `0 ≤ λ < 1`. Let `s*` be the

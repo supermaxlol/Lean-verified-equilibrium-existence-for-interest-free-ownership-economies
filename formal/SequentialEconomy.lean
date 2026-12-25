@@ -1,6 +1,8 @@
 import ArrowDebreuGeneral
 
 /-!
+
+**Status: PROVED.**
 # Stage 840: a sequential economy with a budget at every date
 
 Stage 839 used one budget per household over all dated goods. That lets a household sell

@@ -2,6 +2,8 @@ import VotedCycle
 
 /-! Stage 501: owners' control decisions inside the recurring cycle.
 
+**Status: PROVED.**
+
 After issue and before the state is known, the owners of each project `j` vote, one unit one vote,
 on a tilt `a_j ∈ [0,1]` from the issued payoffs `R` to an alternative design with payoffs `B`. The
 pool is then voted on (equal votes) given the tilts, and the period ends as in stage 497.

@@ -2,6 +2,8 @@ import ExactClaims
 
 /-! Stage 519: claiming too little, damage done on purpose, and side deals.
 
+**Status: PROVED.**
+
 Same claims pool as stages 502, 513 and 518.
 
 (i) `underclaim`: a larger claim never lowers the member's resources before fines, so claiming less than the loss

@@ -8,6 +8,8 @@ import ManySaverConverge
 import ManySaverBounds
 
 /-!
+
+**Status: PROVED.**
 # Many savers: what sets the speed of convergence (Stage 990)
 
 Setting of Stages 986–988. Write `θ = (1 + λγ) / (1 + γ)`, the weight that issuance leaves on old

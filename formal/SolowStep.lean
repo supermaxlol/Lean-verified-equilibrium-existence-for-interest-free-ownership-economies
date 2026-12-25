@@ -6,6 +6,8 @@ Authors: Shehzad Ahmed
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 # Partial depreciation: the one-step map (Stage 951)
 
 Stages 945 to 948 needed full depreciation. Here `0 < δ ≤ 1`. Reinvest a fixed share `s` of

@@ -7,6 +7,8 @@ import Mathlib
 import TieConvergence
 
 /-!
+
+**Status: PROVED.**
 # Where tied savers end up (Stage 941)
 
 On Stage 940's path, with `S` nonempty, `γ > 0` and `λ < 1`:

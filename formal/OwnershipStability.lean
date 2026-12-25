@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PARTIAL.**
 # Stage 351: the benchmark ownership economy is globally stable
 
 Households share Cobb–Douglas (log) weights `α s > 0` with `∑ α = 1` (the demand rule

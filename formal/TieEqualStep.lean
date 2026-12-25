@@ -7,6 +7,8 @@ import Mathlib
 import ConstrainedShares
 
 /-!
+
+**Status: PROVED.**
 # Tied savers with equal saving fractions: one step (Stage 939)
 
 Stage 930 showed that under a tie at the top patience, resting ownership is not pinned down by

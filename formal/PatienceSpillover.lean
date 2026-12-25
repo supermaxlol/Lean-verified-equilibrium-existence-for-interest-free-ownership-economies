@@ -8,6 +8,8 @@ import ProductionHolder
 import WageGrant
 
 /-!
+
+**Status: PROVED.**
 # A more patient holder raises everyone's wage (Stage 932)
 
 In the stationary state of Stages 917 and 921 the capital stock is set by the patience `b` of the

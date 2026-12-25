@@ -3,6 +3,8 @@ import CrraCycle
 
 /-! Stage 510: the recurring cycle with a foreseen pool.
 
+**Status: PROVED.**
+
 Common beliefs. `E : Economy Sx J Unit` gives projects, payoffs, beliefs and the pooling rate `τ = E.τ > 0`;
 its saving rate and surplus share are not used. A period starts with savings `S_h ≥ 0` with positive
 total `A`. The market portfolio is the one-household equilibrium at savings `A`, and household `h` holds the

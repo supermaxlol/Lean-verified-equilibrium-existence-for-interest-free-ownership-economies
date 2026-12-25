@@ -8,6 +8,8 @@ import EvidenceMechanism
 import GeneralEvidence
 
 /-!
+
+**Status: PARTIAL.**
 # Evidence, verification and financing in one equilibrium (Stage 1059)
 
 A funder finances a claim of size `m` against a pool. False claims gain `G`; checks find them
@@ -31,6 +33,8 @@ determined together is not.
 
 **Not claimed here.** That witnesses are truthful. Results follow from the evidence system's
 assumptions.
+
+**Composition correction.** `collusion_proof_855` is related and NOT used in the proof in this file. Wording above saying this file composes or joins it should be read that way.
 -/
 
 namespace EvidenceFinancing

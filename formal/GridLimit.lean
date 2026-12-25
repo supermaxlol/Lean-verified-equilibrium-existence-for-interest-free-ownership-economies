@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PARTIAL.**
 # Stage 343: stability of optimal trades under locally uniform limits
 
 The grid route to the continuum: rationalise the given excess demand exactly on finer and finer

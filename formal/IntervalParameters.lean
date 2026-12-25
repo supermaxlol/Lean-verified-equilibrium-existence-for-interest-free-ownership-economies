@@ -7,6 +7,8 @@ import Mathlib
 import CapacityReplacement
 
 /-!
+
+**Status: PROVED.**
 # Interval and uncertain parameters (Stage 1092)
 
 Parameters known only to lie in intervals. Each result says that the computed bounds contain

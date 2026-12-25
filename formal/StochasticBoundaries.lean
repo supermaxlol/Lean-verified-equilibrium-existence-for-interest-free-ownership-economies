@@ -10,6 +10,8 @@ import BirkhoffNonErgodic
 import ErgodicShares
 
 /-!
+
+**Status: PROVED.**
 # Stochastic stability and its failure boundaries (Stage 1049)
 
 Where the stochastic results stop holding.

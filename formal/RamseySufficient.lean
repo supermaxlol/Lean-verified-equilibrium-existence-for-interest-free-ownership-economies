@@ -7,6 +7,8 @@ import Mathlib
 import RamseyConcave
 
 /-!
+
+**Status: PROVED.**
 # Euler plus transversality is enough for optimality, with partial depreciation (Stage 980)
 
 Resources `f(K) = A K^α + (1-δ)K` (Stage 979), log utility, discount `0 < β < 1`. A path of

@@ -7,6 +7,8 @@ import Mathlib
 import GrantSaving
 
 /-!
+
+**Status: PROVED.**
 # Any number of households with equal patience: one resting point, reached geometrically
 (Stage 893)
 

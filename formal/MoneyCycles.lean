@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 # Stage 385: existence of two-cycles in the money economy, from the slope at `m*`
 
 Stage 384 found one explicit two-cycle (`γ = 3`, the path `1, 8, 1, 8, …`) but had no general

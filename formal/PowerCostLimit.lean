@@ -3,6 +3,8 @@ import RiskAverseLimit
 
 /-! Stage 474: the limit of the power-cost holdings-feedback dynamic.
 
+**Status: PROVED.**
+
 Stage 468: with cost `κc^p/p` household `i` adds `(b x_i)^r` to its holdings each date
 (`b = θ/κ`, `r = 1/(p−1)`), and for `r ≤ 1` (`p ≥ 2`) the larger-to-smaller holdings ratio
 never rises. Open were strict monotonicity and the limit.

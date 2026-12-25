@@ -2,6 +2,8 @@ import RepeatedShocks
 
 /-! Stage 829: which capacity and reserve pay every claim on every path.
 
+**Status: PROVED.**
+
 826 fixes the regular capacity `C` and the reserve target `T` and asks which claims paths are paid. Here `C` and
 `T` are chosen. Claims at each date lie in `[0, Lmax]`; the excess over capacity is `L t − C`, and the buffer
 shortfall is 826's `d`. A pair `(C, T)` covers when every claims path in `[0, Lmax]` is paid in full at every date.

@@ -8,6 +8,8 @@ import ManySaverConverge
 import ManySaverOrder
 
 /-!
+
+**Status: PROVED.**
 # Households that save by patience: the share path converges, ordered by patience (Stage 992)
 
 Stage 885 showed that a log saver with patience `β_i` carries the fraction `β_i` of its total

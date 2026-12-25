@@ -7,6 +7,8 @@ import Mathlib
 import ManySaverOrder
 
 /-!
+
+**Status: PROVED.**
 # Many savers: equal saving gives equal shares, unequal saving does not (Stage 971)
 
 Setting of Stages 967 and 970, with a stationary split `s` on the simplex.

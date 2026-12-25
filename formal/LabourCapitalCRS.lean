@@ -9,6 +9,8 @@ import HolderLabour
 import WageGrant
 
 /-!
+
+**Status: PROVED.**
 # Labour, wages and capital at the stationary state, solved together (Stage 966)
 
 Output is `Y = A K^α L^(1-α)`. Write `k = K / L` for capital per unit of labour.

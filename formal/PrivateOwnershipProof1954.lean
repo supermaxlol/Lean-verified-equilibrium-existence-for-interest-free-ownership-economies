@@ -8,6 +8,8 @@ import SelectiveDisclosure1898
 import RangeAndThresholdProof1900
 
 /-!
+
+**Status: PARTIAL.**
 # Stage 1954 — PrivateOwnershipProof1954 (PARTIAL)
 
 Plan confirmation (FULL_PLAN_1881_1960, Wave X 1953-1960, read in full):

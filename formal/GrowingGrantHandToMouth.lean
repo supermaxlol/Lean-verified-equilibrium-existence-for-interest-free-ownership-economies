@@ -7,6 +7,8 @@ import Mathlib
 import ConstrainedEuler
 
 /-!
+
+**Status: PROVED.**
 # Hand-to-mouth under growing grants (Stage 913)
 
 In the issuance economy the equal part of new shares grows with the stock, so a household's

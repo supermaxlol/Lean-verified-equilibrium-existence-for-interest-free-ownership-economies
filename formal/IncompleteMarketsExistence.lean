@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PARTIAL.**
 # Stage 382: incomplete markets with one good per state: continuity of demand and the
 # reduction of equilibrium to clearing of payoffs
 

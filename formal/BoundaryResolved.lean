@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PARTIAL.**
 # Stage 345: the boundary of a closed cap, resolved
 
 Stage 341 left open whether Debreu's trade is the unique maximiser at boundary prices of a closed

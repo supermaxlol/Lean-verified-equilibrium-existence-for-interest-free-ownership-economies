@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 Stages 332–333 (extend stage 329): an explicit endowment bound, and when no rescaling is needed.
 
 * `mx`, `cZ`, `Mbd` — the net trades of stage 326 written out, and the explicit number

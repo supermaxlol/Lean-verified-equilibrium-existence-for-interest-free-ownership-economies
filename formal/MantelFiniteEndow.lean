@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PARTIAL.**
 Stage 329 (extends stage 326): endowments.  Consumer `i` has endowment `e_i` (every
 coordinate at least `λ M`) and consumption utility `c ↦ u_i((c − e_i)/λ)`, still continuous,
 concave and strictly monotone; demand `e_i + λ x_i` is unique on `p·c ≤ p·e_i`, consumption is

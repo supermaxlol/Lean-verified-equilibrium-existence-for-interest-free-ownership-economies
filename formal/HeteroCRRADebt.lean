@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PARTIAL.**
 # Stage 354: equity and debt with heterogeneous CRRA — the bond is traded
 
 Stage 285: with a share of output and a bond paying one in every state, and a *common*

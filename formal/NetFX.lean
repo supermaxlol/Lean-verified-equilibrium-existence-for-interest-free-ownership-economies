@@ -2,6 +2,8 @@ import ShockIncidence
 
 /-! Stage 813 : the project's net foreign-exchange contribution under ownership and under debt.
 
+**Status: PROVED.**
+
 Per state `s` (probability `π s`), all in foreign units: export receipts `FXR s`, imported running inputs `FXI s`,
 and the foreign earnings forgone by not using the same resources otherwise, `FXO s ≥ 0` (zero for genuinely stranded
 energy). The project's gross foreign surplus is `G s = FXR s − FXI s`. Following the paper (§10.1),

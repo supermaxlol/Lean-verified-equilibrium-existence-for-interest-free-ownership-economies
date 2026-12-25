@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 Stage 316: the Mantel utility is upper semicontinuous (`uu_usc`, `mantel_usc`), via compactness
 of convex hulls of compact sets (`hull_compact`, Carathéodory).
 

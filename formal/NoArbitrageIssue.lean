@@ -6,6 +6,8 @@ Authors: Shehzad Ahmed
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 # Bids chosen given the price: the no-arbitrage issue price (Stage 887)
 
 Stage 884 sold the pro-rata part of issuance at a price. The bids were a fixed rule. Here bidders

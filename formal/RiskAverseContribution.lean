@@ -2,6 +2,8 @@ import ConvexContribution
 
 /-! Stage 454: risk-averse contributors.
 
+**Status: PROVED.**
+
 Extends stage 452. The return per unit contributed is uncertain with mean `θ` and variance
 `s ≥ 0`. A contributor keeping fraction `α` of the return bears variance `α² s c²` and has
 mean-variance preferences with risk aversion `γ ≥ 0`. With `v = γ s` its payoff is

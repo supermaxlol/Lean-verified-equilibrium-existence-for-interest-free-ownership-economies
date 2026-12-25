@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PARTIAL.**
 # Stage 373: a unique two-period path with heterogeneous patience and `γ ≠ 1`
 
 Stage 370 proved uniqueness of the finite-horizon equilibrium path of stage 364 for log utility,

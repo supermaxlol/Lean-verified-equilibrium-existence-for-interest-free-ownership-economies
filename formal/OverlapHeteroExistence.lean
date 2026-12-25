@@ -2,6 +2,8 @@ import OverlapUniqueness
 import IncompleteMarketsExistence
 
 /-! Stage 490: joint equilibrium with overlapping payoffs, heterogeneous beliefs and
+
+**Status: PROVED.**
 endogenous project selection.
 
 Stage 483 proved uniqueness for log households with any positive beliefs; stage 489 proved

@@ -1,6 +1,8 @@
 import PathUniquenessNoIssuance
 
 /-!
+
+**Status: PARTIAL.**
 # Stage 393: path uniqueness, heterogeneous patience, every `γ > 1` with bounded spread
 
 Stage 389 proved uniqueness of the no-issuance (`g = 0`) equilibrium path for heterogeneous

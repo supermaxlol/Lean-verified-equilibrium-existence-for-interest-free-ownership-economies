@@ -4,6 +4,8 @@ import EffortCycle
 
 /-! Stage 507: one recurring period with all the events of stages 490–502.
 
+**Status: PROVED.**
+
 Order of events: managers choose effort under the contract owners prefer (495, 499); investors know
 the adjudicated claims on each project and buy units at equilibrium prices, with start-up costs,
 capacity, overlapping payoffs and different beliefs (490); unit holders vote on control, project by

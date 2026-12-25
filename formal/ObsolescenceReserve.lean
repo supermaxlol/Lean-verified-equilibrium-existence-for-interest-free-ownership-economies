@@ -2,6 +2,8 @@ import Mathlib
 
 /-! Stage 812 : the retention rule that keeps productive capacity against obsolescence, and the debt spiral.
 
+**Status: PROVED.**
+
 A productive asset of value `K t` yields cash `y K t` per period (`y > 0`) and loses a share `δ t ∈ [0, δ̄]` of its
 value to obsolescence and wear (any path below the bound `δ̄ < 1`).
 

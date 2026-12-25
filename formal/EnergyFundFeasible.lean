@@ -2,6 +2,8 @@ import EnergyFundEquilibrium
 
 /-! Stage 828 : the 817 capstone with every share feasible and the allocation constructed.
 
+**Status: PROVED.**
+
 The 817 statement takes a candidate allocation `x` that is at least as good as every feasible allocation, but does
 not require `x` itself to be feasible; it gives `Q / M ≤ 1` but not `0 ≤ Q / M`; and it takes a retention `r ≥ δ̄ / y`
 without `r ≤ 1`. Here:

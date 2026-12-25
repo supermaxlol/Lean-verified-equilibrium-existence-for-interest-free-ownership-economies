@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PARTIAL.**
 Stage 331 (extends stage 330): unique demand on a continuum of prices.
 
 Debreu's constant-weight consumer `x q = c (e_k − q_k q)` on any set `P` of unit prices with

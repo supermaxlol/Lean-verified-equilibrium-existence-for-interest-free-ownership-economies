@@ -2,6 +2,8 @@ import VotedCycle
 
 /-! Stage 502: claims, disputes and insolvency inside the recurring cycle.
 
+**Status: PROVED.**
+
 Two layers of claims act after the state is known.
 
 *Claims on projects.* Third parties hold claims of `D s j` per unit against project `j`; adjudication

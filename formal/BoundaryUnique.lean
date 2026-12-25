@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PARTIAL.**
 Stage 335 (extends stage 334): unique demand for Debreu's consumer with slowly varying weights.
 
 Debreu's consumer with weight `w q > 0` trades `dx w k q = w q · (e_k − q_k q)` at unit price `q`.

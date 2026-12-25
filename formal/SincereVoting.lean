@@ -7,6 +7,8 @@ import Mathlib
 import ForwardVoting
 
 /-!
+
+**Status: PROVED.**
 # Strategic voters gain nothing from voting strategically (Stage 890)
 
 Stage 883 compared constant plans. A strategic voter might instead vote today to steer

@@ -2,6 +2,8 @@ import HoldingsFeedback
 
 /-! Stage 463: mixed payout rules in the holdings-feedback dynamic.
 
+**Status: PROVED.**
+
 Stage 462 paid all output pro rata to holdings, and shares were frozen forever. Here a fraction
 `lam ∈ [0, 1]` of the output of each contribution goes to its contributor and `1 − lam` is paid
 pro rata to holdings. Household `i` with share `x_i` keeps `lam + (1−lam) x_i` of what its

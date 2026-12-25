@@ -4,6 +4,8 @@ import UncertainRun
 import GrowingState
 
 /-! Stage 443: one composed multi-period stochastic run, compared under alternative
+
+**Status: PROVED.**
 governance rules on every shock path.
 
 Shocks `ω : ℕ → Sh` (any type of states, any path) select at each date both

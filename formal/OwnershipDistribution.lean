@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PARTIAL.**
 Stage 250 (Study A): initial ownership and distribution.
 
 Households `h : H` hold labour income `L h` and ownership share `θ h` of a firm with

@@ -2,6 +2,8 @@ import LossReserve
 
 /-! Stage 826 : the reserve under repeated shocks, path by path.
 
+**Status: PROVED.**
+
 818 covers one date's shock to a full buffer. Here claims arrive every date. At date `t` accepted claims are `L t`,
 the regular capacity is `C`, and `x t = L t − C`. Unused capacity refills the buffer up to the target `T`; claims above
 capacity are paid from the buffer. The shortfall of the buffer below `T` is `d t` (`d 0 = 0`):

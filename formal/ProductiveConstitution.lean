@@ -4,6 +4,8 @@ import WelfareObjective
 
 /-! Stage 823 : one productive-finance constitution, derived from primitives in one theorem.
 
+**Status: PROVED.**
+
 Primitives (nothing else is given):
 * households `h`: endowment `w_h > 0`, patience `δ_h > 0` (819);
 * production: technology `A > c`, tranche share `g > 0` (820); the fund's patience `δ_f` and the seller's `δ_s`, with

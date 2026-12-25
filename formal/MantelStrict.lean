@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 Stage 300: Mantel on finite price sets with strictly concave utilities and unique demand.
 
 Stage 296 used Afriat utilities, which are concave but piecewise linear, so demand need not be

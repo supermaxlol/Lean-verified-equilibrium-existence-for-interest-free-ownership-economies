@@ -7,6 +7,8 @@ import FixedPointTheorems.brouwer
 import InvariantLaws
 
 /-!
+
+**Status: PROVED.**
 # Stationary laws for every finite Markov kernel (Stage 1110)
 
 Closes the gap named in Stage 1047.

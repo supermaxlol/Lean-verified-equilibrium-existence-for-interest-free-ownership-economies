@@ -6,6 +6,8 @@ Authors: Shehzad Ahmed
 import EventEconomy
 
 /-!
+
+**Status: PROVED.**
 # From recognised states to rights and obligations (Stage 1102)
 
 **Results.**

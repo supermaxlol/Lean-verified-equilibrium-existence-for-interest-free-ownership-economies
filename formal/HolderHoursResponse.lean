@@ -7,6 +7,8 @@ import Mathlib
 import HolderFixedPoint
 
 /-!
+
+**Status: PROVED.**
 # How the holder's hours respond to workers' hours and to capital income (Stage 974)
 
 Setting of Stage 965: wage `w > 0`, capital income per unit of labour `ρ`, leisure weight

@@ -7,6 +7,8 @@ import MilestoneEvidenceAndPayment1958
 import PrivacyPreservingGateCapstone1912
 
 /-!
+
+**Status: PARTIAL.**
 # Stage 1959 — ESCPrivacyPreservingTransaction1959 (PARTIAL)
 
 Plan confirmation (FULL_PLAN_1881_1960, Wave X 1953-1960, read in full):

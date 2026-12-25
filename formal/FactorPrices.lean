@@ -7,6 +7,8 @@ import Mathlib
 import LabourCapitalCRS
 
 /-!
+
+**Status: PROVED.**
 # Factor prices away from the stationary state (Stage 1005)
 
 Output is `Y = A K^α L^(1-α)` with `0 < α < 1`, `A > 0`, capital `K > 0` and labour `L > 0`.

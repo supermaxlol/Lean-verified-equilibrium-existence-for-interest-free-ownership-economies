@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PARTIAL.**
 Stage 321: moral hazard under limited liability, debt versus profit sharing.
 
 Finite outcomes `s`, output `y s ≥ 0`, outcome probabilities `πH` (effort) and `πL` (shirking),

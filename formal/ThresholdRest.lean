@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PARTIAL.**
 # Stage 368: long-run distributions under threshold (discontinuous) access
 
 Stage 365 proved that a long-run distribution exists when saving and access rules are

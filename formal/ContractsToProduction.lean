@@ -11,6 +11,8 @@ import EventEconomy
 import CapacityReplacement
 
 /-!
+
+**Status: PARTIAL.**
 # From contracts to funding, ownership, investment and production (Stage 1103)
 
 The amount a book of contracts has paid, `F = payable cs h s.paid`, is spent each period on a

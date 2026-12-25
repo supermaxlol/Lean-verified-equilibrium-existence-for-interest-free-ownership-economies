@@ -7,6 +7,8 @@ import Mathlib
 import NoArbitrageIssue
 
 /-!
+
+**Status: PARTIAL.**
 # Bidders with limited cash (Stage 894)
 
 Stage 887 assumed bidders can pay any amount. Here the bidders together hold cash `C ≥ 0`. Below

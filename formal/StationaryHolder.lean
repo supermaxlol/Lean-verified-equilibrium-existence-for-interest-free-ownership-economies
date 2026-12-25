@@ -7,6 +7,8 @@ import Mathlib
 import ConstrainedEuler
 
 /-!
+
+**Status: PARTIAL.**
 # Who holds capital under the no-borrowing limit (Stage 908)
 
 Stage 907 gave a test for optimal saving with the no-borrowing limit. This stage applies it to

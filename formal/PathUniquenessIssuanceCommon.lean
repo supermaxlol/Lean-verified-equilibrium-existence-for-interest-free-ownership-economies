@@ -1,6 +1,8 @@
 import PathUniquenessNoIssuance
 
 /-!
+
+**Status: PARTIAL.**
 # Stage 392: path uniqueness with issuance, common patience, every `γ > 1`
 
 Stage 389 (`PathUniquenessNoIssuance.lean`) proved uniqueness of the equilibrium path of the

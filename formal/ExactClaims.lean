@@ -2,6 +2,8 @@ import HonestClaims
 
 /-! Stage 518: when honest claims are optimal, exactly.
 
+**Status: PARTIAL.**
+
 A member with loss `l` files `l + d`; others file `O`; the fund is `P`; what is left is refunded equally among `N`.
 An audit occurs with probability `a` and costs `F d`. Stage 513 showed `1 ≤ a F` is enough.
 

@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PARTIAL.**
 Stage 309: Moral hazard, profit sharing and interest-free debt.
 
 Effort is high or low and shifts the distribution of output: `πH`, `πL` over finitely many states

@@ -2,6 +2,8 @@ import SecondaryJoint
 
 /-! Stage 421: uniqueness of the log-household equilibria of stages 414 and 415.
 
+**Status: PROVED.**
+
 Stages 414 and 415 proved existence. For log households both equilibria are also unique.
 
 Proved:

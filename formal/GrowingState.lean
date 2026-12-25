@@ -2,6 +2,8 @@ import OwnershipComposition
 import UncertainRun
 
 /-! Stage 439: new issuance as a transition of the canonical state, deriving the
+
+**Status: PROVED.**
 stage-435 share law.
 
 Stage 409 fixes the units outstanding `N` in the type of `State`. Here the economy carries its

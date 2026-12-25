@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 # Stage 860: Supermodular competing-fund equilibria, Topkis comparative statics, and potential games
 
 Ported and adapted to Lean 4.35 from `PaperLib.Optimization.GameTheory.Basic`,

@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 Stage 291: boundary allocations for power utility, and a corner that the Inada condition
 excludes.
 

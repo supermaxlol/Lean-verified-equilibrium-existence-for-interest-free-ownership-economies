@@ -9,6 +9,8 @@ import ManySaverConverge
 import ManySaverUnequal
 
 /-!
+
+**Status: PROVED.**
 # Possible, reachable and resting ownership splits (Stage 994)
 
 Three sets of ownership splits are easy to confuse. A split is *possible* if it lies on the

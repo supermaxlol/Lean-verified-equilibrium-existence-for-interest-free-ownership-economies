@@ -7,6 +7,8 @@ import Mathlib
 import GrantSaving
 
 /-!
+
+**Status: NEGATIVE.**
 # Without the grant, the less patient vanish (Stage 903)
 
 This is the benchmark the equal grant is measured against. Set `λ = 1`, so all new units go pro
