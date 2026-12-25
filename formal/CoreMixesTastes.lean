@@ -133,14 +133,15 @@ theorem aggθ_nonneg {θ : I → G → ℝ} {s : I → ℝ} (hθ : ∀ j g, 0 �
     (hs : ∀ j, 0 ≤ s j) (g : G) : 0 ≤ aggθ θ s g :=
   sum_nonneg fun j _ => mul_nonneg (hs j) (hθ j g)
 
-/-- **The aggregate parts add up to the spending parts (PROVED).** -/
 omit [DecidableEq G] [DecidableEq I] in
+/-- **The aggregate parts add up to the spending parts (PROVED).** -/
 theorem aggθ_sum {θ : I → G → ℝ} {s : I → ℝ} (hθ : ∀ j, ∑ g, θ j g = 1) :
     ∑ g, aggθ θ s g = ∑ j, s j := by
   unfold aggθ
   rw [sum_comm]
   exact sum_congr rfl fun j _ => by rw [← mul_sum, hθ j, mul_one]
 
+omit [DecidableEq G] [DecidableEq I] in
 /-- **The aggregate network is a network (PROVED).** -/
 theorem netTastes_reg {N : Net G} (r : NetReg N) {θ : I → G → ℝ} {s : I → ℝ}
     (hθ : ∀ j g, 0 ≤ θ j g) (hθ1 : ∀ j, ∑ g, θ j g = 1)
@@ -163,8 +164,8 @@ theorem netTastes_reg {N : Net G} (r : NetReg N) {θ : I → G → ℝ} {s : I �
 noncomputable def basketAt (θ : I → G → ℝ) (p : G → ℝ) (j : I) (e : ℝ) (g : G) : ℝ :=
   θ j g * e / p g
 
-/-- **The basket costs exactly what is spent (PROVED).** -/
 omit [DecidableEq G] [Fintype I] [DecidableEq I] in
+/-- **The basket costs exactly what is spent (PROVED).** -/
 theorem basket_cost {θ : I → G → ℝ} {p : G → ℝ} (hp : ∀ g, p g ≠ 0) {j : I}
     (hθ1 : ∑ g, θ j g = 1) (e : ℝ) :
     ∑ g, p g * basketAt θ p j e g = e := by
@@ -194,7 +195,7 @@ theorem basket_best_at {θ : I → G → ℝ} {p : G → ℝ} (hp : ∀ g, 0 < p
     unfold basketAt CoreGoods.comp
     field_simp
     rw [prod_congr rfl (fun i _ => by ring :
-      ∀ i ∈ univ, (θ j i * e * (p i)⁻¹) ^ θ j i = (e * θ j i * (p i)⁻¹) ^ θ j i)]
+      ∀ i ∈ univ, (θ j i * e / p i) ^ θ j i = (e * θ j i / p i) ^ θ j i)]
     ring
   rw [sum_congr rfl hterm, ← mul_sum] at h
   have hC : 0 ≤ CoreGoods.comp (θ j) (basketAt θ p j e) / e :=
@@ -209,9 +210,10 @@ theorem baskets_agg {θ : I → G → ℝ} {s : I → ℝ} {p : G → ℝ} (E : 
   unfold basketAt aggθ
   rw [← sum_div]
   congr 1
-  rw [mul_sum]
+  rw [sum_mul]
   exact sum_congr rfl fun j _ => by ring
 
+omit [DecidableEq G] [DecidableEq I] in
 /-- **The baskets together cost what households eat (PROVED).** Household
 `j` spends the part `s j` of the total `E` that households eat, the parts
 add up to one, and each basket costs what is spent on it (`basket_cost`),
@@ -221,6 +223,7 @@ theorem baskets_cost_total {θ : I → G → ℝ} {s : I → ℝ} {p : G → ℝ
     ∑ j, ∑ g, p g * basketAt θ p j (s j * E) g = E := by
   rw [sum_congr rfl fun j _ => basket_cost hp (hθ1 j) (s j * E), ← sum_mul, hs1, one_mul]
 
+omit [DecidableEq G] [Fintype I] [DecidableEq I] in
 /-- **One household's basket costs what it eats, when its part is its own
 eating (PROVED).** This is the condition the loop does not derive: `s j`
 is a given share of total eating, and only if `s j * E` is household `j`'s
@@ -390,6 +393,7 @@ end Loop
 
 /-! ## NEGATIVE -/
 
+omit [DecidableEq G] [DecidableEq I] in
 /-- **NEGATIVE: spending parts that do not add up to one (PROVED).** Drop
 `∑ j, s j = 1`. Then the aggregate parts add up to `∑ j, s j ≠ 1`
 (`aggθ_sum`), so the aggregate network fails `NetReg` on `θ_sum`: final
@@ -491,7 +495,8 @@ theorem tastes_witness :
       have h2 : (levyAt shock canonicalInstitutionalState (tightRule canonicalInstitutionalState)
           (ihl n) : ℝ) ≤ 200 := by exact_mod_cast h1
       linarith)
-    (raise_row_inf (fun _ s => by cases s <;> norm_num [cutP]) canonical_institutional_viability
+    (raise_row_inf (P := cutP) (e := shock) (x0 := canonicalInstitutionalState)
+      (fun _ s => by cases s <;> norm_num [cutP]) canonical_institutional_viability
       fun h s _ hc => ((tight_stock canonical_institutional_viability canonical_tight.1
         (fun s => by cases s <;> decide) h).2.2.2 s).2 hc)
   exact ⟨m0, M, cT, ch, z, a, h1, h2, h3, h4, h5, first_cut_inf⟩
