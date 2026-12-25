@@ -44846,7 +44846,7 @@
       "stage": "OLDER",
       "title": "Wealth, finance, options and influence read from the complete core",
       "source": "formal/PowerFromCore.lean",
-      "source_sha256": "c99f228267b0d075090cf59c1fb72c649d34b9dab0857c4760d4142ef98adb14",
+      "source_sha256": "c736873ac7958642f70f3176ea311caf46301212e46361ef798421c655de644b",
       "audit_log": "evidence/axioms/PowerFromCore.txt",
       "audit_log_sha256": "780fad5f5bf1a870be9ea9fa078ec015766587149ffacde4dcc67f589171d685",
       "audited_declarations": [
