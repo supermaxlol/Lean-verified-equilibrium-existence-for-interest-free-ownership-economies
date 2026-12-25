@@ -35,7 +35,9 @@ a hidden field, so a count is needed here.
 - The guesser may use the view and knows how the group is spread. Outside knowledge is
   one more view.
 
-## Older gaps this answers
+## Older gaps this bears on
+
+Some are settled here and some only in part. `docs/OLDER_GAPS.csv` says which, row by row.
 
 - 1824, 1827, 1842 and 1978: what can be inferred from the fields that are shown.
 

@@ -37,7 +37,9 @@ with a threshold, so it needs its own lemma.
 - One date, and people who know the game. Trust and custom are not in it.
 - The gain of joining is the same for all.
 
-## Older gaps this answers
+## Older gaps this bears on
+
+Some are settled here and some only in part. `docs/OLDER_GAPS.csv` says which, row by row.
 
 - 1965: when power that is not used counts.
 - 1982: gaming of a measure.

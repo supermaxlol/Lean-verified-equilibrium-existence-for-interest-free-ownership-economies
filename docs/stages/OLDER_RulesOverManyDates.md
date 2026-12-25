@@ -40,7 +40,9 @@ Stage 1872 admits it, and voters look at all later dates.
 - There may be many consistent ways to vote, as `equilibrium_not_unique` shows. So no
   forecast of one path is claimed.
 
-## Older gaps this answers
+## Older gaps this bears on
+
+Some are settled here and some only in part. `docs/OLDER_GAPS.csv` says which, row by row.
 
 - 1815, 1816, 1869, 1872, 1880, 2003 and 2021: rules proposed, admitted and voted on at every date.
 - 1878: existence for a finite menu. Uniqueness fails by `equilibrium_not_unique`.

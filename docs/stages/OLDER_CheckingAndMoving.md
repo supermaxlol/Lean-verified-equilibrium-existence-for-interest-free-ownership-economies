@@ -29,7 +29,9 @@ the gain from using it, if not caught, beats the fine, if caught.
 - One person who weighs gain against fine. Mistaken charges are not in it.
 - Who pays for the checks is the levy of the core, `CompleteLoopRepairLedger`.
 
-## Older gaps this answers
+## Older gaps this bears on
+
+Some are settled here and some only in part. `docs/OLDER_GAPS.csv` says which, row by row.
 
 - 1870: evasion and moving to other channels.
 - 1871: when checks deter, and the least they cost.

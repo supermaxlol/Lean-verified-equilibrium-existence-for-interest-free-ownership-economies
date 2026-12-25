@@ -11,7 +11,8 @@ import MarkovGovernance
 
 Stages 1786 to 1789 give one dated path and four headlines on it. Each has a boundary
 in bare numbers and says that a counterexample on the same model is missing. Stage 1798
-has nine such numbers. Stage 1665 asks for one on its package. This file gives them.
+has nine such numbers. Stage 1665 asks for one on its package. This file gives them,
+for five of the nine readings of Stage 1798.
 Each one changes one given of the witness economy of the dated path, `witnessPar`, and
 shows that the headline fails there.
 

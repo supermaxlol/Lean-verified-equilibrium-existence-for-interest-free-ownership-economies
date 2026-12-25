@@ -4,8 +4,8 @@ Module: `AgendaAndTurnout.lean`. Label: **PROVED**, with the limits named below.
 
 Stage 1874 adds up rankings and shows a majority cycle. Stages 1993 and 2030 count items
 on an agenda and people in a vote. All three leave open what the order of votes does,
-what absent voters do, and whether voters gain by a false ranking. This file settles
-the three.
+what absent voters do, and whether voters gain by a false ranking. This file treats
+the three, within the limits below.
 
 `MedianStrategyProof` has the good case: with choices on a line and one peak each, no
 one gains by a false report. The cases here have no such line.
@@ -35,7 +35,9 @@ one gains by a false report. The cases here have no such line.
 - That every fair way of adding up rankings has some such fault is the theorem of
   Gibbard and Satterthwaite. It is not proved here.
 
-## Older gaps this answers
+## Older gaps this bears on
+
+Some are settled here and some only in part. `docs/OLDER_GAPS.csv` says which, row by row.
 
 - 1874: a false ranking that pays, and the order of votes.
 - 1993: who sets the agenda.

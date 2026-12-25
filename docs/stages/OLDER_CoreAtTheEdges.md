@@ -46,7 +46,9 @@ answered here from the core's own equilibrium, or refused by a counterexample.
 - The emission rate, the sink and the budget are data. The rate and the threshold of
   zakat are rules of religion.
 
-## Older gaps this answers
+## Older gaps this bears on
+
+Some are settled here and some only in part. `docs/OLDER_GAPS.csv` says which, row by row.
 
 - 1758 R6 and 1781 R6: a true pair of equilibria, beside `CompleteLoopOneOutcome.one_outcome`.
 - 1758 R8, 1781 R8, 1793, 1801, 1802, 1805, 1808 and 1812: no floor on shares comes with the core, and what a rule gives.
