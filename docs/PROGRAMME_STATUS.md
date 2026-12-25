@@ -53,8 +53,8 @@ last date. One of them joins named stocks, growth and families. The rest stand a
   every bound. Growth too fast for people's patience breaks it.
 - **Goods that differ** (`CoreGoods.goods_loop`): households may want different baskets.
 - **Births and deaths inside families** (`CoreFamilies.families_loop`): claims pass inside the family at death. People
-  born without a family stay **OPEN**. With lives of one date and no gifts, nobody can hold capital
-  (`CoreShortLives.short_lives_NEGATIVE`).
+  born without a family stay **OPEN**. With no heirs, once financing has been closed for one date
+  fewer than a life lasts, nobody holds any claim (`CoreShortLives.short_lives_NEGATIVE`).
 - **One economy with all three** (`CoreOneEconomy.one_economy`): one equilibrium with no last date has named
   stocks, steady growth, and people born and dying in families, who own a named part of every stock. Unlike
   goods, stocks that wear at different rates and people born without a family are not in it.
