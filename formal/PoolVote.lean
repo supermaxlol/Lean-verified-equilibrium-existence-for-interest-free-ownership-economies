@@ -2,6 +2,8 @@ import Mathlib
 
 /-! Stage 494: the pooling rate is voted on, and the pool covers private losses.
 
+**Status: PROVED.**
+
 Household `h` has income `y h s > 0` in state `s`; a state lists every household's outcome, so a loss
 may be private to one household. Pooling at rate `τ ∈ [0,1]` leaves `(1-τ) y h s + τ Y s`, where
 `Y s` is mean income. Households value it by expected log utility with their own beliefs.

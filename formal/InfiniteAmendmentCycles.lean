@@ -11,6 +11,8 @@ import GovernanceFeedbackAndAmendment
 import ComputeConstitutionalAmendments
 
 /-!
+
+**Status: PARTIAL.**
 # Infinite amendment cycles (Stage 1288)
 
 Stage 1267 exhibited a majority cycle on a finite menu and Stage 1287

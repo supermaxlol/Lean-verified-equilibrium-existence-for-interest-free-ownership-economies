@@ -7,6 +7,8 @@ import Mathlib
 import SelfReproduction
 
 /-!
+
+**Status: PROVED.**
 # Balanced growth at a positive rate (Stage 879)
 
 Stage 876 proved that a productive technology reproduces one stock forever. This module proves

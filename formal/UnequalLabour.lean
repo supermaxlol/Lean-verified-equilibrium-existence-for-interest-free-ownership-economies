@@ -7,6 +7,8 @@ import Mathlib
 import WageGrant
 
 /-!
+
+**Status: PROVED.**
 # Wages with unequal labour (Stage 925)
 
 Stage 921 split one unit of labour equally. Here household `i` supplies `ℓ_i > 0`, with

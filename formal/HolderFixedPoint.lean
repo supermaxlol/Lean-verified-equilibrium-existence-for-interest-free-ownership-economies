@@ -7,6 +7,8 @@ import Mathlib
 import LabourIncomeEffect
 
 /-!
+
+**Status: PROVED.**
 # Total labour when the holder's hours feed back into its income (Stage 965)
 
 Wage-only households supply the total `L_w > 0` (Stage 957). The capital holder chooses hours as

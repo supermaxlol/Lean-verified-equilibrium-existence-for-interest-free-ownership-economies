@@ -3,6 +3,8 @@ import EvidenceMechanism
 
 /-! Stage 822 : the welfare objective, and the test that maximises it.
 
+**Status: PROVED.**
+
 Before this stage no welfare objective was specified. Here it is stated: the utilitarian sum of members' lifetime
 utilities `Σ_h U_h` (819), where the fund's gross return is `R(σ) = 1 + n(σ) / S*`, `S*` the chosen total contribution
 (819) and `n(σ)` the expected net productive inflow per date under test `σ` (the 804 floor numerator: expected

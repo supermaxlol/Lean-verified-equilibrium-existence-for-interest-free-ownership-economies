@@ -7,6 +7,8 @@ import CollateralEligibilityProof1955
 import RangeAndThresholdProof1900
 
 /-!
+
+**Status: PARTIAL.**
 # Stage 1956 — IncomeAndCapacityProof1956 (PARTIAL)
 
 Plan confirmation (FULL_PLAN_1881_1960, Wave X 1953-1960, read in full):

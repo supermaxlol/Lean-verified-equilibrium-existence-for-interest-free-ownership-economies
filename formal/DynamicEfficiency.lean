@@ -7,6 +7,8 @@ import Mathlib
 import DepreciationGolden
 
 /-!
+
+**Status: PROVED.**
 # No over-accumulation (Stage 937)
 
 The golden-rule stock `K_gold = (α A / δ)^(1 / (1 - α))` is where the marginal product of capital

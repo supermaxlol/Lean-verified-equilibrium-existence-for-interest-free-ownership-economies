@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PARTIAL.**
 Stage 289: the Lucas tree with general CRRA utility, the price derived by contraction,
 and optimality of holding the tree against every history-dependent plan.
 

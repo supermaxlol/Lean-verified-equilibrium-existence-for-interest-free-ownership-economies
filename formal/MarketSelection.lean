@@ -2,6 +2,8 @@ import BeliefGrowth
 
 /-! Stage 535: which beliefs gain wealth.
 
+**Status: PROVED.**
+
 In stage 528's log-utility market, wealth shares move by belief divided by the wealth-weighted belief. Let `q` be the
 true probabilities of states.
 

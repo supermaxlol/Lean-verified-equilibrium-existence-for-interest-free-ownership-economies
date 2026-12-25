@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PARTIAL.**
 Stage 283: households with different risk tolerance (exponential utility).
 
 Household `i` has felicity `-τ i * exp (-c / τ i)` with risk tolerance `τ i > 0`; the

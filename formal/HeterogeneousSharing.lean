@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PARTIAL.**
 Stage 276: the ownership state prices are the only supporting prices.
 
 States `S`, probabilities `π`, a differentiable felicity `u` with derivative `m` on the

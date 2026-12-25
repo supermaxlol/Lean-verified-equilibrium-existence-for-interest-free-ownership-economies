@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: NEGATIVE.**
 Stage 340 (complements stages 337 and 338): Debreu's decomposition can overshoot the
 necessary endowment floor.
 

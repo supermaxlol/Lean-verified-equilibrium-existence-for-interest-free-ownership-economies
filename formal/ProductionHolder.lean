@@ -8,6 +8,8 @@ import StationaryHolder
 import ModifiedGoldenRule
 
 /-!
+
+**Status: PROVED.**
 # The no-borrowing stationary state with the return from production (Stage 917)
 
 Stage 908 built the stationary state for a given return `R`. Stage 916 derived `R` from

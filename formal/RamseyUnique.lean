@@ -8,6 +8,8 @@ import RamseyFinite
 import RamseyConcave
 
 /-!
+
+**Status: PROVED.**
 # The finite-horizon optimum is unique under strictly concave utility (Stage 998)
 
 Setting of Stage 995: resources `f(K) = A K^α + (1-δ)K`, plans `k_0, ..., k_T` from `K_0`

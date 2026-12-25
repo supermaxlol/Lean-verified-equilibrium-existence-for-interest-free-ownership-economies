@@ -8,6 +8,8 @@ import ProductiveNetwork
 import BellmanContraction
 
 /-!
+
+**Status: PROVED.**
 # Certified equilibrium algorithms (Stage 1090)
 
 For the productive network of Stage 1070, a computed bundle can be checked rather than trusted.

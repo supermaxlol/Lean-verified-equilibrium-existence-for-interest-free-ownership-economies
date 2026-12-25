@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 # Stage 359: control and inheritance under issuance rules
 
 Voting weight equals ownership share. New units are issued at rate `g`, a fraction `σ` equally

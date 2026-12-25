@@ -2,6 +2,8 @@ import WelfareObjective
 
 /-! Stage 824 : the best test exists for any continuous evidence technology.
 
+**Status: PROVED.**
+
 821 uses the linear family `α(σ) = a (1 − σ)`, `β(σ) = b σ`. Here `α` and `β` are any continuous functions of the
 strictness `σ ∈ [0, 1]` (no monotonicity needed). The claimant's stake `k > 0` and the claim benefit `B ≥ 0` are as in
 805.

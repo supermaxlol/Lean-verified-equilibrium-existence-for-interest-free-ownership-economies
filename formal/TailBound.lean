@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 Stage 317: exponential tail bounds for the intermediation buffer (sharpening stage 311).
 
 Finite probability space `Ω` with weights `π`.  Stage 311 sized buffers with Chebyshev, so the

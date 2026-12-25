@@ -7,6 +7,8 @@ import Mathlib
 import SolowStep
 
 /-!
+
+**Status: PROVED.**
 # Partial depreciation: convergence from any start (Stage 952)
 
 Iterate the map of Stage 951, `K_{t+1} = s A K_t^α + (1 - δ) K_t`, from any `K_0 > 0`.

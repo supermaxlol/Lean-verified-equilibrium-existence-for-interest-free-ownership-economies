@@ -8,6 +8,8 @@ import RamseySufficient
 import WageGrant
 
 /-!
+
+**Status: PROVED.**
 # Staying at the patient stationary stock is optimal, with partial depreciation (Stage 981)
 
 Setting of Stage 980. Let `k* = K*_δ` (Stage 937) and `c* = A k*^α - δ k*`.

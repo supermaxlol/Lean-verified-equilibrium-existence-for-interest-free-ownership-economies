@@ -7,6 +7,8 @@ import Mathlib
 import ManySaverReduce
 
 /-!
+
+**Status: PROVED.**
 # Many savers: a stationary split exists (Stage 968)
 
 Setting of Stage 967: `n` households with saving fractions `κ_i > 0`, issuance `γ > 0`, and the

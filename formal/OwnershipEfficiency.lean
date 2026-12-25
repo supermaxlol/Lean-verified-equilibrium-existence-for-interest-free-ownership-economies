@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 Stage 269: every division of ownership is Pareto efficient (homothetic utility).
 
 Setting of stage 268: states `S`, probabilities `π`, output `Y`, felicity `u` with a

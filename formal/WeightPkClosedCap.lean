@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 # Stage 348: unique demand up to the boundary of the closed cap
 
 This file is stage 347 in full, with `rich_band` and `pk_unique_closed_cap` added at the end of

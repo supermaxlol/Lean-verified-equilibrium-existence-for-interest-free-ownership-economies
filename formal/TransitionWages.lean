@@ -8,6 +8,8 @@ import TransitionEuler
 import PathResources
 
 /-!
+
+**Status: PROVED.**
 # The transition with wages and one capital holder (Stage 949)
 
 Stages 945 to 948 describe a planner. This stage splits income. With `δ = 1` the gross return is

@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 Stage 314: Stiglitz–Weiss screening without interest.
 
 Borrower types share a mean output `μ` but differ in risk.  Each type `t` has a distribution

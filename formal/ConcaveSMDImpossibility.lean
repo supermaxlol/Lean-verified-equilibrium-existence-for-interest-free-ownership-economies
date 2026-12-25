@@ -1,6 +1,8 @@
 import ConcaveRevealed
 
 /-!
+
+**Status: NEGATIVE.**
 # Stage 849: Exact concave decomposition fails for continuous non-Lipschitz excess demand (Finding 89)
 
 Stages 763 (`ConcaveRevealed`) and 783 (`ConcaveApprox`) established two sides of Gap D (concave

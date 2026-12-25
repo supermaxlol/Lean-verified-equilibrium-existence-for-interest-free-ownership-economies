@@ -7,6 +7,8 @@ import Mathlib
 import ManySaverConverge
 
 /-!
+
+**Status: PROVED.**
 # Many savers: where convergence to one split fails (Stage 989)
 
 Stage 988 needs new issuance (`γ > 0`) and an equal part of it (`λ < 1`). Here is what fails

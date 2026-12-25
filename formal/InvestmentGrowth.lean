@@ -2,6 +2,8 @@ import EndogenousCycle
 
 /-! Stage 498: when the ownership economy grows.
 
+**Status: PARTIAL.**
+
 With fixed technology stage 491 bounds total savings, so it cannot grow for ever. Here productive
 scale follows investment: in a period with total savings `A = Σ S`, project `j` has `θ_j = A θ⁰_j` and
 capacity `A K⁰_j` (learning or crowding-in from aggregate investment, assumed, not derived).

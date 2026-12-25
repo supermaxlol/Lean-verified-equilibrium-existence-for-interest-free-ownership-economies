@@ -1,6 +1,8 @@
 import UniquenessBoundaries
 
 /-!
+
+**Status: NEGATIVE.**
 # Stage 868: Sharp `RRA = 1` Uniqueness Boundary and Multiplicity for Non-CRRA `LogPlusOverlap` (`RRA > 1`)
 
 Resolves the open `RRA > 1` uniqueness question for Stage 780 (`LogPlusOverlap`) in `docs/ROADMAP.md`

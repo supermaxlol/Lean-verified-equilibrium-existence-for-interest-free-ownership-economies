@@ -7,6 +7,8 @@ import VersionedContractComplianceProof1957
 import EscPrimitives
 
 /-!
+
+**Status: PARTIAL.**
 # Stage 1958 — MilestoneEvidenceAndPayment1958 (PARTIAL)
 
 Plan confirmation (FULL_PLAN_1881_1960, Wave X 1953-1960, read in full):

@@ -7,6 +7,8 @@ import Mathlib
 import GrantSaving
 
 /-!
+
+**Status: PROVED.**
 # The joint path with two households: one resting point, reached from every start (Stage 888)
 
 Stage 885 proved that the joint saving-and-issuance map has a resting share distribution, by

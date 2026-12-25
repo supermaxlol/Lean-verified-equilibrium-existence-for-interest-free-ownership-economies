@@ -2,6 +2,8 @@ import StateContingentCRRA
 
 /-! Stage 478: households with different risk aversion and different beliefs.
 
+**Status: PARTIAL.**
+
 Stage 477: one CRRA household with relative risk aversion `γ` buys the state-contingent
 issues exactly as a CES demander with `σ = 1/γ`. Here there are several households `h`, each
 with its own wealth `W_h ≥ 0`, elasticity `σ_h` and weights `a_h > 0` (so its own `γ_h` and

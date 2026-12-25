@@ -2,6 +2,8 @@ import Mathlib
 
 /-! Stage 814 : imported hardware, replaced as it becomes obsolete, and the foreign-exchange balance.
 
+**Status: PROVED.**
+
 Per unit of installed capacity and per period, in foreign units: export receipts `p`, imported running inputs `o`,
 hardware bought abroad at cost `c > 0` per unit and replaced at the obsolescence rate `δ ∈ [0, 1]` (Stage 812:
 replacement `δ c` per period keeps capacity constant), and forgone foreign earnings `f ≥ 0`. The foreign investor who

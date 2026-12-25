@@ -7,6 +7,8 @@ import Mathlib
 import ConstrainedShares
 
 /-!
+
+**Status: PROVED.**
 # A common shock to saving does not move ownership (Stage 972)
 
 Households save the fractions `θ_t κ_i`: a common factor `θ_t ≠ 0` that may change every period,

@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 # Stage 327 — Innes (1990): debt is optimal under MLRP
 
 Finite states `Ω`. Low effort has state weights `πL ≥ 0`; high effort has weights

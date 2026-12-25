@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 Stage 337 (extends stages 332–333): consumer-specific endowment floors.
 
 Stage 333 asked every endowment coordinate to be at least the uniform bound `Mbd p Z`. That is

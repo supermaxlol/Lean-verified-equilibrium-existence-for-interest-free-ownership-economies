@@ -2,6 +2,8 @@ import CycleGovernance
 
 /-! Stage 432: welfare comparison of distribution (governance) rules.
 
+**Status: PROVED.**
+
 At the end of a cycle a total payout `T` is distributed among households with prior resources
 `b`. A rule gives payouts `d` with `Σ d = T`. Compared rules: pro rata to ownership shares `x`
 (`proRata`, the ownership-rights rule of stages 401–409) and equal split (`equalRule`).

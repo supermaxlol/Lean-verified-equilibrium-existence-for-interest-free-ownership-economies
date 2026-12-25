@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PARTIAL.**
 # Stage 347: unique demand for Debreu's weight-`p_k` consumer (first-order arc argument)
 
 Stage 335 proved unique demand only for weights with a small relative Lipschitz constant

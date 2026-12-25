@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: NEGATIVE.**
 Stage 324 (extends stage 316, reproduced below): on a finite price set the Mantel utility takes
 finitely many values and is NOT lower semicontinuous, hence not continuous (`not_lsc`,
 `mantel_not_lsc`, `mantel_not_continuous`).  A continuous utility needs a different construction.

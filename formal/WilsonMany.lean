@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 Stage 294: Wilson for n households — linear sharing forces one common cautiousness for all, and aggregate tolerance is the sum.
 
 Two households with marginal utilities `gi`, `gj` (derivatives `hi`, `hj`) share output `Y`

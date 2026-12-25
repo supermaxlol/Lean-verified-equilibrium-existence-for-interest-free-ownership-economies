@@ -8,6 +8,8 @@ import VaryingJoint
 import RankStrict
 
 /-!
+
+**Status: PROVED.**
 # Rank order under a changing issuance rule (Stage 906)
 
 Stages 897 and 901 proved rank order is kept when `λ` is fixed. Here `λ_t` may change every date,

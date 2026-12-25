@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 # Stage 360: productive capacity and the distribution of ownership
 
 Household `h` saves the fraction `β h` of wealth (stage 356) and owns the share `x h`. Saved

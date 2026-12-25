@@ -7,6 +7,8 @@ set_option linter.unusedSectionVars false
 open GEOverlap
 
 /-!
+
+**Status: PROVED.**
 Stage 260: Arrow–Debreu existence with production, from primitives.
 
 Primitives: finitely many households with continuous quasi-concave utility, strictly

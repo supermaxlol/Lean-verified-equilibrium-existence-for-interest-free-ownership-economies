@@ -2,6 +2,8 @@ import Mathlib
 
 /-! Stage 530: the steps inside one period, with escrow.
 
+**Status: PROVED.**
+
 State within a period: household cash `h`, escrow `e`, firm cash `f`, paid-out expenses `x` (held by suppliers and
 workers). Steps:
 1. `deposit d`: households move `d i` into escrow.

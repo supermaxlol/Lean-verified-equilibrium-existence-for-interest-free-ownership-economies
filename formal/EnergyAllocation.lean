@@ -2,6 +2,8 @@ import Mathlib
 
 /-! Stage 815 : allocating scarce energy between competing uses; the bottleneck and the shadow price.
 
+**Status: PROVED.**
+
 (a) Bottleneck. Useful computation is `Q = min H (min (Eg / e) (min C (min N Dm)))` (paper §3.2): hardware, energy
 per unit `e > 0`, cooling, network, demand. `q_le`: `Q` is at most each input; `more_H_useless`,
 `more_energy_useless`: when hardware (or energy) is not the binding input, adding more of it leaves `Q` unchanged.

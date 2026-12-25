@@ -8,6 +8,8 @@ import EqualPatienceN
 import VaryingIssueConvergence
 
 /-!
+
+**Status: PROVED.**
 # Saving plus a changing issuance rule (Stage 905)
 
 Stage 898 let `λ_k` change every date, but without saving. Stage 893 had saving with a fixed

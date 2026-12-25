@@ -2,6 +2,8 @@ import ShockIncidence
 
 /-! Stage 810 : foreign-currency debt against domestic revenue.
 
+**Status: PROVED.**
+
 Revenue `R s ≥ 0` is earned in domestic units; debt is owed in foreign units, face `Dx ≥ 0`, and `e s > 0` is the
 price of one foreign unit in domestic units in state `s` (a rise in `e` is a depreciation). Debt service costs
 `e s · Dx` domestic units. An ownership claim pays the investor `α R s` domestic units.

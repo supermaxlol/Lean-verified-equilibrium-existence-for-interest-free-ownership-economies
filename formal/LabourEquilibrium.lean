@@ -8,6 +8,8 @@ import LabourAggregate
 import FactorPrices
 
 /-!
+
+**Status: PROVED.**
 # Labour market equilibrium within a period (Stage 1006)
 
 Capital `K > 0` is given, and so are the non-labour incomes `m i ≥ 0` of the household types of

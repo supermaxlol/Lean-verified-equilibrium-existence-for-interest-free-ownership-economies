@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PARTIAL.**
 Stage 306: Mantel/Debreu on a continuum of prices with unique demand.
 
 Same setting as stage 302 (prices on `S_ε`, bounded `Z` with Walras' law, Debreu's

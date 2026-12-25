@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 Stage 326: stage 296 with unique demand.
 
 Copy of stage 296 (`MantelFinite`) extended so that each consumer's assigned net trade is the

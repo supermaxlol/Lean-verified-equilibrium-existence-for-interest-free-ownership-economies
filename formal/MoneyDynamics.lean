@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PARTIAL.**
 # Stage 384: local dynamics, inflation along collapsing paths, and the case `γ > 1`
 
 This file continues stage 381 (`MoneyTransition`) for the overlapping-generations economy with

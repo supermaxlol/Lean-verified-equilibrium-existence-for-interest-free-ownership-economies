@@ -9,6 +9,8 @@ import WageGrant
 import DepreciationGolden
 
 /-!
+
+**Status: PROVED.**
 # How output is split between the holder and the others (Stage 928)
 
 In the stationary state of Stages 917 and 921 (no depreciation), the capital holder consumes its

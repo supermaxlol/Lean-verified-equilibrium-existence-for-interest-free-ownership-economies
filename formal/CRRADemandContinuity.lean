@@ -7,6 +7,8 @@ import IncompleteMultiAsset
 import CRRAValueIteration
 
 /-!
+
+**Status: PROVED.**
 # CRRA demand moves continuously with state prices (Stage 1113)
 
 Setting: Stage 380. One date, finitely many states with probabilities `π s > 0`, finitely many

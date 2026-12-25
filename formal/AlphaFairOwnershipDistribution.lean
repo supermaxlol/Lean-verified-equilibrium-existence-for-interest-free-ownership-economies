@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PARTIAL.**
 # Stage 865: α-Fairness welfare optimality and EF1/MMS fair division for ownership distributions
 
 Ported and adapted to Lean 4.35 from `PaperLib.Optimization.AlphaFairness` and

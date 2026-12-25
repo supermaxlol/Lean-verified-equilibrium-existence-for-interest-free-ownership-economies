@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 # Stage 361: a loss under ownership versus debt, with the same resources
 
 An enterprise has assets `V = E + F`: the entrepreneur puts in `E > 0` and an outside party

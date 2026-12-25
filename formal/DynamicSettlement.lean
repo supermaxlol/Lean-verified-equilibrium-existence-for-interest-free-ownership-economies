@@ -7,6 +7,8 @@ import StatesToRights
 import GovernanceComparison
 
 /-!
+
+**Status: PROVED.**
 # Execution, settlement, disputes and governance over time (Stage 1104)
 
 **Results.**

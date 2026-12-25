@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 Stage 288: boundary allocations.
 
 Bundles are only required to be non-negative.  If marginal utility is unbounded near zero

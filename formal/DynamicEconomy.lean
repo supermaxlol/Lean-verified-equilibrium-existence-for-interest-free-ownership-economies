@@ -2,6 +2,8 @@ import ArrowDebreuGeneral
 
 /-! Stage 839: a general dynamic economy, with every price derived.
 
+**Status: PROVED.**
+
 Commodities are pairs `(d, g)`: a date-event `d` in any finite set `D` (dates, or nodes of an event tree, so
 uncertainty with contingent goods is included) and a good `g` in any finite set `G` (consumption goods, energy,
 the traded goods of several currency areas, capital services). Households have continuous quasi-concave utility over

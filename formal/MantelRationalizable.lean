@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: NEGATIVE.**
 Stage 256: the Debreu decomposition (first half of Sonnenschein–Mantel–Debreu surjectivity).
 
 At a price `p`, let `proj p i` be the projection of the `i`-th unit vector onto the budget

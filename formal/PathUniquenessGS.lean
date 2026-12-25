@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PARTIAL.**
 # Stage 383: gross substitutes and the equilibrium path at every finite horizon
 
 Stages 370, 373 and 378 proved uniqueness of the stage 364 equilibrium path in special cases:

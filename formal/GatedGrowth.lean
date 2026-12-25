@@ -5,6 +5,8 @@ import GrowingState
 
 /-! Stage 444: evidence gating, record and audit replay inside the growing stochastic run.
 
+**Status: PROVED.**
+
 Stage 443's run executes every date. Here a date (market step plus issuance) executes only when
 the stage-428 gate certifies it: a quorum of `k` authorized attesters signed every enterprise's
 reported loss and output, and settlement evidence is present. Otherwise the state is held.

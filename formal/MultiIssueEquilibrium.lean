@@ -3,6 +3,8 @@ import JointProduction
 
 /-! Stage 414: joint same-date equilibrium of several issues.
 
+**Status: PARTIAL.**
+
 Stage 408 proved joint equilibrium of production and ownership demand for one issue, by the
 intermediate value theorem. With several issues at once, demand for one issue can depend on
 the prices of all of them, so a one-dimensional argument no longer works. Here we use

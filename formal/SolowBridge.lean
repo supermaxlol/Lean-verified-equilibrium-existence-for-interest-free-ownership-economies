@@ -8,6 +8,8 @@ import SolowConverge
 import TransitionPath
 
 /-!
+
+**Status: PROVED.**
 # The optimal path is a fixed-share path (Stage 959)
 
 Stage 945 solved the optimal path when capital wears out fully (`δ = 1`). Stages 951 and 952 studied

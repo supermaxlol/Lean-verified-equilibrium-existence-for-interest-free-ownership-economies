@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PARTIAL.**
 # Stage 350: the shape of debt and the interest on it are separable
 
 Finite states `S`, probabilities `π`, output `y`. A debt contract with face `D` pays

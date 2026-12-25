@@ -7,6 +7,8 @@ import Mathlib
 import RamseyFinite
 
 /-!
+
+**Status: PROVED.**
 # The Euler equation is necessary at an interior date of a finite-horizon optimum (Stage 997)
 
 Setting of Stage 995: resources `f(K) = A K^α + (1-δ)K`, plans `k_0, ..., k_T` from `K_0`

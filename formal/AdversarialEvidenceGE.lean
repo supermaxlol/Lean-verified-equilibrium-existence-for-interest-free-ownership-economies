@@ -2,6 +2,8 @@ import DynamicIntegratedEconomy
 import SidePayments
 
 /-!
+
+**Status: PROVED.**
 # Stage 855: Adversarial evidence, attester stake-slashing, and collusion boundaries inside Stage 846
 
 Stage 846 (`IntegratedOwnershipEconomy`) integrates claimant-side incentive compatibility

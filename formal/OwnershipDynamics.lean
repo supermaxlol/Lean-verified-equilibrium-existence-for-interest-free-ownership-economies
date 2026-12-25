@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PARTIAL.**
 # Stage 363: convergence, equilibrium paths, and wealth-dependent patience
 
 Continues stage 357 (definitions restated so the file stands alone). With full access, the

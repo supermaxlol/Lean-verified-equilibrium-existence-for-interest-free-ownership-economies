@@ -8,6 +8,8 @@ import StationaryUniqueN
 import ConstrainedShares
 
 /-!
+
+**Status: PROVED.**
 # The no-borrowing limit lowers impatient households' shares to the floor (Stage 918)
 
 Stage 911 found the resting shares when every household saves a fraction of wealth (the

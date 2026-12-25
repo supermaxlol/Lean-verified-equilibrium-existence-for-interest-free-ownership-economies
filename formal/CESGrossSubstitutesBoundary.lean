@@ -1,6 +1,8 @@
 import IntegratedMonetaryFX
 
 /-!
+
+**Status: PROVED.**
 # Stage 870: Endogenous Gross Substitutes from CES Preferences and the Sharp `σ = 1` Uniqueness Boundary
 
 Closes the preference-foundation open item left by Stage 842 (`GrossSubstitutes`) and Stage 848

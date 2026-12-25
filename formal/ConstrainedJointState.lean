@@ -8,6 +8,8 @@ import StationaryHolder
 import ConstrainedShares
 
 /-!
+
+**Status: PARTIAL.**
 # The constrained joint state, derived from household choices (Stage 910)
 
 This stage puts Stages 908 and 909 on one statement. The saving fractions are not assumed.

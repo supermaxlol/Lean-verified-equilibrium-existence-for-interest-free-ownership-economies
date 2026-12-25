@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 Stage 270: with strictly concave homothetic utility the ownership bundle is the unique
 optimum, and a fixed claim layered on it is strictly costly.
 

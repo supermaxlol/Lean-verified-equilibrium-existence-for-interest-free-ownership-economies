@@ -7,6 +7,8 @@ import Mathlib
 import ConstrainedShares
 
 /-!
+
+**Status: PROVED.**
 # Issuance weighted by labour (Stage 929)
 
 Stage 909's issuance gives the fraction `λ` of new shares pro rata and the rest in equal parts.

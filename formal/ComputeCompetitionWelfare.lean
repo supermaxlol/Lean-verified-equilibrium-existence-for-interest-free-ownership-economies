@@ -15,6 +15,8 @@ import ComputeDemandGrowthCapacity
 import ComputeIndustryGE
 
 /-!
+
+**Status: PARTIAL.**
 # Compute competition welfare (Stage 1166)
 
 Wave 2 (Stages 1157–1165) added entry and exit, strategic withholding,

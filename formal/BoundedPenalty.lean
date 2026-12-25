@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 Stage 313: random audits with a bounded penalty.
 
 Stage 308 used the maximal penalty (full surrender on a detected lie).  Here a detected misreport

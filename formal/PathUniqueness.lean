@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PARTIAL.**
 # Stage 370: when the transition path is unique
 
 Stage 364 proved that a finite-horizon perfect-foresight equilibrium path exists for every

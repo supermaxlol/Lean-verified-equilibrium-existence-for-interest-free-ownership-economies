@@ -2,6 +2,8 @@ import Mathlib
 
 /-! Stage 564: uniqueness survives small issuance (the abstract steps of open-problems finding 52).
 
+**Status: PROVED.**
+
 Gap B asks for path uniqueness with issuance (`g > 0`) and households of different patience. Stage 397 proves
 uniqueness without issuance (`e = 0`) for any patience. Finding 52 (paper) extends this to small issuance by a
 perturbation argument. Here its general steps are machine-checked, for any equilibrium system `Φ (x, e) = 0` with `x`

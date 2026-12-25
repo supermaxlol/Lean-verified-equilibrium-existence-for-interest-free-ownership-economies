@@ -2,6 +2,8 @@ import MixedRate
 
 /-! Stage 487: the exact constant in the mixed-payout convergence rate.
 
+**Status: PROVED.**
+
 Stage 475 proved `(N₀/(N₀ + tD))^α ≤ P_t ≤ ((N₀ + D)/(N₀ + (t+1)D))^α` for the stage-463
 product `P_t = Π_{s<t} (N₀ + sD + A)/(N₀ + sD + D)`, so gaps decay like `t^(−α)`; the exact
 constant was open.

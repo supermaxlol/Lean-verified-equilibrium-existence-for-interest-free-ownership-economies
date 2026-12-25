@@ -2,6 +2,8 @@ import CanonicalState
 
 /-! Stage 427: uncertain outcomes and state-dependent governance in the canonical run.
 
+**Status: PROVED.**
+
 Stage 409 runs the canonical state forward under a given sequence of date inputs (`Inputs`:
 preferences, income, reported losses, output, next reserves and pool). Here the inputs are
 random and may be chosen by a governance rule that reacts to the current state.

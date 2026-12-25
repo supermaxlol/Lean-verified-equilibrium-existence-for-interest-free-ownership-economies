@@ -2,6 +2,8 @@ import ScaleLaw
 
 /-! Stage 527: scale that costs savings.
 
+**Status: PROVED.**
+
 In stage 523 additions to scale were free. Here a fraction `σ` of total savings `A` is spent on scale, which adds
 `κ σ A`; projects are financed from the rest, `(1 − σ) S`.
 

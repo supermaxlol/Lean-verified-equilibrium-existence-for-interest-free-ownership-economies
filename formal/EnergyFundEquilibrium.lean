@@ -5,6 +5,8 @@ import CurrencyMismatch
 
 /-! Stage 817 : capstone. An energy-to-compute fund financed by ownership, with every v2.12 condition at once.
 
+**Status: PROVED.**
+
 Data: an energy budget split among uses (815), a capacity path with obsolescence bounded by `δ̄` and cash yield `y`
 (812), a foreign investor who requires expected receipts `Q` out of an expected distributable foreign surplus `M`
 (813), member payout weights `w` (816), and the shock structure of 807/810.

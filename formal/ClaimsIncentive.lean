@@ -2,6 +2,8 @@ import SustainablePayout
 
 /-! Stage 805: an incentive-compatible claims rule, and the claims cap that pays it in full.
 
+**Status: PROVED.**
+
 787–799 take the claims rule and the cap `κ` as given (513 makes honest filing a best reply in the earlier claims
 cycle; here the rule is tied to the funded cycle's cap). A member who has suffered no loss may still file a claim
 for the benefit `b ≥ 0`. The fund verifies each claim with probability `v ∈ (0, 1]`; a false claim found out

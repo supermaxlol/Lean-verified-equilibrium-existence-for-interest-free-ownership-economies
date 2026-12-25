@@ -2,6 +2,8 @@ import CrraOverlap
 
 /-! Stage 512: risk aversion below one.
 
+**Status: PROVED.**
+
 Stage 504 covers constant relative risk aversion above one. Here household `h` has relative risk aversion
 `1 − ε_h` with `0 < ε_h < 1`, so utility is `w^ε/ε` and is finite at zero wealth. The definitions are those of
 stage 504 at `δ = −ε`.

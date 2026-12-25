@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 Stage 271: the shadow riskless return is below the expected return on ownership.
 
 Setting of stage 266: states `S`, probabilities `π s > 0` summing to one, output `Y s > 0`,

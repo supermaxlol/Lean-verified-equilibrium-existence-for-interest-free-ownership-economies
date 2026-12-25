@@ -2,6 +2,8 @@ import Mathlib
 
 /-! Stage 739: the infinite horizon WITH random transitions (736's on-paper item; 708).
 
+**Status: PARTIAL.**
+
 736's setting (state in any topological space, compact action set `A`, continuous bounded reward `|r| ≤ Rb`,
 `0 ≤ β < 1`) with 730's random transitions: the next state is `f x a s` for finitely many shocks `s` of
 probabilities `p s ≥ 0`, `Σ p = 1`, each `f · · s` continuous.

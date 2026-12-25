@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 Stage 304: pooling (takaful) for interest-free lending.
 
 `N` borrowers on a finite probability space; `L i ω` is borrower `i`'s shortfall (what an

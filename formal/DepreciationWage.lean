@@ -8,6 +8,8 @@ import WageGrant
 import DepreciationGolden
 
 /-!
+
+**Status: PROVED.**
 # Wages, holdings and resources with depreciation (Stage 923)
 
 Stage 921 closed the no-borrowing stationary state with wage grants and no depreciation. Stage

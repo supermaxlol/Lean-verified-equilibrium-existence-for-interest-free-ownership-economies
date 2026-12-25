@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PROVED.**
 # Stage 346: a quantitative margin for the weight `p_k`, and Debreu's weights `Z_k + A p_k`
 
 Stage 339 proved the one-variable inequality of stage 336 for

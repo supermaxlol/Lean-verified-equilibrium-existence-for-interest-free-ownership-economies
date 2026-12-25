@@ -1,6 +1,8 @@
 import PathUniquenessGeneral
 
 /-!
+
+**Status: PARTIAL.**
 # Stage 398: nondegeneracy of the no-issuance fixed point
 
 Gap B (issuance with heterogeneous patience), step (i) of the small-issuance argument

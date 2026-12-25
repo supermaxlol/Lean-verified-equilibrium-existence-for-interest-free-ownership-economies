@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PARTIAL.**
 Stage 302: Mantel/Debreu on a continuum of prices.
 
 Prices live on a set `P` of unit vectors with every coordinate at least `ε > 0` (the whole

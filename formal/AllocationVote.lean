@@ -2,6 +2,8 @@ import EnergyAllocation
 
 /-! Stage 816 : fund members agree on the energy allocation; a levered owner may not.
 
+**Status: PROVED.**
+
 In the 801 fund, member `h` holds a share `w h > 0` of the payout, and the payout is a share `ρ > 0` of the fund's
 value, so member `h` receives `w h ρ V` when the allocation is worth `V`.
 

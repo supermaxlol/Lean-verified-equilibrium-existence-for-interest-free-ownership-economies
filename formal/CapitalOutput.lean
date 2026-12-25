@@ -7,6 +7,8 @@ import Mathlib
 import DepreciationGolden
 
 /-!
+
+**Status: PROVED.**
 # The capital-output ratio (Stage 936)
 
 At the stationary capital stock `K*_δ` of Stage 922:

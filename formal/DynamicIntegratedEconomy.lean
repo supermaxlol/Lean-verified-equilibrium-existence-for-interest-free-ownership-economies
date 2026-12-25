@@ -1,6 +1,8 @@
 import IntegratedOwnershipEconomy
 
 /-!
+
+**Status: PROVED.**
 # Stage 847: dynamics, ownership vs. debt, and efficiency in the integrated economy
 
 Stage 846 (`IntegratedOwnershipEconomy`) proves one simultaneous equilibrium coupling household

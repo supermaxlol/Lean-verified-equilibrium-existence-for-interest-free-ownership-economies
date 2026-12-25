@@ -7,6 +7,8 @@ import Mathlib
 import TieEqualStep
 
 /-!
+
+**Status: PROVED.**
 # Tied savers converge to equal ownership (Stage 940)
 
 Take Stage 939's path: savers in `S` save the same fraction `q > 0`, others save nothing, then

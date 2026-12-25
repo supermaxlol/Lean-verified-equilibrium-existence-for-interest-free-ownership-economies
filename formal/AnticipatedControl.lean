@@ -2,6 +2,8 @@ import OverlapHeteroExistence
 
 /-! Stage 514: prices that anticipate how projects will be run.
 
+**Status: PROVED.**
+
 In stage 501 unit holders vote on designs after prices are set, and prices do not anticipate the vote. Here each
 project can be run under any mixture of finitely many designs `D t` (stage 501 is the case of two designs), households
 share beliefs `π`, total savings are `A`, and supply has start-up and convex costs and a capacity limit.

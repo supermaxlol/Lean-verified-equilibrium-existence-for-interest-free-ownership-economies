@@ -7,6 +7,8 @@ import Mathlib
 import UnequalSaveClosed
 
 /-!
+
+**Status: PROVED.**
 # Under pro-rata issuance the most frugal saver takes everything (Stage 956)
 
 Continuing Stage 955 (`λ = 1`, fixed saving fractions `κ i > 0`). Let household `i0` save the

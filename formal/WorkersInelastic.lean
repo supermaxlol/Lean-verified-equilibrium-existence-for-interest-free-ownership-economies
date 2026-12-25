@@ -8,6 +8,8 @@ import LabourIncomeEffect
 import VotedOwnership
 
 /-!
+
+**Status: PROVED.**
 # Wage-only households: labour weights derived (Stage 957)
 
 Stages 925 and 944 took labour weights `ℓ i` as given. Using the choice of Stage 953, a household

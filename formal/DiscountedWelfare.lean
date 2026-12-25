@@ -2,6 +2,8 @@ import ExpectedWelfare
 
 /-! Stage 451: discounted expected household welfare over many dates.
 
+**Status: PROVED.**
+
 A law on outcome paths over `T` dates: paths `p : P` (finite) with weights `w p ≥ 0`. On path `p`
 at date `t < T`, households have prior resources `b p t` and a distribution rule pays `d p t`
 with `Σ_i d p t i = Tot p t`. Discounted welfare is `Σ_t β^t Σ_i u(b p t i + d p t i)`,

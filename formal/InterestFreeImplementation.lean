@@ -1,6 +1,8 @@
 import Mathlib
 
 /-!
+
+**Status: PARTIAL.**
 Stage 320: every Arrow–Debreu equilibrium can be traded with interest-free contracts only.
 
 Finite states `S`, contracts `J` with state payoffs `D j s`, state prices `q`.  A contract's price
