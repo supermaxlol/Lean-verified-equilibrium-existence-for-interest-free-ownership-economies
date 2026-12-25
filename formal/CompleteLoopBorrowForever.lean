@@ -139,6 +139,7 @@ theorem bef_cut (T : ℕ) (j : I) (n : Hist S T) :
     have hr : n.1.val = m.1.val + 1 := (histTree S T).rank_par _ _ hp
     exact cutS_in (by have := n.1.isLt; omega)
 
+omit [Fintype S] in
 theorem cut_small [Nonempty S] (l : SmallF W s ε) (hε : 0 ≤ ε) (hℓ : ∀ j, 0 ≤ W.ℓ j) (T : ℕ) (c : ℝ) :
     SmallLoans (W.cut T c) ε (cutS s T) where
   lims :=
@@ -346,7 +347,7 @@ theorem loans_limit [Nonempty I] {lbar ε R wl : ℝ} {k : ℕ} {s : I → IHist
   have hlq1 := W.keep.lq_le
   have hsum : ∀ n, ∑ j, s j n ≤ ε := fun n => by
     refine (sum_le_sum fun j _ => l.small j n).trans ?_
-    rw [← mul_sum, ← mul_sum, hfull.ℓ_sum, mul_one]
+    rw [← mul_sum, ← mul_sum, show ∑ j, W.ℓ j = 1 from hb.ℓ_sum, mul_one]
     exact mul_le_of_le_one_right hε hlq1
   have hsj : ∀ j n, s j n ≤ ε := fun j n =>
     (single_le_sum (f := fun j => s j n) (fun i _ => l.lims.nonneg i n) (mem_univ j)).trans (hsum n)
@@ -361,8 +362,8 @@ theorem loans_limit [Nonempty I] {lbar ε R wl : ℝ} {k : ℕ} {s : I → IHist
     · exact (h2 m).2.2.2
   have haT : ∀ T j (m : Hist S T), m.1.val < T → aT T j m ∈ Set.Icc (-A) A := fun T j m hm => by
     have h1 : ∀ i, 0 ≤ aT T i m + s i (emb T m) := fun i => by
-      have := (((hvT T).best i).1 m).1
-      rwa [cutS_in hm] at this
+      have h2 : 0 ≤ aT T i m + cutS s T i m := (((hvT T).best i).1 m).1
+      rwa [cutS_in hm] at h2
     have h2 := (hvT T).clear m
     have h3 := hbd T m (inner_cut hm)
     have h4 := single_le_sum (f := fun i => aT T i m + s i (emb T m)) (fun i _ => h1 i) (mem_univ j)
@@ -412,7 +413,7 @@ theorem loans_limit [Nonempty I] {lbar ε R wl : ℝ} {k : ℕ} {s : I → IHist
   have hhere : ∀ q (m : Hist S (φ q)), m.1.val < φ q → ∀ i,
       zc q (emb (φ q) m) i = zT (φ q) m i := fun q m hm i => by
     simp only [hzcd, hzE]
-    rw [dif_pos (show (emb (φ q) m).1 < φ q from hm)]; rfl
+    rw [dite_eq_left (show (emb (φ q) m).1 < φ q from hm)]; rfl
   have hAg : ∀ q (m : Hist S (φ q)), m.1.val < φ q → Agree (zT (φ q)) (zc q) m0 M m := by
     intro q m hq
     refine ⟨hhere q m hq, ⟨(hmem _ m hq 0).1, (hmem _ m hq 0).2⟩, fun p hp => ?_⟩
@@ -457,7 +458,7 @@ theorem loans_limit [Nonempty I] {lbar ε R wl : ℝ} {k : ℕ} {s : I → IHist
     refine (hla j n).congr' ?_
     filter_upwards [hev n] with q hq
     rw [ext_cut _ hq.le]
-    simp only [haE]; rw [dif_pos hq]
+    simp only [haE]; rw [dite_eq_left hq]
   have hclear : ∀ n, z n 0 = ∑ j, a j n := fun n => by
     have t2 : Tendsto (fun q => ∑ j, CompleteLoopTreeInf.ext (φ q) (aT (φ q) j) n) atTop
         (𝓝 (∑ j, a j n)) := tendsto_finsetSum _ fun j _ => hla' j n
@@ -475,7 +476,15 @@ theorem loans_limit [Nonempty I] {lbar ε R wl : ℝ} {k : ℕ} {s : I → IHist
   -- plans stay best
   have hπ : ∀ j n, 0 < (W.house cT).π j n := fun j n =>
     mul_pos (pow_pos (hb.reg.β_pos j) _) (h.pr_pos n)
-  have hplan := fun j => by
+  set Y := lift (itree S) s (W.r cT z) (W.y cT z) with hY
+  have hplan : ∀ j, Limits (W.house cT) j (fun n => a j n + s j n) ∧
+      (∀ n, 0 < cN (W.house cT) (W.r cT z) Y j (fun n => a j n + s j n) n) ∧
+      ∀ b, Limits (W.house cT) j b → (∀ n, 0 < cN (W.house cT) (W.r cT z) Y j b n) →
+        ∀ ε > 0, ∀ᶠ N in atTop, dsum N (fun n => (W.house cT).π j n
+            * crraUtility (W.σ j) (cN (W.house cT) (W.r cT z) Y j b n))
+          ≤ dsum N (fun n => (W.house cT).π j n
+            * crraUtility (W.σ j) (cN (W.house cT) (W.r cT z) Y j (fun n => a j n + s j n) n)) + ε :=
+      fun j => by
     have hy0 : 0 ≤ W.lq * W.ℓ j * wl := mul_nonneg (mul_nonneg hlq.le (hb.ℓ_nonneg j)) hwl.le
     obtain ⟨pl, low, Q, hp1, hp2, hp3, hp4⟩ := safe_plan hb h cT (yl := W.lq * W.ℓ j * wl)
       (fun e => mul_pos (mul_pos hlq e) hwl) hy0 (hj j)
@@ -489,7 +498,7 @@ theorem loans_limit [Nonempty I] {lbar ε R wl : ℝ} {k : ℕ} {s : I → IHist
       (fun T n => (sub_nonneg.mpr hb.reg.δ_le_one).trans (hnb T n).1.1)
       (fun T n => hy0.trans ((hnb T n).2 j))
       (fun T => (hvT T).best j) (r := W.r cT z)
-      (y := lift (itree S) s (W.r cT z) (W.y cT z)) (a := fun n => a j n + s j n) hrl
+      (y := Y) (a := fun n => a j n + s j n) hrl
       (fun n => by
         have t := ((hyl j n).sub ((hrl n).mul_const (bef (itree S) s j n))).add_const (s j n)
         refine t.congr' ?_
@@ -503,8 +512,7 @@ theorem loans_limit [Nonempty I] {lbar ε R wl : ℝ} {k : ℕ} {s : I → IHist
         rw [ext_cut _ hq.le, ext_cut _ hq.le,
           cutS_in (show (cutN (φ q) n hq.le).1.val < φ q from hq)]; rfl)
       hp1 hp2 (fun T n => hp3 _ _ _ (hnb T n).1.1 ((hnb T n).2 j)) hp4
-  have hcl : ∀ j (b : IHist S → ℝ) n, cN (W.house cT) (W.r cT z)
-      (lift (itree S) s (W.r cT z) (W.y cT z)) j (fun n => b n + s j n) n
+  have hcl : ∀ j (b : IHist S → ℝ) n, cN (W.house cT) (W.r cT z) Y j (fun n => b n + s j n) n
       = cN (W.house cT) (W.r cT z) (W.y cT z) j b n := fun j b n =>
     cN_lift (T := W.house cT) (a := fun _ => b) j n
   have hpos : ∀ j n, 0 < cN (W.house cT) (W.r cT z) (W.y cT z) j (a j) n := fun j n => by
@@ -520,12 +528,275 @@ theorem loans_limit [Nonempty I] {lbar ε R wl : ℝ} {k : ℕ} {s : I → IHist
     slopesF_of_limit hφ hsT hhere hAg hzc hzcB hla' hpos hband hzB hfull, hband, hzB, hfull⟩
   have e : ∀ p : IHist S → ℝ, (∀ n, 0 < cN (W.house cT) (W.r cT z) (W.y cT z) j p n) → ∀ N,
       valN (W.at cT z (W.y cT z)) 0 j p N = dsum N fun n => (W.house cT).π j n
-        * crraUtility (W.σ j) (cN (W.house cT) (W.r cT z)
-          (lift (itree S) s (W.r cT z) (W.y cT z)) j (fun n => p n + s j n) n) :=
+        * crraUtility (W.σ j) (cN (W.house cT) (W.r cT z) Y j (fun n => p n + s j n) n) :=
     fun p hp N => dsum_congr fun n _ => by rw [hcl]; exact congrArg _ (crraE_eq (hp n))
   filter_upwards [(hplan j).2.2 _ hl (fun n => by rw [hcl]; exact hp n) η hη] with N hN
   rw [e b hp, e (a j) (hpos j)]; exact hN
 
 end Limit
+
+/-! ## No decisive coalition gains -/
+
+section NoGain
+
+variable [Fintype S] {W : VInf S I κ J} {c : ℝ} {sl : I → IHist S → ℝ} {z : Plan (IHist S)}
+  {a : I → IHist S → ℝ}
+
+/-- **A household that gains has a positive income gain at its own marginal utility (PROVED)**,
+also when it owes. -/
+theorem gainF_pos (hA : AllocF W sl c z a) (hσ : ∀ j, 1 < W.σ j)
+    (hπ : ∀ j n, 0 < (W.house c).π j n) (hκ : ∀ n, W.kap n = 0 ∨ W.kap n = 1) {j : I}
+    {n : IHist S} {y' : I → IHist S → ℝ} {N0 : ℕ}
+    (hg0 : ∀ k : IHist S, N0 ≤ k.1 → y' j k - W.y c z j k = 0) (hG : GainsF W sl c z a j n y') :
+    0 < dsum N0 (fun k => mu (W.full c) plain z a j k * (y' j k - W.y c z j k)) := by
+  classical
+  obtain ⟨b, hbl, -, hbp, η, hη, hfr⟩ := hG
+  set g : IHist S → ℝ := fun k => y' j k - W.y c z j k with hgdef
+  set Y := lift (itree S) sl (W.r c z) (W.y c z) with hY
+  set E := W.at c z Y with hE
+  set y'' : I → IHist S → ℝ := fun i k => Y i k + if i = j then g k else 0 with hy''
+  have hcl : ∀ (p : IHist S → ℝ) k, cN (W.house c) (W.r c z) Y j (fun n => p n + sl j n) k
+      = cN (W.house c) (W.r c z) (W.y c z) j p k := fun p k =>
+    cN_lift (T := W.house c) (a := fun _ => p) j k
+  have hEu : incomeUp E j g = atNum (W.house c) (W.r c z) y'' := rfl
+  have hcy : ∀ k, cN (W.house c) (W.r c z) y'' j (fun n => b n + sl j n) k
+      = cN (W.house c) (W.r c z) y' j b k := fun k => by
+    have h1 := hcl b k
+    unfold cN at h1 ⊢
+    simp only [hy'', hgdef, ↓reduceIte]
+    linarith
+  have hbpos : ∀ k, 0 < cnsA (incomeUp E j g) 0 j (fun n => b n + sl j n) k := fun k => by
+    rw [hEu, cN_eq, hcy]; exact hbp k
+  have hbf : Feasible (incomeUp E j g) 0 j (fun n => b n + sl j n) := by
+    rw [hEu]
+    exact (feasible_iff hκ fun k => by rw [hcy]; exact hbp k).2 hbl
+  have hval : ∀ N, valN (incomeUp E j g) 0 j (fun n => b n + sl j n) N = valN (W.at c z y') 0 j b N :=
+    fun N => dsum_congr fun k _ => by
+      show _ * _ = _ * _
+      rw [hEu, cN_eq, at_eq, cN_eq, hcy]; rfl
+  have hvE : ∀ (p : IHist S → ℝ) N, valN E 0 j (fun n => p n + sl j n) N
+      = valN (W.at c z (W.y c z)) 0 j p N := fun p N => dsum_congr fun k _ => by
+    show _ * _ = _ * _
+    rw [hE, at_eq, cN_eq, at_eq, cN_eq, hcl]; rfl
+  have hσ0 : ∀ j, 0 < W.σ j := fun j => by linarith [hσ j]
+  have hpos' : ∀ k, 0 < cN (W.house c) (W.r c z) Y j (fun n => a j n + sl j n) k := fun k => by
+    rw [hcl]; exact hA.pos j k
+  have hgb := gain_bound (E := E) (X := 0) (j := j) (a := fun n => a j n + sl j n) (g := g) (N0 := N0)
+    (du := fun x => x ^ (-W.σ j)) (hπ j)
+    (fun k => by show 0 ≤ W.kap k; rcases hκ k with e | e <;> simp [e])
+    (fun x hx y hy => by
+      show crraE (W.σ j) y ≤ crraE (W.σ j) x + x ^ (-W.σ j) * (y - x)
+      rw [crraE_eq hx, crraE_eq hy]
+      exact (crra_supergradient_general (hσ0 j) (by linarith [hσ j]) hx).2 y hy)
+    (fun k _ => Real.continuousAt_rpow_const _ _ (Or.inl (hpos' k).ne'))
+    hg0 (fun k _ => hκ k) ((feasible_iff hκ hpos').2 (hA.limits j)) hpos'
+    (fun b' hb' hbp' ε hε => by
+      have e : b' = fun n => (b' n - sl j n) + sl j n := by funext n; ring
+      have hbp2 : ∀ k, 0 < cN (W.house c) (W.r c z) (W.y c z) j (fun n => b' n - sl j n) k :=
+        fun k => by rw [← hcl, ← e]; exact hbp' k
+      have hl2 := (feasible_iff hκ hbp').1 hb'
+      rw [e] at hl2
+      rw [e]
+      simp only [hvE]
+      exact hA.best j _ hl2 hbp2 ε hε) hbf hbpos
+  obtain ⟨N, h1, h2⟩ := (hfr.and_eventually (hgb (η / 2) (half_pos hη))).exists
+  rw [hval, hvE] at h2
+  have hD : dsum N0 (fun k => E.π j k * ((fun x => x ^ (-W.σ j))
+      (cnsA E 0 j (fun n => a j n + sl j n) k) * g k))
+      = dsum N0 (fun k => mu (W.full c) plain z a j k * (y' j k - W.y c z j k)) :=
+    dsum_congr fun k _ => by
+      have e1 : cnsA E 0 j (fun n => a j n + sl j n) k
+        = cN (W.house c) (W.r c z) (W.y c z) j (a j) k := hcl (a j) k
+      simp only [e1]
+      show (W.full c).P.β j ^ (W.full c).tr.rank k * (W.full c).pr k
+          * (cN (frame (W.full c) fun j => crraUtility ((W.full c).σ j)) (nums (W.full c) plain z).1
+            (nums (W.full c) plain z).2 j (a j) k ^ (-(W.full c).σ j) * g k) = _
+      simp only [hgdef]; unfold mu; ring
+  rw [hD] at h2
+  linarith
+
+/-- Who owes brings in a debt no larger than the limit. -/
+theorem oweF_le {lbar M ch m0 : ℝ} (hA : AllocF W sl c z a)
+    (hfull : VHypT (W.full c) lbar M ch (fun _ => m0)) (j : I) (n : IHist S) :
+    -bef (W.full c).tr sl j n ≤ ain (fr (W.full c)) j (a j) n := by
+  have h1 : 0 ≤ ain (fr (W.full c)) j (fun n => a j n + sl j n) n := by
+    unfold ain
+    rcases (fr (W.full c)).tr.par n with _ | m
+    · exact mul_nonneg (hfull.x0_nonneg j) hfull.reg.K0_pos.le
+    · exact (hA.limits j m).1
+  rw [ain_lift] at h1
+  have h2 : bef (fr (W.full c)).tr sl j n = bef (W.full c).tr sl j n := rfl
+  linarith
+
+omit [Fintype S] in
+theorem kFl_ge {lbar M ch m0 : ℝ} (_hfull : VHypT (W.full c) lbar M ch (fun _ => m0))
+    (hmK : m0 ≤ W.P.K0) (n : IHist S) : m0 ≤ kFl (W.full c) (fun _ => m0) n := by
+  unfold kFl
+  rcases (W.full c).tr.par n with _ | i
+  · exact hmK
+  · exact le_rfl
+
+/-- **No split beats the one in force (PROVED)**, with loans and no last date. -/
+theorem split_unbeatenF {lbar M ch m0 : ℝ} (hA : AllocF W sl c z a) (hs : SlopesF W c z a)
+    (hfull : VHypT (W.full c) lbar M ch (fun _ => m0)) (hzB : z ∈ ZBox (W.full c) M ch)
+    (hband : ∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) :
+    ∀ n, ∀ τ ∈ Set.Icc (W.lo n) (W.hi n), ¬ MovesF W sl c z a n (ySplit (W.full c) plain z a n τ) := by
+  classical
+  rintro n τ hτ ⟨G, hG, hgain⟩
+  have hk : kN (W.full c) plain z = kN (W.full c) (hold (fun _ => m0) M) z :=
+    (kN_plain (V := W.full c) fun n _ => hband n).symm
+  have hy : 0 < yN (W.full c) plain z n := by
+    unfold yN; rw [hk]; exact yN_pos hfull hzB n
+  refine ballot_of_slopes (decisive_nonempty (W.keep.quota hfull.quota n) (fun i => le_max_left _ _) hG) hτ
+    (mul_nonneg (hfull.lam_nonneg n) hy.le) (hs.split_up n G hG) (hs.split_down n G hG)
+    fun i hi => ?_
+  have hz0 : ∀ k, k ≠ n → ySplit (W.full c) plain z a n τ i k - W.y c z i k = 0 := fun k hkn => by
+    unfold ySplit VInf.y; rw [ite_eq_right hkn]; ring
+  have h1 := gainF_pos (N0 := n.1 + 1) hA hfull.σ_gt_one
+    (fun j k => mul_pos (pow_pos (hfull.reg.β_pos j) _) (hfull.pr_pos k)) hfull.kap_open
+    (fun (k : IHist S) (hk' : n.1 + 1 ≤ k.1) => hz0 k fun e => by rw [e] at hk'; omega)
+    (hgain i hi)
+  rw [dsum_one (n := n) (by omega) _ fun k hkn => by rw [hz0 k hkn, mul_zero]] at h1
+  refine h1.trans_le (le_of_eq ?_)
+  unfold ySplit VInf.y dSplit; rw [ite_eq_left rfl]; ring
+
+/-- **No investment share beats the one in force (PROVED)**, with loans and no last date. -/
+theorem invest_unbeatenF [Nonempty S] {lbar M ch m0 : ℝ} (hA : AllocF W sl c z a)
+    (hs : SlopesF W c z a) (hfull : VHypT (W.full c) lbar M ch (fun _ => m0))
+    (hl : LoanOK (W.full c) lbar M m0 4 (fun _ => m0) sl) (hm0 : 0 < m0) (hmK : m0 ≤ W.P.K0)
+    (hzB : z ∈ ZBox (W.full c) M ch) (hband : ∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) :
+    ∀ n, ∀ θ ∈ Set.Icc (0 : ℝ) 1, ¬ MovesF W sl c z a n (yInv (W.full c) plain z a n θ) := by
+  classical
+  rintro n θ hθ ⟨G, hG, hgain⟩
+  set ρ : IHist S → ℝ → ℝ := hold (fun _ => m0) M
+  have hr' : ∀ n, Inner (W.full c) n → m0 ≤ z n 0 ∧ z n 0 ≤ M := fun n _ => hband n
+  have hk := kN_plain (V := W.full c) hr'
+  have hsp := spN_plain (V := W.full c) hr'
+  obtain ⟨hxe, -, -, -⟩ := marg_hold_plain (W := W) (c := c) (a := a) hband
+  have hcpe := (nums_hold_plain (V := W.full c) hr').2
+  have hie : iN (W.full c) ρ z = iN (W.full c) plain z := by funext m; unfold iN; rw [hsp]
+  have hcte : capTh (W.full c) ρ z = capTh (W.full c) plain z := by
+    funext m t; unfold capTh; rw [hsp]
+  have hince : incN (W.full c) ρ z a = incN (W.full c) plain z a := by
+    funext j k C; unfold incN; rw [hxe, hk]
+  have hmpe : mpc (W.full c) ρ z = mpc (W.full c) plain z := by funext k; unfold mpc; rw [hk]
+  have hmie : mInc (W.full c) ρ z a = mInc (W.full c) plain z a := by
+    funext k j; unfold mInc; rw [hxe, hmpe]
+  have hin : ∀ m, Inner (W.full c) m := fun m => inner_full m
+  have hte : topN (W.full c) ρ z n = topN (W.full c) plain z n := topN_plain hr' (hin n)
+  have hKp : ∀ m, 0 < kN (W.full c) plain z m := fun m => by rw [← hk]; exact kN_pos hfull z m
+  have hJ0 : 0 ≤ topN (W.full c) plain z n - baseN (W.full c) z n := by
+    rw [← hte]; exact sub_nonneg.mpr (base_le_top hfull hzB n)
+  have hcap : ∀ m, z m 1 = capOut (W.full c) ρ z m := fun m => by rw [hcpe]; exact hA.build m
+  have hspn : ∀ t, spN (W.full c) plain z n t
+      = baseN (W.full c) z n + t * (topN (W.full c) plain z n - baseN (W.full c) z n) := fun t => by
+    unfold spN; exact ite_eq_left (hin n)
+  refine ballot_of_slopes (decisive_nonempty (W.keep.quota hfull.quota n) (fun i => le_max_left _ _) hG) hθ
+    (le_max_left 0 (topN (W.full c) plain z n - baseN (W.full c) z n)) (hs.invest_up n G hG) (hs.invest_down n G hG) fun i hi => ?_
+  set g : IHist S → ℝ := fun k => yInv (W.full c) plain z a n θ i k - W.y c z i k with hgdef
+  have hpar : ∀ k : IHist S, ipar k = some n → k.1 = n.1 + 1 := fun k e => (itree S).rank_par k n e
+  have hzero : ∀ k, k ≠ n → ipar k ≠ some n → g k = 0 := fun k h1 h2 => by
+    simp only [hgdef]
+    unfold yInv VInf.y
+    rw [ite_eq_right h1, ite_eq_right (show ¬ (W.full c).tr.par k = some n from h2)]
+    ring
+  have h1 := gainF_pos (N0 := n.1 + 2) hA hfull.σ_gt_one
+    (fun j k => mul_pos (pow_pos (hfull.reg.β_pos j) _) (hfull.pr_pos k)) hfull.kap_open
+    (fun (k : IHist S) (hk' : n.1 + 2 ≤ k.1) => hzero k (fun e => by rw [e] at hk'; omega)
+      fun e => by have := hpar k e; omega)
+    (hgain i hi)
+  rw [dsum_two (n := n) (by omega) _ fun k h1 h2 => by
+    show _ * g k = 0
+    rw [hzero k h1 h2, mul_zero]] at h1
+  change 0 < mu (W.full c) plain z a i n * g n
+    + ∑ s, mu (W.full c) plain z a i (ich n s) * g (ich n s) at h1
+  have hgn : g n = xN (W.full c) plain z a n i
+      * (iN (W.full c) plain z n - spN (W.full c) plain z n θ) := by
+    simp only [hgdef]
+    unfold yInv VInf.y
+    rw [ite_eq_left rfl, ite_eq_right (show ¬ (W.full c).tr.par n = some n from fun e => by
+      have := hpar n e; omega)]
+    ring
+  have hgc : ∀ s, g (ich n s) = incN (W.full c) plain z a i (ich n s) (capTh (W.full c) plain z n θ)
+      - incN (W.full c) plain z a i (ich n s) (capTh (W.full c) plain z n (z n 3)) := fun s => by
+    simp only [hgdef]
+    unfold yInv VInf.y
+    rw [ite_eq_right (show ich n s ≠ n from fun e => by
+        have := congrArg Sigma.fst e; simp [ich] at this),
+      ite_eq_left (show (W.full c).tr.par (ich n s) = some n from ipar_ich n s)]
+    ring
+  have hmu : ∀ m, 0 < mu (W.full c) plain z a i m := fun m =>
+    mul_pos (mul_pos (pow_pos (hfull.reg.β_pos i) _) (hfull.pr_pos m))
+      (Real.rpow_pos_of_pos (hA.pos i m) _)
+  set Jn := topN (W.full c) plain z n - baseN (W.full c) z n with hJn
+  have hiN : iN (W.full c) plain z n - spN (W.full c) plain z n θ = (z n 3 - θ) * Jn := by
+    unfold iN; rw [hspn, hspn]; ring
+  rcases hJ0.eq_or_lt with hJ | hJ
+  · exfalso
+    have hct : capTh (W.full c) plain z n θ = capTh (W.full c) plain z n (z n 3) := by
+      unfold capTh; rw [hspn, hspn, ← hJ]; ring
+    rw [hgn, hiN, ← hJ] at h1
+    simp only [hgc, hct, sub_self, mul_zero, sum_const_zero, add_zero] at h1
+    exact lt_irrefl _ h1
+  · rw [max_eq_right hJ.le]
+    have hle : ∀ s, mu (W.full c) plain z a i (ich n s) * g (ich n s)
+        ≤ mu (W.full c) plain z a i (ich n s)
+          * (mInc (W.full c) plain z a (ich n s) i * ((θ - z n 3) * Jn / W.bc)) := fun s => by
+      refine mul_le_mul_of_nonneg_left ?_ (hmu _).le
+      have := incL_le hfull hzB hl (by norm_num) hm0 (fun k => kFl_ge hfull hmK k) hcap
+        (show (W.full c).tr.par (ich n s) = some n from ipar_ich n s) (by rw [hte]; exact hJ) hθ i
+        (oweF_le hA hfull i _)
+      rw [hcte, hince, hmie, hte] at this
+      rw [hgc]; exact this
+    have h2 := h1.trans_le (add_le_add le_rfl (sum_le_sum fun s _ => hle s))
+    rw [hgn, hiN] at h2
+    refine h2.trans_le (le_of_eq ?_)
+    unfold VInf.dInv
+    rw [mul_add, mul_add, mul_sum, mul_sum]
+    congr 1
+    · ring
+    · refine sum_congr rfl fun s _ => ?_
+      show _ = _ * (Jn * (mu (W.full c) plain z a i (ich n s)
+        * mInc (W.full c) plain z a (ich n s) i / W.bc))
+      ring
+
+end NoGain
+
+/-! ## The headline -/
+
+/-- **Loans in the core with no last date (PROVED).** Technology, patience, labour, the bound
+on the levy and a bound `k` on closures in a row give one band for capital and one `ε > 0`.
+They serve every tree of shocks with no last date, and all limits up to `ε` times a
+household's labour. For each there is a vote equilibrium in which nobody owes more than the
+limit, and all claims less all debts add up to capital. -/
+theorem small_limit_loop [Fintype S] [DecidableEq S] [Nonempty S] [Nonempty I] {D : VData I κ J}
+    {lbar : ℝ} (hb : VoteBase D lbar) (k : ℕ)
+    (hj : ∀ j, 0 < D.ℓ j ∨ D.P.β j * (1 - D.P.δ) ^ (1 - D.σ j) < 1) :
+    ∃ m0 M cT ch ε, 0 < m0 ∧ 0 < cT ∧ 0 < ε ∧ ∀ W : VInf S I κ J, W.toVData = D →
+      InfOK W lbar k → ∀ s, SmallF W s ε → ∃ (z : Plan (IHist S)) (a : I → IHist S → ℝ),
+        VoteEqF W s cT z a ∧ (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧ (∀ n, cT ≤ z n 1 ∧ z n 1 ≤ ch) ∧
+        ∀ j n, -s j n ≤ a j n := by
+  obtain ⟨m0, M, cT, ch, ε, R, wl, h1, h2, h3, h4, h5, h6, H⟩ := loans_on_every_tree.{u} hb k
+  refine ⟨m0, M, cT, ch, ε, h1, h4, h5, fun W hW h s l => ?_⟩
+  subst hW
+  have hT := fun T => H (Hist S T) (W.cut T cT) rfl rfl (cut_ok h T cT)
+  have hyp := fun T => (hT T).1
+  have hs := fun T => (hT T).2 (cutS s T) (cut_small l h5.le hb.ℓ_nonneg T cT)
+  choose zT aT hvT hsT hbd hbox hnb using fun T => (hs T).2
+  obtain ⟨z, a, hA, hS, hband, hzB, hfull⟩ := loans_limit hb h hj h1 (h2.trans h3) h5.le h6 l hyp
+    hvT hsT hbd hbox hnb
+  have hl : LoanOK (W.full cT) lbar M m0 4 (fun _ => m0) s :=
+    { nonneg := l.lims.nonneg
+      carry := fun j n => by
+        have h7 := (hs n.1).1.carry j (cutN n.1 n le_rfl)
+        rw [← cFl_loc W cT n.1, ← kFl_loc W cT m0 n.1] at h7
+        rw [show bef (W.cut n.1 cT).tr (cutS s n.1) j (cutN n.1 n le_rfl)
+          = bef (itree S) s j n from bef_cut n.1 j (cutN n.1 n le_rfl)] at h7
+        exact h7 }
+  exact ⟨z, a,
+    { toAllocF := hA
+      split_unbeaten := split_unbeatenF hA hS hfull hzB hband
+      invest_unbeaten := invest_unbeatenF hA hS hfull hl h1 h2 hzB hband }, hband,
+    fun n => (hzB n).2.1, fun j n => by linarith [(hA.limits j n).1]⟩
 
 end CompleteLoopBorrowForever
