@@ -69,26 +69,18 @@ no last date, within the limits in the header of its file.
   every other condition has no equilibrium with no last date. So the condition on their patience can't be
   dropped.
 - **One outcome or many** (`CompleteLoopOneOutcome`): when each household starts with the same part of all
-  claims as of all labour, with one patience and one curvature, there is an outcome for
-  every split in `[tlo, thi]`, held at every node, under the core conditions. With the
-  split fixed where it takes the same part of both incomes, technology meeting
-  `Tangent`, one given floor on capacity, and `Good` equilibria with compute never
-  short, any two have the same claims, capital, capacity and consumption. The voted
-  share of investment is not covered.
+  claims as of all labour, with one patience and one curvature, and they vote on who pays the
+  levy, there are as many outcomes as splits on the ballot. With the split fixed where it takes the same
+  part of both incomes, plenty of compute that does not wear out and one given floor on capacity, there is
+  exactly one.
 - **One outcome or many, when people differ or compute is short** (`CompleteLoopOutcomes`, new in
-  v2.37): when no group short of everybody is decisive at any weights, or when neither
-  those who work nor the owners who never work are decisive at any weights, one economy
-  has an equilibrium for every split in `[tlo, thi]` between claims and wages. People
-  may differ, within `VoteBase`, `InfOK` and `hj`. In the second case those who work
-  have one patience and one curvature, with first claims in proportion to labour.
-  When compute is short, two outcomes in the same band at the same floor, keeping the
-  loop accounts, with the same split and the same compute at every node, have the same
-  claims, capital and consumption, if households are in proportion, financing never
-  closes, and technology meets the stated fall condition. The voted share of
-  investment is not claimed to be the same. Three things are **OPEN**: whether the vote
-  on new compute can end in two ways with the split fixed and compute short, whether
-  there is one outcome when people differ with the split fixed and nobody can move it,
-  and short compute where financing closes.
+  v2.37): under a rule that needs everybody, or when neither those who work nor the owners who never work
+  carry the vote, one economy has an equilibrium for every split of the levy between claims and wages.
+  People may differ, within the conditions of the core. In the second case those who work are of one kind.
+  When compute is short, one path of compute gives one outcome, if households start in proportion with one
+  patience and curvature, the split is fixed there, and financing never closes. Three things are **OPEN**:
+  whether the vote on new compute can end in two ways, whether there is one outcome when people differ with
+  the split fixed, and short compute where financing closes.
 - **A vote on the levy that changes hours, proved** (`CompleteLoopHoursVoteJoin`): with no last date, a vote
   on who pays the levy changes hours and output, and every use of output is named. Since v2.37,
   owners who never work are covered too.
@@ -96,15 +88,12 @@ no last date, within the limits in the header of its file.
   stands idle. When compute is scarce at the start and wears out fast enough, all of it is in use and the rule
   never binds (`CompleteLoopHoursVoteCut.split_votes`). When it wears out slowly, a failed repair can leave
   some idle under the rule.
-- **The rule on idle compute is needed for paid equilibria, a counterexample**
-  (`CompleteLoopHoursNoRule`, new in v2.37): an economy that meets the other conditions
-  of `idle_votes` has no equilibrium with no last date without the rule in which
-  investment is paid from the rent and compute keeps its floor (`Paid`), and none at
-  all when there is no floor. With the rule it has one that is paid that way. The
-  switching account of the owner and the worker is a reading of the proof, not a
-  stated theorem. Its numbers are chosen to be exact and are not yearly. Whether one
-  such economy at yearly numbers has no `Paid` equilibrium without the rule is
-  **OPEN**.
+- **The rule on idle compute can't be dropped, a counterexample** (`CompleteLoopHoursNoRule`, new in
+  v2.37): an economy that meets every other condition has no equilibrium with no last date without the
+  rule in which investment is paid from the rent and compute keeps its floor, and none at all when there is
+  no floor. With the rule it has one. The owner who decides the vote switches between two splits, and what
+  people save in expecting either one makes it pick the other. Its numbers are chosen to be exact and are
+  not yearly. Whether it can happen at yearly numbers is **OPEN**.
 
 **Older parts (new in v2.37).** Twenty-five new files stand beside the older capstones and
 Stages 1785 to 2040. They read the older joint tuple, saving at the margin, firms, power and
