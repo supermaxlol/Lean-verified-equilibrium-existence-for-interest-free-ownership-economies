@@ -230,6 +230,34 @@ theorem runs_out [W.Plain] (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) (
   rw [sum_sub_distrib] at hsum
   linarith
 
+/-- What one household uses is at most the top of output and the most capital there is. -/
+theorem eat_le (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) {M : ℝ} (h0 : ∀ n, 0 ≤ z n 0)
+    (hl : ∀ n, NodeLinks (W.full c) z a n) (hK : ∀ n, kN (W.full c) plain z n ≤ M) (j : I) (t : ℕ) :
+    eat W c z a j t ≤ W.prod.top M + M := by
+  have hKp := fun n => (hl n).owned.1
+  set n := at' t
+  have g1 := (hl n).goods
+  have hMp : 0 < M := (hKp n).trans_le (hK n)
+  have g2 : eat W c z a j t ≤ ∑ j, eats (W.full c) z a j n := by
+    refine le_trans ?_ (single_le_sum (f := fun j => eats (W.full c) z a j n) (fun j _ =>
+      add_nonneg ((hl n).saving j).2.le (b.work_nonneg j _ _ (hl n).room (hKp n))) (mem_univ j))
+    exact le_add_of_nonneg_right (b.work_nonneg j _ _ (hl n).room (hKp n))
+  have g3 : 0 ≤ (W.full c).lam n * yN (W.full c) plain z n :=
+    mul_nonneg (ho.lam_nonneg n) (b.mreg.Y_pos (hl n).room (hKp n)).le
+  have g4 : 0 ≤ (W.full c).prod.uc * min ((W.full c).prod.D (kN (W.full c) plain z n))
+      (cap (W.full c) z n) :=
+    mul_nonneg b.mreg.uc_pos.le (le_min (b.mreg.D_pos (hKp n)).le (hl n).room.le)
+  have g5 : yN (W.full c) plain z n ≤ W.prod.top M :=
+    (b.mreg.Y_le_top (hl n).room (hKp n)).trans (b.mreg.top_mono (hKp n) (hK n))
+  have g6 := (hl n).capacity.1
+  have g7 := h0 n
+  have hd : (W.full c).P.δ = W.P.δ := rfl
+  rw [hd] at g1
+  have g8 : (1 - W.P.δ) * kN (W.full c) plain z n ≤ M := by
+    have := mul_nonneg b.δ_pos.le (hKp n).le
+    linarith [hK n]
+  linarith
+
 /-- **So its share of all claims has no floor (PROVED).** In the band that the existence
 theorem gives, with some labour of its own, a less patient household holds none of
 the claims at dates that never stop coming. -/
@@ -274,29 +302,7 @@ theorem less_patient_worker [W.Plain] (b : VoteBase W.toVData lbar) (ho : InfOK 
       linarith
   have hr : ∀ n, 0 ≤ W.r c z n := fun n =>
     (by linarith [b.δ_lt_one] : (0 : ℝ) ≤ 1 - W.P.δ).trans (CompleteLoopGroupExit.return_left b (hl n))
-  have hM : ∀ t, eat W c z a j t ≤ W.prod.top M + M := fun t => by
-    set n := at' t
-    have g1 := (hl n).goods
-    have hMp : 0 < M := (hKp n).trans_le (hK n)
-    have g2 : eat W c z a j t ≤ ∑ j, eats (W.full c) z a j n := by
-      refine le_trans ?_ (single_le_sum (f := fun j => eats (W.full c) z a j n) (fun j _ =>
-        add_nonneg ((hl n).saving j).2.le (b.work_nonneg j _ _ (hl n).room (hKp n))) (mem_univ j))
-      exact le_add_of_nonneg_right (b.work_nonneg j _ _ (hl n).room (hKp n))
-    have g3 : 0 ≤ (W.full c).lam n * yN (W.full c) plain z n :=
-      mul_nonneg (ho.lam_nonneg n) (hY1.trans_le (hYlo n)).le
-    have g4 : 0 ≤ (W.full c).prod.uc * min ((W.full c).prod.D (kN (W.full c) plain z n))
-        (cap (W.full c) z n) :=
-      mul_nonneg b.mreg.uc_pos.le (le_min (b.mreg.D_pos (hKp n)).le (hl n).room.le)
-    have g5 : yN (W.full c) plain z n ≤ W.prod.top M :=
-      (b.mreg.Y_le_top (hl n).room (hKp n)).trans (b.mreg.top_mono (hKp n) (hK n))
-    have g6 := (hl n).capacity.1
-    have g7 := (h3 n).1
-    have hd : (W.full c).P.δ = W.P.δ := rfl
-    rw [hd] at g1
-    have g8 : (1 - W.P.δ) * kN (W.full c) plain z n ≤ M := by
-      have := mul_nonneg b.δ_pos.le (hKp n).le
-      linarith [hK n]
-    linarith
+  have hM := fun t => eat_le b ho (fun n => h1.le.trans (h3 n).1) hl hK j t
   rw [frequently_atTop]
   intro T
   obtain ⟨t, h5, h6⟩ := runs_out b ho hk h hσ hβ hr (mul_pos hℓ (mul_pos hω hY1)) hw hM T
@@ -641,6 +647,7 @@ end CompleteLoopLongShareWorkers
 #print axioms CompleteLoopLongShareWorkers.val_line
 #print axioms CompleteLoopLongShareWorkers.loses_ground
 #print axioms CompleteLoopLongShareWorkers.runs_out
+#print axioms CompleteLoopLongShareWorkers.eat_le
 #print axioms CompleteLoopLongShareWorkers.less_patient_worker
 #print axioms CompleteLoopLongShareWorkers.any_division_lasts
 #print axioms CompleteLoopLongShareWorkers.pairP_regular

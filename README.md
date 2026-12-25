@@ -9,7 +9,7 @@ The latest release is v2.37. It holds the complete core and stages up to 2040, w
 modules and 21,811 audited declarations, all on the standard axioms only. The release notes are in
 [`docs/RELEASE_NOTES_2026-12-25_v2.37.md`](docs/RELEASE_NOTES_2026-12-25_v2.37.md). They also correct sentences in the
 notes of v2.36 that said too much. What is new in v2.37 is marked below. Main has gone on since and holds
-2,036 modules and 21,914 audited declarations.
+2,046 modules and 22,041 audited declarations.
 
 **In one sentence:** within a stated class of models, a computer has checked an interest-free
 competitive equilibrium for a two-date exchange economy, and many results about production,
@@ -130,6 +130,29 @@ last date. One of them joins named stocks, growth and families. The rest stand a
 - **A lot on the split** (`CompleteLoopLot`): under unanimity, a draw made once before the first date can pick the
   split of the levy, with the same bounds for every draw.
 
+**Rules that people choose, and who ends up owning (after v2.37, on main, not yet in a release).** Ten files
+read from the core with no last date. Each has its limits in its header.
+
+- **The voting rule** (`CompleteLoopConstitution.charter_stands`): people make one choice, once, before the first
+  date, from a finite list of `m` rules. If the first vote needs at least `1 - 1/m` to carry, some rule on the list is beaten by
+  no other. That bound on votes is Greenberg's and Nakamura's (1979). Changing the rule at a later
+  date is **not covered**.
+- **The levy, the reserve and hours** (`CompleteLoopHoursVoteLasting`, `CompleteLoopAmendSizeHours`,
+  `CompleteLoopConstitutionHours`): the vote on the levy moves hours, also with jumps in cost that last, and the
+  size of the levy and the reserve can be voted on. Voters who look at one date only always cut the reserve.
+- **An equal grant** (`CompleteLoopGrant`): the loop runs when everyone foresees the grant. It puts a floor
+  under what people use, and none under what they own if it may be sold.
+- **An honest reader** (`CompleteLoopHonestReader`): nobody is assumed honest. No hand can buy a wrong reading that agrees
+  when what readers can expect to lose is more than what the hand can take.
+- **Who keeps what** (`CompleteLoopWhoKeeps`, `CompleteLoopLongShareRisk`): with equal patience two owners who never work keep
+  the ratio of their claims after every history. A less patient one loses its part of all claims, with real risk too. For
+  households with wages and real risk it is **OPEN**.
+- **A start out of order** (`CompleteLoopOutOfOrder`): with shocks that take no money and raise no cost, an exact
+  test of which starts survive a cap on the levy. When one office holds every power the charter has to change first.
+- **Debts that are too large** (`CompleteLoopDebtOverhang`): such debts leave no equilibrium, and the same start with
+  ownership in place of the debts has one. The idea is A. Ndiaye's (arXiv 2612.10055), for an economy without production. The proof
+  here is for the core. The sizes are hundreds of years of output at yearly numbers, and the exact limit is **OPEN**.
+
 **Older parts (new in v2.37).** Twenty-five new files stand beside the older capstones and
 Stages 1785 to 2040. They read the older joint tuple, saving at the margin, firms, power and
 who pays for institutions from the complete core. They also prove a private proof in three moves
@@ -217,7 +240,7 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** Main has 2,036 Lean modules and 21,914 audited results (release v2.37 has 2,024 and
+- **Scale.** Main has 2,046 Lean modules and 22,041 audited results (release v2.37 has 2,024 and
   21,811), each resting only on
   the three standard axioms of mathematics. To our knowledge this is one of the largest
   machine-checked bodies of economic theory. Anyone can rebuild it from source.
@@ -275,7 +298,7 @@ Shariah ruling.
   No money is lost or created.
 - **The equilibrium path is unique** at every horizon and every issuance level, for any number of
   households with any patience profile (Stages 389, 392–394, 586).
-- **Every step is machine-checked.** Main has 2,036 Lean modules and 21,914 audited
+- **Every step is machine-checked.** Main has 2,046 Lean modules and 22,041 audited
   results.
   Each one uses only the three standard axioms of mathematics (`propext`, `Classical.choice`,
   `Quot.sound`).
