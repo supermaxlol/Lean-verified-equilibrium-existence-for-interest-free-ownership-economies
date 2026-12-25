@@ -100,7 +100,9 @@ theorem no_date_by_date_stable {I : Type} [Fintype I] [DecidableEq I]
   rintro ⟨c, hc⟩
   obtain ⟨n, hn⟩ := date_by_date_infinite_NEGATIVE c
   have hbeat := hn R x hq hw
-  exact hc n (!(c n)) hbeat
+  obtain ⟨G, hG, hlt⟩ := hbeat
+  exact hc n (!(c n)) ⟨G, hG, fun i hi => by
+    simpa only [Function.update_eq_self] using hlt i hi⟩
 
 /-- **Unanimity decides nothing (PROVED).** At a quota of one or more, with
 nonnegative shares, no group is decisive: its weight is at most the whole
