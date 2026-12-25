@@ -45,6 +45,8 @@ Whole numbers are read at a scale: `units s x` is the whole part of `s * x`.
 - The record's other entries are data: organisation, information, rights, health and
   schooling. So are the thresholds of 10 and 20 in Stage 2020. What they should be is a
   judgement.
+- Each household has one amount of labour everywhere, and one ballot and voting rule serve
+  every node (`CompleteLoopVoteTreeCut.VInf.Plain`).
 - The core has no energy, land or transport apart. Stage 1969's list is wider.
 - `Stage 1955` calls a claim eligible from supplied figures. `backed` supplies them for
   claims on the core's capital, and for no other asset.
