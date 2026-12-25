@@ -530,15 +530,17 @@ theorem share_nonneg_inf (b : VoteBase W.toVData lbar) (hA : W.Alloc c z a) (hz 
 
 /-- **The income from work has one floor along the whole tree (PROVED).** -/
 theorem income_floor (b : VoteBase W.toVData lbar) (h : InfOK W lbar k) {m0 cT : ℝ} (hm : 0 < m0)
-    (hcT : 0 < cT) (hτ : ∀ n, z n 2 ∈ Set.Icc W.tlo W.thi) (hz0 : ∀ n, m0 ≤ z n 0)
+    (hcT : 0 < cT) (hτ : ∀ n, z n 2 ∈ Set.Icc (W.lo n) (W.hi n)) (hz0 : ∀ n, m0 ≤ z n 0)
     (hz1 : ∀ n, cT ≤ z n 1) (j : I) (hℓj : 0 < W.ℓ j) : ∃ ylow > 0, ∀ n, ylow ≤ W.y c z j n := by
   have hm' : 0 < min m0 W.P.K0 := lt_min hm b.reg.K0_pos
   have hc' : 0 < min cT (capTot W.P) := lt_min hcT (capTot_pos b.reg)
   have hw : 0 < W.prod.ω - (1 - W.tlo) * lbar := sub_pos.2 b.wage_ok
   have hY := b.mreg.Y_pos hc' hm'
-  refine ⟨W.ℓ j * ((W.prod.ω - (1 - W.tlo) * lbar) * W.prod.Y (min cT (capTot W.P)) (min m0 W.P.K0)),
-    mul_pos hℓj (mul_pos hw hY), fun n => ?_⟩
-  refine mul_le_mul_of_nonneg_left ?_ hℓj.le
+  refine ⟨W.lq * W.ℓ j * ((W.prod.ω - (1 - W.tlo) * lbar)
+      * W.prod.Y (min cT (capTot W.P)) (min m0 W.P.K0)),
+    mul_pos (mul_pos W.keep.lq_pos hℓj) (mul_pos hw hY), fun n => ?_⟩
+  refine mul_le_mul (W.keep.lab_low j n) ?_ (mul_pos hw hY).le
+    ((mul_pos W.keep.lq_pos hℓj).le.trans (W.keep.lab_low j n))
   show _ ≤ (W.prod.ω - (1 - z n 2) * W.lam n) * W.prod.Y (cap (W.full c) z n)
     (kN (W.full c) plain z n)
   have hK : min m0 W.P.K0 ≤ kN (W.full c) plain z n := by
@@ -552,7 +554,7 @@ theorem income_floor (b : VoteBase W.toVData lbar) (h : InfOK W lbar k) {m0 cT :
     · exact min_le_right _ _
     · exact (min_le_left _ _).trans (hz1 i)
   have h1 : (1 - z n 2) * W.lam n ≤ (1 - W.tlo) * lbar :=
-    mul_le_mul (by linarith [(hτ n).1]) (h.lam_le n) (h.lam_nonneg n)
+    mul_le_mul (by linarith [(hτ n).1, W.keep.lo_ge n]) (h.lam_le n) (h.lam_nonneg n)
       (by linarith [b.tlo_le, b.thi_le_one])
   exact mul_le_mul (by linarith) (b.mreg.Y_mono hc' hC hm' hK) hY.le (by linarith)
 
@@ -586,8 +588,8 @@ theorem shut_of_alloc [Nonempty S] (b : VoteBase W.toVData lbar) (hlam : ∀ n, 
       unfold cN
       rw [sum_sub_distrib, sum_add_distrib, ← mul_sum, owned_inf b hA.clear, hA.clear k]
       show capI (W.full c) plain z k / kN (W.full c) plain z k * kN (W.full c) plain z k
-        + ∑ i, W.ℓ i * wgN (W.full c) plain z k - _ = _
-      rw [div_mul_cancel₀ _ hK.ne', ← sum_mul, b.ℓ_sum, one_mul]
+        + ∑ i, W.lab i k * wgN (W.full c) plain z k - _ = _
+      rw [div_mul_cancel₀ _ hK.ne', ← sum_mul, W.keep.lab_sum b.ℓ_sum k, one_mul]
     rw [h2]
     have hY : 0 < W.prod.Y (cap (W.full c) z k) (kN (W.full c) plain z k) := b.mreg.Y_pos hC hK
     have h3 := b.mreg.Y_le_top hC hK
@@ -619,6 +621,9 @@ noncomputable def instV (D : VData I κ J) (e : St → Disturbance) (x0 : Instit
     lam := fun n => levyAt e x0 f (ihl n) * u
     kap := fun n => switchAt e x0 f (ihl n)
     pr := fun n => histProb P (ihl n) }
+
+instance (D : VData I κ J) (e : St → Disturbance) (x0 : InstitutionalState) (f : LevyRule St)
+    (P : List St → St → ℝ) (u : ℝ) : (instV D e x0 f P u).Plain := ⟨rfl, rfl, rfl, rfl, rfl⟩
 
 variable {D : VData I κ J} {e : St → Disturbance} {x0 : InstitutionalState} {f : LevyRule St}
   {P : List St → St → ℝ} {u lbar : ℝ} {hi : ℕ}

@@ -162,7 +162,7 @@ def holdsP (Q : People S I L) (a : I → IHist S → ℝ) (h : L) (n : IHist S) 
   Q.part h n * a (Q.fam h) n
 /-- A person's part of all labour. -/
 def laborP (Q : People S I L) (W : VInf S I κ J) (h : L) (n : IHist S) : ℝ :=
-  W.ℓ (Q.fam h) * Q.part h n
+  W.lab (Q.fam h) n * Q.part h n
 
 omit [DecidableEq I] in
 theorem kin_sum [DecidableEq I] (n : IHist S) (f : L → ℝ) :
@@ -208,14 +208,14 @@ theorem family_accounts [Fintype S] (b : VoteBase W.toVData lbar) (hv : W.Alloc 
     · exact (parts_sum hQ n fun j => ain (W.house c) j (a j) n).trans (CoreReads.ain_sum b hv.clear n)
     · exact (parts_sum hQ n fun j => a j n).trans (hv.clear n).symm
   labor := by
-    have := parts_sum hQ n W.ℓ
-    rw [b.ℓ_sum] at this
+    have := parts_sum hQ n fun j => W.lab j n
+    rw [W.keep.lab_sum b.ℓ_sum n] at this
     rw [← this]
     exact sum_congr rfl fun h _ => mul_comm _ _
   eaten := parts_sum hQ n fun j => eatF W c z a j n
   budget := fun h => by
     unfold eatP holdsP bringsP laborP eatF cN
-    show Q.part h n * (_ + W.ℓ (Q.fam h) * wgN (W.full c) plain z n - _) + _ = _
+    show Q.part h n * (_ + W.lab (Q.fam h) n * wgN (W.full c) plain z n - _) + _ = _
     ring
   limits := fun h hh => by
     have hp := hQ.pos n h hh
@@ -341,12 +341,12 @@ def GainsP (Q : People S I L) (W : VInf S I κ J) (c : ℝ) (z : Plan (IHist S))
 claims at the node, and each member gains. -/
 def MovesP (Q : People S I L) (W : VInf S I κ J) (c : ℝ) (z : Plan (IHist S)) (a : I → IHist S → ℝ)
     (n : IHist S) (y' : I → IHist S → ℝ) : Prop :=
-  ∃ F ⊆ Q.alive n, W.rule.quota * ∑ h ∈ Q.alive n, bringsP Q W c a h n
+  ∃ F ⊆ Q.alive n, (W.rl n).quota * ∑ h ∈ Q.alive n, bringsP Q W c a h n
       < ∑ h ∈ F, bringsP Q W c a h n ∧ ∀ h ∈ F, GainsP Q W c z a h n y'
 
 include hpr in
 /-- **What people can carry, families can (PROVED).** -/
-theorem people_down (hv : W.Alloc c z a) (hrule : ∀ x j, W.rule.weights x j = x j)
+theorem people_down (hv : W.Alloc c z a) (hrule : ∀ n x j, (W.rl n).weights x j = x j)
     (hK : ∀ n, 0 < kN (W.full c) plain z n) {n : IHist S} {y' : I → IHist S → ℝ}
     (hm : MovesP Q W c z a n y') : W.Moves c z a n y' := by
   classical
@@ -564,7 +564,7 @@ structure FamilyLoop [Fintype S] (Q : People S I L) (W : VInf S I κ J) (c : ℝ
   alone : ∀ h n, h ∈ Q.alive n → (∀ k, Below (itree S) n k → Q.part h k = Q.part h n) →
     ∀ b x, OwnPlan W c z (Q.fam h) (Q.part h n) (bringsP Q W c a h n) n b x → ∀ ε > 0,
       ∀ᶠ T in atTop, valA W (Q.fam h) n x T ≤ valA W (Q.fam h) n (eatP Q W c z a h) T + ε
-  split_unbeaten : ∀ n, ∀ τ ∈ Set.Icc W.tlo W.thi,
+  split_unbeaten : ∀ n, ∀ τ ∈ Set.Icc (W.lo n) (W.hi n),
     ¬ MovesP Q W c z a n (ySplit (W.full c) plain z a n τ)
   invest_unbeaten : ∀ n, ∀ θ ∈ Set.Icc (0 : ℝ) 1,
     ¬ MovesP Q W c z a n (yInv (W.full c) plain z a n θ)
@@ -573,7 +573,7 @@ include hQ in
 /-- **Every vote equilibrium with votes by claims holds with people in families
 (PROVED).** -/
 theorem family_loop [Fintype S] (b : VoteBase W.toVData lbar) (hpr : ∀ n, 0 < W.pr n)
-    (hrule : ∀ x j, W.rule.weights x j = x j) (hv : W.VoteEq c z a)
+    (hrule : ∀ n x j, (W.rl n).weights x j = x j) (hv : W.VoteEq c z a)
     (hK : ∀ n, 0 < kN (W.full c) plain z n) : FamilyLoop Q W c z a where
   accounts := family_accounts hQ b hv.toAlloc
   pays := own_pays hQ hv.toAlloc
@@ -612,7 +612,7 @@ theorem families_loop {S : Type u} [Fintype S] [DecidableEq S] [Nonempty S] [Non
     hP1 hlev hrow
   have hok := onTree_ok (D := D) hu hP hP1 hlev hrow
   refine ⟨m0, M, cT, ch, z, a, h1, h2, hc, h3, h4, fun L Q hQ =>
-    family_loop hQ (W := onTree e x0 f P D u) b hok.pr_pos hrule hc.votes fun n => ?_⟩
+    family_loop hQ (W := onTree e x0 f P D u) b hok.pr_pos (fun _ => hrule) hc.votes fun n => ?_⟩
   unfold kN
   rcases ((onTree e x0 f P D u).full cT).tr.par n with _ | p
   · exact b.reg.K0_pos

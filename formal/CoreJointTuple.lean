@@ -84,7 +84,7 @@ variable {Nd I κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J
 noncomputable def paid (n : Nd) (j : I) : ℝ := xN V plain z a n j * capI V plain z n
 
 /-- All that household `j` can use at a node: income from claims and net wages. -/
-noncomputable def cash (n : Nd) (j : I) : ℝ := paid V z a n j + V.ℓ j * wgN V plain z n
+noncomputable def cash (n : Nd) (j : I) : ℝ := paid V z a n j + V.lab j n * wgN V plain z n
 
 /-- The fraction of it that the household saves. -/
 noncomputable def frac (n : Nd) (j : I) : ℝ := a j n / cash V z a n j
@@ -132,9 +132,9 @@ theorem derived_at [Nonempty I] {lbar : ℝ} (b : VoteBase V.toVData lbar) {n : 
   have hu : 0 < used V z n := lt_min (b.mreg.D_pos hK) h.room
   have hcash : ∀ j, (nums V plain z).1 n * ain (frame V fun j => crraUtility (V.σ j)) j (a j) n
       + (nums V plain z).2 j n = cash V z a n j := fun j => by
-    show capI V plain z n / kN V plain z n * _ + V.ℓ j * wgN V plain z n
+    show capI V plain z n / kN V plain z n * _ + V.lab j n * wgN V plain z n
       = ain (frame V fun j => crraUtility (V.σ j)) j (a j) n / kN V plain z n * capI V plain z n
-        + V.ℓ j * wgN V plain z n
+        + V.lab j n * wgN V plain z n
     ring
   have hcons : ∀ j, cons V z a j n = cash V z a n j - a j n := fun j => by
     rw [← hcash j]; rfl

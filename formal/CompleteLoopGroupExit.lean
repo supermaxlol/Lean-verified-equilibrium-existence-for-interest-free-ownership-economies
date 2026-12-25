@@ -179,7 +179,7 @@ noncomputable def wLow (D : VData I κ J) (lbar m0 c : ℝ) : ℝ :=
   (D.prod.ω - (1 - D.tlo) * lbar) * D.prod.Y c m0
 
 /-- **What a household has at least, in any vote equilibrium in a band (PROVED).** -/
-theorem floor_of_band [Nonempty S] {W : VInf S I κ J} {lbar m0 cT : ℝ} {k : ℕ}
+theorem floor_of_band [Nonempty S] {W : VInf S I κ J} [W.Plain] {lbar m0 cT : ℝ} {k : ℕ}
     (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) (h1 : 0 < m0) (hmK : m0 ≤ W.P.K0)
     (h2 : 0 < cT) {z : Plan (IHist S)} {a : I → IHist S → ℝ} (hv : W.VoteEq cT z a)
     (hband : ∀ n, m0 ≤ z n 0) (hcap : ∀ n, cT ≤ z n 1) (hr : ∀ n, 0 ≤ W.r cT z n) (j : I)
@@ -204,9 +204,10 @@ theorem floor_of_band [Nonempty S] {W : VInf S I κ J} {lbar m0 cT : ℝ} {k : �
   have hY0 := b.mreg.Y_pos hc0p h1
   have hw : 0 < wLow W.toVData lbar m0 c0 := mul_pos (sub_pos.2 b.wage_ok) hY0
   have hlow : ∀ n, W.ℓ j * wLow W.toVData lbar m0 c0 ≤ W.y cT z j n := fun n => by
+    rw [VInf.Plain.y]
     refine mul_le_mul_of_nonneg_left ?_ (b.ℓ_nonneg j)
     have h3 : (1 - z n 2) * W.lam n ≤ (1 - W.tlo) * lbar :=
-      mul_le_mul (by linarith [(hv.split_mem n).1]) (ho.lam_le n) (ho.lam_nonneg n)
+      mul_le_mul (by linarith [(hv.split_mem n).1, W.keep.lo_ge n]) (ho.lam_le n) (ho.lam_nonneg n)
         (by linarith [b.tlo_le, b.thi_le_one])
     refine mul_le_mul (show W.prod.ω - (1 - W.tlo) * lbar ≤ W.prod.ω - (1 - z n 2) * W.lam n by linarith)
       (b.mreg.Y_mono hc0p (hC n) h1 (hK n)) hY0.le ?_
@@ -245,7 +246,7 @@ amended rule this is `CompleteLoopVoteTreeJoin.amended_no_last_date`'s economy. 
 theorem floor_no_last_date [Nonempty I] {D : VData I κ J} {lbar : ℝ} (b : VoteBase D lbar)
     (hj : ∀ j, 0 < D.ℓ j ∨ D.P.β j * (1 - D.P.δ) ^ (1 - D.σ j) < 1) (k : ℕ) :
     ∃ m0 M cT ch w : ℝ, 0 < m0 ∧ 0 < cT ∧ 0 < w ∧
-      ∀ (S : Type u) [Fintype S] [DecidableEq S] [Nonempty S] (W : VInf S I κ J), W.toVData = D →
+      ∀ (S : Type u) [Fintype S] [DecidableEq S] [Nonempty S] (W : VInf S I κ J) [W.Plain], W.toVData = D →
         InfOK W lbar k →
         (∃ z a, W.VoteEq cT z a ∧ (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧ (∀ n, cT ≤ z n 1 ∧ z n 1 ≤ ch) ∧
           ∀ n, NodeLinks (W.full cT) z a n) ∧
@@ -257,7 +258,7 @@ theorem floor_no_last_date [Nonempty I] {D : VData I κ J} {lbar : ℝ} (b : Vot
   obtain ⟨m0, M, c, cT, ch, B⟩ := votes_consumption_floor.{u} b k
   have h2 : 0 < cT := B.2.2.2.1.trans_le B.2.2.2.2.1
   refine ⟨m0, M, cT, ch, wLow D lbar m0 (min cT (capTot D.P)), B.1, h2, mul_pos (sub_pos.2 b.wage_ok)
-    (b.mreg.Y_pos (lt_min h2 (capTot_pos b.reg)) B.1), fun S _ _ _ W hW ho => ?_⟩
+    (b.mreg.Y_pos (lt_min h2 (capTot_pos b.reg)) B.1), fun S _ _ _ W _ hW ho => ?_⟩
   subst hW
   refine ⟨?_, fun z a hv hband hcap hn j n => floor_of_band b ho B.1 B.2.1 h2 hv hband hcap
     (fun n => (by linarith [b.δ_lt_one] : (0 : ℝ) ≤ 1 - W.P.δ).trans (return_left b (hn n))) j n⟩
@@ -293,6 +294,9 @@ noncomputable def after (W : VInf S I κ J) (g : IHist S) (D : VData I κ J) : V
     lam := fun n => W.lam (under g n)
     kap := fun n => W.kap (under g n)
     pr := fun n => W.pr (under g n) / W.pr g }
+
+instance (W : VInf S I κ J) (g : IHist S) (D : VData I κ J) : (after W g D).Plain :=
+  ⟨rfl, rfl, rfl, rfl, rfl⟩
 
 variable [Fintype S]
 
@@ -343,6 +347,9 @@ others' claims. -/
 noncomputable def goesOn (W : VInf S I κ J) (z : Plan (IHist S)) (a : I → IHist S → ℝ) (G : Finset I)
     (m : IHist S) (s : S) : VInf S I κ J :=
   after W (ich m s) (startV W.toVData (left a G m) (z m 1) (newShare a G m))
+
+instance (W : VInf S I κ J) (z : Plan (IHist S)) (a : I → IHist S → ℝ) (G : Finset I)
+    (m : IHist S) (s : S) : (goesOn W z a G m s).Plain := ⟨rfl, rfl, rfl, rfl, rfl⟩
 
 variable [Fintype S]
 
@@ -451,7 +458,7 @@ theorem less_after_exit {W : VInf S I κ J} {lbar : ℝ} (b : VoteBase W.toVData
 /-- **NEGATIVE: everybody leaves (PROVED).** Then no capital is left. If nothing is made
 without capital, there is no vote equilibrium to go on with, whatever the levies,
 the closures and the chances. -/
-theorem all_leave_NEGATIVE [Nonempty I] {W : VInf S I κ J} (hK : W.P.K0 = 0)
+theorem all_leave_NEGATIVE [Nonempty I] {W : VInf S I κ J} [W.Plain] (hK : W.P.K0 = 0)
     (hY : W.prod.Y (capTot W.P) 0 = 0) : ¬ ∃ c z a, W.VoteEq c z a := by
   rintro ⟨c, z, a, hv⟩
   set r0 : IHist S := ⟨0, Fin.elim0⟩
@@ -462,6 +469,7 @@ theorem all_leave_NEGATIVE [Nonempty I] {W : VInf S I κ J} (hK : W.P.K0 = 0)
     show W.x0 j * W.P.K0 = 0
     rw [hK, mul_zero]
   have h4 : W.y c z j r0 = 0 := by
+    rw [VInf.Plain.y]
     show W.ℓ j * ((W.prod.ω - (1 - z r0 2) * W.lam r0) * W.prod.Y (capTot W.P) W.P.K0) = 0
     rw [hK, hY, mul_zero, mul_zero]
   unfold cN at h1
@@ -507,7 +515,7 @@ theorem everybody_leaves_NEGATIVE [DecidableEq J] [Nonempty I] {W : VInf S I κ 
 
 /-- **A household that never works carries claims out of every node (PROVED).** It has
 nothing else to live from at the next date. -/
-theorem owner_carries_on [Nonempty S] {W : VInf S I κ J} {c : ℝ} {z : Plan (IHist S)}
+theorem owner_carries_on [Nonempty S] {W : VInf S I κ J} [W.Plain] {c : ℝ} {z : Plan (IHist S)}
     {a : I → IHist S → ℝ} (h : W.VoteEq c z a) {j : I} (hℓ : W.ℓ j = 0) (m : IHist S) :
     0 < a j m := by
   let s := Classical.arbitrary S
@@ -515,8 +523,7 @@ theorem owner_carries_on [Nonempty S] {W : VInf S I κ J} {c : ℝ} {z : Plan (I
   have h2 := (h.limits j (ich m s)).1
   have h3 := (h.limits j m).1
   have h4 : W.y c z j (ich m s) = 0 := by
-    show W.ℓ j * _ = 0
-    rw [hℓ, zero_mul]
+    rw [VInf.Plain.y, hℓ, zero_mul]
   have h5 : (W.house c).tr.par (ich m s) = some m := ipar_ich m s
   unfold cN ain at h1
   rw [h4, h5] at h1

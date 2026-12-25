@@ -154,7 +154,7 @@ noncomputable def wageN (G : HEcon I κ J) (V : VTree Nd I κ J) (z : Plan Nd) (
 
 /-- Household `j`'s head charge at a node: its share of labour's part of the levy. -/
 noncomputable def headN (V : VTree Nd I κ J) (z : Plan Nd) (j : I) (n : Nd) : ℝ :=
-  V.ℓ j * ((1 - z n 2) * V.lam n * yN V plain z n)
+  V.lab j n * ((1 - z n 2) * V.lam n * yN V plain z n)
 
 /-- **Hours at a node.** The labour market clears at this node's capital and
 capacity, each household's hours are its one best choice, output and rent are
@@ -184,11 +184,13 @@ def HoursBest (G : HEcon I κ J) (V : VTree Nd I κ J) (z : Plan Nd) (a : I → 
 
 omit [Fintype Nd] in
 /-- **The labour market and the budgets at a node (PROVED).** -/
-theorem hours_node (H : HReg G) (hV : V.toVData = hoursD G x0 dc bc tlo thi r) {z : Plan Nd}
+theorem hours_node (H : HReg G) (hV : V.toVData = hoursD G x0 dc bc tlo thi r)
+    (hL : V.lab = fun j _ => V.ℓ j) {z : Plan Nd}
     {a : I → Nd → ℝ} {n : Nd} (hK : 0 < kN V plain z n) (hC : 0 < cap V z n) :
     HoursAt G V z a n := by
-  obtain ⟨D', tr, lam, kap, pr, cl⟩ := V
+  obtain ⟨D', tr, lam, kap, pr, cl, lq, lab, lo, hi, rl, keep⟩ := V
   obtain rfl : D' = _ := hV
+  obtain rfl : lab = fun j _ => (hoursD G x0 dc bc tlo thi r).ℓ j := hL
   refine ⟨market_clears H hK hC le_rfl (one_sub_ag_pos H), ⟨hours_out H hK hC, hours_rent H hK hC⟩,
     fun j => ?_⟩
   have h1 := work_income H hK hC j
@@ -200,14 +202,16 @@ theorem hours_node (H : HReg G) (hV : V.toVData = hoursD G x0 dc bc tlo thi r) {
 
 omit [Fintype Nd] in
 /-- Other hours leave a household with no more than its chosen ones. -/
-theorem hours_net_le (H : HReg G) (hV : V.toVData = hoursD G x0 dc bc tlo thi r) {z : Plan Nd}
+theorem hours_net_le (H : HReg G) (hV : V.toVData = hoursD G x0 dc bc tlo thi r)
+    (hL : V.lab = fun j _ => V.ℓ j) {z : Plan Nd}
     {n : Nd} (hK : 0 < kN V plain z n) (hC : 0 < cap V z n) (j : I) (b : Nd → ℝ) {h : ℝ}
     (hh : 0 ≤ h) :
     (nums V plain z).1 n * ain (frame V fun j => crraUtility (V.σ j)) j b n
         + wageN G V z n * G.e j * h - headN V z j n - cost G.ψ (G.χ j) h - b n
       ≤ cN (frame V fun j => crraUtility (V.σ j)) (nums V plain z).1 (nums V plain z).2 j b n := by
-  obtain ⟨D', tr, lam, kap, pr, cl⟩ := V
+  obtain ⟨D', tr, lam, kap, pr, cl, lq, lab, lo, hi, rl, keep⟩ := V
   obtain rfl : D' = _ := hV
+  obtain rfl : lab = fun j _ => (hoursD G x0 dc bc tlo thi r).ℓ j := hL
   have h2 := ((market_clears H hK hC le_rfl (one_sub_ag_pos H)).1 j h hh).1
   have h3 := work_income H hK hC j
   unfold cN headN wageN
@@ -217,11 +221,11 @@ theorem hours_net_le (H : HReg G) (hV : V.toVData = hoursD G x0 dc bc tlo thi r)
 
 /-- **No other plan does better (PROVED)**, in any vote equilibrium. -/
 theorem hours_best (H : HReg G) (hV : V.toVData = hoursD G x0 dc bc tlo thi r)
-    (hσ : ∀ j, 1 < V.σ j) (hπ : ∀ j n, 0 < V.P.β j ^ V.tr.rank n * V.pr n) {z : Plan Nd}
+    (hL : V.lab = fun j _ => V.ℓ j) (hσ : ∀ j, 1 < V.σ j) (hπ : ∀ j n, 0 < V.P.β j ^ V.tr.rank n * V.pr n) {z : Plan Nd}
     {a : I → Nd → ℝ} (hv : VoteEq V plain z a) (hK : ∀ n, 0 < kN V plain z n)
     (hC : ∀ n, 0 < cap V z n) : HoursBest G V z a := by
   intro j b h hb hh hpos
-  have h1 := fun n => hours_net_le H hV (hK n) (hC n) j b (hh n)
+  have h1 := fun n => hours_net_le H hV hL (hK n) (hC n) j b (hh n)
   refine le_trans (sum_le_sum fun n _ => ?_) ((hv.best j).2.2 b hb fun n => (hpos n).trans_le (h1 n))
   exact mul_le_mul_of_nonneg_left (CompleteLoopTreeRange.crra_mono (one_pos.trans (hσ j))
     (hσ j).ne' (hpos n) (h1 n)) (hπ j n).le
@@ -261,8 +265,8 @@ theorem hours_votes_chain [Nonempty I] [DecidableEq J]
   obtain ⟨z, a, e1, e2, e3⟩ := hall St e s0 f P T hs hP0 hP1 hl hr
   have hK := fun n => (e3 n).1.owned.1
   have hC := fun n => (e3 n).1.room
-  exact ⟨z, a, e1, e2, e3, fun n => hours_node h.hreg rfl (hK n) (hC n),
-    hours_best h.hreg rfl h.σ_gt_one (fun j n => mul_pos (pow_pos (h.hreg.reg.β_pos j) _)
+  exact ⟨z, a, e1, e2, e3, fun n => hours_node h.hreg rfl rfl (hK n) (hC n),
+    hours_best h.hreg rfl rfl h.σ_gt_one (fun j n => mul_pos (pow_pos (h.hreg.reg.β_pos j) _)
       ((histProb_pos_iff hP0 _).2 n.2)) e1 hK hC⟩
 
 /-! ## Witness -/

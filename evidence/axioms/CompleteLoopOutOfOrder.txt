@@ -1,0 +1,17 @@
+'CompleteLoopOutOfOrder.startAt_self' does not depend on any axioms
+'CompleteLoopOutOfOrder.startAt_charter' does not depend on any axioms
+'CompleteLoopOutOfOrder.in_order_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopOutOfOrder.low_cap_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopOutOfOrder.capped_stock' depends on axioms: [propext, Quot.sound]
+'CompleteLoopOutOfOrder.capped_in_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopOutOfOrder.survives_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopOutOfOrder.captured_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopOutOfOrder.refound_charter' does not depend on any axioms
+'CompleteLoopOutOfOrder.fromStart_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopOutOfOrder.repair_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopOutOfOrder.row_early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopOutOfOrder.ihl_length' depends on axioms: [propext]
+'CompleteLoopOutOfOrder.start_out_of_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopOutOfOrder.refound_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopOutOfOrder.voters_refound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopOutOfOrder.out_of_order_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

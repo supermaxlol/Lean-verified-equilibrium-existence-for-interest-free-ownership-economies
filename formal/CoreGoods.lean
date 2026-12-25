@@ -406,7 +406,7 @@ def GainsB (N : Goods G I) (W : VInf S I κ J) (c : ℝ) (z : Plan (IHist S)) (a
 /-- A decisive coalition whose members all gain in baskets. -/
 def MovesB (N : Goods G I) (W : VInf S I κ J) (c : ℝ) (z : Plan (IHist S)) (a : I → IHist S → ℝ)
     (n : IHist S) (y' : I → IHist S → ℝ) : Prop :=
-  ∃ F : Finset I, VotingPower.Decisive (W.rule.weights (xN (W.full c) plain z a n)) W.rule.quota F ∧
+  ∃ F : Finset I, VotingPower.Decisive ((W.rl n).weights (xN (W.full c) plain z a n)) (W.rl n).quota F ∧
     ∀ i ∈ F, GainsB N W c z a i n y'
 
 /-- **Plans and votes in baskets of goods.** Every household can pay for its plan of
@@ -417,7 +417,7 @@ structure BasketEq (N : Goods G I) (W : VInf S I κ J) (c : ℝ) (z : Plan (IHis
   pays : ∀ j, Affords N W c z (W.y c z) j (a j) (own N W c z a j)
   best : ∀ j b q, Affords N W c z (W.y c z) j b q → ∀ ε > 0, ∀ᶠ T in atTop,
     valB N W j q T ≤ valB N W j (own N W c z a j) T + ε
-  split_unbeaten : ∀ n, ∀ τ ∈ Set.Icc W.tlo W.thi,
+  split_unbeaten : ∀ n, ∀ τ ∈ Set.Icc (W.lo n) (W.hi n),
     ¬ MovesB N W c z a n (ySplit (W.full c) plain z a n τ)
   invest_unbeaten : ∀ n, ∀ θ ∈ Set.Icc (0 : ℝ) 1,
     ¬ MovesB N W c z a n (yInv (W.full c) plain z a n θ)
@@ -791,9 +791,10 @@ theorem last_date_NEGATIVE {Nd : Type*} {V : VTree Nd (Fin 2) (Fin 1) (Fin 1)}
     ¬ ∃ x : Fin 2 → ℝ, (∀ g, 0 ≤ x g) ∧
       ∀ g, x g = ∑ h, (twoG 0 ![1, 1]).A g h * x h + finalUse (twoG 0 ![1, 1]) V z a n g := by
   rintro ⟨x, hx, hb⟩
-  obtain ⟨D', tr, lam, kap, pr, cl⟩ := V
+  obtain ⟨D', tr, lam, kap, pr, cl, lq, lab, lo, hi', rl, keep⟩ := V
   obtain rfl : D' = _ := hV
-  set V : VTree Nd (Fin 2) (Fin 1) (Fin 1) := ⟨yearD, tr, lam, kap, pr, cl⟩ with hVd
+  set V : VTree Nd (Fin 2) (Fin 1) (Fin 1) :=
+    ⟨yearD, tr, lam, kap, pr, cl, lq, lab, lo, hi', rl, keep⟩ with hVd
   have hK : kN V plain z n = 64 := by unfold kN; rw [hn]; exact year_num.2
   have hδ : V.P.δ = 2 / 25 := by show yearD.P.δ = _; norm_num [yearD, scarceP, ordP]
   have hY0 : 0 < yN V plain z n := yearD_base.mreg.Y_pos h.room h.owned.1

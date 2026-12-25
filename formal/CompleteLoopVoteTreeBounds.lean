@@ -149,7 +149,8 @@ noncomputable def yLow (D : VData I κ J) (lbar m0 c : ℝ) (j : I) : ℝ :=
 /-- All goods there can ever be at a node when capital is at most `M`. -/
 noncomputable def gTop (D : VData I κ J) (M : ℝ) : ℝ := D.prod.top M + (1 - D.P.δ) * M
 
-/-- **Bounds at a node.** Each side is a function of the primitives, the levels
+/-- **Bounds at a node.** `V.lq` is the part of its labour that a household keeps at every
+node. It is one when labour does not differ by node. Each side is a function of the primitives, the levels
 `m0`, `M`, `c`, `ch`, and for the floor of consumption also of the date and
 the chance of the node. -/
 structure NodeBounds {Nd : Type*} (V : VTree Nd I κ J) (lbar m0 M c ch : ℝ) (z : Plan Nd)
@@ -157,11 +158,11 @@ structure NodeBounds {Nd : Type*} (V : VTree Nd I κ J) (lbar m0 M c ch : ℝ) (
   capital : m0 ≤ kN V plain z n ∧ kN V plain z n ≤ M
   capacity : c ≤ cap V z n ∧ cap V z n ≤ ch
   returns : 0 ≤ (nums V plain z).1 n ∧ (nums V plain z).1 n ≤ RbV V m0 M
-  income : ∀ j, yLow V.toVData lbar m0 c j ≤ (nums V plain z).2 j n ∧
+  income : ∀ j, V.lq * yLow V.toVData lbar m0 c j ≤ (nums V plain z).2 j n ∧
     (nums V plain z).2 j n ≤ YbV V M
   /-- consumption net of the cost of work -/
-  consumption : ∀ j, cLow (V.σ j) (V.P.β j) (yLow V.toVData lbar m0 c j) (V.tr.rank n) (V.pr n)
-      ≤ cons V z a j n ∧ cons V z a j n ≤ gTop V.toVData M
+  consumption : ∀ j, cLow (V.σ j) (V.P.β j) (V.lq * yLow V.toVData lbar m0 c j) (V.tr.rank n)
+      (V.pr n) ≤ cons V z a j n ∧ cons V z a j n ≤ gTop V.toVData M
   claims : ∀ j, 0 ≤ a j n ∧ a j n ≤ gTop V.toVData M
 
 section Bounds
@@ -227,17 +228,20 @@ theorem node_bounds (h : VHypT V lbar M ch ψ) (hm : 0 < m0) (hmK : m0 ≤ V.P.K
   have hn := nums_plain hr
   have hw0 : 0 < V.prod.ω - (1 - V.tlo) * lbar := sub_pos.mpr h.wage_ok
   have hY0 := h.mreg.Y_pos hc hm
-  have hylow : ∀ j, 0 ≤ yLow V.toVData lbar m0 c j := fun j =>
-    mul_nonneg (h.ℓ_nonneg j) (mul_pos hw0 hY0).le
-  have hinc : ∀ j n, yLow V.toVData lbar m0 c j ≤ (nums V plain z).2 j n := fun j n => by
+  have hylow : ∀ j, 0 ≤ V.lq * yLow V.toVData lbar m0 c j := fun j =>
+    mul_nonneg V.keep.lq_pos.le (mul_nonneg (h.ℓ_nonneg j) (mul_pos hw0 hY0).le)
+  have hinc : ∀ j n, V.lq * yLow V.toVData lbar m0 c j ≤ (nums V plain z).2 j n := fun j n => by
     have h1 := (split_pos h hz n).2.1
     have h2 : V.prod.Y c m0 ≤ yN V (hold ψ M) z n :=
       h.mreg.Y_mono hc ((hcf n).trans (cap_mem h hz n).1) hm ((hk n).trans (kN_mem h z n).1)
     rw [← hn]
-    exact mul_le_mul_of_nonneg_left (mul_le_mul h1 h2 hY0.le (split_pos h hz n).2.2.2.le) (h.ℓ_nonneg j)
+    show V.lq * (V.ℓ j * _) ≤ V.lab j n * _
+    rw [← mul_assoc]
+    exact mul_le_mul (V.keep.lab_low j n) (mul_le_mul h1 h2 hY0.le (split_pos h hz n).2.2.2.le)
+      (mul_pos hw0 hY0).le (lab_nonneg h j n)
   have hnum : ∀ n, (0 ≤ (nums V plain z).1 n ∧ (nums V plain z).1 n ≤ RbV V m0 M) ∧
       ∑ j, (nums V plain z).2 j n ≤ YbV V M := fun n => by
-    have h1 := nums_mem (ybar := 0) h hm hk (fun j n => mul_nonneg (h.ℓ_nonneg j) (mul_nonneg hw0.le
+    have h1 := nums_mem (ybar := 0) h hm hk (fun j n => mul_nonneg (lab_nonneg h j n) (mul_nonneg hw0.le
       (h.mreg.Y_pos (cFl_pos h n) (kFl_pos h n)).le)) hz
     rw [hn] at h1
     exact ⟨h1.1 n, h1.2.2 n⟩

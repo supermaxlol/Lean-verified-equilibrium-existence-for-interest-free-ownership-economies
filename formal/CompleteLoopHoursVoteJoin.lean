@@ -207,7 +207,7 @@ structure NodeAt (F : Tech) (E : HEcon I κ J) (C : ℝ) (V : VTree Nd I κ J) (
       + V.lam n * yT F V plain z n + uc E.P * C
     = yT F V plain z n + (1 - E.P.δ) * kN V plain z n
   /-- moving the levy off wages raises output, and the hours of everyone who can work -/
-  moves : 0 < V.lam n → ∀ s ∈ Set.Icc V.tlo V.thi, ∀ s' ∈ Set.Icc V.tlo V.thi, s < s' →
+  moves : 0 < V.lam n → ∀ s ∈ Set.Icc (V.lo n) (V.hi n), ∀ s' ∈ Set.Icc (V.lo n) (V.hi n), s < s' →
     YM E (kN V plain z n) C ((1 - s) * V.lam n) < YM E (kN V plain z n) C ((1 - s') * V.lam n) ∧
       ∀ j, 0 < E.e j → hM E (kN V plain z n) C ((1 - s) * V.lam n) j
         < hM E (kN V plain z n) C ((1 - s') * V.lam n) j
@@ -223,20 +223,22 @@ variable {S : Type u} [Fintype S] {I κ J : Type*} [Fintype I] [DecidableEq I] [
 
 /-- **The accounts of a node, with no last date (PROVED).** -/
 theorem node_at (b : SplitCore E x0 dc bc tlo thi r lbar)
-    (hW : W.toVData = splitD E x0 dc bc tlo thi r lbar) (hA : AllocI F (omE E) W c z a)
-    {n : IHist S} {C : ℝ} (hl0 : 0 ≤ W.lam n) (hl : W.lam n ≤ lbar)
+    (hW : W.toVData = splitD E x0 dc bc tlo thi r lbar) (hL : W.lab = fun j _ => W.ℓ j)
+    (hA : AllocI F (omE E) W c z a) {n : IHist S} {C : ℝ} (hl0 : 0 ≤ W.lam n) (hl : W.lam n ≤ lbar)
     (hK : 0 < kN (W.full c) plain z n) (hC : 0 < C) (hCc : C ≤ cap (W.full c) z n)
     (hF : ∀ τ, 0 ≤ τ → τ ≤ (1 - tlo) * lbar →
       F.Y τ (cap (W.full c) z n) (kN (W.full c) plain z n) = YM E (kN (W.full c) plain z n) C τ ∧
       F.rn τ (cap (W.full c) z n) (kN (W.full c) plain z n) = rentM E (kN (W.full c) plain z n) C τ)
     (hs : C ≤ demS E (kN (W.full c) plain z n) ((1 - tlo) * lbar)) :
     NodeAt F E C (W.full c) z a n := by
-  obtain ⟨D', lam, kap, pr⟩ := W
+  obtain ⟨D', lam, kap, pr, lq, lab, lo, hi, rl, keep⟩ := W
   obtain rfl : D' = _ := hW
-  set W : VInf S I κ J := ⟨splitD E x0 dc bc tlo thi r lbar, lam, kap, pr⟩ with hWd
+  obtain rfl : lab = fun j _ => (splitD E x0 dc bc tlo thi r lbar).ℓ j := hL
+  set W : VInf S I κ J := ⟨splitD E x0 dc bc tlo thi r lbar, lam, kap, pr,
+    lq, _, lo, hi, rl, keep⟩ with hWd
   set V := W.full c with hV
   have H := b.hreg
-  have hz : z n 2 ∈ Set.Icc tlo thi := hA.split_mem n
+  have hz : z n 2 ∈ Set.Icc tlo thi := V.wide (hA.split_mem n)
   have h0 : 0 ≤ tauN V z n := (levy_between b hl0 hl hz).1
   have hb : tauN V z n ≤ (1 - tlo) * lbar := (levy_between b hl0 hl hz).2
   have h1 : tauN V z n < Ls E := hb.trans_lt b.wage_ok
@@ -289,9 +291,9 @@ theorem node_at (b : SplitCore E x0 dc bc tlo thi r lbar)
     rw [h6] at h7 ⊢
     show _ + lam n * Y + _ = _
     linarith
-  · have h5 := levy_moves_hours H hK hC (levy_between b hl0 hl h4).1
+  · have h5 := levy_moves_hours H hK hC (levy_between b hl0 hl (V.wide h4)).1
       (show (1 - s') * lam n < (1 - s) * lam n from mul_lt_mul_of_pos_right (by linarith) hlam)
-      ((levy_between b hl0 hl h3).2.trans_lt b.wage_ok)
+      ((levy_between b hl0 hl (V.wide h3)).2.trans_lt b.wage_ok)
     exact ⟨h5.2.1, h5.2.2.1⟩
 
 /-- **No plan of consumption, hours and claims does better, with no last date.**
@@ -469,11 +471,11 @@ theorem hours_loop [Nonempty I] (b : SplitCore E x dc bc tlo thi r lbar)
     rw [← CompleteLoopHoursLasts.low_D b.hreg b.tau0 b.wage_ok (hB.K_pos n)]
     exact (CompleteLoopHoursLasts.low_reg b.hreg b.wage_ok).D_pos (hB.K_pos n)
   refine ⟨z, a, loop_of b hx0 hP hok hv fun n => ?_, hB.capital, hB.compute, fun h => ?_⟩
-  · exact node_at b rfl hv.toAllocI (hok.lam_nonneg n) (hok.lam_le n) (hB.K_pos n)
+  · exact node_at b rfl rfl hv.toAllocI (hok.lam_nonneg n) (hok.lam_le n) (hB.K_pos n)
       (lt_min (hB.C_pos n) (hD0 n)) (min_le_left _ _) (fun τ _ _ => ⟨rfl, rfl⟩) (min_le_right _ _)
-  · obtain ⟨hv', hs⟩ := hsc h
+  · obtain ⟨hv', hs⟩ := hsc h rfl
     exact loop_of b hx0 hP hok hv' fun n =>
-      node_at b rfl hv'.toAllocI (hok.lam_nonneg n) (hok.lam_le n) (hB.K_pos n) (hB.C_pos n) le_rfl
+      node_at b rfl rfl hv'.toAllocI (hok.lam_nonneg n) (hok.lam_le n) (hB.K_pos n) (hB.C_pos n) le_rfl
         (fun τ _ _ => ⟨rfl, rfl⟩) (hs n)
 
 omit [Fintype St] in
@@ -690,11 +692,11 @@ theorem owner_loop {dc : ℝ} (h0 : 0 ≤ dc) (h1 : dc < 1) :
     exact ⟨h7.1, h7.2 0 (by norm_num [ownS])⟩
 
 /-- **NEGATIVE: neither work nor claims.** Drop the condition `able` for one
-household. At the first node it has nothing to consume, so there is no vote
+household, at the first node. There it has nothing to consume, so there is no vote
 equilibrium with any technology, levies, closures, chances and least capacity. -/
 theorem no_means_hours_NEGATIVE {S I κ J : Type*} [Fintype S] [Fintype I] [DecidableEq I]
-    [Fintype κ] [Fintype J] {W : VInf S I κ J} {F : Tech} {om : ℝ} {j : I} (hℓ : W.ℓ j = 0)
-    (hx : W.x0 j = 0) : ¬ ∃ c z a, VoteEqI F om W c z a := by
+    [Fintype κ] [Fintype J] {W : VInf S I κ J} {F : Tech} {om : ℝ} {j : I} 
+    (hℓ : W.lab j ⟨0, Fin.elim0⟩ = 0) (hx : W.x0 j = 0) : ¬ ∃ c z a, VoteEqI F om W c z a := by
   rintro ⟨c, z, a, hv⟩
   set r0 : IHist S := ⟨0, Fin.elim0⟩
   have h1 := hv.pos j r0
@@ -703,7 +705,7 @@ theorem no_means_hours_NEGATIVE {S I κ J : Type*} [Fintype S] [Fintype I] [Deci
     show W.x0 j * W.P.K0 = 0
     rw [hx, zero_mul]
   have h4 : yI F om W c z j r0 = 0 := by
-    show W.ℓ j * _ = 0
+    show W.lab j r0 * _ = 0
     rw [hℓ, zero_mul]
   unfold cN at h1
   rw [h3, h4] at h1
@@ -736,9 +738,10 @@ theorem idle_next (b : SplitCore E x0 dc bc tlo thi r lbar)
     (hc : demS E (kN (W.full c) plain z n) ((1 - tlo) * lbar) ≤ cap (W.full c) z n)
     (hd : (1 - E.P.δ) ^ eD E < 1 - dc) :
     demS E (kN (W.full c) plain z k) ((1 - tlo) * lbar) < cap (W.full c) z k := by
-  obtain ⟨D', lam, kap, pr⟩ := W
+  obtain ⟨D', lam, kap, pr, lq, lab, lo, hi, rl, keep⟩ := W
   obtain rfl : D' = _ := hW
-  set W : VInf S I κ J := ⟨splitD E x0 dc bc tlo thi r lbar, lam, kap, pr⟩ with hWd
+  set W : VInf S I κ J := ⟨splitD E x0 dc bc tlo thi r lbar, lam, kap, pr,
+    lq, lab, lo, hi, rl, keep⟩ with hWd
   have hin : Inner (W.full c) n := ⟨k, hk⟩
   have hi : 0 ≤ iT F (W.full c) plain z n := by
     have h1 : 0 ≤ baseN (W.full c) z n := mul_nonneg b.bc_pos.le (le_max_left _ _)
@@ -787,6 +790,8 @@ date, the levy at its bound and compute that loses the part `dc` a year. -/
 noncomputable def slowW (dc : ℝ) : VInf Unit (Fin 2) (Fin 1) (Fin 1) :=
   { splitD yearF ![3 / 4, 1 / 4] dc 100 0 1 VotingRulesOnMenu.majorityRule (1 / 50) with
     lam := fun _ => 1 / 50, kap := fun n => if n.1 = 0 then 0 else 1, pr := fun _ => 1 }
+
+instance (dc : ℝ) : (slowW dc).Plain := ⟨rfl, rfl, rfl, rfl, rfl⟩
 
 theorem slowW_ok (dc : ℝ) : InfOK (slowW dc) (1 / 50) 1 where
   lam_nonneg := fun _ => by show (0 : ℝ) ≤ 1 / 50; norm_num

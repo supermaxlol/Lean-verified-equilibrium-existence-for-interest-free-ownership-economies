@@ -151,7 +151,7 @@ theorem owners_floor {D : VData I κ J} {lbar : ℝ} (b : VoteBase D lbar) {j : 
       hqb (fun k => ?_) (fun k => ?_) (hv.best j) n
     · exact return_ge h hv hr k
     · rw [← hn]
-      exact mul_nonneg (h.ℓ_nonneg j) (mul_pos (split_pos h hz k).2.2.2 (yN_pos h hz k)).le
+      exact mul_nonneg (lab_nonneg h j k) (mul_pos (split_pos h hz k).2.2.2 (yN_pos h hz k)).le
 
 /-! ## Witness -/
 
@@ -248,11 +248,11 @@ theorem owners_floor_witness :
 
 /-! ## NEGATIVE: neither labour nor claims -/
 
-/-- **NEGATIVE: drop `able`.** If a household has no labour and starts with no
+/-- **NEGATIVE: drop `able`.** If a household has no labour at the first node and starts with no
 claims, then no vote equilibrium exists on any tree with a first node, under
 any reading, rule and numbers. That household has nothing to consume there. -/
 theorem no_means_NEGATIVE {Nd : Type*} [Fintype Nd] {V : VTree Nd I κ J} {j : I}
-    (hℓ : V.ℓ j = 0) (hx : V.x0 j = 0) {n : Nd} (hn : V.tr.par n = none) (ρ : Nd → ℝ → ℝ) :
+    (hx : V.x0 j = 0) {n : Nd} (hℓ : V.lab j n = 0) (hn : V.tr.par n = none) (ρ : Nd → ℝ → ℝ) :
     ¬ ∃ z a, VoteEq V ρ z a := by
   rintro ⟨z, a, hv⟩
   have h1 := (hv.best j).2.1 n
@@ -265,7 +265,7 @@ theorem no_means_NEGATIVE {Nd : Type*} [Fintype Nd] {V : VTree Nd I κ J} {j : I
   unfold cN at h1
   rw [h3] at h1
   have h4 : (nums V ρ z).2 j n = 0 := by
-    show V.ℓ j * _ = 0
+    show V.lab j n * _ = 0
     rw [hℓ, zero_mul]
   linarith
 

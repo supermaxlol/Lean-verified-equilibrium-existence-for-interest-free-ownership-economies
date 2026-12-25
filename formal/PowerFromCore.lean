@@ -54,6 +54,8 @@ Whole numbers are read at a scale: `units s x` is the whole part of `s * x`.
 - The record's other entries are data: organisation, information, rights, health and
   schooling. So are the thresholds of 10 and 20 in Stage 2020. What they should be is a
   judgement.
+- Each household has one amount of labour everywhere, and one ballot and voting rule serve
+  every node (`CompleteLoopVoteTreeCut.VInf.Plain`).
 - The core has no energy, land or transport apart. Stage 1969's list is wider.
 - `Stage 1955` calls a claim eligible from supplied figures. `backed` supplies them for
   claims on the core's capital, and for no other asset.
@@ -120,12 +122,12 @@ theorem claims_derived {n : IHist S} (h : ∀ m, NodeLinks (W.full c) z a m) (s 
     ring
 
 /-- **Means add up (PROVED).** -/
-theorem means_add_up {n : IHist S} (h : NodeLinks (W.full c) z a n) :
+theorem means_add_up [W.Plain] {n : IHist S} (h : NodeLinks (W.full c) z a n) :
     ∑ j, means W c z a j n
       = capI (W.full c) plain z n + (∑ j, W.ℓ j) * wgN (W.full c) plain z n := by
   unfold means
   rw [sum_add_distrib, sum_mul]
-  exact congrArg₂ (· + ·) h.income rfl
+  exact congrArg₂ (· + ·) h.income (sum_congr rfl fun j _ => VInf.Plain.y j n)
 
 /-- **Losses are shared (PROVED).** Finance by claims, as in Stage 1971: whoever put in a
 part of the capital bears that part of any loss, and of any gain. -/
@@ -224,19 +226,18 @@ theorem choices_iff {m m' : ℝ} (hm : 0 ≤ m) : Choices m ⊆ Choices m' ↔ m
 
 /-- The gap in means between two households with the same labour is the gap in what they
 were handed on, times what claims pay. -/
-theorem gap_passed_on {i j : I} (hℓ : W.ℓ i = W.ℓ j) (n : IHist S) (s : S) :
+theorem gap_passed_on [W.Plain] {i j : I} (hℓ : W.ℓ i = W.ℓ j) (n : IHist S) (s : S) :
     means W c z a j (ich n s) - means W c z a i (ich n s)
       = W.r c z (ich n s) * (a j n - a i n) := by
   unfold means
   have : W.y c z i (ich n s) = W.y c z j (ich n s) := by
-    show W.ℓ i * _ = W.ℓ j * _
-    rw [hℓ]
+    rw [VInf.Plain.y, VInf.Plain.y, hℓ]
   rw [held_next, held_next, this]
   ring
 
 /-- **More claims, more options (PROVED).** With the same labour, one household can choose
 all that the other can exactly when it carried at least as many claims. -/
-theorem more_claims_more_options {lbar : ℝ} (b : VoteBase W.toVData lbar)
+theorem more_claims_more_options [W.Plain] {lbar : ℝ} (b : VoteBase W.toVData lbar)
     (h : ∀ m, NodeLinks (W.full c) z a m) {i j : I} (hℓ : W.ℓ i = W.ℓ j) (n : IHist S) (s : S) :
     Choices (means W c z a i (ich n s)) ⊆ Choices (means W c z a j (ich n s)) ↔ a i n ≤ a j n := by
   have hr : 0 < W.r c z (ich n s) := by
@@ -325,13 +326,13 @@ theorem profile_viable (s : ℝ) (id : Actor) (e p : ℕ) (m : ℝ) :
   omega
 
 /-- The least means a household with labour can have. -/
-theorem wage_floor [Fintype S] {lbar m0 cl : ℝ} {k : ℕ} (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
+theorem wage_floor [Fintype S] [W.Plain] {lbar m0 cl : ℝ} {k : ℕ} (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
     (h : W.VoteEq c z a) (h1 : 0 < m0) (h2 : 0 < cl) (hn : ∀ m, NodeLinks (W.full c) z a m)
     (hK : ∀ n, m0 ≤ kN (W.full c) plain z n) (hC : ∀ n, cl ≤ cap (W.full c) z n) (j : I)
     (n : IHist S) : yLow W.toVData lbar m0 cl j ≤ W.y c z j n ∧ W.y c z j n ≤ means W c z a j n := by
   have hℓ := b.ℓ_nonneg j
   constructor
-  · have hτ := h.split_mem n
+  · have hτ := (W.full c).wide (h.split_mem n)
     have hY : W.prod.Y cl m0 ≤ yN (W.full c) plain z n := b.mreg.Y_mono h2 (hC n) h1 (hK n)
     have hY0 := b.mreg.Y_pos h2 h1
     have hw : W.prod.ω - (1 - W.tlo) * lbar ≤ W.prod.ω - (1 - z n 2) * W.lam n := by
@@ -339,9 +340,10 @@ theorem wage_floor [Fintype S] {lbar m0 cl : ℝ} {k : ℕ} (b : VoteBase W.toVD
       have h4 := ho.lam_le n
       have h5 := b.thi_le_one
       have : (1 - z n 2) * W.lam n ≤ (1 - W.tlo) * lbar :=
-        mul_le_mul (by linarith [hτ.1]) h4 h3 (by linarith [hτ.1, hτ.2])
+        mul_le_mul (sub_le_sub_left hτ.1 1) h4 h3 (sub_nonneg.2 (b.tlo_le.trans h5))
       linarith
     have hw0 : 0 ≤ W.prod.ω - (1 - W.tlo) * lbar := (sub_pos.mpr b.wage_ok).le
+    rw [VInf.Plain.y]
     exact mul_le_mul_of_nonneg_left (mul_le_mul hw hY hY0.le (hw0.trans hw)) hℓ
   · have h3 : 0 ≤ held W c a j n := by
       unfold held ain
@@ -356,7 +358,7 @@ theorem wage_floor [Fintype S] {lbar m0 cl : ℝ} {k : ℕ} (b : VoteBase W.toVD
 /-- **Households with labour stay in (PROVED).** One scale serves every node: there, each
 household with labour can wait and invest in the sense of Stage 2024. A payment and
 obligations within the least wage are covered at every node, as Stage 1956 asks. -/
-theorem workers_stay_in [Fintype S] {lbar m0 cl s : ℝ} {k : ℕ} (b : VoteBase W.toVData lbar)
+theorem workers_stay_in [Fintype S] [W.Plain] {lbar m0 cl s : ℝ} {k : ℕ} (b : VoteBase W.toVData lbar)
     (ho : InfOK W lbar k) (h : W.VoteEq c z a) (h1 : 0 < m0) (h2 : 0 < cl)
     (hn : ∀ m, NodeLinks (W.full c) z a m) (hK : ∀ n, m0 ≤ kN (W.full c) plain z n)
     (hC : ∀ n, cl ≤ cap (W.full c) z n) (hs0 : 0 ≤ s) {j : I}
@@ -375,7 +377,7 @@ variable {W : VInf Unit I κ J} {z : Plan (IHist Unit)} {a : I → IHist Unit �
 
 /-- **NEGATIVE: an owner who drops out (PROVED).** It never works and is less patient than
 another owner. Whatever the scale, from some date on it can neither wait nor invest. -/
-theorem drops_out_NEGATIVE {lbar M ch : ℝ} {k : ℕ} (b : VoteBase W.toVData lbar)
+theorem drops_out_NEGATIVE [W.Plain] {lbar M ch : ℝ} {k : ℕ} (b : VoteBase W.toVData lbar)
     (ho : InfOK W lbar k) (hk : ∀ n, W.kap n = 1) (h : W.VoteEq c z a)
     (hn : ∀ m, NodeLinks (W.full c) z a m) (hK : ∀ n, kN (W.full c) plain z n ≤ M)
     (hC : ∀ n, cap (W.full c) z n ≤ ch) {i j : I} (hi : W.ℓ i = 0) (hj : W.ℓ j = 0)
@@ -389,8 +391,7 @@ theorem drops_out_NEGATIVE {lbar M ch : ℝ} {k : ℕ} (b : VoteBase W.toVData l
       = a i (at' t) / z (at' t) 0 * capI (W.full c) plain z (at' (t + 1)) := fun t => by
     have h1 := (claims_derived (n := at' t) hn ()).2.2 i
     have h2 : W.y c z i (at' (t + 1)) = 0 := by
-      show W.ℓ i * _ = 0
-      rw [hi, zero_mul]
+      rw [VInf.Plain.y, hi, zero_mul]
     have h3 : (at' (t + 1) : IHist Unit) = ich (at' t) () := (at_eq (ich (at' t) ())).symm
     unfold means
     rw [h2, add_zero, h3, h1]
@@ -412,7 +413,7 @@ theorem drops_out_NEGATIVE {lbar M ch : ℝ} {k : ℕ} (b : VoteBase W.toVData l
       have := mul_pos b.mreg.uc_pos (lt_min (b.mreg.D_pos hkp) l.room)
       linarith
     have h2 : 0 ≤ z n 2 * W.lam n * yN (W.full c) plain z n :=
-      mul_nonneg (mul_nonneg (b.tlo_nonneg.trans (h.split_mem n).1) (ho.lam_nonneg n)) hY0.le
+      mul_nonneg (mul_nonneg (b.tlo_nonneg.trans ((W.full c).wide (h.split_mem n)).1) (ho.lam_nonneg n)) hY0.le
     have h3 := b.mreg.shares
     have h4 := b.mreg.ω_pos
     have h5 := l.capacity.1
