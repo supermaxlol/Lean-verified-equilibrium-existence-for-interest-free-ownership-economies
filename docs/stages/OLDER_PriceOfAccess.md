@@ -31,7 +31,9 @@ the answer of users to the fee is worked out here.
 - Users in a straight line, and one fee for all.
 - A second route is a real one: `RoutesUnderOneHand` says when it is under another hand.
 
-## Older gaps this answers
+## Older gaps this bears on
+
+Some are settled here and some only in part. `docs/OLDER_GAPS.csv` says which, row by row.
 
 - 1867: demand that answers, a fee that is set, and the loss of those shut out.
 - 1972 and 2015: the price of access and the rent.

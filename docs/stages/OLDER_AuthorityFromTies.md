@@ -40,7 +40,9 @@ stand.
   seen.
 - The parts are data. What they are for a real institution is a matter of evidence.
 
-## Older gaps this answers
+## Older gaps this bears on
+
+Some are settled here and some only in part. `docs/OLDER_GAPS.csv` says which, row by row.
 
 - 1814, 1839, 1846, 1847, 1851, 1852, 1950, 1990 and 2028: independence worked out from ownership, appointment, funding and information.
 

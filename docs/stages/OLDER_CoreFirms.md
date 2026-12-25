@@ -38,7 +38,9 @@ follow from the core's own prices. No new equilibrium is needed.
 - Sectors are joined by fixed value shares. Other ways of joining them are open.
 - Firms take prices as given and hold no market power.
 
-## Older gaps this answers
+## Older gaps this bears on
+
+Some are settled here and some only in part. `docs/OLDER_GAPS.csv` says which, row by row.
 
 - 1758 R9 and 1781 R9: firms that choose inputs, entry and exit.
 - 1758 R10 and 1781 R10: several sectors.

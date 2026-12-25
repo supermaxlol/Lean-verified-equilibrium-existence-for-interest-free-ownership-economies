@@ -46,7 +46,9 @@ open too. This file adds each to what the core has.
 - The offices in the charter are not repaired here. Who may repair them is a question about
   law.
 
-## Older gaps this answers
+## Older gaps this bears on
+
+Some are settled here and some only in part. `docs/OLDER_GAPS.csv` says which, row by row.
 
 - 1812, 1862, 1863, 1864, 1871, 1875: who pays for administration and for the checkers.
 - 1861, 1862, 1863, 1864, 1951: shocks beyond the eight, new rules, and the feedback on people.

@@ -31,7 +31,9 @@ claims that fade in value. Here they are proved for the core's own plans.
   household to its limit, only one side is proved.
 - Curvature is above one, as in the core.
 
-## Older gaps this answers
+## Older gaps this bears on
+
+Some are settled here and some only in part. `docs/OLDER_GAPS.csv` says which, row by row.
 
 - 1758 R5 and 1781 R5: the conditions at the margin with risk and no last date, corners, and claims that fade.
 - 1665, 1716 and 1728: marginal values that were given.

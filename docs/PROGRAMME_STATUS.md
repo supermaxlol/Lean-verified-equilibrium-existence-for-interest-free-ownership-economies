@@ -36,9 +36,9 @@ Added on the main branch since v2.36:
   is **OPEN**.
 - The older parts: 25 files beside the older capstones and Stages 1785 to 2040, each with a note
   `docs/stages/OLDER_*.md`. `CoreJointTuple`, `CoreMargins`, `CoreFirms` and `CoreAtTheEdges` read the
-  older capstones' objects from the core. The rest answer gaps of single stages, by proof or by
-  counterexample. No label changes. People born at each date stay **OPEN**.
-  `docs/OLDER_GAPS.csv` lists all 411 gaps: 102 settled, 145 in part with what is missing, 11 joined by later
+  older capstones' objects from the core. The rest answer gaps of single stages, in full or in part, by
+  proof or by counterexample. No label changes. People born at each date stay **OPEN**.
+  `docs/OLDER_GAPS.csv` lists all 411 gaps: 69 settled, 178 in part with what is missing, 11 joined by later
   stages, 152 that need data, law or a judgement, and one open.
 
 ## Where we stood before the core (stages up to 1784)

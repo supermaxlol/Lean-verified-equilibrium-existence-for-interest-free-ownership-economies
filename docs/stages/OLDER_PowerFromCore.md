@@ -49,7 +49,9 @@ Whole numbers are read at a scale: `units s x` is the whole part of `s * x`.
 - `Stage 1955` calls a claim eligible from supplied figures. `backed` supplies them for
   claims on the core's capital, and for no other asset.
 
-## Older gaps this answers
+## Older gaps this bears on
+
+Some are settled here and some only in part. `docs/OLDER_GAPS.csv` says which, row by row.
 
 - 1865, 1869, 1876, 1880, 2003, 2013, 2017, 2018: wealth, claims and weights are read from the core, not given.
 - 1817, 1955, 1970, 1971, 2002: claims, the terms of finance without a promised return, and what claims are worth as backing.

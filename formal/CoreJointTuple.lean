@@ -44,9 +44,13 @@ risk and no last date, one set of plans has all of this at every node.
 
 ## What this closes, and what it does not
 
-- It answers these named gaps of the older theorems: the supplied start, price,
-  saving share, saving fractions, income from claims, retained rent, ballot
-  weights, risk with partial wear, and a common equilibrium of all of them.
+- It settles these named gaps of the older theorems: the supplied price, saving
+  share, saving fractions, income from claims, ballot weights, and risk with
+  partial wear.
+- It settles these in part. The start: any first capital is allowed, but the
+  institution has to be in order. Retained rent: its use is voted, within given
+  ranges. One equilibrium of all of them: the levy rule and the voting rule stay
+  given. Marginal values: one side only at closed nodes.
 - It is a different model from Stage 1656, with a price of compute that can move.
   It does not make the old statement true, and the old label stays.
 - A claim is one unit of capital, bought at the price of goods. Capital gains on

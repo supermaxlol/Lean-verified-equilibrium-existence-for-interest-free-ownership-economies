@@ -39,7 +39,9 @@ those of the stages.
 - A power held here is a power on paper. `AuthorityFromTies` treats who stands behind
   the holder.
 
-## Older gaps this answers
+## Older gaps this bears on
+
+Some are settled here and some only in part. `docs/OLDER_GAPS.csv` says which, row by row.
 
 - 1845: powers derived from a law and grants.
 - 1883: who stands behind a registry entry, and the end of authority.

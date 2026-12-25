@@ -41,7 +41,9 @@ result and what the draw's chances are.
 - The steps of a real model are longer sums and products of the kind bounded here. No named
   model or number format is checked.
 
-## Older gaps this answers
+## Older gaps this bears on
+
+Some are settled here and some only in part. `docs/OLDER_GAPS.csv` says which, row by row.
 
 - 1935: weights of sources.
 - 1924: rounding of sums and of choices.

@@ -44,7 +44,9 @@ for any number, with the stages' own functions.
   assumption about a hash and is not made here.
 - Who may adopt a version, set a standard or give the weights is a judgement.
 
-## Older gaps this answers
+## Older gaps this bears on
+
+Some are settled here and some only in part. `docs/OLDER_GAPS.csv` says which, row by row.
 
 - 1818, 1820, 1821, 1822: any number of items of evidence, and what is owed after each outcome.
 - 1825, 1828, 1850: any number of versions, gates and institutions.
