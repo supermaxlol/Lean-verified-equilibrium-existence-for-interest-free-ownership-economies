@@ -292,8 +292,10 @@ end Line
 
 section Witness
 
+open CompleteLoopTreeRangeWitness CompleteLoopCapitalRange
+
 /-- Simple majority of claims, a free split of the levy, and a grant of `θ` of output. -/
-def fourRule (θ : ℝ) : MenuRule (Fin 4) := ⟨VotingRulesOnMenu.majorityRule, 0, 1, θ⟩
+noncomputable def fourRule (θ : ℝ) : MenuRule (Fin 4) := ⟨VotingRulesOnMenu.majorityRule, 0, 1, θ⟩
 
 /-- One worker and three owners under that rule, with a levy of 1% and open financing. -/
 noncomputable def fourG (θ : ℝ) : VInf Unit (Fin 4) (Fin 1) (Fin 1) :=
@@ -322,8 +324,8 @@ theorem fourG_base {θ : ℝ} (h : θ = 0 ∨ θ = 1 / 100) : VoteBase (fourG θ
   rcases h with rfl | rfl
   · show VoteBase ((fourRule 0).on fourD) (1 / 50)
     rw [fourRule_zero]; exact fourD_base
-  · exact grant_base (GrantBase.of_vote fourD_base (by norm_num)
-      (by norm_num [fourD, fixedL, fourP, scarceP, ordP]))
+  · exact grant_base (GrantBase.of_vote fourD_base (by norm_num [fourRule])
+      (by norm_num [fourRule, fourD, fixedL, fourP, scarceP, ordP]))
 
 /-- **Witness (PROVED).** Yearly numbers. The less patient owner starts with four tenths of all claims.
 With no grant, and with a grant of 1% of output, there is a vote equilibrium with no last
@@ -353,7 +355,7 @@ theorem who_keeps_witness : fourD.x0 3 = 4 / 10 ∧
     rw [e]; exact h3
   · have b := fourG_base (Or.inr rfl)
     obtain ⟨c, m0, M, z, a, h⟩ := has_banded b (fourG_ok _) fun j =>
-      Or.inl (grant_part_pos hω fourD_base.ℓ_nonneg (by norm_num) j)
+      Or.inl (grant_part_pos hω fourD_base.ℓ_nonneg (by norm_num [fourRule]) j)
     have h4 := key (fourRule (1 / 100)) (fourG (1 / 100)) _ _ (by norm_num [fourRule]) rfl b
       (fourG_ok _) (fun _ => rfl) _ _ _ _ _ h
     exact ⟨c, m0, M, z, a, h, h4.1, h4.2.2 (by norm_num [fourRule])⟩

@@ -150,7 +150,8 @@ theorem package_worth (hp : PackageOK E x dc bc lbar H g x0 u N p)
   set W := packW E x dc bc lbar H g x0 P u p with hW
   have hok : InfOK W lbar (N + 1) := bothInf_ok hu hx0 hp.stock hp.shocks hP hP1 hp.levy
   have hv : VoteEqI (packF E lbar p) (omE E) W c z a := h.loop.votes
-  have hn := fun n => h.loop.node n
+  have hn : ∀ n, NodeAt (packF E lbar p) E (usedN E ((1 - p.tlo) * lbar) (W.full c) z n)
+      (W.full c) z a n := fun n => h.loop.node n
   obtain ⟨m0, M, hm, hK⟩ := h.capital
   obtain ⟨ch, hC⟩ := h.compute
   have hτ1 : (1 - p.tlo) * lbar < 1 - E.P.α - E.P.γ := b.wage_ok
@@ -238,7 +239,7 @@ theorem package_stands {M : Type*} [Fintype M] [Nonempty M] [DecidableEq St] [No
   refine ⟨fun m => package_outcome (hp m) hj hu hx0 hP hP1, fun c z a ho => ?_⟩
   choose v hv using fun m => package_worth (hp m) hj hu hx0 hP hP1 (ho m)
   obtain ⟨m0⟩ := ‹Nonempty M›
-  haveI : Nonempty M := ⟨m0⟩
+  have : Nonempty M := ⟨m0⟩
   exact ⟨v, hv, some_stands (hp m0).core.x0_nonneg (R := fun _ => R) (fun _ _ => rfl)
     (fun _ => hR) v⟩
 

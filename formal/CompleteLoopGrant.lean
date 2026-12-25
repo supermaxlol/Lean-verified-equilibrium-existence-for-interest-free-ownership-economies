@@ -242,17 +242,8 @@ theorem grant_no_last_date [Fintype St] [DecidableEq St] [Nonempty St] [Nonempty
   have hok : InfOK (onTree e x0 f P (grantD D θ) u) lbar k := onTree_ok hu hP hP1 hlev hrow
   obtain ⟨yl, hy0, hy⟩ := CompleteLoopAmendForever.income_floor hB hok h1 h2 h3.votes.split_mem
     (fun n => (h4 n).1) (fun n => (h5 n).1) j (hp j)
-  have hr : ∀ n, 0 ≤ (onTree e x0 f P (grantD D θ) u).r cT z n := fun n => by
-    have hl : NodeLinks ((onTree e x0 f P (grantD D θ) u).full cT) z a n := (h3.chain n).1
-    have hK := hl.owned.1
-    have hY : 0 < yN ((onTree e x0 f P (grantD D θ) u).full cT) plain z n := hB.mreg.Y_pos hl.room hK
-    refine div_nonneg ?_ hK.le
-    have h6 := mul_pos hl.covers.1 hY
-    have h7 := hl.capacity.2.1
-    have h8 := mul_nonneg (sub_nonneg.2 b.δ_lt_one.le) hK.le
-    show 0 ≤ (_ - z n 2 * _) * yN _ plain z n + (rnN _ plain z n - iN _ plain z n)
-      + (1 - D.P.δ) * kN _ plain z n
-    linarith
+  have hr : ∀ n, 0 ≤ (onTree e x0 f P (grantD D θ) u).r cT z n := fun n =>
+    (sub_nonneg.2 b.δ_lt_one.le).trans (CompleteLoopGroupExit.return_left hB (h3.chain n).1)
   exact ⟨_, mul_pos hy0 (Real.rpow_pos_of_pos (sub_pos.2 (b.β_lt_one j)) _),
     fun n => CompleteLoopOutcomes.even_floor hB hok h3.votes hr hy0 hy n⟩
 
@@ -348,16 +339,9 @@ theorem grant_witness : ∃ (c fl : ℝ) (z : Plan (IHist Unit)) (a : Fin 2 → 
     (fun n => (h4 n).1) hfull hzB n
   obtain ⟨yl, hy0, hy⟩ := CompleteLoopAmendForever.income_floor (W := idleW) b ho h1 h2 hv.split_mem
     (fun n => (h3 n).1) (fun n => (h4 n).1) 1 (hℓ 1)
-  have hr : ∀ n, 0 ≤ idleW.r c z n := fun n => by
-    have hK := (hl n).1.owned.1
-    have hY : 0 < yN (idleW.full c) plain z n := b.mreg.Y_pos (hl n).1.room hK
-    refine div_nonneg ?_ hK.le
-    have h6 := mul_pos (hl n).1.covers.1 hY
-    have h7 := (hl n).1.capacity.2.1
-    have h8 := mul_nonneg (sub_nonneg.2 idleD_grant.δ_lt_one.le) hK.le
-    show 0 ≤ (_ - z n 2 * _) * yN _ plain z n + (rnN _ plain z n - iN _ plain z n)
-      + (1 - idleD.P.δ) * kN _ plain z n
-    linarith
+  have hr : ∀ n, 0 ≤ idleW.r c z n := fun n =>
+    (sub_nonneg.2 idleD_grant.δ_lt_one.le).trans
+      (CompleteLoopGroupExit.return_left (W := idleW) b (hl n).1)
   refine ⟨c, _, z, a, hv, rfl, rfl, mul_pos hy0 (Real.rpow_pos_of_pos
       (sub_pos.2 (idleD_grant.β_lt_one 1) : (0 : ℝ) < 1 - idleW.P.β 1) (1 / (idleW.σ 1 - 1))),
     fun t => CompleteLoopOutcomes.even_floor (W := idleW) b ho hv hr hy0 hy (at' t),

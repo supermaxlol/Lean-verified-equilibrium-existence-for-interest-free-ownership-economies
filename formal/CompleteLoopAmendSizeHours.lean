@@ -153,6 +153,7 @@ def ReadsMarket (E : HEcon I κ J) (F : Tech) (V : VTree (IHist S) I κ J) (z : 
 variable {E : HEcon I κ J} {W : VInf S I κ J} {x0 : I → ℝ} {dc bc tlo thi lbar c : ℝ}
   {r : VotingRulesOnMenu.VotingRule I} {z : Plan (IHist S)} {a : I → IHist S → ℝ} {F : Tech}
 
+omit [Fintype S] in
 /-- **What another size does to incomes at the node (PROVED).** Take `l ≤ l'`, both at most
 `lbar`. Nobody with claims and labour from zero up has less income at `l`. If `l < l'`,
 everybody with claims has more, and so has everybody who can work when part of the levy
@@ -282,6 +283,7 @@ theorem size_ballot_hours {k : ℕ} (b : SplitCore E x0 dc bc tlo thi r lbar)
     exact mul_nonneg (mul_pos (pow_pos (hβ i) _) (ho.pr_pos n)).le
       (Real.rpow_nonneg (hA.pos i n).le _)
 
+omit [Fintype S] [DecidableEq J] in
 /-- With votes by claims, the holders of claims carry a vote together. -/
 theorem owners_carry (hr : W.rule = VotingRulesOnMenu.majorityRule) {n : IHist S}
     (hx : ∀ j, 0 ≤ xN (W.full c) plain z a n j) (h1 : ∑ j, xN (W.full c) plain z a n j = 1) :
