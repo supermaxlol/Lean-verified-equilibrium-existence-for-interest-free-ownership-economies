@@ -1,0 +1,6 @@
+'CompleteLoopPathVote.path_worth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopPathVote.path_votes_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopPathVote.path_votes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopPathVote.new_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopPathVote.one_lender_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopPathVote.path_vote_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

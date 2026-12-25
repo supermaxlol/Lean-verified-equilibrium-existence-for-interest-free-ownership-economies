@@ -2,7 +2,7 @@
 
 As of 25 December 2026. Release v2.37 (stages up to 2040 and the complete core) has
 2,024 Lean modules and 21,811 audited declarations. Main has gone on since: the retained
-manifest holds 2,058 modules and 22,336 audited declarations. Capstones
+manifest holds 2,061 modules and 22,369 audited declarations. Capstones
 remain PARTIAL and residual counts remain 0 closed-conditional, 2 NEGATIVE-bounded,
 10 PARTIAL survivors. Every audited declaration uses only the
 three standard axioms. The summary directly below was first written for v2.30 and is
@@ -112,7 +112,7 @@ the formula repository, and 138 of the audited declarations on main are its own,
   today, so the rule is wrong either way. The example has three dates and starts far below a steady state. A low enough standard is safe. A gate that
   opens in part or by chance is **OPEN**.
 
-Rules that people choose, and who ends up owning, also after v2.37. Fourteen files
+Rules that people choose, and who ends up owning, also after v2.37. Seventeen files
 read from the core with no last date. Each has its limits in its header.
 
 - **The voting rule** (`CompleteLoopConstitution.charter_stands`): people make one choice, once, before the first
@@ -147,6 +147,13 @@ read from the core with no last date. Each has its limits in its header.
   incomes and rules are the core's own. Lenders lose what is written off. **PARTIAL**: the parts
   of wages are set low enough that nobody can overpay on any history, so a loan that could be paid over time may still be partly written off. To
   pay until the debt is gone and then stop is **OPEN**, and so are chosen hours. That interest stops is a rule from outside.
+  After the last payment an economy starts that meets the core's conditions and has an equilibrium with no last date (`CompleteLoopPathVote.new_start`).
+- **A vote on the way out of debt** (`CompleteLoopPathVote.path_votes`): people choose once between paths that differ in what is pledged and how long wages
+  are paid. With two paths one half is enough. One lender with most of the claims can decide alone.
+- **A limit on loans** (`CompleteLoopBorrowLimit`): the core is the case of limit zero. Who owes, owes claims, so the lender shares good and bad years. If no household ever holds fewer than
+  a fixed number of claims, the core's equilibrium stays one for every limit. Loans don't help a household that never works and owns nothing, when returns keep growing.
+- **Somebody borrows** (`CompleteLoopLoansUsed`): an equilibrium with no last date in which a worker owes at every date, in closed form, for a class of economies with no shocks. Existence
+  with loans in every economy of the core is **OPEN**, and so are loans with a fixed interest.
 
 ## Where we stood before the core (stages up to 1784)
 
@@ -212,7 +219,7 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** Main has 2,058 Lean modules and 22,336 audited results, each resting
+- **Scale.** Main has 2,061 Lean modules and 22,369 audited results, each resting
   only on the three standard axioms of mathematics. To our knowledge this is one of the
   largest machine-checked bodies of economic theory. Anyone can rebuild it from source.
 - **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always
