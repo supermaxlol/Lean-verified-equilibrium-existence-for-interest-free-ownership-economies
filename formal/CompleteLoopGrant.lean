@@ -56,6 +56,8 @@ equilibrium: the goods and the plans are the same, and the right to sell is the 
 
 ## Limits
 
+- Labour, the ballot's limits and the voting rule are the same at every node in
+  `grant_income` and `grant_eaten_NEGATIVE` (`VInf.Plain`).
 - The grant is out of claims' share of output, `θ < α - thi * lbar`. It lowers the return on saving,
   and people count that.
 - The part of the levy that falls on wages falls on the grant too.
@@ -174,16 +176,17 @@ theorem grant_base [Nonempty I] (b : GrantBase D lbar θ) : VoteBase (grantD D �
 its part of the levy that falls on people's side. Claims get `α - θ` of output less their
 part of the levy. -/
 theorem grant_income {Nd : Type*} {V : VTree Nd I κ J} (hω : 0 < D.prod.ω + θ)
-    (hV : V.toVData = grantD D θ) (z : Plan Nd) (n : Nd) (j : I) :
+    (hV : V.toVData = grantD D θ) (hL : V.lab = fun j _ => V.ℓ j) (z : Plan Nd) (n : Nd) (j : I) :
     (nums V plain z).2 j n = D.ℓ j * (D.prod.ω * yN V plain z n)
         + θ * yN V plain z n / (Fintype.card I : ℝ)
         - (grantD D θ).ℓ j * ((1 - z n 2) * V.lam n * yN V plain z n) ∧
       capI V plain z n = (D.prod.α - θ - z n 2 * V.lam n) * yN V plain z n
         + (rnN V plain z n - iN V plain z n) + (1 - D.P.δ) * kN V plain z n := by
-  obtain ⟨D', tr, lam, kap, pr, cl⟩ := V
+  obtain ⟨D', tr, lam, kap, pr, cl, lq, lab, lo, hi, rl, keep⟩ := V
   obtain rfl : D' = _ := hV
+  obtain rfl : lab = fun j _ => (grantD D θ).ℓ j := hL
   refine ⟨?_, rfl⟩
-  set V : VTree Nd I κ J := ⟨grantD D θ, tr, lam, kap, pr, cl⟩
+  set V : VTree Nd I κ J := ⟨grantD D θ, tr, lam, kap, pr, cl, lq, _, lo, hi, rl, keep⟩
   show (grantD D θ).ℓ j * ((D.prod.ω + θ - (1 - z n 2) * lam n) * yN V plain z n) = _
   have h1 : (grantD D θ).ℓ j * (D.prod.ω + θ) = D.prod.ω * D.ℓ j + θ / (Fintype.card I : ℝ) :=
     div_mul_cancel₀ _ hω.ne'
@@ -262,13 +265,13 @@ open financing. Take any vote equilibrium of the economy with the grant, in a ba
 zero. A household that is less patient than another of the same curvature holds none of
 all claims at dates that never stop coming, whatever the grant, its labour and its first
 claims are. -/
-theorem grant_eaten_NEGATIVE [Nonempty I] (b : GrantBase D lbar θ) (hW : W.toVData = grantD D θ)
+theorem grant_eaten_NEGATIVE [Nonempty I] [W.Plain] (b : GrantBase D lbar θ) (hW : W.toVData = grantD D θ)
     (ho : InfOK W lbar k) (hk : ∀ n, W.kap n = 1) {m0 M : ℝ} (h : W.VoteEq c z a) (h1 : 0 < m0)
     (h2 : 0 < c) (h3 : ∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) (h4 : ∀ n, c ≤ z n 1)
     (hl : ∀ n, NodeLinks (W.full c) z a n) (hK : ∀ n, kN (W.full c) plain z n ≤ M)
     {i j : I} (hσ : D.σ i = D.σ j) (hβ : D.P.β i < D.P.β j) :
     ∃ᶠ t in atTop, a i (at' t) / z (at' t) 0 = 0 := by
-  obtain ⟨D', lam, kap, pr⟩ := W
+  obtain ⟨D', lam, kap, pr, rfl⟩ := VInf.Plain.out W
   obtain rfl : D' = _ := hW
   exact less_patient_worker (grant_base b) ho hk h h1 h2 h3 h4 hl hK
     (grant_part_pos b.mreg.ω_pos b.ℓ_nonneg b.grant_pos i) hσ hβ
@@ -322,6 +325,8 @@ theorem idleD_grant : GrantBase idleD (1 / 50) (1 / 100) :=
 /-- The economy with a grant of 1% of output, a steady levy of 1%, and open financing. -/
 noncomputable def idleW : VInf Unit (Fin 2) (Fin 1) (Fin 1) :=
   { grantD idleD (1 / 100) with lam := fun _ => 1 / 100, kap := fun _ => 1, pr := fun _ => 1 }
+
+instance : idleW.Plain := ⟨rfl, rfl, rfl, rfl, rfl⟩
 
 /-- **Witness (PROVED).** Yearly numbers. The second household never works, holds half of all claims at
 the start and is less patient. It gets half of a grant of 1% of output. There is a vote

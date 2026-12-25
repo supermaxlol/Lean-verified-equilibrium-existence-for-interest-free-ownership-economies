@@ -445,8 +445,8 @@ theorem hours_votes_tight [Nonempty I] [DecidableEq J] {G : CompleteLoopHours.HE
   obtain ⟨z, a, e1, e2⟩ := hall St e x0 P T hx0 hb hs hP0 hP1 hl
   have hK := fun n => (e1.chain n).1.owned.1
   have hC := fun n => (e1.chain n).1.room
-  exact ⟨z, a, e1, e2, fun n => hours_node h.hreg rfl (hK n) (hC n),
-    hours_best h.hreg rfl h.σ_gt_one (fun j n => mul_pos (pow_pos (h.hreg.reg.β_pos j) _)
+  exact ⟨z, a, e1, e2, fun n => hours_node h.hreg rfl rfl (hK n) (hC n),
+    hours_best h.hreg rfl rfl h.σ_gt_one (fun j n => mul_pos (pow_pos (h.hreg.reg.β_pos j) _)
       ((histProb_pos_iff hP0 _).2 n.2)) e1.eq hK hC⟩
 
 end Main
@@ -475,13 +475,13 @@ theorem root_share (hn : V.tr.par n = none) (hK : V.P.K0 ≠ 0) : xN V plain z a
 claims. If its share of claims is above its share of labour, the levy falls on
 labour. If it is below, the levy falls on capital. -/
 theorem root_split (hσ : ∀ j, 1 < V.σ j) (hπ : ∀ j n, 0 < V.P.β j ^ V.tr.rank n * V.pr n)
-    (hr : V.rule = VotingRulesOnMenu.majorityRule) (hP : MktReg V.prod)
+    (hr : V.rl n = VotingRulesOnMenu.majorityRule) (hP : MktReg V.prod)
     (hv : VoteEq V plain z a) (h : VoteAt V z a n) (hn : V.tr.par n = none) (hK : 0 < V.P.K0)
     (hlam : 0 < V.lam n) {i0 : I} (h0 : 1 / 2 < V.x0 i0) (hx : ∑ i, V.x0 i = 1) :
-    (V.ℓ i0 < V.x0 i0 → z n 2 = V.tlo) ∧ (V.x0 i0 < V.ℓ i0 → z n 2 = V.thi) := by
+    (V.lab i0 n < V.x0 i0 → z n 2 = V.lo n) ∧ (V.x0 i0 < V.lab i0 n → z n 2 = V.hi n) := by
   have hs := root_share (z := z) (a := a) hn hK.ne'
   have hY : 0 < V.lam n * yN V plain z n := mul_pos hlam (hP.Y_pos h.room h.owned.1)
-  have hG : VotingPower.Decisive (V.rule.weights (xN V plain z a n)) V.rule.quota {i0} := by
+  have hG : VotingPower.Decisive ((V.rl n).weights (xN V plain z a n)) (V.rl n).quota {i0} := by
     rw [hs, hr]
     unfold VotingPower.Decisive VotingPower.weight
     show 1 / 2 * ∑ i, V.x0 i < ∑ i ∈ {i0}, V.x0 i

@@ -448,7 +448,7 @@ include hW
 
 theorem KL_eq (n : IHist S) :
     KL E (levZ E z) n = E.G ^ n.1 * (kN (W.full c) plain z n / E.G) := by
-  obtain ⟨D', lam, kap, pr⟩ := W
+  obtain ⟨D', lam, kap, pr, lq, lab, lo, hi, rl, keep⟩ := W
   obtain rfl : D' = _ := hW
   have hG := (Grow.G_pos h).ne'
   unfold KL
@@ -460,7 +460,7 @@ theorem KL_eq (n : IHist S) :
 
 theorem CL_eq (n : IHist S) :
     CL E (levZ E z) n = E.G ^ n.1 * (cap (W.full c) z n / E.G) := by
-  obtain ⟨D', lam, kap, pr⟩ := W
+  obtain ⟨D', lam, kap, pr, lq, lab, lo, hi, rl, keep⟩ := W
   obtain rfl : D' = _ := hW
   have hG := (Grow.G_pos h).ne'
   unfold CL
@@ -472,7 +472,7 @@ theorem CL_eq (n : IHist S) :
 
 theorem AL_eq (j : I) (b : IHist S → ℝ) (n : IHist S) :
     AL E (fun _ n => E.G ^ n.1 * b n) j n = E.G ^ n.1 * (ain (W.house c) j b n / E.G) := by
-  obtain ⟨D', lam, kap, pr⟩ := W
+  obtain ⟨D', lam, kap, pr, lq, lab, lo, hi, rl, keep⟩ := W
   obtain rfl : D' = _ := hW
   have hG := (Grow.G_pos h).ne'
   unfold AL
@@ -605,12 +605,12 @@ theorem rL_eq (n : IHist S) : rL E W.lam c (levZ E z) n = E.G * W.r c z n := by
   field_simp
 
 omit hz [Nonempty S] in
-theorem yL_eq (j : I) (n : IHist S) :
+theorem yL_eq [W.Plain] (j : I) (n : IHist S) :
     yL E W.lam (levZ E z) j n = E.G ^ n.1 * W.y c z j n := by
   unfold yL
   rw [wgL_eq h hreg hW hK hC]
-  show _ = E.G ^ n.1 * (W.toVData.ℓ j * wgN (W.full c) plain z n)
-  rw [hW]
+  show _ = E.G ^ n.1 * (W.lab j n * wgN (W.full c) plain z n)
+  rw [VInf.Plain.lab (W := W), show W.ℓ = W.toVData.ℓ from rfl, hW]
   show _ = E.G ^ n.1 * (E.D.ℓ j * wgN (W.full c) plain z n)
   ring
 
@@ -670,7 +670,7 @@ theorem valL_eq (hσ : ∀ j, 1 < E.D.σ j) {y' yl : I → IHist S → ℝ}
   ring
 
 /-- Who gains in levels gains in the core. -/
-theorem gains_down (hσ : ∀ j, 1 < E.D.σ j) (ha : ∀ j n, 0 < cN (W.house c) (W.r c z) (W.y c z) j (a j) n)
+theorem gains_down [W.Plain] (hσ : ∀ j, 1 < E.D.σ j) (ha : ∀ j n, 0 < cN (W.house c) (W.r c z) (W.y c z) j (a j) n)
     {y' yl : I → IHist S → ℝ} (hy : ∀ j n, yl j n = E.G ^ n.1 * y' j n) {j : I} {n : IHist S}
     (hg : GainsL E W.lam W.kap W.pr c (levZ E z) (levA E a) j n yl) : W.Gains c z a j n y' := by
   obtain ⟨B, h1, h2, h3, η, hη, h4⟩ := hg
@@ -700,22 +700,25 @@ theorem xL_eq (n : IHist S) : xL E (levZ E z) (levA E a) n = xN (W.full c) plain
   show _ = ain (W.house c) j (a j) n / kN (W.full c) plain z n
   field_simp
 
-theorem moves_down (hσ : ∀ j, 1 < E.D.σ j) (ha : ∀ j n, 0 < cN (W.house c) (W.r c z) (W.y c z) j (a j) n)
+theorem moves_down [W.Plain] (hσ : ∀ j, 1 < E.D.σ j) (ha : ∀ j n, 0 < cN (W.house c) (W.r c z) (W.y c z) j (a j) n)
     {y' yl : I → IHist S → ℝ} (hy : ∀ j n, yl j n = E.G ^ n.1 * y' j n) {n : IHist S}
     (hg : MovesL E W.lam W.kap W.pr c (levZ E z) (levA E a) n yl) : W.Moves c z a n y' := by
   obtain ⟨F, h1, h2⟩ := hg
   refine ⟨F, ?_, fun i hi => gains_down h hreg hW hK hC hz hσ ha hy (h2 i hi)⟩
   rw [xL_eq h hW hK] at h1
-  have e : W.rule = E.D.rule := by show W.toVData.rule = _; rw [hW]; rfl
+  have e : W.rl n = E.D.rule := by
+    rw [VInf.Plain.rl (W := W)]; show W.toVData.rule = _; rw [hW]; rfl
   rw [e]; exact h1
 
 omit [Nonempty S] [Fintype S] hz in
-theorem ySplitL_eq (n : IHist S) (τ : ℝ) (j : I) (k : IHist S) :
+theorem ySplitL_eq [W.Plain] (n : IHist S) (τ : ℝ) (j : I) (k : IHist S) :
     ySplitL E W.lam (levZ E z) (levA E a) n τ j k
       = E.G ^ k.1 * ySplit (W.full c) plain z a n τ j k := by
   unfold ySplitL ySplit
   rw [yL_eq h hreg hW hK hC, xL_eq h hW hK]
-  have e : (W.full c).ℓ j = E.D.ℓ j := by show W.toVData.ℓ j = _; rw [hW]; rfl
+  have e : (W.full c).lab j n = E.D.ℓ j := by
+    show W.lab j n = _
+    rw [VInf.Plain.lab (W := W)]; show W.toVData.ℓ j = _; rw [hW]; rfl
   rw [e]
   by_cases hk : k = n
   · subst hk
@@ -736,13 +739,15 @@ theorem capThL_eq (n : IHist S) (θ : ℝ) :
   rw [e1, e2]; ring
 
 omit [Fintype S] hz [Nonempty S] hC in
-theorem incL_eq (j : I) {n k : IHist S} (hk : ipar k = some n) {C : ℝ} (hC0 : 0 < C) :
+theorem incL_eq [W.Plain] (j : I) {n k : IHist S} (hk : ipar k = some n) {C : ℝ} (hC0 : 0 < C) :
     incL E W.lam (levZ E z) (levA E a) j k (E.G ^ n.1 * C)
       = E.G ^ k.1 * incN (W.full c) plain z a j k C := by
   have h1 := Y_eq h hreg hW hK hC0 k
   unfold incL incN
   rw [xL_eq h hW hK, stock_unit h hk, h1.1, h1.2]
-  have e : (W.full c).ℓ j = E.D.ℓ j := by show W.toVData.ℓ j = _; rw [hW]; rfl
+  have e : (W.full c).lab j k = E.D.ℓ j := by
+    show W.lab j k = _
+    rw [VInf.Plain.lab (W := W)]; show W.toVData.ℓ j = _; rw [hW]; rfl
   have e1 : (W.full c).prod.ω = 1 - E.D.P.α - E.D.P.γ := by
     show W.toVData.prod.ω = _; rw [hW]; rfl
   have e2 : (W.full c).prod.α = E.D.P.α := by show W.toVData.prod.α = _; rw [hW]; rfl
@@ -753,7 +758,7 @@ theorem incL_eq (j : I) {n k : IHist S} (hk : ipar k = some n) {C : ℝ} (hC0 : 
   ring
 
 omit [Fintype S] in
-theorem yInvL_eq (n : IHist S) {θ : ℝ} (hθ : 0 < capTh (W.full c) plain z n θ)
+theorem yInvL_eq [W.Plain] (n : IHist S) {θ : ℝ} (hθ : 0 < capTh (W.full c) plain z n θ)
     (hz3 : 0 < capTh (W.full c) plain z n (z n 3)) (j : I) (k : IHist S) :
     yInvL E W.lam c (levZ E z) (levA E a) n θ j k
       = E.G ^ k.1 * yInv (W.full c) plain z a n θ j k := by
@@ -779,7 +784,7 @@ theorem yInvL_eq (n : IHist S) {θ : ℝ} (hθ : 0 < capTh (W.full c) plain z n 
       rw [ite_eq_right hk, ite_eq_right hk', mul_zero]
 
 /-- **An equilibrium of the core is one of the growing economy (PROVED).** -/
-theorem grow_of_core [DecidableEq J] {lbar : ℝ} (b : VoteBase E.D lbar) (hv : W.VoteEq c z a)
+theorem grow_of_core [W.Plain] [DecidableEq J] {lbar : ℝ} (b : VoteBase E.D lbar) (hv : W.VoteEq c z a)
     (hgoods : ∀ n, NodeLinks (W.full c) z a n) :
     GrowEq E W.lam W.kap W.pr c (levZ E z) (levA E a) := by
   have hG := Grow.G_pos h
@@ -799,7 +804,8 @@ theorem grow_of_core [DecidableEq J] {lbar : ℝ} (b : VoteBase E.D lbar) (hv : 
   have eat : ∀ j n, eatL E (rL E W.lam c (levZ E z)) (yL E W.lam (levZ E z)) j (levA E a j) n
       = E.G ^ n.1 * cN (W.house c) (W.r c z) (W.y c z) j (a j) n := fun j n =>
     eatL_eq h hreg hW hK hC hz hY j (a j) n
-  have et : W.tlo = E.D.tlo ∧ W.thi = E.D.thi := by
+  have et : ∀ n, W.lo n = E.D.tlo ∧ W.hi n = E.D.thi := fun n => by
+    rw [VInf.Plain.lo (W := W), VInf.Plain.hi (W := W)]
     constructor
     · show W.toVData.tlo = _; rw [hW]; rfl
     · show W.toVData.thi = _; rw [hW]; rfl
@@ -813,9 +819,9 @@ theorem grow_of_core [DecidableEq J] {lbar : ℝ} (b : VoteBase E.D lbar) (hv : 
       build := fun n => ?_
       split_mem := fun n => by
         have := hv.split_mem n
-        rw [et.1, et.2] at this; exact this
+        rw [(et n).1, (et n).2] at this; exact this
       share_mem := hv.share_mem
-      split_unbeaten := fun n τ hτ hm => hv.split_unbeaten n τ (by rw [et.1, et.2]; exact hτ)
+      split_unbeaten := fun n τ hτ hm => hv.split_unbeaten n τ (by rw [(et n).1, (et n).2]; exact hτ)
         (moves_down h hreg hW hK hC hz b.σ_gt_one hv.pos (ySplitL_eq h hreg hW hK hC n τ) hm)
       invest_unbeaten := fun n θ hθ hm => hv.invest_unbeaten n θ hθ
         (moves_down h hreg hW hK hC hz b.σ_gt_one hv.pos

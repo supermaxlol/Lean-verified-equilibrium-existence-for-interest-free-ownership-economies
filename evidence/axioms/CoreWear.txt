@@ -1,0 +1,7 @@
+'CoreWear.mk_worn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreWear.worn_reg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreWear.rate_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreWear.wear_node' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreWear.one_rate_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreWear.wear_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreWear.wear_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

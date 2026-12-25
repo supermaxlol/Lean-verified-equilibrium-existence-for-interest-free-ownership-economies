@@ -37,7 +37,8 @@ people expect under each charter.
 - `worth_of_best`, `outcome_worth`: the discounted expected utility of every household over
   the endless future is a finite number in every outcome, also for an owner who never
   works. So whole economies can be ranked by a number, and no overtaking is needed.
-- `charter_stands`: let there be `m` allowed charters, and let the first constitution, with
+- `charter_stands`: one choice, made once before the first date, over a finite list. Let there be
+  `m` allowed charters, and let the first constitution, with
   its own weights and quota, decide between them at the first shares. If its quota is at
   least `1 - 1 / m`, some charter is beaten by no other. This holds for **every** way to pick
   one outcome for each charter, so it holds whatever people expect each charter to

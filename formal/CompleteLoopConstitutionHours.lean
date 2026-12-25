@@ -136,7 +136,7 @@ theorem package_outcome [DecidableEq St] [Nonempty St] [Nonempty I]
     exact (CompleteLoopHoursLasts.low_reg b.hreg b.wage_ok).D_pos (hB.K_pos n)
   refine ⟨c, z, a, bill_loop_of b (lab_follows hP) hx0 hok hv1 fun n => ?_,
     jump_book hx0 hp.stock hp.shocks, hpay, h4, ⟨m0, M, h1, hB.capital⟩, ⟨ch, hB.compute⟩⟩
-  exact node_at b rfl hv1.toAllocI (hok.lam_nonneg n) (hok.lam_le n) (hB.K_pos n)
+  exact node_at b rfl rfl hv1.toAllocI (hok.lam_nonneg n) (hok.lam_le n) (hB.K_pos n)
     (lt_min (hB.C_pos n) (hD0 n)) (min_le_left _ _) (fun τ _ _ => ⟨rfl, rfl⟩) (min_le_right _ _)
 
 /-- **Every household's worth under a package is a finite number (PROVED).** -/

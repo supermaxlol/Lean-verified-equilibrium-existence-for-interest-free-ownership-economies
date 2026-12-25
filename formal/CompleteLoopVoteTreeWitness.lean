@@ -148,15 +148,15 @@ theorem capacity_falls {Nd : Type*} [Fintype Nd] {V : VTree Nd (Fin 2) (Fin 1) (
     (hV : V.toVData = yearD) {z : Plan Nd} {a : Fin 2 → Nd → ℝ} {n k : Nd}
     (hn : V.tr.par n = none) (hk : V.tr.par k = some n) (hv : VoteAt V z a n) :
     cap V z n = 1 / 4 ∧ 0 < rnN V plain z n ∧ cap V z k < cap V z n := by
-  obtain ⟨D', tr, lam, kap, pr, cl⟩ := V
+  obtain ⟨D', tr, lam, kap, pr, cl, lq, lab, lo, hi, rl, keep⟩ := V
   obtain rfl : D' = _ := hV
   obtain ⟨h1, h2, h3⟩ := year_start
   have hK : (yearD.P).K0 = 64 := year_num.2
-  have e1 : cap (⟨yearD, tr, lam, kap, pr, cl⟩ : VTree Nd (Fin 2) (Fin 1) (Fin 1)) z n
+  have e1 : cap (⟨yearD, tr, lam, kap, pr, cl, lq, lab, lo, hi, rl, keep⟩ : VTree Nd (Fin 2) (Fin 1) (Fin 1)) z n
       = capTot scarceP := by unfold cap; rw [hn]; rfl
-  have e2 : kN (⟨yearD, tr, lam, kap, pr, cl⟩ : VTree Nd (Fin 2) (Fin 1) (Fin 1)) plain z n = 64 := by
+  have e2 : kN (⟨yearD, tr, lam, kap, pr, cl, lq, lab, lo, hi, rl, keep⟩ : VTree Nd (Fin 2) (Fin 1) (Fin 1)) plain z n = 64 := by
     unfold kN; rw [hn]; exact hK
-  have e3 : rnN (⟨yearD, tr, lam, kap, pr, cl⟩ : VTree Nd (Fin 2) (Fin 1) (Fin 1)) plain z n
+  have e3 : rnN (⟨yearD, tr, lam, kap, pr, cl, lq, lab, lo, hi, rl, keep⟩ : VTree Nd (Fin 2) (Fin 1) (Fin 1)) plain z n
       = rentC scarceP (capTot scarceP) 64 := by unfold rnN; rw [e1, e2]; rfl
   obtain ⟨-, h4, h5⟩ := hv.capacity
   rw [h5 k hk, e3, e1, h1]

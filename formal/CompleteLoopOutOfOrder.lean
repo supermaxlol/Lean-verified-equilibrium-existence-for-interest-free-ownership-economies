@@ -19,8 +19,8 @@ Until the institution is in order nobody can add to claims.
 
 - `in_order_iff`: when `y` has the charter of `x0`, the institution is in order after a date
   exactly when that date's levy covers the cost. It does not matter how far out of order `y` is.
-- `survives_iff`: **which starts survive.** Let the cap on the levy be `L` and the cost of
-  administration `A`, with shocks that take no money and raise no cost. Some levy rule under
+- `survives_iff`: with shocks that take no money and raise no cost, **which starts survive.** Let the
+  cap on the levy be `L` and the cost of administration `A`. Some levy rule under
   the cap brings the institution in order from some date on for good if and only if `A < L`,
   or `L = A` and the stock at the start is at least `A`. Nothing else about the start counts.
 - `capped_in_order`: how long it takes. With `A < L` the rule that levies what is missing, up to the
@@ -473,12 +473,12 @@ theorem voters_refound [Fintype St] [Nonempty St] {W W' : VInf St I κ J} (b : V
         ∀ i ∈ G, ∀ A : ℝ, ∀ᶠ N in atTop,
           goingOn W i (cN (W'.house c') (W'.r c' z') (W'.y c' z') i (a' i)) first N + A
             ≤ goingOn W i (cN (W.house c) (W.r c z) (W.y c z) i (a i)) first N) := by
-  obtain ⟨D1, lam, kap, pr⟩ := W
+  obtain ⟨D1, lam, kap, pr, lq, lab, lo, hi, rl, keep⟩ := W
   obtain rfl : D1 = _ := hW
-  obtain ⟨D2, lam', kap', pr'⟩ := W'
+  obtain ⟨D2, lam', kap', pr', lq', lab', lo', hi', rl', keep'⟩ := W'
   obtain rfl : D2 = _ := hW'
-  set W : VInf St I κ J := ⟨D2, lam, kap, pr⟩
-  set W' : VInf St I κ J := ⟨D2, lam', kap', pr'⟩
+  set W : VInf St I κ J := ⟨D2, lam, kap, pr, lq, lab, lo, hi, rl, keep⟩
+  set W' : VInf St I κ J := ⟨D2, lam', kap', pr', lq', lab', lo', hi', rl', keep'⟩
   have hsh := shut_of_alloc (W := W') (n := first) b hlam hA' hz' fun n _ _ => hshut n
   have hch : IChance W.kap W.pr 1 := ⟨ho.pr_pos, ho.pr_root, ho.pr_sum, fun n => by
     rw [one_mul, ← ho.pr_sum n]

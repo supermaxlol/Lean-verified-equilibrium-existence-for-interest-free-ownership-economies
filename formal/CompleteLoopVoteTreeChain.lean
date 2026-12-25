@@ -90,8 +90,8 @@ theorem goods_cons (hx : ∑ j, V.x0 j = 1) (hℓ : ∑ j, V.ℓ j = 1) (hP : Mk
       = yN V plain z n + (1 - V.P.δ) * kN V plain z n := by
   have h1 : ∑ j, cons V z a j n = capI V plain z n + wgN V plain z n - z n 0 := by
     show ∑ j, (capI V plain z n / kN V plain z n
-      * ain (frame V fun j => crraUtility (V.σ j)) j (a j) n + V.ℓ j * wgN V plain z n - a j n) = _
-    rw [sum_sub_distrib, sum_add_distrib, ← mul_sum, owned_all hx hv n, ← sum_mul, hℓ, one_mul,
+      * ain (frame V fun j => crraUtility (V.σ j)) j (a j) n + V.lab j n * wgN V plain z n - a j n) = _
+    rw [sum_sub_distrib, sum_add_distrib, ← mul_sum, owned_all hx hv n, ← sum_mul, V.keep.lab_sum hℓ n, one_mul,
       div_mul_cancel₀ _ hK.ne', hv.clear n]
   have h2 : rnN V plain z n = V.prod.γ * yN V plain z n
       - V.prod.uc * min (V.prod.D (kN V plain z n)) (cap V z n) := hP.rn_eq hC hK
@@ -179,14 +179,14 @@ is not in force (PROVED).** Members with less labour than claims want labour
 to pay, the others want capital to pay. -/
 theorem split_moves (hσ : ∀ j, 1 < V.σ j) (hπ : ∀ j n, 0 < V.P.β j ^ V.tr.rank n * V.pr n)
     (hv : VoteEq V ρ z a) {n : Nd} (hY : 0 < V.lam n * yN V ρ z n) {G : Finset I}
-    (hG : VotingPower.Decisive (V.rule.weights (xN V ρ z a n)) V.rule.quota G) {τ : ℝ}
-    (hτ : τ ∈ Set.Icc V.tlo V.thi) :
-    ¬ ∀ i ∈ G, 0 < (τ - z n 2) * (V.ℓ i - xN V ρ z a n i) := by
+    (hG : VotingPower.Decisive ((V.rl n).weights (xN V ρ z a n)) (V.rl n).quota G) {τ : ℝ}
+    (hτ : τ ∈ Set.Icc (V.lo n) (V.hi n)) :
+    ¬ ∀ i ∈ G, 0 < (τ - z n 2) * (V.lab i n - xN V ρ z a n i) := by
   classical
   intro hall
   refine hv.split_unbeaten n τ hτ ⟨G, hG, fun i hi => ?_⟩
   have h1 : ∀ k, ySplit V ρ z a n τ i k = (nums V ρ z).2 i k
-      + if k = n then (V.lam n * yN V ρ z n) * ((τ - z n 2) * (V.ℓ i - xN V ρ z a n i)) else 0 :=
+      + if k = n then (V.lam n * yN V ρ z n) * ((τ - z n 2) * (V.lab i n - xN V ρ z a n i)) else 0 :=
     fun k => by unfold ySplit; congr 1; split_ifs <;> ring
   have h2 := mul_pos hY (hall i hi)
   refine gains_of_more hσ hπ hv (n0 := n) (fun k => ?_) ?_
@@ -198,22 +198,22 @@ theorem split_moves (hσ : ∀ j, 1 < V.σ j) (hπ : ∀ j n, 0 < V.P.β j ^ V.t
 /-- **Owners with a majority put the levy on labour (PROVED).** -/
 theorem split_low (hσ : ∀ j, 1 < V.σ j) (hπ : ∀ j n, 0 < V.P.β j ^ V.tr.rank n * V.pr n)
     (hv : VoteEq V ρ z a) {n : Nd} (hY : 0 < V.lam n * yN V ρ z n) {G : Finset I}
-    (hG : VotingPower.Decisive (V.rule.weights (xN V ρ z a n)) V.rule.quota G)
-    (hx : ∀ i ∈ G, V.ℓ i < xN V ρ z a n i) : z n 2 = V.tlo := by
+    (hG : VotingPower.Decisive ((V.rl n).weights (xN V ρ z a n)) (V.rl n).quota G)
+    (hx : ∀ i ∈ G, V.lab i n < xN V ρ z a n i) : z n 2 = V.lo n := by
   have hm := hv.split_mem n
   by_contra hne
-  have hlt : V.tlo < z n 2 := lt_of_le_of_ne hm.1 (Ne.symm hne)
+  have hlt : V.lo n < z n 2 := lt_of_le_of_ne hm.1 (Ne.symm hne)
   exact split_moves hσ hπ hv hY hG ⟨le_rfl, hm.1.trans hm.2⟩ fun i hi =>
     mul_pos_of_neg_of_neg (by linarith) (by linarith [hx i hi])
 
 /-- **Workers with a majority put the levy on capital (PROVED).** -/
 theorem split_high (hσ : ∀ j, 1 < V.σ j) (hπ : ∀ j n, 0 < V.P.β j ^ V.tr.rank n * V.pr n)
     (hv : VoteEq V ρ z a) {n : Nd} (hY : 0 < V.lam n * yN V ρ z n) {G : Finset I}
-    (hG : VotingPower.Decisive (V.rule.weights (xN V ρ z a n)) V.rule.quota G)
-    (hx : ∀ i ∈ G, xN V ρ z a n i < V.ℓ i) : z n 2 = V.thi := by
+    (hG : VotingPower.Decisive ((V.rl n).weights (xN V ρ z a n)) (V.rl n).quota G)
+    (hx : ∀ i ∈ G, xN V ρ z a n i < V.lab i n) : z n 2 = V.hi n := by
   have hm := hv.split_mem n
   by_contra hne
-  have hlt : z n 2 < V.thi := lt_of_le_of_ne hm.2 hne
+  have hlt : z n 2 < V.hi n := lt_of_le_of_ne hm.2 hne
   exact split_moves hσ hπ hv hY hG ⟨hm.1.trans hm.2, le_rfl⟩ fun i hi =>
     mul_pos (by linarith) (by linarith [hx i hi])
 
@@ -229,7 +229,7 @@ variable (V : VTree Nd I κ J) (z : Plan Nd) (a : I → Nd → ℝ)
 claims, by shares of capital, and the rest on work, by shares of labour. -/
 noncomputable def owes (n : Nd) (j : I) : ℝ :=
   xN V plain z a n j * (z n 2 * (V.lam n * yN V plain z n))
-    + V.ℓ j * ((1 - z n 2) * (V.lam n * yN V plain z n))
+    + V.lab j n * ((1 - z n 2) * (V.lam n * yN V plain z n))
 
 /-- Household `j`'s income at a node before the levy: its share of capital's
 part of output, of the rent that is not invested and of the undepreciated
@@ -237,7 +237,7 @@ capital, and its wages net of the cost of its work. -/
 noncomputable def gross (n : Nd) (j : I) : ℝ :=
   xN V plain z a n j * (V.prod.α * yN V plain z n + (rnN V plain z n - iN V plain z n)
       + (1 - V.P.δ) * kN V plain z n)
-    + V.ℓ j * (V.prod.ω * yN V plain z n)
+    + V.lab j n * (V.prod.ω * yN V plain z n)
 
 variable {V z a}
 
@@ -249,7 +249,7 @@ theorem net_income {n : Nd} (hK : 0 < kN V plain z n) (j : I) :
       = xN V plain z a n j * kN V plain z n := (div_mul_cancel₀ _ hK.ne').symm
   rw [e]
   show capI V plain z n / kN V plain z n * (xN V plain z a n j * kN V plain z n)
-    + V.ℓ j * wgN V plain z n = _
+    + V.lab j n * wgN V plain z n = _
   have e2 : capI V plain z n / kN V plain z n * (xN V plain z a n j * kN V plain z n)
       = xN V plain z a n j * capI V plain z n := by field_simp
   rw [e2]
@@ -308,7 +308,7 @@ structure VoteAt [Fintype Nd] (V : VTree Nd I κ J) (z : Plan Nd) (a : I → Nd 
     ∀ k, V.tr.par k = some n → cap V z k = (1 - V.dc) * cap V z n + iN V plain z n / V.bc
   /-- Governance: at this node no decisive coalition gains from another split
   or another investment share. -/
-  votes : (∀ τ ∈ Set.Icc V.tlo V.thi, ¬ Moves V plain z a n (ySplit V plain z a n τ)) ∧
+  votes : (∀ τ ∈ Set.Icc (V.lo n) (V.hi n), ¬ Moves V plain z a n (ySplit V plain z a n τ)) ∧
     ∀ θ ∈ Set.Icc (0 : ℝ) 1, ¬ Moves V plain z a n (yInv V plain z a n θ)
   /-- Settlement: goods balance, and no term is left over. What a household
   uses is its consumption and the cost of the hours it works. -/
@@ -418,10 +418,11 @@ theorem vote_at {V : VTree Nd I κ J} (h : VHypT V lbar M ch ψ) {z : Plan Nd} {
     fun j => ⟨((hv.best j).1 n).1, (hv.best j).2.1 n⟩, hv.clear n,
     ⟨hsp.1, hsp.2.1, fun k hk => ?_⟩, ⟨hv.split_unbeaten n, hv.invest_unbeaten n⟩,
     goods_vote h.x0_sum h.ℓ_sum h.mreg h.work_sum hv n hK hC⟩
-  · exact add_nonneg (mul_nonneg (hx0 j) (mul_nonneg (h.tlo_nonneg.trans hτ.1) hL))
-      (mul_nonneg (h.ℓ_nonneg j) (mul_nonneg (sub_nonneg.mpr (hτ.2.trans h.thi_le_one)) hL))
+  · exact add_nonneg (mul_nonneg (hx0 j) (mul_nonneg ((h.tlo_nonneg.trans (V.keep.lo_ge n)).trans hτ.1) hL))
+      (mul_nonneg (lab_nonneg h j n)
+        (mul_nonneg (sub_nonneg.mpr ((hτ.2.trans (V.keep.hi_le n)).trans h.thi_le_one)) hL))
   · unfold owes
-    rw [sum_add_distrib, ← sum_mul, ← sum_mul, hx, h.ℓ_sum]; ring
+    rw [sum_add_distrib, ← sum_mul, ← sum_mul, hx, V.keep.lab_sum h.ℓ_sum n]; ring
   · rw [← mul_sum, hin]
     exact div_mul_cancel₀ _ hK.ne'
   · have e1 : cap V z k = z n 1 := by unfold cap; rw [hk]

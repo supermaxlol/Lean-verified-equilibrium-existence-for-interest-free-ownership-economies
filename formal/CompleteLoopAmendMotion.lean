@@ -73,7 +73,7 @@ variable {Nd I κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J
 /-- The part of the levy at a node that falls on household `j`: the voted part
 on its claims, the rest on its labour. -/
 noncomputable def bears (k : Nd) (j : I) : ℝ :=
-  xN V plain z a k j * z k 2 + V.ℓ j * (1 - z k 2)
+  xN V plain z a k j * z k 2 + V.lab j k * (1 - z k 2)
 
 variable {V z a} in
 theorem owes_eq (k : Nd) (j : I) :
@@ -94,7 +94,7 @@ was, consumes a positive amount everywhere, and gives more expected utility
 at the new dues than its plan in force. Returns and output are taken as
 given. -/
 def GainsMotion (lam' kap' : Nd → ℝ) (m : Nd) (j : I) : Prop :=
-  ∃ b, Limits (frame { V with kap := kap' } fun j => crraUtility (V.σ j)) j b ∧
+  ∃ b, Limits { frame V fun j => crraUtility (V.σ j) with κ := kap' } j b ∧
     (∀ k, ¬ Below V.tr m k → b k = a j k) ∧
     (∀ k, 0 < cN (frame V fun j => crraUtility (V.σ j)) (nums V plain z).1 (yMotion V z a lam') j b k) ∧
     uN (frame V fun j => crraUtility (V.σ j)) (V.σ j) (nums V plain z).1 (nums V plain z).2 j (a j)
@@ -103,7 +103,7 @@ def GainsMotion (lam' kap' : Nd → ℝ) (m : Nd) (j : I) : Prop :=
 /-- **The motion carries** when a decisive coalition gains, under the voting rule
 and the shares at the node. -/
 def MotionCarries (lam' kap' : Nd → ℝ) (m : Nd) : Prop :=
-  ∃ G : Finset I, VotingPower.Decisive (V.rule.weights (xN V plain z a m)) V.rule.quota G ∧
+  ∃ G : Finset I, VotingPower.Decisive ((V.rl m).weights (xN V plain z a m)) (V.rl m).quota G ∧
     ∀ i ∈ G, GainsMotion V z a lam' kap' m i
 
 variable {V z a} {lam' kap' : Nd → ℝ} {m : Nd} {j : I}
@@ -271,10 +271,10 @@ theorem last_levy_falls [Fintype (RHist P T)] (hσ : ∀ j, 1 < D.σ j) (hβ : �
 
 /-- Under votes by claims those who owe part of the levy are always decisive. -/
 theorem payers_decide {Nd : Type*} {V : VTree Nd I κ J} {z : Plan Nd}
-    {a : I → Nd → ℝ} (hr : V.rule = VotingRulesOnMenu.majorityRule) (hℓ : ∀ j, 0 < V.ℓ j)
-    {n : Nd} (hx0 : ∀ j, 0 ≤ xN V plain z a n j) (hx : ∑ j, xN V plain z a n j = 1)
+    {a : I → Nd → ℝ} {n : Nd}
+    (hr : V.rl n = VotingRulesOnMenu.majorityRule) (hℓ : ∀ j, 0 < V.lab j n) (hx0 : ∀ j, 0 ≤ xN V plain z a n j) (hx : ∑ j, xN V plain z a n j = 1)
     (hτ : 0 ≤ z n 2 ∧ z n 2 ≤ 1) :
-    ∃ G, VotingPower.Decisive (V.rule.weights (xN V plain z a n)) V.rule.quota G ∧
+    ∃ G, VotingPower.Decisive ((V.rl n).weights (xN V plain z a n)) (V.rl n).quota G ∧
       ∀ i ∈ G, 0 < bears V z a n i := by
   classical
   refine ⟨univ.filter fun i => 0 < bears V z a n i, ?_, fun i hi => (mem_filter.1 hi).2⟩
@@ -282,7 +282,7 @@ theorem payers_decide {Nd : Type*} {V : VTree Nd I κ J} {z : Plan Nd}
     unfold bears at hi
     have h2 := mul_nonneg (hx0 i) hτ.1
     have h3 := mul_nonneg (hℓ i).le (sub_nonneg.2 hτ.2)
-    have h4 : V.ℓ i * (1 - z n 2) = 0 := by linarith
+    have h4 : V.lab i n * (1 - z n 2) = 0 := by linarith
     have h5 : z n 2 = 1 := by
       rcases mul_eq_zero.1 h4 with h | h
       · exact absurd h (hℓ i).ne'

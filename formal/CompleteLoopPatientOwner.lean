@@ -156,7 +156,7 @@ theorem save_more (h : W.VoteEq c z a) (hk : ∀ n, W.kap n = 1) (hr : ∀ n, 0 
 /-- **The best plan of a household that never works has a finite value (PROVED).** Financing
 is open and curvature is above one. Otherwise carrying the same part more out of
 every node would cost a finite amount at the first node and gain without end. -/
-theorem finite_value [Nonempty S] (h : W.VoteEq c z a) (hk : ∀ n, W.kap n = 1) {j : I}
+theorem finite_value [W.Plain] [Nonempty S] (h : W.VoteEq c z a) (hk : ∀ n, W.kap n = 1) {j : I}
     (hℓ : W.ℓ j = 0) (hσ : 1 < W.σ j) :
     ∃ B, ∀ᶠ N in atTop, dsum N (fun n => (W.house c).π j n
       * cN (W.house c) (W.r c z) (W.y c z) j (a j) n ^ (1 - W.σ j)) ≤ B := by
@@ -167,7 +167,8 @@ theorem finite_value [Nonempty S] (h : W.VoteEq c z a) (hk : ∀ n, W.kap n = 1)
   have hr0 : (itree S).par r0 = none := rfl
   have ha0 := owner_carries_on h hℓ r0
   have hc0 : 0 < C r0 := h.pos j r0
-  have hy : ∀ n, W.y c z j n = 0 := fun n => by show W.ℓ j * _ = 0; rw [hℓ, zero_mul]
+  have hy : ∀ n, W.y c z j n = 0 := fun n => by
+    rw [VInf.Plain.y, hℓ, zero_mul]
   set η := C r0 / (2 * a j r0) with hη
   have hη0 : 0 < η := by rw [hη]; positivity
   set p : IHist S → ℝ := fun n => (1 + η) * a j n with hp
@@ -352,6 +353,8 @@ noncomputable def patW : VInf Bool (Fin 2) (Fin 1) (Fin 1) :=
     lam := fun n => fear (ihl n)
     kap := fun _ => 1
     pr := fun n => histProb cutP (ihl n) }
+
+instance : patW.Plain := ⟨rfl, rfl, rfl, rfl, rfl⟩
 
 theorem patW_ok : InfOK patW (97 / 100) 0 where
   lam_nonneg := fun _ => (fear_range _).1
