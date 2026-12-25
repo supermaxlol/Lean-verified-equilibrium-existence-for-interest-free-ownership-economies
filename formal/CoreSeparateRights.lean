@@ -40,6 +40,8 @@ levy is paid. Which of them does the core need in one hand?
   claimed. Its existence is **OPEN**, and so is an example for `sale_kept` in which a household with claims never sells.
 - `votes_only` is about the first date. The two owners differ in how much they work. If they were alike in everything they would
   vote alike, and who holds the votes would not matter.
+- `votes_only` and `rights_witness` compare what each owner owes of the levy at that date. They don't say who is better off over the
+  whole future.
 - The tables are given. Votes and unsold income rights are not traded, and nobody chooses them. That is **OPEN**.
 - Wear falls on claims alone, as in the core.
 
