@@ -34,6 +34,7 @@
 'CompleteLoopVoteTreeCut.ext_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopVoteTreeCut.disc_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopVoteTreeCut.safe_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopVoteTreeCut.bands_ballot' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopVoteTreeCut.limit_core_from' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopVoteTreeCut.limit_core' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopVoteTreeCut.children_sum' depends on axioms: [propext, Classical.choice, Quot.sound]

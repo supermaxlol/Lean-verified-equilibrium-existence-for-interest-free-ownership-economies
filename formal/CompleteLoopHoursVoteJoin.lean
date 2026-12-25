@@ -89,7 +89,8 @@ This file has both.
   `SplitBase` the first one never binds: capacity is at most that demand at every
   node. `hours_loop` states less, that all compute is in use and is wanted at the
   levy in force. The rest is stated by `CompleteLoopHoursVoteCut.split_votes`.
-  Without the rule and without `SplitBase` an equilibrium may fail to exist
+  Without the rule and without `SplitBase` an equilibrium in which investment is paid
+  from the rent and compute keeps its floor may fail to exist
   (`CompleteLoopHoursNoRule.no_rule_NEGATIVE`).
 - `SplitBase` asks for two things more than `SplitCore`. At the start there is no
   more compute than firms want under the heaviest levy on wages. And `Wears`

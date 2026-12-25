@@ -37,7 +37,8 @@ plans are `VInf.Alloc`; the ballots use the original `ySplit` and `yInv`.
 - PROVED `limit_core_from`, `vote_equilibrium_in_band`: the same with the constants given
   first. `Bands` says that one band for capital and one floor on capacity serve every
   tree with levies at most `lbar` and at most `k` closures in a row. They do not
-  depend on the levies, so one band serves many levy rules.
+  depend on the levies, so one band serves many levy rules. PROVED `bands_ballot`: one
+  set serves every ballot on the split inside the economy's own, too.
 - The steps, each PROVED:
   - `cut_ok`, `votes_consumption_floor`: every cut of the tree at date `T` has a
     vote equilibrium, with bounds that do not depend on `T`.
@@ -969,6 +970,15 @@ def Bands (D : VData I κ J) (lbar : ℝ) (k : ℕ) (m0 M c cT ch : ℝ) : Prop 
       ∀ z a, VoteEq V plain z a →
         (∀ n, CompleteLoopVoteTree.Inner V n → m0 ≤ z n 0 ∧ z n 0 ≤ M) →
         ∀ n, NodeBounds V lbar m0 M c ch z a n
+
+/-- **One set of constants for every ballot (PROVED).** The band for capital and the floor on
+compute serve every ballot `[lo, hi]` inside the economy's own, a single split among
+them. -/
+theorem bands_ballot [Nonempty I] {D : VData I κ J} {lbar : ℝ} (b : VoteBase D lbar) (k : ℕ) :
+    ∃ m0 M c cT ch, ∀ lo hi, D.tlo ≤ lo → lo ≤ hi → hi ≤ D.thi →
+      Bands.{u} { D with tlo := lo, thi := hi } lbar k m0 M c cT ch := by
+  obtain ⟨m0, M, c, cT, ch, h1, h2, h3, h4, h5, h⟩ := ballot_consumption_floor.{u} b k
+  exact ⟨m0, M, c, cT, ch, fun lo hi e1 e2 e3 => ⟨h1, h2, h3, h4, h5, h lo hi e1 e2 e3⟩⟩
 
 /-- **The limit at given constants (PROVED).** `limit_core` with its band and
 its levels of capacity chosen first, so that they serve every levy, closure and
@@ -2071,6 +2081,7 @@ end CompleteLoopVoteTreeCut
 #print axioms CompleteLoopVoteTreeCut.ext_cut
 #print axioms CompleteLoopVoteTreeCut.disc_sum
 #print axioms CompleteLoopVoteTreeCut.safe_plan
+#print axioms CompleteLoopVoteTreeCut.bands_ballot
 #print axioms CompleteLoopVoteTreeCut.limit_core_from
 #print axioms CompleteLoopVoteTreeCut.limit_core
 #print axioms CompleteLoopVoteTreeCut.children_sum

@@ -24,7 +24,8 @@ row, and not on how many dates the tree has.
   capital, capacity, returns, incomes, consumption net of the cost of work, and
   claims, at every node.
 - `votes_consumption_floor` (**PROVED**): existence as in `votes_on_every_tree`,
-  with these bounds for every vote equilibrium in the band.
+  with these bounds for every vote equilibrium in the band. `ballot_consumption_floor`:
+  one set of constants for every ballot inside the economy's own.
 - `reach_root` (**PROVED**): a tree of shocks has one first node, of chance one.
 - `year_bounds_witness` (**PROVED**): one set of bounds serves the yearly
   economy of `CompleteLoopVoteTreeWitness` on trees of every length.
@@ -278,6 +279,35 @@ theorem node_bounds (h : VHypT V lbar M ch ψ) (hm : 0 < m0) (hmK : m0 ≤ V.P.K
 
 end Bounds
 
+/-- **The same constants for every ballot (PROVED).** `votes_consumption_floor` with one set of
+constants for every ballot `[lo, hi]` inside the economy's own. -/
+theorem ballot_consumption_floor [Nonempty I] {D : VData I κ J} {lbar : ℝ} (b : VoteBase D lbar)
+    (k : ℕ) :
+    ∃ m0 M c cT ch, 0 < m0 ∧ m0 ≤ D.P.K0 ∧ D.P.K0 ≤ M ∧ 0 < c ∧ c ≤ cT ∧
+      ∀ (lo hi : ℝ), D.tlo ≤ lo → lo ≤ hi → hi ≤ D.thi →
+      (∀ j, 0 < D.ℓ j → 0 < yLow { D with tlo := lo, thi := hi } lbar m0 c j) ∧
+      ∀ (Nd : Type w) [Fintype Nd] [DecidableEq Nd] (V : VTree Nd I κ J),
+        V.toVData = { D with tlo := lo, thi := hi } →
+        V.cl = (fun _ => cT) → TreeOK V.tr V.lam V.kap V.pr lbar k →
+        ∑ n ∈ univ.filter (fun n => V.tr.par n = none), V.pr n ≤ 1 →
+        VHypT V lbar M ch (fun _ => m0) ∧
+        (∃ z a, VoteEq V plain z a ∧ Slopes V plain z a ∧
+          ∀ n, CompleteLoopVoteTree.Inner V n → m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧
+        ∀ z a, VoteEq V plain z a →
+          (∀ n, CompleteLoopVoteTree.Inner V n → m0 ≤ z n 0 ∧ z n 0 ≤ M) →
+          ∀ n, NodeBounds V lbar m0 M c ch z a n := by
+  obtain ⟨m0, M, cT, ch, h1, h2, h3, h4, h⟩ := votes_on_every_ballot.{w} b k
+  have hc : 0 < min cT (capTot D.P) := lt_min h4 (capTot_pos b.reg)
+  refine ⟨m0, M, min cT (capTot D.P), cT, ch, h1, h2, h3, hc, min_le_left _ _,
+    fun lo hi hlo hlh hhi => ⟨fun j hj =>
+      mul_pos hj (mul_pos (sub_pos.mpr (b.ballot hlo hlh hhi).wage_ok) (b.mreg.Y_pos hc h1)),
+    fun Nd _ _ V hV hcl t hroot => ?_⟩⟩
+  obtain ⟨hyp, hex⟩ := h lo hi hlo hlh hhi Nd V hV hcl t
+  refine ⟨hyp, hex, fun z a hv hr n => ?_⟩
+  have e : V.P = D.P := congrArg (fun d => d.P) hV
+  exact node_bounds hyp h1 (by rw [e]; exact h2) (fun _ => le_rfl) hc (by rw [e]; exact min_le_right _ _)
+    (fun n => by rw [hcl]; exact min_le_left _ _) (by rw [e]; exact b.β_lt_one) t.pr_sum hroot hv hr n
+
 /-- **Votes on every finite tree, with bounds that do not use its length
 (PROVED).** The levels are those of `votes_on_every_tree`. Every vote
 equilibrium in the band, on every tree, has the bounds of `NodeBounds` at
@@ -296,16 +326,8 @@ theorem votes_consumption_floor [Nonempty I] {D : VData I κ J} {lbar : ℝ} (b 
         ∀ z a, VoteEq V plain z a →
           (∀ n, CompleteLoopVoteTree.Inner V n → m0 ≤ z n 0 ∧ z n 0 ≤ M) →
           ∀ n, NodeBounds V lbar m0 M c ch z a n := by
-  obtain ⟨m0, M, cT, ch, h1, h2, h3, h4, h⟩ := votes_on_every_tree.{w} b k
-  have hc : 0 < min cT (capTot D.P) := lt_min h4 (capTot_pos b.reg)
-  refine ⟨m0, M, min cT (capTot D.P), cT, ch, h1, h2, h3, hc, min_le_left _ _, fun j hj =>
-    mul_pos hj (mul_pos (sub_pos.mpr b.wage_ok) (b.mreg.Y_pos hc h1)),
-    fun Nd _ _ V hV hcl t hroot => ?_⟩
-  obtain ⟨hyp, hex⟩ := h Nd V hV hcl t
-  refine ⟨hyp, hex, fun z a hv hr n => ?_⟩
-  subst hV
-  exact node_bounds hyp h1 h2 (fun _ => le_rfl) hc (min_le_right _ _)
-    (fun n => by rw [hcl]; exact min_le_left _ _) b.β_lt_one t.pr_sum hroot hv hr n
+  obtain ⟨m0, M, c, cT, ch, h1, h2, h3, h4, h5, h⟩ := ballot_consumption_floor.{w} b k
+  exact ⟨m0, M, c, cT, ch, h1, h2, h3, h4, h5, h D.tlo D.thi le_rfl b.tlo_le le_rfl⟩
 
 /-! ## Trees of shocks -/
 
@@ -400,6 +422,7 @@ end CompleteLoopVoteTreeBounds
 #print axioms CompleteLoopVoteTreeBounds.nums_plain
 #print axioms CompleteLoopVoteTreeBounds.return_ge
 #print axioms CompleteLoopVoteTreeBounds.node_bounds
+#print axioms CompleteLoopVoteTreeBounds.ballot_consumption_floor
 #print axioms CompleteLoopVoteTreeBounds.votes_consumption_floor
 #print axioms CompleteLoopVoteTreeBounds.reach_root
 #print axioms CompleteLoopVoteTreeBounds.year_ok

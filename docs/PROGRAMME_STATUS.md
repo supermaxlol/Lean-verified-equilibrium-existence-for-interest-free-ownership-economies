@@ -2,7 +2,7 @@
 
 As of 24 December 2026. Release v2.36 (stages up to 2040 and the complete core) has
 1,995 Lean modules and 21,469 audited declarations. The main branch is ahead of it, with
-2,024 modules and 21,806 audited declarations in the retained manifest. Capstones
+2,024 modules and 21,811 audited declarations in the retained manifest. Capstones
 remain PARTIAL and residual counts remain 0 closed-conditional, 2 NEGATIVE-bounded,
 10 PARTIAL survivors. Every audited declaration uses only the
 three standard axioms. The summary directly below was first written for v2.30 and is
@@ -27,13 +27,15 @@ Added on the main branch since v2.36:
   impatient enough (`CompleteLoopHoursVoteJoin.hours_loop`, `owner_loop`).
 - The long-run share of households that work, for a certain future only
   (`CompleteLoopLongShareWorkers`). With real risk it is **OPEN**.
-- One outcome or many (`CompleteLoopOutcomes`): any split can be in force when neither side carries the
-  vote, whatever people differ in. When compute is short, one path of compute gives one outcome, if
-  households start in proportion and financing never closes. **OPEN**: two answers in the vote on new
-  compute, one outcome when people differ with the split fixed, and nodes where financing closes.
+- One outcome or many (`CompleteLoopOutcomes`): when neither side carries the vote, one economy has an
+  equilibrium for every split of the levy between claims and wages, though people differ. When compute
+  is short, one path of compute gives one outcome, if households start in proportion and financing
+  never closes. **OPEN**: two answers in the vote on new compute, one outcome when people differ with
+  the split fixed, and nodes where financing closes.
 - The rule on idle compute can't be dropped (`CompleteLoopHoursNoRule.no_rule_NEGATIVE`): one economy
-  has an equilibrium with the rule and none without it. Whether that can happen at yearly numbers
-  is **OPEN**.
+  has an equilibrium with the rule. Without it there is none in which investment is paid from the rent
+  and compute keeps its floor, and none at all when there is no floor. Whether that can happen at
+  yearly numbers is **OPEN**.
 - The older parts: 25 files beside the older capstones and Stages 1785 to 2040, each with a note
   `docs/stages/OLDER_*.md`. `CoreJointTuple`, `CoreMargins`, `CoreFirms` and `CoreAtTheEdges` read the
   older capstones' objects from the core. The rest answer gaps of single stages, by proof or by
