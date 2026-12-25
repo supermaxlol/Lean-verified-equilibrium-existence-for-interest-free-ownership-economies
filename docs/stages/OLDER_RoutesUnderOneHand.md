@@ -40,7 +40,9 @@ and the governance of Stage 1839. Only sets of gates and their controller are ne
 - A network is a map of rules. That a real network looks like it is a matter of
   evidence.
 
-## Older gaps this answers
+## Older gaps this bears on
+
+Some are settled here and some only in part. `docs/OLDER_GAPS.csv` says which, row by row.
 
 - 1830: the list of required gates.
 - 1831: the independence of alternative routes.

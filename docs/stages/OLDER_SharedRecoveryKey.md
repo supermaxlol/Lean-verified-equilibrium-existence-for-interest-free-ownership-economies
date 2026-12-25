@@ -33,7 +33,9 @@ the library shares a secret, so the two facts are proved here.
 - What `k` should be and who is trusted are choices of the holder.
 - The polynomial has to be drawn evenly and in secret. That is practice, not proved here.
 
-## Older gaps this answers
+## Older gaps this bears on
+
+Some are settled here and some only in part. `docs/OLDER_GAPS.csv` says which, row by row.
 
 - 1918: sharing out the recovery key and honest guardians.
 

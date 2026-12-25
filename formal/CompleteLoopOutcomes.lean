@@ -15,49 +15,76 @@ with one needs plenty of compute. Here people differ, and compute may be short.
 
 ## Many, when people differ
 
-- PROVED `split_kept`: when neither those who hold less of the claims than of the labour,
-  nor those who hold more, carry the vote at any node, the split of the levy in force
-  stays, and it could be any split on the ballot.
-- PROVED `unanimity_many`: when everybody has to agree, there is an outcome for every split
-  on the ballot, however people differ in labour, claims, patience and curvature.
+- PROVED `split_kept`: take an outcome with the split of the levy held at `τ`. When neither
+  those who hold less of the claims than of the labour, nor those who hold more, carry
+  the vote at any node, the same plans are an outcome when every split on the ballot may
+  be proposed.
+- PROVED `held_outcomes`: one band for capital and one floor on compute serve every split
+  held on the ballot. So the splits below are outcomes of one economy.
+- PROVED `unanimity_many`: when no group short of everybody can carry a change, one economy
+  has an outcome for every split on the ballot. Households may differ in labour, claims,
+  patience and curvature, within `VoteBase` and the condition `hj` below.
 - PROVED `even_vote_many`: the same when neither those who work nor the owners who never
   work carry the vote on their own. Those who work are of one kind and of any sizes,
-  and the owners may differ in any way.
+  and the owners may differ, within the same conditions.
 - PROVED `even_witness`: two workers who start with nothing and two owners who never work,
   one vote each, more than half to carry a change. Yearly numbers, real shocks,
   closures. For every part of the levy from none to all there is an outcome in which
-  the owners pay that part at every node.
+  that part falls on claims, and the rest on wages, at every node.
 
-So the economy does not settle who pays. When the two sides are even in votes, each of
-these splits lasts once it is there.
+A split shares the levy between claims and wages, not between persons. Workers who save
+hold claims later and bear part of what falls on claims. In these economies nothing
+settles the split: each one on the ballot lasts once it is there.
 
 ## NEGATIVE
 
-- `split_moves_NEGATIVE`: at a node with a levy, if a decisive group would owe less under
-  another split on the ballot, the split in force is not an outcome. So the choice is
-  open only while no side carries the vote.
+- `split_moves_NEGATIVE`: at a node with a levy, if every member of some decisive group
+  would owe less under another split on the ballot, the plans are not an outcome. So
+  `split_kept` fails when a side that is decisive has something to gain. It does not say
+  where the split goes, and it says nothing when the split is already where the
+  decisive side wants it.
 
 ## One, when compute is short
 
-- PROVED `same_compute_same_outcome`: households are in proportion, of any sizes, shocks
-  are real and financing is open. Compute may be short, may wear out and may be
-  built. Two outcomes in a band with the same split and the same path of compute have
-  the same claims, capital and consumption at every node. So with the split fixed
-  two outcomes can differ only through how much compute is voted for.
+- PROVED `same_compute_same_outcome`: households are in proportion, of any sizes, and
+  financing is open at every node. Compute may be short, may wear out and may be
+  built, and shocks may be real. Take two outcomes with the same floor on compute, in the
+  same band, that keep the accounts of the loop at every node (`Banded`). Let them have the
+  same split and the same compute at every node. Then they have the same claims, capital
+  and consumption at every node.
+  Technology has to meet two conditions. Output for each unit of capital falls by at
+  least a part `e` of the rise in capital (`Falls`), and `(α + γ - t) e > γ` for the
+  largest part `t` of output that the levy can take from claims. The core's technology has
+  `e = 1 - α / (1 - γ)`.
+  The voted share of investment is not claimed to be the same. Two shares can build the
+  same compute when there is nothing to choose between.
 - PROVED `short_witness`: yearly numbers, two households of different sizes, a levy that is
-  1% or 2% of output by chance, and compute that is short at the start.
-- `CompleteLoopOneOutcome.many_witness` shows why the split has to be the same: with the
-  same compute and other splits the claims differ.
+  1% or 2% of output by chance, the split fixed at one half, financing always open, and
+  compute that is short at the start.
+- `CompleteLoopOneOutcome.many_witness` shows that the split has to be the same. Its compute is
+  plentiful: with the same compute and other splits the claims differ.
 
 ## The steps for short compute, each PROVED
 
 - `return_falls`: the rent of short compute is paid to claims, so the return is more than
-  output at the margin. It still falls when capital rises, by a named amount, when
-  `(α + γ - t) e > γ`. `fixedL_falls` gives `e = 1 - α / (1 - γ)` for the core's technology.
-- `euler_tree`: what a unit of saving is worth on the tree, with real risk.
-- `even_floor`: one floor on consumption for all nodes, however unlikely a node is.
+  output at the margin. At the same compute, levy, split and investment it still falls
+  when capital rises, by a named amount, when `(α + γ - t) e > γ`.
+- `euler_tree`: what a unit of saving is worth on the tree, for a household that carries
+  claims while financing is open.
+- `even_floor`: one floor on consumption for all nodes, however unlikely a node is. It is for
+  a household whose pay has a floor above zero at every node, so not for an owner who
+  never works.
 - `never_apart`: two paths that part once keep parting, by a fixed factor, along some
-  history. The floor and the top of consumption forbid it.
+  history. A top on one path's consumption and a floor on the other's forbid it.
+
+## Conditions
+
+- All of it is for economies that meet `VoteBase`, on a tree that meets `InfOK`. `hj` asks a
+  household that never works to be impatient enough: `β (1 - δ) ^ (1 - σ) < 1`. It must start
+  with some claims.
+- The two theorems on many outcomes ask that no side carries the vote. A rule under which
+  not even everybody can carry a change meets that too, and then says little. In
+  `even_witness` three votes of four carry a change.
 
 ## Limits
 
@@ -68,11 +95,10 @@ these splits lasts once it is there.
   move it, is **OPEN**.
 - `same_compute_same_outcome` needs financing open at every node. After a failed repair a
   household may want to save more than it can, and this proof does not cover that.
-- It is about outcomes whose capital and capacity stay in a band above zero. The existence
-  theorem gives one.
+- It compares outcomes inside one band. The existence theorem gives an outcome in a band. It
+  does not say that every outcome is in one.
 - In `even_vote_many` those who work are of one patience and one curvature, with first
   claims in proportion to their labour.
-- The floor on capacity may differ from split to split.
 -/
 
 namespace CompleteLoopOutcomes
@@ -159,16 +185,25 @@ theorem split_kept (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) {τ : ℝ
     have h1 : xN (W.full c) plain z a n i ≤ W.ℓ i := not_lt.1 fun h => hi (mem_filter.2 ⟨mem_univ _, h⟩)
     exact mul_nonpos_of_nonpos_of_nonneg (by linarith) (by linarith)
 
-/-- An outcome with the split held at `τ`, with its band. -/
-theorem held_outcome [DecidableEq S] [Nonempty S] [Nonempty I] (b : VoteBase W.toVData lbar)
-    (ho : InfOK W lbar k) (hj : ∀ j, 0 < W.ℓ j ∨ W.P.β j * (1 - W.P.δ) ^ (1 - W.σ j) < 1) {τ : ℝ}
-    (hτ : τ ∈ Set.Icc W.tlo W.thi) :
-    ∃ (c : ℝ) (z : Plan (IHist S)) (a : I → IHist S → ℝ), 0 < c ∧ (hold1 W τ).VoteEq c z a ∧
-      (∀ n, 0 < kN (W.full c) plain z n) ∧ ∀ n, 0 < cap (W.full c) z n := by
-  obtain ⟨m0, M, c, ch, z, a, h1, h2, hv, h3, h4, -, -⟩ :=
-    vote_equilibrium_no_last_date (W := hold1 W τ) (hold1_base b hτ)
+/-- **One band and one floor for every split held (PROVED).** One economy, floor on compute
+included, has for every split `τ` on the ballot an outcome with the split held at `τ`.
+Capital and compute carried out stay in the same band for all of them. -/
+theorem held_outcomes [DecidableEq S] [Nonempty S] [Nonempty I] (b : VoteBase W.toVData lbar)
+    (ho : InfOK W lbar k) (hj : ∀ j, 0 < W.ℓ j ∨ W.P.β j * (1 - W.P.δ) ^ (1 - W.σ j) < 1) :
+    ∃ m0 M c ch : ℝ, 0 < m0 ∧ 0 < c ∧ ∀ τ ∈ Set.Icc W.tlo W.thi,
+      ∃ (z : Plan (IHist S)) (a : I → IHist S → ℝ), (hold1 W τ).VoteEq c z a ∧
+        (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧ (∀ n, c ≤ z n 1 ∧ z n 1 ≤ ch) ∧
+        (∀ n, 0 < kN (W.full c) plain z n) ∧ ∀ n, 0 < cap (W.full c) z n := by
+  obtain ⟨m0, M, c0, c, ch, B⟩ := bands_ballot.{u} b k
+  have B0 := B W.tlo W.thi le_rfl b.tlo_le le_rfl
+  have h1 : 0 < m0 := B0.1
+  have h2 : 0 < c := B0.2.2.2.1.trans_le B0.2.2.2.2.1
+  refine ⟨m0, M, c, ch, h1, h2, fun τ hτ => ?_⟩
+  obtain ⟨z, a, hv, h3, h4, -, -⟩ :=
+    vote_equilibrium_in_band (W := hold1 W τ) (hold1_base b hτ)
       ⟨ho.lam_nonneg, ho.lam_le, ho.open_or, ho.rows, ho.pr_pos, ho.pr_root, ho.pr_sum⟩ hj
-  refine ⟨c, z, a, h2, hv, fun n => ?_, fun n => ?_⟩
+      (B τ τ hτ.1 le_rfl hτ.2)
+  refine ⟨z, a, hv, h3, h4, fun n => ?_, fun n => ?_⟩
   · unfold kN
     rcases (W.full c).tr.par n with _ | p
     · exact b.reg.K0_pos
@@ -183,16 +218,20 @@ theorem held_outcome [DecidableEq S] [Nonempty S] [Nonempty I] (b : VoteBase W.t
 every split on the ballot a vote equilibrium with that split at every node.
 Households may differ in labour, claims, patience and curvature. Somebody always
 holds as much of the claims as of the labour, or more, and somebody as little or
-less, so nobody can move the split. -/
+less, so nobody can move the split. One band and one floor on compute serve every
+split. -/
 theorem unanimity_many [DecidableEq S] [Nonempty S] [Nonempty I] (b : VoteBase W.toVData lbar)
     (ho : InfOK W lbar k) (hj : ∀ j, 0 < W.ℓ j ∨ W.P.β j * (1 - W.P.δ) ^ (1 - W.σ j) < 1)
-    (hU : ∀ x (L : Finset I), L ≠ univ → ¬ VotingPower.Decisive (W.rule.weights x) W.rule.quota L)
-    {τ : ℝ} (hτ : τ ∈ Set.Icc W.tlo W.thi) :
-    ∃ (c : ℝ) (z : Plan (IHist S)) (a : I → IHist S → ℝ), 0 < c ∧ W.VoteEq c z a ∧ ∀ n, z n 2 = τ := by
-  obtain ⟨c, z, a, h2, hv, hK, hC⟩ := held_outcome b ho hj hτ
+    (hU : ∀ x (L : Finset I), L ≠ univ → ¬ VotingPower.Decisive (W.rule.weights x) W.rule.quota L) :
+    ∃ m0 M c ch : ℝ, 0 < m0 ∧ 0 < c ∧ ∀ τ ∈ Set.Icc W.tlo W.thi,
+      ∃ (z : Plan (IHist S)) (a : I → IHist S → ℝ), W.VoteEq c z a ∧ (∀ n, z n 2 = τ) ∧
+        (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧ ∀ n, c ≤ z n 1 ∧ z n 1 ≤ ch := by
+  obtain ⟨m0, M, c, ch, h1, h2, hall⟩ := held_outcomes b ho hj
+  refine ⟨m0, M, c, ch, h1, h2, fun τ hτ => ?_⟩
+  obtain ⟨z, a, hv, hB, hB', hK, hC⟩ := hall τ hτ
   have hsum := fun n => (shares_sum b (z := z) hv.limits hv.clear hK n).1
-  refine ⟨c, z, a, h2, split_kept b ho hτ hv hK hC (fun n => hU _ _ fun h => ?_)
-    fun n => hU _ _ fun h => ?_⟩
+  have key := split_kept b ho hτ hv hK hC (fun n => hU _ _ fun h => ?_) fun n => hU _ _ fun h => ?_
+  · exact ⟨z, a, key.1, key.2, hB, hB'⟩
   · have h1 : ∑ j, xN (W.full c) plain z a n j < ∑ j, W.ℓ j :=
       sum_lt_sum_of_nonempty univ_nonempty fun j _ => by
         have h2 := mem_univ j
@@ -210,17 +249,21 @@ theorem unanimity_many [DecidableEq S] [Nonempty S] [Nonempty I] (b : VoteBase W
 outcome (PROVED).** The households that work are of one kind, of any sizes, with first
 claims in proportion to their labour. The owners who never work may differ in any
 way. Neither group is decisive on its own. Then for every split on the ballot there
-is a vote equilibrium with that split at every node. Who pays the levy, workers or
-owners, is then settled by nothing in the economy. -/
+is a vote equilibrium with that split at every node, with one band and one floor on
+compute for all of them. How much of the levy falls on claims and how much on wages is
+then not settled by the economy. -/
 theorem even_vote_many [DecidableEq S] [Nonempty S] [Nonempty I] (b : VoteBase W.toVData lbar)
     (ho : InfOK W lbar k) (hj : ∀ j, 0 < W.ℓ j ∨ W.P.β j * (1 - W.P.δ) ^ (1 - W.σ j) < 1)
     (hkind : ∀ i j, 0 < W.ℓ i → 0 < W.ℓ j →
       W.P.β i = W.P.β j ∧ W.σ i = W.σ j ∧ W.x0 i * W.ℓ j = W.x0 j * W.ℓ i)
     (hw : ∀ x, ¬ VotingPower.Decisive (W.rule.weights x) W.rule.quota (univ.filter fun j => 0 < W.ℓ j))
-    (hn : ∀ x, ¬ VotingPower.Decisive (W.rule.weights x) W.rule.quota (univ.filter fun j => W.ℓ j = 0))
-    {τ : ℝ} (hτ : τ ∈ Set.Icc W.tlo W.thi) :
-    ∃ (c : ℝ) (z : Plan (IHist S)) (a : I → IHist S → ℝ), 0 < c ∧ W.VoteEq c z a ∧ ∀ n, z n 2 = τ := by
-  obtain ⟨c, z, a, h2, hv, hK, hC⟩ := held_outcome b ho hj hτ
+    (hn : ∀ x, ¬ VotingPower.Decisive (W.rule.weights x) W.rule.quota (univ.filter fun j => W.ℓ j = 0)) :
+    ∃ m0 M c ch : ℝ, 0 < m0 ∧ 0 < c ∧ ∀ τ ∈ Set.Icc W.tlo W.thi,
+      ∃ (z : Plan (IHist S)) (a : I → IHist S → ℝ), W.VoteEq c z a ∧ (∀ n, z n 2 = τ) ∧
+        (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧ ∀ n, c ≤ z n 1 ∧ z n 1 ≤ ch := by
+  obtain ⟨m0, M, c, ch, h1, h2, hall⟩ := held_outcomes b ho hj
+  refine ⟨m0, M, c, ch, h1, h2, fun τ hτ => ?_⟩
+  obtain ⟨z, a, hv, hB, hB', hK, hC⟩ := hall τ hτ
   have b1 := hold1_base b hτ
   have ho1 : InfOK (hold1 W τ) lbar k :=
     ⟨ho.lam_nonneg, ho.lam_le, ho.open_or, ho.rows, ho.pr_pos, ho.pr_root, ho.pr_sum⟩
@@ -248,8 +291,9 @@ theorem even_vote_many [DecidableEq S] [Nonempty S] [Nonempty I] (b : VoteBase W
     rwa [← mul_sum, ← sum_mul, (hsh n).1, b.ℓ_sum, mul_one, one_mul] at h3
   have hw0 : ∀ n i, 0 ≤ W.rule.weights (xN (W.full c) plain z a n) i := fun n =>
     W.rule.weights_nonneg _ (hsh n).2
-  refine ⟨c, z, a, h2, split_kept b ho hτ hv hK hC (fun n h => hw (xN (W.full c) plain z a n) ?_)
-    fun n h => hn (xN (W.full c) plain z a n) ?_⟩
+  have key := split_kept b ho hτ hv hK hC (fun n h => hw (xN (W.full c) plain z a n) ?_)
+    fun n h => hn (xN (W.full c) plain z a n) ?_
+  · exact ⟨z, a, key.1, key.2, hB, hB'⟩
   · refine VotingPower.decisive_mono (hw0 n) (fun j hj' => ?_) h
     exact mem_filter.2 ⟨mem_univ _, ((hsh n).2 j).trans_lt (mem_filter.1 hj').2⟩
   · refine VotingPower.decisive_mono (hw0 n) (fun j hj' => ?_) h
@@ -258,9 +302,8 @@ theorem even_vote_many [DecidableEq S] [Nonempty S] [Nonempty I] (b : VoteBase W
 
 /-- **NEGATIVE: a group that carries the vote and gains leaves no such choice (PROVED).** Take a
 node with a levy, and another split on the ballot. If a decisive group would each owe
-less under it, the split in force is not an outcome. So the two conditions of
-`split_kept` cannot be dropped: whoever is decisive takes the split to the end of
-the ballot that suits it. -/
+less under it, the plans are not an outcome. So `split_kept` fails when a decisive side
+has something to gain. Where the split goes from there is not said. -/
 theorem split_moves_NEGATIVE (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) {c : ℝ}
     {z : Plan (IHist S)} {a : I → IHist S → ℝ} {n : IHist S} (hK : 0 < kN (W.full c) plain z n)
     (hC : 0 < cap (W.full c) z n) (hlam : 0 < W.lam n) {τ : ℝ} (hτ : τ ∈ Set.Icc W.tlo W.thi)
@@ -334,7 +377,7 @@ end Many
 
 section Floor
 
-/-- With discounting, the chances after a node add up to at most what the node itself
+/-- With `β < 1`, the chances after a node add up to at most what the node itself
 weighs, over `1 - β`. -/
 theorem subsum_sharp {kap p : IHist S → ℝ} {q β : ℝ}
     (H : CompleteLoopTreeRangeInfinite.IChance kap p q) (hβ1 : β < 1) (n : IHist S) (N : ℕ) :
@@ -919,14 +962,15 @@ theorem part_of_total [Nonempty S] (b : VoteBase W.toVData lbar) (ho : InfOK W l
   field_simp
 
 /-- **One path of compute, one outcome, also when compute is short (PROVED).** Households are
-in proportion, of any sizes. Financing is open at every node, and shocks are real.
+in proportion, of any sizes. Financing is open at every node. Shocks may be real.
 Compute may be short at some nodes or at all of them, may wear out, and may be
 built. Output for each unit of capital falls by at least `e` of the rise in capital,
 and `(α + γ - t) e > γ` for capital's largest part `t` of the levy, so that a
-return with the rent in it still falls. Take two outcomes that stay in a band, with
-the same split and the same compute at every node. Then they have the same claims,
-the same capital and the same consumption at every node. So two outcomes with the
-same split can differ only through how much compute is voted for. -/
+return with the rent in it still falls. Take two outcomes with one floor on compute that
+stay in one band and keep the accounts of the loop, with the same split and the same
+compute at every node. Then they have the same claims,
+the same capital and the same consumption at every node. The voted share of investment
+is left out: two shares can build the same compute. -/
 theorem same_compute_same_outcome [Nonempty S] [Nonempty I] (b : VoteBase W.toVData lbar)
     (ho : InfOK W lbar k) (hk : ∀ n, W.kap n = 1) (hA : InProportion W.toVData) {e : ℝ}
     (he0 : 0 ≤ e) (he : Falls W.prod e) (hbig : W.prod.γ < (W.prod.α + W.prod.γ - W.thi * lbar) * e)
@@ -1236,10 +1280,12 @@ theorem evenW_ok : InfOK evenW (1 / 50) 1 := by
 /-- **Witness: workers or owners, any split of the levy (PROVED).** Two workers who start with
 nothing, and two owners who never work and differ in patience, with one vote each.
 Shocks are real, financing closes after a cut, and compute wears out. For every part
-`τ` of the levy from none to all there is a vote equilibrium in which the owners pay
-that part at every node. -/
-theorem even_witness : ∀ τ ∈ Set.Icc (0 : ℝ) 1, ∃ (c : ℝ) (z : Plan (IHist Bool))
-    (a : Fin 4 → IHist Bool → ℝ), 0 < c ∧ evenW.VoteEq c z a ∧ ∀ n, z n 2 = τ := fun τ hτ => by
+`τ` of the levy from none to all there is a vote equilibrium in which that part falls on
+claims at every node. It is one economy: the floor on compute and the band are the same
+for every `τ`. The workers, owners, shocks and levy are those of `evenD` and `evenW`. -/
+theorem even_witness : ∃ m0 M c ch : ℝ, 0 < m0 ∧ 0 < c ∧ ∀ τ ∈ Set.Icc (0 : ℝ) 1,
+    ∃ (z : Plan (IHist Bool)) (a : Fin 4 → IHist Bool → ℝ), evenW.VoteEq c z a ∧ (∀ n, z n 2 = τ) ∧
+      (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧ ∀ n, c ≤ z n 1 ∧ z n 1 ≤ ch := by
   have h2 : ∀ L : Finset (Fin 4), L.card ≤ 2 → ∀ x : Fin 4 → ℝ,
       ¬ VotingPower.Decisive (evenW.rule.weights x) evenW.rule.quota L := fun L hL x hd => by
     have h1 : 1 / 2 * ∑ _j : Fin 4, (1 : ℝ) < ∑ _j ∈ L, (1 : ℝ) := hd
@@ -1254,7 +1300,7 @@ theorem even_witness : ∀ τ ∈ Set.Icc (0 : ℝ) 1, ∃ (c : ℝ) (z : Plan (
     have h1 : (![1 / 2, 1 / 2, 0, 0] : Fin 4 → ℝ) j = 0 := hj
     fin_cases j <;> simp at h1 ⊢
   refine even_vote_many (W := evenW) evenD_base evenW_ok even_means (fun i j hi hj => ?_)
-    (fun x => h2 _ ?_ x) (fun x => h2 _ ?_ x) hτ
+    (fun x => h2 _ ?_ x) (fun x => h2 _ ?_ x)
   · rcases hw i hi with rfl | rfl <;> rcases hw j hj with rfl | rfl <;>
       refine ⟨?_, rfl, ?_⟩ <;> simp [evenW, onTree, evenD, fourD, fourP]
   · refine (card_le_card (t := {0, 1}) fun j hj => ?_).trans (by decide)
@@ -1303,8 +1349,8 @@ theorem sizesW_ok : InfOK sizesW (1 / 50) 0 where
     rw [Fintype.sum_bool, pow_succ]; ring
 
 /-- **Witness: short compute, real shocks, households of different sizes (PROVED).** Yearly
-numbers. Compute is short at the start: it earns a rent. There is an outcome in a
-band. Every other outcome in that band with the same path of compute has the same
+numbers, the split fixed at one half and financing always open (`sizesW`). Compute is
+short at the start: it earns a rent. There is an outcome in a band. Every other outcome in that band with the same path of compute has the same
 claims, capital and consumption at every node. -/
 theorem short_witness : ∃ (c m1 M c1 : ℝ) (z : Plan (IHist Bool)) (a : Fin 2 → IHist Bool → ℝ),
     0 < c ∧ 0 < m1 ∧ 0 < c1 ∧ Banded sizesW c m1 M c1 z a ∧
@@ -1369,7 +1415,7 @@ end CompleteLoopOutcomes
 
 #print axioms CompleteLoopOutcomes.shares_sum
 #print axioms CompleteLoopOutcomes.split_kept
-#print axioms CompleteLoopOutcomes.held_outcome
+#print axioms CompleteLoopOutcomes.held_outcomes
 #print axioms CompleteLoopOutcomes.unanimity_many
 #print axioms CompleteLoopOutcomes.even_vote_many
 #print axioms CompleteLoopOutcomes.split_moves_NEGATIVE

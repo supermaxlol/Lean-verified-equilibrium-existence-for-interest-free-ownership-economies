@@ -26,10 +26,12 @@ the voting economy under a levy rule `f` on the tree of all shock histories is
   chances positive at every history that add up, there is a vote equilibrium
   with no last date (`VInf.VoteEq`) in which the chain holds at every node
   (with the goods balance and every use of output named, `NodeChain`) and the
-  settlement holds between each node and the next (`VoteSplit`). Capital stays
-  in `[m0, M]` and capacity carried out in `[cT, ch]`.
-- PROVED `complete_hours`: with chosen hours the labour market clears at every
-  node and each household's hours are its best choice.
+  settlement holds between each node and the next (`VoteSplit`). Capital carried
+  out stays in `[m0, M]` and capacity carried out in `[cT, ch]`. The conditions
+  on people, technology and the voting rule are those of `VoteBase`.
+- PROVED `complete_hours`: take a complete equilibrium of the economy with chosen
+  hours (`hoursD`). Then the labour market clears at every node and each
+  household's hours are its best choice.
 - Instances, each a few lines:
   - `tight_no_last_date`: the tight rule (closures at most once in a row,
     `raise_row_inf`), with the institution's stock one administration while
@@ -46,19 +48,34 @@ the voting economy under a levy rule `f` on the tree of all shock histories is
 - PROVED `risk_witness`: the yearly economy with chosen hours, votes by
   claims, the tight rule and a cut with chance `1/4` after every history; the
   history that starts with a cut is a closed node.
-- PROVED `owner_risk_witness`: the same with one household that owns all claims
-  at the start and never works.
+- PROVED `owner_risk_witness`: a yearly economy with the same shocks and rules, in
+  which one household owns all claims at the start and never works. Curvature is
+  `3/2` there.
 - NEGATIVE `no_means_inf_NEGATIVE`: a household with neither labour nor claims
   leaves no vote equilibrium with no last date.
 
 ## What the one theorem says, and what it does not
 
-It says: for any levy rule within the two limits (levies at most `lbar` of
-output, closures at most `k` in a row), with every shock possible after every
-history, households choose plans against the risk, claims add up, no ballot on
-the split or on investment is beaten, the chain and the settlement hold at
+It says: under `VoteBase`, for any levy rule within the two limits (levies at most
+`lbar` of output, closures at most `k` in a row), with every shock possible after
+every history, households choose plans against the risk, claims add up, no ballot
+on the split or on investment is beaten, the chain and the settlement hold at
 every node with every use of output named, and capital and capacity stay in
 bands. With chosen hours the labour market clears too.
+
+Each ballot changes one node only: its split, or its investment share. A voter
+takes the returns at later nodes as given, and what others carry. A change of
+investment moves incomes at that node and at the next ones, and nothing after
+them is counted.
+
+`complete_no_last_date` takes the cost of work as given (`VData.work`). `VoteBase.work_sum`
+asks that the costs of all households add up to the output that is left after
+capital, compute and labour's net pay. So the goods balance names that part as the
+cost of work, and by itself the condition does not show that it is the real cost.
+With chosen hours that is proved: the cost is what the hours that each household
+chooses cost it (`CompleteLoopVoteTreeRange.hours_work`). With fixed hours it is
+zero (`CompleteLoopVoteTreeChain.fixed_hours_shares`). Both witnesses have chosen
+hours.
 
 It does not say: that the levy rule itself is chosen by vote (that is
 `CompleteLoopAmendForever.voters_guard_the_limit` and
@@ -78,6 +95,10 @@ trees it is in `CompleteLoopHoursVoteTight.split_votes_tight`.
 
 ## Limits
 
+- Every household has some labour or some claims at the start (`VoteBase.able`).
+- A plan is best in the sense of catching up: no other plan is ahead by a fixed
+  amount at all late dates.
+- The floor `cT` on capacity carried out is part of the economy, not voted.
 - A household that never works needs `β (1 - δ) ^ (1 - σ) < 1` (`hj`), so that
   living off its claims at the worst return is worth a finite amount. This
   can't be dropped (`CompleteLoopPatientOwner.patient_owner_NEGATIVE`).
@@ -158,12 +179,15 @@ structure Complete [Fintype St] (e : St → Disturbance) (x0 : InstitutionalStat
 
 /-- **The complete loop with no last date, for any levy rule (PROVED).** Take a
 levy rule whose levies cost at most `lbar` of output and whose closures come at
-most `k` in a row, chances that are positive at every history and add up, and
-households that each have some labour, or never work and have
-`β (1 - δ) ^ (1 - σ) < 1`. Then there is a vote equilibrium with no
-last date in which the chain holds at every node, output is used up by named
-uses at every node, and the settlement holds between each node and the next.
-Capital stays in `[m0, M]` and capacity in `[cT, ch]`. -/
+most `k` in a row, chances that are positive at every history and add up, the
+conditions of `VoteBase`, and households that each have some labour, or never work
+and have some claims at the start and `β (1 - δ) ^ (1 - σ) < 1`. Then there is a
+vote equilibrium with no last date in which the chain holds at every node, output
+is used up by named uses at every node, and the settlement holds between each node
+and the next. The cost of work is one of those uses. It is given, with the sum
+that `VoteBase.work_sum` asks for. Each ballot changes one node's split or one
+node's investment, at given later returns. Capital carried out stays in `[m0, M]`
+and capacity carried out in `[cT, ch]`. -/
 theorem complete_no_last_date [Fintype St] [DecidableEq St] [Nonempty St] [Nonempty I]
     (b : VoteBase D lbar) (hj : ∀ j, 0 < D.ℓ j ∨ D.P.β j * (1 - D.P.δ) ^ (1 - D.σ j) < 1)
     (hu : 0 ≤ u) (hx0 : InstitutionalViability x0)
@@ -201,7 +225,9 @@ theorem complete_no_last_date [Fintype St] [DecidableEq St] [Nonempty St] [Nonem
 
 /-! ## Chosen hours -/
 
-/-- **With chosen hours, the labour market clears at every node (PROVED).** -/
+/-- **With chosen hours, the labour market clears at every node (PROVED).** The
+complete equilibrium of the economy with chosen hours is given here.
+`complete_no_last_date` gives one. -/
 theorem complete_hours [Fintype St] [Nonempty I] [DecidableEq J] {G : CompleteLoopHours.HEcon I κ J}
     {x : I → ℝ} {dc bc tlo thi : ℝ} {r : VotingRulesOnMenu.VotingRule I}
     (h : CompleteLoopVoteTreeHours.HoursBase G x dc bc tlo thi r lbar) {c : ℝ}
@@ -401,8 +427,8 @@ theorem risk_witness : ∃ (m0 M cT ch : ℝ) (z : Plan (IHist Bool)) (a : Fin 2
 
 open CompleteLoopVoteTreeOwners in
 /-- **Witness: an owner who never works, with real risk (PROVED).** The same
-economy, but the second household owns all claims at the start and has no
-labour. It consumes at every history, although the first household alone earns
+shocks and rules, with curvature `3/2`. The second household owns all claims at the
+start and has no labour. It consumes at every history, although the first household alone earns
 wages and a cut may come at any date. -/
 theorem owner_risk_witness : ∃ (m0 M cT ch : ℝ) (z : Plan (IHist Bool))
     (a : Fin 2 → IHist Bool → ℝ), 0 < m0 ∧ 0 < cT ∧

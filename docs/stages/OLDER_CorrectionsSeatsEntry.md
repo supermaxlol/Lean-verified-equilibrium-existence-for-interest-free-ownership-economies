@@ -35,7 +35,9 @@ given. Stage 2026 counts providers and has no costs of entry or of switching.
   are facts and are not decided here.
 - Which way of turning votes into seats is fair is a judgement.
 
-## Older gaps this answers
+## Older gaps this bears on
+
+Some are settled here and some only in part. `docs/OLDER_GAPS.csv` says which, row by row.
 
 - 1838: who may correct, and other entries.
 - 1873: members' weights from votes.

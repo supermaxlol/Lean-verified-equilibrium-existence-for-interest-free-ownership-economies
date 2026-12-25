@@ -4,6 +4,7 @@
 'CompleteLoopVoteTreeBounds.nums_plain' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopVoteTreeBounds.return_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopVoteTreeBounds.node_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopVoteTreeBounds.ballot_consumption_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopVoteTreeBounds.votes_consumption_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopVoteTreeBounds.reach_root' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopVoteTreeBounds.year_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
