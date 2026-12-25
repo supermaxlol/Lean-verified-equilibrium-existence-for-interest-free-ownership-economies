@@ -175,6 +175,7 @@ theorem basket_cost {θ : I → G → ℝ} {p : G → ℝ} (hp : ∀ g, p g ≠ 
     field_simp
   rw [sum_congr rfl this, ← sum_mul, hθ1, one_mul]
 
+omit [DecidableEq G] [Fintype I] [DecidableEq I] in
 /-- **The basket is the best for the household's tastes (PROVED).** At any
 positive prices, no basket costing at most `e` has a larger composite.
 This is `CoreSectors.cd_costs` at the basket itself. -/
@@ -204,6 +205,7 @@ theorem basket_best_at {θ : I → G → ℝ} {p : G → ℝ} (hp : ∀ g, 0 < p
   rw [div_mul_cancel₀ _ he.ne'] at h2
   simpa [CoreGoods.comp] using h.trans h2
 
+omit [Fintype G] [DecidableEq G] [DecidableEq I] in
 /-- **The households' baskets add up to the aggregate basket (PROVED).** -/
 theorem baskets_agg {θ : I → G → ℝ} {s : I → ℝ} {p : G → ℝ} (E : ℝ) (g : G) :
     ∑ j, basketAt θ p j (s j * E) g = aggθ θ s g * E / p g := by
@@ -261,6 +263,7 @@ theorem final_value {N : Net G} (hθ : ∑ g, N.θ g = 1)
       field_simp
   rw [sum_congr rfl hterm, ← sum_mul, hθ, one_mul]
 
+omit [DecidableEq I] in
 /-- **The rest of final use is worth what is not eaten (PROVED).** Final
 use less the households' baskets, at the node's prices, is worth
 `Y - E` exactly: the part of output that `SectorNode.uses` assigns to new
@@ -404,6 +407,7 @@ theorem shares_NEGATIVE {N : Net G} {θ : I → G → ℝ} {s : I → ℝ}
   intro r'
   exact hs1 (by rw [← aggθ_sum hθ1]; exact r'.θ_sum)
 
+omit [DecidableEq G] [DecidableEq I] in
 /-- **NEGATIVE: baskets worth the whole output are assigned twice
 (PROVED).** Drop the repair and let the households spend parts `s j` of
 the whole output `Y` on baskets, while eating `E` and the other uses of
