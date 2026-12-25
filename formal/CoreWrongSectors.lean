@@ -126,6 +126,7 @@ theorem no_wear_NEGATIVE
 /-- **NEGATIVE: new capital by current shares never mends (PROVED).** If each
 sector's stock grows in the same proportion as all capital, its share of
 capital is the same at every date, however wrong it started. -/
+omit N I δ in
 theorem proportional_NEGATIVE
     (hx : ∀ t g, x (t + 1) g = (K (t + 1) / K t) * x t g)
     (hK : ∀ t, K t ≠ 0) (t : ℕ) (g : G) :
@@ -177,7 +178,8 @@ theorem wrong_witness :
         + (1 - (9 / 10 : ℝ) ^ t) * (pK twoN g * 2)) = 2
     have h1 : ∑ g, ![1, 1] g = 2 := by norm_num [Fin.sum_univ_two]
     have h2 : ∑ g, pK twoN g * 2 = 2 := by rw [← sum_mul, hp]; norm_num
-    rw [sum_add_distrib, ← mul_sum, ← mul_sum, h1, h2]
+    rw [sum_add_distrib, ← mul_sum, ← mul_sum]
+    simp only [h1, h2]
     ring
   · have hp : pK twoN 0 = 2 / 3 := twoN_parts.2.2.2.1
     show (9 / 10 : ℝ) ^ 0 * ![1, 1] 0
