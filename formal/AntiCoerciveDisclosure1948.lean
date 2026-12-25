@@ -28,6 +28,8 @@ the coercion classification and referral remedy are new.
 classified and referred in-model; real sanctions, burden of
 proof and remedy enforcement are OPEN. Counts 0/2/10
 unchanged. Merged to main; not a tagged release.
+
+**Composition correction.** `unnecessary_disclosure_NEGATIVE` is related and NOT used in the proof in this file. Wording above saying this file composes or joins it should be read that way.
 -/
 
 namespace PrivacyConstitution

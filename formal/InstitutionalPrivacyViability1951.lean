@@ -31,6 +31,8 @@ in-model for the defined disturbance set; disturbances
 outside the model (capture of the maintenance policy itself,
 legal compulsion) are OPEN. Counts 0/2/10 unchanged. No
 repo edit or publish.
+
+**Composition correction.** `contestability_access_preservation` is related and NOT used in the proof in this file. Wording above saying this file composes or joins it should be read that way.
 -/
 
 namespace PrivacyConstitution

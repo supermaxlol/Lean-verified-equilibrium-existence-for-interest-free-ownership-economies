@@ -88,6 +88,8 @@ derivation of `e.κ` or of `e.s` inside the Stage 1024 economy, and
 not an identification of the dividend tuple with Stage 1028's
 tuple: `hμ`, `hs`, `hκ` and the income mismatch remain exactly as
 tabled, and the non-stationary path is Stage 1650.
+
+**Composition correction.** `StationaryUnique`, `PatientRamsey` are related and NOT used in the proof in this file. Wording above saying this file composes or joins them should be read that way.
 -/
 
 namespace StationaryJointEndogenousEquilibrium

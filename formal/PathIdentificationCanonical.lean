@@ -120,6 +120,8 @@ needs a supplied dated `s_t` sequence, a supplied aggregate
 patience path, or a new supplied outcome field, the residual
 stays PARTIAL; conjoining legs about unidentified tuples is not
 closure.
+
+**Composition correction.** `NonStationaryEquilibrium.exists_nonstationary` is related and NOT used in the proof in this file. Wording above saying this file composes or joins it should be read that way.
 -/
 
 namespace PathIdentificationCanonical

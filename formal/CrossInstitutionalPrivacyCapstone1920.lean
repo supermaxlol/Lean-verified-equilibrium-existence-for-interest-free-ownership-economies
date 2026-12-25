@@ -31,6 +31,8 @@ PRF unlinkability, network anonymity, registry governance and rule
 legitimacy (Wave IX) are OPEN. Counts 0 closed-conditional /
 2 NEGATIVE-bounded / 10 PARTIAL unchanged. Merged to main;
 not a tagged release.
+
+**Composition correction.** `rotatedCred`, `eligibilityView`, `data_boundary_no_cross_purpose` are related and NOT used in the proof in this file. Wording above saying this file composes or joins them should be read that way.
 -/
 
 namespace CrossInstitutionPrivacy

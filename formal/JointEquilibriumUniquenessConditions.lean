@@ -72,6 +72,8 @@ the failure boundary are proved as stated from the named base
 theorems. This is not a uniqueness theorem for one joint equilibrium
 tuple, because the base contains no identification of the three
 models, and none is invented here.
+
+**Composition correction.** `PathUniquenessHetero.unique_two_period_band` is related and NOT used in the proof in this file. Wording above saying this file composes or joins it should be read that way.
 -/
 
 namespace JointEquilibriumUniquenessConditions
