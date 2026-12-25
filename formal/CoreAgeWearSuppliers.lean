@@ -79,7 +79,7 @@ against their final-good sales value, on the exact lines above.
   `WearNode` field by field. Each stock rolls on less its whole rate of
   wear plus mending, extra mending and new capital, holder by holder;
   receipts add up; and gross of any payment every stock returns the
-  core's return (`returns_paid`), the extra wear and the extra mending
+  core's return (`returns_gross`), the extra wear and the extra mending
   cancelling in the roll. Nobody has paid yet in this statement.
 - `paid_age_node`: the paid account. From a `WearNode`, supplier shares
   adding up to one, and the two feasibility bounds above, the whole
@@ -207,7 +207,7 @@ structure AgeNode (n : Nd) : Prop where
   the core's return: extra wear and its mending cancel in the roll. Net
   of the holder payment per unit of stock the return is the core's
   return less `ε g` (`net_of_payment`) -/
-  returns_paid : ∀ g, (N.α g * (pr' (worn N ν) V z n g * made (worn N ν) V z n g)
+  returns_gross : ∀ g, (N.α g * (pr' (worn N ν) V z n g * made (worn N ν) V z n g)
         + mend N ν V z n g + extraMend N ν ε V z n g
         - pK N g * (z n 2 * V.lam n * yN V plain z n)
         + pK N g * (rnN V plain z n - iN V plain z n)) / stock (worn N ν) V z n g
@@ -306,7 +306,7 @@ theorem unpaid_NEGATIVE {n : Nd} (h : WearNode N ν V z a n) {g h' : G}
 /-- **The value of a sector's final-good line (PROVED).** At `pr'`, the
 `toFinal` line of the worn network is worth the sector's part `θ h` of
 output. This is the line supplier receipts are credited against. -/
-theorem toFinal_value (r : NetReg N) (hl : ∀ g, 0 < lam N g) (n : Nd) (h : G) :
+theorem toFinal_value (hl : ∀ g, 0 < lam N g) (n : Nd) (h : G) :
     pr' (worn N ν) V z n h
         * toFinal (worn N ν) (kN V plain z n) V.P.Lbar (used V z n) h
       = N.θ h * yN V plain z n := by
@@ -370,12 +370,12 @@ theorem paid_age_node (r : NetReg N) (hl : ∀ g, 0 < lam N g) {n : Nd}
   · have hsum : ∑ h, pr' (worn N ν) V z n h
           * toFinal (worn N ν) (kN V plain z n) V.P.Lbar (used V z n) h
         = yN V plain z n := by
-      rw [sum_congr rfl fun h _ => toFinal_value r hl n h, ← sum_mul, r.θ_sum, one_mul]
+      rw [sum_congr rfl fun h _ => toFinal_value hl n h, ← sum_mul, r.θ_sum, one_mul]
     unfold toFinalValueAfter
     rw [sum_sub_distrib, hsum, receipts_add_up hS n]
 
 /-- **Net of the holder payment, a stock returns less by its extra age
-rate (PROVED).** The gross return in `AgeNode.returns_paid` less the
+rate (PROVED).** The gross return in `AgeNode.returns_gross` less the
 extra mending per unit of stock, which is what its holders pay, is the
 core's return less `ε g`: paying for the mending makes the stock whole,
 it does not make net returns equal across unlike age rates. -/
@@ -450,7 +450,7 @@ theorem supplier_line_cannot_always_pay [Nonempty G] (r : NetReg N)
   have hsum : ∑ h, pr' (worn N ν) V z n h
         * toFinal (worn N ν) (kN V plain z n) V.P.Lbar (used V z n) h
       = yN V plain z n := by
-    rw [sum_congr rfl fun h _ => toFinal_value r hl n h, ← sum_mul, r.θ_sum, one_mul]
+    rw [sum_congr rfl fun h _ => toFinal_value hl n h, ← sum_mul, r.θ_sum, one_mul]
   refine ⟨fun _ => (|yN V plain z n| + 1) / kN V plain z n, ?_⟩
   rw [hsum, receipts_add_up hS n]
   unfold extraMend
