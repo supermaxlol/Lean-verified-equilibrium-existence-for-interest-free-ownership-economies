@@ -18,10 +18,10 @@ in the core are not in this file.
 ## PROVED
 
 - `shift`: a household that may owe up to `b` is a household of the core that counts its claims from `-b` up, and earns `(1 - r) * b` more at each node.
-- `slack_same`: take a vote equilibrium of the core in which every household keeps some fixed number of claims, however small, at every node. Then it is an equilibrium for every limit on loans: the
+- `slack_same`: one fixed number of claims above zero, for all dates and histories. Take a vote equilibrium of the core in which no household ever holds fewer than that. Then it is an equilibrium for every limit on loans: the
   same prices, claims and votes. Nobody takes a loan, though it could. Closures are allowed. A decisive group whose voters may borrow gains nothing either.
-- `alike_any_limit`: when households have the same patience and curvature, and each starts with the same part of claims as of labour, there is a vote equilibrium with no last date for every
-  limit. That is existence with loans allowed, for this class of economies.
+- `alike_any_limit`: a class of economies in which nobody ever borrows. Households have the same patience and curvature, and each starts with the same part of claims as of labour. There is a vote equilibrium
+  with no last date, and it stays one for every limit. It says nothing about economies in which loans are used.
 - `eats_at_limit`: a household that owes all it may can eat exactly when what it earns is more than `(r - 1) * b`.
 - `room_helps`: at given prices a higher limit makes no household worse off.
 - `any_limit_witness`: yearly numbers and real shocks, two households, any limit.

@@ -5,6 +5,7 @@ Author: Shehzad Ahmed
 -/
 import CompleteLoopDebtToOwnership
 import CompleteLoopRulePath
+import CompleteLoopGroupExit
 
 /-!
 # A vote on the way out of debt
@@ -18,6 +19,8 @@ is taken was given there. Here people vote on it, once, before the first date.
   household counts what its whole endless future is worth on each path, with the prices that path brings. Every such worth is a finite number. With a quota of at
   least `1 - 1 / p`, some path is beaten by no other. For two paths one half is enough.
 - `path_votes_exist`: every path on the list has an outcome, so the vote is about something.
+- `new_start`: take any node after the last payment and any shock that comes next. The economy that starts there with its own first date, from the capital, the capacity and the claims
+  that the path left, is an economy of the core, and it has a vote equilibrium with no last date. So the path does reach a start from which the core's loop goes on for ever.
 - `path_vote_witness`: yearly numbers and real shocks. A worker owes more than the whole first capital. The choice is between payments up to date 10 and up to date 30.
 
 ## NEGATIVE
@@ -31,6 +34,7 @@ is taken was given there. Here people vote on it, once, before the first date.
 - The list is given, and so is the way to pick the parts of wages on each path.
 - Votes are counted at the shares before claims are handed over. The vote is held once and the path is kept.
 - To stand is not to be agreed on by all. Whether some path is better for every lender and every debtor than some other is OPEN.
+- `new_start` gives an equilibrium of the new economy. That it is the one that the path itself goes on with is not claimed: there may be more than one.
 - The limits of `CompleteLoopDebtToOwnership` and `CompleteLoopRulePath` hold.
 -/
 
@@ -45,6 +49,8 @@ open CompleteLoopDebtOverhang (shared shared_base)
 open CompleteLoopMissedPayments CompleteLoopDebtToOwnership
 open CompleteLoopConstitution (BeatsBy some_stands)
 open CompleteLoopRulePath (IsWorth worth_exists)
+open CompleteLoopGroupExit (goesOn left exit_again)
+open CompleteLoopTreeRangeInfinite (ich ipar_ich)
 open VotingRulesOnMenu (VotingRule)
 
 universe u
@@ -94,6 +100,37 @@ theorem path_votes [Nonempty I] {Q : Type*} [Fintype Q] [Nonempty Q] (b : VoteBa
     ∃ v : Q → I → ℝ, (∀ q, IsWorth (W' q) (cT q) (z q) (a q) (v q)) ∧ ∃ q, ∀ q', ¬ BeatsBy R W.x0 v q' q := by
   choose v hv using fun q => path_worth b ho hj hf (h0 q) (h1 q) (h q).1 (h q).2
   exact ⟨v, hv, some_stands b.x0_nonneg (R := fun _ => R) (fun _ _ => rfl) (fun _ => hR) v⟩
+
+/-- **The path ends at a start of the core (PROVED).** Take a path, a node `m` at date `T + k` or later, and any shock `s` that comes next. The economy that starts at that next node, from the capital, the capacity and the
+claims that the path carried out of `m`, meets the conditions of the core. It has a vote equilibrium with no last date. -/
+theorem new_start [DecidableEq S] [Nonempty S] [Nonempty I] {g : I → ℝ} {T : ℕ} (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
+    (hj : ∀ j, 0 < W.ℓ j ∨ W.P.β j * (1 - W.P.δ) ^ (1 - W.σ j) < 1) {pay c : I → ℝ} {W' : VInf S I κ J} {cT : ℝ} {z : Plan (IHist S)}
+    {a : I → IHist S → ℝ} (h : OnPath W face g T k pay c W' cT z a) (hz : Floors cT z) {m : IHist S} (hm : T + k ≤ m.1) (s : S) :
+    left a ∅ m = z m 0 ∧ VoteBase (goesOn W z a ∅ m s).toVData lbar ∧ InfOK (goesOn W z a ∅ m s) lbar k ∧
+      ∃ c1 z1 a1, 0 < c1 ∧ (goesOn W z a ∅ m s).VoteEq c1 z1 a1 := by
+  have hl : left a ∅ m = z m 0 := by unfold left; rw [sdiff_empty]; exact (h.votes.clear m).symm
+  obtain ⟨hc, ⟨m0, hm0, hB⟩, hC⟩ := hz
+  have hO : ∀ j ∉ (∅ : Finset I), 0 < W.ℓ j ∨ 0 < a j m := fun j _ => by
+    rcases (b.ℓ_nonneg j).lt_or_eq with h1 | h1
+    · exact Or.inl h1
+    right
+    have h2 := h.votes.pos j (ich m s)
+    have h3 := (h.votes.limits j (ich m s)).1
+    have h4 : W'.y cT z j (ich m s) = 0 := by
+      have e := (h.ended (ich m s) (Nat.lt_succ_of_le hm)).2.1 j
+      show W'.lab j (ich m s) * _ = 0
+      rw [e, ← h1, zero_mul]
+    have h5 : (W'.house cT).tr.par (ich m s) = some m := ipar_ich m s
+    unfold cN ain at h2
+    rw [h4, h5] at h2
+    refine (h.votes.limits j m).1.lt_of_ne fun h6 => ?_
+    have h7 : a j m = 0 := h6.symm
+    simp only [h7, mul_zero] at h2
+    linarith
+  obtain ⟨b1, ho1⟩ := exit_again b ho (z := z) (a := a) (fun j => (h.votes.limits j m).1) (hc.trans_le (hC m)) (G := ∅)
+    (fun j hj' => absurd hj' (notMem_empty j)) hO (by rw [hl]; exact hm0.trans_le (hB m)) s
+  obtain ⟨-, -, c1, -, z1, a1, -, h2, hv, -⟩ := vote_equilibrium_no_last_date (W := goesOn W z a ∅ m s) b1 ho1 hj
+  exact ⟨hl, b1, ho1, c1, z1, a1, h2, hv⟩
 
 omit [Fintype κ] [Fintype J] [Fintype S] in
 /-- **NEGATIVE: one lender decides (PROVED).** Votes go by claims, one half is needed, and the shares `x` add up to one. The lender `j` holds more than one half. Then an option
@@ -150,5 +187,6 @@ end CompleteLoopPathVote
 #print axioms CompleteLoopPathVote.path_worth
 #print axioms CompleteLoopPathVote.path_votes_exist
 #print axioms CompleteLoopPathVote.path_votes
+#print axioms CompleteLoopPathVote.new_start
 #print axioms CompleteLoopPathVote.one_lender_NEGATIVE
 #print axioms CompleteLoopPathVote.path_vote_witness
