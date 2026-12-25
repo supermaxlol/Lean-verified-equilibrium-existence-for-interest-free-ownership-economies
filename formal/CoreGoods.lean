@@ -6,7 +6,49 @@ Author: Shehzad Ahmed
 import CoreSectors
 
 /-!
-# Many goods in the core
+# Many goods, unlike tastes and unlike baskets in the core
+
+Goods use each other up in fixed amounts (`A`), and capital, labour and compute add
+value to each. Every sector adds its value with the core's technology. Households have
+their own tastes over goods. Capital, compute, running compute and administration are
+made of their own baskets of goods.
+
+## PROVED
+
+- `price_eq`, `gross_ok`: prices cover inputs and value added. Any final use that is
+  not negative is made, and value added is the value of final use. They rest on
+  `HawkinsSimon`.
+- `basket_ok`, `basket_best`: the best basket for a household's tastes.
+- `goods_node`: at a node of the core, every good is used up by named uses, the sectors'
+  capital, labour and compute add up to the economy's, no firm of any size makes a
+  profit, and each household has its best basket. It rests on
+  `CoreFirms.core_no_profit` and `NodeLinks.goods`.
+- `basket_eq`: plans and votes stand when they are made in baskets of goods.
+- `lean_part`: the number `s < 1` that `Mix` needs, found from the core's band before
+  any goods are named.
+- `goods_loop`: the complete loop with no last date, with all of this at every node.
+- `goods_witness`: yearly numbers, unlike households, and a cut that closes financing.
+  Old capital is not kept up there (`closed_shrinks`), and `Mix` still holds.
+
+## NEGATIVE
+
+- `last_date_NEGATIVE`: drop `Mix`. Then old capital turns back into goods nobody eats, and
+  no gross output serves the plans.
+- `CoreSectors.price_moves`: with unlike parts of capital in the sectors, prices move
+  with capital. So the one list of prices here needs the sectors' like technology.
+
+## Limits
+
+- All capital is one basket that moves freely between sectors from one date to the
+  next. A sector's stock is only an account of its part. Stocks that stay where they
+  were put are in `CoreSectors`, for goods that all go into one final good.
+- Capital, labour and compute have the same parts in every sector's value added.
+- Unlike parts AND unlike baskets together are OPEN. The price of a household's basket then
+  moves with capital, and the core has one utility for all nodes.
+- `Mix` asks every household to spend at least the part `s` on the goods of capital, at
+  their worth in the basket. It is enough and not shown to be needed.
+- Tastes are Cobb-Douglas, inputs are used in fixed amounts, and hours are fixed.
+- The levy, the rent and claims are counted in units of value added.
 -/
 
 namespace CoreGoods
@@ -713,6 +755,26 @@ section Negative
 
 open CoreSectors CompleteLoopVoteTreeWitness
 
+/-- Output of the yearly economy at its first node is at most 64. The bound is the one
+inside `CompleteLoopVoteTreeWitness.year_start`, which does not state it. -/
+theorem year_output : outC scarceP (capTot scarceP) 64 ≤ 64 := by
+  have hc : capTot scarceP = 1 / 4 := year_start.1
+  have hP := scarceP_regular
+  refine (min_le_right _ _).trans ?_
+  have hb : bse scarceP 64 = 16 * (64 : ℝ) ^ (33 / 100 : ℝ) := by
+    unfold bse FirmOptimalComputeDemand.base
+    simp [scarceP, ordP, witY]
+  have h3 : (64 : ℝ) ^ (33 / 100 : ℝ) ≤ 4 := by
+    calc (64 : ℝ) ^ (33 / 100 : ℝ) ≤ (64 : ℝ) ^ (1 / 3 : ℝ) :=
+          Real.rpow_le_rpow_of_exponent_le (by norm_num) (by norm_num)
+      _ = 4 := by
+          rw [show (64 : ℝ) = 4 ^ (3 : ℝ) by norm_num, ← Real.rpow_mul (by norm_num)]; norm_num
+  have h4 : capTot scarceP ^ scarceP.γ ≤ 1 :=
+    Real.rpow_le_one (by rw [hc]; norm_num) (by rw [hc]; norm_num) hP.γ_pos.le
+  have h5 : 0 ≤ capTot scarceP ^ scarceP.γ := Real.rpow_nonneg (by rw [hc]; norm_num) _
+  rw [hb]
+  nlinarith [Real.rpow_nonneg (show (0 : ℝ) ≤ 64 by norm_num) (33 / 100 : ℝ)]
+
 /-- **NEGATIVE: tastes that leave the goods of capital alone (PROVED).** Drop `Mix`.
 The yearly economy with 64 units of capital at its first node, the two goods above,
 and households that spend everything on the second good. If no capital is carried on,
@@ -740,6 +802,16 @@ theorem last_date_NEGATIVE {Nd : Type*} {V : VTree Nd (Fin 2) (Fin 1) (Fin 1)}
   have hi := h.capacity.1
   have hg := h.goods
   have hl : 0 ≤ V.lam n * yN V plain z n := mul_nonneg hlam hY0.le
+  have hl1 : V.lam n * yN V plain z n ≤ yN V plain z n := by
+    have c1 : 0 < yearD.prod.α - z n 2 * V.lam n := h.covers.1
+    have c2 : 0 < yearD.prod.ω - (1 - z n 2) * V.lam n := pos_of_mul_pos_left h.covers.2 hY0.le
+    have c3 : yearD.prod.α + yearD.prod.ω ≤ 1 := by norm_num [yearD, fixedL, scarceP, ordP]
+    exact mul_le_of_le_one_left hY0.le (by linarith)
+  have hE : ∀ j, 0 ≤ eats V z a j n := fun j => by
+    show 0 ≤ _ + (0 : ℝ)
+    rw [add_zero]; exact (h.saving j).2.le
+  have hE0 := hE 0
+  have hE1 := hE 1
   have hp := twoG_price 0 ![1, 1]
   have e0 : ∀ j e, basket (twoG 0 ![1, 1]) j e 0 = 0 := fun j e => by
     unfold basket; rw [hp]; fin_cases j <;> simp [twoG]
