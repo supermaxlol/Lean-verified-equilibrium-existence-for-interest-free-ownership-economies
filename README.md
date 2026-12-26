@@ -9,7 +9,7 @@ The latest release is v2.37. It holds the complete core and stages up to 2040, w
 modules and 21,811 audited declarations, all on the standard axioms only. The release notes are in
 [`docs/RELEASE_NOTES_2026-12-25_v2.37.md`](docs/RELEASE_NOTES_2026-12-25_v2.37.md). They also correct sentences in the
 notes of v2.36 that said too much. What is new in v2.37 is marked below. Main has gone on since and holds
-2,078 modules and 22,580 audited declarations.
+2,083 modules and 22,648 audited declarations.
 
 **In one sentence:** within a stated class of models, a computer has checked an interest-free
 competitive equilibrium for a two-date exchange economy, and many results about production,
@@ -176,7 +176,7 @@ the formula repository, and 138 of the audited declarations on main are its own,
   carried by owners who never work, every promise that puts more than the least on claims is overturned as soon as they vote on it again.
   A later vote changes one date and takes later returns as given.
 
-**Rules that people choose, and who ends up owning (after v2.37, on main, not yet in a release).** Twenty-three files
+**Rules that people choose, and who ends up owning (after v2.37, on main, not yet in a release).** Twenty-eight files
 read from the core with no last date. Each has its limits in its header.
 
 - **The voting rule** (`CompleteLoopConstitution.charter_stands`): people make one choice, once, before the first
@@ -224,8 +224,12 @@ read from the core with no last date. Each has its limits in its header.
   and history by history, to an equilibrium in which nobody may owe.
 - **Loans with a fixed interest, as a comparison** (`CompleteLoopFixedLoan`): the core has none. In every equilibrium of the core in its band there is an interest at which nobody
   wants to lend, when nobody may owe (`priced_core`). People alike in proportion don't use such a loan even when they may. Without shocks it is the same as a loan in claims at the
-  return on capital, so somebody can owe at a fixed interest (`fixed_witness`, about 4% a year). Loans here are always safe, so nothing is missed. With real shocks, an equilibrium in
-  which somebody owes at a fixed interest is **OPEN**.
+  return on capital, so somebody can owe at a fixed interest (`fixed_witness`, about 4% a year). Loans here are always safe, so nothing is missed.
+- **The same with real shocks, votes and no last date** (`CompleteLoopFixedForever.fixed_small_limits`): when each limit on what is due is a small enough part of what a household can earn, there
+  is an equilibrium with a price for the loans after every history. How small is not computed.
+- **Somebody owes, again and again** (`CompleteLoopFixedUsed.somebody_owes`): two households work, may both owe, and differ in patience. Then in every such equilibrium somebody owes within a
+  number of dates after every history, while financing stays open. A yearly example has patience `0.96` and `0.94` and a levy that moves by chance (`owes_witness`). With limits at zero nobody owes
+  (`no_limit_NEGATIVE`). When all have the same patience it is **OPEN**.
 
 **Older parts (new in v2.37).** Twenty-five new files stand beside the older capstones and
 Stages 1785 to 2040. They read the older joint tuple, saving at the margin, firms, power and
@@ -314,7 +318,7 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** Main has 2,078 Lean modules and 22,580 audited results (release v2.37 has 2,024 and
+- **Scale.** Main has 2,083 Lean modules and 22,648 audited results (release v2.37 has 2,024 and
   21,811), each resting only on
   the three standard axioms of mathematics. To our knowledge this is one of the largest
   machine-checked bodies of economic theory. Anyone can rebuild it from source.
@@ -372,7 +376,7 @@ Shariah ruling.
   No money is lost or created.
 - **The equilibrium path is unique** at every horizon and every issuance level, for any number of
   households with any patience profile (Stages 389, 392–394, 586).
-- **Every step is machine-checked.** Main has 2,078 Lean modules and 22,580 audited
+- **Every step is machine-checked.** Main has 2,083 Lean modules and 22,648 audited
   results.
   Each one uses only the three standard axioms of mathematics (`propext`, `Classical.choice`,
   `Quot.sound`).

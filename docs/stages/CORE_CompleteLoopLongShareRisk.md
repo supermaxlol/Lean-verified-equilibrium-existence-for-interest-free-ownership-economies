@@ -9,6 +9,7 @@ future may be risky, financing may shut, and votes and levies go on as in the co
 
 - `compare_after`: at any node, a plan that nothing beats is compared with a plan that differs only
   from that node on. This is the tool for the rest.
+- `compare_meals`: the same for meals alone, whatever plan is behind them. Plans with loans use it.
 - `spends`: `CompleteLoopDebtOverhang.spends` at any node, not only at the first. A household with a
   best plan uses at least the part `1 - thrift` of all it has there. Here `thrift = (β (1 - δ) ^ (1 - σ)) ^ (1 / σ)`. Wages, shocks and closures
   are allowed.

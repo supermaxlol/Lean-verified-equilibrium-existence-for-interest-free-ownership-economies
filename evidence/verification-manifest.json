@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 2078,
-  "audited_endpoints": 22580,
+  "module_count": 2083,
+  "audited_endpoints": 22648,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -45468,14 +45468,15 @@
       "stage": "CORE",
       "title": "The less patient owner's part, with real risk",
       "source": "formal/CompleteLoopLongShareRisk.lean",
-      "source_sha256": "4db8de8a3c264942158ed48ee084b6babda7ad3e2744b6300caffa6214868b26",
+      "source_sha256": "9fffc62ec3c5f871f1f10d7b769e14345b8b10257ba850312d010bb94190675b",
       "audit_log": "evidence/axioms/CompleteLoopLongShareRisk.txt",
-      "audit_log_sha256": "668739195c6fd14400713eb7c77b6e93bab8923c01ca770c10128e3d4840ef8e",
+      "audit_log_sha256": "d2db4211813777b9347d2fd9c1de33a07393d3d9cae51a7a6601dc0a6e3eb1e6",
       "audited_declarations": [
         "CompleteLoopLongShareRisk.step_eat",
         "CompleteLoopLongShareRisk.step_save",
         "CompleteLoopLongShareRisk.dsum_parts",
         "CompleteLoopLongShareRisk.aft_disc",
+        "CompleteLoopLongShareRisk.compare_meals",
         "CompleteLoopLongShareRisk.compare_after",
         "CompleteLoopLongShareRisk.eat_now",
         "CompleteLoopLongShareRisk.save_more",
@@ -46044,9 +46045,9 @@
       "stage": "CORE",
       "title": "Capital keeps a floor when households may owe a little",
       "source": "formal/CompleteLoopBorrowFloor.lean",
-      "source_sha256": "fae5797a8cb7f43f13b99d4f4c75e05e604b21458a6277a64bf5851f6657aec5",
+      "source_sha256": "588ad619145820fd01dcb6a8895664b2d213130112978f2434cd725b1fcae513",
       "audit_log": "evidence/axioms/CompleteLoopBorrowFloor.txt",
-      "audit_log_sha256": "701d8b91b8521e06aea080f558d163c812449deaad37725dfccd401929d9eeda",
+      "audit_log_sha256": "29ff471f8d84ddb26ef36c9f5ec9a06835d898f25f7f7f07fa58510476b7f737",
       "audited_declarations": [
         "CompleteLoopBorrowFloor.bef_child",
         "CompleteLoopBorrowFloor.Lims.bef_nonneg",
@@ -46056,6 +46057,7 @@
         "CompleteLoopBorrowFloor.loan_step",
         "CompleteLoopBorrowFloor.half_prim",
         "CompleteLoopBorrowFloor.want_half",
+        "CompleteLoopBorrowFloor.loan_range_pay",
         "CompleteLoopBorrowFloor.loan_range"
       ]
     },
@@ -46063,9 +46065,9 @@
       "stage": "CORE",
       "title": "An equilibrium with loans on every finite tree",
       "source": "formal/CompleteLoopBorrowTree.lean",
-      "source_sha256": "fa9278e4e31382f74d65f65f026f9ad65f456bd173bb827eec385d360e68f481",
+      "source_sha256": "9fabad07dc4e17c5800e7c7378a7750de8ed54ccddf3230d2f4d5db23e80fd8e",
       "audit_log": "evidence/axioms/CompleteLoopBorrowTree.txt",
-      "audit_log_sha256": "11f0b07ea0e6846450a6f311e8c05ddac34cb29c1ebcddadc92529053059500a",
+      "audit_log_sha256": "8f81f686440d9e0c44b11216f386881f149c527e14b6d7bcafc2f3e3ab862a3e",
       "audited_declarations": [
         "CompleteLoopBorrowTree.lift_zero",
         "CompleteLoopBorrowTree.zero_is_core",
@@ -46094,7 +46096,9 @@
         "CompleteLoopBorrowTree.heldL_exists",
         "CompleteLoopBorrowTree.voteEqL_hold_iff",
         "CompleteLoopBorrowTree.fast_floor",
+        "CompleteLoopBorrowTree.votesL_range_pay",
         "CompleteLoopBorrowTree.votesL_range",
+        "CompleteLoopBorrowTree.band_data",
         "CompleteLoopBorrowTree.loans_on_every_tree",
         "CompleteLoopBorrowTree.last_empty",
         "CompleteLoopBorrowTree.last_date_NEGATIVE"
@@ -46104,9 +46108,9 @@
       "stage": "CORE",
       "title": "Loans in the core with no last date",
       "source": "formal/CompleteLoopBorrowForever.lean",
-      "source_sha256": "142b10591209c540973fe841b0ae4031b4ba2921408a087c994c973d0531704b",
+      "source_sha256": "6b7c3b496563259fa26b22e65fffa5cc1105cf52a24102865e3476f460a02806",
       "audit_log": "evidence/axioms/CompleteLoopBorrowForever.txt",
-      "audit_log_sha256": "ea78a3089911af6a044cb85fefbd49b3ab849286ac9c27e2f278ccda9038203c",
+      "audit_log_sha256": "8123194b2c9e7308e6910cf55eefe2f1330e1c43723e13e85a2dc702816bbfe6",
       "audited_declarations": [
         "CompleteLoopBorrowForever.zero_is_core_inf",
         "CompleteLoopBorrowForever.cutS_in",
@@ -46120,8 +46124,10 @@
         "CompleteLoopBorrowForever.gainF_pos",
         "CompleteLoopBorrowForever.oweF_le",
         "CompleteLoopBorrowForever.kFl_ge",
+        "CompleteLoopBorrowForever.split_no_move_at",
         "CompleteLoopBorrowForever.split_no_move",
         "CompleteLoopBorrowForever.split_unbeatenF",
+        "CompleteLoopBorrowForever.invest_no_move_at",
         "CompleteLoopBorrowForever.invest_no_move",
         "CompleteLoopBorrowForever.invest_unbeatenF",
         "CompleteLoopBorrowForever.small_limit_data",
@@ -46242,7 +46248,7 @@
       "stage": "CORE",
       "title": "Loans with a fixed interest, beside the core",
       "source": "formal/CompleteLoopFixedLoan.lean",
-      "source_sha256": "28fc07fb51ed6aae0c30141859fd84c4b0d3069a96ea13cf82fa9b0f14635a23",
+      "source_sha256": "19d487783aa83c69bb8e3c46f9f41f65c68b9deae2a1211788bd3375da442de2",
       "audit_log": "evidence/axioms/CompleteLoopFixedLoan.txt",
       "audit_log_sha256": "6539252e519bc9ee21edbbacacb3db0630239c01ec0d08313f3b6ced5424ec7b",
       "audited_declarations": [
@@ -46348,6 +46354,118 @@
         "CoreClaimsPrice.core_is_one",
         "CoreClaimsPrice.dear_witness",
         "CoreClaimsPrice.cheap_witness"
+      ]
+    },
+    "CompleteLoopFixedHouse": {
+      "stage": "CORE",
+      "title": "A household that holds claims and loans with a fixed payment",
+      "source": "formal/CompleteLoopFixedHouse.lean",
+      "source_sha256": "35e83430de8692a30abbacaf06159f6491640bfb086c0a716ef01950690272b7",
+      "audit_log": "evidence/axioms/CompleteLoopFixedHouse.txt",
+      "audit_log_sha256": "ac1662b2ba59b9884ec477f4d6e10f3c3ffdcb5d92817d8a30db29b476aedb42",
+      "audited_declarations": [
+        "CompleteLoopFixedHouse.ct_eq",
+        "CompleteLoopFixedHouse.claims_best",
+        "CompleteLoopFixedHouse.crra_strict",
+        "CompleteLoopFixedHouse.ct_change",
+        "CompleteLoopFixedHouse.nobody_lends",
+        "CompleteLoopFixedHouse.nobody_owes",
+        "CompleteLoopFixedHouse.two_ways_NEGATIVE",
+        "CompleteLoopFixedHouse.box_compact",
+        "CompleteLoopFixedHouse.ct_cont",
+        "CompleteLoopFixedHouse.vJ_cont",
+        "CompleteLoopFixedHouse.zero_in",
+        "CompleteLoopFixedHouse.exists_jb",
+        "CompleteLoopFixedHouse.jb_floor",
+        "CompleteLoopFixedHouse.ct_mid",
+        "CompleteLoopFixedHouse.claims_of_meals",
+        "CompleteLoopFixedHouse.jb_unique",
+        "CompleteLoopFixedHouse.claims_le",
+        "CompleteLoopFixedHouse.jb_mem",
+        "CompleteLoopFixedHouse.jb_max",
+        "CompleteLoopFixedHouse.jb_best",
+        "CompleteLoopFixedHouse.pick_cont",
+        "CompleteLoopFixedHouse.jb_cont"
+      ]
+    },
+    "CompleteLoopFixedTree": {
+      "stage": "CORE",
+      "title": "Loans with a fixed payment on a finite tree",
+      "source": "formal/CompleteLoopFixedTree.lean",
+      "source_sha256": "5ed6a92787e4ac7fe05b4ae942915664739c6d22b0d59c983ec80529ca0433d3",
+      "audit_log": "evidence/axioms/CompleteLoopFixedTree.txt",
+      "audit_log_sha256": "2411144e6fb12e1c385530582a0a24d1040a1d7d775ef22c1f51dead502bcb3a",
+      "audited_declarations": [
+        "CompleteLoopFixedTree.price_clears",
+        "CompleteLoopFixedTree.fixed_point_loans",
+        "CompleteLoopFixedTree.bestN_congr",
+        "CompleteLoopFixedTree.loans_range",
+        "CompleteLoopFixedTree.fixT_plain",
+        "CompleteLoopFixedTree.fixed_on_every_tree"
+      ]
+    },
+    "CompleteLoopFixedCatch": {
+      "stage": "CORE",
+      "title": "Best plans with claims and loans, with no last date",
+      "source": "formal/CompleteLoopFixedCatch.lean",
+      "source_sha256": "67d23a29fd7a57cdc532e63e28799b302a533c5dcfb1aebe1ff2b7273c81b167",
+      "audit_log": "evidence/axioms/CompleteLoopFixedCatch.txt",
+      "audit_log_sha256": "8761094c9611aa9ce830cedb7c078bb755e51487cf0e539d7f731e239576e9b3",
+      "audited_declarations": [
+        "CompleteLoopFixedCatch.crra_w",
+        "CompleteLoopFixedCatch.best_w",
+        "CompleteLoopFixedCatch.meal_low",
+        "CompleteLoopFixedCatch.bef_emb",
+        "CompleteLoopFixedCatch.ct_emb",
+        "CompleteLoopFixedCatch.bef_tend",
+        "CompleteLoopFixedCatch.ct_cut",
+        "CompleteLoopFixedCatch.cX_tend",
+        "CompleteLoopFixedCatch.utility_sum",
+        "CompleteLoopFixedCatch.catch_loans",
+        "CompleteLoopFixedCatch.rival_bound"
+      ]
+    },
+    "CompleteLoopFixedForever": {
+      "stage": "CORE",
+      "title": "Loans with a fixed interest, with real shocks and no last date",
+      "source": "formal/CompleteLoopFixedForever.lean",
+      "source_sha256": "1452339fe2e197c25585195a35761bac721de466c31cb4fecd355fca866e6d29",
+      "audit_log": "evidence/axioms/CompleteLoopFixedForever.txt",
+      "audit_log_sha256": "5fb45485d815114adc40d7d5150d6033e9c926372e424fd154be85ee43a547fc",
+      "audited_declarations": [
+        "CompleteLoopFixedForever.cuts_tend",
+        "CompleteLoopFixedForever.nums_tend",
+        "CompleteLoopFixedForever.cut_due",
+        "CompleteLoopFixedForever.cN_ct",
+        "CompleteLoopFixedForever.fixed_limit",
+        "CompleteLoopFixedForever.no_free",
+        "CompleteLoopFixedForever.price_pos",
+        "CompleteLoopFixedForever.interest_ge_worst",
+        "CompleteLoopFixedForever.power_sum",
+        "CompleteLoopFixedForever.ct_price",
+        "CompleteLoopFixedForever.vote_of_limit",
+        "CompleteLoopFixedForever.fixed_small_data",
+        "CompleteLoopFixedForever.fixed_small_limits"
+      ]
+    },
+    "CompleteLoopFixedUsed": {
+      "stage": "CORE",
+      "title": "With unlike patience somebody owes, again and again",
+      "source": "formal/CompleteLoopFixedUsed.lean",
+      "source_sha256": "d84ab7ddc2a8ff1f722fedb91a2a8e95e8cddf13a37392663803fcad3fa9a02c",
+      "audit_log": "evidence/axioms/CompleteLoopFixedUsed.txt",
+      "audit_log_sha256": "e467dcd79bb326f90589066d81d5889c27599421b78f43334339b4d83a95f412",
+      "audited_declarations": [
+        "CompleteLoopFixedUsed.best_of_vote",
+        "CompleteLoopFixedUsed.price_at_zero",
+        "CompleteLoopFixedUsed.eats_floor",
+        "CompleteLoopFixedUsed.eats_top",
+        "CompleteLoopFixedUsed.somebody_owes",
+        "CompleteLoopFixedUsed.loans_go_on",
+        "CompleteLoopFixedUsed.luckW_base",
+        "CompleteLoopFixedUsed.luckW_ok",
+        "CompleteLoopFixedUsed.owes_witness",
+        "CompleteLoopFixedUsed.no_limit_NEGATIVE"
       ]
     }
   },
