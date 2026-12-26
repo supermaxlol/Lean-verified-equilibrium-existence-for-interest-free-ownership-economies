@@ -1157,7 +1157,7 @@ theorem dear_above [Nonempty S] {lbar m0 M v0 vt ch t : ℝ} {k : ℕ}
     have h4 : 0 < (W.prod.α - z (ich n s) 2 * W.lam (ich n s)) * yN (W.full c) plain z (ich n s) :=
       mul_pos (split_pos E.hyp E.box (ich n s)).2.2.1 (E.yN_pos _)
     have h5 : R / t ≤ ((W.prod.α - z (ich n s) 2 * W.lam (ich n s)) * yN (W.full c) plain z (ich n s)) / (t * z n 0) := by
-      rw [div_le_div_iff ht (mul_pos ht hz)]
+      rw [div_le_div_iff₀ ht (mul_pos ht hz)]
       have h6 := (div_le_iff₀ hz).mp (hR s)
       nlinarith [h6, ht, hz, hR0]
     exact h5.trans (div_le_div₀ h4.le h3 hvn hvz)
