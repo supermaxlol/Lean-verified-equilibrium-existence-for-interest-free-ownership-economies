@@ -56,6 +56,37 @@ second outcome with differing savers.
   good, in either outcome. That class is empty. This is a corollary of
   the theorem above applied twice; it neither gives two outcomes nor
   rules two outcomes out.
+- `weighted_step_ge` and `weighted_step_eq`: the reverse step. When
+  the more patient holds claims at a date, the weighted ratio is
+  multiplied by at least the ratio of the patiences at the next date,
+  the less patient holding or not; when both hold it is multiplied by
+  exactly that ratio. This is `weighted_step_le` with the equality
+  and the inequality swapped between the two households, reusing
+  `CompleteLoopLongShare.euler_line` and `euler_ge`; the return
+  cancels the same way. So the ratio falls by the full factor on
+  dates the less patient holds, and can climb back only on dates the
+  more patient holds and the less patient does not.
+- `somebody_holds` and `two_person_out_step_ge`: somebody holds
+  claims at every date of an outcome in the band, paid for by
+  clearing (`VoteEq.clear`) against the floor of the band
+  (`Out.band`, `Givens.m0_pos`); nothing is received from nowhere.
+  With only the two households, a date the less patient is out is a
+  date the more patient holds, so the reverse step applies there.
+- `come_back_eats_below_pay`: coming back has an exact price. If the
+  less patient holds nothing at a date and holds claims at the next,
+  then at the next date it eats less than its pay there, because no
+  claims come into that date (`CompleteLoopLongShare.ain_succ`) and
+  the claims it carries out are taken off its pay in its budget, and
+  its patience times the return into that date is at most what it
+  eats there over what it ate at the date it was out, to its
+  curvature, by `euler_ge`. A return into the comeback date that is
+  too high against that eating ratio rules the comeback out. The pay
+  and the return are the outcome's own; no quantity is assumed.
+- `pair_out_for_good_or_back`: the exact classification of a pair.
+  In each of two outcomes the less patient is out at dates that never
+  stop coming, and in each it either stays out from some date on or
+  comes back at dates that never stop coming. There is no third
+  shape. Which shape occurs in an outcome is not decided here.
 
 ## NEGATIVE
 
@@ -81,6 +112,16 @@ second outcome with differing savers.
   theorem the ways already shown: `equal_patience_witness_unlike_curvature`,
   `drift_witness_unlike_curvature` and the proportion counterexamples
   of `CoreProportionUnlikeCurvature`. No separate examples are claimed.
+- `stays_out_witness`: the other shape also occurs at the margin
+  level. At a fixed return of `9 / 8`, patiences `8 / 9` and
+  `25 / 32`, one curvature `2`, the more patient eats `3` at every
+  date and meets its margin equation, the less patient eats its pay
+  of `4` and holds nothing at any date, meeting the margin
+  inequality. So both shapes of `pair_out_for_good_or_back` occur
+  for paths meeting the margin equations and the less patient's
+  budget, with the pay and the return assumed as in
+  `stays_out_NEGATIVE`; neither shape is ruled out there, and
+  neither path is an outcome of the core.
 
 ## Limits
 
@@ -98,14 +139,21 @@ second outcome with differing savers.
 
 - Whether savers who differ in patience, or in curvature, can give two
   outcomes with the split fixed, in a certain future or under real
-  risk. By `pair_less_patient_runs_out`, in a certain future any such
+  risk. By `pair_out_for_good_or_back`, in a certain future any such
   pair has the less patient out of claims at dates that never stop
-  coming, in both outcomes. The route through stays out is blocked at
-  the margin level by `stays_out_NEGATIVE`: it needs the return tied
-  to capital in the band, or the vote, or clearing, none of which the
-  margin equations carry. Even with stays out, one outcome from that
-  date on, with the more patient as sole saver, is not proved here.
-  No example of two outcomes is known here, and none is claimed.
+  coming in both outcomes, and in each outcome it either stays out
+  from some date on or comes back at dates that never stop coming.
+  Which of those two shapes an outcome can take is OPEN: both occur
+  at the margin level (`stays_out_witness`, `stays_out_NEGATIVE`),
+  so deciding it needs the return tied to capital in the band, or
+  the vote, or clearing beyond `somebody_holds`, none of which the
+  margin equations carry. By `come_back_eats_below_pay` a comeback
+  needs the return into the comeback date held down against the
+  eating ratio there; whether capital in the band can keep doing
+  that, again and again, is the exact point left. Even with stays
+  out, one outcome from that date on, with the more patient as sole
+  saver, is not proved here. No example of two outcomes is known
+  here, and none is claimed.
 -/
 
 namespace CoreWhoRunsOut
@@ -411,9 +459,240 @@ theorem stays_out_NEGATIVE :
     have ht : Even (2 * (T + 1)) := ⟨T + 1, by ring⟩
     simp [ht]
 
+/-- **The weighted ratio falls by at least the patience ratio while
+the more patient holds (PROVED).** The reverse of `weighted_step_le`:
+the more patient `i` holds claims at date `t`; the less patient `j`
+need not hold anything. What `j` eats, to the power of its own
+curvature, over what `i` eats, to the power of its own, is multiplied
+by at least the ratio of the patiences at the next date. The return
+is the same for both, so it cancels. -/
+theorem weighted_step_ge (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
+    (h : W.VoteEq c z a) (hk : ∀ n, W.kap n = 1) {i j : I} {t : ℕ}
+    (hi : 0 < a i (at' t)) :
+    (W.P.β j / W.P.β i)
+        * (eatN W c z a j (at' t) ^ W.σ j / eatN W c z a i (at' t) ^ W.σ i)
+      ≤ eatN W c z a j (at' (t + 1)) ^ W.σ j
+        / eatN W c z a i (at' (t + 1)) ^ W.σ i := by
+  have hci : ∀ m, 0 < eatN W c z a i m := h.pos i
+  have hcj : ∀ m, 0 < eatN W c z a j m := h.pos j
+  have hβi : 0 < W.P.β i := b.reg.β_pos i
+  have hβj : 0 < W.P.β j := b.reg.β_pos j
+  -- the more patient holds, so its margin condition is an equality;
+  -- the less patient's is the inequality every household satisfies
+  have ei : eatN W c z a i (at' t) ^ (-W.σ i)
+      = W.P.β i * W.r c z (at' (t + 1)) * eatN W c z a i (at' (t + 1)) ^ (-W.σ i) :=
+    euler_line b ho hk h hi
+  have ej : W.P.β j * W.r c z (at' (t + 1)) * eatN W c z a j (at' (t + 1)) ^ (-W.σ j)
+      ≤ eatN W c z a j (at' t) ^ (-W.σ j) :=
+    euler_ge b ho hk h j t
+  have hR : 0 < W.r c z (at' (t + 1)) := by
+    have h1 : (0 : ℝ) < W.P.β i * W.r c z (at' (t + 1))
+        * eatN W c z a i (at' (t + 1)) ^ (-W.σ i) := by
+      rw [← ei]; exact Real.rpow_pos_of_pos (hci _) _
+    exact pos_of_mul_pos_right
+      (pos_of_mul_pos_left h1 (Real.rpow_pos_of_pos (hci _) _).le) hβi.le
+  -- both margin conditions read forwards
+  have gi : eatN W c z a i (at' (t + 1)) ^ W.σ i
+      = W.P.β i * W.r c z (at' (t + 1)) * eatN W c z a i (at' t) ^ W.σ i := by
+    have key : ∀ {A B β : ℝ}, 0 < β →
+        A⁻¹ = β * W.r c z (at' (t + 1)) * B⁻¹ → B = β * W.r c z (at' (t + 1)) * A := by
+      intro A B β hβ h1
+      have h2 : B⁻¹ = A⁻¹ / (β * W.r c z (at' (t + 1))) := by
+        rw [eq_div_iff (mul_ne_zero hβ.ne' hR.ne'), h1]
+        ring
+      calc B = (B⁻¹)⁻¹ := (inv_inv B).symm
+        _ = (A⁻¹ / (β * W.r c z (at' (t + 1))))⁻¹ := congrArg Inv.inv h2
+        _ = (β * W.r c z (at' (t + 1))) / A⁻¹ := inv_div _ _
+        _ = β * W.r c z (at' (t + 1)) * A := div_inv_eq_mul _ _
+    refine key hβi ?_
+    rwa [Real.rpow_neg (hci _).le, Real.rpow_neg (hci _).le] at ei
+  have gj : W.P.β j * W.r c z (at' (t + 1)) * eatN W c z a j (at' t) ^ W.σ j
+      ≤ eatN W c z a j (at' (t + 1)) ^ W.σ j := by
+    rw [Real.rpow_neg (hcj _).le, Real.rpow_neg (hcj _).le] at ej
+    have ej2 : (W.P.β j * W.r c z (at' (t + 1))) / eatN W c z a j (at' (t + 1)) ^ W.σ j
+        ≤ 1 / eatN W c z a j (at' t) ^ W.σ j := by
+      simpa [div_eq_mul_inv, one_div, mul_assoc] using ej
+    have h3 := (div_le_div_iff₀ (Real.rpow_pos_of_pos (hcj _) _)
+      (Real.rpow_pos_of_pos (hcj _) _)).1 ej2
+    linarith
+  calc (W.P.β j / W.P.β i)
+        * (eatN W c z a j (at' t) ^ W.σ j / eatN W c z a i (at' t) ^ W.σ i)
+      = (W.P.β j * W.r c z (at' (t + 1)) * eatN W c z a j (at' t) ^ W.σ j)
+          / (W.P.β i * W.r c z (at' (t + 1)) * eatN W c z a i (at' t) ^ W.σ i) := by
+        field_simp [hR.ne', hβi.ne', (Real.rpow_pos_of_pos (hci (at' t)) (W.σ i)).ne']
+        ring
+    _ ≤ eatN W c z a j (at' (t + 1)) ^ W.σ j
+          / (W.P.β i * W.r c z (at' (t + 1)) * eatN W c z a i (at' t) ^ W.σ i) :=
+        (div_le_div_right (mul_pos (mul_pos hβi hR)
+          (Real.rpow_pos_of_pos (hci _) _))).2 gj
+    _ = eatN W c z a j (at' (t + 1)) ^ W.σ j
+          / eatN W c z a i (at' (t + 1)) ^ W.σ i := by rw [gi]
+
+/-- **Both holding, the weighted ratio falls by exactly the patience
+ratio (PROVED).** `weighted_step_le` and `weighted_step_ge` together.
+The ratio can climb back only on dates the more patient holds and the
+less patient does not. -/
+theorem weighted_step_eq (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
+    (h : W.VoteEq c z a) (hk : ∀ n, W.kap n = 1) {i j : I} {t : ℕ}
+    (hi : 0 < a i (at' t)) (hj : 0 < a j (at' t)) :
+    eatN W c z a j (at' (t + 1)) ^ W.σ j / eatN W c z a i (at' (t + 1)) ^ W.σ i
+      = (W.P.β j / W.P.β i)
+        * (eatN W c z a j (at' t) ^ W.σ j / eatN W c z a i (at' t) ^ W.σ i) :=
+  le_antisymm (weighted_step_le b ho h hk hj) (weighted_step_ge b ho h hk hi)
+
+/-- **Somebody holds claims at every date (PROVED).** In an outcome in
+the band, the claims carried out at a date add up to a number at
+least the floor of the band, by clearing, so they are not all zero.
+The floor is paid for by the band; nothing is received from nowhere. -/
+theorem somebody_holds (G : Givens W lbar k m0 M cT e)
+    (h : Out W c z a m0 M cT) (t : ℕ) : ∃ m, 0 < a m (at' t) := by
+  by_contra hno
+  push_neg at hno
+  have hz : ∀ m, a m (at' t) = 0 := fun m =>
+    le_antisymm (hno m) (h.votes.limits m _).1
+  have hclear := h.votes.clear (at' t)
+  rw [sum_eq_zero fun m _ => hz m] at hclear
+  have hband := (h.band (at' t)).1
+  linarith [G.m0_pos]
+
+/-- **With two households, a date the less patient is out is a
+reverse-step date (PROVED).** Somebody holds at that date by
+`somebody_holds`, and it is not the less patient, so it is the more
+patient, and `weighted_step_ge` applies: the weighted ratio is
+multiplied by at least the ratio of the patiences. -/
+theorem two_person_out_step_ge [W.Plain]
+    (G : Givens W lbar k m0 M cT e) (h : Out W c z a m0 M cT)
+    (hk : ∀ n, W.kap n = 1) {i j : I} (h2 : ∀ m, m = i ∨ m = j)
+    {t : ℕ} (hj : a j (at' t) = 0) :
+    (W.P.β j / W.P.β i)
+        * (eatN W c z a j (at' t) ^ W.σ j / eatN W c z a i (at' t) ^ W.σ i)
+      ≤ eatN W c z a j (at' (t + 1)) ^ W.σ j
+        / eatN W c z a i (at' (t + 1)) ^ W.σ i := by
+  obtain ⟨m, hm⟩ := somebody_holds G h t
+  rcases h2 m with rfl | rfl
+  · exact weighted_step_ge G.base G.ok h.votes hk hm
+  · rw [hj] at hm
+    exact absurd hm (lt_irrefl 0)
+
+/-- **Coming back eats below pay, and needs the return held down
+(PROVED).** If the less patient holds nothing at date `t` and holds
+claims at date `t + 1`, then at date `t + 1` it eats less than its
+pay there: no claims come into that date, and the claims it carries
+out are taken off its pay in its budget. And its patience times the
+return into date `t + 1` is at most what it eats there over what it
+ate at date `t`, to its curvature, by its margin inequality. A return
+into the comeback date above that eating ratio rules the comeback
+out. The pay and the return are the outcome's own. -/
+theorem come_back_eats_below_pay (b : VoteBase W.toVData lbar)
+    (ho : InfOK W lbar k) (h : W.VoteEq c z a) (hk : ∀ n, W.kap n = 1)
+    {j : I} {t : ℕ} (hj : a j (at' t) = 0) (hj1 : 0 < a j (at' (t + 1))) :
+    eatN W c z a j (at' (t + 1)) < W.y c z j (at' (t + 1))
+      ∧ W.P.β j * W.r c z (at' (t + 1))
+        ≤ (eatN W c z a j (at' (t + 1)) / eatN W c z a j (at' t)) ^ W.σ j := by
+  have hcj : ∀ m, 0 < eatN W c z a j m := h.pos j
+  constructor
+  · show W.r c z (at' (t + 1)) * ain (W.house c) j (a j) (at' (t + 1))
+        + W.y c z j (at' (t + 1)) - a j (at' (t + 1)) < W.y c z j (at' (t + 1))
+    rw [CompleteLoopLongShare.ain_succ, hj]
+    simp
+    exact hj1
+  · have ej : W.P.β j * W.r c z (at' (t + 1)) * eatN W c z a j (at' (t + 1)) ^ (-W.σ j)
+        ≤ eatN W c z a j (at' t) ^ (-W.σ j) :=
+      euler_ge b ho hk h j t
+    rw [Real.rpow_neg (hcj _).le, Real.rpow_neg (hcj _).le] at ej
+    have ej2 : (W.P.β j * W.r c z (at' (t + 1))) / eatN W c z a j (at' (t + 1)) ^ W.σ j
+        ≤ 1 / eatN W c z a j (at' t) ^ W.σ j := by
+      simpa [div_eq_mul_inv, one_div, mul_assoc] using ej
+    have h3 := (div_le_div_iff₀ (Real.rpow_pos_of_pos (hcj _) _)
+      (Real.rpow_pos_of_pos (hcj _) _)).1 ej2
+    rw [Real.div_rpow (hcj _).le (hcj _).le,
+      le_div_iff₀ (Real.rpow_pos_of_pos (hcj _) _)]
+    linarith
+
+/-- **In two outcomes, out for good or back again and again, in each
+(PROVED).** Two outcomes in one band, with the same split and the
+same path of compute, savers differing in patience, curvatures
+anything, the less patient doing some of the work. In each outcome
+the less patient holds no claims at dates that never stop coming,
+and in each it either stays out from some date on or comes back at
+dates that never stop coming. There is no third shape, and which
+shape occurs is not decided here. Two outcomes themselves are
+neither given nor ruled out. -/
+theorem pair_out_for_good_or_back [W.Plain]
+    (G : Givens W lbar k m0 M cT e) (hk : ∀ n, W.kap n = 1)
+    {i j : I} (hβ : W.P.β j < W.P.β i) (hℓj : 0 < W.ℓ j)
+    (h : Pair W c z a z' a' m0 M cT) :
+    ((∃ T, ∀ t, T ≤ t → a j (at' t) = 0)
+      ∨ (∀ T, ∃ t, T ≤ t ∧ 0 < a j (at' t)))
+    ∧ ((∃ T, ∀ t, T ≤ t → a' j (at' t) = 0)
+      ∨ (∀ T, ∃ t, T ≤ t ∧ 0 < a' j (at' t)))
+    ∧ (∀ T, ∃ t, T ≤ t ∧ a j (at' t) = 0)
+    ∧ (∀ T, ∃ t, T ≤ t ∧ a' j (at' t) = 0) := by
+  have shape : ∀ {z : Plan (IHist Unit)} {a : I → IHist Unit → ℝ},
+      Out W c z a m0 M cT →
+      (∃ T, ∀ t, T ≤ t → a j (at' t) = 0)
+        ∨ (∀ T, ∃ t, T ≤ t ∧ 0 < a j (at' t)) := by
+    intro z a ha
+    by_cases hstay : ∃ T, ∀ t, T ≤ t → a j (at' t) = 0
+    · exact Or.inl hstay
+    · refine Or.inr fun T => ?_
+      push_neg at hstay
+      obtain ⟨t, htT, ht0⟩ := hstay T
+      exact ⟨t, htT, lt_of_le_of_ne (ha.votes.limits j _).1 (Ne.symm ht0)⟩
+  exact ⟨shape h.one, shape h.two,
+    fun T => (pair_less_patient_runs_out G hk hβ hℓj h T).1,
+    fun T => (pair_less_patient_runs_out G hk hβ hℓj h T).2⟩
+
+/-- **Stays out also occurs at the margin level (witness).** Paths at
+a fixed return of `9 / 8`, patiences `8 / 9` and `25 / 32`,
+curvature `2`. The more patient eats `3` at every date and meets its
+margin equation at every date. The less patient eats its pay of `4`
+and holds nothing at any date, meeting the margin inequality and its
+budget at every date. What each eats stays between the same floor
+and top as in `stays_out_NEGATIVE`. These are paths meeting the
+equations, not an outcome of the core: the pay is assumed, and the
+more patient's budget, clearing, the vote and the link from capital
+to the return are absent. With `stays_out_NEGATIVE`, both shapes of
+`pair_out_for_good_or_back` occur at the margin level. -/
+theorem stays_out_witness :
+    ∃ ci cj aj r : ℕ → ℝ, ∃ βi βj σ y : ℝ,
+      0 < βj ∧ βj < βi ∧ βi < 1 ∧ 1 < σ ∧ 0 < y ∧ (∀ t, 0 < r t) ∧
+      (∀ t, 3 ≤ ci t ∧ ci t ≤ 4) ∧ (∀ t, 4 ≤ cj t ∧ cj t ≤ 5) ∧
+      (∀ t, 0 ≤ aj t) ∧
+      (∀ t, ci t ^ (-σ) = βi * r (t + 1) * ci (t + 1) ^ (-σ)) ∧
+      (∀ t, βj * r (t + 1) * cj (t + 1) ^ (-σ) ≤ cj t ^ (-σ)) ∧
+      (∀ t, 0 < aj t → cj t ^ (-σ) = βj * r (t + 1) * cj (t + 1) ^ (-σ)) ∧
+      cj 0 = y - aj 0 ∧
+      (∀ t, cj (t + 1) = y + r (t + 1) * aj t - aj (t + 1)) ∧
+      (∀ T, ∃ t, T ≤ t ∧ aj t = 0) ∧ (∀ t, aj t = 0) := by
+  have he : ∀ x : ℝ, 0 < x → x ^ (-(2 : ℝ)) = 1 / (x * x) := fun x hx => by
+    rw [show (-(2 : ℝ)) = -((2 : ℕ) : ℝ) by norm_num,
+      Real.rpow_neg hx.le, Real.rpow_natCast, pow_two, one_div]
+  refine ⟨fun _ => 3, fun _ => 4, fun _ => 0, fun _ => 9 / 8,
+    8 / 9, 25 / 32, 2, 4,
+    by norm_num, by norm_num, by norm_num, by norm_num, by norm_num,
+    fun t => by norm_num,
+    fun t => by norm_num,
+    fun t => by norm_num,
+    fun t => le_rfl,
+    fun t => by rw [he 3 (by norm_num)]; norm_num,
+    fun t => by rw [he 4 (by norm_num)]; norm_num,
+    fun t ht0 => absurd ht0 (lt_irrefl 0),
+    by norm_num,
+    fun t => by norm_num,
+    fun T => ⟨T, le_rfl, rfl⟩,
+    fun t => rfl⟩
+
 end CoreWhoRunsOut
 
 #print axioms CoreWhoRunsOut.weighted_step_le
 #print axioms CoreWhoRunsOut.less_patient_runs_out_unlike_curvature
 #print axioms CoreWhoRunsOut.pair_less_patient_runs_out
 #print axioms CoreWhoRunsOut.stays_out_NEGATIVE
+#print axioms CoreWhoRunsOut.weighted_step_ge
+#print axioms CoreWhoRunsOut.weighted_step_eq
+#print axioms CoreWhoRunsOut.somebody_holds
+#print axioms CoreWhoRunsOut.two_person_out_step_ge
+#print axioms CoreWhoRunsOut.come_back_eats_below_pay
+#print axioms CoreWhoRunsOut.pair_out_for_good_or_back
+#print axioms CoreWhoRunsOut.stays_out_witness
