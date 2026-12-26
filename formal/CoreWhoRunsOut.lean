@@ -87,6 +87,18 @@ second outcome with differing savers.
   stop coming, and in each it either stays out from some date on or
   comes back at dates that never stop coming. There is no third
   shape. Which shape occurs in an outcome is not decided here.
+- `holder_return_eq`: a holder pins the return to its eating growth.
+  Patience times the return into the next date is exactly eating at
+  the next date over eating at this date, to its curvature, by
+  `euler_line`. Two outcomes in which the same household holds at a
+  date and the returns into the next date differ are outcomes in
+  which its eating growth differs there.
+- `two_person_more_patient_holds_often` and
+  `pair_more_patient_holds_often`: with only the two households, the
+  more patient holds claims at dates that never stop coming, in one
+  outcome and in each of two outcomes, because the less patient is
+  out at such dates and somebody holds at each of them. Holding at
+  every late date is not shown.
 
 ## NEGATIVE
 
@@ -520,11 +532,10 @@ theorem weighted_step_ge (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
       = (W.P.β j * W.r c z (at' (t + 1)) * eatN W c z a j (at' t) ^ W.σ j)
           / (W.P.β i * W.r c z (at' (t + 1)) * eatN W c z a i (at' t) ^ W.σ i) := by
         field_simp [hR.ne', hβi.ne', (Real.rpow_pos_of_pos (hci (at' t)) (W.σ i)).ne']
-        ring
     _ ≤ eatN W c z a j (at' (t + 1)) ^ W.σ j
           / (W.P.β i * W.r c z (at' (t + 1)) * eatN W c z a i (at' t) ^ W.σ i) :=
-        (div_le_div_right (mul_pos (mul_pos hβi hR)
-          (Real.rpow_pos_of_pos (hci _) _))).2 gj
+        div_le_div_of_nonneg_right gj
+          (mul_pos (mul_pos hβi hR) (Real.rpow_pos_of_pos (hci _) _)).le
     _ = eatN W c z a j (at' (t + 1)) ^ W.σ j
           / eatN W c z a i (at' (t + 1)) ^ W.σ i := by rw [gi]
 
@@ -547,7 +558,7 @@ The floor is paid for by the band; nothing is received from nowhere. -/
 theorem somebody_holds (G : Givens W lbar k m0 M cT e)
     (h : Out W c z a m0 M cT) (t : ℕ) : ∃ m, 0 < a m (at' t) := by
   by_contra hno
-  push_neg at hno
+  push Not at hno
   have hz : ∀ m, a m (at' t) = 0 := fun m =>
     le_antisymm (hno m) (h.votes.limits m _).1
   have hclear := h.votes.clear (at' t)
@@ -636,7 +647,7 @@ theorem pair_out_for_good_or_back [W.Plain]
     by_cases hstay : ∃ T, ∀ t, T ≤ t → a j (at' t) = 0
     · exact Or.inl hstay
     · refine Or.inr fun T => ?_
-      push_neg at hstay
+      push Not at hstay
       obtain ⟨t, htT, ht0⟩ := hstay T
       exact ⟨t, htT, lt_of_le_of_ne (ha.votes.limits j _).1 (Ne.symm ht0)⟩
   exact ⟨shape h.one, shape h.two,
@@ -683,6 +694,65 @@ theorem stays_out_witness :
     fun T => ⟨T, le_rfl, rfl⟩,
     fun t => rfl⟩
 
+/-- **A holder pins the return to its eating growth (PROVED).** If a
+household holds claims at date `t`, its patience times the return
+into date `t + 1` is exactly what it eats at date `t + 1` over what
+it eats at date `t`, to its curvature, by its margin equation
+`CompleteLoopLongShare.euler_line`. So two outcomes in which the
+same household holds at a date and the returns into the next date
+differ are outcomes in which that household's eating growth differs
+there; the return is the outcome's own, nothing is assumed. -/
+theorem holder_return_eq (b : VoteBase W.toVData lbar)
+    (ho : InfOK W lbar k) (h : W.VoteEq c z a) (hk : ∀ n, W.kap n = 1)
+    {j : I} {t : ℕ} (hj : 0 < a j (at' t)) :
+    W.P.β j * W.r c z (at' (t + 1))
+      = (eatN W c z a j (at' (t + 1)) / eatN W c z a j (at' t)) ^ W.σ j := by
+  have hcj : ∀ m, 0 < eatN W c z a j m := h.pos j
+  have ej : eatN W c z a j (at' t) ^ (-W.σ j)
+      = W.P.β j * W.r c z (at' (t + 1)) * eatN W c z a j (at' (t + 1)) ^ (-W.σ j) :=
+    euler_line b ho hk h hj
+  rw [Real.rpow_neg (hcj _).le, Real.rpow_neg (hcj _).le] at ej
+  have ej2 : (1 : ℝ) / eatN W c z a j (at' t) ^ W.σ j
+      = (W.P.β j * W.r c z (at' (t + 1))) / eatN W c z a j (at' (t + 1)) ^ W.σ j := by
+    simpa [div_eq_mul_inv, one_div, mul_assoc] using ej
+  have h3 := (div_eq_div_iff (Real.rpow_pos_of_pos (hcj _) _).ne'
+    (Real.rpow_pos_of_pos (hcj _) _).ne').1 ej2
+  rw [Real.div_rpow (hcj _).le (hcj _).le,
+    eq_div_iff (Real.rpow_pos_of_pos (hcj _) _).ne']
+  linarith
+
+/-- **With two households, the more patient holds again and again
+(PROVED).** The less patient is out at dates that never stop coming
+by `less_patient_runs_out_unlike_curvature`, somebody holds at each
+such date by `somebody_holds`, and with only the two households that
+somebody is the more patient. It is not shown that the more patient
+holds at every late date, and no such claim is made. -/
+theorem two_person_more_patient_holds_often [W.Plain]
+    (G : Givens W lbar k m0 M cT e) (h : Out W c z a m0 M cT)
+    (hk : ∀ n, W.kap n = 1) {i j : I} (h2 : ∀ m, m = i ∨ m = j)
+    (hβ : W.P.β j < W.P.β i) (hℓj : 0 < W.ℓ j) (T : ℕ) :
+    ∃ t, T ≤ t ∧ 0 < a i (at' t) := by
+  obtain ⟨t, htT, ht0⟩ :=
+    less_patient_runs_out_unlike_curvature G h hk hβ hℓj T
+  obtain ⟨m, hm⟩ := somebody_holds G h t
+  rcases h2 m with rfl | rfl
+  · exact ⟨t, htT, hm⟩
+  · rw [ht0] at hm
+    exact absurd hm (lt_irrefl 0)
+
+/-- **In two outcomes with two households, the more patient holds
+again and again in both (PROVED).**
+`two_person_more_patient_holds_often` applied to each outcome of the
+pair. -/
+theorem pair_more_patient_holds_often [W.Plain]
+    (G : Givens W lbar k m0 M cT e) (hk : ∀ n, W.kap n = 1)
+    {i j : I} (h2 : ∀ m, m = i ∨ m = j)
+    (hβ : W.P.β j < W.P.β i) (hℓj : 0 < W.ℓ j)
+    (h : Pair W c z a z' a' m0 M cT) (T : ℕ) :
+    (∃ t, T ≤ t ∧ 0 < a i (at' t)) ∧ ∃ t, T ≤ t ∧ 0 < a' i (at' t) :=
+  ⟨two_person_more_patient_holds_often G h.one hk h2 hβ hℓj T,
+    two_person_more_patient_holds_often G h.two hk h2 hβ hℓj T⟩
+
 end CoreWhoRunsOut
 
 #print axioms CoreWhoRunsOut.weighted_step_le
@@ -696,3 +766,6 @@ end CoreWhoRunsOut
 #print axioms CoreWhoRunsOut.come_back_eats_below_pay
 #print axioms CoreWhoRunsOut.pair_out_for_good_or_back
 #print axioms CoreWhoRunsOut.stays_out_witness
+#print axioms CoreWhoRunsOut.holder_return_eq
+#print axioms CoreWhoRunsOut.two_person_more_patient_holds_often
+#print axioms CoreWhoRunsOut.pair_more_patient_holds_often
