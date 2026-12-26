@@ -27,7 +27,7 @@ every date. Household `j` earns the part `f j` of them at the first date, and th
 
 ## Limits
 
-- This is one class of economies with a closed form. Existence with loans in every economy of the core is OPEN.
+- This is one class of economies with a closed form. For small limits, `CompleteLoopBorrowForever.small_limit_loop` gives an equilibrium in every economy of the core. For limits that are not small that is OPEN.
 - `loan_helps` is at given prices. With the lower limit other prices would clear the market, and then somebody else may gain or lose.
 - The debt is never paid down. It is not a debt that grows: what is owed is the same at every date.
 - There are no shocks here, so nothing is said about loans that go wrong.

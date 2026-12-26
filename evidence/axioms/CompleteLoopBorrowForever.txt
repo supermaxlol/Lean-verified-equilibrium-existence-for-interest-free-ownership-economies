@@ -1,0 +1,16 @@
+'CompleteLoopBorrowForever.zero_is_core_inf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopBorrowForever.cutS_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopBorrowForever.bef_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopBorrowForever.cut_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopBorrowForever.cutN_emb' does not depend on any axioms
+'CompleteLoopBorrowForever.emb_cutN' does not depend on any axioms
+'CompleteLoopBorrowForever.slopes_tend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopBorrowForever.slopesF_of_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopBorrowForever.loans_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopBorrowForever.gainF_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopBorrowForever.oweF_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopBorrowForever.kFl_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopBorrowForever.split_unbeatenF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopBorrowForever.invest_unbeatenF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopBorrowForever.small_limit_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopBorrowForever.small_limit_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
