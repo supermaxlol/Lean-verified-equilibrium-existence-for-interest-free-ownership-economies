@@ -6,7 +6,64 @@ Author: Shehzad Ahmed
 import CompleteLoopBorrowZero
 
 /-!
-HEADER
+# Loans with a fixed interest, beside the core
+
+The core has no loan with a fixed interest. This file is a comparison. It asks what such a loan would
+do in the core, and what it would cost. It must be kept apart from a loan in claims
+(`CompleteLoopBorrowForever`), where the lender shares good and bad years.
+
+## The loan
+
+- At a node one can lend or borrow at the price `q n`. One unit pays one good at the next date, the same at
+  every shock. The interest is `1 / q n - 1`.
+- **The limit** `s j n` is on the goods borrowed now. What is due at the next date is then at most `s j n / q n`.
+- **The market clears** when loans add up to zero at every node. Claims add up to capital, as in the core. So
+  goods add up as in the core, with no new term (`goods_same`).
+- **Default** is that what is due is more than a household can pay. There is none here, because loans have to be
+  safe (`Safe`): the most that `j` can owe is at most its pay for work at every next node. Then every plan
+  within the limits can be paid, at every shock, with financing shut and without a new loan (`safe_pays`).
+- While financing is shut no loan is made. An old one is due and is paid.
+- **Votes** go with claims held. A loan gives no vote. Voters compare plans that may lend and owe.
+
+## PROVED
+
+- `price_supports`: take a vote equilibrium of the core in the band, with real shocks and closures, and safe
+  limits. Let the price be at least what a safe unit is worth to each household, and just that for who may
+  owe. Then it is an equilibrium with fixed loans, votes included, and nobody lends.
+- `priced_core`: so every equilibrium of the core in the band has a fixed interest at which nobody wants to lend,
+  when nobody may owe. It is set by the household that values a safe unit most. The core tells it
+  without having the loan.
+- `alike_no_loans`: households in proportion, with the same patience and curvature. A safe unit is worth the same
+  to all. So at one interest nobody lends or owes, for all limits at which loans are safe.
+- `claims_to_fixed`: when the return of the next date is known one date ahead and financing is open, a fixed loan
+  at that return is the loan in claims. Meals, goods and the sums borrowed are the same.
+- `fixed_small_loop`: so for every economy of the core without shocks, and small limits, there are best plans
+  with fixed loans and cleared markets, with no last date. The decisions are those voted when loans are in claims.
+- `quiet_votes`: where no ballot moves anybody's income, such an allocation is a vote equilibrium for every rule.
+- `zero_is_core_fixed`: with the limit zero it is the core.
+- `loan_bound`: the step behind it. It says how much a rival plan with loans can be ahead at a given depth.
+- `fixed_witness`: yearly numbers. A worker owes at every date at an interest of `1/24`, in a vote equilibrium.
+- `no_loans_witness`: yearly numbers with real shocks and closures. Everybody may owe and nobody does.
+
+## NEGATIVE
+
+- `default_NEGATIVE`: drop only that loans are safe. A household that owes all it may can come to a shock at which
+  it can't pay, whatever it plans.
+- `differ_NEGATIVE`: with returns that differ between two shocks, no fixed payment is a loan in claims.
+- `stakes_differ_NEGATIVE`: with a loan in claims a change in the return reaches lender and debtor. With a fixed
+  loan it reaches only who holds the claims. So a household can gain from a ballot with one loan and lose from the
+  same ballot with the other. This is why `fixed_small_loop` says nothing about votes. It is about given numbers,
+  not about an equilibrium in which the outcome of a vote differs.
+
+## Limits
+
+- With real shocks, an equilibrium in which somebody does owe at a fixed interest is **OPEN**, also for small limits.
+- Existence with fixed loans and with ballots that matter is **OPEN**, also without shocks.
+- In `priced_core` nobody may owe. When some may owe and value a safe unit less than others, there would be trade.
+  That is the open case above.
+- Loans that can be missed, with a price that foresees it, are not here.
+- The limits are given. The band is asked of the equilibrium, as in `CompleteLoopBorrowZero`.
+- Not claimed: that a fixed interest is allowed or good, or that it is better or worse than sharing.
 -/
 
 namespace CompleteLoopFixedLoan
@@ -356,6 +413,7 @@ theorem yF_none (q : IHist S → ℝ) (y : I → IHist S → ℝ) : yF q (fun _ 
   unfold yF bef
   rcases (itree S).par n with _ | m <;> simp
 
+omit [Fintype S] in
 /-- **Goods add up as in the core (PROVED).** What households eat is what claims bring, pay, and
 no capital carried on. Loans add no term, since what one gets another gives at the same node. -/
 theorem goods_same (h : ∀ n, ∑ j, d j n = 0) (hx : ∑ j, W.x0 j = 1) (hc : ∀ n, z n 0 = ∑ j, a j n)
@@ -633,6 +691,7 @@ theorem price_supports [Nonempty S] [DecidableEq S] (hb : VoteBase W.toVData lba
             omega)]
         ring }
 
+omit [Fintype S] in
 /-- Pay for work is above one floor per unit of labour, at every node. -/
 theorem pay_low (hfull : VHypT (W.full c) lbar M ch (fun _ => m0)) (hzB : z ∈ ZBox (W.full c) M ch)
     (hband : ∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) : ∃ wl, 0 < wl ∧ ∀ j n, W.lq * W.ℓ j * wl ≤ W.y c z j n := by
@@ -784,7 +843,7 @@ noncomputable def lentPart (p : I → IHist S → ℝ) (n : IHist S) : ℝ :=
 noncomputable def keepClaims (p : I → IHist S → ℝ) (j : I) (n : IHist S) : ℝ :=
   (1 - lentPart p n) * max 0 (p j n)
 
-omit [DecidableEq I] [Fintype S] in
+omit [Fintype I] [DecidableEq I] [Fintype S] in
 /-- When the return of the next date is known, claims and fixed loans at `1 / q` equal to it feed a
 household alike. -/
 theorem eats_same (E : TreeEcon (IHist S) I) (htr : E.tr = itree S) {r : IHist S → ℝ}
@@ -908,4 +967,248 @@ theorem quiet_votes {lbar : ℝ} (hb : VoteBase W.toVData lbar) (hz : ∀ n, 0 <
 
 end Economy
 
+/-- **Small fixed loans in every economy of the core without shocks (PROVED).** Financing is open. From
+the data come one band and one `ε > 0`. For all limits up to `ε` times least labour, on the goods
+borrowed at a date, there are best plans with fixed loans and cleared markets, with no last date.
+The interest is the return on claims. The decisions are those that people vote for when the same
+loans are made in claims. That these decisions win a vote with fixed loans is not said. -/
+theorem fixed_small_loop {I κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J] [Nonempty I]
+    {D : VData I κ J} {lbar : ℝ} (hb : VoteBase D lbar)
+    (hj : ∀ j, 0 < D.ℓ j ∨ D.P.β j * (1 - D.P.δ) ^ (1 - D.σ j) < 1) :
+    ∃ m0 M cT ch ε, 0 < m0 ∧ 0 < cT ∧ 0 < ε ∧
+      ∀ (S : Type u) [Fintype S] [DecidableEq S] [Unique S] (W : VInf S I κ J), W.toVData = D →
+      InfOK W lbar 0 → (∀ n, W.kap n = 1) → ∀ s, SmallF W s ε →
+        ∃ (z : Plan (IHist S)) (p : I → IHist S → ℝ) (R : IHist S → ℝ), VoteEqF W s cT z p ∧
+          InBand m0 M cT ch z ∧ (∀ n, 0 < R n ∧ W.r cT z (ich n default) = R n) ∧
+          AllocX W s cT (fun n => 1 / R n) z (keepClaims p)
+            (fun j n => R n * (p j n - keepClaims p j n)) := by
+  obtain ⟨m0, M, cT, ch, ε, h1, h2, h3, h4, h5, H⟩ := small_limit_data.{u} hb 0 hj
+  refine ⟨m0, M, cT, ch, ε, h1, h4, h5, fun S _ _ _ W hW h ho s l => ?_⟩
+  obtain ⟨hfull, H2⟩ := H S W hW h
+  subst hW
+  obtain ⟨hl, z, p, hv, hband, hzB⟩ := H2 s l
+  have hnp := (nums_hold_plain (V := W.full cT) (ψ := fun _ => m0) (M := M) (z := z) fun n _ => hband n).1
+  have hmk : ∀ n, m0 ≤ kFl (W.full cT) (fun _ => m0) n := fun n => kFl_ge hfull h2 n
+  have hr : ∀ n, 0 < W.r cT z n := fun n => by
+    have g := (ret_mem hfull hzB h1 hmk n).1
+    rw [hnp] at g
+    exact (show 0 < 1 - W.P.δ by linarith [hb.δ_lt_one]).trans_le g
+  refine ⟨z, p, fun n => W.r cT z (ich n default), hv, fun n => ⟨hband n, (hzB n).2.1⟩,
+    fun n => ⟨hr _, rfl⟩, claims_to_fixed hv.toAllocF l.lims.nonneg ho
+      (fun n => h1.trans_le (hband n).1) (fun n t => by rw [Subsingleton.elim t default])
+      (fun n => hr _) fun j n t => ?_⟩
+  rw [Subsingleton.elim t default, div_div_eq_mul_div, div_one]
+  have g := lift_low hfull hzB hl (by norm_num) h1 hmk j (ich n default)
+  rw [hnp] at g
+  have g2 := mul_nonneg (lab_nonneg hfull j (ich n default)) (low_pos hfull (ich n default)).le
+  have g3 : bef (W.full cT).tr s j (ich n default) = s j n := by
+    unfold bef; rw [show (W.full cT).tr.par (ich n default) = some n from ipar_ich n _]
+  unfold lift at g
+  rw [g3] at g
+  show s j n * W.r cT z (ich n default) ≤ W.y cT z j (ich n default)
+  have e1 : (nums (W.full cT) plain z).2 j (ich n default) = W.y cT z j (ich n default) := rfl
+  have e2 : (nums (W.full cT) plain z).1 (ich n default) = W.r cT z (ich n default) := rfl
+  rw [e1, e2] at g
+  linarith
+
+/-! ## Witnesses -/
+
+section Witness
+
+open CompleteLoopLoansUsed CompleteLoopLongShareWorkers CompleteLoopLongShare CompleteLoopBorrowSmall
+  CompleteLoopOneOutcome
+open CompleteLoopTreeRangeWitness (scarceP)
+open CompleteLoopCapitalRange (ordP)
+open CompleteLoopRationed (capTot capTot_pos)
+open CompleteLoopVoteMarket (fixedL)
+
+/-- **Witness: a worker owes at a fixed interest (PROVED).** The yearly economy of
+`CompleteLoopLoansUsed.loans_witness`, with no shocks. The interest is `1/24`, about 4% a year. At every
+date the worker borrows `6/25` of a year's wages and has a quarter of those wages to pay a year
+later. It may borrow up to a quarter. This is a vote equilibrium with no last date, with votes by
+claims. -/
+theorem fixed_witness : ∃ (K c w : ℝ) (z : Plan (IHist Unit)) (a d : Fin 2 → IHist Unit → ℝ), 0 < K ∧
+    0 < w ∧ VoteBase (lateW K c).toVData (1 / 50) ∧ InfOK (lateW K c) (1 / 50) 0 ∧
+    VoteEqX (lateW K c) (fun _ _ => w / 4) c (fun _ => 24 / 25) z a d ∧
+    ∀ n, d 1 n = -(1 / 4 * w) ∧ a 1 n = 0 ∧ d 0 n = 1 / 4 * w ∧ a 0 n = K := by
+  obtain ⟨K, q, hK, hq, hD, hR⟩ := rest_level
+  have b := lateW_base hK hq
+  have ho : InfOK (lateW K q) (1 / 50) 0 := line_ok rfl rfl rfl
+  have hcq : capTot (lateW K q).P = q := by show ∑ _j : Fin 1, q = q; simp
+  have eα : (lateW K q).prod.α = 33 / 100 := by show (twinP q).α = _; norm_num [twinP, scarceP, ordP]
+  have eδ : (lateW K q).P.δ = 2 / 25 := by show (twinP q).δ = _; norm_num [twinP, scarceP, ordP]
+  have hpat : ∀ j, (lateW K q).P.β j * rate (lateW K q) (1 / 100) = 1 := fun j => by
+    unfold rate
+    rw [hcq, eα, eδ]
+    show 24 / 25 * ((33 / 100 - 0 * (1 / 100)) * (fixedL (restP K q)).Y q K / K + (1 - 2 / 25)) = 1
+    linear_combination hR
+  have h : Rests (lateW K q) q (1 / 100) firstPart :=
+    { opened := fun _ => rfl, levy := fun _ => rfl, wear := rfl
+      plenty := by rw [hcq]; exact hD.le
+      floor := hcq.ge
+      split := rfl
+      patience := hpat
+      first := fun j => by show lateLab j (at' 0) = _; unfold lateLab; exact ite_eq_left rfl
+      later := fun j t => by
+        show lateLab j (at' (t + 1)) = _; unfold lateLab; exact ite_eq_right (Nat.succ_ne_zero t) }
+  have hrate : rate (lateW K q) (1 / 100) = 25 / 24 := by
+    have : 24 / 25 * rate (lateW K q) (1 / 100) = 1 := hpat 0
+    linarith
+  set w := wages (lateW K q) (1 / 100) with hw
+  have hw0 : 0 < w := by
+    have eω : (lateW K q).prod.ω = 62 / 100 := by
+      show 1 - (twinP q).α - (twinP q).γ = _; norm_num [twinP, scarceP, ordP]
+    refine mul_pos ?_ (b.mreg.Y_pos (capTot_pos b.reg) hK)
+    rw [eω]; show (0 : ℝ) < 62 / 100 - (1 - 0) * (1 / 100); norm_num
+  have h1 : held (lateW K q) (1 / 100) firstPart 1 = -(6 / 25 * w) := by
+    show 0 * K - (1 / 2 - 1 / 4) * (24 / 25 * w) = _; ring
+  have h0 : held (lateW K q) (1 / 100) firstPart 0 = K + 6 / 25 * w := by
+    show 1 * K - (1 / 2 - 3 / 4) * (24 / 25 * w) = _; ring
+  obtain ⟨-, er, ey, -, eiv⟩ := rest_facts b h
+  have hB := loans_used b ho h (b := fun _ => w / 4) (fun j => by
+    fin_cases j
+    · show _ ≤ held (lateW K q) (1 / 100) firstPart 0
+      rw [h0]; linarith
+    · show _ ≤ held (lateW K q) (1 / 100) firstPart 1
+      rw [h1]; linarith)
+  set z := still (lateW K q).P.K0 (capTot (lateW K q).P) (lateW K q).tlo with hz
+  set p : Fin 2 → IHist Unit → ℝ := fun j _ => held (lateW K q) (1 / 100) firstPart j with hp
+  have hF := (open_same (b := fun _ => w / 4) fun _ => rfl).mpr hB
+  have hz0 : ∀ n, 0 < z n 0 := fun _ => hK
+  have hlast : ∀ (n : IHist Unit) t, (lateW K q).y q z 1 (ich n t) = 1 / 2 * w
+      ∧ (lateW K q).y q z 0 (ich n t) = 1 / 2 * w := fun n t => by
+    have g : ∀ j : Fin 2, (lateW K q).y q z j (ich n t) = 1 / 2 * w := fun j => by
+      rw [ey]
+      show lateLab j (ich n t) * w = _
+      unfold lateLab
+      rw [ite_eq_right (show ¬ (ich n t).1 = 0 from Nat.succ_ne_zero _)]
+    exact ⟨g 1, g 0⟩
+  have hX := claims_to_fixed (rr := fun _ => 25 / 24) hF.toAllocF (fun _ _ => by positivity) (fun _ => rfl) hz0
+    (fun n t => by rw [er, hrate]) (fun _ => by norm_num) (fun j n t => by
+      have : (lateW K q).y q z j (ich n t) = 1 / 2 * w := by
+        fin_cases j
+        · exact (hlast n t).2
+        · exact (hlast n t).1
+      rw [this, div_div_eq_mul_div, div_one]
+      linarith)
+  have e1 : ∀ n, p 1 n = -(6 / 25 * w) := fun _ => h1
+  have e0 : ∀ n, p 0 n = K + 6 / 25 * w := fun _ => h0
+  have k1 : ∀ n, keepClaims p 1 n = 0 := fun n => by
+    unfold keepClaims
+    rw [e1 n, max_eq_left (by linarith), mul_zero]
+  have k0 : ∀ n, keepClaims p 0 n = K := fun n => by
+    unfold keepClaims lentPart
+    rw [Fin.sum_univ_two, Fin.sum_univ_two, e0 n, e1 n, max_eq_left (show -(K + 6 / 25 * w) ≤ 0 by linarith),
+      max_eq_right (show 0 ≤ - -(6 / 25 * w) by linarith),
+      max_eq_right (show 0 ≤ K + 6 / 25 * w by linarith), max_eq_left (show -(6 / 25 * w) ≤ 0 by linarith)]
+    have : K + 6 / 25 * w ≠ 0 := by positivity
+    field_simp
+    ring
+  have eq1 : (fun _ : IHist Unit => 1 / (25 / 24 : ℝ)) = fun _ => 24 / 25 := by funext; norm_num
+  rw [eq1] at hX
+  refine ⟨K, q, w, z, _, _, hK, hw0, b, ho, quiet_votes b hz0 hX (fun n τ hτ => ?_)
+    (fun n θ _ => eiv (keepClaims p) n θ), fun n => ?_⟩
+  · have hτ' : τ = z n 2 := le_antisymm hτ.2 hτ.1
+    funext i m
+    unfold ySplit VInf.y
+    rw [hτ', sub_self, zero_mul, zero_mul, ite_self, add_zero]
+  · show 25 / 24 * (p 1 n - keepClaims p 1 n) = _ ∧ keepClaims p 1 n = 0 ∧
+      25 / 24 * (p 0 n - keepClaims p 0 n) = _ ∧ keepClaims p 0 n = K
+    rw [k1, k0, e1 n, e0 n]
+    exact ⟨by ring, rfl, by ring, rfl⟩
+
+/-- **Witness with real shocks (PROVED).** Two households that are alike, yearly numbers, a cut in the levy's
+income with chance `1/4` after every history that shuts financing for a date. There is a fixed
+interest at which nobody lends or owes, though everybody may, up to limits above zero. -/
+theorem no_loans_witness : ∃ (c : ℝ) (z : Plan (IHist Bool)) (a s : Fin 2 → IHist Bool → ℝ)
+    (q : IHist Bool → ℝ), 0 < c ∧ (∀ n, 0 < q n) ∧ (∀ j n, 0 < s j n) ∧
+      VoteEqX (twinRisk 1) s c q z a (fun _ _ => 0) := by
+  obtain ⟨hb, ho⟩ := twinRisk_ok one_pos
+  obtain ⟨c, z, a, q, h1, -, h2, -, ⟨s, h3, h4⟩, h5⟩ :=
+    alike_no_loans hb ho ((twin_alike _ _ _ _).inProportion hb)
+  exact ⟨c, z, a, s, q, h1, h2, h3, h5 s (fun j n => (h3 j n).le) h4⟩
+
+end Witness
+
+/-! ## Default, and what a fixed payment can't do -/
+
+section Boundary
+
+variable {S I : Type*}
+
+/-- **Safe loans can always be paid (PROVED).** Whatever a household owes within safe limits, its pay
+at the next node covers it, at every shock and without a new loan. -/
+theorem safe_pays {q : IHist S → ℝ} {s y e : I → IHist S → ℝ} {j : I} (hq : ∀ n, 0 < q n)
+    (hsafe : ∀ n t, s j n / q n ≤ y j (ich n t)) (he : ∀ n, -s j n ≤ q n * e j n) (n : IHist S) (t : S) :
+    0 ≤ y j (ich n t) + bef (itree S) e j (ich n t) := by
+  have h1 : bef (itree S) e j (ich n t) = e j n := by
+    unfold bef; rw [show (itree S).par (ich n t) = some n from ipar_ich n t]
+  rw [h1]
+  have h2 := hsafe n t
+  rw [div_le_iff₀ (hq n)] at h2
+  have h3 := he n
+  by_contra h
+  have h4 := mul_neg_of_pos_of_neg (hq n) (not_le.mp h)
+  linarith
+
+/-- **NEGATIVE: drop only that loans are safe (PROVED).** A household holds no claims and owes all it may.
+At one shock its pay, with all that it may borrow anew, is no more than what is due. Then it has
+nothing to eat there, whatever it plans from that node on. It can't pay. -/
+theorem default_NEGATIVE {E : TreeEcon (IHist S) I} (htr : E.tr = itree S) {r q : IHist S → ℝ}
+    {y s e : I → IHist S → ℝ} {j : I} {b : IHist S → ℝ} {n : IHist S} {t : S} (hb : 0 ≤ b (ich n t))
+    (h0 : b n = 0) (hd : q n * e j n = -s j n) (hq : 0 < q n)
+    (hnew : -s j (ich n t) ≤ q (ich n t) * e j (ich n t))
+    (hshort : y j (ich n t) + s j (ich n t) ≤ s j n / q n) :
+    ¬ 0 < cN E r (yF q e y) j b (ich n t) := by
+  have h1 : bef (itree S) e j (ich n t) = e j n := by
+    unfold bef; rw [show (itree S).par (ich n t) = some n from ipar_ich n t]
+  have h2 : ain E j b (ich n t) = 0 := by
+    unfold ain; rw [htr, show (itree S).par (ich n t) = some n from ipar_ich n t]; exact h0
+  have h3 : e j n = -(s j n / q n) := by
+    field_simp; linarith
+  unfold cN yF
+  rw [h1, h2, h3]
+  intro h
+  linarith
+
+/-- **NEGATIVE: with real shocks the two loans differ (PROVED).** When claims bring different returns at
+two shocks, no fixed payment equals what a loan of claims pays at both. -/
+theorem differ_NEGATIVE {r1 r2 x : ℝ} (hr : r1 ≠ r2) (hx : x ≠ 0) : ¬ ∃ d : ℝ, d = r1 * x ∧ d = r2 * x := by
+  rintro ⟨d, h1, h2⟩
+  exact hr (mul_right_cancel₀ hx (h1.symm.trans h2))
+
+/-- **NEGATIVE: a ballot weighs differently with the two loans (PROVED).** Capital's part of the levy goes up at
+a node. Who holds the part `x` of capital and has the part `l` of labour gains exactly when `x < l`.
+A lender with all of its `1` of capital and `v` lent in claims stands at `1 + v`, and the debtor at `-v`.
+With a fixed loan they stand at `1` and `0`. For a lender with labour `l` between `1` and `1 + v`, one loan
+makes it lose and the other makes it gain. -/
+theorem stakes_differ_NEGATIVE {l v : ℝ} (h1 : 1 < l) (h2 : l < 1 + v) : 0 < l - 1 ∧ l - (1 + v) < 0 :=
+  ⟨by linarith, by linarith⟩
+
+end Boundary
+
 end CompleteLoopFixedLoan
+
+#print axioms CompleteLoopFixedLoan.due_sum
+#print axioms CompleteLoopFixedLoan.slope_nonpos
+#print axioms CompleteLoopFixedLoan.loan_bound
+#print axioms CompleteLoopFixedLoan.yF_none
+#print axioms CompleteLoopFixedLoan.goods_same
+#print axioms CompleteLoopFixedLoan.limit_zero
+#print axioms CompleteLoopFixedLoan.zero_is_core_fixed
+#print axioms CompleteLoopFixedLoan.worth_sum
+#print axioms CompleteLoopFixedLoan.price_supports
+#print axioms CompleteLoopFixedLoan.pay_low
+#print axioms CompleteLoopFixedLoan.worth_pos
+#print axioms CompleteLoopFixedLoan.priced_core
+#print axioms CompleteLoopFixedLoan.alike_no_loans
+#print axioms CompleteLoopFixedLoan.eats_same
+#print axioms CompleteLoopFixedLoan.claims_to_fixed
+#print axioms CompleteLoopFixedLoan.quiet_votes
+#print axioms CompleteLoopFixedLoan.fixed_small_loop
+#print axioms CompleteLoopFixedLoan.fixed_witness
+#print axioms CompleteLoopFixedLoan.no_loans_witness
+#print axioms CompleteLoopFixedLoan.safe_pays
+#print axioms CompleteLoopFixedLoan.default_NEGATIVE
+#print axioms CompleteLoopFixedLoan.differ_NEGATIVE
+#print axioms CompleteLoopFixedLoan.stakes_differ_NEGATIVE
