@@ -1654,7 +1654,7 @@ theorem scarce_top_le {K : ℝ} (hK : 0 < K) :
         = (16 : ℝ) ^ (20 / 19 : ℝ) * (1 / 80) ^ (1 / 19 : ℝ) := by
       unfold CompleteLoopJoins.Atil
       rw [hu]
-      norm_num [scarceP, ordP]
+      norm_num [scarceP, ordP, witY]
     rw [e]
     have e2 : (16 : ℝ) ^ (20 / 19 : ℝ) * (1 / 80) ^ (1 / 19 : ℝ)
         = 16 * (1 / 5) ^ (1 / 19 : ℝ) := by
@@ -1684,7 +1684,7 @@ theorem cheap_rate :
       ← Real.rpow_mul (by norm_num)]
     norm_num
   refine ⟨hρ, ?_⟩
-  rw [hρ]
+  rw [hρ, show (1 / (3 / 2 - 1) : ℝ) = 2 by norm_num, Real.rpow_two]
   norm_num
 
 /-- Output per unit of capital at the yearly numbers is below the
@@ -1705,10 +1705,11 @@ theorem scarce_top_ratio {K : ℝ} (hK : (223 : ℝ) ^ 5 ≤ K) :
     exact Real.rpow_le_rpow (by positivity) hK (by norm_num)
   have h3 : (223 : ℝ) ^ 3 ≤ K ^ (62 / 95 : ℝ) := h2.trans h1
   have e : 16 * K ^ (33 / 95 : ℝ) / K = 16 / K ^ (62 / 95 : ℝ) := by
-    rw [eq_div_iff (Real.rpow_pos_of_pos hK0 _).ne', div_mul_eq_mul_div,
-      eq_div_iff hK0.ne', ← Real.rpow_add hK0]
-    norm_num
-    ring
+    have hprod : K ^ (33 / 95 : ℝ) * K ^ (62 / 95 : ℝ) = K := by
+      rw [← Real.rpow_add hK0]
+      norm_num
+    rw [div_eq_div_iff hK0.ne' (Real.rpow_pos_of_pos hK0 _).ne']
+    linear_combination 16 * hprod
   refine lt_of_le_of_lt (div_le_div_of_nonneg_right (scarce_top_le hK0) hK0.le) ?_
   rw [e, div_lt_iff₀ (Real.rpow_pos_of_pos hK0 _)]
   nlinarith [h3]
@@ -1761,8 +1762,11 @@ theorem cheap_above_threshold {K0 : ℝ} (hK0 : (223 : ℝ) ^ 5 ≤ K0) :
   · intro K hK
     show yearD.prod.top K / K < _
     have htop : yearD.prod.top K = outY scarceP K := rfl
-    rw [htop, cheap_rate.2]
-    exact scarce_top_ratio hK
+    rw [htop]
+    have h := scarce_top_ratio hK
+    rw [← cheap_rate.2] at h
+    refine h.trans_le (le_of_eq ?_)
+    norm_num
 
 end CheapExplicit
 
