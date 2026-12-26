@@ -77,7 +77,19 @@ This file does the following.
   `trade_supports_moving_of_pointwise_blocker_set` replaces the weighted
   sign by the pointwise sign for the blocking set, which by the two
   locality statements is a check at the ballot node, and its children
-  for investment, only.
+  for investment, only. `inv_weighted_eq` makes the investment check
+  exact and finite on both sides of the share in force: at every large
+  depth the weighted sum is `invWeighted`, the node term weighed plus
+  the child terms weighed, by `CompleteLoopVoteTreeCut.dsum_two` and
+  the locality `yInv_sub_eq_zero`. So below the share in force, where a
+  claims holder gains income at the node (`inv_below_NEGATIVE`), it is
+  blocked exactly when the children outweigh the node, weighed:
+  `inv_weighted_nonpos_of_finite` gives the weighted condition from the
+  finite sign, `inv_weighted_pos_NEGATIVE` shows a positive finite sum
+  fails it, and `trade_supports_moving_of_inv_finite_blocker_set`
+  composes the finite sign with the blocking set. Finding the
+  allocation, blocking set and signs from primitives alone remains
+  OPEN below.
 - `fixed_differing_return_witness`: yearly numbers on the `Bool` tree in which the
   return on claims differs between the two shocks and somebody still owes at a fixed
   interest. The levy is `0` after the good shock at the second date, `1/50` after the
@@ -146,6 +158,17 @@ This file does the following.
   bound of its ballot is essential and the sign in the blocker argument
   really flips. With that blocker decisive alone, no interior split is an
   equilibrium at all (`split_at_lower_of_blocker`).
+- `inv_weighted_pos_NEGATIVE`: drop only that the finite weighted sum of
+  an investment ballot is nonpositive. If `invWeighted` is positive the
+  weighted condition fails at every large depth, since the weighted sum
+  is the finite sum itself (`inv_weighted_eq`). The finite sign is the
+  exact boundary of the weighted argument for a two-sided investment
+  ballot. It does not by itself show a gain.
+- `differing_patience_no_owe_NEGATIVE`: drop only that the borrower
+  limit is somewhere positive. With the limit zero everywhere nobody
+  owes (`limit_zero_no_trade`), however much patience differs. Differing
+  patience alone does not make somebody owe; a positive safe limit is
+  part of what general existence from primitives has to supply.
 
 ## Where every quantity is paid for
 
@@ -197,6 +220,17 @@ This file does the following.
   one, so the two changes sum to zero. CANCELS. No meal, claim or loan in
   force changes: this is the ballot's income change, weighed in
   `no_gainX_of_weighted_nonpos`, not a payment made in the equilibrium.
+- The income an investment ballot moves is paid for across its two dates.
+  At the ballot node the owners of claims pay for the investment made
+  there, in their claims parts (`yInv_sub_at_node`): a ballot below the
+  share in force hands that payment back at the node. At each child the
+  income change is the change in output and rent income from the
+  capacity carried out (`yInv_sub`), which is that same investment
+  arriving as capacity. PAID, by the investment not made at the node
+  against the capacity not carried to the children. `invWeighted` only
+  weighs those two dated changes at marginal utility; it creates no
+  goods. A child income gain with no investment paid for at the node is
+  NOWHERE in this file.
 - A payment that insured the worker against a return that differs by shock, with no
   levy, wage or labour difference paying for it, is NOWHERE in this file.
 
@@ -209,6 +243,10 @@ This file does the following.
   condition, the varying-return bracket condition, safety, clearing and the terminal
   terms together. No counterexample is claimed: the differing-return witness shows
   the conditions can hold with a return that differs by shock, in one economy.
+  Differing patience alone cannot be the whole hypothesis:
+  `differing_patience_no_owe_NEGATIVE` shows nobody owes at a zero limit
+  however much patience differs, so a positive safe limit is part of the
+  missing step, not a detail.
 - Existence with ballots that move incomes in general is **OPEN**, as in
   `CompleteLoopFixedLoan`. What is shown is narrower and exact: a support
   theorem when a named household is in every decisive coalition and its
@@ -222,7 +260,14 @@ This file does the following.
   single value), a ballot under which every member of every decisive
   coalition has weighted income rising, an investment ballot that moves incomes
   in the witness (there is compute to spare there), and finding the
-  allocation, blocker and sign from primitives alone. In the
+  allocation, blocker and sign from primitives alone. For investment the
+  sign itself is no longer the open part: it is the finite sign of
+  `invWeighted`, exact on both sides of the share in force
+  (`inv_weighted_eq`, `inv_weighted_pos_NEGATIVE`). What remains open is
+  an economy, found from primitives, in which that sign is nonpositive
+  for a blocking set at every ballot while somebody owes, and a ballot
+  under which every member of every decisive coalition has a positive
+  finite sum and really gains. In the
   differing-return witness the split ballot is still the single value a half
   at every node.
 - Repeated shocks are shown only in the tuned economy of
@@ -1512,6 +1557,164 @@ theorem trade_supports_moving_of_pointwise_blocker_set [Nonempty S] [DecidableEq
       weighted_nonpos_of_pointwise hb ho (hpos j) (hsplit_pointwise j hj n τ hτ))
     (fun j hj n θ hθ =>
       weighted_nonpos_of_pointwise hb ho (hpos j) (hinv_pointwise j hj n θ hθ))
+
+/-- The weighted income change of an investment ballot, as a finite sum:
+the ballot node, weighed, plus its children, weighed. By
+`inv_weighted_eq` this is the whole weighted sum in
+`no_gainX_of_weighted_nonpos` at every large depth, because an investment
+ballot moves income nowhere else (`yInv_sub_eq_zero`). -/
+noncomputable def invWeighted (j : I) (n : IHist S) (θ : ℝ) : ℝ :=
+  muX W c q z a d j n
+      * (xN (W.full c) plain z a n j
+        * (iN (W.full c) plain z n - spN (W.full c) plain z n θ))
+    + ∑ t, muX W c q z a d j (ich n t)
+        * (incN (W.full c) plain z a j (ich n t) (capTh (W.full c) plain z n θ)
+          - incN (W.full c) plain z a j (ich n t)
+            (capTh (W.full c) plain z n (z n 3)))
+
+/-- **The weighted change of an investment ballot is a finite sum
+(PROVED).** At every depth past the children of `n`, the weighted sum in
+`no_gainX_of_weighted_nonpos` for the investment ballot `θ` at `n` is
+exactly `invWeighted`: the node term of `yInv_sub_at_node`, weighed, plus
+the child terms of `yInv_sub`, weighed. This is
+`CompleteLoopVoteTreeCut.dsum_two` with the locality
+`yInv_sub_eq_zero`. So a two-sided investment ballot, one that goes below
+the share in force and raises a claims holder's income at the node
+(`inv_below_NEGATIVE`), is not an infinite check: whether the children
+outweigh the node is the sign of one finite sum. -/
+theorem inv_weighted_eq {j : I} {n : IHist S} {θ : ℝ} {N : ℕ}
+    (hN : n.1 + 1 < N) :
+    dsum N (fun m => muX W c q z a d j m
+        * (yInv (W.full c) plain z a n θ j m - W.y c z j m))
+      = invWeighted (W := W) (c := c) (q := q) (z := z) (a := a) (d := d)
+          j n θ := by
+  unfold invWeighted
+  rw [dsum_two hN _ (fun k hk hpar => by
+    rw [yInv_sub_eq_zero hk hpar, mul_zero])]
+  congr 1
+  · rw [yInv_sub_at_node]
+  · refine Finset.sum_congr rfl fun t _ => ?_
+    have hne : ich n t ≠ n := fun e => by
+      have h1 := congrArg Sigma.fst e
+      simp [ich] at h1
+    have hchild : yInv (W.full c) plain z a n θ j (ich n t)
+          - W.y c z j (ich n t)
+        = incN (W.full c) plain z a j (ich n t) (capTh (W.full c) plain z n θ)
+          - incN (W.full c) plain z a j (ich n t)
+            (capTh (W.full c) plain z n (z n 3)) := by
+      rw [yInv_sub, ite_eq_right hne,
+        ite_eq_left (show (W.full c).tr.par (ich n t) = some n from
+          ipar_ich n t), zero_add]
+    rw [hchild]
+
+/-- **A nonpositive finite sum blocks a two-sided investment ballot
+(PROVED).** If `invWeighted j n θ ≤ 0` then the weighted condition of
+`no_gainX_of_weighted_nonpos` holds for that ballot, by
+`inv_weighted_eq` at every large depth. The ballot may go below the
+share in force, so the node term may be positive
+(`inv_below_NEGATIVE`): what blocks it is the children outweighing the
+node, weighed, and that is now a finite sign to check, not a limit. -/
+theorem inv_weighted_nonpos_of_finite {j : I} {n : IHist S} {θ : ℝ}
+    (hfin : invWeighted (W := W) (c := c) (q := q) (z := z) (a := a)
+      (d := d) j n θ ≤ 0) :
+    ∀ ε > 0, ∀ᶠ N in atTop,
+      dsum N (fun m => muX W c q z a d j m
+        * (yInv (W.full c) plain z a n θ j m - W.y c z j m)) ≤ ε := by
+  intro ε hε
+  filter_upwards [eventually_ge_atTop (n.1 + 2)] with N hN
+  rw [inv_weighted_eq (by omega : n.1 + 1 < N)]
+  linarith
+
+/-- **NEGATIVE: a positive finite sum is not blocked (PROVED).** Drop
+only `invWeighted j n θ ≤ 0`. If the finite sum is positive, the
+weighted condition of `no_gainX_of_weighted_nonpos` fails for that
+ballot: at every large depth the weighted sum is the finite sum itself
+(`inv_weighted_eq`), so it is not below half of itself. Together with
+`inv_weighted_nonpos_of_finite` the sign of the finite sum is the exact
+boundary of the weighted argument for an investment ballot, on both
+sides of the share in force. It does not by itself show a gain: a gain
+also needs a rival plan, and that step remains OPEN where every member
+of every decisive coalition has a positive finite sum. -/
+theorem inv_weighted_pos_NEGATIVE {j : I} {n : IHist S} {θ : ℝ}
+    (hfin : 0 < invWeighted (W := W) (c := c) (q := q) (z := z) (a := a)
+      (d := d) j n θ) :
+    ¬ ∀ ε > 0, ∀ᶠ N in atTop,
+      dsum N (fun m => muX W c q z a d j m
+        * (yInv (W.full c) plain z a n θ j m - W.y c z j m)) ≤ ε := by
+  intro hw
+  obtain ⟨N, h1, h2⟩ := ((hw _ (half_pos hfin)).and_eventually
+    (eventually_ge_atTop (n.1 + 2))).exists
+  rw [inv_weighted_eq (by omega : n.1 + 1 < N)] at h1
+  linarith
+
+/-- **A traded allocation with ballots that move incomes is a vote
+equilibrium, when a set of households blocks and every investment
+ballot weighs nonpositive for them in the finite sum (PROVED).** The
+same hypotheses as `trade_supports_moving_of_blocker_set`, except that
+the weighted sign condition on each investment ballot is replaced by
+the finite sign `invWeighted j n θ ≤ 0`, which gives it by
+`inv_weighted_nonpos_of_finite`. The investment ballot may move both
+ways from the share in force: below it, a claims holder in the blocking
+set gains income at the ballot node (`inv_below_NEGATIVE`), and is
+blocked exactly when its children outweigh that gain, weighed. This is
+still a support theorem, not existence: finding the allocation, the
+blocking set and the signs from primitives alone remains OPEN, as does
+a ballot under which every member of every decisive coalition has a
+positive finite sum (`inv_weighted_pos_NEGATIVE` is that boundary). -/
+theorem trade_supports_moving_of_inv_finite_blocker_set [Nonempty S]
+    [DecidableEq S] {lbar : ℝ} {k : ℕ}
+    (hb : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
+    (hq : ∀ n, 0 < q n) (hsafe : Safe W s c q z) (hsafeD : SafeD W s c q z d)
+    (hlim : ∀ j, Limits (W.house c) j (a j)) (hloans : ∀ j, LoanPlan W s q d j)
+    (hpos : ∀ j n, 0 < cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) n)
+    (hyD : ∀ j n, 0 ≤ yF q d (W.y c z) j n)
+    (hr0 : ∀ n, 0 ≤ W.r c z n)
+    (heuler : ∀ j n (b : ℝ), 0 ≤ b →
+      ((∑ t, muX W c q z a d j (ich n t) * W.r c z (ich n t)) - muX W c q z a d j n)
+        * (b - a j n) ≤ 0)
+    (hterm : ∀ j, Tendsto (fun N => dat N fun n => muX W c q z a d j n * a j n)
+      atTop (𝓝 0))
+    (hQ : ∀ j, ∃ Q, Tendsto (fun N => dsum N fun n => (W.house c).π j n
+      * cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) n ^ (1 - W.σ j))
+      atTop (𝓝 Q))
+    (hworth : ∀ j n, W.kap n ≠ 0 →
+      (worthX W c q z a d j n ≤ q n ∧ q n * d j n = -s j n)
+        ∨ worthX W c q z a d j n = q n)
+    (hclear : ∀ n, z n 0 = ∑ j, a j n) (hloans_clear : ∀ n, ∑ j, d j n = 0)
+    (hbuild : ∀ n, z n 1 = capOut (W.full c) plain z n)
+    (hsplit : ∀ n, z n 2 ∈ Set.Icc (W.lo n) (W.hi n))
+    (hshare : ∀ n, z n 3 ∈ Set.Icc (0 : ℝ) 1)
+    {B : Finset I}
+    (hblock : ∀ n (G : Finset I),
+      VotingPower.Decisive ((W.rl n).weights (xN (W.full c) plain z a n))
+        (W.rl n).quota G → ∃ j ∈ B, j ∈ G)
+    (hsplit_weighted : ∀ j ∈ B, ∀ n, ∀ τ ∈ Set.Icc (W.lo n) (W.hi n),
+      ∀ ε > 0, ∀ᶠ N in atTop, dsum N (fun m => muX W c q z a d j m
+        * (ySplit (W.full c) plain z a n τ j m - W.y c z j m)) ≤ ε)
+    (hinv_finite : ∀ j ∈ B, ∀ n, ∀ θ ∈ Set.Icc (0 : ℝ) 1,
+      invWeighted (W := W) (c := c) (q := q) (z := z) (a := a) (d := d)
+        j n θ ≤ 0) :
+    VoteEqX W s c q z a d :=
+  trade_supports_moving_of_blocker_set hb ho hq hsafe hsafeD hlim hloans hpos
+    hyD hr0 heuler hterm hQ hworth hclear hloans_clear hbuild hsplit hshare
+    hblock hsplit_weighted
+    (fun j hj n θ hθ => inv_weighted_nonpos_of_finite (hinv_finite j hj n θ hθ))
+
+/-- **NEGATIVE: differing patience alone does not make anybody owe
+(PROVED).** Drop only that the borrower limit is somewhere positive.
+With the limit zero everywhere nobody lends or owes
+(`limit_zero_no_trade`), however much patience differs between two
+households. So existence of an equilibrium in which somebody owes, from
+primitives alone, cannot rest on differing patience alone: a positive
+safe limit, and a price and allocation meeting the worth, bracket,
+safety, clearing and terminal conditions together, are part of what has
+to be found. That search remains OPEN; the witnesses show it can be met
+in tuned economies, with the limit set at exactly what is owed. -/
+theorem differing_patience_no_owe_NEGATIVE {j1 j2 : I}
+    (_hβ : W.P.β j1 ≠ W.P.β j2)
+    (h : AllocX W (fun _ _ => 0) c q z a d) :
+    d = fun _ _ => 0 :=
+  limit_zero_no_trade h
 
 end MovingBallots
 
@@ -4525,6 +4728,11 @@ end Repeated
 #print axioms CompleteLoopFixedLoanShocks.yInv_sub_at_node
 #print axioms CompleteLoopFixedLoanShocks.inv_below_NEGATIVE
 #print axioms CompleteLoopFixedLoanShocks.trade_supports_moving_of_pointwise_blocker_set
+#print axioms CompleteLoopFixedLoanShocks.inv_weighted_eq
+#print axioms CompleteLoopFixedLoanShocks.inv_weighted_nonpos_of_finite
+#print axioms CompleteLoopFixedLoanShocks.inv_weighted_pos_NEGATIVE
+#print axioms CompleteLoopFixedLoanShocks.trade_supports_moving_of_inv_finite_blocker_set
+#print axioms CompleteLoopFixedLoanShocks.differing_patience_no_owe_NEGATIVE
 #print axioms CompleteLoopFixedLoanShocks.diff_facts
 #print axioms CompleteLoopFixedLoanShocks.fixed_differing_return_witness
 #print axioms CompleteLoopFixedLoanShocks.lastShock_ich
