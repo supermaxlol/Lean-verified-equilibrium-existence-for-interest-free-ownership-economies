@@ -4806,7 +4806,7 @@ no goods are created by the pair. -/
 theorem exists_lender_of_owe (h : AllocX W s c q z a d) {j : I} {n : IHist S}
     (hj : d j n < 0) : ∃ i, i ≠ j ∧ 0 < d i n := by
   by_contra hcon
-  push Not at hcon
+  push_neg at hcon
   have herase : ∑ i ∈ Finset.univ.erase j, d i n ≤ 0 :=
     Finset.sum_nonpos fun i hi =>
       hcon i (Finset.ne_of_mem_erase hi)
@@ -5107,7 +5107,7 @@ theorem worth_slope_nonpos_of_best {lbar : ℝ} {k : ℕ}
       · simp [show ipar m = none from hp]
       · by_cases hpn : p = n
         · rw [hpn] at hp
-          rw [hp]
+          rw [hpn]
           simp [loanPerturb, show ipar m = some n from hp]
         · have hpar : ipar m ≠ some n := fun e =>
             hpn (Option.some.inj (hp.symm.trans e))
@@ -5269,7 +5269,7 @@ theorem worth_slope_nonpos_of_best {lbar : ℝ} {k : ℕ}
       = muX W c q z a d j n * (δ * (worthX W c q z a d j n - q n)) := by ring
   rw [hid] at hslope
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   exact not_lt.mpr hslope (mul_pos (hmu n) hcon)
 
 /-- **At an open node a safe unit is worth no more than the price (PROVED).**
@@ -5284,8 +5284,7 @@ theorem worth_le_of_best {lbar : ℝ} {k : ℕ}
     worthX W c q z a d j n ≤ q n := by
   have hloan : ∀ t, 0 < t → t < 1 →
       LoanPlan W s q (loanPerturb d j n 1 t) j := by
-    intro t ht _
-    intro m
+    intro t ht _ m
     refine ⟨?_, fun hk => ?_⟩
     · by_cases hm : m = n
       · rw [hm]
@@ -5324,8 +5323,7 @@ theorem worth_eq_of_best_of_not_at_limit {lbar : ℝ} {k : ℕ}
     div_pos (by linarith) (h.price n)
   have hloan : ∀ t, 0 < t → t < (q n * d j n + s j n) / q n →
       LoanPlan W s q (loanPerturb d j n (-1) t) j := by
-    intro t ht htB
-    intro m
+    intro t ht htB m
     refine ⟨?_, fun hk => ?_⟩
     · by_cases hm : m = n
       · rw [hm]
@@ -5418,7 +5416,7 @@ theorem price_eq_sup_worth_of_lend [Nonempty I] {lbar : ℝ} {k : ℕ}
       (Finset.mem_univ i)
     rw [hlend] at hle
     exact hle
-  · exact Finset.sup'_le Finset.univ_nonempty
+  · exact (Finset.sup'_le_iff Finset.univ Finset.univ_nonempty).2
       (fun j _ => worth_le_of_best hb ho h hkap)
 
 /-- **Exact necessary conditions for somebody to owe, with worths (PROVED).**
@@ -5492,7 +5490,7 @@ theorem price_eq_sup_worth_sharp_witness :
         (Finset.mem_univ 0)
       rw [hw0 n] at hle
       exact hle
-    · exact Finset.sup'_le Finset.univ_nonempty
+    · exact (Finset.sup'_le_iff Finset.univ Finset.univ_nonempty).2
         (fun j _ => worth_le_of_best hb ho hVote.toAllocX hkap)
 
 end GeneralExistence
