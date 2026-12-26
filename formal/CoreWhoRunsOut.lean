@@ -99,6 +99,31 @@ second outcome with differing savers.
   outcome and in each of two outcomes, because the less patient is
   out at such dates and somebody holds at each of them. Holding at
   every late date is not shown.
+- `two_person_out_holds_all` and `pair_sole_holder_often`: with only
+  the two households, a date the less patient is out is a date the
+  more patient holds all the claims there are, the whole capital
+  carried out of that date, by clearing against the band. In each
+  of two outcomes such sole-holder dates never stop coming. The
+  dates in the two outcomes need not be the same, and the capital
+  at them need not agree.
+- `tail_side`, `tail_gap` and `tail_one_outcome`: the stays-out
+  shape, settled from the date it starts, at one exact price. Two
+  households of unlike patience, curvatures anything, the more
+  patient doing some of the work, two outcomes in one band with the
+  same split and the same path of compute, the less patient out
+  from date `T` on in both. If the capital carried out of date `T`
+  agrees in both, then capital and both households' claims agree
+  at every date from `T` on and what each eats agrees at every
+  later date. This is `CoreOneWhenUnlike.one_path` read on the two
+  sole-saver tails: from `T + 1` on the sole saver's claims coming
+  in are the whole capital coming in (`tail_gap`, reusing
+  `Pair.more_made` and `Pair.ret_falls`), and it saves rightly at
+  the margin there (`tail_side`, reusing `euler_line`, which needs
+  only that date's holding). The floor under what it eats is paid
+  for by its pay, the top by the band; nothing is left unpaid. The
+  capital agreement at `T` is exactly the one start `one_path`
+  needs. No agreement before `T`, and none about what is eaten at
+  `T` itself, is claimed.
 
 ## NEGATIVE
 
@@ -134,6 +159,18 @@ second outcome with differing savers.
   budget, with the pay and the return assumed as in
   `stays_out_NEGATIVE`; neither shape is ruled out there, and
   neither path is an outcome of the core.
+- `sole_holder_capital_not_pinned_NEGATIVE`: the capital agreement
+  in `tail_one_outcome` cannot be dropped at the margin level. Two
+  sole holders with one patience `8 / 9`, one curvature `2`, one
+  return `9 / 8`, each eating `3` at every date, meeting its margin
+  equation and its budget at every date and holding a fixed
+  positive amount of claims: one holds `8` on pay `2`, the other
+  holds `16` on pay `1`. Holding everything does not pin how much
+  there is. The pay differs and the return is the same at unlike
+  capital; in an outcome the pay is a part of the wage and the
+  return falls with capital, and those links are what a proof
+  dropping the agreement must use. Paths meeting the equations,
+  not outcomes, and no two outcomes are claimed from them.
 
 ## Limits
 
@@ -146,6 +183,11 @@ second outcome with differing savers.
   outcome and no outcome is claimed from them.
 - A certain future with financing open is used. Real risk, and nodes
   where financing closes, are not covered.
+- `tail_one_outcome` is for two households, the more patient doing
+  some of the work, and the less patient out from one date on in
+  both outcomes, with capital agreeing at that date. A more
+  patient who never works, more households, and the comeback shape
+  are not covered by it.
 
 ## OPEN
 
@@ -162,10 +204,16 @@ second outcome with differing savers.
   margin equations carry. By `come_back_eats_below_pay` a comeback
   needs the return into the comeback date held down against the
   eating ratio there; whether capital in the band can keep doing
-  that, again and again, is the exact point left. Even with stays
-  out, one outcome from that date on, with the more patient as sole
-  saver, is not proved here. No example of two outcomes is known
-  here, and none is claimed.
+  that, again and again, is the exact point left. With stays out in
+  both outcomes, one outcome from that date on is now proved at
+  the price of capital agreeing when the staying out starts, and
+  the more patient doing some of the work (`tail_one_outcome`).
+  Whether that capital must agree, with the pay and the return tied
+  to capital in the band, is OPEN; by
+  `sole_holder_capital_not_pinned_NEGATIVE` it does not follow from
+  the margin equations, the budget and holding everything alone.
+  The comeback shape, and two outcomes in it, are likewise OPEN.
+  No example of two outcomes is known here, and none is claimed.
 -/
 
 namespace CoreWhoRunsOut
@@ -753,6 +801,425 @@ theorem pair_more_patient_holds_often [W.Plain]
   ⟨two_person_more_patient_holds_often G h.one hk h2 hβ hℓj T,
     two_person_more_patient_holds_often G h.two hk h2 hβ hℓj T⟩
 
+/-- **With two households, a date the less patient is out is a date the
+more patient holds all the claims there are (PROVED).** Clearing
+(`VoteEq.clear`) adds the two holdings to the capital carried out of
+that date, the less patient's part is nothing, so the more patient's
+part is the whole of it, and the band bounds it. Nothing is received:
+the capital is the outcome's own, paid for by clearing against the
+band (`Out.band`). -/
+theorem two_person_out_holds_all (h : Out W c z a m0 M cT) {i j : I} (h2 : ∀ m, m = i ∨ m = j)
+    (hij : i ≠ j) {t : ℕ} (hj : a j (at' t) = 0) :
+    a i (at' t) = z (at' t) 0 ∧ m0 ≤ a i (at' t) ∧ a i (at' t) ≤ M := by
+  have huniv : (Finset.univ : Finset I) = {i, j} := by
+    ext m
+    constructor
+    · intro _
+      rcases h2 m with rfl | rfl
+      · exact Finset.mem_insert_self i {j}
+      · exact Finset.mem_insert_of_mem (Finset.mem_singleton_self j)
+    · intro _
+      exact Finset.mem_univ m
+  have hclear := h.votes.clear (at' t)
+  rw [huniv, Finset.sum_pair hij, hj, add_zero] at hclear
+  refine ⟨hclear.symm, ?_, ?_⟩ <;> rw [← hclear]
+  · exact (h.band (at' t)).1
+  · exact (h.band (at' t)).2
+
+/-- **In two outcomes with two households, each outcome has dates
+that never stop coming at which the more patient holds all the claims
+there are (PROVED).** The less patient is out at such dates in each
+outcome by `pair_less_patient_runs_out`, and at those dates the more
+patient holds the whole capital by `two_person_out_holds_all`. The
+dates in the two outcomes need not be the same dates, and the capital
+at them need not agree. That agreement is the pin the tail theorem
+below needs, and it is not given here. -/
+theorem pair_sole_holder_often [W.Plain]
+    (G : Givens W lbar k m0 M cT e) (hk : ∀ n, W.kap n = 1)
+    {i j : I} (h2 : ∀ m, m = i ∨ m = j)
+    (hβ : W.P.β j < W.P.β i) (hℓj : 0 < W.ℓ j)
+    (h : Pair W c z a z' a' m0 M cT) (T : ℕ) :
+    (∃ t, T ≤ t ∧ a j (at' t) = 0 ∧ a i (at' t) = z (at' t) 0)
+      ∧ ∃ t, T ≤ t ∧ a' j (at' t) = 0 ∧ a' i (at' t) = z' (at' t) 0 := by
+  have hij : i ≠ j := fun he => by
+    rw [he] at hβ
+    exact lt_irrefl _ hβ
+  obtain ⟨⟨t, htT, ht0⟩, ⟨t', htT', ht0'⟩⟩ :=
+    pair_less_patient_runs_out G hk hβ hℓj h T
+  exact ⟨⟨t, htT, ht0,
+      (two_person_out_holds_all h.one h2 hij ht0).1⟩,
+    ⟨t', htT', ht0',
+      (two_person_out_holds_all h.two h2 hij ht0').1⟩⟩
+
+/-- **The sole saver's tail, as one side of `one_path` (PROVED).**
+Two households, financing open, the less patient out from date `T`
+on, so the more patient holds all the claims from `T` on by
+`two_person_out_holds_all` and saves rightly at the margin at every
+date from `T + 1` on by `CompleteLoopLongShare.euler_line`, which
+needs only that date's holding, not holding at every date there has
+been. Read from `T + 1` on, that is a `Side` of
+`CoreOneWhenUnlike.one_path`, with price one, since financing is
+open. The floor under what the more patient eats is paid for by its
+pay (`CompleteLoopAmendForever.income_floor` and `even_floor`, with
+its own curvature), which is why the more patient is asked to do
+some of the work. The top is paid for by the band
+(`Givens.eat_top`, with the claims added up by `CoreReads.ain_sum`).
+No other quantity is received, so nothing is left unpaid. Reuse, not
+re-proof: the margin equation is `euler_line`, the floor and top are
+the ones `less_patient_runs_out_unlike_curvature` already pays for. -/
+theorem tail_side [W.Plain] (G : Givens W lbar k m0 M cT e)
+    (h : Out W c z a m0 M cT) (hk : ∀ n, W.kap n = 1)
+    {i j : I} (h2 : ∀ m, m = i ∨ m = j) (hij : i ≠ j)
+    (hℓi : 0 < W.ℓ i) {T : ℕ}
+    (hout : ∀ t, T ≤ t → a j (at' t) = 0) :
+    ∃ fl > 0, ∀ f, f ≤ fl →
+      Side (W.σ i) (W.P.β i) f
+        (((W.prod.α + W.prod.γ) * W.prod.top M / m0 + 1) * M
+          + W.prod.ω * W.prod.top M)
+        (1 - W.P.δ) 0 (fun _ => 0) (fun _ => False) (fun _ => 1)
+        (fun n => ain (W.house c) i (a i) (at' (n.1 + T + 1)))
+        (fun n => a i (at' (n.1 + T + 1)))
+        (fun n => eatN W c z a i (at' (n.1 + T + 1)))
+        (fun _ => 1)
+        (fun n => W.r c z (at' (n.1 + T + 1)) - (1 - W.P.δ)) := by
+  have sole : ∀ t, T ≤ t → a i (at' t) = z (at' t) 0 := fun t ht =>
+    (two_person_out_holds_all h h2 hij (hout t ht)).1
+  obtain ⟨ylow, hylow, hy⟩ := CompleteLoopAmendForever.income_floor
+    G.base G.ok G.m0_pos G.cT_pos h.votes.split_mem
+    (fun n => (h.band n).1) (fun n => h.cap n) i hℓi
+  have hr : ∀ n, 0 ≤ W.r c z n := fun n => by
+    have h1 := (G.ret_le h n).1
+    linarith [G.base.δ_lt_one]
+  have hfl : ∀ n, ylow * (1 - W.P.β i) ^ (1 / (W.σ i - 1))
+      ≤ eatN W c z a i n :=
+    fun n => even_floor G.base G.ok h.votes hr hylow hy n
+  have hain : ∀ n, ain (W.house c) i (a i) n ≤ M := by
+    intro n
+    have h1 : ain (W.house c) i (a i) n
+        ≤ ∑ t, ain (W.house c) t (a t) n :=
+      single_le_sum (f := fun t => ain (W.house c) t (a t) n)
+        (fun t _ => CoreReads.ain_nonneg G.base
+          (fun m => (h.votes.limits t m).1) n) (mem_univ i)
+    rw [CoreReads.ain_sum G.base h.votes.clear n] at h1
+    exact h1.trans (G.K_in h n).2
+  refine ⟨_, mul_pos hylow
+    (Real.rpow_pos_of_pos (by linarith [G.base.β_lt_one i]) _),
+    fun f hf => ?_⟩
+  refine
+    { next := fun n s => ?_
+      eat := fun _ => ⟨hf.trans (hfl _), G.eat_top h i _ (hain _)⟩
+      price := fun _ => le_rfl
+      pay := fun _ => G.pay_pos h _
+      euler := fun n => ?_
+      full := fun _ hn => (hn rfl).elim
+      keep := fun _ hs => hs.elim }
+  · show ain (W.house c) i (a i) (at' ((ich n s).1 + T + 1))
+      = a i (at' (n.1 + T + 1))
+    have hd : (ich n s).1 + T + 1 = (n.1 + T + 1) + 1 := by
+      show n.1 + 1 + T + 1 = (n.1 + T + 1) + 1
+      omega
+    rw [hd]
+    exact CompleteLoopLongShare.ain_succ i (a i) (n.1 + T + 1)
+  · have su : ∀ g : Unit → ℝ, ∑ s, g s = g () :=
+      fun g => Fintype.sum_unique g
+    have ha : 0 < a i (at' (n.1 + T + 1)) := by
+      rw [sole _ (by omega)]
+      exact G.m0_pos.trans_le (h.band _).1
+    have e : eatN W c z a i (at' (n.1 + T + 1)) ^ (-W.σ i)
+        = W.P.β i * W.r c z (at' ((n.1 + T + 1) + 1))
+          * eatN W c z a i (at' ((n.1 + T + 1) + 1)) ^ (-W.σ i) :=
+      euler_line G.base G.ok hk h.votes ha
+    show (1 : ℝ) * (eatN W c z a i (at' (n.1 + T + 1)) ^ (-W.σ i) * 1)
+      = W.P.β i * ∑ s, (1 : ℝ)
+        * (eatN W c z a i (at' ((ich n s).1 + T + 1)) ^ (-W.σ i)
+          * ((W.r c z (at' ((ich n s).1 + T + 1)) - (1 - W.P.δ))
+            + (1 - W.P.δ) * 1))
+    rw [su]
+    have hd : (ich n ()).1 + T + 1 = (n.1 + T + 1) + 1 := by
+      show n.1 + 1 + T + 1 = (n.1 + T + 1) + 1
+      omega
+    rw [hd, e]
+    ring
+
+/-- **The gap between two sole-saver tails (PROVED).** Two outcomes
+in one band, with the same split and the same path of compute, two
+households, the less patient out from date `T` on in both. From
+`T + 1` on the more patient's claims coming in are the whole capital
+coming in, in each outcome: they are what it carried out of the
+date before, which by `two_person_out_holds_all` is the whole
+capital carried out of that date. So the gap `Pair.more_made` and
+`Pair.ret_falls` already prove for capital is a gap for the sole
+saver's claims, eating and return, in the form
+`CoreOneWhenUnlike.one_path` takes. The wage part of what the sole
+saver eats is its part of the wage, by `VInf.Plain.y`. Nothing is
+received that those two theorems and clearing do not pay for. -/
+theorem tail_gap [W.Plain] (G : Givens W lbar k m0 M cT e)
+    (h : Pair W c z a z' a' m0 M cT)
+    {i j : I} (h2 : ∀ m, m = i ∨ m = j) (hij : i ≠ j) {T : ℕ}
+    (hout : ∀ t, T ≤ t → a j (at' t) = 0)
+    (hout' : ∀ t, T ≤ t → a' j (at' t) = 0) :
+    Gap (fall W lbar m0 M cT e) (1 - W.P.δ)
+      (fun n => ain (W.house c) i (a i) (at' (n.1 + T + 1)))
+      (fun n => a i (at' (n.1 + T + 1)))
+      (fun n => eatN W c z a i (at' (n.1 + T + 1)))
+      (fun n => W.r c z (at' (n.1 + T + 1)) - (1 - W.P.δ))
+      (fun n => ain (W.house c) i (a' i) (at' (n.1 + T + 1)))
+      (fun n => a' i (at' (n.1 + T + 1)))
+      (fun n => eatN W c z' a' i (at' (n.1 + T + 1)))
+      (fun n => W.r c z' (at' (n.1 + T + 1)) - (1 - W.P.δ)) := by
+  have sole : ∀ t, T ≤ t → a i (at' t) = z (at' t) 0 := fun t ht =>
+    (two_person_out_holds_all h.one h2 hij (hout t ht)).1
+  have sole' : ∀ t, T ≤ t → a' i (at' t) = z' (at' t) 0 := fun t ht =>
+    (two_person_out_holds_all h.two h2 hij (hout' t ht)).1
+  have hAeq : ∀ n, ain (W.house c) i (a i) (at' (n.1 + T + 1))
+      = kN (W.full c) plain z (at' (n.1 + T + 1)) := by
+    intro n
+    have e1 : ain (W.house c) i (a i) (at' (n.1 + T + 1))
+        = z (at' (n.1 + T)) 0 := by
+      show ain (W.house c) i (a i) (at' ((n.1 + T) + 1)) = _
+      rw [CompleteLoopLongShare.ain_succ, sole _ (by omega)]
+    have e2 : kN (W.full c) plain z (at' (n.1 + T + 1))
+        = z (at' (n.1 + T)) 0 := by
+      show kN (W.full c) plain z (at' ((n.1 + T) + 1)) = _
+      rw [← CompleteLoopLongShare.at_succ]
+      exact kN_ich W c z (at' (n.1 + T)) ()
+    rw [e1, e2]
+  have hAeq' : ∀ n, ain (W.house c) i (a' i) (at' (n.1 + T + 1))
+      = kN (W.full c) plain z' (at' (n.1 + T + 1)) := by
+    intro n
+    have e1 : ain (W.house c) i (a' i) (at' (n.1 + T + 1))
+        = z' (at' (n.1 + T)) 0 := by
+      show ain (W.house c) i (a' i) (at' ((n.1 + T) + 1)) = _
+      rw [CompleteLoopLongShare.ain_succ, sole' _ (by omega)]
+    have e2 : kN (W.full c) plain z' (at' (n.1 + T + 1))
+        = z' (at' (n.1 + T)) 0 := by
+      show kN (W.full c) plain z' (at' ((n.1 + T) + 1)) = _
+      rw [← CompleteLoopLongShare.at_succ]
+      exact kN_ich W c z' (at' (n.1 + T)) ()
+    rw [e1, e2]
+  obtain ⟨-, -, hf⟩ := G.top_ret
+  refine ⟨fun n hA => ?_, fun n hA => ?_⟩
+  · have hK : kN (W.full c) plain z (at' (n.1 + T + 1))
+        ≤ kN (W.full c) plain z' (at' (n.1 + T + 1)) := by
+      rw [← hAeq n, ← hAeq' n]
+      exact hA
+    obtain ⟨k1, k2⟩ := h.more_made G hK
+    have e1 : a i (at' (n.1 + T + 1))
+        + eatN W c z a i (at' (n.1 + T + 1))
+        = W.r c z (at' (n.1 + T + 1))
+          * ain (W.house c) i (a i) (at' (n.1 + T + 1))
+          + W.ℓ i * wgN (W.full c) plain z (at' (n.1 + T + 1)) := by
+      show a i (at' (n.1 + T + 1))
+          + (W.r c z (at' (n.1 + T + 1))
+            * ain (W.house c) i (a i) (at' (n.1 + T + 1))
+            + W.y c z i (at' (n.1 + T + 1)) - a i (at' (n.1 + T + 1)))
+        = _
+      rw [VInf.Plain.y]
+      ring
+    have e2 : a' i (at' (n.1 + T + 1))
+        + eatN W c z' a' i (at' (n.1 + T + 1))
+        = W.r c z' (at' (n.1 + T + 1))
+          * ain (W.house c) i (a' i) (at' (n.1 + T + 1))
+          + W.ℓ i * wgN (W.full c) plain z' (at' (n.1 + T + 1)) := by
+      show a' i (at' (n.1 + T + 1))
+          + (W.r c z' (at' (n.1 + T + 1))
+            * ain (W.house c) i (a' i) (at' (n.1 + T + 1))
+            + W.y c z' i (at' (n.1 + T + 1))
+            - a' i (at' (n.1 + T + 1)))
+        = _
+      rw [VInf.Plain.y]
+      ring
+    show a i (at' (n.1 + T + 1)) + eatN W c z a i (at' (n.1 + T + 1))
+        + (1 - W.P.δ) * (ain (W.house c) i (a' i) (at' (n.1 + T + 1))
+          - ain (W.house c) i (a i) (at' (n.1 + T + 1)))
+      ≤ a' i (at' (n.1 + T + 1))
+        + eatN W c z' a' i (at' (n.1 + T + 1))
+    rw [e1, e2, hAeq n, hAeq' n]
+    have k3 := mul_le_mul_of_nonneg_left k2 (G.base.ℓ_nonneg i)
+    linarith
+  · have hK : kN (W.full c) plain z (at' (n.1 + T + 1))
+        ≤ kN (W.full c) plain z' (at' (n.1 + T + 1)) := by
+      rw [← hAeq n, ← hAeq' n]
+      exact hA
+    have k1 := h.ret_falls G hK
+    have hd0 : 0 < 1 - W.P.δ := by linarith [G.base.δ_lt_one]
+    have k2 := mul_nonneg (mul_nonneg hf.le (sub_nonneg.2 hK)) hd0.le
+    show (1 + fall W lbar m0 M cT e
+          * (ain (W.house c) i (a' i) (at' (n.1 + T + 1))
+            - ain (W.house c) i (a i) (at' (n.1 + T + 1))))
+        * (W.r c z' (at' (n.1 + T + 1)) - (1 - W.P.δ))
+        ≤ W.r c z (at' (n.1 + T + 1)) - (1 - W.P.δ)
+      ∧ (1 + fall W lbar m0 M cT e
+          * (ain (W.house c) i (a' i) (at' (n.1 + T + 1))
+            - ain (W.house c) i (a i) (at' (n.1 + T + 1))))
+        * ((W.r c z' (at' (n.1 + T + 1)) - (1 - W.P.δ)) + (1 - W.P.δ))
+        ≤ (W.r c z (at' (n.1 + T + 1)) - (1 - W.P.δ)) + (1 - W.P.δ)
+    rw [hAeq n, hAeq' n]
+    constructor
+    · linarith
+    · simp only [sub_add_cancel]
+      exact k1
+
+/-- **Two outcomes that stay out agree from then on, if capital
+agrees when the staying out starts (PROVED).** A certain future
+with financing open, two households of unlike patience, curvatures
+anything, the more patient doing some of the work. Two outcomes in
+one band, with the same split and the same path of compute. In both
+the less patient holds no claims from date `T` on, and the capital
+carried out of date `T` is the same in both. Then capital and both
+households' claims agree at every date from `T` on, and what each
+eats agrees at every later date. This is
+`CoreOneWhenUnlike.one_path` read on the two sole-saver tails
+(`tail_side`, `tail_gap`): the claims coming into date `T + 1` are
+the capital carried out of date `T`, so the agreement asked for is
+exactly the one start `one_path` needs, and no other agreement is
+assumed. What is eaten at date `T` itself is not claimed, and
+nothing before `T` is claimed. Whether capital at `T` must agree
+when the less patient stays out in both outcomes is not shown here,
+and by `sole_holder_capital_not_pinned_NEGATIVE` it does not follow
+from the margin equations, the sole saver's budget and holding all
+the claims alone: there the pay and the return are not tied to
+capital. Two outcomes themselves are neither given nor ruled out. -/
+theorem tail_one_outcome [W.Plain] (G : Givens W lbar k m0 M cT e)
+    (hk : ∀ n, W.kap n = 1)
+    {i j : I} (h2 : ∀ m, m = i ∨ m = j)
+    (hβ : W.P.β j < W.P.β i) (hℓi : 0 < W.ℓ i)
+    (h : Pair W c z a z' a' m0 M cT) {T : ℕ}
+    (hout : ∀ t, T ≤ t → a j (at' t) = 0)
+    (hout' : ∀ t, T ≤ t → a' j (at' t) = 0)
+    (hcap : z (at' T) 0 = z' (at' T) 0) :
+    (∀ t, T ≤ t → z (at' t) 0 = z' (at' t) 0)
+      ∧ (∀ t, T ≤ t → a i (at' t) = a' i (at' t))
+      ∧ (∀ t, T ≤ t → a j (at' t) = a' j (at' t))
+      ∧ ∀ t, T < t →
+        eatN W c z a i (at' t) = eatN W c z' a' i (at' t)
+        ∧ eatN W c z a j (at' t) = eatN W c z' a' j (at' t) := by
+  have hij : i ≠ j := fun he => by
+    rw [he] at hβ
+    exact lt_irrefl _ hβ
+  have sole : ∀ t, T ≤ t → a i (at' t) = z (at' t) 0 := fun t ht =>
+    (two_person_out_holds_all h.one h2 hij (hout t ht)).1
+  have sole' : ∀ t, T ≤ t → a' i (at' t) = z' (at' t) 0 := fun t ht =>
+    (two_person_out_holds_all h.two h2 hij (hout' t ht)).1
+  obtain ⟨f1, p1, q1⟩ := tail_side G h.one hk h2 hij hℓi hout
+  obtain ⟨f2, p2, q2⟩ := tail_side G h.two hk h2 hij hℓi hout'
+  obtain ⟨-, -, hf⟩ := G.top_ret
+  have key := one_path (row := fun _ => 0) (shut := fun _ => False)
+    (p := fun _ => 1)
+    (by linarith [G.base.σ_gt_one i]) (G.base.reg.β_pos i)
+    (by linarith [G.base.δ_lt_one]) (by linarith [G.base.δ_pos])
+    hf (lt_min p1 p2) (fun _ => le_rfl) (fun _ _ hs => hs.elim)
+    (fun _ => one_pos)
+    (q1 _ (min_le_left _ _)) (q2 _ (min_le_right _ _))
+    (tail_gap G h h2 hij hout hout')
+    (tail_gap G h.swap h2 hij hout' hout)
+    (fun n hn => by
+      have hn0 : n.1 = 0 := by
+        by_contra hne
+        have hpar : ipar n = some (at' (n.1 - 1)) := by
+          conv_lhs => rw [CompleteLoopLongShare.at_eq n,
+            show n.1 = (n.1 - 1) + 1 by omega,
+            ← CompleteLoopLongShare.at_succ]
+          exact ipar_ich _ _
+        rw [hn] at hpar
+        cases hpar
+      show ain (W.house c) i (a i) (at' (n.1 + T + 1))
+        = ain (W.house c) i (a' i) (at' (n.1 + T + 1))
+      rw [hn0]
+      simp only [zero_add]
+      rw [CompleteLoopLongShare.ain_succ,
+        CompleteLoopLongShare.ain_succ, sole T le_rfl, sole' T le_rfl,
+        hcap])
+  have hz : ∀ t, T ≤ t → z (at' t) 0 = z' (at' t) 0 := by
+    intro t ht
+    rcases eq_or_lt_of_le ht with rfl | _ht1
+    · exact hcap
+    · obtain ⟨s, rfl⟩ : ∃ s, t = T + 1 + s := ⟨t - (T + 1), by omega⟩
+      have h1 := (key (at' s)).2.1
+      show z (at' (T + 1 + s)) 0 = z' (at' (T + 1 + s)) 0
+      have hd : T + 1 + s = s + T + 1 := by omega
+      rw [hd, ← sole _ (by omega), ← sole' _ (by omega)]
+      exact h1
+  refine ⟨hz, fun t ht => by rw [sole t ht, sole' t ht, hz t ht],
+    fun t ht => by rw [hout t ht, hout' t ht], fun t ht => ?_⟩
+  obtain ⟨s, rfl⟩ : ∃ s, t = T + 1 + s := ⟨t - (T + 1), by omega⟩
+  have hd : T + 1 + s = s + T + 1 := by omega
+  constructor
+  · have h1 := (key (at' s)).2.2
+    show eatN W c z a i (at' (T + 1 + s))
+      = eatN W c z' a' i (at' (T + 1 + s))
+    rw [hd]
+    exact h1
+  · have hK : kN (W.full c) plain z (at' (T + 1 + s))
+        = kN (W.full c) plain z' (at' (T + 1 + s)) := by
+      have e1 : kN (W.full c) plain z (at' (T + 1 + s))
+          = z (at' (T + s)) 0 := by
+        show kN (W.full c) plain z (at' ((T + s) + 1)) = _
+        rw [← CompleteLoopLongShare.at_succ]
+        exact kN_ich W c z (at' (T + s)) ()
+      have e2 : kN (W.full c) plain z' (at' (T + 1 + s))
+          = z' (at' (T + s)) 0 := by
+        show kN (W.full c) plain z' (at' ((T + s) + 1)) = _
+        rw [← CompleteLoopLongShare.at_succ]
+        exact kN_ich W c z' (at' (T + s)) ()
+      rw [e1, e2]
+      exact hz _ (by omega)
+    obtain ⟨hr, hw⟩ := h.same_nums G hK
+    have hain : ain (W.house c) j (a j) (at' (T + 1 + s)) = 0 := by
+      show ain (W.house c) j (a j) (at' ((T + s) + 1)) = 0
+      rw [CompleteLoopLongShare.ain_succ, hout _ (by omega)]
+    have hain' : ain (W.house c) j (a' j) (at' (T + 1 + s)) = 0 := by
+      show ain (W.house c) j (a' j) (at' ((T + s) + 1)) = 0
+      rw [CompleteLoopLongShare.ain_succ, hout' _ (by omega)]
+    show W.r c z (at' (T + 1 + s))
+          * ain (W.house c) j (a j) (at' (T + 1 + s))
+          + W.y c z j (at' (T + 1 + s)) - a j (at' (T + 1 + s))
+        = W.r c z' (at' (T + 1 + s))
+          * ain (W.house c) j (a' j) (at' (T + 1 + s))
+          + W.y c z' j (at' (T + 1 + s)) - a' j (at' (T + 1 + s))
+    rw [hain, hain', hout _ (by omega), hout' _ (by omega), hr,
+      VInf.Plain.y, VInf.Plain.y, hw]
+
+/-- **Holding all the claims does not pin how many there are, at the
+margin level (NEGATIVE, for the margin equations).** Two sole
+holders with one patience `8 / 9`, one curvature `2` and one return
+`9 / 8`, each eating `3` at every date and meeting its margin
+equation at every date, each holding a fixed positive amount of
+claims at every date and meeting its budget at every date. One
+holds `8` on pay `2`, the other holds `16` on pay `1`. So the
+margin equation, the budget and holding everything do not pin the
+claims, the capital or the pay: the pay differs, and the return is
+the same at unlike capital. In an outcome the pay is a part of the
+wage and the return falls with capital, and those two links, or the
+capital agreement `tail_one_outcome` asks for, are what a proof
+that drops the agreement has to use. These are paths meeting the
+equations, not outcomes of the core, and no two outcomes are
+claimed from them. -/
+theorem sole_holder_capital_not_pinned_NEGATIVE :
+    ∃ β σ r y₁ y₂ : ℝ, ∃ c₁ c₂ a₁ a₂ : ℕ → ℝ,
+      0 < β ∧ β < 1 ∧ 1 < σ ∧ 0 < r ∧ 0 < y₁ ∧ 0 < y₂ ∧ y₁ ≠ y₂ ∧
+      (∀ t, 0 < a₁ t) ∧ (∀ t, 0 < a₂ t) ∧
+      (∀ t, c₁ t ^ (-σ) = β * r * c₁ (t + 1) ^ (-σ)) ∧
+      (∀ t, c₂ t ^ (-σ) = β * r * c₂ (t + 1) ^ (-σ)) ∧
+      (∀ t, c₁ (t + 1) = y₁ + r * a₁ t - a₁ (t + 1)) ∧
+      (∀ t, c₂ (t + 1) = y₂ + r * a₂ t - a₂ (t + 1)) ∧
+      c₁ 0 = y₁ + r * a₁ 0 - a₁ 0 ∧
+      c₂ 0 = y₂ + r * a₂ 0 - a₂ 0 ∧
+      a₁ 0 ≠ a₂ 0 := by
+  have he : ∀ x : ℝ, 0 < x → x ^ (-(2 : ℝ)) = 1 / (x * x) :=
+    fun x hx => by
+      rw [show (-(2 : ℝ)) = -((2 : ℕ) : ℝ) by norm_num,
+        Real.rpow_neg hx.le, Real.rpow_natCast, pow_two, one_div]
+  refine ⟨8 / 9, 2, 9 / 8, 2, 1, fun _ => 3, fun _ => 3,
+    fun _ => 8, fun _ => 16,
+    by norm_num, by norm_num, by norm_num, by norm_num, by norm_num,
+    by norm_num, by norm_num,
+    fun t => by norm_num, fun t => by norm_num,
+    fun t => by rw [he 3 (by norm_num)]; norm_num,
+    fun t => by rw [he 3 (by norm_num)]; norm_num,
+    fun t => by norm_num, fun t => by norm_num,
+    by norm_num, by norm_num, by norm_num⟩
+
 end CoreWhoRunsOut
 
 #print axioms CoreWhoRunsOut.weighted_step_le
@@ -769,3 +1236,9 @@ end CoreWhoRunsOut
 #print axioms CoreWhoRunsOut.holder_return_eq
 #print axioms CoreWhoRunsOut.two_person_more_patient_holds_often
 #print axioms CoreWhoRunsOut.pair_more_patient_holds_often
+#print axioms CoreWhoRunsOut.two_person_out_holds_all
+#print axioms CoreWhoRunsOut.pair_sole_holder_often
+#print axioms CoreWhoRunsOut.tail_side
+#print axioms CoreWhoRunsOut.tail_gap
+#print axioms CoreWhoRunsOut.tail_one_outcome
+#print axioms CoreWhoRunsOut.sole_holder_capital_not_pinned_NEGATIVE
