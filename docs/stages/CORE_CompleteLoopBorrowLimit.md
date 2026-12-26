@@ -32,7 +32,7 @@ in the core are not in this file.
 
 ## Limits
 
-- `slack_same` needs that nobody comes near zero. What happens when somebody does want to borrow is OPEN here: existence for a limit above zero in every economy of the core needs a new term in the base.
+- `slack_same` needs that nobody comes near zero. When somebody does want to borrow, `CompleteLoopBorrowForever.small_limit_loop` gives an equilibrium for small limits, in every economy of the core. For limits that are not small, existence is OPEN.
 - After a closure the core's line stays: no position in claims goes up beyond what wear leaves. For a debtor this means that it can't pay down faster than wear, and that it may still
   owe more, up to its limit.
 - Votes: a household that owes has no votes from claims. Its share counts as zero.
