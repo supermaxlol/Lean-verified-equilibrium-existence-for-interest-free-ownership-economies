@@ -192,7 +192,6 @@ theorem weighted_step_le (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
     _ = (W.P.β j / W.P.β i)
           * (eatN W c z a j (at' t) ^ W.σ j / eatN W c z a i (at' t) ^ W.σ i) := by
         field_simp [hR.ne', hβi.ne', (Real.rpow_pos_of_pos (hci (at' t)) (W.σ i)).ne']
-        ring
 
 /-- **The less patient runs out of claims, again and again (PROVED).**
 The setting of `CoreOneWhenUnlike`, a certain future with financing
@@ -342,7 +341,7 @@ theorem stays_out_NEGATIVE :
     fun t => by by_cases ht : Even t <;> simp [ht] <;> norm_num,
     fun t => by by_cases ht : Even t <;> simp [ht] <;> norm_num,
     fun t => by by_cases ht : Even t <;> simp [ht] <;> norm_num,
-    ?_, ?_, ?_, by simp only [even_zero, if_true]; norm_num, ?_, ?_, ?_⟩
+    ?_, ?_, ?_, by simp only [show Even (0 : ℕ) from ⟨0, by ring⟩, ite_true]; norm_num, ?_, ?_, ?_⟩
   · -- the more patient's margin equation at every date
     intro t
     have he : ∀ x : ℝ, 0 < x → x ^ (-(2 : ℝ)) = 1 / (x * x) := fun x hx => by
@@ -351,12 +350,12 @@ theorem stays_out_NEGATIVE :
     by_cases ht : Even t
     · have ht1 : ¬ Even (t + 1) := by
         rw [Nat.even_add_one]; exact not_not_intro ht
-      simp only [ht, ht1, if_true, if_false]
+      simp only [ht, ht1, ite_true, ite_false]
       rw [he 3 (by norm_num), he 4 (by norm_num)]
       norm_num
     · have ht1 : Even (t + 1) := by
         rw [Nat.even_add_one]; exact ht
-      simp only [ht, ht1, if_true, if_false]
+      simp only [ht, ht1, ite_true, ite_false]
       rw [he 4 (by norm_num), he 3 (by norm_num)]
       norm_num
   · -- the less patient's margin inequality at every date
@@ -367,12 +366,12 @@ theorem stays_out_NEGATIVE :
     by_cases ht : Even t
     · have ht1 : ¬ Even (t + 1) := by
         rw [Nat.even_add_one]; exact not_not_intro ht
-      simp only [ht, ht1, if_true, if_false]
+      simp only [ht, ht1, ite_true, ite_false]
       rw [he 4 (by norm_num), he 5 (by norm_num)]
       norm_num
     · have ht1 : Even (t + 1) := by
         rw [Nat.even_add_one]; exact ht
-      simp only [ht, ht1, if_true, if_false]
+      simp only [ht, ht1, ite_true, ite_false]
       rw [he 5 (by norm_num), he 4 (by norm_num)]
       norm_num
   · -- and its margin equation at every date it carries claims
@@ -383,21 +382,21 @@ theorem stays_out_NEGATIVE :
     by_cases ht : Even t
     · have ht1 : ¬ Even (t + 1) := by
         rw [Nat.even_add_one]; exact not_not_intro ht
-      simp only [ht, ht1, if_true, if_false]
+      simp only [ht, ht1, ite_true, ite_false]
       rw [he 4 (by norm_num), he 5 (by norm_num)]
       norm_num
-    · simp only [ht, if_false] at ht0
+    · simp only [ht, ite_false] at ht0
       exact absurd ht0 (lt_irrefl 0)
   · -- the less patient's budget at every date
     intro t
     by_cases ht : Even t
     · have ht1 : ¬ Even (t + 1) := by
         rw [Nat.even_add_one]; exact not_not_intro ht
-      simp only [ht, ht1, if_true, if_false]
+      simp only [ht, ht1, ite_true, ite_false]
       norm_num
     · have ht1 : Even (t + 1) := by
         rw [Nat.even_add_one]; exact ht
-      simp only [ht, ht1, if_true, if_false]
+      simp only [ht, ht1, ite_true, ite_false]
       norm_num
   · -- out of claims at dates that never stop coming
     intro T
@@ -411,7 +410,6 @@ theorem stays_out_NEGATIVE :
     refine ⟨2 * (T + 1), by omega, ?_⟩
     have ht : Even (2 * (T + 1)) := ⟨T + 1, by ring⟩
     simp [ht]
-    norm_num
 
 end CoreWhoRunsOut
 
