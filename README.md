@@ -168,7 +168,7 @@ the formula repository, and 138 of the audited declarations on main are its own,
   capital that can't be turned back, stay **OPEN**.
 - **One outcome when people differ** (`CoreOneWhenUnlike.one_outcome_owners_workers`): owners in proportion among themselves, and workers who start with
   nothing and are impatient enough. With real risk, one split of the levy and one path of compute, there is at most one outcome in a band of capital,
-  and the workers never save. `exactly_one` shows that it exists, for one owner who also works and compute that is never short.
+  and the workers never save. How impatient has no formula, and in the example their patience may be far below any yearly number. `exactly_one` shows that it exists, for one owner who also works and compute that is never short.
   In a certain future the same holds for any division of claims, among the outcomes in which everybody holds claims at every date
   (`one_outcome_any_division`). Whether people who differ can have two outcomes is **OPEN**.
 - **A plan that later voters open again** (`CoreBrokenPromise.promise_broken_NEGATIVE`): people vote once on a promise about who will bear the levy. When the vote is

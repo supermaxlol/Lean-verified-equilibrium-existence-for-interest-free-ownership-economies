@@ -19,7 +19,8 @@ proportion to labour. Here people differ. Some own and some work, or claims are 
   the **only** one.
 - `one_outcome_any_division`: a certain future, open financing, one patience and one curvature, and any division of claims and labour. Of the outcomes
   in which **everybody holds claims at every date**, there is at most one for each split and path of compute in a band.
-- `owner_worker_witness`, `any_division_witness`: yearly numbers that meet every condition, and the outcome itself.
+- `owner_worker_witness`, `any_division_witness`: examples that meet every condition, and the outcome itself. The numbers are yearly, except the
+  worker's patience in the first, which is some number above zero.
 
 ## How
 

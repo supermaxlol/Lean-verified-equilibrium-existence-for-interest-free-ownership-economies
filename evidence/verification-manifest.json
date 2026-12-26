@@ -46277,7 +46277,7 @@
       "stage": "CORE",
       "title": "One outcome when people differ",
       "source": "formal/CoreOneWhenUnlike.lean",
-      "source_sha256": "607899aa0d83471b482f031b81b66a6c24f9c501b7a4e7b6e04814e93dbc122e",
+      "source_sha256": "8a0cc489b3fc8aaea499b71a5f8b3f0c2e9aaf1b189b06196a27d7495fa6d6ff",
       "audit_log": "evidence/axioms/CoreOneWhenUnlike.txt",
       "audit_log_sha256": "30b72f48497ccd45a7a1b601c151cc45e74609964cde83c31763b2a80ed68aa6",
       "audited_declarations": [

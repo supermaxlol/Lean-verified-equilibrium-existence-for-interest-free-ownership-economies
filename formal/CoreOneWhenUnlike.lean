@@ -26,7 +26,8 @@ proportion to labour. Here people differ. Some own and some work, or claims are 
   the **only** one.
 - `one_outcome_any_division`: a certain future, open financing, one patience and one curvature, and any division of claims and labour. Of the outcomes
   in which **everybody holds claims at every date**, there is at most one for each split and path of compute in a band.
-- `owner_worker_witness`, `any_division_witness`: yearly numbers that meet every condition, and the outcome itself.
+- `owner_worker_witness`, `any_division_witness`: examples that meet every condition, and the outcome itself. The numbers are yearly, except the
+  worker's patience in the first, which is some number above zero.
 
 ## How
 
@@ -1645,8 +1646,8 @@ theorem ownW_ok {q : ℝ} (hq : 0 < q) : VoteBase (ownW q).toVData (1 / 50) ∧ 
     x0_sum := by show ∑ j, (![1, 0] : Fin 2 → ℝ) j = 1; rw [Fin.sum_univ_two]; simp },
     ⟨ho.lam_nonneg, ho.lam_le, ho.open_or, ho.rows, ho.pr_pos, ho.pr_root, ho.pr_sum⟩⟩
 
-/-- **Witness for the owner and the worker (PROVED, non-vacuity).** Yearly numbers, real cuts, financing that shuts. The owner has patience `0.96`
-and the worker some patience `b` between zero and one. There is a floor under capital such that exactly one outcome keeps capital above it, and in it
+/-- **Witness for the owner and the worker (PROVED, non-vacuity).** Yearly numbers except the worker's patience, real cuts, financing that
+shuts. The owner has patience `0.96` and the worker some patience `b` above zero, which may be far below any yearly number. There is a floor under capital such that exactly one outcome keeps capital above it, and in it
 the worker never saves. -/
 theorem owner_worker_witness : ∃ q b m0 : ℝ, 0 < q ∧ 0 < b ∧ b < 1 ∧ 0 < m0 ∧
     ∃ z a, (patient (ownW q) ![24 / 25, b]).VoteEq q z a ∧ (∀ n, m0 ≤ z n 0) ∧ (∀ n, a 1 n = 0) ∧
