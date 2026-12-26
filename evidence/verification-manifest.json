@@ -45931,7 +45931,7 @@
       "stage": "CORE",
       "title": "The economy forgets its first capital, when both starts have the same path of compute",
       "source": "formal/CoreForgetsStart.lean",
-      "source_sha256": "276ba201dfdde326a6d643befa73fc6e4bcdce70c3c0e9c7604169efb9f97f43",
+      "source_sha256": "31ac58d01967b60f6407250672d0aae08925240cde3c0f49c69befff939a968b",
       "audit_log": "evidence/axioms/CoreForgetsStart.txt",
       "audit_log_sha256": "d3547993ad6558eea3cdaf3d929339d4fd23a560368945e879ac755affa847ab",
       "audited_declarations": [

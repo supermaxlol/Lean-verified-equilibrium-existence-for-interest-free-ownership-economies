@@ -36,6 +36,11 @@ out (`two_starts`), along the whole path. People are alike in proportion, and th
 
 So in the long run the total does not depend on where it started. The rule and the owners do matter.
 
+## A condition used throughout
+
+- Every result that rests on `order_kept` (`one_outcome_with_closures`, `gaps_add_up`, `start_forgotten`) also needs that what a claim
+  returns falls fast enough with capital: `Falls` with `e`, and `γ < (α + γ - thi lbar) e`. `twin_falls` checks this at yearly numbers.
+
 ## Limits, each OPEN
 
 - Real risk under the true chances. The pricing odds and the true chances can disagree on what happens for sure.
