@@ -420,7 +420,7 @@ theorem claims_best_of_euler [Nonempty S] {lbar : ℝ} {k : ℕ} {R : ℝ}
           = fun n => R * (muC W c z a j n * bef (itree S) (fun _ m => diff m) j n)
             - muC W c z a j n * diff n from
         funext fun n => by rw [hcdiff n]; ring, hsub, hmul]
-    have e2 := due_sum (muC W c z a j) (fun _ m => diff m) M
+    have e2 := due_sum (j := j) (muC W c z a j) (fun _ m => diff m) M
     have e3 : dsum (M + 1) (fun n => muC W c z a j n * diff n)
         = dsum M (fun n => muC W c z a j n * diff n)
           + dat M (fun n => muC W c z a j n * diff n) := by
@@ -590,9 +590,9 @@ theorem shock_facts {K q : ℝ} (hK : 0 < K) (hq : 0 < q)
     norm_num [shockP, restP, twinP, scarceP, ordP]
   have hY : ((shockW K q).full q).prod.Y q K = (fixedL (restP K q)).Y q K := rfl
   have hY2 : ((shockW K q).full q).prod.Y q K = (fixedL (shockP K q)).Y q K := rfl
-  have hD' : (shockW K q).prod.D K ≤ capTot (shockW K q).P := by
-    show (fixedL (shockP K q)).D K ≤ capTot (shockW K q).P
-    rw [hcq]
+  have hD' : (shockW K q).prod.D K ≤ capTot (shockP K q) := by
+    show (fixedL (shockP K q)).D K ≤ capTot (shockP K q)
+    rw [show capTot (shockP K q) = q from hcq]
     have h1 : (fixedL (shockP K q)).D K = (fixedL (restP K q)).D K := rfl
     rw [h1, hD]
   have eK : ∀ n, kN ((shockW K q).full q) plain z n = K := fun n => by
@@ -628,8 +628,12 @@ theorem shock_facts {K q : ℝ} (hK : 0 < K) (hq : 0 < q)
     rw [ern, ei, eK, eC, hcq, show z n 2 = 0 from rfl,
       show ((shockW K q).full q).lam n = 1 / 100 from rfl, eα, eδ, hY]
     have hK' : K ≠ 0 := hK.ne'
+    have hR2 : 24 / 25 * (33 / 100 * (fixedL (restP K q)).Y q K + 23 / 25 * K) = K := by
+      have h1 := congrArg (· * K) hR
+      field_simp at h1
+      linarith [h1]
     field_simp
-    linarith [hR]
+    linarith [hR2]
   · show shockLab j n * wgN ((shockW K q).full q) plain z n = shockLab j n * w
     congr 1
     unfold wgN yN
@@ -733,9 +737,10 @@ theorem debt_level {K w : ℝ} (hK : 0 ≤ K) (hw : 0 < w) :
       have h8 : (B ^ 2 - u ^ 2) ^ 2 ≠ 0 := pow_ne_zero 2 h4
       have hsum : (1 / 2 : ℝ) * (1 / (B + u) ^ 2 + 1 / (B - u) ^ 2)
           = (B ^ 2 + u ^ 2) / (B ^ 2 - u ^ 2) ^ 2 := by
+        rw [eq_div_iff h8]
         field_simp
         ring
-      rw [hsum]
+      rw [hsum, eq_div_iff (mul_ne_zero h8 h7)]
       field_simp
       ring
     rw [hid]
@@ -749,9 +754,15 @@ theorem debt_level {K w : ℝ} (hK : 0 ≤ K) (hw : 0 < w) :
       ring
     have hpos' : 0 < (B ^ 2 - u ^ 2) ^ 2 - (B ^ 2 + u ^ 2) * (B - w / 960) ^ 2 := by
       rw [hpoly]
-      nlinarith [mul_nonneg (sub_nonneg.mpr hB) (mul_nonneg (sq_nonneg B) hw.le),
-        mul_pos hw hw, mul_nonneg (le_trans (by positivity : (0:ℝ) ≤ w / 2) hB) hw.le,
-        sq_nonneg B, sq_nonneg w, mul_pos (mul_pos hw hw) hw]
+      have hBpos : 0 < B := by linarith
+      have hbound : 28273 * B ^ 2 * w ^ 2 / 576000000 ≤ B ^ 3 * w / 960 := by
+        have h1 : 0 ≤ (2 * B - w) * (B ^ 2 * w) :=
+          mul_nonneg (by linarith) (mul_nonneg (sq_nonneg B) hw.le)
+        nlinarith [h1]
+      have hmain : 0 < B ^ 3 * w / 960 := by positivity
+      have hrest : 0 < B * w ^ 3 / 30000000 + 8591 * w ^ 4 / 36000000000000 := by
+        positivity
+      linarith [hbound, hmain, hrest]
     linarith
   obtain ⟨D, hD, hfD⟩ := intermediate_value_Icc' (by linarith : 6 * w / 25 ≤ 241 * w / 1000)
     hcont ⟨hfb.le, hfa.le⟩
@@ -980,7 +991,7 @@ theorem fixed_shocks_witness :
         rw [hmuC]
         show (shockW K q).P.β j ^ (n.1 + 1) * (1 / 2) ^ (n.1 + 1) * _ = _
         rw [hn]
-        simp only [pow_one]
+        norm_num only [pow_one]
         ring
       have hcn : ∀ t : Bool, (ich n t).1 ≠ 0 ∧ good (ich n t) = t := fun t =>
         ⟨by show n.1 + 1 ≠ 0; omega, by rw [good_ich, ite_eq_left hn]⟩
@@ -1047,8 +1058,7 @@ theorem fixed_shocks_witness :
           have eR : 1 / (491 * w / 1000) ^ 2 = (1000 / 491) ^ 2 / w ^ 2 := by
             field_simp
             ring
-          rw [eL, eR]
-          gcongr
+          rw [eL, eR, div_le_div_right (by positivity : (0:ℝ) < w ^ 2)]
           linarith [hnum]
         linarith [h1, h2, h3, hscale]
     · rw [hsum_child j n hn]
@@ -1115,6 +1125,7 @@ theorem fixed_shocks_witness :
                 nsmul_eq_mul]
               rw [show (1 / 2 : ℝ) ^ N = (2 ^ N)⁻¹ by rw [one_div, inv_pow]]
               field_simp
+              push_cast
               ring
     · have : (fun N => dat N fun n => muC (shockW K q) q z p 1 n * (p 1 n + s 1 n))
           = fun _ => 0 := by
@@ -1234,6 +1245,8 @@ theorem fixed_shocks_witness :
       have := hdebt_neg n
       linarith [hK]
     field_simp
+    ring_nf
+    field_simp
     ring
   have hd1 : ∀ n, d 1 n = 25 / 24 * debtClaims w D n := by
     intro n
@@ -1284,14 +1297,14 @@ theorem fixed_shocks_witness :
   · rw [ey]
     show shockLab 1 (ich ⟨0, Fin.elim0⟩ false) * w = 2 / 5 * w
     unfold shockLab
-    rw [ite_eq_right (by norm_num : (ich ⟨0, Fin.elim0⟩ false).1 ≠ 0),
+    rw [ite_eq_right (by decide : (ich ⟨0, Fin.elim0⟩ false).1 ≠ 0),
       ite_eq_left (by rfl : (ich ⟨0, Fin.elim0⟩ false).1 = 1), good_ich,
       ite_eq_left rfl]
     norm_num
   · rw [ey]
     show shockLab 1 (ich ⟨0, Fin.elim0⟩ true) * w = 3 / 5 * w
     unfold shockLab
-    rw [ite_eq_right (by norm_num : (ich ⟨0, Fin.elim0⟩ true).1 ≠ 0),
+    rw [ite_eq_right (by decide : (ich ⟨0, Fin.elim0⟩ true).1 ≠ 0),
       ite_eq_left (by rfl : (ich ⟨0, Fin.elim0⟩ true).1 = 1), good_ich,
       ite_eq_left rfl]
     norm_num
