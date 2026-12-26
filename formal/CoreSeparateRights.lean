@@ -24,7 +24,7 @@ levy is paid. Which of them does the core need in one hand?
   opposite ends of the ballot, in every outcome, and each of the two households owes less with the votes than without.
 - `rights_witness`: yearly numbers. Two owners hold the same claims and the same unsold income right. Whoever holds the votes owes
   less of the levy at the first date.
-- `sale_kept`: a vote equilibrium in which some households never sell is also one when they have no right to sell.
+- `sale_kept`: a vote equilibrium in which some households never sell is also one when they have no right to sell. `sale_iff`: and only then.
 
 ## NEGATIVE
 
@@ -294,6 +294,12 @@ theorem sale_kept {B : I → Prop} (h : W.VoteEq c z a) (hk : ∀ j, B j → Kee
   invest_unbeaten := fun n θ hθ ⟨G, h1, h2⟩ => h.invest_unbeaten n θ hθ
     ⟨G, h1, fun i hi => let ⟨b, h3, _, h4⟩ := h2 i hi; ⟨b, h3, h4⟩⟩
 
+/-- **The right to sell is not needed exactly when it isn't used (PROVED).** Here one thing changes between the two sides, and the
+economy stays the same. -/
+theorem sale_iff {B : I → Prop} (h : W.VoteEq c z a) :
+    Barred W c z a B ↔ ∀ j, B j → Keeps W c j (a j) :=
+  ⟨fun hb => hb.keeps, sale_kept h⟩
+
 end Sale
 
 section Line
@@ -324,7 +330,10 @@ theorem keeps_pos {j : I} (hδ : W.P.δ < 1) (h0 : 0 < W.x0 j) (hK : 0 < W.P.K0)
 
 /-- **NEGATIVE: the right to sell is used (PROVED).** A certain future with financing open. In every vote equilibrium in a band above
 zero a household that is less patient than another of the same curvature, has some labour and starts with claims, sells. So none of
-these equilibria is one in which it has no right to sell. -/
+these equilibria is one in which it has no right to sell.
+
+This is not `sale_kept` with one condition dropped: the certain future, open financing and the band are asked here and not there. The pair
+that differs in one thing is `sale_iff`. This theorem says where its right side fails. -/
 theorem sale_used_NEGATIVE [W.Plain] (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
     (hk : ∀ n, W.kap n = 1) {m0 M : ℝ} (h : W.VoteEq c z a) (h1 : 0 < m0) (h2 : 0 < c)
     (h3 : ∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) (h4 : ∀ n, c ≤ z n 1)
