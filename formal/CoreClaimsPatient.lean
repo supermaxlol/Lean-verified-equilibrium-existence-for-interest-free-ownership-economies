@@ -1225,9 +1225,11 @@ what claims brought in pay, inside `Stands.eaten`. NOWHERE: none.
 Limits: first capital is less than a tenth of a year's output, as in
 `dear_witness`. The level `21/20` is what these numbers give with the
 bound `11/5`; no largest level is claimed. The boundary patient case
-`β (1-δ)^(1-σ) = 1`, the all-patient price-of-one question, and an
-explicit cheap threshold for `CoreClaimsPrice.cheap_witness` remain
-OPEN and are not claimed here. The NEGATIVE side stands as proved:
+`β (1-δ)^(1-σ) = 1` and the all-patient price-of-one question are
+taken up below: the selling rate and the safe-plan sum are settled
+exactly there, existence at the boundary and a price of one for all
+patient owners remain OPEN, and the cheap threshold is named. The
+NEGATIVE side stands as proved:
 `claims_patient_NEGATIVE` above and
 `CoreClaimsPrice.price_one_NEGATIVE`. -/
 theorem dear_above_witness :
@@ -1310,6 +1312,460 @@ theorem dear_above_witness :
 
 end DearAboveWitness
 
+/-! ## The three remainders, exactly as far as they go
+
+The worked example above leaves three things. This section settles what
+can be settled and names the rest OPEN, without claiming it.
+
+1. **Boundary `β (1-δ)^(1-σ) = 1`.** `sell_rate_exists_iff`: a selling
+   rate `q` below what wear leaves, with `β q^(1-σ) < 1`, exists if and
+   only if `β (1-δ)^(1-σ) < 1`. At the boundary there is no such rate
+   (`boundary_no_sell_rate`), and the safe-plan floor of
+   `CoreClaimsForever.not_trade`, which eats a fixed part of
+   `(1-δ)^t` at date `t`, has discounted need exactly `C^(1-σ)` at
+   every date, so its sum to date `N` is exactly `N * C^(1-σ)` and
+   grows without bound (`boundary_low_dsum`,
+   `boundary_low_unbounded`). That is why the band floor and the limit
+   argument, which both read that sum, stop at the boundary. Whether
+   an equilibrium exists at the boundary, by a plan that reinvests the
+   dividend instead of only keeping what wear leaves, is **OPEN** and
+   is not claimed here. The NEGATIVE above is at the number `9`, not
+   at `1`, and does not settle it.
+2. **All owners patient.** If every owner meets
+   `1 ≤ β (1-δ)^(1-σ)`, no owner has a selling rate of the kind
+   `CoreClaimsPrice.price_one_NEGATIVE` uses
+   (`all_patient_no_sell_rate`). So that proof cannot start. Whether a
+   price of one at every node can then last from a large first
+   capital, spreading it thinly over time, is **OPEN** and is not
+   claimed here.
+3. **Cheap threshold, explicit.** `price_one_explicit` is
+   `price_one_NEGATIVE` with the selling rate `q` and the capital
+   level named instead of chosen. At the yearly numbers, with
+   `q = 361/400`, it gives `cheap_above_threshold`: for every first
+   capital at least `223^5`, the economy of
+   `CoreClaimsPrice.cheap_witness` has an equilibrium in which some
+   claim costs less than one and nothing is built there. The level is
+   explicit and far from sharp. It is no calibration.
+
+Leak accounting for the section: no new quantity is received anywhere.
+PAID: in `price_one_explicit` the selling plan eats
+`(1-δ-q) q^t` times what the household brought in, paid by a return of
+at least what wear leaves, `1-δ`, on the claims it brought in, with
+wage income dropped as nonnegative; eating at the first date is at
+most output, by `Stands.eats_le`, and output is at most `μ.top` of
+first capital. CANCELS: the worth of claims carried out against what
+claims brought in pay, inside `Stands.eaten`, as before. NOWHERE:
+none. The boundary sum is arithmetic about a floor, not a receipt. -/
+
+section Remainder
+
+/-- **A selling rate below what wear leaves exists exactly below the
+boundary (PROVED).** There is a rate `q` with `0 < q < 1-δ` and
+`β q^(1-σ) < 1` if and only if `β (1-δ)^(1-σ) < 1`. This is the rate
+`CoreClaimsPrice.price_one_NEGATIVE` sells at, and the same number
+`β (1-δ)^(1-σ)` that `CoreClaimsForever.claims_market` asks to be
+below one for an owner without work. At one or above, no such rate
+exists: a smaller `q` only raises `q^(1-σ)`, since `σ > 1`. -/
+theorem sell_rate_exists_iff {β σ δ : ℝ} (hβ : 0 < β) (hσ : 1 < σ) (hδ : δ < 1) :
+    (∃ q, 0 < q ∧ q < 1 - δ ∧ β * q ^ (1 - σ) < 1) ↔ β * (1 - δ) ^ (1 - σ) < 1 := by
+  constructor
+  · rintro ⟨q, hq0, hqs, hq⟩
+    have h1 : (1 - δ) ^ (1 - σ) ≤ q ^ (1 - σ) :=
+      Real.rpow_le_rpow_of_nonpos hq0 hqs.le (by linarith)
+    nlinarith [mul_le_mul_of_nonneg_left h1 hβ.le]
+  · intro hbs
+    set s := 1 - δ with hs
+    have hs0 : 0 < s := by rw [hs]; linarith
+    have h1 : Tendsto (fun q : ℝ => β * q ^ (1 - σ)) (𝓝[<] s) (𝓝 (β * s ^ (1 - σ))) :=
+      ((Real.continuousAt_rpow_const _ _ (Or.inl hs0.ne')).tendsto.mono_left
+        nhdsWithin_le_nhds).const_mul _
+    have h2 : ∀ᶠ q : ℝ in 𝓝[<] s, q < s := self_mem_nhdsWithin
+    obtain ⟨q, ⟨hq0, hq1⟩, hqb⟩ :=
+      ((((eventually_gt_nhds hs0).filter_mono nhdsWithin_le_nhds).and h2).and
+        (h1.eventually_lt_const hbs)).exists
+    exact ⟨q, hq0, hq1, hqb⟩
+
+/-- **At the boundary there is no selling rate (NEGATIVE, for the
+method).** If `β (1-δ)^(1-σ) = 1` then every rate below what wear
+leaves meets `1 ≤ β q^(1-σ)`. Existence of an equilibrium at the
+boundary is OPEN: this says only that the selling plan and the safe
+plan below do not reach it. -/
+theorem boundary_no_sell_rate {β σ δ : ℝ} (hβ : 0 < β) (hσ : 1 < σ) (hδ : δ < 1)
+    (hbd : β * (1 - δ) ^ (1 - σ) = 1) :
+    ¬ ∃ q, 0 < q ∧ q < 1 - δ ∧ β * q ^ (1 - σ) < 1 := by
+  rw [sell_rate_exists_iff hβ hσ hδ, hbd]
+  exact lt_irrefl 1
+
+/-- **When every owner is patient, no owner has a selling rate
+(NEGATIVE, for the method).** If `1 ≤ β j (1-δ)^(1-σ j)` for every
+household `j`, then for each `j` there is no rate below what wear
+leaves with `β j q^(1-σ j) < 1`, so the proof of
+`CoreClaimsPrice.price_one_NEGATIVE` cannot start for any of them.
+Whether a price of one at every node can then last from a large
+first capital is OPEN and is not claimed here. -/
+theorem all_patient_no_sell_rate {I : Type*} {β σ : I → ℝ} {δ : ℝ}
+    (hβ : ∀ j, 0 < β j) (hσ : ∀ j, 1 < σ j) (hδ : δ < 1)
+    (hall : ∀ j, 1 ≤ β j * (1 - δ) ^ (1 - σ j)) (j : I) :
+    ¬ ∃ q, 0 < q ∧ q < 1 - δ ∧ β j * q ^ (1 - σ j) < 1 := by
+  rw [sell_rate_exists_iff (hβ j) (hσ j) hδ]
+  exact not_lt.mpr (hall j)
+
+/-- **The safe-plan floor at the boundary, exactly (PROVED).** A floor
+that eats `C (1-δ)^t` at date `t`, as `CoreClaimsForever.not_trade`
+gives with `C` a fixed part of what the owner brought in, has
+discounted need `β^t` times chance times floor to the `1-σ` adding
+to exactly `C^(1-σ)` at every date when `β (1-δ)^(1-σ) = 1`. The sum
+to date `N` is exactly `N * C^(1-σ)`. Below the boundary the same sum
+is the geometric sum `disc_sum` bounds; at the boundary it is not
+bounded, which is where the band floor and the limit argument stop.
+No equilibrium quantity is claimed: this is the floor's arithmetic. -/
+theorem boundary_low_dsum {S : Type*} [Fintype S] {kap pp : IHist S → ℝ}
+    (H : IChance kap pp 1) {β σ δ C : ℝ} (hC : 0 < C) (hs : 0 < 1 - δ)
+    (hbd : β * (1 - δ) ^ (1 - σ) = 1) (N : ℕ) :
+    dsum N (fun n => β ^ (itree S).rank n * pp n
+        * (C * (1 - δ) ^ (itree S).rank n) ^ (1 - σ))
+      = N * C ^ (1 - σ) := by
+  have hdat : ∀ t : ℕ, dat t (fun n => β ^ (itree S).rank n * pp n
+        * (C * (1 - δ) ^ (itree S).rank n) ^ (1 - σ)) = C ^ (1 - σ) := fun t => by
+    have e : dat t (fun n => β ^ (itree S).rank n * pp n
+          * (C * (1 - δ) ^ (itree S).rank n) ^ (1 - σ))
+        = dat t (fun n => C ^ (1 - σ) * pp n) := by
+      unfold dat
+      refine sum_congr rfl fun h _ => ?_
+      show β ^ t * pp ⟨t, h⟩ * (C * (1 - δ) ^ t) ^ (1 - σ) = C ^ (1 - σ) * pp ⟨t, h⟩
+      have g1 : ((1 - δ) ^ t : ℝ) ^ (1 - σ) = ((1 - δ) ^ (1 - σ)) ^ t := by
+        rw [← Real.rpow_natCast, ← Real.rpow_natCast ((1 - δ) ^ (1 - σ)),
+          ← Real.rpow_mul hs.le, ← Real.rpow_mul hs.le, mul_comm]
+      rw [Real.mul_rpow hC.le (pow_nonneg hs.le t), g1, ← mul_pow, hbd, one_pow]
+      ring
+    rw [e, dat_mul, dat_p H t, mul_one]
+  rw [dsum_eq]
+  simp only [hdat]
+  rw [sum_const, card_range, nsmul_eq_mul]
+
+/-- **The safe-plan sum at the boundary grows without bound
+(NEGATIVE, for the method).** The sum of `boundary_low_dsum` tends to
+infinity, so no finite bound `Q` of the kind the limit argument
+needs exists for this floor at `β (1-δ)^(1-σ) = 1`. A different plan,
+reinvesting the dividend, is not ruled out; existence at the
+boundary remains OPEN. -/
+theorem boundary_low_unbounded {S : Type*} [Fintype S] {kap pp : IHist S → ℝ}
+    (H : IChance kap pp 1) {β σ δ C : ℝ} (hC : 0 < C) (hs : 0 < 1 - δ)
+    (hbd : β * (1 - δ) ^ (1 - σ) = 1) :
+    Tendsto (fun N => dsum N (fun n => β ^ (itree S).rank n * pp n
+        * (C * (1 - δ) ^ (itree S).rank n) ^ (1 - σ))) atTop atTop := by
+  refine Tendsto.congr (fun N => boundary_low_dsum H hC hs hbd N) ?_
+  exact (tendsto_natCast_atTop_atTop (R := ℝ)).atTop_mul_const
+    (Real.rpow_pos_of_pos hC _)
+
+end Remainder
+
+/-! ## A price of one fails, with the rate and the level named -/
+
+section Explicit
+
+universe u
+variable {S : Type u} [Fintype S] {I κ J : Type*} [Fintype I] [DecidableEq I]
+  [Fintype κ] [Fintype J]
+
+/-- **A price of one everywhere fails from a named level (NEGATIVE).**
+This is `CoreClaimsPrice.price_one_NEGATIVE` with the selling rate
+`q` and the capital level `Kbar` named instead of chosen: if
+`0 < q < 1-δ`, if `β q^(1-σ) < 1`, and if at every capital from
+`Kbar` on, output per unit of capital `μ.top K / K` is below
+`(1-δ-q) (1-β q^(1-σ))^(1/(σ-1)) x`, then no equilibrium of the kind
+`Stands` records, with that household starting from the part `x` of
+all claims or more and first capital from `Kbar` on, has a price of
+one at every node. The proof is the selling plan of
+`price_one_NEGATIVE`, unchanged: at a price of one the household
+could sell at the rate `q`, eat at least a fixed part of what it
+holds at the first date, and that is more than all output.
+
+Leak accounting: PAID: what the selling plan eats,
+`(1-δ-q) q^t` times what it brought in, is paid by a return of at
+least what wear leaves on the claims brought in; wage income is
+dropped as nonnegative. Eating at the first date is at most output
+(`Stands.eats_le`), at most `μ.top` of first capital. CANCELS: claims
+carried out against what claims brought in pay, inside
+`Stands.eaten`. NOWHERE: none. -/
+theorem price_one_explicit [Nonempty S] {μ : Mkt} {β σ δ x q Kbar : ℝ}
+    (hβ : 0 < β) (hσ : 1 < σ) (hδ1 : δ < 1) (hx : 0 < x)
+    (hq0 : 0 < q) (hqs : q < 1 - δ) (hqb : β * q ^ (1 - σ) < 1)
+    (hKbar : ∀ K : ℝ, Kbar ≤ K →
+      μ.top K / K < (1 - δ - q) * (1 - β * q ^ (1 - σ)) ^ (1 / (σ - 1)) * x)
+    (W : VInf S I κ J) (lbar m0 M v0 vt c ch : ℝ) (k : ℕ)
+    (z : Plan (IHist S)) (v : IHist S → ℝ) (a : I → IHist S → ℝ) (j : I)
+    (e1 : W.prod = μ) (e2 : W.P.δ = δ) (e3 : W.P.β j = β) (e4 : W.σ j = σ)
+    (hxj : x ≤ W.x0 j) (hK : Kbar ≤ W.P.K0)
+    (E : Stands W lbar k m0 M v0 vt c ch z v a) : ¬ ∀ n, price z v n = 1 := by
+  intro hone
+  set s := 1 - δ with hs
+  have hs0 : 0 < s := by rw [hs]; linarith
+  have hq1 : q < s := hqs
+  set ρ := β * q ^ (1 - σ) with hρ
+  have hρ0 : 0 < ρ := mul_pos hβ (Real.rpow_pos_of_pos hq0 _)
+  have hρ1 : 0 < 1 - ρ := by linarith
+  have hσ1 : 0 < σ - 1 := by linarith
+  set κ0 := (s - q) * (1 - ρ) ^ (1 / (σ - 1)) with hκ0
+  have hK0 := E.hyp.reg.K0_pos
+  have hvz : ∀ n, v n = z n 0 := fun n => by
+    have := hone n
+    unfold price at this
+    rwa [div_eq_one_iff_eq (E.m0_pos.trans_le (E.band n).1).ne'] at this
+  have hsW : 1 - W.P.δ = s := by rw [e2]
+  -- returns are at least what wear leaves
+  have hr : ∀ n, s ≤ rM W c z v n := fun n => by
+    have hKn := E.kN_pos n
+    have f1 : vIn (W.full c) plain v n = kN (W.full c) plain z n := by
+      unfold vIn kN
+      rcases (W.full c).tr.par n with _ | i
+      · rfl
+      · exact hvz i
+    show s ≤ payN (W.full c) plain plain z v n / vIn (W.full c) plain v n
+    rw [f1, le_div_iff₀ hKn]
+    have f2 : s * kN (W.full c) plain z n ≤ oldN (W.full c) plain plain z v n := by
+      have hc := E.eq.capital n
+      have f3 : restN (W.full c) plain z n = s * kN (W.full c) plain z n := by
+        show (1 - W.P.δ) * _ = _; rw [hsW]
+      unfold nextK at hc
+      unfold oldN
+      rw [ite_eq_left (inner_full n)]
+      rw [f3] at hc ⊢
+      split_ifs at hc ⊢
+      · show _ ≤ v n; rw [hvz n, hc]
+      · refine le_min ?_ le_rfl
+        show _ ≤ v n; rw [hvz n, hc]; exact le_max_right _ _
+    have f4 := (E.invest n).2
+    have f5 := (mul_pos (split_pos E.hyp E.box n).2.2.1 (E.yN_pos n)).le
+    unfold payN
+    linarith
+  -- selling at a steady rate
+  set F := W.x0 j * W.P.K0 with hF
+  have hF0 : 0 < F := mul_pos (hx.trans_le hxj) hK0
+  set b : IHist S → ℝ := fun n => q * (q ^ (itree S).rank n * F) with hb
+  set low : IHist S → ℝ := fun n => (s - q) * (q ^ (itree S).rank n * F) with hlow
+  have hX : ∀ n, 0 < q ^ (itree S).rank n * F := fun n => mul_pos (pow_pos hq0 _) hF0
+  have hl0 : ∀ n, 0 < low n := fun n => mul_pos (by linarith) (hX n)
+  have hain : ∀ n, ain (houseM W c) j b n = q ^ (itree S).rank n * F := fun n => by
+    unfold ain
+    rw [show (houseM W c).tr = itree S from rfl]
+    rcases hp : (itree S).par n with _ | m
+    · rw [(itree S).rank_root n hp, pow_zero, one_mul]; rfl
+    · simp only [hb]; rw [(itree S).rank_par n m hp, pow_succ]; ring
+  have hle : ∀ n, low n ≤ cN (houseM W c) (rM W c z v) (yM W c z v) j b n := fun n => by
+    unfold cN
+    rw [hain]
+    have h1 := mul_le_mul_of_nonneg_right (hr n) (hX n).le
+    have h2 : 0 ≤ yM W c z v j n := mul_nonneg (lab_nonneg E.hyp j n) (mul_pos (split_pos E.hyp E.box n).2.2.2 (E.yN_pos n)).le
+    simp only [hlow, hb]
+    linarith
+  have hbl : Limits (houseM W c) j b := fun n =>
+    ⟨(mul_pos hq0 (hX n)).le, fun hk => absurd (show (1 : ℝ) = 0 from hk) one_ne_zero⟩
+  have hbp : ∀ n, 0 < cN (houseM W c) (rM W c z v) (yM W c z v) j b n := fun n => (hl0 n).trans_le (hle n)
+  have hap := E.eq.pos j
+  set ca := cN (houseM W c) (rM W c z v) (yM W c z v) j (a j) with hca
+  have hval : ∀ {p : IHist S → ℝ}, (∀ k, 0 < cN (houseM W c) (rM W c z v) (yM W c z v) j p k) → ∀ N,
+      valN (atM W c z v (yM W c z v)) 0 j p N
+        = dsum N (fun n => 1 / (σ - 1) * (houseM W c).π j n)
+          - 1 / (σ - 1) * dsum N fun n => (houseM W c).π j n * cN (houseM W c) (rM W c z v) (yM W c z v) j p n ^ (1 - σ) := fun {p} hq N => by
+    rw [← dsum_cmul (S := S), ← CompleteLoopTreeInf.dsum_sub]
+    refine dsum_congr fun n _ => ?_
+    show (houseM W c).π j n * crraE (W.σ j) (cN (houseM W c) (rM W c z v) (yM W c z v) j p n) = _
+    rw [crraE_eq (hq n), e4]
+    unfold crraUtility
+    rw [← neg_div_neg_eq, neg_sub, neg_sub]; ring
+  have hπ : ∀ n, 0 < (houseM W c).π j n := fun n => mul_pos (pow_pos (E.hyp.reg.β_pos j) _) (E.ok.pr_pos n)
+  let r0 : IHist S := ⟨0, Fin.elim0⟩
+  have hroot : ca r0 ^ (1 - σ) ≤ ((s - q) * F) ^ (1 - σ) / (1 - ρ) := by
+    refine le_of_forall_pos_le_add fun ε hε => ?_
+    obtain ⟨N, hN, hN1⟩ := ((E.eq.best j b hbl hbp (ε / (σ - 1)) (div_pos hε hσ1)).and (eventually_gt_atTop 0)).exists
+    rw [hval hbp, hval hap] at hN
+    have h1 : dsum N (fun n => (houseM W c).π j n * ca n ^ (1 - σ))
+        ≤ dsum N (fun n => (houseM W c).π j n * cN (houseM W c) (rM W c z v) (yM W c z v) j b n ^ (1 - σ)) + ε := by
+      have h2 : 1 / (σ - 1) * dsum N (fun n => (houseM W c).π j n * ca n ^ (1 - σ))
+          ≤ 1 / (σ - 1) * (dsum N (fun n => (houseM W c).π j n * cN (houseM W c) (rM W c z v) (yM W c z v) j b n ^ (1 - σ)) + ε) := by
+        rw [mul_add, show 1 / (σ - 1) * ε = ε / (σ - 1) by ring]; linarith
+      exact le_of_mul_le_mul_left h2 (one_div_pos.mpr hσ1)
+    have h2 : dsum N (fun n => (houseM W c).π j n * cN (houseM W c) (rM W c z v) (yM W c z v) j b n ^ (1 - σ))
+        ≤ ((s - q) * F) ^ (1 - σ) * (1 / (1 - ρ)) := by
+      refine le_trans ?_ (mul_le_mul_of_nonneg_left (disc_le (chance_of E.ok) hρ0 (by linarith) N) (Real.rpow_pos_of_pos (mul_pos (by linarith) hF0) _).le)
+      rw [← dsum_cmul (S := S)]
+      refine dsum_mono' (fun n => ?_) N
+      refine (mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_nonpos (hl0 n) (hle n) (by linarith)) (hπ n).le).trans (le_of_eq ?_)
+      show W.P.β j ^ (itree S).rank n * W.pr n * ((s - q) * (q ^ (itree S).rank n * F)) ^ (1 - σ) = _
+      have g1 : (q ^ (itree S).rank n) ^ (1 - σ) = (q ^ (1 - σ)) ^ (itree S).rank n := by
+        rw [← Real.rpow_natCast q, ← Real.rpow_natCast (q ^ (1 - σ)), ← Real.rpow_mul hq0.le, ← Real.rpow_mul hq0.le, mul_comm]
+      rw [show (s - q) * (q ^ (itree S).rank n * F) = ((s - q) * F) * q ^ (itree S).rank n by ring,
+        Real.mul_rpow (mul_pos (by linarith) hF0).le (pow_pos hq0 _).le, g1, hρ, mul_pow, e3]
+      ring
+    have h3 : ca r0 ^ (1 - σ) ≤ dsum N (fun n => (houseM W c).π j n * ca n ^ (1 - σ)) := by
+      classical
+      have g1 := dsum_one (S := S) (n := r0) hN1 (fun n => if n = r0 then (houseM W c).π j n * ca n ^ (1 - σ) else 0) fun k hk => ite_eq_right hk
+      have g2 : (houseM W c).π j r0 = 1 := by
+        show W.P.β j ^ 0 * W.pr r0 = 1; rw [pow_zero, one_mul]; exact E.ok.pr_root _
+      simp only [ite_true, g2, one_mul] at g1
+      rw [← g1]
+      refine dsum_mono' (fun n => ?_) N
+      split_ifs
+      · exact le_rfl
+      · exact mul_nonneg (hπ n).le (Real.rpow_pos_of_pos (hap n) _).le
+    rw [div_eq_mul_one_div]
+    linarith
+  have hsq : 0 < s - q := by linarith
+  have h1 : κ0 * F ≤ ca r0 := by
+    have g1 : (κ0 * F) ^ (1 - σ) = ((s - q) * F) ^ (1 - σ) / (1 - ρ) := by
+      rw [hκ0, show (s - q) * (1 - ρ) ^ (1 / (σ - 1)) * F = (s - q) * F * (1 - ρ) ^ (1 / (σ - 1)) by ring,
+        Real.mul_rpow (mul_pos hsq hF0).le (Real.rpow_pos_of_pos hρ1 _).le, ← Real.rpow_mul hρ1.le,
+        show 1 / (σ - 1) * (1 - σ) = -1 by field_simp; ring, Real.rpow_neg_one, div_eq_mul_inv]
+    rw [← g1] at hroot
+    exact (Real.rpow_le_rpow_iff_of_neg (hap r0) (mul_pos (mul_pos hsq (Real.rpow_pos_of_pos hρ1 _)) hF0) (by linarith)).mp hroot
+  have h2 := E.eats_le j r0
+  have h3 : yN (W.full c) plain z r0 ≤ μ.top W.P.K0 := by
+    rw [← e1]; exact E.hyp.mreg.Y_le_top (cap_pos E.hyp E.box r0) (E.kN_pos r0)
+  have h4 := hKbar _ hK
+  have hκx : (1 - δ - q) * (1 - β * q ^ (1 - σ)) ^ (1 / (σ - 1)) * x = κ0 * x := by
+    rw [hκ0, hρ, hs]; ring
+  rw [hκx] at h4
+  have h4 := (div_lt_iff₀ (show (0 : ℝ) < W.P.K0 from hK0)).mp h4
+  have h5 : κ0 * x * W.P.K0 ≤ κ0 * F := by
+    rw [hF, ← mul_assoc]
+    exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hxj (mul_pos hsq (Real.rpow_pos_of_pos hρ1 _)).le) hK0.le
+  linarith
+
+end Explicit
+
+/-! ## The cheap example at a named first capital -/
+
+section CheapExplicit
+
+open CorePriceWhenShut CompleteLoopVoteTreeWitness CompleteLoopCapitalRange
+
+/-- Output at the yearly numbers is at most `16 K^(33/95)`. The scale
+is `16 (1/5)^(1/19)`, at most `16`; the exponent is the capital share
+`33/100` over one less the compute share `1/20`. -/
+theorem scarce_top_le {K : ℝ} (hK : 0 < K) :
+    outY scarceP K ≤ 16 * K ^ (33 / 95 : ℝ) := by
+  have hθ : CompleteLoopJoins.theta scarceP = 33 / 95 := by
+    norm_num [CompleteLoopJoins.theta, scarceP, ordP]
+  have hu : uc scarceP = 4 := by
+    norm_num [uc, JointComputeFactorChoice.unitCost, scarceP, ordP]
+  have hA : CompleteLoopJoins.Atil scarceP ≤ 16 := by
+    have e : CompleteLoopJoins.Atil scarceP
+        = (16 : ℝ) ^ (20 / 19 : ℝ) * (1 / 80) ^ (1 / 19 : ℝ) := by
+      unfold CompleteLoopJoins.Atil
+      rw [hu]
+      norm_num [scarceP, ordP]
+    rw [e]
+    have e2 : (16 : ℝ) ^ (20 / 19 : ℝ) * (1 / 80) ^ (1 / 19 : ℝ)
+        = 16 * (1 / 5) ^ (1 / 19 : ℝ) := by
+      rw [show (20 / 19 : ℝ) = 1 + 1 / 19 by norm_num, Real.rpow_add (by norm_num),
+        Real.rpow_one, ← Real.mul_rpow (by norm_num) (by norm_num)]
+      norm_num
+      ring
+    rw [e2]
+    have h : (1 / 5 : ℝ) ^ (1 / 19 : ℝ) ≤ 1 :=
+      Real.rpow_le_one (by norm_num) (by norm_num) (by norm_num)
+    nlinarith
+  rw [CompleteLoopJoins.outY_power scarceP_regular hK, hθ]
+  exact mul_le_mul_of_nonneg_right hA (Real.rpow_pos_of_pos hK _).le
+
+/-- The selling rate `361/400` at the yearly numbers: patience
+`47/50`, curvature `3/2`, wear `2/25`, starting part `3/4`. The rate
+is below what wear leaves, `23/25`, its discounted need is `94/95`,
+and the level in `price_one_explicit` is `21/14440000`. -/
+theorem cheap_rate :
+    (47 / 50 : ℝ) * (361 / 400) ^ (1 - 3 / 2 : ℝ) = 94 / 95
+      ∧ (23 / 25 - 361 / 400 : ℝ)
+          * (1 - (47 / 50) * (361 / 400) ^ (1 - 3 / 2 : ℝ)) ^ (1 / (3 / 2 - 1) : ℝ)
+          * (3 / 4) = 21 / 14440000 := by
+  have hρ : (47 / 50 : ℝ) * (361 / 400) ^ (1 - 3 / 2 : ℝ) = 94 / 95 := by
+    rw [show (1 - 3 / 2 : ℝ) = -(1 / 2) by norm_num, Real.rpow_neg (by norm_num),
+      show (361 / 400 : ℝ) = (19 / 20) ^ (2 : ℝ) by norm_num,
+      ← Real.rpow_mul (by norm_num)]
+    norm_num
+  refine ⟨hρ, ?_⟩
+  rw [hρ]
+  norm_num
+
+/-- Output per unit of capital at the yearly numbers is below the
+level `21/14440000` from first capital `223^5` on. Output is at most
+`16 K^(33/95)`, so output per unit is at most `16 / K^(62/95)`, at
+most `16 / K^(3/5)`, and `K^(3/5)` is at least `223^3` there. -/
+theorem scarce_top_ratio {K : ℝ} (hK : (223 : ℝ) ^ 5 ≤ K) :
+    outY scarceP K / K < 21 / 14440000 := by
+  have hK0 : (0 : ℝ) < K := lt_of_lt_of_le (by positivity) hK
+  have hK1 : (1 : ℝ) ≤ K := le_trans (by norm_num) hK
+  have h1 : K ^ (3 / 5 : ℝ) ≤ K ^ (62 / 95 : ℝ) :=
+    Real.rpow_le_rpow_of_exponent_le hK1 (by norm_num)
+  have h2 : (223 : ℝ) ^ 3 ≤ K ^ (3 / 5 : ℝ) := by
+    have e : ((223 : ℝ) ^ 5) ^ (3 / 5 : ℝ) = 223 ^ 3 := by
+      rw [← Real.rpow_natCast, ← Real.rpow_mul (by norm_num)]
+      norm_num
+    rw [← e]
+    exact Real.rpow_le_rpow (by positivity) hK (by norm_num)
+  have h3 : (223 : ℝ) ^ 3 ≤ K ^ (62 / 95 : ℝ) := h2.trans h1
+  have e : 16 * K ^ (33 / 95 : ℝ) / K = 16 / K ^ (62 / 95 : ℝ) := by
+    rw [eq_div_iff (Real.rpow_pos_of_pos hK0 _).ne', div_mul_eq_mul_div,
+      eq_div_iff hK0.ne', ← Real.rpow_add hK0]
+    norm_num
+    ring
+  refine lt_of_le_of_lt (div_le_div_of_nonneg_right (scarce_top_le hK0) hK0.le) ?_
+  rw [e, div_lt_iff₀ (Real.rpow_pos_of_pos hK0 _)]
+  nlinarith [h3]
+
+/-- **Worked example of a price below one, at a named first capital
+(PROVED, non-vacuity).** The economy of
+`CoreClaimsPrice.cheap_witness`: the yearly people, financing always
+open, a levy of `1%`. For every first capital `K0` at least `223^5`
+there is an equilibrium with a market for claims, votes and no last
+date in which some claim costs less than one, and nothing is built
+at that node. This names the level `cheap_witness` leaves as "large
+enough", by `price_one_explicit` at the selling rate `361/400`.
+
+Leak accounting: no new quantity is received. PAID: eating at the
+first date is at most output (`Stands.eats_le`), and the selling
+plan's eating is paid by a return of at least what wear leaves, as
+in `price_one_explicit`. CANCELS: claims carried out against what
+claims brought in pay, inside `Stands.eaten`. NOWHERE: none.
+
+Limits: `223^5` is explicit and far from sharp; the bounds
+`16 K^(33/95)` for output and `K^(3/5)` for `K^(62/95)` are both
+loose, and no smallest level is claimed. This is no yearly
+calibration. -/
+theorem cheap_above_threshold {K0 : ℝ} (hK0 : (223 : ℝ) ^ 5 ≤ K0) :
+    ∃ (m0 M v0 vt c ch : ℝ) (z : Plan (IHist Bool)) (v : IHist Bool → ℝ)
+      (a : Fin 2 → IHist Bool → ℝ),
+      Stands (mixO K0) (1 / 50) 0 m0 M v0 vt c ch z v a
+        ∧ ∃ n, price z v n < 1 ∧ builtN ((mixO K0).full c) z n = 0 := by
+  have hδ : scarceP.δ = 2 / 25 := by norm_num [scarceP, ordP]
+  have hK0pos : (0 : ℝ) < K0 := lt_of_lt_of_le (by positivity) hK0
+  have hb : VoteBase (mixO K0).toVData (1 / 50) := mixD_base hK0pos
+  have ho : InfOK (mixO K0) (1 / 50) 0 :=
+    { lam_nonneg := fun _ => by show (0 : ℝ) ≤ 1 / 100; norm_num
+      lam_le := fun _ => by show (1 / 100 : ℝ) ≤ 1 / 50; norm_num
+      open_or := fun _ => Or.inr rfl
+      rows := fun n => by rw [row_eq]; simp [mixO]
+      pr_pos := poor_ok.pr_pos, pr_root := poor_ok.pr_root, pr_sum := poor_ok.pr_sum }
+  obtain ⟨m0, M, v0, vt, c, ch, z, v, a, E⟩ := stands_exist hb ho (fun j => by
+    fin_cases j
+    · right
+      show (47 / 50 : ℝ) * (1 - scarceP.δ) ^ (1 - 3 / 2 : ℝ) < 1
+      rw [hδ]; exact owner_ok
+    · left; show (0 : ℝ) < 1; exact one_pos)
+  refine ⟨m0, M, v0, vt, c, ch, z, v, a, E, price_below_one E (fun _ => rfl) ?_⟩
+  refine price_one_explicit (μ := yearD.prod) (β := 47 / 50) (σ := 3 / 2)
+    (δ := 2 / 25) (x := 3 / 4) (q := 361 / 400) (Kbar := (223 : ℝ) ^ 5)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) ?_ ?_ (mixO K0) _ _ _ _ _ _ _ 0 z v a 0 rfl hδ rfl rfl le_rfl hK0 E
+  · rw [cheap_rate.1]; norm_num
+  · intro K hK
+    show yearD.prod.top K / K < _
+    have htop : yearD.prod.top K = outY scarceP K := rfl
+    rw [htop, cheap_rate.2]
+    exact scarce_top_ratio hK
+
+end CheapExplicit
+
 end CoreClaimsPatient
 
 #print axioms CoreClaimsPatient.wearP_regular
@@ -1325,3 +1781,14 @@ end CoreClaimsPatient
 #print axioms CoreClaimsPatient.dear_above
 #print axioms CoreClaimsPatient.want_above_low
 #print axioms CoreClaimsPatient.dear_above_witness
+
+#print axioms CoreClaimsPatient.sell_rate_exists_iff
+#print axioms CoreClaimsPatient.boundary_no_sell_rate
+#print axioms CoreClaimsPatient.all_patient_no_sell_rate
+#print axioms CoreClaimsPatient.boundary_low_dsum
+#print axioms CoreClaimsPatient.boundary_low_unbounded
+#print axioms CoreClaimsPatient.price_one_explicit
+#print axioms CoreClaimsPatient.scarce_top_le
+#print axioms CoreClaimsPatient.cheap_rate
+#print axioms CoreClaimsPatient.scarce_top_ratio
+#print axioms CoreClaimsPatient.cheap_above_threshold
