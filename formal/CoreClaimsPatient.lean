@@ -1778,6 +1778,205 @@ theorem cheap_above_threshold {K0 : ℝ} (hK0 : (223 : ℝ) ^ 5 ≤ K0) :
 
 end CheapExplicit
 
+/-! ## The return floor at and beyond the boundary
+
+The section above settles the safe-plan floor that keeps exactly what
+wear leaves, `C (1-δ)^t`, at the boundary `β (1-δ)^(1-σ) = 1`. This
+section settles every return floor `C q^t` with `0 < q ≤ 1-δ`, at the
+boundary and for every patient owner. Selling more slowly does not
+help the floor: a smaller `q` raises `q^(1-σ)`, since `σ > 1`, so the
+discounted need at each date is at least as large. Exactly: a selling
+rate `q < 1-δ` whose floor has bounded discounted need exists if and
+only if `β (1-δ)^(1-σ) < 1` (`selling_floor_bounded_iff`, composing
+`sell_rate_exists_iff` with `return_floor_bounded_iff`). At the
+boundary, and for every owner with `1 ≤ β (1-δ)^(1-σ)`, no such rate
+exists (`boundary_return_floor_NEGATIVE`,
+`all_patient_return_floor_NEGATIVE`).
+
+Leak accounting: no quantity is received anywhere in this section.
+PAID: nothing; `C` is a named positive level and `C q^t` is a
+hypothetical floor, not eating paid by output, claims or a wage.
+CANCELS: nothing; the chances `pp` add to one at each date by
+`IChance`, which is the only cancellation used. NOWHERE: none, because
+no equilibrium receipt is claimed. The discounted need of the floor
+is arithmetic about that floor.
+
+Limits: this is a NEGATIVE for the selling-rate and safe-plan method
+only. It does not prove that no equilibrium exists at the boundary,
+and it does not prove that a price of one can or cannot last when
+every owner is patient. Both remain OPEN, as named above. A plan that
+reinvests the dividend, rather than only keeping a fixed part of what
+wear leaves, is not ruled out. -/
+
+section ReturnFloor
+
+/-- **The discounted need of a return floor, exactly (PROVED).** A
+floor that eats `C q^t` at date `t` has discounted need
+`C^(1-σ) * ∑ t < N, (β q^(1-σ))^t` to date `N`, for every return
+floor rate `q > 0`. The boundary case `q = 1-δ` and
+`β (1-δ)^(1-σ) = 1` is `boundary_low_dsum`. -/
+theorem return_floor_dsum {S : Type*} [Fintype S] {kap pp : IHist S → ℝ}
+    (H : IChance kap pp 1) {β σ C q : ℝ} (hC : 0 < C) (hq : 0 < q) (N : ℕ) :
+    dsum N (fun n => β ^ (itree S).rank n * pp n
+        * (C * q ^ (itree S).rank n) ^ (1 - σ))
+      = C ^ (1 - σ) * ∑ t ∈ range N, (β * q ^ (1 - σ)) ^ t := by
+  have hdat : ∀ t : ℕ, dat t (fun n => β ^ (itree S).rank n * pp n
+        * (C * q ^ (itree S).rank n) ^ (1 - σ))
+      = C ^ (1 - σ) * (β * q ^ (1 - σ)) ^ t := fun t => by
+    have e : dat t (fun n => β ^ (itree S).rank n * pp n
+          * (C * q ^ (itree S).rank n) ^ (1 - σ))
+        = dat t (fun n => (C ^ (1 - σ) * (β * q ^ (1 - σ)) ^ t) * pp n) := by
+      unfold dat
+      refine sum_congr rfl fun h _ => ?_
+      show β ^ t * pp ⟨t, h⟩ * (C * q ^ t) ^ (1 - σ) = _
+      have g1 : ((q ^ t : ℝ)) ^ (1 - σ) = (q ^ (1 - σ)) ^ t := by
+        rw [← Real.rpow_natCast q, ← Real.rpow_natCast (q ^ (1 - σ)),
+          ← Real.rpow_mul hq.le, ← Real.rpow_mul hq.le, mul_comm]
+      rw [Real.mul_rpow hC.le (pow_nonneg hq.le t), g1, mul_pow]
+      ring
+    rw [e, dat_mul, dat_p H t, mul_one]
+  rw [dsum_eq]
+  simp only [hdat]
+  rw [← mul_sum]
+
+/-- **A return floor has bounded discounted need exactly below the
+boundary rate (PROVED).** For `β > 0`, `C > 0` and `q > 0`, some
+finite bound `Q` bounds the discounted need of the floor `C q^t` to
+every date if and only if `β q^(1-σ) < 1`. At `β q^(1-σ) ≥ 1` the
+need to date `N` is at least `N * C^(1-σ)`. -/
+theorem return_floor_bounded_iff {S : Type*} [Fintype S] {kap pp : IHist S → ℝ}
+    (H : IChance kap pp 1) {β σ C q : ℝ} (hβ : 0 < β) (hC : 0 < C)
+    (hq : 0 < q) :
+    (∃ Q, ∀ N, dsum N (fun n => β ^ (itree S).rank n * pp n
+        * (C * q ^ (itree S).rank n) ^ (1 - σ)) ≤ Q)
+      ↔ β * q ^ (1 - σ) < 1 := by
+  have hCpow : 0 < C ^ (1 - σ) := Real.rpow_pos_of_pos hC _
+  have hρ0 : 0 < β * q ^ (1 - σ) := mul_pos hβ (Real.rpow_pos_of_pos hq _)
+  constructor
+  · rintro ⟨Q, hQ⟩
+    by_contra hnot
+    push Not at hnot
+    obtain ⟨N, hN⟩ := exists_nat_gt (Q / C ^ (1 - σ))
+    have hsum : (N : ℝ) ≤ ∑ t ∈ range N, (β * q ^ (1 - σ)) ^ t := by
+      calc (N : ℝ) = ∑ _t ∈ range N, (1 : ℝ) := by simp
+        _ ≤ ∑ t ∈ range N, (β * q ^ (1 - σ)) ^ t :=
+          sum_le_sum fun t _ => one_le_pow₀ hnot
+    have h1 := hQ N
+    rw [return_floor_dsum H hC hq N] at h1
+    have h2 : Q < (N : ℝ) * C ^ (1 - σ) := (div_lt_iff₀ hCpow).mp hN
+    have h3 : (N : ℝ) * C ^ (1 - σ)
+        ≤ C ^ (1 - σ) * ∑ t ∈ range N, (β * q ^ (1 - σ)) ^ t := by
+      rw [mul_comm (N : ℝ)]
+      exact mul_le_mul_of_nonneg_left hsum hCpow.le
+    linarith
+  · intro hρ
+    refine ⟨C ^ (1 - σ) / (1 - β * q ^ (1 - σ)), fun N => ?_⟩
+    rw [return_floor_dsum H hC hq N]
+    have hsum : ∑ t ∈ range N, (β * q ^ (1 - σ)) ^ t
+        ≤ 1 / (1 - β * q ^ (1 - σ)) := by
+      rw [one_div, ← tsum_geometric_of_lt_one hρ0.le hρ]
+      exact (summable_geometric_of_lt_one hρ0.le hρ).sum_le_tsum (range N)
+        fun t _ => pow_nonneg hρ0.le t
+    calc C ^ (1 - σ) * ∑ t ∈ range N, (β * q ^ (1 - σ)) ^ t
+        ≤ C ^ (1 - σ) * (1 / (1 - β * q ^ (1 - σ))) :=
+          mul_le_mul_of_nonneg_left hsum hCpow.le
+      _ = C ^ (1 - σ) / (1 - β * q ^ (1 - σ)) := by
+          rw [div_eq_mul_one_div]
+
+/-- **No return floor at or below what wear leaves is bounded for a
+patient owner (NEGATIVE, for the method).** If
+`1 ≤ β (1-δ)^(1-σ)` and `0 < q ≤ 1-δ`, the floor `C q^t` has no
+finite bound on its discounted need. Keeping less than what wear
+leaves only raises the need at each date. Existence of an equilibrium
+by a different plan is OPEN and is not claimed here. -/
+theorem patient_return_floor_NEGATIVE {S : Type*} [Fintype S]
+    {kap pp : IHist S → ℝ} (H : IChance kap pp 1) {β σ δ C q : ℝ}
+    (hβ : 0 < β) (hσ : 1 < σ) (hδ : δ < 1)
+    (hpat : 1 ≤ β * (1 - δ) ^ (1 - σ)) (hC : 0 < C) (hq0 : 0 < q)
+    (hq : q ≤ 1 - δ) :
+    ¬ ∃ Q, ∀ N, dsum N (fun n => β ^ (itree S).rank n * pp n
+        * (C * q ^ (itree S).rank n) ^ (1 - σ)) ≤ Q := by
+  rw [return_floor_bounded_iff H hβ hC hq0]
+  have hle : (1 - δ) ^ (1 - σ) ≤ q ^ (1 - σ) :=
+    Real.rpow_le_rpow_of_nonpos hq0 hq (by linarith)
+  exact not_lt.mpr (hpat.trans (mul_le_mul_of_nonneg_left hle hβ.le))
+
+/-- **At the boundary no return floor at or below what wear leaves is
+bounded (NEGATIVE, for the method).** The case `q = 1-δ` is
+`boundary_low_unbounded`; every `q < 1-δ` is worse. Existence at the
+boundary remains OPEN. -/
+theorem boundary_return_floor_NEGATIVE {S : Type*} [Fintype S]
+    {kap pp : IHist S → ℝ} (H : IChance kap pp 1) {β σ δ C q : ℝ}
+    (hβ : 0 < β) (hσ : 1 < σ) (hδ : δ < 1)
+    (hbd : β * (1 - δ) ^ (1 - σ) = 1) (hC : 0 < C) (hq0 : 0 < q)
+    (hq : q ≤ 1 - δ) :
+    ¬ ∃ Q, ∀ N, dsum N (fun n => β ^ (itree S).rank n * pp n
+        * (C * q ^ (itree S).rank n) ^ (1 - σ)) ≤ Q :=
+  patient_return_floor_NEGATIVE H hβ hσ hδ hbd.ge hC hq0 hq
+
+/-- **When every owner is patient, no owner has a bounded return floor
+at or below what wear leaves (NEGATIVE, for the method).** For each
+household `j` and each `0 < q ≤ 1-δ`, the floor `C q^t` has unbounded
+discounted need at that household's patience and curvature. Whether a
+price of one at every node can then last is OPEN and is not claimed
+here. -/
+theorem all_patient_return_floor_NEGATIVE {S I : Type*} [Fintype S]
+    {kap pp : IHist S → ℝ} (H : IChance kap pp 1) {β σ : I → ℝ}
+    {δ C q : ℝ} (hβ : ∀ j, 0 < β j) (hσ : ∀ j, 1 < σ j) (hδ : δ < 1)
+    (hall : ∀ j, 1 ≤ β j * (1 - δ) ^ (1 - σ j)) (hC : 0 < C)
+    (hq0 : 0 < q) (hq : q ≤ 1 - δ) (j : I) :
+    ¬ ∃ Q, ∀ N, dsum N (fun n => β j ^ (itree S).rank n * pp n
+        * (C * q ^ (itree S).rank n) ^ (1 - σ j)) ≤ Q :=
+  patient_return_floor_NEGATIVE H (hβ j) (hσ j) hδ (hall j) hC hq0 hq
+
+/-- **A bounded selling floor exists exactly below the boundary
+(PROVED).** There is a selling rate `q` with `0 < q < 1-δ` whose floor
+`C q^t` has bounded discounted need if and only if
+`β (1-δ)^(1-σ) < 1`. This is the exact condition
+`CoreClaimsForever.claims_market` asks of an owner without work, read
+on the floor that the selling-rate proof uses. Dropping the condition
+to the boundary, or beyond it, loses every such rate; that is the
+NEGATIVE above. It does not settle existence at the boundary. -/
+theorem selling_floor_bounded_iff {S : Type*} [Fintype S]
+    {kap pp : IHist S → ℝ} (H : IChance kap pp 1) {β σ δ C : ℝ}
+    (hβ : 0 < β) (hσ : 1 < σ) (hδ : δ < 1) (hC : 0 < C) :
+    (∃ q, 0 < q ∧ q < 1 - δ ∧ ∃ Q, ∀ N,
+        dsum N (fun n => β ^ (itree S).rank n * pp n
+          * (C * q ^ (itree S).rank n) ^ (1 - σ)) ≤ Q)
+      ↔ β * (1 - δ) ^ (1 - σ) < 1 := by
+  constructor
+  · rintro ⟨q, hq0, hq, hbdd⟩
+    have hlt : β * q ^ (1 - σ) < 1 :=
+      (return_floor_bounded_iff H hβ hC hq0).mp hbdd
+    have hle : (1 - δ) ^ (1 - σ) ≤ q ^ (1 - σ) :=
+      Real.rpow_le_rpow_of_nonpos hq0 hq.le (by linarith)
+    exact lt_of_le_of_lt (mul_le_mul_of_nonneg_left hle hβ.le) hlt
+  · intro hbs
+    obtain ⟨q, hq0, hq, hqb⟩ := (sell_rate_exists_iff hβ hσ hδ).mpr hbs
+    exact ⟨q, hq0, hq, (return_floor_bounded_iff H hβ hC hq0).mpr hqb⟩
+
+/-- **Worked example at the boundary (PROVED, non-vacuity).** Patience
+`1/2`, curvature two and wear one half meet the boundary exactly:
+`(1/2) * (1 - 1/2)^(1-2) = 1`. On the chances of `wearW`, the return
+floor that keeps one quarter at each date, below the one half wear
+leaves, has no finite bound on its discounted need, by
+`boundary_return_floor_NEGATIVE`. -/
+theorem return_floor_boundary_witness :
+    ∃ (kap pp : IHist Bool → ℝ), IChance kap pp 1
+      ∧ (1 / 2 : ℝ) * (1 - 1 / 2) ^ (1 - 2 : ℝ) = 1
+      ∧ ¬ ∃ Q, ∀ N, dsum N (fun n => (1 / 2 : ℝ) ^ (itree Bool).rank n
+          * pp n * (1 * (1 / 4 : ℝ) ^ (itree Bool).rank n) ^ (1 - 2 : ℝ))
+          ≤ Q := by
+  have hbd : (1 / 2 : ℝ) * (1 - 1 / 2) ^ (1 - 2 : ℝ) = 1 := by
+    rw [show (1 : ℝ) - 2 = -1 by norm_num, Real.rpow_neg_one]
+    norm_num
+  exact ⟨wearW.kap, wearW.pr, chance_of wearW_ok, hbd,
+    boundary_return_floor_NEGATIVE (chance_of wearW_ok) (by norm_num)
+      (by norm_num) (by norm_num) hbd (by norm_num) (by norm_num)
+      (by norm_num)⟩
+
+end ReturnFloor
+
 end CoreClaimsPatient
 
 #print axioms CoreClaimsPatient.wearP_regular
@@ -1804,3 +2003,11 @@ end CoreClaimsPatient
 #print axioms CoreClaimsPatient.cheap_rate
 #print axioms CoreClaimsPatient.scarce_top_ratio
 #print axioms CoreClaimsPatient.cheap_above_threshold
+
+#print axioms CoreClaimsPatient.return_floor_dsum
+#print axioms CoreClaimsPatient.return_floor_bounded_iff
+#print axioms CoreClaimsPatient.patient_return_floor_NEGATIVE
+#print axioms CoreClaimsPatient.boundary_return_floor_NEGATIVE
+#print axioms CoreClaimsPatient.all_patient_return_floor_NEGATIVE
+#print axioms CoreClaimsPatient.selling_floor_bounded_iff
+#print axioms CoreClaimsPatient.return_floor_boundary_witness
