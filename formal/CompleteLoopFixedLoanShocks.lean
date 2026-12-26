@@ -41,6 +41,17 @@ This file does the following.
   this bracket condition is a vote equilibrium with fixed loans, whatever the return
   does between shocks. Finding such an allocation in general is the step that remains
   open below; checking one is not.
+- `no_gainX_of_weighted_nonpos` and `trade_supports_moving_of_euler_varying`:
+  the same support theorem with ballots that move incomes. A named household
+  in every decisive coalition, whose income change under each ballot weighs
+  to no more than any positive amount at all large depths at the marginal
+  utility weights of the meals in force, does not gain from that ballot, by
+  `loan_bound` applied to the change of loans and the change of income
+  together. So no decisive coalition gains. The ballot may move everybody
+  else's income, and may move the blocker's income down. This is a support
+  theorem, not an existence theorem: the allocation, the blocker and the
+  sign are given, and a ballot under which the blocker's weighted income
+  rises is not covered.
 - `fixed_differing_return_witness`: yearly numbers on the `Bool` tree in which the
   return on claims differs between the two shocks and somebody still owes at a fixed
   interest. The levy is `0` after the good shock at the second date, `1/50` after the
@@ -72,7 +83,13 @@ This file does the following.
   all claims, lends at every node and eats the same meal at every node, and
   the worker's meal moves by `Y/100` with the latest shock at every date.
   At every node no one fixed payment is a loan in claims at both shocks.
-  Votes are quiet, as above.
+  The split ballot runs from a half to one with a half in force, so it moves
+  incomes: raising the split at a node moves income from the lender to the
+  worker, by the exact amounts in the statement, `Y/800` to the worker at
+  the first date under a ballot of one. The worker has no votes, every
+  decisive coalition contains the lender, and the lender's weighted income
+  change is never positive, so no decisive coalition gains. The investment
+  ballot is quiet, as above.
 - `fixed_shocks_witness`: yearly numbers on the `Bool` tree. The two households differ
   in patience, `24/25` and `47/50`. At the first date the worker earns a quarter of all
   wages. At the second date its part is `2/5` after the bad shock and `3/5` after the
@@ -95,6 +112,14 @@ This file does the following.
   `CompleteLoopFixedLoan.limit_zero`. The witness debt is really used.
 - `CompleteLoopFixedLoan.default_NEGATIVE`, cited here. Drop only that loans
   are safe and a household that owes all it may can reach a shock at which it cannot pay.
+- `split_below_NEGATIVE`: drop only that the split ballot does not go below
+  the split in force. At a node with a positive levy and positive output, a
+  household whose part of labour is below its part of the claims brought in
+  then has strictly more income. In the repeated-shocks witness that is the
+  lender, who holds all the claims and blocks every ballot, so the lower
+  bound of its ballot is essential and the sign in the blocker argument
+  really flips. A ballot that can move both ways from an interior split is
+  not settled by this file.
 
 ## Where every quantity is paid for
 
@@ -139,6 +164,13 @@ This file does the following.
   that binds everywhere. The levy and labour parts are given numbers of that
   economy, chosen so these sums hold; they are not derived from anything.
   Named here, not hidden.
+- The income a rising split ballot moves in the repeated-shocks witness is
+  paid for at the same node. The worker's gain there is
+  `(τ - 1/2) * repLam n * Y * repLab 1 n` and the lender's change is
+  `(τ - 1/2) * repLam n * Y * (repLab 0 n - 1)`, and labour parts add up to
+  one, so the two changes sum to zero. CANCELS. No meal, claim or loan in
+  force changes: this is the ballot's income change, weighed in
+  `no_gainX_of_weighted_nonpos`, not a payment made in the equilibrium.
 - A payment that insured the worker against a return that differs by shock, with no
   levy, wage or labour difference paying for it, is NOWHERE in this file.
 
@@ -151,12 +183,23 @@ This file does the following.
   condition, the varying-return bracket condition, safety, clearing and the terminal
   terms together. No counterexample is claimed: the differing-return witness shows
   the conditions can hold with a return that differs by shock, in one economy.
-- Existence with ballots that move incomes is **OPEN**, as in `CompleteLoopFixedLoan`.
-  The witness votes are quiet, and in the differing-return witness the split ballot
-  is the single value a half at every node.
+- Existence with ballots that move incomes in general is **OPEN**, as in
+  `CompleteLoopFixedLoan`. What is shown is narrower and exact: a support
+  theorem when a named household is in every decisive coalition and its
+  weighted income change under each ballot is never positive in the limit,
+  and one economy, `fixed_repeated_shocks_witness`, where somebody owes at a
+  fixed interest, the return differs by shock at every date, and the split
+  ballot moves incomes from the lender to the worker. Still OPEN: a ballot
+  that can move both ways from an interior split, a ballot under which the
+  blocker's weighted income rises, an investment ballot that moves incomes
+  in the witness (there is compute to spare there), and finding the
+  allocation, blocker and sign from primitives alone. In the
+  differing-return witness the split ballot is still the single value a half
+  at every node.
 - Repeated shocks are shown only in the tuned economy of
   `fixed_repeated_shocks_witness`: the levy and labour parts depend only on
-  the latest shock, the split ballot is fixed, and the worker's limit binds
+  the latest shock, the split ballot can only rise from a half, and the
+  worker's limit binds
   everywhere. A return that differs by shock at every date in an economy
   found from primitives alone is part of the general existence step above,
   and remains OPEN.
@@ -741,6 +784,258 @@ theorem trade_supports_quiet_of_euler_varying [Nonempty S] [DecidableEq S] {lbar
   exact hbest
 
 end VaryingSupport
+
+/-! ## Ballots that move incomes, with a blocker -/
+
+section MovingBallots
+
+variable {S : Type u} {I κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J]
+variable [Fintype S] (W : VInf S I κ J) (s : I → IHist S → ℝ) (c : ℝ) (q : IHist S → ℝ)
+  (z : Plan (IHist S)) (a d : I → IHist S → ℝ)
+
+variable {W s c q z a d}
+
+/-- What a split ballot does to income at its own node, exactly. The change is
+the change in the split, times the levy taken at that node, times the gap
+between the household's part of labour and its part of the claims brought in.
+A household whose labour part is above its claims part gains income when the
+split rises, and loses when it falls. The other household does the opposite,
+since labour parts and claims parts each add up to one. -/
+theorem ySplit_sub (j : I) (n : IHist S) (τ : ℝ) :
+    ySplit (W.full c) plain z a n τ j n - W.y c z j n
+      = (τ - z n 2) * ((W.full c).lam n * yN (W.full c) plain z n)
+        * ((W.full c).lab j n - xN (W.full c) plain z a n j) := by
+  unfold ySplit VInf.y
+  rw [ite_eq_left rfl]
+  ring
+
+/-- A split ballot moves no income away from its own node. -/
+theorem ySplit_sub_of_ne {j : I} {n m : IHist S} {τ : ℝ} (hm : m ≠ n) :
+    ySplit (W.full c) plain z a n τ j m - W.y c z j m = 0 := by
+  unfold ySplit VInf.y
+  rw [ite_eq_right hm]
+  ring
+
+/-- **NEGATIVE: below the split in force, the claims holder gains income
+(PROVED).** Drop only that the ballot does not go below the split in force.
+At a node with a positive levy and positive output, a household whose part
+of labour is below its part of the claims brought in has strictly more
+income under the lower split. So the sign that blocks a rising split in
+`fixed_repeated_shocks_witness` flips below the split in force: the lower
+bound of that ballot is doing real work, and a ballot that can move both
+ways from an interior split is not covered by the blocker argument. That
+case remains OPEN. -/
+theorem split_below_NEGATIVE {j : I} {n : IHist S} {τ : ℝ}
+    (hτ : τ < z n 2) (hlam : 0 < (W.full c).lam n)
+    (hyN : 0 < yN (W.full c) plain z n)
+    (hlab : (W.full c).lab j n < xN (W.full c) plain z a n j) :
+    W.y c z j n < ySplit (W.full c) plain z a n τ j n := by
+  have h := ySplit_sub (W := W) (c := c) (z := z) (a := a) j n τ
+  have hpos : 0 < (τ - z n 2) * ((W.full c).lam n * yN (W.full c) plain z n)
+      * ((W.full c).lab j n - xN (W.full c) plain z a n j) :=
+    mul_pos_of_neg_of_neg
+      (mul_neg_of_neg_of_pos (sub_neg.mpr hτ) (mul_pos hlam hyN))
+      (sub_neg.mpr hlab)
+  linarith
+
+/-- **A household whose weighted income does not rise does not gain
+(PROVED).** The claims plan of `j0` is best given the income after the loans
+in force, and the worth condition of `trade_supports_alloc` holds for `j0`.
+The incomes `y'` may differ from the incomes in force: this is a ballot that
+moves incomes. If the change in `j0`'s income, weighed by the marginal
+utility weights at the meals eaten with the loans in force, adds up to no
+more than any positive amount at all large depths, then `j0` has no rival
+claims and loan plan that beats its plan in force by a fixed amount at
+infinitely many depths. The proof is `CompleteLoopFixedLoan.loan_bound`
+applied to the change of loans `e - d` and the change of income `y' - y`
+together. The loans in force cancel in the income change, so what is weighed
+is exactly the ballot's change in income, no more. -/
+theorem no_gainX_of_weighted_nonpos [Nonempty S] [DecidableEq S] {lbar : ℝ} {k : ℕ}
+    (hb : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
+    (hq : ∀ n, 0 < q n) (hsafeD : SafeD W s c q z d)
+    {j0 : I}
+    (hlim : Limits (W.house c) j0 (a j0)) (hloans : LoanPlan W s q d j0)
+    (hpos : ∀ n, 0 < cN (W.house c) (W.r c z) (yF q d (W.y c z)) j0 (a j0) n)
+    (hyD : ∀ n, 0 ≤ yF q d (W.y c z) j0 n)
+    (hr0 : ∀ n, 0 ≤ W.r c z n)
+    (hbest0 : ∀ (b : IHist S → ℝ), Limits (W.house c) j0 b →
+      (∀ n, 0 < cN (W.house c) (W.r c z) (yF q d (W.y c z)) j0 b n) → ∀ ε > 0,
+      ∀ᶠ N in atTop, valN (W.at c z (yF q d (W.y c z))) 0 j0 b N
+        ≤ valN (W.at c z (yF q d (W.y c z))) 0 j0 (a j0) N + ε)
+    (hQ : ∃ Q, Tendsto (fun N => dsum N fun n => (W.house c).π j0 n
+      * cN (W.house c) (W.r c z) (yF q d (W.y c z)) j0 (a j0) n ^ (1 - W.σ j0))
+      atTop (𝓝 Q))
+    (hworth : ∀ n, W.kap n ≠ 0 →
+      (worthX W c q z a d j0 n ≤ q n ∧ q n * d j0 n = -s j0 n)
+        ∨ worthX W c q z a d j0 n = q n)
+    {n : IHist S} {y' : I → IHist S → ℝ}
+    (hweighted : ∀ ε > 0, ∀ᶠ N in atTop,
+      dsum N (fun m => muX W c q z a d j0 m * (y' j0 m - W.y c z j0 m)) ≤ ε) :
+    ¬ GainsX W s c q z a d j0 n y' := by
+  rintro ⟨b, e, hbl, hel, -, hpc, η, hη, hfreq⟩
+  obtain ⟨Q, hQj⟩ := hQ
+  have hπ : ∀ m, 0 < (W.house c).π j0 m := fun m =>
+    mul_pos (pow_pos (hb.reg.β_pos j0) _) (ho.pr_pos m)
+  have hmu : ∀ m, 0 < muX W c q z a d j0 m := fun m =>
+    mul_pos (hπ m) (Real.rpow_pos_of_pos (hpos m) _)
+  have ht := (hQj.const_sub Q).eventually
+    (gt_mem_nhds (show Q - Q < η / 4 by linarith))
+  have hbound : ∀ᶠ N in atTop,
+      valN (W.at c z (yF q e y')) 0 j0 b N
+        ≤ valN (W.at c z (yF q d (W.y c z))) 0 j0 (a j0) N + η / 2 := by
+    filter_upwards [ht, hweighted (η / 4) (by linarith)] with N hN hwN
+    rw [val_eq_dsum j0 hpc, val_eq_dsum j0 hpos]
+    have hprice : ∀ m, ((∑ t, (W.house c).π j0 (ich m t)
+            * cN (W.house c) (W.r c z) (yF q d (W.y c z)) j0 (a j0) (ich m t)
+              ^ (-W.σ j0))
+          - q m * ((W.house c).π j0 m
+            * cN (W.house c) (W.r c z) (yF q d (W.y c z)) j0 (a j0) m
+              ^ (-W.σ j0)))
+          * (e j0 m - d j0 m) ≤ 0 := by
+      intro m
+      by_cases hk : W.kap m = 0
+      · rw [(hel m).2 hk, (hloans m).2 hk]
+        simp
+      · have hsum : (∑ t, muX W c q z a d j0 (ich m t))
+            = worthX W c q z a d j0 m * muX W c q z a d j0 m := by
+          unfold worthX
+          rw [div_mul_cancel₀ _ (hmu m).ne']
+        have hgoal : ((∑ t, (W.house c).π j0 (ich m t)
+              * cN (W.house c) (W.r c z) (yF q d (W.y c z)) j0 (a j0) (ich m t)
+                ^ (-W.σ j0))
+            - q m * ((W.house c).π j0 m
+              * cN (W.house c) (W.r c z) (yF q d (W.y c z)) j0 (a j0) m
+                ^ (-W.σ j0)))
+            * (e j0 m - d j0 m)
+            = muX W c q z a d j0 m * (worthX W c q z a d j0 m - q m)
+              * (e j0 m - d j0 m) := by
+          show ((∑ t, muX W c q z a d j0 (ich m t))
+              - q m * muX W c q z a d j0 m) * (e j0 m - d j0 m) = _
+          rw [hsum]; ring
+        rw [hgoal]
+        rcases hworth m hk with ⟨h1, h2⟩ | h1
+        · have h3 : 0 ≤ e j0 m - d j0 m := by
+            have h4 := (hel m).1
+            have h5 : q m * (e j0 m - d j0 m) ≥ 0 := by linarith
+            exact nonneg_of_mul_nonneg_right h5 (hq m)
+          exact mul_nonpos_of_nonpos_of_nonneg
+            (mul_nonpos_of_nonpos_of_nonpos (hmu m).le (by linarith)) h3
+        · rw [h1, sub_self, mul_zero, zero_mul]
+    have hsafe' : ∀ m, -bef (itree S) (fun i t => e i t - d i t) j0 m
+        ≤ yF q d (W.y c z) j0 m := by
+      intro m
+      rcases hp : (itree S).par m with _ | t
+      · have h1 := hyD m
+        simp only [yF, bef, hp] at h1 ⊢
+        linarith
+      · simp only [yF, bef, hp]
+        have h1 : -e j0 t ≤ s j0 t / q t := by
+          rw [le_div_iff₀ (hq t)]
+          have h2 := (hel t).1
+          linarith
+        have h3 := hsafeD j0 m
+        simp only [bef, hp] at h3
+        linarith
+    have hc' : ∀ m, 0 < cN (W.house c) (W.r c z)
+        (yF q (fun i t => e i t - d i t) (yF q d y')) j0 b m := by
+      intro m
+      rw [yF_sub]
+      exact hpc m
+    have key := loan_bound (E := W.house c) (j := j0) (σ := W.σ j0)
+      (r := W.r c z) (q := q)
+      (y := yF q d (W.y c z)) (y' := yF q d y') (a := a j0) (b := b)
+      (d := fun i m => e i m - d i m)
+      rfl (hb.σ_gt_one j0) hπ (mul_nonneg (hb.x0_nonneg j0) hb.reg.K0_pos.le)
+      (sub_nonneg.mpr hb.reg.δ_le_one) hr0 hyD hlim hpos
+      (fun b hbl hbp ε hε => by
+        filter_upwards [hbest0 b hbl hbp ε hε] with N hN
+        rwa [val_eq_dsum j0 hbp, val_eq_dsum j0 hpos] at hN)
+      hQj hbl hprice hsafe' hc' N
+    have hterm_eq : dsum N (fun m => (W.house c).π j0 m
+          * cN (W.house c) (W.r c z) (yF q d (W.y c z)) j0 (a j0) m ^ (-W.σ j0)
+          * (yF q d y' j0 m - yF q d (W.y c z) j0 m))
+        = dsum N (fun m => muX W c q z a d j0 m * (y' j0 m - W.y c z j0 m)) :=
+      dsum_congr fun m _ => by unfold muX yF; ring
+    rw [yF_sub, hterm_eq] at key
+    linarith
+  obtain ⟨N, h1, h2⟩ := (hfreq.and_eventually hbound).exists
+  linarith
+
+/-- **A traded allocation with ballots that move incomes is a vote
+equilibrium, when one household blocks and does not gain (PROVED).** All
+hypotheses of `trade_supports_quiet_of_euler_varying`, except that no ballot
+is asked to leave incomes alone. In their place: every decisive coalition,
+at every node, contains the named household `j0`, and at every split and
+investment ballot the weighted change in `j0`'s income, weighed as in
+`no_gainX_of_weighted_nonpos`, adds up to no more than any positive amount
+at all large depths. Then no decisive coalition gains from either ballot,
+because every such coalition contains `j0` and `j0` does not gain. The
+ballots may move everybody else's income, and may move `j0`'s income down.
+What is not proved is that such an allocation, blocker and sign exist from
+primitives alone, or anything about a ballot under which the blocker's
+weighted income rises. Both remain OPEN, and `split_below_NEGATIVE` shows
+the second is a real boundary, not a gap in the proof. -/
+theorem trade_supports_moving_of_euler_varying [Nonempty S] [DecidableEq S]
+    {lbar : ℝ} {k : ℕ}
+    (hb : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
+    (hq : ∀ n, 0 < q n) (hsafe : Safe W s c q z) (hsafeD : SafeD W s c q z d)
+    (hlim : ∀ j, Limits (W.house c) j (a j)) (hloans : ∀ j, LoanPlan W s q d j)
+    (hpos : ∀ j n, 0 < cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) n)
+    (hyD : ∀ j n, 0 ≤ yF q d (W.y c z) j n)
+    (hr0 : ∀ n, 0 ≤ W.r c z n)
+    (heuler : ∀ j n (b : ℝ), 0 ≤ b →
+      ((∑ t, muX W c q z a d j (ich n t) * W.r c z (ich n t)) - muX W c q z a d j n)
+        * (b - a j n) ≤ 0)
+    (hterm : ∀ j, Tendsto (fun N => dat N fun n => muX W c q z a d j n * a j n)
+      atTop (𝓝 0))
+    (hQ : ∀ j, ∃ Q, Tendsto (fun N => dsum N fun n => (W.house c).π j n
+      * cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) n ^ (1 - W.σ j))
+      atTop (𝓝 Q))
+    (hworth : ∀ j n, W.kap n ≠ 0 →
+      (worthX W c q z a d j n ≤ q n ∧ q n * d j n = -s j n)
+        ∨ worthX W c q z a d j n = q n)
+    (hclear : ∀ n, z n 0 = ∑ j, a j n) (hloans_clear : ∀ n, ∑ j, d j n = 0)
+    (hbuild : ∀ n, z n 1 = capOut (W.full c) plain z n)
+    (hsplit : ∀ n, z n 2 ∈ Set.Icc (W.lo n) (W.hi n))
+    (hshare : ∀ n, z n 3 ∈ Set.Icc (0 : ℝ) 1)
+    {j0 : I}
+    (hblock : ∀ n (G : Finset I),
+      VotingPower.Decisive ((W.rl n).weights (xN (W.full c) plain z a n))
+        (W.rl n).quota G → j0 ∈ G)
+    (hsplit_weighted : ∀ n, ∀ τ ∈ Set.Icc (W.lo n) (W.hi n), ∀ ε > 0,
+      ∀ᶠ N in atTop, dsum N (fun m => muX W c q z a d j0 m
+        * (ySplit (W.full c) plain z a n τ j0 m - W.y c z j0 m)) ≤ ε)
+    (hinv_weighted : ∀ n, ∀ θ ∈ Set.Icc (0 : ℝ) 1, ∀ ε > 0,
+      ∀ᶠ N in atTop, dsum N (fun m => muX W c q z a d j0 m
+        * (yInv (W.full c) plain z a n θ j0 m - W.y c z j0 m)) ≤ ε) :
+    VoteEqX W s c q z a d := by
+  have hbest0 : ∀ j (b : IHist S → ℝ), Limits (W.house c) j b →
+      (∀ n, 0 < cN (W.house c) (W.r c z) (yF q d (W.y c z)) j b n) → ∀ ε > 0,
+      ∀ᶠ N in atTop, valN (W.at c z (yF q d (W.y c z))) 0 j b N
+        ≤ valN (W.at c z (yF q d (W.y c z))) 0 j (a j) N + ε := by
+    intro j b hbl hbp ε hε
+    have hbest := claims_best_of_euler_varying (W := W) (s := fun _ _ => 0)
+      (c := c) (z := z) (a := a) (y' := yF q d (W.y c z)) hb ho hpos
+      (fun j n b hbnd => heuler j n b (by simpa using hbnd))
+      (fun j => by simpa only [Pi.zero_apply, add_zero, muY_yF] using hterm j)
+      j b (by simpa using hbl) hbp ε hε
+    exact hbest
+  have hAlloc := trade_supports_alloc hb ho hq hsafe hsafeD hlim hloans hpos hyD
+    hr0 hbest0 hQ hworth hclear hloans_clear hbuild hsplit hshare
+  refine
+    { toAllocX := hAlloc
+      split_unbeaten := fun n τ hτ hmove => ?_
+      invest_unbeaten := fun n θ hθ hmove => ?_ }
+  · obtain ⟨G, hG, hg⟩ := hmove
+    exact no_gainX_of_weighted_nonpos hb ho hq hsafeD (hlim j0) (hloans j0)
+      (hpos j0) (hyD j0) hr0 (hbest0 j0) (hQ j0) (hworth j0)
+      (hsplit_weighted n τ hτ) (hg j0 (hblock n G hG))
+  · obtain ⟨G, hG, hg⟩ := hmove
+    exact no_gainX_of_weighted_nonpos hb ho hq hsafeD (hlim j0) (hloans j0)
+      (hpos j0) (hyD j0) hr0 (hbest0 j0) (hQ j0) (hworth j0)
+      (hinv_weighted n θ hθ) (hg j0 (hblock n G hG))
+
+end MovingBallots
 
 /-! ## Bounded meals on the shock tree -/
 
@@ -2712,11 +3007,12 @@ noncomputable def repLab (j : Fin 2) (n : IHist Bool) : ℝ :=
 noncomputable def repP (K q : ℝ) : CanonicalPrimitives (Fin 2) (Fin 1) (Fin 1) :=
   { restP K q with β := ![diffQ, 17 / 20] }
 
-/-- The yearly economy on the shock tree. The split of the levy is fixed at a
-half, financing is open, each shock has chance a half, and the first household
-holds all first claims. -/
+/-- The yearly economy on the shock tree. The split of the levy on the ballot
+runs from a half to one, and a half is the split in force in the witness
+below, so a ballot can only raise the split. Financing is open, each shock
+has chance a half, and the first household holds all first claims. -/
 noncomputable def repW (K q : ℝ) : VInf Bool (Fin 2) (Fin 1) (Fin 1) :=
-  { twinD q (1 / 2) (1 / 2) 0 with
+  { twinD q (1 / 2) 1 0 with
     P := repP K q, prod := fixedL (repP K q), x0 := ![1, 0]
     lam := repLam, kap := fun _ => 1, pr := fun n => (1 / 2) ^ n.1
     lq := 1 / 2, lab := repLab
@@ -2743,8 +3039,8 @@ theorem repP_regular {K q : ℝ} (hK : 0 < K) (hq : 0 < q) : Regular (repP K q) 
 
 theorem repW_base {K q : ℝ} (hK : 0 < K) (hq : 0 < q) :
     VoteBase (repW K q).toVData (1 / 50) :=
-  { twinD_base (q := q) (lo := 1 / 2) (hi := 1 / 2) (d := 0) hq (by norm_num) le_rfl
-      (by norm_num) le_rfl one_pos with
+  { twinD_base (q := q) (lo := 1 / 2) (hi := 1) (d := 0) hq (by norm_num)
+      (by norm_num) le_rfl le_rfl one_pos with
     reg := repP_regular hK hq
     mreg := fixedL_reg (repP_regular hK hq) (by norm_num [repP, restP, twinP, scarceP, ordP])
     top := fixedL_top (repP_regular hK hq) (by norm_num [repP, restP, twinP, scarceP, ordP])
@@ -2888,7 +3184,7 @@ set_option maxHeartbeats 1600000 in
 /-- **Witness: somebody owes at a fixed interest, and the return differs by
 shock at every date (PROVED).** Yearly numbers, repeated shocks. The levy is
 `0` after a good shock and `1/50` after a bad shock at every date after the
-first, `1/100` at the first date, and the split is fixed at a half, so the
+first, `1/100` at the first date, and the split in force is a half, so the
 return on claims is `25/24` after a good shock and `2569/2475` after a bad
 shock at every date. Patience is `39600/41177`, the reciprocal of the average
 return `41177/39600`, against `17/20`. At the fixed price `39600/41177` the
@@ -2903,10 +3199,21 @@ shock, at every date, paid for by its pay there. At every node no one fixed
 payment is a loan in claims at both shocks (`return_differ_NEGATIVE`): the
 fixed loan and the claims are held side by side, and the varying-return
 bracket is what makes the claims plan best. This is a vote equilibrium with
-no last date. The votes are quiet: the split ballot is the single value a
-half and there is compute to spare, so no ballot moves anybody's income.
+no last date, and the split ballot moves incomes. The ballot runs from a
+half to one and a half is in force, so it can only raise the split. Raising
+it at a node moves income from the lender, who holds all the claims and
+whose part of labour is below one, to the worker, who holds no claims: the
+exact changes are the last conjuncts below, and at the first date a ballot
+of one moves `Y/800` to the worker. The worker would gain income and has no
+votes. Every decisive coalition contains the lender, and the lender's
+weighted income change is never positive, so by
+`trade_supports_moving_of_euler_varying` no decisive coalition gains. The
+investment ballot is still quiet, since there is compute to spare. Below a
+half the sign flips and the lender's income would rise
+(`split_below_NEGATIVE`), so the lower bound of the ballot is essential.
 Existence in general from differing patience alone remains OPEN, as does
-existence with ballots that move incomes. -/
+existence with a ballot that can move both ways from an interior split, or
+with no household in every decisive coalition. -/
 theorem fixed_repeated_shocks_witness :
     ∃ (K q c Y X : ℝ) (z : Plan (IHist Bool)) (a d s : Fin 2 → IHist Bool → ℝ),
       0 < K ∧ 0 < Y ∧ 0 < X ∧ X = 117 * Y / 800 ∧
@@ -2923,8 +3230,17 @@ theorem fixed_repeated_shocks_witness :
       (∀ n, (repW K q).y c z 1 (ich n true) = 31 * Y / 100
         ∧ (repW K q).y c z 1 (ich n false) = 29 * Y / 100) ∧
       (∀ n, worthX (repW K q) c (fun _ => diffQ) z a d 0 n = diffQ) ∧
-      ∀ n, worthX (repW K q) c (fun _ => diffQ) z a d 1 n ≤ diffQ
-        ∧ diffQ * d 1 n = -s 1 n := by
+      (∀ n, worthX (repW K q) c (fun _ => diffQ) z a d 1 n ≤ diffQ
+        ∧ diffQ * d 1 n = -s 1 n) ∧
+      (∀ n, (repW K q).lo n = 1 / 2 ∧ (repW K q).hi n = 1 ∧ z n 2 = 1 / 2) ∧
+      (∀ n (τ : ℝ),
+        ySplit ((repW K q).full c) plain z a n τ 1 n - (repW K q).y c z 1 n
+          = (τ - 1 / 2) * (repLam n * Y) * repLab 1 n
+        ∧ ySplit ((repW K q).full c) plain z a n τ 0 n - (repW K q).y c z 0 n
+          = (τ - 1 / 2) * (repLam n * Y) * (repLab 0 n - 1)) ∧
+      ∀ n (τ : ℝ), τ < 1 / 2 → 0 < repLam n →
+        (repW K q).y c z 0 n
+          < ySplit ((repW K q).full c) plain z a n τ 0 n := by
   obtain ⟨K, q, hK, hq, hDcap, hR⟩ := rest_level
   have hb := repW_base hK hq
   have ho := repW_ok K q
@@ -3508,22 +3824,136 @@ theorem fixed_repeated_shocks_witness :
     · refine Or.inl ⟨hworth_worker n, ?_⟩
       rw [hd1 n, hs1 n]
       ring
+  -- votes: the split ballot moves incomes, and the lender blocks it
+  have hxN : ∀ n, xN ((repW K q).full q) plain z a n 0 = 1
+      ∧ xN ((repW K q).full q) plain z a n 1 = 0 := by
+    intro n
+    have hain0 : ain (frame ((repW K q).full q)
+        fun j => crraUtility (((repW K q).full q).σ j)) 0 (a 0) n = K := by
+      unfold ain
+      rcases hpar : (frame ((repW K q).full q)
+          fun j => crraUtility (((repW K q).full q).σ j)).tr.par n with _ | m
+      · show (repW K q).x0 0 * K = K
+        norm_num [repW]
+      · exact ha0 m
+    have hain1 : ain (frame ((repW K q).full q)
+        fun j => crraUtility (((repW K q).full q).σ j)) 1 (a 1) n = 0 := by
+      unfold ain
+      rcases hpar : (frame ((repW K q).full q)
+          fun j => crraUtility (((repW K q).full q).σ j)).tr.par n with _ | m
+      · show (repW K q).x0 1 * K = 0
+        norm_num [repW]
+      · exact ha1 m
+    unfold xN
+    rw [hain0, hain1, eK n]
+    exact ⟨div_self hK.ne', zero_div K⟩
+  have hyNval : ∀ n, yN ((repW K q).full q) plain z n = Y := by
+    intro n
+    have hcap : cap ((repW K q).full q) z n = q := by
+      unfold cap
+      rcases ((repW K q).full q).tr.par n with _ | m
+      · exact hcq
+      · show z m 1 = q
+        rw [hz_def]
+        exact hcq
+    unfold yN
+    rw [eK n, hcap, hY_def]
+  have hlab0_high : ∀ n, repLab 0 n ≤ 3 / 4 := by
+    intro n
+    unfold repLab
+    split_ifs <;> norm_num
+  have hsplit_diff : ∀ n (τ : ℝ),
+      ySplit ((repW K q).full q) plain z a n τ 1 n - (repW K q).y q z 1 n
+        = (τ - 1 / 2) * (repLam n * Y) * repLab 1 n
+      ∧ ySplit ((repW K q).full q) plain z a n τ 0 n - (repW K q).y q z 0 n
+        = (τ - 1 / 2) * (repLam n * Y) * (repLab 0 n - 1) := by
+    intro n τ
+    have hz2 : z n 2 = 1 / 2 := rfl
+    constructor
+    · have h := ySplit_sub (W := repW K q) (c := q) (z := z) (a := a) 1 n τ
+      rw [hyNval n, (hxN n).2, hz2] at h
+      simpa using h
+    · have h := ySplit_sub (W := repW K q) (c := q) (z := z) (a := a) 0 n τ
+      rw [hyNval n, (hxN n).1, hz2] at h
+      exact h
+  have hblock : ∀ n (G : Finset (Fin 2)),
+      VotingPower.Decisive
+        (((repW K q).rl n).weights (xN ((repW K q).full q) plain z a n))
+        ((repW K q).rl n).quota G → (0 : Fin 2) ∈ G := by
+    intro n G hG
+    by_contra h0
+    have hdec : (1 / 2 : ℝ)
+        * VotingPower.weight (xN ((repW K q).full q) plain z a n) Finset.univ
+        < VotingPower.weight (xN ((repW K q).full q) plain z a n) G := hG
+    have hGsum : ∑ i ∈ G, xN ((repW K q).full q) plain z a n i = 0 := by
+      apply Finset.sum_eq_zero
+      intro i hi
+      fin_cases i
+      · exact absurd hi h0
+      · exact (hxN n).2
+    unfold VotingPower.weight at hdec
+    rw [Fin.sum_univ_two, (hxN n).1, (hxN n).2, hGsum] at hdec
+    norm_num at hdec
+  have hsplit_weighted : ∀ n, ∀ τ ∈ Set.Icc ((repW K q).lo n) ((repW K q).hi n),
+      ∀ ε > 0, ∀ᶠ N in atTop, dsum N (fun m =>
+        muX (repW K q) q (fun _ => diffQ) z a d 0 m
+          * (ySplit ((repW K q).full q) plain z a n τ 0 m
+            - (repW K q).y q z 0 m)) ≤ ε := by
+    intro n τ hτ ε hε
+    have hτ' : (1 / 2 : ℝ) ≤ τ := hτ.1
+    apply Filter.Eventually.of_forall
+    intro N
+    have hterm : ∀ m, muX (repW K q) q (fun _ => diffQ) z a d 0 m
+        * (ySplit ((repW K q).full q) plain z a n τ 0 m
+          - (repW K q).y q z 0 m) ≤ 0 := by
+      intro m
+      by_cases hm : m = n
+      · subst hm
+        rw [(hsplit_diff n τ).2]
+        refine mul_nonpos_of_nonneg_of_nonpos (hmu_pos 0 n).le ?_
+        refine mul_nonpos_of_nonneg_of_nonpos
+          (mul_nonneg (by linarith) (mul_nonneg (hlam_nonneg n) hY.le)) ?_
+        have h1 := hlab0_high n
+        linarith
+      · rw [ySplit_sub_of_ne hm]
+        simp
+    calc dsum N (fun m => muX (repW K q) q (fun _ => diffQ) z a d 0 m
+            * (ySplit ((repW K q).full q) plain z a n τ 0 m
+              - (repW K q).y q z 0 m)) ≤ 0 := by
+          unfold dsum
+          apply Finset.sum_nonpos
+          intro t _
+          apply Finset.sum_nonpos
+          intro h _
+          exact hterm ⟨t, h⟩
+      _ ≤ ε := hε.le
+  have hinv_weighted : ∀ n, ∀ θ ∈ Set.Icc (0 : ℝ) 1,
+      ∀ ε > 0, ∀ᶠ N in atTop, dsum N (fun m =>
+        muX (repW K q) q (fun _ => diffQ) z a d 0 m
+          * (yInv ((repW K q).full q) plain z a n θ 0 m
+            - (repW K q).y q z 0 m)) ≤ ε := by
+    intro n θ _ ε hε
+    apply Filter.Eventually.of_forall
+    intro N
+    have hzero : dsum N (fun m => muX (repW K q) q (fun _ => diffQ) z a d 0 m
+        * (yInv ((repW K q).full q) plain z a n θ 0 m
+          - (repW K q).y q z 0 m)) = 0 := by
+      rw [eiv a n θ]
+      simp [dsum]
+    rw [hzero]
+    exact hε.le
   have hVote : VoteEqX (repW K q) s q (fun _ => diffQ) z a d := by
-    refine trade_supports_quiet_of_euler_varying hb ho (fun n => hK) (fun _ => hq0)
+    refine trade_supports_moving_of_euler_varying hb ho (fun _ => hq0)
       hsafe hsafeD hlim hloans hpos hyD hr_nonneg heuler hterm hQ hworth
       (fun n => ?_) (fun n => ?_) (fun n => ?_) (fun n => ?_) (fun n => ?_)
-      (fun n τ hτ => ?_) (fun n θ _ => eiv a n θ)
+      hblock hsplit_weighted hinv_weighted
     · show K = ∑ j, a j n
       simp only [Fin.sum_univ_two, ha0, ha1, add_zero]
     · rw [Fin.sum_univ_two, hd0 n, hd1 n, add_neg_cancel]
     · rw [eco n]
       rfl
-    · exact ⟨le_rfl, le_rfl⟩
+    · exact ⟨le_rfl, by norm_num⟩
     · exact ⟨le_rfl, zero_le_one⟩
-    · have hτ' : τ = z n 2 := le_antisymm hτ.2 hτ.1
-      funext i m
-      unfold ySplit VInf.y
-      rw [hτ', sub_self, zero_mul, zero_mul, ite_self, add_zero]
   have hr_vals : ∀ n, (repW K q).r q z (ich n true) = 25 / 24
       ∧ (repW K q).r q z (ich n false) = 2569 / 2475
       ∧ (repW K q).r q z (ich n true) ≠ (repW K q).r q z (ich n false) := by
@@ -3567,11 +3997,20 @@ theorem fixed_repeated_shocks_witness :
   refine ⟨K, q, q, Y, X, z, a, d, s, hK, hY, hXpos, hX_def, hb, ho, hβ0, hβ1,
     hVote, fun n => ⟨?_, ?_⟩, hr_vals,
     fun n x hx => return_differ_NEGATIVE (hr_vals n).2.2 hx, hy_vals, hworth_lender,
-    fun n => ⟨hworth_worker n, ?_⟩⟩
+    fun n => ⟨hworth_worker n, ?_⟩, fun n => ⟨rfl, rfl, rfl⟩, hsplit_diff,
+    fun n τ hτ hlam => ?_⟩
   · exact hd1 n
   · exact hd0 n
   · rw [hd1 n, hs1 n]
     ring
+  · refine split_below_NEGATIVE (W := repW K q) (c := q) (z := z) (a := a)
+      (j := 0) (n := n) (τ := τ) hτ hlam ?_ ?_
+    · rw [hyNval n]
+      exact hY
+    · rw [(hxN n).1]
+      show repLab 0 n < 1
+      have h1 := hlab0_high n
+      linarith
 
 end Repeated
 
@@ -3586,6 +4025,11 @@ end Repeated
 #print axioms CompleteLoopFixedLoanShocks.fixed_shocks_witness
 #print axioms CompleteLoopFixedLoanShocks.claims_best_of_euler_varying
 #print axioms CompleteLoopFixedLoanShocks.trade_supports_quiet_of_euler_varying
+#print axioms CompleteLoopFixedLoanShocks.ySplit_sub
+#print axioms CompleteLoopFixedLoanShocks.ySplit_sub_of_ne
+#print axioms CompleteLoopFixedLoanShocks.split_below_NEGATIVE
+#print axioms CompleteLoopFixedLoanShocks.no_gainX_of_weighted_nonpos
+#print axioms CompleteLoopFixedLoanShocks.trade_supports_moving_of_euler_varying
 #print axioms CompleteLoopFixedLoanShocks.diff_facts
 #print axioms CompleteLoopFixedLoanShocks.fixed_differing_return_witness
 #print axioms CompleteLoopFixedLoanShocks.lastShock_ich
