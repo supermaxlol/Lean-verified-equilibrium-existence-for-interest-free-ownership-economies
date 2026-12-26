@@ -316,6 +316,12 @@ theorem trade_supports_alloc [Nonempty S] [DecidableEq S] {lbar : ℝ} {k : ℕ}
   rw [hzero, yF_sub] at key
   linarith
 
+omit [Fintype S] in
+/-- At the income after the loans in force, `muY` is `muX`. -/
+theorem muY_yF (j : I) (n : IHist S) :
+    muY (W := W) (c := c) (z := z) (y' := yF q d (W.y c z)) (a := a) j n
+      = muX W c q z a d j n := rfl
+
 /-- **A traded allocation with quiet ballots is a vote equilibrium (PROVED).**
 All hypotheses of `trade_supports_alloc`, and no ballot moves anybody's income. -/
 theorem trade_supports_quiet [Nonempty S] [DecidableEq S] {lbar : ℝ} {k : ℕ}
@@ -669,11 +675,6 @@ Euler bracket condition and terminal term, at the meals eaten with the loans in
 force. No hypothesis says the return is known one date ahead or the same at two
 shocks. What is not proved is that such an allocation exists from primitives
 alone: that is the open step named in the header. -/
-/-- At the income after the loans in force, `muY` is `muX`. -/
-theorem muY_yF (j : I) (n : IHist S) :
-    muY (W := W) (c := c) (z := z) (y' := yF q d (W.y c z)) (a := a) j n
-      = muX W c q z a d j n := rfl
-
 theorem trade_supports_quiet_of_euler_varying [Nonempty S] [DecidableEq S] {lbar : ℝ} {k : ℕ}
     (hb : VoteBase W.toVData lbar) (ho : InfOK W lbar k) (hz : ∀ n, 0 < z n 0)
     (hq : ∀ n, 0 < q n) (hsafe : Safe W s c q z) (hsafeD : SafeD W s c q z d)
@@ -752,7 +753,7 @@ theorem dsum_tendsto_of_meal_bound {β m : ℝ} (hβ0 : 0 ≤ β) (hβ1 : β < 1
             rw [one_div, ← tsum_geometric_of_lt_one hβ0 hβ1]
             exact (summable_geometric_of_lt_one hβ0 hβ1).sum_le_tsum (range N)
               fun t _ => pow_nonneg hβ0 t
-          calc (∑ t ∈ range N, β ^ t / m) = (∑ t ∈ range N, β ^ t) / m := (Finset.sum_div).symm
+          calc (∑ t ∈ range N, β ^ t / m) = (∑ t ∈ range N, β ^ t) / m := by rw [← sum_div]
             _ ≤ (1 / (1 - β)) / m := div_le_div_of_nonneg_right hsum hm.le
             _ = 1 / (m * (1 - β)) := by field_simp
 
@@ -991,8 +992,6 @@ theorem shock_facts {K q : ℝ} (hK : 0 < K) (hq : 0 < q)
     field_simp
     linarith [hR2]
   · show shockLab j n * wgN ((shockW K q).full q) plain z n = shockLab j n * w
-    rw [show diffLab j n * (62 / 100 - diffLam n / 2) * Y
-        = diffLab j n * ((62 / 100 - diffLam n / 2) * Y) by ring]
     congr 1
     unfold wgN yN
     rw [eK, eC, hcq, show z n 2 = 0 from rfl,
@@ -1862,6 +1861,8 @@ theorem diff_facts {K q : ℝ} (hK : 0 < K) (hq : 0 < q)
     linarith [hR2]
   · show diffLab j n * wgN ((diffW K q).full q) plain z n
       = diffLab j n * (62 / 100 - diffLam n / 2) * Y
+    rw [show diffLab j n * (62 / 100 - diffLam n / 2) * Y
+        = diffLab j n * ((62 / 100 - diffLam n / 2) * Y) by ring]
     congr 1
     unfold wgN yN
     rw [eK, eC, hcq, show z n 2 = 1 / 2 from rfl,
@@ -2132,7 +2133,7 @@ theorem fixed_differing_return_witness :
           rw [hain_val, ey, hbef] <;>
           simp [hd0, hd1, ha0, ha1, hdue_child, hdue_parent, hlam, hlab, hmv_def,
             hdepth2, hr] <;>
-          simp only [hL_def, hM_def, hX0_def, hX1_def] <;> ring
+          simp only [hL_def, hM_def, hX1_def] <;> ring
   have hpos : ∀ j n, 0 < cN ((diffW K q).house q) ((diffW K q).r q z)
       (yF (fun _ => diffQ) d ((diffW K q).y q z)) j (a j) n := by
     intro j n
@@ -2256,14 +2257,18 @@ theorem fixed_differing_return_witness :
       β * x ^ 2 * (u ^ (-2 : ℝ) + v ^ (-2 : ℝ)) / 2
         = β * ((x / u) ^ 2 + (x / v) ^ 2) / 2 := by
     intro β x u v hx hu hv
-    rw [he2 u hu, he2 v hv]
-    field_simp
+    have e1 : (x / u) ^ 2 = x ^ 2 * (u ^ 2)⁻¹ := by rw [div_pow, div_eq_mul_inv]
+    have e2 : (x / v) ^ 2 = x ^ 2 * (v ^ 2)⁻¹ := by rw [div_pow, div_eq_mul_inv]
+    rw [he2 u hu, he2 v hv, e1, e2]
+    ring
   have hfactor_eq_r : ∀ {β x u v r₁ r₂ : ℝ}, 0 < x → 0 < u → 0 < v →
       β * x ^ 2 * (u ^ (-2 : ℝ) * r₁ + v ^ (-2 : ℝ) * r₂) / 2
         = β * ((x / u) ^ 2 * r₁ + (x / v) ^ 2 * r₂) / 2 := by
     intro β x u v r₁ r₂ hx hu hv
-    rw [he2 u hu, he2 v hv]
-    field_simp
+    have e1 : (x / u) ^ 2 = x ^ 2 * (u ^ 2)⁻¹ := by rw [div_pow, div_eq_mul_inv]
+    have e2 : (x / v) ^ 2 = x ^ 2 * (v ^ 2)⁻¹ := by rw [div_pow, div_eq_mul_inv]
+    rw [he2 u hu, he2 v hv, e1, e2]
+    ring
   have hLpos : 0 < Lval := by linarith [hL_low, hK, hY]
   have hmv_worker_root : ∀ n, n.1 = 0 → mv 1 n = Mval := by
     intro n hn
