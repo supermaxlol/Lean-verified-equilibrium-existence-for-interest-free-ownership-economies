@@ -287,12 +287,13 @@ theorem spending_best_not_basket_best_NEGATIVE :
       fin_cases g <;> norm_num
     have hwpos : 0 < w := by
       rw [hw]
-      exact prod_pos fun g _ => Real.rpow_pos_of_pos (hθpos g) _
+      exact prod_pos fun g _ => Real.rpow_pos_of_pos (hθpos g) (![3 / 4, 1 / 4] g)
     have hcomp : ∀ c e : ℝ, 0 < c → 0 < e →
         CoreGoods.comp ![3 / 4, 1 / 4]
             (basketAt (fun _ => ![3 / 4, 1 / 4]) (fun _ => c) 0 e)
-          = w * (e / c) := fun c e hc he =>
-      comp_basketAt_const hθ hθ1 hc he
+          = w * (e / c) := fun c e hc he => by
+      rw [hw]
+      exact comp_basketAt_const hθ hθ1 hc he
     have e1 : (![1, 1] : Fin 2 → ℝ) = fun _ => 1 := by
       funext g; fin_cases g <;> norm_num
     have e16 : (![16, 16] : Fin 2 → ℝ) = fun _ => 16 := by
