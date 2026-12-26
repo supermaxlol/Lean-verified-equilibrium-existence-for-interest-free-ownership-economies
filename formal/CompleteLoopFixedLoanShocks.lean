@@ -67,6 +67,17 @@ This file does the following.
   split for a claims-heavy household. With a decisive blocker on each
   side the ballot has one value only
   (`split_ballot_singleton_of_two_blockers_NEGATIVE`).
+  `yInv_sub` is the same exact account for an investment ballot: at the
+  ballot node income moves by the claims part times the fall in
+  investment, at a child by the income change from the capacity carried
+  out, and nowhere else (`yInv_sub_eq_zero`). Below the share in force a
+  claims holder gains income at the ballot node (`inv_below_NEGATIVE`),
+  the investment analogue of `split_below_NEGATIVE`; whether that
+  outweighs the children is the weighted condition, still open.
+  `trade_supports_moving_of_pointwise_blocker_set` replaces the weighted
+  sign by the pointwise sign for the blocking set, which by the two
+  locality statements is a check at the ballot node, and its children
+  for investment, only.
 - `fixed_differing_return_witness`: yearly numbers on the `Bool` tree in which the
   return on claims differs between the two shocks and somebody still owes at a fixed
   interest. The levy is `0` after the good shock at the second date, `1/50` after the
@@ -1249,7 +1260,7 @@ theorem split_weighted_nonpos_of_rising [Nonempty S] [DecidableEq S]
         * (ySplit (W.full c) plain z a n τ j0 m - W.y c z j0 m)) ≤ ε := by
   refine weighted_nonpos_of_pointwise hb ho hpos fun m => ?_
   by_cases hm : m = n
-  · subst hm
+  · rw [hm]
     have h := ySplit_sub (W := W) (c := c) (z := z) (a := a) j0 n τ
     have hnonpos : (τ - z n 2) * ((W.full c).lam n * yN (W.full c) plain z n)
         * ((W.full c).lab j0 n - xN (W.full c) plain z a n j0) ≤ 0 :=
@@ -1367,6 +1378,138 @@ theorem split_ballot_singleton_of_two_blockers_NEGATIVE {lbar : ℝ} {k : ℕ}
   have hlower := split_at_lower_of_blocker hb ho h hdec1 hlam hyN hlab1
   have hupper := split_at_upper_of_blocker hb ho h hdec2 hlam hyN hlab2
   exact ⟨by rw [← hlower, hupper], hlower⟩
+
+omit [Fintype S] in
+/-- **What an investment ballot does to income, exactly (PROVED).** At the
+ballot node the owners of claims pay for the change in investment: income
+moves by the household's part of the claims brought in times the fall in
+investment. At a child node income moves by the change in income from
+output and rent when capacity carried out moves. At every other node
+income does not move (`yInv_sub_eq_zero`). This is the investment analogue
+of `ySplit_sub`, and it is what a pointwise sign check for an investment
+ballot has to check: the ballot node and its children, nowhere else. -/
+theorem yInv_sub (j : I) (n k : IHist S) (θ : ℝ) :
+    yInv (W.full c) plain z a n θ j k - W.y c z j k
+      = (if k = n then xN (W.full c) plain z a n j
+          * (iN (W.full c) plain z n - spN (W.full c) plain z n θ) else 0)
+        + (if (W.full c).tr.par k = some n then
+            incN (W.full c) plain z a j k (capTh (W.full c) plain z n θ)
+              - incN (W.full c) plain z a j k (capTh (W.full c) plain z n (z n 3))
+          else 0) := by
+  unfold yInv VInf.y
+  ring
+
+omit [Fintype S] in
+/-- **An investment ballot moves no income away from its node and its
+children (PROVED).** -/
+theorem yInv_sub_eq_zero {j : I} {n k : IHist S} {θ : ℝ}
+    (hk : k ≠ n) (hpar : (W.full c).tr.par k ≠ some n) :
+    yInv (W.full c) plain z a n θ j k - W.y c z j k = 0 := by
+  rw [yInv_sub, if_neg hk, if_neg hpar, add_zero]
+
+omit [Fintype S] in
+/-- **At its own node an investment ballot moves income by the claims part
+times the fall in investment (PROVED).** The child term of `yInv_sub`
+does not apply at the node itself, since no node is its own parent. -/
+theorem yInv_sub_at_node (j : I) (n : IHist S) (θ : ℝ) :
+    yInv (W.full c) plain z a n θ j n - W.y c z j n
+      = xN (W.full c) plain z a n j
+        * (iN (W.full c) plain z n - spN (W.full c) plain z n θ) := by
+  have hpar : (W.full c).tr.par n ≠ some n := by
+    intro h
+    have hr : n.1 = n.1 + 1 := (W.full c).tr.rank_par n n h
+    omega
+  rw [yInv_sub, if_pos rfl, if_neg hpar, add_zero]
+
+/-- **NEGATIVE: below the investment share in force, a claims holder gains
+income at the ballot node (PROVED).** Drop only that the ballot does not
+go below the share in force. If investment can still rise at `n`
+(`baseN < topN`), the household holds a positive part of the claims
+brought in, and the ballot share `θ` is below the share in force, then
+its income at `n` is strictly higher under the ballot, by
+`yInv_sub_at_node`: it pays for less investment there. So the sign that
+blocks a rising investment share for a claims holder flips below the
+share in force, as `split_below_NEGATIVE` does for the split. What this
+does not show is a gain overall: incomes at the children move the other
+way with capacity, and whether the node gain outweighs them is exactly
+the weighted condition of `no_gainX_of_weighted_nonpos`, which remains
+the open part of a two-sided investment ballot. -/
+theorem inv_below_NEGATIVE [Nonempty S] {j : I} {n : IHist S} {θ : ℝ}
+    (htop : baseN (W.full c) z n < topN (W.full c) plain z n)
+    (hx : 0 < xN (W.full c) plain z a n j)
+    (hθ : θ < z n 3) :
+    W.y c z j n < yInv (W.full c) plain z a n θ j n := by
+  have hdiff : 0 < yInv (W.full c) plain z a n θ j n - W.y c z j n := by
+    rw [yInv_sub_at_node]
+    unfold iN spN
+    rw [if_pos (inner_full n), if_pos (inner_full n)]
+    have heq : xN (W.full c) plain z a n j
+          * ((baseN (W.full c) z n
+              + z n 3 * (topN (W.full c) plain z n - baseN (W.full c) z n))
+            - (baseN (W.full c) z n
+              + θ * (topN (W.full c) plain z n - baseN (W.full c) z n)))
+        = xN (W.full c) plain z a n j
+          * ((z n 3 - θ) * (topN (W.full c) plain z n - baseN (W.full c) z n)) := by
+      ring
+    rw [heq]
+    exact mul_pos hx (mul_pos (sub_pos.mpr hθ) (sub_pos.mpr htop))
+  linarith
+
+/-- **A traded allocation with ballots that move incomes is a vote
+equilibrium, when a set of households blocks and no ballot raises any
+member's income anywhere (PROVED).** The same hypotheses as
+`trade_supports_moving_of_blocker_set`, except that the weighted sign
+condition on each ballot is replaced by the pointwise sign: under every
+split and investment ballot, every member of the blocking set `B` has
+income no higher at any node than in force. By `ySplit_sub_of_ne` and
+`yInv_sub_eq_zero` that check is only at the ballot node for a split,
+and only at the ballot node and its children for investment. The
+pointwise sign gives the weighted sign by
+`weighted_nonpos_of_pointwise`, and the conclusion is
+`trade_supports_moving_of_blocker_set`. This is still a support theorem,
+not existence: finding the allocation, the blocking set and the signs
+from primitives alone remains OPEN, as does a ballot under which every
+member of every decisive coalition has income rising somewhere weighed
+positive overall. -/
+theorem trade_supports_moving_of_pointwise_blocker_set [Nonempty S] [DecidableEq S]
+    {lbar : ℝ} {k : ℕ}
+    (hb : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
+    (hq : ∀ n, 0 < q n) (hsafe : Safe W s c q z) (hsafeD : SafeD W s c q z d)
+    (hlim : ∀ j, Limits (W.house c) j (a j)) (hloans : ∀ j, LoanPlan W s q d j)
+    (hpos : ∀ j n, 0 < cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) n)
+    (hyD : ∀ j n, 0 ≤ yF q d (W.y c z) j n)
+    (hr0 : ∀ n, 0 ≤ W.r c z n)
+    (heuler : ∀ j n (b : ℝ), 0 ≤ b →
+      ((∑ t, muX W c q z a d j (ich n t) * W.r c z (ich n t)) - muX W c q z a d j n)
+        * (b - a j n) ≤ 0)
+    (hterm : ∀ j, Tendsto (fun N => dat N fun n => muX W c q z a d j n * a j n)
+      atTop (𝓝 0))
+    (hQ : ∀ j, ∃ Q, Tendsto (fun N => dsum N fun n => (W.house c).π j n
+      * cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) n ^ (1 - W.σ j))
+      atTop (𝓝 Q))
+    (hworth : ∀ j n, W.kap n ≠ 0 →
+      (worthX W c q z a d j n ≤ q n ∧ q n * d j n = -s j n)
+        ∨ worthX W c q z a d j n = q n)
+    (hclear : ∀ n, z n 0 = ∑ j, a j n) (hloans_clear : ∀ n, ∑ j, d j n = 0)
+    (hbuild : ∀ n, z n 1 = capOut (W.full c) plain z n)
+    (hsplit : ∀ n, z n 2 ∈ Set.Icc (W.lo n) (W.hi n))
+    (hshare : ∀ n, z n 3 ∈ Set.Icc (0 : ℝ) 1)
+    {B : Finset I}
+    (hblock : ∀ n (G : Finset I),
+      VotingPower.Decisive ((W.rl n).weights (xN (W.full c) plain z a n))
+        (W.rl n).quota G → ∃ j ∈ B, j ∈ G)
+    (hsplit_pointwise : ∀ j ∈ B, ∀ n, ∀ τ ∈ Set.Icc (W.lo n) (W.hi n),
+      ∀ m, ySplit (W.full c) plain z a n τ j m ≤ W.y c z j m)
+    (hinv_pointwise : ∀ j ∈ B, ∀ n, ∀ θ ∈ Set.Icc (0 : ℝ) 1,
+      ∀ m, yInv (W.full c) plain z a n θ j m ≤ W.y c z j m) :
+    VoteEqX W s c q z a d :=
+  trade_supports_moving_of_blocker_set hb ho hq hsafe hsafeD hlim hloans hpos
+    hyD hr0 heuler hterm hQ hworth hclear hloans_clear hbuild hsplit hshare
+    hblock
+    (fun j hj n τ hτ =>
+      weighted_nonpos_of_pointwise hb ho (hpos j) (hsplit_pointwise j hj n τ hτ))
+    (fun j hj n θ hθ =>
+      weighted_nonpos_of_pointwise hb ho (hpos j) (hinv_pointwise j hj n θ hθ))
 
 end MovingBallots
 
@@ -4375,6 +4518,11 @@ end Repeated
 #print axioms CompleteLoopFixedLoanShocks.split_weighted_nonpos_of_rising
 #print axioms CompleteLoopFixedLoanShocks.trade_supports_moving_of_blocker_set
 #print axioms CompleteLoopFixedLoanShocks.split_ballot_singleton_of_two_blockers_NEGATIVE
+#print axioms CompleteLoopFixedLoanShocks.yInv_sub
+#print axioms CompleteLoopFixedLoanShocks.yInv_sub_eq_zero
+#print axioms CompleteLoopFixedLoanShocks.yInv_sub_at_node
+#print axioms CompleteLoopFixedLoanShocks.inv_below_NEGATIVE
+#print axioms CompleteLoopFixedLoanShocks.trade_supports_moving_of_pointwise_blocker_set
 #print axioms CompleteLoopFixedLoanShocks.diff_facts
 #print axioms CompleteLoopFixedLoanShocks.fixed_differing_return_witness
 #print axioms CompleteLoopFixedLoanShocks.lastShock_ich
