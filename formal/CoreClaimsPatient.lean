@@ -1436,8 +1436,10 @@ theorem boundary_low_dsum {S : Type*} [Fintype S] {kap pp : IHist S → ℝ}
       have g1 : ((1 - δ) ^ t : ℝ) ^ (1 - σ) = ((1 - δ) ^ (1 - σ)) ^ t := by
         rw [← Real.rpow_natCast, ← Real.rpow_natCast ((1 - δ) ^ (1 - σ)),
           ← Real.rpow_mul hs.le, ← Real.rpow_mul hs.le, mul_comm]
-      rw [Real.mul_rpow hC.le (pow_nonneg hs.le t), g1, ← mul_pow, hbd, one_pow]
-      ring
+      have hmul : β ^ t * ((1 - δ) ^ (1 - σ)) ^ t = 1 := by
+        rw [← mul_pow, hbd, one_pow]
+      rw [Real.mul_rpow hC.le (pow_nonneg hs.le t), g1]
+      linear_combination (pp ⟨t, h⟩ * C ^ (1 - σ)) * hmul
     rw [e, dat_mul, dat_p H t, mul_one]
   rw [dsum_eq]
   simp only [hdat]
@@ -1648,7 +1650,7 @@ theorem scarce_top_le {K : ℝ} (hK : 0 < K) :
   have hθ : CompleteLoopJoins.theta scarceP = 33 / 95 := by
     norm_num [CompleteLoopJoins.theta, scarceP, ordP]
   have hu : uc scarceP = 4 := by
-    norm_num [uc, JointComputeFactorChoice.unitCost, scarceP, ordP]
+    norm_num [uc, JointComputeFactorChoice.unitCost, scarceP, ordP, witY]
   have hA : CompleteLoopJoins.Atil scarceP ≤ 16 := by
     have e : CompleteLoopJoins.Atil scarceP
         = (16 : ℝ) ^ (20 / 19 : ℝ) * (1 / 80) ^ (1 / 19 : ℝ) := by
@@ -1658,10 +1660,16 @@ theorem scarce_top_le {K : ℝ} (hK : 0 < K) :
     rw [e]
     have e2 : (16 : ℝ) ^ (20 / 19 : ℝ) * (1 / 80) ^ (1 / 19 : ℝ)
         = 16 * (1 / 5) ^ (1 / 19 : ℝ) := by
-      rw [show (20 / 19 : ℝ) = 1 + 1 / 19 by norm_num, Real.rpow_add (by norm_num),
-        Real.rpow_one, ← Real.mul_rpow (by norm_num) (by norm_num)]
-      norm_num
-      ring
+      have hmul : (16 : ℝ) ^ (1 / 19 : ℝ) * (1 / 80) ^ (1 / 19 : ℝ)
+          = (1 / 5) ^ (1 / 19 : ℝ) := by
+        rw [← Real.mul_rpow (by norm_num) (by norm_num)]
+        norm_num
+      calc (16 : ℝ) ^ (20 / 19 : ℝ) * (1 / 80) ^ (1 / 19 : ℝ)
+          = 16 * ((16 : ℝ) ^ (1 / 19 : ℝ) * (1 / 80) ^ (1 / 19 : ℝ)) := by
+            rw [show (20 / 19 : ℝ) = 1 + 1 / 19 by norm_num,
+              Real.rpow_add (by norm_num), Real.rpow_one]
+            ring
+        _ = 16 * (1 / 5) ^ (1 / 19 : ℝ) := by rw [hmul]
     rw [e2]
     have h : (1 / 5 : ℝ) ^ (1 / 19 : ℝ) ≤ 1 :=
       Real.rpow_le_one (by norm_num) (by norm_num) (by norm_num)
