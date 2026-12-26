@@ -1,4 +1,6 @@
 name: draft-check
+# Docs-only pushes start no run: only Lean sources, build config and the
+# workflows themselves are listed.
 on:
   push:
     branches: ['closure-*']
@@ -8,16 +10,49 @@ on:
       - 'lake-manifest.json'
       - 'lean-toolchain'
       - '.github/workflows/draft-check.yml'
+      - '.github/workflows/ci.yml'
+      - 'scripts/ci_affected_modules.py'
 
+# A newer push to the same branch cancels the stale run.
 concurrency:
   group: draft-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
+  # Cheap planning job: changed modules since the merge-base with main,
+  # plus every downstream dependent, split into matrix shards. Toolchain,
+  # manifest, deleted/renamed-module changes and very large affected sets
+  # plan one full-build shard instead.
+  plan:
+    name: Plan affected modules
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      mode: ${{ steps.plan.outputs.mode }}
+      affected: ${{ steps.plan.outputs.affected }}
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Compute affected modules and shards
+        id: plan
+        run: |
+          base="$(git merge-base HEAD origin/main)"
+          echo "merge-base with main: $base"
+          python3 scripts/ci_affected_modules.py --base "$base" --head HEAD
+
   lean:
-    name: Compile new stages on the cached library
+    name: Compile affected modules (shard ${{ matrix.shard }})
+    needs: plan
+    if: needs.plan.outputs.mode != 'none'
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    strategy:
+      # One shard failing must not cancel the others: every shard's
+      # verdict is reported.
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
       - name: Free disk space
@@ -26,28 +61,42 @@ jobs:
         with:
           auto-config: false
           use-mathlib-cache: true
+          # The explicit restore below owns .lake/build; lean-action's own
+          # GitHub cache would duplicate it.
           use-github-cache: false
           build: false
           test: false
           lint: false
+      # Restore only. Draft runs never save: each save was about 1 GB under a
+      # unique key, and the saves evicted the main cache other branches need.
+      # Main (ci.yml) is the only saver. The key hashes toolchain and
+      # manifest only, so adding a root to lakefile.toml does not
+      # invalidate the cached library. The last restore-key still matches
+      # caches saved under the older key.
       - name: Restore build progress
+        id: cache
         uses: actions/cache/restore@v4
         with:
           path: .lake/build
-          key: lake-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ github.sha }}
+          key: lake-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}
           restore-keys: |
-            lake-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
+            lake-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
             lake-build-
-      - name: Build (only changed modules recompile)
+      - name: Report cache result
+        run: |
+          echo "cache-hit (exact key): ${{ steps.cache.outputs.cache-hit }}"
+          echo "cache-matched-key: ${{ steps.cache.outputs.cache-matched-key }}"
+          echo "mode: ${{ needs.plan.outputs.mode }}, affected: ${{ needs.plan.outputs.affected }}, shard modules: ${{ matrix.modules }}"
+      - name: Build affected modules in this shard
         run: |
           set -o pipefail
-          timeout 100m lake build 2>&1 | tee build.log
-      - name: Save build progress
-        if: always()
-        uses: actions/cache/save@v4
-        with:
-          path: .lake/build
-          key: lake-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          if [ "${{ needs.plan.outputs.mode }}" = "full" ]; then
+            echo "full build"
+            timeout 100m lake build 2>&1 | tee build.log
+          else
+            echo "modules: ${{ matrix.modules }}"
+            timeout 100m lake build ${{ matrix.modules }} 2>&1 | tee build.log
+          fi
       - name: Summary of errors, warnings and sorry
         if: always()
         run: |
