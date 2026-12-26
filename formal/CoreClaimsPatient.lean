@@ -1491,7 +1491,7 @@ dropped as nonnegative. Eating at the first date is at most output
 carried out against what claims brought in pay, inside
 `Stands.eaten`. NOWHERE: none. -/
 theorem price_one_explicit [Nonempty S] {μ : Mkt} {β σ δ x q Kbar : ℝ}
-    (hβ : 0 < β) (hσ : 1 < σ) (hδ1 : δ < 1) (hx : 0 < x)
+    (hβ : 0 < β) (hσ : 1 < σ) (_hδ1 : δ < 1) (hx : 0 < x)
     (hq0 : 0 < q) (hqs : q < 1 - δ) (hqb : β * q ^ (1 - σ) < 1)
     (hKbar : ∀ K : ℝ, Kbar ≤ K →
       μ.top K / K < (1 - δ - q) * (1 - β * q ^ (1 - σ)) ^ (1 / (σ - 1)) * x)
