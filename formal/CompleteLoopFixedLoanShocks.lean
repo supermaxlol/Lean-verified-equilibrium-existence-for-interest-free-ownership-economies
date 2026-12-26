@@ -49,7 +49,7 @@ This file does two things.
   payment would be the loan in claims at both. The witness does not settle that case.
 - `limit_zero_no_trade`: with the limit zero nobody lends or owes, by
   `CompleteLoopFixedLoan.limit_zero`. The witness debt is really used.
-- `safe_drop_NEGATIVE`: `CompleteLoopFixedLoan.default_NEGATIVE`. Drop only that loans
+- `CompleteLoopFixedLoan.default_NEGATIVE`, cited here. Drop only that loans
   are safe and a household that owes all it may can reach a shock at which it cannot pay.
 
 ## Where every quantity is paid for
