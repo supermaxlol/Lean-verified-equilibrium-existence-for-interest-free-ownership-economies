@@ -2689,7 +2689,7 @@ def lastShock (n : IHist Bool) : Bool :=
 theorem lastShock_ich (n : IHist Bool) (t : Bool) : lastShock (ich n t) = t := by
   unfold lastShock ich
   rw [dite_eq_left (by omega : 0 < n.1 + 1)]
-  exact Fin.snoc_last t n.2
+  exact Fin.snoc_last (α := fun _ => Bool) t n.2
 
 /-- The levy, at every date. Nothing after a good shock, `1/50` after a bad
 shock, and `1/100` at the first date. This is what makes the return differ
@@ -3404,10 +3404,10 @@ theorem fixed_repeated_shocks_witness :
   have hsafe : Safe (repW K q) s q (fun _ => diffQ) z := by
     intro j n t
     rcases (show j = 0 ∨ j = 1 from by fin_cases j <;> simp) with rfl | rfl
-    · rw [hs0, zero_div]
+    · rw [hs0 n, zero_div]
       have := hy0_low (ich n t)
       linarith [this, hY, hK]
-    · rw [hs1, mul_div_cancel_left₀ _ hq0.ne', ey]
+    · rw [hs1 n, mul_div_cancel_left₀ _ hq0.ne', ey 1 (ich n t)]
       have h1 : 29 * Y / 100 ≤ repLab 1 (ich n t)
           * (62 / 100 - repLam (ich n t) / 2) * Y := by
         calc 29 * Y / 100 = (29 / 61) * (61 / 100) * Y := by ring
@@ -3424,7 +3424,7 @@ theorem fixed_repeated_shocks_witness :
         rcases (itree Bool).par n with _ | m
         · rfl
         · simp [hs0]
-      rw [hd0, hbef, add_zero]
+      rw [hd0 n, hbef, add_zero]
       have h1 : diffQ * due n ≤ X := by
         calc diffQ * due n ≤ 1 * due n :=
               mul_le_mul_of_nonneg_right hq1.le (hdue_pos n).le
@@ -3440,7 +3440,7 @@ theorem fixed_repeated_shocks_witness :
             | zero => rfl
             | succ t => simp at h0
           rw [hp]
-        rw [hd1, hbef, add_zero]
+        rw [hd1 n, hbef, add_zero]
         have h1 : diffQ * (-due n) ≤ 0 :=
           mul_nonpos_of_nonneg_of_nonpos hq0.le (by linarith [hdue_pos n])
         linarith [h1, hy1_nonneg n]
@@ -3450,8 +3450,8 @@ theorem fixed_repeated_shocks_witness :
           unfold bef
           rw [show (itree Bool).par (ich m t) = some m from ipar_ich m t]
           show s 1 m / diffQ = due m
-          rw [hs1, mul_div_cancel_left₀ _ hq0.ne']
-        rw [hd1, hbef]
+          rw [hs1 m, mul_div_cancel_left₀ _ hq0.ne']
+        rw [hd1 (ich m t), hbef]
         have hdue_child : due (ich m t) = X := rfl
         rw [hdue_child]
         have h1 : diffQ * (-X) + due m ≤ X := by
@@ -3493,9 +3493,9 @@ theorem fixed_repeated_shocks_witness :
     intro j n
     refine ⟨?_, fun hκ => absurd hκ one_ne_zero⟩
     rcases (show j = 0 ∨ j = 1 from by fin_cases j <;> simp) with rfl | rfl
-    · rw [hs0, hd0, neg_zero]
+    · rw [hs0 n, hd0 n, neg_zero]
       exact mul_nonneg hq0.le (hdue_pos n).le
-    · rw [hs1, hd1]
+    · rw [hs1 n, hd1 n]
       ring_nf
       exact le_rfl
   have hworth : ∀ j n, (repW K q).kap n ≠ 0 →
@@ -3506,7 +3506,7 @@ theorem fixed_repeated_shocks_witness :
     rcases (show j = 0 ∨ j = 1 from by fin_cases j <;> simp) with rfl | rfl
     · exact Or.inr (hworth_lender n)
     · refine Or.inl ⟨hworth_worker n, ?_⟩
-      rw [hd1, hs1]
+      rw [hd1 n, hs1 n]
       ring
   have hVote : VoteEqX (repW K q) s q (fun _ => diffQ) z a d := by
     refine trade_supports_quiet_of_euler_varying hb ho (fun n => hK) (fun _ => hq0)
@@ -3515,7 +3515,7 @@ theorem fixed_repeated_shocks_witness :
       (fun n τ hτ => ?_) (fun n θ _ => eiv a n θ)
     · show K = ∑ j, a j n
       simp only [Fin.sum_univ_two, ha0, ha1, add_zero]
-    · rw [Fin.sum_univ_two, hd0, hd1, add_neg_cancel]
+    · rw [Fin.sum_univ_two, hd0 n, hd1 n, add_neg_cancel]
     · rw [eco n]
       rfl
     · exact ⟨le_rfl, le_rfl⟩
@@ -3570,7 +3570,7 @@ theorem fixed_repeated_shocks_witness :
     fun n => ⟨hworth_worker n, ?_⟩⟩
   · exact hd1 n
   · exact hd0 n
-  · rw [hd1, hs1]
+  · rw [hd1 n, hs1 n]
     ring
 
 end Repeated
