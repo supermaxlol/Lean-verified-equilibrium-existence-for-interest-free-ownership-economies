@@ -1117,8 +1117,8 @@ everybody would want to eat while a claim costs `t` or less is less than
 what there is to eat, the price is above `t`. The case `t = 1` is
 `dear_when_shut`. Leak accounting is the same as there: no new quantity is
 received, the bound is on the price only, and eating is paid by the goods
-balance `Stands.eaten`. The condition is enough, not needed, and no
-example at a level above one is claimed here. -/
+balance `Stands.eaten`. The condition is enough, not needed. An example
+at the level `21/20` is `dear_above_witness` below. -/
 theorem dear_above [Nonempty S] {lbar m0 M v0 vt ch t : ℝ} {k : ℕ}
     (E : Stands W lbar k m0 M v0 vt c ch z v a) {n : IHist S} (hshut : W.kap n = 0)
     (ht : 0 < t)
@@ -1179,6 +1179,136 @@ theorem dear_above [Nonempty S] {lbar m0 M v0 vt ch t : ℝ} {k : ℕ}
 
 end DearAbove
 
+/-! ## A worked example above one, at a named level -/
+
+section DearAboveWitness
+
+open CorePriceWhenShut CompleteLoopOutOfOrder CompleteLoopVoteTreeWitness
+  CompleteLoopCapitalRange CorePartPrices
+open CompleteLoopVoteEconomy (outC)
+
+/-- How much a claim that brings `124/35` is wanted at the yearly numbers
+of `CoreClaimsPrice.dear_witness`. This is `CoreClaimsPrice.want_low`
+with the return `93/25` divided by the level `21/20`: the same bound
+`11/5` still holds, since `(47/50) * (124/35) = 2914/875` and
+`(2914/875)^2 > (11/5)^3`. -/
+theorem want_above_low {β : ℝ} (hβ : 47 / 50 ≤ β) :
+    (11 / 5 : ℝ) ≤ (β * (124 / 35)) ^ (1 / (3 / 2) : ℝ) := by
+  have h0 : (0 : ℝ) < β * (124 / 35) := by linarith
+  have hprod : (2914 / 875 : ℝ) ≤ β * (124 / 35) := by linarith
+  have h1 : ((11 / 5 : ℝ) ^ (3 / 2 : ℝ)) ≤ β * (124 / 35) := by
+    refine le_of_sq_le_sq ?_ h0.le
+    rw [← Real.rpow_natCast, ← Real.rpow_mul (by norm_num)]
+    norm_num
+    nlinarith [hprod, sq_nonneg (β * (124 / 35) - 2914 / 875)]
+  calc (11 / 5 : ℝ) = ((11 / 5 : ℝ) ^ (3 / 2 : ℝ)) ^ (1 / (3 / 2) : ℝ) := by
+        rw [← Real.rpow_mul (by norm_num)]; norm_num
+    _ ≤ _ := Real.rpow_le_rpow (by positivity) h1 (by norm_num)
+
+/-- **Worked example of a price above `21/20` (PROVED, non-vacuity).**
+The economy of `CoreClaimsPrice.dear_witness`: yearly numbers, wear 8%
+a year, an owner without work with patience `0.94` and a worker with
+patience `0.96`, both with curvature `3/2`, financing shut at the first
+date and first capital one. There is an equilibrium with a market for
+claims, votes and no last date in which a claim costs more than `21/20`
+at the first date, by `dear_above` at the level `21/20` with the same
+return bound `93/25` and output bound as `dear_witness`. So
+`dear_above` speaks of something that is there at a level above one,
+not only at one.
+
+Leak accounting: no new quantity is received. The bound is on the price
+only, eating is paid by the goods balance `Stands.eaten`, and what
+claims pay next is paid as in `dear_when_shut`. PAID: output at the
+first and next nodes. CANCELS: the worth of claims carried out against
+what claims brought in pay, inside `Stands.eaten`. NOWHERE: none.
+
+Limits: first capital is less than a tenth of a year's output, as in
+`dear_witness`. The level `21/20` is what these numbers give with the
+bound `11/5`; no largest level is claimed. The boundary patient case
+`β (1-δ)^(1-σ) = 1`, the all-patient price-of-one question, and an
+explicit cheap threshold for `CoreClaimsPrice.cheap_witness` remain
+OPEN and are not claimed here. The NEGATIVE side stands as proved:
+`claims_patient_NEGATIVE` above and
+`CoreClaimsPrice.price_one_NEGATIVE`. -/
+theorem dear_above_witness :
+    ∃ (m0 M v0 vt c ch : ℝ) (z : Plan (IHist Bool)) (v : IHist Bool → ℝ)
+      (a : Fin 2 → IHist Bool → ℝ),
+      Stands mixW (1 / 50) 2 m0 M v0 vt c ch z v a ∧ mixW.kap first = 0
+        ∧ 21 / 20 < price z v first := by
+  obtain ⟨m0, M, v0, vt, c, ch, z, v, a, E, hshut, -⟩ := dear_witness
+  have hb : VoteBase mixW.toVData (1 / 50) := mixD_base one_pos
+  have ho := mix_ok
+  have hα : scarceP.α = 33 / 100 := by norm_num [scarceP, ordP]
+  have hγ : scarceP.γ = 1 / 20 := by norm_num [scarceP, ordP]
+  have hδ : scarceP.δ = 2 / 25 := by norm_num [scarceP, ordP]
+  refine ⟨m0, M, v0, vt, c, ch, z, v, a, E, hshut, ?_⟩
+  obtain ⟨hD, -⟩ := poor_out
+  have hY := out_twelve
+  have hK1 : kN (mixW.full c) plain z first = 1 := rfl
+  have hC1 : cap (mixW.full c) z first = 1 / 4 := year_start.1
+  have hz1 : z first 0 = 23 / 25 := by
+    have h3 := E.eq.capital first
+    unfold nextK at h3
+    rw [ite_eq_left (show (mixW.full c).kap first = 0 from hshut)] at h3
+    rw [h3]
+    show (1 - scarceP.δ) * 1 = _
+    rw [hδ]; norm_num
+  have hz0 : 0 < z first 0 := by rw [hz1]; norm_num
+  have hYn : yN (mixW.full c) plain z first = outY scarceP 1 := by
+    show outC scarceP (cap (mixW.full c) z first) (kN (mixW.full c) plain z first) = _
+    rw [hK1, hC1]; exact out_free one_pos (hD.trans (by norm_num))
+  have hC2 : ∀ s, 1 / 5 ≤ cap (mixW.full c) z (ich first s) := fun s => by
+    have h1 : cap (mixW.full c) z (ich first s) = z first 1 := by
+      unfold cap; rw [show (mixW.full c).tr.par (ich first s) = some first from ipar_ich first s]
+    rw [h1, E.eq.build first]
+    unfold capOut
+    rw [ite_eq_left (inner_full first), hC1]
+    have h3 : 0 ≤ iN (mixW.full c) plain z first / (mixW.full c).bc :=
+      div_nonneg (E.invest first).1 hb.bc_pos.le
+    have h4 : (mixW.full c).dc = 1 / 5 := rfl
+    rw [h4]; linarith
+  have hYs : ∀ s, yN (mixW.full c) plain z (ich first s) = outY scarceP (z first 0) := fun s => by
+    show outC scarceP (cap (mixW.full c) z (ich first s)) (kN (mixW.full c) plain z (ich first s)) = _
+    have h3 : kN (mixW.full c) plain z (ich first s) = z first 0 := by
+      unfold kN; rw [show (mixW.full c).tr.par (ich first s) = some first from ipar_ich first s]; rfl
+    rw [h3]
+    exact out_free hz0 (((computeAt_mono scarceP_regular hz0 (by rw [hz1]; norm_num)).trans hD).trans (hC2 s))
+  have hag : scarceP.α + scarceP.γ < 1 := by rw [hα, hγ]; norm_num
+  have hY1 : outY scarceP (z first 0) ≤ outY scarceP 1 :=
+    outY_mono scarceP_regular hz0 (by rw [hz1]; norm_num)
+  have hY2 : outY scarceP 1 ≤ outY scarceP (z first 0) / z first 0 := by
+    have h2 := outY_div_anti scarceP_regular hag hz0 (show z first 0 ≤ 1 by rw [hz1]; norm_num)
+    rwa [div_one] at h2
+  refine dear_above E hshut (t := 21 / 20) (by norm_num) (R := 93 / 25)
+    (Y' := outY scarceP 1) (by norm_num) (fun s => ?_)
+    (fun s => by rw [hYs]; exact hY1) ?_
+  · have hl2 := ho.lam_le (ich first s)
+    have hl0 := ho.lam_nonneg (ich first s)
+    have hτ1 : z (ich first s) 2 ≤ 1 :=
+      ((mixW.full c).wide (n := ich first s) (E.eq.split_mem (ich first s))).2.trans hb.thi_le_one
+    have h3 : z (ich first s) 2 * mixW.lam (ich first s) ≤ 1 / 50 :=
+      (mul_le_mul_of_nonneg_right hτ1 hl0).trans (by rw [one_mul]; exact hl2)
+    rw [hYs, show mixW.prod.α = 33 / 100 from hα, mul_div_assoc]
+    calc (93 / 25 : ℝ) = 31 / 100 * 12 := by norm_num
+      _ ≤ _ := mul_le_mul (by linarith) (hY.trans hY2) (by norm_num) (by linarith)
+  · rw [hYn, show mixW.prod.α = 33 / 100 from hα, show mixW.prod.ω = 31 / 50 by
+      show 1 - scarceP.α - scarceP.γ = _; rw [hα, hγ]; norm_num]
+    have hl := ho.lam_le first
+    have heq : (93 / 25 : ℝ) / (21 / 20) = 124 / 35 := by norm_num
+    rw [heq]
+    have hw : ∀ j, outY scarceP 1 / (mixW.P.β j * (124 / 35)) ^ (1 / mixW.σ j)
+        ≤ outY scarceP 1 / (11 / 5) := fun j =>
+      div_le_div_of_nonneg_left (by linarith) (by norm_num)
+        (want_above_low (β := mixW.P.β j) (by
+          fin_cases j
+          · show (47 / 50 : ℝ) ≤ 47 / 50; exact le_rfl
+          · show (47 / 50 : ℝ) ≤ 24 / 25; norm_num))
+    rw [Fin.sum_univ_two]
+    have h1 := hw 0
+    have h2 := hw 1
+    nlinarith
+
+end DearAboveWitness
 
 end CoreClaimsPatient
 
@@ -1193,3 +1323,5 @@ end CoreClaimsPatient
 #print axioms CoreClaimsPatient.claims_patient_NEGATIVE
 
 #print axioms CoreClaimsPatient.dear_above
+#print axioms CoreClaimsPatient.want_above_low
+#print axioms CoreClaimsPatient.dear_above_witness
