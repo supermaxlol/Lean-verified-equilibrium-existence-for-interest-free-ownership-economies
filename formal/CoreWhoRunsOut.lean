@@ -128,6 +128,10 @@ second outcome with differing savers.
   the more patient's claims and, after `T`, what the more patient
   eats stay ordered that way, by `next_le` and `eat_le` on the same
   two sides. Ordering is proved; agreement is not.
+  `pair_comeback_or_ordered` puts the shapes together: with both
+  households doing some of the work, either the less patient comes
+  back again and again in at least one outcome, or it stays out in
+  both and the tails are ordered one way from then on.
 
 ## NEGATIVE
 
@@ -1262,6 +1266,55 @@ theorem tail_ordered [W.Plain] (G : Givens W lbar k m0 M cT e)
     rw [hd]
     exact heat s
 
+"/-- **Two outcomes: comeback in at least one, or ordered tails
+(PROVED).** Two households of unlike patience, both doing some of
+the work, two outcomes in one band with the same split and the same
+path of compute, financing open. Either the less patient comes back
+again and again in at least one outcome, or it stays out in both
+from some date on and the two tails are ordered one way from then
+on: capital and the more patient's claims at every date from then
+on, and what the more patient eats at every later date. This is
+`pair_out_for_good_or_back` with `tail_ordered` read on the
+stays-out shape in both outcomes, in whichever order capital stands
+when the staying out starts. It does not rule two outcomes out:
+the comeback shape in an outcome, and whether capital must agree
+in the stays-out shape, are both still open, and by
+`stays_out_NEGATIVE` and `sole_holder_capital_not_pinned_NEGATIVE`
+neither is settled by the margin equations alone. Two outcomes
+themselves are neither given nor ruled out. -/
+theorem pair_comeback_or_ordered [W.Plain]
+    (G : Givens W lbar k m0 M cT e) (hk : ∀ n, W.kap n = 1)
+    {i j : I} (h2 : ∀ m, m = i ∨ m = j)
+    (hβ : W.P.β j < W.P.β i) (hℓi : 0 < W.ℓ i) (hℓj : 0 < W.ℓ j)
+    (h : Pair W c z a z' a' m0 M cT) :
+    ((∀ T, ∃ t, T ≤ t ∧ 0 < a j (at' t))
+      ∨ (∀ T, ∃ t, T ≤ t ∧ 0 < a' j (at' t)))
+    ∨ ∃ T, (∀ t, T ≤ t → a j (at' t) = 0)
+      ∧ (∀ t, T ≤ t → a' j (at' t) = 0)
+      ∧ (((∀ t, T ≤ t → z (at' t) 0 ≤ z' (at' t) 0)
+          ∧ (∀ t, T ≤ t → a i (at' t) ≤ a' i (at' t))
+          ∧ ∀ t, T < t →
+            eatN W c z a i (at' t) ≤ eatN W c z' a' i (at' t))
+        ∨ ((∀ t, T ≤ t → z' (at' t) 0 ≤ z (at' t) 0)
+          ∧ (∀ t, T ≤ t → a' i (at' t) ≤ a i (at' t))
+          ∧ ∀ t, T < t →
+            eatN W c z' a' i (at' t) ≤ eatN W c z a i (at' t))) := by
+  obtain ⟨hshape, hshape', -, -⟩ :=
+    pair_out_for_good_or_back G hk hβ hℓj h
+  rcases hshape with ⟨T₁, hout₁⟩ | hback
+  · rcases hshape' with ⟨T₂, hout₂⟩ | hback'
+    · refine Or.inr ⟨max T₁ T₂, fun t ht => hout₁ t (le_trans (le_max_left _ _) ht),
+        fun t ht => hout₂ t (le_trans (le_max_right _ _) ht), ?_⟩
+      rcases le_total (z (at' (max T₁ T₂)) 0) (z' (at' (max T₁ T₂)) 0) with hle | hle
+      · exact Or.inl (tail_ordered G hk h2 hβ hℓi h
+          (fun t ht => hout₁ t (le_trans (le_max_left _ _) ht))
+          (fun t ht => hout₂ t (le_trans (le_max_right _ _) ht)) hle)
+      · exact Or.inr (tail_ordered G hk h2 hβ hℓi h.swap
+          (fun t ht => hout₂ t (le_trans (le_max_right _ _) ht))
+          (fun t ht => hout₁ t (le_trans (le_max_left _ _) ht)) hle)
+    · exact Or.inl (Or.inr hback')
+  · exact Or.inl (Or.inl hback)
+
 /-- **Holding all the claims does not pin how many there are, at the
 margin level (NEGATIVE, for the margin equations).** Two sole
 holders with one patience `8 / 9`, one curvature `2` and one return
@@ -1324,4 +1377,5 @@ end CoreWhoRunsOut
 #print axioms CoreWhoRunsOut.tail_gap
 #print axioms CoreWhoRunsOut.tail_one_outcome
 #print axioms CoreWhoRunsOut.tail_ordered
+#print axioms CoreWhoRunsOut.pair_comeback_or_ordered
 #print axioms CoreWhoRunsOut.sole_holder_capital_not_pinned_NEGATIVE
