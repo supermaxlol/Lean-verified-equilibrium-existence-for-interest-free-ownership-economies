@@ -1,0 +1,697 @@
+/-
+Copyright (c) 2026 Shehzad Ahmed. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Author: Shehzad Ahmed
+-/
+import CompleteLoopFixedLoan
+import CompleteLoopBorrowSmall
+
+/-!
+# Fixed loans with shocks, and somebody owing
+
+`CompleteLoopFixedLoan` leaves one case open in words: with real shocks, an equilibrium in
+which somebody does owe at a fixed interest. Its `price_supports` prices a core equilibrium
+so that nobody trades. Its `claims_to_fixed` turns a loan in claims into a fixed loan when
+the return of the next date is known one date ahead. Its `fixed_witness` has somebody owing
+with no shocks, from `CompleteLoopLoansUsed.loans_used`. `CompleteLoopBorrowSmall.small_limits_used`
+has somebody owing at small claim limits, also with no shocks.
+
+This file does two things.
+
+## PROVED
+
+- `trade_supports_alloc` and `trade_supports_quiet`: a general support theorem for a trade
+  that is not zero. The claims plan is best given the income after the loans in force.
+  At each node either a safe unit is worth the price `q` to the household
+  (`worthX = q`, the lender and the borrower who is not at the limit), or the household
+  is at its borrower limit `q * d = -s` and a safe unit is worth no more than the price.
+  Then the allocation is an allocation with fixed loans, and with quiet ballots a vote
+  equilibrium. The proof is `CompleteLoopFixedLoan.loan_bound` applied to the change
+  `e - d` from the loans in force, not to the loans themselves. This is a support
+  theorem, not an existence theorem: the traded allocation and its worths are given.
+- `claims_best_of_euler`: the claims-side step used in the witness. At a known return
+  `R`, a claims plan whose Euler bracket is zero, or negative at the borrower limit,
+  is a best plan, when the terminal term vanishes.
+- `fixed_shocks_witness`: yearly numbers on the `Bool` tree. The two households differ
+  in patience, `24/25` and `47/50`. At the first date the worker earns a quarter of all
+  wages. At the second date its part is `2/5` after the bad shock and `3/5` after the
+  good shock, and a half from then on. The return on claims is `25/24` at every node,
+  so it is known one date ahead, and `claims_to_fixed` applies. The worker owes at
+  every node, the other household lends at every node, the lender has `worthX = 24/25`
+  at every node, and the worker is at its borrower limit at every node with
+  `worthX ≤ 24/25`. Votes hold by `quiet_votes`: the split is fixed and there is
+  compute to spare, so no ballot moves anybody's income.
+
+## NEGATIVE
+
+- `return_differ_NEGATIVE`: `CompleteLoopFixedLoan.differ_NEGATIVE` at the witness
+  return. If the return on claims differed between the two shocks, no one fixed
+  payment would be the loan in claims at both. The witness does not settle that case.
+- `limit_zero_no_trade`: with the limit zero nobody lends or owes, by
+  `CompleteLoopFixedLoan.limit_zero`. The witness debt is really used.
+- `safe_drop_NEGATIVE`: `CompleteLoopFixedLoan.default_NEGATIVE`. Drop only that loans
+  are safe and a household that owes all it may can reach a shock at which it cannot pay.
+
+## Where every quantity is paid for
+
+- Goods lent and borrowed at a node cancel: `d 0 n + d 1 n = 0`, so the goods paid out
+  for loans, `-q * d 0 n - q * d 1 n`, sum to zero. CANCELS.
+- What is due at the next node cancels in the same way, at each shock, because the
+  payment is fixed. CANCELS.
+- Claims held after the loans sum to capital: the lender holds `K`, the worker holds
+  none, and the claims plans before the loans sum to `K`. PAID, by capital.
+- Meals sum to `K / 24 + w`: the return on the capital brought in, plus all wages,
+  less the capital carried out. Labour parts sum to one at every node, shocks
+  included. PAID, by output and wages.
+- The worker's due at a node is at most its pay there, since the limit is safe.
+  PAID, by wages at that shock. What the lender receives is what the worker pays.
+- The worker's limit is set node by node at exactly what it owes, `s 1 n = -p 1 n`
+  in claims. That is a given limit that binds everywhere, not a limit derived from
+  anything. The lender may not borrow at all, `s 0 n = 0`. Named here, not hidden.
+- A payment that also insured the worker against a return that differs by shock is
+  NOWHERE in this file. That case is OPEN below.
+
+## Limits
+
+- With a return on claims that differs between shocks, somebody owing at a fixed
+  interest is still **OPEN**. The witness has real income shocks and a return known
+  one date ahead. It is not a differing-return equilibrium.
+- Existence in general, from differing patience alone, is **OPEN**. The support
+  theorem takes the traded allocation as given, and the witness is one economy.
+- Existence with ballots that move incomes is **OPEN**, as in `CompleteLoopFixedLoan`.
+  The witness votes are quiet.
+- The shock is at the second date only. From then on labour parts are a half each,
+  so meals are constant within each branch. Repeated shocks are not shown.
+- Not claimed: that a fixed interest is allowed or good, or better or worse than
+  sharing. This file is beside the core, as `CompleteLoopFixedLoan` is.
+-/
+
+namespace CompleteLoopFixedLoanShocks
+
+open Finset Filter Topology
+open CompleteLoopTree CompleteLoopTreeInf CompleteLoopVoteTree CompleteLoopVoteTreeHouse
+  CrraGeneralSigma CompleteLoopNodeRange CompleteLoopVoteTreeRange CompleteLoopTreeRange
+  CompleteLoopVoteTreeCut
+open CompleteLoopTreeRangeInfinite (ich ipar_ich ich_of_par crraE crraE_eq dat dat_succ dsum_eq)
+open CompleteLoopBorrowFloor CompleteLoopBorrowTree CompleteLoopBorrowForever
+  CompleteLoopBorrowZero CompleteLoopFixedLoan CompleteLoopBorrowSmall CompleteLoopLoansUsed
+  CompleteLoopLongShareWorkers CompleteLoopOneOutcome
+open CompleteLoopTreeRangeWitness (scarceP)
+open CompleteLoopCapitalRange (ordP)
+open CompleteLoopRationed (capTot capTot_pos)
+open CompleteLoopVoteMarket (fixedL)
+
+universe u
+
+/-! ## A price at which somebody trades -/
+
+section Support
+
+variable {S : Type u} {I κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J]
+variable [Fintype S] (W : VInf S I κ J) (s : I → IHist S → ℝ) (c : ℝ) (q : IHist S → ℝ)
+  (z : Plan (IHist S)) (a d : I → IHist S → ℝ)
+
+/-- Marginal utility weights at the meals eaten with the loans `d` in force. -/
+noncomputable def muX (j : I) (n : IHist S) : ℝ :=
+  (W.house c).π j n
+    * cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) n ^ (-W.σ j)
+
+/-- What a safe unit at the next date is worth to `j` at `n`, in goods now, at the
+meals eaten with the loans in force. With no loans this is `CompleteLoopFixedLoan.worth`. -/
+noncomputable def worthX (j : I) (n : IHist S) : ℝ :=
+  (∑ t, muX W c q z a d j (ich n t)) / muX W c q z a d j n
+
+/-- Income at a node covers the most that can be due there on a rival loan, and the
+goods lent there in the allocation in force. This is the safety the change of loans
+needs at the last date of a finite sum. -/
+def SafeD : Prop :=
+  ∀ j n, q n * d j n + bef (itree S) (fun i m => s i m / q m) j n ≤ W.y c z j n
+
+/-- Marginal utility weights at the meals eaten with no loans. -/
+noncomputable def muC (j : I) (n : IHist S) : ℝ :=
+  (W.house c).π j n * cN (W.house c) (W.r c z) (W.y c z) j (a j) n ^ (-W.σ j)
+
+variable {W s c q z a d}
+
+/-- Value to a depth, written with true CRRA utility. -/
+theorem val_eq_dsum (j : I) {y' : I → IHist S → ℝ} {b : IHist S → ℝ}
+    (hb : ∀ n, 0 < cN (W.house c) (W.r c z) y' j b n) (N : ℕ) :
+    valN (W.at c z y') 0 j b N
+      = dsum N fun n => (W.house c).π j n
+          * crraUtility (W.σ j) (cN (W.house c) (W.r c z) y' j b n) :=
+  dsum_congr fun n _ => congrArg _ (crraE_eq (hb n))
+
+/-- Changing the loans from `d` to `e` is lending the difference on top of the
+income after `d`. -/
+theorem yF_sub {e : I → IHist S → ℝ} {y : I → IHist S → ℝ} :
+    yF q (fun i n => e i n - d i n) (yF q d y) = yF q e y := by
+  funext j n
+  unfold yF bef
+  rcases (itree S).par n with _ | m <;> ring
+
+/-- **A traded allocation is supported at its price (PROVED).** The claims plan of
+each household is best given the income after the loans in force. Where financing
+is open, either a safe unit is worth the price, or the household is at its borrower
+limit and a safe unit is worth no more than the price. Loans are safe, and income
+covers the most that can be due plus the goods lent in force (`SafeD`). Then this
+is an allocation with fixed loans. The loans `d` may be nonzero at every node.
+Existence of such an allocation is not claimed. -/
+theorem trade_supports_alloc [Nonempty S] [DecidableEq S] {lbar : ℝ} {k : ℕ}
+    (hb : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
+    (hq : ∀ n, 0 < q n) (hsafe : Safe W s c q z) (hsafeD : SafeD W s c q z d)
+    (hlim : ∀ j, Limits (W.house c) j (a j)) (hloans : ∀ j, LoanPlan W s q d j)
+    (hpos : ∀ j n, 0 < cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) n)
+    (hyD : ∀ j n, 0 ≤ yF q d (W.y c z) j n)
+    (hr0 : ∀ n, 0 ≤ W.r c z n)
+    (hbest0 : ∀ j (b : IHist S → ℝ), Limits (W.house c) j b →
+      (∀ n, 0 < cN (W.house c) (W.r c z) (yF q d (W.y c z)) j b n) → ∀ ε > 0,
+      ∀ᶠ N in atTop, valN (W.at c z (yF q d (W.y c z))) 0 j b N
+        ≤ valN (W.at c z (yF q d (W.y c z))) 0 j (a j) N + ε)
+    (hQ : ∀ j, ∃ Q, Tendsto (fun N => dsum N fun n => (W.house c).π j n
+      * cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) n ^ (1 - W.σ j))
+      atTop (𝓝 Q))
+    (hworth : ∀ j n, W.kap n ≠ 0 →
+      (worthX W c q z a d j n ≤ q n ∧ q n * d j n = -s j n)
+        ∨ worthX W c q z a d j n = q n)
+    (hclear : ∀ n, z n 0 = ∑ j, a j n) (hloans_clear : ∀ n, ∑ j, d j n = 0)
+    (hbuild : ∀ n, z n 1 = capOut (W.full c) plain z n)
+    (hsplit : ∀ n, z n 2 ∈ Set.Icc (W.lo n) (W.hi n))
+    (hshare : ∀ n, z n 3 ∈ Set.Icc (0 : ℝ) 1) :
+    AllocX W s c q z a d := by
+  have hπ : ∀ j n, 0 < (W.house c).π j n := fun j n =>
+    mul_pos (pow_pos (hb.reg.β_pos j) _) (ho.pr_pos n)
+  have hmu : ∀ j n, 0 < muX W c q z a d j n := fun j n =>
+    mul_pos (hπ j n) (Real.rpow_pos_of_pos (hpos j n) _)
+  refine
+    { price := hq
+      safe := hsafe
+      limits := hlim
+      loans := hloans
+      pos := hpos
+      best := ?_
+      clear := hclear
+      loans_clear := hloans_clear
+      build := hbuild
+      split_mem := hsplit
+      share_mem := hshare }
+  intro j b e hbl hel hpc ε hε
+  obtain ⟨Q, hQj⟩ := hQ j
+  have ht := (hQj.const_sub Q).eventually (gt_mem_nhds (show Q - Q < ε by linarith))
+  filter_upwards [ht, eventually_ge_atTop 0] with N hN _
+  rw [val_eq_dsum j hpc, val_eq_dsum j (hpos j)]
+  have key := loan_bound (E := W.house c) (j := j) (σ := W.σ j) (r := W.r c z) (q := q)
+    (y := yF q d (W.y c z)) (y' := yF q d (W.y c z)) (a := a j) (b := b)
+    (d := fun i n => e i n - d i n)
+    rfl (hb.σ_gt_one j) (hπ j) (mul_nonneg (hb.x0_nonneg j) hb.reg.K0_pos.le)
+    (sub_nonneg.mpr hb.reg.δ_le_one) hr0 (hyD j) (hlim j) (hpos j)
+    (fun b hbl hbp ε hε => by
+      filter_upwards [hbest0 j b hbl hbp ε hε] with N hN
+      rwa [val_eq_dsum j hbp, val_eq_dsum j (hpos j)] at hN)
+    hQj hbl (fun n => ?_) (fun n => ?_) (fun n => ?_) N
+  · -- the price condition, for the change in loans
+    by_cases hk : W.kap n = 0
+    · rw [(hel n).2 hk, (hloans j n).2 hk]
+      simp
+    · have hsum : (∑ t, muX W c q z a d j (ich n t))
+          = worthX W c q z a d j n * muX W c q z a d j n := by
+        unfold worthX
+        rw [div_mul_cancel₀ _ (hmu j n).ne']
+      have hgoal : ((∑ t, (W.house c).π j (ich n t)
+            * cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) (ich n t) ^ (-W.σ j))
+          - q n * ((W.house c).π j n
+            * cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) n ^ (-W.σ j)))
+          * (e j n - d j n)
+          = muX W c q z a d j n * (worthX W c q z a d j n - q n) * (e j n - d j n) := by
+        show ((∑ t, muX W c q z a d j (ich n t)) - q n * muX W c q z a d j n)
+            * (e j n - d j n) = _
+        rw [hsum]; ring
+      rw [hgoal]
+      rcases hworth j n hk with ⟨h1, h2⟩ | h1
+      · have h3 : 0 ≤ e j n - d j n := by
+          have h4 := (hel n).1
+          have h5 : q n * (e j n - d j n) ≥ 0 := by linarith
+          exact nonneg_of_mul_nonneg_left h5 (hq n)
+        exact mul_nonpos_of_nonpos_of_nonneg
+          (mul_nonpos_of_nonneg_of_nonpos (hmu j n).le (by linarith)) h3
+      · rw [h1, sub_self, mul_zero, zero_mul]
+  · -- what a rival can owe is covered, by `SafeD`
+    show -bef (itree S) (fun i m => e i m - d i m) j n ≤ yF q d (W.y c z) j n
+    unfold bef yF
+    rcases hp : (itree S).par n with _ | m
+    · simp only [hp]
+      have := hyD j n
+      unfold yF bef at this
+      rw [hp] at this
+      linarith
+    · simp only [hp]
+      have h1 : -e j m ≤ s j m / q m := by
+        rw [le_div_iff₀ (hq m)]
+        have h2 := (hel m).1
+        linarith
+      have h3 := hsafeD j n
+      unfold bef at h3
+      rw [hp] at h3
+      linarith
+  · -- the rival meals are the meals with loans `e`
+    have h1 : cN (W.house c) (W.r c z) (yF q (fun i n => e i n - d i n)
+        (yF q d (W.y c z))) j b n
+        = cN (W.house c) (W.r c z) (yF q e (W.y c z)) j b n := by
+      rw [yF_sub]
+    rw [h1]
+    exact hpc n
+  · have hzero : dsum N (fun n => (W.house c).π j n
+        * cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) n ^ (-W.σ j)
+        * (yF q d (W.y c z) j n - yF q d (W.y c z) j n)) = 0 := by
+      simp [dsum]
+    rw [hzero] at key
+    linarith
+
+/-- **A traded allocation with quiet ballots is a vote equilibrium (PROVED).**
+All hypotheses of `trade_supports_alloc`, and no ballot moves anybody's income. -/
+theorem trade_supports_quiet [Nonempty S] [DecidableEq S] {lbar : ℝ} {k : ℕ}
+    (hb : VoteBase W.toVData lbar) (ho : InfOK W lbar k) (hz : ∀ n, 0 < z n 0)
+    (hq : ∀ n, 0 < q n) (hsafe : Safe W s c q z) (hsafeD : SafeD W s c q z d)
+    (hlim : ∀ j, Limits (W.house c) j (a j)) (hloans : ∀ j, LoanPlan W s q d j)
+    (hpos : ∀ j n, 0 < cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) n)
+    (hyD : ∀ j n, 0 ≤ yF q d (W.y c z) j n)
+    (hr0 : ∀ n, 0 ≤ W.r c z n)
+    (hbest0 : ∀ j (b : IHist S → ℝ), Limits (W.house c) j b →
+      (∀ n, 0 < cN (W.house c) (W.r c z) (yF q d (W.y c z)) j b n) → ∀ ε > 0,
+      ∀ᶠ N in atTop, valN (W.at c z (yF q d (W.y c z))) 0 j b N
+        ≤ valN (W.at c z (yF q d (W.y c z))) 0 j (a j) N + ε)
+    (hQ : ∀ j, ∃ Q, Tendsto (fun N => dsum N fun n => (W.house c).π j n
+      * cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) n ^ (1 - W.σ j))
+      atTop (𝓝 Q))
+    (hworth : ∀ j n, W.kap n ≠ 0 →
+      (worthX W c q z a d j n ≤ q n ∧ q n * d j n = -s j n)
+        ∨ worthX W c q z a d j n = q n)
+    (hclear : ∀ n, z n 0 = ∑ j, a j n) (hloans_clear : ∀ n, ∑ j, d j n = 0)
+    (hbuild : ∀ n, z n 1 = capOut (W.full c) plain z n)
+    (hsplit : ∀ n, z n 2 ∈ Set.Icc (W.lo n) (W.hi n))
+    (hshare : ∀ n, z n 3 ∈ Set.Icc (0 : ℝ) 1)
+    (h1 : ∀ n, ∀ τ ∈ Set.Icc (W.lo n) (W.hi n),
+      ySplit (W.full c) plain z a n τ = W.y c z)
+    (h2 : ∀ n, ∀ θ ∈ Set.Icc (0 : ℝ) 1, yInv (W.full c) plain z a n θ = W.y c z) :
+    VoteEqX W s c q z a d :=
+  quiet_votes hb hz
+    (trade_supports_alloc hb ho hq hsafe hsafeD hlim hloans hpos hyD hr0 hbest0 hQ
+      hworth hclear hloans_clear hbuild hsplit hshare) h1 h2
+
+/-- With no loans, `worthX` is the `worth` of `price_supports`. That theorem is the
+zero-trade case: the price is at least what a safe unit is worth to each household,
+and just that for who may owe, and nobody trades. Somebody owing needs the other
+case of `trade_supports_alloc`, worth below the price at the borrower limit, or
+worth equal to the price with a loan that is not zero. -/
+theorem worthX_zero (j : I) (n : IHist S) :
+    worthX W c q z a (fun _ _ => 0) j n = worth W c z a j n := by
+  unfold worthX muX worth
+  rw [yF_none]
+  rfl
+
+/-- **NEGATIVE: with the limit zero nobody trades (PROVED).** -/
+theorem limit_zero_no_trade (h : AllocX W (fun _ _ => 0) c q z d) : d = fun _ _ => 0 := by
+  funext j n
+  exact limit_zero h j n
+
+/-- **NEGATIVE: a differing return is not a fixed payment (PROVED).** If claims
+bring `r₁` at one shock and `r₂ ≠ r₁` at another, no fixed payment equals what a
+loan of claims `x ≠ 0` pays at both. -/
+theorem return_differ_NEGATIVE {r₁ r₂ x : ℝ} (hr : r₁ ≠ r₂) (hx : x ≠ 0) :
+    ¬ ∃ d : ℝ, d = r₁ * x ∧ d = r₂ * x :=
+  differ_NEGATIVE hr hx
+
+end Support
+
+/-! ## Best plans in claims, from the Euler bracket -/
+
+section Euler
+
+variable {S : Type u} {I κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J]
+variable [Fintype S] {W : VInf S I κ J} {s : I → IHist S → ℝ} {c : ℝ}
+  {z : Plan (IHist S)} {a : I → IHist S → ℝ}
+
+/-- **A claims plan at its Euler bracket is best (PROVED).** The return is the same
+`R` at every node. At each node the bracket `R * ∑ t, muC (ich n t) - muC n`,
+times any change of claims within the limit, is at most zero: the bracket is zero
+for a household inside its limit, and at most zero for a household at its borrower
+limit, whose change of claims can only go up. The terminal term vanishes. Then the
+plan catches up with every rival plan within the limit. -/
+theorem claims_best_of_euler [Nonempty S] {lbar : ℝ} {k : ℕ} {R : ℝ}
+    (hb : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
+    (hr : ∀ n, W.r c z n = R)
+    (hpos : ∀ j n, 0 < cN (W.house c) (W.r c z) (W.y c z) j (a j) n)
+    (heuler : ∀ j n (b : ℝ), -s j n ≤ b →
+      (R * (∑ t, muC W c z a j (ich n t)) - muC W c z a j n) * (b - a j n) ≤ 0)
+    (hterm : ∀ j, Tendsto (fun N => dat N fun n => muC W c z a j n * (a j n + s j n))
+      atTop (𝓝 0)) :
+    ∀ j (b : IHist S → ℝ), Limits (W.house c) j (fun n => b n + s j n) →
+      (∀ n, 0 < cN (W.house c) (W.r c z) (W.y c z) j b n) → ∀ ε > 0,
+      ∀ᶠ N in atTop, valN (W.at c z (W.y c z)) 0 j b N
+        ≤ valN (W.at c z (W.y c z)) 0 j (a j) N + ε := by
+  intro j b hbnd hpc ε hε
+  have hπ : ∀ n, 0 < (W.house c).π j n := fun n =>
+    mul_pos (pow_pos (hb.reg.β_pos j) _) (ho.pr_pos n)
+  have hmu : ∀ n, 0 < muC W c z a j n := fun n =>
+    mul_pos (hπ n) (Real.rpow_pos_of_pos (hpos j n) _)
+  have hbnd' : ∀ n, -s j n ≤ b n := fun n => by
+    have := (hbnd n).1
+    linarith
+  obtain ⟨M0, hM0⟩ := eventually_atTop.1 ((hterm j).eventually (gt_mem_nhds hε))
+  refine eventually_atTop.2 ⟨M0 + 1, fun N hN => ?_⟩
+  obtain ⟨M, rfl⟩ : ∃ M, N = M + 1 := ⟨N - 1, by omega⟩
+  have htermM : dat M (fun n => muC W c z a j n * (a j n + s j n)) < ε := hM0 M (by omega)
+  rw [val_eq_dsum j hpc, val_eq_dsum j (hpos j)]
+  set diff : IHist S → ℝ := fun n => b n - a j n with hdiff
+  have hsuper : dsum (M + 1) (fun n => (W.house c).π j n
+        * crraUtility (W.σ j) (cN (W.house c) (W.r c z) (W.y c z) j b n))
+      ≤ dsum (M + 1) (fun n => (W.house c).π j n
+          * crraUtility (W.σ j) (cN (W.house c) (W.r c z) (W.y c z) j (a j) n))
+        + dsum (M + 1) (fun n => muC W c z a j n
+          * (cN (W.house c) (W.r c z) (W.y c z) j b n
+            - cN (W.house c) (W.r c z) (W.y c z) j (a j) n)) := by
+    have hadd : ∀ f g : IHist S → ℝ, dsum (M + 1) (fun n => f n + g n)
+        = dsum (M + 1) f + dsum (M + 1) g := fun f g => by
+      unfold dsum; simp only [sum_add_distrib]
+    rw [← hadd]
+    refine dsum_mono' (fun n => ?_) (M + 1)
+    have g := (crra_supergradient_general (by linarith [hb.σ_gt_one j])
+      (by linarith [hb.σ_gt_one j]) (hpos j n)).2 _ (hpc n)
+    have g2 := mul_le_mul_of_nonneg_left g (hπ n).le
+    unfold muC
+    linarith
+  have hcdiff : ∀ n, cN (W.house c) (W.r c z) (W.y c z) j b n
+        - cN (W.house c) (W.r c z) (W.y c z) j (a j) n
+      = R * bef (itree S) (fun _ m => diff m) j n - diff n := by
+    intro n
+    have hain : ain (W.house c) j b n - ain (W.house c) j (a j) n
+        = bef (itree S) (fun _ m => diff m) j n := by
+      unfold ain bef
+      rw [show (W.house c).tr.par n = (itree S).par n from rfl]
+      rcases (itree S).par n with _ | m <;> simp [hdiff]
+    unfold cN
+    rw [hr n]
+    linarith [hain]
+  have htele : dsum (M + 1) (fun n => muC W c z a j n
+        * (cN (W.house c) (W.r c z) (W.y c z) j b n
+          - cN (W.house c) (W.r c z) (W.y c z) j (a j) n))
+      = dsum M (fun n => (R * (∑ t, muC W c z a j (ich n t)) - muC W c z a j n) * diff n)
+        - dat M (fun n => muC W c z a j n * diff n) := by
+    have hsub : ∀ (N : ℕ) (f g : IHist S → ℝ), dsum N (fun n => f n - g n)
+        = dsum N f - dsum N g := fun N f g => by
+      unfold dsum; simp only [sum_sub_distrib]
+    have hmul : ∀ (N : ℕ) (f : IHist S → ℝ), dsum N (fun n => R * f n)
+        = R * dsum N f := fun N f => by
+      unfold dsum
+      rw [mul_sum]
+      exact sum_congr rfl fun t _ => mul_sum.symm
+    have e1 : dsum (M + 1) (fun n => muC W c z a j n
+          * (cN (W.house c) (W.r c z) (W.y c z) j b n
+            - cN (W.house c) (W.r c z) (W.y c z) j (a j) n))
+        = R * dsum (M + 1) (fun n => muC W c z a j n
+            * bef (itree S) (fun _ m => diff m) j n)
+          - dsum (M + 1) (fun n => muC W c z a j n * diff n) := by
+      rw [show (fun n => muC W c z a j n
+            * (cN (W.house c) (W.r c z) (W.y c z) j b n
+              - cN (W.house c) (W.r c z) (W.y c z) j (a j) n))
+          = fun n => R * (muC W c z a j n * bef (itree S) (fun _ m => diff m) j n)
+            - muC W c z a j n * diff n from
+        funext fun n => by rw [hcdiff n]; ring, hsub, hmul]
+    have e2 := due_sum (muC W c z a j) (fun _ m => diff m) M
+    have e3 : dsum (M + 1) (fun n => muC W c z a j n * diff n)
+        = dsum M (fun n => muC W c z a j n * diff n)
+          + dat M (fun n => muC W c z a j n * diff n) := by
+      rw [dsum_eq, dsum_eq, sum_range_succ]
+      rfl
+    have e4 : dsum M (fun n => (R * (∑ t, muC W c z a j (ich n t))
+          - muC W c z a j n) * diff n)
+        = R * dsum M (fun n => (∑ t, muC W c z a j (ich n t)) * diff n)
+          - dsum M (fun n => muC W c z a j n * diff n) := by
+      rw [show (fun n => (R * (∑ t, muC W c z a j (ich n t)) - muC W c z a j n) * diff n)
+          = fun n => R * ((∑ t, muC W c z a j (ich n t)) * diff n)
+            - muC W c z a j n * diff n from funext fun n => by ring, hsub, hmul]
+    linarith [e1, e2, e3, e4]
+  have hbracket : dsum M (fun n => (R * (∑ t, muC W c z a j (ich n t))
+      - muC W c z a j n) * diff n) ≤ 0 := by
+    unfold dsum
+    refine sum_nonpos fun t _ => sum_nonpos fun h _ => ?_
+    exact heuler j ⟨t, h⟩ (b ⟨t, h⟩) (hbnd' ⟨t, h⟩)
+  have hdat : -dat M (fun n => muC W c z a j n * diff n)
+      ≤ dat M (fun n => muC W c z a j n * (a j n + s j n)) := by
+    unfold dat
+    rw [← sum_neg_distrib]
+    refine sum_le_sum fun h _ => ?_
+    have h1 := mul_le_mul_of_nonneg_left
+      (show a j ⟨M, h⟩ - b ⟨M, h⟩ ≤ a j ⟨M, h⟩ + s j ⟨M, h⟩ by
+        linarith [hbnd' ⟨M, h⟩]) (hmu ⟨M, h⟩).le
+    simp only [hdiff]
+    linarith
+  linarith [hsuper, htele, hbracket, hdat, htermM]
+
+end Euler
+
+/-! ## The yearly economy with a shock at the second date -/
+
+section Witness
+
+/-- The first shock in a history, `false` at the root. -/
+def good (n : IHist Bool) : Bool :=
+  if h : 0 < n.1 then n.2 ⟨0, h⟩ else false
+
+theorem good_ich (n : IHist Bool) (t : Bool) :
+    good (ich n t) = if n.1 = 0 then t else good n := by
+  unfold good ich
+  by_cases h : n.1 = 0
+  · rw [if_pos h, dif_pos (by omega : 0 < n.1 + 1)]
+    obtain ⟨k, v⟩ := n
+    simp only at h
+    subst h
+    exact Fin.snoc_last (α := fun _ => Bool) t v
+  · rw [if_neg h, dif_pos (by omega : 0 < n.1 + 1), dif_pos (Nat.pos_of_ne_zero h)]
+    obtain ⟨k, v⟩ := n
+    cases k with
+    | zero => exact absurd rfl h
+    | succ k =>
+      show Fin.snoc (α := fun _ => Bool) v t ⟨0, by omega⟩ = v ⟨0, by omega⟩
+      rw [show (⟨0, by omega⟩ : Fin (k + 1 + 1)) = Fin.castSucc ⟨0, by omega⟩ from
+        Fin.ext rfl]
+      exact Fin.snoc_castSucc (α := fun _ => Bool) v t ⟨0, by omega⟩
+
+theorem exists_ich {n : IHist Bool} (h : 0 < n.1) : ∃ m t, n = ich m t := by
+  obtain ⟨t, v⟩ := n
+  cases t with
+  | zero => simp at h
+  | succ t =>
+    exact ⟨⟨t, Fin.init v⟩, v (Fin.last t),
+      Sigma.ext rfl (heq_of_eq (Fin.snoc_init_self (α := fun _ => Bool) v).symm)⟩
+
+/-- Labour parts. A quarter for the worker at the first date, `2/5` or `3/5` at
+the second date by the shock, a half each from then on. -/
+def shockLab (j : Fin 2) (n : IHist Bool) : ℝ :=
+  if n.1 = 0 then ![3 / 4, 1 / 4] j
+  else if n.1 = 1 then (if good n then ![2 / 5, 3 / 5] j else ![3 / 5, 2 / 5] j)
+  else 1 / 2
+
+/-- The yearly primitives, with patience `24/25` and `47/50`. -/
+noncomputable def shockP (K q : ℝ) : CanonicalPrimitives (Fin 2) (Fin 1) (Fin 1) :=
+  { restP K q with β := ![24 / 25, 47 / 50] }
+
+/-- The yearly economy on the shock tree. The levy is `1/100` with one split,
+financing is open, each shock has chance a half, and the first household holds
+all first claims. -/
+noncomputable def shockW (K q : ℝ) : VInf Bool (Fin 2) (Fin 1) (Fin 1) :=
+  { twinD q 0 0 0 with
+    P := shockP K q, prod := fixedL (shockP K q), x0 := ![1, 0]
+    lam := fun _ => 1 / 100, kap := fun _ => 1, pr := fun n => (1 / 2) ^ n.1
+    lq := 1 / 2, lab := shockLab
+    keep :=
+      { lq_pos := by norm_num
+        lq_le := by norm_num
+        lab_low := fun j n => by
+          show 1 / 2 * (1 / 2 : ℝ) ≤ shockLab j n
+          unfold shockLab
+          split_ifs <;> fin_cases j <;> norm_num
+        lab_sum := fun _ n => by
+          unfold shockLab
+          split_ifs <;> norm_num [Fin.sum_univ_two]
+        lab_shut := fun _ _ _ h0 _ => absurd h0 one_ne_zero
+        lo_ge := fun _ => le_rfl
+        lo_le := fun h _ => h
+        hi_le := fun _ => le_rfl
+        quota := fun h _ => h
+        cont := fun h _ j => h j } }
+
+theorem shockP_regular {K q : ℝ} (hK : 0 < K) (hq : 0 < q) : Regular (shockP K q) :=
+  { restP_regular hK hq with
+    β_pos := fun j => by fin_cases j <;> norm_num [shockP] }
+
+theorem shockW_base {K q : ℝ} (hK : 0 < K) (hq : 0 < q) :
+    VoteBase (shockW K q).toVData (1 / 50) :=
+  { twinD_base (q := q) (lo := 0) (hi := 0) (d := 0) hq le_rfl le_rfl zero_le_one le_rfl
+      one_pos with
+    reg := shockP_regular hK hq
+    mreg := fixedL_reg (shockP_regular hK hq) (by norm_num [shockP, restP, twinP, scarceP, ordP])
+    top := fixedL_top (shockP_regular hK hq) (by norm_num [shockP, restP, twinP, scarceP, ordP])
+    β_lt_one := fun j => by
+      show (shockP K q).β j < 1
+      fin_cases j <;> norm_num [shockP]
+    able := fun _ => Or.inl (by show (0 : ℝ) < 1 / 2; norm_num)
+    x0_nonneg := fun j => by
+      show 0 ≤ (![1, 0] : Fin 2 → ℝ) j
+      fin_cases j <;> norm_num
+    x0_sum := by show ∑ j, (![1, 0] : Fin 2 → ℝ) j = 1; rw [Fin.sum_univ_two]; simp }
+
+theorem shockW_ok (K q : ℝ) : InfOK (shockW K q) (1 / 50) 0 where
+  lam_nonneg := fun _ => by show (0 : ℝ) ≤ 1 / 100; norm_num
+  lam_le := fun _ => by show (1 / 100 : ℝ) ≤ 1 / 50; norm_num
+  open_or := fun _ => Or.inr rfl
+  rows := fun n => by rw [row_eq]; simp [shockW]
+  pr_pos := fun n => by show 0 < (1 / 2 : ℝ) ^ n.1; positivity
+  pr_root := fun _ => rfl
+  pr_sum := fun n => by
+    show (∑ t : Bool, (1 / 2 : ℝ) ^ (ich n t).1) = (1 / 2) ^ n.1
+    rw [Fintype.sum_bool]
+    show (1 / 2 : ℝ) ^ (n.1 + 1) + (1 / 2) ^ (n.1 + 1) = (1 / 2) ^ n.1
+    rw [pow_succ]
+    ring
+
+/-- Capital, capacity, split and share that do not move. -/
+def stillB (K C : ℝ) : Plan (IHist Bool) := fun _ => ![K, C, 0, 0]
+
+/-- Prices, incomes and ballots of the shock economy at rest. The return is
+`25/24` at every node, so it is known one date ahead. All wages are
+`w = 61/100` of output. -/
+theorem shock_facts {K q : ℝ} (hK : 0 < K) (hq : 0 < q)
+    (hD : (fixedL (restP K q)).D K = q)
+    (hR : 24 / 25 * (33 / 100 * (fixedL (restP K q)).Y q K / K + 23 / 25) = 1) :
+    let z := stillB K (capTot (shockW K q).P)
+    let w := 61 / 100 * (fixedL (shockP K q)).Y q K
+    (∀ n, kN ((shockW K q).full q) plain z n = K)
+      ∧ (∀ n, (shockW K q).r q z n = 25 / 24)
+      ∧ (∀ j n, (shockW K q).y q z j n = shockLab j n * w)
+      ∧ (∀ n, capOut ((shockW K q).full q) plain z n = capTot (shockW K q).P)
+      ∧ ∀ (a : Fin 2 → IHist Bool → ℝ) n θ,
+          yInv ((shockW K q).full q) plain z a n θ = (shockW K q).y q z := by
+  intro z w
+  have hb := shockW_base hK hq
+  have hcq : capTot (shockW K q).P = q := by show ∑ _j : Fin 1, q = q; simp
+  have eα : (shockW K q).prod.α = 33 / 100 := by
+    show (shockP K q).α = 33 / 100
+    norm_num [shockP, restP, twinP, scarceP, ordP]
+  have eδ : (shockW K q).P.δ = 2 / 25 := by
+    show (shockP K q).δ = 2 / 25
+    norm_num [shockP, restP, twinP, scarceP, ordP]
+  have eω : (shockW K q).prod.ω = 62 / 100 := by
+    show 1 - (shockP K q).α - (shockP K q).γ = 62 / 100
+    norm_num [shockP, restP, twinP, scarceP, ordP]
+  have hY : (fixedL (shockP K q)).Y q K = (fixedL (restP K q)).Y q K := rfl
+  have hD' : (shockW K q).prod.D K ≤ capTot (shockW K q).P := by
+    show (fixedL (shockP K q)).D K ≤ capTot (shockW K q).P
+    rw [hcq]
+    have h1 : (fixedL (shockP K q)).D K = (fixedL (restP K q)).D K := rfl
+    rw [h1, hD]
+  have eK : ∀ n, kN ((shockW K q).full q) plain z n = K := fun n => by
+    unfold kN
+    rcases ((shockW K q).full q).tr.par n with _ | m <;> rfl
+  have eC : ∀ n, cap ((shockW K q).full q) z n = capTot (shockW K q).P := fun n => by
+    unfold cap
+    rcases ((shockW K q).full q).tr.par n with _ | m <;> rfl
+  have ern : ∀ n, rnN ((shockW K q).full q) plain z n = 0 := fun n => by
+    unfold rnN
+    rw [eK, eC]
+    refine le_antisymm (not_lt.1 fun h' => ?_)
+      (hb.mreg.rn_nonneg (capTot_pos hb.reg) hK)
+    exact absurd ((hb.mreg.rn_pos_iff (capTot_pos hb.reg) hK).1 h') (not_lt.2 hD')
+  have ebase : ∀ n, baseN ((shockW K q).full q) z n = 0 := fun n => by
+    unfold baseN
+    rw [eC, show ((shockW K q).full q).dc = 0 from rfl,
+      show ((shockW K q).full q).cl n = q from rfl, ← hcq]
+    simp
+  have etop : ∀ n, topN ((shockW K q).full q) plain z n = 0 := fun n => by
+    unfold topN
+    rw [ern]
+    exact min_eq_left (mul_nonneg hb.bc_pos.le (le_max_left _ _))
+  have esp : ∀ n θ, spN ((shockW K q).full q) plain z n θ = 0 := fun n θ => by
+    unfold spN
+    rw [ebase, etop]
+    split_ifs <;> ring
+  have ei : ∀ n, iN ((shockW K q).full q) plain z n = 0 := fun n => esp n _
+  refine ⟨eK, fun n => ?_, fun j n => ?_, fun n => ?_, fun a n θ => ?_⟩
+  · show capI ((shockW K q).full q) plain z n / kN ((shockW K q).full q) plain z n = 25 / 24
+    unfold capI yN
+    rw [ern, ei, eK, eC, hcq]
+    show ((shockW K q).prod.α - 0 * (1 / 100)) * (fixedL (shockP K q)).Y q K
+        + (0 - 0) + (1 - (shockW K q).P.δ) * K = 25 / 24 * K
+    rw [eα, eδ, hY]
+    have hK' : K ≠ 0 := hK.ne'
+    field_simp
+    linarith [hR]
+  · show shockLab j n * wgN ((shockW K q).full q) plain z n = shockLab j n * w
+    congr 1
+    unfold wgN yN
+    rw [eK, eC, hcq]
+    show ((shockW K q).prod.ω - (1 - 0) * (1 / 100)) * (fixedL (shockP K q)).Y q K = w
+    rw [eω]
+    ring
+  · unfold capOut
+    rw [ite_eq_left (inner_full n), ei, eC]
+    show (1 - ((shockW K q).full q).dc) * capTot (shockW K q).P + 0 / ((shockW K q).full q).bc
+      = capTot (shockW K q).P
+    simp
+  · funext i m
+    unfold yInv
+    have e1 : capTh ((shockW K q).full q) plain z n θ
+        = capTh ((shockW K q).full q) plain z n (z n 3) := by
+      unfold capTh
+      rw [esp, esp]
+    rw [ei, esp, e1, sub_self, sub_self, mul_zero, ite_self, ite_self, add_zero, add_zero]
+    rfl
+
+/-- The debt at which the lender's Euler equation holds at the root. Below
+`6w/25` a safe unit is worth more than `24/25` to the lender, by convexity of
+`1 / c ^ 2` across the two shocks. At `241w/1000` it is worth less. -/
+theorem debt_level {K w : ℝ} (hK : 0 ≤ K) (hw : 0 < w) :
+    ∃ D, 6 * w / 25 ≤ D ∧ D ≤ 241 * w / 1000 ∧
+      1 / (K / 24 + 3 * w / 4 - D) ^ 2
+        = (1 / 2) * (1 / (K / 24 + 63 * w / 125 + D / 24) ^ 2
+          + 1 / (K / 24 + 62 * w / 125 + D / 24) ^ 2) := by
+  set f : ℝ → ℝ := fun D => (1 / 2) * (1 / (K / 24 + 63 * w / 125 + D / 24) ^ 2
+    + 1 / (K / 24 + 62 * w / 125 + D / 24) ^ 2) - 1 / (K / 24 + 3 * w / 4 - D) ^ 2 with hf
+  have hpos : ∀ D ∈ Set.Icc (6 * w / 25) (241 * w / 1000),
+      0 < K / 24 + 3 * w / 4 - D ∧ 0 < K / 24 + 63 * w / 125 + D / 24
+        ∧ 0 < K / 24 + 62 * w / 125 + D / 24 := fun D hD => by
+    refine ⟨by linarith [hD.2], by linarith [hD.1], by linarith [hD.1]⟩
+  have hcont : ContinuousOn f (Set.Icc (6 * w / 25) (241 * w / 1000)) := by
+    rw [hf]
+    fun_prop (disch := intro D hD; exact pow_ne_zero 2 (hpos D hD).2.1.ne')
+  have hfa : 0 < f (6 * w / 25) := by
+    have h1 := hpos (6 * w / 25) ⟨le_rfl, by linarith⟩
+    rw [hf]
+    simp only
+    have e1 : K / 24 + 3 * w / 4 - 6 * w / 25 ≠ 0 := by linarith [h1.1]
+    have e2 : K / 24 + 63 * w / 125 + 6 * w / 25 / 24 ≠ 0 := by linarith [h1.2.1]
+    have e3 : K / 24 + 62 * w / 125 + 6 * w / 25 / 24 ≠ 0 := by linarith [h1.2.2]
+    field_simp
+    nlinarith [sq_nonneg K, mul_pos hw hw, mul_nonneg hK hw.le,
+      mul_pos (mul_pos hw hw) hw]
+  have hfb : f (241 * w / 1000) < 0 := by
+    have h1 := hpos (241 * w / 1000) ⟨by linarith, le_rfl⟩
+    rw [hf]
+    simp only
+    have e1 : K / 24 + 3 * w / 4 - 241 * w / 1000 ≠ 0 := by linarith [h1.1]
+    have e2 : K / 24 + 63 * w / 125 + 241 * w / 1000 / 24 ≠ 0 := by linarith [h1.2.1]
+    have e3 : K / 24 + 62 * w / 125 + 241 * w / 1000 / 24 ≠ 0 := by linarith [h1.2.2]
+    field_simp
+    nlinarith [sq_nonneg K, mul_pos hw hw, mul_nonneg hK hw.le,
+      mul_pos (mul_pos hw hw) hw, mul_nonneg (mul_nonneg hK hK) hw.le]
+  obtain ⟨D, hD, hfD⟩ := intermediate_value_Icc' (by linarith : 6 * w / 25 ≤ 241 * w / 1000)
+    hcont ⟨hfb.le, hfa.le⟩
+  refine ⟨D, hD.1, hD.2, ?_⟩
+  have : f D = 0 := hfD
+  rw [hf] at this
+  simp only at this
+  linarith
+
+end Witness
+
+
+end CompleteLoopFixedLoanShocks
