@@ -9,7 +9,7 @@ The latest release is v2.37. It holds the complete core and stages up to 2040, w
 modules and 21,811 audited declarations, all on the standard axioms only. The release notes are in
 [`docs/RELEASE_NOTES_2026-12-25_v2.37.md`](docs/RELEASE_NOTES_2026-12-25_v2.37.md). They also correct sentences in the
 notes of v2.36 that said too much. What is new in v2.37 is marked below. Main has gone on since and holds
-2,073 modules and 22,552 audited declarations.
+2,083 modules and 22,648 audited declarations.
 
 **In one sentence:** within a stated class of models, a computer has checked an interest-free
 competitive equilibrium for a two-date exchange economy, and many results about production,
@@ -141,7 +141,7 @@ last date. One of them joins named stocks, growth and families. The rest stand a
   split of the levy, with the same bounds for every draw.
 
 **Which starts last, what counts as good backing, and one link to two other repositories (after v2.37, on main, not yet in a
-release).** Seven files read from the core. An eighth is a word for word copy from
+release).** Twelve files read from the core. A thirteenth is a word for word copy from
 the formula repository, and 138 of the audited declarations on main are its own, small examples among them.
 
 - **Which starts can last** (`CoreStartsThatLast.lasts_iff`): an exact test on the first claims, capital, compute capacity, money and costs. From a
@@ -166,11 +166,17 @@ the formula repository, and 138 of the audited declarations on main are its own,
 - **Capital that starts in the wrong sectors** (`CoreWrongSectors.wrong_loop`): a wrong start costs a part of the first date's output, and from the second date on
   every sector has its best stock, because the core turns capital back into goods one for one. People who hold unlike parts of the stocks, and
   capital that can't be turned back, stay **OPEN**.
+- **A market for claims, when capital can't be turned back into goods** (`CoreClaimsForever.claims_market`): in the core a claim is always worth one unit where financing is
+  open, because old capital can be eaten. Here it only wears down and is added to, and old claims are traded at one price at every node, also where financing is
+  shut. An equilibrium exists with no last date, with shocks, votes and people who differ. Every use of output is named. What a claim costs is what it brings next
+  (`CoreClaimsPrice.save_eq`). It costs more than one where little capital meets shut financing (`dear_when_shut`), with an owner and a worker at yearly numbers and a very poor start. It
+  can't cost one everywhere when first capital is large and some owner is not too patient (`price_one_NEGATIVE`). When financing is always open, a price of one everywhere
+  gives the core back (`core_is_one`). By how much prices leave one, one outcome, and votes that count their effect on prices are **OPEN**.
 - **A plan that later voters open again** (`CoreBrokenPromise.promise_broken_NEGATIVE`): people vote once on a promise about who will bear the levy. When the vote is
   carried by owners who never work, every promise that puts more than the least on claims is overturned as soon as they vote on it again.
   A later vote changes one date and takes later returns as given.
 
-**Rules that people choose, and who ends up owning (after v2.37, on main, not yet in a release).** Twenty-three files
+**Rules that people choose, and who ends up owning (after v2.37, on main, not yet in a release).** Twenty-eight files
 read from the core with no last date. Each has its limits in its header.
 
 - **The voting rule** (`CompleteLoopConstitution.charter_stands`): people make one choice, once, before the first
@@ -218,8 +224,12 @@ read from the core with no last date. Each has its limits in its header.
   and history by history, to an equilibrium in which nobody may owe.
 - **Loans with a fixed interest, as a comparison** (`CompleteLoopFixedLoan`): the core has none. In every equilibrium of the core in its band there is an interest at which nobody
   wants to lend, when nobody may owe (`priced_core`). People alike in proportion don't use such a loan even when they may. Without shocks it is the same as a loan in claims at the
-  return on capital, so somebody can owe at a fixed interest (`fixed_witness`, about 4% a year). Loans here are always safe, so nothing is missed. With real shocks, an equilibrium in
-  which somebody owes at a fixed interest is **OPEN**.
+  return on capital, so somebody can owe at a fixed interest (`fixed_witness`, about 4% a year). Loans here are always safe, so nothing is missed.
+- **The same with real shocks, votes and no last date** (`CompleteLoopFixedForever.fixed_small_limits`): when each limit on what is due is a small enough part of what a household can earn, there
+  is an equilibrium with a price for the loans after every history. How small is not computed.
+- **Somebody owes, again and again** (`CompleteLoopFixedUsed.somebody_owes`): two households work, may both owe, and differ in patience. Then in every such equilibrium somebody owes within a
+  number of dates after every history, while financing stays open. A yearly example has patience `0.96` and `0.94` and a levy that moves by chance (`owes_witness`). With limits at zero nobody owes
+  (`no_limit_NEGATIVE`). When all have the same patience it is **OPEN**.
 
 **Older parts (new in v2.37).** Twenty-five new files stand beside the older capstones and
 Stages 1785 to 2040. They read the older joint tuple, saving at the margin, firms, power and
@@ -308,7 +318,7 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** Main has 2,073 Lean modules and 22,552 audited results (release v2.37 has 2,024 and
+- **Scale.** Main has 2,083 Lean modules and 22,648 audited results (release v2.37 has 2,024 and
   21,811), each resting only on
   the three standard axioms of mathematics. To our knowledge this is one of the largest
   machine-checked bodies of economic theory. Anyone can rebuild it from source.
@@ -366,7 +376,7 @@ Shariah ruling.
   No money is lost or created.
 - **The equilibrium path is unique** at every horizon and every issuance level, for any number of
   households with any patience profile (Stages 389, 392–394, 586).
-- **Every step is machine-checked.** Main has 2,073 Lean modules and 22,552 audited
+- **Every step is machine-checked.** Main has 2,083 Lean modules and 22,648 audited
   results.
   Each one uses only the three standard axioms of mathematics (`propext`, `Classical.choice`,
   `Quot.sound`).

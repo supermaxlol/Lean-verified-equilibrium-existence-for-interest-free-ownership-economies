@@ -57,10 +57,10 @@ do in the core, and what it would cost. It must be kept apart from a loan in cla
 
 ## Limits
 
-- With real shocks, an equilibrium in which somebody does owe at a fixed interest is **OPEN**, also for small limits.
-- Existence with fixed loans and with ballots that matter is **OPEN**, also without shocks.
+- Equilibria with real shocks and with ballots that matter are in `CompleteLoopFixedForever`, for small limits. That somebody
+  does owe in them is in `CompleteLoopFixedUsed`, when patience differs. For limits that are not small, existence is **OPEN**.
 - In `priced_core` nobody may owe. When some may owe and value a safe unit less than others, there would be trade.
-  That is the open case above.
+  `CompleteLoopFixedUsed` has that case.
 - The interest can be below zero. That a price `q` is at most one is not shown in `priced_core`, `alike_no_loans` or
   `fixed_small_loop`. In `fixed_witness` it is `24/25`.
 - In `fixed_witness` the votes hold because no ballot moves anything.
@@ -680,7 +680,7 @@ theorem price_supports [Nonempty S] [DecidableEq S] (hb : VoteBase W.toVData lba
       share_mem := hv.share_mem
       split_unbeaten := fun n τ hτ ⟨G, hG, hg⟩ => by
         rw [← hvw] at hG
-        refine split_no_move hS hfull hzB hband n τ hτ G hG fun i hi => hgain (fun m hm => ?_) (hg i hi)
+        refine split_no_move hv.pos hS hfull hzB hband n τ hτ G hG fun i hi => hgain (fun m hm => ?_) (hg i hi)
         unfold ySplit VInf.y
         rw [ite_eq_right fun e => by rw [e] at hm; omega]; ring
       invest_unbeaten := fun n θ hθ ⟨G, hG, hg⟩ => by

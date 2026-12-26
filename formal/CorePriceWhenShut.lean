@@ -43,9 +43,9 @@ one where people keep less than the limit allows: they turn claims into goods th
 ## Limits
 
 - Nobody trades in the end, because **people are alike in proportion**. It is not a theory of a stock market. Trade between
-  people who differ would change the core. **OPEN**.
-- The price never falls below one, because a claim can always be turned into goods. Capital that can't be turned back
-  needs a lower limit on capital in the existence proof. **OPEN**.
+  people who differ would change the core. `CoreClaimsForever.claims_market` has it, in an economy of its own.
+- The price never falls below one, because a claim can always be turned into goods. In
+  `CoreClaimsForever` capital can't be turned back, and `CoreClaimsPrice.cheap_witness` has a price below one.
 - The closures are those of the levy rule. They are data of the tree.
 -/
 

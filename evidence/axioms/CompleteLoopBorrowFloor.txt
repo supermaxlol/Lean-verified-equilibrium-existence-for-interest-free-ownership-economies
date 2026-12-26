@@ -6,4 +6,5 @@
 'CompleteLoopBorrowFloor.loan_step' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopBorrowFloor.half_prim' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopBorrowFloor.want_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopBorrowFloor.loan_range_pay' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopBorrowFloor.loan_range' depends on axioms: [propext, Classical.choice, Quot.sound]
