@@ -682,15 +682,16 @@ theorem v_ge_one (hA : AllocF wearW c z v a) (hc : c ≤ 81) {n : IHist Bool}
         * ((cN (houseM wearW c) (rM wearW c z v) (yM wearW c z v) 0 (a 0) (ich n true) ^ 2)⁻¹
           * rM wearW c z v (ich n true)) / wearW.pr n := by
     rw [le_div_iff₀ hpr]
-    have h1 : (36 / 100 : ℝ) ^ 2
-        ≤ 9 / 10 * (1 / 4) * rM wearW c z v (ich n true) / (69 / 1000) := by
-      rw [le_div_iff₀ (by norm_num : (0 : ℝ) < 69 / 1000)]
-      nlinarith [hrbad]
     have h2 : (cN (houseM wearW c) (rM wearW c z v) (yM wearW c z v) 0 (a 0) (ich n true) ^ 2)⁻¹
         ≥ ((36 / 100 : ℝ) ^ 2)⁻¹ :=
       inv_anti₀ (pow_pos hcbad0 2) (pow_le_pow_left₀ hcbad0.le hcbad 2)
-    nlinarith [h1, h2, hpr, hrbad, hcbad0,
-      inv_pos.mpr (pow_pos hcbad0 2)]
+    have h3 : ((36 / 100 : ℝ) ^ 2)⁻¹ * (4 / 100)
+        ≤ (cN (houseM wearW c) (rM wearW c z v) (yM wearW c z v) 0 (a 0) (ich n true) ^ 2)⁻¹
+          * rM wearW c z v (ich n true) :=
+      mul_le_mul h2 hrbad.le (by norm_num) (inv_nonneg.mpr (by positivity))
+    have h4 : (69 / 1000 : ℝ)
+        ≤ 9 / 10 * (1 / 4) * (((36 / 100 : ℝ) ^ 2)⁻¹ * (4 / 100)) := by norm_num
+    nlinarith [h3, h4, hpr, mul_le_mul_of_nonneg_left h3 hpr.le]
   have hR : wearW.pr n
         * (cN (houseM wearW c) (rM wearW c z v) (yM wearW c z v) 0 (a 0) n ^ 2)⁻¹
         / wearW.pr n ≤ 22 / 1000 := by
