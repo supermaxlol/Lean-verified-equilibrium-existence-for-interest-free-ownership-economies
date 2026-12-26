@@ -4849,7 +4849,7 @@ no goods are created by the pair. -/
 theorem exists_lender_of_owe (h : AllocX W s c q z a d) {j : I} {n : IHist S}
     (hj : d j n < 0) : ∃ i, i ≠ j ∧ 0 < d i n := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have herase : ∑ i ∈ Finset.univ.erase j, d i n ≤ 0 :=
     Finset.sum_nonpos fun i hi =>
       hcon i (Finset.ne_of_mem_erase hi)
@@ -4862,7 +4862,7 @@ clearing sum, the other way round. -/
 theorem exists_borrower_of_lend (h : AllocX W s c q z a d) {j : I} {n : IHist S}
     (hj : 0 < d j n) : ∃ i, i ≠ j ∧ d i n < 0 := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have herase : 0 ≤ ∑ i ∈ Finset.univ.erase j, d i n :=
     Finset.sum_nonneg fun i hi =>
       hcon i (Finset.ne_of_mem_erase hi)
@@ -5565,6 +5565,7 @@ noncomputable def claimsPerturb (b : IHist S → ℝ) (n : IHist S)
 
 /-- Claims brought in move only at the children of `n`, by the move at
 `n`. -/
+open Classical in
 theorem ain_claimsPerturb (j : I) (n m : IHist S) (δ t : ℝ) :
     ain (W.house c) j (claimsPerturb (a j) n δ t) m
       = ain (W.house c) j (a j) m
@@ -5836,8 +5837,9 @@ theorem bracket_eq_of_best_of_slack {lbar : ℝ} {k : ℕ}
     · exact Filter.Eventually.of_forall fun _ => Or.inl hk
     · have htend : Tendsto (fun t : ℝ => (1 - W.P.δ) * (a j n - t))
           (𝓝 0) (𝓝 ((1 - W.P.δ) * a j n)) := by
-        have g := ((tendsto_const_nhds (x := a j n)).sub
-          tendsto_id).const_mul (1 - W.P.δ)
+        have g : Tendsto (fun t : ℝ => (1 - W.P.δ) * (a j n - t))
+            (𝓝 0) (𝓝 ((1 - W.P.δ) * (a j n - 0))) :=
+          (tendsto_const_nhds.sub tendsto_id).const_mul (1 - W.P.δ)
         simpa using g
       have hev := (htend.eventually (Ioi_mem_nhds hlt)).filter_mono
         nhdsWithin_le_nhds
@@ -6037,8 +6039,11 @@ theorem owe_support_necessary {lbar : ℝ} {k : ℕ}
       ∧ ∀ t, -d j n ≤ W.y c z j (ich n t) := by
   obtain ⟨⟨i, hi, hid, hlend⟩, hborrow, hsj, hkap, hdue⟩ :=
     owe_worth_necessary hb ho h hj hs
-  exact ⟨⟨i, hi, hid, hlend, bracket_condition_of_best hb ho h hkap⟩,
-    hborrow, bracket_condition_of_best hb ho h hkap, hsj, hkap, hdue⟩
+  exact ⟨⟨i, hi, hid, hlend,
+      (bracket_condition_of_best (j := i) hb ho h hkap).1,
+      (bracket_condition_of_best (j := i) hb ho h hkap).2⟩,
+    hborrow, (bracket_condition_of_best (j := j) hb ho h hkap).1,
+    (bracket_condition_of_best (j := j) hb ho h hkap).2, hsj, hkap, hdue⟩
 
 /-- **NEGATIVE: at a closed node the bracket need not be at most zero
 (PROVED).** Drop only that financing is open at the node in
