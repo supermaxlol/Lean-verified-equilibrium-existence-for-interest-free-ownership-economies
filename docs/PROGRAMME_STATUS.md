@@ -33,9 +33,9 @@ Added in v2.37:
   never closes. **OPEN**: two answers in the vote on new compute, one outcome when people differ with
   the split fixed, and nodes where financing closes.
 - The rule on idle compute can't be dropped (`CompleteLoopHoursNoRule.no_rule_NEGATIVE`): one economy
-  has an equilibrium with the rule. Without it there is none in which investment is paid from the rent
-  and compute keeps its floor, and none at all when there is no floor. Whether that can happen at
-  yearly numbers is **OPEN**.
+  has an equilibrium with the rule (`rule_restores`). Without it there is none in which investment is paid
+  from the rent and compute keeps its floor, and none at all when there is no floor. Whether that can happen
+  at yearly numbers is **OPEN**.
 - The older parts: 25 files beside the older capstones and Stages 1785 to 2040, each with a note
   `docs/stages/OLDER_*.md`. `CoreJointTuple`, `CoreMargins`, `CoreFirms` and `CoreAtTheEdges` read the
   older capstones' objects from the core. The rest answer gaps of single stages, in full or in part, by
@@ -85,14 +85,15 @@ last date. One of them joins named stocks, growth and families. The rest stand a
   and go. One equilibrium serves every history of firms with the same damage to the sectors, because returns to
   scale are constant and all firms that are there use one best technique. A firm fails when a shock damages it
   or when it loses its skill, and named people pay for the loss. That is not bankruptcy, since there is no debt.
-  A fixed cost, a least size or a better technique kept to one firm breaks it (`fixed_cost_NEGATIVE`,
-  `least_size_NEGATIVE`, `better_firm_NEGATIVE`).
+  With a fixed cost each firm makes a loss (`fixed_cost_NEGATIVE`). A least size limits how many firms fit
+  (`least_size_NEGATIVE`). A better technique kept to one firm lets its profit pass any bound (`better_firm_NEGATIVE`).
 - **The rule on idle compute at yearly numbers** (`CoreIdleYearly.split_votes_slow_wear`): when compute is
   scarce at the start, loses a fifth a year and financing is never shut, the vote that moves hours has an
   equilibrium with no last date and no rule on the use of compute. The older condition needed about a third a
   year. A start with too much compute, and years when financing is shut, stay **OPEN**.
-- **Growth** (`CoreGrowth.growing_loop`): skill and families grow at given steady rates, and capital passes
-  every bound. Growth too fast for people's patience breaks it.
+- **Growth** (`CoreGrowth.growing_loop`): skill and families may grow at given steady rates. When either
+  does, capital passes every bound (`capital_passes`). Where growth is too fast for people's patience, what a plan is worth
+  no longer settles, so the existence proof doesn't work there (`too_fast_NEGATIVE`).
 - **Goods that differ** (`CoreGoods.goods_loop`): households may want different baskets.
 - **Births and deaths inside families** (`CoreFamilies.families_loop`): claims pass inside the family at death.
   With no heirs, once financing has been closed for one date fewer than a life lasts, nobody holds any claim
@@ -108,7 +109,8 @@ last date. One of them joins named stocks, growth and families. The rest stand a
 - **Labour, ballots and voting rules by place and date** (`CoreByPlace.by_place`): how much each household works, the
   limits of the ballot on the split and the voting rule may follow what has happened. The core's own files carry
   these data now. Nobody chooses them. Somebody who owns nothing and has no work at the first date can't be
-  in the economy at that date (`CoreByPlace.no_work_yet_NEGATIVE`), but can join later with work.
+  in the economy at that date (`CoreByPlace.no_work_yet_NEGATIVE`), but can join later with work
+  (`CoreNewcomers.births_loop`).
 - **A lot on the split** (`CompleteLoopLot`): under unanimity, a draw made once before the first date can pick the
   split of the levy, with the same bounds for every draw.
 

@@ -115,10 +115,11 @@ last date. One of them joins named stocks, growth and families. The rest stand a
   and go. One equilibrium serves every history of firms with the same damage to the sectors, because returns to
   scale are constant and all firms that are there use one best technique. A firm fails when a shock damages it
   or when it loses its skill, and named people pay for the loss. That is not bankruptcy, since there is no debt.
-  A fixed cost, a least size or a better technique kept to one firm breaks it (`fixed_cost_NEGATIVE`,
-  `least_size_NEGATIVE`, `better_firm_NEGATIVE`).
-- **Growth** (`CoreGrowth.growing_loop`): skill and families grow at given steady rates, and capital passes
-  every bound. Growth too fast for people's patience breaks it.
+  With a fixed cost each firm makes a loss (`fixed_cost_NEGATIVE`). A least size limits how many firms fit
+  (`least_size_NEGATIVE`). A better technique kept to one firm lets its profit pass any bound (`better_firm_NEGATIVE`).
+- **Growth** (`CoreGrowth.growing_loop`): skill and families may grow at given steady rates. When either
+  does, capital passes every bound (`capital_passes`). Where growth is too fast for people's patience, what a plan is worth
+  no longer settles, so the existence proof doesn't work there (`too_fast_NEGATIVE`).
 - **Goods that differ** (`CoreGoods.goods_loop`): households may want different baskets.
 - **Births and deaths inside families** (`CoreFamilies.families_loop`): claims pass inside the family at death.
   With no heirs, once financing has been closed for one date fewer than a life lasts, nobody holds any claim
@@ -134,7 +135,8 @@ last date. One of them joins named stocks, growth and families. The rest stand a
 - **Labour, ballots and voting rules by place and date** (`CoreByPlace.by_place`): how much each household works, the
   limits of the ballot on the split and the voting rule may follow what has happened. The core's own files carry
   these data now. Nobody chooses them. Somebody who owns nothing and has no work at the first date can't be
-  in the economy at that date (`CoreByPlace.no_work_yet_NEGATIVE`), but can join later with work.
+  in the economy at that date (`CoreByPlace.no_work_yet_NEGATIVE`), but can join later with work
+  (`CoreNewcomers.births_loop`).
 - **A lot on the split** (`CompleteLoopLot`): under unanimity, a draw made once before the first date can pick the
   split of the levy, with the same bounds for every draw.
 
@@ -231,7 +233,7 @@ What has been proved, from the ground up:
 
 1. **Markets clear with no interest rate, in an exchange economy.** In a two-date exchange economy
    with supplied payoffs, a competitive equilibrium exists with positive prices, binding budgets and
-   exact clearing (`CRRAOwnershipLimit.nonnegative_initial_ownership_equilibrium`). Time value comes
+   exact clearing (`OwnershipLimit.nonnegative_initial_ownership_equilibrium`). Time value comes
    from patience, not from a lending rate. Related results cover many households and incomplete
    markets in one period (Stage 386). The first welfare theorem is proved. For the second, the
    library proves only a nonzero separating price (`SecondWelfareWrapper`), with no sign and no
@@ -864,10 +866,11 @@ Stages 858–866 are Lean 4.35 ports of Apache-2.0 `PaperLib` engines (The Paper
 statements and limits are in [`docs/stages/`](docs/stages/) (`858_*.md` to `870_*.md`); release notes:
 [`docs/RELEASE_NOTES_2026-12-08_v2.20.md`](docs/RELEASE_NOTES_2026-12-08_v2.20.md).
 
-- **Certified computation and convergence engines (858–859).** Radii-polynomial certification of exact
-  equilibrium prices in `ℝⁿ` with error bounds and local uniqueness (`certified_equilibrium_ball_of_radiiPoly`),
-  and Boyd–Wong nonlinear contractions plus global monotone/cooperative box convergence
-  (`existsUnique_fixedPt_and_tendsto_of_monotoneOn_Icc`) applied to forward ownership dynamics.
+- **Certified computation and convergence engines (858–859).** Bounds that certify a zero of a given map, with its
+  error and local uniqueness (`certified_equilibrium_ball_of_radiiPoly`). It is a price equilibrium when the map is
+  an excess demand. A continuous monotone map of a box into itself with one fixed point leads there from every start
+  (`existsUnique_fixedPt_and_tendsto_of_monotoneOn_Icc`). That there is only one is assumed. Stage 859 also has
+  Boyd–Wong contractions.
 - **Fund competition and undiscounted reserve control (860–861).** Topkis monotonicity, extremal Nash
   equilibria and exact potential games for competing funds, with simultaneous/alternating best-response
   convergence; and span-semigroup average-reward control extending Stage 850 to `β = 1` under a
@@ -1553,42 +1556,25 @@ The original `GEOverlap.lean` is the Stage-1 fixed-point core and warm-up file, 
   demand varies continuously with prices.
 - **Budget lower-hemicontinuity**; **unique maximizer from strict concavity**.
 
-**The equilibria** (each built end-to-end on the machinery above)
-- **Utility-maximizing households** (`optimizing_economy_equilibrium`): a strictly
-  concave utility induces unique, continuous, budget-feasible demand, and a clearing
-  price exists at which the optimal allocation satisfies every market.
-- **General preferences** (`general_preferences_equilibrium`): the same, for **any**
-  continuous strictly-concave utility, not just the quadratic case.
-- **Interest-free asset market** (`interest_free_asset_market_equilibrium`): a
-  competitive equilibrium for an overlapping-payoff asset market with **no risk-free
-  asset**: state-contingent (equity/partnership-like) claims, not fixed-interest debt.
-- **Incomplete markets / Radner** (`incomplete_markets_equilibrium_exists`): existence
-  witnessed with strictly incomplete asset span (one asset, two states); the payoff
-  needs full *column* rank, never spanning.
-- **Multi-period / intertemporal** (`intertemporal_equilibrium_exists`): an
-  Arrow–Debreu date-event equilibrium exists over a finite horizon. The equilibrium
-  **date-event prices are the discount factors**: time value of money arises as an
-  *endogenous shadow price*, with no interest rate, bond, or risk-free asset in the
-  primitives.
-- **Positive time value from impatience** (`positive_time_value_from_impatience`):
-  a one-agent, two-date log-utility economy whose unique competitive equilibrium has
-  **discount factor exactly `β ∈ (0,1)`**: future consumption is strictly discounted,
-  and the discount factor is the equilibrium price ratio `p₁/p₀ = β`, with no interest rate.
-- **Non-uniqueness** (`equilibrium_not_unique`): an explicit continuous excess demand
-  satisfying Walras' law exactly that clears at **two distinct prices**: the
-  economically-relevant content of Sonnenschein–Mantel–Debreu, witnessed with a
-  non-degenerate (non-autarky) excess demand.
-- **Sequential (Radner) trading** (`radner_implements_arrow_debreu`): with Arrow
-  securities, the sequential asset-trading budget set *equals* the Arrow–Debreu
-  date-event budget set, so the intertemporal equilibrium is implementable by
-  one-period asset trading, with no complete date-0 contingent market.
-- **Production** (`production_equilibrium_exists`): adding constant-returns
-  (zero-profit) firms, a clearing price still exists and consumer excess demand is met
-  by production in every market.
+**Small checks with one consumer.** These are warm-up results. None has many households, and some say less than their names do.
+- **One consumer** (`optimizing_economy_equilibrium`): with quadratic utility and a cap on each good, some price has a best affordable
+  bundle that uses no more of any good than there is.
+- **Any strictly concave utility** (`general_preferences_equilibrium`): the same for one consumer with any continuous, strictly concave utility.
+- **One holder of assets** (`interest_free_asset_market_equilibrium`): the same for claims when no claim is a mix of others. A claim
+  without risk isn't ruled out.
+- **One asset, two states** (`incomplete_markets_equilibrium_exists`): a price and a holding that meet the budget. The statement doesn't say
+  that the holding is best. Incomplete markets with many households are Stage 386.
+- **Several dates** (`intertemporal_equilibrium_exists`): prices by date and event, and a plan that meets the budget and uses no more than there
+  is. The statement doesn't say that the plan is best.
+- **Impatience** (`positive_time_value_from_impatience`): with log utility, and a price `β` below one for the later good, eating one unit at
+  each date is best. The price is given, and nothing is said about other prices.
+- **Two clearing prices** (`equilibrium_not_unique`): some continuous excess demand obeys Walras' law and clears at two prices. It is not
+  built from households.
+- **Trading date by date** (`radner_implements_arrow_debreu`): with one claim for each state, both ways of trading allow the same bundles.
+- **Production** (`production_equilibrium_exists`): for given demand and supply functions that are continuous and balance in value, some
+  price has demand at most supply in every market. Firms and households are not derived there.
 
-The construction uses **no numeraire interest rate**. The classical objection
-that valuation, discounting, and equilibrium require an interest-rate benchmark
-does not hold for this class.
+None of these uses an interest rate. They are too small to settle whether prices need one in general.
 
 ## Scope and research frontier
 
