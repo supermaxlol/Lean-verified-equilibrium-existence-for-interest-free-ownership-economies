@@ -282,7 +282,7 @@ theorem spending_best_not_basket_best_NEGATIVE :
       fin_cases g <;> norm_num
     have hθ1 : ∑ g, (![3 / 4, 1 / 4] : Fin 2 → ℝ) g = 1 := by
       norm_num [Fin.sum_univ_two]
-    set w : ℝ := ∏ g, (![3 / 4, 1 / 4] : Fin 2 → ℝ) g ^ ![3 / 4, 1 / 4] g with hw
+    set w : ℝ := ∏ g, (![3 / 4, 1 / 4] : Fin 2 → ℝ) g ^ ((![3 / 4, 1 / 4] : Fin 2 → ℝ) g) with hw
     have hθpos : ∀ g, (0 : ℝ) < ![3 / 4, 1 / 4] g := fun g => by
       fin_cases g <;> norm_num
     have hwpos : 0 < w := by
