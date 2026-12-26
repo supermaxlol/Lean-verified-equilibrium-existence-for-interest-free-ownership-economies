@@ -34,8 +34,9 @@ bears its own stock's damage alone and nothing of the others' (`partRet`). Nobod
 - `whole_is_one` (**PROVED**): the parts of one claim on the whole cost one unit together. So nobody gains by
   splitting claims or joining them.
 - `parts_best` (**PROVED**): at these prices no plan of separate parts, for ever, does better than holding the
-  whole. So each part's market clears with everybody in the sectors' proportions, and the core's
-  equilibrium stays as it is.
+  whole.
+- `parts_clear` (**PROVED**): with everybody holding the whole, what all hold of a part is that sector's stock at the next date.
+  So each part's market clears, and the core's equilibrium stays as it is.
 - `dearer_if_safer` (**PROVED**): per unit of stock, and with the same return before damage, a stock that
   is never hit harder than another costs at least as much, and more if it is spared at some next node where
   claims pay.
@@ -56,8 +57,8 @@ bears its own stock's damage alone and nothing of the others' (`partRet`). Nobod
   labour. People who differ would trade risk with each other, and that changes the core. **OPEN**.
 - Financing is open at every node.
 - A price holds for one date ahead. At the start of the next date a unit of any stock is worth one unit of the
-  good again, because capital moves freely. Capital that can't be moved or turned back, where a gain on a
-  claim lasts, is **OPEN**.
+  good again, because capital moves freely. Where financing is shut a gain on a claim lasts
+  (`CorePriceWhenShut`). Capital that can't be turned back into goods is **OPEN**.
 - Unlike wear with age stays **OPEN**. The damage is data, as in `CoreHits`.
 -/
 
@@ -337,6 +338,17 @@ theorem own_eats [Nonempty G] (h : Setting N W lbar c z a x L m0 M cT) {q : IHis
     sum_congr rfl fun g _ => show q n g * (pK N g * a j n) = pK N g * q n g * a j n by ring, ← sum_mul, hq,
     one_mul]
   rfl
+
+omit [Fintype S] [W.Plain] [Nonempty S] in
+/-- **Each part's market clears (PROVED).** With everybody holding the whole, what all households carry of the part of stock `g` is that
+sector's stock at every next node. -/
+theorem parts_clear [Fintype S] (h : Setting N W lbar c z a x L m0 M cT) (n : IHist S) (s : S) (g : G) :
+    ∑ j, pK N g * a j n = stock N (W.full c) z (ich n s) g := by
+  rw [← mul_sum, ← h.votes.clear n]
+  show _ = pK N g * kN (W.full c) plain z (ich n s)
+  congr 1
+  unfold kN
+  rw [show (W.full c).tr.par (ich n s) = some n from ipar_ich n s]; rfl
 
 /-- **No plan of separate parts does better than the whole (PROVED).** At the prices of `partPrice` take any
 plan of separate parts, none below zero, that always leaves something to eat. Holding the whole catches up with it. -/
@@ -716,6 +728,7 @@ end CorePartPrices
 #print axioms CorePartPrices.parts_make_whole
 #print axioms CorePartPrices.same_price
 #print axioms CorePartPrices.whole_is_one
+#print axioms CorePartPrices.parts_clear
 #print axioms CorePartPrices.parts_best
 #print axioms CorePartPrices.price_pos
 #print axioms CorePartPrices.dearer_if_safer

@@ -2,7 +2,7 @@
 
 As of 25 December 2026. Release v2.37 (stages up to 2040 and the complete core) has
 2,024 Lean modules and 21,811 audited declarations. Main has gone on since: the retained
-manifest holds 2,061 modules and 22,377 audited declarations. Capstones
+manifest holds 2,064 modules and 22,417 audited declarations. Capstones
 remain PARTIAL and residual counts remain 0 closed-conditional, 2 NEGATIVE-bounded,
 10 PARTIAL survivors. Every audited declaration uses only the
 three standard axioms. The summary directly below was first written for v2.30 and is
@@ -60,8 +60,27 @@ last date. One of them joins named stocks, growth and families. The rest stand a
   their own stock's damage alone, claims on the stocks need unlike prices. For people alike in proportion there is
   one price for each, the parts of a claim on the whole cost one unit together, the stock that is hit less is
   dearer, and nobody gains by holding the parts unlike. One unit for every part is not a price
-  (`one_price_NEGATIVE`). Nobody trades in the end. Trade between people who differ, and capital that can't be
-  moved or turned back, stay **OPEN**.
+  (`one_price_NEGATIVE`). Nobody trades in the end. Trade between people who differ stays **OPEN**.
+- **What an old claim costs where nothing new can be built** (`CorePriceWhenShut.market`): where financing is shut, goods
+  can't be turned into claims. If old claims may be traded there, one costs one unit or more. It costs more where people
+  would hold more than wear leaves them, and a price above one tomorrow is part of the price today. For people alike in
+  proportion there is one price, and nobody trades in the end. At a price of one everybody wants more
+  (`one_when_shut_NEGATIVE`). A price below one needs capital that can't be turned back into goods. That stays **OPEN**.
+- **The economy forgets its first capital, and not its rule** (`CoreForgetsStart`): take two copies of one economy that
+  differ in first capital only, with people alike in proportion, one split and one path of compute. The one that starts
+  richer stays at least as rich and eats at least as much at every node, through shocks and closures (`order_kept`). In a
+  certain future with financing open both gaps go to zero (`start_forgotten`). With real risk the gaps of all dates add up
+  to at most a named number under the odds at which claims are priced (`gaps_add_up`). Under the true chances this is
+  **OPEN**. Two unlike splits keep capital apart for good, by at least a named amount (`split_remembered_NEGATIVE`). And with
+  one start there is one outcome, now also when financing may shut (`one_outcome_with_closures`).
+- **Groups that plan together** (`CoreGroupsPlan`): people alike in proportion, real risk and closures. A group may pool all it has and
+  lend, give and insure among its members. At the market's numbers no such plan puts every member ahead (`group_no_gain`). Everybody
+  together counts what saving does to output, the levy and pay. If the levy's split is `α / (α + ω)`, so that claims and wages bear the same
+  part of their income, no joint plan of saving puts everybody ahead (`all_no_gain`). At any other split one does (`all_gain_NEGATIVE`), and the
+  ballot does not find the even split, since nobody's income moves with it (`split_ballot_flat`). This is about saving only: a plan that told
+  firms how much compute to use would do better, because the levy is taken before compute is paid (`less_compute_NEGATIVE`).
+  Two people of unlike patience do gain by passing goods between them (`unlike_gain_NEGATIVE`). A group that plans its votes
+  over many dates, or that moves prices, is **OPEN**.
 - **Firms that enter, leave and fail** (`CoreFirmLives.firm_loop`): each sector has many firms, and they come
   and go. One equilibrium serves every history of firms with the same damage to the sectors, because returns to
   scale are constant and all firms that are there use one best technique. A firm fails when a shock damages it
@@ -120,6 +139,7 @@ the formula repository, and 138 of the audited declarations on main are its own,
   capital that can't be turned back, stay **OPEN**.
 - **A plan that later voters open again** (`CoreBrokenPromise.promise_broken_NEGATIVE`): people vote once on a promise about who will bear the levy. When the vote is
   carried by owners who never work, every promise that puts more than the least on claims is overturned as soon as they vote on it again.
+  A later vote changes one date and takes later returns as given.
 
 Rules that people choose, and who ends up owning, also after v2.37. Fourteen files
 read from the core with no last date. Each has its limits in its header.
@@ -221,7 +241,7 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** Main has 2,061 Lean modules and 22,377 audited results, each resting
+- **Scale.** Main has 2,064 Lean modules and 22,417 audited results, each resting
   only on the three standard axioms of mathematics. To our knowledge this is one of the
   largest machine-checked bodies of economic theory. Anyone can rebuild it from source.
 - **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always
