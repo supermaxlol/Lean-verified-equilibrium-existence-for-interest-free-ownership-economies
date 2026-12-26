@@ -2557,7 +2557,7 @@ theorem fixed_differing_return_witness :
     refine ⟨?_, fun hκ => absurd hκ one_ne_zero⟩
     rcases (show j = 0 ∨ j = 1 from by fin_cases j <;> simp) with rfl | rfl
     · simp only [ha0]; exact hK.le
-    · simp only [ha1]
+    · simp only [ha1]; exact le_rfl
   have hloans : ∀ j, LoanPlan (diffW K q) s (fun _ => diffQ) d j := by
     intro j n
     refine ⟨?_, fun hκ => absurd hκ one_ne_zero⟩
