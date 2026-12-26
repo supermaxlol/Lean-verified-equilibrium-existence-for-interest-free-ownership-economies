@@ -225,7 +225,7 @@ section Numbers
 variable {I κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J]
 
 /-- The least part of output that is left to capital. -/
-def aLow (D : VData I κ J) (lbar : ℝ) : ℝ := D.prod.α - D.thi * lbar
+def aLow (D : VData I κ J) (lbar : ℝ) : ℝ := (1 - D.topUp) * (D.prod.α - D.thi * lbar)
 /-- The least part of output that is left to labour. -/
 def wLow (D : VData I κ J) (lbar : ℝ) : ℝ := D.prod.ω - (1 - D.tlo) * lbar
 

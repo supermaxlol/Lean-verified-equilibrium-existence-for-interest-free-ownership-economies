@@ -101,9 +101,12 @@ structure NodeLinks (V : VTree Nd I κ J) (z : Plan Nd) (a : I → Nd → ℝ) (
   saving : ∀ j, 0 ≤ a j n ∧ 0 < cons V z a j n
   /-- Capital carried out is the claims carried out. -/
   carried : z n 0 = ∑ j, a j n
-  /-- Investment is paid from the rent, and builds the next nodes' capacity. -/
-  capacity : 0 ≤ iN V plain z n ∧ iN V plain z n ≤ rnN V plain z n ∧
+  /-- Investment is paid from the rent and from the part of claims' earnings that may be added to it (`topUp`, zero unless an
+  economy says otherwise). It builds the next nodes' capacity. -/
+  capacity : 0 ≤ iN V plain z n ∧ iN V plain z n ≤ rnN V plain z n + topUpN V plain z n ∧
     ∀ k, V.tr.par k = some n → cap V z k = (1 - V.dc) * cap V z n + iN V plain z n / V.bc
+  /-- Whatever is built, claims still get something out of output. -/
+  pays : 0 < (V.prod.α - z n 2 * V.lam n) * yN V plain z n + (rnN V plain z n - iN V plain z n)
   /-- Goods balance, and no term is left over. -/
   goods : ∑ j, eats V z a j n + z n 0 + iN V plain z n + V.lam n * yN V plain z n
       + V.prod.uc * min (V.prod.D (kN V plain z n)) (cap V z n)
@@ -123,9 +126,9 @@ theorem voteAt_iff [Fintype Nd] {n : Nd} : VoteAt V z a n ↔ NodeLinks V z a n 
     (∀ τ ∈ Set.Icc (V.lo n) (V.hi n), ¬ Moves V plain z a n (ySplit V plain z a n τ)) ∧
     ∀ θ ∈ Set.Icc (0 : ℝ) 1, ¬ Moves V plain z a n (yInv V plain z a n θ) :=
   ⟨fun h => ⟨⟨h.owned, h.room, h.dues, h.covers, h.compute, h.income, h.saving, h.carried,
-    h.capacity, h.goods⟩, h.votes⟩,
+    h.capacity, h.pays, h.goods⟩, h.votes⟩,
    fun ⟨h, h'⟩ => ⟨h.owned, h.room, h.dues, h.covers, h.compute, h.income, h.saving, h.carried,
-    h.capacity, h', h.goods⟩⟩
+    h.capacity, h.pays, h', h.goods⟩⟩
 
 /-- Claims brought into a node add up to its capital. -/
 theorem owned_sum (hx : ∑ j, V.x0 j = 1) (hc : ∀ n, z n 0 = ∑ j, a j n) (n : Nd) :
@@ -177,6 +180,20 @@ theorem unowned_NEGATIVE {lbar : ℝ} (b : VoteBase V.toVData lbar) {n : Nd}
   intro h
   exact hne (by linarith)
 
+/-- What may be added to the rent is never below zero, and leaves claims something at every split on the ballot. -/
+theorem topUp_mem {lbar : ℝ} (b : VoteBase V.toVData lbar) {n : Nd} (hl : V.lam n ≤ lbar) (hl0 : 0 ≤ V.lam n)
+    (hτ : z n 2 ∈ Set.Icc (V.lo n) (V.hi n)) (hY : 0 < yN V plain z n) :
+    0 ≤ topUpN V plain z n ∧ topUpN V plain z n < (V.prod.α - z n 2 * V.lam n) * yN V plain z n := by
+  have h1 := mul_le_mul_of_nonneg_left hl (b.tlo_nonneg.trans b.tlo_le)
+  have h2 := mul_le_mul_of_nonneg_right (V.wide hτ).2 hl0
+  have h3 : 0 < V.prod.α - V.thi * V.lam n := by linarith [b.cap_ok]
+  refine ⟨mul_nonneg V.topUp_ok.1 (mul_nonneg h3.le hY.le), ?_⟩
+  unfold topUpN
+  rw [← mul_assoc]
+  refine mul_lt_mul_of_pos_right ?_ hY
+  have h4 := mul_lt_mul_of_pos_right V.topUp_ok.2 h3
+  linarith
+
 /-- **The links at every node of any tree (PROVED).** Take the conditions on
 technology and households, levies up to `lbar`, plans that keep the accounts,
 capital and capacity above zero, and at each node with a next date a floor of
@@ -196,17 +213,18 @@ theorem node_links {lbar : ℝ} (b : VoteBase V.toVData lbar) (hl0 : ∀ n, 0 �
     mul_le_mul (by linarith [(V.wide hτ).1]) (hl n) (hl0 n) (by linarith [b.tlo_le, b.thi_le_one])
   have hrn : 0 ≤ rnN V plain z n := b.mreg.rn_nonneg (hC n) (hK n)
   have hb0 : 0 ≤ baseN V z n := mul_nonneg b.bc_pos.le (le_max_left _ _)
-  have hi : 0 ≤ iN V plain z n ∧ iN V plain z n ≤ rnN V plain z n := by
+  obtain ⟨hu0, hu1⟩ := topUp_mem b (hl n) (hl0 n) hτ hY
+  have hi : 0 ≤ iN V plain z n ∧ iN V plain z n ≤ rnN V plain z n + topUpN V plain z n := by
     by_cases hn : CompleteLoopVoteTree.Inner V n
     · have e : iN V plain z n = baseN V z n + z n 3 * (topN V plain z n - baseN V z n) :=
         ite_eq_left hn
       have h3 := hf n hn
-      have h4 : topN V plain z n ≤ rnN V plain z n := min_le_left _ _
+      have h4 : topN V plain z n ≤ rnN V plain z n + topUpN V plain z n := min_le_left _ _
       have h5 := mul_nonneg hθ.1 (sub_nonneg.2 h3)
       have h6 := mul_le_mul_of_nonneg_right hθ.2 (sub_nonneg.2 h3)
       rw [e]; constructor <;> linarith
     · have e : iN V plain z n = 0 := ite_eq_right hn
-      rw [e]; exact ⟨le_rfl, hrn⟩
+      rw [e]; exact ⟨le_rfl, add_nonneg hrn hu0⟩
   have hx : ∑ j, xN V plain z a n j = 1 := by
     unfold xN; rw [← sum_div, ho, div_self (hK n).ne']
   have hx0 : ∀ j, 0 ≤ xN V plain z a n j := fun j => by
@@ -221,7 +239,7 @@ theorem node_links {lbar : ℝ} (b : VoteBase V.toVData lbar) (hl0 : ∀ n, 0 �
   refine ⟨⟨hK n, ho⟩, hC n, ⟨fun j => ?_, ?_, fun j => net_income (hK n) j⟩,
     ⟨by linarith [b.cap_ok], mul_pos (by linarith [b.wage_ok]) hY⟩,
     ⟨hrn, b.mreg.rn_pos_iff (hC n) (hK n)⟩, ?_, fun j => ⟨(h.limits j n).1, h.pos j n⟩,
-    h.clear n, ⟨hi.1, hi.2, fun k hk => ?_⟩, ?_⟩
+    h.clear n, ⟨hi.1, hi.2, fun k hk => ?_⟩, by linarith, ?_⟩
   · exact add_nonneg (mul_nonneg (hx0 j) (mul_nonneg (b.tlo_nonneg.trans (V.wide hτ).1) hL))
       (mul_nonneg ((mul_nonneg V.keep.lq_pos.le (b.ℓ_nonneg j)).trans (V.keep.lab_low j n))
         (mul_nonneg (sub_nonneg.2 ((V.wide hτ).2.trans b.thi_le_one)) hL))
@@ -269,7 +287,7 @@ theorem band_links {lbar M ch MM : ℝ} {ψ : Nd → ℝ} (h : VHypT V lbar M ch
           show w m 1 = z m 1
           rw [hw]; simp only [ite_eq_left this]
       have ho : capOut V (hold ψ M) z' n = capOut V (hold ψ M) z n := by
-        unfold capOut iN spN topN rnN baseN
+        unfold capOut iN spN topN topUpN yN rnN baseN
         rw [hc, hkn]
         rfl
       have ho' : capOut V (hold ψ M) z n = capOut V plain z n := by unfold capOut; rw [ei]

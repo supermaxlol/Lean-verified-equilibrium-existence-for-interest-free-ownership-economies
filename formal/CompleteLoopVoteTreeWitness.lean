@@ -160,7 +160,7 @@ theorem capacity_falls {Nd : Type*} [Fintype Nd] {V : VTree Nd (Fin 2) (Fin 1) (
       = rentC scarceP (capTot scarceP) 64 := by unfold rnN; rw [e1, e2]; rfl
   obtain ⟨-, h4, h5⟩ := hv.capacity
   rw [h5 k hk, e3, e1, h1]
-  rw [e3] at h4
+  rw [topUpN_zero _ _ _ rfl, add_zero, e3] at h4
   refine ⟨rfl, h1 ▸ h2, ?_⟩
   show (1 - (1 / 5 : ℝ)) * (1 / 4) + _ / 100 < 1 / 4
   linarith

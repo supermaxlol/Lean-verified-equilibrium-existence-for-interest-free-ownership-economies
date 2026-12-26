@@ -99,6 +99,10 @@ structure VData (I κ J : Type*) [Fintype I] [DecidableEq I] [Fintype κ] [Finty
   tlo : ℝ
   thi : ℝ
   rule : VotingRulesOnMenu.VotingRule I
+  /-- The part of what claims earn, after the most levy the ballot can put on them, that may pay for compute on top of the
+  compute rent. It is zero unless an economy says otherwise. -/
+  topUp : ℝ := 0
+  topUp_ok : 0 ≤ topUp ∧ topUp < 1 := by exact ⟨le_rfl, one_pos⟩
 
 /-- **What may differ by node.** `lab` is labour by household and node, `lo` and `hi` the
 ballot's limits on the split at a node, and `rl` the voting rule there. The numbers of
@@ -204,10 +208,15 @@ noncomputable def yN (n : Nd) : ℝ := V.prod.Y (cap V z n) (kN V ρ z n)
 noncomputable def rnN (n : Nd) : ℝ := V.prod.rn (cap V z n) (kN V ρ z n)
 /-- The first call on the rent: what keeps capacity at the floor. -/
 noncomputable def baseN (n : Nd) : ℝ := V.bc * max 0 (V.cl n - (1 - V.dc) * cap V z n)
-/-- The most useful investment: at most the rent, and never beyond the demand
+/-- What claims may add to the rent to pay for compute. It counts the most levy the ballot can put on claims, so the vote on
+the split doesn't move it. -/
+noncomputable def topUpN (n : Nd) : ℝ := V.topUp * ((V.prod.α - V.thi * V.lam n) * yN V ρ z n)
+/-- With no room nothing is added to the rent. -/
+theorem topUpN_zero (h0 : V.topUp = 0) (n : Nd) : topUpN V ρ z n = 0 := by unfold topUpN; rw [h0, zero_mul]
+/-- The most useful investment: at most the rent and the room above it, and never beyond the demand
 of the next nodes, which all have the same capital. -/
 noncomputable def topN (n : Nd) : ℝ :=
-  min (rnN V ρ z n) (V.bc * max 0 (V.prod.D (ρ n (z n 0)) - (1 - V.dc) * cap V z n))
+  min (rnN V ρ z n + topUpN V ρ z n) (V.bc * max 0 (V.prod.D (ρ n (z n 0)) - (1 - V.dc) * cap V z n))
 open Classical in
 /-- Investment at a node when the voted share is `θ`. Nothing is invested at
 a last date. -/
@@ -485,6 +494,24 @@ theorem rnN_bounds (n : Nd) : 0 ≤ rnN V (hold ψ M) z n ∧
     rnN V (hold ψ M) z n ≤ V.prod.γ * yN V (hold ψ M) z n :=
   ⟨h.mreg.rn_nonneg (cap_pos h hz n) (kN_pos h z n), rn_le h.mreg (cap_pos h hz n) (kN_pos h z n)⟩
 
+omit [Fintype Nd] in
+theorem topUpN_nonneg (n : Nd) : 0 ≤ topUpN V (hold ψ M) z n := by
+  have h1 := mul_le_mul_of_nonneg_left (h.lam_le n) (h.tlo_nonneg.trans h.tlo_le)
+  exact mul_nonneg V.topUp_ok.1 (mul_nonneg (by linarith [h.cap_ok]) (yN_pos h hz n).le)
+
+omit [Fintype Nd] in
+/-- The part of what claims earn that stays theirs, whatever is built and whatever the split. -/
+theorem topUp_le (n : Nd) : (1 - V.topUp) * (V.prod.α - V.thi * lbar) * yN V (hold ψ M) z n
+    ≤ (V.prod.α - z n 2 * V.lam n) * yN V (hold ψ M) z n - topUpN V (hold ψ M) z n := by
+  have h1 := mul_le_mul_of_nonneg_left (h.lam_le n) (h.tlo_nonneg.trans h.tlo_le)
+  have h2 := mul_le_mul_of_nonneg_right ((hz n).2.2.1.2.trans (V.keep.hi_le n)) (h.lam_nonneg n)
+  have h3 := mul_le_mul_of_nonneg_left (show V.prod.α - V.thi * lbar ≤ V.prod.α - V.thi * V.lam n by linarith)
+    (sub_nonneg.2 V.topUp_ok.2.le)
+  have h4 := mul_le_mul_of_nonneg_right (show (1 - V.topUp) * (V.prod.α - V.thi * lbar)
+      ≤ V.prod.α - z n 2 * V.lam n - V.topUp * (V.prod.α - V.thi * V.lam n) by linarith) (yN_pos h hz n).le
+  unfold topUpN
+  linarith
+
 omit hz [Fintype Nd] in
 theorem baseN_nonneg (z : Plan Nd) (n : Nd) : 0 ≤ baseN V z n :=
   mul_nonneg h.bc_pos.le (le_max_left _ _)
@@ -501,18 +528,18 @@ theorem base_le_rent (n : Nd) : baseN V z n ≤ rnN V (hold ψ M) z n := by
 
 omit [Fintype Nd] in
 theorem base_le_top (n : Nd) : baseN V z n ≤ topN V (hold ψ M) z n := by
-  refine le_min (base_le_rent h hz n) (mul_le_mul_of_nonneg_left ?_ h.bc_pos.le)
+  refine le_min ((base_le_rent h hz n).trans (le_add_of_nonneg_right (topUpN_nonneg h hz n))) (mul_le_mul_of_nonneg_left ?_ h.bc_pos.le)
   exact max_le_max le_rfl (sub_le_sub_right
     ((h.cl_demand n).trans (h.mreg.D_mono (h.ψ_pos n) (hold_mem h n _).1)) _)
 
 omit [Fintype Nd] in
 theorem spN_bounds (n : Nd) {θ : ℝ} (hθ : θ ∈ Set.Icc (0 : ℝ) 1) :
-    0 ≤ spN V (hold ψ M) z n θ ∧ spN V (hold ψ M) z n θ ≤ rnN V (hold ψ M) z n ∧
+    0 ≤ spN V (hold ψ M) z n θ ∧ spN V (hold ψ M) z n θ ≤ rnN V (hold ψ M) z n + topUpN V (hold ψ M) z n ∧
       (Inner V n → baseN V z n ≤ spN V (hold ψ M) z n θ ∧
         spN V (hold ψ M) z n θ ≤ topN V (hold ψ M) z n) := by
   have h1 := base_le_top h hz n
   have h2 := baseN_nonneg h z n
-  have h3 : topN V (hold ψ M) z n ≤ rnN V (hold ψ M) z n := min_le_left _ _
+  have h3 : topN V (hold ψ M) z n ≤ rnN V (hold ψ M) z n + topUpN V (hold ψ M) z n := min_le_left _ _
   have h4 := mul_nonneg hθ.1 (sub_nonneg.mpr h1)
   have h5 := mul_le_mul_of_nonneg_right hθ.2 (sub_nonneg.mpr h1)
   by_cases hi : Inner V n
@@ -523,7 +550,21 @@ theorem spN_bounds (n : Nd) {θ : ℝ} (hθ : θ ∈ Set.Icc (0 : ℝ) 1) :
     exact ⟨by linarith, by linarith, fun _ => ⟨by linarith, by linarith⟩⟩
   · have e : spN V (hold ψ M) z n θ = 0 := by unfold spN; exact ite_eq_right hi
     rw [e]
-    exact ⟨le_rfl, (rnN_bounds h hz n).1, fun hh => absurd hh hi⟩
+    exact ⟨le_rfl, add_nonneg (rnN_bounds h hz n).1 (topUpN_nonneg h hz n), fun hh => absurd hh hi⟩
+
+omit [Fintype Nd] in
+/-- **Claims always pay something out of output**, at any investment on the ballot. -/
+theorem pay_low (n : Nd) {θ : ℝ} (hθ : θ ∈ Set.Icc (0 : ℝ) 1) :
+    (1 - V.topUp) * (V.prod.α - V.thi * lbar) * yN V (hold ψ M) z n
+      ≤ (V.prod.α - z n 2 * V.lam n) * yN V (hold ψ M) z n + (rnN V (hold ψ M) z n - spN V (hold ψ M) z n θ) := by
+  have h1 := topUp_le h hz n
+  have h2 := (spN_bounds h hz n hθ).2.1
+  linarith
+
+omit [Fintype Nd] in
+theorem pay_pos (n : Nd) {θ : ℝ} (hθ : θ ∈ Set.Icc (0 : ℝ) 1) :
+    0 < (V.prod.α - z n 2 * V.lam n) * yN V (hold ψ M) z n + (rnN V (hold ψ M) z n - spN V (hold ψ M) z n θ) :=
+  (mul_pos (mul_pos (sub_pos.2 V.topUp_ok.2) (sub_pos.2 h.cap_ok)) (yN_pos h hz n)).trans_le (pay_low h hz n hθ)
 
 omit [Fintype Nd] in
 /-- Capacity carried out stays in its range. -/
@@ -627,8 +668,7 @@ theorem yN_le_top {z : Plan Nd} (hz : z ∈ ZBox V MM ch) (n : Nd) :
 omit [Fintype Nd] in
 theorem capI_nonneg {z : Plan Nd} (hz : z ∈ ZBox V MM ch) (n : Nd) :
     0 ≤ capI V (hold ψ M) z n := by
-  have h1 := mul_pos (split_pos h hz n).2.2.1 (yN_pos h hz n)
-  have h2 := (spN_bounds h hz n (hz n).2.2.2).2.1
+  have h1 := pay_pos h hz n (hz n).2.2.2
   have h3 := mul_nonneg (sub_nonneg.mpr h.reg.δ_le_one) (kN_pos h z n).le
   unfold capI iN
   linarith
@@ -1070,6 +1110,10 @@ theorem rnN_cont (n : Nd) : ContinuousOn (fun z => rnN V (hold ψ M) z n) (ZBox 
   (rn_cont h.mreg).comp ((cap_cont n).prodMk (kN_cont n)) fun z hz =>
     ⟨cap_pos h hz n, kN_pos h z n⟩
 
+omit [Fintype Nd] in
+theorem topUpN_cont (n : Nd) : ContinuousOn (fun z => topUpN V (hold ψ M) z n) (ZBox V MM ch) :=
+  continuousOn_const.mul (continuousOn_const.mul (yN_cont h n))
+
 omit h [Fintype Nd] in
 theorem baseN_cont (n : Nd) {S : Set (Plan Nd)} : ContinuousOn (fun z => baseN V z n) S :=
   continuousOn_const.mul (continuousOn_const.sup
@@ -1077,7 +1121,7 @@ theorem baseN_cont (n : Nd) {S : Set (Plan Nd)} : ContinuousOn (fun z => baseN V
 
 omit [Fintype Nd] in
 theorem topN_cont (n : Nd) : ContinuousOn (fun z => topN V (hold ψ M) z n) (ZBox V MM ch) :=
-  (rnN_cont h n).inf (continuousOn_const.mul (continuousOn_const.sup
+  ((rnN_cont h n).add (topUpN_cont h n)).inf (continuousOn_const.mul (continuousOn_const.sup
     ((h.mreg.D_cont.comp (hold_cont n 0) fun _ _ => hold_pos h n _).sub
       (continuousOn_const.mul (cap_cont n)))))
 
@@ -1402,8 +1446,7 @@ theorem mix_floor [Nonempty I] (h : VHypT V lbar M ch ψ) (j : I) :
     have hr : 1 - V.P.δ ≤ (nums (mix V ε h0 h1) (hold ψ M) z).1 n := by
       show _ ≤ capI V (hold ψ M) z n / kN V (hold ψ M) z n
       rw [le_div_iff₀ hK]
-      have h2 := mul_pos (split_pos h hz n).2.2.1 (yN_pos h hz n)
-      have h3 := (spN_bounds h hz n (hz n).2.2.2).2.1
+      have h2 := pay_pos h hz n (hz n).2.2.2
       unfold capI iN
       linarith
     have hy : V.lq * V.ℓ j / 2 * ((V.prod.ω - (1 - V.tlo) * lbar) * V.prod.Y (cFl V n) (kFl V ψ n))
@@ -1593,7 +1636,7 @@ theorem kN_plain : kN V (hold ψ M) z = kN V plain z := by
 
 omit [Fintype Nd] in
 theorem topN_plain {n : Nd} (hi : Inner V n) : topN V (hold ψ M) z n = topN V plain z n := by
-  unfold topN rnN; rw [kN_plain hr, hold_id hr hi]; rfl
+  unfold topN topUpN yN rnN; rw [kN_plain hr, hold_id hr hi]; rfl
 
 omit [Fintype Nd] in
 theorem spN_plain : spN V (hold ψ M) z = spN V plain z := by
@@ -1691,6 +1734,7 @@ end CompleteLoopVoteTree
 #print axioms CompleteLoopVoteTree.base_le_rent
 #print axioms CompleteLoopVoteTree.base_le_top
 #print axioms CompleteLoopVoteTree.spN_bounds
+#print axioms CompleteLoopVoteTree.pay_low
 #print axioms CompleteLoopVoteTree.capOut_mem
 #print axioms CompleteLoopVoteTree.capTh_dem
 #print axioms CompleteLoopVoteTree.top_pos

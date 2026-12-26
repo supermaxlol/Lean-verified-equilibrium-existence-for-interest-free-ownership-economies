@@ -219,10 +219,7 @@ include hz
 omit B in
 /-- Capital's income at a node: what claims pay beside the worth of old capital. -/
 theorem flow_pos (n : Nd) : 0 < (V.prod.α - z n 2 * V.lam n) * yN V (hold ψ M) z n
-    + (rnN V (hold ψ M) z n - iN V (hold ψ M) z n) := by
-  have h1 := mul_pos (split_pos h hz n).2.2.1 (yN_pos h hz n)
-  have h2 := (spN_bounds h hz n (hz n).2.2.2).2.1
-  unfold iN; linarith
+    + (rnN V (hold ψ M) z n - iN V (hold ψ M) z n) := pay_pos h hz n (hz n).2.2.2
 
 theorem payN_pos (v : Nd → ℝ) (n : Nd) : 0 < payN V (hold ψ M) (holdV bl bh) z v n :=
   add_pos_of_pos_of_nonneg (flow_pos h hz n) (oldN_mem h B z v n).1
@@ -847,11 +844,11 @@ theorem heldM_exists_workers (h : VHypT V lbar M ch ψ) (B : VBand bl bh vb vt) 
 /-- **One low bound on returns (PROVED).** Claims pay at least capital's income, and they are worth at most the top of the band. -/
 theorem numsM_low (h : VHypT V lbar M ch ψ) (B : VBand bl bh vb vt) :
     ∃ rl, 0 < rl ∧ ∀ z ∈ ZBox V MM ch, ∀ v n, rl ≤ (numsM V (hold ψ M) (holdV bl bh) z v).1 n := by
-  have ha : 0 < V.prod.α - V.thi * lbar := by linarith [h.cap_ok]
+  have ha : 0 < (1 - V.topUp) * (V.prod.α - V.thi * lbar) := mul_pos (sub_pos.2 V.topUp_ok.2) (sub_pos.2 h.cap_ok)
   have hvt : 0 < max vt V.P.K0 := h.reg.K0_pos.trans_le (le_max_right _ _)
   have hY : ∀ n, 0 < V.prod.Y (cFl V n) (kFl V ψ n) := fun n => h.mreg.Y_pos (cFl_pos h n) (kFl_pos h n)
   obtain ⟨y, hy, hyn⟩ := exists_pos_le (fun n => V.prod.Y (cFl V n) (kFl V ψ n)) hY
-  refine ⟨(V.prod.α - V.thi * lbar) * y / max vt V.P.K0, by positivity, fun z hz v n => ?_⟩
+  refine ⟨(1 - V.topUp) * (V.prod.α - V.thi * lbar) * y / max vt V.P.K0, by positivity, fun z hz v n => ?_⟩
   have h1 : vIn V (holdV bl bh) v n ≤ max vt V.P.K0 := by
     unfold vIn
     rcases V.tr.par n with _ | m
@@ -859,9 +856,9 @@ theorem numsM_low (h : VHypT V lbar M ch ψ) (B : VBand bl bh vb vt) :
     · exact (holdV_low B m _).2.trans (le_max_left _ _)
   have h2 : y ≤ yN V (hold ψ M) z n := (hyn n).trans
     (h.mreg.Y_mono (cFl_pos h n) (cap_mem h hz n).1 (kFl_pos h n) (kN_mem h z n).1)
-  have h3 : (V.prod.α - V.thi * lbar) * y ≤ payN V (hold ψ M) (holdV bl bh) z v n := by
-    have g1 := mul_le_mul (split_pos h hz n).1 h2 hy.le (split_pos h hz n).2.2.1.le
-    have g2 := (spN_bounds h hz n (hz n).2.2.2).2.1
+  have h3 : (1 - V.topUp) * (V.prod.α - V.thi * lbar) * y ≤ payN V (hold ψ M) (holdV bl bh) z v n := by
+    have g1 := mul_le_mul_of_nonneg_left h2 ha.le
+    have g2 := pay_low h hz n (hz n).2.2.2
     have g3 := (oldN_mem h B z v n).1
     unfold payN iN
     linarith

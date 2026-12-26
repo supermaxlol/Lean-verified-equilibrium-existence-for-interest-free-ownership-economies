@@ -303,9 +303,12 @@ structure VoteAt [Fintype Nd] (V : VTree Nd I κ J) (z : Plan Nd) (a : I → Nd 
   saving : ∀ j, 0 ≤ a j n ∧ 0 < cons V z a j n
   /-- Ownership passes on: capital carried out is the claims carried out. -/
   carried : z n 0 = ∑ j, a j n
-  /-- Investment is paid from the rent, and builds the next nodes' capacity. -/
-  capacity : 0 ≤ iN V plain z n ∧ iN V plain z n ≤ rnN V plain z n ∧
+  /-- Investment is paid from the rent and from the part of claims' earnings that may be added to it (`topUp`, zero unless an
+  economy says otherwise). It builds the next nodes' capacity. -/
+  capacity : 0 ≤ iN V plain z n ∧ iN V plain z n ≤ rnN V plain z n + topUpN V plain z n ∧
     ∀ k, V.tr.par k = some n → cap V z k = (1 - V.dc) * cap V z n + iN V plain z n / V.bc
+  /-- Whatever is built, claims still get something out of output. -/
+  pays : 0 < (V.prod.α - z n 2 * V.lam n) * yN V plain z n + (rnN V plain z n - iN V plain z n)
   /-- Governance: at this node no decisive coalition gains from another split
   or another investment share. -/
   votes : (∀ τ ∈ Set.Icc (V.lo n) (V.hi n), ¬ Moves V plain z a n (ySplit V plain z a n τ)) ∧
@@ -366,7 +369,7 @@ theorem in_box (hv : VoteEq V (hold ψ M) z a) : ∃ MM, z ∈ ZBox V MM ch := b
           show w m 1 = z m 1
           rw [hw]; simp only [ite_eq_left this]
       have ho : capOut V (hold ψ M) z' n = capOut V (hold ψ M) z n := by
-        unfold capOut iN spN topN rnN baseN
+        unfold capOut iN spN topN topUpN yN rnN baseN
         rw [hc, hk]
         rfl
       rw [hv.build n, ← ho]
@@ -400,7 +403,8 @@ theorem vote_at {V : VTree Nd I κ J} (h : VHypT V lbar M ch ψ) {z : Plan Nd} {
   have hsp := spN_bounds h hz n (hz n).2.2.2
   rw [es] at hsp
   have hrn : rnN V (hold ψ M) z n = rnN V plain z n := by unfold rnN; rw [ek]
-  rw [hrn] at hsp
+  have hro : topUpN V (hold ψ M) z n = topUpN V plain z n := by unfold topUpN yN; rw [ek]
+  rw [hrn, hro] at hsp
   have hx : ∑ j, xN V plain z a n j = 1 := by
     unfold xN; rw [← sum_div, hin, div_self hK.ne']
   have hx0 : ∀ j, 0 ≤ xN V plain z a n j := fun j => by
@@ -416,7 +420,7 @@ theorem vote_at {V : VTree Nd I κ J} (h : VHypT V lbar M ch ψ) {z : Plan Nd} {
   refine ⟨⟨hK, hin⟩, hC, ⟨fun j => ?_, ?_, fun j => net_income hK j⟩, ⟨hα, mul_pos hω hY⟩,
     ⟨h.mreg.rn_nonneg hC hK, h.mreg.rn_pos_iff hC hK⟩, ?_,
     fun j => ⟨((hv.best j).1 n).1, (hv.best j).2.1 n⟩, hv.clear n,
-    ⟨hsp.1, hsp.2.1, fun k hk => ?_⟩, ⟨hv.split_unbeaten n, hv.invest_unbeaten n⟩,
+    ⟨hsp.1, hsp.2.1, fun k hk => ?_⟩, ?_, ⟨hv.split_unbeaten n, hv.invest_unbeaten n⟩,
     goods_vote h.x0_sum h.ℓ_sum h.mreg h.work_sum hv n hK hC⟩
   · exact add_nonneg (mul_nonneg (hx0 j) (mul_nonneg ((h.tlo_nonneg.trans (V.keep.lo_ge n)).trans hτ.1) hL))
       (mul_nonneg (lab_nonneg h j n)
@@ -429,6 +433,9 @@ theorem vote_at {V : VTree Nd I κ J} (h : VHypT V lbar M ch ψ) {z : Plan Nd} {
     rw [e1, hv.build n]
     unfold capOut
     exact ite_eq_left ⟨k, hk⟩
+  · have h1 := pay_pos h hz n (hz n).2.2.2
+    rw [es, hrn, show yN V (hold ψ M) z n = yN V plain z n by unfold yN; rw [ek]] at h1
+    exact h1
 
 /-- **The milestone chain at every node, with the votes in it (PARTIAL).**
 Take any vote equilibrium on a finite tree of shocks whose capital stays in

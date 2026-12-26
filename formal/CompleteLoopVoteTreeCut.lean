@@ -648,7 +648,7 @@ theorem baseN_loc : baseN (W.full c) z' (emb T n) = baseN (W.cut T c) z n := by
   unfold baseN; rw [cap_loc hA]; rfl
 
 theorem topN_loc : topN (W.full c) (hold (fun _ => m0) M) z' (emb T n) = topN (W.cut T c) plain z n := by
-  unfold topN; rw [rnN_loc hA, cap_loc hA, hA.here 0, hold_in hA.band]; rfl
+  unfold topN topUpN; rw [rnN_loc hA, yN_loc hA, cap_loc hA, hA.here 0, hold_in hA.band]; rfl
 
 omit hA in
 theorem inner_full [Nonempty S] (k : IHist S) : Inner (W.full c) k :=
@@ -724,7 +724,8 @@ theorem build_ge (h : VHypT V lbar M ch ψ) (hv : VoteEq V plain z a)
           ≤ V.bc * max 0 (V.prod.D (plain n (z n 0)) - (1 - V.dc) * cap V z n) :=
         mul_le_mul_of_nonneg_left (max_le_max le_rfl (sub_le_sub_right
           ((h.cl_demand n).trans (h.mreg.D_mono (h.ψ_pos n) (hr n hi).1)) _)) hb.le
-      have htop : baseN V z n ≤ topN V plain z n := le_min hrent hdem
+      have htop : baseN V z n ≤ topN V plain z n := le_min (hrent.trans (le_add_of_nonneg_right (mul_nonneg V.topUp_ok.1 (mul_nonneg (by
+        linarith [h.cap_ok, mul_le_mul_of_nonneg_left (h.lam_le n) (h.tlo_nonneg.trans h.tlo_le)]) (h.mreg.Y_pos hcp hKp).le)))) hdem
       have hθ := hv.share_mem n
       have hi' : iN V plain z n
           = baseN V z n + z n 3 * (topN V plain z n - baseN V z n) := by

@@ -197,8 +197,7 @@ theorem return_ge (h : VHypT V lbar M ch ψ) {z : Plan Nd} {a : I → Nd → ℝ
   have hK := kN_pos h z k
   show _ ≤ capI V (hold ψ M) z k / kN V (hold ψ M) z k
   rw [le_div_iff₀ hK]
-  have h2 := mul_pos (split_pos h hz k).2.2.1 (yN_pos h hz k)
-  have h3 := (spN_bounds h hz k (hz k).2.2.2).2.1
+  have h2 := pay_pos h hz k (hz k).2.2.2
   unfold CompleteLoopVoteTree.capI iN
   linarith
 

@@ -1430,9 +1430,12 @@ structure JoinBooks (V : VTree (IHist S) I κ J) (A : I → IHist S → Prop) (z
     owes V z a n j = 0 ∧ (V.rl n).weights (xN V plain z a n) j = 0
   /-- Capital carried out is the claims carried out. -/
   carried : z n 0 = ∑ j, a j n
-  /-- Investment is paid from the rent, and builds the next nodes' capacity. -/
-  capacity : 0 ≤ iN V plain z n ∧ iN V plain z n ≤ rnN V plain z n ∧
+  /-- Investment is paid from the rent and from the part of claims' earnings that may be added to it (`topUp`, zero unless an
+  economy says otherwise). It builds the next nodes' capacity. -/
+  capacity : 0 ≤ iN V plain z n ∧ iN V plain z n ≤ rnN V plain z n + topUpN V plain z n ∧
     ∀ k, V.tr.par k = some n → cap V z k = (1 - V.dc) * cap V z n + iN V plain z n / V.bc
+  /-- Whatever is built, claims still get something out of output. -/
+  pays : 0 < (V.prod.α - z n 2 * V.lam n) * yN V plain z n + (rnN V plain z n - iN V plain z n)
   /-- Goods balance, and no term is left over. -/
   goods : ∑ j, eats V z a j n + z n 0 + iN V plain z n + V.lam n * yN V plain z n
       + V.prod.uc * min (V.prod.D (kN V plain z n)) (cap V z n)
@@ -1463,11 +1466,12 @@ theorem join_books {W0 : VInf S I κ J} (P : Joins W0 A lab) (b : VoteBase W0.to
     mul_le_mul (by linarith [hτ.1]) hl hl0 (by linarith [b.tlo_le, b.thi_le_one])
   have hrn : 0 ≤ rnN V plain z n := b.mreg.rn_nonneg hC' hK'
   have hb0 : 0 ≤ baseN V z n := mul_nonneg b.bc_pos.le (le_max_left _ _)
-  have hi : 0 ≤ iN V plain z n ∧ iN V plain z n ≤ rnN V plain z n := by
+  obtain ⟨hu0, hu1⟩ := CompleteLoopVoteNode.topUp_mem (V := V) (z := z) b hl hl0 (hA.split_mem n) hY
+  have hi : 0 ≤ iN V plain z n ∧ iN V plain z n ≤ rnN V plain z n + topUpN V plain z n := by
     have e : iN V plain z n = baseN V z n + z n 3 * (topN V plain z n - baseN V z n) :=
       ite_eq_left (hin n)
     have h3 : baseN V z n ≤ topN V plain z n := hf n
-    have h4 : topN V plain z n ≤ rnN V plain z n := min_le_left _ _
+    have h4 : topN V plain z n ≤ rnN V plain z n + topUpN V plain z n := min_le_left _ _
     have h5 := mul_nonneg hθ.1 (sub_nonneg.2 h3)
     have h6 := mul_le_mul_of_nonneg_right hθ.2 (sub_nonneg.2 h3)
     rw [e]; constructor <;> linarith
