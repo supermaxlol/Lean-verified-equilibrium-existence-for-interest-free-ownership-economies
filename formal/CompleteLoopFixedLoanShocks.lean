@@ -1607,6 +1607,19 @@ theorem inv_weighted_eq {j : I} {n : IHist S} {θ : ℝ} {N : ℕ}
           ipar_ich n t), zero_add]
     rw [hchild]
 
+/-- **The finite sum is zero at the share in force (PROVED).** The
+boundary in `inv_weighted_nonpos_of_finite` and
+`inv_weighted_pos_NEGATIVE` is attained: at `θ = z n 3` investment does
+not move, capacity carried out does not move, and `invWeighted` is
+zero. -/
+theorem invWeighted_self (j : I) (n : IHist S) :
+    invWeighted (W := W) (c := c) (q := q) (z := z) (a := a) (d := d)
+        j n (z n 3) = 0 := by
+  unfold invWeighted iN
+  rw [sub_self, mul_zero, zero_add]
+  refine Finset.sum_eq_zero fun t _ => ?_
+  rw [sub_self, mul_zero]
+
 /-- **A nonpositive finite sum blocks a two-sided investment ballot
 (PROVED).** If `invWeighted j n θ ≤ 0` then the weighted condition of
 `no_gainX_of_weighted_nonpos` holds for that ballot, by
@@ -1642,7 +1655,7 @@ theorem inv_weighted_pos_NEGATIVE {j : I} {n : IHist S} {θ : ℝ}
       dsum N (fun m => muX W c q z a d j m
         * (yInv (W.full c) plain z a n θ j m - W.y c z j m)) ≤ ε := by
   intro hw
-  obtain ⟨N, h1, h2⟩ := ((hw _ (half_pos hfin)).and_eventually
+  obtain ⟨N, h1, h2⟩ := ((hw _ (half_pos hfin)).and
     (eventually_ge_atTop (n.1 + 2))).exists
   rw [inv_weighted_eq (by omega : n.1 + 1 < N)] at h1
   linarith
@@ -4729,6 +4742,7 @@ end Repeated
 #print axioms CompleteLoopFixedLoanShocks.inv_below_NEGATIVE
 #print axioms CompleteLoopFixedLoanShocks.trade_supports_moving_of_pointwise_blocker_set
 #print axioms CompleteLoopFixedLoanShocks.inv_weighted_eq
+#print axioms CompleteLoopFixedLoanShocks.invWeighted_self
 #print axioms CompleteLoopFixedLoanShocks.inv_weighted_nonpos_of_finite
 #print axioms CompleteLoopFixedLoanShocks.inv_weighted_pos_NEGATIVE
 #print axioms CompleteLoopFixedLoanShocks.trade_supports_moving_of_inv_finite_blocker_set
