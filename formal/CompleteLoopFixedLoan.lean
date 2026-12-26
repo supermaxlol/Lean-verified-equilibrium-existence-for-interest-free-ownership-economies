@@ -48,7 +48,7 @@ do in the core, and what it would cost. It must be kept apart from a loan in cla
 ## NEGATIVE
 
 - `default_NEGATIVE`: drop only that loans are safe. A household that owes all it may can come to a shock at which
-  it can't pay, whatever it plans.
+  it can't pay, whatever it plans. `default_example` has numbers.
 - `differ_NEGATIVE`: with returns that differ between two shocks, no fixed payment is a loan in claims.
 - `stakes_differ_NEGATIVE`: with a loan in claims a change in the return reaches lender and debtor. With a fixed
   loan it reaches only who holds the claims. So a household can gain from a ballot with one loan and lose from the
@@ -61,6 +61,9 @@ do in the core, and what it would cost. It must be kept apart from a loan in cla
 - Existence with fixed loans and with ballots that matter is **OPEN**, also without shocks.
 - In `priced_core` nobody may owe. When some may owe and value a safe unit less than others, there would be trade.
   That is the open case above.
+- The interest can be below zero. That a price `q` is at most one is not shown in `priced_core`, `alike_no_loans` or
+  `fixed_small_loop`. In `fixed_witness` it is `24/25`.
+- In `fixed_witness` the votes hold because no ballot moves anything.
 - Loans that can be missed, with a price that foresees it, are not here.
 - The limits are given. The band is asked of the equilibrium, as in `CompleteLoopBorrowZero`.
 - Not claimed: that a fixed interest is allowed or good, or that it is better or worse than sharing.
@@ -1026,7 +1029,8 @@ open CompleteLoopVoteMarket (fixedL)
 `CompleteLoopLoansUsed.loans_witness`, with no shocks. The interest is `1/24`, about 4% a year. At every
 date the worker borrows `6/25` of a year's wages and has a quarter of those wages to pay a year
 later. It may borrow up to a quarter. This is a vote equilibrium with no last date, with votes by
-claims. -/
+claims. The votes hold because no ballot moves anything here: the split of the levy is fixed and
+there is compute to spare (`quiet_votes`). -/
 theorem fixed_witness : ∃ (K c w : ℝ) (z : Plan (IHist Unit)) (a d : Fin 2 → IHist Unit → ℝ), 0 < K ∧
     0 < w ∧ VoteBase (lateW K c).toVData (1 / 50) ∧ InfOK (lateW K c) (1 / 50) 0 ∧
     VoteEqX (lateW K c) (fun _ _ => w / 4) c (fun _ => 24 / 25) z a d ∧
@@ -1171,6 +1175,47 @@ theorem default_NEGATIVE {E : TreeEcon (IHist S) I} (htr : E.tr = itree S) {r q 
   intro h
   linarith
 
+/-- **An example of it (PROVED).** Two shocks and an interest of `1/24`. A household without claims borrows one
+unit at the first date, all that it may. In the good year its pay is 2, and it can pay the `25/24` due.
+In the bad year its pay is `1/2` and it may borrow `1/2` anew. All conditions of `default_NEGATIVE`
+hold, so it can't eat there. -/
+theorem default_example {E : TreeEcon (IHist Bool) I} (htr : E.tr = itree Bool) (j : I) (r : IHist Bool → ℝ) :
+    ∃ (n : IHist Bool) (y s e : I → IHist Bool → ℝ), (∀ i m, 0 < y i m ∧ 0 < s i m) ∧
+      24 / 25 * e j n = -s j n ∧ (∀ m, -s j m ≤ 24 / 25 * e j m) ∧
+      y j (ich n true) + s j (ich n true) ≤ s j n / (24 / 25) ∧
+      0 < cN E r (yF (fun _ => 24 / 25) e y) j (fun _ => 0) (ich n false) ∧
+      ¬ 0 < cN E r (yF (fun _ => 24 / 25) e y) j (fun _ => 0) (ich n true) := by
+  classical
+  set n : IHist Bool := ⟨0, Fin.elim0⟩ with hn
+  set y : I → IHist Bool → ℝ := fun _ m => if m = ich n true then 1 / 2 else 2 with hy
+  set s : I → IHist Bool → ℝ := fun _ m => if m.1 = 0 then 1 else 1 / 2 with hs
+  set e : I → IHist Bool → ℝ := fun _ m => if m.1 = 0 then -(25 / 24) else 0 with he
+  have hc : ∀ t, ¬ (ich n t).1 = 0 := fun t => Nat.succ_ne_zero _
+  have hne : ich n false ≠ ich n true := fun h => by
+    have g : ∀ t : Bool, (ich n t).2 (Fin.last n.1) = t := fun t =>
+      Fin.snoc_last (α := fun _ => Bool) t n.2
+    have h' := congrFun (eq_of_heq (Sigma.mk.inj h).2) (Fin.last n.1)
+    exact Bool.false_ne_true ((g false).symm.trans (h'.trans (g true)))
+  have h1 : 24 / 25 * e j n = -s j n := by
+    simp only [he, hs]; rw [ite_eq_left rfl, ite_eq_left rfl]; norm_num
+  have h2 : ∀ m, -s j m ≤ 24 / 25 * e j m := fun m => by
+    simp only [he, hs]; split_ifs <;> norm_num
+  have h3 : y j (ich n true) + s j (ich n true) ≤ s j n / (24 / 25) := by
+    simp only [hy, hs, ite_true]; rw [ite_eq_right (hc _), ite_eq_left rfl]; norm_num
+  refine ⟨n, y, s, e, fun i m => ⟨?_, ?_⟩, h1, h2, h3, ?_, ?_⟩
+  · simp only [hy]; split_ifs <;> norm_num
+  · simp only [hs]; split_ifs <;> norm_num
+  · have g1 : bef (itree Bool) e j (ich n false) = e j n := by
+      unfold bef; rw [show (itree Bool).par (ich n false) = some n from ipar_ich n _]
+    have g2 : ain E j (fun _ => 0) (ich n false) = 0 := by
+      unfold ain; rw [htr, show (itree Bool).par (ich n false) = some n from ipar_ich n _]
+    unfold cN yF
+    rw [g1, g2]
+    simp only [hy, he]
+    rw [ite_eq_right hne, ite_eq_left rfl, ite_eq_right (hc _)]
+    norm_num
+  · exact default_NEGATIVE htr le_rfl rfl h1 (by norm_num) (h2 _) h3
+
 /-- **NEGATIVE: with real shocks the two loans differ (PROVED).** When claims bring different returns at
 two shocks, no fixed payment equals what a loan of claims pays at both. -/
 theorem differ_NEGATIVE {r1 r2 x : ℝ} (hr : r1 ≠ r2) (hx : x ≠ 0) : ¬ ∃ d : ℝ, d = r1 * x ∧ d = r2 * x := by
@@ -1178,12 +1223,15 @@ theorem differ_NEGATIVE {r1 r2 x : ℝ} (hr : r1 ≠ r2) (hx : x ≠ 0) : ¬ ∃
   exact hr (mul_right_cancel₀ hx (h1.symm.trans h2))
 
 /-- **NEGATIVE: a ballot weighs differently with the two loans (PROVED).** Capital's part of the levy goes up at
-a node. Who holds the part `x` of capital and has the part `l` of labour gains exactly when `x < l`.
-A lender with all of its `1` of capital and `v` lent in claims stands at `1 + v`, and the debtor at `-v`.
-With a fixed loan they stand at `1` and `0`. For a lender with labour `l` between `1` and `1 + v`, one loan
-makes it lose and the other makes it gain. -/
-theorem stakes_differ_NEGATIVE {l v : ℝ} (h1 : 1 < l) (h2 : l < 1 + v) : 0 < l - 1 ∧ l - (1 + v) < 0 :=
-  ⟨by linarith, by linarith⟩
+a node. Who stands with the part `x` in capital and has the part `l` of labour gains exactly when `x < l`.
+A lender holds the part `x` of capital and has lent `v`, as a part of capital too. With a loan in claims
+it stands at `x + v`. With a fixed loan it stands at `x`. When its labour is between the two, it
+loses with one loan and gains with the other. Example: half of the capital, a loan of a fifth, three
+fifths of all labour. -/
+theorem stakes_differ_NEGATIVE :
+    (∀ {x l v : ℝ}, x < l → l < x + v → 0 < l - x ∧ l - (x + v) < 0) ∧
+      ∃ x l v : ℝ, 0 < x ∧ x < 1 ∧ 0 < v ∧ 0 < l ∧ l < 1 ∧ x < l ∧ l < x + v :=
+  ⟨fun h1 h2 => ⟨by linarith, by linarith⟩, 1 / 2, 3 / 5, 1 / 5, by norm_num⟩
 
 end Boundary
 
@@ -1210,5 +1258,6 @@ end CompleteLoopFixedLoan
 #print axioms CompleteLoopFixedLoan.no_loans_witness
 #print axioms CompleteLoopFixedLoan.safe_pays
 #print axioms CompleteLoopFixedLoan.default_NEGATIVE
+#print axioms CompleteLoopFixedLoan.default_example
 #print axioms CompleteLoopFixedLoan.differ_NEGATIVE
 #print axioms CompleteLoopFixedLoan.stakes_differ_NEGATIVE
