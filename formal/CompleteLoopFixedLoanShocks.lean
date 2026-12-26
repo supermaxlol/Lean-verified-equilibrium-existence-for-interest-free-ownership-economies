@@ -1883,6 +1883,7 @@ theorem diff_facts {K q : ℝ} (hK : 0 < K) (hq : 0 < q)
     rw [ei, esp, e1, sub_self, sub_self, mul_zero, ite_self, ite_self, add_zero, add_zero]
     rfl
 
+set_option maxHeartbeats 1600000 in
 /-- **Witness: somebody owes at a fixed interest, and the return differs by
 shock (PROVED).** Yearly numbers. The levy is `0` after the good shock at the
 second date, `1/50` after the bad shock and `1/100` at every other node, and
@@ -1899,7 +1900,6 @@ and `Y/100` below it after the bad shock, paid for by its pay there. This is a
 vote equilibrium with no last date. The votes are quiet. Existence in general
 from differing patience alone remains OPEN, as does a return that differs at
 every date. -/
-set_option maxHeartbeats 1600000 in
 theorem fixed_differing_return_witness :
     ∃ (K q c Y X0 X1 : ℝ) (z : Plan (IHist Bool)) (a d s : Fin 2 → IHist Bool → ℝ),
       0 < K ∧ 0 < Y ∧ 0 < X0 ∧ X0 < X1 ∧
@@ -2369,6 +2369,12 @@ theorem fixed_differing_return_witness :
           _ = 1 := hrest
       rw [h1]
       simp
+  have hYKb1 : Y / (100 * K) ≤ 25 / 24 := by
+    rw [div_le_iff₀ (by positivity : (0:ℝ) < 100 * K)]
+    linarith [hYK, hK]
+  have hYKb2 : Y / (200 * K) ≤ 25 / 24 := by
+    rw [div_le_iff₀ (by positivity : (0:ℝ) < 200 * K)]
+    linarith [hYK, hK]
   have hbracket_worker : ∀ n,
       (∑ t, muX (diffW K q) q (fun _ => diffQ) z a d 1 (ich n t)
           * (diffW K q).r q z (ich n t))
@@ -2390,7 +2396,7 @@ theorem fixed_differing_return_witness :
           have h1 : 0 ≤ Y / (100 * K) := by positivity
           linarith [h1]) (by
           have h1 : 0 ≤ Y / (100 * K) := by positivity
-          linarith [h1]) (by norm_num)
+          linarith [hYKb1]) (by norm_num)
       have ht2 : (Mval / (Mval + Y / 100)) ^ 2 * (25 / 24 : ℝ) ≤ 25 / 24 := by
         have h1 := mul_le_mul_of_nonneg_right hratio2 (by norm_num : (0:ℝ) ≤ 25 / 24)
         linarith [h1]
@@ -2407,7 +2413,7 @@ theorem fixed_differing_return_witness :
               have h2 : 0 ≤ Y / (200 * K) := by positivity
               linarith [h2]) (by
               have h2 : 0 ≤ Y / (200 * K) := by positivity
-              linarith [h2]) (by norm_num)
+              linarith [hYKb2]) (by norm_num)
           linarith [ht]
         · rw [ite_eq_right hg, hfactor_eq_r (β := 17 / 20) (x := Mval - Y / 100)
           (u := Mval) (v := Mval) (by linarith [hM_low, hY]) hMpos hMpos]
@@ -2419,7 +2425,7 @@ theorem fixed_differing_return_witness :
                 have h3 : 0 ≤ Y / (200 * K) := by positivity
                 linarith [h3]) (by
                 have h3 : 0 ≤ Y / (200 * K) := by positivity
-                linarith [h3]) (by norm_num)
+                linarith [hYKb2]) (by norm_num)
             linarith [h2]
           linarith [ht]
       · rw [hmv_worker_deep n h0 h1, hmv_worker_child n false h0,
@@ -2436,8 +2442,8 @@ theorem fixed_differing_return_witness :
     intro j n b hbnd
     rcases (show j = 0 ∨ j = 1 from by fin_cases j <;> simp) with rfl | rfl
     · rw [hbracket_lender n, zero_mul]
-    · rw [ha1]
-      exact mul_nonpos_of_nonpos_of_nonneg (hbracket_worker n) (by linarith [hbnd])
+    · simp only [ha1, sub_zero]
+      exact mul_nonpos_of_nonpos_of_nonneg (hbracket_worker n) hbnd
   have hterm : ∀ j, Tendsto (fun N => dat N fun n =>
       muX (diffW K q) q (fun _ => diffQ) z a d j n * a j n) atTop (𝓝 0) := by
     intro j
@@ -2445,8 +2451,8 @@ theorem fixed_differing_return_witness :
       (C := K) (meal := mv j) (hold := a j) (hβpos j).le (hβlt j) (by linarith [hY])
       hK.le (hmv_low j) (fun n => by
         rcases (show j = 0 ∨ j = 1 from by fin_cases j <;> simp) with rfl | rfl
-        · rw [ha0]; exact ⟨hK.le, le_rfl⟩
-        · rw [ha1]; exact ⟨le_rfl, hK.le⟩)
+        · simp only [ha0]; exact ⟨hK.le, le_rfl⟩
+        · simp only [ha1]; exact ⟨le_rfl, hK.le⟩)
     simpa only [hmu] using h1
   have hQ : ∀ j, ∃ Q, Tendsto (fun N => dsum N fun n => ((diffW K q).house q).π j n
       * cN ((diffW K q).house q) ((diffW K q).r q z)
@@ -2540,17 +2546,17 @@ theorem fixed_differing_return_witness :
       have h1 := hrK n
       have h2 := hmv_lender n
       have h3 := hlam_nonneg n
-      linarith [h, h1, h2, hL_low, h3, hY]
-    · simp only [ha1, Matrix.cons_val_one, Matrix.head_cons, mul_zero, zero_add,
-        sub_zero] at h
-      rw [← h]
+      have h4 : 0 ≤ diffLam n * Y := mul_nonneg h3 hY.le
+      linarith [h, h1, h2, hL_low, h4, hY]
+    · simp only [ha1, Matrix.cons_val_one, sub_zero] at h
+      rw [h]
       exact (hmv_pos 1 n).le
   have hlim : ∀ j, Limits ((diffW K q).house q) j (a j) := by
     intro j n
     refine ⟨?_, fun hκ => absurd hκ one_ne_zero⟩
     rcases (show j = 0 ∨ j = 1 from by fin_cases j <;> simp) with rfl | rfl
-    · rw [ha0]; exact hK.le
-    · rw [ha1]
+    · simp only [ha0]; exact hK.le
+    · simp only [ha1]
   have hloans : ∀ j, LoanPlan (diffW K q) s (fun _ => diffQ) d j := by
     intro j n
     refine ⟨?_, fun hκ => absurd hκ one_ne_zero⟩
@@ -2576,9 +2582,10 @@ theorem fixed_differing_return_witness :
       (fun n => ?_) (fun n => ?_) (fun n => ?_) (fun n => ?_) (fun n => ?_)
       (fun n τ hτ => ?_) (fun n θ _ => eiv a n θ)
     · show K = ∑ j, a j n
-      rw [Fin.sum_univ_two, ha0, ha1, add_zero]
+      simp only [Fin.sum_univ_two, ha0, ha1, add_zero]
     · rw [Fin.sum_univ_two, hd0, hd1, add_neg_cancel]
     · rw [eco n]
+      rfl
     · exact ⟨le_rfl, le_rfl⟩
     · exact ⟨le_rfl, zero_le_one⟩
     · have hτ' : τ = z n 2 := le_antisymm hτ.2 hτ.1
@@ -2598,12 +2605,14 @@ theorem fixed_differing_return_witness :
     rw [ey]
     have hlam : diffLam (ich ⟨0, Fin.elim0⟩ true) = 0 := by
       unfold diffLam
-      rw [ite_eq_left rfl, good_ich, ite_eq_left rfl]
+      rw [ite_eq_left (show (ich ⟨0, Fin.elim0⟩ true).1 = 1 from rfl), good_ich,
+        ite_eq_left (show (⟨0, Fin.elim0⟩ : IHist Bool).1 = 0 from rfl)]
       rfl
     have hlab : diffLab 1 (ich ⟨0, Fin.elim0⟩ true) = 1 / 2 := by
       unfold diffLab
       rw [ite_eq_right (by decide : (ich ⟨0, Fin.elim0⟩ true).1 ≠ 0),
-        ite_eq_left rfl, good_ich, ite_eq_left rfl]
+        ite_eq_left (show (ich ⟨0, Fin.elim0⟩ true).1 = 1 from rfl), good_ich,
+        ite_eq_left (show (⟨0, Fin.elim0⟩ : IHist Bool).1 = 0 from rfl)]
       rfl
     rw [hlam, hlab]
     ring
@@ -2611,12 +2620,14 @@ theorem fixed_differing_return_witness :
     rw [ey]
     have hlam : diffLam (ich ⟨0, Fin.elim0⟩ false) = 1 / 50 := by
       unfold diffLam
-      rw [ite_eq_left rfl, good_ich, ite_eq_left rfl]
+      rw [ite_eq_left (show (ich ⟨0, Fin.elim0⟩ false).1 = 1 from rfl), good_ich,
+        ite_eq_left (show (⟨0, Fin.elim0⟩ : IHist Bool).1 = 0 from rfl)]
       rfl
     have hlab : diffLab 1 (ich ⟨0, Fin.elim0⟩ false) = 29 / 61 := by
       unfold diffLab
       rw [ite_eq_right (by decide : (ich ⟨0, Fin.elim0⟩ false).1 ≠ 0),
-        ite_eq_left rfl, good_ich, ite_eq_left rfl]
+        ite_eq_left (show (ich ⟨0, Fin.elim0⟩ false).1 = 1 from rfl), good_ich,
+        ite_eq_left (show (⟨0, Fin.elim0⟩ : IHist Bool).1 = 0 from rfl)]
       rfl
     rw [hlam, hlab]
     ring
