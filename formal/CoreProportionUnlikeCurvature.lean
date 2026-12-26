@@ -243,6 +243,7 @@ theorem proportion_no_floor_NEGATIVE :
     ring
   · obtain ⟨t, ht⟩ := pow_unbounded_of_one_lt (1 / fl) (by norm_num : (1 : ℝ) < 6 / 5)
     refine ⟨t, ?_⟩
+    show (5 / 6 : ℝ) ^ t < fl
     have e : (5 / 6 : ℝ) ^ t = 1 / (6 / 5) ^ t := by
       rw [show (5 / 6 : ℝ) = (6 / 5)⁻¹ by norm_num, inv_pow, one_div]
     rw [e, div_lt_iff₀ (pow_pos (by norm_num : (0 : ℝ) < 6 / 5) t)]
