@@ -99,6 +99,7 @@ section Share
 variable {S : Type u} {κ J : Type*} [Fintype S] [Fintype κ] [Fintype J] [DecidableEq J]
   {W : VInf S I κ J} {lbar c : ℝ} {k : ℕ} {z : Plan (IHist S)} {a : I → IHist S → ℝ}
 
+omit [DecidableEq J] in
 /-- **Each household eats its labour part of all that is eaten (PROVED).**
 Households in proportion — same patience, same curvature, first claims share
 equal to labour share — in a plain vote equilibrium with no last date, work
@@ -108,7 +109,6 @@ of total eating. Claims brought in are that part of capital
 capital carried out (`CompleteLoopLongShare.scaled_ratio` summed over
 households), and wages are that part of the wage bill, so consumption is
 that part of the total. -/
-omit [DecidableEq J] in
 theorem eats_share_of_inProportion [W.Plain] (b : VoteBase W.toVData lbar)
     (ho : InfOK W lbar k) (hA : InProportion W.toVData) (h : W.VoteEq c z a)
     (hk : ∀ n, 0 < kN (W.full c) plain z n)
@@ -285,8 +285,9 @@ theorem spending_best_not_basket_best_NEGATIVE :
     set w : ℝ := ∏ g, (![3 / 4, 1 / 4] : Fin 2 → ℝ) g ^ ![3 / 4, 1 / 4] g with hw
     have hθpos : ∀ g, (0 : ℝ) < ![3 / 4, 1 / 4] g := fun g => by
       fin_cases g <;> norm_num
-    have hwpos : 0 < w :=
-      prod_pos fun g _ => Real.rpow_pos_of_pos (hθpos g) _
+    have hwpos : 0 < w := by
+      rw [hw]
+      exact prod_pos fun g _ => Real.rpow_pos_of_pos (hθpos g) _
     have hcomp : ∀ c e : ℝ, 0 < c → 0 < e →
         CoreGoods.comp ![3 / 4, 1 / 4]
             (basketAt (fun _ => ![3 / 4, 1 / 4]) (fun _ => c) 0 e)
