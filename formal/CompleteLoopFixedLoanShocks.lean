@@ -5563,9 +5563,9 @@ noncomputable def claimsPerturb (b : IHist S → ℝ) (n : IHist S)
     (δ t : ℝ) : IHist S → ℝ :=
   fun m => if m = n then b n + δ * t else b m
 
+open Classical in
 /-- Claims brought in move only at the children of `n`, by the move at
 `n`. -/
-open Classical in
 theorem ain_claimsPerturb (j : I) (n m : IHist S) (δ t : ℝ) :
     ain (W.house c) j (claimsPerturb (a j) n δ t) m
       = ain (W.house c) j (a j) m
@@ -5574,13 +5574,16 @@ theorem ain_claimsPerturb (j : I) (n m : IHist S) (δ t : ℝ) :
   unfold ain
   rw [show (W.house c).tr.par m = (itree S).par m from rfl]
   rcases hp : (itree S).par m with _ | p
-  · simp [show ipar m = none from hp]
+  · rw [show ipar m = none from hp]
+    simp
   · by_cases hpn : p = n
-    · rw [hpn] at hp
-      simp [claimsPerturb, show ipar m = some n from hp]
+    · subst hpn
+      rw [show ipar m = some n from hp]
+      simp [claimsPerturb]
     · have hpar : ipar m ≠ some n := fun e =>
         hpn (Option.some.inj (hp.symm.trans e))
-      simp [claimsPerturb, hpn, hpar]
+      rw [ite_eq_right hpar]
+      simp [claimsPerturb, hpn]
 
 /-- **A best plan does not gain from a small move in its claims
 (PROVED).** In any allocation with fixed loans, if the claims `j` carries
@@ -5595,7 +5598,7 @@ given there. Finding an allocation meeting it together with the worth,
 clearing, terminal and blocker conditions, from primitives alone,
 remains OPEN. -/
 theorem bracket_slope_nonpos_of_best {lbar : ℝ} {k : ℕ}
-    (hb : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
+    (hb : VoteBase W.toVData lbar) (_ho : InfOK W lbar k)
     (h : AllocX W s c q z a d) {j : I} {n : IHist S} {δ : ℝ}
     (hlim : ∀ᶠ t in 𝓝[>] (0 : ℝ),
       Limits (W.house c) j (claimsPerturb (a j) n δ t)) :
@@ -5624,7 +5627,7 @@ theorem bracket_slope_nonpos_of_best {lbar : ℝ} {k : ℕ}
     · rw [hm]
       simp [hparn]
       ring
-    · by_cases hpar : ipar m = some n <;> simp [hm, hpar] <;> ring
+    · by_cases hpar : ipar m = some n <;> simp [hm, hpar]; ring
   have hmeal_node : ∀ t,
       cN (W.house c) (W.r c z) (yF q d (W.y c z)) j
           (claimsPerturb (a j) n δ t) n
@@ -5841,8 +5844,10 @@ theorem bracket_eq_of_best_of_slack {lbar : ℝ} {k : ℕ}
             (𝓝 0) (𝓝 ((1 - W.P.δ) * (a j n - 0))) :=
           (tendsto_const_nhds.sub tendsto_id).const_mul (1 - W.P.δ)
         simpa using g
-      have hev := (htend.eventually (Ioi_mem_nhds hlt)).filter_mono
-        nhdsWithin_le_nhds
+      have hev : ∀ᶠ t in 𝓝[>] (0 : ℝ),
+          a j (ich n u) < (1 - W.P.δ) * (a j n - t) :=
+        (htend.eventually (Ioi_mem_nhds hlt)).filter_mono
+          nhdsWithin_le_nhds
       filter_upwards [hev] with t ht
       exact Or.inr ht.le
   have hlim : ∀ᶠ t in 𝓝[>] (0 : ℝ),
