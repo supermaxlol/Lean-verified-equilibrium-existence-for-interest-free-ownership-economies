@@ -2,6 +2,7 @@
 'CorePartPrices.parts_make_whole' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CorePartPrices.same_price' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CorePartPrices.whole_is_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorePartPrices.parts_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CorePartPrices.parts_best' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CorePartPrices.price_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CorePartPrices.dearer_if_safer' depends on axioms: [propext, Classical.choice, Quot.sound]

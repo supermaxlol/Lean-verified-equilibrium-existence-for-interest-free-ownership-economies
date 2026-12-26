@@ -18,8 +18,8 @@ leaves of the claims they brought in.
 
 - `nobody_holds` (**PROVED**): after `L - 1` closures in a row nobody carries out any
   claim. Whoever still held one was born before the first of them, and has died.
-- `short_lives_NEGATIVE` (**PROVED**): so capital is zero from then on in every such
-  economy, whatever people want and earn. With lives of two dates one closure is
+- `short_lives_NEGATIVE` (**PROVED**): so no capital is carried out of that node in any such
+  economy, whatever people want and earn. Later nodes are not covered. With lives of two dates one closure is
   enough. The core's equilibrium with no last date, whose capital stays above a
   floor, does not carry over to lives without heirs.
 - `three_dates_witness` (**PROVED**): the count is exact. With lives of three dates and

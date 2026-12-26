@@ -53,6 +53,7 @@ with everything else at yearly numbers, as long as financing is never shut.**
   with slower wear are **OPEN**.
 - **Compute is scarce at the start.** A start with too much of it, without the rule, is **OPEN** at
   yearly numbers.
+- Every household has some labour, or it is impatient enough: `β (1 - δ) ^ (1 - σ) < 1` (`hj`).
 - `WearsSlow` is enough and is not shown to be needed. It depends on the shares and on the levy: with
   a heavier levy or a larger share of compute, compute has to wear out faster. The numbers are an
   example and are not fitted.
