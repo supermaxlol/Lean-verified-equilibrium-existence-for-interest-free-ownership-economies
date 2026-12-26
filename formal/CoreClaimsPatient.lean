@@ -1390,7 +1390,7 @@ method).** If `β (1-δ)^(1-σ) = 1` then every rate below what wear
 leaves meets `1 ≤ β q^(1-σ)`. Existence of an equilibrium at the
 boundary is OPEN: this says only that the selling plan and the safe
 plan below do not reach it. -/
-theorem boundary_no_sell_rate {β σ δ : ℝ} (hβ : 0 < β) (hσ : 1 < σ)
+theorem boundary_no_sell_rate {β σ δ : ℝ} (hβ : 0 < β) (hσ : 1 < σ) (hδ : δ < 1)
     (hbd : β * (1 - δ) ^ (1 - σ) = 1) :
     ¬ ∃ q, 0 < q ∧ q < 1 - δ ∧ β * q ^ (1 - σ) < 1 := by
   rw [sell_rate_exists_iff hβ hσ hδ, hbd]
@@ -1881,7 +1881,7 @@ theorem return_floor_bounded_iff {S : Type*} [Fintype S] {kap pp : IHist S → �
         ≤ C ^ (1 - σ) * (1 / (1 - β * q ^ (1 - σ))) :=
           mul_le_mul_of_nonneg_left hsum hCpow.le
       _ = C ^ (1 - σ) / (1 - β * q ^ (1 - σ)) := by
-          rw [one_mul, div_eq_mul_one_div]
+          rw [mul_one_div]
 
 /-- **No return floor at or below what wear leaves is bounded for a
 patient owner (NEGATIVE, for the method).** If
