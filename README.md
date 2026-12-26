@@ -9,7 +9,7 @@ The latest release is v2.37. It holds the complete core and stages up to 2040, w
 modules and 21,811 audited declarations, all on the standard axioms only. The release notes are in
 [`docs/RELEASE_NOTES_2026-12-25_v2.37.md`](docs/RELEASE_NOTES_2026-12-25_v2.37.md). They also correct sentences in the
 notes of v2.36 that said too much. What is new in v2.37 is marked below. Main has gone on since and holds
-2,073 modules and 22,552 audited declarations.
+2,074 modules and 22,609 audited declarations.
 
 **In one sentence:** within a stated class of models, a computer has checked an interest-free
 competitive equilibrium for a two-date exchange economy, and many results about production,
@@ -81,7 +81,7 @@ no last date, within the limits in the header of its file.
   When compute is short, one path of compute gives one outcome, if households start in proportion with one
   patience and curvature, the split is fixed there, and financing never closes. Three things are **OPEN**:
   whether the vote on new compute can end in two ways, whether there is one outcome when people differ with
-  the split fixed, and short compute where financing closes.
+  the split fixed (two cases are proved after v2.37, in `CoreOneWhenUnlike` below), and short compute where financing closes.
 - **A vote on the levy that changes hours, proved** (`CompleteLoopHoursVoteJoin`): with no last date, a vote
   on who pays the levy changes hours and output, and every use of output is named. Since v2.37,
   owners who never work are covered too.
@@ -141,7 +141,7 @@ last date. One of them joins named stocks, growth and families. The rest stand a
   split of the levy, with the same bounds for every draw.
 
 **Which starts last, what counts as good backing, and one link to two other repositories (after v2.37, on main, not yet in a
-release).** Seven files read from the core. An eighth is a word for word copy from
+release).** Eight files read from the core. A ninth is a word for word copy from
 the formula repository, and 138 of the audited declarations on main are its own, small examples among them.
 
 - **Which starts can last** (`CoreStartsThatLast.lasts_iff`): an exact test on the first claims, capital, compute capacity, money and costs. From a
@@ -166,6 +166,11 @@ the formula repository, and 138 of the audited declarations on main are its own,
 - **Capital that starts in the wrong sectors** (`CoreWrongSectors.wrong_loop`): a wrong start costs a part of the first date's output, and from the second date on
   every sector has its best stock, because the core turns capital back into goods one for one. People who hold unlike parts of the stocks, and
   capital that can't be turned back, stay **OPEN**.
+- **One outcome when people differ** (`CoreOneWhenUnlike.one_outcome_owners_workers`): owners in proportion among themselves, and workers who start with
+  nothing and are impatient enough. With real risk, one split of the levy and one path of compute, there is at most one outcome in a band of capital,
+  and the workers never save. `exactly_one` shows that it exists, for one owner who also works and compute that is never short.
+  In a certain future the same holds for any division of claims, among the outcomes in which everybody holds claims at every date
+  (`one_outcome_any_division`). Whether people who differ can have two outcomes is **OPEN**.
 - **A plan that later voters open again** (`CoreBrokenPromise.promise_broken_NEGATIVE`): people vote once on a promise about who will bear the levy. When the vote is
   carried by owners who never work, every promise that puts more than the least on claims is overturned as soon as they vote on it again.
   A later vote changes one date and takes later returns as given.
@@ -308,7 +313,7 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** Main has 2,073 Lean modules and 22,552 audited results (release v2.37 has 2,024 and
+- **Scale.** Main has 2,074 Lean modules and 22,609 audited results (release v2.37 has 2,024 and
   21,811), each resting only on
   the three standard axioms of mathematics. To our knowledge this is one of the largest
   machine-checked bodies of economic theory. Anyone can rebuild it from source.
@@ -366,7 +371,7 @@ Shariah ruling.
   No money is lost or created.
 - **The equilibrium path is unique** at every horizon and every issuance level, for any number of
   households with any patience profile (Stages 389, 392–394, 586).
-- **Every step is machine-checked.** Main has 2,073 Lean modules and 22,552 audited
+- **Every step is machine-checked.** Main has 2,074 Lean modules and 22,609 audited
   results.
   Each one uses only the three standard axioms of mathematics (`propext`, `Classical.choice`,
   `Quot.sound`).

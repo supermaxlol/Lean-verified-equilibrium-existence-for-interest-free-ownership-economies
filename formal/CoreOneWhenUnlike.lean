@@ -17,7 +17,8 @@ proportion to labour. Here people differ. Some own and some work, or claims are 
 - `one_outcome_owners_workers`, the main result. Real risk, votes, and cuts that shut financing. The owners are in proportion among themselves.
   Everybody else starts with no claims and is impatient enough: patience, times the highest return, times (highest pay over lowest pay) to the power
   of curvature, is below one. Then two outcomes in one band of capital, with the same split of the levy and the same path of compute, are the same
-  outcome. Claims, capital and what everybody eats agree at every node, and the workers never save. Every condition is on what is given.
+  outcome. Claims, capital and what everybody eats agree at every node, and the workers never save. The conditions on people and technology are
+  all on what is given.
 - `never_saves`, `Givens.workers_never_save`: the reason the workers hold nothing. It is derived, not assumed.
 - `one_outcome_savers`: the same when it is only known that nobody but the savers carries claims.
 - `exactly_one`: one owner who also works, workers, compute that is never short and does not wear out, and a fixed split. There is a floor
@@ -1771,3 +1772,60 @@ theorem any_division_witness : ∃ K q : ℝ, 0 < K ∧ 0 < q ∧ ∀ s ∈ Set.
 end Witness
 
 end CoreOneWhenUnlike
+
+#print axioms CoreOneWhenUnlike.carried_loss
+#print axioms CoreOneWhenUnlike.eats_pay
+#print axioms CoreOneWhenUnlike.saving_loses
+#print axioms CoreOneWhenUnlike.never_saves
+#print axioms CoreOneWhenUnlike.hasty_of_bounds
+#print axioms CoreOneWhenUnlike.eat_le
+#print axioms CoreOneWhenUnlike.worth_le
+#print axioms CoreOneWhenUnlike.next_le
+#print axioms CoreOneWhenUnlike.one_path
+#print axioms CoreOneWhenUnlike.all_ret
+#print axioms CoreOneWhenUnlike.Givens.K_in
+#print axioms CoreOneWhenUnlike.Givens.C_in
+#print axioms CoreOneWhenUnlike.Givens.ret_le
+#print axioms CoreOneWhenUnlike.Givens.pay_pos
+#print axioms CoreOneWhenUnlike.Givens.wage_in
+#print axioms CoreOneWhenUnlike.Givens.impatient
+#print axioms CoreOneWhenUnlike.Givens.pay_bounds
+#print axioms CoreOneWhenUnlike.Givens.workers_never_save
+#print axioms CoreOneWhenUnlike.hold_all
+#print axioms CoreOneWhenUnlike.bring_all
+#print axioms CoreOneWhenUnlike.Pair.swap
+#print axioms CoreOneWhenUnlike.Pair.cap_same
+#print axioms CoreOneWhenUnlike.Pair.inv_same
+#print axioms CoreOneWhenUnlike.Givens.top_ret
+#print axioms CoreOneWhenUnlike.Pair.ret_falls
+#print axioms CoreOneWhenUnlike.Pair.more_made
+#print axioms CoreOneWhenUnlike.Pair.same_nums
+#print axioms CoreOneWhenUnlike.Givens.eat_top
+#print axioms CoreOneWhenUnlike.side_of_holder
+#print axioms CoreOneWhenUnlike.row_shut
+#print axioms CoreOneWhenUnlike.one_outcome_savers
+#print axioms CoreOneWhenUnlike.floor_by_plan
+#print axioms CoreOneWhenUnlike.below_up
+#print axioms CoreOneWhenUnlike.owner_floor
+#print axioms CoreOneWhenUnlike.saver_floor
+#print axioms CoreOneWhenUnlike.one_outcome_owners_workers
+#print axioms CoreOneWhenUnlike.together
+#print axioms CoreOneWhenUnlike.side_of_all
+#print axioms CoreOneWhenUnlike.one_outcome_any_division
+#print axioms CoreOneWhenUnlike.sole_nums
+#print axioms CoreOneWhenUnlike.sole_base
+#print axioms CoreOneWhenUnlike.val_eq
+#print axioms CoreOneWhenUnlike.lift_K
+#print axioms CoreOneWhenUnlike.lift_C
+#print axioms CoreOneWhenUnlike.lift_Y
+#print axioms CoreOneWhenUnlike.lift_I
+#print axioms CoreOneWhenUnlike.lift_nums
+#print axioms CoreOneWhenUnlike.sole_givens
+#print axioms CoreOneWhenUnlike.lift_votes
+#print axioms CoreOneWhenUnlike.out_of_vote
+#print axioms CoreOneWhenUnlike.sole_patient
+#print axioms CoreOneWhenUnlike.exactly_one
+#print axioms CoreOneWhenUnlike.ownW_ok
+#print axioms CoreOneWhenUnlike.owner_worker_witness
+#print axioms CoreOneWhenUnlike.links_when_kept
+#print axioms CoreOneWhenUnlike.any_division_witness

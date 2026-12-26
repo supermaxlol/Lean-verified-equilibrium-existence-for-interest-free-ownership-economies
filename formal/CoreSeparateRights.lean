@@ -479,6 +479,7 @@ end CoreSeparateRights
 #print axioms CoreSeparateRights.owes_first
 #print axioms CoreSeparateRights.votes_only
 #print axioms CoreSeparateRights.sale_kept
+#print axioms CoreSeparateRights.sale_iff
 #print axioms CoreSeparateRights.keeps_pos
 #print axioms CoreSeparateRights.sale_used_NEGATIVE
 #print axioms CoreSeparateRights.halfD_base
