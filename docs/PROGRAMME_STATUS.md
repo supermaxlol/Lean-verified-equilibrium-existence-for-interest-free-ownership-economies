@@ -2,7 +2,7 @@
 
 As of 25 December 2026. Release v2.37 (stages up to 2040 and the complete core) has
 2,024 Lean modules and 21,811 audited declarations. Main has gone on since: the retained
-manifest holds 2,069 modules and 22,485 audited declarations. Capstones
+manifest holds 2,070 modules and 22,510 audited declarations. Capstones
 remain PARTIAL and residual counts remain 0 closed-conditional, 2 NEGATIVE-bounded,
 10 PARTIAL survivors. Every audited declaration uses only the
 three standard axioms. The summary directly below was first written for v2.30 and is
@@ -131,7 +131,7 @@ the formula repository, and 138 of the audited declarations on main are its own,
   today, so the rule is wrong either way. The example has three dates and starts far below a steady state. A low enough standard is safe. A gate that
   opens in part or by chance is **OPEN**.
 
-Rules that people choose, and who ends up owning, also after v2.37. Twenty-two files
+Rules that people choose, and who ends up owning, also after v2.37. Twenty-three files
 read from the core with no last date. Each has its limits in its header.
 
 - **The voting rule** (`CompleteLoopConstitution.charter_stands`): people make one choice, once, before the first
@@ -174,9 +174,13 @@ read from the core with no last date. Each has its limits in its header.
 - **Somebody borrows** (`CompleteLoopLoansUsed`): an equilibrium with no last date in which a worker owes at every date, in closed form, for a class of economies with no shocks.
 - **Small loans in every economy of the core** (`CompleteLoopBorrowForever.small_limit_loop`): when each limit is a small enough part of what a household
   can earn, there is an equilibrium with no last date, with shocks and votes. How small depends on the economy and is not computed. While financing is shut the limits wear down as
-  capital does. A loan is a loan of claims and not one with a fixed interest. Limits that are not small, and loans with a fixed interest, are **OPEN**.
+  capital does. A loan is a loan of claims and not one with a fixed interest. Limits that are not small are **OPEN**.
 - **Back to the core** (`CompleteLoopBorrowZero.back_to_core`): as small limits go to zero, equilibria with loans in one band have a part that converges, date by date
   and history by history, to an equilibrium in which nobody may owe.
+- **Loans with a fixed interest, as a comparison** (`CompleteLoopFixedLoan`): the core has none. In every equilibrium of the core in its band there is an interest at which nobody
+  wants to lend, when nobody may owe (`priced_core`). People alike in proportion don't use such a loan even when they may. Without shocks it is the same as a loan in claims at the
+  return on capital, so somebody can owe at a fixed interest (`fixed_witness`, about 4% a year). Loans here are always safe, so nothing is missed. With real shocks, an equilibrium in
+  which somebody owes at a fixed interest is **OPEN**.
 
 ## Where we stood before the core (stages up to 1784)
 
@@ -242,7 +246,7 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** Main has 2,069 Lean modules and 22,485 audited results, each resting
+- **Scale.** Main has 2,070 Lean modules and 22,510 audited results, each resting
   only on the three standard axioms of mathematics. To our knowledge this is one of the
   largest machine-checked bodies of economic theory. Anyone can rebuild it from source.
 - **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always
