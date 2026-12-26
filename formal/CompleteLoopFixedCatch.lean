@@ -136,6 +136,13 @@ theorem cX_tend (htr : E.tr = itree S) {φ : ℕ → ℕ} {rT yT qT : ∀ T, His
 
 variable [Fintype S]
 
+/-- Sums of utility, in powers of meals. -/
+theorem utility_sum (π x : IHist S → ℝ) (σ : ℝ) (N : ℕ) : dsum N (fun n => π n * crraUtility σ (x n))
+    = dsum N (fun n => 1 / (σ - 1) * π n) - 1 / (σ - 1) * dsum N fun n => π n * x n ^ (1 - σ) := by
+  rw [← dsum_cmul (S := S), ← dsum_sub]
+  refine dsum_congr fun n _ => ?_
+  rw [crra_w]; ring
+
 /-- **Best plans with loans on the cuts converge to a best plan (PROVED).** `opn` are the nodes where loans may be made. -/
 theorem catch_loans (htr : E.tr = itree S) (hσ : 1 < σ) (hπ : ∀ n, 0 < E.π j n)
     (hF : 0 ≤ E.F0 j) (hd : 0 ≤ 1 - E.dep) {φ : ℕ → ℕ} (hφ : StrictMono φ)
@@ -484,13 +491,7 @@ theorem catch_loans (htr : E.tr = itree S) (hσ : 1 < σ) (hπ : ∀ n, 0 < E.π
   filter_upwards [ht.eventually (gt_mem_nhds (half_pos hε0))] with N hN
   have h1 := key η hη hη1 N
   have h2 : dsum N (fun n => E.π j n * w (C a d n)) ≤ dsum N (fun n => E.π j n * w (C b e n)) + ε' := by linarith
-  have e : ∀ c : IHist S → ℝ, dsum N (fun n => E.π j n * crraUtility σ (c n))
-      = dsum N (fun n => 1 / (σ - 1) * E.π j n) - 1 / (σ - 1) * dsum N (fun n => E.π j n * w (c n)) :=
-    fun c => by
-      rw [← dsum_cmul (S := S), ← dsum_sub]
-      refine dsum_congr fun n _ => ?_
-      simp only [hw]
-      rw [crra_w σ]; ring
+  have e := fun c : IHist S → ℝ => utility_sum (E.π j) c σ N
   rw [e, e]
   have h3 := mul_le_mul_of_nonneg_left h2 (one_div_pos.mpr hs1).le
   have h4 : 1 / (σ - 1) * ε' = ε := by rw [hε']; field_simp
@@ -738,5 +739,6 @@ end CompleteLoopFixedCatch
 #print axioms CompleteLoopFixedCatch.bef_tend
 #print axioms CompleteLoopFixedCatch.ct_cut
 #print axioms CompleteLoopFixedCatch.cX_tend
+#print axioms CompleteLoopFixedCatch.utility_sum
 #print axioms CompleteLoopFixedCatch.catch_loans
 #print axioms CompleteLoopFixedCatch.rival_bound

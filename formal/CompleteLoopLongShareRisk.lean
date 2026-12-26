@@ -207,6 +207,37 @@ theorem aft_disc (ho : InfOK W lbar k) {q : ℝ} (hq1 : q < 1) (hq0 : 0 < q) (n 
   show aft n M (fun m => q ^ m.1 * W.pr m) ≤ _
   linarith
 
+/-- **Meals that agree except from `n` on (PROVED).** Take meals `x` that catch up with the meals `x'`, in losses.
+Outside `n` and what comes after they are the same, and after `n` the meals `x'` are at least `low`. Then what `x`
+has at `n` and after is no worse than what `x'` has, up to any small amount. -/
+theorem compare_meals (ho : InfOK W lbar k) {j : I} (hβ : 0 < W.P.β j) (hσ : 1 < W.σ j) {x x' low : IHist S → ℝ}
+    (n : IHist S) (hsame : ∀ m, ¬ Below (itree S) n m → x' m = x m)
+    (hlow : ∀ m, After n m → 0 < low m ∧ low m ≤ x' m) {ε : ℝ}
+    (hcat : ∀ᶠ N in atTop, dsum N (fun m => (W.house c).π j m * x m ^ (1 - W.σ j))
+      ≤ dsum N (fun m => (W.house c).π j m * x' m ^ (1 - W.σ j)) + ε) :
+    ∀ᶠ N in atTop, W.P.β j ^ n.1 * W.pr n * x n ^ (1 - W.σ j)
+        + aft n N (fun m => W.P.β j ^ m.1 * W.pr m * x m ^ (1 - W.σ j))
+      ≤ W.P.β j ^ n.1 * W.pr n * x' n ^ (1 - W.σ j)
+        + aft n N (fun m => W.P.β j ^ m.1 * W.pr m * low m ^ (1 - W.σ j)) + ε := by
+  classical
+  have hπ : ∀ m, 0 < W.P.β j ^ m.1 * W.pr m := fun m => mul_pos (pow_pos hβ _) (ho.pr_pos m)
+  filter_upwards [hcat, eventually_gt_atTop n.1] with N h1 hNn
+  set P := fun m => W.P.β j ^ m.1 * W.pr m * x m ^ (1 - W.σ j) with hP
+  set B := fun m => W.P.β j ^ m.1 * W.pr m * x' m ^ (1 - W.σ j) with hB
+  set L := fun m => W.P.β j ^ m.1 * W.pr m * low m ^ (1 - W.σ j) with hL
+  have h2 : dsum N P ≤ dsum N B + ε := h1
+  rw [dsum_parts hNn P, dsum_parts hNn B] at h2
+  have h3 : dsum N (fun m => if Below (itree S) n m then 0 else P m)
+      = dsum N fun m => if Below (itree S) n m then 0 else B m := dsum_congr fun m _ => by
+    split_ifs with hm
+    · rfl
+    · rw [hP, hB]; simp only; rw [hsame m hm]
+  have h4 : aft n N B ≤ aft n N L := aft_mono fun m hm =>
+    mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_nonpos (hlow m hm).1 (hlow m hm).2 (by linarith))
+      (hπ m).le
+  show P n + aft n N P ≤ B n + aft n N L + ε
+  linarith
+
 /-- **Two plans that agree except from `n` on (PROVED).** Nothing beats `p`. The plan `b` is as `p` outside
 `n` and what comes after, and after `n` it uses at least `low`. Then, in losses, what `p` has at `n` and
 after is no worse than what `b` has, up to any small amount. -/
@@ -236,25 +267,9 @@ theorem compare_after (ho : InfOK W lbar k) {r : IHist S → ℝ} {y : I → IHi
       · rw [he]; exact hbn
       · exact (hlow m ⟨hm, he⟩).1.trans_le (hlow m ⟨hm, he⟩).2
     · rw [hsame m hm]; exact h.pos m
-  filter_upwards [h.best b hb hbp (ε / (W.σ j - 1)) (div_pos hε hs), eventually_gt_atTop n.1]
-    with N hN hNn
+  refine compare_meals (c := c) ho hβ hσ n hsame hlow ?_
+  filter_upwards [h.best b hb hbp (ε / (W.σ j - 1)) (div_pos hε hs)] with N hN
   rw [value_loss hσ hbp, value_loss hσ h.pos, ← add_div, div_le_div_iff_of_pos_right hs] at hN
-  have h1 : dsum N (fun m => (W.house c).π j m * cN (W.house c) r y j p m ^ (1 - W.σ j))
-      ≤ dsum N (fun m => (W.house c).π j m * cN (W.house c) r y j b m ^ (1 - W.σ j)) + ε := by linarith
-  set P := fun m => W.P.β j ^ m.1 * W.pr m * cN (W.house c) r y j p m ^ (1 - W.σ j) with hP
-  set B := fun m => W.P.β j ^ m.1 * W.pr m * cN (W.house c) r y j b m ^ (1 - W.σ j) with hB
-  set L := fun m => W.P.β j ^ m.1 * W.pr m * low m ^ (1 - W.σ j) with hL
-  have h2 : dsum N P ≤ dsum N B + ε := h1
-  rw [dsum_parts hNn P, dsum_parts hNn B] at h2
-  have h3 : dsum N (fun m => if Below (itree S) n m then 0 else P m)
-      = dsum N fun m => if Below (itree S) n m then 0 else B m := dsum_congr fun m _ => by
-    split_ifs with hm
-    · rfl
-    · rw [hP, hB]; simp only; rw [hsame m hm]
-  have h4 : aft n N B ≤ aft n N L := aft_mono fun m hm =>
-    mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_nonpos (hlow m hm).1 (hlow m hm).2 (by linarith))
-      (hπ m).le
-  show P n + aft n N P ≤ B n + aft n N L + ε
   linarith
 
 /-- The loss after `n` of the consumption `x`, at household `j`'s weights. -/
@@ -988,6 +1003,7 @@ end CompleteLoopLongShareRisk
 #print axioms CompleteLoopLongShareRisk.step_save
 #print axioms CompleteLoopLongShareRisk.dsum_parts
 #print axioms CompleteLoopLongShareRisk.aft_disc
+#print axioms CompleteLoopLongShareRisk.compare_meals
 #print axioms CompleteLoopLongShareRisk.compare_after
 #print axioms CompleteLoopLongShareRisk.eat_now
 #print axioms CompleteLoopLongShareRisk.save_more

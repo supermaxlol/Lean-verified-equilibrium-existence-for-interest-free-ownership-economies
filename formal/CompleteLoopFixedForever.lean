@@ -633,12 +633,7 @@ theorem power_sum {lbar wl : ℝ} {k : ℕ} (hb : VoteBase W.toVData lbar) (h : 
   refine CompleteLoopTreeRangeInfinite.dsum_tendsto hw0 (B := Q + (W.σ j - 1)) fun N => ?_
   obtain ⟨N', h2, h3⟩ := (h1.and (eventually_ge_atTop N)).exists
   refine (dsum_mono hw0 h3).trans ?_
-  have e : ∀ x : IHist S → ℝ, dsum N' (fun n => (W.house c).π j n * crraUtility (W.σ j) (x n))
-      = dsum N' (fun n => 1 / (W.σ j - 1) * (W.house c).π j n)
-        - 1 / (W.σ j - 1) * dsum N' (fun n => (W.house c).π j n * x n ^ (1 - W.σ j)) := fun x => by
-    rw [← dsum_cmul (S := S), ← dsum_sub]
-    refine dsum_congr fun n _ => ?_
-    rw [crra_w]; ring
+  have e := fun x : IHist S → ℝ => utility_sum ((W.house c).π j) x (W.σ j) N'
   rw [e, e] at h2
   have h4 : dsum N' (fun n => (W.house c).π j n * ct (W.house c) (W.r c z) (fun _ => W.y c z j) q j
       (pl, fun _ => 0) n ^ (1 - W.σ j)) ≤ Q := by
