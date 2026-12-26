@@ -1266,7 +1266,7 @@ theorem tail_ordered [W.Plain] (G : Givens W lbar k m0 M cT e)
     rw [hd]
     exact heat s
 
-"/-- **Two outcomes: comeback in at least one, or ordered tails
+/-- **Two outcomes: comeback in at least one, or ordered tails
 (PROVED).** Two households of unlike patience, both doing some of
 the work, two outcomes in one band with the same split and the same
 path of compute, financing open. Either the less patient comes back
