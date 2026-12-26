@@ -128,6 +128,23 @@ This file does the following.
   agree on the worth condition. They do not yet meet overall: finding
   the allocation, price, bracket and blocker data from primitives alone
   remains OPEN below.
+- `bracket_condition_of_best`: the Euler bracket condition of the support
+  theorems is necessary, derived from best plans and not given. Moving
+  the claims carried out of an open node a little (`claimsPerturb`,
+  `bracket_slope_nonpos_of_best`) changes the meals at that node and its
+  children and nowhere else, and the slope of that finite sum against
+  `AllocX.best` gives `bracketX ≤ 0` for every household
+  (`bracket_le_of_best`) and `bracketX = 0` where the household carries
+  positive claims out and no child cap is tight
+  (`bracket_eq_of_best_of_slack`). So with no tight child cap the exact
+  `heuler` hypothesis of `trade_supports_quiet_of_euler_varying` is what
+  best plans already say (`euler_condition_of_best_of_slack`), and the
+  repeated-shocks witness meets the condition at every node
+  (`bracket_condition_sharp_witness`). Necessary and sufficient now
+  agree on the worth condition and, away from a tight child cap, on the
+  bracket. They do not yet meet overall: finding the allocation, price,
+  clearing, terminal and blocker data from primitives alone remains
+  OPEN below.
 - `fixed_differing_return_witness`: yearly numbers on the `Bool` tree in which the
   return on claims differs between the two shocks and somebody still owes at a fixed
   interest. The levy is `0` after the good shock at the second date, `1/50` after the
@@ -220,6 +237,12 @@ This file does the following.
   nonnegative in `worth_dispersion_of_support`. A lender can then meet
   the at-limit half of the worth condition with worth below the price,
   so that conclusion really uses the nonnegative limit.
+- `bracket_eq_drop_slack_NEGATIVE`: drop only that no child cap is tight
+  in `bracket_eq_of_best_of_slack`. A child holding exactly at its cap
+  against the claims brought in, with a strictly negative bracket, then
+  meets the bracket condition through its tight-child half, so that half
+  cannot be strengthened to equality. Arithmetic boundary, not an
+  economy.
 - `worth_eq_drop_not_at_limit_NEGATIVE`: drop only that the household is
   off its borrower limit in `worth_eq_of_best_of_not_at_limit`. A loan
   at the limit with worth strictly below the price then meets the worth
@@ -303,18 +326,27 @@ This file does the following.
   loan in force changes, and no counterparty is created: the slope only
   weighs those two dated changes at marginal utility. A child receipt
   with no payment at the node is NOWHERE in this file.
+- In `bracket_slope_nonpos_of_best` the moved claims are a rival plan of
+  one household, not a new allocation. Carrying `δ * t` more claims out
+  of a node pays `δ * t` more goods at that node and receives
+  `r (ich n u) * (δ * t)` more at the child node that occurs, at that
+  child's return. PAID at the node, received at that child. No meal,
+  claim or loan in force changes, and no counterparty is created: the
+  slope only weighs those two dated changes at marginal utility. A child
+  receipt with no payment at the node is NOWHERE in this file.
 
 ## Limits
 
 - Existence in general, from differing patience alone, is **OPEN**. The support
-  theorems take the traded allocation and its brackets as given, and the
-  witnesses are two economies with tuned numbers. The worth condition is
-  no longer part of what is given: it is necessary in any allocation
-  (`worth_condition_of_best`) and sufficient as part of the support data
-  (`exists_owe_of_support`). The exact missing step is finding, from
-  primitives alone, a price and an allocation meeting the worth
-  condition, the varying-return bracket condition, safety, clearing and
-  the terminal terms together. No counterexample is claimed: the
+  theorems take the traded allocation as given, and the
+  witnesses are two economies with tuned numbers. The worth condition
+  and, away from a tight child cap, the bracket condition are
+  no longer part of what is given: both are necessary in any allocation
+  (`worth_condition_of_best`, `bracket_condition_of_best`) and sufficient
+  as part of the support data (`exists_owe_of_support`). The exact
+  missing step is finding, from primitives alone, a price and an
+  allocation meeting the worth condition, the varying-return bracket
+  condition, safety, clearing and the terminal terms together. No counterexample is claimed: the
   differing-return witness shows
   the conditions can hold with a return that differs by shock, in one economy.
   Differing patience alone cannot be the whole hypothesis:
@@ -327,7 +359,8 @@ This file does the following.
   dropping the second household and the open node, and with the worth
   side exact (`owe_worth_necessary`, `price_eq_sup_worth_of_lend`).
   The sufficient side is the support data (`exists_owe_of_support`).
-  The two sides agree on worths and do not yet meet overall, and
+  The two sides agree on worths and, away from a tight child cap, on
+  brackets, and do not yet meet overall, and
   closing that gap from primitives alone is the OPEN step.
 - Existence with ballots that move incomes in general is **OPEN**, as in
   `CompleteLoopFixedLoan`. What is shown is narrower and exact: a support
@@ -5495,6 +5528,454 @@ theorem price_eq_sup_worth_sharp_witness :
         (fun j => worthX (repW K q) c (fun _ => diffQ) z a d j n)).2
         (fun j _ => worth_le_of_best hb ho hVote.toAllocX hkap)
 
+/-- The Euler bracket of the claims plan in force, at the meals eaten with
+the loans in force: what a unit of claims carried out of `n` brings back,
+weighed at marginal utility at each child node at that child's return,
+less what it costs at `n`. This is the bracket of
+`claims_best_of_euler_varying` at the income after the loans in force,
+where `muY` is `muX` (`muY_yF`). -/
+noncomputable def bracketX (W : VInf S I κ J) (c : ℝ) (q : IHist S → ℝ)
+    (z : Plan (IHist S)) (a d : I → IHist S → ℝ) (j : I) (n : IHist S) : ℝ :=
+  (∑ t, muX W c q z a d j (ich n t) * W.r c z (ich n t))
+    - muX W c q z a d j n
+
+open Classical in
+/-- **One household carries a little more, or a little less, in claims at
+one node.** `claimsPerturb b n δ t` is the claims plan `b` with the claims
+carried out of `n` moved by `δ * t`, and no other claims moved. At `n` the
+household pays `δ * t` more goods now; at each child node it receives
+`W.r c z (ich n t) * (δ * t)` more goods, at that child's return. The goods
+are PAID at `n` and received at the child that occurs; no goods are created
+by the perturbation, which is a rival plan of one household, not a new
+allocation. A child receipt with no payment at `n` is NOWHERE in this
+file. -/
+noncomputable def claimsPerturb (b : IHist S → ℝ) (n : IHist S)
+    (δ t : ℝ) : IHist S → ℝ :=
+  fun m => if m = n then b n + δ * t else b m
+
+/-- Claims brought in move only at the children of `n`, by the move at
+`n`. -/
+theorem ain_claimsPerturb (j : I) (n m : IHist S) (δ t : ℝ) :
+    ain (W.house c) j (claimsPerturb (a j) n δ t) m
+      = ain (W.house c) j (a j) m
+        + (if ipar m = some n then δ * t else 0) := by
+  unfold ain
+  rw [show (W.house c).tr.par m = (itree S).par m from rfl]
+  rcases hp : (itree S).par m with _ | p
+  · simp [show ipar m = none from hp]
+  · by_cases hpn : p = n
+    · rw [hpn] at hp
+      simp only [claimsPerturb, if_pos rfl, show ipar m = some n from hp,
+        if_true]
+      ring
+    · have hpar : ipar m ≠ some n := fun e =>
+        hpn (Option.some.inj (hp.symm.trans e))
+      simp [claimsPerturb, hpn, hpar]
+
+/-- **A best plan does not gain from a small move in its claims
+(PROVED).** In any allocation with fixed loans, if the claims `j` carries
+out of `n` can be moved by `δ * t` for every small positive `t`, staying
+inside the limits on a claims plan, then `δ * bracketX ≤ 0`: moving the
+claims in that direction does not pay at the margin. The proof is the
+slope at zero of the finite sum that the move changes, the meal at `n`
+and the meals at its children and nowhere else, against `AllocX.best`
+applied to the moved claims plan with the loans in force. This derives
+the bracket condition of the support theorems from best plans; it was
+given there. Finding an allocation meeting it together with the worth,
+clearing, terminal and blocker conditions, from primitives alone,
+remains OPEN. -/
+theorem bracket_slope_nonpos_of_best {lbar : ℝ} {k : ℕ}
+    (hb : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
+    (h : AllocX W s c q z a d) {j : I} {n : IHist S} {δ : ℝ}
+    (hlim : ∀ᶠ t in 𝓝[>] (0 : ℝ),
+      Limits (W.house c) j (claimsPerturb (a j) n δ t)) :
+    δ * bracketX W c q z a d j n ≤ 0 := by
+  classical
+  have hparn : ipar n ≠ some n := fun e => by
+    have hrank := (itree S).rank_par n n e
+    omega
+  have hich_ne : ∀ t : S, ich n t ≠ n := fun t e => by
+    have h1 := congrArg Sigma.fst e
+    simp [ich] at h1
+  -- what the move does to the meals of `j`: at `n`, at its children, nowhere else
+  have hmeal : ∀ t m,
+      cN (W.house c) (W.r c z) (yF q d (W.y c z)) j
+          (claimsPerturb (a j) n δ t) m
+        = cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) m
+          + (if m = n then -(δ * t)
+             else if ipar m = some n then W.r c z m * (δ * t) else 0) := by
+    intro t m
+    have he : claimsPerturb (a j) n δ t m
+        = a j m + (if m = n then δ * t else 0) := by
+      by_cases hm : m = n <;> simp [claimsPerturb, hm]
+    unfold cN
+    rw [he, ain_claimsPerturb]
+    by_cases hm : m = n
+    · rw [hm]
+      simp [hparn]
+      ring
+    · by_cases hpar : ipar m = some n <;> simp [hm, hpar] <;> ring
+  have hmeal_node : ∀ t,
+      cN (W.house c) (W.r c z) (yF q d (W.y c z)) j
+          (claimsPerturb (a j) n δ t) n
+        = cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) n - δ * t :=
+    fun t => by rw [hmeal t n]; simp [sub_eq_add_neg]
+  have hmeal_child : ∀ t (u : S),
+      cN (W.house c) (W.r c z) (yF q d (W.y c z)) j
+          (claimsPerturb (a j) n δ t) (ich n u)
+        = cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) (ich n u)
+          + W.r c z (ich n u) * (δ * t) :=
+    fun t u => by rw [hmeal t (ich n u)]; simp [hich_ne u, ipar_ich]
+  -- the meals stay positive for a small move
+  have htend_node : Tendsto
+      (fun t : ℝ => cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) n
+        - δ * t) (𝓝 0)
+      (𝓝 (cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) n)) := by
+    have htend : Tendsto
+        (fun t : ℝ => cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) n
+          - δ * t) (𝓝 0)
+        (𝓝 (cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) n
+          - δ * 0)) :=
+      tendsto_const_nhds.sub (tendsto_id.const_mul δ)
+    simpa using htend
+  have htend_child : ∀ u : S, Tendsto
+      (fun t : ℝ => cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j)
+          (ich n u) + W.r c z (ich n u) * (δ * t)) (𝓝 0)
+      (𝓝 (cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) (ich n u))) := by
+    intro u
+    have htend : Tendsto
+        (fun t : ℝ => cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j)
+            (ich n u) + W.r c z (ich n u) * (δ * t)) (𝓝 0)
+        (𝓝 (cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) (ich n u)
+          + W.r c z (ich n u) * (δ * 0))) :=
+      tendsto_const_nhds.add
+        ((tendsto_id.const_mul δ).const_mul (W.r c z (ich n u)))
+    simpa using htend
+  have hpos_ev : ∀ᶠ t in 𝓝[>] (0 : ℝ), ∀ m,
+      0 < cN (W.house c) (W.r c z) (yF q d (W.y c z)) j
+        (claimsPerturb (a j) n δ t) m := by
+    have hnode_ev : ∀ᶠ t in 𝓝[>] (0 : ℝ),
+        0 < cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) n - δ * t :=
+      (htend_node.eventually (Ioi_mem_nhds (h.pos j n))).filter_mono
+        nhdsWithin_le_nhds
+    have hchild_ev : ∀ᶠ t in 𝓝[>] (0 : ℝ), ∀ u : S,
+        0 < cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) (ich n u)
+          + W.r c z (ich n u) * (δ * t) :=
+      eventually_all.mpr fun u =>
+        ((htend_child u).eventually
+          (Ioi_mem_nhds (h.pos j (ich n u)))).filter_mono nhdsWithin_le_nhds
+    filter_upwards [hnode_ev, hchild_ev] with t ht htc m
+    by_cases hm : m = n
+    · rw [hm, hmeal_node t]
+      exact ht
+    · by_cases hpar : ipar m = some n
+      · obtain ⟨u, rfl⟩ := ich_of_par hpar
+        rw [hmeal_child t u]
+        exact htc u
+      · rw [hmeal t m]
+        simp [hm, hpar]
+        exact h.pos j m
+  -- the finite sum the move changes
+  set G : ℝ → ℝ := fun t =>
+    (W.house c).π j n * crraUtility (W.σ j)
+        (cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) n - δ * t)
+      + ∑ u, (W.house c).π j (ich n u) * crraUtility (W.σ j)
+          (cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) (ich n u)
+            + W.r c z (ich n u) * (δ * t))
+    with hG_def
+  have hGle : ∀ᶠ t in 𝓝[>] (0 : ℝ), G t ≤ G 0 := by
+    filter_upwards [hlim, hpos_ev] with t htlim htpos
+    refine le_of_forall_pos_le_add fun ε hε => ?_
+    obtain ⟨N, hbestN, hN⟩ :=
+      ((h.best j (claimsPerturb (a j) n δ t) d htlim (h.loans j)
+        htpos ε hε).and
+        (eventually_ge_atTop (n.1 + 2))).exists
+    rw [val_eq_dsum j htpos, val_eq_dsum j (h.pos j)] at hbestN
+    have hdiff :
+        dsum N (fun m => (W.house c).π j m * crraUtility (W.σ j)
+            (cN (W.house c) (W.r c z) (yF q d (W.y c z)) j
+              (claimsPerturb (a j) n δ t) m))
+          - dsum N (fun m => (W.house c).π j m * crraUtility (W.σ j)
+              (cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) m))
+          = G t - G 0 := by
+      rw [← dsum_sub, dsum_two (by omega : n.1 + 1 < N) _
+        (fun m hm hpar => by rw [hmeal t m]; simp [hm, hpar])]
+      rw [hmeal_node t]
+      simp only [hG_def, hmeal_child t, sum_sub_distrib, mul_zero, sub_zero,
+        add_zero]
+      ring
+    linarith
+  -- its slope at zero is the bracket, weighed
+  have hσ : W.σ j ≠ 1 := (hb.σ_gt_one j).ne'
+  have hnode_der : HasDerivAt
+      (fun t : ℝ => (W.house c).π j n * crraUtility (W.σ j)
+        (cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) n - δ * t))
+      ((W.house c).π j n
+        * ((cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) n) ^ (-W.σ j)
+          * (-δ))) 0 := by
+    have g1 : HasDerivAt
+        (fun t : ℝ => cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) n
+          - δ * t) (-δ) 0 := by
+      have g2 := ((hasDerivAt_id (0 : ℝ)).const_mul δ).const_sub
+        (cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) n)
+      exact g2.congr_deriv (by ring)
+    have g2 := (HasDerivAt.comp (0 : ℝ)
+      (by simpa using crra_deriv hσ (h.pos j n)) g1).const_mul
+      ((W.house c).π j n)
+    exact g2.congr_deriv (by ring)
+  have hchild_der : ∀ u : S, HasDerivAt
+      (fun t : ℝ => (W.house c).π j (ich n u) * crraUtility (W.σ j)
+        (cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) (ich n u)
+          + W.r c z (ich n u) * (δ * t)))
+      ((W.house c).π j (ich n u)
+        * ((cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) (ich n u))
+            ^ (-W.σ j) * (W.r c z (ich n u) * δ))) 0 := by
+    intro u
+    have g1 : HasDerivAt
+        (fun t : ℝ => cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j)
+            (ich n u) + W.r c z (ich n u) * (δ * t))
+        (W.r c z (ich n u) * δ) 0 := by
+      have g0 := (((hasDerivAt_id (0 : ℝ)).const_mul δ).const_mul
+        (W.r c z (ich n u))).const_add
+        (cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) (ich n u))
+      exact g0.congr_deriv (by ring)
+    have g2 := (HasDerivAt.comp (0 : ℝ)
+      (by simpa using crra_deriv hσ (h.pos j (ich n u))) g1).const_mul
+      ((W.house c).π j (ich n u))
+    exact g2.congr_deriv (by ring)
+  have hGder : HasDerivAt G (δ * bracketX W c q z a d j n) 0 := by
+    refine (hnode_der.add
+      (HasDerivAt.fun_sum fun u _ => hchild_der u)).congr_deriv ?_
+    have hsum_eq :
+        (∑ u, (W.house c).π j (ich n u)
+          * ((cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) (ich n u))
+              ^ (-W.σ j) * (W.r c z (ich n u) * δ)))
+          = δ * ∑ u, muX W c q z a d j (ich n u) * W.r c z (ich n u) := by
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun u _ => ?_
+      unfold muX
+      ring
+    rw [hsum_eq]
+    unfold bracketX muX
+    ring
+  exact slope_nonpos hGder hGle
+
+/-- **At an open node the bracket is at most zero (PROVED).** Carrying a
+little more in claims is always inside the limits at an open node: claims
+stay nonnegative, there is no closed-node cap at `n` itself, and at each
+child the claims brought in rise, so the cap there only relaxes, since
+depreciation is at most one. So `bracket_slope_nonpos_of_best` with
+`δ = 1` applies to every household in any allocation with fixed loans.
+The bracket condition of the support theorems is therefore necessary,
+not an extra assumption on an allocation. -/
+theorem bracket_le_of_best {lbar : ℝ} {k : ℕ}
+    (hb : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
+    (h : AllocX W s c q z a d) {j : I} {n : IHist S}
+    (hkap : W.kap n ≠ 0) :
+    bracketX W c q z a d j n ≤ 0 := by
+  have hdep : 0 ≤ 1 - (W.house c).dep :=
+    sub_nonneg.mpr hb.reg.δ_le_one
+  have hlim : ∀ᶠ t in 𝓝[>] (0 : ℝ),
+      Limits (W.house c) j (claimsPerturb (a j) n 1 t) := by
+    filter_upwards [self_mem_nhdsWithin] with t ht m
+    have ht0 : 0 < t := ht
+    refine ⟨?_, fun hκm => ?_⟩
+    · by_cases hm : m = n
+      · rw [hm]
+        simp only [claimsPerturb, if_pos rfl]
+        have h1 := (h.limits j n).1
+        linarith
+      · simp only [claimsPerturb, if_neg hm]
+        exact (h.limits j m).1
+    · by_cases hm : m = n
+      · rw [hm] at hκm
+        exact absurd hκm hkap
+      · have hlim_m := (h.limits j m).2 hκm
+        simp only [claimsPerturb, if_neg hm]
+        rw [ain_claimsPerturb]
+        by_cases hpar : ipar m = some n
+        · simp only [hpar, if_true, one_mul]
+          rw [mul_add]
+          have h2 := mul_nonneg hdep ht0.le
+          linarith
+        · simp only [hpar, if_false, add_zero]
+          exact hlim_m
+  have hslope := bracket_slope_nonpos_of_best hb ho h (δ := 1) hlim
+  simpa using hslope
+
+/-- **Off its claims limit, with no tight child cap, the bracket is
+exactly zero (PROVED).** At an open node where `j` carries positive
+claims out of `n`, and at every child either financing is open or the
+closed-node cap on the claims carried out of that child is slack against
+the claims brought in, carrying a little less is also inside the limits,
+so the slope the other way, `δ = -1`, gives the reverse inequality to
+`bracket_le_of_best`. The only household that can have a strictly
+negative bracket in an allocation is one carrying no claims out of the
+node, or facing a tight cap at some child. -/
+theorem bracket_eq_of_best_of_slack {lbar : ℝ} {k : ℕ}
+    (hb : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
+    (h : AllocX W s c q z a d) {j : I} {n : IHist S}
+    (hkap : W.kap n ≠ 0) (ha : 0 < a j n)
+    (hslack : ∀ u : S, W.kap (ich n u) ≠ 0
+      ∨ a j (ich n u) < (1 - W.P.δ) * a j n) :
+    bracketX W c q z a d j n = 0 := by
+  have hchild_ev : ∀ᶠ t in 𝓝[>] (0 : ℝ), ∀ u : S,
+      W.kap (ich n u) ≠ 0
+        ∨ a j (ich n u) ≤ (1 - W.P.δ) * (a j n - t) := by
+    refine eventually_all.mpr fun u => ?_
+    rcases hslack u with hk | hlt
+    · exact eventually_of_forall fun _ => Or.inl hk
+    · have htend : Tendsto (fun t : ℝ => (1 - W.P.δ) * (a j n - t))
+          (𝓝 0) (𝓝 ((1 - W.P.δ) * a j n)) := by
+        have g := ((tendsto_const_nhds (x := a j n)).sub
+          tendsto_id).const_mul (1 - W.P.δ)
+        simpa using g
+      have hev := (htend.eventually (Ioi_mem_nhds hlt)).filter_mono
+        nhdsWithin_le_nhds
+      filter_upwards [hev] with t ht
+      exact Or.inr ht.le
+  have hlim : ∀ᶠ t in 𝓝[>] (0 : ℝ),
+      Limits (W.house c) j (claimsPerturb (a j) n (-1) t) := by
+    filter_upwards [Ioo_mem_nhdsGT ha, hchild_ev] with t ht hchild m
+    refine ⟨?_, fun hκm => ?_⟩
+    · by_cases hm : m = n
+      · rw [hm]
+        simp only [claimsPerturb, if_pos rfl]
+        linarith [ht.2]
+      · simp only [claimsPerturb, if_neg hm]
+        exact (h.limits j m).1
+    · by_cases hm : m = n
+      · rw [hm] at hκm
+        exact absurd hκm hkap
+      · have hlim_m := (h.limits j m).2 hκm
+        simp only [claimsPerturb, if_neg hm]
+        rw [ain_claimsPerturb]
+        by_cases hpar : ipar m = some n
+        · obtain ⟨u, rfl⟩ := ich_of_par hpar
+          simp only [ipar_ich, if_true]
+          rcases hchild u with hk | hle
+          · exact absurd hκm hk
+          · have hain_eq : ain (W.house c) j (a j) (ich n u) = a j n := by
+              unfold ain
+              rw [show (W.house c).tr.par (ich n u) = some n from ipar_ich n u]
+            rw [hain_eq]
+            have hdep_eq : (W.house c).dep = W.P.δ := rfl
+            rw [hdep_eq]
+            linarith
+        · simp only [hpar, if_false, add_zero]
+          exact hlim_m
+  have hslope := bracket_slope_nonpos_of_best hb ho h (δ := -1) hlim
+  have hle := bracket_le_of_best hb ho h hkap
+  simp at hslope
+  linarith
+
+/-- **The bracket condition of support is necessary (PROVED).** At an
+open node, in any allocation with fixed loans, the bracket of every
+household is at most zero, and it is exactly zero unless the household
+carries no claims out of the node or some child cap is tight. That is
+the `heuler` hypothesis of `trade_supports_quiet_of_euler_varying`,
+derived from `AllocX.best` instead of given, up to the tight-child case
+named in the statement. The sufficient side and the necessary side
+therefore agree on the bracket where no child cap is tight. What remains
+OPEN is finding, from primitives alone, an allocation and price meeting
+the bracket and worth conditions together with safety, clearing, the
+terminal terms and the blocker conditions. -/
+theorem bracket_condition_of_best {lbar : ℝ} {k : ℕ}
+    (hb : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
+    (h : AllocX W s c q z a d) {j : I} {n : IHist S}
+    (hkap : W.kap n ≠ 0) :
+    bracketX W c q z a d j n ≤ 0
+      ∧ (bracketX W c q z a d j n = 0 ∨ a j n = 0
+        ∨ ∃ u : S, W.kap (ich n u) = 0
+            ∧ ¬ a j (ich n u) < (1 - W.P.δ) * a j n) := by
+  refine ⟨bracket_le_of_best hb ho h hkap, ?_⟩
+  by_cases ha : a j n = 0
+  · exact Or.inr (Or.inl ha)
+  · have ha_pos : 0 < a j n := lt_of_le_of_ne (h.limits j n).1 (Ne.symm ha)
+    by_cases hslack : ∀ u : S, W.kap (ich n u) ≠ 0
+        ∨ a j (ich n u) < (1 - W.P.δ) * a j n
+    · exact Or.inl (bracket_eq_of_best_of_slack hb ho h hkap ha_pos hslack)
+    · push Not at hslack
+      obtain ⟨u, hu⟩ := hslack
+      exact Or.inr (Or.inr ⟨u, by
+        by_contra hk
+        exact hu (Or.inl hk), fun hlt => hu (Or.inr hlt)⟩)
+
+/-- **The Euler hypothesis of support, derived from best plans
+(PROVED).** Where at every open node every household either carries no
+claims out or faces no tight child cap, the bracket of any allocation
+meets the exact `heuler` hypothesis of
+`trade_supports_quiet_of_euler_varying`: the bracket times any change of
+claims within the nonnegative limit is at most zero. So that hypothesis
+is not an extra assumption on an allocation with no tight child cap; it
+is what best plans already say. The tight-child case, and finding such
+an allocation from primitives alone, remain OPEN. -/
+theorem euler_condition_of_best_of_slack {lbar : ℝ} {k : ℕ}
+    (hb : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
+    (h : AllocX W s c q z a d)
+    (hslack : ∀ j n, W.kap n ≠ 0 → a j n = 0
+      ∨ ∀ u : S, W.kap (ich n u) ≠ 0
+          ∨ a j (ich n u) < (1 - W.P.δ) * a j n)
+    {j : I} {n : IHist S} (hkap : W.kap n ≠ 0) {b : ℝ} (hb0 : 0 ≤ b) :
+    bracketX W c q z a d j n * (b - a j n) ≤ 0 := by
+  have hle := bracket_le_of_best hb ho h hkap
+  rcases hslack j n hkap with ha | hch
+  · rw [ha, sub_zero]
+    exact mul_nonpos_of_nonpos_of_nonneg hle hb0
+  · by_cases ha : a j n = 0
+    · rw [ha, sub_zero]
+      exact mul_nonpos_of_nonpos_of_nonneg hle hb0
+    · have ha_pos : 0 < a j n :=
+        lt_of_le_of_ne (h.limits j n).1 (Ne.symm ha)
+      rw [bracket_eq_of_best_of_slack hb ho h hkap ha_pos hch, zero_mul]
+
+/-- **NEGATIVE: a tight child cap can hold the bracket below zero
+(PROVED).** Drop only that no child cap is tight in
+`bracket_eq_of_best_of_slack`. Numbers with a positive claims holding, a
+child holding exactly at its cap against the claims brought in, and a
+strictly negative bracket then meet the bracket condition of
+`bracket_condition_of_best` through its tight-child half, so that half
+cannot be strengthened to equality in general. This is the arithmetic
+boundary of the implication, not an economy. -/
+theorem bracket_eq_drop_slack_NEGATIVE :
+    ∃ (br a achild dep : ℝ), br < 0 ∧ 0 < a ∧ 0 ≤ dep ∧ dep ≤ 1
+      ∧ achild = (1 - dep) * a ∧ ¬ achild < (1 - dep) * a ∧ br ≠ 0 :=
+  ⟨-1, 1, 1, 0, by norm_num⟩
+
+/-- **The bracket condition is met in the repeated-shocks witness
+(PROVED).** Patience differs, the lender lends and the worker owes at
+every node, and at every node both households meet the bracket condition
+of `bracket_condition_of_best`: the bracket is at most zero, and zero,
+or the household carries no claims out, or a child cap is tight. So the
+necessary bracket condition is not vacuous, and it is met where the
+return differs by shock at every date. Finding such an allocation from
+primitives alone, outside tuned economies, remains OPEN. -/
+theorem bracket_condition_sharp_witness :
+    ∃ (K q c : ℝ) (z : Plan (IHist Bool)) (a d s : Fin 2 → IHist Bool → ℝ),
+      VoteEqX (repW K q) s c (fun _ => diffQ) z a d
+        ∧ (repW K q).P.β 0 ≠ (repW K q).P.β 1
+        ∧ ∀ n, 0 < d 0 n ∧ d 1 n < 0
+          ∧ ∀ j, bracketX (repW K q) c (fun _ => diffQ) z a d j n ≤ 0
+            ∧ (bracketX (repW K q) c (fun _ => diffQ) z a d j n = 0
+              ∨ a j n = 0
+              ∨ ∃ u : Bool, (repW K q).kap (ich n u) = 0
+                  ∧ ¬ a j (ich n u) < (1 - (repW K q).P.δ) * a j n) := by
+  obtain ⟨K, q, c, _Y, _X, z, a, d, s, -, -, hX, -, hb, ho, hβ0, hβ1, hVote,
+    hd, -, -, -, -, -, -, -, -⟩ := fixed_repeated_shocks_witness
+  refine ⟨K, q, c, z, a, d, s, hVote, ?_, fun n => ?_⟩
+  · rw [hβ0, hβ1]
+    norm_num [diffQ]
+  · have hd0 : 0 < d 0 n := by
+      rw [(hd n).2]
+      exact hX
+    have hd1 : d 1 n < 0 := by
+      rw [(hd n).1]
+      linarith
+    have hkap : (repW K q).kap n ≠ 0 :=
+      (owe_necessary hVote.toAllocX hd1).2.2.1
+    exact ⟨hd0, hd1, fun j =>
+      bracket_condition_of_best hb ho hVote.toAllocX hkap⟩
+
 end GeneralExistence
 
 #print axioms CompleteLoopFixedLoanShocks.trade_supports_alloc
@@ -5559,4 +6040,11 @@ end GeneralExistence
 #print axioms CompleteLoopFixedLoanShocks.worth_eq_drop_not_at_limit_NEGATIVE
 #print axioms CompleteLoopFixedLoanShocks.price_eq_sup_worth_sharp_witness
 
+#print axioms CompleteLoopFixedLoanShocks.bracket_slope_nonpos_of_best
+#print axioms CompleteLoopFixedLoanShocks.bracket_le_of_best
+#print axioms CompleteLoopFixedLoanShocks.bracket_eq_of_best_of_slack
+#print axioms CompleteLoopFixedLoanShocks.bracket_condition_of_best
+#print axioms CompleteLoopFixedLoanShocks.euler_condition_of_best_of_slack
+#print axioms CompleteLoopFixedLoanShocks.bracket_eq_drop_slack_NEGATIVE
+#print axioms CompleteLoopFixedLoanShocks.bracket_condition_sharp_witness
 end CompleteLoopFixedLoanShocks
