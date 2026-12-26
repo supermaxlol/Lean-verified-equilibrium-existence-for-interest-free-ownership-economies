@@ -4,9 +4,50 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Author: Shehzad Ahmed
 -/
 import CoreForgetsStart
+import CompleteLoopLongShareWorkers
 
 /-!
 # One outcome when people differ
+
+`CompleteLoopOneOutcome` and `CoreForgetsStart` prove one outcome when everybody is in proportion: one patience, one curvature, and claims in
+proportion to labour. Here people differ. Some own and some work, or claims are divided in any way.
+
+## PROVED
+
+- `one_outcome_owners_workers`, the main result. Real risk, votes, and cuts that shut financing. The owners are in proportion among themselves.
+  Everybody else starts with no claims and is impatient enough: patience, times the highest return, times (highest pay over lowest pay) to the power
+  of curvature, is below one. Then two outcomes in one band of capital, with the same split of the levy and the same path of compute, are the same
+  outcome. Claims, capital and what everybody eats agree at every node, and the workers never save. Every condition is on what is given.
+- `never_saves`, `Givens.workers_never_save`: the reason the workers hold nothing. It is derived, not assumed.
+- `one_outcome_savers`: the same when it is only known that nobody but the savers carries claims.
+- `exactly_one`: one owner who also works, workers, compute that is never short and does not wear out, and a fixed split. There is a floor
+  under capital that does not depend on how patient the workers are. If they meet the condition at that floor, an outcome above it **exists** and is
+  the **only** one.
+- `one_outcome_any_division`: a certain future, open financing, one patience and one curvature, and any division of claims and labour. Of the outcomes
+  in which **everybody holds claims at every date**, there is at most one for each split and path of compute in a band.
+- `owner_worker_witness`, `any_division_witness`: yearly numbers that meet every condition, and the outcome itself.
+
+## How
+
+`one_path` compares two paths of capital by one saver's worth of a claim. If one path has less capital at some date, that gap can only grow, and it
+passes every bound. `side_of_holder` gives that saver when owners save, and `side_of_all` when all hold claims. Workers who never save are compared
+with the plan of never saving, over all dates at once (`carried_loss`), so nothing is assumed about the date at which they would stop.
+
+## Limits
+
+- "Everybody holds claims at every date" is asked of **both** outcomes in `one_outcome_any_division`. A second outcome in which somebody runs out of
+  claims is **not** ruled out.
+- The split of the levy and the path of compute are the same in both outcomes by hypothesis. Different splits give different outcomes
+  (`CompleteLoopOneOutcome`). In `exactly_one` both follow from the givens.
+- `exactly_one` counts the outcomes that keep capital above the floor. The floor comes from the existence proof and has no formula here. An outcome
+  that falls below it is not ruled out.
+- The condition on the workers is enough, not needed. In the witness their patience is some number above zero, and it can be very small.
+- The return has to fall fast enough with capital, as in `CoreForgetsStart`.
+
+## OPEN
+
+- Real risk where some people hold claims at some nodes and none at others, as patient workers do who save against bad years.
+- Whether people who differ can give two outcomes. No example is known here, and none is claimed.
 -/
 
 namespace CoreOneWhenUnlike
@@ -1580,5 +1621,153 @@ theorem exactly_one [DecidableEq S] [W.Plain] {Kb e : ℝ} (b : VoteBase W.toVDa
   exact ⟨r1, r2, r3⟩
 
 end Exists
+
+/-! ## Witnesses at yearly numbers -/
+
+section Witness
+
+open CompleteLoopTreeRangeWitness CompleteLoopCapitalRange CompleteLoopRepairInfinite CompleteLoopLongShareWorkers
+
+/-- The yearly economy with the tight levy and cuts that shut financing. The first household owns everything at the start and does half of the work.
+The second starts with nothing and does the other half. -/
+noncomputable def ownW (q : ℝ) : VInf Bool (Fin 2) (Fin 1) (Fin 1) := { twinRisk q with x0 := ![1, 0] }
+
+instance (q : ℝ) : (ownW q).Plain := ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+theorem ownW_ok {q : ℝ} (hq : 0 < q) : VoteBase (ownW q).toVData (1 / 50) ∧ InfOK (ownW q) (1 / 50) 1 := by
+  obtain ⟨b, ho⟩ := twinRisk_ok hq
+  exact ⟨{ b with
+    able := fun _ => Or.inl (by show (0 : ℝ) < 1 / 2; norm_num)
+    x0_nonneg := fun j => by
+      show 0 ≤ (![1, 0] : Fin 2 → ℝ) j
+      fin_cases j <;> simp
+    x0_sum := by show ∑ j, (![1, 0] : Fin 2 → ℝ) j = 1; rw [Fin.sum_univ_two]; simp },
+    ⟨ho.lam_nonneg, ho.lam_le, ho.open_or, ho.rows, ho.pr_pos, ho.pr_root, ho.pr_sum⟩⟩
+
+/-- **Witness for the owner and the worker (PROVED, non-vacuity).** Yearly numbers, real cuts, financing that shuts. The owner has patience `0.96`
+and the worker some patience `b` between zero and one. There is a floor under capital such that exactly one outcome keeps capital above it, and in it
+the worker never saves. -/
+theorem owner_worker_witness : ∃ q b m0 : ℝ, 0 < q ∧ 0 < b ∧ b < 1 ∧ 0 < m0 ∧
+    ∃ z a, (patient (ownW q) ![24 / 25, b]).VoteEq q z a ∧ (∀ n, m0 ≤ z n 0) ∧ (∀ n, a 1 n = 0) ∧
+      ∀ z' a', (patient (ownW q) ![24 / 25, b]).VoteEq q z' a' → (∀ n, m0 ≤ z' n 0) →
+        a' = a ∧ (∀ n, z' n 0 = z n 0) ∧
+          ∀ j n, eatN (patient (ownW q) ![24 / 25, b]) q z' a' j n = eatN (patient (ownW q) ![24 / 25, b]) q z a j n := by
+  obtain ⟨Kb, hKb, hKb0, hKbp⟩ := twin_level
+  set q := computeAt (twinP 1) Kb with hq
+  have hq0 : 0 < q := computeAt_pos (twinP_regular one_pos) hKbp
+  obtain ⟨f0, f1, f2⟩ := CoreForgetsStart.twin_falls hq0
+  have hcq : capTot (twinP q) = q := by show ∑ _j : Fin 1, q = q; simp
+  have hD : (fixedL (twinP q)).D Kb ≤ capTot (twinP q) := by rw [hcq]; exact le_rfl
+  have hY0 : ∀ C, (fixedL (twinP q)).Y C 0 = 0 := fun C => CompleteLoopGroupExit.nothing_without_capital (twinP_regular hq0) C
+  obtain ⟨b, ho⟩ := ownW_ok hq0
+  obtain ⟨m0, h1, h2, h3⟩ := exactly_one (W := ownW q) (i := 0) b ho rfl rfl hY0 hKb0 hKb hD f0 f1 (f2 (33 / 95) (by norm_num))
+    (by show (0 : ℝ) < 1 / 2; norm_num) (fun j hj => by
+      show (![1, 0] : Fin 2 → ℝ) j = 0
+      fin_cases j
+      · exact absurd rfl hj
+      · rfl)
+  rw [show capTot (ownW q).P = q from hcq] at h3
+  -- the number that patience has to beat
+  set X := (((ownW q).prod.α + (ownW q).prod.γ) * (ownW q).prod.top Kb / m0 + 1)
+    * ((ownW q).prod.ω * (ownW q).prod.top Kb / (((ownW q).prod.ω - (1 - (ownW q).tlo) * (1 / 50)) * (ownW q).prod.Y q m0)) ^ (ownW q).σ 1 with hX
+  have H := b.mreg
+  have g1 := H.Y_pos hq0 h1
+  have g2 : 0 < (ownW q).prod.top Kb := (H.Y_pos hq0 hKbp).trans_le (H.Y_le_top hq0 hKbp)
+  have hX0 : 0 ≤ X := by
+    have g3 := H.ω_pos
+    have g4 := H.α_pos
+    have g5 := H.γ_pos
+    have g6 : 0 < (ownW q).prod.ω - (1 - (ownW q).tlo) * (1 / 50) := by linarith [b.wage_ok]
+    positivity
+  have hb0 : 0 < 1 / (X + 2) := by positivity
+  have hb1 : 1 / (X + 2) < 1 := by rw [div_lt_one (by linarith)]; linarith
+  obtain ⟨z, a, k1, k2, k3, k4⟩ := h3 ![24 / 25, 1 / (X + 2)] rfl (fun j => by
+      fin_cases j
+      · constructor <;> norm_num
+      · exact ⟨hb0, hb1⟩) (fun j hj => by
+      fin_cases j
+      · exact absurd rfl hj
+      · show 1 / (X + 2) * _ * _ < 1
+        rw [mul_assoc]
+        show 1 / (X + 2) * X < 1
+        rw [one_div, inv_mul_lt_iff₀ (by linarith)]; linarith)
+  exact ⟨q, _, m0, hq0, hb0, hb1, h1, z, a, k1, k2, k3 1 (by decide), k4⟩
+
+/-- When compute stays what it was at the start and the floor asks for nothing, the links hold at every node. -/
+theorem links_when_kept {S : Type u} [Fintype S] {I κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J] {W : VInf S I κ J}
+    {lbar c m0 : ℝ} {k : ℕ} (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) (hdc : W.dc = 0) (hc : c ≤ capTot W.P) (hm : 0 < m0)
+    {z : Plan (IHist S)} {a : I → IHist S → ℝ} (h : W.VoteEq c z a) (h0 : ∀ n, m0 ≤ z n 0) (h1 : ∀ n, z n 1 = capTot W.P)
+    (n : IHist S) : NodeLinks (W.full c) z a n := by
+  have hK : ∀ n, 0 < kN (W.full c) plain z n := fun n => by
+    unfold kN
+    rcases (W.full c).tr.par n with _ | p
+    · exact b.reg.K0_pos
+    · exact hm.trans_le (h0 p)
+  have hC : ∀ n, CompleteLoopVoteTree.cap (W.full c) z n = capTot W.P := fun n => by
+    unfold CompleteLoopVoteTree.cap
+    rcases (W.full c).tr.par n with _ | p
+    · rfl
+    · exact h1 p
+  have hC0 : ∀ n, 0 < CompleteLoopVoteTree.cap (W.full c) z n := fun n => by rw [hC]; exact capTot_pos b.reg
+  refine node_links (V := W.full c) b ho.lam_nonneg ho.lam_le ⟨h.limits, h.pos, h.clear, h.build, h.split_mem, h.share_mem⟩ hK hC0
+    (fun n _ => ?_) n
+  have e : baseN (W.full c) z n = 0 := by
+    unfold baseN
+    rw [hC, show (W.full c).dc = 0 from hdc, show (W.full c).cl n = c from rfl, max_eq_left (by linarith), mul_zero]
+  rw [e]
+  exact le_min (b.mreg.rn_nonneg (hC0 n) (hK n)) (mul_nonneg b.bc_pos.le (le_max_left _ _))
+
+/-- **Witness for any division (PROVED, non-vacuity).** Yearly numbers, a certain levy of 1%, and two workers with the same labour and patience. The
+first holds any part `s` of all claims from a half up to, but not including, one. The economy rests with the claims where they started. In any band that
+holds the start, no other outcome with the same split and the same compute has both of them holding claims at every date. -/
+theorem any_division_witness : ∃ K q : ℝ, 0 < K ∧ 0 < q ∧ ∀ s ∈ Set.Ico (1 / 2 : ℝ) 1,
+    ∃ z a, (restW K q s).VoteEq q z a ∧ (∀ n, z n 0 = K ∧ z n 1 = q ∧ z n 2 = 0) ∧ (∀ n, a 0 n = s * K ∧ a 1 n = (1 - s) * K) ∧
+      ∀ m0 M, 0 < m0 → m0 ≤ K → K ≤ M → ∀ z' a', (restW K q s).VoteEq q z' a' → (∀ n, m0 ≤ z' n 0 ∧ z' n 0 ≤ M) →
+        (∀ n, z' n 1 = q ∧ z' n 2 = 0) → (∀ j n, 0 < a' j n) → a' = a ∧ ∀ n, z' n 0 = K := by
+  obtain ⟨K, q, hK, hq, hD, hR⟩ := rest_level
+  refine ⟨K, q, hK, hq, fun s hs => ?_⟩
+  have b := restW_base (s := s) hK hq ⟨by linarith [hs.1], hs.2.le⟩
+  have ho : InfOK (restW K q s) (1 / 50) 0 := line_ok rfl rfl rfl
+  have hcq : capTot (restW K q s).P = q := by show ∑ _j : Fin 1, q = q; simp
+  have h := any_division_lasts (W := restW K q s) (c := q) b ho (fun _ => rfl) (l := 1 / 100)
+    (fun _ => rfl) rfl (by rw [hcq]; exact hD.le) hcq.ge (fun hd => ?_) (fun j => ?_)
+  · refine ⟨_, _, h.1, fun n => ⟨rfl, hcq, rfl⟩, fun n => ⟨rfl, rfl⟩, fun m0 M h1 h2 h3 z' a' hv hb hc ha' => ?_⟩
+    obtain ⟨f0, f1, f2⟩ := CoreForgetsStart.twin_falls hq
+    have G : Givens (restW K q s) (1 / 50) 0 m0 M q (1 - CompleteLoopJoins.theta (twinP q)) :=
+      ⟨b, ho, h1, hq, ⟨h2, h3⟩, hcq.ge, f0, f1, f2 1 le_rfl⟩
+    have o1 : Out (restW K q s) q z' a' m0 M q :=
+      ⟨hv, links_when_kept b ho rfl hcq.ge h1 hv (fun n => (hb n).1) fun n => (hc n).1.trans hcq.symm, hb, fun n => (hc n).1.ge⟩
+    have o2 := (⟨h.1, links_when_kept b ho rfl hcq.ge h1 h.1 (fun _ => h2) fun _ => rfl, fun _ => ⟨h2, h3⟩, fun _ => hcq.ge⟩ :
+      Out (restW K q s) q _ _ m0 M q)
+    obtain ⟨r1, r2, -⟩ := one_outcome_any_division G (fun _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl)
+      ⟨o1, o2, fun n => (hc n).2, fun n => (hc n).1.trans hcq.symm⟩ ha' fun j n => by
+        show 0 < (![s, 1 - s] : Fin 2 → ℝ) j * K
+        refine mul_pos ?_ hK
+        fin_cases j
+        · show 0 < s; linarith [hs.1]
+        · show 0 < 1 - s; linarith [hs.2]
+    exact ⟨r1, r2⟩
+  · have h1 : (univ.filter fun j => (restW K q s).x0 j < (restW K q s).ℓ j) ⊆ {1} := fun j hj => by
+      have h2 := (mem_filter.1 hj).2
+      fin_cases j
+      · exact absurd h2 (not_lt.2 hs.1)
+      · simp
+    have h2 := VotingPower.decisive_mono (fun i => (b.x0_nonneg i)) h1 hd
+    unfold VotingPower.Decisive VotingPower.weight at h2
+    rw [sum_singleton] at h2
+    have h3 : 1 / 2 * ∑ j, (![s, 1 - s] : Fin 2 → ℝ) j < (1 - s) := h2
+    rw [Fin.sum_univ_two] at h3
+    simp at h3
+    linarith [hs.1]
+  · rw [hcq]
+    have eα : (restW K q s).prod.α = 33 / 100 := by
+      show (twinP q).α = _; norm_num [twinP, scarceP, ordP]
+    have eδ : (restW K q s).P.δ = 2 / 25 := by
+      show (twinP q).δ = _; norm_num [twinP, scarceP, ordP]
+    rw [eα, eδ]
+    show 24 / 25 * ((33 / 100 - 0 * (1 / 100)) * (fixedL (restP K q)).Y q K / K + (1 - 2 / 25)) = 1
+    linear_combination hR
+
+end Witness
 
 end CoreOneWhenUnlike
